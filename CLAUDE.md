@@ -24,7 +24,10 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
 3. Write it in `src/game/UNIT.cpp`, headers in `include/`. Unknown classes and globals
    keep address names (`TUnk7F29FFB4`, `lbl_800E86DC`) so they still link.
 4. Compare: `tools/fncmp.py src/game/UNIT.cpp MANGLED_NAME fn_7FXXXXXX` (add `-v all` to
-   try every ProDG version, `-q` for one line). It masks linker-filled fields.
+   try every ProDG version, `-q` for one line). It uses the game's flags, ignores a
+   linker-filled field only when both sides have the same kind of relocation there
+   (`~~` marks a one-sided one), and compares branches inside the function exactly.
+   objdiff's progress (`build/GNOE78/report.json`) is the final word.
 5. When it matches, rename the function in `config/GNOE78/symbols.txt` to its mangled
    name (objdiff pairs functions by name), then `ninja` must still print both `OK`s
    and the progress line counts it.
@@ -42,6 +45,9 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   one member per word, not as an array loop.
 - Parameter types change argument setup order: Nintendo SDK calls matched only with
   the SDK's `u32` parameters, not with pointers.
+- Globals of 8 bytes or less are reached through r13 (small data). For an unknown
+  global in `.bss`/`.data` (reached with `lis`/`addi`), declare an incomplete type
+  (`class TUnkX; extern TUnkX lbl_X;`) so the compiler doesn't use r13.
 
 ## Layout of the binary
 
@@ -67,9 +73,11 @@ Found from the strings each function uses (rough ranges, to be refined):
 - OPCODE (third-party collision library): around `fn_7F251F84` ("OPCODE WARNING").
 - Bink video: around `fn_7F2BEE78`.
 - FMOD sound with Ogg Vorbis: about `0x7F2D4F18` to `0x7F30F40C`.
-- `.vmtext` ends with the game's GCC constructor list at `0x7F314920`: `-1`, then 568
-  constructor addresses in address order (`0x7F006394` to `0x7F2BA634`), then 0.
-  dtk currently treats it as code (`gap_00_7F31491C_vmtext`).
+- `vmtext.bin` ends with GCC's constructor list (`.ctors`, `0x7F314920`: `-1`, 568
+  entries `0x7F006394` to `0x7F2BA634`, `0`) and destructor list (`.dtors`,
+  `0x7F315220`: `-1`, 538 entries, `0`). They are data sections in the build.
+- The OPCODE code sits inside a `game/` unit (`game/Unk7F246108.cpp`), not in
+  `lib/vmtext_libs`, because it comes before the last constructor.
 
 ## Rules
 

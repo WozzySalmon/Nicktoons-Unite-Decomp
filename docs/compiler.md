@@ -41,21 +41,29 @@ differences will. `configure.py` uses 3.7 (`PRODG_VERSION`) until then.
 
 ## Flags
 
-Confirmed: `-O2` (`-O1` gives very different code). Small data is on by default:
-`-G0` breaks the match and `-G8` changes nothing, so it isn't passed. RTTI is off:
-slot 0 of every vtable is empty.
+`configure.py` passes `-O2 -fno-weak` for game code. What the matches so far show:
+
+- **Optimization:** `-O1` and `-O3` give different code. `-O2` and `-Os` both match
+  everything matched so far, so `-Os` isn't ruled out yet; `-O2` is the usual choice.
+- **`-fno-weak`:** needed. Without it, vtables go to `.gnu.linkonce.d.*` (writable
+  data) and inline functions to `.gnu.linkonce.t.*`; the game has its vtables in
+  `.rodata`, and the linker script has no rules for those sections.
+- **Small data:** ProDG's default threshold is 8 bytes (data of 8 bytes or less is
+  reached through r13), and `-G0` breaks the match. The matches so far only touch
+  4-byte globals, so `-G4` and `-G16` would match them too. `.sdata2` is also
+  reached through r13.
+- **RTTI:** off. That is ProDG's default, so it only shows that `-frtti` wasn't
+  passed. Slot 0 of every vtable is empty.
 
 Every function matched so far (`InitVM` from `initvm.c`, and `AApplication`'s
-constructor, destructor and static setup) matches with all five versions, so the
-version is still open. Run new matches with `tools/fncmp.py ... -v all`.
+constructor, destructor, a getter and static setup) matches with all five
+versions, so the version is still open. Run new matches with `tools/fncmp.py ... -v all`.
 
 Still to test as functions get matched, based on the other ProDG GameCube decomps:
 
-- `-G8` (small-data threshold). The game reaches small data through r13
-  (`lwz r0, lbl@sda21(r0)`), and `.sdata2` is also addressed through r13.
-- `-fno-weak`, `-frepo`, `-fno-implement-inlines` (how inline functions and
-  templates are emitted). The Bustin' Out decomp needed all three and a wrapper,
-  `tools/prodg_cc.py`, for `-frepo`.
+- `-frepo`, `-fno-implement-inlines` (how templates and inline functions are
+  emitted). The Bustin' Out decomp needed both and a wrapper, `tools/prodg_cc.py`,
+  for `-frepo`.
 - `-fsigned-char`.
 
 ## Useful references

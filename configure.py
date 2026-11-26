@@ -13,6 +13,7 @@
 ###
 
 import argparse
+import hashlib
 import subprocess
 import sys
 from pathlib import Path
@@ -144,7 +145,7 @@ config.build_dir = args.build_dir
 # The game was built with SN Systems ProDG (GCC), and most of its code lives in
 # files/vmtext.bin. Upstream decomp-toolkit can't handle either, so the build uses
 # a patched copy made by tools/build_dtk.sh (see tools/dtk-prodg.patch).
-DTK_PRODG = Path("build") / "tools" / "dtk-prodg"
+DTK_PRODG = args.build_dir / "tools" / "dtk-prodg"
 config.dtk_path = args.dtk or DTK_PRODG
 if args.dtk is None and not DTK_PRODG.exists():
     sys.exit(f"{DTK_PRODG} not found. Run tools/build_dtk.sh first.")
@@ -186,11 +187,15 @@ config.asflags = [
 config.prodg_ldscript = Path("config") / config.version / "ldscript.ld"
 config.ldflags = []
 
-# The build works on a combined DOL: main.dol plus files/vmtext.bin as an extra
-# text section (.vmtext). Make it from the disc files if it isn't there yet.
+# The build works on a combined DOL: main.dol plus files/vmtext.bin (its code as
+# .vmtext, and its .ctors/.dtors lists). Make it from the disc files if it is
+# missing, or if it doesn't have the hash config.yml expects (an older layout).
 orig_dir = Path("orig") / config.version
 combined_dol = orig_dir / "main_vm.dol"
-if not combined_dol.exists():
+expected_hash = next(
+    line.split()[1] for line in open(config.config_path) if line.startswith("hash:")
+)
+if not combined_dol.exists() or hashlib.sha1(combined_dol.read_bytes()).hexdigest() != expected_hash:
     main_dol, vmtext = orig_dir / "sys" / "main.dol", orig_dir / "files" / "vmtext.bin"
     if not main_dol.exists() or not vmtext.exists():
         sys.exit(f"Put the disc's sys/main.dol and files/vmtext.bin in {orig_dir}/ (see README.md)")
@@ -228,6 +233,9 @@ config.scratch_preset_id = None
 # Only -O2 is confirmed so far; see docs/compiler.md.
 cflags_game = [
     "-O2",
+    # Without this, vtables go to .gnu.linkonce.d.* (writable data) and inline
+    # functions to .gnu.linkonce.t.*; the game has its vtables in .rodata.
+    "-fno-weak",
     "-Iinclude",
     f"-Ibuild/{config.version}/include",
     f"-DBUILD_VERSION={version_num}",
@@ -328,9 +336,8 @@ def MatchingFor(*versions):
 
 config.warn_missing_config = True
 config.warn_missing_source = False
-# No source files yet: everything is still built from the original bytes.
-# Add objects here as units are split out in config/GNOE78/splits.txt, e.g.
-#   GameLib("game", [Object(NonMatching, "game/foo.c")]),
+# Add objects here as units get source files (unit names are in
+# config/GNOE78/splits.txt). Everything else is built from the original bytes.
 config.libs = [
     GameLib(
         "game",

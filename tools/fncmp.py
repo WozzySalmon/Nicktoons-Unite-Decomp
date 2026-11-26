@@ -11,12 +11,18 @@ Usage:
           "all" to try every version
   -q      print only the summary line
 
-Instructions are compared as raw 32-bit words. Fields that the linker fills in
-(relocations: call targets, symbol addresses, small-data offsets) are masked on
-both sides, so `bl foo` matches `bl fn_7F001234`. Branches inside the function
-are compared exactly.
+Instructions are compared as raw 32-bit words. A field that the linker fills in
+(a relocation: call target, symbol address, small-data offset) is ignored only
+when both sides have the same kind of relocation on that instruction, so
+`bl foo` matches `bl fn_7F001234` but `lwz r3, 0x44(r3)` doesn't match a
+small-data load. A relocation on one side only is a mismatch (marked "~~"); this
+also happens where dtk didn't symbolize an address in the original.
 
-Default flags: -O2. Exit code 0 when the function matches with every version tried.
+Branches inside the function are compared exactly: ProDG puts a relocation on
+them too (to the section plus an offset), which is resolved here.
+
+Default flags are the game's (configure.py cflags_game): -O2 -fno-weak and the
+include paths. Exit code 0 when the function matches with every version tried.
 """
 import os
 import re
@@ -30,19 +36,22 @@ BIN = ROOT / "build/binutils"
 PRODG = ROOT / "build/compilers/ProDG"
 WIBO = ROOT / "build/tools/wibo"
 
-# Masks for relocated fields, by relocation type.
-RELOC_MASKS = {
-    "R_PPC_ADDR16_HA": 0xFFFF,
-    "R_PPC_ADDR16_HI": 0xFFFF,
-    "R_PPC_ADDR16_LO": 0xFFFF,
-    "R_PPC_EMB_SDA21": 0x1FFFFF,
-    "R_PPC_REL24": 0x03FFFFFC,
-    "R_PPC_REL14": 0xFFFC,
+DEFAULT_FLAGS = ["-O2", "-fno-weak", f"-I{ROOT / 'include'}", f"-I{ROOT / 'build/GNOE78/include'}"]
+
+# Relocation kinds and the field each one fills in.
+KIND_MASKS = {"addr16": 0xFFFF, "sda21": 0x1FFFFF, "rel24": 0x03FFFFFC, "rel14": 0xFFFC}
+RELOC_KINDS = {
+    "R_PPC_ADDR16_HA": "addr16",
+    "R_PPC_ADDR16_HI": "addr16",
+    "R_PPC_ADDR16_LO": "addr16",
+    "R_PPC_EMB_SDA21": "sda21",
+    "R_PPC_REL24": "rel24",
+    "R_PPC_REL14": "rel14",
 }
 
 
 def target_words(name):
-    """(word, mask, text) for each instruction of an original function."""
+    """(word, relocation kind or None, text) for each instruction of an original function."""
     pattern = re.compile(rf"^\.fn {re.escape(name)},")
     for path in sorted((ROOT / "build/GNOE78/asm").rglob("*.s")):
         lines = path.read_text().splitlines()
@@ -57,46 +66,63 @@ def target_words(name):
                         continue
                     word = int(m.group(1).replace(" ", ""), 16)
                     text = m.group(2)
-                    mask = 0
+                    kind = None
+                    opcode = word >> 26
                     if "@sda21" in text:
-                        mask = RELOC_MASKS["R_PPC_EMB_SDA21"]
-                    elif "@ha" in text or "@l" in text or "@h" in text:
-                        mask = 0xFFFF
-                    elif re.match(r"b\w*l?\s+(fn_|lbl_|gap_)", text) and not text.startswith("b."):
-                        mask = RELOC_MASKS["R_PPC_REL24"] if (word >> 26) == 18 else RELOC_MASKS["R_PPC_REL14"]
-                    out.append((word, mask, text))
+                        kind = "sda21"
+                    elif re.search(r"@(ha|h|l)\b", text):
+                        kind = "addr16"
+                    elif opcode in (16, 18) and ".L_" not in text:
+                        # A branch to a symbol rather than a local label
+                        kind = "rel24" if opcode == 18 else "rel14"
+                    out.append((word, kind, text))
     sys.exit(f"{name} not found in build/GNOE78/asm")
 
 
 def object_words(obj, symbol):
-    """(word, mask, text) for each instruction of a function in a compiled object."""
+    """(word, relocation kind or None, text) for each instruction of a compiled function."""
     dump = subprocess.run(
         [BIN / "powerpc-eabi-objdump", "-dr", "-M", "gekko", "--disassemble=" + symbol, obj],
         capture_output=True, text=True, check=True,
     ).stdout
-    out, relocs = [], {}
+    out, pending = [], []
     for line in dump.splitlines():
         m = re.match(r"\s+([0-9a-f]+):\s+((?:[0-9a-f]{2} ){4})\s*(.*)", line)
         if m:
-            out.append([int(m.group(1), 16), int(m.group(2).replace(" ", ""), 16), 0, m.group(3)])
+            out.append([int(m.group(1), 16), int(m.group(2).replace(" ", ""), 16), None, m.group(3)])
             continue
-        m = re.match(r"\s+([0-9a-f]+):\s+(R_PPC_\w+)\s+(.*)", line)
+        m = re.match(r"\s+([0-9a-f]+):\s+(R_PPC_\w+)\s+(\S+)", line)
         if m and out:
             off = int(m.group(1), 16) & ~3
-            for ins in out:
-                if ins[0] == off:
-                    ins[2] |= RELOC_MASKS.get(m.group(2), 0xFFFFFFFF)
-                    ins[3] += f"  <{m.group(3)}>"
+            ins = next((i for i in out if i[0] == off), None)
+            if ins is None:
+                continue
+            rtype, target = m.group(2), m.group(3)
+            ins[2] = RELOC_KINDS.get(rtype, rtype)
+            ins[3] += f"  <{target}>"
+            pending.append((ins, target))
     if not out:
         sys.exit(f"{symbol} not found in {obj}")
-    return [(w, mask, text) for _, w, mask, text in out]
+    # A branch to this section plus an offset that lands inside the function is a
+    # branch inside it: put the real distance in and compare it exactly. (One that
+    # lands outside is a call to another function in the file, and stays a relocation.)
+    start, end = out[0][0], out[-1][0] + 4
+    for ins, target in pending:
+        local = re.fullmatch(r"\.(?:text|vmtext)(?:\+0x([0-9a-f]+))?", target)
+        if ins[2] in ("rel14", "rel24") and local:
+            dest = int(local.group(1) or "0", 16)
+            if start <= dest < end:
+                field = KIND_MASKS[ins[2]]
+                ins[1] = (ins[1] & ~field) | ((dest - ins[0]) & field)
+                ins[2] = None
+    return [(w, kind, text) for _, w, kind, text in out]
 
 
 def compile_src(src, version, flags, out):
     cc = PRODG / version
     env = dict(os.environ, SN_NGC_PATH=str(cc))
     r = subprocess.run(
-        [WIBO, cc / "ngccc.exe", "-O2", *flags, "-c", src, "-o", out],
+        [WIBO, cc / "ngccc.exe", *DEFAULT_FLAGS, *flags, "-c", src, "-o", out],
         env=env, capture_output=True, text=True,
     )
     if r.returncode:
@@ -110,11 +136,17 @@ def compare(ours, theirs, verbose):
     for i in range(max(len(ours), len(theirs))):
         a = ours[i] if i < len(ours) else None
         b = theirs[i] if i < len(theirs) else None
-        same = a and b and (a[0] & ~(a[1] | b[1])) == (b[0] & ~(a[1] | b[1]))
+        mark = "!!"
+        same = False
+        if a and b and a[1] != b[1]:
+            mark = "~~"  # relocation on one side only, or of different kinds
+        elif a and b:
+            mask = KIND_MASKS.get(a[1], 0xFFFFFFFF) if a[1] else 0
+            same = (a[0] & ~mask) == (b[0] & ~mask)
         if not same:
             diffs += 1
             ok = False
-        rows.append(("  " if same else "!!") + f" {a[2] if a else '':<44} {b[2] if b else ''}")
+        rows.append(("  " if same else mark) + f" {a[2] if a else '':<44} {b[2] if b else ''}")
     if verbose:
         print(f"   {'compiled':<44} original")
         print("\n".join(rows))

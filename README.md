@@ -18,7 +18,8 @@ No game files are included. You need your own copy of the game.
 
 - The build splits the game into objects, relinks them with the original SN
   linker, and both `main.dol` and `vmtext.bin` come out byte-identical.
-- No source files yet: every function is still built from the original bytes.
+- Source files so far: `src/game/AApplication.cpp` (6 of its 50 functions match).
+  Everything else is still built from the original bytes.
 - The disc has no symbol map. Function names come from Ghidra's analysis
   (`fn_ADDRESS`) until they are named by hand.
 - Scope: the game and its Toshi engine. Nintendo's SDK and the middleware
@@ -32,9 +33,11 @@ uses Nintendo's VM library (virtual memory backed by the GameCube's ARAM) to map
 that file at address `0x7F004000` (`fn_800414E0` sets this up).
 
 The tools here expect one executable, so `tools/vmdol.py` makes a "combined" DOL:
-`main.dol` with `vmtext.bin` added as an extra text section, `.vmtext`. The whole
-build works on that file, and its last step splits the result back into
-`main.dol` and `vmtext.bin` and checks both.
+`main.dol` with `vmtext.bin` added as three extra sections: its code (`.vmtext`),
+and the GCC constructor and destructor lists at its end (`.ctors` at `0x7F314920`,
+`.dtors` at `0x7F315220`), which are data. The whole build works on that file,
+and its last step joins them back into `vmtext.bin`, rebuilds `main.dol`, and
+checks both.
 
 ## Building
 
@@ -62,7 +65,7 @@ build/GNOE78/vmtext.bin: OK
 
 ### Why a patched decomp-toolkit?
 
-`tools/dtk-prodg.patch` changes upstream dtk 1.9.1 in three ways:
+`tools/dtk-prodg.patch` changes upstream dtk 1.9.1 in four ways:
 
 - ProDG relocation analysis, from the
   [Sims: Bustin' Out decomp](https://github.com/daftblazer/bustin-out-decomp):
@@ -73,6 +76,8 @@ build/GNOE78/vmtext.bin: OK
   [Dragon Ball Z: Sagas decomp](https://github.com/thebabyhippo303/dbzsagas-decomp).
 - dtk's section alignment guess looped forever on the gap between `.vmtext`
   (`0x7F004000`) and `.init` (`0x80003100`). It now stops guessing at 4 KB.
+- GCC's constructor/destructor lists (`-1`, entries, `0`, then zero padding) are
+  recognized as `.ctors`/`.dtors`, so each source file gets its own entries.
 
 ## Running the rebuilt game
 

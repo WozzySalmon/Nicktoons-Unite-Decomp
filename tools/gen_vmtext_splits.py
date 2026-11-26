@@ -14,11 +14,15 @@ several original files: the marked file and any unmarked ones before it.
 Those edges have to be found by hand later.
 
 Everything after the last marker is middleware (Bink, FMOD with Ogg Vorbis,
-math helpers) and becomes one unit, lib/vmtext_libs.
+math helpers) and becomes one unit, lib/vmtext_libs. Not all middleware is
+there: the OPCODE collision library (around fn_7F251F84) is before the last
+marker, inside one of the game/ units.
 
 Usage: tools/gen_vmtext_splits.py [--write]
 Without --write, prints the units. With --write, replaces every unit that has a
 .vmtext range in splits.txt (dtk adds the .ctors/.dtors parts on its next run).
+A unit that already exists with the same start address keeps its name (for
+example game/AApplication.cpp); manual splits inside a generated range are lost.
 """
 import re
 import struct
@@ -87,6 +91,14 @@ def main():
         elif current is not None:
             current.append(line)
     kept = [b for b in blocks if not any(l.strip().startswith(".vmtext") for l in b[1:])]
+    # Names already given to units, by .vmtext start address
+    names = {}
+    for b in blocks:
+        for l in b[1:]:
+            m = re.match(r"\s*\.vmtext\s+start:0x([0-9A-Fa-f]+)", l)
+            if m:
+                names[int(m.group(1), 16)] = b[0].rstrip(":").split(":")[0].strip()
+    new_units = [(names.get(start, name), start, end) for name, start, end in new_units]
     out = []
     for block in kept:
         out += block + [""]

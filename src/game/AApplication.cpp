@@ -8,7 +8,10 @@ class TUnk80195F48 { public: ~TUnk80195F48(); };
 class TUnk80196104 { public: ~TUnk80196104(); };
 extern TUnk80195F48 *lbl_80195F48;
 extern TUnk80196104 *lbl_80196104;
-extern TINT lbl_800E86DC;
+// In .bss, not .sbss: bigger than 8 bytes, so it is not reached through r13.
+// Declared incomplete so the compiler doesn't use small-data addressing.
+class TUnk800E86DC;
+extern TUnk800E86DC lbl_800E86DC;
 
 AApplication g_oTheApp;
 
@@ -23,7 +26,7 @@ AApplication::AApplication()
     m_unk94 = 1;
 }
 
-TINT *GetUnk800E86DC()
+TUnk800E86DC *GetUnk800E86DC()
 {
     return &lbl_800E86DC;
 }
