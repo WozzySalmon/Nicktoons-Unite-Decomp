@@ -41,8 +41,15 @@ differences will. `configure.py` uses 3.7 (`PRODG_VERSION`) until then.
 
 ## Flags
 
-Only `-O2` is assumed so far. Things to test as functions get matched, based on
-the other ProDG GameCube decomps:
+Confirmed: `-O2` (`-O1` gives very different code). Small data is on by default:
+`-G0` breaks the match and `-G8` changes nothing, so it isn't passed. RTTI is off:
+slot 0 of every vtable is empty.
+
+Every function matched so far (`InitVM` from `initvm.c`, and `AApplication`'s
+constructor, destructor and static setup) matches with all five versions, so the
+version is still open. Run new matches with `tools/fncmp.py ... -v all`.
+
+Still to test as functions get matched, based on the other ProDG GameCube decomps:
 
 - `-G8` (small-data threshold). The game reaches small data through r13
   (`lwz r0, lbl@sda21(r0)`), and `.sdata2` is also addressed through r13.

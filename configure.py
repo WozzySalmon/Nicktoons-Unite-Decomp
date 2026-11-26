@@ -331,7 +331,14 @@ config.warn_missing_source = False
 # No source files yet: everything is still built from the original bytes.
 # Add objects here as units are split out in config/GNOE78/splits.txt, e.g.
 #   GameLib("game", [Object(NonMatching, "game/foo.c")]),
-config.libs = []
+config.libs = [
+    GameLib(
+        "game",
+        [
+            Object(NonMatching, "game/AApplication.cpp"),
+        ],
+    ),
+]
 
 
 # Optional callback to adjust link order. This can be used to add, remove, or reorder objects.

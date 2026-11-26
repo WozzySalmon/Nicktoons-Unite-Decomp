@@ -5,7 +5,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 FN="$1"; shift
-FILE=$(grep -l "^\.fn $FN," build/GNOE78/asm/*.s | head -1)
+FILE=$(grep -rl --include=*.s "^\.fn $FN," build/GNOE78/asm | head -1)
 [ -n "$FILE" ] || { echo "$FN not found in build/GNOE78/asm" >&2; exit 1; }
 TMP=$(mktemp --suffix=.s)
 trap 'rm -f "$TMP"' EXIT

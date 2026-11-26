@@ -15,6 +15,34 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
   `SN_NGC_PATH=build/compilers/ProDG/3.7 build/tools/wibo build/compilers/ProDG/3.7/ngccc.exe -O2 -c x.cpp -o x.o`,
   then `build/binutils/powerpc-eabi-objdump -d x.o`.
 
+## Decompiling a function
+
+1. Find what it does: `tools/strrefs.py build/GNOE78/asm/game/UNIT.s` lists the
+   strings each function uses. OpenBarnyard (`/root/tools/OpenBarnyard`, Barnyard on
+   Toshi 2.0) has the same class names (`AApplication`, `TApplication`, `T*`/`A*`).
+2. Draft: `tools/m2c.sh fn_7FXXXXXX`.
+3. Write it in `src/game/UNIT.cpp`, headers in `include/`. Unknown classes and globals
+   keep address names (`TUnk7F29FFB4`, `lbl_800E86DC`) so they still link.
+4. Compare: `tools/fncmp.py src/game/UNIT.cpp MANGLED_NAME fn_7FXXXXXX` (add `-v all` to
+   try every ProDG version, `-q` for one line). It masks linker-filled fields.
+5. When it matches, rename the function in `config/GNOE78/symbols.txt` to its mangled
+   name (objdiff pairs functions by name), then `ninja` must still print both `OK`s
+   and the progress line counts it.
+
+GCC 2.95 (ProDG) C++ rules seen so far:
+- The vtable pointer sits after the data of the first class with virtual functions
+  (`TApplication` has 6 words, so it is at 0x18), not at offset 0.
+- Mangling: constructor `__12AApplication`, destructor `_._12AApplication`, vtable
+  `_vt.12AApplication`, method `Name__12AApplicationFv`, plain `Name__Fv`.
+- Destructors take an "in-charge" flag: 2 = destroy only, 3 = destroy and free.
+  `delete p;` on a class with a destructor becomes `if (p) p->~T(3)`.
+- A file-scope object `AApplication g_oTheApp;` makes GCC emit
+  `__static_initialization_and_destruction_0` and `_GLOBAL_.I/.D.<first symbol>`.
+- Members are initialized in declaration order; write them in the initializer list,
+  one member per word, not as an array loop.
+- Parameter types change argument setup order: Nintendo SDK calls matched only with
+  the SDK's `u32` parameters, not with pointers.
+
 ## Layout of the binary
 
 - `.vmtext` (`0x7F004000`, 3.2 MB): `files/vmtext.bin`, most of the game and engine

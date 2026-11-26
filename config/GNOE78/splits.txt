@@ -11,7 +11,7 @@ Sections:
 	.sbss       type:bss align:4
 	.sdata2     type:rodata align:32
 
-game/Unk7F004000.cpp:
+game/AApplication.cpp:
 	.vmtext     start:0x7F004000 end:0x7F0063EC
 	.ctors      start:0x7F314924 end:0x7F314928
 	.dtors      start:0x7F315224 end:0x7F315228
