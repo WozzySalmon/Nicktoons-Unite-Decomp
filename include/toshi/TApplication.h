@@ -2,6 +2,7 @@
 #define TOSHI_TAPPLICATION_H
 
 #include "toshi/Defines.h"
+#include "toshi/TMemory.h"
 
 // Toshi's application base class. Constructor fn_7F28E1AC, destructor fn_7F28E200.
 // GCC 2.95 puts the vtable pointer after the data of the first class with virtual
@@ -10,6 +11,9 @@ class TApplication {
 public:
     TApplication();
     virtual ~TApplication();
+    virtual TBOOL OnCreate(TINT argc, TCHAR **argv); // fn_7F28E360
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual TBOOL OnDestroy();
 
     TINT m_unk00[6]; // 0x00
     // 0x18: vtable pointer

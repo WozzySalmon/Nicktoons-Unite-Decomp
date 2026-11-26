@@ -66,7 +66,12 @@ public:
 
 // Globals from other files, not identified yet.
 class TUnk80195F48 { public: ~TUnk80195F48(); };
-class TUnk80196104 { public: ~TUnk80196104(); };
+class TUnk80196104 { // 0xC bytes; its constructor (fn_7F2AF70C) sets lbl_80196104
+public:
+    TUnk80196104(void (*a_fnExit)());
+    ~TUnk80196104();
+    TINT m_unk00[0xC / 4];
+};
 extern TUnk80195F48 *lbl_80195F48;
 extern TUnk80196104 *lbl_80196104;
 // In .bss, not .sbss: bigger than 8 bytes, so it is not reached through r13.
@@ -74,12 +79,48 @@ extern TUnk80196104 *lbl_80196104;
 class TUnk800E86DC;
 extern TUnk800E86DC lbl_800E86DC;
 
+// Used by AApplication::OnCreate.
+extern "C" {
+void fn_7F28E518(const TCHAR *a_szFormat, ...); // debug printf
+void fn_7F00668C(TINT);
+void fn_7F00606C(const TCHAR *a_szStep, TINT); // prints a startup step
+void fn_7F263F70(void);
+void fn_7F2BA7A4(TINT);
+TBOOL fn_7F2ADC30(void);
+void fn_7F05A864(void *);
+}
+extern TINT lbl_801958BC;
+extern TUnk800E86DC *(*lbl_801960A8)();
+extern TUnk800E86DC *(*lbl_801960B0)();
+extern void *lbl_80195874;
+
+class TUnk7F246144 { public: TUnk7F246144(); TINT m_unk00[0x18 / 4]; };
+class TUnk7F05A498 { public: TUnk7F05A498(); TINT m_unk00[0x1C / 4]; };
+
+class TUnk8012EE90;
+extern TUnk8012EE90 lbl_8012EE90;
+extern "C" void fn_7F29435C(TUnk8012EE90 *, TINT, TINT, TBOOL (*)(void *), TINT);
+
+class TUnk7F038FFC { // 0x30 bytes
+public:
+    TUnk7F038FFC(TINT a_iUnk);
+    TINT m_unk00[0x30 / 4];
+};
+class TUnk7F2BA68C { // made by fn_7F2BA7A4, kept in lbl_80196140
+public:
+    void SetUnk00(TUnk7F038FFC *a_pUnk); // fn_7F2BA828
+};
+extern TUnk7F2BA68C *lbl_80196140;
+
+void AApplicationExit();
+TUnk800E86DC *GetUnk800E86DC();
+
 AApplication g_oTheApp;
 
 AApplication::AApplication()
-    : m_unk1C(0), m_unk20(0), m_unk24(0), m_unk28(0), m_unk2C(0), m_unk30(0), m_unk34(0),
+    : m_unk1C(0), m_pUnk20(0), m_pUnk24(0), m_unk28(0), m_unk2C(0), m_unk30(0), m_unk34(0),
       m_unk38(0), m_unk3C(0), m_unk40(0), m_unk44(0), m_pUnk48(0), m_unk4C(0), m_unk50(0),
-      m_pUnk54(0), m_pUnk58(0), m_unk5C(0), m_unk60(0), m_unk64(0), m_unk68(0), m_unk6C(0),
+      m_pUnk54(0), m_pUnk58(0), m_pUnk5C(0), m_unk60(0), m_unk64(0), m_unk68(0), m_unk6C(0),
       m_unk70(-1), m_unk74(0), m_unk78(0), m_unk7C(0), m_unk80(0.25f),
       m_unk88(0), m_unk8C(-1), m_unk90(-1), m_unk94(0), m_unk98(0), m_unk9C(0), m_unkA0(0),
       m_unkA4(0), m_unkB0(0), m_unkBC(0), m_unkC0(-1), m_pUnkD0(0)
@@ -96,6 +137,53 @@ AApplication::~AApplication()
 {
     delete lbl_80195F48;
     delete lbl_80196104;
+}
+
+TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
+{
+    new TUnk80196104(AApplicationExit);
+    ParseCommandLine(argc, argv);
+    fn_7F28E518("Starting Nicktoons...\n");
+    lbl_801958BC = 1;
+    fn_7F00668C(2);
+    fn_7F00668C(0);
+    lbl_801960A8 = GetUnk800E86DC;
+    lbl_801960B0 = GetUnk800E86DC;
+
+    fn_7F00606C("1", 0);
+    if (!CreateUnk59C4())
+        return TFALSE;
+    fn_7F00606C("2", 0);
+    if (!CreateUnk5A60())
+        return TFALSE;
+    fn_7F00606C("3", 0);
+    if (!CallbackAB4())
+        return TFALSE;
+    fn_7F00606C("4", 0);
+
+    m_pUnk24 = new TUnk7F055728;
+    if (!m_pUnk24->Init())
+        return TFALSE;
+    new TUnk7F246144;
+    fn_7F29435C(&lbl_8012EE90, 0, 0, CallbackF98, 0);
+    fn_7F263F70();
+    fn_7F2BA7A4(0x20);
+    fn_7F2ADC30();
+    if (!m_pUnk24->Unk55CD0())
+        return TFALSE;
+    fn_7F00606C("7", 0);
+
+    m_pUnk5C = new TUnk7F035CA8;
+    if (!m_pUnk5C->Init())
+        return TFALSE;
+    fn_7F00606C("8", 0);
+    lbl_80196140->SetUnk00(new TUnk7F038FFC(m_pUnk5C->m_unk34));
+    new TUnk7F05A498;
+    fn_7F05A864(lbl_80195874);
+    fn_7F00606C("9", 0);
+
+    m_pUnk20 = new TUnk7F013380;
+    return TApplication::OnCreate(argc, argv);
 }
 
 // fn_7F004E14
