@@ -26,7 +26,7 @@ No game files are included. You need your own copy of the game.
 
 ## The unusual part: vmtext.bin
 
-`main.dol` holds only about 1,070 functions (startup, Nintendo SDK, FMOD, some
+`main.dol` holds only about 1,070 functions (startup, libsn, Nintendo SDK, some
 engine code). About 13,500 more are in `files/vmtext.bin`. At startup the game
 uses Nintendo's VM library (virtual memory backed by the GameCube's ARAM) to map
 that file at address `0x7F004000` (`fn_800414E0` sets this up).

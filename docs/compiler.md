@@ -14,7 +14,9 @@
   `Z:/Toshi/Source/TRender/TGFX_GC.c`), so some startup and engine files are C.
 - **Nintendo's SDK** (OS, GX, DVD, VM, and so on, in `main.dol`) was built by
   Nintendo with Metrowerks CodeWarrior. Other ProDG decomps found the same.
-- FMOD (`C:/pc/src/sound/fmod/...`) and Bink came as prebuilt libraries.
+- FMOD (`C:/pc/src/sound/fmod/...`, with Ogg Vorbis), Bink and OPCODE (a collision
+  library) came as prebuilt libraries. Their code is near the end of `.vmtext`, not in
+  `main.dol`; see the Scope section of `CLAUDE.md`.
 
 ## Which ProDG version
 
