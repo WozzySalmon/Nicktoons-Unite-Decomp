@@ -19,8 +19,6 @@ void fn_7F241110(void *);
 void fn_8003B4C8(TINT *, TINT);
 void fn_8003A67C(void);
 void fn_80041F0C(void);
-void fn_7F012120(void *);
-TINT fn_7F015754(void *);
 TINT fn_7F245788(void);
 void fn_7F2AF5D0(void *, TINT);
 void fn_7F006748(TINT);
@@ -30,18 +28,8 @@ void fn_7F2940F0(void *);
 extern void *lbl_80196100;
 extern TBOOL (*lbl_801960F0)(TUnk7F2458BC *);
 
-// Returned by the first virtual function below; fn_7F29417C compares it with a string.
-// A 0x30-byte global object (in .bss) the result is compared with.
-class TUnk8012DB68;
-extern TUnk8012DB68 lbl_8012DB68;
-inline TUnk8012DB68 *GetUnk8012DB68() { return &lbl_8012DB68; }
-
-class TUnk7F29417C {
-public:
-    TINT Compare(TUnk8012DB68 *a_pOther); // fn_7F29417C
-};
-extern "C" TINT fn_7F29417C(TUnk7F29417C *, TUnk8012DB68 *);
-inline TINT TUnk7F29417C::Compare(TUnk8012DB68 *a_pOther) { return fn_7F29417C(this, a_pOther); }
+// The class object (a TClass, 0x30 bytes in .bss) of the object Shutdown checks for.
+extern TClass lbl_8012DB68;
 
 class TUnk80195678 {
 public:
@@ -585,7 +573,7 @@ void AApplicationExit()
 void AApplication::Shutdown(TBOOL a_bUnk)
 {
     if (TUnk7F0115C4::IsSingletonCreated()) {
-        if (TUnk7F0115C4::ms_pSingleton->GetUnk()->Unk1()->Compare(GetUnk8012DB68()) == 1)
+        if (TUnk7F0115C4::ms_pSingleton->GetUnk()->IsA(&lbl_8012DB68) == TTRUE)
             fn_7F241110(TUnk7F0115C4::ms_pSingleton->GetUnk());
     }
     fn_8003A4B4();
@@ -800,10 +788,11 @@ TBOOL AApplication::OnDestroy()
 // fn_7F0058C0
 TBOOL AApplication::IsUnkReady()
 {
-    fn_7F012120(m_pUnk58);
-    bool bUnk48 = m_pUnk48->Unk6();
-    bool bUnk54 = fn_7F015754(m_pUnk54);
-    return bUnk48 & bUnk54;
+    m_pUnk58->Unk7F012120();
+    bool bResult = true;
+    bResult &= m_pUnk48->IsReady();
+    bResult &= m_pUnk54->IsReady();
+    return bResult;
 }
 
 // fn_7F00594C

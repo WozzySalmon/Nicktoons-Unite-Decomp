@@ -50,7 +50,7 @@ public:
     virtual ~TUnk7F03AE80Base();
     virtual TBOOL Init();
     virtual void Unk5();
-    virtual TINT Unk6();
+    virtual bool IsReady();
     virtual void Unk7();
     virtual void Update(TFLOAT a_fDeltaTime);
     virtual void Unk9();
@@ -65,11 +65,20 @@ public:
     TINT m_unk04[(0xAAF60 - 4) / 4];
 };
 
-// Returned by TUnk7F0115C4::GetUnk.
-class TUnk7F29417C;
+// Toshi's run-time type information (as in OpenBarnyard): every TObject has a
+// virtual GetClass, and TClass::IsA checks a class against another.
+class TClass {
+public:
+    TBOOL IsA(TClass *a_pClass); // fn_7F29417C
+    TINT m_unk00[0x30 / 4];
+};
+
+// Returned by TUnk7F0115C4::GetUnk. A Toshi TObject (GetClass is its first virtual).
 class TUnk7F011E50Object {
 public:
-    virtual TUnk7F29417C *Unk1();
+    TBOOL IsA(TClass *a_pClass) { return GetClass()->IsA(a_pClass); }
+
+    virtual TClass *GetClass();
     virtual void Unk2();
     virtual void Unk3();
     virtual void Unk4();
@@ -92,6 +101,7 @@ public:
     TBOOL Init();                     // fn_7F0116BC
     void Update(TFLOAT a_fDeltaTime); // fn_7F01170C
     void Unk7F011918(void *a_pUnk);   // fn_7F011918
+    void Unk7F012120();               // fn_7F012120
     void Unk7F0117E8();               // fn_7F0117E8
     void Shutdown();                  // fn_7F011FD0
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
@@ -106,6 +116,7 @@ public:
     TUnk7F0154C0();
     void Shutdown();                  // fn_7F015524
     TBOOL Init();                     // fn_7F01551C
+    bool IsReady();                   // fn_7F015754
     void Update(TFLOAT a_fDeltaTime); // fn_7F0155D8
     TINT m_unk00[3];
     virtual ~TUnk7F0154C0();
