@@ -4,6 +4,8 @@
 #include "toshi/TApplication.h"
 #include "toshi/TString8.h"
 
+class AApplication;
+
 // Classes not identified yet are named after their constructor's address
 // (TUnk7F03AE80), or after their instance pointer for singletons. A comment
 // "vtable at 0xNN" means GCC 2.95 puts the vtable pointer there, after the data.
@@ -12,30 +14,55 @@ class TUnk7F28E854 { // at AApplication+0xD4. Destructor fn_7F28E874.
 public:
     TUnk7F28E854();
     ~TUnk7F28E854();
+    void Unk7F28E8B4(void *a_pEmitter, AApplication *a_pApp,
+                     TBOOL (*a_fnCallback)(AApplication *, void *, bool *), TINT a_iUnk); // fn_7F28E8B4
     void Unk7F28E8EC(); // fn_7F28E8EC
     TINT m_unk;
 };
 
-class TUnk7F2458BC { // 0x460 bytes, at AApplication+0xD0; flags at 0x40, vtable at 0x48
+class TUnk7F2458BCBase { // vtable at 0x48
 public:
-    TINT m_unk00[16];
+    TINT m_unk00[11];
+    TINT m_unk2C;
+    TINT m_unk30;
+    TINT m_unk34[3];
     TUINT m_uiFlags; // 0x40
     TINT m_unk44;
-    virtual ~TUnk7F2458BC();
+    virtual ~TUnk7F2458BCBase();
+
+    void SetUnk2C30(TINT a_iUnk2C, TINT a_iUnk30)
+    {
+        m_unk2C = a_iUnk2C;
+        m_unk30 = a_iUnk30;
+    }
+};
+class TUnk7F2458BC : public TUnk7F2458BCBase { // 0x460 bytes, at AApplication+0xD0
+public:
+    TUnk7F2458BC();
+    TINT m_unk4C[(0x460 - 0x4C) / 4];
 };
 
-class TUnk7F03AE80 { // 0xAAF60 bytes, at AApplication+0x48; vtable at 0
+class TPString8;
+class TUnk7F03AE80Base { // vtable at 0, so the data is in the derived class
 public:
     virtual void Unk1();
     virtual void Unk2();
-    virtual ~TUnk7F03AE80();
-    virtual void Unk4();
+    virtual ~TUnk7F03AE80Base();
+    virtual TBOOL Init();
     virtual void Unk5();
     virtual TINT Unk6();
     virtual void Unk7();
     virtual void Update(TFLOAT a_fDeltaTime);
     virtual void Unk9();
     virtual void Shutdown();
+};
+class TUnk7F03AE80 : public TUnk7F03AE80Base { // 0xAAF60 bytes, at AApplication+0x48
+public:
+    TUnk7F03AE80();
+    void Unk7F03D4A4(const TPString8 &a_rName, TFLOAT a_fUnk, TFLOAT a_fUnk2); // fn_7F03D4A4
+    void Unk7F03FD24(TINT a_iUnk); // fn_7F03FD24
+    void Unk7F040F0C(TINT a_iUnk); // fn_7F040F0C
+    TINT m_unk04[(0xAAF60 - 4) / 4];
 };
 
 // Returned by TUnk7F0115C4::GetUnk.
@@ -60,8 +87,11 @@ public:
 
 class TUnk7F0115C4 { // 0x64 bytes, at AApplication+0x58; vtable at 0x60
 public:
+    TUnk7F0115C4();
     TUnk7F011E50Object *GetUnk();      // fn_7F011E50
+    TBOOL Init();                     // fn_7F0116BC
     void Update(TFLOAT a_fDeltaTime); // fn_7F01170C
+    void Unk7F011918(void *a_pUnk);   // fn_7F011918
     void Unk7F0117E8();               // fn_7F0117E8
     void Shutdown();                  // fn_7F011FD0
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
@@ -73,77 +103,113 @@ public:
 
 class TUnk7F0154C0 { // 0x10 bytes, at AApplication+0x54; vtable at 0xC
 public:
-    void Update(TFLOAT a_fDeltaTime); // fn_7F0155D8
+    TUnk7F0154C0();
     void Shutdown();                  // fn_7F015524
+    TBOOL Init();                     // fn_7F01551C
+    void Update(TFLOAT a_fDeltaTime); // fn_7F0155D8
     TINT m_unk00[3];
     virtual ~TUnk7F0154C0();
 };
 class TUnk7F02FA7C { // 0xC bytes, at AApplication+0x28
 public:
+    TUnk7F02FA7C();
     ~TUnk7F02FA7C();                  // fn_7F02FA98
+    TBOOL Init();                     // fn_7F02FAC8
     void Update(TFLOAT a_fDeltaTime); // fn_7F02FB6C
     void Shutdown();                  // fn_7F02FBFC
+    TINT m_unk00[0xC / 4];
 };
 class TUnk7F02F338 { // 0x410 bytes, at AApplication+0x2C; vtable at 0x40C
 public:
+    TUnk7F02F338();
     void Update(TFLOAT a_fDeltaTime); // fn_7F02F408
     TINT m_unk00[0x40C / 4];
     virtual ~TUnk7F02F338();
 };
 class TUnk7F21C7A0 { // 0x160 bytes, at AApplication+0x30
 public:
+    TUnk7F21C7A0();
     ~TUnk7F21C7A0();                  // fn_7F21CD4C
+    void Unk7F21EAB0();               // fn_7F21EAB0
     void Shutdown();                  // fn_7F21F254
     void Update(TFLOAT a_fDeltaTime); // fn_7F21F4C8
+    TINT m_unk00[0x160 / 4];
 };
 class TUnk7F01FCE8 { // 0x38 bytes, at AApplication+0x34
 public:
+    TUnk7F01FCE8();
     ~TUnk7F01FCE8();                  // fn_7F01FD68
+    TBOOL Init();                     // fn_7F01FE30
     void Shutdown();                  // fn_7F01FE38
     void Update(TFLOAT a_fDeltaTime); // fn_7F01FE3C
+    TINT m_unk00[0x38 / 4];
 };
-class TUnk7F0069BC { // 0x9C bytes, at AApplication+0x38; vtable at 0
+class TUnk7F0069BCBase { // vtable at 0, so the data is in the derived class
 public:
     virtual void Unk1();
     virtual void Unk2();
-    virtual ~TUnk7F0069BC();
+    virtual ~TUnk7F0069BCBase();
 };
-class TUnk7F028A38 { // 0xFC bytes, at AApplication+0x3C; vtable at 0
+class TUnk7F0069BC : public TUnk7F0069BCBase { // 0x9C bytes, at AApplication+0x38
+public:
+    TUnk7F0069BC();
+    TINT m_unk04[(0x9C - 4) / 4];
+};
+class TUnk7F028A38Base { // vtable at 0, so the data is in the derived class
 public:
     virtual void Unk1();
     virtual void Unk2();
-    virtual ~TUnk7F028A38();
+    virtual ~TUnk7F028A38Base();
+};
+class TUnk7F028A38 : public TUnk7F028A38Base { // 0xFC bytes, at AApplication+0x3C
+public:
+    TUnk7F028A38();
+    TINT m_unk04[(0xFC - 4) / 4];
 };
 class TUnk7F05EF50 { // 0x24 bytes, at AApplication+0x40
 public:
+    TUnk7F05EF50();
     ~TUnk7F05EF50(); // fn_7F05EFD4
+    TINT m_unk00[0x24 / 4];
 };
-class TUnk7F0751A8 { // 0x16030 bytes, at AApplication+0x44; vtable at 0
+class TUnk7F0751A8Base { // vtable at 0, so the data is in the derived class
 public:
     virtual void Unk1();
     virtual void Unk2();
-    virtual ~TUnk7F0751A8();
+    virtual ~TUnk7F0751A8Base();
+};
+class TUnk7F0751A8 : public TUnk7F0751A8Base { // 0x16030 bytes, at AApplication+0x44
+public:
+    TUnk7F0751A8();
+    TINT m_unk04[(0x16030 - 4) / 4];
 };
 class TUnk7F039648 { // 0x38 bytes, at AApplication+0x4C; vtable at 0x34
 public:
+    TUnk7F039648();
     TINT m_unk00[0x34 / 4];
     virtual ~TUnk7F039648();
 };
 class TUnk7F02132C { // 0x20 bytes, at AApplication+0x50
 public:
+    TUnk7F02132C();
     ~TUnk7F02132C();                  // fn_7F021360
+    TBOOL Init(const TCHAR *a_szFile); // fn_7F0213B4
     void Shutdown();                  // fn_7F021430
     void Update(TFLOAT a_fDeltaTime); // fn_7F021A80
+    TINT m_unk00[0x20 / 4];
 };
 class TUnk7F0274D8 { // 0x70 bytes, at AApplication+0x60; vtable at 0x6C
 public:
-    void Update(TFLOAT a_fDeltaTime); // fn_7F0277D4
+    TUnk7F0274D8();
+    TBOOL Init();                     // fn_7F0276E4
     void Shutdown();                  // fn_7F02779C
+    void Update(TFLOAT a_fDeltaTime); // fn_7F0277D4
     TINT m_unk00[0x6C / 4];
     virtual ~TUnk7F0274D8();
 };
 class TUnk7F0516D4 { // made by fn_7F0516D4, at AApplication+0x64; vtable at 0x20
 public:
+    static TUnk7F0516D4 *Create(); // fn_7F0516D4
     TINT m_unk00[8];
     virtual ~TUnk7F0516D4();
     virtual void Unk2();
@@ -157,15 +223,30 @@ public:
     virtual void Unk10();
     virtual void Unk11();
     virtual void Update(TFLOAT a_fDeltaTime);
-    virtual void Unk13();
+    virtual TBOOL Init();
     virtual void Shutdown();
+};
+struct TUnk7F240314_C0 {
+    TFLOAT m_fUnk0;
+    TFLOAT m_fUnk4;
+    TINT Unk7F240914(); // fn_7F240914
+};
+class TUnk7F240314_C {
+public:
+    TINT m_unk00[0xC0 / 4];
+    TUnk7F240314_C0 m_oUnkC0;
 };
 class TUnk7F240314 { // 0x10 bytes, at AApplication+0x68
 public:
+    TUnk7F240314(TINT a_iUnk, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4);
     ~TUnk7F240314(); // fn_7F2403BC
+    TINT m_unk00[3];
+    TUnk7F240314_C *m_pUnkC;
 };
-class TUnkApp6C { // 0x38 bytes, at AApplication+0x6C; freed without a destructor
+class TUnk7F2402AC { // 0x38 bytes, at AApplication+0x6C; freed without a destructor
 public:
+    TUnk7F2402AC() { Init(); }
+    void Init(); // fn_7F2402AC
     TINT m_unk00[0x38 / 4];
 };
 
@@ -224,7 +305,7 @@ public:
     TBOOL GetUnkD0Flag();
 
     TBOOL CallbackAB4();
-    static TBOOL CallbackABC();
+    TBOOL CallbackABC();
     TBOOL CallbackAF8();
     static TBOOL OnUnk7CEvent(AApplication *a_pApp, void *a_pUnk, bool *a_pData);
     static TBOOL CallbackF98(void *a_pUnk);
@@ -249,7 +330,7 @@ public:
     TUnk7F0274D8 *m_pUnk60;
     TUnk7F0516D4 *m_pUnk64;
     TUnk7F240314 *m_pUnk68;
-    TUnkApp6C *m_pUnk6C;
+    TUnk7F2402AC *m_pUnk6C;
     TINT m_unk70;
     TINT m_unk74, m_unk78, m_unk7C;
     TFLOAT m_unk80;  // the longest frame time OnUpdate passes on

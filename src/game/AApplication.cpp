@@ -2,6 +2,7 @@
 // Not all functions are decompiled yet; see config/GNOE78/symbols.txt.
 
 #include "game/AApplication.h"
+#include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
 
 // Functions from other files, not identified yet. C names, so they link to the
@@ -106,8 +107,14 @@ public:
     TUnk7F038FFC(TINT a_iUnk);
     TINT m_unk20[4];
 };
+class TUnk7F2AC354 {
+public:
+    void Unk7F2AC354(TUnk7F2458BC *a_pUnk); // fn_7F2AC354
+};
 class TUnk7F2BA68C { // made by fn_7F2BA7A4, kept in lbl_80196140
 public:
+    TUnk7F038FFC *m_pUnk00;
+    TUnk7F2AC354 *m_pUnk04;
     void SetUnk00(TUnk7F038FFC *a_pUnk); // fn_7F2BA828
     TUnk7F038FFC *GetUnk00();            // fn_7F2BA830
     void Update(TFLOAT a_fDeltaTime);    // fn_7F2BA838
@@ -119,11 +126,17 @@ class TUnk80195FFC { public: void Unk7F28E61C(); }; // fn_7F28E61C
 extern TUnk80195FFC *lbl_80195FFC;
 class TUnk8019606C_10 {
 public:
+    void Unk7F295DE0(); // fn_7F295DE0
     void Unk7F29581C(); // fn_7F29581C
     TINT m_unk00[7];
     TFLOAT m_fUnk1C;
 };
-class TUnk8019606C { public: TINT m_unk00[4]; TUnk8019606C_10 *m_pUnk10; };
+class TUnk8019606C {
+public:
+    TINT m_unk00;
+    TINT m_unk04[3]; // 0x4: passed to TUnk7F28E854::Unk7F28E8B4
+    TUnk8019606C_10 *m_pUnk10;
+};
 extern TUnk8019606C *lbl_8019606C;
 
 #define UNK_SINGLETON_STATICS(NAME)                                       \
@@ -208,14 +221,101 @@ void fn_7F06269C(void);
 extern TINT lbl_80195B18;
 extern TINT lbl_80195B1C;
 
+// Used by AApplication::InitApp.
+class TUnk7F043640 { // vtable at 0x30
+public:
+    static TUnk7F043640 *Find(const TPString8 &a_rName); // fn_7F043640
+    TINT m_unk00[0x30 / 4];
+    virtual TBOOL Unk1();
+};
+class TUnk80195730 { // the sound manager?
+public:
+    void Load(const TCHAR *a_szFile);     // fn_7F03C948
+    void Unk7F03E3F4(TUnk7F043640 *a_pUnk); // fn_7F03E3F4
+    UNK_SINGLETON_STATICS(TUnk80195730);
+};
+class TUnk801956AC {
+public:
+    void Unk7F028C7C(); // fn_7F028C7C
+    UNK_SINGLETON_STATICS(TUnk801956AC);
+};
+#define UNK_NEW_CLASS(NAME, SIZE) \
+    class NAME {                  \
+    public:                       \
+        NAME();                   \
+        TINT m_unk00[SIZE / 4];   \
+    }
+UNK_NEW_CLASS(TUnk7F194E2C, 0x520);
+UNK_NEW_CLASS(TUnk7F1C5420, 0xC);
+UNK_NEW_CLASS(TUnk7F1C76B4, 0x28);
+UNK_NEW_CLASS(TUnk7F23EF68, 0x418);
+UNK_NEW_CLASS(TUnk7F02E34C, 0xF4);
+UNK_NEW_CLASS(TUnk7F026E40, 0x38);
+UNK_NEW_CLASS(TUnk7F205A24, 0x44);
+UNK_NEW_CLASS(TUnk7F039DC4, 0x48);
+extern TMemoryHeap *lbl_800E86D0[];
+extern TINT lbl_80195B20;
+extern "C" {
+void fn_7F07496C(void);
+void fn_7F006B28(TINT *, TINT *, TINT);
+void fn_7F015224(void);
+void fn_7F2ADC3C(const TCHAR *a_szFile);
+void fn_7F2AEBC4(const TCHAR *a_szFile);
+void fn_7F02FE88(void);
+void fn_7F2A1498(TINT a_iMilliseconds); // sleep?
+}
+
+// The object InitApp makes last. Its class is defined in this file: the
+// vtable (0x80042AF0) and two of its functions (fn_7F006340, fn_7F006370) are here.
+class TUnk7F240BBCBase { // vtable at 0
+public:
+    virtual void Unk1();
+    virtual ~TUnk7F240BBCBase();
+    virtual void Unk3();
+    virtual void Unk4();
+    virtual void Unk5();
+    virtual void Unk6();
+    virtual void Unk7();
+    virtual void Unk8();
+    virtual void Unk9();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+};
+class TUnk7F240BBC : public TUnk7F240BBCBase {
+public:
+    TUnk7F240BBC(TUnk7F240314 *a_pUnk, TINT a_iUnk); // fn_7F240BBC
+    TINT m_unk04[(0xAC - 4) / 4];
+};
+class AUnk80042AF0 : public TUnk7F240BBC { // 0xAC bytes
+public:
+    AUnk80042AF0() : TUnk7F240BBC(g_oTheApp.m_pUnk68, 1) {}
+};
+
 void AApplicationExit();
 TUnk800E86DC *GetUnk800E86DC();
 void PrintMemInfo(const TCHAR *a_szName, TMemoryHeap *a_pMemBlock);
 
 // Used by AApplication::CreateUnk59C4, which loads data\strpool.dat.
-class TUnk7F29E4F0 { // 0x30 bytes
+class TPString8Pool { // 0x30 bytes; loaded from data\\strpool.dat
 public:
-    TUnk7F29E4F0(const TCHAR *a_szFile, TINT a_iUnk, TINT a_iUnk2, TUnk800E86DC *a_pUnk, TINT a_iUnk3);
+    TPString8Pool(const TCHAR *a_szFile, TINT a_iUnk, TINT a_iUnk2, TUnk800E86DC *a_pUnk, TINT a_iUnk3);
     void Unk7F29F190(); // fn_7F29F190
     TINT m_unk00[0x30 / 4];
 };
@@ -224,9 +324,10 @@ public:
     TUnk7F29DA70(TUnk800E86DC *a_pUnk);
     TINT m_unk00[0x1C / 4];
 };
-class TUnk80196050 {
+class TUnk80196050 { // Toshi's TUtil?
 public:
-    void Unk7F295F98(TUnk7F29E4F0 *a_pUnk); // fn_7F295F98
+    static TPString8Pool *GetTPStringPool(); // fn_7F295FB0: returns lbl_80196050->m_unk4
+    void Unk7F295F98(TPString8Pool *a_pUnk); // fn_7F295F98
     void Unk7F295FA4(TUnk7F29DA70 *a_pUnk); // fn_7F295FA4
 };
 extern TUnk80196050 *lbl_80196050;
@@ -312,6 +413,166 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
 
     m_pUnk20 = new TUnk7F013380;
     return TApplication::OnCreate(argc, argv);
+}
+
+// fn_7F004424
+void AApplication::InitApp()
+{
+    fn_7F00668C(1);
+    m_pUnk48 = new TUnk7F03AE80;
+    if (!m_pUnk48->Init())
+        return;
+
+    PrintMemInfo("sound_pre_load", TNULL);
+    m_pUnk20->Update(0.0f);
+    TUnk80195730::GetSingleton()->Load("Data/Sound/Sound.trb");
+    PrintMemInfo("sound_post_load", TNULL);
+    m_pUnk20->Update(0.0f);
+    m_pUnk4C = new TUnk7F039648;
+    PrintMemInfo("sound_block", lbl_800E86D0[1]);
+    fn_7F07496C();
+    m_pUnk6C = new TUnk7F2402AC;
+    m_pUnk68 = new TUnk7F240314(0x2000, 0x20, 0x2040, 0);
+    m_pUnk48->Unk7F03FD24(g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.Unk7F240914());
+    m_pUnk48->Unk7F040F0C(0xFF);
+    {
+        TUnk7F03AE80 *pUnk = m_pUnk48;
+        TPString8 oName;
+        oName.Create(TUnk80196050::GetTPStringPool(), "Music");
+        pUnk->Unk7F03D4A4(oName, m_pUnk68->m_pUnkC->m_oUnkC0.m_fUnk4, 0.0f);
+    }
+    TFLOAT fUnk = m_pUnk68->m_pUnkC->m_oUnkC0.m_fUnk0;
+    {
+        TUnk7F03AE80 *pUnk = m_pUnk48;
+        TPString8 oName;
+        oName.Create(TUnk80196050::GetTPStringPool(), "GUI");
+        pUnk->Unk7F03D4A4(oName, fUnk, 0.0f);
+    }
+    {
+        TUnk7F03AE80 *pUnk = m_pUnk48;
+        TPString8 oName;
+        oName.Create(TUnk80196050::GetTPStringPool(), "VO");
+        pUnk->Unk7F03D4A4(oName, fUnk, 0.0f);
+    }
+    {
+        TUnk7F03AE80 *pUnk = m_pUnk48;
+        TPString8 oName;
+        oName.Create(TUnk80196050::GetTPStringPool(), "InGame");
+        pUnk->Unk7F03D4A4(oName, fUnk, 0.0f);
+    }
+    new TUnk7F194E2C;
+    PrintMemInfo("10", TNULL);
+    m_pUnk20->Update(0.0f);
+    if (!CallbackABC())
+        return;
+
+    PrintMemInfo("11", TNULL);
+    m_pUnk20->Update(0.0f);
+    fn_7F006B28(&lbl_80195B18, &lbl_80195B1C, lbl_80195B20);
+    fn_7F015224();
+    new TUnk7F1C5420;
+    new TUnk7F1C76B4;
+    PrintMemInfo("12", TNULL);
+    m_pUnk20->Update(0.0f);
+    new TUnk7F23EF68;
+    PrintMemInfo("13", TNULL);
+    m_pUnk60 = new TUnk7F0274D8;
+    if (!m_pUnk60->Init())
+        return;
+
+    new TUnk7F02E34C;
+    new TUnk7F026E40;
+    PrintMemInfo("14", TNULL);
+    m_unkC4 = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4("data/matlibs/gui_fonts.ttl");
+    m_unkC8 = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4("data/matlibs/gui_dialogs.ttl");
+    m_unkCC = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4("data/matlibs/gui_hud.ttl");
+    PrintMemInfo("15", TNULL);
+    m_pUnk20->Update(0.0f);
+    fn_7F2ADC3C("data/gui/fonts.trb");
+    fn_7F2AEBC4("data/gui/texsec.trb");
+    fn_7F02FE88();
+    PrintMemInfo("16", TNULL);
+    m_pUnk20->Update(0.0f);
+    m_pUnkD0 = new TUnk7F2458BC;
+    lbl_80196140->m_pUnk04->Unk7F2AC354(m_pUnkD0);
+    m_pUnkD0->SetUnk2C30(8, 8);
+    m_pUnkD0->m_uiFlags &= ~1;
+    m_pUnk3C = new TUnk7F028A38;
+    m_pUnk54 = new TUnk7F0154C0;
+    if (!m_pUnk54->Init())
+        return;
+
+    new TUnk7F205A24;
+    m_pUnk34 = new TUnk7F01FCE8;
+    if (!m_pUnk34->Init())
+        return;
+
+    PrintMemInfo("17", TNULL);
+    m_pUnk28 = new TUnk7F02FA7C;
+    if (!m_pUnk28->Init())
+        return;
+
+    m_pUnk2C = new TUnk7F02F338;
+    PrintMemInfo("18", TNULL);
+    m_pUnk58 = new TUnk7F0115C4;
+    if (!m_pUnk58->Init())
+        return;
+
+    PrintMemInfo("19", TNULL);
+    m_pUnk30 = new TUnk7F21C7A0;
+    m_pUnk30->Unk7F21EAB0();
+    PrintMemInfo("20", TNULL);
+    PrintMemInfo("21", TNULL);
+    m_pUnk20->Update(0.0f);
+    m_pUnk38 = new TUnk7F0069BC;
+    m_pUnk40 = new TUnk7F05EF50;
+    m_pUnk44 = new TUnk7F0751A8;
+    TUnk801956AC::GetSingleton()->Unk7F028C7C();
+    PrintMemInfo("23", TNULL);
+    m_pUnk50 = new TUnk7F02132C;
+    if (!m_pUnk50->Init("data/animBPs.trb"))
+        return;
+
+    PrintMemInfo("24", TNULL);
+    m_pUnk64 = TUnk7F0516D4::Create();
+    if (!m_pUnk64 || !m_pUnk64->Init())
+        return;
+
+    TUnk7F043640 *pGui;
+    {
+        TPString8 oName;
+        oName.Create(TUnk80196050::GetTPStringPool(), "gui");
+        pGui = TUnk7F043640::Find(oName);
+    }
+    bool bGui = !pGui->Unk1();
+    TUnk7F043640 *pMusic;
+    {
+        TPString8 oName;
+        oName.Create(TUnk80196050::GetTPStringPool(), "music");
+        pMusic = TUnk7F043640::Find(oName);
+    }
+    bool bMusic = !pMusic->Unk1();
+    if (bGui == TTRUE && bMusic == TTRUE)
+        TUnk80195730::GetSingleton()->Unk7F03E3F4(pGui);
+
+    lbl_8019606C->m_pUnk10->Unk7F295DE0();
+    new TUnk7F039DC4;
+    m_unkD4.Unk7F28E8B4(lbl_8019606C->m_unk04, this, OnUnk7CEvent, 0);
+    m_unk7C = 1;
+    m_pUnk60->Update(0.1f);
+    fn_7F2A1498(200);
+    m_pUnk60->Update(0.1f);
+    fn_7F2A1498(200);
+    m_pUnk60->Update(0.1f);
+    fn_7F2A1498(200);
+    m_pUnk60->Update(0.1f);
+    AUnk80042AF0 *pUnk = new AUnk80042AF0;
+    pUnk->Unk28();
+    TUnk7F0115C4::ms_pSingleton->Unk7F011918(pUnk);
+    m_pUnk20->Update(0.0f);
+    lbl_80195FFC->Unk7F28E61C();
+    lbl_80196104->Unk7F2AF7D0(1);
+    PrintMemInfo("END AApplication::InitApp", TNULL);
 }
 
 // fn_7F004E14
@@ -568,7 +829,7 @@ void AApplication::SetUnk78(TINT a_iUnk)
 // fn_7F0059C4: loads data\strpool.dat
 TBOOL AApplication::CreateUnk59C4()
 {
-    TUnk7F29E4F0 *pUnk = new TUnk7F29E4F0("data\\strpool.dat", 0x400, 0, &lbl_800E86DC, 0);
+    TPString8Pool *pUnk = new TPString8Pool("data\\strpool.dat", 0x400, 0, &lbl_800E86DC, 0);
     lbl_80196050->Unk7F295F98(pUnk);
     TUnk7F29DA70 *pUnk2 = new TUnk7F29DA70(&lbl_800E86DC);
     lbl_80196050->Unk7F295FA4(pUnk2);
