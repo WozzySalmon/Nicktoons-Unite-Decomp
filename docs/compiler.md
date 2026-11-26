@@ -43,8 +43,8 @@ differences will. `configure.py` uses 3.7 (`PRODG_VERSION`) until then.
 
 `configure.py` passes `-O2 -fno-weak` for game code. What the matches so far show:
 
-- **Optimization:** `-O1` and `-O3` give different code. `-O2` and `-Os` both match
-  everything matched so far, so `-Os` isn't ruled out yet; `-O2` is the usual choice.
+- **Optimization:** `-O2`. `-O1` and `-O3` give different code, and `-Os` breaks
+  `InitApp`, `OnUpdate` and `ParseCommandLine`.
 - **`-fno-weak`:** needed. Without it, vtables go to `.gnu.linkonce.d.*` (writable
   data) and inline functions to `.gnu.linkonce.t.*`; the game has its vtables in
   `.rodata`, and the linker script has no rules for those sections.
@@ -55,7 +55,7 @@ differences will. `configure.py` uses 3.7 (`PRODG_VERSION`) until then.
 - **RTTI:** off. That is ProDG's default, so it only shows that `-frtti` wasn't
   passed. Slot 0 of every vtable is empty.
 
-Every function matched so far (`InitVM` from `initvm.c`, and 26 functions of
+Every function matched so far (`InitVM` from `initvm.c`, and 29 functions of
 `AApplication`, up to 636 instructions long) matches with all five versions, so the
 version is still open. Run new matches with `tools/fncmp.py ... -v all`.
 

@@ -21,6 +21,11 @@ also happens where dtk didn't symbolize an address in the original.
 Branches inside the function are compared exactly: ProDG puts a relocation on
 them too (to the section plus an offset), which is resolved here.
 
+Where both sides' relocation targets are names in config/GNOE78/symbols.txt
+(plus an offset), their addresses must be the same too (marked "@@" if not), so
+storing to the wrong one of two globals is caught. A compiled name that isn't in
+symbols.txt yet (a new mangled name, a local .rodata offset) is not checked.
+
 Default flags are the game's (configure.py cflags_game): -O2 -fno-weak and the
 include paths. Exit code 0 when the function matches with every version tried.
 """
@@ -36,6 +41,8 @@ BIN = ROOT / "build/binutils"
 PRODG = ROOT / "build/compilers/ProDG"
 WIBO = ROOT / "build/tools/wibo"
 
+SYMBOLS = ROOT / "config/GNOE78/symbols.txt"
+
 DEFAULT_FLAGS = ["-O2", "-fno-weak", f"-I{ROOT / 'include'}", f"-I{ROOT / 'build/GNOE78/include'}"]
 
 # Relocation kinds and the field each one fills in.
@@ -48,6 +55,35 @@ RELOC_KINDS = {
     "R_PPC_REL24": "rel24",
     "R_PPC_REL14": "rel14",
 }
+
+
+def original_target(text, kind):
+    """The symbol (name or name+0xN) a relocated instruction in the original refers to."""
+    if kind in ("sda21", "addr16"):
+        m = re.search(r"([^\s,()]+)@(?:sda21|ha|h|l)\b", text)
+        return m.group(1) if m else None
+    if kind in ("rel24", "rel14"):
+        return text.split()[-1].split(",")[-1]
+    return None
+
+
+_symbols = None
+
+
+def symbol_address(target):
+    """Address of `name` or `name+0xN` from symbols.txt, or None if unknown."""
+    global _symbols
+    if _symbols is None:
+        _symbols = {}
+        for line in open(SYMBOLS):
+            m = re.match(r"(\S+) = \.\w+:0x([0-9A-Fa-f]+);", line)
+            if m:
+                _symbols[m.group(1)] = int(m.group(2), 16)
+    if not target:
+        return None
+    m = re.fullmatch(r"(.+?)(?:\+(0x[0-9a-fA-F]+))?", target)
+    base = _symbols.get(m.group(1))
+    return None if base is None else base + int(m.group(2) or "0", 16)
 
 
 def target_words(name):
@@ -75,7 +111,7 @@ def target_words(name):
                     elif opcode in (16, 18) and ".L_" not in text:
                         # A branch to a symbol rather than a local label
                         kind = "rel24" if opcode == 18 else "rel14"
-                    out.append((word, kind, text))
+                    out.append((word, kind, text, original_target(text, kind)))
     sys.exit(f"{name} not found in build/GNOE78/asm")
 
 
@@ -89,7 +125,7 @@ def object_words(obj, symbol):
     for line in dump.splitlines():
         m = re.match(r"\s+([0-9a-f]+):\s+((?:[0-9a-f]{2} ){4})\s*(.*)", line)
         if m:
-            out.append([int(m.group(1), 16), int(m.group(2).replace(" ", ""), 16), None, m.group(3)])
+            out.append([int(m.group(1), 16), int(m.group(2).replace(" ", ""), 16), None, m.group(3), None])
             continue
         m = re.match(r"\s+([0-9a-f]+):\s+(R_PPC_\w+)\s+(\S+)", line)
         if m and out:
@@ -100,6 +136,7 @@ def object_words(obj, symbol):
             rtype, target = m.group(2), m.group(3)
             ins[2] = RELOC_KINDS.get(rtype, rtype)
             ins[3] += f"  <{target}>"
+            ins[4] = target
             pending.append((ins, target))
     if not out:
         sys.exit(f"{symbol} not found in {obj}")
@@ -115,7 +152,7 @@ def object_words(obj, symbol):
                 field = KIND_MASKS[ins[2]]
                 ins[1] = (ins[1] & ~field) | ((dest - ins[0]) & field)
                 ins[2] = None
-    return [(w, kind, text) for _, w, kind, text in out]
+    return [(w, kind, text, target if kind else None) for _, w, kind, text, target in out]
 
 
 def compile_src(src, version, flags, out):
@@ -143,6 +180,9 @@ def compare(ours, theirs, verbose):
         elif a and b:
             mask = KIND_MASKS.get(a[1], 0xFFFFFFFF) if a[1] else 0
             same = (a[0] & ~mask) == (b[0] & ~mask)
+            ours_addr, theirs_addr = symbol_address(a[3]), symbol_address(b[3])
+            if same and ours_addr is not None and theirs_addr is not None and ours_addr != theirs_addr:
+                same, mark = False, "@@"  # same instruction, different symbol
         if not same:
             diffs += 1
             ok = False

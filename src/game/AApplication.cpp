@@ -40,7 +40,12 @@ public:
 };
 
 // Globals from other files, not identified yet.
-class TUnk80195F48 { public: ~TUnk80195F48(); };
+class TUnk80195F48 { // its constructor (fn_7F246144) sets lbl_80195F48
+public:
+    TUnk80195F48(); // fn_7F246144, 0x18 bytes
+    ~TUnk80195F48();
+    TINT m_unk00[0x18 / 4];
+};
 class TUnk80196104 { // 0xC bytes; its constructor (fn_7F2AF70C) sets lbl_80196104
 public:
     TUnk80196104(void (*a_fnExit)());
@@ -67,7 +72,6 @@ extern TINT lbl_801958BC;
 extern TUnk800E86DC *(*lbl_801960A8)();
 extern TUnk800E86DC *(*lbl_801960B0)();
 
-class TUnk7F246144 { public: TUnk7F246144(); TINT m_unk00[0x18 / 4]; };
 class TUnk7F05A498 { // 0x1C bytes
 public:
     TUnk7F05A498();
@@ -134,9 +138,11 @@ extern TUnk8019606C *lbl_8019606C;
 
 class TUnk80195F10 {
 public:
+    TUnk80195F10(); // fn_7F23EF68, 0x418 bytes
     ~TUnk80195F10(); // fn_7F23EFE8
     void Update();   // fn_7F23F04C
     UNK_SINGLETON_STATICS(TUnk80195F10);
+    TINT m_unk00[0x418 / 4];
 };
 class TUnk801958A0 {
 public:
@@ -146,6 +152,7 @@ public:
 };
 class TUnk801956B4 { // vtable at 0xF0
 public:
+    TUnk801956B4(); // fn_7F02E34C, 0xF4 bytes
     void Update(TFLOAT a_fDeltaTime); // fn_7F02EB90
     UNK_SINGLETON_STATICS(TUnk801956B4);
     TINT m_unk00[0xF0 / 4];
@@ -153,12 +160,15 @@ public:
 };
 class TUnk80195710 {
 public:
+    TUnk80195710(); // fn_7F039DC4, 0x48 bytes
     ~TUnk80195710();                  // fn_7F039E38
     void Update(TFLOAT a_fDeltaTime); // fn_7F039E8C
     UNK_SINGLETON_STATICS(TUnk80195710);
+    TINT m_unk00[0x48 / 4];
 };
 class TUnk80195DE0 { // vtable at 0x40
 public:
+    TUnk80195DE0(); // fn_7F205A24, 0x44 bytes
     void Update(TFLOAT a_fDeltaTime); // fn_7F20A58C
     UNK_SINGLETON_STATICS(TUnk80195DE0);
     TINT m_unk00[0x40 / 4];
@@ -173,23 +183,28 @@ public:
 };
 class TUnk80195698 {
 public:
+    TUnk80195698(); // fn_7F026E40, 0x38 bytes
     ~TUnk80195698(); // fn_7F026E88
     UNK_SINGLETON_STATICS(TUnk80195698);
+    TINT m_unk00[0x38 / 4];
 };
 class TUnk80195C40 { // vtable at 0x51C
 public:
+    TUnk80195C40(); // fn_7F194E2C, 0x520 bytes
     UNK_SINGLETON_STATICS(TUnk80195C40);
     TINT m_unk00[0x51C / 4];
     virtual ~TUnk80195C40();
 };
 class TUnk80195D0C { // vtable at 0x8
 public:
+    TUnk80195D0C(); // fn_7F1C5420, 0xC bytes
     UNK_SINGLETON_STATICS(TUnk80195D0C);
     TINT m_unk00[2];
     virtual ~TUnk80195D0C();
 };
 class TUnk80195D1C { // vtable at 0x24
 public:
+    TUnk80195D1C(); // fn_7F1C76B4, 0x28 bytes
     UNK_SINGLETON_STATICS(TUnk80195D1C);
     TINT m_unk00[0x24 / 4];
     virtual ~TUnk80195D1C();
@@ -227,20 +242,6 @@ public:
     void Unk7F028C7C(); // fn_7F028C7C
     UNK_SINGLETON_STATICS(TUnk801956AC);
 };
-#define UNK_NEW_CLASS(NAME, SIZE) \
-    class NAME {                  \
-    public:                       \
-        NAME();                   \
-        TINT m_unk00[SIZE / 4];   \
-    }
-UNK_NEW_CLASS(TUnk7F194E2C, 0x520);
-UNK_NEW_CLASS(TUnk7F1C5420, 0xC);
-UNK_NEW_CLASS(TUnk7F1C76B4, 0x28);
-UNK_NEW_CLASS(TUnk7F23EF68, 0x418);
-UNK_NEW_CLASS(TUnk7F02E34C, 0xF4);
-UNK_NEW_CLASS(TUnk7F026E40, 0x38);
-UNK_NEW_CLASS(TUnk7F205A24, 0x44);
-UNK_NEW_CLASS(TUnk7F039DC4, 0x48);
 extern TMemoryHeap *lbl_800E86D0[];
 extern TINT lbl_80195B20;
 extern "C" {
@@ -253,13 +254,16 @@ void fn_7F02FE88(void);
 void fn_7F2A1498(TINT a_iMilliseconds); // sleep?
 }
 
-// The object InitApp makes last. Its class is defined in this file: the
-// vtable (0x80042AF0) and two of its functions (fn_7F006340, fn_7F006370) are here.
-class TUnk7F240BBCBase { // vtable at 0
+// The object InitApp makes last. Its class is defined in this file: the vtable
+// (0x80042AF0, 36 functions) and two of its functions (the destructor fn_7F006340
+// and the slot-17 override fn_7F006370) are here. Slots 4-14, 18, 19 and 22-27
+// point at functions around 0x7F010000 that this class probably overrides; they
+// keep the base names here until that file is decompiled.
+class TUnk7F240BBCBase { // a Toshi TObject: vtable at 0
 public:
-    virtual void Unk1();
+    virtual TClass *GetClass(); // fn_7F240B04
+    virtual void Delete();      // fn_7F294514
     virtual ~TUnk7F240BBCBase();
-    virtual void Unk3();
     virtual void Unk4();
     virtual void Unk5();
     virtual void Unk6();
@@ -285,15 +289,32 @@ public:
     virtual void Unk26();
     virtual void Unk27();
     virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
 };
-class TUnk7F240BBC : public TUnk7F240BBCBase {
+class TUnk7F240BBC : public TUnk7F240BBCBase { // own vtable 0x800A88D0
 public:
     TUnk7F240BBC(TUnk7F240314 *a_pUnk, TINT a_iUnk); // fn_7F240BBC
+    virtual ~TUnk7F240BBC();                         // fn_7F240F54
+    virtual void Unk17();                            // fn_7F2410CC
     TINT m_unk04[(0xAC - 4) / 4];
 };
+extern "C" void fn_7F00FCFC(void);
 class AUnk80042AF0 : public TUnk7F240BBC { // 0xAC bytes
 public:
     AUnk80042AF0() : TUnk7F240BBC(g_oTheApp.m_pUnk68, 1) {}
+    virtual ~AUnk80042AF0() {}
+    virtual void Unk17()
+    {
+        TUnk7F240BBC::Unk17();
+        fn_7F00FCFC();
+    }
 };
 
 void AApplicationExit();
@@ -321,10 +342,10 @@ public:
 extern TUnk80196050 *lbl_80196050;
 
 // Used by AApplication::CreateUnk5A60: three global objects set up with 0x40 each.
-class TUnk7F28EAEC { // 0x24 bytes (lbl_8012F120 to lbl_8012F144)
+class TUnk7F28EAEC { // 0x18 bytes
 public:
     void Unk7F28EAEC(TINT a_iUnk); // fn_7F28EAEC
-    TINT m_unk00[0x24 / 4];
+    TINT m_unk00[0x18 / 4];
 };
 extern TUnk7F28EAEC lbl_8012E274;
 extern TUnk7F28EAEC lbl_8012F120;
@@ -364,8 +385,8 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     lbl_801958BC = 1;
     fn_7F00668C(2);
     fn_7F00668C(0);
-    lbl_801960A8 = GetUnk800E86DC;
     lbl_801960B0 = GetUnk800E86DC;
+    lbl_801960A8 = GetUnk800E86DC;
 
     PrintMemInfo("1", TNULL);
     if (!CreateUnk59C4())
@@ -381,7 +402,7 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     m_pUnk24 = new TUnk7F055728;
     if (!m_pUnk24->Init())
         return TFALSE;
-    new TUnk7F246144;
+    new TUnk80195F48;
     fn_7F29435C(&lbl_8012EE90, 0, 0, CallbackF98, 0);
     fn_7F263F70();
     fn_7F2BA7A4(0x20);
@@ -448,7 +469,7 @@ void AApplication::InitApp()
         oName.Create(TUnk80196050::GetTPStringPool(), "InGame");
         pUnk->Unk7F03D4A4(oName, fUnk, 0.0f);
     }
-    new TUnk7F194E2C;
+    new TUnk80195C40;
     PrintMemInfo("10", TNULL);
     m_pUnk20->Update(0.0f);
     if (!CallbackABC())
@@ -458,18 +479,18 @@ void AApplication::InitApp()
     m_pUnk20->Update(0.0f);
     fn_7F006B28(&lbl_80195B18, &lbl_80195B1C, lbl_80195B20);
     fn_7F015224();
-    new TUnk7F1C5420;
-    new TUnk7F1C76B4;
+    new TUnk80195D0C;
+    new TUnk80195D1C;
     PrintMemInfo("12", TNULL);
     m_pUnk20->Update(0.0f);
-    new TUnk7F23EF68;
+    new TUnk80195F10;
     PrintMemInfo("13", TNULL);
     m_pUnk60 = new TUnk7F0274D8;
     if (!m_pUnk60->Init())
         return;
 
-    new TUnk7F02E34C;
-    new TUnk7F026E40;
+    new TUnk801956B4;
+    new TUnk80195698;
     PrintMemInfo("14", TNULL);
     m_unkC4 = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4("data/matlibs/gui_fonts.ttl");
     m_unkC8 = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4("data/matlibs/gui_dialogs.ttl");
@@ -490,7 +511,7 @@ void AApplication::InitApp()
     if (!m_pUnk54->Init())
         return;
 
-    new TUnk7F205A24;
+    new TUnk80195DE0;
     m_pUnk34 = new TUnk7F01FCE8;
     if (!m_pUnk34->Init())
         return;
@@ -544,7 +565,7 @@ void AApplication::InitApp()
         TUnk80195730::GetSingleton()->Unk7F03E3F4(pGui);
 
     lbl_8019606C->m_pUnk10->Unk7F295DE0();
-    new TUnk7F039DC4;
+    new TUnk80195710;
     m_unkD4.Unk7F28E8B4(lbl_8019606C->m_unk04, this, OnUnk7CEvent, 0);
     m_unk7C = 1;
     m_pUnk60->Update(0.1f);
@@ -853,7 +874,7 @@ TBOOL AApplication::CallbackABC()
 }
 
 // fn_7F005AF8
-TBOOL AApplication::CallbackAF8()
+void AApplication::CallbackAF8()
 {
     fn_7F006748(1);
 }
@@ -965,9 +986,7 @@ void AApplication::SetUnkD0Flag(TINT a_iEnable)
 TBOOL AApplication::GetUnkD0Flag()
 {
     TUnk7F2458BC *pUnk = m_pUnkD0;
-    if (pUnk && (!lbl_801960F0 || lbl_801960F0(pUnk)))
-        return pUnk->m_uiFlags & 1;
-    return TFALSE;
+    return (pUnk && (!lbl_801960F0 || lbl_801960F0(pUnk))) ? (pUnk->m_uiFlags & 1) : TFALSE;
 }
 
 // fn_7F00606C: prints the memory statistics of a memory block (the global block if TNULL).

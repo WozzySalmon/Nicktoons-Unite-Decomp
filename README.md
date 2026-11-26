@@ -18,8 +18,8 @@ No game files are included. You need your own copy of the game.
 
 - The build splits the game into objects, relinks them with the original SN
   linker, and both `main.dol` and `vmtext.bin` come out byte-identical.
-- Source files so far: `src/game/AApplication.cpp` (26 of its 50 functions and 92%
-  of its code match; most of the rest are template copies that need other files).
+- Source files so far: `src/game/AApplication.cpp` (29 of its 50 functions and 94%
+  of its code match; the other 21 are template copies that need other files).
   Everything else is still built from the original bytes.
 - The disc has no symbol map. Function names come from Ghidra's analysis
   (`fn_ADDRESS`) until they are named by hand.

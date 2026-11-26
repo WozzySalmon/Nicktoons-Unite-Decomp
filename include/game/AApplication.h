@@ -10,14 +10,14 @@ class AApplication;
 // (TUnk7F03AE80), or after their instance pointer for singletons. A comment
 // "vtable at 0xNN" means GCC 2.95 puts the vtable pointer there, after the data.
 
-class TUnk7F28E854 { // at AApplication+0xD4. Destructor fn_7F28E874.
+class TUnk7F28E854 { // 0x14 bytes, at AApplication+0xD4. Destructor fn_7F28E874.
 public:
     TUnk7F28E854();
     ~TUnk7F28E854();
     void Unk7F28E8B4(void *a_pEmitter, AApplication *a_pApp,
                      TBOOL (*a_fnCallback)(AApplication *, void *, bool *), TINT a_iUnk); // fn_7F28E8B4
     void Unk7F28E8EC(); // fn_7F28E8EC
-    TINT m_unk;
+    TINT m_unk[5]; // the constructor points 0x0 and 0x4 at the object (a list head?)
 };
 
 class TUnk7F2458BCBase { // vtable at 0x48
@@ -218,11 +218,10 @@ public:
     TINT m_unk00[0x6C / 4];
     virtual ~TUnk7F0274D8();
 };
-class TUnk7F0516D4 { // made by fn_7F0516D4, at AApplication+0x64; vtable at 0x20
+class TUnk7F051598 { // base of TUnk7F0516D4 (constructor fn_7F051598); vtable at 0x20
 public:
-    static TUnk7F0516D4 *Create(); // fn_7F0516D4
     TINT m_unk00[8];
-    virtual ~TUnk7F0516D4();
+    virtual ~TUnk7F051598();
     virtual void Unk2();
     virtual void Unk3();
     virtual void Unk4();
@@ -236,6 +235,11 @@ public:
     virtual void Update(TFLOAT a_fDeltaTime);
     virtual TBOOL Init();
     virtual void Shutdown();
+};
+class TUnk7F0516D4 : public TUnk7F051598 { // 0x180 bytes, at AApplication+0x64
+public:
+    static TUnk7F0516D4 *Create(); // fn_7F0516D4: new TUnk7F0516D4 (constructor fn_7F051708)
+    TINT m_unk24[(0x180 - 0x24) / 4];
 };
 struct TUnk7F240314_C0 {
     TFLOAT m_fUnk0;
@@ -317,7 +321,7 @@ public:
 
     TBOOL CallbackAB4();
     TBOOL CallbackABC();
-    TBOOL CallbackAF8();
+    void CallbackAF8();
     static TBOOL OnUnk7CEvent(AApplication *a_pApp, void *a_pUnk, bool *a_pData);
     static TBOOL CallbackF98(void *a_pUnk);
 

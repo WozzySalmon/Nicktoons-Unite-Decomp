@@ -14,9 +14,13 @@ public:
 extern "C" void fn_7F29E368(TPooledString8 *a_pString); // frees a pooled string
 
 // AApplication::InitApp matched only with an empty default constructor and a
-// separate Create call, each string a local in its own block. A constructor
-// taking the pool, or a temporary, gives a different argument order, and
-// GCC 2.95 gives every temporary with a destructor its own stack slot.
+// separate call to fn_7F29E7B0, each string a local in its own block. A
+// constructor taking the pool, or a temporary, gives a different argument
+// order, and GCC 2.95 gives every temporary with a destructor its own stack slot.
+// TODO: the empty constructor leaves m_pPtr unset (OpenBarnyard's sets it to
+// TNULL), and the name Create is a guess. fn_7F29E7B0 returns this, but declaring
+// it as returning TPString8& changes InitApp's argument order. Revisit when the file
+// with fn_7F29E7B0 is decompiled.
 class TPString8 {
 public:
     TPString8() {}

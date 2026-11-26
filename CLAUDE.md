@@ -26,18 +26,24 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
 4. Compare: `tools/fncmp.py src/game/UNIT.cpp MANGLED_NAME fn_7FXXXXXX` (add `-v all` to
    try every ProDG version, `-q` for one line). It uses the game's flags, ignores a
    linker-filled field only when both sides have the same kind of relocation there
-   (`~~` marks a one-sided one), and compares branches inside the function exactly.
+   (`~~` marks a one-sided one), checks that both sides' relocations point at the
+   same address when both names are in `symbols.txt` (`@@` marks a mismatch), and
+   compares branches inside the function exactly.
    objdiff's progress (`build/GNOE78/report.json`) is the final word.
 5. When it matches, rename the function in `config/GNOE78/symbols.txt` to its mangled
    name (objdiff pairs functions by name), then `ninja` must still print both `OK`s
-   and the progress line counts it.
+   and the progress line counts it. Don't mark a renamed symbol `scope:local`: dtk
+   then adds `_ADDRESS` to its name and objdiff can't pair it.
 
 GCC 2.95 (ProDG) C++ rules seen so far:
 - The vtable pointer sits after all the data of the first class with virtual
   functions (`TApplication` has 6 words, so it is at 0x18), not at offset 0. So a
   vtable pointer at 0 means that class has no data (the data is in a derived class),
   and a vtable pointer at 0x1C in a 0x30-byte object means a base class with 0x1C
-  bytes. The offset shows in every virtual call and `delete`: `lwz r9, 0xNN(rX)`.
+  bytes. The offset shows in every virtual call and every `delete` through a
+  virtual destructor: `lwz r9, 0xNN(rX)`. A class's vtable has one 8-byte entry
+  per virtual function (dump it from `build/GNOE78/asm/auto_05_*_rodata.s`); declare
+  them all, in order, or the vtable and the destructor's slot come out wrong.
 - Mangling: constructor `__12AApplication`, destructor `_._12AApplication`, vtable
   `_vt.12AApplication`, method `Name__12AApplicationFv`, plain `Name__Fv`.
 - Destructors take an "in-charge" flag: 2 = destroy only, 3 = destroy and free.
@@ -51,18 +57,24 @@ GCC 2.95 (ProDG) C++ rules seen so far:
 - Every `new` inlines Toshi's allocator, `fn_7F29D590(size, 0, 0, -1)`, and `delete`
   of a class without a destructor calls its free (`include/toshi/TMemory.h`). The
   size in `li r3, N` must match, so unknown classes need padding to their size.
-- Most constructors return `this`: `m_p = new T; if (!m_p->Init()) return;` reuses r3.
+- Constructors return `this`: `m_p = new T; if (!m_p->Init()) return;` reuses r3.
+- An inline destructor `virtual ~T() {}` stores its own vtable pointer and calls the
+  base destructor with the in-charge flag; an implicit one doesn't store it.
 - A temporary with a destructor (`F(TPString8(...))`) keeps its own stack slot until
   the function ends. One slot reused for several objects means named locals, each in
   its own `{ }` block.
 - An inline function evaluates its arguments before its body, so an argument can be
   computed before calls the body makes (Toshi's inline `TObject::IsA(TClass*)`).
-- `li rX, 1; bne; li rX, 0` converts to `bool`; `clrlwi rX, rX, 31` converts a `bool`
-  back to int. `bool b = true; b &= f(); b &= g();` matched one function.
-- `cror un, eq, lt` before a float branch comes from `<=`/`>=`:
-  `if (!(a <= b)) a = b;` matched, `if (a > b)` did not.
-- Two stores through one pointer without reloading it come from one expression
-  (often an inline setter); separate statements reload the pointer.
+- `cmpwi; li rX, 1; bne; li rX, 0` turns a value into 0/1 (`!= 0`, for `bool` and
+  `TBOOL` alike). `clrlwi rX, rX, 31` keeps bit 0 (`& 1`); in `IsUnkReady` it came
+  from `bool b = true; b &= f(); b &= g();` with `f` and `g` returning `bool`.
+- `cror un, eq, lt` before a float branch comes from `<=`, `cror un, eq, gt` from
+  `>=` (objdump writes `so` for `un`): `if (!(a <= b)) a = b;` matched,
+  `if (a > b)` did not.
+- Separate statements storing through a member or global pointer reload it (a store
+  might change it); a local pointer or an inline setter keeps it in a register.
+- How a function is written changes registers even when the logic is the same:
+  `GetUnkD0Flag` matched only as one `return cond ? x : TFALSE;`.
 - Small functions at the end of a file that other files call (`fn_7F0060D4` to
   `fn_7F0062E4` in AApplication) are copies of inline or template functions
   (container code) that the compiler placed there, probably through `-frepo`. They
