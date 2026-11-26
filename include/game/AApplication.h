@@ -2,15 +2,9 @@
 #define GAME_AAPPLICATION_H
 
 #include "toshi/TApplication.h"
+#include "toshi/TString8.h"
 
 // Member types not identified yet, named after their constructor's address.
-class TUnk7F29FFB4 { // 0xC bytes. Destructor fn_7F2A01B0.
-public:
-    TUnk7F29FFB4(TINT a_iUnk);
-    ~TUnk7F29FFB4();
-    TINT m_unk[3];
-};
-
 class TUnk7F28E854 { // Destructor fn_7F28E874.
 public:
     TUnk7F28E854();
@@ -103,8 +97,8 @@ public:
     TFLOAT m_unk80;
     TINT m_unk84; // not set by the constructor
     TINT m_unk88, m_unk8C, m_unk90, m_unk94, m_unk98, m_unk9C, m_unkA0;
-    TUnk7F29FFB4 m_unkA4;
-    TUnk7F29FFB4 m_unkB0;
+    TString8 m_strUnkA4; // set by -script: the script path without its first character
+    TString8 m_strUnkB0; // set by -script: the script's file name without folder and extension
     TINT m_unkBC, m_unkC0, m_unkC4, m_unkC8, m_unkCC;
     TUnkAppD0 *m_pUnkD0;
     TUnk7F28E854 m_unkD4;

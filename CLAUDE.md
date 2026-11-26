@@ -22,7 +22,7 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    Toshi 2.0) has the same class names (`AApplication`, `TApplication`, `T*`/`A*`).
 2. Draft: `tools/m2c.sh fn_7FXXXXXX`.
 3. Write it in `src/game/UNIT.cpp`, headers in `include/`. Unknown classes and globals
-   keep address names (`TUnk7F29FFB4`, `lbl_800E86DC`) so they still link.
+   keep address names (`TUnk7F055728`, `lbl_800E86DC`) so they still link.
 4. Compare: `tools/fncmp.py src/game/UNIT.cpp MANGLED_NAME fn_7FXXXXXX` (add `-v all` to
    try every ProDG version, `-q` for one line). It uses the game's flags, ignores a
    linker-filled field only when both sides have the same kind of relocation there

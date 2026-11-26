@@ -2,6 +2,7 @@
 // Not all functions are decompiled yet; see config/GNOE78/symbols.txt.
 
 #include "game/AApplication.h"
+#include "toshi/TStringManager.h"
 
 // Functions from other files, not identified yet. C names, so they link to the
 // original code's symbols.
@@ -153,7 +154,7 @@ AApplication::AApplication()
       m_pUnk54(0), m_pUnk58(0), m_pUnk5C(0), m_unk60(0), m_unk64(0), m_unk68(0), m_unk6C(0),
       m_unk70(-1), m_unk74(0), m_unk78(0), m_unk7C(0), m_unk80(0.25f),
       m_unk88(0), m_unk8C(-1), m_unk90(-1), m_unk94(0), m_unk98(0), m_unk9C(0), m_unkA0(0),
-      m_unkA4(0), m_unkB0(0), m_unkBC(0), m_unkC0(-1), m_pUnkD0(0)
+      m_strUnkA4(TNULL), m_strUnkB0(TNULL), m_unkBC(0), m_unkC0(-1), m_pUnkD0(0)
 {
     m_unk94 = 1;
 }
@@ -325,6 +326,76 @@ TBOOL AApplication::OnUnk7CEvent(AApplication *a_pApp, void *a_pUnk, bool *a_pDa
 {
     a_pApp->SetUnk7C(!*a_pData);
     return TTRUE;
+}
+
+// fn_7F005B50
+void AApplication::ParseCommandLine(TINT argc, TCHAR **argv)
+{
+    for (TINT i = 0; i < argc; i++) {
+        if (!TStringManager::String8Compare(argv[i], "-width") && i + 1 < argc) {
+            m_unk8C = TStringManager::String8ToInt(argv[i + 1]);
+        } else if (!TStringManager::String8Compare(argv[i], "-height") && i + 1 < argc) {
+            m_unk90 = TStringManager::String8ToInt(argv[i + 1]);
+        } else if (!TStringManager::String8Compare(argv[i], "-fullscreen")) {
+            m_unk94 = 1;
+        } else if (!TStringManager::String8Compare(argv[i], "-view")) {
+            m_unk98 = 1;
+        } else if (!TStringManager::String8Compare(argv[i], "-level")) {
+            static const struct {
+                const TCHAR *m_szName;
+                TINT m_iLevel;
+            } s_aLevels[] = {
+                { "DP01", 0 }, { "DP02", 1 }, { "DP03", 2 }, { "DP04", 3 },  { "SB01", 4 },
+                { "SB02", 5 }, { "SB03", 6 }, { "SB04", 7 }, { "TT01", 8 },  { "TT02", 9 },
+                { "TT04", 10 }, { "JN01", 11 }, { "JN04", 12 },
+            };
+            for (TINT j = 0; j < 13; j++) {
+                if (!TStringManager::String8Compare(argv[i + 1], s_aLevels[j].m_szName, 4)) {
+                    m_unkC0 = s_aLevels[j].m_iLevel;
+                    break;
+                }
+            }
+        } else if (!TStringManager::String8Compare(argv[i], "-PR")) {
+            m_unkBC = 1;
+        } else if (!TStringManager::String8Compare(argv[i], "-script") && i + 2 < argc) {
+            m_unk9C = 1;
+            if (!TStringManager::String8Compare(argv[i + 1], "-DP01"))
+                m_unkA0 = 0;
+            else if (!TStringManager::String8Compare(argv[i + 1], "-DP02"))
+                m_unkA0 = 1;
+            else if (!TStringManager::String8Compare(argv[i + 1], "-DP03"))
+                m_unkA0 = 2;
+            else if (!TStringManager::String8Compare(argv[i + 1], "-DP04"))
+                m_unkA0 = 3;
+            else if (!TStringManager::String8Compare(argv[i + 1], "-TT01"))
+                m_unkA0 = 8;
+            else if (!TStringManager::String8Compare(argv[i + 1], "-TT02"))
+                m_unkA0 = 9;
+            else if (!TStringManager::String8Compare(argv[i + 1], "-TT04"))
+                m_unkA0 = 10;
+            else if (!TStringManager::String8Compare(argv[i + 1], "-JN01"))
+                m_unkA0 = 11;
+            else if (!TStringManager::String8Compare(argv[i + 1], "-JN04"))
+                m_unkA0 = 12;
+            else if (!TStringManager::String8Compare(argv[i + 1], "-SB01"))
+                m_unkA0 = 4;
+            else if (!TStringManager::String8Compare(argv[i + 1], "-SB02"))
+                m_unkA0 = 5;
+            else if (!TStringManager::String8Compare(argv[i + 1], "-SB03"))
+                m_unkA0 = 6;
+            else if (!TStringManager::String8Compare(argv[i + 1], "-SB04"))
+                m_unkA0 = 7;
+            else if (!TStringManager::String8Compare(argv[i + 1], "-LAB"))
+                m_unkA0 = 14;
+
+            m_strUnkA4 = argv[i + 2];
+            m_strUnkA4.Remove(0, 1);
+            TINT iSlash = m_strUnkA4.FindReverse('\\');
+            m_strUnkB0.Copy(m_strUnkA4);
+            m_strUnkB0.Remove(0, iSlash + 1);
+            m_strUnkB0.Remove(m_strUnkB0.Length() - 4, 4);
+        }
+    }
 }
 
 // fn_7F005F98
