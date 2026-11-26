@@ -1,13 +1,13 @@
 # Nicktoons Unite! (USA, GNOE78). See config.example.yml for every option.
 #
 # The input is not the retail main.dol but a "combined" DOL made by
-# tools/vmdol.py (configure.py does this): main.dol plus files/vmtext.bin as a
-# third text section at 0x7F004000, where the game maps it at startup.
-# Section names: .init and .text come from main.dol, .vmtext is vmtext.bin.
+# tools/vmdol.py (configure.py does this): main.dol plus files/vmtext.bin, split
+# into code (.vmtext at 0x7F004000, where the game maps it) and its .ctors/.dtors lists.
+# .init and .text are main.dol's code.
 object: orig/GNOE78/main_vm.dol
 # SHA-1 of the combined DOL. main.dol is b3a22ad27d8880bd0e929cd3ef66b55193f3f10e,
 # vmtext.bin is d4972ba6344c67b7b58230e6b8d6a46ea270591d.
-hash: 7c1baf0dc5951e6b24f04d8b06f8b2cdb23156f7
+hash: d592f43a5e07ab0bcc6fff52402042c732c32973
 symbols: config/GNOE78/symbols.txt
 splits: config/GNOE78/splits.txt
 

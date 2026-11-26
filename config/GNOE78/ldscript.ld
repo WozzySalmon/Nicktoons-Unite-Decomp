@@ -15,6 +15,12 @@ SECTIONS
 {
 	. = 0x7F004000;
 	.vmtext : { *(.vmtext) }
+	/* GCC constructor/destructor lists: -1, pointers in link order, 0. Walked by
+	 * __do_global_ctors (fn_800121CC) from main. */
+	. = ALIGN(32);
+	.ctors : { *(.ctors) }
+	. = ALIGN(32);
+	.dtors : { *(.dtors) }
 
 	. = 0x80003100;
 	.init : { *(.init) }
@@ -28,6 +34,9 @@ SECTIONS
 	. = ALIGN(32);
 	.sdata2 : { *(.sdata2) }
 
+	/* Names dtk gives the list starts (Metrowerks' linker defines them itself) */
+	_ctors = ADDR(.ctors);
+	_dtors = ADDR(.dtors);
 	_SDA_BASE_ = ADDR(.sdata) + 0x8000;
 	_SDA2_BASE_ = _SDA_BASE_ + 0x10000;
 }

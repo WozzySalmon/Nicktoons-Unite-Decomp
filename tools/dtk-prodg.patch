@@ -140,7 +140,7 @@ index 59e631c..45b8b2e 100644
      match op {
          Opcode::Lbz => DataKind::Byte,
 diff --git a/src/util/dol.rs b/src/util/dol.rs
-index bb809a3..d4e70f8 100644
+index bb809a3..6bd1108 100644
 --- a/src/util/dol.rs
 +++ b/src/util/dol.rs
 @@ -535,7 +535,10 @@ pub fn process_dol(buf: &[u8], name: &str) -> Result<ObjInfo> {
@@ -155,3 +155,43 @@ index bb809a3..d4e70f8 100644
              align = (align + 1).next_power_of_two();
          }
          if align_up(last_section_end, align) != section_start {
+@@ -820,9 +823,18 @@ fn locate_ctors_dtors(obj: &mut ObjInfo) -> Result<()> {
+         if section.size & 3 != 0 {
+             continue;
+         }
++        if section.kind == ObjSectionKind::Code {
++            continue;
++        }
+         let mut entries = vec![];
+         let mut current_addr = section.address as u32;
+-        for chunk in section.data.chunks_exact(4) {
++        // ProDG (GCC) lists start with -1
++        let gcc_list = section.data.starts_with(&[0xFF; 4]);
++        let skip = if gcc_list { 1 } else { 0 };
++        if gcc_list {
++            current_addr += 4;
++        }
++        for chunk in section.data.chunks_exact(4).skip(skip) {
+             let addr = u32::from_be_bytes(chunk.try_into()?);
+             if addr == 0 || addr & 3 != 0 {
+                 break;
+@@ -836,10 +848,15 @@ fn locate_ctors_dtors(obj: &mut ObjInfo) -> Result<()> {
+             entries.push(SectionAddress::new(section_index, addr));
+             current_addr += 4;
+         }
+-        // .ctors and .dtors end with a null pointer
+-        if current_addr != (section.address + section.size) as u32 - 4
+-            || section.data_range(current_addr, 0)?.iter().any(|&b| b != 0)
+-        {
++        // .ctors and .dtors end with a null pointer. A GCC list may be followed by
++        // zero padding up to the next section.
++        let section_end = (section.address + section.size) as u32;
++        let end_ok = if gcc_list {
++            !entries.is_empty() && current_addr + 4 <= section_end
++        } else {
++            current_addr == section_end - 4
++        };
++        if !end_ok || section.data_range(current_addr, 0)?.iter().any(|&b| b != 0) {
+             continue;
+         }
+         obj.known_functions.extend(entries.into_iter().map(|addr| (addr, None)));

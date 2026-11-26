@@ -290,12 +290,15 @@ config.linker_version = PRODG_VERSION
 
 
 # Helper function for the game's own code (ProDG)
+# Game code goes in vmtext.bin, which the linker script builds from .vmtext
+# sections, so the compiled .text is renamed to .vmtext.
 def GameLib(lib_name: str, objects: List[Object], category: str = "game") -> Dict[str, Any]:
     return {
         "lib": lib_name,
         "mw_version": PRODG_VERSION,
         "cflags": cflags_game,
         "progress_category": category,
+        "rename_sections": {".text": ".vmtext"},
         "objects": objects,
     }
 

@@ -1,5 +1,7 @@
 Sections:
 	.vmtext     type:code align:4
+	.ctors      type:rodata align:4
+	.dtors      type:rodata align:4
 	.init       type:code align:32
 	.text       type:code align:4
 	.rodata     type:rodata align:4
@@ -8,3 +10,2816 @@ Sections:
 	.sdata      type:data align:32
 	.sbss       type:bss align:4
 	.sdata2     type:rodata align:32
+
+game/Unk7F004000.cpp:
+	.vmtext     start:0x7F004000 end:0x7F0063EC
+	.ctors      start:0x7F314924 end:0x7F314928
+	.dtors      start:0x7F315224 end:0x7F315228
+
+game/Unk7F0063EC.cpp:
+	.vmtext     start:0x7F0063EC end:0x7F00668C
+	.ctors      start:0x7F314928 end:0x7F31492C
+	.dtors      start:0x7F315228 end:0x7F31522C
+
+game/Unk7F00668C.cpp:
+	.vmtext     start:0x7F00668C end:0x7F00694C
+	.ctors      start:0x7F31492C end:0x7F314930
+
+game/Unk7F00694C.cpp:
+	.vmtext     start:0x7F00694C end:0x7F006B28
+	.ctors      start:0x7F314930 end:0x7F314934
+	.dtors      start:0x7F31522C end:0x7F315230
+
+game/Unk7F006B28.cpp:
+	.vmtext     start:0x7F006B28 end:0x7F0077A0
+	.ctors      start:0x7F314934 end:0x7F314938
+	.dtors      start:0x7F315230 end:0x7F315234
+
+game/Unk7F0077A0.cpp:
+	.vmtext     start:0x7F0077A0 end:0x7F007F68
+	.ctors      start:0x7F314938 end:0x7F31493C
+	.dtors      start:0x7F315234 end:0x7F315238
+
+game/Unk7F007F68.cpp:
+	.vmtext     start:0x7F007F68 end:0x7F00879C
+	.ctors      start:0x7F31493C end:0x7F314940
+	.dtors      start:0x7F315238 end:0x7F31523C
+
+game/Unk7F00879C.cpp:
+	.vmtext     start:0x7F00879C end:0x7F008F88
+	.ctors      start:0x7F314940 end:0x7F314944
+	.dtors      start:0x7F31523C end:0x7F315240
+
+game/Unk7F008F88.cpp:
+	.vmtext     start:0x7F008F88 end:0x7F0091A0
+	.ctors      start:0x7F314944 end:0x7F314948
+	.dtors      start:0x7F315240 end:0x7F315244
+
+game/Unk7F0091A0.cpp:
+	.vmtext     start:0x7F0091A0 end:0x7F009F24
+	.ctors      start:0x7F314948 end:0x7F31494C
+	.dtors      start:0x7F315244 end:0x7F315248
+
+game/Unk7F009F24.cpp:
+	.vmtext     start:0x7F009F24 end:0x7F010164
+	.ctors      start:0x7F31494C end:0x7F314950
+	.dtors      start:0x7F315248 end:0x7F31524C
+
+game/Unk7F010164.cpp:
+	.vmtext     start:0x7F010164 end:0x7F0115C4
+	.ctors      start:0x7F314950 end:0x7F314954
+	.dtors      start:0x7F31524C end:0x7F315250
+
+game/Unk7F0115C4.cpp:
+	.vmtext     start:0x7F0115C4 end:0x7F0123BC
+	.ctors      start:0x7F314954 end:0x7F314958
+	.dtors      start:0x7F315250 end:0x7F315254
+
+game/Unk7F0123BC.cpp:
+	.vmtext     start:0x7F0123BC end:0x7F012F1C
+	.ctors      start:0x7F314958 end:0x7F31495C
+	.dtors      start:0x7F315254 end:0x7F315258
+
+game/Unk7F012F1C.cpp:
+	.vmtext     start:0x7F012F1C end:0x7F014118
+	.ctors      start:0x7F31495C end:0x7F314960
+	.dtors      start:0x7F315258 end:0x7F31525C
+
+game/Unk7F014118.cpp:
+	.vmtext     start:0x7F014118 end:0x7F015224
+	.ctors      start:0x7F314960 end:0x7F314964
+	.dtors      start:0x7F31525C end:0x7F315260
+
+game/Unk7F015224.cpp:
+	.vmtext     start:0x7F015224 end:0x7F0154C0
+	.ctors      start:0x7F314964 end:0x7F314968
+	.dtors      start:0x7F315260 end:0x7F315264
+
+game/Unk7F0154C0.cpp:
+	.vmtext     start:0x7F0154C0 end:0x7F015BD8
+	.ctors      start:0x7F314968 end:0x7F31496C
+	.dtors      start:0x7F315264 end:0x7F315268
+
+game/Unk7F015BD8.cpp:
+	.vmtext     start:0x7F015BD8 end:0x7F016E88
+	.ctors      start:0x7F31496C end:0x7F314970
+	.dtors      start:0x7F315268 end:0x7F31526C
+
+game/Unk7F016E88.cpp:
+	.vmtext     start:0x7F016E88 end:0x7F018898
+	.ctors      start:0x7F314970 end:0x7F314974
+
+game/Unk7F018898.cpp:
+	.vmtext     start:0x7F018898 end:0x7F01C4FC
+	.ctors      start:0x7F314974 end:0x7F314978
+	.dtors      start:0x7F31526C end:0x7F315270
+
+game/Unk7F01C4FC.cpp:
+	.vmtext     start:0x7F01C4FC end:0x7F01CAE0
+	.ctors      start:0x7F314978 end:0x7F31497C
+	.dtors      start:0x7F315270 end:0x7F315274
+
+game/Unk7F01CAE0.cpp:
+	.vmtext     start:0x7F01CAE0 end:0x7F01FB44
+	.ctors      start:0x7F31497C end:0x7F314980
+	.dtors      start:0x7F315274 end:0x7F315278
+
+game/Unk7F01FB44.cpp:
+	.vmtext     start:0x7F01FB44 end:0x7F01FCE8
+	.ctors      start:0x7F314980 end:0x7F314984
+	.dtors      start:0x7F315278 end:0x7F31527C
+
+game/Unk7F01FCE8.cpp:
+	.vmtext     start:0x7F01FCE8 end:0x7F0204C4
+	.ctors      start:0x7F314984 end:0x7F314988
+	.dtors      start:0x7F31527C end:0x7F315280
+
+game/Unk7F0204C4.cpp:
+	.vmtext     start:0x7F0204C4 end:0x7F02132C
+	.ctors      start:0x7F314988 end:0x7F31498C
+	.dtors      start:0x7F315280 end:0x7F315284
+
+game/Unk7F02132C.cpp:
+	.vmtext     start:0x7F02132C end:0x7F022DFC
+	.ctors      start:0x7F31498C end:0x7F314990
+	.dtors      start:0x7F315284 end:0x7F315288
+
+game/Unk7F022DFC.cpp:
+	.vmtext     start:0x7F022DFC end:0x7F0238EC
+	.ctors      start:0x7F314990 end:0x7F314994
+
+game/Unk7F0238EC.cpp:
+	.vmtext     start:0x7F0238EC end:0x7F024610
+	.ctors      start:0x7F314994 end:0x7F314998
+	.dtors      start:0x7F315288 end:0x7F31528C
+
+game/Unk7F024610.cpp:
+	.vmtext     start:0x7F024610 end:0x7F025A88
+	.ctors      start:0x7F314998 end:0x7F31499C
+	.dtors      start:0x7F31528C end:0x7F315290
+
+game/Unk7F025A88.cpp:
+	.vmtext     start:0x7F025A88 end:0x7F025DE4
+	.ctors      start:0x7F31499C end:0x7F3149A0
+	.dtors      start:0x7F315290 end:0x7F315294
+
+game/Unk7F025DE4.cpp:
+	.vmtext     start:0x7F025DE4 end:0x7F02603C
+	.ctors      start:0x7F3149A0 end:0x7F3149A4
+	.dtors      start:0x7F315294 end:0x7F315298
+
+game/Unk7F02603C.cpp:
+	.vmtext     start:0x7F02603C end:0x7F026294
+	.ctors      start:0x7F3149A4 end:0x7F3149A8
+	.dtors      start:0x7F315298 end:0x7F31529C
+
+game/Unk7F026294.cpp:
+	.vmtext     start:0x7F026294 end:0x7F0269A4
+	.ctors      start:0x7F3149A8 end:0x7F3149AC
+	.dtors      start:0x7F31529C end:0x7F3152A0
+
+game/Unk7F0269A4.cpp:
+	.vmtext     start:0x7F0269A4 end:0x7F026E40
+	.ctors      start:0x7F3149AC end:0x7F3149B0
+	.dtors      start:0x7F3152A0 end:0x7F3152A4
+
+game/Unk7F026E40.cpp:
+	.vmtext     start:0x7F026E40 end:0x7F0289C8
+	.ctors      start:0x7F3149B0 end:0x7F3149B4
+	.dtors      start:0x7F3152A4 end:0x7F3152A8
+
+game/Unk7F0289C8.cpp:
+	.vmtext     start:0x7F0289C8 end:0x7F02E34C
+	.ctors      start:0x7F3149B4 end:0x7F3149B8
+	.dtors      start:0x7F3152A8 end:0x7F3152AC
+
+game/Unk7F02E34C.cpp:
+	.vmtext     start:0x7F02E34C end:0x7F03014C
+	.ctors      start:0x7F3149B8 end:0x7F3149BC
+	.dtors      start:0x7F3152AC end:0x7F3152B0
+
+game/Unk7F03014C.cpp:
+	.vmtext     start:0x7F03014C end:0x7F0346FC
+	.ctors      start:0x7F3149BC end:0x7F3149C0
+	.dtors      start:0x7F3152B0 end:0x7F3152B4
+
+game/Unk7F0346FC.cpp:
+	.vmtext     start:0x7F0346FC end:0x7F034AE8
+	.ctors      start:0x7F3149C0 end:0x7F3149C4
+	.dtors      start:0x7F3152B4 end:0x7F3152B8
+
+game/Unk7F034AE8.cpp:
+	.vmtext     start:0x7F034AE8 end:0x7F034E94
+	.ctors      start:0x7F3149C4 end:0x7F3149C8
+	.dtors      start:0x7F3152B8 end:0x7F3152BC
+
+game/Unk7F034E94.cpp:
+	.vmtext     start:0x7F034E94 end:0x7F035068
+	.ctors      start:0x7F3149C8 end:0x7F3149CC
+	.dtors      start:0x7F3152BC end:0x7F3152C0
+
+game/Unk7F035068.cpp:
+	.vmtext     start:0x7F035068 end:0x7F035548
+	.ctors      start:0x7F3149CC end:0x7F3149D0
+	.dtors      start:0x7F3152C0 end:0x7F3152C4
+
+game/Unk7F035548.cpp:
+	.vmtext     start:0x7F035548 end:0x7F035CA8
+	.ctors      start:0x7F3149D0 end:0x7F3149D4
+	.dtors      start:0x7F3152C4 end:0x7F3152C8
+
+game/Unk7F035CA8.cpp:
+	.vmtext     start:0x7F035CA8 end:0x7F036A68
+	.ctors      start:0x7F3149D4 end:0x7F3149D8
+	.dtors      start:0x7F3152C8 end:0x7F3152CC
+
+game/Unk7F036A68.cpp:
+	.vmtext     start:0x7F036A68 end:0x7F037D6C
+	.ctors      start:0x7F3149D8 end:0x7F3149DC
+	.dtors      start:0x7F3152CC end:0x7F3152D0
+
+game/Unk7F037D6C.cpp:
+	.vmtext     start:0x7F037D6C end:0x7F042AD0
+	.ctors      start:0x7F3149DC end:0x7F3149E0
+	.dtors      start:0x7F3152D0 end:0x7F3152D4
+
+game/Unk7F042AD0.cpp:
+	.vmtext     start:0x7F042AD0 end:0x7F044684
+	.ctors      start:0x7F3149E0 end:0x7F3149E4
+	.dtors      start:0x7F3152D4 end:0x7F3152D8
+
+game/Unk7F044684.cpp:
+	.vmtext     start:0x7F044684 end:0x7F045BDC
+	.ctors      start:0x7F3149E4 end:0x7F3149E8
+
+game/Unk7F045BDC.cpp:
+	.vmtext     start:0x7F045BDC end:0x7F046C78
+	.ctors      start:0x7F3149E8 end:0x7F3149EC
+	.dtors      start:0x7F3152D8 end:0x7F3152DC
+
+game/Unk7F046C78.cpp:
+	.vmtext     start:0x7F046C78 end:0x7F047534
+	.ctors      start:0x7F3149EC end:0x7F3149F0
+	.dtors      start:0x7F3152DC end:0x7F3152E0
+
+game/Unk7F047534.cpp:
+	.vmtext     start:0x7F047534 end:0x7F0484D0
+	.ctors      start:0x7F3149F0 end:0x7F3149F4
+	.dtors      start:0x7F3152E0 end:0x7F3152E4
+
+game/Unk7F0484D0.cpp:
+	.vmtext     start:0x7F0484D0 end:0x7F0489D4
+	.ctors      start:0x7F3149F4 end:0x7F3149F8
+	.dtors      start:0x7F3152E4 end:0x7F3152E8
+
+game/Unk7F0489D4.cpp:
+	.vmtext     start:0x7F0489D4 end:0x7F04A5A8
+	.ctors      start:0x7F3149F8 end:0x7F3149FC
+	.dtors      start:0x7F3152E8 end:0x7F3152EC
+
+game/Unk7F04A5A8.cpp:
+	.vmtext     start:0x7F04A5A8 end:0x7F04BF88
+	.ctors      start:0x7F3149FC end:0x7F314A00
+	.dtors      start:0x7F3152EC end:0x7F3152F0
+
+game/Unk7F04BF88.cpp:
+	.vmtext     start:0x7F04BF88 end:0x7F04C7F8
+	.ctors      start:0x7F314A00 end:0x7F314A04
+	.dtors      start:0x7F3152F0 end:0x7F3152F4
+
+game/Unk7F04C7F8.cpp:
+	.vmtext     start:0x7F04C7F8 end:0x7F04CB98
+	.ctors      start:0x7F314A04 end:0x7F314A08
+	.dtors      start:0x7F3152F4 end:0x7F3152F8
+
+game/Unk7F04CB98.cpp:
+	.vmtext     start:0x7F04CB98 end:0x7F04D188
+	.ctors      start:0x7F314A08 end:0x7F314A0C
+	.dtors      start:0x7F3152F8 end:0x7F3152FC
+
+game/Unk7F04D188.cpp:
+	.vmtext     start:0x7F04D188 end:0x7F04D634
+	.ctors      start:0x7F314A0C end:0x7F314A10
+	.dtors      start:0x7F3152FC end:0x7F315300
+
+game/Unk7F04D634.cpp:
+	.vmtext     start:0x7F04D634 end:0x7F04EA24
+	.ctors      start:0x7F314A10 end:0x7F314A14
+	.dtors      start:0x7F315300 end:0x7F315304
+
+game/Unk7F04EA24.cpp:
+	.vmtext     start:0x7F04EA24 end:0x7F04EDF0
+	.ctors      start:0x7F314A14 end:0x7F314A18
+	.dtors      start:0x7F315304 end:0x7F315308
+
+game/Unk7F04EDF0.cpp:
+	.vmtext     start:0x7F04EDF0 end:0x7F04F180
+	.ctors      start:0x7F314A18 end:0x7F314A1C
+	.dtors      start:0x7F315308 end:0x7F31530C
+
+game/Unk7F04F180.cpp:
+	.vmtext     start:0x7F04F180 end:0x7F04F4F8
+	.ctors      start:0x7F314A1C end:0x7F314A20
+	.dtors      start:0x7F31530C end:0x7F315310
+
+game/Unk7F04F4F8.cpp:
+	.vmtext     start:0x7F04F4F8 end:0x7F04F9F8
+	.ctors      start:0x7F314A20 end:0x7F314A24
+	.dtors      start:0x7F315310 end:0x7F315314
+
+game/Unk7F04F9F8.cpp:
+	.vmtext     start:0x7F04F9F8 end:0x7F0511F0
+	.ctors      start:0x7F314A24 end:0x7F314A28
+	.dtors      start:0x7F315314 end:0x7F315318
+
+game/Unk7F0511F0.cpp:
+	.vmtext     start:0x7F0511F0 end:0x7F051598
+	.ctors      start:0x7F314A28 end:0x7F314A2C
+	.dtors      start:0x7F315318 end:0x7F31531C
+
+game/Unk7F051598.cpp:
+	.vmtext     start:0x7F051598 end:0x7F053798
+	.ctors      start:0x7F314A2C end:0x7F314A30
+	.dtors      start:0x7F31531C end:0x7F315320
+
+game/Unk7F053798.cpp:
+	.vmtext     start:0x7F053798 end:0x7F055728
+	.ctors      start:0x7F314A30 end:0x7F314A34
+	.dtors      start:0x7F315320 end:0x7F315324
+
+game/Unk7F055728.cpp:
+	.vmtext     start:0x7F055728 end:0x7F05DBBC
+	.ctors      start:0x7F314A34 end:0x7F314A38
+
+game/Unk7F05DBBC.cpp:
+	.vmtext     start:0x7F05DBBC end:0x7F05EF50
+	.ctors      start:0x7F314A38 end:0x7F314A3C
+	.dtors      start:0x7F315324 end:0x7F315328
+
+game/Unk7F05EF50.cpp:
+	.vmtext     start:0x7F05EF50 end:0x7F062D44
+	.ctors      start:0x7F314A3C end:0x7F314A40
+
+game/Unk7F062D44.cpp:
+	.vmtext     start:0x7F062D44 end:0x7F067CF8
+	.ctors      start:0x7F314A40 end:0x7F314A44
+	.dtors      start:0x7F315328 end:0x7F31532C
+
+game/Unk7F067CF8.cpp:
+	.vmtext     start:0x7F067CF8 end:0x7F06D3C0
+	.ctors      start:0x7F314A44 end:0x7F314A48
+	.dtors      start:0x7F31532C end:0x7F315330
+
+game/Unk7F06D3C0.cpp:
+	.vmtext     start:0x7F06D3C0 end:0x7F06F144
+	.ctors      start:0x7F314A48 end:0x7F314A4C
+	.dtors      start:0x7F315330 end:0x7F315334
+
+game/Unk7F06F144.cpp:
+	.vmtext     start:0x7F06F144 end:0x7F06F61C
+	.ctors      start:0x7F314A4C end:0x7F314A50
+	.dtors      start:0x7F315334 end:0x7F315338
+
+game/Unk7F06F61C.cpp:
+	.vmtext     start:0x7F06F61C end:0x7F06FAC0
+	.ctors      start:0x7F314A50 end:0x7F314A54
+	.dtors      start:0x7F315338 end:0x7F31533C
+
+game/Unk7F06FAC0.cpp:
+	.vmtext     start:0x7F06FAC0 end:0x7F07496C
+	.ctors      start:0x7F314A54 end:0x7F314A58
+	.dtors      start:0x7F31533C end:0x7F315340
+
+game/Unk7F07496C.cpp:
+	.vmtext     start:0x7F07496C end:0x7F075134
+	.ctors      start:0x7F314A58 end:0x7F314A5C
+	.dtors      start:0x7F315340 end:0x7F315344
+
+game/Unk7F075134.cpp:
+	.vmtext     start:0x7F075134 end:0x7F076214
+	.ctors      start:0x7F314A5C end:0x7F314A60
+	.dtors      start:0x7F315344 end:0x7F315348
+
+game/Unk7F076214.cpp:
+	.vmtext     start:0x7F076214 end:0x7F0768D4
+	.ctors      start:0x7F314A60 end:0x7F314A64
+	.dtors      start:0x7F315348 end:0x7F31534C
+
+game/Unk7F0768D4.cpp:
+	.vmtext     start:0x7F0768D4 end:0x7F0805A8
+	.ctors      start:0x7F314A64 end:0x7F314A68
+	.dtors      start:0x7F31534C end:0x7F315350
+
+game/Unk7F0805A8.cpp:
+	.vmtext     start:0x7F0805A8 end:0x7F081F8C
+	.ctors      start:0x7F314A68 end:0x7F314A6C
+	.dtors      start:0x7F315350 end:0x7F315354
+
+game/Unk7F081F8C.cpp:
+	.vmtext     start:0x7F081F8C end:0x7F0848B4
+	.ctors      start:0x7F314A6C end:0x7F314A70
+	.dtors      start:0x7F315354 end:0x7F315358
+
+game/Unk7F0848B4.cpp:
+	.vmtext     start:0x7F0848B4 end:0x7F086C64
+	.ctors      start:0x7F314A70 end:0x7F314A74
+	.dtors      start:0x7F315358 end:0x7F31535C
+
+game/Unk7F086C64.cpp:
+	.vmtext     start:0x7F086C64 end:0x7F0873E0
+	.ctors      start:0x7F314A74 end:0x7F314A78
+	.dtors      start:0x7F31535C end:0x7F315360
+
+game/Unk7F0873E0.cpp:
+	.vmtext     start:0x7F0873E0 end:0x7F0882E4
+	.ctors      start:0x7F314A78 end:0x7F314A7C
+	.dtors      start:0x7F315360 end:0x7F315364
+
+game/Unk7F0882E4.cpp:
+	.vmtext     start:0x7F0882E4 end:0x7F08861C
+	.ctors      start:0x7F314A7C end:0x7F314A80
+	.dtors      start:0x7F315364 end:0x7F315368
+
+game/Unk7F08861C.cpp:
+	.vmtext     start:0x7F08861C end:0x7F0899C0
+	.ctors      start:0x7F314A80 end:0x7F314A84
+	.dtors      start:0x7F315368 end:0x7F31536C
+
+game/Unk7F0899C0.cpp:
+	.vmtext     start:0x7F0899C0 end:0x7F08A78C
+	.ctors      start:0x7F314A84 end:0x7F314A88
+	.dtors      start:0x7F31536C end:0x7F315370
+
+game/Unk7F08A78C.cpp:
+	.vmtext     start:0x7F08A78C end:0x7F08ADB0
+	.ctors      start:0x7F314A88 end:0x7F314A8C
+	.dtors      start:0x7F315370 end:0x7F315374
+
+game/Unk7F08ADB0.cpp:
+	.vmtext     start:0x7F08ADB0 end:0x7F08B5CC
+	.ctors      start:0x7F314A8C end:0x7F314A90
+	.dtors      start:0x7F315374 end:0x7F315378
+
+game/Unk7F08B5CC.cpp:
+	.vmtext     start:0x7F08B5CC end:0x7F090440
+	.ctors      start:0x7F314A90 end:0x7F314A94
+	.dtors      start:0x7F315378 end:0x7F31537C
+
+game/Unk7F090440.cpp:
+	.vmtext     start:0x7F090440 end:0x7F0958F0
+	.ctors      start:0x7F314A94 end:0x7F314A98
+	.dtors      start:0x7F31537C end:0x7F315380
+
+game/Unk7F0958F0.cpp:
+	.vmtext     start:0x7F0958F0 end:0x7F09A928
+	.ctors      start:0x7F314A98 end:0x7F314A9C
+	.dtors      start:0x7F315380 end:0x7F315384
+
+game/Unk7F09A928.cpp:
+	.vmtext     start:0x7F09A928 end:0x7F09B16C
+	.ctors      start:0x7F314A9C end:0x7F314AA0
+	.dtors      start:0x7F315384 end:0x7F315388
+
+game/Unk7F09B16C.cpp:
+	.vmtext     start:0x7F09B16C end:0x7F0A8010
+	.ctors      start:0x7F314AA0 end:0x7F314AA4
+	.dtors      start:0x7F315388 end:0x7F31538C
+
+game/Unk7F0A8010.cpp:
+	.vmtext     start:0x7F0A8010 end:0x7F0A87F4
+	.ctors      start:0x7F314AA4 end:0x7F314AA8
+
+game/Unk7F0A87F4.cpp:
+	.vmtext     start:0x7F0A87F4 end:0x7F0A9A08
+	.ctors      start:0x7F314AA8 end:0x7F314AAC
+	.dtors      start:0x7F31538C end:0x7F315390
+
+game/Unk7F0A9A08.cpp:
+	.vmtext     start:0x7F0A9A08 end:0x7F0ADE48
+	.ctors      start:0x7F314AAC end:0x7F314AB0
+	.dtors      start:0x7F315390 end:0x7F315394
+
+game/Unk7F0ADE48.cpp:
+	.vmtext     start:0x7F0ADE48 end:0x7F0AE18C
+	.ctors      start:0x7F314AB0 end:0x7F314AB4
+	.dtors      start:0x7F315394 end:0x7F315398
+
+game/Unk7F0AE18C.cpp:
+	.vmtext     start:0x7F0AE18C end:0x7F0AE578
+	.ctors      start:0x7F314AB4 end:0x7F314AB8
+	.dtors      start:0x7F315398 end:0x7F31539C
+
+game/Unk7F0AE578.cpp:
+	.vmtext     start:0x7F0AE578 end:0x7F0AE928
+	.ctors      start:0x7F314AB8 end:0x7F314ABC
+	.dtors      start:0x7F31539C end:0x7F3153A0
+
+game/Unk7F0AE928.cpp:
+	.vmtext     start:0x7F0AE928 end:0x7F0AEE64
+	.ctors      start:0x7F314ABC end:0x7F314AC0
+	.dtors      start:0x7F3153A0 end:0x7F3153A4
+
+game/Unk7F0AEE64.cpp:
+	.vmtext     start:0x7F0AEE64 end:0x7F0AF118
+	.ctors      start:0x7F314AC0 end:0x7F314AC4
+	.dtors      start:0x7F3153A4 end:0x7F3153A8
+
+game/Unk7F0AF118.cpp:
+	.vmtext     start:0x7F0AF118 end:0x7F0AF4F0
+	.ctors      start:0x7F314AC4 end:0x7F314AC8
+	.dtors      start:0x7F3153A8 end:0x7F3153AC
+
+game/Unk7F0AF4F0.cpp:
+	.vmtext     start:0x7F0AF4F0 end:0x7F0AF900
+	.ctors      start:0x7F314AC8 end:0x7F314ACC
+	.dtors      start:0x7F3153AC end:0x7F3153B0
+
+game/Unk7F0AF900.cpp:
+	.vmtext     start:0x7F0AF900 end:0x7F0AFAF8
+	.ctors      start:0x7F314ACC end:0x7F314AD0
+	.dtors      start:0x7F3153B0 end:0x7F3153B4
+
+game/Unk7F0AFAF8.cpp:
+	.vmtext     start:0x7F0AFAF8 end:0x7F0B2868
+	.ctors      start:0x7F314AD0 end:0x7F314AD4
+	.dtors      start:0x7F3153B4 end:0x7F3153B8
+
+game/Unk7F0B2868.cpp:
+	.vmtext     start:0x7F0B2868 end:0x7F0B48CC
+	.ctors      start:0x7F314AD4 end:0x7F314AD8
+	.dtors      start:0x7F3153B8 end:0x7F3153BC
+
+game/Unk7F0B48CC.cpp:
+	.vmtext     start:0x7F0B48CC end:0x7F0B56B0
+	.ctors      start:0x7F314AD8 end:0x7F314ADC
+	.dtors      start:0x7F3153BC end:0x7F3153C0
+
+game/Unk7F0B56B0.cpp:
+	.vmtext     start:0x7F0B56B0 end:0x7F0B5D84
+	.ctors      start:0x7F314ADC end:0x7F314AE0
+	.dtors      start:0x7F3153C0 end:0x7F3153C4
+
+game/Unk7F0B5D84.cpp:
+	.vmtext     start:0x7F0B5D84 end:0x7F0B6108
+	.ctors      start:0x7F314AE0 end:0x7F314AE4
+	.dtors      start:0x7F3153C4 end:0x7F3153C8
+
+game/Unk7F0B6108.cpp:
+	.vmtext     start:0x7F0B6108 end:0x7F0B6614
+	.ctors      start:0x7F314AE4 end:0x7F314AE8
+	.dtors      start:0x7F3153C8 end:0x7F3153CC
+
+game/Unk7F0B6614.cpp:
+	.vmtext     start:0x7F0B6614 end:0x7F0BB024
+	.ctors      start:0x7F314AE8 end:0x7F314AEC
+	.dtors      start:0x7F3153CC end:0x7F3153D0
+
+game/Unk7F0BB024.cpp:
+	.vmtext     start:0x7F0BB024 end:0x7F0BB1D8
+	.ctors      start:0x7F314AEC end:0x7F314AF0
+	.dtors      start:0x7F3153D0 end:0x7F3153D4
+
+game/Unk7F0BB1D8.cpp:
+	.vmtext     start:0x7F0BB1D8 end:0x7F0BB31C
+	.ctors      start:0x7F314AF0 end:0x7F314AF4
+	.dtors      start:0x7F3153D4 end:0x7F3153D8
+
+game/Unk7F0BB31C.cpp:
+	.vmtext     start:0x7F0BB31C end:0x7F0BB4EC
+	.ctors      start:0x7F314AF4 end:0x7F314AF8
+	.dtors      start:0x7F3153D8 end:0x7F3153DC
+
+game/Unk7F0BB4EC.cpp:
+	.vmtext     start:0x7F0BB4EC end:0x7F0BC670
+	.ctors      start:0x7F314AF8 end:0x7F314AFC
+	.dtors      start:0x7F3153DC end:0x7F3153E0
+
+game/Unk7F0BC670.cpp:
+	.vmtext     start:0x7F0BC670 end:0x7F0BC9B8
+	.ctors      start:0x7F314AFC end:0x7F314B00
+	.dtors      start:0x7F3153E0 end:0x7F3153E4
+
+game/Unk7F0BC9B8.cpp:
+	.vmtext     start:0x7F0BC9B8 end:0x7F0C0AE4
+	.ctors      start:0x7F314B00 end:0x7F314B04
+	.dtors      start:0x7F3153E4 end:0x7F3153E8
+
+game/Unk7F0C0AE4.cpp:
+	.vmtext     start:0x7F0C0AE4 end:0x7F0C3678
+	.ctors      start:0x7F314B04 end:0x7F314B08
+	.dtors      start:0x7F3153E8 end:0x7F3153EC
+
+game/Unk7F0C3678.cpp:
+	.vmtext     start:0x7F0C3678 end:0x7F0C3DA8
+	.ctors      start:0x7F314B08 end:0x7F314B0C
+	.dtors      start:0x7F3153EC end:0x7F3153F0
+
+game/Unk7F0C3DA8.cpp:
+	.vmtext     start:0x7F0C3DA8 end:0x7F0C5534
+	.ctors      start:0x7F314B0C end:0x7F314B10
+	.dtors      start:0x7F3153F0 end:0x7F3153F4
+
+game/Unk7F0C5534.cpp:
+	.vmtext     start:0x7F0C5534 end:0x7F0C7748
+	.ctors      start:0x7F314B10 end:0x7F314B14
+	.dtors      start:0x7F3153F4 end:0x7F3153F8
+
+game/Unk7F0C7748.cpp:
+	.vmtext     start:0x7F0C7748 end:0x7F0C877C
+	.ctors      start:0x7F314B14 end:0x7F314B18
+	.dtors      start:0x7F3153F8 end:0x7F3153FC
+
+game/Unk7F0C877C.cpp:
+	.vmtext     start:0x7F0C877C end:0x7F0CB0C8
+	.ctors      start:0x7F314B18 end:0x7F314B1C
+	.dtors      start:0x7F3153FC end:0x7F315400
+
+game/Unk7F0CB0C8.cpp:
+	.vmtext     start:0x7F0CB0C8 end:0x7F0CC254
+	.ctors      start:0x7F314B1C end:0x7F314B20
+	.dtors      start:0x7F315400 end:0x7F315404
+
+game/Unk7F0CC254.cpp:
+	.vmtext     start:0x7F0CC254 end:0x7F0CC4AC
+	.ctors      start:0x7F314B20 end:0x7F314B24
+	.dtors      start:0x7F315404 end:0x7F315408
+
+game/Unk7F0CC4AC.cpp:
+	.vmtext     start:0x7F0CC4AC end:0x7F0CC704
+	.ctors      start:0x7F314B24 end:0x7F314B28
+	.dtors      start:0x7F315408 end:0x7F31540C
+
+game/Unk7F0CC704.cpp:
+	.vmtext     start:0x7F0CC704 end:0x7F0CD198
+	.ctors      start:0x7F314B28 end:0x7F314B2C
+	.dtors      start:0x7F31540C end:0x7F315410
+
+game/Unk7F0CD198.cpp:
+	.vmtext     start:0x7F0CD198 end:0x7F0CD3EC
+	.ctors      start:0x7F314B2C end:0x7F314B30
+	.dtors      start:0x7F315410 end:0x7F315414
+
+game/Unk7F0CD3EC.cpp:
+	.vmtext     start:0x7F0CD3EC end:0x7F0CD640
+	.ctors      start:0x7F314B30 end:0x7F314B34
+	.dtors      start:0x7F315414 end:0x7F315418
+
+game/Unk7F0CD640.cpp:
+	.vmtext     start:0x7F0CD640 end:0x7F0CDF68
+	.ctors      start:0x7F314B34 end:0x7F314B38
+	.dtors      start:0x7F315418 end:0x7F31541C
+
+game/Unk7F0CDF68.cpp:
+	.vmtext     start:0x7F0CDF68 end:0x7F0D1874
+	.ctors      start:0x7F314B38 end:0x7F314B3C
+	.dtors      start:0x7F31541C end:0x7F315420
+
+game/Unk7F0D1874.cpp:
+	.vmtext     start:0x7F0D1874 end:0x7F0D2468
+	.ctors      start:0x7F314B3C end:0x7F314B40
+	.dtors      start:0x7F315420 end:0x7F315424
+
+game/Unk7F0D2468.cpp:
+	.vmtext     start:0x7F0D2468 end:0x7F0D3174
+	.ctors      start:0x7F314B40 end:0x7F314B44
+	.dtors      start:0x7F315424 end:0x7F315428
+
+game/Unk7F0D3174.cpp:
+	.vmtext     start:0x7F0D3174 end:0x7F0D33B8
+	.ctors      start:0x7F314B44 end:0x7F314B48
+	.dtors      start:0x7F315428 end:0x7F31542C
+
+game/Unk7F0D33B8.cpp:
+	.vmtext     start:0x7F0D33B8 end:0x7F0D3674
+	.ctors      start:0x7F314B48 end:0x7F314B4C
+	.dtors      start:0x7F31542C end:0x7F315430
+
+game/Unk7F0D3674.cpp:
+	.vmtext     start:0x7F0D3674 end:0x7F0D38A4
+	.ctors      start:0x7F314B4C end:0x7F314B50
+	.dtors      start:0x7F315430 end:0x7F315434
+
+game/Unk7F0D38A4.cpp:
+	.vmtext     start:0x7F0D38A4 end:0x7F0D531C
+	.ctors      start:0x7F314B50 end:0x7F314B54
+	.dtors      start:0x7F315434 end:0x7F315438
+
+game/Unk7F0D531C.cpp:
+	.vmtext     start:0x7F0D531C end:0x7F0D5A14
+	.ctors      start:0x7F314B54 end:0x7F314B58
+	.dtors      start:0x7F315438 end:0x7F31543C
+
+game/Unk7F0D5A14.cpp:
+	.vmtext     start:0x7F0D5A14 end:0x7F0D6434
+	.ctors      start:0x7F314B58 end:0x7F314B5C
+	.dtors      start:0x7F31543C end:0x7F315440
+
+game/Unk7F0D6434.cpp:
+	.vmtext     start:0x7F0D6434 end:0x7F0D9524
+	.ctors      start:0x7F314B5C end:0x7F314B60
+	.dtors      start:0x7F315440 end:0x7F315444
+
+game/Unk7F0D9524.cpp:
+	.vmtext     start:0x7F0D9524 end:0x7F0DADD4
+	.ctors      start:0x7F314B60 end:0x7F314B64
+	.dtors      start:0x7F315444 end:0x7F315448
+
+game/Unk7F0DADD4.cpp:
+	.vmtext     start:0x7F0DADD4 end:0x7F0DC3B4
+	.ctors      start:0x7F314B64 end:0x7F314B68
+	.dtors      start:0x7F315448 end:0x7F31544C
+
+game/Unk7F0DC3B4.cpp:
+	.vmtext     start:0x7F0DC3B4 end:0x7F0DCBC4
+	.ctors      start:0x7F314B68 end:0x7F314B6C
+	.dtors      start:0x7F31544C end:0x7F315450
+
+game/Unk7F0DCBC4.cpp:
+	.vmtext     start:0x7F0DCBC4 end:0x7F0DE2B8
+	.ctors      start:0x7F314B6C end:0x7F314B70
+	.dtors      start:0x7F315450 end:0x7F315454
+
+game/Unk7F0DE2B8.cpp:
+	.vmtext     start:0x7F0DE2B8 end:0x7F0DEA30
+	.ctors      start:0x7F314B70 end:0x7F314B74
+	.dtors      start:0x7F315454 end:0x7F315458
+
+game/Unk7F0DEA30.cpp:
+	.vmtext     start:0x7F0DEA30 end:0x7F0DF328
+	.ctors      start:0x7F314B74 end:0x7F314B78
+	.dtors      start:0x7F315458 end:0x7F31545C
+
+game/Unk7F0DF328.cpp:
+	.vmtext     start:0x7F0DF328 end:0x7F0DFAB0
+	.ctors      start:0x7F314B78 end:0x7F314B7C
+	.dtors      start:0x7F31545C end:0x7F315460
+
+game/Unk7F0DFAB0.cpp:
+	.vmtext     start:0x7F0DFAB0 end:0x7F0E16B8
+	.ctors      start:0x7F314B7C end:0x7F314B80
+	.dtors      start:0x7F315460 end:0x7F315464
+
+game/Unk7F0E16B8.cpp:
+	.vmtext     start:0x7F0E16B8 end:0x7F0E2164
+	.ctors      start:0x7F314B80 end:0x7F314B84
+	.dtors      start:0x7F315464 end:0x7F315468
+
+game/Unk7F0E2164.cpp:
+	.vmtext     start:0x7F0E2164 end:0x7F0E25F8
+	.ctors      start:0x7F314B84 end:0x7F314B88
+	.dtors      start:0x7F315468 end:0x7F31546C
+
+game/Unk7F0E25F8.cpp:
+	.vmtext     start:0x7F0E25F8 end:0x7F0E76A0
+	.ctors      start:0x7F314B88 end:0x7F314B8C
+	.dtors      start:0x7F31546C end:0x7F315470
+
+game/Unk7F0E76A0.cpp:
+	.vmtext     start:0x7F0E76A0 end:0x7F0E7EE0
+	.ctors      start:0x7F314B8C end:0x7F314B90
+	.dtors      start:0x7F315470 end:0x7F315474
+
+game/Unk7F0E7EE0.cpp:
+	.vmtext     start:0x7F0E7EE0 end:0x7F0E81A0
+	.ctors      start:0x7F314B90 end:0x7F314B94
+	.dtors      start:0x7F315474 end:0x7F315478
+
+game/Unk7F0E81A0.cpp:
+	.vmtext     start:0x7F0E81A0 end:0x7F0E86AC
+	.ctors      start:0x7F314B94 end:0x7F314B98
+	.dtors      start:0x7F315478 end:0x7F31547C
+
+game/Unk7F0E86AC.cpp:
+	.vmtext     start:0x7F0E86AC end:0x7F0EAAFC
+	.ctors      start:0x7F314B98 end:0x7F314B9C
+	.dtors      start:0x7F31547C end:0x7F315480
+
+game/Unk7F0EAAFC.cpp:
+	.vmtext     start:0x7F0EAAFC end:0x7F0EB25C
+	.ctors      start:0x7F314B9C end:0x7F314BA0
+	.dtors      start:0x7F315480 end:0x7F315484
+
+game/Unk7F0EB25C.cpp:
+	.vmtext     start:0x7F0EB25C end:0x7F0EB888
+	.ctors      start:0x7F314BA0 end:0x7F314BA4
+	.dtors      start:0x7F315484 end:0x7F315488
+
+game/Unk7F0EB888.cpp:
+	.vmtext     start:0x7F0EB888 end:0x7F0ED2B0
+	.ctors      start:0x7F314BA4 end:0x7F314BA8
+	.dtors      start:0x7F315488 end:0x7F31548C
+
+game/Unk7F0ED2B0.cpp:
+	.vmtext     start:0x7F0ED2B0 end:0x7F0EDE60
+	.ctors      start:0x7F314BA8 end:0x7F314BAC
+	.dtors      start:0x7F31548C end:0x7F315490
+
+game/Unk7F0EDE60.cpp:
+	.vmtext     start:0x7F0EDE60 end:0x7F0EE484
+	.ctors      start:0x7F314BAC end:0x7F314BB0
+	.dtors      start:0x7F315490 end:0x7F315494
+
+game/Unk7F0EE484.cpp:
+	.vmtext     start:0x7F0EE484 end:0x7F0F16A4
+	.ctors      start:0x7F314BB0 end:0x7F314BB4
+	.dtors      start:0x7F315494 end:0x7F315498
+
+game/Unk7F0F16A4.cpp:
+	.vmtext     start:0x7F0F16A4 end:0x7F0F1E5C
+	.ctors      start:0x7F314BB4 end:0x7F314BB8
+	.dtors      start:0x7F315498 end:0x7F31549C
+
+game/Unk7F0F1E5C.cpp:
+	.vmtext     start:0x7F0F1E5C end:0x7F0F25A8
+	.ctors      start:0x7F314BB8 end:0x7F314BBC
+	.dtors      start:0x7F31549C end:0x7F3154A0
+
+game/Unk7F0F25A8.cpp:
+	.vmtext     start:0x7F0F25A8 end:0x7F0F5D60
+	.ctors      start:0x7F314BBC end:0x7F314BC0
+	.dtors      start:0x7F3154A0 end:0x7F3154A4
+
+game/Unk7F0F5D60.cpp:
+	.vmtext     start:0x7F0F5D60 end:0x7F0F69C8
+	.ctors      start:0x7F314BC0 end:0x7F314BC4
+	.dtors      start:0x7F3154A4 end:0x7F3154A8
+
+game/Unk7F0F69C8.cpp:
+	.vmtext     start:0x7F0F69C8 end:0x7F0F73B0
+	.ctors      start:0x7F314BC4 end:0x7F314BC8
+	.dtors      start:0x7F3154A8 end:0x7F3154AC
+
+game/Unk7F0F73B0.cpp:
+	.vmtext     start:0x7F0F73B0 end:0x7F0F81E8
+	.ctors      start:0x7F314BC8 end:0x7F314BCC
+	.dtors      start:0x7F3154AC end:0x7F3154B0
+
+game/Unk7F0F81E8.cpp:
+	.vmtext     start:0x7F0F81E8 end:0x7F0F86F8
+	.ctors      start:0x7F314BCC end:0x7F314BD0
+	.dtors      start:0x7F3154B0 end:0x7F3154B4
+
+game/Unk7F0F86F8.cpp:
+	.vmtext     start:0x7F0F86F8 end:0x7F0F8F28
+	.ctors      start:0x7F314BD0 end:0x7F314BD4
+	.dtors      start:0x7F3154B4 end:0x7F3154B8
+
+game/Unk7F0F8F28.cpp:
+	.vmtext     start:0x7F0F8F28 end:0x7F0FA87C
+	.ctors      start:0x7F314BD4 end:0x7F314BD8
+	.dtors      start:0x7F3154B8 end:0x7F3154BC
+
+game/Unk7F0FA87C.cpp:
+	.vmtext     start:0x7F0FA87C end:0x7F0FAB60
+	.ctors      start:0x7F314BD8 end:0x7F314BDC
+	.dtors      start:0x7F3154BC end:0x7F3154C0
+
+game/Unk7F0FAB60.cpp:
+	.vmtext     start:0x7F0FAB60 end:0x7F0FDE58
+	.ctors      start:0x7F314BDC end:0x7F314BE0
+	.dtors      start:0x7F3154C0 end:0x7F3154C4
+
+game/Unk7F0FDE58.cpp:
+	.vmtext     start:0x7F0FDE58 end:0x7F0FE490
+	.ctors      start:0x7F314BE0 end:0x7F314BE4
+	.dtors      start:0x7F3154C4 end:0x7F3154C8
+
+game/Unk7F0FE490.cpp:
+	.vmtext     start:0x7F0FE490 end:0x7F0FEC20
+	.ctors      start:0x7F314BE4 end:0x7F314BE8
+	.dtors      start:0x7F3154C8 end:0x7F3154CC
+
+game/Unk7F0FEC20.cpp:
+	.vmtext     start:0x7F0FEC20 end:0x7F102344
+	.ctors      start:0x7F314BE8 end:0x7F314BEC
+	.dtors      start:0x7F3154CC end:0x7F3154D0
+
+game/Unk7F102344.cpp:
+	.vmtext     start:0x7F102344 end:0x7F102A18
+	.ctors      start:0x7F314BEC end:0x7F314BF0
+	.dtors      start:0x7F3154D0 end:0x7F3154D4
+
+game/Unk7F102A18.cpp:
+	.vmtext     start:0x7F102A18 end:0x7F1031F8
+	.ctors      start:0x7F314BF0 end:0x7F314BF4
+	.dtors      start:0x7F3154D4 end:0x7F3154D8
+
+game/Unk7F1031F8.cpp:
+	.vmtext     start:0x7F1031F8 end:0x7F105464
+	.ctors      start:0x7F314BF4 end:0x7F314BF8
+	.dtors      start:0x7F3154D8 end:0x7F3154DC
+
+game/Unk7F105464.cpp:
+	.vmtext     start:0x7F105464 end:0x7F105A7C
+	.ctors      start:0x7F314BF8 end:0x7F314BFC
+	.dtors      start:0x7F3154DC end:0x7F3154E0
+
+game/Unk7F105A7C.cpp:
+	.vmtext     start:0x7F105A7C end:0x7F106104
+	.ctors      start:0x7F314BFC end:0x7F314C00
+	.dtors      start:0x7F3154E0 end:0x7F3154E4
+
+game/Unk7F106104.cpp:
+	.vmtext     start:0x7F106104 end:0x7F109C5C
+	.ctors      start:0x7F314C00 end:0x7F314C04
+	.dtors      start:0x7F3154E4 end:0x7F3154E8
+
+game/Unk7F109C5C.cpp:
+	.vmtext     start:0x7F109C5C end:0x7F10A73C
+	.ctors      start:0x7F314C04 end:0x7F314C08
+	.dtors      start:0x7F3154E8 end:0x7F3154EC
+
+game/Unk7F10A73C.cpp:
+	.vmtext     start:0x7F10A73C end:0x7F10AF08
+	.ctors      start:0x7F314C08 end:0x7F314C0C
+	.dtors      start:0x7F3154EC end:0x7F3154F0
+
+game/Unk7F10AF08.cpp:
+	.vmtext     start:0x7F10AF08 end:0x7F111658
+	.ctors      start:0x7F314C0C end:0x7F314C10
+	.dtors      start:0x7F3154F0 end:0x7F3154F4
+
+game/Unk7F111658.cpp:
+	.vmtext     start:0x7F111658 end:0x7F1125A0
+	.ctors      start:0x7F314C10 end:0x7F314C14
+	.dtors      start:0x7F3154F4 end:0x7F3154F8
+
+game/Unk7F1125A0.cpp:
+	.vmtext     start:0x7F1125A0 end:0x7F11399C
+	.ctors      start:0x7F314C14 end:0x7F314C18
+	.dtors      start:0x7F3154F8 end:0x7F3154FC
+
+game/Unk7F11399C.cpp:
+	.vmtext     start:0x7F11399C end:0x7F11A790
+	.ctors      start:0x7F314C18 end:0x7F314C1C
+	.dtors      start:0x7F3154FC end:0x7F315500
+
+game/Unk7F11A790.cpp:
+	.vmtext     start:0x7F11A790 end:0x7F11B138
+	.ctors      start:0x7F314C1C end:0x7F314C20
+	.dtors      start:0x7F315500 end:0x7F315504
+
+game/Unk7F11B138.cpp:
+	.vmtext     start:0x7F11B138 end:0x7F11B4D0
+	.ctors      start:0x7F314C20 end:0x7F314C24
+	.dtors      start:0x7F315504 end:0x7F315508
+
+game/Unk7F11B4D0.cpp:
+	.vmtext     start:0x7F11B4D0 end:0x7F11BE1C
+	.ctors      start:0x7F314C24 end:0x7F314C28
+	.dtors      start:0x7F315508 end:0x7F31550C
+
+game/Unk7F11BE1C.cpp:
+	.vmtext     start:0x7F11BE1C end:0x7F11C6BC
+	.ctors      start:0x7F314C28 end:0x7F314C2C
+	.dtors      start:0x7F31550C end:0x7F315510
+
+game/Unk7F11C6BC.cpp:
+	.vmtext     start:0x7F11C6BC end:0x7F1216B8
+	.ctors      start:0x7F314C2C end:0x7F314C30
+	.dtors      start:0x7F315510 end:0x7F315514
+
+game/Unk7F1216B8.cpp:
+	.vmtext     start:0x7F1216B8 end:0x7F122540
+	.ctors      start:0x7F314C30 end:0x7F314C34
+	.dtors      start:0x7F315514 end:0x7F315518
+
+game/Unk7F122540.cpp:
+	.vmtext     start:0x7F122540 end:0x7F122D24
+	.ctors      start:0x7F314C34 end:0x7F314C38
+	.dtors      start:0x7F315518 end:0x7F31551C
+
+game/Unk7F122D24.cpp:
+	.vmtext     start:0x7F122D24 end:0x7F12378C
+	.ctors      start:0x7F314C38 end:0x7F314C3C
+	.dtors      start:0x7F31551C end:0x7F315520
+
+game/Unk7F12378C.cpp:
+	.vmtext     start:0x7F12378C end:0x7F1240DC
+	.ctors      start:0x7F314C3C end:0x7F314C40
+	.dtors      start:0x7F315520 end:0x7F315524
+
+game/Unk7F1240DC.cpp:
+	.vmtext     start:0x7F1240DC end:0x7F124A04
+	.ctors      start:0x7F314C40 end:0x7F314C44
+	.dtors      start:0x7F315524 end:0x7F315528
+
+game/Unk7F124A04.cpp:
+	.vmtext     start:0x7F124A04 end:0x7F1277E8
+	.ctors      start:0x7F314C44 end:0x7F314C48
+	.dtors      start:0x7F315528 end:0x7F31552C
+
+game/Unk7F1277E8.cpp:
+	.vmtext     start:0x7F1277E8 end:0x7F128C9C
+	.ctors      start:0x7F314C48 end:0x7F314C4C
+	.dtors      start:0x7F31552C end:0x7F315530
+
+game/Unk7F128C9C.cpp:
+	.vmtext     start:0x7F128C9C end:0x7F129738
+	.ctors      start:0x7F314C4C end:0x7F314C50
+	.dtors      start:0x7F315530 end:0x7F315534
+
+game/Unk7F129738.cpp:
+	.vmtext     start:0x7F129738 end:0x7F12B05C
+	.ctors      start:0x7F314C50 end:0x7F314C54
+	.dtors      start:0x7F315534 end:0x7F315538
+
+game/Unk7F12B05C.cpp:
+	.vmtext     start:0x7F12B05C end:0x7F12C2EC
+	.ctors      start:0x7F314C54 end:0x7F314C58
+	.dtors      start:0x7F315538 end:0x7F31553C
+
+game/Unk7F12C2EC.cpp:
+	.vmtext     start:0x7F12C2EC end:0x7F12F818
+	.ctors      start:0x7F314C58 end:0x7F314C5C
+	.dtors      start:0x7F31553C end:0x7F315540
+
+game/Unk7F12F818.cpp:
+	.vmtext     start:0x7F12F818 end:0x7F12FBC8
+	.ctors      start:0x7F314C5C end:0x7F314C60
+	.dtors      start:0x7F315540 end:0x7F315544
+
+game/Unk7F12FBC8.cpp:
+	.vmtext     start:0x7F12FBC8 end:0x7F1304F4
+	.ctors      start:0x7F314C60 end:0x7F314C64
+	.dtors      start:0x7F315544 end:0x7F315548
+
+game/Unk7F1304F4.cpp:
+	.vmtext     start:0x7F1304F4 end:0x7F131DDC
+	.ctors      start:0x7F314C64 end:0x7F314C68
+	.dtors      start:0x7F315548 end:0x7F31554C
+
+game/Unk7F131DDC.cpp:
+	.vmtext     start:0x7F131DDC end:0x7F132904
+	.ctors      start:0x7F314C68 end:0x7F314C6C
+	.dtors      start:0x7F31554C end:0x7F315550
+
+game/Unk7F132904.cpp:
+	.vmtext     start:0x7F132904 end:0x7F1339CC
+	.ctors      start:0x7F314C6C end:0x7F314C70
+	.dtors      start:0x7F315550 end:0x7F315554
+
+game/Unk7F1339CC.cpp:
+	.vmtext     start:0x7F1339CC end:0x7F134934
+	.ctors      start:0x7F314C70 end:0x7F314C74
+	.dtors      start:0x7F315554 end:0x7F315558
+
+game/Unk7F134934.cpp:
+	.vmtext     start:0x7F134934 end:0x7F135324
+	.ctors      start:0x7F314C74 end:0x7F314C78
+	.dtors      start:0x7F315558 end:0x7F31555C
+
+game/Unk7F135324.cpp:
+	.vmtext     start:0x7F135324 end:0x7F135708
+	.ctors      start:0x7F314C78 end:0x7F314C7C
+	.dtors      start:0x7F31555C end:0x7F315560
+
+game/Unk7F135708.cpp:
+	.vmtext     start:0x7F135708 end:0x7F1375A0
+	.ctors      start:0x7F314C7C end:0x7F314C80
+	.dtors      start:0x7F315560 end:0x7F315564
+
+game/Unk7F1375A0.cpp:
+	.vmtext     start:0x7F1375A0 end:0x7F1378E4
+	.ctors      start:0x7F314C80 end:0x7F314C84
+	.dtors      start:0x7F315564 end:0x7F315568
+
+game/Unk7F1378E4.cpp:
+	.vmtext     start:0x7F1378E4 end:0x7F137CA0
+	.ctors      start:0x7F314C84 end:0x7F314C88
+	.dtors      start:0x7F315568 end:0x7F31556C
+
+game/Unk7F137CA0.cpp:
+	.vmtext     start:0x7F137CA0 end:0x7F138780
+	.ctors      start:0x7F314C88 end:0x7F314C8C
+	.dtors      start:0x7F31556C end:0x7F315570
+
+game/Unk7F138780.cpp:
+	.vmtext     start:0x7F138780 end:0x7F139F50
+	.ctors      start:0x7F314C8C end:0x7F314C90
+	.dtors      start:0x7F315570 end:0x7F315574
+
+game/Unk7F139F50.cpp:
+	.vmtext     start:0x7F139F50 end:0x7F13A40C
+	.ctors      start:0x7F314C90 end:0x7F314C94
+	.dtors      start:0x7F315574 end:0x7F315578
+
+game/Unk7F13A40C.cpp:
+	.vmtext     start:0x7F13A40C end:0x7F13AFD4
+	.ctors      start:0x7F314C94 end:0x7F314C98
+	.dtors      start:0x7F315578 end:0x7F31557C
+
+game/Unk7F13AFD4.cpp:
+	.vmtext     start:0x7F13AFD4 end:0x7F13C34C
+	.ctors      start:0x7F314C98 end:0x7F314C9C
+	.dtors      start:0x7F31557C end:0x7F315580
+
+game/Unk7F13C34C.cpp:
+	.vmtext     start:0x7F13C34C end:0x7F13CC30
+	.ctors      start:0x7F314C9C end:0x7F314CA0
+	.dtors      start:0x7F315580 end:0x7F315584
+
+game/Unk7F13CC30.cpp:
+	.vmtext     start:0x7F13CC30 end:0x7F13CFA8
+	.ctors      start:0x7F314CA0 end:0x7F314CA4
+	.dtors      start:0x7F315584 end:0x7F315588
+
+game/Unk7F13CFA8.cpp:
+	.vmtext     start:0x7F13CFA8 end:0x7F13E6EC
+	.ctors      start:0x7F314CA4 end:0x7F314CA8
+	.dtors      start:0x7F315588 end:0x7F31558C
+
+game/Unk7F13E6EC.cpp:
+	.vmtext     start:0x7F13E6EC end:0x7F13ED24
+	.ctors      start:0x7F314CA8 end:0x7F314CAC
+	.dtors      start:0x7F31558C end:0x7F315590
+
+game/Unk7F13ED24.cpp:
+	.vmtext     start:0x7F13ED24 end:0x7F13F35C
+	.ctors      start:0x7F314CAC end:0x7F314CB0
+	.dtors      start:0x7F315590 end:0x7F315594
+
+game/Unk7F13F35C.cpp:
+	.vmtext     start:0x7F13F35C end:0x7F1401C0
+	.ctors      start:0x7F314CB0 end:0x7F314CB4
+	.dtors      start:0x7F315594 end:0x7F315598
+
+game/Unk7F1401C0.cpp:
+	.vmtext     start:0x7F1401C0 end:0x7F140904
+	.ctors      start:0x7F314CB4 end:0x7F314CB8
+	.dtors      start:0x7F315598 end:0x7F31559C
+
+game/Unk7F140904.cpp:
+	.vmtext     start:0x7F140904 end:0x7F140B88
+	.ctors      start:0x7F314CB8 end:0x7F314CBC
+	.dtors      start:0x7F31559C end:0x7F3155A0
+
+game/Unk7F140B88.cpp:
+	.vmtext     start:0x7F140B88 end:0x7F140E5C
+	.ctors      start:0x7F314CBC end:0x7F314CC0
+	.dtors      start:0x7F3155A0 end:0x7F3155A4
+
+game/Unk7F140E5C.cpp:
+	.vmtext     start:0x7F140E5C end:0x7F1412E4
+	.ctors      start:0x7F314CC0 end:0x7F314CC4
+	.dtors      start:0x7F3155A4 end:0x7F3155A8
+
+game/Unk7F1412E4.cpp:
+	.vmtext     start:0x7F1412E4 end:0x7F14152C
+	.ctors      start:0x7F314CC4 end:0x7F314CC8
+	.dtors      start:0x7F3155A8 end:0x7F3155AC
+
+game/Unk7F14152C.cpp:
+	.vmtext     start:0x7F14152C end:0x7F142168
+	.ctors      start:0x7F314CC8 end:0x7F314CCC
+	.dtors      start:0x7F3155AC end:0x7F3155B0
+
+game/Unk7F142168.cpp:
+	.vmtext     start:0x7F142168 end:0x7F142FB4
+	.ctors      start:0x7F314CCC end:0x7F314CD0
+	.dtors      start:0x7F3155B0 end:0x7F3155B4
+
+game/Unk7F142FB4.cpp:
+	.vmtext     start:0x7F142FB4 end:0x7F143A68
+	.ctors      start:0x7F314CD0 end:0x7F314CD4
+	.dtors      start:0x7F3155B4 end:0x7F3155B8
+
+game/Unk7F143A68.cpp:
+	.vmtext     start:0x7F143A68 end:0x7F143D58
+	.ctors      start:0x7F314CD4 end:0x7F314CD8
+	.dtors      start:0x7F3155B8 end:0x7F3155BC
+
+game/Unk7F143D58.cpp:
+	.vmtext     start:0x7F143D58 end:0x7F1448EC
+	.ctors      start:0x7F314CD8 end:0x7F314CDC
+	.dtors      start:0x7F3155BC end:0x7F3155C0
+
+game/Unk7F1448EC.cpp:
+	.vmtext     start:0x7F1448EC end:0x7F14562C
+	.ctors      start:0x7F314CDC end:0x7F314CE0
+	.dtors      start:0x7F3155C0 end:0x7F3155C4
+
+game/Unk7F14562C.cpp:
+	.vmtext     start:0x7F14562C end:0x7F14644C
+	.ctors      start:0x7F314CE0 end:0x7F314CE4
+	.dtors      start:0x7F3155C4 end:0x7F3155C8
+
+game/Unk7F14644C.cpp:
+	.vmtext     start:0x7F14644C end:0x7F146748
+	.ctors      start:0x7F314CE4 end:0x7F314CE8
+	.dtors      start:0x7F3155C8 end:0x7F3155CC
+
+game/Unk7F146748.cpp:
+	.vmtext     start:0x7F146748 end:0x7F146A44
+	.ctors      start:0x7F314CE8 end:0x7F314CEC
+	.dtors      start:0x7F3155CC end:0x7F3155D0
+
+game/Unk7F146A44.cpp:
+	.vmtext     start:0x7F146A44 end:0x7F146CAC
+	.ctors      start:0x7F314CEC end:0x7F314CF0
+	.dtors      start:0x7F3155D0 end:0x7F3155D4
+
+game/Unk7F146CAC.cpp:
+	.vmtext     start:0x7F146CAC end:0x7F146F14
+	.ctors      start:0x7F314CF0 end:0x7F314CF4
+	.dtors      start:0x7F3155D4 end:0x7F3155D8
+
+game/Unk7F146F14.cpp:
+	.vmtext     start:0x7F146F14 end:0x7F14717C
+	.ctors      start:0x7F314CF4 end:0x7F314CF8
+	.dtors      start:0x7F3155D8 end:0x7F3155DC
+
+game/Unk7F14717C.cpp:
+	.vmtext     start:0x7F14717C end:0x7F14746C
+	.ctors      start:0x7F314CF8 end:0x7F314CFC
+	.dtors      start:0x7F3155DC end:0x7F3155E0
+
+game/Unk7F14746C.cpp:
+	.vmtext     start:0x7F14746C end:0x7F147AEC
+	.ctors      start:0x7F314CFC end:0x7F314D00
+	.dtors      start:0x7F3155E0 end:0x7F3155E4
+
+game/Unk7F147AEC.cpp:
+	.vmtext     start:0x7F147AEC end:0x7F1483B4
+	.ctors      start:0x7F314D00 end:0x7F314D04
+	.dtors      start:0x7F3155E4 end:0x7F3155E8
+
+game/Unk7F1483B4.cpp:
+	.vmtext     start:0x7F1483B4 end:0x7F14934C
+	.ctors      start:0x7F314D04 end:0x7F314D08
+	.dtors      start:0x7F3155E8 end:0x7F3155EC
+
+game/Unk7F14934C.cpp:
+	.vmtext     start:0x7F14934C end:0x7F14A7A4
+	.ctors      start:0x7F314D08 end:0x7F314D0C
+	.dtors      start:0x7F3155EC end:0x7F3155F0
+
+game/Unk7F14A7A4.cpp:
+	.vmtext     start:0x7F14A7A4 end:0x7F14BA28
+	.ctors      start:0x7F314D0C end:0x7F314D10
+	.dtors      start:0x7F3155F0 end:0x7F3155F4
+
+game/Unk7F14BA28.cpp:
+	.vmtext     start:0x7F14BA28 end:0x7F14C7E8
+	.ctors      start:0x7F314D10 end:0x7F314D14
+	.dtors      start:0x7F3155F4 end:0x7F3155F8
+
+game/Unk7F14C7E8.cpp:
+	.vmtext     start:0x7F14C7E8 end:0x7F14D7EC
+	.ctors      start:0x7F314D14 end:0x7F314D18
+	.dtors      start:0x7F3155F8 end:0x7F3155FC
+
+game/Unk7F14D7EC.cpp:
+	.vmtext     start:0x7F14D7EC end:0x7F14E008
+	.ctors      start:0x7F314D18 end:0x7F314D1C
+	.dtors      start:0x7F3155FC end:0x7F315600
+
+game/Unk7F14E008.cpp:
+	.vmtext     start:0x7F14E008 end:0x7F14E698
+	.ctors      start:0x7F314D1C end:0x7F314D20
+	.dtors      start:0x7F315600 end:0x7F315604
+
+game/Unk7F14E698.cpp:
+	.vmtext     start:0x7F14E698 end:0x7F1509F8
+	.ctors      start:0x7F314D20 end:0x7F314D24
+	.dtors      start:0x7F315604 end:0x7F315608
+
+game/Unk7F1509F8.cpp:
+	.vmtext     start:0x7F1509F8 end:0x7F150F1C
+	.ctors      start:0x7F314D24 end:0x7F314D28
+	.dtors      start:0x7F315608 end:0x7F31560C
+
+game/Unk7F150F1C.cpp:
+	.vmtext     start:0x7F150F1C end:0x7F15186C
+	.ctors      start:0x7F314D28 end:0x7F314D2C
+	.dtors      start:0x7F31560C end:0x7F315610
+
+game/Unk7F15186C.cpp:
+	.vmtext     start:0x7F15186C end:0x7F151E38
+	.ctors      start:0x7F314D2C end:0x7F314D30
+	.dtors      start:0x7F315610 end:0x7F315614
+
+game/Unk7F151E38.cpp:
+	.vmtext     start:0x7F151E38 end:0x7F1522BC
+	.ctors      start:0x7F314D30 end:0x7F314D34
+	.dtors      start:0x7F315614 end:0x7F315618
+
+game/Unk7F1522BC.cpp:
+	.vmtext     start:0x7F1522BC end:0x7F153978
+	.ctors      start:0x7F314D34 end:0x7F314D38
+	.dtors      start:0x7F315618 end:0x7F31561C
+
+game/Unk7F153978.cpp:
+	.vmtext     start:0x7F153978 end:0x7F1541D4
+	.ctors      start:0x7F314D38 end:0x7F314D3C
+	.dtors      start:0x7F31561C end:0x7F315620
+
+game/Unk7F1541D4.cpp:
+	.vmtext     start:0x7F1541D4 end:0x7F1546BC
+	.ctors      start:0x7F314D3C end:0x7F314D40
+	.dtors      start:0x7F315620 end:0x7F315624
+
+game/Unk7F1546BC.cpp:
+	.vmtext     start:0x7F1546BC end:0x7F154964
+	.ctors      start:0x7F314D40 end:0x7F314D44
+	.dtors      start:0x7F315624 end:0x7F315628
+
+game/Unk7F154964.cpp:
+	.vmtext     start:0x7F154964 end:0x7F154BB0
+	.ctors      start:0x7F314D44 end:0x7F314D48
+	.dtors      start:0x7F315628 end:0x7F31562C
+
+game/Unk7F154BB0.cpp:
+	.vmtext     start:0x7F154BB0 end:0x7F1550DC
+	.ctors      start:0x7F314D48 end:0x7F314D4C
+	.dtors      start:0x7F31562C end:0x7F315630
+
+game/Unk7F1550DC.cpp:
+	.vmtext     start:0x7F1550DC end:0x7F155494
+	.ctors      start:0x7F314D4C end:0x7F314D50
+	.dtors      start:0x7F315630 end:0x7F315634
+
+game/Unk7F155494.cpp:
+	.vmtext     start:0x7F155494 end:0x7F155894
+	.ctors      start:0x7F314D50 end:0x7F314D54
+	.dtors      start:0x7F315634 end:0x7F315638
+
+game/Unk7F155894.cpp:
+	.vmtext     start:0x7F155894 end:0x7F155BD0
+	.ctors      start:0x7F314D54 end:0x7F314D58
+	.dtors      start:0x7F315638 end:0x7F31563C
+
+game/Unk7F155BD0.cpp:
+	.vmtext     start:0x7F155BD0 end:0x7F15648C
+	.ctors      start:0x7F314D58 end:0x7F314D5C
+	.dtors      start:0x7F31563C end:0x7F315640
+
+game/Unk7F15648C.cpp:
+	.vmtext     start:0x7F15648C end:0x7F156B48
+	.ctors      start:0x7F314D5C end:0x7F314D60
+	.dtors      start:0x7F315640 end:0x7F315644
+
+game/Unk7F156B48.cpp:
+	.vmtext     start:0x7F156B48 end:0x7F157324
+	.ctors      start:0x7F314D60 end:0x7F314D64
+	.dtors      start:0x7F315644 end:0x7F315648
+
+game/Unk7F157324.cpp:
+	.vmtext     start:0x7F157324 end:0x7F157BDC
+	.ctors      start:0x7F314D64 end:0x7F314D68
+	.dtors      start:0x7F315648 end:0x7F31564C
+
+game/Unk7F157BDC.cpp:
+	.vmtext     start:0x7F157BDC end:0x7F1582C8
+	.ctors      start:0x7F314D68 end:0x7F314D6C
+	.dtors      start:0x7F31564C end:0x7F315650
+
+game/Unk7F1582C8.cpp:
+	.vmtext     start:0x7F1582C8 end:0x7F158850
+	.ctors      start:0x7F314D6C end:0x7F314D70
+	.dtors      start:0x7F315650 end:0x7F315654
+
+game/Unk7F158850.cpp:
+	.vmtext     start:0x7F158850 end:0x7F158FB0
+	.ctors      start:0x7F314D70 end:0x7F314D74
+	.dtors      start:0x7F315654 end:0x7F315658
+
+game/Unk7F158FB0.cpp:
+	.vmtext     start:0x7F158FB0 end:0x7F1595C8
+	.ctors      start:0x7F314D74 end:0x7F314D78
+	.dtors      start:0x7F315658 end:0x7F31565C
+
+game/Unk7F1595C8.cpp:
+	.vmtext     start:0x7F1595C8 end:0x7F159C30
+	.ctors      start:0x7F314D78 end:0x7F314D7C
+	.dtors      start:0x7F31565C end:0x7F315660
+
+game/Unk7F159C30.cpp:
+	.vmtext     start:0x7F159C30 end:0x7F15A8FC
+	.ctors      start:0x7F314D7C end:0x7F314D80
+	.dtors      start:0x7F315660 end:0x7F315664
+
+game/Unk7F15A8FC.cpp:
+	.vmtext     start:0x7F15A8FC end:0x7F15C208
+	.ctors      start:0x7F314D80 end:0x7F314D84
+	.dtors      start:0x7F315664 end:0x7F315668
+
+game/Unk7F15C208.cpp:
+	.vmtext     start:0x7F15C208 end:0x7F15D3E0
+	.ctors      start:0x7F314D84 end:0x7F314D88
+	.dtors      start:0x7F315668 end:0x7F31566C
+
+game/Unk7F15D3E0.cpp:
+	.vmtext     start:0x7F15D3E0 end:0x7F15D79C
+	.ctors      start:0x7F314D88 end:0x7F314D8C
+	.dtors      start:0x7F31566C end:0x7F315670
+
+game/Unk7F15D79C.cpp:
+	.vmtext     start:0x7F15D79C end:0x7F15DC10
+	.ctors      start:0x7F314D8C end:0x7F314D90
+	.dtors      start:0x7F315670 end:0x7F315674
+
+game/Unk7F15DC10.cpp:
+	.vmtext     start:0x7F15DC10 end:0x7F15E5FC
+	.ctors      start:0x7F314D90 end:0x7F314D94
+	.dtors      start:0x7F315674 end:0x7F315678
+
+game/Unk7F15E5FC.cpp:
+	.vmtext     start:0x7F15E5FC end:0x7F15FB5C
+	.ctors      start:0x7F314D94 end:0x7F314D98
+	.dtors      start:0x7F315678 end:0x7F31567C
+
+game/Unk7F15FB5C.cpp:
+	.vmtext     start:0x7F15FB5C end:0x7F1603D4
+	.ctors      start:0x7F314D98 end:0x7F314D9C
+	.dtors      start:0x7F31567C end:0x7F315680
+
+game/Unk7F1603D4.cpp:
+	.vmtext     start:0x7F1603D4 end:0x7F1605DC
+	.ctors      start:0x7F314D9C end:0x7F314DA0
+	.dtors      start:0x7F315680 end:0x7F315684
+
+game/Unk7F1605DC.cpp:
+	.vmtext     start:0x7F1605DC end:0x7F1617F0
+	.ctors      start:0x7F314DA0 end:0x7F314DA4
+	.dtors      start:0x7F315684 end:0x7F315688
+
+game/Unk7F1617F0.cpp:
+	.vmtext     start:0x7F1617F0 end:0x7F1684F4
+	.ctors      start:0x7F314DA4 end:0x7F314DA8
+	.dtors      start:0x7F315688 end:0x7F31568C
+
+game/Unk7F1684F4.cpp:
+	.vmtext     start:0x7F1684F4 end:0x7F16A238
+	.ctors      start:0x7F314DA8 end:0x7F314DAC
+	.dtors      start:0x7F31568C end:0x7F315690
+
+game/Unk7F16A238.cpp:
+	.vmtext     start:0x7F16A238 end:0x7F16B3A8
+	.ctors      start:0x7F314DAC end:0x7F314DB0
+	.dtors      start:0x7F315690 end:0x7F315694
+
+game/Unk7F16B3A8.cpp:
+	.vmtext     start:0x7F16B3A8 end:0x7F16BF6C
+	.ctors      start:0x7F314DB0 end:0x7F314DB4
+	.dtors      start:0x7F315694 end:0x7F315698
+
+game/Unk7F16BF6C.cpp:
+	.vmtext     start:0x7F16BF6C end:0x7F16C240
+	.ctors      start:0x7F314DB4 end:0x7F314DB8
+	.dtors      start:0x7F315698 end:0x7F31569C
+
+game/Unk7F16C240.cpp:
+	.vmtext     start:0x7F16C240 end:0x7F16C7F8
+	.ctors      start:0x7F314DB8 end:0x7F314DBC
+	.dtors      start:0x7F31569C end:0x7F3156A0
+
+game/Unk7F16C7F8.cpp:
+	.vmtext     start:0x7F16C7F8 end:0x7F16E12C
+	.ctors      start:0x7F314DBC end:0x7F314DC0
+
+game/Unk7F16E12C.cpp:
+	.vmtext     start:0x7F16E12C end:0x7F16F954
+	.ctors      start:0x7F314DC0 end:0x7F314DC4
+	.dtors      start:0x7F3156A0 end:0x7F3156A4
+
+game/Unk7F16F954.cpp:
+	.vmtext     start:0x7F16F954 end:0x7F17031C
+	.ctors      start:0x7F314DC4 end:0x7F314DC8
+	.dtors      start:0x7F3156A4 end:0x7F3156A8
+
+game/Unk7F17031C.cpp:
+	.vmtext     start:0x7F17031C end:0x7F170D7C
+	.ctors      start:0x7F314DC8 end:0x7F314DCC
+	.dtors      start:0x7F3156A8 end:0x7F3156AC
+
+game/Unk7F170D7C.cpp:
+	.vmtext     start:0x7F170D7C end:0x7F1720E8
+	.ctors      start:0x7F314DCC end:0x7F314DD0
+	.dtors      start:0x7F3156AC end:0x7F3156B0
+
+game/Unk7F1720E8.cpp:
+	.vmtext     start:0x7F1720E8 end:0x7F172DD0
+	.ctors      start:0x7F314DD0 end:0x7F314DD4
+	.dtors      start:0x7F3156B0 end:0x7F3156B4
+
+game/Unk7F172DD0.cpp:
+	.vmtext     start:0x7F172DD0 end:0x7F174AB4
+	.ctors      start:0x7F314DD4 end:0x7F314DD8
+	.dtors      start:0x7F3156B4 end:0x7F3156B8
+
+game/Unk7F174AB4.cpp:
+	.vmtext     start:0x7F174AB4 end:0x7F175460
+	.ctors      start:0x7F314DD8 end:0x7F314DDC
+	.dtors      start:0x7F3156B8 end:0x7F3156BC
+
+game/Unk7F175460.cpp:
+	.vmtext     start:0x7F175460 end:0x7F175D88
+	.ctors      start:0x7F314DDC end:0x7F314DE0
+	.dtors      start:0x7F3156BC end:0x7F3156C0
+
+game/Unk7F175D88.cpp:
+	.vmtext     start:0x7F175D88 end:0x7F1771B4
+	.ctors      start:0x7F314DE0 end:0x7F314DE4
+	.dtors      start:0x7F3156C0 end:0x7F3156C4
+
+game/Unk7F1771B4.cpp:
+	.vmtext     start:0x7F1771B4 end:0x7F17845C
+	.ctors      start:0x7F314DE4 end:0x7F314DE8
+	.dtors      start:0x7F3156C4 end:0x7F3156C8
+
+game/Unk7F17845C.cpp:
+	.vmtext     start:0x7F17845C end:0x7F17985C
+	.ctors      start:0x7F314DE8 end:0x7F314DEC
+	.dtors      start:0x7F3156C8 end:0x7F3156CC
+
+game/Unk7F17985C.cpp:
+	.vmtext     start:0x7F17985C end:0x7F17A2F4
+	.ctors      start:0x7F314DEC end:0x7F314DF0
+	.dtors      start:0x7F3156CC end:0x7F3156D0
+
+game/Unk7F17A2F4.cpp:
+	.vmtext     start:0x7F17A2F4 end:0x7F17AE9C
+	.ctors      start:0x7F314DF0 end:0x7F314DF4
+	.dtors      start:0x7F3156D0 end:0x7F3156D4
+
+game/Unk7F17AE9C.cpp:
+	.vmtext     start:0x7F17AE9C end:0x7F17BA28
+	.ctors      start:0x7F314DF4 end:0x7F314DF8
+	.dtors      start:0x7F3156D4 end:0x7F3156D8
+
+game/Unk7F17BA28.cpp:
+	.vmtext     start:0x7F17BA28 end:0x7F17DB40
+	.ctors      start:0x7F314DF8 end:0x7F314DFC
+	.dtors      start:0x7F3156D8 end:0x7F3156DC
+
+game/Unk7F17DB40.cpp:
+	.vmtext     start:0x7F17DB40 end:0x7F17F2C4
+	.ctors      start:0x7F314DFC end:0x7F314E00
+	.dtors      start:0x7F3156DC end:0x7F3156E0
+
+game/Unk7F17F2C4.cpp:
+	.vmtext     start:0x7F17F2C4 end:0x7F17F9E4
+	.ctors      start:0x7F314E00 end:0x7F314E04
+	.dtors      start:0x7F3156E0 end:0x7F3156E4
+
+game/Unk7F17F9E4.cpp:
+	.vmtext     start:0x7F17F9E4 end:0x7F180A14
+	.ctors      start:0x7F314E04 end:0x7F314E08
+	.dtors      start:0x7F3156E4 end:0x7F3156E8
+
+game/Unk7F180A14.cpp:
+	.vmtext     start:0x7F180A14 end:0x7F18146C
+	.ctors      start:0x7F314E08 end:0x7F314E0C
+	.dtors      start:0x7F3156E8 end:0x7F3156EC
+
+game/Unk7F18146C.cpp:
+	.vmtext     start:0x7F18146C end:0x7F1820F8
+	.ctors      start:0x7F314E0C end:0x7F314E10
+	.dtors      start:0x7F3156EC end:0x7F3156F0
+
+game/Unk7F1820F8.cpp:
+	.vmtext     start:0x7F1820F8 end:0x7F183040
+	.ctors      start:0x7F314E10 end:0x7F314E14
+	.dtors      start:0x7F3156F0 end:0x7F3156F4
+
+game/Unk7F183040.cpp:
+	.vmtext     start:0x7F183040 end:0x7F1841C4
+	.ctors      start:0x7F314E14 end:0x7F314E18
+	.dtors      start:0x7F3156F4 end:0x7F3156F8
+
+game/Unk7F1841C4.cpp:
+	.vmtext     start:0x7F1841C4 end:0x7F184DDC
+	.ctors      start:0x7F314E18 end:0x7F314E1C
+	.dtors      start:0x7F3156F8 end:0x7F3156FC
+
+game/Unk7F184DDC.cpp:
+	.vmtext     start:0x7F184DDC end:0x7F1856EC
+	.ctors      start:0x7F314E1C end:0x7F314E20
+	.dtors      start:0x7F3156FC end:0x7F315700
+
+game/Unk7F1856EC.cpp:
+	.vmtext     start:0x7F1856EC end:0x7F185EE4
+	.ctors      start:0x7F314E20 end:0x7F314E24
+	.dtors      start:0x7F315700 end:0x7F315704
+
+game/Unk7F185EE4.cpp:
+	.vmtext     start:0x7F185EE4 end:0x7F186D10
+	.ctors      start:0x7F314E24 end:0x7F314E28
+	.dtors      start:0x7F315704 end:0x7F315708
+
+game/Unk7F186D10.cpp:
+	.vmtext     start:0x7F186D10 end:0x7F1875A8
+	.ctors      start:0x7F314E28 end:0x7F314E2C
+	.dtors      start:0x7F315708 end:0x7F31570C
+
+game/Unk7F1875A8.cpp:
+	.vmtext     start:0x7F1875A8 end:0x7F1891C8
+	.ctors      start:0x7F314E2C end:0x7F314E30
+	.dtors      start:0x7F31570C end:0x7F315710
+
+game/Unk7F1891C8.cpp:
+	.vmtext     start:0x7F1891C8 end:0x7F1896A4
+	.ctors      start:0x7F314E30 end:0x7F314E34
+	.dtors      start:0x7F315710 end:0x7F315714
+
+game/Unk7F1896A4.cpp:
+	.vmtext     start:0x7F1896A4 end:0x7F18A464
+	.ctors      start:0x7F314E34 end:0x7F314E38
+	.dtors      start:0x7F315714 end:0x7F315718
+
+game/Unk7F18A464.cpp:
+	.vmtext     start:0x7F18A464 end:0x7F18ADD0
+	.ctors      start:0x7F314E38 end:0x7F314E3C
+	.dtors      start:0x7F315718 end:0x7F31571C
+
+game/Unk7F18ADD0.cpp:
+	.vmtext     start:0x7F18ADD0 end:0x7F18B300
+	.ctors      start:0x7F314E3C end:0x7F314E40
+	.dtors      start:0x7F31571C end:0x7F315720
+
+game/Unk7F18B300.cpp:
+	.vmtext     start:0x7F18B300 end:0x7F18BB00
+	.ctors      start:0x7F314E40 end:0x7F314E44
+	.dtors      start:0x7F315720 end:0x7F315724
+
+game/Unk7F18BB00.cpp:
+	.vmtext     start:0x7F18BB00 end:0x7F18CDDC
+	.ctors      start:0x7F314E44 end:0x7F314E48
+	.dtors      start:0x7F315724 end:0x7F315728
+
+game/Unk7F18CDDC.cpp:
+	.vmtext     start:0x7F18CDDC end:0x7F18D698
+	.ctors      start:0x7F314E48 end:0x7F314E4C
+	.dtors      start:0x7F315728 end:0x7F31572C
+
+game/Unk7F18D698.cpp:
+	.vmtext     start:0x7F18D698 end:0x7F18ED84
+	.ctors      start:0x7F314E4C end:0x7F314E50
+	.dtors      start:0x7F31572C end:0x7F315730
+
+game/Unk7F18ED84.cpp:
+	.vmtext     start:0x7F18ED84 end:0x7F18F4EC
+	.ctors      start:0x7F314E50 end:0x7F314E54
+	.dtors      start:0x7F315730 end:0x7F315734
+
+game/Unk7F18F4EC.cpp:
+	.vmtext     start:0x7F18F4EC end:0x7F18FBD8
+	.ctors      start:0x7F314E54 end:0x7F314E58
+	.dtors      start:0x7F315734 end:0x7F315738
+
+game/Unk7F18FBD8.cpp:
+	.vmtext     start:0x7F18FBD8 end:0x7F191D90
+	.ctors      start:0x7F314E58 end:0x7F314E5C
+	.dtors      start:0x7F315738 end:0x7F31573C
+
+game/Unk7F191D90.cpp:
+	.vmtext     start:0x7F191D90 end:0x7F192F74
+	.ctors      start:0x7F314E5C end:0x7F314E60
+	.dtors      start:0x7F31573C end:0x7F315740
+
+game/Unk7F192F74.cpp:
+	.vmtext     start:0x7F192F74 end:0x7F19315C
+	.ctors      start:0x7F314E60 end:0x7F314E64
+	.dtors      start:0x7F315740 end:0x7F315744
+
+game/Unk7F19315C.cpp:
+	.vmtext     start:0x7F19315C end:0x7F193344
+	.ctors      start:0x7F314E64 end:0x7F314E68
+	.dtors      start:0x7F315744 end:0x7F315748
+
+game/Unk7F193344.cpp:
+	.vmtext     start:0x7F193344 end:0x7F193C9C
+	.ctors      start:0x7F314E68 end:0x7F314E6C
+	.dtors      start:0x7F315748 end:0x7F31574C
+
+game/Unk7F193C9C.cpp:
+	.vmtext     start:0x7F193C9C end:0x7F193E84
+	.ctors      start:0x7F314E6C end:0x7F314E70
+	.dtors      start:0x7F31574C end:0x7F315750
+
+game/Unk7F193E84.cpp:
+	.vmtext     start:0x7F193E84 end:0x7F19421C
+	.ctors      start:0x7F314E70 end:0x7F314E74
+	.dtors      start:0x7F315750 end:0x7F315754
+
+game/Unk7F19421C.cpp:
+	.vmtext     start:0x7F19421C end:0x7F1948BC
+	.ctors      start:0x7F314E74 end:0x7F314E78
+	.dtors      start:0x7F315754 end:0x7F315758
+
+game/Unk7F1948BC.cpp:
+	.vmtext     start:0x7F1948BC end:0x7F1974E8
+	.ctors      start:0x7F314E78 end:0x7F314E7C
+	.dtors      start:0x7F315758 end:0x7F31575C
+
+game/Unk7F1974E8.cpp:
+	.vmtext     start:0x7F1974E8 end:0x7F198E30
+	.ctors      start:0x7F314E7C end:0x7F314E80
+	.dtors      start:0x7F31575C end:0x7F315760
+
+game/Unk7F198E30.cpp:
+	.vmtext     start:0x7F198E30 end:0x7F19A674
+	.ctors      start:0x7F314E80 end:0x7F314E84
+	.dtors      start:0x7F315760 end:0x7F315764
+
+game/Unk7F19A674.cpp:
+	.vmtext     start:0x7F19A674 end:0x7F19B2BC
+	.ctors      start:0x7F314E84 end:0x7F314E88
+	.dtors      start:0x7F315764 end:0x7F315768
+
+game/Unk7F19B2BC.cpp:
+	.vmtext     start:0x7F19B2BC end:0x7F19C7C0
+	.ctors      start:0x7F314E88 end:0x7F314E8C
+	.dtors      start:0x7F315768 end:0x7F31576C
+
+game/Unk7F19C7C0.cpp:
+	.vmtext     start:0x7F19C7C0 end:0x7F19D478
+	.ctors      start:0x7F314E8C end:0x7F314E90
+	.dtors      start:0x7F31576C end:0x7F315770
+
+game/Unk7F19D478.cpp:
+	.vmtext     start:0x7F19D478 end:0x7F19DE10
+	.ctors      start:0x7F314E90 end:0x7F314E94
+	.dtors      start:0x7F315770 end:0x7F315774
+
+game/Unk7F19DE10.cpp:
+	.vmtext     start:0x7F19DE10 end:0x7F19E3C4
+	.ctors      start:0x7F314E94 end:0x7F314E98
+	.dtors      start:0x7F315774 end:0x7F315778
+
+game/Unk7F19E3C4.cpp:
+	.vmtext     start:0x7F19E3C4 end:0x7F19E62C
+	.ctors      start:0x7F314E98 end:0x7F314E9C
+	.dtors      start:0x7F315778 end:0x7F31577C
+
+game/Unk7F19E62C.cpp:
+	.vmtext     start:0x7F19E62C end:0x7F19E894
+	.ctors      start:0x7F314E9C end:0x7F314EA0
+	.dtors      start:0x7F31577C end:0x7F315780
+
+game/Unk7F19E894.cpp:
+	.vmtext     start:0x7F19E894 end:0x7F19EB88
+	.ctors      start:0x7F314EA0 end:0x7F314EA4
+	.dtors      start:0x7F315780 end:0x7F315784
+
+game/Unk7F19EB88.cpp:
+	.vmtext     start:0x7F19EB88 end:0x7F19FD18
+	.ctors      start:0x7F314EA4 end:0x7F314EA8
+	.dtors      start:0x7F315784 end:0x7F315788
+
+game/Unk7F19FD18.cpp:
+	.vmtext     start:0x7F19FD18 end:0x7F19FF80
+	.ctors      start:0x7F314EA8 end:0x7F314EAC
+	.dtors      start:0x7F315788 end:0x7F31578C
+
+game/Unk7F19FF80.cpp:
+	.vmtext     start:0x7F19FF80 end:0x7F1A01E8
+	.ctors      start:0x7F314EAC end:0x7F314EB0
+	.dtors      start:0x7F31578C end:0x7F315790
+
+game/Unk7F1A01E8.cpp:
+	.vmtext     start:0x7F1A01E8 end:0x7F1A06D4
+	.ctors      start:0x7F314EB0 end:0x7F314EB4
+	.dtors      start:0x7F315790 end:0x7F315794
+
+game/Unk7F1A06D4.cpp:
+	.vmtext     start:0x7F1A06D4 end:0x7F1A09D8
+	.ctors      start:0x7F314EB4 end:0x7F314EB8
+	.dtors      start:0x7F315794 end:0x7F315798
+
+game/Unk7F1A09D8.cpp:
+	.vmtext     start:0x7F1A09D8 end:0x7F1A0E30
+	.ctors      start:0x7F314EB8 end:0x7F314EBC
+	.dtors      start:0x7F315798 end:0x7F31579C
+
+game/Unk7F1A0E30.cpp:
+	.vmtext     start:0x7F1A0E30 end:0x7F1A1094
+	.ctors      start:0x7F314EBC end:0x7F314EC0
+	.dtors      start:0x7F31579C end:0x7F3157A0
+
+game/Unk7F1A1094.cpp:
+	.vmtext     start:0x7F1A1094 end:0x7F1A1360
+	.ctors      start:0x7F314EC0 end:0x7F314EC4
+	.dtors      start:0x7F3157A0 end:0x7F3157A4
+
+game/Unk7F1A1360.cpp:
+	.vmtext     start:0x7F1A1360 end:0x7F1A22EC
+	.ctors      start:0x7F314EC4 end:0x7F314EC8
+	.dtors      start:0x7F3157A4 end:0x7F3157A8
+
+game/Unk7F1A22EC.cpp:
+	.vmtext     start:0x7F1A22EC end:0x7F1A255C
+	.ctors      start:0x7F314EC8 end:0x7F314ECC
+	.dtors      start:0x7F3157A8 end:0x7F3157AC
+
+game/Unk7F1A255C.cpp:
+	.vmtext     start:0x7F1A255C end:0x7F1A27C8
+	.ctors      start:0x7F314ECC end:0x7F314ED0
+	.dtors      start:0x7F3157AC end:0x7F3157B0
+
+game/Unk7F1A27C8.cpp:
+	.vmtext     start:0x7F1A27C8 end:0x7F1A2A30
+	.ctors      start:0x7F314ED0 end:0x7F314ED4
+	.dtors      start:0x7F3157B0 end:0x7F3157B4
+
+game/Unk7F1A2A30.cpp:
+	.vmtext     start:0x7F1A2A30 end:0x7F1A2F4C
+	.ctors      start:0x7F314ED4 end:0x7F314ED8
+	.dtors      start:0x7F3157B4 end:0x7F3157B8
+
+game/Unk7F1A2F4C.cpp:
+	.vmtext     start:0x7F1A2F4C end:0x7F1A3D20
+	.ctors      start:0x7F314ED8 end:0x7F314EDC
+	.dtors      start:0x7F3157B8 end:0x7F3157BC
+
+game/Unk7F1A3D20.cpp:
+	.vmtext     start:0x7F1A3D20 end:0x7F1A43FC
+	.ctors      start:0x7F314EDC end:0x7F314EE0
+	.dtors      start:0x7F3157BC end:0x7F3157C0
+
+game/Unk7F1A43FC.cpp:
+	.vmtext     start:0x7F1A43FC end:0x7F1A6730
+	.ctors      start:0x7F314EE0 end:0x7F314EE4
+	.dtors      start:0x7F3157C0 end:0x7F3157C4
+
+game/Unk7F1A6730.cpp:
+	.vmtext     start:0x7F1A6730 end:0x7F1A6F54
+	.ctors      start:0x7F314EE4 end:0x7F314EE8
+	.dtors      start:0x7F3157C4 end:0x7F3157C8
+
+game/Unk7F1A6F54.cpp:
+	.vmtext     start:0x7F1A6F54 end:0x7F1A7188
+	.ctors      start:0x7F314EE8 end:0x7F314EEC
+	.dtors      start:0x7F3157C8 end:0x7F3157CC
+
+game/Unk7F1A7188.cpp:
+	.vmtext     start:0x7F1A7188 end:0x7F1A73BC
+	.ctors      start:0x7F314EEC end:0x7F314EF0
+	.dtors      start:0x7F3157CC end:0x7F3157D0
+
+game/Unk7F1A73BC.cpp:
+	.vmtext     start:0x7F1A73BC end:0x7F1A75F0
+	.ctors      start:0x7F314EF0 end:0x7F314EF4
+	.dtors      start:0x7F3157D0 end:0x7F3157D4
+
+game/Unk7F1A75F0.cpp:
+	.vmtext     start:0x7F1A75F0 end:0x7F1A8090
+	.ctors      start:0x7F314EF4 end:0x7F314EF8
+	.dtors      start:0x7F3157D4 end:0x7F3157D8
+
+game/Unk7F1A8090.cpp:
+	.vmtext     start:0x7F1A8090 end:0x7F1A938C
+	.ctors      start:0x7F314EF8 end:0x7F314EFC
+	.dtors      start:0x7F3157D8 end:0x7F3157DC
+
+game/Unk7F1A938C.cpp:
+	.vmtext     start:0x7F1A938C end:0x7F1A9868
+	.ctors      start:0x7F314EFC end:0x7F314F00
+	.dtors      start:0x7F3157DC end:0x7F3157E0
+
+game/Unk7F1A9868.cpp:
+	.vmtext     start:0x7F1A9868 end:0x7F1A9D0C
+	.ctors      start:0x7F314F00 end:0x7F314F04
+	.dtors      start:0x7F3157E0 end:0x7F3157E4
+
+game/Unk7F1A9D0C.cpp:
+	.vmtext     start:0x7F1A9D0C end:0x7F1AA064
+	.ctors      start:0x7F314F04 end:0x7F314F08
+	.dtors      start:0x7F3157E4 end:0x7F3157E8
+
+game/Unk7F1AA064.cpp:
+	.vmtext     start:0x7F1AA064 end:0x7F1AA454
+	.ctors      start:0x7F314F08 end:0x7F314F0C
+	.dtors      start:0x7F3157E8 end:0x7F3157EC
+
+game/Unk7F1AA454.cpp:
+	.vmtext     start:0x7F1AA454 end:0x7F1AA84C
+	.ctors      start:0x7F314F0C end:0x7F314F10
+	.dtors      start:0x7F3157EC end:0x7F3157F0
+
+game/Unk7F1AA84C.cpp:
+	.vmtext     start:0x7F1AA84C end:0x7F1AB218
+	.ctors      start:0x7F314F10 end:0x7F314F14
+	.dtors      start:0x7F3157F0 end:0x7F3157F4
+
+game/Unk7F1AB218.cpp:
+	.vmtext     start:0x7F1AB218 end:0x7F1AB5C4
+	.ctors      start:0x7F314F14 end:0x7F314F18
+	.dtors      start:0x7F3157F4 end:0x7F3157F8
+
+game/Unk7F1AB5C4.cpp:
+	.vmtext     start:0x7F1AB5C4 end:0x7F1ABBCC
+	.ctors      start:0x7F314F18 end:0x7F314F1C
+	.dtors      start:0x7F3157F8 end:0x7F3157FC
+
+game/Unk7F1ABBCC.cpp:
+	.vmtext     start:0x7F1ABBCC end:0x7F1ACA78
+	.ctors      start:0x7F314F1C end:0x7F314F20
+	.dtors      start:0x7F3157FC end:0x7F315800
+
+game/Unk7F1ACA78.cpp:
+	.vmtext     start:0x7F1ACA78 end:0x7F1AD1B8
+	.ctors      start:0x7F314F20 end:0x7F314F24
+
+game/Unk7F1AD1B8.cpp:
+	.vmtext     start:0x7F1AD1B8 end:0x7F1B4744
+	.ctors      start:0x7F314F24 end:0x7F314F28
+	.dtors      start:0x7F315800 end:0x7F315804
+
+game/Unk7F1B4744.cpp:
+	.vmtext     start:0x7F1B4744 end:0x7F1B6EEC
+	.ctors      start:0x7F314F28 end:0x7F314F2C
+	.dtors      start:0x7F315804 end:0x7F315808
+
+game/Unk7F1B6EEC.cpp:
+	.vmtext     start:0x7F1B6EEC end:0x7F1B73E4
+	.ctors      start:0x7F314F2C end:0x7F314F30
+	.dtors      start:0x7F315808 end:0x7F31580C
+
+game/Unk7F1B73E4.cpp:
+	.vmtext     start:0x7F1B73E4 end:0x7F1B9EFC
+	.ctors      start:0x7F314F30 end:0x7F314F34
+	.dtors      start:0x7F31580C end:0x7F315810
+
+game/Unk7F1B9EFC.cpp:
+	.vmtext     start:0x7F1B9EFC end:0x7F1BC44C
+	.ctors      start:0x7F314F34 end:0x7F314F38
+	.dtors      start:0x7F315810 end:0x7F315814
+
+game/Unk7F1BC44C.cpp:
+	.vmtext     start:0x7F1BC44C end:0x7F1BDB3C
+	.ctors      start:0x7F314F38 end:0x7F314F3C
+	.dtors      start:0x7F315814 end:0x7F315818
+
+game/Unk7F1BDB3C.cpp:
+	.vmtext     start:0x7F1BDB3C end:0x7F1BE4D0
+	.ctors      start:0x7F314F3C end:0x7F314F40
+	.dtors      start:0x7F315818 end:0x7F31581C
+
+game/Unk7F1BE4D0.cpp:
+	.vmtext     start:0x7F1BE4D0 end:0x7F1C01DC
+	.ctors      start:0x7F314F40 end:0x7F314F44
+	.dtors      start:0x7F31581C end:0x7F315820
+
+game/Unk7F1C01DC.cpp:
+	.vmtext     start:0x7F1C01DC end:0x7F1C2378
+	.ctors      start:0x7F314F44 end:0x7F314F48
+	.dtors      start:0x7F315820 end:0x7F315824
+
+game/Unk7F1C2378.cpp:
+	.vmtext     start:0x7F1C2378 end:0x7F1C27E4
+	.ctors      start:0x7F314F48 end:0x7F314F4C
+	.dtors      start:0x7F315824 end:0x7F315828
+
+game/Unk7F1C27E4.cpp:
+	.vmtext     start:0x7F1C27E4 end:0x7F1C7E78
+	.ctors      start:0x7F314F4C end:0x7F314F50
+	.dtors      start:0x7F315828 end:0x7F31582C
+
+game/Unk7F1C7E78.cpp:
+	.vmtext     start:0x7F1C7E78 end:0x7F1C84DC
+	.ctors      start:0x7F314F50 end:0x7F314F54
+	.dtors      start:0x7F31582C end:0x7F315830
+
+game/Unk7F1C84DC.cpp:
+	.vmtext     start:0x7F1C84DC end:0x7F1CAEC0
+	.ctors      start:0x7F314F54 end:0x7F314F58
+	.dtors      start:0x7F315830 end:0x7F315834
+
+game/Unk7F1CAEC0.cpp:
+	.vmtext     start:0x7F1CAEC0 end:0x7F1D0750
+	.ctors      start:0x7F314F58 end:0x7F314F5C
+
+game/Unk7F1D0750.cpp:
+	.vmtext     start:0x7F1D0750 end:0x7F1D3A94
+	.ctors      start:0x7F314F5C end:0x7F314F60
+
+game/Unk7F1D3A94.cpp:
+	.vmtext     start:0x7F1D3A94 end:0x7F1D517C
+	.ctors      start:0x7F314F60 end:0x7F314F64
+
+game/Unk7F1D517C.cpp:
+	.vmtext     start:0x7F1D517C end:0x7F1D5DCC
+	.ctors      start:0x7F314F64 end:0x7F314F68
+	.dtors      start:0x7F315834 end:0x7F315838
+
+game/Unk7F1D5DCC.cpp:
+	.vmtext     start:0x7F1D5DCC end:0x7F1D7108
+	.ctors      start:0x7F314F68 end:0x7F314F6C
+	.dtors      start:0x7F315838 end:0x7F31583C
+
+game/Unk7F1D7108.cpp:
+	.vmtext     start:0x7F1D7108 end:0x7F1D78B4
+	.ctors      start:0x7F314F6C end:0x7F314F70
+	.dtors      start:0x7F31583C end:0x7F315840
+
+game/Unk7F1D78B4.cpp:
+	.vmtext     start:0x7F1D78B4 end:0x7F1D8960
+	.ctors      start:0x7F314F70 end:0x7F314F74
+	.dtors      start:0x7F315840 end:0x7F315844
+
+game/Unk7F1D8960.cpp:
+	.vmtext     start:0x7F1D8960 end:0x7F1D9410
+	.ctors      start:0x7F314F74 end:0x7F314F78
+
+game/Unk7F1D9410.cpp:
+	.vmtext     start:0x7F1D9410 end:0x7F1DFF10
+	.ctors      start:0x7F314F78 end:0x7F314F7C
+
+game/Unk7F1DFF10.cpp:
+	.vmtext     start:0x7F1DFF10 end:0x7F1E0AA8
+	.ctors      start:0x7F314F7C end:0x7F314F80
+
+game/Unk7F1E0AA8.cpp:
+	.vmtext     start:0x7F1E0AA8 end:0x7F1E1E94
+	.ctors      start:0x7F314F80 end:0x7F314F84
+
+game/Unk7F1E1E94.cpp:
+	.vmtext     start:0x7F1E1E94 end:0x7F1E37D8
+	.ctors      start:0x7F314F84 end:0x7F314F88
+
+game/Unk7F1E37D8.cpp:
+	.vmtext     start:0x7F1E37D8 end:0x7F1E4F50
+	.ctors      start:0x7F314F88 end:0x7F314F8C
+	.dtors      start:0x7F315844 end:0x7F315848
+
+game/Unk7F1E4F50.cpp:
+	.vmtext     start:0x7F1E4F50 end:0x7F1E69A4
+	.ctors      start:0x7F314F8C end:0x7F314F90
+
+game/Unk7F1E69A4.cpp:
+	.vmtext     start:0x7F1E69A4 end:0x7F1E7DC8
+	.ctors      start:0x7F314F90 end:0x7F314F94
+	.dtors      start:0x7F315848 end:0x7F31584C
+
+game/Unk7F1E7DC8.cpp:
+	.vmtext     start:0x7F1E7DC8 end:0x7F1E8A5C
+	.ctors      start:0x7F314F94 end:0x7F314F98
+	.dtors      start:0x7F31584C end:0x7F315850
+
+game/Unk7F1E8A5C.cpp:
+	.vmtext     start:0x7F1E8A5C end:0x7F1EB0BC
+	.ctors      start:0x7F314F98 end:0x7F314F9C
+
+game/Unk7F1EB0BC.cpp:
+	.vmtext     start:0x7F1EB0BC end:0x7F1EC14C
+	.ctors      start:0x7F314F9C end:0x7F314FA0
+	.dtors      start:0x7F315850 end:0x7F315854
+
+game/Unk7F1EC14C.cpp:
+	.vmtext     start:0x7F1EC14C end:0x7F1ED53C
+	.ctors      start:0x7F314FA0 end:0x7F314FA4
+	.dtors      start:0x7F315854 end:0x7F315858
+
+game/Unk7F1ED53C.cpp:
+	.vmtext     start:0x7F1ED53C end:0x7F1EE4F8
+	.ctors      start:0x7F314FA4 end:0x7F314FA8
+	.dtors      start:0x7F315858 end:0x7F31585C
+
+game/Unk7F1EE4F8.cpp:
+	.vmtext     start:0x7F1EE4F8 end:0x7F1EF3F8
+	.ctors      start:0x7F314FA8 end:0x7F314FAC
+	.dtors      start:0x7F31585C end:0x7F315860
+
+game/Unk7F1EF3F8.cpp:
+	.vmtext     start:0x7F1EF3F8 end:0x7F1F0074
+	.ctors      start:0x7F314FAC end:0x7F314FB0
+	.dtors      start:0x7F315860 end:0x7F315864
+
+game/Unk7F1F0074.cpp:
+	.vmtext     start:0x7F1F0074 end:0x7F1F0768
+	.ctors      start:0x7F314FB0 end:0x7F314FB4
+	.dtors      start:0x7F315864 end:0x7F315868
+
+game/Unk7F1F0768.cpp:
+	.vmtext     start:0x7F1F0768 end:0x7F1F1AF4
+	.ctors      start:0x7F314FB4 end:0x7F314FB8
+	.dtors      start:0x7F315868 end:0x7F31586C
+
+game/Unk7F1F1AF4.cpp:
+	.vmtext     start:0x7F1F1AF4 end:0x7F1F2734
+	.ctors      start:0x7F314FB8 end:0x7F314FBC
+	.dtors      start:0x7F31586C end:0x7F315870
+
+game/Unk7F1F2734.cpp:
+	.vmtext     start:0x7F1F2734 end:0x7F1F2CDC
+	.ctors      start:0x7F314FBC end:0x7F314FC0
+	.dtors      start:0x7F315870 end:0x7F315874
+
+game/Unk7F1F2CDC.cpp:
+	.vmtext     start:0x7F1F2CDC end:0x7F1F31EC
+	.ctors      start:0x7F314FC0 end:0x7F314FC4
+	.dtors      start:0x7F315874 end:0x7F315878
+
+game/Unk7F1F31EC.cpp:
+	.vmtext     start:0x7F1F31EC end:0x7F1F34B4
+	.ctors      start:0x7F314FC4 end:0x7F314FC8
+	.dtors      start:0x7F315878 end:0x7F31587C
+
+game/Unk7F1F34B4.cpp:
+	.vmtext     start:0x7F1F34B4 end:0x7F1F399C
+	.ctors      start:0x7F314FC8 end:0x7F314FCC
+	.dtors      start:0x7F31587C end:0x7F315880
+
+game/Unk7F1F399C.cpp:
+	.vmtext     start:0x7F1F399C end:0x7F1F3E1C
+	.ctors      start:0x7F314FCC end:0x7F314FD0
+	.dtors      start:0x7F315880 end:0x7F315884
+
+game/Unk7F1F3E1C.cpp:
+	.vmtext     start:0x7F1F3E1C end:0x7F1F429C
+	.ctors      start:0x7F314FD0 end:0x7F314FD4
+	.dtors      start:0x7F315884 end:0x7F315888
+
+game/Unk7F1F429C.cpp:
+	.vmtext     start:0x7F1F429C end:0x7F1F4734
+	.ctors      start:0x7F314FD4 end:0x7F314FD8
+	.dtors      start:0x7F315888 end:0x7F31588C
+
+game/Unk7F1F4734.cpp:
+	.vmtext     start:0x7F1F4734 end:0x7F1F4EA0
+	.ctors      start:0x7F314FD8 end:0x7F314FDC
+	.dtors      start:0x7F31588C end:0x7F315890
+
+game/Unk7F1F4EA0.cpp:
+	.vmtext     start:0x7F1F4EA0 end:0x7F1F53C4
+	.ctors      start:0x7F314FDC end:0x7F314FE0
+	.dtors      start:0x7F315890 end:0x7F315894
+
+game/Unk7F1F53C4.cpp:
+	.vmtext     start:0x7F1F53C4 end:0x7F1F69B8
+	.ctors      start:0x7F314FE0 end:0x7F314FE4
+
+game/Unk7F1F69B8.cpp:
+	.vmtext     start:0x7F1F69B8 end:0x7F1F8024
+	.ctors      start:0x7F314FE4 end:0x7F314FE8
+	.dtors      start:0x7F315894 end:0x7F315898
+
+game/Unk7F1F8024.cpp:
+	.vmtext     start:0x7F1F8024 end:0x7F1F9CB0
+	.ctors      start:0x7F314FE8 end:0x7F314FEC
+	.dtors      start:0x7F315898 end:0x7F31589C
+
+game/Unk7F1F9CB0.cpp:
+	.vmtext     start:0x7F1F9CB0 end:0x7F1FA3A8
+	.ctors      start:0x7F314FEC end:0x7F314FF0
+	.dtors      start:0x7F31589C end:0x7F3158A0
+
+game/Unk7F1FA3A8.cpp:
+	.vmtext     start:0x7F1FA3A8 end:0x7F1FA970
+	.ctors      start:0x7F314FF0 end:0x7F314FF4
+	.dtors      start:0x7F3158A0 end:0x7F3158A4
+
+game/Unk7F1FA970.cpp:
+	.vmtext     start:0x7F1FA970 end:0x7F1FB0D0
+	.ctors      start:0x7F314FF4 end:0x7F314FF8
+	.dtors      start:0x7F3158A4 end:0x7F3158A8
+
+game/Unk7F1FB0D0.cpp:
+	.vmtext     start:0x7F1FB0D0 end:0x7F1FB584
+	.ctors      start:0x7F314FF8 end:0x7F314FFC
+	.dtors      start:0x7F3158A8 end:0x7F3158AC
+
+game/Unk7F1FB584.cpp:
+	.vmtext     start:0x7F1FB584 end:0x7F1FBA84
+	.ctors      start:0x7F314FFC end:0x7F315000
+	.dtors      start:0x7F3158AC end:0x7F3158B0
+
+game/Unk7F1FBA84.cpp:
+	.vmtext     start:0x7F1FBA84 end:0x7F1FD52C
+	.ctors      start:0x7F315000 end:0x7F315004
+	.dtors      start:0x7F3158B0 end:0x7F3158B4
+
+game/Unk7F1FD52C.cpp:
+	.vmtext     start:0x7F1FD52C end:0x7F1FE320
+	.ctors      start:0x7F315004 end:0x7F315008
+	.dtors      start:0x7F3158B4 end:0x7F3158B8
+
+game/Unk7F1FE320.cpp:
+	.vmtext     start:0x7F1FE320 end:0x7F200984
+	.ctors      start:0x7F315008 end:0x7F31500C
+	.dtors      start:0x7F3158B8 end:0x7F3158BC
+
+game/Unk7F200984.cpp:
+	.vmtext     start:0x7F200984 end:0x7F200B7C
+	.ctors      start:0x7F31500C end:0x7F315010
+	.dtors      start:0x7F3158BC end:0x7F3158C0
+
+game/Unk7F200B7C.cpp:
+	.vmtext     start:0x7F200B7C end:0x7F2017A8
+	.ctors      start:0x7F315010 end:0x7F315014
+	.dtors      start:0x7F3158C0 end:0x7F3158C4
+
+game/Unk7F2017A8.cpp:
+	.vmtext     start:0x7F2017A8 end:0x7F201FD8
+	.ctors      start:0x7F315014 end:0x7F315018
+	.dtors      start:0x7F3158C4 end:0x7F3158C8
+
+game/Unk7F201FD8.cpp:
+	.vmtext     start:0x7F201FD8 end:0x7F202744
+	.ctors      start:0x7F315018 end:0x7F31501C
+	.dtors      start:0x7F3158C8 end:0x7F3158CC
+
+game/Unk7F202744.cpp:
+	.vmtext     start:0x7F202744 end:0x7F21863C
+	.ctors      start:0x7F31501C end:0x7F315020
+
+game/Unk7F21863C.cpp:
+	.vmtext     start:0x7F21863C end:0x7F21FFD0
+	.ctors      start:0x7F315020 end:0x7F315024
+	.dtors      start:0x7F3158CC end:0x7F3158D0
+
+game/Unk7F21FFD0.cpp:
+	.vmtext     start:0x7F21FFD0 end:0x7F221854
+	.ctors      start:0x7F315024 end:0x7F315028
+	.dtors      start:0x7F3158D0 end:0x7F3158D4
+
+game/Unk7F221854.cpp:
+	.vmtext     start:0x7F221854 end:0x7F2247B0
+	.ctors      start:0x7F315028 end:0x7F31502C
+	.dtors      start:0x7F3158D4 end:0x7F3158D8
+
+game/Unk7F2247B0.cpp:
+	.vmtext     start:0x7F2247B0 end:0x7F226548
+	.ctors      start:0x7F31502C end:0x7F315030
+	.dtors      start:0x7F3158D8 end:0x7F3158DC
+
+game/Unk7F226548.cpp:
+	.vmtext     start:0x7F226548 end:0x7F229810
+	.ctors      start:0x7F315030 end:0x7F315034
+	.dtors      start:0x7F3158DC end:0x7F3158E0
+
+game/Unk7F229810.cpp:
+	.vmtext     start:0x7F229810 end:0x7F22C128
+	.ctors      start:0x7F315034 end:0x7F315038
+	.dtors      start:0x7F3158E0 end:0x7F3158E4
+
+game/Unk7F22C128.cpp:
+	.vmtext     start:0x7F22C128 end:0x7F22C4AC
+	.ctors      start:0x7F315038 end:0x7F31503C
+	.dtors      start:0x7F3158E4 end:0x7F3158E8
+
+game/Unk7F22C4AC.cpp:
+	.vmtext     start:0x7F22C4AC end:0x7F22D138
+	.ctors      start:0x7F31503C end:0x7F315040
+	.dtors      start:0x7F3158E8 end:0x7F3158EC
+
+game/Unk7F22D138.cpp:
+	.vmtext     start:0x7F22D138 end:0x7F22D41C
+	.ctors      start:0x7F315040 end:0x7F315044
+	.dtors      start:0x7F3158EC end:0x7F3158F0
+
+game/Unk7F22D41C.cpp:
+	.vmtext     start:0x7F22D41C end:0x7F22D7C4
+	.ctors      start:0x7F315044 end:0x7F315048
+	.dtors      start:0x7F3158F0 end:0x7F3158F4
+
+game/Unk7F22D7C4.cpp:
+	.vmtext     start:0x7F22D7C4 end:0x7F22DEA4
+	.ctors      start:0x7F315048 end:0x7F31504C
+	.dtors      start:0x7F3158F4 end:0x7F3158F8
+
+game/Unk7F22DEA4.cpp:
+	.vmtext     start:0x7F22DEA4 end:0x7F22E53C
+	.ctors      start:0x7F31504C end:0x7F315050
+	.dtors      start:0x7F3158F8 end:0x7F3158FC
+
+game/Unk7F22E53C.cpp:
+	.vmtext     start:0x7F22E53C end:0x7F22E870
+	.ctors      start:0x7F315050 end:0x7F315054
+	.dtors      start:0x7F3158FC end:0x7F315900
+
+game/Unk7F22E870.cpp:
+	.vmtext     start:0x7F22E870 end:0x7F22EBE8
+	.ctors      start:0x7F315054 end:0x7F315058
+	.dtors      start:0x7F315900 end:0x7F315904
+
+game/Unk7F22EBE8.cpp:
+	.vmtext     start:0x7F22EBE8 end:0x7F22EFC8
+	.ctors      start:0x7F315058 end:0x7F31505C
+	.dtors      start:0x7F315904 end:0x7F315908
+
+game/Unk7F22EFC8.cpp:
+	.vmtext     start:0x7F22EFC8 end:0x7F22F9FC
+	.ctors      start:0x7F31505C end:0x7F315060
+	.dtors      start:0x7F315908 end:0x7F31590C
+
+game/Unk7F22F9FC.cpp:
+	.vmtext     start:0x7F22F9FC end:0x7F22FFEC
+	.ctors      start:0x7F315060 end:0x7F315064
+	.dtors      start:0x7F31590C end:0x7F315910
+
+game/Unk7F22FFEC.cpp:
+	.vmtext     start:0x7F22FFEC end:0x7F230704
+	.ctors      start:0x7F315064 end:0x7F315068
+	.dtors      start:0x7F315910 end:0x7F315914
+
+game/Unk7F230704.cpp:
+	.vmtext     start:0x7F230704 end:0x7F230D0C
+	.ctors      start:0x7F315068 end:0x7F31506C
+	.dtors      start:0x7F315914 end:0x7F315918
+
+game/Unk7F230D0C.cpp:
+	.vmtext     start:0x7F230D0C end:0x7F2312C4
+	.ctors      start:0x7F31506C end:0x7F315070
+	.dtors      start:0x7F315918 end:0x7F31591C
+
+game/Unk7F2312C4.cpp:
+	.vmtext     start:0x7F2312C4 end:0x7F231408
+	.ctors      start:0x7F315070 end:0x7F315074
+	.dtors      start:0x7F31591C end:0x7F315920
+
+game/Unk7F231408.cpp:
+	.vmtext     start:0x7F231408 end:0x7F234504
+	.ctors      start:0x7F315074 end:0x7F315078
+	.dtors      start:0x7F315920 end:0x7F315924
+
+game/Unk7F234504.cpp:
+	.vmtext     start:0x7F234504 end:0x7F235448
+	.ctors      start:0x7F315078 end:0x7F31507C
+	.dtors      start:0x7F315924 end:0x7F315928
+
+game/Unk7F235448.cpp:
+	.vmtext     start:0x7F235448 end:0x7F236B6C
+	.ctors      start:0x7F31507C end:0x7F315080
+	.dtors      start:0x7F315928 end:0x7F31592C
+
+game/Unk7F236B6C.cpp:
+	.vmtext     start:0x7F236B6C end:0x7F237CD4
+	.ctors      start:0x7F315080 end:0x7F315084
+	.dtors      start:0x7F31592C end:0x7F315930
+
+game/Unk7F237CD4.cpp:
+	.vmtext     start:0x7F237CD4 end:0x7F237FAC
+	.ctors      start:0x7F315084 end:0x7F315088
+	.dtors      start:0x7F315930 end:0x7F315934
+
+game/Unk7F237FAC.cpp:
+	.vmtext     start:0x7F237FAC end:0x7F238270
+	.ctors      start:0x7F315088 end:0x7F31508C
+	.dtors      start:0x7F315934 end:0x7F315938
+
+game/Unk7F238270.cpp:
+	.vmtext     start:0x7F238270 end:0x7F238528
+	.ctors      start:0x7F31508C end:0x7F315090
+	.dtors      start:0x7F315938 end:0x7F31593C
+
+game/Unk7F238528.cpp:
+	.vmtext     start:0x7F238528 end:0x7F238680
+	.ctors      start:0x7F315090 end:0x7F315094
+	.dtors      start:0x7F31593C end:0x7F315940
+
+game/Unk7F238680.cpp:
+	.vmtext     start:0x7F238680 end:0x7F23A0D8
+	.ctors      start:0x7F315094 end:0x7F315098
+	.dtors      start:0x7F315940 end:0x7F315944
+
+game/Unk7F23A0D8.cpp:
+	.vmtext     start:0x7F23A0D8 end:0x7F23C9A4
+	.ctors      start:0x7F315098 end:0x7F31509C
+	.dtors      start:0x7F315944 end:0x7F315948
+
+game/Unk7F23C9A4.cpp:
+	.vmtext     start:0x7F23C9A4 end:0x7F23CECC
+	.ctors      start:0x7F31509C end:0x7F3150A0
+	.dtors      start:0x7F315948 end:0x7F31594C
+
+game/Unk7F23CECC.cpp:
+	.vmtext     start:0x7F23CECC end:0x7F23D16C
+	.ctors      start:0x7F3150A0 end:0x7F3150A4
+	.dtors      start:0x7F31594C end:0x7F315950
+
+game/Unk7F23D16C.cpp:
+	.vmtext     start:0x7F23D16C end:0x7F23EF68
+	.ctors      start:0x7F3150A4 end:0x7F3150A8
+	.dtors      start:0x7F315950 end:0x7F315954
+
+game/Unk7F23EF68.cpp:
+	.vmtext     start:0x7F23EF68 end:0x7F240B04
+	.ctors      start:0x7F3150A8 end:0x7F3150AC
+	.dtors      start:0x7F315954 end:0x7F315958
+
+game/Unk7F240B04.cpp:
+	.vmtext     start:0x7F240B04 end:0x7F24187C
+	.ctors      start:0x7F3150AC end:0x7F3150B0
+	.dtors      start:0x7F315958 end:0x7F31595C
+
+game/Unk7F24187C.cpp:
+	.vmtext     start:0x7F24187C end:0x7F24547C
+	.ctors      start:0x7F3150B0 end:0x7F3150B4
+	.dtors      start:0x7F31595C end:0x7F315960
+
+game/Unk7F24547C.cpp:
+	.vmtext     start:0x7F24547C end:0x7F246108
+	.ctors      start:0x7F3150B4 end:0x7F3150B8
+	.dtors      start:0x7F315960 end:0x7F315964
+
+game/Unk7F246108.cpp:
+	.vmtext     start:0x7F246108 end:0x7F25E5D8
+	.ctors      start:0x7F3150B8 end:0x7F3150BC
+	.dtors      start:0x7F315964 end:0x7F315968
+
+game/Unk7F25E5D8.cpp:
+	.vmtext     start:0x7F25E5D8 end:0x7F25FB18
+	.ctors      start:0x7F3150BC end:0x7F3150C0
+	.dtors      start:0x7F315968 end:0x7F31596C
+
+game/Unk7F25FB18.cpp:
+	.vmtext     start:0x7F25FB18 end:0x7F25FC98
+	.ctors      start:0x7F3150C0 end:0x7F3150C4
+	.dtors      start:0x7F31596C end:0x7F315970
+
+game/Unk7F25FC98.cpp:
+	.vmtext     start:0x7F25FC98 end:0x7F261408
+	.ctors      start:0x7F3150C4 end:0x7F3150C8
+	.dtors      start:0x7F315970 end:0x7F315974
+
+game/Unk7F261408.cpp:
+	.vmtext     start:0x7F261408 end:0x7F261908
+	.ctors      start:0x7F3150C8 end:0x7F3150CC
+	.dtors      start:0x7F315974 end:0x7F315978
+
+game/Unk7F261908.cpp:
+	.vmtext     start:0x7F261908 end:0x7F26245C
+	.ctors      start:0x7F3150CC end:0x7F3150D0
+	.dtors      start:0x7F315978 end:0x7F31597C
+
+game/Unk7F26245C.cpp:
+	.vmtext     start:0x7F26245C end:0x7F2631C8
+	.ctors      start:0x7F3150D0 end:0x7F3150D4
+	.dtors      start:0x7F31597C end:0x7F315980
+
+game/Unk7F2631C8.cpp:
+	.vmtext     start:0x7F2631C8 end:0x7F263650
+	.ctors      start:0x7F3150D4 end:0x7F3150D8
+	.dtors      start:0x7F315980 end:0x7F315984
+
+game/Unk7F263650.cpp:
+	.vmtext     start:0x7F263650 end:0x7F265318
+	.ctors      start:0x7F3150D8 end:0x7F3150DC
+	.dtors      start:0x7F315984 end:0x7F315988
+
+game/Unk7F265318.cpp:
+	.vmtext     start:0x7F265318 end:0x7F26546C
+	.ctors      start:0x7F3150DC end:0x7F3150E0
+	.dtors      start:0x7F315988 end:0x7F31598C
+
+game/Unk7F26546C.cpp:
+	.vmtext     start:0x7F26546C end:0x7F268718
+	.ctors      start:0x7F3150E0 end:0x7F3150E4
+	.dtors      start:0x7F31598C end:0x7F315990
+
+game/Unk7F268718.cpp:
+	.vmtext     start:0x7F268718 end:0x7F268898
+	.ctors      start:0x7F3150E4 end:0x7F3150E8
+	.dtors      start:0x7F315990 end:0x7F315994
+
+game/Unk7F268898.cpp:
+	.vmtext     start:0x7F268898 end:0x7F26D1D4
+	.ctors      start:0x7F3150E8 end:0x7F3150EC
+	.dtors      start:0x7F315994 end:0x7F315998
+
+game/Unk7F26D1D4.cpp:
+	.vmtext     start:0x7F26D1D4 end:0x7F26D354
+	.ctors      start:0x7F3150EC end:0x7F3150F0
+	.dtors      start:0x7F315998 end:0x7F31599C
+
+game/Unk7F26D354.cpp:
+	.vmtext     start:0x7F26D354 end:0x7F26D928
+	.ctors      start:0x7F3150F0 end:0x7F3150F4
+	.dtors      start:0x7F31599C end:0x7F3159A0
+
+game/Unk7F26D928.cpp:
+	.vmtext     start:0x7F26D928 end:0x7F276650
+	.ctors      start:0x7F3150F4 end:0x7F3150F8
+	.dtors      start:0x7F3159A0 end:0x7F3159A4
+
+game/Unk7F276650.cpp:
+	.vmtext     start:0x7F276650 end:0x7F279570
+	.ctors      start:0x7F3150F8 end:0x7F3150FC
+	.dtors      start:0x7F3159A4 end:0x7F3159A8
+
+game/Unk7F279570.cpp:
+	.vmtext     start:0x7F279570 end:0x7F27ADA4
+	.ctors      start:0x7F3150FC end:0x7F315100
+	.dtors      start:0x7F3159A8 end:0x7F3159AC
+
+game/Unk7F27ADA4.cpp:
+	.vmtext     start:0x7F27ADA4 end:0x7F27C82C
+	.ctors      start:0x7F315100 end:0x7F315104
+	.dtors      start:0x7F3159AC end:0x7F3159B0
+
+game/Unk7F27C82C.cpp:
+	.vmtext     start:0x7F27C82C end:0x7F27DB0C
+	.ctors      start:0x7F315104 end:0x7F315108
+	.dtors      start:0x7F3159B0 end:0x7F3159B4
+
+game/Unk7F27DB0C.cpp:
+	.vmtext     start:0x7F27DB0C end:0x7F27E5B4
+	.ctors      start:0x7F315108 end:0x7F31510C
+	.dtors      start:0x7F3159B4 end:0x7F3159B8
+
+game/Unk7F27E5B4.cpp:
+	.vmtext     start:0x7F27E5B4 end:0x7F27ECA8
+	.ctors      start:0x7F31510C end:0x7F315110
+	.dtors      start:0x7F3159B8 end:0x7F3159BC
+
+game/Unk7F27ECA8.cpp:
+	.vmtext     start:0x7F27ECA8 end:0x7F27F8F4
+	.ctors      start:0x7F315110 end:0x7F315114
+	.dtors      start:0x7F3159BC end:0x7F3159C0
+
+game/Unk7F27F8F4.cpp:
+	.vmtext     start:0x7F27F8F4 end:0x7F2804F8
+	.ctors      start:0x7F315114 end:0x7F315118
+	.dtors      start:0x7F3159C0 end:0x7F3159C4
+
+game/Unk7F2804F8.cpp:
+	.vmtext     start:0x7F2804F8 end:0x7F280CDC
+	.ctors      start:0x7F315118 end:0x7F31511C
+	.dtors      start:0x7F3159C4 end:0x7F3159C8
+
+game/Unk7F280CDC.cpp:
+	.vmtext     start:0x7F280CDC end:0x7F2817AC
+	.ctors      start:0x7F31511C end:0x7F315120
+	.dtors      start:0x7F3159C8 end:0x7F3159CC
+
+game/Unk7F2817AC.cpp:
+	.vmtext     start:0x7F2817AC end:0x7F281CE0
+	.ctors      start:0x7F315120 end:0x7F315124
+	.dtors      start:0x7F3159CC end:0x7F3159D0
+
+game/Unk7F281CE0.cpp:
+	.vmtext     start:0x7F281CE0 end:0x7F28210C
+	.ctors      start:0x7F315124 end:0x7F315128
+	.dtors      start:0x7F3159D0 end:0x7F3159D4
+
+game/Unk7F28210C.cpp:
+	.vmtext     start:0x7F28210C end:0x7F283730
+	.ctors      start:0x7F315128 end:0x7F31512C
+	.dtors      start:0x7F3159D4 end:0x7F3159D8
+
+game/Unk7F283730.cpp:
+	.vmtext     start:0x7F283730 end:0x7F2839A4
+	.ctors      start:0x7F31512C end:0x7F315130
+	.dtors      start:0x7F3159D8 end:0x7F3159DC
+
+game/Unk7F2839A4.cpp:
+	.vmtext     start:0x7F2839A4 end:0x7F2847A4
+	.ctors      start:0x7F315130 end:0x7F315134
+	.dtors      start:0x7F3159DC end:0x7F3159E0
+
+game/Unk7F2847A4.cpp:
+	.vmtext     start:0x7F2847A4 end:0x7F284820
+	.ctors      start:0x7F315134 end:0x7F315138
+
+game/Unk7F284820.cpp:
+	.vmtext     start:0x7F284820 end:0x7F284E8C
+	.ctors      start:0x7F315138 end:0x7F31513C
+	.dtors      start:0x7F3159E0 end:0x7F3159E4
+
+game/Unk7F284E8C.cpp:
+	.vmtext     start:0x7F284E8C end:0x7F2867F0
+	.ctors      start:0x7F31513C end:0x7F315140
+	.dtors      start:0x7F3159E4 end:0x7F3159E8
+
+game/Unk7F2867F0.cpp:
+	.vmtext     start:0x7F2867F0 end:0x7F2869F8
+	.ctors      start:0x7F315140 end:0x7F315144
+	.dtors      start:0x7F3159E8 end:0x7F3159EC
+
+game/Unk7F2869F8.cpp:
+	.vmtext     start:0x7F2869F8 end:0x7F28A998
+	.ctors      start:0x7F315144 end:0x7F315148
+	.dtors      start:0x7F3159EC end:0x7F3159F0
+
+game/Unk7F28A998.cpp:
+	.vmtext     start:0x7F28A998 end:0x7F28CCCC
+	.ctors      start:0x7F315148 end:0x7F31514C
+	.dtors      start:0x7F3159F0 end:0x7F3159F4
+
+game/Unk7F28CCCC.cpp:
+	.vmtext     start:0x7F28CCCC end:0x7F28DF4C
+	.ctors      start:0x7F31514C end:0x7F315150
+	.dtors      start:0x7F3159F4 end:0x7F3159F8
+
+game/Unk7F28DF4C.cpp:
+	.vmtext     start:0x7F28DF4C end:0x7F28ED54
+	.ctors      start:0x7F315150 end:0x7F315154
+	.dtors      start:0x7F3159F8 end:0x7F3159FC
+
+game/Unk7F28ED54.cpp:
+	.vmtext     start:0x7F28ED54 end:0x7F28F5D8
+	.ctors      start:0x7F315154 end:0x7F315158
+	.dtors      start:0x7F3159FC end:0x7F315A00
+
+game/Unk7F28F5D8.cpp:
+	.vmtext     start:0x7F28F5D8 end:0x7F292AE8
+	.ctors      start:0x7F315158 end:0x7F31515C
+
+game/Unk7F292AE8.cpp:
+	.vmtext     start:0x7F292AE8 end:0x7F293CE8
+	.ctors      start:0x7F31515C end:0x7F315160
+
+game/Unk7F293CE8.cpp:
+	.vmtext     start:0x7F293CE8 end:0x7F29463C
+	.ctors      start:0x7F315160 end:0x7F315164
+	.dtors      start:0x7F315A00 end:0x7F315A04
+
+game/Unk7F29463C.cpp:
+	.vmtext     start:0x7F29463C end:0x7F295128
+	.ctors      start:0x7F315164 end:0x7F315168
+
+game/Unk7F295128.cpp:
+	.vmtext     start:0x7F295128 end:0x7F296B00
+	.ctors      start:0x7F315168 end:0x7F31516C
+	.dtors      start:0x7F315A04 end:0x7F315A08
+
+game/Unk7F296B00.cpp:
+	.vmtext     start:0x7F296B00 end:0x7F296ED8
+	.ctors      start:0x7F31516C end:0x7F315170
+	.dtors      start:0x7F315A08 end:0x7F315A0C
+
+game/Unk7F296ED8.cpp:
+	.vmtext     start:0x7F296ED8 end:0x7F298260
+	.ctors      start:0x7F315170 end:0x7F315174
+	.dtors      start:0x7F315A0C end:0x7F315A10
+
+game/Unk7F298260.cpp:
+	.vmtext     start:0x7F298260 end:0x7F29890C
+	.ctors      start:0x7F315174 end:0x7F315178
+
+game/Unk7F29890C.cpp:
+	.vmtext     start:0x7F29890C end:0x7F298D20
+	.ctors      start:0x7F315178 end:0x7F31517C
+
+game/Unk7F298D20.cpp:
+	.vmtext     start:0x7F298D20 end:0x7F29999C
+	.ctors      start:0x7F31517C end:0x7F315180
+
+game/Unk7F29999C.cpp:
+	.vmtext     start:0x7F29999C end:0x7F29ACF0
+	.ctors      start:0x7F315180 end:0x7F315184
+	.dtors      start:0x7F315A10 end:0x7F315A14
+
+game/Unk7F29ACF0.cpp:
+	.vmtext     start:0x7F29ACF0 end:0x7F29D968
+	.ctors      start:0x7F315184 end:0x7F315188
+
+game/Unk7F29D968.cpp:
+	.vmtext     start:0x7F29D968 end:0x7F29E2B4
+	.ctors      start:0x7F315188 end:0x7F31518C
+	.dtors      start:0x7F315A14 end:0x7F315A18
+
+game/Unk7F29E2B4.cpp:
+	.vmtext     start:0x7F29E2B4 end:0x7F29F0EC
+	.ctors      start:0x7F31518C end:0x7F315190
+	.dtors      start:0x7F315A18 end:0x7F315A1C
+
+game/Unk7F29F0EC.cpp:
+	.vmtext     start:0x7F29F0EC end:0x7F2A178C
+	.ctors      start:0x7F315190 end:0x7F315194
+	.dtors      start:0x7F315A1C end:0x7F315A20
+
+game/Unk7F2A178C.cpp:
+	.vmtext     start:0x7F2A178C end:0x7F2A3C18
+	.ctors      start:0x7F315194 end:0x7F315198
+
+game/Unk7F2A3C18.cpp:
+	.vmtext     start:0x7F2A3C18 end:0x7F2A4BBC
+	.ctors      start:0x7F315198 end:0x7F31519C
+	.dtors      start:0x7F315A20 end:0x7F315A24
+
+game/Unk7F2A4BBC.cpp:
+	.vmtext     start:0x7F2A4BBC end:0x7F2A4DB4
+	.ctors      start:0x7F31519C end:0x7F3151A0
+	.dtors      start:0x7F315A24 end:0x7F315A28
+
+game/Unk7F2A4DB4.cpp:
+	.vmtext     start:0x7F2A4DB4 end:0x7F2A692C
+	.ctors      start:0x7F3151A0 end:0x7F3151A4
+	.dtors      start:0x7F315A28 end:0x7F315A2C
+
+game/Unk7F2A692C.cpp:
+	.vmtext     start:0x7F2A692C end:0x7F2A6EC8
+	.ctors      start:0x7F3151A4 end:0x7F3151A8
+	.dtors      start:0x7F315A2C end:0x7F315A30
+
+game/Unk7F2A6EC8.cpp:
+	.vmtext     start:0x7F2A6EC8 end:0x7F2A7224
+	.ctors      start:0x7F3151A8 end:0x7F3151AC
+	.dtors      start:0x7F315A30 end:0x7F315A34
+
+game/Unk7F2A7224.cpp:
+	.vmtext     start:0x7F2A7224 end:0x7F2A73BC
+	.ctors      start:0x7F3151AC end:0x7F3151B0
+	.dtors      start:0x7F315A34 end:0x7F315A38
+
+game/Unk7F2A73BC.cpp:
+	.vmtext     start:0x7F2A73BC end:0x7F2A7C78
+	.ctors      start:0x7F3151B0 end:0x7F3151B4
+	.dtors      start:0x7F315A38 end:0x7F315A3C
+
+game/Unk7F2A7C78.cpp:
+	.vmtext     start:0x7F2A7C78 end:0x7F2A7E70
+	.ctors      start:0x7F3151B4 end:0x7F3151B8
+	.dtors      start:0x7F315A3C end:0x7F315A40
+
+game/Unk7F2A7E70.cpp:
+	.vmtext     start:0x7F2A7E70 end:0x7F2A872C
+	.ctors      start:0x7F3151B8 end:0x7F3151BC
+	.dtors      start:0x7F315A40 end:0x7F315A44
+
+game/Unk7F2A872C.cpp:
+	.vmtext     start:0x7F2A872C end:0x7F2A92EC
+	.ctors      start:0x7F3151BC end:0x7F3151C0
+	.dtors      start:0x7F315A44 end:0x7F315A48
+
+game/Unk7F2A92EC.cpp:
+	.vmtext     start:0x7F2A92EC end:0x7F2AA200
+	.ctors      start:0x7F3151C0 end:0x7F3151C4
+	.dtors      start:0x7F315A48 end:0x7F315A4C
+
+game/Unk7F2AA200.cpp:
+	.vmtext     start:0x7F2AA200 end:0x7F2AA514
+	.ctors      start:0x7F3151C4 end:0x7F3151C8
+	.dtors      start:0x7F315A4C end:0x7F315A50
+
+game/Unk7F2AA514.cpp:
+	.vmtext     start:0x7F2AA514 end:0x7F2AAF18
+	.ctors      start:0x7F3151C8 end:0x7F3151CC
+	.dtors      start:0x7F315A50 end:0x7F315A54
+
+game/Unk7F2AAF18.cpp:
+	.vmtext     start:0x7F2AAF18 end:0x7F2ABC10
+	.ctors      start:0x7F3151CC end:0x7F3151D0
+	.dtors      start:0x7F315A54 end:0x7F315A58
+
+game/Unk7F2ABC10.cpp:
+	.vmtext     start:0x7F2ABC10 end:0x7F2ABEBC
+	.ctors      start:0x7F3151D0 end:0x7F3151D4
+	.dtors      start:0x7F315A58 end:0x7F315A5C
+
+game/Unk7F2ABEBC.cpp:
+	.vmtext     start:0x7F2ABEBC end:0x7F2AE338
+	.ctors      start:0x7F3151D4 end:0x7F3151D8
+	.dtors      start:0x7F315A5C end:0x7F315A60
+
+game/Unk7F2AE338.cpp:
+	.vmtext     start:0x7F2AE338 end:0x7F2B086C
+	.ctors      start:0x7F3151D8 end:0x7F3151DC
+	.dtors      start:0x7F315A60 end:0x7F315A64
+
+game/Unk7F2B086C.cpp:
+	.vmtext     start:0x7F2B086C end:0x7F2B17C0
+	.ctors      start:0x7F3151DC end:0x7F3151E0
+	.dtors      start:0x7F315A64 end:0x7F315A68
+
+game/Unk7F2B17C0.cpp:
+	.vmtext     start:0x7F2B17C0 end:0x7F2B1AA0
+	.ctors      start:0x7F3151E0 end:0x7F3151E4
+	.dtors      start:0x7F315A68 end:0x7F315A6C
+
+game/Unk7F2B1AA0.cpp:
+	.vmtext     start:0x7F2B1AA0 end:0x7F2B1F6C
+	.ctors      start:0x7F3151E4 end:0x7F3151E8
+	.dtors      start:0x7F315A6C end:0x7F315A70
+
+game/Unk7F2B1F6C.cpp:
+	.vmtext     start:0x7F2B1F6C end:0x7F2B2894
+	.ctors      start:0x7F3151E8 end:0x7F3151EC
+	.dtors      start:0x7F315A70 end:0x7F315A74
+
+game/Unk7F2B2894.cpp:
+	.vmtext     start:0x7F2B2894 end:0x7F2B2E24
+	.ctors      start:0x7F3151EC end:0x7F3151F0
+	.dtors      start:0x7F315A74 end:0x7F315A78
+
+game/Unk7F2B2E24.cpp:
+	.vmtext     start:0x7F2B2E24 end:0x7F2B38EC
+	.ctors      start:0x7F3151F0 end:0x7F3151F4
+	.dtors      start:0x7F315A78 end:0x7F315A7C
+
+game/Unk7F2B38EC.cpp:
+	.vmtext     start:0x7F2B38EC end:0x7F2B5AB4
+	.ctors      start:0x7F3151F4 end:0x7F3151F8
+	.dtors      start:0x7F315A7C end:0x7F315A80
+
+game/Unk7F2B5AB4.cpp:
+	.vmtext     start:0x7F2B5AB4 end:0x7F2B6120
+	.ctors      start:0x7F3151F8 end:0x7F3151FC
+	.dtors      start:0x7F315A80 end:0x7F315A84
+
+game/Unk7F2B6120.cpp:
+	.vmtext     start:0x7F2B6120 end:0x7F2B9E7C
+	.ctors      start:0x7F3151FC end:0x7F315200
+	.dtors      start:0x7F315A84 end:0x7F315A88
+
+game/Unk7F2B9E7C.cpp:
+	.vmtext     start:0x7F2B9E7C end:0x7F2BA68C
+	.ctors      start:0x7F315200 end:0x7F315204
+	.dtors      start:0x7F315A88 end:0x7F315A8C
+
+lib/vmtext_libs:
+	.vmtext     start:0x7F2BA68C end:0x7F314920

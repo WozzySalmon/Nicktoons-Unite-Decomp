@@ -64,6 +64,9 @@ class Object:
             "lib": None,
             "mw_version": None,
             "progress_category": None,
+            # Sections to rename in the compiled object, e.g. {".text": ".vmtext"},
+            # for code that the original linker placed in a section of another name.
+            "rename_sections": None,
             "scratch_preset_id": None,
             "shift_jis": None,
             "source": name,
@@ -715,9 +718,15 @@ def generate_build_ninja(
     ngccc = compiler_path / "ngccc.exe"
     ngccc_cmd = f"{prodg_env}{wrapper_cmd}{ngccc} $cflags -MMD -c $in -o $out"
     ngccc_implicit: List[Optional[Path]] = [compilers_implicit or ngccc, wrapper_implicit]
-    # ngcld does not support response files
+    # ngcld has no response files, and the object list is far longer than a Windows
+    # command line allows. So the list goes into the linker script instead: ninja
+    # writes `INPUT(...)` to $out.rsp, and the command puts that in front of the
+    # project's script ($ldscript) and passes the result with -T.
     ngcld = compiler_path / "ngcld.exe"
-    ngcld_cmd = f"{prodg_env}{wrapper_cmd}{ngcld} $ldflags -o $out $in"
+    ngcld_cmd = (
+        f"{CHAIN}cat $out.rsp $ldscript > $out.ld && "
+        f"{prodg_env}{wrapper_cmd}{ngcld} $ldflags -T $out.ld -o $out"
+    )
     ngcld_implicit: List[Optional[Path]] = [compilers_implicit or ngcld, wrapper_implicit]
     if is_prodg(config.linker_version):
         mwld_cmd = ngcld_cmd
@@ -752,7 +761,13 @@ def generate_build_ninja(
 
     n.comment("Link ELF file")
     if is_prodg(config.linker_version):
-        n.rule(name="link", command=mwld_cmd, description="LINK $out")
+        n.rule(
+            name="link",
+            command=mwld_cmd,
+            description="LINK $out",
+            rspfile="$out.rsp",
+            rspfile_content="INPUT( $in_newline )",
+        )
     else:
         n.rule(
             name="link",
@@ -767,6 +782,17 @@ def generate_build_ninja(
     n.rule(
         name="prodg",
         command=ngccc_cmd,
+        description="PRODG $out",
+        depfile="$basefile.d",
+        deps="gcc",
+    )
+    n.newline()
+
+    n.comment("ProDG build, then rename sections (e.g. .text to .vmtext)")
+    objcopy = binutils / f"powerpc-eabi-objcopy{EXE}"
+    n.rule(
+        name="prodg_rename",
+        command=f"{CHAIN}{ngccc_cmd} && {objcopy} $objcopy_flags $out $out",
         description="PRODG $out",
         depfile="$basefile.d",
         deps="gcc",
@@ -953,7 +979,7 @@ def generate_build_ninja(
                     if config.prodg_ldscript is None:
                         sys.exit("ProjectConfig.prodg_ldscript missing")
                     self.ldscript = config.prodg_ldscript
-                    elf_ldflags = f"$ldflags -T {serialize_path(self.ldscript)}"
+                    elf_ldflags = "$ldflags"
                 else:
                     elf_ldflags = f"$ldflags -lcf {serialize_path(self.ldscript)}"
                 if config.generate_map:
@@ -971,7 +997,10 @@ def generate_build_ninja(
                         *mwld_implicit,
                     ],
                     implicit_outputs=elf_map,
-                    variables={"ldflags": elf_ldflags},
+                    variables={
+                        "ldflags": elf_ldflags,
+                        "ldscript": serialize_path(self.ldscript),
+                    },
                     order_only="post-compile",
                 )
             else:
@@ -1092,6 +1121,13 @@ def generate_build_ninja(
             if is_prodg(obj.options["mw_version"]):
                 build_rule = "prodg"
                 build_implcit = ngccc_implicit
+                renames = obj.options["rename_sections"]
+                if renames:
+                    build_rule = "prodg_rename"
+                    build_implcit = [*ngccc_implicit, binutils_implicit or objcopy]
+                    variables["objcopy_flags"] = " ".join(
+                        f"--rename-section {old}={new}" for old, new in renames.items()
+                    )
             elif obj.options["shift_jis"] and obj.options["extab_padding"] is not None:
                 build_rule = "mwcc_sjis_extab"
                 build_implcit = mwcc_sjis_extab_implicit
