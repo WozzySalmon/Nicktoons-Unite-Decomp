@@ -33,8 +33,11 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    and the progress line counts it.
 
 GCC 2.95 (ProDG) C++ rules seen so far:
-- The vtable pointer sits after the data of the first class with virtual functions
-  (`TApplication` has 6 words, so it is at 0x18), not at offset 0.
+- The vtable pointer sits after all the data of the first class with virtual
+  functions (`TApplication` has 6 words, so it is at 0x18), not at offset 0. So a
+  vtable pointer at 0 means that class has no data (the data is in a derived class),
+  and a vtable pointer at 0x1C in a 0x30-byte object means a base class with 0x1C
+  bytes. The offset shows in every virtual call and `delete`: `lwz r9, 0xNN(rX)`.
 - Mangling: constructor `__12AApplication`, destructor `_._12AApplication`, vtable
   `_vt.12AApplication`, method `Name__12AApplicationFv`, plain `Name__Fv`.
 - Destructors take an "in-charge" flag: 2 = destroy only, 3 = destroy and free.
@@ -45,6 +48,25 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   one member per word, not as an array loop.
 - Parameter types change argument setup order: Nintendo SDK calls matched only with
   the SDK's `u32` parameters, not with pointers.
+- Every `new` inlines Toshi's allocator, `fn_7F29D590(size, 0, 0, -1)`, and `delete`
+  of a class without a destructor calls its free (`include/toshi/TMemory.h`). The
+  size in `li r3, N` must match, so unknown classes need padding to their size.
+- Most constructors return `this`: `m_p = new T; if (!m_p->Init()) return;` reuses r3.
+- A temporary with a destructor (`F(TPString8(...))`) keeps its own stack slot until
+  the function ends. One slot reused for several objects means named locals, each in
+  its own `{ }` block.
+- An inline function evaluates its arguments before its body, so an argument can be
+  computed before calls the body makes (Toshi's inline `TObject::IsA(TClass*)`).
+- `li rX, 1; bne; li rX, 0` converts to `bool`; `clrlwi rX, rX, 31` converts a `bool`
+  back to int. `bool b = true; b &= f(); b &= g();` matched one function.
+- `cror un, eq, lt` before a float branch comes from `<=`/`>=`:
+  `if (!(a <= b)) a = b;` matched, `if (a > b)` did not.
+- Two stores through one pointer without reloading it come from one expression
+  (often an inline setter); separate statements reload the pointer.
+- Small functions at the end of a file that other files call (`fn_7F0060D4` to
+  `fn_7F0062E4` in AApplication) are copies of inline or template functions
+  (container code) that the compiler placed there, probably through `-frepo`. They
+  need the other files' types first.
 - Globals of 8 bytes or less are reached through r13 (small data). For an unknown
   global in `.bss`/`.data` (reached with `lis`/`addi`), declare an incomplete type
   (`class TUnkX; extern TUnkX lbl_X;`) so the compiler doesn't use r13.

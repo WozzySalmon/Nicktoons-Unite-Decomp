@@ -55,9 +55,9 @@ differences will. `configure.py` uses 3.7 (`PRODG_VERSION`) until then.
 - **RTTI:** off. That is ProDG's default, so it only shows that `-frtti` wasn't
   passed. Slot 0 of every vtable is empty.
 
-Every function matched so far (`InitVM` from `initvm.c`, and `AApplication`'s
-constructor, destructor, a getter and static setup) matches with all five
-versions, so the version is still open. Run new matches with `tools/fncmp.py ... -v all`.
+Every function matched so far (`InitVM` from `initvm.c`, and 26 functions of
+`AApplication`, up to 636 instructions long) matches with all five versions, so the
+version is still open. Run new matches with `tools/fncmp.py ... -v all`.
 
 Still to test as functions get matched, based on the other ProDG GameCube decomps:
 
