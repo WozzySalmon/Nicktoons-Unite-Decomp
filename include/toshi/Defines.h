@@ -13,6 +13,7 @@ typedef unsigned long TUINT32;
 typedef float TFLOAT;
 typedef int TBOOL; // bool is 4 bytes with this compiler; the game uses an int type
 typedef char TCHAR;
+typedef unsigned short TWCHAR; // 16-bit character (TString16)
 
 #define TNULL 0
 #define TTRUE 1

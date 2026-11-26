@@ -55,14 +55,18 @@ differences will. `configure.py` uses 3.7 (`PRODG_VERSION`) until then.
 - **RTTI:** off. That is ProDG's default, so it only shows that `-frtti` wasn't
   passed. Slot 0 of every vtable is empty.
 
-Every function matched so far (`InitVM` from `initvm.c`, and 29 functions of
-`AApplication`, up to 636 instructions long) matches with all five versions, so the
-version is still open. Run new matches with `tools/fncmp.py ... -v all`.
+Every function matched so far (`InitVM` from `initvm.c`, 29 functions of
+`AApplication`, up to 636 instructions long, and 38 of `TString8`) matches with all
+five versions, so the version is still open. Run new matches with `tools/fncmp.py ... -v all`.
 
 Still to test as functions get matched, based on the other ProDG GameCube decomps:
 
 - `-frepo`, `-fno-implement-inlines` (how templates and inline functions are
-  emitted). The Bustin' Out decomp needed both and a wrapper, `tools/prodg_cc.py`,
+  emitted). A test with `#pragma interface` in a header and `#pragma implementation`
+  in the .cpp: GCC emits the class's inline functions out of line at the end of the
+  .cpp, in declaration order, and a call to an inline function declared later in the
+  class is not inlined. `TString8`'s operators at the end of its file are written
+  as normal functions for now. The Bustin' Out decomp needed both and a wrapper, `tools/prodg_cc.py`,
   for `-frepo`.
 - `-fsigned-char`.
 

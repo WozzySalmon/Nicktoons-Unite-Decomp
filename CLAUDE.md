@@ -82,6 +82,20 @@ GCC 2.95 (ProDG) C++ rules seen so far:
 - Globals of 8 bytes or less are reached through r13 (small data). For an unknown
   global in `.bss`/`.data` (reached with `lis`/`addi`), declare an incomplete type
   (`class TUnkX; extern TUnkX lbl_X;`) so the compiler doesn't use r13.
+- Toshi compares its `TBOOL`s with `== TTRUE` (`cmpwi rX, 1`), not plain `if (b)`
+  (`cmpwi rX, 0`). GCC may keep such a test in a saved condition register across
+  calls (`cmpwi cr4, ...`, with `mfcr`/`mtcrf` in the prologue and epilogue).
+- A constructor `T(const T &, T2Allocator * = TNULL)` is the copy constructor:
+  returning a `TString8` by value calls it (`fn(ret, &local, 0)`), not a plain copy.
+  The default arguments matter.
+- Which side of a comparison a variable is on changes the `cmpw` operand order:
+  `a_iSize > iLen` and `iLen < a_iSize` compile differently. So does the shape of an
+  `if`: `if (!ok) return 0; return x;` and `return ok ? x : 0;` differ.
+- `include/stdarg.h` has `va_start` as a struct copy, which ProDG inlines; GCC's
+  own header uses `__builtin_memcpy`, which ProDG turns into a `memcpy` call.
+- A unit can hold several of the original source files (units end at each
+  `_GLOBAL_.I` function, and not every file has one). `toshi/TString.cpp` holds the
+  16-bit string, `TString8` and mutex code.
 
 ## Layout of the binary
 

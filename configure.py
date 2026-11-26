@@ -345,6 +345,13 @@ config.libs = [
             Object(NonMatching, "game/AApplication.cpp"),
         ],
     ),
+    GameLib(
+        "toshi",
+        [
+            Object(NonMatching, "toshi/TString.cpp"),
+        ],
+        category="toshi",
+    ),
 ]
 
 

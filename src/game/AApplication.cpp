@@ -360,7 +360,7 @@ AApplication::AApplication()
       m_pUnk54(0), m_pUnk58(0), m_pUnk5C(0), m_pUnk60(0), m_pUnk64(0), m_pUnk68(0), m_pUnk6C(0),
       m_unk70(-1), m_unk74(0), m_unk78(0), m_unk7C(0), m_unk80(0.25f),
       m_unk88(0), m_unk8C(-1), m_unk90(-1), m_unk94(0), m_unk98(0), m_unk9C(0), m_unkA0(0),
-      m_strUnkA4(TNULL), m_strUnkB0(TNULL), m_unkBC(0), m_unkC0(-1), m_pUnkD0(0)
+      m_strUnkA4(), m_strUnkB0(), m_unkBC(0), m_unkC0(-1), m_pUnkD0(0)
 {
     m_unk94 = 1;
 }
@@ -952,7 +952,7 @@ void AApplication::ParseCommandLine(TINT argc, TCHAR **argv)
             else if (!TStringManager::String8Compare(argv[i + 1], "-LAB"))
                 m_unkA0 = 14;
 
-            m_strUnkA4 = argv[i + 2];
+            m_strUnkA4.Copy(argv[i + 2]);
             m_strUnkA4.Remove(0, 1);
             TINT iSlash = m_strUnkA4.FindReverse('\\');
             m_strUnkB0.Copy(m_strUnkA4);
