@@ -42,21 +42,6 @@ public:
 extern "C" TINT fn_7F29417C(TUnk7F29417C *, TUnk8012DB68 *);
 inline TINT TUnk7F29417C::Compare(TUnk8012DB68 *a_pOther) { return fn_7F29417C(this, a_pOther); }
 
-// Singleton at 0x80195650, with a getter (fn_7F011E50) for an object whose first
-// virtual function is called on shutdown.
-class TUnk7F011E50Object {
-public:
-    virtual TUnk7F29417C *Unk1();
-};
-class TUnk80195650 {
-public:
-    TUnk7F011E50Object *GetUnk(); // fn_7F011E50
-    static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-    static TUnk80195650 *ms_pSingleton;
-};
-extern "C" TUnk7F011E50Object *fn_7F011E50(TUnk80195650 *);
-inline TUnk7F011E50Object *TUnk80195650::GetUnk() { return fn_7F011E50(this); }
-
 class TUnk80195678 {
 public:
     TINT m_unk00[5];
@@ -70,6 +55,7 @@ class TUnk80195F48 { public: ~TUnk80195F48(); };
 class TUnk80196104 { // 0xC bytes; its constructor (fn_7F2AF70C) sets lbl_80196104
 public:
     TUnk80196104(void (*a_fnExit)());
+    void Unk7F2AF7D0(TINT a_iUnk); // fn_7F2AF7D0
     ~TUnk80196104();
     TINT m_unk00[0xC / 4];
 };
@@ -109,8 +95,30 @@ public:
 class TUnk7F2BA68C { // made by fn_7F2BA7A4, kept in lbl_80196140
 public:
     void SetUnk00(TUnk7F038FFC *a_pUnk); // fn_7F2BA828
+    void Update(TFLOAT a_fDeltaTime);    // fn_7F2BA838
 };
 extern TUnk7F2BA68C *lbl_80196140;
+
+// Used by AApplication::OnUpdate. Singletons are named after their instance pointer.
+class TUnk80195FFC { public: void Unk7F28E61C(); }; // fn_7F28E61C
+extern TUnk80195FFC *lbl_80195FFC;
+class TUnk8019606C_10 { public: TINT m_unk00[7]; TFLOAT m_fUnk1C; };
+class TUnk8019606C { public: TINT m_unk00[4]; TUnk8019606C_10 *m_pUnk10; };
+extern TUnk8019606C *lbl_8019606C;
+
+#define UNK_SINGLETON(NAME, UPDATE)                                           \
+    class NAME {                                                              \
+    public:                                                                   \
+        UPDATE;                                                               \
+        static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; } \
+        static NAME *GetSingleton() { return ms_pSingleton; }                 \
+        static NAME *ms_pSingleton;                                           \
+    }
+UNK_SINGLETON(TUnk80195F10, void Update());                        // fn_7F23F04C
+UNK_SINGLETON(TUnk801958A0, void Update());                        // fn_7F05F9DC
+UNK_SINGLETON(TUnk801956B4, void Update(TFLOAT a_fDeltaTime));     // fn_7F02EB90
+UNK_SINGLETON(TUnk80195710, void Update(TFLOAT a_fDeltaTime));     // fn_7F039E8C
+UNK_SINGLETON(TUnk80195DE0, void Update(TFLOAT a_fDeltaTime));     // fn_7F20A58C
 
 void AApplicationExit();
 TUnk800E86DC *GetUnk800E86DC();
@@ -149,9 +157,9 @@ extern "C" void fn_7F062634(void);
 AApplication g_oTheApp;
 
 AApplication::AApplication()
-    : m_unk1C(0), m_pUnk20(0), m_pUnk24(0), m_unk28(0), m_unk2C(0), m_unk30(0), m_unk34(0),
-      m_unk38(0), m_unk3C(0), m_unk40(0), m_unk44(0), m_pUnk48(0), m_unk4C(0), m_unk50(0),
-      m_pUnk54(0), m_pUnk58(0), m_pUnk5C(0), m_unk60(0), m_unk64(0), m_unk68(0), m_unk6C(0),
+    : m_unk1C(0), m_pUnk20(0), m_pUnk24(0), m_pUnk28(0), m_pUnk2C(0), m_pUnk30(0), m_pUnk34(0),
+      m_unk38(0), m_unk3C(0), m_unk40(0), m_unk44(0), m_pUnk48(0), m_unk4C(0), m_pUnk50(0),
+      m_pUnk54(0), m_pUnk58(0), m_pUnk5C(0), m_pUnk60(0), m_pUnk64(0), m_unk68(0), m_unk6C(0),
       m_unk70(-1), m_unk74(0), m_unk78(0), m_unk7C(0), m_unk80(0.25f),
       m_unk88(0), m_unk8C(-1), m_unk90(-1), m_unk94(0), m_unk98(0), m_unk9C(0), m_unkA0(0),
       m_strUnkA4(TNULL), m_strUnkB0(TNULL), m_unkBC(0), m_unkC0(-1), m_pUnkD0(0)
@@ -224,12 +232,86 @@ void AApplicationExit()
     g_oTheApp.Shutdown(TFALSE);
 }
 
+// fn_7F004F0C
+TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
+{
+    // Limits the frame time to m_unk80 (0.25 seconds).
+    if (!(a_fDeltaTime <= m_unk80))
+        a_fDeltaTime = m_unk80;
+    lbl_80195FFC->Unk7F28E61C();
+    lbl_80196104->Unk7F2AF7D0(1);
+    m_fUnk84 = lbl_8019606C->m_pUnk10->m_fUnk1C;
+
+    if (TApplication::OnUpdate(a_fDeltaTime)) {
+        if (!m_unk1C) {
+            if (!m_pUnk20->Update(a_fDeltaTime)) {
+                InitApp();
+                delete m_pUnk20;
+                m_pUnk20 = TNULL;
+                m_unk1C = 1;
+            }
+        } else {
+            if (TUnk80195F10::IsSingletonCreated())
+                TUnk80195F10::GetSingleton()->Update();
+            if (TUnk801958A0::IsSingletonCreated())
+                TUnk801958A0::GetSingleton()->Update();
+            if (m_pUnk60)
+                m_pUnk60->Update(a_fDeltaTime);
+            if (m_pUnk5C)
+                m_pUnk5C->Update(a_fDeltaTime);
+            if (lbl_80196140)
+                lbl_80196140->Update(a_fDeltaTime);
+            if (TUnk801956B4::IsSingletonCreated())
+                TUnk801956B4::GetSingleton()->Update(a_fDeltaTime);
+
+            if (!m_unk78 && m_unk7C) {
+                if (m_pUnk58)
+                    m_pUnk58->Update(a_fDeltaTime);
+                if (m_pUnk54)
+                    m_pUnk54->Update(a_fDeltaTime);
+                if (m_pUnk50)
+                    m_pUnk50->Update(a_fDeltaTime);
+                if (TUnk80195710::IsSingletonCreated())
+                    TUnk80195710::GetSingleton()->Update(a_fDeltaTime);
+                if (m_pUnk48)
+                    m_pUnk48->Update(a_fDeltaTime);
+                if (m_pUnk34)
+                    m_pUnk34->Update(a_fDeltaTime);
+                if (m_pUnk28)
+                    m_pUnk28->Update(a_fDeltaTime);
+                if (m_pUnk2C)
+                    m_pUnk2C->Update(a_fDeltaTime);
+                if (TUnk80195DE0::IsSingletonCreated())
+                    TUnk80195DE0::GetSingleton()->Update(a_fDeltaTime);
+                if (m_pUnk30)
+                    m_pUnk30->Update(a_fDeltaTime);
+                if (m_pUnk64)
+                    m_pUnk64->Update(a_fDeltaTime);
+            } else {
+                TUnk7F011E50Object *pUnk = m_pUnk58->GetUnk();
+                if (pUnk && pUnk->Unk14()) {
+                    TUnk80195710::GetSingleton()->Update(a_fDeltaTime);
+                    m_pUnk48->Update(a_fDeltaTime);
+                    m_pUnk58->Update(a_fDeltaTime);
+                    if (m_pUnk28)
+                        m_pUnk28->Update(a_fDeltaTime);
+                    if (m_pUnk2C)
+                        m_pUnk2C->Update(a_fDeltaTime);
+                }
+            }
+            m_pUnk24->Update(a_fDeltaTime);
+        }
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
 // fn_7F004E40
 void AApplication::Shutdown(TBOOL a_bUnk)
 {
-    if (TUnk80195650::IsSingletonCreated()) {
-        if (TUnk80195650::ms_pSingleton->GetUnk()->Unk1()->Compare(GetUnk8012DB68()) == 1)
-            fn_7F241110(TUnk80195650::ms_pSingleton->GetUnk());
+    if (TUnk7F0115C4::IsSingletonCreated()) {
+        if (TUnk7F0115C4::ms_pSingleton->GetUnk()->Unk1()->Compare(GetUnk8012DB68()) == 1)
+            fn_7F241110(TUnk7F0115C4::ms_pSingleton->GetUnk());
     }
     fn_8003A4B4();
     fn_80025D44(1);
