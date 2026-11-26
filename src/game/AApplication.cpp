@@ -27,7 +27,7 @@ TINT fn_7F294220(void *);
 void fn_7F2940F0(void *);
 }
 extern void *lbl_80196100;
-extern TBOOL (*lbl_801960F0)(TUnkAppD0 *);
+extern TBOOL (*lbl_801960F0)(TUnk7F2458BC *);
 
 // Returned by the first virtual function below; fn_7F29417C compares it with a string.
 // A 0x30-byte global object (in .bss) the result is compared with.
@@ -73,28 +73,43 @@ void fn_7F00668C(TINT);
 void fn_7F263F70(void);
 void fn_7F2BA7A4(TINT);
 TBOOL fn_7F2ADC30(void);
-void fn_7F05A864(void *);
 }
 extern TINT lbl_801958BC;
 extern TUnk800E86DC *(*lbl_801960A8)();
 extern TUnk800E86DC *(*lbl_801960B0)();
-extern void *lbl_80195874;
 
 class TUnk7F246144 { public: TUnk7F246144(); TINT m_unk00[0x18 / 4]; };
-class TUnk7F05A498 { public: TUnk7F05A498(); TINT m_unk00[0x1C / 4]; };
+class TUnk7F05A498 { // 0x1C bytes
+public:
+    TUnk7F05A498();
+    ~TUnk7F05A498();                                 // fn_7F05A4C8
+    TINT Unk7F05A5E4(const TCHAR *a_szName);         // fn_7F05A5E4
+    void Unk7F05A778(TINT a_iUnk);                   // fn_7F05A778
+    void Init();                                     // fn_7F05A864
+    static TUnk7F05A498 *ms_pSingleton;              // lbl_80195874
+    TINT m_unk00[0x1C / 4];
+};
 
 class TUnk8012EE90;
 extern TUnk8012EE90 lbl_8012EE90;
 extern "C" void fn_7F29435C(TUnk8012EE90 *, TINT, TINT, TBOOL (*)(void *), TINT);
 
-class TUnk7F038FFC { // 0x30 bytes
+// GCC 2.95 puts the vtable pointer after all of a class's own data, so a
+// vtable at 0x1C in a 0x30-byte object means a base class with 0x1C bytes.
+class TUnk7F038FFCBase { // vtable at 0x1C
+public:
+    TINT m_unk00[7];
+    virtual ~TUnk7F038FFCBase();
+};
+class TUnk7F038FFC : public TUnk7F038FFCBase { // 0x30 bytes
 public:
     TUnk7F038FFC(TINT a_iUnk);
-    TINT m_unk00[0x30 / 4];
+    TINT m_unk20[4];
 };
 class TUnk7F2BA68C { // made by fn_7F2BA7A4, kept in lbl_80196140
 public:
     void SetUnk00(TUnk7F038FFC *a_pUnk); // fn_7F2BA828
+    TUnk7F038FFC *GetUnk00();            // fn_7F2BA830
     void Update(TFLOAT a_fDeltaTime);    // fn_7F2BA838
 };
 extern TUnk7F2BA68C *lbl_80196140;
@@ -102,23 +117,96 @@ extern TUnk7F2BA68C *lbl_80196140;
 // Used by AApplication::OnUpdate. Singletons are named after their instance pointer.
 class TUnk80195FFC { public: void Unk7F28E61C(); }; // fn_7F28E61C
 extern TUnk80195FFC *lbl_80195FFC;
-class TUnk8019606C_10 { public: TINT m_unk00[7]; TFLOAT m_fUnk1C; };
+class TUnk8019606C_10 {
+public:
+    void Unk7F29581C(); // fn_7F29581C
+    TINT m_unk00[7];
+    TFLOAT m_fUnk1C;
+};
 class TUnk8019606C { public: TINT m_unk00[4]; TUnk8019606C_10 *m_pUnk10; };
 extern TUnk8019606C *lbl_8019606C;
 
-#define UNK_SINGLETON(NAME, UPDATE)                                           \
-    class NAME {                                                              \
-    public:                                                                   \
-        UPDATE;                                                               \
-        static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; } \
-        static NAME *GetSingleton() { return ms_pSingleton; }                 \
-        static NAME *ms_pSingleton;                                           \
-    }
-UNK_SINGLETON(TUnk80195F10, void Update());                        // fn_7F23F04C
-UNK_SINGLETON(TUnk801958A0, void Update());                        // fn_7F05F9DC
-UNK_SINGLETON(TUnk801956B4, void Update(TFLOAT a_fDeltaTime));     // fn_7F02EB90
-UNK_SINGLETON(TUnk80195710, void Update(TFLOAT a_fDeltaTime));     // fn_7F039E8C
-UNK_SINGLETON(TUnk80195DE0, void Update(TFLOAT a_fDeltaTime));     // fn_7F20A58C
+#define UNK_SINGLETON_STATICS(NAME)                                       \
+    static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; } \
+    static NAME *GetSingleton() { return ms_pSingleton; }                 \
+    static NAME *ms_pSingleton
+
+class TUnk80195F10 {
+public:
+    ~TUnk80195F10(); // fn_7F23EFE8
+    void Update();   // fn_7F23F04C
+    UNK_SINGLETON_STATICS(TUnk80195F10);
+};
+class TUnk801958A0 {
+public:
+    void Unk7F05F45C(); // fn_7F05F45C
+    void Update();      // fn_7F05F9DC
+    UNK_SINGLETON_STATICS(TUnk801958A0);
+};
+class TUnk801956B4 { // vtable at 0xF0
+public:
+    void Update(TFLOAT a_fDeltaTime); // fn_7F02EB90
+    UNK_SINGLETON_STATICS(TUnk801956B4);
+    TINT m_unk00[0xF0 / 4];
+    virtual ~TUnk801956B4();
+};
+class TUnk80195710 {
+public:
+    ~TUnk80195710();                  // fn_7F039E38
+    void Update(TFLOAT a_fDeltaTime); // fn_7F039E8C
+    UNK_SINGLETON_STATICS(TUnk80195710);
+};
+class TUnk80195DE0 { // vtable at 0x40
+public:
+    void Update(TFLOAT a_fDeltaTime); // fn_7F20A58C
+    UNK_SINGLETON_STATICS(TUnk80195DE0);
+    TINT m_unk00[0x40 / 4];
+    virtual ~TUnk80195DE0();
+};
+
+// Used by AApplication::OnDestroy.
+class TUnk80197BCC {
+public:
+    void Unk7F2B114C(); // fn_7F2B114C
+    UNK_SINGLETON_STATICS(TUnk80197BCC);
+};
+class TUnk80195698 {
+public:
+    ~TUnk80195698(); // fn_7F026E88
+    UNK_SINGLETON_STATICS(TUnk80195698);
+};
+class TUnk80195C40 { // vtable at 0x51C
+public:
+    UNK_SINGLETON_STATICS(TUnk80195C40);
+    TINT m_unk00[0x51C / 4];
+    virtual ~TUnk80195C40();
+};
+class TUnk80195D0C { // vtable at 0x8
+public:
+    UNK_SINGLETON_STATICS(TUnk80195D0C);
+    TINT m_unk00[2];
+    virtual ~TUnk80195D0C();
+};
+class TUnk80195D1C { // vtable at 0x24
+public:
+    UNK_SINGLETON_STATICS(TUnk80195D1C);
+    TINT m_unk00[0x24 / 4];
+    virtual ~TUnk80195D1C();
+};
+extern "C" {
+void fn_7F2AEC4C(void);
+void fn_7F02FEF4(void);
+void fn_7F2ADD08(const TCHAR *a_szFile);
+void fn_7F2ADC38(void);
+void fn_7F2BA7F0(void);
+void fn_7F263FA4(void);
+void fn_7F0749F4(void);
+void fn_7F006BC0(TINT *, TINT *);
+void fn_7F0152AC(void);
+void fn_7F06269C(void);
+}
+extern TINT lbl_80195B18;
+extern TINT lbl_80195B1C;
 
 void AApplicationExit();
 TUnk800E86DC *GetUnk800E86DC();
@@ -158,8 +246,8 @@ AApplication g_oTheApp;
 
 AApplication::AApplication()
     : m_unk1C(0), m_pUnk20(0), m_pUnk24(0), m_pUnk28(0), m_pUnk2C(0), m_pUnk30(0), m_pUnk34(0),
-      m_unk38(0), m_unk3C(0), m_unk40(0), m_unk44(0), m_pUnk48(0), m_unk4C(0), m_pUnk50(0),
-      m_pUnk54(0), m_pUnk58(0), m_pUnk5C(0), m_pUnk60(0), m_pUnk64(0), m_unk68(0), m_unk6C(0),
+      m_pUnk38(0), m_pUnk3C(0), m_pUnk40(0), m_pUnk44(0), m_pUnk48(0), m_pUnk4C(0), m_pUnk50(0),
+      m_pUnk54(0), m_pUnk58(0), m_pUnk5C(0), m_pUnk60(0), m_pUnk64(0), m_pUnk68(0), m_pUnk6C(0),
       m_unk70(-1), m_unk74(0), m_unk78(0), m_unk7C(0), m_unk80(0.25f),
       m_unk88(0), m_unk8C(-1), m_unk90(-1), m_unk94(0), m_unk98(0), m_unk9C(0), m_unkA0(0),
       m_strUnkA4(TNULL), m_strUnkB0(TNULL), m_unkBC(0), m_unkC0(-1), m_pUnkD0(0)
@@ -219,7 +307,7 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     PrintMemInfo("8", TNULL);
     lbl_80196140->SetUnk00(new TUnk7F038FFC(m_pUnk5C->m_unk34));
     new TUnk7F05A498;
-    fn_7F05A864(lbl_80195874);
+    TUnk7F05A498::ms_pSingleton->Init();
     PrintMemInfo("9", TNULL);
 
     m_pUnk20 = new TUnk7F013380;
@@ -230,6 +318,25 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
 void AApplicationExit()
 {
     g_oTheApp.Shutdown(TFALSE);
+}
+
+// fn_7F004E40
+void AApplication::Shutdown(TBOOL a_bUnk)
+{
+    if (TUnk7F0115C4::IsSingletonCreated()) {
+        if (TUnk7F0115C4::ms_pSingleton->GetUnk()->Unk1()->Compare(GetUnk8012DB68()) == 1)
+            fn_7F241110(TUnk7F0115C4::ms_pSingleton->GetUnk());
+    }
+    fn_8003A4B4();
+    fn_80025D44(1);
+    fn_80025BA8();
+    fn_80024ED8();
+    fn_7F2DA810();
+    fn_7F2D75BC();
+    if (a_bUnk)
+        fn_80019220(1, 0, 1);
+    else
+        fn_80019220(0, 0, 0);
 }
 
 // fn_7F004F0C
@@ -306,23 +413,127 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
     return TFALSE;
 }
 
-// fn_7F004E40
-void AApplication::Shutdown(TBOOL a_bUnk)
+// fn_7F005274
+TBOOL AApplication::OnDestroy()
 {
-    if (TUnk7F0115C4::IsSingletonCreated()) {
-        if (TUnk7F0115C4::ms_pSingleton->GetUnk()->Unk1()->Compare(GetUnk8012DB68()) == 1)
-            fn_7F241110(TUnk7F0115C4::ms_pSingleton->GetUnk());
+    m_unk7C = 0;
+    if (TApplication::OnDestroy()) {
+        if (m_unk9C) {
+            m_strUnkA4.Remove(0, m_strUnkA4.Length());
+            m_strUnkB0.Remove(0, m_strUnkB0.Length());
+        }
+        m_unkD4.Unk7F28E8EC();
+        delete TUnk80195710::ms_pSingleton;
+        if (TUnk801958A0::ms_pSingleton)
+            TUnk801958A0::ms_pSingleton->Unk7F05F45C();
+        if (TUnk80197BCC::ms_pSingleton)
+            TUnk80197BCC::ms_pSingleton->Unk7F2B114C();
+        delete m_pUnkD0;
+        m_pUnkD0 = TNULL;
+        fn_7F2AEC4C();
+        fn_7F02FEF4();
+        fn_7F2ADD08("data/gui/fonts.trb");
+        fn_7F2ADC38();
+        TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_unkC4);
+        TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_unkC8);
+        TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_unkCC);
+        if (m_pUnk58) {
+            m_pUnk58->Shutdown();
+            m_pUnk58->Unk7F0117E8();
+            delete m_pUnk58;
+            m_pUnk58 = TNULL;
+        }
+        delete lbl_80196140->GetUnk00();
+        delete TUnk80195DE0::ms_pSingleton;
+        if (m_pUnk5C) {
+            m_pUnk5C->Shutdown();
+            m_pUnk5C->Unk7F0363EC();
+            delete m_pUnk5C;
+            m_pUnk5C = TNULL;
+        }
+        if (m_pUnk48) {
+            m_pUnk48->Shutdown();
+            delete m_pUnk48;
+            m_pUnk48 = TNULL;
+        }
+        if (m_pUnk4C) {
+            delete m_pUnk4C;
+            m_pUnk4C = TNULL;
+        }
+        if (m_pUnk50) {
+            m_pUnk50->Shutdown();
+            delete m_pUnk50;
+            m_pUnk50 = TNULL;
+        }
+        if (m_pUnk54) {
+            m_pUnk54->Shutdown();
+            delete m_pUnk54;
+            m_pUnk54 = TNULL;
+        }
+        delete m_pUnk44;
+        m_pUnk44 = TNULL;
+        delete m_pUnk40;
+        m_pUnk40 = TNULL;
+        delete m_pUnk3C;
+        m_pUnk3C = TNULL;
+        delete m_pUnk38;
+        m_pUnk38 = TNULL;
+        if (m_pUnk30) {
+            m_pUnk30->Shutdown();
+            delete m_pUnk30;
+            m_pUnk30 = TNULL;
+        }
+        if (m_pUnk28) {
+            m_pUnk28->Shutdown();
+            delete m_pUnk28;
+            m_pUnk28 = TNULL;
+        }
+        if (m_pUnk2C) {
+            delete m_pUnk2C;
+            m_pUnk2C = TNULL;
+        }
+        if (m_pUnk34) {
+            m_pUnk34->Shutdown();
+            delete m_pUnk34;
+            m_pUnk34 = TNULL;
+        }
+        delete TUnk80195698::ms_pSingleton;
+        if (m_pUnk60) {
+            m_pUnk60->Shutdown();
+            delete m_pUnk60;
+            m_pUnk60 = TNULL;
+        }
+        delete TUnk801956B4::ms_pSingleton;
+        if (m_pUnk64) {
+            m_pUnk64->Shutdown();
+            delete m_pUnk64;
+            m_pUnk64 = TNULL;
+        }
+        lbl_8019606C->m_pUnk10->Unk7F29581C();
+        fn_7F2BA7F0();
+        fn_7F263FA4();
+        if (m_pUnk24) {
+            m_pUnk24->Shutdown();
+            delete m_pUnk24;
+            m_pUnk24 = TNULL;
+        }
+        delete TUnk80195F10::ms_pSingleton;
+        delete TUnk7F05A498::ms_pSingleton;
+        delete TUnk80195C40::ms_pSingleton;
+        delete TUnk80195D0C::ms_pSingleton;
+        delete TUnk80195D1C::ms_pSingleton;
+        delete m_pUnk68;
+        m_pUnk68 = TNULL;
+        delete m_pUnk6C;
+        m_pUnk6C = TNULL;
+        fn_7F0749F4();
+        fn_7F006BC0(&lbl_80195B18, &lbl_80195B1C);
+        fn_7F0152AC();
+        fn_7F06269C();
+        CallbackAF8();
+        return TTRUE;
     }
-    fn_8003A4B4();
-    fn_80025D44(1);
-    fn_80025BA8();
-    fn_80024ED8();
-    fn_7F2DA810();
-    fn_7F2D75BC();
-    if (a_bUnk)
-        fn_80019220(1, 0, 1);
-    else
-        fn_80019220(0, 0, 0);
+    return TFALSE;
 }
 
 // fn_7F0058C0
@@ -491,7 +702,7 @@ TBOOL AApplication::CallbackF98(void *a_pUnk)
 // fn_7F005FD8
 void AApplication::SetUnkD0Flag(TINT a_iEnable)
 {
-    TUnkAppD0 *pUnk = m_pUnkD0;
+    TUnk7F2458BC *pUnk = m_pUnkD0;
     if (pUnk) {
         if (a_iEnable == 1)
             pUnk->m_uiFlags |= 1;
@@ -503,7 +714,7 @@ void AApplication::SetUnkD0Flag(TINT a_iEnable)
 // fn_7F00600C
 TBOOL AApplication::GetUnkD0Flag()
 {
-    TUnkAppD0 *pUnk = m_pUnkD0;
+    TUnk7F2458BC *pUnk = m_pUnkD0;
     if (pUnk && (!lbl_801960F0 || lbl_801960F0(pUnk)))
         return pUnk->m_uiFlags & 1;
     return TFALSE;

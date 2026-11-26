@@ -7,10 +7,18 @@
 // block), source file and line (TNULL and -1 in the game's code).
 extern "C" void *fn_7F29D590(TUINT a_uiSize, void *a_pMemBlock, const TCHAR *a_szFile, TINT a_iLine);
 
-// The game replaces the global operator new; every `new` inlines this call.
+extern "C" void fn_7F29D568(void *a_pMem); // Toshi's free
+
+// The game replaces the global operator new and delete; every `new` and
+// `delete` inlines these calls.
 inline void *operator new(TUINT a_uiSize)
 {
     return fn_7F29D590(a_uiSize, TNULL, TNULL, -1);
+}
+
+inline void operator delete(void *a_pMem)
+{
+    fn_7F29D568(a_pMem);
 }
 
 class TMemoryHeap; // Toshi's memory block ("MemBlock" in OpenBarnyard)
