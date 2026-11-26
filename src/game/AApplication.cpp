@@ -83,7 +83,6 @@ extern TUnk800E86DC lbl_800E86DC;
 extern "C" {
 void fn_7F28E518(const TCHAR *a_szFormat, ...); // debug printf
 void fn_7F00668C(TINT);
-void fn_7F00606C(const TCHAR *a_szStep, TINT); // prints a startup step
 void fn_7F263F70(void);
 void fn_7F2BA7A4(TINT);
 TBOOL fn_7F2ADC30(void);
@@ -114,6 +113,37 @@ extern TUnk7F2BA68C *lbl_80196140;
 
 void AApplicationExit();
 TUnk800E86DC *GetUnk800E86DC();
+void PrintMemInfo(const TCHAR *a_szName, TMemoryHeap *a_pMemBlock);
+
+// Used by AApplication::CreateUnk59C4, which loads data\strpool.dat.
+class TUnk7F29E4F0 { // 0x30 bytes
+public:
+    TUnk7F29E4F0(const TCHAR *a_szFile, TINT a_iUnk, TINT a_iUnk2, TUnk800E86DC *a_pUnk, TINT a_iUnk3);
+    void Unk7F29F190(); // fn_7F29F190
+    TINT m_unk00[0x30 / 4];
+};
+class TUnk7F29DA70 { // 0x1C bytes
+public:
+    TUnk7F29DA70(TUnk800E86DC *a_pUnk);
+    TINT m_unk00[0x1C / 4];
+};
+class TUnk80196050 {
+public:
+    void Unk7F295F98(TUnk7F29E4F0 *a_pUnk); // fn_7F295F98
+    void Unk7F295FA4(TUnk7F29DA70 *a_pUnk); // fn_7F295FA4
+};
+extern TUnk80196050 *lbl_80196050;
+
+// Used by AApplication::CreateUnk5A60: three global objects set up with 0x40 each.
+class TUnk7F28EAEC { // 0x24 bytes (lbl_8012F120 to lbl_8012F144)
+public:
+    void Unk7F28EAEC(TINT a_iUnk); // fn_7F28EAEC
+    TINT m_unk00[0x24 / 4];
+};
+extern TUnk7F28EAEC lbl_8012E274;
+extern TUnk7F28EAEC lbl_8012F120;
+extern TUnk7F28EAEC lbl_8012F144;
+extern "C" void fn_7F062634(void);
 
 AApplication g_oTheApp;
 
@@ -139,6 +169,7 @@ AApplication::~AApplication()
     delete lbl_80196104;
 }
 
+// fn_7F0041A4
 TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
 {
     new TUnk80196104(AApplicationExit);
@@ -150,16 +181,16 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     lbl_801960A8 = GetUnk800E86DC;
     lbl_801960B0 = GetUnk800E86DC;
 
-    fn_7F00606C("1", 0);
+    PrintMemInfo("1", TNULL);
     if (!CreateUnk59C4())
         return TFALSE;
-    fn_7F00606C("2", 0);
+    PrintMemInfo("2", TNULL);
     if (!CreateUnk5A60())
         return TFALSE;
-    fn_7F00606C("3", 0);
+    PrintMemInfo("3", TNULL);
     if (!CallbackAB4())
         return TFALSE;
-    fn_7F00606C("4", 0);
+    PrintMemInfo("4", TNULL);
 
     m_pUnk24 = new TUnk7F055728;
     if (!m_pUnk24->Init())
@@ -171,16 +202,16 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     fn_7F2ADC30();
     if (!m_pUnk24->Unk55CD0())
         return TFALSE;
-    fn_7F00606C("7", 0);
+    PrintMemInfo("7", TNULL);
 
     m_pUnk5C = new TUnk7F035CA8;
     if (!m_pUnk5C->Init())
         return TFALSE;
-    fn_7F00606C("8", 0);
+    PrintMemInfo("8", TNULL);
     lbl_80196140->SetUnk00(new TUnk7F038FFC(m_pUnk5C->m_unk34));
     new TUnk7F05A498;
     fn_7F05A864(lbl_80195874);
-    fn_7F00606C("9", 0);
+    PrintMemInfo("9", TNULL);
 
     m_pUnk20 = new TUnk7F013380;
     return TApplication::OnCreate(argc, argv);
@@ -211,6 +242,15 @@ void AApplication::Shutdown(TBOOL a_bUnk)
         fn_80019220(0, 0, 0);
 }
 
+// fn_7F0058C0
+TBOOL AApplication::IsUnkReady()
+{
+    fn_7F012120(m_pUnk58);
+    bool bUnk48 = m_pUnk48->Unk6();
+    bool bUnk54 = fn_7F015754(m_pUnk54);
+    return bUnk48 & bUnk54;
+}
+
 // fn_7F00594C
 void AApplication::SetUnk74(TINT a_iUnk)
 {
@@ -231,19 +271,25 @@ void AApplication::SetUnk78(TINT a_iUnk)
         TUnk80195678::ms_pSingleton->m_unk14 = a_iUnk;
 }
 
-// fn_7F005B1C
-void AApplication::SetUnk7C(TINT a_iUnk)
+// fn_7F0059C4: loads data\strpool.dat
+TBOOL AApplication::CreateUnk59C4()
 {
-    m_unk7C = a_iUnk;
+    TUnk7F29E4F0 *pUnk = new TUnk7F29E4F0("data\\strpool.dat", 0x400, 0, &lbl_800E86DC, 0);
+    lbl_80196050->Unk7F295F98(pUnk);
+    TUnk7F29DA70 *pUnk2 = new TUnk7F29DA70(&lbl_800E86DC);
+    lbl_80196050->Unk7F295FA4(pUnk2);
+    pUnk->Unk7F29F190();
+    return TTRUE;
 }
 
-// fn_7F0058C0
-TBOOL AApplication::IsUnkReady()
+// fn_7F005A60
+TBOOL AApplication::CreateUnk5A60()
 {
-    fn_7F012120(m_pUnk58);
-    bool bUnk48 = m_pUnk48->Unk6();
-    bool bUnk54 = fn_7F015754(m_pUnk54);
-    return bUnk48 & bUnk54;
+    lbl_8012E274.Unk7F28EAEC(0x40);
+    lbl_8012F120.Unk7F28EAEC(0x40);
+    lbl_8012F144.Unk7F28EAEC(0x40);
+    fn_7F062634();
+    return TTRUE;
 }
 
 // fn_7F005AB4
@@ -266,6 +312,12 @@ TBOOL AApplication::CallbackABC()
 TBOOL AApplication::CallbackAF8()
 {
     fn_7F006748(1);
+}
+
+// fn_7F005B1C
+void AApplication::SetUnk7C(TINT a_iUnk)
+{
+    m_unk7C = a_iUnk;
 }
 
 // fn_7F005B24
@@ -302,4 +354,15 @@ TBOOL AApplication::GetUnkD0Flag()
     if (pUnk && (!lbl_801960F0 || lbl_801960F0(pUnk)))
         return pUnk->m_uiFlags & 1;
     return TFALSE;
+}
+
+// fn_7F00606C: prints the memory statistics of a memory block (the global block if TNULL).
+void PrintMemInfo(const TCHAR *a_szName, TMemoryHeap *a_pMemBlock)
+{
+    if (!a_pMemBlock)
+        a_pMemBlock = lbl_80196080->GetGlobalBlock();
+    TMemory::MemInfo oInfo;
+    TMemory::GetMemInfo(oInfo, a_pMemBlock);
+    fn_7F28E518("%s:\tF=%i, \tU=%i, \tH=%i, \tSH=%i, \tLH=%i\n", a_szName, oInfo.m_uiLogicTotalFree,
+                oInfo.m_uiLogicTotalUsed, oInfo.m_iNumHoles, oInfo.m_uiSmallestHole, oInfo.m_uiLargestHole);
 }
