@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Join main.dol and vmtext.bin into one DOL, or split such a DOL back.
+
+Nicktoons Unite keeps most of its code outside main.dol, in files/vmtext.bin.
+At startup, main.dol uses Nintendo's VM library (virtual memory backed by ARAM)
+to map that file at 0x7F004000. The build tools expect one executable, so the
+build works on a "combined" DOL that also holds vmtext.bin as an extra text
+section at that address.
+
+Both commands write DOLs in the same plain layout as the retail main.dol:
+a 0x100-byte header, then every section in header-slot order with no gaps.
+So `split` gives back the retail main.dol byte for byte.
+
+Usage:
+  vmdol.py merge MAIN_DOL VMTEXT_BIN OUT_DOL
+  vmdol.py split COMBINED_DOL OUT_MAIN_DOL OUT_VMTEXT_BIN
+"""
+import struct
+import sys
+
+VM_ADDRESS = 0x7F004000
+TEXT_SLOTS = 7
+SLOTS = 18  # 7 text + 11 data
+
+
+def read_dol(data):
+    offsets = struct.unpack(">18I", data[0x00:0x48])
+    addrs = struct.unpack(">18I", data[0x48:0x90])
+    sizes = struct.unpack(">18I", data[0x90:0xD8])
+    bss_addr, bss_size, entry = struct.unpack(">3I", data[0xD8:0xE4])
+    sections = [None] * SLOTS
+    for i in range(SLOTS):
+        if sizes[i]:
+            sections[i] = (addrs[i], data[offsets[i] : offsets[i] + sizes[i]])
+    return sections, bss_addr, bss_size, entry, data[0xE4:0x100]
+
+
+def write_dol(sections, bss_addr, bss_size, entry, header_tail):
+    offsets, addrs, sizes = [0] * SLOTS, [0] * SLOTS, [0] * SLOTS
+    body = bytearray()
+    pos = 0x100
+    for i, section in enumerate(sections):
+        if section is None:
+            continue
+        addr, contents = section
+        offsets[i], addrs[i], sizes[i] = pos, addr, len(contents)
+        body += contents
+        pos += len(contents)
+    header = struct.pack(">18I18I18I3I", *offsets, *addrs, *sizes, bss_addr, bss_size, entry)
+    return header + header_tail + bytes(body)
+
+
+def merge(main_path, vmtext_path, out_path):
+    sections, bss_addr, bss_size, entry, tail = read_dol(open(main_path, "rb").read())
+    vmtext = open(vmtext_path, "rb").read()
+    if any(s is not None and s[0] == VM_ADDRESS for s in sections):
+        sys.exit(f"{main_path} already has a section at {VM_ADDRESS:#x}")
+    free = [i for i in range(TEXT_SLOTS) if sections[i] is None]
+    if not free:
+        sys.exit(f"{main_path} has no free text section slot")
+    sections[free[0]] = (VM_ADDRESS, vmtext)
+    open(out_path, "wb").write(write_dol(sections, bss_addr, bss_size, entry, tail))
+
+
+def split(combined_path, main_out, vmtext_out):
+    sections, bss_addr, bss_size, entry, tail = read_dol(open(combined_path, "rb").read())
+    vm = [i for i, s in enumerate(sections) if s is not None and s[0] == VM_ADDRESS]
+    if len(vm) != 1:
+        sys.exit(f"{combined_path}: expected one section at {VM_ADDRESS:#x}, found {len(vm)}")
+    vmtext = sections[vm[0]][1]
+    sections[vm[0]] = None
+    # Keep the slot order of the retail DOL: text sections packed from slot 0.
+    text = [s for s in sections[:TEXT_SLOTS] if s is not None]
+    sections[:TEXT_SLOTS] = text + [None] * (TEXT_SLOTS - len(text))
+    open(main_out, "wb").write(write_dol(sections, bss_addr, bss_size, entry, tail))
+    open(vmtext_out, "wb").write(vmtext)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 5 and sys.argv[1] == "merge":
+        merge(*sys.argv[2:])
+    elif len(sys.argv) == 5 and sys.argv[1] == "split":
+        split(*sys.argv[2:])
+    else:
+        sys.exit(__doc__)

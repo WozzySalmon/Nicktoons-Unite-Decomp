@@ -1,0 +1,105 @@
+# Nicktoons Unite! (GameCube) decompilation
+
+A work-in-progress matching decompilation of *Nicktoons Unite!* for the Nintendo
+GameCube (USA, `GNOE78`). The goal is source code that compiles, with the game's
+original compiler, to files byte-identical to the ones on the disc.
+
+No game files are included. You need your own copy of the game.
+
+| | |
+|---|---|
+| Version | USA, `GNOE78`, revision 0 |
+| `sys/main.dol` SHA-1 | `b3a22ad27d8880bd0e929cd3ef66b55193f3f10e` |
+| `files/vmtext.bin` SHA-1 | `d4972ba6344c67b7b58230e6b8d6a46ea270591d` |
+| Developer / engine | Blue Tongue Software, "Toshi" engine; FMOD sound, Bink video |
+| Compiler | SN Systems ProDG for GameCube (`ngccc`, GCC 2.95, C++) and `ngcld`, **not** Metrowerks. Nintendo's SDK inside it was built with Metrowerks. |
+
+## Status
+
+- The build splits the game into objects, relinks them with the original SN
+  linker, and both `main.dol` and `vmtext.bin` come out byte-identical.
+- No source files yet: every function is still built from the original bytes.
+- The disc has no symbol map. Function names come from Ghidra's analysis
+  (`fn_ADDRESS`) until they are named by hand.
+- Scope: the game and its Toshi engine. Nintendo's SDK and the middleware
+  (FMOD, Bink, SN's libsn) stay as original bytes unless the game code needs them.
+
+## The unusual part: vmtext.bin
+
+`main.dol` holds only about 1,070 functions (startup, Nintendo SDK, FMOD, some
+engine code). About 13,500 more are in `files/vmtext.bin`. At startup the game
+uses Nintendo's VM library (virtual memory backed by the GameCube's ARAM) to map
+that file at address `0x7F004000` (`fn_800414E0` sets this up).
+
+The tools here expect one executable, so `tools/vmdol.py` makes a "combined" DOL:
+`main.dol` with `vmtext.bin` added as an extra text section, `.vmtext`. The whole
+build works on that file, and its last step splits the result back into
+`main.dol` and `vmtext.bin` and checks both.
+
+## Building
+
+Requirements: Linux, Python 3, `ninja`, `git`, and Rust (`cargo`) to build the
+patched decomp-toolkit. Everything else (compilers, binutils, objdiff, wibo) is
+downloaded into `build/` by the build.
+
+1. Extract your disc (for example with Dolphin: right-click the game,
+   Properties, Filesystem, Extract Entire Disc). Put or link the extracted
+   folder (with `sys/` and `files/`) at `orig/GNOE78/disc`, and link the two
+   code files:
+   ```sh
+   ln -s disc/sys orig/GNOE78/sys
+   ln -s disc/files orig/GNOE78/files
+   ```
+2. Build the patched decomp-toolkit: `tools/build_dtk.sh`
+3. `python3 configure.py && ninja`
+
+A successful build ends with:
+
+```
+build/GNOE78/main.dol: OK
+build/GNOE78/vmtext.bin: OK
+```
+
+### Why a patched decomp-toolkit?
+
+`tools/dtk-prodg.patch` changes upstream dtk 1.9.1 in three ways:
+
+- ProDG relocation analysis, from the
+  [Sims: Bustin' Out decomp](https://github.com/daftblazer/bustin-out-decomp):
+  GCC uses `lis`/`ori` only for integer constants, never for addresses, so only
+  the hand-written startup code in `.init` treats those pairs as addresses.
+- SN's assert trap word (`0x00000001`) ends a block instead of hanging the
+  analysis, from the
+  [Dragon Ball Z: Sagas decomp](https://github.com/thebabyhippo303/dbzsagas-decomp).
+- dtk's section alignment guess looped forever on the gap between `.vmtext`
+  (`0x7F004000`) and `.init` (`0x80003100`). It now stops guessing at 4 KB.
+
+## Running the rebuilt game
+
+`tools/run_dolphin.sh [SECONDS]` makes a disc folder in `build/GNOE78/disc`
+with the rebuilt files and boots it in Dolphin without a window, dumping video
+frames. It needs `dolphin-emu-nogui` on `PATH`.
+
+## Working on it
+
+- `build/GNOE78/asm/` has the disassembly of every object.
+- `config/GNOE78/splits.txt` assigns address ranges to source files, and
+  `config/GNOE78/symbols.txt` names symbols.
+- Add a file to `configure.py` as `Object(NonMatching, "path.cpp")` inside a
+  `GameLib(...)`, and switch it to `Matching` once the whole object matches.
+- `objdiff.json` is generated for [objdiff](https://github.com/encounter/objdiff).
+- `tools/m2c.sh FUNCTION` turns one function's assembly into a first C draft
+  with m2c. Install m2c once with
+  `python3 -m venv .venv && .venv/bin/pip install git+https://github.com/matt-kempster/m2c.git`.
+- Ghidra: import `main.dol` with the
+  [GameCube Loader](https://github.com/Cuyler36/Ghidra-GameCube-Loader) and run
+  `tools/ghidra/AddVmtext.java` to add `vmtext.bin`. `tools/ghidra/ExportDtkSymbols.java`
+  exports Ghidra's functions in `symbols.txt` format.
+- See `docs/compiler.md` for what is known about the compiler.
+
+## License
+
+The project's own work is dedicated to the public domain under CC0 1.0 (see
+`LICENSE`). Parts of the build system and the dtk patch come from
+[dtk-template](https://github.com/encounter/dtk-template) and the Bustin' Out and
+Dragon Ball Z: Sagas decomps, which are also CC0.

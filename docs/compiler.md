@@ -1,0 +1,60 @@
+# Compiler notes
+
+## What built the game
+
+- **Game and engine code: SN Systems ProDG** for GameCube. `main.dol` contains
+  "Please See the ProDG manual" and SN's debugger stub (`libsn`). ProDG's
+  compiler `ngccc` is GCC 2.95 with SN changes; its linker is `ngcld`.
+- **The code is C++.** For example `fn_7F004110` is a destructor: it stores the
+  class's virtual function table (at `0x80042C20`) into the object and calls the
+  base destructors with GCC 2.95's "in-charge" values 2 and 3. Virtual function
+  tables have GCC 2.95's layout: each entry is `{short delta; short index; void* pfn}`
+  (8 bytes), and the first entry is empty.
+- Source paths left in the binary end in `.c` (`Z:/Projects/NickToons/Source/Startup/initvm.c`,
+  `Z:/Toshi/Source/TRender/TGFX_GC.c`), so some startup and engine files are C.
+- **Nintendo's SDK** (OS, GX, DVD, VM, and so on, in `main.dol`) was built by
+  Nintendo with Metrowerks CodeWarrior. Other ProDG decomps found the same.
+- FMOD (`C:/pc/src/sound/fmod/...`) and Bink came as prebuilt libraries.
+
+## Which ProDG version
+
+Not settled. `main.dol` prints `<< libsn version %d >>` with **58** (the value at
+`0x800CCD14`). Another ProDG project reports libsn 59 as one older than ProDG
+3.9.3, so 3.9.3 is probably too new, and 3.7 or 3.8.1 is likely.
+
+The build's compiler pack (`build/compilers/ProDG/`) has these versions:
+
+| Folder | `cc1.exe` version |
+|---|---|
+| 3.5 | GCC 2.95.2 GameCube BUILD V1.37 |
+| 3.5b140 | GCC 2.95.2 SN BUILD v1.40 |
+| 3.7 | GCC 2.95.2 SN BUILD v1.46 |
+| 3.8.1 | GCC 2.95.2 SN BUILD v1.54 |
+| 3.9.3 | GCC 2.95.3 SN BUILD v1.76 |
+
+All five produce the same prologue/epilogue shape as the game
+(`stwu r1; mflr r0; stmw rN` and `lmw` to restore), so that doesn't separate
+them. The first matched functions with register-allocation or scheduling
+differences will. `configure.py` uses 3.7 (`PRODG_VERSION`) until then.
+
+## Flags
+
+Only `-O2` is assumed so far. Things to test as functions get matched, based on
+the other ProDG GameCube decomps:
+
+- `-G8` (small-data threshold). The game reaches small data through r13
+  (`lwz r0, lbl@sda21(r0)`), and `.sdata2` is also addressed through r13.
+- `-fno-weak`, `-frepo`, `-fno-implement-inlines` (how inline functions and
+  templates are emitted). The Bustin' Out decomp needed all three and a wrapper,
+  `tools/prodg_cc.py`, for `-frepo`.
+- `-fsigned-char`.
+
+## Useful references
+
+- The Sims: Bustin' Out decomp (ProDG, C++):
+  https://github.com/daftblazer/bustin-out-decomp. Its `CLAUDE.md` has detailed
+  notes on GCC 2.95 C++ code generation.
+- Dragon Ball Z: Sagas decomp (ProDG 3.9.3, C):
+  https://github.com/thebabyhippo303/dbzsagas-decomp
+- LEGO Star Wars decomp (ProDG game code, Metrowerks SDK):
+  https://github.com/ellierocks767/lsw1-decomp

@@ -1,0 +1,157 @@
+diff --git a/src/analysis/slices.rs b/src/analysis/slices.rs
+index 0e5ed29..2dbccf0 100644
+--- a/src/analysis/slices.rs
++++ b/src/analysis/slices.rs
+@@ -333,6 +333,11 @@ impl FunctionSlices {
+                 if ins.code == 0 {
+                     log::debug!("Hit zeroed padding @ {:#010X}", ins_addr);
+                     Ok(ExecCbResult::End(false))
++                } else if ins.code == 1 {
++                    // SN ProDG inline assert trap word (0x00000001): terminates the block.
++                    log::debug!("SN trap word @ {:#010X}", ins_addr);
++                    self.blocks.insert(block_start, Some(ins_addr + 4));
++                    Ok(ExecCbResult::EndBlock)
+                 } else {
+                     log::debug!("Illegal instruction @ {:#010X}", ins_addr);
+                     Ok(ExecCbResult::Continue)
+diff --git a/src/analysis/tracker.rs b/src/analysis/tracker.rs
+index 59e631c..45b8b2e 100644
+--- a/src/analysis/tracker.rs
++++ b/src/analysis/tracker.rs
+@@ -292,6 +292,9 @@ impl Tracker {
+                                 if let RelocationTarget::Address(address) = value {
+                                     self.sda_to.insert(address);
+                                 }
++                            } else if vm.gpr[target].hi_addr.is_some_and(|a| is_lis_ori_pair(obj, a))
++                            {
++                                // ProDG: base built with `lis`/`ori` (see LoadStore below)
+                             } else if let (Some(hi_addr), Some(lo_addr)) =
+                                 (vm.gpr[target].hi_addr, vm.gpr[target].lo_addr)
+                             {
+@@ -319,7 +322,14 @@ impl Tracker {
+                     // ori rA, rS, UIMM
+                     Opcode::Ori => {
+                         let target = ins.field_ra() as usize;
+-                        if let Some(value) = self.gpr_address(obj, ins_addr, &vm.gpr[target].value)
++                        // ProDG (GCC) emits `lis`/`ori` only for integer constants (hashes,
++                        // magic numbers); addresses always use `lis`/`addi`. Only trust
++                        // `lis`/`ori` as an address in hand-written startup code (.init).
++                        let ori_is_address = obj.sections[ins_addr.section].name == ".init";
++                        if !ori_is_address {
++                            // fall through: treated as a plain constant
++                        } else if let Some(value) =
++                            self.gpr_address(obj, ins_addr, &vm.gpr[target].value)
+                         {
+                             if let (Some(hi_addr), Some(lo_addr)) =
+                                 (vm.gpr[target].hi_addr, vm.gpr[target].lo_addr)
+@@ -376,6 +386,10 @@ impl Tracker {
+                                     self.hal_to.insert(address);
+                                 }
+                             }
++                            // ProDG: a base built with `lis`/`ori` followed by a displaced
++                            // load/store (hand-written asm). The `ori` already holds the full
++                            // low half, so folding the displacement into it would corrupt it.
++                            (Some(_), Some(lo_addr)) if is_ori_at(obj, lo_addr) => {}
+                             (Some(hi_addr), Some(lo_addr)) => {
+                                 let hi_reloc = self.relocations.get(&hi_addr).cloned();
+                                 if hi_reloc.is_none() {
+@@ -408,6 +422,7 @@ impl Tracker {
+                 }
+                 Ok(ExecCbResult::Continue)
+             }
++            StepResult::Illegal if ins.code == 1 => Ok(ExecCbResult::EndBlock),
+             StepResult::Illegal => {
+                 log::debug!(
+                     "Illegal instruction hit @ {:#010X} (function {:#010X}-{:#010X})",
+@@ -635,6 +650,8 @@ impl Tracker {
+         if !matches!(
+             reloc_kind,
+             ObjRelocKind::PpcAddr16Ha | ObjRelocKind::PpcAddr16Lo
++            // ProDG (GCC) loads these with `lis`/`ori`
++            | ObjRelocKind::PpcAddr16Hi
+             // RSOLinkInit uses a data table containing references to _SDA_BASE_ and _SDA2_BASE_
+             | ObjRelocKind::Absolute
+         ) {
+@@ -717,6 +734,10 @@ impl Tracker {
+                 // Skip external relocations, they already exist
+                 continue;
+             };
++            if (target.section as usize) >= obj.sections.len() as usize {
++                log::warn!("Skipping relocation {} with invalid target section {}", addr, target.section);
++                continue;
++            }
+             if obj.blocked_relocation_sources.contains(addr)
+                 || obj.blocked_relocation_targets.contains(target)
+             {
+@@ -777,6 +798,15 @@ impl Tracker {
+                         obj.symbols.replace(symbol_idx, new_symbol)?;
+                     }
+                     (symbol_idx, target.address as i64 - symbol_address as i64)
++                } else if target.section == SectionIndex::MAX {
++                    // Target is outside of any section and isn't a known special symbol
++                    log::warn!(
++                        "Skipping relocation {:?} @ {:#010X} with out-of-section target {:#010X}",
++                        reloc_kind,
++                        addr,
++                        target.address
++                    );
++                    continue;
+                 } else {
+                     // Create a new label
+                     let name = if obj.module_id == 0 {
+@@ -844,6 +874,39 @@ impl Tracker {
+     }
+ }
+ 
++/// Whether the instruction at `addr` is an `ori`.
++fn is_ori_at(obj: &ObjInfo, addr: SectionAddress) -> bool {
++    let section = &obj.sections[addr.section];
++    let Some(offset) = (addr.address as u64).checked_sub(section.address) else {
++        return false;
++    };
++    let offset = offset as usize;
++    match section.data.get(offset..offset + 4) {
++        Some(bytes) => bytes[0] >> 2 == 24,
++        None => false,
++    }
++}
++
++/// Whether `addr` is a `lis rX` immediately followed by `ori rX, rX`.
++fn is_lis_ori_pair(obj: &ObjInfo, addr: SectionAddress) -> bool {
++    let section = &obj.sections[addr.section];
++    let Some(offset) = (addr.address as u64).checked_sub(section.address) else {
++        return false;
++    };
++    let offset = offset as usize;
++    let Some(bytes) = section.data.get(offset..offset + 8) else {
++        return false;
++    };
++    let lis = u32::from_be_bytes([bytes[0], bytes[1], bytes[2], bytes[3]]);
++    let ori = u32::from_be_bytes([bytes[4], bytes[5], bytes[6], bytes[7]]);
++    let rd = (lis >> 21) & 31;
++    lis >> 26 == 15
++        && (lis >> 16) & 31 == 0
++        && ori >> 26 == 24
++        && (ori >> 21) & 31 == rd
++        && (ori >> 16) & 31 == rd
++}
++
+ fn data_kind_from_op(op: Opcode) -> DataKind {
+     match op {
+         Opcode::Lbz => DataKind::Byte,
+diff --git a/src/util/dol.rs b/src/util/dol.rs
+index bb809a3..d4e70f8 100644
+--- a/src/util/dol.rs
++++ b/src/util/dol.rs
+@@ -535,7 +535,10 @@ pub fn process_dol(buf: &[u8], name: &str) -> Result<ObjInfo> {
+     for section in &mut sections {
+         let section_start = section.address as u32;
+         let mut align = 4;
+-        while align_up(last_section_end, align) < section_start {
++        // Cap the guess: a section far from the previous one (e.g. Nicktoons Unite's
++        // vmtext at 0x7F004000) never lines up, and doubling past 2^31 overflows to 0
++        // and loops forever.
++        while align < 0x1000 && align_up(last_section_end, align) < section_start {
+             align = (align + 1).next_power_of_two();
+         }
+         if align_up(last_section_end, align) != section_start {
