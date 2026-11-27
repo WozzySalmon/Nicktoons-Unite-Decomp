@@ -63,10 +63,11 @@ Still to test as functions get matched, based on the other ProDG GameCube decomp
 
 - `-frepo`, `-fno-implement-inlines` (how templates and inline functions are
   emitted). A test with `#pragma interface` in a header and `#pragma implementation`
-  in the .cpp: GCC emits the class's inline functions out of line at the end of the
-  .cpp, in declaration order, and a call to an inline function declared later in the
-  class is not inlined. `TString8`'s operators at the end of its file are written
-  as normal functions for now. The Bustin' Out decomp needed both and a wrapper, `tools/prodg_cc.py`,
+  in the .cpp: GCC emits all of the class's inline functions out of line at the end
+  of the .cpp, in declaration order, and a call to an inline function declared later
+  in the class is not inlined. That is not what `TString8`'s file shows: there is no
+  out-of-line `Length`, and its operators call operators that come before them out
+  of line. So those operators are written as normal functions. The Bustin' Out decomp needed both and a wrapper, `tools/prodg_cc.py`,
   for `-frepo`.
 - `-fsigned-char`.
 

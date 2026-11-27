@@ -1,6 +1,9 @@
-// Unit 0x7F29F0EC-0x7F2A178C. It holds several of Toshi's source files: the
-// 16-bit string (from 0x7F29F0EC, not done yet), TString8 (0x7F29FF84-0x7F2A0F9C)
-// and code that uses the OS mutex functions (from 0x7F2A0F9C, not done yet).
+// Unit 0x7F29F0EC-0x7F2A178C. It holds several of Toshi's source files, and only
+// TString8 is written so far:
+// - 0x7F29F0EC: TPString8 pool registration (calls TPString8::Create)
+// - 0x7F29F344: the 16-bit string
+// - 0x7F29FF84: TString8
+// - 0x7F2A0F9C: wrappers for the OS semaphore, mutex, message queue and thread
 
 #include "toshi/TString8.h"
 #include "toshi/T2Allocator.h"
@@ -10,10 +13,9 @@
 #include <stdarg.h>
 #include <string.h>
 
-// The default allocator object (8 bytes in .sbss).
+// The global allocator object in .sbss (OpenBarnyard's T2GlobalAllocator, vtable
+// lbl_800AEA88). Its constructor, fn_7F29D6FC, only stores the vtable pointer.
 class TUnk80197624 : public T2Allocator {
-public:
-    TINT m_unk4;
 };
 extern TUnk80197624 lbl_80197624;
 
@@ -304,16 +306,6 @@ TString8 &TString8::Remove(TINT a_iFirst, TINT a_iCount)
     return *this;
 }
 
-TINT TString8::Find(TCHAR a_cFind, TINT a_iPos) const
-{
-    if (!IsIndexValid(a_iPos)) {
-        return -1;
-    }
-
-    const TCHAR *pFound = strchr(m_pBuffer + a_iPos, a_cFind);
-    return pFound ? pFound - m_pBuffer : -1;
-}
-
 TINT TString8::Find(const TCHAR *a_szFind, TINT a_iPos) const
 {
     if (!IsIndexValid(a_iPos)) {
@@ -321,6 +313,16 @@ TINT TString8::Find(const TCHAR *a_szFind, TINT a_iPos) const
     }
 
     const TCHAR *pFound = strstr(m_pBuffer + a_iPos, a_szFind);
+    return pFound ? pFound - m_pBuffer : -1;
+}
+
+TINT TString8::Find(TCHAR a_cFind, TINT a_iPos) const
+{
+    if (!IsIndexValid(a_iPos)) {
+        return -1;
+    }
+
+    const TCHAR *pFound = strchr(m_pBuffer + a_iPos, a_cFind);
     return pFound ? pFound - m_pBuffer : -1;
 }
 
@@ -382,12 +384,12 @@ TString8::operator const TCHAR *() const
     return m_pBuffer;
 }
 
-TCHAR &TString8::operator[](TINT a_iIndex)
+const TCHAR &TString8::operator[](TINT a_iIndex) const
 {
     return m_pBuffer[a_iIndex];
 }
 
-const TCHAR &TString8::operator[](TINT a_iIndex) const
+TCHAR &TString8::operator[](TINT a_iIndex)
 {
     return m_pBuffer[a_iIndex];
 }

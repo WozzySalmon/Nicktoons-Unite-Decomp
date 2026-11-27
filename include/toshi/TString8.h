@@ -24,7 +24,7 @@ public:
     TBOOL AllocBuffer(TINT a_iLength, TBOOL a_bFreeMemory = TTRUE); // fn_7F2A01F0
     void FreeBuffer();                                             // fn_7F2A032C
     void Reset();                                                  // fn_7F2A0390
-    const TCHAR *GetString(TINT a_iIndex) const;                   // fn_7F2A03AC
+    const TCHAR *GetString(TINT a_iIndex = 0) const;               // fn_7F2A03AC
     TBOOL IsIndexValid(TINT a_iIndex) const;                       // fn_7F2A03F4
     TString8 Mid(TINT a_iFirst, TINT a_iCount) const;              // fn_7F2A0414
 
@@ -41,8 +41,11 @@ public:
     // Removes a_iCount characters from a_iFirst. Not in OpenBarnyard's TString8.
     TString8 &Remove(TINT a_iFirst, TINT a_iCount); // fn_7F2A097C
 
-    TINT Find(TCHAR a_cFind, TINT a_iPos = 0) const;             // fn_7F2A0A58
-    TINT Find(const TCHAR *a_szFind, TINT a_iPos = 0) const;     // fn_7F2A0AC4
+    // fn_7F2A0A54, between Remove and Find, is an empty function. The game calls
+    // it with a TString8 right after Format (a debug print compiled out?). Not
+    // written yet: its name and arguments are unknown.
+    TINT Find(const TCHAR *a_szFind, TINT a_iPos = 0) const;     // fn_7F2A0A58
+    TINT Find(TCHAR a_cFind, TINT a_iPos = 0) const;             // fn_7F2A0AC4
     TINT FindReverse(TCHAR a_cFind, TINT a_iPos = -1) const;     // fn_7F2A0B30
     TString8 &MakeUpper();                                       // fn_7F2A0BB4
     TString8 &MakeLower();                                       // fn_7F2A0BF4
@@ -51,12 +54,12 @@ public:
     TINT Length() const { return m_iStrLen; }
 
     // These are at the end of the file, after Truncate. OpenBarnyard has them
-    // inline in the class, and its binary has out-of-line copies of them too.
-    // Here other functions call them out of line, so they are written as normal
-    // functions.
+    // inline in the class, but here other files call them out of line, and so do
+    // the ones below (operator== calls the conversion operator), so they are
+    // normal functions.
     operator const TCHAR *() const;                          // fn_7F2A0CE8
-    TCHAR &operator[](TINT a_iIndex);                        // fn_7F2A0CF0
-    const TCHAR &operator[](TINT a_iIndex) const;            // fn_7F2A0CFC
+    const TCHAR &operator[](TINT a_iIndex) const;            // fn_7F2A0CF0
+    TCHAR &operator[](TINT a_iIndex);                        // fn_7F2A0CFC
     TString8 &operator=(const TString8 &a_rSrc);             // fn_7F2A0D0C
     TString8 &operator=(const TCHAR *a_szSrc);               // fn_7F2A0D40
     TString8 *operator+=(const TString8 &a_rString);         // fn_7F2A0D74

@@ -21,7 +21,7 @@ No game files are included. You need your own copy of the game.
 - Source files so far:
   - `src/game/AApplication.cpp`: 29 of its 50 functions and 94% of its code match;
     the other 21 are template copies that need other files.
-  - `src/toshi/TString.cpp` (Toshi's strings): 38 of the 41 `TString8` functions
+  - `src/toshi/TString.cpp` (Toshi's strings): 38 of the 42 `TString8` functions
     match. The 16-bit string and mutex code in the same unit isn't started.
   Everything else is still built from the original bytes.
 - The disc has no symbol map. Function names come from Ghidra's analysis

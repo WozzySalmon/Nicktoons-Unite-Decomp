@@ -23,8 +23,13 @@ them too (to the section plus an offset), which is resolved here.
 
 Where both sides' relocation targets are names in config/GNOE78/symbols.txt
 (plus an offset), their addresses must be the same too (marked "@@" if not), so
-storing to the wrong one of two globals is caught. A compiled name that isn't in
-symbols.txt yet (a new mangled name, a local .rodata offset) is not checked.
+storing to the wrong one of two globals is caught. A call to another function
+in the same file is named from the object's symbols first, so it is checked too.
+A compiled name that isn't in symbols.txt yet (a new mangled name) must still
+pair with one original name throughout the function, and each original name
+with one compiled name (marked "%%" if not); that catches two swapped calls or
+stores. A section-relative target (".rodata+0x10", a string) is not checked; the
+-q line counts the relocations that weren't checked against addresses.
 
 Default flags are the game's (configure.py cflags_game): -O2 -fno-weak and the
 include paths. Exit code 0 when the function matches with every version tried.
@@ -46,11 +51,13 @@ SYMBOLS = ROOT / "config/GNOE78/symbols.txt"
 DEFAULT_FLAGS = ["-O2", "-fno-weak", f"-I{ROOT / 'include'}", f"-I{ROOT / 'build/GNOE78/include'}"]
 
 # Relocation kinds and the field each one fills in.
-KIND_MASKS = {"addr16": 0xFFFF, "sda21": 0x1FFFFF, "rel24": 0x03FFFFFC, "rel14": 0xFFFC}
+# The three 16-bit address halves are separate kinds, so `@ha` doesn't match `@h`.
+KIND_MASKS = {"addr16_ha": 0xFFFF, "addr16_h": 0xFFFF, "addr16_l": 0xFFFF,
+              "sda21": 0x1FFFFF, "rel24": 0x03FFFFFC, "rel14": 0xFFFC}
 RELOC_KINDS = {
-    "R_PPC_ADDR16_HA": "addr16",
-    "R_PPC_ADDR16_HI": "addr16",
-    "R_PPC_ADDR16_LO": "addr16",
+    "R_PPC_ADDR16_HA": "addr16_ha",
+    "R_PPC_ADDR16_HI": "addr16_h",
+    "R_PPC_ADDR16_LO": "addr16_l",
     "R_PPC_EMB_SDA21": "sda21",
     "R_PPC_REL24": "rel24",
     "R_PPC_REL14": "rel14",
@@ -59,7 +66,7 @@ RELOC_KINDS = {
 
 def original_target(text, kind):
     """The symbol (name or name+0xN) a relocated instruction in the original refers to."""
-    if kind in ("sda21", "addr16"):
+    if kind and (kind == "sda21" or kind.startswith("addr16")):
         m = re.search(r"([^\s,()]+)@(?:sda21|ha|h|l)\b", text)
         return m.group(1) if m else None
     if kind in ("rel24", "rel14"):
@@ -107,7 +114,7 @@ def target_words(name):
                     if "@sda21" in text:
                         kind = "sda21"
                     elif re.search(r"@(ha|h|l)\b", text):
-                        kind = "addr16"
+                        kind = "addr16_" + re.search(r"@(ha|h|l)\b", text).group(1)
                     elif opcode in (16, 18) and ".L_" not in text:
                         # A branch to a symbol rather than a local label
                         kind = "rel24" if opcode == 18 else "rel14"
@@ -143,7 +150,14 @@ def object_words(obj, symbol):
     # A branch to this section plus an offset that lands inside the function is a
     # branch inside it: put the real distance in and compare it exactly. (One that
     # lands outside is a call to another function in the file, and stays a relocation.)
+    # A call to another function in the same file is section+offset too: name it
+    # from the object's symbols, so its address can be checked like any other call.
     start, end = out[0][0], out[-1][0] + 4
+    funcs = {}
+    for line in subprocess.run([BIN / "powerpc-eabi-nm", obj], capture_output=True, text=True, check=True).stdout.splitlines():
+        parts = line.split()
+        if len(parts) == 3 and parts[1] in "Tt":
+            funcs[int(parts[0], 16)] = parts[2]
     for ins, target in pending:
         local = re.fullmatch(r"\.(?:text|vmtext)(?:\+0x([0-9a-f]+))?", target)
         if ins[2] in ("rel14", "rel24") and local:
@@ -152,6 +166,9 @@ def object_words(obj, symbol):
                 field = KIND_MASKS[ins[2]]
                 ins[1] = (ins[1] & ~field) | ((dest - ins[0]) & field)
                 ins[2] = None
+            elif dest in funcs:
+                ins[4] = funcs[dest]
+                ins[3] += f" = {funcs[dest]}"
     return [(w, kind, text, target if kind else None) for _, w, kind, text, target in out]
 
 
@@ -169,6 +186,10 @@ def compile_src(src, version, flags, out):
 def compare(ours, theirs, verbose):
     ok = len(ours) == len(theirs)
     diffs = 0
+    unchecked = 0
+    # A compiled name with no address yet must still point at one original
+    # address everywhere in the function, and two names at two addresses.
+    pairing, back = {}, {}
     rows = []
     for i in range(max(len(ours), len(theirs))):
         a = ours[i] if i < len(ours) else None
@@ -183,6 +204,17 @@ def compare(ours, theirs, verbose):
             ours_addr, theirs_addr = symbol_address(a[3]), symbol_address(b[3])
             if same and ours_addr is not None and theirs_addr is not None and ours_addr != theirs_addr:
                 same, mark = False, "@@"  # same instruction, different symbol
+            elif same and a[1] and (ours_addr is None or theirs_addr is None):
+                strip = lambda t: re.sub(r"\+0x[0-9a-fA-F]+$", "", t or "")
+                ours_key, theirs_key = strip(a[3]), strip(b[3])
+                # Section-relative names (".rodata+0x10") stand for many objects.
+                if ours_key and theirs_key and not ours_key.startswith(".") and (
+                    pairing.setdefault(ours_key, theirs_key) != theirs_key
+                    or back.setdefault(theirs_key, ours_key) != ours_key
+                ):
+                    same, mark = False, "%%"  # one name, two targets (or two names, one target)
+                else:
+                    unchecked += 1
         if not same:
             diffs += 1
             ok = False
@@ -190,7 +222,7 @@ def compare(ours, theirs, verbose):
     if verbose:
         print(f"   {'compiled':<44} original")
         print("\n".join(rows))
-    return ok, diffs
+    return ok, diffs, unchecked
 
 
 def main():
@@ -215,9 +247,10 @@ def main():
             obj = Path(tmp) / f"out_{v}.o"
             compile_src(src, v, flags, obj)
             ours = object_words(obj, symbol)
-            ok, diffs = compare(ours, theirs, verbose=not quiet and len(versions) == 1)
+            ok, diffs, unchecked = compare(ours, theirs, verbose=not quiet and len(versions) == 1)
             all_ok &= ok
-            print(f"ProDG {v:8} {'MATCH' if ok else 'differs'}: {len(ours)} vs {len(theirs)} instructions, {diffs} differ")
+            print(f"ProDG {v:8} {'MATCH' if ok else 'differs'}: {len(ours)} vs {len(theirs)} instructions, {diffs} differ"
+                  + (f" ({unchecked} targets checked for consistency only, not address)" if unchecked else ""))
     sys.exit(0 if all_ok else 1)
 
 

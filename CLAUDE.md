@@ -27,8 +27,10 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    try every ProDG version, `-q` for one line). It uses the game's flags, ignores a
    linker-filled field only when both sides have the same kind of relocation there
    (`~~` marks a one-sided one), checks that both sides' relocations point at the
-   same address when both names are in `symbols.txt` (`@@` marks a mismatch), and
-   compares branches inside the function exactly.
+   same address when both names are in `symbols.txt` (`@@` marks a mismatch),
+   checks that a not-yet-named target pairs with one original name throughout the
+   function (`%%`), and compares branches inside the function exactly. The `-q`
+   line says how many targets were checked only for consistency.
    objdiff's progress (`build/GNOE78/report.json`) is the final word.
 5. When it matches, rename the function in `config/GNOE78/symbols.txt` to its mangled
    name (objdiff pairs functions by name), then `ninja` must still print both `OK`s
@@ -89,13 +91,20 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   returning a `TString8` by value calls it (`fn(ret, &local, 0)`), not a plain copy.
   The default arguments matter.
 - Which side of a comparison a variable is on changes the `cmpw` operand order:
-  `a_iSize > iLen` and `iLen < a_iSize` compile differently. So does the shape of an
-  `if`: `if (!ok) return 0; return x;` and `return ok ? x : 0;` differ.
+  `a_iSize > iLen` and `iLen < a_iSize` compile differently. The shape of an `if`
+  can matter too when a branch loads or calls something: `TString8::GetString`
+  matched only as `if (!IsIndexValid(i)) return TNULL; return &m_pBuffer[i];`, not
+  as `?:` (for plain values the two forms give the same code).
 - `include/stdarg.h` has `va_start` as a struct copy, which ProDG inlines; GCC's
   own header uses `__builtin_memcpy`, which ProDG turns into a `memcpy` call.
 - A unit can hold several of the original source files (units end at each
-  `_GLOBAL_.I` function, and not every file has one). `toshi/TString.cpp` holds the
-  16-bit string, `TString8` and mutex code.
+  `_GLOBAL_.I` function, and not every file has one). `toshi/TString.cpp` holds
+  `TPString8` pool code, the 16-bit string, `TString8` and OS thread wrappers.
+- Name a library function from its own code, never from what a caller seems to
+  want: `strchr` and `strstr` were once named the wrong way round from the two
+  `TString8::Find` overloads, which were swapped as well, and every check passed
+  because both sides agreed. Callers' arguments (a string pointer or a character)
+  tell overloads apart.
 
 ## Layout of the binary
 
