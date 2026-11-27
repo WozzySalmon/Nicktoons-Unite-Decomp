@@ -114,22 +114,28 @@ GCC 2.95 (ProDG) C++ rules seen so far:
 - How a function is written changes registers even when the logic is the same:
   `GetUnkD0Flag` matched only as one `return cond ? x : TFALSE;`.
 - Template instances (`-frepo`). Each template function exists once in the game,
-  as a global function at the end of the first unit in link order that *offers*
-  it; other units call that copy. A unit offers an instance when any code it
-  compiles uses it, even an inline function that is never emitted. So
-  AApplication (first in link order) holds 21 copies, `fn_7F0060D4` to
-  `fn_7F0062E4`, that its own code never calls. The build compiles every ProDG
-  unit through `tools/prodg_cc.py`, which redoes the original link step: it
-  emits exactly the offered instances whose mangled name is a symbol inside the
-  unit's ranges in `symbols.txt`. fncmp compiles the same way. To match one:
-  write the template in `include/toshi/`, check the name the compiler offers
-  (the `O` lines of `build/GNOE78/src/<unit>.rpo`), give the function that name
-  in `symbols.txt`, and make the unit use it (AApplication's
-  `OfferTemplateInstances`). `Clear__t15T2DynamicVector1Z8TString8`
-  (`fn_7F0060E8`) is done. Four more copies are `T2DynamicVector<X>::Clear()`
-  for element types without a destructor (an empty `mtctr`/`bdnz` loop):
-  `fn_7F006150`, `fn_7F0061BC`, `fn_7F0061DC`, `fn_7F006264`. Their names need
-  X, which only their callers can show.
+  as a global function in the first unit in link order that *offers* it; other
+  units call that copy. It comes after the unit's ordinary functions and before
+  its static initialiser and its classes' inline virtual functions. A unit
+  offers an instance when any code it compiles uses it, even an inline function
+  that is never emitted. So AApplication (first in link order) holds 21 copies,
+  `fn_7F0060D4` to `fn_7F0062E4`, that its own code never calls. The build
+  compiles every ProDG unit through `tools/prodg_cc.py`, which redoes the
+  original link step: it emits exactly the offered instances whose mangled name
+  is a symbol inside the unit's ranges in `symbols.txt`. fncmp compiles the same
+  way and also emits the function it compares, so a template function can be
+  compared before it is renamed. To match one: write the template in
+  `include/toshi/`, with its functions defined outside the class body (defined
+  inside, they come after the static initialiser), make the unit use it
+  (AApplication's `OfferTemplateInstances`), compare it with fncmp, then rename
+  it. `Clear__t15T2DynamicVector1Z8TString8` (`fn_7F0060E8`) is done. Four more
+  copies are `T2DynamicVector<X>::Clear()` for element types without a
+  destructor (an empty `mtctr`/`bdnz` loop): `fn_7F006150`, `fn_7F0061BC`,
+  `fn_7F0061DC`, `fn_7F006264`. Their names need X, which only their callers can
+  show. A two-instruction getter (`lwz r3, 8(r3); blr`) matches many functions,
+  so a match alone doesn't name it.
+- Toshi's `T2DynamicVector<T>` here has a virtual destructor (unlike
+  OpenBarnyard's): the vtable pointer is at 0x14 and the object is 0x18 bytes.
 - Globals of 8 bytes or less are reached through r13 (small data). For an unknown
   global in `.bss`/`.data` (reached with `lis`/`addi`), declare an incomplete type
   (`class TUnkX; extern TUnkX lbl_X;`) so the compiler doesn't use r13.
@@ -161,9 +167,11 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   `src/sn/libc`), or from a written explanation of its own code.
   `tools/libc_match.py [--apply] [string ctype ...]` compiles the newlib source in
   `/root/tools/newlib/src/newlib-1.8.2` and lists every function in `main.dol` that
-  matches exactly one newlib function. `memcpy`, `memmove`, `strcat`, `strchr`,
-  `strcmp`, `strcpy`, `strlen`, `strncmp`, `strncpy` and `strstr` match; `stricmp`
-  is SN's own and doesn't. Run it again after a rebuild: a match that calls an
+  matches exactly one newlib function. `memchr`, `memcmp`, `memcpy`, `memmove`,
+  `memset`, `strcat`, `strchr`, `strcmp`, `strcpy`, `strlen`, `strncmp`, `strncpy`
+  and `strstr` match; `stricmp` is SN's own and doesn't. ProDG's `size_t` is
+  `unsigned int`: with `unsigned long`, `memchr`, `memcmp` and `memset` compile
+  differently. Run it again after a rebuild: a match that calls an
   unnamed function (`strcat` calls `strcpy`) only verifies once that one is named.
 
 ## Layout of the binary

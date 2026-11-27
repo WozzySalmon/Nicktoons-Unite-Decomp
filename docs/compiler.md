@@ -41,7 +41,7 @@ differences will. `configure.py` uses 3.7 (`PRODG_VERSION`) until then.
 
 ## Flags
 
-`configure.py` passes `-O2 -fno-weak` for game code. What the matches so far show:
+`configure.py` passes `-O2 -fno-weak -frepo` for game code. What the matches so far show:
 
 - **Optimization:** `-O2`. `-O1` and `-O3` give different code, and `-Os` breaks
   `InitApp`, `OnUpdate` and `ParseCommandLine`.
@@ -55,7 +55,7 @@ differences will. `configure.py` uses 3.7 (`PRODG_VERSION`) until then.
 - **RTTI:** off. That is ProDG's default, so it only shows that `-frtti` wasn't
   passed. Slot 0 of every vtable is empty.
 
-Every function matched so far (`InitVM` from `initvm.c`, 29 functions of
+Every function matched so far (`InitVM` from `initvm.c`, 30 functions of
 `AApplication`, up to 636 instructions long, and 38 of `TString8`) matches with all
 five versions, so the version is still open. Run new matches with `tools/fncmp.py ... -v all`.
 
@@ -71,7 +71,10 @@ Still to test as functions get matched, based on the other ProDG GameCube decomp
   out-of-line `Length`, and its operators call operators that come before them out
   of line. So those operators are written as normal functions. The Bustin' Out
   decomp needed `-fno-implement-inlines` as well.
-- `-fsigned-char`.
+- `-fsigned-char` is not needed for signedness: plain `char` is already signed
+  in ProDG's `cc1` (`(char)-1 < 0` is true, and a `char` load gets `extsb`),
+  even though its preprocessor defines `__CHAR_UNSIGNED__`. So a header that tests
+  `__CHAR_UNSIGNED__` gets the wrong answer.
 
 ## Useful references
 

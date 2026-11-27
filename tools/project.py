@@ -720,7 +720,10 @@ def generate_build_ninja(
     # template repository (-frepo) choice of which instances $unit emits.
     prodg_cc = config.tools_dir / "prodg_cc.py"
     ngccc_cmd = f"$python {prodg_cc} --unit $unit -- {prodg_env}{wrapper_cmd}{ngccc} $cflags -MMD -c $in -o $out"
-    ngccc_implicit: List[Optional[Path]] = [compilers_implicit or ngccc, wrapper_implicit, prodg_cc]
+    # prodg_cc.py reads which instances a unit emits from these two files, so a
+    # rename there must rebuild the units.
+    prodg_cc_config = [config.config_path.parent / "symbols.txt", config.config_path.parent / "splits.txt"]
+    ngccc_implicit: List[Optional[Path]] = [compilers_implicit or ngccc, wrapper_implicit, prodg_cc, *prodg_cc_config]
     # ngcld has no response files, and the object list is far longer than a Windows
     # command line allows. So the list goes into the linker script instead: ninja
     # writes `INPUT(...)` to $out.rsp, and the command puts that in front of the

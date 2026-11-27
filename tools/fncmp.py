@@ -34,6 +34,10 @@ What is compared, and the mark on a line that fails:
   (from orig/GNOE78/main_vm.dol): the loaded width for a load or store, the
   string up to its 0 for a string, the object's size for a named object.
   Pointers inside that data are checked through their relocations. "$$".
+  This is done for named data as well: a vtable in symbols.txt must have the
+  same address and the same bytes. Unnamed data that isn't a string and that
+  no load or store gives a width for is compared over the original label's
+  size, or 4 bytes when that isn't known.
 - A target whose compiled name isn't in symbols.txt yet (a call to an
   undecompiled function by its C++ name) can't be checked by address. It must
   still pair with one original name, at the same offset, throughout the
@@ -44,8 +48,10 @@ What is compared, and the mark on a line that fails:
 - Data in .bss (no bytes) or data whose original address is unknown is also
   UNVERIFIED. Such lines are marked "??" in the listing.
 
-Default flags are the game's (configure.py cflags_game): -O2 -fno-weak and the
-include paths.
+Default flags are the game's (configure.py cflags_game): -O2 -fno-weak -frepo
+and the include paths. The compile goes through tools/prodg_cc.py like the
+build's, and SYMBOL is always emitted if the file offers it as a template
+instance, so a template function can be compared before it is renamed.
 """
 import os
 import re
@@ -335,6 +341,8 @@ def check_data(elf, place, word, orig_target, address=None, depth=0):
             chunk = data[offset:end]
             if end > offset and all(32 <= c < 127 or c in (9, 10, 13) for c in chunk):
                 width = end - offset + 1  # a string and its 0
+            elif end == offset and not symbol_size(orig_target):
+                width = 1  # an empty string
             else:
                 width = symbol_size(orig_target) or 4
     width = min(width, len(data) - offset)
@@ -385,13 +393,14 @@ def source_unit(src):
     return name if f"\n{name}:" in "\n" + (ROOT / "config/GNOE78/splits.txt").read_text() else None
 
 
-def compile_src(src, version, flags, out):
+def compile_src(src, version, flags, out, symbol=None):
     """Compile as the build does: through tools/prodg_cc.py, so a unit's template
     instances (-frepo) are emitted the same way."""
     cc = PRODG / version
     env = dict(os.environ, SN_NGC_PATH=str(cc))
     unit = source_unit(src)
-    wrapper = [sys.executable, ROOT / "tools/prodg_cc.py", *(["--unit", unit] if unit else []), "--"]
+    wrapper = [sys.executable, ROOT / "tools/prodg_cc.py", *(["--unit", unit] if unit else []),
+               *(["--also", symbol] if symbol else []), "--"]
     r = subprocess.run(
         [*wrapper, WIBO, cc / "ngccc.exe", *DEFAULT_FLAGS, *flags, "-c", src, "-o", out],
         env=env, capture_output=True, text=True, cwd=ROOT,
@@ -425,6 +434,13 @@ def compare(elf, ours, theirs, verbose):
                 if ours_addr is not None and theirs_addr is not None:
                     if ours_addr != theirs_addr:
                         same, mark = False, "@@"
+                    elif (place[0] == "local" and a[1] not in ("addr16_ha", "addr16_h", "rel24", "rel14")
+                          and not elf.symbol_at(place[1], place[2], kind=2)):
+                        # Named data in the object (a vtable already in symbols.txt):
+                        # the same address isn't enough, its bytes must match too.
+                        # (Not for a function's address: its code is compared on its own.)
+                        if check_data(elf, place, a[0], orig) is False:
+                            same, mark = False, "$$"
                 elif place[0] == "local" and a[1] != "addr16_ha" and a[1] != "addr16_h":
                     # Data in the object itself: compare its bytes.
                     result = check_data(elf, place, a[0], orig)
@@ -481,7 +497,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         for v in versions:
             obj = Path(tmp) / f"out_{v}.o"
-            compile_src(src, v, flags, obj)
+            compile_src(src, v, flags, obj, symbol)
             elf = Elf(obj)
             ours = object_words(elf, obj, symbol)
             result, diffs, unverified = compare(elf, ours, theirs, verbose=not quiet and len(versions) == 1)

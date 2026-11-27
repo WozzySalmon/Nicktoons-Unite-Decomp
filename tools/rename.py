@@ -30,6 +30,8 @@ def rejected():
 
 
 def rename(old, new, reason=""):
+    if not re.fullmatch(r"[^\s=;]+", new):
+        sys.exit(f"{new!r} is not a valid symbol name (no spaces, '=' or ';')")
     lines = SYMBOLS.read_text().split("\n")
     hits = [i for i, l in enumerate(lines) if l.startswith(old + " = ")]
     if len(hits) != 1:
