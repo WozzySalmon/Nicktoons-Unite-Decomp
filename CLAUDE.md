@@ -81,7 +81,7 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    `toshi/TPString8.cpp`, `toshi/TPString16.cpp`, `toshi/T2RedBlackTree.cpp`,
    `toshi/TFreeList.cpp`, `toshi/TApplication.cpp`, `toshi/TBitArray.cpp`,
    `toshi/TDebug.cpp`, `toshi/TDList.cpp`, `toshi/TEvent.cpp`,
-   `game/Unk7F28E5DC.cpp`, `toshi/TTask.cpp`.
+   `game/Unk7F28E5DC.cpp`, `toshi/TTask.cpp`, `toshi/TMutexLock.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
    - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`
@@ -287,6 +287,15 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   (`include/toshi/TNodeTree.h`) reads the parent after the count and
   matched only with the final `m_Next` store through a `TNode *`; keep it
   as it is, other units inline it too.
+- `toshi/TTimer.cpp` (0x7F296B70-0x7F296ED8, after `toshi/TMutexLock.cpp`,
+  both split from `game/Unk7F296B00.cpp`): all 13 functions match, but the
+  unit isn't linked: the original's `.rodata` has 16 more zero bytes after
+  OnUpdate's `0.0f` (0x800AE3DC-0x800AE3EC), which no source form tried so
+  far gives (more `0.0f`/`0.0` uses, aggregate initialisers). GCC 2.95
+  writes each function's float constants (one per value and mode, 8-aligned
+  doubles) before the function, in function order. OnUpdate's events
+  matched only as temporaries built by an inline constructor
+  (`TTimer::Event`): field stores written out shared one `Throw` call.
 - `toshi/TApplication.cpp` (0x7F28E1AC-0x7F28E3DC, split from
   `game/Unk7F28DF4C.cpp`, linked) is OpenJPOG's TApplication without the
   console; the kernel is the global `lbl_8019606C`

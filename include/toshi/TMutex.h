@@ -21,7 +21,7 @@ public:
 
 // Locks a mutex for as long as it lives (as in OpenBarnyard). The constructor
 // and destructor are inline; Create and Destroy are out of line
-// (game/Unk7F296B00.cpp). Create isn't the constructor: it returns Lock()'s
+// (src/toshi/TMutexLock.cpp). Create isn't the constructor: it returns Lock()'s
 // result, not `this`, and Destroy is called without an in-charge flag.
 class TMutexLock {
 public:

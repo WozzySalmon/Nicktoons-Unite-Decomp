@@ -2690,8 +2690,12 @@ toshi/TTask.cpp:
 	.rodata     start:0x800AE320 end:0x800AE3B8
 	.bss        start:0x8012EEF0 end:0x8012EF20
 
-game/Unk7F296B00.cpp:
-	.vmtext     start:0x7F296B00 end:0x7F296ED8
+toshi/TMutexLock.cpp:
+	.vmtext     start:0x7F296B00 end:0x7F296B70
+	.rodata     start:0x800AE3B8 end:0x800AE3C4
+
+toshi/TTimer.cpp:
+	.vmtext     start:0x7F296B70 end:0x7F296ED8
 	.ctors      start:0x7F31516C end:0x7F315170
 	.dtors      start:0x7F315A08 end:0x7F315A0C
 
