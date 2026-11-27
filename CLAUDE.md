@@ -78,7 +78,8 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    linker resolves a missing symbol to 0 without an error). Linked units:
    `game/Unk7F2847A4.cpp`, `game/ANavigatingComponent.cpp`,
    `game/AParticleEmitStrategy.cpp`, `game/ARandom.cpp`, `toshi/TObject.cpp`,
-   `toshi/TPString8.cpp`, `toshi/TPString16.cpp`, `toshi/T2RedBlackTree.cpp`.
+   `toshi/TPString8.cpp`, `toshi/TPString16.cpp`, `toshi/T2RedBlackTree.cpp`,
+   `toshi/TFreeList.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
    - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`
@@ -265,6 +266,10 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   bytes. It got 0x800AE684, the last before `game/Unk7F29ACF0.cpp`'s first
   string. `ms_oNil` is built by a second constructor (`fn_7F29A5AC`, called
   with 0) that points the node at itself.
+- `toshi/TFreeList.cpp` (0x7F28E91C-0x7F28EBC8, split from
+  `game/Unk7F28DF4C.cpp`, linked) is OpenBarnyard's TFreeList: the
+  constructor links each list into `ms_pLastList`. A loop that runs `n - 1`
+  times compiled to a `bdnz` (count) loop only as `for (i = 0; i < n - 1; i++)`.
 - `toshi/TPString16.cpp` (0x7F29D968-0x7F29E2B4, was `game/Unk7F29D968.cpp`)
   is the 16-bit pooled strings, linked. Found there:
   - ProDG's `wchar_t` has 4 bytes and there is no `-fshort-wchar`, but the
