@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropCalamitousBarrier {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x1ec];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropCalamitousBarrier, AWorldPropAnimated, 0x10000, 16);
+class APropCalamitousBarrier : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropCalamitousBarrier() __asm__("fn_7F127C70");
+
+    TUINT8 m_aUnk[0x1d4];
+};
+
+TClass *APropCalamitousBarrier::GetClass() const { return &ms_oClass; }
+TObject *APropCalamitousBarrier::CreateTObject() { return new APropCalamitousBarrier(); }
+TObject *APropCalamitousBarrier::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropCalamitousBarrier(); }
+void APropCalamitousBarrier::InitialiseClass() {}
+void APropCalamitousBarrier::DeinitialiseClass() {}
+TClass APropCalamitousBarrier::ms_oClass("APropCalamitousBarrier", &AWorldPropAnimated::ms_oClass, APropCalamitousBarrier::CreateTObject, APropCalamitousBarrier::CreateTObjectInPlace,
+                       APropCalamitousBarrier::InitialiseClass, APropCalamitousBarrier::DeinitialiseClass, 0x10000,
+                       sizeof(APropCalamitousBarrier), 16);

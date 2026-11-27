@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropPlayerTeleport {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x13c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropPlayerTeleport, ANTWorldEntity, 0x0, 16);
+class APropPlayerTeleport : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropPlayerTeleport() __asm__("fn_7F131E74");
+
+    TUINT8 m_aUnk[0x124];
+};
+
+TClass *APropPlayerTeleport::GetClass() const { return &ms_oClass; }
+TObject *APropPlayerTeleport::CreateTObject() { return new APropPlayerTeleport(); }
+TObject *APropPlayerTeleport::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropPlayerTeleport(); }
+void APropPlayerTeleport::InitialiseClass() {}
+void APropPlayerTeleport::DeinitialiseClass() {}
+TClass APropPlayerTeleport::ms_oClass("APropPlayerTeleport", &ANTWorldEntity::ms_oClass, APropPlayerTeleport::CreateTObject, APropPlayerTeleport::CreateTObjectInPlace,
+                       APropPlayerTeleport::InitialiseClass, APropPlayerTeleport::DeinitialiseClass, 0x0,
+                       sizeof(APropPlayerTeleport), 16);

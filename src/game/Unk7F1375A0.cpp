@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropSnapTo {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xdc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropSnapTo, ANTWorldEntity, 0x10000, 16);
+class APropSnapTo : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropSnapTo() __asm__("fn_7F137638");
+
+    TUINT8 m_aUnk[0xc4];
+};
+
+TClass *APropSnapTo::GetClass() const { return &ms_oClass; }
+TObject *APropSnapTo::CreateTObject() { return new APropSnapTo(); }
+TObject *APropSnapTo::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropSnapTo(); }
+void APropSnapTo::InitialiseClass() {}
+void APropSnapTo::DeinitialiseClass() {}
+TClass APropSnapTo::ms_oClass("APropSnapTo", &ANTWorldEntity::ms_oClass, APropSnapTo::CreateTObject, APropSnapTo::CreateTObjectInPlace,
+                       APropSnapTo::InitialiseClass, APropSnapTo::DeinitialiseClass, 0x10000,
+                       sizeof(APropSnapTo), 16);

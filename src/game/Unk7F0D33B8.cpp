@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ADoomsdayTrooperShielded {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x60c];
+// A base class with 0x28 bytes of data before TObject.
+class TStubBase28 {
+    TUINT8 m_aUnk[0x28];
 };
 
-TDEFINE_CLASS_EXTERN(ADoomsdayTrooperShielded, ADoomsdayTrooper, 0x10000, 16);
+class ADoomsdayTrooperShielded : public TStubBase28, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ADoomsdayTrooperShielded(TINT a_iUnk = 0) __asm__("fn_7F0D3458");
+
+    TUINT8 m_aUnk[0x5e4];
+};
+
+TClass *ADoomsdayTrooperShielded::GetClass() const { return &ms_oClass; }
+TObject *ADoomsdayTrooperShielded::CreateTObject() { return new ADoomsdayTrooperShielded(); }
+TObject *ADoomsdayTrooperShielded::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ADoomsdayTrooperShielded(); }
+void ADoomsdayTrooperShielded::InitialiseClass() {}
+void ADoomsdayTrooperShielded::DeinitialiseClass() {}
+TClass ADoomsdayTrooperShielded::ms_oClass("ADoomsdayTrooperShielded", &ADoomsdayTrooper::ms_oClass, ADoomsdayTrooperShielded::CreateTObject, ADoomsdayTrooperShielded::CreateTObjectInPlace,
+                       ADoomsdayTrooperShielded::InitialiseClass, ADoomsdayTrooperShielded::DeinitialiseClass, 0x10000,
+                       sizeof(ADoomsdayTrooperShielded), 16);

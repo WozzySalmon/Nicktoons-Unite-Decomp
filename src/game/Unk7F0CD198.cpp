@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ASyndicateGruntUWBomber {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x43c];
+// A base class with 0x28 bytes of data before TObject.
+class TStubBase28 {
+    TUINT8 m_aUnk[0x28];
 };
 
-TDEFINE_CLASS_EXTERN(ASyndicateGruntUWBomber, ASyndicateGruntW, 0x10000, 16);
+class ASyndicateGruntUWBomber : public TStubBase28, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ASyndicateGruntUWBomber() __asm__("fn_7F0CD230");
+
+    TUINT8 m_aUnk[0x414];
+};
+
+TClass *ASyndicateGruntUWBomber::GetClass() const { return &ms_oClass; }
+TObject *ASyndicateGruntUWBomber::CreateTObject() { return new ASyndicateGruntUWBomber(); }
+TObject *ASyndicateGruntUWBomber::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ASyndicateGruntUWBomber(); }
+void ASyndicateGruntUWBomber::InitialiseClass() {}
+void ASyndicateGruntUWBomber::DeinitialiseClass() {}
+TClass ASyndicateGruntUWBomber::ms_oClass("ASyndicateGruntUWBomber", &ASyndicateGruntW::ms_oClass, ASyndicateGruntUWBomber::CreateTObject, ASyndicateGruntUWBomber::CreateTObjectInPlace,
+                       ASyndicateGruntUWBomber::InitialiseClass, ASyndicateGruntUWBomber::DeinitialiseClass, 0x10000,
+                       sizeof(ASyndicateGruntUWBomber), 16);

@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AJellyFish {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x27c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AJellyFish, APropPlatform, 0x10000, 16);
+class AJellyFish : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AJellyFish() __asm__("fn_7F0D393C");
+
+    TUINT8 m_aUnk[0x264];
+};
+
+TClass *AJellyFish::GetClass() const { return &ms_oClass; }
+TObject *AJellyFish::CreateTObject() { return new AJellyFish(); }
+TObject *AJellyFish::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AJellyFish(); }
+void AJellyFish::InitialiseClass() {}
+void AJellyFish::DeinitialiseClass() {}
+TClass AJellyFish::ms_oClass("AJellyFish", &APropPlatform::ms_oClass, AJellyFish::CreateTObject, AJellyFish::CreateTObjectInPlace,
+                       AJellyFish::InitialiseClass, AJellyFish::DeinitialiseClass, 0x10000,
+                       sizeof(AJellyFish), 16);

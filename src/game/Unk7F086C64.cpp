@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ANTWorldEntityStaticMesh {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xfc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(ANTWorldEntityStaticMesh, ANTWorldEntity, 0x10000, 16);
+class ANTWorldEntityStaticMesh : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ANTWorldEntityStaticMesh() __asm__("fn_7F086CFC");
+
+    TUINT8 m_aUnk[0xe4];
+};
+
+TClass *ANTWorldEntityStaticMesh::GetClass() const { return &ms_oClass; }
+TObject *ANTWorldEntityStaticMesh::CreateTObject() { return new ANTWorldEntityStaticMesh(); }
+TObject *ANTWorldEntityStaticMesh::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ANTWorldEntityStaticMesh(); }
+void ANTWorldEntityStaticMesh::InitialiseClass() {}
+void ANTWorldEntityStaticMesh::DeinitialiseClass() {}
+TClass ANTWorldEntityStaticMesh::ms_oClass("ANTWorldEntityStaticMesh", &ANTWorldEntity::ms_oClass, ANTWorldEntityStaticMesh::CreateTObject, ANTWorldEntityStaticMesh::CreateTObjectInPlace,
+                       ANTWorldEntityStaticMesh::InitialiseClass, ANTWorldEntityStaticMesh::DeinitialiseClass, 0x10000,
+                       sizeof(ANTWorldEntityStaticMesh), 16);

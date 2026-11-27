@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ACrocker {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x68c];
+// A base class with 0x28 bytes of data before TObject.
+class TStubBase28 {
+    TUINT8 m_aUnk[0x28];
 };
 
-TDEFINE_CLASS_EXTERN(ACrocker, AEnemyBoss, 0x10000, 16);
+class ACrocker : public TStubBase28, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ACrocker() __asm__("fn_7F10AFA0");
+
+    TUINT8 m_aUnk[0x664];
+};
+
+TClass *ACrocker::GetClass() const { return &ms_oClass; }
+TObject *ACrocker::CreateTObject() { return new ACrocker(); }
+TObject *ACrocker::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ACrocker(); }
+void ACrocker::InitialiseClass() {}
+void ACrocker::DeinitialiseClass() {}
+TClass ACrocker::ms_oClass("ACrocker", &AEnemyBoss::ms_oClass, ACrocker::CreateTObject, ACrocker::CreateTObjectInPlace,
+                       ACrocker::InitialiseClass, ACrocker::DeinitialiseClass, 0x10000,
+                       sizeof(ACrocker), 16);

@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AGoddardISD {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x4fc];
+// A base class with 0x28 bytes of data before TObject.
+class TStubBase28 {
+    TUINT8 m_aUnk[0x28];
 };
 
-TDEFINE_CLASS_EXTERN(AGoddardISD, AEnemy, 0x10000, 16);
+class AGoddardISD : public TStubBase28, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AGoddardISD() __asm__("fn_7F0E8744");
+
+    TUINT8 m_aUnk[0x4d4];
+};
+
+TClass *AGoddardISD::GetClass() const { return &ms_oClass; }
+TObject *AGoddardISD::CreateTObject() { return new AGoddardISD(); }
+TObject *AGoddardISD::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AGoddardISD(); }
+void AGoddardISD::InitialiseClass() {}
+void AGoddardISD::DeinitialiseClass() {}
+TClass AGoddardISD::ms_oClass("AGoddardISD", &AEnemy::ms_oClass, AGoddardISD::CreateTObject, AGoddardISD::CreateTObjectInPlace,
+                       AGoddardISD::InitialiseClass, AGoddardISD::DeinitialiseClass, 0x10000,
+                       sizeof(AGoddardISD), 16);

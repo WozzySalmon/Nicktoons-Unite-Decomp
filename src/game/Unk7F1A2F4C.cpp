@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AFairy {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x18c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AFairy, AWorldPropAnimated, 0x10000, 16);
+class AFairy : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AFairy() __asm__("fn_7F1A2FE4");
+
+    TUINT8 m_aUnk[0x174];
+};
+
+TClass *AFairy::GetClass() const { return &ms_oClass; }
+TObject *AFairy::CreateTObject() { return new AFairy(); }
+TObject *AFairy::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AFairy(); }
+void AFairy::InitialiseClass() {}
+void AFairy::DeinitialiseClass() {}
+TClass AFairy::ms_oClass("AFairy", &AWorldPropAnimated::ms_oClass, AFairy::CreateTObject, AFairy::CreateTObjectInPlace,
+                       AFairy::InitialiseClass, AFairy::DeinitialiseClass, 0x10000,
+                       sizeof(AFairy), 16);

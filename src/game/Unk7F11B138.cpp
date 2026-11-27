@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ACalamitousCollisionEntity {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xcc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(ACalamitousCollisionEntity, ANTWorldEntity, 0x10000, 16);
+class ACalamitousCollisionEntity : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ACalamitousCollisionEntity() __asm__("fn_7F11B1D0");
+
+    TUINT8 m_aUnk[0xb4];
+};
+
+TClass *ACalamitousCollisionEntity::GetClass() const { return &ms_oClass; }
+TObject *ACalamitousCollisionEntity::CreateTObject() { return new ACalamitousCollisionEntity(); }
+TObject *ACalamitousCollisionEntity::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ACalamitousCollisionEntity(); }
+void ACalamitousCollisionEntity::InitialiseClass() {}
+void ACalamitousCollisionEntity::DeinitialiseClass() {}
+TClass ACalamitousCollisionEntity::ms_oClass("ACalamitousCollisionEntity", &ANTWorldEntity::ms_oClass, ACalamitousCollisionEntity::CreateTObject, ACalamitousCollisionEntity::CreateTObjectInPlace,
+                       ACalamitousCollisionEntity::InitialiseClass, ACalamitousCollisionEntity::DeinitialiseClass, 0x10000,
+                       sizeof(ACalamitousCollisionEntity), 16);

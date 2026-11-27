@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ASyndicateGruntBomber {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x42c];
+// A base class with 0x28 bytes of data before TObject.
+class TStubBase28 {
+    TUINT8 m_aUnk[0x28];
 };
 
-TDEFINE_CLASS_EXTERN(ASyndicateGruntBomber, ASyndicateGrunt, 0x10000, 16);
+class ASyndicateGruntBomber : public TStubBase28, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ASyndicateGruntBomber() __asm__("fn_7F0CC2EC");
+
+    TUINT8 m_aUnk[0x404];
+};
+
+TClass *ASyndicateGruntBomber::GetClass() const { return &ms_oClass; }
+TObject *ASyndicateGruntBomber::CreateTObject() { return new ASyndicateGruntBomber(); }
+TObject *ASyndicateGruntBomber::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ASyndicateGruntBomber(); }
+void ASyndicateGruntBomber::InitialiseClass() {}
+void ASyndicateGruntBomber::DeinitialiseClass() {}
+TClass ASyndicateGruntBomber::ms_oClass("ASyndicateGruntBomber", &ASyndicateGrunt::ms_oClass, ASyndicateGruntBomber::CreateTObject, ASyndicateGruntBomber::CreateTObjectInPlace,
+                       ASyndicateGruntBomber::InitialiseClass, ASyndicateGruntBomber::DeinitialiseClass, 0x10000,
+                       sizeof(ASyndicateGruntBomber), 16);

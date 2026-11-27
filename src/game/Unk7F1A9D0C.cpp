@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AAlarmLight {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xdc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AAlarmLight, ANTWorldEntity, 0x10000, 16);
+class AAlarmLight : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AAlarmLight() __asm__("fn_7F1A9DA4");
+
+    TUINT8 m_aUnk[0xc4];
+};
+
+TClass *AAlarmLight::GetClass() const { return &ms_oClass; }
+TObject *AAlarmLight::CreateTObject() { return new AAlarmLight(); }
+TObject *AAlarmLight::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AAlarmLight(); }
+void AAlarmLight::InitialiseClass() {}
+void AAlarmLight::DeinitialiseClass() {}
+TClass AAlarmLight::ms_oClass("AAlarmLight", &ANTWorldEntity::ms_oClass, AAlarmLight::CreateTObject, AAlarmLight::CreateTObjectInPlace,
+                       AAlarmLight::InitialiseClass, AAlarmLight::DeinitialiseClass, 0x10000,
+                       sizeof(AAlarmLight), 16);

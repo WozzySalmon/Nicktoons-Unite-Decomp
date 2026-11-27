@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AZombieMale {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x33c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AZombieMale, AZombieBase, 0x10000, 16);
+class AZombieMale : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AZombieMale() __asm__("fn_7F1A7454");
+
+    TUINT8 m_aUnk[0x324];
+};
+
+TClass *AZombieMale::GetClass() const { return &ms_oClass; }
+TObject *AZombieMale::CreateTObject() { return new AZombieMale(); }
+TObject *AZombieMale::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AZombieMale(); }
+void AZombieMale::InitialiseClass() {}
+void AZombieMale::DeinitialiseClass() {}
+TClass AZombieMale::ms_oClass("AZombieMale", &AZombieBase::ms_oClass, AZombieMale::CreateTObject, AZombieMale::CreateTObjectInPlace,
+                       AZombieMale::InitialiseClass, AZombieMale::DeinitialiseClass, 0x10000,
+                       sizeof(AZombieMale), 16);

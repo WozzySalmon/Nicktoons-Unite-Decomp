@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AActorHarvesterSuck {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x20c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AActorHarvesterSuck, AActor, 0x10000, 16);
+class AActorHarvesterSuck : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AActorHarvesterSuck() __asm__("fn_7F1A0280");
+
+    TUINT8 m_aUnk[0x1f4];
+};
+
+TClass *AActorHarvesterSuck::GetClass() const { return &ms_oClass; }
+TObject *AActorHarvesterSuck::CreateTObject() { return new AActorHarvesterSuck(); }
+TObject *AActorHarvesterSuck::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AActorHarvesterSuck(); }
+void AActorHarvesterSuck::InitialiseClass() {}
+void AActorHarvesterSuck::DeinitialiseClass() {}
+TClass AActorHarvesterSuck::ms_oClass("AActorHarvesterSuck", &AActor::ms_oClass, AActorHarvesterSuck::CreateTObject, AActorHarvesterSuck::CreateTObjectInPlace,
+                       AActorHarvesterSuck::InitialiseClass, AActorHarvesterSuck::DeinitialiseClass, 0x10000,
+                       sizeof(AActorHarvesterSuck), 16);

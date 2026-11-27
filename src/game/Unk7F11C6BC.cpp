@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AAbilityPod {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x28c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AAbilityPod, AWorldPropAnimated, 0x10000, 16);
+class AAbilityPod : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AAbilityPod() __asm__("fn_7F11C754");
+
+    TUINT8 m_aUnk[0x274];
+};
+
+TClass *AAbilityPod::GetClass() const { return &ms_oClass; }
+TObject *AAbilityPod::CreateTObject() { return new AAbilityPod(); }
+TObject *AAbilityPod::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AAbilityPod(); }
+void AAbilityPod::InitialiseClass() {}
+void AAbilityPod::DeinitialiseClass() {}
+TClass AAbilityPod::ms_oClass("AAbilityPod", &AWorldPropAnimated::ms_oClass, AAbilityPod::CreateTObject, AAbilityPod::CreateTObjectInPlace,
+                       AAbilityPod::InitialiseClass, AAbilityPod::DeinitialiseClass, 0x10000,
+                       sizeof(AAbilityPod), 16);

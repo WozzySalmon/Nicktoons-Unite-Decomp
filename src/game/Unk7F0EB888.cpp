@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APhaseSoldier {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x61c];
+// A base class with 0x28 bytes of data before TObject.
+class TStubBase28 {
+    TUINT8 m_aUnk[0x28];
 };
 
-TDEFINE_CLASS_EXTERN(APhaseSoldier, AEnemy, 0x10000, 16);
+class APhaseSoldier : public TStubBase28, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APhaseSoldier() __asm__("fn_7F0EB920");
+
+    TUINT8 m_aUnk[0x5f4];
+};
+
+TClass *APhaseSoldier::GetClass() const { return &ms_oClass; }
+TObject *APhaseSoldier::CreateTObject() { return new APhaseSoldier(); }
+TObject *APhaseSoldier::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APhaseSoldier(); }
+void APhaseSoldier::InitialiseClass() {}
+void APhaseSoldier::DeinitialiseClass() {}
+TClass APhaseSoldier::ms_oClass("APhaseSoldier", &AEnemy::ms_oClass, APhaseSoldier::CreateTObject, APhaseSoldier::CreateTObjectInPlace,
+                       APhaseSoldier::InitialiseClass, APhaseSoldier::DeinitialiseClass, 0x10000,
+                       sizeof(APhaseSoldier), 16);

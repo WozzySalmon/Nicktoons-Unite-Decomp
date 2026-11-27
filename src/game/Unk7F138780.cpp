@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropStamper {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x23c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropStamper, AWorldPropAnimated, 0x10000, 16);
+class APropStamper : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropStamper() __asm__("fn_7F138818");
+
+    TUINT8 m_aUnk[0x224];
+};
+
+TClass *APropStamper::GetClass() const { return &ms_oClass; }
+TObject *APropStamper::CreateTObject() { return new APropStamper(); }
+TObject *APropStamper::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropStamper(); }
+void APropStamper::InitialiseClass() {}
+void APropStamper::DeinitialiseClass() {}
+TClass APropStamper::ms_oClass("APropStamper", &AWorldPropAnimated::ms_oClass, APropStamper::CreateTObject, APropStamper::CreateTObjectInPlace,
+                       APropStamper::InitialiseClass, APropStamper::DeinitialiseClass, 0x10000,
+                       sizeof(APropStamper), 16);

@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ADripEmitter {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xfc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(ADripEmitter, ANTWorldEntity, 0x10000, 16);
+class ADripEmitter : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ADripEmitter() __asm__("fn_7F1225D8");
+
+    TUINT8 m_aUnk[0xe4];
+};
+
+TClass *ADripEmitter::GetClass() const { return &ms_oClass; }
+TObject *ADripEmitter::CreateTObject() { return new ADripEmitter(); }
+TObject *ADripEmitter::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ADripEmitter(); }
+void ADripEmitter::InitialiseClass() {}
+void ADripEmitter::DeinitialiseClass() {}
+TClass ADripEmitter::ms_oClass("ADripEmitter", &ANTWorldEntity::ms_oClass, ADripEmitter::CreateTObject, ADripEmitter::CreateTObjectInPlace,
+                       ADripEmitter::InitialiseClass, ADripEmitter::DeinitialiseClass, 0x10000,
+                       sizeof(ADripEmitter), 16);

@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropShrinkableWithTrigger {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x19c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropShrinkableWithTrigger, APropShrinkable, 0x10000, 16);
+class APropShrinkableWithTrigger : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropShrinkableWithTrigger() __asm__("fn_7F16C004");
+
+    TUINT8 m_aUnk[0x184];
+};
+
+TClass *APropShrinkableWithTrigger::GetClass() const { return &ms_oClass; }
+TObject *APropShrinkableWithTrigger::CreateTObject() { return new APropShrinkableWithTrigger(); }
+TObject *APropShrinkableWithTrigger::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropShrinkableWithTrigger(); }
+void APropShrinkableWithTrigger::InitialiseClass() {}
+void APropShrinkableWithTrigger::DeinitialiseClass() {}
+TClass APropShrinkableWithTrigger::ms_oClass("APropShrinkableWithTrigger", &APropShrinkable::ms_oClass, APropShrinkableWithTrigger::CreateTObject, APropShrinkableWithTrigger::CreateTObjectInPlace,
+                       APropShrinkableWithTrigger::InitialiseClass, APropShrinkableWithTrigger::DeinitialiseClass, 0x10000,
+                       sizeof(APropShrinkableWithTrigger), 16);

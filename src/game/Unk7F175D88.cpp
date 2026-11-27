@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AProjectilePlanktonPulseGrenade {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x7c];
+// A base class with 0x8 bytes of data before TObject.
+class TStubBase8 {
+    TUINT8 m_aUnk[0x8];
 };
 
-TDEFINE_CLASS_EXTERN(AProjectilePlanktonPulseGrenade, AProjectile, 0x10000, 16);
+class AProjectilePlanktonPulseGrenade : public TStubBase8, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AProjectilePlanktonPulseGrenade() __asm__("fn_7F175E20");
+
+    TUINT8 m_aUnk[0x74];
+};
+
+TClass *AProjectilePlanktonPulseGrenade::GetClass() const { return &ms_oClass; }
+TObject *AProjectilePlanktonPulseGrenade::CreateTObject() { return new AProjectilePlanktonPulseGrenade(); }
+TObject *AProjectilePlanktonPulseGrenade::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AProjectilePlanktonPulseGrenade(); }
+void AProjectilePlanktonPulseGrenade::InitialiseClass() {}
+void AProjectilePlanktonPulseGrenade::DeinitialiseClass() {}
+TClass AProjectilePlanktonPulseGrenade::ms_oClass("AProjectilePlanktonPulseGrenade", &AProjectile::ms_oClass, AProjectilePlanktonPulseGrenade::CreateTObject, AProjectilePlanktonPulseGrenade::CreateTObjectInPlace,
+                       AProjectilePlanktonPulseGrenade::InitialiseClass, AProjectilePlanktonPulseGrenade::DeinitialiseClass, 0x10000,
+                       sizeof(AProjectilePlanktonPulseGrenade), 16);

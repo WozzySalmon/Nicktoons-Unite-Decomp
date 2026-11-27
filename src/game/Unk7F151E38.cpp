@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropMiniGameTrigger {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x10c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropMiniGameTrigger, APropTrigger, 0x10000, 16);
+class APropMiniGameTrigger : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropMiniGameTrigger() __asm__("fn_7F151ED0");
+
+    TUINT8 m_aUnk[0xf4];
+};
+
+TClass *APropMiniGameTrigger::GetClass() const { return &ms_oClass; }
+TObject *APropMiniGameTrigger::CreateTObject() { return new APropMiniGameTrigger(); }
+TObject *APropMiniGameTrigger::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropMiniGameTrigger(); }
+void APropMiniGameTrigger::InitialiseClass() {}
+void APropMiniGameTrigger::DeinitialiseClass() {}
+TClass APropMiniGameTrigger::ms_oClass("APropMiniGameTrigger", &APropTrigger::ms_oClass, APropMiniGameTrigger::CreateTObject, APropMiniGameTrigger::CreateTObjectInPlace,
+                       APropMiniGameTrigger::InitialiseClass, APropMiniGameTrigger::DeinitialiseClass, 0x10000,
+                       sizeof(APropMiniGameTrigger), 16);

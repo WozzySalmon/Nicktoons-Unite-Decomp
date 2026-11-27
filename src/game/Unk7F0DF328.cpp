@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AGhostGeneric {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x46c];
+// A base class with 0x28 bytes of data before TObject.
+class TStubBase28 {
+    TUINT8 m_aUnk[0x28];
 };
 
-TDEFINE_CLASS_EXTERN(AGhostGeneric, AGhost, 0x10000, 16);
+class AGhostGeneric : public TStubBase28, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AGhostGeneric() __asm__("fn_7F0DF3C0");
+
+    TUINT8 m_aUnk[0x444];
+};
+
+TClass *AGhostGeneric::GetClass() const { return &ms_oClass; }
+TObject *AGhostGeneric::CreateTObject() { return new AGhostGeneric(); }
+TObject *AGhostGeneric::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AGhostGeneric(); }
+void AGhostGeneric::InitialiseClass() {}
+void AGhostGeneric::DeinitialiseClass() {}
+TClass AGhostGeneric::ms_oClass("AGhostGeneric", &AGhost::ms_oClass, AGhostGeneric::CreateTObject, AGhostGeneric::CreateTObjectInPlace,
+                       AGhostGeneric::InitialiseClass, AGhostGeneric::DeinitialiseClass, 0x10000,
+                       sizeof(AGhostGeneric), 16);

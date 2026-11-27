@@ -122,7 +122,11 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
      `new T()` and `new (p) T()` calling a constructor of its own: the stub
      declares the constructor with the original's name
      (`T() __asm__("fn_7F05DCF4");`, not renamed) and casts the result to
-     `TObject *`. `--regen` rewrites the existing stubs. Skipped: the
+     `TObject *`. A `li r4, 0x0` before the call is a default argument
+     (`T(TINT = 0)`). An `addi r0, r3, N` after it (with a null check)
+     means TObject sits at N, after a base class with data: the 193 such
+     classes derive from an N-byte placeholder base (`TStubBase18`...),
+     then TObject. N is 0x18 in 135 of them, then 0x8, 0x28 and 0x4. `--regen` rewrites the existing stubs. Skipped: the
      two units whose create function is in another unit. The static
      initialiser doesn't pass strict mode in any stub: the class names are
      strings, which need the unit's `.rodata` (see above).

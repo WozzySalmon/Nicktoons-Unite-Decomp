@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ASyndicateGruntMelee {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x42c];
+// A base class with 0x28 bytes of data before TObject.
+class TStubBase28 {
+    TUINT8 m_aUnk[0x28];
 };
 
-TDEFINE_CLASS_EXTERN(ASyndicateGruntMelee, ASyndicateGrunt, 0x10000, 16);
+class ASyndicateGruntMelee : public TStubBase28, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ASyndicateGruntMelee() __asm__("fn_7F0CC544");
+
+    TUINT8 m_aUnk[0x404];
+};
+
+TClass *ASyndicateGruntMelee::GetClass() const { return &ms_oClass; }
+TObject *ASyndicateGruntMelee::CreateTObject() { return new ASyndicateGruntMelee(); }
+TObject *ASyndicateGruntMelee::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ASyndicateGruntMelee(); }
+void ASyndicateGruntMelee::InitialiseClass() {}
+void ASyndicateGruntMelee::DeinitialiseClass() {}
+TClass ASyndicateGruntMelee::ms_oClass("ASyndicateGruntMelee", &ASyndicateGrunt::ms_oClass, ASyndicateGruntMelee::CreateTObject, ASyndicateGruntMelee::CreateTObjectInPlace,
+                       ASyndicateGruntMelee::InitialiseClass, ASyndicateGruntMelee::DeinitialiseClass, 0x10000,
+                       sizeof(ASyndicateGruntMelee), 16);

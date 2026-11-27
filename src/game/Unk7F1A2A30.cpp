@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ABoxGhost {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x4cc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(ABoxGhost, AActorTokenMiniGame, 0x10000, 16);
+class ABoxGhost : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ABoxGhost() __asm__("fn_7F1A2AC8");
+
+    TUINT8 m_aUnk[0x4b4];
+};
+
+TClass *ABoxGhost::GetClass() const { return &ms_oClass; }
+TObject *ABoxGhost::CreateTObject() { return new ABoxGhost(); }
+TObject *ABoxGhost::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ABoxGhost(); }
+void ABoxGhost::InitialiseClass() {}
+void ABoxGhost::DeinitialiseClass() {}
+TClass ABoxGhost::ms_oClass("ABoxGhost", &AActorTokenMiniGame::ms_oClass, ABoxGhost::CreateTObject, ABoxGhost::CreateTObjectInPlace,
+                       ABoxGhost::InitialiseClass, ABoxGhost::DeinitialiseClass, 0x10000,
+                       sizeof(ABoxGhost), 16);

@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ATeleportBlocker {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xdc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(ATeleportBlocker, ANTWorldEntity, 0x0, 16);
+class ATeleportBlocker : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ATeleportBlocker() __asm__("fn_7F1AAEF4");
+
+    TUINT8 m_aUnk[0xc4];
+};
+
+TClass *ATeleportBlocker::GetClass() const { return &ms_oClass; }
+TObject *ATeleportBlocker::CreateTObject() { return new ATeleportBlocker(); }
+TObject *ATeleportBlocker::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ATeleportBlocker(); }
+void ATeleportBlocker::InitialiseClass() {}
+void ATeleportBlocker::DeinitialiseClass() {}
+TClass ATeleportBlocker::ms_oClass("ATeleportBlocker", &ANTWorldEntity::ms_oClass, ATeleportBlocker::CreateTObject, ATeleportBlocker::CreateTObjectInPlace,
+                       ATeleportBlocker::InitialiseClass, ATeleportBlocker::DeinitialiseClass, 0x0,
+                       sizeof(ATeleportBlocker), 16);

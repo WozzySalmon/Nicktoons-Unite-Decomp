@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AProjectileFlare {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xcc];
+// A base class with 0x8 bytes of data before TObject.
+class TStubBase8 {
+    TUINT8 m_aUnk[0x8];
 };
 
-TDEFINE_CLASS_EXTERN(AProjectileFlare, AProjectile, 0x10000, 16);
+class AProjectileFlare : public TStubBase8, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileFlare() __asm__("fn_7F17FA7C");
+
+    TUINT8 m_aUnk[0xc4];
+};
+
+TClass *AProjectileFlare::GetClass() const { return &ms_oClass; }
+TObject *AProjectileFlare::CreateTObject() { return new AProjectileFlare(); }
+TObject *AProjectileFlare::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AProjectileFlare(); }
+void AProjectileFlare::InitialiseClass() {}
+void AProjectileFlare::DeinitialiseClass() {}
+TClass AProjectileFlare::ms_oClass("AProjectileFlare", &AProjectile::ms_oClass, AProjectileFlare::CreateTObject, AProjectileFlare::CreateTObjectInPlace,
+                       AProjectileFlare::InitialiseClass, AProjectileFlare::DeinitialiseClass, 0x10000,
+                       sizeof(AProjectileFlare), 16);

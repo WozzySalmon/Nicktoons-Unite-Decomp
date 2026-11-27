@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropShakable {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x1cc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropShakable, AWorldPropAnimated, 0x10000, 16);
+class APropShakable : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropShakable() __asm__("fn_7F16A2D0");
+
+    TUINT8 m_aUnk[0x1b4];
+};
+
+TClass *APropShakable::GetClass() const { return &ms_oClass; }
+TObject *APropShakable::CreateTObject() { return new APropShakable(); }
+TObject *APropShakable::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropShakable(); }
+void APropShakable::InitialiseClass() {}
+void APropShakable::DeinitialiseClass() {}
+TClass APropShakable::ms_oClass("APropShakable", &AWorldPropAnimated::ms_oClass, APropShakable::CreateTObject, APropShakable::CreateTObjectInPlace,
+                       APropShakable::InitialiseClass, APropShakable::DeinitialiseClass, 0x10000,
+                       sizeof(APropShakable), 16);

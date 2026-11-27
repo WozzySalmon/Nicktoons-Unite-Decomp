@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropSprinkler {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x18c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropSprinkler, AWorldPropAnimated, 0x10000, 16);
+class APropSprinkler : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropSprinkler() __asm__("fn_7F137D38");
+
+    TUINT8 m_aUnk[0x174];
+};
+
+TClass *APropSprinkler::GetClass() const { return &ms_oClass; }
+TObject *APropSprinkler::CreateTObject() { return new APropSprinkler(); }
+TObject *APropSprinkler::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropSprinkler(); }
+void APropSprinkler::InitialiseClass() {}
+void APropSprinkler::DeinitialiseClass() {}
+TClass APropSprinkler::ms_oClass("APropSprinkler", &AWorldPropAnimated::ms_oClass, APropSprinkler::CreateTObject, APropSprinkler::CreateTObjectInPlace,
+                       APropSprinkler::InitialiseClass, APropSprinkler::DeinitialiseClass, 0x10000,
+                       sizeof(APropSprinkler), 16);

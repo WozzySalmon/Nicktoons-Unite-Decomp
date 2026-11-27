@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropSwitchPressure {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x1ac];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropSwitchPressure, APropSwitch, 0x10000, 16);
+class APropSwitchPressure : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropSwitchPressure() __asm__("fn_7F1573BC");
+
+    TUINT8 m_aUnk[0x194];
+};
+
+TClass *APropSwitchPressure::GetClass() const { return &ms_oClass; }
+TObject *APropSwitchPressure::CreateTObject() { return new APropSwitchPressure(); }
+TObject *APropSwitchPressure::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropSwitchPressure(); }
+void APropSwitchPressure::InitialiseClass() {}
+void APropSwitchPressure::DeinitialiseClass() {}
+TClass APropSwitchPressure::ms_oClass("APropSwitchPressure", &APropSwitch::ms_oClass, APropSwitchPressure::CreateTObject, APropSwitchPressure::CreateTObjectInPlace,
+                       APropSwitchPressure::InitialiseClass, APropSwitchPressure::DeinitialiseClass, 0x10000,
+                       sizeof(APropSwitchPressure), 16);

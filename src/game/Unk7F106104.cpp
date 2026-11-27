@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APlankton {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x76c];
+// A base class with 0x28 bytes of data before TObject.
+class TStubBase28 {
+    TUINT8 m_aUnk[0x28];
 };
 
-TDEFINE_CLASS_EXTERN(APlankton, AEnemyBoss, 0x10000, 16);
+class APlankton : public TStubBase28, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APlankton() __asm__("fn_7F10619C");
+
+    TUINT8 m_aUnk[0x744];
+};
+
+TClass *APlankton::GetClass() const { return &ms_oClass; }
+TObject *APlankton::CreateTObject() { return new APlankton(); }
+TObject *APlankton::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APlankton(); }
+void APlankton::InitialiseClass() {}
+void APlankton::DeinitialiseClass() {}
+TClass APlankton::ms_oClass("APlankton", &AEnemyBoss::ms_oClass, APlankton::CreateTObject, APlankton::CreateTObjectInPlace,
+                       APlankton::InitialiseClass, APlankton::DeinitialiseClass, 0x10000,
+                       sizeof(APlankton), 16);

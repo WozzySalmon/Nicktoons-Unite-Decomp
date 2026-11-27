@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ATeleporterHelper {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xdc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(ATeleporterHelper, ANTWorldEntity, 0x0, 16);
+class ATeleporterHelper : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ATeleporterHelper() __asm__("fn_7F1AB2B0");
+
+    TUINT8 m_aUnk[0xc4];
+};
+
+TClass *ATeleporterHelper::GetClass() const { return &ms_oClass; }
+TObject *ATeleporterHelper::CreateTObject() { return new ATeleporterHelper(); }
+TObject *ATeleporterHelper::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ATeleporterHelper(); }
+void ATeleporterHelper::InitialiseClass() {}
+void ATeleporterHelper::DeinitialiseClass() {}
+TClass ATeleporterHelper::ms_oClass("ATeleporterHelper", &ANTWorldEntity::ms_oClass, ATeleporterHelper::CreateTObject, ATeleporterHelper::CreateTObjectInPlace,
+                       ATeleporterHelper::InitialiseClass, ATeleporterHelper::DeinitialiseClass, 0x0,
+                       sizeof(ATeleporterHelper), 16);

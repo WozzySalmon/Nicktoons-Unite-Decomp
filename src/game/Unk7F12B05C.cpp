@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropFleabossGenerator {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x18c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropFleabossGenerator, AWorldPropStatic, 0x10000, 16);
+class APropFleabossGenerator : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropFleabossGenerator() __asm__("fn_7F12B0F4");
+
+    TUINT8 m_aUnk[0x174];
+};
+
+TClass *APropFleabossGenerator::GetClass() const { return &ms_oClass; }
+TObject *APropFleabossGenerator::CreateTObject() { return new APropFleabossGenerator(); }
+TObject *APropFleabossGenerator::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropFleabossGenerator(); }
+void APropFleabossGenerator::InitialiseClass() {}
+void APropFleabossGenerator::DeinitialiseClass() {}
+TClass APropFleabossGenerator::ms_oClass("APropFleabossGenerator", &AWorldPropStatic::ms_oClass, APropFleabossGenerator::CreateTObject, APropFleabossGenerator::CreateTObjectInPlace,
+                       APropFleabossGenerator::InitialiseClass, APropFleabossGenerator::DeinitialiseClass, 0x10000,
+                       sizeof(APropFleabossGenerator), 16);

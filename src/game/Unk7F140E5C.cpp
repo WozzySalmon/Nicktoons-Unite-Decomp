@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropDoorTrigger {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x1ac];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropDoorTrigger, APropDoor, 0x10000, 16);
+class APropDoorTrigger : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropDoorTrigger() __asm__("fn_7F140EF4");
+
+    TUINT8 m_aUnk[0x194];
+};
+
+TClass *APropDoorTrigger::GetClass() const { return &ms_oClass; }
+TObject *APropDoorTrigger::CreateTObject() { return new APropDoorTrigger(); }
+TObject *APropDoorTrigger::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropDoorTrigger(); }
+void APropDoorTrigger::InitialiseClass() {}
+void APropDoorTrigger::DeinitialiseClass() {}
+TClass APropDoorTrigger::ms_oClass("APropDoorTrigger", &APropDoor::ms_oClass, APropDoorTrigger::CreateTObject, APropDoorTrigger::CreateTObjectInPlace,
+                       APropDoorTrigger::InitialiseClass, APropDoorTrigger::DeinitialiseClass, 0x10000,
+                       sizeof(APropDoorTrigger), 16);

@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropSwitchQuarterBackSmash {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x19c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropSwitchQuarterBackSmash, APropSwitch, 0x10000, 16);
+class APropSwitchQuarterBackSmash : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropSwitchQuarterBackSmash() __asm__("fn_7F157C74");
+
+    TUINT8 m_aUnk[0x184];
+};
+
+TClass *APropSwitchQuarterBackSmash::GetClass() const { return &ms_oClass; }
+TObject *APropSwitchQuarterBackSmash::CreateTObject() { return new APropSwitchQuarterBackSmash(); }
+TObject *APropSwitchQuarterBackSmash::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropSwitchQuarterBackSmash(); }
+void APropSwitchQuarterBackSmash::InitialiseClass() {}
+void APropSwitchQuarterBackSmash::DeinitialiseClass() {}
+TClass APropSwitchQuarterBackSmash::ms_oClass("APropSwitchQuarterBackSmash", &APropSwitch::ms_oClass, APropSwitchQuarterBackSmash::CreateTObject, APropSwitchQuarterBackSmash::CreateTObjectInPlace,
+                       APropSwitchQuarterBackSmash::InitialiseClass, APropSwitchQuarterBackSmash::DeinitialiseClass, 0x10000,
+                       sizeof(APropSwitchQuarterBackSmash), 16);

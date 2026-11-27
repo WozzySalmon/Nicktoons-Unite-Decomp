@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropSectionRespawnPoint {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x11c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropSectionRespawnPoint, APropTrigger, 0x10000, 16);
+class APropSectionRespawnPoint : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropSectionRespawnPoint() __asm__("fn_7F1353BC");
+
+    TUINT8 m_aUnk[0x104];
+};
+
+TClass *APropSectionRespawnPoint::GetClass() const { return &ms_oClass; }
+TObject *APropSectionRespawnPoint::CreateTObject() { return new APropSectionRespawnPoint(); }
+TObject *APropSectionRespawnPoint::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropSectionRespawnPoint(); }
+void APropSectionRespawnPoint::InitialiseClass() {}
+void APropSectionRespawnPoint::DeinitialiseClass() {}
+TClass APropSectionRespawnPoint::ms_oClass("APropSectionRespawnPoint", &APropTrigger::ms_oClass, APropSectionRespawnPoint::CreateTObject, APropSectionRespawnPoint::CreateTObjectInPlace,
+                       APropSectionRespawnPoint::InitialiseClass, APropSectionRespawnPoint::DeinitialiseClass, 0x10000,
+                       sizeof(APropSectionRespawnPoint), 16);

@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AIceCube {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x24c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AIceCube, ANTWorldEntityStaticMesh, 0x10000, 16);
+class AIceCube : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AIceCube() __asm__("fn_7F1FC090");
+
+    TUINT8 m_aUnk[0x234];
+};
+
+TClass *AIceCube::GetClass() const { return &ms_oClass; }
+TObject *AIceCube::CreateTObject() { return new AIceCube(); }
+TObject *AIceCube::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AIceCube(); }
+void AIceCube::InitialiseClass() {}
+void AIceCube::DeinitialiseClass() {}
+TClass AIceCube::ms_oClass("AIceCube", &ANTWorldEntityStaticMesh::ms_oClass, AIceCube::CreateTObject, AIceCube::CreateTObjectInPlace,
+                       AIceCube::InitialiseClass, AIceCube::DeinitialiseClass, 0x10000,
+                       sizeof(AIceCube), 16);

@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AProjectileAirBlastGrenade {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xcc];
+// A base class with 0x8 bytes of data before TObject.
+class TStubBase8 {
+    TUINT8 m_aUnk[0x8];
 };
 
-TDEFINE_CLASS_EXTERN(AProjectileAirBlastGrenade, AProjectile, 0x10000, 16);
+class AProjectileAirBlastGrenade : public TStubBase8, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileAirBlastGrenade() __asm__("fn_7F1784F4");
+
+    TUINT8 m_aUnk[0xc4];
+};
+
+TClass *AProjectileAirBlastGrenade::GetClass() const { return &ms_oClass; }
+TObject *AProjectileAirBlastGrenade::CreateTObject() { return new AProjectileAirBlastGrenade(); }
+TObject *AProjectileAirBlastGrenade::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AProjectileAirBlastGrenade(); }
+void AProjectileAirBlastGrenade::InitialiseClass() {}
+void AProjectileAirBlastGrenade::DeinitialiseClass() {}
+TClass AProjectileAirBlastGrenade::ms_oClass("AProjectileAirBlastGrenade", &AProjectile::ms_oClass, AProjectileAirBlastGrenade::CreateTObject, AProjectileAirBlastGrenade::CreateTObjectInPlace,
+                       AProjectileAirBlastGrenade::InitialiseClass, AProjectileAirBlastGrenade::DeinitialiseClass, 0x10000,
+                       sizeof(AProjectileAirBlastGrenade), 16);

@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropSeesaw {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x1ac];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropSeesaw, AWorldPropAnimated, 0x10000, 16);
+class APropSeesaw : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropSeesaw() __asm__("fn_7F15A994");
+
+    TUINT8 m_aUnk[0x194];
+};
+
+TClass *APropSeesaw::GetClass() const { return &ms_oClass; }
+TObject *APropSeesaw::CreateTObject() { return new APropSeesaw(); }
+TObject *APropSeesaw::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropSeesaw(); }
+void APropSeesaw::InitialiseClass() {}
+void APropSeesaw::DeinitialiseClass() {}
+TClass APropSeesaw::ms_oClass("APropSeesaw", &AWorldPropAnimated::ms_oClass, APropSeesaw::CreateTObject, APropSeesaw::CreateTObjectInPlace,
+                       APropSeesaw::InitialiseClass, APropSeesaw::DeinitialiseClass, 0x10000,
+                       sizeof(APropSeesaw), 16);

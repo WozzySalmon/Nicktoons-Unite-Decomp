@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ATimer {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xec];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(ATimer, ANTWorldEntity, 0x10000, 16);
+class ATimer : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ATimer() __asm__("fn_7F13CCC8");
+
+    TUINT8 m_aUnk[0xd4];
+};
+
+TClass *ATimer::GetClass() const { return &ms_oClass; }
+TObject *ATimer::CreateTObject() { return new ATimer(); }
+TObject *ATimer::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ATimer(); }
+void ATimer::InitialiseClass() {}
+void ATimer::DeinitialiseClass() {}
+TClass ATimer::ms_oClass("ATimer", &ANTWorldEntity::ms_oClass, ATimer::CreateTObject, ATimer::CreateTObjectInPlace,
+                       ATimer::InitialiseClass, ATimer::DeinitialiseClass, 0x10000,
+                       sizeof(ATimer), 16);

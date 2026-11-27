@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropWaterCrater {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x11c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropWaterCrater, AWorldPropStatic, 0x10000, 16);
+class APropWaterCrater : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropWaterCrater() __asm__("fn_7F13C3E4");
+
+    TUINT8 m_aUnk[0x104];
+};
+
+TClass *APropWaterCrater::GetClass() const { return &ms_oClass; }
+TObject *APropWaterCrater::CreateTObject() { return new APropWaterCrater(); }
+TObject *APropWaterCrater::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropWaterCrater(); }
+void APropWaterCrater::InitialiseClass() {}
+void APropWaterCrater::DeinitialiseClass() {}
+TClass APropWaterCrater::ms_oClass("APropWaterCrater", &AWorldPropStatic::ms_oClass, APropWaterCrater::CreateTObject, APropWaterCrater::CreateTObjectInPlace,
+                       APropWaterCrater::InitialiseClass, APropWaterCrater::DeinitialiseClass, 0x10000,
+                       sizeof(APropWaterCrater), 16);

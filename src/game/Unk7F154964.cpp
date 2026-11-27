@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropTriggerReverb {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xfc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropTriggerReverb, APropTrigger, 0x10000, 16);
+class APropTriggerReverb : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropTriggerReverb() __asm__("fn_7F1549FC");
+
+    TUINT8 m_aUnk[0xe4];
+};
+
+TClass *APropTriggerReverb::GetClass() const { return &ms_oClass; }
+TObject *APropTriggerReverb::CreateTObject() { return new APropTriggerReverb(); }
+TObject *APropTriggerReverb::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropTriggerReverb(); }
+void APropTriggerReverb::InitialiseClass() {}
+void APropTriggerReverb::DeinitialiseClass() {}
+TClass APropTriggerReverb::ms_oClass("APropTriggerReverb", &APropTrigger::ms_oClass, APropTriggerReverb::CreateTObject, APropTriggerReverb::CreateTObjectInPlace,
+                       APropTriggerReverb::InitialiseClass, APropTriggerReverb::DeinitialiseClass, 0x10000,
+                       sizeof(APropTriggerReverb), 16);

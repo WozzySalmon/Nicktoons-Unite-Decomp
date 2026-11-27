@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AProjectileCrockerToyBlast {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xdc];
+// A base class with 0x8 bytes of data before TObject.
+class TStubBase8 {
+    TUINT8 m_aUnk[0x8];
 };
 
-TDEFINE_CLASS_EXTERN(AProjectileCrockerToyBlast, AProjectile, 0x10000, 16);
+class AProjectileCrockerToyBlast : public TStubBase8, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileCrockerToyBlast() __asm__("fn_7F170E14");
+
+    TUINT8 m_aUnk[0xd4];
+};
+
+TClass *AProjectileCrockerToyBlast::GetClass() const { return &ms_oClass; }
+TObject *AProjectileCrockerToyBlast::CreateTObject() { return new AProjectileCrockerToyBlast(); }
+TObject *AProjectileCrockerToyBlast::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AProjectileCrockerToyBlast(); }
+void AProjectileCrockerToyBlast::InitialiseClass() {}
+void AProjectileCrockerToyBlast::DeinitialiseClass() {}
+TClass AProjectileCrockerToyBlast::ms_oClass("AProjectileCrockerToyBlast", &AProjectile::ms_oClass, AProjectileCrockerToyBlast::CreateTObject, AProjectileCrockerToyBlast::CreateTObjectInPlace,
+                       AProjectileCrockerToyBlast::InitialiseClass, AProjectileCrockerToyBlast::DeinitialiseClass, 0x10000,
+                       sizeof(AProjectileCrockerToyBlast), 16);

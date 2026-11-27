@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropBreakable {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x29c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropBreakable, APropPickupable, 0x10000, 16);
+class APropBreakable : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropBreakable() __asm__("fn_7F160674");
+
+    TUINT8 m_aUnk[0x284];
+};
+
+TClass *APropBreakable::GetClass() const { return &ms_oClass; }
+TObject *APropBreakable::CreateTObject() { return new APropBreakable(); }
+TObject *APropBreakable::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropBreakable(); }
+void APropBreakable::InitialiseClass() {}
+void APropBreakable::DeinitialiseClass() {}
+TClass APropBreakable::ms_oClass("APropBreakable", &APropPickupable::ms_oClass, APropBreakable::CreateTObject, APropBreakable::CreateTObjectInPlace,
+                       APropBreakable::InitialiseClass, APropBreakable::DeinitialiseClass, 0x10000,
+                       sizeof(APropBreakable), 16);

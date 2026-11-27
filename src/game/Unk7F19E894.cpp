@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AActorCosmo {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x4bc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AActorCosmo, AActorTokenMiniGame, 0x10000, 16);
+class AActorCosmo : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AActorCosmo() __asm__("fn_7F19E92C");
+
+    TUINT8 m_aUnk[0x4a4];
+};
+
+TClass *AActorCosmo::GetClass() const { return &ms_oClass; }
+TObject *AActorCosmo::CreateTObject() { return new AActorCosmo(); }
+TObject *AActorCosmo::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AActorCosmo(); }
+void AActorCosmo::InitialiseClass() {}
+void AActorCosmo::DeinitialiseClass() {}
+TClass AActorCosmo::ms_oClass("AActorCosmo", &AActorTokenMiniGame::ms_oClass, AActorCosmo::CreateTObject, AActorCosmo::CreateTObjectInPlace,
+                       AActorCosmo::InitialiseClass, AActorCosmo::DeinitialiseClass, 0x10000,
+                       sizeof(AActorCosmo), 16);

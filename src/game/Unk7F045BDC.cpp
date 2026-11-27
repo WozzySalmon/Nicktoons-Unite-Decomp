@@ -12,10 +12,18 @@ public:
     static TClass ms_oClass;
 };
 
-class ATerrainInterface {
+// A base class with 0x4 bytes of data before TObject.
+class TStubBase4 {
+    TUINT8 m_aUnk[0x4];
+};
+
+class ATerrainInterface : public TStubBase4, public TObject {
     TDECLARE_CLASS();
 
-    TUINT8 m_aUnk[0x58];
+public:
+    ATerrainInterface() __asm__("fn_7F045E98");
+
+    TUINT8 m_aUnk[0x54];
 };
 
 class ATerrainSection {
@@ -24,6 +32,13 @@ class ATerrainSection {
     TUINT8 m_aUnk[0x295c];
 };
 
-TDEFINE_CLASS_EXTERN(ATerrainInterface, TResource, 0x10000, 4);
+TClass *ATerrainInterface::GetClass() const { return &ms_oClass; }
+TObject *ATerrainInterface::CreateTObject() { return new ATerrainInterface(); }
+TObject *ATerrainInterface::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ATerrainInterface(); }
+void ATerrainInterface::InitialiseClass() {}
+void ATerrainInterface::DeinitialiseClass() {}
+TClass ATerrainInterface::ms_oClass("ATerrainInterface", &TResource::ms_oClass, ATerrainInterface::CreateTObject, ATerrainInterface::CreateTObjectInPlace,
+                       ATerrainInterface::InitialiseClass, ATerrainInterface::DeinitialiseClass, 0x10000,
+                       sizeof(ATerrainInterface), 4);
 
 TDEFINE_CLASS_EXTERN(ATerrainSection, TObject, 0x10000, 16);

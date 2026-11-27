@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ACalamitous {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x88c];
+// A base class with 0x28 bytes of data before TObject.
+class TStubBase28 {
+    TUINT8 m_aUnk[0x28];
 };
 
-TDEFINE_CLASS_EXTERN(ACalamitous, AEnemyBoss, 0x10000, 16);
+class ACalamitous : public TStubBase28, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ACalamitous() __asm__("fn_7F113A60");
+
+    TUINT8 m_aUnk[0x864];
+};
+
+TClass *ACalamitous::GetClass() const { return &ms_oClass; }
+TObject *ACalamitous::CreateTObject() { return new ACalamitous(); }
+TObject *ACalamitous::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ACalamitous(); }
+void ACalamitous::InitialiseClass() {}
+void ACalamitous::DeinitialiseClass() {}
+TClass ACalamitous::ms_oClass("ACalamitous", &AEnemyBoss::ms_oClass, ACalamitous::CreateTObject, ACalamitous::CreateTObjectInPlace,
+                       ACalamitous::InitialiseClass, ACalamitous::DeinitialiseClass, 0x10000,
+                       sizeof(ACalamitous), 16);

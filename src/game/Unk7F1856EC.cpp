@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AProjectileGhostWail {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x9c];
+// A base class with 0x8 bytes of data before TObject.
+class TStubBase8 {
+    TUINT8 m_aUnk[0x8];
 };
 
-TDEFINE_CLASS_EXTERN(AProjectileGhostWail, AProjectile, 0x10000, 16);
+class AProjectileGhostWail : public TStubBase8, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileGhostWail() __asm__("fn_7F185784");
+
+    TUINT8 m_aUnk[0x94];
+};
+
+TClass *AProjectileGhostWail::GetClass() const { return &ms_oClass; }
+TObject *AProjectileGhostWail::CreateTObject() { return new AProjectileGhostWail(); }
+TObject *AProjectileGhostWail::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AProjectileGhostWail(); }
+void AProjectileGhostWail::InitialiseClass() {}
+void AProjectileGhostWail::DeinitialiseClass() {}
+TClass AProjectileGhostWail::ms_oClass("AProjectileGhostWail", &AProjectile::ms_oClass, AProjectileGhostWail::CreateTObject, AProjectileGhostWail::CreateTObjectInPlace,
+                       AProjectileGhostWail::InitialiseClass, AProjectileGhostWail::DeinitialiseClass, 0x10000,
+                       sizeof(AProjectileGhostWail), 16);

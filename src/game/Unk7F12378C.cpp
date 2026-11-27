@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AParticleEffectTrigger {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xec];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AParticleEffectTrigger, ANTWorldEntity, 0x10000, 16);
+class AParticleEffectTrigger : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AParticleEffectTrigger() __asm__("fn_7F123824");
+
+    TUINT8 m_aUnk[0xd4];
+};
+
+TClass *AParticleEffectTrigger::GetClass() const { return &ms_oClass; }
+TObject *AParticleEffectTrigger::CreateTObject() { return new AParticleEffectTrigger(); }
+TObject *AParticleEffectTrigger::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AParticleEffectTrigger(); }
+void AParticleEffectTrigger::InitialiseClass() {}
+void AParticleEffectTrigger::DeinitialiseClass() {}
+TClass AParticleEffectTrigger::ms_oClass("AParticleEffectTrigger", &ANTWorldEntity::ms_oClass, AParticleEffectTrigger::CreateTObject, AParticleEffectTrigger::CreateTObjectInPlace,
+                       AParticleEffectTrigger::InitialiseClass, AParticleEffectTrigger::DeinitialiseClass, 0x10000,
+                       sizeof(AParticleEffectTrigger), 16);

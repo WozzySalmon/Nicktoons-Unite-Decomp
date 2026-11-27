@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AWalker {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xb1c];
+// A base class with 0x28 bytes of data before TObject.
+class TStubBase28 {
+    TUINT8 m_aUnk[0x28];
 };
 
-TDEFINE_CLASS_EXTERN(AWalker, AEnemyBoss, 0x10000, 16);
+class AWalker : public TStubBase28, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AWalker() __asm__("fn_7F0F2640");
+
+    TUINT8 m_aUnk[0xaf4];
+};
+
+TClass *AWalker::GetClass() const { return &ms_oClass; }
+TObject *AWalker::CreateTObject() { return new AWalker(); }
+TObject *AWalker::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AWalker(); }
+void AWalker::InitialiseClass() {}
+void AWalker::DeinitialiseClass() {}
+TClass AWalker::ms_oClass("AWalker", &AEnemyBoss::ms_oClass, AWalker::CreateTObject, AWalker::CreateTObjectInPlace,
+                       AWalker::InitialiseClass, AWalker::DeinitialiseClass, 0x10000,
+                       sizeof(AWalker), 16);

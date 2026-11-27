@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropTutorial {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x22c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropTutorial, AWorldPropAnimated, 0x10000, 16);
+class APropTutorial : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropTutorial() __asm__("fn_7F13A4A4");
+
+    TUINT8 m_aUnk[0x214];
+};
+
+TClass *APropTutorial::GetClass() const { return &ms_oClass; }
+TObject *APropTutorial::CreateTObject() { return new APropTutorial(); }
+TObject *APropTutorial::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropTutorial(); }
+void APropTutorial::InitialiseClass() {}
+void APropTutorial::DeinitialiseClass() {}
+TClass APropTutorial::ms_oClass("APropTutorial", &AWorldPropAnimated::ms_oClass, APropTutorial::CreateTObject, APropTutorial::CreateTObjectInPlace,
+                       APropTutorial::InitialiseClass, APropTutorial::DeinitialiseClass, 0x10000,
+                       sizeof(APropTutorial), 16);

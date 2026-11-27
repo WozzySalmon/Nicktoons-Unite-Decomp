@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropPrism {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x17c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropPrism, AWorldPropStatic, 0x10000, 16);
+class APropPrism : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropPrism() __asm__("fn_7F133A64");
+
+    TUINT8 m_aUnk[0x164];
+};
+
+TClass *APropPrism::GetClass() const { return &ms_oClass; }
+TObject *APropPrism::CreateTObject() { return new APropPrism(); }
+TObject *APropPrism::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropPrism(); }
+void APropPrism::InitialiseClass() {}
+void APropPrism::DeinitialiseClass() {}
+TClass APropPrism::ms_oClass("APropPrism", &AWorldPropStatic::ms_oClass, APropPrism::CreateTObject, APropPrism::CreateTObjectInPlace,
+                       APropPrism::InitialiseClass, APropPrism::DeinitialiseClass, 0x10000,
+                       sizeof(APropPrism), 16);

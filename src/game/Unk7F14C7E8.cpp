@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropCurvePlatform {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x27c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropCurvePlatform, APropPlatform, 0x10000, 16);
+class APropCurvePlatform : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropCurvePlatform() __asm__("fn_7F14C880");
+
+    TUINT8 m_aUnk[0x264];
+};
+
+TClass *APropCurvePlatform::GetClass() const { return &ms_oClass; }
+TObject *APropCurvePlatform::CreateTObject() { return new APropCurvePlatform(); }
+TObject *APropCurvePlatform::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropCurvePlatform(); }
+void APropCurvePlatform::InitialiseClass() {}
+void APropCurvePlatform::DeinitialiseClass() {}
+TClass APropCurvePlatform::ms_oClass("APropCurvePlatform", &APropPlatform::ms_oClass, APropCurvePlatform::CreateTObject, APropCurvePlatform::CreateTObjectInPlace,
+                       APropCurvePlatform::InitialiseClass, APropCurvePlatform::DeinitialiseClass, 0x10000,
+                       sizeof(APropCurvePlatform), 16);

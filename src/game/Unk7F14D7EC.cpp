@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropLift {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x26c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropLift, APropPlatform, 0x10000, 16);
+class APropLift : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropLift() __asm__("fn_7F14D884");
+
+    TUINT8 m_aUnk[0x254];
+};
+
+TClass *APropLift::GetClass() const { return &ms_oClass; }
+TObject *APropLift::CreateTObject() { return new APropLift(); }
+TObject *APropLift::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropLift(); }
+void APropLift::InitialiseClass() {}
+void APropLift::DeinitialiseClass() {}
+TClass APropLift::ms_oClass("APropLift", &APropPlatform::ms_oClass, APropLift::CreateTObject, APropLift::CreateTObjectInPlace,
+                       APropLift::InitialiseClass, APropLift::DeinitialiseClass, 0x10000,
+                       sizeof(APropLift), 16);

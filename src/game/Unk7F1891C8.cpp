@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AProjectileRemedy {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x5c];
+// A base class with 0x8 bytes of data before TObject.
+class TStubBase8 {
+    TUINT8 m_aUnk[0x8];
 };
 
-TDEFINE_CLASS_EXTERN(AProjectileRemedy, AProjectile, 0x10000, 16);
+class AProjectileRemedy : public TStubBase8, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileRemedy() __asm__("fn_7F189260");
+
+    TUINT8 m_aUnk[0x54];
+};
+
+TClass *AProjectileRemedy::GetClass() const { return &ms_oClass; }
+TObject *AProjectileRemedy::CreateTObject() { return new AProjectileRemedy(); }
+TObject *AProjectileRemedy::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AProjectileRemedy(); }
+void AProjectileRemedy::InitialiseClass() {}
+void AProjectileRemedy::DeinitialiseClass() {}
+TClass AProjectileRemedy::ms_oClass("AProjectileRemedy", &AProjectile::ms_oClass, AProjectileRemedy::CreateTObject, AProjectileRemedy::CreateTObjectInPlace,
+                       AProjectileRemedy::InitialiseClass, AProjectileRemedy::DeinitialiseClass, 0x10000,
+                       sizeof(AProjectileRemedy), 16);

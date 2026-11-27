@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AHardDeathZone {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x1dc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AHardDeathZone, ADeathZone, 0x10000, 16);
+class AHardDeathZone : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AHardDeathZone() __asm__("fn_7F15FBF4");
+
+    TUINT8 m_aUnk[0x1c4];
+};
+
+TClass *AHardDeathZone::GetClass() const { return &ms_oClass; }
+TObject *AHardDeathZone::CreateTObject() { return new AHardDeathZone(); }
+TObject *AHardDeathZone::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AHardDeathZone(); }
+void AHardDeathZone::InitialiseClass() {}
+void AHardDeathZone::DeinitialiseClass() {}
+TClass AHardDeathZone::ms_oClass("AHardDeathZone", &ADeathZone::ms_oClass, AHardDeathZone::CreateTObject, AHardDeathZone::CreateTObjectInPlace,
+                       AHardDeathZone::InitialiseClass, AHardDeathZone::DeinitialiseClass, 0x10000,
+                       sizeof(AHardDeathZone), 16);

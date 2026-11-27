@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropIgnitableBreakable {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x2ec];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropIgnitableBreakable, APropBreakable, 0x10000, 16);
+class APropIgnitableBreakable : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropIgnitableBreakable() __asm__("fn_7F13058C");
+
+    TUINT8 m_aUnk[0x2d4];
+};
+
+TClass *APropIgnitableBreakable::GetClass() const { return &ms_oClass; }
+TObject *APropIgnitableBreakable::CreateTObject() { return new APropIgnitableBreakable(); }
+TObject *APropIgnitableBreakable::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropIgnitableBreakable(); }
+void APropIgnitableBreakable::InitialiseClass() {}
+void APropIgnitableBreakable::DeinitialiseClass() {}
+TClass APropIgnitableBreakable::ms_oClass("APropIgnitableBreakable", &APropBreakable::ms_oClass, APropIgnitableBreakable::CreateTObject, APropIgnitableBreakable::CreateTObjectInPlace,
+                       APropIgnitableBreakable::InitialiseClass, APropIgnitableBreakable::DeinitialiseClass, 0x10000,
+                       sizeof(APropIgnitableBreakable), 16);

@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropPausedPlatform {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x26c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropPausedPlatform, APropLift, 0x10000, 16);
+class APropPausedPlatform : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropPausedPlatform() __asm__("fn_7F14E0A0");
+
+    TUINT8 m_aUnk[0x254];
+};
+
+TClass *APropPausedPlatform::GetClass() const { return &ms_oClass; }
+TObject *APropPausedPlatform::CreateTObject() { return new APropPausedPlatform(); }
+TObject *APropPausedPlatform::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropPausedPlatform(); }
+void APropPausedPlatform::InitialiseClass() {}
+void APropPausedPlatform::DeinitialiseClass() {}
+TClass APropPausedPlatform::ms_oClass("APropPausedPlatform", &APropLift::ms_oClass, APropPausedPlatform::CreateTObject, APropPausedPlatform::CreateTObjectInPlace,
+                       APropPausedPlatform::InitialiseClass, APropPausedPlatform::DeinitialiseClass, 0x10000,
+                       sizeof(APropPausedPlatform), 16);

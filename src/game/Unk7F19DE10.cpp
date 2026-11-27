@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AActorBoxGhost {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x17c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AActorBoxGhost, AWorldPropAnimated, 0x10000, 16);
+class AActorBoxGhost : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AActorBoxGhost() __asm__("fn_7F19DEA8");
+
+    TUINT8 m_aUnk[0x164];
+};
+
+TClass *AActorBoxGhost::GetClass() const { return &ms_oClass; }
+TObject *AActorBoxGhost::CreateTObject() { return new AActorBoxGhost(); }
+TObject *AActorBoxGhost::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AActorBoxGhost(); }
+void AActorBoxGhost::InitialiseClass() {}
+void AActorBoxGhost::DeinitialiseClass() {}
+TClass AActorBoxGhost::ms_oClass("AActorBoxGhost", &AWorldPropAnimated::ms_oClass, AActorBoxGhost::CreateTObject, AActorBoxGhost::CreateTObjectInPlace,
+                       AActorBoxGhost::InitialiseClass, AActorBoxGhost::DeinitialiseClass, 0x10000,
+                       sizeof(AActorBoxGhost), 16);

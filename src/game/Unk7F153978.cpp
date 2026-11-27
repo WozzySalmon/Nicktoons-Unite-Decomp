@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropTrigger {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xfc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropTrigger, ANTWorldEntity, 0x10000, 16);
+class APropTrigger : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropTrigger() __asm__("fn_7F153A10");
+
+    TUINT8 m_aUnk[0xe4];
+};
+
+TClass *APropTrigger::GetClass() const { return &ms_oClass; }
+TObject *APropTrigger::CreateTObject() { return new APropTrigger(); }
+TObject *APropTrigger::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropTrigger(); }
+void APropTrigger::InitialiseClass() {}
+void APropTrigger::DeinitialiseClass() {}
+TClass APropTrigger::ms_oClass("APropTrigger", &ANTWorldEntity::ms_oClass, APropTrigger::CreateTObject, APropTrigger::CreateTObjectInPlace,
+                       APropTrigger::InitialiseClass, APropTrigger::DeinitialiseClass, 0x10000,
+                       sizeof(APropTrigger), 16);

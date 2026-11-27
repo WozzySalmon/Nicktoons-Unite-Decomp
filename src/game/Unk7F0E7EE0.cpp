@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AJellyFishHarvesterBottom {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x15c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AJellyFishHarvesterBottom, ANTWorldEntityAnimated, 0x10000, 16);
+class AJellyFishHarvesterBottom : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AJellyFishHarvesterBottom() __asm__("fn_7F0E7F78");
+
+    TUINT8 m_aUnk[0x144];
+};
+
+TClass *AJellyFishHarvesterBottom::GetClass() const { return &ms_oClass; }
+TObject *AJellyFishHarvesterBottom::CreateTObject() { return new AJellyFishHarvesterBottom(); }
+TObject *AJellyFishHarvesterBottom::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AJellyFishHarvesterBottom(); }
+void AJellyFishHarvesterBottom::InitialiseClass() {}
+void AJellyFishHarvesterBottom::DeinitialiseClass() {}
+TClass AJellyFishHarvesterBottom::ms_oClass("AJellyFishHarvesterBottom", &ANTWorldEntityAnimated::ms_oClass, AJellyFishHarvesterBottom::CreateTObject, AJellyFishHarvesterBottom::CreateTObjectInPlace,
+                       AJellyFishHarvesterBottom::InitialiseClass, AJellyFishHarvesterBottom::DeinitialiseClass, 0x10000,
+                       sizeof(AJellyFishHarvesterBottom), 16);

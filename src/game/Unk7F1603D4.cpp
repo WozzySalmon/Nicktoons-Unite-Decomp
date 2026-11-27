@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ARespawnPoint {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xcc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(ARespawnPoint, ANTWorldEntity, 0x10000, 16);
+class ARespawnPoint : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ARespawnPoint() __asm__("fn_7F16046C");
+
+    TUINT8 m_aUnk[0xb4];
+};
+
+TClass *ARespawnPoint::GetClass() const { return &ms_oClass; }
+TObject *ARespawnPoint::CreateTObject() { return new ARespawnPoint(); }
+TObject *ARespawnPoint::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ARespawnPoint(); }
+void ARespawnPoint::InitialiseClass() {}
+void ARespawnPoint::DeinitialiseClass() {}
+TClass ARespawnPoint::ms_oClass("ARespawnPoint", &ANTWorldEntity::ms_oClass, ARespawnPoint::CreateTObject, ARespawnPoint::CreateTObjectInPlace,
+                       ARespawnPoint::InitialiseClass, ARespawnPoint::DeinitialiseClass, 0x10000,
+                       sizeof(ARespawnPoint), 16);

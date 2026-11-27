@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropTramp {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x19c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropTramp, AWorldPropAnimated, 0x10000, 16);
+class APropTramp : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropTramp() __asm__("fn_7F15C2A0");
+
+    TUINT8 m_aUnk[0x184];
+};
+
+TClass *APropTramp::GetClass() const { return &ms_oClass; }
+TObject *APropTramp::CreateTObject() { return new APropTramp(); }
+TObject *APropTramp::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropTramp(); }
+void APropTramp::InitialiseClass() {}
+void APropTramp::DeinitialiseClass() {}
+TClass APropTramp::ms_oClass("APropTramp", &AWorldPropAnimated::ms_oClass, APropTramp::CreateTObject, APropTramp::CreateTObjectInPlace,
+                       APropTramp::InitialiseClass, APropTramp::DeinitialiseClass, 0x10000,
+                       sizeof(APropTramp), 16);

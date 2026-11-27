@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropBubblePlatform {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x26c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropBubblePlatform, APropPlatform, 0x10000, 16);
+class APropBubblePlatform : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropBubblePlatform() __asm__("fn_7F14C0B0");
+
+    TUINT8 m_aUnk[0x254];
+};
+
+TClass *APropBubblePlatform::GetClass() const { return &ms_oClass; }
+TObject *APropBubblePlatform::CreateTObject() { return new APropBubblePlatform(); }
+TObject *APropBubblePlatform::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropBubblePlatform(); }
+void APropBubblePlatform::InitialiseClass() {}
+void APropBubblePlatform::DeinitialiseClass() {}
+TClass APropBubblePlatform::ms_oClass("APropBubblePlatform", &APropPlatform::ms_oClass, APropBubblePlatform::CreateTObject, APropBubblePlatform::CreateTObjectInPlace,
+                       APropBubblePlatform::InitialiseClass, APropBubblePlatform::DeinitialiseClass, 0x10000,
+                       sizeof(APropBubblePlatform), 16);

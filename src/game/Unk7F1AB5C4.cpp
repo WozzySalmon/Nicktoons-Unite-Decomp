@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AWaypointEntity {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xdc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AWaypointEntity, ANTWorldEntity, 0x10000, 16);
+class AWaypointEntity : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AWaypointEntity() __asm__("fn_7F1AB65C");
+
+    TUINT8 m_aUnk[0xc4];
+};
+
+TClass *AWaypointEntity::GetClass() const { return &ms_oClass; }
+TObject *AWaypointEntity::CreateTObject() { return new AWaypointEntity(); }
+TObject *AWaypointEntity::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AWaypointEntity(); }
+void AWaypointEntity::InitialiseClass() {}
+void AWaypointEntity::DeinitialiseClass() {}
+TClass AWaypointEntity::ms_oClass("AWaypointEntity", &ANTWorldEntity::ms_oClass, AWaypointEntity::CreateTObject, AWaypointEntity::CreateTObjectInPlace,
+                       AWaypointEntity::InitialiseClass, AWaypointEntity::DeinitialiseClass, 0x10000,
+                       sizeof(AWaypointEntity), 16);

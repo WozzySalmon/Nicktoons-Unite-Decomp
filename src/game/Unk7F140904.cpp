@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropDoorManual {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x19c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropDoorManual, APropDoorToggle, 0x10000, 16);
+class APropDoorManual : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropDoorManual() __asm__("fn_7F14099C");
+
+    TUINT8 m_aUnk[0x184];
+};
+
+TClass *APropDoorManual::GetClass() const { return &ms_oClass; }
+TObject *APropDoorManual::CreateTObject() { return new APropDoorManual(); }
+TObject *APropDoorManual::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropDoorManual(); }
+void APropDoorManual::InitialiseClass() {}
+void APropDoorManual::DeinitialiseClass() {}
+TClass APropDoorManual::ms_oClass("APropDoorManual", &APropDoorToggle::ms_oClass, APropDoorManual::CreateTObject, APropDoorManual::CreateTObjectInPlace,
+                       APropDoorManual::InitialiseClass, APropDoorManual::DeinitialiseClass, 0x10000,
+                       sizeof(APropDoorManual), 16);

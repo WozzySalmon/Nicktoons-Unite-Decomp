@@ -115,33 +115,39 @@ def build_dtor_map():
                 DTORS[c["obj"]] = hits[0]
 
 
-CREATE_SHAPE = [
-    r"stwu r1, -0x8\(r1\)", r"mflr r0", r"stw r0, 0xc\(r1\)", None, None, None, None,
-    r"bl TMalloc__FUiPQ27TMemory8MemBlockPCci", r"bl (\S+)", r"lwz r0, 0xc\(r1\)", r"mtlr r0",
-    r"addi r1, r1, 0x8", r"blr",
-]
-IN_PLACE_SHAPE = [
-    r"stwu r1, -0x8\(r1\)", r"mflr r0", r"stw r0, 0xc\(r1\)", r"mr\. r3, r3", r"beq \S+",
-    r"bl (\S+)", r"lwz r0, 0xc\(r1\)", r"mtlr r0", r"addi r1, r1, 0x8", r"blr",
-]
+PROLOGUE = r"stwu r1, -0x8\(r1\)\|mflr r0\|stw r0, 0xc\(r1\)\|"
+EPILOGUE = r"lwz r0, 0xc\(r1\)\|mtlr r0\|addi r1, r1, 0x8\|blr"
+CREATE_RE = re.compile(
+    PROLOGUE + r"(?P<li>(?:li r[3-6], [^|]+\|){4})bl TMalloc__FUiPQ27TMemory8MemBlockPCci\|"
+    r"(?P<arg>li r4, 0x0\|)?bl (?P<ctor>[^|]+)\|"
+    r"(?:mr\. r3, r3\|li r0, 0x0\|beq [^|]+\|addi r0, r3, (?P<off>0x[0-9a-f]+)\|mr r3, r0\|)?" + EPILOGUE)
+IN_PLACE_RE = re.compile(
+    PROLOGUE + r"mr\. r3, r3\|beq [^|]+\|(?P<arg>li r4, 0x0\|)?bl (?P<ctor>[^|]+)\|"
+    r"(?:cmpwi r3, 0x0\|li r0, 0x0\|beq [^|]+\|addi r0, r3, (?P<off>0x[0-9a-f]+)\|mr r3, r0\|)?" + EPILOGUE)
 
 
 def create_ctor(create, in_place, size):
-    """The constructor (its current name) that a runtime class's create
-    functions call, when they are `new T()` and `new (p) T()` with a
-    constructor of their own (not inlined), else None."""
-    if len(create) != len(CREATE_SHAPE) or len(in_place) != len(IN_PLACE_SHAPE):
+    """How a runtime class's create functions build the object, when they are
+    `new T()` and `new (p) T()` with a constructor of their own (not inlined):
+    {"name": the constructor's current name, "arg": whether it is passed a 0
+    (a default argument), "offset": where TObject is in the class (after a
+    base class with data, the result is adjusted)}. Otherwise None."""
+    m1 = CREATE_RE.fullmatch("|".join(create))
+    m2 = IN_PLACE_RE.fullmatch("|".join(in_place))
+    if not m1 or not m2:
         return None
-    if sorted(create[3:7]) != sorted(["li r4, 0x0", "li r5, 0x0", "li r6, -0x1", f"li r3, {size:#x}"]):
+    if sorted(m1.group("li").split("|")[:-1]) != sorted(
+            ["li r4, 0x0", "li r5, 0x0", "li r6, -0x1", f"li r3, {size:#x}"]):
         return None
-    m1 = [re.fullmatch(p, i) for p, i in zip(CREATE_SHAPE, create) if p]
-    m2 = [re.fullmatch(p, i) for p, i in zip(IN_PLACE_SHAPE, in_place)]
-    if not all(m1) or not all(m2):
+    if (m1.group("ctor"), bool(m1.group("arg")), m1.group("off")) != (
+            m2.group("ctor"), bool(m2.group("arg")), m2.group("off")):
         return None
-    a, b = m1[4].group(1), m2[5].group(1)
-    if a != b or cu.target(a) is None:
+    if cu.target(m1.group("ctor")) is None:
         return None
-    return a
+    off = int(m1.group("off"), 16) if m1.group("off") else 0
+    if off % 4 or off + 4 > size:
+        return None
+    return {"name": m1.group("ctor"), "arg": bool(m1.group("arg")), "offset": off}
 
 
 def plan_class(c, fns, by_addr):
@@ -221,6 +227,8 @@ def plan(unit):
     for k in classes:
         k["dtor"] = None
         d = DTORS.get(k["obj"])
+        if k["ctor"] and k["ctor"]["offset"]:
+            continue
         if not d or not d[2] or not k["parent"]:
             continue
         callee = d[2][1]
@@ -288,6 +296,9 @@ def class_definition(k):
     if k["norun"]:
         lines += [f"TObject *{n}::CreateTObject() {{ return TNULL; }}",
                   f"TObject *{n}::CreateTObjectInPlace(void *a_pPtr) {{ return TNULL; }}"]
+    elif k["ctor"] and k["ctor"]["offset"]:
+        lines += [f"TObject *{n}::CreateTObject() {{ return new {n}(); }}",
+                  f"TObject *{n}::CreateTObjectInPlace(void *a_pPtr) {{ return new (a_pPtr) {n}(); }}"]
     elif k["ctor"]:
         # The stub class doesn't derive from TObject: hence the casts.
         lines += [f"TObject *{n}::CreateTObject() {{ return (TObject *)new {n}(); }}",
@@ -331,9 +342,17 @@ def source(p):
             lines += ["    virtual TClass *GetClass() const;", "    virtual void Delete();",
                       f"    virtual ~{parent}();"]
         lines += ["    static TClass ms_oClass;", "};", ""]
+    offsets = sorted({k["ctor"]["offset"] for k in classes if k["ctor"] and k["ctor"]["offset"]})
+    for off in offsets:
+        lines += [f"// A base class with {off:#x} bytes of data before TObject.",
+                  f"class TStubBase{off:X} {{", f"    TUINT8 m_aUnk[{off:#x}];", "};", ""]
     for k in classes:
         n = k["name"]
-        if k["dtor"]:
+        off = k["ctor"]["offset"] if k["ctor"] else 0
+        if off:
+            lines += [f"class {n} : public TStubBase{off:X}, public TObject {{", "    TDECLARE_CLASS();", ""]
+            pad = k["size"] - off - 4
+        elif k["dtor"]:
             lines += [f"class {n} : public {k['parent']} {{", "    TDECLARE_CLASS();", "",
                       "public:", f"    virtual ~{n}(){' {}' if k['dtor_inline'] else ''};", ""]
             pad = k["size"] - k["base_size"]
@@ -343,7 +362,9 @@ def source(p):
         if k["ctor"]:
             if not k["dtor"]:
                 lines += ["public:"]
-            lines += [f'    {n}() __asm__("{k["ctor"]}");', ""]
+            # (the default argument is the 0 the create functions pass)
+            arg = "TINT a_iUnk = 0" if k["ctor"]["arg"] else ""
+            lines += [f'    {n}({arg}) __asm__("{k["ctor"]["name"]}");', ""]
         if pad > 0:
             lines += [f"    TUINT8 m_aUnk[{pad:#x}];"]
         lines += ["};", ""]

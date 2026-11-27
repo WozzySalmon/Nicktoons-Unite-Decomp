@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AProjectileFleabotBossBomb {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x6c];
+// A base class with 0x8 bytes of data before TObject.
+class TStubBase8 {
+    TUINT8 m_aUnk[0x8];
 };
 
-TDEFINE_CLASS_EXTERN(AProjectileFleabotBossBomb, AProjectile, 0x10000, 16);
+class AProjectileFleabotBossBomb : public TStubBase8, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileFleabotBossBomb() __asm__("fn_7F172180");
+
+    TUINT8 m_aUnk[0x64];
+};
+
+TClass *AProjectileFleabotBossBomb::GetClass() const { return &ms_oClass; }
+TObject *AProjectileFleabotBossBomb::CreateTObject() { return new AProjectileFleabotBossBomb(); }
+TObject *AProjectileFleabotBossBomb::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AProjectileFleabotBossBomb(); }
+void AProjectileFleabotBossBomb::InitialiseClass() {}
+void AProjectileFleabotBossBomb::DeinitialiseClass() {}
+TClass AProjectileFleabotBossBomb::ms_oClass("AProjectileFleabotBossBomb", &AProjectile::ms_oClass, AProjectileFleabotBossBomb::CreateTObject, AProjectileFleabotBossBomb::CreateTObjectInPlace,
+                       AProjectileFleabotBossBomb::InitialiseClass, AProjectileFleabotBossBomb::DeinitialiseClass, 0x10000,
+                       sizeof(AProjectileFleabotBossBomb), 16);

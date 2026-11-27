@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AProjectilePopperMine {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x7c];
+// A base class with 0x8 bytes of data before TObject.
+class TStubBase8 {
+    TUINT8 m_aUnk[0x8];
 };
 
-TDEFINE_CLASS_EXTERN(AProjectilePopperMine, AProjectile, 0x10000, 16);
+class AProjectilePopperMine : public TStubBase8, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AProjectilePopperMine() __asm__("fn_7F187640");
+
+    TUINT8 m_aUnk[0x74];
+};
+
+TClass *AProjectilePopperMine::GetClass() const { return &ms_oClass; }
+TObject *AProjectilePopperMine::CreateTObject() { return new AProjectilePopperMine(); }
+TObject *AProjectilePopperMine::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AProjectilePopperMine(); }
+void AProjectilePopperMine::InitialiseClass() {}
+void AProjectilePopperMine::DeinitialiseClass() {}
+TClass AProjectilePopperMine::ms_oClass("AProjectilePopperMine", &AProjectile::ms_oClass, AProjectilePopperMine::CreateTObject, AProjectilePopperMine::CreateTObjectInPlace,
+                       AProjectilePopperMine::InitialiseClass, AProjectilePopperMine::DeinitialiseClass, 0x10000,
+                       sizeof(AProjectilePopperMine), 16);

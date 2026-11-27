@@ -7,10 +7,25 @@
 #include <new>
 #include "toshi/TObject.h"
 
-class ANamedAnimationSet {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x24];
+// A base class with 0x4 bytes of data before TObject.
+class TStubBase4 {
+    TUINT8 m_aUnk[0x4];
 };
 
-TDEFINE_CLASS_EXTERN(ANamedAnimationSet, TObject, 0x10000, 4);
+class ANamedAnimationSet : public TStubBase4, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ANamedAnimationSet() __asm__("fn_7F023984");
+
+    TUINT8 m_aUnk[0x20];
+};
+
+TClass *ANamedAnimationSet::GetClass() const { return &ms_oClass; }
+TObject *ANamedAnimationSet::CreateTObject() { return new ANamedAnimationSet(); }
+TObject *ANamedAnimationSet::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ANamedAnimationSet(); }
+void ANamedAnimationSet::InitialiseClass() {}
+void ANamedAnimationSet::DeinitialiseClass() {}
+TClass ANamedAnimationSet::ms_oClass("ANamedAnimationSet", &TObject::ms_oClass, ANamedAnimationSet::CreateTObject, ANamedAnimationSet::CreateTObjectInPlace,
+                       ANamedAnimationSet::InitialiseClass, ANamedAnimationSet::DeinitialiseClass, 0x10000,
+                       sizeof(ANamedAnimationSet), 4);

@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ACrystalFireCrack {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x18c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(ACrystalFireCrack, ACrystal, 0x10000, 16);
+class ACrystalFireCrack : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ACrystalFireCrack() __asm__("fn_7F1FB168");
+
+    TUINT8 m_aUnk[0x174];
+};
+
+TClass *ACrystalFireCrack::GetClass() const { return &ms_oClass; }
+TObject *ACrystalFireCrack::CreateTObject() { return new ACrystalFireCrack(); }
+TObject *ACrystalFireCrack::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ACrystalFireCrack(); }
+void ACrystalFireCrack::InitialiseClass() {}
+void ACrystalFireCrack::DeinitialiseClass() {}
+TClass ACrystalFireCrack::ms_oClass("ACrystalFireCrack", &ACrystal::ms_oClass, ACrystalFireCrack::CreateTObject, ACrystalFireCrack::CreateTObjectInPlace,
+                       ACrystalFireCrack::InitialiseClass, ACrystalFireCrack::DeinitialiseClass, 0x10000,
+                       sizeof(ACrystalFireCrack), 16);

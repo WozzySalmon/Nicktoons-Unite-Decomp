@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AProjectileFreezeRay {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x47c];
+// A base class with 0x8 bytes of data before TObject.
+class TStubBase8 {
+    TUINT8 m_aUnk[0x8];
 };
 
-TDEFINE_CLASS_EXTERN(AProjectileFreezeRay, AProjectile, 0x10000, 16);
+class AProjectileFreezeRay : public TStubBase8, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileFreezeRay() __asm__("fn_7F182190");
+
+    TUINT8 m_aUnk[0x474];
+};
+
+TClass *AProjectileFreezeRay::GetClass() const { return &ms_oClass; }
+TObject *AProjectileFreezeRay::CreateTObject() { return new AProjectileFreezeRay(); }
+TObject *AProjectileFreezeRay::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AProjectileFreezeRay(); }
+void AProjectileFreezeRay::InitialiseClass() {}
+void AProjectileFreezeRay::DeinitialiseClass() {}
+TClass AProjectileFreezeRay::ms_oClass("AProjectileFreezeRay", &AProjectile::ms_oClass, AProjectileFreezeRay::CreateTObject, AProjectileFreezeRay::CreateTObjectInPlace,
+                       AProjectileFreezeRay::InitialiseClass, AProjectileFreezeRay::DeinitialiseClass, 0x10000,
+                       sizeof(AProjectileFreezeRay), 16);

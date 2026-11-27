@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ATriggerCounter {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x3cc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(ATriggerCounter, ANTWorldEntity, 0x10000, 16);
+class ATriggerCounter : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ATriggerCounter() __asm__("fn_7F155C68");
+
+    TUINT8 m_aUnk[0x3b4];
+};
+
+TClass *ATriggerCounter::GetClass() const { return &ms_oClass; }
+TObject *ATriggerCounter::CreateTObject() { return new ATriggerCounter(); }
+TObject *ATriggerCounter::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ATriggerCounter(); }
+void ATriggerCounter::InitialiseClass() {}
+void ATriggerCounter::DeinitialiseClass() {}
+TClass ATriggerCounter::ms_oClass("ATriggerCounter", &ANTWorldEntity::ms_oClass, ATriggerCounter::CreateTObject, ATriggerCounter::CreateTObjectInPlace,
+                       ATriggerCounter::InitialiseClass, ATriggerCounter::DeinitialiseClass, 0x10000,
+                       sizeof(ATriggerCounter), 16);

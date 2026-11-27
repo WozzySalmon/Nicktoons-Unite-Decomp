@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropTriggerTogether {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x10c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropTriggerTogether, APropTrigger, 0x10000, 16);
+class APropTriggerTogether : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropTriggerTogether() __asm__("fn_7F15552C");
+
+    TUINT8 m_aUnk[0xf4];
+};
+
+TClass *APropTriggerTogether::GetClass() const { return &ms_oClass; }
+TObject *APropTriggerTogether::CreateTObject() { return new APropTriggerTogether(); }
+TObject *APropTriggerTogether::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropTriggerTogether(); }
+void APropTriggerTogether::InitialiseClass() {}
+void APropTriggerTogether::DeinitialiseClass() {}
+TClass APropTriggerTogether::ms_oClass("APropTriggerTogether", &APropTrigger::ms_oClass, APropTriggerTogether::CreateTObject, APropTriggerTogether::CreateTObjectInPlace,
+                       APropTriggerTogether::InitialiseClass, APropTriggerTogether::DeinitialiseClass, 0x10000,
+                       sizeof(APropTriggerTogether), 16);

@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APickupInvulnerability {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x2fc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APickupInvulnerability, APickupSphere, 0x10000, 16);
+class APickupInvulnerability : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APickupInvulnerability() __asm__("fn_7F143DF0");
+
+    TUINT8 m_aUnk[0x2e4];
+};
+
+TClass *APickupInvulnerability::GetClass() const { return &ms_oClass; }
+TObject *APickupInvulnerability::CreateTObject() { return new APickupInvulnerability(); }
+TObject *APickupInvulnerability::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APickupInvulnerability(); }
+void APickupInvulnerability::InitialiseClass() {}
+void APickupInvulnerability::DeinitialiseClass() {}
+TClass APickupInvulnerability::ms_oClass("APickupInvulnerability", &APickupSphere::ms_oClass, APickupInvulnerability::CreateTObject, APickupInvulnerability::CreateTObjectInPlace,
+                       APickupInvulnerability::InitialiseClass, APickupInvulnerability::DeinitialiseClass, 0x10000,
+                       sizeof(APickupInvulnerability), 16);

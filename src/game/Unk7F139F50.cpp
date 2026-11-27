@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropTransporter {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xfc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropTransporter, ANTWorldEntity, 0x10000, 16);
+class APropTransporter : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropTransporter() __asm__("fn_7F139FE8");
+
+    TUINT8 m_aUnk[0xe4];
+};
+
+TClass *APropTransporter::GetClass() const { return &ms_oClass; }
+TObject *APropTransporter::CreateTObject() { return new APropTransporter(); }
+TObject *APropTransporter::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropTransporter(); }
+void APropTransporter::InitialiseClass() {}
+void APropTransporter::DeinitialiseClass() {}
+TClass APropTransporter::ms_oClass("APropTransporter", &ANTWorldEntity::ms_oClass, APropTransporter::CreateTObject, APropTransporter::CreateTObjectInPlace,
+                       APropTransporter::InitialiseClass, APropTransporter::DeinitialiseClass, 0x10000,
+                       sizeof(APropTransporter), 16);

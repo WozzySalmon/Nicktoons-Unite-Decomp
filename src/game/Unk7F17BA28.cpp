@@ -7,10 +7,25 @@
 #include <new>
 #include "toshi/TObject.h"
 
-class AProjectileDoodleBob {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xbc];
+// A base class with 0x8 bytes of data before TObject.
+class TStubBase8 {
+    TUINT8 m_aUnk[0x8];
 };
 
-TDEFINE_CLASS_EXTERN(AProjectileDoodleBob, TObject, 0x10000, 16);
+class AProjectileDoodleBob : public TStubBase8, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileDoodleBob() __asm__("fn_7F17BAC0");
+
+    TUINT8 m_aUnk[0xb4];
+};
+
+TClass *AProjectileDoodleBob::GetClass() const { return &ms_oClass; }
+TObject *AProjectileDoodleBob::CreateTObject() { return new AProjectileDoodleBob(); }
+TObject *AProjectileDoodleBob::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AProjectileDoodleBob(); }
+void AProjectileDoodleBob::InitialiseClass() {}
+void AProjectileDoodleBob::DeinitialiseClass() {}
+TClass AProjectileDoodleBob::ms_oClass("AProjectileDoodleBob", &TObject::ms_oClass, AProjectileDoodleBob::CreateTObject, AProjectileDoodleBob::CreateTObjectInPlace,
+                       AProjectileDoodleBob::InitialiseClass, AProjectileDoodleBob::DeinitialiseClass, 0x10000,
+                       sizeof(AProjectileDoodleBob), 16);

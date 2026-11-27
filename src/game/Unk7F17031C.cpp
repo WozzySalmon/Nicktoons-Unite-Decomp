@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AProjectileCrockerSpawnGrunt {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x9c];
+// A base class with 0x8 bytes of data before TObject.
+class TStubBase8 {
+    TUINT8 m_aUnk[0x8];
 };
 
-TDEFINE_CLASS_EXTERN(AProjectileCrockerSpawnGrunt, AProjectile, 0x10000, 16);
+class AProjectileCrockerSpawnGrunt : public TStubBase8, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileCrockerSpawnGrunt() __asm__("fn_7F1703B4");
+
+    TUINT8 m_aUnk[0x94];
+};
+
+TClass *AProjectileCrockerSpawnGrunt::GetClass() const { return &ms_oClass; }
+TObject *AProjectileCrockerSpawnGrunt::CreateTObject() { return new AProjectileCrockerSpawnGrunt(); }
+TObject *AProjectileCrockerSpawnGrunt::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AProjectileCrockerSpawnGrunt(); }
+void AProjectileCrockerSpawnGrunt::InitialiseClass() {}
+void AProjectileCrockerSpawnGrunt::DeinitialiseClass() {}
+TClass AProjectileCrockerSpawnGrunt::ms_oClass("AProjectileCrockerSpawnGrunt", &AProjectile::ms_oClass, AProjectileCrockerSpawnGrunt::CreateTObject, AProjectileCrockerSpawnGrunt::CreateTObjectInPlace,
+                       AProjectileCrockerSpawnGrunt::InitialiseClass, AProjectileCrockerSpawnGrunt::DeinitialiseClass, 0x10000,
+                       sizeof(AProjectileCrockerSpawnGrunt), 16);

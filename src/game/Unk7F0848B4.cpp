@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ANTWorldEntityAnimated {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x14c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(ANTWorldEntityAnimated, ANTWorldEntity, 0x10000, 16);
+class ANTWorldEntityAnimated : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ANTWorldEntityAnimated() __asm__("fn_7F084BA4");
+
+    TUINT8 m_aUnk[0x134];
+};
+
+TClass *ANTWorldEntityAnimated::GetClass() const { return &ms_oClass; }
+TObject *ANTWorldEntityAnimated::CreateTObject() { return new ANTWorldEntityAnimated(); }
+TObject *ANTWorldEntityAnimated::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ANTWorldEntityAnimated(); }
+void ANTWorldEntityAnimated::InitialiseClass() {}
+void ANTWorldEntityAnimated::DeinitialiseClass() {}
+TClass ANTWorldEntityAnimated::ms_oClass("ANTWorldEntityAnimated", &ANTWorldEntity::ms_oClass, ANTWorldEntityAnimated::CreateTObject, ANTWorldEntityAnimated::CreateTObjectInPlace,
+                       ANTWorldEntityAnimated::InitialiseClass, ANTWorldEntityAnimated::DeinitialiseClass, 0x10000,
+                       sizeof(ANTWorldEntityAnimated), 16);

@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropDoorToggle {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x19c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropDoorToggle, APropDoor, 0x10000, 16);
+class APropDoorToggle : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropDoorToggle() __asm__("fn_7F140C20");
+
+    TUINT8 m_aUnk[0x184];
+};
+
+TClass *APropDoorToggle::GetClass() const { return &ms_oClass; }
+TObject *APropDoorToggle::CreateTObject() { return new APropDoorToggle(); }
+TObject *APropDoorToggle::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropDoorToggle(); }
+void APropDoorToggle::InitialiseClass() {}
+void APropDoorToggle::DeinitialiseClass() {}
+TClass APropDoorToggle::ms_oClass("APropDoorToggle", &APropDoor::ms_oClass, APropDoorToggle::CreateTObject, APropDoorToggle::CreateTObjectInPlace,
+                       APropDoorToggle::InitialiseClass, APropDoorToggle::DeinitialiseClass, 0x10000,
+                       sizeof(APropDoorToggle), 16);

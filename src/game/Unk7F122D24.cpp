@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AFxTorch {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xec];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AFxTorch, ANTWorldEntity, 0x10000, 16);
+class AFxTorch : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AFxTorch() __asm__("fn_7F122DBC");
+
+    TUINT8 m_aUnk[0xd4];
+};
+
+TClass *AFxTorch::GetClass() const { return &ms_oClass; }
+TObject *AFxTorch::CreateTObject() { return new AFxTorch(); }
+TObject *AFxTorch::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AFxTorch(); }
+void AFxTorch::InitialiseClass() {}
+void AFxTorch::DeinitialiseClass() {}
+TClass AFxTorch::ms_oClass("AFxTorch", &ANTWorldEntity::ms_oClass, AFxTorch::CreateTObject, AFxTorch::CreateTObjectInPlace,
+                       AFxTorch::InitialiseClass, AFxTorch::DeinitialiseClass, 0x10000,
+                       sizeof(AFxTorch), 16);

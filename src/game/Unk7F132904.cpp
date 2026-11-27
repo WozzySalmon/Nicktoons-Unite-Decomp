@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropPortal {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x19c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropPortal, AWorldPropAnimated, 0x10000, 16);
+class APropPortal : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropPortal() __asm__("fn_7F13299C");
+
+    TUINT8 m_aUnk[0x184];
+};
+
+TClass *APropPortal::GetClass() const { return &ms_oClass; }
+TObject *APropPortal::CreateTObject() { return new APropPortal(); }
+TObject *APropPortal::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropPortal(); }
+void APropPortal::InitialiseClass() {}
+void APropPortal::DeinitialiseClass() {}
+TClass APropPortal::ms_oClass("APropPortal", &AWorldPropAnimated::ms_oClass, APropPortal::CreateTObject, APropPortal::CreateTObjectInPlace,
+                       APropPortal::InitialiseClass, APropPortal::DeinitialiseClass, 0x10000,
+                       sizeof(APropPortal), 16);

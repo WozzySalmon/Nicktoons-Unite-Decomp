@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AJackFenton {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x44c];
+// A base class with 0x28 bytes of data before TObject.
+class TStubBase28 {
+    TUINT8 m_aUnk[0x28];
 };
 
-TDEFINE_CLASS_EXTERN(AJackFenton, AEnemy, 0x10000, 16);
+class AJackFenton : public TStubBase28, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AJackFenton() __asm__("fn_7F0F8FC0");
+
+    TUINT8 m_aUnk[0x424];
+};
+
+TClass *AJackFenton::GetClass() const { return &ms_oClass; }
+TObject *AJackFenton::CreateTObject() { return new AJackFenton(); }
+TObject *AJackFenton::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AJackFenton(); }
+void AJackFenton::InitialiseClass() {}
+void AJackFenton::DeinitialiseClass() {}
+TClass AJackFenton::ms_oClass("AJackFenton", &AEnemy::ms_oClass, AJackFenton::CreateTObject, AJackFenton::CreateTObjectInPlace,
+                       AJackFenton::InitialiseClass, AJackFenton::DeinitialiseClass, 0x10000,
+                       sizeof(AJackFenton), 16);

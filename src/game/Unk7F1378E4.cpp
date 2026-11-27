@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropSoundEmitter {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xec];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropSoundEmitter, ANTWorldEntity, 0x10000, 16);
+class APropSoundEmitter : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropSoundEmitter() __asm__("fn_7F13797C");
+
+    TUINT8 m_aUnk[0xd4];
+};
+
+TClass *APropSoundEmitter::GetClass() const { return &ms_oClass; }
+TObject *APropSoundEmitter::CreateTObject() { return new APropSoundEmitter(); }
+TObject *APropSoundEmitter::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropSoundEmitter(); }
+void APropSoundEmitter::InitialiseClass() {}
+void APropSoundEmitter::DeinitialiseClass() {}
+TClass APropSoundEmitter::ms_oClass("APropSoundEmitter", &ANTWorldEntity::ms_oClass, APropSoundEmitter::CreateTObject, APropSoundEmitter::CreateTObjectInPlace,
+                       APropSoundEmitter::InitialiseClass, APropSoundEmitter::DeinitialiseClass, 0x10000,
+                       sizeof(APropSoundEmitter), 16);

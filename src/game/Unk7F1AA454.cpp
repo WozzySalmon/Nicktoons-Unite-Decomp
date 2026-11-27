@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AMusicTrigger {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x10c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AMusicTrigger, APropTrigger, 0x0, 16);
+class AMusicTrigger : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AMusicTrigger() __asm__("fn_7F1AA4EC");
+
+    TUINT8 m_aUnk[0xf4];
+};
+
+TClass *AMusicTrigger::GetClass() const { return &ms_oClass; }
+TObject *AMusicTrigger::CreateTObject() { return new AMusicTrigger(); }
+TObject *AMusicTrigger::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AMusicTrigger(); }
+void AMusicTrigger::InitialiseClass() {}
+void AMusicTrigger::DeinitialiseClass() {}
+TClass AMusicTrigger::ms_oClass("AMusicTrigger", &APropTrigger::ms_oClass, AMusicTrigger::CreateTObject, AMusicTrigger::CreateTObjectInPlace,
+                       AMusicTrigger::InitialiseClass, AMusicTrigger::DeinitialiseClass, 0x0,
+                       sizeof(AMusicTrigger), 16);

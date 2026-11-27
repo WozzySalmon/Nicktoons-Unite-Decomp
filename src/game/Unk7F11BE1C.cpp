@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ACalamitousTurret {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x15c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(ACalamitousTurret, ANTWorldEntityAnimated, 0x10000, 16);
+class ACalamitousTurret : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ACalamitousTurret() __asm__("fn_7F11BEB4");
+
+    TUINT8 m_aUnk[0x144];
+};
+
+TClass *ACalamitousTurret::GetClass() const { return &ms_oClass; }
+TObject *ACalamitousTurret::CreateTObject() { return new ACalamitousTurret(); }
+TObject *ACalamitousTurret::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ACalamitousTurret(); }
+void ACalamitousTurret::InitialiseClass() {}
+void ACalamitousTurret::DeinitialiseClass() {}
+TClass ACalamitousTurret::ms_oClass("ACalamitousTurret", &ANTWorldEntityAnimated::ms_oClass, ACalamitousTurret::CreateTObject, ACalamitousTurret::CreateTObjectInPlace,
+                       ACalamitousTurret::InitialiseClass, ACalamitousTurret::DeinitialiseClass, 0x10000,
+                       sizeof(ACalamitousTurret), 16);

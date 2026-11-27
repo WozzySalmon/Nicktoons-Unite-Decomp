@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropTravelator {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x16c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropTravelator, APropTrigger, 0x10000, 16);
+class APropTravelator : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropTravelator() __asm__("fn_7F152354");
+
+    TUINT8 m_aUnk[0x154];
+};
+
+TClass *APropTravelator::GetClass() const { return &ms_oClass; }
+TObject *APropTravelator::CreateTObject() { return new APropTravelator(); }
+TObject *APropTravelator::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropTravelator(); }
+void APropTravelator::InitialiseClass() {}
+void APropTravelator::DeinitialiseClass() {}
+TClass APropTravelator::ms_oClass("APropTravelator", &APropTrigger::ms_oClass, APropTravelator::CreateTObject, APropTravelator::CreateTObjectInPlace,
+                       APropTravelator::InitialiseClass, APropTravelator::DeinitialiseClass, 0x10000,
+                       sizeof(APropTravelator), 16);

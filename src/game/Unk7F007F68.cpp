@@ -21,9 +21,18 @@ class AFrontEndPreLevelMovieState : public AFrontEndState {
 public:
     virtual ~AFrontEndPreLevelMovieState();
 
+    AFrontEndPreLevelMovieState(TINT a_iUnk = 0) __asm__("fn_7F007FE0");
+
     TUINT8 m_aUnk[0x6c];
 };
 
-TDEFINE_CLASS_EXTERN(AFrontEndPreLevelMovieState, AFrontEndState, 0x10000, 4);
+TClass *AFrontEndPreLevelMovieState::GetClass() const { return &ms_oClass; }
+TObject *AFrontEndPreLevelMovieState::CreateTObject() { return (TObject *)new AFrontEndPreLevelMovieState(); }
+TObject *AFrontEndPreLevelMovieState::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AFrontEndPreLevelMovieState(); }
+void AFrontEndPreLevelMovieState::InitialiseClass() {}
+void AFrontEndPreLevelMovieState::DeinitialiseClass() {}
+TClass AFrontEndPreLevelMovieState::ms_oClass("AFrontEndPreLevelMovieState", &AFrontEndState::ms_oClass, AFrontEndPreLevelMovieState::CreateTObject, AFrontEndPreLevelMovieState::CreateTObjectInPlace,
+                       AFrontEndPreLevelMovieState::InitialiseClass, AFrontEndPreLevelMovieState::DeinitialiseClass, 0x10000,
+                       sizeof(AFrontEndPreLevelMovieState), 4);
 
 AFrontEndPreLevelMovieState::~AFrontEndPreLevelMovieState() {}

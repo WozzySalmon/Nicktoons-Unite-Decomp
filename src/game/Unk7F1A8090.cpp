@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AGorilla {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x2fc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AGorilla, AFriendEntity, 0x10000, 16);
+class AGorilla : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AGorilla() __asm__("fn_7F1A8128");
+
+    TUINT8 m_aUnk[0x2e4];
+};
+
+TClass *AGorilla::GetClass() const { return &ms_oClass; }
+TObject *AGorilla::CreateTObject() { return new AGorilla(); }
+TObject *AGorilla::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AGorilla(); }
+void AGorilla::InitialiseClass() {}
+void AGorilla::DeinitialiseClass() {}
+TClass AGorilla::ms_oClass("AGorilla", &AFriendEntity::ms_oClass, AGorilla::CreateTObject, AGorilla::CreateTObjectInPlace,
+                       AGorilla::InitialiseClass, AGorilla::DeinitialiseClass, 0x10000,
+                       sizeof(AGorilla), 16);

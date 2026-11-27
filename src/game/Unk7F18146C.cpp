@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AProjectileFleabotBomb {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x6c];
+// A base class with 0x8 bytes of data before TObject.
+class TStubBase8 {
+    TUINT8 m_aUnk[0x8];
 };
 
-TDEFINE_CLASS_EXTERN(AProjectileFleabotBomb, AProjectile, 0x10000, 16);
+class AProjectileFleabotBomb : public TStubBase8, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileFleabotBomb() __asm__("fn_7F181504");
+
+    TUINT8 m_aUnk[0x64];
+};
+
+TClass *AProjectileFleabotBomb::GetClass() const { return &ms_oClass; }
+TObject *AProjectileFleabotBomb::CreateTObject() { return new AProjectileFleabotBomb(); }
+TObject *AProjectileFleabotBomb::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AProjectileFleabotBomb(); }
+void AProjectileFleabotBomb::InitialiseClass() {}
+void AProjectileFleabotBomb::DeinitialiseClass() {}
+TClass AProjectileFleabotBomb::ms_oClass("AProjectileFleabotBomb", &AProjectile::ms_oClass, AProjectileFleabotBomb::CreateTObject, AProjectileFleabotBomb::CreateTObjectInPlace,
+                       AProjectileFleabotBomb::InitialiseClass, AProjectileFleabotBomb::DeinitialiseClass, 0x10000,
+                       sizeof(AProjectileFleabotBomb), 16);

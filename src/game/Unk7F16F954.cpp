@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AProjectileCrockerSeekerMissile {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x6c];
+// A base class with 0x8 bytes of data before TObject.
+class TStubBase8 {
+    TUINT8 m_aUnk[0x8];
 };
 
-TDEFINE_CLASS_EXTERN(AProjectileCrockerSeekerMissile, AProjectile, 0x10000, 16);
+class AProjectileCrockerSeekerMissile : public TStubBase8, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileCrockerSeekerMissile() __asm__("fn_7F16F9EC");
+
+    TUINT8 m_aUnk[0x64];
+};
+
+TClass *AProjectileCrockerSeekerMissile::GetClass() const { return &ms_oClass; }
+TObject *AProjectileCrockerSeekerMissile::CreateTObject() { return new AProjectileCrockerSeekerMissile(); }
+TObject *AProjectileCrockerSeekerMissile::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AProjectileCrockerSeekerMissile(); }
+void AProjectileCrockerSeekerMissile::InitialiseClass() {}
+void AProjectileCrockerSeekerMissile::DeinitialiseClass() {}
+TClass AProjectileCrockerSeekerMissile::ms_oClass("AProjectileCrockerSeekerMissile", &AProjectile::ms_oClass, AProjectileCrockerSeekerMissile::CreateTObject, AProjectileCrockerSeekerMissile::CreateTObjectInPlace,
+                       AProjectileCrockerSeekerMissile::InitialiseClass, AProjectileCrockerSeekerMissile::DeinitialiseClass, 0x10000,
+                       sizeof(AProjectileCrockerSeekerMissile), 16);

@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AJimmy {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x56c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AJimmy, APlayerEntity, 0x10000, 16);
+class AJimmy : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AJimmy() __asm__("fn_7F095C78");
+
+    TUINT8 m_aUnk[0x554];
+};
+
+TClass *AJimmy::GetClass() const { return &ms_oClass; }
+TObject *AJimmy::CreateTObject() { return new AJimmy(); }
+TObject *AJimmy::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AJimmy(); }
+void AJimmy::InitialiseClass() {}
+void AJimmy::DeinitialiseClass() {}
+TClass AJimmy::ms_oClass("AJimmy", &APlayerEntity::ms_oClass, AJimmy::CreateTObject, AJimmy::CreateTObjectInPlace,
+                       AJimmy::InitialiseClass, AJimmy::DeinitialiseClass, 0x10000,
+                       sizeof(AJimmy), 16);

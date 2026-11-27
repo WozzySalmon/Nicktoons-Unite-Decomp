@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AProjectileAirBlastVortex {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x16c];
+// A base class with 0x8 bytes of data before TObject.
+class TStubBase8 {
+    TUINT8 m_aUnk[0x8];
 };
 
-TDEFINE_CLASS_EXTERN(AProjectileAirBlastVortex, AProjectile, 0x10000, 16);
+class AProjectileAirBlastVortex : public TStubBase8, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileAirBlastVortex() __asm__("fn_7F1798F4");
+
+    TUINT8 m_aUnk[0x164];
+};
+
+TClass *AProjectileAirBlastVortex::GetClass() const { return &ms_oClass; }
+TObject *AProjectileAirBlastVortex::CreateTObject() { return new AProjectileAirBlastVortex(); }
+TObject *AProjectileAirBlastVortex::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AProjectileAirBlastVortex(); }
+void AProjectileAirBlastVortex::InitialiseClass() {}
+void AProjectileAirBlastVortex::DeinitialiseClass() {}
+TClass AProjectileAirBlastVortex::ms_oClass("AProjectileAirBlastVortex", &AProjectile::ms_oClass, AProjectileAirBlastVortex::CreateTObject, AProjectileAirBlastVortex::CreateTObjectInPlace,
+                       AProjectileAirBlastVortex::InitialiseClass, AProjectileAirBlastVortex::DeinitialiseClass, 0x10000,
+                       sizeof(AProjectileAirBlastVortex), 16);

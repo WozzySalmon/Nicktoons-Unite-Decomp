@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AProjectileWaterBomb {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x6c];
+// A base class with 0x8 bytes of data before TObject.
+class TStubBase8 {
+    TUINT8 m_aUnk[0x8];
 };
 
-TDEFINE_CLASS_EXTERN(AProjectileWaterBomb, AProjectile, 0x10000, 16);
+class AProjectileWaterBomb : public TStubBase8, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileWaterBomb() __asm__("fn_7F1754F8");
+
+    TUINT8 m_aUnk[0x64];
+};
+
+TClass *AProjectileWaterBomb::GetClass() const { return &ms_oClass; }
+TObject *AProjectileWaterBomb::CreateTObject() { return new AProjectileWaterBomb(); }
+TObject *AProjectileWaterBomb::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AProjectileWaterBomb(); }
+void AProjectileWaterBomb::InitialiseClass() {}
+void AProjectileWaterBomb::DeinitialiseClass() {}
+TClass AProjectileWaterBomb::ms_oClass("AProjectileWaterBomb", &AProjectile::ms_oClass, AProjectileWaterBomb::CreateTObject, AProjectileWaterBomb::CreateTObjectInPlace,
+                       AProjectileWaterBomb::InitialiseClass, AProjectileWaterBomb::DeinitialiseClass, 0x10000,
+                       sizeof(AProjectileWaterBomb), 16);

@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AProjectileGhostRageVortex {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x6c];
+// A base class with 0x8 bytes of data before TObject.
+class TStubBase8 {
+    TUINT8 m_aUnk[0x8];
 };
 
-TDEFINE_CLASS_EXTERN(AProjectileGhostRageVortex, AProjectile, 0x10000, 16);
+class AProjectileGhostRageVortex : public TStubBase8, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileGhostRageVortex() __asm__("fn_7F184E74");
+
+    TUINT8 m_aUnk[0x64];
+};
+
+TClass *AProjectileGhostRageVortex::GetClass() const { return &ms_oClass; }
+TObject *AProjectileGhostRageVortex::CreateTObject() { return new AProjectileGhostRageVortex(); }
+TObject *AProjectileGhostRageVortex::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AProjectileGhostRageVortex(); }
+void AProjectileGhostRageVortex::InitialiseClass() {}
+void AProjectileGhostRageVortex::DeinitialiseClass() {}
+TClass AProjectileGhostRageVortex::ms_oClass("AProjectileGhostRageVortex", &AProjectile::ms_oClass, AProjectileGhostRageVortex::CreateTObject, AProjectileGhostRageVortex::CreateTObjectInPlace,
+                       AProjectileGhostRageVortex::InitialiseClass, AProjectileGhostRageVortex::DeinitialiseClass, 0x10000,
+                       sizeof(AProjectileGhostRageVortex), 16);

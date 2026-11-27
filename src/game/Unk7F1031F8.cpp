@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APopper {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x41c];
+// A base class with 0x28 bytes of data before TObject.
+class TStubBase28 {
+    TUINT8 m_aUnk[0x28];
 };
 
-TDEFINE_CLASS_EXTERN(APopper, AEnemy, 0x10000, 16);
+class APopper : public TStubBase28, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APopper() __asm__("fn_7F103290");
+
+    TUINT8 m_aUnk[0x3f4];
+};
+
+TClass *APopper::GetClass() const { return &ms_oClass; }
+TObject *APopper::CreateTObject() { return new APopper(); }
+TObject *APopper::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APopper(); }
+void APopper::InitialiseClass() {}
+void APopper::DeinitialiseClass() {}
+TClass APopper::ms_oClass("APopper", &AEnemy::ms_oClass, APopper::CreateTObject, APopper::CreateTObjectInPlace,
+                       APopper::InitialiseClass, APopper::DeinitialiseClass, 0x10000,
+                       sizeof(APopper), 16);

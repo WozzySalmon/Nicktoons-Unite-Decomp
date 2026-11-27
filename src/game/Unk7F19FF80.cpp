@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AActorGoddard {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x4bc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AActorGoddard, AActorTokenMiniGame, 0x10000, 16);
+class AActorGoddard : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AActorGoddard() __asm__("fn_7F1A0018");
+
+    TUINT8 m_aUnk[0x4a4];
+};
+
+TClass *AActorGoddard::GetClass() const { return &ms_oClass; }
+TObject *AActorGoddard::CreateTObject() { return new AActorGoddard(); }
+TObject *AActorGoddard::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AActorGoddard(); }
+void AActorGoddard::InitialiseClass() {}
+void AActorGoddard::DeinitialiseClass() {}
+TClass AActorGoddard::ms_oClass("AActorGoddard", &AActorTokenMiniGame::ms_oClass, AActorGoddard::CreateTObject, AActorGoddard::CreateTObjectInPlace,
+                       AActorGoddard::InitialiseClass, AActorGoddard::DeinitialiseClass, 0x10000,
+                       sizeof(AActorGoddard), 16);

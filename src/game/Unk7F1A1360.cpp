@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AActorTokenMiniGame {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x4bc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AActorTokenMiniGame, AWorldPropAnimated, 0x10000, 16);
+class AActorTokenMiniGame : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AActorTokenMiniGame() __asm__("fn_7F1A13F8");
+
+    TUINT8 m_aUnk[0x4a4];
+};
+
+TClass *AActorTokenMiniGame::GetClass() const { return &ms_oClass; }
+TObject *AActorTokenMiniGame::CreateTObject() { return new AActorTokenMiniGame(); }
+TObject *AActorTokenMiniGame::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AActorTokenMiniGame(); }
+void AActorTokenMiniGame::InitialiseClass() {}
+void AActorTokenMiniGame::DeinitialiseClass() {}
+TClass AActorTokenMiniGame::ms_oClass("AActorTokenMiniGame", &AWorldPropAnimated::ms_oClass, AActorTokenMiniGame::CreateTObject, AActorTokenMiniGame::CreateTObjectInPlace,
+                       AActorTokenMiniGame::InitialiseClass, AActorTokenMiniGame::DeinitialiseClass, 0x10000,
+                       sizeof(AActorTokenMiniGame), 16);

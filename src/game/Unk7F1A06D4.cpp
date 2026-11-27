@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AActorJorgen {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x4bc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AActorJorgen, AActorTokenMiniGame, 0x10000, 16);
+class AActorJorgen : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AActorJorgen() __asm__("fn_7F1A076C");
+
+    TUINT8 m_aUnk[0x4a4];
+};
+
+TClass *AActorJorgen::GetClass() const { return &ms_oClass; }
+TObject *AActorJorgen::CreateTObject() { return new AActorJorgen(); }
+TObject *AActorJorgen::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AActorJorgen(); }
+void AActorJorgen::InitialiseClass() {}
+void AActorJorgen::DeinitialiseClass() {}
+TClass AActorJorgen::ms_oClass("AActorJorgen", &AActorTokenMiniGame::ms_oClass, AActorJorgen::CreateTObject, AActorJorgen::CreateTObjectInPlace,
+                       AActorJorgen::InitialiseClass, AActorJorgen::DeinitialiseClass, 0x10000,
+                       sizeof(AActorJorgen), 16);

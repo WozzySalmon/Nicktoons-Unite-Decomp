@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ABob {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x5bc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(ABob, APlayerEntity, 0x10000, 16);
+class ABob : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ABob() __asm__("fn_7F08B664");
+
+    TUINT8 m_aUnk[0x5a4];
+};
+
+TClass *ABob::GetClass() const { return &ms_oClass; }
+TObject *ABob::CreateTObject() { return new ABob(); }
+TObject *ABob::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ABob(); }
+void ABob::InitialiseClass() {}
+void ABob::DeinitialiseClass() {}
+TClass ABob::ms_oClass("ABob", &APlayerEntity::ms_oClass, ABob::CreateTObject, ABob::CreateTObjectInPlace,
+                       ABob::InitialiseClass, ABob::DeinitialiseClass, 0x10000,
+                       sizeof(ABob), 16);

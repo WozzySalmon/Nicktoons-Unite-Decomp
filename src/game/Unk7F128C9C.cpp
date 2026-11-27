@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropCrockerValve {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x18c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropCrockerValve, ANTWorldEntityAnimated, 0x10000, 16);
+class APropCrockerValve : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropCrockerValve() __asm__("fn_7F128D34");
+
+    TUINT8 m_aUnk[0x174];
+};
+
+TClass *APropCrockerValve::GetClass() const { return &ms_oClass; }
+TObject *APropCrockerValve::CreateTObject() { return new APropCrockerValve(); }
+TObject *APropCrockerValve::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropCrockerValve(); }
+void APropCrockerValve::InitialiseClass() {}
+void APropCrockerValve::DeinitialiseClass() {}
+TClass APropCrockerValve::ms_oClass("APropCrockerValve", &ANTWorldEntityAnimated::ms_oClass, APropCrockerValve::CreateTObject, APropCrockerValve::CreateTObjectInPlace,
+                       APropCrockerValve::InitialiseClass, APropCrockerValve::DeinitialiseClass, 0x10000,
+                       sizeof(APropCrockerValve), 16);

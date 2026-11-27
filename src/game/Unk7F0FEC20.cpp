@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AFleabotBoss {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x5ac];
+// A base class with 0x28 bytes of data before TObject.
+class TStubBase28 {
+    TUINT8 m_aUnk[0x28];
 };
 
-TDEFINE_CLASS_EXTERN(AFleabotBoss, AEnemyBoss, 0x10000, 16);
+class AFleabotBoss : public TStubBase28, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AFleabotBoss() __asm__("fn_7F0FECB8");
+
+    TUINT8 m_aUnk[0x584];
+};
+
+TClass *AFleabotBoss::GetClass() const { return &ms_oClass; }
+TObject *AFleabotBoss::CreateTObject() { return new AFleabotBoss(); }
+TObject *AFleabotBoss::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AFleabotBoss(); }
+void AFleabotBoss::InitialiseClass() {}
+void AFleabotBoss::DeinitialiseClass() {}
+TClass AFleabotBoss::ms_oClass("AFleabotBoss", &AEnemyBoss::ms_oClass, AFleabotBoss::CreateTObject, AFleabotBoss::CreateTObjectInPlace,
+                       AFleabotBoss::InitialiseClass, AFleabotBoss::DeinitialiseClass, 0x10000,
+                       sizeof(AFleabotBoss), 16);

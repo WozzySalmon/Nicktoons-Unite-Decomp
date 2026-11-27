@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APickupDamageBoost {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x41c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APickupDamageBoost, APickupSmall, 0x10000, 16);
+class APickupDamageBoost : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APickupDamageBoost() __asm__("fn_7F14304C");
+
+    TUINT8 m_aUnk[0x404];
+};
+
+TClass *APickupDamageBoost::GetClass() const { return &ms_oClass; }
+TObject *APickupDamageBoost::CreateTObject() { return new APickupDamageBoost(); }
+TObject *APickupDamageBoost::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APickupDamageBoost(); }
+void APickupDamageBoost::InitialiseClass() {}
+void APickupDamageBoost::DeinitialiseClass() {}
+TClass APickupDamageBoost::ms_oClass("APickupDamageBoost", &APickupSmall::ms_oClass, APickupDamageBoost::CreateTObject, APickupDamageBoost::CreateTObjectInPlace,
+                       APickupDamageBoost::InitialiseClass, APickupDamageBoost::DeinitialiseClass, 0x10000,
+                       sizeof(APickupDamageBoost), 16);

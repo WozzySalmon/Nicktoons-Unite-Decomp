@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ADamageBarrier {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xdc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(ADamageBarrier, ANTWorldEntity, 0x10000, 16);
+class ADamageBarrier : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ADamageBarrier() __asm__("fn_7F15DCA8");
+
+    TUINT8 m_aUnk[0xc4];
+};
+
+TClass *ADamageBarrier::GetClass() const { return &ms_oClass; }
+TObject *ADamageBarrier::CreateTObject() { return new ADamageBarrier(); }
+TObject *ADamageBarrier::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ADamageBarrier(); }
+void ADamageBarrier::InitialiseClass() {}
+void ADamageBarrier::DeinitialiseClass() {}
+TClass ADamageBarrier::ms_oClass("ADamageBarrier", &ANTWorldEntity::ms_oClass, ADamageBarrier::CreateTObject, ADamageBarrier::CreateTObjectInPlace,
+                       ADamageBarrier::InitialiseClass, ADamageBarrier::DeinitialiseClass, 0x10000,
+                       sizeof(ADamageBarrier), 16);

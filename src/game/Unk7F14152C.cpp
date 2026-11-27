@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropDoorElectric {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x1ac];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropDoorElectric, AWorldPropStatic, 0x10000, 16);
+class APropDoorElectric : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropDoorElectric() __asm__("fn_7F141AFC");
+
+    TUINT8 m_aUnk[0x194];
+};
+
+TClass *APropDoorElectric::GetClass() const { return &ms_oClass; }
+TObject *APropDoorElectric::CreateTObject() { return new APropDoorElectric(); }
+TObject *APropDoorElectric::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropDoorElectric(); }
+void APropDoorElectric::InitialiseClass() {}
+void APropDoorElectric::DeinitialiseClass() {}
+TClass APropDoorElectric::ms_oClass("APropDoorElectric", &AWorldPropStatic::ms_oClass, APropDoorElectric::CreateTObject, APropDoorElectric::CreateTObjectInPlace,
+                       APropDoorElectric::InitialiseClass, APropDoorElectric::DeinitialiseClass, 0x10000,
+                       sizeof(APropDoorElectric), 16);

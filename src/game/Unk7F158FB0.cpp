@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropSwitchTarget {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x19c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropSwitchTarget, APropSwitch, 0x10000, 16);
+class APropSwitchTarget : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropSwitchTarget() __asm__("fn_7F159048");
+
+    TUINT8 m_aUnk[0x184];
+};
+
+TClass *APropSwitchTarget::GetClass() const { return &ms_oClass; }
+TObject *APropSwitchTarget::CreateTObject() { return new APropSwitchTarget(); }
+TObject *APropSwitchTarget::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropSwitchTarget(); }
+void APropSwitchTarget::InitialiseClass() {}
+void APropSwitchTarget::DeinitialiseClass() {}
+TClass APropSwitchTarget::ms_oClass("APropSwitchTarget", &APropSwitch::ms_oClass, APropSwitchTarget::CreateTObject, APropSwitchTarget::CreateTObjectInPlace,
+                       APropSwitchTarget::InitialiseClass, APropSwitchTarget::DeinitialiseClass, 0x10000,
+                       sizeof(APropSwitchTarget), 16);

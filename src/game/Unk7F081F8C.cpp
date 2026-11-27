@@ -7,10 +7,25 @@
 #include <new>
 #include "toshi/TObject.h"
 
-class ANTWorldEntity {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xcc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(ANTWorldEntity, TObject, 0x10000, 16);
+class ANTWorldEntity : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ANTWorldEntity() __asm__("fn_7F082024");
+
+    TUINT8 m_aUnk[0xb4];
+};
+
+TClass *ANTWorldEntity::GetClass() const { return &ms_oClass; }
+TObject *ANTWorldEntity::CreateTObject() { return new ANTWorldEntity(); }
+TObject *ANTWorldEntity::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ANTWorldEntity(); }
+void ANTWorldEntity::InitialiseClass() {}
+void ANTWorldEntity::DeinitialiseClass() {}
+TClass ANTWorldEntity::ms_oClass("ANTWorldEntity", &TObject::ms_oClass, ANTWorldEntity::CreateTObject, ANTWorldEntity::CreateTObjectInPlace,
+                       ANTWorldEntity::InitialiseClass, ANTWorldEntity::DeinitialiseClass, 0x10000,
+                       sizeof(ANTWorldEntity), 16);

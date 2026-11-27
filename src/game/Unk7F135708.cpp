@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropShieldGenerator {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x1dc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropShieldGenerator, AWorldPropAnimated, 0x10000, 16);
+class APropShieldGenerator : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropShieldGenerator() __asm__("fn_7F1357A0");
+
+    TUINT8 m_aUnk[0x1c4];
+};
+
+TClass *APropShieldGenerator::GetClass() const { return &ms_oClass; }
+TObject *APropShieldGenerator::CreateTObject() { return new APropShieldGenerator(); }
+TObject *APropShieldGenerator::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropShieldGenerator(); }
+void APropShieldGenerator::InitialiseClass() {}
+void APropShieldGenerator::DeinitialiseClass() {}
+TClass APropShieldGenerator::ms_oClass("APropShieldGenerator", &AWorldPropAnimated::ms_oClass, APropShieldGenerator::CreateTObject, APropShieldGenerator::CreateTObjectInPlace,
+                       APropShieldGenerator::InitialiseClass, APropShieldGenerator::DeinitialiseClass, 0x10000,
+                       sizeof(APropShieldGenerator), 16);

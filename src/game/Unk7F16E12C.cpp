@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AProjectileCrockerPowerDrain {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x13c];
+// A base class with 0x8 bytes of data before TObject.
+class TStubBase8 {
+    TUINT8 m_aUnk[0x8];
 };
 
-TDEFINE_CLASS_EXTERN(AProjectileCrockerPowerDrain, AProjectile, 0x10000, 16);
+class AProjectileCrockerPowerDrain : public TStubBase8, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileCrockerPowerDrain() __asm__("fn_7F16E1C4");
+
+    TUINT8 m_aUnk[0x134];
+};
+
+TClass *AProjectileCrockerPowerDrain::GetClass() const { return &ms_oClass; }
+TObject *AProjectileCrockerPowerDrain::CreateTObject() { return new AProjectileCrockerPowerDrain(); }
+TObject *AProjectileCrockerPowerDrain::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AProjectileCrockerPowerDrain(); }
+void AProjectileCrockerPowerDrain::InitialiseClass() {}
+void AProjectileCrockerPowerDrain::DeinitialiseClass() {}
+TClass AProjectileCrockerPowerDrain::ms_oClass("AProjectileCrockerPowerDrain", &AProjectile::ms_oClass, AProjectileCrockerPowerDrain::CreateTObject, AProjectileCrockerPowerDrain::CreateTObjectInPlace,
+                       AProjectileCrockerPowerDrain::InitialiseClass, AProjectileCrockerPowerDrain::DeinitialiseClass, 0x10000,
+                       sizeof(AProjectileCrockerPowerDrain), 16);

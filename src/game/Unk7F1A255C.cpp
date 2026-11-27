@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AActorWanda {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x4bc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AActorWanda, AActorTokenMiniGame, 0x10000, 16);
+class AActorWanda : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AActorWanda() __asm__("fn_7F1A25F4");
+
+    TUINT8 m_aUnk[0x4a4];
+};
+
+TClass *AActorWanda::GetClass() const { return &ms_oClass; }
+TObject *AActorWanda::CreateTObject() { return new AActorWanda(); }
+TObject *AActorWanda::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AActorWanda(); }
+void AActorWanda::InitialiseClass() {}
+void AActorWanda::DeinitialiseClass() {}
+TClass AActorWanda::ms_oClass("AActorWanda", &AActorTokenMiniGame::ms_oClass, AActorWanda::CreateTObject, AActorWanda::CreateTObjectInPlace,
+                       AActorWanda::InitialiseClass, AActorWanda::DeinitialiseClass, 0x10000,
+                       sizeof(AActorWanda), 16);

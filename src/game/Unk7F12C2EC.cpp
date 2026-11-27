@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropGeneratorMain {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x25c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropGeneratorMain, AWorldPropAnimated, 0x10000, 16);
+class APropGeneratorMain : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropGeneratorMain() __asm__("fn_7F12C384");
+
+    TUINT8 m_aUnk[0x244];
+};
+
+TClass *APropGeneratorMain::GetClass() const { return &ms_oClass; }
+TObject *APropGeneratorMain::CreateTObject() { return new APropGeneratorMain(); }
+TObject *APropGeneratorMain::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropGeneratorMain(); }
+void APropGeneratorMain::InitialiseClass() {}
+void APropGeneratorMain::DeinitialiseClass() {}
+TClass APropGeneratorMain::ms_oClass("APropGeneratorMain", &AWorldPropAnimated::ms_oClass, APropGeneratorMain::CreateTObject, APropGeneratorMain::CreateTObjectInPlace,
+                       APropGeneratorMain::InitialiseClass, APropGeneratorMain::DeinitialiseClass, 0x10000,
+                       sizeof(APropGeneratorMain), 16);

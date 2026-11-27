@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropGlowStatic {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x12c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropGlowStatic, AWorldPropStatic, 0x10000, 16);
+class APropGlowStatic : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropGlowStatic() __asm__("fn_7F12F8B0");
+
+    TUINT8 m_aUnk[0x114];
+};
+
+TClass *APropGlowStatic::GetClass() const { return &ms_oClass; }
+TObject *APropGlowStatic::CreateTObject() { return new APropGlowStatic(); }
+TObject *APropGlowStatic::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropGlowStatic(); }
+void APropGlowStatic::InitialiseClass() {}
+void APropGlowStatic::DeinitialiseClass() {}
+TClass APropGlowStatic::ms_oClass("APropGlowStatic", &AWorldPropStatic::ms_oClass, APropGlowStatic::CreateTObject, APropGlowStatic::CreateTObjectInPlace,
+                       APropGlowStatic::InitialiseClass, APropGlowStatic::DeinitialiseClass, 0x10000,
+                       sizeof(APropGlowStatic), 16);

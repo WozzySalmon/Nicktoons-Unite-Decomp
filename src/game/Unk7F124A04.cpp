@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropBomb {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x28c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropBomb, APropPickupable, 0x10000, 16);
+class APropBomb : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropBomb() __asm__("fn_7F124A9C");
+
+    TUINT8 m_aUnk[0x274];
+};
+
+TClass *APropBomb::GetClass() const { return &ms_oClass; }
+TObject *APropBomb::CreateTObject() { return new APropBomb(); }
+TObject *APropBomb::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropBomb(); }
+void APropBomb::InitialiseClass() {}
+void APropBomb::DeinitialiseClass() {}
+TClass APropBomb::ms_oClass("APropBomb", &APropPickupable::ms_oClass, APropBomb::CreateTObject, APropBomb::CreateTObjectInPlace,
+                       APropBomb::InitialiseClass, APropBomb::DeinitialiseClass, 0x10000,
+                       sizeof(APropBomb), 16);

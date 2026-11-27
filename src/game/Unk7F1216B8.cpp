@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ABikiniBottomRebelEntity {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x40c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(ABikiniBottomRebelEntity, AFriendEntity, 0x10000, 16);
+class ABikiniBottomRebelEntity : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ABikiniBottomRebelEntity() __asm__("fn_7F121750");
+
+    TUINT8 m_aUnk[0x3f4];
+};
+
+TClass *ABikiniBottomRebelEntity::GetClass() const { return &ms_oClass; }
+TObject *ABikiniBottomRebelEntity::CreateTObject() { return new ABikiniBottomRebelEntity(); }
+TObject *ABikiniBottomRebelEntity::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ABikiniBottomRebelEntity(); }
+void ABikiniBottomRebelEntity::InitialiseClass() {}
+void ABikiniBottomRebelEntity::DeinitialiseClass() {}
+TClass ABikiniBottomRebelEntity::ms_oClass("ABikiniBottomRebelEntity", &AFriendEntity::ms_oClass, ABikiniBottomRebelEntity::CreateTObject, ABikiniBottomRebelEntity::CreateTObjectInPlace,
+                       ABikiniBottomRebelEntity::InitialiseClass, ABikiniBottomRebelEntity::DeinitialiseClass, 0x10000,
+                       sizeof(ABikiniBottomRebelEntity), 16);

@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropAnemone {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x1ac];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropAnemone, APropTramp, 0x10000, 16);
+class APropAnemone : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropAnemone() __asm__("fn_7F159CC8");
+
+    TUINT8 m_aUnk[0x194];
+};
+
+TClass *APropAnemone::GetClass() const { return &ms_oClass; }
+TObject *APropAnemone::CreateTObject() { return new APropAnemone(); }
+TObject *APropAnemone::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropAnemone(); }
+void APropAnemone::InitialiseClass() {}
+void APropAnemone::DeinitialiseClass() {}
+TClass APropAnemone::ms_oClass("APropAnemone", &APropTramp::ms_oClass, APropAnemone::CreateTObject, APropAnemone::CreateTObjectInPlace,
+                       APropAnemone::InitialiseClass, APropAnemone::DeinitialiseClass, 0x10000,
+                       sizeof(APropAnemone), 16);

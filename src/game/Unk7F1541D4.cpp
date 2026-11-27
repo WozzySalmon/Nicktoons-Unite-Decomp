@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropTriggerAnimation {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x12c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropTriggerAnimation, APropTrigger, 0x0, 16);
+class APropTriggerAnimation : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropTriggerAnimation() __asm__("fn_7F15426C");
+
+    TUINT8 m_aUnk[0x114];
+};
+
+TClass *APropTriggerAnimation::GetClass() const { return &ms_oClass; }
+TObject *APropTriggerAnimation::CreateTObject() { return new APropTriggerAnimation(); }
+TObject *APropTriggerAnimation::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropTriggerAnimation(); }
+void APropTriggerAnimation::InitialiseClass() {}
+void APropTriggerAnimation::DeinitialiseClass() {}
+TClass APropTriggerAnimation::ms_oClass("APropTriggerAnimation", &APropTrigger::ms_oClass, APropTriggerAnimation::CreateTObject, APropTriggerAnimation::CreateTObjectInPlace,
+                       APropTriggerAnimation::InitialiseClass, APropTriggerAnimation::DeinitialiseClass, 0x0,
+                       sizeof(APropTriggerAnimation), 16);

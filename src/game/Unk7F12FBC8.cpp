@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropGoddard {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x18c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropGoddard, AWorldPropAnimated, 0x10000, 16);
+class APropGoddard : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropGoddard() __asm__("fn_7F12FC60");
+
+    TUINT8 m_aUnk[0x174];
+};
+
+TClass *APropGoddard::GetClass() const { return &ms_oClass; }
+TObject *APropGoddard::CreateTObject() { return new APropGoddard(); }
+TObject *APropGoddard::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropGoddard(); }
+void APropGoddard::InitialiseClass() {}
+void APropGoddard::DeinitialiseClass() {}
+TClass APropGoddard::ms_oClass("APropGoddard", &AWorldPropAnimated::ms_oClass, APropGoddard::CreateTObject, APropGoddard::CreateTObjectInPlace,
+                       APropGoddard::InitialiseClass, APropGoddard::DeinitialiseClass, 0x10000,
+                       sizeof(APropGoddard), 16);

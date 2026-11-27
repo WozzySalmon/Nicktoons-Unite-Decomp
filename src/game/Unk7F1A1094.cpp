@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AActorSandy {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x4bc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AActorSandy, AActorTokenMiniGame, 0x10000, 16);
+class AActorSandy : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AActorSandy() __asm__("fn_7F1A112C");
+
+    TUINT8 m_aUnk[0x4a4];
+};
+
+TClass *AActorSandy::GetClass() const { return &ms_oClass; }
+TObject *AActorSandy::CreateTObject() { return new AActorSandy(); }
+TObject *AActorSandy::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AActorSandy(); }
+void AActorSandy::InitialiseClass() {}
+void AActorSandy::DeinitialiseClass() {}
+TClass AActorSandy::ms_oClass("AActorSandy", &AActorTokenMiniGame::ms_oClass, AActorSandy::CreateTObject, AActorSandy::CreateTObjectInPlace,
+                       AActorSandy::InitialiseClass, AActorSandy::DeinitialiseClass, 0x10000,
+                       sizeof(AActorSandy), 16);

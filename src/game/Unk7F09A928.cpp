@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APatrick {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x31c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APatrick, ASandy, 0x10000, 16);
+class APatrick : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APatrick() __asm__("fn_7F09A9C0");
+
+    TUINT8 m_aUnk[0x304];
+};
+
+TClass *APatrick::GetClass() const { return &ms_oClass; }
+TObject *APatrick::CreateTObject() { return new APatrick(); }
+TObject *APatrick::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APatrick(); }
+void APatrick::InitialiseClass() {}
+void APatrick::DeinitialiseClass() {}
+TClass APatrick::ms_oClass("APatrick", &ASandy::ms_oClass, APatrick::CreateTObject, APatrick::CreateTObjectInPlace,
+                       APatrick::InitialiseClass, APatrick::DeinitialiseClass, 0x10000,
+                       sizeof(APatrick), 16);

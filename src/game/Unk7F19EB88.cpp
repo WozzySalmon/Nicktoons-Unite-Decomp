@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AActorFlyingDutchmanShip {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x17c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AActorFlyingDutchmanShip, ANTWorldEntityAnimated, 0x10000, 16);
+class AActorFlyingDutchmanShip : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AActorFlyingDutchmanShip() __asm__("fn_7F19EC20");
+
+    TUINT8 m_aUnk[0x164];
+};
+
+TClass *AActorFlyingDutchmanShip::GetClass() const { return &ms_oClass; }
+TObject *AActorFlyingDutchmanShip::CreateTObject() { return new AActorFlyingDutchmanShip(); }
+TObject *AActorFlyingDutchmanShip::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AActorFlyingDutchmanShip(); }
+void AActorFlyingDutchmanShip::InitialiseClass() {}
+void AActorFlyingDutchmanShip::DeinitialiseClass() {}
+TClass AActorFlyingDutchmanShip::ms_oClass("AActorFlyingDutchmanShip", &ANTWorldEntityAnimated::ms_oClass, AActorFlyingDutchmanShip::CreateTObject, AActorFlyingDutchmanShip::CreateTObjectInPlace,
+                       AActorFlyingDutchmanShip::InitialiseClass, AActorFlyingDutchmanShip::DeinitialiseClass, 0x10000,
+                       sizeof(AActorFlyingDutchmanShip), 16);

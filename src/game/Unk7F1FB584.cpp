@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ACrystalIce {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x18c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(ACrystalIce, ACrystal, 0x10000, 16);
+class ACrystalIce : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ACrystalIce() __asm__("fn_7F1FB61C");
+
+    TUINT8 m_aUnk[0x174];
+};
+
+TClass *ACrystalIce::GetClass() const { return &ms_oClass; }
+TObject *ACrystalIce::CreateTObject() { return new ACrystalIce(); }
+TObject *ACrystalIce::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ACrystalIce(); }
+void ACrystalIce::InitialiseClass() {}
+void ACrystalIce::DeinitialiseClass() {}
+TClass ACrystalIce::ms_oClass("ACrystalIce", &ACrystal::ms_oClass, ACrystalIce::CreateTObject, ACrystalIce::CreateTObjectInPlace,
+                       ACrystalIce::InitialiseClass, ACrystalIce::DeinitialiseClass, 0x10000,
+                       sizeof(ACrystalIce), 16);

@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AGhostRat {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x42c];
+// A base class with 0x28 bytes of data before TObject.
+class TStubBase28 {
+    TUINT8 m_aUnk[0x28];
 };
 
-TDEFINE_CLASS_EXTERN(AGhostRat, AEnemy, 0x10000, 16);
+class AGhostRat : public TStubBase28, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AGhostRat() __asm__("fn_7F0F7448");
+
+    TUINT8 m_aUnk[0x404];
+};
+
+TClass *AGhostRat::GetClass() const { return &ms_oClass; }
+TObject *AGhostRat::CreateTObject() { return new AGhostRat(); }
+TObject *AGhostRat::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AGhostRat(); }
+void AGhostRat::InitialiseClass() {}
+void AGhostRat::DeinitialiseClass() {}
+TClass AGhostRat::ms_oClass("AGhostRat", &AEnemy::ms_oClass, AGhostRat::CreateTObject, AGhostRat::CreateTObjectInPlace,
+                       AGhostRat::InitialiseClass, AGhostRat::DeinitialiseClass, 0x10000,
+                       sizeof(AGhostRat), 16);

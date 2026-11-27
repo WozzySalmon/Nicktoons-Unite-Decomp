@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropShrinkable {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x18c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropShrinkable, AWorldPropStatic, 0x10000, 16);
+class APropShrinkable : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropShrinkable() __asm__("fn_7F16B440");
+
+    TUINT8 m_aUnk[0x174];
+};
+
+TClass *APropShrinkable::GetClass() const { return &ms_oClass; }
+TObject *APropShrinkable::CreateTObject() { return new APropShrinkable(); }
+TObject *APropShrinkable::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropShrinkable(); }
+void APropShrinkable::InitialiseClass() {}
+void APropShrinkable::DeinitialiseClass() {}
+TClass APropShrinkable::ms_oClass("APropShrinkable", &AWorldPropStatic::ms_oClass, APropShrinkable::CreateTObject, APropShrinkable::CreateTObjectInPlace,
+                       APropShrinkable::InitialiseClass, APropShrinkable::DeinitialiseClass, 0x10000,
+                       sizeof(APropShrinkable), 16);

@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AFxGlow {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x10c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AFxGlow, ANTWorldEntityStaticMesh, 0x10000, 16);
+class AFxGlow : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AFxGlow() __asm__("fn_7F1AA0FC");
+
+    TUINT8 m_aUnk[0xf4];
+};
+
+TClass *AFxGlow::GetClass() const { return &ms_oClass; }
+TObject *AFxGlow::CreateTObject() { return new AFxGlow(); }
+TObject *AFxGlow::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AFxGlow(); }
+void AFxGlow::InitialiseClass() {}
+void AFxGlow::DeinitialiseClass() {}
+TClass AFxGlow::ms_oClass("AFxGlow", &ANTWorldEntityStaticMesh::ms_oClass, AFxGlow::CreateTObject, AFxGlow::CreateTObjectInPlace,
+                       AFxGlow::InitialiseClass, AFxGlow::DeinitialiseClass, 0x10000,
+                       sizeof(AFxGlow), 16);

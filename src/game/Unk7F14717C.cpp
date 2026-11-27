@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APickupPower {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x24c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APickupPower, APickupSmall, 0x10000, 16);
+class APickupPower : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APickupPower() __asm__("fn_7F147214");
+
+    TUINT8 m_aUnk[0x234];
+};
+
+TClass *APickupPower::GetClass() const { return &ms_oClass; }
+TObject *APickupPower::CreateTObject() { return new APickupPower(); }
+TObject *APickupPower::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APickupPower(); }
+void APickupPower::InitialiseClass() {}
+void APickupPower::DeinitialiseClass() {}
+TClass APickupPower::ms_oClass("APickupPower", &APickupSmall::ms_oClass, APickupPower::CreateTObject, APickupPower::CreateTObjectInPlace,
+                       APickupPower::InitialiseClass, APickupPower::DeinitialiseClass, 0x10000,
+                       sizeof(APickupPower), 16);

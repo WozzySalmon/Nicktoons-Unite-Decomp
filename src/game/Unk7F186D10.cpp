@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AProjectilePocketPoofer {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x5c];
+// A base class with 0x8 bytes of data before TObject.
+class TStubBase8 {
+    TUINT8 m_aUnk[0x8];
 };
 
-TDEFINE_CLASS_EXTERN(AProjectilePocketPoofer, AProjectile, 0x10000, 16);
+class AProjectilePocketPoofer : public TStubBase8, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AProjectilePocketPoofer() __asm__("fn_7F186DA8");
+
+    TUINT8 m_aUnk[0x54];
+};
+
+TClass *AProjectilePocketPoofer::GetClass() const { return &ms_oClass; }
+TObject *AProjectilePocketPoofer::CreateTObject() { return new AProjectilePocketPoofer(); }
+TObject *AProjectilePocketPoofer::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AProjectilePocketPoofer(); }
+void AProjectilePocketPoofer::InitialiseClass() {}
+void AProjectilePocketPoofer::DeinitialiseClass() {}
+TClass AProjectilePocketPoofer::ms_oClass("AProjectilePocketPoofer", &AProjectile::ms_oClass, AProjectilePocketPoofer::CreateTObject, AProjectilePocketPoofer::CreateTObjectInPlace,
+                       AProjectilePocketPoofer::InitialiseClass, AProjectilePocketPoofer::DeinitialiseClass, 0x10000,
+                       sizeof(AProjectilePocketPoofer), 16);

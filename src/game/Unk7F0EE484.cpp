@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AVlad {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x50c];
+// A base class with 0x28 bytes of data before TObject.
+class TStubBase28 {
+    TUINT8 m_aUnk[0x28];
 };
 
-TDEFINE_CLASS_EXTERN(AVlad, AEnemyBoss, 0x10000, 16);
+class AVlad : public TStubBase28, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AVlad() __asm__("fn_7F0EE51C");
+
+    TUINT8 m_aUnk[0x4e4];
+};
+
+TClass *AVlad::GetClass() const { return &ms_oClass; }
+TObject *AVlad::CreateTObject() { return new AVlad(); }
+TObject *AVlad::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AVlad(); }
+void AVlad::InitialiseClass() {}
+void AVlad::DeinitialiseClass() {}
+TClass AVlad::ms_oClass("AVlad", &AEnemyBoss::ms_oClass, AVlad::CreateTObject, AVlad::CreateTObjectInPlace,
+                       AVlad::InitialiseClass, AVlad::DeinitialiseClass, 0x10000,
+                       sizeof(AVlad), 16);

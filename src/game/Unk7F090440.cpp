@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ADanny {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x58c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(ADanny, APlayerEntity, 0x10000, 16);
+class ADanny : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ADanny() __asm__("fn_7F0904D8");
+
+    TUINT8 m_aUnk[0x574];
+};
+
+TClass *ADanny::GetClass() const { return &ms_oClass; }
+TObject *ADanny::CreateTObject() { return new ADanny(); }
+TObject *ADanny::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ADanny(); }
+void ADanny::InitialiseClass() {}
+void ADanny::DeinitialiseClass() {}
+TClass ADanny::ms_oClass("ADanny", &APlayerEntity::ms_oClass, ADanny::CreateTObject, ADanny::CreateTObjectInPlace,
+                       ADanny::InitialiseClass, ADanny::DeinitialiseClass, 0x10000,
+                       sizeof(ADanny), 16);

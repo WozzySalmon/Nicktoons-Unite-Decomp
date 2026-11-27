@@ -15,7 +15,17 @@ public:
 class AFrontEndMainMenuState {
     TDECLARE_CLASS();
 
+public:
+    AFrontEndMainMenuState(TINT a_iUnk = 0) __asm__("fn_7F006CDC");
+
     TUINT8 m_aUnk[0x74];
 };
 
-TDEFINE_CLASS_EXTERN(AFrontEndMainMenuState, AFrontEndState, 0x10000, 4);
+TClass *AFrontEndMainMenuState::GetClass() const { return &ms_oClass; }
+TObject *AFrontEndMainMenuState::CreateTObject() { return (TObject *)new AFrontEndMainMenuState(); }
+TObject *AFrontEndMainMenuState::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AFrontEndMainMenuState(); }
+void AFrontEndMainMenuState::InitialiseClass() {}
+void AFrontEndMainMenuState::DeinitialiseClass() {}
+TClass AFrontEndMainMenuState::ms_oClass("AFrontEndMainMenuState", &AFrontEndState::ms_oClass, AFrontEndMainMenuState::CreateTObject, AFrontEndMainMenuState::CreateTObjectInPlace,
+                       AFrontEndMainMenuState::InitialiseClass, AFrontEndMainMenuState::DeinitialiseClass, 0x10000,
+                       sizeof(AFrontEndMainMenuState), 4);

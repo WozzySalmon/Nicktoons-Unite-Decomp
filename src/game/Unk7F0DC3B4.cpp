@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AGhostGuard {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x46c];
+// A base class with 0x28 bytes of data before TObject.
+class TStubBase28 {
+    TUINT8 m_aUnk[0x28];
 };
 
-TDEFINE_CLASS_EXTERN(AGhostGuard, AGhost, 0x10000, 16);
+class AGhostGuard : public TStubBase28, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AGhostGuard() __asm__("fn_7F0DC44C");
+
+    TUINT8 m_aUnk[0x444];
+};
+
+TClass *AGhostGuard::GetClass() const { return &ms_oClass; }
+TObject *AGhostGuard::CreateTObject() { return new AGhostGuard(); }
+TObject *AGhostGuard::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AGhostGuard(); }
+void AGhostGuard::InitialiseClass() {}
+void AGhostGuard::DeinitialiseClass() {}
+TClass AGhostGuard::ms_oClass("AGhostGuard", &AGhost::ms_oClass, AGhostGuard::CreateTObject, AGhostGuard::CreateTObjectInPlace,
+                       AGhostGuard::InitialiseClass, AGhostGuard::DeinitialiseClass, 0x10000,
+                       sizeof(AGhostGuard), 16);

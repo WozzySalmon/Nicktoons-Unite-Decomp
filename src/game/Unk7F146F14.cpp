@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APickupNickTokenSilver {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x19c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APickupNickTokenSilver, APickupSolid, 0x10000, 16);
+class APickupNickTokenSilver : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APickupNickTokenSilver() __asm__("fn_7F146FAC");
+
+    TUINT8 m_aUnk[0x184];
+};
+
+TClass *APickupNickTokenSilver::GetClass() const { return &ms_oClass; }
+TObject *APickupNickTokenSilver::CreateTObject() { return new APickupNickTokenSilver(); }
+TObject *APickupNickTokenSilver::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APickupNickTokenSilver(); }
+void APickupNickTokenSilver::InitialiseClass() {}
+void APickupNickTokenSilver::DeinitialiseClass() {}
+TClass APickupNickTokenSilver::ms_oClass("APickupNickTokenSilver", &APickupSolid::ms_oClass, APickupNickTokenSilver::CreateTObject, APickupNickTokenSilver::CreateTObjectInPlace,
+                       APickupNickTokenSilver::InitialiseClass, APickupNickTokenSilver::DeinitialiseClass, 0x10000,
+                       sizeof(APickupNickTokenSilver), 16);

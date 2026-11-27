@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AFlyingDutchman {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x4cc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AFlyingDutchman, AActorTokenMiniGame, 0x10000, 16);
+class AFlyingDutchman : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AFlyingDutchman() __asm__("fn_7F1A3DB8");
+
+    TUINT8 m_aUnk[0x4b4];
+};
+
+TClass *AFlyingDutchman::GetClass() const { return &ms_oClass; }
+TObject *AFlyingDutchman::CreateTObject() { return new AFlyingDutchman(); }
+TObject *AFlyingDutchman::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AFlyingDutchman(); }
+void AFlyingDutchman::InitialiseClass() {}
+void AFlyingDutchman::DeinitialiseClass() {}
+TClass AFlyingDutchman::ms_oClass("AFlyingDutchman", &AActorTokenMiniGame::ms_oClass, AFlyingDutchman::CreateTObject, AFlyingDutchman::CreateTObjectInPlace,
+                       AFlyingDutchman::InitialiseClass, AFlyingDutchman::DeinitialiseClass, 0x10000,
+                       sizeof(AFlyingDutchman), 16);

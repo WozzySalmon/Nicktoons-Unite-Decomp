@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class ABarrier {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0xcc];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(ABarrier, ANTWorldEntity, 0x10000, 16);
+class ABarrier : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ABarrier() __asm__("fn_7F15D834");
+
+    TUINT8 m_aUnk[0xb4];
+};
+
+TClass *ABarrier::GetClass() const { return &ms_oClass; }
+TObject *ABarrier::CreateTObject() { return new ABarrier(); }
+TObject *ABarrier::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ABarrier(); }
+void ABarrier::InitialiseClass() {}
+void ABarrier::DeinitialiseClass() {}
+TClass ABarrier::ms_oClass("ABarrier", &ANTWorldEntity::ms_oClass, ABarrier::CreateTObject, ABarrier::CreateTObjectInPlace,
+                       ABarrier::InitialiseClass, ABarrier::DeinitialiseClass, 0x10000,
+                       sizeof(ABarrier), 16);

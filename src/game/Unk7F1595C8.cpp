@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropValve {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x19c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropValve, APropSwitch, 0x10000, 16);
+class APropValve : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropValve() __asm__("fn_7F159660");
+
+    TUINT8 m_aUnk[0x184];
+};
+
+TClass *APropValve::GetClass() const { return &ms_oClass; }
+TObject *APropValve::CreateTObject() { return new APropValve(); }
+TObject *APropValve::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropValve(); }
+void APropValve::InitialiseClass() {}
+void APropValve::DeinitialiseClass() {}
+TClass APropValve::ms_oClass("APropValve", &APropSwitch::ms_oClass, APropValve::CreateTObject, APropValve::CreateTObjectInPlace,
+                       APropValve::InitialiseClass, APropValve::DeinitialiseClass, 0x10000,
+                       sizeof(APropValve), 16);

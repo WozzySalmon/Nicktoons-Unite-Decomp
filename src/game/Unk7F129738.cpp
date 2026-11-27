@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APropEndLevel {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x11c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APropEndLevel, AWorldPropStatic, 0x10000, 16);
+class APropEndLevel : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APropEndLevel() __asm__("fn_7F12AE44");
+
+    TUINT8 m_aUnk[0x104];
+};
+
+TClass *APropEndLevel::GetClass() const { return &ms_oClass; }
+TObject *APropEndLevel::CreateTObject() { return new APropEndLevel(); }
+TObject *APropEndLevel::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APropEndLevel(); }
+void APropEndLevel::InitialiseClass() {}
+void APropEndLevel::DeinitialiseClass() {}
+TClass APropEndLevel::ms_oClass("APropEndLevel", &AWorldPropStatic::ms_oClass, APropEndLevel::CreateTObject, APropEndLevel::CreateTObjectInPlace,
+                       APropEndLevel::InitialiseClass, APropEndLevel::DeinitialiseClass, 0x10000,
+                       sizeof(APropEndLevel), 16);

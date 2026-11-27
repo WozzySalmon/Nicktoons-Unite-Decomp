@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class APickupHealth {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x24c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(APickupHealth, APickupSmall, 0x10000, 16);
+class APickupHealth : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    APickupHealth() __asm__("fn_7F143B00");
+
+    TUINT8 m_aUnk[0x234];
+};
+
+TClass *APickupHealth::GetClass() const { return &ms_oClass; }
+TObject *APickupHealth::CreateTObject() { return new APickupHealth(); }
+TObject *APickupHealth::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APickupHealth(); }
+void APickupHealth::InitialiseClass() {}
+void APickupHealth::DeinitialiseClass() {}
+TClass APickupHealth::ms_oClass("APickupHealth", &APickupSmall::ms_oClass, APickupHealth::CreateTObject, APickupHealth::CreateTObjectInPlace,
+                       APickupHealth::InitialiseClass, APickupHealth::DeinitialiseClass, 0x10000,
+                       sizeof(APickupHealth), 16);

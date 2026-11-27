@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AWorldPropStatic {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x10c];
+// A base class with 0x18 bytes of data before TObject.
+class TStubBase18 {
+    TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AWorldPropStatic, ANTWorldEntityStaticMesh, 0x10000, 16);
+class AWorldPropStatic : public TStubBase18, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AWorldPropStatic() __asm__("fn_7F13E784");
+
+    TUINT8 m_aUnk[0xf4];
+};
+
+TClass *AWorldPropStatic::GetClass() const { return &ms_oClass; }
+TObject *AWorldPropStatic::CreateTObject() { return new AWorldPropStatic(); }
+TObject *AWorldPropStatic::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AWorldPropStatic(); }
+void AWorldPropStatic::InitialiseClass() {}
+void AWorldPropStatic::DeinitialiseClass() {}
+TClass AWorldPropStatic::ms_oClass("AWorldPropStatic", &ANTWorldEntityStaticMesh::ms_oClass, AWorldPropStatic::CreateTObject, AWorldPropStatic::CreateTObjectInPlace,
+                       AWorldPropStatic::InitialiseClass, AWorldPropStatic::DeinitialiseClass, 0x10000,
+                       sizeof(AWorldPropStatic), 16);

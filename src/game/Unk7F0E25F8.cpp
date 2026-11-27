@@ -12,10 +12,25 @@ public:
     static TClass ms_oClass;
 };
 
-class AJellyFishHarvester {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x56c];
+// A base class with 0x28 bytes of data before TObject.
+class TStubBase28 {
+    TUINT8 m_aUnk[0x28];
 };
 
-TDEFINE_CLASS_EXTERN(AJellyFishHarvester, AEnemyBoss, 0x10000, 16);
+class AJellyFishHarvester : public TStubBase28, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    AJellyFishHarvester() __asm__("fn_7F0E2690");
+
+    TUINT8 m_aUnk[0x544];
+};
+
+TClass *AJellyFishHarvester::GetClass() const { return &ms_oClass; }
+TObject *AJellyFishHarvester::CreateTObject() { return new AJellyFishHarvester(); }
+TObject *AJellyFishHarvester::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AJellyFishHarvester(); }
+void AJellyFishHarvester::InitialiseClass() {}
+void AJellyFishHarvester::DeinitialiseClass() {}
+TClass AJellyFishHarvester::ms_oClass("AJellyFishHarvester", &AEnemyBoss::ms_oClass, AJellyFishHarvester::CreateTObject, AJellyFishHarvester::CreateTObjectInPlace,
+                       AJellyFishHarvester::InitialiseClass, AJellyFishHarvester::DeinitialiseClass, 0x10000,
+                       sizeof(AJellyFishHarvester), 16);
