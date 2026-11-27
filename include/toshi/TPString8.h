@@ -100,7 +100,9 @@ public:
 
     TPString8 &operator=(const TPString8 &a_rOther)
     {
-        if (m_pPtr != a_rOther.m_pPtr) {
+        // The other pointer is read first (TPString8Static::DeinitialiseStatic).
+        TPooledString8 *pOther = a_rOther.m_pPtr;
+        if (m_pPtr != pOther) {
             if (m_pPtr && --m_pPtr->m_iRefCount == 0)
                 m_pPtr->Delete();
             m_pPtr = a_rOther.m_pPtr;

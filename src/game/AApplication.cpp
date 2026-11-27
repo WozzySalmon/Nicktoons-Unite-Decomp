@@ -326,7 +326,8 @@ void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 class TPString8Pool { // 0x30 bytes; loaded from data\\strpool.dat
 public:
     TPString8Pool(const TCHAR *a_szFile, TINT a_iUnk, TINT a_iUnk2, TUnk800E86DC *a_pUnk, TINT a_iUnk3) __asm__("__13TPString8PoolPCciiP11T2AllocatorPv");
-    void Unk7F29F190() __asm__("fn_7F29F190"); // fn_7F29F190
+    // TPString8Static::InitialiseStatic(this) (toshi/TPString8Static.h).
+    void Unk7F29F190() __asm__("InitialiseStatic__15TPString8StaticP13TPString8Pool");
     TINT m_unk00[0x30 / 4];
 };
 class TUnk7F29DA70 { // 0x1C bytes

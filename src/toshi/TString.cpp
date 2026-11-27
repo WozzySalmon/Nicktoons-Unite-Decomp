@@ -5,6 +5,7 @@
 // - 0x7F29FF84: TString8
 // - 0x7F2A0F9C: wrappers for the OS semaphore, mutex, message queue and thread
 
+#include "toshi/TPString8Static.h"
 #include "toshi/TString8.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TMemory.h"
@@ -24,6 +25,54 @@ extern T2Allocator *(*lbl_801960B0)();
 
 // vsnprintf into a_szBuffer, then a 0 in its last byte.
 extern "C" TINT fn_7F29612C(TCHAR *a_szBuffer, TINT a_iSize, const TCHAR *a_szFormat, va_list a_vArgs);
+
+TPString8Static *TPString8Static::ms_pHead = TNULL;
+TPString8Static *TPString8Static::ms_pTail = TNULL;
+TBOOL TPString8Static::ms_bInitialised = TFALSE;
+
+TPString8Static::TPString8Static(const TCHAR *a_szString)
+    : m_oString((TPooledString8 *)TNULL)
+{
+    m_szString = a_szString;
+    m_pNext = TNULL;
+
+    if (ms_pHead == TNULL) {
+        ms_pHead = this;
+        ms_pTail = this;
+    } else {
+        ms_pTail->m_pNext = this;
+        ms_pTail = this;
+    }
+}
+
+TPString8Static::~TPString8Static()
+{
+}
+
+void TPString8Static::InitialiseStatic(TPString8Pool *a_pPool)
+{
+    ms_bInitialised = TTRUE;
+
+    for (TPString8Static *pString = ms_pHead; pString; pString = pString->m_pNext) {
+        TPString8 oString;
+        oString.Create(a_pPool, pString->m_szString);
+        pString->m_oString = oString;
+    }
+}
+
+void TPString8Static::DeinitialiseStatic()
+{
+    ms_bInitialised = TFALSE;
+    TPString8 oNull((TPooledString8 *)TNULL);
+
+    for (TPString8Static *pString = ms_pHead; pString; pString = pString->m_pNext)
+        pString->m_oString = oNull;
+}
+
+void TPString8Static::Unk7F29F33C(const TCHAR *a_szString)
+{
+    m_szString = a_szString;
+}
 
 T2Allocator *TString8::GetDefaultAllocatorCB()
 {
