@@ -350,6 +350,12 @@ config.libs = [
             Object(Matching, "game/ANavigatingComponent.cpp"),
             Object(Matching, "game/AParticleEmitStrategy.cpp"),
             Object(Matching, "game/Unk7F2847A4.cpp"),
+            # Stub sources with only the class registration (tools/gen_class_stubs.py).
+            *[
+                Object(NonMatching, line.strip())
+                for line in open("config/GNOE78/class_stubs.txt")
+                if line.strip() and not line.startswith("#")
+            ],
         ],
     ),
     GameLib(

@@ -1,0 +1,20 @@
+// Stub written by tools/gen_class_stubs.py: only the registration of
+// class AShieldBob: its TClass object, GetClass and the functions
+// the TClass is built from. The class layout is a placeholder of the
+// right size, not the real one. The rest of the unit is still the
+// original's code.
+#include <new>
+#include "toshi/TObject.h"
+
+class AShield {
+public:
+    static TClass ms_oClass;
+};
+
+class AShieldBob {
+    TDECLARE_CLASS();
+
+    TUINT8 m_aUnk[0x19c];
+};
+
+TDEFINE_CLASS_NORUNTIME(AShieldBob, AShield, 0x10000, 1);

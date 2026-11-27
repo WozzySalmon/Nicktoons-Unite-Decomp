@@ -58,4 +58,31 @@ public:                                                      \
                             CLASS::CreateTObjectInPlace, CLASS::InitialiseClass,               \
                             CLASS::DeinitialiseClass, VERSION, sizeof(CLASS), ALIGNMENT)
 
+// Defines only GetClass, the empty initialise functions and the TClass object
+// of a class that can be created at run time, for a unit whose constructor
+// isn't decompiled yet: its create functions are only declared (they stay the
+// original's code). Used by the stubs from tools/gen_class_stubs.py.
+#define TDEFINE_CLASS_EXTERN(CLASS, PARENT, VERSION, ALIGNMENT)                                   \
+    TDEFINE_CLASS_EXTERN_P(CLASS, &PARENT::ms_oClass, VERSION, ALIGNMENT)
+#define TDEFINE_CLASS_EXTERN_NOPARENT(CLASS, VERSION, ALIGNMENT)                                  \
+    TDEFINE_CLASS_EXTERN_P(CLASS, TNULL, VERSION, ALIGNMENT)
+#define TDEFINE_CLASS_EXTERN_P(CLASS, PARENTCLASS, VERSION, ALIGNMENT)                            \
+    TClass *CLASS::GetClass() const { return &ms_oClass; }                                     \
+    void CLASS::InitialiseClass() {}                                                           \
+    void CLASS::DeinitialiseClass() {}                                                         \
+    TClass CLASS::ms_oClass(#CLASS, PARENTCLASS, CLASS::CreateTObject,                         \
+                            CLASS::CreateTObjectInPlace, CLASS::InitialiseClass,               \
+                            CLASS::DeinitialiseClass, VERSION, sizeof(CLASS), ALIGNMENT)
+
+// TDEFINE_CLASS_NORUNTIME for a class with no parent class.
+#define TDEFINE_CLASS_NORUNTIME_NOPARENT(CLASS, VERSION, ALIGNMENT)                               \
+    TClass *CLASS::GetClass() const { return &ms_oClass; }                                     \
+    TObject *CLASS::CreateTObject() { return TNULL; }                                          \
+    TObject *CLASS::CreateTObjectInPlace(void *a_pPtr) { return TNULL; }                       \
+    void CLASS::InitialiseClass() {}                                                           \
+    void CLASS::DeinitialiseClass() {}                                                         \
+    TClass CLASS::ms_oClass(#CLASS, TNULL, CLASS::CreateTObject, CLASS::CreateTObjectInPlace,  \
+                            CLASS::InitialiseClass, CLASS::DeinitialiseClass, VERSION,         \
+                            sizeof(CLASS), ALIGNMENT)
+
 #endif

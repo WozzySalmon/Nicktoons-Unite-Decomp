@@ -103,6 +103,14 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
      0, 0x10001 and 0x20000 (`TObject`). `GetClass` is `const`, as in
      OpenBarnyard (the code can't show it; the mangled names carry it).
      A pure virtual slot holds `__pure_virtual` (`0x80012EBC`).
+   - `tools/gen_class_stubs.py` gave 417 of those units a stub source
+     (listed in `config/GNOE78/class_stubs.txt`, NonMatching): only the class
+     registration, with a placeholder class of the right size, and the
+     functions renamed in `symbols.txt`. Their `GetClass`, empty initialise
+     functions, `_GLOBAL_.I/.D` and (NORUNTIME) create functions match. When
+     you decompile one of those units, replace its stub with real source and
+     remove its line from `class_stubs.txt`. Skipped: units with several
+     classes and units whose initialise function isn't empty.
    - A singleton (`TSingleton<T>`, `include/toshi/TSingleton.h`) keeps its
      pointer in a template static member, `_t10TSingleton1Z7ARandom.ms_pSingleton`,
      explicitly set to 0, so in `.sdata`. With `-frepo` it is defined in the
