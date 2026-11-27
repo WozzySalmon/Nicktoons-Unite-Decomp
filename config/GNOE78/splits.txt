@@ -2708,10 +2708,23 @@ toshi/TTimer.cpp:
 	.ctors      start:0x7F31516C end:0x7F315170
 	.dtors      start:0x7F315A08 end:0x7F315A0C
 
-game/Unk7F296ED8.cpp:
-	.vmtext     start:0x7F296ED8 end:0x7F298260
+toshi/TTRB.cpp:
+	.vmtext     start:0x7F296ED8 end:0x7F297934
+	.rodata     start:0x800AE478 end:0x800AE484
+	.sdata      start:0x80196054 end:0x80196060
+
+toshi/TTSF.cpp:
+	.vmtext     start:0x7F297934 end:0x7F298148
+	.rodata     start:0x800AE484 end:0x800AE490
+	.sdata      start:0x80196060 end:0x80196068
+	.sdata2     start:0x80198518 end:0x80198520
+
+game/Unk7F298148.cpp:
+	.vmtext     start:0x7F298148 end:0x7F298260
 	.ctors      start:0x7F315170 end:0x7F315174
 	.dtors      start:0x7F315A0C end:0x7F315A10
+	.rodata     start:0x800AE490 end:0x800AE49C
+	.bss        start:0x8012EF50 end:0x8012F01C
 
 game/Unk7F298260.cpp:
 	.vmtext     start:0x7F298260 end:0x7F29890C

@@ -351,6 +351,7 @@ config.libs = [
             Object(Matching, "game/AParticleEmitStrategy.cpp"),
             Object(Matching, "game/Unk7F2847A4.cpp"),
             Object(Matching, "game/Unk7F28E5DC.cpp"),
+            Object(Matching, "game/Unk7F298148.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())
@@ -380,6 +381,8 @@ config.libs = [
             Object(Matching, "toshi/TStringManager.cpp"),
             Object(Matching, "toshi/TTask.cpp"),
             Object(NonMatching, "toshi/TTimer.cpp"),
+            Object(Matching, "toshi/TTRB.cpp"),
+            Object(Matching, "toshi/TTSF.cpp"),
         ],
         category="toshi",
     ),

@@ -82,7 +82,8 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    `toshi/TFreeList.cpp`, `toshi/TApplication.cpp`, `toshi/TBitArray.cpp`,
    `toshi/TDebug.cpp`, `toshi/TDList.cpp`, `toshi/TEvent.cpp`,
    `game/Unk7F28E5DC.cpp`, `toshi/TTask.cpp`, `toshi/TMutexLock.cpp`,
-   `toshi/TRandom.cpp`, `toshi/TStringManager.cpp`.
+   `toshi/TRandom.cpp`, `toshi/TStringManager.cpp`, `toshi/TTRB.cpp`,
+   `toshi/TTSF.cpp`, `game/Unk7F298148.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
    - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`
@@ -306,6 +307,29 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   struct (the tree's `Iterator`) stays on the stack; and the inline
   `TNodeTree` code matched only with `Remove(T *, TBOOL)`, the pointer
   overload, in `DeleteAll`.
+- `toshi/TTRB.cpp` (0x7F296ED8-0x7F297934), `toshi/TTSF.cpp`
+  (0x7F297934-0x7F298148) and `game/Unk7F298148.cpp` (to 0x7F298260, a
+  global 0xCC-byte object, `lbl_8012EF50`, nothing else uses) were
+  `game/Unk7F296ED8.cpp`; one `"bad_alloc"` each (0x800AE478, 0x800AE484,
+  0x800AE490). All linked. TTRB and TTSFI are closest to OpenToshi's (de
+  Blob): `ProcessForm(TTSFI &, TFORM *)` with an unused form argument (Load
+  passes the file's magic), and the hunks in a `switch`. TFile
+  (`include/toshi/TFile.h`) has 4 bytes before its vtable pointer. Found
+  there:
+  - An inline function that returns a comparison (`IsCurrentHunk`) keeps
+    the 0/1 value (`xor; subfic; adde; cmpwi`); the same `==` written in
+    the `if` is folded into one compare.
+  - The byte swap (`SWAP16`, `include/toshi/TTSF.h`) matched only as a
+    macro with `(TUINT16)((TUINT16)(TUINT8)x << 8)`: that keeps
+    `clrlwi; slwi` apart. Every inline function form, and every other cast,
+    gave a merged `rlwinm`.
+  - A pointer the caller computes but never uses (`addi r5, ...` before a
+    call) is an argument the callee ignores.
+  - `TTSFI`'s "TSFL"/"TSFB" are 4-byte arrays in `.sdata2` (the first
+    `.sdata2` split); `TTRB`'s default memory functions are in `.sdata`.
+  - Loop pointers: indexing the array in each use (`aRelcEntries[i].x`)
+    and taking `&hunk` once before the loop (copied into another register
+    for the loop) matched; a reference to the element did not.
 - `toshi/TStringManager.cpp` (0x7F295EE8-0x7F2965EC, was
   `game/Unk7F295EE8.cpp`, linked): a small class that holds the two string
   pools (`TUnk80196050`, its instance in `lbl_80196050`), then
