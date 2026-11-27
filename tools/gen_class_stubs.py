@@ -17,7 +17,10 @@ compile to it. For every such unit that has no source file yet, this script:
   NonMatching objects.
 
 A runtime class's create functions call its constructor, so they aren't
-written (TDEFINE_CLASS_EXTERN only declares them) but are renamed.
+written (TDEFINE_CLASS_EXTERN only declares them) but are renamed. The same
+goes for an initialise function that isn't empty: the stub writes the macro
+out and only declares that function. A unit that registers several classes
+(all in one static initialiser) gets them all, in the order it builds them.
 
 The rest of each unit stays the original's code. Replace a stub with the real
 source once the unit is decompiled (and remove its line from class_stubs.txt).
@@ -51,29 +54,17 @@ def stub_units():
     return [l.strip() for l in STUBS.read_text().splitlines() if l.strip() and not l.startswith("#")]
 
 
-def plan(unit):
-    """The class registration of `unit`, or (None, reason)."""
-    p = cu.asm_path(unit)
-    if not p.exists():
-        return None, "no asm"
-    fns = cu.parse_unit(p)
-    calls = [(a, c) for n, a, ins in fns for c in cu.tclass_calls(ins)]
-    if len(calls) != 1:
-        return None, f"{len(calls)} TClass calls"
-    sinit, c = calls[0]
+def plan_class(c, fns, by_addr):
+    """One TClass constructor call's class, or (None, reason)."""
     if not all(isinstance(c[k], int) for k in ("obj", "name", "version", "size", "align",
                                                  "create", "create_in_place", "init", "deinit")):
         return None, "unknown arguments"
     name = cu.cstring(c["name"])
     if not re.fullmatch(r"[A-Za-z_]\w*", name):
         return None, f"name {name!r}"
-    by_addr = {a: (n, ins) for n, a, ins in fns}
     for k in ("create", "create_in_place", "init", "deinit"):
         if c[k] not in by_addr:
             return None, f"{k} not in the unit"
-    for k in ("init", "deinit"):
-        if by_addr[c[k]][1] != ["blr"]:
-            return None, f"{k} is not empty"
     if c["parent"]:
         parent = cu.CLASS_OF_TCLASS.get(c["parent"])
         if c["parent"] == cu.SYM.get("_7TObject.ms_oClass"):
@@ -86,65 +77,132 @@ def plan(unit):
                 if len(ins) == 3 and ins[2] == "blr" and ins[0].startswith("lis r3,")
                 and cu.target(ins[0].split(", ")[1]) == c["obj"]]
     if len(getclass) != 1:
-        return None, "GetClass not found"
+        return None, f"{name}: GetClass not found"
     create, in_place = by_addr[c["create"]][1], by_addr[c["create_in_place"]][1]
     norun = cu.is_return_null(create) and cu.is_return_null(in_place)
+    if c["size"] < 4 or c["size"] % 4:
+        return None, f"{name}: size {c['size']:#x}"
+    return {
+        "name": name, "parent": parent, "version": c["version"], "size": c["size"],
+        "align": c["align"], "norun": norun, "obj": c["obj"], "getclass": getclass[0],
+        "create": c["create"], "create_in_place": c["create_in_place"], "init": c["init"],
+        "deinit": c["deinit"],
+        # A non-empty initialise function stays the original's code (only declared).
+        "init_empty": by_addr[c["init"]][1] == ["blr"],
+        "deinit_empty": by_addr[c["deinit"]][1] == ["blr"],
+    }, None
+
+
+def plan(unit):
+    """The class registrations of `unit`, or (None, reason). All of the unit's
+    TClass objects must be built by one static initialiser (one source file)."""
+    p = cu.asm_path(unit)
+    if not p.exists():
+        return None, "no asm"
+    fns = cu.parse_unit(p)
+    calls = [(a, c) for n, a, ins in fns for c in cu.tclass_calls(ins)]
+    if not calls:
+        return None, "0 TClass calls"
+    sinits = {a for a, c in calls}
+    if len(sinits) != 1:
+        return None, f"{len(sinits)} static initialisers build TClass objects"
+    sinit = calls[0][0]
+    by_addr = {a: (n, ins) for n, a, ins in fns}
+    classes = []
+    for _, c in calls:
+        k, why = plan_class(c, fns, by_addr)
+        if k is None:
+            return None, why
+        classes.append(k)
+    names = {k["name"] for k in classes}
+    if len(names) != len(classes):
+        return None, "a class name repeats"
+    # A parent defined in the same unit must come first (it does: the static
+    # initialiser builds the TClass objects in source order).
     # _GLOBAL_.I/.D: the functions that call the static initialiser.
     sinit_name = by_addr[sinit][0]
     callers = [a for n, a, ins in fns if any(i == f"bl {sinit_name}" for i in ins)]
     if len(callers) != 2:
         return None, f"{len(callers)} callers of the static initialiser"
-    if c["size"] < 4 or c["size"] % 4:
-        return None, f"size {c['size']:#x}"
-    return {
-        "unit": unit, "name": name, "parent": parent, "version": c["version"], "size": c["size"],
-        "align": c["align"], "norun": norun, "obj": c["obj"], "getclass": getclass[0],
-        "create": c["create"], "create_in_place": c["create_in_place"], "init": c["init"],
-        "deinit": c["deinit"], "sinit": sinit, "gi": callers[0], "gd": callers[1],
-    }, None
+    return {"unit": unit, "classes": classes, "sinit": sinit, "gi": callers[0], "gd": callers[1]}, None
 
 
 def renames(p):
-    m = mangled(p["name"])
     local = "scope:local"
-    return [
-        (p["obj"], f"_{m}.ms_oClass", None),
-        (p["getclass"], f"GetClass__C{m}", None),
-        (p["create"], f"CreateTObject__{m}", None),
-        (p["create_in_place"], f"CreateTObjectInPlace__{m}Pv", None),
-        (p["init"], f"InitialiseClass__{m}", None),
-        (p["deinit"], f"DeinitialiseClass__{m}", None),
+    out = []
+    for k in p["classes"]:
+        m = mangled(k["name"])
+        out += [
+            (k["obj"], f"_{m}.ms_oClass", None),
+            (k["getclass"], f"GetClass__C{m}", None),
+            (k["create"], f"CreateTObject__{m}", None),
+            (k["create_in_place"], f"CreateTObjectInPlace__{m}Pv", None),
+            (k["init"], f"InitialiseClass__{m}", None),
+            (k["deinit"], f"DeinitialiseClass__{m}", None),
+        ]
+    # The first global symbol the stub defines is the first class's GetClass.
+    m = mangled(p["classes"][0]["name"])
+    out += [
         (p["sinit"], "__static_initialization_and_destruction_0", local),
         (p["gi"], f"_GLOBAL_.I.GetClass__C{m}", local),
         (p["gd"], f"_GLOBAL_.D.GetClass__C{m}", local),
     ]
+    return out
+
+
+def class_definition(k):
+    """The definitions of one class's registration: the TDEFINE_ macro when it
+    fits, otherwise the macro written out with only the functions it can define."""
+    n, parent = k["name"], k["parent"]
+    if k["init_empty"] and k["deinit_empty"]:
+        macro = "TDEFINE_CLASS_NORUNTIME" if k["norun"] else "TDEFINE_CLASS_EXTERN"
+        if not parent:
+            return [f"{macro}_NOPARENT({n}, {k['version']:#x}, {k['align']});"]
+        return [f"{macro}({n}, {parent}, {k['version']:#x}, {k['align']});"]
+    lines = [f"TClass *{n}::GetClass() const {{ return &ms_oClass; }}"]
+    if k["norun"]:
+        lines += [f"TObject *{n}::CreateTObject() {{ return TNULL; }}",
+                  f"TObject *{n}::CreateTObjectInPlace(void *a_pPtr) {{ return TNULL; }}"]
+    if k["init_empty"]:
+        lines += [f"void {n}::InitialiseClass() {{}}"]
+    if k["deinit_empty"]:
+        lines += [f"void {n}::DeinitialiseClass() {{}}"]
+    par = f"&{parent}::ms_oClass" if parent else "TNULL"
+    lines += [f"TClass {n}::ms_oClass(\"{n}\", {par}, {n}::CreateTObject, {n}::CreateTObjectInPlace,",
+              f"                       {n}::InitialiseClass, {n}::DeinitialiseClass, {k['version']:#x},",
+              f"                       sizeof({n}), {k['align']});"]
+    return lines
 
 
 def source(p):
-    n, parent = p["name"], p["parent"]
+    classes = p["classes"]
+    names = [k["name"] for k in classes]
+    what = (f"class {names[0]}" if len(names) == 1
+            else "classes " + ", ".join(names[:-1]) + f" and {names[-1]}")
     lines = [
         "// Stub written by tools/gen_class_stubs.py: only the registration of",
-        f"// class {n}: its TClass object, GetClass and the functions",
-        "// the TClass is built from. The class layout is a placeholder of the",
+        f"// {what}: the TClass object, GetClass and the functions",
+        "// the TClass is built from (a non-empty initialise function stays the",
+        "// original's code). The class layout is a placeholder of the",
         "// right size, not the real one. The rest of the unit is still the",
         "// original's code.",
         "#include <new>",
         '#include "toshi/TObject.h"',
         "",
     ]
-    if parent and parent != "TObject":
-        lines += [f"class {parent} {{", "public:", "    static TClass ms_oClass;", "};", ""]
-    lines += [f"class {n} {{", "    TDECLARE_CLASS();", ""]
-    if p["size"] > 4:
-        lines += [f"    TUINT8 m_aUnk[{p['size'] - 4:#x}];"]
-    lines += ["};", ""]
-    macro = "TDEFINE_CLASS_NORUNTIME" if p["norun"] else "TDEFINE_CLASS_EXTERN"
-    par = parent if parent else "TNULL"
-    if not parent:
-        macro += "_NOPARENT"
-        lines += [f"{macro}({n}, {p['version']:#x}, {p['align']});", ""]
-    else:
-        lines += [f"{macro}({n}, {par}, {p['version']:#x}, {p['align']});", ""]
+    seen = set()
+    for k in classes:
+        parent = k["parent"]
+        if parent and parent != "TObject" and parent not in names and parent not in seen:
+            seen.add(parent)
+            lines += [f"class {parent} {{", "public:", "    static TClass ms_oClass;", "};", ""]
+    for k in classes:
+        lines += [f"class {k['name']} {{", "    TDECLARE_CLASS();", ""]
+        if k["size"] > 4:
+            lines += [f"    TUINT8 m_aUnk[{k['size'] - 4:#x}];"]
+        lines += ["};", ""]
+    for k in classes:
+        lines += class_definition(k) + [""]
     return "\n".join(lines)
 
 

@@ -118,7 +118,10 @@ def tclass_calls(insns):
                               "create": regs.get("r6"), "create_in_place": regs.get("r7"),
                               "init": regs.get("r8"), "deinit": regs.get("r9"),
                               "version": regs.get("r10"), "size": stack.get(8), "align": stack.get(12)})
-            regs = {}
+            # A call keeps only the non-volatile registers (r14-r31): a static
+            # initialiser that builds several TClass objects loads a shared
+            # argument once into one of them.
+            regs = {r: v for r, v in regs.items() if re.fullmatch(r"r(1[4-9]|2\d|3[01])", r)}
     return calls
 
 
