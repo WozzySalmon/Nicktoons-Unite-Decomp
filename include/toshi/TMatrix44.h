@@ -30,6 +30,17 @@ public:
     static void TransformVector(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector)
         __asm__("fn_7F2934D4");
 
+    // Rotations about one axis and a scale (OpenBarnyard's; the names come
+    // from TTransformObject's Euler mode, which calls them in its axis order).
+    void RotateX(TFLOAT a_fAngle) __asm__("fn_7F293038");
+    void RotateY(TFLOAT a_fAngle) __asm__("fn_7F2930D8");
+    void RotateZ(TFLOAT a_fAngle) __asm__("fn_7F293178");
+    void Scale(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("fn_7F292ED8");
+    // this = a_rcParent with the rotation a_rcQuat and the translation
+    // a_rcTranslation (OpenBarnyard's PushQuaternion).
+    void PushQuaternion(const TQuaternion &a_rcQuat, const TMatrix44 &a_rcParent, const TVector3 &a_rcTranslation)
+        __asm__("fn_7F293B98");
+
     TFLOAT m_f11, m_f12, m_f13, m_f14; // 0x0
     TFLOAT m_f21, m_f22, m_f23, m_f24; // 0x10
     TFLOAT m_f31, m_f32, m_f33, m_f34; // 0x20

@@ -2909,25 +2909,32 @@ toshi/TResource.cpp:
 	.rodata     start:0x800AF148 end:0x800AF258
 	.bss        start:0x801331B0 end:0x80133210
 
-game/Unk7F2A692C.cpp:
+toshi/TShader.cpp:
 	.vmtext     start:0x7F2A692C end:0x7F2A6EC8
 	.ctors      start:0x7F3151A4 end:0x7F3151A8
 	.dtors      start:0x7F315A2C end:0x7F315A30
 
-game/Unk7F2A6EC8.cpp:
+toshi/TTextureFactory.cpp:
 	.vmtext     start:0x7F2A6EC8 end:0x7F2A7224
 	.ctors      start:0x7F3151A8 end:0x7F3151AC
 	.dtors      start:0x7F315A30 end:0x7F315A34
 
-game/Unk7F2A7224.cpp:
+toshi/TTextureResource.cpp:
 	.vmtext     start:0x7F2A7224 end:0x7F2A73BC
 	.ctors      start:0x7F3151AC end:0x7F3151B0
 	.dtors      start:0x7F315A34 end:0x7F315A38
+	.rodata     start:0x800AF4E8 end:0x800AF608
+	.bss        start:0x801332D0 end:0x80133300
 
-game/Unk7F2A73BC.cpp:
-	.vmtext     start:0x7F2A73BC end:0x7F2A7C78
+toshi/TTransformObject.cpp:
+	.vmtext     start:0x7F2A73BC end:0x7F2A7A04
+
+toshi/TVertexFactoryResourceInterface.cpp:
+	.vmtext     start:0x7F2A7A04 end:0x7F2A7C78
 	.ctors      start:0x7F3151B0 end:0x7F3151B4
 	.dtors      start:0x7F315A38 end:0x7F315A3C
+	.rodata     start:0x800AF658 end:0x800AF728
+	.bss        start:0x80133300 end:0x80133330
 
 game/Unk7F2A7C78.cpp:
 	.vmtext     start:0x7F2A7C78 end:0x7F2A7E70

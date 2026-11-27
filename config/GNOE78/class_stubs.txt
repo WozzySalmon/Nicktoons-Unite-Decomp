@@ -392,9 +392,6 @@ game/Unk7F284E8C.cpp
 game/Unk7F2867F0.cpp
 game/Unk7F2869F8.cpp
 game/Unk7F28CCCC.cpp
-game/Unk7F2A6EC8.cpp
-game/Unk7F2A7224.cpp
-game/Unk7F2A73BC.cpp
 game/Unk7F2A7C78.cpp
 game/Unk7F2A7E70.cpp
 game/Unk7F2A872C.cpp
@@ -482,5 +479,4 @@ game/Unk7F27ECA8.cpp
 game/Unk7F27F8F4.cpp
 game/Unk7F2804F8.cpp
 game/Unk7F280CDC.cpp
-game/Unk7F2A692C.cpp
 game/Unk7F2B1AA0.cpp

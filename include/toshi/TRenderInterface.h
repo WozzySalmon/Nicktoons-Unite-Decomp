@@ -42,6 +42,9 @@ public:
     // Takes the resource out of the renderer's tree and deletes it (the
     // name is OpenBarnyard's).
     void DestroyResource(TResource *a_pResource) __asm__("fn_7F2B1038");
+    // One of the renderer's system resources (OpenBarnyard's
+    // GetSystemResource; 0x1B is the texture factory).
+    TResource *GetSystemResource(TINT a_eResource) __asm__("fn_7F2B1430");
 
     virtual void Unk03();
     virtual void Unk04();

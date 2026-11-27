@@ -94,7 +94,8 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    `toshi/Unk7F2A1950.cpp`, `toshi/TManagedModel.cpp`,
    `toshi/TIndexFactoryResourceInterface.cpp`,
    `toshi/TIndexPoolResourceInterface.cpp`, `toshi/TRenderContext.cpp`,
-   `toshi/TResource.cpp`.
+   `toshi/TResource.cpp`, `toshi/TTextureResource.cpp`,
+   `toshi/TVertexFactoryResourceInterface.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
    - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`
@@ -605,6 +606,36 @@ GCC 2.95 (ProDG) C++ rules seen so far:
     TString16's "free with the allocator or TFree" is written out at each
     use (`TSTRING16_FREE`), because the original loads the pointer in
     each branch.
+- The next four units (0x7F2A692C-0x7F2A7C78) are five files:
+  `toshi/TShader.cpp` (one file, one `"bad_alloc"`, with TShader, TMaterial
+  and TMesh; all but `TShaderList::RemoveShader` match), `toshi/TTextureFactory.cpp`
+  (all but `Dump` match), `toshi/TTextureResource.cpp` (OpenBarnyard's
+  TTexture; linked), `toshi/TTransformObject.cpp` (split from the start of
+  the old `game/Unk7F2A73BC.cpp`; all but `GetLocalMatrixImp` and `Push`
+  match) and `toshi/TVertexFactoryResourceInterface.cpp` (linked). Found
+  there:
+  - A class whose virtual functions are all inline (TMesh, and TMaterial's
+    PreRender/PostRender) gets them after the static initialiser of the file
+    that defines its `GetClass` (the first virtual function, out of line):
+    no `#pragma interface` is needed. They come class by class in the
+    file's class order, each in its declaration order (TMesh's destructor
+    last, as OpenBarnyard declares it).
+  - The `""` of TRenderName.h's SetName can hide in the 4 zero bytes after
+    `"bad_alloc"`: the texture files' `"[ERROR]..."` is at +0x10, not +0xC.
+  - `TNodeList::Iterator` has `~Iterator() {}`, as TQList's (it gave Dump's
+    stack layout; TKernelInterface still matches).
+  - TVertexStreamFormat's constructor (in a member array) stored both
+    fields from one zero register, in field order, only with a local
+    `uiZero`; every pair of assignments gave two registers or the other
+    order.
+  - `TTransformObject::GetTranslation` matched as `?:` (`mode == 2 ? matrix
+    : translation`); the `if` form gave the branch the other way round.
+  - The renderer's matrix stack's PushNull (`fn_7F2A79F4`, `m_iTop++`) is a
+    template copy at the end of TTransformObject's code; it is written as a
+    plain member of a made-up `TMatrixStack` (`include/toshi/TTransformObject.h`).
+  - RemoveShader's loop starts with a jump to its test and leaves through
+    `beqlr`; OpenBarnyard's `bFound` form gives that loop but keeps the
+    `bFound` test, and every form without it copies the test to the top.
 - The old `game/Unk7F2A4DB4.cpp` held three files: `toshi/TModel.cpp`
   (0x7F2A4DB4-0x7F2A5C84, NonMatching: all but `LoadTRB()` match, which
   differs in the registers of the collision group's address),

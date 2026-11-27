@@ -7,9 +7,10 @@
 
 // Only an inline SetName, the same as OpenBarnyard's TMaterial::SetName
 // (out of line there; this engine's TMaterial is a TObject in
-// game/Unk7F2A692C.cpp, so the class here has a made-up name). The render files (TCameraObject,
+// src/toshi/TShader.cpp, so the class here has a made-up name). The render files (TCameraObject,
 // TSceneObject, TManagedModel, TIndexFactoryResourceInterface,
-// TIndexPoolResourceInterface) have its two strings, "" and the "[ERROR]"
+// TIndexPoolResourceInterface, TTextureFactory, TTextureResource,
+// TTransformObject, TVertexFactoryResourceInterface) have its two strings, "" and the "[ERROR]"
 // message, after their "bad_alloc", and no code that uses them: a header
 // they all include has such an inline function. Where the "" comes from is
 // a guess (an empty name for TNULL).

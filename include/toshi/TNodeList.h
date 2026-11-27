@@ -35,6 +35,7 @@ public:
     class Iterator {
     public:
         Iterator(T *a_pPtr) : m_pPtr(a_pPtr) {}
+        ~Iterator() {}
 
         T *operator->() const { return m_pPtr; }
         operator T *() const { return m_pPtr; }

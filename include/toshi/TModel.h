@@ -2,6 +2,7 @@
 #define TOSHI_TMODEL_H
 
 #include "toshi/TObject.h"
+#include "toshi/TMesh.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TPString8.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -16,14 +17,6 @@ struct TTMD;
 // The global allocator object, in toshi/TMemory.cpp.
 extern T2GlobalAllocator lbl_80197624;
 
-// A mesh of a model, with only the slot TModelInstance::Render calls.
-class TMesh : public TObject {
-public:
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Render(); // 0x38
-};
 
 // A model's collision mesh (0x28 bytes), as in OpenBarnyard. Its vectors
 // have no virtual destructor, and their template copies are written out as
