@@ -1,0 +1,608 @@
+// Toshi's memory manager (0x7F29C358-0x7F29D968), as in OpenBarnyard's
+// TMemory.cpp without dlmalloc. The file also emits the two allocators of
+// toshi/T2GlobalAllocator.h (#pragma implementation) and the global allocator object.
+#pragma implementation "T2GlobalAllocator.h"
+
+#include <new>
+#include "toshi/T2GlobalAllocator.h"
+#include "toshi/TMemory.h"
+#include "toshi/TMutex.h"
+#include "toshi/TStringManager.h"
+
+// TUtil::MemSet in OpenBarnyard: memset.
+extern "C" void *fn_7F29842C(void *a_pMem, TINT a_iValue, TUINT a_uiSize);
+// The OS heap functions (Nintendo SDK): OSAllocFromHeap, OSFreeToHeap, OSCheckHeap.
+extern "C" void *fn_80014E30(TINT a_iHeap, TUINT a_uiSize);
+extern "C" void fn_80014F2C(TINT a_iHeap, void *a_pMem);
+extern "C" TINT fn_80015094(TINT a_iHeap);
+// Debug printf (in another unit).
+extern "C" void fn_7F28E518(const TCHAR *a_szFormat, ...);
+
+static inline void *TAlignPointerUp(void *a_pPtr, TUINT a_uiAlignment)
+{
+    return (void *)(((TUINT)a_pPtr + a_uiAlignment - 1) & -a_uiAlignment);
+}
+
+const TCHAR *lbl_80196074 = "_unused";
+const TCHAR *lbl_80196078 = "xxxxxxx";
+const TCHAR *lbl_8019607C = "#MB_uID";
+
+TMutex *TMemory::ms_pGlobalMutex = TNULL;
+
+T2GlobalAllocator lbl_80197624;
+
+TMemory::TMemory()
+{
+    m_uiTotalAllocatedSize = 0;
+    for (TINT i = 0; i < 32; i++) {
+        m_aBlockSlots[i].m_pPtr = TNULL;
+        m_FreeBlocks.InsertTail(&m_aBlockSlots[i]);
+    }
+    fn_7F29842C(m_auiUnk248, 0, sizeof(m_auiUnk248));
+    m_bFlag1 = TFALSE;
+    m_bFlag2 = TTRUE;
+}
+
+TMemory::~TMemory()
+{
+    m_UsedBlocks.RemoveAll();
+    m_FreeBlocks.RemoveAll();
+}
+
+TBOOL TMemory::Initialise(TUINT a_uiHeapSize, TUINT a_uiReservedSize)
+{
+    TMemory *pMemory = (TMemory *)SysAllocClear(sizeof(TMemory));
+    new (pMemory) TMemory();
+    pMemory->m_pMemory = TNULL;
+    pMemory->m_pGlobalBlock = TNULL;
+    pMemory->m_uiGlobalFlags = 0;
+    pMemory->m_uiUnk23C = 0;
+    ms_pGlobalMutex = (TMutex *)SysAlloc(sizeof(TMutex));
+    ms_pGlobalMutex->Create();
+    pMemory->m_uiReservedSize = a_uiReservedSize;
+    pMemory->m_uiTotalAllocatedSize = (a_uiHeapSize == 0) ? GetFreePhysicalMemory() : a_uiHeapSize;
+    pMemory->m_uiMainBlockSize = pMemory->m_uiTotalAllocatedSize - a_uiReservedSize;
+    pMemory->m_pMemory = SysAlloc(pMemory->m_uiTotalAllocatedSize);
+    pMemory->SetGlobalBlock(
+        pMemory->CreateMemBlockInPlace(pMemory->m_pMemory, pMemory->m_uiTotalAllocatedSize, "Toshi"));
+    DebugPrintHALMemInfo("TOSHI Memory info directly after initialisation of Toshi memory system.");
+    return TTRUE;
+}
+
+void TMemory::Deinitialise()
+{
+    TMemory *pMemory = GetSingleton();
+    void *pMem = pMemory->m_pMemory;
+    pMemory->~TMemory();
+    ms_pGlobalMutex->Destroy();
+    SysFree(ms_pGlobalMutex);
+    ms_pGlobalMutex = TNULL;
+    SysFree(pMem);
+    SysFree(pMemory);
+}
+
+TUINT TMemory::GetFreePhysicalMemory()
+{
+    return fn_80015094(0);
+}
+
+void TMemory::SysFree(void *a_pMem)
+{
+    if (a_pMem)
+        fn_80014F2C(0, a_pMem);
+}
+
+void *TMemory::SysAlloc(TUINT a_uiSize)
+{
+    if (a_uiSize == 0)
+        a_uiSize = 1;
+    return fn_80014E30(0, a_uiSize);
+}
+
+void *TMemory::SysAllocClear(TUINT a_uiSize)
+{
+    void *pMem = SysAlloc(a_uiSize);
+    if (pMem)
+        fn_7F29842C(pMem, 0, a_uiSize);
+    return pMem;
+}
+
+TBOOL fn_7F29C820() __asm__("fn_7F29C820");
+TBOOL fn_7F29C820()
+{
+    return TTRUE;
+}
+
+TUINT TMemory::MapSizeToFreeList(TUINT a_uiSize)
+{
+    TFLOAT fSize = (TFLOAT)(TINT)(((a_uiSize + 3) & ~3) - 1);
+    TUINT uiExponentSign = (*(TINT *)&fSize) >> 23;
+    TUINT uiResult = uiExponentSign - 127;
+    if (uiResult & 1)
+        uiResult = uiExponentSign - 126;
+    uiResult = uiResult >> 1;
+    if (uiResult != 0)
+        uiResult = uiResult - 1;
+    if (uiResult > 8)
+        uiResult = 8;
+    return uiResult;
+}
+
+void *TMemory::Alloc(TUINT a_uiSize, TUINT a_uiAlignment, MemBlock *a_pMemBlock, const TCHAR *a_szFileName,
+                     TINT a_iLineNum)
+{
+    TMutexLock oLock(ms_pGlobalMutex);
+    TUINT uiRequestedSize = a_uiSize;
+    void *pAllocatedAddress = TNULL;
+    MemNode *pMemNode = TNULL;
+
+    if (uiRequestedSize < 4)
+        a_uiSize = 4;
+    if (a_uiAlignment < 8)
+        a_uiAlignment = 8;
+
+    if (a_uiAlignment < 4 || ((a_pMemBlock == TNULL ? (a_pMemBlock = m_pGlobalBlock) : a_pMemBlock), a_uiSize == 0)) {
+        fn_7F28E518("Out of Toshi Memory on block [%s], trying to alloc [%d]\n", a_pMemBlock->m_szName,
+                    uiRequestedSize);
+        return TNULL;
+    }
+
+    MemBlock *pMemBlock = a_pMemBlock;
+    TUINT uiAlignment = a_uiAlignment;
+    TUINT uiSize = a_uiSize;
+
+    TUINT uiAlignedSize = (uiSize + 3) & ~3;
+    TUINT uiRequiredSize = uiAlignedSize + sizeof(MemNode);
+
+    for (TUINT uiNodeId = MapSizeToFreeList(uiAlignedSize); uiNodeId <= 8; uiNodeId++) {
+        for (pMemNode = pMemBlock->m_apHoles[uiNodeId]; pMemNode != TNULL; pMemNode = pMemNode->pNextHole) {
+            pAllocatedAddress = TAlignPointerUp(pMemNode->GetDataRegionStart(), uiAlignment);
+            TUINT uiDataRegionStart = (TUINT)pAllocatedAddress;
+            TUINT uiDataRegionEnd = (TUINT)pMemNode->GetDataRegionEnd();
+            TUINT uiDataRegionSize = uiDataRegionEnd - uiDataRegionStart;
+
+            if (uiDataRegionEnd <= uiDataRegionStart || uiDataRegionSize < uiAlignedSize)
+                continue;
+
+            MemNode *pAllocNode = (MemNode *)(uiDataRegionStart - 0xC);
+
+            if (MemNode *pOwner = pMemNode->pOwner)
+                pOwner->uiSize = (uiDataRegionStart - (TUINT)pOwner - 24) | (pOwner->uiSize & 3);
+            else if (pAllocNode != pMemNode)
+                pMemBlock->m_pFirstHole = pAllocNode;
+
+            if (uiDataRegionSize <= uiRequiredSize) {
+                if (MemNode *pPrev = pMemNode->pPrevHole)
+                    pPrev->pNextHole = pMemNode->pNextHole;
+                else
+                    pMemBlock->m_apHoles[uiNodeId] = pMemNode->pNextHole;
+
+                if (MemNode *pNext = pMemNode->pNextHole)
+                    pNext->pPrevHole = pMemNode->pPrevHole;
+
+                if (pMemNode != pAllocNode) {
+                    TUINT uiNodeSize = pMemNode->uiSize & ~3;
+                    pAllocNode->pOwner = pMemNode->pOwner;
+                    *(MemNode **)((TUINT)pMemNode + uiNodeSize + 0xC) = pAllocNode;
+                }
+
+                pAllocNode->uiSize = uiDataRegionSize | GetSingleton()->m_uiGlobalFlags | 1;
+                pAllocNode->pMemBlock = pMemBlock;
+                return (void *)uiDataRegionStart;
+            }
+            else {
+                if (MemNode *pPrev = pMemNode->pPrevHole)
+                    pPrev->pNextHole = pMemNode->pNextHole;
+                else
+                    pMemBlock->m_apHoles[uiNodeId] = pMemNode->pNextHole;
+
+                if (MemNode *pNext = pMemNode->pNextHole)
+                    pNext->pPrevHole = pMemNode->pPrevHole;
+
+                if (pMemNode != pAllocNode) {
+                    TUINT uiNodeSize = pMemNode->uiSize & ~3;
+                    pAllocNode->pOwner = pMemNode->pOwner;
+                    *(MemNode **)((TUINT)pMemNode + uiNodeSize + 0xC) = pAllocNode;
+                }
+
+                MemNode *pNewNode = (MemNode *)(uiDataRegionStart + uiAlignedSize);
+
+                pAllocNode->uiSize = uiDataRegionSize | GetSingleton()->m_uiGlobalFlags | 1;
+                pAllocNode->pMemBlock = pMemBlock;
+                pNewNode->uiSize =
+                    (TUINT)pAllocNode + (pAllocNode->uiSize & ~3) - uiDataRegionStart - uiAlignedSize;
+                pAllocNode->uiSize = (uiAlignedSize + uiDataRegionStart - (TUINT)pAllocNode - 0xC) |
+                                     GetSingleton()->m_uiGlobalFlags | 1;
+                pAllocNode->pMemBlock = pMemBlock;
+                pNewNode->pOwner = pAllocNode;
+
+                TUINT uiNewHoleId = MapSizeToFreeList(pNewNode->uiSize & ~3);
+                MemNode *pOldNode = pMemBlock->m_apHoles[uiNewHoleId];
+                pNewNode->pNextHole = pOldNode;
+                if (pOldNode)
+                    pOldNode->pPrevHole = pNewNode;
+                pNewNode->pPrevHole = TNULL;
+                pMemBlock->m_apHoles[uiNewHoleId] = pNewNode;
+                *(MemNode **)pNewNode->GetDataRegionEnd() = pNewNode;
+                return (void *)uiDataRegionStart;
+            }
+        }
+    }
+
+    if (pMemNode == TNULL) {
+        fn_7F28E518("Out of Toshi Memory on block [%s]\n", pMemBlock->m_szName, uiRequestedSize);
+        pAllocatedAddress = TNULL;
+    }
+    return pAllocatedAddress;
+}
+
+TBOOL TMemory::Free(const void *a_pMem)
+{
+    TMutexLock oLock(ms_pGlobalMutex);
+
+    if (((TUINT)a_pMem & 3) != 0 || a_pMem == TNULL)
+        return TFALSE;
+
+    MemNode *pAllocationNode = (MemNode *)((TUINT)a_pMem - 0xC);
+    TBOOL bUnk = TFALSE;
+    TUINT uiAllocationSize = pAllocationNode->uiSize & ~3;
+    MemBlock *pMemBlock = pAllocationNode->pMemBlock;
+    pAllocationNode->uiSize = uiAllocationSize;
+    MemNode *pNextLyingNode = (MemNode *)((TUINT)pAllocationNode + uiAllocationSize + 0xC);
+    MemNode *pOwner = pAllocationNode->pOwner;
+
+    if (pOwner && !IsProcess(pOwner)) {
+        TUINT uiOwnerSize = pOwner->uiSize & ~3;
+        pOwner->uiSize = (pOwner->uiSize & 3) | (uiOwnerSize + uiAllocationSize + 0xC);
+        pNextLyingNode->pOwner = pOwner;
+        pAllocationNode = pOwner;
+
+        if (MemNode *pPrev = pOwner->pPrevHole)
+            pPrev->pNextHole = pOwner->pNextHole;
+        else
+            pMemBlock->m_apHoles[MapSizeToFreeList(uiOwnerSize)] = pOwner->pNextHole;
+
+        if (MemNode *pNext = pOwner->pNextHole)
+            pNext->pPrevHole = pOwner->pPrevHole;
+    }
+
+    if (!IsProcess(pNextLyingNode)) {
+        if (MemNode *pPrev = pNextLyingNode->pPrevHole)
+            pPrev->pNextHole = pNextLyingNode->pNextHole;
+        else
+            pMemBlock->m_apHoles[MapSizeToFreeList(pNextLyingNode->uiSize & ~3)] = pNextLyingNode->pNextHole;
+
+        if (MemNode *pNext = pNextLyingNode->pNextHole)
+            pNext->pPrevHole = pNextLyingNode->pPrevHole;
+
+        pAllocationNode->uiSize = (pAllocationNode->uiSize & 3) |
+                                  ((pAllocationNode->uiSize & ~3) + (pNextLyingNode->uiSize & ~3) + 0xC);
+        *(MemNode **)((TUINT)pNextLyingNode + (pNextLyingNode->uiSize & ~3) + 0xC) = pAllocationNode;
+    }
+
+    if (!bUnk) {
+        TUINT uiId = MapSizeToFreeList(pAllocationNode->uiSize & ~3);
+        pAllocationNode->pPrevHole = TNULL;
+        MemNode *pOld = pMemBlock->m_apHoles[uiId];
+        pAllocationNode->pNextHole = pOld;
+        if (pOld)
+            pOld->pPrevHole = pAllocationNode;
+        pMemBlock->m_apHoles[uiId] = pAllocationNode;
+    }
+
+    return TTRUE;
+}
+
+void *TMemory::Realloc(void *a_pMem, TUINT a_uiSize, MemBlock *a_pMemBlock)
+{
+    return TNULL;
+}
+
+TMemory::MemBlock *TMemory::CreateMemBlockInPlace(void *a_pMem, TUINT a_uiSize, const TCHAR *a_szName)
+{
+    TMutexLock oLock(ms_pGlobalMutex);
+
+    if (!a_pMem || a_uiSize == 0 || m_FreeBlocks.IsEmpty())
+        return TNULL;
+
+    MemBlock *pBlock = (MemBlock *)((TUINT)a_pMem & ~3);
+    a_uiSize = (((TUINT)a_pMem + a_uiSize) & ~3) - (TUINT)pBlock;
+    MemBlock *pMemBlock = pBlock;
+
+    if (pMemBlock) {
+        pMemBlock->m_pSlot = m_FreeBlocks.RemoveHead();
+        m_UsedBlocks.InsertHead(pMemBlock->m_pSlot);
+        pMemBlock->m_pSlot->m_pPtr = pMemBlock;
+    }
+
+    if (a_uiSize != 0) {
+        pMemBlock->m_uiTotalSize1 = a_uiSize;
+        for (TUINT i = 0; i < 9; i++)
+            pMemBlock->m_apHoles[i] = TNULL;
+        pBlock->m_pFirstHole = &pMemBlock->m_RootHole;
+
+        MemNode *pHole = &pMemBlock->m_RootHole;
+        TUINT uiHoleSize = a_uiSize - (sizeof(MemBlock) + sizeof(MemNode) - 4);
+        pHole->pNextHole = TNULL;
+        pHole->pPrevHole = TNULL;
+        pHole->pOwner = TNULL;
+        pHole->uiSize = uiHoleSize;
+        pMemBlock->m_apHoles[MapSizeToFreeList(uiHoleSize & ~3)] = pHole;
+
+        pHole = (MemNode *)((TUINT)pMemBlock + a_uiSize) - 1;
+        pHole->pNextHole = TNULL;
+        pHole->pPrevHole = TNULL;
+        pHole->pOwner = TNULL;
+        pHole->uiSize = GetSingleton()->m_uiGlobalFlags | 1;
+        pHole->pMemBlock = pBlock;
+
+        pBlock->m_pNextBlock = pBlock;
+        pBlock->m_uiTotalSize2 = a_uiSize;
+        TStringManager::String8Copy(pMemBlock->m_szSignature, lbl_8019607C, -1);
+        TStringManager::String8Copy(pMemBlock->m_szName, a_szName, -1);
+    }
+    else
+        pMemBlock = TNULL;
+
+    return pMemBlock;
+}
+
+TBOOL TMemory::FreeMemBlock(MemBlock *a_pMemBlock)
+{
+    TMutexLock oLock(ms_pGlobalMutex);
+
+    a_pMemBlock->m_pSlot->Remove();
+    m_FreeBlocks.InsertHead(a_pMemBlock->m_pSlot);
+    CreateMemBlockInPlace(a_pMemBlock, a_pMemBlock->m_uiTotalSize1, lbl_80196074);
+    TStringManager::String8Copy(a_pMemBlock->m_szSignature, lbl_80196078, -1);
+
+    a_pMemBlock->m_pSlot->Remove();
+    m_FreeBlocks.InsertHead(a_pMemBlock->m_pSlot);
+    return TTRUE;
+}
+
+TMemory::MemBlock *TMemory::CreateMemBlock(TUINT a_uiSize, const TCHAR *a_szName, MemBlock *a_pOwnerBlock)
+{
+    void *pMem = Alloc(a_uiSize, 8, a_pOwnerBlock, TNULL, -1);
+    return CreateMemBlockInPlace(pMem, a_uiSize, a_szName);
+}
+
+TMemory::MemBlock *TMemory::CreateMemBlockInPlace2(void *a_pMem, TUINT a_uiSize, const TCHAR *a_szName)
+{
+    return CreateMemBlockInPlace(a_pMem, a_uiSize, a_szName);
+}
+
+void TMemory::DestroyMemBlock(MemBlock *a_pMemBlock)
+{
+    FreeMemBlock(a_pMemBlock);
+    Free(a_pMemBlock);
+}
+
+void TMemory::GetMemInfo(MemInfo &a_rMemInfo, MemBlock *a_pMemBlock)
+{
+    TMutexLock oLock(ms_pGlobalMutex);
+
+    if (!a_pMemBlock)
+        a_pMemBlock = GetSingleton()->m_pGlobalBlock;
+
+    a_rMemInfo.m_uiUnk3 = 28;
+    a_rMemInfo.m_uiUnk4 = 28;
+    a_rMemInfo.m_uiTotalSize = 0;
+    a_rMemInfo.m_uiLogicTotalSize = 0;
+    a_rMemInfo.m_uiLargestHole = 0;
+    a_rMemInfo.m_uiLargestProcess = 0;
+    a_rMemInfo.m_uiSmallestHole = 0;
+    a_rMemInfo.m_uiSmallestProcess = 0;
+    a_rMemInfo.m_uiTotalFree = 0;
+    a_rMemInfo.m_uiLogicTotalFree = 0;
+    a_rMemInfo.m_uiTotalUsed = 0;
+    a_rMemInfo.m_uiLogicTotalUsed = 0;
+    a_rMemInfo.m_iNumHoles = 0;
+    a_rMemInfo.m_iNumProcesses = 0;
+    MemNode *pHole = a_pMemBlock->m_pFirstHole;
+    TUINT uiTotalSize = a_pMemBlock->m_uiTotalSize1;
+    TUINT uiUnk = (TUINT)pHole - (TUINT)a_pMemBlock - 88;
+    a_rMemInfo.m_uiUnk3 = uiUnk;
+    a_rMemInfo.m_uiTotalSize = uiTotalSize;
+    a_rMemInfo.m_uiLogicTotalSize = uiTotalSize;
+    a_rMemInfo.m_uiSmallestProcess = (TUINT)-1;
+    a_rMemInfo.m_uiSmallestHole = (TUINT)-1;
+    a_rMemInfo.m_uiUnk4 = uiUnk;
+    a_rMemInfo.m_uiLargestProcess = 0;
+    a_rMemInfo.m_uiLargestHole = 0;
+
+    TUINT uiNodeSize = pHole->uiSize;
+
+    while ((uiNodeSize & ~3) != 0) {
+        a_rMemInfo.m_uiUnk3 += sizeof(MemNode) - 4;
+        TUINT uiHoleSize = pHole->uiSize & ~3;
+
+        if (IsProcess(pHole)) {
+            a_rMemInfo.m_iNumProcesses++;
+            a_rMemInfo.m_uiTotalUsed += uiHoleSize;
+            if (uiHoleSize > a_rMemInfo.m_uiLargestProcess)
+                a_rMemInfo.m_uiLargestProcess = uiHoleSize;
+            if (uiHoleSize < a_rMemInfo.m_uiSmallestProcess)
+                a_rMemInfo.m_uiSmallestProcess = uiHoleSize;
+        }
+        else {
+            a_rMemInfo.m_iNumHoles++;
+            a_rMemInfo.m_uiTotalFree += uiHoleSize;
+            if (uiHoleSize > a_rMemInfo.m_uiLargestHole)
+                a_rMemInfo.m_uiLargestHole = uiHoleSize;
+            if (uiHoleSize < a_rMemInfo.m_uiSmallestHole)
+                a_rMemInfo.m_uiSmallestHole = uiHoleSize;
+        }
+
+        pHole = (MemNode *)pHole->GetDataRegionStart();
+        pHole = (MemNode *)((TUINT)pHole + uiHoleSize);
+        uiNodeSize = pHole->uiSize;
+    }
+
+    a_rMemInfo.m_uiLogicTotalUsed += a_rMemInfo.m_uiTotalUsed + a_rMemInfo.m_uiUnk4;
+    a_rMemInfo.m_uiLogicTotalFree = a_rMemInfo.m_uiTotalFree;
+
+    if (a_rMemInfo.m_uiSmallestHole == (TUINT)-1)
+        a_rMemInfo.m_uiSmallestHole = 0;
+}
+
+// The original's .rodata has these strings after Alloc's, but no function
+// uses them: an inline function that the compiler never emitted wrote them.
+// This stand-in prints a MemInfo with them; the real one is unknown.
+static inline void DebugPrintMemInfo(const TMemory::MemInfo &a_rInfo, TINT a_iId)
+{
+    fn_7F28E518("TMemoryManager: Memory Info Dump [%d]:\n{\n", a_iId);
+    fn_7F28E518("Total Size=%d\n", a_rInfo.m_uiTotalSize);
+    fn_7F28E518("Total Size=%d - Logic\n", a_rInfo.m_uiLogicTotalSize);
+    fn_7F28E518("Total Free=%d\n", a_rInfo.m_uiTotalFree);
+    fn_7F28E518("Logic Total Free=%d\n", a_rInfo.m_uiLogicTotalFree);
+    fn_7F28E518("Total Used=%d\n", a_rInfo.m_uiTotalUsed);
+    fn_7F28E518("Logic Total Used=%d\n", a_rInfo.m_uiLogicTotalUsed);
+    fn_7F28E518("Total Holes=%d\n", a_rInfo.m_iNumHoles);
+    fn_7F28E518("Total Processes=%d\n", a_rInfo.m_iNumProcesses);
+    fn_7F28E518("Largest Hole=%d\n", a_rInfo.m_uiLargestHole);
+    fn_7F28E518("Largest Process=%d\n", a_rInfo.m_uiLargestProcess);
+    fn_7F28E518("Smallest Hole=%d\n", a_rInfo.m_uiSmallestHole);
+    fn_7F28E518("Smallest Process=%d\n", a_rInfo.m_uiSmallestProcess);
+    fn_7F28E518("}\n");
+}
+
+void TMemory::DumpMemInfo()
+{
+}
+
+void TMemory::DebugPrintHALMemInfo(const TCHAR *a_szText)
+{
+}
+
+TBOOL TMemory::TestMemIntegrity(MemBlock *a_pMemBlock)
+{
+    TMutexLock oLock(ms_pGlobalMutex);
+
+    if (!a_pMemBlock)
+        a_pMemBlock = GetSingleton()->m_pGlobalBlock;
+
+    MemInfo oInfo;
+    oInfo.m_uiTotalSize = a_pMemBlock->m_uiTotalSize1;
+    oInfo.m_uiLogicTotalSize = a_pMemBlock->m_uiTotalSize1;
+    MemNode *pNode = a_pMemBlock->m_pFirstHole;
+    TUINT uiUnk = (TUINT)pNode - (TUINT)a_pMemBlock - 88;
+    TUINT uiMaxNodes = a_pMemBlock->m_uiTotalSize1 / 12;
+    TBOOL bFoundProcess = TFALSE;
+    TBOOL bResult = TTRUE;
+    oInfo.m_uiSmallestHole = (TUINT)-1;
+    oInfo.m_uiLargestHole = 0;
+    oInfo.m_uiLogicTotalUsed = uiUnk;
+    oInfo.m_uiTotalSize = 0;
+    oInfo.m_uiTotalFree = 0;
+    oInfo.m_uiLogicTotalFree = 0;
+    oInfo.m_uiTotalUsed = 0;
+    oInfo.m_iNumHoles = 0;
+    oInfo.m_iNumProcesses = 0;
+    oInfo.m_uiSmallestProcess = (TUINT)-1;
+    oInfo.m_uiLargestProcess = 0;
+    oInfo.m_uiUnk3 = uiUnk;
+    oInfo.m_uiUnk4 = uiUnk;
+
+    while ((pNode->uiSize & ~3) != 0) {
+        oInfo.m_uiLogicTotalUsed += sizeof(MemBlock) - sizeof(MemNode);
+        TUINT uiSize = pNode->uiSize & ~3;
+
+        if (IsProcess(pNode)) {
+            if (!bFoundProcess)
+                bFoundProcess = TTRUE;
+            if (pNode->pMemBlock != a_pMemBlock)
+                return TFALSE;
+            oInfo.m_iNumProcesses++;
+            oInfo.m_uiTotalUsed += uiSize;
+            oInfo.m_uiLogicTotalUsed += uiSize;
+            if (uiSize > oInfo.m_uiLargestProcess)
+                oInfo.m_uiLargestProcess = uiSize;
+            if (uiSize < oInfo.m_uiSmallestProcess)
+                oInfo.m_uiSmallestProcess = uiSize;
+        }
+        else {
+            oInfo.m_iNumHoles++;
+            oInfo.m_uiTotalFree += uiSize;
+            if (uiSize > oInfo.m_uiLargestHole)
+                oInfo.m_uiLargestHole = uiSize;
+            if (uiSize < oInfo.m_uiSmallestHole)
+                oInfo.m_uiSmallestHole = uiSize;
+        }
+
+        if (--uiMaxNodes == 0)
+            return TFALSE;
+
+        MemNode *pPrev = pNode;
+        pNode = (MemNode *)((TUINT)pNode + 0xC + uiSize);
+        if (pNode->pOwner != pPrev && (pNode->uiSize & ~3) != 0)
+            return TFALSE;
+    }
+
+    TINT iNumListedHoles = 0;
+    uiMaxNodes = a_pMemBlock->m_uiTotalSize1 / 12;
+
+    for (TUINT i = 0; i < 9; i++) {
+        TINT iIndex = 0;
+        bResult = TTRUE;
+        for (MemNode *pHole = a_pMemBlock->m_apHoles[i]; pHole != TNULL; pHole = pHole->pNextHole) {
+            if (IsProcess(pHole))
+                return TFALSE;
+            if (iIndex != 0 ? pHole->pPrevHole->pNextHole != pHole : pHole->pPrevHole != TNULL)
+                return TFALSE;
+            iNumListedHoles++;
+            iIndex++;
+            if (--uiMaxNodes == 0)
+                return TFALSE;
+        }
+    }
+
+    if (iNumListedHoles != oInfo.m_iNumHoles)
+        return TFALSE;
+    return bResult;
+}
+
+void TFree(void *a_pMem)
+{
+    TMemory::GetSingleton()->Free(a_pMem);
+}
+
+void *TMalloc(TUINT a_uiSize, TMemory::MemBlock *a_pMemBlock, const TCHAR *a_szFileName, TINT a_iLineNum)
+{
+    TMemory *pMemory = TMemory::GetSingleton();
+    if (!a_pMemBlock)
+        a_pMemBlock = pMemory->GetGlobalBlock();
+    void *pMem = pMemory->Alloc(a_uiSize, 8, a_pMemBlock, a_szFileName, a_iLineNum);
+    if (!pMem)
+        fn_7F28E518("Out of Toshi Memory on block [%s]\n", a_pMemBlock->m_szName, a_uiSize);
+    return pMem;
+}
+
+void *TRealloc(void *a_pMem, TUINT a_uiSize, TMemory::MemBlock *a_pMemBlock)
+{
+    if (!a_pMemBlock)
+        a_pMemBlock = TMemory::GetSingleton()->GetGlobalBlock();
+    void *pMem = TMemory::GetSingleton()->Realloc(a_pMem, a_uiSize, a_pMemBlock);
+    if (!pMem)
+        fn_7F28E518("Out of Toshi Memory on block [%s]\n", a_pMemBlock->m_szName, a_uiSize);
+    return pMem;
+}
+
+void *TMemalign(TUINT a_uiAlignment, TUINT a_uiSize, TMemory::MemBlock *a_pMemBlock)
+{
+    if (!a_pMemBlock)
+        a_pMemBlock = TMemory::GetSingleton()->GetGlobalBlock();
+    void *pMem = TMemory::GetSingleton()->Alloc(a_uiSize, a_uiAlignment, a_pMemBlock, TNULL, -1);
+    if (!pMem)
+        fn_7F28E518("Out of Toshi Memory on block [%s]\n", a_pMemBlock->m_szName, a_uiSize);
+    return pMem;
+}
+
+TMemory::MemBlock *TMemory::SetGlobalBlock(MemBlock *a_pMemBlock)
+{
+    MemBlock *pOldMemBlock = m_pGlobalBlock;
+    m_pGlobalBlock = a_pMemBlock;
+    return pOldMemBlock;
+}
+
+typedef char TMemorySizeCheck[sizeof(TMemory) == 0x2B0 ? 1 : -1];

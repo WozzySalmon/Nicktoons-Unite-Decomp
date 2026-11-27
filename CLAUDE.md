@@ -178,6 +178,29 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   `fn_7F0061DC`, `fn_7F006264`. Their names need X, which only their callers can
   show. A two-instruction getter (`lwz r3, 8(r3); blr`) matches many functions,
   so a match alone doesn't name it.
+- A class whose virtual functions are all inline gets one global copy of
+  them, after the static initialiser, and its vtable in `.rodata`, only in
+  the unit with `#pragma implementation "HEADER.h"` when the header has
+  `#pragma interface` (`toshi/T2GlobalAllocator.h`, emitted by
+  `toshi/TMemory.cpp`). They come in the class's declaration order, which can
+  differ from the vtable's (the base class's order). Every inline function of
+  such a header is emitted there, so keep other inline code out of it.
+- `toshi/TMemory.cpp` (0x7F29C358-0x7F29D968, split from
+  `game/Unk7F29ACF0.cpp`) is OpenBarnyard's TMemory without dlmalloc; 41 of
+  44 functions match (`Alloc`, `CreateMemBlockInPlace` and
+  `fn_7F29D2EC`, OpenBarnyard's TestMemIntegrity, don't yet). `TMemory`
+  derives from `TSingleton<TMemory>`: the destructor clears the pointer after
+  the members are destroyed. `TMutexLock`'s constructor and destructor are
+  inline and call the out-of-line `Create` (returns `Lock()`'s result, not
+  `this`) and `Destroy` (no in-charge flag).
+- The scheduler reorders independent stores, so the source order of a run of
+  stores isn't the emitted order; try orders (a small script that permutes
+  lines and runs fncmp -q finds it fast). A store that is overwritten later
+  in the function is scheduled first, so keep "redundant" stores the
+  original has (GetMemInfo's second `m_uiLargestHole = 0`).
+- Address arithmetic shape matters: `(TUINT)p + size + 0xC` gives
+  `add; addi`, an inline returning `(void *)((TUINT)this + 0xC)` then
+  `+ size` in a second statement gives `addi; add` on the same register.
 - Toshi's `T2DynamicVector<T>` here has a virtual destructor (unlike
   OpenBarnyard's): the vtable pointer is at 0x14 and the object is 0x18 bytes.
 - Globals of 8 bytes or less are reached through r13 (small data). For an unknown

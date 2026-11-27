@@ -238,7 +238,7 @@ public:
     void Unk7F028C7C() __asm__("fn_7F028C7C"); // fn_7F028C7C
     UNK_SINGLETON_STATICS(TUnk801956AC, "lbl_801956AC");
 };
-extern TMemoryHeap *lbl_800E86D0[];
+extern TMemory::MemBlock *lbl_800E86D0[];
 extern TINT lbl_80195B20;
 extern "C" {
 void fn_7F07496C(void);
@@ -317,7 +317,7 @@ public:
 
 void AApplicationExit();
 TUnk800E86DC *GetUnk800E86DC();
-void PrintMemInfo(const TCHAR *a_szName, TMemoryHeap *a_pMemBlock);
+void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
 // Used by AApplication::CreateUnk59C4, which loads data\strpool.dat.
 class TPString8Pool { // 0x30 bytes; loaded from data\\strpool.dat
@@ -989,10 +989,10 @@ TBOOL AApplication::GetUnkD0Flag()
 }
 
 // fn_7F00606C: prints the memory statistics of a memory block (the global block if TNULL).
-void PrintMemInfo(const TCHAR *a_szName, TMemoryHeap *a_pMemBlock)
+void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock)
 {
     if (!a_pMemBlock)
-        a_pMemBlock = lbl_80196080->GetGlobalBlock();
+        a_pMemBlock = TMemory::GetSingleton()->GetGlobalBlock();
     TMemory::MemInfo oInfo;
     TMemory::GetMemInfo(oInfo, a_pMemBlock);
     fn_7F28E518("%s:\tF=%i, \tU=%i, \tH=%i, \tSH=%i, \tLH=%i\n", a_szName, oInfo.m_uiLogicTotalFree,

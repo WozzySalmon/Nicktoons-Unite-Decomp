@@ -2680,8 +2680,12 @@ game/Unk7F29999C.cpp:
 	.dtors      start:0x7F315A10 end:0x7F315A14
 
 game/Unk7F29ACF0.cpp:
-	.vmtext     start:0x7F29ACF0 end:0x7F29D968
+	.vmtext     start:0x7F29ACF0 end:0x7F29C358
+
+toshi/TMemory.cpp:
+	.vmtext     start:0x7F29C358 end:0x7F29D968
 	.ctors      start:0x7F315184 end:0x7F315188
+	.rodata     start:0x800AE830 end:0x800AEAD8
 
 game/Unk7F29D968.cpp:
 	.vmtext     start:0x7F29D968 end:0x7F29E2B4

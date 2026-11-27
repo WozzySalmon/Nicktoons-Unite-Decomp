@@ -6,18 +6,15 @@
 // - 0x7F2A0F9C: wrappers for the OS semaphore, mutex, message queue and thread
 
 #include "toshi/TString8.h"
-#include "toshi/T2Allocator.h"
+#include "toshi/T2GlobalAllocator.h"
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
 #include <stdarg.h>
 #include <string.h>
 
-// The global allocator object in .sbss (OpenBarnyard's T2GlobalAllocator, vtable
-// lbl_800AEA88). Its constructor, fn_7F29D6FC, only stores the vtable pointer.
-class TUnk80197624 : public T2Allocator {
-};
-extern TUnk80197624 lbl_80197624;
+// The global allocator object, in toshi/TMemory.cpp.
+extern T2GlobalAllocator lbl_80197624;
 
 // The empty string every TString8 points at when it has no buffer.
 extern TCHAR lbl_801960AC[4];
