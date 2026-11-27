@@ -2687,8 +2687,10 @@ toshi/TRandom.cpp:
 toshi/TScheduler.cpp:
 	.vmtext     start:0x7F2955DC end:0x7F295EE8
 
-game/Unk7F295EE8.cpp:
+toshi/TStringManager.cpp:
 	.vmtext     start:0x7F295EE8 end:0x7F2965EC
+	.rodata     start:0x800AE2F8 end:0x800AE320
+	.sdata      start:0x80196050 end:0x80196054
 
 toshi/TTask.cpp:
 	.vmtext     start:0x7F2965EC end:0x7F296B00

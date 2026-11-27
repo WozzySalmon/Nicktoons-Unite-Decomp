@@ -344,13 +344,6 @@ public:
     TUnk7F29DA70(TUnk800E86DC *a_pUnk) __asm__("__14TPString16PoolP11T2Allocator");
     TINT m_unk00[0x1C / 4];
 };
-class TUnk80196050 { // Toshi's TUtil?
-public:
-    static TPString8Pool *GetTPStringPool() __asm__("fn_7F295FB0"); // fn_7F295FB0: returns lbl_80196050->m_unk4
-    void Unk7F295F98(TPString8Pool *a_pUnk) __asm__("fn_7F295F98"); // fn_7F295F98
-    void Unk7F295FA4(TUnk7F29DA70 *a_pUnk) __asm__("fn_7F295FA4"); // fn_7F295FA4
-};
-extern TUnk80196050 *lbl_80196050;
 
 // Used by AApplication::CreateUnk5A60: three free lists grown to 0x40 items
 // (the third is TPooledString8's).
@@ -452,26 +445,26 @@ void AApplication::InitApp()
     {
         TUnk7F03AE80 *pUnk = m_pUnk48;
         TPString8 oName;
-        oName.Create(TUnk80196050::GetTPStringPool(), "Music");
+        oName.Create(TUnk80196050::GetTPString8Pool(), "Music");
         pUnk->Unk7F03D4A4(oName, m_pUnk68->m_pUnkC->m_oUnkC0.m_fUnk4, 0.0f);
     }
     TFLOAT fUnk = m_pUnk68->m_pUnkC->m_oUnkC0.m_fUnk0;
     {
         TUnk7F03AE80 *pUnk = m_pUnk48;
         TPString8 oName;
-        oName.Create(TUnk80196050::GetTPStringPool(), "GUI");
+        oName.Create(TUnk80196050::GetTPString8Pool(), "GUI");
         pUnk->Unk7F03D4A4(oName, fUnk, 0.0f);
     }
     {
         TUnk7F03AE80 *pUnk = m_pUnk48;
         TPString8 oName;
-        oName.Create(TUnk80196050::GetTPStringPool(), "VO");
+        oName.Create(TUnk80196050::GetTPString8Pool(), "VO");
         pUnk->Unk7F03D4A4(oName, fUnk, 0.0f);
     }
     {
         TUnk7F03AE80 *pUnk = m_pUnk48;
         TPString8 oName;
-        oName.Create(TUnk80196050::GetTPStringPool(), "InGame");
+        oName.Create(TUnk80196050::GetTPString8Pool(), "InGame");
         pUnk->Unk7F03D4A4(oName, fUnk, 0.0f);
     }
     new TUnk80195C40;
@@ -555,14 +548,14 @@ void AApplication::InitApp()
     TUnk7F043640 *pGui;
     {
         TPString8 oName;
-        oName.Create(TUnk80196050::GetTPStringPool(), "gui");
+        oName.Create(TUnk80196050::GetTPString8Pool(), "gui");
         pGui = TUnk7F043640::Find(oName);
     }
     bool bGui = !pGui->Unk1();
     TUnk7F043640 *pMusic;
     {
         TPString8 oName;
-        oName.Create(TUnk80196050::GetTPStringPool(), "music");
+        oName.Create(TUnk80196050::GetTPString8Pool(), "music");
         pMusic = TUnk7F043640::Find(oName);
     }
     bool bMusic = !pMusic->Unk1();
@@ -845,9 +838,9 @@ void AApplication::SetUnk78(TINT a_iUnk)
 TBOOL AApplication::CreateUnk59C4()
 {
     TPString8Pool *pUnk = new TPString8Pool("data\\strpool.dat", 0x400, 0, &lbl_800E86DC, 0);
-    lbl_80196050->Unk7F295F98(pUnk);
+    TUnk80196050::ms_pInstance->SetTPString8Pool(pUnk);
     TUnk7F29DA70 *pUnk2 = new TUnk7F29DA70(&lbl_800E86DC);
-    lbl_80196050->Unk7F295FA4(pUnk2);
+    TUnk80196050::ms_pInstance->SetTPString16Pool((TPString16Pool *)pUnk2);
     pUnk->Unk7F29F190();
     return TTRUE;
 }

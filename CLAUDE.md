@@ -82,7 +82,7 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    `toshi/TFreeList.cpp`, `toshi/TApplication.cpp`, `toshi/TBitArray.cpp`,
    `toshi/TDebug.cpp`, `toshi/TDList.cpp`, `toshi/TEvent.cpp`,
    `game/Unk7F28E5DC.cpp`, `toshi/TTask.cpp`, `toshi/TMutexLock.cpp`,
-   `toshi/TRandom.cpp`.
+   `toshi/TRandom.cpp`, `toshi/TStringManager.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
    - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`
@@ -306,6 +306,22 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   struct (the tree's `Iterator`) stays on the stack; and the inline
   `TNodeTree` code matched only with `Remove(T *, TBOOL)`, the pointer
   overload, in `DeleteAll`.
+- `toshi/TStringManager.cpp` (0x7F295EE8-0x7F2965EC, was
+  `game/Unk7F295EE8.cpp`, linked): a small class that holds the two string
+  pools (`TUnk80196050`, its instance in `lbl_80196050`), then
+  TStringManager's wrappers of the C library. Found there:
+  - The file's `.rodata` has `"True"`, `"False"` and a 16-bit `"%c"` that
+    no function in the game uses; two never-emitted `static inline`
+    functions in the .cpp give them.
+  - `a ? f() : g()` and `if (a) return f(); return g();` can place the
+    two calls the other way round; `String8Copy` matched with `== -1 ?`,
+    the compares only with `!= -1 ?`.
+  - `String16Length` matched only with a local set in both branches of an
+    `if`/`else`; every `return` form copied the argument to another
+    register first.
+  - newlib's `isupper` (`(_ctype_ + 1)[(unsigned)c] & 1`) needs the
+    pointer-sum form, `*(lbl_800B6591 + (TUINT)c)`: plain indexing of the
+    array swaps the `lbzx` operands.
 - `toshi/TApplication.cpp` (0x7F28E1AC-0x7F28E3DC, split from
   `game/Unk7F28DF4C.cpp`, linked) is OpenJPOG's TApplication without the
   console; the kernel is the global `lbl_8019606C`
