@@ -384,9 +384,11 @@ config.progress_categories = [
 config.progress_each_module = args.verbose
 # Optional extra arguments to `objdiff-cli report generate`
 config.progress_report_args = [
-    # Marks relocations as mismatching if the target value is different
-    # Default is "functionRelocDiffs=none", which is most lenient
-    # "--config functionRelocDiffs=data_value",
+    # Count a function only when every relocation points at the same symbol and
+    # address, and referenced data has the same value. The default ("none")
+    # counted functions that store to the wrong global or call the wrong function.
+    "--config",
+    "functionRelocDiffs=all",
 ]
 
 if args.mode == "configure":

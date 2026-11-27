@@ -24,18 +24,36 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
 3. Write it in `src/game/UNIT.cpp`, headers in `include/`. Unknown classes and globals
    keep address names (`TUnk7F055728`, `lbl_800E86DC`) so they still link.
 4. Compare: `tools/fncmp.py src/game/UNIT.cpp MANGLED_NAME fn_7FXXXXXX` (add `-v all` to
-   try every ProDG version, `-q` for one line). It uses the game's flags, ignores a
-   linker-filled field only when both sides have the same kind of relocation there
-   (`~~` marks a one-sided one), checks that both sides' relocations point at the
-   same address when both names are in `symbols.txt` (`@@` marks a mismatch),
-   checks that a not-yet-named target pairs with one original name throughout the
-   function (`%%`), and compares branches inside the function exactly. The `-q`
-   line says how many targets were checked only for consistency.
-   objdiff's progress (`build/GNOE78/report.json`) is the final word.
+   try every ProDG version, `-q` for one line). Its docstring lists every check.
+   In short: the instructions, every call and data target by address (`@@`), and
+   the bytes of strings, constants and tables against the original game (`$$`).
+   It prints VERIFIED (exit 0), UNVERIFIED (exit 3: the code matches, but some
+   targets could only be checked for consistency, `%%`, because their names
+   aren't in `symbols.txt` yet) or differs (exit 1). Only VERIFIED counts as a
+   match. objdiff's progress (`build/GNOE78/report.json`) runs in strict mode
+   (`functionRelocDiffs=all`) and is the final word.
+   - To verify a call to a function nobody has decompiled, don't invent a C++ name
+     for it in `symbols.txt`. Give the declaration the original's name:
+     `void Init() __asm__("fn_7F0115C4");` or
+     `static TUnkX *ms_pSingleton __asm__("lbl_80195874");`. This works on free
+     functions, members, virtual functions and static members. Never put it on a
+     non-virtual destructor: ProDG then silently drops the destructor call
+     (`delete p` only frees, and a local's destructor isn't called). Rename a symbol in `symbols.txt` only once its own
+     code shows what it is.
+   - A unit's strings and constants only pass objdiff's strict mode once the unit
+     owns its `.rodata` range in `splits.txt` and the layout matches.
 5. When it matches, rename the function in `config/GNOE78/symbols.txt` to its mangled
    name (objdiff pairs functions by name), then `ninja` must still print both `OK`s
    and the progress line counts it. Don't mark a renamed symbol `scope:local`: dtk
-   then adds `_ADDRESS` to its name and objdiff can't pair it.
+   then adds `_ADDRESS` to its name and objdiff can't pair it. The exception is
+   the compiler-generated functions that every unit has under the same name
+   (`__static_initialization_and_destruction_0`, `_GLOBAL_.I/.D.*`): they must
+   stay `scope:local`, or the linker binds every unit's call to one copy.
+6. The final `OK` check doesn't test our code yet. Every unit is still
+   `NonMatching`, so the build links the original bytes. A unit's code is only
+   proven by the final check once it fully matches (code and data) and is switched
+   to `Matching`. Bustin' Out's notes say SN's linker resolves a missing symbol to 0
+   without an error, so check the undefined symbols before linking a unit.
 
 GCC 2.95 (ProDG) C++ rules seen so far:
 - The vtable pointer sits after all the data of the first class with virtual
@@ -100,11 +118,18 @@ GCC 2.95 (ProDG) C++ rules seen so far:
 - A unit can hold several of the original source files (units end at each
   `_GLOBAL_.I` function, and not every file has one). `toshi/TString.cpp` holds
   `TPString8` pool code, the 16-bit string, `TString8` and OS thread wrappers.
-- Name a library function from its own code, never from what a caller seems to
-  want: `strchr` and `strstr` were once named the wrong way round from the two
+- Name a function from its own code, never from what a caller seems to want:
+  `strchr` and `strstr` were once named the wrong way round from the two
   `TString8::Find` overloads, which were swapped as well, and every check passed
-  because both sides agreed. Callers' arguments (a string pointer or a character)
-  tell overloads apart.
+  because both sides agreed. For an overload pair (`Find(char)` and
+  `Find(const char *)`, `operator[]` and `operator[] const`), check the function's
+  own code and at least one caller's arguments or use of the result (a string
+  pointer or a character; a store through the result means non-const).
+- Name a C library function only from a byte-for-byte match with compiled
+  newlib 1.8.2 source (SN's C library; a copy is in the Lego Star Wars decomp,
+  `src/sn/libc`), or from a written explanation of its own code. `strstr`,
+  `strcmp`, `strncmp`, `strcpy`, `strncpy`, `strlen` and `memcpy` match newlib;
+  `stricmp` is SN's own and doesn't.
 
 ## Layout of the binary
 

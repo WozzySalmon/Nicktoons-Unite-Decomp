@@ -11,31 +11,43 @@ Usage:
           "all" to try every version
   -q      print only the summary line
 
-Instructions are compared as raw 32-bit words. A field that the linker fills in
-(a relocation: call target, symbol address, small-data offset) is ignored only
-when both sides have the same kind of relocation on that instruction, so
-`bl foo` matches `bl fn_7F001234` but `lwz r3, 0x44(r3)` doesn't match a
-small-data load. A relocation on one side only is a mismatch (marked "~~"); this
-also happens where dtk didn't symbolize an address in the original.
+Exit code: 0 = VERIFIED (code and every target checked), 3 = the code matches
+but some targets could not be checked (UNVERIFIED, see below), 1 = it differs.
+With -v all, the worst result of all versions.
 
-Branches inside the function are compared exactly: ProDG puts a relocation on
-them too (to the section plus an offset), which is resolved here.
-
-Where both sides' relocation targets are names in config/GNOE78/symbols.txt
-(plus an offset), their addresses must be the same too (marked "@@" if not), so
-storing to the wrong one of two globals is caught. A call to another function
-in the same file is named from the object's symbols first, so it is checked too.
-A compiled name that isn't in symbols.txt yet (a new mangled name) must still
-pair with one original name throughout the function, and each original name
-with one compiled name (marked "%%" if not); that catches two swapped calls or
-stores. A section-relative target (".rodata+0x10", a string) is not checked; the
--q line counts the relocations that weren't checked against addresses.
+What is compared, and the mark on a line that fails:
+- Instructions as raw 32-bit words. A field the linker fills in (a relocation:
+  call target, symbol address, small-data offset) is ignored only when both
+  sides have the same kind of relocation there (`@ha`, `@h`, `@l`, sda21,
+  branch). A relocation on one side only, or of another kind: "~~". This also
+  happens where dtk didn't symbolize an address in the original. Other: "!!".
+- Branches inside the function exactly (ProDG relocates them to the section
+  plus an offset, which is resolved here). A call to another function in the
+  same file is named from the object's symbol table.
+- Targets. When both sides' names are in config/GNOE78/symbols.txt, their
+  addresses (with offsets) must be the same: "@@".
+- Data. When the compiled target is data in the object itself (a string or
+  constant in .rodata/.sdata2, a vtable, a static table), its bytes are
+  compared with the original game's bytes at the original target's address
+  (from orig/GNOE78/main_vm.dol): the loaded width for a load or store, the
+  string up to its 0 for a string, the object's size for a named object.
+  Pointers inside that data are checked through their relocations. "$$".
+- A target whose compiled name isn't in symbols.txt yet (a call to an
+  undecompiled function by its C++ name) can't be checked by address. It must
+  still pair with one original name, at the same offset, throughout the
+  function, and each original name with one compiled name: "%%". That catches
+  two swapped calls or stores, but not a single wrong one, so such a function
+  is only UNVERIFIED. To verify it, declare the callee with the original's
+  name: `void Init() __asm__("fn_7F0115C4");` (see CLAUDE.md).
+- Data in .bss (no bytes) or data whose original address is unknown is also
+  UNVERIFIED.
 
 Default flags are the game's (configure.py cflags_game): -O2 -fno-weak and the
-include paths. Exit code 0 when the function matches with every version tried.
+include paths.
 """
 import os
 import re
+import struct
 import subprocess
 import sys
 import tempfile
@@ -45,131 +57,289 @@ ROOT = Path(__file__).resolve().parent.parent
 BIN = ROOT / "build/binutils"
 PRODG = ROOT / "build/compilers/ProDG"
 WIBO = ROOT / "build/tools/wibo"
-
 SYMBOLS = ROOT / "config/GNOE78/symbols.txt"
+ORIG_DOL = ROOT / "orig/GNOE78/main_vm.dol"
 
 DEFAULT_FLAGS = ["-O2", "-fno-weak", f"-I{ROOT / 'include'}", f"-I{ROOT / 'build/GNOE78/include'}"]
 
-# Relocation kinds and the field each one fills in.
-# The three 16-bit address halves are separate kinds, so `@ha` doesn't match `@h`.
+# Relocation kinds and the instruction field each one fills in.
 KIND_MASKS = {"addr16_ha": 0xFFFF, "addr16_h": 0xFFFF, "addr16_l": 0xFFFF,
               "sda21": 0x1FFFFF, "rel24": 0x03FFFFFC, "rel14": 0xFFFC}
-RELOC_KINDS = {
-    "R_PPC_ADDR16_HA": "addr16_ha",
-    "R_PPC_ADDR16_HI": "addr16_h",
-    "R_PPC_ADDR16_LO": "addr16_l",
-    "R_PPC_EMB_SDA21": "sda21",
-    "R_PPC_REL24": "rel24",
-    "R_PPC_REL14": "rel14",
-}
+RELOC_TYPES = {6: "addr16_ha", 5: "addr16_h", 4: "addr16_l", 109: "sda21", 10: "rel24", 11: "rel14"}
+R_PPC_ADDR32 = 1
+
+# Bytes a load or store moves, by primary opcode.
+ACCESS_WIDTH = {32: 4, 33: 4, 36: 4, 37: 4, 34: 1, 35: 1, 38: 1, 39: 1, 40: 2, 41: 2, 42: 2, 43: 2,
+                44: 2, 45: 2, 48: 4, 49: 4, 52: 4, 53: 4, 50: 8, 51: 8, 54: 8, 55: 8}
+
+VERIFIED, UNVERIFIED, DIFFERS = 0, 3, 1
 
 
-def original_target(text, kind):
-    """The symbol (name or name+0xN) a relocated instruction in the original refers to."""
-    if kind and (kind == "sda21" or kind.startswith("addr16")):
-        m = re.search(r"([^\s,()]+)@(?:sda21|ha|h|l)\b", text)
-        return m.group(1) if m else None
-    if kind in ("rel24", "rel14"):
-        return text.split()[-1].split(",")[-1]
-    return None
-
+# --- symbols.txt and the original game ---------------------------------------
 
 _symbols = None
 
 
-def symbol_address(target):
-    """Address of `name` or `name+0xN` from symbols.txt, or None if unknown."""
+def symbols():
+    """name -> (address, size) from symbols.txt. A name given twice maps to None."""
     global _symbols
     if _symbols is None:
         _symbols = {}
         for line in open(SYMBOLS):
-            m = re.match(r"(\S+) = \.\w+:0x([0-9A-Fa-f]+);", line)
+            m = re.match(r"(\S+) = \.\w+:0x([0-9A-Fa-f]+);(?:.*size:0x([0-9A-Fa-f]+))?", line)
             if m:
-                _symbols[m.group(1)] = int(m.group(2), 16)
+                value = (int(m.group(2), 16), int(m.group(3) or "0", 16))
+                _symbols[m.group(1)] = None if m.group(1) in _symbols else value
+    return _symbols
+
+
+def split_target(target):
+    """'name+0x10' -> ('name', 0x10)."""
+    m = re.fullmatch(r"(.+?)(?:\+(0x[0-9a-fA-F]+))?", target)
+    return m.group(1), int(m.group(2) or "0", 16)
+
+
+def symbol_address(target):
+    """Address of `name` or `name+0xN` from symbols.txt, or None if unknown."""
     if not target:
         return None
-    m = re.fullmatch(r"(.+?)(?:\+(0x[0-9a-fA-F]+))?", target)
-    base = _symbols.get(m.group(1))
-    return None if base is None else base + int(m.group(2) or "0", 16)
+    name, addend = split_target(target)
+    entry = symbols().get(name)
+    return None if entry is None else entry[0] + addend
+
+
+def symbol_size(target):
+    if not target:
+        return 0
+    name, addend = split_target(target)
+    entry = symbols().get(name)
+    return max(entry[1] - addend, 0) if entry else 0
+
+
+_dol = None
+
+
+def original_bytes(address, size):
+    """`size` bytes of the original game at `address`, or None if outside its sections."""
+    global _dol
+    if _dol is None:
+        data = ORIG_DOL.read_bytes()
+        offs = struct.unpack(">18I", data[0:0x48])
+        addrs = struct.unpack(">18I", data[0x48:0x90])
+        sizes = struct.unpack(">18I", data[0x90:0xD8])
+        _dol = (data, [(a, s, o) for o, a, s in zip(offs, addrs, sizes) if s])
+    data, sections = _dol
+    for a, s, o in sections:
+        if a <= address and address + size <= a + s:
+            return data[o + address - a : o + address - a + size]
+    return None
 
 
 def target_words(name):
-    """(word, relocation kind or None, text) for each instruction of an original function."""
+    """(word, relocation kind or None, text, target) for each instruction of an original function."""
     pattern = re.compile(rf"^\.fn {re.escape(name)},")
+    found = []
     for path in sorted((ROOT / "build/GNOE78/asm").rglob("*.s")):
         lines = path.read_text().splitlines()
         for i, line in enumerate(lines):
             if pattern.match(line):
-                out = []
-                for line2 in lines[i + 1 :]:
-                    if line2.startswith(".endfn"):
-                        return out
-                    m = re.match(r"/\* [0-9A-F]+ [0-9A-F]+  ((?:[0-9A-F]{2} ){4})\*/\t(.*)", line2)
-                    if not m:
-                        continue
-                    word = int(m.group(1).replace(" ", ""), 16)
-                    text = m.group(2)
-                    kind = None
-                    opcode = word >> 26
-                    if "@sda21" in text:
-                        kind = "sda21"
-                    elif re.search(r"@(ha|h|l)\b", text):
-                        kind = "addr16_" + re.search(r"@(ha|h|l)\b", text).group(1)
-                    elif opcode in (16, 18) and ".L_" not in text:
-                        # A branch to a symbol rather than a local label
-                        kind = "rel24" if opcode == 18 else "rel14"
-                    out.append((word, kind, text, original_target(text, kind)))
-    sys.exit(f"{name} not found in build/GNOE78/asm")
+                found.append((path, lines, i))
+    if not found:
+        sys.exit(f"{name} not found in build/GNOE78/asm")
+    if len(found) > 1:
+        # dtk leaves old .s files behind when a unit is renamed.
+        sys.exit(f"{name} is in more than one file (delete the stale one): " + ", ".join(str(p) for p, _, _ in found))
+    _, lines, i = found[0]
+    out = []
+    for line in lines[i + 1 :]:
+        if line.startswith(".endfn"):
+            return out
+        m = re.match(r"/\* [0-9A-F]+ [0-9A-F]+  ((?:[0-9A-F]{2} ){4})\*/\t(.*)", line)
+        if not m:
+            continue
+        word = int(m.group(1).replace(" ", ""), 16)
+        text = m.group(2)
+        kind, target = None, None
+        opcode = word >> 26
+        reloc = re.search(r"([^\s,()]+)@(sda21|ha|h|l)\b", text)
+        if reloc:
+            kind = "sda21" if reloc.group(2) == "sda21" else "addr16_" + reloc.group(2)
+            target = reloc.group(1)
+        elif opcode in (16, 18) and ".L_" not in text:
+            # A branch to a symbol rather than a local label
+            kind = "rel24" if opcode == 18 else "rel14"
+            target = text.split()[-1].split(",")[-1]
+        out.append((word, kind, text, target))
+    return out
 
 
-def object_words(obj, symbol):
-    """(word, relocation kind or None, text) for each instruction of a compiled function."""
+# --- the compiled object -------------------------------------------------------
+
+
+class Elf:
+    """Just enough of a big-endian ELF32 relocatable object."""
+
+    def __init__(self, path):
+        d = self.data = Path(path).read_bytes()
+        shoff, = struct.unpack_from(">I", d, 0x20)
+        shentsize, shnum, shstrndx = struct.unpack_from(">HHH", d, 0x2E)
+        heads = [struct.unpack_from(">IIIIIIIIII", d, shoff + i * shentsize) for i in range(shnum)]
+        strtab = heads[shstrndx]
+        name = lambda tab, off: d[tab[4] + off : d.index(b"\0", tab[4] + off)].decode()
+        self.sections = []
+        for h in heads:
+            self.sections.append({"name": name(strtab, h[0]), "type": h[1], "offset": h[4], "size": h[5],
+                                  "link": h[6], "info": h[7], "entsize": h[9]})
+        self.symbols = []
+        for s in self.sections:
+            if s["type"] == 2:  # SYMTAB
+                names = heads[s["link"]]
+                for off in range(s["offset"], s["offset"] + s["size"], 16):
+                    st_name, value, size, info, _, shndx = struct.unpack_from(">IIIBBH", d, off)
+                    self.symbols.append({"name": name(names, st_name), "value": value, "size": size,
+                                         "type": info & 0xF, "shndx": shndx})
+        self.relocs = {}  # section index -> {offset: (type, symbol, addend)}
+        for s in self.sections:
+            if s["type"] == 4:  # RELA
+                table = self.relocs.setdefault(s["info"], {})
+                for off in range(s["offset"], s["offset"] + s["size"], 12):
+                    r_off, info, addend = struct.unpack_from(">IIi", d, off)
+                    table[r_off] = (info & 0xFF, self.symbols[info >> 8], addend)
+
+    def section_index(self, name):
+        return next(i for i, s in enumerate(self.sections) if s["name"] == name)
+
+    def section_bytes(self, index):
+        s = self.sections[index]
+        return None if s["type"] == 8 else self.data[s["offset"] : s["offset"] + s["size"]]  # 8 = NOBITS
+
+    def function(self, name):
+        return next((s for s in self.symbols if s["name"] == name and s["type"] == 2), None)
+
+    def symbol_at(self, shndx, offset, kind=None):
+        """A named symbol at that place of a section (functions first)."""
+        hits = [s for s in self.symbols if s["shndx"] == shndx and s["value"] == offset and s["name"]
+                and s["type"] in (1, 2) and (kind is None or s["type"] == kind)]
+        hits.sort(key=lambda s: s["type"] != 2)
+        return hits[0] if hits else None
+
+    def symbol_covering(self, shndx, offset):
+        for s in self.symbols:
+            if s["shndx"] == shndx and s["type"] == 1 and s["value"] <= offset < s["value"] + max(s["size"], 1):
+                return s
+        return None
+
+
+def describe(elf, sym, addend):
+    """(display name, place) for a relocation's target.
+    place is ("ext", name, addend) for an undefined symbol, or ("local", shndx, offset)."""
+    if sym["type"] == 3 or not sym["name"]:  # SECTION symbol
+        sec = elf.sections[sym["shndx"]]["name"] if sym["shndx"] < len(elf.sections) else "?"
+        return f"{sec}+{addend:#x}", ("local", sym["shndx"], addend)
+    if sym["shndx"] == 0:
+        return (sym["name"] + (f"+{addend:#x}" if addend else "")), ("ext", sym["name"], addend)
+    return (sym["name"] + (f"+{addend:#x}" if addend else "")), ("local", sym["shndx"], sym["value"] + addend)
+
+
+def object_words(elf, obj, symbol):
+    """(word, kind, text, display target, place) for each instruction of a compiled function."""
+    fn = elf.function(symbol)
+    if fn is None:
+        sys.exit(f"{symbol} not found in {obj}")
+    shndx, start, end = fn["shndx"], fn["value"], fn["value"] + fn["size"]
+    code = elf.section_bytes(shndx)
+    relocs = elf.relocs.get(shndx, {})
     dump = subprocess.run(
-        [BIN / "powerpc-eabi-objdump", "-dr", "-M", "gekko", "--disassemble=" + symbol, obj],
+        [BIN / "powerpc-eabi-objdump", "-d", "-M", "gekko", "--disassemble=" + symbol, obj],
         capture_output=True, text=True, check=True,
     ).stdout
-    out, pending = [], []
+    texts = {}
     for line in dump.splitlines():
-        m = re.match(r"\s+([0-9a-f]+):\s+((?:[0-9a-f]{2} ){4})\s*(.*)", line)
+        m = re.match(r"\s+([0-9a-f]+):\s+(?:[0-9a-f]{2} ){4}\s*(.*)", line)
         if m:
-            out.append([int(m.group(1), 16), int(m.group(2).replace(" ", ""), 16), None, m.group(3), None])
+            texts[int(m.group(1), 16)] = re.sub(r"\s+", " ", m.group(2)).strip()
+    out = []
+    for off in range(start, end, 4):
+        word, = struct.unpack_from(">I", code, off)
+        text = texts.get(off, "")
+        kind, display, place = None, None, None
+        reloc = relocs.get(off) or relocs.get(off + 2)
+        if reloc:
+            rtype, sym, addend = reloc
+            kind = RELOC_TYPES.get(rtype, f"R{rtype}")
+            display, place = describe(elf, sym, addend)
+            if kind in ("rel24", "rel14") and place[0] == "local" and place[1] == shndx:
+                dest = place[2]
+                if start <= dest < end:
+                    # A branch inside the function: put the real distance in.
+                    field = KIND_MASKS[kind]
+                    word = (word & ~field) | ((dest - off) & field)
+                    kind, display, place = None, None, None
+                else:
+                    other = elf.symbol_at(shndx, dest, kind=2)
+                    if other:
+                        display, place = other["name"], ("ext", other["name"], 0)
+            if display:
+                text += f"  <{display}>"
+        out.append((word, kind, text, display, place))
+    return out
+
+
+def local_name(elf, place):
+    """symbols.txt name of compiled data, if the object names it (a vtable, a static)."""
+    sym = elf.symbol_at(place[1], place[2])
+    return sym["name"] if sym else None
+
+
+def check_data(elf, place, word, orig_target):
+    """Compare compiled data at `place` with the original's at `orig_target`.
+    Returns True (same), False (differs) or None (can't be checked)."""
+    address = symbol_address(orig_target)
+    _, shndx, offset = place
+    data = elf.section_bytes(shndx)
+    if address is None or data is None:
+        return None
+    opcode = word >> 26
+    width = ACCESS_WIDTH.get(opcode)
+    named = elf.symbol_covering(shndx, offset)
+    if width is None:
+        if named and named["size"]:
+            width = named["value"] + named["size"] - offset
+        else:
+            end = data.find(b"\0", offset)
+            chunk = data[offset:end]
+            if end > offset and all(32 <= c < 127 or c in (9, 10, 13) for c in chunk):
+                width = end - offset + 1  # a string and its 0
+            else:
+                width = symbol_size(orig_target) or 4
+    width = min(width, len(data) - offset)
+    theirs = original_bytes(address, width)
+    if theirs is None:
+        return None
+    ours = bytearray(data[offset : offset + width])
+    # Pointers inside the data: put in the address each relocation stands for.
+    unknown = False
+    for r_off, (rtype, sym, addend) in elf.relocs.get(shndx, {}).items():
+        if not offset <= r_off < offset + width:
             continue
-        m = re.match(r"\s+([0-9a-f]+):\s+(R_PPC_\w+)\s+(\S+)", line)
-        if m and out:
-            off = int(m.group(1), 16) & ~3
-            ins = next((i for i in out if i[0] == off), None)
-            if ins is None:
-                continue
-            rtype, target = m.group(2), m.group(3)
-            ins[2] = RELOC_KINDS.get(rtype, rtype)
-            ins[3] += f"  <{target}>"
-            ins[4] = target
-            pending.append((ins, target))
-    if not out:
-        sys.exit(f"{symbol} not found in {obj}")
-    # A branch to this section plus an offset that lands inside the function is a
-    # branch inside it: put the real distance in and compare it exactly. (One that
-    # lands outside is a call to another function in the file, and stays a relocation.)
-    # A call to another function in the same file is section+offset too: name it
-    # from the object's symbols, so its address can be checked like any other call.
-    start, end = out[0][0], out[-1][0] + 4
-    funcs = {}
-    for line in subprocess.run([BIN / "powerpc-eabi-nm", obj], capture_output=True, text=True, check=True).stdout.splitlines():
-        parts = line.split()
-        if len(parts) == 3 and parts[1] in "Tt":
-            funcs[int(parts[0], 16)] = parts[2]
-    for ins, target in pending:
-        local = re.fullmatch(r"\.(?:text|vmtext)(?:\+0x([0-9a-f]+))?", target)
-        if ins[2] in ("rel14", "rel24") and local:
-            dest = int(local.group(1) or "0", 16)
-            if start <= dest < end:
-                field = KIND_MASKS[ins[2]]
-                ins[1] = (ins[1] & ~field) | ((dest - ins[0]) & field)
-                ins[2] = None
-            elif dest in funcs:
-                ins[4] = funcs[dest]
-                ins[3] += f" = {funcs[dest]}"
-    return [(w, kind, text, target if kind else None) for _, w, kind, text, target in out]
+        if rtype != R_PPC_ADDR32:
+            unknown = True
+            continue
+        display, ptr = describe(elf, sym, addend)
+        target = None
+        if ptr[0] == "ext":
+            target = symbol_address(display)
+        else:
+            name = local_name(elf, ptr)
+            target = symbol_address(name) if name else None
+        if target is None:
+            unknown = True
+            ours[r_off - offset : r_off - offset + 4] = theirs[r_off - offset : r_off - offset + 4]
+        else:
+            struct.pack_into(">I", ours, r_off - offset, target)
+    if bytes(ours) != theirs:
+        return False
+    return None if unknown else True
 
 
 def compile_src(src, version, flags, out):
@@ -183,12 +353,10 @@ def compile_src(src, version, flags, out):
         sys.exit(f"ProDG {version} failed:\n{r.stdout}{r.stderr}")
 
 
-def compare(ours, theirs, verbose):
-    ok = len(ours) == len(theirs)
+def compare(elf, ours, theirs, verbose):
+    """Returns (result, number of differing lines, number of unverified targets)."""
     diffs = 0
-    unchecked = 0
-    # A compiled name with no address yet must still point at one original
-    # address everywhere in the function, and two names at two addresses.
+    unverified = 0
     pairing, back = {}, {}
     rows = []
     for i in range(max(len(ours), len(theirs))):
@@ -197,32 +365,46 @@ def compare(ours, theirs, verbose):
         mark = "!!"
         same = False
         if a and b and a[1] != b[1]:
-            mark = "~~"  # relocation on one side only, or of different kinds
+            mark = "~~"
         elif a and b:
             mask = KIND_MASKS.get(a[1], 0xFFFFFFFF) if a[1] else 0
             same = (a[0] & ~mask) == (b[0] & ~mask)
-            ours_addr, theirs_addr = symbol_address(a[3]), symbol_address(b[3])
-            if same and ours_addr is not None and theirs_addr is not None and ours_addr != theirs_addr:
-                same, mark = False, "@@"  # same instruction, different symbol
-            elif same and a[1] and (ours_addr is None or theirs_addr is None):
-                strip = lambda t: re.sub(r"\+0x[0-9a-fA-F]+$", "", t or "")
-                ours_key, theirs_key = strip(a[3]), strip(b[3])
-                # Section-relative names (".rodata+0x10") stand for many objects.
-                if ours_key and theirs_key and not ours_key.startswith(".") and (
-                    pairing.setdefault(ours_key, theirs_key) != theirs_key
-                    or back.setdefault(theirs_key, ours_key) != ours_key
-                ):
-                    same, mark = False, "%%"  # one name, two targets (or two names, one target)
+            if same and a[1]:
+                place, orig = a[4], b[3]
+                ours_name = place[1] if place[0] == "ext" else local_name(elf, place)
+                ours_addr = symbol_address(ours_name + (f"+{place[2]:#x}" if place[0] == "ext" and place[2] else "")) if ours_name else None
+                theirs_addr = symbol_address(orig)
+                if ours_addr is not None and theirs_addr is not None:
+                    if ours_addr != theirs_addr:
+                        same, mark = False, "@@"
+                elif place[0] == "local" and a[1] != "addr16_ha" and a[1] != "addr16_h":
+                    # Data in the object itself: compare its bytes.
+                    result = check_data(elf, place, a[0], orig)
+                    if result is False:
+                        same, mark = False, "$$"
+                    elif result is None:
+                        unverified += 1
+                elif place[0] == "local":
+                    pass  # the @ha half; its @l half checks the data
                 else:
-                    unchecked += 1
+                    o_name, o_add = split_target(orig) if orig else (None, 0)
+                    key = (place[1], place[2])
+                    if o_name is None or o_add != place[2] or (
+                        pairing.setdefault(place[1], o_name) != o_name
+                        or back.setdefault(o_name, place[1]) != place[1]
+                    ):
+                        same, mark = False, "%%"
+                    else:
+                        unverified += 1
         if not same:
             diffs += 1
-            ok = False
-        rows.append(("  " if same else mark) + f" {a[2] if a else '':<44} {b[2] if b else ''}")
+        rows.append(("  " if same else mark) + f" {a[2] if a else '':<50} {b[2] if b else ''}")
     if verbose:
-        print(f"   {'compiled':<44} original")
+        print(f"   {'compiled':<50} original")
         print("\n".join(rows))
-    return ok, diffs, unchecked
+    if diffs or len(ours) != len(theirs):
+        return DIFFERS, diffs, unverified
+    return (UNVERIFIED if unverified else VERIFIED), diffs, unverified
 
 
 def main():
@@ -241,17 +423,19 @@ def main():
     src, symbol, target = args
     versions = sorted(p.name for p in PRODG.iterdir()) if version == "all" else [version]
     theirs = target_words(target)
-    all_ok = True
+    worst = VERIFIED
     with tempfile.TemporaryDirectory() as tmp:
         for v in versions:
             obj = Path(tmp) / f"out_{v}.o"
             compile_src(src, v, flags, obj)
-            ours = object_words(obj, symbol)
-            ok, diffs, unchecked = compare(ours, theirs, verbose=not quiet and len(versions) == 1)
-            all_ok &= ok
-            print(f"ProDG {v:8} {'MATCH' if ok else 'differs'}: {len(ours)} vs {len(theirs)} instructions, {diffs} differ"
-                  + (f" ({unchecked} targets checked for consistency only, not address)" if unchecked else ""))
-    sys.exit(0 if all_ok else 1)
+            elf = Elf(obj)
+            ours = object_words(elf, obj, symbol)
+            result, diffs, unverified = compare(elf, ours, theirs, verbose=not quiet and len(versions) == 1)
+            worst = max(worst, result, key=[VERIFIED, UNVERIFIED, DIFFERS].index)
+            label = {VERIFIED: "VERIFIED", UNVERIFIED: "UNVERIFIED", DIFFERS: "differs"}[result]
+            print(f"ProDG {v:8} {label}: {len(ours)} vs {len(theirs)} instructions, {diffs} differ"
+                  + (f", {unverified} targets not checked" if unverified else ""))
+    sys.exit(worst)
 
 
 if __name__ == "__main__":

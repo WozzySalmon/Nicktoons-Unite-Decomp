@@ -19,8 +19,10 @@ No game files are included. You need your own copy of the game.
 - The build splits the game into objects, relinks them with the original SN
   linker, and both `main.dol` and `vmtext.bin` come out byte-identical.
 - Source files so far:
-  - `src/game/AApplication.cpp`: 29 of its 50 functions and 94% of its code match;
-    the other 21 are template copies that need other files.
+  - `src/game/AApplication.cpp`: the code of 29 of its 50 functions matches, but
+    objdiff's strict mode counts 14: the others call functions that don't have
+    real names yet, or use strings that aren't split into the unit yet. The
+    other 21 are template copies that need other files.
   - `src/toshi/TString.cpp` (Toshi's strings): 38 of the 42 `TString8` functions
     match. The 16-bit string and mutex code in the same unit isn't started.
   Everything else is still built from the original bytes.
