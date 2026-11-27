@@ -374,6 +374,7 @@ config.libs = [
             Object(Matching, "toshi/TPString16.cpp"),
             Object(Matching, "toshi/TPString8.cpp"),
             Object(NonMatching, "toshi/TString.cpp"),
+            Object(Matching, "toshi/TTask.cpp"),
         ],
         category="toshi",
     ),

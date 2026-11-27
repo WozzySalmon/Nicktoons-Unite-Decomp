@@ -3,19 +3,12 @@
 
 #include "toshi/TString8.h"
 #include "toshi/TFreeList.h"
+#include "toshi/TRefCounted.h"
 
 class TPString8Pool;
 
 // A string kept once in a pool and shared by reference count (Toshi, as in
 // OpenBarnyard). The code is in toshi/TPString8.cpp.
-class TRefCounted {
-public:
-    TRefCounted() { m_iRefCount = 0; }
-    ~TRefCounted() { m_iRefCount = -1; }
-
-    TINT m_iRefCount; // 0x0
-};
-
 class TPooledString8 : public TRefCounted {
     TDECLARE_FREELIST_ALLOCATOR(TPooledString8);
 

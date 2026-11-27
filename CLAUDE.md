@@ -81,7 +81,7 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    `toshi/TPString8.cpp`, `toshi/TPString16.cpp`, `toshi/T2RedBlackTree.cpp`,
    `toshi/TFreeList.cpp`, `toshi/TApplication.cpp`, `toshi/TBitArray.cpp`,
    `toshi/TDebug.cpp`, `toshi/TDList.cpp`, `toshi/TEvent.cpp`,
-   `game/Unk7F28E5DC.cpp`.
+   `game/Unk7F28E5DC.cpp`, `toshi/TTask.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
    - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`
@@ -279,6 +279,14 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   still `game/Unk7F28DF4C.cpp`. The list that TThreadManager keeps is a
   `TDList` (`include/toshi/TDList.h`): the out-of-line `RemoveAll` shows it
   isn't OpenBarnyard's inline `T2DList`.
+- `toshi/TTask.cpp` (0x7F2965EC-0x7F296B00, split from the end of
+  `game/Unk7F295128.cpp`, linked) is OpenBarnyard's TTask: TObject,
+  TRefCounted (0x4) and `TNodeTree<TTask>::TNode` (0x8), the state at
+  0x1C; the destructor is pure virtual and `IsCreated`/`IsActive`/`IsDying`
+  are out of line. The inline `TNodeTree::Remove`
+  (`include/toshi/TNodeTree.h`) reads the parent after the count and
+  matched only with the final `m_Next` store through a `TNode *`; keep it
+  as it is, other units inline it too.
 - `toshi/TApplication.cpp` (0x7F28E1AC-0x7F28E3DC, split from
   `game/Unk7F28DF4C.cpp`, linked) is OpenJPOG's TApplication without the
   console; the kernel is the global `lbl_8019606C`

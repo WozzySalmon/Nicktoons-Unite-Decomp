@@ -2681,9 +2681,14 @@ game/Unk7F29463C.cpp:
 	.ctors      start:0x7F315164 end:0x7F315168
 
 game/Unk7F295128.cpp:
-	.vmtext     start:0x7F295128 end:0x7F296B00
+	.vmtext     start:0x7F295128 end:0x7F2965EC
+
+toshi/TTask.cpp:
+	.vmtext     start:0x7F2965EC end:0x7F296B00
 	.ctors      start:0x7F315168 end:0x7F31516C
 	.dtors      start:0x7F315A04 end:0x7F315A08
+	.rodata     start:0x800AE320 end:0x800AE3B8
+	.bss        start:0x8012EEF0 end:0x8012EF20
 
 game/Unk7F296B00.cpp:
 	.vmtext     start:0x7F296B00 end:0x7F296ED8
