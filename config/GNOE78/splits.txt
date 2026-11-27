@@ -2696,6 +2696,9 @@ toshi/TPString8.cpp:
 	.vmtext     start:0x7F29E2B4 end:0x7F29F0EC
 	.ctors      start:0x7F31518C end:0x7F315190
 	.dtors      start:0x7F315A18 end:0x7F315A1C
+	.rodata     start:0x800AEB1C end:0x800AEB3C
+	.bss        start:0x8012F144 end:0x8012F168
+	.sdata      start:0x80196094 end:0x80196098
 
 toshi/TString.cpp:
 	.vmtext     start:0x7F29F0EC end:0x7F2A178C

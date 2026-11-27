@@ -77,7 +77,8 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    `tools/check_link.py` must find no missing names (Bustin' Out's notes say SN's
    linker resolves a missing symbol to 0 without an error). Linked units:
    `game/Unk7F2847A4.cpp`, `game/ANavigatingComponent.cpp`,
-   `game/AParticleEmitStrategy.cpp`, `game/ARandom.cpp`, `toshi/TObject.cpp`.
+   `game/AParticleEmitStrategy.cpp`, `game/ARandom.cpp`, `toshi/TObject.cpp`,
+   `toshi/TPString8.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
    - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`
@@ -229,10 +230,16 @@ GCC 2.95 (ProDG) C++ rules seen so far:
 - `toshi/TPString8.cpp` (0x7F29E2B4-0x7F29F0EC, was `game/Unk7F29E2B4.cpp`)
   is the string pool: `TPooledString8`, `TPString8Pool` (a `T2Map` from the
   text, `include/toshi/T2Map.h` and `T2RedBlackTree.h`), `TPString8` and
-  `TPString8Initialiser`, then the map's template copies. All but four
-  functions match (`TPString8Pool::Remove`, `Create(pool, const char *)`,
-  `Initialise`, `Deinitialise`: a few registers or one instruction).
-  Found there:
+  `TPString8Initialiser`, then the map's template copies. All 32 functions
+  match and the unit is linked. Found there:
+  - An inline function called with a constant argument gets that constant
+    in a register set at the start of its inlined body. Inside a loop, when
+    the register is used in a later block after a branch, the loop
+    optimiser leaves it in the loop; a plain `m_pPtr = TNULL` is moved out
+    and takes a saved register. `~TPString8()` matched only as
+    `Release(TNULL)` (`Initialise`, `Deinitialise`).
+  - `T2Pair` has one constructor, `(const K &, const V & = V())`: a separate
+    key-only constructor built the pair through a pointer register.
   - A call to a function that returns a class by value gets a `crclr`
     unless the class has a user-declared copy constructor (the tree's
     `Iterator` needs one). A copy constructor on `T2Pair` also changed the

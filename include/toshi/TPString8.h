@@ -72,7 +72,19 @@ public:
 #endif
     TPString8 *Create(TPString8Pool *a_pPool, TINT a_iNumber);
     TPString8 *Create(TPString8Pool *a_pPool, const TString8 &a_rString, TBOOL *a_pWasInPool = TNULL);
-    ~TPString8() { Decrement(); }
+    // The destructor passes TNULL through an inline argument: GCC then sets
+    // up the zero at the start of the inlined body, and the loop optimiser
+    // keeps it inside loops (TPString8Initialiser::Initialise). The name
+    // Release is a guess.
+    void Release(TPooledString8 *a_pNull)
+    {
+        if (m_pPtr) {
+            if (--m_pPtr->m_iRefCount == 0)
+                m_pPtr->Delete();
+            m_pPtr = a_pNull;
+        }
+    }
+    ~TPString8() { Release(TNULL); }
 
     // Compares the pooled string pointers (the name is OpenBarnyard's guess).
     TINT Compare(const TPString8 &a_rOther) const;

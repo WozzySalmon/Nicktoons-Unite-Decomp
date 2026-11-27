@@ -7,8 +7,10 @@
 template <class K, class V, class C>
 class T2Pair {
 public:
-    T2Pair(const K &a_rFirst) : m_First(a_rFirst), m_Second(V()) {}
-    T2Pair(const K &a_rFirst, const V &a_rSecond) : m_First(a_rFirst), m_Second(a_rSecond) {}
+    // One constructor with a default value: a separate key-only constructor
+    // (m_Second(V())) builds the pair through a pointer register in
+    // TPString8Pool::Remove and TPString8::Create.
+    T2Pair(const K &a_rFirst, const V &a_rSecond = V()) : m_First(a_rFirst), m_Second(a_rSecond) {}
     T2Pair(const T2Pair &a_rOther) : m_First(a_rOther.m_First), m_Second(a_rOther.m_Second) {}
 
     static TINT Compare(const T2Pair &a, const T2Pair &b) { return C::Compare(a.m_First, b.m_First); }
