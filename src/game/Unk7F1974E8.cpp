@@ -15,7 +15,17 @@ public:
 class AWeaponQuarterBackGear {
     TDECLARE_CLASS();
 
+public:
+    AWeaponQuarterBackGear() __asm__("fn_7F197558");
+
     TUINT8 m_aUnk[0x48];
 };
 
-TDEFINE_CLASS_EXTERN(AWeaponQuarterBackGear, AWeapon, 0x10000, 4);
+TClass *AWeaponQuarterBackGear::GetClass() const { return &ms_oClass; }
+TObject *AWeaponQuarterBackGear::CreateTObject() { return (TObject *)new AWeaponQuarterBackGear(); }
+TObject *AWeaponQuarterBackGear::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AWeaponQuarterBackGear(); }
+void AWeaponQuarterBackGear::InitialiseClass() {}
+void AWeaponQuarterBackGear::DeinitialiseClass() {}
+TClass AWeaponQuarterBackGear::ms_oClass("AWeaponQuarterBackGear", &AWeapon::ms_oClass, AWeaponQuarterBackGear::CreateTObject, AWeaponQuarterBackGear::CreateTObjectInPlace,
+                       AWeaponQuarterBackGear::InitialiseClass, AWeaponQuarterBackGear::DeinitialiseClass, 0x10000,
+                       sizeof(AWeaponQuarterBackGear), 4);

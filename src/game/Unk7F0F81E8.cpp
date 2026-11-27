@@ -15,7 +15,17 @@ public:
 class AGhostRatBehaviour {
     TDECLARE_CLASS();
 
+public:
+    AGhostRatBehaviour() __asm__("fn_7F0F8250");
+
     TUINT8 m_aUnk[0x11c];
 };
 
-TDEFINE_CLASS_EXTERN(AGhostRatBehaviour, AEnemyBehaviour, 0x10000, 16);
+TClass *AGhostRatBehaviour::GetClass() const { return &ms_oClass; }
+TObject *AGhostRatBehaviour::CreateTObject() { return (TObject *)new AGhostRatBehaviour(); }
+TObject *AGhostRatBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AGhostRatBehaviour(); }
+void AGhostRatBehaviour::InitialiseClass() {}
+void AGhostRatBehaviour::DeinitialiseClass() {}
+TClass AGhostRatBehaviour::ms_oClass("AGhostRatBehaviour", &AEnemyBehaviour::ms_oClass, AGhostRatBehaviour::CreateTObject, AGhostRatBehaviour::CreateTObjectInPlace,
+                       AGhostRatBehaviour::InitialiseClass, AGhostRatBehaviour::DeinitialiseClass, 0x10000,
+                       sizeof(AGhostRatBehaviour), 16);

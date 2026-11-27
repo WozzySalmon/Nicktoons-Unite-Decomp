@@ -31,6 +31,8 @@ class ALineShaderHAL : public ALineShader {
 public:
     virtual ~ALineShaderHAL() {};
 
+    ALineShaderHAL() __asm__("fn_7F04CD58");
+
     TUINT8 m_aUnk[0xc];
 };
 
@@ -46,7 +48,14 @@ class ALineMeshHAL {
     TUINT8 m_aUnk[0xc];
 };
 
-TDEFINE_CLASS_EXTERN(ALineShaderHAL, ALineShader, 0x10000, 4);
+TClass *ALineShaderHAL::GetClass() const { return &ms_oClass; }
+TObject *ALineShaderHAL::CreateTObject() { return (TObject *)new ALineShaderHAL(); }
+TObject *ALineShaderHAL::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ALineShaderHAL(); }
+void ALineShaderHAL::InitialiseClass() {}
+void ALineShaderHAL::DeinitialiseClass() {}
+TClass ALineShaderHAL::ms_oClass("ALineShaderHAL", &ALineShader::ms_oClass, ALineShaderHAL::CreateTObject, ALineShaderHAL::CreateTObjectInPlace,
+                       ALineShaderHAL::InitialiseClass, ALineShaderHAL::DeinitialiseClass, 0x10000,
+                       sizeof(ALineShaderHAL), 4);
 
 TDEFINE_CLASS_EXTERN(ALineMaterialHAL, ALineMaterial, 0x10000, 4);
 

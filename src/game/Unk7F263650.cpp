@@ -10,10 +10,15 @@
 class TGUIManager {
     TDECLARE_CLASS();
 
+public:
+    TGUIManager() __asm__("fn_7F2636B8");
+
     TUINT8 m_aUnk[0x120];
 };
 
 TClass *TGUIManager::GetClass() const { return &ms_oClass; }
+TObject *TGUIManager::CreateTObject() { return (TObject *)new TGUIManager(); }
+TObject *TGUIManager::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) TGUIManager(); }
 TClass TGUIManager::ms_oClass("TGUIManager", &TObject::ms_oClass, TGUIManager::CreateTObject, TGUIManager::CreateTObjectInPlace,
                        TGUIManager::InitialiseClass, TGUIManager::DeinitialiseClass, 0x10000,
                        sizeof(TGUIManager), 4);

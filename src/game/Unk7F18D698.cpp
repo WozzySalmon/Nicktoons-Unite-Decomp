@@ -15,7 +15,17 @@ public:
 class AWeaponCleftBoyWonder {
     TDECLARE_CLASS();
 
+public:
+    AWeaponCleftBoyWonder() __asm__("fn_7F18D708");
+
     TUINT8 m_aUnk[0x44];
 };
 
-TDEFINE_CLASS_EXTERN(AWeaponCleftBoyWonder, AWeapon, 0x10000, 4);
+TClass *AWeaponCleftBoyWonder::GetClass() const { return &ms_oClass; }
+TObject *AWeaponCleftBoyWonder::CreateTObject() { return (TObject *)new AWeaponCleftBoyWonder(); }
+TObject *AWeaponCleftBoyWonder::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AWeaponCleftBoyWonder(); }
+void AWeaponCleftBoyWonder::InitialiseClass() {}
+void AWeaponCleftBoyWonder::DeinitialiseClass() {}
+TClass AWeaponCleftBoyWonder::ms_oClass("AWeaponCleftBoyWonder", &AWeapon::ms_oClass, AWeaponCleftBoyWonder::CreateTObject, AWeaponCleftBoyWonder::CreateTObjectInPlace,
+                       AWeaponCleftBoyWonder::InitialiseClass, AWeaponCleftBoyWonder::DeinitialiseClass, 0x10000,
+                       sizeof(AWeaponCleftBoyWonder), 4);

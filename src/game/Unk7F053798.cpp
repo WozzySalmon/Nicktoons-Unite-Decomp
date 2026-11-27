@@ -10,7 +10,17 @@
 class AMultiViewportManager {
     TDECLARE_CLASS();
 
+public:
+    AMultiViewportManager() __asm__("fn_7F055154");
+
     TUINT8 m_aUnk[0x70];
 };
 
-TDEFINE_CLASS_EXTERN(AMultiViewportManager, TObject, 0x10000, 4);
+TClass *AMultiViewportManager::GetClass() const { return &ms_oClass; }
+TObject *AMultiViewportManager::CreateTObject() { return (TObject *)new AMultiViewportManager(); }
+TObject *AMultiViewportManager::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AMultiViewportManager(); }
+void AMultiViewportManager::InitialiseClass() {}
+void AMultiViewportManager::DeinitialiseClass() {}
+TClass AMultiViewportManager::ms_oClass("AMultiViewportManager", &TObject::ms_oClass, AMultiViewportManager::CreateTObject, AMultiViewportManager::CreateTObjectInPlace,
+                       AMultiViewportManager::InitialiseClass, AMultiViewportManager::DeinitialiseClass, 0x10000,
+                       sizeof(AMultiViewportManager), 4);

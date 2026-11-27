@@ -15,10 +15,15 @@ public:
 class AVladSchedule {
     TDECLARE_CLASS();
 
+public:
+    AVladSchedule() __asm__("fn_7F0F2000");
+
     TUINT8 m_aUnk[0x54];
 };
 
 TClass *AVladSchedule::GetClass() const { return &ms_oClass; }
+TObject *AVladSchedule::CreateTObject() { return (TObject *)new AVladSchedule(); }
+TObject *AVladSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AVladSchedule(); }
 void AVladSchedule::DeinitialiseClass() {}
 TClass AVladSchedule::ms_oClass("AVladSchedule", &AEnemySchedule::ms_oClass, AVladSchedule::CreateTObject, AVladSchedule::CreateTObjectInPlace,
                        AVladSchedule::InitialiseClass, AVladSchedule::DeinitialiseClass, 0x10000,

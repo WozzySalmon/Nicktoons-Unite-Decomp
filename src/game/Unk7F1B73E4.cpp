@@ -15,7 +15,17 @@ public:
 class AAIBehaviour {
     TDECLARE_CLASS();
 
+public:
+    AAIBehaviour() __asm__("fn_7F1B7454");
+
     TUINT8 m_aUnk[0xdc];
 };
 
-TDEFINE_CLASS_EXTERN(AAIBehaviour, ANTEntityComponent, 0x10000, 16);
+TClass *AAIBehaviour::GetClass() const { return &ms_oClass; }
+TObject *AAIBehaviour::CreateTObject() { return (TObject *)new AAIBehaviour(); }
+TObject *AAIBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AAIBehaviour(); }
+void AAIBehaviour::InitialiseClass() {}
+void AAIBehaviour::DeinitialiseClass() {}
+TClass AAIBehaviour::ms_oClass("AAIBehaviour", &ANTEntityComponent::ms_oClass, AAIBehaviour::CreateTObject, AAIBehaviour::CreateTObjectInPlace,
+                       AAIBehaviour::InitialiseClass, AAIBehaviour::DeinitialiseClass, 0x10000,
+                       sizeof(AAIBehaviour), 16);

@@ -15,7 +15,17 @@ public:
 class AWalkerBehaviour {
     TDECLARE_CLASS();
 
+public:
+    AWalkerBehaviour() __asm__("fn_7F0F5DD0");
+
     TUINT8 m_aUnk[0x12c];
 };
 
-TDEFINE_CLASS_EXTERN(AWalkerBehaviour, AEnemyBehaviour, 0x10000, 16);
+TClass *AWalkerBehaviour::GetClass() const { return &ms_oClass; }
+TObject *AWalkerBehaviour::CreateTObject() { return (TObject *)new AWalkerBehaviour(); }
+TObject *AWalkerBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AWalkerBehaviour(); }
+void AWalkerBehaviour::InitialiseClass() {}
+void AWalkerBehaviour::DeinitialiseClass() {}
+TClass AWalkerBehaviour::ms_oClass("AWalkerBehaviour", &AEnemyBehaviour::ms_oClass, AWalkerBehaviour::CreateTObject, AWalkerBehaviour::CreateTObjectInPlace,
+                       AWalkerBehaviour::InitialiseClass, AWalkerBehaviour::DeinitialiseClass, 0x10000,
+                       sizeof(AWalkerBehaviour), 16);

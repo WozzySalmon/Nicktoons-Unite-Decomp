@@ -15,7 +15,17 @@ public:
 class AGndMotorComponent {
     TDECLARE_CLASS();
 
+public:
+    AGndMotorComponent() __asm__("fn_7F0B6684");
+
     TUINT8 m_aUnk[0x18c];
 };
 
-TDEFINE_CLASS_EXTERN(AGndMotorComponent, AMotorComponent, 0x10000, 16);
+TClass *AGndMotorComponent::GetClass() const { return &ms_oClass; }
+TObject *AGndMotorComponent::CreateTObject() { return (TObject *)new AGndMotorComponent(); }
+TObject *AGndMotorComponent::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AGndMotorComponent(); }
+void AGndMotorComponent::InitialiseClass() {}
+void AGndMotorComponent::DeinitialiseClass() {}
+TClass AGndMotorComponent::ms_oClass("AGndMotorComponent", &AMotorComponent::ms_oClass, AGndMotorComponent::CreateTObject, AGndMotorComponent::CreateTObjectInPlace,
+                       AGndMotorComponent::InitialiseClass, AGndMotorComponent::DeinitialiseClass, 0x10000,
+                       sizeof(AGndMotorComponent), 16);

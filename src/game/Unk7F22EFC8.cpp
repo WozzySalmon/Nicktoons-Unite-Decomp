@@ -15,7 +15,17 @@ public:
 class AParticleEmitBox {
     TDECLARE_CLASS();
 
+public:
+    AParticleEmitBox() __asm__("fn_7F22F038");
+
     TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AParticleEmitBox, AParticleEmitStrategy, 0x10000, 4);
+TClass *AParticleEmitBox::GetClass() const { return &ms_oClass; }
+TObject *AParticleEmitBox::CreateTObject() { return (TObject *)new AParticleEmitBox(); }
+TObject *AParticleEmitBox::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AParticleEmitBox(); }
+void AParticleEmitBox::InitialiseClass() {}
+void AParticleEmitBox::DeinitialiseClass() {}
+TClass AParticleEmitBox::ms_oClass("AParticleEmitBox", &AParticleEmitStrategy::ms_oClass, AParticleEmitBox::CreateTObject, AParticleEmitBox::CreateTObjectInPlace,
+                       AParticleEmitBox::InitialiseClass, AParticleEmitBox::DeinitialiseClass, 0x10000,
+                       sizeof(AParticleEmitBox), 4);

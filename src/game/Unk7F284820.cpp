@@ -15,7 +15,17 @@ public:
 class TGUITextureAnimation {
     TDECLARE_CLASS();
 
+public:
+    TGUITextureAnimation() __asm__("fn_7F284890");
+
     TUINT8 m_aUnk[0x34];
 };
 
-TDEFINE_CLASS_EXTERN(TGUITextureAnimation, TGUITextureSection, 0x10000, 4);
+TClass *TGUITextureAnimation::GetClass() const { return &ms_oClass; }
+TObject *TGUITextureAnimation::CreateTObject() { return (TObject *)new TGUITextureAnimation(); }
+TObject *TGUITextureAnimation::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) TGUITextureAnimation(); }
+void TGUITextureAnimation::InitialiseClass() {}
+void TGUITextureAnimation::DeinitialiseClass() {}
+TClass TGUITextureAnimation::ms_oClass("TGUITextureAnimation", &TGUITextureSection::ms_oClass, TGUITextureAnimation::CreateTObject, TGUITextureAnimation::CreateTObjectInPlace,
+                       TGUITextureAnimation::InitialiseClass, TGUITextureAnimation::DeinitialiseClass, 0x10000,
+                       sizeof(TGUITextureAnimation), 4);

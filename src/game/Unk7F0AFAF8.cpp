@@ -15,10 +15,15 @@ public:
 class APlayerBehaviour {
     TDECLARE_CLASS();
 
+public:
+    APlayerBehaviour() __asm__("fn_7F0AFC6C");
+
     TUINT8 m_aUnk[0x110c];
 };
 
 TClass *APlayerBehaviour::GetClass() const { return &ms_oClass; }
+TObject *APlayerBehaviour::CreateTObject() { return (TObject *)new APlayerBehaviour(); }
+TObject *APlayerBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) APlayerBehaviour(); }
 TClass APlayerBehaviour::ms_oClass("APlayerBehaviour", &AAIBehaviour::ms_oClass, APlayerBehaviour::CreateTObject, APlayerBehaviour::CreateTObjectInPlace,
                        APlayerBehaviour::InitialiseClass, APlayerBehaviour::DeinitialiseClass, 0x10000,
                        sizeof(APlayerBehaviour), 16);

@@ -21,10 +21,14 @@ class AEnemySchedule : public AAISchedule {
 public:
     virtual ~AEnemySchedule() {};
 
+    AEnemySchedule() __asm__("fn_7F0C559C");
+
     TUINT8 m_aUnk[0x54];
 };
 
 TClass *AEnemySchedule::GetClass() const { return &ms_oClass; }
+TObject *AEnemySchedule::CreateTObject() { return (TObject *)new AEnemySchedule(); }
+TObject *AEnemySchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AEnemySchedule(); }
 void AEnemySchedule::DeinitialiseClass() {}
 TClass AEnemySchedule::ms_oClass("AEnemySchedule", &AAISchedule::ms_oClass, AEnemySchedule::CreateTObject, AEnemySchedule::CreateTObjectInPlace,
                        AEnemySchedule::InitialiseClass, AEnemySchedule::DeinitialiseClass, 0x10000,

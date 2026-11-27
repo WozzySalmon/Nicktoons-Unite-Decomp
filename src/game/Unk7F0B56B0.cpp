@@ -21,10 +21,14 @@ class ASanyEscortSchedule : public AAISchedule {
 public:
     virtual ~ASanyEscortSchedule() {};
 
+    ASanyEscortSchedule() __asm__("fn_7F0B5770");
+
     TUINT8 m_aUnk[0x3c];
 };
 
 TClass *ASanyEscortSchedule::GetClass() const { return &ms_oClass; }
+TObject *ASanyEscortSchedule::CreateTObject() { return (TObject *)new ASanyEscortSchedule(); }
+TObject *ASanyEscortSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ASanyEscortSchedule(); }
 void ASanyEscortSchedule::DeinitialiseClass() {}
 TClass ASanyEscortSchedule::ms_oClass("ASanyEscortSchedule", &AAISchedule::ms_oClass, ASanyEscortSchedule::CreateTObject, ASanyEscortSchedule::CreateTObjectInPlace,
                        ASanyEscortSchedule::InitialiseClass, ASanyEscortSchedule::DeinitialiseClass, 0x10000,

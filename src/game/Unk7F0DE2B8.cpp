@@ -15,7 +15,17 @@ public:
 class AGhostPirateBehaviour {
     TDECLARE_CLASS();
 
+public:
+    AGhostPirateBehaviour() __asm__("fn_7F0DE328");
+
     TUINT8 m_aUnk[0x12c];
 };
 
-TDEFINE_CLASS_EXTERN(AGhostPirateBehaviour, AGhostBehaviour, 0x10000, 16);
+TClass *AGhostPirateBehaviour::GetClass() const { return &ms_oClass; }
+TObject *AGhostPirateBehaviour::CreateTObject() { return (TObject *)new AGhostPirateBehaviour(); }
+TObject *AGhostPirateBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AGhostPirateBehaviour(); }
+void AGhostPirateBehaviour::InitialiseClass() {}
+void AGhostPirateBehaviour::DeinitialiseClass() {}
+TClass AGhostPirateBehaviour::ms_oClass("AGhostPirateBehaviour", &AGhostBehaviour::ms_oClass, AGhostPirateBehaviour::CreateTObject, AGhostPirateBehaviour::CreateTObjectInPlace,
+                       AGhostPirateBehaviour::InitialiseClass, AGhostPirateBehaviour::DeinitialiseClass, 0x10000,
+                       sizeof(AGhostPirateBehaviour), 16);

@@ -15,7 +15,17 @@ public:
 class AGiantClamBehaviour {
     TDECLARE_CLASS();
 
+public:
+    AGiantClamBehaviour() __asm__("fn_7F0E1728");
+
     TUINT8 m_aUnk[0x11c];
 };
 
-TDEFINE_CLASS_EXTERN(AGiantClamBehaviour, AEnemyBehaviour, 0x10000, 16);
+TClass *AGiantClamBehaviour::GetClass() const { return &ms_oClass; }
+TObject *AGiantClamBehaviour::CreateTObject() { return (TObject *)new AGiantClamBehaviour(); }
+TObject *AGiantClamBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AGiantClamBehaviour(); }
+void AGiantClamBehaviour::InitialiseClass() {}
+void AGiantClamBehaviour::DeinitialiseClass() {}
+TClass AGiantClamBehaviour::ms_oClass("AGiantClamBehaviour", &AEnemyBehaviour::ms_oClass, AGiantClamBehaviour::CreateTObject, AGiantClamBehaviour::CreateTObjectInPlace,
+                       AGiantClamBehaviour::InitialiseClass, AGiantClamBehaviour::DeinitialiseClass, 0x10000,
+                       sizeof(AGiantClamBehaviour), 16);

@@ -15,7 +15,17 @@ public:
 class TInputGCInterface {
     TDECLARE_CLASS();
 
+public:
+    TInputGCInterface() __asm__("fn_7F2ABC80");
+
     TUINT8 m_aUnk[0x30];
 };
 
-TDEFINE_CLASS_EXTERN(TInputGCInterface, TInputInterface, 0x10000, 4);
+TClass *TInputGCInterface::GetClass() const { return &ms_oClass; }
+TObject *TInputGCInterface::CreateTObject() { return (TObject *)new TInputGCInterface(); }
+TObject *TInputGCInterface::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) TInputGCInterface(); }
+void TInputGCInterface::InitialiseClass() {}
+void TInputGCInterface::DeinitialiseClass() {}
+TClass TInputGCInterface::ms_oClass("TInputGCInterface", &TInputInterface::ms_oClass, TInputGCInterface::CreateTObject, TInputGCInterface::CreateTObjectInPlace,
+                       TInputGCInterface::InitialiseClass, TInputGCInterface::DeinitialiseClass, 0x10000,
+                       sizeof(TInputGCInterface), 4);

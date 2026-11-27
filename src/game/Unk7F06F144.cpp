@@ -15,7 +15,17 @@ public:
 class ANTWorldGameState {
     TDECLARE_CLASS();
 
+public:
+    ANTWorldGameState() __asm__("fn_7F06F474");
+
     TUINT8 m_aUnk[0x58];
 };
 
-TDEFINE_CLASS_EXTERN(ANTWorldGameState, ANTGameState, 0x10000, 4);
+TClass *ANTWorldGameState::GetClass() const { return &ms_oClass; }
+TObject *ANTWorldGameState::CreateTObject() { return (TObject *)new ANTWorldGameState(); }
+TObject *ANTWorldGameState::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ANTWorldGameState(); }
+void ANTWorldGameState::InitialiseClass() {}
+void ANTWorldGameState::DeinitialiseClass() {}
+TClass ANTWorldGameState::ms_oClass("ANTWorldGameState", &ANTGameState::ms_oClass, ANTWorldGameState::CreateTObject, ANTWorldGameState::CreateTObjectInPlace,
+                       ANTWorldGameState::InitialiseClass, ANTWorldGameState::DeinitialiseClass, 0x10000,
+                       sizeof(ANTWorldGameState), 4);

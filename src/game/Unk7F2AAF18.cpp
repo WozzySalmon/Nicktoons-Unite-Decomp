@@ -15,7 +15,17 @@ public:
 class TInputGCDeviceController {
     TDECLARE_CLASS();
 
+public:
+    TInputGCDeviceController() __asm__("fn_7F2AAF88");
+
     TUINT8 m_aUnk[0x94];
 };
 
-TDEFINE_CLASS_EXTERN(TInputGCDeviceController, TInputDeviceController, 0x10000, 4);
+TClass *TInputGCDeviceController::GetClass() const { return &ms_oClass; }
+TObject *TInputGCDeviceController::CreateTObject() { return (TObject *)new TInputGCDeviceController(); }
+TObject *TInputGCDeviceController::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) TInputGCDeviceController(); }
+void TInputGCDeviceController::InitialiseClass() {}
+void TInputGCDeviceController::DeinitialiseClass() {}
+TClass TInputGCDeviceController::ms_oClass("TInputGCDeviceController", &TInputDeviceController::ms_oClass, TInputGCDeviceController::CreateTObject, TInputGCDeviceController::CreateTObjectInPlace,
+                       TInputGCDeviceController::InitialiseClass, TInputGCDeviceController::DeinitialiseClass, 0x10000,
+                       sizeof(TInputGCDeviceController), 4);

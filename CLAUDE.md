@@ -118,7 +118,11 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
      code: it is in the destructor slot of a vtable whose first slot is the
      class's `GetClass`, and stores that vtable). One after the static
      initialiser is inline (`virtual ~T() {}` in the class).
-     `--regen` rewrites the existing stubs. Skipped: the
+     A runtime class's create functions are written too when they are
+     `new T()` and `new (p) T()` calling a constructor of its own: the stub
+     declares the constructor with the original's name
+     (`T() __asm__("fn_7F05DCF4");`, not renamed) and casts the result to
+     `TObject *`. `--regen` rewrites the existing stubs. Skipped: the
      two units whose create function is in another unit. The static
      initialiser doesn't pass strict mode in any stub: the class names are
      strings, which need the unit's `.rodata` (see above).

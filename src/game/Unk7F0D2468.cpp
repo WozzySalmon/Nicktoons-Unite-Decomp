@@ -15,10 +15,15 @@ public:
 class ADoomsdayTrooperSchedule {
     TDECLARE_CLASS();
 
+public:
+    ADoomsdayTrooperSchedule() __asm__("fn_7F0D24D0");
+
     TUINT8 m_aUnk[0x54];
 };
 
 TClass *ADoomsdayTrooperSchedule::GetClass() const { return &ms_oClass; }
+TObject *ADoomsdayTrooperSchedule::CreateTObject() { return (TObject *)new ADoomsdayTrooperSchedule(); }
+TObject *ADoomsdayTrooperSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ADoomsdayTrooperSchedule(); }
 void ADoomsdayTrooperSchedule::DeinitialiseClass() {}
 TClass ADoomsdayTrooperSchedule::ms_oClass("ADoomsdayTrooperSchedule", &AEnemySchedule::ms_oClass, ADoomsdayTrooperSchedule::CreateTObject, ADoomsdayTrooperSchedule::CreateTObjectInPlace,
                        ADoomsdayTrooperSchedule::InitialiseClass, ADoomsdayTrooperSchedule::DeinitialiseClass, 0x10000,

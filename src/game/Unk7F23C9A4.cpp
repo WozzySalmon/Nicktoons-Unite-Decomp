@@ -13,9 +13,18 @@ class ASSeqFade : public TObject {
 public:
     virtual ~ASSeqFade();
 
+    ASSeqFade() __asm__("fn_7F23CA14");
+
     TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(ASSeqFade, TObject, 0x10000, 4);
+TClass *ASSeqFade::GetClass() const { return &ms_oClass; }
+TObject *ASSeqFade::CreateTObject() { return (TObject *)new ASSeqFade(); }
+TObject *ASSeqFade::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ASSeqFade(); }
+void ASSeqFade::InitialiseClass() {}
+void ASSeqFade::DeinitialiseClass() {}
+TClass ASSeqFade::ms_oClass("ASSeqFade", &TObject::ms_oClass, ASSeqFade::CreateTObject, ASSeqFade::CreateTObjectInPlace,
+                       ASSeqFade::InitialiseClass, ASSeqFade::DeinitialiseClass, 0x10000,
+                       sizeof(ASSeqFade), 4);
 
 ASSeqFade::~ASSeqFade() {}

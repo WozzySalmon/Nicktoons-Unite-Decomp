@@ -15,7 +15,17 @@ public:
 class APlayerInputComponent {
     TDECLARE_CLASS();
 
+public:
+    APlayerInputComponent() __asm__("fn_7F0BB55C");
+
     TUINT8 m_aUnk[0x9c];
 };
 
-TDEFINE_CLASS_EXTERN(APlayerInputComponent, ANTEntityComponent, 0x10000, 16);
+TClass *APlayerInputComponent::GetClass() const { return &ms_oClass; }
+TObject *APlayerInputComponent::CreateTObject() { return (TObject *)new APlayerInputComponent(); }
+TObject *APlayerInputComponent::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) APlayerInputComponent(); }
+void APlayerInputComponent::InitialiseClass() {}
+void APlayerInputComponent::DeinitialiseClass() {}
+TClass APlayerInputComponent::ms_oClass("APlayerInputComponent", &ANTEntityComponent::ms_oClass, APlayerInputComponent::CreateTObject, APlayerInputComponent::CreateTObjectInPlace,
+                       APlayerInputComponent::InitialiseClass, APlayerInputComponent::DeinitialiseClass, 0x10000,
+                       sizeof(APlayerInputComponent), 16);

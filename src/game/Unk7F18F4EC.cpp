@@ -15,7 +15,17 @@ public:
 class AWeaponFlareGun {
     TDECLARE_CLASS();
 
+public:
+    AWeaponFlareGun() __asm__("fn_7F18F55C");
+
     TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AWeaponFlareGun, AWeapon, 0x10000, 4);
+TClass *AWeaponFlareGun::GetClass() const { return &ms_oClass; }
+TObject *AWeaponFlareGun::CreateTObject() { return (TObject *)new AWeaponFlareGun(); }
+TObject *AWeaponFlareGun::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AWeaponFlareGun(); }
+void AWeaponFlareGun::InitialiseClass() {}
+void AWeaponFlareGun::DeinitialiseClass() {}
+TClass AWeaponFlareGun::ms_oClass("AWeaponFlareGun", &AWeapon::ms_oClass, AWeaponFlareGun::CreateTObject, AWeaponFlareGun::CreateTObjectInPlace,
+                       AWeaponFlareGun::InitialiseClass, AWeaponFlareGun::DeinitialiseClass, 0x10000,
+                       sizeof(AWeaponFlareGun), 4);

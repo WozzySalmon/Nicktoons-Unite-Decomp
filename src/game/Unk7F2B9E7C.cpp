@@ -15,7 +15,17 @@ public:
 class TRenderGCInterface {
     TDECLARE_CLASS();
 
+public:
+    TRenderGCInterface() __asm__("fn_7F2B9EEC");
+
     TUINT8 m_aUnk[0x6bc];
 };
 
-TDEFINE_CLASS_EXTERN(TRenderGCInterface, TRenderInterface, 0x10000, 16);
+TClass *TRenderGCInterface::GetClass() const { return &ms_oClass; }
+TObject *TRenderGCInterface::CreateTObject() { return (TObject *)new TRenderGCInterface(); }
+TObject *TRenderGCInterface::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) TRenderGCInterface(); }
+void TRenderGCInterface::InitialiseClass() {}
+void TRenderGCInterface::DeinitialiseClass() {}
+TClass TRenderGCInterface::ms_oClass("TRenderGCInterface", &TRenderInterface::ms_oClass, TRenderGCInterface::CreateTObject, TRenderGCInterface::CreateTObjectInPlace,
+                       TRenderGCInterface::InitialiseClass, TRenderGCInterface::DeinitialiseClass, 0x10000,
+                       sizeof(TRenderGCInterface), 16);

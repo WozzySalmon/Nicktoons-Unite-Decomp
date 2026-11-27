@@ -10,7 +10,17 @@
 class AWeaponDoodleBob {
     TDECLARE_CLASS();
 
+public:
+    AWeaponDoodleBob() __asm__("fn_7F18EDF4");
+
     TUINT8 m_aUnk[0x1c];
 };
 
-TDEFINE_CLASS_EXTERN(AWeaponDoodleBob, TObject, 0x10000, 4);
+TClass *AWeaponDoodleBob::GetClass() const { return &ms_oClass; }
+TObject *AWeaponDoodleBob::CreateTObject() { return (TObject *)new AWeaponDoodleBob(); }
+TObject *AWeaponDoodleBob::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AWeaponDoodleBob(); }
+void AWeaponDoodleBob::InitialiseClass() {}
+void AWeaponDoodleBob::DeinitialiseClass() {}
+TClass AWeaponDoodleBob::ms_oClass("AWeaponDoodleBob", &TObject::ms_oClass, AWeaponDoodleBob::CreateTObject, AWeaponDoodleBob::CreateTObjectInPlace,
+                       AWeaponDoodleBob::InitialiseClass, AWeaponDoodleBob::DeinitialiseClass, 0x10000,
+                       sizeof(AWeaponDoodleBob), 4);

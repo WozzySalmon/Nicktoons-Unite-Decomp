@@ -15,10 +15,15 @@ public:
 class AAIMoveProbe {
     TDECLARE_CLASS();
 
+public:
+    AAIMoveProbe() __asm__("fn_7F1BA460");
+
     TUINT8 m_aUnk[0x4c];
 };
 
 TClass *AAIMoveProbe::GetClass() const { return &ms_oClass; }
+TObject *AAIMoveProbe::CreateTObject() { return (TObject *)new AAIMoveProbe(); }
+TObject *AAIMoveProbe::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AAIMoveProbe(); }
 TClass AAIMoveProbe::ms_oClass("AAIMoveProbe", &ANavigatingComponent::ms_oClass, AAIMoveProbe::CreateTObject, AAIMoveProbe::CreateTObjectInPlace,
                        AAIMoveProbe::InitialiseClass, AAIMoveProbe::DeinitialiseClass, 0x10000,
                        sizeof(AAIMoveProbe), 16);

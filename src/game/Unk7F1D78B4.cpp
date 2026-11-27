@@ -15,7 +15,17 @@ public:
 class AGoddardSlotSelect {
     TDECLARE_CLASS();
 
+public:
+    AGoddardSlotSelect() __asm__("fn_7F1D7924");
+
     TUINT8 m_aUnk[0x350];
 };
 
-TDEFINE_CLASS_EXTERN(AGoddardSlotSelect, ANTGameState, 0x0, 4);
+TClass *AGoddardSlotSelect::GetClass() const { return &ms_oClass; }
+TObject *AGoddardSlotSelect::CreateTObject() { return (TObject *)new AGoddardSlotSelect(); }
+TObject *AGoddardSlotSelect::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AGoddardSlotSelect(); }
+void AGoddardSlotSelect::InitialiseClass() {}
+void AGoddardSlotSelect::DeinitialiseClass() {}
+TClass AGoddardSlotSelect::ms_oClass("AGoddardSlotSelect", &ANTGameState::ms_oClass, AGoddardSlotSelect::CreateTObject, AGoddardSlotSelect::CreateTObjectInPlace,
+                       AGoddardSlotSelect::InitialiseClass, AGoddardSlotSelect::DeinitialiseClass, 0x0,
+                       sizeof(AGoddardSlotSelect), 4);

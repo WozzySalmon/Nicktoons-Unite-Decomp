@@ -15,7 +15,17 @@ public:
 class AGUISoundFactory {
     TDECLARE_CLASS();
 
+public:
+    AGUISoundFactory() __asm__("fn_7F0355B8");
+
     TUINT8 m_aUnk[0x10];
 };
 
-TDEFINE_CLASS_EXTERN(AGUISoundFactory, TGUISoundFactory, 0x10000, 4);
+TClass *AGUISoundFactory::GetClass() const { return &ms_oClass; }
+TObject *AGUISoundFactory::CreateTObject() { return (TObject *)new AGUISoundFactory(); }
+TObject *AGUISoundFactory::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AGUISoundFactory(); }
+void AGUISoundFactory::InitialiseClass() {}
+void AGUISoundFactory::DeinitialiseClass() {}
+TClass AGUISoundFactory::ms_oClass("AGUISoundFactory", &TGUISoundFactory::ms_oClass, AGUISoundFactory::CreateTObject, AGUISoundFactory::CreateTObjectInPlace,
+                       AGUISoundFactory::InitialiseClass, AGUISoundFactory::DeinitialiseClass, 0x10000,
+                       sizeof(AGUISoundFactory), 4);

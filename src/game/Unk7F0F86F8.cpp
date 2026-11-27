@@ -15,10 +15,15 @@ public:
 class AGhostRatSchedule {
     TDECLARE_CLASS();
 
+public:
+    AGhostRatSchedule() __asm__("fn_7F0F8760");
+
     TUINT8 m_aUnk[0x5c];
 };
 
 TClass *AGhostRatSchedule::GetClass() const { return &ms_oClass; }
+TObject *AGhostRatSchedule::CreateTObject() { return (TObject *)new AGhostRatSchedule(); }
+TObject *AGhostRatSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AGhostRatSchedule(); }
 void AGhostRatSchedule::DeinitialiseClass() {}
 TClass AGhostRatSchedule::ms_oClass("AGhostRatSchedule", &AEnemySchedule::ms_oClass, AGhostRatSchedule::CreateTObject, AGhostRatSchedule::CreateTObjectInPlace,
                        AGhostRatSchedule::InitialiseClass, AGhostRatSchedule::DeinitialiseClass, 0x10000,

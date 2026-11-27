@@ -10,7 +10,17 @@
 class PPropertyReader {
     TDECLARE_CLASS();
 
+public:
+    PPropertyReader() __asm__("fn_7F2871A0");
+
     TUINT8 m_aUnk[0x5c];
 };
 
-TDEFINE_CLASS_EXTERN(PPropertyReader, TObject, 0x10000, 4);
+TClass *PPropertyReader::GetClass() const { return &ms_oClass; }
+TObject *PPropertyReader::CreateTObject() { return (TObject *)new PPropertyReader(); }
+TObject *PPropertyReader::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) PPropertyReader(); }
+void PPropertyReader::InitialiseClass() {}
+void PPropertyReader::DeinitialiseClass() {}
+TClass PPropertyReader::ms_oClass("PPropertyReader", &TObject::ms_oClass, PPropertyReader::CreateTObject, PPropertyReader::CreateTObjectInPlace,
+                       PPropertyReader::InitialiseClass, PPropertyReader::DeinitialiseClass, 0x10000,
+                       sizeof(PPropertyReader), 4);

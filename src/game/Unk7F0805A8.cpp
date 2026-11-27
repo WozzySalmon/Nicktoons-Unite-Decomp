@@ -10,7 +10,17 @@
 class ANTEntityManager {
     TDECLARE_CLASS();
 
+public:
+    ANTEntityManager() __asm__("fn_7F080618");
+
     TUINT8 m_aUnk[0x20];
 };
 
-TDEFINE_CLASS_EXTERN(ANTEntityManager, TObject, 0x10000, 4);
+TClass *ANTEntityManager::GetClass() const { return &ms_oClass; }
+TObject *ANTEntityManager::CreateTObject() { return (TObject *)new ANTEntityManager(); }
+TObject *ANTEntityManager::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ANTEntityManager(); }
+void ANTEntityManager::InitialiseClass() {}
+void ANTEntityManager::DeinitialiseClass() {}
+TClass ANTEntityManager::ms_oClass("ANTEntityManager", &TObject::ms_oClass, ANTEntityManager::CreateTObject, ANTEntityManager::CreateTObjectInPlace,
+                       ANTEntityManager::InitialiseClass, ANTEntityManager::DeinitialiseClass, 0x10000,
+                       sizeof(ANTEntityManager), 4);

@@ -21,9 +21,18 @@ class ASBL1SandyEscortState : public AMiniGameState {
 public:
     virtual ~ASBL1SandyEscortState();
 
+    ASBL1SandyEscortState() __asm__("fn_7F202048");
+
     TUINT8 m_aUnk[0x8c];
 };
 
-TDEFINE_CLASS_EXTERN(ASBL1SandyEscortState, AMiniGameState, 0x0, 16);
+TClass *ASBL1SandyEscortState::GetClass() const { return &ms_oClass; }
+TObject *ASBL1SandyEscortState::CreateTObject() { return (TObject *)new ASBL1SandyEscortState(); }
+TObject *ASBL1SandyEscortState::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ASBL1SandyEscortState(); }
+void ASBL1SandyEscortState::InitialiseClass() {}
+void ASBL1SandyEscortState::DeinitialiseClass() {}
+TClass ASBL1SandyEscortState::ms_oClass("ASBL1SandyEscortState", &AMiniGameState::ms_oClass, ASBL1SandyEscortState::CreateTObject, ASBL1SandyEscortState::CreateTObjectInPlace,
+                       ASBL1SandyEscortState::InitialiseClass, ASBL1SandyEscortState::DeinitialiseClass, 0x0,
+                       sizeof(ASBL1SandyEscortState), 16);
 
 ASBL1SandyEscortState::~ASBL1SandyEscortState() {}

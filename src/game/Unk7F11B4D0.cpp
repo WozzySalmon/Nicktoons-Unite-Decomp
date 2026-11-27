@@ -15,10 +15,15 @@ public:
 class ACalamitousSchedule {
     TDECLARE_CLASS();
 
+public:
+    ACalamitousSchedule() __asm__("fn_7F11B710");
+
     TUINT8 m_aUnk[0x54];
 };
 
 TClass *ACalamitousSchedule::GetClass() const { return &ms_oClass; }
+TObject *ACalamitousSchedule::CreateTObject() { return (TObject *)new ACalamitousSchedule(); }
+TObject *ACalamitousSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ACalamitousSchedule(); }
 void ACalamitousSchedule::DeinitialiseClass() {}
 TClass ACalamitousSchedule::ms_oClass("ACalamitousSchedule", &AEnemySchedule::ms_oClass, ACalamitousSchedule::CreateTObject, ACalamitousSchedule::CreateTObjectInPlace,
                        ACalamitousSchedule::InitialiseClass, ACalamitousSchedule::DeinitialiseClass, 0x10000,

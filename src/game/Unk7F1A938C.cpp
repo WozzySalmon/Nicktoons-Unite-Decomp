@@ -21,7 +21,16 @@ class AGorillaBehaviour : public AAIBehaviour {
 public:
     virtual ~AGorillaBehaviour() {};
 
+    AGorillaBehaviour() __asm__("fn_7F1A93FC");
+
     TUINT8 m_aUnk[0xdc];
 };
 
-TDEFINE_CLASS_EXTERN(AGorillaBehaviour, AAIBehaviour, 0x10000, 16);
+TClass *AGorillaBehaviour::GetClass() const { return &ms_oClass; }
+TObject *AGorillaBehaviour::CreateTObject() { return (TObject *)new AGorillaBehaviour(); }
+TObject *AGorillaBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AGorillaBehaviour(); }
+void AGorillaBehaviour::InitialiseClass() {}
+void AGorillaBehaviour::DeinitialiseClass() {}
+TClass AGorillaBehaviour::ms_oClass("AGorillaBehaviour", &AAIBehaviour::ms_oClass, AGorillaBehaviour::CreateTObject, AGorillaBehaviour::CreateTObjectInPlace,
+                       AGorillaBehaviour::InitialiseClass, AGorillaBehaviour::DeinitialiseClass, 0x10000,
+                       sizeof(AGorillaBehaviour), 16);

@@ -15,7 +15,17 @@ public:
 class AGUIEffectManager {
     TDECLARE_CLASS();
 
+public:
+    AGUIEffectManager() __asm__("fn_7F03476C");
+
     TUINT8 m_aUnk[0x28];
 };
 
-TDEFINE_CLASS_EXTERN(AGUIEffectManager, TTask, 0x10000, 4);
+TClass *AGUIEffectManager::GetClass() const { return &ms_oClass; }
+TObject *AGUIEffectManager::CreateTObject() { return (TObject *)new AGUIEffectManager(); }
+TObject *AGUIEffectManager::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AGUIEffectManager(); }
+void AGUIEffectManager::InitialiseClass() {}
+void AGUIEffectManager::DeinitialiseClass() {}
+TClass AGUIEffectManager::ms_oClass("AGUIEffectManager", &TTask::ms_oClass, AGUIEffectManager::CreateTObject, AGUIEffectManager::CreateTObjectInPlace,
+                       AGUIEffectManager::InitialiseClass, AGUIEffectManager::DeinitialiseClass, 0x10000,
+                       sizeof(AGUIEffectManager), 4);

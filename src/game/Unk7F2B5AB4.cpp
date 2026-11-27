@@ -21,9 +21,18 @@ class TVertexPoolResource : public TVertexPoolResourceInterface {
 public:
     virtual ~TVertexPoolResource();
 
+    TVertexPoolResource() __asm__("fn_7F2B5B24");
+
     TUINT8 m_aUnk[0x5c];
 };
 
-TDEFINE_CLASS_EXTERN(TVertexPoolResource, TVertexPoolResourceInterface, 0x10000, 4);
+TClass *TVertexPoolResource::GetClass() const { return &ms_oClass; }
+TObject *TVertexPoolResource::CreateTObject() { return (TObject *)new TVertexPoolResource(); }
+TObject *TVertexPoolResource::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) TVertexPoolResource(); }
+void TVertexPoolResource::InitialiseClass() {}
+void TVertexPoolResource::DeinitialiseClass() {}
+TClass TVertexPoolResource::ms_oClass("TVertexPoolResource", &TVertexPoolResourceInterface::ms_oClass, TVertexPoolResource::CreateTObject, TVertexPoolResource::CreateTObjectInPlace,
+                       TVertexPoolResource::InitialiseClass, TVertexPoolResource::DeinitialiseClass, 0x10000,
+                       sizeof(TVertexPoolResource), 4);
 
 TVertexPoolResource::~TVertexPoolResource() {}

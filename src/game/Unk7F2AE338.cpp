@@ -21,9 +21,18 @@ class TLightingNode : public TSceneObject {
 public:
     virtual ~TLightingNode();
 
+    TLightingNode() __asm__("fn_7F2B0394");
+
     TUINT8 m_aUnk[0xec];
 };
 
-TDEFINE_CLASS_EXTERN(TLightingNode, TSceneObject, 0x10000, 16);
+TClass *TLightingNode::GetClass() const { return &ms_oClass; }
+TObject *TLightingNode::CreateTObject() { return (TObject *)new TLightingNode(); }
+TObject *TLightingNode::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) TLightingNode(); }
+void TLightingNode::InitialiseClass() {}
+void TLightingNode::DeinitialiseClass() {}
+TClass TLightingNode::ms_oClass("TLightingNode", &TSceneObject::ms_oClass, TLightingNode::CreateTObject, TLightingNode::CreateTObjectInPlace,
+                       TLightingNode::InitialiseClass, TLightingNode::DeinitialiseClass, 0x10000,
+                       sizeof(TLightingNode), 16);
 
 TLightingNode::~TLightingNode() {}

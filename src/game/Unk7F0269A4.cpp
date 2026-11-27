@@ -15,7 +15,17 @@ public:
 class AAnimationBreakpointSound {
     TDECLARE_CLASS();
 
+public:
+    AAnimationBreakpointSound() __asm__("fn_7F026A14");
+
     TUINT8 m_aUnk[0x8];
 };
 
-TDEFINE_CLASS_EXTERN(AAnimationBreakpointSound, AAnimationBreakpoint, 0x10000, 4);
+TClass *AAnimationBreakpointSound::GetClass() const { return &ms_oClass; }
+TObject *AAnimationBreakpointSound::CreateTObject() { return (TObject *)new AAnimationBreakpointSound(); }
+TObject *AAnimationBreakpointSound::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AAnimationBreakpointSound(); }
+void AAnimationBreakpointSound::InitialiseClass() {}
+void AAnimationBreakpointSound::DeinitialiseClass() {}
+TClass AAnimationBreakpointSound::ms_oClass("AAnimationBreakpointSound", &AAnimationBreakpoint::ms_oClass, AAnimationBreakpointSound::CreateTObject, AAnimationBreakpointSound::CreateTObjectInPlace,
+                       AAnimationBreakpointSound::InitialiseClass, AAnimationBreakpointSound::DeinitialiseClass, 0x10000,
+                       sizeof(AAnimationBreakpointSound), 4);

@@ -15,10 +15,15 @@ public:
 class APlanktonSchedule {
     TDECLARE_CLASS();
 
+public:
+    APlanktonSchedule() __asm__("fn_7F10A8D8");
+
     TUINT8 m_aUnk[0x54];
 };
 
 TClass *APlanktonSchedule::GetClass() const { return &ms_oClass; }
+TObject *APlanktonSchedule::CreateTObject() { return (TObject *)new APlanktonSchedule(); }
+TObject *APlanktonSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) APlanktonSchedule(); }
 void APlanktonSchedule::DeinitialiseClass() {}
 TClass APlanktonSchedule::ms_oClass("APlanktonSchedule", &AEnemySchedule::ms_oClass, APlanktonSchedule::CreateTObject, APlanktonSchedule::CreateTObjectInPlace,
                        APlanktonSchedule::InitialiseClass, APlanktonSchedule::DeinitialiseClass, 0x10000,

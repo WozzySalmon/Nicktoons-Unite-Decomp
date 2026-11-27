@@ -15,7 +15,17 @@ public:
 class AActorComponent {
     TDECLARE_CLASS();
 
+public:
+    AActorComponent() __asm__("fn_7F0B6178");
+
     TUINT8 m_aUnk[0x4c];
 };
 
-TDEFINE_CLASS_EXTERN(AActorComponent, ANTEntityComponent, 0x10000, 16);
+TClass *AActorComponent::GetClass() const { return &ms_oClass; }
+TObject *AActorComponent::CreateTObject() { return (TObject *)new AActorComponent(); }
+TObject *AActorComponent::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AActorComponent(); }
+void AActorComponent::InitialiseClass() {}
+void AActorComponent::DeinitialiseClass() {}
+TClass AActorComponent::ms_oClass("AActorComponent", &ANTEntityComponent::ms_oClass, AActorComponent::CreateTObject, AActorComponent::CreateTObjectInPlace,
+                       AActorComponent::InitialiseClass, AActorComponent::DeinitialiseClass, 0x10000,
+                       sizeof(AActorComponent), 16);

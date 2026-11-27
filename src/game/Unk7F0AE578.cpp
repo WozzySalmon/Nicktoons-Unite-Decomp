@@ -21,9 +21,18 @@ class ABobBehaviour : public APlayerBehaviour {
 public:
     virtual ~ABobBehaviour();
 
+    ABobBehaviour() __asm__("fn_7F0AE5E8");
+
     TUINT8 m_aUnk[0x110c];
 };
 
-TDEFINE_CLASS_EXTERN(ABobBehaviour, APlayerBehaviour, 0x10000, 16);
+TClass *ABobBehaviour::GetClass() const { return &ms_oClass; }
+TObject *ABobBehaviour::CreateTObject() { return (TObject *)new ABobBehaviour(); }
+TObject *ABobBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ABobBehaviour(); }
+void ABobBehaviour::InitialiseClass() {}
+void ABobBehaviour::DeinitialiseClass() {}
+TClass ABobBehaviour::ms_oClass("ABobBehaviour", &APlayerBehaviour::ms_oClass, ABobBehaviour::CreateTObject, ABobBehaviour::CreateTObjectInPlace,
+                       ABobBehaviour::InitialiseClass, ABobBehaviour::DeinitialiseClass, 0x10000,
+                       sizeof(ABobBehaviour), 16);
 
 ABobBehaviour::~ABobBehaviour() {}

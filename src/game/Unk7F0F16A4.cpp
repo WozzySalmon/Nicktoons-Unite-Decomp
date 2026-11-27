@@ -15,7 +15,17 @@ public:
 class AVladBehaviour {
     TDECLARE_CLASS();
 
+public:
+    AVladBehaviour() __asm__("fn_7F0F1714");
+
     TUINT8 m_aUnk[0x11c];
 };
 
-TDEFINE_CLASS_EXTERN(AVladBehaviour, AEnemyBehaviour, 0x10000, 16);
+TClass *AVladBehaviour::GetClass() const { return &ms_oClass; }
+TObject *AVladBehaviour::CreateTObject() { return (TObject *)new AVladBehaviour(); }
+TObject *AVladBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AVladBehaviour(); }
+void AVladBehaviour::InitialiseClass() {}
+void AVladBehaviour::DeinitialiseClass() {}
+TClass AVladBehaviour::ms_oClass("AVladBehaviour", &AEnemyBehaviour::ms_oClass, AVladBehaviour::CreateTObject, AVladBehaviour::CreateTObjectInPlace,
+                       AVladBehaviour::InitialiseClass, AVladBehaviour::DeinitialiseClass, 0x10000,
+                       sizeof(AVladBehaviour), 16);

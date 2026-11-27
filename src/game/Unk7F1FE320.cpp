@@ -21,9 +21,18 @@ class ADPL1RatCatchingState : public AMiniGameState {
 public:
     virtual ~ADPL1RatCatchingState();
 
+    ADPL1RatCatchingState() __asm__("fn_7F2004DC");
+
     TUINT8 m_aUnk[0x16c];
 };
 
-TDEFINE_CLASS_EXTERN(ADPL1RatCatchingState, AMiniGameState, 0x0, 4);
+TClass *ADPL1RatCatchingState::GetClass() const { return &ms_oClass; }
+TObject *ADPL1RatCatchingState::CreateTObject() { return (TObject *)new ADPL1RatCatchingState(); }
+TObject *ADPL1RatCatchingState::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ADPL1RatCatchingState(); }
+void ADPL1RatCatchingState::InitialiseClass() {}
+void ADPL1RatCatchingState::DeinitialiseClass() {}
+TClass ADPL1RatCatchingState::ms_oClass("ADPL1RatCatchingState", &AMiniGameState::ms_oClass, ADPL1RatCatchingState::CreateTObject, ADPL1RatCatchingState::CreateTObjectInPlace,
+                       ADPL1RatCatchingState::InitialiseClass, ADPL1RatCatchingState::DeinitialiseClass, 0x0,
+                       sizeof(ADPL1RatCatchingState), 4);
 
 ADPL1RatCatchingState::~ADPL1RatCatchingState() {}

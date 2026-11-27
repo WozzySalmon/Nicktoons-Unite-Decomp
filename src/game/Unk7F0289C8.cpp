@@ -10,7 +10,17 @@
 class AInputMapManager {
     TDECLARE_CLASS();
 
+public:
+    AInputMapManager() __asm__("fn_7F028A38");
+
     TUINT8 m_aUnk[0xf8];
 };
 
-TDEFINE_CLASS_EXTERN(AInputMapManager, TObject, 0x10000, 4);
+TClass *AInputMapManager::GetClass() const { return &ms_oClass; }
+TObject *AInputMapManager::CreateTObject() { return (TObject *)new AInputMapManager(); }
+TObject *AInputMapManager::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AInputMapManager(); }
+void AInputMapManager::InitialiseClass() {}
+void AInputMapManager::DeinitialiseClass() {}
+TClass AInputMapManager::ms_oClass("AInputMapManager", &TObject::ms_oClass, AInputMapManager::CreateTObject, AInputMapManager::CreateTObjectInPlace,
+                       AInputMapManager::InitialiseClass, AInputMapManager::DeinitialiseClass, 0x10000,
+                       sizeof(AInputMapManager), 4);

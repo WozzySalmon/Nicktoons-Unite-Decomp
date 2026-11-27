@@ -15,7 +15,17 @@ public:
 class AParticleAgeTest {
     TDECLARE_CLASS();
 
+public:
+    AParticleAgeTest() __asm__("fn_7F23801C");
+
     TUINT8 m_aUnk[0xc];
 };
 
-TDEFINE_CLASS_EXTERN(AParticleAgeTest, AParticleTest, 0x10000, 4);
+TClass *AParticleAgeTest::GetClass() const { return &ms_oClass; }
+TObject *AParticleAgeTest::CreateTObject() { return (TObject *)new AParticleAgeTest(); }
+TObject *AParticleAgeTest::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AParticleAgeTest(); }
+void AParticleAgeTest::InitialiseClass() {}
+void AParticleAgeTest::DeinitialiseClass() {}
+TClass AParticleAgeTest::ms_oClass("AParticleAgeTest", &AParticleTest::ms_oClass, AParticleAgeTest::CreateTObject, AParticleAgeTest::CreateTObjectInPlace,
+                       AParticleAgeTest::InitialiseClass, AParticleAgeTest::DeinitialiseClass, 0x10000,
+                       sizeof(AParticleAgeTest), 4);

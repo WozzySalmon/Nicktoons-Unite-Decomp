@@ -15,7 +15,17 @@ public:
 class ANickToonsWorldState {
     TDECLARE_CLASS();
 
+public:
+    ANickToonsWorldState() __asm__("fn_7F06D750");
+
     TUINT8 m_aUnk[0x128];
 };
 
-TDEFINE_CLASS_EXTERN(ANickToonsWorldState, ANTWorldGameState, 0x10000, 4);
+TClass *ANickToonsWorldState::GetClass() const { return &ms_oClass; }
+TObject *ANickToonsWorldState::CreateTObject() { return (TObject *)new ANickToonsWorldState(); }
+TObject *ANickToonsWorldState::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ANickToonsWorldState(); }
+void ANickToonsWorldState::InitialiseClass() {}
+void ANickToonsWorldState::DeinitialiseClass() {}
+TClass ANickToonsWorldState::ms_oClass("ANickToonsWorldState", &ANTWorldGameState::ms_oClass, ANickToonsWorldState::CreateTObject, ANickToonsWorldState::CreateTObjectInPlace,
+                       ANickToonsWorldState::InitialiseClass, ANickToonsWorldState::DeinitialiseClass, 0x10000,
+                       sizeof(ANickToonsWorldState), 4);

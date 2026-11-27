@@ -15,10 +15,15 @@ public:
 class AFleabotBossSchedule {
     TDECLARE_CLASS();
 
+public:
+    AFleabotBossSchedule() __asm__("fn_7F102BBC");
+
     TUINT8 m_aUnk[0x58];
 };
 
 TClass *AFleabotBossSchedule::GetClass() const { return &ms_oClass; }
+TObject *AFleabotBossSchedule::CreateTObject() { return (TObject *)new AFleabotBossSchedule(); }
+TObject *AFleabotBossSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AFleabotBossSchedule(); }
 void AFleabotBossSchedule::DeinitialiseClass() {}
 TClass AFleabotBossSchedule::ms_oClass("AFleabotBossSchedule", &AEnemySchedule::ms_oClass, AFleabotBossSchedule::CreateTObject, AFleabotBossSchedule::CreateTObjectInPlace,
                        AFleabotBossSchedule::InitialiseClass, AFleabotBossSchedule::DeinitialiseClass, 0x10000,

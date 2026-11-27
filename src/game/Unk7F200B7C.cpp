@@ -15,7 +15,17 @@ public:
 class ASBL1BoulderChaseState {
     TDECLARE_CLASS();
 
+public:
+    ASBL1BoulderChaseState() __asm__("fn_7F200BEC");
+
     TUINT8 m_aUnk[0x94];
 };
 
-TDEFINE_CLASS_EXTERN(ASBL1BoulderChaseState, AMiniGameState, 0x0, 4);
+TClass *ASBL1BoulderChaseState::GetClass() const { return &ms_oClass; }
+TObject *ASBL1BoulderChaseState::CreateTObject() { return (TObject *)new ASBL1BoulderChaseState(); }
+TObject *ASBL1BoulderChaseState::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ASBL1BoulderChaseState(); }
+void ASBL1BoulderChaseState::InitialiseClass() {}
+void ASBL1BoulderChaseState::DeinitialiseClass() {}
+TClass ASBL1BoulderChaseState::ms_oClass("ASBL1BoulderChaseState", &AMiniGameState::ms_oClass, ASBL1BoulderChaseState::CreateTObject, ASBL1BoulderChaseState::CreateTObjectInPlace,
+                       ASBL1BoulderChaseState::InitialiseClass, ASBL1BoulderChaseState::DeinitialiseClass, 0x0,
+                       sizeof(ASBL1BoulderChaseState), 4);

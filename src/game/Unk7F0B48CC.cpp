@@ -21,9 +21,18 @@ class ASandyBehaviourEscort : public AAIBehaviour {
 public:
     virtual ~ASandyBehaviourEscort();
 
+    ASandyBehaviourEscort() __asm__("fn_7F0B493C");
+
     TUINT8 m_aUnk[0xfc];
 };
 
-TDEFINE_CLASS_EXTERN(ASandyBehaviourEscort, AAIBehaviour, 0x10000, 16);
+TClass *ASandyBehaviourEscort::GetClass() const { return &ms_oClass; }
+TObject *ASandyBehaviourEscort::CreateTObject() { return (TObject *)new ASandyBehaviourEscort(); }
+TObject *ASandyBehaviourEscort::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ASandyBehaviourEscort(); }
+void ASandyBehaviourEscort::InitialiseClass() {}
+void ASandyBehaviourEscort::DeinitialiseClass() {}
+TClass ASandyBehaviourEscort::ms_oClass("ASandyBehaviourEscort", &AAIBehaviour::ms_oClass, ASandyBehaviourEscort::CreateTObject, ASandyBehaviourEscort::CreateTObjectInPlace,
+                       ASandyBehaviourEscort::InitialiseClass, ASandyBehaviourEscort::DeinitialiseClass, 0x10000,
+                       sizeof(ASandyBehaviourEscort), 16);
 
 ASandyBehaviourEscort::~ASandyBehaviourEscort() {}

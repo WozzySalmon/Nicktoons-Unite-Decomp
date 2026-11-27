@@ -15,7 +15,17 @@ public:
 class ACrockerBehaviour {
     TDECLARE_CLASS();
 
+public:
+    ACrockerBehaviour() __asm__("fn_7F1116C8");
+
     TUINT8 m_aUnk[0x13c];
 };
 
-TDEFINE_CLASS_EXTERN(ACrockerBehaviour, AEnemyBehaviour, 0x10000, 16);
+TClass *ACrockerBehaviour::GetClass() const { return &ms_oClass; }
+TObject *ACrockerBehaviour::CreateTObject() { return (TObject *)new ACrockerBehaviour(); }
+TObject *ACrockerBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ACrockerBehaviour(); }
+void ACrockerBehaviour::InitialiseClass() {}
+void ACrockerBehaviour::DeinitialiseClass() {}
+TClass ACrockerBehaviour::ms_oClass("ACrockerBehaviour", &AEnemyBehaviour::ms_oClass, ACrockerBehaviour::CreateTObject, ACrockerBehaviour::CreateTObjectInPlace,
+                       ACrockerBehaviour::InitialiseClass, ACrockerBehaviour::DeinitialiseClass, 0x10000,
+                       sizeof(ACrockerBehaviour), 16);

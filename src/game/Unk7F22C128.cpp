@@ -13,9 +13,18 @@ class AParticle : public TObject {
 public:
     virtual ~AParticle();
 
+    AParticle() __asm__("fn_7F22C198");
+
     TUINT8 m_aUnk[0x7c];
 };
 
-TDEFINE_CLASS_EXTERN(AParticle, TObject, 0x10000, 16);
+TClass *AParticle::GetClass() const { return &ms_oClass; }
+TObject *AParticle::CreateTObject() { return (TObject *)new AParticle(); }
+TObject *AParticle::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AParticle(); }
+void AParticle::InitialiseClass() {}
+void AParticle::DeinitialiseClass() {}
+TClass AParticle::ms_oClass("AParticle", &TObject::ms_oClass, AParticle::CreateTObject, AParticle::CreateTObjectInPlace,
+                       AParticle::InitialiseClass, AParticle::DeinitialiseClass, 0x10000,
+                       sizeof(AParticle), 16);
 
 AParticle::~AParticle() {}

@@ -13,6 +13,8 @@ class TGUIEffectManager : public TObject {
 public:
     virtual ~TGUIEffectManager();
 
+    TGUIEffectManager() __asm__("fn_7F261C9C");
+
 };
 
 class TGUIFunction : public TObject {
@@ -42,7 +44,14 @@ class TGUISawtoothFunction {
     TUINT8 m_aUnk[0x10];
 };
 
-TDEFINE_CLASS_EXTERN(TGUIEffectManager, TObject, 0x10000, 4);
+TClass *TGUIEffectManager::GetClass() const { return &ms_oClass; }
+TObject *TGUIEffectManager::CreateTObject() { return (TObject *)new TGUIEffectManager(); }
+TObject *TGUIEffectManager::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) TGUIEffectManager(); }
+void TGUIEffectManager::InitialiseClass() {}
+void TGUIEffectManager::DeinitialiseClass() {}
+TClass TGUIEffectManager::ms_oClass("TGUIEffectManager", &TObject::ms_oClass, TGUIEffectManager::CreateTObject, TGUIEffectManager::CreateTObjectInPlace,
+                       TGUIEffectManager::InitialiseClass, TGUIEffectManager::DeinitialiseClass, 0x10000,
+                       sizeof(TGUIEffectManager), 4);
 
 TGUIEffectManager::~TGUIEffectManager() {}
 

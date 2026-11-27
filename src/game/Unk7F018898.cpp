@@ -15,7 +15,17 @@ public:
 class AFloatHudElement {
     TDECLARE_CLASS();
 
+public:
+    AFloatHudElement() __asm__("fn_7F01B61C");
+
     TUINT8 m_aUnk[0x674];
 };
 
-TDEFINE_CLASS_EXTERN(AFloatHudElement, AHudElement, 0x10000, 4);
+TClass *AFloatHudElement::GetClass() const { return &ms_oClass; }
+TObject *AFloatHudElement::CreateTObject() { return (TObject *)new AFloatHudElement(); }
+TObject *AFloatHudElement::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AFloatHudElement(); }
+void AFloatHudElement::InitialiseClass() {}
+void AFloatHudElement::DeinitialiseClass() {}
+TClass AFloatHudElement::ms_oClass("AFloatHudElement", &AHudElement::ms_oClass, AFloatHudElement::CreateTObject, AFloatHudElement::CreateTObjectInPlace,
+                       AFloatHudElement::InitialiseClass, AFloatHudElement::DeinitialiseClass, 0x10000,
+                       sizeof(AFloatHudElement), 4);

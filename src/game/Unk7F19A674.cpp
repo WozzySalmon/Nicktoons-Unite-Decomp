@@ -15,7 +15,17 @@ public:
 class AWeaponShrinkGun {
     TDECLARE_CLASS();
 
+public:
+    AWeaponShrinkGun() __asm__("fn_7F19A6E4");
+
     TUINT8 m_aUnk[0x2fc];
 };
 
-TDEFINE_CLASS_EXTERN(AWeaponShrinkGun, AWeapon, 0x10000, 16);
+TClass *AWeaponShrinkGun::GetClass() const { return &ms_oClass; }
+TObject *AWeaponShrinkGun::CreateTObject() { return (TObject *)new AWeaponShrinkGun(); }
+TObject *AWeaponShrinkGun::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AWeaponShrinkGun(); }
+void AWeaponShrinkGun::InitialiseClass() {}
+void AWeaponShrinkGun::DeinitialiseClass() {}
+TClass AWeaponShrinkGun::ms_oClass("AWeaponShrinkGun", &AWeapon::ms_oClass, AWeaponShrinkGun::CreateTObject, AWeaponShrinkGun::CreateTObjectInPlace,
+                       AWeaponShrinkGun::InitialiseClass, AWeaponShrinkGun::DeinitialiseClass, 0x10000,
+                       sizeof(AWeaponShrinkGun), 16);

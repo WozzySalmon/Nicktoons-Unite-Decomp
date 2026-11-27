@@ -15,7 +15,17 @@ public:
 class AGoddardISDBehaviour {
     TDECLARE_CLASS();
 
+public:
+    AGoddardISDBehaviour() __asm__("fn_7F0EAB6C");
+
     TUINT8 m_aUnk[0x11c];
 };
 
-TDEFINE_CLASS_EXTERN(AGoddardISDBehaviour, AEnemyBehaviour, 0x10000, 16);
+TClass *AGoddardISDBehaviour::GetClass() const { return &ms_oClass; }
+TObject *AGoddardISDBehaviour::CreateTObject() { return (TObject *)new AGoddardISDBehaviour(); }
+TObject *AGoddardISDBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AGoddardISDBehaviour(); }
+void AGoddardISDBehaviour::InitialiseClass() {}
+void AGoddardISDBehaviour::DeinitialiseClass() {}
+TClass AGoddardISDBehaviour::ms_oClass("AGoddardISDBehaviour", &AEnemyBehaviour::ms_oClass, AGoddardISDBehaviour::CreateTObject, AGoddardISDBehaviour::CreateTObjectInPlace,
+                       AGoddardISDBehaviour::InitialiseClass, AGoddardISDBehaviour::DeinitialiseClass, 0x10000,
+                       sizeof(AGoddardISDBehaviour), 16);

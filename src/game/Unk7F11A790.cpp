@@ -15,7 +15,17 @@ public:
 class ACalamitousBehaviour {
     TDECLARE_CLASS();
 
+public:
+    ACalamitousBehaviour() __asm__("fn_7F11A800");
+
     TUINT8 m_aUnk[0x12c];
 };
 
-TDEFINE_CLASS_EXTERN(ACalamitousBehaviour, AEnemyBehaviour, 0x10000, 16);
+TClass *ACalamitousBehaviour::GetClass() const { return &ms_oClass; }
+TObject *ACalamitousBehaviour::CreateTObject() { return (TObject *)new ACalamitousBehaviour(); }
+TObject *ACalamitousBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ACalamitousBehaviour(); }
+void ACalamitousBehaviour::InitialiseClass() {}
+void ACalamitousBehaviour::DeinitialiseClass() {}
+TClass ACalamitousBehaviour::ms_oClass("ACalamitousBehaviour", &AEnemyBehaviour::ms_oClass, ACalamitousBehaviour::CreateTObject, ACalamitousBehaviour::CreateTObjectInPlace,
+                       ACalamitousBehaviour::InitialiseClass, ACalamitousBehaviour::DeinitialiseClass, 0x10000,
+                       sizeof(ACalamitousBehaviour), 16);

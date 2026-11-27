@@ -15,7 +15,17 @@ public:
 class AAIPathFinder {
     TDECLARE_CLASS();
 
+public:
+    AAIPathFinder() __asm__("fn_7F1BE540");
+
     TUINT8 m_aUnk[0x9c];
 };
 
-TDEFINE_CLASS_EXTERN(AAIPathFinder, ANavigatingComponent, 0x10000, 16);
+TClass *AAIPathFinder::GetClass() const { return &ms_oClass; }
+TObject *AAIPathFinder::CreateTObject() { return (TObject *)new AAIPathFinder(); }
+TObject *AAIPathFinder::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AAIPathFinder(); }
+void AAIPathFinder::InitialiseClass() {}
+void AAIPathFinder::DeinitialiseClass() {}
+TClass AAIPathFinder::ms_oClass("AAIPathFinder", &ANavigatingComponent::ms_oClass, AAIPathFinder::CreateTObject, AAIPathFinder::CreateTObjectInPlace,
+                       AAIPathFinder::InitialiseClass, AAIPathFinder::DeinitialiseClass, 0x10000,
+                       sizeof(AAIPathFinder), 16);

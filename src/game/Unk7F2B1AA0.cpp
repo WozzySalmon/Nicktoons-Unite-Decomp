@@ -21,6 +21,8 @@ class TSceneObject : public TResource {
 public:
     virtual ~TSceneObject();
 
+    TSceneObject() __asm__("fn_7F2B1B80");
+
     TUINT8 m_aUnk[0x2c];
 };
 
@@ -30,12 +32,28 @@ class TNullSceneResource : public TSceneObject {
 public:
     virtual ~TNullSceneResource();
 
+    TNullSceneResource() __asm__("fn_7F2B1DB4");
+
 };
 
-TDEFINE_CLASS_EXTERN(TSceneObject, TResource, 0x10000, 4);
+TClass *TSceneObject::GetClass() const { return &ms_oClass; }
+TObject *TSceneObject::CreateTObject() { return (TObject *)new TSceneObject(); }
+TObject *TSceneObject::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) TSceneObject(); }
+void TSceneObject::InitialiseClass() {}
+void TSceneObject::DeinitialiseClass() {}
+TClass TSceneObject::ms_oClass("TSceneObject", &TResource::ms_oClass, TSceneObject::CreateTObject, TSceneObject::CreateTObjectInPlace,
+                       TSceneObject::InitialiseClass, TSceneObject::DeinitialiseClass, 0x10000,
+                       sizeof(TSceneObject), 4);
 
 TSceneObject::~TSceneObject() {}
 
-TDEFINE_CLASS_EXTERN(TNullSceneResource, TSceneObject, 0x10000, 4);
+TClass *TNullSceneResource::GetClass() const { return &ms_oClass; }
+TObject *TNullSceneResource::CreateTObject() { return (TObject *)new TNullSceneResource(); }
+TObject *TNullSceneResource::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) TNullSceneResource(); }
+void TNullSceneResource::InitialiseClass() {}
+void TNullSceneResource::DeinitialiseClass() {}
+TClass TNullSceneResource::ms_oClass("TNullSceneResource", &TSceneObject::ms_oClass, TNullSceneResource::CreateTObject, TNullSceneResource::CreateTObjectInPlace,
+                       TNullSceneResource::InitialiseClass, TNullSceneResource::DeinitialiseClass, 0x10000,
+                       sizeof(TNullSceneResource), 4);
 
 TNullSceneResource::~TNullSceneResource() {}

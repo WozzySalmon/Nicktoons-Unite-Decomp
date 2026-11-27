@@ -21,8 +21,17 @@ class AGUIAudioContext : public TGUIAudioContext {
 public:
     virtual ~AGUIAudioContext();
 
+    AGUIAudioContext() __asm__("fn_7F02FFC8");
+
 };
 
-TDEFINE_CLASS_EXTERN(AGUIAudioContext, TGUIAudioContext, 0x10000, 4);
+TClass *AGUIAudioContext::GetClass() const { return &ms_oClass; }
+TObject *AGUIAudioContext::CreateTObject() { return (TObject *)new AGUIAudioContext(); }
+TObject *AGUIAudioContext::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AGUIAudioContext(); }
+void AGUIAudioContext::InitialiseClass() {}
+void AGUIAudioContext::DeinitialiseClass() {}
+TClass AGUIAudioContext::ms_oClass("AGUIAudioContext", &TGUIAudioContext::ms_oClass, AGUIAudioContext::CreateTObject, AGUIAudioContext::CreateTObjectInPlace,
+                       AGUIAudioContext::InitialiseClass, AGUIAudioContext::DeinitialiseClass, 0x10000,
+                       sizeof(AGUIAudioContext), 4);
 
 AGUIAudioContext::~AGUIAudioContext() {}

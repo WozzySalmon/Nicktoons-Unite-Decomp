@@ -10,7 +10,17 @@
 class AWeaponAirBlaster {
     TDECLARE_CLASS();
 
+public:
+    AWeaponAirBlaster() __asm__("fn_7F18BB70");
+
     TUINT8 m_aUnk[0x19c];
 };
 
-TDEFINE_CLASS_EXTERN(AWeaponAirBlaster, TObject, 0x10000, 16);
+TClass *AWeaponAirBlaster::GetClass() const { return &ms_oClass; }
+TObject *AWeaponAirBlaster::CreateTObject() { return (TObject *)new AWeaponAirBlaster(); }
+TObject *AWeaponAirBlaster::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AWeaponAirBlaster(); }
+void AWeaponAirBlaster::InitialiseClass() {}
+void AWeaponAirBlaster::DeinitialiseClass() {}
+TClass AWeaponAirBlaster::ms_oClass("AWeaponAirBlaster", &TObject::ms_oClass, AWeaponAirBlaster::CreateTObject, AWeaponAirBlaster::CreateTObjectInPlace,
+                       AWeaponAirBlaster::InitialiseClass, AWeaponAirBlaster::DeinitialiseClass, 0x10000,
+                       sizeof(AWeaponAirBlaster), 16);

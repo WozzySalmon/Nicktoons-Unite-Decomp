@@ -15,7 +15,17 @@ public:
 class AWeaponFoamGloves {
     TDECLARE_CLASS();
 
+public:
+    AWeaponFoamGloves() __asm__("fn_7F18FC48");
+
     TUINT8 m_aUnk[0x70];
 };
 
-TDEFINE_CLASS_EXTERN(AWeaponFoamGloves, AWeapon, 0x10000, 4);
+TClass *AWeaponFoamGloves::GetClass() const { return &ms_oClass; }
+TObject *AWeaponFoamGloves::CreateTObject() { return (TObject *)new AWeaponFoamGloves(); }
+TObject *AWeaponFoamGloves::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AWeaponFoamGloves(); }
+void AWeaponFoamGloves::InitialiseClass() {}
+void AWeaponFoamGloves::DeinitialiseClass() {}
+TClass AWeaponFoamGloves::ms_oClass("AWeaponFoamGloves", &AWeapon::ms_oClass, AWeaponFoamGloves::CreateTObject, AWeaponFoamGloves::CreateTObjectInPlace,
+                       AWeaponFoamGloves::InitialiseClass, AWeaponFoamGloves::DeinitialiseClass, 0x10000,
+                       sizeof(AWeaponFoamGloves), 4);

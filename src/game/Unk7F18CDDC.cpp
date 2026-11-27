@@ -10,7 +10,17 @@
 class AWeaponBubbleWand {
     TDECLARE_CLASS();
 
+public:
+    AWeaponBubbleWand() __asm__("fn_7F18CE4C");
+
     TUINT8 m_aUnk[0x1c];
 };
 
-TDEFINE_CLASS_EXTERN(AWeaponBubbleWand, TObject, 0x10000, 4);
+TClass *AWeaponBubbleWand::GetClass() const { return &ms_oClass; }
+TObject *AWeaponBubbleWand::CreateTObject() { return (TObject *)new AWeaponBubbleWand(); }
+TObject *AWeaponBubbleWand::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AWeaponBubbleWand(); }
+void AWeaponBubbleWand::InitialiseClass() {}
+void AWeaponBubbleWand::DeinitialiseClass() {}
+TClass AWeaponBubbleWand::ms_oClass("AWeaponBubbleWand", &TObject::ms_oClass, AWeaponBubbleWand::CreateTObject, AWeaponBubbleWand::CreateTObjectInPlace,
+                       AWeaponBubbleWand::InitialiseClass, AWeaponBubbleWand::DeinitialiseClass, 0x10000,
+                       sizeof(AWeaponBubbleWand), 4);

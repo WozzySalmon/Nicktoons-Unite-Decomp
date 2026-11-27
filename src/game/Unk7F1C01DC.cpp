@@ -15,6 +15,9 @@ public:
 class AAISchedule {
     TDECLARE_CLASS();
 
+public:
+    AAISchedule() __asm__("fn_7F1C0270");
+
     TUINT8 m_aUnk[0x3c];
 };
 
@@ -24,6 +27,13 @@ class AAISchedulePure {
     TUINT8 m_aUnk[0x14];
 };
 
-TDEFINE_CLASS_EXTERN(AAISchedule, AAISchedulePure, 0x10000, 4);
+TClass *AAISchedule::GetClass() const { return &ms_oClass; }
+TObject *AAISchedule::CreateTObject() { return (TObject *)new AAISchedule(); }
+TObject *AAISchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AAISchedule(); }
+void AAISchedule::InitialiseClass() {}
+void AAISchedule::DeinitialiseClass() {}
+TClass AAISchedule::ms_oClass("AAISchedule", &AAISchedulePure::ms_oClass, AAISchedule::CreateTObject, AAISchedule::CreateTObjectInPlace,
+                       AAISchedule::InitialiseClass, AAISchedule::DeinitialiseClass, 0x10000,
+                       sizeof(AAISchedule), 4);
 
 TDEFINE_CLASS_NORUNTIME(AAISchedulePure, ANTEntityComponent, 0x10000, 1);

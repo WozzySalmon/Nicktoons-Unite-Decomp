@@ -10,7 +10,17 @@
 class ALoadTimeProfiler {
     TDECLARE_CLASS();
 
+public:
+    ALoadTimeProfiler() __asm__("fn_7F00645C");
+
     TUINT8 m_aUnk[0xa4];
 };
 
-TDEFINE_CLASS_EXTERN(ALoadTimeProfiler, TObject, 0x10000, 4);
+TClass *ALoadTimeProfiler::GetClass() const { return &ms_oClass; }
+TObject *ALoadTimeProfiler::CreateTObject() { return (TObject *)new ALoadTimeProfiler(); }
+TObject *ALoadTimeProfiler::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ALoadTimeProfiler(); }
+void ALoadTimeProfiler::InitialiseClass() {}
+void ALoadTimeProfiler::DeinitialiseClass() {}
+TClass ALoadTimeProfiler::ms_oClass("ALoadTimeProfiler", &TObject::ms_oClass, ALoadTimeProfiler::CreateTObject, ALoadTimeProfiler::CreateTObjectInPlace,
+                       ALoadTimeProfiler::InitialiseClass, ALoadTimeProfiler::DeinitialiseClass, 0x10000,
+                       sizeof(ALoadTimeProfiler), 4);

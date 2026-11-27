@@ -15,7 +15,17 @@ public:
 class GCSaveLoadState {
     TDECLARE_CLASS();
 
+public:
+    GCSaveLoadState() __asm__("fn_7F244468");
+
     TUINT8 m_aUnk[0x74];
 };
 
-TDEFINE_CLASS_EXTERN(GCSaveLoadState, ANTGameState, 0x10000, 4);
+TClass *GCSaveLoadState::GetClass() const { return &ms_oClass; }
+TObject *GCSaveLoadState::CreateTObject() { return (TObject *)new GCSaveLoadState(); }
+TObject *GCSaveLoadState::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) GCSaveLoadState(); }
+void GCSaveLoadState::InitialiseClass() {}
+void GCSaveLoadState::DeinitialiseClass() {}
+TClass GCSaveLoadState::ms_oClass("GCSaveLoadState", &ANTGameState::ms_oClass, GCSaveLoadState::CreateTObject, GCSaveLoadState::CreateTObjectInPlace,
+                       GCSaveLoadState::InitialiseClass, GCSaveLoadState::DeinitialiseClass, 0x10000,
+                       sizeof(GCSaveLoadState), 4);

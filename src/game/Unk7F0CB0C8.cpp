@@ -15,10 +15,15 @@ public:
 class ASyndicateGruntBehaviour {
     TDECLARE_CLASS();
 
+public:
+    ASyndicateGruntBehaviour() __asm__("fn_7F0CB130");
+
     TUINT8 m_aUnk[0x12c];
 };
 
 TClass *ASyndicateGruntBehaviour::GetClass() const { return &ms_oClass; }
+TObject *ASyndicateGruntBehaviour::CreateTObject() { return (TObject *)new ASyndicateGruntBehaviour(); }
+TObject *ASyndicateGruntBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ASyndicateGruntBehaviour(); }
 TClass ASyndicateGruntBehaviour::ms_oClass("ASyndicateGruntBehaviour", &AEnemyBehaviour::ms_oClass, ASyndicateGruntBehaviour::CreateTObject, ASyndicateGruntBehaviour::CreateTObjectInPlace,
                        ASyndicateGruntBehaviour::InitialiseClass, ASyndicateGruntBehaviour::DeinitialiseClass, 0x10000,
                        sizeof(ASyndicateGruntBehaviour), 16);

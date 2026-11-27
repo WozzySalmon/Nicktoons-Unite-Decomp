@@ -10,7 +10,17 @@
 class AKeyFrameLibraryManager {
     TDECLARE_CLASS();
 
+public:
+    AKeyFrameLibraryManager() __asm__("fn_7F052C1C");
+
     TUINT8 m_aUnk[0x34];
 };
 
-TDEFINE_CLASS_EXTERN(AKeyFrameLibraryManager, TObject, 0x10000, 4);
+TClass *AKeyFrameLibraryManager::GetClass() const { return &ms_oClass; }
+TObject *AKeyFrameLibraryManager::CreateTObject() { return (TObject *)new AKeyFrameLibraryManager(); }
+TObject *AKeyFrameLibraryManager::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AKeyFrameLibraryManager(); }
+void AKeyFrameLibraryManager::InitialiseClass() {}
+void AKeyFrameLibraryManager::DeinitialiseClass() {}
+TClass AKeyFrameLibraryManager::ms_oClass("AKeyFrameLibraryManager", &TObject::ms_oClass, AKeyFrameLibraryManager::CreateTObject, AKeyFrameLibraryManager::CreateTObjectInPlace,
+                       AKeyFrameLibraryManager::InitialiseClass, AKeyFrameLibraryManager::DeinitialiseClass, 0x10000,
+                       sizeof(AKeyFrameLibraryManager), 4);

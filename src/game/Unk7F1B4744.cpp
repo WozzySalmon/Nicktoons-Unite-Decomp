@@ -15,7 +15,17 @@ public:
 class AAISteer {
     TDECLARE_CLASS();
 
+public:
+    AAISteer() __asm__("fn_7F1B5D18");
+
     TUINT8 m_aUnk[0xdc];
 };
 
-TDEFINE_CLASS_EXTERN(AAISteer, ANTEntityComponent, 0x10000, 16);
+TClass *AAISteer::GetClass() const { return &ms_oClass; }
+TObject *AAISteer::CreateTObject() { return (TObject *)new AAISteer(); }
+TObject *AAISteer::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AAISteer(); }
+void AAISteer::InitialiseClass() {}
+void AAISteer::DeinitialiseClass() {}
+TClass AAISteer::ms_oClass("AAISteer", &ANTEntityComponent::ms_oClass, AAISteer::CreateTObject, AAISteer::CreateTObjectInPlace,
+                       AAISteer::InitialiseClass, AAISteer::DeinitialiseClass, 0x10000,
+                       sizeof(AAISteer), 16);

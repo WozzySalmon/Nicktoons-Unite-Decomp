@@ -15,7 +15,17 @@ public:
 class AWeaponGhostCutlass {
     TDECLARE_CLASS();
 
+public:
+    AWeaponGhostCutlass() __asm__("fn_7F1931CC");
+
     TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AWeaponGhostCutlass, AWeaponGhostPhaseable, 0x10000, 4);
+TClass *AWeaponGhostCutlass::GetClass() const { return &ms_oClass; }
+TObject *AWeaponGhostCutlass::CreateTObject() { return (TObject *)new AWeaponGhostCutlass(); }
+TObject *AWeaponGhostCutlass::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AWeaponGhostCutlass(); }
+void AWeaponGhostCutlass::InitialiseClass() {}
+void AWeaponGhostCutlass::DeinitialiseClass() {}
+TClass AWeaponGhostCutlass::ms_oClass("AWeaponGhostCutlass", &AWeaponGhostPhaseable::ms_oClass, AWeaponGhostCutlass::CreateTObject, AWeaponGhostCutlass::CreateTObjectInPlace,
+                       AWeaponGhostCutlass::InitialiseClass, AWeaponGhostCutlass::DeinitialiseClass, 0x10000,
+                       sizeof(AWeaponGhostCutlass), 4);

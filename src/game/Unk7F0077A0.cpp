@@ -21,9 +21,18 @@ class AFrontEndMovieState : public AFrontEndState {
 public:
     virtual ~AFrontEndMovieState();
 
+    AFrontEndMovieState() __asm__("fn_7F007810");
+
     TUINT8 m_aUnk[0x64];
 };
 
-TDEFINE_CLASS_EXTERN(AFrontEndMovieState, AFrontEndState, 0x10000, 4);
+TClass *AFrontEndMovieState::GetClass() const { return &ms_oClass; }
+TObject *AFrontEndMovieState::CreateTObject() { return (TObject *)new AFrontEndMovieState(); }
+TObject *AFrontEndMovieState::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AFrontEndMovieState(); }
+void AFrontEndMovieState::InitialiseClass() {}
+void AFrontEndMovieState::DeinitialiseClass() {}
+TClass AFrontEndMovieState::ms_oClass("AFrontEndMovieState", &AFrontEndState::ms_oClass, AFrontEndMovieState::CreateTObject, AFrontEndMovieState::CreateTObjectInPlace,
+                       AFrontEndMovieState::InitialiseClass, AFrontEndMovieState::DeinitialiseClass, 0x10000,
+                       sizeof(AFrontEndMovieState), 4);
 
 AFrontEndMovieState::~AFrontEndMovieState() {}

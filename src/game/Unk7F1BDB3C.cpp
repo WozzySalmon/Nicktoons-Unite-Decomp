@@ -15,7 +15,17 @@ public:
 class AAIPath {
     TDECLARE_CLASS();
 
+public:
+    AAIPath() __asm__("fn_7F1BDBAC");
+
     TUINT8 m_aUnk[0x1c];
 };
 
-TDEFINE_CLASS_EXTERN(AAIPath, ANTEntityComponent, 0x10000, 4);
+TClass *AAIPath::GetClass() const { return &ms_oClass; }
+TObject *AAIPath::CreateTObject() { return (TObject *)new AAIPath(); }
+TObject *AAIPath::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AAIPath(); }
+void AAIPath::InitialiseClass() {}
+void AAIPath::DeinitialiseClass() {}
+TClass AAIPath::ms_oClass("AAIPath", &ANTEntityComponent::ms_oClass, AAIPath::CreateTObject, AAIPath::CreateTObjectInPlace,
+                       AAIPath::InitialiseClass, AAIPath::DeinitialiseClass, 0x10000,
+                       sizeof(AAIPath), 4);

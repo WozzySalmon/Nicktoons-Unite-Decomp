@@ -15,7 +15,17 @@ public:
 class AStaticMotor {
     TDECLARE_CLASS();
 
+public:
+    AStaticMotor() __asm__("fn_7F0BC6E0");
+
     TUINT8 m_aUnk[0x2c];
 };
 
-TDEFINE_CLASS_EXTERN(AStaticMotor, AMotorComponent, 0x10000, 16);
+TClass *AStaticMotor::GetClass() const { return &ms_oClass; }
+TObject *AStaticMotor::CreateTObject() { return (TObject *)new AStaticMotor(); }
+TObject *AStaticMotor::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AStaticMotor(); }
+void AStaticMotor::InitialiseClass() {}
+void AStaticMotor::DeinitialiseClass() {}
+TClass AStaticMotor::ms_oClass("AStaticMotor", &AMotorComponent::ms_oClass, AStaticMotor::CreateTObject, AStaticMotor::CreateTObjectInPlace,
+                       AStaticMotor::InitialiseClass, AStaticMotor::DeinitialiseClass, 0x10000,
+                       sizeof(AStaticMotor), 16);

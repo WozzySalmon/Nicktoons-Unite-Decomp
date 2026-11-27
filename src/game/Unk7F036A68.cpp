@@ -15,7 +15,17 @@ public:
 class AGUITextureFactory {
     TDECLARE_CLASS();
 
+public:
+    AGUITextureFactory() __asm__("fn_7F036E60");
+
     TUINT8 m_aUnk[0x20];
 };
 
-TDEFINE_CLASS_EXTERN(AGUITextureFactory, TGUITextureFactory, 0x10000, 4);
+TClass *AGUITextureFactory::GetClass() const { return &ms_oClass; }
+TObject *AGUITextureFactory::CreateTObject() { return (TObject *)new AGUITextureFactory(); }
+TObject *AGUITextureFactory::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AGUITextureFactory(); }
+void AGUITextureFactory::InitialiseClass() {}
+void AGUITextureFactory::DeinitialiseClass() {}
+TClass AGUITextureFactory::ms_oClass("AGUITextureFactory", &TGUITextureFactory::ms_oClass, AGUITextureFactory::CreateTObject, AGUITextureFactory::CreateTObjectInPlace,
+                       AGUITextureFactory::InitialiseClass, AGUITextureFactory::DeinitialiseClass, 0x10000,
+                       sizeof(AGUITextureFactory), 4);

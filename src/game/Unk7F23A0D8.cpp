@@ -10,7 +10,17 @@
 class ASSeqController {
     TDECLARE_CLASS();
 
+public:
+    ASSeqController() __asm__("fn_7F23A1D4");
+
     TUINT8 m_aUnk[0x69c];
 };
 
-TDEFINE_CLASS_EXTERN(ASSeqController, TObject, 0x10000, 16);
+TClass *ASSeqController::GetClass() const { return &ms_oClass; }
+TObject *ASSeqController::CreateTObject() { return (TObject *)new ASSeqController(); }
+TObject *ASSeqController::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ASSeqController(); }
+void ASSeqController::InitialiseClass() {}
+void ASSeqController::DeinitialiseClass() {}
+TClass ASSeqController::ms_oClass("ASSeqController", &TObject::ms_oClass, ASSeqController::CreateTObject, ASSeqController::CreateTObjectInPlace,
+                       ASSeqController::InitialiseClass, ASSeqController::DeinitialiseClass, 0x10000,
+                       sizeof(ASSeqController), 16);

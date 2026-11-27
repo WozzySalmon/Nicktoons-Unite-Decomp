@@ -21,9 +21,18 @@ class ATimmyBehaviour : public APlayerBehaviour {
 public:
     virtual ~ATimmyBehaviour();
 
+    ATimmyBehaviour() __asm__("fn_7F0B5DF4");
+
     TUINT8 m_aUnk[0x110c];
 };
 
-TDEFINE_CLASS_EXTERN(ATimmyBehaviour, APlayerBehaviour, 0x10000, 16);
+TClass *ATimmyBehaviour::GetClass() const { return &ms_oClass; }
+TObject *ATimmyBehaviour::CreateTObject() { return (TObject *)new ATimmyBehaviour(); }
+TObject *ATimmyBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ATimmyBehaviour(); }
+void ATimmyBehaviour::InitialiseClass() {}
+void ATimmyBehaviour::DeinitialiseClass() {}
+TClass ATimmyBehaviour::ms_oClass("ATimmyBehaviour", &APlayerBehaviour::ms_oClass, ATimmyBehaviour::CreateTObject, ATimmyBehaviour::CreateTObjectInPlace,
+                       ATimmyBehaviour::InitialiseClass, ATimmyBehaviour::DeinitialiseClass, 0x10000,
+                       sizeof(ATimmyBehaviour), 16);
 
 ATimmyBehaviour::~ATimmyBehaviour() {}

@@ -21,9 +21,18 @@ class TIndexFactoryResource : public TIndexFactoryResourceInterface {
 public:
     virtual ~TIndexFactoryResource();
 
+    TIndexFactoryResource() __asm__("fn_7F2B2694");
+
     TUINT8 m_aUnk[0x38];
 };
 
-TDEFINE_CLASS_EXTERN(TIndexFactoryResource, TIndexFactoryResourceInterface, 0x10000, 4);
+TClass *TIndexFactoryResource::GetClass() const { return &ms_oClass; }
+TObject *TIndexFactoryResource::CreateTObject() { return (TObject *)new TIndexFactoryResource(); }
+TObject *TIndexFactoryResource::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) TIndexFactoryResource(); }
+void TIndexFactoryResource::InitialiseClass() {}
+void TIndexFactoryResource::DeinitialiseClass() {}
+TClass TIndexFactoryResource::ms_oClass("TIndexFactoryResource", &TIndexFactoryResourceInterface::ms_oClass, TIndexFactoryResource::CreateTObject, TIndexFactoryResource::CreateTObjectInPlace,
+                       TIndexFactoryResource::InitialiseClass, TIndexFactoryResource::DeinitialiseClass, 0x10000,
+                       sizeof(TIndexFactoryResource), 4);
 
 TIndexFactoryResource::~TIndexFactoryResource() {}

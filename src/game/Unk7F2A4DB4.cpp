@@ -10,6 +10,9 @@
 class TResource {
     TDECLARE_CLASS();
 
+public:
+    TResource() __asm__("fn_7F2A65D4");
+
     TUINT8 m_aUnk[0x28];
 };
 
@@ -19,6 +22,13 @@ class TNullResource {
     TUINT8 m_aUnk[0x28];
 };
 
-TDEFINE_CLASS_EXTERN(TResource, TObject, 0x10000, 4);
+TClass *TResource::GetClass() const { return &ms_oClass; }
+TObject *TResource::CreateTObject() { return (TObject *)new TResource(); }
+TObject *TResource::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) TResource(); }
+void TResource::InitialiseClass() {}
+void TResource::DeinitialiseClass() {}
+TClass TResource::ms_oClass("TResource", &TObject::ms_oClass, TResource::CreateTObject, TResource::CreateTObjectInPlace,
+                       TResource::InitialiseClass, TResource::DeinitialiseClass, 0x10000,
+                       sizeof(TResource), 4);
 
 TDEFINE_CLASS_EXTERN(TNullResource, TResource, 0x10000, 4);

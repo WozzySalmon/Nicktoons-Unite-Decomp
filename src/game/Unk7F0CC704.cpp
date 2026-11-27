@@ -15,10 +15,15 @@ public:
 class ASyndicateGruntSchedule {
     TDECLARE_CLASS();
 
+public:
+    ASyndicateGruntSchedule() __asm__("fn_7F0CC76C");
+
     TUINT8 m_aUnk[0x54];
 };
 
 TClass *ASyndicateGruntSchedule::GetClass() const { return &ms_oClass; }
+TObject *ASyndicateGruntSchedule::CreateTObject() { return (TObject *)new ASyndicateGruntSchedule(); }
+TObject *ASyndicateGruntSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ASyndicateGruntSchedule(); }
 void ASyndicateGruntSchedule::DeinitialiseClass() {}
 TClass ASyndicateGruntSchedule::ms_oClass("ASyndicateGruntSchedule", &AEnemySchedule::ms_oClass, ASyndicateGruntSchedule::CreateTObject, ASyndicateGruntSchedule::CreateTObjectInPlace,
                        ASyndicateGruntSchedule::InitialiseClass, ASyndicateGruntSchedule::DeinitialiseClass, 0x10000,

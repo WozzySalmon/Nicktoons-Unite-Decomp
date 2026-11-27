@@ -21,10 +21,14 @@ class AGorillaSchedule : public AAISchedule {
 public:
     virtual ~AGorillaSchedule() {};
 
+    AGorillaSchedule() __asm__("fn_7F1A98D0");
+
     TUINT8 m_aUnk[0x3c];
 };
 
 TClass *AGorillaSchedule::GetClass() const { return &ms_oClass; }
+TObject *AGorillaSchedule::CreateTObject() { return (TObject *)new AGorillaSchedule(); }
+TObject *AGorillaSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AGorillaSchedule(); }
 void AGorillaSchedule::DeinitialiseClass() {}
 TClass AGorillaSchedule::ms_oClass("AGorillaSchedule", &AAISchedule::ms_oClass, AGorillaSchedule::CreateTObject, AGorillaSchedule::CreateTObjectInPlace,
                        AGorillaSchedule::InitialiseClass, AGorillaSchedule::DeinitialiseClass, 0x10000,

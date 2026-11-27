@@ -21,10 +21,14 @@ class AZombieSchedule : public AAISchedule {
 public:
     virtual ~AZombieSchedule() {};
 
+    AZombieSchedule() __asm__("fn_7F1A7658");
+
     TUINT8 m_aUnk[0x40];
 };
 
 TClass *AZombieSchedule::GetClass() const { return &ms_oClass; }
+TObject *AZombieSchedule::CreateTObject() { return (TObject *)new AZombieSchedule(); }
+TObject *AZombieSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AZombieSchedule(); }
 void AZombieSchedule::DeinitialiseClass() {}
 TClass AZombieSchedule::ms_oClass("AZombieSchedule", &AAISchedule::ms_oClass, AZombieSchedule::CreateTObject, AZombieSchedule::CreateTObjectInPlace,
                        AZombieSchedule::InitialiseClass, AZombieSchedule::DeinitialiseClass, 0x10000,

@@ -10,7 +10,17 @@
 class AWeaponGhostFist {
     TDECLARE_CLASS();
 
+public:
+    AWeaponGhostFist() __asm__("fn_7F1933B4");
+
     TUINT8 m_aUnk[0x5c];
 };
 
-TDEFINE_CLASS_EXTERN(AWeaponGhostFist, TObject, 0x10000, 16);
+TClass *AWeaponGhostFist::GetClass() const { return &ms_oClass; }
+TObject *AWeaponGhostFist::CreateTObject() { return (TObject *)new AWeaponGhostFist(); }
+TObject *AWeaponGhostFist::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AWeaponGhostFist(); }
+void AWeaponGhostFist::InitialiseClass() {}
+void AWeaponGhostFist::DeinitialiseClass() {}
+TClass AWeaponGhostFist::ms_oClass("AWeaponGhostFist", &TObject::ms_oClass, AWeaponGhostFist::CreateTObject, AWeaponGhostFist::CreateTObjectInPlace,
+                       AWeaponGhostFist::InitialiseClass, AWeaponGhostFist::DeinitialiseClass, 0x10000,
+                       sizeof(AWeaponGhostFist), 16);

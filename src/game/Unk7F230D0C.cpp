@@ -15,7 +15,17 @@ public:
 class AParticleEmitSphere {
     TDECLARE_CLASS();
 
+public:
+    AParticleEmitSphere() __asm__("fn_7F230D7C");
+
     TUINT8 m_aUnk[0x8];
 };
 
-TDEFINE_CLASS_EXTERN(AParticleEmitSphere, AParticleEmitStrategy, 0x10000, 4);
+TClass *AParticleEmitSphere::GetClass() const { return &ms_oClass; }
+TObject *AParticleEmitSphere::CreateTObject() { return (TObject *)new AParticleEmitSphere(); }
+TObject *AParticleEmitSphere::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AParticleEmitSphere(); }
+void AParticleEmitSphere::InitialiseClass() {}
+void AParticleEmitSphere::DeinitialiseClass() {}
+TClass AParticleEmitSphere::ms_oClass("AParticleEmitSphere", &AParticleEmitStrategy::ms_oClass, AParticleEmitSphere::CreateTObject, AParticleEmitSphere::CreateTObjectInPlace,
+                       AParticleEmitSphere::InitialiseClass, AParticleEmitSphere::DeinitialiseClass, 0x10000,
+                       sizeof(AParticleEmitSphere), 4);

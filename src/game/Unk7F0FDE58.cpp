@@ -15,10 +15,15 @@ public:
 class AMiniFleabotBehaviour {
     TDECLARE_CLASS();
 
+public:
+    AMiniFleabotBehaviour() __asm__("fn_7F0FDEC0");
+
     TUINT8 m_aUnk[0x12c];
 };
 
 TClass *AMiniFleabotBehaviour::GetClass() const { return &ms_oClass; }
+TObject *AMiniFleabotBehaviour::CreateTObject() { return (TObject *)new AMiniFleabotBehaviour(); }
+TObject *AMiniFleabotBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AMiniFleabotBehaviour(); }
 TClass AMiniFleabotBehaviour::ms_oClass("AMiniFleabotBehaviour", &AEnemyBehaviour::ms_oClass, AMiniFleabotBehaviour::CreateTObject, AMiniFleabotBehaviour::CreateTObjectInPlace,
                        AMiniFleabotBehaviour::InitialiseClass, AMiniFleabotBehaviour::DeinitialiseClass, 0x10000,
                        sizeof(AMiniFleabotBehaviour), 16);

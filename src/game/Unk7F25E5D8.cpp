@@ -10,7 +10,17 @@
 class TGUIActionMap {
     TDECLARE_CLASS();
 
+public:
+    TGUIActionMap() __asm__("fn_7F25F348");
+
     TUINT8 m_aUnk[0x90];
 };
 
-TDEFINE_CLASS_EXTERN(TGUIActionMap, TObject, 0x10000, 4);
+TClass *TGUIActionMap::GetClass() const { return &ms_oClass; }
+TObject *TGUIActionMap::CreateTObject() { return (TObject *)new TGUIActionMap(); }
+TObject *TGUIActionMap::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) TGUIActionMap(); }
+void TGUIActionMap::InitialiseClass() {}
+void TGUIActionMap::DeinitialiseClass() {}
+TClass TGUIActionMap::ms_oClass("TGUIActionMap", &TObject::ms_oClass, TGUIActionMap::CreateTObject, TGUIActionMap::CreateTObjectInPlace,
+                       TGUIActionMap::InitialiseClass, TGUIActionMap::DeinitialiseClass, 0x10000,
+                       sizeof(TGUIActionMap), 4);

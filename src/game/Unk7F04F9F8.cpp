@@ -25,11 +25,17 @@ public:
 class AFXShaderHAL {
     TDECLARE_CLASS();
 
+public:
+    AFXShaderHAL() __asm__("fn_7F04FB48");
+
     TUINT8 m_aUnk[0x7c];
 };
 
 class AFXMaterialHAL {
     TDECLARE_CLASS();
+
+public:
+    AFXMaterialHAL() __asm__("fn_7F04FFDC");
 
     TUINT8 m_aUnk[0x98];
 };
@@ -37,11 +43,35 @@ class AFXMaterialHAL {
 class AFXMeshHAL {
     TDECLARE_CLASS();
 
+public:
+    AFXMeshHAL() __asm__("fn_7F0508AC");
+
     TUINT8 m_aUnk[0x24];
 };
 
-TDEFINE_CLASS_EXTERN(AFXShaderHAL, AFXShader, 0x10000, 16);
+TClass *AFXShaderHAL::GetClass() const { return &ms_oClass; }
+TObject *AFXShaderHAL::CreateTObject() { return (TObject *)new AFXShaderHAL(); }
+TObject *AFXShaderHAL::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AFXShaderHAL(); }
+void AFXShaderHAL::InitialiseClass() {}
+void AFXShaderHAL::DeinitialiseClass() {}
+TClass AFXShaderHAL::ms_oClass("AFXShaderHAL", &AFXShader::ms_oClass, AFXShaderHAL::CreateTObject, AFXShaderHAL::CreateTObjectInPlace,
+                       AFXShaderHAL::InitialiseClass, AFXShaderHAL::DeinitialiseClass, 0x10000,
+                       sizeof(AFXShaderHAL), 16);
 
-TDEFINE_CLASS_EXTERN(AFXMaterialHAL, AFXMaterial, 0x10000, 4);
+TClass *AFXMaterialHAL::GetClass() const { return &ms_oClass; }
+TObject *AFXMaterialHAL::CreateTObject() { return (TObject *)new AFXMaterialHAL(); }
+TObject *AFXMaterialHAL::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AFXMaterialHAL(); }
+void AFXMaterialHAL::InitialiseClass() {}
+void AFXMaterialHAL::DeinitialiseClass() {}
+TClass AFXMaterialHAL::ms_oClass("AFXMaterialHAL", &AFXMaterial::ms_oClass, AFXMaterialHAL::CreateTObject, AFXMaterialHAL::CreateTObjectInPlace,
+                       AFXMaterialHAL::InitialiseClass, AFXMaterialHAL::DeinitialiseClass, 0x10000,
+                       sizeof(AFXMaterialHAL), 4);
 
-TDEFINE_CLASS_EXTERN(AFXMeshHAL, AFXMesh, 0x10000, 4);
+TClass *AFXMeshHAL::GetClass() const { return &ms_oClass; }
+TObject *AFXMeshHAL::CreateTObject() { return (TObject *)new AFXMeshHAL(); }
+TObject *AFXMeshHAL::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AFXMeshHAL(); }
+void AFXMeshHAL::InitialiseClass() {}
+void AFXMeshHAL::DeinitialiseClass() {}
+TClass AFXMeshHAL::ms_oClass("AFXMeshHAL", &AFXMesh::ms_oClass, AFXMeshHAL::CreateTObject, AFXMeshHAL::CreateTObjectInPlace,
+                       AFXMeshHAL::InitialiseClass, AFXMeshHAL::DeinitialiseClass, 0x10000,
+                       sizeof(AFXMeshHAL), 4);

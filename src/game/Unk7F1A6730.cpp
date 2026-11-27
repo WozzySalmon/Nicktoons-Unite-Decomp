@@ -21,7 +21,16 @@ class AZombieBehaviour : public AAIBehaviour {
 public:
     virtual ~AZombieBehaviour() {};
 
+    AZombieBehaviour() __asm__("fn_7F1A67A0");
+
     TUINT8 m_aUnk[0xdc];
 };
 
-TDEFINE_CLASS_EXTERN(AZombieBehaviour, AAIBehaviour, 0x10000, 16);
+TClass *AZombieBehaviour::GetClass() const { return &ms_oClass; }
+TObject *AZombieBehaviour::CreateTObject() { return (TObject *)new AZombieBehaviour(); }
+TObject *AZombieBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AZombieBehaviour(); }
+void AZombieBehaviour::InitialiseClass() {}
+void AZombieBehaviour::DeinitialiseClass() {}
+TClass AZombieBehaviour::ms_oClass("AZombieBehaviour", &AAIBehaviour::ms_oClass, AZombieBehaviour::CreateTObject, AZombieBehaviour::CreateTObjectInPlace,
+                       AZombieBehaviour::InitialiseClass, AZombieBehaviour::DeinitialiseClass, 0x10000,
+                       sizeof(AZombieBehaviour), 16);

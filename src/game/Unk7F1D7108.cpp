@@ -21,9 +21,18 @@ class AGoddardSaveState : public ANTGameState {
 public:
     virtual ~AGoddardSaveState();
 
+    AGoddardSaveState() __asm__("fn_7F1D72D8");
+
     TUINT8 m_aUnk[0x68];
 };
 
-TDEFINE_CLASS_EXTERN(AGoddardSaveState, ANTGameState, 0x0, 4);
+TClass *AGoddardSaveState::GetClass() const { return &ms_oClass; }
+TObject *AGoddardSaveState::CreateTObject() { return (TObject *)new AGoddardSaveState(); }
+TObject *AGoddardSaveState::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AGoddardSaveState(); }
+void AGoddardSaveState::InitialiseClass() {}
+void AGoddardSaveState::DeinitialiseClass() {}
+TClass AGoddardSaveState::ms_oClass("AGoddardSaveState", &ANTGameState::ms_oClass, AGoddardSaveState::CreateTObject, AGoddardSaveState::CreateTObjectInPlace,
+                       AGoddardSaveState::InitialiseClass, AGoddardSaveState::DeinitialiseClass, 0x0,
+                       sizeof(AGoddardSaveState), 4);
 
 AGoddardSaveState::~AGoddardSaveState() {}

@@ -15,7 +15,17 @@ public:
 class AGUIRenderObject {
     TDECLARE_CLASS();
 
+public:
+    AGUIRenderObject() __asm__("fn_7F0350D8");
+
     TUINT8 m_aUnk[0x3c];
 };
 
-TDEFINE_CLASS_EXTERN(AGUIRenderObject, TResource, 0x10000, 4);
+TClass *AGUIRenderObject::GetClass() const { return &ms_oClass; }
+TObject *AGUIRenderObject::CreateTObject() { return (TObject *)new AGUIRenderObject(); }
+TObject *AGUIRenderObject::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AGUIRenderObject(); }
+void AGUIRenderObject::InitialiseClass() {}
+void AGUIRenderObject::DeinitialiseClass() {}
+TClass AGUIRenderObject::ms_oClass("AGUIRenderObject", &TResource::ms_oClass, AGUIRenderObject::CreateTObject, AGUIRenderObject::CreateTObjectInPlace,
+                       AGUIRenderObject::InitialiseClass, AGUIRenderObject::DeinitialiseClass, 0x10000,
+                       sizeof(AGUIRenderObject), 4);

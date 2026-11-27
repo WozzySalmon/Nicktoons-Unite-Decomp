@@ -21,10 +21,14 @@ class ADoodleBobSchedule : public AAISchedule {
 public:
     virtual ~ADoodleBobSchedule();
 
+    ADoodleBobSchedule() __asm__("fn_7F0AF1D8");
+
     TUINT8 m_aUnk[0x3c];
 };
 
 TClass *ADoodleBobSchedule::GetClass() const { return &ms_oClass; }
+TObject *ADoodleBobSchedule::CreateTObject() { return (TObject *)new ADoodleBobSchedule(); }
+TObject *ADoodleBobSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ADoodleBobSchedule(); }
 void ADoodleBobSchedule::DeinitialiseClass() {}
 TClass ADoodleBobSchedule::ms_oClass("ADoodleBobSchedule", &AAISchedule::ms_oClass, ADoodleBobSchedule::CreateTObject, ADoodleBobSchedule::CreateTObjectInPlace,
                        ADoodleBobSchedule::InitialiseClass, ADoodleBobSchedule::DeinitialiseClass, 0x10000,

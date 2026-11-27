@@ -34,6 +34,8 @@ class ASpriteShaderHAL : public ASpriteShader {
 public:
     virtual ~ASpriteShaderHAL();
 
+    ASpriteShaderHAL() __asm__("fn_7F04C0D8");
+
     TUINT8 m_aUnk[0xfc];
 };
 
@@ -43,21 +45,47 @@ class ASpriteMaterialHAL : public ASpriteMaterial {
 public:
     virtual ~ASpriteMaterialHAL();
 
+    ASpriteMaterialHAL() __asm__("fn_7F04C51C");
+
     TUINT8 m_aUnk[0x50];
 };
 
 class ASpriteMeshHAL {
     TDECLARE_CLASS();
 
+public:
+    ASpriteMeshHAL() __asm__("fn_7F04C5AC");
+
     TUINT8 m_aUnk[0x1c];
 };
 
-TDEFINE_CLASS_EXTERN(ASpriteShaderHAL, ASpriteShader, 0x10000, 16);
+TClass *ASpriteShaderHAL::GetClass() const { return &ms_oClass; }
+TObject *ASpriteShaderHAL::CreateTObject() { return (TObject *)new ASpriteShaderHAL(); }
+TObject *ASpriteShaderHAL::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ASpriteShaderHAL(); }
+void ASpriteShaderHAL::InitialiseClass() {}
+void ASpriteShaderHAL::DeinitialiseClass() {}
+TClass ASpriteShaderHAL::ms_oClass("ASpriteShaderHAL", &ASpriteShader::ms_oClass, ASpriteShaderHAL::CreateTObject, ASpriteShaderHAL::CreateTObjectInPlace,
+                       ASpriteShaderHAL::InitialiseClass, ASpriteShaderHAL::DeinitialiseClass, 0x10000,
+                       sizeof(ASpriteShaderHAL), 16);
 
 ASpriteShaderHAL::~ASpriteShaderHAL() {}
 
-TDEFINE_CLASS_EXTERN(ASpriteMaterialHAL, ASpriteMaterial, 0x10000, 4);
+TClass *ASpriteMaterialHAL::GetClass() const { return &ms_oClass; }
+TObject *ASpriteMaterialHAL::CreateTObject() { return (TObject *)new ASpriteMaterialHAL(); }
+TObject *ASpriteMaterialHAL::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ASpriteMaterialHAL(); }
+void ASpriteMaterialHAL::InitialiseClass() {}
+void ASpriteMaterialHAL::DeinitialiseClass() {}
+TClass ASpriteMaterialHAL::ms_oClass("ASpriteMaterialHAL", &ASpriteMaterial::ms_oClass, ASpriteMaterialHAL::CreateTObject, ASpriteMaterialHAL::CreateTObjectInPlace,
+                       ASpriteMaterialHAL::InitialiseClass, ASpriteMaterialHAL::DeinitialiseClass, 0x10000,
+                       sizeof(ASpriteMaterialHAL), 4);
 
 ASpriteMaterialHAL::~ASpriteMaterialHAL() {}
 
-TDEFINE_CLASS_EXTERN(ASpriteMeshHAL, ASpriteMesh, 0x10000, 4);
+TClass *ASpriteMeshHAL::GetClass() const { return &ms_oClass; }
+TObject *ASpriteMeshHAL::CreateTObject() { return (TObject *)new ASpriteMeshHAL(); }
+TObject *ASpriteMeshHAL::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ASpriteMeshHAL(); }
+void ASpriteMeshHAL::InitialiseClass() {}
+void ASpriteMeshHAL::DeinitialiseClass() {}
+TClass ASpriteMeshHAL::ms_oClass("ASpriteMeshHAL", &ASpriteMesh::ms_oClass, ASpriteMeshHAL::CreateTObject, ASpriteMeshHAL::CreateTObjectInPlace,
+                       ASpriteMeshHAL::InitialiseClass, ASpriteMeshHAL::DeinitialiseClass, 0x10000,
+                       sizeof(ASpriteMeshHAL), 4);

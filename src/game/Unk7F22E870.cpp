@@ -21,7 +21,16 @@ class AParticleGravity : public AParticleAffector {
 public:
     virtual ~AParticleGravity() {};
 
+    AParticleGravity() __asm__("fn_7F22E8E0");
+
     TUINT8 m_aUnk[0x2c];
 };
 
-TDEFINE_CLASS_EXTERN(AParticleGravity, AParticleAffector, 0x10000, 16);
+TClass *AParticleGravity::GetClass() const { return &ms_oClass; }
+TObject *AParticleGravity::CreateTObject() { return (TObject *)new AParticleGravity(); }
+TObject *AParticleGravity::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AParticleGravity(); }
+void AParticleGravity::InitialiseClass() {}
+void AParticleGravity::DeinitialiseClass() {}
+TClass AParticleGravity::ms_oClass("AParticleGravity", &AParticleAffector::ms_oClass, AParticleGravity::CreateTObject, AParticleGravity::CreateTObjectInPlace,
+                       AParticleGravity::InitialiseClass, AParticleGravity::DeinitialiseClass, 0x10000,
+                       sizeof(AParticleGravity), 16);

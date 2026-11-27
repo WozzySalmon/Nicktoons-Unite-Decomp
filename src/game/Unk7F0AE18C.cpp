@@ -21,10 +21,14 @@ class ABikiniBottomRebelSchedule : public AAISchedule {
 public:
     virtual ~ABikiniBottomRebelSchedule();
 
+    ABikiniBottomRebelSchedule() __asm__("fn_7F0AE24C");
+
     TUINT8 m_aUnk[0x3c];
 };
 
 TClass *ABikiniBottomRebelSchedule::GetClass() const { return &ms_oClass; }
+TObject *ABikiniBottomRebelSchedule::CreateTObject() { return (TObject *)new ABikiniBottomRebelSchedule(); }
+TObject *ABikiniBottomRebelSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ABikiniBottomRebelSchedule(); }
 void ABikiniBottomRebelSchedule::DeinitialiseClass() {}
 TClass ABikiniBottomRebelSchedule::ms_oClass("ABikiniBottomRebelSchedule", &AAISchedule::ms_oClass, ABikiniBottomRebelSchedule::CreateTObject, ABikiniBottomRebelSchedule::CreateTObjectInPlace,
                        ABikiniBottomRebelSchedule::InitialiseClass, ABikiniBottomRebelSchedule::DeinitialiseClass, 0x10000,

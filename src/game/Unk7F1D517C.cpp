@@ -15,7 +15,17 @@ public:
 class AWeaponUpgradeInfoState {
     TDECLARE_CLASS();
 
+public:
+    AWeaponUpgradeInfoState() __asm__("fn_7F1D5710");
+
     TUINT8 m_aUnk[0x2d0];
 };
 
-TDEFINE_CLASS_EXTERN(AWeaponUpgradeInfoState, ANTGameState, 0x0, 4);
+TClass *AWeaponUpgradeInfoState::GetClass() const { return &ms_oClass; }
+TObject *AWeaponUpgradeInfoState::CreateTObject() { return (TObject *)new AWeaponUpgradeInfoState(); }
+TObject *AWeaponUpgradeInfoState::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AWeaponUpgradeInfoState(); }
+void AWeaponUpgradeInfoState::InitialiseClass() {}
+void AWeaponUpgradeInfoState::DeinitialiseClass() {}
+TClass AWeaponUpgradeInfoState::ms_oClass("AWeaponUpgradeInfoState", &ANTGameState::ms_oClass, AWeaponUpgradeInfoState::CreateTObject, AWeaponUpgradeInfoState::CreateTObjectInPlace,
+                       AWeaponUpgradeInfoState::InitialiseClass, AWeaponUpgradeInfoState::DeinitialiseClass, 0x0,
+                       sizeof(AWeaponUpgradeInfoState), 4);

@@ -21,9 +21,18 @@ class ABikiniBottomRebelBehaviour : public AAIBehaviour {
 public:
     virtual ~ABikiniBottomRebelBehaviour();
 
+    ABikiniBottomRebelBehaviour() __asm__("fn_7F0ADEB8");
+
     TUINT8 m_aUnk[0xdc];
 };
 
-TDEFINE_CLASS_EXTERN(ABikiniBottomRebelBehaviour, AAIBehaviour, 0x10000, 16);
+TClass *ABikiniBottomRebelBehaviour::GetClass() const { return &ms_oClass; }
+TObject *ABikiniBottomRebelBehaviour::CreateTObject() { return (TObject *)new ABikiniBottomRebelBehaviour(); }
+TObject *ABikiniBottomRebelBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ABikiniBottomRebelBehaviour(); }
+void ABikiniBottomRebelBehaviour::InitialiseClass() {}
+void ABikiniBottomRebelBehaviour::DeinitialiseClass() {}
+TClass ABikiniBottomRebelBehaviour::ms_oClass("ABikiniBottomRebelBehaviour", &AAIBehaviour::ms_oClass, ABikiniBottomRebelBehaviour::CreateTObject, ABikiniBottomRebelBehaviour::CreateTObjectInPlace,
+                       ABikiniBottomRebelBehaviour::InitialiseClass, ABikiniBottomRebelBehaviour::DeinitialiseClass, 0x10000,
+                       sizeof(ABikiniBottomRebelBehaviour), 16);
 
 ABikiniBottomRebelBehaviour::~ABikiniBottomRebelBehaviour() {}

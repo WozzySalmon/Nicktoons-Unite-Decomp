@@ -21,9 +21,18 @@ class ADoodleBobBehaviour : public AAIBehaviour {
 public:
     virtual ~ADoodleBobBehaviour();
 
+    ADoodleBobBehaviour() __asm__("fn_7F0AEED4");
+
     TUINT8 m_aUnk[0xdc];
 };
 
-TDEFINE_CLASS_EXTERN(ADoodleBobBehaviour, AAIBehaviour, 0x10000, 16);
+TClass *ADoodleBobBehaviour::GetClass() const { return &ms_oClass; }
+TObject *ADoodleBobBehaviour::CreateTObject() { return (TObject *)new ADoodleBobBehaviour(); }
+TObject *ADoodleBobBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ADoodleBobBehaviour(); }
+void ADoodleBobBehaviour::InitialiseClass() {}
+void ADoodleBobBehaviour::DeinitialiseClass() {}
+TClass ADoodleBobBehaviour::ms_oClass("ADoodleBobBehaviour", &AAIBehaviour::ms_oClass, ADoodleBobBehaviour::CreateTObject, ADoodleBobBehaviour::CreateTObjectInPlace,
+                       ADoodleBobBehaviour::InitialiseClass, ADoodleBobBehaviour::DeinitialiseClass, 0x10000,
+                       sizeof(ADoodleBobBehaviour), 16);
 
 ADoodleBobBehaviour::~ADoodleBobBehaviour() {}

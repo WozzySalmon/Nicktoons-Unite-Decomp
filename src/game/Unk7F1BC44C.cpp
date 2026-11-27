@@ -15,7 +15,17 @@ public:
 class AAINavigator {
     TDECLARE_CLASS();
 
+public:
+    AAINavigator() __asm__("fn_7F1BC4BC");
+
     TUINT8 m_aUnk[0x10c];
 };
 
-TDEFINE_CLASS_EXTERN(AAINavigator, ANavigatingComponent, 0x10000, 16);
+TClass *AAINavigator::GetClass() const { return &ms_oClass; }
+TObject *AAINavigator::CreateTObject() { return (TObject *)new AAINavigator(); }
+TObject *AAINavigator::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AAINavigator(); }
+void AAINavigator::InitialiseClass() {}
+void AAINavigator::DeinitialiseClass() {}
+TClass AAINavigator::ms_oClass("AAINavigator", &ANavigatingComponent::ms_oClass, AAINavigator::CreateTObject, AAINavigator::CreateTObjectInPlace,
+                       AAINavigator::InitialiseClass, AAINavigator::DeinitialiseClass, 0x10000,
+                       sizeof(AAINavigator), 16);

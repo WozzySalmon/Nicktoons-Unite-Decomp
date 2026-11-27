@@ -21,10 +21,14 @@ class APlayerSchedule : public AAISchedule {
 public:
     virtual ~APlayerSchedule() {};
 
+    APlayerSchedule() __asm__("fn_7F0B2A40");
+
     TUINT8 m_aUnk[0x5c];
 };
 
 TClass *APlayerSchedule::GetClass() const { return &ms_oClass; }
+TObject *APlayerSchedule::CreateTObject() { return (TObject *)new APlayerSchedule(); }
+TObject *APlayerSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) APlayerSchedule(); }
 void APlayerSchedule::DeinitialiseClass() {}
 TClass APlayerSchedule::ms_oClass("APlayerSchedule", &AAISchedule::ms_oClass, APlayerSchedule::CreateTObject, APlayerSchedule::CreateTObjectInPlace,
                        APlayerSchedule::InitialiseClass, APlayerSchedule::DeinitialiseClass, 0x10000,

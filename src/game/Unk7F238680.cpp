@@ -10,7 +10,17 @@
 class ASSeq {
     TDECLARE_CLASS();
 
+public:
+    ASSeq() __asm__("fn_7F238750");
+
     TUINT8 m_aUnk[0x5c];
 };
 
-TDEFINE_CLASS_EXTERN(ASSeq, TObject, 0x10000, 4);
+TClass *ASSeq::GetClass() const { return &ms_oClass; }
+TObject *ASSeq::CreateTObject() { return (TObject *)new ASSeq(); }
+TObject *ASSeq::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ASSeq(); }
+void ASSeq::InitialiseClass() {}
+void ASSeq::DeinitialiseClass() {}
+TClass ASSeq::ms_oClass("ASSeq", &TObject::ms_oClass, ASSeq::CreateTObject, ASSeq::CreateTObjectInPlace,
+                       ASSeq::InitialiseClass, ASSeq::DeinitialiseClass, 0x10000,
+                       sizeof(ASSeq), 4);

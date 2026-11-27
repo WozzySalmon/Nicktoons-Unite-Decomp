@@ -15,10 +15,15 @@ public:
 class ACrockerSchedule {
     TDECLARE_CLASS();
 
+public:
+    ACrockerSchedule() __asm__("fn_7F112910");
+
     TUINT8 m_aUnk[0x54];
 };
 
 TClass *ACrockerSchedule::GetClass() const { return &ms_oClass; }
+TObject *ACrockerSchedule::CreateTObject() { return (TObject *)new ACrockerSchedule(); }
+TObject *ACrockerSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ACrockerSchedule(); }
 void ACrockerSchedule::DeinitialiseClass() {}
 TClass ACrockerSchedule::ms_oClass("ACrockerSchedule", &AEnemySchedule::ms_oClass, ACrockerSchedule::CreateTObject, ACrockerSchedule::CreateTObjectInPlace,
                        ACrockerSchedule::InitialiseClass, ACrockerSchedule::DeinitialiseClass, 0x10000,

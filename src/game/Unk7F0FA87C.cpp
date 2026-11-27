@@ -15,7 +15,17 @@ public:
 class AJackFentonBehaviour {
     TDECLARE_CLASS();
 
+public:
+    AJackFentonBehaviour() __asm__("fn_7F0FA8E4");
+
     TUINT8 m_aUnk[0x11c];
 };
 
-TDEFINE_CLASS_EXTERN(AJackFentonBehaviour, AEnemyBehaviour, 0x10000, 16);
+TClass *AJackFentonBehaviour::GetClass() const { return &ms_oClass; }
+TObject *AJackFentonBehaviour::CreateTObject() { return (TObject *)new AJackFentonBehaviour(); }
+TObject *AJackFentonBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AJackFentonBehaviour(); }
+void AJackFentonBehaviour::InitialiseClass() {}
+void AJackFentonBehaviour::DeinitialiseClass() {}
+TClass AJackFentonBehaviour::ms_oClass("AJackFentonBehaviour", &AEnemyBehaviour::ms_oClass, AJackFentonBehaviour::CreateTObject, AJackFentonBehaviour::CreateTObjectInPlace,
+                       AJackFentonBehaviour::InitialiseClass, AJackFentonBehaviour::DeinitialiseClass, 0x10000,
+                       sizeof(AJackFentonBehaviour), 16);

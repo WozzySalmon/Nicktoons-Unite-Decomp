@@ -16,9 +16,19 @@ class AParticleEmitter {
 class AParticleEmitterType {
     TDECLARE_CLASS();
 
+public:
+    AParticleEmitterType() __asm__("fn_7F23149C");
+
     TUINT8 m_aUnk[0xec];
 };
 
 TDEFINE_CLASS_NORUNTIME(AParticleEmitter, TObject, 0x10000, 1);
 
-TDEFINE_CLASS_EXTERN(AParticleEmitterType, TObject, 0x10000, 16);
+TClass *AParticleEmitterType::GetClass() const { return &ms_oClass; }
+TObject *AParticleEmitterType::CreateTObject() { return (TObject *)new AParticleEmitterType(); }
+TObject *AParticleEmitterType::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AParticleEmitterType(); }
+void AParticleEmitterType::InitialiseClass() {}
+void AParticleEmitterType::DeinitialiseClass() {}
+TClass AParticleEmitterType::ms_oClass("AParticleEmitterType", &TObject::ms_oClass, AParticleEmitterType::CreateTObject, AParticleEmitterType::CreateTObjectInPlace,
+                       AParticleEmitterType::InitialiseClass, AParticleEmitterType::DeinitialiseClass, 0x10000,
+                       sizeof(AParticleEmitterType), 16);

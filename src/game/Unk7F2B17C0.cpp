@@ -15,7 +15,17 @@ public:
 class TScene {
     TDECLARE_CLASS();
 
+public:
+    TScene() __asm__("fn_7F2B1830");
+
     TUINT8 m_aUnk[0x58c];
 };
 
-TDEFINE_CLASS_EXTERN(TScene, TResource, 0x10000, 16);
+TClass *TScene::GetClass() const { return &ms_oClass; }
+TObject *TScene::CreateTObject() { return (TObject *)new TScene(); }
+TObject *TScene::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) TScene(); }
+void TScene::InitialiseClass() {}
+void TScene::DeinitialiseClass() {}
+TClass TScene::ms_oClass("TScene", &TResource::ms_oClass, TScene::CreateTObject, TScene::CreateTObjectInPlace,
+                       TScene::InitialiseClass, TScene::DeinitialiseClass, 0x10000,
+                       sizeof(TScene), 16);

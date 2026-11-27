@@ -21,9 +21,18 @@ class ANTGameState : public AGameState {
 public:
     virtual ~ANTGameState();
 
+    ANTGameState() __asm__("fn_7F012C20");
+
     TUINT8 m_aUnk[0x54];
 };
 
-TDEFINE_CLASS_EXTERN(ANTGameState, AGameState, 0x10000, 4);
+TClass *ANTGameState::GetClass() const { return &ms_oClass; }
+TObject *ANTGameState::CreateTObject() { return (TObject *)new ANTGameState(); }
+TObject *ANTGameState::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ANTGameState(); }
+void ANTGameState::InitialiseClass() {}
+void ANTGameState::DeinitialiseClass() {}
+TClass ANTGameState::ms_oClass("ANTGameState", &AGameState::ms_oClass, ANTGameState::CreateTObject, ANTGameState::CreateTObjectInPlace,
+                       ANTGameState::InitialiseClass, ANTGameState::DeinitialiseClass, 0x10000,
+                       sizeof(ANTGameState), 4);
 
 ANTGameState::~ANTGameState() {}

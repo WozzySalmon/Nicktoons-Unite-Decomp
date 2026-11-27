@@ -15,7 +15,17 @@ public:
 class AWeaponGhostBaton {
     TDECLARE_CLASS();
 
+public:
+    AWeaponGhostBaton() __asm__("fn_7F192FE4");
+
     TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AWeaponGhostBaton, AWeaponGhostPhaseable, 0x10000, 4);
+TClass *AWeaponGhostBaton::GetClass() const { return &ms_oClass; }
+TObject *AWeaponGhostBaton::CreateTObject() { return (TObject *)new AWeaponGhostBaton(); }
+TObject *AWeaponGhostBaton::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AWeaponGhostBaton(); }
+void AWeaponGhostBaton::InitialiseClass() {}
+void AWeaponGhostBaton::DeinitialiseClass() {}
+TClass AWeaponGhostBaton::ms_oClass("AWeaponGhostBaton", &AWeaponGhostPhaseable::ms_oClass, AWeaponGhostBaton::CreateTObject, AWeaponGhostBaton::CreateTObjectInPlace,
+                       AWeaponGhostBaton::InitialiseClass, AWeaponGhostBaton::DeinitialiseClass, 0x10000,
+                       sizeof(AWeaponGhostBaton), 4);

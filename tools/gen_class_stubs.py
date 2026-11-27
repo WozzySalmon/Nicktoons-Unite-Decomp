@@ -16,8 +16,10 @@ compile to it. For every such unit that has no source file yet, this script:
 - lists the unit in config/GNOE78/class_stubs.txt, which configure.py adds as
   NonMatching objects.
 
-A runtime class's create functions call its constructor, so they aren't
-written (TDEFINE_CLASS_EXTERN only declares them) but are renamed. The same
+A runtime class's create functions call its constructor. When they are
+`new T()` and `new (p) T()` with an out-of-line constructor, the stub
+declares that constructor under the original's name (__asm__) and writes
+them; otherwise they are only declared (TDEFINE_CLASS_EXTERN) but renamed. The same
 goes for an initialise function that isn't empty: the stub writes the macro
 out and only declares that function. A unit that registers several classes
 (all in one static initialiser) gets them all, in the order it builds them.
@@ -113,6 +115,35 @@ def build_dtor_map():
                 DTORS[c["obj"]] = hits[0]
 
 
+CREATE_SHAPE = [
+    r"stwu r1, -0x8\(r1\)", r"mflr r0", r"stw r0, 0xc\(r1\)", None, None, None, None,
+    r"bl TMalloc__FUiPQ27TMemory8MemBlockPCci", r"bl (\S+)", r"lwz r0, 0xc\(r1\)", r"mtlr r0",
+    r"addi r1, r1, 0x8", r"blr",
+]
+IN_PLACE_SHAPE = [
+    r"stwu r1, -0x8\(r1\)", r"mflr r0", r"stw r0, 0xc\(r1\)", r"mr\. r3, r3", r"beq \S+",
+    r"bl (\S+)", r"lwz r0, 0xc\(r1\)", r"mtlr r0", r"addi r1, r1, 0x8", r"blr",
+]
+
+
+def create_ctor(create, in_place, size):
+    """The constructor (its current name) that a runtime class's create
+    functions call, when they are `new T()` and `new (p) T()` with a
+    constructor of their own (not inlined), else None."""
+    if len(create) != len(CREATE_SHAPE) or len(in_place) != len(IN_PLACE_SHAPE):
+        return None
+    if sorted(create[3:7]) != sorted(["li r4, 0x0", "li r5, 0x0", "li r6, -0x1", f"li r3, {size:#x}"]):
+        return None
+    m1 = [re.fullmatch(p, i) for p, i in zip(CREATE_SHAPE, create) if p]
+    m2 = [re.fullmatch(p, i) for p, i in zip(IN_PLACE_SHAPE, in_place)]
+    if not all(m1) or not all(m2):
+        return None
+    a, b = m1[4].group(1), m2[5].group(1)
+    if a != b or cu.target(a) is None:
+        return None
+    return a
+
+
 def plan_class(c, fns, by_addr):
     """One TClass constructor call's class, or (None, reason)."""
     if not all(isinstance(c[k], int) for k in ("obj", "name", "version", "size", "align",
@@ -139,13 +170,14 @@ def plan_class(c, fns, by_addr):
         return None, f"{name}: GetClass not found"
     create, in_place = by_addr[c["create"]][1], by_addr[c["create_in_place"]][1]
     norun = cu.is_return_null(create) and cu.is_return_null(in_place)
+    ctor = None if norun else create_ctor(create, in_place, c["size"])
     if c["size"] < 4 or c["size"] % 4:
         return None, f"{name}: size {c['size']:#x}"
     return {
         "name": name, "parent": parent, "parent_obj": c["parent"], "version": c["version"], "size": c["size"],
         "align": c["align"], "norun": norun, "obj": c["obj"], "getclass": getclass[0],
         "create": c["create"], "create_in_place": c["create_in_place"], "init": c["init"],
-        "deinit": c["deinit"],
+        "deinit": c["deinit"], "ctor": ctor,
         # A non-empty initialise function stays the original's code (only declared).
         "init_empty": by_addr[c["init"]][1] == ["blr"],
         "deinit_empty": by_addr[c["deinit"]][1] == ["blr"],
@@ -247,7 +279,7 @@ def class_definition(k):
     """The definitions of one class's registration: the TDEFINE_ macro when it
     fits, otherwise the macro written out with only the functions it can define."""
     n, parent = k["name"], k["parent"]
-    if k["init_empty"] and k["deinit_empty"]:
+    if k["init_empty"] and k["deinit_empty"] and not k["ctor"]:
         macro = "TDEFINE_CLASS_NORUNTIME" if k["norun"] else "TDEFINE_CLASS_EXTERN"
         if not parent:
             return [f"{macro}_NOPARENT({n}, {k['version']:#x}, {k['align']});"]
@@ -256,6 +288,10 @@ def class_definition(k):
     if k["norun"]:
         lines += [f"TObject *{n}::CreateTObject() {{ return TNULL; }}",
                   f"TObject *{n}::CreateTObjectInPlace(void *a_pPtr) {{ return TNULL; }}"]
+    elif k["ctor"]:
+        # The stub class doesn't derive from TObject: hence the casts.
+        lines += [f"TObject *{n}::CreateTObject() {{ return (TObject *)new {n}(); }}",
+                  f"TObject *{n}::CreateTObjectInPlace(void *a_pPtr) {{ return (TObject *)new (a_pPtr) {n}(); }}"]
     if k["init_empty"]:
         lines += [f"void {n}::InitialiseClass() {{}}"]
     if k["deinit_empty"]:
@@ -304,6 +340,10 @@ def source(p):
         else:
             lines += [f"class {n} {{", "    TDECLARE_CLASS();", ""]
             pad = k["size"] - 4
+        if k["ctor"]:
+            if not k["dtor"]:
+                lines += ["public:"]
+            lines += [f'    {n}() __asm__("{k["ctor"]}");', ""]
         if pad > 0:
             lines += [f"    TUINT8 m_aUnk[{pad:#x}];"]
         lines += ["};", ""]

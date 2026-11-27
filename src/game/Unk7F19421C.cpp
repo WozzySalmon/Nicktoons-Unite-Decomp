@@ -10,7 +10,17 @@
 class AWeaponGhostWail {
     TDECLARE_CLASS();
 
+public:
+    AWeaponGhostWail() __asm__("fn_7F19428C");
+
     TUINT8 m_aUnk[0x24];
 };
 
-TDEFINE_CLASS_EXTERN(AWeaponGhostWail, TObject, 0x10000, 4);
+TClass *AWeaponGhostWail::GetClass() const { return &ms_oClass; }
+TObject *AWeaponGhostWail::CreateTObject() { return (TObject *)new AWeaponGhostWail(); }
+TObject *AWeaponGhostWail::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AWeaponGhostWail(); }
+void AWeaponGhostWail::InitialiseClass() {}
+void AWeaponGhostWail::DeinitialiseClass() {}
+TClass AWeaponGhostWail::ms_oClass("AWeaponGhostWail", &TObject::ms_oClass, AWeaponGhostWail::CreateTObject, AWeaponGhostWail::CreateTObjectInPlace,
+                       AWeaponGhostWail::InitialiseClass, AWeaponGhostWail::DeinitialiseClass, 0x10000,
+                       sizeof(AWeaponGhostWail), 4);

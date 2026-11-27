@@ -15,10 +15,15 @@ public:
 class AGhostBehaviour {
     TDECLARE_CLASS();
 
+public:
+    AGhostBehaviour() __asm__("fn_7F0D958C");
+
     TUINT8 m_aUnk[0x12c];
 };
 
 TClass *AGhostBehaviour::GetClass() const { return &ms_oClass; }
+TObject *AGhostBehaviour::CreateTObject() { return (TObject *)new AGhostBehaviour(); }
+TObject *AGhostBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AGhostBehaviour(); }
 TClass AGhostBehaviour::ms_oClass("AGhostBehaviour", &AEnemyBehaviour::ms_oClass, AGhostBehaviour::CreateTObject, AGhostBehaviour::CreateTObjectInPlace,
                        AGhostBehaviour::InitialiseClass, AGhostBehaviour::DeinitialiseClass, 0x10000,
                        sizeof(AGhostBehaviour), 16);

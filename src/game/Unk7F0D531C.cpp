@@ -21,9 +21,18 @@ class AJellyFishBehaviour : public AAIBehaviour {
 public:
     virtual ~AJellyFishBehaviour();
 
+    AJellyFishBehaviour() __asm__("fn_7F0D5384");
+
     TUINT8 m_aUnk[0xdc];
 };
 
-TDEFINE_CLASS_EXTERN(AJellyFishBehaviour, AAIBehaviour, 0x10000, 16);
+TClass *AJellyFishBehaviour::GetClass() const { return &ms_oClass; }
+TObject *AJellyFishBehaviour::CreateTObject() { return (TObject *)new AJellyFishBehaviour(); }
+TObject *AJellyFishBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AJellyFishBehaviour(); }
+void AJellyFishBehaviour::InitialiseClass() {}
+void AJellyFishBehaviour::DeinitialiseClass() {}
+TClass AJellyFishBehaviour::ms_oClass("AJellyFishBehaviour", &AAIBehaviour::ms_oClass, AJellyFishBehaviour::CreateTObject, AJellyFishBehaviour::CreateTObjectInPlace,
+                       AJellyFishBehaviour::InitialiseClass, AJellyFishBehaviour::DeinitialiseClass, 0x10000,
+                       sizeof(AJellyFishBehaviour), 16);
 
 AJellyFishBehaviour::~AJellyFishBehaviour() {}

@@ -15,7 +15,17 @@ public:
 class AWeaponFreezeRay {
     TDECLARE_CLASS();
 
+public:
+    AWeaponFreezeRay() __asm__("fn_7F191E00");
+
     TUINT8 m_aUnk[0x24];
 };
 
-TDEFINE_CLASS_EXTERN(AWeaponFreezeRay, ATimmyWeapon, 0x10000, 4);
+TClass *AWeaponFreezeRay::GetClass() const { return &ms_oClass; }
+TObject *AWeaponFreezeRay::CreateTObject() { return (TObject *)new AWeaponFreezeRay(); }
+TObject *AWeaponFreezeRay::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AWeaponFreezeRay(); }
+void AWeaponFreezeRay::InitialiseClass() {}
+void AWeaponFreezeRay::DeinitialiseClass() {}
+TClass AWeaponFreezeRay::ms_oClass("AWeaponFreezeRay", &ATimmyWeapon::ms_oClass, AWeaponFreezeRay::CreateTObject, AWeaponFreezeRay::CreateTObjectInPlace,
+                       AWeaponFreezeRay::InitialiseClass, AWeaponFreezeRay::DeinitialiseClass, 0x10000,
+                       sizeof(AWeaponFreezeRay), 4);

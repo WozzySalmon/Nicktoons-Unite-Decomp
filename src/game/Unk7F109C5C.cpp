@@ -15,7 +15,17 @@ public:
 class APlanktonBehaviour {
     TDECLARE_CLASS();
 
+public:
+    APlanktonBehaviour() __asm__("fn_7F109CCC");
+
     TUINT8 m_aUnk[0x11c];
 };
 
-TDEFINE_CLASS_EXTERN(APlanktonBehaviour, AEnemyBehaviour, 0x10000, 16);
+TClass *APlanktonBehaviour::GetClass() const { return &ms_oClass; }
+TObject *APlanktonBehaviour::CreateTObject() { return (TObject *)new APlanktonBehaviour(); }
+TObject *APlanktonBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) APlanktonBehaviour(); }
+void APlanktonBehaviour::InitialiseClass() {}
+void APlanktonBehaviour::DeinitialiseClass() {}
+TClass APlanktonBehaviour::ms_oClass("APlanktonBehaviour", &AEnemyBehaviour::ms_oClass, APlanktonBehaviour::CreateTObject, APlanktonBehaviour::CreateTObjectInPlace,
+                       APlanktonBehaviour::InitialiseClass, APlanktonBehaviour::DeinitialiseClass, 0x10000,
+                       sizeof(APlanktonBehaviour), 16);

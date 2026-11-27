@@ -21,7 +21,16 @@ class AParticleAttractor : public AParticleAffector {
 public:
     virtual ~AParticleAttractor() {};
 
+    AParticleAttractor() __asm__("fn_7F22D834");
+
     TUINT8 m_aUnk[0x3c];
 };
 
-TDEFINE_CLASS_EXTERN(AParticleAttractor, AParticleAffector, 0x10000, 16);
+TClass *AParticleAttractor::GetClass() const { return &ms_oClass; }
+TObject *AParticleAttractor::CreateTObject() { return (TObject *)new AParticleAttractor(); }
+TObject *AParticleAttractor::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AParticleAttractor(); }
+void AParticleAttractor::InitialiseClass() {}
+void AParticleAttractor::DeinitialiseClass() {}
+TClass AParticleAttractor::ms_oClass("AParticleAttractor", &AParticleAffector::ms_oClass, AParticleAttractor::CreateTObject, AParticleAttractor::CreateTObjectInPlace,
+                       AParticleAttractor::InitialiseClass, AParticleAttractor::DeinitialiseClass, 0x10000,
+                       sizeof(AParticleAttractor), 16);

@@ -21,9 +21,18 @@ class TVertexFactoryResource : public TVertexFactoryResourceInterface {
 public:
     virtual ~TVertexFactoryResource();
 
+    TVertexFactoryResource() __asm__("fn_7F2B58B4");
+
     TUINT8 m_aUnk[0x78];
 };
 
-TDEFINE_CLASS_EXTERN(TVertexFactoryResource, TVertexFactoryResourceInterface, 0x10000, 4);
+TClass *TVertexFactoryResource::GetClass() const { return &ms_oClass; }
+TObject *TVertexFactoryResource::CreateTObject() { return (TObject *)new TVertexFactoryResource(); }
+TObject *TVertexFactoryResource::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) TVertexFactoryResource(); }
+void TVertexFactoryResource::InitialiseClass() {}
+void TVertexFactoryResource::DeinitialiseClass() {}
+TClass TVertexFactoryResource::ms_oClass("TVertexFactoryResource", &TVertexFactoryResourceInterface::ms_oClass, TVertexFactoryResource::CreateTObject, TVertexFactoryResource::CreateTObjectInPlace,
+                       TVertexFactoryResource::InitialiseClass, TVertexFactoryResource::DeinitialiseClass, 0x10000,
+                       sizeof(TVertexFactoryResource), 4);
 
 TVertexFactoryResource::~TVertexFactoryResource() {}

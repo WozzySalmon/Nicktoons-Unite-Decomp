@@ -15,7 +15,17 @@ public:
 class AFrontEndSplashState {
     TDECLARE_CLASS();
 
+public:
+    AFrontEndSplashState() __asm__("fn_7F00880C");
+
     TUINT8 m_aUnk[0x148];
 };
 
-TDEFINE_CLASS_EXTERN(AFrontEndSplashState, AFrontEndState, 0x10000, 4);
+TClass *AFrontEndSplashState::GetClass() const { return &ms_oClass; }
+TObject *AFrontEndSplashState::CreateTObject() { return (TObject *)new AFrontEndSplashState(); }
+TObject *AFrontEndSplashState::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AFrontEndSplashState(); }
+void AFrontEndSplashState::InitialiseClass() {}
+void AFrontEndSplashState::DeinitialiseClass() {}
+TClass AFrontEndSplashState::ms_oClass("AFrontEndSplashState", &AFrontEndState::ms_oClass, AFrontEndSplashState::CreateTObject, AFrontEndSplashState::CreateTObjectInPlace,
+                       AFrontEndSplashState::InitialiseClass, AFrontEndSplashState::DeinitialiseClass, 0x10000,
+                       sizeof(AFrontEndSplashState), 4);

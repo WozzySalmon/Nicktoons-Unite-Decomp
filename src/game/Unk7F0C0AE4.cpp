@@ -21,10 +21,14 @@ class AEnemyBehaviour : public AAIBehaviour {
 public:
     virtual ~AEnemyBehaviour() {};
 
+    AEnemyBehaviour() __asm__("fn_7F0C0C04");
+
     TUINT8 m_aUnk[0x11c];
 };
 
 TClass *AEnemyBehaviour::GetClass() const { return &ms_oClass; }
+TObject *AEnemyBehaviour::CreateTObject() { return (TObject *)new AEnemyBehaviour(); }
+TObject *AEnemyBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AEnemyBehaviour(); }
 TClass AEnemyBehaviour::ms_oClass("AEnemyBehaviour", &AAIBehaviour::ms_oClass, AEnemyBehaviour::CreateTObject, AEnemyBehaviour::CreateTObjectInPlace,
                        AEnemyBehaviour::InitialiseClass, AEnemyBehaviour::DeinitialiseClass, 0x10000,
                        sizeof(AEnemyBehaviour), 16);

@@ -15,7 +15,17 @@ public:
 class AJimmySchedule {
     TDECLARE_CLASS();
 
+public:
+    AJimmySchedule() __asm__("fn_7F0AF970");
+
     TUINT8 m_aUnk[0x5c];
 };
 
-TDEFINE_CLASS_EXTERN(AJimmySchedule, APlayerSchedule, 0x10000, 16);
+TClass *AJimmySchedule::GetClass() const { return &ms_oClass; }
+TObject *AJimmySchedule::CreateTObject() { return (TObject *)new AJimmySchedule(); }
+TObject *AJimmySchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AJimmySchedule(); }
+void AJimmySchedule::InitialiseClass() {}
+void AJimmySchedule::DeinitialiseClass() {}
+TClass AJimmySchedule::ms_oClass("AJimmySchedule", &APlayerSchedule::ms_oClass, AJimmySchedule::CreateTObject, AJimmySchedule::CreateTObjectInPlace,
+                       AJimmySchedule::InitialiseClass, AJimmySchedule::DeinitialiseClass, 0x10000,
+                       sizeof(AJimmySchedule), 16);

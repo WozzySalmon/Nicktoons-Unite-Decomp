@@ -10,7 +10,17 @@
 class TGUITextureSection {
     TDECLARE_CLASS();
 
+public:
+    TGUITextureSection() __asm__("fn_7F26D3C4");
+
     TUINT8 m_aUnk[0x20];
 };
 
-TDEFINE_CLASS_EXTERN(TGUITextureSection, TObject, 0x10000, 4);
+TClass *TGUITextureSection::GetClass() const { return &ms_oClass; }
+TObject *TGUITextureSection::CreateTObject() { return (TObject *)new TGUITextureSection(); }
+TObject *TGUITextureSection::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) TGUITextureSection(); }
+void TGUITextureSection::InitialiseClass() {}
+void TGUITextureSection::DeinitialiseClass() {}
+TClass TGUITextureSection::ms_oClass("TGUITextureSection", &TObject::ms_oClass, TGUITextureSection::CreateTObject, TGUITextureSection::CreateTObjectInPlace,
+                       TGUITextureSection::InitialiseClass, TGUITextureSection::DeinitialiseClass, 0x10000,
+                       sizeof(TGUITextureSection), 4);

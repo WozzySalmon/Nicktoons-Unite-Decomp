@@ -21,9 +21,18 @@ class AWeaponUpgradeState : public ANTGameState {
 public:
     virtual ~AWeaponUpgradeState();
 
+    AWeaponUpgradeState() __asm__("fn_7F1D5E3C");
+
     TUINT8 m_aUnk[0x74];
 };
 
-TDEFINE_CLASS_EXTERN(AWeaponUpgradeState, ANTGameState, 0x0, 4);
+TClass *AWeaponUpgradeState::GetClass() const { return &ms_oClass; }
+TObject *AWeaponUpgradeState::CreateTObject() { return (TObject *)new AWeaponUpgradeState(); }
+TObject *AWeaponUpgradeState::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AWeaponUpgradeState(); }
+void AWeaponUpgradeState::InitialiseClass() {}
+void AWeaponUpgradeState::DeinitialiseClass() {}
+TClass AWeaponUpgradeState::ms_oClass("AWeaponUpgradeState", &ANTGameState::ms_oClass, AWeaponUpgradeState::CreateTObject, AWeaponUpgradeState::CreateTObjectInPlace,
+                       AWeaponUpgradeState::InitialiseClass, AWeaponUpgradeState::DeinitialiseClass, 0x0,
+                       sizeof(AWeaponUpgradeState), 4);
 
 AWeaponUpgradeState::~AWeaponUpgradeState() {}

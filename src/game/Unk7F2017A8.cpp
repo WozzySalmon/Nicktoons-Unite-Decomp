@@ -15,7 +15,17 @@ public:
 class ASBL1RebelFindingState {
     TDECLARE_CLASS();
 
+public:
+    ASBL1RebelFindingState() __asm__("fn_7F201818");
+
     TUINT8 m_aUnk[0xf8];
 };
 
-TDEFINE_CLASS_EXTERN(ASBL1RebelFindingState, AMiniGameState, 0x10000, 4);
+TClass *ASBL1RebelFindingState::GetClass() const { return &ms_oClass; }
+TObject *ASBL1RebelFindingState::CreateTObject() { return (TObject *)new ASBL1RebelFindingState(); }
+TObject *ASBL1RebelFindingState::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ASBL1RebelFindingState(); }
+void ASBL1RebelFindingState::InitialiseClass() {}
+void ASBL1RebelFindingState::DeinitialiseClass() {}
+TClass ASBL1RebelFindingState::ms_oClass("ASBL1RebelFindingState", &AMiniGameState::ms_oClass, ASBL1RebelFindingState::CreateTObject, ASBL1RebelFindingState::CreateTObjectInPlace,
+                       ASBL1RebelFindingState::InitialiseClass, ASBL1RebelFindingState::DeinitialiseClass, 0x10000,
+                       sizeof(ASBL1RebelFindingState), 4);

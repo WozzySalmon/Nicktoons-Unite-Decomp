@@ -15,7 +15,17 @@ public:
 class APhaseSoldierBehaviour {
     TDECLARE_CLASS();
 
+public:
+    APhaseSoldierBehaviour() __asm__("fn_7F0ED320");
+
     TUINT8 m_aUnk[0x13c];
 };
 
-TDEFINE_CLASS_EXTERN(APhaseSoldierBehaviour, AEnemyBehaviour, 0x10000, 16);
+TClass *APhaseSoldierBehaviour::GetClass() const { return &ms_oClass; }
+TObject *APhaseSoldierBehaviour::CreateTObject() { return (TObject *)new APhaseSoldierBehaviour(); }
+TObject *APhaseSoldierBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) APhaseSoldierBehaviour(); }
+void APhaseSoldierBehaviour::InitialiseClass() {}
+void APhaseSoldierBehaviour::DeinitialiseClass() {}
+TClass APhaseSoldierBehaviour::ms_oClass("APhaseSoldierBehaviour", &AEnemyBehaviour::ms_oClass, APhaseSoldierBehaviour::CreateTObject, APhaseSoldierBehaviour::CreateTObjectInPlace,
+                       APhaseSoldierBehaviour::InitialiseClass, APhaseSoldierBehaviour::DeinitialiseClass, 0x10000,
+                       sizeof(APhaseSoldierBehaviour), 16);

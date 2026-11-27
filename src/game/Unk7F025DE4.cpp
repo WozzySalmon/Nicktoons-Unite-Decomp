@@ -15,7 +15,17 @@ public:
 class AAnimationBreakpointDebug {
     TDECLARE_CLASS();
 
+public:
+    AAnimationBreakpointDebug() __asm__("fn_7F025E54");
+
     TUINT8 m_aUnk[0x8];
 };
 
-TDEFINE_CLASS_EXTERN(AAnimationBreakpointDebug, AAnimationBreakpoint, 0x10000, 4);
+TClass *AAnimationBreakpointDebug::GetClass() const { return &ms_oClass; }
+TObject *AAnimationBreakpointDebug::CreateTObject() { return (TObject *)new AAnimationBreakpointDebug(); }
+TObject *AAnimationBreakpointDebug::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AAnimationBreakpointDebug(); }
+void AAnimationBreakpointDebug::InitialiseClass() {}
+void AAnimationBreakpointDebug::DeinitialiseClass() {}
+TClass AAnimationBreakpointDebug::ms_oClass("AAnimationBreakpointDebug", &AAnimationBreakpoint::ms_oClass, AAnimationBreakpointDebug::CreateTObject, AAnimationBreakpointDebug::CreateTObjectInPlace,
+                       AAnimationBreakpointDebug::InitialiseClass, AAnimationBreakpointDebug::DeinitialiseClass, 0x10000,
+                       sizeof(AAnimationBreakpointDebug), 4);

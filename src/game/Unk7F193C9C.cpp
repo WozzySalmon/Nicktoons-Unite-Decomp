@@ -15,7 +15,17 @@ public:
 class AWeaponGhostMace {
     TDECLARE_CLASS();
 
+public:
+    AWeaponGhostMace() __asm__("fn_7F193D0C");
+
     TUINT8 m_aUnk[0x18];
 };
 
-TDEFINE_CLASS_EXTERN(AWeaponGhostMace, AWeaponGhostPhaseable, 0x10000, 4);
+TClass *AWeaponGhostMace::GetClass() const { return &ms_oClass; }
+TObject *AWeaponGhostMace::CreateTObject() { return (TObject *)new AWeaponGhostMace(); }
+TObject *AWeaponGhostMace::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AWeaponGhostMace(); }
+void AWeaponGhostMace::InitialiseClass() {}
+void AWeaponGhostMace::DeinitialiseClass() {}
+TClass AWeaponGhostMace::ms_oClass("AWeaponGhostMace", &AWeaponGhostPhaseable::ms_oClass, AWeaponGhostMace::CreateTObject, AWeaponGhostMace::CreateTObjectInPlace,
+                       AWeaponGhostMace::InitialiseClass, AWeaponGhostMace::DeinitialiseClass, 0x10000,
+                       sizeof(AWeaponGhostMace), 4);

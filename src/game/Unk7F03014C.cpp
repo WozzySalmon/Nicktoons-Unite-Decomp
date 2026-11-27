@@ -15,7 +15,17 @@ public:
 class AGUIDisplayContext {
     TDECLARE_CLASS();
 
+public:
+    AGUIDisplayContext() __asm__("fn_7F0301BC");
+
     TUINT8 m_aUnk[0xacc];
 };
 
-TDEFINE_CLASS_EXTERN(AGUIDisplayContext, TGUIDisplayContext, 0x10000, 16);
+TClass *AGUIDisplayContext::GetClass() const { return &ms_oClass; }
+TObject *AGUIDisplayContext::CreateTObject() { return (TObject *)new AGUIDisplayContext(); }
+TObject *AGUIDisplayContext::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AGUIDisplayContext(); }
+void AGUIDisplayContext::InitialiseClass() {}
+void AGUIDisplayContext::DeinitialiseClass() {}
+TClass AGUIDisplayContext::ms_oClass("AGUIDisplayContext", &TGUIDisplayContext::ms_oClass, AGUIDisplayContext::CreateTObject, AGUIDisplayContext::CreateTObjectInPlace,
+                       AGUIDisplayContext::InitialiseClass, AGUIDisplayContext::DeinitialiseClass, 0x10000,
+                       sizeof(AGUIDisplayContext), 16);

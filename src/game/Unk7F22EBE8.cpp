@@ -21,7 +21,16 @@ class AParticleScale : public AParticleAffector {
 public:
     virtual ~AParticleScale() {};
 
+    AParticleScale() __asm__("fn_7F22EC58");
+
     TUINT8 m_aUnk[0x1c];
 };
 
-TDEFINE_CLASS_EXTERN(AParticleScale, AParticleAffector, 0x10000, 4);
+TClass *AParticleScale::GetClass() const { return &ms_oClass; }
+TObject *AParticleScale::CreateTObject() { return (TObject *)new AParticleScale(); }
+TObject *AParticleScale::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AParticleScale(); }
+void AParticleScale::InitialiseClass() {}
+void AParticleScale::DeinitialiseClass() {}
+TClass AParticleScale::ms_oClass("AParticleScale", &AParticleAffector::ms_oClass, AParticleScale::CreateTObject, AParticleScale::CreateTObjectInPlace,
+                       AParticleScale::InitialiseClass, AParticleScale::DeinitialiseClass, 0x10000,
+                       sizeof(AParticleScale), 4);

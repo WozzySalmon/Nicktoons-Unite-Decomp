@@ -21,9 +21,18 @@ class AFreeCamera : public ACamera {
 public:
     virtual ~AFreeCamera();
 
+    AFreeCamera() __asm__("fn_7F01FF6C");
+
     TUINT8 m_aUnk[0x10c];
 };
 
-TDEFINE_CLASS_EXTERN(AFreeCamera, ACamera, 0x10001, 16);
+TClass *AFreeCamera::GetClass() const { return &ms_oClass; }
+TObject *AFreeCamera::CreateTObject() { return (TObject *)new AFreeCamera(); }
+TObject *AFreeCamera::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AFreeCamera(); }
+void AFreeCamera::InitialiseClass() {}
+void AFreeCamera::DeinitialiseClass() {}
+TClass AFreeCamera::ms_oClass("AFreeCamera", &ACamera::ms_oClass, AFreeCamera::CreateTObject, AFreeCamera::CreateTObjectInPlace,
+                       AFreeCamera::InitialiseClass, AFreeCamera::DeinitialiseClass, 0x10001,
+                       sizeof(AFreeCamera), 16);
 
 AFreeCamera::~AFreeCamera() {}

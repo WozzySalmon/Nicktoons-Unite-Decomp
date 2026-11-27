@@ -15,7 +15,17 @@ public:
 class AJellyFishHarvesterBehaviour {
     TDECLARE_CLASS();
 
+public:
+    AJellyFishHarvesterBehaviour() __asm__("fn_7F0E7710");
+
     TUINT8 m_aUnk[0x13c];
 };
 
-TDEFINE_CLASS_EXTERN(AJellyFishHarvesterBehaviour, AEnemyBehaviour, 0x10000, 16);
+TClass *AJellyFishHarvesterBehaviour::GetClass() const { return &ms_oClass; }
+TObject *AJellyFishHarvesterBehaviour::CreateTObject() { return (TObject *)new AJellyFishHarvesterBehaviour(); }
+TObject *AJellyFishHarvesterBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AJellyFishHarvesterBehaviour(); }
+void AJellyFishHarvesterBehaviour::InitialiseClass() {}
+void AJellyFishHarvesterBehaviour::DeinitialiseClass() {}
+TClass AJellyFishHarvesterBehaviour::ms_oClass("AJellyFishHarvesterBehaviour", &AEnemyBehaviour::ms_oClass, AJellyFishHarvesterBehaviour::CreateTObject, AJellyFishHarvesterBehaviour::CreateTObjectInPlace,
+                       AJellyFishHarvesterBehaviour::InitialiseClass, AJellyFishHarvesterBehaviour::DeinitialiseClass, 0x10000,
+                       sizeof(AJellyFishHarvesterBehaviour), 16);

@@ -21,9 +21,18 @@ class AGUIInputContext : public TGUIInputContext {
 public:
     virtual ~AGUIInputContext();
 
+    AGUIInputContext() __asm__("fn_7F034F04");
+
     TUINT8 m_aUnk[0x24];
 };
 
-TDEFINE_CLASS_EXTERN(AGUIInputContext, TGUIInputContext, 0x10000, 4);
+TClass *AGUIInputContext::GetClass() const { return &ms_oClass; }
+TObject *AGUIInputContext::CreateTObject() { return (TObject *)new AGUIInputContext(); }
+TObject *AGUIInputContext::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AGUIInputContext(); }
+void AGUIInputContext::InitialiseClass() {}
+void AGUIInputContext::DeinitialiseClass() {}
+TClass AGUIInputContext::ms_oClass("AGUIInputContext", &TGUIInputContext::ms_oClass, AGUIInputContext::CreateTObject, AGUIInputContext::CreateTObjectInPlace,
+                       AGUIInputContext::InitialiseClass, AGUIInputContext::DeinitialiseClass, 0x10000,
+                       sizeof(AGUIInputContext), 4);
 
 AGUIInputContext::~AGUIInputContext() {}

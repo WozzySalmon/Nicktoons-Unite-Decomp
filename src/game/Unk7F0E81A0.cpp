@@ -15,10 +15,15 @@ public:
 class AJellyFishHarvesterSchedule {
     TDECLARE_CLASS();
 
+public:
+    AJellyFishHarvesterSchedule() __asm__("fn_7F0E82DC");
+
     TUINT8 m_aUnk[0x54];
 };
 
 TClass *AJellyFishHarvesterSchedule::GetClass() const { return &ms_oClass; }
+TObject *AJellyFishHarvesterSchedule::CreateTObject() { return (TObject *)new AJellyFishHarvesterSchedule(); }
+TObject *AJellyFishHarvesterSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AJellyFishHarvesterSchedule(); }
 void AJellyFishHarvesterSchedule::DeinitialiseClass() {}
 TClass AJellyFishHarvesterSchedule::ms_oClass("AJellyFishHarvesterSchedule", &AEnemySchedule::ms_oClass, AJellyFishHarvesterSchedule::CreateTObject, AJellyFishHarvesterSchedule::CreateTObjectInPlace,
                        AJellyFishHarvesterSchedule::InitialiseClass, AJellyFishHarvesterSchedule::DeinitialiseClass, 0x10000,

@@ -10,7 +10,17 @@
 class AWeapon {
     TDECLARE_CLASS();
 
+public:
+    AWeapon() __asm__("fn_7F18B370");
+
     TUINT8 m_aUnk[0xc];
 };
 
-TDEFINE_CLASS_EXTERN(AWeapon, TObject, 0x10000, 4);
+TClass *AWeapon::GetClass() const { return &ms_oClass; }
+TObject *AWeapon::CreateTObject() { return (TObject *)new AWeapon(); }
+TObject *AWeapon::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AWeapon(); }
+void AWeapon::InitialiseClass() {}
+void AWeapon::DeinitialiseClass() {}
+TClass AWeapon::ms_oClass("AWeapon", &TObject::ms_oClass, AWeapon::CreateTObject, AWeapon::CreateTObjectInPlace,
+                       AWeapon::InitialiseClass, AWeapon::DeinitialiseClass, 0x10000,
+                       sizeof(AWeapon), 4);

@@ -15,10 +15,15 @@ public:
 class APhaseSoldierSchedule {
     TDECLARE_CLASS();
 
+public:
+    APhaseSoldierSchedule() __asm__("fn_7F0EDEC8");
+
     TUINT8 m_aUnk[0x54];
 };
 
 TClass *APhaseSoldierSchedule::GetClass() const { return &ms_oClass; }
+TObject *APhaseSoldierSchedule::CreateTObject() { return (TObject *)new APhaseSoldierSchedule(); }
+TObject *APhaseSoldierSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) APhaseSoldierSchedule(); }
 void APhaseSoldierSchedule::DeinitialiseClass() {}
 TClass APhaseSoldierSchedule::ms_oClass("APhaseSoldierSchedule", &AEnemySchedule::ms_oClass, APhaseSoldierSchedule::CreateTObject, APhaseSoldierSchedule::CreateTObjectInPlace,
                        APhaseSoldierSchedule::InitialiseClass, APhaseSoldierSchedule::DeinitialiseClass, 0x10000,

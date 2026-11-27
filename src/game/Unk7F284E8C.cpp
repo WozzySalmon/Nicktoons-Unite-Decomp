@@ -10,7 +10,17 @@
 class PProperties {
     TDECLARE_CLASS();
 
+public:
+    PProperties() __asm__("fn_7F285684");
+
     TUINT8 m_aUnk[0x14];
 };
 
-TDEFINE_CLASS_EXTERN(PProperties, TObject, 0x10000, 4);
+TClass *PProperties::GetClass() const { return &ms_oClass; }
+TObject *PProperties::CreateTObject() { return (TObject *)new PProperties(); }
+TObject *PProperties::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) PProperties(); }
+void PProperties::InitialiseClass() {}
+void PProperties::DeinitialiseClass() {}
+TClass PProperties::ms_oClass("PProperties", &TObject::ms_oClass, PProperties::CreateTObject, PProperties::CreateTObjectInPlace,
+                       PProperties::InitialiseClass, PProperties::DeinitialiseClass, 0x10000,
+                       sizeof(PProperties), 4);

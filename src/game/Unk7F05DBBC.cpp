@@ -10,10 +10,15 @@
 class AModelLoader {
     TDECLARE_CLASS();
 
+public:
+    AModelLoader() __asm__("fn_7F05DCF4");
+
     TUINT8 m_aUnk[0x4];
 };
 
 TClass *AModelLoader::GetClass() const { return &ms_oClass; }
+TObject *AModelLoader::CreateTObject() { return (TObject *)new AModelLoader(); }
+TObject *AModelLoader::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AModelLoader(); }
 TClass AModelLoader::ms_oClass("AModelLoader", &TObject::ms_oClass, AModelLoader::CreateTObject, AModelLoader::CreateTObjectInPlace,
                        AModelLoader::InitialiseClass, AModelLoader::DeinitialiseClass, 0x10000,
                        sizeof(AModelLoader), 4);

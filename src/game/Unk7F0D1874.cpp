@@ -15,10 +15,15 @@ public:
 class ADoomsdayTrooperBehaviour {
     TDECLARE_CLASS();
 
+public:
+    ADoomsdayTrooperBehaviour() __asm__("fn_7F0D192C");
+
     TUINT8 m_aUnk[0x12c];
 };
 
 TClass *ADoomsdayTrooperBehaviour::GetClass() const { return &ms_oClass; }
+TObject *ADoomsdayTrooperBehaviour::CreateTObject() { return (TObject *)new ADoomsdayTrooperBehaviour(); }
+TObject *ADoomsdayTrooperBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) ADoomsdayTrooperBehaviour(); }
 TClass ADoomsdayTrooperBehaviour::ms_oClass("ADoomsdayTrooperBehaviour", &AEnemyBehaviour::ms_oClass, ADoomsdayTrooperBehaviour::CreateTObject, ADoomsdayTrooperBehaviour::CreateTObjectInPlace,
                        ADoomsdayTrooperBehaviour::InitialiseClass, ADoomsdayTrooperBehaviour::DeinitialiseClass, 0x10000,
                        sizeof(ADoomsdayTrooperBehaviour), 16);

@@ -15,7 +15,17 @@ public:
 class AWeaponStarFlinger {
     TDECLARE_CLASS();
 
+public:
+    AWeaponStarFlinger() __asm__("fn_7F19B32C");
+
     TUINT8 m_aUnk[0x30];
 };
 
-TDEFINE_CLASS_EXTERN(AWeaponStarFlinger, ATimmyWeapon, 0x10000, 4);
+TClass *AWeaponStarFlinger::GetClass() const { return &ms_oClass; }
+TObject *AWeaponStarFlinger::CreateTObject() { return (TObject *)new AWeaponStarFlinger(); }
+TObject *AWeaponStarFlinger::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AWeaponStarFlinger(); }
+void AWeaponStarFlinger::InitialiseClass() {}
+void AWeaponStarFlinger::DeinitialiseClass() {}
+TClass AWeaponStarFlinger::ms_oClass("AWeaponStarFlinger", &ATimmyWeapon::ms_oClass, AWeaponStarFlinger::CreateTObject, AWeaponStarFlinger::CreateTObjectInPlace,
+                       AWeaponStarFlinger::InitialiseClass, AWeaponStarFlinger::DeinitialiseClass, 0x10000,
+                       sizeof(AWeaponStarFlinger), 4);
