@@ -2694,9 +2694,23 @@ toshi/TObject.cpp:
 	.rodata     start:0x800AE000 end:0x800AE040
 	.bss        start:0x8012EE90 end:0x8012EEC0
 
-game/Unk7F29463C.cpp:
-	.vmtext     start:0x7F29463C end:0x7F295128
+toshi/TPile.cpp:
+	.vmtext     start:0x7F29463C end:0x7F2948EC
+	.rodata     start:0x800AE040 end:0x800AE04C
+
+toshi/TPlane.cpp:
+	.vmtext     start:0x7F2948EC end:0x7F29499C
+	.rodata     start:0x800AE04C end:0x800AE058
+
+toshi/TProfiler.cpp:
+	.rodata     start:0x800AE058 end:0x800AE1D0
+	.sdata      start:0x80196034 end:0x80196038
+
+toshi/TQuaternion.cpp:
+	.vmtext     start:0x7F29499C end:0x7F295128
 	.ctors      start:0x7F315164 end:0x7F315168
+	.rodata     start:0x800AE1D0 end:0x800AE258
+	.bss        start:0x8012EEC0 end:0x8012EEF0
 
 toshi/TRandom.cpp:
 	.vmtext     start:0x7F295128 end:0x7F2955DC
@@ -2796,8 +2810,11 @@ toshi/T2RedBlackTree.cpp:
 	.rodata     start:0x800AE684 end:0x800AE690
 	.bss        start:0x8012F110 end:0x8012F120
 
-game/Unk7F29ACF0.cpp:
-	.vmtext     start:0x7F29ACF0 end:0x7F29C358
+toshi/T2SList.cpp:
+	.vmtext     start:0x7F29ACF0 end:0x7F29AEA0
+
+game/Unk7F29AEA0.cpp:
+	.vmtext     start:0x7F29AEA0 end:0x7F29C358
 
 toshi/TMemory.cpp:
 	.vmtext     start:0x7F29C358 end:0x7F29D968

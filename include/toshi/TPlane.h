@@ -1,0 +1,21 @@
+#ifndef TOSHI_TPLANE_H
+#define TOSHI_TPLANE_H
+
+#include "toshi/TVector3.h"
+
+// A plane: its normal and its distance from the origin (0x10 bytes), as in
+// OpenToshi. The code is in src/toshi/TPlane.cpp.
+class TPlane {
+public:
+    // Sets the plane through three points (the normal is
+    // counter-clockwise). The file has two copies of this code; neither
+    // returns this, so neither is a constructor. Which one is the Set that
+    // OpenToshi has, and what the other is, can't be seen.
+    void Unk7F2948EC(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3) __asm__("fn_7F2948EC");
+    void Unk7F294944(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3) __asm__("fn_7F294944");
+
+    TVector3 m_Normal;  // 0x0
+    TFLOAT m_fDistance; // 0xC
+};
+
+#endif

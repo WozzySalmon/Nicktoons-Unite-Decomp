@@ -88,7 +88,8 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    `toshi/TVector2.cpp`, `toshi/TVector3.cpp`, `toshi/TKernelInterface.cpp`,
    `game/Unk7F299E00.cpp`, `game/Unk7F299EC0.cpp`, `toshi/T2DynamicVector.cpp`,
    `toshi/TGlobalEmitter.cpp`, `toshi/Unk7F28ED54.cpp`, `toshi/THPTimer.cpp`,
-   `toshi/TLogFile.cpp`, `toshi/TManagedPtr.cpp`.
+   `toshi/TLogFile.cpp`, `toshi/TManagedPtr.cpp`, `toshi/TPile.cpp`,
+   `toshi/TPlane.cpp`, `toshi/TProfiler.cpp`, `toshi/T2SList.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
    - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`
@@ -407,6 +408,46 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   - Loop pointers: indexing the array in each use (`aRelcEntries[i].x`)
     and taking `&hunk` once before the loop (copied into another register
     for the loop) matched; a reference to the element did not.
+- The old `game/Unk7F29463C.cpp` (between `toshi/TObject.cpp` and
+  `toshi/TRandom.cpp`) held four source files, one `"bad_alloc"` each, in
+  alphabetical order: `toshi/TPile.cpp` (OpenJPOG's TPile, the block
+  pointers advance in bytes), `toshi/TPlane.cpp` (two copies of
+  OpenToshi's `Set` from three points, neither a constructor: neither
+  returns `this`), `toshi/TProfiler.cpp` and `toshi/TQuaternion.cpp`
+  (OpenToshi's). The first three are linked. Found there:
+  - A whole file can be removed by the linker: TProfiler has no code left,
+    only its strings and constants (0x800AE058-0x800AE1D0) and one
+    pointer to its file name in `.sdata` (0x80196034, which the unit owns).
+    A unit with only data links as long as nothing else refers to an
+    unnamed part of it: the pointer at 0x80196034 refers to the string, so
+    the unit must own that `.sdata` word too (ngcld exits with 99 and
+    prints nothing on an undefined symbol). A TSTRIPPED stand-in must not
+    call anything: the removed section's call leaves an undefined symbol.
+  - Strings in a TSTRIPPED function come out in source order; an empty
+    string `""` gives a 4-byte gap of zeros.
+  - TQuaternion: 8 of 11 functions and the static initialiser match, so it
+    isn't linked. `operator*=` (`fn_7F29499C`) has the original's
+    operations but another schedule (no statement or term order tried
+    gives it), and both `RotateVector`s (`fn_7F294E88`, `fn_7F294F84`)
+    differ in four registers. Slerp matched only with the copies written
+    as one member per statement and the tests as `!(a >= b)` and
+    `!(a <= b)`; a quaternion built in a local matched only with its
+    members stored one by one (`q.x = ...`), not through the inline
+    constructor. Its three globals (0x8012EEC0-0x8012EEF0: (0,0,0,1),
+    (0,0,1) and (0,0,1,1)) keep their `lbl_` names.
+  - `p.x * n.x + p.y * n.y + p.z * n.z` computes `p.y * n.y` first
+    (`fmuls`) and then `fmadds` the x term: in `a + b`, GCC evaluates the
+    product `b` first.
+- `toshi/T2SList.cpp` (0x7F29ACF0-0x7F29AEA0, split from the old
+  `game/Unk7F29ACF0.cpp`, linked) is OpenBarnyard's T2GenericSList out of
+  line. It has no `.rodata`: it doesn't include `<new>`. The rest,
+  `game/Unk7F29AEA0.cpp`, isn't decompiled: OpenJPOG's TFileManager,
+  TFileSystem and TFile (TFile has 4 bytes before its vtable pointer,
+  TFileSystem's vtable pointer is at 0x20; both vtables start with
+  `__pure_virtual`), then OpenBarnyard's TFileStream (from 0x7F29BE50,
+  its `"bad_alloc"` at 0x800AE788) and a file that mounts the file
+  systems "local", "mem", "null", "memcard", "iso" and "abs" (from
+  0x7F29C090, `"bad_alloc"` at 0x800AE7F8).
 - `toshi/TStringManager.cpp` (0x7F295EE8-0x7F2965EC, was
   `game/Unk7F295EE8.cpp`, linked): a small class that holds the two string
   pools (`TUnk80196050`, its instance in `lbl_80196050`), then
