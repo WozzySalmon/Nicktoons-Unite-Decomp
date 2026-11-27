@@ -1510,6 +1510,25 @@ def generate_build_ninja(
             order_only="post-build",
         )
 
+        ###
+        # Generate HTML progress heatmap
+        ###
+        progress_map_script = config.tools_dir / "progress_map.py"
+        progress_map_path = build_path / "progress.html"
+        splits_path = config.config_path.parent / "splits.txt"
+        n.comment("Generate HTML function progress heatmap")
+        n.rule(
+            name="progress_map",
+            command=f"$python {progress_map_script} $in --splits {splits_path} -o $out",
+            description="HEATMAP $out",
+        )
+        n.build(
+            outputs=progress_map_path,
+            rule="progress_map",
+            inputs=report_path,
+            implicit=[progress_map_script, splits_path],
+        )
+
         n.comment("Phony edge that will always be considered dirty by ninja.")
         n.comment(
             "This can be used as an implicit to a target that should always be rerun, ignoring file modified times."
@@ -1680,7 +1699,7 @@ def generate_build_ninja(
         if config.non_matching:
             n.default(link_outputs)
         elif config.progress:
-            n.default("progress")
+            n.default(["progress", progress_map_path])
         else:
             n.default(ok_path)
     else:

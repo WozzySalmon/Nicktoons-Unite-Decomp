@@ -100,6 +100,8 @@ frames. It needs `dolphin-emu-nogui` on `PATH`.
 - Add a file to `configure.py` as `Object(NonMatching, "path.cpp")` inside a
   `GameLib(...)`, and switch it to `Matching` once the whole object matches.
 - `objdiff.json` is generated for [objdiff](https://github.com/encounter/objdiff).
+- `build/GNOE78/progress.html` is an offline function-level progress heatmap
+  generated on every build by `tools/progress_map.py`.
 - `tools/m2c.sh FUNCTION` turns one function's assembly into a first C draft
   with m2c. Install m2c once with
   `python3 -m venv .venv && .venv/bin/pip install git+https://github.com/matt-kempster/m2c.git`.
