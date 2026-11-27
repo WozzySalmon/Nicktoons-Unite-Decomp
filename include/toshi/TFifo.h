@@ -30,4 +30,17 @@ public:
     TCHAR *m_pDataPushCursor;      // 0x44
 };
 
+// A queue of MaxItems items of type T with its buffer (OpenBarnyard's TFifo).
+template <class T, TINT MaxItems>
+class TFifo : public TGenericFifo {
+public:
+    TFifo() { TGenericFifo::Create(m_Buffer, MaxItems, sizeof(T)); }
+    ~TFifo() { TGenericFifo::Destroy(); }
+
+    TBOOL Push(T *a_pElement, Flags a_iFlags = Flags_None) { return TGenericFifo::Push(a_pElement, a_iFlags); }
+    TBOOL Pop(T &a_rOut, Flags a_iFlags = Flags_None) { return TGenericFifo::Pop(&a_rOut, a_iFlags); }
+
+    TCHAR m_Buffer[sizeof(T) * MaxItems];
+};
+
 #endif

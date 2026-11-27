@@ -4,6 +4,7 @@
 #include <new>
 #include "toshi/TUtil.h"
 #include "toshi/TLogFile.h"
+#include "toshi/TFile.h"
 #include "toshi/TFreeList.h"
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
@@ -15,12 +16,9 @@ void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize);
 }
 
 // Not identified yet: what ToshiCreate and ToshiDestroy start and stop
-// between the memory and the string pools (in OpenBarnyard the kernel
-// interface and the file manager).
+// after the memory (in OpenBarnyard the kernel interface).
 void fn_7F299B18() __asm__("fn_7F299B18");
 void fn_7F299B78() __asm__("fn_7F299B78");
-void fn_7F29C090() __asm__("fn_7F29C090");
-void fn_7F29C108() __asm__("fn_7F29C108");
 
 TUINT32 TUtil::s_aiCRC32LUT[256];
 
@@ -52,7 +50,7 @@ TBOOL TUtil::ToshiCreate(const TCHAR *a_szCommandLine, TUINT a_uiHeapSize, TUINT
 {
     TMemory::Initialise(a_uiHeapSize, a_uiReservedSize);
     fn_7F299B18();
-    fn_7F29C090();
+    TFileManager::Create();
     TUnk80196050::Create();
     Create();
     return TTRUE;
@@ -63,7 +61,7 @@ void TUtil::ToshiDestroy()
     TFreeList::DeinitialiseAll();
     Destroy();
     TUnk80196050::Destroy();
-    fn_7F29C108();
+    TFileManager::Destroy();
     fn_7F299B78();
     TMemory::Deinitialise();
 }

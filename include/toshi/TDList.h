@@ -50,8 +50,10 @@ public:
 
     TNode *Begin() const { return m_oRoot.m_pNext; }
     TNode *End() const { return const_cast<TNode *>(&m_oRoot); }
+    TNode *Tail() const { return m_oRoot.m_pPrev; }
     TBOOL IsEmpty() const { return m_oRoot.m_pNext == &m_oRoot; }
     void InsertHead(TNode *a_pNode) { a_pNode->InsertAfter(&m_oRoot); }
+    void InsertTail(TNode *a_pNode) { a_pNode->InsertBefore(&m_oRoot); }
 
     TNode m_oRoot; // 0x0
 };
@@ -61,6 +63,7 @@ class TDList : public TGenericDList {
 public:
     T *Begin() const { return static_cast<T *>(m_oRoot.m_pNext); }
     TNode *End() const { return const_cast<TNode *>(&m_oRoot); }
+    T *Tail() const { return static_cast<T *>(m_oRoot.m_pPrev); }
 };
 
 // A list kept sorted by each node's priority (lowest first).

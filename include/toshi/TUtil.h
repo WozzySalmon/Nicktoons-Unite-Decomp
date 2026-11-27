@@ -37,8 +37,8 @@ public:
     // LogUninitialise does both): the name is made up.
     static void Destroy() __asm__("fn_7F2982A8");
 
-    // Starts the engine: the memory, the kernel interface, the file system
-    // (unknown names), the string pools' holder and TUtil itself.
+    // Starts the engine: the memory, the kernel interface (unknown names),
+    // the file manager, the string pools' holder and TUtil itself.
     // a_szCommandLine isn't used.
     static TBOOL ToshiCreate(const TCHAR *a_szCommandLine, TUINT a_uiHeapSize, TUINT a_uiReservedSize);
     static void ToshiDestroy();

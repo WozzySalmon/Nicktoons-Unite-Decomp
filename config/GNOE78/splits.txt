@@ -2813,8 +2813,18 @@ toshi/T2RedBlackTree.cpp:
 toshi/T2SList.cpp:
 	.vmtext     start:0x7F29ACF0 end:0x7F29AEA0
 
-game/Unk7F29AEA0.cpp:
-	.vmtext     start:0x7F29AEA0 end:0x7F29C358
+toshi/TFile.cpp:
+	.vmtext     start:0x7F29AEA0 end:0x7F29BE50
+	.rodata     start:0x800AE690 end:0x800AE788
+	.sdata      start:0x80196070 end:0x80196074
+
+toshi/TFileStream.cpp:
+	.vmtext     start:0x7F29BE50 end:0x7F29C090
+	.rodata     start:0x800AE788 end:0x800AE7F8
+
+toshi/TFileManager_GC.cpp:
+	.vmtext     start:0x7F29C090 end:0x7F29C358
+	.rodata     start:0x800AE7F8 end:0x800AE830
 
 toshi/TMemory.cpp:
 	.vmtext     start:0x7F29C358 end:0x7F29D968

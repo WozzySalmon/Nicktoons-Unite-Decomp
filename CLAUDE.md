@@ -89,7 +89,8 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    `game/Unk7F299E00.cpp`, `game/Unk7F299EC0.cpp`, `toshi/T2DynamicVector.cpp`,
    `toshi/TGlobalEmitter.cpp`, `toshi/Unk7F28ED54.cpp`, `toshi/THPTimer.cpp`,
    `toshi/TLogFile.cpp`, `toshi/TManagedPtr.cpp`, `toshi/TPile.cpp`,
-   `toshi/TPlane.cpp`, `toshi/TProfiler.cpp`, `toshi/T2SList.cpp`.
+   `toshi/TPlane.cpp`, `toshi/TProfiler.cpp`, `toshi/T2SList.cpp`,
+   `toshi/TFileStream.cpp`, `toshi/TFileManager_GC.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
    - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`
@@ -440,14 +441,42 @@ GCC 2.95 (ProDG) C++ rules seen so far:
     product `b` first.
 - `toshi/T2SList.cpp` (0x7F29ACF0-0x7F29AEA0, split from the old
   `game/Unk7F29ACF0.cpp`, linked) is OpenBarnyard's T2GenericSList out of
-  line. It has no `.rodata`: it doesn't include `<new>`. The rest,
-  `game/Unk7F29AEA0.cpp`, isn't decompiled: OpenJPOG's TFileManager,
-  TFileSystem and TFile (TFile has 4 bytes before its vtable pointer,
-  TFileSystem's vtable pointer is at 0x20; both vtables start with
-  `__pure_virtual`), then OpenBarnyard's TFileStream (from 0x7F29BE50,
-  its `"bad_alloc"` at 0x800AE788) and a file that mounts the file
-  systems "local", "mem", "null", "memcard", "iso" and "abs" (from
-  0x7F29C090, `"bad_alloc"` at 0x800AE7F8).
+  line. It has no `.rodata`: it doesn't include `<new>`.
+- `toshi/TFile.cpp` (0x7F29AEA0-0x7F29BE50), `toshi/TFileStream.cpp` (to
+  0x7F29C090) and `toshi/TFileManager_GC.cpp` (to 0x7F29C358, our name)
+  were the rest of `game/Unk7F29ACF0.cpp`, one `"bad_alloc"` each. They
+  are OpenBarnyard's TFileManager (a `TSingleton`, the mutex a member at
+  0x34), TFileSystem (vtable pointer at 0x20), TFile (4 bytes before its
+  vtable pointer; the destructor is the last, pure slot), TFileStream with
+  its TRB job, and the GameCube's `TFileManager::Create`/`Destroy`. 44 of
+  45 functions match; TFileStream and TFileManager_GC are linked. TFile.cpp
+  isn't: `TFile::SimplifyPath` differs only in that GCC's loop pass keeps
+  the `"./"` address (`lis`) inside the original's loop and moves it out of
+  ours. `ngccc -dL` writes the loop pass's notes to `/tmp/NAME.i.loop`:
+  the second pass moves it ("savings 1 ... moved") because our loop has 70
+  insns, under the limit (71 or more; each move lowers it by 3). No source
+  form tried gives a loop that is bigger then and the same after. Found
+  there:
+  - Inline functions in a header read before `toshi/TMemory.h` call a
+    local out-of-line copy of `operator delete` (`__builtin_delete`):
+    include `TMemory.h` first.
+  - Vtables of classes defined in one file come out in the reverse order
+    of the class definitions.
+  - `#pragma interface` on `TFileStream.h` gives the jobs' inline
+    destructors one global copy each, in declaration order; it also emits
+    the inline constructor, which the original linker removed, so that one
+    is declared `TSTRIPPED` in the class and defined inline after it.
+  - `TThread` has no destructor (a derived destructor stores no TThread
+    vtable) and is 8-aligned (OSThread), so TFileStream's queue is at
+    0x330.
+  - `delete GetSingleton()->FindFileSystem("mem");` keeps the name's
+    temporary until after the delete; a local and `if (p) delete p;`
+    destroys it first.
+  - One variable reused (SimplifyPath's index for the loop counter, the
+    colon and the slash; one length for both strings) changes register
+    choice and which equal value CSE keeps (`iLength + 3`).
+  - `while (TTRUE) { ... if (p) Signal(); }` matched TFileStream::Main;
+    OpenBarnyard's `do { } while` inside it moved `&m_Jobs` out of the loop.
 - `toshi/TStringManager.cpp` (0x7F295EE8-0x7F2965EC, was
   `game/Unk7F295EE8.cpp`, linked): a small class that holds the two string
   pools (`TUnk80196050`, its instance in `lbl_80196050`), then

@@ -18,7 +18,7 @@ public:
     };
 
     virtual void Main() = 0;
-    virtual ~TThread() {}
+    // No destructor: TFileStream's destructor doesn't store a TThread vtable.
 
     TBOOL Create(TUINT a_uiStackSize, TINT a_iPriority, FLAGS a_eFlags);
     TBOOL Destroy();
@@ -29,7 +29,9 @@ public:
     static void Exit(TThread *a_pThread);
     static void Sleep(TUINT a_uiMilliseconds);
 
-    TUINT m_oThread[0x318 / 4]; // 0x008, OSThread
+    // 8-aligned (OSThread holds doubles), so a derived class's data starts
+    // at 0x330 (TFileStream).
+    TUINT m_oThread[0x318 / 4] __attribute__((aligned(8))); // 0x008, OSThread
     void *m_pStack;             // 0x320
     OSThread *m_hThreadHnd;     // 0x324, &m_oThread while the thread exists
 };
