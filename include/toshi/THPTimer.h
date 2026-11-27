@@ -14,6 +14,7 @@ public:
     THPTimer();
     ~THPTimer();
 
+    void Update() __asm__("fn_7F28F02C");
     // Returns the time of the last frame (or a fixed time, lbl_80196004).
     TFLOAT GetDelta() const __asm__("fn_7F28F0D8");
     TUINT32 GetRaw32() { return fn_8001C050(); }

@@ -1,0 +1,98 @@
+#ifndef TOSHI_TVECTOR4_H
+#define TOSHI_TVECTOR4_H
+
+#include "toshi/Defines.h"
+
+// Toshi's 4D vector. Most functions are out of line, as in OpenToshi's (de
+// Blob) TVector4; the code is in src/toshi/TVector4.cpp, in the order of the
+// declarations below. Functions whose name or kind (static or member) the
+// code can't show keep their address names.
+class TVector4 {
+public:
+    // Defined first: GCC 2.95 doesn't inline a member function into an
+    // inline function defined before it in the class.
+    void Set(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ, TFLOAT a_fW)
+    {
+        x = a_fX;
+        y = a_fY;
+        z = a_fZ;
+        w = a_fW;
+    }
+
+    TVector4() {}
+    TVector4(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ, TFLOAT a_fW = 1.0f) { Set(a_fX, a_fY, a_fZ, a_fW); }
+
+    // Copies a_rcVec (Set or operator=).
+    void Unk7F298D20(const TVector4 &a_rcVec) __asm__("fn_7F298D20");
+    void Abs4(const TVector4 &a_rcVec);
+    void Multiply(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
+    void Multiply(const TVector4 &a_rcVec, TFLOAT a_fScalar);
+    void Divide(const TVector4 &a_rcVec, TFLOAT a_fScalar);
+    void Abs4();
+    void Multiply(const TVector4 &a_rcVec);
+    void Multiply(TFLOAT a_fScalar);
+    void Divide(TFLOAT a_fScalar);
+    // The game has no copy of the TSTRIPPED functions (see Defines.h): only
+    // their 1.0f constants are in the file's .rodata (one after Divide's,
+    // one after GetAngleBetweenVector's). Divide4 is a guess; IsNormalised
+    // is OpenToshi's, which has only that constant.
+    void Divide4(TFLOAT a_fScalar) TSTRIPPED;
+    TBOOL IsEqual(const TVector4 &a_rcVec) const;
+    TFLOAT MagnitudeSqXZ() const;
+    TFLOAT MagnitudeSq() const;
+    TFLOAT Magnitude() const;
+    TFLOAT MagnitudeXZ() const;
+    // Clears y and normalises x and z ((0, 0, 1) if both are 0); returns the
+    // length on the XZ plane.
+    TFLOAT NormaliseXZ();
+    void Normalise();
+    TFLOAT NormaliseMag();
+    // x * x' + y * y' + z * z' (DotProduct3, static or member).
+    TFLOAT Unk7F299154(const TVector4 &a_rcVec) const __asm__("fn_7F299154");
+    static TFLOAT DistanceSq(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
+    static TFLOAT Distance(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
+    static TFLOAT DistanceXZ(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
+    void CrossProduct(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
+    void Lerp4(const TVector4 &a_rcStart, const TVector4 &a_rcFinish, TFLOAT a_fT);
+    void Lerp3(const TVector4 &a_rcStart, const TVector4 &a_rcFinish, TFLOAT a_fT);
+    void RotateX(TFLOAT a_fAngle);
+    void RotateY(TFLOAT a_fAngle);
+    TFLOAT GetAngleBetweenVector(const TVector4 &a_rcVec) const;
+    // Scales the vector down to a_fMaxLength if it's longer (in xyz or in xz).
+    void ClampLength(TFLOAT a_fMaxLength);
+    void ClampLengthXZ(TFLOAT a_fMaxLength);
+    TBOOL IsNormalised(TFLOAT a_fVal) const TSTRIPPED;
+    void ProjectNormalToPlane(const TVector4 &a_rcVec, const TVector4 &a_rcVec2);
+    // Sets this to a unit vector perpendicular to a_rcVec, with x or y 0
+    // (the larger of |x| and |y| stays), and returns it.
+    TVector4 &Unk7F2995A8(const TVector4 &a_rcVec) __asm__("fn_7F2995A8");
+    // Returns a_rcVec rotated by a_fAngle around a_rcAxis (Rodrigues).
+    static TVector4 Unk7F299680(const TVector4 &a_rcVec, const TVector4 &a_rcAxis, TFLOAT a_fAngle) __asm__("fn_7F299680");
+
+    TVector4 operator+(const TVector4 &a_rcOther) const
+    {
+        TVector4 vResult(x + a_rcOther.x, y + a_rcOther.y, z + a_rcOther.z, w);
+        return vResult;
+    }
+    TVector4 operator*(TFLOAT a_fScalar) const
+    {
+        TVector4 vResult;
+        vResult.Multiply(*this, a_fScalar);
+        return vResult;
+    }
+
+    static const TVector4 VEC_ZERO;
+    static const TVector4 VEC_POSX;
+    static const TVector4 VEC_POSY;
+    static const TVector4 VEC_POSZ;
+    static const TVector4 VEC_NEGX;
+    static const TVector4 VEC_NEGY;
+    static const TVector4 VEC_NEGZ;
+
+    TFLOAT x; // 0x0
+    TFLOAT y; // 0x4
+    TFLOAT z; // 0x8
+    TFLOAT w; // 0xC
+};
+
+#endif

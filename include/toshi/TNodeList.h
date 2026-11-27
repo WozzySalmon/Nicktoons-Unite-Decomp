@@ -31,6 +31,24 @@ public:
         T *m_pPrev;         // 0x8
     };
 
+    // As in OpenBarnyard (TKernelInterface::FindInterface).
+    class Iterator {
+    public:
+        Iterator(T *a_pPtr) : m_pPtr(a_pPtr) {}
+
+        T *operator->() const { return m_pPtr; }
+        operator T *() const { return m_pPtr; }
+        TBOOL operator!=(T *a_pPtr) const { return m_pPtr != a_pPtr; }
+        // Checks for TNULL (FindInterface's loop does).
+        void operator++(TINT)
+        {
+            if (m_pPtr)
+                m_pPtr = m_pPtr->Next();
+        }
+
+        T *m_pPtr;
+    };
+
     TNodeList() { m_iCount = 0; }
     ~TNodeList() { DeleteAll(); }
 
@@ -95,7 +113,9 @@ public:
     void InsertHead(T *a_pNode) { InsertAfter(End(), a_pNode); }
     void InsertTail(T *a_pNode) { InsertBefore(End(), a_pNode); }
 
-    TBOOL IsEmpty() const { return Begin() == End(); }
+    // Compares as nodes: with the node not at the start of T, GCC checks the
+    // T pointer for TNULL before converting it (TKernelInterface's destructor).
+    TBOOL IsEmpty() const { return m_oRoot.m_pNext == &m_oRoot; }
     TINT Count() const { return m_iCount; }
     T *Head() const { return m_oRoot.m_pNext; }
     T *Tail() const { return m_oRoot.m_pPrev; }

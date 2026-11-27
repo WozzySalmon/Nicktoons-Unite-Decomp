@@ -352,6 +352,9 @@ config.libs = [
             Object(Matching, "game/Unk7F2847A4.cpp"),
             Object(Matching, "game/Unk7F28E5DC.cpp"),
             Object(Matching, "game/Unk7F298148.cpp"),
+            Object(Matching, "game/Unk7F299E00.cpp"),
+            Object(Matching, "game/Unk7F299EC0.cpp"),
+            Object(NonMatching, "game/Unk7F29A52C.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())
@@ -370,9 +373,11 @@ config.libs = [
             Object(Matching, "toshi/TDList.cpp"),
             Object(Matching, "toshi/TEvent.cpp"),
             Object(Matching, "toshi/TFreeList.cpp"),
+            Object(Matching, "toshi/TKernelInterface.cpp"),
             Object(NonMatching, "toshi/TMemory.cpp"),
             Object(Matching, "toshi/TMutexLock.cpp"),
             Object(Matching, "toshi/TRandom.cpp"),
+            Object(Matching, "toshi/T2DynamicVector.cpp"),
             Object(Matching, "toshi/T2RedBlackTree.cpp"),
             Object(Matching, "toshi/TPString16.cpp"),
             Object(Matching, "toshi/TPString8.cpp"),
@@ -386,6 +391,7 @@ config.libs = [
             Object(Matching, "toshi/TUtil.cpp"),
             Object(Matching, "toshi/TVector2.cpp"),
             Object(Matching, "toshi/TVector3.cpp"),
+            Object(NonMatching, "toshi/TVector4.cpp"),
         ],
         category="toshi",
     ),

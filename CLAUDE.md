@@ -48,7 +48,8 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
      `static TUnkX *ms_pSingleton __asm__("lbl_80195874");`. This works on free
      functions, members, virtual functions and static members. Never put it on a
      non-virtual destructor: ProDG then silently drops the destructor call
-     (`delete p` only frees, and a local's destructor isn't called). Rename a symbol in `symbols.txt` only once its own
+     (`delete p` only frees, and a local's destructor isn't called); on a
+     virtual one, a derived class's destructor fails to compile. Rename a symbol in `symbols.txt` only once its own
      code shows what it is.
    - A unit's strings and constants only pass objdiff's strict mode once the unit
      owns its `.rodata` range in `splits.txt` and the layout matches.
@@ -84,7 +85,8 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    `game/Unk7F28E5DC.cpp`, `toshi/TTask.cpp`, `toshi/TMutexLock.cpp`,
    `toshi/TRandom.cpp`, `toshi/TStringManager.cpp`, `toshi/TTRB.cpp`,
    `toshi/TTSF.cpp`, `game/Unk7F298148.cpp`, `toshi/TTimer.cpp`, `toshi/TUtil.cpp`,
-   `toshi/TVector2.cpp`, `toshi/TVector3.cpp`.
+   `toshi/TVector2.cpp`, `toshi/TVector3.cpp`, `toshi/TKernelInterface.cpp`,
+   `game/Unk7F299E00.cpp`, `game/Unk7F299EC0.cpp`, `toshi/T2DynamicVector.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
    - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`
@@ -266,7 +268,7 @@ GCC 2.95 (ProDG) C++ rules seen so far:
     two branches (cross-jumping): write the shared statements in each.
 - `toshi/T2RedBlackTree.cpp` (0x7F29A5A8-0x7F29ACF0, split from the end of
   `game/Unk7F29999C.cpp`) is the generic red-black tree, linked. Its
-  `.rodata` is only `"bad_alloc"`; several files in a row have nothing else
+  `.rodata` is only `"bad_alloc"`; the files before it have little else
   (0x800AE5E8-0x800AE690), so which one is its own can't be seen from the
   bytes. It got 0x800AE684, the last before `game/Unk7F29ACF0.cpp`'s first
   string. `ms_oNil` is built by a second constructor (`fn_7F29A5AC`, called
@@ -343,6 +345,43 @@ GCC 2.95 (ProDG) C++ rules seen so far:
     constructor that uses it: otherwise the static initialiser calls an
     out-of-line copy. Rotate and Abs matched only with separate
     statements in the original's order (`fNewX = ...; y = ...; x = fNewX;`).
+- `toshi/TVector4.cpp` (0x7F298D20-0x7F29999C, was `game/Unk7F298D20.cpp`)
+  is OpenToshi's (de Blob) out-of-line TVector4. 33 of 34 functions match,
+  so it isn't linked: `fn_7F299680` (returns a vector rotated around an
+  axis, built with the inline `operator+`/`operator*`) has one more 16-byte
+  stack slot that also gets the result (0x18), which no form tried gives.
+  Found there: NormaliseXZ/Normalise/NormaliseMag matched only as
+  `if`/`else` with one exit (the original merges the last store of both
+  branches), and IsEqual only as `if (...) return TTRUE; return TFALSE;`.
+  Two removed functions' `1.0f`s need `TSTRIPPED` stand-ins.
+- `toshi/TKernelInterface.cpp` (0x7F29999C-0x7F299E00) is OpenJPOG's
+  TKernelInterface without the TObject, as a `TSingleton` (its pointer,
+  `lbl_8019606C`, is `_t10TSingleton1Z16TKernelInterface.ms_pSingleton`);
+  linked. After it come `game/Unk7F299E00.cpp` (an out-of-line
+  T2GenericDList), `game/Unk7F299EC0.cpp` (a stack that allocates in
+  blocks, with its vector template copies), `toshi/T2DynamicVector.cpp`
+  (T2GenericDynamicVector's constructors, Grow and Reallocate out of line),
+  all linked, and `game/Unk7F29A52C.cpp` (a free list), whose `.rodata`
+  (0x800AE610-0x800AE684) holds two `"bad_alloc"`s and a vtable of 9 pure
+  virtual functions of an unknown class (0x800AE620), so it isn't linked.
+  Found there:
+  - Any inline constructor before a function in the file (even of a class
+    nothing uses) changed how GCC laid out `TApplication::Execute`'s loop.
+    TKernelInterface.h has some (TDList.h's, through TEvent.h), so
+    `TApplication.cpp` declares the kernel itself.
+  - `__asm__` can't go on a virtual destructor either: a derived class's
+    destructor then fails to compile ("no matching function for call to
+    `TDLL::__dt`"). Rename the destructor in `symbols.txt` instead.
+  - `TNodeList::IsEmpty` compares nodes (`m_oRoot.m_pNext == &m_oRoot`):
+    when the node isn't at the start of T, GCC then checks the pointer for
+    TNULL before converting it, as the original does. The list's
+    `Iterator` (FindInterface) checks for TNULL in `++`.
+  - The string of a never-emitted `static inline` function comes where the
+    function is defined, before the next function's float constants.
+  - TMath's `Min`/`Max` take references: the values go through stack
+    slots (`stw; addi; cmpw; bge; mr; lwz`).
+  - `(T *)(a_iStride + (TUINT)p)` gave `add r0, r6, r4`; `p + a_iStride`
+    and every other form gave the operands the other way round.
 - `toshi/TTRB.cpp` (0x7F296ED8-0x7F297934), `toshi/TTSF.cpp`
   (0x7F297934-0x7F298148) and `game/Unk7F298148.cpp` (to 0x7F298260, a
   global 0xCC-byte object, `lbl_8012EF50`, nothing else uses) were

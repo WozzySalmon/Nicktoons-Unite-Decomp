@@ -10,7 +10,24 @@
 // base class's data, so the object is 0x18 bytes (fn_7F01476C, the TString8
 // version's destructor, stores the vtable lbl_80045DC0 there).
 class T2GenericDynamicVector {
+public:
+    // Out of line here (inline in OpenBarnyard), in src/toshi/T2DynamicVector.cpp.
+    T2GenericDynamicVector(T2Allocator *a_pAllocator, TINT a_iInitialSize, TINT a_iGrowSize, TINT a_iElementSize);
+    T2GenericDynamicVector(void *a_poElements, TINT a_iInitialSize, TINT a_iNumElements);
+
+    void Grow(TINT a_iNumElements, TINT a_iElementSize);
+    void Reallocate(TINT a_iNewSize, TINT a_iElementSize);
+    // Copies a_rOther's elements (reallocating when the sizes differ). The
+    // name is unknown.
+    void Copy(const T2GenericDynamicVector &a_rOther, TINT a_iElementSize) __asm__("fn_7F29A2E8");
+    // Opens a gap of a_iCount elements at a_iIndex (growing if needed). The
+    // name is unknown.
+    void InsertGap(TINT a_iIndex, TINT a_iCount, TINT a_iElementSize) __asm__("fn_7F29A3B4");
+
 protected:
+    // For the game's vectors whose constructor isn't decompiled yet.
+    T2GenericDynamicVector() {}
+
     T2Allocator *m_pAllocator; // 0x0
     TINT m_iGrowSize;          // 0x4
     TINT m_iNumElements;       // 0x8

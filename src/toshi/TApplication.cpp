@@ -2,8 +2,22 @@
 // application base class, as in OpenJPOG.
 
 #include "toshi/TApplication.h"
-#include "toshi/TKernelInterface.h"
+#include "toshi/THPTimer.h"
 #include "toshi/TMemory.h"
+
+// The kernel (include/toshi/TKernelInterface.h), with only what Execute
+// uses. Execute's loop matched only when no inline constructor comes before
+// it in the file (a class with one, even unused, makes GCC lay the loop out
+// another way), and the full header has some (TDList.h's, through TEvent.h).
+class TKernelInterface {
+public:
+    void Update();
+    THPTimer *GetSystemTimer() { return &m_oSysTimer; }
+
+    TUINT8 m_aUnk00[0x28];
+    THPTimer m_oSysTimer; // 0x28
+};
+extern TKernelInterface *g_pKernel __asm__("_t10TSingleton1Z16TKernelInterface.ms_pSingleton");
 
 // OpenJPOG's inline TApplication::IsDestroyed, as a static function: see the
 // note in TApplication.h. Execute's loop and OnUpdate's 0/1 only match when

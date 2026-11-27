@@ -124,13 +124,15 @@ public:
     TINT m_unk00[7];
     TFLOAT m_TotalTime; // 0x1C
 };
+// The kernel (TKernelInterface, include/toshi/TKernelInterface.h), with
+// only what AApplication uses.
 class TUnk8019606C {
 public:
     TINT m_unk00;
     TGenericEmitter m_oUnk04; // 0x4
     TScheduler *m_pUnk10;
 };
-extern TUnk8019606C *lbl_8019606C;
+extern TUnk8019606C *lbl_8019606C __asm__("_t10TSingleton1Z16TKernelInterface.ms_pSingleton");
 
 #define UNK_SINGLETON_STATICS(NAME, LABEL)                                \
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; } \

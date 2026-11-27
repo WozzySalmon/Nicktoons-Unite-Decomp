@@ -2745,12 +2745,31 @@ toshi/TVector3.cpp:
 	.rodata     start:0x800AE504 end:0x800AE540
 	.bss        start:0x8012F01C end:0x8012F0A0
 
-game/Unk7F298D20.cpp:
+toshi/TVector4.cpp:
 	.vmtext     start:0x7F298D20 end:0x7F29999C
 	.ctors      start:0x7F31517C end:0x7F315180
+	.rodata     start:0x800AE540 end:0x800AE598
+	.bss        start:0x8012F0A0 end:0x8012F110
 
-game/Unk7F29999C.cpp:
-	.vmtext     start:0x7F29999C end:0x7F29A5A8
+toshi/TKernelInterface.cpp:
+	.vmtext     start:0x7F29999C end:0x7F299E00
+	.rodata     start:0x800AE598 end:0x800AE5E8
+	.sdata      start:0x8019606C end:0x80196070
+
+game/Unk7F299E00.cpp:
+	.vmtext     start:0x7F299E00 end:0x7F299EC0
+	.rodata     start:0x800AE5E8 end:0x800AE5F4
+
+game/Unk7F299EC0.cpp:
+	.vmtext     start:0x7F299EC0 end:0x7F29A0DC
+	.rodata     start:0x800AE5F4 end:0x800AE600
+
+toshi/T2DynamicVector.cpp:
+	.vmtext     start:0x7F29A0DC end:0x7F29A52C
+	.rodata     start:0x800AE600 end:0x800AE610
+
+game/Unk7F29A52C.cpp:
+	.vmtext     start:0x7F29A52C end:0x7F29A5A8
 
 toshi/T2RedBlackTree.cpp:
 	.vmtext     start:0x7F29A5A8 end:0x7F29ACF0
