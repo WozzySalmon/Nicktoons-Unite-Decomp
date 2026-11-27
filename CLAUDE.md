@@ -297,6 +297,15 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   doubles) before the function, in function order. OnUpdate's events
   matched only as temporaries built by an inline constructor
   (`TTimer::Event`): field stores written out shared one `Throw` call.
+- `toshi/TScheduler.cpp` (0x7F2955DC-0x7F295EE8, between `toshi/TRandom.cpp`
+  and the rest of the old `game/Unk7F295128.cpp`) is OpenBarnyard's
+  TScheduler without the delta-time callback, then its template copy of
+  `TNodeTree<TTask>::DeleteRecurse`. 11 of 12 functions match;
+  `DeleteTaskAtomic` (asm name) differs in one register. Found there:
+  `x = a; if (x == b) x = TNULL;` where OpenBarnyard has `?:`; a small
+  struct (the tree's `Iterator`) stays on the stack; and the inline
+  `TNodeTree` code matched only with `Remove(T *, TBOOL)`, the pointer
+  overload, in `DeleteAll`.
 - `toshi/TApplication.cpp` (0x7F28E1AC-0x7F28E3DC, split from
   `game/Unk7F28DF4C.cpp`, linked) is OpenJPOG's TApplication without the
   console; the kernel is the global `lbl_8019606C`

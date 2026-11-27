@@ -115,18 +115,20 @@ public:
 extern TUnk7F2BA68C *lbl_80196140;
 
 // Used by AApplication::OnUpdate. Singletons are named after their instance pointer.
-class TUnk8019606C_10 {
+// The scheduler (include/toshi/TScheduler.h), declared here with only what
+// AApplication uses: the real header brings TTask and TNodeTree.
+class TScheduler {
 public:
-    void Unk7F295DE0() __asm__("fn_7F295DE0"); // fn_7F295DE0
-    void Unk7F29581C() __asm__("fn_7F29581C"); // fn_7F29581C
+    void Unk7F295DE0();
+    void DestroyAllTasks();
     TINT m_unk00[7];
-    TFLOAT m_fUnk1C;
+    TFLOAT m_TotalTime; // 0x1C
 };
 class TUnk8019606C {
 public:
     TINT m_unk00;
     TGenericEmitter m_oUnk04; // 0x4
-    TUnk8019606C_10 *m_pUnk10;
+    TScheduler *m_pUnk10;
 };
 extern TUnk8019606C *lbl_8019606C;
 
@@ -620,7 +622,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
         a_fDeltaTime = m_unk80;
     TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
     lbl_80196104->Unk7F2AF7D0(1);
-    m_fUnk84 = lbl_8019606C->m_pUnk10->m_fUnk1C;
+    m_fUnk84 = lbl_8019606C->m_pUnk10->m_TotalTime;
 
     if (TApplication::OnUpdate(a_fDeltaTime)) {
         if (!m_unk1C) {
@@ -782,7 +784,7 @@ TBOOL AApplication::OnDestroy()
             delete m_pUnk64;
             m_pUnk64 = TNULL;
         }
-        lbl_8019606C->m_pUnk10->Unk7F29581C();
+        lbl_8019606C->m_pUnk10->DestroyAllTasks();
         fn_7F2BA7F0();
         fn_7F263FA4();
         if (m_pUnk24) {

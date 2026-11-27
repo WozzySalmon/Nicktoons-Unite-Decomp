@@ -34,7 +34,43 @@ public:
         T *m_Child;           // 0x10
     };
 
+    // Walks a ring of siblings once, from a_pNode. GCC 2.95 keeps such a
+    // small struct on the stack (TScheduler::DestroyTaskRecurse).
+    class Iterator {
+    public:
+        Iterator(T *a_pNode) : m_pNode(a_pNode), m_pFirst(TNULL) { m_pFirst = m_pNode; }
+
+        T *Get() const { return m_pNode; }
+        void Next()
+        {
+            if (m_pNode) {
+                m_pNode = m_pNode->Next();
+                if (m_pNode == m_pFirst)
+                    m_pNode = TNULL;
+            }
+        }
+
+        T *m_pNode;  // 0x0
+        T *m_pFirst; // 0x4
+    };
+
+    TNodeTree() { m_Count = 0; }
+    ~TNodeTree() { DeleteAll(); }
+
     T *GetRoot() { return (T *)(&m_Root); }
+    T *ChildOfRoot() const { return m_Root.Child(); }
+
+    // Deletes the node, its siblings after it and all their children.
+    void DeleteRecurse(T *node);
+
+    void DeleteAll()
+    {
+        while (GetRoot()->Child() != TNULL) {
+            T *node = GetRoot()->Child();
+            Remove(node, TFALSE);
+            DeleteRecurse(node);
+        }
+    }
 
     // Inserts the node as the last child of a_pParentNode.
     void Insert(T *a_pParentNode, T *a_pSourceNode)
@@ -92,5 +128,22 @@ public:
     TNode m_Root;  // 0x0
     TINT m_Count;  // 0x14
 };
+
+// Defined outside the class: with -frepo the out-of-line copy then comes
+// after the unit's own functions (toshi/TScheduler.cpp has it).
+template <class T>
+inline void TNodeTree<T>::DeleteRecurse(T *node)
+{
+    while (node != TNULL) {
+        T *next = node->Next();
+        if (next == node)
+            next = TNULL;
+        if (node->Child() != TNULL)
+            DeleteRecurse(node->Child());
+        Remove(*node);
+        delete node;
+        node = next;
+    }
+}
 
 #endif

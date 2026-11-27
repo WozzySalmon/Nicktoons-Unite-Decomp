@@ -375,6 +375,7 @@ config.libs = [
             Object(Matching, "toshi/T2RedBlackTree.cpp"),
             Object(Matching, "toshi/TPString16.cpp"),
             Object(Matching, "toshi/TPString8.cpp"),
+            Object(NonMatching, "toshi/TScheduler.cpp"),
             Object(NonMatching, "toshi/TString.cpp"),
             Object(Matching, "toshi/TTask.cpp"),
             Object(NonMatching, "toshi/TTimer.cpp"),
