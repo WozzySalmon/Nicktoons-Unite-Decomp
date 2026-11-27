@@ -2687,10 +2687,12 @@ toshi/TMemory.cpp:
 	.ctors      start:0x7F315184 end:0x7F315188
 	.rodata     start:0x800AE830 end:0x800AEAD8
 
-game/Unk7F29D968.cpp:
+toshi/TPString16.cpp:
 	.vmtext     start:0x7F29D968 end:0x7F29E2B4
 	.ctors      start:0x7F315188 end:0x7F31518C
 	.dtors      start:0x7F315A14 end:0x7F315A18
+	.rodata     start:0x800AEAD8 end:0x800AEB1C
+	.bss        start:0x8012F120 end:0x8012F144
 
 toshi/TPString8.cpp:
 	.vmtext     start:0x7F29E2B4 end:0x7F29F0EC

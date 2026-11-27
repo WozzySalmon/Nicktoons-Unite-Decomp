@@ -78,7 +78,7 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    linker resolves a missing symbol to 0 without an error). Linked units:
    `game/Unk7F2847A4.cpp`, `game/ANavigatingComponent.cpp`,
    `game/AParticleEmitStrategy.cpp`, `game/ARandom.cpp`, `toshi/TObject.cpp`,
-   `toshi/TPString8.cpp`.
+   `toshi/TPString8.cpp`, `toshi/TPString16.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
    - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`
@@ -258,6 +258,20 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   - `x ? a : b` can compile with the branches mirrored; try the inverse
     test (`iCmp > 0 ? left : right`). GCC also merges identical tails of
     two branches (cross-jumping): write the shared statements in each.
+- `toshi/TPString16.cpp` (0x7F29D968-0x7F29E2B4, was `game/Unk7F29D968.cpp`)
+  is the 16-bit pooled strings, linked. Found there:
+  - ProDG's `wchar_t` has 4 bytes and there is no `-fshort-wchar`, but the
+    game's 16-bit strings have 2-byte characters. Write them as narrow
+    literals with a 0 byte before each character,
+    `TS16_LITERAL("\000%\000d\000")` (`include/toshi/TPString16.h`). A
+    `static const TWCHAR[]` array gives the same bytes, but arrays come after
+    every literal in `.rodata`.
+  - A `TBOOL` test written as its own statement frees its temporaries' stack
+    slots for the rest of the `if` (`Create`); the same test inside the `if`
+    keeps them.
+  - A header that includes `<new>` (`T2RedBlackTree.h`, so `T2Map.h` and the
+    pool headers) adds `"bad_alloc"` to the `.rodata` of every unit that
+    includes it: AApplication declares what it needs from them itself.
 - `toshi/TString.cpp` (0x7F29F0EC-0x7F2A178C): 99 of 103 functions match
   (the file's top comment lists the four that don't). Found there:
   - The SDK's low-memory globals are symbols placed at fixed addresses

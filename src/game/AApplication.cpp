@@ -330,9 +330,17 @@ public:
     void Unk7F29F190() __asm__("InitialiseStatic__15TPString8StaticP13TPString8Pool");
     TINT m_unk00[0x30 / 4];
 };
+// Only the free list (toshi/TPString16.h would bring in <new>, whose
+// "bad_alloc" string would move this unit's .rodata).
+class TPooledString16 {
+public:
+    static TFreeList ms_oFreeList;
+};
+
 class TUnk7F29DA70 { // 0x1C bytes
 public:
-    TUnk7F29DA70(TUnk800E86DC *a_pUnk) __asm__("fn_7F29DA70");
+    // TPString16Pool (toshi/TPString16.h).
+    TUnk7F29DA70(TUnk800E86DC *a_pUnk) __asm__("__14TPString16PoolP11T2Allocator");
     TINT m_unk00[0x1C / 4];
 };
 class TUnk80196050 { // Toshi's TUtil?
@@ -346,7 +354,6 @@ extern TUnk80196050 *lbl_80196050;
 // Used by AApplication::CreateUnk5A60: three free lists grown to 0x40 items
 // (the third is TPooledString8's).
 extern TFreeList lbl_8012E274;
-extern TFreeList lbl_8012F120;
 extern "C" void fn_7F062634(void);
 
 AApplication g_oTheApp;
@@ -848,7 +855,7 @@ TBOOL AApplication::CreateUnk59C4()
 TBOOL AApplication::CreateUnk5A60()
 {
     lbl_8012E274.SetCapacity(0x40);
-    lbl_8012F120.SetCapacity(0x40);
+    TPooledString16::ms_oFreeList.SetCapacity(0x40);
     TPooledString8::ms_oFreeList.SetCapacity(0x40);
     fn_7F062634();
     return TTRUE;
