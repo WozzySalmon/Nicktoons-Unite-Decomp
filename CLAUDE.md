@@ -93,7 +93,8 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    `toshi/TFileStream.cpp`, `toshi/TFileManager_GC.cpp`, `toshi/Unk7F2A178C.cpp`,
    `toshi/Unk7F2A1950.cpp`, `toshi/TManagedModel.cpp`,
    `toshi/TIndexFactoryResourceInterface.cpp`,
-   `toshi/TIndexPoolResourceInterface.cpp`.
+   `toshi/TIndexPoolResourceInterface.cpp`, `toshi/TRenderContext.cpp`,
+   `toshi/TResource.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
    - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`
@@ -604,6 +605,29 @@ GCC 2.95 (ProDG) C++ rules seen so far:
     TString16's "free with the allocator or TFree" is written out at each
     use (`TSTRING16_FREE`), because the original loads the pointer in
     each branch.
+- The old `game/Unk7F2A4DB4.cpp` held three files: `toshi/TModel.cpp`
+  (0x7F2A4DB4-0x7F2A5C84, NonMatching: all but `LoadTRB()` match, which
+  differs in the registers of the collision group's address),
+  `toshi/TRenderContext.cpp` and `toshi/TResource.cpp` (both linked).
+  Found there:
+  - Inline virtual functions defined in the class body came out in the
+    wrong order after the static initialiser (`~TNullResource`, then
+    `TResource::Invalidate`); an `inline` definition at the end of the
+    .cpp gave the original's order.
+  - TRenderContext's accessors are inline, so they would be emitted in
+    TRenderContext.cpp (see TApplication above): the header hides them
+    from that file with `#ifndef TOSHI_TRENDERCONTEXT_CPP`.
+  - A loop over a member array compiled to the original's signed compare
+    (`cmpw`) and forward counter only as
+    `do { ...; pIn++; } while ((TINT)pIn <= (TINT)&arr[N - 1]);`.
+  - `new T[n]` calls `__builtin_vec_new` unless `operator new[]` is
+    declared: `include/toshi/TMemory.h` has inline `new[]`/`delete[]`.
+  - T2DynamicVector template copies for element types defined in the unit
+    are written as ordinary members with asm names (the template names
+    need the real type names). `Erase` matched only with the two indices
+    copied into locals first, as in OpenBarnyard; a `TPString8` member set
+    to null needs `strName(TNULL)` in the initialiser list, not a store in
+    the body.
 - The scheduler reorders independent stores, so the source order of a run of
   stores isn't the emitted order; try orders (a small script that permutes
   lines and runs fncmp -q finds it fast). A store that is overwritten later

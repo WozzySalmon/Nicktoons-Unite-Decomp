@@ -139,4 +139,15 @@ inline void operator delete(void *a_pMem)
     TFree(a_pMem);
 }
 
+// And the array forms (TModel::LoadTRB and ~TModel).
+inline void *operator new[](TUINT a_uiSize)
+{
+    return TMalloc(a_uiSize, TNULL, TNULL, -1);
+}
+
+inline void operator delete[](void *a_pMem)
+{
+    TFree(a_pMem);
+}
+
 #endif

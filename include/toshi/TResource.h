@@ -2,27 +2,53 @@
 #define TOSHI_TRESOURCE_H
 
 #include "toshi/TObject.h"
+#include "toshi/TNodeTree.h"
 
-// Toshi's render resource (OpenBarnyard's TResource), with only what the
-// classes derived from it here need. Its code is in game/Unk7F2A4DB4.cpp,
-// not decompiled yet: the functions keep their address names. It has five
-// of OpenBarnyard's seven virtual functions; the names are OpenBarnyard's,
-// matched by the slots the derived classes call (Create from their Create,
-// OnDestroy from TIndexPoolResourceInterface's).
-class TResource : public TObject {
+class TRenderInterface;
+
+// Toshi's render resource (0x2C bytes), as in OpenBarnyard: a TObject in the
+// renderer's resource tree. Unlike OpenBarnyard's, it doesn't keep its
+// renderer (GetRenderer returns the renderer's singleton) and has five of
+// its seven virtual functions (no TryInvalidate/TryValidate). The code is
+// in src/toshi/TResource.cpp.
+class TResource : public TObject, public TNodeTree<TResource>::TNode {
+    TDECLARE_CLASS();
+
 public:
-    TResource() __asm__("fn_7F2A65D4");
+    enum {
+        STATE_VALID = 1 << 0,
+        STATE_CREATED = 1 << 1,
+        STATE_DYING = 1 << 2,
+        STATE_EXTERNAL = 1 << 3,
+        STATE_DEAD = 1 << 4,
+        STATE_SCENEOBJECT = 1 << 5,
+    };
+
+    enum { MAXNAMELEN = 14 };
+
+    TResource();
     virtual ~TResource();
 
-    virtual TBOOL Create() __asm__("fn_7F2A6674");
-    virtual TBOOL Validate() __asm__("fn_7F2A66A0");
-    virtual void Invalidate() __asm__("fn_7F2A68C4");
-    virtual void DestroyResource() __asm__("fn_7F2A676C");
-    virtual void OnDestroy() __asm__("fn_7F2A668C");
+    virtual TBOOL Create();
+    virtual TBOOL Validate();
+    virtual void Invalidate();
+    virtual void DestroyResource();
+    virtual void OnDestroy();
 
-    static TClass ms_oClass;
+    TRenderInterface *GetRenderer() const;
+    void SetName(const TCHAR *a_szName);
 
-    TUINT8 m_aUnk04[0x28]; // 0x4
+    TCHAR m_szName[MAXNAMELEN + 1]; // 0x18
+    TUINT8 m_eState;                // 0x27
+    TUINT32 m_uiUId;                // 0x28
+};
+
+// A resource that does nothing (as in OpenBarnyard).
+class TNullResource : public TResource {
+    TDECLARE_CLASS();
+
+public:
+    virtual ~TNullResource() {}
 };
 
 #endif

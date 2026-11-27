@@ -7,6 +7,10 @@
 // OpenToshi. The code is in src/toshi/TPlane.cpp.
 class TPlane {
 public:
+    // Empty, but it makes arrays of planes run a constructor loop
+    // (TRenderContext's constructor has four empty ones).
+    TPlane() {}
+
     // Sets the plane through three points (the normal is
     // counter-clockwise). The file has two copies of this code; neither
     // returns this, so neither is a constructor. Which one is the Set that

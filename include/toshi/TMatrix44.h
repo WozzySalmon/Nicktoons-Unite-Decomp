@@ -3,6 +3,7 @@
 
 #include "toshi/Defines.h"
 
+class TPlane;
 class TQuaternion;
 class TVector3;
 
@@ -20,6 +21,11 @@ public:
     void SetFromQuaternion(const TQuaternion &a_rcQuat) __asm__("fn_7F293AD0");
     // Inverts a matrix without scale in place (TCameraObject::Render).
     void InvertOrthogonal() __asm__("fn_7F292DCC");
+    // this = the inverse of a_rcMatrix, which has no scale.
+    void InvertOrthogonal(const TMatrix44 &a_rcMatrix) __asm__("fn_7F292B58");
+    // a_rOut = a_rcPlane transformed by a_rcMatrix (no scale).
+    static void TransformPlaneOrthogonal(TPlane &a_rOut, const TMatrix44 &a_rcMatrix, const TPlane &a_rcPlane)
+        __asm__("fn_7F293844");
     // a_rOut = a_rcMatrix * a_rcVector (OpenBarnyard's).
     static void TransformVector(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector)
         __asm__("fn_7F2934D4");

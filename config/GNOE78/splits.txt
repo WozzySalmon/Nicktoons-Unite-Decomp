@@ -2894,10 +2894,20 @@ toshi/TIndexPoolResourceInterface.cpp:
 	.rodata     start:0x800AEEF8 end:0x800AEFD0
 	.bss        start:0x80133180 end:0x801331B0
 
-game/Unk7F2A4DB4.cpp:
-	.vmtext     start:0x7F2A4DB4 end:0x7F2A692C
+toshi/TModel.cpp:
+	.vmtext     start:0x7F2A4DB4 end:0x7F2A5C84
+	.rodata     start:0x800AEFD0 end:0x800AF098
+
+toshi/TRenderContext.cpp:
+	.vmtext     start:0x7F2A5C84 end:0x7F2A64BC
+	.rodata     start:0x800AF098 end:0x800AF148
+
+toshi/TResource.cpp:
+	.vmtext     start:0x7F2A64BC end:0x7F2A692C
 	.ctors      start:0x7F3151A0 end:0x7F3151A4
 	.dtors      start:0x7F315A28 end:0x7F315A2C
+	.rodata     start:0x800AF148 end:0x800AF258
+	.bss        start:0x801331B0 end:0x80133210
 
 game/Unk7F2A692C.cpp:
 	.vmtext     start:0x7F2A692C end:0x7F2A6EC8

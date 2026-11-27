@@ -88,7 +88,7 @@ TBOOL TUnk7F2A40E0::RenderIfVisible()
 
     TTransformObject *pTransform = &m_TransformObject;
     TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
-    TFLOAT *pBounding = m_pModelInstance->GetModel()->m_aBoundingSphere;
+    TFLOAT *pBounding = m_pModelInstance->GetModel()->m_LODs[0].m_aBoundingSphere;
     TUINT32 uiOldClipFlags = pContext->m_uiClipFlags;
     TINT iClipFlags = uiOldClipFlags;
 
@@ -160,10 +160,10 @@ TBOOL TUnk7F2A40E0::RenderIfVisible()
 
     if (fDistance >= s_fContextFade1End) {
         pContext->m_eFlags &= ~0x400;
-        pContext->m_fUnk17C = 0.0f;
+        pContext->m_vUnk170.w = 0.0f;
     } else {
         pContext->m_eFlags |= 0x400;
-        pContext->m_fUnk17C = (fDistance <= s_fContextFade1Start)
+        pContext->m_vUnk170.w = (fDistance <= s_fContextFade1Start)
                                   ? 1.0f
                                   : 1.0f - (fDistance - s_fContextFade1Start) /
                                                (s_fContextFade1End - s_fContextFade1Start);

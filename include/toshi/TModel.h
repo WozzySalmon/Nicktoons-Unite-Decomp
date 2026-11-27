@@ -1,46 +1,211 @@
 #ifndef TOSHI_TMODEL_H
 #define TOSHI_TMODEL_H
 
-#include "toshi/Defines.h"
+#include "toshi/TObject.h"
+#include "toshi/T2DynamicVector.h"
+#include "toshi/TPString8.h"
+#include "toshi/T2GlobalAllocator.h"
 
+class TFile;
 class TModelInstance;
+class TSkeleton;
+class TSkeletonInstance;
+class TTRB;
+struct TTMD;
 
-// A loaded model (OpenBarnyard's TModel), with only what the scene objects
-// and TManagedModel use. Its vtable pointer is at 0xDC. The code is in
-// game/Unk7F2A4DB4.cpp, not decompiled yet: the functions keep their address
-// names.
-class TModel {
+// The global allocator object, in toshi/TMemory.cpp.
+extern T2GlobalAllocator lbl_80197624;
+
+// A mesh of a model, with only the slot TModelInstance::Render calls.
+class TMesh : public TObject {
 public:
-    TModelInstance *CreateInstance() __asm__("fn_7F2A566C");
-
-    TUINT8 m_aUnk00[8];         // 0x0
-    TINT m_iNumLODs;            // 0x8
-    TUINT8 m_aUnk0C[0x14];      // 0xC
-    TFLOAT m_aBoundingSphere[4]; // 0x20: the first LOD's (centre, radius)
-    TUINT8 m_aUnk30[0x90];      // 0x30
-    TFLOAT m_aLODDistances[7];  // 0xC0: LOD i + 1 is used beyond distance i
-    // 0xDC: the vtable pointer.
-
-    virtual void Unk00();
-    virtual void Unk01();
-    // Called by TManagedModel::Destroy; the name is unknown.
-    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Render(); // 0x38
 };
 
-// One instance of a model (OpenToshi's TModelInstance), with only what the
-// scene objects use.
+// A model's collision mesh (0x28 bytes), as in OpenBarnyard. Its vectors
+// have no virtual destructor, and their template copies are written out as
+// ordinary functions at the end of src/toshi/TModel.cpp (address names).
+class TModelCollisionData {
+public:
+    // A pair of 16-bit values (OpenBarnyard: nothing reads them).
+    struct S1 {
+        S1() {}
+        ~S1() {}
+
+        TUINT16 uiUnk1; // 0x0
+        TUINT16 uiUnk2; // 0x2
+    };
+
+    class S1Vector : public T2GenericDynamicVector {
+    public:
+        S1Vector() : T2GenericDynamicVector(&lbl_80197624, 0x40, 0x40, sizeof(S1)) {}
+        ~S1Vector()
+        {
+            Clear();
+            if (m_pAllocator)
+                Reallocate(0, sizeof(S1));
+            else
+                m_poElements = TNULL;
+        }
+
+        // T2DynamicVector<T>::Clear for an element without a destructor,
+        // the copy in AApplication.
+        void Clear() __asm__("fn_7F0061DC");
+        struct Iterator {
+            Iterator(TINT a_iIndex, S1Vector *a_pVector) : m_iIndex(a_iIndex), m_pVector(a_pVector) {}
+            Iterator(const Iterator &a_rOther) : m_iIndex(a_rOther.m_iIndex), m_pVector(a_rOther.m_pVector) {}
+            TINT m_iIndex;
+            S1Vector *m_pVector;
+        };
+
+        Iterator Erase(Iterator a_itFrom, Iterator a_itTo) __asm__("fn_7F2A5B50");
+        void SetSize(TINT a_iNewSize) __asm__("fn_7F2A5BEC");
+        S1 &operator[](TINT a_iIndex) { return *(S1 *)(a_iIndex * sizeof(S1) + (TUINT)m_poElements); }
+    };
+
+    // One collision group (0x24 bytes).
+    struct CollGroup {
+        CollGroup() : strName(TNULL), uiUnk1(0), uiNumFaces(0), uiUnk3(0) {}
+
+        TPString8 strName;  // 0x0
+        TUINT32 uiUnk1;     // 0x4
+        TUINT32 uiNumFaces; // 0x8
+        S1Vector vecS1;     // 0xC
+        TUINT32 uiUnk3;     // 0x20
+    };
+
+    class CollGroupVector : public T2GenericDynamicVector {
+    public:
+        CollGroupVector() : T2GenericDynamicVector(&lbl_80197624, 0x40, 0x40, sizeof(CollGroup)) {}
+        ~CollGroupVector()
+        {
+            Clear();
+            if (m_pAllocator)
+                Reallocate(0, sizeof(CollGroup));
+            else
+                m_poElements = TNULL;
+        }
+
+        void Clear() __asm__("fn_7F2A58AC");
+        // T2DynamicVector<T>::Size, a copy in AApplication.
+        TINT Size() const __asm__("fn_7F0061FC");
+        struct Iterator {
+            Iterator(TINT a_iIndex, CollGroupVector *a_pVector) : m_iIndex(a_iIndex), m_pVector(a_pVector) {}
+            Iterator(const Iterator &a_rOther) : m_iIndex(a_rOther.m_iIndex), m_pVector(a_rOther.m_pVector) {}
+            TINT m_iIndex;
+            CollGroupVector *m_pVector;
+        };
+
+        Iterator Erase(Iterator a_itFrom, Iterator a_itTo) __asm__("fn_7F2A596C");
+        void SetSize(TINT a_iNewSize) __asm__("fn_7F2A5A78");
+        // The offset comes first in the original's adds.
+        CollGroup &operator[](TINT a_iIndex) { return *(CollGroup *)(a_iIndex * sizeof(CollGroup) + (TUINT)m_poElements); }
+    };
+
+    TModelCollisionData() __asm__("fn_7F2A4DB4");
+    ~TModelCollisionData();
+
+    // Frees the vertices and indices and clears the groups.
+    void Unk7F2A4E7C() __asm__("fn_7F2A4E7C");
+    // The group that a_iFace is in (OpenBarnyard's?).
+    TINT Unk7F2A4EE0(TINT a_iFace) __asm__("fn_7F2A4EE0");
+    // The three vertices of a triangle.
+    void Unk7F2A4F5C(TINT a_iTriangle, void **a_ppVertices) __asm__("fn_7F2A4F5C");
+
+    TINT m_iBoneID;              // 0x0
+    TUINT8 *m_pVertices;         // 0x4: 0xC bytes each
+    TUINT32 m_uiNumVertices;     // 0x8
+    TUINT16 *m_pIndices;         // 0xC: three per triangle
+    TUINT32 m_uiNumIndices;      // 0x10
+    CollGroupVector m_vecCollGroups; // 0x14
+};
+
+// One level of detail (0x20 bytes).
+struct TModelLOD {
+    TModelLOD()
+    {
+        m_aBoundingSphere[0] = 0.0f;
+        m_aBoundingSphere[1] = 0.0f;
+        m_aBoundingSphere[2] = 0.0f;
+        m_aBoundingSphere[3] = 0.0f;
+        iNumMeshes = 0;
+        ppMeshes = TNULL;
+    }
+
+    TFLOAT m_aBoundingSphere[4]; // 0x0: the centre and the radius
+    TINT iNumMeshes;             // 0x10
+    TMesh **ppMeshes;            // 0x14
+    TUINT8 m_aUnk18[8];          // 0x18
+};
+
+// A loaded model (0xE0 bytes), as in OpenBarnyard's TModel without the
+// asset files. The code is in src/toshi/TModel.cpp.
+class TModel {
+public:
+    enum { MAX_NUM_LODS = 5 };
+    enum { FLAGS_CREATED = 1 << 0, FLAGS_LOADED = 1 << 1 };
+
+    typedef TBOOL (*t_ModelLoaderTRBCallback)(TTRB *a_pTRB, TModel *a_pModel);
+
+    TModel();
+    virtual TBOOL Create(TTMD *a_pTMD, TBOOL a_bLoad) = 0;
+    virtual TBOOL Create(const TCHAR *a_szFileName, TBOOL a_bLoad) = 0;
+    virtual void Delete() = 0;
+    virtual TBOOL LoadFromFile(const TCHAR *a_szFileName) = 0;
+    virtual void Unload() = 0;
+    virtual ~TModel();
+    virtual TBOOL GetUnknownFlag() = 0;
+
+    // Reads the file with LoadTRB(TFile *) (the names are unknown).
+    TBOOL Unk7F2A514C(TFile *a_pFile) __asm__("fn_7F2A514C");
+    TBOOL Unk7F2A516C(const TCHAR *a_szFileName) __asm__("fn_7F2A516C");
+    TBOOL LoadTRB(const TCHAR *a_szFileName);
+    TBOOL LoadTRB(TFile *a_pFile);
+    TBOOL LoadTRB(TTRB *a_pTRB);
+    TBOOL LoadTRB();
+    TModelInstance *CreateInstance();
+
+    static t_ModelLoaderTRBCallback ms_cbModelLoaderTRB __asm__("lbl_801960D8");
+
+    TUINT32 m_eFlags;                          // 0x0
+    TINT m_iNumInstances;                      // 0x4
+    TINT m_iNumLODs;                           // 0x8
+    TFLOAT m_fUnk0C;                           // 0xC
+    TSkeleton *m_pSkeleton;                    // 0x10
+    TUINT8 m_aUnk14[0xC];                      // 0x14
+    TModelLOD m_LODs[MAX_NUM_LODS];            // 0x20
+    TFLOAT m_aLODDistances[4];                 // 0xC0: LOD i + 1 is used beyond distance i
+    TINT m_iNumCollisionMeshes;                // 0xD0
+    TModelCollisionData *m_pCollisionMeshes;   // 0xD4
+    TTRB *m_pTRB;                              // 0xD8
+    // 0xDC: the vtable pointer.
+};
+
+// One instance of a model (0x18 bytes), as in OpenBarnyard.
 class TModelInstance {
 public:
-    void Delete() __asm__("fn_7F2A5748");
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F2A57B4");
-    void Render() __asm__("fn_7F2A57D8");
+    typedef void (*t_PreRenderCB)(TModelInstance *a_pInstance);
+    typedef void (*t_CustomRenderCB)(TModelInstance *a_pInstance, void *a_pUserData);
+
+    TModelInstance(TModel *a_pModel);
+    ~TModelInstance();
+
+    void Delete();
+    void Update(TFLOAT a_fDeltaTime);
+    void Render();
 
     TModel *GetModel() const { return m_pModel; }
     void SetLOD(TINT a_iLOD) { m_iCurrentLOD = a_iLOD; }
 
-    TModel *m_pModel;      // 0x0
-    TUINT8 m_aUnk04[0x10]; // 0x4
-    TINT m_iCurrentLOD;    // 0x14
+    TModel *m_pModel;                       // 0x0
+    TSkeletonInstance *m_pSkeletonInstance; // 0x4
+    t_PreRenderCB m_fnPreRenderCb;          // 0x8
+    t_CustomRenderCB m_fnCustomRenderCb;    // 0xC
+    void *m_pCustomRenderCbUserData;        // 0x10
+    TINT m_iCurrentLOD;                     // 0x14
 };
 
 #endif

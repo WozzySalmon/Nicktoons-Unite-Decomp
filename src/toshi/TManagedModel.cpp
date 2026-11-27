@@ -58,7 +58,7 @@ TBOOL TManagedModel::SetModel(TModel *a_pModel)
 void TManagedModel::Destroy()
 {
     if (m_pModel) {
-        m_pModel->Unk02();
+        m_pModel->Delete();
         m_pModel = TNULL;
     }
 }
