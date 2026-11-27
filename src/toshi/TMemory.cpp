@@ -9,9 +9,8 @@
 #include "toshi/TMemory.h"
 #include "toshi/TMutex.h"
 #include "toshi/TStringManager.h"
+#include "toshi/TUtil.h"
 
-// TUtil::MemSet in OpenBarnyard: memset.
-extern "C" void *fn_7F29842C(void *a_pMem, TINT a_iValue, TUINT a_uiSize);
 // The OS heap functions (Nintendo SDK): OSAllocFromHeap, OSFreeToHeap, OSCheckHeap.
 extern "C" void *fn_80014E30(TINT a_iHeap, TUINT a_uiSize);
 extern "C" void fn_80014F2C(TINT a_iHeap, void *a_pMem);
@@ -38,7 +37,7 @@ TMemory::TMemory()
         m_aBlockSlots[i].m_pPtr = TNULL;
         m_FreeBlocks.InsertTail(&m_aBlockSlots[i]);
     }
-    fn_7F29842C(m_auiUnk248, 0, sizeof(m_auiUnk248));
+    TUtil::MemSet(m_auiUnk248, 0, sizeof(m_auiUnk248));
     m_bFlag1 = TFALSE;
     m_bFlag2 = TTRUE;
 }
@@ -103,7 +102,7 @@ void *TMemory::SysAllocClear(TUINT a_uiSize)
 {
     void *pMem = SysAlloc(a_uiSize);
     if (pMem)
-        fn_7F29842C(pMem, 0, a_uiSize);
+        TUtil::MemSet(pMem, 0, a_uiSize);
     return pMem;
 }
 

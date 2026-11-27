@@ -1132,8 +1132,13 @@ def generate_build_ninja(
                 if renames:
                     build_rule = "prodg_rename"
                     build_implcit = [*ngccc_implicit, binutils_implicit or objcopy]
+                    # Functions marked TSTRIPPED (include/toshi/Defines.h) are
+                    # compiled into .stripped, which is removed here: the
+                    # original linker left out functions nothing calls, but
+                    # their constants and strings stayed in .rodata.
                     variables["objcopy_flags"] = " ".join(
-                        f"--rename-section {old}={new}" for old, new in renames.items()
+                        [f"--rename-section {old}={new}" for old, new in renames.items()]
+                        + ["--remove-section .stripped"]
                     )
             elif obj.options["shift_jis"] and obj.options["extab_padding"] is not None:
                 build_rule = "mwcc_sjis_extab"

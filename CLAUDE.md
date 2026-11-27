@@ -83,7 +83,8 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    `toshi/TDebug.cpp`, `toshi/TDList.cpp`, `toshi/TEvent.cpp`,
    `game/Unk7F28E5DC.cpp`, `toshi/TTask.cpp`, `toshi/TMutexLock.cpp`,
    `toshi/TRandom.cpp`, `toshi/TStringManager.cpp`, `toshi/TTRB.cpp`,
-   `toshi/TTSF.cpp`, `game/Unk7F298148.cpp`.
+   `toshi/TTSF.cpp`, `game/Unk7F298148.cpp`, `toshi/TUtil.cpp`,
+   `toshi/TVector2.cpp`, `toshi/TVector3.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
    - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`
@@ -307,6 +308,40 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   struct (the tree's `Iterator`) stays on the stack; and the inline
   `TNodeTree` code matched only with `Remove(T *, TBOOL)`, the pointer
   overload, in `DeleteAll`.
+- The original was linked with SN ngcld's `--strip-unused`: functions that
+  nothing calls are missing from the game, but their float constants and
+  strings are still in their file's `.rodata` (TVector2 and TVector3 have
+  constants that no function uses; TUtil has `"Changing log file."`,
+  OpenBarnyard's `LogSet`). Strings come from a never-emitted inline
+  function, but float constants only come with compiled code. Declare such
+  a function `TSTRIPPED` (`include/toshi/Defines.h`): it is compiled into
+  the section `.stripped`, which `tools/project.py` removes after the
+  compile, so only its constants are left, in the right place. What it did
+  can't be seen; any code with the same constants in the same order
+  (dedup'd per function, in order of first use) is as good. The stripping
+  can't be switched on in our link: `--strip-unused` changes the whole
+  binary. `toshi/TTimer.cpp`'s extra 16 zero bytes may be the same thing.
+- `toshi/TUtil.cpp` (0x7F298260-0x7F29869C), `toshi/TVector2.cpp` (to
+  0x7F29890C) and `toshi/TVector3.cpp` (to 0x7F298D20) were
+  `game/Unk7F298260.cpp` and `game/Unk7F29890C.cpp`; all linked. TUtil is
+  OpenBarnyard's without the log file (`LogInitialise` sets both log files
+  to TNULL), with `TSingleton<TUtil>` as its base (4 bytes at 0). Found
+  there:
+  - An uninitialised static array member (`TUtil::s_aiCRC32LUT`) is a
+    common symbol, so the linker puts it at the end of `.bss`, away from
+    its unit; it needs no `.bss` range.
+  - `TUtil::MemSet` must return `void *` (`return memset(...)`): with
+    `void`, its callers (`TMemory.cpp`, `game/Unk7F298148.cpp`) schedule
+    their argument setup differently.
+  - A struct built for a call (`TUtil::LogEvent`) matched only as a plain
+    struct filled in field by field: with an inline constructor, the
+    first store goes through a register holding the struct's address.
+  - The CRC polynomial is kept in a register for the whole loop only when
+    it is a local variable (`TUINT32 uiPoly = 0xEDB88320`).
+  - TVector2's and TVector3's `Set` must be defined before the
+    constructor that uses it: otherwise the static initialiser calls an
+    out-of-line copy. Rotate and Abs matched only with separate
+    statements in the original's order (`fNewX = ...; y = ...; x = fNewX;`).
 - `toshi/TTRB.cpp` (0x7F296ED8-0x7F297934), `toshi/TTSF.cpp`
   (0x7F297934-0x7F298148) and `game/Unk7F298148.cpp` (to 0x7F298260, a
   global 0xCC-byte object, `lbl_8012EF50`, nothing else uses) were

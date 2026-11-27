@@ -2726,13 +2726,22 @@ game/Unk7F298148.cpp:
 	.rodata     start:0x800AE490 end:0x800AE49C
 	.bss        start:0x8012EF50 end:0x8012F01C
 
-game/Unk7F298260.cpp:
-	.vmtext     start:0x7F298260 end:0x7F29890C
-	.ctors      start:0x7F315174 end:0x7F315178
+toshi/TUtil.cpp:
+	.vmtext     start:0x7F298260 end:0x7F29869C
+	.rodata     start:0x800AE49C end:0x800AE4CC
+	.sdata      start:0x80196068 end:0x8019606C
 
-game/Unk7F29890C.cpp:
+toshi/TVector2.cpp:
+	.vmtext     start:0x7F29869C end:0x7F29890C
+	.ctors      start:0x7F315174 end:0x7F315178
+	.rodata     start:0x800AE4CC end:0x800AE504
+	.sbss       start:0x801975FC end:0x80197624
+
+toshi/TVector3.cpp:
 	.vmtext     start:0x7F29890C end:0x7F298D20
 	.ctors      start:0x7F315178 end:0x7F31517C
+	.rodata     start:0x800AE504 end:0x800AE540
+	.bss        start:0x8012F01C end:0x8012F0A0
 
 game/Unk7F298D20.cpp:
 	.vmtext     start:0x7F298D20 end:0x7F29999C

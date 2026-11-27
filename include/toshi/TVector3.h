@@ -1,0 +1,63 @@
+#ifndef TOSHI_TVECTOR3_H
+#define TOSHI_TVECTOR3_H
+
+#include "toshi/Defines.h"
+
+// Toshi's 3D vector (as in OpenBarnyard). The code is in
+// src/toshi/TVector3.cpp.
+class TVector3 {
+public:
+    // Defined first: GCC 2.95 doesn't inline a member function into an
+    // inline function defined before it in the class.
+    void Set(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
+    {
+        x = a_fX;
+        y = a_fY;
+        z = a_fZ;
+    }
+
+    TVector3() {}
+    TVector3(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) { Set(a_fX, a_fY, a_fZ); }
+
+    TFLOAT MagnitudeSq() const { return x * x + y * y + z * z; }
+
+    // The game has no copy of the TSTRIPPED functions (see Defines.h): only
+    // their constants are in the file's .rodata (1.0f before Normalize's
+    // constants; 0.0f, 1.0f, then 1.0f between them and
+    // GetAngleBetweenVector's; 0.0f after those). Where one of
+    // OpenBarnyard's functions gives the same constants it is used;
+    // IsNormalised and IsZero are made up.
+    void Abs(const TVector3 &a_rcVec);
+    TFLOAT Magnitude() const;
+    static TFLOAT Distance(const TVector3 &a_rcVec1, const TVector3 &a_rcVec2);
+    void Divide(TFLOAT a_fScalar) TSTRIPPED;
+    void Normalize();
+    // Normalizes the vector and returns its old magnitude.
+    TFLOAT NormalizeMag() TSTRIPPED;
+    TBOOL IsNormalised() const TSTRIPPED;
+    // Sets the vector to the point a_fT of the way from a_rcStart to
+    // a_rcFinish, or from itself to a_rcFinish.
+    void Lerp(const TVector3 &a_rcStart, const TVector3 &a_rcFinish, TFLOAT a_fT);
+    void Lerp(const TVector3 &a_rcFinish, TFLOAT a_fT);
+    void RotateZ(TFLOAT a_fRotation);
+    TFLOAT GetAngleBetweenVector(const TVector3 &a_rcVec) const;
+    TBOOL IsZero() const TSTRIPPED;
+
+    static const TVector3 VEC_ZERO;
+    static const TVector3 VEC_POSX;
+    static const TVector3 VEC_POSY;
+    static const TVector3 VEC_POSZ;
+    static const TVector3 VEC_NEGX;
+    static const TVector3 VEC_NEGY;
+    static const TVector3 VEC_NEGZ;
+    static const TVector3 VEC_POSXPOSZ;
+    static const TVector3 VEC_POSXNEGZ;
+    static const TVector3 VEC_NEGXPOSZ;
+    static const TVector3 VEC_NEGXNEGZ;
+
+    TFLOAT x; // 0x0
+    TFLOAT y; // 0x4
+    TFLOAT z; // 0x8
+};
+
+#endif
