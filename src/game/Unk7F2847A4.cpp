@@ -5,24 +5,6 @@
 
 #include "toshi/TPString8.h"
 
-// Toshi's TPString8Initialiser (as in OpenBarnyard): a static table of
-// (pooled string, text) pairs. Its constructor links it into a list
-// (lbl_80196094) that the string pool fills in later.
-class TPString8Initialiser {
-public:
-    struct StringMap {
-        TPString8 *m_pString8;
-        const TCHAR *m_szCString;
-    };
-
-    TPString8Initialiser(StringMap *a_pStrings, TUINT a_uiCount, TBOOL a_bFlag) __asm__("fn_7F29EA04");
-
-    StringMap *m_pStrings;
-    TUINT m_uiCount;
-    TPString8Initialiser *m_pNext;
-    TBOOL m_bFlag;
-};
-
 // The pooled strings, in .sbss. Defined somewhere else for now: this unit's
 // .sbss isn't split (no .dtors here, so they have no destructor where they are
 // defined).

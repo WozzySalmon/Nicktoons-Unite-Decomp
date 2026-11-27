@@ -226,6 +226,31 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   the members are destroyed. `TMutexLock`'s constructor and destructor are
   inline and call the out-of-line `Create` (returns `Lock()`'s result, not
   `this`) and `Destroy` (no in-charge flag).
+- `toshi/TPString8.cpp` (0x7F29E2B4-0x7F29F0EC, was `game/Unk7F29E2B4.cpp`)
+  is the string pool: `TPooledString8`, `TPString8Pool` (a `T2Map` from the
+  text, `include/toshi/T2Map.h` and `T2RedBlackTree.h`), `TPString8` and
+  `TPString8Initialiser`, then the map's template copies. All but four
+  functions match (`TPString8Pool::Remove`, `Create(pool, const char *)`,
+  `Initialise`, `Deinitialise`: a few registers or one instruction).
+  Found there:
+  - A call to a function that returns a class by value gets a `crclr`
+    unless the class has a user-declared copy constructor (the tree's
+    `Iterator` needs one). A copy constructor on `T2Pair` also changed the
+    stack-slot order of a by-value argument to the original's.
+  - Any return type on `TPString8::Create(pool, const char *)` other than
+    `void` changes how its callers set up their arguments
+    (`AApplication::InitApp`). It returns `this`, so `TPString8.h` shows
+    callers `void` and `TPString8.cpp` (`TPSTRING8_CREATE_RETURNS_THIS`)
+    the real type; the return type isn't in the mangled name.
+  - An inline member function that another inline member uses before its
+    own definition in the class body gets an unused local out-of-line copy.
+    Define such helpers first (`TPString8::Increment`/`Decrement`).
+  - With `-frepo`, a template function is only offered once its callers
+    are emitted: rename the outermost instances first (`T2Map::Insert`),
+    then the ones they call (`T2RedBlackTree::Insert`).
+  - `x ? a : b` can compile with the branches mirrored; try the inverse
+    test (`iCmp > 0 ? left : right`). GCC also merges identical tails of
+    two branches (cross-jumping): write the shared statements in each.
 - The scheduler reorders independent stores, so the source order of a run of
   stores isn't the emitted order; try orders (a small script that permutes
   lines and runs fncmp -q finds it fast). A store that is overwritten later

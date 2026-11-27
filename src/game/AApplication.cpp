@@ -27,8 +27,11 @@ void fn_7F006748(TINT);
 extern void *lbl_80196100;
 extern TBOOL (*lbl_801960F0)(TUnk7F2458BC *);
 
-// The class object (a TClass, 0x30 bytes in .bss) of the object Shutdown checks for.
-extern TClass lbl_8012DB68;
+// The class Shutdown checks for (its unit, game/Unk7F23EF68.cpp, is a stub).
+class SaveLoad {
+public:
+    static TClass ms_oClass;
+};
 
 class TUnk80195678 {
 public:
@@ -322,7 +325,7 @@ void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 // Used by AApplication::CreateUnk59C4, which loads data\strpool.dat.
 class TPString8Pool { // 0x30 bytes; loaded from data\\strpool.dat
 public:
-    TPString8Pool(const TCHAR *a_szFile, TINT a_iUnk, TINT a_iUnk2, TUnk800E86DC *a_pUnk, TINT a_iUnk3) __asm__("fn_7F29E4F0");
+    TPString8Pool(const TCHAR *a_szFile, TINT a_iUnk, TINT a_iUnk2, TUnk800E86DC *a_pUnk, TINT a_iUnk3) __asm__("__13TPString8PoolPCciiP11T2AllocatorPv");
     void Unk7F29F190() __asm__("fn_7F29F190"); // fn_7F29F190
     TINT m_unk00[0x30 / 4];
 };
@@ -339,15 +342,10 @@ public:
 };
 extern TUnk80196050 *lbl_80196050;
 
-// Used by AApplication::CreateUnk5A60: three global objects set up with 0x40 each.
-class TUnk7F28EAEC { // 0x18 bytes
-public:
-    void Unk7F28EAEC(TINT a_iUnk) __asm__("fn_7F28EAEC"); // fn_7F28EAEC
-    TINT m_unk00[0x18 / 4];
-};
-extern TUnk7F28EAEC lbl_8012E274;
-extern TUnk7F28EAEC lbl_8012F120;
-extern TUnk7F28EAEC lbl_8012F144;
+// Used by AApplication::CreateUnk5A60: three free lists grown to 0x40 items
+// (the third is TPooledString8's).
+extern TFreeList lbl_8012E274;
+extern TFreeList lbl_8012F120;
 extern "C" void fn_7F062634(void);
 
 AApplication g_oTheApp;
@@ -592,7 +590,7 @@ void AApplicationExit()
 void AApplication::Shutdown(TBOOL a_bUnk)
 {
     if (TUnk7F0115C4::IsSingletonCreated()) {
-        if (TUnk7F0115C4::ms_pSingleton->GetUnk()->IsA(&lbl_8012DB68) == TTRUE)
+        if (TUnk7F0115C4::ms_pSingleton->GetUnk()->IsA(&SaveLoad::ms_oClass) == TTRUE)
             fn_7F241110(TUnk7F0115C4::ms_pSingleton->GetUnk());
     }
     fn_8003A4B4();
@@ -848,9 +846,9 @@ TBOOL AApplication::CreateUnk59C4()
 // fn_7F005A60
 TBOOL AApplication::CreateUnk5A60()
 {
-    lbl_8012E274.Unk7F28EAEC(0x40);
-    lbl_8012F120.Unk7F28EAEC(0x40);
-    lbl_8012F144.Unk7F28EAEC(0x40);
+    lbl_8012E274.SetCapacity(0x40);
+    lbl_8012F120.SetCapacity(0x40);
+    TPooledString8::ms_oFreeList.SetCapacity(0x40);
     fn_7F062634();
     return TTRUE;
 }

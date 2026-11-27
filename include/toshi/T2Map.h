@@ -1,0 +1,72 @@
+#ifndef TOSHI_T2MAP_H
+#define TOSHI_T2MAP_H
+
+#include "toshi/T2RedBlackTree.h"
+
+// Toshi's key/value pair, ordered by its key with C.
+template <class K, class V, class C>
+class T2Pair {
+public:
+    T2Pair(const K &a_rFirst) : m_First(a_rFirst), m_Second(V()) {}
+    T2Pair(const K &a_rFirst, const V &a_rSecond) : m_First(a_rFirst), m_Second(a_rSecond) {}
+    T2Pair(const T2Pair &a_rOther) : m_First(a_rOther.m_First), m_Second(a_rOther.m_Second) {}
+
+    static TINT Compare(const T2Pair &a, const T2Pair &b) { return C::Compare(a.m_First, b.m_First); }
+
+    K m_First;  // 0x0
+    V m_Second; // 0x4
+};
+
+// Toshi's map (names as in OpenBarnyard). Here it derives from its tree.
+template <class K, class V, class C>
+class T2Map : public T2RedBlackTree<T2Pair<K, V, C>, T2Pair<K, V, C> > {
+public:
+    typedef T2Pair<K, V, C> Pair;
+    typedef T2RedBlackTree<Pair, Pair> Tree;
+    typedef typename Tree::Iterator Iterator;
+
+    T2Map(T2Allocator *a_pAllocator);
+    ~T2Map();
+
+    Iterator Begin();
+    Iterator End();
+    void Remove(Iterator a_oIterator);
+    Iterator Insert(const K &a_rKey, const V &a_rValue);
+    Iterator FindLast(const K &a_rKey) { return Tree::FindLast(Pair(a_rKey)); }
+};
+
+template <class K, class V, class C>
+T2Map<K, V, C>::T2Map(T2Allocator *a_pAllocator) : Tree(a_pAllocator)
+{
+}
+
+template <class K, class V, class C>
+T2Map<K, V, C>::~T2Map()
+{
+}
+
+template <class K, class V, class C>
+typename T2Map<K, V, C>::Iterator T2Map<K, V, C>::Begin()
+{
+    return Tree::Begin();
+}
+
+template <class K, class V, class C>
+typename T2Map<K, V, C>::Iterator T2Map<K, V, C>::End()
+{
+    return Tree::End();
+}
+
+template <class K, class V, class C>
+void T2Map<K, V, C>::Remove(Iterator a_oIterator)
+{
+    Tree::Delete(a_oIterator.GetNode());
+}
+
+template <class K, class V, class C>
+typename T2Map<K, V, C>::Iterator T2Map<K, V, C>::Insert(const K &a_rKey, const V &a_rValue)
+{
+    return Tree::Insert(Pair(a_rKey, a_rValue));
+}
+
+#endif
