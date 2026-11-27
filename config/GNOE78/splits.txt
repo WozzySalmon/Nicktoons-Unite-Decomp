@@ -2616,7 +2616,14 @@ game/Unk7F28CCCC.cpp:
 	.dtors      start:0x7F3159F4 end:0x7F3159F8
 
 game/Unk7F28DF4C.cpp:
-	.vmtext     start:0x7F28DF4C end:0x7F28E91C
+	.vmtext     start:0x7F28DF4C end:0x7F28E1AC
+
+toshi/TApplication.cpp:
+	.vmtext     start:0x7F28E1AC end:0x7F28E3DC
+	.rodata     start:0x800AD8A0 end:0x800AD8D0
+
+game/Unk7F28E3DC.cpp:
+	.vmtext     start:0x7F28E3DC end:0x7F28E91C
 
 toshi/TFreeList.cpp:
 	.vmtext     start:0x7F28E91C end:0x7F28EBC8

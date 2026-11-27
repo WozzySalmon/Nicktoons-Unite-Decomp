@@ -79,7 +79,7 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    `game/Unk7F2847A4.cpp`, `game/ANavigatingComponent.cpp`,
    `game/AParticleEmitStrategy.cpp`, `game/ARandom.cpp`, `toshi/TObject.cpp`,
    `toshi/TPString8.cpp`, `toshi/TPString16.cpp`, `toshi/T2RedBlackTree.cpp`,
-   `toshi/TFreeList.cpp`.
+   `toshi/TFreeList.cpp`, `toshi/TApplication.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
    - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`
@@ -266,6 +266,19 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   bytes. It got 0x800AE684, the last before `game/Unk7F29ACF0.cpp`'s first
   string. `ms_oNil` is built by a second constructor (`fn_7F29A5AC`, called
   with 0) that points the node at itself.
+- `toshi/TApplication.cpp` (0x7F28E1AC-0x7F28E3DC, split from
+  `game/Unk7F28DF4C.cpp`, linked) is OpenJPOG's TApplication without the
+  console; the kernel is the global `lbl_8019606C`
+  (`include/toshi/TKernelInterface.h`). Found there:
+  - GCC 2.95 emits every inline member function of a class with virtual
+    functions that the file uses, out of line and global, in the file that
+    defines the class's first virtual function. The original has no such
+    copy, so TApplication has no inline members; a `static inline` helper
+    in the .cpp gives the same code without the copy.
+  - GCC 2.95 vtables end with an 8-byte zero entry: TApplication's 5
+    functions take 0x30 bytes, not 0x28.
+  - `if (!f()) return TFALSE; return TTRUE;` gives `li 0; beq; li 1`, while
+    `return f() != TFALSE;` gives `li 1; bne; li 0`.
 - `toshi/TFreeList.cpp` (0x7F28E91C-0x7F28EBC8, split from
   `game/Unk7F28DF4C.cpp`, linked) is OpenBarnyard's TFreeList: the
   constructor links each list into `ms_pLastList`. A loop that runs `n - 1`
