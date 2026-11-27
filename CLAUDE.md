@@ -113,10 +113,23 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   might change it); a local pointer or an inline setter keeps it in a register.
 - How a function is written changes registers even when the logic is the same:
   `GetUnkD0Flag` matched only as one `return cond ? x : TFALSE;`.
-- Small functions at the end of a file that other files call (`fn_7F0060D4` to
-  `fn_7F0062E4` in AApplication) are copies of inline or template functions
-  (container code) that the compiler placed there, probably through `-frepo`. They
-  need the other files' types first.
+- Template instances (`-frepo`). Each template function exists once in the game,
+  as a global function at the end of the first unit in link order that *offers*
+  it; other units call that copy. A unit offers an instance when any code it
+  compiles uses it, even an inline function that is never emitted. So
+  AApplication (first in link order) holds 21 copies, `fn_7F0060D4` to
+  `fn_7F0062E4`, that its own code never calls. The build compiles every ProDG
+  unit through `tools/prodg_cc.py`, which redoes the original link step: it
+  emits exactly the offered instances whose mangled name is a symbol inside the
+  unit's ranges in `symbols.txt`. fncmp compiles the same way. To match one:
+  write the template in `include/toshi/`, check the name the compiler offers
+  (the `O` lines of `build/GNOE78/src/<unit>.rpo`), give the function that name
+  in `symbols.txt`, and make the unit use it (AApplication's
+  `OfferTemplateInstances`). `Clear__t15T2DynamicVector1Z8TString8`
+  (`fn_7F0060E8`) is done. Four more copies are `T2DynamicVector<X>::Clear()`
+  for element types without a destructor (an empty `mtctr`/`bdnz` loop):
+  `fn_7F006150`, `fn_7F0061BC`, `fn_7F0061DC`, `fn_7F006264`. Their names need
+  X, which only their callers can show.
 - Globals of 8 bytes or less are reached through r13 (small data). For an unknown
   global in `.bss`/`.data` (reached with `lis`/`addi`), declare an incomplete type
   (`class TUnkX; extern TUnkX lbl_X;`) so the compiler doesn't use r13.

@@ -62,7 +62,7 @@ WIBO = ROOT / "build/tools/wibo"
 SYMBOLS = ROOT / "config/GNOE78/symbols.txt"
 ORIG_DOL = ROOT / "orig/GNOE78/main_vm.dol"
 
-DEFAULT_FLAGS = ["-O2", "-fno-weak", f"-I{ROOT / 'include'}", f"-I{ROOT / 'build/GNOE78/include'}"]
+DEFAULT_FLAGS = ["-O2", "-fno-weak", "-frepo", f"-I{ROOT / 'include'}", f"-I{ROOT / 'build/GNOE78/include'}"]
 
 # Relocation kinds and the instruction field each one fills in.
 KIND_MASKS = {"addr16_ha": 0xFFFF, "addr16_h": 0xFFFF, "addr16_l": 0xFFFF,
@@ -376,12 +376,25 @@ def check_data(elf, place, word, orig_target, address=None, depth=0):
     return None if unknown else True
 
 
+def source_unit(src):
+    """The splits.txt unit a file under src/ belongs to, or None."""
+    try:
+        name = Path(src).resolve().relative_to(ROOT / "src").as_posix()
+    except ValueError:
+        return None
+    return name if f"\n{name}:" in "\n" + (ROOT / "config/GNOE78/splits.txt").read_text() else None
+
+
 def compile_src(src, version, flags, out):
+    """Compile as the build does: through tools/prodg_cc.py, so a unit's template
+    instances (-frepo) are emitted the same way."""
     cc = PRODG / version
     env = dict(os.environ, SN_NGC_PATH=str(cc))
+    unit = source_unit(src)
+    wrapper = [sys.executable, ROOT / "tools/prodg_cc.py", *(["--unit", unit] if unit else []), "--"]
     r = subprocess.run(
-        [WIBO, cc / "ngccc.exe", *DEFAULT_FLAGS, *flags, "-c", src, "-o", out],
-        env=env, capture_output=True, text=True,
+        [*wrapper, WIBO, cc / "ngccc.exe", *DEFAULT_FLAGS, *flags, "-c", src, "-o", out],
+        env=env, capture_output=True, text=True, cwd=ROOT,
     )
     if r.returncode:
         sys.exit(f"ProDG {version} failed:\n{r.stdout}{r.stderr}")

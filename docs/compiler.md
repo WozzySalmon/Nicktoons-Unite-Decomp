@@ -61,14 +61,16 @@ five versions, so the version is still open. Run new matches with `tools/fncmp.p
 
 Still to test as functions get matched, based on the other ProDG GameCube decomps:
 
-- `-frepo`, `-fno-implement-inlines` (how templates and inline functions are
-  emitted). A test with `#pragma interface` in a header and `#pragma implementation`
+- `-frepo` is confirmed: the build uses it through `tools/prodg_cc.py`, and
+  `T2DynamicVector<TString8>::Clear` matches at the end of AApplication, where the
+  original link step put it. Still to test: `-fno-implement-inlines` (how inline
+  functions are emitted). A test with `#pragma interface` in a header and `#pragma implementation`
   in the .cpp: GCC emits all of the class's inline functions out of line at the end
   of the .cpp, in declaration order, and a call to an inline function declared later
   in the class is not inlined. That is not what `TString8`'s file shows: there is no
   out-of-line `Length`, and its operators call operators that come before them out
-  of line. So those operators are written as normal functions. The Bustin' Out decomp needed both and a wrapper, `tools/prodg_cc.py`,
-  for `-frepo`.
+  of line. So those operators are written as normal functions. The Bustin' Out
+  decomp needed `-fno-implement-inlines` as well.
 - `-fsigned-char`.
 
 ## Useful references

@@ -4,6 +4,7 @@
 #include "game/AApplication.h"
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
+#include "toshi/T2DynamicVector.h"
 
 // Functions from other files, not identified yet. C names, so they link to the
 // original code's symbols.
@@ -1000,4 +1001,15 @@ void PrintMemInfo(const TCHAR *a_szName, TMemoryHeap *a_pMemBlock)
     TMemory::GetMemInfo(oInfo, a_pMemBlock);
     fn_7F28E518("%s:\tF=%i, \tU=%i, \tH=%i, \tSH=%i, \tLH=%i\n", a_szName, oInfo.m_uiLogicTotalFree,
                 oInfo.m_uiLogicTotalUsed, oInfo.m_iNumHoles, oInfo.m_uiSmallestHole, oInfo.m_uiLargestHole);
+}
+
+// Template instances. AApplication is the first unit in link order, so the
+// original link step (-frepo, see tools/prodg_cc.py) put here every template
+// instance that it offered and some other unit needed: fn_7F0060D4 to
+// fn_7F0062E4. AApplication's own code calls none of them, so the original got
+// them from inline functions in headers not found yet. This unused inline
+// function offers the same instances; it emits no code of its own.
+inline void OfferTemplateInstances(T2DynamicVector<TString8> &a_rStrings)
+{
+    a_rStrings.Clear(); // fn_7F0060E8
 }

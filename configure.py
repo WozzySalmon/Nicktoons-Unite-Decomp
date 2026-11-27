@@ -236,6 +236,9 @@ cflags_game = [
     # Without this, vtables go to .gnu.linkonce.d.* (writable data) and inline
     # functions to .gnu.linkonce.t.*; the game has its vtables in .rodata.
     "-fno-weak",
+    # Template repository: each template instance is emitted once, as a global
+    # function, in the unit the original link step chose (see tools/prodg_cc.py).
+    "-frepo",
     "-Iinclude",
     f"-Ibuild/{config.version}/include",
     f"-DBUILD_VERSION={version_num}",

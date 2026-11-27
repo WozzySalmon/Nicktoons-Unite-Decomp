@@ -43,3 +43,6 @@ compile_commands.json
 
 # Python environment (m2c)
 .venv/
+
+# Template repository files from -frepo compiles (tools/prodg_cc.py)
+*.rpo

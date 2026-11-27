@@ -716,8 +716,11 @@ def generate_build_ninja(
     # ngccc -MMD writes the depfile next to the object, with a `.obj` target.
     prodg_env = f"env SN_NGC_PATH={compiler_path} "
     ngccc = compiler_path / "ngccc.exe"
-    ngccc_cmd = f"{prodg_env}{wrapper_cmd}{ngccc} $cflags -MMD -c $in -o $out"
-    ngccc_implicit: List[Optional[Path]] = [compilers_implicit or ngccc, wrapper_implicit]
+    # Compiled through tools/prodg_cc.py, which redoes the original link step's
+    # template repository (-frepo) choice of which instances $unit emits.
+    prodg_cc = config.tools_dir / "prodg_cc.py"
+    ngccc_cmd = f"$python {prodg_cc} --unit $unit -- {prodg_env}{wrapper_cmd}{ngccc} $cflags -MMD -c $in -o $out"
+    ngccc_implicit: List[Optional[Path]] = [compilers_implicit or ngccc, wrapper_implicit, prodg_cc]
     # ngcld has no response files, and the object list is far longer than a Windows
     # command line allows. So the list goes into the linker script instead: ninja
     # writes `INPUT(...)` to $out.rsp, and the command puts that in front of the
@@ -1120,6 +1123,7 @@ def generate_build_ninja(
 
             if is_prodg(obj.options["mw_version"]):
                 build_rule = "prodg"
+                variables["unit"] = obj.name
                 build_implcit = ngccc_implicit
                 renames = obj.options["rename_sections"]
                 if renames:

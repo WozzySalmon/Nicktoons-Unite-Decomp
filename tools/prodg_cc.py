@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Compile one file with ProDG using GCC's template repository (-frepo).
+
+Adapted from the Bustin' Out decomp's tools/prodg_cc.py (CC0).
+
+With -frepo, the compiler emits no template instance where it is used. It
+writes a repository file (NAME.rpo, in the folder it runs in) that lists each
+instance the file could provide ("O" lines). The original link step gave each
+instance to one object, the first in link order that offered it, marked it
+chosen ("C") and compiled that object again. The chosen instances are then
+global functions at the end of that object. In this game, AApplication (first
+in link order) holds 21 such copies its own code never calls.
+
+This script does the same for one object. It compiles, marks as chosen the
+offered instances it should provide, and compiles again until nothing changes.
+With --unit NAME (the unit's name in splits.txt), those are the instances whose
+mangled name is a symbol inside the unit's address ranges in symbols.txt.
+Without --unit, every instance the object itself needs is chosen (for scratch
+files).
+
+Usage: tools/prodg_cc.py [--unit NAME] -- COMPILER_COMMAND... -c SRC -o OBJ
+"""
+import fcntl
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+NM = ROOT / "build/binutils/powerpc-eabi-nm"
+CONFIG = ROOT / "config/GNOE78"
+
+
+def unit_ranges(unit):
+    ranges, current = [], None
+    for line in open(CONFIG / "splits.txt"):
+        if line.strip() and not line[0].isspace():
+            current = line.strip().rstrip(":")
+        elif current == unit:
+            m = re.search(r"start:0x([0-9A-Fa-f]+) end:0x([0-9A-Fa-f]+)", line)
+            if m:
+                ranges.append((int(m.group(1), 16), int(m.group(2), 16)))
+    return ranges
+
+
+def unit_symbols(unit):
+    """Names of all symbols inside the address ranges splits.txt gives to `unit`."""
+    ranges = unit_ranges(unit)
+    if not ranges:
+        sys.exit(f"unit {unit} not found in splits.txt")
+    names = set()
+    for line in open(CONFIG / "symbols.txt"):
+        m = re.match(r"(\S+) = \.\w+:0x([0-9A-Fa-f]+);", line)
+        if m and any(a <= int(m.group(2), 16) < b for a, b in ranges):
+            names.add(m.group(1))
+    return names
+
+
+def main():
+    args = sys.argv[1:]
+    only = None
+    if args and args[0] == "--unit":
+        only = unit_symbols(args[1])
+        args = args[2:]
+    if not args or args[0] != "--":
+        sys.exit(__doc__)
+    cmd = args[1:]
+    src = Path(cmd[cmd.index("-c") + 1])
+    obj = Path(cmd[cmd.index("-o") + 1])
+    # cc1plus writes the repository into the folder it runs in, named after the
+    # source. Two sources with the same name (game/X.cpp, toshi/X.cpp) would
+    # share it, so hold a lock on that name while compiling.
+    rpo = Path.cwd() / (src.stem + ".rpo")
+    lock_dir = ROOT / "build"
+    lock_dir.mkdir(exist_ok=True)
+    with open(lock_dir / f".{src.stem}.rpo.lock", "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if rpo.exists():
+            rpo.unlink()
+        for _ in range(20):
+            r = subprocess.run(cmd)
+            if r.returncode:
+                sys.exit(r.returncode)
+            if not rpo.exists():
+                break
+            lines = rpo.read_text().splitlines()
+            if only is None:
+                out = subprocess.run([NM, obj], capture_output=True, text=True, check=True).stdout
+                wanted = {l.split()[-1] for l in out.splitlines() if l.split()[:1] == ["U"]}
+            else:
+                wanted = only
+            changed = False
+            for i, line in enumerate(lines):
+                if line.startswith("O ") and line[2:] in wanted:
+                    lines[i] = "C" + line[1:]
+                    changed = True
+            if not changed:
+                break
+            rpo.write_text("\n".join(lines) + "\n")
+        else:
+            sys.exit("template repository did not settle after 20 compiles")
+        # Keep the repository beside the object, out of the project root.
+        if rpo.exists():
+            os.replace(rpo, obj.with_suffix(".rpo"))
+
+
+if __name__ == "__main__":
+    main()
