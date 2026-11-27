@@ -2,6 +2,7 @@
 // Not all functions are decompiled yet; see config/GNOE78/symbols.txt.
 
 #include "game/AApplication.h"
+#include "toshi/TDebug.h"
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
 #include "toshi/T2DynamicVector.h"
@@ -65,7 +66,6 @@ extern TUnk800E86DC lbl_800E86DC;
 
 // Used by AApplication::OnCreate.
 extern "C" {
-void fn_7F28E518(const TCHAR *a_szFormat, ...); // debug printf
 void fn_7F00668C(TINT);
 void fn_7F263F70(void);
 void fn_7F2BA7A4(TINT);
@@ -385,7 +385,7 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
 {
     new TUnk80196104(AApplicationExit);
     ParseCommandLine(argc, argv);
-    fn_7F28E518("Starting Nicktoons...\n");
+    TDebug_FinalPrintf("Starting Nicktoons...\n");
     lbl_801958BC = 1;
     fn_7F00668C(2);
     fn_7F00668C(0);
@@ -1001,7 +1001,7 @@ void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock)
         a_pMemBlock = TMemory::GetSingleton()->GetGlobalBlock();
     TMemory::MemInfo oInfo;
     TMemory::GetMemInfo(oInfo, a_pMemBlock);
-    fn_7F28E518("%s:\tF=%i, \tU=%i, \tH=%i, \tSH=%i, \tLH=%i\n", a_szName, oInfo.m_uiLogicTotalFree,
+    TDebug_FinalPrintf("%s:\tF=%i, \tU=%i, \tH=%i, \tSH=%i, \tLH=%i\n", a_szName, oInfo.m_uiLogicTotalFree,
                 oInfo.m_uiLogicTotalUsed, oInfo.m_iNumHoles, oInfo.m_uiSmallestHole, oInfo.m_uiLargestHole);
 }
 

@@ -79,7 +79,8 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    `game/Unk7F2847A4.cpp`, `game/ANavigatingComponent.cpp`,
    `game/AParticleEmitStrategy.cpp`, `game/ARandom.cpp`, `toshi/TObject.cpp`,
    `toshi/TPString8.cpp`, `toshi/TPString16.cpp`, `toshi/T2RedBlackTree.cpp`,
-   `toshi/TFreeList.cpp`, `toshi/TApplication.cpp`, `toshi/TBitArray.cpp`.
+   `toshi/TFreeList.cpp`, `toshi/TApplication.cpp`, `toshi/TBitArray.cpp`,
+   `toshi/TDebug.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
    - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`

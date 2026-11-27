@@ -5,6 +5,7 @@
 
 #include <new>
 #include "toshi/T2GlobalAllocator.h"
+#include "toshi/TDebug.h"
 #include "toshi/TMemory.h"
 #include "toshi/TMutex.h"
 #include "toshi/TStringManager.h"
@@ -16,7 +17,6 @@ extern "C" void *fn_80014E30(TINT a_iHeap, TUINT a_uiSize);
 extern "C" void fn_80014F2C(TINT a_iHeap, void *a_pMem);
 extern "C" TINT fn_80015094(TINT a_iHeap);
 // Debug printf (in another unit).
-extern "C" void fn_7F28E518(const TCHAR *a_szFormat, ...);
 
 static inline void *TAlignPointerUp(void *a_pPtr, TUINT a_uiAlignment)
 {
@@ -142,7 +142,7 @@ void *TMemory::Alloc(TUINT a_uiSize, TUINT a_uiAlignment, MemBlock *a_pMemBlock,
         a_uiAlignment = 8;
 
     if (a_uiAlignment < 4 || ((a_pMemBlock == TNULL ? (a_pMemBlock = m_pGlobalBlock) : a_pMemBlock), a_uiSize == 0)) {
-        fn_7F28E518("Out of Toshi Memory on block [%s], trying to alloc [%d]\n", a_pMemBlock->m_szName,
+        TDebug_FinalPrintf("Out of Toshi Memory on block [%s], trying to alloc [%d]\n", a_pMemBlock->m_szName,
                     uiRequestedSize);
         return TNULL;
     }
@@ -230,7 +230,7 @@ void *TMemory::Alloc(TUINT a_uiSize, TUINT a_uiAlignment, MemBlock *a_pMemBlock,
     }
 
     if (pMemNode == TNULL) {
-        fn_7F28E518("Out of Toshi Memory on block [%s]\n", pMemBlock->m_szName, uiRequestedSize);
+        TDebug_FinalPrintf("Out of Toshi Memory on block [%s]\n", pMemBlock->m_szName, uiRequestedSize);
         pAllocatedAddress = TNULL;
     }
     return pAllocatedAddress;
@@ -451,20 +451,20 @@ void TMemory::GetMemInfo(MemInfo &a_rMemInfo, MemBlock *a_pMemBlock)
 // This stand-in prints a MemInfo with them; the real one is unknown.
 static inline void DebugPrintMemInfo(const TMemory::MemInfo &a_rInfo, TINT a_iId)
 {
-    fn_7F28E518("TMemoryManager: Memory Info Dump [%d]:\n{\n", a_iId);
-    fn_7F28E518("Total Size=%d\n", a_rInfo.m_uiTotalSize);
-    fn_7F28E518("Total Size=%d - Logic\n", a_rInfo.m_uiLogicTotalSize);
-    fn_7F28E518("Total Free=%d\n", a_rInfo.m_uiTotalFree);
-    fn_7F28E518("Logic Total Free=%d\n", a_rInfo.m_uiLogicTotalFree);
-    fn_7F28E518("Total Used=%d\n", a_rInfo.m_uiTotalUsed);
-    fn_7F28E518("Logic Total Used=%d\n", a_rInfo.m_uiLogicTotalUsed);
-    fn_7F28E518("Total Holes=%d\n", a_rInfo.m_iNumHoles);
-    fn_7F28E518("Total Processes=%d\n", a_rInfo.m_iNumProcesses);
-    fn_7F28E518("Largest Hole=%d\n", a_rInfo.m_uiLargestHole);
-    fn_7F28E518("Largest Process=%d\n", a_rInfo.m_uiLargestProcess);
-    fn_7F28E518("Smallest Hole=%d\n", a_rInfo.m_uiSmallestHole);
-    fn_7F28E518("Smallest Process=%d\n", a_rInfo.m_uiSmallestProcess);
-    fn_7F28E518("}\n");
+    TDebug_FinalPrintf("TMemoryManager: Memory Info Dump [%d]:\n{\n", a_iId);
+    TDebug_FinalPrintf("Total Size=%d\n", a_rInfo.m_uiTotalSize);
+    TDebug_FinalPrintf("Total Size=%d - Logic\n", a_rInfo.m_uiLogicTotalSize);
+    TDebug_FinalPrintf("Total Free=%d\n", a_rInfo.m_uiTotalFree);
+    TDebug_FinalPrintf("Logic Total Free=%d\n", a_rInfo.m_uiLogicTotalFree);
+    TDebug_FinalPrintf("Total Used=%d\n", a_rInfo.m_uiTotalUsed);
+    TDebug_FinalPrintf("Logic Total Used=%d\n", a_rInfo.m_uiLogicTotalUsed);
+    TDebug_FinalPrintf("Total Holes=%d\n", a_rInfo.m_iNumHoles);
+    TDebug_FinalPrintf("Total Processes=%d\n", a_rInfo.m_iNumProcesses);
+    TDebug_FinalPrintf("Largest Hole=%d\n", a_rInfo.m_uiLargestHole);
+    TDebug_FinalPrintf("Largest Process=%d\n", a_rInfo.m_uiLargestProcess);
+    TDebug_FinalPrintf("Smallest Hole=%d\n", a_rInfo.m_uiSmallestHole);
+    TDebug_FinalPrintf("Smallest Process=%d\n", a_rInfo.m_uiSmallestProcess);
+    TDebug_FinalPrintf("}\n");
 }
 
 void TMemory::DumpMemInfo()
@@ -574,7 +574,7 @@ void *TMalloc(TUINT a_uiSize, TMemory::MemBlock *a_pMemBlock, const TCHAR *a_szF
         a_pMemBlock = pMemory->GetGlobalBlock();
     void *pMem = pMemory->Alloc(a_uiSize, 8, a_pMemBlock, a_szFileName, a_iLineNum);
     if (!pMem)
-        fn_7F28E518("Out of Toshi Memory on block [%s]\n", a_pMemBlock->m_szName, a_uiSize);
+        TDebug_FinalPrintf("Out of Toshi Memory on block [%s]\n", a_pMemBlock->m_szName, a_uiSize);
     return pMem;
 }
 
@@ -584,7 +584,7 @@ void *TRealloc(void *a_pMem, TUINT a_uiSize, TMemory::MemBlock *a_pMemBlock)
         a_pMemBlock = TMemory::GetSingleton()->GetGlobalBlock();
     void *pMem = TMemory::GetSingleton()->Realloc(a_pMem, a_uiSize, a_pMemBlock);
     if (!pMem)
-        fn_7F28E518("Out of Toshi Memory on block [%s]\n", a_pMemBlock->m_szName, a_uiSize);
+        TDebug_FinalPrintf("Out of Toshi Memory on block [%s]\n", a_pMemBlock->m_szName, a_uiSize);
     return pMem;
 }
 
@@ -594,7 +594,7 @@ void *TMemalign(TUINT a_uiAlignment, TUINT a_uiSize, TMemory::MemBlock *a_pMemBl
         a_pMemBlock = TMemory::GetSingleton()->GetGlobalBlock();
     void *pMem = TMemory::GetSingleton()->Alloc(a_uiSize, a_uiAlignment, a_pMemBlock, TNULL, -1);
     if (!pMem)
-        fn_7F28E518("Out of Toshi Memory on block [%s]\n", a_pMemBlock->m_szName, a_uiSize);
+        TDebug_FinalPrintf("Out of Toshi Memory on block [%s]\n", a_pMemBlock->m_szName, a_uiSize);
     return pMem;
 }
 

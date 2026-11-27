@@ -2626,8 +2626,12 @@ toshi/TBitArray.cpp:
 	.vmtext     start:0x7F28E3DC end:0x7F28E518
 	.rodata     start:0x800AD8D0 end:0x800AD8DC
 
-game/Unk7F28E518.cpp:
-	.vmtext     start:0x7F28E518 end:0x7F28E91C
+toshi/TDebug.cpp:
+	.vmtext     start:0x7F28E518 end:0x7F28E5DC
+	.rodata     start:0x800AD8DC end:0x800AD8EC
+
+game/Unk7F28E5DC.cpp:
+	.vmtext     start:0x7F28E5DC end:0x7F28E91C
 
 toshi/TFreeList.cpp:
 	.vmtext     start:0x7F28E91C end:0x7F28EBC8
