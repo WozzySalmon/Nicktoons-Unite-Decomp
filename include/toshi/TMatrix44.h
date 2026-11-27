@@ -4,6 +4,7 @@
 #include "toshi/Defines.h"
 
 class TQuaternion;
+class TVector3;
 
 // Toshi's 4x4 matrix (0x40 bytes), with only what the skeleton code uses.
 // The code is in game/Unk7F292AE8.cpp, not decompiled yet: the functions
@@ -17,6 +18,11 @@ public:
     void Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_rcRight) __asm__("fn_7F292D00");
     // Sets the rotation part from a quaternion.
     void SetFromQuaternion(const TQuaternion &a_rcQuat) __asm__("fn_7F293AD0");
+    // Inverts a matrix without scale in place (TCameraObject::Render).
+    void InvertOrthogonal() __asm__("fn_7F292DCC");
+    // a_rOut = a_rcMatrix * a_rcVector (OpenBarnyard's).
+    static void TransformVector(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector)
+        __asm__("fn_7F2934D4");
 
     TFLOAT m_f11, m_f12, m_f13, m_f14; // 0x0
     TFLOAT m_f21, m_f22, m_f23, m_f24; // 0x10

@@ -2867,15 +2867,32 @@ toshi/TSkeleton.cpp:
 	.bss        start:0x8012F2D0 end:0x80133150
 	.sdata      start:0x801960B4 end:0x801960C4
 
-game/Unk7F2A3C18.cpp:
-	.vmtext     start:0x7F2A3C18 end:0x7F2A4BBC
+toshi/TCameraObject.cpp:
+	.vmtext     start:0x7F2A3C18 end:0x7F2A40E0
+	.rodata     start:0x800AECE8 end:0x800AED68
+
+toshi/Unk7F2A40E0.cpp:
+	.vmtext     start:0x7F2A40E0 end:0x7F2A4778
+	.rodata     start:0x800AED68 end:0x800AEDDC
+	.sdata      start:0x801960C4 end:0x801960D4
+
+toshi/TManagedModel.cpp:
+	.vmtext     start:0x7F2A4778 end:0x7F2A49DC
+	.rodata     start:0x800AEDDC end:0x800AEE28
+
+toshi/TIndexFactoryResourceInterface.cpp:
+	.vmtext     start:0x7F2A49DC end:0x7F2A4BBC
 	.ctors      start:0x7F315198 end:0x7F31519C
 	.dtors      start:0x7F315A20 end:0x7F315A24
+	.rodata     start:0x800AEE28 end:0x800AEEF8
+	.bss        start:0x80133150 end:0x80133180
 
-game/Unk7F2A4BBC.cpp:
+toshi/TIndexPoolResourceInterface.cpp:
 	.vmtext     start:0x7F2A4BBC end:0x7F2A4DB4
 	.ctors      start:0x7F31519C end:0x7F3151A0
 	.dtors      start:0x7F315A24 end:0x7F315A28
+	.rodata     start:0x800AEEF8 end:0x800AEFD0
+	.bss        start:0x80133180 end:0x801331B0
 
 game/Unk7F2A4DB4.cpp:
 	.vmtext     start:0x7F2A4DB4 end:0x7F2A692C

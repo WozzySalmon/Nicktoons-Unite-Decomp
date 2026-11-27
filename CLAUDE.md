@@ -91,7 +91,9 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    `toshi/TLogFile.cpp`, `toshi/TManagedPtr.cpp`, `toshi/TPile.cpp`,
    `toshi/TPlane.cpp`, `toshi/TProfiler.cpp`, `toshi/T2SList.cpp`,
    `toshi/TFileStream.cpp`, `toshi/TFileManager_GC.cpp`, `toshi/Unk7F2A178C.cpp`,
-   `toshi/Unk7F2A1950.cpp`.
+   `toshi/Unk7F2A1950.cpp`, `toshi/TManagedModel.cpp`,
+   `toshi/TIndexFactoryResourceInterface.cpp`,
+   `toshi/TIndexPoolResourceInterface.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
    - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`
@@ -478,6 +480,33 @@ GCC 2.95 (ProDG) C++ rules seen so far:
     choice and which equal value CSE keeps (`iLength + 3`).
   - `while (TTRUE) { ... if (p) Signal(); }` matched TFileStream::Main;
     OpenBarnyard's `do { } while` inside it moved `&m_Jobs` out of the loop.
+- The old `game/Unk7F2A3C18.cpp` and `game/Unk7F2A4BBC.cpp` (class
+  stubs) held five render files, one `"bad_alloc"` each:
+  `toshi/TCameraObject.cpp` (0x7F2A3C18-0x7F2A40E0, OpenBarnyard's with
+  out-of-line setters and getters; 13 of 15 match, the centre setters
+  differ in one register), `toshi/Unk7F2A40E0.cpp` (OpenBarnyard's
+  TSceneObject; here `TSceneObject` is another class, a TObject in
+  `game/Unk7F2B1AA0.cpp`, so it keeps an address name; 8 of 9 match,
+  RenderIfVisible doesn't), `toshi/TManagedModel.cpp`,
+  `toshi/TIndexFactoryResourceInterface.cpp` and
+  `toshi/TIndexPoolResourceInterface.cpp` (the last three linked; TResource,
+  `include/toshi/TResource.h`, has five virtual functions after the
+  destructor). Found there:
+  - Each file's `.rodata` has `""` and the `"[ERROR] %s is to long..."`
+    message after `"bad_alloc"` (so the message is at +0x10, not +0xC as in
+    TSkeleton.cpp): `include/toshi/TRenderName.h` has an inline SetName
+    with both, OpenBarnyard's TMaterial::SetName plus a TNULL test.
+  - Min/Max through references matched as `const T *p = &a; if (!(a >= b))
+    p = &b; return *p;` (the first argument preset, `cror; bso`); every
+    `?:` form presets the other one.
+  - `(1.0f / 180.0f) * PI` is folded one step at a time (0x3C8EFA36);
+    `PI / 180.0f` gives 0x3C8EFA35.
+  - fncmp compares one function at a time, but the link needs the file's
+    function order: TIndexPoolResourceInterface has Create before OnDestroy,
+    and in the other order every function verified but both OKs failed.
+  - `m_eFlags(0)` in the initialiser list and `m_eFlags = 3;` in the body
+    kept the zero in a saved register across the member's constructor
+    (TUnk7F2A40E0's constructor).
 - `toshi/TStringManager.cpp` (0x7F295EE8-0x7F2965EC, was
   `game/Unk7F295EE8.cpp`, linked): a small class that holds the two string
   pools (`TUnk80196050`, its instance in `lbl_80196050`), then

@@ -1,0 +1,53 @@
+#ifndef TOSHI_TSCENEOBJECT_H
+#define TOSHI_TSCENEOBJECT_H
+
+#include "toshi/TTransformObject.h"
+
+class TManagedModel;
+class TModelInstance;
+
+// A model instance placed in the world (0x90 bytes), made by
+// TManagedModel::CreateSceneObject: OpenBarnyard's TSceneObject (there with
+// the transform at 0x8 and a byte for the flags). Here TSceneObject is
+// another class (a TObject, game/Unk7F2B1AA0.cpp), so this one keeps an
+// address name. The code is in src/toshi/Unk7F2A40E0.cpp.
+class TUnk7F2A40E0 {
+public:
+    enum FLAGS {
+        FLAGS_SKELETON_UPDATE = 1,
+        FLAGS_DISTANCE_CULLING = 2,
+        FLAGS_OPACITY = 4,
+        FLAGS_HAS_INSTANCE = 8
+    };
+
+    TUnk7F2A40E0();
+    ~TUnk7F2A40E0();
+
+    TBOOL Create(TManagedModel *a_pModelRef);
+    void DestroyModelInstance();
+    void Update(TFLOAT a_fDeltaTime);
+    TBOOL RenderIfVisible() __asm__("fn_7F2A428C");
+    void Delete();
+    // OpenToshi's TModelInstance::SetTextureStages and SetTextureAlphas.
+    void SetTextureStages(TINT8 a_iStage0, TINT8 a_iStage1, TINT8 a_iStage2, TINT8 a_iStage3);
+    void SetTextureAlphas(TUINT8 a_uiAlpha0, TUINT8 a_uiAlpha1, TUINT8 a_uiAlpha2, TUINT8 a_uiAlpha3);
+    // Removed by the linker (TSTRIPPED): only its 0.0f is left.
+    void ResetShadeCoeff();
+
+    TBOOL IsSkeletonUpdateEnabled() const { return (m_eFlags & FLAGS_SKELETON_UPDATE) != 0; }
+
+    TManagedModel *m_pModelRef;         // 0x0
+    TModelInstance *m_pModelInstance;   // 0x4
+    TUINT8 m_aUnk08[8];                 // 0x8
+    TTransformObject m_TransformObject; // 0x10
+    TUINT32 m_eFlags;                   // 0x70
+    TINT8 m_aTextureStages[4];          // 0x74
+    TUINT8 m_aTextureAlphas[4];         // 0x78
+    TFLOAT m_fFadeStart;                // 0x7C
+    TFLOAT m_fFadeEnd;                  // 0x80
+    TFLOAT m_fFadeRangeInv;             // 0x84
+    TFLOAT m_fOpacity;                  // 0x88
+    TFLOAT m_fShadeCoeff;               // 0x8C
+};
+
+#endif
