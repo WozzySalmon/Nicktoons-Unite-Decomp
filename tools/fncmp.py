@@ -23,6 +23,8 @@ What is compared, and the mark on a line that fails:
   sides have the same kind of relocation there (`@ha`, `@h`, `@l`, sda21,
   branch). A relocation on one side only, or of another kind: "~~". This also
   happens where dtk didn't symbolize an address in the original. Other: "!!".
+  The exception is a function calling itself: ProDG writes that branch without
+  a relocation, so an identical word there counts as a match.
 - Branches inside the function exactly (ProDG relocates them to the section
   plus an offset, which is resolved here). A call to another function in the
   same file is named from the object's symbol table.
@@ -409,7 +411,7 @@ def compile_src(src, version, flags, out, symbol=None):
         sys.exit(f"ProDG {version} failed:\n{r.stdout}{r.stderr}")
 
 
-def compare(elf, ours, theirs, verbose):
+def compare(elf, ours, theirs, verbose, target=None):
     """Returns (result, number of differing lines, number of unverified targets)."""
     diffs = 0
     unverified = 0
@@ -421,7 +423,11 @@ def compare(elf, ours, theirs, verbose):
         mark = "!!"
         same = False
         before = unverified
-        if a and b and a[1] != b[1]:
+        if a and b and a[1] is None and b[1] == "rel24" and b[3] == target and a[0] == b[0]:
+            # A call to itself: ProDG resolves it in the object (no
+            # relocation), dtk names it. The same word is the same offset.
+            same = True
+        elif a and b and a[1] != b[1]:
             mark = "~~"
         elif a and b:
             mask = KIND_MASKS.get(a[1], 0xFFFFFFFF) if a[1] else 0
@@ -500,7 +506,7 @@ def main():
             compile_src(src, v, flags, obj, symbol)
             elf = Elf(obj)
             ours = object_words(elf, obj, symbol)
-            result, diffs, unverified = compare(elf, ours, theirs, verbose=not quiet and len(versions) == 1)
+            result, diffs, unverified = compare(elf, ours, theirs, verbose=not quiet and len(versions) == 1, target=target)
             worst = max(worst, result, key=[VERIFIED, UNVERIFIED, DIFFERS].index)
             if show_pairs:
                 for ours_name, theirs_name in sorted(compare.pairing.items()):

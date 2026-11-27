@@ -1,0 +1,26 @@
+#ifndef _NEW_
+#define _NEW_
+
+// The part of GCC 2.95's <new> that shows in the game's data: the inline
+// bad_alloc::what() puts the string "bad_alloc" in .rodata where the header is
+// read (most units' .rodata starts with it). The game replaces operator new
+// itself (toshi/TMemory.h), so the ordinary operator declarations are left
+// out: their throw() specifications would not agree with TMemory.h's.
+// TODO: SN's own copy of the header may differ (#pragma interface, namespace std).
+class exception {
+public:
+    exception() {}
+    virtual ~exception() {}
+    virtual const char *what() const;
+};
+
+class bad_alloc : public exception {
+public:
+    virtual const char *what() const throw() { return "bad_alloc"; }
+};
+
+// Placement new. It is declared throw(), so `new (p) T()` tests p for TNULL
+// before calling the constructor.
+inline void *operator new(unsigned int, void *a_pPlace) throw() { return a_pPlace; }
+
+#endif

@@ -18,8 +18,18 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
 ## Decompiling a function
 
 1. Find what it does: `tools/strrefs.py build/GNOE78/asm/game/UNIT.s` lists the
-   strings each function uses. OpenBarnyard (`/root/tools/OpenBarnyard`, Barnyard on
-   Toshi 2.0) has the same class names (`AApplication`, `TApplication`, `T*`/`A*`).
+   strings each function uses. Three decomps of other Toshi games (PC, built with
+   MSVC) give names, layouts and logic, never the exact code:
+   - OpenBarnyard (`/root/tools/OpenBarnyard`, Barnyard 2006, Toshi 2.0): the most
+     engine code (about 1,900 functions) and the same class names (`AApplication`,
+     `TApplication`, `T*`/`A*`).
+   - OpenJPOG (`/root/tools/OpenJPOG`, Jurassic Park: Operation Genesis 2003,
+     Toshi 1.0): older engine code, closer here in places. Its `TObject.cpp` has
+     the same layout as ours (`TClass` code inside, one packed version word, the
+     store order in `~TClass`).
+   - OpenToshi (`/root/tools/OpenToshi`, de Blob 2008): later engine; its Wii code
+     is one texture file.
+   This engine sits between Toshi 1.0 and 2.0: check a class against both.
 2. Draft: `tools/m2c.sh fn_7FXXXXXX`.
 3. Write it in `src/game/UNIT.cpp`, headers in `include/`. Unknown classes and globals
    keep address names (`TUnk7F055728`, `lbl_800E86DC`) so they still link.
@@ -65,13 +75,47 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    `.data` and `.bss` ranges in `splits.txt` (split any `symbols.txt` label that
    crosses a range end), then `ninja` must still print both `OK`s, and
    `tools/check_link.py` must find no missing names (Bustin' Out's notes say SN's
-   linker resolves a missing symbol to 0 without an error). The first linked unit
-   is `game/Unk7F2847A4.cpp`.
+   linker resolves a missing symbol to 0 without an error). Linked units:
+   `game/Unk7F2847A4.cpp`, `game/ANavigatingComponent.cpp`,
+   `game/AParticleEmitStrategy.cpp`, `game/ARandom.cpp`, `toshi/TObject.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
-   - Most units' `.rodata` seems to start with a `"bad_alloc"` string that our
-     compiled objects don't have yet (maybe from a header's inline function). It
-     stays in the neighbouring `auto_` data for now.
+   - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`
+     has an inline `bad_alloc::what()`, and the compiler writes its string where
+     the header is read. `#include <new>` (`include/new`) first in the unit gives
+     it. A source file's `.rodata` then starts at that string and ends before
+     the next file's one (8-aligned when the file has a vtable or a `double`, 4
+     otherwise; a unit that holds several source files has several). objdiff
+     can't pair our unnamed strings with the original's `lbl_` labels, so its
+     data percentage for the unit stays low; the `OK` check proves the bytes.
+   - 496 units register a Toshi class (a `TClass` object built in the static
+     initialiser), and every one starts with `GetClass`, the two create
+     functions and the two static `Initialise`/`Deinitialise` functions.
+     `TDECLARE_CLASS()` declares them; `TDEFINE_CLASS_NORUNTIME` (create
+     functions return `TNULL`) or `TDEFINE_CLASS` (`new` and placement `new`)
+     in `include/toshi/TObject.h` define them and the `TClass`.
+     `tools/class_units.py [--simple] [UNIT]` lists each unit's class, parent,
+     arguments and vtable slots. Only two units are nothing else
+     (`game/ANavigatingComponent.cpp`, `game/AParticleEmitStrategy.cpp`, one
+     line each); `game/ARandom.cpp` adds a constructor and destructor. The class's vtable is first in
+     `.rodata` after `"bad_alloc"`, then its name. The `TClass` constructor's
+     version argument is `(major << 16) | minor`: 0x10000 in most classes, also
+     0, 0x10001 and 0x20000 (`TObject`). `GetClass` is `const`, as in
+     OpenBarnyard (the code can't show it; the mangled names carry it).
+     A pure virtual slot holds `__pure_virtual` (`0x80012EBC`).
+   - A singleton (`TSingleton<T>`, `include/toshi/TSingleton.h`) keeps its
+     pointer in a template static member, `_t10TSingleton1Z7ARandom.ms_pSingleton`,
+     explicitly set to 0, so in `.sdata`. With `-frepo` it is defined in the
+     first unit that uses it, normally the class's own: give that unit its
+     4 bytes of `.sdata` and `prodg_cc.py` emits it there.
+   - A unit's `.rodata` can hold strings that none of its functions use: they
+     come from inline functions in its headers, which the compiler writes even
+     when it doesn't emit the code. `ALoadTimeProfiler` (`game/Unk7F0063EC.cpp`)
+     has ten (`"ALoadTimeProfiler::ProfileBegin: '%s' : '%s'"`...); to match
+     its `.rodata` the header needs those inline functions, from their callers.
+     `toshi/TObject.cpp` has `"TObject"` before its vtable; a never-emitted
+     inline function that uses the string gives that order (the real one is
+     unknown).
 
 GCC 2.95 (ProDG) C++ rules seen so far:
 - The vtable pointer sits after all the data of the first class with virtual

@@ -3,6 +3,8 @@
 
 #include "toshi/TApplication.h"
 #include "toshi/TString8.h"
+#include "toshi/TClass.h"
+#include "game/ARandom.h"
 
 class AApplication;
 
@@ -63,14 +65,6 @@ public:
     void Unk7F03FD24(TINT a_iUnk) __asm__("fn_7F03FD24"); // fn_7F03FD24
     void Unk7F040F0C(TINT a_iUnk) __asm__("fn_7F040F0C"); // fn_7F040F0C
     TINT m_unk04[(0xAAF60 - 4) / 4];
-};
-
-// Toshi's run-time type information (as in OpenBarnyard): every TObject has a
-// virtual GetClass, and TClass::IsA checks a class against another.
-class TClass {
-public:
-    TBOOL IsA(TClass *a_pClass) __asm__("fn_7F29417C"); // fn_7F29417C
-    TINT m_unk00[0x30 / 4];
 };
 
 // Returned by TUnk7F0115C4::GetUnk. A Toshi TObject (GetClass is its first virtual).
@@ -154,17 +148,6 @@ public:
     void Shutdown() __asm__("fn_7F01FE38");                  // fn_7F01FE38
     void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F01FE3C"); // fn_7F01FE3C
     TINT m_unk00[0x38 / 4];
-};
-class TUnk7F0069BCBase { // vtable at 0, so the data is in the derived class
-public:
-    virtual void Unk1();
-    virtual void Unk2();
-    virtual ~TUnk7F0069BCBase();
-};
-class TUnk7F0069BC : public TUnk7F0069BCBase { // 0x9C bytes, at AApplication+0x38
-public:
-    TUnk7F0069BC() __asm__("fn_7F0069BC");
-    TINT m_unk04[(0x9C - 4) / 4];
 };
 class TUnk7F028A38Base { // vtable at 0, so the data is in the derived class
 public:
@@ -323,7 +306,7 @@ public:
     TBOOL CallbackABC();
     void CallbackAF8();
     static TBOOL OnUnk7CEvent(AApplication *a_pApp, void *a_pUnk, bool *a_pData);
-    static TBOOL CallbackF98(void *a_pUnk);
+    static TBOOL InitialiseClassCallback(TClass *a_pClass, void *a_pData);
 
     TINT m_unk1C;
     TUnk7F013380 *m_pUnk20;
@@ -332,7 +315,7 @@ public:
     TUnk7F02F338 *m_pUnk2C;
     TUnk7F21C7A0 *m_pUnk30;
     TUnk7F01FCE8 *m_pUnk34;
-    TUnk7F0069BC *m_pUnk38;
+    ARandom *m_pRandom;
     TUnk7F028A38 *m_pUnk3C;
     TUnk7F05EF50 *m_pUnk40;
     TUnk7F0751A8 *m_pUnk44;

@@ -23,8 +23,6 @@ void fn_80041F0C(void);
 TINT fn_7F245788(void);
 void fn_7F2AF5D0(void *, TINT);
 void fn_7F006748(TINT);
-TINT fn_7F294220(void *);
-void fn_7F2940F0(void *);
 }
 extern void *lbl_80196100;
 extern TBOOL (*lbl_801960F0)(TUnk7F2458BC *);
@@ -84,9 +82,6 @@ public:
     TINT m_unk00[0x1C / 4];
 };
 
-class TUnk8012EE90;
-extern TUnk8012EE90 lbl_8012EE90;
-extern "C" void fn_7F29435C(TUnk8012EE90 *, TINT, TINT, TBOOL (*)(void *), TINT);
 
 // GCC 2.95 puts the vtable pointer after all of a class's own data, so a
 // vtable at 0x1C in a 0x30-byte object means a base class with 0x1C bytes.
@@ -265,7 +260,7 @@ class TUnk7F240BBCBase { // a Toshi TObject: vtable at 0
     // each slot. Some may be overrides from a class in between.
 public:
     virtual TClass *GetClass() __asm__("fn_7F240B04");
-    virtual void Delete() __asm__("fn_7F294514");
+    virtual void Delete() __asm__("Delete__7TObject");
     virtual ~TUnk7F240BBCBase();
     virtual void Unk4() __asm__("fn_7F0102FC");
     virtual void Unk5() __asm__("fn_7F011534");
@@ -359,7 +354,7 @@ AApplication g_oTheApp;
 
 AApplication::AApplication()
     : m_unk1C(0), m_pUnk20(0), m_pUnk24(0), m_pUnk28(0), m_pUnk2C(0), m_pUnk30(0), m_pUnk34(0),
-      m_pUnk38(0), m_pUnk3C(0), m_pUnk40(0), m_pUnk44(0), m_pUnk48(0), m_pUnk4C(0), m_pUnk50(0),
+      m_pRandom(0), m_pUnk3C(0), m_pUnk40(0), m_pUnk44(0), m_pUnk48(0), m_pUnk4C(0), m_pUnk50(0),
       m_pUnk54(0), m_pUnk58(0), m_pUnk5C(0), m_pUnk60(0), m_pUnk64(0), m_pUnk68(0), m_pUnk6C(0),
       m_unk70(-1), m_unk74(0), m_unk78(0), m_unk7C(0), m_unk80(0.25f),
       m_unk88(0), m_unk8C(-1), m_unk90(-1), m_unk94(0), m_unk98(0), m_unk9C(0), m_unkA0(0),
@@ -406,7 +401,7 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     if (!m_pUnk24->Init())
         return TFALSE;
     new TUnk80195F48;
-    fn_7F29435C(&lbl_8012EE90, 0, 0, CallbackF98, 0);
+    TObject::ms_oClass.RecurseTree(TNULL, TNULL, InitialiseClassCallback, TNULL);
     fn_7F263F70();
     fn_7F2BA7A4(0x20);
     fn_7F2ADC30();
@@ -536,7 +531,7 @@ void AApplication::InitApp()
     PrintMemInfo("20", TNULL);
     PrintMemInfo("21", TNULL);
     m_pUnk20->Update(0.0f);
-    m_pUnk38 = new TUnk7F0069BC;
+    m_pRandom = new ARandom;
     m_pUnk40 = new TUnk7F05EF50;
     m_pUnk44 = new TUnk7F0751A8;
     TUnk801956AC::GetSingleton()->Unk7F028C7C();
@@ -749,8 +744,8 @@ TBOOL AApplication::OnDestroy()
         m_pUnk40 = TNULL;
         delete m_pUnk3C;
         m_pUnk3C = TNULL;
-        delete m_pUnk38;
-        m_pUnk38 = TNULL;
+        delete m_pRandom;
+        m_pRandom = TNULL;
         if (m_pUnk30) {
             m_pUnk30->Shutdown();
             delete m_pUnk30;
@@ -965,11 +960,12 @@ void AApplication::ParseCommandLine(TINT argc, TCHAR **argv)
     }
 }
 
-// fn_7F005F98
-TBOOL AApplication::CallbackF98(void *a_pUnk)
+// fn_7F005F98. InitApp passes it to TObject's TClass::RecurseTree, so it
+// initialises every class.
+TBOOL AApplication::InitialiseClassCallback(TClass *a_pClass, void *a_pData)
 {
-    if (!fn_7F294220(a_pUnk))
-        fn_7F2940F0(a_pUnk);
+    if (!a_pClass->IsInitialized())
+        a_pClass->Initialize();
     return TTRUE;
 }
 

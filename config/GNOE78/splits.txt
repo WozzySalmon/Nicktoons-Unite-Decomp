@@ -26,10 +26,13 @@ game/Unk7F00668C.cpp:
 	.vmtext     start:0x7F00668C end:0x7F00694C
 	.ctors      start:0x7F31492C end:0x7F314930
 
-game/Unk7F00694C.cpp:
+game/ARandom.cpp:
 	.vmtext     start:0x7F00694C end:0x7F006B28
 	.ctors      start:0x7F314930 end:0x7F314934
 	.dtors      start:0x7F31522C end:0x7F315230
+	.rodata     start:0x80043028 end:0x80043068
+	.bss        start:0x800E86F4 end:0x800E8724
+	.sdata      start:0x80195630 end:0x80195634
 
 game/Unk7F006B28.cpp:
 	.vmtext     start:0x7F006B28 end:0x7F0077A0
@@ -580,10 +583,12 @@ game/Unk7F0BB024.cpp:
 	.ctors      start:0x7F314AEC end:0x7F314AF0
 	.dtors      start:0x7F3153D0 end:0x7F3153D4
 
-game/Unk7F0BB1D8.cpp:
+game/ANavigatingComponent.cpp:
 	.vmtext     start:0x7F0BB1D8 end:0x7F0BB31C
 	.ctors      start:0x7F314AF0 end:0x7F314AF4
 	.dtors      start:0x7F3153D4 end:0x7F3153D8
+	.rodata     start:0x8005C268 end:0x8005C2F0
+	.bss        start:0x80127B8C end:0x80127BBC
 
 game/Unk7F0BB31C.cpp:
 	.vmtext     start:0x7F0BB31C end:0x7F0BB4EC
@@ -2326,10 +2331,12 @@ game/Unk7F230D0C.cpp:
 	.ctors      start:0x7F31506C end:0x7F315070
 	.dtors      start:0x7F315918 end:0x7F31591C
 
-game/Unk7F2312C4.cpp:
+game/AParticleEmitStrategy.cpp:
 	.vmtext     start:0x7F2312C4 end:0x7F231408
 	.ctors      start:0x7F315070 end:0x7F315074
 	.dtors      start:0x7F31591C end:0x7F315920
+	.rodata     start:0x800A7018 end:0x800A7078
+	.bss        start:0x8012D874 end:0x8012D8A4
 
 game/Unk7F231408.cpp:
 	.vmtext     start:0x7F231408 end:0x7F234504
@@ -2626,10 +2633,15 @@ game/Unk7F292AE8.cpp:
 	.vmtext     start:0x7F292AE8 end:0x7F293CE8
 	.ctors      start:0x7F31515C end:0x7F315160
 
-game/Unk7F293CE8.cpp:
-	.vmtext     start:0x7F293CE8 end:0x7F29463C
+toshi/Unk7F293CE8.cpp:
+	.vmtext     start:0x7F293CE8 end:0x7F293F68
+
+toshi/TObject.cpp:
+	.vmtext     start:0x7F293F68 end:0x7F29463C
 	.ctors      start:0x7F315160 end:0x7F315164
 	.dtors      start:0x7F315A00 end:0x7F315A04
+	.rodata     start:0x800AE000 end:0x800AE040
+	.bss        start:0x8012EE90 end:0x8012EEC0
 
 game/Unk7F29463C.cpp:
 	.vmtext     start:0x7F29463C end:0x7F295128

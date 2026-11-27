@@ -346,12 +346,16 @@ config.libs = [
         "game",
         [
             Object(NonMatching, "game/AApplication.cpp"),
+            Object(Matching, "game/ARandom.cpp"),
+            Object(Matching, "game/ANavigatingComponent.cpp"),
+            Object(Matching, "game/AParticleEmitStrategy.cpp"),
             Object(Matching, "game/Unk7F2847A4.cpp"),
         ],
     ),
     GameLib(
         "toshi",
         [
+            Object(Matching, "toshi/TObject.cpp"),
             Object(NonMatching, "toshi/TString.cpp"),
         ],
         category="toshi",
