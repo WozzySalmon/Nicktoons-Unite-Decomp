@@ -81,7 +81,8 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    `toshi/TPString8.cpp`, `toshi/TPString16.cpp`, `toshi/T2RedBlackTree.cpp`,
    `toshi/TFreeList.cpp`, `toshi/TApplication.cpp`, `toshi/TBitArray.cpp`,
    `toshi/TDebug.cpp`, `toshi/TDList.cpp`, `toshi/TEvent.cpp`,
-   `game/Unk7F28E5DC.cpp`, `toshi/TTask.cpp`, `toshi/TMutexLock.cpp`.
+   `game/Unk7F28E5DC.cpp`, `toshi/TTask.cpp`, `toshi/TMutexLock.cpp`,
+   `toshi/TRandom.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
    - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`

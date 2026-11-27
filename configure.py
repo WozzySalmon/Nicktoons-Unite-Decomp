@@ -371,6 +371,7 @@ config.libs = [
             Object(Matching, "toshi/TFreeList.cpp"),
             Object(NonMatching, "toshi/TMemory.cpp"),
             Object(Matching, "toshi/TMutexLock.cpp"),
+            Object(Matching, "toshi/TRandom.cpp"),
             Object(Matching, "toshi/T2RedBlackTree.cpp"),
             Object(Matching, "toshi/TPString16.cpp"),
             Object(Matching, "toshi/TPString8.cpp"),

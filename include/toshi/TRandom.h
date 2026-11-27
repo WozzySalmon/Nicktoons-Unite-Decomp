@@ -3,13 +3,44 @@
 
 #include "toshi/Defines.h"
 
-// Toshi's random number generator (ISAAC in OpenBarnyard). 0x94 bytes here;
-// the constructor (fn_7F295128) seeds it from a timer. Not decompiled yet.
+#define RANDSIZL 4
+#define RANDSIZ (1 << RANDSIZL)
+
+// Toshi's random number generator: Bob Jenkins' ISAAC, as in OpenBarnyard
+// (0x94 bytes). The code is in src/toshi/TRandom.cpp. Only the functions the
+// game has out of line are declared.
 class TRandom {
 public:
-    TRandom(); // __7TRandom (fn_7F295128)
+    TRandom();
 
-    TUINT m_unk00[0x94 / 4];
+    TINT GetInt(TUINT32 a_iUpper);
+
+    void SetSeed(TUINT a_uiSeed)
+    {
+        m_uiSeed = a_uiSeed;
+        RandInit();
+    }
+
+    TUINT32 RandRaw()
+    {
+        if (--m_uiRndCnt == (TUINT32)-1) {
+            Isaac();
+            m_uiRndCnt = RANDSIZ - 1;
+            return m_pRandrsl[RANDSIZ - 1];
+        }
+        return m_pRandrsl[m_uiRndCnt];
+    }
+
+    void Isaac();
+    void RandInit();
+
+    TUINT32 m_uiSeed;             // 0x0
+    TUINT32 m_uiRndCnt;           // 0x4
+    TUINT32 m_pRandrsl[RANDSIZ];  // 0x8
+    TUINT32 m_pRandmem[RANDSIZ];  // 0x48
+    TUINT32 m_uiRandA;            // 0x88
+    TUINT32 m_uiRandB;            // 0x8C
+    TUINT32 m_uiRandC;            // 0x90
 };
 
 #endif
