@@ -2,6 +2,7 @@
 // list (OpenJPOG's TFreeList.cpp without the free counts), with a global chain
 // of every list.
 
+#include <new>
 #include "toshi/TFreeList.h"
 #include "toshi/TMemory.h"
 

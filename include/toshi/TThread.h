@@ -1,7 +1,7 @@
 #ifndef TOSHI_TTHREAD_H
 #define TOSHI_TTHREAD_H
 
-#include "toshi/T2DList.h"
+#include "toshi/TDList.h"
 #include "toshi/TMutex.h"
 
 struct OSThread;
@@ -9,7 +9,7 @@ struct OSThread;
 // Toshi's thread (names as in OpenBarnyard's Windows version), on the
 // GameCube's OS threads. The vtable pointer is at 0x328, after the data.
 // The code is in src/toshi/TString.cpp.
-class TThread : public T2DList<TThread>::Node {
+class TThread : public TDList<TThread>::TNode {
 public:
     typedef TUINT8 FLAGS;
     enum FLAGS_ {
@@ -52,7 +52,7 @@ public:
     static TThreadManager *ms_pSingleton;
 
     TMutex m_oMutex;            // 0x00
-    T2DList<TThread> m_Threads; // 0x18
+    TDList<TThread> m_Threads; // 0x18
 };
 
 #endif

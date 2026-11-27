@@ -80,7 +80,8 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    `game/AParticleEmitStrategy.cpp`, `game/ARandom.cpp`, `toshi/TObject.cpp`,
    `toshi/TPString8.cpp`, `toshi/TPString16.cpp`, `toshi/T2RedBlackTree.cpp`,
    `toshi/TFreeList.cpp`, `toshi/TApplication.cpp`, `toshi/TBitArray.cpp`,
-   `toshi/TDebug.cpp`.
+   `toshi/TDebug.cpp`, `toshi/TDList.cpp`, `toshi/TEvent.cpp`,
+   `game/Unk7F28E5DC.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
    - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`
@@ -267,6 +268,17 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   bytes. It got 0x800AE684, the last before `game/Unk7F29ACF0.cpp`'s first
   string. `ms_oNil` is built by a second constructor (`fn_7F29A5AC`, called
   with 0) that points the node at itself.
+- The old `game/Unk7F28DF4C.cpp` held eight source files, each with its
+  `"bad_alloc"` in `.rodata` (0x800AD8D0-0x800AD91C, in this order):
+  TApplication (its vtable, no `"bad_alloc"`), TBitArray, TDebug
+  (`TDebug_FinalPrintf`, then `"%s"`), `game/Unk7F28E5DC.cpp` (a
+  one-callback class), TDList (`TGenericDList::RemoveAll` and
+  `TGenericPriList::Insert`, OpenBarnyard's TDList.cpp), TEvent (OpenJPOG's
+  `TGenericEmitter`/`TGenericListener`, all out of line) and TFreeList. All
+  are linked; the math functions before them (0x7F28DF4C-0x7F28E1AC) are
+  still `game/Unk7F28DF4C.cpp`. The list that TThreadManager keeps is a
+  `TDList` (`include/toshi/TDList.h`): the out-of-line `RemoveAll` shows it
+  isn't OpenBarnyard's inline `T2DList`.
 - `toshi/TApplication.cpp` (0x7F28E1AC-0x7F28E3DC, split from
   `game/Unk7F28DF4C.cpp`, linked) is OpenJPOG's TApplication without the
   console; the kernel is the global `lbl_8019606C`

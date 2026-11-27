@@ -1056,7 +1056,7 @@ void TThreadManager::Delete()
 void TThreadManager::InsertThread(TThread *a_pThread)
 {
     m_oMutex.Lock();
-    m_Threads.PushFront(a_pThread);
+    m_Threads.InsertHead(a_pThread);
     m_oMutex.Unlock();
 }
 
@@ -1072,7 +1072,7 @@ TThread *TThreadManager::FindThread(OSThread *a_hThreadHnd)
     m_oMutex.Lock();
     TThread *pResult = TNULL;
 
-    for (T2GenericDList::Node *pNode = m_Threads.Begin(); pNode != m_Threads.End(); pNode = pNode->m_pNext) {
+    for (TGenericDList::TNode *pNode = m_Threads.Begin(); pNode != m_Threads.End(); pNode = pNode->m_pNext) {
         if (static_cast<TThread *>(pNode)->m_hThreadHnd == a_hThreadHnd) {
             pResult = static_cast<TThread *>(pNode);
             break;

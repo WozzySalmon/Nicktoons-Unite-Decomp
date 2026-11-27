@@ -1,0 +1,26 @@
+#ifndef GAME_UNK7F28E5DC_H
+#define GAME_UNK7F28E5DC_H
+
+#include "toshi/Defines.h"
+
+// A small class that holds one callback and keeps its one instance in
+// lbl_80195FFC. game/Unk7F246108.cpp creates it (8 bytes) with fn_7F246108;
+// AApplication calls it. Not identified yet. The code is in
+// src/game/Unk7F28E5DC.cpp.
+class TUnk7F28E5DC {
+public:
+    typedef void (*t_Callback)();
+
+    TUnk7F28E5DC(t_Callback a_fnCallback);
+    ~TUnk7F28E5DC();
+
+    // Calls the callback, if there is one.
+    void Unk7F28E61C();
+
+    static TUnk7F28E5DC *ms_pInstance __asm__("lbl_80195FFC");
+
+    TINT m_iUnk00;            // 0x0: not used here
+    t_Callback m_fnCallback;  // 0x4
+};
+
+#endif

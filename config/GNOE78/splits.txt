@@ -2631,10 +2631,21 @@ toshi/TDebug.cpp:
 	.rodata     start:0x800AD8DC end:0x800AD8EC
 
 game/Unk7F28E5DC.cpp:
-	.vmtext     start:0x7F28E5DC end:0x7F28E91C
+	.vmtext     start:0x7F28E5DC end:0x7F28E64C
+	.rodata     start:0x800AD8EC end:0x800AD8F8
+	.sdata      start:0x80195FFC end:0x80196000
+
+toshi/TDList.cpp:
+	.vmtext     start:0x7F28E64C end:0x7F28E724
+	.rodata     start:0x800AD8F8 end:0x800AD904
+
+toshi/TEvent.cpp:
+	.vmtext     start:0x7F28E724 end:0x7F28E91C
+	.rodata     start:0x800AD904 end:0x800AD910
 
 toshi/TFreeList.cpp:
 	.vmtext     start:0x7F28E91C end:0x7F28EBC8
+	.rodata     start:0x800AD910 end:0x800AD91C
 	.sdata      start:0x80196000 end:0x80196004
 
 game/Unk7F28EBC8.cpp:

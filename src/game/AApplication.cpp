@@ -3,6 +3,7 @@
 
 #include "game/AApplication.h"
 #include "toshi/TDebug.h"
+#include "game/Unk7F28E5DC.h"
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
 #include "toshi/T2DynamicVector.h"
@@ -114,8 +115,6 @@ public:
 extern TUnk7F2BA68C *lbl_80196140;
 
 // Used by AApplication::OnUpdate. Singletons are named after their instance pointer.
-class TUnk80195FFC { public: void Unk7F28E61C() __asm__("fn_7F28E61C"); }; // fn_7F28E61C
-extern TUnk80195FFC *lbl_80195FFC;
 class TUnk8019606C_10 {
 public:
     void Unk7F295DE0() __asm__("fn_7F295DE0"); // fn_7F295DE0
@@ -126,7 +125,7 @@ public:
 class TUnk8019606C {
 public:
     TINT m_unk00;
-    TINT m_unk04[3]; // 0x4: passed to TUnk7F28E854::Unk7F28E8B4
+    TGenericEmitter m_oUnk04; // 0x4
     TUnk8019606C_10 *m_pUnk10;
 };
 extern TUnk8019606C *lbl_8019606C;
@@ -570,7 +569,7 @@ void AApplication::InitApp()
 
     lbl_8019606C->m_pUnk10->Unk7F295DE0();
     new TUnk80195710;
-    m_unkD4.Unk7F28E8B4(lbl_8019606C->m_unk04, this, OnUnk7CEvent, 0);
+    m_unkD4.Connect(&lbl_8019606C->m_oUnk04, this, (TGenericListener::t_Callback)OnUnk7CEvent, 0);
     m_unk7C = 1;
     m_pUnk60->Update(0.1f);
     TThread::Sleep(200);
@@ -583,7 +582,7 @@ void AApplication::InitApp()
     pUnk->Unk28();
     TUnk7F0115C4::ms_pSingleton->Unk7F011918(pUnk);
     m_pUnk20->Update(0.0f);
-    lbl_80195FFC->Unk7F28E61C();
+    TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
     lbl_80196104->Unk7F2AF7D0(1);
     PrintMemInfo("END AApplication::InitApp", TNULL);
 }
@@ -619,7 +618,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
     // Limits the frame time to m_unk80 (0.25 seconds).
     if (!(a_fDeltaTime <= m_unk80))
         a_fDeltaTime = m_unk80;
-    lbl_80195FFC->Unk7F28E61C();
+    TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
     lbl_80196104->Unk7F2AF7D0(1);
     m_fUnk84 = lbl_8019606C->m_pUnk10->m_fUnk1C;
 
@@ -696,7 +695,7 @@ TBOOL AApplication::OnDestroy()
             m_strUnkA4.Remove(0, m_strUnkA4.Length());
             m_strUnkB0.Remove(0, m_strUnkB0.Length());
         }
-        m_unkD4.Unk7F28E8EC();
+        m_unkD4.Disconnect();
         delete TUnk80195710::ms_pSingleton;
         if (TUnk801958A0::ms_pSingleton)
             TUnk801958A0::ms_pSingleton->Unk7F05F45C();

@@ -2,6 +2,7 @@
 #define GAME_AAPPLICATION_H
 
 #include "toshi/TApplication.h"
+#include "toshi/TEvent.h"
 #include "toshi/TString8.h"
 #include "toshi/TClass.h"
 #include "game/ARandom.h"
@@ -12,15 +13,6 @@ class AApplication;
 // (TUnk7F03AE80), or after their instance pointer for singletons. A comment
 // "vtable at 0xNN" means GCC 2.95 puts the vtable pointer there, after the data.
 
-class TUnk7F28E854 { // 0x14 bytes, at AApplication+0xD4. Destructor fn_7F28E874.
-public:
-    TUnk7F28E854() __asm__("fn_7F28E854");
-    ~TUnk7F28E854();
-    void Unk7F28E8B4(void *a_pEmitter, AApplication *a_pApp,
-                     TBOOL (*a_fnCallback)(AApplication *, void *, bool *), TINT a_iUnk) __asm__("fn_7F28E8B4"); // fn_7F28E8B4
-    void Unk7F28E8EC() __asm__("fn_7F28E8EC"); // fn_7F28E8EC
-    TINT m_unk[5]; // the constructor points 0x0 and 0x4 at the object (a list head?)
-};
 
 class TUnk7F2458BCBase { // vtable at 0x48
 public:
@@ -338,7 +330,7 @@ public:
     TString8 m_strUnkB0; // set by -script: the script's file name without folder and extension
     TINT m_unkBC, m_unkC0, m_unkC4, m_unkC8, m_unkCC;
     TUnk7F2458BC *m_pUnkD0;
-    TUnk7F28E854 m_unkD4;
+    TGenericListener m_unkD4;
 };
 
 extern AApplication g_oTheApp;
