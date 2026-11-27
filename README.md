@@ -24,6 +24,8 @@ No game files are included. You need your own copy of the game.
     are template copies that need other files.
   - `src/toshi/TString.cpp` (Toshi's strings): 38 of the 42 `TString8` functions
     match. The 16-bit string and mutex code in the same unit isn't started.
+  - `src/game/Unk7F2847A4.cpp`: the first unit linked from source (`Matching`),
+    with its data. It registers 23 pooled strings.
   Everything else is still built from the original bytes.
 - The disc has no symbol map. Function names come from Ghidra's analysis
   (`fn_ADDRESS`) until they are named by hand.

@@ -343,6 +343,7 @@ config.libs = [
         "game",
         [
             Object(NonMatching, "game/AApplication.cpp"),
+            Object(Matching, "game/Unk7F2847A4.cpp"),
         ],
     ),
     GameLib(

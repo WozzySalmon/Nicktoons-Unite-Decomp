@@ -2574,6 +2574,9 @@ game/Unk7F2839A4.cpp:
 game/Unk7F2847A4.cpp:
 	.vmtext     start:0x7F2847A4 end:0x7F284820
 	.ctors      start:0x7F315134 end:0x7F315138
+	.rodata     start:0x800AD0DC end:0x800AD1AC
+	.data       start:0x800B8584 end:0x800B863C
+	.bss        start:0x8012EA28 end:0x8012EA38
 
 game/Unk7F284820.cpp:
 	.vmtext     start:0x7F284820 end:0x7F284E8C

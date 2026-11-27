@@ -57,11 +57,19 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    the compiler-generated functions that every unit has under the same name
    (`__static_initialization_and_destruction_0`, `_GLOBAL_.I/.D.*`): they must
    stay `scope:local`, or the linker binds every unit's call to one copy.
-6. The final `OK` check doesn't test our code yet. Every unit is still
-   `NonMatching`, so the build links the original bytes. A unit's code is only
-   proven by the final check once it fully matches (code and data) and is switched
-   to `Matching`. Bustin' Out's notes say SN's linker resolves a missing symbol to 0
-   without an error, so check the undefined symbols before linking a unit.
+6. The final `OK` check only tests units marked `Matching` in `configure.py`; the
+   others are linked from the original bytes. A unit can be switched to
+   `Matching` once all of its code and data match: give it its `.rodata`,
+   `.data` and `.bss` ranges in `splits.txt` (split any `symbols.txt` label that
+   crosses a range end), then `ninja` must still print both `OK`s, and
+   `tools/check_link.py` must find no missing names (Bustin' Out's notes say SN's
+   linker resolves a missing symbol to 0 without an error). The first linked unit
+   is `game/Unk7F2847A4.cpp`.
+   - A unit with no global symbol gets a random `_GLOBAL_.I` name
+     (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
+   - Most units' `.rodata` seems to start with a `"bad_alloc"` string that our
+     compiled objects don't have yet (maybe from a header's inline function). It
+     stays in the neighbouring `auto_` data for now.
 
 GCC 2.95 (ProDG) C++ rules seen so far:
 - The vtable pointer sits after all the data of the first class with virtual
