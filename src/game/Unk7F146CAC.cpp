@@ -21,6 +21,8 @@ class APickupNickTokenGold : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APickupNickTokenGold();
+
     APickupNickTokenGold() __asm__("fn_7F146D44");
 
     TUINT8 m_aUnk[0x184];

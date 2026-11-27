@@ -21,6 +21,8 @@ class ABarrier : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ABarrier();
+
     ABarrier() __asm__("fn_7F15D834");
 
     TUINT8 m_aUnk[0xb4];

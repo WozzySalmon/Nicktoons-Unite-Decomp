@@ -7,10 +7,8 @@
 #include <new>
 #include "toshi/TObject.h"
 
-class AParticleAffector {
+class AParticleAffector : public TObject {
 public:
-    virtual TClass *GetClass() const;
-    virtual void Delete();
     virtual ~AParticleAffector();
     static TClass ms_oClass;
 };

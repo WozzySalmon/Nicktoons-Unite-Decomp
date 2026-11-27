@@ -21,6 +21,8 @@ class APropIgnitableBreakable : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropIgnitableBreakable();
+
     APropIgnitableBreakable() __asm__("fn_7F13058C");
 
     TUINT8 m_aUnk[0x2d4];

@@ -21,6 +21,8 @@ class ACrocker : public TStubBase28, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ACrocker();
+
     ACrocker() __asm__("fn_7F10AFA0");
 
     TUINT8 m_aUnk[0x664];

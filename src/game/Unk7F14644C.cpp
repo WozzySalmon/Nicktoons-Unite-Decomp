@@ -21,6 +21,8 @@ class APickupMegaHealth : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APickupMegaHealth();
+
     APickupMegaHealth() __asm__("fn_7F1464E4");
 
     TUINT8 m_aUnk[0x2c4];

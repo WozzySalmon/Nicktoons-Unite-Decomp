@@ -21,6 +21,8 @@ class ATerrainInterface : public TStubBase4, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ATerrainInterface();
+
     ATerrainInterface() __asm__("fn_7F045E98");
 
     TUINT8 m_aUnk[0x54];

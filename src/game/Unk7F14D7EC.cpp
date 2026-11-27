@@ -21,6 +21,8 @@ class APropLift : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropLift();
+
     APropLift() __asm__("fn_7F14D884");
 
     TUINT8 m_aUnk[0x254];

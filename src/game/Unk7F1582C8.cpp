@@ -21,6 +21,8 @@ class APropSwitchSlam : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropSwitchSlam();
+
     APropSwitchSlam() __asm__("fn_7F158360");
 
     TUINT8 m_aUnk[0x184];

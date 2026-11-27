@@ -49,7 +49,7 @@ TMemory::~TMemory()
     m_FreeBlocks.RemoveAll();
 }
 
-TBOOL TMemory::Initialise(TUINT a_uiHeapSize, TUINT a_uiReservedSize)
+TBOOL TMemory::Initialise(TUINT a_uiHeapSize, TUINT a_uiReservedSize, TUINT a_uiUnused)
 {
     TMemory *pMemory = (TMemory *)SysAllocClear(sizeof(TMemory));
     new (pMemory) TMemory();
@@ -361,7 +361,7 @@ TBOOL TMemory::FreeMemBlock(MemBlock *a_pMemBlock)
     return TTRUE;
 }
 
-TMemory::MemBlock *TMemory::CreateMemBlock(TUINT a_uiSize, const TCHAR *a_szName, MemBlock *a_pOwnerBlock)
+TMemory::MemBlock *TMemory::CreateMemBlock(TUINT a_uiSize, const TCHAR *a_szName, MemBlock *a_pOwnerBlock, TINT a_iUnused)
 {
     void *pMem = Alloc(a_uiSize, 8, a_pOwnerBlock, TNULL, -1);
     return CreateMemBlockInPlace(pMem, a_uiSize, a_szName);

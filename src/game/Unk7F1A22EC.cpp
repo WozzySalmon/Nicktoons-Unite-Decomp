@@ -21,6 +21,8 @@ class AActorTucker : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AActorTucker();
+
     AActorTucker() __asm__("fn_7F1A2384");
 
     TUINT8 m_aUnk[0x4a4];

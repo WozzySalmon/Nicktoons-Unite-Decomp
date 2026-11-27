@@ -21,6 +21,8 @@ class APropDoorHold : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropDoorHold();
+
     APropDoorHold() __asm__("fn_7F140258");
 
     TUINT8 m_aUnk[0x1a4];

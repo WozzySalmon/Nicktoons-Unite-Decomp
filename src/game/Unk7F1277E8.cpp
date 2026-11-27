@@ -21,6 +21,8 @@ class APropCalamitousBarrier : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropCalamitousBarrier();
+
     APropCalamitousBarrier() __asm__("fn_7F127C70");
 
     TUINT8 m_aUnk[0x1d4];

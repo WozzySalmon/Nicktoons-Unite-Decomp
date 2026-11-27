@@ -21,6 +21,8 @@ class APropPausedPlatform : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropPausedPlatform();
+
     APropPausedPlatform() __asm__("fn_7F14E0A0");
 
     TUINT8 m_aUnk[0x254];

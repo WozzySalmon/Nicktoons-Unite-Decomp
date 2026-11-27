@@ -7,10 +7,8 @@
 #include <new>
 #include "toshi/TObject.h"
 
-class TSceneObject {
+class TSceneObject : public TObject {
 public:
-    virtual TClass *GetClass() const;
-    virtual void Delete();
     virtual ~TSceneObject();
     static TClass ms_oClass;
 };

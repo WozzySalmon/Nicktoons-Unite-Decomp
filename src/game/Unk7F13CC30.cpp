@@ -21,6 +21,8 @@ class ATimer : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ATimer();
+
     ATimer() __asm__("fn_7F13CCC8");
 
     TUINT8 m_aUnk[0xd4];

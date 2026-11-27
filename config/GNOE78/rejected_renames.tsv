@@ -8,3 +8,5 @@
 0x7F2A0CFC	__vc__C8TString8i	callers store through the result: the non-const operator[]
 0x7F296B00	__10TMutexLockP6TMutex	not a constructor: it returns Lock()'s result, not this; it is TMutexLock::Create
 0x7F296B30	_._10TMutexLock	called without an in-charge flag; it is TMutexLock::Destroy
+0x7F29C620	Initialise__7TMemoryUiUi	the caller passes a third argument (r5 = 0), as OpenBarnyard's unused a_uiUnused
+0x7F29D088	CreateMemBlock__7TMemoryUiPCcPQ27TMemory8MemBlock	the caller passes a fourth argument (r7 = 0), as OpenBarnyard's unused a_iUnused

@@ -21,6 +21,8 @@ class APropShakable : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropShakable();
+
     APropShakable() __asm__("fn_7F16A2D0");
 
     TUINT8 m_aUnk[0x1b4];

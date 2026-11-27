@@ -93,13 +93,13 @@ def build_dtor_map():
         fns = cu.parse_unit(path)
         by_addr = {a: (n, ins) for n, a, ins in fns}
         for sinit, c in [(a, c) for n, a, ins in fns for c in cu.tclass_calls(ins)]:
-            getclass = [a for n, a, ins in fns
-                        if len(ins) == 3 and ins[2] == "blr" and ins[0].startswith("lis r3,")
-                        and cu.target(ins[0].split(", ")[1]) == c["obj"]]
+            getclass = [a for n, a, ins in fns if cu.is_getclass(ins, c["obj"])]
             if len(getclass) != 1:
                 continue
             hits = []
             for vt in cu.find_vtable(getclass[0]):
+                if cu.word(vt) != 0:
+                    continue  # a secondary vtable (TObject not at 0 in the object)
                 slots = cu.vtable_slots(vt)
                 d = slots[2] if len(slots) > 2 else None
                 if d not in by_addr:
@@ -169,9 +169,7 @@ def plan_class(c, fns, by_addr):
             return None, "parent unknown"
     else:
         parent = None
-    getclass = [a for n, a, ins in fns
-                if len(ins) == 3 and ins[2] == "blr" and ins[0].startswith("lis r3,")
-                and cu.target(ins[0].split(", ")[1]) == c["obj"]]
+    getclass = [a for n, a, ins in fns if cu.is_getclass(ins, c["obj"])]
     if len(getclass) != 1:
         return None, f"{name}: GetClass not found"
     create, in_place = by_addr[c["create"]][1], by_addr[c["create_in_place"]][1]
@@ -250,10 +248,19 @@ def plan(unit):
         k["dtor_inline"] = d[3]
     # _GLOBAL_.I/.D: the functions that call the static initialiser.
     sinit_name = by_addr[sinit][0]
-    callers = [a for n, a, ins in fns if any(i == f"bl {sinit_name}" for i in ins)]
-    if len(callers) != 2:
+    # _GLOBAL_.I passes 1 (initialise), _GLOBAL_.D 0 (destroy), with 0xFFFF as
+    # the priority. Calls are matched by address: after renaming, every unit's
+    # static initialiser has the same name.
+    def calls_sinit(ins):
+        return any(i.startswith("bl ") and by_name_addr.get(i[3:]) == sinit for i in ins)
+    by_name_addr = {n: a for n, a, ins in fns}
+    by_name_addr[sinit_name] = sinit
+    callers = [(a, ins) for n, a, ins in fns if a != sinit and calls_sinit(ins)]
+    gi = [a for a, ins in callers if "li r3, 0x1" in ins]
+    gd = [a for a, ins in callers if "li r3, 0x0" in ins]
+    if len(callers) != 2 or len(gi) != 1 or len(gd) != 1:
         return None, f"{len(callers)} callers of the static initialiser"
-    return {"unit": unit, "classes": classes, "sinit": sinit, "gi": callers[0], "gd": callers[1]}, None
+    return {"unit": unit, "classes": classes, "sinit": sinit, "gi": gi[0], "gd": gd[0]}, None
 
 
 def renames(p):
@@ -337,10 +344,11 @@ def source(p):
         if parent and parent != "TObject" and parent not in names:
             stubs[parent] = stubs.get(parent) or bool(k["dtor"])
     for parent, with_dtor in stubs.items():
-        lines += [f"class {parent} {{", "public:"]
         if with_dtor:
-            lines += ["    virtual TClass *GetClass() const;", "    virtual void Delete();",
-                      f"    virtual ~{parent}();"]
+            # GetClass and Delete come from TObject, as in the real class.
+            lines += [f"class {parent} : public TObject {{", "public:", f"    virtual ~{parent}();"]
+        else:
+            lines += [f"class {parent} {{", "public:"]
         lines += ["    static TClass ms_oClass;", "};", ""]
     offsets = sorted({k["ctor"]["offset"] for k in classes if k["ctor"] and k["ctor"]["offset"]})
     for off in offsets:
@@ -350,7 +358,10 @@ def source(p):
         n = k["name"]
         off = k["ctor"]["offset"] if k["ctor"] else 0
         if off:
-            lines += [f"class {n} : public TStubBase{off:X}, public TObject {{", "    TDECLARE_CLASS();", ""]
+            # The destructor is only declared: an implicit one would be
+            # emitted here under the real destructor's name.
+            lines += [f"class {n} : public TStubBase{off:X}, public TObject {{", "    TDECLARE_CLASS();", "",
+                      "public:", f"    virtual ~{n}();", ""]
             pad = k["size"] - off - 4
         elif k["dtor"]:
             lines += [f"class {n} : public {k['parent']} {{", "    TDECLARE_CLASS();", "",
@@ -360,7 +371,7 @@ def source(p):
             lines += [f"class {n} {{", "    TDECLARE_CLASS();", ""]
             pad = k["size"] - 4
         if k["ctor"]:
-            if not k["dtor"]:
+            if not k["dtor"] and not off:
                 lines += ["public:"]
             # (the default argument is the 0 the create functions pass)
             arg = "TINT a_iUnk = 0" if k["ctor"]["arg"] else ""
@@ -393,6 +404,11 @@ def main():
     # destructor).
     name_of = dict(cu.NAME)
     addr_of = {n: int(a, 16) for n, a in re.findall(r"^(\S+) = \.\w+:0x([0-9A-Fa-f]+);", sym_text, re.M)}
+    rejected = set()
+    for line in (ROOT / "config/GNOE78/rejected_renames.tsv").read_text().splitlines():
+        f = line.split("\t")
+        if len(f) >= 2 and not line.startswith("#"):
+            rejected.add((int(f[0], 16), f[1]))
     done, skipped, dtors = [], {}, 0
     for unit in units:
         if regen:
@@ -406,7 +422,16 @@ def main():
             if why != "0 TClass calls":
                 skipped[unit] = why
             continue
-        rn = renames(p)
+        rn = list(dict.fromkeys(renames(p)))  # a parent in the same unit is renamed twice
+        missing = [f"{a:#x}" for a, new, scope in rn if a not in name_of]
+        if missing:
+            skipped[unit] = f"no symbol at {missing}"
+            continue
+        bad = [new for a, new, scope in rn if (a, new) in rejected]
+        news = [new for a, new, scope in rn if scope is None]  # one name per address
+        if bad or len(set(news)) != len(news):
+            skipped[unit] = f"rejected or repeated names: {bad or news}"
+            continue
         clash = [new for addr, new, scope in rn if scope is None and new in addr_of
                  and addr_of[new] != addr]
         clash += [f"{name_of[addr]} -> {new}" for addr, new, scope in rn

@@ -21,6 +21,8 @@ class APropSwitchSlamRepeating : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropSwitchSlamRepeating();
+
     APropSwitchSlamRepeating() __asm__("fn_7F1588E8");
 
     TUINT8 m_aUnk[0x184];

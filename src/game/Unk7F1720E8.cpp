@@ -21,6 +21,8 @@ class AProjectileFleabotBossBomb : public TStubBase8, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AProjectileFleabotBossBomb();
+
     AProjectileFleabotBossBomb() __asm__("fn_7F172180");
 
     TUINT8 m_aUnk[0x64];

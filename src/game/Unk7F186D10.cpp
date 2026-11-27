@@ -21,6 +21,8 @@ class AProjectilePocketPoofer : public TStubBase8, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AProjectilePocketPoofer();
+
     AProjectilePocketPoofer() __asm__("fn_7F186DA8");
 
     TUINT8 m_aUnk[0x54];

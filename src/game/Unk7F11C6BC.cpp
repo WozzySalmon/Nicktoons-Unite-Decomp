@@ -21,6 +21,8 @@ class AAbilityPod : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AAbilityPod();
+
     AAbilityPod() __asm__("fn_7F11C754");
 
     TUINT8 m_aUnk[0x274];

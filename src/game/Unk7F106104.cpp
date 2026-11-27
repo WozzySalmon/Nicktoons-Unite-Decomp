@@ -21,6 +21,8 @@ class APlankton : public TStubBase28, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APlankton();
+
     APlankton() __asm__("fn_7F10619C");
 
     TUINT8 m_aUnk[0x744];

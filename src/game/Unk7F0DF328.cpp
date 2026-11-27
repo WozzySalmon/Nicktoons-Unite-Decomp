@@ -21,6 +21,8 @@ class AGhostGeneric : public TStubBase28, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AGhostGeneric();
+
     AGhostGeneric() __asm__("fn_7F0DF3C0");
 
     TUINT8 m_aUnk[0x444];

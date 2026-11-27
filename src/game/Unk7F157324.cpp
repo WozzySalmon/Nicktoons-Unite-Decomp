@@ -21,6 +21,8 @@ class APropSwitchPressure : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropSwitchPressure();
+
     APropSwitchPressure() __asm__("fn_7F1573BC");
 
     TUINT8 m_aUnk[0x194];

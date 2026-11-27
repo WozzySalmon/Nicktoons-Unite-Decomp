@@ -21,6 +21,8 @@ class ATeleporterHelper : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ATeleporterHelper();
+
     ATeleporterHelper() __asm__("fn_7F1AB2B0");
 
     TUINT8 m_aUnk[0xc4];

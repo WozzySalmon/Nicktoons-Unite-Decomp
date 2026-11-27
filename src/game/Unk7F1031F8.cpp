@@ -21,6 +21,8 @@ class APopper : public TStubBase28, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APopper();
+
     APopper() __asm__("fn_7F103290");
 
     TUINT8 m_aUnk[0x3f4];

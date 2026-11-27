@@ -21,6 +21,8 @@ class AWorldPropAnimated : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AWorldPropAnimated();
+
     AWorldPropAnimated() __asm__("fn_7F13D040");
 
     TUINT8 m_aUnk[0x154];

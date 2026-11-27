@@ -21,6 +21,8 @@ class AProjectilePlanktonPulseGrenade : public TStubBase8, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AProjectilePlanktonPulseGrenade();
+
     AProjectilePlanktonPulseGrenade() __asm__("fn_7F175E20");
 
     TUINT8 m_aUnk[0x74];

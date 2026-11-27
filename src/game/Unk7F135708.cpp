@@ -21,6 +21,8 @@ class APropShieldGenerator : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropShieldGenerator();
+
     APropShieldGenerator() __asm__("fn_7F1357A0");
 
     TUINT8 m_aUnk[0x1c4];

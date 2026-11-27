@@ -21,6 +21,8 @@ class AGhostRat : public TStubBase28, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AGhostRat();
+
     AGhostRat() __asm__("fn_7F0F7448");
 
     TUINT8 m_aUnk[0x404];

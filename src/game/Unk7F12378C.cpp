@@ -21,6 +21,8 @@ class AParticleEffectTrigger : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AParticleEffectTrigger();
+
     AParticleEffectTrigger() __asm__("fn_7F123824");
 
     TUINT8 m_aUnk[0xd4];

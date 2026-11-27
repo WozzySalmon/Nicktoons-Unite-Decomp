@@ -21,6 +21,8 @@ class AJellyFishHarvester : public TStubBase28, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AJellyFishHarvester();
+
     AJellyFishHarvester() __asm__("fn_7F0E2690");
 
     TUINT8 m_aUnk[0x544];

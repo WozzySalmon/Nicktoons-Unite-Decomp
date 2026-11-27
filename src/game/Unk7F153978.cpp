@@ -21,6 +21,8 @@ class APropTrigger : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropTrigger();
+
     APropTrigger() __asm__("fn_7F153A10");
 
     TUINT8 m_aUnk[0xe4];

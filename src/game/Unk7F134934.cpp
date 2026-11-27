@@ -21,6 +21,8 @@ class APropPrismMain : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropPrismMain();
+
     APropPrismMain() __asm__("fn_7F1349CC");
 
     TUINT8 m_aUnk[0x134];

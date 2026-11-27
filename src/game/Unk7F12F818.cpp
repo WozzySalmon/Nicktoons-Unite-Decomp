@@ -21,6 +21,8 @@ class APropGlowStatic : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropGlowStatic();
+
     APropGlowStatic() __asm__("fn_7F12F8B0");
 
     TUINT8 m_aUnk[0x114];

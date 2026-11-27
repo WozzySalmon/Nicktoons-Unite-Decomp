@@ -21,6 +21,8 @@ class APickupMegaPower : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APickupMegaPower();
+
     APickupMegaPower() __asm__("fn_7F1467E0");
 
     TUINT8 m_aUnk[0x2c4];

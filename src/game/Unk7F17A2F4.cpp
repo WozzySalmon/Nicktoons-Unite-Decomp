@@ -21,6 +21,8 @@ class AProjectileCleft : public TStubBase8, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AProjectileCleft();
+
     AProjectileCleft() __asm__("fn_7F17A38C");
 
     TUINT8 m_aUnk[0x574];

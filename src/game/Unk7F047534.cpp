@@ -17,10 +17,8 @@ public:
     static TClass ms_oClass;
 };
 
-class ASysMesh {
+class ASysMesh : public TObject {
 public:
-    virtual TClass *GetClass() const;
-    virtual void Delete();
     virtual ~ASysMesh();
     static TClass ms_oClass;
 };

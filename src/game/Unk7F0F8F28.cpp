@@ -21,6 +21,8 @@ class AJackFenton : public TStubBase28, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AJackFenton();
+
     AJackFenton() __asm__("fn_7F0F8FC0");
 
     TUINT8 m_aUnk[0x424];

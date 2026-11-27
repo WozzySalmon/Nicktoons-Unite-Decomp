@@ -21,6 +21,8 @@ class AProjectilePopperMine : public TStubBase8, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AProjectilePopperMine();
+
     AProjectilePopperMine() __asm__("fn_7F187640");
 
     TUINT8 m_aUnk[0x74];

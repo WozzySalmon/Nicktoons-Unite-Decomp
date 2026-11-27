@@ -21,6 +21,8 @@ class AWaypointEntity : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AWaypointEntity();
+
     AWaypointEntity() __asm__("fn_7F1AB65C");
 
     TUINT8 m_aUnk[0xc4];

@@ -12,10 +12,8 @@ public:
     static TClass ms_oClass;
 };
 
-class TMaterial {
+class TMaterial : public TObject {
 public:
-    virtual TClass *GetClass() const;
-    virtual void Delete();
     virtual ~TMaterial();
     static TClass ms_oClass;
 };

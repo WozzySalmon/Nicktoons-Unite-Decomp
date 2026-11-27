@@ -21,6 +21,8 @@ class ATimmy : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ATimmy();
+
     ATimmy() __asm__("fn_7F0A9AA0");
 
     TUINT8 m_aUnk[0x594];

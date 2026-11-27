@@ -16,6 +16,8 @@ class ANTWorldEntity : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ANTWorldEntity();
+
     ANTWorldEntity() __asm__("fn_7F082024");
 
     TUINT8 m_aUnk[0xb4];

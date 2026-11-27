@@ -21,6 +21,8 @@ class APickupInvulnerability : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APickupInvulnerability();
+
     APickupInvulnerability() __asm__("fn_7F143DF0");
 
     TUINT8 m_aUnk[0x2e4];

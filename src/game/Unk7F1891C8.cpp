@@ -21,6 +21,8 @@ class AProjectileRemedy : public TStubBase8, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AProjectileRemedy();
+
     AProjectileRemedy() __asm__("fn_7F189260");
 
     TUINT8 m_aUnk[0x54];

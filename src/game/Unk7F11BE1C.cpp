@@ -21,6 +21,8 @@ class ACalamitousTurret : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ACalamitousTurret();
+
     ACalamitousTurret() __asm__("fn_7F11BEB4");
 
     TUINT8 m_aUnk[0x144];

@@ -21,6 +21,8 @@ class ANTWorldEntityAnimated : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ANTWorldEntityAnimated();
+
     ANTWorldEntityAnimated() __asm__("fn_7F084BA4");
 
     TUINT8 m_aUnk[0x134];

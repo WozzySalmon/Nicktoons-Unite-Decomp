@@ -21,6 +21,8 @@ class AWalker : public TStubBase28, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AWalker();
+
     AWalker() __asm__("fn_7F0F2640");
 
     TUINT8 m_aUnk[0xaf4];

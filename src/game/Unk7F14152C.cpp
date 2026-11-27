@@ -21,6 +21,8 @@ class APropDoorElectric : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropDoorElectric();
+
     APropDoorElectric() __asm__("fn_7F141AFC");
 
     TUINT8 m_aUnk[0x194];

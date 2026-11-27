@@ -21,6 +21,8 @@ class ADamageBarrier : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ADamageBarrier();
+
     ADamageBarrier() __asm__("fn_7F15DCA8");
 
     TUINT8 m_aUnk[0xc4];

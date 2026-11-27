@@ -7,10 +7,8 @@
 #include <new>
 #include "toshi/TObject.h"
 
-class APlayerBehaviour {
+class APlayerBehaviour : public TObject {
 public:
-    virtual TClass *GetClass() const;
-    virtual void Delete();
     virtual ~APlayerBehaviour();
     static TClass ms_oClass;
 };

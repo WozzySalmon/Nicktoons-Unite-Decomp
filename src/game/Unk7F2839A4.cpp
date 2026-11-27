@@ -7,10 +7,8 @@
 #include <new>
 #include "toshi/TObject.h"
 
-class PPropertyBlock {
+class PPropertyBlock : public TObject {
 public:
-    virtual TClass *GetClass() const;
-    virtual void Delete();
     virtual ~PPropertyBlock();
     static TClass ms_oClass;
 };

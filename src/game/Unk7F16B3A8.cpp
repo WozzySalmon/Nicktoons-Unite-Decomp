@@ -21,6 +21,8 @@ class APropShrinkable : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropShrinkable();
+
     APropShrinkable() __asm__("fn_7F16B440");
 
     TUINT8 m_aUnk[0x174];

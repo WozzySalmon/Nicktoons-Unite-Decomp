@@ -16,6 +16,8 @@ class ANamedAnimationSet : public TStubBase4, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ANamedAnimationSet();
+
     ANamedAnimationSet() __asm__("fn_7F023984");
 
     TUINT8 m_aUnk[0x20];

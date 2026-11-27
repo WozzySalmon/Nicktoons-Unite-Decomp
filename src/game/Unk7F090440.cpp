@@ -21,6 +21,8 @@ class ADanny : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ADanny();
+
     ADanny() __asm__("fn_7F0904D8");
 
     TUINT8 m_aUnk[0x574];

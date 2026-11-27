@@ -21,6 +21,8 @@ class AZombieFemale2 : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AZombieFemale2();
+
     AZombieFemale2() __asm__("fn_7F1A7220");
 
     TUINT8 m_aUnk[0x324];

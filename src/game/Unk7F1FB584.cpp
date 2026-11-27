@@ -21,6 +21,8 @@ class ACrystalIce : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ACrystalIce();
+
     ACrystalIce() __asm__("fn_7F1FB61C");
 
     TUINT8 m_aUnk[0x174];

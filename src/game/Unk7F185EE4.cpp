@@ -21,6 +21,8 @@ class AProjectileGruntBomb : public TStubBase8, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AProjectileGruntBomb();
+
     AProjectileGruntBomb() __asm__("fn_7F185F7C");
 
     TUINT8 m_aUnk[0x74];

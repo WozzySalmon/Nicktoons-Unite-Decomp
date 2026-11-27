@@ -21,6 +21,8 @@ class AActorHarvesterSuck : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AActorHarvesterSuck();
+
     AActorHarvesterSuck() __asm__("fn_7F1A0280");
 
     TUINT8 m_aUnk[0x1f4];

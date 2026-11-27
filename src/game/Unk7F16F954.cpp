@@ -21,6 +21,8 @@ class AProjectileCrockerSeekerMissile : public TStubBase8, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AProjectileCrockerSeekerMissile();
+
     AProjectileCrockerSeekerMissile() __asm__("fn_7F16F9EC");
 
     TUINT8 m_aUnk[0x64];

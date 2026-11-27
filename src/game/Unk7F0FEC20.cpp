@@ -21,6 +21,8 @@ class AFleabotBoss : public TStubBase28, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AFleabotBoss();
+
     AFleabotBoss() __asm__("fn_7F0FECB8");
 
     TUINT8 m_aUnk[0x584];

@@ -7,10 +7,8 @@
 #include <new>
 #include "toshi/TObject.h"
 
-class TGUIDeserialisable {
+class TGUIDeserialisable : public TObject {
 public:
-    virtual TClass *GetClass() const;
-    virtual void Delete();
     virtual ~TGUIDeserialisable();
     static TClass ms_oClass;
 };

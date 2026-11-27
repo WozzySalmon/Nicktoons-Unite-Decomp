@@ -21,6 +21,8 @@ class APhaseSoldier : public TStubBase28, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APhaseSoldier();
+
     APhaseSoldier() __asm__("fn_7F0EB920");
 
     TUINT8 m_aUnk[0x5f4];

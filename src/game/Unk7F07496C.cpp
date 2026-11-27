@@ -21,6 +21,8 @@ class AEntityAnimUnitTest : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AEntityAnimUnitTest();
+
     AEntityAnimUnitTest() __asm__("fn_7F074C94");
 
     TUINT8 m_aUnk[0xc4];

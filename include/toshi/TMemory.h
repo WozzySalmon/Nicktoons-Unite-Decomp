@@ -80,7 +80,7 @@ public:
     static TBOOL IsProcess(MemNode *a_pNode) { return (a_pNode->uiSize & 1) ? TTRUE : TFALSE; }
     static TUINT GetNodeSize(MemNode *a_pNode) { return a_pNode->uiSize & ~3; }
 
-    static TBOOL Initialise(TUINT a_uiHeapSize, TUINT a_uiReservedSize);
+    static TBOOL Initialise(TUINT a_uiHeapSize, TUINT a_uiReservedSize, TUINT a_uiUnused = 0);
     static void Deinitialise();
     static TUINT GetFreePhysicalMemory() __asm__("fn_7F29C750");
     static void SysFree(void *a_pMem) __asm__("fn_7F29C774");
@@ -93,7 +93,7 @@ public:
     void *Realloc(void *a_pMem, TUINT a_uiSize, MemBlock *a_pMemBlock) __asm__("fn_7F29CD90");
     MemBlock *CreateMemBlockInPlace(void *a_pMem, TUINT a_uiSize, const TCHAR *a_szName);
     TBOOL FreeMemBlock(MemBlock *a_pMemBlock);
-    MemBlock *CreateMemBlock(TUINT a_uiSize, const TCHAR *a_szName, MemBlock *a_pOwnerBlock);
+    MemBlock *CreateMemBlock(TUINT a_uiSize, const TCHAR *a_szName, MemBlock *a_pOwnerBlock, TINT a_iUnused = 0);
     MemBlock *CreateMemBlockInPlace2(void *a_pMem, TUINT a_uiSize, const TCHAR *a_szName) __asm__("fn_7F29D0DC");
     void DestroyMemBlock(MemBlock *a_pMemBlock);
     static void GetMemInfo(MemInfo &a_rMemInfo, MemBlock *a_pMemBlock);

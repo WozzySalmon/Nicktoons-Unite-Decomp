@@ -21,6 +21,8 @@ class AMiniFleabot : public TStubBase28, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AMiniFleabot();
+
     AMiniFleabot() __asm__("fn_7F0FABF8");
 
     TUINT8 m_aUnk[0x4e4];

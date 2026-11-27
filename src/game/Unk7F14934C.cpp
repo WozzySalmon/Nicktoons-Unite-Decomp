@@ -21,6 +21,8 @@ class APickupSubquestToken : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APickupSubquestToken();
+
     APickupSubquestToken() __asm__("fn_7F14A5DC");
 
     TUINT8 m_aUnk[0x184];

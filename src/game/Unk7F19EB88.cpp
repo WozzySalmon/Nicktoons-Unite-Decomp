@@ -21,6 +21,8 @@ class AActorFlyingDutchmanShip : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AActorFlyingDutchmanShip();
+
     AActorFlyingDutchmanShip() __asm__("fn_7F19EC20");
 
     TUINT8 m_aUnk[0x164];

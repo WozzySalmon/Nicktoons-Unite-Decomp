@@ -7,10 +7,8 @@
 #include <new>
 #include "toshi/TObject.h"
 
-class TResource {
+class TResource : public TObject {
 public:
-    virtual TClass *GetClass() const;
-    virtual void Delete();
     virtual ~TResource();
     static TClass ms_oClass;
 };

@@ -7,10 +7,8 @@
 #include <new>
 #include "toshi/TObject.h"
 
-class TGUIAudioContext {
+class TGUIAudioContext : public TObject {
 public:
-    virtual TClass *GetClass() const;
-    virtual void Delete();
     virtual ~TGUIAudioContext();
     static TClass ms_oClass;
 };

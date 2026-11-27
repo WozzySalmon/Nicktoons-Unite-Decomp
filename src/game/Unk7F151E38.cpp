@@ -21,6 +21,8 @@ class APropMiniGameTrigger : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropMiniGameTrigger();
+
     APropMiniGameTrigger() __asm__("fn_7F151ED0");
 
     TUINT8 m_aUnk[0xf4];

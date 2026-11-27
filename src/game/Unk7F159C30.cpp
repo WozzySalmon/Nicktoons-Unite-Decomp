@@ -21,6 +21,8 @@ class APropAnemone : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropAnemone();
+
     APropAnemone() __asm__("fn_7F159CC8");
 
     TUINT8 m_aUnk[0x194];

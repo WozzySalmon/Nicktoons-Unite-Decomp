@@ -7,10 +7,8 @@
 #include <new>
 #include "toshi/TObject.h"
 
-class TVertexFactoryResourceInterface {
+class TVertexFactoryResourceInterface : public TObject {
 public:
-    virtual TClass *GetClass() const;
-    virtual void Delete();
     virtual ~TVertexFactoryResourceInterface();
     static TClass ms_oClass;
 };

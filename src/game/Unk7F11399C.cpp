@@ -21,6 +21,8 @@ class ACalamitous : public TStubBase28, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ACalamitous();
+
     ACalamitous() __asm__("fn_7F113A60");
 
     TUINT8 m_aUnk[0x864];

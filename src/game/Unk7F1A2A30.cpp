@@ -21,6 +21,8 @@ class ABoxGhost : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ABoxGhost();
+
     ABoxGhost() __asm__("fn_7F1A2AC8");
 
     TUINT8 m_aUnk[0x4b4];

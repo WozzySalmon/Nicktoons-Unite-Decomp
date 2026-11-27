@@ -7,10 +7,8 @@
 #include <new>
 #include "toshi/TObject.h"
 
-class AAISchedule {
+class AAISchedule : public TObject {
 public:
-    virtual TClass *GetClass() const;
-    virtual void Delete();
     virtual ~AAISchedule();
     static TClass ms_oClass;
 };

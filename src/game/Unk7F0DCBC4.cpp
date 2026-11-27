@@ -21,6 +21,8 @@ class AGhostPirate : public TStubBase28, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AGhostPirate();
+
     AGhostPirate() __asm__("fn_7F0DCC5C");
 
     TUINT8 m_aUnk[0x484];

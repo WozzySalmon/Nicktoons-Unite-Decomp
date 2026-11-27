@@ -21,6 +21,8 @@ class ASyndicateGruntUWBomber : public TStubBase28, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ASyndicateGruntUWBomber();
+
     ASyndicateGruntUWBomber() __asm__("fn_7F0CD230");
 
     TUINT8 m_aUnk[0x414];

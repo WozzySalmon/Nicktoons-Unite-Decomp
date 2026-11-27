@@ -21,6 +21,8 @@ class AProjectileVladFastAttackMissile : public TStubBase8, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AProjectileVladFastAttackMissile();
+
     AProjectileVladFastAttackMissile() __asm__("fn_7F174B4C");
 
     TUINT8 m_aUnk[0x144];

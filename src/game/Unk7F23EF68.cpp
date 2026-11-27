@@ -7,10 +7,8 @@
 #include <new>
 #include "toshi/TObject.h"
 
-class ANTGameState {
+class ANTGameState : public TObject {
 public:
-    virtual TClass *GetClass() const;
-    virtual void Delete();
     virtual ~ANTGameState();
     static TClass ms_oClass;
 };

@@ -21,6 +21,8 @@ class APropEndLevel : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropEndLevel();
+
     APropEndLevel() __asm__("fn_7F12AE44");
 
     TUINT8 m_aUnk[0x104];

@@ -21,6 +21,8 @@ class AFxGlow : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AFxGlow();
+
     AFxGlow() __asm__("fn_7F1AA0FC");
 
     TUINT8 m_aUnk[0xf4];

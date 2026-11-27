@@ -21,6 +21,8 @@ class AWorldPropStatic : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AWorldPropStatic();
+
     AWorldPropStatic() __asm__("fn_7F13E784");
 
     TUINT8 m_aUnk[0xf4];

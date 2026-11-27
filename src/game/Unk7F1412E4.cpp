@@ -21,6 +21,8 @@ class APropDoorTriggerOnce : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropDoorTriggerOnce();
+
     APropDoorTriggerOnce() __asm__("fn_7F14137C");
 
     TUINT8 m_aUnk[0x184];

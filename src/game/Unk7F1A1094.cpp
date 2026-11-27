@@ -21,6 +21,8 @@ class AActorSandy : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AActorSandy();
+
     AActorSandy() __asm__("fn_7F1A112C");
 
     TUINT8 m_aUnk[0x4a4];

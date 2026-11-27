@@ -7,18 +7,14 @@
 #include <new>
 #include "toshi/TObject.h"
 
-class ASpriteShader {
+class ASpriteShader : public TObject {
 public:
-    virtual TClass *GetClass() const;
-    virtual void Delete();
     virtual ~ASpriteShader();
     static TClass ms_oClass;
 };
 
-class ASpriteMaterial {
+class ASpriteMaterial : public TObject {
 public:
-    virtual TClass *GetClass() const;
-    virtual void Delete();
     virtual ~ASpriteMaterial();
     static TClass ms_oClass;
 };

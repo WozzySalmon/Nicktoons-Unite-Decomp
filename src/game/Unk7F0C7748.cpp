@@ -21,6 +21,8 @@ class AEnemyTrigger : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AEnemyTrigger();
+
     AEnemyTrigger() __asm__("fn_7F0C77E0");
 
     TUINT8 m_aUnk[0x1b4];

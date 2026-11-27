@@ -21,6 +21,8 @@ class AGorilla : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AGorilla();
+
     AGorilla() __asm__("fn_7F1A8128");
 
     TUINT8 m_aUnk[0x2e4];

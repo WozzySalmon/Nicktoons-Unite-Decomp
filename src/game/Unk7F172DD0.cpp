@@ -21,6 +21,8 @@ class AProjectileVlad : public TStubBase8, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AProjectileVlad();
+
     AProjectileVlad() __asm__("fn_7F172E68");
 
     TUINT8 m_aUnk[0x84];

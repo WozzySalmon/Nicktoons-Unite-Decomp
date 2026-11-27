@@ -21,6 +21,8 @@ class APatrick : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APatrick();
+
     APatrick() __asm__("fn_7F09A9C0");
 
     TUINT8 m_aUnk[0x304];

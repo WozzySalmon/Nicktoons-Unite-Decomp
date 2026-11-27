@@ -21,6 +21,8 @@ class AProjectileCrockerToyBlast : public TStubBase8, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AProjectileCrockerToyBlast();
+
     AProjectileCrockerToyBlast() __asm__("fn_7F170E14");
 
     TUINT8 m_aUnk[0xd4];

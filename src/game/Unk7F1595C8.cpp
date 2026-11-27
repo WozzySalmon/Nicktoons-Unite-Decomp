@@ -21,6 +21,8 @@ class APropValve : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropValve();
+
     APropValve() __asm__("fn_7F159660");
 
     TUINT8 m_aUnk[0x184];

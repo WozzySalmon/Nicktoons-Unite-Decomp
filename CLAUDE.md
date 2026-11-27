@@ -129,7 +129,13 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
      then TObject. N is 0x18 in 135 of them, then 0x8, 0x28 and 0x4. `--regen` rewrites the existing stubs. Skipped: the
      two units whose create function is in another unit. The static
      initialiser doesn't pass strict mode in any stub: the class names are
-     strings, which need the unit's `.rodata` (see above).
+     strings, which need the unit's `.rodata` (see above). Limits to fix
+     when a stub becomes real source: its vtables have only the slots it
+     declares (the destructor's match checks only the vtable's name); its
+     `_GLOBAL_.I/.D` names assume `GetClass` is the file's first global
+     symbol, which is wrong in the 76 units where other functions come
+     first; and 13 `ms_oClass` labels in `symbols.txt` are longer than a
+     `TClass` (0x30 bytes) and must be split before the unit is linked.
    - A singleton (`TSingleton<T>`, `include/toshi/TSingleton.h`) keeps its
      pointer in a template static member, `_t10TSingleton1Z7ARandom.ms_pSingleton`,
      explicitly set to 0, so in `.sdata`. With `-frepo` it is defined in the

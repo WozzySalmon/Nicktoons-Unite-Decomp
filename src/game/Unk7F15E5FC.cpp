@@ -21,6 +21,8 @@ class ADeathZone : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ADeathZone();
+
     ADeathZone() __asm__("fn_7F15E694");
 
     TUINT8 m_aUnk[0x1b4];

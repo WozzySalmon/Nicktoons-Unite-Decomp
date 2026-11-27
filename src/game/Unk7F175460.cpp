@@ -21,6 +21,8 @@ class AProjectileWaterBomb : public TStubBase8, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AProjectileWaterBomb();
+
     AProjectileWaterBomb() __asm__("fn_7F1754F8");
 
     TUINT8 m_aUnk[0x64];

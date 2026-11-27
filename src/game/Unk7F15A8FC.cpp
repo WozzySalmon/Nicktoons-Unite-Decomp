@@ -21,6 +21,8 @@ class APropSeesaw : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropSeesaw();
+
     APropSeesaw() __asm__("fn_7F15A994");
 
     TUINT8 m_aUnk[0x194];

@@ -21,6 +21,8 @@ class AIceCube : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AIceCube();
+
     AIceCube() __asm__("fn_7F1FC090");
 
     TUINT8 m_aUnk[0x234];

@@ -21,6 +21,8 @@ class APropTrampPlatform : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropTrampPlatform();
+
     APropTrampPlatform() __asm__("fn_7F150FB4");
 
     TUINT8 m_aUnk[0x274];

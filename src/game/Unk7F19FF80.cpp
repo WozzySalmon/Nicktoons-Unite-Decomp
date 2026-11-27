@@ -21,6 +21,8 @@ class AActorGoddard : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AActorGoddard();
+
     AActorGoddard() __asm__("fn_7F1A0018");
 
     TUINT8 m_aUnk[0x4a4];

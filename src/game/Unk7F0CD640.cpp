@@ -21,6 +21,8 @@ class ASyndicateGruntW : public TStubBase28, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ASyndicateGruntW();
+
     ASyndicateGruntW(TINT a_iUnk = 0) __asm__("fn_7F0CD6E0");
 
     TUINT8 m_aUnk[0x414];

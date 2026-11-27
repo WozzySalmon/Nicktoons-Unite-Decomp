@@ -21,6 +21,8 @@ class ARespawnPoint : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ARespawnPoint();
+
     ARespawnPoint() __asm__("fn_7F16046C");
 
     TUINT8 m_aUnk[0xb4];

@@ -21,6 +21,8 @@ class ACalamitousCollisionEntity : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ACalamitousCollisionEntity();
+
     ACalamitousCollisionEntity() __asm__("fn_7F11B1D0");
 
     TUINT8 m_aUnk[0xb4];

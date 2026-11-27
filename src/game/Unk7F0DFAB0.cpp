@@ -21,6 +21,8 @@ class AGiantClam : public TStubBase28, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AGiantClam();
+
     AGiantClam() __asm__("fn_7F0DFB48");
 
     TUINT8 m_aUnk[0x414];

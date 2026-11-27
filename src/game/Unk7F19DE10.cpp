@@ -21,6 +21,8 @@ class AActorBoxGhost : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AActorBoxGhost();
+
     AActorBoxGhost() __asm__("fn_7F19DEA8");
 
     TUINT8 m_aUnk[0x164];

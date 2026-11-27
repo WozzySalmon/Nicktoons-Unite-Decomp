@@ -7,10 +7,8 @@
 #include <new>
 #include "toshi/TObject.h"
 
-class AAIBehaviour {
+class AAIBehaviour : public TObject {
 public:
-    virtual TClass *GetClass() const;
-    virtual void Delete();
     virtual ~AAIBehaviour();
     static TClass ms_oClass;
 };

@@ -21,6 +21,8 @@ class AActorWanda : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AActorWanda();
+
     AActorWanda() __asm__("fn_7F1A25F4");
 
     TUINT8 m_aUnk[0x4a4];

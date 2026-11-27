@@ -21,6 +21,8 @@ class APropTransporter : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropTransporter();
+
     APropTransporter() __asm__("fn_7F139FE8");
 
     TUINT8 m_aUnk[0xe4];

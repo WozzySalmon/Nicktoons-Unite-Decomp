@@ -21,6 +21,8 @@ class APickupLife : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APickupLife();
+
     APickupLife() __asm__("fn_7F144984");
 
     TUINT8 m_aUnk[0x234];

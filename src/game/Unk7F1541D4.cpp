@@ -21,6 +21,8 @@ class APropTriggerAnimation : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropTriggerAnimation();
+
     APropTriggerAnimation() __asm__("fn_7F15426C");
 
     TUINT8 m_aUnk[0x114];

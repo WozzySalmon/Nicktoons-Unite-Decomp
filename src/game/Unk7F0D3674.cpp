@@ -21,6 +21,8 @@ class ADoomsdayTrooperShieldedUW : public TStubBase28, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ADoomsdayTrooperShieldedUW();
+
     ADoomsdayTrooperShieldedUW() __asm__("fn_7F0D370C");
 
     TUINT8 m_aUnk[0x5e4];

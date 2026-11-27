@@ -21,6 +21,8 @@ class APropCurvePlatform : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropCurvePlatform();
+
     APropCurvePlatform() __asm__("fn_7F14C880");
 
     TUINT8 m_aUnk[0x264];

@@ -21,6 +21,8 @@ class ASyndicateGruntUWMelee : public TStubBase28, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ASyndicateGruntUWMelee();
+
     ASyndicateGruntUWMelee() __asm__("fn_7F0CD484");
 
     TUINT8 m_aUnk[0x414];

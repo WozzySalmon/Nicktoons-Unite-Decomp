@@ -21,6 +21,8 @@ class ACrystalFire : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ACrystalFire();
+
     ACrystalFire() __asm__("fn_7F1FAA08");
 
     TUINT8 m_aUnk[0x1c4];

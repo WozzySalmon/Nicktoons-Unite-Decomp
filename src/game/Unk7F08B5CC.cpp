@@ -21,6 +21,8 @@ class ABob : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ABob();
+
     ABob() __asm__("fn_7F08B664");
 
     TUINT8 m_aUnk[0x5a4];

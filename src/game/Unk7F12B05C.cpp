@@ -21,6 +21,8 @@ class APropFleabossGenerator : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropFleabossGenerator();
+
     APropFleabossGenerator() __asm__("fn_7F12B0F4");
 
     TUINT8 m_aUnk[0x174];

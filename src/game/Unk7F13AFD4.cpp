@@ -21,6 +21,8 @@ class APropWater : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropWater();
+
     APropWater() __asm__("fn_7F13B06C");
 
     TUINT8 m_aUnk[0x1a4];

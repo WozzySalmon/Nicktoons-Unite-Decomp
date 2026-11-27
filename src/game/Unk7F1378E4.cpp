@@ -21,6 +21,8 @@ class APropSoundEmitter : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropSoundEmitter();
+
     APropSoundEmitter() __asm__("fn_7F13797C");
 
     TUINT8 m_aUnk[0xd4];

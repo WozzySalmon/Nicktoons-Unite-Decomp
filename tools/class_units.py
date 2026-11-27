@@ -90,6 +90,14 @@ def parse_unit(path):
     return [tuple(f) for f in fns]
 
 
+def is_getclass(insns, obj):
+    """Whether a function is `return &obj;` (GetClass)."""
+    return (len(insns) == 3 and insns[2] == "blr"
+            and re.fullmatch(r"lis r3, (\S+)@ha", insns[0]) is not None
+            and re.fullmatch(r"addi r3, r3, (\S+)@l", insns[1]) is not None
+            and target(insns[0].split(", ")[1]) == obj == target(insns[1].split(", ")[2]))
+
+
 def tclass_calls(insns):
     """The argument values of each call to the TClass constructor in a function."""
     regs, stack, calls = {}, {}, []
@@ -109,9 +117,18 @@ def tclass_calls(insns):
         elif op == "ori" and isinstance(regs.get(a[1]), int):
             regs[a[0]] = regs[a[1]] | int(a[2], 0)
         elif op == "addi" and "@l" in a[2]:
-            regs[a[0]] = target(a[2])
+            ha = regs.get(a[1])
+            ok = isinstance(ha, tuple) and ha[1].split("@")[0] == a[2].split("@")[0]
+            regs[a[0]] = target(a[2]) if ok else None
         elif op == "stw" and a[1].endswith("(r1)"):
             stack[int(a[1][:-4], 0)] = regs.get(a[0])
+        elif op == "mr":
+            regs[a[0]] = regs.get(a[1])
+        elif op == "lmw":
+            for r in range(int(a[0][1:]), 32):
+                regs.pop(f"r{r}", None)
+        elif re.fullmatch(r"r\d+", a[0] if a else "") and not op.startswith(("st", "cmp", "b", "mt")):
+            regs.pop(a[0], None)  # any other instruction that writes a register
         elif op == "bl":
             if target(a[0]) == TCLASS_CTOR:
                 calls.append({"obj": regs.get("r3"), "name": regs.get("r4"), "parent": regs.get("r5"),
@@ -122,6 +139,7 @@ def tclass_calls(insns):
             # initialiser that builds several TClass objects loads a shared
             # argument once into one of them.
             regs = {r: v for r, v in regs.items() if re.fullmatch(r"r(1[4-9]|2\d|3[01])", r)}
+            stack = {}
     return calls
 
 
@@ -219,7 +237,7 @@ def describe(unit):
             simple = False
         getclass = None
         for n, a, ins in fns:
-            if len(ins) == 3 and ins[2] == "blr" and ins[0].startswith("lis r3,") and target(ins[0].split(", ")[1]) == c["obj"]:
+            if is_getclass(ins, c["obj"]):
                 getclass = a
         vts = find_vtable(getclass) if getclass else []
         line = (f"  {cname}: parent {parent}, version {c['version']:#x}, size {c['size']:#x}, "

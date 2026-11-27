@@ -21,6 +21,8 @@ class APropSectionRespawnPoint : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropSectionRespawnPoint();
+
     APropSectionRespawnPoint() __asm__("fn_7F1353BC");
 
     TUINT8 m_aUnk[0x104];

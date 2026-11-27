@@ -21,6 +21,8 @@ class AActorSam : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AActorSam();
+
     AActorSam() __asm__("fn_7F1A0EC8");
 
     TUINT8 m_aUnk[0x4a4];

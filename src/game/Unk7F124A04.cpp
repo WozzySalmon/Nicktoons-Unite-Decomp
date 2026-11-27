@@ -21,6 +21,8 @@ class APropBomb : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropBomb();
+
     APropBomb() __asm__("fn_7F124A9C");
 
     TUINT8 m_aUnk[0x274];

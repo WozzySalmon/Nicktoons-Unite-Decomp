@@ -21,6 +21,8 @@ class APropSwitchTarget : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropSwitchTarget();
+
     APropSwitchTarget() __asm__("fn_7F159048");
 
     TUINT8 m_aUnk[0x184];

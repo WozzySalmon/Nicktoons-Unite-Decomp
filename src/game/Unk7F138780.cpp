@@ -21,6 +21,8 @@ class APropStamper : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropStamper();
+
     APropStamper() __asm__("fn_7F138818");
 
     TUINT8 m_aUnk[0x224];

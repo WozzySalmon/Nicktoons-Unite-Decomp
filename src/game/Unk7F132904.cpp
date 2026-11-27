@@ -21,6 +21,8 @@ class APropPortal : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropPortal();
+
     APropPortal() __asm__("fn_7F13299C");
 
     TUINT8 m_aUnk[0x184];

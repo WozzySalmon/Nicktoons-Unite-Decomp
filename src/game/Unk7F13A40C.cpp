@@ -21,6 +21,8 @@ class APropTutorial : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropTutorial();
+
     APropTutorial() __asm__("fn_7F13A4A4");
 
     TUINT8 m_aUnk[0x214];

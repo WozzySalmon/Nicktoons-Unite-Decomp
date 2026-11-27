@@ -21,6 +21,8 @@ class AMusicTrigger : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AMusicTrigger();
+
     AMusicTrigger() __asm__("fn_7F1AA4EC");
 
     TUINT8 m_aUnk[0xf4];

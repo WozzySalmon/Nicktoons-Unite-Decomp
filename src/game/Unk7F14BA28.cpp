@@ -21,6 +21,8 @@ class APropBubblePlatform : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropBubblePlatform();
+
     APropBubblePlatform() __asm__("fn_7F14C0B0");
 
     TUINT8 m_aUnk[0x254];

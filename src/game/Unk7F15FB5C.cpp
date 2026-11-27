@@ -21,6 +21,8 @@ class AHardDeathZone : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AHardDeathZone();
+
     AHardDeathZone() __asm__("fn_7F15FBF4");
 
     TUINT8 m_aUnk[0x1c4];

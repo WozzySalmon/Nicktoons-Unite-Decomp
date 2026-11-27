@@ -21,6 +21,8 @@ class AProjectileDebris : public TStubBase8, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AProjectileDebris();
+
     AProjectileDebris() __asm__("fn_7F17AF34");
 
     TUINT8 m_aUnk[0x64];

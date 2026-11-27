@@ -21,6 +21,8 @@ class ACrystalCentre : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ACrystalCentre();
+
     ACrystalCentre() __asm__("fn_7F1FA440");
 
     TUINT8 m_aUnk[0x1d4];

@@ -21,6 +21,8 @@ class APropGeneratorMain : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropGeneratorMain();
+
     APropGeneratorMain() __asm__("fn_7F12C384");
 
     TUINT8 m_aUnk[0x244];

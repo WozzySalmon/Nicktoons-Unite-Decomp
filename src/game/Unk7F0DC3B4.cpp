@@ -21,6 +21,8 @@ class AGhostGuard : public TStubBase28, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AGhostGuard();
+
     AGhostGuard() __asm__("fn_7F0DC44C");
 
     TUINT8 m_aUnk[0x444];

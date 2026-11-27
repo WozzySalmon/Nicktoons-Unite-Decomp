@@ -21,6 +21,8 @@ class AProjectileFlare : public TStubBase8, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AProjectileFlare();
+
     AProjectileFlare() __asm__("fn_7F17FA7C");
 
     TUINT8 m_aUnk[0xc4];

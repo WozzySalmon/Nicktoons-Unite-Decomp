@@ -21,6 +21,8 @@ class AVlad : public TStubBase28, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AVlad();
+
     AVlad() __asm__("fn_7F0EE51C");
 
     TUINT8 m_aUnk[0x4e4];

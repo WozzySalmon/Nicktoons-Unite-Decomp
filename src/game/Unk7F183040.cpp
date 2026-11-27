@@ -21,6 +21,8 @@ class AProjectileFreezeRayCharged : public TStubBase8, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AProjectileFreezeRayCharged();
+
     AProjectileFreezeRayCharged() __asm__("fn_7F1830D8");
 
     TUINT8 m_aUnk[0xd4];

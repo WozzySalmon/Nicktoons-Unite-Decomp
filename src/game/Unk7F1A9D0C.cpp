@@ -21,6 +21,8 @@ class AAlarmLight : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AAlarmLight();
+
     AAlarmLight() __asm__("fn_7F1A9DA4");
 
     TUINT8 m_aUnk[0xc4];

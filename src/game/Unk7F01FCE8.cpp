@@ -7,10 +7,8 @@
 #include <new>
 #include "toshi/TObject.h"
 
-class ACamera {
+class ACamera : public TObject {
 public:
-    virtual TClass *GetClass() const;
-    virtual void Delete();
     virtual ~ACamera();
     static TClass ms_oClass;
 };

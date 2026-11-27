@@ -21,6 +21,8 @@ class AProjectileGhostFist : public TStubBase8, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AProjectileGhostFist();
+
     AProjectileGhostFist() __asm__("fn_7F18425C");
 
     TUINT8 m_aUnk[0xe4];

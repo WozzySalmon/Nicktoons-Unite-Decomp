@@ -7,10 +7,8 @@
 #include <new>
 #include "toshi/TObject.h"
 
-class TIndexPoolResourceInterface {
+class TIndexPoolResourceInterface : public TObject {
 public:
-    virtual TClass *GetClass() const;
-    virtual void Delete();
     virtual ~TIndexPoolResourceInterface();
     static TClass ms_oClass;
 };

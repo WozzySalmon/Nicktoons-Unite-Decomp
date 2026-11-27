@@ -21,6 +21,8 @@ class APropGoddard : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropGoddard();
+
     APropGoddard() __asm__("fn_7F12FC60");
 
     TUINT8 m_aUnk[0x174];

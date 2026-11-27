@@ -21,6 +21,8 @@ class AProjectileDrip : public TStubBase8, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AProjectileDrip();
+
     AProjectileDrip() __asm__("fn_7F17F35C");
 
     TUINT8 m_aUnk[0x54];

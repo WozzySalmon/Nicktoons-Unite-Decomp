@@ -7,10 +7,8 @@
 #include <new>
 #include "toshi/TObject.h"
 
-class ALineShader {
+class ALineShader : public TObject {
 public:
-    virtual TClass *GetClass() const;
-    virtual void Delete();
     virtual ~ALineShader();
     static TClass ms_oClass;
 };

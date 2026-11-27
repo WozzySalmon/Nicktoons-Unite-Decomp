@@ -21,6 +21,8 @@ class AActorCosmo : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AActorCosmo();
+
     AActorCosmo() __asm__("fn_7F19E92C");
 
     TUINT8 m_aUnk[0x4a4];

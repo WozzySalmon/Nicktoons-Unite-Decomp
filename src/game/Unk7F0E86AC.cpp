@@ -21,6 +21,8 @@ class AGoddardISD : public TStubBase28, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AGoddardISD();
+
     AGoddardISD() __asm__("fn_7F0E8744");
 
     TUINT8 m_aUnk[0x4d4];

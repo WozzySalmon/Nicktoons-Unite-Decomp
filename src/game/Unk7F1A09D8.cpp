@@ -21,6 +21,8 @@ class AActorPatrick : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AActorPatrick();
+
     AActorPatrick() __asm__("fn_7F1A0A70");
 
     TUINT8 m_aUnk[0x4b4];

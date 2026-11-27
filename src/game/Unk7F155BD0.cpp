@@ -21,6 +21,8 @@ class ATriggerCounter : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ATriggerCounter();
+
     ATriggerCounter() __asm__("fn_7F155C68");
 
     TUINT8 m_aUnk[0x3b4];

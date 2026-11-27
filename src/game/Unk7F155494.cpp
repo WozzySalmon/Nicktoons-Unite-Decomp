@@ -21,6 +21,8 @@ class APropTriggerTogether : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropTriggerTogether();
+
     APropTriggerTogether() __asm__("fn_7F15552C");
 
     TUINT8 m_aUnk[0xf4];

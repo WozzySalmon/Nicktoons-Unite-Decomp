@@ -21,6 +21,8 @@ class AFlyingDutchman : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~AFlyingDutchman();
+
     AFlyingDutchman() __asm__("fn_7F1A3DB8");
 
     TUINT8 m_aUnk[0x4b4];

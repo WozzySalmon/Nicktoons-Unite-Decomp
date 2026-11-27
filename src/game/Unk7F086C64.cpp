@@ -21,6 +21,8 @@ class ANTWorldEntityStaticMesh : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~ANTWorldEntityStaticMesh();
+
     ANTWorldEntityStaticMesh() __asm__("fn_7F086CFC");
 
     TUINT8 m_aUnk[0xe4];

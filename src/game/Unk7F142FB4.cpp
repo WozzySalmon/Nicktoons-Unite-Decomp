@@ -21,6 +21,8 @@ class APickupDamageBoost : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APickupDamageBoost();
+
     APickupDamageBoost() __asm__("fn_7F14304C");
 
     TUINT8 m_aUnk[0x404];

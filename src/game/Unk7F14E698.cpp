@@ -21,6 +21,8 @@ class APropPlatform : public TStubBase18, public TObject {
     TDECLARE_CLASS();
 
 public:
+    virtual ~APropPlatform();
+
     APropPlatform() __asm__("fn_7F14E730");
 
     TUINT8 m_aUnk[0x244];
