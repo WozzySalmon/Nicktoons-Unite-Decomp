@@ -42,6 +42,14 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
      code shows what it is.
    - A unit's strings and constants only pass objdiff's strict mode once the unit
      owns its `.rodata` range in `splits.txt` and the layout matches.
+     AApplication's is `0x800427AC-0x80042C50`. Its strings match the original
+     offsets, but the compiled `.rodata` has 4 more bytes before the first vtable
+     (GCC aligns vtables to 8, and this range starts 4 bytes past an 8-byte
+     boundary). That will have to be solved before the unit can be linked.
+   - dtk only splits data where code points, so one object can have several
+     labels in `symbols.txt` (`lbl_800E8620` was `g_oTheApp+0x68`). Strict mode
+     then fails on a name that differs for the same address. Merge the labels into
+     the real object (its size from the compiled object).
 5. When it matches, rename the function in `config/GNOE78/symbols.txt` to its mangled
    name (objdiff pairs functions by name), then `ninja` must still print both `OK`s
    and the progress line counts it. Don't mark a renamed symbol `scope:local`: dtk
