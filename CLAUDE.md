@@ -78,7 +78,7 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    linker resolves a missing symbol to 0 without an error). Linked units:
    `game/Unk7F2847A4.cpp`, `game/ANavigatingComponent.cpp`,
    `game/AParticleEmitStrategy.cpp`, `game/ARandom.cpp`, `toshi/TObject.cpp`,
-   `toshi/TPString8.cpp`, `toshi/TPString16.cpp`.
+   `toshi/TPString8.cpp`, `toshi/TPString16.cpp`, `toshi/T2RedBlackTree.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
    - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`
@@ -258,6 +258,13 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   - `x ? a : b` can compile with the branches mirrored; try the inverse
     test (`iCmp > 0 ? left : right`). GCC also merges identical tails of
     two branches (cross-jumping): write the shared statements in each.
+- `toshi/T2RedBlackTree.cpp` (0x7F29A5A8-0x7F29ACF0, split from the end of
+  `game/Unk7F29999C.cpp`) is the generic red-black tree, linked. Its
+  `.rodata` is only `"bad_alloc"`; several files in a row have nothing else
+  (0x800AE5E8-0x800AE690), so which one is its own can't be seen from the
+  bytes. It got 0x800AE684, the last before `game/Unk7F29ACF0.cpp`'s first
+  string. `ms_oNil` is built by a second constructor (`fn_7F29A5AC`, called
+  with 0) that points the node at itself.
 - `toshi/TPString16.cpp` (0x7F29D968-0x7F29E2B4, was `game/Unk7F29D968.cpp`)
   is the 16-bit pooled strings, linked. Found there:
   - ProDG's `wchar_t` has 4 bytes and there is no `-fshort-wchar`, but the

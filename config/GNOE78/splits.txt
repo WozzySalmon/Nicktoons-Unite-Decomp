@@ -2675,9 +2675,14 @@ game/Unk7F298D20.cpp:
 	.ctors      start:0x7F31517C end:0x7F315180
 
 game/Unk7F29999C.cpp:
-	.vmtext     start:0x7F29999C end:0x7F29ACF0
+	.vmtext     start:0x7F29999C end:0x7F29A5A8
+
+toshi/T2RedBlackTree.cpp:
+	.vmtext     start:0x7F29A5A8 end:0x7F29ACF0
 	.ctors      start:0x7F315180 end:0x7F315184
 	.dtors      start:0x7F315A10 end:0x7F315A14
+	.rodata     start:0x800AE684 end:0x800AE690
+	.bss        start:0x8012F110 end:0x8012F120
 
 game/Unk7F29ACF0.cpp:
 	.vmtext     start:0x7F29ACF0 end:0x7F29C358

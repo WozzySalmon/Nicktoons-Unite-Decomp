@@ -5,13 +5,16 @@
 #include "toshi/T2Allocator.h"
 
 // Toshi's red-black tree (names as in OpenBarnyard). The generic part is out of
-// line, in the unit at 0x7F29999C (not decompiled yet). Unlike OpenBarnyard's,
-// the node's constructor is out of line and empty, and both classes have
-// out-of-line destructors.
+// line, in src/toshi/T2RedBlackTree.cpp. Unlike OpenBarnyard's, the node's
+// constructor is out of line and empty, and both classes have out-of-line
+// destructors.
 class T2GenericRedBlackTreeNode {
 public:
-    T2GenericRedBlackTreeNode() __asm__("fn_7F29A5A8");
-    ~T2GenericRedBlackTreeNode(); // fn_7F29A5C8
+    T2GenericRedBlackTreeNode();
+    // Makes the node point at itself (ms_oNil). The game passes 0; the
+    // argument's type and the name are unknown.
+    T2GenericRedBlackTreeNode(TINT a_iUnused) __asm__("fn_7F29A5AC");
+    ~T2GenericRedBlackTreeNode();
 
     TINT m_iRed;                         // 0x0
     T2GenericRedBlackTreeNode *m_pLeft;  // 0x4
@@ -21,15 +24,18 @@ public:
 
 class T2GenericRedBlackTree {
 public:
-    T2GenericRedBlackTree(T2Allocator *a_pAllocator) __asm__("fn_7F29A5F0");
-    ~T2GenericRedBlackTree(); // fn_7F29A648
+    T2GenericRedBlackTree(T2Allocator *a_pAllocator);
+    ~T2GenericRedBlackTree();
 
-    T2GenericRedBlackTreeNode *GetFirstNode() const __asm__("fn_7F29A8F4");
-    T2GenericRedBlackTreeNode *Insert(T2GenericRedBlackTreeNode *a_pNode) __asm__("fn_7F29A738");
-    T2GenericRedBlackTreeNode *DeleteNode(T2GenericRedBlackTreeNode *a_pNode) __asm__("fn_7F29AAE8");
-    static T2GenericRedBlackTreeNode *GetSuccessorOf(const T2GenericRedBlackTreeNode *a_pNode) __asm__("fn_7F29A888");
+    void LeftRotate(T2GenericRedBlackTreeNode *a_pNode);
+    void RightRotate(T2GenericRedBlackTreeNode *a_pNode);
+    T2GenericRedBlackTreeNode *Insert(T2GenericRedBlackTreeNode *a_pNode);
+    static T2GenericRedBlackTreeNode *GetSuccessorOf(const T2GenericRedBlackTreeNode *a_pNode);
+    T2GenericRedBlackTreeNode *GetFirstNode() const;
+    void DeleteFixUp(T2GenericRedBlackTreeNode *a_pNode);
+    T2GenericRedBlackTreeNode *DeleteNode(T2GenericRedBlackTreeNode *a_pNode);
 
-    static T2GenericRedBlackTreeNode ms_oNil __asm__("lbl_8012F110");
+    static T2GenericRedBlackTreeNode ms_oNil;
 
     T2Allocator *m_pAllocator;                  // 0x0
     mutable T2GenericRedBlackTreeNode m_oRoot;  // 0x4
