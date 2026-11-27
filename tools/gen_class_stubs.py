@@ -25,7 +25,9 @@ out and only declares that function. A unit that registers several classes
 The rest of each unit stays the original's code. Replace a stub with the real
 source once the unit is decompiled (and remove its line from class_stubs.txt).
 
-Usage: tools/gen_class_stubs.py [--dry-run] [UNIT ...]
+Usage: tools/gen_class_stubs.py [--dry-run] [--regen] [UNIT ...]
+
+--regen rewrites the existing stubs (all of class_stubs.txt, or the UNITs given).
 """
 import re
 import sys
@@ -52,6 +54,63 @@ def stub_units():
     if not STUBS.exists():
         return []
     return [l.strip() for l in STUBS.read_text().splitlines() if l.strip() and not l.startswith("#")]
+
+
+def simple_dtor(insns):
+    """(vtable, called function) when a destructor is `T::~T() {}` of a class
+    whose vtable pointer is at 0: it stores its own vtable and calls its
+    parent's destructor, passing the in-charge flag on. Otherwise None."""
+    m = [re.fullmatch(p, i) for p, i in zip(DTOR_SHAPE, insns)] if len(insns) == len(DTOR_SHAPE) else []
+    if not m or not all(m):
+        return None
+    vt, vt2, callee = cu.target(m[3].group(1)), cu.target(m[5].group(1)), cu.target(m[7].group(1))
+    if vt is None or vt != vt2 or callee is None:
+        return None
+    return vt, callee
+
+
+DTOR_SHAPE = [
+    r"stwu r1, -0x8\(r1\)", r"mflr r0", r"stw r0, 0xc\(r1\)", r"lis r9, (\S+)@ha",
+    r"mr r11, r3", r"addi r9, r9, (\S+)@l", r"stw r9, 0x0\(r11\)", r"bl (\S+)",
+    r"lwz r0, 0xc\(r1\)", r"mtlr r0", r"addi r1, r1, 0x8", r"blr",
+]
+
+# TClass object -> (destructor, vtable, simple_dtor() result or None, whether
+# it is after the static initialiser) for
+# every class whose destructor is found from its own code: a function in the
+# class's unit that is in the destructor slot (2) of a vtable whose first slot
+# is the class's GetClass, and that stores that vtable.
+DTORS = {}
+
+
+def build_dtor_map():
+    for unit in cu.all_units():
+        path = cu.asm_path(unit)
+        if not path.exists():
+            continue
+        fns = cu.parse_unit(path)
+        by_addr = {a: (n, ins) for n, a, ins in fns}
+        for sinit, c in [(a, c) for n, a, ins in fns for c in cu.tclass_calls(ins)]:
+            getclass = [a for n, a, ins in fns
+                        if len(ins) == 3 and ins[2] == "blr" and ins[0].startswith("lis r3,")
+                        and cu.target(ins[0].split(", ")[1]) == c["obj"]]
+            if len(getclass) != 1:
+                continue
+            hits = []
+            for vt in cu.find_vtable(getclass[0]):
+                slots = cu.vtable_slots(vt)
+                d = slots[2] if len(slots) > 2 else None
+                if d not in by_addr:
+                    continue
+                stores = any(re.fullmatch(r"addi (r\d+), \1, (\S+)@l", i)
+                             and cu.target(i.split(", ")[2]) == vt for i in by_addr[d][1])
+                if stores:
+                    simple = simple_dtor(by_addr[d][1])
+                    # One after the static initialiser is an inline function
+                    # (`virtual ~T() {}` in the class).
+                    hits.append((d, vt, simple if simple and simple[0] == vt else None, d > sinit))
+            if len(hits) == 1:
+                DTORS[c["obj"]] = hits[0]
 
 
 def plan_class(c, fns, by_addr):
@@ -83,7 +142,7 @@ def plan_class(c, fns, by_addr):
     if c["size"] < 4 or c["size"] % 4:
         return None, f"{name}: size {c['size']:#x}"
     return {
-        "name": name, "parent": parent, "version": c["version"], "size": c["size"],
+        "name": name, "parent": parent, "parent_obj": c["parent"], "version": c["version"], "size": c["size"],
         "align": c["align"], "norun": norun, "obj": c["obj"], "getclass": getclass[0],
         "create": c["create"], "create_in_place": c["create_in_place"], "init": c["init"],
         "deinit": c["deinit"],
@@ -91,6 +150,10 @@ def plan_class(c, fns, by_addr):
         "init_empty": by_addr[c["init"]][1] == ["blr"],
         "deinit_empty": by_addr[c["deinit"]][1] == ["blr"],
     }, None
+
+
+def c_parent_obj(k):
+    return k["parent_obj"]
 
 
 def plan(unit):
@@ -117,8 +180,34 @@ def plan(unit):
     names = {k["name"] for k in classes}
     if len(names) != len(classes):
         return None, "a class name repeats"
-    # A parent defined in the same unit must come first (it does: the static
-    # initialiser builds the TClass objects in source order).
+    # The destructors that can be written: the parent's destructor must be
+    # TObject's or one found the same way. The class then derives from its
+    # parent (a stub with the parent's GetClass, Delete and destructor, or the
+    # class itself when it is in this unit), so its size must allow it.
+    by_name = {k["name"]: k for k in classes}
+    tobject_dtor = cu.SYM.get("_._7TObject")
+    for k in classes:
+        k["dtor"] = None
+        d = DTORS.get(k["obj"])
+        if not d or not d[2] or not k["parent"]:
+            continue
+        callee = d[2][1]
+        if k["parent"] == "TObject":
+            if callee != tobject_dtor:
+                continue
+            base_size = 4
+        else:
+            pd = DTORS.get(c_parent_obj(k))
+            if not pd or pd[0] != callee:
+                continue
+            base = by_name.get(k["parent"])
+            if base is not None and not base.get("dtor"):
+                continue
+            base_size = base["size"] if base is not None else 4
+        if k["size"] < base_size or (k["size"] - base_size) % 4:
+            continue
+        k["dtor"], k["vtable"], k["parent_dtor"], k["base_size"] = d[0], d[1], callee, base_size
+        k["dtor_inline"] = d[3]
     # _GLOBAL_.I/.D: the functions that call the static initialiser.
     sinit_name = by_addr[sinit][0]
     callers = [a for n, a, ins in fns if any(i == f"bl {sinit_name}" for i in ins)]
@@ -140,6 +229,10 @@ def renames(p):
             (k["init"], f"InitialiseClass__{m}", None),
             (k["deinit"], f"DeinitialiseClass__{m}", None),
         ]
+        if k["dtor"]:
+            out += [(k["dtor"], f"_._{m}", None), (k["vtable"], f"_vt.{m}", None)]
+            if k["parent"] != "TObject":
+                out += [(k["parent_dtor"], f"_._{mangled(k['parent'])}", None)]
     # The first global symbol the stub defines is the first class's GetClass.
     m = mangled(p["classes"][0]["name"])
     out += [
@@ -179,44 +272,73 @@ def source(p):
     names = [k["name"] for k in classes]
     what = (f"class {names[0]}" if len(names) == 1
             else "classes " + ", ".join(names[:-1]) + f" and {names[-1]}")
+    dtor = " and the destructor" if any(k["dtor"] for k in classes) else ""
     lines = [
         "// Stub written by tools/gen_class_stubs.py: only the registration of",
-        f"// {what}: the TClass object, GetClass and the functions",
-        "// the TClass is built from (a non-empty initialise function stays the",
-        "// original's code). The class layout is a placeholder of the",
+        f"// {what}: the TClass object, GetClass, the functions",
+        f"// the TClass is built from{dtor} (a non-empty initialise function stays",
+        "// the original's code). The class layout is a placeholder of the",
         "// right size, not the real one. The rest of the unit is still the",
         "// original's code.",
         "#include <new>",
         '#include "toshi/TObject.h"',
         "",
     ]
-    seen = set()
+    stubs = {}
     for k in classes:
         parent = k["parent"]
-        if parent and parent != "TObject" and parent not in names and parent not in seen:
-            seen.add(parent)
-            lines += [f"class {parent} {{", "public:", "    static TClass ms_oClass;", "};", ""]
+        if parent and parent != "TObject" and parent not in names:
+            stubs[parent] = stubs.get(parent) or bool(k["dtor"])
+    for parent, with_dtor in stubs.items():
+        lines += [f"class {parent} {{", "public:"]
+        if with_dtor:
+            lines += ["    virtual TClass *GetClass() const;", "    virtual void Delete();",
+                      f"    virtual ~{parent}();"]
+        lines += ["    static TClass ms_oClass;", "};", ""]
     for k in classes:
-        lines += [f"class {k['name']} {{", "    TDECLARE_CLASS();", ""]
-        if k["size"] > 4:
-            lines += [f"    TUINT8 m_aUnk[{k['size'] - 4:#x}];"]
+        n = k["name"]
+        if k["dtor"]:
+            lines += [f"class {n} : public {k['parent']} {{", "    TDECLARE_CLASS();", "",
+                      "public:", f"    virtual ~{n}(){' {}' if k['dtor_inline'] else ''};", ""]
+            pad = k["size"] - k["base_size"]
+        else:
+            lines += [f"class {n} {{", "    TDECLARE_CLASS();", ""]
+            pad = k["size"] - 4
+        if pad > 0:
+            lines += [f"    TUINT8 m_aUnk[{pad:#x}];"]
         lines += ["};", ""]
     for k in classes:
         lines += class_definition(k) + [""]
+        if k["dtor"] and not k["dtor_inline"]:
+            lines += [f"{k['name']}::~{k['name']}() {{}}", ""]
     return "\n".join(lines)
 
 
 def main():
     args = sys.argv[1:]
     dry = "--dry-run" in args
-    args = [a for a in args if a != "--dry-run"]
+    regen = "--regen" in args
+    args = [a for a in args if a not in ("--dry-run", "--regen")]
     cu.build_class_map()
-    units = args or [u for u in cu.all_units() if u.startswith("game/")]
+    build_dtor_map()
+    existing = stub_units()
+    if regen:
+        units = args or existing
+    else:
+        units = args or [u for u in cu.all_units() if u.startswith("game/")]
     sym_text = SYMBOLS.read_text()
-    names_in_use = set(re.findall(r"^(\S+) = ", sym_text, re.M))
-    done, skipped = [], {}
+    # The current name of each address and address of each name, kept up to
+    # date as this run renames (several units can rename the same parent
+    # destructor).
+    name_of = dict(cu.NAME)
+    addr_of = {n: int(a, 16) for n, a in re.findall(r"^(\S+) = \.\w+:0x([0-9A-Fa-f]+);", sym_text, re.M)}
+    done, skipped, dtors = [], {}, 0
     for unit in units:
-        if has_source(unit):
+        if regen:
+            if unit not in existing:
+                skipped[unit] = "not a stub"
+                continue
+        elif has_source(unit):
             continue
         p, why = plan(unit)
         if p is None:
@@ -224,13 +346,16 @@ def main():
                 skipped[unit] = why
             continue
         rn = renames(p)
-        clash = [new for addr, new, scope in rn if scope is None and new in names_in_use
-                 and cu.SYM.get(new) != addr]
+        clash = [new for addr, new, scope in rn if scope is None and new in addr_of
+                 and addr_of[new] != addr]
+        clash += [f"{name_of[addr]} -> {new}" for addr, new, scope in rn
+                  if not re.match(r"(fn|lbl)_[0-9A-F]{8}$", name_of[addr]) and name_of[addr] != new
+                  and scope is None]
         if clash:
             skipped[unit] = f"name in use: {clash}"
             continue
         for addr, new, scope in rn:
-            old = cu.NAME.get(addr)
+            old = name_of[addr]
             line_re = re.compile(rf"^{re.escape(old)} = (\.\w+):0x{addr:08X}; // (.*)$", re.M)
             m = line_re.search(sym_text)
             if not m:
@@ -239,7 +364,10 @@ def main():
             if scope and scope not in attrs:
                 attrs += f" {scope}"
             sym_text = sym_text[:m.start()] + f"{new} = {m.group(1)}:0x{addr:08X}; // {attrs}" + sym_text[m.end():]
-            names_in_use.add(new)
+            name_of[addr] = new
+            addr_of.pop(old, None)
+            addr_of[new] = addr
+        dtors += sum(1 for k in p["classes"] if k["dtor"])
         out = ROOT / "src" / unit
         if not dry:
             out.parent.mkdir(parents=True, exist_ok=True)
@@ -247,12 +375,11 @@ def main():
         done.append(unit)
     if not dry:
         SYMBOLS.write_text(sym_text)
-        existing = stub_units()
         with open(STUBS, "w") as f:
             f.write("# Units with a stub source from tools/gen_class_stubs.py (NonMatching).\n")
-            for u in existing + done:
+            for u in existing + [u for u in done if u not in existing]:
                 f.write(u + "\n")
-    print(f"{len(done)} units written, {len(skipped)} skipped")
+    print(f"{len(done)} units written ({dtors} destructors), {len(skipped)} skipped")
     for u, why in skipped.items():
         print(f"  skipped {u}: {why}")
 

@@ -110,7 +110,15 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
      functions, `_GLOBAL_.I/.D` and (NORUNTIME) create functions match. When
      you decompile one of those units, replace its stub with real source and
      remove its line from `class_stubs.txt`. A unit with several classes gets
-     them all; a non-empty initialise function is only declared. Skipped: the
+     them all; a non-empty initialise function is only declared. A stub
+     also writes the class's destructor when it is `~T() {}` with the vtable
+     pointer at 0 (stores its vtable, calls the parent's destructor): then
+     the class derives from its parent, and the parent's destructor and the
+     class's vtable get their names (a destructor is recognised from its own
+     code: it is in the destructor slot of a vtable whose first slot is the
+     class's `GetClass`, and stores that vtable). One after the static
+     initialiser is inline (`virtual ~T() {}` in the class).
+     `--regen` rewrites the existing stubs. Skipped: the
      two units whose create function is in another unit. The static
      initialiser doesn't pass strict mode in any stub: the class names are
      strings, which need the unit's `.rodata` (see above).
