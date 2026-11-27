@@ -1,8 +1,6 @@
 // Unit 0x7F296B70-0x7F296ED8 (split from game/Unk7F296B00.cpp): TTimer, a
 // task that sends timed events (include/toshi/TTimer.h). All functions
-// match, but the unit isn't linked: the original's .rodata has 16 more zero
-// bytes after OnUpdate's 0.0f (0x800AE3DC-0x800AE3EC) that this source
-// doesn't give.
+// match and the unit is linked.
 
 #include <new>
 #include "toshi/TTimer.h"
@@ -59,6 +57,37 @@ TBOOL TTimer::OnUpdate(TFLOAT a_fDeltaTime)
 
 void TTimer::OnDestroy()
 {
+}
+
+// The original has four functions here that nothing calls, so the linker
+// left them out; their 0.0f constants are still in .rodata (TSTRIPPED in
+// include/toshi/Defines.h). They are guessed as starting the timer in each
+// of OnUpdate's modes.
+TSTRIPPED void TTimer::StartEveryUpdate()
+{
+    m_eMode = 1;
+    m_fTime = 0.0f;
+}
+
+TSTRIPPED void TTimer::StartCount(TINT a_iCount)
+{
+    m_eMode = 2;
+    m_iMaxCount = a_iCount;
+    m_iCount = 0;
+    m_fTime = 0.0f;
+}
+
+TSTRIPPED void TTimer::StartTime(TFLOAT a_fTime)
+{
+    m_eMode = 3;
+    m_fTargetTime = a_fTime;
+    m_fTime = 0.0f;
+}
+
+TSTRIPPED void TTimer::StartEveryUpdate2()
+{
+    m_eMode = 4;
+    m_fTime = 0.0f;
 }
 
 void TTimer::Unk7F296DD0()

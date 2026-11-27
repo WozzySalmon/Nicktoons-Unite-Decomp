@@ -34,6 +34,13 @@ public:
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnDestroy();
 
+    // Left out of the game by the linker (nothing calls them); only their
+    // constants are left. Guessed from OnUpdate's modes.
+    void StartEveryUpdate();
+    void StartCount(TINT a_iCount);
+    void StartTime(TFLOAT a_fTime);
+    void StartEveryUpdate2();
+
     // Stops the timer and sets its time to 0. The name is unknown.
     void Unk7F296DD0() __asm__("fn_7F296DD0");
 

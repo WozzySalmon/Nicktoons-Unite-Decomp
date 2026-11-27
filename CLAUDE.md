@@ -83,7 +83,7 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    `toshi/TDebug.cpp`, `toshi/TDList.cpp`, `toshi/TEvent.cpp`,
    `game/Unk7F28E5DC.cpp`, `toshi/TTask.cpp`, `toshi/TMutexLock.cpp`,
    `toshi/TRandom.cpp`, `toshi/TStringManager.cpp`, `toshi/TTRB.cpp`,
-   `toshi/TTSF.cpp`, `game/Unk7F298148.cpp`, `toshi/TUtil.cpp`,
+   `toshi/TTSF.cpp`, `game/Unk7F298148.cpp`, `toshi/TTimer.cpp`, `toshi/TUtil.cpp`,
    `toshi/TVector2.cpp`, `toshi/TVector3.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
@@ -291,10 +291,11 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   matched only with the final `m_Next` store through a `TNode *`; keep it
   as it is, other units inline it too.
 - `toshi/TTimer.cpp` (0x7F296B70-0x7F296ED8, after `toshi/TMutexLock.cpp`,
-  both split from `game/Unk7F296B00.cpp`): all 13 functions match, but the
-  unit isn't linked: the original's `.rodata` has 16 more zero bytes after
-  OnUpdate's `0.0f` (0x800AE3DC-0x800AE3EC), which no source form tried so
-  far gives (more `0.0f`/`0.0` uses, aggregate initialisers). GCC 2.95
+  both split from `game/Unk7F296B00.cpp`): all 13 functions match and the
+  unit is linked. The 16 zero bytes after OnUpdate's `0.0f`
+  (0x800AE3DC-0x800AE3EC) are four removed functions' `0.0f` (see
+  `TSTRIPPED` below); they are guessed as the four "start" setters of
+  OnUpdate's modes. GCC 2.95
   writes each function's float constants (one per value and mode, 8-aligned
   doubles) before the function, in function order. OnUpdate's events
   matched only as temporaries built by an inline constructor
@@ -320,7 +321,7 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   can't be seen; any code with the same constants in the same order
   (dedup'd per function, in order of first use) is as good. The stripping
   can't be switched on in our link: `--strip-unused` changes the whole
-  binary. `toshi/TTimer.cpp`'s extra 16 zero bytes may be the same thing.
+  binary. `toshi/TTimer.cpp`'s extra 16 zero bytes were the same thing.
 - `toshi/TUtil.cpp` (0x7F298260-0x7F29869C), `toshi/TVector2.cpp` (to
   0x7F29890C) and `toshi/TVector3.cpp` (to 0x7F298D20) were
   `game/Unk7F298260.cpp` and `game/Unk7F29890C.cpp`; all linked. TUtil is

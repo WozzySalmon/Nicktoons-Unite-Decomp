@@ -380,7 +380,7 @@ config.libs = [
             Object(NonMatching, "toshi/TString.cpp"),
             Object(Matching, "toshi/TStringManager.cpp"),
             Object(Matching, "toshi/TTask.cpp"),
-            Object(NonMatching, "toshi/TTimer.cpp"),
+            Object(Matching, "toshi/TTimer.cpp"),
             Object(Matching, "toshi/TTRB.cpp"),
             Object(Matching, "toshi/TTSF.cpp"),
             Object(Matching, "toshi/TUtil.cpp"),
