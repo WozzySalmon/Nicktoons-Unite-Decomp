@@ -146,7 +146,7 @@ const TClass *TClass::FindRecurse(const TCHAR *a_szName, const TClass *a_pClass,
 {
     while (a_pClass) {
         TClass *pPrevious = a_bHasPrevious == TTRUE ? a_pClass->m_pPrevious : TNULL;
-        if (TStringManager::String8Compare(a_pClass->m_szName, a_szName, -1) == 0) {
+        if (TStringManager::String8CompareNoCase(a_pClass->m_szName, a_szName, -1) == 0) {
             return a_pClass;
         }
         if (a_pClass->m_pLastAttached) {

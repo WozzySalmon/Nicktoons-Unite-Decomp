@@ -10,3 +10,4 @@
 0x7F296B30	_._10TMutexLock	called without an in-charge flag; it is TMutexLock::Destroy
 0x7F29C620	Initialise__7TMemoryUiUi	the caller passes a third argument (r5 = 0), as OpenBarnyard's unused a_uiUnused
 0x7F29D088	CreateMemBlock__7TMemoryUiPCcPQ27TMemory8MemBlock	the caller passes a fourth argument (r7 = 0), as OpenBarnyard's unused a_iUnused
+0x7F295FF8	String8Compare__14TStringManagerPCcT1i	it calls stricmp/strnicmp (case-insensitive): String8CompareNoCase, as in OpenBarnyard; String8Compare (strcmp/strncmp) is 0x7F295FC8

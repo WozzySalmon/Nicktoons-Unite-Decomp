@@ -7,7 +7,9 @@
 class TStringManager {
 public:
     // strcmp, or strncmp when a_iLength isn't -1.
-    static TINT String8Compare(const TCHAR *a_szA, const TCHAR *a_szB, TINT a_iLength = -1); // fn_7F295FF8
+    static TINT String8Compare(const TCHAR *a_szA, const TCHAR *a_szB, TINT a_iLength = -1); // fn_7F295FC8
+    // stricmp, or strnicmp when a_iLength isn't -1 (case-insensitive).
+    static TINT String8CompareNoCase(const TCHAR *a_szA, const TCHAR *a_szB, TINT a_iLength = -1); // fn_7F295FF8
     static TINT String8ToInt(const TCHAR *a_szString); // fn_7F2961E4
     // strcpy, or strncpy when a_iLength isn't -1.
     static TCHAR *String8Copy(TCHAR *a_szDst, const TCHAR *a_szSrc, TINT a_iLength = -1); // fn_7F296028

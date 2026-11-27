@@ -894,15 +894,15 @@ TBOOL AApplication::OnUnk7CEvent(AApplication *a_pApp, void *a_pUnk, bool *a_pDa
 void AApplication::ParseCommandLine(TINT argc, TCHAR **argv)
 {
     for (TINT i = 0; i < argc; i++) {
-        if (!TStringManager::String8Compare(argv[i], "-width") && i + 1 < argc) {
+        if (!TStringManager::String8CompareNoCase(argv[i], "-width") && i + 1 < argc) {
             m_unk8C = TStringManager::String8ToInt(argv[i + 1]);
-        } else if (!TStringManager::String8Compare(argv[i], "-height") && i + 1 < argc) {
+        } else if (!TStringManager::String8CompareNoCase(argv[i], "-height") && i + 1 < argc) {
             m_unk90 = TStringManager::String8ToInt(argv[i + 1]);
-        } else if (!TStringManager::String8Compare(argv[i], "-fullscreen")) {
+        } else if (!TStringManager::String8CompareNoCase(argv[i], "-fullscreen")) {
             m_unk94 = 1;
-        } else if (!TStringManager::String8Compare(argv[i], "-view")) {
+        } else if (!TStringManager::String8CompareNoCase(argv[i], "-view")) {
             m_unk98 = 1;
-        } else if (!TStringManager::String8Compare(argv[i], "-level")) {
+        } else if (!TStringManager::String8CompareNoCase(argv[i], "-level")) {
             static const struct {
                 const TCHAR *m_szName;
                 TINT m_iLevel;
@@ -912,42 +912,42 @@ void AApplication::ParseCommandLine(TINT argc, TCHAR **argv)
                 { "TT04", 10 }, { "JN01", 11 }, { "JN04", 12 },
             };
             for (TINT j = 0; j < 13; j++) {
-                if (!TStringManager::String8Compare(argv[i + 1], s_aLevels[j].m_szName, 4)) {
+                if (!TStringManager::String8CompareNoCase(argv[i + 1], s_aLevels[j].m_szName, 4)) {
                     m_unkC0 = s_aLevels[j].m_iLevel;
                     break;
                 }
             }
-        } else if (!TStringManager::String8Compare(argv[i], "-PR")) {
+        } else if (!TStringManager::String8CompareNoCase(argv[i], "-PR")) {
             m_unkBC = 1;
-        } else if (!TStringManager::String8Compare(argv[i], "-script") && i + 2 < argc) {
+        } else if (!TStringManager::String8CompareNoCase(argv[i], "-script") && i + 2 < argc) {
             m_unk9C = 1;
-            if (!TStringManager::String8Compare(argv[i + 1], "-DP01"))
+            if (!TStringManager::String8CompareNoCase(argv[i + 1], "-DP01"))
                 m_unkA0 = 0;
-            else if (!TStringManager::String8Compare(argv[i + 1], "-DP02"))
+            else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-DP02"))
                 m_unkA0 = 1;
-            else if (!TStringManager::String8Compare(argv[i + 1], "-DP03"))
+            else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-DP03"))
                 m_unkA0 = 2;
-            else if (!TStringManager::String8Compare(argv[i + 1], "-DP04"))
+            else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-DP04"))
                 m_unkA0 = 3;
-            else if (!TStringManager::String8Compare(argv[i + 1], "-TT01"))
+            else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-TT01"))
                 m_unkA0 = 8;
-            else if (!TStringManager::String8Compare(argv[i + 1], "-TT02"))
+            else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-TT02"))
                 m_unkA0 = 9;
-            else if (!TStringManager::String8Compare(argv[i + 1], "-TT04"))
+            else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-TT04"))
                 m_unkA0 = 10;
-            else if (!TStringManager::String8Compare(argv[i + 1], "-JN01"))
+            else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-JN01"))
                 m_unkA0 = 11;
-            else if (!TStringManager::String8Compare(argv[i + 1], "-JN04"))
+            else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-JN04"))
                 m_unkA0 = 12;
-            else if (!TStringManager::String8Compare(argv[i + 1], "-SB01"))
+            else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-SB01"))
                 m_unkA0 = 4;
-            else if (!TStringManager::String8Compare(argv[i + 1], "-SB02"))
+            else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-SB02"))
                 m_unkA0 = 5;
-            else if (!TStringManager::String8Compare(argv[i + 1], "-SB03"))
+            else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-SB03"))
                 m_unkA0 = 6;
-            else if (!TStringManager::String8Compare(argv[i + 1], "-SB04"))
+            else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-SB04"))
                 m_unkA0 = 7;
-            else if (!TStringManager::String8Compare(argv[i + 1], "-LAB"))
+            else if (!TStringManager::String8CompareNoCase(argv[i + 1], "-LAB"))
                 m_unkA0 = 14;
 
             m_strUnkA4.Copy(argv[i + 2]);
