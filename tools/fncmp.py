@@ -10,6 +10,8 @@ Usage:
   -v      ProDG version folder under build/compilers/ProDG (default 3.7), or
           "all" to try every version
   -q      print only the summary line
+  --pairs print each compiled name that was only checked for consistency, with
+          the original name it pairs with
 
 Exit code: 0 = VERIFIED (code and every target checked), 3 = the code matches
 but some targets could not be checked (UNVERIFIED, see below), 1 = it differs.
@@ -40,7 +42,7 @@ What is compared, and the mark on a line that fails:
   is only UNVERIFIED. To verify it, declare the callee with the original's
   name: `void Init() __asm__("fn_7F0115C4");` (see CLAUDE.md).
 - Data in .bss (no bytes) or data whose original address is unknown is also
-  UNVERIFIED.
+  UNVERIFIED. Such lines are marked "??" in the listing.
 
 Default flags are the game's (configure.py cflags_game): -O2 -fno-weak and the
 include paths.
@@ -219,13 +221,14 @@ class Elf:
     def symbol_at(self, shndx, offset, kind=None):
         """A named symbol at that place of a section (functions first)."""
         hits = [s for s in self.symbols if s["shndx"] == shndx and s["value"] == offset and s["name"]
-                and s["type"] in (1, 2) and (kind is None or s["type"] == kind)]
+                and s["type"] in (0, 1, 2) and (kind is None or s["type"] == kind)]
         hits.sort(key=lambda s: s["type"] != 2)
         return hits[0] if hits else None
 
     def symbol_covering(self, shndx, offset):
         for s in self.symbols:
-            if s["shndx"] == shndx and s["type"] == 1 and s["value"] <= offset < s["value"] + max(s["size"], 1):
+            if (s["shndx"] == shndx and s["type"] in (0, 1) and s["name"]
+                    and s["value"] <= offset < s["value"] + max(s["size"], 1)):
                 return s
         return None
 
@@ -286,15 +289,21 @@ def object_words(elf, obj, symbol):
 
 
 def local_name(elf, place):
-    """symbols.txt name of compiled data, if the object names it (a vtable, a static)."""
+    """Name (or name+0xN) of compiled data or code, if the object names it."""
     sym = elf.symbol_at(place[1], place[2])
-    return sym["name"] if sym else None
+    if sym:
+        return sym["name"]
+    sym = elf.symbol_covering(place[1], place[2])
+    if sym:
+        return f"{sym['name']}+{place[2] - sym['value']:#x}"
+    return None
 
 
-def check_data(elf, place, word, orig_target):
+def check_data(elf, place, word, orig_target, address=None, depth=0):
     """Compare compiled data at `place` with the original's at `orig_target`.
     Returns True (same), False (differs) or None (can't be checked)."""
-    address = symbol_address(orig_target)
+    if address is None:
+        address = symbol_address(orig_target)
     _, shndx, offset = place
     data = elf.section_bytes(shndx)
     if address is None or data is None:
@@ -332,6 +341,15 @@ def check_data(elf, place, word, orig_target):
         else:
             name = local_name(elf, ptr)
             target = symbol_address(name) if name else None
+        theirs_ptr, = struct.unpack_from(">I", theirs, r_off - offset)
+        if target is None and ptr[0] == "local" and depth == 0:
+            # A pointer to the object's own data (a string in a table): compare
+            # what it points at with what the original's pointer points at.
+            inner = check_data(elf, ptr, 0, None, address=theirs_ptr, depth=1)
+            if inner is False:
+                return False
+            if inner is True:
+                target = theirs_ptr
         if target is None:
             unknown = True
             ours[r_off - offset : r_off - offset + 4] = theirs[r_off - offset : r_off - offset + 4]
@@ -364,6 +382,7 @@ def compare(elf, ours, theirs, verbose):
         b = theirs[i] if i < len(theirs) else None
         mark = "!!"
         same = False
+        before = unverified
         if a and b and a[1] != b[1]:
             mark = "~~"
         elif a and b:
@@ -398,10 +417,13 @@ def compare(elf, ours, theirs, verbose):
                         unverified += 1
         if not same:
             diffs += 1
-        rows.append(("  " if same else mark) + f" {a[2] if a else '':<50} {b[2] if b else ''}")
+        if same and unverified != before:
+            mark = "??"  # matches, but the target couldn't be checked
+        rows.append(("  " if same and mark != "??" else mark) + f" {a[2] if a else '':<50} {b[2] if b else ''}")
     if verbose:
         print(f"   {'compiled':<50} original")
         print("\n".join(rows))
+    compare.pairing = pairing
     if diffs or len(ours) != len(theirs):
         return DIFFERS, diffs, unverified
     return (UNVERIFIED if unverified else VERIFIED), diffs, unverified
@@ -420,6 +442,9 @@ def main():
     if "-q" in args:
         quiet = True
         args.remove("-q")
+    show_pairs = "--pairs" in args
+    if show_pairs:
+        args.remove("--pairs")
     src, symbol, target = args
     versions = sorted(p.name for p in PRODG.iterdir()) if version == "all" else [version]
     theirs = target_words(target)
@@ -432,6 +457,9 @@ def main():
             ours = object_words(elf, obj, symbol)
             result, diffs, unverified = compare(elf, ours, theirs, verbose=not quiet and len(versions) == 1)
             worst = max(worst, result, key=[VERIFIED, UNVERIFIED, DIFFERS].index)
+            if show_pairs:
+                for ours_name, theirs_name in sorted(compare.pairing.items()):
+                    print(f"pair {ours_name} {theirs_name}")
             label = {VERIFIED: "VERIFIED", UNVERIFIED: "UNVERIFIED", DIFFERS: "differs"}[result]
             print(f"ProDG {v:8} {label}: {len(ours)} vs {len(theirs)} instructions, {diffs} differ"
                   + (f", {unverified} targets not checked" if unverified else ""))

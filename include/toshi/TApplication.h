@@ -12,8 +12,8 @@ public:
     TApplication();
     virtual ~TApplication();
     virtual TBOOL OnCreate(TINT argc, TCHAR **argv); // fn_7F28E360
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
-    virtual TBOOL OnDestroy();
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F28E378");
+    virtual TBOOL OnDestroy() __asm__("fn_7F28E38C");
 
     TINT m_unk00[6]; // 0x00
     // 0x18: vtable pointer

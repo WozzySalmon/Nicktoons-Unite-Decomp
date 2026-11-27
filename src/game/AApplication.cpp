@@ -36,20 +36,20 @@ public:
     TINT m_unk00[5];
     TINT m_unk14;
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-    static TUnk80195678 *ms_pSingleton;
+    static TUnk80195678 *ms_pSingleton __asm__("lbl_80195678");
 };
 
 // Globals from other files, not identified yet.
 class TUnk80195F48 { // its constructor (fn_7F246144) sets lbl_80195F48
 public:
-    TUnk80195F48(); // fn_7F246144, 0x18 bytes
+    TUnk80195F48() __asm__("fn_7F246144"); // fn_7F246144, 0x18 bytes
     ~TUnk80195F48();
     TINT m_unk00[0x18 / 4];
 };
 class TUnk80196104 { // 0xC bytes; its constructor (fn_7F2AF70C) sets lbl_80196104
 public:
-    TUnk80196104(void (*a_fnExit)());
-    void Unk7F2AF7D0(TINT a_iUnk); // fn_7F2AF7D0
+    TUnk80196104(void (*a_fnExit)()) __asm__("fn_7F2AF70C");
+    void Unk7F2AF7D0(TINT a_iUnk) __asm__("fn_7F2AF7D0"); // fn_7F2AF7D0
     ~TUnk80196104();
     TINT m_unk00[0xC / 4];
 };
@@ -74,12 +74,12 @@ extern TUnk800E86DC *(*lbl_801960B0)();
 
 class TUnk7F05A498 { // 0x1C bytes
 public:
-    TUnk7F05A498();
+    TUnk7F05A498() __asm__("fn_7F05A498");
     ~TUnk7F05A498();                                 // fn_7F05A4C8
-    TINT Unk7F05A5E4(const TCHAR *a_szName);         // fn_7F05A5E4
-    void Unk7F05A778(TINT a_iUnk);                   // fn_7F05A778
-    void Init();                                     // fn_7F05A864
-    static TUnk7F05A498 *ms_pSingleton;              // lbl_80195874
+    TINT Unk7F05A5E4(const TCHAR *a_szName) __asm__("fn_7F05A5E4");         // fn_7F05A5E4
+    void Unk7F05A778(TINT a_iUnk) __asm__("fn_7F05A778");                   // fn_7F05A778
+    void Init() __asm__("fn_7F05A864");                                     // fn_7F05A864
+    static TUnk7F05A498 *ms_pSingleton __asm__("lbl_80195874");              // lbl_80195874
     TINT m_unk00[0x1C / 4];
 };
 
@@ -96,30 +96,30 @@ public:
 };
 class TUnk7F038FFC : public TUnk7F038FFCBase { // 0x30 bytes
 public:
-    TUnk7F038FFC(TINT a_iUnk);
+    TUnk7F038FFC(TINT a_iUnk) __asm__("fn_7F038FFC");
     TINT m_unk20[4];
 };
 class TUnk7F2AC354 {
 public:
-    void Unk7F2AC354(TUnk7F2458BC *a_pUnk); // fn_7F2AC354
+    void Unk7F2AC354(TUnk7F2458BC *a_pUnk) __asm__("fn_7F2AC354"); // fn_7F2AC354
 };
 class TUnk7F2BA68C { // made by fn_7F2BA7A4, kept in lbl_80196140
 public:
     TUnk7F038FFC *m_pUnk00;
     TUnk7F2AC354 *m_pUnk04;
-    void SetUnk00(TUnk7F038FFC *a_pUnk); // fn_7F2BA828
-    TUnk7F038FFC *GetUnk00();            // fn_7F2BA830
-    void Update(TFLOAT a_fDeltaTime);    // fn_7F2BA838
+    void SetUnk00(TUnk7F038FFC *a_pUnk) __asm__("fn_7F2BA828"); // fn_7F2BA828
+    TUnk7F038FFC *GetUnk00() __asm__("fn_7F2BA830");            // fn_7F2BA830
+    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F2BA838");    // fn_7F2BA838
 };
 extern TUnk7F2BA68C *lbl_80196140;
 
 // Used by AApplication::OnUpdate. Singletons are named after their instance pointer.
-class TUnk80195FFC { public: void Unk7F28E61C(); }; // fn_7F28E61C
+class TUnk80195FFC { public: void Unk7F28E61C() __asm__("fn_7F28E61C"); }; // fn_7F28E61C
 extern TUnk80195FFC *lbl_80195FFC;
 class TUnk8019606C_10 {
 public:
-    void Unk7F295DE0(); // fn_7F295DE0
-    void Unk7F29581C(); // fn_7F29581C
+    void Unk7F295DE0() __asm__("fn_7F295DE0"); // fn_7F295DE0
+    void Unk7F29581C() __asm__("fn_7F29581C"); // fn_7F29581C
     TINT m_unk00[7];
     TFLOAT m_fUnk1C;
 };
@@ -131,46 +131,46 @@ public:
 };
 extern TUnk8019606C *lbl_8019606C;
 
-#define UNK_SINGLETON_STATICS(NAME)                                       \
+#define UNK_SINGLETON_STATICS(NAME, LABEL)                                \
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; } \
     static NAME *GetSingleton() { return ms_pSingleton; }                 \
-    static NAME *ms_pSingleton
+    static NAME *ms_pSingleton __asm__(LABEL)
 
 class TUnk80195F10 {
 public:
-    TUnk80195F10(); // fn_7F23EF68, 0x418 bytes
+    TUnk80195F10() __asm__("fn_7F23EF68"); // fn_7F23EF68, 0x418 bytes
     ~TUnk80195F10(); // fn_7F23EFE8
-    void Update();   // fn_7F23F04C
-    UNK_SINGLETON_STATICS(TUnk80195F10);
+    void Update() __asm__("fn_7F23F04C");   // fn_7F23F04C
+    UNK_SINGLETON_STATICS(TUnk80195F10, "lbl_80195F10");
     TINT m_unk00[0x418 / 4];
 };
 class TUnk801958A0 {
 public:
-    void Unk7F05F45C(); // fn_7F05F45C
-    void Update();      // fn_7F05F9DC
-    UNK_SINGLETON_STATICS(TUnk801958A0);
+    void Unk7F05F45C() __asm__("fn_7F05F45C"); // fn_7F05F45C
+    void Update() __asm__("fn_7F05F9DC");      // fn_7F05F9DC
+    UNK_SINGLETON_STATICS(TUnk801958A0, "lbl_801958A0");
 };
 class TUnk801956B4 { // vtable at 0xF0
 public:
-    TUnk801956B4(); // fn_7F02E34C, 0xF4 bytes
-    void Update(TFLOAT a_fDeltaTime); // fn_7F02EB90
-    UNK_SINGLETON_STATICS(TUnk801956B4);
+    TUnk801956B4() __asm__("fn_7F02E34C"); // fn_7F02E34C, 0xF4 bytes
+    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F02EB90"); // fn_7F02EB90
+    UNK_SINGLETON_STATICS(TUnk801956B4, "lbl_801956B4");
     TINT m_unk00[0xF0 / 4];
     virtual ~TUnk801956B4();
 };
 class TUnk80195710 {
 public:
-    TUnk80195710(); // fn_7F039DC4, 0x48 bytes
+    TUnk80195710() __asm__("fn_7F039DC4"); // fn_7F039DC4, 0x48 bytes
     ~TUnk80195710();                  // fn_7F039E38
-    void Update(TFLOAT a_fDeltaTime); // fn_7F039E8C
-    UNK_SINGLETON_STATICS(TUnk80195710);
+    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F039E8C"); // fn_7F039E8C
+    UNK_SINGLETON_STATICS(TUnk80195710, "lbl_80195710");
     TINT m_unk00[0x48 / 4];
 };
 class TUnk80195DE0 { // vtable at 0x40
 public:
-    TUnk80195DE0(); // fn_7F205A24, 0x44 bytes
-    void Update(TFLOAT a_fDeltaTime); // fn_7F20A58C
-    UNK_SINGLETON_STATICS(TUnk80195DE0);
+    TUnk80195DE0() __asm__("fn_7F205A24"); // fn_7F205A24, 0x44 bytes
+    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F20A58C"); // fn_7F20A58C
+    UNK_SINGLETON_STATICS(TUnk80195DE0, "lbl_80195DE0");
     TINT m_unk00[0x40 / 4];
     virtual ~TUnk80195DE0();
 };
@@ -178,34 +178,34 @@ public:
 // Used by AApplication::OnDestroy.
 class TUnk80197BCC {
 public:
-    void Unk7F2B114C(); // fn_7F2B114C
-    UNK_SINGLETON_STATICS(TUnk80197BCC);
+    void Unk7F2B114C() __asm__("fn_7F2B114C"); // fn_7F2B114C
+    UNK_SINGLETON_STATICS(TUnk80197BCC, "lbl_80197BCC");
 };
 class TUnk80195698 {
 public:
-    TUnk80195698(); // fn_7F026E40, 0x38 bytes
+    TUnk80195698() __asm__("fn_7F026E40"); // fn_7F026E40, 0x38 bytes
     ~TUnk80195698(); // fn_7F026E88
-    UNK_SINGLETON_STATICS(TUnk80195698);
+    UNK_SINGLETON_STATICS(TUnk80195698, "lbl_80195698");
     TINT m_unk00[0x38 / 4];
 };
 class TUnk80195C40 { // vtable at 0x51C
 public:
-    TUnk80195C40(); // fn_7F194E2C, 0x520 bytes
-    UNK_SINGLETON_STATICS(TUnk80195C40);
+    TUnk80195C40() __asm__("fn_7F194E2C"); // fn_7F194E2C, 0x520 bytes
+    UNK_SINGLETON_STATICS(TUnk80195C40, "lbl_80195C40");
     TINT m_unk00[0x51C / 4];
     virtual ~TUnk80195C40();
 };
 class TUnk80195D0C { // vtable at 0x8
 public:
-    TUnk80195D0C(); // fn_7F1C5420, 0xC bytes
-    UNK_SINGLETON_STATICS(TUnk80195D0C);
+    TUnk80195D0C() __asm__("fn_7F1C5420"); // fn_7F1C5420, 0xC bytes
+    UNK_SINGLETON_STATICS(TUnk80195D0C, "lbl_80195D0C");
     TINT m_unk00[2];
     virtual ~TUnk80195D0C();
 };
 class TUnk80195D1C { // vtable at 0x24
 public:
-    TUnk80195D1C(); // fn_7F1C76B4, 0x28 bytes
-    UNK_SINGLETON_STATICS(TUnk80195D1C);
+    TUnk80195D1C() __asm__("fn_7F1C76B4"); // fn_7F1C76B4, 0x28 bytes
+    UNK_SINGLETON_STATICS(TUnk80195D1C, "lbl_80195D1C");
     TINT m_unk00[0x24 / 4];
     virtual ~TUnk80195D1C();
 };
@@ -227,20 +227,20 @@ extern TINT lbl_80195B1C;
 // Used by AApplication::InitApp.
 class TUnk7F043640 { // vtable at 0x30
 public:
-    static TUnk7F043640 *Find(const TPString8 &a_rName); // fn_7F043640
+    static TUnk7F043640 *Find(const TPString8 &a_rName) __asm__("fn_7F043640"); // fn_7F043640
     TINT m_unk00[0x30 / 4];
     virtual TBOOL Unk1();
 };
 class TUnk80195730 { // the sound manager?
 public:
-    void Load(const TCHAR *a_szFile);     // fn_7F03C948
-    void Unk7F03E3F4(TUnk7F043640 *a_pUnk); // fn_7F03E3F4
-    UNK_SINGLETON_STATICS(TUnk80195730);
+    void Load(const TCHAR *a_szFile) __asm__("fn_7F03C948");     // fn_7F03C948
+    void Unk7F03E3F4(TUnk7F043640 *a_pUnk) __asm__("fn_7F03E3F4"); // fn_7F03E3F4
+    UNK_SINGLETON_STATICS(TUnk80195730, "lbl_80195730");
 };
 class TUnk801956AC {
 public:
-    void Unk7F028C7C(); // fn_7F028C7C
-    UNK_SINGLETON_STATICS(TUnk801956AC);
+    void Unk7F028C7C() __asm__("fn_7F028C7C"); // fn_7F028C7C
+    UNK_SINGLETON_STATICS(TUnk801956AC, "lbl_801956AC");
 };
 extern TMemoryHeap *lbl_800E86D0[];
 extern TINT lbl_80195B20;
@@ -260,49 +260,51 @@ void fn_7F2A1498(TINT a_iMilliseconds); // sleep?
 // point at functions around 0x7F010000 that this class probably overrides; they
 // keep the base names here until that file is decompiled.
 class TUnk7F240BBCBase { // a Toshi TObject: vtable at 0
+    // The asm names are the functions in AUnk80042AF0's vtable (0x80042AF0) at
+    // each slot. Some may be overrides from a class in between.
 public:
-    virtual TClass *GetClass(); // fn_7F240B04
-    virtual void Delete();      // fn_7F294514
+    virtual TClass *GetClass() __asm__("fn_7F240B04");
+    virtual void Delete() __asm__("fn_7F294514");
     virtual ~TUnk7F240BBCBase();
-    virtual void Unk4();
-    virtual void Unk5();
-    virtual void Unk6();
-    virtual void Unk7();
-    virtual void Unk8();
-    virtual void Unk9();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
+    virtual void Unk4() __asm__("fn_7F0102FC");
+    virtual void Unk5() __asm__("fn_7F011534");
+    virtual void Unk6() __asm__("fn_7F0103CC");
+    virtual void Unk7() __asm__("fn_7F241714");
+    virtual void Unk8() __asm__("fn_7F012C8C");
+    virtual void Unk9() __asm__("fn_7F012CAC");
+    virtual void Unk10() __asm__("fn_7F010740");
+    virtual void Unk11() __asm__("fn_7F011538");
+    virtual void Unk12() __asm__("fn_7F0109F4");
+    virtual void Unk13() __asm__("fn_7F010AAC");
+    virtual void Unk14() __asm__("fn_7F011554");
+    virtual void Unk15() __asm__("fn_7F2413D8");
+    virtual void Unk16() __asm__("fn_7F241088");
     virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
+    virtual void Unk18() __asm__("fn_7F010FE0");
+    virtual void Unk19() __asm__("fn_7F010F1C");
+    virtual void Unk20() __asm__("fn_7F24164C");
+    virtual void Unk21() __asm__("fn_7F24166C");
+    virtual void Unk22() __asm__("fn_7F010AFC");
+    virtual void Unk23() __asm__("fn_7F010B9C");
+    virtual void Unk24() __asm__("fn_7F01155C");
+    virtual void Unk25() __asm__("fn_7F011564");
+    virtual void Unk26() __asm__("fn_7F012EBC");
+    virtual void Unk27() __asm__("fn_7F012DD4");
+    virtual void Unk28() __asm__("fn_7F241194");
+    virtual void Unk29() __asm__("fn_7F2411E0");
+    virtual void Unk30() __asm__("fn_7F24122C");
+    virtual void Unk31() __asm__("fn_7F2412EC");
+    virtual void Unk32() __asm__("fn_7F241338");
+    virtual void Unk33() __asm__("fn_7F241384");
+    virtual void Unk34() __asm__("fn_7F24128C");
+    virtual void Unk35() __asm__("fn_7F240AA8");
+    virtual void Unk36() __asm__("fn_7F2413D0");
 };
 class TUnk7F240BBC : public TUnk7F240BBCBase { // own vtable 0x800A88D0
 public:
-    TUnk7F240BBC(TUnk7F240314 *a_pUnk, TINT a_iUnk); // fn_7F240BBC
+    TUnk7F240BBC(TUnk7F240314 *a_pUnk, TINT a_iUnk) __asm__("fn_7F240BBC"); // fn_7F240BBC
     virtual ~TUnk7F240BBC();                         // fn_7F240F54
-    virtual void Unk17();                            // fn_7F2410CC
+    virtual void Unk17() __asm__("fn_7F2410CC");                            // fn_7F2410CC
     TINT m_unk04[(0xAC - 4) / 4];
 };
 extern "C" void fn_7F00FCFC(void);
@@ -324,27 +326,27 @@ void PrintMemInfo(const TCHAR *a_szName, TMemoryHeap *a_pMemBlock);
 // Used by AApplication::CreateUnk59C4, which loads data\strpool.dat.
 class TPString8Pool { // 0x30 bytes; loaded from data\\strpool.dat
 public:
-    TPString8Pool(const TCHAR *a_szFile, TINT a_iUnk, TINT a_iUnk2, TUnk800E86DC *a_pUnk, TINT a_iUnk3);
-    void Unk7F29F190(); // fn_7F29F190
+    TPString8Pool(const TCHAR *a_szFile, TINT a_iUnk, TINT a_iUnk2, TUnk800E86DC *a_pUnk, TINT a_iUnk3) __asm__("fn_7F29E4F0");
+    void Unk7F29F190() __asm__("fn_7F29F190"); // fn_7F29F190
     TINT m_unk00[0x30 / 4];
 };
 class TUnk7F29DA70 { // 0x1C bytes
 public:
-    TUnk7F29DA70(TUnk800E86DC *a_pUnk);
+    TUnk7F29DA70(TUnk800E86DC *a_pUnk) __asm__("fn_7F29DA70");
     TINT m_unk00[0x1C / 4];
 };
 class TUnk80196050 { // Toshi's TUtil?
 public:
-    static TPString8Pool *GetTPStringPool(); // fn_7F295FB0: returns lbl_80196050->m_unk4
-    void Unk7F295F98(TPString8Pool *a_pUnk); // fn_7F295F98
-    void Unk7F295FA4(TUnk7F29DA70 *a_pUnk); // fn_7F295FA4
+    static TPString8Pool *GetTPStringPool() __asm__("fn_7F295FB0"); // fn_7F295FB0: returns lbl_80196050->m_unk4
+    void Unk7F295F98(TPString8Pool *a_pUnk) __asm__("fn_7F295F98"); // fn_7F295F98
+    void Unk7F295FA4(TUnk7F29DA70 *a_pUnk) __asm__("fn_7F295FA4"); // fn_7F295FA4
 };
 extern TUnk80196050 *lbl_80196050;
 
 // Used by AApplication::CreateUnk5A60: three global objects set up with 0x40 each.
 class TUnk7F28EAEC { // 0x18 bytes
 public:
-    void Unk7F28EAEC(TINT a_iUnk); // fn_7F28EAEC
+    void Unk7F28EAEC(TINT a_iUnk) __asm__("fn_7F28EAEC"); // fn_7F28EAEC
     TINT m_unk00[0x18 / 4];
 };
 extern TUnk7F28EAEC lbl_8012E274;
