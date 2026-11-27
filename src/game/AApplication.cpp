@@ -5,6 +5,7 @@
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
 #include "toshi/T2DynamicVector.h"
+#include "toshi/TThread.h"
 
 // Functions from other files, not identified yet. C names, so they link to the
 // original code's symbols.
@@ -250,7 +251,6 @@ void fn_7F015224(void);
 void fn_7F2ADC3C(const TCHAR *a_szFile);
 void fn_7F2AEBC4(const TCHAR *a_szFile);
 void fn_7F02FE88(void);
-void fn_7F2A1498(TINT a_iMilliseconds); // sleep?
 }
 
 // The object InitApp makes last. Its class is defined in this file: the vtable
@@ -566,11 +566,11 @@ void AApplication::InitApp()
     m_unkD4.Unk7F28E8B4(lbl_8019606C->m_unk04, this, OnUnk7CEvent, 0);
     m_unk7C = 1;
     m_pUnk60->Update(0.1f);
-    fn_7F2A1498(200);
+    TThread::Sleep(200);
     m_pUnk60->Update(0.1f);
-    fn_7F2A1498(200);
+    TThread::Sleep(200);
     m_pUnk60->Update(0.1f);
-    fn_7F2A1498(200);
+    TThread::Sleep(200);
     m_pUnk60->Update(0.1f);
     AUnk80042AF0 *pUnk = new AUnk80042AF0;
     pUnk->Unk28();

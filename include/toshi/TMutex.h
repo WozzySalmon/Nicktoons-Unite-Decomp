@@ -4,13 +4,17 @@
 #include "toshi/Defines.h"
 
 // Toshi's mutex (names as in OpenBarnyard). On the GameCube it holds an
-// OSMutex (0x18 bytes). Its functions are in toshi/TString.cpp's unit.
+// OSMutex (0x18 bytes). The code is in src/toshi/TString.cpp.
 class TMutex {
 public:
-    TBOOL Create() __asm__("fn_7F2A1038");                // OSInitMutex
-    TBOOL Destroy() __asm__("fn_7F2A105C");               // returns TTRUE
-    TBOOL Lock(TUINT a_uiFlags = 0) __asm__("fn_7F2A1064"); // bit 0: OSTryLockMutex
-    TBOOL Unlock() __asm__("fn_7F2A10A8");
+    enum {
+        FLAG_NO_WAIT = 1, // Lock only tries (OSTryLockMutex)
+    };
+
+    TBOOL Create();                     // OSInitMutex
+    TBOOL Destroy();                    // returns TTRUE
+    TBOOL Lock(TUINT a_uiFlags = 0);    // OSLockMutex or OSTryLockMutex
+    TBOOL Unlock();                     // OSUnlockMutex
 
     TUINT m_oMutex[0x18 / 4]; // OSMutex
 };

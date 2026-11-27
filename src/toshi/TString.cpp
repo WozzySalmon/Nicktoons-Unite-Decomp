@@ -1,12 +1,17 @@
-// Unit 0x7F29F0EC-0x7F2A178C. It holds several of Toshi's source files, and only
-// TString8 is written so far:
-// - 0x7F29F0EC: TPString8 pool registration (calls TPString8::Create)
-// - 0x7F29F344: the 16-bit string
+// Unit 0x7F29F0EC-0x7F2A178C. It holds several of Toshi's source files:
+// - 0x7F29F0EC: TPString8Static, the global pooled strings
+// - 0x7F29F344: TString16
 // - 0x7F29FF84: TString8
-// - 0x7F2A0F9C: wrappers for the OS semaphore, mutex, message queue and thread
+// - 0x7F2A0F9C: TSemaphore, TMutex, TGenericFifo, TThread and TThreadManager
+//   on the OS's semaphores, mutexes, threads and alarms
+// Four functions don't match yet: TString8::MakeUpper, MakeLower and
+// operator[] (the original copies a register once more) and
+// TThreadManager::FindThread (the loop's shape).
 
 #include "toshi/TPString8Static.h"
+#include "toshi/TFifo.h"
 #include "toshi/TString16.h"
+#include "toshi/TThread.h"
 #include "toshi/TString8.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TMemory.h"
@@ -683,6 +688,13 @@ TString8 &TString8::Remove(TINT a_iFirst, TINT a_iCount)
     return *this;
 }
 
+// An empty function. The game calls it with a TString8 right after Format (a
+// debug print compiled out?); its name and arguments are unknown.
+void Unk7F2A0A54(const TString8 &a_rString) __asm__("fn_7F2A0A54");
+void Unk7F2A0A54(const TString8 &a_rString)
+{
+}
+
 TINT TString8::Find(const TCHAR *a_szFind, TINT a_iPos) const
 {
     if (!IsIndexValid(a_iPos)) {
@@ -826,3 +838,250 @@ TBOOL TString8::operator==(const TCHAR *a_szString) const
 {
     return Compare(a_szString, -1) == 0;
 }
+
+// The OS wrappers. The Nintendo SDK functions (main.dol) keep their address
+// names.
+struct OSAlarm;
+// The bus clock, which the SDK keeps at 0x800000F8.
+// Declared without a size so that it isn't reached through r13.
+extern "C" TUINT __OSBusClock[];
+extern "C" void fn_8001A3F0(TSemaphore *a_pSemaphore, TINT a_iCount);  // OSInitSemaphore
+extern "C" TINT fn_8001A50C(TSemaphore *a_pSemaphore);                 // OSSignalSemaphore
+extern "C" TINT fn_8001A448(TSemaphore *a_pSemaphore);                 // OSWaitSemaphore
+extern "C" TINT fn_8001A4B8(TSemaphore *a_pSemaphore);                 // OSTryWaitSemaphore
+extern "C" void fn_80018A9C(TMutex *a_pMutex);                         // OSInitMutex
+extern "C" void fn_80018AD4(TMutex *a_pMutex);                         // OSLockMutex
+extern "C" TBOOL fn_80018CE8(TMutex *a_pMutex);                        // OSTryLockMutex
+extern "C" void fn_80018BB0(TMutex *a_pMutex);                         // OSUnlockMutex
+extern "C" TBOOL fn_8001AD30(OSThread *a_pThread, void *(*a_pFunc)(void *), void *a_pParam, void *a_pStack,
+                             TUINT a_uiStackSize, TINT a_iPriority, TUINT16 a_uiAttr); // OSCreateThread
+extern "C" TINT fn_8001B1B8(OSThread *a_pThread);                      // OSResumeThread
+extern "C" TINT fn_8001B440(OSThread *a_pThread);                      // OSSuspendThread
+extern "C" void fn_8001AFFC(OSThread *a_pThread);                      // OSCancelThread
+extern "C" OSThread *fn_8001A75C();                                    // OSGetCurrentThread
+extern "C" void fn_80014604(OSAlarm *a_pAlarm);                        // OSCreateAlarm
+extern "C" void fn_80014864(OSAlarm *a_pAlarm, long long a_iTicks,
+                            void (*a_pHandler)(OSAlarm *, void *));    // OSSetAlarm
+
+TBOOL TSemaphore::Create(TINT a_iInitCount, TINT a_iMaxCount)
+{
+    fn_8001A3F0(this, a_iInitCount);
+    return TTRUE;
+}
+
+TBOOL TSemaphore::Destroy()
+{
+    return TTRUE;
+}
+
+TBOOL TSemaphore::Signal()
+{
+    fn_8001A50C(this);
+    return TTRUE;
+}
+
+TBOOL TSemaphore::Wait()
+{
+    fn_8001A448(this);
+    return TTRUE;
+}
+
+TBOOL TSemaphore::Poll()
+{
+    return fn_8001A4B8(this) >= 0;
+}
+
+TBOOL TMutex::Create()
+{
+    fn_80018A9C(this);
+    return TTRUE;
+}
+
+TBOOL TMutex::Destroy()
+{
+    return TTRUE;
+}
+
+TBOOL TMutex::Lock(TUINT a_uiFlags)
+{
+    TBOOL bLocked;
+
+    if (a_uiFlags & FLAG_NO_WAIT) {
+        bLocked = fn_80018CE8(this);
+    } else {
+        fn_80018AD4(this);
+        bLocked = TTRUE;
+    }
+    return bLocked != TFALSE;
+}
+
+TBOOL TMutex::Unlock()
+{
+    fn_80018BB0(this);
+    return TTRUE;
+}
+
+TBOOL TGenericFifo::Create(TCHAR *a_pBuffer, TINT a_iMaxItems, TINT a_iItemSize)
+{
+    m_iItemSize = a_iItemSize;
+    m_iMaxItems = a_iMaxItems;
+    m_pDataBegin = a_pBuffer;
+    m_pDataEnd = a_pBuffer + a_iItemSize * a_iMaxItems;
+    m_pDataPopCursor = a_pBuffer;
+    m_pDataPushCursor = a_pBuffer;
+    m_semNumFreeItems.Create(a_iMaxItems, a_iMaxItems);
+    m_semNumUsedItems.Create(0, m_iMaxItems);
+    m_oMutex.Create();
+    return TTRUE;
+}
+
+TBOOL TGenericFifo::Destroy()
+{
+    m_oMutex.Destroy();
+    m_semNumUsedItems.Destroy();
+    m_semNumFreeItems.Destroy();
+    return TTRUE;
+}
+
+TBOOL TGenericFifo::Push(void *a_pItem, Flags a_iFlags)
+{
+    TBOOL bResult = (a_iFlags & Flags_PollSemaphore) ? m_semNumFreeItems.Poll() : m_semNumFreeItems.Wait();
+    if (!bResult)
+        return TFALSE;
+
+    m_oMutex.Lock();
+    memcpy(m_pDataPushCursor, a_pItem, m_iItemSize);
+    m_pDataPushCursor += m_iItemSize;
+    if (m_pDataPushCursor == m_pDataEnd)
+        m_pDataPushCursor = m_pDataBegin;
+    m_oMutex.Unlock();
+    m_semNumUsedItems.Signal();
+    return TTRUE;
+}
+
+TBOOL TGenericFifo::Pop(void *a_pOut, Flags a_iFlags)
+{
+    TBOOL bResult = (a_iFlags & Flags_PollSemaphore) ? m_semNumUsedItems.Poll() : m_semNumUsedItems.Wait();
+    if (!bResult)
+        return TFALSE;
+
+    m_oMutex.Lock();
+    memcpy(a_pOut, m_pDataPopCursor, m_iItemSize);
+    m_pDataPopCursor += m_iItemSize;
+    if (m_pDataPopCursor == m_pDataEnd)
+        m_pDataPopCursor = m_pDataBegin;
+    m_oMutex.Unlock();
+    m_semNumFreeItems.Signal();
+    return TTRUE;
+}
+
+TBOOL TThread::Create(TUINT a_uiStackSize, TINT a_iPriority, FLAGS a_eFlags)
+{
+    m_hThreadHnd = (OSThread *)m_oThread;
+    void *(*pEntry)(void *) = ThreadEntry;
+    m_pStack = TMemory::GetSingleton()->Alloc(a_uiStackSize, 8, TNULL, TNULL, -1);
+
+    if (!fn_8001AD30((OSThread *)m_oThread, pEntry, this, (TCHAR *)m_pStack + a_uiStackSize, a_uiStackSize,
+                     a_iPriority, 0))
+        return TFALSE;
+
+    TThreadManager::ms_pSingleton->InsertThread(this);
+    if ((a_eFlags & FLAGS_SUSPENDED) == 0)
+        fn_8001B1B8((OSThread *)m_oThread);
+    return TTRUE;
+}
+
+TBOOL TThread::Destroy()
+{
+    TThreadManager::ms_pSingleton->RemoveThread(this);
+    m_hThreadHnd = TNULL;
+    fn_8001AFFC((OSThread *)m_oThread);
+    return TTRUE;
+}
+
+void *TThread::ThreadEntry(void *a_pThread)
+{
+    TThread *pThread = (TThread *)a_pThread;
+    pThread->Main();
+    Exit(pThread);
+    return TNULL;
+}
+
+void TThread::ExitCurrent()
+{
+    Exit(TThreadManager::ms_pSingleton->FindThread(fn_8001A75C()));
+}
+
+void TThread::Exit(TThread *a_pThread)
+{
+    TThreadManager::ms_pSingleton->RemoveThread(a_pThread);
+    a_pThread->m_hThreadHnd = TNULL;
+    fn_8001AFFC((OSThread *)a_pThread->m_oThread);
+}
+
+// An OSAlarm (0x28 bytes) and the thread it wakes up.
+struct TThreadSleepAlarm {
+    TUINT m_oAlarm[0x28 / 4];
+    OSThread *m_pThread;
+};
+
+void TThreadSleepAlarmHandler(OSAlarm *a_pAlarm, void *a_pContext) __asm__("fn_7F2A150C");
+
+void TThread::Sleep(TUINT a_uiMilliseconds)
+{
+    TThreadSleepAlarm oAlarm;
+    fn_80014604((OSAlarm *)&oAlarm);
+    oAlarm.m_pThread = fn_8001A75C();
+    fn_80014864((OSAlarm *)&oAlarm, a_uiMilliseconds * ((__OSBusClock[0] / 4) / 1000), TThreadSleepAlarmHandler);
+    fn_8001B440(oAlarm.m_pThread);
+}
+
+void TThreadSleepAlarmHandler(OSAlarm *a_pAlarm, void *a_pContext)
+{
+    fn_8001B1B8(((TThreadSleepAlarm *)a_pAlarm)->m_pThread);
+}
+
+void TThreadManager::Create()
+{
+    ms_pSingleton = this;
+    m_oMutex.Create();
+}
+
+void TThreadManager::Delete()
+{
+    m_oMutex.Destroy();
+    ms_pSingleton = TNULL;
+}
+
+void TThreadManager::InsertThread(TThread *a_pThread)
+{
+    m_oMutex.Lock();
+    m_Threads.PushFront(a_pThread);
+    m_oMutex.Unlock();
+}
+
+void TThreadManager::RemoveThread(TThread *a_pThread)
+{
+    m_oMutex.Lock();
+    a_pThread->Remove();
+    m_oMutex.Unlock();
+}
+
+TThread *TThreadManager::FindThread(OSThread *a_hThreadHnd)
+{
+    m_oMutex.Lock();
+    TThread *pResult = TNULL;
+
+    for (T2GenericDList::Node *pNode = m_Threads.Begin(); pNode != m_Threads.End(); pNode = pNode->m_pNext) {
+        if (static_cast<TThread *>(pNode)->m_hThreadHnd == a_hThreadHnd) {
+            pResult = static_cast<TThread *>(pNode);
+            break;
+        }
+    }
+
+    m_oMutex.Unlock();
+    return pResult;
+}
+
+TThreadManager *TThreadManager::ms_pSingleton;
+TThreadManager g_oThreadManager __asm__("lbl_8012F168");

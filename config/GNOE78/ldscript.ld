@@ -38,5 +38,8 @@ SECTIONS
 	_ctors = ADDR(.ctors);
 	_dtors = ADDR(.dtors);
 	_SDA_BASE_ = ADDR(.sdata) + 0x8000;
+	/* The SDK's low-memory globals that the code reads through symbols
+	 * (ABS entries in symbols.txt, relocations in config.yml). */
+	__OSBusClock = 0x800000F8;
 	_SDA2_BASE_ = _SDA_BASE_ + 0x10000;
 }

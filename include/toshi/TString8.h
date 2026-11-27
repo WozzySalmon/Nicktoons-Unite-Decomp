@@ -42,8 +42,9 @@ public:
     TString8 &Remove(TINT a_iFirst, TINT a_iCount); // fn_7F2A097C
 
     // fn_7F2A0A54, between Remove and Find, is an empty function. The game calls
-    // it with a TString8 right after Format (a debug print compiled out?). Not
-    // written yet: its name and arguments are unknown.
+    // it with a TString8 right after Format (a debug print compiled out?). Its
+    // name and arguments are unknown: TString.cpp defines it as a free
+    // function under its address name.
     TINT Find(const TCHAR *a_szFind, TINT a_iPos = 0) const;     // fn_7F2A0A58
     TINT Find(TCHAR a_cFind, TINT a_iPos = 0) const;             // fn_7F2A0AC4
     TINT FindReverse(TCHAR a_cFind, TINT a_iPos = -1) const;     // fn_7F2A0B30

@@ -258,6 +258,23 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   - `x ? a : b` can compile with the branches mirrored; try the inverse
     test (`iCmp > 0 ? left : right`). GCC also merges identical tails of
     two branches (cross-jumping): write the shared statements in each.
+- `toshi/TString.cpp` (0x7F29F0EC-0x7F2A178C): 99 of 103 functions match
+  (the file's top comment lists the four that don't). Found there:
+  - The SDK's low-memory globals are symbols placed at fixed addresses
+    (`__OSBusClock`, 0x800000F8), so the code reads them with
+    `lis rX, 0x8000; lwz rY, 0xf8(rX)`; a constant address compiles to
+    `lis; ori; lwz 0`. Declare them without a size
+    (`extern "C" TUINT __OSBusClock[];`, so not through r13). dtk only finds
+    relocations into sections: such a symbol needs an `ABS:` line in
+    `symbols.txt`, an `add_relocations` entry per instruction in
+    `config.yml`, and a definition in `config/GNOE78/ldscript.ld` (without
+    it ngcld exits with 99 and prints nothing).
+  - GCC copies a loop's exit test to the top only when the test has no
+    inline call in it.
+  - An inline helper evaluates its argument once, before its body:
+    TString16's "free with the allocator or TFree" is written out at each
+    use (`TSTRING16_FREE`), because the original loads the pointer in
+    each branch.
 - The scheduler reorders independent stores, so the source order of a run of
   stores isn't the emitted order; try orders (a small script that permutes
   lines and runs fncmp -q finds it fast). A store that is overwritten later

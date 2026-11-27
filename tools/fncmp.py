@@ -236,6 +236,8 @@ class Elf:
         return next(i for i, s in enumerate(self.sections) if s["name"] == name)
 
     def section_bytes(self, index):
+        if index >= len(self.sections):  # SHN_COMMON and the other special indexes
+            return None
         s = self.sections[index]
         return None if s["type"] == 8 else self.data[s["offset"] : s["offset"] + s["size"]]  # 8 = NOBITS
 

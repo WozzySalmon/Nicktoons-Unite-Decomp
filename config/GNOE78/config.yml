@@ -14,3 +14,13 @@ splits: config/GNOE78/splits.txt
 detect_objects: true
 detect_strings: true
 write_asm: true
+
+# The code reads the SDK's __OSBusClock (0x800000F8, outside every section)
+# through a symbol; dtk only finds relocations into sections.
+add_relocations:
+- source: .vmtext:0x7F2A14B8
+  type: ha
+  target: __OSBusClock
+- source: .vmtext:0x7F2A14C0
+  type: l
+  target: __OSBusClock
