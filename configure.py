@@ -245,6 +245,11 @@ cflags_game = [
     f"-DVERSION_{config.version}",
 ]
 
+# The same without the template repository, for a unit whose template static
+# data members the original has as common symbols with a sentry counter in its
+# static initialiser (toshi/TGlobalEmitter.cpp): -frepo gives a plain object.
+cflags_game_norepo = [flag for flag in cflags_game if flag != "-frepo"]
+
 # Metrowerks flags, for Nintendo's SDK (built by Nintendo with CodeWarrior).
 cflags_base = [
     "-nodefaults",
@@ -373,7 +378,11 @@ config.libs = [
             Object(Matching, "toshi/TDList.cpp"),
             Object(Matching, "toshi/TEvent.cpp"),
             Object(Matching, "toshi/TFreeList.cpp"),
+            Object(Matching, "toshi/TGlobalEmitter.cpp", cflags=cflags_game_norepo),
+            Object(Matching, "toshi/THPTimer.cpp"),
             Object(Matching, "toshi/TKernelInterface.cpp"),
+            Object(Matching, "toshi/TLogFile.cpp"),
+            Object(Matching, "toshi/TManagedPtr.cpp"),
             Object(NonMatching, "toshi/TMemory.cpp"),
             Object(Matching, "toshi/TMutexLock.cpp"),
             Object(Matching, "toshi/TRandom.cpp"),
@@ -392,6 +401,7 @@ config.libs = [
             Object(Matching, "toshi/TVector2.cpp"),
             Object(Matching, "toshi/TVector3.cpp"),
             Object(NonMatching, "toshi/TVector4.cpp"),
+            Object(Matching, "toshi/Unk7F28ED54.cpp"),
         ],
         category="toshi",
     ),

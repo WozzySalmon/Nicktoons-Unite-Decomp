@@ -14,6 +14,7 @@ int strncmp(const char *a_szA, const char *a_szB, unsigned int a_uiSize);
 int stricmp(const char *a_szA, const char *a_szB);
 int strnicmp(const char *a_szA, const char *a_szB, unsigned int a_uiSize);
 char *strchr(const char *a_szString, int a_iChar);
+char *strcat(char *a_szDst, const char *a_szSrc);
 char *strstr(const char *a_szString, const char *a_szFind);
 char *strupr(char *a_szString);
 char *strlwr(char *a_szString);

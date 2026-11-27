@@ -2648,15 +2648,33 @@ toshi/TFreeList.cpp:
 	.rodata     start:0x800AD910 end:0x800AD91C
 	.sdata      start:0x80196000 end:0x80196004
 
-game/Unk7F28EBC8.cpp:
+toshi/TGlobalEmitter.cpp:
 	.vmtext     start:0x7F28EBC8 end:0x7F28ED54
 	.ctors      start:0x7F315150 end:0x7F315154
 	.dtors      start:0x7F3159F8 end:0x7F3159FC
+	.rodata     start:0x800AD91C end:0x800AD948
 
-game/Unk7F28ED54.cpp:
-	.vmtext     start:0x7F28ED54 end:0x7F28F5D8
+toshi/Unk7F28ED54.cpp:
+	.vmtext     start:0x7F28ED54 end:0x7F28EFB8
+	.rodata     start:0x800AD948 end:0x800AD978
+
+toshi/THPTimer.cpp:
+	.vmtext     start:0x7F28EFB8 end:0x7F28F0F4
+	.rodata     start:0x800AD978 end:0x800AD990
+	.sdata      start:0x80196004 end:0x8019600C
+
+toshi/TLogFile.cpp:
+	.vmtext     start:0x7F28F0F4 end:0x7F28F4FC
+	.rodata     start:0x800AD990 end:0x800ADA2C
+	.data       start:0x800B863C end:0x800B8648
+	.sdata      start:0x8019600C end:0x80196014
+
+toshi/TManagedPtr.cpp:
+	.vmtext     start:0x7F28F4FC end:0x7F28F5D8
 	.ctors      start:0x7F315154 end:0x7F315158
 	.dtors      start:0x7F3159FC end:0x7F315A00
+	.rodata     start:0x800ADA2C end:0x800ADA44
+	.bss        start:0x8012ED20 end:0x8012ED50
 
 game/Unk7F28F5D8.cpp:
 	.vmtext     start:0x7F28F5D8 end:0x7F292AE8

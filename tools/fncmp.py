@@ -51,6 +51,7 @@ What is compared, and the mark on a line that fails:
   UNVERIFIED. Such lines are marked "??" in the listing.
 
 Default flags are the game's (configure.py cflags_game): -O2 -fno-weak -frepo
+(an extra flag -fno-repo removes -frepo, as configure.py's cflags_game_norepo)
 and the include paths. The compile goes through tools/prodg_cc.py like the
 build's, and SYMBOL is always emitted if the file offers it as a template
 instance, so a template function can be compared before it is renamed.
@@ -406,7 +407,11 @@ def compile_src(src, version, flags, out, symbol=None):
     wrapper = [sys.executable, ROOT / "tools/prodg_cc.py", *(["--unit", unit] if unit else []),
                *(["--also", symbol] if symbol else []), "--"]
     r = subprocess.run(
-        [*wrapper, WIBO, cc / "ngccc.exe", *DEFAULT_FLAGS, *flags, "-c", src, "-o", out],
+        # "-fno-repo" (not a ProDG flag) drops -frepo, for a unit compiled
+        # without the template repository (configure.py cflags_game_norepo).
+        [*wrapper, WIBO, cc / "ngccc.exe",
+         *[f for f in DEFAULT_FLAGS if not ("-fno-repo" in flags and f == "-frepo")],
+         *[f for f in flags if f != "-fno-repo"], "-c", src, "-o", out],
         env=env, capture_output=True, text=True, cwd=ROOT,
     )
     if r.returncode:

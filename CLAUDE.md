@@ -86,7 +86,9 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    `toshi/TRandom.cpp`, `toshi/TStringManager.cpp`, `toshi/TTRB.cpp`,
    `toshi/TTSF.cpp`, `game/Unk7F298148.cpp`, `toshi/TTimer.cpp`, `toshi/TUtil.cpp`,
    `toshi/TVector2.cpp`, `toshi/TVector3.cpp`, `toshi/TKernelInterface.cpp`,
-   `game/Unk7F299E00.cpp`, `game/Unk7F299EC0.cpp`, `toshi/T2DynamicVector.cpp`.
+   `game/Unk7F299E00.cpp`, `game/Unk7F299EC0.cpp`, `toshi/T2DynamicVector.cpp`,
+   `toshi/TGlobalEmitter.cpp`, `toshi/Unk7F28ED54.cpp`, `toshi/THPTimer.cpp`,
+   `toshi/TLogFile.cpp`, `toshi/TManagedPtr.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
    - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`
@@ -438,6 +440,39 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   `game/Unk7F28DF4C.cpp`, linked) is OpenBarnyard's TFreeList: the
   constructor links each list into `ms_pLastList`. A loop that runs `n - 1`
   times compiled to a `bdnz` (count) loop only as `for (i = 0; i < n - 1; i++)`.
+- After it come five files, one `"bad_alloc"` each, all linked:
+  `toshi/TGlobalEmitter.cpp` (0x7F28EBC8), `toshi/Unk7F28ED54.cpp` (a
+  curve through four points, 0x7F28ED54), `toshi/THPTimer.cpp` (0x7F28EFB8,
+  on OSGetTick and the bus clock), `toshi/TLogFile.cpp` (0x7F28F0F4,
+  OpenBarnyard's) and `toshi/TManagedPtr.cpp` (0x7F28F4FC, only the
+  TClass: every function of the class was left out). Found there:
+  - A template's static data member that needs a constructor
+    (`TGlobalEmitter<T>::sm_oListeners`, a list) is in the original a
+    common symbol, built in the static initialiser behind a counter
+    (`if (++__sn... == 1)`, `__sn_t14TGlobalEmitter1Z19TGenericGlobalEvent.sm_oListeners`).
+    Only a compile without `-frepo` gives that (with `-frepo` the member is
+    a plain object or undefined), so TGlobalEmitter.cpp is compiled with
+    `cflags_game_norepo` (configure.py), and fncmp takes `-- -fno-repo`
+    for it. Its template function is then global only through an explicit
+    instantiation (`template void TGlobalEmitter<X>::Throw(const X &);`).
+    The commons need no range: they link to the names in symbols.txt (at
+    the end of `.sbss`). game/Unk7F0115C4.cpp has another such list.
+  - A class whose only virtual function is pure gets its vtable from an
+    out-of-line constructor, here `TSTRIPPED`
+    (`TGenericGlobalEvent::TGenericGlobalEvent`).
+  - CSE reuses a register that holds an address: a load straight from a
+    global (`lwz r0, sym@sda21`) next to `li rX, sym` matched only through
+    an inline getter (`m_oRoot.Next()`), and a separate `li` of `this` in
+    `~TNode` only through a local (`T *pThis = this`).
+  - Call arguments are worked out left to right, so a format string's
+    literal comes before the literals in later arguments. TLogFile::Log's
+    `""` comes before its format in the original: it is in an inline
+    template function (`NotNull`), whose instance is compiled, and its
+    strings written, where it is first used. A `""` written in Log is a
+    second copy, so Log's other `""` goes through NotNull too.
+  - A va_list declared after a buffer comes after it on the stack (Print).
+  - `tools/check_link.py` also takes the linker script's symbols
+    (`__OSBusClock`), which THPTimer::Update reads.
 - `toshi/TPString16.cpp` (0x7F29D968-0x7F29E2B4, was `game/Unk7F29D968.cpp`)
   is the 16-bit pooled strings, linked. Found there:
   - ProDG's `wchar_t` has 4 bytes and there is no `-fshort-wchar`, but the
