@@ -2851,9 +2851,21 @@ toshi/TString.cpp:
 	.ctors      start:0x7F315190 end:0x7F315194
 	.dtors      start:0x7F315A1C end:0x7F315A20
 
-game/Unk7F2A178C.cpp:
-	.vmtext     start:0x7F2A178C end:0x7F2A3C18
+toshi/Unk7F2A178C.cpp:
+	.vmtext     start:0x7F2A178C end:0x7F2A1950
+	.rodata     start:0x800AEB88 end:0x800AEBA0
+
+toshi/Unk7F2A1950.cpp:
+	.vmtext     start:0x7F2A1950 end:0x7F2A1A50
+	.rodata     start:0x800AEBA0 end:0x800AEBF8
+
+toshi/TSkeleton.cpp:
+	.vmtext     start:0x7F2A1A50 end:0x7F2A3C18
 	.ctors      start:0x7F315194 end:0x7F315198
+	.rodata     start:0x800AEBF8 end:0x800AECE8
+	.data       start:0x800B8680 end:0x800B8690
+	.bss        start:0x8012F2D0 end:0x80133150
+	.sdata      start:0x801960B4 end:0x801960C4
 
 game/Unk7F2A3C18.cpp:
 	.vmtext     start:0x7F2A3C18 end:0x7F2A4BBC

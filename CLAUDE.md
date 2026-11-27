@@ -90,7 +90,8 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    `toshi/TGlobalEmitter.cpp`, `toshi/Unk7F28ED54.cpp`, `toshi/THPTimer.cpp`,
    `toshi/TLogFile.cpp`, `toshi/TManagedPtr.cpp`, `toshi/TPile.cpp`,
    `toshi/TPlane.cpp`, `toshi/TProfiler.cpp`, `toshi/T2SList.cpp`,
-   `toshi/TFileStream.cpp`, `toshi/TFileManager_GC.cpp`.
+   `toshi/TFileStream.cpp`, `toshi/TFileManager_GC.cpp`, `toshi/Unk7F2A178C.cpp`,
+   `toshi/Unk7F2A1950.cpp`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
    - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`
@@ -621,6 +622,32 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   `unsigned int`: with `unsigned long`, `memchr`, `memcmp` and `memset` compile
   differently. Run it again after a rebuild: a match that calls an
   unnamed function (`strcat` calls `strcpy`) only verifies once that one is named.
+- `toshi/TSkeleton.cpp` (0x7F2A1A50-0x7F2A3C18, split from
+  `game/Unk7F2A178C.cpp` after `toshi/Unk7F2A178C.cpp`, the 16-bit
+  case-insensitive compares and `_itoa`, and `toshi/Unk7F2A1950.cpp`, the
+  OS heap setup and GCInit) is OpenBarnyard's TKeyframeLibrary, TSkeleton
+  and TAnimation code. 34 of 41 functions match; the file's own fncmp list
+  shows which don't (`UpdateState`, `fn_7F2A2D4C`, isn't written). Found there:
+  - `TQList<T>::Iterator` (`include/toshi/TQList.h`) gets the original's
+    stack layout (4-byte slots, the iterator kept in memory, a direct
+    compare) only with a user-declared `~Iterator() {}` and no copy
+    constructor. A copy constructor gives 8-aligned slots; neither keeps it in
+    registers. A loop that names its end (`it = Begin(), end = End(); it !=
+    end`) compares directly; `it != End()` in the test keeps a 0/1 value.
+  - A loop's variables keep their stack slots to the end of the function. Two
+    loops share slots (GetAnimation) only when each is in its own `{ }`.
+  - A post-increment that returns the old iterator takes a stack slot even
+    when the result isn't used, so statement increments are prefix `++it`
+    (`void`); AddAnimationFull's frame size matched only with
+    `pAnimation = it++` and `it++` in its loop.
+  - A static member of a class with constructors that the original has in
+    `.data` (`ms_vTranslationScale`) is defined as a plain struct with the
+    member's asm name, or the static initialiser builds it.
+  - The `_GLOBAL_.I` name comes from the file's first initialised global
+    definition, data too: that struct is defined after `fn_7F2A1A50`.
+  - A name test that keeps its 0/1 value (then `== TTRUE`) is an inline
+    member `len == n ? Compare(...) == 0 : TFALSE` (`&&` gives other code),
+    and the length comes from `String8Length` before the stored length is read.
 
 ## Layout of the binary
 

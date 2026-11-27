@@ -22,7 +22,7 @@ TWCHAR *fn_8000B234(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iLength);  
 // newlib's ctype table (_ctype_ + 1).
 extern const TCHAR lbl_800B6591[];
 
-// In game/Unk7F2A178C.cpp: the case-insensitive wcsncmp and wcscmp, and the
+// In src/toshi/Unk7F2A178C.cpp: the case-insensitive wcsncmp and wcscmp, and the
 // integer to text conversion.
 TINT fn_7F2A178C(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength) __asm__("fn_7F2A178C");
 TINT fn_7F2A183C(const TWCHAR *a_wszA, const TWCHAR *a_wszB) __asm__("fn_7F2A183C");
