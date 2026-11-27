@@ -51,7 +51,9 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
      then fails on a name that differs for the same address. Merge the labels into
      the real object (its size from the compiled object).
 5. When it matches, rename the function in `config/GNOE78/symbols.txt` to its mangled
-   name (objdiff pairs functions by name), then `ninja` must still print both `OK`s
+   name with `tools/rename.py OLD NEW` (objdiff pairs functions by name). It refuses a
+   name that already exists, and a name that `config/GNOE78/rejected_renames.tsv` lists
+   as wrong for that address; add a line there whenever a name turns out wrong. Then `ninja` must still print both `OK`s
    and the progress line counts it. Don't mark a renamed symbol `scope:local`: dtk
    then adds `_ADDRESS` to its name and objdiff can't pair it. The exception is
    the compiler-generated functions that every unit has under the same name
@@ -143,9 +145,13 @@ GCC 2.95 (ProDG) C++ rules seen so far:
   pointer or a character; a store through the result means non-const).
 - Name a C library function only from a byte-for-byte match with compiled
   newlib 1.8.2 source (SN's C library; a copy is in the Lego Star Wars decomp,
-  `src/sn/libc`), or from a written explanation of its own code. `strstr`,
-  `strcmp`, `strncmp`, `strcpy`, `strncpy`, `strlen` and `memcpy` match newlib;
-  `stricmp` is SN's own and doesn't.
+  `src/sn/libc`), or from a written explanation of its own code.
+  `tools/libc_match.py [--apply] [string ctype ...]` compiles the newlib source in
+  `/root/tools/newlib/src/newlib-1.8.2` and lists every function in `main.dol` that
+  matches exactly one newlib function. `memcpy`, `memmove`, `strcat`, `strchr`,
+  `strcmp`, `strcpy`, `strlen`, `strncmp`, `strncpy` and `strstr` match; `stricmp`
+  is SN's own and doesn't. Run it again after a rebuild: a match that calls an
+  unnamed function (`strcat` calls `strcpy`) only verifies once that one is named.
 
 ## Layout of the binary
 

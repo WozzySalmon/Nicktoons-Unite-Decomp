@@ -137,21 +137,8 @@ def original_bytes(address, size):
     return None
 
 
-def target_words(name):
-    """(word, relocation kind or None, text, target) for each instruction of an original function."""
-    pattern = re.compile(rf"^\.fn {re.escape(name)},")
-    found = []
-    for path in sorted((ROOT / "build/GNOE78/asm").rglob("*.s")):
-        lines = path.read_text().splitlines()
-        for i, line in enumerate(lines):
-            if pattern.match(line):
-                found.append((path, lines, i))
-    if not found:
-        sys.exit(f"{name} not found in build/GNOE78/asm")
-    if len(found) > 1:
-        # dtk leaves old .s files behind when a unit is renamed.
-        sys.exit(f"{name} is in more than one file (delete the stale one): " + ", ".join(str(p) for p, _, _ in found))
-    _, lines, i = found[0]
+def parse_function(lines, i):
+    """(word, relocation kind or None, text, target) for the function whose .fn line is lines[i]."""
     out = []
     for line in lines[i + 1 :]:
         if line.startswith(".endfn"):
@@ -173,6 +160,35 @@ def target_words(name):
             target = text.split()[-1].split(",")[-1]
         out.append((word, kind, text, target))
     return out
+
+
+def functions_in_file(path):
+    """name -> instructions for every function in one .s file."""
+    lines = Path(path).read_text().splitlines()
+    out = {}
+    for i, line in enumerate(lines):
+        m = re.match(r"^\.fn ([^,]+),", line)
+        if m:
+            out[m.group(1)] = parse_function(lines, i)
+    return out
+
+
+def target_words(name):
+    """(word, relocation kind or None, text, target) for each instruction of an original function."""
+    pattern = re.compile(rf"^\.fn {re.escape(name)},")
+    found = []
+    for path in sorted((ROOT / "build/GNOE78/asm").rglob("*.s")):
+        lines = path.read_text().splitlines()
+        for i, line in enumerate(lines):
+            if pattern.match(line):
+                found.append((path, lines, i))
+    if not found:
+        sys.exit(f"{name} not found in build/GNOE78/asm")
+    if len(found) > 1:
+        # dtk leaves old .s files behind when a unit is renamed.
+        sys.exit(f"{name} is in more than one file (delete the stale one): " + ", ".join(str(p) for p, _, _ in found))
+    _, lines, i = found[0]
+    return parse_function(lines, i)
 
 
 # --- the compiled object -------------------------------------------------------

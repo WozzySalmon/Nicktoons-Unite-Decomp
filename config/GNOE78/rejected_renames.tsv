@@ -1,0 +1,8 @@
+# Names found wrong for an address. tools/rename.py refuses them there.
+# address	rejected name	reason
+0x8000B010	strchr	it is strstr: it compares its second argument as a string
+0x8000AB30	strstr	it is strchr: it cuts its second argument to one byte
+0x7F2A0A58	Find__C8TString8ci	callers pass a string pointer; it calls strstr
+0x7F2A0AC4	Find__C8TString8PCci	callers pass a character; it calls strchr
+0x7F2A0CF0	__vc__8TString8i	callers only read through the result: the const operator[]
+0x7F2A0CFC	__vc__C8TString8i	callers store through the result: the non-const operator[]
