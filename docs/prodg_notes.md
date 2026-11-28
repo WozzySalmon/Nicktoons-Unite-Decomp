@@ -730,3 +730,12 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   overrides do nothing. `include/toshi/TGUIInputContext.h` declares the
   base as far as it needs (OpenBarnyard's virtual functions, with their
   addresses' names; the data is a placeholder).
+- `game/AStaticMotor.cpp` (0x7F0BC670-0x7F0BC9B8, was `game/Unk7F0BC670.cpp`)
+  is linked: AMotorComponent's 26 pure slots and some others, all inline.
+  GCC emits a class's inline virtual functions in the order of their
+  declarations in that class, not in vtable order: the overrides and the
+  one new slot (47) are declared in code order. Each inline function has
+  its own constant pool, so five functions returning 0.0f give five 0.0f
+  constants after the class name. A function returning `TVector4` by value
+  (result address in r3) matched only as `const TVector4 &r = VEC_NEGY;
+  return r;` (`return VEC_NEGY` loads a word before taking the address).

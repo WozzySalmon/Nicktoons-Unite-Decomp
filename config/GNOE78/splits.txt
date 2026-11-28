@@ -608,10 +608,12 @@ game/Unk7F0BB4EC.cpp:
 	.ctors      start:0x7F314AF8 end:0x7F314AFC
 	.dtors      start:0x7F3153DC end:0x7F3153E0
 
-game/Unk7F0BC670.cpp:
+game/AStaticMotor.cpp:
 	.vmtext     start:0x7F0BC670 end:0x7F0BC9B8
 	.ctors      start:0x7F314AFC end:0x7F314B00
 	.dtors      start:0x7F3153E0 end:0x7F3153E4
+	.rodata     start:0x8005C478 end:0x8005C638
+	.bss        start:0x80127C1C end:0x80127C4C
 
 game/Unk7F0BC9B8.cpp:
 	.vmtext     start:0x7F0BC9B8 end:0x7F0C0AE4
