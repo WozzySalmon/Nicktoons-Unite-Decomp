@@ -1069,3 +1069,15 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   variables, `register`, the declaration first, `?:` forms, `== TFALSE`,
   a found flag, the branches swapped. The second part
   (`m_uiAlpha = iAlpha = TFLOAT(iAlpha);`, chained) matches.
+- `game/AParticleDrag.cpp` (was `game/Unk7F22E53C.cpp`) has its real
+  source but stays NonMatching: `Apply` (fn_7F22E634) schedules its two
+  vector copies differently. The original loads and stores the particle's
+  velocity in order (0, 4, 8, 0xC) with its address in r30; here they come
+  out as 0, 8, 0xC, 4 with the address in r29. The RTL has the loads in
+  order; the scheduler moves them. Tried: copy constructors, assignments,
+  a reference or pointer to the velocity, the target copied from the
+  particle, the target declared first, the Min call inline.
+  - `TMath::Min` (include/toshi/TMath.h) matches the compare and branches
+    only as `if (!(a <= b)) return b; return a;`: OpenBarnyard's
+    `(b < a) ? b : a` and the other forms tried give another compare
+    order or jump.
