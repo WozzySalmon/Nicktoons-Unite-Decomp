@@ -89,7 +89,7 @@ const TCHAR *TClass::GetName() const
     return m_szName;
 }
 
-TBOOL TClass::IsA(const TClass *a_pClass) const
+bool TClass::IsA(const TClass *a_pClass) const
 {
     if (a_pClass->m_pLastAttached == TNULL) {
         return this == a_pClass;

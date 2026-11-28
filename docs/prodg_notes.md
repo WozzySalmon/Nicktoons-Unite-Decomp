@@ -961,3 +961,13 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     `game/Unk7F034AE8.cpp`); its destructor is renamed
     `_._Q210AGameState9HUDParams`, since a non-virtual destructor can't
     take an `__asm__` name.
+- `game/ANTGameState.cpp` is linked: the end of the old
+  `game/Unk7F0123BC.cpp` (0x7F012BB0-0x7F012F1C). The five functions
+  before its `GetClass` are another source file with no static
+  initialiser (so no `.ctors` entry, and dtk had merged it): text
+  helpers with their own `"bad_alloc"` at 0x80045960 and strings
+  (`"command"`, 16-bit `"%d"`, `"*ERROR*"`); two of them are called from
+  11 units. They keep the name `game/Unk7F0123BC.cpp`, with no source
+  yet. `TClass::IsA` now returns `bool`: `!IsA(...)` compiled to an
+  `xori`, which GCC emits only for a value known to be 0 or 1 (IsA
+  itself and its other callers compile the same).
