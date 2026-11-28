@@ -706,3 +706,9 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   reference or a local pointer to the source, a pointer parameter, an
   inline getter, a local copy, `static const` and global constants,
   `-fno-schedule-insns` and the aliasing flags.
+- `game/ANTEntityComponent.cpp` (0x7F0BB31C-0x7F0BB4BC, was
+  `game/Unk7F0BB31C.cpp`) is linked. The pointer at 0x4 is set to its own
+  address before the vtable pointer is stored: GCC 2.95 stores the vtable
+  pointer after the base classes' constructors and before the member
+  initialisers, so it is a second base, `T2GenericSList::Node` (a member,
+  in the initialiser list or in the body, is stored after it).

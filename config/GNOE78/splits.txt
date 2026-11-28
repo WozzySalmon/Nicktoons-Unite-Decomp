@@ -592,10 +592,12 @@ game/ANavigatingComponent.cpp:
 	.rodata     start:0x8005C268 end:0x8005C2F0
 	.bss        start:0x80127B8C end:0x80127BBC
 
-game/Unk7F0BB31C.cpp:
+game/ANTEntityComponent.cpp:
 	.vmtext     start:0x7F0BB31C end:0x7F0BB4EC
 	.ctors      start:0x7F314AF4 end:0x7F314AF8
 	.dtors      start:0x7F3153D8 end:0x7F3153DC
+	.rodata     start:0x8005C2F0 end:0x8005C380
+	.bss        start:0x80127BBC end:0x80127BEC
 
 game/Unk7F0BB4EC.cpp:
 	.vmtext     start:0x7F0BB4EC end:0x7F0BC670
