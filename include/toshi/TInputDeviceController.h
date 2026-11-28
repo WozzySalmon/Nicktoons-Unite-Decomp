@@ -55,10 +55,14 @@ public:
     virtual const TCHAR *GetButtonFromDoodad(Doodad a_iDoodad) const;
     virtual TBOOL IsDown(Doodad a_iDoodad) const;
 
-    virtual void SetVibration(VIBRATION_ACTUATOR a_eActuator, TFLOAT a_fValue, TBOOL a_bUnknown) {}
+    // OpenBarnyard's names for these two slots; this game's code doesn't
+    // confirm them (the base ones are empty, and no caller shows
+    // SetVibration's arguments), so they keep their addresses' names.
+    virtual void SetVibration(VIBRATION_ACTUATOR a_eActuator, TFLOAT a_fValue, TBOOL a_bUnknown)
+        __asm__("fn_7F2A9288");
     virtual TBOOL WasDown(Doodad a_iDoodad) const;
     virtual TINT GetPortIndex() = 0;
-    virtual TBOOL Unknown2() { return TTRUE; }
+    virtual TBOOL Unknown2() __asm__("fn_7F2A928C");
     virtual TINT ProcessVirtualButtons(EventEmitter &a_rEmitter, TFLOAT a_fDeltaTime);
 
     void UpdateVirtualButtons();
@@ -68,5 +72,15 @@ public:
     TVector2 m_vMag;       // 0x48: the d-pad as a stick (OpenBarnyard's m_fMag1/2)
     TVector2 m_vOldMag;    // 0x50
 };
+
+// Inline, emitted after TInputDeviceController.cpp's static initialiser.
+inline void TInputDeviceController::SetVibration(VIBRATION_ACTUATOR a_eActuator, TFLOAT a_fValue, TBOOL a_bUnknown)
+{
+}
+
+inline TBOOL TInputDeviceController::Unknown2()
+{
+    return TTRUE;
+}
 
 #endif

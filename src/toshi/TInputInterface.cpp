@@ -1,20 +1,16 @@
 // Unit 0x7F2AA514-0x7F2AAF18 (was game/Unk7F2AA514.cpp): TInputInterface
 // and its events (include/toshi/TInputInterface.h), as in OpenBarnyard.
-// ProcessEvents brackets the devices' updates with two functions of the
-// GameCube controller's unit; ReleaseAllDevices returns TTRUE and only
+// ProcessEvents reads the GameCube pads before the devices' updates and
+// resets the ports with no pad after them; ReleaseAllDevices returns TTRUE and only
 // removes a device from the list when it is in one.
 
 #include <new>
 #include "toshi/TInputInterface.h"
+#include "toshi/TInputGCDeviceController.h"
 
-// In game/Unk7F2AAF18.cpp (TInputGCDeviceController), not decompiled yet.
-void TInputInterface_Unk7F2ABA58() __asm__("fn_7F2ABA58");
-void TInputInterface_Unk7F2ABA80() __asm__("fn_7F2ABA80");
-
-// The loops keep their end in a named iterator and compare the two as
-// pointers: TNodeList's operator!= is an inline function returning a TBOOL,
-// which leaves a 0/1 value to test, and makes GCC jump to the test at the
-// end; the original tests the pointers directly, once before the loop.
+// The loops keep their end in a named iterator: the original tests the two
+// pointers once before the loop and then at its end (a test against End()
+// builds a temporary each time, and GCC then jumps to a test at the end).
 // Each ProcessEvents loop is in its own block, so the second reuses the
 // first one's stack slots (swapped). The `(a != 0) & (b != 0)` of
 // AcquireAll and the others is OpenBarnyard's `bResult &= ...` with
@@ -108,7 +104,7 @@ TBOOL TInputInterface::ReleaseAllDevices()
     DeviceIterator it = TNULL;
     DeviceIterator end = m_DeviceList.End();
     DeviceIterator next = m_DeviceList.Begin();
-    for (it = next; (TInputDevice *)it != end; it = next) {
+    for (it = next; it != end; it = next) {
         next++;
 
         it->Unacquire();
@@ -123,7 +119,7 @@ TBOOL TInputInterface::ReleaseAllDevices()
 TBOOL TInputInterface::AcquireAll()
 {
     TBOOL bResult = TTRUE;
-    for (DeviceIterator it = m_DeviceList.Begin(), end = m_DeviceList.End(); (TInputDevice *)it != end; it++)
+    for (DeviceIterator it = m_DeviceList.Begin(), end = m_DeviceList.End(); it != end; it++)
         bResult = (bResult != TFALSE) & (it->Acquire() != TFALSE);
     return bResult;
 }
@@ -131,7 +127,7 @@ TBOOL TInputInterface::AcquireAll()
 TBOOL TInputInterface::UnacquireAll()
 {
     TBOOL bResult = TTRUE;
-    for (DeviceIterator it = m_DeviceList.Begin(), end = m_DeviceList.End(); (TInputDevice *)it != end; it++)
+    for (DeviceIterator it = m_DeviceList.Begin(), end = m_DeviceList.End(); it != end; it++)
         bResult = (bResult != TFALSE) & (it->Unacquire() != TFALSE);
     return bResult;
 }
@@ -139,26 +135,26 @@ TBOOL TInputInterface::UnacquireAll()
 TBOOL TInputInterface::FlushAll()
 {
     TBOOL bResult = TTRUE;
-    for (DeviceIterator it = m_DeviceList.Begin(), end = m_DeviceList.End(); (TInputDevice *)it != end; it++)
+    for (DeviceIterator it = m_DeviceList.Begin(), end = m_DeviceList.End(); it != end; it++)
         bResult = (bResult != TFALSE) & (it->Flush() != TFALSE);
     return bResult;
 }
 
 TINT TInputInterface::ProcessEvents(TFLOAT a_fDeltaTime)
 {
-    TInputInterface_Unk7F2ABA58();
+    TInputGCDeviceController::ReadPads();
     TINT iNumProcessed = 0;
 
     {
-        for (DeviceIterator it = m_DeviceList.Begin(), end = m_DeviceList.End(); (TInputDevice *)it != end; it++) {
+        for (DeviceIterator it = m_DeviceList.Begin(), end = m_DeviceList.End(); it != end; it++) {
             if (it->IsAcquired())
                 it->Update(a_fDeltaTime);
         }
     }
 
-    TInputInterface_Unk7F2ABA80();
+    TInputGCDeviceController::ResetPads();
 
-    for (DeviceIterator it = m_DeviceList.Begin(), end = m_DeviceList.End(); (TInputDevice *)it != end; it++) {
+    for (DeviceIterator it = m_DeviceList.Begin(), end = m_DeviceList.End(); it != end; it++) {
         if (it->IsAcquired())
             iNumProcessed += it->ProcessEvents(m_InputEventEmitter, a_fDeltaTime);
     }
@@ -168,7 +164,7 @@ TINT TInputInterface::ProcessEvents(TFLOAT a_fDeltaTime)
 
 void TInputInterface::StopAllRepeats()
 {
-    for (DeviceIterator it = m_DeviceList.Begin(), end = m_DeviceList.End(); (TInputDevice *)it != end; it++)
+    for (DeviceIterator it = m_DeviceList.Begin(), end = m_DeviceList.End(); it != end; it++)
         it->StopAllRepeats();
 }
 
@@ -202,7 +198,7 @@ TBOOL TInputInterface::InputEvent::StartRepeat() const
 
 TInputDevice *TInputInterface::GetDeviceByIndex(const TClass *a_pClass, TUINT a_uiIndex)
 {
-    for (DeviceIterator it = m_DeviceList.Begin(), end = m_DeviceList.End(); (TInputDevice *)it != end; it++) {
+    for (DeviceIterator it = m_DeviceList.Begin(), end = m_DeviceList.End(); it != end; it++) {
         TInputDevice *pDevice = it;
         if (pDevice->GetClass()->IsA(a_pClass)) {
             if (a_uiIndex-- == 0)

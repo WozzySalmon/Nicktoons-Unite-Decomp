@@ -32,7 +32,11 @@ public:
         T *m_pPrev;         // 0x8
     };
 
-    // As in OpenBarnyard (TKernelInterface::FindInterface).
+    // As in OpenBarnyard: no comparison operators, iterators compare as
+    // pointers through operator T *. A loop test against End() builds and
+    // destroys a temporary each time (TKernelInterface::FindInterface); one
+    // against a named end iterator is a plain compare of two loads
+    // (TInputInterface's loops).
     class Iterator {
     public:
         Iterator(T *a_pPtr) : m_pPtr(a_pPtr) {}
@@ -40,7 +44,6 @@ public:
 
         T *operator->() const { return m_pPtr; }
         operator T *() const { return m_pPtr; }
-        TBOOL operator!=(T *a_pPtr) const { return m_pPtr != a_pPtr; }
         // Checks for TNULL (FindInterface's loop does).
         void operator++(TINT)
         {
@@ -125,8 +128,8 @@ public:
     TINT Count() const { return m_iCount; }
     T *Head() const { return m_oRoot.m_pNext; }
     T *Tail() const { return m_oRoot.m_pPrev; }
-    T *Begin() const { return m_oRoot.m_pNext; }
-    T *End() const { return static_cast<T *>(&m_oRoot); }
+    Iterator Begin() const { return m_oRoot.m_pNext; }
+    Iterator End() const { return static_cast<T *>(&m_oRoot); }
 
     mutable TNode m_oRoot; // 0x0
     TINT m_iCount;         // 0xC

@@ -599,11 +599,13 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     (a float copy gives `lfs`/`stfs`).
 - `toshi/TInputInterface.cpp` (0x7F2AA514-0x7F2AAF18, was
   `game/Unk7F2AA514.cpp`) is linked. Found there:
-  - A `TNodeList` loop that tests the pointers once before the loop and
-    then at the end (no `li 1 / li 0` value) compares two iterators as
-    pointers: `(T *)it != end`, with `end` a named iterator. Through
-    `Iterator::operator!=` (a TBOOL) GCC jumps to a test at the end, which
-    is what TKernelInterface::FindInterface has.
+  - `TNodeList::Iterator` has no comparison operators (as in
+    OpenBarnyard), and `Begin()`/`End()` return iterators: they compare as
+    pointers through `operator T *`. A loop that tests the pointers once
+    before the loop and then at the end keeps its end in a named iterator
+    (`it != end`); `it != m_List.End()` builds and destroys a temporary in
+    the test, and GCC then jumps to a test at the end
+    (TKernelInterface::FindInterface). Found by Neon's review.
   - Two loops that are each in their own block share their stack slots,
     the second's swapped (GCC hands back the last freed slot first); two
     loops in one block get four slots.
@@ -630,3 +632,27 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     are locals (`Doodad iAlias1 = s_aVirtualButtons[i].iAlias1;`).
   - A range test that falls through to the in-range code is an early
     `return TFALSE` for the out-of-range case.
+- `toshi/TInputGCDeviceController.cpp` (0x7F2AAF18-0x7F2ABC10, was
+  `game/Unk7F2AAF18.cpp`) is the GameCube pad, on Nintendo's PAD library
+  (`include/dolphin/pad.h`, the SDK functions declared by address). No
+  other decomp has it; names are from the code. Not linked yet:
+  `Initialise` has 3 stores out of order (a search over its 18 stores'
+  order found none better). Found there:
+  - A switch whose case 0 is tested as `cmplwi x, 1; blt` switches on an
+    unsigned int (`TUINT`): an enum is promoted to int and gives signed
+    tests.
+  - Counting each event after its `Throw` (`Throw(...); iNumEvents++;`)
+    puts the type's `li` before the event's address; counting before the
+    `Throw` gives the other order. The last count folds into the return.
+  - `PADStatus` (12 bytes, 2-aligned) is copied with three word loads and
+    stores (`lwz 0, 8, 4`, then the stores in the same order).
+  - The stick scaling clamps through `const T &` Min/Max helpers (as
+    TArray's), so the value lives on the stack.
+  - `ms_aPadStatus` is a common symbol (no `.bss` range);
+    `ms_uiResetMask = 0` is in `.sdata`.
+  - A virtual function that keeps its address's name and is inline in the
+    original is declared in the class with `__asm__("fn_...")` and defined
+    `inline` after the class: GCC emits it in the same place (after the
+    static initialiser, after the class's other inline functions). Used for
+    TInputDeviceController's SetVibration and Unknown2 slots, whose
+    OpenBarnyard names this game's code doesn't confirm (Neon's review).
