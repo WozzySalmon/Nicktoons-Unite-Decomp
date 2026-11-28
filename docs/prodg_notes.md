@@ -664,3 +664,9 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   `game/Unk7F268718.cpp`, `game/Unk7F26D1D4.cpp`) are linked: TGUI's
   abstract factories, as in OpenBarnyard (`Toshi/Source/TGUI`, whose
   comments cite this game's PS2 version, `$NicktoonsPS2`).
+- `toshi/PPropertyBlock.cpp` (0x7F2867F0-0x7F2869F8, was
+  `game/Unk7F2867F0.cpp`) is linked: the PPropertyParser plugin's block
+  base, as in OpenBarnyard. Its name is set to TNULL and then assigned
+  (`operator=` inlined). A TPString8 copy constructor doing the same
+  matches it too, but changes TPString8Initialiser::Deinitialise (3
+  instructions shorter), so TPString8 has none.

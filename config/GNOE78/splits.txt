@@ -2601,10 +2601,12 @@ game/Unk7F284E8C.cpp:
 	.ctors      start:0x7F31513C end:0x7F315140
 	.dtors      start:0x7F3159E4 end:0x7F3159E8
 
-game/Unk7F2867F0.cpp:
+toshi/PPropertyBlock.cpp:
 	.vmtext     start:0x7F2867F0 end:0x7F2869F8
 	.ctors      start:0x7F315140 end:0x7F315144
 	.dtors      start:0x7F3159E8 end:0x7F3159EC
+	.rodata     start:0x800AD280 end:0x800AD2D8
+	.bss        start:0x8012EA98 end:0x8012EAC8
 
 game/Unk7F2869F8.cpp:
 	.vmtext     start:0x7F2869F8 end:0x7F28A998

@@ -373,6 +373,7 @@ config.libs = [
         "toshi",
         [
             Object(Matching, "toshi/TObject.cpp"),
+            Object(Matching, "toshi/PPropertyBlock.cpp"),
             Object(Matching, "toshi/TApplication.cpp"),
             Object(Matching, "toshi/TBitArray.cpp"),
             Object(NonMatching, "toshi/TCameraObject.cpp"),
