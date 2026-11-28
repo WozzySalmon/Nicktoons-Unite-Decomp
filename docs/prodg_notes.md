@@ -725,3 +725,8 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   inlined destructor overwrites. The constructor's store of
   ANavigatingComponent's vtable goes the same way. A stripped function
   left 0.0f and -1.0f before the vtable (8-aligned: zero, -1.0f, zero).
+- `game/AGUIInputContext.cpp` (0x7F034E94-0x7F035068, was
+  `game/Unk7F034E94.cpp`) is linked: the game's TGUIInputContext, whose two
+  overrides do nothing. `include/toshi/TGUIInputContext.h` declares the
+  base as far as it needs (OpenBarnyard's virtual functions, with their
+  addresses' names; the data is a placeholder).

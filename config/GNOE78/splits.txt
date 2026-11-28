@@ -219,10 +219,12 @@ game/Unk7F034AE8.cpp:
 	.ctors      start:0x7F3149C4 end:0x7F3149C8
 	.dtors      start:0x7F3152B8 end:0x7F3152BC
 
-game/Unk7F034E94.cpp:
+game/AGUIInputContext.cpp:
 	.vmtext     start:0x7F034E94 end:0x7F035068
 	.ctors      start:0x7F3149C8 end:0x7F3149CC
 	.dtors      start:0x7F3152BC end:0x7F3152C0
+	.rodata     start:0x80048D10 end:0x80048D80
+	.bss        start:0x800E8D94 end:0x800E8DC4
 
 game/Unk7F035068.cpp:
 	.vmtext     start:0x7F035068 end:0x7F035548
