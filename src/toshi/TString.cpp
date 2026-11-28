@@ -60,9 +60,7 @@ void TPString8Static::InitialiseStatic(TPString8Pool *a_pPool)
     ms_bInitialised = TTRUE;
 
     for (TPString8Static *pString = ms_pHead; pString; pString = pString->m_pNext) {
-        TPString8 oString;
-        oString.Create(a_pPool, pString->m_szString);
-        pString->m_oString = oString;
+        pString->m_oString = TPString8::Create(a_pPool, pString->m_szString);
     }
 }
 

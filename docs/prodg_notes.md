@@ -95,11 +95,25 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     unless the class has a user-declared copy constructor (the tree's
     `Iterator` needs one). A copy constructor on `T2Pair` also changed the
     stack-slot order of a by-value argument to the original's.
-  - Any return type on `TPString8::Create(pool, const char *)` other than
-    `void` changes how its callers set up their arguments
-    (`AApplication::InitApp`). It returns `this`, so `TPString8.h` shows
-    callers `void` and `TPString8.cpp` (`TPSTRING8_CREATE_RETURNS_THIS`)
-    the real type; the return type isn't in the mangled name.
+  - `TPString8::Create(pool, const char *, TBOOL * = TNULL)` and its two
+    overloads are static and return the string by value: the caller passes
+    the result's address in r3 and the pool in r4, and the callee builds
+    the result there and returns its address. It looks like a member
+    function on `this`, but as one its callers (`AApplication::InitApp`,
+    the TGUI blocks' constructors) set up their arguments in another order
+    or keep the address in a saved register. `TPString8 x = Create(...)`
+    and a temporary passed on (`PPropertyBlock(TPString8::Create(...), ...)`)
+    build the string in place. `Create` itself has a `return` in each
+    branch (`return TPString8()`, `return TPString8(pString)`); GCC's named
+    return value (`... return oString { }`) also matches, but only while
+    the default constructor is empty. The static member's mangled name is
+    the same as the member's.
+  - TPString8 has OpenBarnyard's copy constructor, a default constructor
+    that sets TNULL and `TPString8(TPooledString8 *)` with `Increment()`.
+    Without the copy constructor, calls to `Create` get a `crclr` (see the
+    Iterator above). `Deinitialise` needs the increment: its test of the
+    null pointer folds away, but ends CSE's block, so the original
+    compares the two pointers in `operator=` against a register.
   - An inline member function that another inline member uses before its
     own definition in the class body gets an unused local out-of-line copy.
     Define such helpers first (`TPString8::Increment`/`Decrement`).
@@ -666,7 +680,14 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   comments cite this game's PS2 version, `$NicktoonsPS2`).
 - `toshi/PPropertyBlock.cpp` (0x7F2867F0-0x7F2869F8, was
   `game/Unk7F2867F0.cpp`) is linked: the PPropertyParser plugin's block
-  base, as in OpenBarnyard. Its name is set to TNULL and then assigned
-  (`operator=` inlined). A TPString8 copy constructor doing the same
-  matches it too, but changes TPString8Initialiser::Deinitialise (3
-  instructions shorter), so TPString8 has none.
+  base, as in OpenBarnyard. Its name is default-constructed (TNULL) and
+  then assigned in the body (`operator=` inlined, the comparison kept);
+  `m_strName(a_rcName)` gives the copy constructor's code instead.
+- `toshi/TGUITextureBlock.cpp` (0x7F283730-0x7F2839A4, was
+  `game/Unk7F283730.cpp`) is linked. Its constructor passes
+  `TPString8::Create(pool, "textures")` to `PPropertyBlock` (see
+  TPString8.cpp's notes: OpenBarnyard's `TPString8("textures")` is not a
+  constructor here). `Load` reads the block's properties with
+  `PPropertyReader` (`fn_7F288658`) and deletes them; `Save` does nothing.
+  The two strings `"texture"` and `"allow_transparent"` are
+  `TPString8Static`s that nothing uses.

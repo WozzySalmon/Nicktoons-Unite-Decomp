@@ -26,10 +26,8 @@ public:
     TPString8Pool *m_pPool;  // 0x10
 };
 
-// AApplication::InitApp matched only with an empty default constructor and a
-// separate call to Create, each string a local in its own block.
-// TODO: the empty constructor leaves m_pPtr unset (OpenBarnyard's sets it to
-// TNULL), and the name Create is a guess (OpenBarnyard has TPString8Pool::Get).
+// TODO: the name Create is a guess (OpenBarnyard has TPString8Pool::Get,
+// which fills in a pointer instead).
 class TPString8 {
 public:
     // Defined first: GCC 2.95 emits an unused local copy of an inline
@@ -48,23 +46,26 @@ public:
         }
     }
 
-    TPString8() {}
-    // Takes the pointer without counting a reference: Deinitialise assigns
-    // TPString8(TNULL) and the temporary has no increment.
-    explicit TPString8(TPooledString8 *a_pPooled) { m_pPtr = a_pPooled; }
+    TPString8() { m_pPtr = TNULL; }
+    // As in OpenBarnyard. TPString8Initialiser::Deinitialise assigns
+    // TPString8(TNULL): the increment's test of the null pointer is folded
+    // away, but it still ends a block for GCC's CSE, which then doesn't
+    // see that the assigned pointer is null.
+    explicit TPString8(TPooledString8 *a_pPooled)
+    {
+        m_pPtr = a_pPooled;
+        Increment();
+    }
     TPString8(TPString8Pool *a_pPool, const TCHAR *a_szString);
-    // Create returns this, but the game's callers (AApplication::InitApp)
-    // only match when they see it as returning void: with any return type
-    // GCC sets up their arguments in another order. The return type isn't
-    // part of the mangled name, so TPString8.cpp, which defines it, sees the
-    // real one.
-#ifdef TPSTRING8_CREATE_RETURNS_THIS
-    TPString8 *Create(TPString8Pool *a_pPool, const TCHAR *a_szString, TBOOL *a_pWasInPool = TNULL);
-#else
-    void Create(TPString8Pool *a_pPool, const TCHAR *a_szString, TBOOL *a_pWasInPool = TNULL);
-#endif
-    TPString8 *Create(TPString8Pool *a_pPool, TINT a_iNumber);
-    TPString8 *Create(TPString8Pool *a_pPool, const TString8 &a_rString, TBOOL *a_pWasInPool = TNULL);
+    // Creates a string from a pool (the one in the game's string manager,
+    // TUnk80196050::GetTPString8Pool(), in most calls). They return the
+    // string by value: the caller passes the address of the result as a
+    // hidden first argument (r3, then the pool in r4), and the result is
+    // built there, so TPString8 x = Create(...) and a temporary passed on
+    // need no copy (TGUITextureBlock's constructor, AApplication::InitApp).
+    static TPString8 Create(TPString8Pool *a_pPool, const TCHAR *a_szString, TBOOL *a_pWasInPool = TNULL);
+    static TPString8 Create(TPString8Pool *a_pPool, TINT a_iNumber);
+    static TPString8 Create(TPString8Pool *a_pPool, const TString8 &a_rString, TBOOL *a_pWasInPool = TNULL);
     // The destructor passes TNULL through an inline argument: GCC then sets
     // up the zero at the start of the inlined body, and the loop optimiser
     // keeps it inside loops (TPString8Initialiser::Initialise). The name
@@ -102,6 +103,16 @@ public:
             Increment();
         }
         return *this;
+    }
+    // Defined after operator= (an inline function used before its
+    // definition isn't inlined). Without a user-declared copy constructor,
+    // GCC treats a call to Create as one with an extra argument (a crclr
+    // before it) and keeps the result's address in a saved register
+    // (TGUITextureBlock's constructor).
+    TPString8(const TPString8 &a_rOther)
+    {
+        m_pPtr = a_rOther.m_pPtr;
+        Increment();
     }
 
     static const TString8 ms_sEmpty;

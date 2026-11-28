@@ -2,7 +2,6 @@
 // TPString8.cpp): TPooledString8, TPString8Pool, the TPString8 functions and
 // TPString8Initialiser, then the copies of the map templates the pool uses.
 
-#define TPSTRING8_CREATE_RETURNS_THIS
 #include <new>
 #include "toshi/TMemory.h"
 #include "toshi/TPString8Pool.h"
@@ -89,8 +88,7 @@ void TPString8Pool::Unk7F29E624(TINT a_iCount)
 
 TPString8::TPString8(TPString8Pool *a_pPool, const TCHAR *a_szString)
 {
-    TPString8 oString;
-    oString.Create(a_pPool, a_szString);
+    TPString8 oString = Create(a_pPool, a_szString);
     m_pPtr = TNULL;
     *this = oString;
 }
@@ -106,10 +104,10 @@ void TPString8Pool::Remove(TPooledString8 *a_pString)
     m_oMap.Remove(it);
 }
 
-TPString8 *TPString8::Create(TPString8Pool *a_pPool, const TCHAR *a_szString, TBOOL *a_pWasInPool)
+TPString8 TPString8::Create(TPString8Pool *a_pPool, const TCHAR *a_szString, TBOOL *a_pWasInPool)
 {
     if (a_szString == TNULL || TStringManager::String8Length(a_szString) == 0) {
-        m_pPtr = TNULL;
+        return TPString8();
     }
     else {
         TPString8Pool::Map::Iterator it = a_pPool->m_oMap.FindLast(a_szString);
@@ -117,31 +115,26 @@ TPString8 *TPString8::Create(TPString8Pool *a_pPool, const TCHAR *a_szString, TB
         if (pEnd != it.GetNode()) {
             if (a_pWasInPool)
                 *a_pWasInPool = TTRUE;
-            m_pPtr = it->m_Second;
-            Increment();
+            return TPString8(it->m_Second);
         }
         else {
             T2Allocator *pAllocator = a_pPool->m_pAllocator;
             TPooledString8 *pString = pAllocator->New<TPooledString8>(a_szString, a_pPool, pAllocator);
             a_pPool->m_oMap.Insert(pString->GetString(), pString);
-            m_pPtr = pString;
-            Increment();
+            return TPString8(pString);
         }
     }
-    return this;
 }
 
-TPString8 *TPString8::Create(TPString8Pool *a_pPool, TINT a_iNumber)
+TPString8 TPString8::Create(TPString8Pool *a_pPool, TINT a_iNumber)
 {
     TString8 strNumber;
-    Create(a_pPool, strNumber.Format("%d", a_iNumber));
-    return this;
+    return Create(a_pPool, strNumber.Format("%d", a_iNumber));
 }
 
-TPString8 *TPString8::Create(TPString8Pool *a_pPool, const TString8 &a_rString, TBOOL *a_pWasInPool)
+TPString8 TPString8::Create(TPString8Pool *a_pPool, const TString8 &a_rString, TBOOL *a_pWasInPool)
 {
-    Create(a_pPool, a_rString.m_pBuffer, a_pWasInPool);
-    return this;
+    return Create(a_pPool, a_rString.m_pBuffer, a_pWasInPool);
 }
 
 TPString8Initialiser::TPString8Initialiser(StringMap *a_pStrings, TUINT a_uiCount, TBOOL a_bCanReinitialise)

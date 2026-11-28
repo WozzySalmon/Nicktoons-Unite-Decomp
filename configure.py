@@ -387,6 +387,7 @@ config.libs = [
             Object(Matching, "toshi/TGUIAudioContext.cpp"),
             Object(Matching, "toshi/TGUISoundFactory.cpp"),
             Object(Matching, "toshi/TGUITextureFactory.cpp"),
+            Object(Matching, "toshi/TGUITextureBlock.cpp"),
             Object(Matching, "toshi/TGlobalEmitter.cpp", cflags=cflags_game_norepo),
             Object(Matching, "toshi/THPTimer.cpp"),
             Object(Matching, "toshi/TIndexFactoryResourceInterface.cpp"),

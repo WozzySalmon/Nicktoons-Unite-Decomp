@@ -6,10 +6,9 @@
 
 TDEFINE_CLASS_NORUNTIME(PPropertyBlock, TObject, 0x10000, 1);
 
-// The name starts empty and is assigned: a copy constructor in TPString8
-// that does the same changes TPString8Initialiser::Deinitialise's code.
+// The name starts empty and is assigned (the original compares the two
+// pointers first).
 PPropertyBlock::PPropertyBlock(const TPString8 &a_rcName, Priority a_ePriority)
-    : m_strName((TPooledString8 *)TNULL)
 {
     m_strName = a_rcName;
     m_ePriority = a_ePriority;

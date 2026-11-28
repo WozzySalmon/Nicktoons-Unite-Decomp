@@ -446,27 +446,23 @@ void AApplication::InitApp()
     m_pUnk48->Unk7F040F0C(0xFF);
     {
         TUnk7F03AE80 *pUnk = m_pUnk48;
-        TPString8 oName;
-        oName.Create(TUnk80196050::GetTPString8Pool(), "Music");
+        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music");
         pUnk->Unk7F03D4A4(oName, m_pUnk68->m_pUnkC->m_oUnkC0.m_fUnk4, 0.0f);
     }
     TFLOAT fUnk = m_pUnk68->m_pUnkC->m_oUnkC0.m_fUnk0;
     {
         TUnk7F03AE80 *pUnk = m_pUnk48;
-        TPString8 oName;
-        oName.Create(TUnk80196050::GetTPString8Pool(), "GUI");
+        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI");
         pUnk->Unk7F03D4A4(oName, fUnk, 0.0f);
     }
     {
         TUnk7F03AE80 *pUnk = m_pUnk48;
-        TPString8 oName;
-        oName.Create(TUnk80196050::GetTPString8Pool(), "VO");
+        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO");
         pUnk->Unk7F03D4A4(oName, fUnk, 0.0f);
     }
     {
         TUnk7F03AE80 *pUnk = m_pUnk48;
-        TPString8 oName;
-        oName.Create(TUnk80196050::GetTPString8Pool(), "InGame");
+        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame");
         pUnk->Unk7F03D4A4(oName, fUnk, 0.0f);
     }
     new TUnk80195C40;
@@ -549,15 +545,13 @@ void AApplication::InitApp()
 
     TUnk7F043640 *pGui;
     {
-        TPString8 oName;
-        oName.Create(TUnk80196050::GetTPString8Pool(), "gui");
+        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "gui");
         pGui = TUnk7F043640::Find(oName);
     }
     bool bGui = !pGui->Unk1();
     TUnk7F043640 *pMusic;
     {
-        TPString8 oName;
-        oName.Create(TUnk80196050::GetTPString8Pool(), "music");
+        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "music");
         pMusic = TUnk7F043640::Find(oName);
     }
     bool bMusic = !pMusic->Unk1();

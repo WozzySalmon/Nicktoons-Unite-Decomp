@@ -2574,10 +2574,12 @@ game/Unk7F28210C.cpp:
 	.ctors      start:0x7F315128 end:0x7F31512C
 	.dtors      start:0x7F3159D4 end:0x7F3159D8
 
-game/Unk7F283730.cpp:
+toshi/TGUITextureBlock.cpp:
 	.vmtext     start:0x7F283730 end:0x7F2839A4
 	.ctors      start:0x7F31512C end:0x7F315130
 	.dtors      start:0x7F3159D8 end:0x7F3159DC
+	.rodata     start:0x800ACFC0 end:0x800AD040
+	.bss        start:0x8012E9B0 end:0x8012E9F8
 
 game/Unk7F2839A4.cpp:
 	.vmtext     start:0x7F2839A4 end:0x7F2847A4
