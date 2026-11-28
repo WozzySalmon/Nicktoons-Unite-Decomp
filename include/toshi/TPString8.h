@@ -104,10 +104,11 @@ public:
         }
         return *this;
     }
-    // Defined after operator= (an inline function used before its
-    // definition isn't inlined). Without a user-declared copy constructor,
-    // GCC treats a call to Create as one with an extra argument (a crclr
-    // before it) and keeps the result's address in a saved register
+    // As in OpenBarnyard. Without a user-declared copy constructor, GCC
+    // returns TPString8 like a plain 4-byte struct: a call to Create then
+    // gets a crclr (the PowerPC flag that no float arguments are passed in
+    // registers, which GCC 2.95 emits for such returns; see T2RedBlackTree's
+    // Iterator) and the result's address stays in a saved register
     // (TGUITextureBlock's constructor).
     TPString8(const TPString8 &a_rOther)
     {

@@ -105,8 +105,9 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     and a temporary passed on (`PPropertyBlock(TPString8::Create(...), ...)`)
     build the string in place. `Create` itself has a `return` in each
     branch (`return TPString8()`, `return TPString8(pString)`); GCC's named
-    return value (`... return oString { }`) also matches, but only while
-    the default constructor is empty. The static member's mangled name is
+    return value (`... return oString { }`) matched too, but only while
+    the default constructor was empty (it runs the default constructor on
+    the result first). The static member's mangled name is
     the same as the member's.
   - TPString8 has OpenBarnyard's copy constructor, a default constructor
     that sets TNULL and `TPString8(TPooledString8 *)` with `Increment()`.
@@ -705,7 +706,8 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   told apart from the copy's stores. Tried without success: a const
   reference or a local pointer to the source, a pointer parameter, an
   inline getter, a local copy, `static const` and global constants,
-  `-fno-schedule-insns` and the aliasing flags.
+  `__builtin_memcpy`, writing w as `(&x)[3]`, `-fno-schedule-insns` and
+  the aliasing flags.
 - `game/ANTEntityComponent.cpp` (0x7F0BB31C-0x7F0BB4BC, was
   `game/Unk7F0BB31C.cpp`) is linked. The pointer at 0x4 is set to its own
   address before the vtable pointer is stored: GCC 2.95 stores the vtable

@@ -15,6 +15,7 @@ public:
     TGUISoundFactory();
     virtual ~TGUISoundFactory();
 
+    // Gives the ID of a named sound; the name is OpenBarnyard's guess.
     virtual TINT16 GetSoundID(const PPropertyName &a_rcName) = 0;
     virtual void Unknown_0x18() = 0;
     virtual void Unknown_0x1C() = 0;
