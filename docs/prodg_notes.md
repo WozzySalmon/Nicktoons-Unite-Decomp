@@ -975,3 +975,6 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   mini-game state base, NORUNTIME with version 0 and alignment 1. Its
   OnUpdate override is inline (after the static initialiser) and calls
   the pure slot 27 first.
+- `game/AFrontEndState.cpp` (was `game/Unk7F008F88.cpp`) is linked: the
+  front end's state base, the same code as ANTGameState's with the IsA
+  test as slot 25 and an inline Unk13 that returns TTRUE.

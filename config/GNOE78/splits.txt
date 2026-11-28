@@ -58,10 +58,12 @@ game/Unk7F00879C.cpp:
 	.ctors      start:0x7F314940 end:0x7F314944
 	.dtors      start:0x7F31523C end:0x7F315240
 
-game/Unk7F008F88.cpp:
+game/AFrontEndState.cpp:
 	.vmtext     start:0x7F008F88 end:0x7F0091A0
 	.ctors      start:0x7F314944 end:0x7F314948
 	.dtors      start:0x7F315240 end:0x7F315244
+	.rodata     start:0x800438C8 end:0x800439C8
+	.bss        start:0x800E87E4 end:0x800E8814
 
 game/Unk7F0091A0.cpp:
 	.vmtext     start:0x7F0091A0 end:0x7F009F24

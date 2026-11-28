@@ -379,6 +379,7 @@ config.libs = [
             Object(NonMatching, "game/ASkinShader.cpp"),
             Object(NonMatching, "game/AWaterShader.cpp"),
             Object(Matching, "game/AGameState.cpp"),
+            Object(Matching, "game/AFrontEndState.cpp"),
             Object(Matching, "game/ANTGameState.cpp"),
             Object(Matching, "game/AMiniGameState.cpp"),
             Object(Matching, "game/ASysShader.cpp"),
