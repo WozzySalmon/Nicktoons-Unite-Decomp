@@ -838,3 +838,16 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     numerator first. Tried: the same shape as AParticleAgeTest's, an inline
     helper for the fraction, `==` instead of `!=`, the end set before the
     start, the subtractions in locals, a local for the maximum.
+- `game/AParticle.cpp` (was `game/Unk7F22C128.cpp`) is linked: the
+  particle (0x80 bytes, a TObject and a TNodeList node). Found there:
+  - The static initialiser also sets the start colour (`lbl_80197518`,
+    `.sbss`) to -1 after the TClass: a global whose value isn't a
+    constant to GCC, defined after `TDEFINE_CLASS`. It is read as a plain
+    `TUINT32`: the same value read from a struct (`TColor`'s word) is in
+    another alias set, and GCC then loads it before the float constants in
+    the constructor, and stores it earlier.
+  - The constructor stores an integer 0 and then a float 0 at 0x6C (a
+    union in the header), and the original's store order came from moving
+    lines one at a time (`a = 0; b = 0;` is often emitted as b, then a).
+  - The original's class is 0x80 bytes: the last word (0x7C) isn't set by
+    the constructor, and only `sizeof` in the TClass shows it.

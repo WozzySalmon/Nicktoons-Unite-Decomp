@@ -1,0 +1,49 @@
+#ifndef GAME_APARTICLE_H
+#define GAME_APARTICLE_H
+
+#include "toshi/TObject.h"
+#include "toshi/TNodeList.h"
+#include "toshi/TVector4.h"
+
+// A particle (0x80 bytes), also a node of a TNodeList. No Toshi decomp has
+// this particle system, so the functions keep their addresses' names and
+// most members are unnamed. The particle tests (AParticleTest) read its age
+// and lifetime. The code is in src/game/AParticle.cpp.
+class AParticle : public TObject, public TNodeList<AParticle>::TNode {
+    TDECLARE_CLASS();
+
+public:
+    AParticle();
+    virtual ~AParticle();
+
+    // Sets the age and the lifetime back to 0.
+    void Reset() __asm__("fn_7F22C2F4");
+    void Unk7F22C33C() __asm__("fn_7F22C33C");
+    // The alpha is the colour's low byte (0 to 255 for 0 to 1).
+    void SetAlpha(TFLOAT a_fAlpha) __asm__("fn_7F22C340");
+    TFLOAT GetAlpha() __asm__("fn_7F22C374");
+
+    TVector4 m_vUnk10;    // 0x10
+    TVector4 m_vUnk20;    // 0x20
+    TVector4 m_vUnk30;    // 0x30
+    TVector4 m_vUnk40;    // 0x40
+    void *m_pUnk50;       // 0x50
+    TFLOAT m_fAge;        // 0x54
+    TFLOAT m_fLifeTime;   // 0x58
+    TFLOAT m_fUnk5C;      // 0x5C: 2 at first
+    TINT m_iUnk60;        // 0x60
+    TUINT32 m_uiColour;   // 0x64: a TColor's word, the alpha in its low byte
+    TINT m_iUnk68;        // 0x68
+    // 0x6C: Reset stores an integer 0 here, the constructor an integer 0
+    // and then a float 0.
+    union {
+        TINT m_iUnk6C;
+        TFLOAT m_fUnk6C;
+    };
+    TFLOAT m_fUnk70;      // 0x70
+    TFLOAT m_fUnk74;      // 0x74
+    TFLOAT m_fUnk78;      // 0x78
+    TINT m_iUnk7C;        // 0x7C: the constructor doesn't set it
+};
+
+#endif

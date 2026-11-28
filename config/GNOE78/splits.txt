@@ -2294,10 +2294,13 @@ game/Unk7F229810.cpp:
 	.ctors      start:0x7F315034 end:0x7F315038
 	.dtors      start:0x7F3158E0 end:0x7F3158E4
 
-game/Unk7F22C128.cpp:
+game/AParticle.cpp:
 	.vmtext     start:0x7F22C128 end:0x7F22C4AC
 	.ctors      start:0x7F315038 end:0x7F31503C
 	.dtors      start:0x7F3158E4 end:0x7F3158E8
+	.rodata     start:0x800A6398 end:0x800A6468
+	.bss        start:0x8012D574 end:0x8012D5A4
+	.sbss       start:0x80197518 end:0x8019751C
 
 game/Unk7F22C4AC.cpp:
 	.vmtext     start:0x7F22C4AC end:0x7F22D138
