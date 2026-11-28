@@ -31,4 +31,81 @@ public:
     Node m_oRoot; // 0x0
 };
 
+// The typed list: T derives from T2GenericDList::Node. Unlike OpenBarnyard's,
+// the iterator keeps the node, not the T (AGameState's loops convert it at
+// each use). The list's functions are defined outside the class body, so
+// they are template copies (-frepo, docs/prodg_notes.md): AGameState's unit
+// holds T2DList<AGameState>'s. The iterator has no copy constructor of its
+// own: Begin and End return it like a plain 4-byte struct.
+template <class T>
+class T2DList : public T2GenericDList {
+public:
+    class Iterator {
+    public:
+        Iterator() : m_pNode(TNULL) {}
+        Iterator(Node *a_pNode) : m_pNode(a_pNode) {}
+        // Empty, but it makes an iterator variable take its stack slot
+        // where it is declared, before the temporaries Begin and End
+        // return (AGameState's loops).
+        ~Iterator() {}
+
+        T *operator->() const { return static_cast<T *>(m_pNode); }
+        operator T *() const { return static_cast<T *>(m_pNode); }
+        TBOOL operator!=(const Iterator &a_rOther) const { return m_pNode != a_rOther.m_pNode; }
+        void operator++(int) { m_pNode = m_pNode->m_pNext; }
+
+        Node *m_pNode; // 0x0
+    };
+
+    TBOOL IsEmpty() const;
+    Iterator Begin() const;
+    Iterator End() const;
+    T *PopFront();
+    // Deletes every element (virtual destructor).
+    void DeleteAll();
+    void PushBack(T *a_pItem);
+};
+
+template <class T>
+TBOOL T2DList<T>::IsEmpty() const
+{
+    return m_oRoot.m_pNext == &m_oRoot;
+}
+
+template <class T>
+T *T2DList<T>::PopFront()
+{
+    T *pItem = static_cast<T *>(m_oRoot.m_pNext);
+    pItem->Remove();
+    return pItem;
+}
+
+template <class T>
+void T2DList<T>::DeleteAll()
+{
+    while (!IsEmpty())
+        delete PopFront();
+}
+
+template <class T>
+typename T2DList<T>::Iterator T2DList<T>::Begin() const
+{
+    return Iterator(m_oRoot.m_pNext);
+}
+
+template <class T>
+typename T2DList<T>::Iterator T2DList<T>::End() const
+{
+    return Iterator(const_cast<Node *>(&m_oRoot));
+}
+
+// The root goes through T * on its way to InsertBefore (the original tests
+// it for 4, the T * of a null pointer).
+template <class T>
+void T2DList<T>::PushBack(T *a_pItem)
+{
+    T *pRoot = static_cast<T *>(&m_oRoot);
+    a_pItem->InsertBefore(pRoot);
+}
+
 #endif

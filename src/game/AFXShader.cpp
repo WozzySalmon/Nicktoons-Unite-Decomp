@@ -46,8 +46,9 @@ void AFXMaterial::SetBlendMode(BLENDMODE a_eBlendMode)
 // with MemClear's arguments between the stores; this sets up the arguments
 // first. Tried: the word at 0x10 set in the body or by a base class, the
 // array in a struct that clears itself, MemClear's arguments written other
-// ways, every ProDG version, and TMesh's fields set again in the body in
-// every order.
+// ways, every ProDG version, TMesh's fields set again in the body in
+// every order, other types for the word at 0x10 (TINT, TBOOL, pointers,
+// two TUINT16s) and TMesh's constructor as an initialiser list.
 AFXMesh::AFXMesh()
     : m_uiUnk10(0)
 {

@@ -931,3 +931,33 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   `TVertexPoolResourceInterface::LockBuffer` (0x28 bytes) and
   `TIndexPoolResourceInterface::LockBuffer` are now defined: the mesh's
   lock buffer holds one of each.
+- `game/AGameState.cpp` (was `game/Unk7F010164.cpp`) is linked:
+  OpenBarnyard's game state base (0x58 bytes) with a timed message box
+  and a GUI rectangle, and `T2DList<AGameState>`'s six template copies
+  (`include/toshi/T2DList.h`: the list's functions are defined outside
+  the class, its iterator keeps the node). The classes it calls are
+  placeholders in the file. Findings:
+  - A loop variable declared before the loop
+    (`Iterator it; for (it = Begin(); it != End(); it++)`) took the
+    stack slot after the temporaries of Begin and End until the
+    iterator got an empty destructor: a variable that needs a
+    destructor is given its slot where it is declared.
+  - `if (x > 0.0f)` compiles to a `ble` over the block. The original's
+    `cror un, eq, lt` + `bso` (an `x <= 0.0f` test that jumps over it)
+    comes from `if (!(x <= 0.0f))`, or from an early return in an
+    inline function; `>=` likewise gives `cror un, eq, gt`.
+  - The order in which a function copies its incoming arguments into
+    saved registers follows the declaration, across integer and float
+    arguments (`ShowMessage(void *, TFLOAT, TINT)`).
+  - Two stores through one load of a member pointer are one expression
+    (`p->a = p->b = 4`, the inner one stored first); a load before an
+    `if`/`else` that both end in the same store is an inline setter.
+  - An empty 16-bit string is `(const TWCHAR *)"\0"` (two zero bytes): a
+    plain `""` was merged with the `""` of `TRenderName.h` after
+    `"bad_alloc"`, which the original didn't do.
+  - `PushBack` passes the root through `T *` and keeps one of the two
+    null tests only when the `T *` is a local variable.
+  - The member at 0xC is OpenBarnyard's `HUDParams` (code in
+    `game/Unk7F034AE8.cpp`); its destructor is renamed
+    `_._Q210AGameState9HUDParams`, since a non-virtual destructor can't
+    take an `__asm__` name.

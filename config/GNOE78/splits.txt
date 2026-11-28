@@ -73,10 +73,13 @@ game/Unk7F009F24.cpp:
 	.ctors      start:0x7F31494C end:0x7F314950
 	.dtors      start:0x7F315248 end:0x7F31524C
 
-game/Unk7F010164.cpp:
+game/AGameState.cpp:
 	.vmtext     start:0x7F010164 end:0x7F0115C4
 	.ctors      start:0x7F314950 end:0x7F314954
 	.dtors      start:0x7F31524C end:0x7F315250
+	.rodata     start:0x80045748 end:0x80045890
+	.bss        start:0x800E8874 end:0x800E88A4
+	.sbss       start:0x80196B50 end:0x80196B58
 
 game/Unk7F0115C4.cpp:
 	.vmtext     start:0x7F0115C4 end:0x7F0123BC

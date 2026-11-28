@@ -47,7 +47,7 @@ void AWaterMesh::Unk9()
 // the test's result, known to be 0 on that path. With a TBOOL bResult and
 // the test negated, the stores match but the test gets an xori and bResult
 // a saved register. Tried: IsCreated() in TMesh (returning TBOOL or bool),
-// `!= 0`, the assignments in every order, through an inline helper or an
+// `!= 0`, `== State_Created` (GCC turns it into the same test), the assignments in every order, through an inline helper or an
 // inline setter, a zero in a local, and a float at 0x10 (then the zero is
 // a float constant).
 TBOOL AWaterMesh::Create(TUINT32 a_uiFlags, const TVector3 &a_rVec)
