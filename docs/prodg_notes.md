@@ -712,3 +712,11 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   pointer after the base classes' constructors and before the member
   initialisers, so it is a second base, `T2GenericSList::Node` (a member,
   in the initialiser list or in the body, is stored after it).
+- `game/AMotorComponent.cpp` (0x7F0BB024-0x7F0BB1D8, was
+  `game/Unk7F0BB024.cpp`) is linked: 36 more virtual slots (26 pure), no
+  data. Its destructor looks implicit (it stores only ANTEntityComponent's
+  vtable) but is emitted right after the constructor, so it is declared and
+  defined out of line: GCC removes its own vtable store, which the base's
+  inlined destructor overwrites. The constructor's store of
+  ANavigatingComponent's vtable goes the same way. A stripped function
+  left 0.0f and -1.0f before the vtable (8-aligned: zero, -1.0f, zero).
