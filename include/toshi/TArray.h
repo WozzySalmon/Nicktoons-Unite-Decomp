@@ -36,15 +36,18 @@ public:
         m_iGrowSize = a_iGrowSize;
         m_iNumAllocElements = a_iSize;
         if (m_iNumAllocElements > 0)
-            m_pData = (T *)TMalloc(m_iNumAllocElements * sizeof(T), TNULL, TNULL, -1);
+            m_pData = new T[m_iNumAllocElements];
         else
             m_pData = TNULL;
     }
 
+    // delete[]: for an element type with a destructor GCC destroys the
+    // elements and frees the block from its count in front
+    // (ALoadTimeProfiler's TArray<TString8>); for the others it is TFree.
     ~TArray()
     {
         if (m_pData)
-            TFree(m_pData);
+            delete[] m_pData;
     }
 
     Iterator Begin()

@@ -745,7 +745,18 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   constants after the class name. A function returning `TVector4` by value
   (result address in r3) matched only as `const TVector4 &r = VEC_NEGY;
   return r;` (`return VEC_NEGY` loads a word before taking the address).
-
 - `game/ASSeqFlag.cpp` (0x7F23CECC-0x7F23D16C, was `game/Unk7F23CECC.cpp`)
   is linked: a bit set (`new TUINT[n / 32 + 1]`). `Clear` matched only with
   the word count in a local (otherwise it is reloaded after each store).
+- `game/ALoadTimeProfiler.cpp` (0x7F0063EC-0x7F00668C, was
+  `game/Unk7F0063EC.cpp`) is linked, as in OpenBarnyard. Its three
+  members before the TArray are set in the initialiser list (they are
+  stored before the array's). `TArray` (`include/toshi/TArray.h`) now uses
+  `new T[n]` and `delete[]`: the same code for plain element types, and
+  for `TArray<TString8>` the destructor loop and the count in front of the
+  block that the original has. The profiling functions are stripped
+  inline functions that only leave strings; the original has a zero word
+  before each of the first two, given by `""` and `"\0"` (GCC merges
+  equal strings). The 4 bytes of `.sdata` after its singleton pointer
+  (value 1, used by no code) went to `game/Unk7F00668C.cpp`, the next unit
+  (dtk needs them in some unit); which unit owns them is unknown.

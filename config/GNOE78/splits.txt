@@ -17,14 +17,18 @@ game/AApplication.cpp:
 	.dtors      start:0x7F315224 end:0x7F315228
 	.rodata     start:0x800427AC end:0x80042C50
 
-game/Unk7F0063EC.cpp:
+game/ALoadTimeProfiler.cpp:
 	.vmtext     start:0x7F0063EC end:0x7F00668C
 	.ctors      start:0x7F314928 end:0x7F31492C
 	.dtors      start:0x7F315228 end:0x7F31522C
+	.rodata     start:0x80042D20 end:0x80042E38
+	.bss        start:0x800E86A0 end:0x800E86D0
+	.sdata      start:0x80195628 end:0x8019562C
 
 game/Unk7F00668C.cpp:
 	.vmtext     start:0x7F00668C end:0x7F00694C
 	.ctors      start:0x7F31492C end:0x7F314930
+	.sdata      start:0x8019562C end:0x80195630
 
 game/ARandom.cpp:
 	.vmtext     start:0x7F00694C end:0x7F006B28

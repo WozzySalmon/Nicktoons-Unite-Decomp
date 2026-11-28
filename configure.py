@@ -352,6 +352,7 @@ config.libs = [
         "game",
         [
             Object(NonMatching, "game/AApplication.cpp"),
+            Object(Matching, "game/ALoadTimeProfiler.cpp"),
             Object(Matching, "game/ARandom.cpp"),
             Object(Matching, "game/ANavigatingComponent.cpp"),
             Object(Matching, "game/ANTEntityComponent.cpp"),

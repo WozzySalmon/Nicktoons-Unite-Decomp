@@ -141,10 +141,13 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
      first unit that uses it, normally the class's own: give that unit its
      4 bytes of `.sdata` and `prodg_cc.py` emits it there.
    - A unit's `.rodata` can hold strings that none of its functions use: they
-     come from inline functions in its headers, which the compiler writes even
-     when it doesn't emit the code. `ALoadTimeProfiler` (`game/Unk7F0063EC.cpp`)
-     has ten (`"ALoadTimeProfiler::ProfileBegin: '%s' : '%s'"`...); to match
-     its `.rodata` the header needs those inline functions, from their callers.
+     come from inline functions in its headers. In the unit with a class's
+     vtable, GCC (`-fno-weak`) writes every inline member function of the
+     class out of line, and the original linker removed the unused ones,
+     leaving their strings (and float constants, which come after the
+     static initialiser's). Declare such functions `TSTRIPPED` in the class
+     and define them `inline` after it (`game/ALoadTimeProfiler.cpp`, ten
+     strings; `game/ASSeqFlag.cpp`, an inline constructor).
      `toshi/TObject.cpp` has `"TObject"` before its vtable; a never-emitted
      inline function that uses the string gives that order (the real one is
      unknown).
