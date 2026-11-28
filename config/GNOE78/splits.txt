@@ -2645,14 +2645,14 @@ toshi/TEvent.cpp:
 
 toshi/TFreeList.cpp:
 	.vmtext     start:0x7F28E91C end:0x7F28EBC8
-	.rodata     start:0x800AD910 end:0x800AD91C
+	.rodata     start:0x800AD910 end:0x800AD920
 	.sdata      start:0x80196000 end:0x80196004
 
 toshi/TGlobalEmitter.cpp:
 	.vmtext     start:0x7F28EBC8 end:0x7F28ED54
 	.ctors      start:0x7F315150 end:0x7F315154
 	.dtors      start:0x7F3159F8 end:0x7F3159FC
-	.rodata     start:0x800AD91C end:0x800AD948
+	.rodata     start:0x800AD920 end:0x800AD948
 
 toshi/Unk7F28ED54.cpp:
 	.vmtext     start:0x7F28ED54 end:0x7F28EFB8
@@ -2733,13 +2733,13 @@ toshi/TTask.cpp:
 
 toshi/TMutexLock.cpp:
 	.vmtext     start:0x7F296B00 end:0x7F296B70
-	.rodata     start:0x800AE3B8 end:0x800AE3C4
+	.rodata     start:0x800AE3B8 end:0x800AE3C8
 
 toshi/TTimer.cpp:
 	.vmtext     start:0x7F296B70 end:0x7F296ED8
 	.ctors      start:0x7F31516C end:0x7F315170
 	.dtors      start:0x7F315A08 end:0x7F315A0C
-	.rodata     start:0x800AE3C4 end:0x800AE478
+	.rodata     start:0x800AE3C8 end:0x800AE478
 	.bss        start:0x8012EF20 end:0x8012EF50
 
 toshi/TTRB.cpp:
