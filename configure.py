@@ -371,6 +371,7 @@ config.libs = [
             Object(NonMatching, "game/AParticleAgeFractionTest.cpp"),
             Object(Matching, "game/AParticle.cpp"),
             Object(Matching, "game/AParticleAffector.cpp"),
+            Object(NonMatching, "game/AParticleAlpha.cpp"),
             Object(Matching, "game/AStaticInstanceShader.cpp"),
             Object(Matching, "game/AGrassShader.cpp"),
             Object(Matching, "game/ANTWorldShader.cpp"),

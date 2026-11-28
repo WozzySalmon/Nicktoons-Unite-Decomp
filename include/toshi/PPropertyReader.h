@@ -37,14 +37,18 @@ public:
     // Optional ones (0, 7 functions) come first, as in OpenBarnyard, and the
     // callers agree: properties with a default (MaxAge, -1) use 0, those
     // without (MinAge, Name, Type, Class) use 1.
-    // TBOOL is an int here, so the TINT getters (fn_7F286344 and
-    // fn_7F286440) will need other names.
-    TBOOL GetOptionalPropertyValue(TBOOL &a_rOut, const TPString8 &a_rcName) const
+    // TBOOL is an int here, so the TBOOL getters can't be overloads of
+    // the TINT ones: they get their own name.
+    TBOOL GetOptionalPropertyBool(TBOOL &a_rOut, const TPString8 &a_rcName) const
         __asm__("fn_7F286320");
+    TBOOL GetOptionalPropertyValue(TINT &a_rOut, const TPString8 &a_rcName) const
+        __asm__("fn_7F286344");
     TBOOL GetOptionalPropertyValue(TFLOAT &a_rOut, const TPString8 &a_rcName) const
         __asm__("fn_7F28638C");
     TBOOL GetOptionalPropertyValue(TPString8 &a_rOut, const TPString8 &a_rcName) const
         __asm__("fn_7F2863B0");
+    TBOOL GetRequiredPropertyValue(TINT &a_rOut, const TPString8 &a_rcName) const
+        __asm__("fn_7F286440");
     TBOOL GetRequiredPropertyValue(TFLOAT &a_rOut, const TPString8 &a_rcName) const
         __asm__("fn_7F286464");
     TBOOL GetRequiredPropertyValue(TPString8 &a_rOut, const TPString8 &a_rcName) const

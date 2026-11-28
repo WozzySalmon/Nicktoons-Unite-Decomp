@@ -1051,3 +1051,21 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     "Test" block uses the second.
   - The constructor's three stores (0x8, 0xC, 0x4) match with an
     initialiser list; in the body, only two of the six orders do.
+  - The affectors and tests get the emitter type that reads them
+    (`AParticleEmitterType`, game/Unk7F231408.cpp's fn_7F231638 passes
+    itself), so the third argument of the tests' Create is typed so too.
+- `game/AParticleAlpha.cpp` (was `game/Unk7F22D41C.cpp`) has its real
+  source but stays NonMatching: `Create` (fn_7F22D4C4) differs in one
+  instruction. Its `InitAlpha` int is read, converted to a float and back
+  (`iAlpha = TFLOAT(iAlpha)`, only when found), and its low byte is
+  stored. The original loads that byte straight from the stack
+  (`lbz r0, 0xb(r1)`); here GCC keeps `&iAlpha` in r4 for the next call
+  and loads through it (`lbz r0, 0x3(r4)`). In the RTL the narrowing of
+  the address-taken int gives `(mem:QI (plus (reg) 3))` with the address
+  in a register, and GCSE then shares that register with the next call's
+  argument; the original's address must have been `frame + 11` before
+  GCSE. Tried: `TUINT8()` and `& 0xFF` casts, `((TUINT8 *)&iAlpha)[3]`, a
+  temporary (gives `lwz`), a `TINT[1]`, a reference, separate scoped
+  variables, `register`, the declaration first, `?:` forms, `== TFALSE`,
+  a found flag, the branches swapped. The second part
+  (`m_uiAlpha = iAlpha = TFLOAT(iAlpha);`, chained) matches.

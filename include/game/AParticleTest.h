@@ -6,6 +6,7 @@
 class PProperties;
 class AParticle;
 class AParticleAffector;
+class AParticleEmitterType;
 
 // A test of a particle (8 bytes), the base of AParticleAgeTest and
 // AParticleAgeFractionTest. No Toshi decomp has it, so the functions keep
@@ -19,8 +20,8 @@ public:
 
     // Reads the test's properties (here only keeps the affector). The
     // affector (include/game/AParticleAffector.h) passes itself, its "Test"
-    // block and the object it was created for (it keeps that at its 0x10).
-    virtual void Create(AParticleAffector *a_pAffector, const PProperties *a_pProperties, void *a_pUnk)
+    // block and the emitter type that made the affector.
+    virtual void Create(AParticleAffector *a_pAffector, const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
         __asm__("fn_7F23854C");
     // Whether the particle passes the test.
     virtual TBOOL Test(const AParticle *a_pParticle) = 0;

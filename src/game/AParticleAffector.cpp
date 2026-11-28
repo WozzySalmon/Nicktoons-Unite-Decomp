@@ -28,11 +28,11 @@ AParticleAffector::~AParticleAffector()
         delete m_pTest;
 }
 
-void AParticleAffector::Create(const PProperties *a_pProperties, void *a_pUnk)
+void AParticleAffector::Create(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
 {
-    m_pUnk10 = a_pUnk;
-    a_pProperties->GetOptionalPropertyValue(m_bAffectsPrimary, g_strAffectsPrimary);
-    a_pProperties->GetOptionalPropertyValue(m_bAffectsSecondary, g_strAffectsSecondary);
+    m_pEmitterType = a_pEmitterType;
+    a_pProperties->GetOptionalPropertyBool(m_bAffectsPrimary, g_strAffectsPrimary);
+    a_pProperties->GetOptionalPropertyBool(m_bAffectsSecondary, g_strAffectsSecondary);
 
     const PPropertyValue *pTestValue = a_pProperties->GetRequiredProperty(g_strTest, PPropertyValue::TYPE_PROPS);
 
@@ -41,6 +41,6 @@ void AParticleAffector::Create(const PProperties *a_pProperties, void *a_pUnk)
         TPString8 strClassName;
         pTestProperties->GetRequiredPropertyValue(strClassName, g_strClassName);
         m_pTest = (AParticleTest *)TClass::Find(strClassName.GetString8().m_pBuffer, &AParticleTest::ms_oClass)->CreateObject();
-        m_pTest->Create(this, pTestProperties, a_pUnk);
+        m_pTest->Create(this, pTestProperties, a_pEmitterType);
     }
 }

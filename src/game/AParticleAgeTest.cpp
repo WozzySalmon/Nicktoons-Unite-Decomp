@@ -19,9 +19,9 @@ AParticleAgeTest::AParticleAgeTest()
 {
 }
 
-void AParticleAgeTest::Create(AParticleAffector *a_pAffector, const PProperties *a_pProperties, void *a_pUnk)
+void AParticleAgeTest::Create(AParticleAffector *a_pAffector, const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
 {
-    AParticleTest::Create(a_pAffector, a_pProperties, a_pUnk);
+    AParticleTest::Create(a_pAffector, a_pProperties, a_pEmitterType);
     a_pProperties->GetRequiredPropertyValue(m_fMinAge, g_strMinAge);
     a_pProperties->GetOptionalPropertyValue(m_fMaxAge, g_strMaxAge);
 }

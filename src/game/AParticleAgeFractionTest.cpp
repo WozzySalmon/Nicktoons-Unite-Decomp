@@ -19,9 +19,9 @@ AParticleAgeFractionTest::AParticleAgeFractionTest()
 {
 }
 
-void AParticleAgeFractionTest::Create(AParticleAffector *a_pAffector, const PProperties *a_pProperties, void *a_pUnk)
+void AParticleAgeFractionTest::Create(AParticleAffector *a_pAffector, const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
 {
-    AParticleTest::Create(a_pAffector, a_pProperties, a_pUnk);
+    AParticleTest::Create(a_pAffector, a_pProperties, a_pEmitterType);
     a_pProperties->GetRequiredPropertyValue(m_fMinAgeFrac, g_strMinAgeFrac);
     a_pProperties->GetOptionalPropertyValue(m_fMaxAgeFrac, g_strMaxAgeFrac);
 }

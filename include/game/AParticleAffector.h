@@ -6,6 +6,7 @@
 class PProperties;
 class AParticle;
 class AParticleTest;
+class AParticleEmitterType;
 
 // Changes particles (0x14 bytes, abstract): the base of AParticleAlpha,
 // AParticleAttractor, AParticleColour, AParticleDrag, AParticleGravity and
@@ -21,18 +22,18 @@ public:
 
     // Reads the affector's properties, and makes its test from the
     // optional "Test" block (an AParticleTest named by its "ClassName").
-    // a_pUnk is kept at 0x10 and passed on to the test (AParticleAlpha
-    // reads a byte at its 0x77).
-    virtual void Create(const PProperties *a_pProperties, void *a_pUnk) __asm__("fn_7F22D218");
+    // The emitter type that reads the affector (game/Unk7F231408.cpp's
+    // fn_7F231638) passes itself: kept at 0x10 and passed on to the test.
+    virtual void Create(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType) __asm__("fn_7F22D218");
     // Changes a particle (the subclasses check the test first).
     virtual void Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime) = 0;
     // Does nothing here, and no subclass replaces it.
     virtual void Unk5() __asm__("fn_7F22D3C0");
 
-    AParticleTest *m_pTest;      // 0x4
-    TBOOL m_bAffectsPrimary;     // 0x8
-    TBOOL m_bAffectsSecondary;   // 0xC
-    void *m_pUnk10;              // 0x10
+    AParticleTest *m_pTest;               // 0x4
+    TBOOL m_bAffectsPrimary;              // 0x8
+    TBOOL m_bAffectsSecondary;            // 0xC
+    AParticleEmitterType *m_pEmitterType; // 0x10
 };
 
 // Inline, emitted after the static initialiser.
