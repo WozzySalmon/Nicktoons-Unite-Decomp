@@ -2962,10 +2962,13 @@ toshi/TInputDeviceController.cpp:
 	.rodata     start:0x800AF958 end:0x800AFCC8
 	.bss        start:0x80133410 end:0x80133440
 
-game/Unk7F2A92EC.cpp:
+toshi/TInputDeviceKeyboard.cpp:
 	.vmtext     start:0x7F2A92EC end:0x7F2AA200
 	.ctors      start:0x7F3151C0 end:0x7F3151C4
 	.dtors      start:0x7F315A48 end:0x7F315A4C
+	.rodata     start:0x800AFCC8 end:0x800B0320
+	.data       start:0x800B8690 end:0x800B86B4
+	.bss        start:0x80133440 end:0x80133470
 
 toshi/TInputDeviceMouse.cpp:
 	.vmtext     start:0x7F2AA200 end:0x7F2AA514

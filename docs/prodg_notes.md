@@ -618,3 +618,15 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   - `ReleaseAllDevices` has three iterators: the current one (set to TNULL
     first, a dead store the original keeps), the end, and the next, which
     the loop body advances first.
+- `toshi/TInputDeviceKeyboard.cpp` (0x7F2A92EC-0x7F2AA200, was
+  `game/Unk7F2A92EC.cpp`) is linked; the constructor and
+  UpdateVirtualButtons are not in the game (a TSTRIPPED stand-in gives the
+  latter's 0.0f, -1.0f, 1.0f). Found there:
+  - A temporary passed by reference (`Throw(InputEvent(...))`) frees its
+    stack slot after the statement, so later temporaries reuse it; the
+    original's first event keeps its slot (0x8) and the loop's two events
+    share another (0x30): the first is a named local.
+  - Struct fields read once per loop iteration into callee-saved registers
+    are locals (`Doodad iAlias1 = s_aVirtualButtons[i].iAlias1;`).
+  - A range test that falls through to the in-range code is an early
+    `return TFALSE` for the out-of-range case.
