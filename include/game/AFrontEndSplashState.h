@@ -18,7 +18,7 @@ public:
     virtual ~AFrontEndSplashState();
 
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent) __asm__("fn_7F008918");
-    virtual TBOOL Unk5(void *a_pUnk) __asm__("fn_7F008984");
+    virtual TBOOL Unk5(const TInputInterface::InputEvent *a_pInputEvent) __asm__("fn_7F008984");
     // Stops the movie when a button goes down.
     virtual void Unk4(const TInputInterface::InputEvent *a_pInputEvent) __asm__("fn_7F0089A4");
     // Makes the text box.

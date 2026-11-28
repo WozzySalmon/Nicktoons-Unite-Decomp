@@ -42,18 +42,13 @@ void AWaterMesh::Unk9()
     Unk11();
 }
 
-// NonMatching (one instruction short): the original sets up a new zero for
-// the store at 0x10 (it puts the bit test's result in r9); here GCC reuses
-// the test's result, known to be 0 on that path. With a TBOOL bResult and
-// the test negated, the stores match but the test gets an xori and bResult
-// a saved register. Tried: IsCreated() in TMesh (returning TBOOL or bool),
-// `!= 0`, `== State_Created` (GCC turns it into the same test), the
-// assignments in every order, through an inline helper or an inline
-// setter, a zero in a local, and a float at 0x10 (then the zero is a float
-// constant). AFrontEndMovieState::OnUpdate has the same problem.
+// The test compares IsCreated()'s TBOOL with TTRUE (found by Neon): GCC's
+// CSE then doesn't know the bit is 0 after the jump, and sets up a new zero
+// for the store at 0x10 as the original does; `if (m_State & State_Created)`
+// reuses the test's result there instead.
 TBOOL AWaterMesh::Create(TUINT32 a_uiFlags, const TVector3 &a_rVec)
 {
-    if (m_State & State_Created)
+    if (IsCreated() == TTRUE)
         return TTRUE;
 
     m_uiFlags = a_uiFlags;

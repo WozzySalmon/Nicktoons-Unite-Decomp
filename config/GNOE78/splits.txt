@@ -48,7 +48,7 @@ game/AFrontEndMovieState.cpp:
 	.ctors      start:0x7F314938 end:0x7F31493C
 	.dtors      start:0x7F315234 end:0x7F315238
 	.rodata     start:0x800432B0 end:0x800434B0
-	.data       start:0x800B6F60 end:0x800B6F78
+	.data       start:0x800B6F60 end:0x800B6F78 align:4
 	.bss        start:0x800E8754 end:0x800E8784
 
 game/AFrontEndPreLevelMovieState.cpp:
@@ -56,7 +56,7 @@ game/AFrontEndPreLevelMovieState.cpp:
 	.ctors      start:0x7F31493C end:0x7F314940
 	.dtors      start:0x7F315238 end:0x7F31523C
 	.rodata     start:0x800434B0 end:0x80043700
-	.data       start:0x800B6F78 end:0x800B6F84
+	.data       start:0x800B6F78 end:0x800B6F84 align:4
 	.bss        start:0x800E8784 end:0x800E87B4
 	.sdata      start:0x80195640 end:0x8019564C align:4
 
@@ -364,6 +364,8 @@ game/AWaterShader.cpp:
 	.vmtext     start:0x7F04EA24 end:0x7F04EDF0
 	.ctors      start:0x7F314A14 end:0x7F314A18
 	.dtors      start:0x7F315304 end:0x7F315308
+	.rodata     start:0x8004D968 end:0x8004DB88
+	.bss        start:0x800EF5C0 end:0x800EF650
 
 game/AGrassShader.cpp:
 	.vmtext     start:0x7F04EDF0 end:0x7F04F180

@@ -380,7 +380,7 @@ config.libs = [
             Object(NonMatching, "game/AFXShader.cpp"),
             Object(Matching, "game/AWorldShader.cpp"),
             Object(NonMatching, "game/ASkinShader.cpp"),
-            Object(NonMatching, "game/AWaterShader.cpp"),
+            Object(Matching, "game/AWaterShader.cpp"),
             Object(Matching, "game/AGameState.cpp"),
             Object(Matching, "game/AFrontEndState.cpp"),
             Object(NonMatching, "game/AFrontEndMovieState.cpp"),

@@ -3,26 +3,42 @@
 
 #include "toshi/Defines.h"
 
-// Placeholders for the GUI classes the front-end states use, with only what
-// they use. src/game/AGameState.cpp still has its own copy.
+// Placeholders for the GUI classes the front-end states and AGameState use,
+// with only what they use.
 
 // A GUI element (OpenBarnyard's T2GUIElement; its constructor is
-// fn_7F2AC23C): its vtable pointer comes after its first 0x48 bytes. The
-// children are a list at 0x24.
+// fn_7F2AC23C, its vtable lbl_800B07E8 with 11 slots): its vtable pointer
+// comes after its first 0x48 bytes. The element is a list node (next at
+// 0x0, previous at 0x4, as OpenBarnyard's T2GUIElementNode), and its
+// children are a list whose root is at 0x24.
 class TUnkGUIElement {
 public:
     // Takes the element out of its parent's list.
     void Unk7F2AC218() __asm__("fn_7F2AC218");
-    // Inline: the front-end states clear the parent through the element's
-    // address (AFrontEndSplashState's picture member).
+    // Inline (OpenBarnyard's RemoveSelf): the front-end states clear the
+    // parent through the element's address (AFrontEndSplashState's picture
+    // member).
     void RemoveFromParent()
     {
         Unk7F2AC218();
         m_pParent = TNULL;
     }
-    // OpenBarnyard's names: a_pChild goes before or after the list's root.
-    void AddChildTail(TUnkGUIElement *a_pChild) __asm__("fn_7F2AC310");
-    void AddChildHead(TUnkGUIElement *a_pChild) __asm__("fn_7F2AC354");
+    // OpenBarnyard's names. fn_7F2AC310 links the child in before the root
+    // (as the root's previous node; OpenBarnyard's LinkAfter), fn_7F2AC354
+    // after it (LinkBefore). Tick and Render walk the children backwards
+    // from the root's previous node, so AddChildHead's children come first
+    // and are drawn below the others.
+    void AddChildHead(TUnkGUIElement *a_pChild) __asm__("fn_7F2AC310");
+    void AddChildTail(TUnkGUIElement *a_pChild) __asm__("fn_7F2AC354");
+    // Inline: AGameState::SetColourIndex loads the element once and shares
+    // the store.
+    void SetFlag(TUINT32 a_uiFlag, TBOOL a_bSet)
+    {
+        if (a_bSet == TTRUE)
+            m_uiFlags |= a_uiFlag;
+        else
+            m_uiFlags &= ~a_uiFlag;
+    }
 
     TUINT8 m_aUnk00[0x8];
     TUnkGUIElement *m_pParent; // 0x8
@@ -30,13 +46,15 @@ public:
     TINT m_iUnk2C;             // 0x2C
     TINT m_iUnk30;             // 0x30
     TUINT8 m_aUnk34[0xC];
-    TUINT32 m_uiFlags;         // 0x40: 1 shown
+    TUINT32 m_uiFlags;         // 0x40: 1 shown (Render tests it)
     TUINT32 m_uiUnk44;         // 0x44
 
     virtual ~TUnkGUIElement();
-    virtual void Unk1(TFLOAT a_fUnk);
+    // Ticks the children (fn_7F2AC424).
+    virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void Unk2();
-    virtual void Unk3();
+    // Draws the element and its children when shown (fn_7F2AC85C).
+    virtual void Render();
     virtual void Unk4();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
     virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
@@ -44,11 +62,31 @@ public:
     virtual void Unk8();
     virtual void Unk9();
     virtual void Unk10();
+};
+
+// A GUI element with 9 more slots (0x58 bytes, in game/Unk7F037D6C.cpp:
+// constructor fn_7F038B90, vtable lbl_80049418), the base of the text box
+// and of AGameState's rectangle. Its slots 11 to 14 do nothing here.
+class TUnk7F038B90 : public TUnkGUIElement {
+public:
+    TUnk7F038B90() __asm__("fn_7F038B90");
+
     virtual void Unk11();
     virtual void Unk12();
-    virtual void Update(TFLOAT a_fDeltaTime);
+    // The text box's takes a time (fn_7F215A10).
+    virtual void Unk13(TFLOAT a_fUnk);
     virtual void Unk14();
-    virtual void SetVisible(TBOOL a_bVisible);
+    // Stores a_bEnabled at 0x54 (fn_7F038C5C); the text box also switches
+    // its colour between 0x00FF00FF and the dimmer 0x007F00FF.
+    virtual void SetEnabled(TBOOL a_bEnabled);
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+
+    void *m_pUnk4C;    // 0x4C: the element itself at first
+    void *m_pUnk50;    // 0x50: the element itself at first
+    TBOOL m_bEnabled;  // 0x54: TTRUE at first
 };
 
 // A picture (0x68 bytes, code in game/Unk7F037D6C.cpp). Its destructor is

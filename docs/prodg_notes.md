@@ -910,13 +910,17 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   source and is NonMatching: the code of `game/AFXShader.cpp` (the shader
   has two more pure slots, the material one more word), with the same
   mesh constructor that doesn't match. A fix for one fixes both.
-- `game/AWaterShader.cpp` (was `game/Unk7F04EA24.cpp`) has its real
-  source and is NonMatching: a water shader, material and mesh that no
-  Toshi decomp has (names are placeholders). The shader's destructor is
-  inline and the material's implicit, so both come after the static
-  initialiser; a stripped function's `0.35f` sits before the vtables.
-  Only the mesh's `Create` (`fn_7F04EB1C`) differs: GCC reuses the bit
-  test's register for the zero it stores (the source lists the attempts).
+- `game/AWaterShader.cpp` (was `game/Unk7F04EA24.cpp`) is linked: a
+  water shader, material and mesh that no Toshi decomp has (names are
+  placeholders). The shader's destructor is inline and the material's
+  implicit, so both come after the static initialiser; a stripped
+  function's `0.35f` sits before the vtables. The mesh's `Create`
+  (`fn_7F04EB1C`) matched only with `if (IsCreated() == TTRUE)` (Neon's
+  find; `TMesh::IsCreated` is OpenBarnyard's): comparing the inline
+  TBOOL with 1 gives a `!= 1` jump in CSE, so GCC doesn't know the bit is
+  0 after it and sets up a new zero for the store at 0x10, and combine
+  later folds the test back into `andi.`. With `if (m_State &
+  State_Created)` it reuses the test's register for that zero.
 - `game/ASysShader.cpp` (was `game/Unk7F046C78.cpp`) is linked:
   OpenBarnyard's simple textured shader, material and mesh, with
   constructors (the platform unit after it derives from them). Unlike
@@ -948,7 +952,7 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     inline function; `>=` likewise gives `cror un, eq, gt`.
   - The order in which a function copies its incoming arguments into
     saved registers follows the declaration, across integer and float
-    arguments (`ShowMessage(void *, TFLOAT, TINT)`).
+    arguments (`ShowMessage(const TWCHAR *, TFLOAT, TINT)`).
   - Two stores through one load of a member pointer are one expression
     (`p->a = p->b = 4`, the inner one stored first); a load before an
     `if`/`else` that both end in the same store is an inline setter.
@@ -1031,13 +1035,20 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     address (`this + 0xE4`), not at `this + 0xEC`.
   - OnActivate reads the GUI system's element at 0xCC before the two
     stores of 7: a local.
-  - The GUI placeholders the front-end states share are in
-    `include/game/TUnkGUIElement.h`. fn_7F2AC310 and fn_7F2AC354 put the
-    child before and after the root of the element's child list at 0x24,
-    so they are OpenBarnyard's AddChildTail and AddChildHead.
-  - AGameState's ProcessInput, Unk4 and ProcessCommand now take
+  - The GUI placeholders the front-end states and AGameState share are in
+    `include/game/TUnkGUIElement.h`. The element is a list node (next at
+    0x0, previous at 0x4); fn_7F2AC310 links the child in as the root's
+    previous node (OpenBarnyard's LinkAfter) and fn_7F2AC354 as its next
+    (LinkBefore), so they are OpenBarnyard's AddChildHead and AddChildTail
+    (Tick and Render walk the children backwards, so the head's are drawn
+    first). The element's vtable has 11 slots; slots 11 to 19 come from a
+    0x58-byte subclass (fn_7F038B90), the base of the text box and of
+    AGameState's rectangle, whose slot 15 sets a flag at 0x54 (the text
+    box dims its colour), not the visibility (bit 0 at 0x40).
+  - AGameState's ProcessInput, Unk4, Unk5 and ProcessCommand now take
     `const TInputInterface::InputEvent *` (the splash state reads the
-    event type at 0x4).
+    event type at 0x4; the state controller passes the same event to
+    Unk5).
 - `game/AParticleAffector.cpp` (was `game/Unk7F22D138.cpp`) is linked: the
   abstract base of the particle affectors (Alpha, Attractor, Colour, Drag,
   Gravity, Scale). Findings:

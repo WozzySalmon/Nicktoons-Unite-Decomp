@@ -10,6 +10,7 @@
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
 #include "game/AFrontEndPreLevelMovieState.h"
+#include "game/ANTGameState.h"
 #include "game/TUnkGUIElement.h"
 
 // The classes AFrontEndPreLevelMovieState uses, named after their
@@ -97,7 +98,7 @@ public:
 };
 
 // The save state (game/Unk7F1D7108.cpp, 0x6C bytes).
-class AGoddardSaveState : public AGameState {
+class AGoddardSaveState : public ANTGameState {
 public:
     AGoddardSaveState() __asm__("fn_7F1D72D8");
     virtual ~AGoddardSaveState();
@@ -211,8 +212,7 @@ TBOOL AFrontEndPreLevelMovieState::OnUpdate(TFLOAT a_fDeltaTime)
             TUnk7F2029D8 *pBackground = m_pBackground;
 
             if (pBackground) {
-                pBackground->Unk7F2AC218();
-                pBackground->m_pParent = TNULL;
+                pBackground->RemoveFromParent();
                 delete m_pBackground;
                 m_pBackground = TNULL;
             }
@@ -249,8 +249,8 @@ void AFrontEndPreLevelMovieState::OnActivate()
 
     m_pBackground = new TUnk7F2029D8("data/matlibs/gui_plasma.ttl", "GradientBg", "PlasmaCloud", "PlasmaCloudAdditive");
     m_pBackground->SetDimensions(fWidth, fHeight);
-    pRoot->AddChildTail(m_pBackground);
-    m_pBackground->Unk1(0.0f);
+    pRoot->AddChildHead(m_pBackground);
+    m_pBackground->Tick(0.0f);
 }
 
 void AFrontEndPreLevelMovieState::OnDeactivate()
@@ -265,8 +265,7 @@ void AFrontEndPreLevelMovieState::OnRemoval()
     TUnk7F2029D8 *pBackground = m_pBackground;
 
     if (pBackground) {
-        pBackground->Unk7F2AC218();
-        pBackground->m_pParent = TNULL;
+        pBackground->RemoveFromParent();
         delete m_pBackground;
         m_pBackground = TNULL;
     }

@@ -49,7 +49,7 @@ public:
     // The state controller calls it with each input event before the
     // commands (see ProcessCommand).
     virtual void Unk4(const TInputInterface::InputEvent *a_pInputEvent) __asm__("fn_7F011534");
-    virtual TBOOL Unk5(void *a_pUnk) __asm__("fn_7F0103CC");
+    virtual TBOOL Unk5(const TInputInterface::InputEvent *a_pInputEvent) __asm__("fn_7F0103CC");
     // OpenBarnyard's ProcessCommand: the state controller calls it with
     // each command the input event maps to. Each child is called with its
     // own input map pushed.

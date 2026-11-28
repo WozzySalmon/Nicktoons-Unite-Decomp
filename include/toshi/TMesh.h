@@ -22,6 +22,9 @@ public:
 
     TMesh() TSTRIPPED;
 
+    // OpenBarnyard's. Inline; TShader.cpp's copy was removed by the linker.
+    TBOOL IsCreated() const TSTRIPPED;
+
     virtual TBOOL Validate()
     {
         m_State |= State_Validated;
@@ -49,6 +52,11 @@ inline TMesh::TMesh()
     m_pMaterial = TNULL;
     m_pOwnerShader = TNULL;
     m_State = 0;
+}
+
+inline TBOOL TMesh::IsCreated() const
+{
+    return m_State & State_Created;
 }
 
 #endif

@@ -15,13 +15,13 @@
 
 class TUnk801956C0;
 
-// A text box (0xEC bytes, game/Unk7F214FF0.cpp's GUI files).
-class TUnk7F214FF0 : public TUnkGUIElement {
+// A text box (0xEC bytes, in game/Unk7F202744.cpp).
+class TUnk7F214FF0 : public TUnk7F038B90 {
 public:
     TUnk7F214FF0() __asm__("fn_7F214FF0");
     void SetText(TUnk801956C0 *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3) __asm__("fn_7F21515C");
 
-    TUINT8 m_aUnk4C[0xEC - 0x4C];
+    TUINT8 m_aUnk58[0xEC - 0x58];
 };
 
 // The font.
@@ -33,10 +33,11 @@ public:
     static TUnk801956C0 *ms_pSingleton __asm__("lbl_801956C0");
 };
 
-// The text table: copies string a_iString into a_wszBuffer.
+// The text table: copies string a_iString into a_wszBuffer and returns it
+// (TNULL, with an empty buffer, if there is no such string).
 class TUnk80196100 {
 public:
-    void GetString(TWCHAR *a_wszBuffer, TINT a_iSize, TINT a_iString) __asm__("fn_7F2AF674");
+    TWCHAR *GetString(TWCHAR *a_wszBuffer, TINT a_iSize, TINT a_iString) __asm__("fn_7F2AF674");
 
     static TUnk80196100 *ms_pSingleton __asm__("lbl_80196100");
 };
@@ -132,9 +133,9 @@ TBOOL AFrontEndSplashState::ProcessCommand(TINT a_iCommand, const TInputInterfac
     return TTRUE;
 }
 
-TBOOL AFrontEndSplashState::Unk5(void *a_pUnk)
+TBOOL AFrontEndSplashState::Unk5(const TInputInterface::InputEvent *a_pInputEvent)
 {
-    return AFrontEndState::Unk5(a_pUnk);
+    return AFrontEndState::Unk5(a_pInputEvent);
 }
 
 void AFrontEndSplashState::Unk4(const TInputInterface::InputEvent *a_pInputEvent)
@@ -153,7 +154,7 @@ void AFrontEndSplashState::OnInsertion()
 
     m_pText = new TUnk7F214FF0();
     m_pText->SetText(pFont, m_wszText, pFont->GetWidth(m_wszText, 1.0f), 0.0f, 1.0f, 1.25f);
-    m_pText->SetVisible(TTRUE);
+    m_pText->SetEnabled(TTRUE);
     m_pText->Unk11();
     m_pText->m_uiFlags &= ~1;
 }
@@ -177,7 +178,7 @@ void AFrontEndSplashState::OnRemoval()
 
 TBOOL AFrontEndSplashState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    m_pText->Update(a_fDeltaTime);
+    m_pText->Unk13(a_fDeltaTime);
 
     switch (m_iStep) {
     case 0:
@@ -189,7 +190,7 @@ TBOOL AFrontEndSplashState::OnUpdate(TFLOAT a_fDeltaTime)
             m_iStep = 2;
             m_pText->m_uiFlags |= 1;
             m_fTimer = 30.0f;
-            lbl_80196140->m_pRootElement->AddChildTail(&m_oPicture);
+            lbl_80196140->m_pRootElement->AddChildHead(&m_oPicture);
             m_oPicture.SetTexture("bkg_NTU_startscreen_NTSC");
         }
         break;
@@ -222,7 +223,7 @@ void AFrontEndSplashState::OnActivate()
     // The parent is read before the stores: a local.
     TUnkGUIElement *pParent = TUnk801956D8::ms_pSingleton->m_pUnkCC;
     m_pText->m_iUnk30 = m_pText->m_iUnk2C = 7;
-    pParent->AddChildHead(m_pText);
+    pParent->AddChildTail(m_pText);
 }
 
 void AFrontEndSplashState::OnDeactivate()

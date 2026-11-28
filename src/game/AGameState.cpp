@@ -8,71 +8,23 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TColor.h"
 #include "game/AGameState.h"
+#include "game/TUnkGUIElement.h"
 
 // The classes AGameState uses, named after their constructors or their
 // instance pointers, with only what it uses.
 
-// A GUI element (OpenBarnyard's T2GUIElement): its vtable pointer comes
-// after its first 0x48 bytes.
-class TUnkGUIElement {
-public:
-    // Takes the element out of its parent's list.
-    void Unk7F2AC218() __asm__("fn_7F2AC218");
-    void AddChildHead(TUnkGUIElement *a_pChild) __asm__("fn_7F2AC354");
-    // Inline: SetColourIndex loads the element once and shares the store.
-    void SetFlag(TUINT32 a_uiFlag, TBOOL a_bSet)
-    {
-        if (a_bSet == TTRUE)
-            m_uiFlags |= a_uiFlag;
-        else
-            m_uiFlags &= ~a_uiFlag;
-    }
-
-    TUINT8 m_aUnk00[0x8];
-    TUnkGUIElement *m_pParent; // 0x8
-    TUINT8 m_aUnk0C[0x20];
-    TINT m_iUnk2C;             // 0x2C
-    TINT m_iUnk30;             // 0x30
-    TUINT8 m_aUnk34[0xC];
-    TUINT32 m_uiFlags;         // 0x40
-    TUINT32 m_uiUnk44;         // 0x44
-
-    virtual ~TUnkGUIElement();
-    virtual void Unk1();
-    virtual void Unk2();
-    virtual void Unk3();
-    virtual void Unk4();
-    virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
-    virtual void Unk6();
-    virtual void Unk7();
-    virtual void Unk8();
-    virtual void Unk9();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void SetVisible(TBOOL a_bVisible);
-};
-
 // The rectangle over the screen (0xC8 bytes).
-class TUnk7F038C88 : public TUnkGUIElement {
+class TUnk7F038C88 : public TUnk7F038B90 {
 public:
     TUnk7F038C88() __asm__("fn_7F038C88");
-    void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F038D1C");
+    // Not virtual (the rectangle's slot 6 is the base's), so not named
+    // SetDimensions: that would override the base's virtual one.
+    void Unk7F038D1C(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F038D1C");
 
-    TUINT8 m_aUnk4C[0x48];
+    TUINT8 m_aUnk58[0x3C];
     TUINT32 m_uiColour; // 0x94
     TUINT8 m_aUnk98[0x30];
 };
-
-// Kept in lbl_80196140 (as in AApplication.cpp): the root GUI element is at 0x4.
-class TUnk7F2BA68C {
-public:
-    void *m_pUnk00;
-    TUnkGUIElement *m_pRootElement; // 0x4
-};
-extern TUnk7F2BA68C *lbl_80196140;
 
 // The GUI system (TUnk7F034AE8::Apply uses it too).
 class TUnk801956D8 {
@@ -265,12 +217,12 @@ TBOOL AGameState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
     return TFALSE;
 }
 
-TBOOL AGameState::Unk5(void *a_pUnk)
+TBOOL AGameState::Unk5(const TInputInterface::InputEvent *a_pInputEvent)
 {
     T2DList<AGameState>::Iterator it;
 
     for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); it++) {
-        if (it->Unk5(a_pUnk) == TTRUE)
+        if (it->Unk5(a_pInputEvent) == TTRUE)
             return TTRUE;
     }
 
@@ -422,13 +374,13 @@ void AGameState::OnInsertion()
     lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
 
     m_pRectangle = new TUnk7F038C88();
-    m_pRectangle->SetDimensions(fWidth, fHeight);
+    m_pRectangle->Unk7F038D1C(fWidth, fHeight);
     // One expression: the original loads the pointer once for both.
     m_pRectangle->m_iUnk30 = m_pRectangle->m_iUnk2C = 4;
     m_pRectangle->m_uiColour = 0;
-    m_pRectangle->SetVisible(TFALSE);
+    m_pRectangle->SetEnabled(TFALSE);
     m_pRectangle->m_uiFlags &= ~1;
-    TUnk801956D8::ms_pSingleton->m_pUnkCC->AddChildHead(m_pRectangle);
+    TUnk801956D8::ms_pSingleton->m_pUnkCC->AddChildTail(m_pRectangle);
 
     if (TUnk80195660::IsSingletonCreated()) {
         m_pMessageBox = new TUnk7F215A70();
@@ -452,8 +404,7 @@ void AGameState::OnRemoval()
     TUnk7F038C88 *pRectangle = m_pRectangle;
 
     if (pRectangle) {
-        pRectangle->Unk7F2AC218();
-        pRectangle->m_pParent = TNULL;
+        pRectangle->RemoveFromParent();
         delete m_pRectangle;
         m_pRectangle = TNULL;
     }
@@ -497,7 +448,7 @@ void AGameState::SetColourIndex(TINT a_iIndex)
 {
     m_iColourIndex = a_iIndex;
     TBOOL bVisible = a_iIndex == 1;
-    m_pRectangle->SetVisible(bVisible);
+    m_pRectangle->SetEnabled(bVisible);
     m_pRectangle->SetFlag(1, bVisible);
 }
 

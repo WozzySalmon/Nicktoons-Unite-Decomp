@@ -10,6 +10,7 @@
 #include "toshi/TStringManager.h"
 #include "game/AFrontEndMovieState.h"
 #include "game/AFrontEndSplashState.h"
+#include "game/TUnkGUIElement.h"
 
 // The classes AFrontEndMovieState uses, named after their constructors or
 // their instance pointers, with only what it uses.
@@ -207,7 +208,7 @@ void AFrontEndMovieState::OnActivate()
 
     TUnkGUIElement *pRoot = lbl_80196140->m_pRootElement;
     m_pPicture = new TUnk7F03800C();
-    pRoot->AddChildTail(m_pPicture);
+    pRoot->AddChildHead(m_pPicture);
     m_pPicture->SetTexture(s_apszNames[0]);
 
     TFLOAT fWidth, fHeight;
@@ -225,8 +226,7 @@ void AFrontEndMovieState::OnDeactivate()
     TUnk7F03800C *pPicture = m_pPicture;
 
     if (pPicture) {
-        pPicture->Unk7F2AC218();
-        pPicture->m_pParent = TNULL;
+        pPicture->RemoveFromParent();
         delete m_pPicture;
         m_pPicture = TNULL;
     }
