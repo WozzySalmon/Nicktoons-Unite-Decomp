@@ -95,6 +95,10 @@ public:
             return ms_sEmpty;
         return m_pPtr->m_oString;
     }
+    // OpenBarnyard's. Its test jumps to the empty string, where
+    // GetString8's jumps to the pooled one (AParticleScale::Create needs
+    // this one, AParticleAffector::Create GetString8).
+    operator const TString8 *() const { return m_pPtr ? &m_pPtr->m_oString : &ms_sEmpty; }
 
     TPString8 &operator=(const TPString8 &a_rOther)
     {

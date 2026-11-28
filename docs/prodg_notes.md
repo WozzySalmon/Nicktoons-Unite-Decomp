@@ -1092,3 +1092,13 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     only as `if (!(a <= b)) return b; return a;`: OpenBarnyard's
     `(b < a) ? b : a` and the other forms tried give another compare
     order or jump.
+- `game/AParticleScale.cpp` (was `game/Unk7F22EBE8.cpp`) is linked.
+  Findings:
+  - Its float tests are written `!(a <= b)` and `!(a >= b)`: the
+    original's `cror un, eq, lt` (or `gt`) + `bso` jumps on `a <= b` (or
+    `a >= b`); `a > b` and `a < b` give `ble` and `bge`.
+  - `InterpolateMode` is read into a TPString8 and compared through
+    OpenBarnyard's `operator const TString8 *` (added to TPString8): its
+    `?:` jumps to the empty string, where `GetString8`'s `if` jumps to the
+    pooled one (AParticleAffector::Create needs `GetString8`).
+  - `TMath::Lerp` (fn_7F28FBDC, a + (b - a) * t) is out of line.

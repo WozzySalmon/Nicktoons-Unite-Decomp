@@ -2384,10 +2384,12 @@ game/Unk7F22E870.cpp:
 	.ctors      start:0x7F315054 end:0x7F315058
 	.dtors      start:0x7F315900 end:0x7F315904
 
-game/Unk7F22EBE8.cpp:
+game/AParticleScale.cpp:
 	.vmtext     start:0x7F22EBE8 end:0x7F22EFC8
 	.ctors      start:0x7F315058 end:0x7F31505C
 	.dtors      start:0x7F315904 end:0x7F315908
+	.rodata     start:0x800A6AB8 end:0x800A6B90
+	.bss        start:0x8012D754 end:0x8012D784
 
 game/Unk7F22EFC8.cpp:
 	.vmtext     start:0x7F22EFC8 end:0x7F22F9FC
