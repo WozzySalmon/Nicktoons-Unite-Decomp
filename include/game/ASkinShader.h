@@ -1,5 +1,5 @@
-#ifndef GAME_ASkinSHADER_H
-#define GAME_ASkinSHADER_H
+#ifndef GAME_ASKINSHADER_H
+#define GAME_ASKINSHADER_H
 
 #include "toshi/TShader.h"
 #include "toshi/TSingleton.h"
@@ -37,10 +37,12 @@ public:
     virtual TINT AddLight(const TVector3 &a_rPosition, TFLOAT a_fIntensity) = 0;
     virtual void SetLight(TINT a_iIndex, const TVector3 &a_rPosition, TFLOAT a_fIntensity) = 0;
     virtual void RemoveLight(TINT a_iIndex) = 0;
-    // Two more pure slots than OpenBarnyard's (where they are among the
-    // seven can't be seen).
+    // Two more pure slots than OpenBarnyard's. In the platform shader
+    // (ASkinShaderHAL) AddLight returns -1, the next three do nothing and
+    // the last returns 0.0f, so only the order of the three empty ones
+    // can't be seen.
     virtual void Unk24() = 0;
-    virtual void Unk25() = 0;
+    virtual TFLOAT Unk25() = 0;
     virtual void EnableClouds(TBOOL a_bEnabled) __asm__("fn_7F0488F4");
     virtual TBOOL IsEnabledClouds() __asm__("fn_7F0488F8");
     virtual TBOOL IsCapablePointLights() __asm__("fn_7F048900");

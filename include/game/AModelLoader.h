@@ -10,8 +10,10 @@ class TMaterial;
 // (src/game/Unk7F05DBBC.cpp) is still a stub with a placeholder class.
 class AModelLoader {
 public:
-    // Releases a material the loader made (OpenBarnyard's name; what the
-    // code does isn't checked).
+    // Releases a material the loader made (OpenBarnyard's name). Under the
+    // loader's mutex it lowers the material's use count (at 0x4C); at zero
+    // it releases the textures, takes the material out of the loader's
+    // list and destroys it.
     static void DestroyMaterial(TMaterial *a_pMaterial) __asm__("fn_7F05E974");
 };
 

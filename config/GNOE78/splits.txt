@@ -23,7 +23,7 @@ game/ALoadTimeProfiler.cpp:
 	.dtors      start:0x7F315228 end:0x7F31522C
 	.rodata     start:0x80042D20 end:0x80042E38
 	.bss        start:0x800E86A0 end:0x800E86D0
-	.sdata      start:0x80195628 end:0x8019562C
+	.sdata      start:0x80195628 end:0x8019562C align:4
 
 game/Unk7F00668C.cpp:
 	.vmtext     start:0x7F00668C end:0x7F00694C
@@ -101,7 +101,7 @@ game/Unk7F014118.cpp:
 game/Unk7F015224.cpp:
 	.vmtext     start:0x7F015224 end:0x7F0152E8
 	.rodata     start:0x80046098 end:0x800460C0
-	.sdata      start:0x80195658 end:0x80195660
+	.sdata      start:0x80195658 end:0x80195660 align:4
 
 game/AHudElement.cpp:
 	.vmtext     start:0x7F0152E8 end:0x7F0154C0
@@ -321,7 +321,7 @@ game/ALineShader.cpp:
 	.dtors      start:0x7F3152F4 end:0x7F3152F8
 	.rodata     start:0x8004D1B0 end:0x8004D358
 	.bss        start:0x800EF320 end:0x800EF3B0
-	.sdata      start:0x801957D8 end:0x801957DC
+	.sdata      start:0x801957D8 end:0x801957DC align:4
 
 game/Unk7F04CB98.cpp:
 	.vmtext     start:0x7F04CB98 end:0x7F04D188
@@ -378,7 +378,7 @@ game/ANTWorldShader.cpp:
 	.dtors      start:0x7F315318 end:0x7F31531C
 	.rodata     start:0x8004E428 end:0x8004E638
 	.bss        start:0x8010D8D0 end:0x8010D960
-	.sdata      start:0x80195828 end:0x8019582C
+	.sdata      start:0x80195828 end:0x8019582C align:4
 
 game/Unk7F051598.cpp:
 	.vmtext     start:0x7F051598 end:0x7F053798
@@ -2792,7 +2792,7 @@ toshi/TScheduler.cpp:
 toshi/TStringManager.cpp:
 	.vmtext     start:0x7F295EE8 end:0x7F2965EC
 	.rodata     start:0x800AE2F8 end:0x800AE320
-	.sdata      start:0x80196050 end:0x80196054
+	.sdata      start:0x80196050 end:0x80196054 align:4
 
 toshi/TTask.cpp:
 	.vmtext     start:0x7F2965EC end:0x7F296B00
@@ -2821,7 +2821,7 @@ toshi/TTSF.cpp:
 	.vmtext     start:0x7F297934 end:0x7F298148
 	.rodata     start:0x800AE484 end:0x800AE490
 	.sdata      start:0x80196060 end:0x80196068
-	.sdata2     start:0x80198518 end:0x80198520
+	.sdata2     start:0x80198518 end:0x80198520 align:4
 
 game/Unk7F298148.cpp:
 	.vmtext     start:0x7F298148 end:0x7F298260
@@ -3053,7 +3053,7 @@ toshi/TInputInterface.cpp:
 	.dtors      start:0x7F315A50 end:0x7F315A54
 	.rodata     start:0x800B04B8 end:0x800B05B8
 	.bss        start:0x801334A0 end:0x801334D0
-	.sdata      start:0x801960E8 end:0x801960EC
+	.sdata      start:0x801960E8 end:0x801960EC align:4
 
 toshi/TInputGCDeviceController.cpp:
 	.vmtext     start:0x7F2AAF18 end:0x7F2ABC10

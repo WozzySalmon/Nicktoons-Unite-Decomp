@@ -5,11 +5,10 @@
 
 // The world material (0x5C bytes), as in OpenBarnyard; the same code as
 // AStaticInstanceMaterial (include/game/AStaticInstanceMaterial.h), with a
-// constructor. The new
-// functions keep their addresses' names (the names are OpenBarnyard's).
-// Both Create functions are inline, emitted after the shader's inline
-// functions in the order of their definitions below. The code is in
-// src/game/AWorldShader.cpp.
+// constructor. The new functions keep their addresses' names (the names
+// are OpenBarnyard's). Both Create functions are inline, emitted after the
+// shader's inline functions in the order of their definitions below. The
+// code is in src/game/AWorldShader.cpp.
 class AWorldMaterial : public TMaterial {
     TDECLARE_CLASS();
 

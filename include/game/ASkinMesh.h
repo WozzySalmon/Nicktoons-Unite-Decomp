@@ -1,5 +1,5 @@
-#ifndef GAME_ASkinMESH_H
-#define GAME_ASkinMESH_H
+#ifndef GAME_ASKINMESH_H
+#define GAME_ASKINMESH_H
 
 #include "toshi/TMesh.h"
 

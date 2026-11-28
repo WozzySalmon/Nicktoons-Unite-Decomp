@@ -1,5 +1,5 @@
-#ifndef GAME_ASkinMATERIAL_H
-#define GAME_ASkinMATERIAL_H
+#ifndef GAME_ASKINMATERIAL_H
+#define GAME_ASKINMATERIAL_H
 
 #include "toshi/TMaterial.h"
 

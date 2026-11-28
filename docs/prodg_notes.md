@@ -902,8 +902,10 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     says otherwise, and doesn't make an object for a gap smaller than
     that alignment: the 4 bytes at 0x801957DC, before this unit's word at
     0x801957E0, were dropped and every later `.sdata` address moved down
-    by 4. `align:4` on the unit's `.sdata` line fixes it; any 4-byte
-    `.sdata` range that starts on an 8-byte boundary after a gap needs it.
+    by 4. `align:4` on the unit's `.sdata` line fixes it. Every `.sdata`
+    and `.sdata2` range of 4-byte words that starts on an 8-byte boundary
+    with unsplit data before it now has it, so that a gap left there
+    later by another unit's split isn't dropped; give it to new ones too.
 - `game/ASkinShader.cpp` (was `game/Unk7F0484D0.cpp`) has its real
   source and is NonMatching: the code of `game/AFXShader.cpp` (the shader
   has two more pure slots, the material one more word), with the same

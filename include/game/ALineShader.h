@@ -13,9 +13,15 @@ class TVector3;
 // from them in another unit (ALineShaderHAL, ALineMaterialHAL,
 // ALineMeshHAL), so all three have constructors here. The file defines the
 // shader first: the vtables come out in the reverse order. The own
-// functions keep their addresses' names (the names are OpenBarnyard's); only
-// FlushLines isn't pure here (it does nothing), and AddLines is. The code is
-// in src/game/ALineShader.cpp.
+// functions keep their addresses' names (the names are OpenBarnyard's).
+// Unlike OpenBarnyard's, FlushLines isn't pure (it does nothing) and
+// AddLines is. The code is in src/game/ALineShader.cpp.
+//
+// The platform shader's slot after FlushLines does nothing, the next one
+// draws one line from four arguments (AddLineDirect), and the last does
+// nothing. So AddLineDirect is second here, not first as in OpenBarnyard;
+// which of the other two is AddLines and which AddTriangle, and their
+// arguments, are OpenBarnyard's guesses (nothing else calls them).
 class ALineShader : public TShader, public TSingleton<ALineShader> {
     TDECLARE_CLASS();
 
@@ -30,10 +36,10 @@ public:
     // Draws and clears the lines (inline: emitted after the static
     // initialiser, before the mesh's Render).
     virtual void FlushLines() __asm__("fn_7F04CB34");
-    virtual void AddLineDirect(const TVector3 &a_rcStart, const TVector3 &a_rcEnd, TUINT32 a_uiStartColour,
-                               TUINT32 a_uiEndColour) = 0;
     virtual void AddLines(const TVector3 *a_pStarts, const TVector3 *a_pEnds, const TUINT32 *a_pStartColours,
                           const TUINT32 *a_pEndColours, TINT a_iNumLines) = 0;
+    virtual void AddLineDirect(const TVector3 &a_rcStart, const TVector3 &a_rcEnd, TUINT32 a_uiStartColour,
+                               TUINT32 a_uiEndColour) = 0;
     virtual void AddTriangle(const TVector3 *a_pVertices, TUINT32 a_uiColour) = 0;
 };
 
