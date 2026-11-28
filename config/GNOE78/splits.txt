@@ -2433,10 +2433,12 @@ game/Unk7F25E5D8.cpp:
 	.ctors      start:0x7F3150BC end:0x7F3150C0
 	.dtors      start:0x7F315968 end:0x7F31596C
 
-game/Unk7F25FB18.cpp:
+toshi/TGUIAudioContext.cpp:
 	.vmtext     start:0x7F25FB18 end:0x7F25FC98
 	.ctors      start:0x7F3150C0 end:0x7F3150C4
 	.dtors      start:0x7F31596C end:0x7F315970
+	.rodata     start:0x800AA818 end:0x800AA870
+	.bss        start:0x8012DD4C end:0x8012DD7C
 
 game/Unk7F25FC98.cpp:
 	.vmtext     start:0x7F25FC98 end:0x7F261408
@@ -2478,20 +2480,24 @@ game/Unk7F26546C.cpp:
 	.ctors      start:0x7F3150E0 end:0x7F3150E4
 	.dtors      start:0x7F31598C end:0x7F315990
 
-game/Unk7F268718.cpp:
+toshi/TGUISoundFactory.cpp:
 	.vmtext     start:0x7F268718 end:0x7F268898
 	.ctors      start:0x7F3150E4 end:0x7F3150E8
 	.dtors      start:0x7F315990 end:0x7F315994
+	.rodata     start:0x800AB388 end:0x800AB3F0
+	.bss        start:0x8012E0F4 end:0x8012E124
 
 game/Unk7F268898.cpp:
 	.vmtext     start:0x7F268898 end:0x7F26D1D4
 	.ctors      start:0x7F3150E8 end:0x7F3150EC
 	.dtors      start:0x7F315994 end:0x7F315998
 
-game/Unk7F26D1D4.cpp:
+toshi/TGUITextureFactory.cpp:
 	.vmtext     start:0x7F26D1D4 end:0x7F26D354
 	.ctors      start:0x7F3150EC end:0x7F3150F0
 	.dtors      start:0x7F315998 end:0x7F31599C
+	.rodata     start:0x800AB6D0 end:0x800AB768
+	.bss        start:0x8012E1E4 end:0x8012E214
 
 game/Unk7F26D354.cpp:
 	.vmtext     start:0x7F26D354 end:0x7F26D928

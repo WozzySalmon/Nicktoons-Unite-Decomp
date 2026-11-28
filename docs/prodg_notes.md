@@ -659,3 +659,8 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
 - `toshi/TInputGCInterface.cpp` (0x7F2ABC10-0x7F2ABEBC, was
   `game/Unk7F2ABC10.cpp`) is linked: it makes and initialises one pad per
   port, and its Deinitialise returns ReleaseAllDevices's result.
+- `toshi/TGUIAudioContext.cpp`, `TGUISoundFactory.cpp` and
+  `TGUITextureFactory.cpp` (were `game/Unk7F25FB18.cpp`,
+  `game/Unk7F268718.cpp`, `game/Unk7F26D1D4.cpp`) are linked: TGUI's
+  abstract factories, as in OpenBarnyard (`Toshi/Source/TGUI`, whose
+  comments cite this game's PS2 version, `$NicktoonsPS2`).
