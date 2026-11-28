@@ -11,7 +11,8 @@ class TInputDevice;
 
 // Toshi's input system (OpenBarnyard's TInputInterface.h). TInputInterface
 // (0x34 bytes) keeps the devices and the event emitters; the code is in
-// src/game/Unk7F2AA514.cpp (not decompiled yet).
+// src/toshi/TInputInterface.cpp. It has no inline member functions: GCC
+// would write a copy of each one TInputInterface.cpp uses.
 class TInputInterface : public TObject, public TSingleton<TInputInterface> {
     TDECLARE_CLASS();
 
@@ -27,9 +28,14 @@ public:
     // One input event (0x24 bytes).
     class InputEvent {
     public:
-        InputEvent(TInputDevice *a_pDevice, TINT a_iDoodad, EVENT_TYPE a_eEventType) __asm__("fn_7F2AA548");
+        InputEvent(TInputDevice *a_pDevice, TINT a_iDoodad, EVENT_TYPE a_eEventType);
         InputEvent(TInputDevice *a_pDevice, TINT a_iDoodad, EVENT_TYPE a_eEventType, TFLOAT a_fMagnitude1,
-                   TFLOAT a_fMagnitude2) __asm__("fn_7F2AA570");
+                   TFLOAT a_fMagnitude2);
+
+        TINT GetMagnitudeInt(TINT a_iAxis) const;
+        TFLOAT GetMagnitudeFloat(TINT a_iAxis) const;
+        TBOOL StartRepeat(TFLOAT a_fFirstRepeatTime, TFLOAT a_fRepeatTime) const;
+        TBOOL StartRepeat() const;
 
         TINT m_iDoodad;            // 0x00
         EVENT_TYPE m_eEventType;   // 0x04
@@ -51,15 +57,34 @@ public:
     };
 
     struct DeviceStatusEvent {
+        DeviceStatusEvent(TInputDevice *a_pDevice, DEVICESTATUS a_eStatus);
+
         TInputDevice *pDevice; // 0x0
         DEVICESTATUS eStatus;  // 0x4
     };
 
     typedef TEmitter<TInputInterface, DeviceStatusEvent> DeviceStatusEmitter;
 
-    TBOOL m_bIsExclusiveMode;              // 0x08
-    TNodeList<TInputDevice> m_DeviceList;  // 0x0C
-    EventEmitter m_InputEventEmitter;      // 0x1C
+    TInputInterface();
+    virtual ~TInputInterface() = 0;
+
+    virtual TBOOL Initialise() = 0;
+    virtual TBOOL Deinitialise() = 0;
+    virtual TBOOL AcquireAll();
+    virtual TBOOL UnacquireAll();
+    virtual TBOOL FlushAll();
+    virtual void SetExclusiveMode(TBOOL a_bIsExclusive);
+    virtual TBOOL GetExclusiveMode() const;
+    virtual TINT ProcessEvents(TFLOAT a_fDeltaTime);
+    virtual void StopAllRepeats();
+
+    void AddDevice(TInputDevice *a_pDevice);
+    TBOOL ReleaseAllDevices();
+    TInputDevice *GetDeviceByIndex(const TClass *a_pClass, TUINT a_uiIndex);
+
+    TBOOL m_bIsExclusiveMode;                  // 0x08
+    TNodeList<TInputDevice> m_DeviceList;      // 0x0C
+    EventEmitter m_InputEventEmitter;          // 0x1C
     DeviceStatusEmitter m_DeviceStatusEmitter; // 0x28
 };
 
@@ -107,6 +132,7 @@ public:
     virtual TBOOL IsEnabled() const = 0;
     virtual void ThrowRepeatEvent(EventEmitter &a_rEmitter, RepeatInfo *a_pRepeatInfo, TFLOAT a_fDeltaTime);
 
+    TBOOL IsAcquired() const { return m_bIsAcquired; }
     void SetInputInterface(TInputInterface *a_pInterface);
 
 protected:

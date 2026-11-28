@@ -2974,10 +2974,13 @@ toshi/TInputDeviceMouse.cpp:
 	.rodata     start:0x800B0320 end:0x800B04B8
 	.bss        start:0x80133470 end:0x801334A0
 
-game/Unk7F2AA514.cpp:
+toshi/TInputInterface.cpp:
 	.vmtext     start:0x7F2AA514 end:0x7F2AAF18
 	.ctors      start:0x7F3151C8 end:0x7F3151CC
 	.dtors      start:0x7F315A50 end:0x7F315A54
+	.rodata     start:0x800B04B8 end:0x800B05B8
+	.bss        start:0x801334A0 end:0x801334D0
+	.sdata      start:0x801960E8 end:0x801960EC
 
 game/Unk7F2AAF18.cpp:
 	.vmtext     start:0x7F2AAF18 end:0x7F2ABC10

@@ -25,6 +25,7 @@ public:
         void Remove() { m_pList->Remove(static_cast<T *>(this)); }
         void SetList(TNodeList *a_pList) { m_pList = a_pList; }
         TNodeList *GetList() const { return m_pList; }
+        TBOOL IsLinked() const { return m_pList != TNULL; }
 
         TNodeList *m_pList; // 0x0
         T *m_pNext;         // 0x4
@@ -73,12 +74,16 @@ public:
         m_iCount++;
     }
 
+    // m_pNext is reset through the node itself (TNode &), m_pPrev through T:
+    // with the node not at the start of T, the original's store of m_pNext
+    // uses the node's address (TInputInterface::ReleaseAllDevices).
     T *Remove(T *a_pNode)
     {
+        TNode &rNode = *a_pNode;
         a_pNode->SetList(TNULL);
         a_pNode->m_pPrev->m_pNext = a_pNode->m_pNext;
         a_pNode->m_pNext->m_pPrev = a_pNode->m_pPrev;
-        a_pNode->m_pNext = a_pNode;
+        rNode.m_pNext = a_pNode;
         a_pNode->m_pPrev = a_pNode;
         m_iCount--;
         return a_pNode;

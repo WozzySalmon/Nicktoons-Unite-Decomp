@@ -597,3 +597,24 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     written `!(x > 0.0f)`; UpdateVirtualButtons with every float test
     negated (`!(afX[i] >= -0.75f)`) and the d-pad pair copied as two words
     (a float copy gives `lfs`/`stfs`).
+- `toshi/TInputInterface.cpp` (0x7F2AA514-0x7F2AAF18, was
+  `game/Unk7F2AA514.cpp`) is linked. Found there:
+  - A `TNodeList` loop that tests the pointers once before the loop and
+    then at the end (no `li 1 / li 0` value) compares two iterators as
+    pointers: `(T *)it != end`, with `end` a named iterator. Through
+    `Iterator::operator!=` (a TBOOL) GCC jumps to a test at the end, which
+    is what TKernelInterface::FindInterface has.
+  - Two loops that are each in their own block share their stack slots,
+    the second's swapped (GCC hands back the last freed slot first); two
+    loops in one block get four slots.
+  - `bResult &= it->Acquire()` with C++ bools (OpenBarnyard) is
+    `(bResult != TFALSE) & (it->Acquire() != TFALSE)` here: both values
+    tested, then `and`.
+  - `TNodeList::Remove` resets the node's `m_pNext` through a `TNode &`
+    and its `m_pPrev` through the `T *`: with the node at 4 in T
+    (TInputDevice), the original's `lwzu` and store order need it. The
+    other users (TMemory, TKernelInterface, TTextureFactory) are
+    unchanged.
+  - `ReleaseAllDevices` has three iterators: the current one (set to TNULL
+    first, a dead store the original keeps), the end, and the next, which
+    the loop body advances first.
