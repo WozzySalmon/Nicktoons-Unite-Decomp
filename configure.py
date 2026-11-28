@@ -223,7 +223,8 @@ config.custom_build_steps = {
 }
 
 # Use for any additional files that should cause a re-configure when modified
-config.reconfig_deps = []
+# configure.py reads class_stubs.txt to list the stub units.
+config.reconfig_deps = [Path("config/GNOE78/class_stubs.txt")]
 
 # Optional numeric ID for decomp.me preset
 # Can be overridden in libraries or objects

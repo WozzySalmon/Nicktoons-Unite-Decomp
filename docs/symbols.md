@@ -1,5 +1,9 @@
 # `symbols.txt`
 
+> From [dtk-template](https://github.com/encounter/dtk-template), unchanged apart from this note
+> and its links. Options it marks as Metrowerks-only (`mwcc`/`mwld`) don't apply to this
+> game's own code, which is built with SN ProDG.
+
 This file contains all symbols for a module, one per line.
 
 Example line:

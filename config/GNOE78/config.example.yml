@@ -1,3 +1,5 @@
+# dtk-template's reference of every config.yml option, unchanged. GAMEID stands for
+# the game ID (GNOE78 here); the CodeWarrior settings don't apply to ProDG code.
 # NOTE: All paths in this file can utilize decomp-toolkit's VFS (virtual file system).
 # This allows you to directly reference files inside of containers (disc images, .arc, etc.).
 # Files compressed with Yaz0 (SZS), Yay0 (SZP) are automatically decompressed.

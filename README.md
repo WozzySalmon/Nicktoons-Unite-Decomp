@@ -18,15 +18,18 @@ No game files are included. You need your own copy of the game.
 
 - The build splits the game into objects, relinks them with the original SN
   linker, and both `main.dol` and `vmtext.bin` come out byte-identical.
-- Source files so far:
-  - `src/game/AApplication.cpp`: 30 of its 50 functions match, verified in
-    objdiff's strict mode (every call and data target checked). The other 20
-    are template instances whose element types are only known from other files.
-  - `src/toshi/TString.cpp` (Toshi's strings): 38 of the 42 `TString8` functions
-    match. The 16-bit string and mutex code in the same unit isn't started.
-  - `src/game/Unk7F2847A4.cpp`: the first unit linked from source (`Matching`),
-    with its data. It registers 23 pooled strings.
-  Everything else is still built from the original bytes.
+- Most of the work so far is in the Toshi engine (`src/toshi/`): about 80% of
+  its code matches, and 42 of its 55 files are linked from source. The game
+  code (`src/game/`) is at about 5%, with 8 files linked.
+- Units marked `Matching` in `configure.py` are linked from source, with their
+  data; every other unit is still linked from the original bytes. Functions
+  count as matching only in objdiff's strict mode (every call and data target
+  checked).
+- About 480 game units register a Toshi class. Each has a generated stub
+  source with only that registration (`config/GNOE78/class_stubs.txt`,
+  `tools/gen_class_stubs.py`), replaced by real source when it is decompiled.
+- `ninja` prints the current numbers at the end of every build, and
+  `build/GNOE78/progress.html` shows them per function.
 - The disc has no symbol map. Function names come from Ghidra's analysis
   (`fn_ADDRESS`) until they are named by hand.
 - Scope: the game and its Toshi engine. Nintendo's SDK and the middleware
@@ -96,7 +99,8 @@ frames. It needs `dolphin-emu-nogui` on `PATH`.
 
 - `build/GNOE78/asm/` has the disassembly of every object.
 - `config/GNOE78/splits.txt` assigns address ranges to source files, and
-  `config/GNOE78/symbols.txt` names symbols.
+  `config/GNOE78/symbols.txt` names symbols. `docs/splits.md` and
+  `docs/symbols.md` describe both formats.
 - Add a file to `configure.py` as `Object(NonMatching, "path.cpp")` inside a
   `GameLib(...)`, and switch it to `Matching` once the whole object matches.
 - `objdiff.json` is generated for [objdiff](https://github.com/encounter/objdiff).
@@ -109,7 +113,8 @@ frames. It needs `dolphin-emu-nogui` on `PATH`.
   [GameCube Loader](https://github.com/Cuyler36/Ghidra-GameCube-Loader) and run
   `tools/ghidra/AddVmtext.java` to add `vmtext.bin`. `tools/ghidra/ExportDtkSymbols.java`
   exports Ghidra's functions in `symbols.txt` format.
-- See `docs/compiler.md` for what is known about the compiler.
+- See `docs/compiler.md` for what is known about the compiler, and
+  `docs/prodg_notes.md` for its code generation rules and per-unit findings.
 
 ## License
 

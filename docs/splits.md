@@ -1,5 +1,9 @@
 # `splits.txt`
 
+> From [dtk-template](https://github.com/encounter/dtk-template), unchanged apart from this note
+> and its links. Options it marks as Metrowerks-only (`mwcc`/`mwld`) don't apply to this
+> game's own code, which is built with SN ProDG.
+
 This file contains file splits for a module.
 
 Example:
@@ -45,7 +49,7 @@ path/to/file.cpp: [file attributes]
 
 ### File attributes
 
-- `comment:` Overrides the `mw_comment_version` setting in [`config.yml`](/config/GAMEID/config.example.yml) for this file. See [Comment section](comment_section.md).
+- `comment:` Overrides the `mw_comment_version` setting in [`config.yml`](/config/GNOE78/config.example.yml) for this file. See [Comment section](comment_section.md).
   - `comment:0` is used to disable `.comment` section generation for a file that wasn't compiled with `mwcc`.  
   Example: `TRK_MINNOW_DOLPHIN/ppc/Export/targsupp.s: comment:0`  
   This file was assembled and only contains label symbols. Generating a `.comment` section for it will crash `mwld`.
