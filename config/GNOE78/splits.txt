@@ -2967,10 +2967,12 @@ game/Unk7F2A92EC.cpp:
 	.ctors      start:0x7F3151C0 end:0x7F3151C4
 	.dtors      start:0x7F315A48 end:0x7F315A4C
 
-game/Unk7F2AA200.cpp:
+toshi/TInputDeviceMouse.cpp:
 	.vmtext     start:0x7F2AA200 end:0x7F2AA514
 	.ctors      start:0x7F3151C4 end:0x7F3151C8
 	.dtors      start:0x7F315A4C end:0x7F315A50
+	.rodata     start:0x800B0320 end:0x800B04B8
+	.bss        start:0x80133470 end:0x801334A0
 
 game/Unk7F2AA514.cpp:
 	.vmtext     start:0x7F2AA514 end:0x7F2AAF18
