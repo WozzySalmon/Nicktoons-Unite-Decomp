@@ -691,3 +691,8 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   `PPropertyReader` (`fn_7F288658`) and deletes them; `Save` does nothing.
   The two strings `"texture"` and `"allow_transparent"` are
   `TPString8Static`s that nothing uses.
+- `game/AParticleTest.cpp` (0x7F238528-0x7F238680, was `game/Unk7F238528.cpp`)
+  is linked: a small abstract TObject (a setter of the int at 0x4, a pure
+  slot and an inline getter returning 0.0f), names unknown. Its `.rodata`
+  has no `"bad_alloc"`: the unit doesn't include `<new>` (its class is
+  NORUNTIME, so no placement new is needed).

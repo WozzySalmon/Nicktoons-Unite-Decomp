@@ -355,6 +355,7 @@ config.libs = [
             Object(Matching, "game/ARandom.cpp"),
             Object(Matching, "game/ANavigatingComponent.cpp"),
             Object(Matching, "game/AParticleEmitStrategy.cpp"),
+            Object(Matching, "game/AParticleTest.cpp"),
             Object(Matching, "game/Unk7F2847A4.cpp"),
             Object(Matching, "game/Unk7F28E5DC.cpp"),
             Object(Matching, "game/Unk7F298148.cpp"),
