@@ -36,4 +36,13 @@ public:
     void *m_pOwner;                         // 0x8
 };
 
+// A typed emitter (OpenJPOG's TEmitter): only inline wrappers.
+template <class Owner, class Data>
+class TEmitter : public TGenericEmitter {
+public:
+    TEmitter(Owner *a_pOwner) : TGenericEmitter(a_pOwner) {}
+
+    void Throw(const Data &a_rData) { TGenericEmitter::Throw((void *)&a_rData); }
+};
+
 #endif

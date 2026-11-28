@@ -2952,11 +2952,15 @@ toshi/TInputDevice.cpp:
 	.vmtext     start:0x7F2A7F80 end:0x7F2A872C
 	.ctors      start:0x7F3151B8 end:0x7F3151BC
 	.dtors      start:0x7F315A40 end:0x7F315A44
+	.rodata     start:0x800AF878 end:0x800AF958
+	.bss        start:0x801333E0 end:0x80133410
 
-game/Unk7F2A872C.cpp:
+toshi/TInputDeviceController.cpp:
 	.vmtext     start:0x7F2A872C end:0x7F2A92EC
 	.ctors      start:0x7F3151BC end:0x7F3151C0
 	.dtors      start:0x7F315A44 end:0x7F315A48
+	.rodata     start:0x800AF958 end:0x800AFCC8
+	.bss        start:0x80133410 end:0x80133440
 
 game/Unk7F2A92EC.cpp:
 	.vmtext     start:0x7F2A92EC end:0x7F2AA200

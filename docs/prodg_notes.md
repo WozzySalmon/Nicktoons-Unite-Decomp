@@ -566,3 +566,34 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   - A name test that keeps its 0/1 value (then `== TTRUE`) is an inline
     member `len == n ? Compare(...) == 0 : TFALSE` (`&&` gives other code),
     and the length comes from `String8Length` before the stored length is read.
+- `toshi/Unk7F2A7E70.cpp` (0x7F2A7E70-0x7F2A7F80), `toshi/TInputDevice.cpp`
+  and `toshi/TInputDeviceController.cpp` (to 0x7F2A92EC) were
+  `game/Unk7F2A7E70.cpp` and `game/Unk7F2A872C.cpp`. The first is an
+  unknown class with no TClass (ATerrainSection's member at 0xC), linked;
+  its `.rodata` and `.bss` come only from removed functions. The input
+  classes are OpenBarnyard's (`include/toshi/TInputInterface.h`,
+  `TInputDeviceController.h`); the emitters are OpenJPOG's
+  `TEmitter<Owner, Data>` (`include/toshi/TEvent.h`), which the mangled
+  names show. Not linked yet: TInputDevice's StartRepeat and StopRepeat, and
+  the controller's ProcessVirtualButtons. Found there:
+  - `TArray` (`include/toshi/TArray.h`): the constructor stores the count,
+    then the grow size, then the capacity; `Resize` tests the zero size
+    first; `Clear` compares a variable zero (`if (iZero >
+    m_iNumAllocElements)`), and the zero `Resize` takes is stored to the
+    stack because `Min` takes it by reference.
+  - StartRepeat/StopRepeat's iterator loop: the original builds `Begin()`'s
+    iterator in one stack slot (0x10) in both branches of the empty test
+    (zeroed, then set), copies it into the loop variable (0x8), and builds
+    `End()` in a zeroed local (0x18) copied into 0x10 for the compare (the
+    loop optimiser moves that out of the loop). The forms tried (`Begin()`
+    as `?:`, as two returns, through `End()` and a helper, an iterator
+    built from the array, `!=` by value) give other slots.
+  - A loop counts down (`subic.`; GCC reverses it) only when its counter
+    has at most one other use: ProcessVirtualButtons is the original's
+    but for the order of two setup instructions with the doodad as its own
+    variable (incremented at the end of the body); with the doodad as
+    `VIRTBTN_STICK_LEFT_UP + i` the loop counts up.
+  - ProcessRepeats matched with the not-down branch first, the float tests
+    written `!(x > 0.0f)`; UpdateVirtualButtons with every float test
+    negated (`!(afX[i] >= -0.75f)`) and the d-pad pair copied as two words
+    (a float copy gives `lfs`/`stfs`).

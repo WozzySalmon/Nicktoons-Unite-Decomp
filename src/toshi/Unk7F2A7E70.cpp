@@ -40,10 +40,11 @@ void TUnk7F2A7E70::Reset()
 // The original has functions here that nothing calls, so the linker left
 // them out; their float constants are still in .rodata (TSTRIPPED in
 // include/toshi/Defines.h). What they did is unknown: these only use the
-// same constants in the same order (0x800AF850 is the double 1/128).
+// same constants in the same order (0.0f and 1.0f, then the int-to-float
+// double, 8-aligned, and six floats).
 TSTRIPPED TFLOAT TUnk7F2A7E70_Stripped1(TFLOAT a_fValue)
 {
-    return a_fValue * 0.0078125;
+    return a_fValue > 0.0f ? 1.0f : a_fValue;
 }
 
 TSTRIPPED void TUnk7F2A7E70_Stripped2(TFLOAT *a_pOut, TINT a_iValue)
@@ -57,8 +58,8 @@ TSTRIPPED void TUnk7F2A7E70_Stripped2(TFLOAT *a_pOut, TINT a_iValue)
     a_pOut[6] = 0.5f;
 }
 
-// The unit's 0x80 bytes of .bss (0x80133360) are used by no code in the game,
-// so they belong to a removed function too.
+// The 0x80 bytes of .bss at 0x80133360 are used by no code in the game; as
+// this file has removed functions, they are guessed to be one's static.
 TSTRIPPED TUINT8 *TUnk7F2A7E70_Stripped3()
 {
     static TUINT8 s_aUnk[0x80];

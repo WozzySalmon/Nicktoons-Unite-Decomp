@@ -28,6 +28,8 @@ public:
     class InputEvent {
     public:
         InputEvent(TInputDevice *a_pDevice, TINT a_iDoodad, EVENT_TYPE a_eEventType) __asm__("fn_7F2AA548");
+        InputEvent(TInputDevice *a_pDevice, TINT a_iDoodad, EVENT_TYPE a_eEventType, TFLOAT a_fMagnitude1,
+                   TFLOAT a_fMagnitude2) __asm__("fn_7F2AA570");
 
         TINT m_iDoodad;            // 0x00
         EVENT_TYPE m_eEventType;   // 0x04
@@ -41,17 +43,24 @@ public:
         } m_Magnitude; // 0x1C
     };
 
-    class EventEmitter : public TGenericEmitter {
-    public:
-        EventEmitter(TInputInterface *a_pOwner) : TGenericEmitter(a_pOwner) {}
+    typedef TEmitter<TInputInterface, InputEvent> EventEmitter;
 
-        void Throw(const InputEvent &a_rEvent) { TGenericEmitter::Throw((void *)&a_rEvent); }
+    enum DEVICESTATUS {
+        DEVICESTATUS_CONNECTED,
+        DEVICESTATUS_DISCONNECTED
     };
+
+    struct DeviceStatusEvent {
+        TInputDevice *pDevice; // 0x0
+        DEVICESTATUS eStatus;  // 0x4
+    };
+
+    typedef TEmitter<TInputInterface, DeviceStatusEvent> DeviceStatusEmitter;
 
     TBOOL m_bIsExclusiveMode;              // 0x08
     TNodeList<TInputDevice> m_DeviceList;  // 0x0C
     EventEmitter m_InputEventEmitter;      // 0x1C
-    TGenericEmitter m_DeviceStatusEmitter; // 0x28
+    DeviceStatusEmitter m_DeviceStatusEmitter; // 0x28
 };
 
 // The base of the input devices (0x40 bytes), as in OpenBarnyard without

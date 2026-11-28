@@ -415,6 +415,7 @@ config.libs = [
             Object(Matching, "toshi/TVertexPoolResourceInterface.cpp"),
             Object(Matching, "toshi/Unk7F2A7E70.cpp"),
             Object(NonMatching, "toshi/TInputDevice.cpp"),
+            Object(NonMatching, "toshi/TInputDeviceController.cpp"),
             Object(NonMatching, "toshi/TSkeleton.cpp"),
             Object(NonMatching, "toshi/TString.cpp"),
             Object(Matching, "toshi/TStringManager.cpp"),
