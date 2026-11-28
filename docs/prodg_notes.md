@@ -873,3 +873,7 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   linker, but its `0.5f` (OpenBarnyard's `m_Unk2`) stayed between the
   strings and the vtables, so it is `TSTRIPPED`. The mesh's `OnDestroy`
   doesn't call `TMesh::OnDestroy`.
+- `game/ANTWorldShader.cpp` (was `game/Unk7F0511F0.cpp`) is linked: the
+  code of `game/AGrassShader.cpp` (the same `0.5f` of a stripped
+  constructor), except that the mesh's `OnDestroy` calls `TMesh`'s, as in
+  `game/AStaticInstanceShader.cpp`.

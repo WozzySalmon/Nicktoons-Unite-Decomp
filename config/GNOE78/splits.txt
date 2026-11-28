@@ -363,10 +363,13 @@ game/Unk7F04F9F8.cpp:
 	.ctors      start:0x7F314A24 end:0x7F314A28
 	.dtors      start:0x7F315314 end:0x7F315318
 
-game/Unk7F0511F0.cpp:
+game/ANTWorldShader.cpp:
 	.vmtext     start:0x7F0511F0 end:0x7F051598
 	.ctors      start:0x7F314A28 end:0x7F314A2C
 	.dtors      start:0x7F315318 end:0x7F31531C
+	.rodata     start:0x8004E428 end:0x8004E638
+	.bss        start:0x8010D8D0 end:0x8010D960
+	.sdata      start:0x80195828 end:0x8019582C
 
 game/Unk7F051598.cpp:
 	.vmtext     start:0x7F051598 end:0x7F053798

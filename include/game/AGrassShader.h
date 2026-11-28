@@ -12,9 +12,10 @@ class AGrassMesh;
 // stores its vtable, its material's or its mesh's, and the file defines the
 // shader first (the vtables come out in the reverse order). The linker
 // removed the shader's constructor (nothing calls it), but its 0.5f stayed
-// in .rodata, so it is TSTRIPPED (include/toshi/Defines.h). Its own functions are inline,
-// emitted after the static initialiser in the order of their definitions
-// below, and keep their addresses' names (the names are OpenBarnyard's). The code is in src/game/AGrassShader.cpp.
+// in .rodata, so it is TSTRIPPED (include/toshi/Defines.h). Its own
+// functions are inline, emitted after the static initialiser in the order
+// of their definitions below, and keep their addresses' names (the names
+// are OpenBarnyard's). The code is in src/game/AGrassShader.cpp.
 class AGrassShader : public TShader, public TSingleton<AGrassShader> {
     TDECLARE_CLASS();
 
