@@ -1,0 +1,142 @@
+#ifndef TOSHI_TARRAY_H
+#define TOSHI_TARRAY_H
+
+#include "toshi/TMemory.h"
+
+// Toshi's growable array (0x10 bytes), as in OpenBarnyard's TGenericArray.
+// Unlike OpenBarnyard's, the data comes from TMalloc and is copied one
+// element at a time, and the iterator's ++ ends at index -1.
+template <class T>
+class TArray {
+public:
+    class Iterator {
+    public:
+        Iterator() : m_iIndex(0), m_poArray(TNULL) {}
+
+        T *operator->() const { return &m_poArray->m_pData[m_iIndex]; }
+        T &operator*() const { return m_poArray->m_pData[m_iIndex]; }
+
+        TBOOL operator!=(const Iterator &a_rIt) const { return m_iIndex != a_rIt.m_iIndex; }
+
+        Iterator &operator++()
+        {
+            m_iIndex++;
+            if (m_iIndex >= m_poArray->m_iNumElements || m_iIndex == 0)
+                m_iIndex = -1;
+            return *this;
+        }
+
+        TINT m_iIndex;      // 0x0
+        TArray *m_poArray;  // 0x4
+    };
+
+    TArray(TINT a_iGrowSize, TINT a_iSize)
+    {
+        m_iNumElements = 0;
+        m_iGrowSize = a_iGrowSize;
+        m_iNumAllocElements = a_iSize;
+        if (m_iNumAllocElements > 0)
+            m_pData = (T *)TMalloc(m_iNumAllocElements * sizeof(T), TNULL, TNULL, -1);
+        else
+            m_pData = TNULL;
+    }
+
+    ~TArray()
+    {
+        if (m_pData)
+            TFree(m_pData);
+    }
+
+    Iterator Begin()
+    {
+        Iterator it;
+        it.m_iIndex = (m_iNumElements == 0) ? -1 : 0;
+        it.m_poArray = this;
+        return it;
+    }
+
+    Iterator End()
+    {
+        Iterator it;
+        it.m_iIndex = -1;
+        it.m_poArray = this;
+        return it;
+    }
+
+    TINT Size() const { return m_iNumElements; }
+
+    T &operator[](TINT a_iIndex) { return m_pData[a_iIndex]; }
+
+    T &Pop() { return m_pData[--m_iNumElements]; }
+
+    void Push(const T &a_rElement)
+    {
+        GrowBy(1);
+        m_pData[m_iNumElements++] = a_rElement;
+    }
+
+    void Clear()
+    {
+        TINT iZero = 0;
+        if (iZero > m_iNumAllocElements) {
+            Resize(iZero);
+        }
+        m_iNumElements = iZero;
+    }
+
+    void GrowBy(TINT a_iGrowBy)
+    {
+        if (m_iNumAllocElements < m_iNumElements + a_iGrowBy) {
+            Resize(TArrayMax(m_iNumAllocElements + m_iGrowSize, m_iNumElements + a_iGrowBy));
+        }
+    }
+
+    void FreeData()
+    {
+        if (m_pData)
+            TFree(m_pData);
+        m_pData = TNULL;
+        m_iNumAllocElements = 0;
+        m_iNumElements = 0;
+    }
+
+    void Resize(TINT a_iNewSize)
+    {
+        if (a_iNewSize == 0) {
+            FreeData();
+        } else {
+            T *pNewBuffer = (T *)TMalloc(a_iNewSize * sizeof(T), TNULL, TNULL, -1);
+            TINT iCopySize = TArrayMin(m_iNumElements, a_iNewSize);
+            for (TINT i = 0; i < iCopySize; i++)
+                pNewBuffer[i] = m_pData[i];
+            m_iNumAllocElements = a_iNewSize;
+            if (m_pData)
+                TFree(m_pData);
+            m_pData = pNewBuffer;
+        }
+    }
+
+    // TMath::Min and Max: the code takes the values through references.
+    static const TINT &TArrayMin(const TINT &a_rA, const TINT &a_rB)
+    {
+        const TINT *p = &a_rA;
+        if (!(a_rA <= a_rB))
+            p = &a_rB;
+        return *p;
+    }
+
+    static const TINT &TArrayMax(const TINT &a_rA, const TINT &a_rB)
+    {
+        const TINT *p = &a_rA;
+        if (!(a_rA >= a_rB))
+            p = &a_rB;
+        return *p;
+    }
+
+    TINT m_iGrowSize;         // 0x0
+    TINT m_iNumElements;      // 0x4
+    TINT m_iNumAllocElements; // 0x8
+    T *m_pData;               // 0xC
+};
+
+#endif
