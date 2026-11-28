@@ -18,8 +18,8 @@ public:
     virtual ~AParticleTest() {}
 
     // Reads the test's properties (here only keeps the affector). The
-    // affector (game/Unk7F22D138.cpp) passes itself, its "Test" block and
-    // the object it was created for (it keeps that at its 0x10).
+    // affector (include/game/AParticleAffector.h) passes itself, its "Test"
+    // block and the object it was created for (it keeps that at its 0x10).
     virtual void Create(AParticleAffector *a_pAffector, const PProperties *a_pProperties, void *a_pUnk)
         __asm__("fn_7F23854C");
     // Whether the particle passes the test.

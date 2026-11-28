@@ -1038,3 +1038,16 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   - AGameState's ProcessInput, Unk4 and ProcessCommand now take
     `const TInputInterface::InputEvent *` (the splash state reads the
     event type at 0x4).
+- `game/AParticleAffector.cpp` (was `game/Unk7F22D138.cpp`) is linked: the
+  abstract base of the particle affectors (Alpha, Attractor, Colour, Drag,
+  Gravity, Scale). Findings:
+  - The property types are TClass pointers in `.sdata`, in OpenBarnyard's
+    order (INT `lbl_80195FC8`, then UINT32, FLOAT, BOOL, TPSTRING8,
+    STRING16, STRING16A, LOCALEID, PROPS `lbl_80195FE8`). The plain-value
+    getters follow OpenBarnyard's order too (BOOL first: its
+    PPropertyValue getter stores a word, as TBOOL is an int here).
+  - fn_7F285B58 and fn_7F285BA8 both look a property up by name and type;
+    by the getters' order the first is the optional one. The affector's
+    "Test" block uses the second.
+  - The constructor's three stores (0x8, 0xC, 0x4) match with an
+    initialiser list; in the body, only two of the six orders do.
