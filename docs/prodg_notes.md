@@ -769,3 +769,19 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   `toshi/TMemory.h` (the game's operator new), or GCC calls
   `__builtin_new`. In both units GCC swaps two stores of the same zero
   register: `a = 0; b = 0;` comes out as b, then a.
+- `game/AWeaponGhostBaton.cpp`, `game/AWeaponGhostCutlass.cpp` and
+  `game/AWeaponGhostMace.cpp` (were `game/Unk7F192F74.cpp`,
+  `game/Unk7F19315C.cpp` and `game/Unk7F193C9C.cpp`) are linked: three
+  AWeaponGhostPhaseable subclasses whose constructor only passes the name
+  of a model, a file's static TPString8Static, to the base's constructor.
+  `static TPString8Static s __asm__("lbl_...") = "...";` builds it in
+  place (no copy). Their destructors are implicit: emitted after the
+  static initialiser, no vtable store. `include/game/AWeapon.h` and
+  `include/game/AWeaponGhostPhaseable.h` declare the bases only as far as
+  the subclasses need (both units are still the original's code). The
+  base's destructor is renamed `_._21AWeaponGhostPhaseable` in
+  `symbols.txt`: with an `__asm__` name on a virtual destructor, a derived
+  class's destructor fails to compile (CLAUDE.md). Mace's
+  `.rodata` has a stripped function's strings and a -1.0f between
+  `"bad_alloc"` and the vtable (`AWeaponGhostMace_StrippedStrings` gives
+  them; the `""` is the zero word before the first string).

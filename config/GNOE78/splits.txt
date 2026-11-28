@@ -1705,25 +1705,31 @@ game/Unk7F191D90.cpp:
 	.ctors      start:0x7F314E5C end:0x7F314E60
 	.dtors      start:0x7F31573C end:0x7F315740
 
-game/Unk7F192F74.cpp:
+game/AWeaponGhostBaton.cpp:
 	.vmtext     start:0x7F192F74 end:0x7F19315C
 	.ctors      start:0x7F314E60 end:0x7F314E64
 	.dtors      start:0x7F315740 end:0x7F315744
+	.rodata     start:0x8008D5E0 end:0x8008D688
+	.bss        start:0x8012BD3C end:0x8012BD78
 
-game/Unk7F19315C.cpp:
+game/AWeaponGhostCutlass.cpp:
 	.vmtext     start:0x7F19315C end:0x7F193344
 	.ctors      start:0x7F314E64 end:0x7F314E68
 	.dtors      start:0x7F315744 end:0x7F315748
+	.rodata     start:0x8008D688 end:0x8008D730
+	.bss        start:0x8012BD78 end:0x8012BDB4
 
 game/Unk7F193344.cpp:
 	.vmtext     start:0x7F193344 end:0x7F193C9C
 	.ctors      start:0x7F314E68 end:0x7F314E6C
 	.dtors      start:0x7F315748 end:0x7F31574C
 
-game/Unk7F193C9C.cpp:
+game/AWeaponGhostMace.cpp:
 	.vmtext     start:0x7F193C9C end:0x7F193E84
 	.ctors      start:0x7F314E6C end:0x7F314E70
 	.dtors      start:0x7F31574C end:0x7F315750
+	.rodata     start:0x8008D818 end:0x8008D928
+	.bss        start:0x8012BDE4 end:0x8012BE20
 
 game/Unk7F193E84.cpp:
 	.vmtext     start:0x7F193E84 end:0x7F19421C
