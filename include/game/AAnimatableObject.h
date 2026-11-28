@@ -3,6 +3,14 @@
 
 #include "toshi/TObject.h"
 #include "toshi/TPString8.h"
+// Not used here, but the units that include this header
+// (AAnimationBreakpointAnimation's, AAnimationBreakpointFrame's) have
+// TSkeleton.h's "[ERROR]" message, then TRenderName.h's "" (its copy of
+// the message is merged), right after their "bad_alloc": the original's
+// header includes both, in this order (an animated object has a skeleton
+// and a model).
+#include "toshi/TSkeleton.h"
+#include "toshi/TRenderName.h"
 
 // An object that plays animations (0x54 bytes), as in OpenBarnyard's
 // Animation/AAnimatableObject.h. Only declared as far as other units need:

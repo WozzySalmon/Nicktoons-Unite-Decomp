@@ -2,7 +2,8 @@
 // AAnimationBreakpointFrame (include/game/AAnimationBreakpointFrame.h).
 
 #include <new>
-#include "game/UnusedNameCheckStrings.h"
+// For the strings at the start of .rodata (see AAnimatableObject.h).
+#include "game/AAnimatableObject.h"
 #include "game/AAnimationBreakpointFrame.h"
 
 // The pooled string "Name" (a TPString8Initialiser table fills it in).

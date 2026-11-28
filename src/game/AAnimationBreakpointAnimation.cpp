@@ -2,9 +2,8 @@
 // AAnimationBreakpointAnimation (include/game/AAnimationBreakpointAnimation.h).
 
 #include <new>
-#include "game/UnusedNameCheckStrings.h"
-#include "game/AAnimationBreakpointAnimation.h"
 #include "game/AAnimatableObject.h"
+#include "game/AAnimationBreakpointAnimation.h"
 
 // Pooled strings (TPString8Initialiser tables fill them in).
 extern TPString8 g_strMode __asm__("lbl_80196CF0");

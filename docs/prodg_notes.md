@@ -798,11 +798,10 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   base's destructor is renamed `_._21AWeaponGhostPhaseable` in
   `symbols.txt`: with an `__asm__` name on a virtual destructor, a derived
   class's destructor fails to compile (CLAUDE.md). Mace's
-  `.rodata` has unused strings and a -1.0f between `"bad_alloc"` and the
-  vtable (`AWeaponGhostMace_StrippedStrings` gives them; the `""` is the
-  zero word before the first string). The `"[ERROR] %s is to long..."`
-  string also starts AAnimationBreakpointFrame's `.rodata`, so it is
-  likely a header's inline function.
+  `.rodata` has `include/toshi/TTextureFactory.h`'s unused strings between
+  `"bad_alloc"` and the vtable (TRenderName.h's `""` and message, then the
+  two HAL names), so the file includes it, and then a -1.0f, the constant
+  of a stripped function (`AWeaponGhostMace_StrippedConstant` stands in).
 - `game/AAnimationBreakpointDebug.cpp` and `game/AAnimationBreakpointFrame.cpp`
   (were `game/Unk7F025DE4.cpp` and `game/Unk7F02603C.cpp`) are linked:
   OpenBarnyard's AAnimationBreakpointDebug, and the same with a required
@@ -814,10 +813,11 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   with which flag is a guess). The property
   names are pooled strings in `.sbss` (`lbl_80196CE4` "Message",
   `lbl_80196CFC` "Name", `lbl_80196DCC` "Time"), found from the
-  TPString8Initialiser tables in `.data`. Frame's `.rodata` starts with an
-  unused `"[ERROR] %s is to long..."` and `""`, given by a never-emitted
-  inline function in `include/game/UnusedNameCheckStrings.h` (a stand-in
-  for an unknown header; AAnimationBreakpointAnimation has them too).
+  TPString8Initialiser tables in `.data`. Frame's `.rodata` starts with
+  `include/toshi/TSkeleton.h`'s unused `"[ERROR] %s is to long..."`, then
+  `include/toshi/TRenderName.h`'s `""` (GCC merges its copy of the
+  message), so `include/game/AAnimatableObject.h` includes both, in that
+  order (AAnimationBreakpointAnimation has the same strings).
 - `game/AAnimationBreakpointAnimation.cpp` (was `game/Unk7F025A88.cpp`) is
   linked: OpenBarnyard's, with only the "PlayAnimation" mode (the model
   and bone names are never read). Pooled strings compare by pointer
