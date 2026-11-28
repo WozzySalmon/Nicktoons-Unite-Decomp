@@ -385,7 +385,6 @@ game/Unk7F0484D0.cpp
 game/Unk7F0489D4.cpp
 game/Unk7F04A5A8.cpp
 game/Unk7F04BF88.cpp
-game/Unk7F04C7F8.cpp
 game/Unk7F04CB98.cpp
 game/Unk7F04D188.cpp
 game/Unk7F04D634.cpp

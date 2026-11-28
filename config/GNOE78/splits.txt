@@ -312,10 +312,13 @@ game/Unk7F04BF88.cpp:
 	.ctors      start:0x7F314A00 end:0x7F314A04
 	.dtors      start:0x7F3152F0 end:0x7F3152F4
 
-game/Unk7F04C7F8.cpp:
+game/ALineShader.cpp:
 	.vmtext     start:0x7F04C7F8 end:0x7F04CB98
 	.ctors      start:0x7F314A04 end:0x7F314A08
 	.dtors      start:0x7F3152F4 end:0x7F3152F8
+	.rodata     start:0x8004D1B0 end:0x8004D358
+	.bss        start:0x800EF320 end:0x800EF3B0
+	.sdata      start:0x801957D8 end:0x801957DC
 
 game/Unk7F04CB98.cpp:
 	.vmtext     start:0x7F04CB98 end:0x7F04D188

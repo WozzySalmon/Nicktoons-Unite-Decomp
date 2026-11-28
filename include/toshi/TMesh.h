@@ -8,7 +8,9 @@ class TShader;
 
 // A mesh (0x10 bytes), as in OpenBarnyard. Its virtual functions are all
 // inline: they are emitted after the static initialiser of
-// src/toshi/TShader.cpp, which defines GetClass.
+// src/toshi/TShader.cpp, which defines GetClass. The constructor is inline
+// too: the derived meshes' constructors (game/ALineShader.cpp) inline it,
+// and the linker removed TShader.cpp's copy (TSTRIPPED).
 class TMesh : public TObject {
     TDECLARE_CLASS();
 
@@ -17,6 +19,8 @@ public:
         State_Created = 1,
         State_Validated = 2,
     };
+
+    TMesh() TSTRIPPED;
 
     virtual TBOOL Validate()
     {
@@ -38,5 +42,13 @@ public:
     TShader *m_pOwnerShader; // 0x8
     TUINT32 m_State;         // 0xC
 };
+
+// OpenBarnyard's, but in field order (ALineMesh's constructor).
+inline TMesh::TMesh()
+{
+    m_pMaterial = TNULL;
+    m_pOwnerShader = TNULL;
+    m_State = 0;
+}
 
 #endif

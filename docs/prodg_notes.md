@@ -877,3 +877,11 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   code of `game/AGrassShader.cpp` (the same `0.5f` of a stripped
   constructor), except that the mesh's `OnDestroy` calls `TMesh`'s, as in
   `game/AStaticInstanceShader.cpp`.
+- `game/ALineShader.cpp` (was `game/Unk7F04C7F8.cpp`) is linked:
+  OpenBarnyard's line shader, material and mesh. Their platform classes
+  derive from them in the next unit, so all three have constructors. The
+  mesh's constructor inlines `TMesh`'s, which is inline and `TSTRIPPED`
+  (`include/toshi/TMesh.h`; TShader.cpp's copy goes to `.stripped`, so
+  that unit's bytes don't change), and stores its fields in field order.
+  Its `.rodata` has only `"[ERROR] %s is to long..."` after `"bad_alloc"`
+  (`include/toshi/TRenderName.h`; its `""` is in the padding).
