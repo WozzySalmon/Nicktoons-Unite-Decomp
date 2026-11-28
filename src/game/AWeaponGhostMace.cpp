@@ -5,11 +5,14 @@
 #include "game/AWeaponGhostMace.h"
 #include "toshi/TPString8Static.h"
 
-// The original has a function here that nothing calls, so the linker left it
-// out; its strings and a -1.0f are still in .rodata, before the vtable
-// (TSTRIPPED in include/toshi/Defines.h). No other unit has them. The
-// message looks like a check of a resource name's length, but what the
-// function did is unknown.
+// The original's .rodata has these strings and a -1.0f between "bad_alloc"
+// and the vtable, and no code uses them. The "[ERROR]" message also follows
+// "bad_alloc" in other units (AAnimationBreakpointFrame's), so the strings
+// may come from an inline function in a header (GCC writes the strings of
+// every inline function it parses); the -1.0f needs a function that was
+// emitted, then stripped by the linker. This stand-in (TSTRIPPED in
+// include/toshi/Defines.h) gives the same bytes; what the code was is
+// unknown.
 TSTRIPPED void AWeaponGhostMace_StrippedStrings(const TCHAR **a_ppOut, TFLOAT *a_pfOut)
 {
     a_ppOut[0] = "";

@@ -4,8 +4,9 @@
 #include "toshi/TMemory.h"
 
 // Toshi's growable array (0x10 bytes), as in OpenBarnyard's TGenericArray.
-// Unlike OpenBarnyard's, the data comes from TMalloc and is copied one
-// element at a time, and the iterator's ++ ends at index -1.
+// Unlike OpenBarnyard's, the data comes from new[] (TMalloc, with a count in
+// front for an element type with a destructor) and is copied one element
+// at a time, and the iterator's ++ ends at index -1.
 template <class T>
 class TArray {
 public:
@@ -97,7 +98,7 @@ public:
     void FreeData()
     {
         if (m_pData)
-            TFree(m_pData);
+            delete[] m_pData;
         m_pData = TNULL;
         m_iNumAllocElements = 0;
         m_iNumElements = 0;
@@ -108,13 +109,13 @@ public:
         if (a_iNewSize == 0) {
             FreeData();
         } else {
-            T *pNewBuffer = (T *)TMalloc(a_iNewSize * sizeof(T), TNULL, TNULL, -1);
+            T *pNewBuffer = new T[a_iNewSize];
             TINT iCopySize = TArrayMin(m_iNumElements, a_iNewSize);
             for (TINT i = 0; i < iCopySize; i++)
                 pNewBuffer[i] = m_pData[i];
             m_iNumAllocElements = a_iNewSize;
             if (m_pData)
-                TFree(m_pData);
+                delete[] m_pData;
             m_pData = pNewBuffer;
         }
     }

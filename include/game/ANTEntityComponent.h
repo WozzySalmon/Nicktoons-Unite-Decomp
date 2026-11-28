@@ -26,7 +26,10 @@ public:
 
     // Set by the constructor.
     TFLOAT m_fUnk08; // 0x08: 1/60
-    TINT m_iUnk0C;   // 0x0C: 0
+    // 0x0C: TNULL at first. An object whose vtable pointer is at 0x14
+    // (AGndMotorComponent calls its virtual functions), perhaps the entity
+    // that owns the component.
+    void *m_pUnk0C;
     TINT m_iUnk10;   // 0x10: 1, set by SetUnk10
     TFLOAT m_fUnk14; // 0x14: 0
 };

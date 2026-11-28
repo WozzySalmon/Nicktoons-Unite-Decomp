@@ -28,11 +28,15 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
 - An inline destructor `virtual ~T() {}` stores its own vtable pointer and calls the
   base destructor with the in-charge flag; an implicit one doesn't store it.
 - In the unit that writes a class's vtable, GCC (with `-fno-weak`) also writes
-  an out-of-line copy of every inline member function the unit uses, even
-  where it inlines all the calls. The original's linker removed the unused
-  copies, so declare such a function `TSTRIPPED` in the class and define it
-  `inline` after the class (the attribute is ignored on an in-class
+  an out-of-line copy of every inline member function of the class, called
+  or not, even where it inlines all the calls. The original's linker removed
+  the unused copies, so declare such a function `TSTRIPPED` in the class and
+  define it `inline` after the class (the attribute is ignored on an in-class
   definition). Found with `ASSeqFlag()`, used by `CreateTObject`.
+- GCC writes the strings of every inline function it parses into `.rodata`,
+  even one it never emits (a free function, or a member of a class whose
+  vtable is elsewhere), but not its float constants: those need an emitted
+  (then stripped) function. Tested with ProDG 3.7.
 - A temporary with a destructor (`F(TPString8(...))`) keeps its own stack slot until
   the function ends. One slot reused for several objects means named locals, each in
   its own `{ }` block.
@@ -388,8 +392,8 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   console; the kernel is the global `lbl_8019606C`
   (`include/toshi/TKernelInterface.h`). Found there:
   - GCC 2.95 emits every inline member function of a class with virtual
-    functions that the file uses, out of line and global, in the file that
-    defines the class's first virtual function. The original has no such
+    functions, out of line and global, in the file that defines the
+    class's first virtual function. The original has no such
     copy, so TApplication has no inline members; a `static inline` helper
     in the .cpp gives the same code without the copy.
   - GCC 2.95 vtables end with an 8-byte zero entry: TApplication's 5
@@ -717,7 +721,7 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   inline getter, a local copy, `static const` and global constants,
   `__builtin_memcpy`, writing w as `(&x)[3]`, `-fno-schedule-insns` and
   the aliasing flags.
-- `game/ANTEntityComponent.cpp` (0x7F0BB31C-0x7F0BB4BC, was
+- `game/ANTEntityComponent.cpp` (0x7F0BB31C-0x7F0BB4EC, was
   `game/Unk7F0BB31C.cpp`) is linked. The pointer at 0x4 is set to its own
   address before the vtable pointer is stored: GCC 2.95 stores the vtable
   pointer after the base classes' constructors and before the member
@@ -738,9 +742,13 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   addresses' names; the data is a placeholder).
 - `game/AStaticMotor.cpp` (0x7F0BC670-0x7F0BC9B8, was `game/Unk7F0BC670.cpp`)
   is linked: AMotorComponent's 26 pure slots and some others, all inline.
-  GCC emits a class's inline virtual functions in the order of their
-  declarations in that class, not in vtable order: the overrides and the
-  one new slot (47) are declared in code order. Each inline function has
+  GCC emits inline functions in the order of their definitions (here after
+  the class), not in vtable order: the overrides and the one new slot (47)
+  are defined in code order (`game/AHudElement.cpp` declares its slots in
+  vtable order and defines them in code order). Slot 47 sits in the code
+  where slot 30 would be, while slot 30 stays AMotorComponent's
+  (`fn_7F0BB154`): perhaps the original's override of slot 30 had another
+  signature and became a new slot (Neon's reading). Each inline function has
   its own constant pool, so five functions returning 0.0f give five 0.0f
   constants after the class name. A function returning `TVector4` by value
   (result address in r3) matched only as `const TVector4 &r = VEC_NEGY;
@@ -759,13 +767,21 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   before each of the first two, given by `""` and `"\0"` (GCC merges
   equal strings). The 4 bytes of `.sdata` after its singleton pointer
   (value 1, used by no code) went to `game/Unk7F00668C.cpp`, the next unit
-  (dtk needs them in some unit); which unit owns them is unknown.
+  (dtk needs them in some unit); which unit owns them is unknown. The
+  `.rodata` shows three files between ALoadTimeProfiler and ARandom: a
+  stripped one at 0x80042E38 (a memory dump's strings),
+  `game/Unk7F00668C.cpp` at 0x80042F34, and another stripped one at
+  0x80042FA0 (`"P7\n# File created by Blue Tongue Software's AC..."`); the
+  word could belong to any of them or to ALoadTimeProfiler.
 - `game/Unk7F015224.cpp` was two source files (two `"bad_alloc"` strings
   in its `.rodata`) and is now two linked units. `game/Unk7F015224.cpp`
   (0x7F015224-0x7F0152E8) loads `data/huddata.trb` and finds its symbol
   `"Main"` (both pointers in `.sdata`; their names and the two functions'
   are unknown). `game/AHudElement.cpp` (0x7F0152E8-0x7F0154C0) is the HUD
-  elements' base class, also a `TGenericDList::TNode`. `new TTRB` needs
+  elements' base class, as in OpenBarnyard (its 8 virtual slots in the
+  same order), also a `T2GenericDList::Node` (`include/toshi/T2DList.h`,
+  moved out of `src/game/Unk7F299E00.cpp`; AHudManager links the node with
+  its out-of-line functions). `new TTRB` needs
   `toshi/TMemory.h` (the game's operator new), or GCC calls
   `__builtin_new`. In both units GCC swaps two stores of the same zero
   register: `a = 0; b = 0;` comes out as b, then a.
@@ -782,6 +798,8 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   base's destructor is renamed `_._21AWeaponGhostPhaseable` in
   `symbols.txt`: with an `__asm__` name on a virtual destructor, a derived
   class's destructor fails to compile (CLAUDE.md). Mace's
-  `.rodata` has a stripped function's strings and a -1.0f between
-  `"bad_alloc"` and the vtable (`AWeaponGhostMace_StrippedStrings` gives
-  them; the `""` is the zero word before the first string).
+  `.rodata` has unused strings and a -1.0f between `"bad_alloc"` and the
+  vtable (`AWeaponGhostMace_StrippedStrings` gives them; the `""` is the
+  zero word before the first string). The `"[ERROR] %s is to long..."`
+  string also starts AAnimationBreakpointFrame's `.rodata`, so it is
+  likely a header's inline function.

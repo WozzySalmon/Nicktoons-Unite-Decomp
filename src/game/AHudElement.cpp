@@ -6,11 +6,12 @@
 
 TDEFINE_CLASS_NORUNTIME(AHudElement, TObject, 0x10000, 1);
 
-AHudElement::AHudElement(TINT a_iUnk)
+// GCC stores the last two in the other order.
+AHudElement::AHudElement(Mask a_eMask)
 {
-    m_iUnk0C = a_iUnk;
-    m_iUnk10 = 0;
-    m_bUnk14 = TFALSE;
+    m_eMask = a_eMask;
+    m_bForceHide = TFALSE;
+    m_bCurrentlyVisible = TFALSE;
 }
 
 AHudElement::~AHudElement() {}

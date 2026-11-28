@@ -13,3 +13,4 @@
 0x7F295FF8	String8Compare__14TStringManagerPCcT1i	it calls stricmp/strnicmp (case-insensitive): String8CompareNoCase, as in OpenBarnyard; String8Compare (strcmp/strncmp) is 0x7F295FC8
 0x7F2A84A8	ProcessRepeats__12TInputDeviceRQ215TInputInterface12EventEmitterf	EventEmitter is TEmitter<TInputInterface, InputEvent>, not a nested class (OpenJPOG, OpenBarnyard)
 0x7F2A85E4	ThrowRepeatEvent__12TInputDeviceRQ215TInputInterface12EventEmitterPQ212TInputDevice10RepeatInfof	EventEmitter is TEmitter<TInputInterface, InputEvent>, not a nested class (OpenJPOG, OpenBarnyard)
+0x7F01530C	__11AHudElementi	the argument is a TUINT32 mask (OpenBarnyard; AHudManager tests it with and.)
