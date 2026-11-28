@@ -80,6 +80,10 @@ public:
     }
     ~TPString8() { Release(TNULL); }
 
+    // Pooled strings are equal when they are the same pooled string
+    // (AAnimationBreakpointAnimation::Create).
+    TBOOL operator==(const TPString8 &a_rOther) const { return m_pPtr == a_rOther.m_pPtr; }
+
     // Compares the pooled string pointers (the name is OpenBarnyard's guess).
     TINT Compare(const TPString8 &a_rOther) const;
     // Compares the strings alphabetically (the name is OpenBarnyard's guess).

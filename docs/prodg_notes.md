@@ -816,4 +816,9 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   `lbl_80196CFC` "Name", `lbl_80196DCC` "Time"), found from the
   TPString8Initialiser tables in `.data`. Frame's `.rodata` starts with an
   unused `"[ERROR] %s is to long..."` and `""`, given by a never-emitted
-  inline function.
+  inline function in `include/game/UnusedNameCheckStrings.h` (a stand-in
+  for an unknown header; AAnimationBreakpointAnimation has them too).
+- `game/AAnimationBreakpointAnimation.cpp` (was `game/Unk7F025A88.cpp`) is
+  linked: OpenBarnyard's, with only the "PlayAnimation" mode (the model
+  and bone names are never read). Pooled strings compare by pointer
+  (`TPString8::operator==`).
