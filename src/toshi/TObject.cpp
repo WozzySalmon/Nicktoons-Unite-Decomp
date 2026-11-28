@@ -96,10 +96,10 @@ bool TClass::IsA(const TClass *a_pClass) const
     }
     for (const TClass *pClass = this; pClass != TNULL; pClass = pClass->GetParent()) {
         if (pClass == a_pClass) {
-            return TTRUE;
+            return true;
         }
     }
-    return TFALSE;
+    return false;
 }
 
 TBOOL TClass::IsAttached() const

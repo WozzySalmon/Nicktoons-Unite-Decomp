@@ -43,10 +43,13 @@ game/Unk7F006B28.cpp:
 	.ctors      start:0x7F314934 end:0x7F314938
 	.dtors      start:0x7F315230 end:0x7F315234
 
-game/Unk7F0077A0.cpp:
+game/AFrontEndMovieState.cpp:
 	.vmtext     start:0x7F0077A0 end:0x7F007F68
 	.ctors      start:0x7F314938 end:0x7F31493C
 	.dtors      start:0x7F315234 end:0x7F315238
+	.rodata     start:0x800432B0 end:0x800434B0
+	.data       start:0x800B6F60 end:0x800B6F78
+	.bss        start:0x800E8754 end:0x800E8784
 
 game/Unk7F007F68.cpp:
 	.vmtext     start:0x7F007F68 end:0x7F00879C
@@ -81,7 +84,7 @@ game/AGameState.cpp:
 	.dtors      start:0x7F31524C end:0x7F315250
 	.rodata     start:0x80045748 end:0x80045890
 	.bss        start:0x800E8874 end:0x800E88A4
-	.sbss       start:0x80196B50 end:0x80196B58
+	.sbss       start:0x80196B50 end:0x80196B58 align:4
 
 game/Unk7F0115C4.cpp:
 	.vmtext     start:0x7F0115C4 end:0x7F0123BC
@@ -2330,7 +2333,7 @@ game/AParticle.cpp:
 	.dtors      start:0x7F3158E4 end:0x7F3158E8
 	.rodata     start:0x800A6398 end:0x800A6468
 	.bss        start:0x8012D574 end:0x8012D5A4
-	.sbss       start:0x80197518 end:0x8019751C
+	.sbss       start:0x80197518 end:0x8019751C align:4
 
 game/Unk7F22C4AC.cpp:
 	.vmtext     start:0x7F22C4AC end:0x7F22D138

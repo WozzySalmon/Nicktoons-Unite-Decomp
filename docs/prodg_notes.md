@@ -902,8 +902,8 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     says otherwise, and doesn't make an object for a gap smaller than
     that alignment: the 4 bytes at 0x801957DC, before this unit's word at
     0x801957E0, were dropped and every later `.sdata` address moved down
-    by 4. `align:4` on the unit's `.sdata` line fixes it. Every `.sdata`
-    and `.sdata2` range of 4-byte words that starts on an 8-byte boundary
+    by 4. `align:4` on the unit's `.sdata` line fixes it. Every `.sdata`,
+    `.sdata2` and `.sbss` range of 4-byte words that starts on an 8-byte boundary
     with unsplit data before it now has it, so that a gap left there
     later by another unit's split isn't dropped; give it to new ones too.
 - `game/ASkinShader.cpp` (was `game/Unk7F0484D0.cpp`) has its real
@@ -958,9 +958,10 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   - `PushBack` passes the root through `T *` and keeps one of the two
     null tests only when the `T *` is a local variable.
   - The member at 0xC is OpenBarnyard's `HUDParams` (code in
-    `game/Unk7F034AE8.cpp`); its destructor is renamed
-    `_._Q210AGameState9HUDParams`, since a non-virtual destructor can't
-    take an `__asm__` name.
+    `game/Unk7F034AE8.cpp`, a GUI source file of its own, so likely not a
+    nested class here). It is the placeholder `TUnk7F034AE8`, and its
+    destructor is renamed `_._12TUnk7F034AE8`, since a non-virtual
+    destructor can't take an `__asm__` name.
 - `game/ANTGameState.cpp` is linked: the end of the old
   `game/Unk7F0123BC.cpp` (0x7F012BB0-0x7F012F1C). The five functions
   before its `GetClass` are another source file with no static
@@ -978,3 +979,24 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
 - `game/AFrontEndState.cpp` (was `game/Unk7F008F88.cpp`) is linked: the
   front end's state base, the same code as ANTGameState's with the IsA
   test as slot 25 and an inline Unk13 that returns TTRUE.
+- `game/AFrontEndMovieState.cpp` (was `game/Unk7F0077A0.cpp`) is
+  NonMatching: every function matches but OnUpdate, which is one
+  instruction short (in case 0 the original sets up a new zero for two
+  stores; GCC reuses the switch value, known to be 0 there; the source
+  comment lists what was tried). Findings:
+  - The six picture and movie names are one array of pointers in `.data`
+    (`lbl_800B6F60`, 0x18 bytes): six separate pointers went to `.sdata`.
+  - The constructor stores the input map after the pooled string is
+    released: the map is a local first.
+  - A virtual call's function and its `this` are loaded before the
+    arguments are worked out, so `PlayMovie(name, 0, GetVolume(...))`
+    loads the movie player's slot before the volume call.
+  - `if (m_fTimer > 0.0f) break;` gives the original's `bgt`; the same
+    test written as `if (m_fTimer <= 0.0f) { ... }` gives `cror; bns`.
+  - AGameState's slot 6 is OpenBarnyard's ProcessCommand (the state
+    controller passes each command of an input event, then the event):
+    this class's override compares the command with 7.
+  - The movie player (`lbl_80195830`, game/Unk7F051598.cpp) has
+    OpenBarnyard's AMoviePlayer slots, with its vtable pointer at 0x20;
+    PlayMovie takes a third, float argument (the volume from the sound
+    manager's fn_7F03D688 for "InGame").

@@ -7,6 +7,26 @@
 class TUnk7F215A70;
 class TUnk7F038C88;
 
+// OpenBarnyard's AGameState::HUDParams with one word less (0x24 bytes). Its
+// code is a source file of its own (game/Unk7F034AE8.cpp, which isn't
+// decompiled yet) among the GUI files, between AGUIEffectManager's and
+// AGUIGameHudChange's, so it is likely a class of its own here: the name is
+// its constructor's address. Apply calls a function of the GUI system
+// (fn_7F03682C) without using the parameters; Remove does nothing.
+class TUnk7F034AE8 {
+public:
+    TUnk7F034AE8() __asm__("fn_7F034AE8");
+    ~TUnk7F034AE8();
+
+    void Apply() __asm__("fn_7F034B38");
+    void Remove() __asm__("fn_7F034B5C");
+    void SetFlags(TUINT32 a_uiFlags) __asm__("fn_7F034B60");
+
+    TUINT32 m_uiFlags;     // 0x0
+    TUINT32 m_aUnk04[4];   // 0x4
+    TUINT32 m_aUnk14[4];   // 0x14
+};
+
 // The base of the game states (0x58 bytes), as in OpenBarnyard: a state is
 // in its owner's list of child states, and most of its virtual functions
 // call the same function of each child. This version also has a timed
@@ -20,31 +40,19 @@ class AGameState : public TObject, public T2GenericDList::Node {
     TDECLARE_CLASS();
 
 public:
-    // OpenBarnyard's HUDParams with one word less (0x24 bytes). Its code is
-    // in game/Unk7F034AE8.cpp, which isn't decompiled yet: Apply passes the
-    // parameters to the GUI system, Remove does nothing.
-    struct HUDParams {
-        HUDParams() __asm__("fn_7F034AE8");
-        ~HUDParams();
-
-        void Apply() __asm__("fn_7F034B38");
-        void Remove() __asm__("fn_7F034B5C");
-        void SetFlags(TUINT32 a_uiFlags) __asm__("fn_7F034B60");
-
-        TUINT32 m_uiFlags;     // 0x0
-        TUINT32 m_aUnk04[4];   // 0x4
-        TUINT32 m_aUnk14[4];   // 0x14
-    };
-
     AGameState();
     virtual ~AGameState();
 
     // The functions that return TTRUE once a child returns TTRUE.
     virtual TBOOL ProcessInput(const void *a_pInputEvent) __asm__("fn_7F0102FC");
-    virtual void Unk4() __asm__("fn_7F011534");
+    // The state controller calls it with each input event before the
+    // commands (see ProcessCommand).
+    virtual void Unk4(const void *a_pInputEvent) __asm__("fn_7F011534");
     virtual TBOOL Unk5(void *a_pUnk) __asm__("fn_7F0103CC");
-    // Each child is called with its own input map pushed.
-    virtual TBOOL Unk6(void *a_pUnk1, void *a_pUnk2) __asm__("fn_7F01049C");
+    // OpenBarnyard's ProcessCommand: the state controller calls it with
+    // each command the input event maps to. Each child is called with its
+    // own input map pushed.
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const void *a_pInputEvent) __asm__("fn_7F01049C");
     virtual TBOOL Unk7(void *a_pUnk) __asm__("fn_7F0105A0");
     virtual TBOOL Unk8(void *a_pUnk) __asm__("fn_7F010670");
     virtual TBOOL Unk9(void *a_pUnk1, void *a_pUnk2) __asm__("fn_7F010740");
@@ -52,7 +60,7 @@ public:
     // The message box: shown for a time, unless a message with a higher
     // priority is showing.
     virtual TBOOL IsMessageShown() __asm__("fn_7F011538");
-    virtual void ShowMessage(void *a_pText, TFLOAT a_fTime, TINT a_iPriority) __asm__("fn_7F0109F4");
+    virtual void ShowMessage(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iPriority) __asm__("fn_7F0109F4");
     virtual void HideMessage() __asm__("fn_7F010AAC");
 
     virtual TBOOL Unk13() __asm__("fn_7F011554");
@@ -81,9 +89,10 @@ public:
     // Sets the colour index; the rectangle is shown for index 1 only.
     void SetColourIndex(TINT a_iIndex) __asm__("fn_7F011158");
     static void SetColour(TINT a_iIndex, TUINT32 a_uiColour) __asm__("fn_7F0111D8");
-    static void Unk7F0111E8() __asm__("fn_7F0111E8");
+    // Callers pass the state, but it isn't used.
+    void Unk7F0111E8() __asm__("fn_7F0111E8");
 
-    HUDParams m_HUDParams;                // 0xC
+    TUnk7F034AE8 m_HUDParams;             // 0xC
     T2DList<AGameState> m_ChildStates;    // 0x30
     TUnk7F215A70 *m_pMessageBox;          // 0x38
     TFLOAT m_fMessageTime;                // 0x3C
@@ -95,7 +104,7 @@ public:
     TUnk7F038C88 *m_pRectangle;           // 0x54
 };
 
-inline void AGameState::Unk4() {}
+inline void AGameState::Unk4(const void *a_pInputEvent) {}
 inline TBOOL AGameState::IsMessageShown() { return m_fMessageTime > 0.0f; }
 inline TBOOL AGameState::Unk13() { return TFALSE; }
 inline TINT AGameState::Unk23() { return 0; }

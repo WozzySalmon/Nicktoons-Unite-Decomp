@@ -74,7 +74,7 @@ public:
 };
 extern TUnk7F2BA68C *lbl_80196140;
 
-// The GUI system (HUDParams::Apply uses it too).
+// The GUI system (TUnk7F034AE8::Apply uses it too).
 class TUnk801956D8 {
 public:
     TUINT8 m_aUnk00[0xCC];
@@ -89,7 +89,7 @@ public:
     virtual ~TUnk7F215A70();
     void Unk7F215C34(const TWCHAR *a_wszUnk1, const TWCHAR *a_wszUnk2, TINT a_iUnk) __asm__("fn_7F215C34");
     void SetVisible(TBOOL a_bVisible) __asm__("fn_7F216390");
-    void SetText(void *a_pText, TINT a_iPriority) __asm__("fn_7F2173A8");
+    void SetText(const TWCHAR *a_wszText, TINT a_iPriority) __asm__("fn_7F2173A8");
 
     TUINT8 m_aUnk04[0x2F8 - 0x4];
 };
@@ -277,13 +277,13 @@ TBOOL AGameState::Unk5(void *a_pUnk)
     return TFALSE;
 }
 
-TBOOL AGameState::Unk6(void *a_pUnk1, void *a_pUnk2)
+TBOOL AGameState::ProcessCommand(TINT a_iCommand, const void *a_pInputEvent)
 {
     T2DList<AGameState>::Iterator it;
 
     for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); it++) {
         TUnk801956AC::ms_pSingleton->PushInputMap(it->m_pInputMap);
-        TBOOL bResult = it->Unk6(a_pUnk1, a_pUnk2);
+        TBOOL bResult = it->ProcessCommand(a_iCommand, a_pInputEvent);
         TUnk801956AC::ms_pSingleton->PopInputMap();
 
         if (bResult == TTRUE)
@@ -370,7 +370,7 @@ TBOOL AGameState::OnUpdate(TFLOAT a_fDeltaTime)
     return TTRUE;
 }
 
-void AGameState::ShowMessage(void *a_pText, TFLOAT a_fTime, TINT a_iPriority)
+void AGameState::ShowMessage(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iPriority)
 {
     if (m_fMessageTime <= 0.0f || a_iPriority > m_iMessagePriority) {
         if (m_pMessageBox && !(m_fMessageTime <= 0.0f))
@@ -380,7 +380,7 @@ void AGameState::ShowMessage(void *a_pText, TFLOAT a_fTime, TINT a_iPriority)
         m_iMessagePriority = a_iPriority;
 
         if (m_pMessageBox) {
-            m_pMessageBox->SetText(a_pText, a_iPriority);
+            m_pMessageBox->SetText(a_wszText, a_iPriority);
             m_pMessageBox->SetVisible(TTRUE);
         }
     }
