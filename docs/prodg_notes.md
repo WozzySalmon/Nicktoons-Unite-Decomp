@@ -971,3 +971,7 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   yet. `TClass::IsA` now returns `bool`: `!IsA(...)` compiled to an
   `xori`, which GCC emits only for a value known to be 0 or 1 (IsA
   itself and its other callers compile the same).
+- `game/AMiniGameState.cpp` (was `game/Unk7F200984.cpp`) is linked: the
+  mini-game state base, NORUNTIME with version 0 and alignment 1. Its
+  OnUpdate override is inline (after the static initialiser) and calls
+  the pure slot 27 first.

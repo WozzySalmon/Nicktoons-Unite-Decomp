@@ -1,0 +1,16 @@
+// Unit 0x7F200984-0x7F200B7C (was game/Unk7F200984.cpp): AMiniGameState
+// (include/game/AMiniGameState.h).
+
+#include <new>
+#include "game/AMiniGameState.h"
+
+TDEFINE_CLASS_NORUNTIME(AMiniGameState, ANTGameState, 0, 1);
+
+AMiniGameState::AMiniGameState()
+{
+    m_bUnk58 = TTRUE;
+}
+
+AMiniGameState::~AMiniGameState()
+{
+}

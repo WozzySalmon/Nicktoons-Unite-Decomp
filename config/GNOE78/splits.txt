@@ -2266,10 +2266,12 @@ game/Unk7F1FE320.cpp:
 	.ctors      start:0x7F315008 end:0x7F31500C
 	.dtors      start:0x7F3158B8 end:0x7F3158BC
 
-game/Unk7F200984.cpp:
+game/AMiniGameState.cpp:
 	.vmtext     start:0x7F200984 end:0x7F200B7C
 	.ctors      start:0x7F31500C end:0x7F315010
 	.dtors      start:0x7F3158BC end:0x7F3158C0
+	.rodata     start:0x800A2830 end:0x800A2940
+	.bss        start:0x8012D4A8 end:0x8012D4D8
 
 game/Unk7F200B7C.cpp:
 	.vmtext     start:0x7F200B7C end:0x7F2017A8
