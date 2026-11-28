@@ -375,6 +375,7 @@ config.libs = [
             Object(Matching, "game/ANTWorldShader.cpp"),
             Object(Matching, "game/ALineShader.cpp"),
             Object(NonMatching, "game/AFXShader.cpp"),
+            Object(Matching, "game/AWorldShader.cpp"),
             Object(Matching, "game/AParticleAgeTest.cpp"),
             Object(Matching, "game/ASSeqFlag.cpp"),
             Object(NonMatching, "game/ACameraHelper.cpp"),

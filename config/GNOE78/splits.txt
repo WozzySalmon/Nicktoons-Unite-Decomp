@@ -325,10 +325,13 @@ game/Unk7F04CB98.cpp:
 	.ctors      start:0x7F314A08 end:0x7F314A0C
 	.dtors      start:0x7F3152F8 end:0x7F3152FC
 
-game/Unk7F04D188.cpp:
+game/AWorldShader.cpp:
 	.vmtext     start:0x7F04D188 end:0x7F04D634
 	.ctors      start:0x7F314A0C end:0x7F314A10
 	.dtors      start:0x7F3152FC end:0x7F315300
+	.rodata     start:0x8004D510 end:0x8004D718
+	.bss        start:0x800EF440 end:0x800EF4D0
+	.sdata      start:0x801957E0 end:0x801957E4 align:4
 
 game/Unk7F04D634.cpp:
 	.vmtext     start:0x7F04D634 end:0x7F04EA24

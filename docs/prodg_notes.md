@@ -892,3 +892,15 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   (a platform unit derives from them). Only the mesh's constructor
   (`__7AFXMesh`) differs, in the order of its stores and of MemClear's
   arguments; the source lists what was tried.
+- `game/AWorldShader.cpp` (was `game/Unk7F04D188.cpp`) is linked: the
+  code of `game/AGrassShader.cpp` with the three constructors (a platform
+  unit derives from them; the shader's is the one AGrass's linker
+  removed), and the mesh's `OnDestroy` calls `TMesh`'s. The material's
+  constructor clears its textures in a loop from the last one down
+  (`for (i = 3; i >= 0; i--)`).
+  - dtk gives a split of `.sdata` an alignment of 8 unless `splits.txt`
+    says otherwise, and doesn't make an object for a gap smaller than
+    that alignment: the 4 bytes at 0x801957DC, before this unit's word at
+    0x801957E0, were dropped and every later `.sdata` address moved down
+    by 4. `align:4` on the unit's `.sdata` line fixes it; any 4-byte
+    `.sdata` range that starts on an 8-byte boundary after a gap needs it.
