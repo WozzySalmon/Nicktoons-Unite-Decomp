@@ -851,3 +851,17 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     lines one at a time (`a = 0; b = 0;` is often emitted as b, then a).
   - The original's class is 0x80 bytes: the last word (0x7C) isn't set by
     the constructor, and only `sizeof` in the TClass shows it.
+- `game/AStaticInstanceShader.cpp` (was `game/Unk7F04F180.cpp`) is
+  linked: OpenBarnyard's static instance shader, material and mesh in one
+  file, simpler than Barnyard's (the mesh only overrides `OnDestroy`).
+  Found there:
+  - No code stores the three vtables, so the game has no constructor for
+    them (and needs none: their create functions return `TNULL`).
+  - The mesh's empty destructor stores only `TMesh`'s vtable: the inline
+    `~TMesh` stores it right after the mesh's own, and GCC deletes the
+    first store (nothing reads memory between them). An explicit
+    destructor, so it sits in source order, before the static initialiser.
+  - The vtables are the mesh's, the material's, then the shader's, so the
+    shader is defined first (forward declarations don't count).
+  - The shader's singleton pointer (`.sdata` 0x80195818) is defined here;
+    each shader unit around it owns the next word of `.sdata`.

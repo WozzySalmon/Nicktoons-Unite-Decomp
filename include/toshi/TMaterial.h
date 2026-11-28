@@ -13,6 +13,7 @@ class TMaterial : public TObject {
 
 public:
     enum {
+        FLAGS_BLENDING = 2,
         FLAGS_CREATED = 4,
     };
 

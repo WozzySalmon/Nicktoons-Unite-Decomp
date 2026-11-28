@@ -370,6 +370,7 @@ config.libs = [
             Object(Matching, "game/AParticleTest.cpp"),
             Object(NonMatching, "game/AParticleAgeFractionTest.cpp"),
             Object(Matching, "game/AParticle.cpp"),
+            Object(Matching, "game/AStaticInstanceShader.cpp"),
             Object(Matching, "game/AParticleAgeTest.cpp"),
             Object(Matching, "game/ASSeqFlag.cpp"),
             Object(NonMatching, "game/ACameraHelper.cpp"),

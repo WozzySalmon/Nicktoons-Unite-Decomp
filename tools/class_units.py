@@ -220,6 +220,8 @@ def build_class_map():
 def describe(unit):
     p = asm_path(unit)
     fns = parse_unit(p)
+    if not any(a for _, a, _ in fns):
+        return None  # a data-only unit
     by_addr = {a: (n, ins) for n, a, ins in fns}
     lo = min(a for _, a, _ in fns if a)
     hi = max(a + 4 * len(ins) for _, a, ins in fns if a)
