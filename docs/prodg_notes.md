@@ -696,3 +696,13 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   slot and an inline getter returning 0.0f), names unknown. Its `.rodata`
   has no `"bad_alloc"`: the unit doesn't include `<new>` (its class is
   NORUNTIME, so no placement new is needed).
+- `game/ACameraHelper.cpp` (0x7F01FB44-0x7F01FCE8, was `game/Unk7F01FB44.cpp`)
+  is NonMatching: six pure slots and three small functions, names unknown,
+  no `<new>`. `fn_7F01FB74` copies the position at 0x30 of the object that
+  `lbl_80195670->fn_7F01FEE4()` returns and sets w to 1.0f. Only its schedule
+  differs: the original keeps the `lis` of the 1.0f in r7 across the copy
+  and stores w after all four words, which means its w store could not be
+  told apart from the copy's stores. Tried without success: a const
+  reference or a local pointer to the source, a pointer parameter, an
+  inline getter, a local copy, `static const` and global constants,
+  `-fno-schedule-insns` and the aliasing flags.

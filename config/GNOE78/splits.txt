@@ -128,10 +128,12 @@ game/Unk7F01CAE0.cpp:
 	.ctors      start:0x7F31497C end:0x7F314980
 	.dtors      start:0x7F315274 end:0x7F315278
 
-game/Unk7F01FB44.cpp:
+game/ACameraHelper.cpp:
 	.vmtext     start:0x7F01FB44 end:0x7F01FCE8
 	.ctors      start:0x7F314980 end:0x7F314984
 	.dtors      start:0x7F315278 end:0x7F31527C
+	.rodata     start:0x800476A4 end:0x80047728
+	.bss        start:0x800E8A80 end:0x800E8AB0
 
 game/Unk7F01FCE8.cpp:
 	.vmtext     start:0x7F01FCE8 end:0x7F0204C4
