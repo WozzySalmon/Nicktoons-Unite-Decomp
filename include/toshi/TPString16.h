@@ -39,17 +39,28 @@ public:
             m_pPtr->m_iRefCount++;
     }
 
-    TPString16() {}
+    TPString16() { m_pPtr = TNULL; }
+    explicit TPString16(TPooledString16 *a_pPooled)
+    {
+        m_pPtr = a_pPooled;
+        Increment();
+    }
+    TPString16(const TPString16 &a_rOther)
+    {
+        m_pPtr = a_rOther.m_pPtr;
+        Increment();
+    }
 
-    TPString16 *Create(TPString16Pool *a_pPool, const TWCHAR *a_wszString);
-    TPString16 *Create(TPString16Pool *a_pPool, const TString16 &a_rString);
+    // As TPString8::Create: static, the string is returned by value (the
+    // result's address in r3, the pool in r4).
+    static TPString16 Create(TPString16Pool *a_pPool, const TWCHAR *a_wszString);
+    static TPString16 Create(TPString16Pool *a_pPool, const TString16 &a_rString);
     // Not emitted in the game; its L"%d" is the first string of
     // TPString16.cpp's .rodata (the 8-bit one is out of line).
-    TPString16 *Create(TPString16Pool *a_pPool, TINT a_iNumber)
+    static TPString16 Create(TPString16Pool *a_pPool, TINT a_iNumber)
     {
         TString16 strNumber;
-        Create(a_pPool, strNumber.Format(TS16_LITERAL("\000%\000d\000"), a_iNumber));
-        return this;
+        return Create(a_pPool, strNumber.Format(TS16_LITERAL("\000%\000d\000"), a_iNumber));
     }
 
     static const TString16 ms_sEmpty;

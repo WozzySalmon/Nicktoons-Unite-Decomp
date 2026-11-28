@@ -109,6 +109,9 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     the default constructor was empty (it runs the default constructor on
     the result first). The static member's mangled name is
     the same as the member's.
+  - TPString16::Create (`toshi/TPString16.cpp`) is the same: static and
+    by value (its callers, e.g. in `game/Unk7F26245C.cpp`, pass an
+    uninitialised stack slot and have no `crclr`).
   - TPString8 has OpenBarnyard's copy constructor, a default constructor
     that sets TNULL and `TPString8(TPooledString8 *)` with `Increment()`.
     Without the copy constructor, calls to `Create` get a `crclr` (see the

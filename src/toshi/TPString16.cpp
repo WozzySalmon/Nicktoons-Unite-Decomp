@@ -51,31 +51,27 @@ void TPString16Pool::Remove(TPooledString16 *a_pString)
     m_oMap.Remove(it);
 }
 
-TPString16 *TPString16::Create(TPString16Pool *a_pPool, const TWCHAR *a_wszString)
+TPString16 TPString16::Create(TPString16Pool *a_pPool, const TWCHAR *a_wszString)
 {
-    if (a_wszString == TNULL || TStringManager::String16Length(a_wszString) == 0) {
-        m_pPtr = TNULL;
+    if (a_wszString == TNULL || TStringManager::String16Length(a_wszString) == 0)
+        return TPString16();
+
+    TPString16Pool::Map::Iterator it = a_pPool->m_oMap.FindLast(a_wszString);
+    TPooledString16 *pString;
+    TBOOL bFound = !(a_pPool->m_oMap.End() == it); if (bFound) {
+        pString = it->m_Second;
     } else {
-        TPString16Pool::Map::Iterator it = a_pPool->m_oMap.FindLast(a_wszString);
-        TPooledString16 *pString;
-        TBOOL bFound = !(a_pPool->m_oMap.End() == it); if (bFound) {
-            pString = it->m_Second;
-        } else {
-            T2Allocator *pAllocator = a_pPool->m_pAllocator;
-            TPooledString16 *pNew = pAllocator->New<TPooledString16>(a_wszString, a_pPool, pAllocator);
-            a_pPool->m_oMap.Insert(pNew->m_oString.GetString(), pNew);
-            pString = pNew;
-        }
-        m_pPtr = pString;
-        Increment();
+        T2Allocator *pAllocator = a_pPool->m_pAllocator;
+        TPooledString16 *pNew = pAllocator->New<TPooledString16>(a_wszString, a_pPool, pAllocator);
+        a_pPool->m_oMap.Insert(pNew->m_oString.GetString(), pNew);
+        pString = pNew;
     }
-    return this;
+    return TPString16(pString);
 }
 
-TPString16 *TPString16::Create(TPString16Pool *a_pPool, const TString16 &a_rString)
+TPString16 TPString16::Create(TPString16Pool *a_pPool, const TString16 &a_rString)
 {
-    Create(a_pPool, a_rString.GetString());
-    return this;
+    return Create(a_pPool, a_rString.GetString());
 }
 
 void TPString16Pool::Unk7F29DE40()
