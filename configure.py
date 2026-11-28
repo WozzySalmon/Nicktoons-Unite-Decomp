@@ -359,6 +359,7 @@ config.libs = [
             Object(Matching, "game/AMotorComponent.cpp"),
             Object(Matching, "game/AStaticMotor.cpp"),
             Object(Matching, "game/AParticleTest.cpp"),
+            Object(Matching, "game/ASSeqFlag.cpp"),
             Object(NonMatching, "game/ACameraHelper.cpp"),
             Object(Matching, "game/AGUIInputContext.cpp"),
             Object(Matching, "game/Unk7F2847A4.cpp"),

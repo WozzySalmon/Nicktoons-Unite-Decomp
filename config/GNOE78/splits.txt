@@ -2405,10 +2405,12 @@ game/Unk7F23C9A4.cpp:
 	.ctors      start:0x7F31509C end:0x7F3150A0
 	.dtors      start:0x7F315948 end:0x7F31594C
 
-game/Unk7F23CECC.cpp:
+game/ASSeqFlag.cpp:
 	.vmtext     start:0x7F23CECC end:0x7F23D16C
 	.ctors      start:0x7F3150A0 end:0x7F3150A4
 	.dtors      start:0x7F31594C end:0x7F315950
+	.rodata     start:0x800A7CF0 end:0x800A7D38
+	.bss        start:0x8012DB08 end:0x8012DB38
 
 game/Unk7F23D16C.cpp:
 	.vmtext     start:0x7F23D16C end:0x7F23EF68

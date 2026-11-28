@@ -27,6 +27,12 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
 - Constructors return `this`: `m_p = new T; if (!m_p->Init()) return;` reuses r3.
 - An inline destructor `virtual ~T() {}` stores its own vtable pointer and calls the
   base destructor with the in-charge flag; an implicit one doesn't store it.
+- In the unit that writes a class's vtable, GCC (with `-fno-weak`) also writes
+  an out-of-line copy of every inline member function the unit uses, even
+  where it inlines all the calls. The original's linker removed the unused
+  copies, so declare such a function `TSTRIPPED` in the class and define it
+  `inline` after the class (the attribute is ignored on an in-class
+  definition). Found with `ASSeqFlag()`, used by `CreateTObject`.
 - A temporary with a destructor (`F(TPString8(...))`) keeps its own stack slot until
   the function ends. One slot reused for several objects means named locals, each in
   its own `{ }` block.
@@ -739,3 +745,7 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   constants after the class name. A function returning `TVector4` by value
   (result address in r3) matched only as `const TVector4 &r = VEC_NEGY;
   return r;` (`return VEC_NEGY` loads a word before taking the address).
+
+- `game/ASSeqFlag.cpp` (0x7F23CECC-0x7F23D16C, was `game/Unk7F23CECC.cpp`)
+  is linked: a bit set (`new TUINT[n / 32 + 1]`). `Clear` matched only with
+  the word count in a local (otherwise it is reloaded after each store).
