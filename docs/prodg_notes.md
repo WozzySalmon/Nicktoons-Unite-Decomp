@@ -1000,3 +1000,22 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     OpenBarnyard's AMoviePlayer slots, with its vtable pointer at 0x20;
     PlayMovie takes a third, float argument (the volume from the sound
     manager's fn_7F03D688 for "InGame").
+- `game/AFrontEndPreLevelMovieState.cpp` (was `game/Unk7F007F68.cpp`) is
+  linked. Findings:
+  - GCC writes a file's `static const` data (internal linkage) at the end
+    of its `.rodata`, after the vtables, but data with external linkage
+    where it is defined. The level table and the movie lists come first
+    in the original, so they are static class members here.
+  - Non-const file statics are written where they are defined, so the
+    movie name arrays (`.data` and `.sdata`) give their strings first.
+  - `"_NTSC"` comes before `"%s%s"` and is set up at the start of
+    PlayMovie in a saved register: a local, declared first.
+  - Two stores for `m_bAskFirst` in the constructor: an if/else (the
+    false branch stores the argument, known to be 0 there); `?:` gives
+    one store.
+  - OnUpdate keeps `m_bAskFirst` in a local (a saved register, reused as
+    the zero for `m_bSkip`), its movie part is a nested if (the original
+    jumps to the shared `return TTRUE`), and the save state is put in a
+    local before `g_oTheApp`'s controller is read (with
+    `g_oTheApp.m_pStateController->PushState(new ...)` the controller is
+    read first).

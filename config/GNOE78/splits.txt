@@ -51,10 +51,14 @@ game/AFrontEndMovieState.cpp:
 	.data       start:0x800B6F60 end:0x800B6F78
 	.bss        start:0x800E8754 end:0x800E8784
 
-game/Unk7F007F68.cpp:
+game/AFrontEndPreLevelMovieState.cpp:
 	.vmtext     start:0x7F007F68 end:0x7F00879C
 	.ctors      start:0x7F31493C end:0x7F314940
 	.dtors      start:0x7F315238 end:0x7F31523C
+	.rodata     start:0x800434B0 end:0x80043700
+	.data       start:0x800B6F78 end:0x800B6F84
+	.bss        start:0x800E8784 end:0x800E87B4
+	.sdata      start:0x80195640 end:0x8019564C align:4
 
 game/Unk7F00879C.cpp:
 	.vmtext     start:0x7F00879C end:0x7F008F88
