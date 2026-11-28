@@ -760,3 +760,12 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   equal strings). The 4 bytes of `.sdata` after its singleton pointer
   (value 1, used by no code) went to `game/Unk7F00668C.cpp`, the next unit
   (dtk needs them in some unit); which unit owns them is unknown.
+- `game/Unk7F015224.cpp` was two source files (two `"bad_alloc"` strings
+  in its `.rodata`) and is now two linked units. `game/Unk7F015224.cpp`
+  (0x7F015224-0x7F0152E8) loads `data/huddata.trb` and finds its symbol
+  `"Main"` (both pointers in `.sdata`; their names and the two functions'
+  are unknown). `game/AHudElement.cpp` (0x7F0152E8-0x7F0154C0) is the HUD
+  elements' base class, also a `TGenericDList::TNode`. `new TTRB` needs
+  `toshi/TMemory.h` (the game's operator new), or GCC calls
+  `__builtin_new`. In both units GCC swaps two stores of the same zero
+  register: `a = 0; b = 0;` comes out as b, then a.

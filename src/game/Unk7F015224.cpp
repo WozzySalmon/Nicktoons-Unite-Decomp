@@ -1,21 +1,31 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class AHudElement: the TClass object, GetClass, the functions
-// the TClass is built from and the destructor (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F015224-0x7F0152E8: loads the HUD's data file (data/huddata.trb)
+// and finds its symbol "Main". AApplication::InitApp calls the loader and
+// AApplication's shutdown the unloader; many units read the two pointers.
+// Their names are unknown.
+
 #include <new>
-#include "toshi/TObject.h"
+#include "toshi/TTRB.h"
+#include "toshi/TMemory.h"
 
-class AHudElement : public TObject {
-    TDECLARE_CLASS();
+TTRB *lbl_80195658 = TNULL;
+void *lbl_8019565C = TNULL;
 
-public:
-    virtual ~AHudElement();
+extern "C" void fn_7F015224()
+{
+    lbl_80195658 = new TTRB;
+    if (lbl_80195658->Load("data/huddata.trb", 0) != TTRB::ERROR_OK) {
+        if (lbl_80195658)
+            delete lbl_80195658;
+        lbl_80195658 = TNULL;
+    } else {
+        lbl_8019565C = lbl_80195658->GetSymbolAddress("Main");
+    }
+}
 
-    TUINT8 m_aUnk[0x14];
-};
-
-TDEFINE_CLASS_NORUNTIME(AHudElement, TObject, 0x10000, 1);
-
-AHudElement::~AHudElement() {}
+extern "C" void fn_7F0152AC()
+{
+    if (lbl_80195658)
+        delete lbl_80195658;
+    lbl_80195658 = TNULL;
+    lbl_8019565C = TNULL;
+}
