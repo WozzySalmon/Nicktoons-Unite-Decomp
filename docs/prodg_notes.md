@@ -908,3 +908,10 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   source and is NonMatching: the code of `game/AFXShader.cpp` (the shader
   has two more pure slots, the material one more word), with the same
   mesh constructor that doesn't match. A fix for one fixes both.
+- `game/AWaterShader.cpp` (was `game/Unk7F04EA24.cpp`) has its real
+  source and is NonMatching: a water shader, material and mesh that no
+  Toshi decomp has (names are placeholders). The shader's destructor is
+  inline and the material's implicit, so both come after the static
+  initialiser; a stripped function's `0.35f` sits before the vtables.
+  Only the mesh's `Create` (`fn_7F04EB1C`) differs: GCC reuses the bit
+  test's register for the zero it stores (the source lists the attempts).
