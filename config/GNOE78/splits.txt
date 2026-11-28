@@ -180,15 +180,19 @@ game/Unk7F025A88.cpp:
 	.ctors      start:0x7F31499C end:0x7F3149A0
 	.dtors      start:0x7F315290 end:0x7F315294
 
-game/Unk7F025DE4.cpp:
+game/AAnimationBreakpointDebug.cpp:
 	.vmtext     start:0x7F025DE4 end:0x7F02603C
 	.ctors      start:0x7F3149A0 end:0x7F3149A4
 	.dtors      start:0x7F315294 end:0x7F315298
+	.rodata     start:0x80047CF0 end:0x80047D60
+	.bss        start:0x800E8BB4 end:0x800E8BE4
 
-game/Unk7F02603C.cpp:
+game/AAnimationBreakpointFrame.cpp:
 	.vmtext     start:0x7F02603C end:0x7F026294
 	.ctors      start:0x7F3149A4 end:0x7F3149A8
 	.dtors      start:0x7F315298 end:0x7F31529C
+	.rodata     start:0x80047D60 end:0x80047E10
+	.bss        start:0x800E8BE4 end:0x800E8C14
 
 game/Unk7F026294.cpp:
 	.vmtext     start:0x7F026294 end:0x7F0269A4

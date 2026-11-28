@@ -358,6 +358,8 @@ config.libs = [
             Object(Matching, "game/AWeaponGhostBaton.cpp"),
             Object(Matching, "game/AWeaponGhostCutlass.cpp"),
             Object(Matching, "game/AWeaponGhostMace.cpp"),
+            Object(Matching, "game/AAnimationBreakpointDebug.cpp"),
+            Object(Matching, "game/AAnimationBreakpointFrame.cpp"),
             Object(Matching, "game/ARandom.cpp"),
             Object(Matching, "game/ANavigatingComponent.cpp"),
             Object(Matching, "game/ANTEntityComponent.cpp"),

@@ -803,3 +803,17 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   zero word before the first string). The `"[ERROR] %s is to long..."`
   string also starts AAnimationBreakpointFrame's `.rodata`, so it is
   likely a header's inline function.
+- `game/AAnimationBreakpointDebug.cpp` and `game/AAnimationBreakpointFrame.cpp`
+  (were `game/Unk7F025DE4.cpp` and `game/Unk7F02603C.cpp`) are linked:
+  OpenBarnyard's AAnimationBreakpointDebug, and the same with a required
+  "Name". `include/game/AAnimationBreakpoint.h` declares the base (its
+  unit is still the original's code); here Create comes before SetTime
+  in the vtable. `PProperties::GetOptionalPropertyValue` and
+  `GetRequiredPropertyValue` (`include/toshi/PPropertyReader.h`) are small
+  functions that call a shared one with a flag (0 or 1; which name goes
+  with which flag is a guess). The property
+  names are pooled strings in `.sbss` (`lbl_80196CE4` "Message",
+  `lbl_80196CFC` "Name", `lbl_80196DCC` "Time"), found from the
+  TPString8Initialiser tables in `.data`. Frame's `.rodata` starts with an
+  unused `"[ERROR] %s is to long..."` and `""`, given by a never-emitted
+  inline function.
