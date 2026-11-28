@@ -2993,10 +2993,12 @@ toshi/TInputGCDeviceController.cpp:
 	.bss        start:0x801334D0 end:0x80133500
 	.sdata      start:0x801960EC end:0x801960F0
 
-game/Unk7F2ABC10.cpp:
+toshi/TInputGCInterface.cpp:
 	.vmtext     start:0x7F2ABC10 end:0x7F2ABEBC
 	.ctors      start:0x7F3151D0 end:0x7F3151D4
 	.dtors      start:0x7F315A58 end:0x7F315A5C
+	.rodata     start:0x800B0700 end:0x800B0798
+	.bss        start:0x80133500 end:0x80133530
 
 game/Unk7F2ABEBC.cpp:
 	.vmtext     start:0x7F2ABEBC end:0x7F2AE338

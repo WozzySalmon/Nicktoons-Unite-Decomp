@@ -656,3 +656,6 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     static initialiser, after the class's other inline functions). Used for
     TInputDeviceController's SetVibration and Unknown2 slots, whose
     OpenBarnyard names this game's code doesn't confirm (Neon's review).
+- `toshi/TInputGCInterface.cpp` (0x7F2ABC10-0x7F2ABEBC, was
+  `game/Unk7F2ABC10.cpp`) is linked: it makes and initialises one pad per
+  port, and its Deinitialise returns ReleaseAllDevices's result.

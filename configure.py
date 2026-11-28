@@ -420,6 +420,7 @@ config.libs = [
             Object(Matching, "toshi/TInputDeviceMouse.cpp"),
             Object(Matching, "toshi/TInputInterface.cpp"),
             Object(NonMatching, "toshi/TInputGCDeviceController.cpp"),
+            Object(Matching, "toshi/TInputGCInterface.cpp"),
             Object(NonMatching, "toshi/TSkeleton.cpp"),
             Object(NonMatching, "toshi/TString.cpp"),
             Object(Matching, "toshi/TStringManager.cpp"),
