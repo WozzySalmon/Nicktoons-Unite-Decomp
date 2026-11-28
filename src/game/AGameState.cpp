@@ -18,7 +18,7 @@ class TUnkGUIElement {
 public:
     // Takes the element out of its parent's list.
     void Unk7F2AC218() __asm__("fn_7F2AC218");
-    void AddChild(TUnkGUIElement *a_pChild) __asm__("fn_7F2AC354");
+    void AddChildHead(TUnkGUIElement *a_pChild) __asm__("fn_7F2AC354");
     // Inline: SetColourIndex loads the element once and shares the store.
     void SetFlag(TUINT32 a_uiFlag, TBOOL a_bSet)
     {
@@ -253,7 +253,7 @@ AGameState::~AGameState()
     }
 }
 
-TBOOL AGameState::ProcessInput(const void *a_pInputEvent)
+TBOOL AGameState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
 {
     T2DList<AGameState>::Iterator it;
 
@@ -277,7 +277,7 @@ TBOOL AGameState::Unk5(void *a_pUnk)
     return TFALSE;
 }
 
-TBOOL AGameState::ProcessCommand(TINT a_iCommand, const void *a_pInputEvent)
+TBOOL AGameState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent)
 {
     T2DList<AGameState>::Iterator it;
 
@@ -428,7 +428,7 @@ void AGameState::OnInsertion()
     m_pRectangle->m_uiColour = 0;
     m_pRectangle->SetVisible(TFALSE);
     m_pRectangle->m_uiFlags &= ~1;
-    TUnk801956D8::ms_pSingleton->m_pUnkCC->AddChild(m_pRectangle);
+    TUnk801956D8::ms_pSingleton->m_pUnkCC->AddChildHead(m_pRectangle);
 
     if (TUnk80195660::IsSingletonCreated()) {
         m_pMessageBox = new TUnk7F215A70();

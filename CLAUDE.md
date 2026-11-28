@@ -49,7 +49,8 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
      functions, members, virtual functions and static members. Never put it on a
      non-virtual destructor: ProDG then silently drops the destructor call
      (`delete p` only frees, and a local's destructor isn't called); on a
-     virtual one, a derived class's destructor fails to compile. Rename a symbol in `symbols.txt` only once its own
+     virtual one, a derived class's destructor fails to compile, and so does
+     the destructor of a class that has one as a member. Rename a symbol in `symbols.txt` only once its own
      code shows what it is.
    - A unit's strings and constants only pass objdiff's strict mode once the unit
      owns its `.rodata` range in `splits.txt` and the layout matches.

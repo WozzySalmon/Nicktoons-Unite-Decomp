@@ -3,6 +3,7 @@
 
 #include "toshi/TObject.h"
 #include "toshi/T2DList.h"
+#include "toshi/TInputInterface.h"
 
 class TUnk7F215A70;
 class TUnk7F038C88;
@@ -44,15 +45,15 @@ public:
     virtual ~AGameState();
 
     // The functions that return TTRUE once a child returns TTRUE.
-    virtual TBOOL ProcessInput(const void *a_pInputEvent) __asm__("fn_7F0102FC");
+    virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent) __asm__("fn_7F0102FC");
     // The state controller calls it with each input event before the
     // commands (see ProcessCommand).
-    virtual void Unk4(const void *a_pInputEvent) __asm__("fn_7F011534");
+    virtual void Unk4(const TInputInterface::InputEvent *a_pInputEvent) __asm__("fn_7F011534");
     virtual TBOOL Unk5(void *a_pUnk) __asm__("fn_7F0103CC");
     // OpenBarnyard's ProcessCommand: the state controller calls it with
     // each command the input event maps to. Each child is called with its
     // own input map pushed.
-    virtual TBOOL ProcessCommand(TINT a_iCommand, const void *a_pInputEvent) __asm__("fn_7F01049C");
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent) __asm__("fn_7F01049C");
     virtual TBOOL Unk7(void *a_pUnk) __asm__("fn_7F0105A0");
     virtual TBOOL Unk8(void *a_pUnk) __asm__("fn_7F010670");
     virtual TBOOL Unk9(void *a_pUnk1, void *a_pUnk2) __asm__("fn_7F010740");
@@ -104,7 +105,7 @@ public:
     TUnk7F038C88 *m_pRectangle;           // 0x54
 };
 
-inline void AGameState::Unk4(const void *a_pInputEvent) {}
+inline void AGameState::Unk4(const TInputInterface::InputEvent *a_pInputEvent) {}
 inline TBOOL AGameState::IsMessageShown() { return m_fMessageTime > 0.0f; }
 inline TBOOL AGameState::Unk13() { return TFALSE; }
 inline TINT AGameState::Unk23() { return 0; }

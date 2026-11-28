@@ -10,30 +10,10 @@
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
 #include "game/AFrontEndPreLevelMovieState.h"
+#include "game/TUnkGUIElement.h"
 
 // The classes AFrontEndPreLevelMovieState uses, named after their
 // constructors or their instance pointers, with only what it uses.
-
-// A GUI element (OpenBarnyard's T2GUIElement): its vtable pointer comes
-// after its first 0x48 bytes.
-class TUnkGUIElement {
-public:
-    // Takes the element out of its parent's list.
-    void Unk7F2AC218() __asm__("fn_7F2AC218");
-    void AddChild(TUnkGUIElement *a_pChild) __asm__("fn_7F2AC310");
-
-    TUINT8 m_aUnk00[0x8];
-    TUnkGUIElement *m_pParent; // 0x8
-    TUINT8 m_aUnk0C[0x3C];
-
-    virtual ~TUnkGUIElement();
-    virtual void Unk1(TFLOAT a_fUnk);
-    virtual void Unk2();
-    virtual void Unk3();
-    virtual void Unk4();
-    virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
-    virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
-};
 
 // The plasma background (0x64 bytes, game/Unk7F202744.cpp): a material
 // library and three of its materials.
@@ -43,14 +23,6 @@ public:
 
     TUINT8 m_aUnk4C[0x18];
 };
-
-// Kept in lbl_80196140 (as in AApplication.cpp): the root GUI element is at 0x4.
-class TUnk7F2BA68C {
-public:
-    void *m_pUnk00;
-    TUnkGUIElement *m_pRootElement; // 0x4
-};
-extern TUnk7F2BA68C *lbl_80196140;
 
 // The movie player (see src/game/AFrontEndMovieState.cpp).
 class AMoviePlayer {
@@ -277,7 +249,7 @@ void AFrontEndPreLevelMovieState::OnActivate()
 
     m_pBackground = new TUnk7F2029D8("data/matlibs/gui_plasma.ttl", "GradientBg", "PlasmaCloud", "PlasmaCloudAdditive");
     m_pBackground->SetDimensions(fWidth, fHeight);
-    pRoot->AddChild(m_pBackground);
+    pRoot->AddChildTail(m_pBackground);
     m_pBackground->Unk1(0.0f);
 }
 
@@ -302,7 +274,7 @@ void AFrontEndPreLevelMovieState::OnRemoval()
     AFrontEndState::OnRemoval();
 }
 
-TBOOL AFrontEndPreLevelMovieState::ProcessCommand(TINT a_iCommand, const void *a_pInputEvent)
+TBOOL AFrontEndPreLevelMovieState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent)
 {
     if (m_bAskFirst == TTRUE)
         return AFrontEndState::ProcessCommand(a_iCommand, a_pInputEvent);

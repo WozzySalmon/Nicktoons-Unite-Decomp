@@ -27,7 +27,7 @@ public:
     virtual void OnActivate() __asm__("fn_7F00845C");
     virtual void OnDeactivate() __asm__("fn_7F008598");
     virtual void OnRemoval() __asm__("fn_7F0085EC");
-    virtual TBOOL ProcessCommand(TINT a_iCommand, const void *a_pInputEvent) __asm__("fn_7F008664");
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent) __asm__("fn_7F008664");
     // New in this class (AFrontEndMovieState has its own); does nothing.
     virtual void Unk26() __asm__("fn_7F008740");
 

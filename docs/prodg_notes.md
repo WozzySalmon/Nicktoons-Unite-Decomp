@@ -1019,3 +1019,22 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     local before `g_oTheApp`'s controller is read (with
     `g_oTheApp.m_pStateController->PushState(new ...)` the controller is
     read first).
+- `game/AFrontEndSplashState.cpp` (was `game/Unk7F00879C.cpp`) is linked.
+  Findings:
+  - Its picture at 0xE4 is a member: GCC calls the member's destructor
+    directly with in-charge 2, and can't when that destructor has an
+    `__asm__` name ("no matching function for call to `X::__dt (int)`").
+    The picture's destructor (fn_7F03805C, the first slot of the vtable
+    its constructor stores) is renamed `_._12TUnk7F03800C`.
+  - Remove-from-parent and clearing `m_pParent` is an inline function of
+    the GUI element: the original stores the null through the picture's
+    address (`this + 0xE4`), not at `this + 0xEC`.
+  - OnActivate reads the GUI system's element at 0xCC before the two
+    stores of 7: a local.
+  - The GUI placeholders the front-end states share are in
+    `include/game/TUnkGUIElement.h`. fn_7F2AC310 and fn_7F2AC354 put the
+    child before and after the root of the element's child list at 0x24,
+    so they are OpenBarnyard's AddChildTail and AddChildHead.
+  - AGameState's ProcessInput, Unk4 and ProcessCommand now take
+    `const TInputInterface::InputEvent *` (the splash state reads the
+    event type at 0x4).

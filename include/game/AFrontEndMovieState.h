@@ -26,7 +26,7 @@ public:
     // Adds the full-screen picture that shows the legal screen and the logos.
     virtual void OnActivate() __asm__("fn_7F007D04");
     virtual void OnDeactivate() __asm__("fn_7F007DB8");
-    virtual TBOOL ProcessCommand(TINT a_iCommand, const void *a_pInputEvent) __asm__("fn_7F007E54");
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent) __asm__("fn_7F007E54");
 
     TUnk7F03800C *m_pPicture; // 0x58
     TFLOAT m_fTimer;          // 0x5C

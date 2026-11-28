@@ -60,10 +60,12 @@ game/AFrontEndPreLevelMovieState.cpp:
 	.bss        start:0x800E8784 end:0x800E87B4
 	.sdata      start:0x80195640 end:0x8019564C align:4
 
-game/Unk7F00879C.cpp:
+game/AFrontEndSplashState.cpp:
 	.vmtext     start:0x7F00879C end:0x7F008F88
 	.ctors      start:0x7F314940 end:0x7F314944
 	.dtors      start:0x7F31523C end:0x7F315240
+	.rodata     start:0x80043700 end:0x800438C8
+	.bss        start:0x800E87B4 end:0x800E87E4
 
 game/AFrontEndState.cpp:
 	.vmtext     start:0x7F008F88 end:0x7F0091A0
