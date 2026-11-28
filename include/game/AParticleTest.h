@@ -4,14 +4,8 @@
 #include "toshi/TObject.h"
 
 class PProperties;
-
-// A particle as the tests see it: they only read its age and its lifetime.
-// Its type is unknown.
-struct TUnkParticle {
-    TUINT8 m_aUnk00[0x54];
-    TFLOAT m_fAge;      // 0x54
-    TFLOAT m_fLifeTime; // 0x58
-};
+class AParticle;
+class AParticleAffector;
 
 // A test of a particle (8 bytes), the base of AParticleAgeTest and
 // AParticleAgeFractionTest. No Toshi decomp has it, so the functions keep
@@ -23,18 +17,21 @@ class AParticleTest : public TObject {
 public:
     virtual ~AParticleTest() {}
 
-    // Reads the test's properties (here only stores a_iUnk).
-    virtual void Create(TINT a_iUnk, const PProperties *a_pProperties) __asm__("fn_7F23854C");
+    // Reads the test's properties (here only keeps the affector). The
+    // affector (game/Unk7F22D138.cpp) passes itself, its "Test" block and
+    // the object it was created for (it keeps that at its 0x10).
+    virtual void Create(AParticleAffector *a_pAffector, const PProperties *a_pProperties, void *a_pUnk)
+        __asm__("fn_7F23854C");
     // Whether the particle passes the test.
-    virtual TBOOL Test(const TUnkParticle *a_pParticle) = 0;
+    virtual TBOOL Test(const AParticle *a_pParticle) = 0;
     // Where the particle is in the test's range (0 at the start, 1 at the end).
-    virtual TFLOAT GetFraction(const TUnkParticle *a_pParticle) __asm__("fn_7F23861C");
+    virtual TFLOAT GetFraction(const AParticle *a_pParticle) __asm__("fn_7F23861C");
 
-    TINT m_iUnk4; // 0x4
+    AParticleAffector *m_pAffector; // 0x4: the affector that made the test
 };
 
 // Inline, emitted after the static initialiser (after the destructor).
-inline TFLOAT AParticleTest::GetFraction(const TUnkParticle *a_pParticle)
+inline TFLOAT AParticleTest::GetFraction(const AParticle *a_pParticle)
 {
     return 0.0f;
 }

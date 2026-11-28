@@ -16,9 +16,9 @@ public:
     AWeaponGhostPhaseable(const TPString8 &a_rModelName) __asm__("fn_7F193EA8");
     virtual ~AWeaponGhostPhaseable();
 
-    virtual void Unk7F18BA0C() __asm__("fn_7F1940D0"); // does nothing
+    virtual void Unk7F18BA0C(TFLOAT a_fDeltaTime) __asm__("fn_7F1940D0"); // does nothing
 
-    TINT m_iUnk10;  // 0x10
+    TBOOL m_bUnk10; // 0x10
     TINT m_iUnk14;  // 0x14: 0x41 at first
     void *m_pUnk18; // 0x18: an 8-byte object
 };

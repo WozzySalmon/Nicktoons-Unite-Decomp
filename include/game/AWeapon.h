@@ -3,10 +3,12 @@
 
 #include "toshi/TObject.h"
 
+class TVector4;
+
 // Base class of the weapons (0x10 bytes). Only declared as far as its
 // subclasses need: its unit (game/Unk7F18B300.cpp) is still the original's
 // code, so the virtual functions keep their addresses' names, and their
-// argument types are guesses from their code.
+// argument types are guesses from their code and their overrides'.
 class AWeapon : public TObject {
     TDECLARE_CLASS();
 
@@ -14,17 +16,18 @@ public:
     virtual ~AWeapon();
 
     virtual TINT Unk7F18BA04() __asm__("fn_7F18BA04"); // returns 0x11
-    virtual void Unk7F18BA0C() __asm__("fn_7F18BA0C"); // does nothing
-    virtual void Unk7F18BA10() __asm__("fn_7F18BA10"); // does nothing
-    virtual void Unk7F18BA14(TINT a_iUnk) __asm__("fn_7F18BA14"); // sets m_iUnk08
+    // Does nothing; the overrides add the time step to a timer.
+    virtual void Unk7F18BA0C(TFLOAT a_fDeltaTime) __asm__("fn_7F18BA0C");
+    virtual void Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk) __asm__("fn_7F18BA10"); // does nothing
+    virtual void Unk7F18BA14(void *a_pEntity) __asm__("fn_7F18BA14"); // sets m_pEntity
     virtual TBOOL Unk7F18B470() __asm__("fn_7F18B470");
     virtual TBOOL Unk7F18B4BC() __asm__("fn_7F18B4BC");
     virtual void Unk7F18BA1C() __asm__("fn_7F18BA1C"); // does nothing
-    virtual void Unk7F18B490(TINT a_iUnk) __asm__("fn_7F18B490");
-    virtual void Unk7F18B524() __asm__("fn_7F18B524");
+    virtual void Unk7F18B490(TBOOL a_bUnk) __asm__("fn_7F18B490");
+    virtual TINT Unk7F18B524(TBOOL a_bUnk1, TBOOL a_bUnk2) __asm__("fn_7F18B524");
 
     void *m_pUnk04; // 0x4: an object with a reference count
-    TINT m_iUnk08;  // 0x8
+    void *m_pEntity; // 0x8: the entity holding the weapon (fn_7F18B524 checks for an APlayerEntity)
     TINT m_iUnk0C;  // 0xC
 };
 

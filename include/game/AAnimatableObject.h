@@ -19,7 +19,7 @@ class AAnimatableObject : public TObject {
     TDECLARE_CLASS();
 
 public:
-    void PlayAnimation(const TPString8 &a_rcName) __asm__("fn_7F020D04");
+    TBOOL PlayAnimation(const TPString8 &a_rcName) __asm__("fn_7F020D04");
 };
 
 #endif

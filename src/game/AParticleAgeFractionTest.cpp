@@ -19,15 +19,15 @@ AParticleAgeFractionTest::AParticleAgeFractionTest()
 {
 }
 
-void AParticleAgeFractionTest::Create(TINT a_iUnk, const PProperties *a_pProperties)
+void AParticleAgeFractionTest::Create(AParticleAffector *a_pAffector, const PProperties *a_pProperties, void *a_pUnk)
 {
-    AParticleTest::Create(a_iUnk, a_pProperties);
+    AParticleTest::Create(a_pAffector, a_pProperties, a_pUnk);
     a_pProperties->GetRequiredPropertyValue(m_fMinAgeFrac, g_strMinAgeFrac);
     a_pProperties->GetOptionalPropertyValue(m_fMaxAgeFrac, g_strMaxAgeFrac);
 }
 
 // As AParticleAgeTest's (include/game/AParticleAgeTest.h).
-TBOOL AParticleAgeFractionTest::Test(const TUnkParticle *a_pParticle)
+TBOOL AParticleAgeFractionTest::Test(const AParticle *a_pParticle)
 {
     TFLOAT fFraction = a_pParticle->m_fAge / a_pParticle->m_fLifeTime;
     if (m_fMaxAgeFrac != -1.0f) {
@@ -38,7 +38,7 @@ TBOOL AParticleAgeFractionTest::Test(const TUnkParticle *a_pParticle)
     return TFALSE;
 }
 
-TFLOAT AParticleAgeFractionTest::GetFraction(const TUnkParticle *a_pParticle)
+TFLOAT AParticleAgeFractionTest::GetFraction(const AParticle *a_pParticle)
 {
     TFLOAT fFraction = a_pParticle->m_fAge / a_pParticle->m_fLifeTime;
     TFLOAT fStart, fEnd;

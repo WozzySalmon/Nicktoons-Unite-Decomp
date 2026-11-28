@@ -6,7 +6,7 @@
 
 TDEFINE_CLASS_NORUNTIME(AParticleTest, TObject, 0x10000, 1);
 
-void AParticleTest::Create(TINT a_iUnk, const PProperties *a_pProperties)
+void AParticleTest::Create(AParticleAffector *a_pAffector, const PProperties *a_pProperties, void *a_pUnk)
 {
-    m_iUnk4 = a_iUnk;
+    m_pAffector = a_pAffector;
 }

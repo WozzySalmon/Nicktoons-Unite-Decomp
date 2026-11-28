@@ -2,6 +2,7 @@
 #define GAME_APARTICLEAGETEST_H
 
 #include "game/AParticleTest.h"
+#include "game/AParticle.h"
 
 // Passes particles whose age is in [MinAge, MaxAge) (0x10 bytes); a
 // MaxAge of -1 (the default) means no upper end, and the fraction then
@@ -13,9 +14,10 @@ class AParticleAgeTest : public AParticleTest {
 public:
     AParticleAgeTest();
 
-    virtual void Create(TINT a_iUnk, const PProperties *a_pProperties) __asm__("fn_7F238070");
-    virtual TBOOL Test(const TUnkParticle *a_pParticle) __asm__("fn_7F238188");
-    virtual TFLOAT GetFraction(const TUnkParticle *a_pParticle) __asm__("fn_7F2381DC");
+    virtual void Create(AParticleAffector *a_pAffector, const PProperties *a_pProperties, void *a_pUnk)
+        __asm__("fn_7F238070");
+    virtual TBOOL Test(const AParticle *a_pParticle) __asm__("fn_7F238188");
+    virtual TFLOAT GetFraction(const AParticle *a_pParticle) __asm__("fn_7F2381DC");
 
     TFLOAT m_fMinAge; // 0x8: "MinAge" (required), 0 at first
     TFLOAT m_fMaxAge; // 0xC: "MaxAge" (optional), -1 at first
@@ -23,7 +25,7 @@ public:
 
 // The tests are written as `!(a < b)`: each failing comparison jumps to
 // the shared `return TFALSE`.
-inline TBOOL AParticleAgeTest::Test(const TUnkParticle *a_pParticle)
+inline TBOOL AParticleAgeTest::Test(const AParticle *a_pParticle)
 {
     TFLOAT fAge = a_pParticle->m_fAge;
     if (m_fMaxAge != -1.0f) {
@@ -35,7 +37,7 @@ inline TBOOL AParticleAgeTest::Test(const TUnkParticle *a_pParticle)
 }
 
 // Both branches load the start (it is set in each).
-inline TFLOAT AParticleAgeTest::GetFraction(const TUnkParticle *a_pParticle)
+inline TFLOAT AParticleAgeTest::GetFraction(const AParticle *a_pParticle)
 {
     TFLOAT fStart, fEnd;
     if (m_fMaxAge != -1.0f) {

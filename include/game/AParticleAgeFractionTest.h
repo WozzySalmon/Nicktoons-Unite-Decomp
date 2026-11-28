@@ -2,6 +2,7 @@
 #define GAME_APARTICLEAGEFRACTIONTEST_H
 
 #include "game/AParticleTest.h"
+#include "game/AParticle.h"
 
 // AParticleAgeTest on the particle's age divided by its lifetime (0x10
 // bytes): passes particles whose fraction is in [MinAgeFrac, MaxAgeFrac); a
@@ -13,9 +14,10 @@ class AParticleAgeFractionTest : public AParticleTest {
 public:
     AParticleAgeFractionTest();
 
-    virtual void Create(TINT a_iUnk, const PProperties *a_pProperties) __asm__("fn_7F237D98");
-    virtual TBOOL Test(const TUnkParticle *a_pParticle) __asm__("fn_7F237DE8");
-    virtual TFLOAT GetFraction(const TUnkParticle *a_pParticle) __asm__("fn_7F237E44");
+    virtual void Create(AParticleAffector *a_pAffector, const PProperties *a_pProperties, void *a_pUnk)
+        __asm__("fn_7F237D98");
+    virtual TBOOL Test(const AParticle *a_pParticle) __asm__("fn_7F237DE8");
+    virtual TFLOAT GetFraction(const AParticle *a_pParticle) __asm__("fn_7F237E44");
 
     TFLOAT m_fMinAgeFrac; // 0x8: "MinAgeFrac" (required), 0 at first
     TFLOAT m_fMaxAgeFrac; // 0xC: "MaxAgeFrac" (optional), -1 at first

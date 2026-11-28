@@ -33,7 +33,7 @@ public:
     TFLOAT m_fUnk5C;      // 0x5C: 2 at first
     TINT m_iUnk60;        // 0x60
     TUINT32 m_uiColour;   // 0x64: a TColor's word, the alpha in its low byte
-    TINT m_iUnk68;        // 0x68
+    TUINT32 m_uiUnk68;    // 0x68: flags (the emitter sets 0x2)
     // 0x6C: Reset stores an integer 0 here, the constructor an integer 0
     // and then a float 0.
     union {

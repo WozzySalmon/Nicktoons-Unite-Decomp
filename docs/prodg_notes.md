@@ -706,8 +706,9 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   The two strings `"texture"` and `"allow_transparent"` are
   `TPString8Static`s that nothing uses.
 - `game/AParticleTest.cpp` (0x7F238528-0x7F238680, was `game/Unk7F238528.cpp`)
-  is linked: a small abstract TObject (a setter of the int at 0x4, a pure
-  slot and an inline getter returning 0.0f), names unknown. Its `.rodata`
+  is linked: the abstract particle test (`Create` keeps the affector at
+  0x4, a pure `Test`, and `GetFraction`, inline, returns 0.0f); see the
+  AParticleAgeTest entry below for the names. Its `.rodata`
   has no `"bad_alloc"`: the unit doesn't include `<new>` (its class is
   NORUNTIME, so no placement new is needed).
 - `game/ACameraHelper.cpp` (0x7F01FB44-0x7F01FCE8, was `game/Unk7F01FB44.cpp`)
@@ -809,8 +810,8 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   unit is still the original's code); here Create comes before SetTime
   in the vtable. `PProperties::GetOptionalPropertyValue` and
   `GetRequiredPropertyValue` (`include/toshi/PPropertyReader.h`) are small
-  functions that call a shared one with a flag (0 or 1; which name goes
-  with which flag is a guess). The property
+  functions that call a shared one with a flag (0 or 1) that nothing
+  reads; the callers show 0 is Optional and 1 Required. The property
   names are pooled strings in `.sbss` (`lbl_80196CE4` "Message",
   `lbl_80196CFC` "Name", `lbl_80196DCC` "Time"), found from the
   TPString8Initialiser tables in `.data`. Frame's `.rodata` starts with
