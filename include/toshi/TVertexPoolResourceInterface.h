@@ -9,7 +9,13 @@ class TVertexPoolResourceInterface : public TResource {
     TDECLARE_CLASS();
 
 public:
-    struct LockBuffer;
+    // What Lock fills in (0x28 bytes, OpenBarnyard's): ASysMesh's lock
+    // buffer has the index pool's right after it.
+    struct LockBuffer {
+        TUINT uiNumStreams;   // 0x0
+        TUINT32 uiOffset;     // 0x4
+        TUINT8 *apStreams[8]; // 0x8
+    };
 
     TVertexPoolResourceInterface();
     virtual ~TVertexPoolResourceInterface();

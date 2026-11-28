@@ -282,10 +282,13 @@ game/Unk7F045BDC.cpp:
 	.ctors      start:0x7F3149E8 end:0x7F3149EC
 	.dtors      start:0x7F3152D8 end:0x7F3152DC
 
-game/Unk7F046C78.cpp:
+game/ASysShader.cpp:
 	.vmtext     start:0x7F046C78 end:0x7F047534
 	.ctors      start:0x7F3149EC end:0x7F3149F0
 	.dtors      start:0x7F3152DC end:0x7F3152E0
+	.rodata     start:0x8004C2D8 end:0x8004C4E0
+	.bss        start:0x800E8FE0 end:0x800E9070
+	.sdata      start:0x801957A0 end:0x801957A4 align:4
 
 game/Unk7F047534.cpp:
 	.vmtext     start:0x7F047534 end:0x7F0484D0

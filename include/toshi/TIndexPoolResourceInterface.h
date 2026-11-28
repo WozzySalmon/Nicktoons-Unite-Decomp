@@ -11,7 +11,11 @@ class TIndexPoolResourceInterface : public TResource {
     TDECLARE_CLASS();
 
 public:
-    struct LockBuffer;
+    // What Lock fills in (OpenBarnyard's).
+    struct LockBuffer {
+        TUINT uiOffset;     // 0x0
+        TUINT16 *pBuffer;   // 0x4
+    };
 
     TIndexPoolResourceInterface();
     virtual ~TIndexPoolResourceInterface();

@@ -915,3 +915,17 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   initialiser; a stripped function's `0.35f` sits before the vtables.
   Only the mesh's `Create` (`fn_7F04EB1C`) differs: GCC reuses the bit
   test's register for the zero it stores (the source lists the attempts).
+- `game/ASysShader.cpp` (was `game/Unk7F046C78.cpp`) is linked:
+  OpenBarnyard's simple textured shader, material and mesh, with
+  constructors (the platform unit after it derives from them). Unlike
+  OpenBarnyard's, the mesh's `Validate` returns early when it is already
+  validated, calls a function that only returns `TTRUE` (`fn_7F0471F4`)
+  when the mesh has a string, and `CreateResource` ends with a call to
+  `Validate`. In `CreateResource` the pool flags are one `TUINT16`
+  variable, set to 0 before each factory is fetched (so it stays in a
+  saved register across the call), and the index pool's type
+  (`FLAGS_INDICES_TRISTRIP`) is computed into its own variable before the
+  flags. The material has an unset word at 0x5C before its vector.
+  `TVertexPoolResourceInterface::LockBuffer` (0x28 bytes) and
+  `TIndexPoolResourceInterface::LockBuffer` are now defined: the mesh's
+  lock buffer holds one of each.

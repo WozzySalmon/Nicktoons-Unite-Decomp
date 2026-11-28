@@ -378,6 +378,7 @@ config.libs = [
             Object(Matching, "game/AWorldShader.cpp"),
             Object(NonMatching, "game/ASkinShader.cpp"),
             Object(NonMatching, "game/AWaterShader.cpp"),
+            Object(Matching, "game/ASysShader.cpp"),
             Object(Matching, "game/AParticleAgeTest.cpp"),
             Object(Matching, "game/ASSeqFlag.cpp"),
             Object(NonMatching, "game/ACameraHelper.cpp"),
