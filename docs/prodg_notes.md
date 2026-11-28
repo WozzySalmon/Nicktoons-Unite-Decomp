@@ -904,3 +904,7 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     0x801957E0, were dropped and every later `.sdata` address moved down
     by 4. `align:4` on the unit's `.sdata` line fixes it; any 4-byte
     `.sdata` range that starts on an 8-byte boundary after a gap needs it.
+- `game/ASkinShader.cpp` (was `game/Unk7F0484D0.cpp`) has its real
+  source and is NonMatching: the code of `game/AFXShader.cpp` (the shader
+  has two more pure slots, the material one more word), with the same
+  mesh constructor that doesn't match. A fix for one fixes both.

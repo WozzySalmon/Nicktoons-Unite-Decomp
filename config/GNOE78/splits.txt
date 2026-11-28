@@ -292,7 +292,7 @@ game/Unk7F047534.cpp:
 	.ctors      start:0x7F3149F0 end:0x7F3149F4
 	.dtors      start:0x7F3152E0 end:0x7F3152E4
 
-game/Unk7F0484D0.cpp:
+game/ASkinShader.cpp:
 	.vmtext     start:0x7F0484D0 end:0x7F0489D4
 	.ctors      start:0x7F3149F4 end:0x7F3149F8
 	.dtors      start:0x7F3152E4 end:0x7F3152E8
