@@ -1,0 +1,29 @@
+#ifndef TOSHI_TVERTEXPOOLRESOURCEINTERFACE_H
+#define TOSHI_TVERTEXPOOLRESOURCEINTERFACE_H
+
+#include "toshi/TVertexFactoryResourceInterface.h"
+
+// The base of the renderer's vertex buffers (0x38 bytes), as in
+// OpenBarnyard. The code is in src/toshi/TVertexPoolResourceInterface.cpp.
+class TVertexPoolResourceInterface : public TResource {
+    TDECLARE_CLASS();
+
+public:
+    struct LockBuffer;
+
+    TVertexPoolResourceInterface();
+    virtual ~TVertexPoolResourceInterface();
+
+    virtual void OnDestroy();
+    virtual TBOOL Lock(LockBuffer *a_pLockBuffer) = 0;
+    virtual void Unlock(TUINT16 a_uiNewNumVertices) = 0;
+    virtual TBOOL Create(TVertexFactoryResourceInterface *a_pFactory, TUINT16 a_uiMaxVertices, TUINT16 a_uiFlags);
+
+    TVertexFactoryResourceInterface *m_pFactory; // 0x2C
+    TUINT16 m_uiFlags;                           // 0x30
+    TUINT16 m_uiMaxVertices;                     // 0x32
+    TUINT16 m_uiNumVertices;                     // 0x34
+    TUINT16 m_uiLockCount;                       // 0x36
+};
+
+#endif

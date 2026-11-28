@@ -2936,10 +2936,12 @@ toshi/TVertexFactoryResourceInterface.cpp:
 	.rodata     start:0x800AF658 end:0x800AF728
 	.bss        start:0x80133300 end:0x80133330
 
-game/Unk7F2A7C78.cpp:
+toshi/TVertexPoolResourceInterface.cpp:
 	.vmtext     start:0x7F2A7C78 end:0x7F2A7E70
 	.ctors      start:0x7F3151B4 end:0x7F3151B8
 	.dtors      start:0x7F315A3C end:0x7F315A40
+	.rodata     start:0x800AF728 end:0x800AF800
+	.bss        start:0x80133330 end:0x80133360
 
 game/Unk7F2A7E70.cpp:
 	.vmtext     start:0x7F2A7E70 end:0x7F2A872C

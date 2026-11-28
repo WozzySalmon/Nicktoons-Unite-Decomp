@@ -412,6 +412,7 @@ config.libs = [
             Object(Matching, "toshi/TTextureResource.cpp"),
             Object(NonMatching, "toshi/TTransformObject.cpp"),
             Object(Matching, "toshi/TVertexFactoryResourceInterface.cpp"),
+            Object(Matching, "toshi/TVertexPoolResourceInterface.cpp"),
             Object(NonMatching, "toshi/TSkeleton.cpp"),
             Object(NonMatching, "toshi/TString.cpp"),
             Object(Matching, "toshi/TStringManager.cpp"),
