@@ -885,3 +885,10 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   that unit's bytes don't change), and stores its fields in field order.
   Its `.rodata` has only `"[ERROR] %s is to long..."` after `"bad_alloc"`
   (`include/toshi/TRenderName.h`; its `""` is in the padding).
+- `game/AFXShader.cpp` (was `game/Unk7F04F4F8.cpp`) has its real source
+  and is NonMatching: OpenBarnyard's effects shader (its members 4 bytes
+  further on, after the singleton's), a material without the texture
+  array, and a mesh with three materials. All three have constructors
+  (a platform unit derives from them). Only the mesh's constructor
+  (`__7AFXMesh`) differs, in the order of its stores and of MemClear's
+  arguments; the source lists what was tried.
