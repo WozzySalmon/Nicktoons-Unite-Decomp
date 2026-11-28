@@ -865,3 +865,10 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     shader is defined first (forward declarations don't count).
   - The shader's singleton pointer (`.sdata` 0x80195818) is defined here;
     each shader unit around it owns the next word of `.sdata`.
+- `game/AGrassShader.cpp` (was `game/Unk7F04EDF0.cpp`) is linked: the
+  same layout as `game/AStaticInstanceShader.cpp`. The shader's 8 own
+  functions are OpenBarnyard's, inline here (emitted after the static
+  initialiser, before the material's). Its constructor was removed by the
+  linker, but its `0.5f` (OpenBarnyard's `m_Unk2`) stayed between the
+  strings and the vtables, so it is `TSTRIPPED`. The mesh's `OnDestroy`
+  doesn't call `TMesh::OnDestroy`.

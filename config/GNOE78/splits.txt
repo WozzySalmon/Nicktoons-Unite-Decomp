@@ -337,10 +337,13 @@ game/Unk7F04EA24.cpp:
 	.ctors      start:0x7F314A14 end:0x7F314A18
 	.dtors      start:0x7F315304 end:0x7F315308
 
-game/Unk7F04EDF0.cpp:
+game/AGrassShader.cpp:
 	.vmtext     start:0x7F04EDF0 end:0x7F04F180
 	.ctors      start:0x7F314A18 end:0x7F314A1C
 	.dtors      start:0x7F315308 end:0x7F31530C
+	.rodata     start:0x8004DB88 end:0x8004DD90
+	.bss        start:0x800EF650 end:0x800EF6E0
+	.sdata      start:0x80195814 end:0x80195818
 
 game/AStaticInstanceShader.cpp:
 	.vmtext     start:0x7F04F180 end:0x7F04F4F8
