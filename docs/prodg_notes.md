@@ -822,3 +822,19 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   linked: OpenBarnyard's, with only the "PlayAnimation" mode (the model
   and bone names are never read). Pooled strings compare by pointer
   (`TPString8::operator==`).
+- `game/AParticleAgeTest.cpp` (was `game/Unk7F237FAC.cpp`) is linked and
+  `game/AParticleAgeFractionTest.cpp` (was `game/Unk7F237CD4.cpp`) has
+  its real source: two AParticleTest subclasses that read "MinAge" and
+  "MaxAge" (or "...Frac") and test a particle's age (or age / lifetime)
+  against them. AParticleTest's slots now have their real arguments
+  (slot 4 passes the properties on). Found there:
+  - `if (!(a < min) && !(a >= max)) return TTRUE;` gives the original's
+    two jumps to a shared `return TFALSE`; `a >= min && a < max` or two
+    early returns invert a branch.
+  - `GetFraction` matched in AParticleAgeTest only with the start set in
+    both branches (`fStart = m_fMinAge;` twice), as the original loads it.
+  - AParticleAgeFractionTest's `GetFraction` (`fn_7F237E44`) still differs
+    in registers: the original keeps the fraction in f0 and subtracts the
+    numerator first. Tried: the same shape as AParticleAgeTest's, an inline
+    helper for the fraction, `==` instead of `!=`, the end set before the
+    start, the subtractions in locals, a local for the maximum.

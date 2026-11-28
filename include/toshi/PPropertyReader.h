@@ -17,8 +17,12 @@ public:
     // into the key that the lookup builds; what it means is unknown. The
     // names Optional (0, 7 functions) and Required (1, 5 functions) are a
     // guess from OpenBarnyard's two families, which have the same code.
+    TBOOL GetOptionalPropertyValue(TFLOAT &a_rOut, const TPString8 &a_rcName) const
+        __asm__("fn_7F28638C");
     TBOOL GetOptionalPropertyValue(TPString8 &a_rOut, const TPString8 &a_rcName) const
         __asm__("fn_7F2863B0");
+    TBOOL GetRequiredPropertyValue(TFLOAT &a_rOut, const TPString8 &a_rcName) const
+        __asm__("fn_7F286464");
     TBOOL GetRequiredPropertyValue(TPString8 &a_rOut, const TPString8 &a_rcName) const
         __asm__("fn_7F286488");
 };

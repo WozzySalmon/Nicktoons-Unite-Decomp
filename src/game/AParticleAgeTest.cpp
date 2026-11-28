@@ -1,0 +1,27 @@
+// Unit 0x7F237FAC-0x7F238270 (was game/Unk7F237FAC.cpp): AParticleAgeTest
+// (include/game/AParticleAgeTest.h).
+
+#include <new>
+// Nothing here uses it, but the original's .rodata has its strings after
+// "bad_alloc", so the file includes it or a header that does.
+#include "toshi/TTextureFactory.h"
+#include "game/AParticleAgeTest.h"
+#include "toshi/PPropertyReader.h"
+
+// Pooled strings (TPString8Initialiser tables fill them in).
+extern TPString8 g_strMinAge __asm__("lbl_80196CE8");
+extern TPString8 g_strMaxAge __asm__("lbl_80196CD4");
+
+TDEFINE_CLASS(AParticleAgeTest, AParticleTest, 0x10000, 4);
+
+AParticleAgeTest::AParticleAgeTest()
+    : m_fMinAge(0.0f), m_fMaxAge(-1.0f)
+{
+}
+
+void AParticleAgeTest::Create(TINT a_iUnk, const PProperties *a_pProperties)
+{
+    AParticleTest::Create(a_iUnk, a_pProperties);
+    a_pProperties->GetRequiredPropertyValue(m_fMinAge, g_strMinAge);
+    a_pProperties->GetOptionalPropertyValue(m_fMaxAge, g_strMaxAge);
+}

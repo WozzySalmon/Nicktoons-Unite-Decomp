@@ -2391,15 +2391,17 @@ game/Unk7F236B6C.cpp:
 	.ctors      start:0x7F315080 end:0x7F315084
 	.dtors      start:0x7F31592C end:0x7F315930
 
-game/Unk7F237CD4.cpp:
+game/AParticleAgeFractionTest.cpp:
 	.vmtext     start:0x7F237CD4 end:0x7F237FAC
 	.ctors      start:0x7F315084 end:0x7F315088
 	.dtors      start:0x7F315930 end:0x7F315934
 
-game/Unk7F237FAC.cpp:
+game/AParticleAgeTest.cpp:
 	.vmtext     start:0x7F237FAC end:0x7F238270
 	.ctors      start:0x7F315088 end:0x7F31508C
 	.dtors      start:0x7F315934 end:0x7F315938
+	.rodata     start:0x800A7690 end:0x800A7770
+	.bss        start:0x8012D9C4 end:0x8012D9F4
 
 game/Unk7F238270.cpp:
 	.vmtext     start:0x7F238270 end:0x7F238528
