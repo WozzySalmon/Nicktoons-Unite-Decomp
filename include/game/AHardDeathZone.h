@@ -13,7 +13,7 @@ public:
     AHardDeathZone();
     virtual ~AHardDeathZone(); // slot 1: fn_7F15FC50
 
-    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk); // slot 32
+    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     void Unk7F160038();
     virtual void Unk7F084654(); // slot 35

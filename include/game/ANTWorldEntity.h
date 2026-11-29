@@ -115,7 +115,7 @@ public:
     // Slot 32: a_rObject is the other object (ANTWorldEntity's own version
     // reacts when it is an ANTCharEntity) and a_pUnk is passed on to its
     // slot 33.
-    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk) __asm__("fn_7F0836B8"); // slot 32
+    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3) __asm__("fn_7F0836B8"); // slot 32
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F084650"); // slot 33
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F0828CC"); // slot 34: APropGlowStatic reads its properties
     virtual void Unk7F084654() __asm__("fn_7F084654"); // slot 35

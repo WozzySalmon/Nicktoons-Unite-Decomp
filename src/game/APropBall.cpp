@@ -97,7 +97,7 @@ void APropBall::Unk7F08461C(TINT a_iUnk)
         ((TUnk7F021524 *)m_pAnimD0)->Unk7F021188(a_iUnk);
 }
 
-void APropBall::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk)
+void APropBall::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     TClass *pOtherClass = &ANTCharEntity::ms_oClass;
     TClass *pClass = a_rObject.GetClass();

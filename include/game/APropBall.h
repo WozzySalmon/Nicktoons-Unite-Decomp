@@ -19,7 +19,7 @@ public:
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F08461C(TINT a_iUnk); // slot 18
-    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk); // slot 32
+    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual TBOOL Unk7F0846A4(); // slot 49: inline, emitted after the static initialiser
 

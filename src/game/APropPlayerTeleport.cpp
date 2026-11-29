@@ -60,7 +60,7 @@ void APropPlayerTeleport::Unk7F082B5C(TFLOAT a_fDeltaTime)
     ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
 }
 
-void APropPlayerTeleport::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk)
+void APropPlayerTeleport::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     TVector4 *pPoint = a_pUnk;
     TClass *pTestClass = &APlayerEntity::ms_oClass;

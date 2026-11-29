@@ -18,7 +18,7 @@ public:
     virtual ~APropAnemone();
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk); // slot 32
+    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34, TUnk7F13ED24 slot 2
     virtual void Unk7F084658(); // slot 37

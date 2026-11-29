@@ -21,7 +21,7 @@ APropMiniGameTrigger::APropMiniGameTrigger() : m_iUnk100(4), m_iUnk104(0) {}
 
 APropMiniGameTrigger::~APropMiniGameTrigger() {}
 
-void APropMiniGameTrigger::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk)
+void APropMiniGameTrigger::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (!m_iUnk104 && Unk7F153FCC(a_rObject) && m_iUnk100 != 4) {
         Unk7F08467C(TNULL, TNULL);

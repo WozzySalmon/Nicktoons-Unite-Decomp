@@ -15,7 +15,7 @@ APropTriggerTogether::APropTriggerTogether()
     Unk7F15573C();
 }
 
-void APropTriggerTogether::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk)
+void APropTriggerTogether::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     TClass *pClass = &APlayerEntity::ms_oClass;
     if (!a_rObject.GetClass()->IsA(pClass))

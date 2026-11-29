@@ -230,7 +230,7 @@ TVector4 APropSeesaw::Unk7F084834(const TVector4 &a_rcVec, ANTWorldEntity *a_pEn
     return oResult;
 }
 
-void APropSeesaw::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk)
+void APropSeesaw::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     TClass *pClass = a_rObject.GetClass();
     if (pClass->IsA(&APlayerEntity::ms_oClass)) {

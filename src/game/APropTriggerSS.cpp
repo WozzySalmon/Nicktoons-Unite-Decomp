@@ -18,7 +18,7 @@ void APropTriggerSS::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F069CC4(m_iUnk100, "EndLevel");
 }
 
-void APropTriggerSS::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk)
+void APropTriggerSS::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (Unk7F153FCC(a_rObject))
         Unk7F154D98();

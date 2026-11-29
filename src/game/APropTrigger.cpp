@@ -91,7 +91,7 @@ void APropTrigger::Unk7F082B5C(TFLOAT a_fDeltaTime)
     ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
 }
 
-void APropTrigger::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk)
+void APropTrigger::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() == TTRUE)
         return;

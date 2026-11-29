@@ -301,7 +301,7 @@ TBOOL TUnk7F1808E0::Unk5(ANTWorldEntity *a_pEntity)
     TObject *pObject = pArg->m_pObj34;
     ANTWorldEntity *pEntity = &static_cast<ANTWorldEntity &>(*pObject);
     if (pEntity->GetClass()->IsA(pTriggerClass) != 0) {
-        pEntity->Unk7F0836B8(*pObject, TNULL);
+        pEntity->Unk7F0836B8(*pObject, TNULL, TNULL, TNULL);
     }
     return TFALSE;
 }

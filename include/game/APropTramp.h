@@ -20,7 +20,7 @@ public:
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F15C7D8"); // slot 11
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform) __asm__("fn_7F15C6F0"); // slot 12
     virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F15C764"); // slot 14
-    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk) __asm__("fn_7F15CCA4"); // slot 32
+    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3) __asm__("fn_7F15CCA4"); // slot 32
     virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties) __asm__("fn_7F15CEE4"); // slot 34
     virtual void Unk7F082B04(const TVector4 &a_rcColour) __asm__("fn_7F15D254"); // slot 66
     virtual void Unk7F13D4A4() __asm__("fn_7F15CFA0"); // slot 81

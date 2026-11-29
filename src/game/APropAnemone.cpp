@@ -64,10 +64,10 @@ void APropAnemone::Unk7F082B5C(TFLOAT a_fDeltaTime)
     m_pAnimD0->PlayAnimation(lbl_8019709C);
 }
 
-void APropAnemone::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk)
+void APropAnemone::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (m_iUnk1AC == 1)
-        APropTramp::Unk7F0836B8(a_rObject, a_pUnk);
+        APropTramp::Unk7F0836B8(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
 }
 
 void APropAnemone::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)

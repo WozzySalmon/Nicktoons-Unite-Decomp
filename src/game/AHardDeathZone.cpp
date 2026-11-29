@@ -30,7 +30,7 @@ AHardDeathZone::AHardDeathZone()
 
 AHardDeathZone::~AHardDeathZone() {}
 
-void AHardDeathZone::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk)
+void AHardDeathZone::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (TDeathZoneList::IsEmpty(&m_oList))
         return;
