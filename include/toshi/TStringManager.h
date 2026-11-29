@@ -39,6 +39,10 @@ public:
 // keep their address names. The code is in src/toshi/TStringManager.cpp.
 class TStringManager {
 public:
+    // libsn's sprintf in main's .text: some game code formats straight into
+    // a stack buffer instead of going through String8Format.
+    static TINT Unk80007FF0(TCHAR *a_szBuffer, const TCHAR *a_szFormat, ...) __asm__("fn_80007FF0");
+
     // strcmp, or strncmp when a_iLength isn't -1.
     static TINT String8Compare(const TCHAR *a_szA, const TCHAR *a_szB, TINT a_iLength = -1); // fn_7F295FC8
     // stricmp, or strnicmp when a_iLength isn't -1 (case-insensitive).

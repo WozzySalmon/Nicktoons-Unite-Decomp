@@ -2228,10 +2228,12 @@ game/ATeleporterHelper.cpp:
 	.rodata     start:0x80095D18 end:0x80095FD8
 	.bss        start:0x8012C968 end:0x8012C998
 
-game/Unk7F1AB5C4.cpp:
+game/AWaypointEntity.cpp:
 	.vmtext     start:0x7F1AB5C4 end:0x7F1ABBCC
 	.ctors      start:0x7F314F18 end:0x7F314F1C
 	.dtors      start:0x7F3157F8 end:0x7F3157FC
+	.rodata     start:0x80095FD8 end:0x800962A0
+	.bss        start:0x8012C998 end:0x8012C9C8
 
 game/Unk7F1ABBCC.cpp:
 	.vmtext     start:0x7F1ABBCC end:0x7F1ACA78
