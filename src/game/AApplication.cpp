@@ -219,7 +219,6 @@ void fn_7F2ADD08(const TCHAR *a_szFile);
 void fn_7F2ADC38(void);
 void fn_7F2BA7F0(void);
 void fn_7F263FA4(void);
-void fn_7F0749F4(void);
 void fn_7F006BC0(TINT *, TINT *);
 void fn_7F0152AC(void);
 void fn_7F06269C(void);
@@ -245,10 +244,12 @@ public:
     void Unk7F028C7C() __asm__("fn_7F028C7C"); // fn_7F028C7C
     UNK_SINGLETON_STATICS(TUnk801956AC, "lbl_801956AC");
 };
+// game/AEntityAnimUnitTest.cpp's two free functions.
+void Unk7F07496C();
+void Unk7F0749F4();
 extern TMemory::MemBlock *lbl_800E86D0[];
 extern TINT lbl_80195B20;
 extern "C" {
-void fn_7F07496C(void);
 void fn_7F006B28(TINT *, TINT *, TINT);
 void fn_7F015224(void);
 void fn_7F2ADC3C(const TCHAR *a_szFile);
@@ -441,7 +442,7 @@ void AApplication::InitApp()
     m_pUnk20->Update(0.0f);
     m_pUnk4C = new TUnk7F039648;
     PrintMemInfo("sound_block", lbl_800E86D0[1]);
-    fn_7F07496C();
+    Unk7F07496C();
     m_pUnk6C = new TUnk7F2402AC;
     m_pUnk68 = new TUnk7F240314(0x2000, 0x20, 0x2040, 0);
     m_pUnk48->Unk7F03FD24(g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.Unk7F240914());
@@ -792,7 +793,7 @@ TBOOL AApplication::OnDestroy()
         m_pUnk68 = TNULL;
         delete m_pUnk6C;
         m_pUnk6C = TNULL;
-        fn_7F0749F4();
+        Unk7F0749F4();
         fn_7F006BC0(&lbl_80195B18, &lbl_80195B1C);
         fn_7F0152AC();
         fn_7F06269C();
