@@ -11,6 +11,7 @@
 #include "toshi/TMatrix44.h"
 
 class AAIMoveProbe;
+class AAINavigator;
 class AMotorComponent;
 class TUnk7F0AFC6C;
 
@@ -185,7 +186,8 @@ public:
     TUnk7F074AB4 *m_pMotor;        // 0x9C
     TUnk7F0AFC6C *m_pUnkA0;       // 0xA0
     AAIMoveProbe *m_pMoveProbe;    // 0xA4
-    TUINT8 m_aUnkA8[0xC];          // 0xA8..0xB3
+    AAINavigator *m_pUnkA8;        // 0xA8: AWalkerSchedule calls its Unk7F1BD1FC
+    TUINT8 m_aUnkAC[8];            // 0xAC..0xB3
     // APropDoorTrigger's slot 43 copies this pooled string and compares it
     // with the door's "PermanentTrigger" property.
     TPString8 m_strUnkB4;          // 0xB4

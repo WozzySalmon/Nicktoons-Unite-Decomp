@@ -8,7 +8,10 @@
 // ACalamitousSchedule's 0xAF interrupt (APlanktonSchedule's slot 19 reads
 // the float at +0xF8).
 struct TUnk80195B1CObject {
-    TUINT8 m_aUnk0[0xF8];  // 0x00..0xF7
+    TUINT8 m_aUnk0[0x18];  // 0x00..0x17
+    TFLOAT m_fUnk18;       // 0x18: AWalkerSchedule's slot 15 copies this
+    TFLOAT m_fUnk1C;       // 0x1C: AWalkerSchedule's slot 15 copies this
+    TUINT8 m_aUnk20[0xD8]; // 0x20..0xF7
     TFLOAT m_fUnkF8;       // 0xF8
     TUINT8 m_aUnkFC[0x2C]; // 0xFC..0x127
     TFLOAT m_fUnk128;      // 0x128

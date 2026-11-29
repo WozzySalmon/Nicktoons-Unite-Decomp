@@ -5825,3 +5825,49 @@ Findings worth keeping:
     rather than immediately after `Unk7F05C5A0`, and its decrement is
     `addi -1` where the original has `subi 1`; this is the main reason slot
     81 does not match.
+`game/AWalkerSchedule.cpp` (was `game/Unk7F0F69C8.cpp`) has its real source
+but stays NonMatching: slots 16 (`Unk7F1C0EC0`) and 17 (`Unk7F1C0358`) do not
+match. AWalkerSchedule (0x5C bytes, parent AEnemySchedule) registers five
+schedules (ids 0x55-0x59: Summon, JumpSlam, Charge, GhostBlast, Teleport) in
+the table at 0x80129240. Its constructor allows the five tasks as interrupts
+for schedule groups 0 and 1; slot 14 turns task ids 0x7D-0x84 into calls of
+slot 15, slot 15 starts the "L1_CS2" sequence on task 0x10 and takes the
+remaining time from the sdata object at 0x80195B1C, and slot 16 asks the
+behaviour for a target and pushes a sequence near it on task 0x1B.
+
+- The .rodata layout matches the original byte for byte: the four zero bytes
+  after "bad_alloc" come from `AWalkerSchedule::UnkStripped()` returning "",
+  then comes TRenderName.h's "[ERROR]" string, the five pair tables (Summon,
+  JumpSlam, Charge, GhostBlast, Teleport, in address order), the five
+  schedule-name strings, the constants, the vtable, the class name, "L1_CS2"
+  and two int lists. The TClass definition precedes the TPString8Static
+  definition so the static initialiser keeps its order.
+- Slot 15 needs a `pThis` local, a switch, and a second copy of the parent
+  call for ids 0x7E/0x82. Slot 14 needs a switch and explicit `pThis`/`iUnk`
+  locals: a range check is strength-reduced to `addi`/`cmplwi`.
+- Slot 16's task 0x1B computes a vector from the behaviour's slot 26, scales
+  it by one of four distances (4.5/3.5/2.0 cutoffs) and calls main's
+  `AAINavigator::Unk7F1BD1FC(oStep, 0, 0, 0.5f)` through the entity's 0xA8
+  member. Writing the cutoffs as `if (!(x <= limit))` gives the original's
+  `cror un,eq,lt`/`bso` chain and the constants in the right order. The
+  original keeps `this` in r31 and a pointer to the target vector in r30 and
+  uses a 0x68-byte frame; every source form tried (with and without that
+  pointer local, named or inline scale vectors, by-value and by-reference
+  vector arguments) gave the opposite registers or a 0x58/0x60/0x70-byte
+  frame, so the body still differs.
+- Slot 17's case 0xF reads a timeout at 0x58; the original tail-merges the
+  shared slot-18 check and slot-15 call into two blocks after the switch.
+  Gotos, a shared `break` and separate calls did not produce that block order.
+- Built against main's shared headers: `AEnemySchedule.h`'s `void
+  *Unk7F0C59F8()` is used with a cast, and `AAIBehaviour.h`'s slot 21 keeps
+  main's `void *` return. Slot 26's declaration was changed from main's
+  `void Unk7F1B7F84()` to `TBOOL Unk7F1B7F84(TVector4 &)`: the original call
+  passes r4 = &vector and the callee writes that vector (fn_7F0F6E28), and no
+  other unit calls that slot. `ANTWorldEntity.h` keeps main's `AAINavigator`
+  forward declaration; `TUnk80195B1C.h` gained `m_fUnk18`/`m_fUnk1C` at their
+  offsets, keeping `m_fUnkF8`/`m_fUnk128` untouched for the other schedules.
+- New placeholder: `AWalkerBehaviour.h` for the behaviour's float at 0x124.
+  The unit's six own overrides and the non-virtual member are declared without
+  original-name labels; link.json renames the original fn_ symbols to their
+  mangled C++ names, and the task tables and pooled string have
+  AWalkerSchedule-prefixed global names so they cannot bind to other units.

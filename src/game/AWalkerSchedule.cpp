@@ -1,0 +1,248 @@
+// Unit 0x7F0F69C8-0x7F0F73B0 (was game/Unk7F0F69C8.cpp):
+// AWalkerSchedule (include/game/AWalkerSchedule.h).
+
+#include <new>
+// AWalkerSchedule.h's inline UnkStripped supplies the four zero bytes right
+// after "bad_alloc"; TRenderName.h supplies the "[ERROR]" string that
+// follows them, with no code in this unit using it.
+#include "game/AWalkerSchedule.h"
+#include "toshi/TRenderName.h"
+#include "toshi/TPString8Static.h"
+#include "game/AApplication.h"
+#include "game/ASSeqState.h"
+#include "game/AAIBehaviour.h"
+#include "game/AEnemy.h"
+#include "game/AWalkerBehaviour.h"
+#include "game/AAINavigator.h"
+#include "game/TUnk80195B1C.h"
+
+extern TPString8Static s_strAWalkerScheduleL1CS2;
+
+// The task lists, in the order they appear in the original's .rodata.
+extern const TUnk7F1C2378Pair s_aAWalkerScheduleUnk524[3] = {
+    {7, 0.0f}, {0x21, 0.0f}, {0x7D, 2.0f},
+};
+extern const TUnk7F1C2378Pair s_aAWalkerScheduleUnk53C[4] = {
+    {0x1B, 0.0f}, {4, 0.0f}, {0x7E, 1.5f}, {0x0F, 0.0f},
+};
+extern const TUnk7F1C2378Pair s_aAWalkerScheduleUnk55C[4] = {
+    {0x21, 0.0f}, {0x80, 0.45f}, {0x81, 0.75f}, {0x7F, 1.5f},
+};
+extern const TUnk7F1C2378Pair s_aAWalkerScheduleUnk57C[3] = {
+    {0x21, 0.0f}, {0x82, 2.48f}, {0x0F, 0.0f},
+};
+extern const TUnk7F1C2378Pair s_aAWalkerScheduleUnk594[3] = {
+    {0x84, 0.64f}, {0x0F, 2.0f}, {0x83, 1.3f},
+};
+
+// The two int lists after the vtable and the class name.
+static const TINT s_aiAWalkerScheduleUnk730[10] = {
+    0x56, 4, 0x16, 0x17, 0x10, 9, 10, 11, 0x13, 0x14,
+};
+static const TINT s_aiAWalkerScheduleUnk758[14] = {
+    0x55, 0x56, 0x57, 0x58, 0x59, 4, 0x16, 0x17, 0x10, 9, 10, 11, 0x13, 0x14,
+};
+
+TClass *AWalkerSchedule::GetClass() const { return &ms_oClass; }
+TObject *AWalkerSchedule::CreateTObject() { return new AWalkerSchedule(); }
+TObject *AWalkerSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AWalkerSchedule(); }
+
+void AWalkerSchedule::InitialiseClass()
+{
+    g_oUnk80129240.m_iUnk0 = 0x55;
+    g_oUnk80129240.Get(0x55)->Unk7F1C27E4(0x55, s_aAWalkerScheduleUnk524, 3, TNULL, 0, "Walker_Summon");
+    const void *pList = s_aiAWalkerScheduleUnk730;
+    g_oUnk80129240.Get(0x56)->Unk7F1C27E4(0x56, s_aAWalkerScheduleUnk53C, 4, pList, 10, "Walker_JumpSlam");
+    g_oUnk80129240.Get(0x59)->Unk7F1C27E4(0x59, s_aAWalkerScheduleUnk594, 3, TNULL, 0, "Walker_Teleport");
+    g_oUnk80129240.Get(0x57)->Unk7F1C27E4(0x57, s_aAWalkerScheduleUnk55C, 4, pList, 10, "Walker_Charge");
+    g_oUnk80129240.Get(0x58)->Unk7F1C27E4(0x58, s_aAWalkerScheduleUnk57C, 3, pList, 10, "Walker_GhostBlast");
+}
+
+void AWalkerSchedule::DeinitialiseClass() {}
+
+AWalkerSchedule::AWalkerSchedule()
+{
+    Unk7F1C17FC(0, s_aiAWalkerScheduleUnk758, 14);
+    Unk7F1C17FC(1, s_aiAWalkerScheduleUnk758, 14);
+}
+
+void AWalkerSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
+{
+    AWalkerSchedule *pThis = this;
+    TINT iUnk = a_iUnk;
+    switch (iUnk) {
+    case 0x7D:
+    case 0x7E:
+    case 0x7F:
+    case 0x80:
+    case 0x81:
+    case 0x82:
+    case 0x83:
+    case 0x84:
+        pThis->Unk7F1C0C58(iUnk, 0);
+        break;
+    }
+    AEnemySchedule::Unk7F0C6F68(iUnk);
+}
+
+void AWalkerSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
+{
+    AWalkerSchedule *pThis = this;
+    pThis->m_fUnk58 = -1.0f;
+    switch (a_iUnk) {
+    case 0x10: {
+        // The owner is the enemy's entity part, 0x10 into AEnemy. The
+        // pointer step is written out to avoid a compiler null check.
+        AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
+        pEnemy->Unk7F0C07D8();
+        TUnk7F0115C4 *pSingleton = TUnk7F0115C4::ms_pSingleton;
+        ASSeqState *pState = new ASSeqState(*static_cast<const TString8 *>(s_strAWalkerScheduleL1CS2.m_oString), 1);
+        pSingleton->Unk7F011918(pState);
+        return;
+    }
+    case 0x7E:
+        pThis->m_fUnk58 = g_pUnk80195B1C->m_pUnkC->m_fUnk18;
+        AEnemySchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
+        return;
+    case 0x82:
+        pThis->m_fUnk58 = g_pUnk80195B1C->m_pUnkC->m_fUnk1C;
+        AEnemySchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
+        return;
+    }
+    AEnemySchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
+}
+
+TBOOL AWalkerSchedule::Unk7F1C0EC0(TINT a_iUnk)
+{
+    switch (a_iUnk) {
+    case 0x7D:
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x4E, -1.0f);
+        return TTRUE;
+    case 0x7E:
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x55, -1.0f);
+        return TTRUE;
+    case 0x7F:
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x54, -1.0f);
+        return TTRUE;
+    case 0x81:
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x56, -1.0f);
+        return TTRUE;
+    case 0x80:
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x57, -1.0f);
+        return TTRUE;
+    case 0x82: {
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x58, -1.0f);
+        ((AWalkerBehaviour *)m_pUnk20)->m_fUnk124 = 4.0f;
+        return TTRUE;
+    }
+    case 0x83:
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x59, -1.0f);
+        return TTRUE;
+    case 0x84:
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x5A, -1.0f);
+        return TTRUE;
+    case 0x1B: {
+        if (m_pUnk20->Unk7F1B9338()) {
+            TVector4 oTarget;
+            TVector4 oPos;
+            ((AAIBehaviour *)Unk7F0C59F8())->Unk7F1B7F84(&oTarget);
+            ((ANTWorldEntity *)m_pUnk0C)->Unk7F0840F0(oPos);
+            oTarget.x -= oPos.x;
+            oTarget.y -= oPos.y;
+            oTarget.z -= oPos.z;
+            TFLOAT fDist = oTarget.MagnitudeXZ();
+            oTarget.NormaliseXZ();
+            TFLOAT fForce;
+            if (!(fDist <= 4.5f))
+                fForce = 3.0f;
+            else if (!(fDist <= 3.5f))
+                fForce = 2.5f;
+            else if (!(fDist <= 2.0f))
+                fForce = 1.0f;
+            else
+                fForce = 0.0f;
+            if (!(fForce <= 0.0f)) {
+                TVector4 oStep = oTarget * fForce;
+                oStep.Add(oPos);
+                AAINavigator *pNavigator = (AAINavigator *)((ANTWorldEntity *)m_pUnk0C)->m_pUnkA8;
+                return pNavigator->Unk7F1BD1FC(oStep, 0, 0, 0.5f) != 0;
+            }
+        }
+        return TTRUE;
+    }
+    case 0x10:
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x83, -1.0f);
+        return TTRUE;
+    }
+    return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
+}
+
+void AWalkerSchedule::Unk7F1C0358(TINT a_iUnk)
+{
+    switch (a_iUnk) {
+    case 9:
+        if (((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 & 1) {
+            Unk7F1C0C58(a_iUnk, 0);
+            return;
+        }
+        break;
+    case 0xF:
+        if (!(m_fUnk58 <= 0.0f)) {
+            if (!(m_pUnk18->m_fUnkC <= m_fUnk58)) {
+                Unk7F1C0C58(a_iUnk, 0);
+                return;
+            }
+            return;
+        }
+        if (m_fUnk58 >= 0.0f)
+            return;
+        break;
+    case 0x10:
+    case 0x7D:
+    case 0x7E:
+    case 0x7F:
+    case 0x80:
+    case 0x81:
+    case 0x82:
+    case 0x83:
+    case 0x84:
+        break;
+    default:
+        AEnemySchedule::Unk7F1C0358(a_iUnk);
+        return;
+    }
+    if (Unk7F0C7660())
+        Unk7F1C0C58(a_iUnk, 0);
+}
+
+void AWalkerSchedule::Unk7F0F71C4()
+{
+    this->Unk7F1C1548(0x56);
+}
+
+void *AWalkerSchedule::Unk7F1C1D6C(TINT a_iUnk)
+{
+    TBOOL bInRange = 0;
+    if (a_iUnk >= g_oUnk80129240.m_iUnk0)
+        bInRange = (a_iUnk < g_oUnk80129240.m_iUnk0 + 5);
+    if (bInRange)
+        return g_oUnk80129240.Get(a_iUnk);
+    return AEnemySchedule::Unk7F1C1D6C(a_iUnk);
+}
+
+TFLOAT AWalkerSchedule::StrippedNegOne()
+{
+    static const TFLOAT s_fNegOne[1] = {-1.0f};
+    return s_fNegOne[0];
+}
+
+TClass AWalkerSchedule::ms_oClass("AWalkerSchedule", &AEnemySchedule::ms_oClass,
+                                  AWalkerSchedule::CreateTObject,
+                                  AWalkerSchedule::CreateTObjectInPlace,
+                                  AWalkerSchedule::InitialiseClass,
+                                  AWalkerSchedule::DeinitialiseClass,
+                                  0x10000, sizeof(AWalkerSchedule), 4);
+
+TPString8Static s_strAWalkerScheduleL1CS2("L1_CS2");
+
+TUnk7F1C27E4Table<5> g_oUnk80129240;
