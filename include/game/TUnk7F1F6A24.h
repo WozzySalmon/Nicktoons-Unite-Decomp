@@ -28,7 +28,7 @@ public:
     void SetElapsed(TFLOAT a_fElapsed);
     void Add(TFLOAT a_fFirst, TFLOAT a_fSecond);
     void SetIndex(TINT a_iIndex);
-    virtual void Unk7F1F6AEC(TFLOAT a_fDelta); // slot 2
+    virtual void Unk7F1F6ED4(TFLOAT a_fDelta); // slot 2
 
     T2DynamicVector<TUnk7F1F6A94> m_oVector; // 0xC
     TFLOAT m_fDuration;                      // 0x24
@@ -42,7 +42,7 @@ public:
     TUnk7F1F6C94();
     virtual ~TUnk7F1F6C94();
 
-    virtual void Unk7F1F6AEC(TFLOAT a_fDelta); // slot 2
+    virtual void Unk7F1F6ED4(TFLOAT a_fDelta); // slot 2
 };
 
 #endif

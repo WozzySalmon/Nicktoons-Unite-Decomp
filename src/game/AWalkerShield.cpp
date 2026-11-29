@@ -108,7 +108,7 @@ void TUnk7F1F6A24::SetIndex(TINT a_iIndex)
     m_iIndex = a_iIndex;
 }
 
-void TUnk7F1F6A24::Unk7F1F6AEC(TFLOAT a_fDelta)
+void TUnk7F1F6A24::Unk7F1F6ED4(TFLOAT a_fDelta)
 {
     m_fElapsed = m_fElapsed + a_fDelta;
     if (!(m_fDuration > m_fElapsed)) {
@@ -131,7 +131,7 @@ TUnk7F1F6C94::~TUnk7F1F6C94()
 {
 }
 
-void TUnk7F1F6C94::Unk7F1F6AEC(TFLOAT a_fDelta)
+void TUnk7F1F6C94::Unk7F1F6ED4(TFLOAT a_fDelta)
 {
     m_fElapsed = m_fElapsed + a_fDelta;
     if (!(m_fDuration > m_fElapsed)) {
