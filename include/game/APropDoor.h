@@ -26,6 +26,7 @@ public:
     void Unk7F13F93C() __asm__("fn_7F13F93C");
     void Unk7F13F9B4() __asm__("fn_7F13F9B4");
     void Unk7F13FA20() __asm__("fn_7F13FA20");
+    void Unk7F13FA54(const TPString8 &a_rName) __asm__("fn_7F13FA54"); // fn_7F1404B4 passes a pooled string
 
     TINT m_iUnk170;                         // 0x170: the trigger's state in APropDoorTrigger
     TINT m_iUnk174;                         // 0x174

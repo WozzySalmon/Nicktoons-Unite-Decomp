@@ -550,6 +550,7 @@ config.libs = [
             Object(Matching, "game/ASpriteShaderHAL.cpp"),
             Object(Matching, "game/AShieldCalamitousVlad.cpp"),
             Object(NonMatching, "game/APropPlayerTeleport.cpp"),
+            Object(NonMatching, "game/APropDoorHold.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())
