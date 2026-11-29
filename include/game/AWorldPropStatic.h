@@ -14,6 +14,8 @@ class AWorldPropStatic : public ANTWorldEntityStaticMesh, public TUnk7F13ED24 {
 
 public:
     AWorldPropStatic() __asm__("fn_7F13E784");
+    // Takes the entity's pooled name (fn_7F13E804 calls fn_7F086DD0).
+    AWorldPropStatic(const TPString8 &a_rName) __asm__("fn_7F13E804");
     virtual ~AWorldPropStatic(); // slot 1
 
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform) __asm__("fn_7F13EA64"); // slot 12

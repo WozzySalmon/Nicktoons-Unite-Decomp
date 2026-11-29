@@ -5602,3 +5602,71 @@ Findings worth keeping:
   moved out of line. Earlier attempts to move ACameraCollisionEdge's free
   stand-ins into inline members or to replace its class `operator new` broke
   the linked bytes, so those two files remain at main's version.
+- `game/APropPrismMain.cpp` (was `game/Unk7F134934.cpp`) has its real source
+  but stays NonMatching: the constructor, the destructor and slot 11 do not
+  verify, so link.json has `"matching": false`. Their rodata/bss ranges match
+  the original bytes; both binary checks pass with the original code linked
+  for this unit and check_link reports 0 missing names.
+- The two models are `TRef<AModelInstance>` members at 0x110/0x114; assignment
+  from the model manager's lookup and `m_pX = TNULL;` give the reference
+  counting and the null test, with no hand-written IncRefCount/DecRefCount or
+  `T *pNull` variable. The remaining difference in both the constructor and
+  the destructor is the known AModelInstance layout problem: the compiled
+  TRef release computes the virtual-delete slot with
+  `addi r3,r3,0xb8` after reloading the pointer, while the original loads the
+  vtable pointer with `lwz r9,0xb8(r11)` and adds the slot offset to r11:
+  ```
+  !! lwz r3,272(r31)                                    lwz r11, 0x110(r31)
+  !! li r4,3                                            cmpwi r11, 0x0
+  !! lwz r9,184(r3)                                     beq .L_7F134B28
+  !! addi r3,r3,184                                     lwz r9, 0xb8(r11)
+  !! lha r0,8(r9)                                       li r4, 0x3
+  !! lwz r9,12(r9)                                      lha r3, 0x8(r9)
+  !! add r3,r3,r0                                       lwz r0, 0xc(r9)
+  !! mtlr r9                                            add r3, r11, r3
+  !! blrl                                               mtlr r0
+  ```
+  Left differing as instructed; this is not worked around with a view class.
+  TRef members also let the compiler drop the original's second pair of
+  refcount releases (GCC knows the members are already null at member
+  destruction), which is why the destructor is 113 vs 139 instructions.
+- APropPrismMain is a 0x150-byte AWorldPropStatic. Its constructor builds the
+  pooled name "tt_clpriswll", creates the models "tt_clprisin" and
+  "tt_clprisfl", and initializes two TUnk7F1F6E64 objects at 0x11C/0x130 and
+  a sound id at 0x144. Slot 34 resets the collision filter's colour vector to
+  (1,1,1,1); slot 35 writes the two models' world transforms; slot 11 rotates
+  a matrix by the accumulated time and drives both animated values. The helper
+  at fn_7F1351BC starts/stops sound 0x273 according to the player's distance
+  (625.0 is the squared-distance constant).
+- New headers: APropPrismMain.h and TUnk7F1F6E64.h. The latter declares
+  TUnk7F1F69B8 with the three vtable slots of lbl_800A06E0 (inline destructor
+  fn_7F1F69F0, the pure virtual slot 2 that GCC fills with __pure_virtual,
+  and fn_7F1F69DC) and its two values at 0/4; TUnk7F1F6E64 overrides slot 2
+  with fn_7F1F6ED4 and adds the two speeds at 0xC/0x10 and the constructor
+  fn_7F1F6E64. The destructor restores the base vtable through that inline
+  virtual destructor, not a hand-held vtable pointer. Calls to the override
+  are qualified so GCC emits the original's direct call.
+- Existing headers changed: AModelInstance gained fn_7F05CEC8 and
+  fn_7F05CD80; ASoundManager::Unk7F03CE84 now returns TINT (the code stores
+  its result); AWorldPropStatic gained the pooled-name constructor
+  fn_7F13E804; TUnk80195670 gained the vector at 0x40 used by slot 11.
+- Verified after the TRef change: slots 34 and 35, the sound helper, the
+  static initialiser, all five TClass functions and both _GLOBAL_ wrappers
+  (the latter UNVERIFIED only for their local target).
+- There is no TSTRIPPED stand-in: the const and the inline virtual destructor
+  produce both -1.0f words in the original order.
+- Constructor: 167 vs 169 instructions, 95 differ. Destructor: 113 vs 139,
+  127 differ. Slot 11 (`Unk7F082B5C__14APropPrismMainf`): 113 vs 113,
+  24 differ. The first differing lines for slot 11 are:
+  ```
+  !! fmuls f0,f0,f12                                    stfs f13, 0x118(r31)
+  !! stfs f13,280(r31)                                  fmuls f1, f12, f0
+  !! fneg f1,f0                                         mr r27, r9
+  ~~ mr r27,r9                                          addi r11, r11, lbl_8012EE10@l
+  ~~ addi r11,r11,0  <lbl_801984D0>                     li r10, 0x30
+  !! li r10,48                                          lwz r0, 0x0(r11)
+  ```
+  The store to 0x118 and the twoPi multiplication are scheduled in the other
+  order; every expression form tried kept that order.
+- The compile-time float 0.13333f is 0.1333300024 and 0.066666f is
+  0.0666659996; both match the game's single-precision words.
