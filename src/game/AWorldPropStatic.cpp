@@ -1,0 +1,95 @@
+// Unit 0x7F13E6EC-0x7F13ED24 (was game/Unk7F13E6EC.cpp): AWorldPropStatic
+// (include/game/AWorldPropStatic.h). Every function matches except slot 34:
+// main declares Unk7F069D88 as void, and ProDG then schedules mr r3 before
+// the string's @l add; see notes.md.
+
+#include <new>
+#include "toshi/TRenderName.h"
+#include "game/AWorldPropStatic.h"
+#include "game/ACameraCollisionEdge.h"
+#include "game/AModelInstance.h"
+#include "game/TUnk7F069E78.h"
+#include "game/TUnk801959A0.h"
+#include "game/ATimmyWeapon.h"
+
+TDEFINE_CLASS(AWorldPropStatic, ANTWorldEntityStaticMesh, 0x10000, 16);
+
+// Shared by the slot-12 and slot-14 overrides (its code starts at
+// 0x7F13EAA4). The out-of-line copy is stripped, as in the original.
+TSTRIPPED inline void AWorldPropStatic::Unk7F13EAA4(const TVector4 &a_rOld, const TVector4 &a_rTrans)
+{
+    TVector4 oVec = Unk7F0847A8();
+    m_pUnk20->m_vUnk10 = oVec;
+    if ((m_ucUnkB8 & 4) != 0) {
+        TFLOAT fDistSq = (a_rTrans.x - a_rOld.x) * (a_rTrans.x - a_rOld.x) +
+                         (a_rTrans.z - a_rOld.z) * (a_rTrans.z - a_rOld.z);
+        if (fDistSq <= 0.0f)
+            return;
+        TUnk801959A0::ms_pSingleton->Unk7F075594(this, 0);
+    }
+}
+
+AWorldPropStatic::AWorldPropStatic()
+{
+    m_pUnk20 = new TUnk7F068444(this, 7);
+}
+
+AWorldPropStatic::AWorldPropStatic(const TPString8 &a_rName)
+    : ANTWorldEntityStaticMesh(a_rName)
+{
+    m_pUnk20 = new TUnk7F068444(this, 7);
+}
+
+AWorldPropStatic::~AWorldPropStatic()
+{
+    if (m_pUnk20) {
+        if (m_pUnk20->m_pList)
+            m_pUnk20->m_pList->Unk7F067DFC(3);
+    }
+    delete m_pUnk20;
+}
+
+void AWorldPropStatic::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+{
+    TUnk7F059C10 *pMesh = &m_oUnkD0;
+    ANTWorldEntityStaticMesh::Unk7F0828CC(a_pProperties);
+    TUnk7F13ED24::Unk7F0828CC(a_pProperties);
+
+    TVector4 oVec;
+    a_pProperties->Unk7F069D88(oVec, "AABBDimensions");
+    Unk7F082B04(oVec);
+    Unk7F0827A0();
+
+    // APropBall's matching fn_7F1244CC and APropShrinkable read this 0x44
+    // word as an int and cast it to the collision set; the model's 0x4 is
+    // passed as the list's opaque entity pointer (Unk7F067E24 only stores it).
+    TUnk7F067434 *pSet = (TUnk7F067434 *)(TUINT)pMesh->m_pUnk2C->m_pUnk18->m_iUnk44;
+    if (pSet) {
+        TUnk7F067DE0 *pList = new TUnk7F067DE0();
+        pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)pMesh->m_pUnk2C->m_pUnk04);
+        m_pUnk20->m_pList = pList;
+    } else {
+        m_pUnk20->m_vUnk20 = oVec;
+    }
+
+    m_pUnk20->m_iUnk38 |= 0x200;
+    TBOOL bSolid = TTRUE;
+    a_pProperties->Unk7F069CC4(bSolid, "Solid");
+    if (bSolid == TFALSE)
+        m_pUnk20->m_iUnk38 = bSolid;
+}
+
+void AWorldPropStatic::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+{
+    TVector4 oOld = m_vTranslation;
+    ANTWorldEntityStaticMesh::Unk7F083FF4(a_rcTransform);
+    Unk7F13EAA4(oOld, m_vTranslation);
+}
+
+void AWorldPropStatic::Unk7F084118(const TVector4 &a_rcPosition)
+{
+    TVector4 oOld = m_vTranslation;
+    ANTWorldEntityStaticMesh::Unk7F084118(a_rcPosition);
+    Unk7F13EAA4(oOld, m_vTranslation);
+}
+

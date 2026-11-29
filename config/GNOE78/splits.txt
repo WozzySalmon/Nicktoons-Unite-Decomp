@@ -1400,10 +1400,12 @@ game/Unk7F13CFA8.cpp:
 	.ctors      start:0x7F314CA4 end:0x7F314CA8
 	.dtors      start:0x7F315588 end:0x7F31558C
 
-game/Unk7F13E6EC.cpp:
+game/AWorldPropStatic.cpp:
 	.vmtext     start:0x7F13E6EC end:0x7F13ED24
 	.ctors      start:0x7F314CA8 end:0x7F314CAC
 	.dtors      start:0x7F31558C end:0x7F315590
+	.rodata     start:0x8007A498 end:0x8007A7B0
+	.bss        start:0x8012A6F0 end:0x8012A720
 
 game/Unk7F13ED24.cpp:
 	.vmtext     start:0x7F13ED24 end:0x7F13F35C

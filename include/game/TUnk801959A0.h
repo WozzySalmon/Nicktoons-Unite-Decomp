@@ -25,6 +25,9 @@ class TUnk801959A0 {
 public:
     TUnk7F075B94Result *Unk7F075B94(const void *a_pKey, TUINT32 *a_pCount, TUnk801959A0Callback *a_pCallback,
                       TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TFLOAT a_fRadius) __asm__("fn_7F075B94");
+    // Registers a moved entity in the grid: the world prop's slots 12/14
+    // call it with 0 when the squared move is positive (fn_7F075594).
+    void Unk7F075594(ANTWorldEntity *a_pEntity, TINT a_iUnk) __asm__("fn_7F075594");
 
     static TUnk801959A0 *ms_pSingleton __asm__("lbl_801959A0");
 };

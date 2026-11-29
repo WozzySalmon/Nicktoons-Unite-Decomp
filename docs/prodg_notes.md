@@ -7624,3 +7624,31 @@ collision filter by -VEC_NEGY times slot 28's vector's y component.
   - `lbl_80198068` is declared in the same form as `AProjectileCrockerSeekerMissile.cpp`; the model transforms use `TMatrix44::IDENTITY`.
   - ProDG's float register allocation in this unit is very sensitive to statement order: chained assignments are needed for the constructor's pointer zeroing and for Unk05's model scale, and `!(x >= 0.0f)` / `!(x <= 0.5f)` produce the original's `cror`/`bso` branches in Unk7F171DA8.
   - The static initialiser is named after `GetClass`, as in the original, so no `_GLOBAL_.I/.D` rename is needed.
+- `game/AWorldPropStatic.cpp` (was `game/Unk7F13E6EC.cpp`) has its real source
+  but stays NonMatching: `fn_7F13E934` (slot 34) differs by two scheduled
+  instructions (`mr r3,r28` before the string's `@l` add instead of after)
+  with main's `void Unk7F069E78::Unk7F069D88` declaration. Both `OK` checks
+  pass with the unit linked from the original bytes.
+- The second constructor (renamed from `fn_7F13E804` to
+  `__16AWorldPropStaticRC9TPString8`) uses main's pooled
+  `ANTWorldEntityStaticMesh(const TPString8 &)`, which main now defines for
+  real; the header no longer declares the parent constructor itself. Main's
+  `TUnk801959A0` still lacks `fn_7F075594`, so that declaration is added to
+  main's header for the slots-12/14 helper. The default constructor keeps
+  `fn_7F13E784` because matching callers in `APickupSolid.cpp` and
+  `APropGlowStatic.cpp` reference it through this header.
+- Slot 34 reads "AABBDimensions" and "Solid", calls slot 66 and
+  `Unk7F0827A0`, builds the collision list and sets/clears filter flag 0x200.
+  `TUnk7F022F6C::m_iUnk44` is main's `TINT`; it is converted to the
+  collision-set pointer with the same C-style cast used by the matching
+  `APropBall.cpp`, `APropShrinkable.cpp` and `AShield.cpp`. The model's `0x4`
+  is passed as the list's opaque entity pointer, as in those units.
+- Slots 12 and 14 share the inline `Unk7F13EAA4`, declared in the header and
+  defined in the .cpp, with its out-of-line copy `TSTRIPPED`. The distance is
+  checked on x and z, skipping `fn_7F075594` when the squared distance is
+  <= 0.0f. No -1.0f stand-in remains: no inline member is known to own it.
+- Several functions are UNVERIFIED rather than VERIFIED after this rebase:
+  main renamed parent functions in `symbols.txt` (e.g. `fn_7F086CFC` to
+  `__24ANTWorldEntityStaticMesh`) but the original `.s` files still use the
+  old `fn_` names, so fncmp can only pair the call targets. Every function's
+  instructions match (0 differing instructions except slot 34).
