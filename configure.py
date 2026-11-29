@@ -509,7 +509,7 @@ config.libs = [
             Object(Matching, "game/AJellyFishHarvesterSchedule.cpp"),
             Object(Matching, "game/APickupSolid.cpp"),
             Object(Matching, "game/AGoddardISDSchedule.cpp"),
-            Object(NonMatching, "game/ADannyBehaviour.cpp"),
+            Object(Matching, "game/ADannyBehaviour.cpp"),
             Object(NonMatching, "game/AAIPath.cpp"),
             Object(NonMatching, "game/AActorHarvesterSuck.cpp"),
             Object(NonMatching, "game/AActorBoxGhost.cpp"),
