@@ -563,6 +563,25 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   `.rodata` has no such constant, the class had no constructor: put the
   zeroed members in a small struct with its own inline constructor (no
   vtable, so it isn't written out). APropFlyThroughTrigger's `TUnk100`.
+- A derived constructor stores the base class's vtable, then its own. GCC
+  removes the first store as dead unless a memory read comes between the
+  two: a base constructor that loads a constant (TGUIFunction's
+  `m_fFrequency(1.0f), ...`) keeps it, an empty one doesn't. So two vtable
+  stores in a row in the original mean the base constructor does work after
+  its store; put the work there, not in the derived constructor's body.
+- Default arguments of an inline constructor are evaluated at the call
+  site, before the inlined body: their constants are loaded above the base
+  constructor's call (and kept in f30/f31 across it), not where the body
+  uses them.
+- A float constant used on both sides of a call is loaded twice from
+  `.rodata`; read into a local first, it stays in a saved register (f31)
+  across the call, as the original's TGUISawtoothFunction::ComputeNormalised
+  (`TFLOAT fOne = 1.0f; ... fmodf(x, fOne) ... - fOne`).
+- A class whose virtual functions are all inline (no key method) has no home
+  unit: its vtable is a local copy wherever it is used and its inline
+  constructors aren't written out (a scratch test). It can't explain a class
+  that defines GetClass in the unit (TDEFINE_CLASS's GetClass is the key
+  method).
 - Address arithmetic shape matters: `(TUINT)p + size + 0xC` gives
   `add; addi`, an inline returning `(void *)((TUINT)this + 0xC)` then
   `+ size` in a second statement gives `addi; add` on the same register.
@@ -2106,17 +2125,16 @@ overlay set through `fn_7F011158`). Found:
   declared pure there so no second vtable is emitted. `PrintMemInfo` is a
   plain free-function declaration, as in AApplication.cpp: its ProDG mangling
   already gives `PrintMemInfo__FPCcPQ27TMemory8MemBlock`.
-- `toshi/TGUIEffectManager.cpp` (was `game/Unk7F261908.cpp`) has its real
-  source but stays NonMatching: the six
-  `CreateTObject`/`CreateTObjectInPlace` functions of TGUIConstantFunction,
-  TGUISineFunction and TGUISawtoothFunction each lack the original's dead
-  store of TGUIFunction's vtable before the derived vtable store (28/31 and
-  25/28 instructions). `TGUISawtoothFunction::ComputeNormalised` also loads
-  its 1.0f from a later `.rodata` copy (our literal is at 0x800AADF8, the
-  original's `lbl_800AADE0` is at 0x800AADE0). fncmp verifies 36 functions,
-  including the static initialiser and the four TPString8Static property
-  names; objdiff strict mode pairs 34/42 (it also counts
-  ComputeNormalised__20TGUIConstantFunctionf as a data mismatch).
+- `toshi/TGUIEffectManager.cpp` (was `game/Unk7F261908.cpp`): all of its
+  code matches (40/42 VERIFIED, the other two are the static initialiser's
+  pair), with TGUIFunction's constructor setting the four defaults, as in
+  OpenBarnyard, and the three derived constructors empty (see the vtable
+  store rule above). It can't be linked yet: the four inline default
+  constructors are written out of line and their 1.0f/0.0f constants land
+  at 0x21C-0x23B, after the static initialiser's strings; the original has
+  only the sawtooth's 1.0f there (0x800AADE0). Tried: default arguments,
+  and the four floats in a struct with no class constructors (both change
+  the code). Open in nu-swarm's tmp/todo.md.
 - These are OpenJPOG's TGuiInterface classes, so the unit and both headers
   live under `toshi/`: `TGUIEffectManager` has no data; `TGUIFunction` has
   frequency, phase, scale and offset at 0x4-0x10, Deserialise/Serialise in
