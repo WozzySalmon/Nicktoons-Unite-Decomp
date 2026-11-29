@@ -35,7 +35,7 @@ public:
     virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F07AF30"); // slot 25
     virtual void Unk7F084834() __asm__("fn_7F07DA60"); // slot 31
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F07B414"); // slot 33
-    virtual void Unk7F08466C() __asm__("fn_7F0803E8"); // slot 41
+    virtual TINT Unk7F08466C() __asm__("fn_7F0803E8"); // slot 41: the original returns a testable int
     virtual void Unk7F084674() __asm__("fn_7F080404"); // slot 42
     virtual void Unk7F084680() __asm__("fn_7F080540"); // slot 44
     virtual TINT Unk7F084688() __asm__("fn_7F080390"); // slot 45

@@ -1838,10 +1838,12 @@ game/Unk7F17F9E4.cpp:
 	.ctors      start:0x7F314E04 end:0x7F314E08
 	.dtors      start:0x7F3156E4 end:0x7F3156E8
 
-game/Unk7F180A14.cpp:
+game/AProjectileFlareFalling.cpp:
 	.vmtext     start:0x7F180A14 end:0x7F18146C
 	.ctors      start:0x7F314E08 end:0x7F314E0C
 	.dtors      start:0x7F3156E8 end:0x7F3156EC
+	.rodata     start:0x8008B750 end:0x8008B890
+	.bss        start:0x8012B8A0 end:0x8012B8D0
 
 game/Unk7F18146C.cpp:
 	.vmtext     start:0x7F18146C end:0x7F1820F8

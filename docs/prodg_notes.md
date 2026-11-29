@@ -5440,3 +5440,72 @@ Findings worth keeping:
 - Full check after this review: `python3 configure.py && rm -f build/GNOE78/ok
   && ninja` prints both `main.dol: OK` and `vmtext.bin: OK`;
   `tools/check_link.py` reports 200 linked units, 0 missing names.
+- `game/AProjectileFlareFalling.cpp` (was `game/Unk7F180A14.cpp`, whose stub was reverted) has its real source but stays NonMatching: `Unk03`
+  (`Unk03__23AProjectileFlareFallingf`, 244 vs 244 instructions) and the
+  post-collision search (`Unk7F18105C__23AProjectileFlareFallingf`, 133 vs
+  133) do not match. All the other functions, including both helper-object
+  constructors and destructors, verify. The 0x70-byte, 16-aligned
+  `AProjectileFlareFalling` derives from `AProjectile` (Node at 0, TObject at
+  8). It keeps a life at 0x58, a particle at 0x44, its effect at 0x48, a 0xC
+  helper at 0x4C, a 0x10 particle-link helper at 0x5C and a flag at 0x6C.
+  Unk05 starts the named effect; Unk03 counts the life down, sets the
+  particle's colour and size, moves the second vector by -4 times the frame
+  time and asks fn_7F063D0C about the movement; on a hit it clears both
+  vectors and calls slot 7. Unk06 releases the particle and effect.
+  - The helper at 0x4C really is 0xC bytes: the float at 0x58 follows it, so
+    a 0x10-byte placeholder makes `sizeof` 0x74 and the static initialiser
+    emit `li r0,116` instead of `0x70`.
+  - Both helpers are real classes with constructors and destructors, not
+    address-named member functions. The original's fn_7F1F6318 and
+    fn_7F1E16F0 are their constructors (labels kept, they belong to other
+    units); fn_7F1F6348 and fn_7F1E170C are their destructors (no label,
+    renamed to `_._12TUnk7F1F6318` / `_._12TUnk7F1E16F0`). The class-name
+    length is 12, not 13.
+  - The outer constructor verifies only when all three scalar members are
+    initialised in the member-initialiser list, in declaration order, before
+    the two helper constructors; putting the stores in the body moves them
+    after the helper constructors. The outer destructor is `{}`: the compiler
+    calls the 0x5C helper, then the 0x4C helper, then `AProjectile`'s
+    destructor, with flag 2, in the original order.
+  - `Unk09` only matches as `TMath::Min(1.0f, (m_fUnk58 + m_fUnk58) * 0.25f)`:
+    the template's `if (!(a <= b))` produces the original's `fcmpu f13, f0`
+    and `cror un,eq,lt`, and declaring the 1.0f bound first puts its constant
+    before 0.25f in .rodata.
+  - `Unk03` was rewritten without `goto` (two early returns and a shared
+    virtual call). `if (m_fUnk58 <= 0.0f)` still gives the original's
+    `cror un,eq,lt; bso`. The instruction count is now exact, but the
+    original reuses two vector stack slots (vOffset -> vOld at +0x10,
+    vDirection -> vDelta at +0x20) and keeps a frame of 0x88; every natural
+    form tried here keeps four slots (frame 0xA8). It normalises vDelta in
+    place with `Multiply__8TVector4f`; the collision query takes nine
+    arguments, its last 0x27 on the stack. The `-256` mask must be a named
+    TINT local declared after the virtual `Unk08()` call. Reordering the
+    vector declarations or reusing one variable added 8-23 instructions.
+  - The search keeps the result base in r31, a count in r27 and a byte offset
+    in r28; four TClass pointers are hoisted into r23-r25, and the enemy's
+    ANTCharEntity part is reached with `&static_cast<AEnemy &>(*pEntity)`
+    (a pointer downcast would add a null check). The TObject argument is
+    `static_cast<TObject *>(this)`, not a byte cast. It calls slot 33
+    (Unk7F084650) on props and on enemies that pass slots 157, 41, 40 or 85;
+    slot 85 is a pointer getter and takes no arguments despite the registers
+    left over from the prop branch. The instruction count now matches
+    (133 vs 133); the remaining differences are that `this` is allocated to
+    r31 and the result base to r26, swapped from the original, plus the
+    missing r9 = 0.
+  - `ANTWorldEntity`/`ANTCharEntity`/`APropShrinkable`'s slot 41
+    (`Unk7F08466C`) had to change from `void` to `TINT`: the enemy branch
+    tests r3, and fn_7F0803E8/fn_7F16BEE4 return a testable int. Also,
+    `TUnk801959A0::Unk7F075B94` really has a seventh argument (r9 = 0),
+    but adding it as a default parameter to the shared header made ProDG emit
+    an extra `li r10,0` in AEnemyBoss and broke the OK check, so the header is
+    unchanged and this unit's search call is one instruction short.
+  - Its .rodata is 0x8008B750-0x8008B890 (bad_alloc, TTextureFactory's two
+    strings, the floats, the 10-slot vtable and the class name) and .bss is
+    the 0x30 `ms_oClass` at 0x8012B8A0. The original has two distinct 1.0f
+    constants (0x8008B7D4 and 0x8008B80C) plus a -1.0f at 0x8008B814 from a
+    stripped function; GCC 2.95 deduplicates the 1.0f here, so the object's
+    .rodata cannot match while the unit is compiled.
+  - All seven own functions and the constructor/destructor were renamed with
+    tools/rename.py to their mangled names (also listed in link.json);
+    only the two helper constructors and the other units' functions keep
+    address-name labels.

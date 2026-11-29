@@ -1,0 +1,44 @@
+#ifndef GAME_APROJECTILEFLAREFALLING_H
+#define GAME_APROJECTILEFLAREFALLING_H
+
+#include "game/AProjectile.h"
+#include "game/AParticle.h"
+#include "game/AAnimationBreakpointParticles.h"
+#include "game/AWeaponWaterSprayImpl.h"
+#include "game/TUnk7F1E16F0.h"
+#include "game/TUnk7F1F6318.h"
+
+// A 0x70-byte, 16-aligned projectile named by the unit's
+// "AProjectileFlareFalling" string: an AProjectile with a life at 0x58, a
+// particle at 0x44 and an effect at 0x48. It moves its second vector against
+// -4 times the frame time, asks the collision code for a hit along the
+// movement, and picks the particle's alpha and size from its life. Its last
+// two slots return the particle's alpha and a radius. The code is in
+// src/game/AProjectileFlareFalling.cpp.
+class AProjectileFlareFalling : public AProjectile {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileFlareFalling();
+    virtual ~AProjectileFlareFalling();
+
+    virtual void Unk03(TFLOAT a_fDeltaTime);
+    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual TFLOAT Unk08();
+    virtual TFLOAT Unk09();
+
+    // The search after a collision, in Unk03. Its argument is unused there.
+    void Unk7F18105C(TFLOAT a_fUnk);
+
+    TINT m_iUnk40;              // 0x40: 0 until Unk05, cleared by Unk06
+    AParticle *m_pUnk44;        // 0x44: the particle whose colour/size is set
+    TUnk7F22CE90 *m_pUnk48;     // 0x48: the effect the particle comes from
+    TUnk7F1F6318 m_oUnk4C;      // 0x4C
+    TFLOAT m_fUnk58;            // 0x58: 4 at Unk05, counts down in Unk03
+    TUnk7F1E16F0 m_oUnk5C;      // 0x5C
+    TINT m_iUnk6C;              // 0x6C: toggled on each Unk03
+};
+
+#endif

@@ -112,7 +112,7 @@ public:
     virtual void Unk7F08465C() __asm__("fn_7F08465C"); // slot 38
     virtual void Unk7F084660() __asm__("fn_7F084660"); // slot 39
     virtual TINT Unk7F084664() __asm__("fn_7F084664"); // slot 40: the original returns 1
-    virtual void Unk7F08466C() __asm__("fn_7F08466C"); // slot 41
+    virtual TINT Unk7F08466C() __asm__("fn_7F08466C"); // slot 41: AProjectileFlareFalling tests the result
     virtual void Unk7F084674() __asm__("fn_7F084674"); // slot 42
     // Slot 43: APropShrinkableWithTrigger calls it on another entity with
     // itself and 0; AActorTokenMiniGame's override reads a_pUnk2 as a
