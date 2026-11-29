@@ -192,10 +192,13 @@ game/ACameraHelper.cpp:
 	.rodata     start:0x800476A4 end:0x80047728
 	.bss        start:0x800E8A80 end:0x800E8AB0
 
-game/Unk7F01FCE8.cpp:
+game/AFreeCamera.cpp:
 	.vmtext     start:0x7F01FCE8 end:0x7F0204C4
 	.ctors      start:0x7F314984 end:0x7F314988
 	.dtors      start:0x7F31527C end:0x7F315280
+	.rodata     start:0x80047738 end:0x800477A8
+	.bss        start:0x800E8AB0 end:0x800E8AE0
+	.sdata      start:0x80195670 end:0x80195678
 
 game/Unk7F0204C4.cpp:
 	.vmtext     start:0x7F0204C4 end:0x7F02132C

@@ -5,6 +5,7 @@
 #include "toshi/TEvent.h"
 #include "toshi/TString8.h"
 #include "toshi/TClass.h"
+#include "toshi/TSingleton.h"
 #include "game/ARandom.h"
 #include "game/TUnk7F05EF50.h"
 
@@ -128,14 +129,23 @@ public:
     void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F21F4C8"); // fn_7F21F4C8
     TINT m_unk00[0x160 / 4];
 };
-class TUnk7F01FCE8 { // 0x38 bytes, at AApplication+0x34
+class AFreeCamera;
+class ACameraHelper;
+class TUnk7F01FCE8 : public TSingleton<TUnk7F01FCE8> { // 0x38 bytes, at AApplication+0x34
 public:
-    TUnk7F01FCE8() __asm__("fn_7F01FCE8");
-    ~TUnk7F01FCE8();                  // fn_7F01FD68
-    TBOOL Init() __asm__("fn_7F01FE30");                     // fn_7F01FE30
-    void Shutdown() __asm__("fn_7F01FE38");                  // fn_7F01FE38
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F01FE3C"); // fn_7F01FE3C
-    TINT m_unk00[0x38 / 4];
+    TUnk7F01FCE8();
+    ~TUnk7F01FCE8();
+    TBOOL Init();
+    void Shutdown();
+    void Update(TFLOAT a_fDeltaTime);
+    AFreeCamera *GetUnk4();
+    AFreeCamera *GetCamera(TINT a_iIndex);
+
+    AFreeCamera *m_pUnk4;         // 0x4
+    AFreeCamera *m_apCameras[4];  // 0x8
+    ACameraHelper *m_pUnk18;      // 0x18
+    ACameraHelper *m_apUnk1C[4];  // 0x1C
+    TString8 m_strUnk2C;          // 0x2C
 };
 class TUnk7F028A38Base { // vtable at 0, so the data is in the derived class
 public:

@@ -11,7 +11,8 @@ class ACameraHelper : public TObject {
     TDECLARE_CLASS();
 
 public:
-    virtual void Unk80012EBC_1() = 0;
+    // fn_7F01FE3C calls this slot with a TFLOAT.
+    virtual void Unk80012EBC_1(TFLOAT a_fDeltaTime) = 0;
     virtual void Unk80012EBC_2() = 0;
     virtual void Unk80012EBC_3() = 0;
     virtual void Unk80012EBC_4() = 0;

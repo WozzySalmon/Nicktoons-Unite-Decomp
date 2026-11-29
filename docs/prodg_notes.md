@@ -6193,3 +6193,49 @@ behaviour for a target and pushes a sequence near it on task 0x1B.
   - After the second rebase, `ANTCharEntity.h` was again based on main's version: main's `m_iUnk29C` and `m_vUnk2D0` were kept and the rat's `m_fUnk158`, `m_iUnk164`, `m_iUnk1AC` and `m_iUnk2B4` were split out at their offsets. All `(TUINT8 *)p + 0xN` / `- 0xN` casts in the unit were replaced: `static_cast<ANTCharEntity *>(this)` / `static_cast<ANTWorldEntity *>(pThis)` for the entity subobject, `static_cast<ANTEntityComponent *>(pNode)` for list nodes, and the inherited `InsertAfter` call on the component. Every function that already verified still verifies after that change.
   - Component insertion calls the out-of-line `T2GenericSList::Node::InsertAfter` by its real C++ name (no mangled `__asm__` label); the node base is reached with `(T2GenericSList::Node *)((TUINT8 *)p + 4)`, which avoids both the null check of a pointer cast and the missing +4 adjustment of a derived-class call.
   - ProDG keeps a pointer to a local vector in a callee-saved register if its address is taken early; that changed the register allocation of the constructor and slot 11. Finding the original's allocation would need the same stack-slot order.
+- `game/AFreeCamera.cpp` (was `game/Unk7F01FCE8.cpp`) has its real source but
+  stays NonMatching: the manager's constructor and destructor, `fn_7F01FFD8`,
+  `fn_7F020110` and `fn_7F020248` differ by 3, 2, 24, 63 and 58 instructions;
+  the other 16 functions are VERIFIED. The class is the debug free camera from
+  OpenToshi/OpenBlob (0x110 bytes, no data of its own; the vectors are in
+  ACamera's matrix). The camera manager is the single class `TUnk7F01FCE8`
+  declared in main's `include/game/AApplication.h`; `TUnk80195670.h` is a
+  typedef to it, so main's other units keep working. It owns four free cameras
+  and four `ACameraHelper`s and forwards `Update` to the helpers; `GetUnk4`
+  returns the ACamera at +0x30, main's former `TUnk7F01FEE4`.
+  Findings:
+  - `.rodata` in the original is 0x80047738-0x800477A8: `"bad_alloc"`, 1/60,
+    two 1.0/10.0 pairs for the push helpers, two more pairs from stripped
+    members of AFreeCamera, 0.01, the vtable and the class name. The static
+    initialiser (version 0x10001, size 0x110, alignment 16) is VERIFIED.
+  - The manager's real members and its `TSingleton<TUnk7F01FCE8>` base were
+    added to the class in `AApplication.h` (no second class/header). The base's
+    inline constructor/destructor give the original's store order: the
+    singleton store precedes the `TString8` member's constructor. The
+    template's mangled static member replaces `lbl_80195670` in symbols.txt.
+  - The manager writes `TNULL` directly to its helper pointers and `m_pUnk4`.
+    The original schedules `li r28,0` before its pointer/counter setup; with
+    the direct form the constructor and destructor differ only in those three
+    setup instructions. A temporary null-pointer local reproduced that order
+    but is not used, as it is a scheduling trick.
+  - `fn_7F01F600` and `fn_7F01F628` take the camera in r3 (the first passes it
+    to fn_7F01F7BC, the second reads its matrix at +0x30), so they are ACamera
+    members with address-name labels.
+  - GCC names the static initialiser after the singleton static member, not
+    `GetClass`; `link.json` renames the original `_GLOBAL_.I/D.*` accordingly.
+    All in-unit functions now use their C++ names and are renamed in
+    `link.json`.
+  - `ACameraHelper`'s first pure virtual takes a TFLOAT: `fn_7F01FE3C` calls
+    slot 9 with one; its declaration was corrected.
+  - The leftover 1.0f/10.0f pairs are attributed to `UnkStripped1`/
+    `UnkStripped2`: `TSTRIPPED` members of AFreeCamera defined out of line in
+    the .cpp at the place the constants go, with minimal unknown bodies.
+  - `fn_7F020110`/`fn_7F020248` scale a basis vector by 10 and by the distance,
+    then add it to the translation. Plain `operator*`/`operator+` expressions
+    (nested and with named temporaries) give 82 instructions against the
+    original's 78; the four explicit TVector4 temporaries are the closest
+    form (78 instructions, 63/58 differing words).
+  - `fn_7F01FFD8` needs its two stick values spilled to the same two stack
+    slots; a two-element array gets within one instruction, but the scheduler
+    moves the first `stfs` past the next call's setup and uses f0 instead of
+    f1 for one reload.
