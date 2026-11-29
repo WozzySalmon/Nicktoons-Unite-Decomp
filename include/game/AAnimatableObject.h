@@ -5,6 +5,7 @@
 #include "toshi/TPString8.h"
 #include "toshi/TRef.h"
 #include "game/AModelInstance.h"
+#include "game/TUnk7F0247A4.h"
 // Not used here, but the units that include this header
 // (AAnimationBreakpointAnimation's, AAnimationBreakpointFrame's) have
 // TSkeleton.h's "[ERROR]" message, then TRenderName.h's "" (its copy of
@@ -26,7 +27,12 @@ public:
     AModelInstance *GetModelInstance() { return m_refModelInstance.Get(); }
 
 private:
-    TUINT8 m_aUnk00[0x38];
+    TUINT8 m_aUnk00[0x14]; // 0x04..0x17, after TObject's vtable pointer
+
+public:
+    TUnk7F0247A4 m_oUnk18; // 0x18..0x3B
+
+private:
     TRef<AModelInstance> m_refModelInstance; // 0x3C
 };
 

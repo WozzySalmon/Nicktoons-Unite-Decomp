@@ -3753,3 +3753,27 @@ overlay set through `fn_7F011158`). Found:
     call, as in the other class-registration units. objdiff: 100% of code,
     16/16 functions; the `.rodata` percentage stays low because its strings
     have no matching names, but the ROM's OK check passes.
+- `game/APropDoorToggle.cpp` (was `game/Unk7F140B88.cpp`) is linked. A door
+  that changes its state from 0 to 1 or from 2 to 3 when the object at
+  `AAnimatableObject+0x18` reports inactivity, and opens (state 1) or closes
+  (state 3) the next time slot 43 is called. Its three overrides are the
+  ones `tools/vtdiff.py lbl_8007B348 lbl_8007A940` lists for
+  `include/game/APropDoorToggle.h`. The state test needs
+  `bValid = f() ? TTRUE : TFALSE; if (!bValid)` for GCC to emit the extra
+  0/1 conversion, and slot 43 needs `if`/`else if` rather than a `switch`,
+  which emits its comparisons in the opposite order. The constructor lost
+  its `fn_7F140C20` label so link.json could rename it to
+  `__15APropDoorToggle`, as APropDoorManual's call needs the mangled name
+  once that unit is recompiled from the shared header. The three vtables
+  were renamed from `lbl_` to `_vt.15APropDoorToggle`,
+  `_vt.15APropDoorToggle.12TUnk7F13ED24` and
+  `_vt.15APropDoorToggle.7TObject`. TRenderName.h provides the "[ERROR]"
+  string that follows `"bad_alloc"`.
+- The `fn_7F024BC8` call is a member call on the object at
+  `AAnimatableObject+0x18`, built by fn_7F0247A4. It is declared as
+  `TUnk7F0247A4::Unk7F024BC8()` in `include/game/TUnk7F0247A4.h`, and
+  `AAnimatableObject`'s 0x38-byte pad was split into 0x14 bytes plus that
+  member: TObject's vtable pointer occupies the first 4 bytes, so 0x14
+  bytes of pad put the member at 0x18. Splitting it differently compiled
+  the member call with `addi r3, r3, 0x1c`. The shared header's size and
+  other members' offsets are unchanged.
