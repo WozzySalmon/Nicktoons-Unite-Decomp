@@ -117,7 +117,7 @@ TINT AWeapon::Unk7F18B644(void *a_pVec, TINT a_iUnk, TFLOAT a_fDotLimit, TFLOAT 
         APlayerEntity *pTarget = *(APlayerEntity **)((TUINT8 *)pResults + iFound);
         void *pTargetFlags = *(void **)((TUINT8 *)pTarget + 0x20);
         if (pTargetFlags) {
-            void *pFlags = ((APlayerEntity *)m_pEntity)->Unk2A8();
+            void *pFlags = ((APlayerEntity *)m_pEntity)->Unk7F0803B8();
             TINT iMask = 0xC1;
             if (pFlags)
                 iMask = 0x10;
