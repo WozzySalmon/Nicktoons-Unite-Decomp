@@ -2853,3 +2853,32 @@ overlay set through `fn_7F011158`). Found:
     (its address is outside this unit's ranges, which link_unit.py checks).
     `fn_7F0D3844` is renamed through `link.json` to
     `Unk145__26ADoomsdayTrooperShieldedUW`, as for ADoomsdayTrooperUW's slot.
+- `game/APickupHealth.cpp` (was `game/Unk7F143A68.cpp`) has its real source but
+  stays NonMatching: the compiled destructor refers to APickupSmall's three
+  vtables by their generated names `_vt.12APickupSmall*`, which are not symbols
+  in `symbols.txt`, and the review forbids renaming those out-of-unit labels.
+  With `Matching` the SN linker fails; the unit is linked from the original
+  bytes. All other functions, including the constructor and the static
+  initialiser, are VERIFIED; the destructor is instruction-identical with six
+  data targets fncmp cannot check, and the two `_GLOBAL_` stubs are
+  UNVERIFIED only for their shared local static-init call.
+- The class is a 0x250-byte small health pickup: its constructor calls
+  APickupSmall's with 0x79, `"healthsmall"`, two `"healthsmallrays"` strings,
+  a (0.84, 1, 0, 0) vector and three floats, then sets 0x15C to 4. Slot 73
+  returns 10.
+- `APickupSphere.h` and `APickupSmall.h` now derive from main's shared
+  `APickup2.h` chain; their override lists were written by `tools/vtdecl.py`
+  from `lbl_8007F3A0`/`lbl_8007C168` and `lbl_8007EC38`/`lbl_8007F3A0`.
+  `vtdecl.py` was run with `AEnemy.h` in the chain: slot 11 is
+  `Unk7F082B5C(TFLOAT a_fDeltaTime)` in both headers, as main declares it;
+  without the argument GCC makes a new virtual slot and shifts the vtable.
+  Main's `APickup2.h` gained `m_uiUnk15C` at 0x15C, and its slot 73 became
+  `TINT Unk73()` (fn_7F143CF8 returns 10). The old copies of APickup2,
+  AWorldPropStatic and TUnk7F086CFC are gone; TUnk7F13ED24 is main's.
+- Main's `TUnk7F13ED24` slot 2 and `APickup2` slot 34 share the name
+  `Unk7F0828CC`, so one override fills both vtable entries and ProDG writes
+  the secondary table's 0xFF000000 this-adjustment word. With an
+  `__asm__`-labelled declaration in the base instead, dtk wrote a zero there.
+- `"[ERROR] ..."` comes from `toshi/TRenderName.h`: `TSkeleton.h` puts the
+  string four bytes earlier in `.rodata`, and `TTextureFactory.h` adds two HAL
+  names that this unit's original bytes do not have.

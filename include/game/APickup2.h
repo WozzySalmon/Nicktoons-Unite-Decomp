@@ -28,7 +28,7 @@ public:
     virtual void Unk7F082B04(const TVector4 &a_rcColour) __asm__("fn_7F142464"); // slot 66
 
     virtual void Unk7F1428AC() __asm__("fn_7F1428AC"); // slot 72
-    virtual void Unk73() = 0; // slot 73: pure
+    virtual TINT Unk73() = 0; // slot 73: pure; APickupHealth returns 10
     virtual void Unk7F1429D8() __asm__("fn_7F1429D8"); // slot 74
     virtual void Unk7F142F50() __asm__("fn_7F142F50"); // slot 75
     virtual void Unk7F142F54() __asm__("fn_7F142F54"); // slot 76
@@ -36,7 +36,9 @@ public:
     virtual void Unk7F1423E4() __asm__("fn_7F1423E4"); // slot 78
     virtual void Unk7F142E48() __asm__("fn_7F142E48"); // slot 79
 
-    TUINT8 m_aUnk110[0x180 - 0x110]; // 0x110..0x17F
+    TUINT8 m_aUnk110[0x15C - 0x110]; // 0x110..0x15B
+    TUINT32 m_uiUnk15C;              // 0x15C: set to 4 by APickupHealth
+    TUINT8 m_aUnk160[0x180 - 0x160]; // 0x160..0x17F
 };
 
 #endif

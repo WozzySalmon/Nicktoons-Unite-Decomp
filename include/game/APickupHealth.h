@@ -1,0 +1,18 @@
+#ifndef GAME_APICKUPHEALTH_H
+#define GAME_APICKUPHEALTH_H
+
+#include "game/APickupSmall.h"
+
+// A small health pickup (0x250 bytes, same size as APickupSmall). It adds one
+// virtual override, Unk73, which returns 10. The code is in
+// src/game/Unk7F143A68.cpp.
+class APickupHealth : public APickupSmall {
+    TDECLARE_CLASS();
+
+public:
+    APickupHealth();
+
+    virtual TINT Unk73(); // slot 73, pure in APickup2
+};
+
+#endif

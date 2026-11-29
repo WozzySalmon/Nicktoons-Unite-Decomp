@@ -1328,10 +1328,12 @@ game/Unk7F142FB4.cpp:
 	.ctors      start:0x7F314CD0 end:0x7F314CD4
 	.dtors      start:0x7F3155B4 end:0x7F3155B8
 
-game/Unk7F143A68.cpp:
+game/APickupHealth.cpp:
 	.vmtext     start:0x7F143A68 end:0x7F143D58
 	.ctors      start:0x7F314CD4 end:0x7F314CD8
 	.dtors      start:0x7F3155B8 end:0x7F3155BC
+	.rodata     start:0x8007C7F0 end:0x8007CB68
+	.bss        start:0x8012A8E0 end:0x8012A910
 
 game/Unk7F143D58.cpp:
 	.vmtext     start:0x7F143D58 end:0x7F1448EC
