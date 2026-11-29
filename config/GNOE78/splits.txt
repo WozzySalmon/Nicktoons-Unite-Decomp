@@ -2138,10 +2138,12 @@ game/AAlarmLight.cpp:
 	.rodata     start:0x80095128 end:0x80095408
 	.bss        start:0x8012C89C end:0x8012C8CC
 
-game/Unk7F1AA064.cpp:
+game/AFxGlow.cpp:
 	.vmtext     start:0x7F1AA064 end:0x7F1AA454
 	.ctors      start:0x7F314F08 end:0x7F314F0C
 	.dtors      start:0x7F3157E8 end:0x7F3157EC
+	.rodata     start:0x80095408 end:0x800956D0
+	.bss        start:0x8012C8CC end:0x8012C8FC
 
 game/AMusicTrigger.cpp:
 	.vmtext     start:0x7F1AA454 end:0x7F1AA84C

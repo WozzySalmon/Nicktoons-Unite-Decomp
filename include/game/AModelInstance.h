@@ -5,6 +5,7 @@
 #include "toshi/TMatrix44.h"
 
 class TString8;
+class TVector4;
 
 // A model instance (its unit is not decompiled yet). Only what
 // AAnimatableObject's counted pointer and the sound breakpoint need: the
@@ -38,6 +39,7 @@ public:
     TINT Unk7F05C16C(const TString8 &a_rName) __asm__("fn_7F05C16C");
     void Unk7F05D870() __asm__("fn_7F05D870");
     void Unk7F05C808() __asm__("fn_7F05C808");
+    void Unk7F05D2F0(const TVector4 &a_rVec) __asm__("fn_7F05D2F0");
     void Unk7F05C010(TINT a_iUnk) __asm__("fn_7F05C010");
     void Unk7F05D0AC() __asm__("fn_7F05D0AC");
     // Returns fn_7F05C16C()'s result; on -1 it calls fn_7F2A247C with a_rName.

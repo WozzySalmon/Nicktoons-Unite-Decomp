@@ -3660,3 +3660,31 @@ overlay set through `fn_7F011158`). Found:
   once the unit owns its functions.
 - `TUnk7F069E78.h` already had int-property getters from another unit; this
   unit adds only the pooled-string getter `Unk7F06A0D4`, which slot 34 calls.
+- `game/AFxGlow.cpp` (was `game/Unk7F1AA064.cpp`) has its real source but stays
+  NonMatching: `fn_7F1AA190` has 4 instruction differences (the reload of the
+  object at `this+0xD0+0x2C` is scheduled by ProDG immediately after the
+  first vector store; the original has it after all four stores). The other
+  nine real functions verify, the two vtables and the TClass object verify,
+  the full build prints both OKs with this unit linked from original bytes,
+  and `tools/check_link.py` reports 0 missing names.
+
+  AFxGlow (0x110 bytes, parent `ANTWorldEntityStaticMesh`) reads `GlowOffset`,
+  `GlowSize`, `AABBDimensions` and `StartOn` from the entity's property list:
+  it makes every material of the model instance use (0, 0, 0, 1), replaces
+  zero AABB dimensions with the next one, scales the resulting vector by the
+  larger of the offset and the size, passes it to primary vtable slot 66, and
+  toggles `StartOn` from slot 43. The constructor defaults `GlowSize` to -1
+  and `StartOn` to 1. The inline destructor stores both vtables and calls
+  `ANTWorldEntityStaticMesh`'s destructor (`fn_7F086D54`, renamed with
+  `tools/rename.py` to `_._24ANTWorldEntityStaticMesh`).
+
+  Matching notes: `tools/vtdecl.py lbl_80095458 lbl_80055498 ...` gives slots
+  34 and 43 for AFxGlow. It uses main's `ANTWorldEntityStaticMesh.h`,
+  `TUnk7F059C10.h` and the shared slot declarations (`TUnk7F069E78 *` for slot
+  34, `ANTWorldEntity *, void *` for slot 43, `const TVector4 &` for slot 66),
+  with only the vector/bool readers added to `TUnk7F069E78.h` and
+  `Unk7F05D2F0` added to `AModelInstance.h`. The property readers need
+  `TBOOL` return types for ProDG to emit their argument moves in the
+  original's order, and the vector constants then come out as 0.0f, 1.0f,
+  0.0f. The 4-byte unreferenced gap at 0x80095414 is dtk's
+  `gap_05_80095414_rodata`; no stand-in function is used for it.

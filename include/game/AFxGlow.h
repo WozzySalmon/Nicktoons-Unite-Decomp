@@ -1,0 +1,29 @@
+#ifndef GAME_AFXGLOW_H
+#define GAME_AFXGLOW_H
+
+#include "game/ANTWorldEntityStaticMesh.h"
+
+class TUnk7F069E78;
+
+// A glowing world entity (0x110 bytes, 16-aligned). "GlowOffset",
+// "GlowSize", "AABBDimensions" and "StartOn" are read from the properties;
+// the last one is toggled by fn_7F1AA324. The code is in
+// src/game/Unk7F1AA064.cpp.
+class AFxGlow : public ANTWorldEntityStaticMesh {
+    TDECLARE_CLASS();
+
+public:
+    AFxGlow();
+    virtual ~AFxGlow();
+
+    // Primary vtable slot 34 (the properties callback).
+    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties);
+    // Primary vtable slot 43: toggles StartOn and passes it on.
+    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2);
+
+    TFLOAT m_fGlowSize;           // 0x100: "GlowSize", -1.0f by default
+    TINT m_iStartOn;              // 0x104: "StartOn", 1 by default
+    TUINT8 m_aUnk108[0x8];        // 0x108
+};
+
+#endif

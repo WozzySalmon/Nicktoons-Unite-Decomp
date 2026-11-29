@@ -9,6 +9,8 @@ class TPString8;
 
 class TPString8;
 
+class TVector4;
+
 // The property list passed to the world entities' slot 34 (Unk7F0828CC).
 // Its float getter takes the property name as a plain C string (fn_7F069C10
 // compares it case-insensitively), so it is not PProperties.
