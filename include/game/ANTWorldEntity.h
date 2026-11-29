@@ -11,6 +11,7 @@
 #include "toshi/TVector4.h"
 #include "toshi/TMatrix44.h"
 
+class AIceCube;
 class AAIMoveProbe;
 class AAISteer;
 class AAINavigator;
@@ -144,10 +145,11 @@ public:
     virtual void Unk7F0846CC() __asm__("fn_7F0846CC"); // slot 54
     virtual void Unk7F084708() __asm__("fn_7F084708"); // slot 55
     virtual TINT Unk7F08470C() __asm__("fn_7F08470C"); // slot 56: the original returns 0 or 1
-    virtual void Unk7F083758() __asm__("fn_7F083758"); // slot 57
+    // fn_7F083758 writes a scaled direction to its argument.
+    virtual void Unk7F083758(TVector4 &a_rOut) __asm__("fn_7F083758"); // slot 57
     virtual void Unk7F084714(TINT a_iUnk) __asm__("fn_7F084714"); // slot 58 (overrides store or test r4)
     virtual void Unk7F084718() __asm__("fn_7F084718"); // slot 59
-    virtual void Unk7F08471C() __asm__("fn_7F08471C"); // slot 60
+    virtual TINT Unk7F08471C() __asm__("fn_7F08471C"); // slot 60: the original returns 1
     // Writes a position to a_rOut (r4): the base copies slot 29's vector there.
     virtual void Unk7F084724(TVector4 &a_rOut) __asm__("fn_7F084724"); // slot 61
     virtual void Unk7F083804() __asm__("fn_7F083804"); // slot 62
@@ -188,7 +190,7 @@ public:
     TUINT8 m_aUnk2C[0x8];          // 0x2C..0x33
     TObject *m_pUnk34;             // 0x34: AProjectilePocketPoofer's search result
     // APropCrockerValve's fn_7F129380 calls Unk7F1FD024 on this effect.
-    class TUnk7F1FBA84 *m_pUnk38;  // 0x38
+    AIceCube *m_pUnk38;           // 0x38
     TINT m_iUnk3C;                 // 0x3C: the search result's type
     TUINT8 m_aUnk40[0x10];         // 0x40..0x4F
     TVector4 m_vRotation;          // 0x50..0x5F: passed to TUnk7F059C10 with the translation

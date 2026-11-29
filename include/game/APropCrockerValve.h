@@ -3,7 +3,7 @@
 
 #include "game/AWorldPropAnimated.h"
 #include "game/AShieldCalamitousCrocker.h"
-#include "game/TUnk7F1FBA84.h"
+#include "game/AIceCube.h"
 
 // A prop that raises a shield while a player is near it (0x190 bytes). Its
 // unit is src/game/APropCrockerValve.cpp. Its main vtable is lbl_80074F98,

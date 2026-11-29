@@ -623,6 +623,7 @@ config.libs = [
             Object(NonMatching, "game/APropTrigger.cpp"),
             Object(NonMatching, "game/ANTWorldEntityStaticMesh.cpp"),
             Object(NonMatching, "game/APickupDamageBoost.cpp"),
+            Object(NonMatching, "game/AIceCube.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())
