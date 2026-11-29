@@ -2278,3 +2278,21 @@ overlay set through `fn_7F011158`). Found:
   `FileNotFoundError: out_3.9.3.o`; `tools/link_unit.py` refuses renames
   outside the linked unit's ranges, so `fn_7F2B3F9C` and `lbl_800B1270`
   were renamed with `tools/rename.py`.
+- `toshi/TRenderGCInterface.cpp` (was `game/Unk7F2B9E7C.cpp`) is linked. The
+  GameCube renderer: 19 of the 37 slots of `TRenderInterface` are overridden
+  here. The constructor's stores come out in the original's order only with
+  member initialisers: `TRenderGCMode` (0x6A0) has a constructor that sets
+  640, 480, 32, 0 and 1, `m_p6B4` is in the initialiser list, and the list at
+  0x6B8 is a plain `TGenericDList` (its constructor makes the root point at
+  itself; its inline destructor gives the one `RemoveAll` call after `Unk11`
+  in the destructor). `TRenderInterface`'s slots 3-11 follow OpenBarnyard's
+  order (CreateDisplay ... Destroy). The overrides of slots 4-7, 10, 11 and
+  26 call the base class's bodies directly (`TRenderInterface::Unk06()`), so
+  `TRenderInterface.h` gives those slots the original's names; slots 4-7 are
+  pure virtual functions with a body (`virtual TINT Unk04()
+  __asm__("fn_7F2B0E44") = 0;` compiles). `IsCreated` (0x10),
+  `IsDisplayCreated` (0x14) and `FlushDyingResources` are OpenBarnyard's
+  names. `.rodata` starts at 0x800B1CF0 with `TRenderName.h`'s inline
+  `SetName` strings; including that header puts the vtable at 0x800B1D40 and
+  the class name at 0x800B1E78. `Unk80041DFC`/`Unk80041F0C` stay free
+  functions: as members they add an `mr r3,r31` after `Throw`.

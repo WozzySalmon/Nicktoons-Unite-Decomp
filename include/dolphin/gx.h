@@ -26,7 +26,7 @@ struct TUnk30 {
     TFLOAT m_af[0xC];
 };
 
-void fn_7F2BA4B0(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix) __asm__("fn_7F2BA4B0");
+void Unk7F2BA4B0(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix) __asm__("fn_7F2BA4B0");
 void fn_8003E4B8(const TUnk30 *a_pMatrix, TINT a_iType) __asm__("fn_8003E4B8");
 void fn_8003972C() __asm__("fn_8003972C");
 void fn_80038EA4(TINT a_iUnk0, TINT a_iUnk1) __asm__("fn_80038EA4");

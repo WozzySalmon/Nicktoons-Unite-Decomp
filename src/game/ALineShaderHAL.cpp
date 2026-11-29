@@ -49,7 +49,7 @@ void ALineShaderHAL::AddLineDirect(const TVector3 &a_rcStart, const TVector3 &a_
 {
     TUnk30 oModelView;
 
-    fn_7F2BA4B0(&oModelView, &TRenderInterface::GetSingleton()->GetCurrentContext()->m_oModelViewMatrix);
+    Unk7F2BA4B0(&oModelView, &TRenderInterface::GetSingleton()->GetCurrentContext()->m_oModelViewMatrix);
     fn_8003E4B8(&oModelView, 0);
     fn_8003972C();
     fn_80038EA4(9, 1);

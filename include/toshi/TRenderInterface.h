@@ -38,6 +38,11 @@ public:
 // Its one instance is in lbl_80197BCC.
 class TRenderInterface : public TObject {
 public:
+    // The renderer is built in fn_7F2B0890; it fills most of its 0x6A0 bytes
+    // directly, so only the fields other units write are named here.
+    TRenderInterface() __asm__("fn_7F2B0890");
+    virtual ~TRenderInterface();
+
     TRenderContext *GetCurrentContext() __asm__("fn_7F2B1440");
     // Takes the resource out of the renderer's tree and deletes it (the
     // name is OpenBarnyard's).
@@ -50,40 +55,66 @@ public:
     TResource *CreateResource(const TClass *a_pClass, const TCHAR *a_szName, TResource *a_pParent)
         __asm__("fn_7F2B0F0C");
 
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    // Slots 3-11 are in OpenBarnyard's order: CreateDisplay, DestroyDisplay,
+    // Update, BeginScene, EndScene, GetCurrentDevice, GetCurrentDisplayParams,
+    // Create and Destroy. Slots 4-7 are pure virtual functions with a body
+    // (the vtable holds __pure_virtual); TRenderGCInterface's overrides call
+    // those bodies directly, so they carry the original's names.
+    virtual TINT Unk03();
+    virtual TINT Unk04() __asm__("fn_7F2B0E44") = 0;
+    virtual TINT Unk05() __asm__("fn_7F2B0E54") = 0;
+    virtual TINT Unk06() __asm__("fn_7F2B0E78") = 0;
+    virtual TINT Unk07() __asm__("fn_7F2B0EC8") = 0;
     virtual TRenderDevice *GetCurrentDevice(); // 0x48
-    virtual void Unk09();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual TFLOAT GetPixelAspectRatio(); // 0x90
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
+    virtual TRenderDisplayMode *Unk09();
+    virtual TINT Unk10() __asm__("fn_7F2B0CB8");
+    virtual TINT Unk11() __asm__("fn_7F2B0D54");
+    virtual void Unk12() __asm__("fn_7F2B1550");
+    virtual void Unk13() __asm__("fn_7F2B0F00");
+    virtual void Unk14() __asm__("fn_7F2B1480");
+    virtual void Unk15() __asm__("fn_7F2B1494");
+    virtual void Unk16() __asm__("fn_7F2B1554");
+    virtual TFLOAT GetPixelAspectRatio() __asm__("fn_7F2B1560"); // 0x90
+    virtual void Unk18() __asm__("fn_7F2B156C");
+    virtual void Unk19() __asm__("fn_7F2B1574");
+    virtual void Unk20() __asm__("fn_7F2B157C");
     // OpenBarnyard's CreateRenderContext: the pointer is stored in
-    // TUnk7F2B1F6CImpl at 0x4 (slot 0xB0).
+    // TViewport at 0x4 (slot 0xB0).
     virtual void *CreateRenderContext();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
+    virtual void *Unk22();
+    virtual void Unk23(void *a_pUnk);
+    virtual void Unk24() __asm__("fn_7F2B1584");
+    virtual void Unk25() __asm__("fn_7F2B15F0");
     // OpenBarnyard's ConnectDefaultViewportHandlers (slot 0xD8).
-    virtual void ConnectDefaultViewportHandlers(void *a_pViewport);
-    virtual void Unk27();
+    virtual void ConnectDefaultViewportHandlers(void *a_pViewport) __asm__("fn_7F2B1458");
+    virtual TINT Unk27();
     // Three ways to make a model (0xE8, 0xF0, 0xF8); the names are unknown.
     virtual TModel *CreateModel(const TCHAR *a_szName, TINT a_iUnk);
     virtual TModel *CreateModel2(void *a_pUnk, TINT a_iUnk);
     virtual TModel *CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk);
+    // The vtable has 37 slots; these complete it (slots 31-36).
+    virtual void Unk31() __asm__("fn_7F2B165C");
+    virtual void Unk32() __asm__("fn_7F2B1660");
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35() __asm__("fn_7F2B0DDC");
+    virtual void Unk36() __asm__("fn_7F2B0DE4");
+
+    // OpenBarnyard's names: the flags at 0x10 and 0x14, and the function
+    // that deletes the resources marked for deletion.
+    TBOOL IsCreated() __asm__("fn_7F2B0EF0");
+    TBOOL IsDisplayCreated() __asm__("fn_7F2B0EF8");
+    void FlushDyingResources() __asm__("fn_7F2B114C");
+
+    static TClass ms_oClass;
 
     static TRenderInterface *GetSingleton() { return ms_pSingleton; }
+
+    TUINT8 m_aUnk04[8];      // 0x4
+    TUINT32 m_uiUnk0C;       // 0xC
+    TUINT32 m_uiUnk10;       // 0x10
+    TUINT32 m_uiUnk14;       // 0x14
+    TUINT8 m_aUnk18[0x688];  // 0x18..0x6A0
 
     static TRenderInterface *ms_pSingleton __asm__("lbl_80197BCC");
 };
