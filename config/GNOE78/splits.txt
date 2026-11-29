@@ -619,10 +619,12 @@ game/Unk7F0AE18C.cpp:
 	.ctors      start:0x7F314AB4 end:0x7F314AB8
 	.dtors      start:0x7F315398 end:0x7F31539C
 
-game/Unk7F0AE578.cpp:
+game/ABobBehaviour.cpp:
 	.vmtext     start:0x7F0AE578 end:0x7F0AE928
 	.ctors      start:0x7F314AB8 end:0x7F314ABC
 	.dtors      start:0x7F31539C end:0x7F3153A0
+	.rodata     start:0x8005A690 end:0x8005A860
+	.bss        start:0x80127830 end:0x80127860
 
 game/Unk7F0AE928.cpp:
 	.vmtext     start:0x7F0AE928 end:0x7F0AEE64

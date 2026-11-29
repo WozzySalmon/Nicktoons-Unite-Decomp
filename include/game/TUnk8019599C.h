@@ -13,7 +13,12 @@ public:
     TFLOAT m_fUnk10;       // 0x10
     TFLOAT m_fUnk14;       // 0x14
     TFLOAT m_fUnk18;       // 0x18
-    TUINT8 m_aUnk1C[0x4C]; // 0x1C
+    TUINT8 m_aUnk1C[0xC];  // 0x1C
+    TFLOAT m_fUnk28;       // 0x28: ABobBehaviour's slot 25 reads these four
+    TFLOAT m_fUnk2C;       // 0x2C
+    TFLOAT m_fUnk30;       // 0x30
+    TFLOAT m_fUnk34;       // 0x34
+    TUINT8 m_aUnk38[0x30]; // 0x38
     TFLOAT m_fUnk68;       // 0x68
     TUINT8 m_aUnk6C[0xD0]; // 0x6C
     TFLOAT m_fUnk13C;      // 0x13C

@@ -3181,3 +3181,28 @@ overlay set through `fn_7F011158`). Found:
     source has to include `toshi/TRenderName.h` even though no function uses
     it. The next float constants and both vtables then land at their original
     offsets.
+- `game/ABobBehaviour.cpp` (was `game/Unk7F0AE578.cpp`) is linked. `ABobBehaviour`
+  is another `APlayerBehaviour` (0x1110 bytes, alignment 16, TClass version
+  0x10000). `tools/vtdiff.py _vt.13ABobBehaviour lbl_8005B150` gives only two
+  overrides: slots 12 and 25, the same ones `ATimmyBehaviour` overrides.
+  - Slot 12 (`fn_7F0AE654`) matches ATimmyBehaviour's body verbatim: when the
+    second argument is 2 and the third is non-null it stores a random 0.1f..0.25f
+    value in AAIBehaviour's `m_fUnk18`, and calls `fn_7F0AFDBC` once or twice
+    otherwise. Slot 25 (`fn_7F0AE754`) switches on
+    `((ANTCharEntity *)m_pUnk0C)->m_iUnk174`, storing 0.0f and one of the four
+    floats at `TUnk8019599C::m_pUnk48+0x28/0x2C/0x30/0x34`; `TUnk8019599C.h`
+    names those four members. Its `default` calls `fn_7F1B7F64`.
+  - The four switch cases had to be written 0, 3, 1, 2, not in numeric order:
+    ProDG emits case blocks in source order, and the original's blocks are
+    0x28, 0x2C, 0x30, 0x34 (the decision tree itself compares 1, 0, 2, 3).
+    Numeric order gave six differing instructions (three branches, three
+    `lfs` offsets).
+  - As in ATimmyBehaviour, `"bad_alloc"` is followed by an empty string that
+    no function here uses; including `game/AActorCarl.h` emits it. The unit's
+    `.rodata` is 0x8005A690-0x8005A860 and `.bss` 0x80127830-0x80127860.
+  - Both overrides are ordinary out-of-line members with no `__asm__` label.
+    ProDG mangles them `Unk7F1B7740__13ABobBehaviouriPv` and
+    `Unk7F1B7F64__13ABobBehaviourPfT1` (TBOOL mangles as `T1`); link_unit.py
+    renames the original `fn_` symbols to those names. Together with the
+    constructor rename, all 12 functions verify and objdiff marks the unit
+    complete.
