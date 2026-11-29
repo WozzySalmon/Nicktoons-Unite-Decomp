@@ -2491,10 +2491,12 @@ game/Unk7F23A0D8.cpp:
 	.ctors      start:0x7F315098 end:0x7F31509C
 	.dtors      start:0x7F315944 end:0x7F315948
 
-game/Unk7F23C9A4.cpp:
+game/ASSeqFade.cpp:
 	.vmtext     start:0x7F23C9A4 end:0x7F23CECC
 	.ctors      start:0x7F31509C end:0x7F3150A0
 	.dtors      start:0x7F315948 end:0x7F31594C
+	.rodata     start:0x800A7C40 end:0x800A7CF0
+	.bss        start:0x8012DAD8 end:0x8012DB08
 
 game/ASSeqFlag.cpp:
 	.vmtext     start:0x7F23CECC end:0x7F23D16C

@@ -9,6 +9,7 @@
 #include "game/TUnk7F05EF50.h"
 
 class AApplication;
+class AGameState;
 
 // Classes not identified yet are named after their constructor's address
 // (TUnk7F03AE80), or after their instance pointer for singletons. A comment
@@ -85,6 +86,9 @@ class TUnk7F0115C4 { // 0x64 bytes, at AApplication+0x58; vtable at 0x60
 public:
     TUnk7F0115C4() __asm__("fn_7F0115C4");
     TUnk7F011E50Object *GetUnk() __asm__("fn_7F011E50");      // fn_7F011E50
+    // The object at +4 is the current game state: callers of
+    // fn_7F011E50 use it with AGameState's fn_7F011158 (ASSeqFade).
+    AGameState *GetCurrentState() __asm__("fn_7F011E50");
     TBOOL Init() __asm__("fn_7F0116BC");                     // fn_7F0116BC
     void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F01170C"); // fn_7F01170C
     void Unk7F011918(void *a_pUnk) __asm__("fn_7F011918");   // fn_7F011918

@@ -1351,3 +1351,29 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
 - The 10-argument constructor assigns the name first in the body (`m_strName = a_rcName`, TPString8's operator=). An initializer `m_strName(a_rcName)` gives the copy constructor's `cmpwi`, not the original's `cmpw r0, <other pointer>`; assigning after the other fields makes GCC spill the arguments to the stack. Writing the rotation bitfield as `m_uiRotation = a_iRotation` (not `& 3`) gives the original's `rlwimi` without a `clrlwi`.
 - The three inline virtual functions (`GetBBox` twice, `SetBBox`) are defined after the class in the header: with -fno-weak their out-of-line copies land after the static initialiser. No other inline members were declared, so no extra copies are emitted.
 - Neither the destructor nor the renamed default constructor can carry an `__asm__` label: ProDG 3.7 does not parse one on a virtual destructor, and one on the constructor keeps the old `fn_` name after `symbols.txt` is renamed, leaving the mangled constructor undefined at link time (wibo reports only exit 99).
+`game/ASSeqFade.cpp` (was `game/Unk7F23C9A4.cpp`) is linked: the screen
+fade of OpenBarnyard's ASSeqFade (0x1C bytes), but this version keeps an
+overlay colour of four floats in [0, 1] and writes the state's colour
+slot 1 (`fn_7F0111D8`, with the current state from `fn_7F011E50` and the
+overlay set through `fn_7F011158`). Found:
+- `Reset`, `FadeIn`, `FadeOut` and `Update` keep their OpenBarnyard names.
+  `fn_7F23CDAC` (`m_fTime == m_fDuration && m_fAlpha == 1.0f`) has no
+  OpenBarnyard match and keeps an address name. `FadeIn` and `FadeOut` take a second float, the alpha at
+  the end of the fade.
+- `Update` tests `m_fTime >= m_fDuration` twice before adding the time
+  delta. The first test made through OpenBarnyard's inline `IsOver`
+  (TSTRIPPED) is what gives the original's two compares in cr7 and cr0;
+  writing both directly gives one compare in cr0. The fade-finished block
+  calls the state only when the end alpha is exactly 1.0f.
+- A small inline helper for the colour conversion is needed for the
+  original's store order in `Reset` and `Update`. It is a file-local
+  `static inline` function: as an inline member of ASSeqFade, -fno-weak
+  would write a copy whose 255.0f would sit after the class name in
+  `.rodata`.
+- `include/toshi/TRenderName.h` supplies the "[ERROR] %s is to long..."
+  string between `bad_alloc` and the constants, as in the other render
+  units. The constructor's statements need a particular order for the
+  stores; the create functions and static initialiser match unchanged.
+- `TUnk7F0115C4::GetCurrentState()` (fn_7F011E50) was added to
+  `include/game/AApplication.h`: callers of that address use the returned
+  object with `AGameState::SetColourIndex`.
