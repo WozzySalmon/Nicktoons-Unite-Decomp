@@ -1,7 +1,7 @@
 #include <new>
 #include "game/ANTWorldEntity.h"
 #include "game/AGndMotorComponent.h"
-#include "game/TUnk7F083F24.h"
+#include "toshi/TMatrix44.h"
 #include "game/AActorComponent.h"
 
 TDEFINE_CLASS(AActorComponent, ANTEntityComponent, 0x10000, 16);
@@ -19,19 +19,16 @@ AActorComponent::~AActorComponent()
 {
 }
 
-void Unk7F2932B8(TUnk7F083F24 *a_pTransform, TFLOAT a_fAngle) __asm__("fn_7F2932B8");
-
 void AActorComponent::Unk9(TFLOAT a_fDeltaTime)
 {
     ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
     if (m_iUnk18) {
         m_fUnk1C += a_fDeltaTime;
-        TUnk7F083F24 oTransform;
-        oTransform.Unk7F083F24(pOwner);
-        Unk7F2932B8(&oTransform, (m_fUnk20 * 0.017453294f / m_fUnk24) * a_fDeltaTime);
+        TMatrix44 oTransform = pOwner->Unk7F083F24();
+        oTransform.Unk7F2932B8((m_fUnk20 * 0.017453294f / m_fUnk24) * a_fDeltaTime);
 
-        pOwner->Unk7F083FF4(&oTransform);
-        pOwner->m_pMotor->Unk25(*(const TVector4 *)&oTransform.m_aUnk[0x20]);
+        pOwner->Unk7F083FF4(oTransform);
+        pOwner->m_pMotor->Unk25(oTransform.AsBasisVector4(BASISVECTOR_FORWARD));
 
         if (!(m_fUnk1C < m_fUnk24))
             m_iUnk18 = 0;

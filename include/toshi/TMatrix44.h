@@ -8,6 +8,14 @@ class TQuaternion;
 class TVector3;
 class TVector4;
 
+// The rows of a TMatrix44 (OpenBarnyard's BASISVECTOR).
+enum BASISVECTOR {
+    BASISVECTOR_RIGHT,
+    BASISVECTOR_UP,
+    BASISVECTOR_FORWARD,
+    BASISVECTOR_TRANSLATION
+};
+
 // Toshi's 4x4 matrix (0x40 bytes), with only what the skeleton code uses.
 // The code is in game/Unk7F292AE8.cpp, not decompiled yet: the functions
 // keep their address names.
@@ -35,6 +43,8 @@ public:
     void Unk7F2933F8(const TVector4 &a_rcDirection, const TVector4 &a_rcUp) __asm__("fn_7F2933F8");
     // Rotates the matrix by the sine and cosine fn_7F28FE58 returns for a_fUnk.
     void Unk7F293218(TFLOAT a_fUnk) __asm__("fn_7F293218");
+    // A rotation by an angle in radians (AActorComponent turns its owner).
+    void Unk7F2932B8(TFLOAT a_fAngle) __asm__("fn_7F2932B8");
     // a_rOut = this * a_rcVector (a TVector4, with a translation column).
     static void Unk7F293550(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector)
         __asm__("fn_7F293550");
@@ -49,6 +59,15 @@ public:
     // a_rcTranslation (OpenBarnyard's PushQuaternion).
     void PushQuaternion(const TQuaternion &a_rcQuat, const TMatrix44 &a_rcParent, const TVector3 &a_rcTranslation)
         __asm__("fn_7F293B98");
+
+    // A row as a vector (OpenBarnyard's).
+    TVector4 &AsBasisVector4(BASISVECTOR a_iIndex) { return *(TVector4 *)((TUINT8 *)this + a_iIndex * 0x10); }
+    const TVector4 &AsBasisVector4(BASISVECTOR a_iIndex) const
+    {
+        return *(const TVector4 *)((const TUINT8 *)this + a_iIndex * 0x10);
+    }
+    TVector4 &GetTranslation() { return AsBasisVector4(BASISVECTOR_TRANSLATION); }
+    const TVector4 &GetTranslation() const { return AsBasisVector4(BASISVECTOR_TRANSLATION); }
 
     TFLOAT m_f11, m_f12, m_f13, m_f14; // 0x0
     TFLOAT m_f21, m_f22, m_f23, m_f24; // 0x10

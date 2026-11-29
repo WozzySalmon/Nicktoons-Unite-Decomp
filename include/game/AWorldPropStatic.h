@@ -16,7 +16,7 @@ public:
     AWorldPropStatic() __asm__("fn_7F13E784");
     virtual ~AWorldPropStatic(); // slot 1
 
-    virtual TFLOAT Unk7F083FF4(class TUnk7F083F24 *a_pTransform) __asm__("fn_7F13EA64"); // slot 12
+    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform) __asm__("fn_7F13EA64"); // slot 12
     virtual void Unk7F084118() __asm__("fn_7F13EB4C"); // slot 14
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F13E934"); // slot 34
 

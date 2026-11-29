@@ -4,6 +4,7 @@
 #include "toshi/T2SList.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "toshi/TMatrix44.h"
 
 class AAIMoveProbe;
 class AMotorComponent;
@@ -47,6 +48,8 @@ public:
     // Finds a world entity by its pooled name (ASBL1SandyEscortState looks
     // up "sandy" with it).
     static ANTWorldEntity *Unk7F0835F0(const TPString8 &a_rName) __asm__("fn_7F0835F0");
+    // The rotation (0x50) and translation (0x60) as a matrix.
+    TMatrix44 Unk7F083F24() __asm__("fn_7F083F24");
     virtual ~ANTWorldEntity(); // slot 1: fn_7F0821E4
 
     virtual void Unk4() __asm__("fn_7F0846D4"); // slot 4
@@ -55,7 +58,9 @@ public:
     virtual void Unk7() __asm__("fn_7F083184"); // slot 7
     virtual void Unk8() __asm__("fn_7F083348"); // slot 8
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F082B5C"); // slot 11: the overrides read f1
-    virtual TFLOAT Unk7F083FF4(class TUnk7F083F24 *a_pTransform) __asm__("fn_7F083FF4"); // slot 12
+    // Slot 12 sets the rotation (0x50) and the translation (0x60) from a
+    // matrix; fn_7F083F24 returns them as one.
+    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform) __asm__("fn_7F083FF4"); // slot 12
     virtual void Unk7F0840B4() __asm__("fn_7F0840B4"); // slot 13
     virtual void Unk7F084118() __asm__("fn_7F084118"); // slot 14
     virtual void Unk7F084608() __asm__("fn_7F084608"); // slot 15

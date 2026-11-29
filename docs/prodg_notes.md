@@ -1974,11 +1974,11 @@ overlay set through `fn_7F011158`). Found:
   `Unk7F084810` (the state call), as the call sites show. `AGndMotorComponent`
   (include/game/AGndMotorComponent.h) derives from AMotorComponent and its
   static `ms_oClass` naturally mangles to the original's
-  `_18AGndMotorComponent.ms_oClass`. `TUnk7F083F24`
-  (include/game/TUnk7F083F24.h) is the 0x30-byte object filled by
-  fn_7F083F24; r3 is that function's this, so the call is a member call.
-  No known Toshi type of that size was found in OpenBarnyard/OpenJPOG/
-  OpenToshi. All vtable accesses are ordinary virtual calls; no function
+  `_18AGndMotorComponent.ms_oClass`. fn_7F083F24 is
+  `ANTWorldEntity::Unk7F083F24`, which returns the entity's rotation and
+  translation as a `TMatrix44` by value (r3 is the hidden return pointer,
+  r4 the entity); slot 12 takes that matrix back (`const TMatrix44 &`).
+  The turn reads the matrix's forward row (`AsBasisVector4`). All vtable accesses are ordinary virtual calls; no function
   pointer tables or hand-stored vtable pointers remain.
 - GCC puts the constants of the out-of-line functions before the vtable and
   those of the inline functions after the class name by itself. The original
