@@ -5211,3 +5211,36 @@ vtable, and a TPString8Static holds "L13_CS2".
 - With the empty-string stand-in (`UnkStripped`, as in AActorGary.h), the compiled `.rodata` now aligns with the original: `bad_alloc`, the four stripped `""` bytes, `[ERROR]` at +0x10, the six floats, the two vtables and the class name. The only data byte the compiler cannot reproduce is the `-1.0f` at 0x800726A4 (a TSTRIPPED stand-in puts its float at the end of `.rodata`, not there). Marking the unit `Matching` now links the binary, but the checksum check fails on that word, so the unit stays NonMatching and keeps its original data bytes.
 - `include/game/AModelInstance.h` (main's rebased version) gained `TVector4 m_vUnk50` at 0x50 for the vector written by slot 11 and `Unk7F11C0A0`; `m_aUnk30` was shortened and `m_aUnk60` added so the class keeps its size. It also gained `TUnk7F05BBAC *Unk7F05BBAC()` for fn_7F05BBAC, which reads the named-animation chain through this object's +4/+8/+C pointers. All other units using this header still build.
 - `AAnimatableObject::GetModelRef()` was added as an inline accessor returning the counted model; no shared declaration was changed. The three functions first drafted with `fn_` labels now use ordinary declarations renamed through `tools/rename.py` (see `link.json`).
+- `game/APropTransporter.cpp` (was `game/Unk7F139F50.cpp`) has its real source
+  but stays NonMatching: 11 of 13 functions and all of `.rodata`/`.bss` match.
+  Slot 34 (`Unk7F0828CC`) and slot 43 (`Unk7F08467C`) do not. APropTransporter
+  is an ANTWorldEntity with the shared TUnk7F13ED24 base at 0xD0; slot 34 reads
+  the "DestinationPoint" vector property, slot 43 resolves the list node's
+  pooled name into an entity and writes it into the node, and the helper
+  `Unk7F13A280` uses fn_7F062DA0 and then slot 14. Its main vtable is
+  lbl_80078FF8 (overrides of slots 1, 34 and 43), its TUnk7F13ED24 table
+  lbl_80078FD8 and its TObject table lbl_80079240.
+- The source now builds against main's shared headers: `TUnk801959D0.h`'s
+  `ms_pSingleton` and `Unk7F081A3C`, `TUnk7F069E78.h`'s `Unk7F0699C0` entry
+  (`m_iUnk08`, `m_pUnk10`), `ANTWorldEntity.h`'s slot 14
+  (`Unk7F084118(const TVector4 &)`) and slot 28 (`TVector4 *Unk7F084640()`).
+  The old local `TUnk7F062D44.h` was removed; `Unk7F062DA0` was added to
+  main's `TUnk801958E8.h` instead, because that object already has a header.
+- The unit's `.rodata` starts with `"bad_alloc"` and TRenderName.h's "[ERROR]"
+  message, then 0.0f/1.0f, "DestinationPoint", 1.0f/0.0f/-1.0f, the three
+  vtables and "APropTransporter". The -1.0f belongs to a function the original
+  linker removed: it is declared `TSTRIPPED TFLOAT UnkStripped1()` in
+  `include/game/APropTransporter.h` and defined in the .cpp after the class,
+  as in `AShieldCrockerValve.h`. Defining it with the `inline` keyword put the
+  constant after the class name instead of before the vtables, so the plain
+  definition is kept.
+- The constructor matches only as `m_vDestination = TVector4(0,0,0)` followed
+  by an assignment of 0.0f to m_fUnkF0 in the body (an initializer list stores
+  the floats directly). Slot 34's temporary vector is a 16-byte stack object
+  copied out as four words; several source shapes give the right instruction
+  count but not the original register allocation (f11/f12 and r8/r9/r10/r11).
+- Slot 43 keeps the singleton, pool and list pointers in locals before the
+  string call, but the original allocates `this`/list/pool to r31/r28/r29 and
+  places the TString8 local at r1+0x10, the TPString8 at r1+8. Declaring the
+  TPString8 first moves the TString8 to the right slot but adds a dead store
+  from its default constructor and an assignment operator, so it is worse.

@@ -1,0 +1,36 @@
+#ifndef GAME_APROPTRANSPORTER_H
+#define GAME_APROPTRANSPORTER_H
+
+#include "game/ANTWorldEntity.h"
+#include "game/TUnk7F069E78.h"
+#include "game/TUnk7F13ED24.h"
+
+// A world entity (0x100 bytes, alignment 16) that moves the first entity in
+// its TUnk7F13ED24 list to a destination point: slot 34 reads the property
+// "DestinationPoint", slot 43 resolves its pooled name into that entity and
+// calls the local helper Unk7F13A280. vtdiff.py lbl_80079240 against
+// lbl_80054DD8 gives the three overrides of slots 1, 34 and 43; the shared
+// TUnk7F13ED24 base is at 0xD0 (its vtable pointer at 0xD4).
+class APropTransporter : public ANTWorldEntity, public TUnk7F13ED24 {
+    TDECLARE_CLASS();
+
+public:
+    APropTransporter();
+    virtual ~APropTransporter();
+
+    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34 and TUnk7F13ED24 slot 2
+    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+
+    static TBOOL Unk7F13A280(ANTWorldEntity *a_pEntity, TVector4 *a_pUnk);
+
+    // Stand-in for a function the original linker removed: its only
+    // constant, -1.0f, stayed in .rodata before the vtables.
+    TSTRIPPED TFLOAT UnkStripped1();
+
+    TUINT8 m_aUnkD8[8]; // 0xD8..0xDF
+    TVector4 m_vDestination; // 0xE0
+    TFLOAT m_fUnkF0; // 0xF0
+    TUINT8 m_aUnkF4[0xC]; // 0xF4..0xFF
+};
+
+#endif

@@ -10,6 +10,9 @@ class TUnk801958E8 {
 public:
     TINT Unk7F063540(const TVector4 &a_rStart, const TVector4 &a_rDirection, const TFLOAT &a_rDistance,
                      void *a_pHits, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5) __asm__("fn_7F063540");
+    // The search APropTransporter::Unk7F13A280 uses before its slot-14 call.
+    TINT Unk7F062DA0(const TVector4 &a_rcUnk, void *a_pUnk, void *a_pUnk2,
+                     void *a_pUnk3, TINT a_iUnk, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F062DA0");
 
     static TUnk801958E8 *ms_pSingleton __asm__("lbl_801958E8");
 };

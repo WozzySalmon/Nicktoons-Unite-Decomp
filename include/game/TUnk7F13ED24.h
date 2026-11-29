@@ -2,6 +2,7 @@
 #define GAME_TUNK7F13ED24_H
 
 #include "toshi/T2SList.h"
+#include "toshi/TString8.h"
 
 // A base class with a list at 0 and its vtable pointer at 4 (8 bytes); its
 // unit, game/Unk7F13ED24.cpp, is not decompiled yet. AEnemy and the
@@ -20,6 +21,11 @@ public:
     class ANTWorldEntity *Unk7F13F218() __asm__("fn_7F13F218");
     // Walks the list and passes a_pEntity to each node's entity.
     void Unk7F13F230(class ANTWorldEntity *a_pEntity) __asm__("fn_7F13F230");
+
+    // Returns the list node's string by value (r3 is its return slot).
+    TString8 Unk7F13EF18(TINT a_iIndex) __asm__("fn_7F13EF18");
+    // Writes the entity pointer into the node at the given index.
+    void Unk7F13F020(class ANTWorldEntity *a_pEntity, TINT a_iIndex) __asm__("fn_7F13F020");
 
     T2GenericSList m_oList; // 0x0
 };
