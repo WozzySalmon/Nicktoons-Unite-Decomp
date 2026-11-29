@@ -997,10 +997,12 @@ game/Unk7F0F16A4.cpp:
 	.ctors      start:0x7F314BB4 end:0x7F314BB8
 	.dtors      start:0x7F315498 end:0x7F31549C
 
-game/Unk7F0F1E5C.cpp:
+game/AVladSchedule.cpp:
 	.vmtext     start:0x7F0F1E5C end:0x7F0F25A8
 	.ctors      start:0x7F314BB8 end:0x7F314BBC
 	.dtors      start:0x7F31549C end:0x7F3154A0
+	.rodata     start:0x8006A748 end:0x8006A9C0
+	.bss        start:0x80129100 end:0x801291A4
 
 game/Unk7F0F25A8.cpp:
 	.vmtext     start:0x7F0F25A8 end:0x7F0F5D60
