@@ -508,6 +508,7 @@ config.libs = [
             Object(Matching, "game/APickupSolid.cpp"),
             Object(Matching, "game/AGoddardISDSchedule.cpp"),
             Object(NonMatching, "game/ADannyBehaviour.cpp"),
+            Object(NonMatching, "game/AAIPath.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

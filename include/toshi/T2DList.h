@@ -24,6 +24,13 @@ public:
         Node *m_pPrev; // 0x4
     };
 
+    // The out-of-line list copies used by the path units: their original
+    // names are the ones in OpenToshi/T2DList.h.
+    TBOOL IsEmpty() const __asm__("fn_7F00FBE0");
+    void PushBack(Node *a_pNode) __asm__("fn_7F00FBB4");
+    Node *PopFront() __asm__("fn_7F00FBF4");
+    Node *PopBack() __asm__("fn_7F1B7330");
+
     // Unlinks every node.
     void Clear() __asm__("fn_7F299E5C");
     TUINT Size() const __asm__("fn_7F299E98");
@@ -40,10 +47,13 @@ public:
 template <class T>
 class T2DList : public T2GenericDList {
 public:
+    // The typed node (OpenToshi's T2DList<T>::Node): no data of its own.
+    class Node : public T2GenericDList::Node {};
+
     class Iterator {
     public:
         Iterator() : m_pNode(TNULL) {}
-        Iterator(Node *a_pNode) : m_pNode(a_pNode) {}
+        Iterator(T2GenericDList::Node *a_pNode) : m_pNode(a_pNode) {}
         // Empty, but it makes an iterator variable take its stack slot
         // where it is declared, before the temporaries Begin and End
         // return (AGameState's loops).
@@ -54,7 +64,7 @@ public:
         TBOOL operator!=(const Iterator &a_rOther) const { return m_pNode != a_rOther.m_pNode; }
         void operator++(int) { m_pNode = m_pNode->m_pNext; }
 
-        Node *m_pNode; // 0x0
+        T2GenericDList::Node *m_pNode; // 0x0
     };
 
     TBOOL IsEmpty() const;
@@ -64,6 +74,8 @@ public:
     // Deletes every element (virtual destructor).
     void DeleteAll();
     void PushBack(T *a_pItem);
+    // The original has an out-of-line copy of this in the AAIPath unit.
+    Iterator InsertAfter(Iterator a_itWhere, T *a_pItem);
 };
 
 template <class T>
@@ -96,7 +108,14 @@ typename T2DList<T>::Iterator T2DList<T>::Begin() const
 template <class T>
 typename T2DList<T>::Iterator T2DList<T>::End() const
 {
-    return Iterator(const_cast<Node *>(&m_oRoot));
+    return Iterator(const_cast<T2GenericDList::Node *>(&m_oRoot));
+}
+
+template <class T>
+typename T2DList<T>::Iterator T2DList<T>::InsertAfter(Iterator a_itWhere, T *a_pItem)
+{
+    a_pItem->InsertAfter(a_itWhere.m_pNode);
+    return Iterator(a_pItem);
 }
 
 // The root goes through T * on its way to InsertBefore (the original tests
