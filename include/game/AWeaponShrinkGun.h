@@ -1,0 +1,38 @@
+#ifndef GAME_AWEAPONSHRINKGUN_H
+#define GAME_AWEAPONSHRINKGUN_H
+
+#include "game/AWeapon.h"
+#include "game/TUnk7F1DDAA8.h"
+#include "game/TUnk7F05EF50.h"
+
+// The shrink gun (0x300 bytes): five aiming effects at 0x10, each 0x90
+// bytes, then a nozzle bone, the current target index and five target
+// pointers. The virtual overrides are the slots of AWeapon.
+class AWeaponShrinkGun : public AWeapon {
+    TDECLARE_CLASS();
+
+public:
+    AWeaponShrinkGun();
+    virtual ~AWeaponShrinkGun(); // fn_7F19A8D4
+
+    virtual TINT Unk7F18BA04();
+    virtual void Unk7F18BA0C(TFLOAT a_fDeltaTime);
+    virtual void Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk);
+    void Unk7F19AF24();
+    void Unk7F19AFD8(TVector4 &a_rVec);
+    void Unk7F19B168();
+
+    TUnk7F1DDAA8 m_aUnk10[5];       // 0x10..0x2E0
+    TINT m_iUnk2E0;                 // 0x2E0: the nozzle bone index
+    TINT m_iUnk2E4;                 // 0x2E4: current target, -1 when none
+    ANTWorldEntity *m_aUnk2E8[5]; // 0x2E8..0x2FC
+    TUINT8 m_aUnk2FC[4];           // 0x2FC
+}; // 0x300
+
+// Defined inline: the original emits this copy after the static initialiser.
+inline TINT AWeaponShrinkGun::Unk7F18BA04() { return 9; }
+
+// lbl_801958A0 is a pointer to the model manager at AApplication+0x40.
+extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+
+#endif

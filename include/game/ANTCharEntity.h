@@ -117,7 +117,13 @@ public:
     TUINT8 m_aUnk150[0xC];   // 0x150..0x15B
     TFLOAT m_fUnk15C;        // 0x15C: movement speed
     TFLOAT m_fUnk160;        // 0x160 (read by the player behaviours)
-    TUINT8 m_aUnk164[0x10];  // 0x164..0x173
+    // AWeaponShrinkGun reads the aiming target here and calls this function
+    // on the entity when no effect is active.
+    void Unk7F099414() __asm__("fn_7F099414");
+
+    TUINT8 m_aUnk164[8];           // 0x164..0x16B
+    ANTWorldEntity *m_pUnk16C; // 0x16C
+    TUINT8 m_aUnk170[4];           // 0x170..0x173
     TINT m_iUnk174;          // 0x174: a state ATimmyBehaviour switches on
     TUINT8 m_aUnk178[0x4];   // 0x178..0x17B
     TINT m_iUnk17C;          // 0x17C (AEnemy's 0x18C)

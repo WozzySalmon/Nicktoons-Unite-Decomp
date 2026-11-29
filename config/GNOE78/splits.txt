@@ -2030,10 +2030,12 @@ game/Unk7F198E30.cpp:
 	.ctors      start:0x7F314E80 end:0x7F314E84
 	.dtors      start:0x7F315760 end:0x7F315764
 
-game/Unk7F19A674.cpp:
+game/AWeaponShrinkGun.cpp:
 	.vmtext     start:0x7F19A674 end:0x7F19B2BC
 	.ctors      start:0x7F314E84 end:0x7F314E88
 	.dtors      start:0x7F315764 end:0x7F315768
+	.rodata     start:0x8008E0E8 end:0x8008E238
+	.bss        start:0x8012BF10 end:0x8012BF40
 
 game/Unk7F19B2BC.cpp:
 	.vmtext     start:0x7F19B2BC end:0x7F19C7C0

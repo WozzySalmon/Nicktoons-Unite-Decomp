@@ -46,8 +46,12 @@ public:
     TFLOAT m_fUnk08;       // 0x8: APickupSolid's fn_7F147E90 copies it
     TINT m_iUnk0C;         // 0xC: same function copies it to 0x198
     TINT m_iUnk10;         // 0x10: ADoomsdayTrooperUW starts its two counters at it
-    TUINT8 m_aUnk14[0x84]; // 0x14
+    TUINT8 m_aUnk14[0x7C]; // 0x14..0x8F
+    TFLOAT m_fUnk90;       // 0x90: AWeaponShrinkGun's aiming code reads it
+    TUINT8 m_aUnk94[4];    // 0x94..0x97
     TFLOAT m_fUnk98;       // 0x98: AJimmyBehaviour's slot 25 reads it
+    TUINT8 m_aUnk9C[4];    // 0x9C..0x9F
+    TFLOAT m_fUnkA0;       // 0xA0: AWeaponShrinkGun's aiming code reads it
 };
 
 // Placeholder for the object whose pointer is at lbl_8019599C (the TRB
