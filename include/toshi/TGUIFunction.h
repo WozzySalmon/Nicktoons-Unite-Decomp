@@ -34,6 +34,7 @@ public:
 // Serialise; their constructors and compute functions differ. Their implicit
 // destructors store the base class's vtable (as the original's do).
 inline TGUIFunction::TGUIFunction()
+    : m_fFrequency(1.0f), m_fPhase(0.0f), m_fScale(1.0f), m_fOffset(0.0f)
 {
 }
 
@@ -58,12 +59,7 @@ public:
 };
 
 inline TGUIConstantFunction::TGUIConstantFunction()
-    : TGUIFunction()
 {
-    m_fFrequency = 1.0f;
-    m_fPhase = 0.0f;
-    m_fScale = 1.0f;
-    m_fOffset = 0.0f;
 }
 
 inline TGUIConstantFunction::TGUIConstantFunction(const TGUIConstantFunction &a_rOther)
@@ -83,12 +79,7 @@ public:
 };
 
 inline TGUISineFunction::TGUISineFunction()
-    : TGUIFunction()
 {
-    m_fFrequency = 1.0f;
-    m_fPhase = 0.0f;
-    m_fScale = 1.0f;
-    m_fOffset = 0.0f;
 }
 
 inline TGUISineFunction::TGUISineFunction(const TGUISineFunction &a_rOther)
@@ -108,12 +99,7 @@ public:
 };
 
 inline TGUISawtoothFunction::TGUISawtoothFunction()
-    : TGUIFunction()
 {
-    m_fFrequency = 1.0f;
-    m_fPhase = 0.0f;
-    m_fScale = 1.0f;
-    m_fOffset = 0.0f;
 }
 
 inline TGUISawtoothFunction::TGUISawtoothFunction(const TGUISawtoothFunction &a_rOther)

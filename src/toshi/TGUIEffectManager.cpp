@@ -95,5 +95,8 @@ inline TGUISawtoothFunction *TGUISawtoothFunction::Clone()
 
 inline TFLOAT TGUISawtoothFunction::ComputeNormalised(TFLOAT a_fValue)
 {
-    return 2.0f * fmodf(a_fValue, 1.0f) - 1.0f;
+    // The 1.0f stays in a saved register across the call (f31).
+    TFLOAT fOne = 1.0f;
+    TFLOAT fValue = fmodf(a_fValue, fOne);
+    return fValue + fValue - fOne;
 }
