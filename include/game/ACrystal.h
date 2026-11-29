@@ -3,6 +3,7 @@
 
 #include "game/ANTWorldEntityStaticMesh.h"
 #include "game/TUnk7F1E4F50.h"
+#include "toshi/TString8.h"
 
 // A crystal (0x190 bytes). Its unit, game/Unk7F1F9CB0.cpp, is not
 // decompiled yet. The declarations are the three slots of its vtable
@@ -13,14 +14,19 @@ class ACrystal : public ANTWorldEntityStaticMesh {
     TDECLARE_CLASS();
 
 public:
-    ACrystal() __asm__("fn_7F1F9F60");
-    ACrystal(TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F1F9FD0");
+    ACrystal();
+    ACrystal(TFLOAT a_fUnk1, TFLOAT a_fUnk2);
     virtual ~ACrystal() {}
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F1FA188"); // slot 11
-    virtual void Unk7F1FA050() __asm__("fn_7F1FA050");                   // slot 72
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F1FA050();                   // slot 72
 
-    void Unk7F1FA0E4() __asm__("fn_7F1FA0E4");
+    void Unk7F1FA0E4();
+
+    // Stands for an inline member the original linker stripped: its 0.0f
+    // constant is the first float in this unit's .rodata.
+    TFLOAT UnkStripped1() TSTRIPPED;
+
 
     TUnk7F1E4F50 m_oUnk100; // 0x100
     TUnk7F1E4F50 m_oUnk144; // 0x144

@@ -6065,3 +6065,43 @@ behaviour for a target and pushes a sequence near it on task 0x1B.
   for the model array and the keyframe objects, two TString8 scopes, loading
   the model manager before each string, direct `Add`/component-wise/`operator+`
   position updates, and ProDG 3.5/3.5b140/3.7/3.8.1/3.9.3 for the first draft.
+- `game/ACrystal.cpp` (was `game/Unk7F1F9CB0.cpp`) has its real source but stays
+  NonMatching. The manager constructor, its destructor, its slot allocator and
+  `fn_7F1FA050` differ; the other 12 functions, the static initialiser and the
+  ACrystal destructor verify. The rodata range is still
+  0x800A0EB8-0x800A1170: the vtable at 0x800A0EA0 belongs to the earlier
+  source file of this unit, together with the five manager functions
+  `__12TUnk7F1F9CB0`, `Unk7F1F9D14__12TUnk7F1F9CB0iPv`,
+  `Unk7F1F9DA0__12TUnk7F1F9CB0f`, `Unk7F1F9DFC__12TUnk7F1F9CB0` and
+  `_._12TUnk7F1F9CB0`. A person will split that file out.
+- The manager is one class `TUnk7F1F9CB0` with a virtual destructor (vptr at
+  0x1210), a real array `TUnk7F1F8870 m_aSlot[16]` at 0x10 and a static
+  singleton pointer at lbl_80195D90. GCC writes the slot constructor loop in
+  the constructor and the reverse destructor loop in the destructor. The slot
+  constructor is `fn_7F1F8870`; its destructor is only declared here because
+  `fn_7F1F89A8` is in the preceding unit. There is no Base/Derived split,
+  no `TUnk7F1F8870Init` and no `SlotInit` cast; `Slot(i)` is just an inline
+  array accessor.
+- `lbl_80195870` is now held by `TUnk80195870::ms_pSingleton` in
+  `include/game/TUnk80195870.h`. `fn_7F059F60` is that class's member
+  function. The review's two-argument declaration
+  `Unk7F059F60(const TString8 &, TUnk7F059C10 *)` and the matching slot-72
+  signature `Unk7F1FA050(const TString8 &)` cannot be used here:
+  `ACrystalFireCrack` is a Matching unit with its own rodata, and its
+  override is `void Unk7F1FA050()` in a source file that may not be changed.
+  Changing the base signature appends a virtual slot to that class and
+  breaks the final OK check (its `.rodata` drops from 100% to 98.89%). The
+  one-instruction difference in `fn_7F1FA050` (`mr r4` against `mr r5`) is
+  left rather than break that unit; no `<new>` overload or placement new is
+  used to work around it.
+- The first float in the unit's `.rodata` comes from `ACrystal::UnkStripped1`,
+  declared `TSTRIPPED` in the class. Its out-of-line definition sits just
+  before `TDEFINE_CLASS` in the .cpp so GCC emits the 0.0f before the
+  constructor constants. There is no free wrapper function.
+- `Unk7F1FA188` only matched once the parent's slot 11 call was moved inside
+  `if (m_iUnk188)` and the colour was written with
+  `Set(fNew, fNew, fNew, 1.0f)`. The activation function's vector is
+  `(0.001, 0.001, 0.001, 1.0)`.
+- The manager constructor and the default `ACrystal` constructor are declared
+  without labels and were renamed to their ProDG names in `symbols.txt`; the
+  singleton's symbol likewise follows the class's current name.
