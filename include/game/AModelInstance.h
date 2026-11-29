@@ -8,6 +8,7 @@
 class TString8;
 class TVector4;
 class TUnk7F2A7624;
+class TSkeletonInstance;
 
 // A model instance (its unit is not decompiled yet). Only what
 // AAnimatableObject's counted pointer and the sound breakpoint need: the
@@ -54,6 +55,13 @@ public:
     // fn_7F05D9BC(a_iState, a_fTime) writes four fields at 0xA8..0xB4.
     void Unk7F05D9BC(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F05D9BC");
     void Unk7F05CA5C() __asm__("fn_7F05CA5C");
+    // Three pointers deep from 0x4: the skeleton instance (fn_7F05BBC0) and
+    // the object at its 0x8 (fn_7F05BBAC), which animations are built with.
+    TSkeletonInstance *Unk7F05BBC0() __asm__("fn_7F05BBC0");
+    class TUnk7F05BBAC *Unk7F05BBAC() __asm__("fn_7F05BBAC");
+    void Unk7F05BEC0(const TVector4 &a_rVec) __asm__("fn_7F05BEC0");
+    void Unk7F05CBEC() __asm__("fn_7F05CBEC");
+    void Unk7F05D8B4() __asm__("fn_7F05D8B4");
     // Returns fn_7F05C16C()'s result; on -1 it calls fn_7F2A247C with a_rName.
     TINT Unk7F05C1C0(const TString8 &a_rName) __asm__("fn_7F05C1C0");
     // Writes the transform of a bone into a_rMatrix (the bone index comes
