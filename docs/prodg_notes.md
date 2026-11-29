@@ -3074,3 +3074,17 @@ overlay set through `fn_7F011158`). Found:
     AActorCindy; the destructor is nevertheless out of line in the linked
     source, because an inline one is emitted after the static initialiser
     (see docs/prodg_notes.md's AActorCarl entry).
+- `game/AActorWorld.cpp` (was `game/Unk7F1A27C8.cpp`) is linked: the world
+  actor, created by the pooled name `"SS_combo_world"`. Its constructor passes
+  that name to `ANTWorldEntityAnimated`'s constructor (fn_7F08494C) and calls
+  slot 18 with 1, exactly like `AActorCarl`. The class adds no data (0x150
+  bytes) and has no new virtual slots.
+  - Its destructor is written out of line *before* the static initialiser:
+    like AActorCarl, an inline one is emitted after it and puts the vtable
+    pointers at later addresses.
+  - The `.rodata` needs a `TSTRIPPED` stand-in returning `""` before
+    `"SS_combo_world"`. Without it the string starts four bytes early
+    (0x80091FFC), and the constructor's `addi` and the whole binary differ.
+  - The two vtables were renamed to `_vt.11AActorWorld` and
+    `_vt.11AActorWorld.7TObject` in symbols.txt, and the constructor and
+    destructor to `__11AActorWorld` / `_._11AActorWorld`.

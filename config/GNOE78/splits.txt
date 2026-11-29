@@ -2016,10 +2016,12 @@ game/AActorWanda.cpp:
 	.rodata     start:0x80091C20 end:0x80091FF0
 	.bss        start:0x8012C3D8 end:0x8012C414
 
-game/Unk7F1A27C8.cpp:
+game/AActorWorld.cpp:
 	.vmtext     start:0x7F1A27C8 end:0x7F1A2A30
 	.ctors      start:0x7F314ED0 end:0x7F314ED4
 	.dtors      start:0x7F3157B0 end:0x7F3157B4
+	.rodata     start:0x80091FF0 end:0x800922D8
+	.bss        start:0x8012C414 end:0x8012C444
 
 game/Unk7F1A2A30.cpp:
 	.vmtext     start:0x7F1A2A30 end:0x7F1A2F4C
