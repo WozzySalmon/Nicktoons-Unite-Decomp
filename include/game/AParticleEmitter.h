@@ -58,7 +58,11 @@ public:
     virtual AParticle *Unk7(TFLOAT a_fUnused) = 0;
     virtual TINT Unk8() = 0;
     virtual void Unk9() __asm__("fn_7F2333C4");
-    virtual TINT Unk10() = 0;
+    // The quad and sprite emitters' fn_7F236450/fn_7F2375E8 read the
+    // particle (r4), four corner vectors (r6-r9) and a float (f1); both load
+    // r5 before reading it, so the second argument is unused.
+    virtual TINT Unk10(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rCorner0, TVector4 &a_rCorner1,
+                       TVector4 &a_rCorner2, TVector4 &a_rCorner3, TFLOAT a_fUnk) = 0;
 
     // Both take the emitter as their only argument and are called by the
     // emitters' particle functions (fn_7F233F84 sets a flag, fn_7F233E44

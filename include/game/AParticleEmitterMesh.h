@@ -20,7 +20,8 @@ public:
     virtual AParticle *Unk7(TFLOAT a_fUnused) __asm__("fn_7F234604");
     virtual TINT Unk8() __asm__("fn_7F2353E8");
     virtual void Unk9() __asm__("fn_7F2350EC");
-    virtual TINT Unk10() __asm__("fn_7F235348");
+    virtual TINT Unk10(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rCorner0, TVector4 &a_rCorner1,
+                       TVector4 &a_rCorner2, TVector4 &a_rCorner3, TFLOAT a_fUnk) __asm__("fn_7F235348");
 };
 
 // Inline: the original writes its out-of-line copy after the static

@@ -178,7 +178,11 @@ void AParticleEmitterMesh::Unk9()
     pContext->m_fUnk3B0 = fAlpha;
 }
 
-TINT AParticleEmitterMesh::Unk10() { return 0; }
+TINT AParticleEmitterMesh::Unk10(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rCorner0,
+                                 TVector4 &a_rCorner1, TVector4 &a_rCorner2, TVector4 &a_rCorner3, TFLOAT a_fUnk)
+{
+    return 0;
+}
 
 TClass AParticleEmitterMesh::ms_oClass("AParticleEmitterMesh", &AParticleEmitter::ms_oClass,
                                        AParticleEmitterMesh::CreateTObject,
