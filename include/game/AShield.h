@@ -34,7 +34,9 @@ public:
 
     virtual void Unk7F1ECAC4() __asm__("fn_7F1ECAC4"); // slot 81
     virtual void Unk7F1ECBF8() __asm__("fn_7F1ECBF8"); // slot 82
-    virtual void Unk7F1ECD24() __asm__("fn_7F1ECD24"); // slot 83
+    // Slot 83: AShieldDanny's override spawns an effect at the position,
+    // facing the direction (r4, r5); the base ignores both.
+    virtual void Unk7F1ECD24(const TVector4 &a_rPosition, const TVector4 &a_rDirection) __asm__("fn_7F1ECD24"); // slot 83
     virtual void Unk7F1ED4CC() __asm__("fn_7F1ED4CC"); // slot 84
     // AProjectileAirBlastGrenade tests the result of this slot.
     virtual TBOOL Unk7F1ED4D4() __asm__("fn_7F1ED4D4"); // slot 85

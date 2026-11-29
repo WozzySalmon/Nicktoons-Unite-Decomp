@@ -21,7 +21,7 @@ public:
     virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F1EE31C"); // slot 14
     virtual void Unk7F1ECAC4() __asm__("fn_7F1EE1E0"); // slot 81
     virtual void Unk7F1ECBF8() __asm__("fn_7F1EE264"); // slot 82
-    virtual void Unk7F1ECD24() __asm__("fn_7F1EE3A0"); // slot 83
+    virtual void Unk7F1ECD24(const TVector4 &a_rPosition, const TVector4 &a_rDirection) __asm__("fn_7F1EE3A0"); // slot 83
 
     TUnk7F1EE708 m_aUnk180[3]; // 0x180, 0x190, 0x1A0
 };

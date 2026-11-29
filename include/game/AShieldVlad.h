@@ -20,7 +20,7 @@ public:
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F1F2480"); // slot 33
     virtual void Unk7F1ECAC4() __asm__("fn_7F1F2398"); // slot 81
     virtual void Unk7F1ECBF8() __asm__("fn_7F1F242C"); // slot 82
-    virtual void Unk7F1ECD24() __asm__("fn_7F1F2640"); // slot 83
+    virtual void Unk7F1ECD24(const TVector4 &a_rPosition, const TVector4 &a_rDirection) __asm__("fn_7F1F2640"); // slot 83
 
     TUnk7F1F0B4C m_aUnk180[3]; // 0x180, 0x188, 0x190 (8 bytes each)
     TUINT8 m_aUnk198[8];         // 0x198..0x19F

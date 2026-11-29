@@ -104,9 +104,10 @@ void AShieldDanny::Unk7F1ECBF8()
     }
 }
 
-void AShieldDanny::Unk7F1ECD24()
+void AShieldDanny::Unk7F1ECD24(const TVector4 &a_rPosition, const TVector4 &a_rDirection)
 {
-    AShield::Unk7F1ECD24();
-    // The original reads two vectors that this shared slot's declaration
-    // does not have; they cannot be forwarded through a no-arg override.
+    AShield::Unk7F1ECD24(a_rPosition, a_rDirection);
+    // Not written yet: the original then starts the effect named
+    // lbl_80197200 at a_rPosition facing a_rDirection (fn_7F21D4E8) and
+    // calls fn_7F233DBC on its emitter.
 }
