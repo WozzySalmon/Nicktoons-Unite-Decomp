@@ -680,10 +680,12 @@ game/Unk7F0B48CC.cpp:
 	.ctors      start:0x7F314AD8 end:0x7F314ADC
 	.dtors      start:0x7F3153BC end:0x7F3153C0
 
-game/Unk7F0B56B0.cpp:
+game/ASanyEscortSchedule.cpp:
 	.vmtext     start:0x7F0B56B0 end:0x7F0B5D84
 	.ctors      start:0x7F314ADC end:0x7F314AE0
 	.dtors      start:0x7F3153C0 end:0x7F3153C4
+	.rodata     start:0x8005B7F8 end:0x8005B910
+	.bss        start:0x80127A84 end:0x80127ACC
 
 game/ATimmyBehaviour.cpp:
 	.vmtext     start:0x7F0B5D84 end:0x7F0B6108

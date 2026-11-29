@@ -1,0 +1,164 @@
+// Unit 0x7F0B56B0-0x7F0B5D84: ASanyEscortSchedule
+// (include/game/ASanyEscortSchedule.h).
+
+#include <new>
+#include "game/AAIDefaultSchedules.h"
+#include "game/AAINavigator.h"
+#include "game/AFriendEntity.h"
+#include "game/ANTWorldEntity.h"
+#include "game/ASandyBehaviourEscort.h"
+#include "game/ASanyEscortSchedule.h"
+
+// Tables in other units.
+extern TUnk7F1C27E4Table<12> lbl_8012CD70 __asm__("lbl_8012CD70");
+extern TUnk7F1C27E4Table<1> g_oUnk80127AB4;
+extern const TUnk7F1C2378Pair lbl_80197D70[1] __asm__("lbl_80197D70");
+extern const TINT lbl_80197D68[2] __asm__("lbl_80197D68");
+
+// The definition of the schedule ("Sandy_Escort_Flee"), the tasks of its
+// override and the task lists added by its constructor.
+static const TUnk7F1C2378Pair s_aTasks[6] = {
+    {9, 1.0f}, {0x90, 0.0f}, {4, 0.0f}, {0x91, 0.0f}, {4, 0.0f}, {0x92, 0.0f},
+};
+static const TINT s_aiConstructorTasks[3] = {0x79, 0x78, 7};
+
+TClass *ASanyEscortSchedule::GetClass() const { return &ms_oClass; }
+TObject *ASanyEscortSchedule::CreateTObject() { return new ASanyEscortSchedule(); }
+TObject *ASanyEscortSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ASanyEscortSchedule(); }
+
+void ASanyEscortSchedule::InitialiseClass()
+{
+    g_oUnk80127AB4.m_iUnk0 = 0x79;
+    g_oUnk80127AB4.Get(0x79)->Unk7F1C27E4(0x79, s_aTasks, 6, lbl_80197D70, 1, "Sandy_Escort_Flee");
+}
+
+void ASanyEscortSchedule::DeinitialiseClass() {}
+
+ASanyEscortSchedule::ASanyEscortSchedule()
+{
+    Unk7F1C17FC(0x77, s_aiConstructorTasks, 3);
+    Unk7F1C17FC(0x78, lbl_80197D68, 2);
+}
+
+void *ASanyEscortSchedule::Unk7F1C1D6C(TINT a_iUnk)
+{
+    switch (a_iUnk) {
+    case 0x77:
+        return lbl_8012CD70.Get(3);
+    case 0x78:
+        return lbl_8012CD70.Get(1);
+    }
+
+    TBOOL bInRange = 0;
+    if (a_iUnk >= g_oUnk80127AB4.m_iUnk0)
+        bInRange = (a_iUnk < g_oUnk80127AB4.m_iUnk0 + 1);
+    if (bInRange)
+        return g_oUnk80127AB4.Get(a_iUnk);
+    return AAISchedule::Unk7F1C1D6C(a_iUnk);
+}
+
+TBOOL ASanyEscortSchedule::Unk7F1C0EC0(TINT a_iUnk)
+{
+    TVector4 vec;
+    AAIBehaviour *pUnk20 = m_pUnk20;
+    TBOOL bFound = 0;
+    switch (a_iUnk) {
+    case 0x90:
+        bFound = ((ASandyBehaviourEscort *)pUnk20)->Unk7F0B5194(vec);
+        if (bFound != 0 && ((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(vec, 0, 0, 0.01f) == 0)
+            return TTRUE;
+        return TFALSE;
+    case 0x91:
+        bFound = ((ASandyBehaviourEscort *)pUnk20)->Unk7F0B53A8(vec);
+        if (bFound != 0 && ((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(vec, 0, 0, 0.01f) == 0)
+            return TTRUE;
+        return TFALSE;
+    case 0x92:
+        ((ASandyBehaviourEscort *)pUnk20)->Unk7F0B5524();
+        return TTRUE;
+    case 0x0F:
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(2, -1.0f);
+        ((AAINavigator *)m_pUnk24)->Unk7F1BCC7C(1);
+        return TTRUE;
+    case 0x10:
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x83, -1.0f);
+        return TTRUE;
+    default:
+        return AAISchedule::Unk7F1C0EC0(a_iUnk);
+    }
+}
+
+void ASanyEscortSchedule::Unk7F1C0358(TINT a_iUnk)
+{
+    AAIBehaviour *pUnk20 = m_pUnk20;
+    AFriendEntity *pFriend = 0;
+
+    if (((TObject *)((TUINT8 *)m_pUnk0C + 0x18))->GetClass()->IsA(&AFriendEntity::ms_oClass) == TTRUE)
+        pFriend = (AFriendEntity *)m_pUnk0C;
+
+    switch (a_iUnk) {
+    case 0x10:
+        break;
+    case 0x90:
+    case 0x92:
+    case 0x91:
+        Unk7F1C0C58(a_iUnk, 0);
+        break;
+    case 4: {
+        TINT id = -1;
+        if (m_pUnk18->m_pUnk4 != TNULL)
+            id = m_pUnk18->m_iUnk8;
+        if (id == 0x77) {
+            if (((ASandyBehaviourEscort *)pUnk20)->Unk7F0B5534(0.0f) != 0 &&
+                ((ASandyBehaviourEscort *)pUnk20)->Unk7F0B558C() == 1) {
+                Unk7F1C1548(0x78);
+                if (pFriend != 0)
+                    pFriend->Unk148();
+                break;
+            }
+        }
+        AAISchedule::Unk7F1C0358(4);
+        break;
+    }
+    case 0xF: {
+        TINT id = -1;
+        if (m_pUnk18->m_pUnk4 != TNULL)
+            id = m_pUnk18->m_iUnk8;
+        if (id == 0x78) {
+            if (((ASandyBehaviourEscort *)pUnk20)->Unk7F0B558C() == 0 &&
+                ((ASandyBehaviourEscort *)pUnk20)->Unk7F0B5594() == 0) {
+                Unk7F1C0C58(0xF, 0);
+                break;
+            }
+        } else {
+            AAISchedule::Unk7F1C0358(0xF);
+            break;
+        }
+        break;
+    }
+    default:
+        AAISchedule::Unk7F1C0358(a_iUnk);
+        break;
+    }
+}
+
+void ASanyEscortSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
+{
+    if (a_iUnk == 4) {
+        Unk7F1C0C58(4, 0);
+        Unk7F1C1548(0x78);
+        ((AAINavigator *)m_pUnk20)->m_fUnkE8 = 2.0f;
+    }
+    AAISchedule::Unk7F1C0B78(a_iUnk, a_bUnk);
+}
+
+TClass ASanyEscortSchedule::ms_oClass("ASanyEscortSchedule", &AAISchedule::ms_oClass,
+                                       ASanyEscortSchedule::CreateTObject,
+                                       ASanyEscortSchedule::CreateTObjectInPlace,
+                                       ASanyEscortSchedule::InitialiseClass,
+                                       ASanyEscortSchedule::DeinitialiseClass,
+                                       0x10000, sizeof(ASanyEscortSchedule), 4);
+
+// Its constructor initialises the schedule id to -1; defined after the
+// TClass so the static initialiser matches the original order.
+TUnk7F1C27E4Table<1> g_oUnk80127AB4;

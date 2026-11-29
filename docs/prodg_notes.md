@@ -4782,3 +4782,13 @@ vtable, and a TPString8Static holds "L13_CS2".
 - New placeholders: `APlankton.h` (an AEnemyBoss with fields at 0x418 and
   0x424), `AEnemyBehaviour.h` (slots 47-50 of lbl_8005CFC8),
   `TUnk80195B1C.h` (the object with the float at 0xF8).
+- `game/ASanyEscortSchedule.cpp` (was `game/Unk7F0B56B0.cpp`) has its real source but stays NonMatching after the rebase: slot 17 (`Unk7F1C0358__19ASanyEscortSchedulei`, originally `fn_7F0B59B8`, 112 vs 133 instructions) and slot 14 (`Unk7F1C0B78__19ASanyEscortScheduleii`, originally `fn_7F0B5BCC`, 37 vs 35) differ. Every other function, the static initialiser and the vtable/data checks pass, and the unit is linked as NonMatching with both `OK` checks green.
+
+  The class registers one schedule, `Sandy_Escort_Flee` (base id `0x79` in the table at `0x80127AB4`), overrides schedule-table lookup for `0x77`/`0x78` (default records) and `0x79` (its own record), and special-cases the escort's movement schedules `0x4`, `0xF`, `0x10`, `0x90`-`0x92`. Slot 11's two-comparison in-range test is the same codegen AGiantClamSchedule uses for its table.
+
+  Findings worth keeping:
+  - Main's `AAISchedule.h` is used unchanged except for one member added at its real offset (`void *m_pUnk24` at 0x24; the following padding shrinks to 0x18). Its `TUnk7F1C2810` in `TUnk7F1C27E4.h` replaces the old duplicate header: the "is a task active" test is `m_pUnk4 != TNULL`, and the id comes from `m_iUnk8`. Its `Unk7F1C17FC` takes `const TINT *` schedule ids, so the sdata2 table at `0x80197D68` is declared as two TINTs.
+  - The one-record schedule table is defined under its C++ name, **after** the `TClass`: GCC then emits its `-1` store after the `TClass` constructor in the static initialiser, as in the original.
+  - Main's slot 14 declaration has a second `TBOOL` argument. Copying it into the override and passing it to the base adds an `li r5,0` that the original does not have; ignoring the argument removes the extra instruction but does not follow main's signature. The original's base call leaves r5 as it arrived, which a two-argument declaration cannot express.
+  - Slot 17's original reads `f1`, but main's shared declaration has only `(TINT)`. Adding the float to the shared slot would need new definitions in `AGiantClamSchedule.cpp`, `ABikiniBottomRebelSchedule.cpp` and `AJellyFishHarvesterSchedule.cpp` (all Matching), which this unit may not edit; keeping one declaration therefore leaves slot 17 unmatched.
+  - `TClass` version `0x10000`, size `0x40`, alignment 4. The three ints after the class-name string (`0x79, 0x78, 7`) are the constructor's task list.
