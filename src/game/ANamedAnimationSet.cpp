@@ -48,8 +48,7 @@ ANamedAnimationSet::~ANamedAnimationSet()
         Map::Iterator it = m_oMap.Begin();
         TUnk7F022F6C *pAnimation = it->m_Second;
         pAnimation->m_iUnk44 = 0;
-        if (pAnimation)
-            pAnimation->Unk7F022FFC(3);
+        delete pAnimation;
         m_oMap.Remove(it);
     }
 }
@@ -92,13 +91,10 @@ TBOOL ANamedAnimationSet::Unk7F023C48(const PProperties *a_pProperties, TSkeleto
     m_strName = strName;
 
     if (!Unk7F023EA8()) {
-        TUINT8 aUnused[0x48];
-        TUnk7F022F6C *pUnused = (TUnk7F022F6C *)aUnused;
-        new (pUnused) TUnk7F022F6C(m_pAllocator);
+        TUnk7F022F6C oUnused(m_pAllocator);
         pNull = new TUnk7F022F6C(m_pAllocator);
         pNull->Unk7F02312C();
         m_oMap.Insert(lbl_80197140, pNull);
-        pUnused->Unk7F022FFC(2);
     }
 
     it = *(void **)((const TUINT8 *)a_pProperties + 0xC);
@@ -120,8 +116,7 @@ TBOOL ANamedAnimationSet::Unk7F023DB4(const PProperties *a_pProperties, TSkeleto
         m_oMap.Insert(strName, pAnimation);
     } else {
         pAnimation->m_iUnk44 = bResult;
-        if (pAnimation)
-            pAnimation->Unk7F022FFC(3);
+        delete pAnimation;
     }
     return bResult;
 }
