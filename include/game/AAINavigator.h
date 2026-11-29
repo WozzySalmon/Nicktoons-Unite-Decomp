@@ -48,6 +48,9 @@ public:
     TBOOL Unk7F1BD1FC(const TVector4 &a_rvGoal, void *a_pUnk,
                       const TVector4 *a_pFacing, TFLOAT a_fDeltaTime);
 
+    // The schedule reads the state word at 0x18 as an integer (1 or 2).
+    TINT GetStateUnk18() const { return (TINT)m_eState; }
+
     static AConsoleVar cvShowWaypoints;
     static AConsoleVar cvShowSteering;
     static AConsoleVar cvOptimisePath;

@@ -6869,3 +6869,62 @@ semantics and calls but ProDG's register allocation/store ordering differs.
 - The class registration, both create functions, slot 18, the two open/close
   helpers and the static initialiser match exactly. No shared header was
   changed in this pass.
+`game/ADoomsdayTrooperSchedule.cpp` (was `game/Unk7F0D2468.cpp`) has its real
+source but stays NonMatching. 12 of 16 functions VERIFY, the `_GLOBAL_` pair is
+UNVERIFIED as expected, and two functions differ:
+
+```
+  Unk7F1C0EC0__24ADoomsdayTrooperSchedulei                differs    158 vs 157 insns, 57 differ
+  Unk7F1C0358__24ADoomsdayTrooperScheduleif               differs    254 vs 261 insns, 228 differ
+  ProDG 3.7 summary (game/ADoomsdayTrooperSchedule): 12/16 VERIFIED, 2 UNVERIFIED, 2 differ
+```
+
+- Slot 16 differs by exactly one instruction: main's slot-51 declaration has
+  an extra `void *a_pSelf`, so the call emits `li r10,0` where the original
+  goes straight to `mtlr r11; blrl`. Passing `TNULL` is the only value that
+  matches main's argument list; every other value needs at least one
+  instruction too.
+- Slot 17 has the original's switch tree and all its case data, but ProDG
+  cross-jumps two repeated virtual-call tails into shared blocks and uses f31
+  where the original compares the incoming f1. All six orders of the 0x2C
+  sub-switch, `a <= limit` / `!(a > limit)` in both distance tests, if/ternary
+  forms, local copies and store permutations were tried; none changed those
+  blocks. The first differing lines are:
+```
+  game/ADoomsdayTrooperSchedule:Unk7F1C0358__24ADoomsdayTrooperScheduleif differs    254 vs 261 insns, 228 differ
+
+=== game/ADoomsdayTrooperSchedule:Unk7F1C0358__24ADoomsdayTrooperScheduleif (compiled as Unk7F1C0358__24ADoomsdayTrooperScheduleif) ===
+   compiled                                           original
+   stwu r1,-24(r1)                                    stwu r1, -0x18(r1)
+   mflr r0                                            mflr r0
+   stfd f31,16(r1)                                    stfd f31, 0x10(r1)
+   stmw r30,8(r1)                                     stmw r30, 0x8(r1)
+   stw r0,28(r1)                                      stw r0, 0x1c(r1)
+   mr r30,r4                                          mr r30, r4
+   mr r31,r3                                          mr r31, r3
+   fmr f31,f1                                         fmr f31, f1
+   cmpwi r30,49                                       cmpwi r30, 0x31
+   bgt aa8 <Unk7F1C0C58__24ADoomsdayTrooperScheduleii+0x10c> bgt .L_7F0D29DC
+   cmpwi r30,48                                       cmpwi r30, 0x30
+!! bge c80 <_._24ADoomsdayTrooperSchedule+0x18>       bge .L_7F0D2BB4
+```
+- ADoomsdayTrooper's 0x58-byte AEnemySchedule registers seven schedules
+  (ids 0x19-0x20, DoomSchedule_*) in the 8-record table at 0x80128438. Its
+  constructor adds 14/12 custom interrupts; slot 15 uses
+  `FindComponent<AGndMotorComponent>()`, and slot 19 reads the three
+  DoomsdayTrooperData floats through lbl_80195AFC.
+- Main now declares slot 17 with `(TINT, TFLOAT)`, so this unit's slot-17
+  override uses that signature and its 0xE0-byte vtable matches. Main's
+  `AAINavigator` is fully decompiled; the schedule reads its state word at
+  0x18 as an integer, so a public `GetStateUnk18()` was added to main's header
+  without changing any existing member. Main's `Unk7F0C591C`, `Unk7F0C59F8`,
+  AAIBehaviour slot 21 and AEnemyBehaviour slots 50/51 are used as declared.
+- New placeholders: `TUnk80195AFC.h`, `TUnk80197DE8.h`, and
+  `TUnk7F0D2468Entity` in the class header (entity at m_pUnk0C and the four
+  fields task 0x35 sets). AEnemy's slot 152 was changed to two TFLOATs, which
+  its code proves; no other unit calls it. Address-named declarations were
+  added for `fn_7F1C28E8`, `fn_7F1C1A70(TFLOAT)` and
+  `fn_7F0D0260/0ADC/0C60`.
+- The owner adjust `(AEnemy *)((TUINT8 *)m_pUnk0C - 0x10)` is the only byte
+  cast left and every use is commented; other pointers use `static_cast` to
+  main's classes. Task tables and interrupt lists have class-prefixed names.

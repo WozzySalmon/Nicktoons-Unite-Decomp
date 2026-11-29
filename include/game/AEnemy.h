@@ -74,7 +74,7 @@ public:
     virtual void Unk7F0C0818() __asm__("fn_7F0C0818"); // slot 149
     virtual void Unk7F0BE1E4() __asm__("fn_7F0BE1E4"); // slot 150
     virtual void Unk7F0BFDC4() __asm__("fn_7F0BFDC4"); // slot 151
-    virtual void Unk7F0BE57C() __asm__("fn_7F0BE57C"); // slot 152
+    virtual void Unk7F0BE57C(TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F0BE57C"); // slot 152
     virtual void Unk7F0BFE78() __asm__("fn_7F0BFE78"); // slot 153
     virtual void Unk7F0BDF80() __asm__("fn_7F0BDF80"); // slot 154
     virtual void Unk7F0C0834() __asm__("fn_7F0C0834"); // slot 155

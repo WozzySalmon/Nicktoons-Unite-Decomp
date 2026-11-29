@@ -853,10 +853,12 @@ game/Unk7F0D1874.cpp:
 	.ctors      start:0x7F314B3C end:0x7F314B40
 	.dtors      start:0x7F315420 end:0x7F315424
 
-game/Unk7F0D2468.cpp:
+game/ADoomsdayTrooperSchedule.cpp:
 	.vmtext     start:0x7F0D2468 end:0x7F0D3174
 	.ctors      start:0x7F314B40 end:0x7F314B44
 	.dtors      start:0x7F315424 end:0x7F315428
+	.rodata     start:0x80061E68 end:0x800621E8
+	.bss        start:0x80128438 end:0x8012850C
 
 game/ADoomsdayTrooperUW.cpp:
 	.vmtext     start:0x7F0D3174 end:0x7F0D33B8

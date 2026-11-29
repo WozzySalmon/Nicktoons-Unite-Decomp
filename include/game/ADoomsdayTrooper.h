@@ -48,7 +48,13 @@ public:
     virtual void Unk7F0C0908() __asm__("fn_7F0D0EE8"); // slot 174
     virtual TINT Unk7F0D17D0() __asm__("fn_7F0D17D0"); // slot 179 (new): fn_7F0D17D0 returns 0 in r3
 
+    // ADoomsdayTrooperSchedule reads the current-task value here.
+    void Unk7F0D0260(TINT a_iUnk) __asm__("fn_7F0D0260");
+    TBOOL Unk7F0D0ADC() __asm__("fn_7F0D0ADC");
+    TINT Unk7F0D0C60() __asm__("fn_7F0D0C60");
+
     TUINT8 m_aUnk400[0x610 - 0x400]; // 0x400..0x60F
+
 };
 
 #endif

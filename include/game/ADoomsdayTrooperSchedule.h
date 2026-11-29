@@ -1,0 +1,51 @@
+#ifndef GAME_ADOOMSDAYTROOPERSCHEDULE_H
+#define GAME_ADOOMSDAYTROOPERSCHEDULE_H
+
+#include "game/AEnemySchedule.h"
+#include "game/ANTWorldEntity.h"
+
+// The entity at AAISchedule::m_pUnk0C. Only the members the schedule reads
+// are described beyond ANTWorldEntity's 0xD0 bytes.
+class TUnk7F0D2468Entity : public ANTWorldEntity {
+public:
+    TUINT8 m_aUnkD0[0x280 - 0xD0]; // 0xD0..0x27F
+    TINT m_iUnk280;                // 0x280
+    TUINT8 m_aUnk284[0x3AC - 0x284]; // 0x284..0x3AB
+    TINT m_iUnk3AC;                // 0x3AC
+    TUINT8 m_aUnk3B0[0x42C - 0x3B0]; // 0x3B0..0x42B
+    TFLOAT m_fUnk42C;              // 0x42C
+    TINT m_iUnk430;                // 0x430
+    TUINT8 m_aUnk434[0x440 - 0x434]; // 0x434..0x43F
+    TINT m_iUnk440;                // 0x440
+};
+
+// The Doomsday trooper's enemy schedule (0x58 bytes, no data of its own).
+// InitialiseClass registers seven schedules (ids 0x19-0x20) in the table at
+// 0x80128438. The code is in src/game/ADoomsdayTrooperSchedule.cpp.
+class ADoomsdayTrooperSchedule : public AEnemySchedule {
+    TDECLARE_CLASS();
+
+public:
+    ADoomsdayTrooperSchedule();
+    virtual ~ADoomsdayTrooperSchedule(); // slot 3: fn_7F0D30EC, written inline
+
+    virtual void *Unk7F1C1D6C(TINT a_iUnk); // slot 11
+    virtual void Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk); // slot 14
+    virtual void Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk); // slot 15
+    virtual TBOOL Unk7F1C0EC0(TINT a_iUnk); // slot 16
+    virtual TFLOAT Unk7F0C7600(); // slot 19
+    virtual void Unk7F1C0358(TINT a_iUnk, TFLOAT a_fUnk); // slot 17
+
+    // The engine passes the delta time to fn_7F1C1A70; the shared
+    // AEnemySchedule declaration leaves it out.
+    void Unk7F1C1A70(TFLOAT a_fDeltaTime) __asm__("fn_7F1C1A70");
+
+    // Stand-in for a removed inline member whose -1.0f is in this unit's
+    // .rodata but is not used by any retained function.
+    static TSTRIPPED TFLOAT UnkStrippedNegOne();
+};
+
+// The definitions filled by InitialiseClass.
+extern TUnk7F1C27E4Table<8> g_oUnk80128438;
+
+#endif
