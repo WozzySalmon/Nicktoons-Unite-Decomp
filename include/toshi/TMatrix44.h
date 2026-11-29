@@ -43,6 +43,9 @@ public:
     void Unk7F2933F8(const TVector4 &a_rcDirection, const TVector4 &a_rcUp) __asm__("fn_7F2933F8");
     // Rotates the matrix by the sine and cosine fn_7F28FE58 returns for a_fUnk.
     void Unk7F293218(TFLOAT a_fUnk) __asm__("fn_7F293218");
+    // Rotates the matrix by fn_7F28FE58's sine and cosine of a_fUnk
+    // (ACrystalCentre's random spin).
+    void Unk7F293358(TFLOAT a_fUnk) __asm__("fn_7F293358");
     // A rotation by an angle in radians (AActorComponent turns its owner).
     void Unk7F2932B8(TFLOAT a_fAngle) __asm__("fn_7F2932B8");
     // a_rOut = this * a_rcVector (a TVector4, with a translation column).

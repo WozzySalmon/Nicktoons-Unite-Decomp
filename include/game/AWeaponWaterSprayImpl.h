@@ -16,6 +16,7 @@
 class TUnk7F22CF48Obj {
 public:
     void Unk7F22CF48Ex(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F22CF48");
+    void Unk7F22CF78() __asm__("fn_7F22CF78");
 };
 
 class TUnk7F22CF48Holder {
@@ -27,6 +28,7 @@ class TUnk7F22CE88Obj {
 public:
     TUnk7F22CE88Obj *Unk7F22CE88Ex(const class TPString8 &a_rName) __asm__("fn_7F22CE88");
     void *Unk7F233D80() __asm__("fn_7F233D80");
+    TBOOL Unk7F233E20() __asm__("fn_7F233E20");
 
     TUINT8 m_aUnk0[0xC]; // 0x0
     TUnk7F22CF48Holder *m_pUnkC; // 0xC

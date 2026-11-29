@@ -2459,10 +2459,12 @@ game/Unk7F1F9CB0.cpp:
 	.ctors      start:0x7F314FEC end:0x7F314FF0
 	.dtors      start:0x7F31589C end:0x7F3158A0
 
-game/Unk7F1FA3A8.cpp:
+game/ACrystalCentre.cpp:
 	.vmtext     start:0x7F1FA3A8 end:0x7F1FA970
 	.ctors      start:0x7F314FF0 end:0x7F314FF4
 	.dtors      start:0x7F3158A0 end:0x7F3158A4
+	.rodata     start:0x800A1170 end:0x800A1490
+	.bss        start:0x8012D37C end:0x8012D3AC
 
 game/Unk7F1FA970.cpp:
 	.vmtext     start:0x7F1FA970 end:0x7F1FB0D0

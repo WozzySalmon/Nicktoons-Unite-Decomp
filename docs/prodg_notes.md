@@ -4220,3 +4220,55 @@ overlay set through `fn_7F011158`). Found:
   `-0.100000024f`, not `-0.1f`.
 - `ACrystal.h` gains the parameterless `ACrystal()` (`fn_7F1F9F60`). Main's
   `TUnk8019599C.h` already has `m_fUnk1C` and `m_fUnk20`, so it is unchanged.
+- `game/ACrystalCentre.cpp` (was `game/Unk7F1FA3A8.cpp`) has its real source but
+  stays NonMatching: the slot-11 update (`Unk7F082B5C__14ACrystalCentref`) has
+  the last two float stores swapped with the spill of `fScaled`, and the
+  slot-73 effect starter (`Unk7F1FB784__14ACrystalCentreRC8TVector4T1`) is
+  three instructions shorter with different register allocation. Everything
+  else verifies: GetClass, both create functions, the two empty static
+  functions, the constructor (`__14ACrystalCentre`),
+  `Unk7F1FA494__14ACrystalCentref`, `Unk7F1FA680__14ACrystalCentre`, the
+  destructor, the static initialiser and both `_GLOBAL_.I`/`.D` stubs (the
+  last two are UNVERIFIED only for the shared local static-init call; their
+  code and names match).
+  The constructor matches only when the two words are cleared by an inline
+  helper that assigns the timer before the effect pointer
+  (`ClearEffect(TINT &, TUnk7F22CE88Obj *&)`); direct assignments in either
+  order, an initializer list, chained assignment and temporaries all emitted
+  the two `stw`s in the wrong order.
+  Its `.rodata` (0x800A1170-0x800A1490) is byte for byte correct: "bad_alloc"
+  plus TTextureFactory.h's strings, the four constants, the 73-slot primary
+  vtable, the 3-slot TObject vtable and the class name; `.bss` is only its
+  TClass. The class starts a particle effect with `fn_7F21D4E8`/`fn_7F22CE88`,
+  points a matrix at the effect holder and rotates it by a random angle;
+  slot 11 ages the two `fn_7F1E504C` objects in ACrystal and stops the effect
+  after a time-out. Slot 73 takes two `const TVector4 &` arguments: the first
+  is copied to a local vector (with -0.02f added to w) and written to the
+  effect holder, the second is passed as the matrix's direction. That is why
+  the original placeholder declaration's `void *, TINT` was changed in this
+  unit's own `ACrystalIce.h`.
+  After the rebase, `include/game/ACrystalIce.h` is only a placeholder for
+  ACrystalIce (0x190 bytes, no data of its own) deriving from main's shared
+  `ACrystal` (which derives from `ANTWorldEntityStaticMesh`). `tools/vtdiff.py
+  lbl_800A1B68 lbl_800A0EE8` shows its only differences from ACrystal are slot
+  1 (`fn_7F1FB9E0`), slot 72 (`fn_7F1FB710`) and the new slot 73
+  (`fn_7F1FB784`); ACrystalCentre's own primary vtable differs from
+  ACrystalIce's in slots 1, 11 and 73. No ancestor slots are copied here.
+  Main's `TUnk7F059C10` already provides the vector at 0xE0 (`m_vUnk10`) and
+  the float at 0xF8 (`m_fUnk28`) the code uses. `include/toshi/TMatrix44.h`
+  gained one declaration, `Unk7F293358(TFLOAT)` (fn_7F293358), for the random
+  rotation this unit calls; `AWeaponWaterSprayImpl.h` gained
+  `Unk7F22CF78` and `Unk7F233E20` for its two calls. ACrystal's inline
+  destructor stores its own vtables; the implicit destructors of ACrystalIce
+  and ACrystalCentre inline it and reset the two subobject vtables at
+  0x140/0x184.
+  For slot 11, all 24 permutations of the four member stores, inline helpers
+  taking the vector by reference or pointer, and three forms of the final
+  multiplication left the same two instructions swapped. For slot 73, five
+  forms of the vector copy, a local matrix pointer, a top-of-function
+  declaration of both pointers, `GetTranslation()` instead of four float
+  stores and the typed arguments all kept GCC's r27 for the matrix and r30
+  for the vector where the original uses r30 and r26; the function is also
+  five instructions longer in the original at the end.
+  All of this unit's own functions are declared by their C++ names; the
+  originals renamed for them are listed in `link.json`.
