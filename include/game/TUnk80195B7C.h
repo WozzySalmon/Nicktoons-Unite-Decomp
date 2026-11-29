@@ -9,6 +9,7 @@ struct TUnk80195B7CA {
     TUINT8 m_aUnk0[4];
     TINT m_iUnk4; // read by ASyndicateGruntMelee's constructor
     TINT m_iUnk8; // read by ASyndicateGruntBomber's constructor
+    TINT m_iUnkC; // read by ASyndicateGruntW's constructor
 };
 
 struct TUnk80195B7CB {

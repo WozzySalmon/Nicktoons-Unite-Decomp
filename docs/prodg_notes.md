@@ -5721,3 +5721,52 @@ Findings worth keeping:
 - The three inherited vtables are emitted in this order in `.rodata`: `TUnk7F13ED24` (lbl_80079378), the main 85-slot table (lbl_80079398), and `TObject`'s 3-slot table (lbl_80079640). The class name follows the last one; the `"Locale"` string and a stripped `-1.0f` come before them. Header `TTextureFactory.h` supplies the two HAL strings and TRenderName's message after `"bad_alloc"`.
 - Slot 17 (`Unk7F084614`) returns a number: `fn_7F084EA4` returns a masked byte. Slot 19 is the shared `Unk7F082814(TBOOL a_bOn)` (r4 is passed to every component); slot 33 takes a `TObject` whose `ANTWorldEntity` base is at +0x18 — `AsWorldEntity(TObject &)` in the header uses a reference cast, which has no null check. The shared `TRef` is unchanged: the original's extra null-pointer increment after each counted-pointer release is still the unexplained part of the three differing functions.
 - `TRef<AModelInstance>`'s counted-pointer pattern in this unit is: default construct, assign the model, use it, then let the destructor release it; getting GCC to keep `this`, the translation pointer and the counted-pointer slot in the original's registers is the remaining blocker.
+- `game/ASyndicateGruntW.cpp` (was `game/Unk7F0CD640.cpp`) has its real source
+  but stays NonMatching: the constructor, destructor, slots 11/22, 175, 147
+  and 132 still differ. Slots 18, 145, the four class functions and the static
+  initialiser are VERIFIED; the create functions and the two `_GLOBAL_`
+  functions are UNVERIFIED as expected (a call to a local name that appears
+  in many units cannot be checked by address).
+  The grunt holds a counted model instance at 0x430 (a "gruntwhlmt" model,
+  looked up in the model manager lbl_801958A0) and the index of its
+  "c_spine1" bone at 0x434. Slot 11/22 copy lbl_8012EE10 into a local matrix,
+  transform the bone with the animatable object's model (ANTCharEntity+0xD0,
+  i.e. object+0xE0) and write the result back through the counted pointer.
+  Slot 132 writes a (f, f, f, 1) vector at model+0x20 from the entity field
+  0x250 (ANTCharEntity+0x240). Slot 175 passes a float to fn_7F05C5A0 on the
+  counted model and on the object's own pointer.
+- The counted pointer is `TRef<AModelInstance>`; both it and the local refs
+  use TRef's constructor/assignment/destructor, with `m_pModel430 = TNULL;`
+  in the destructor. TRef's virtual Delete call compiles with an extra
+  `addi r3,r3,0xb8` before the vtable load (the original uses `lwz r9,0xb8(r11)`
+  and calls through that); this is the known open problem in
+  AModelInstance's class layout and is left differing rather than worked
+  around with a view class.
+- The functions are in the original's address order; GCC names the static
+  initialiser's wrappers after the first global function (GetClass), so their
+  names already agree and no `_GLOBAL_` renames were needed. A saved copy of
+  the original `Unk7F0CD640.s` must not be left in build/GNOE78/asm: with two
+  asm files defining the same local names, fncmp misreports the `_GLOBAL_`
+  wrappers as differing.
+- Slot 147 (`Unk7F0BCCC0`) takes an argument that AEnemy.h declares without:
+  fn_7F0CDDCC forwards its r4 to slot 18 and its parent fn_7F0C9664 tests r4.
+  It was not changed: AEnemyBoss, ADoomsdayTrooper and
+  ADoomsdayTrooperShielded override it with no argument, and editing their
+  sources is out of scope. fn_7F0CDDCC therefore cannot read its argument in
+  C++ and stays approximate.
+- Slot 175 (`Unk7F0C091C`) also reads f1 (fn_7F0CDCE8 passes it to
+  fn_7F05C5A0), but AEnemy.h in main declares the slot with no arguments.
+  Changing the declaration would create a new vtable slot in every AEnemy
+  subclass, so ASyndicateGruntW.h copies main's no-argument list. The float
+  cannot be forwarded in C++, so this slot is approximate.
+- AModelInstance.h from main was kept; only the `Unk7F05BBDC` declaration was
+  added (main already has `m_vUnk20` at 0x20). ANTCharEntity.h from main was
+  kept; `m_fUnk240` was added by splitting the existing 0x184 pad. AEnemy.h
+  is unchanged from main.
+- The `.rodata` for this unit is 0x80060AC8-0x80061138: "bad_alloc", the
+  TRenderName.h message, "gruntwhlmt", "c_spine1", 1.0f, the main vtable
+  (0x80060B50), the TUnk7F13ED24 vtable (0x80060B30), TObject's vtable
+  (0x800610F8) and the class name. No code here uses the TRenderName string.
+- The constructor, slot 175 and slot 145 are defined in this unit with their
+  C++ names; symbols.txt and link.json rename fn_7F0CD6E0, fn_7F0CDCE8 and
+  fn_7F0CDF08 to those mangled names.

@@ -58,6 +58,7 @@ public:
     void Unk7F05D2F0(const TVector4 &a_rVec) __asm__("fn_7F05D2F0");
     void Unk7F05C010(TINT a_iUnk) __asm__("fn_7F05C010");
     void Unk7F05D0AC() __asm__("fn_7F05D0AC");
+    // Sets the owner's transform from a matrix built with a_rMatrix.
     // fn_7F05BBAC reads the named-animation chain through this object's
     // +4, +8 and +C pointers.
     TUnk7F05BBAC *Unk7F05BBAC() __asm__("fn_7F05BBAC");

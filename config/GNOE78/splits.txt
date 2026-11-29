@@ -818,10 +818,12 @@ game/ASyndicateGruntUWMelee.cpp:
 	.rodata     start:0x80060470 end:0x80060AC8
 	.bss        start:0x801281DC end:0x8012820C
 
-game/Unk7F0CD640.cpp:
+game/ASyndicateGruntW.cpp:
 	.vmtext     start:0x7F0CD640 end:0x7F0CDF68
 	.ctors      start:0x7F314B34 end:0x7F314B38
 	.dtors      start:0x7F315418 end:0x7F31541C
+	.rodata     start:0x80060AC8 end:0x80061138
+	.bss        start:0x8012820C end:0x8012823C
 
 game/Unk7F0CDF68.cpp:
 	.vmtext     start:0x7F0CDF68 end:0x7F0D1874
