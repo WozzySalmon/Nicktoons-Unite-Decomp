@@ -8,9 +8,9 @@ TDEFINE_CLASS(AJimmySchedule, APlayerSchedule, 0x10000, 16);
 
 AJimmySchedule::AJimmySchedule() {}
 
-TBOOL AJimmySchedule::Unk16(TINT a_iUnk)
+TBOOL AJimmySchedule::Unk7F1C0EC0(TINT a_iUnk)
 {
     if (a_iUnk == 0x12)
-        return APlayerSchedule::Unk16(0x12);
-    return APlayerSchedule::Unk16(a_iUnk);
+        return APlayerSchedule::Unk7F1C0EC0(0x12);
+    return APlayerSchedule::Unk7F1C0EC0(a_iUnk);
 }

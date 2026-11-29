@@ -2429,3 +2429,10 @@ overlay set through `fn_7F011158`). Found:
 - The unit's `.rodata` also has TRenderName.h's unused message after
   `"bad_alloc"` (its `""` merges with the string terminator); including that
   header is needed for the bytes to match.
+- `include/game/AAISchedule.h`: `AAISchedulePure` (0x18 bytes, no runtime
+  class) derives from ANTEntityComponent and `AAISchedule` (0x40 bytes,
+  vtable lbl_80098010) from it, as their TClass objects say. AAISchedulePure's
+  vtable is never stored, so all the new slots (11-17) are declared in
+  AAISchedule. `APlayerSchedule.h` now derives from it and declares only its
+  overrides; AJimmySchedule's slot 16 is `Unk7F1C0EC0` (was `Unk16`) and it
+  lost its stale padding (it adds no data). The two stubs use the headers.
