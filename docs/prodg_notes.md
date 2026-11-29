@@ -4840,3 +4840,39 @@ vtable, and a TPString8Static holds "L13_CS2".
   - Vlad's schedule registers five schedules (0x4F-0x53: "Vlad_Summon", "_Shield", "_Teleport", "_Cluster", "_Missile") in the table at 0x8012913C, and its constructor permits two interrupt lists of 14 ids. Slot 11 looks records up in that table; slot 14 wakes the AVlad boss for id 0x7A; slot 15 starts an `ASSeqState("L4_CS2", 1)` for id 0x10; slot 16 translates ids 0x10/0x77-0x7C into states on the owner entity with -1.0f; slot 17 compares the task override against the boss's `fn_7F0F12F0` value for id 0x7A.
   - The five functions in this unit are ordinary members with no `__asm__` labels; their original `fn_7F...` names were renamed to the compiled mangled names in `symbols.txt` with `tools/link_unit.py`. GCC names this unit's static initialiser after its first global data object, `s_aVladSummonTasks`, so the two `_GLOBAL_.I/.D.GetClass__C13AVladSchedule` symbols were renamed to `_GLOBAL_.I/.D.s_aVladSummonTasks` as well. The functions are already in the original's address order.
   - `.rodata` is 0x8006A748-0x8006A9C0: `bad_alloc`, TRenderName's message, seven task-pair lists (one from a stripped inline member), the five names, three floats, the vtable, `"AVladSchedule"`, `"L4_CS2"`, the 11-int default interrupt list at 0x8006A958 and the 14-int constructor list. `.bss` is 0x80129100-0x801291A4. The pair tables use `TUnk7F1C2378Pair` (4-byte alignment): using the 8-byte-aligned union from ABikiniBottomRebelSchedule inserts four pad bytes after the message and shifts everything else.
+- `game/AGhostRatSchedule.cpp` (was `game/Unk7F0F86F8.cpp`) has its real
+  source but stays NonMatching: the original bytes are used for the two code
+  functions that still differ. AGhostRatSchedule (0x60, parent
+  AEnemySchedule) registers the five "GhostRatSchedule_*" schedules
+  (0x5B-0x5F) in the table at 0x80129390, overrides slots 11/15/16/17 for
+  the ghost rat's hide/death/wander states, and pairs with the entity in
+  AGhostRat+0x400.
+- Thirteen of the fifteen functions verify, including the constructor,
+  static initialiser, implicit destructor and both `_GLOBAL_.I/.D`
+  (UNVERIFIED only on the static-initialiser target, as usual). The `.rodata`
+  bytes 0x8006C100-0x8006C340 and the `.bss` statics are reproduced exactly,
+  and the compiled vtable now has the original's size. The four task lists
+  are function-local `static const`: at file scope they made GCC name the
+  unit's `_GLOBAL_.I/.D` after `s_aIdleTasks` instead of `GetClass`.
+- `AEnemySchedule.h` declares slot 17 as `Unk7F1C0358(TINT)`, so the override
+  here has that signature too. The original fn_7F0F8BC4 reads f1 as a delta
+  time (its parent fn_7F0C660C does too); with the shared argument list the
+  compiled function cannot reproduce it. Its code is written with a switch
+  and if/else, without a goto, using the global float at 0x80195B54 as the
+  time step. This is the main reason the unit cannot be marked Matching.
+- `Unk7F1C0EC0` (fn_7F0F8918) now uses `TRandom::GetFloat()` for the ISAAC
+  random number; it still differs (`differs: 166 vs 171 instructions, 145
+  differ`) because the original keeps 0.0f in f31 and spills f30/f31, while
+  GCC 2.95 turns the zero stores into word stores from a GPR (frame 0x68 vs
+  0x58). Its switch, calls, constants and tables are right.
+- Two existing headers were corrected from this unit's code:
+  `AAIBehaviour.h` slot 19 returns a TVector4 and takes a TFLOAT (fn_7F1B7858
+  writes through r3 and reads f1), and slot 19's neighbour `Unk7F1BD1FC` is a
+  member taking the behaviour component in r3; `ANTCharEntity.h` slot 142
+  takes a TINT (AGhostRat's fn_7F0F7D64 tests r4 and the schedule passes 0/1).
+  No other unit's compiled code changes.
+- The helper `Unk7F0F87D8` needs the owner pointer passed through a TUINT32
+  local before the +0x10 cast: as a typed pointer GCC hoists the vptr load
+  to +0x24, while the original loads it after the add at +0x14. All of this
+  unit's functions keep their C++ names; only functions in other units use
+  `__asm__` address labels.

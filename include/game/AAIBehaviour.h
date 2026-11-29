@@ -33,7 +33,10 @@ public:
     virtual void Unk7F1B93D4() __asm__("fn_7F1B93D4"); // slot 16
     virtual void Unk7F1B9C0C() __asm__("fn_7F1B9C0C"); // slot 17
     virtual void Unk7F1B9434() __asm__("fn_7F1B9434"); // slot 18
-    virtual void Unk7F1B7858() __asm__("fn_7F1B7858"); // slot 19
+    // Its own code writes a TVector4 through r3 and reads r4 and f1; the
+    // ghost-rat schedule calls it with (return vector, delta) in f1.
+    virtual TVector4 Unk7F1B7858(TFLOAT a_fDeltaTime) __asm__("fn_7F1B7858"); // slot 19
+
     virtual void Unk7F1B79E8() __asm__("fn_7F1B79E8"); // slot 20
     // fn_7F1B9338 returns the pointer at 0xC4->0x8; APlanktonSchedule's
     // fn_7F10A914 passes it to the behaviour's slot 49.
