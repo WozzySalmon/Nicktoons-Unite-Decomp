@@ -1175,3 +1175,19 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   - The constructor's three zero stores match only in the order
     0x34, 0x38, 0x3c. Slot 8 (`Unk08`) must be defined before the empty
     `OnDestroy` (slot 7), or the two swap places in the code.
+- `game/AAnimationBreakpointSound.cpp` (was `game/Unk7F0269A4.cpp`) has its real
+  source but stays NonMatching: `fn_7F026C48` (`Execute`) generates 52 instead
+  of 58 instructions. Every other function, including the static initialiser,
+  matches. `AAnimationBreakpointSound` (0xC bytes, parent
+  `AAnimationBreakpoint`) stores a sound ID at 0x8. `Create` reads the pooled
+  string "Sound"; the second virtual (`fn_7F026B00`) uppercases it with
+  `TString8::MakeUpper`, pools it and looks it up with
+  `ASoundManager::FindSound`; `fn_7F026C10` sets both the time and the ID;
+  `Execute` takes a counted model-instance pointer from
+  `AAnimatableObject+0x3C`, gets a world matrix from it and plays the ID at
+  7.0f volume. The counted pointer's `Delete()` is virtual through a vtable at
+  object+0xB8 (like `AAnimatableObject`'s own destructor), so a placeholder
+  `TRef`/`AModelInstance` pair reproduces the copy/release code. The remaining
+  difference is GCC's register allocation (`stmw r29` vs `stmw r28`) and a dead
+  `Increment()` block after the release that the original emits but this
+  source does not.

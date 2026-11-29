@@ -3,6 +3,8 @@
 
 #include "toshi/TObject.h"
 #include "toshi/TPString8.h"
+#include "toshi/TRef.h"
+#include "game/AModelInstance.h"
 // Not used here, but the units that include this header
 // (AAnimationBreakpointAnimation's, AAnimationBreakpointFrame's) have
 // TSkeleton.h's "[ERROR]" message, then TRenderName.h's "" (its copy of
@@ -20,6 +22,11 @@ class AAnimatableObject : public TObject {
 
 public:
     TBOOL PlayAnimation(const TPString8 &a_rcName) __asm__("fn_7F020D04");
+    AModelInstance *GetModelInstance() { return m_refModelInstance.Get(); }
+
+private:
+    TUINT8 m_aUnk00[0x38];
+    TRef<AModelInstance> m_refModelInstance; // 0x3C
 };
 
 #endif

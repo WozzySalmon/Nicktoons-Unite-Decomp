@@ -220,7 +220,7 @@ game/Unk7F026294.cpp:
 	.ctors      start:0x7F3149A8 end:0x7F3149AC
 	.dtors      start:0x7F31529C end:0x7F3152A0
 
-game/Unk7F0269A4.cpp:
+game/AAnimationBreakpointSound.cpp:
 	.vmtext     start:0x7F0269A4 end:0x7F026E40
 	.ctors      start:0x7F3149AC end:0x7F3149B0
 	.dtors      start:0x7F3152A0 end:0x7F3152A4

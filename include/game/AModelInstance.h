@@ -1,0 +1,34 @@
+#ifndef GAME_AMODELINSTANCE_H
+#define GAME_AMODELINSTANCE_H
+
+#include "toshi/Defines.h"
+#include "toshi/TMatrix44.h"
+
+// A model instance (its unit is not decompiled yet). Only what
+// AAnimatableObject's counted pointer and the sound breakpoint need: the
+// reference count is at 0 and the TObject-like part with the virtual Delete
+// is at 0xB8. Nothing instantiates this here, so its other slots are unknown.
+class AModelInstanceRefCount {
+public:
+    TINT IncRefCount() { return m_iRefCount++; }
+    TINT DecRefCount() { return --m_iRefCount; }
+
+    TINT m_iRefCount; // 0x0
+};
+
+class AModelInstancePad {
+    TUINT8 m_aUnk[0xB4]; // 0x4..0xB7
+};
+
+class AModelInstanceVTable {
+public:
+    virtual void Delete(TINT a_iMode = 3) = 0;
+};
+
+class AModelInstance : public AModelInstanceRefCount, public AModelInstancePad, public AModelInstanceVTable {
+public:
+    // Writes the world transform (the name and arguments are unknown).
+    void Unk7F05BDBC(TMatrix44 &a_rMatrix) __asm__("fn_7F05BDBC");
+};
+
+#endif
