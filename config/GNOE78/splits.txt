@@ -1397,10 +1397,12 @@ game/APickupNickTokenSilver.cpp:
 	.rodata     start:0x8007E438 end:0x8007E780
 	.bss        start:0x8012AA70 end:0x8012AAA0
 
-game/Unk7F14717C.cpp:
+game/APickupPower.cpp:
 	.vmtext     start:0x7F14717C end:0x7F14746C
 	.ctors      start:0x7F314CF8 end:0x7F314CFC
 	.dtors      start:0x7F3155DC end:0x7F3155E0
+	.rodata     start:0x8007E780 end:0x8007EB00
+	.bss        start:0x8012AAA0 end:0x8012AAD0
 
 game/Unk7F14746C.cpp:
 	.vmtext     start:0x7F14746C end:0x7F147AEC

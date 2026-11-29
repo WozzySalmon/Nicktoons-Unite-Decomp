@@ -488,6 +488,7 @@ config.libs = [
             Object(Matching, "game/APickupMegaPower.cpp"),
             Object(Matching, "game/APickupNickTokenGold.cpp"),
             Object(Matching, "game/APickupNickTokenSilver.cpp"),
+            Object(Matching, "game/APickupPower.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

@@ -3332,3 +3332,19 @@ overlay set through `fn_7F011158`). Found:
   - fncmp is VERIFIED for all nine non-`_GLOBAL_` functions; the two
     `_GLOBAL_.I/.D` functions are UNVERIFIED only because their target, the
     local static initialiser, has no address name in `symbols.txt`.
+- `game/APickupPower.cpp` (was `game/Unk7F14717C.cpp`) is linked (Matching, both
+  `OK`s; `check_link.py`: 0 missing names). APickupPower is a 0x250-byte
+  APickupSmall: its constructor calls `fn_7F1477A0` with 0x7A, "powerupsmall",
+  two "powerupsmallrays" strings, a (0.965, 0.369, 1, 1) vector and 1, 0.1,
+  0.02, then sets APickup2's 0x15C word to 3. Slot 73 returns 10, as in
+  APickupHealth. The inline destructor is emitted in this unit and calls
+  `_._13APickupSphere` through the inlined APickupSmall destructor.
+- The constructor's vector is unusual: 0.965 and 0.369, with one loaded 1.0
+  constant reused for the vector's last two components and the first float
+  after it. Reading those three rodata floats as 0.84/1/0 (the health pickup's
+  values) gives ten differing instructions; the decoded bytes are 0.965,
+  0.369, 1.0. The class-name string `lbl_8007EAF0` crosses the end of this
+  unit's `.rodata`; `link_unit.py` split it at 0x8007EB00 automatically. As with
+  APickupHealth, the three APickupSmall vtable labels had already been renamed
+  to their generated names, so the inline destructor verifies. The two
+  `_GLOBAL_` stubs remain UNVERIFIED only for their shared static-init call.
