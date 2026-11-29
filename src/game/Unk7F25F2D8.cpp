@@ -4,6 +4,9 @@
 // the original's code). The class layout is a placeholder of the
 // right size, not the real one. The rest of the unit is still the
 // original's code.
+// The unit starts at GetClass (0x7F25F2D8): the 13 functions before it
+// (game/Unk7F25E5D8.cpp) are OPCODE's AABB tree, third-party code kept as
+// the original's bytes.
 #include <new>
 #include "toshi/TObject.h"
 

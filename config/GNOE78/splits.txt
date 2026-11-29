@@ -3015,7 +3015,10 @@ game/Unk7F246108.cpp:
 	.dtors      start:0x7F315964 end:0x7F315968
 
 game/Unk7F25E5D8.cpp:
-	.vmtext     start:0x7F25E5D8 end:0x7F25FB18
+	.vmtext     start:0x7F25E5D8 end:0x7F25F2D8
+
+game/Unk7F25F2D8.cpp:
+	.vmtext     start:0x7F25F2D8 end:0x7F25FB18
 	.ctors      start:0x7F3150BC end:0x7F3150C0
 	.dtors      start:0x7F315968 end:0x7F31596C
 
