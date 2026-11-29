@@ -7,23 +7,16 @@
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMath.h"
 #include "game/AProjectileFlareFalling.h"
+#include "game/TUnk801958E8.h"
 #include "game/AEnemy.h"
 #include "game/ARandom.h"
 #include "game/APropIgnitableBreakable.h"
 #include "game/APropInteractable.h"
 #include "game/TUnk801959A0.h"
 
-// Pooled names (a TPString8Initialiser table fills them in) and the object
-// the collision query takes.
+// A pooled name (a TPString8Initialiser table fills it in).
 extern TPString8 lbl_80196F94;
-extern void *lbl_801958E8;
 
-// A collision query in game/Unk7F063D0C.cpp (its unit is still the original's
-// code, so the function keeps its address's name).
-void *Unk7F063D0C(void *a_pUnk, TVector4 *a_pOld, TVector4 *a_pDirection, TFLOAT *a_pMagnitude,
-                  TINT a_iUnk, void *a_pCallback, TINT a_iFlags1, TINT a_iFlags2,
-                  TINT a_iUnk9)
-    __asm__("fn_7F063D0C");
 
 TDEFINE_CLASS(AProjectileFlareFalling, AProjectile, 0x10000, 16);
 
@@ -128,7 +121,7 @@ void AProjectileFlareFalling::Unk03(TFLOAT a_fDeltaTime)
     TFLOAT fMagnitude = vDelta.Magnitude();
     vDelta.Multiply(1.0f / fMagnitude);
 
-    if (Unk7F063D0C(lbl_801958E8, &vOld, &vDelta, &fMagnitude, 0, TNULL, 8, 0x41, 0x27) != TNULL) {
+    if (TUnk801958E8::ms_pSingleton->Unk7F063D0C(vOld, vDelta, fMagnitude, TNULL, TNULL, 8, 0x41, 0x27) != TNULL) {
         m_vUnk20 = TVector4::VEC_ZERO;
         m_vUnk10 = TVector4::VEC_ZERO;
         Unk07();

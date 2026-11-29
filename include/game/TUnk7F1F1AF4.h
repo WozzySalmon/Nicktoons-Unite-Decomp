@@ -36,5 +36,8 @@ public:
 // The name passed to the particle effect and the impact-effect constant.
 extern TPString8 lbl_8019724C __asm__("lbl_8019724C");
 extern const TFLOAT lbl_80198388;
+// 1.0f in the .rodata before this unit's "bad_alloc" (another source file's
+// constant): a literal here would be this unit's own and costs an instruction.
+extern const TFLOAT lbl_8009E2DC;
 
 #endif

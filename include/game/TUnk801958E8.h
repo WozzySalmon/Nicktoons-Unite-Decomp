@@ -36,16 +36,16 @@ public:
     TObject *Unk7F064424(TVector4 *a_pQuery, TFLOAT *a_pfValue, void *a_pUnk,
                          void *a_pIgnored, void *a_pUnk2, TINT a_iUnk1, TINT a_iUnk2,
                          TINT a_iUnk3) __asm__("fn_7F064424");
-    // The shorter ray cast AProjectileDebris uses (fn_7F063D0C).
-    TINT Unk7F063D0C(const TVector4 &a_rStart, const TVector4 &a_rDirection,
+    // The shorter ray cast (fn_7F063D0C): the first hit, or TNULL.
+    struct TUnk7F063540Hit *Unk7F063D0C(const TVector4 &a_rStart, const TVector4 &a_rDirection,
                      TFLOAT &a_rDistance, void *a_pFilter, void *a_pCallback,
                      TINT a_iFlags, TINT a_iMask, TINT a_iUnk) __asm__("fn_7F063D0C");
 
     static TUnk801958E8 *ms_pSingleton __asm__("lbl_801958E8");
 };
 
-// The object fn_7F063540 returns for a hit; its type at 0x3C is read by
-// AProjectileFreezeRayCharged.
+// The object fn_7F063540 (and fn_7F063D0C) returns for a hit; its type at
+// 0x3C is read by AProjectileFreezeRayCharged and AProjectileCleft.
 struct TUnk7F063540Hit {
     TUINT8 m_aUnk00[0x3C]; // 0x0..0x3B
     TUINT32 m_uiUnk3C;     // 0x3C

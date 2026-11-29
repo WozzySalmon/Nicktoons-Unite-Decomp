@@ -12,11 +12,6 @@
 // Shared pathfinding epsilon used by CheckProgress.
 extern TFLOAT lbl_80195CE8 __asm__("lbl_80195CE8");
 
-// The OPCODE ray query used to put a goal on the ground.
-void *Unk7F063D0C(void *a_pWorld, const TVector4 &a_rcStart, const TVector4 &a_rcDirection,
-                  TFLOAT &a_rfDistance, void *a_pCollisionObject, void *a_pCallback,
-                  TINT a_iFlags1, TINT a_iFlags2, TINT a_iFlags3)
-    __asm__("fn_7F063D0C");
 
 TDEFINE_CLASS(AAINavigator, ANavigatingComponent, 0x10000, 16);
 
@@ -360,7 +355,8 @@ TBOOL AAINavigator::Unk7F1BD1FC(const TVector4 &a_rvGoal, void *a_pUnk,
     TFLOAT fDistance = 3.5f;
     TVector4 vStart = a_rvGoal;
     vStart.y -= 0.5f;
-    void *pGround = Unk7F063D0C(TUnk801958E8::ms_pSingleton, vStart,
+    // The ray query that puts the goal on the ground.
+    TUnk7F063540Hit *pGround = TUnk801958E8::ms_pSingleton->Unk7F063D0C(vStart,
                                TVector4::VEC_POSY, fDistance,
                                static_cast<ANTWorldEntity *>(m_pUnk0C)->m_pUnk20,
                                TNULL, 0, 0x27, -0xB1);

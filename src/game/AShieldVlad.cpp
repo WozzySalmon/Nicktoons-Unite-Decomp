@@ -51,7 +51,7 @@ void TUnk7F1F1AF4::Unk7F1ED9E0(const TVector4 &a_rPosition, TVector4 *a_pUnk, vo
     TVector4 vDir = *a_pUnk - a_rPosition;
     TVector4 *pDir = &vDir;
     pDir->Normalise();
-    pDir->w = 1.0f;
+    pDir->w = lbl_8009E2DC;
     TVector4 vScaled;
     vScaled.Multiply(*pDir, lbl_80198388);
     TVector4 vPos = a_rPosition + vScaled;
