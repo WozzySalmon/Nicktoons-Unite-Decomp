@@ -30,15 +30,18 @@ public:
 
     // The type of a block (the types are a table of TClass pointers in
     // .sdata in OpenBarnyard's order, INT at lbl_80195FC8).
+    static const TClass *TYPE_FLOAT __asm__("lbl_80195FD0");
     static const TClass *TYPE_PROPS __asm__("lbl_80195FE8");
     // The type of an array (after PROPNAME, as in OpenBarnyard).
     static const TClass *TYPE_ARRAY __asm__("lbl_80195FF0");
 
     // OpenBarnyard's constructors from an integer (fn_7F28A9B0 stores the
-    // INT type and the value) and from a pooled string, and its destructor
-    // (fn_7F28AD70, which frees the value by type). They are out of line in
-    // the unit that is not decompiled yet.
+    // INT type and the value), from a float (fn_7F28A9D8, the FLOAT type)
+    // and from a pooled string, and its destructor (fn_7F28AD70, which frees
+    // the value by type). They are out of line in the unit that is not
+    // decompiled yet.
     PPropertyValue(TINT a_iValue);
+    PPropertyValue(TFLOAT a_fValue);
     PPropertyValue(const TPString8 &a_rString);
     ~PPropertyValue();
 
