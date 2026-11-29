@@ -125,10 +125,16 @@ public:
     // registers, which GCC 2.95 emits for such returns; see T2RedBlackTree's
     // Iterator) and the result's address stays in a saved register
     // (TGUITextureBlock's constructor).
+    //
+    // The copy starts empty and assigns: the original stores 0, compares it
+    // with the other pointer and only then adds the reference
+    // (AActorBoxGhost's constructor, passing a TPString8 by value to
+    // fn_7F13E2C0). OpenBarnyard's direct copy gives three instructions
+    // fewer there; no other unit changed.
     TPString8(const TPString8 &a_rOther)
     {
-        m_pPtr = a_rOther.m_pPtr;
-        Increment();
+        m_pPtr = TNULL;
+        *this = a_rOther;
     }
 
     static const TString8 ms_sEmpty;
