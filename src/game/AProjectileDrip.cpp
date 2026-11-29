@@ -29,7 +29,7 @@ void AProjectileDrip::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
     Unk7F16C540();
 }
 
-void AProjectileDrip::Unk7F17F828(TINT a_iUnk, AParticle *a_pUnk, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+void AProjectileDrip::Unk7F17F828(TINT a_iUnk, AParticle *a_pUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2)
 {
     m_iUnk40 = a_iUnk;
     m_fUnk48 = a_fUnk1;

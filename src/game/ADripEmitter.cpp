@@ -5,6 +5,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
 #include "game/ADripEmitter.h"
+#include "game/AProjectileDrip.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/ARandom.h"
@@ -116,7 +117,7 @@ void ADripEmitter::Unk7F1229B4()
         TFLOAT fMaxSize = m_fMaxSize;
         fRandom = ARandom::GetSingleton()->m_oRandom.GetFloat();
         pObject->m_fUnk5C = fMinSize + (fMaxSize - fMinSize) * fRandom;
-        pProjectile->Unk7F17F828(0, pObject, m_fGravity, m_fFriction, m_iType);
+        ((AProjectileDrip *)pProjectile)->Unk7F17F828(0, (AParticle *)pObject, m_fGravity, m_fFriction, m_iType);
     } else {
         TUnk80195C20::ms_pSingleton->Unk7F16D650((AProjectile *)pProjectile);
     }

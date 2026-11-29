@@ -35,9 +35,6 @@ public:
     void Unk7F184C70(const TVector4 *a_pVec) __asm__("fn_7F184C70");
     void Unk7F184CD4(TFLOAT a_fValue1, TFLOAT a_fValue2) __asm__("fn_7F184CD4");
     void Unk7F184CE4(TFLOAT a_fValue) __asm__("fn_7F184CE4");
-    // Set up a drip projectile from the emitter's type and drop parameters.
-    void Unk7F17F828(TINT a_iUnk, void *a_pUnk, TFLOAT a_fGravity,
-                     TFLOAT a_fFriction, TINT a_iType) __asm__("fn_7F17F828");
 };
 
 class TUnk80195C20 {
