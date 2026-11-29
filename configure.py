@@ -373,6 +373,7 @@ config.libs = [
             Object(Matching, "game/AParticleAffector.cpp"),
             Object(NonMatching, "game/AParticleAlpha.cpp"),
             Object(NonMatching, "game/AParticleDrag.cpp"),
+            Object(Matching, "game/AParticleGravity.cpp"),
             Object(Matching, "game/AParticleScale.cpp"),
             Object(Matching, "game/AStaticInstanceShader.cpp"),
             Object(Matching, "game/AGrassShader.cpp"),

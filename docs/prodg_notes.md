@@ -1092,6 +1092,12 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     only as `if (!(a <= b)) return b; return a;`: OpenBarnyard's
     `(b < a) ? b : a` and the other forms tried give another compare
     order or jump.
+- `game/AParticleGravity.cpp` (was `game/Unk7F22E870.cpp`) is linked: adds
+  (0, Gravity, 0, 1) times the frame time to the particle's velocity (its
+  0x20); Gravity defaults to 9.8. Its TClass alignment is 16, so the vector
+  sits at 0x20 after 12 bytes of padding (our TVector4 isn't 16-aligned).
+  The static initialiser holds that alignment, so check it with fncmp
+  (`game/UNIT:__static_initialization_and_destruction_0`), not only the link.
 - `game/AParticleScale.cpp` (was `game/Unk7F22EBE8.cpp`) is linked.
   Findings:
   - Its float tests are written `!(a <= b)` and `!(a >= b)`: the
