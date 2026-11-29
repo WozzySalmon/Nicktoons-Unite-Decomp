@@ -55,10 +55,10 @@ public:
     // fn_7F05D9BC(a_iState, a_fTime) writes four fields at 0xA8..0xB4.
     void Unk7F05D9BC(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F05D9BC");
     void Unk7F05CA5C() __asm__("fn_7F05CA5C");
-    // Three pointers deep from 0x4: the skeleton instance (fn_7F05BBC0) and
-    // the object at its 0x8 (fn_7F05BBAC), which animations are built with.
+    // Three pointers deep from 0x4: the skeleton instance. fn_7F05BBAC reads
+    // one more level; ATimmyWeapon.h declares it on TUnk7F18AF44, the
+    // "PowerupData" object, which may be a model instance too (open).
     TSkeletonInstance *Unk7F05BBC0() __asm__("fn_7F05BBC0");
-    class TUnk7F05BBAC *Unk7F05BBAC() __asm__("fn_7F05BBAC");
     void Unk7F05BEC0(const TVector4 &a_rVec) __asm__("fn_7F05BEC0");
     void Unk7F05CBEC() __asm__("fn_7F05CBEC");
     void Unk7F05D8B4() __asm__("fn_7F05D8B4");
