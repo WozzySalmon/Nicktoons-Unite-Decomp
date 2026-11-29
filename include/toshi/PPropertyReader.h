@@ -50,12 +50,11 @@ public:
     PPropertyValue(TINT a_iValue);
     PPropertyValue(TFLOAT a_fValue);
     PPropertyValue(const TPString8 &a_rString);
-    // OpenBarnyard has a user-declared copy constructor: declaring it keeps
-    // calls returning a PPropertyValue by value from getting a crclr.
-    PPropertyValue(const PPropertyValue &a_rOther)
-        : m_pType(a_rOther.m_pType), m_uValue(a_rOther.m_uValue)
-    {
-    }
+    // The copy constructor (fn_7F28AD38): stores the undefined type, then
+    // assigns the other value (fn_7F28C404, which counts pooled strings and
+    // arrays). Declaring it also keeps calls returning a PPropertyValue by
+    // value from getting a crclr.
+    PPropertyValue(const PPropertyValue &a_rOther) __asm__("fn_7F28AD38");
     ~PPropertyValue();
 
     const TClass *m_pType; // 0x0
