@@ -1,0 +1,45 @@
+#ifndef GAME_APROPFLEABOSSGENERATOR_H
+#define GAME_APROPFLEABOSSGENERATOR_H
+
+#include "game/AAnimationBreakpointParticles.h"
+#include "game/AModelInstance.h"
+#include "game/AWeaponWaterSprayImpl.h"
+#include "game/AWorldPropStatic.h"
+#include "game/TUnk7F1F6E64.h"
+#include "toshi/TRef.h"
+
+// A world prop that makes fleabot bosses: a generator with four named dummy
+// models and three charge-up effects. 0x190 bytes. Its unit is
+// game/APropFleabossGenerator.cpp. The virtual functions are the ones whose
+// addresses appear in lbl_800757D8 (tools/vtdiff.py against
+// AWorldPropStatic's lbl_8007A528); the destructor is also the TObject and
+// TUnk7F13ED24 destructor slot.
+class APropFleabossGenerator : public AWorldPropStatic {
+    TDECLARE_CLASS();
+
+public:
+    APropFleabossGenerator();
+    virtual ~APropFleabossGenerator();
+
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime);                  // slot 11
+    virtual void Unk7F082814(TBOOL a_bOn);                          // slot 19
+    virtual void Unk7F083C50();                                     // slot 22
+    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties);          // slot 34 and TUnk7F13ED24 slot 2
+    virtual void Unk7F084654();                                     // slot 35
+
+    TRef<AModelInstance> m_oUnk110;      // 0x110
+    TRef<AModelInstance> m_oUnk114;      // 0x114
+    TRef<AModelInstance> m_aUnk118[3];   // 0x118
+    TRef<AModelInstance> m_oUnk124;      // 0x124
+    TRef<AModelInstance> m_oUnk128;      // 0x128
+    TUnk7F22CF48Obj *m_apUnk12C[3];      // 0x12C
+    TINT m_iUnk138;                   // 0x138: the "dummy05" bone
+    TUnk7F1F6E64 m_oUnk13C;           // 0x13C
+    TUnk7F1F6E64 m_oUnk150;           // 0x150
+    TUnk7F1F6E64 m_oUnk164;           // 0x164
+    TINT m_aiUnk178[4];               // 0x178..0x184: "dummy0%d" bones
+    TFLOAT m_fUnk188;                 // 0x188
+    TUINT8 m_aUnk18C[4];              // 0x18C..0x18F
+};
+
+#endif

@@ -1250,10 +1250,12 @@ game/Unk7F129738.cpp:
 	.ctors      start:0x7F314C50 end:0x7F314C54
 	.dtors      start:0x7F315534 end:0x7F315538
 
-game/Unk7F12B05C.cpp:
+game/APropFleabossGenerator.cpp:
 	.vmtext     start:0x7F12B05C end:0x7F12C2EC
 	.ctors      start:0x7F314C54 end:0x7F314C58
 	.dtors      start:0x7F315538 end:0x7F31553C
+	.rodata     start:0x80075660 end:0x80075A60
+	.bss        start:0x8012A2D0 end:0x8012A300
 
 game/Unk7F12C2EC.cpp:
 	.vmtext     start:0x7F12C2EC end:0x7F12F818
