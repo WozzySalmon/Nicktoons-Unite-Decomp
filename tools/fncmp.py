@@ -6,7 +6,9 @@ Usage:
 
   SRC     C or C++ file
   SYMBOL  the function's name in the compiled object (mangled for C++)
-  TARGET  the original function's name in build/GNOE78/asm (e.g. fn_7F004110)
+  TARGET  the original function's name in build/GNOE78/asm (e.g. fn_7F004110);
+          UNIT:NAME looks only in that unit's file, for a local name every
+          unit has (game/Unk7F22E870:__static_initialization_and_destruction_0)
   -v      ProDG version folder under build/compilers/ProDG (default 3.7), or
           "all" to try every version
   -q      print only the summary line
@@ -183,10 +185,18 @@ def functions_in_file(path):
 
 
 def target_words(name):
-    """(word, relocation kind or None, text, target) for each instruction of an original function."""
+    """(word, relocation kind or None, text, target) for each instruction of an original function.
+
+    `UNIT:NAME` (e.g. game/Unk7F22E870:__static_initialization_and_destruction_0)
+    looks only in that unit's file, for a local name that every unit has."""
+    asm = ROOT / "build/GNOE78/asm"
+    unit, _, name = name.rpartition(":")
+    paths = [asm / f"{unit}.s"] if unit else sorted(asm.rglob("*.s"))
     pattern = re.compile(rf"^\.fn {re.escape(name)},")
     found = []
-    for path in sorted((ROOT / "build/GNOE78/asm").rglob("*.s")):
+    for path in paths:
+        if not path.is_file():
+            sys.exit(f"{path} not found")
         lines = path.read_text().splitlines()
         for i, line in enumerate(lines):
             if pattern.match(line):
