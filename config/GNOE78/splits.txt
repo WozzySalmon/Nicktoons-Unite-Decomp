@@ -2491,10 +2491,12 @@ game/Unk7F1EF3F8.cpp:
 	.ctors      start:0x7F314FAC end:0x7F314FB0
 	.dtors      start:0x7F315860 end:0x7F315864
 
-game/Unk7F1F0074.cpp:
+game/AShieldDanny.cpp:
 	.vmtext     start:0x7F1F0074 end:0x7F1F0768
 	.ctors      start:0x7F314FB0 end:0x7F314FB4
 	.dtors      start:0x7F315864 end:0x7F315868
+	.rodata     start:0x8009DA20 end:0x8009DDB0
+	.bss        start:0x8012D0F4 end:0x8012D124
 
 game/Unk7F1F0768.cpp:
 	.vmtext     start:0x7F1F0768 end:0x7F1F1AF4

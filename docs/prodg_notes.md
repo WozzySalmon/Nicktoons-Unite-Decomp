@@ -6305,3 +6305,42 @@ behaviour for a target and pushes a sequence near it on task 0x1B.
   writing it inline in the header would put it after the initialiser.
 - `tools/fncmp.py ... -v all` crashes on the 3.9.3 compiler: its object is
   missing from the temporary directory before `Elf()` is called.
+- `game/AShieldDanny.cpp` (was `game/Unk7F1F0074.cpp`) has its real source but
+  stays NonMatching: only the destructor and slot 83 still differ. It is linked
+  with its `.rodata` (0x8009DA20-0x8009DDB0) and `.bss`
+  (0x8012D0F4-0x8012D124). The constructor, the five class-registration
+  functions, slots 11/14/81/82, the static initialiser and the two constructor
+  wrappers pass fncmp; the wrappers are UNVERIFIED as local names.
+  - The class has three 8-byte `fx_dpshieldghost` effects at 0x180 (all three
+    are initialised) and three `fx_dpshieldimpact` effects in AShield's
+    `m_apUnk150`. The ghost/impact classes' functions live in AShieldBob's
+    unit, just after this one; their names are addresses. The ghost
+    constructor is declared as an address-named member and called directly,
+    with no placement new.
+  - The constructor matched once the first loop was written as
+    `do { ... } while (i-- != 0)` (three calls, `cmpwi; subi; bne`), the three
+    TMatrix44 copies from `lbl_8012EE10` were placed before each ghost call,
+    the float literals were left inline so `.rodata` keeps
+    1.0, 0.0, 1/3, -2/3, 2/3, and the three impact pointers were declared
+    before the allocation loop. The last difference was ProDG choosing
+    `cmplw` for a pointer `<=` — casting both pointers to `TINT` gives the
+    original's `cmpw; ble`.
+  - Main's `AShield(const TPString8 &, const TString8 &, void *, TFLOAT)` and
+    slot 14's `const TVector4 &` declarations are used; the slot-14 override
+    adds `lbl_80198384` to the argument's y component.
+  - The destructor now reaches the ghost array through the real `m_aGhost`
+    member; there are no byte-offset casts left in the unit. Its null check on
+    `this+0x180` is compiled as
+    `addic. r0,r30,0x180; mr r29,r0; beq`; no C++ form found here produces the
+    `mr` (ProDG writes `addic. r29,r30,384; beq`). Tried: separate pointer
+    declarations, `TINT`/`TUINT` casts of the pointer and of the member, a
+    conditional expression for the loop end, and a local pointer copy. The
+    analogous destructor
+    fn_7F1EE124 has the same pattern.
+  - Slot 83's shared declaration in main is no-arg; keeping it means
+    fn_7F1F0610's two argument registers cannot be read, so its particle-effect
+    part is not reproduced.
+  - All seven own functions use their compiled C++ names in `symbols.txt`;
+    no function in this unit keeps an `__asm__` label. The four zero bytes
+    after "bad_alloc" come from AShieldDanny::UnkStripped, an inline member
+    returning "".
