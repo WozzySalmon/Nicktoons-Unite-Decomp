@@ -2632,3 +2632,39 @@ overlay set through `fn_7F011158`). Found:
     inner objects; no shared header needed changing. `.rodata` is
     0x8005FE18-0x80060470 (two base vtables, the class's own vtable, the class
     name and the TRenderName/Toshi strings); `.bss` holds its 0x30-byte TClass.
+- `game/ADoodleBobBehaviour.cpp` (was `game/Unk7F0AEE64.cpp`) is linked: both
+  OKs pass and `tools/check_link.py` reports 0 missing names. Slot 14
+  (`fn_7F0AEF40`, `Unk7F1B7760`) tests owner slot 45 and calls AAIBehaviour's
+  slot 14 when it returns 0. Slot 33 (`fn_7F0AEF94`, `Unk7F1B9C20`) maps 4 to
+  0/1 and 0x94 to 0x6e, then calls the owner's slot 25 (`Unk7F084810`) with
+  -1.0f. All twelve functions verify; the two `_GLOBAL_` functions stay
+  UNVERIFIED as expected.
+- The class uses main's shared `include/game/AAIBehaviour.h` (ANTEntityComponent
+  parent); my earlier local TObject-based AAIBehaviour header was dropped.
+  `tools/vtdecl.py _vt.19ADoodleBobBehaviour lbl_800977B0
+  include/game/AAIBehaviour.h` gives the two overrides, slot 14 `Unk7F1B7760`
+  and slot 33 `Unk7F1B9C20`. The derived class adds no padding, and uses
+  ANTEntityComponent's `m_pUnk0C` cast to `ANTWorldEntity *`.
+- Changed the shared header's slot 33 to `TBOOL Unk7F1B9C20(TINT, TINT)`: this
+  unit's call passes two arguments and tests a TBOOL result. After main added
+  `include/game/APlayerBehaviour.h`, its slot-33 override still had the old
+  `void ()` signature, so it no longer overrode the slot: ATimmyBehaviour's
+  vtable/rodata grew by 8 bytes and both OKs failed (unlinking this unit did
+  not help). Changed APlayerBehaviour's declaration to the same signature too;
+  `fn_7F0B0554` tests r4/r5 and returns 1/0, which proves it. Both OKs pass
+  again and every unit using the headers still builds.
+- The original's `.rodata` has an unused 0.0f before slot 33's -1.0f. The old
+  `static TSTRIPPED` free stand-in was removed: deleting all stripped data
+  makes both OKs fail. The 0.0f now comes from `ADoodleBobBehaviour::UnkStripped`,
+  a TSTRIPPED *member* whose code the linker removed but whose constant stays
+  in `.rodata` at +0xC; the -1.0f stays at +0x10 and the vtable at +0x18.
+  Defining the member inline (in the header or in the .cpp) puts its constant
+  after the class name instead, so its definition is out of line.
+- Slot 33 is a switch whose cases `break` to one shared `return TTRUE`, with
+  `default: return TFALSE;` (a `return` in each case doesn't match).
+  Keeping the owner cast inline (not in a local) also keeps GCC from hoisting
+  the owner load out of the switch.
+- Tools: before the unit was linked, `fncmp.py` cannot verify the float load
+  because the compiled target is unnamed `.rodata+0x10`; that resolves after
+  linking. `docs/prodag_notes.md` appears in a directory listing but opening
+  it by path intermittently fails with `ENOENT` (read via `find ... -exec`).

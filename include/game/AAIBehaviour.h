@@ -47,7 +47,9 @@ public:
     virtual void Unk7F1B88A4() __asm__("fn_7F1B88A4"); // slot 30
     virtual void Unk7F1B854C() __asm__("fn_7F1B854C"); // slot 31
     virtual void Unk7F1B889C() __asm__("fn_7F1B889C"); // slot 32
-    virtual void Unk7F1B9C20() __asm__("fn_7F1B9C20"); // slot 33
+    // ADoodleBobBehaviour's slot 33 calls this with two arguments and tests
+    // its result as a TBOOL (fn_7F0AEF94); this implementation ignores them.
+    virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F1B9C20"); // slot 33
     virtual void Unk7F1B9C28() __asm__("fn_7F1B9C28"); // slot 34
     virtual void Unk7F1B88AC() __asm__("fn_7F1B88AC"); // slot 35
     virtual void Unk7F1B8028() __asm__("fn_7F1B8028"); // slot 36
