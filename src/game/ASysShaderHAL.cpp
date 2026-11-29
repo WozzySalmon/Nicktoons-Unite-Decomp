@@ -202,7 +202,7 @@ void ASysMaterialHAL::SetOrderTable(TOrderTable *a_pOrderTable)
 
     if (a_pOrderTable != pOrderTable) {
         if (pOrderTable)
-            TOrderTable::DeregisterMaterial(m_pRegMaterial);
+            pOrderTable->DeregisterMaterial(m_pRegMaterial);
         if (a_pOrderTable)
             a_pOrderTable->RegisterMaterial(this);
         m_pAssignedOrderTable = a_pOrderTable;

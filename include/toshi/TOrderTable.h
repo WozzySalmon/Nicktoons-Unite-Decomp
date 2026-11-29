@@ -28,7 +28,9 @@ public:
     void Render() __asm__("fn_7F2B33F0");
 
     void *RegisterMaterial(TMaterial *a_pMaterial) __asm__("fn_7F2B3148");
-    static void DeregisterMaterial(void *a_pRegMaterial) __asm__("fn_7F2B3224");
+    // OpenBarnyard's is static; here the callers pass the order table in r3
+    // (ASysMaterialHAL::SetOrderTable), and the function reads only r4.
+    void DeregisterMaterial(void *a_pRegMaterial) __asm__("fn_7F2B3224");
 
     TUINT8 m_aUnk00[0x14]; // 0x0: the priority-list node and material list
 };
