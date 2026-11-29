@@ -1850,10 +1850,12 @@ game/Unk7F17A2F4.cpp:
 	.ctors      start:0x7F314DF0 end:0x7F314DF4
 	.dtors      start:0x7F3156D0 end:0x7F3156D4
 
-game/Unk7F17AE9C.cpp:
+game/AProjectileDebris.cpp:
 	.vmtext     start:0x7F17AE9C end:0x7F17BA28
 	.ctors      start:0x7F314DF4 end:0x7F314DF8
 	.dtors      start:0x7F3156D4 end:0x7F3156D8
+	.rodata     start:0x8008B0D0 end:0x8008B1E8
+	.bss        start:0x8012B7B0 end:0x8012B7E0
 
 game/Unk7F17BA28.cpp:
 	.vmtext     start:0x7F17BA28 end:0x7F17DB40

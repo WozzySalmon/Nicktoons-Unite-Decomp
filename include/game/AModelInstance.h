@@ -65,6 +65,8 @@ public:
     void Unk7F05BD54(const TVector4 &a_rVec, const TVector4 &a_rDir) __asm__("fn_7F05BD54");
     void Unk7F05D2F0(const TVector4 &a_rVec) __asm__("fn_7F05D2F0");
     void Unk7F05C010(TINT a_iUnk) __asm__("fn_7F05C010");
+    // Applies a vector to the model's FX state (AProjectileDebris).
+    void Unk7F05BF78(const TVector4 &a_rVec) __asm__("fn_7F05BF78");
     void Unk7F05D0AC() __asm__("fn_7F05D0AC");
     // Sets the owner's transform from a matrix built with a_rMatrix.
     // fn_7F05BBAC reads the named-animation chain through this object's

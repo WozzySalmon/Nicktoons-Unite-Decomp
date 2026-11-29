@@ -6344,3 +6344,39 @@ behaviour for a target and pushes a sequence near it on task 0x1B.
     no function in this unit keeps an `__asm__` label. The four zero bytes
     after "bad_alloc" come from AShieldDanny::UnkStripped, an inline member
     returning "".
+- `game/AProjectileDebris.cpp` (was `game/Unk7F17AE9C.cpp`) has its real source
+  but stays NonMatching. The class, its data ranges, the registration
+  functions, `Unk05`, `Unk07` and the static initialiser match.
+- The 0x70-byte class derives from `AProjectile`: a counted model instance at
+  0x44 (`TRef<AModelInstance>`), an alive flag at 0x48, a bounce count at
+  0x4C, a vector at 0x50 and spin and fade floats at 0x60-0x6C. The two
+  address-named members start a particle model from a pooled/string name and
+  a position; `Unk03` ray casts from the projectile's position along its
+  velocity, bounces twice, spins the model and fades it. The update's vtable
+  call at +0x38 is the class's own `Unk07` override (which calls `Unk06`), as
+  in `AProjectileRemedy`.
+- Built against main's shared headers: `AModelInstance::m_vUnk20`, its
+  `Unk7F05BBDC(const TMatrix44 &)` and main's `TUnk801958E8` declarations are
+  used as they are. Only two missing declarations were added to those
+  headers: `AModelInstance::Unk7F05BF78` (`fn_7F05BF78`) and
+  `TUnk801958E8::Unk7F063D0C`. The old free `Unk7F05BBDC` helper was removed;
+  the matrix write-back is now a call on the model. The ray cast uses
+  `TUnk801958E8::ms_pSingleton`.
+- The four zero bytes right after "bad_alloc" come from a stripped inline
+  member returning `""` (`UnkStripped1`), and the -1.0f after Unk05's
+  constants comes from `UnkStripped2`; both are `TSTRIPPED` static members of
+  the class. The static initialiser's `_GLOBAL_.I/.D` names therefore use
+  the first global symbol of the file (`UnkStripped1__17AProjectileDebris`),
+  recorded in link.json's renames. The rest of `.rodata` is plain literals.
+- Using `TRef<AModelInstance> m_pUnk44` and `m_pUnk44 = TNULL` removes the old
+  hand-written reference counting. It also changes the code: the inlined
+  `TRef` deletion of the model emits an extra `addi r3,r3,0xb8` before the
+  virtual destructor call in the model's base-at-0xB8 layout (a known open
+  problem in `AModelInstance`; no view class was used). That accounts for the
+  differences in `Unk7F17AFBC`, `Unk7F17B148`, the destructor and `Unk06`.
+  The constructor differs in two store orders because `TRef`'s default
+  constructor stores 0 at 0x44 before the other members. `Unk03` has
+  register/scheduling differences in the copy of `m_vUnk20` and the ray-cast
+  arguments. Permuting the constructor/Unk05 assignments and removing an
+  accidental duplicate `AProjectile::Unk03` call kept the parts that do
+  match.

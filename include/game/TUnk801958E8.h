@@ -22,6 +22,10 @@ public:
     // The search APropTransporter::Unk7F13A280 uses before its slot-14 call.
     TINT Unk7F062DA0(const TVector4 &a_rcUnk, void *a_pUnk, void *a_pUnk2,
                      void *a_pUnk3, TINT a_iUnk, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F062DA0");
+    // The shorter ray cast AProjectileDebris uses (fn_7F063D0C).
+    TINT Unk7F063D0C(const TVector4 &a_rStart, const TVector4 &a_rDirection,
+                     TFLOAT &a_rDistance, void *a_pFilter, void *a_pCallback,
+                     TINT a_iFlags, TINT a_iMask, TINT a_iUnk) __asm__("fn_7F063D0C");
 
     static TUnk801958E8 *ms_pSingleton __asm__("lbl_801958E8");
 };

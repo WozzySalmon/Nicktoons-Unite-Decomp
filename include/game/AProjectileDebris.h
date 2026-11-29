@@ -1,0 +1,43 @@
+#ifndef GAME_APROJECTILEDEBRIS_H
+#define GAME_APROJECTILEDEBRIS_H
+
+#include "game/AProjectile.h"
+#include "game/AModelInstance.h"
+#include "game/ANTWorldEntity.h"
+#include "toshi/TRef.h"
+
+// A 0x70-byte, 16-aligned projectile that throws itself along a vector,
+// bounces off surfaces and spins the model instance it draws with. The code
+// is in src/game/AProjectileDebris.cpp. The two functions with address names
+// set the model from a position and a particle effect name.
+class AProjectileDebris : public AProjectile {
+    TDECLARE_CLASS();
+    // Stand-ins for inline members removed by the original linker; their
+    // constants remain in this unit's .rodata (TSTRIPPED, Defines.h).
+    static const TCHAR *UnkStripped1() TSTRIPPED;
+    static TFLOAT UnkStripped2() TSTRIPPED;
+
+public:
+    AProjectileDebris();
+    virtual ~AProjectileDebris();
+
+    virtual void Unk03(TFLOAT a_fDeltaTime);
+    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Unk06();
+    virtual void Unk07();
+
+    void Unk7F17AFBC(const TString8 &a_rName, const TVector4 &a_rVec, const TVector4 &a_rDir);
+    void Unk7F17B148(TINT a_iMaterial, const TVector4 &a_rVec);
+
+    ANTWorldEntity *m_pUnk40;     // 0x40: the entity the debris was thrown by
+    TRef<AModelInstance> m_pUnk44; // 0x44: its counted model instance
+    TINT m_iUnk48;                // 0x48: 1 while the debris is alive
+    TINT m_iUnk4C;                // 0x4C: bounce count
+    TVector4 m_vUnk50;            // 0x50
+    TFLOAT m_fUnk60;              // 0x60: model spin
+    TFLOAT m_fUnk64;              // 0x64
+    TFLOAT m_fUnk68;              // 0x68
+    TFLOAT m_fUnk6C;              // 0x6C: model fade, clamped to [0, 1]
+};
+
+#endif
