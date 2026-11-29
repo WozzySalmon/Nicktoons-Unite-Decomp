@@ -9,7 +9,11 @@ class TUnk7F039648;
 // so far.
 class TUnk8019599CInner {
 public:
-    TUINT8 m_aUnk00[0x68]; // 0x0
+    TUINT8 m_aUnk00[0x10]; // 0x0
+    TFLOAT m_fUnk10;       // 0x10
+    TFLOAT m_fUnk14;       // 0x14
+    TFLOAT m_fUnk18;       // 0x18
+    TUINT8 m_aUnk1C[0x4C]; // 0x1C
     TFLOAT m_fUnk68;       // 0x68
     TUINT8 m_aUnk6C[0xD0]; // 0x6C
     TFLOAT m_fUnk13C;      // 0x13C
@@ -22,7 +26,8 @@ class TUnk8019599C {
 public:
     TUINT8 m_aUnk00[0x34];       // 0x0
     TUnk8019599CInner *m_pUnk34; // 0x34
-    TUINT8 m_aUnk38[0x14];       // 0x38
+    TUINT8 m_aUnk38[0x10];       // 0x38
+    TUnk8019599CInner *m_pUnk48; // 0x48
     TUnk7F039648 *m_pUnk4C;      // 0x4C: its eight floats at 0..0x1C are set by another unit
 
     static TUnk8019599C *ms_pSingleton __asm__("lbl_8019599C");

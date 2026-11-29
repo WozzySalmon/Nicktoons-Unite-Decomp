@@ -2467,3 +2467,32 @@ overlay set through `fn_7F011158`). Found:
   - `TRenderName.h` supplies the two strings after `bad_alloc`; all three
     vtables then start at the original offsets. The destructor calls
     `_._12APropTrigger`, renamed from `fn_7F153AD4` with `tools/rename.py`.
+- `game/ATimmyBehaviour.cpp` (was `game/Unk7F0B5D84.cpp`) is linked. Its
+  `ATimmyBehaviour` is an `APlayerBehaviour` (0x1110 bytes, alignment 16),
+  which derives from the shared `AAIBehaviour`/`ANTEntityComponent` hierarchy.
+  `include/game/APlayerBehaviour.h` was written from
+  `tools/vtdecl.py lbl_8005B150 lbl_800977B0 include/game/ANTEntityComponent.h
+  include/game/AAIBehaviour.h`; `include/game/ATimmyBehaviour.h` from
+  `tools/vtdecl.py _vt.15ATimmyBehaviour lbl_8005B150 ...` — the class only
+  overrides slots 12 (`Unk7F1B7740`) and 25 (`Unk7F1B7F64`). Slot 12 stores a
+  random 0.1..0.25 value at 0x18 when its second argument is 2 and a non-null
+  third argument is given, and calls the APlayerBehaviour version in every
+  other case (twice when the argument is not 2). Slot 25 returns 1 and two
+  floats from the `*0x48` singleton for the values 0/2/3 of
+  `((ANTCharEntity *)m_pUnk0C)->m_iUnk174` (the owner entity), otherwise the AAIBehaviour slot-25
+  implementation (`fn_7F1B7F64`).
+- Types shown by this code and fixed in the shared `include/game/AAIBehaviour.h`:
+  slot 12 takes `(TINT, void *)` (the override and both parent versions pass
+  two arguments; `fn_7F1B7740` tests the second), slot 25 takes
+  `(TFLOAT *, TFLOAT *)` and returns `TBOOL` (`fn_7F1B7F64` stores through r4
+  and r5 and sets r3 to 1). Its 0x18 data is now a named `m_fUnk18` float,
+  with the rest of the 0xE0-byte object still in `m_aUnk1C`; APlayerBehaviour's
+  `m_pUnk0C` is the object at 0xC that slot 25 reads.
+- Matching notes: slot 12 needed an explicit `else` block for the parent call —
+  without it GCC cross-jumped the two identical tails and dropped the original's
+  `b` after the float store; a `goto` kept the branch but changed the register
+  allocation. The four zero bytes before its 0.1f constant are an empty string
+  in the original's .rodata, not a float: including `game/AActorCarl.h` writes
+  the same `""` from an inline member function (the class that had it is
+  unknown). The vtable has GCC's trailing zero slot and the TClass arguments
+  are 0x10000/16.

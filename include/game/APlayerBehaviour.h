@@ -1,0 +1,43 @@
+#ifndef GAME_APLAYERBEHAVIOUR_H
+#define GAME_APLAYERBEHAVIOUR_H
+
+#include "game/AAIBehaviour.h"
+#include "game/ANTCharEntity.h"
+
+// The base of the player behaviours (0x1110 bytes), still an un-decompiled
+// unit (game/Unk7F0AFAF8.cpp). Its vtable is lbl_8005B150; the declarations
+// below are the slots that differ from AAIBehaviour (tools/vtdecl.py). Only
+// the members this unit reads are named.
+class APlayerBehaviour : public AAIBehaviour {
+    TDECLARE_CLASS();
+
+public:
+    APlayerBehaviour() __asm__("fn_7F0AFC6C");
+    virtual ~APlayerBehaviour();
+
+    virtual void SetUnk10(TINT a_iUnk) __asm__("fn_7F0B1FA8"); // slot 4
+    virtual void Unk8() __asm__("fn_7F0B1F48"); // slot 8
+    virtual void Unk9(TFLOAT a_fDeltaTime) __asm__("fn_7F0AFFE4"); // slot 9
+    virtual void Unk7F1B9C00() __asm__("fn_7F0AFDA0"); // slot 11
+    virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F0AFDBC"); // slot 12
+    virtual void Unk7F1B7760() __asm__("fn_7F0AFFA8"); // slot 14
+    virtual void Unk7F1B79E8() __asm__("fn_7F0B1D4C"); // slot 20
+    virtual void Unk7F1B833C() __asm__("fn_7F0B0434"); // slot 27
+    virtual void Unk7F1B9C14() __asm__("fn_7F0B0F68"); // slot 29
+    virtual void Unk7F1B9C20() __asm__("fn_7F0B0554"); // slot 33
+    virtual void Unk7F1B88AC() __asm__("fn_7F0B06C4"); // slot 35
+    virtual void Unk7F1B8028() __asm__("fn_7F0B0060"); // slot 36
+    virtual void Unk7F1B9C64() __asm__("fn_7F0B0CE4"); // slot 40
+    virtual void Unk7F1B9C6C() __asm__("fn_7F0B0D50"); // slot 41
+    virtual void Unk7F1B91EC() __asm__("fn_7F0B0284"); // slot 42
+    virtual void Unk7F1B9C38() __asm__("fn_7F0AFB60"); // slot 43
+    virtual void Unk7F1B9C44() __asm__("fn_7F0B0E18"); // slot 44
+    virtual void Unk7F1B9C50() __asm__("fn_7F0B1E7C"); // slot 45
+    virtual void Unk7F0B0E4C() __asm__("fn_7F0B0E4C"); // slot 47
+    virtual void Unk7F0B0F9C() __asm__("fn_7F0B0F9C"); // slot 48
+    virtual void Unk7F0B10DC() __asm__("fn_7F0B10DC"); // slot 49
+
+    TUINT8 m_aUnkE0[0x1110 - 0xE0]; // 0xE0..0x110F
+};
+
+#endif

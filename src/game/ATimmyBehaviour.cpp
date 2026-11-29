@@ -1,0 +1,53 @@
+// Unit 0x7F0B5D84-0x7F0B6108 (was game/Unk7F0B5D84.cpp): ATimmyBehaviour
+// (include/game/ATimmyBehaviour.h).
+
+#include <new>
+#include "game/APlayerBehaviour.h"
+// Nothing here uses it, but the original's .rodata has an empty string after
+// "bad_alloc" and before the floats: the string of an inline member function
+// whose class is unknown. AActorCarl.h's inline UnkStripped writes that string
+// and nothing else in this unit.
+#include "game/AActorCarl.h"
+#include "game/ARandom.h"
+#include "game/ATimmyBehaviour.h"
+#include "game/TUnk8019599C.h"
+
+TDEFINE_CLASS(ATimmyBehaviour, APlayerBehaviour, 0x10000, 16);
+
+ATimmyBehaviour::ATimmyBehaviour() {}
+
+ATimmyBehaviour::~ATimmyBehaviour() {}
+
+void ATimmyBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
+{
+    if (a_pUnk != TNULL) {
+        if (a_iUnk == 2) {
+            TFLOAT fMin = 0.1f;
+            TFLOAT fMax = 0.25f;
+            m_fUnk18 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
+        } else {
+            APlayerBehaviour::Unk7F1B7740(a_iUnk, a_pUnk);
+        }
+    }
+    APlayerBehaviour::Unk7F1B7740(a_iUnk, a_pUnk);
+}
+
+TBOOL ATimmyBehaviour::Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2)
+{
+    switch (((ANTCharEntity *)m_pUnk0C)->m_iUnk174) {
+    case 0:
+        *a_pf1 = 0.0f;
+        *a_pf2 = TUnk8019599C::ms_pSingleton->m_pUnk48->m_fUnk10;
+        return TTRUE;
+    case 2:
+        *a_pf1 = 0.0f;
+        *a_pf2 = TUnk8019599C::ms_pSingleton->m_pUnk48->m_fUnk18;
+        return TTRUE;
+    case 3:
+        *a_pf1 = 0.0f;
+        *a_pf2 = TUnk8019599C::ms_pSingleton->m_pUnk48->m_fUnk14;
+        return TTRUE;
+    default:
+        return AAIBehaviour::Unk7F1B7F64(a_pf1, a_pf2);
+    }
+}

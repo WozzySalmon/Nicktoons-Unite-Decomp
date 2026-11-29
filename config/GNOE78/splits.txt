@@ -671,10 +671,12 @@ game/Unk7F0B56B0.cpp:
 	.ctors      start:0x7F314ADC end:0x7F314AE0
 	.dtors      start:0x7F3153C0 end:0x7F3153C4
 
-game/Unk7F0B5D84.cpp:
+game/ATimmyBehaviour.cpp:
 	.vmtext     start:0x7F0B5D84 end:0x7F0B6108
 	.ctors      start:0x7F314AE0 end:0x7F314AE4
 	.dtors      start:0x7F3153C4 end:0x7F3153C8
+	.rodata     start:0x8005B910 end:0x8005BAE0
+	.bss        start:0x80127ACC end:0x80127AFC
 
 game/AActorComponent.cpp:
 	.vmtext     start:0x7F0B6108 end:0x7F0B6614

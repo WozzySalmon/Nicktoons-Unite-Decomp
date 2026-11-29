@@ -21,7 +21,10 @@ public:
     virtual void Unk9(TFLOAT a_fDeltaTime) __asm__("fn_7F1B762C"); // slot 9
 
     virtual void Unk7F1B9C00() __asm__("fn_7F1B9C00"); // slot 11
-    virtual void Unk7F1B7740() __asm__("fn_7F1B7740"); // slot 12
+    // The arguments are shown by ATimmyBehaviour's slot-12 override: its
+    // call to the APlayerBehaviour version passes both, and fn_7F1B7740
+    // tests the second one.
+    virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F1B7740"); // slot 12
     virtual void Unk7F1B7758() __asm__("fn_7F1B7758"); // slot 13
     virtual void Unk7F1B7760() __asm__("fn_7F1B7760"); // slot 14
     virtual void Unk7F1B9C04() __asm__("fn_7F1B9C04"); // slot 15
@@ -34,7 +37,9 @@ public:
     virtual void Unk7F1B9280() __asm__("fn_7F1B9280"); // slot 22
     virtual void Unk7F1B7DA0() __asm__("fn_7F1B7DA0"); // slot 23
     virtual void Unk7F1B97F0() __asm__("fn_7F1B97F0"); // slot 24
-    virtual void Unk7F1B7F64() __asm__("fn_7F1B7F64"); // slot 25
+    // ATimmyBehaviour's slot-25 override gives this slot's arguments and
+    // return value; fn_7F1B7F64 itself stores through r4 and r5 and returns 1.
+    virtual TBOOL Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2) __asm__("fn_7F1B7F64"); // slot 25
     virtual void Unk7F1B7F84() __asm__("fn_7F1B7F84"); // slot 26
     virtual void Unk7F1B833C() __asm__("fn_7F1B833C"); // slot 27
     virtual void Unk7F1B9350() __asm__("fn_7F1B9350"); // slot 28
@@ -57,7 +62,8 @@ public:
     virtual void Unk7F1B9C50() __asm__("fn_7F1B9C50"); // slot 45
     virtual void Unk7F1B9C5C() __asm__("fn_7F1B9C5C"); // slot 46
 
-    TUINT8 m_aUnk18[0xE0 - 0x18]; // 0x18..0xDF
+    TFLOAT m_fUnk18; // 0x18: set by ATimmyBehaviour's slot-12 override
+    TUINT8 m_aUnk1C[0xE0 - 0x1C]; // 0x1C..0xDF
 };
 
 #endif
