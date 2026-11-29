@@ -27,7 +27,7 @@ public:
     // fn_7F0B0554 tests r4/r5 and returns TBOOL, as AAIBehaviour's slot 33
     // does in ADoodleBobBehaviour.
     virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F0B0554"); // slot 33
-    virtual void Unk7F1B88AC() __asm__("fn_7F0B06C4"); // slot 35
+    virtual void Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk) __asm__("fn_7F0B06C4"); // slot 35
     virtual void Unk7F1B8028() __asm__("fn_7F0B0060"); // slot 36
     virtual void Unk7F1B9C64() __asm__("fn_7F0B0CE4"); // slot 40
     virtual void Unk7F1B9C6C() __asm__("fn_7F0B0D50"); // slot 41

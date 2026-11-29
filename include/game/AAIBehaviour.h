@@ -3,6 +3,7 @@
 
 #include "game/ANTEntityComponent.h"
 #include "toshi/T2DList.h"
+#include "toshi/TVector4.h"
 
 // The base of the AI behaviours (0xE0 bytes), an entity component. Its unit,
 // game/Unk7F1B73E4.cpp, is not decompiled yet; its constructor is
@@ -56,7 +57,11 @@ public:
     // Its own code, fn_7F1B9C28, is `li r3,0; blr`; AJimmyBehaviour's
     // override returns 0 too, so this slot has a TBOOL return value.
     virtual TBOOL Unk7F1B9C28() __asm__("fn_7F1B9C28"); // slot 34
-    virtual void Unk7F1B88AC() __asm__("fn_7F1B88AC"); // slot 35
+    // Slot 35: a_pSender is an object (APlayerBehaviour tests it for
+    // ANTCharEntity), a_iId an event id (the overrides test it with
+    // fn_7F07768C or fn_7F077700), and AEnemyBehaviour reads a vector from
+    // the third argument.
+    virtual void Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk) __asm__("fn_7F1B88AC"); // slot 35
     virtual void Unk7F1B8028() __asm__("fn_7F1B8028"); // slot 36
     virtual void Unk7F1B9C30() __asm__("fn_7F1B9C30"); // slot 37
     virtual void Unk7F1B8A80() __asm__("fn_7F1B8A80"); // slot 38
