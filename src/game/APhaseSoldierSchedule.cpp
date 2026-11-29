@@ -1,0 +1,166 @@
+// Unit 0x7F0EDE60-0x7F0EE484 (was game/Unk7F0EDE60.cpp):
+// APhaseSoldierSchedule (include/game/APhaseSoldierSchedule.h).
+
+#include <new>
+// Nothing here uses it, but the original's .rodata has its strings after
+// "bad_alloc", so the file includes the header that emits them.
+#include "toshi/TRenderName.h"
+#include "game/APhaseSoldierSchedule.h"
+#include "game/APhaseSoldier.h"
+#include "game/TUnk7F1C27E4.h"
+#include "game/TUnk7F0EDF34.h"
+#include "toshi/TVector4.h"
+
+// Globals built by other units.
+extern void *lbl_80195B64;
+extern void Unk7F0EDA38(TVector4 *a_pOut, TUnk7F0EDF34 *a_pUnk) __asm__("fn_7F0EDA38");
+extern void Unk7F1BCC7C(void *a_pUnk, TINT a_iUnk) __asm__("fn_7F1BCC7C");
+extern TUnk7F1C27E4Table<4> g_oUnk80129028;
+
+// The task tables, in the original's .rodata order. These are definitions:
+// GCC writes them before the strings of InitialiseClass.
+extern const TUnk7F1C2378Pair s_aPhaseSoldierSummonTasks[8] = {
+    {0x65, 0.0f}, {0x67, 1.82f}, {0x68, 0.0f}, {0x21, 0.0f},
+    {0x64, 0.0f}, {0x69, 1.3f}, {0x6A, 2.0f}, {0x6B, 1.27f},
+};
+extern const TUnk7F1C2378Pair s_aPhaseSoldierTeleportTasks[3] = {
+    {0x65, 0.0f}, {0x67, 1.82f}, {0x68, 0.0f},
+};
+extern const TUnk7F1C2378Pair s_aPhaseSoldierStrikeTasks[2] = {
+    {0x1B, 0.0f}, {0x5, 2.0f},
+};
+extern const TUnk7F1C2378Pair s_aPhaseSoldierThirdTasks[3] = {
+    {0x1A, 5.0f}, {0x21, 0.0f}, {0x66, 0.67f},
+};
+// Named objects holding the three schedule names, so GCC loads each with
+// one lis/addi pair and reuses the register for the fourth schedule.
+// The int table after the vtable and the class name.
+static const TINT s_aiUnkTasksPS[11] = {
+    4, 0x16, 0x17, 0x10, 9, 0xA, 0xB, 5, 6, 7, 0,
+};
+
+TClass *APhaseSoldierSchedule::GetClass() const { return &ms_oClass; }
+TObject *APhaseSoldierSchedule::CreateTObject() { return new APhaseSoldierSchedule(); }
+TObject *APhaseSoldierSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APhaseSoldierSchedule(); }
+
+APhaseSoldierSchedule::APhaseSoldierSchedule()
+{
+    Unk7F1C17FC(1, s_aiUnkTasksPS, 10);
+    Unk7F0C591C(s_aiUnkTasksPS);
+}
+
+APhaseSoldier *APhaseSoldierSchedule::Unk7F0EDF28()
+{
+    return (APhaseSoldier *)((TUINT8 *)m_pUnk0C - 0x10);
+}
+
+TUnk7F0EDF34 *APhaseSoldierSchedule::Unk7F0EDF34()
+{
+    return (TUnk7F0EDF34 *)m_pUnk20;
+}
+
+void APhaseSoldierSchedule::InitialiseClass()
+{
+    const void *pList = s_aiUnkTasksPS;
+    g_oUnk80129028.m_iUnk0 = 0x45;
+    const char *pName = "PSOLDIERSCHEDULE_Summon";
+    g_oUnk80129028.Get(0x45)->Unk7F1C27E4(0x45, s_aPhaseSoldierSummonTasks, 8, pList, 10, pName);
+    g_oUnk80129028.Get(0x46)->Unk7F1C27E4(0x46, s_aPhaseSoldierTeleportTasks, 3, pList, 10, "PSOLDIERSCHEDULE_Teleport");
+    g_oUnk80129028.Get(0x47)->Unk7F1C27E4(0x47, s_aPhaseSoldierThirdTasks, 3, pList, 10, "PSOLDIERSCHEDULE_Strike");
+    g_oUnk80129028.Get(0x48)->Unk7F1C27E4(0x48, s_aPhaseSoldierStrikeTasks, 2, pList, 10, pName);
+}
+
+void APhaseSoldierSchedule::DeinitialiseClass() {}
+
+TBOOL APhaseSoldierSchedule::Unk7F1C0EC0(TINT a_iUnk)
+{
+    m_pUnk18->m_fUnkC = 0.0f;
+    switch (a_iUnk) {
+    case 0x68: {
+        TVector4 vec;
+        Unk7F0EDA38(&vec, Unk7F0EDF34());
+        TVector4 *pVec = &vec;
+        if (TVector4::VEC_ZERO.IsEqual(*pVec) != 1) {
+            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084118(*pVec);
+            Unk7F0EDF34()->Unk50(0);
+            Unk7F1BCC7C(m_pUnk24, 1);
+            return 1;
+        }
+        return 0;
+    }
+    case 0x64:
+        if (Unk7F0EDF28()->m_iUnk408 != 3)
+            Unk7F0EDF28()->Unk7F0EC950(3);
+        return 1;
+    case 0x65:
+        if (Unk7F0EDF28()->m_iUnk408 != 0)
+            Unk7F0EDF28()->Unk7F0EC950(0);
+        return 1;
+    case 0x66:
+    case 0x67:
+    case 0x6B:
+    case 0x10:
+        ((TUnk7F0EDF34 *)m_pUnk20)->Unk33(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1);
+        return 1;
+    default:
+        return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
+    }
+}
+
+void APhaseSoldierSchedule::Unk7F1C0358(TINT a_iUnk)
+{
+    switch (a_iUnk) {
+    case 0x66:
+    case 0x67:
+    case 0x69:
+    case 0x6A:
+    case 0x6B:
+    case 0x10:
+        if (Unk7F0C7660() != 0) {
+            Unk7F1C0C58(a_iUnk, 0);
+            return;
+        }
+        return;
+    case 0x68: {
+        TUnk7F0EDF34 *pUnk = Unk7F0EDF34();
+        if (pUnk->Unk7F0EDBB4() == 0 && Unk7F0EDF34()->m_iUnk130 <= *(TINT *)*(void **)((char *)lbl_80195B64 + 4)) {
+            Unk7F1C0B78(0x68, 0);
+            return;
+        }
+        Unk7F1C0C58(a_iUnk, 0);
+        return;
+    }
+    case 0x64:
+    case 0x65:
+        Unk7F1C0C58(a_iUnk, 0);
+        return;
+    default:
+        AEnemySchedule::Unk7F1C0358(a_iUnk);
+        return;
+    }
+}
+
+void *APhaseSoldierSchedule::Unk7F1C1D6C(TINT a_iUnk)
+{
+    TBOOL bInRange = 0;
+    if (a_iUnk >= g_oUnk80129028.m_iUnk0)
+        bInRange = (a_iUnk < g_oUnk80129028.m_iUnk0 + 4);
+    if (bInRange)
+        return g_oUnk80129028.Get(a_iUnk);
+    return AEnemySchedule::Unk7F1C1D6C(a_iUnk);
+}
+
+TFLOAT APhaseSoldierSchedule::StrippedConstant()
+{
+    static const TFLOAT s_fNegOne[1] = {-1.0f};
+    return s_fNegOne[0];
+}
+
+TClass APhaseSoldierSchedule::ms_oClass("APhaseSoldierSchedule", &AEnemySchedule::ms_oClass,
+                                        APhaseSoldierSchedule::CreateTObject,
+                                        APhaseSoldierSchedule::CreateTObjectInPlace,
+                                        APhaseSoldierSchedule::InitialiseClass,
+                                        APhaseSoldierSchedule::DeinitialiseClass,
+                                        0x10000, sizeof(APhaseSoldierSchedule), 4);
+
+TUnk7F1C27E4Table<4> g_oUnk80129028;

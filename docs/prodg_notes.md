@@ -4792,3 +4792,47 @@ vtable, and a TPString8Static holds "L13_CS2".
   - Main's slot 14 declaration has a second `TBOOL` argument. Copying it into the override and passing it to the base adds an `li r5,0` that the original does not have; ignoring the argument removes the extra instruction but does not follow main's signature. The original's base call leaves r5 as it arrived, which a two-argument declaration cannot express.
   - Slot 17's original reads `f1`, but main's shared declaration has only `(TINT)`. Adding the float to the shared slot would need new definitions in `AGiantClamSchedule.cpp`, `ABikiniBottomRebelSchedule.cpp` and `AJellyFishHarvesterSchedule.cpp` (all Matching), which this unit may not edit; keeping one declaration therefore leaves slot 17 unmatched.
   - `TClass` version `0x10000`, size `0x40`, alignment 4. The three ints after the class-name string (`0x79, 0x78, 7`) are the constructor's task list.
+- `game/APhaseSoldierSchedule.cpp` (was `game/Unk7F0EDE60.cpp`) has its real
+  source but stays NonMatching: slot 16 (`Unk7F1C0EC0`, 102 vs 102, 88 differ)
+  and slot 17 (`Unk7F1C0358`, 65 vs 67, 32 differ) do not match. All other
+  functions, the static initialiser, both `_GLOBAL_.I/.D` wrappers, the
+  vtable, the class name and the unit's data match. The class is a 0x58-byte
+  AEnemySchedule; InitialiseClass registers ids 0x45-0x48 ("Summon",
+  "Teleport", "Strike", "Summon") in the table at 0x80129028; slot 16 handles
+  0x64/0x65/0x68/0x10 (and 0x66/0x67/0x6B), slot 17 the same ids, and slot 11
+  looks up the record. Slot 23 returns 0.7f; the destructor is the implicit
+  one that stores AEnemySchedule's vtable and calls AAISchedule's destructor.
+  - The original loads 0.0f into the task object's float at 0xC (the asm
+    points at `lbl_80069BD0`, whose first word is 0.0f). The -1.0f four bytes
+    later is unused: a `TSTRIPPED` static member defined before `ms_oClass`
+    emits it, which is what puts the vtable at 0x80069BD8.
+  - The three schedule names are plain string literals; InitialiseClass
+    keeps "PSOLDIERSCHEDULE_Summon" in a local because the original loads
+    its address once for schedules 0x45 and 0x48. The task tables are
+    prefixed (`s_aPhaseSoldier...Tasks`): AFleabotBossSchedule has its own
+    global `s_aSummonTasks`. The first global is the task array, so the
+    static initialiser is `_GLOBAL_.I/.D.s_aPhaseSoldierSummonTasks`.
+  - Slot 16's only systematic mismatch is the original's `mr r5,r4` at entry:
+    the original switches on r5 while this source leaves the id in r4. Every
+    case block then aligns one instruction early. Adding locals, changing
+    case order, using goto tails, switching on a cast or a copy and trying
+    all installed ProDG versions did not produce that copy.
+  - Slot 17 now uses natural switch/break control flow with no goto. It needs
+    explicit cases 0x64/0x65 (direct slot-15 call) and 0x69/0x6A (slot-18
+    check) for the original's comparison tree. It still differs by one
+    `li r5,0` for the call through schedule slot 14 (the original leaves r5
+    untouched there) and by the position of the shared return blocks.
+  - All functions defined in this unit now use C++ names; the original
+    `fn_7F...` names were renamed in symbols.txt and link.json. Only calls to
+    other units keep `__asm__` labels, including `Unk7F0EDBB4`, which is a
+    member of the 0x20 object. The duplicate local TUnk7F1C2810 header was
+    removed: main's TUnk7F1C27E4.h definition is used (its `m_pUnk4` is the
+    flag this unit tests). Main's AAISchedule.h gained `m_iUnk24` at 0x24.
+  - The `.rodata` range starts at the `bad_alloc` string, 0x80069AB8, not at
+    0x80069ABC; the label that crossed that start was split by link_unit.py.
+  - Tool notes: `tools/link_unit.py` announces that it moves the source file
+    but does not move it; the file was moved by hand. Its re-run needs the
+    original unit name in "unit" to accept a changed range. `tools/fncmp.py
+    -v all` crashes because build/compilers/ProDG/3.9.3 is absent, and an
+    unqualified local name needs `UNIT:NAME` while a stale asm file from the
+    old unit name is present.

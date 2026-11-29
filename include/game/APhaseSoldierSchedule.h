@@ -1,0 +1,32 @@
+#ifndef GAME_APHASESOLDIERSCHEDULE_H
+#define GAME_APHASESOLDIERSCHEDULE_H
+
+#include "game/AEnemySchedule.h"
+
+// The phase soldier's enemy schedule (0x58 bytes). InitialiseClass registers
+// the schedules 0x45-0x48 ("Summon", "Teleport", "Strike", "Summon") in the
+// table at 0x80129028. The code is in src/game/APhaseSoldierSchedule.cpp.
+class APhaseSoldierSchedule : public AEnemySchedule {
+    TDECLARE_CLASS();
+
+public:
+    APhaseSoldierSchedule();
+
+    // Non-virtual helpers, before the static initialiser.
+    class APhaseSoldier *Unk7F0EDF28();
+    class TUnk7F0EDF34 *Unk7F0EDF34();
+
+    virtual void *Unk7F1C1D6C(TINT a_iUnk); // slot 11
+    virtual TBOOL Unk7F1C0EC0(TINT a_iUnk); // slot 16
+    virtual void Unk7F1C0358(TINT a_iUnk);  // slot 17
+
+    // Written out of line after the static initialiser.
+    virtual TFLOAT Unk7F0C7630(); // slot 23
+
+    // Stand-in for an inline member the original linker removed.
+    static TSTRIPPED TFLOAT StrippedConstant();
+};
+
+inline TFLOAT APhaseSoldierSchedule::Unk7F0C7630() { return 0.7f; }
+
+#endif

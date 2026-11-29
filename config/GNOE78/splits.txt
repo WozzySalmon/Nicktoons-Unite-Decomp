@@ -980,10 +980,12 @@ game/Unk7F0ED2B0.cpp:
 	.ctors      start:0x7F314BA8 end:0x7F314BAC
 	.dtors      start:0x7F31548C end:0x7F315490
 
-game/Unk7F0EDE60.cpp:
+game/APhaseSoldierSchedule.cpp:
 	.vmtext     start:0x7F0EDE60 end:0x7F0EE484
 	.ctors      start:0x7F314BAC end:0x7F314BB0
 	.dtors      start:0x7F315490 end:0x7F315494
+	.rodata     start:0x80069AB8 end:0x80069D00
+	.bss        start:0x80128FF8 end:0x8012907C
 
 game/Unk7F0EE484.cpp:
 	.vmtext     start:0x7F0EE484 end:0x7F0F16A4
