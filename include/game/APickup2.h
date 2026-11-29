@@ -1,0 +1,42 @@
+#ifndef GAME_APICKUP2_H
+#define GAME_APICKUP2_H
+
+#include "game/AWorldPropStatic.h"
+
+class TString8;
+
+// The base of the pickups (0x180 bytes; APickupSolid and APickupSphere derive
+// from it). Its unit, game/Unk7F142168.cpp, is not decompiled yet; its
+// constructor is fn_7F14218C and its destructor fn_7F14233C. Its main vtable
+// is lbl_8007C168: the slots below are the ones whose function differs from
+// AWorldPropStatic's (tools/vtdecl.py wrote them), then its new slots, 72-79
+// (73 is pure). lbl_8007C148 is its table for TUnk7F13ED24.
+class APickup2 : public AWorldPropStatic {
+    TDECLARE_CLASS();
+
+public:
+    // a_iUnk160 is stored at 0x160 and a_fUnk110 at 0x110; a_rName is passed
+    // on, and a_iUnk is tested against 0 (APickupSolid passes 0).
+    APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT a_fUnk110) __asm__("fn_7F14218C");
+    virtual ~APickup2(); // slot 1
+
+    virtual void Unk7F082B5C() __asm__("fn_7F1424C8"); // slot 11
+    virtual void Unk7F084118() __asm__("fn_7F14288C"); // slot 14
+    virtual void Unk7F0836B8() __asm__("fn_7F142D38"); // slot 32
+    virtual void Unk7F0828CC() __asm__("fn_7F1423F0"); // slot 34
+    virtual void Unk7F084654() __asm__("fn_7F142440"); // slot 35
+    virtual void Unk7F082B04() __asm__("fn_7F142464"); // slot 66
+
+    virtual void Unk7F1428AC() __asm__("fn_7F1428AC"); // slot 72
+    virtual void Unk73() = 0; // slot 73: pure
+    virtual void Unk7F1429D8() __asm__("fn_7F1429D8"); // slot 74
+    virtual void Unk7F142F50() __asm__("fn_7F142F50"); // slot 75
+    virtual void Unk7F142F54() __asm__("fn_7F142F54"); // slot 76
+    virtual void Unk7F142384() __asm__("fn_7F142384"); // slot 77
+    virtual void Unk7F1423E4() __asm__("fn_7F1423E4"); // slot 78
+    virtual void Unk7F142E48() __asm__("fn_7F142E48"); // slot 79
+
+    TUINT8 m_aUnk110[0x180 - 0x110]; // 0x110..0x17F
+};
+
+#endif
