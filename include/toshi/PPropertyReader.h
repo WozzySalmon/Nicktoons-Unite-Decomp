@@ -11,6 +11,7 @@
 // yet: the functions keep their addresses' names.
 class PProperties;
 class PPropertyValueArray;
+class PPropertyWriter;
 class TVector4;
 
 // A property's value (OpenBarnyard's PPropertyValue): its type is a TClass.
@@ -47,6 +48,10 @@ public:
 
 class PProperties : public TObject {
 public:
+    // The constructor is out of line here (fn_7F285684). The destructor
+    // keeps its declaration: ProDG drops a `delete' call if an __asm__ label
+    // is put on a destructor.
+    PProperties() __asm__("fn_7F285684");
     virtual ~PProperties();
 
     // The named property's value if it has type a_pType, else TNULL. Two
@@ -84,12 +89,25 @@ public:
     // (AParticleAttractor::Create), leaving its fourth alone.
     TBOOL GetRequiredPropertyValue(TVector4 &a_rOut, const TPString8 &a_rcName) const
         __asm__("fn_7F2864AC");
+
+    // The class is 0x18 bytes in the game (its TClass version argument); only
+    // the list at 0x4..0xC is used by the code decompiled here.
+    TUINT8 m_aUnk[0x14];
 };
 
 class PPropertyReader {
 public:
     // Reads the properties of a block.
     PProperties *LoadPropertyBlock() __asm__("fn_7F288658");
+    // Reports a problem with the block (fn_7F28A350).
+    void Unk7F28A350(const TString8 &a_rMessage) __asm__("fn_7F28A350");
+};
+
+// The writer of a .gui file (OpenBarnyard's PPropertyWriter).
+class PPropertyWriter {
+public:
+    TBOOL PutBlockHeader(const TPString8 &a_rcName) __asm__("fn_7F28CEA8");
+    TBOOL PutPropertyBlock(const PProperties *a_pProperties) __asm__("fn_7F28CF34");
 };
 
 #endif

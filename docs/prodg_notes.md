@@ -1537,3 +1537,38 @@ overlay set through `fn_7F011158`). Found:
   has a destructor, so ProDG passes it by hidden pointer. They are members of
   an address-named list class because the element type's name is not in the
   game.
+- `toshi/TGUIStyleBlock.cpp` (was `game/Unk7F281CE0.cpp`) has its real source
+  but stays NonMatching: `fn_7F281DC8` (`Load`) differs in 4 instructions, all
+  in the warning string's argument setup. The original emits
+  `lis r4; li r5,0; addi r3,r1,8; addi r4,r4,lbl; bl TString8::TString8;
+   addi r4,r1,8; mr r3,r29; bl fn_7F28A350`; ProDG 3.7 emits the two `addi`s
+  and the last two setup instructions in the opposite order. Tried and all
+  gave the same 4 differences: named `TString8` local, temporary in the call,
+  explicit allocator argument, reader held in a pointer or a reference, and
+  the message passed by pointer. An explicit `s.~TString8()` gives the
+  original order but adds a second destructor call. The other 11 functions,
+  the `.rodata` and the `.bss` match; the unit is linked NonMatching so the
+  rest of the game still builds byte for byte.
+- The class is OpenBarnyard's `[style]` block: its constructor makes the
+  pooled string `"style"` with priority 2, `Load` checks that the
+  `TGUIDeserialisable::Create` result is a `TGUIStyle`, deserialises it and
+  adds it to the manager's style list (warning and failure otherwise), and
+  `Save` writes every style in that list. `fn_7F26495C` returns the address of
+  the list root's `m_pNext` field, so `Begin()` loads through it and `End()` is
+  that address minus 4. The warning method takes the reader as `this` (r3);
+  its name is unknown, so it is declared `PPropertyReader::Unk7F28A350`.
+- `PProperties` is 0x18 bytes (vtable pointer plus 0x14 bytes of padding;
+  `fn_7F285684` constructs it, `_._11PProperties`/`fn_7F285738` destroys it
+  with the in-charge flag). A plain local `PProperties` works once that
+  destructor has its own symbol: its constructor has the `__asm__("fn_7F285684")`
+  label while the destructor declaration stays unlabelled. Putting
+  `__asm__` on the destructor makes ProDG drop every `delete` call, including
+  ones in already matching units (it silently calls `TObject`'s destructor
+  and shortens those functions), so it must not be labelled. The `Save` loop
+  increments the iterator before the local block's destructor runs.
+- Adding an inline `GetName()` to `PPropertyBlock` makes ProDG emit an unused
+  out-of-line copy in `PPropertyBlock.cpp`, shifting that unit and every later
+  one by 8 bytes. `Save` uses the public `m_strName` member instead; no header
+  change is needed.
+- Tool issue: `tools/fncmp.py -v 3.9.3` reports a missing object because that
+  compiler exits with a licence error; `-v all` therefore stops early.
