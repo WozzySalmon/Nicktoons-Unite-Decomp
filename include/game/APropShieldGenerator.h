@@ -1,0 +1,65 @@
+#ifndef GAME_APROPSHIELDGENERATOR_H
+#define GAME_APROPSHIELDGENERATOR_H
+
+#include "game/AWorldPropAnimated.h"
+#include "game/AShield.h"
+#include "game/TUnk7F1F6E64.h"
+#include "toshi/TRef.h"
+
+// The world prop that builds and switches the character-specific Calamitous
+// shields (0x1E0 bytes, 16-aligned). Its code is in
+// src/game/Unk7F135708.cpp.
+class TUnk7F22CF48Obj;
+
+class APropShieldGenerator : public AWorldPropAnimated {
+    TDECLARE_CLASS();
+
+public:
+    APropShieldGenerator();
+    virtual ~APropShieldGenerator(); // slot 1
+
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
+    virtual void Unk7F082814(TBOOL a_bOn); // slot 19
+    virtual void Unk7F083C50(); // slot 22
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+
+    void Unk7F136F08(const TString8 &a_rName);
+    void Unk7F136FC8();
+    void Unk7F137120();
+    void Unk7F137270();
+    void Unk7F137414();
+    void Unk7F137470();
+
+    TINT m_iUnk170; // 0x170: 0 off, 2 fading out, 3 fading in
+    TINT m_iUnk174; // 0x174: vlad=1, plankton=2, calamitous=3, crocker=4
+    TRef<AModelInstance> m_pUnk178; // 0x178
+    TRef<AModelInstance> m_pUnk17C; // 0x17C
+    TRef<AModelInstance> m_pUnk180; // 0x180
+    TRef<AModelInstance> m_pUnk184; // 0x184
+    TRef<AModelInstance> m_apUnk188[2]; // 0x188, 0x18C
+    TUnk7F1F6E64 m_oUnk190; // 0x190
+    TUnk7F1F6E64 m_oUnk1A4; // 0x1A4
+    TUnk7F22CF48Obj *m_apUnk1B8[2]; // 0x1B8, 0x1BC
+    TFLOAT m_fUnk1C0; // 0x1C0
+    TFLOAT m_fUnk1C4; // 0x1C4
+    AShield *m_pUnk1C8; // 0x1C8
+    TINT m_iUnk1CC; // 0x1CC
+    TINT m_iUnk1D0; // 0x1D0
+    void (*m_pUnk1D4)(void *, TINT); // 0x1D4
+    TINT m_iUnk1D8; // 0x1D8
+    TUINT8 m_aUnk1DC[4]; // 0x1DC: tail padding
+
+    static TPString8 ms_strUnk80196EA8;
+    static TPString8 ms_strUnk80196EAC;
+    static TPString8 ms_strUnk80196EB0;
+    static TPString8 ms_strUnk80196EB4;
+    static TPString8 ms_strUnk80196EB8;
+    static TPString8 ms_strUnk80196EBC;
+    static const TFLOAT ms_fUnk80198384 __asm__("lbl_80198384");
+    static const TFLOAT ms_fTwoPi __asm__("lbl_801984D0");
+};
+
+#endif

@@ -12,6 +12,8 @@ public:
     TUnk7F05EF50() __asm__("fn_7F05EF50");
     ~TUnk7F05EF50(); // fn_7F05EFD4
 
+    static TUnk7F05EF50 *ms_pUnk801958A0 __asm__("lbl_801958A0");
+
     AModelInstance *Unk7F05F25C(const TString8 &a_rName) __asm__("fn_7F05F25C");
     void Unk7F05F410(AModelInstance *a_pModel) __asm__("fn_7F05F410");
 

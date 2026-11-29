@@ -9,6 +9,11 @@
 // world props have it as a later base. Its destructor (fn_7F13ED3C)
 // moves the list's nodes onto the free list in lbl_80197400. Its vtable is
 // lbl_8007A828 (two slots).
+class TUnk7F13F218Node : public T2SList<TUnk7F13F218Node>::Node {
+public:
+    class ANTWorldEntity *m_pUnk4; // 0x4
+};
+
 class TUnk7F13ED24 {
 public:
     TUnk7F13ED24() __asm__("fn_7F13ED24");

@@ -11,6 +11,7 @@
 class TPString8;
 class PProperties;
 class TSkeleton;
+class AAnimatableObject;
 
 // The object whose pointer is lbl_80195678 (as in AApplication.h, named
 // after its singleton pointer). The four functions are the string-table
@@ -21,8 +22,8 @@ public:
     static TUnk80195678 *ms_pSingleton __asm__("lbl_80195678");
 
     void *Unk7F021938(TPString8 *a_pString) __asm__("fn_7F021938");
-    void *Unk7F021524(const TCHAR *a_szName, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F021524");
-    void *Unk7F02149C(void *a_pFound, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F02149C");
+    AAnimatableObject *Unk7F021524(const TCHAR *a_szName, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F021524");
+    AAnimatableObject *Unk7F02149C(void *a_pFound, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F02149C");
     void Unk7F0218E8(void *a_pObj) __asm__("fn_7F0218E8");
 
 };

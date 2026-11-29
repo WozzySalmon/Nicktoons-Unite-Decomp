@@ -24,11 +24,14 @@ struct TUnk80195B1CObject {
     TFLOAT m_fUnkE4;       // 0xE4
     TUINT8 m_aUnkE8[0x10]; // 0xE8..0xF7
     TFLOAT m_fUnkF8;       // 0xF8
-    TUINT8 m_aUnkFC[0x2C]; // 0xFC..0x127
-    TFLOAT m_fUnk128;      // 0x128
+    TUINT8 m_aUnkFC[0x28]; // 0xFC..0x123
+    TFLOAT m_fUnk124;      // 0x124: APropShieldGenerator's fade-out limit
+    TFLOAT m_fUnk128;      // 0x128: ACalamitousSchedule's time limit
 };
 
 struct TUnk80195B1C {
+    static TUnk80195B1C *ms_pUnk80195B1C __asm__("lbl_80195B1C");
+
     TUINT8 m_aUnk0[0xC];       // 0x00..0x0B
     TUnk80195B1CObject *m_pUnkC; // 0x0C
     TUnk80195B1CObject *m_pUnk10; // 0x10: the aiming values read by the pulse grenade

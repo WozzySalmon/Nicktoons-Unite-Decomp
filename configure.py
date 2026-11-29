@@ -642,6 +642,7 @@ config.libs = [
             Object(NonMatching, "game/TGUIActionMap.cpp"),
             Object(NonMatching, "game/ADamageBarrier.cpp"),
             Object(NonMatching, "game/APropDoor.cpp"),
+            Object(NonMatching, "game/Unk7F135708.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

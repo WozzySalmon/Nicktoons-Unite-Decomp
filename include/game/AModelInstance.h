@@ -21,6 +21,7 @@ class TSkeletonInstance;
 // there with no offset (fn_7F05B9F8, the constructor, stores it at 0xB8).
 class AModelInstance {
 public:
+    AModelInstance() __asm__("fn_7F05B9F8");
     virtual ~AModelInstance();
 
     TINT IncRefCount() { return m_iRefCount++; }

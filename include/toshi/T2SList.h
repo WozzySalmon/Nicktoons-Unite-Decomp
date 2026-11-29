@@ -45,6 +45,8 @@ public:
 template <class T>
 class T2SList : public T2GenericSList {
 public:
+    class Node : public T2GenericSList::Node {};
+
     class Iterator {
     public:
         Iterator(T2GenericSList::Node *a_pNode) : m_pNode(a_pNode) {}
