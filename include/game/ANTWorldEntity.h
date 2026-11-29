@@ -190,7 +190,8 @@ public:
     // APropCrockerValve's fn_7F129380 calls Unk7F1FD024 on this effect.
     class TUnk7F1FBA84 *m_pUnk38;  // 0x38
     TINT m_iUnk3C;                 // 0x3C: the search result's type
-    TUINT8 m_aUnk40[0x20];         // 0x40..0x5F
+    TUINT8 m_aUnk40[0x10];         // 0x40..0x4F
+    TVector4 m_vRotation;          // 0x50..0x5F: passed to TUnk7F059C10 with the translation
     TVector4 m_vTranslation;       // 0x60
     TUINT8 m_aUnk70[0x10];         // 0x70..0x7F
     TFLOAT m_fUnk80;               // 0x80: scaled by APickupSolid's fn_7F148100

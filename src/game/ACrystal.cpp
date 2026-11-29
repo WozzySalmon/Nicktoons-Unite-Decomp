@@ -86,7 +86,8 @@ ACrystal::ACrystal(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 void ACrystal::Unk7F1FA050()
 {
     TUnk7F059C10 *pMesh = &m_oUnkD0;
-    TUnk80195870::ms_pSingleton->Unk7F059F60(pMesh);
+    // The original leaves r4 as slot 72 received it.
+    TUnk80195870::ms_pSingleton->Unk7F059F60(TNULL, pMesh);
     pMesh->m_pUnk2C->Unk7F05C808();
     pMesh->m_pUnk2C->Unk7F05CD80(1);
     Unk7F083FF4(TMatrix44::IDENTITY);

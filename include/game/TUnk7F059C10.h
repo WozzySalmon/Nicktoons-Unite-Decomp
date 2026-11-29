@@ -27,9 +27,13 @@ public:
         return bFlag;
     }
 
-    TUINT8 m_aUnk00[0x10]; // 0x00
-    TVector4 m_vUnk10;     // 0x10 (0xE0 in the entity)
-    TUINT8 m_aUnk20[0x8];  // 0x20
+    void *m_pUnk0;         // 0x00: the object itself (set by fn_7F059C10)
+    void *m_pUnk4;         // 0x04: the entity's rotation
+    void *m_pUnk8;         // 0x08: the entity's translation
+    TUINT8 m_aUnk0C[0x4];  // 0x0C
+    TVector4 m_vUnk10;     // 0x10 (0xE0 in the entity): the shrink colour
+    TINT m_iUnk20;         // 0x20 (0xF0 in the entity)
+    TFLOAT m_fUnk24;       // 0x24 (0xF4 in the entity): the collision radius
     TFLOAT m_fUnk28;       // 0x28 (0xF8 in the entity)
     AModelInstance *m_pUnk2C; // 0x2C: the model instance
 };

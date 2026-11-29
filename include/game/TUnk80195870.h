@@ -12,7 +12,9 @@ class TUnk80195870 {
 public:
     static TUnk80195870 *ms_pSingleton __asm__("lbl_80195870");
 
-    TBOOL Unk7F059F60(TUnk7F059C10 *a_pNode) __asm__("fn_7F059F60");
+    // fn_7F059F60 takes the model's name (r4) and the mesh to set up (r5).
+    TBOOL Unk7F059F60(const TString8 *a_pName, TUnk7F059C10 *a_pNode) __asm__("fn_7F059F60");
+    void Unk7F059FB8(TUnk7F059C10 *a_pNode) __asm__("fn_7F059FB8");
 };
 
 #endif
