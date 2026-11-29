@@ -1174,10 +1174,12 @@ game/Unk7F12C2EC.cpp:
 	.ctors      start:0x7F314C58 end:0x7F314C5C
 	.dtors      start:0x7F31553C end:0x7F315540
 
-game/Unk7F12F818.cpp:
+game/APropGlowStatic.cpp:
 	.vmtext     start:0x7F12F818 end:0x7F12FBC8
 	.ctors      start:0x7F314C5C end:0x7F314C60
 	.dtors      start:0x7F315540 end:0x7F315544
+	.rodata     start:0x80076010 end:0x80076338
+	.bss        start:0x8012A330 end:0x8012A360
 
 game/Unk7F12FBC8.cpp:
 	.vmtext     start:0x7F12FBC8 end:0x7F1304F4

@@ -12,6 +12,9 @@
 class TUnk7F059C10 {
 public:
     TUnk7F059C10(void *a_pUnk4, void *a_pUnk8) __asm__("fn_7F059C10");
+    // The two setters APropGlowStatic calls on the object at 0xD0.
+    void Unk7F059D54(TFLOAT a_fValue) __asm__("fn_7F059D54");
+    void Unk7F059D94(TFLOAT a_fValue) __asm__("fn_7F059D94");
 
     TUINT8 m_aUnk00[0x10]; // 0x00
     TVector4 m_vUnk10;     // 0x10 (0xE0 in the entity)

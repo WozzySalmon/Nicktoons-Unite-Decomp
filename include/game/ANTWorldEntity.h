@@ -125,7 +125,9 @@ public:
     virtual void Unk7F083A18() __asm__("fn_7F083A18"); // slot 70
     virtual void Unk7F083B04() __asm__("fn_7F083B04"); // slot 71
 
-    TUINT8 m_aUnk1C[0xC];          // 0x1C
+    TUINT8 m_aUnk1C[4];            // 0x1C
+    class TUnk7F068444 *m_pUnk20;  // 0x20
+    TUINT8 m_aUnk24[4];            // 0x24
     T2GenericSList::Node m_oRoot;  // 0x28: the list of components
     TUINT8 m_aUnk2C[0x34];         // 0x2C
     TVector4 m_vTranslation;       // 0x60

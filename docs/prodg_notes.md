@@ -2882,3 +2882,29 @@ overlay set through `fn_7F011158`). Found:
 - `"[ERROR] ..."` comes from `toshi/TRenderName.h`: `TSkeleton.h` puts the
   string four bytes earlier in `.rodata`, and `TTextureFactory.h` adds two HAL
   names that this unit's original bytes do not have.
+- `game/APropGlowStatic.cpp` (was `game/Unk7F12F818.cpp`) is linked as
+  `Matching`: every function verifies and both binary checks pass.
+- APropGlowStatic derives from main's `AWorldPropStatic` (0x110 bytes), whose
+  TClass parent is `ANTWorldEntityStaticMesh` and whose later base
+  `TUnk7F13ED24` supplies the vtable at 0x104. `tools/vtdecl.py lbl_8007A528
+  lbl_80055498` lists only slots 12, 14 and 34 plus the destructor for the
+  parent; this unit overrides slot 34 (`Unk7F0828CC`) and slot 11
+  (`Unk7F082B5C`). The constructor and destructor need no hand-written vtable
+  stores: the bases emit all three in the original order.
+- The 0xD0 object uses main's `TUnk7F059C10` (0x30 bytes, constructor
+  `fn_7F059C10`). Main's header lacked the two setters this unit calls, so
+  `Unk7F059D54` and `Unk7F059D94` were added there, both ordinary members.
+  It also gained `TUnk7F068444 (main's, in ACameraCollisionEdge.h)` for the flag at 0x38 of the object at
+  `ANTWorldEntity+0x20` (that member is `void *`, built by `fn_7F068444`,
+  and is cast once in the setter). No pre-existing member's offset or class
+  size changed, and the other units using these headers still build.
+- `include/new` is included first; its `throw()` placement new is not used.
+  The original's `-1.0f` between the property constants and the vtables is
+  emitted by a static TSTRIPPED member defined after the unit's functions;
+  its code goes in the linker-discarded `.stripped` section. There is no free
+  stand-in function and no class-level `operator new`.
+- The vtable labels, constructor, setter, slot-11 override and parent
+  destructor are renamed in `symbols.txt` so the vtables and calls pair by
+  name. `TUnk7F1E6CA0`'s constructor `fn_7F1E6CA0` builds the member at 0x110
+  normally. The shared entity/props headers keep the slot 11/34 argument
+  types proved by this unit's calls.
