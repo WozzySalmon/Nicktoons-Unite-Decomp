@@ -5039,3 +5039,62 @@ vtable, and a TPString8Static holds "L13_CS2".
   `AWaypointEntity` is a 0xE0-byte `ANTWorldEntity` with four words of its own: an entity pointer at 0xD0, a "Loop" flag at 0xD4 and two unions at 0xD8 ("NextWaypoint") and 0xDC ("TriggerTarget") that hold the property's C string first and the looked-up entity afterwards, as in `ATeleporterHelper.h`. Slot 34 clears the flag and reads the three properties. Slot 35 strips the trailing number off the entity's pooled name (at `ANTWorldEntity+0xB4`), increments it, pools the new name and looks up the next waypoint, falling back to the trigger target or the loop target; it then adds the entity to the hash with `fn_7F0823C4(this, 0)` and resolves `TriggerTarget` too.
   Adding `TPString8 m_strUnkB4` at `ANTWorldEntity+0xB4` and a direct declaration of libsn's `sprintf` (`fn_80007FF0`) in the existing headers did not change any other unit's bytes. The already-present declarations of `ANTWorldEntity::Unk7F0823C4` and `TUnk7F069E78::Unk7F069ED8(const char *&, ...)` are used as they are.
   The unmatched function reads the pooled name twice, each through a default-constructed `TPString8` local that is assigned from the member (zero pointer, `cmpw`, copy, increment, read length/pointer, decrement, zero). Two such locals in separate blocks reproduce the original's instruction sequence except that ProDG hoists `addi r30,r1,8` for the second temporary's address; the original addresses both temporaries directly with `8(r1)` and keeps r30 for the name buffer. Tried: nested scopes, `do {} while (0)`, `if (1)`, a named single local with `Release`, a holder temporary, inline helper functions returning the length/pointer, and `T2Pair` temporaries. A single `TPString8` local used once matches that block exactly but lacks the second increment/decrement.
+- `game/AParticleEffectTrigger.cpp` (was `game/Unk7F12378C.cpp`) has its real
+  source but stays NonMatching: two functions differ, slot 34
+  (`Unk7F0828CC__22AParticleEffectTriggerP12TUnk7F069E78`) and slot 19
+  (`Unk7F082814__22AParticleEffectTrigger`). Everything else — including the
+  constructor, destructor, both vtables (0x248 and 0x28 bytes), the static
+  initialiser and the unit's `.rodata`/`.bss` ranges — verifies or matches.
+  Both binary checks pass and `check_link.py` reports 0 missing names.
+  - The class is a 0xF0-byte `ANTWorldEntity`. Slot 34 reads `TriggerOnce`,
+    `MinTime`, `MaxTime`, `Type`, `AABBDimensions` and `StartOn`; when a time
+    range is given it picks a random time from it. Slot 11 counts 0xD4 down
+    and repeats the effect, slot 19/43 start and stop it, and 0xD0 holds the
+    effect handle. `fn_7F123DF8` starts it through
+    `TUnk7F21D4E8::ms_pSingleton` at the entity's position (its Y reduced by
+    slot 28's Y) and rotates (0,0,1) with `fn_7F084050` for the direction.
+  - All eight functions of this unit are declared without `__asm__` labels and
+    renamed in `link.json` with their ProDG mangled names (the renames were
+    made with `tools/rename.py`); the constructor, destructor and both vtables
+    were renamed too.
+  - Slot 19 keeps main's no-argument declaration, as required for a shared
+    virtual slot. The original function tests its incoming flag (r4) directly,
+    which a no-argument C++ function cannot express; the closest source calls
+    the base (which writes the flag to bit 4 of 0xB8) and tests that bit.
+    fncmp: `ProDG 3.7      differs: 28 vs 28 instructions, 13 differ`; first
+    differing line:
+    ```
+    !! stw r31,12(r1)                                     stmw r30, 0x8(r1)
+    ```
+    Keeping a `TBOOL` argument in this class instead made the code verify but
+    appended a 74th vtable slot, which broke the constructor's and
+    destructor's vtable data checks; with the shared signature all three
+    verify.
+  - `include/game/TUnk7F069E78.h` gained the vector property getter
+    `fn_7F069D88` (it returns whether `AABBDimensions` was found), and
+    `ANTWorldEntity.h` gained the `fn_7F084050` declaration this unit calls.
+    The shared slot-19 declarations in `ANTWorldEntity.h`, `ANTCharEntity.h`,
+    `APickupMega.h` and `APickupSphere.h` are unchanged from main.
+  - The constructor needs an initializer list, as in APropSoundEmitter: with
+    assignments in its body GCC emits the eight member stores in the wrong
+    order and puts -1.0f in a different register. `fn_7F123DF8` needs the
+    position's Y subtraction before the `fn_7F084050` call, and local pointers
+    to `m_strType` and the effect singleton: those make GCC hoist their
+    addresses/loads to the original instructions.
+  - Slot 11's two random blocks need `TFLOAT` locals for the min and max (so
+    they live in f31/f30 across `Isaac`) and `if (!(m_fUnkD4 > 0.0f))` instead
+    of `<=` (which emits `cror`/`bns` rather than `bgt`).
+  - Slot 34 is the other difference. The original compares 0xD8/0xDC into f0
+    with -1.0f and only then loads them into f31/f30 for the random value:
+    ```
+    !! lfs f31,216(r31)                                   lfs f0, 0xd8(r31)
+       lfs f13,180(r9)  <.rodata+0xb4>                    lfs f13, lbl_80073EFC@l(r9)
+    !! fcmpu cr0,f31,f13                                  fcmpu cr0, f0, f13
+    ProDG 3.7      differs: 103 vs 104 instructions, 74 differ
+    ```
+    ProDG instead keeps the first load in f31 across the test (CSE), so the
+    body's load is missing. Value locals, const locals, references and
+    pointers declared before or inside the test, inline helpers, `goto`,
+    `do/while(0)`, a TBOOL temporary, a union alias at 0xD8 and a precomputed
+    difference were all tried; none produces f0 in the test and f31/f30 after
+    the branch. The other four compiler versions give the same result.

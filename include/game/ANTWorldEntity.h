@@ -49,6 +49,8 @@ class ANTWorldEntity : public TUnk7F23A0D8, public TObject {
 
 public:
     ANTWorldEntity() __asm__("fn_7F082024");
+    // Rotates (0, 0, 1) by the entity's rotation and returns it (fn_7F084050).
+    TVector4 Unk7F084050() const __asm__("fn_7F084050");
     // Copies the translation at 0x60 into a vector (fn_7F0840F0).
     void Unk7F0840F0(TVector4 &a_rOut) __asm__("fn_7F0840F0");
     // Sets or clears bit 2 of the byte at 0xB8. fn_7F0823C4 calls

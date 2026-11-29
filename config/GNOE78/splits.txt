@@ -1182,10 +1182,12 @@ game/Unk7F122D24.cpp:
 	.ctors      start:0x7F314C38 end:0x7F314C3C
 	.dtors      start:0x7F31551C end:0x7F315520
 
-game/Unk7F12378C.cpp:
+game/AParticleEffectTrigger.cpp:
 	.vmtext     start:0x7F12378C end:0x7F1240DC
 	.ctors      start:0x7F314C3C end:0x7F314C40
 	.dtors      start:0x7F315520 end:0x7F315524
+	.rodata     start:0x80073E48 end:0x800741B8
+	.bss        start:0x8012A1A4 end:0x8012A1D4
 
 game/Unk7F1240DC.cpp:
 	.vmtext     start:0x7F1240DC end:0x7F124A04
