@@ -2822,3 +2822,34 @@ overlay set through `fn_7F011158`). Found:
   this unit's code. There is no source-order or static-object change that can
   turn those two into VERIFIED without renaming the compiler-generated static
   initialiser, which the project rules forbid.
+- `game/ADoomsdayTrooperShieldedUW.cpp` (was `game/Unk7F0D3674.cpp`) is linked.
+  It only registers ADoomsdayTrooperShieldedUW (parent ADoomsdayTrooperShielded,
+  0x610 bytes, alignment 16): its constructor passes in-charge flag 1 to the
+  parent constructor and stores three vtable pointers (0x24, 0x28, 0x2F4);
+  the destructor stores them back and calls the parent destructor. Slot 145
+  of the big vtable returns 9 (ADoomsdayTrooperUW's returns 7).
+  - `ADoomsdayTrooperShielded` derives from the shared `ADoomsdayTrooper`:
+    `tools/vtdiff.py lbl_800628B0 lbl_800613A0` lists only slots 1, 11, 20,
+    33, 145, 147 and 179 as different (against AEnemy it lists 37 slots), so
+    its header declares only those six overrides plus the destructor. The
+    shared chain supplies the 0x10 list-node prefix, the entity at 0x10
+    (vptr at 0x24, TObject at 0x28) and `TUnk7F13ED24` at 0x2F0 (vptr at
+    0x2F4); no shared class or slot is redefined locally.
+  - This unit's `.rodata` is 0x80062EA0-0x80063500: a `"bad_alloc"` block
+    (`<new>`, then TRenderName.h's `[ERROR] %s is to long...` string), the
+    small vtable at 0x80062EF0, the primary vtable at 0x80062F10, TObject's
+    at 0x800634B8 and the class name. The primary vtable's 179 slots (with
+    the adjustors that the shared class hierarchy produces) match the
+    original word for word. No `TSTRIPPED` stand-in is needed: the constructor
+    needs the three vtables, and the primary vtable's destructor and slot-145
+    entries make GCC emit both inline functions after the static initialiser.
+  - The class-name string ends at 0x80063500, immediately before the next
+    file's `"bad_alloc"` block; the range starts at this file's `"bad_alloc"`
+    (0x80062EA0), not at its first vtable.
+  - ProDG cannot compile a derived destructor when a virtual base destructor
+    has an `__asm__` label (and ICEs on an out-of-line derived destructor), so
+    the parent destructor is declared normally; `fn_7F0D34AC` was renamed to
+    `_._24ADoomsdayTrooperShielded` with `tools/rename.py` after `link_unit.py`
+    (its address is outside this unit's ranges, which link_unit.py checks).
+    `fn_7F0D3844` is renamed through `link.json` to
+    `Unk145__26ADoomsdayTrooperShieldedUW`, as for ADoomsdayTrooperUW's slot.
