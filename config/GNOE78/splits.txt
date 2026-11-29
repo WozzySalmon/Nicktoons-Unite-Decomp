@@ -2020,10 +2020,12 @@ game/AActorGoddard.cpp:
 	.rodata     start:0x8008FDA0 end:0x80090170
 	.bss        start:0x8012C1E0 end:0x8012C21C
 
-game/Unk7F1A01E8.cpp:
+game/AActorHarvesterSuck.cpp:
 	.vmtext     start:0x7F1A01E8 end:0x7F1A06D4
 	.ctors      start:0x7F314EB0 end:0x7F314EB4
 	.dtors      start:0x7F315790 end:0x7F315794
+	.rodata     start:0x80090170 end:0x80090468
+	.bss        start:0x8012C21C end:0x8012C24C
 
 game/AActorJorgen.cpp:
 	.vmtext     start:0x7F1A06D4 end:0x7F1A09D8
