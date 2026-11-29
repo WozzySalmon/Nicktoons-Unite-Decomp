@@ -34,6 +34,8 @@ class AModelInstance : public AModelInstanceRefCount, public AModelInstancePad, 
 public:
     // Writes the world transform (the name and arguments are unknown).
     void Unk7F05BDBC(TMatrix44 &a_rMatrix) __asm__("fn_7F05BDBC");
+    // Finds a bone by name (its index, or -1).
+    TINT Unk7F05C16C(const TString8 &a_rName) __asm__("fn_7F05C16C");
     void Unk7F05D870() __asm__("fn_7F05D870");
     void Unk7F05C808() __asm__("fn_7F05C808");
     void Unk7F05C010(TINT a_iUnk) __asm__("fn_7F05C010");

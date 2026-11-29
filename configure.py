@@ -426,6 +426,7 @@ config.libs = [
             Object(NonMatching, "game/AAIDefaultSchedules.cpp"),
             Object(NonMatching, "game/AParticleEmitBox.cpp"),
             Object(NonMatching, "game/ALetterBoxHudElement.cpp"),
+            Object(NonMatching, "game/AAnimationBreakpointParticles.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

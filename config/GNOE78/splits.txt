@@ -229,10 +229,12 @@ game/AAnimationBreakpointFrame.cpp:
 	.rodata     start:0x80047D60 end:0x80047E10
 	.bss        start:0x800E8BE4 end:0x800E8C14
 
-game/Unk7F026294.cpp:
+game/AAnimationBreakpointParticles.cpp:
 	.vmtext     start:0x7F026294 end:0x7F0269A4
 	.ctors      start:0x7F3149A8 end:0x7F3149AC
 	.dtors      start:0x7F31529C end:0x7F3152A0
+	.rodata     start:0x80047E60 end:0x80047F38
+	.bss        start:0x800E8C14 end:0x800E8C44
 
 game/AAnimationBreakpointSound.cpp:
 	.vmtext     start:0x7F0269A4 end:0x7F026E40
