@@ -1510,10 +1510,12 @@ game/Unk7F154BB0.cpp:
 	.ctors      start:0x7F314D48 end:0x7F314D4C
 	.dtors      start:0x7F31562C end:0x7F315630
 
-game/Unk7F1550DC.cpp:
+game/APropTriggerText.cpp:
 	.vmtext     start:0x7F1550DC end:0x7F155494
 	.ctors      start:0x7F314D4C end:0x7F314D50
 	.dtors      start:0x7F315630 end:0x7F315634
+	.rodata     start:0x800833A8 end:0x800836B0
+	.bss        start:0x8012AEA0 end:0x8012AED0
 
 game/Unk7F155494.cpp:
 	.vmtext     start:0x7F155494 end:0x7F155894

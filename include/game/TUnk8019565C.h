@@ -9,8 +9,18 @@ class TUnk8019565C {
 public:
     TUINT8 m_aUnk00[0x1C];
     void *m_pUnk1C; // 0x1C: read by fn_7F01C4FC
+    TUINT8 m_aUnk20[0x10];
+    class TUnk8019565C30 *m_pUnk30; // 0x30: another block of huddata data
 
     static TUnk8019565C *ms_pSingleton __asm__("lbl_8019565C");
+};
+
+// The huddata block at TUnk8019565C's 0x30. Only the members the decompiled
+// units read.
+class TUnk8019565C30 {
+public:
+    TUINT8 m_aUnk00[0x5C];
+    TFLOAT m_fUnk5C; // 0x5C: how long APropTriggerText shows its message
 };
 
 #endif

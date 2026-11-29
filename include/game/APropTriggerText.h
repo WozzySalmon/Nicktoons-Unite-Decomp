@@ -1,0 +1,38 @@
+#ifndef GAME_APROPTRIGGERTEXT_H
+#define GAME_APROPTRIGGERTEXT_H
+
+#include "game/APropTrigger.h"
+
+// APropTrigger with four virtual overrides: the destructor, slots 32 and
+// 43, and slot 34 (also the later base's slot 2). The code is in src/game/APropTriggerText.cpp.
+class APropTriggerText : public APropTrigger {
+    TDECLARE_CLASS();
+
+public:
+    // Inlined into both create functions. GCC also writes a copy of it when
+    // it emits the vtable; the original's linker removed that copy, so the
+    // declaration is TSTRIPPED (include/toshi/Defines.h) and the definition
+    // is after the class.
+    APropTriggerText() TSTRIPPED;
+    virtual ~APropTriggerText() {}
+
+    virtual void Unk7F0836B8(); // slot 32
+    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34 and TUnk7F13ED24 slot 2
+    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+
+    TINT m_iUnk100; // 0x100: index into the locale's text table
+    TINT m_iUnk104; // 0x104: 1 when the locale name was found
+    TINT m_iUnk108; // 0x108: 1 while the message is being shown
+    TUINT8 m_aUnk10C[4]; // 0x10C
+
+private:
+    void Unk7F1552E4();
+};
+
+inline APropTriggerText::APropTriggerText()
+{
+    m_iUnk104 = 0;
+    m_iUnk108 = 0;
+}
+
+#endif

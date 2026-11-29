@@ -3374,3 +3374,33 @@ overlay set through `fn_7F011158`). Found:
     With them all 13 functions and the whole unit reach 100% in objdiff;
     fncmp leaves only the two `_GLOBAL_` wrappers UNVERIFIED, as usual for a
     `scope:local` static initialiser.
+- `game/APropTriggerText.cpp` (was `game/Unk7F1550DC.cpp`) is linked. The
+  trigger reads the "Locale" string property of the property list given to
+  slot 34, converts it to a text-table index (m_iUnk104 = index >= 0), and
+  shows that text through AGameState::ShowMessage (with the time float at
+  TUnk8019565C's nested huddata block + 0x5C) when slot 72 returns non-zero and
+  m_iUnk108 is 0; slot 43 shows it unconditionally. It adds 0x10 bytes to
+  APropTrigger, which has 0x100.
+  `APropTrigger::Unk7F153FCC` (slot 72) is declared TBOOL: the code tests
+  its return value (this is already main's declaration). `TUnk80195958`
+  derives from AGameState: ShowMessage is reached through slot 12 of the
+  vtable at 0. The pointer at TUnk8019565C+0x30 leads to another huddata
+  block; the fields other units read from it are all floats (0x0, 0x4,
+  0x18, 0x1C, 0x20, 0x28, 0x48, 0x4C, 0x50, 0x58, 0x5C, 0x64), so its
+  members (0x58, 0x5C, 0x64 here) were added to TUnk8019565C and the
+  pointer is recursive rather than a padded view class.
+  - The constructor that zeroes 0x104 and 0x108 is inlined into both create
+    functions; GCC also emitted an out-of-line copy (0x60 bytes, enough to
+    break the link because it pushed the destructor and the file's ctors
+    past their split). It must be declared TSTRIPPED and defined after the
+    class, as in ASSeqFlag. The implicit size before a fourth field was
+    0x10C, not the 0x110 in the original.
+  - `m_iUnk104 = m_iUnk100 >= 0` gives GCC's `nor; srwi 31` sequence;
+    `!m_iUnk100` gives `subfic; adde`. The lookup result's return is not
+    tested: the index is stored even when the property is missing.
+  - APropTriggerText's own vtable names became
+    `_vt.16APropTriggerText`, `.12TUnk7F13ED24` and `.7TObject`. All of the
+    unit's own functions are named by their C++ mangled names: the four
+    virtual overrides (Unk7F0828CC, Unk7F0836B8, Unk7F08467C, Unk7F1552E4)
+    and the destructor fn_7F1553F4 (`_._16APropTriggerText`); only calls to
+    other units' functions keep `fn_` labels.

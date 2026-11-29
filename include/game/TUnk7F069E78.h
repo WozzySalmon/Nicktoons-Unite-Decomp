@@ -14,6 +14,8 @@ public:
     TBOOL Unk7F069E58(TINT &a_rValue, const char *a_pName) const __asm__("fn_7F069E58");
     TBOOL Unk7F069CC4(TBOOL &a_rValue, const char *a_pName) const __asm__("fn_7F069CC4");
     TBOOL Unk7F069C10(TFLOAT &a_rValue, const char *a_pName) const __asm__("fn_7F069C10");
+    // Finds a string property of a_pName and writes it to a_rValue.
+    TBOOL Unk7F069ED8(const char *&a_rValue, const char *a_pName) const __asm__("fn_7F069ED8");
 };
 
 #endif

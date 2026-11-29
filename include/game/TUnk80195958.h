@@ -1,9 +1,12 @@
 #ifndef GAME_TUNK80195958_H
 #define GAME_TUNK80195958_H
 
+#include "game/AGameState.h"
 #include "toshi/Defines.h"
 
-// The end-of-level callback holder at TUnk80195958's 0x58.
+// The end-of-level callback holder at TUnk80195958's 0x58. APropTriggerText
+// reaches ShowMessage through slot 12 of the vtable at 0, the slot
+// AGameState puts it in (compare ASBL1SandyEscortState).
 class TUnk80195958Inner {
 public:
     TUINT8 m_aUnk00[0x8];
@@ -11,9 +14,8 @@ public:
 };
 
 // The object in lbl_80195958. Only the members the decompiled units read.
-class TUnk80195958 {
+class TUnk80195958 : public AGameState {
 public:
-    TUINT8 m_aUnk00[0x58];
     TUnk80195958Inner *m_pUnk58; // 0x58
 
     // fn_7F06EFE8 stores a_iUnk at 0x90 and 1 at 0x88.

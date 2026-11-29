@@ -18,6 +18,8 @@ public:
 
     // The entity of the list's first node (0 when the list is empty).
     class ANTWorldEntity *Unk7F13F218() __asm__("fn_7F13F218");
+    // Walks the list and passes a_pEntity to each node's entity.
+    void Unk7F13F230(class ANTWorldEntity *a_pEntity) __asm__("fn_7F13F230");
 
     T2GenericSList m_oList; // 0x0
 };
