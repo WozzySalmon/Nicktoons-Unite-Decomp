@@ -1846,10 +1846,12 @@ game/AProjectileCrockerSpawnGrunt.cpp:
 	.rodata     start:0x8008A298 end:0x8008A3D8
 	.bss        start:0x8012B5A0 end:0x8012B5D0
 
-game/Unk7F170D7C.cpp:
+game/AProjectileCrockerToyBlast.cpp:
 	.vmtext     start:0x7F170D7C end:0x7F1720E8
 	.ctors      start:0x7F314DCC end:0x7F314DD0
 	.dtors      start:0x7F3156AC end:0x7F3156B0
+	.rodata     start:0x8008A3D8 end:0x8008A5C0
+	.bss        start:0x8012B5D0 end:0x8012B600
 
 game/AProjectileFleabotBossBomb.cpp:
 	.vmtext     start:0x7F1720E8 end:0x7F172DD0

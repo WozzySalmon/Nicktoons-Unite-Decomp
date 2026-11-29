@@ -187,7 +187,9 @@ public:
     class TUnk7F068444 *m_pUnk20;  // 0x20
     TINT m_iUnk24;                 // 0x24: flags (| 0xA in ACalamitousCollisionEntity)
     T2GenericSList::Node m_oRoot;  // 0x28: the list of components
-    TUINT8 m_aUnk2C[0x8];          // 0x2C..0x33
+    TUINT8 m_aUnk2C[0x4];          // 0x2C..0x2F
+    // Read as the collision-query argument by AProjectileCrockerToyBlast.
+    TINT m_iUnk30;                 // 0x30
     TObject *m_pUnk34;             // 0x34: AProjectilePocketPoofer's search result
     // APropCrockerValve's fn_7F129380 calls Unk7F1FD024 on this effect.
     AIceCube *m_pUnk38;           // 0x38

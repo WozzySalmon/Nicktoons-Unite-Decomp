@@ -1,0 +1,47 @@
+#ifndef GAME_APROJECTILECROCKERTOYBLAST_H
+#define GAME_APROJECTILECROCKERTOYBLAST_H
+
+#include "game/AProjectile.h"
+#include "game/AModelInstance.h"
+#include "game/ANTWorldEntity.h"
+#include "game/TUnk7F1ACC00.h"
+#include "toshi/TRef.h"
+
+// A 0xe0-byte projectile named by the unit's "AProjectileCrockerToyBlast"
+// string: Crocker's energy blast. It keeps five counted models, a small
+// trajectory object at 0x50 and a list of the characters it has hit at 0xAC.
+// The code is in src/game/AProjectileCrockerToyBlast.cpp. The virtual
+// functions keep AProjectile's slot names; the other functions keep the
+// names of their addresses.
+class AProjectileCrockerToyBlast : public AProjectile {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileCrockerToyBlast();
+    virtual ~AProjectileCrockerToyBlast();
+
+    virtual void Unk03(TFLOAT a_fDeltaTime);
+    virtual void Unk04();
+    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Unk06();
+    virtual void Unk07();
+
+    void Unk7F171D3C(const TVector4 &a_rTarget);
+    void Unk7F171DA8(TFLOAT a_fDeltaTime);
+    void Unk7F171E5C();
+
+    TINT m_iUnk40;           // 0x40: 0 before launch, 1 in flight, 2 on impact
+    ANTWorldEntity *m_pUnk44; // 0x44: the owner, set by ACrocker
+    TUINT8 m_aUnk48[0x8];     // 0x48..0x4F
+    TUnk7F1ACC00 m_oUnk50;   // 0x50..0x8F
+    TRef<AModelInstance> m_pUnk90; // 0x90
+    TRef<AModelInstance> m_pUnk94; // 0x94
+    TRef<AModelInstance> m_pUnk98; // 0x98
+    TRef<AModelInstance> m_pUnk9C; // 0x9C
+    TRef<AModelInstance> m_pUnkA0; // 0xA0
+    TFLOAT m_fUnkA4;          // 0xA4: the models' scale and the search radius
+    TFLOAT m_fUnkA8;          // 0xA8: the glow's countdown
+    ANTWorldEntity *m_apHit[0xD]; // 0xAC..0xDF: null-terminated entity list
+};
+
+#endif

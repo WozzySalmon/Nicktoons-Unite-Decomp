@@ -79,6 +79,13 @@ struct TUnk7F0649List {
     TUnk7F0649Node *m_pUnk0;
 };
 
+// The count followed by 0x100 records passed to fn_7F063540 by the crocker
+// projectiles (main's TUnk7F0649HitArray is the flare's different layout).
+struct TUnk7F063540Hits {
+    TINT m_iCount;
+    TUnk7F0649Hit m_aHits[0x100];
+};
+
 // The flare's search passes a list header followed by the 0x14-byte records.
 struct TUnk7F0649HitArray {
     TUnk7F0649Node *m_pUnk0;

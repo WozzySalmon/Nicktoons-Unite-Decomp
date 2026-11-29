@@ -7616,3 +7616,11 @@ collision filter by -VEC_NEGY times slot 28's vector's y component.
   message and "patrick" in the original order after "bad_alloc". With the correct 2.13f in the
   code, `Unk7F082B5C__8APatrickf` verifies completely (its `.rodata` matches);
   the remaining `$$` on the destructor is just the unlinked vtable data.
+- `game/AProjectileCrockerToyBlast.cpp` (was `game/Unk7F170D7C.cpp`) has its real source but stays NonMatching: 10 of 18 functions verify. The class is Crocker's 0xe0-byte blue grenade: five counted `TRef<AModelInstance>` models at 0x90..0xA0, a `TUnk7F1ACC00` trajectory helper at 0x50, a state at 0x40 and a null-terminated `ANTWorldEntity *m_apHit[0xD]` list at 0xAC.
+  - The five model lookups are written out, and each model is taken with `m_pX = pManager->Unk7F05F25C(oName)`; Unk06 pairs `m_pX = TNULL` with `Unk7F05F410`, while the destructor only calls `fn_7F1ACD68` and lets the member destructors release the models. No hand-written reference counting or deleting-destructor view remains.
+  - `TUnk7F1ACC00 m_oUnk50` is a real member: its constructor and destructor run implicitly. The class header is main's, with no second names for those functions.
+  - The seven-argument `Unk7F075B94` declaration is main's; this unit passes `m_fUnkA4 * 0.5f` in f1.
+  - `TUnk801958E8.h` keeps main's declarations and gained only the count-plus-0x100-records struct this unit's collision query needs; main's `TUnk7F0649HitArray` is the flare's different layout.
+  - `lbl_80198068` is declared in the same form as `AProjectileCrockerSeekerMissile.cpp`; the model transforms use `TMatrix44::IDENTITY`.
+  - ProDG's float register allocation in this unit is very sensitive to statement order: chained assignments are needed for the constructor's pointer zeroing and for Unk05's model scale, and `!(x >= 0.0f)` / `!(x <= 0.5f)` produce the original's `cror`/`bso` branches in Unk7F171DA8.
+  - The static initialiser is named after `GetClass`, as in the original, so no `_GLOBAL_.I/.D` rename is needed.
