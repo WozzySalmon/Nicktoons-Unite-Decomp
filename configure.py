@@ -501,7 +501,7 @@ config.libs = [
             Object(Matching, "game/APropTriggerTogether.cpp"),
             Object(Matching, "game/APropMiniGameTrigger.cpp"),
             Object(NonMatching, "game/AFxGlow.cpp"),
-            Object(NonMatching, "game/APropSectionRespawnPoint.cpp"),
+            Object(Matching, "game/APropSectionRespawnPoint.cpp"),
             Object(Matching, "game/ADoomsdayTrooperShielded.cpp"),
             Object(Matching, "game/APropDoorToggle.cpp"),
             Object(Matching, "game/AJellyFishHarvesterSchedule.cpp"),

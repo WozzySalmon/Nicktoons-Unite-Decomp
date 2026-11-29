@@ -19,7 +19,7 @@ APropSectionRespawnPoint::~APropSectionRespawnPoint() {}
 void APropSectionRespawnPoint::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk)
 {
     TObject *pObject = &a_rObject;
-    if (m_iUnk100 == 0 && Unk7F153FCC())
+    if (m_iUnk100 == 0 && Unk7F153FCC(a_rObject))
     {
         TClass *pClass = &ANTWorldEntity::ms_oClass;
         if (pObject->GetClass()->IsA(pClass))

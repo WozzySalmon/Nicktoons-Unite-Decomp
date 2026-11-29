@@ -27,7 +27,7 @@ void APropTriggerText::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
 void APropTriggerText::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk)
 {
-    if (Unk7F153FCC() && m_iUnk104 != 0 && m_iUnk108 == 0) {
+    if (Unk7F153FCC(a_rObject) && m_iUnk104 != 0 && m_iUnk108 == 0) {
         m_iUnk108 = 1;
         Unk7F1552E4();
     }

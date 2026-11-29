@@ -30,7 +30,9 @@ public:
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F153DFC"); // slot 34 and TUnk7F13ED24 slot 2
     virtual void Unk7F082B04(const TVector4 &a_rcColour) __asm__("fn_7F153D98"); // slot 66
     // fn_7F153FCC returns 0/1; APropTriggerEndLevel's slot 32 tests it.
-    virtual TBOOL Unk7F153FCC() __asm__("fn_7F153FCC"); // slot 72
+    // a_rObject is the object that touched the trigger (slot 32's): the
+    // base checks its class (fn_7F153FCC reads its vtable at 0x0).
+    virtual TBOOL Unk7F153FCC(TObject &a_rObject) __asm__("fn_7F153FCC"); // slot 72
 
     TUINT8 m_aUnkD8[0x28]; // 0xD8..0xFF: the original class is 0x100 bytes
 };
