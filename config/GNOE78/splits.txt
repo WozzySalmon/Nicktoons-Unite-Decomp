@@ -1747,10 +1747,12 @@ game/ATimmyWeapon.cpp:
 	.rodata     start:0x8008C870 end:0x8008C970
 	.bss        start:0x8012BB10 end:0x8012BB40
 
-game/Unk7F18B300.cpp:
+game/AWeapon.cpp:
 	.vmtext     start:0x7F18B300 end:0x7F18BB00
 	.ctors      start:0x7F314E40 end:0x7F314E44
 	.dtors      start:0x7F315720 end:0x7F315724
+	.rodata     start:0x8008C970 end:0x8008CA78
+	.bss        start:0x8012BB40 end:0x8012BB70
 
 game/Unk7F18BB00.cpp:
 	.vmtext     start:0x7F18BB00 end:0x7F18CDDC

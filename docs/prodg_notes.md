@@ -1987,3 +1987,47 @@ overlay set through `fn_7F011158`). Found:
 - `tools/fncmp.py ... -v all` crashes on ProDG 3.9.3 with
   `FileNotFoundError: /root/projects/nu-swarm/tmp/AActorComponent/tmp.../out_3.9.3.o`
   (the temporary path is rewritten for the other versions but not that one).
+- `game/AWeapon.cpp` (was `game/Unk7F18B300.cpp`) has its real source but stays
+  NonMatching: every function and the static initialiser is VERIFIED except
+  `fn_7F18B644` (159 vs 167 instructions, 159 differ), so the unit was linked
+  as NonMatching. The build still ends with both `OK`s and `check_link.py`
+  reports 0 missing names.
+  - `AWeapon` (0x10 bytes) is the base of the weapons. Its constructor clears
+    the counted model at 0x4, the entity at 0x8 and the word at 0xC; the
+    destructor predecrements the model's refcount, calls its secondary-base
+    deleting destructor at vtable slot 0xB8 when it reaches zero, and calls
+    `TObject::~TObject` with the in-charge flag. The model release uses
+    `--ref == 0`, not the post-decrement of `AWeaponGhostPhaseable`.
+  - The entity is a real `ANTWorldEntity`/`APlayerEntity` now. `GetClass()` is
+    the ordinary `TObject` call through the secondary base at +0x18; the four
+    entity slots this unit calls are 29 (`Unk7F0847A8`, returns `TVector4` by
+    value), 33 (`Unk7F084650(void *, TINT, TVector4 *)`), 47 (`Unk7F084694`,
+    `TBOOL`) and 52 (`Unk7F0846BC`, `TBOOL`). Their types were added to main's
+    `include/game/ANTWorldEntity.h`. `include/game/APlayerEntity.h` declares
+    `ms_oClass`, the fields at 0x2E8/0x2F8/0x318 and slots 72-85; the classes
+    between it and `ANTWorldEntity` are still undeclared.
+  - The table at 0x8008C9E8 is the vtable of `TUnk8008C9E8`, a one-virtual
+    callback class: the search's callback object stores the weapon's entity at
+    +4, and `fn_7F18BA20` is its `Unk1(ANTWorldEntity *)` (slot 1, vtable
+    offset 0xC). The vtable is before AWeapon's in `.rodata` (0x18 bytes,
+    relocation to `fn_7F18BA20` at +0xC) and was renamed to
+    `_vt.12TUnk8008C9E8`. The callback's two `goto done` edges give GCC the
+    original's two `li r30,0` blocks.
+  - `fn_7F18B4BC` and `fn_7F18B524` use `TUnk80195C40::ms_pSingleton`;
+    `fn_7F18B644` and `fn_7F18B8E0` use the singleton pointers declared in
+    `TUnk801959A0.h` and `TUnk801956B8.h`. `Unk7F196500` keeps the `TINT`
+    return type from `AWeaponFlareGunImpl.h` (cast at the call), and
+    `Unk7F196290` keeps its two-`TINT` declaration there. All these functions
+    keep their original `__asm__("fn_...")` labels.
+  - `fn_7F18B644` searches with `fn_7F075B94(lbl_801959A0, entity+0x60, &count,
+    &callback, 0, 0x1F4, 0)`. Each 8-byte result points to a target with a
+    flags pointer at +0x20, a translation at +0x60 and a radius at +0x80. It
+    filters by the flags object's word at +0x38 (mask 0xC1 or 0x10), a
+    distance/radius test against the first float argument, and a dot product
+    against the second. The closest source has all these semantics but GCC
+    assigns the loop's three counters to different saved registers (r25/r26/r27)
+    and emits 159 instructions against the original's 167, so it does not match.
+  - The strings in this unit's `.rodata` are TTextureFactory.h's (`[ERROR] %s
+    is too long...`, the two HAL names) and a -1.0f of a stripped function, in
+    the same order as in `AWeaponGhostPhaseable.cpp`, followed by the callback
+    vtable, AWeapon's vtable and "AWeapon".

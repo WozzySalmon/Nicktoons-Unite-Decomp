@@ -6,15 +6,14 @@
 
 class TVector4;
 
-// Base class of the weapons (0x10 bytes). Only declared as far as its
-// subclasses need: its unit (game/Unk7F18B300.cpp) is still the original's
-// code, so the virtual functions keep their addresses' names, and their
-// argument types are guesses from their code and their overrides'.
+// Base class of the weapons (0x10 bytes), in game/AWeapon.cpp. The virtual
+// functions keep their addresses' names: neither Toshi decomp has this class,
+// and the argument types come from the code and the subclasses' overrides.
 class AWeapon : public TObject {
     TDECLARE_CLASS();
 
 public:
-    AWeapon() __asm__("fn_7F18B370");
+    AWeapon();
     virtual ~AWeapon();
 
     virtual TINT Unk7F18BA04() __asm__("fn_7F18BA04"); // returns 0x11
@@ -27,12 +26,22 @@ public:
     virtual void Unk7F18BA1C() __asm__("fn_7F18BA1C"); // does nothing
     virtual void Unk7F18B490(TBOOL a_bUnk) __asm__("fn_7F18B490");
     virtual TINT Unk7F18B524(TBOOL a_bUnk1, TBOOL a_bUnk2) __asm__("fn_7F18B524");
-    // Calls fn_7F02F6F4 on the holding entity when it is an APlayerEntity.
+
+    AModelInstance *Unk7F18B468() __asm__("fn_7F18B468");
+    TINT Unk7F18B644(void *a_pVec, TINT a_iUnk, TFLOAT a_fDotLimit, TFLOAT a_fMaxDist) __asm__("fn_7F18B644");
     void Unk7F18B8E0(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F18B8E0");
 
     AModelInstance *m_pUnk04; // 0x4: a counted model
     void *m_pEntity; // 0x8: the entity holding the weapon (fn_7F18B524 checks for an APlayerEntity)
     TINT m_iUnk0C;  // 0xC
 };
+
+// The functions in the vtable slots after the destructor are inline in the
+// original: GCC writes their copies after the static initialiser.
+inline TINT AWeapon::Unk7F18BA04() { return 0x11; }
+inline void AWeapon::Unk7F18BA0C(TFLOAT a_fDeltaTime) {}
+inline void AWeapon::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk) {}
+inline void AWeapon::Unk7F18BA14(void *a_pEntity) { m_pEntity = a_pEntity; }
+inline void AWeapon::Unk7F18BA1C() {}
 
 #endif

@@ -72,11 +72,11 @@ public:
     virtual void Unk7F08462C() __asm__("fn_7F08462C"); // slot 26
     virtual void Unk7F084634() __asm__("fn_7F084634"); // slot 27
     virtual void Unk7F084640() __asm__("fn_7F084640"); // slot 28
-    virtual void Unk7F0847A8() __asm__("fn_7F0847A8"); // slot 29
+    virtual TVector4 Unk7F0847A8() __asm__("fn_7F0847A8"); // slot 29: out-of-line return by value
     virtual void Unk7F084648() __asm__("fn_7F084648"); // slot 30
     virtual void Unk7F084834() __asm__("fn_7F084834"); // slot 31
     virtual void Unk7F0836B8() __asm__("fn_7F0836B8"); // slot 32
-    virtual void Unk7F084650() __asm__("fn_7F084650"); // slot 33
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F084650"); // slot 33
     virtual void Unk7F0828CC() __asm__("fn_7F0828CC"); // slot 34
     virtual void Unk7F084654() __asm__("fn_7F084654"); // slot 35
     virtual void Unk7F082CE0() __asm__("fn_7F082CE0"); // slot 36
@@ -90,12 +90,12 @@ public:
     virtual void Unk7F084680() __asm__("fn_7F084680"); // slot 44
     virtual TINT Unk7F084688() __asm__("fn_7F084688"); // slot 45: tested != 0 by ASBL1SandyEscortState
     virtual void Unk7F084690() __asm__("fn_7F084690"); // slot 46
-    virtual void Unk7F084694() __asm__("fn_7F084694"); // slot 47
+    virtual TBOOL Unk7F084694() __asm__("fn_7F084694"); // slot 47
     virtual void Unk7F08469C() __asm__("fn_7F08469C"); // slot 48
     virtual void Unk7F0846A4() __asm__("fn_7F0846A4"); // slot 49
     virtual void Unk7F0846AC() __asm__("fn_7F0846AC"); // slot 50
     virtual void Unk7F0846B4() __asm__("fn_7F0846B4"); // slot 51
-    virtual void Unk7F0846BC() __asm__("fn_7F0846BC"); // slot 52
+    virtual TBOOL Unk7F0846BC() __asm__("fn_7F0846BC"); // slot 52
     virtual void Unk7F0846C4() __asm__("fn_7F0846C4"); // slot 53
     virtual void Unk7F0846CC() __asm__("fn_7F0846CC"); // slot 54
     virtual void Unk7F084708() __asm__("fn_7F084708"); // slot 55
