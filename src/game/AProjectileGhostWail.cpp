@@ -1,0 +1,129 @@
+// Unit 0x7F1856EC-0x7F185EE4 (was game/Unk7F1856EC.cpp): AProjectileGhostWail
+// (include/game/AProjectileGhostWail.h).
+
+#include <new>
+// The original's .rodata has TTextureFactory's strings after "bad_alloc",
+// before this unit's float constants and vtable.
+#include "toshi/TTextureFactory.h"
+#include "game/AProjectileGhostWail.h"
+#include "game/ANTWorldEntity.h"
+#include "game/TUnk7F05EF50.h"
+#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/TUnk801958E8.h"
+#include "toshi/TMath.h"
+#include "toshi/TString8.h"
+
+TDEFINE_CLASS(AProjectileGhostWail, AProjectile, 0x10000, 16);
+
+AProjectileGhostWail::AProjectileGhostWail()
+    : AProjectile(0xE), m_pUnk44(TNULL), m_oUnk48(0.0f)
+{
+    m_iUnk9C = 0;
+    TUnk7F05EF50 *pManager = lbl_801958A0;
+    {
+        TString8 oName("fx_ghostwail", 0);
+        m_pUnk40 = pManager->Unk7F05F25C(oName);
+    }
+    m_pUnk40->Unk7F05BBDC(TMatrix44::IDENTITY);
+    m_pUnk40->Unk7F05C010(0);
+    m_pUnk40->Unk7F05CBEC();
+    m_pUnk40->Unk7F05CD80(0);
+}
+
+AProjectileGhostWail::~AProjectileGhostWail()
+{
+    AModelInstance *pModel = m_pUnk40;
+    m_pUnk40 = TNULL;
+    lbl_801958A0->Unk7F05F410(pModel);
+}
+
+void AProjectileGhostWail::Unk03(TFLOAT a_fDeltaTime)
+{
+    TUnk7F1E4F50 *pUnk = &m_oUnk48;
+    pUnk->Unk7F1E504C(a_fDeltaTime);
+    TFLOAT fValue = pUnk->m_fUnk38;
+    TMath::Unk7F28FC74(fValue, 0.0f, 1.0f);
+    if (!(fValue > 0.0f)) {
+        Unk06();
+        return;
+    }
+
+    m_pUnk40->Unk7F05C5A0(a_fDeltaTime);
+    AProjectile::Unk03(a_fDeltaTime);
+    m_pUnk40->Unk7F05BEC0(m_vUnk10);
+
+    m_fUnk8C += m_fUnk90 * a_fDeltaTime;
+    TMath::Unk7F28FC74(m_fUnk8C, 0.15f, 2.0f);
+    m_pUnk40->m_vUnk20.x = m_fUnk8C;
+    m_pUnk40->m_vUnk20.y = m_fUnk8C;
+    m_pUnk40->m_vUnk20.z = m_fUnk8C;
+    m_pUnk40->m_vUnk20.w = 1.0f;
+
+    TVector4 oQuery(m_vUnk10);
+    oQuery.w = m_fUnk8C * 0.5f;
+    TVector4 oUnk;
+    TFLOAT fDist = 0.0f;
+    TObject *pFound = TUnk801958E8::ms_pSingleton->Unk7F064424(
+        &oQuery, &fDist, &oUnk, m_pUnk44->m_pUnk20, TNULL, 0x22, 0xC1, 0x27);
+    if (pFound) {
+        ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(*pFound);
+        switch (m_iUnk9C) {
+        case 0:
+            rTarget.Unk7F084650(static_cast<TObject *>(this), 0x1A, &m_vUnk10);
+            break;
+        case 1:
+            rTarget.Unk7F084650(static_cast<TObject *>(this), 0x1B, &m_vUnk10);
+            break;
+        case 2:
+            rTarget.Unk7F084650(static_cast<TObject *>(this), 0x1C, &m_vUnk10);
+            break;
+        }
+    }
+}
+
+void AProjectileGhostWail::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
+{
+    m_vUnk10 = a_rUnk10;
+    m_vUnk20 = a_rUnk20;
+    m_iUnk30 = 1;
+    Unk7F16C540();
+
+    m_pUnk40->Unk7F05C5A0(0.0f);
+    m_pUnk40->Unk7F05C010(1);
+    m_oUnk48.Unk7F1E5038();
+    m_fUnk8C = 0.15f;
+}
+
+void AProjectileGhostWail::Unk7F185CA8(TFLOAT a_fUnused, ANTWorldEntity *a_pUnk44, TFLOAT a_f94,
+                                       TMatrix44 &a_rMatrix, TFLOAT a_f90, TFLOAT a_fUnk1,
+                                       TFLOAT a_fTime1, TFLOAT a_fUnk2, TFLOAT a_fTime2,
+                                       TFLOAT a_f98, TINT a_iUnk9C)
+{
+    m_pUnk44 = a_pUnk44;
+    m_pUnk40->Unk7F05BBDC(a_rMatrix);
+    m_fUnk94 = a_f94;
+    m_fUnk90 = a_f90;
+    m_oUnk48.Unk7F1E5010();
+    m_oUnk48.Unk7F1E4F90(a_fUnk1, a_fTime1);
+    m_oUnk48.Unk7F1E4F90(a_fUnk2, a_fTime2);
+    m_fUnk98 = a_f98;
+    m_iUnk9C = a_iUnk9C;
+}
+
+void AProjectileGhostWail::Unk06()
+{
+    if (m_iUnk30 != 0) {
+        AProjectile::Unk06();
+        m_pUnk40->Unk7F05C010(0);
+        m_pUnk44 = TNULL;
+    }
+}
+
+void AProjectileGhostWail::Unk07()
+{
+    Unk06();
+}
+
+// Stand-in for a removed inline member: its -1.0f stays in this unit's
+// .rodata after the other constants.
+TSTRIPPED TFLOAT AProjectileGhostWail::UnkStripped() { return -1.0f; }

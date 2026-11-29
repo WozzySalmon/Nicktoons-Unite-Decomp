@@ -1951,10 +1951,12 @@ game/AProjectileGhostRageVortex.cpp:
 	.rodata     start:0x8008BDE8 end:0x8008BF38
 	.bss        start:0x8012B990 end:0x8012B9C0
 
-game/Unk7F1856EC.cpp:
+game/AProjectileGhostWail.cpp:
 	.vmtext     start:0x7F1856EC end:0x7F185EE4
 	.ctors      start:0x7F314E20 end:0x7F314E24
 	.dtors      start:0x7F315700 end:0x7F315704
+	.rodata     start:0x8008BF38 end:0x8008C058
+	.bss        start:0x8012B9C0 end:0x8012B9F0
 
 game/Unk7F185EE4.cpp:
 	.vmtext     start:0x7F185EE4 end:0x7F186D10

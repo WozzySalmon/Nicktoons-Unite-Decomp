@@ -8,6 +8,8 @@
 // the original's code. Only the trace called by the projectiles is declared.
 class TUnk7F068444;
 
+class TObject;
+
 class TUnk801958E8 {
 public:
     // The collision search used by AEntityAnimUnitTest. Its two output
@@ -22,6 +24,10 @@ public:
     // The search APropTransporter::Unk7F13A280 uses before its slot-14 call.
     TINT Unk7F062DA0(const TVector4 &a_rcUnk, void *a_pUnk, void *a_pUnk2,
                      void *a_pUnk3, TINT a_iUnk, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F062DA0");
+    // The projectile trace, whose hit data holds the target's TObject.
+    TObject *Unk7F064424(TVector4 *a_pQuery, TFLOAT *a_pfValue, void *a_pUnk,
+                         void *a_pIgnored, void *a_pUnk2, TINT a_iUnk1, TINT a_iUnk2,
+                         TINT a_iUnk3) __asm__("fn_7F064424");
     // The shorter ray cast AProjectileDebris uses (fn_7F063D0C).
     TINT Unk7F063D0C(const TVector4 &a_rStart, const TVector4 &a_rDirection,
                      TFLOAT &a_rDistance, void *a_pFilter, void *a_pCallback,

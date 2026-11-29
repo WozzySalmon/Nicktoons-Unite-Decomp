@@ -7041,3 +7041,39 @@ UNVERIFIED as expected, and two functions differ:
   - The merged headers use main's declarations where they are right. `fn_7F28D9CC` loads `"%d"` and never reads `m_bPrintUnsignedAsHex`, so it is the signed `Put(TINT)` (declared `Unk7F28D9CC` because `TBOOL` is `int` here and cannot overload it); `fn_7F28DA04` is the unsigned overload. `PPropertyValue` getters/types, `PProperty` and `PProperties::GetProperties()`, and `TDList<T>::Iterator` (with `IteratorBegin`/`IteratorEnd`, leaving `Begin`/`End` alone) were added to the existing headers. `TRef.h` is untouched.
   - Stand-ins for removed inline functions must be declared TSTRIPPED in the header but **defined out of line in this .cpp**: defining them inline in the header emits `"Can't save: "`, `"["`, `"]"` and `"\n"` into every unit that includes it. That grew `toshi/TGUIDialogBlock.cpp`'s `.rodata` by 0x20 and shifted all later sections, breaking the binary check even though this unit is linked from original bytes.
   - `Put(const TPString16 &)` matches with `if (!m_pPtr) { empty } else { pooled }`; a ternary or a test of the positive pointer makes GCC invert the branch. `Put(TCHAR, int)` matches in length with an unsigned loop counter `TUINT i = a_iCount; while (i-- > 0)`; only the final `bne` instead of `bgt` differs.
+- `game/AProjectileGhostWail.cpp` (was `game/Unk7F1856EC.cpp`) has its real
+  source but stays NonMatching: `Unk03` still differs. The 0xA0-byte,
+  16-aligned class derives from `AProjectile`; it loads a counted
+  `fx_ghostwail` model, keeps an owner entity at 0x44 and a keyframed effect
+  value at 0x48, and asks the collision search at `lbl_801958E8` for a target
+  to hit. The extra float arguments of `fn_7F185CA8` start at f2 (f1 is passed
+  by callers but unused), and its declaration interleaves integer and float
+  parameters for ProDG's saved-register allocation to match.
+  - Built against main's headers: the counted model is a `TRef<AModelInstance>`
+    member and is assigned with `m_pUnk40 = p;` / `m_pUnk40 = TNULL;` — no
+    counting, `TUnk7F05D870Delete` or pointer-to-pointer tricks. That change
+    took the destructor from 36 differing instructions to 11: its implicit
+    `TRef` destruction now gives the original's second release block after
+    the keyframe vtable store, and the constructor still verifies. The matrix
+    argument is main's `TMatrix44::IDENTITY`. The only shared-header addition
+    still needed is `TUnk801958E8::Unk7F064424`, added to main's version and
+    returning the hit's `TObject *`; the entity conversion is a reference
+    `static_cast`, so there are no byte casts.
+  - The leftover -1.0f in this unit's `.rodata` comes from a `TSTRIPPED`
+    non-static member stand-in, not a free or static helper; the class's
+    vtable makes GCC keep the constant in this unit.
+  - Keeping `&m_oUnk48` in a named local pointer makes ProDG keep the keyframe
+    object and the two constant-pool bases live across the keyframe call,
+    giving the original frame (0x60) and saved registers (r27-r31). The
+    model's four floats at +0x20 are the clamped effect value three times and
+    1.0f; the query vector's w is the effect value * 0.5f.
+  - `Unk03` uses a plain three-case `switch` with `break` (no `goto`). Every
+    natural form tried leaves ProDG cross-jumping the two identical
+    virtual-hit tails and the common epilogue outside the function, where the
+    original keeps them inside. The remaining destructor difference is two
+    instruction-scheduling groups: the null pointer is materialised before
+    the first refcount test, and the keyframe vtable store follows the first
+    manager call instead of preceding the second release. All other
+    functions, the class data and the static initialiser match; both OK
+    checks and `check_link.py` pass because the unit is linked from the
+    original bytes.

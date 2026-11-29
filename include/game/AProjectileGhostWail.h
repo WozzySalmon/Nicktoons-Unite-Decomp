@@ -1,0 +1,47 @@
+#ifndef GAME_APROJECTILEGHOSTWAIL_H
+#define GAME_APROJECTILEGHOSTWAIL_H
+
+#include "game/AProjectile.h"
+#include "game/AModelInstance.h"
+#include "game/TUnk7F1E4F50.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TRef.h"
+
+class ANTWorldEntity;
+
+// The ghost's wail projectile (0xA0 bytes, 16-aligned; the name comes from
+// the class-name string in the unit). It carries a counted model instance,
+// an owner entity, a keyframed value driving the effect and four parameters.
+// The code is in src/game/AProjectileGhostWail.cpp.
+class AProjectileGhostWail : public AProjectile {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileGhostWail();
+    virtual ~AProjectileGhostWail();
+
+    virtual void Unk03(TFLOAT a_fDeltaTime);
+    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Unk06();
+    virtual void Unk07();
+
+    // f1 is passed by the callers but this function never reads it.
+    void Unk7F185CA8(TFLOAT a_fUnused, ANTWorldEntity *a_pUnk44, TFLOAT a_f94,
+                     TMatrix44 &a_rMatrix, TFLOAT a_f90, TFLOAT a_fUnk1, TFLOAT a_fTime1,
+                     TFLOAT a_fUnk2, TFLOAT a_fTime2, TFLOAT a_f98, TINT a_iUnk9C);
+
+    TRef<AModelInstance> m_pUnk40; // 0x40: counted "fx_ghostwail" model
+    ANTWorldEntity *m_pUnk44;  // 0x44: the entity that fired it
+    TUnk7F1E4F50 m_oUnk48;     // 0x48: keyframed effect value
+    TFLOAT m_fUnk8C;           // 0x8C
+    TFLOAT m_fUnk90;           // 0x90
+    TFLOAT m_fUnk94;           // 0x94
+    TFLOAT m_fUnk98;           // 0x98
+    TINT m_iUnk9C;             // 0x9C
+
+    // Stand-in for a removed inline member: its -1.0f stays in this unit's
+    // .rodata; the TSTRIPPED code is dropped by the build.
+    TFLOAT UnkStripped() TSTRIPPED;
+};
+
+#endif
