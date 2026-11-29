@@ -5137,3 +5137,27 @@ vtable, and a TPString8Static holds "L13_CS2".
 - ProDG 3.7 never emits the original's `subic.` countdown for a variable trip count tried as `for (i = n; i > 0; i--)`, `while (i--)`, `do ... while (--i)`, count-up/indexed forms, `TINT`/`TUINT`/8-/16-bit/pointer counters, with or without the placement-new null check; it always emits `addic -1`. It uses `subic. 1` only for a constant trip count.
 - `TShader.h` gained an inline `IsValidated()` (`m_State & State_Validated`): ASpriteShaderHAL's Validate/Invalidate need it, and its code proves the test.
 - `tools/link_unit.py` only accepts one range per section (it takes `v[0]`/`v[1]`) and refuses renames outside the unit's ranges; extra `.bss` pairs are silently ignored and `ngcld` then exits 99 without a message. The parent ASpriteMesh destructor (`fn_7F04BCA4`, outside this unit) had to be renamed to `_._11ASpriteMesh` with `tools/rename.py`; so did the Flush/Render swap, because link_unit.py cannot rename a symbol to a name that already exists.
+- `game/AShieldCalamitousVlad.cpp` (was `game/Unk7F1F429C.cpp`) is linked.
+  - The 0x1B0-byte shield derives from AShieldVlad (game/Unk7F1F1AF4.cpp,
+    0x1A0 bytes, parent AShield) and adds a TVector4 at 0x1A0. Its constructor
+    calls AShieldVlad's (fn_7F1F1F60) with 1.0f and copies the vector argument
+    into that member; m_iUnk170 becomes -1. Slot 81/82 copy the translation at
+    0x60 plus that vector into the three 8-byte objects at 0x180; slot 14
+    passes the same sum to AShield's slot 14 and scales its y by the shared
+    -0.65f; slot 33 rejects Calamitous objects before asking the first free
+    effect at 0x150 to draw an impact.
+  - vtdiff of lbl_8009FC70 against lbl_8009E3A0 gives the six overrides;
+    slot 83 (fn_7F1F2640) stays AShieldVlad's. `include/game/AShieldVlad.h`
+    declares only the slots that differ from main's AShield.h, following
+    main's vector-taking slot 14 and TUnk7F1ED53C slot-1 signatures.
+    fn_7F1F22DC was renamed `_._11AShieldVlad` so the destructor can call it;
+    every function in this unit is renamed to its compiled name and has no
+    address label.
+  - The 8-byte objects at 0x180 use TUnk7F1F0B4C's two address-named member
+    functions directly; no constructor, placement new or operator new is
+    needed. The collision filter at 0x20 is main's TUnk7F068444 from
+    ACameraCollisionEdge.h.
+  - `toshi/TRenderName.h`'s unused inline `SetName` supplies `""` and the
+    "[ERROR] ..." string after "bad_alloc"; the constructor's 1.0f and two
+    TSTRIPPED stand-ins (-1.0f, 0.0f) fill 0x8009FC4C-0x8009FC54 before the
+    vtable. `.rodata` is 0x8009FC18-0x8009FF70, `.bss` the 0x30-byte TClass.

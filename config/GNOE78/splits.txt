@@ -2489,10 +2489,12 @@ game/AShieldCalamitousPlankton.cpp:
 	.rodata     start:0x8009F8A0 end:0x8009FC18
 	.bss        start:0x8012D274 end:0x8012D2A4
 
-game/Unk7F1F429C.cpp:
+game/AShieldCalamitousVlad.cpp:
 	.vmtext     start:0x7F1F429C end:0x7F1F4734
 	.ctors      start:0x7F314FD4 end:0x7F314FD8
 	.dtors      start:0x7F315888 end:0x7F31588C
+	.rodata     start:0x8009FC18 end:0x8009FF70
+	.bss        start:0x8012D2A4 end:0x8012D2D4
 
 game/Unk7F1F4734.cpp:
 	.vmtext     start:0x7F1F4734 end:0x7F1F4EA0
