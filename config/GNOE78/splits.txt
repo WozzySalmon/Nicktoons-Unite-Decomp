@@ -1234,10 +1234,12 @@ game/Unk7F1375A0.cpp:
 	.ctors      start:0x7F314C80 end:0x7F314C84
 	.dtors      start:0x7F315564 end:0x7F315568
 
-game/Unk7F1378E4.cpp:
+game/APropSoundEmitter.cpp:
 	.vmtext     start:0x7F1378E4 end:0x7F137CA0
 	.ctors      start:0x7F314C84 end:0x7F314C88
 	.dtors      start:0x7F315568 end:0x7F31556C
+	.rodata     start:0x80078478 end:0x80078780
+	.bss        start:0x8012A51C end:0x8012A54C
 
 game/Unk7F137CA0.cpp:
 	.vmtext     start:0x7F137CA0 end:0x7F138780

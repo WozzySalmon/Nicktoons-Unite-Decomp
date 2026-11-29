@@ -3348,3 +3348,29 @@ overlay set through `fn_7F011158`). Found:
   APickupHealth, the three APickupSmall vtable labels had already been renamed
   to their generated names, so the inline destructor verifies. The two
   `_GLOBAL_` stubs remain UNVERIFIED only for their shared static-init call.
+- `game/APropSoundEmitter.cpp` (was `game/Unk7F1378E4.cpp`) is linked. The
+  class is an `ANTWorldEntity` (0xF0 bytes, alignment 16) with six named
+  properties at 0xD0-0xE8: slot 34 reads `SoundEffect`, `StartPlaying`,
+  `MinSoundDistance`, `MaxSoundDistance` and `SoundVolumeFraction`; slot 11
+  starts the sound on `lbl_80195730` with `m_fMaxSoundDistance` squared and
+  stops it again, and slot 43 toggles `StartPlaying`. The two unnamed words
+  at 0xDC/0xE0 are the running flag and the sound handle. Four overrides
+  (slots 1, 11, 34, 43) give a primary vtable with exactly those four
+  differences from ANTWorldEntity's; both vtables were renamed to ProDG's
+  `_vt.17APropSoundEmitter` names.
+  - The constructor had to be written as an initializer list: the same
+    assignments in its body made GCC give 30.0f/10.0f/1.0f the registers f13,
+    f12, f0 where the original uses f0, f13, f12.
+  - Slot 11 keeps `StartPlaying` in a local (r30) across the sound-manager
+    call, and passes the sound handle in r4 to `fn_7F03D078`: that function
+    passes r4 on to `fn_7F03D0A0`, which tests it. Leaving the argument out
+    changed two instructions.
+  - Two `TSTRIPPED` static members stand in for inline functions the original
+    linker removed: one gives the 0.0f before the constructor's constants,
+    the other the 1.0f before the vtable. Removing both left the linked
+    `.rodata` eight bytes short (`bad_alloc` is at 0x80078478, four bytes
+    before an 8-byte boundary, and GCC only aligns the following floats to
+    four), so the members stay; their own code is dropped by `TSTRIPPED`.
+    With them all 13 functions and the whole unit reach 100% in objdiff;
+    fncmp leaves only the two `_GLOBAL_` wrappers UNVERIFIED, as usual for a
+    `scope:local` static initialiser.

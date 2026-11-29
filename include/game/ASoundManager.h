@@ -3,6 +3,7 @@
 
 #include "toshi/TPString8.h"
 #include "toshi/TVector3.h"
+#include "toshi/TVector4.h"
 
 // The sound manager (game/Unk7F037D6C.cpp), which is still the original's
 // code. Only the functions this unit needs are declared; their names are
@@ -11,6 +12,8 @@ class ASoundManager {
 public:
     TINT Unk7F03CA00(const TPString8 &a_rName) __asm__("fn_7F03CA00");
     void Unk7F03CE84(TINT a_iSound, const TVector3 &a_rcPosition, TFLOAT a_fVolume) __asm__("fn_7F03CE84");
+    TINT Unk7F03CEBC(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fDistanceSq) __asm__("fn_7F03CEBC");
+    void Unk7F03D078(TINT a_iSound) __asm__("fn_7F03D078");
 
     static ASoundManager *ms_pSingleton __asm__("lbl_80195730");
 };
