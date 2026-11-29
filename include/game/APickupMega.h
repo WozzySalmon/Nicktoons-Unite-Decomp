@@ -23,7 +23,7 @@ public:
     ~APickupMega();
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F146078"); // slot 11
-    virtual void Unk7F084118() __asm__("fn_7F145EA8"); // slot 14
+    virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F145EA8"); // slot 14
     virtual void Unk7F082814() __asm__("fn_7F145B54"); // slot 19
     virtual void Unk7F083C50() __asm__("fn_7F1461D4"); // slot 22
     virtual void Unk7F1428AC() __asm__("fn_7F145F94"); // slot 72

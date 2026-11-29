@@ -16,7 +16,7 @@ public:
     virtual ~AAvoidanceBarrier();
 
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
-    virtual void Unk7F084118();                               // slot 14
+    virtual void Unk7F084118(const TVector4 &a_rcPosition);                               // slot 14
     virtual void Unk7F082B04(const TVector4 &a_rcColour);     // slot 66
     virtual TINT Unk7F084648() { return 0; }                  // slot 30
 

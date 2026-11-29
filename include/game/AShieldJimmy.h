@@ -18,7 +18,7 @@ public:
     virtual ~AShieldJimmy(); // slot 1
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F1EE2B8"); // slot 11
-    virtual void Unk7F084118() __asm__("fn_7F1EE31C"); // slot 14
+    virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F1EE31C"); // slot 14
     virtual void Unk7F1ECAC4() __asm__("fn_7F1EE1E0"); // slot 81
     virtual void Unk7F1ECBF8() __asm__("fn_7F1EE264"); // slot 82
     virtual void Unk7F1ECD24() __asm__("fn_7F1EE3A0"); // slot 83

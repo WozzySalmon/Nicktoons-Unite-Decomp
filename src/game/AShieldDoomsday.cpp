@@ -47,7 +47,7 @@ void AShieldDoomsday::Unk7F1ECAC4()
 
     TVector4 vec;
     Unk7F0840F0(vec);
-    Unk7F084118();
+    Unk7F084118(vec);
     m_pModel168->Unk7F05C010(1);
     Unk7F0823C4(1);
 }
@@ -96,8 +96,8 @@ void AShieldDoomsday::Unk7F082B5C(TFLOAT a_fDeltaTime)
         AShield::Unk7F082B5C(a_fDeltaTime);
 }
 
-void AShieldDoomsday::Unk7F084118()
+void AShieldDoomsday::Unk7F084118(const TVector4 &a_rcPosition)
 {
-    AShield::Unk7F084118();
+    AShield::Unk7F084118(a_rcPosition);
 }
 

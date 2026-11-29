@@ -34,9 +34,9 @@ void AShieldCrockerValve::Unk7F082B5C(TFLOAT a_fDeltaTime)
         AShield::Unk7F082B5C(a_fDeltaTime);
 }
 
-void AShieldCrockerValve::Unk7F084118()
+void AShieldCrockerValve::Unk7F084118(const TVector4 &a_rcPosition)
 {
-    AShield::Unk7F084118();
+    AShield::Unk7F084118(a_rcPosition);
 }
 
 TFLOAT AShieldCrockerValve::UnkStrippedZero()

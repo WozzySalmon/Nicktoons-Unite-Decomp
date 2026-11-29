@@ -25,9 +25,9 @@ ACalamitousCollisionEntity::~ACalamitousCollisionEntity()
     delete m_pUnk20;
 }
 
-void ACalamitousCollisionEntity::Unk7F084118()
+void ACalamitousCollisionEntity::Unk7F084118(const TVector4 &a_rcPosition)
 {
-    ANTWorldEntity::Unk7F084118();
+    ANTWorldEntity::Unk7F084118(a_rcPosition);
     TVector4 oVector = Unk7F0847A8();
     m_pUnk20->m_vUnk10 = oVector;
 }

@@ -24,7 +24,7 @@ public:
     ~AShield(); // slot 1: fn_7F1EC6D8 (renamed _._7AShield)
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F1ED094"); // slot 11
-    virtual void Unk7F084118() __asm__("fn_7F1ED258"); // slot 14
+    virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F1ED258"); // slot 14
     virtual void Unk7F083C50() __asm__("fn_7F1ED338"); // slot 22
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F1ECDA0"); // slot 33
     virtual void Unk7F082B04(const TVector4 &a_rcColour) __asm__("fn_7F1ECA78"); // slot 66

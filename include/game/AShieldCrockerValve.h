@@ -13,7 +13,7 @@ public:
     ~AShieldCrockerValve(); // slot 1 of the primary vtable
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F084118(); // slot 14
+    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
     virtual void Unk7F1ECAC4(); // slot 81
     virtual void Unk7F1ECBF8(); // slot 82
 

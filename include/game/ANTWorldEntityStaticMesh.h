@@ -17,7 +17,7 @@ public:
     virtual ~ANTWorldEntityStaticMesh(); // slot 1
 
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform) __asm__("fn_7F086F5C"); // slot 12
-    virtual void Unk7F084118() __asm__("fn_7F086F7C"); // slot 14
+    virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F086F7C"); // slot 14
     virtual void Unk7F084614() __asm__("fn_7F086F4C"); // slot 17
     virtual void Unk7F08461C(TINT a_iUnk) __asm__("fn_7F086F54"); // slot 18
     virtual void Unk7F083414() __asm__("fn_7F086F9C"); // slot 20

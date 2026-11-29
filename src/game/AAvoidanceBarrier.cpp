@@ -30,9 +30,9 @@ void AAvoidanceBarrier::Unk7F083FF4(const TMatrix44 &a_rcTransform)
     m_pUnk20->m_vUnk10 = oVec;
 }
 
-void AAvoidanceBarrier::Unk7F084118()
+void AAvoidanceBarrier::Unk7F084118(const TVector4 &a_rcPosition)
 {
-    ANTWorldEntity::Unk7F084118();
+    ANTWorldEntity::Unk7F084118(a_rcPosition);
     TVector4 oVec = Unk7F0847A8();
     m_pUnk20->m_vUnk10 = oVec;
 }

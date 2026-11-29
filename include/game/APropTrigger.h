@@ -25,7 +25,7 @@ public:
     // tools/vtdecl.py lbl_800824B8 lbl_80054DD8 include/game/ANTWorldEntity.h:
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F153F18"); // slot 11
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform) __asm__("fn_7F153BA0"); // slot 12
-    virtual void Unk7F084118() __asm__("fn_7F153C9C"); // slot 14
+    virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F153C9C"); // slot 14
     virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk) __asm__("fn_7F153F38"); // slot 32
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F153DFC"); // slot 34 and TUnk7F13ED24 slot 2
     virtual void Unk7F082B04(const TVector4 &a_rcColour) __asm__("fn_7F153D98"); // slot 66

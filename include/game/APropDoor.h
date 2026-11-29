@@ -18,7 +18,7 @@ public:
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F13F7B4"); // slot 11
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform) __asm__("fn_7F13F5BC"); // slot 12
-    virtual void Unk7F084118() __asm__("fn_7F13F6B8"); // slot 14
+    virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F13F6B8"); // slot 14
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F13FBF4"); // slot 34
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2) = 0; // slot 43: pure in APropDoor
     virtual void Unk7F082B04(const TVector4 &a_rcColour) __asm__("fn_7F13FB80"); // slot 66

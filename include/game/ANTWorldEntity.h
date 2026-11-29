@@ -73,7 +73,8 @@ public:
     // matrix; fn_7F083F24 returns them as one.
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform) __asm__("fn_7F083FF4"); // slot 12
     virtual void Unk7F0840B4() __asm__("fn_7F0840B4"); // slot 13
-    virtual void Unk7F084118() __asm__("fn_7F084118"); // slot 14
+    // Sets the position (copies a_rcPosition to 0x60).
+    virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F084118"); // slot 14
     virtual void Unk7F084608() __asm__("fn_7F084608"); // slot 15
     virtual void Unk7F084610() __asm__("fn_7F084610"); // slot 16
     virtual void Unk7F084614() __asm__("fn_7F084614"); // slot 17

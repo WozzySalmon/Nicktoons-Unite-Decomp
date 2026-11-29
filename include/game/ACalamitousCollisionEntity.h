@@ -15,7 +15,7 @@ class ACalamitousCollisionEntity : public ANTWorldEntity {
 public:
     ACalamitousCollisionEntity();
     virtual ~ACalamitousCollisionEntity();
-    virtual void Unk7F084118(); // slot 14
+    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
     virtual void Unk7F082B04(const TVector4 &a_rcColour); // slot 66
 
     // Stand-ins for removed inline functions: their empty string and -1.0f

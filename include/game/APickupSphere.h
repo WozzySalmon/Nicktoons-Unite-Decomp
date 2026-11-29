@@ -13,7 +13,7 @@ public:
     virtual ~APickupSphere(); // slot 1
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F148A40"); // slot 11
-    virtual void Unk7F084118() __asm__("fn_7F148D08"); // slot 14
+    virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F148D08"); // slot 14
     virtual void Unk7F082814() __asm__("fn_7F148E10"); // slot 19
     virtual void Unk7F083C50() __asm__("fn_7F149150"); // slot 22
     virtual void Unk7F084654() __asm__("fn_7F148DB4"); // slot 35

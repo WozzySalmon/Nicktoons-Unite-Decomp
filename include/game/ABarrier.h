@@ -16,7 +16,7 @@ public:
     virtual ~ABarrier();
 
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
-    virtual void Unk7F084118(); // slot 14
+    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
     virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
 
     // Stand-ins for members whose code the original linker removed: their
