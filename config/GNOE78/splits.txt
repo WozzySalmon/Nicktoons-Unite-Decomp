@@ -346,10 +346,12 @@ game/ALineShader.cpp:
 	.bss        start:0x800EF320 end:0x800EF3B0
 	.sdata      start:0x801957D8 end:0x801957DC align:4
 
-game/Unk7F04CB98.cpp:
+game/ALineShaderHAL.cpp:
 	.vmtext     start:0x7F04CB98 end:0x7F04D188
 	.ctors      start:0x7F314A08 end:0x7F314A0C
 	.dtors      start:0x7F3152F8 end:0x7F3152FC
+	.rodata     start:0x8004D358 end:0x8004D510
+	.bss        start:0x800EF3B0 end:0x800EF440
 
 game/AWorldShader.cpp:
 	.vmtext     start:0x7F04D188 end:0x7F04D634

@@ -1482,3 +1482,23 @@ overlay set through `fn_7F011158`). Found:
   The one `.cpp` gives only the second, so the unit's `.rodata` starts at
   0x80048CA8 and the first block belongs to no unit (dtk keeps its bytes).
   Splitting the unit into its two files would close the gap.
+- `game/ALineShaderHAL.cpp` (was `game/Unk7F04CB98.cpp`) is linked, all 32
+  functions VERIFIED. It registers the three GameCube line-drawing classes
+  (ALineShaderHAL and its material and mesh, as in OpenBarnyard's DX8 port).
+  The shader adds no fields to ALineShader; AddLineDirect copies the renderer's
+  3x4 model-view matrix (0x30 bytes, not a TMatrix44), sets up GX and writes
+  two coloured vertices to the FIFO. CreateMaterial/CreateMesh return zero and
+  the other overrides do nothing.
+- The four empty overrides are written out after the static initialiser in
+  definition order (StartFlush, EndFlush, AddTriangle, AddLines), before the
+  material and mesh's implicit destructors; the inline definitions have to be
+  placed between the shader and material class declarations. The source's
+  non-inline function order also has to be the original's: Create comes before
+  OnDestroy, and CreateMesh after Render, or the linked DOL puts the functions
+  at the wrong addresses even though every individual function compares equal.
+- The GX FIFO at 0xCC008000 is modelled as a volatile member of a struct at
+  0xCC000000: that is what a memory-mapped register needs (otherwise GCC
+  discards the duplicate stores), and it also gives ProDG the original's
+  `lis 0xcc01 / stfs -0x8000(r9)` addressing. `toshi/TRenderName.h` is included
+  for the "[ERROR] %s is to long..." string its inline SetName leaves in this
+  unit's .rodata; no function in the unit uses it.
