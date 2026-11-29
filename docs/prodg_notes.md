@@ -3559,3 +3559,27 @@ overlay set through `fn_7F011158`). Found:
   AActorJorgen); an inline copy emits it at the end of the unit's rodata.
   Without both constants the whole .data section and every absolute address
   in the game shift by 8.
+- `game/AJimmyBehaviour.cpp` (was `game/Unk7F0AF4F0.cpp`) is linked: 14/14
+  functions and all 0x410 code bytes match. AJimmyBehaviour (0x1110 bytes)
+  overrides APlayerBehaviour's slots 12, 25, 33 and 34. Slot 12 picks a
+  random 0.1-0.25 delay for event 2 (the same code as ABobBehaviour); slot 25
+  returns four speeds from the singleton at lbl_8019599C by the character's
+  state at 0x174; slot 33 turns event 6 into the owner's state-change call
+  with (1, -1.0f) and otherwise calls the parent; slot 34 returns 0.
+- The `.rodata` string before the floats is TRenderName.h's inline `SetName`
+  message. Including TTextureFactory.h for it adds the two HAL strings too,
+  which the original does not have here; including toshi/TRenderName.h gives
+  the exact bytes. The floats/-1.0f/0.0f come from the four overrides, with
+  no stripped stand-ins.
+- AAIBehaviour.h slot 34's return type was `void`; both fn_7F1B9C28 and this
+  unit's override end in `li r3,0; blr`, so it is declared `TBOOL` returning
+  `TFALSE` in both. TUnk8019599C.h gained the three floats at 0x0..0x8 of
+  the inner object, its float at 0x98, and the pointer at 0x8 of the singleton
+  (slot 25 reads all four).
+- The constructor and the four virtual overrides are declared without
+  `__asm__` labels; `tools/rename.py` gave each its compiled name in
+  symbols.txt (`__15AJimmyBehaviour`, `Unk7F1B7740__15AJimmyBehaviouriPv`,
+  `Unk7F1B9C20__15AJimmyBehaviourii`, `Unk7F1B9C28__15AJimmyBehaviour`,
+  `Unk7F1B7F64__15AJimmyBehaviourPfT1`), and link.json records all five.
+  The two `_GLOBAL_.I/.D` functions stay UNVERIFIED in fncmp because they
+  call the unit-local static initialiser, which has no global name.

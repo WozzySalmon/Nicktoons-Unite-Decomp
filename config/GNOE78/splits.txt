@@ -645,10 +645,12 @@ game/Unk7F0AF118.cpp:
 	.ctors      start:0x7F314AC4 end:0x7F314AC8
 	.dtors      start:0x7F3153A8 end:0x7F3153AC
 
-game/Unk7F0AF4F0.cpp:
+game/AJimmyBehaviour.cpp:
 	.vmtext     start:0x7F0AF4F0 end:0x7F0AF900
 	.ctors      start:0x7F314AC8 end:0x7F314ACC
 	.dtors      start:0x7F3153AC end:0x7F3153B0
+	.rodata     start:0x8005AD18 end:0x8005AF30
+	.bss        start:0x80127908 end:0x80127938
 
 game/AJimmySchedule.cpp:
 	.vmtext     start:0x7F0AF900 end:0x7F0AFAF8

@@ -9,7 +9,10 @@ class TUnk7F039648;
 // so far.
 class TUnk8019599CInner {
 public:
-    TUINT8 m_aUnk00[0x10]; // 0x0
+    TFLOAT m_fUnk00;       // 0x0: AJimmyBehaviour's slot 25 reads these three
+    TFLOAT m_fUnk04;       // 0x4
+    TFLOAT m_fUnk08;       // 0x8
+    TUINT8 m_aUnk0C[0x4];  // 0xC
     TFLOAT m_fUnk10;       // 0x10
     TFLOAT m_fUnk14;       // 0x14
     TFLOAT m_fUnk18;       // 0x18
@@ -30,6 +33,8 @@ class TUnk8019599CEntry {
 public:
     TUINT8 m_aUnk00[0x10]; // 0x0
     TINT m_iUnk10;         // 0x10: ADoomsdayTrooperUW starts its two counters at it
+    TUINT8 m_aUnk14[0x84]; // 0x14
+    TFLOAT m_fUnk98;       // 0x98: AJimmyBehaviour's slot 25 reads it
 };
 
 // Placeholder for the object whose pointer is at lbl_8019599C (the TRB
@@ -38,7 +43,9 @@ public:
 class TUnk8019599C {
 public:
     TUnk8019599CEntry *m_pUnk00; // 0x0
-    TUINT8 m_aUnk04[0x30];       // 0x4
+    TUINT8 m_aUnk04[0x4];        // 0x4
+    TUnk8019599CEntry *m_pUnk08; // 0x8: AJimmyBehaviour's slot 25 reads it
+    TUINT8 m_aUnk0C[0x28];       // 0xC
     TUnk8019599CInner *m_pUnk34; // 0x34
     TUINT8 m_aUnk38[0x10];       // 0x38
     TUnk8019599CInner *m_pUnk48; // 0x48

@@ -1,0 +1,71 @@
+// Unit 0x7F0AF4F0-0x7F0AF900 (was game/Unk7F0AF4F0.cpp): AJimmyBehaviour
+// (include/game/AJimmyBehaviour.h).
+
+#include <new>
+// Nothing here uses it, but the original's .rodata has TRenderName's string
+// after "bad_alloc" and before the floats, as in ADoodleBobSchedule's unit.
+#include "toshi/TRenderName.h"
+#include "game/APlayerBehaviour.h"
+#include "game/ANTWorldEntity.h"
+#include "game/ANTCharEntity.h"
+#include "game/ARandom.h"
+#include "game/AJimmyBehaviour.h"
+#include "game/TUnk8019599C.h"
+
+TDEFINE_CLASS(AJimmyBehaviour, APlayerBehaviour, 0x10000, 16);
+
+AJimmyBehaviour::AJimmyBehaviour() {}
+
+AJimmyBehaviour::~AJimmyBehaviour() {}
+
+void AJimmyBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
+{
+    if (a_pUnk != TNULL) {
+        if (a_iUnk == 2) {
+            TFLOAT fMin = 0.1f;
+            TFLOAT fMax = 0.25f;
+            m_fUnk18 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
+        } else {
+            APlayerBehaviour::Unk7F1B7740(a_iUnk, a_pUnk);
+        }
+    }
+    APlayerBehaviour::Unk7F1B7740(a_iUnk, a_pUnk);
+}
+
+TBOOL AJimmyBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
+{
+    if (a_iArg2 == 6) {
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(1, -1.0f);
+        return TTRUE;
+    }
+    return APlayerBehaviour::Unk7F1B9C20(a_iArg1, a_iArg2);
+}
+
+TBOOL AJimmyBehaviour::Unk7F1B9C28()
+{
+    return TFALSE;
+}
+
+TBOOL AJimmyBehaviour::Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2)
+{
+    switch (((ANTCharEntity *)m_pUnk0C)->m_iUnk174) {
+    case 0:
+        *a_pf1 = 0.0f;
+        *a_pf2 = TUnk8019599C::ms_pSingleton->m_pUnk48->m_fUnk00;
+        return TTRUE;
+    case 3:
+        *a_pf1 = 0.0f;
+        *a_pf2 = TUnk8019599C::ms_pSingleton->m_pUnk48->m_fUnk04;
+        return TTRUE;
+    case 2:
+        *a_pf1 = 0.0f;
+        *a_pf2 = TUnk8019599C::ms_pSingleton->m_pUnk48->m_fUnk08;
+        return TTRUE;
+    case 1:
+        *a_pf1 = 0.0f;
+        *a_pf2 = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk98;
+        return TTRUE;
+    default:
+        return AAIBehaviour::Unk7F1B7F64(a_pf1, a_pf2);
+    }
+}

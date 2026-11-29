@@ -50,7 +50,9 @@ public:
     // ADoodleBobBehaviour's slot 33 calls this with two arguments and tests
     // its result as a TBOOL (fn_7F0AEF94); this implementation ignores them.
     virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F1B9C20"); // slot 33
-    virtual void Unk7F1B9C28() __asm__("fn_7F1B9C28"); // slot 34
+    // Its own code, fn_7F1B9C28, is `li r3,0; blr`; AJimmyBehaviour's
+    // override returns 0 too, so this slot has a TBOOL return value.
+    virtual TBOOL Unk7F1B9C28() __asm__("fn_7F1B9C28"); // slot 34
     virtual void Unk7F1B88AC() __asm__("fn_7F1B88AC"); // slot 35
     virtual void Unk7F1B8028() __asm__("fn_7F1B8028"); // slot 36
     virtual void Unk7F1B9C30() __asm__("fn_7F1B9C30"); // slot 37
