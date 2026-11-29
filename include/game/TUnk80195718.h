@@ -1,0 +1,27 @@
+#ifndef GAME_TUNK80195718_H
+#define GAME_TUNK80195718_H
+
+#include "toshi/Defines.h"
+
+// Placeholder for the object whose pointer is at lbl_80195718. Only the
+// fields APatrick reads are declared (its unit is still original code).
+class TUnk80195718Inner {
+public:
+    TINT m_iUnk00;                  // 0x0
+    TFLOAT m_fUnk04;                // 0x4
+    TFLOAT m_fUnk08;                // 0x8
+    TUINT8 m_aUnk0C[0x4];           // 0xC..0xF
+    TINT m_iUnk10;                  // 0x10
+    TUINT8 m_aUnk14[0x4];           // 0x14..0x17
+    TINT m_iUnk18;                  // 0x18
+};
+
+class TUnk80195718 {
+public:
+    TUINT8 m_aUnk00[0x4];           // 0x0
+    TUnk80195718Inner *m_pUnk4;     // 0x4
+
+    static TUnk80195718 *ms_pSingleton __asm__("lbl_80195718");
+};
+
+#endif

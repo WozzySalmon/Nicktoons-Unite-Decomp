@@ -7590,3 +7590,29 @@ collision filter by -VEC_NEGY times slot 28's vector's y component.
 - Slot 79 was fixed upstream: APickup2.h/APickupSphere.h/APickupMega.h now declare `Unk7F142E48(TINT)` because every override reads r4; this unit uses that declaration instead of its earlier local no-argument workaround.
 - The three vtable labels were renamed to GCC's `_vt.21APickupUnlimitedPower{,.7TObject,.12TUnk7F13ED24}`; the file's static constructor is named after the first global function, `TUnk7F14A874`'s constructor, not after GetClass.
 - After the rebase, main's `include/game/APickupSubquestToken.h`, `TUnk7F14934C.h`, `TUnk801959D0.h` and `AWeaponWaterSprayImpl.h` were kept and are used unchanged. Main's versions already declare `Unk7F080774`, the helper class and its methods, and `TUnk7F22CF48Obj::m_vUnk20` at 0x20; no member needed adding. Only `APickupMega.h` changed: its 0x240 byte array is now a real `AAnimatableObject m_oUnk240` (0x40 bytes) followed by the remaining padding, so the model ref is reached as `m_oUnk240.GetModelRef()`. The shared two-pi constant uses main's `g_fTwoPi` declaration. The config files were restored from HEAD and this unit relinked with `tools/link_unit.py` so no other unit's configuration changed.
+- `game/APatrick.cpp` (was `game/Unk7F09A928.cpp`) has its real source but stays
+  NonMatching: the constructor `__8APatrick` still has 8 instruction differences
+  (GCC schedules `li r10,1`/the component stores where the original has
+  `addi r10,r31,0x84`, `li r8,1` and the flag's `lwzx`/`rlwinm`/`stwx`).
+  APatrick is a 0x320-byte character deriving from ASandy: it clears a flag,
+  sets two floats, reads a motor and an animation component, and checks named
+  "patpoint" fly-through points. `Unk7F082B5C` first tests `m_fUnk310` against
+  2.13f, then against 0.0f; using 0.0f/5.0f there made the constants at
+  lbl_80058180/lbl_80058184 wrong (the 5.0f belongs to GetFloatMinMax). All other functions, the static initialiser
+  and the inline functions verify. Own functions are declared under C++ names;
+  the original `fn_` symbols are renamed to their mangled names, with no
+  `__asm__` labels on them.
+- Built against main's headers: main's `AFlyThroughState.h`, `APropInteractable.h`,
+  `AFriendEntity`, `FindComponent<T>()`, `m_iUnk84`, `m_strUnkB4`, `m_fUnk158`,
+  `m_pUnkA0` (`TUnk7F0AFC6C`) and `Unk7F085164(TVector4 *)` are used unchanged.
+  The 0xA0 component is main's `TUnk7F0AFC6C` (an AAIBehaviour): its slots 16
+  and 17 are proven by this unit to return a TVector4 and an entity, so main's
+  `AAIBehaviour` declarations were corrected to those types. The 0xF0/0xF4
+  fields and ASandy's constructor/destructor, slot overrides and 0x2E0/0x2F0
+  members were added where main lacked them. `TRandom::GetFloatMinMax` is
+  OpenBarnyard's and gives the original's non-folded `upper - lower`.
+- TSTRIPPED inline members of APatrick (the allowed stand-in form for strings
+  kept by the original linker) put `""`, "Sandy", "PatrickFace", the error
+  message and "patrick" in the original order after "bad_alloc". With the correct 2.13f in the
+  code, `Unk7F082B5C__8APatrickf` verifies completely (its `.rodata` matches);
+  the remaining `$$` on the destructor is just the unlinked vtable data.

@@ -1,0 +1,144 @@
+// Unit 0x7F09A928-0x7F09B16C (was game/Unk7F09A928.cpp): APatrick
+// (include/game/APatrick.h).
+#include <new>
+#include "game/APatrick.h"
+#include "game/AFlyThroughState.h"
+#include "game/APropInteractable.h"
+#include "game/TUnk7F0AFC6C.h"
+#include "game/TUnk80195718.h"
+#include "game/ARandom.h"
+#include "game/AApplication.h"
+#include "game/AMotorComponent.h"
+#include "game/TUnk7F0154C0.h"
+#include "toshi/TStringManager.h"
+#include "toshi/TPString8.h"
+
+TDEFINE_CLASS(APatrick, ASandy, 0x10000, 16);
+
+APatrick::APatrick()
+    : ASandy("patrick")
+{
+    m_iUnk318 = 0;
+    m_fUnk310 = -1.0f;
+    m_fUnk314 = -1.0f;
+
+    Unk7F08461C(0);
+    m_fUnk15C = 3.0f;
+    m_fUnk158 = 2.5f;
+    m_pUnkA0->m_iUnkF0 = 1;
+    m_iUnk84 &= ~4;
+    m_pUnkA0->m_iUnkF4 = 0;
+    Unk7F085164(&m_pMotor->Unk24());
+    Unk7F076560();
+    Unk7F07678C(0x289);
+    Unk7F0767A0(TUnk80195718::ms_pSingleton->m_pUnk4->m_iUnk00,
+                TUnk80195718::ms_pSingleton->m_pUnk4->m_fUnk04,
+                TUnk80195718::ms_pSingleton->m_pUnk4->m_fUnk08);
+
+    if (m_pUnk2E0) {
+        TUnk7F0154C0::ms_pSingleton->RemoveMessageBox(m_pUnk2E0);
+        delete m_pUnk2E0;
+        m_pUnk2E0 = TNULL;
+    }
+
+    m_strUnk8 = "patrick";
+}
+
+void APatrick::Unk7F08467C(ANTWorldEntity *a_pEntity, void *a_pUnk2)
+{
+    TClass *pClass = &APropInteractable::ms_oClass;
+    if (a_pEntity->GetClass()->IsA(pClass))
+        m_fUnk310 = 0.0f;
+    ASandy::Unk7F08467C(a_pEntity, a_pUnk2);
+}
+
+void APatrick::Unk7F082B5C(TFLOAT a_fDeltaTime)
+{
+    if (!(m_fUnk310 <= 2.13f)) {
+        Unk7F08461C(1);
+    } else if (!(m_fUnk310 < 0.0f)) {
+        m_fUnk310 += a_fDeltaTime;
+    }
+
+    if (Unk7F084614()) {
+        ASandy::Unk7F082B5C(a_fDeltaTime);
+        if (m_pUnk2F0 && m_pUnkA0->Unk7F1B9C0C() == TNULL)
+            m_pUnk2F0->m_iUnk6C = 0;
+
+        if (Unk7F09AD78() && Unk7F084624() == 1) {
+            if (!(m_fUnk314 >= 0.0f)) {
+                Unk7F076760(0x289, 1);
+                m_fUnk314 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(5.0f, 8.0f);
+            } else {
+                m_fUnk314 -= a_fDeltaTime;
+            }
+        }
+    }
+}
+
+TBOOL APatrick::Unk7F09AD78()
+{
+    ANTWorldEntity *pState = m_pUnkA0->Unk7F1B9C0C();
+    if (!pState)
+        return TFALSE;
+
+    const TCHAR *sz;
+    {
+        TPString8 str;
+        str = pState->m_strUnkB4;
+        const TString8 *pStr = str;
+        sz = pStr->m_pBuffer;
+    }
+
+    if (!TStringManager::String8CompareNoCase(sz, "patpoint04")
+        || !TStringManager::String8CompareNoCase(sz, "patpoint06")
+        || !TStringManager::String8CompareNoCase(sz, "patpoint13")
+        || !TStringManager::String8CompareNoCase(sz, "patpoint14")
+        || !TStringManager::String8CompareNoCase(sz, "patpoint15")
+        || !TStringManager::String8CompareNoCase(sz, "patpoint16")) {
+        TUnk7F011E50Object *pObject = TUnk7F0115C4::ms_pSingleton->GetUnk();
+        TClass *pClass = &AFlyThroughState::ms_oClass;
+        return pObject->IsA(pClass);
+    }
+    return TFALSE;
+}
+
+void APatrick::Unk7F076878()
+{
+    TINT b = 0;
+    TVector4 vUnk = m_pUnkA0->Unk7F1B93D4();
+    if (vUnk.IsEqual(TVector4::VEC_ZERO) != 1)
+        b = m_iUnk318 == 1;
+    if (b != 0) {
+        TUnk7F011E50Object *pObject = TUnk7F0115C4::ms_pSingleton->GetUnk();
+        TClass *pClass = &AFlyThroughState::ms_oClass;
+        if (pObject->IsA(pClass)) {
+            Unk7F076760(0x28A, 1);
+            m_iUnk318 = 0;
+        } else {
+            Unk7F076760(0x28A, TUnk80195718::ms_pSingleton->m_pUnk4->m_iUnk10);
+        }
+    } else {
+        m_iUnk318 = 1;
+    }
+}
+
+// Inline: the original emits these after the static initialiser.
+inline void APatrick::Unk6(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+{
+    ANTCharEntity::Unk6(a_iUnk1, a_iUnk2, a_iUnk3);
+}
+
+inline TBOOL APatrick::Unk7F0A946C()
+{
+    return TTRUE;
+}
+
+inline void APatrick::Unk7F0A9800()
+{
+}
+
+inline const TCHAR *APatrick::Unk7F0A99A4()
+{
+    return "PatrickFace";
+}

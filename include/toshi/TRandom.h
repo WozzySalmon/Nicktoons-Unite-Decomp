@@ -37,6 +37,12 @@ public:
         return (TFLOAT)(TINT)(RandRaw() >> 1) * 4.6566129E-10f;
     }
 
+    // OpenBarnyard's TRandom::GetFloatMinMax.
+    TFLOAT GetFloatMinMax(TFLOAT a_fLower, TFLOAT a_fUpper)
+    {
+        return (a_fUpper - a_fLower) * ((TFLOAT)(TINT)(RandRaw() >> 1) * 4.6566129E-10f) + a_fLower;
+    }
+
     void Isaac();
     void RandInit();
 

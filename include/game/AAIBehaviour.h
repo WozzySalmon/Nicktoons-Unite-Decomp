@@ -34,8 +34,8 @@ public:
     virtual void Unk7F1B7758() __asm__("fn_7F1B7758"); // slot 13
     virtual void Unk7F1B7760() __asm__("fn_7F1B7760"); // slot 14
     virtual void Unk7F1B9C04() __asm__("fn_7F1B9C04"); // slot 15
-    virtual void Unk7F1B93D4() __asm__("fn_7F1B93D4"); // slot 16
-    virtual void Unk7F1B9C0C() __asm__("fn_7F1B9C0C"); // slot 17
+    virtual TVector4 Unk7F1B93D4() __asm__("fn_7F1B93D4"); // slot 16: APatrick reads a vector
+    virtual ANTWorldEntity *Unk7F1B9C0C() __asm__("fn_7F1B9C0C"); // slot 17: APatrick reads an entity
     virtual void Unk7F1B9434() __asm__("fn_7F1B9434"); // slot 18
     // Its own code writes a TVector4 through r3 and reads r4 and f1; the
     // ghost-rat schedule calls it with (return vector, delta) in f1.
