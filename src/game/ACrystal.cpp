@@ -11,7 +11,6 @@
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
 
-extern const TMatrix44 g_oMatrix __asm__("lbl_8012EE10");
 
 
 TUnk7F1F9CB0 *TUnk7F1F9CB0::ms_pSingleton = TNULL;
@@ -90,7 +89,7 @@ void ACrystal::Unk7F1FA050()
     TUnk80195870::ms_pSingleton->Unk7F059F60(pMesh);
     pMesh->m_pUnk2C->Unk7F05C808();
     pMesh->m_pUnk2C->Unk7F05CD80(1);
-    Unk7F083FF4(g_oMatrix);
+    Unk7F083FF4(TMatrix44::IDENTITY);
     Unk7F08461C(0);
     Unk7F0823C4(TFALSE);
 }

@@ -13,7 +13,6 @@
 #include "game/TUnk7F069E78.h"
 #include "game/TUnk80195670.h"
 
-extern TMatrix44 lbl_8012EE10 __asm__("lbl_8012EE10");
 
 TDEFINE_CLASS(AFxTorch, ANTWorldEntity, 0x10000, 16);
 
@@ -60,7 +59,7 @@ void AFxTorch::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     AModelInstance *pModel = pManager->Unk7F05F25C(*pName);
     if (m_pModel.Get() != pModel)
         m_pModel = pModel;
-    m_pModel->Unk7F05BDBC(lbl_8012EE10);
+    m_pModel->Unk7F05BDBC(TMatrix44::IDENTITY);
     m_pModel->Unk7F05C010(0);
     m_pModel->Unk7F05C808();
     m_pModel->m_uiUnk14 |= 0x10;

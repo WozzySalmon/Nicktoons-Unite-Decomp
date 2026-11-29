@@ -15,7 +15,6 @@
 extern TPString8 lbl_80196E40 __asm__("lbl_80196E40");
 // The default keyframe table TUnk7F1E50DC's 0x30 field points back to.
 extern TUINT8 lbl_8009BD48[] __asm__("lbl_8009BD48");
-extern TMatrix44 lbl_8012EE10 __asm__("lbl_8012EE10");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 
 TDEFINE_CLASS(AProjectileAirBlastVortex, AProjectile, 0x10000, 16);
@@ -42,7 +41,7 @@ AProjectileAirBlastVortex::AProjectileAirBlastVortex()
 
     for (TINT i = 0; i < 2; i++) {
         m_aModels[i]->Unk7F05C010(0);
-        m_aModels[i]->Unk7F05BBDC(lbl_8012EE10);
+        m_aModels[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
         m_aModels[i]->Unk7F05C808();
     }
 

@@ -17,9 +17,6 @@ extern TPString8 g_strMagnitude __asm__("lbl_80196CC8");
 extern TPString8 g_strPosition __asm__("lbl_80196D40");
 extern TPString8 g_strRadius __asm__("lbl_80196D4C");
 
-// The matrix the emitter keeps, copied into a local before its rotation is
-// set from the emitter's direction (only what the attractor reads).
-extern const TMatrix44 g_oMatrix __asm__("lbl_8012EE10");
 
 // The object the particle keeps at 0x50, with the emitter it points to at
 // 0xC. No Toshi decomp has them, so the members keep their offsets.
@@ -64,7 +61,7 @@ void AParticleAttractor::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
         return;
 
     TUnkAttractorEmitter *pEmitter = ((TUnkAttractorParticleData *)a_pParticle->m_pUnk50)->m_pEmitter;
-    TMatrix44 oMatrix = g_oMatrix;
+    TMatrix44 oMatrix = TMatrix44::IDENTITY;
 
     if (!(__builtin_fabsf(pEmitter->m_vUnk90.Unk7F299154(TVector4::VEC_NEGY)) <= 0.9f))
         oMatrix.Unk7F2933F8(pEmitter->m_vUnk90, TVector4::VEC_POSZ);

@@ -6,7 +6,6 @@
 #include "toshi/TTransformObject.h"
 #include "toshi/TVector4.h"
 
-extern TMatrix44 lbl_8012EE10;
 extern TMatrix44 lbl_80126A10;
 extern const TFLOAT lbl_801984C8;
 extern const TFLOAT lbl_801984CC;

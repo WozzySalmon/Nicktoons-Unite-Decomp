@@ -96,8 +96,9 @@ def main():
         for name, ours in compiled(obj).items():
             orig = original(name)
             if orig is None:
-                print(f"{name}: not in the original's asm (a vtable the original doesn't have, or named differently)")
-                bad += 1
+                # The original's table still has a lbl_ name: fncmp's $$ check
+                # on the constructor's vtable load compares it.
+                print(f"{name}: no table of this name in the original (still a lbl_ label?); check the constructor with fncmp")
                 continue
             if len(orig) != len(ours):
                 print(f"{name}: {len(ours)} words, original {len(orig)}")

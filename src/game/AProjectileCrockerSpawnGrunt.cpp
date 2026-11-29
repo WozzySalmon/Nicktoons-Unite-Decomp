@@ -17,7 +17,6 @@
 
 // The manager singleton, and the two globals the collision call uses.
 extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
-extern const TMatrix44 lbl_8012EE10 __asm__("lbl_8012EE10");
 extern const TINT lbl_80198068 __asm__("lbl_80198068");
 
 TDEFINE_CLASS(AProjectileCrockerSpawnGrunt, AProjectile, 0x10000, 16);
@@ -46,7 +45,7 @@ void AProjectileCrockerSpawnGrunt::Unk05(const TVector4 &a_rUnk10, const TVector
     m_pUnk90->Unk7F05C010(1);
     m_pUnk90->Unk7F05CBEC();
     m_pUnk90->Unk7F05BEC0(a_rUnk10);
-    m_pUnk90->Unk7F05BBDC(lbl_8012EE10);
+    m_pUnk90->Unk7F05BBDC(TMatrix44::IDENTITY);
 
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
@@ -56,7 +55,7 @@ void AProjectileCrockerSpawnGrunt::Unk05(const TVector4 &a_rUnk10, const TVector
     m_pUnk94->Unk7F05C010(1);
     m_pUnk94->Unk7F05C808();
     m_pUnk94->Unk7F05BEC0(a_rUnk10);
-    m_pUnk94->Unk7F05BBDC(lbl_8012EE10);
+    m_pUnk94->Unk7F05BBDC(TMatrix44::IDENTITY);
     m_pUnk94->m_uiUnk14 |= 0x10;
 }
 

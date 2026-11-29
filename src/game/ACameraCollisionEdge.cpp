@@ -19,7 +19,7 @@ TObject *ACameraCollisionEdge::CreateTObjectInPlace(void *a_pPtr) { return new (
 
 void ACameraCollisionEdge::InitialiseClass()
 {
-    TMatrix44 oMatrix = lbl_8012EE10;
+    TMatrix44 oMatrix = TMatrix44::IDENTITY;
     oMatrix.RotateX(lbl_801984CC);
     oMatrix.RotateZ(lbl_801984C8);
     lbl_80126A10 = oMatrix;
@@ -46,7 +46,7 @@ ACameraCollisionEdge::ACameraCollisionEdge()
     m_pList->Unk7F067E24(m_pSet, m_pObject->m_pEntity);
     m_pFilter->m_pList = m_pList;
     m_pObject->m_pEntity->m_oTransform.SetMode(2);
-    m_pObject->m_pEntity->m_oTransform.SetMatrix(lbl_8012EE10);
+    m_pObject->m_pEntity->m_oTransform.SetMatrix(TMatrix44::IDENTITY);
 }
 
 // Stand-ins for functions whose code the original linker removed: only

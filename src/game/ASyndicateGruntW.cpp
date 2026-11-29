@@ -11,7 +11,6 @@
 #include "game/ASyndicateGruntW.h"
 #include "game/TUnk80195B7C.h"
 
-extern TMatrix44 lbl_8012EE10;
 
 TDEFINE_CLASS(ASyndicateGruntW, ASyndicateGrunt, 0x10000, 16);
 
@@ -45,7 +44,7 @@ ASyndicateGruntW::~ASyndicateGruntW()
 void ASyndicateGruntW::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
     ASyndicateGrunt::Unk7F082B5C(a_fDeltaTime);
-    TMatrix44 oMatrix = lbl_8012EE10;
+    TMatrix44 oMatrix = TMatrix44::IDENTITY;
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
         oModel->Unk7F05C25C(m_iBone434, oMatrix);
@@ -56,7 +55,7 @@ void ASyndicateGruntW::Unk7F082B5C(TFLOAT a_fDeltaTime)
 void ASyndicateGruntW::Unk7F083C50()
 {
     ANTCharEntity::Unk7F083C50();
-    TMatrix44 oMatrix = lbl_8012EE10;
+    TMatrix44 oMatrix = TMatrix44::IDENTITY;
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
         oModel->Unk7F05C25C(m_iBone434, oMatrix);

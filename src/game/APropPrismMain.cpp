@@ -31,7 +31,7 @@ APropPrismMain::APropPrismMain()
         m_pModel110 = pManager->Unk7F05F25C(*pName);
     }
     m_pModel110->Unk7F05C010(0);
-    m_pModel110->Unk7F05BBDC(lbl_8012EE10);
+    m_pModel110->Unk7F05BBDC(TMatrix44::IDENTITY);
     m_pModel110->Unk7F05CEC8(0, 0);
     m_pModel110->Unk7F05CD80(1);
 
@@ -42,7 +42,7 @@ APropPrismMain::APropPrismMain()
         m_pModel114 = pManager->Unk7F05F25C(*pName);
     }
     m_pModel114->Unk7F05C010(0);
-    m_pModel114->Unk7F05BBDC(lbl_8012EE10);
+    m_pModel114->Unk7F05BBDC(TMatrix44::IDENTITY);
     m_pModel114->Unk7F05CD80(0);
     m_pModel114->Unk7F05C808();
 }
@@ -110,7 +110,7 @@ void APropPrismMain::Unk7F082B5C(TFLOAT a_fDelta)
     TFLOAT fTmp = fTime * 0.066666f;
     TFLOAT fAngle = -(fTmp * g_fTwoPi);
     m_fUnk118 = fTime;
-    TMatrix44 mTransform = lbl_8012EE10;
+    TMatrix44 mTransform = TMatrix44::IDENTITY;
     mTransform.Unk7F2932B8(fAngle);
     TVector4 *pTranslation = &m_vTranslation;
     mTransform.GetTranslation() = *pTranslation;

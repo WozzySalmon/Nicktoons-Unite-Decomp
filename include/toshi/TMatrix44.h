@@ -21,6 +21,11 @@ enum BASISVECTOR {
 // keep their address names.
 class TMatrix44 {
 public:
+    // The identity matrix (OpenJPOG's IDENTITY), in .bss: the static
+    // initialiser of game/Unk7F292AE8.cpp (fn_7F293C00) writes it, and the
+    // zero matrix after it (lbl_8012EE50).
+    static TMatrix44 IDENTITY __asm__("lbl_8012EE10");
+
     TMatrix44() {}
 
     void Identity() __asm__("fn_7F292AE8");

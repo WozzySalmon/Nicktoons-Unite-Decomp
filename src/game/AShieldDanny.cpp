@@ -9,7 +9,6 @@
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMatrix44.h"
 
-extern TMatrix44 lbl_8012EE10;
 extern const TFLOAT lbl_80198384;
 extern const TFLOAT lbl_801984C8;
 // The shield's pooled name, passed to AShield's constructor.
@@ -38,13 +37,13 @@ AShieldDanny::AShieldDanny(void *a_pUnk)
     } while ((TINT)pp <= (TINT)ppEnd);
 
 
-    TMatrix44 oMatrix = lbl_8012EE10;
+    TMatrix44 oMatrix = TMatrix44::IDENTITY;
     p0->Unk7F1F0AB0(oMatrix, 0.0f, 1.0f);
-    oMatrix = lbl_8012EE10;
+    oMatrix = TMatrix44::IDENTITY;
     oMatrix.Unk7F293358(lbl_801984C8 * (1.0f / 3.0f));
     oMatrix.Unk7F293218(2.0f * lbl_801984C8 * (1.0f / 3.0f));
     p1->Unk7F1F0AB0(oMatrix, 1.0f / 3.0f, 1.0f);
-    oMatrix = lbl_8012EE10;
+    oMatrix = TMatrix44::IDENTITY;
     oMatrix.Unk7F293358(2.0f * lbl_801984C8 * (1.0f / 3.0f));
     oMatrix.Unk7F293218(lbl_801984C8 * (-2.0f / 3.0f));
     p2->Unk7F1F0AB0(oMatrix, 2.0f / 3.0f, 1.0f);

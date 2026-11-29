@@ -12,7 +12,6 @@ extern TPString8 lbl_80197050 __asm__("lbl_80197050");
 extern TPString8 lbl_80197054 __asm__("lbl_80197054");
 extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
-extern TMatrix44 lbl_8012EE10 __asm__("lbl_8012EE10");
 extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 
 TDEFINE_CLASS(AProjectileGhostFist, AProjectile, 0x10000, 16);
@@ -72,7 +71,7 @@ void AProjectileGhostFist::Unk7F1842F0(void *a_pEntity, TINT a_iUnk1, TINT a_iUn
         oDir.z = -oDir.z;
         m_vUnkB0.y = oStart.y + 0.1f - m_vUnkC0.w;
 
-        m_mtx60 = lbl_8012EE10;
+        m_mtx60 = TMatrix44::IDENTITY;
         m_mtx60.Unk7F2933F8(oDir, TVector4::VEC_POSY);
 
         m_fUnkE0 = lbl_801984C8 * 0.4375f;

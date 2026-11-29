@@ -13,8 +13,6 @@
 #include "toshi/TSkeleton.h"
 #include "game/TUnk7F2352D8.h"
 
-// The identity matrix the context starts from.
-extern const TMatrix44 g_oMatrix __asm__("lbl_8012EE10");
 
 TClass *AParticleEmitterMesh::GetClass() const { return &ms_oClass; }
 
@@ -158,7 +156,7 @@ void AParticleEmitterMesh::Unk9()
     while ((char *)pParticle != (char *)this + 0xC) {
         if (pParticle != TNULL) {
             if (!(pParticle->m_fLifeTime == fMinLife) && !(pParticle->m_fAge >= pParticle->m_fLifeTime)) {
-                TMatrix44 oMatrix = g_oMatrix;
+                TMatrix44 oMatrix = TMatrix44::IDENTITY;
                 oMatrix.RotateX(pParticle->m_vUnk40.x);
                 oMatrix.RotateY(pParticle->m_vUnk40.y);
                 oMatrix.RotateZ(pParticle->m_vUnk40.z);

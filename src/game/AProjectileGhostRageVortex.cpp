@@ -10,7 +10,6 @@
 #include "game/ASoundManager.h"
 
 extern TPString8 lbl_80196E40 __asm__("lbl_80196E40");
-extern TMatrix44 lbl_8012EE10 __asm__("lbl_8012EE10");
 
 TDEFINE_CLASS(AProjectileGhostRageVortex, AProjectile, 0x10000, 16);
 
@@ -28,7 +27,7 @@ AProjectileGhostRageVortex::AProjectileGhostRageVortex()
     TINT i = 2;
     do {
         (*ppModel)->Unk7F05C010(0);
-        (*ppModel)->Unk7F05BBDC(lbl_8012EE10);
+        (*ppModel)->Unk7F05BBDC(TMatrix44::IDENTITY);
         (*ppModel)->Unk7F05C808();
         ppModel++;
     } while (--i);
