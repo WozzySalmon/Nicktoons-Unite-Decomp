@@ -16,6 +16,9 @@ public:
     // put one function in both slots, so one override covers both.
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F13EDB8"); // slot 2
 
+    // The entity of the list's first node (0 when the list is empty).
+    class ANTWorldEntity *Unk7F13F218() __asm__("fn_7F13F218");
+
     T2GenericSList m_oList; // 0x0
 };
 

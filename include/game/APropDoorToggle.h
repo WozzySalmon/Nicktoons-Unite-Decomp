@@ -17,7 +17,7 @@ public:
     APropDoorToggle() __asm__("fn_7F140C20");
     virtual ~APropDoorToggle();                                     // slot 1
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F140CBC");              // slot 11
-    virtual void Unk7F08467C() __asm__("fn_7F140D30");              // slot 43
+    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2) __asm__("fn_7F140D30");              // slot 43
 };
 
 #endif

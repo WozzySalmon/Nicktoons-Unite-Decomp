@@ -16,7 +16,7 @@ public:
 
     virtual void Unk7F0836B8() __asm__("fn_7F154AB8"); // slot 32
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F154A98"); // slot 34, second base slot 2
-    virtual void Unk7F08467C() __asm__("fn_7F154ABC"); // slot 43
+    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2) __asm__("fn_7F154ABC"); // slot 43
 };
 
 #endif
