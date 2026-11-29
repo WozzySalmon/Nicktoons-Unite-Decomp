@@ -25,6 +25,10 @@ public:
     TBOOL PlayAnimation(const TPString8 &a_rcName) __asm__("fn_7F020D04");
     TBOOL Unk7F020E64(const TPString8 &a_rcName) __asm__("fn_7F020E64");
     TBOOL Unk7F020ECC(const TPString8 &a_rcName) __asm__("fn_7F020ECC");
+    // Advances the named animations (AActorFlyingDutchmanShip's slot 11).
+    void Unk7F0206E8(TFLOAT a_fDeltaTime) __asm__("fn_7F0206E8");
+    // Passes a_iUnk on to the model's Unk7F05C010 (fn_7F021188).
+    void Unk7F021188(TINT a_iUnk) __asm__("fn_7F021188");
     AModelInstance *GetModelInstance() { return m_refModelInstance.Get(); }
     TRef<AModelInstance> GetModelRef() const { return m_refModelInstance; }
 

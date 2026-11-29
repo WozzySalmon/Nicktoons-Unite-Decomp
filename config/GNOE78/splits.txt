@@ -2084,10 +2084,12 @@ game/AActorCosmo.cpp:
 	.rodata     start:0x8008F2E8 end:0x8008F6C8
 	.bss        start:0x8012C0FC end:0x8012C138
 
-game/Unk7F19EB88.cpp:
+game/AActorFlyingDutchmanShip.cpp:
 	.vmtext     start:0x7F19EB88 end:0x7F19FD18
 	.ctors      start:0x7F314EA4 end:0x7F314EA8
 	.dtors      start:0x7F315784 end:0x7F315788
+	.rodata     start:0x8008F6C8 end:0x8008FAC0
+	.bss        start:0x8012C138 end:0x8012C1B0
 
 game/AActorGary.cpp:
 	.vmtext     start:0x7F19FD18 end:0x7F19FF80

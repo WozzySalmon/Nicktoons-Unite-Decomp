@@ -18,6 +18,8 @@ class TSkeleton;
 // their code reads.
 class TUnk80195678 {
 public:
+    static TUnk80195678 *ms_pSingleton __asm__("lbl_80195678");
+
     void *Unk7F021938(TPString8 *a_pString) __asm__("fn_7F021938");
     void *Unk7F021524(const TCHAR *a_szName, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F021524");
     void *Unk7F02149C(void *a_pFound, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F02149C");

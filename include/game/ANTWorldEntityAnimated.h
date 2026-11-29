@@ -21,8 +21,8 @@ public:
     ANTWorldEntityAnimated(const TPString8 &a_rName) __asm__("fn_7F08494C");
     virtual ~ANTWorldEntityAnimated(); // slot 1
 
-    virtual void Unk5() __asm__("fn_7F085A78");                     // slot 5
-    virtual void Unk6() __asm__("fn_7F0859C4");                     // slot 6
+    virtual void Unk5(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F085A78");   // slot 5
+    virtual void Unk6(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F0859C4"); // slot 6
     virtual void Unk7() __asm__("fn_7F085E9C");                     // slot 7
     virtual void Unk7F23A160() __asm__("fn_7F08621C");              // slot 10
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F084E84");              // slot 11

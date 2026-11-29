@@ -26,8 +26,10 @@ public:
     virtual void Unk7F23A12C() __asm__("fn_7F23A12C"); // slot 2
     virtual void Unk7F23A134() __asm__("fn_7F23A134"); // slot 3
     virtual void Unk4() = 0;
-    virtual void Unk5() = 0;
-    virtual void Unk6() = 0;
+    // The original passes a mode and a properties pointer to slot 5, and
+    // three words to slot 6 (fn_7F082CF4, fn_7F082F30 read them).
+    virtual void Unk5(TINT a_iUnk, void *a_pUnk) = 0;
+    virtual void Unk6(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) = 0;
     virtual void Unk7() = 0;
     virtual void Unk8() = 0;
     virtual void Unk7F23A158() __asm__("fn_7F23A158"); // slot 9
@@ -63,6 +65,8 @@ public:
     // Finds a world entity by its pooled name (ASBL1SandyEscortState looks
     // up "sandy" with it).
     static ANTWorldEntity *Unk7F0835F0(const TPString8 &a_rName) __asm__("fn_7F0835F0");
+    // The model callback in this unit: calls slot 55 on the entity in r3.
+    static void Unk7F083E9C(void *a_pArg) __asm__("fn_7F083E9C");
     // The rotation (0x50) and translation (0x60) as a matrix.
     TMatrix44 Unk7F083F24() __asm__("fn_7F083F24");
     // Stores the magnitude of the vector from slot 28 at 0x80.
@@ -70,8 +74,8 @@ public:
     virtual ~ANTWorldEntity(); // slot 1: fn_7F0821E4
 
     virtual void Unk4() __asm__("fn_7F0846D4"); // slot 4
-    virtual void Unk5() __asm__("fn_7F082CF4"); // slot 5
-    virtual void Unk6() __asm__("fn_7F082F30"); // slot 6
+    virtual void Unk5(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F082CF4"); // slot 5
+    virtual void Unk6(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F082F30"); // slot 6
     virtual void Unk7() __asm__("fn_7F083184"); // slot 7
     virtual void Unk8() __asm__("fn_7F083348"); // slot 8
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F082B5C"); // slot 11: the overrides read f1

@@ -26,8 +26,8 @@ public:
     TFLOAT Unk7F1074C4() const __asm__("fn_7F1074C4");
     virtual ~ANTCharEntity(); // slot 1
 
-    virtual void Unk5() __asm__("fn_7F07CCA0"); // slot 5
-    virtual void Unk6() __asm__("fn_7F07CFD4"); // slot 6
+    virtual void Unk5(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F07CCA0"); // slot 5
+    virtual void Unk6(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F07CFD4"); // slot 6
     virtual void Unk7() __asm__("fn_7F07D84C"); // slot 7
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F079B10"); // slot 11
     virtual void Unk7F082814(TBOOL a_bOn) __asm__("fn_7F07F7B4"); // slot 19
