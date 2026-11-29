@@ -4495,3 +4495,36 @@ overlay set through `fn_7F011158`). Found:
   `include/game/TUnk7F1ED53C.h` now declares the arguments callers pass to
   slots 1 and 2. New placeholders: `ACalamitous.h` (TClass only) and
   `TUnk7F1F4734.h` (0x40-byte effect).
+`game/AFleabotBossSchedule.cpp` (was `game/Unk7F102A18.cpp`) is linked.
+AFleabotBossSchedule (0x5C bytes, parent AEnemySchedule) registers five
+schedules (ids 0x66-0x6A: Turn, Missile, Recharge, Summon, Jump) in the table
+at 0x801295F4. Its constructor allows five interrupt tasks and the five
+overrides translate task ids 0x88-0x8C into states on the boss, push the
+"L13_CS2" sequence once on task 0x10, and query the behaviour before finishing
+a task. Two `-1.0f` constants sit before the vtable; the unused one needs the
+TSTRIPPED stand-in. The class name string and the two int lists follow the
+vtable, and a TPString8Static holds "L13_CS2".
+
+- `InitialiseClass` needs the five task tables declared `extern const` in
+  address order (Missile, Jump, Recharge, Turn, Summon) so they precede the
+  strings; the two int lists are `static const` and come after the class name.
+  The Recharge record uses the shared sdata2 list at `lbl_80197E50` and Jump
+  passes a null list and count 0.
+- The TClass definition must precede the TPString8Static definition so the
+  static initialiser builds them in the original's order.
+- `ANTWorldEntity.h`'s slot 24 (`Unk7F084624`) is declared `TINT`: slot 17
+  compares its return value with 0x63. `include/game/AFleabotBoss.h` is a
+  placeholder for the boss (0x5B0 bytes, parent AEnemyBoss) so slot 17 can
+  read the flag at object offset 0x418 (m_pUnk0C + 0x408).
+- Slot 14's condition must be a switch: `a_iUnk >= 0x88` is strength-reduced to
+  `cmpwi 0x87; ble`. Slot 15 needs the parent call duplicated in both switch
+  branches (one call after the switch gives two extra instructions). Slot 17
+  is a switch with the 0x8C case first, then the ids 0x10/9/0xA/0xB and
+  0x88-0x8B; its two-line finish is written out in both case groups, and with
+  a single `pThis` local the compiler tail-merges the copies into one and
+  keeps `r30` = id and `r31` = this. Putting the finish after the switch adds
+  a branch, and a range condition with `&&` is strength-reduced to
+  `addi`/`cmplwi`.
+- The five overrides are the unit's own functions: they are declared without
+  original-name labels and `symbols.txt` uses their mangled names, added to
+  `link.json`'s renames.

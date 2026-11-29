@@ -1061,10 +1061,12 @@ game/Unk7F102344.cpp:
 	.ctors      start:0x7F314BEC end:0x7F314BF0
 	.dtors      start:0x7F3154D0 end:0x7F3154D4
 
-game/Unk7F102A18.cpp:
+game/AFleabotBossSchedule.cpp:
 	.vmtext     start:0x7F102A18 end:0x7F1031F8
 	.ctors      start:0x7F314BF0 end:0x7F314BF4
 	.dtors      start:0x7F3154D4 end:0x7F3154D8
+	.rodata     start:0x8006E3C0 end:0x8006E618
+	.bss        start:0x801295B8 end:0x8012965C
 
 game/Unk7F1031F8.cpp:
 	.vmtext     start:0x7F1031F8 end:0x7F105464

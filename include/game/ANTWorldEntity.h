@@ -84,7 +84,7 @@ public:
     virtual void Unk7F083358() __asm__("fn_7F083358"); // slot 21
     virtual void Unk7F083C50() __asm__("fn_7F083C50"); // slot 22
     virtual void Unk7F084620() __asm__("fn_7F084620"); // slot 23
-    virtual void Unk7F084624() __asm__("fn_7F084624"); // slot 24
+    virtual TINT Unk7F084624() __asm__("fn_7F084624"); // slot 24: AFleabotBossSchedule compares it with 0x63
     virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F084810"); // slot 25
     virtual void Unk7F08462C() __asm__("fn_7F08462C"); // slot 26
     virtual void Unk7F084634() __asm__("fn_7F084634"); // slot 27
