@@ -25,7 +25,10 @@ public:
     TFLOAT m_fUnk34;       // 0x34
     TUINT8 m_aUnk38[0x30]; // 0x38
     TFLOAT m_fUnk68;       // 0x68
-    TUINT8 m_aUnk6C[0xD0]; // 0x6C
+    TUINT8 m_aUnk6C[0x80]; // 0x6C
+    TFLOAT m_fUnkEC;       // 0xEC: ACrystalFire reads these two bounds
+    TFLOAT m_fUnkF0;       // 0xF0
+    TUINT8 m_aUnkF4[0x48]; // 0xF4
     TFLOAT m_fUnk13C;      // 0x13C
     TUINT8 m_aUnk140[0x18C - 0x140]; // 0x140..0x18B
     TFLOAT m_fUnk18C;      // 0x18C: divides the ribbon effect's lifetime

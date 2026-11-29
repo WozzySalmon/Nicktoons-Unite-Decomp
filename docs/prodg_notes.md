@@ -4272,3 +4272,54 @@ overlay set through `fn_7F011158`). Found:
   five instructions longer in the original at the end.
   All of this unit's own functions are declared by their C++ names; the
   originals renamed for them are listed in `link.json`.
+- `game/ACrystalFire.cpp` (was `game/Unk7F1FA970.cpp`) has its real source but
+  stays NonMatching: the constructor, slot 72, the inline destructor and the
+  static initialiser are VERIFIED, but `Unk7F1FAB30` (154 vs 155 instructions,
+  56 differ) and slot 11 `Unk7F082B5C` (124 vs 126, 91 differ) are not. A review
+  pass moved `m_oUnkD0.m_fUnk28 = fValue` ahead of the particle-pointer load,
+  which fixed those two instructions' order in slot 11. In both
+  the code and data of those functions are right; the remaining differences are
+  ProDG's register allocation of the pointer and float temporaries (for example
+  the original keeps the particle pointer in r28 and the `-0.02f` address in
+  r27, while the compiled code uses r26/r28 the other way round, and the colour
+  byte extraction uses `extrwi` copies in the original). The verified slot-72
+  override is renamed in symbols.txt from `fn_7F1FAABC` to its mangled name
+  `Unk7F1FA050__12ACrystalFire`; the other renames are the constructor, the
+  inline destructor and the two vtables. The `.rodata` range is
+  0x800A1490-0x800A17E0: its 0x74-byte `bad_alloc` block comes from
+  `toshi/TTextureFactory.h`, then the constructor's four keyframe pairs, the
+  slot-72 vector, the `-0.02f` offset and the two int-to-float conversion
+  constants, then the class's two vtables and its name.
+- `ACrystalFire` is a 0x1E0-byte `ACrystal`: a 0x40-byte matrix at 0x190, an
+  `AParticle *` at 0x1D0 and a fade multiplier at 0x1D4 (plus 8 bytes of tail
+  padding, needed for the TClass size word 0x1E0). Its constructor adds four
+  keyframes (8/1, -2.67/0, -0.4/0.9, -3.6/0) to the two keyframed values at
+  0x100 and 0x144. Slot 72 passes (0.4, 0.3, 0.4, 1) to slot 66. The nonvirtual
+  `Unk7F1FAB30` builds one matrix from a direction and `VEC_POSX`, gives it a
+  random rotation of `2*pi * GetFloat()`, attaches it to a new particle at the
+  particle's 0x6C, and picks a fade multiplier between the two floats at
+  `TUnk8019599C::m_pUnk34`'s 0xEC/0xF0. Slot 11 advances the second keyframed
+  value, fades the particle's packed colour, then either resets and drops the
+  particle or writes `min(0.001f, value * multiplier)` into the mesh vector at
+  0xE0 and the particle's 0x5C.
+- Tried for the two remaining functions without reaching VERIFIED, all with
+  the same semantics: declaration and statement order (including the two
+  locals, the two random calls, and the colour/matrix assignments), named
+  temporaries versus direct member expressions for the packed colour and the
+  random angle, `TFLOAT`/`TUINT32`/`TINT` and `TUINT8` casts for the colour
+  bytes, `!(a > b)` and `!(a <= b)` float compares, a `TVector4` temporary plus
+  assignment instead of `Set`, an inline colour helper, a matrix pointer local,
+  a particle member reference, a second unused keyframe pointer, and every
+  ProDG version. The original has dead `mr rX,r8` copies in slot 11, a constant
+  address and three copies of the particle pointer in different callee-saved
+  registers in `Unk7F1FAB30`, and both functions keep the counter in r11 while
+  this source uses r0; none of those forms reproduced that allocation. An
+  unused `TRandom *pRandom` reduced `Unk7F1FAB30` to 47 differing instructions
+  but was rejected as a codegen-only declaration.
+- Shared headers gained declarations proved by this unit: `ACrystal()` is
+  `fn_7F1F9F60` (a second constructor with no float arguments, beside
+  `fn_7F1F9FD0`); `TUnk8019599CInner` has the two floats at 0xEC/0xF0;
+  `AParticle`'s 0x6C union also holds a `void *`; and `TMatrix44` gained
+  `Unk7F293358` (`fn_7F293358`), the rotation with the opposite sign to
+  `Unk7F293178`'s. All names except the slot names inherited from ACrystal and
+  ANTWorldEntity are the functions' addresses (no Toshi decomp has this class).

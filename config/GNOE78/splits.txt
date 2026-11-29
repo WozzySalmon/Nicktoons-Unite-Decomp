@@ -2466,10 +2466,12 @@ game/ACrystalCentre.cpp:
 	.rodata     start:0x800A1170 end:0x800A1490
 	.bss        start:0x8012D37C end:0x8012D3AC
 
-game/Unk7F1FA970.cpp:
+game/ACrystalFire.cpp:
 	.vmtext     start:0x7F1FA970 end:0x7F1FB0D0
 	.ctors      start:0x7F314FF4 end:0x7F314FF8
 	.dtors      start:0x7F3158A4 end:0x7F3158A8
+	.rodata     start:0x800A1490 end:0x800A17E0
+	.bss        start:0x8012D3AC end:0x8012D3DC
 
 game/ACrystalFireCrack.cpp:
 	.vmtext     start:0x7F1FB0D0 end:0x7F1FB584
