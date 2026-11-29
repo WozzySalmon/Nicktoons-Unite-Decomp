@@ -1255,10 +1255,12 @@ game/Unk7F135708.cpp:
 	.ctors      start:0x7F314C7C end:0x7F314C80
 	.dtors      start:0x7F315560 end:0x7F315564
 
-game/Unk7F1375A0.cpp:
+game/APropSnapTo.cpp:
 	.vmtext     start:0x7F1375A0 end:0x7F1378E4
 	.ctors      start:0x7F314C80 end:0x7F314C84
 	.dtors      start:0x7F315564 end:0x7F315568
+	.rodata     start:0x80078158 end:0x80078478
+	.bss        start:0x8012A4EC end:0x8012A51C
 
 game/APropSoundEmitter.cpp:
 	.vmtext     start:0x7F1378E4 end:0x7F137CA0

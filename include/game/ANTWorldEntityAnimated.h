@@ -28,7 +28,7 @@ public:
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F084E84");              // slot 11
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform) __asm__("fn_7F084F8C"); // slot 12
     virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F085078");              // slot 14
-    virtual void Unk7F084614() __asm__("fn_7F084EA4");              // slot 17
+    virtual TINT Unk7F084614() __asm__("fn_7F084EA4");              // slot 17
     // Passes its argument on to the object at 0xD0 (fn_7F021188).
     virtual void Unk7F08461C(TINT a_iUnk) __asm__("fn_7F084EC8");   // slot 18
     virtual void Unk7F083414() __asm__("fn_7F08568C");              // slot 20

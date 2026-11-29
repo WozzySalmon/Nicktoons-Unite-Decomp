@@ -78,7 +78,7 @@ public:
     virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F084118"); // slot 14
     virtual void Unk7F084608() __asm__("fn_7F084608"); // slot 15
     virtual void Unk7F084610() __asm__("fn_7F084610"); // slot 16
-    virtual void Unk7F084614() __asm__("fn_7F084614"); // slot 17
+    virtual TINT Unk7F084614() __asm__("fn_7F084614"); // slot 17: APropSnapTo's override returns 1
     virtual void Unk7F08461C(TINT a_iUnk) __asm__("fn_7F08461C"); // slot 18: AActorCarl passes 1
     virtual void Unk7F082814() __asm__("fn_7F082814"); // slot 19
     virtual void Unk7F083414() __asm__("fn_7F083414"); // slot 20
@@ -142,7 +142,9 @@ public:
     // The original returns a float from 0x80055068 (AActorCosmo returns
     // 0.8f from its own constant in this slot).
     virtual TFLOAT Unk7F08479C() __asm__("fn_7F08479C"); // slot 69
-    virtual void Unk7F083A18() __asm__("fn_7F083A18"); // slot 70
+    // APropSnapTo's override writes the returned vector through r3 (the
+    // hidden return pointer), with no explicit arguments.
+    virtual TVector4 Unk7F083A18() __asm__("fn_7F083A18"); // slot 70
     virtual void Unk7F083B04() __asm__("fn_7F083B04"); // slot 71
 
     // The first component of class T (TNULL if none). Inline: the
