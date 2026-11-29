@@ -659,10 +659,12 @@ game/Unk7F0B5D84.cpp:
 	.ctors      start:0x7F314AE0 end:0x7F314AE4
 	.dtors      start:0x7F3153C4 end:0x7F3153C8
 
-game/Unk7F0B6108.cpp:
+game/AActorComponent.cpp:
 	.vmtext     start:0x7F0B6108 end:0x7F0B6614
 	.ctors      start:0x7F314AE4 end:0x7F314AE8
 	.dtors      start:0x7F3153C8 end:0x7F3153CC
+	.rodata     start:0x8005BAE0 end:0x8005BB90
+	.bss        start:0x80127AFC end:0x80127B2C
 
 game/Unk7F0B6614.cpp:
 	.vmtext     start:0x7F0B6614 end:0x7F0BB024

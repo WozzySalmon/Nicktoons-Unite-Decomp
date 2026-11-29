@@ -21,7 +21,7 @@ public:
     virtual void Unk6() __asm__("fn_7F0BB480");
     virtual void Unk7() __asm__("fn_7F0BB484");
     virtual void Unk8() __asm__("fn_7F0BB488");
-    virtual void Unk9() __asm__("fn_7F0BB48C");
+    virtual void Unk9(TFLOAT a_fDeltaTime) __asm__("fn_7F0BB48C");
     virtual void Unk10() __asm__("fn_7F0BB490");
 
     // Set by the constructor.
@@ -43,7 +43,7 @@ inline void ANTEntityComponent::Unk5() {}
 inline void ANTEntityComponent::Unk6() {}
 inline void ANTEntityComponent::Unk7() {}
 inline void ANTEntityComponent::Unk8() {}
-inline void ANTEntityComponent::Unk9() {}
+inline void ANTEntityComponent::Unk9(TFLOAT a_fDeltaTime) {}
 inline void ANTEntityComponent::Unk10() {}
 
 #endif

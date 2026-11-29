@@ -1941,3 +1941,49 @@ overlay set through `fn_7F011158`). Found:
 - `fn_7F0288D4` (in `game/Unk7F028970`'s range, AInputMap's unit) is renamed
   `_._13PPropertyName` so that the `~PPropertyName()` calls here verify by
   address.
+- `game/AActorComponent.cpp` (was `game/Unk7F0B6108.cpp`) has its real source
+  but stays NonMatching: `fn_7F0B6204` (the 0x2D4-byte virtual override) still
+  differs (151 vs 181 instructions, 172 differ; GCC's register allocation and
+  stack layout of the virtual-call/vector code do not match). The other twelve
+  functions are VERIFIED, including the static initialiser; the unit's
+  `.rodata`/`.bss` ranges are linked and both build checks still print OK.
+- The class is 0x50 bytes, runtime, parent `ANTEntityComponent`, version
+  0x10000, alignment 16. Its constructor zeroes the timer and duration; the
+  slot-8 virtual advances the timer, rotates the owner's transform and asks a
+  ground motor component from the owner's component list to apply a vector;
+  two new inline virtuals set a movement vector/timer and re-enable it. The
+  source order is the original's: TDEFINE_CLASS, constructor, destructor,
+  fn_7F0B6204. That also restores the stub's
+  `_GLOBAL_.I/.D.GetClass__C15AActorComponent` names.
+- `ANTEntityComponent::Unk9` was changed to take a `TFLOAT`: the derived
+  vtable puts `fn_7F0B6204` in the parent's slot 8 and that function reads f1,
+  so the parent's declaration in the header was wrong. The matching
+  `AMotorComponent` declarations were tried with the argument types the call
+  sites imply, but that made the already-linked Matching `game/AStaticMotor.cpp`
+  abstract, so `include/game/AMotorComponent.h` is unchanged and the calls here
+  use its existing `Unk25`, `Unk26` and `Unk7F0BB14C` signatures.
+- The constants are float literals in the code, with the values read from the
+  original bytes: deg-to-rad `0.017453294f`, `-1.0f`, distance threshold
+  `0.04f` (0x8005BAFC, written as `0.040000003f` for ProDG's exact bits) and
+  direction scale `1000000000.0f` (0x8005BB00). The constructor zeroes
+  its fields with `0.0f`; the two inline setters use `1.0f` and `0.0f`.
+- The owner is `ANTWorldEntity` (include/game/ANTWorldEntity.h), not an AActor
+  view: its main vtable is at 0x14 and the members used here are its `m_oRoot`,
+  `m_vTranslation` and `m_pMotor`. Only two lines of that main header were
+  changed, the types of slot 12 `Unk7F083FF4` (the transform call) and slot 25
+  `Unk7F084810` (the state call), as the call sites show. `AGndMotorComponent`
+  (include/game/AGndMotorComponent.h) derives from AMotorComponent and its
+  static `ms_oClass` naturally mangles to the original's
+  `_18AGndMotorComponent.ms_oClass`. `TUnk7F083F24`
+  (include/game/TUnk7F083F24.h) is the 0x30-byte object filled by
+  fn_7F083F24; r3 is that function's this, so the call is a member call.
+  No known Toshi type of that size was found in OpenBarnyard/OpenJPOG/
+  OpenToshi. All vtable accesses are ordinary virtual calls; no function
+  pointer tables or hand-stored vtable pointers remain.
+- GCC puts the constants of the out-of-line functions before the vtable and
+  those of the inline functions after the class name by itself. The original
+  vtable label is `lbl_8005BB08`; GCC names the compiled one
+  `_vt.15AActorComponent`.
+- `tools/fncmp.py ... -v all` crashes on ProDG 3.9.3 with
+  `FileNotFoundError: /root/projects/nu-swarm/tmp/AActorComponent/tmp.../out_3.9.3.o`
+  (the temporary path is rewritten for the other versions but not that one).
