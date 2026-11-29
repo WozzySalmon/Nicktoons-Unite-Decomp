@@ -1959,10 +1959,12 @@ game/AActorGary.cpp:
 	.rodata     start:0x8008FAC0 end:0x8008FDA0
 	.bss        start:0x8012C1B0 end:0x8012C1E0
 
-game/Unk7F19FF80.cpp:
+game/AActorGoddard.cpp:
 	.vmtext     start:0x7F19FF80 end:0x7F1A01E8
 	.ctors      start:0x7F314EAC end:0x7F314EB0
 	.dtors      start:0x7F31578C end:0x7F315790
+	.rodata     start:0x8008FDA0 end:0x80090170
+	.bss        start:0x8012C1E0 end:0x8012C21C
 
 game/Unk7F1A01E8.cpp:
 	.vmtext     start:0x7F1A01E8 end:0x7F1A06D4
