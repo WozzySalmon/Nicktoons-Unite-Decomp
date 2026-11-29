@@ -24,21 +24,9 @@ AWeaponGhostPhaseable::AWeaponGhostPhaseable(const TPString8 &a_rModelName)
 {
     TUnk7F05EF50 *pManager = lbl_801958A0;
     m_iUnk14 = 0x41;
-    AModelInstance *pModel;
     {
         TString8 oName(a_rModelName.GetString8().m_pBuffer, 0);
-        AModelInstance **ppModel = &m_pUnk04;
-        pModel = pManager->Unk7F05F25C(oName);
-        AModelInstance *pOld = *ppModel;
-        if (pOld != pModel) {
-            if (pOld) {
-                if (pOld->m_iRefCount-- == 1)
-                    delete (TUnk7F05D870Delete *)m_pUnk04;
-            }
-            *ppModel = pModel;
-            if (pModel)
-                pModel->m_iRefCount++;
-        }
+        m_pUnk04 = pManager->Unk7F05F25C(oName);
     }
     m_pUnk04->Unk7F05D870();
     {
@@ -53,16 +41,8 @@ AWeaponGhostPhaseable::AWeaponGhostPhaseable(const TPString8 &a_rModelName)
 
 AWeaponGhostPhaseable::~AWeaponGhostPhaseable()
 {
-    AModelInstance *pNull = TNULL;
-    AModelInstance **ppModel = &m_pUnk04;
-    AModelInstance *pModel = *ppModel;
-    if (pModel != pNull) {
-        if (pModel->m_iRefCount-- == 1)
-            delete (TUnk7F05D870Delete *)m_pUnk04;
-        *ppModel = pNull;
-        if (pNull)
-            pNull->m_iRefCount++;
-    }
+    AModelInstance *pModel = m_pUnk04;
+    m_pUnk04 = TNULL;
     lbl_801958A0->Unk7F05F410(pModel);
     if (m_pUnk18)
         delete (TUnk7F069724 *)m_pUnk18;

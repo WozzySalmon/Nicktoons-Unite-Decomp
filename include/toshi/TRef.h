@@ -20,14 +20,18 @@ public:
         m_pPtr = TNULL;
         Create(a_rOther.m_pPtr);
     }
-    ~TRef() { Destroy(); }
+    // Releasing is an assignment of null: the original's release code
+    // stores the new value and then tests it for the increment, even
+    // when it is a known 0 (~AWeapon, ABoxGhost's temporaries).
+    ~TRef() { *this = (T *)TNULL; }
 
+    // a_rOther's pointer is read again after the release (AWeaponWaterSpray's
+    // fn_7F19C988 reloads it: the delete could have changed it).
     TRef &operator=(const TRef &a_rOther)
     {
-        T *pOther = a_rOther.m_pPtr;
-        if (m_pPtr != pOther) {
+        if (m_pPtr != a_rOther.m_pPtr) {
             Destroy();
-            m_pPtr = pOther;
+            m_pPtr = a_rOther.m_pPtr;
             Increment();
         }
         return *this;
@@ -64,6 +68,9 @@ private:
     }
     void Destroy()
     {
+        // T's Delete: TObject's virtual one for TObject classes (vtable slot
+        // 1, no null test), AModelInstance's inline `delete this` (a null
+        // test, then its virtual destructor through the vtable at 0xB8).
         if (m_pPtr && m_pPtr->DecRefCount() == 0)
             m_pPtr->Delete();
         m_pPtr = TNULL;

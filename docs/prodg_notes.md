@@ -6411,3 +6411,30 @@ behaviour for a target and pushes a sequence near it on task 0x1B.
     destructor), `Unk7F03795C` and `Unk7F0379D8`. `m2c`'s `fn_7F037080`
     draft calls the texture's `Invalidate(1)`; JPOG's names for the two
     factory-wide loops are not used here.
+
+## Counted models: AModelInstance and TRef
+
+AModelInstance (game/Unk7F055728.cpp, not decompiled) is a plain class with
+one virtual function, its destructor (fn_7F05BB40, the only entry of its
+vtable lbl_8004F450). The class itself introduces the virtual, so GCC 2.95
+puts the vtable pointer after its data, at 0xB8, and `delete pModel` reads
+it there with no offset (`lwz r9,0xb8(r11); lha r3,8(r9); add r3,r11,r3;
+li r4,3`). The count is at 0.
+
+Every model pointer the original counts is a `TRef<AModelInstance>`
+(include/toshi/TRef.h). Its release code fixes TRef's form:
+- the destructor is an assignment of null (`*this = TNULL`): the original
+  stores the new value and then tests it for the increment, even when it is
+  a known 0;
+- Destroy calls `m_pPtr->Delete()` after reading the member again (the
+  count's store may alias it): AModelInstance's inline `Delete()` is
+  `delete this` (a null test, then the destructor through 0xB8); a TObject
+  class gets TObject's virtual Delete (vtable slot 1, no null test), as
+  ANamedAnimationSet's release in AActorBoxGhost's destructor shows;
+- the copy assignment reads the other TRef's pointer again after the
+  release (AWeaponWaterSpray's fn_7F19C988).
+With that TRef, `~AWeapon() {}`, AWeaponFlareGun's and
+AWeaponGhostPhaseable's destructors match without hand-written counting
+(`AModelInstance *pModel = m_pModel; m_pModel = TNULL;` where the original
+hands the old model back to the manager). A model member is
+`TRef<AModelInstance> m_pX;`; write `m_pX = p;` / `m_pX = TNULL;`.

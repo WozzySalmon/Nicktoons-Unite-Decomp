@@ -60,7 +60,7 @@ TINT Unk7F19C85C(const TCHAR *a_szName)
 
 TDEFINE_CLASS(AWeaponWaterSpray, TObject, 0x10000, 16);
 
-AWeaponWaterSpray::AWeaponWaterSpray() : m_pUnk10(TNULL), m_pModel(TNULL)
+AWeaponWaterSpray::AWeaponWaterSpray() : m_pUnk10(TNULL)
 {
     m_iState = 0;
     m_iNozzle = -1;
@@ -68,16 +68,7 @@ AWeaponWaterSpray::AWeaponWaterSpray() : m_pUnk10(TNULL), m_pModel(TNULL)
 
 void AWeaponWaterSpray::Unk7F19C988(TRef<AModelInstance> &a_rModel, TINT a_iJoint)
 {
-    AModelInstance **ppModel = &m_pModel;
-    if (*ppModel != a_rModel.Get()) {
-        if (*ppModel) {
-            if ((*ppModel)->DecRefCount() == 0)
-                delete (TUnk7F05D870Delete *)*ppModel;
-        }
-        *ppModel = a_rModel.Get();
-        if (*ppModel)
-            (*ppModel)->IncRefCount();
-    }
+    m_pModel = a_rModel;
     if (a_iJoint > -1)
         m_iNozzle = a_iJoint;
     else {
@@ -222,11 +213,6 @@ void AWeaponWaterSpray::Unk7F19D1F0(TMatrix44 &a_rMatrix, TVector4 &a_rVector, T
 
 inline AWeaponWaterSpray::~AWeaponWaterSpray()
 {
-    if (m_pModel) {
-        if (m_pModel->DecRefCount() == 0)
-            delete (TUnk7F05D870Delete *)m_pModel;
-    }
-    m_pModel = TNULL;
 }
 
 inline TINT AWeaponWaterSpray::Unk7F18BA04()

@@ -8,20 +8,6 @@
 #include "game/TUnk7F05EF50.h"
 
 
-// The model's deleting destructor is the first slot of the vtable at 0xB8.
-// AWeapon only knows the model as AModelInstance; this view is used for the
-// release call, whose code is the original's (a virtual destructor with the
-// in-charge flag 3), not AModelInstance::Delete's.
-class TUnk7F05D870DeleteData {
-public:
-    TUINT8 m_aUnk[0xB8];
-};
-
-class TUnk7F05D870Delete : public TUnk7F05D870DeleteData {
-public:
-    virtual ~TUnk7F05D870Delete() = 0;
-};
-
 // lbl_801958A0 is a pointer to the model manager at AApplication+0x40.
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 

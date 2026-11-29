@@ -2,6 +2,7 @@
 #define GAME_AWEAPON_H
 
 #include "toshi/TObject.h"
+#include "toshi/TRef.h"
 #include "game/AModelInstance.h"
 
 class TVector4;
@@ -31,7 +32,7 @@ public:
     TINT Unk7F18B644(void *a_pVec, TINT a_iUnk, TFLOAT a_fDotLimit, TFLOAT a_fMaxDist) __asm__("fn_7F18B644");
     void Unk7F18B8E0(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F18B8E0");
 
-    AModelInstance *m_pUnk04; // 0x4: a counted model
+    TRef<AModelInstance> m_pUnk04; // 0x4: a counted model
     void *m_pEntity; // 0x8: the entity holding the weapon (fn_7F18B524 checks for an APlayerEntity)
     TINT m_iUnk0C;  // 0xC
 };

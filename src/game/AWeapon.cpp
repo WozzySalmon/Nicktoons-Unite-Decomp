@@ -25,22 +25,12 @@ public:
 };
 
 AWeapon::AWeapon()
-    : m_pUnk04(TNULL), m_pEntity(TNULL), m_iUnk0C(0)
+    : m_pEntity(TNULL), m_iUnk0C(0)
 {
 }
 
 AWeapon::~AWeapon()
 {
-    AModelInstance *pNull = TNULL;
-    AModelInstance **ppModel = &m_pUnk04;
-    AModelInstance *pModel = *ppModel;
-    if (pModel != pNull) {
-        if (pModel->m_iRefCount-- == 1)
-            delete (TUnk7F05D870Delete *)m_pUnk04;
-        *ppModel = pNull;
-        if (pNull)
-            pNull->m_iRefCount++;
-    }
 }
 
 AModelInstance *AWeapon::Unk7F18B468() { return m_pUnk04; }

@@ -12,20 +12,22 @@ class TUnk7F2A7624;
 class TUnk7F022F6C; // APropBall's Unk7F1244CC reads m_iUnk44 at model + 0x18
 class TSkeletonInstance;
 
-// A model instance (its unit is not decompiled yet). Only what
-// AAnimatableObject's counted pointer and the sound breakpoint need: the
-// reference count is at 0 and the TObject-like part with the virtual Delete
-// is at 0xB8. Nothing instantiates this here, so its other slots are unknown.
-class AModelInstanceRefCount {
+// A model instance (its unit, game/Unk7F055728.cpp, is not decompiled yet).
+// It is reference counted (the count at 0; TRef<AModelInstance> holds it) and
+// has one virtual function, its destructor (fn_7F05BB40, the only entry of
+// its vtable lbl_8004F450). The class itself introduces the virtual, so GCC
+// puts the vtable pointer after its data, at 0xB8: `delete pModel` reads it
+// there with no offset (fn_7F05B9F8, the constructor, stores it at 0xB8).
+class AModelInstance {
 public:
+    virtual ~AModelInstance();
+
     TINT IncRefCount() { return m_iRefCount++; }
     TINT DecRefCount() { return --m_iRefCount; }
+    // What TRef<AModelInstance> calls when the count reaches 0.
+    void Delete() { delete this; }
 
-    TINT m_iRefCount; // 0x0
-};
-
-class AModelInstancePad {
-public:
+    TINT m_iRefCount;       // 0x0
     TUnk7F2A7624 *m_pUnk04; // 0x4: the transform object a bone matrix is read from
     TUINT8 m_aUnk08[0xC];   // 0x8..0x13
     TUINT8 m_uiUnk14;      // 0x14
@@ -37,15 +39,8 @@ public:
     // ACalamitousTurret clears this vector when its timer expires.
     TVector4 m_vUnk50;     // 0x50
     TUINT8 m_aUnk60[0x58]; // 0x60..0xB7
-};
+    // 0xB8: the vtable pointer
 
-class AModelInstanceVTable {
-public:
-    virtual void Delete(TINT a_iMode = 3) = 0;
-};
-
-class AModelInstance : public AModelInstanceRefCount, public AModelInstancePad, public AModelInstanceVTable {
-public:
     // Stores its float on the model and sets a bit in its flags (fn_7F05C5A0).
     void Unk7F05C5A0(TFLOAT a_fUnk) __asm__("fn_7F05C5A0");
     // Writes the world transform from a matrix (fn_7F05BBDC).

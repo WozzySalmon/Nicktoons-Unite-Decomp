@@ -13,7 +13,6 @@ AWeaponShrinkGun::AWeaponShrinkGun()
 {
     m_iUnk2E4 = -1;
 
-    AModelInstance **ppModel = &m_pUnk04;
     ANTWorldEntity **ppTargets = m_aUnk2E8;
     TUnk7F1DDAA8 *pEffect = m_aUnk10;
     for (TINT j = 5; j != 0; j--) {
@@ -25,8 +24,7 @@ AWeaponShrinkGun::AWeaponShrinkGun()
 
     {
         TString8 oModelName("jimmy_shrinker", 0);
-        TRef<AModelInstance> *pModelRef = (TRef<AModelInstance> *)ppModel;
-        *pModelRef = lbl_801958A0->Unk7F05F25C(oModelName);
+        m_pUnk04 = lbl_801958A0->Unk7F05F25C(oModelName);
     }
     m_pUnk04->Unk7F05C010(0);
     m_pUnk04->Unk7F05D0AC();
@@ -41,7 +39,7 @@ AWeaponShrinkGun::AWeaponShrinkGun()
 AWeaponShrinkGun::~AWeaponShrinkGun()
 {
     AModelInstance *pModel = m_pUnk04;
-    ((TRef<AModelInstance> *)&m_pUnk04)->~TRef();
+    m_pUnk04 = TNULL;
     lbl_801958A0->Unk7F05F410(pModel);
     TUnk7F1DDAA8 *pEnd = &m_aUnk10[5];
     while (pEnd != m_aUnk10) {

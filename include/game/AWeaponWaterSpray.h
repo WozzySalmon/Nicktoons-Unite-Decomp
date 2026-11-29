@@ -31,7 +31,7 @@ public:
                      const TVector4 &a_rDirection) __asm__("fn_7F19D1F0");
 
     TUnk7F22CE88Obj *m_pUnk10;          // 0x10
-    AModelInstance *m_pModel;        // 0x14: counted by hand
+    TRef<AModelInstance> m_pModel;   // 0x14: the spray's model
     TINT m_iState;                   // 0x18
     TFLOAT m_fTime;                  // 0x1C
     TINT m_iNozzle;                  // 0x20: -1 means look up "nozzle"

@@ -24,7 +24,7 @@ public:
 
     TINT m_iUnk10;              // 0x10
     TINT m_iUnk14;              // 0x14: the joint found by the "nozzle" name
-    AModelInstance *m_pUnk18;   // 0x18
+    TRef<AModelInstance> m_pUnk18; // 0x18: the goggles model
 };
 
 #endif

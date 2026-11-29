@@ -14,42 +14,19 @@
 TDEFINE_CLASS(AWeaponFlareGun, AWeapon, 0x10000, 4);
 
 AWeaponFlareGun::AWeaponFlareGun()
+    : m_iUnk10(0)
 {
-    m_iUnk10 = 0;
-    m_pUnk18 = TNULL;
     TUnk7F05EF50 *pManager = lbl_801958A0;
     {
         TString8 oName("jimmy_flaregun", 0);
-        AModelInstance **ppModel = &m_pUnk04;
-        AModelInstance *pModel = pManager->Unk7F05F25C(oName);
-        AModelInstance *pOld = *ppModel;
-        if (pOld != pModel) {
-            if (pOld) {
-                if (pOld->m_iRefCount-- == 1)
-                    delete (TUnk7F05D870Delete *)m_pUnk04;
-            }
-            *ppModel = pModel;
-            if (pModel)
-                pModel->m_iRefCount++;
-        }
+        m_pUnk04 = pManager->Unk7F05F25C(oName);
     }
     m_pUnk04->Unk7F05C010(0);
     m_pUnk04->Unk7F05D0AC();
     TUnk7F05EF50 *pManager2 = lbl_801958A0;
     {
         TString8 oName("jimmy_flaregoggles", 0);
-        AModelInstance **ppModel = &m_pUnk18;
-        AModelInstance *pModel = pManager2->Unk7F05F25C(oName);
-        AModelInstance *pOld = *ppModel;
-        if (pOld != pModel) {
-            if (pOld) {
-                if (pOld->m_iRefCount-- == 1)
-                    delete (TUnk7F05D870Delete *)m_pUnk18;
-            }
-            *ppModel = pModel;
-            if (pModel)
-                pModel->m_iRefCount++;
-        }
+        m_pUnk18 = pManager2->Unk7F05F25C(oName);
     }
     m_pUnk18->Unk7F05C010(0);
     {
@@ -59,43 +36,18 @@ AWeaponFlareGun::AWeaponFlareGun()
     }
 }
 
+// Each model is released and handed back to the manager; m_pUnk18's own
+// destructor then runs (a third release, of a null pointer by now).
 AWeaponFlareGun::~AWeaponFlareGun()
 {
-    AModelInstance **ppModel = &m_pUnk04;
-    AModelInstance **ppModel2 = &m_pUnk04;
-    AModelInstance *pOld = TNULL;
-    AModelInstance *pModel = *ppModel;
-    AModelInstance *pNull = TNULL;
-    if (pModel != pNull) {
-        if (pModel->m_iRefCount-- == 1)
-            delete (TUnk7F05D870Delete *)m_pUnk04;
-        *ppModel = pNull;
-        if (pNull)
-            pNull->m_iRefCount++;
-    }
+    AModelInstance *pModel = m_pUnk04;
+    m_pUnk04 = TNULL;
     lbl_801958A0->Unk7F05F410(pModel);
-    ppModel = &m_pUnk18;
-    pModel = *ppModel;
-    pNull = TNULL;
-    if (pModel != pNull) {
-        if (pModel->m_iRefCount-- == 1)
-            delete (TUnk7F05D870Delete *)m_pUnk18;
-        *ppModel = pNull;
-        if (pNull)
-            pNull->m_iRefCount++;
-    }
+    pModel = m_pUnk18;
+    m_pUnk18 = TNULL;
     lbl_801958A0->Unk7F05F410(pModel);
-    pModel = TNULL;
-    ppModel2 = &m_pUnk18;
-    pOld = m_pUnk18;
-    if (pOld != pModel) {
-        if (pOld->m_iRefCount-- == 1)
-            delete (TUnk7F05D870Delete *)m_pUnk18;
-        *ppModel2 = pModel;
-        if (pModel)
-            pModel->m_iRefCount++;
-    }
 }
+
 void AWeaponFlareGun::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 {
 }
