@@ -1369,10 +1369,12 @@ game/APickupMegaHealth.cpp:
 	.rodata     start:0x8007D688 end:0x8007DA18
 	.bss        start:0x8012A9B0 end:0x8012A9E0
 
-game/Unk7F146748.cpp:
+game/APickupMegaPower.cpp:
 	.vmtext     start:0x7F146748 end:0x7F146A44
 	.ctors      start:0x7F314CE8 end:0x7F314CEC
 	.dtors      start:0x7F3155CC end:0x7F3155D0
+	.rodata     start:0x8007DA18 end:0x8007DDA8
+	.bss        start:0x8012A9E0 end:0x8012AA10
 
 game/APickupNickToken.cpp:
 	.vmtext     start:0x7F146A44 end:0x7F146CAC

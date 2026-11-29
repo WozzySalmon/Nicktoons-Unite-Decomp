@@ -3283,3 +3283,13 @@ overlay set through `fn_7F011158`). Found:
 - `tools/class_units.py` called the destructor "implicit (stores None)": its
   `stored_vtable` only recognises `addi r9,r9,...`, while this destructor uses
   r11/r10/r8 for the three vtable pointers.
+- `game/APickupMegaPower.cpp` (was `game/Unk7F146748.cpp`) is linked. The
+  mega power pickup is an `APickupMega` built like `APickupMegaHealth`: the
+  constructor delegates to fn_7F145650 with 0x78, "powerupmega",
+  "powerupmegaglow", the vector (0.965, 0.369, 1, 1), the pooled string at
+  lbl_801971CC, "powerupmegarays" and the floats 1.5, 0.15, 0.02; it sets
+  APickup2's `m_uiUnk15C` to 3. Slot 73, pure in APickup2, returns 50 in an
+  inline function after the static initialiser, and the inline destructor
+  stores the same three vtables as the sibling. Its `.rodata` has the
+  `[ERROR] %s is to long...` string after "bad_alloc", so the source includes
+  `toshi/TRenderName.h` for it, as APickupMegaHealth does.
