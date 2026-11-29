@@ -936,10 +936,12 @@ game/AJellyFishHarvesterBottom.cpp:
 	.rodata     start:0x80067DC0 end:0x800680C0
 	.bss        start:0x80128C7C end:0x80128CAC
 
-game/Unk7F0E81A0.cpp:
+game/AJellyFishHarvesterSchedule.cpp:
 	.vmtext     start:0x7F0E81A0 end:0x7F0E86AC
 	.ctors      start:0x7F314B94 end:0x7F314B98
 	.dtors      start:0x7F315478 end:0x7F31547C
+	.rodata     start:0x800680C0 end:0x800682A8
+	.bss        start:0x80128CAC end:0x80128D1C
 
 game/Unk7F0E86AC.cpp:
 	.vmtext     start:0x7F0E86AC end:0x7F0EAAFC

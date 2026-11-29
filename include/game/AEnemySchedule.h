@@ -18,6 +18,9 @@ public:
     virtual ~AEnemySchedule() {} // slot 3
     AEnemySchedule() __asm__("fn_7F0C559C");
 
+    // Called by AJellyFishHarvesterSchedule's slot 17.
+    void Unk7F1C1A70() __asm__("fn_7F1C1A70");
+
     virtual void Unk8() __asm__("fn_7F0C596C"); // slot 8
     // fn_7F0E2468 uses this slot's id and returns the schedule-table record.
     virtual void *Unk7F1C1D6C(TINT a_iUnk) __asm__("fn_7F0C74C8"); // slot 11

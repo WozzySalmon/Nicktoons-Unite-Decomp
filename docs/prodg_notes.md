@@ -3777,3 +3777,23 @@ overlay set through `fn_7F011158`). Found:
   bytes of pad put the member at 0x18. Splitting it differently compiled
   the member call with `addi r3, r3, 0x1c`. The shared header's size and
   other members' offsets are unchanged.
+- `game/AJellyFishHarvesterSchedule.cpp` (was `game/Unk7F0E81A0.cpp`) is linked.
+  AJellyFishHarvesterSchedule (0x58 bytes, parent AEnemySchedule) registers
+  "JFHarvesterSchedule_Face", "_Chase" and "_SpitOut" in the table at
+  0x80128CDC; its overrides handle the schedule ids 0x61-0x63. The other unit
+  called by slot 17 is declared in AEnemySchedule.h (`fn_7F1C1A70`);
+  `fn_7F1C17FC` and the 0x18 member are already in main's AAISchedule.h, whose
+  `TUnk7F1C2810` gets two address-named inline readers in TUnk7F1C27E4.h.
+
+  - Slot 17 only compiled with the extra `mr r10,r9` after loading the pointer
+    when the inline readers are called directly on `m_pUnk18` three times;
+    caching that pointer in a local removed the instruction.
+  - The reader's default is `0.0f`, even though the other -1.0f float sits four
+    bytes after it in `.rodata`: that one comes from a `TSTRIPPED` member the
+    original linker removed, and is what makes the vtable start at 0x80068170.
+  - The unit's `.rodata` ends at 0x800682A8 (the next unit's "bad_alloc"), not
+    at the end of the 0xA8-byte label in symbols.txt; lbl_80068274 is split at
+    0x800682A4, and the tail belongs to the next unit.
+  - All five of this unit's ordinary functions and its constructor/destructor
+    are declared without `__asm__` labels and renamed in link.json; the first
+    global function is still GetClass, so the `_GLOBAL_.I/.D` names agree.

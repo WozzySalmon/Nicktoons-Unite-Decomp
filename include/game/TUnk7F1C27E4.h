@@ -41,6 +41,19 @@ struct TUnk7F1C2810 {
     const TUnk7F1C2378Pair **m_pUnk4; // 0x4: points to the task table
     TINT m_iUnk8;                  // 0x8
     TFLOAT m_fUnkC;                // 0xC
+
+    // AJellyFishHarvesterSchedule's slot 17 reads the pair at m_iUnk0.
+    TFLOAT Unk7F0E8424() const
+    {
+        if (m_pUnk4 != TNULL)
+            return (*m_pUnk4)[m_iUnk0].m_fUnk4;
+        return 0.0f;
+    }
+
+    TFLOAT Unk7F0E8438() const
+    {
+        return m_fUnkC;
+    }
 };
 
 #endif
