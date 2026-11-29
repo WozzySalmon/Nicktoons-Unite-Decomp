@@ -2031,3 +2031,41 @@ overlay set through `fn_7F011158`). Found:
     is too long...`, the two HAL names) and a -1.0f of a stripped function, in
     the same order as in `AWeaponGhostPhaseable.cpp`, followed by the callback
     vtable, AWeapon's vtable and "AWeapon".
+- `game/AFrontEndMainMenuState.cpp` (was `game/Unk7F006B28.cpp`) is linked:
+  29/29 functions and all 0xC78 bytes of code match. It holds
+  AFrontEndMainMenuState (0x78 bytes, parent AFrontEndState): the main menu
+  shows the plasma background and a menu screen, goes to the splash state
+  after 30 seconds, and opens AFrontEndPreLevelMovieState for levels 14, 4
+  and 17. The TRB helpers before it load the "Main" symbol table; a holder
+  class's destructor frees two buffers and resets its empty string. The
+  virtual names are from AGameState.h / AFrontEndState.h and OpenJPOG's
+  AFrontEndMainMenuState; the new ones keep their slots or addresses.
+- The original unit held four source files, each with its own "bad_alloc":
+  one for the TRB helpers (0x80043068-0x80043088), one for the holder's
+  vtable, and one for the menu. Only the last one's range
+  (0x800430B0-0x800432B0) is owned; the earlier strings stay original bytes.
+  The table at lbl_80195634 is written as three separate 4-byte pointer
+  initialisers (not one 0xC array, which GCC puts in .data) and its .sdata
+  range is owned. The words need no `lbl_` names in the source: dtk maps the
+  object's .sdata bytes to the split labels in symbols.txt. An unowned
+  pointer to a string inside the unit makes ngcld exit 99 silently.
+- A TSTRIPPED stand-in with a named string literal puts that literal at the
+  *end* of .rodata, after the class name. Writing the string as a pointer
+  initialiser of a label-named .sdata word gives the original order.
+- The constructor must keep its `fn_7F006CDC` name in symbols.txt:
+  AFrontEndSplashState.cpp and AFrontEndPreLevelMovieState.cpp declare it
+  with that `__asm__` label, so renaming it to the mangled name makes ngcld
+  exit 99 with an undefined `fn_7F006CDC`. Its `__asm__` label cannot be
+  removed (ProDG 3.7 parses it on the declaration only).
+- GCC names `_GLOBAL_.I/.D` after the first global symbol, so with the TRB
+  helpers first they are `_GLOBAL_.I.fn_7F006B28`, not the original
+  GetClass-based names. The names in symbols.txt were changed to match.
+  Moving GetClass to the top of the file gets the original names but makes
+  dtk place the functions in the wrong order, so don't do that. The helpers
+  are C++-named `Unk7F006B28`/`Unk7F006BC0` with `__asm__` address labels.
+- The sound manager and input map manager are already declared in
+  ANickToonsWorldState.h and AGoddardSaveState.h; extend those instead of
+  adding another header. The five virtual slots of the sound manager are
+  declared pure there so no second vtable is emitted. `PrintMemInfo` is a
+  plain free-function declaration, as in AApplication.cpp: its ProDG mangling
+  already gives `PrintMemInfo__FPCcPQ27TMemory8MemBlock`.

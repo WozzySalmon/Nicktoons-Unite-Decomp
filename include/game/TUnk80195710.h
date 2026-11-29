@@ -1,0 +1,22 @@
+#ifndef GAME_TUNK80195710_H
+#define GAME_TUNK80195710_H
+
+#include "toshi/Defines.h"
+
+// The manager at lbl_80195710 (0x48 bytes). Only the functions and fields
+// AFrontEndMainMenuState uses are declared.
+class TUnk80195710 {
+public:
+    void Unk7F03A2AC(TFLOAT a_fUnk) __asm__("fn_7F03A2AC");
+    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F039E8C");
+
+    static TUnk80195710 *ms_pSingleton __asm__("lbl_80195710");
+
+    TUINT8 m_aUnk00[0x1C];
+    void *m_pUnk1C;
+    TUINT8 m_aUnk20[0x4];
+    void *m_pUnk24;
+    TUINT8 m_aUnk28[0x48 - 0x28];
+};
+
+#endif

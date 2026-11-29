@@ -46,7 +46,19 @@ public:
 
 class TUnk80195730 {
 public:
+    // The vtable slots the front end calls. Declared pure so this unit's
+    // users don't emit a second copy of the manager's vtable.
+    virtual void Unk00() = 0;
+    virtual void Unk01() = 0;
+    virtual void Unk02() = 0;
+    virtual void Unk03() = 0;
+    virtual void Unk04() = 0;
+    virtual void Unk05() = 0;
+
     void Unk7F03CBE8(TINT a_iValue) __asm__("fn_7F03CBE8");
+
+    static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
+    static TUnk80195730 *ms_pSingleton __asm__("lbl_80195730");
 };
 
 // ANickToonsWorldState is 0x12C bytes; only the parts the functions in
