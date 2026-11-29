@@ -2,6 +2,8 @@
 #define GAME_ALETTERBOXHUDELEMENT_H
 
 #include "game/AHudElement.h"
+#include "game/TUnk8019565C.h"
+#include "game/TUnk80196100.h"
 #include "toshi/TEvent.h"
 #include "toshi/TGUIDisplayContext.h"
 #include "toshi/TGUIColour.h"
@@ -62,23 +64,6 @@ public:
     TGUIDisplayContext *m_pUnkCC;
 
     static TUnk801956D8 *ms_pSingleton __asm__("lbl_801956D8");
-};
-
-// The text table in lbl_80196100 (as in AFrontEndSplashState.cpp).
-class TUnk80196100 {
-public:
-    void *GetStringPtr(TINT a_iIndex) __asm__("fn_7F2AF660");
-
-    static TUnk80196100 *ms_pSingleton __asm__("lbl_80196100");
-};
-
-// The object in lbl_8019565C; fn_7F01C4FC reads its member at 0x1C.
-class TUnk8019565C {
-public:
-    TUINT8 m_aUnk00[0x1C];
-    void *m_pUnk1C;
-
-    static TUnk8019565C *ms_pSingleton __asm__("lbl_8019565C");
 };
 
 class TUnk801956C4 {

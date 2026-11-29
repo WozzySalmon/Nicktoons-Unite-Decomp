@@ -23,7 +23,7 @@ TUnk7F01C4FC::TUnk7F01C4FC(void *a_pUnk)
     oRecord.m_p14 = *(void **)((char *)pUnk + 0x10);
     oRecord.m_p18 = *(void **)((char *)pUnk + 0x14);
     oRecord.m_p08 = p08;
-    oRecord.m_p00 = TUnk80196100::ms_pSingleton->GetStringPtr(0xEB);
+    oRecord.m_p00 = TUnk80196100::ms_pSingleton->GetString(0xEB);
     oRecord.m_p04 = lbl_80046D84;
     m_p8C = *(void **)pUnk;
     m_p90 = *(void **)((char *)pUnk + 4);

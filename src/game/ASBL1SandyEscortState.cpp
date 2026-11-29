@@ -99,7 +99,7 @@ TBOOL ASBL1SandyEscortState::Unk27(TFLOAT a_fDeltaTime)
             ((TUnk7F01F518 *)pController->m_pUnk164)->Unk7F01F518(m_vecUnk70, m_pUnk5C->m_vecUnk60);
         }
 
-        ShowMessage(TUnk80196100::ms_pSingleton->Unk7F2AF660(0xBD), 1.0f, 400);
+        ShowMessage(TUnk80196100::ms_pSingleton->GetString(0xBD), 1.0f, 400);
 
         if (m_fUnk68 >= 255.0f) {
             Unk7F00FE58(TUnk80195958::ms_pSingleton->m_pUnk58->m_pUnk08, 0);

@@ -9,6 +9,7 @@
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
 #include "game/AFrontEndSplashState.h"
+#include "game/TUnk80196100.h"
 
 // The classes AFrontEndSplashState uses, named after their constructors or
 // their instance pointers, with only what it uses.
@@ -31,15 +32,6 @@ public:
     TFLOAT GetWidth(const TWCHAR *a_wszText, TFLOAT a_fScale) __asm__("fn_7F2AD250");
 
     static TUnk801956C0 *ms_pSingleton __asm__("lbl_801956C0");
-};
-
-// The text table: copies string a_iString into a_wszBuffer and returns it
-// (TNULL, with an empty buffer, if there is no such string).
-class TUnk80196100 {
-public:
-    TWCHAR *GetString(TWCHAR *a_wszBuffer, TINT a_iSize, TINT a_iString) __asm__("fn_7F2AF674");
-
-    static TUnk80196100 *ms_pSingleton __asm__("lbl_80196100");
 };
 
 // The GUI system (as in AGameState.cpp).

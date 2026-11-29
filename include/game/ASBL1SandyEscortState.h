@@ -3,23 +3,11 @@
 
 #include "game/AMiniGameState.h"
 #include "game/TUnk7F0835F0.h"
+#include "game/TUnk80195958.h"
 #include "game/TUnk80195960.h"
+#include "game/TUnk80196100.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TVector4.h"
-
-// The end-of-level callback holder.
-class TUnk80195958Inner {
-public:
-    TUINT8 m_aUnk00[0x8];
-    void *m_pUnk08;
-};
-class TUnk80195958 {
-public:
-    TUINT8 m_aUnk00[0x58];
-    TUnk80195958Inner *m_pUnk58;
-
-    static TUnk80195958 *ms_pSingleton __asm__("lbl_80195958");
-};
 
 // The object the controller keeps at +0x164; the function writes its
 // vector at +0x40. It has no other known members.
@@ -29,14 +17,6 @@ public:
 
     TUINT8 m_aUnk00[0x40];
     TVector4 m_vecUnk40; // 0x40
-};
-
-// The text table (Unk7F2AF660 indexes it).
-class TUnk80196100 {
-public:
-    const TWCHAR *Unk7F2AF660(TINT a_iString) __asm__("fn_7F2AF660");
-
-    static TUnk80196100 *ms_pSingleton __asm__("lbl_80196100");
 };
 
 // 0x90 bytes, as in the game. The code is in
