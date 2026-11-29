@@ -32,7 +32,8 @@ public:
     virtual void Unk9(TFLOAT a_fDeltaTime) __asm__("fn_7F1C0968"); // slot 9
 
     virtual void *Unk7F1C1D6C(TINT a_iUnk) __asm__("fn_7F1C1D6C"); // slot 11: AEnemySchedule returns a schedule-table record
-    virtual void Unk7F1C1548() __asm__("fn_7F1C1548"); // slot 12
+    // Slot 12: passes a_iUnk on to slot 11 and returns the flag at 0x1C.
+    virtual TBOOL Unk7F1C1548(TINT a_iUnk) __asm__("fn_7F1C1548"); // slot 12
     virtual void Unk7F1C168C() __asm__("fn_7F1C168C"); // slot 13
     virtual void Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk) __asm__("fn_7F1C0B78"); // slot 14
     virtual void Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk) __asm__("fn_7F1C0C58"); // slot 15: AGiantClamSchedule passes (id, 0)

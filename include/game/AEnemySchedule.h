@@ -21,7 +21,7 @@ public:
     virtual void Unk8() __asm__("fn_7F0C596C"); // slot 8
     // fn_7F0E2468 uses this slot's id and returns the schedule-table record.
     virtual void *Unk7F1C1D6C(TINT a_iUnk) __asm__("fn_7F0C74C8"); // slot 11
-    virtual void Unk7F1C1548() __asm__("fn_7F0C7420"); // slot 12
+    virtual TBOOL Unk7F1C1548(TINT a_iUnk) __asm__("fn_7F0C7420"); // slot 12
     // fn_7F0E23DC calls slot 15 with (id, 0).
     virtual void Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk) __asm__("fn_7F0C6F68"); // slot 14
     virtual void Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk) __asm__("fn_7F0C70A8"); // slot 15
