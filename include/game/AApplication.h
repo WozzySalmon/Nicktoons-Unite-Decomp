@@ -252,6 +252,8 @@ public:
     TBOOL Init() __asm__("fn_7F055C88");                     // fn_7F055C88
     TBOOL Unk55CD0() __asm__("fn_7F055CD0");                 // fn_7F055CD0
     void Shutdown() __asm__("fn_7F055FC8");                  // fn_7F055FC8
+    // Projects a world point from the given camera object to a screen point.
+    TBOOL Unk7F056984(void *a_pCamera, TVector4 *a_pPoint, TVector4 *a_pDir) __asm__("fn_7F056984");
     static TUnk7F055728 *ms_pSingleton __asm__("lbl_80195858");
     TINT m_unk00[0x14 / 4];
     TFLOAT m_fUnk14; // 0x14: the far fog distance (game/ASysShaderHAL.cpp)

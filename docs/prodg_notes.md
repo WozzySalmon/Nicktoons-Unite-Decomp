@@ -7721,3 +7721,24 @@ collision filter by -VEC_NEGY times slot 28's vector's y component.
   original's order and the static float used for both the scroll-speed
   argument and `m_fUnk14C`, the bytes at `lbl_80079724`/`30`/`3C` match the
   original exactly (`WaterLevel`, `WaterDepth`, `InfiniteWater`).
+- `game/ABarHudElement.cpp` (was `game/Unk7F015BD8.cpp`) has its real source but stays NonMatching: 33 of 46 functions are VERIFIED; the four colour/tween functions (`Unk7F016258`, `Unk7F0163E8`, `Unk7F016610`, `Unk7F01671C`), the two vector projections (`Unk7F0169D4`, `Unk7F016B0C`), `Unk7F016C44`, the list helpers (`Unk7F015C28`, `Unk7F015D04`, `Unk7F015DB4`, `Unk7F015F14`) still differ. The `.rodata` also cannot match from one translation unit: the original has three files' worth of data (two `"bad_alloc"` blocks, two one-slot vtables before them, then the class's vtable), while GCC writes all vtables after the constants of this file. The linked
+  `.rodata` range is `0x800462E8-0x80046470`: it starts at the second
+  `"bad_alloc"` (the first block belongs to an earlier source file in this
+  unit) and ends at the next unit's range. dtk therefore splits
+  `lbl_80046238`/`lbl_800462D0` at `0x80046250`/`0x800462E8`; restoring those
+  symbols.txt lines makes dtk fail with "ends within symbol lbl_800462D0".
+  `link.json`'s `split_labels` (`0x80046240`, `0x80046254`) are interior points
+  of those two cut labels so the checker attributes the required splits to this
+  unit; they are annotations, not new dtk cuts.
+- ABarHudElement is the health-bar HUD element: an `AHudElement` (mask/visibility at 0xC..0x14) with a `TGenericListener` at 0x24, two GUI rectangles at 0x3C/0x4C, four `TGUIColour`s at 0x8C..0x9C, a timer at 0xA0/0xA4 and an entity pointer at 0xAC. Its five virtual overrides are the ones the parent's vtable lacks at slots 6..10; the destructor stores the class vtable and destroys the listener. `Show` connects to the GUI manager's event at `TUnk801956D8+4+0xC0`; the callback draws two filled rectangles around the projected player (slot 28 of the entity, `fn_7F056984`). The colour setters take only the four floats; ProDG keeps the `mr r8,r7` register copies even without a fifth argument.
+- The first two source files destroy two unregistered containers: one with a vptr at 0x5A4 and a 16-entry array of 0x40-byte records, one with a vptr at 0x50, sixteen list nodes and a `delete[]`d array of 8-byte items. Their vtables are emitted because each class's first non-inline virtual function (the deleting destructor) is defined in this unit; no stand-ins are needed.
+- The list helpers are members: `Unk7F015C28/CE4/E24` belong to `TUnk7F015C24` (a list root derived from a one-word iterator), `Unk7F015DB4/DC4/DCC/DE0` to `TUnk7F015DB0` (the iterator), `Unk7F015D04` to `TUnk7F015BD850` (the record array at +0x50), and `Unk7F015F14` to `TUnk7F015E8C`. All class names are addresses from the unit; `Unk7F015DCC` is written as an equality test and ProDG still emits `subfic`/`adde`.
+- The intrusive nodes are real base classes (`T2DList<T>::Node` at +4, after a
+  4-byte first base in `TStubBase5A4`); pointers to them are converted with
+  `static_cast`, never byte arithmetic. `GetNode()` on `TUnk7F015C28Node` is an
+  inline upcast to that base and reproduces the original's `addi r3,r31,4`.
+- `m_pUnkAC` is an `APlayerEntity`; `fn_7F07E8F8` is its member (the distance to the camera), declared in `APlayerEntity.h`. `fn_7F056984` is a member of `TUnk7F055728` (declared in `AApplication.h`), called on its singleton. Both headers gained only those declarations.
+- Matching details: `Unk7F015DCC` is `(TUINT32)0 >= (*(void **)this ^ (void *)this)`, which ProDG compiles to the original's `subfic`/`adde`; the byte-count loop in `Unk7F015D04` is GCC's own 0x40-byte struct copy (`addic.` where the original has `subic.`). `Unk7F0169D4`/`Unk7F016B0C` need both a copy of the scaled direction and a
+  second copy of the summed vector before `fn_7F056984` (76 vs 78 instructions);
+  `Unk7F01671C` needs explicit pointers to the two rectangles (145 vs 150).
+  `AHudElement(Mask = 0)` gained a default argument so the derived class's compiler-written destructor can be emitted. Including `game/TUnk7F015BD8.h` before `<new>` makes ProDG silently emit an empty object; keep `<new>` first.

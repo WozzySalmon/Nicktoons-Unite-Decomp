@@ -159,10 +159,12 @@ game/AVideoHudElement.cpp:
 	.rodata     start:0x80046198 end:0x80046218
 	.bss        start:0x800E8964 end:0x800E8994
 
-game/Unk7F015BD8.cpp:
+game/ABarHudElement.cpp:
 	.vmtext     start:0x7F015BD8 end:0x7F016E88
 	.ctors      start:0x7F31496C end:0x7F314970
 	.dtors      start:0x7F315268 end:0x7F31526C
+	.rodata     start:0x800462E8 end:0x80046470
+	.bss        start:0x800E8994 end:0x800E89C4
 
 game/Unk7F016E88.cpp:
 	.vmtext     start:0x7F016E88 end:0x7F018898

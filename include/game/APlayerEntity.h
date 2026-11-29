@@ -34,6 +34,9 @@ public:
     void Unk7F0A33DC() __asm__("fn_7F0A33DC");
     void Unk7F0A5E1C() __asm__("fn_7F0A5E1C");
 
+    // Distance from this player's translation to the current camera.
+    TFLOAT Unk7F07E8F8() __asm__("fn_7F07E8F8");
+
     virtual void Unk7F09FC4C() __asm__("fn_7F09FC4C"); // slot 145
     virtual void Unk7F0A2B08() __asm__("fn_7F0A2B08"); // slot 146
     virtual void Unk7F09CFE4() __asm__("fn_7F09CFE4"); // slot 147
