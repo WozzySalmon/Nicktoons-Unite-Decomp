@@ -2784,3 +2784,41 @@ overlay set through `fn_7F011158`). Found:
   name for 0x8012C630 because `s_strUnk` is already used by the previous
   unit. All 10 functions verify; only the two `_GLOBAL_.I/.D` functions stay
   UNVERIFIED until the unit is linked, as usual.
+- `game/AZombieMale.cpp` (was `game/Unk7F1A73BC.cpp`) is linked: eight
+  functions are VERIFIED, the two `_GLOBAL_.I`/`_GLOBAL_.D` functions match but
+  are UNVERIFIED for the reason below; both `OK`s pass and
+  `tools/check_link.py` reports 0 missing names. AZombieMale is a 0x340-byte
+  AZombieBase with no data of its own; its
+  constructor passes the pooled `zombie_male` string to AZombieBase and stores
+  the main vtable at 0x14 and the 3-slot `7TObject` vtable at 0x18, the same
+  shape as AZombieFemale. `tools/vtdiff.py lbl_80094530 lbl_80094098` shows
+  the small vtable's slots 1 and 3 are the class's own `GetClass` and inline
+  destructor (slot 2 is `Delete__7TObject`); the main vtable at 0x80094098
+  differs from AZombieBase's only in slot 1, so the class adds no overrides.
+  Its `.rodata` starts with the `bad_alloc` block at 0x80094088 (four bytes of
+  padding before the 8-aligned main vtable) and ends at 0x80094570, where the
+  next unit's `bad_alloc` starts; its `.bss` holds `s_strZombieMale` and the
+  TClass. The static string could not keep AZombieFemale's `s_strUnk` name,
+  which is already taken in `symbols.txt`.
+- Tool problem: when `link_unit.py` dies on a bad rename after it has already
+  edited `splits.txt`/`configure.py`, rerunning it with a fixed link.json takes
+  the "again" path, where `src_old` is already the new name, so it never moves
+  the source file. The stale source must be moved by hand before `configure.py`
+  will generate a compile rule for the linked unit.
+- Review point on `_GLOBAL_.I.GetClass__C11AZombieMale`: the compiled name is
+  right. `objdump -t` on this object shows `GetClass__C11AZombieMale` is the
+  first global function (offset 0, ahead of the other class functions and the
+  constructor at 0x98), so GCC's `_GLOBAL_.I.GetClass__C11AZombieMale` and
+  `_GLOBAL_.D.GetClass__C11AZombieMale` agree with the original's names and no
+  link.json rename is needed. The only static object with a constructor is
+  `s_strZombieMale`, which gives the static initialiser exactly the original's
+  `__15TPString8StaticPCc` and `_._15TPString8Static` calls outside the TClass.
+  `fncmp --pairs` gives `pair __static_initialization_and_destruction_0
+  __static_initialization_and_destruction_0`, and both wrappers are 11 of 11
+  identical instructions; the `??`/UNVERIFIED is because `symbols.txt` has 509
+  entries named `__static_initialization_and_destruction_0`, so fncmp cannot
+  resolve that call's address. AZombieFemale and ALoadTimeProfiler show the
+  same UNVERIFIED for their `_GLOBAL_.I` wrappers, and objdiff reports 100% of
+  this unit's code. There is no source-order or static-object change that can
+  turn those two into VERIFIED without renaming the compiler-generated static
+  initialiser, which the project rules forbid.

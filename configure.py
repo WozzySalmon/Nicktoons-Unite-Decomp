@@ -460,6 +460,7 @@ config.libs = [
             Object(Matching, "game/ASyndicateGruntMelee.cpp"),
             Object(Matching, "game/ASyndicateGruntUWMelee.cpp"),
             Object(Matching, "game/AZombieFemale2.cpp"),
+            Object(Matching, "game/AZombieMale.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())
