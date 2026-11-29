@@ -13,6 +13,7 @@ class ACrystal : public ANTWorldEntityStaticMesh {
     TDECLARE_CLASS();
 
 public:
+    ACrystal() __asm__("fn_7F1F9F60");
     ACrystal(TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F1F9FD0");
     virtual ~ACrystal() {}
 

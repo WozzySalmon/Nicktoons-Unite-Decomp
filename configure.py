@@ -514,6 +514,7 @@ config.libs = [
             Object(NonMatching, "game/APropFlyThroughTrigger.cpp"),
             Object(Matching, "game/AFlyThroughState.cpp"),
             Object(NonMatching, "game/ABoxGhost.cpp"),
+            Object(NonMatching, "game/ACrystalIce.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

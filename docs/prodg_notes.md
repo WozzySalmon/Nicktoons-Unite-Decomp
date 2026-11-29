@@ -4200,3 +4200,23 @@ overlay set through `fn_7F011158`). Found:
   The closest honest source is kept.
 - Slot 11 and slot 61 are declared in ABoxGhost's header without address labels;
   tools/rename.py renamed their symbols and link.json holds the mappings.
+- `game/ACrystalIce.cpp` (was `game/Unk7F1FB584.cpp`) has its real source but
+  stays NonMatching: slot 73 must use `TRandom::GetFloat()` and the resulting
+  code differs. The class seeds two keyframed ACrystal values from
+  `TUnk8019599CInner`'s floats at 0x18/0x1C; slot 72 passes the owner a
+  (0.2, 0.4, 0.2, 1) colour; slot 73 orients the mesh with two random angles.
+- With TRandom's own `GetFloat()` calls the function has 113 original
+  instructions versus 111 compiled: GCC keeps `this` in r31 instead of r29
+  and does not cache `&m_pRandrsl[0]` in r31 across the two inlined draws.
+  Explicitly naming the TRandom pointer, the RandRaw table, the counter store
+  and the inner pointer reproduced all 113 instructions (`VERIFIED`), but that
+  copies TRandom's ISAAC code into this unit, so it was removed. Adding
+  OpenBarnyard's `GetFloatMinMax` and a local pointer inside `RandRaw` in
+  `TRandom.h` were tried and did not reproduce the original either; both
+  header changes were reverted.
+- The empty-string leftover after "bad_alloc" comes from a TSTRIPPED inline
+  member `ACrystalIce::UnkStripped1()` declared in the class and defined
+  inline after it, not from a free stand-in. The 0xBDCCCCD0 constant is
+  `-0.100000024f`, not `-0.1f`.
+- `ACrystal.h` gains the parameterless `ACrystal()` (`fn_7F1F9F60`). Main's
+  `TUnk8019599C.h` already has `m_fUnk1C` and `m_fUnk20`, so it is unchanged.
