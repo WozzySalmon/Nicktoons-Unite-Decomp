@@ -1,0 +1,34 @@
+#ifndef GAME_ABOXGHOST_H
+#define GAME_ABOXGHOST_H
+
+#include "game/AActorTokenMiniGame.h"
+
+// A mini-game actor (0x4d0 bytes): the main vtable lbl_80092358 overrides
+// AActorTokenMiniGame's destructor, slots 11, 61, 69 and 96. Its own data are
+// the two words at 0x4c0 (a registered/unregistered flag) and 0x4c4 (the bone
+// index of "c__spine" in its model). The pooled entity name is
+// "actor_boxghost"; its 0xB8 bit 4 adds and removes an effect from the object
+// at lbl_80195D88. The code is in src/game/ABoxGhost.cpp.
+class ABoxGhost : public AActorTokenMiniGame {
+    TDECLARE_CLASS();
+
+public:
+    ABoxGhost();
+    virtual ~ABoxGhost();
+
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F084724(TVector4 &a_rOut); // slot 61
+    virtual TFLOAT Unk7F08479C();                                          // slot 69
+    virtual TINT Unk7F1A228C();                                            // slot 96
+
+    TINT m_iUnk4C0;            // 0x4C0
+    TINT m_iUnk4C4;            // 0x4C4: -1, or the model's "c__spine" bone
+    TUINT8 m_aUnk4C8[8];       // 0x4C8..0x4CF
+};
+
+// Inline: the original emits these after the static initialiser, in this order.
+inline ABoxGhost::~ABoxGhost() {}
+inline TFLOAT ABoxGhost::Unk7F08479C() { return -0.7f; }
+inline TINT ABoxGhost::Unk7F1A228C() { return 0x1e; }
+
+#endif

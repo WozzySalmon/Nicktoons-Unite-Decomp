@@ -85,7 +85,8 @@ public:
     virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F084810"); // slot 25
     virtual void Unk7F08462C() __asm__("fn_7F08462C"); // slot 26
     virtual void Unk7F084634() __asm__("fn_7F084634"); // slot 27
-    virtual void Unk7F084640() __asm__("fn_7F084640"); // slot 28
+    // fn_7F084724 and ABoxGhost read the vector this returns (+0x70).
+    virtual TVector4 *Unk7F084640() __asm__("fn_7F084640"); // slot 28
     virtual TVector4 Unk7F0847A8() __asm__("fn_7F0847A8"); // slot 29: out-of-line return by value
     virtual TINT Unk7F084648() __asm__("fn_7F084648"); // slot 30: AAvoidanceBarrier's override returns 0
     virtual void Unk7F084834() __asm__("fn_7F084834"); // slot 31

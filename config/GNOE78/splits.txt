@@ -2085,10 +2085,12 @@ game/AActorWorld.cpp:
 	.rodata     start:0x80091FF0 end:0x800922D8
 	.bss        start:0x8012C414 end:0x8012C444
 
-game/Unk7F1A2A30.cpp:
+game/ABoxGhost.cpp:
 	.vmtext     start:0x7F1A2A30 end:0x7F1A2F4C
 	.ctors      start:0x7F314ED4 end:0x7F314ED8
 	.dtors      start:0x7F3157B4 end:0x7F3157B8
+	.rodata     start:0x800922D8 end:0x800926B0
+	.bss        start:0x8012C444 end:0x8012C480
 
 game/Unk7F1A2F4C.cpp:
 	.vmtext     start:0x7F1A2F4C end:0x7F1A3D20

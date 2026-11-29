@@ -4176,3 +4176,27 @@ overlay set through `fn_7F011158`). Found:
   the if/return form differs in 5 instructions.
 - The object at lbl_80195960 is an animated world entity (its constructor,
   fn_7F06FB78, starts with ANTWorldEntityAnimated's).
+- `game/ABoxGhost.cpp` (was `game/Unk7F1A2A30.cpp`) has its real source but stays
+  NonMatching: the constructor (70 vs 76 instructions) and slot 61
+  (fn_7F1A2CA0, 76 vs 79) don't emit the original's counted-pointer release
+  (see below). All other functions and the static initialiser verify.
+- ABoxGhost is a 0x4D0-byte AActorTokenMiniGame. Its constructor looks up the
+  model's "c__spine" bone; slot 61 reads that bone's matrix, or slot 29 when the
+  index is -1. Bit 4 of 0xB8 registers the actor with the object in lbl_80195D88
+  via `Unk7F1F85B4`/`Unk7F1F8718`, passing `Unk7F084640()->y * 1.75f`. Slot 69
+  returns -0.7f and slot 96 returns 0x1e.
+- Slot 61 (`Unk7F084724`) takes `this` in r3 and writes four words through
+  r4: main declares it `void Unk7F084724(TVector4 &a_rOut)` now (it was
+  argument-less, and this unit had split the override into a wrapper and a
+  member). ANTWorldEntity's slot 28 returns `TVector4 *` (fn_7F084640 returns
+  `this + 0x70`); that change is needed for slot 11 to verify.
+- The original's release ends with a dead `if (pNull) pNull->IncRefCount()` after
+  storing null, with the null pointer in a callee-saved register (also in
+  AWeaponGhostPhaseable's destructor and AAnimationBreakpointSound::Execute).
+  Tried: TRef by copy, default-plus-assignment, explicit null assignment with an
+  inner scope, manual refcount code in several declaration orders (best 74 vs
+  76), a temporary TString8, and helpers passing the null pointer as an
+  argument. GCC either folds the dead increment or emits a second dead Destroy.
+  The closest honest source is kept.
+- Slot 11 and slot 61 are declared in ABoxGhost's header without address labels;
+  tools/rename.py renamed their symbols and link.json holds the mappings.
