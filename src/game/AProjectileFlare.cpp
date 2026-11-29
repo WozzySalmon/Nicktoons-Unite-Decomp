@@ -246,7 +246,7 @@ void AProjectileFlare::Unk7F180558(TFLOAT a_fUnk)
     TUINT32 uiCount;
     TUINT32 i = 0;
     TUnk7F075B94Result *apFound = TUnk801959A0::ms_pSingleton->Unk7F075B94(
-        &vPosition, &uiCount, TNULL, 0, 0x1F4, 0);
+        &vPosition, &uiCount, TNULL, 0, 0x1F4, 0, a_fUnk);
     TClass *pIgnitableClass = &APropIgnitableBreakable::ms_oClass;
     TClass *pInteractableClass = &APropInteractable::ms_oClass;
     TClass *pEnemyClass = &AEnemy::ms_oClass;

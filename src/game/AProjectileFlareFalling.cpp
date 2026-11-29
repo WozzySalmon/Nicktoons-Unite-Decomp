@@ -61,7 +61,7 @@ void AProjectileFlareFalling::Unk7F18105C(TFLOAT a_fUnk)
     TVector4 oBox(m_vUnk10);
     TUINT32 uiCount;
     TUnk7F075B94Result *apFound = TUnk801959A0::ms_pSingleton->Unk7F075B94(
-        &oBox, &uiCount, TNULL, 0, 500, 0);
+        &oBox, &uiCount, TNULL, 0, 500, 0, a_fUnk);
     TClass *pIgnitableClass = &APropIgnitableBreakable::ms_oClass;
     TClass *pInteractableClass = &APropInteractable::ms_oClass;
     TClass *pEnemyClass = &AEnemy::ms_oClass;

@@ -44,7 +44,7 @@ public:
 
     // Non-virtual helpers (all before the static initialiser).
     void Unk7F0C37D0();
-    TFLOAT Unk7F0C3818(const TVector4 &a_rPosition);
+    TFLOAT Unk7F0C3818(const TVector4 &a_rPosition, TFLOAT a_fRadius);
     TBOOL Unk7F0C3AE0();
     void Unk7F0C3B14(TUnk7F01C4FC *a_pElement);
     void Unk7F0C3BC8(TINT a_iUnk);

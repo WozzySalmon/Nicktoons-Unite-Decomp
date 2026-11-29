@@ -97,7 +97,7 @@ TINT AWeapon::Unk7F18B644(void *a_pVec, TINT a_iUnk, TFLOAT a_fDotLimit, TFLOAT 
 
     TUINT32 uiCount;
     void *pResults = TUnk801959A0::ms_pSingleton->Unk7F075B94((TUINT8 *)m_pEntity + 0x60,
-                                                                &uiCount, &oSearch, 0, 0x1F4, 0);
+                                                                &uiCount, &oSearch, 0, 0x1F4, 0, a_fDotLimit);
     TUINT32 iByte = 0; // the running count of targets actually handled
     TUINT32 i = 0;
     TUINT32 iFound = 0; // byte offset into the results

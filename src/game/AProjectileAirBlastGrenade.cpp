@@ -275,7 +275,7 @@ void AProjectileAirBlastGrenade::Unk7F179210(TFLOAT a_fDeltaTime)
     m_oEffect.Unk7F1E7084(a_fDeltaTime);
 
     TUnk7F075B94Result *apFound = TUnk801959A0::ms_pSingleton->Unk7F075B94(
-        &m_vUnk10, &uiCount, TNULL, 0, 500, 0);
+        &m_vUnk10, &uiCount, TNULL, 0, 500, 0, m_fUnkCC);
     for (i = 0; i < uiCount; i++) {
         ANTWorldEntity *pEntity = apFound[i].m_pEntity;
         if (TMath::Abs(pEntity->m_vTranslation.y - m_pUnk48->m_fUnk64) >=

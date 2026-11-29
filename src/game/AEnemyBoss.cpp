@@ -40,11 +40,11 @@ void AEnemyBoss::Unk7F0C37D0()
     m_pUnk408 = new TUnk7F0873E0(this);
 }
 
-TFLOAT AEnemyBoss::Unk7F0C3818(const TVector4 &a_rPosition)
+TFLOAT AEnemyBoss::Unk7F0C3818(const TVector4 &a_rPosition, TFLOAT a_fRadius)
 {
     TFLOAT fMin = lbl_801984EC;
     TUINT32 uiCount;
-    TUnk7F075B94Result *apFound = TUnk801959A0::ms_pSingleton->Unk7F075B94(&a_rPosition, &uiCount, TNULL, 0, 0x1F4, 0);
+    TUnk7F075B94Result *apFound = TUnk801959A0::ms_pSingleton->Unk7F075B94(&a_rPosition, &uiCount, TNULL, 0, 0x1F4, 0, a_fRadius);
 
     TUINT32 i = 0;
     while (i < uiCount) {

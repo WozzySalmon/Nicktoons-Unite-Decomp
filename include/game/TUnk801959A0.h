@@ -24,7 +24,7 @@ struct TUnk7F075B94Result {
 class TUnk801959A0 {
 public:
     TUnk7F075B94Result *Unk7F075B94(const void *a_pKey, TUINT32 *a_pCount, TUnk801959A0Callback *a_pCallback,
-                      TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F075B94");
+                      TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TFLOAT a_fRadius) __asm__("fn_7F075B94");
 
     static TUnk801959A0 *ms_pSingleton __asm__("lbl_801959A0");
 };

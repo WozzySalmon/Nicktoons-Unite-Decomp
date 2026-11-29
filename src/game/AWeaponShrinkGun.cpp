@@ -90,7 +90,8 @@ void AWeaponShrinkGun::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                 oBase.y -= pRadius->y;
                 TUINT32 uiCount;
                 TUnk7F075B94Result *pFound = TUnk801959A0::ms_pSingleton->Unk7F075B94(&pCurrent->m_vTranslation,
-                    &uiCount, (TUnk801959A0Callback *)&oBase, 0, 0x1F4, 0);
+                    &uiCount, (TUnk801959A0Callback *)&oBase, 0, 0x1F4, 0,
+                    TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnkA0);
                 TFLOAT fBest = lbl_801984EC;
                 ANTWorldEntity *pBest = TNULL;
                 for (TUINT32 i = 0; i < uiCount; i++) {
