@@ -7010,3 +7010,30 @@ UNVERIFIED as expected, and two functions differ:
   projectile-fill helpers. On the rebased main, `TUnk7F22CF48Obj` already has
   the velocity vector at 0x20; only the six freeze-ray tuning floats at
   0x78..0x90 needed splitting out of `TUnk8019599CInner::m_aUnk78`.
+- `game/AJellyFishBehaviour.cpp` (was `game/Unk7F0D531C.cpp`) is linked but stays
+  NonMatching: 13 of 14 functions, the static initialiser and all of
+  `.rodata`/`.bss` match. Only `Unk7F1B833C__19AJellyFishBehaviour` (slot 27)
+  differs (60/68 instructions, 67 differ): the original reads r4 as an entity
+  pointer and returns a `TINT`, but main's shared declaration for this slot is
+  `void Unk7F1B833C()`, so overriding it with that signature avoids a new
+  virtual slot but cannot model the argument.
+- Slot 14 and slot 35 still match through main's
+  `FindComponent<AJellyFishSchedule>()` and slot 35's
+  `Unk7F1B88AC(TObject *, TINT, const TVector4 &)` signature.
+- Main's `AJellyFish.h` and `AJellyFishSchedule.h` replaced my older
+  placeholders. Main's AJellyFish needed one addition: `m_iUnk264` at 0x264
+  (with padding to keep size 0x280), read by slot 35. Its
+  `Unk7F0D4B14()` return type was changed from `void` to `TINT`, proved by the
+  original's r3 result compared with 1 here and by the function's own code;
+  AJellyFishSchedule ignores the result and still builds.
+- `APlankton` needs its own `static TClass ms_oClass` (the original targets
+  `_9APlankton.ms_oClass`, not `AEnemyBoss`'s). AAIBehaviour, APlayerBehaviour,
+  AEnemyBehaviour and ANTCharEntity are unchanged from main.
+- No hand-made byte casts remain: slot 27 uses `m_pUnk0C` and
+  `static_cast<TObject *>(pEntity)`. The original's `.rodata` has "centreway"
+  and -1.0f that no code uses; two TSTRIPPED stand-ins emit them at the
+  original offsets. The four zero bytes after "bad_alloc" and the
+  "[ERROR] %s is to long..." string come from TRenderName.h / its inline empty
+  string.
+- Tool note: `tools/fncmp.py -v all` crashes (FileNotFoundError for
+  out_3.9.3.o); naming each version with `-v` works.

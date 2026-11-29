@@ -1,0 +1,30 @@
+#ifndef GAME_AJELLYFISHBEHAVIOUR_H
+#define GAME_AJELLYFISHBEHAVIOUR_H
+
+#include "game/AAIBehaviour.h"
+
+// The behaviour of the jellyfish (0xE0 bytes, aligned to 16, all of it in
+// AAIBehaviour). Its vtable (_vt.19AJellyFishBehaviour) overrides slots 9,
+// 12, 14, 27, 35 and 40 in addition to GetClass and the destructor; the
+// names and slots come from tools/vtdiff.py against lbl_800977B0.
+class AJellyFishBehaviour : public AAIBehaviour {
+    TDECLARE_CLASS();
+
+public:
+    AJellyFishBehaviour();
+    virtual ~AJellyFishBehaviour();
+
+    virtual void Unk9(TFLOAT a_fDeltaTime); // slot 9
+    virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk); // slot 12
+    virtual void Unk7F1B7760(); // slot 14
+    virtual TINT Unk7F1B833C(ANTCharEntity *a_pEntity); // slot 27
+    virtual void Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
+    virtual void Unk7F1B9C64(); // slot 40: the original's body is empty
+
+    // Stand-ins for inline functions whose string and float the original
+    // linker left in this unit's .rodata.
+    const TCHAR *UnkStripped() TSTRIPPED;
+    TFLOAT UnkStrippedFloat() TSTRIPPED;
+};
+
+#endif

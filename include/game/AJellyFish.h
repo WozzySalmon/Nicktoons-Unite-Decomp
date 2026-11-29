@@ -16,7 +16,7 @@ public:
     void Unk7F0D4058(TINT a_iUnk) __asm__("fn_7F0D4058");
     // fn_7F0D4B14 moves it towards its current goal; fn_7F0D4D1C makes it
     // face a target (a_iUnk 0 or 1).
-    void Unk7F0D4B14() __asm__("fn_7F0D4B14");
+    TINT Unk7F0D4B14() __asm__("fn_7F0D4B14");
     void Unk7F0D4D1C(TINT a_iUnk) __asm__("fn_7F0D4D1C");
 
     virtual void Unk7F13D4A4() __asm__("fn_7F13D4A4"); // slot 81
@@ -42,6 +42,10 @@ public:
 
     TUINT8 m_aUnk150[0x70]; // 0x150..0x1BF
     TVector4 m_vTranslation1C0; // 0x1C0
+    TUINT8 m_aUnk1D0[0x264 - 0x1D0]; // 0x1D0..0x263
+    // Compared with 2 by AJellyFishBehaviour's slot 35.
+    TINT m_iUnk264; // 0x264
+    TUINT8 m_aUnk268[0x280 - 0x268]; // 0x268..0x27F
 };
 
 #endif
