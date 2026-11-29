@@ -2578,10 +2578,13 @@ game/Unk7F1EE4F8.cpp:
 	.ctors      start:0x7F314FA8 end:0x7F314FAC
 	.dtors      start:0x7F31585C end:0x7F315860
 
-game/Unk7F1EF3F8.cpp:
+game/AShieldTimmy.cpp:
 	.vmtext     start:0x7F1EF3F8 end:0x7F1F0074
 	.ctors      start:0x7F314FAC end:0x7F314FB0
 	.dtors      start:0x7F315860 end:0x7F315864
+	.rodata     start:0x8009D650 end:0x8009DA20
+	.bss        start:0x8012D0C4 end:0x8012D0F4
+	.sbss       start:0x801974F8 end:0x80197500
 
 game/AShieldDanny.cpp:
 	.vmtext     start:0x7F1F0074 end:0x7F1F0768

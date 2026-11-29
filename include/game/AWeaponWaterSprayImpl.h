@@ -28,7 +28,9 @@ public:
     TVector4 m_vUnk30;       // 0x30: AProjectileFlare's flame direction
     TUINT8 m_aUnk40[0x28];   // 0x40..0x67
     TFLOAT m_fUnk68;         // 0x68: the fleabot-boss bombs read the effect's life here
-    TUINT8 m_aUnk6C[0x70];   // 0x6C..0xDB
+    TUINT8 m_aUnk6C[0x3C];   // 0x6C..0xA7
+    TINT m_iUnkA8;           // 0xA8: count used by AShieldTimmy's slot 83
+    TUINT8 m_aUnkAC[0x30];   // 0xAC..0xDB
     TUINT32 m_uUnkDC;     // 0xDC: bit 4 is read by AProjectileGhostFist
 
     // AShieldVlad's slot 3 reads the object at 0x110 of this effect.

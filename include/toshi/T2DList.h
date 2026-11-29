@@ -75,7 +75,10 @@ public:
     Iterator Begin() const;
     Iterator End() const;
     T *PopFront();
+    T *PopBack();
     T *Back() const;
+    // Removes a_rIterator's node and returns the following one.
+    Iterator Erase(Iterator &a_rIterator);
     // Deletes every element (virtual destructor).
     void DeleteAll();
     void PushBack(T *a_pItem);
@@ -120,6 +123,23 @@ template <class T>
 T *T2DList<T>::Back() const
 {
     return static_cast<T *>(m_oRoot.m_pPrev);
+}
+
+template <class T>
+T *T2DList<T>::PopBack()
+{
+    T *pItem = static_cast<T *>(m_oRoot.m_pPrev);
+    pItem->Remove();
+    return pItem;
+}
+
+template <class T>
+typename T2DList<T>::Iterator T2DList<T>::Erase(Iterator &a_rIterator)
+{
+    Iterator itNext(a_rIterator.m_pNode);
+    itNext++;
+    a_rIterator.m_pNode->Remove();
+    return itNext;
 }
 
 template <class T>
