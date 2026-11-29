@@ -13,10 +13,11 @@ class AWeaponGhostPhaseable : public AWeapon {
     TDECLARE_CLASS();
 
 public:
-    AWeaponGhostPhaseable(const TPString8 &a_rModelName) __asm__("fn_7F193EA8");
+    AWeaponGhostPhaseable(const TPString8 &a_rModelName);
     virtual ~AWeaponGhostPhaseable();
 
     virtual void Unk7F18BA0C(TFLOAT a_fDeltaTime) __asm__("fn_7F1940D0"); // does nothing
+    void Unk7F1940D4(TBOOL a_bUnk) __asm__("fn_7F1940D4");
 
     TBOOL m_bUnk10; // 0x10
     TINT m_iUnk14;  // 0x14: 0x41 at first

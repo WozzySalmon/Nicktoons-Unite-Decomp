@@ -1275,3 +1275,48 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     first jump, since C++ forbids jumping over its initialisation.
   - `_GLOBAL_.I/.D` are named after `fn_7F06F144`, the first global symbol in
     the file, not after `GetClass`.
+- `game/AWeaponGhostPhaseable.cpp` (was `game/Unk7F193E84.cpp`) is linked. It
+  is the base of the ghost weapons (Baton, Cutlass, Mace): its constructor takes
+  the model's pooled name, asks the model manager at `lbl_801958A0`
+  (AApplication+0x40, `fn_7F05F25C`) for the model, keeps a reference to it,
+  clears the model's flag 0x8, calls `fn_7F05D870`, `fn_7F05C808` and
+  `fn_7F05C010`, then allocates an 8-byte object (`fn_7F069724`). The
+  destructor drops that reference and object; `fn_7F1940D4` toggles flag 0x8
+  and switches `m_iUnk14` between 0x41 and 0x10.
+  - The model is `AModelInstance` (`include/game/AModelInstance.h`): the ref
+    count at 0, the byte at 0x14 and the three functions used here were added
+    there; `include/game/TUnk7F05D870.h` is gone. The manager class lives in
+    `include/game/TUnk7F05EF50.h` (moved out of AApplication.h) and its two
+    functions now take/return `AModelInstance *`.
+  - `TRef<AModelInstance>` for `AWeapon::m_pUnk04` was tried in both the usual
+    operator= forms: it cannot match these two functions without changing
+    `include/toshi/TRef.h`, which AAnimationBreakpointSound also uses. With
+    TRef the constructor is 81 vs 82 instructions (46 differ) and the
+    destructor 49 vs 56 (52 differ): its release omits the original's reload
+    and null test (`lwz r11,0x4(r31); cmpwi r11,0; beq`) and calls the
+    secondary-base `Delete()` with `lwz r9,0xb8(r3); addi r3,r3,0xb8;
+    lha r0,8(r9); lwz r9,12(r9); add r3,r3,r0; mtlr r9`, whereas the original
+    uses `lwz r9,0xb8(r11); li r4,3; lha r3,8(r9); lwz r0,12(r9);
+    add r3,r11,r3; mtlr r0`; its destructor also loses the saved in-charge
+    flag and the dead increment through the null pointer. So `m_pUnk04` stays
+    `AModelInstance *` and the original's inline refcount/release code is
+    kept. The release is called through a small view
+    (`TUnk7F05D870Delete`, in AWeaponGhostPhaseableImpl.h) whose vptr at 0xB8
+    has the deleting destructor in slot 0, because that call shape, not
+    `AModelInstance::Delete`'s, is what the original emits.
+  - ProDG puts the vptr after a class's own data, so the 8-byte object needs a
+    small base (`TUnk7F069724Base`) holding its eight virtual slots to get the
+    vptr at 0 and `m_iUnk04` at 4. The concrete class is `TUnk7F069724`, with
+    its out-of-line constructor; no member stands in for the vptr.
+  - The constructor needs `TString8` in its own `{ }` block: its temporary
+    outlives the model assignment in the original, while the address of
+    `m_pUnk04` is computed before it is built. The reference count matches
+    with `m_iRefCount-- == 1` (post-decrement, compared to 1).
+  - Clearing a byte flag needs a `TINT` local (`iFlags &= ~8`, then cast back
+    to `TUINT8`); on `TUINT8` directly ProDG emits `andi.` instead of the
+    original's `rlwinm`.
+  - The -1.0f between the TRenderName strings and the vtable comes from a
+    stripped function. It is `static`: with external linkage GCC names the
+    unit's `_GLOBAL_.I/.D` after it instead of after `GetClass`.
+  - `.rodata` stops at 0x8008DA28, where the next unit's `bad_alloc` starts;
+    `lbl_8008DA10` (the class name) had to be split there.

@@ -6,6 +6,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TClass.h"
 #include "game/ARandom.h"
+#include "game/TUnk7F05EF50.h"
 
 class AApplication;
 
@@ -151,12 +152,6 @@ class TUnk7F028A38 : public TUnk7F028A38Base { // 0xFC bytes, at AApplication+0x
 public:
     TUnk7F028A38() __asm__("fn_7F028A38");
     TINT m_unk04[(0xFC - 4) / 4];
-};
-class TUnk7F05EF50 { // 0x24 bytes, at AApplication+0x40
-public:
-    TUnk7F05EF50() __asm__("fn_7F05EF50");
-    ~TUnk7F05EF50(); // fn_7F05EFD4
-    TINT m_unk00[0x24 / 4];
 };
 class TUnk7F0751A8Base { // vtable at 0, so the data is in the derived class
 public:

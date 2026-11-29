@@ -17,7 +17,10 @@ public:
 };
 
 class AModelInstancePad {
-    TUINT8 m_aUnk[0xB4]; // 0x4..0xB7
+public:
+    TUINT8 m_aUnk04[0x10]; // 0x4..0x13
+    TUINT8 m_uiUnk14;      // 0x14
+    TUINT8 m_aUnk15[0xA3]; // 0x15..0xB7
 };
 
 class AModelInstanceVTable {
@@ -29,6 +32,9 @@ class AModelInstance : public AModelInstanceRefCount, public AModelInstancePad, 
 public:
     // Writes the world transform (the name and arguments are unknown).
     void Unk7F05BDBC(TMatrix44 &a_rMatrix) __asm__("fn_7F05BDBC");
+    void Unk7F05D870() __asm__("fn_7F05D870");
+    void Unk7F05C808() __asm__("fn_7F05C808");
+    void Unk7F05C010(TINT a_iUnk) __asm__("fn_7F05C010");
 };
 
 #endif

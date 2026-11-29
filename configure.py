@@ -407,6 +407,7 @@ config.libs = [
             Object(Matching, "game/AGUIRenderObject.cpp"),
             Object(NonMatching, "game/AAnimationBreakpointSound.cpp"),
             Object(Matching, "game/ANTWorldGameState.cpp"),
+            Object(Matching, "game/AWeaponGhostPhaseable.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

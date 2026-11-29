@@ -1780,10 +1780,12 @@ game/AWeaponGhostMace.cpp:
 	.rodata     start:0x8008D818 end:0x8008D928
 	.bss        start:0x8012BDE4 end:0x8012BE20
 
-game/Unk7F193E84.cpp:
+game/AWeaponGhostPhaseable.cpp:
 	.vmtext     start:0x7F193E84 end:0x7F19421C
 	.ctors      start:0x7F314E70 end:0x7F314E74
 	.dtors      start:0x7F315750 end:0x7F315754
+	.rodata     start:0x8008D928 end:0x8008DA28
+	.bss        start:0x8012BE20 end:0x8012BE50
 
 game/Unk7F19421C.cpp:
 	.vmtext     start:0x7F19421C end:0x7F1948BC

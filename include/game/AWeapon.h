@@ -2,6 +2,7 @@
 #define GAME_AWEAPON_H
 
 #include "toshi/TObject.h"
+#include "game/AModelInstance.h"
 
 class TVector4;
 
@@ -13,6 +14,7 @@ class AWeapon : public TObject {
     TDECLARE_CLASS();
 
 public:
+    AWeapon() __asm__("fn_7F18B370");
     virtual ~AWeapon();
 
     virtual TINT Unk7F18BA04() __asm__("fn_7F18BA04"); // returns 0x11
@@ -26,7 +28,7 @@ public:
     virtual void Unk7F18B490(TBOOL a_bUnk) __asm__("fn_7F18B490");
     virtual TINT Unk7F18B524(TBOOL a_bUnk1, TBOOL a_bUnk2) __asm__("fn_7F18B524");
 
-    void *m_pUnk04; // 0x4: an object with a reference count
+    AModelInstance *m_pUnk04; // 0x4: a counted model
     void *m_pEntity; // 0x8: the entity holding the weapon (fn_7F18B524 checks for an APlayerEntity)
     TINT m_iUnk0C;  // 0xC
 };

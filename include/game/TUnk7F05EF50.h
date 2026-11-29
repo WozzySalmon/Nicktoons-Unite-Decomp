@@ -1,0 +1,21 @@
+#ifndef GAME_TUNK7F05EF50_H
+#define GAME_TUNK7F05EF50_H
+
+#include "toshi/TString8.h"
+#include "game/AModelInstance.h"
+
+// 0x24 bytes, at AApplication+0x40. The two functions here are the ones the
+// ghost weapons' unit calls; the rest of the class is still the original's
+// code, so they keep their addresses' names.
+class TUnk7F05EF50 {
+public:
+    TUnk7F05EF50() __asm__("fn_7F05EF50");
+    ~TUnk7F05EF50(); // fn_7F05EFD4
+
+    AModelInstance *Unk7F05F25C(const TString8 &a_rName) __asm__("fn_7F05F25C");
+    void Unk7F05F410(AModelInstance *a_pModel) __asm__("fn_7F05F410");
+
+    TINT m_unk00[0x24 / 4];
+};
+
+#endif
