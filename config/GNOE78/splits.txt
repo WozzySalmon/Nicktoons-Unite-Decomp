@@ -1378,10 +1378,12 @@ game/APropTutorial.cpp:
 	.bss        start:0x8012A5DC end:0x8012A60C
 	.sdata      start:0x80195BB8 end:0x80195BC0
 
-game/Unk7F13AFD4.cpp:
+game/APropWater.cpp:
 	.vmtext     start:0x7F13AFD4 end:0x7F13C34C
 	.ctors      start:0x7F314C98 end:0x7F314C9C
 	.dtors      start:0x7F31557C end:0x7F315580
+	.rodata     start:0x80079678 end:0x80079A60
+	.bss        start:0x8012A60C end:0x8012A63C
 
 game/Unk7F13C34C.cpp:
 	.vmtext     start:0x7F13C34C end:0x7F13CC30

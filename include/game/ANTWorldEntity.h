@@ -87,7 +87,7 @@ public:
     // Slot 12 sets the rotation (0x50) and the translation (0x60) from a
     // matrix; fn_7F083F24 returns them as one.
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform) __asm__("fn_7F083FF4"); // slot 12
-    virtual void Unk7F0840B4() __asm__("fn_7F0840B4"); // slot 13
+    virtual void Unk7F0840B4(TINT a_iUnk) __asm__("fn_7F0840B4"); // slot 13: APropWater passes 0
     // Sets the position (copies a_rcPosition to 0x60).
     virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F084118"); // slot 14
     virtual void Unk7F084608() __asm__("fn_7F084608"); // slot 15
@@ -139,7 +139,7 @@ public:
     virtual TBOOL Unk7F0846A4() __asm__("fn_7F0846A4"); // slot 49
     // fn_7F10AAC8 compares this slot's float result with the task's time.
     virtual TFLOAT Unk7F0846AC() __asm__("fn_7F0846AC"); // slot 50
-    virtual void Unk7F0846B4() __asm__("fn_7F0846B4"); // slot 51
+    virtual TINT Unk7F0846B4() __asm__("fn_7F0846B4"); // slot 51
     virtual TBOOL Unk7F0846BC() __asm__("fn_7F0846BC"); // slot 52
     virtual void Unk7F0846C4() __asm__("fn_7F0846C4"); // slot 53
     virtual void Unk7F0846CC() __asm__("fn_7F0846CC"); // slot 54
