@@ -52,7 +52,7 @@ public:
     virtual void Unk7F09D4EC() __asm__("fn_7F09D4EC"); // slot 173
     virtual void Unk7F09C758() __asm__("fn_7F09C758"); // slot 174
     virtual void Unk7F09C7FC() __asm__("fn_7F09C7FC"); // slot 175
-    virtual void Unk7F0A3240() __asm__("fn_7F0A3240"); // slot 176
+    virtual void Unk7F0A3240() __asm__("fn_7F0A3240"); // slot 176: AFlyThroughState::OnInsertion calls it
     virtual void Unk7F0A3260() __asm__("fn_7F0A3260"); // slot 177
     virtual void Unk7F0A3318() __asm__("fn_7F0A3318"); // slot 178
     virtual void Unk7F0A3E30() __asm__("fn_7F0A3E30"); // slot 179

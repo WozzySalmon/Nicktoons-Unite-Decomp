@@ -4088,3 +4088,83 @@ overlay set through `fn_7F011158`). Found:
     (0x330 bytes against the original's 0x328). The original's two create
     functions use their own `0.0f` (lbl_80081A3C, lbl_80081A40) and nothing
     follows the name, so its constructor had some other form.
+- `game/AFlyThroughState.cpp` (was `game/Unk7F1C7E78.cpp`) has its real
+  source but stays NonMatching: only `OnInsertion` (`fn_7F1C7FD0`) differs,
+  in its four-player loop. The original counts a loop variable up and tests
+  it at both ends (`cmpwi r30,3` twice) while keeping a separate byte offset
+  in r29; every C++ loop form tried with ProDG 3.7 either counts down with
+  one test or uses a shifted index instead. Tried: `for`/`while`/`do` with
+  `<4`, `<=3`, `!=4`, an unsigned/8/16/64-bit counter, a local bound `n`,
+  a redundant `if`/`break`, a conditional load (`?:`), `continue`, a
+  pointer walked with `++`, and declarations before/after the SetFlags call
+  to change the saved-register order; each either counts down with one test
+  or moves `this` into r30. The other functions match, so the unit is linked
+  with `matching: false` and both `OK`s still pass.
+- AFlyThroughState (0xC8 bytes, NORUNTIME, version 0x10000, alignment 1) is
+  a fly-through camera state. It owns a shared TPString8 at 0x60, a letterbox
+  HUD element at 0x64, a fly-through path pointer at 0xBC and two fade/
+  countdown values at 0x58/0x5C. OnInsertion/OnRemoval and
+  OnActivate/OnDeactivate toggle a word at 0x408 of `lbl_801956B8` through
+  the state's `fn_7F1C83C0` helper. OnUpdate subtracts the frame time from
+  both countdowns, calls AGameState::SetColour with two 8-bit intensities,
+  and returns early once the countdown expires.
+- The HUD element is the real `ALetterBoxHudElement` from
+  `include/game/ALetterBoxHudElement.h` (its functions are named in
+  symbols.txt as `__20ALetterBoxHudElementff` and
+  `_._20ALetterBoxHudElement`). It is a value member: the real constructor
+  with default 0.5625f arguments is called from the initializer list, and
+  the compiler's own member destructor call supplies in-charge flag 2.
+  Placement new added a null check, and a qualified explicit destructor call
+  added a second destructor call, so neither matched.
+  The state's 0x58..0x64 fields live in a small `AFlyStringStorage` member
+  whose inline constructor writes the float and assigns the pooled string
+  before the HUD element is constructed, preserving the original order.
+  It is attached with `TUnk7F0154C0::ms_pSingleton->AddMessageBox`.
+- The existing project classes are used throughout: TUnk7F0115C4 and
+  TUnk801956AC from AApplication.h/AGoddardSaveState.h, TUnk80195C20 from
+  TUnk80195C20.h, TUnk80195D14 from TUnk80195D14.h and TUnk80195960 from
+  TUnk80195960.h. ANickToonsWorldState.h was restored unchanged.
+  The players are APlayerEntity pointers and OnInsertion calls slot 176,
+  Unk7F0A3240 (documented on that line in APlayerEntity.h).
+  ASBL1SandyEscortState.cpp, the other user of TUnk80195960, still builds.
+  dtk named the 0x80195660 pointer
+  `_t10TSingleton1Z12TUnk7F0154C0.ms_pSingleton` in symbols.txt; no manual
+  symbol edit is needed.
+- TUnk801956B8 is main's header (include/game/TUnk801956B8.h); the field
+  at 0x408 that AFlyThroughState toggles was added there.
+  After the rebase the first `ninja` run reported a stale `main.dol` checksum
+  (the check ran before the rebuilt file was written); a fresh
+  `configure.py` plus `rm -f build/GNOE78/ok && ninja` produced both OKs.
+- This unit's eight non-TClass functions are declared without `__asm__`
+  labels and renamed from `fn_7F...` to their mangled names in link.json /
+  symbols.txt; labels are only kept for functions of other units.
+- After the rebase onto main, the worktree diff contains only this unit's
+  files and the four config edits made by link_unit.py; the shared headers
+  used here are main's versions. The static initialiser and the two
+  `_GLOBAL_.I/.D` functions pair with the original (the latter only
+  UNVERIFIED in fncmp because every unit has a local symbol with the same
+  name; objdiff reports 100% for them). `check_link.py` reports 0 missing
+  names and the full build prints both OKs.
+- The constructor's parameter order matters to the saved-register order:
+  `(APropFlyThroughTrigger *, const TPString8 &, TFLOAT)` makes GCC save r5 (the
+  string), f1 then r4 as in the original; with the float first the fmr and
+  mr instructions are swapped.
+- `TPString8` must be assigned while the default-constructed pointer is
+  still known to be zero: an assignment after the HUD element's constructor
+  makes GCC reload m_pPtr and emit a release of the old pointer.
+- `AGameState::SetColour`'s float-to-int argument must be cast to `TINT`, not
+  `TUINT32`: the unsigned cast emits `xoris r4,0x8000` and reads 255.0f as
+  a double. Both conversions write `255.0f` literally; that gives VERIFIED
+  with 0 differences, the same as reading the unit's own rodata constant
+  through an `extern` alias, so the simpler literal is kept.
+- The input-map name is a pooled string in another unit's `.sbss`,
+  declared `extern TPString8 s_strUnk80196B8C __asm__("lbl_80196B8C");`
+  (reached with `li r4,lbl_80196B8C@sda21`).
+- The state's 0xBC is the APropFlyThroughTrigger that started it; OnRemoval
+  calls its fn_7F151B80. fn_7F1DFD80 is a member of the object at the
+  players' 0x2B0 (TUnk80195D142B0, in TUnk80195D14.h). The player loop in OnInsertion matches only
+  with an inline accessor that tests the index:
+  `(a_iIndex <= 3) ? m_apPlayers[a_iIndex] : TNULL` (TUnk80195D14::GetPlayer);
+  the if/return form differs in 5 instructions.
+- The object at lbl_80195960 is an animated world entity (its constructor,
+  fn_7F06FB78, starts with ANTWorldEntityAnimated's).

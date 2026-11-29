@@ -6,6 +6,18 @@
 
 class APlayerEntity;
 
+// The object at the players' 0x2B0 (its size is unknown). It holds four
+// (flag, effect) pairs from 0x0 and a mode at 0x24; fn_7F1DFD80 sets the
+// mode and, when it changes, passes each flagged effect one of two floats
+// (fn_7F22C340).
+class TUnk80195D142B0 {
+public:
+    void Unk7F1DFD80(TINT a_iMode) __asm__("fn_7F1DFD80");
+
+    TUINT8 m_aUnk00[0x24];
+    TINT m_iMode; // 0x24
+};
+
 // The players and their controllers: the object in lbl_80195D14 (its unit
 // is not decompiled yet). Only the members decompiled units use.
 class TUnk80195D14 {
@@ -13,10 +25,16 @@ public:
     TBOOL Unk7F1C5B08(TInputDevice *a_pDevice) __asm__("fn_7F1C5B08");
     TBOOL Unk7F1C653C(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F1C653C");
 
+    // The player in slot a_iIndex, or TNULL past the last one (inline: its
+    // index test is in AFlyThroughState::OnInsertion).
+    APlayerEntity *GetPlayer(TINT a_iIndex) const { return (a_iIndex <= 3) ? m_apPlayers[a_iIndex] : TNULL; }
+
     TUINT32 m_uiUnk00;
     APlayerEntity *m_apPlayers[4]; // 0x4
     TINT m_aiControllers[4];       // 0x14
-    TUINT8 m_aUnk24[0x2CC];        // 0x24
+    TUINT8 m_aUnk24[0x2B0 - 0x24];
+    TUnk80195D142B0 m_Unk2B0;      // 0x2B0
+    TUINT8 m_aUnk2D8[0x2F0 - 0x2D8];
     TVector4 m_vecUnk2F0;          // 0x2F0: APropSectionRespawnPoint's slot 43 copies its spawn position here
 
     static TUnk80195D14 *ms_pSingleton __asm__("lbl_80195D14");

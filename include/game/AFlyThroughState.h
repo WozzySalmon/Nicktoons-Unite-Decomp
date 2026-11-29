@@ -1,21 +1,70 @@
-#ifndef GAME_AFLYTROUGHSTATE_H
-#define GAME_AFLYTROUGHSTATE_H
+#ifndef GAME_AFLYTHROUGHSTATE_H
+#define GAME_AFLYTHROUGHSTATE_H
 
-#include "toshi/Defines.h"
+#include "game/AApplication.h"
+#include "game/AGoddardSaveState.h"
+#include "game/ALetterBoxHudElement.h"
+#include "game/APlayerEntity.h"
+#include "game/ANTGameState.h"
+#include "game/TUnk7F0154C0.h"
+#include "game/TUnk801956B8.h"
+#include "game/TUnk80195960.h"
+#include "game/TUnk80195C20.h"
+#include "game/TUnk80195670.h"
+#include "game/TUnk801959D0.h"
+#include "game/TUnk80195AE0.h"
+#include "game/TUnk80195C50.h"
+#include "game/TUnk80195D14.h"
+#include "game/TUnk80195D30.h"
+#include "toshi/TPString8.h"
 
-class TPString8;
+class APropFlyThroughTrigger;
 
-// Placeholder for AFlyThroughState (its unit is game/Unk7F1C7E78.cpp, stubbed).
-// APropFlyThroughTrigger creates one with TMalloc(0xc8) when its "CameraAnim"
-// string is set and pushes it on the state stack. The code of fn_7F1C7E9C
-// reads the second argument as a TPString8 pointer (the pooled string pointer
-// at offset 0), stores the first argument at 0xbc and the float at 0x5c.
-class AFlyThroughState {
+// The state's 0x58..0x64 fields. Its inline constructor writes the float
+// and assigns the pooled string after the ANTGameState constructor and the
+// vtable pointer are written, before the HUD element is constructed.
+class AFlyStringStorage {
 public:
-    AFlyThroughState(void *a_pUnk, const TPString8 &a_rCameraAnim, TFLOAT a_fDuration)
-        __asm__("fn_7F1C7E9C");
+    AFlyStringStorage(TFLOAT a_fTime, const TPString8 &a_rString)
+        : m_fUnk5C(a_fTime)
+    {
+        m_String = a_rString;
+    }
 
-    TUINT8 m_aUnk[0xC8];
+    TFLOAT m_fUnk58; // 0x58
+    TFLOAT m_fUnk5C; // 0x5C
+    TPString8 m_String; // 0x60
 };
+
+// The fly-through camera state (0xC8 bytes). It follows a path for a time
+// and fades the screen in and out, using the state's colour index. The code
+// is in src/game/AFlyThroughState.cpp.
+class AFlyThroughState : public ANTGameState {
+    TDECLARE_CLASS();
+
+public:
+    // APropFlyThroughTrigger starts it with its "CameraAnim" and "Duration".
+    AFlyThroughState(APropFlyThroughTrigger *a_pTrigger, const TPString8 &a_rCameraAnim, TFLOAT a_fDuration);
+    virtual ~AFlyThroughState();
+
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual TBOOL Unk7(void *a_pUnk);
+    virtual void OnActivate();
+    virtual void OnDeactivate();
+    virtual TINT Unk23();
+
+    void Unk7F1C83C0(TINT a_iValue);
+
+    AFlyStringStorage m_Unk58;  // 0x58
+    ALetterBoxHudElement m_Hud; // 0x64
+    APropFlyThroughTrigger *m_pTrigger; // 0xBC: told when the state ends
+    TINT m_iUnkC0;              // 0xC0
+    TINT m_iUnkC4;              // 0xC4
+};
+
+inline TINT AFlyThroughState::Unk23() { return 1; }
 
 #endif

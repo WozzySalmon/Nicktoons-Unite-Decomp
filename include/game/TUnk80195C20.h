@@ -38,6 +38,7 @@ public:
 class TUnk80195C20 {
 public:
     void Unk7F16D650(AProjectile *a_pProjectile) __asm__("fn_7F16D650");
+    void Unk7F16D41C(TFLOAT a_fDeltaTime) __asm__("fn_7F16D41C");
     TUnk7F16D7CC *Unk7F16D5C4(TINT a_iValue, const TVector4 &a_rPos, const TVector4 &a_rDirection)
         __asm__("fn_7F16D5C4");
 
