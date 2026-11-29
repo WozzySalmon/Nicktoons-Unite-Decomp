@@ -2111,3 +2111,15 @@ overlay set through `fn_7F011158`). Found:
 - `tools/fncmp.py -v all` crashes for ProDG 3.9.3 here: it looks for
   `out_3.9.3.o` in a temporary folder that was never created
   (`FileNotFoundError`). The other four versions run.
+- `game/ARespawnPoint.cpp` (was `game/Unk7F1603D4.cpp`) is linked. ARespawnPoint
+  is an `ANTWorldEntity` with no data of its own (0xd0 bytes, alignment 16). Its
+  constructor and destructor only re-store the two vtable pointers after the
+  base constructor/destructor: the primary one is ANTWorldEntity's 73-slot
+  vtable with just the destructor changed, the secondary is TObject's 3-slot
+  vtable (GetClass, Delete, destructor). Deriving from the existing
+  `include/game/ANTWorldEntity.h` and leaving both functions out of line gave
+  all 10 functions and the whole `.rodata` (bad_alloc, primary vtable,
+  secondary vtable, class name) byte for byte; both vtable `lbl_` names became
+  ProDG's `_vt.13ARespawnPoint` and `_vt.13ARespawnPoint.7TObject`. As usual,
+  fncmp leaves `_GLOBAL_.I`/`_GLOBAL_.D` UNVERIFIED (the static initialiser's
+  name is shared by many units); `tools/check_link.py` finds 0 missing names.

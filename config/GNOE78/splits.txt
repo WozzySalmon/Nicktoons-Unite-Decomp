@@ -1550,10 +1550,12 @@ game/Unk7F15FB5C.cpp:
 	.ctors      start:0x7F314D98 end:0x7F314D9C
 	.dtors      start:0x7F31567C end:0x7F315680
 
-game/Unk7F1603D4.cpp:
+game/ARespawnPoint.cpp:
 	.vmtext     start:0x7F1603D4 end:0x7F1605DC
 	.ctors      start:0x7F314D9C end:0x7F314DA0
 	.dtors      start:0x7F315680 end:0x7F315684
+	.rodata     start:0x800875F8 end:0x80087888
+	.bss        start:0x8012B2A0 end:0x8012B2D0
 
 game/Unk7F1605DC.cpp:
 	.vmtext     start:0x7F1605DC end:0x7F1617F0
