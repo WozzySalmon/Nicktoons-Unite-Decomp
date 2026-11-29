@@ -118,7 +118,7 @@ public:
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F084650"); // slot 33
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F0828CC"); // slot 34: APropGlowStatic reads its properties
     virtual void Unk7F084654() __asm__("fn_7F084654"); // slot 35
-    virtual void Unk7F082CE0() __asm__("fn_7F082CE0"); // slot 36
+    virtual TFLOAT Unk7F082CE0() __asm__("fn_7F082CE0"); // slot 36: the float at 0x74 times a constant
     virtual void Unk7F084658() __asm__("fn_7F084658"); // slot 37
     virtual void Unk7F08465C() __asm__("fn_7F08465C"); // slot 38
     virtual void Unk7F084660() __asm__("fn_7F084660"); // slot 39
