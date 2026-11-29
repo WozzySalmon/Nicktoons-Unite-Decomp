@@ -1,0 +1,30 @@
+#ifndef GAME_ANTWORLDENTITYSTATICMESH_H
+#define GAME_ANTWORLDENTITYSTATICMESH_H
+
+#include "game/ANTWorldEntity.h"
+
+// A world entity with a static mesh (0x100 bytes). Its unit,
+// game/Unk7F086C64.cpp, is not decompiled yet; its constructor is
+// fn_7F086CFC. Its main vtable is lbl_80055498: the slots below are the ones
+// whose function differs from ANTWorldEntity's (tools/vtdecl.py wrote them);
+// it adds none.
+class ANTWorldEntityStaticMesh : public ANTWorldEntity {
+    TDECLARE_CLASS();
+
+public:
+    ANTWorldEntityStaticMesh() __asm__("fn_7F086CFC");
+    virtual ~ANTWorldEntityStaticMesh(); // slot 1
+
+    virtual TFLOAT Unk7F083FF4(class TUnk7F083F24 *a_pTransform) __asm__("fn_7F086F5C"); // slot 12
+    virtual void Unk7F084118() __asm__("fn_7F086F7C"); // slot 14
+    virtual void Unk7F084614() __asm__("fn_7F086F4C"); // slot 17
+    virtual void Unk7F08461C(TINT a_iUnk) __asm__("fn_7F086F54"); // slot 18
+    virtual void Unk7F083414() __asm__("fn_7F086F9C"); // slot 20
+    virtual void Unk7F083C50() __asm__("fn_7F0872A4"); // slot 22
+    virtual void Unk7F084620() __asm__("fn_7F087280"); // slot 23
+    virtual void Unk7F0828CC() __asm__("fn_7F086E60"); // slot 34
+
+    TUINT8 m_aUnkD0[0x100 - 0xD0]; // 0xD0..0xFF
+};
+
+#endif

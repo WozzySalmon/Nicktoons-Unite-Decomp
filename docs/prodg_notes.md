@@ -2335,3 +2335,10 @@ overlay set through `fn_7F011158`). Found:
   lbl_800977B0) derives from ANTEntityComponent (TObject's three slots come
   first, so ANTEntityComponent's own slots are 4-10); its slots were written
   by `tools/vtdecl.py`.
+- World props: `include/game/AWorldPropAnimated.h` (0x170 bytes,
+  ANTWorldEntityAnimated + TUnk7F13ED24 at 0x150, the doors' parent) and
+  `include/game/AWorldPropStatic.h` (0x110 bytes, ANTWorldEntityStaticMesh +
+  TUnk7F13ED24 at 0x100); `include/game/ANTWorldEntityStaticMesh.h` (0x100
+  bytes) derives from ANTWorldEntity. TUnk7F13ED24's slot 2 has the name of
+  ANTWorldEntity's slot 34 (`Unk7F0828CC`): AEnemy and both props put the
+  same function in the two slots, so one override fills both tables.

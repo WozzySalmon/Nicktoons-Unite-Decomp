@@ -23,7 +23,8 @@ public:
 // from ANTCharEntity's (tools/vtdecl.py wrote them), then its new slots,
 // 145-178. The types are guesses (void, no arguments) unless a comment
 // gives the code that shows them: fix a slot's type here when your code
-// calls it.
+// calls it. Slot 34's override is also TUnk7F13ED24's slot 2 (its table
+// for that base is lbl_8005C818).
 class AEnemy : public TStubBaseNode10, public ANTCharEntity, public TUnk7F13ED24 {
     TDECLARE_CLASS();
 
@@ -92,9 +93,6 @@ public:
     virtual void Unk7F0BD6E0() __asm__("fn_7F0BD6E0"); // slot 176
     virtual void Unk7F0BD0C0() __asm__("fn_7F0BD0C0"); // slot 177
     virtual void Unk7F0BD0A8() __asm__("fn_7F0BD0A8"); // slot 178
-
-    // TUnk7F13ED24's second slot (AEnemy's table for it is lbl_8005C818).
-    virtual void Unk7F13EDB8() __asm__("fn_7F0BCC24");
 
     TUINT8 m_aUnk2F8[0x400 - 0x2F8]; // 0x2F8..0x3FF
 };
