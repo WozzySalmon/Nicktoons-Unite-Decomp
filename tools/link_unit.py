@@ -12,6 +12,7 @@ LINK.json:
                ".bss":    ["0x8012D724", "0x8012D754"]},
     "renames": {"fn_7F22E8E0": "__16AParticleGravity"},
     "split_labels": ["0x800A7850"]         // start a label here, shrinking the one around it
+                                           // (the ranges' own ends are split by themselves)
   }
 
 Run it again after editing LINK.json (say "matching": false, or a range) to
@@ -129,6 +130,12 @@ def main():
     for a in splits_at:
         if not in_ranges(a, all_ranges, end_ok=True):
             die(f"split: 0x{a:08X} is outside {unit}'s ranges")
+    # A label that crosses a new range's start or end is always split there
+    # (dtk refuses a label that runs out of its unit).
+    for sec, (s, e) in new_ranges.items():
+        for b in (s, e):
+            if b not in splits_at:
+                splits_at.append(b)
 
     if dry:
         print("link_unit: checks passed (dry run)")
@@ -183,7 +190,7 @@ def main():
                 lines[i:i + 1] = [head, tail]
                 break
         else:
-            die(f"split: no label covers 0x{a:08X}")
+            pass  # nothing crosses it
     SYMBOLS.write_text("".join(lines))
 
     for old, new in renames.items():
