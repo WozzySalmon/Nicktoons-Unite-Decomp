@@ -1,0 +1,29 @@
+// Unit 0x7F19E894-0x7F19EB88 (was game/Unk7F19E894.cpp): AActorCosmo
+// (include/game/AActorCosmo.h).
+
+#include <new>
+// Nothing here uses it, but the original's .rodata has TRenderName's
+// "[ERROR]" string after "bad_alloc" (at 0x8008F2F8), so the file includes
+// it or a header that does.
+#include "toshi/TRenderName.h"
+#include "toshi/TPString8Static.h"
+#include "game/AActorCosmo.h"
+#include "game/AApplication.h"
+#include "game/ASSeqState.h"
+
+// The pooled name is this unit's own TPString8Static at 0x8012C0FC.
+static TPString8Static s_strActorCosmo = "actor_cosmo";
+
+TDEFINE_CLASS(AActorCosmo, AActorTokenMiniGame, 0x10000, 16);
+
+AActorCosmo::AActorCosmo()
+    : AActorTokenMiniGame(s_strActorCosmo.m_oString)
+{
+    m_strUnk8 = "cosmo";
+}
+
+void AActorCosmo::Unk7F1A1CAC()
+{
+    TString8 sName("L9_CS2");
+    TUnk7F0115C4::ms_pSingleton->Unk7F011918(new ASSeqState(sName, 1));
+}

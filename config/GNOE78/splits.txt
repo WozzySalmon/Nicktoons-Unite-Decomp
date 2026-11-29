@@ -1948,10 +1948,12 @@ game/AActorCindy.cpp:
 	.rodata     start:0x8008F000 end:0x8008F2E8
 	.bss        start:0x8012C0CC end:0x8012C0FC
 
-game/Unk7F19E894.cpp:
+game/AActorCosmo.cpp:
 	.vmtext     start:0x7F19E894 end:0x7F19EB88
 	.ctors      start:0x7F314EA0 end:0x7F314EA4
 	.dtors      start:0x7F315780 end:0x7F315784
+	.rodata     start:0x8008F2E8 end:0x8008F6C8
+	.bss        start:0x8012C0FC end:0x8012C138
 
 game/Unk7F19EB88.cpp:
 	.vmtext     start:0x7F19EB88 end:0x7F19FD18

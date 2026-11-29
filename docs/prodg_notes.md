@@ -3129,3 +3129,32 @@ overlay set through `fn_7F011158`). Found:
   vtable labels were renamed in `symbols.txt` by link.json; the original's
   inline functions come after the static initialiser, with the destructor
   before slot 96.
+- `game/AActorCosmo.cpp` (was `game/Unk7F19E894.cpp`) is linked: both DOL
+  checks pass and `tools/check_link.py` reports 0 missing names. It is a
+  0x4C0-byte mini-game actor with the usual three vtable pointers (0x14, 0x18,
+  0x154) and the pooled name "actor_cosmo". Its constructor also assigns
+  "cosmo" to ANTWorldEntity's TString8 at 0x8 (added as `m_strUnk8` to
+  `TUnk7F23A0D8`, split out of its 0x14-byte pad; the entity constructor at
+  fn_7F082024 initialises that member).
+- `tools/vtdiff.py` against AActorTokenMiniGame's `lbl_800914F8` gives the
+  overrides: the destructor, slot 69, 84, 94, 96 and a new slot 97. Slot 69's
+  shared declaration in `ANTWorldEntity.h` had to change from `void` to
+  `TFLOAT`: both fn_7F08479C and this unit's `Unk7F08479C__11AActorCosmo`
+  load a float and return f1. Slot 84 is empty, slot 96 returns 0x11, slot 97
+  returns 1;
+  declaring slot 97 makes the primary vtable 0x318 bytes as in the retail
+  data. Slot 94 builds a TString8("L9_CS2"), constructs a 0x3AC-byte
+  ASSeqState (fn_7F23D190) and pushes it with fn_7F011918.
+- Every function here is declared without an address label and renamed in
+  `link.json` to its mangled name (constructor, destructor and the four
+  inline/one out-of-line slot functions); only calls into other units keep
+  `fn_` labels. All functions compare VERIFIED after the link (the two
+  `_GLOBAL_.I/.D` wrappers stay UNVERIFIED on their local static-initialiser
+  call, as usual). Before those five renames were applied, fncmp reported a
+  `$$` vtable-data difference on the constructor and destructor: the object's
+  vtable slots named mangled functions that were not yet in `symbols.txt`.
+  `TRenderName.h` supplies the `[ERROR]` string after "bad_alloc"; the
+  constructor and slot 94 supply "cosmo" and "L9_CS2" before the vtables, and
+  slot 69's 0.8f constant comes after the static initialiser's two strings.
+  The inline virtual definitions follow this order after the static
+  initialiser: destructor, 69, 84, 97, 96.

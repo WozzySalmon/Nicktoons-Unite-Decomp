@@ -1,19 +1,17 @@
-#ifndef GAME_ASEQSTATE_H
-#define GAME_ASEQSTATE_H
+#ifndef GAME_ASSEQSTATE_H
+#define GAME_ASSEQSTATE_H
 
-#include "toshi/TMemory.h"
+#include "game/ANTGameState.h"
 #include "toshi/TString8.h"
 
-// The 0x3ac-byte sequence state whose vtable is lbl_800A82F8 (unit
-// game/Unk7F23D16C.cpp is still the original's code). Its constructor
-// (fn_7F23D190) takes a level name and a flag; the name comes from the
-// TClass in that unit. The opaque array gives it the size the constructor's
-// callers allocate; TMemory.h supplies the game's global operator new.
-class ASSeqState {
+// A game state of the sequence system (0x3AC bytes): its constructor takes a
+// TString8 name and a flag, and is in game/Unk7F23D16C.cpp, whose TClass is
+// named ASSeqState in symbols.txt. Only the parts AActorCosmo uses are here.
+class ASSeqState : public ANTGameState {
 public:
     ASSeqState(const TString8 &a_rName, TINT a_iUnk) __asm__("fn_7F23D190");
 
-    TUINT8 m_aUnk[0x3ac];
+    TUINT8 m_aUnk58[0x3AC - 0x58]; // 0x58..0x3AB
 };
 
 #endif
