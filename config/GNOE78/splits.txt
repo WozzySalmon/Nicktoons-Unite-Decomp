@@ -1267,10 +1267,12 @@ game/Unk7F13C34C.cpp:
 	.ctors      start:0x7F314C9C end:0x7F314CA0
 	.dtors      start:0x7F315580 end:0x7F315584
 
-game/Unk7F13CC30.cpp:
+game/ATimer.cpp:
 	.vmtext     start:0x7F13CC30 end:0x7F13CFA8
 	.ctors      start:0x7F314CA0 end:0x7F314CA4
 	.dtors      start:0x7F315584 end:0x7F315588
+	.rodata     start:0x80079DF8 end:0x8007A0F0
+	.bss        start:0x8012A66C end:0x8012A6A0
 
 game/Unk7F13CFA8.cpp:
 	.vmtext     start:0x7F13CFA8 end:0x7F13E6EC

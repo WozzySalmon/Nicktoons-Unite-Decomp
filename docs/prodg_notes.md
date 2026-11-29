@@ -3206,3 +3206,28 @@ overlay set through `fn_7F011158`). Found:
     renames the original `fn_` symbols to those names. Together with the
     constructor rename, all 12 functions verify and objdiff marks the unit
     complete.
+- `game/ATimer.cpp` (was `game/Unk7F13CC30.cpp`) is linked. ATimer is an
+  ANTWorldEntity with the shared TUnk7F13ED24 base at 0xD0. Slot 43
+  (`Unk7F08467C__6ATimerP14ANTWorldEntityPv`) starts a countdown, slot 11
+  (`Unk7F082B5C__6ATimerf`) decrements its remaining time and calls slot 43 on
+  the entity returned by `Unk7F13F218` when time runs out; slot 34
+  (`Unk7F0828CC__6ATimerP12TUnk7F069E78`) reads the float property "Delay"
+  and forwards to TUnk7F13ED24. vtdiff.py against lbl_80054DD8 gives exactly
+  the four overrides declared in include/game/ATimer.h (slots 1, 11, 34, 43);
+  slot 43 is named from the parent, not a guess from the timer's behaviour.
+- The constructor writes the members as E4, E8, E0. An initializer list in
+  declaration order (E0, E4, E8) reproduces that store order; writing them as
+  plain assignments in the constructor body does not (GCC moves the integer
+  store first). An 8-byte pad at 0xD8 is needed before the E0/E4/E8 fields to
+  make the class 0xF0 bytes.
+- The unit's .rodata has TRenderName.h's "[ERROR]" message after "bad_alloc",
+  then the two zero floats, "Delay", the three vtables and "ATimer".
+  link.json renames lbl_80079E58/lbl_80079E78/lbl_8007A0C0 to the compiled
+  vtable names; the second float 0.0f at 0x80079E48 belongs to slot 11.
+- The destructor generated for ATimer calls `_._12TUnk7F13ED24`; the original
+  symbol fn_7F13ED3C was renamed to that name with tools/rename.py (the only
+  change outside this unit's own symbol range). Its other functions are no
+  longer declared with `__asm__` labels either: link.json renames
+  fn_7F13CDA4, fn_7F13CE48 and fn_7F13CE68 to the mangled names shown by
+  objdump -t, and tools/rename.py applied them. All 13 code functions and the
+  static initializer match; objdiff marks the unit complete.
