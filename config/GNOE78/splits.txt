@@ -628,10 +628,12 @@ game/ABobBehaviour.cpp:
 	.rodata     start:0x8005A690 end:0x8005A860
 	.bss        start:0x80127830 end:0x80127860
 
-game/Unk7F0AE928.cpp:
+game/ADannyBehaviour.cpp:
 	.vmtext     start:0x7F0AE928 end:0x7F0AEE64
 	.ctors      start:0x7F314ABC end:0x7F314AC0
 	.dtors      start:0x7F3153A0 end:0x7F3153A4
+	.rodata     start:0x8005A860 end:0x8005AA70
+	.bss        start:0x80127860 end:0x80127890
 
 game/ADoodleBobBehaviour.cpp:
 	.vmtext     start:0x7F0AEE64 end:0x7F0AF118

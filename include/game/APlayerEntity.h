@@ -3,6 +3,8 @@
 
 #include "game/ANTCharEntity.h"
 
+class TUnk7F0AEAF8;
+
 // A player entity (0x540 bytes; its unit is game/Unk7F09B16C.cpp, its
 // constructor fn_7F09B190). Its own virtual functions, after
 // ANTCharEntity's 144, are declared in the order of its main vtable
@@ -80,6 +82,8 @@ public:
     TINT m_iUnk2F8;                // 0x2F8
     TUINT8 m_aUnk2FC[0x1C];        // 0x2FC..0x317
     void *m_pUnk318;               // 0x318
+    TUINT8 m_aUnk31C[0x44C - 0x31C]; // 0x31C..0x44B
+    TUnk7F0AEAF8 *m_pUnk44C;       // 0x44C: ADannyBehaviour's slot 25
 };
 
 #endif

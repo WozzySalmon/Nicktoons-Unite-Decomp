@@ -2,6 +2,7 @@
 #define GAME_AAIBEHAVIOUR_H
 
 #include "game/ANTEntityComponent.h"
+#include "toshi/T2DList.h"
 
 // The base of the AI behaviours (0xE0 bytes), an entity component. Its unit,
 // game/Unk7F1B73E4.cpp, is not decompiled yet; its constructor is
@@ -34,7 +35,9 @@ public:
     virtual void Unk7F1B7858() __asm__("fn_7F1B7858"); // slot 19
     virtual void Unk7F1B79E8() __asm__("fn_7F1B79E8"); // slot 20
     virtual void Unk7F1B9338() __asm__("fn_7F1B9338"); // slot 21
-    virtual void Unk7F1B9280() __asm__("fn_7F1B9280"); // slot 22
+    // fn_7F1B9280 returns the list node it found in r3, and its override
+    // fn_7F0AEBDC returns the same node (ADannyBehaviour).
+    virtual T2GenericDList::Node *Unk7F1B9280() __asm__("fn_7F1B9280"); // slot 22
     virtual void Unk7F1B7DA0() __asm__("fn_7F1B7DA0"); // slot 23
     virtual void Unk7F1B97F0() __asm__("fn_7F1B97F0"); // slot 24
     // ATimmyBehaviour's slot-25 override gives this slot's arguments and

@@ -3876,3 +3876,68 @@ overlay set through `fn_7F011158`). Found:
     (`fn_7F1C17FC`, `fn_7F0E9BCC`, `fn_7F0C6F68`) keep address labels. The
     schedule manager at 0x18 is main's `TUnk7F1C2810` from
     `TUnk7F1C27E4.h`, not a second definition.
+- `game/ADannyBehaviour.cpp` (was `game/Unk7F0AE928.cpp`) has its real source but
+  stays NonMatching: 14 of its 15 functions verify, but slot 25
+  (`Unk7F1B7F64__15ADannyBehaviourPfT1`, was `fn_7F0AEAF8`) compiles to 59
+  instructions instead of 57, shifting every later function in the binary by
+  8 bytes. `ADannyBehaviour` is another `APlayerBehaviour` (0x1110 bytes,
+  alignment 16, TClass version 0x10000, vtable `_vt.15ADannyBehaviour`).
+  `tools/vtdiff.py _vt.15ADannyBehaviour lbl_8005B150` gives three overrides:
+  slot 12 (a 0.1f-0.25f random timer for event 2, exactly as in ABobBehaviour
+  and ATimmyBehaviour), slot 25 and slot 22.
+  - Slot 25 returns an early 1 and the result of a virtual slot-25 call on the
+    behaviour at `((APlayerEntity *)m_pUnk0C)->m_pUnk44C->m_pUnkA0` when that
+    pointer is set (the AAIBehaviour version is reached from `pUnkA0`'s vtable
+    slot 25, at 0xC8/0xCC with its vptr at 0). Otherwise it switches on the
+    owner's `m_iUnk174` and returns 0.0f plus TUnk8019599C's
+    `m_pUnk48->m_fUnk1C/0x24/0x20` for states 0/2/3, calling
+    `AAIBehaviour::Unk7F1B7F64` by default. Those three floats were added to
+    `TUnk8019599CInner`, and `m_pUnk44C` to `APlayerEntity`.
+  - Slot 22 (`Unk7F1B9280__15ADannyBehaviour`) verifies once the character list
+    at 0x24 is typed as `T2DList<TUnk7F0AEBDCNode>` (include/game/
+    TUnk7F0AEBDCNode.h): the node has its own next/prev at 0/4 and the entity
+    pointer at 0x8, with a plain cast from the template's Node* when the
+    iterator is read. `T2DList<T>::Begin/End`
+    give the out-of-line iterator copies with `crclr cr1eq` and a hidden return
+    pointer, matching `fn_7F0AED5C/6C`; they are renamed to
+    `Begin__Ct7T2DList1Z16TUnk7F0AEBDCNode` and
+    `End__Ct7T2DList1Z16TUnk7F0AEBDCNode`. AAIBehaviour's slot-22 declaration
+    now returns `T2GenericDList::Node *` (the original returns the list node in
+    r3), and its header includes `toshi/T2DList.h`. The function keeps no owner
+    local and no node local in registers: the original reloads `m_pUnk0C` and
+    `it.m_pNode` each time. `TClass *pClass` must be declared *inside* the loop
+    so `mr r4,r30` is emitted before IsA.
+  - The unit's .rodata is 0x8005A860-0x8005AA70; `toshi/TRenderName.h` supplies
+    both its empty string and its "[ERROR] ... characters\n" message after
+    "bad_alloc", with the four floats and the double following in function
+    order. .bss is the 0x30-byte TClass at 0x80127860. All functions defined in
+    the unit have no `__asm__` name labels: the constructor
+    (`__15ADannyBehaviour`) and the five other original `fn_` symbols are
+    renamed to the mangled names objdump shows in the compiled object, via
+    tools/rename.py and link.json's "renames".
+  - fncmp for the unmatched function after the renames:
+    `differs: 59 vs 57 instructions, 56 differ`. First lines:
+    ```
+    !! mr r11,r3                                          lwz r11, 0xc(r3)
+    !! lwz r9,12(r11)                                     lwz r9, 0x44c(r11)
+    !! lwz r3,1100(r9)                                    cmpwi r9, 0x0
+    !! cmpwi r3,0                                         beq .L_7F0AEB34
+    ```
+    ProDG copies `this` into r11 because the pointer read from 0x44C is put in
+    r3 for the next virtual call, and then copies r11 back into r3 for the
+    base-class call in the `default` case. The original loads the owner into
+    r11, the pointer into r9 and leaves `this` in r3. Tried without success:
+    local vs temporary `TBOOL` result, `if`/`else` instead of early return,
+    declaration order (pUnk before pOwner and reverse), const and const-pointer
+    locals, a reference to the pointer member, a pointer-to-pointer, inline
+    getters on APlayerEntity/TUnk7F0AEAF8/TUnk8019599C, a ternary for the
+    behaviour pointer, typing `ANTEntityComponent::m_pUnk0C` as ANTCharEntity*
+    or APlayerEntity*, and several spellings of the base call. A ternary gave
+    pUnk in r9 but put the owner in r10 and added a null test on the behaviour,
+    so it was worse. No shared declaration is wrong here: the original passes
+    `this` in r3 to `fn_7F1B7F64`, reads the owner from `m_pUnk0C` at 0xC, the
+    pointer at owner+0x44C and the behaviour at that object+0xA0, calls that
+    behaviour's vtable slot 25 (0xC8/0xCC with its vptr at 0), and switches on
+    `ANTCharEntity::m_iUnk174` at 0x174.
+- Tool note: `tools/fncmp.py ... -v all` crashes with `FileNotFoundError` when a
+  `build/compilers/ProDG` version directory is missing (3.9.3 here).

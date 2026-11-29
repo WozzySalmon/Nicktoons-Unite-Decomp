@@ -16,7 +16,9 @@ public:
     TFLOAT m_fUnk10;       // 0x10
     TFLOAT m_fUnk14;       // 0x14
     TFLOAT m_fUnk18;       // 0x18
-    TUINT8 m_aUnk1C[0xC];  // 0x1C
+    TFLOAT m_fUnk1C;       // 0x1C: ADannyBehaviour's slot 25 reads these three
+    TFLOAT m_fUnk20;       // 0x20
+    TFLOAT m_fUnk24;       // 0x24
     TFLOAT m_fUnk28;       // 0x28: ABobBehaviour's slot 25 reads these four
     TFLOAT m_fUnk2C;       // 0x2C
     TFLOAT m_fUnk30;       // 0x30
