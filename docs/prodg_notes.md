@@ -3057,3 +3057,20 @@ overlay set through `fn_7F011158`). Found:
     call to the `scope:local` static initialiser cannot be checked there
     (objdiff reports 100%). The `.bss` range holds only `ms_oClass` (0x30 bytes
     at 0x8012AE10).
+- `game/AActorCindy.cpp` (was `game/Unk7F19E62C.cpp`) is linked: the Cindy
+  actor, the sibling of `game/AActorCarl.cpp`. It is 0x150 bytes, adds no
+  data, and is created with the pooled name `"SS_Cindy"`. Its constructor
+  passes that name to `ANTWorldEntityAnimated`'s constructor (fn_7F08494C)
+  and calls slot 18 with 1; its destructor is empty. Both are defined out
+  of line before the static initialiser, as in AActorCarl.
+  - Its main vtable (`_vt.11AActorCindy`, originally lbl_8008F020) differs
+    from AActorCarl's only in the destructor slot (fn_7F19E76C, renamed
+    `_._11AActorCindy`); the secondary TObject vtable is lbl_8008F2B0.
+  - `.rodata` is 0x8008F000-0x8008F2E8. As in AActorCarl, the four bytes
+    between `"bad_alloc"` and `"SS_Cindy"` come from a `TSTRIPPED` empty
+    string in the header. `"SS_Cindy"` is 9 bytes, so the vtable starts
+    at 0x20 (8-aligned), not directly after the string as in AActorCarl.
+  - `tools/class_units.py` reports `dtor=inline` for both AActorCarl and
+    AActorCindy; the destructor is nevertheless out of line in the linked
+    source, because an inline one is emitted after the static initialiser
+    (see docs/prodg_notes.md's AActorCarl entry).
