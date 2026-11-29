@@ -2732,3 +2732,15 @@ overlay set through `fn_7F011158`). Found:
   now; `TUnk7F083F24` was that matrix and is gone.
 - Main's `ANTWorldEntityStaticMesh.h` gains its 0xD0 member, the
   `TUnk7F059C10` object this unit reads.
+- `game/ADoomsdayTrooperUW.cpp` (was `game/Unk7F0D3174.cpp`) is linked. The
+  class derives from `ADoomsdayTrooper` (include/game/ADoomsdayTrooper.h,
+  0x610 bytes, an `AEnemy`; `tools/vtdiff.py lbl_800613A0 lbl_8005C838`
+  gives its 31 overrides and the new slot 179). Its constructor passes 1 to
+  the parent's (`: ADoomsdayTrooper(1)`) and starts ANTCharEntity's two
+  counters at `TUnk8019599C::ms_pSingleton->m_pUnk00->m_iUnk10`; written
+  `m_iUnk180 = m_iUnk17C = ...` the stores come in the original's order.
+- Slot 145 returns 7 (the grunts return 0, 2 and 5). It and the destructor
+  are inline: the original has them after the static initialiser.
+- The unit's `.rodata` is 0x800621E8-0x80062840: "bad_alloc", TRenderName's
+  SetName string, the three vtables and the class name.
+  `ADoomsdayTrooper`'s destructor is fn_7F0CE578 (`_._16ADoomsdayTrooper`).

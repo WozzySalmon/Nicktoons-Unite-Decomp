@@ -19,12 +19,21 @@ public:
     TFLOAT m_fUnk13C;      // 0x13C
 };
 
+// The object at TUnk8019599C::m_pUnk00. Only the members other units read
+// so far.
+class TUnk8019599CEntry {
+public:
+    TUINT8 m_aUnk00[0x10]; // 0x0
+    TINT m_iUnk10;         // 0x10: ADoomsdayTrooperUW starts its two counters at it
+};
+
 // Placeholder for the object whose pointer is at lbl_8019599C (the TRB
 // symbol lbl_80053078 is resolved into it at start-up; its own unit is
 // still the original's code). Only the members other units read so far.
 class TUnk8019599C {
 public:
-    TUINT8 m_aUnk00[0x34];       // 0x0
+    TUnk8019599CEntry *m_pUnk00; // 0x0
+    TUINT8 m_aUnk04[0x30];       // 0x4
     TUnk8019599CInner *m_pUnk34; // 0x34
     TUINT8 m_aUnk38[0x10];       // 0x38
     TUnk8019599CInner *m_pUnk48; // 0x48

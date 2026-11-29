@@ -1,0 +1,20 @@
+// Unit 0x7F0D3174-0x7F0D33B8 (was game/Unk7F0D3174.cpp): ADoomsdayTrooperUW.
+
+#include <new>
+// Nothing here uses it, but the original's .rodata has TRenderName's
+// inline SetName string after "bad_alloc".
+#include "toshi/TRenderName.h"
+#include "game/ADoomsdayTrooperUW.h"
+#include "game/TUnk8019599C.h"
+
+TDEFINE_CLASS(ADoomsdayTrooperUW, ADoomsdayTrooper, 0x10000, 16);
+
+ADoomsdayTrooperUW::ADoomsdayTrooperUW()
+    : ADoomsdayTrooper(1)
+{
+    m_iUnk180 = m_iUnk17C = TUnk8019599C::ms_pSingleton->m_pUnk00->m_iUnk10;
+}
+
+inline ADoomsdayTrooperUW::~ADoomsdayTrooperUW() {}
+
+inline TINT ADoomsdayTrooperUW::Unk145() { return 7; }
