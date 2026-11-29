@@ -83,6 +83,7 @@ public:
     // "PowerupData" object, which may be a model instance too (open).
     TSkeletonInstance *Unk7F05BBC0() __asm__("fn_7F05BBC0");
     void Unk7F05BEC0(const TVector4 &a_rVec) __asm__("fn_7F05BEC0");
+    void Unk7F05D584(const TVector4 &a_rVec) __asm__("fn_7F05D584");
     void Unk7F05CBEC() __asm__("fn_7F05CBEC");
     void Unk7F05D8B4() __asm__("fn_7F05D8B4");
     // Sets the model's transform from a_rcTransform (r3 is the model, r4

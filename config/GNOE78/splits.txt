@@ -1299,10 +1299,12 @@ game/Unk7F132904.cpp:
 	.ctors      start:0x7F314C6C end:0x7F314C70
 	.dtors      start:0x7F315550 end:0x7F315554
 
-game/Unk7F1339CC.cpp:
+game/APropPrism.cpp:
 	.vmtext     start:0x7F1339CC end:0x7F134934
 	.ctors      start:0x7F314C70 end:0x7F314C74
 	.dtors      start:0x7F315554 end:0x7F315558
+	.rodata     start:0x80077370 end:0x800776C8
+	.bss        start:0x8012A42C end:0x8012A45C
 
 game/APropPrismMain.cpp:
 	.vmtext     start:0x7F134934 end:0x7F135324
