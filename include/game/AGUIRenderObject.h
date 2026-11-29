@@ -2,25 +2,10 @@
 #define GAME_AGUIRENDEROBJECT_H
 
 #include "toshi/TResource.h"
+#include "toshi/TViewport.h"
 
-class TUnk7F2B1F6C;
 class TUnk7F035288;
 class TUnk7F035CA8;
-
-// The object at AGUIRenderObject+0x34 (constructor fn_7F2B1F6C): its vtable
-// pointer is at 0x430, after 0x430 bytes of data (GCC 2.95 puts it after the
-// members of the class that introduces virtual functions). Only what this
-// unit uses is known.
-class TUnk7F2B1F6C {
-public:
-    virtual void Unk00(TINT a_iUnk) = 0;
-
-    // The floats at 0x1C and 0x20 of the object at 0x4.
-    TFLOAT Unk7F2B251C() __asm__("fn_7F2B251C");
-    TFLOAT Unk7F2B2528() __asm__("fn_7F2B2528");
-
-    TUINT8 m_aUnk[0x430];
-};
 
 // The object at AGUIRenderObject+0x38: its shorts at 0x6c/0x6e divide the
 // two floats written at 0x21c/0x220 of the object at its 0xcc, and its 0x144
@@ -99,13 +84,13 @@ public:
     virtual void OnDestroy() __asm__("fn_7F0351C0");
     virtual TBOOL Unk08(TUINT32 a_uiUnk3C) __asm__("fn_7F03519C");
 
-    TUnk7F2B1F6C *Unk7F0351C4() __asm__("fn_7F0351C4");
-    TUnk7F2B1F6C *Unk7F0351CC(TUnk7F2B1F6C *a_pUnk34) __asm__("fn_7F0351CC");
+    TViewport *Unk7F0351C4() __asm__("fn_7F0351C4");
+    TViewport *Unk7F0351CC(TViewport *a_pUnk34) __asm__("fn_7F0351CC");
     TUnk7F035288 *Unk7F035288(TUnk7F035288 *a_pUnk38) __asm__("fn_7F035288");
     TUnk7F035288 *Unk7F035344() __asm__("fn_7F035344");
 
     TUnk7F03534C m_oUnk2C;          // 0x2c
-    TUnk7F2B1F6C *m_pUnk34;      // 0x34
+    TViewport *m_pUnk34;      // 0x34
     TUnk7F035288 *m_pUnk38;       // 0x38
     TUINT32 m_uiUnk3C;             // 0x3c
 };

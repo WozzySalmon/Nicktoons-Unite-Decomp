@@ -18,7 +18,7 @@ AGUIRenderObject::AGUIRenderObject()
 AGUIRenderObject::~AGUIRenderObject()
 {
     if (m_pUnk34 != TNULL)
-        m_pUnk34->Unk00(3);
+        delete m_pUnk34;
 }
 
 TBOOL AGUIRenderObject::Unk08(TUINT32 a_uiUnk3C)
@@ -31,12 +31,12 @@ void AGUIRenderObject::OnDestroy()
 {
 }
 
-TUnk7F2B1F6C *AGUIRenderObject::Unk7F0351C4()
+TViewport *AGUIRenderObject::Unk7F0351C4()
 {
     return m_pUnk34;
 }
 
-TUnk7F2B1F6C *AGUIRenderObject::Unk7F0351CC(TUnk7F2B1F6C *a_pUnk34)
+TViewport *AGUIRenderObject::Unk7F0351CC(TViewport *a_pUnk34)
 {
     m_pUnk34 = a_pUnk34;
     if (a_pUnk34 != TNULL && m_pUnk38 != TNULL) {

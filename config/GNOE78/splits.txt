@@ -3235,13 +3235,19 @@ toshi/TSceneObject.cpp:
 	.vmtext     start:0x7F2B1AA0 end:0x7F2B1F6C
 	.ctors      start:0x7F3151E4 end:0x7F3151E8
 	.dtors      start:0x7F315A6C end:0x7F315A70
-	.rodata     start:0x800B10C8 end:0x800B12B8
+	.rodata     start:0x800B10C8 end:0x800B1220
 	.bss        start:0x801338F0 end:0x80133950
 
-game/Unk7F2B1F6C.cpp:
-	.vmtext     start:0x7F2B1F6C end:0x7F2B2894
+toshi/TViewport.cpp:
+	.vmtext     start:0x7F2B1F6C end:0x7F2B2624
+	.rodata     start:0x800B1220 end:0x800B12B8
+
+toshi/TIndexFactoryResource.cpp:
+	.vmtext     start:0x7F2B2624 end:0x7F2B2894
 	.ctors      start:0x7F3151E8 end:0x7F3151EC
 	.dtors      start:0x7F315A70 end:0x7F315A74
+	.rodata     start:0x800B12B8 end:0x800B1380
+	.bss        start:0x80133950 end:0x80133980
 
 toshi/TIndexPoolResource.cpp:
 	.vmtext     start:0x7F2B2894 end:0x7F2B2E24

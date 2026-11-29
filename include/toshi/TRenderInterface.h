@@ -68,12 +68,15 @@ public:
     virtual void Unk18();
     virtual void Unk19();
     virtual void Unk20();
-    virtual void Unk21();
+    // OpenBarnyard's CreateRenderContext: the pointer is stored in
+    // TUnk7F2B1F6CImpl at 0x4 (slot 0xB0).
+    virtual void *CreateRenderContext();
     virtual void Unk22();
     virtual void Unk23();
     virtual void Unk24();
     virtual void Unk25();
-    virtual void Unk26();
+    // OpenBarnyard's ConnectDefaultViewportHandlers (slot 0xD8).
+    virtual void ConnectDefaultViewportHandlers(void *a_pViewport);
     virtual void Unk27();
     // Three ways to make a model (0xE8, 0xF0, 0xF8); the names are unknown.
     virtual TModel *CreateModel(const TCHAR *a_szName, TINT a_iUnk);

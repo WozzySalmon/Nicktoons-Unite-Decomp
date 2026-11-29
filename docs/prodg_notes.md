@@ -2236,3 +2236,45 @@ overlay set through `fn_7F011158`). Found:
   - After the rebase, main's `PPropertyReader.h` was kept instead of my version. Only the members this unit needs were added to it: `PPropertyValue::GetBoolean` (fn_7F28B6C0), `GetTPString8` (fn_7F28B788), the default constructor (fn_7F28A998), an inline copy constructor (to avoid the `crclr` on by-value returns), `PPropertyReader::Error`, `Token2Value`, and the lexer pointer at offset 0x14. Main's `~PPropertyValue()` declaration was left alone; the other functions still verify and the whole binary still matches. Every unit that includes the header still builds and the binary check passes.
   - Adding inline getters to `include/toshi/TGUITextureSection.h` emitted out-of-line copies in `toshi/TGUITextureSection.cpp` (0x60 extra bytes, shifting all later vmtext functions and failing the binary check). The getters were replaced by a `friend class TGUITextureSectionBlock` declaration and direct field reads in `Save`.
   - The reader's lexer is at offset 0x14 (`PPropertyReader::GetLexer()`), and `PPropertyWriter::Put` has separate overloads for `TUINT` (fn_7F28D9CC) and `TBOOL` (fn_7F28DA88), with `PutSpace` and `PutEndLine` at fn_7F28D134/fn_7F28D168.
+- `game/Unk7F2B1F6C.cpp` now only holds the GameCube `TIndexFactoryResource`.
+  `TViewport` has its own source, `src/toshi/TViewport.cpp`, and its own
+  header, `include/toshi/TViewport.h`. Its functions are
+  `0x7F2B1F6C-0x7F2B2624` and its `.rodata` block (own `bad_alloc`, the
+  render-name error string, `-1.0f` and its vtable) is
+  `0x800B1224-0x800B12B8`: the float is at `0x800B126C` and the vtable
+  (`_vt.9TViewport`) at `0x800B1270`. splits.txt was not changed; a person
+  should split the unit there when merging.
+- The unit stays NonMatching because the constructor `fn_7F2B1F6C` differs
+  (58 vs 58 instructions, 10 differ): GCC gives the vtable address to `r11`
+  and the `1` constants to `r9`, the original the other way round, and a few
+  stores move around it. Every other function in the unit verifies. With
+  Matching `vmtext.bin` fails; with NonMatching both OKs pass.
+- `TViewport` is OpenBarnyard's class: `ChangeEvent`/`ChangeEvent_`,
+  `BeginSKU`, `EndSKU`, `ChangeSKU`, `Begin`/`End`, the getters and setters,
+  `AllowBackgroundClear` and `GetRenderContext` are its names. Slot 0 is the
+  destructor, slot 1 has no OpenBarnyard counterpart (`Unk01`), slots 2/3/4
+  are `BeginSKU`/`EndSKU`/`ChangeSKU`, slots 5/6 have none (`Unk05`/`Unk06`).
+  The change code is passed as a pointer to a one-element `ChangeEvent`
+  array: `li`/`stw`/`addi` in the original only come out that way. TViewport's
+  `MinZ` and `MaxZ` enum values are OpenBarnyard's (1 and 2).
+- `TUnk7F2B3F60` is TViewport's 0x410-byte render-context member at 0x20,
+  constructed from its real constructor in TViewport's initialiser list.
+  Its destructor is implicit in TViewport's destructor (no hand-written
+  call); the two were renamed to `_._9TViewport` and `_._12TUnk7F2B3F60`.
+  TViewport's implicit vtable store matches the original. `lbl_800B1270`
+  was renamed to `_vt.9TViewport`; a trailing zero pair makes its bytes
+  match (the original's last slot is 0, not `__pure_virtual`).
+- `AGUIRenderObject`'s destructor now uses `delete m_pUnk34;` (the source's
+  old `Unk00(3)` call was this virtual destructor); it and the other
+  AGUIRenderObject functions still verify.
+- `TIndexFactoryResource` is the GameCube factory: `Create` forwards to the
+  base and `CreatePoolResource` makes a `TIndexPoolResource` through the
+  renderer, then calls `CreatePool`. Its `.rodata` is `bad_alloc`, the
+  `TRenderName` error string, its 12-slot vtable and its class name.
+- `TRenderInterface`'s slots 0xB0 and 0xD8 return a render context and take
+  a viewport pointer; the placeholders `Unk21`/`Unk26` were changed to
+  OpenBarnyard's `CreateRenderContext`/`ConnectDefaultViewportHandlers`.
+- Tools: `tools/fncmp.py ... -v all` crashes with
+  `FileNotFoundError: out_3.9.3.o`; `tools/link_unit.py` refuses renames
+  outside the linked unit's ranges, so `fn_7F2B3F9C` and `lbl_800B1270`
+  were renamed with `tools/rename.py`.
