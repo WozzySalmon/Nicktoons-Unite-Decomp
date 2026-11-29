@@ -369,6 +369,7 @@ config.libs = [
             Object(Matching, "game/AStaticMotor.cpp"),
             Object(Matching, "game/AParticleTest.cpp"),
             Object(NonMatching, "game/AParticleAgeFractionTest.cpp"),
+            Object(Matching, "game/AParticleFractionTest.cpp"),
             Object(Matching, "game/AParticle.cpp"),
             Object(Matching, "game/AParticleAffector.cpp"),
             Object(NonMatching, "game/AParticleAlpha.cpp"),

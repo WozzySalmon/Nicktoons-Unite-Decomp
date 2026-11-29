@@ -2457,10 +2457,12 @@ game/AParticleAgeTest.cpp:
 	.rodata     start:0x800A7690 end:0x800A7770
 	.bss        start:0x8012D9C4 end:0x8012D9F4
 
-game/Unk7F238270.cpp:
+game/AParticleFractionTest.cpp:
 	.vmtext     start:0x7F238270 end:0x7F238528
 	.ctors      start:0x7F31508C end:0x7F315090
 	.dtors      start:0x7F315938 end:0x7F31593C
+	.rodata     start:0x800A7770 end:0x800A7850
+	.bss        start:0x8012D9F4 end:0x8012DA24
 
 game/AParticleTest.cpp:
 	.vmtext     start:0x7F238528 end:0x7F238680

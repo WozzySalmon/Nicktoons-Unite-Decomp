@@ -31,6 +31,12 @@ public:
         return m_pRandrsl[m_uiRndCnt];
     }
 
+    // OpenBarnyard's TRandom::GetFloat: a random float in [0, 1).
+    TFLOAT GetFloat()
+    {
+        return (TFLOAT)(TINT)(RandRaw() >> 1) * 4.6566129E-10f;
+    }
+
     void Isaac();
     void RandInit();
 

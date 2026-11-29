@@ -26,7 +26,8 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   size in `li r3, N` must match, so unknown classes need padding to their size.
 - Constructors return `this`: `m_p = new T; if (!m_p->Init()) return;` reuses r3.
 - An inline destructor `virtual ~T() {}` stores its own vtable pointer and calls the
-  base destructor with the in-charge flag; an implicit one doesn't store it.
+  base destructor with the in-charge flag; an implicit one doesn't store its
+  own (an inline base destructor inlined into it still stores the base's).
 - In the unit that writes a class's vtable, GCC (with `-fno-weak`) also writes
   an out-of-line copy of every inline member function of the class, called
   or not, even where it inlines all the calls. The original's linker removed
@@ -823,6 +824,14 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   linked: OpenBarnyard's, with only the "PlayAnimation" mode (the model
   and bone names are never read). Pooled strings compare by pointer
   (`TPString8::operator==`).
+- `game/AParticleFractionTest.cpp` (was `game/Unk7F238270.cpp`) is linked:
+  passes a particle when `TRandom::GetFloat()` (OpenBarnyard's, added to
+  TRandom.h; the `(TINT)` cast gives the original's signed conversion) is
+  at most PassFraction. Its `Test` is inline: the original has it after
+  the static initialiser and the destructor, and its double and float
+  constants after the class name. Its `.rodata` ends at 0x800A7850; the
+  `"bad_alloc"` block from there to AParticleTest's 0x800A78C8 is a file
+  with no code left, still the original's bytes.
 - `game/AParticleAgeTest.cpp` (was `game/Unk7F237FAC.cpp`) is linked and
   `game/AParticleAgeFractionTest.cpp` (was `game/Unk7F237CD4.cpp`) has
   its real source: two AParticleTest subclasses that read "MinAge" and
