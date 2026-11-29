@@ -2600,3 +2600,35 @@ overlay set through `fn_7F011158`). Found:
     `ms_oClass` at 0x8012BA80. `fn_7F189260` became `__17AProjectileRemedy`,
     `fn_7F1892AC` became `_._17AProjectileRemedy` and `lbl_8008C538` became
     `_vt.17AProjectileRemedy`.
+- `game/ASyndicateGruntUWBomber.cpp` (was `game/Unk7F0CD198.cpp`) is linked:
+  the bomber grunt, a 0x440-byte subclass of ASyndicateGruntW. Its constructor
+  calls the parent's with 1 and copies the word reached through
+  `lbl_80195B7C->+0->+8` into 0x18c and 0x190 (ANTCharEntity's `m_iUnk17C` and
+  `m_iUnk180`, which AEnemy's 0x10 prefix moves to those offsets); slot 145
+  returns 5 and slot 179 reads the float reached through
+  `lbl_80195B7C->+4->+8`. The destructor overrides slot 1 in each of the
+  object's three vtables.
+  - `ASyndicateGruntW` derives from `ASyndicateGrunt`, its TClass parent's
+    class. `tools/vtdiff.py lbl_80060B50 lbl_8005E500` shows only seven
+    differing slots (11, 18, 22, 132, 145, 147, 175 besides the destructor),
+    so the parent declares just those, with the shared headers' names, return
+    types and arguments. AEnemy supplies the 0x10 prefix, the vtable pointer
+    at 0x24, TObject at 0x28 and TUnk7F13ED24's 2-slot vtable at 0x2f4; the
+    parent adds only `m_aUnk430[0x10]`. The earlier flat placeholders were
+    removed.
+  - Functions declared in this entity chain get the original vtable
+    adjustment words: the inherited slots need -0x10 and slots 145/179 keep
+    0. That is why the two inline overrides are declared in the derived class
+    here, not in a separate artificial base. Their definitions follow the
+    destructor in the header, keeping the original's emission order.
+  - Two writes of one word need the assignment chain
+    `m_iUnk180 = m_iUnk17C = value`: two statements make GCC reload the word.
+  - `fn_7F0CD8DC` was renamed `_._16ASyndicateGruntW` with `tools/rename.py`,
+    since ProDG drops a virtual destructor declared with an `__asm__` name.
+    The TUnk7F13ED24 vtable label was also renamed to GCC's
+    `_vt.23ASyndicateGruntUWBomber.12TUnk7F13ED24` when the placeholder was
+    replaced, with `tools/rename.py` and a relink.
+  - The shared `include/game/TUnk80195B7C.h` supplies the global and both
+    inner objects; no shared header needed changing. `.rodata` is
+    0x8005FE18-0x80060470 (two base vtables, the class's own vtable, the class
+    name and the TRenderName/Toshi strings); `.bss` holds its 0x30-byte TClass.

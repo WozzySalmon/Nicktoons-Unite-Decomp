@@ -1,0 +1,16 @@
+// Unit 0x7F0CD198-0x7F0CD3EC: ASyndicateGruntUWBomber
+// (include/game/ASyndicateGruntUWBomber.h).
+
+#include <new>
+// The "[ERROR]" message comes from TRenderName.h's inline SetName.
+#include "toshi/TRenderName.h"
+#include "game/ASyndicateGruntUWBomber.h"
+
+TDEFINE_CLASS(ASyndicateGruntUWBomber, ASyndicateGruntW, 0x10000, 16);
+
+ASyndicateGruntUWBomber::ASyndicateGruntUWBomber()
+    : ASyndicateGruntW(1)
+{
+    // ANTCharEntity's 0x17C/0x180 are at 0x18C/0x190 in AEnemy's entity.
+    m_iUnk180 = m_iUnk17C = g_pUnk80195B7C->m_pUnk0->m_iUnk8;
+}
