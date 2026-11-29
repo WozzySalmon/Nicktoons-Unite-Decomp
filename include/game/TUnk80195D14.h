@@ -2,6 +2,7 @@
 #define GAME_TUNK80195D14_H
 
 #include "toshi/TInputDeviceController.h"
+#include "toshi/TVector4.h"
 
 class APlayerEntity;
 
@@ -15,6 +16,8 @@ public:
     TUINT32 m_uiUnk00;
     APlayerEntity *m_apPlayers[4]; // 0x4
     TINT m_aiControllers[4];       // 0x14
+    TUINT8 m_aUnk24[0x2CC];        // 0x24
+    TVector4 m_vecUnk2F0;          // 0x2F0: APropSectionRespawnPoint's slot 43 copies its spawn position here
 
     static TUnk80195D14 *ms_pSingleton __asm__("lbl_80195D14");
 };

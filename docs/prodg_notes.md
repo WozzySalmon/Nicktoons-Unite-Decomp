@@ -3688,3 +3688,34 @@ overlay set through `fn_7F011158`). Found:
   original's order, and the vector constants then come out as 0.0f, 1.0f,
   0.0f. The 4-byte unreferenced gap at 0x80095414 is dtk's
   `gap_05_80095414_rodata`; no stand-in function is used for it.
+- `game/APropSectionRespawnPoint.cpp` (was `game/Unk7F135324.cpp`) has its real
+  source but stays NonMatching: only the slot-32 body (`fn_7F13548C`, now
+  renamed to `Unk7F13548C__24APropSectionRespawnPointP7TObject`) differs, with
+  the same 48 instructions in another register allocation (the original keeps
+  `this` in r29 and the argument in r31; ProDG keeps `this` in r31 and the
+  argument in r29). The other ten ordinary functions and the static
+  initialiser verify, including the three vtables' bytes.
+  - The class is an `APropTrigger` (0x120 bytes) with a flag at 0x100 and a
+    spawn position at 0x110. Slot 32 checks APropTrigger's slot-72 player test
+    on the entering entity's TObject, then calls slot 43; slot 34 calls the
+    parent and reads the `"RespawnPoint"` vector property; slot 43 copies the
+    position into `TUnk80195D14 + 0x2F0` for a player.
+  - `APropTrigger.h` and `APropTriggerReverb.h` declare slot 32 with no
+    arguments; an argument-taking override would create a 75th vtable slot.
+    The header therefore declares the slot with the shared no-argument type
+    and no `__asm__` label at all. The body is the separate, unlabeled
+    `Unk7F13548C(TObject *)` member, whose symbol was renamed from
+    `fn_7F13548C` in `symbols.txt`. The class's key function is defined here,
+    so GCC emits all three vtables with this class's names. The compiled
+    object's vtable references the slot's own mangled name
+    (`Unk7F0836B8__24APropSectionRespawnPoint`), which has no definition; the
+    unit is NonMatching, so that object is not linked and the build is not
+    affected.
+  - No source form tried changed the r29/r31 allocation (aliases, locals,
+    declaration order, pointer/reference/const parameters, nested `if`s,
+    `goto`, all five ProDG versions). `fn_7F13548C`, `fn_7F13554C` and
+    `fn_7F135590` have no `__asm__` labels anywhere in this unit: their
+    symbols were renamed to GCC's mangled names in `symbols.txt` by
+    `tools/link_unit.py`.
+  - `TUnk7F069E78.h` gained `Unk7F069EB8(TVector4 &, const char *)`
+    (`fn_7F069EB8`), and `TUnk80195D14.h` gained the vector at 0x2F0.
