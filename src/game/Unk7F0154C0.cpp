@@ -1,30 +1,85 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class AVideoHudElement: the TClass object, GetClass, the functions
-// the TClass is built from and the destructor (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F0154C0-0x7F015928: AApplication's HUD element manager
+// (include/game/TUnk7F0154C0.h) and the three out-of-line
+// T2DList<AHudElement> copies its loops use. The vtable and the
+// singleton pointer live in this file's own .rodata/.sdata ranges.
+
 #include <new>
-#include "toshi/TObject.h"
+#include "game/AApplication.h"
+#include "game/AGameState.h"
+#include "game/TUnk7F0154C0.h"
 
-class AVideoHudElement : public TObject {
-    TDECLARE_CLASS();
+TUnk7F0154C0::TUnk7F0154C0() {}
 
-public:
-    virtual ~AVideoHudElement();
+TUnk7F0154C0::~TUnk7F0154C0() {}
 
-    AVideoHudElement() __asm__("fn_7F0159E8");
+TBOOL TUnk7F0154C0::Init()
+{
+    return TTRUE;
+}
 
-    TUINT8 m_aUnk[0x4c];
-};
+void TUnk7F0154C0::Shutdown()
+{
+    T2DList<AHudElement>::Iterator it;
+    for (it = Begin(&m_List); it != End(&m_List); it++)
+        it->OnDetach();
+}
 
-TClass *AVideoHudElement::GetClass() const { return &ms_oClass; }
-TObject *AVideoHudElement::CreateTObject() { return (TObject *)new AVideoHudElement(); }
-TObject *AVideoHudElement::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AVideoHudElement(); }
-void AVideoHudElement::InitialiseClass() {}
-void AVideoHudElement::DeinitialiseClass() {}
-TClass AVideoHudElement::ms_oClass("AVideoHudElement", &TObject::ms_oClass, AVideoHudElement::CreateTObject, AVideoHudElement::CreateTObjectInPlace,
-                       AVideoHudElement::InitialiseClass, AVideoHudElement::DeinitialiseClass, 0x10000,
-                       sizeof(AVideoHudElement), 16);
+void TUnk7F0154C0::Update(TFLOAT a_fDeltaTime)
+{
+    TUINT32 *pHudMask = &TUnk7F0115C4::ms_pSingleton->GetCurrentState()->m_HUDParams.m_uiFlags;
+    T2DList<AHudElement>::Iterator it;
+    for (it = Begin(&m_List); it != End(&m_List); it++) {
+        AHudElement *pElement = it;
+        TBOOL bMask = (pElement->m_eMask & *pHudMask) != 0;
+        if (pElement->m_bForceHide == TTRUE && pElement->m_bCurrentlyVisible == TTRUE) {
+            pElement->Hide();
+        } else if (bMask == TTRUE && pElement->m_bCurrentlyVisible == TFALSE) {
+            pElement->Show();
+        } else if (bMask == TFALSE && pElement->m_bCurrentlyVisible == TTRUE) {
+            pElement->Hide();
+        }
+        if (pElement->m_bCurrentlyVisible == TTRUE)
+            pElement->Update(a_fDeltaTime);
+    }
+}
 
-AVideoHudElement::~AVideoHudElement() {}
+bool TUnk7F0154C0::IsReady()
+{
+    T2DList<AHudElement>::Iterator it;
+    for (it = Begin(&m_List); it != End(&m_List); it++)
+        it->Reset();
+    return true;
+}
+
+TBOOL TUnk7F0154C0::AddMessageBox(AHudElement *a_pMessageBox)
+{
+    if (!a_pMessageBox->OnAttach())
+        return TFALSE;
+    PushBack(&m_List, a_pMessageBox);
+    return TTRUE;
+}
+
+void TUnk7F0154C0::RemoveMessageBox(AHudElement *a_pMessageBox)
+{
+    TBOOL bLinked = a_pMessageBox->IsLinked();
+    if (bLinked == TTRUE) {
+        a_pMessageBox->OnDetach();
+        a_pMessageBox->Remove();
+    }
+}
+
+T2DList<AHudElement>::Iterator TUnk7F0154C0::Begin(const T2DList<AHudElement> *a_pList)
+{
+    return *(T2DList<AHudElement>::Iterator *)&a_pList->m_oRoot.m_pNext;
+}
+
+T2DList<AHudElement>::Iterator TUnk7F0154C0::End(const T2DList<AHudElement> *a_pList)
+{
+    return *(T2DList<AHudElement>::Iterator *)&a_pList;
+}
+
+void TUnk7F0154C0::PushBack(T2DList<AHudElement> *a_pList, AHudElement *a_pElement)
+{
+    AHudElement *pRoot = (AHudElement *)((TUINT8 *)&a_pList->m_oRoot - 4);
+    a_pElement->InsertBefore(pRoot);
+}

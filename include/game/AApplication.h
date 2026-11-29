@@ -102,16 +102,7 @@ public:
     virtual ~TUnk7F0115C4();
 };
 
-class TUnk7F0154C0 { // 0x10 bytes, at AApplication+0x54; vtable at 0xC
-public:
-    TUnk7F0154C0() __asm__("fn_7F0154C0");
-    void Shutdown() __asm__("fn_7F015524");                  // fn_7F015524
-    TBOOL Init() __asm__("fn_7F01551C");                     // fn_7F01551C
-    bool IsReady() __asm__("fn_7F015754");                   // fn_7F015754
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F0155D8"); // fn_7F0155D8
-    TINT m_unk00[3];
-    virtual ~TUnk7F0154C0();
-};
+#include "game/TUnk7F0154C0.h"
 class TUnk7F02FA7C { // 0xC bytes, at AApplication+0x28
 public:
     TUnk7F02FA7C() __asm__("fn_7F02FA7C");

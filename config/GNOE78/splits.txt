@@ -130,9 +130,21 @@ game/AHudElement.cpp:
 	.bss        start:0x800E8934 end:0x800E8964
 
 game/Unk7F0154C0.cpp:
-	.vmtext     start:0x7F0154C0 end:0x7F015BD8
+	.vmtext     start:0x7F0154C0 end:0x7F015928
+	.rodata     start:0x80046148 end:0x80046170
+	.sdata      start:0x80195660 end:0x80195664
+
+game/Unk7F015928.cpp:
+	.vmtext     start:0x7F015928 end:0x7F015978
+	.rodata     start:0x80046170 end:0x80046198
+	.sdata      start:0x80195664 end:0x80195668
+
+game/AVideoHudElement.cpp:
+	.vmtext     start:0x7F015978 end:0x7F015BD8
 	.ctors      start:0x7F314968 end:0x7F31496C
 	.dtors      start:0x7F315264 end:0x7F315268
+	.rodata     start:0x80046198 end:0x80046218
+	.bss        start:0x800E8964 end:0x800E8994
 
 game/Unk7F015BD8.cpp:
 	.vmtext     start:0x7F015BD8 end:0x7F016E88

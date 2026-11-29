@@ -8,6 +8,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TColor.h"
 #include "game/AGameState.h"
+#include "game/TUnk7F0154C0.h"
 #include "game/TUnkGUIElement.h"
 
 // The classes AGameState uses, named after their constructors or their
@@ -44,15 +45,6 @@ public:
     void SetText(const TWCHAR *a_wszText, TINT a_iPriority) __asm__("fn_7F2173A8");
 
     TUINT8 m_aUnk04[0x2F8 - 0x4];
-};
-
-// Keeps the message boxes.
-class TUnk80195660 {
-public:
-    void AddMessageBox(TUnk7F215A70 *a_pMessageBox) __asm__("fn_7F01580C");
-    void RemoveMessageBox(TUnk7F215A70 *a_pMessageBox) __asm__("fn_7F015870");
-    static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-    static TUnk80195660 *ms_pSingleton __asm__("lbl_80195660");
 };
 
 // The input map manager (AApplication.cpp's TUnk801956AC).
@@ -199,7 +191,7 @@ AGameState::~AGameState()
     m_ChildStates.DeleteAll();
 
     if (m_pMessageBox) {
-        TUnk80195660::ms_pSingleton->RemoveMessageBox(m_pMessageBox);
+        TUnk7F0154C0::ms_pSingleton->RemoveMessageBox((AHudElement *)m_pMessageBox);
         delete m_pMessageBox;
         m_pMessageBox = TNULL;
     }
@@ -382,9 +374,9 @@ void AGameState::OnInsertion()
     m_pRectangle->m_uiFlags &= ~1;
     TUnk801956D8::ms_pSingleton->m_pUnkCC->AddChildTail(m_pRectangle);
 
-    if (TUnk80195660::IsSingletonCreated()) {
+    if (TUnk7F0154C0::IsSingletonCreated()) {
         m_pMessageBox = new TUnk7F215A70();
-        TUnk80195660::ms_pSingleton->AddMessageBox(m_pMessageBox);
+        TUnk7F0154C0::ms_pSingleton->AddMessageBox((AHudElement *)m_pMessageBox);
         // An empty 16-bit string, written as in TS16_LITERAL
         // (include/toshi/TPString16.h).
         m_pMessageBox->Unk7F215C34((const TWCHAR *)"\0", (const TWCHAR *)"\0", 5);
