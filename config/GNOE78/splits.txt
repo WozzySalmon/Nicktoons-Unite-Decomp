@@ -2350,10 +2350,12 @@ game/Unk7F1FA970.cpp:
 	.ctors      start:0x7F314FF4 end:0x7F314FF8
 	.dtors      start:0x7F3158A4 end:0x7F3158A8
 
-game/Unk7F1FB0D0.cpp:
+game/ACrystalFireCrack.cpp:
 	.vmtext     start:0x7F1FB0D0 end:0x7F1FB584
 	.ctors      start:0x7F314FF8 end:0x7F314FFC
 	.dtors      start:0x7F3158A8 end:0x7F3158AC
+	.rodata     start:0x800A17E0 end:0x800A1B18
+	.bss        start:0x8012D3DC end:0x8012D40C
 
 game/Unk7F1FB584.cpp:
 	.vmtext     start:0x7F1FB584 end:0x7F1FBA84

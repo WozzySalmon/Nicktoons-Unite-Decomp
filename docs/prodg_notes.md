@@ -2699,3 +2699,36 @@ overlay set through `fn_7F011158`). Found:
     override reads the second argument as a struct pointer).
     `TUnk7F13ED24::Unk7F13F218` returns the entity of the list's first node.
     The two overrides are renamed to their mangled names.
+- `game/ACrystalFireCrack.cpp` (was `game/Unk7F1FB0D0.cpp`) is linked. Its
+  inline destructor needs four names outside the unit, now in symbols.txt
+  from their own code: `_vt.8ACrystal` and `_vt.8ACrystal.7TObject` (the
+  tables ACrystal's constructor stores), `_vt.12TUnk7F1E4F50` (one slot,
+  the destructor fn_7F1E50A8) and `_._24ANTWorldEntityStaticMesh`
+  (fn_7F086D54 stores that class's vtables and calls `_._14ANTWorldEntity`).
+- `TUnk7F1E4F50`'s vtable and out-of-line destructor are in its own unit,
+  but this unit inlines the destructor: `#pragma interface` in its header
+  gives both. That unit will need `#pragma implementation`.
+- The class is a 0x190-byte `ACrystal` whose two 0x44-byte keyframed values
+  at 0x100 and 0x144 drive a crack's growth and collapse. Its constructor
+  calls `ACrystal(0.0f, 1.0f)` and adds three keyframes; slot 72 passes the
+  owner a (0.4, 0.3, 0.4, 1) vector, slot 11 advances the values and either
+  calls slot 18 or stores a colour at 0xE0, and `fn_7F1FB274` builds a basis
+  matrix and asks the mesh at 0xD0 for two effects.
+- The `.rodata` strings end at 0x800A1854; the next 13 words are the six
+  constructor constants, the three vector constants, -0.03f, 0.0f, 0.5f,
+  0.0f and 1.0f in function order. The leading 0.0f is the constructor's
+  first argument, not a stripped constant.
+- ProDG only keeps `this` and member addresses in callee-saved registers
+  when they are named locals: `fn_7F1FB274`'s `TUnk7F059C10 *pMesh` and
+  `fn_7F1FB380`'s two `TUnk7F1E4F50 *` pointers were needed for the exact
+  register allocation.
+- `fn_7F05CFAC` is called as `TUnk7F059F60::Unk7F05CFAC` with an
+  `__asm__("fn_7F05CFAC")` label. The placeholder class is named after
+  `fn_7F059F60`, which stores the pointer, so `Unk7F05CFAC` is not the
+  class's constructor.
+- Slot 66 takes a `const TVector4 &` (a colour), and slot 12 a `const
+  TMatrix44 &`: `fn_7F1FB274` builds a matrix on the stack (translation
+  row, then `Unk7F2933F8` and `Unk7F293218`) and passes it. Both are in main
+  now; `TUnk7F083F24` was that matrix and is gone.
+- Main's `ANTWorldEntityStaticMesh.h` gains its 0xD0 member, the
+  `TUnk7F059C10` object this unit reads.

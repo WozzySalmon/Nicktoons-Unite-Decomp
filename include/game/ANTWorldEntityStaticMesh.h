@@ -2,6 +2,7 @@
 #define GAME_ANTWORLDENTITYSTATICMESH_H
 
 #include "game/ANTWorldEntity.h"
+#include "game/TUnk7F059C10.h"
 
 // A world entity with a static mesh (0x100 bytes). Its unit,
 // game/Unk7F086C64.cpp, is not decompiled yet; its constructor is
@@ -24,7 +25,7 @@ public:
     virtual void Unk7F084620() __asm__("fn_7F087280"); // slot 23
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F086E60"); // slot 34
 
-    TUINT8 m_aUnkD0[0x100 - 0xD0]; // 0xD0..0xFF
+    TUnk7F059C10 m_oUnkD0; // 0xD0..0xFF: the member this unit reads
 };
 
 #endif

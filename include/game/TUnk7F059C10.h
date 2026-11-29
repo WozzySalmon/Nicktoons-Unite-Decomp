@@ -1,0 +1,23 @@
+#ifndef GAME_TUNK7F059C10_H
+#define GAME_TUNK7F059C10_H
+
+#include "toshi/Defines.h"
+#include "toshi/TVector4.h"
+#include "game/TUnk7F059F60.h"
+
+// The 0x30-byte object at ANTWorldEntityStaticMesh's 0xD0. Its constructor
+// (fn_7F059C10) takes the two owner vectors the mesh passes it and zeroes
+// the pointer at 0x2C. Only the members this unit reads are named, from
+// their offsets; the code is in game/Unk7F055728.cpp (not decompiled).
+class TUnk7F059C10 {
+public:
+    TUnk7F059C10(void *a_pUnk4, void *a_pUnk8) __asm__("fn_7F059C10");
+
+    TUINT8 m_aUnk00[0x10]; // 0x00
+    TVector4 m_vUnk10;     // 0x10 (0xE0 in the entity)
+    TUINT8 m_aUnk20[0x8];  // 0x20
+    TFLOAT m_fUnk28;       // 0x28 (0xF8 in the entity)
+    TUnk7F059F60 *m_pUnk2C; // 0x2C
+};
+
+#endif
