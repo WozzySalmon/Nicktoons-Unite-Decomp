@@ -2127,3 +2127,15 @@ overlay set through `fn_7F011158`). Found:
   - It is Jimmy's water spray (0x60 bytes, TClass parent TObject, C++ base AWeapon). The two free helpers map a weapon id to `id % 4` and a name to one of the 16 weapon names in `lbl_800B8230`. The update emits a spray of projectiles along a time-interpolated position/rotation, with four random offsets per step; the fourth float `lbl_80198124` (3.92f) lives in `.sdata2`, while the other constants are local to this unit's `.rodata`.
   - `fn_7F22CE88` looks at 0x110 of the effect returned by `fn_7F21D4E8`. The original call site reloads `lbl_801972EC` into r4 before it, so the placeholder method takes that string argument even though the callee ignores it.
   - `Unk7F19C934` has one `$$` difference on the `addi` that forms the vtable address: the vtable's size, bytes and relocation offsets are right, but fncmp still reports a data mismatch. Its 21 instructions otherwise match. The two inline virtuals are VERIFIED and are renamed in `symbols.txt` (`fn_7F19D410` -> `Unk7F18BA04__17AWeaponWaterSpray`, `fn_7F19D418` -> `Unk7F18B4BC__17AWeaponWaterSpray`), as is the vtable label (`lbl_8008E5B8` -> `_vt.17AWeaponWaterSpray`). GCC names the static initialiser after the file's first global function, which here is `fn_7F19C7C0`, so the original `_GLOBAL_.I`/`_GLOBAL_.D.GetClass__C17AWeaponWaterSpray` labels are renamed to `_GLOBAL_.I`/`_GLOBAL_.D.fn_7F19C7C0` in `symbols.txt`.
+- `game/AJimmySchedule.cpp` (was `game/Unk7F0AF900.cpp`) is linked: Jimmy's
+  0x60-byte player schedule. Its placeholder parent header
+  (`include/game/APlayerSchedule.h`) declares APlayerSchedule's 17 vtable
+  slots so the vtable can be written here; AJimmySchedule overrides only
+  slot 15 (`Unk16`), which passes schedule 0x12 to the parent's function as
+  a constant. It must be written as two explicit calls: assigning 0x12 to
+  the argument and calling once lets GCC remove the compare. The implicit
+  destructor (after the static initialiser) stores the parent's vtable and
+  calls AAISchedule's destructor, so APlayerSchedule's inline destructor
+  has to be declared in the parent header. Renamed `fn_7F0AF970` to the
+  constructor, `fn_7F0AFA70` to the destructor and `lbl_8005AF40` to the
+  class's vtable.
