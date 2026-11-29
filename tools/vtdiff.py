@@ -6,7 +6,8 @@ a word with the this-delta (high half) and the function pointer. The
 tables are read from the original's disassembly (build/GNOE78/asm). The
 parent defaults to ANTWorldEntity's main vtable (lbl_80054DD8). Prints
 each slot: number, delta, child's function, and the parent's when it
-differs ("new" past the parent's end; -v prints the same ones too).
+differs ("new" past the parent's end; -v prints the same ones too). A
+table ends at the first null function.
 Slots are numbered as in the headers: slot 1 is the first function (the
 destructor). Use it to write a derived class that declares only the
 overrides and the new slots.
@@ -29,6 +30,8 @@ def load(repo, name):
 def slots(vals):
     out = []
     for i in range(2, len(vals) - 1, 2):
+        if vals[i + 1] == "0x00000000":
+            break  # the end of the table (a slot always has a function)
         d = vals[i]
         delta = int(d, 16) >> 16 if d.startswith("0x") else None
         if delta is not None and delta >= 0x8000:

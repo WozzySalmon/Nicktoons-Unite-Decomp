@@ -17,15 +17,15 @@ class TPString8;
 class TUnk7F23A0D8 {
 public:
     virtual ~TUnk7F23A0D8(); // slot 1: fn_7F23A0D8
-    virtual void Unk7F23A12C() __asm__("fn_7F23A12C");
-    virtual void Unk7F23A134() __asm__("fn_7F23A134");
+    virtual void Unk7F23A12C() __asm__("fn_7F23A12C"); // slot 2
+    virtual void Unk7F23A134() __asm__("fn_7F23A134"); // slot 3
     virtual void Unk4() = 0;
     virtual void Unk5() = 0;
     virtual void Unk6() = 0;
     virtual void Unk7() = 0;
     virtual void Unk8() = 0;
-    virtual void Unk7F23A158() __asm__("fn_7F23A158");
-    virtual void Unk7F23A160() __asm__("fn_7F23A160");
+    virtual void Unk7F23A158() __asm__("fn_7F23A158"); // slot 9
+    virtual void Unk7F23A160() __asm__("fn_7F23A160"); // slot 10
 
     TUINT8 m_aUnk00[0x14]; // 0x00
 };

@@ -2322,3 +2322,12 @@ overlay set through `fn_7F011158`). Found:
   APlayerEntity keeps only its own slots (145-198) and now declares its
   constructor (fn_7F09B190: the first argument goes to 0x318). The stubs of
   the two parents' units use the shared headers.
+- `include/game/AEnemy.h` (0x400 bytes, constructor fn_7F0BC9DC, vtable
+  lbl_8005C838): a 0x10-byte list node first (`TStubBaseNode10`, its links
+  set to itself), ANTCharEntity at 0x10 and `TUnk7F13ED24` (a list, then its
+  vtable pointer; include/game/TUnk7F13ED24.h) at 0x2F0. Its slots were
+  written by `tools/vtdecl.py CHILD_VT PARENT_VT HEADERS...`, which prints a
+  derived class's overrides (the parent's declarations, found by their
+  `// slot N` comments, with the child's functions) and new slots.
+  AEnemy's own overrides have delta -0x10 in the table: they adjust `this`
+  from the ANTCharEntity part back to the whole object.
