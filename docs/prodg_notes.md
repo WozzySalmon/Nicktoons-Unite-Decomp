@@ -4049,3 +4049,42 @@ overlay set through `fn_7F011158`). Found:
   `__asm__` label; `__asm__` remains only on other units' functions. The
   three pooled strings are defined under their C++ names and the original
   bss labels are renamed to them in link.json.
+- `game/APropFlyThroughTrigger.cpp` (was `game/Unk7F15186C.cpp`) has its real
+  source. Slot 32 now has main's
+  reference signature, `Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk)`,
+  and its compiled mangled name
+  `Unk7F0836B8__22APropFlyThroughTriggerR7TObjectP8TVector4`; the property
+  getters also take their output by reference, as in main's
+  `TUnk7F069E78.h`. Those changes keep every earlier verified function
+  verified, including the create functions, destructor and static
+  initialiser (so the slot-32 vtable entry no longer shifts the later slots).
+  - Slot 72 (`Unk7F153FCC`) takes the object that touched the trigger
+    (`TObject &`, slot 32's); this override checks that the object is an
+    `APlayerEntity` and asks its slot 81.
+  - The class reads "CameraAnim", "Duration" and "OnEndTarget" in slot 34
+    (`fn_7F1519A4`), starts an `AFlyThroughState` (0xc8 bytes) with the camera
+    name, trigger and duration once its "already fired" flag is clear (slot 32
+    after the player check, slot 43 otherwise), and calls slot 43 on the entity
+    named by "OnEndTarget". Slot 72 checks `APlayerEntity`'s class and calls
+    `ANTCharEntity`'s slot 81. It has no constructor of its own: the create
+    functions call `fn_7F153A10` and initialize 0x100-0x10C inline.
+  - The empty-string test in `fn_7F151A98`/`fn_7F151B80` only matches as
+    `TBOOL bEmpty = (p != TNULL) ? p->m_oString.Length() == 0 : 1;` with a
+    local `TPooledString8 *p` read straight from `m_pPtr`. Using
+    `GetString8()` makes GCC emit the `ms_sEmpty` branch, and comparing
+    `m_iStrLen` directly emits `clrrwi.` where the original has `srwi.`.
+  - The singleton pointer in `fn_7F151A98` must be loaded into a local before
+    the `new`, so GCC keeps it in r30 across the inlined `TMalloc`.
+  - In `fn_7F151C04` the `lis r30,&APlayerEntity::ms_oClass` must be inside
+    the `if (bResult)` block, after the parent's slot-72 call (with a
+    parameter added, that whole function verifies).
+  - `APropTrigger.h` split out `m_iUnkE0` (padding is otherwise unchanged).
+    All six non-registration functions are declared without `__asm__` labels;
+    `link.json` and `tools/rename.py` give them their compiled mangled names,
+    and `fn_7F151D24` was renamed `_._22APropFlyThroughTrigger`.
+  - All 15 functions match, but the unit is not linked: the inline
+    constructor (`m_iUnk100(0), m_fDuration(0.0f)`) is TSTRIPPED, and its
+    stripped copy still leaves a `0.0f` after the class name in `.rodata`
+    (0x330 bytes against the original's 0x328). The original's two create
+    functions use their own `0.0f` (lbl_80081A3C, lbl_80081A40) and nothing
+    follows the name, so its constructor had some other form.

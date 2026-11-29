@@ -1486,10 +1486,12 @@ game/Unk7F150F1C.cpp:
 	.ctors      start:0x7F314D28 end:0x7F314D2C
 	.dtors      start:0x7F31560C end:0x7F315610
 
-game/Unk7F15186C.cpp:
+game/APropFlyThroughTrigger.cpp:
 	.vmtext     start:0x7F15186C end:0x7F151E38
 	.ctors      start:0x7F314D2C end:0x7F314D30
 	.dtors      start:0x7F315610 end:0x7F315614
+	.rodata     start:0x800819F0 end:0x80081D18
+	.bss        start:0x8012AD20 end:0x8012AD50
 
 game/APropMiniGameTrigger.cpp:
 	.vmtext     start:0x7F151E38 end:0x7F1522BC

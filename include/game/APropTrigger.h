@@ -34,7 +34,9 @@ public:
     // base checks its class (fn_7F153FCC reads its vtable at 0x0).
     virtual TBOOL Unk7F153FCC(TObject &a_rObject) __asm__("fn_7F153FCC"); // slot 72
 
-    TUINT8 m_aUnkD8[0x28]; // 0xD8..0xFF: the original class is 0x100 bytes
+    TUINT8 m_aUnkD8[0x8]; // 0xD8..0xDF
+    TINT m_iUnkE0;        // 0xE0: trigger's "already fired" flag
+    TUINT8 m_aUnkE4[0x1C]; // 0xE4..0xFF: the original class is 0x100 bytes
 };
 
 #endif
