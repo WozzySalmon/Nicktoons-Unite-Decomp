@@ -33,4 +33,14 @@ struct TUnk7F1C2378Pair {
     TFLOAT m_fUnk4;
 };
 
+// The manager object AAISchedule keeps at 0x18, built by fn_7F1C2810 (0x14
+// bytes: it has a vtable pointer at 0x10). Its task override is the pair at
+// m_iUnk0 in m_pUnk4, and m_fUnkC is the current task's time.
+struct TUnk7F1C2810 {
+    TINT m_iUnk0;                  // 0x0
+    const TUnk7F1C2378Pair **m_pUnk4; // 0x4: points to the task table
+    TINT m_iUnk8;                  // 0x8
+    TFLOAT m_fUnkC;                // 0xC
+};
+
 #endif

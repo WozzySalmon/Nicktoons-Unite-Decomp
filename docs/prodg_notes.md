@@ -3492,3 +3492,38 @@ overlay set through `fn_7F011158`). Found:
   `ms_oClass`. The constructor, destructor, three overridden virtuals, the
   inline slot-30 override, both vtables and the original `fn_` labels were
   renamed to the compiled names in the link.
+- `game/ABikiniBottomRebelSchedule.cpp` (was `game/Unk7F0AE18C.cpp`) is linked;
+  both `main.dol` and `vmtext.bin` are OK with `Matching`.
+
+  - The schedule registers "BikiniBottomRebel_Salute" (id 0x7B) with the tasks
+    `(7, 0.0f), (0x93, 2.0f)` in its own one-record table, and registers 0x7B
+    (the constant at `lbl_80197D44`) as the allowed interrupt of schedules 0
+    and 1 in the constructor. Its slot 16 forwards schedule 0x93 to the
+    navigator's virtual slot 33, and slot 17 finishes schedule 0x93 with
+    `Unk7F1C0C58(id, 0)` when the task override is positive and has not run
+    out. Slot 11 looks the record up in its own table, then the parent's.
+    `AAISchedule` at 0x18 is the schedule manager (its +4 is a pointer to
+    the task-pair table, so `(*m_pUnk4)[m_iUnk0]`), at 0x20 the owner's
+    AI navigator; this follows the matching fields in OpenToshi's
+    `AAISchedule` and the accesses in `fn_7F1C0EC0`/`fn_7F1C0358`.
+
+  - The table must be defined `extern const` (not `static const`) to be
+    emitted at the front of `.rodata`. Its element is a union of the
+    `(int, float)` pair and a `double`: the bytes and stride are unchanged,
+    but this records the table's observed 8-byte alignment, which is what
+    puts six zero bytes after "bad_alloc" and the table at 0x8005A5A8.
+    No stripped stand-in function is needed. The global table is defined
+    after the `TClass` so its constructor runs after the class's in the
+    static initialiser. The `s_aSaluteTasks` name, the two `_GLOBAL_.I/.D`
+    names and the three virtual functions' mangled names are renames in
+    `link.json`, not `__asm__` labels; the functions are declared and
+    defined as ordinary members of the class.
+
+  - Registers in `Unk7F1C0358__26ABikiniBottomRebelSchedulei` (0x7F0AE348)
+    are sensitive to the source shape: a ternary (rather than an `if`
+    that assigns a default first) makes GCC emit the two constant loads
+    and the duplicated task-table read; the call passes the original
+    `a_iUnk` (0x93), not a literal 0. In
+    `Unk7F1C0EC0__26ABikiniBottomRebelSchedulei` (0x7F0AE2E0) a single
+    ternary as the virtual call's first argument makes the vtable loads
+    precede the branch, as in the original.

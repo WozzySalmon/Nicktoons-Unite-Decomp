@@ -2,6 +2,7 @@
 #define GAME_AAISCHEDULE_H
 
 #include "game/ANTEntityComponent.h"
+#include "game/TUnk7F1C27E4.h"
 
 // The two schedule base classes, both in game/Unk7F1C01DC.cpp (not
 // decompiled yet). AAISchedulePure (0x18 bytes, no runtime class) adds no
@@ -38,7 +39,15 @@ public:
     virtual TBOOL Unk7F1C0EC0(TINT a_iUnk) __asm__("fn_7F1C0EC0"); // slot 16: AJimmySchedule passes 0x12
     virtual void Unk7F1C0358(TINT a_iUnk) __asm__("fn_7F1C0358"); // slot 17
 
-    TUINT8 m_aUnk18[0x40 - 0x18]; // 0x18..0x3F
+    // Registers the schedules allowed to interrupt a_eSchedule; the game's
+    // derived schedules use it for the custom interrupts in their
+    // constructor. The code is fn_7F1C17FC.
+    void Unk7F1C17FC(TINT a_eSchedule, const TINT *a_pSchedules, TINT a_iNumSchedules) __asm__("fn_7F1C17FC");
+
+    TUnk7F1C2810 *m_pUnk18; // 0x18: the schedule manager (fn_7F1C2810)
+    TUINT8 m_aUnk1C[4];     // 0x1C
+    class AAIBehaviour *m_pUnk20; // 0x20: the behaviour that runs this schedule
+    TUINT8 m_aUnk24[0x1C];  // 0x24..0x3F
 };
 
 #endif

@@ -614,10 +614,12 @@ game/Unk7F0ADE48.cpp:
 	.ctors      start:0x7F314AB0 end:0x7F314AB4
 	.dtors      start:0x7F315394 end:0x7F315398
 
-game/Unk7F0AE18C.cpp:
+game/ABikiniBottomRebelSchedule.cpp:
 	.vmtext     start:0x7F0AE18C end:0x7F0AE578
 	.ctors      start:0x7F314AB4 end:0x7F314AB8
 	.dtors      start:0x7F315398 end:0x7F31539C
+	.rodata     start:0x8005A598 end:0x8005A690
+	.bss        start:0x801277E8 end:0x80127830
 
 game/ABobBehaviour.cpp:
 	.vmtext     start:0x7F0AE578 end:0x7F0AE928
