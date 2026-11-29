@@ -40,4 +40,17 @@ void Unk8003BEBC(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_
 void Unk8003AD0C(TINT a_iUnk) __asm__("fn_8003AD0C");
 void Unk8003AAEC(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_8003AAEC");
 
+void Unk7F2B4AC8(void *a_pTexture, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F2B4AC8");
+void Unk80039F9C(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5)
+    __asm__("fn_80039F9C");
+void Unk8003BCB0(TINT a_iUnk, const void *a_pValue) __asm__("fn_8003BCB0");
+void Unk8003BD98(TINT a_iUnk, const void *a_pValue) __asm__("fn_8003BD98");
+void Unk8003DA04(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4) __asm__("fn_8003DA04");
+void Unk8003DC70(TINT a_iUnk) __asm__("fn_8003DC70");
+void Unk8003DFD0(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_8003DFD0");
+void Unk8003E024(TINT a_iUnk) __asm__("fn_8003E024");
+void Unk8003E07C(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_8003E07C");
+void Unk8003E0B0(TINT a_iUnk) __asm__("fn_8003E0B0");
+void Unk8003E558(TINT a_iUnk) __asm__("fn_8003E558");
+
 #endif

@@ -39,6 +39,7 @@ public:
     // (TInputInterface's loops).
     class Iterator {
     public:
+        Iterator() : m_pPtr(TNULL) {}
         Iterator(T *a_pPtr) : m_pPtr(a_pPtr) {}
         ~Iterator() {}
 

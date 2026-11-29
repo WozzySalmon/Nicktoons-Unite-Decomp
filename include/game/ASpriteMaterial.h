@@ -4,21 +4,21 @@
 #include "toshi/TMaterial.h"
 #include "toshi/TTextureResource.h"
 
-// Placeholder for the sprite material (0x54 bytes) from
-// game/Unk7F04A5A8.cpp. TMaterial's slots are in toshi/TMaterial.h; OpenToshi
-// gives the names of the two extra ones.
+// The sprite material (0x54 bytes) from game/Unk7F04A5A8.cpp, as in
+// OpenToshi. TMaterial's slots are in toshi/TMaterial.h.
 class ASpriteMaterial : public TMaterial {
     TDECLARE_CLASS();
 
 public:
-    ASpriteMaterial() __asm__("fn_7F04BBBC");
+    ASpriteMaterial();
     virtual ~ASpriteMaterial();
 
-    virtual TINT SetBlendMode(TINT a_eBlendMode) __asm__("fn_7F04BC34");
-    virtual TINT SetPrimitiveType(TINT a_ePrimitiveType) __asm__("fn_7F04BC3C");
+    virtual void SetBlendMode(TINT a_eBlendMode);
+    virtual void SetPrimitiveType(TINT a_ePrimitiveType);
 
-    TUINT32 m_auiUnk48[1]; // 0x48
-    TUINT8 m_aUnk4C[8];  // 0x4C
+    TUINT32 m_auiUnk48[1]; // 0x48, written by ASpriteMaterialHAL
+    TINT m_ePrimitiveType; // 0x4C
+    TINT m_eBlendMode;     // 0x50
 };
 
 // The texture at a sprite material's m_pTextures[0] is a TTextureResource

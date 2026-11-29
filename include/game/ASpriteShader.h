@@ -3,26 +3,48 @@
 
 #include "toshi/TShader.h"
 #include "toshi/TMaterial.h"
+#include "toshi/TSingleton.h"
+#include "toshi/TNodeList.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TVector2.h"
+#include "toshi/TVertexPoolResourceInterface.h"
+#include "toshi/TIndexPoolResourceInterface.h"
+#include "game/ASpriteMesh.h"
 
 class ASpriteMaterial;
-class ASpriteMesh;
 
-// Placeholder for the sprite shader (0x100 bytes) from game/Unk7F04A5A8.cpp.
-// The parent class is TShader: its code is in that unit, only the slots this
-// unit needs or overrides are shown. The virtual slots and the two material
-// pointers come from this unit's code and OpenToshi's ASpriteShader, which
-// names CreateMaterial, CreateMeshPool, CreateMesh, SetTransformEnabled,
-// SetMaterial, SetColour, RenderTriangle, RenderLine and the mesh-generation
-// functions. The other slots keep their addresses' names.
-class ASpriteShader : public TShader {
+// OpenToshi's sprite shader. The node of its mesh list holds one mesh of
+// the pool (it has no data of its own before the mesh pointer). The list
+// and its iterator are Toshi's TNodeList, as in the other units that use it.
+class ASpriteMeshNode : public TNodeList<ASpriteMeshNode>::TNode {
+public:
+    ASpriteMeshNode(ASpriteMesh *a_pMesh) : m_pMesh(a_pMesh) {}
+
+    ASpriteMesh *m_pMesh; // 0xC
+};
+
+// The transform-enabled flag is bit 26 of m_uiFlags.
+struct ASpriteShaderFlags {
+    TUINT32 m_uiUnk0 : 5;
+    TUINT32 m_bTransformEnabled : 1;
+    TUINT32 m_uiUnk6 : 26;
+};
+
+// The sprite shader (0x100 bytes), as in OpenToshi: a node list of the 256
+// meshes of the pool, two materials, and the vertex/index state used to
+// generate sprites directly into the GameCube's GX FIFO. The names of
+// CreateMaterial, CreateMesh, CreateMeshPool, SetMaterial, SetColour and the
+// render functions are OpenToshi's; the other slots are named after their
+// first functions. The code is in src/game/Unk7F04A5A8.cpp.
+class ASpriteShader : public TShader, public TSingleton<ASpriteShader> {
     TDECLARE_CLASS();
 
 public:
-    ASpriteShader() __asm__("fn_7F04A614");
+    ASpriteShader();
     virtual ~ASpriteShader();
 
-    virtual void OnDestroy() __asm__("fn_7F04A9C8");
-    virtual TBOOL Create() __asm__("fn_7F04A8E0");
+    virtual void OnDestroy();
+    virtual TBOOL Create();
 
     virtual TMaterial *CreateMaterial(const TCHAR *a_szName) = 0;
     virtual ASpriteMesh *CreateMesh(TINT a_iUnk) = 0;
@@ -32,39 +54,80 @@ public:
     virtual void Unk7F04C438(TINT a_iUnk) = 0;
     virtual void Unk7F04C43C(TINT a_iUnk) = 0;
     virtual void Unk7F04C440(TINT a_iUnk) = 0;
-    virtual TBOOL SetTransformEnabled(TINT a_iEnable) __asm__("fn_7F04A9E8");
+    virtual void SetTransformEnabled(TINT a_iEnable);
     virtual void Unk7F04C444(TINT a_iUnk, TINT a_iUnk2) = 0;
     virtual void Unk7F04C448(TINT a_iUnk, TINT a_iUnk2) = 0;
     virtual void Unk7F04C44C(TINT a_iUnk) = 0;
     virtual void Unk7F04C4C8(TINT a_iUnk) = 0;
     virtual void Unk7F04C450(TINT a_iUnk) = 0;
-    virtual void SetMaterial(ASpriteMaterial *a_pMaterial) __asm__("fn_7F04A9F8");
-    virtual void SetColour(const void *a_pColour) __asm__("fn_7F04BEF8");
-    virtual void Unk7F04BF28(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4) __asm__("fn_7F04BF28");
-    virtual void Unk7F04BD98(TINT a_iUnk) __asm__("fn_7F04BD98");
+    virtual void SetMaterial(ASpriteMaterial *a_pMaterial);
+    virtual void SetColour(const void *a_pColour);
+    virtual void Unk7F04BF28(TINT a_iUnk);
+    virtual void Unk7F04BD98(TINT a_iUnk);
     virtual void Unk7F04C4C4() = 0;
 
-    virtual void Unk7F04AA0C(const TCHAR *a_szName) __asm__("fn_7F04AA0C");
-    virtual void Unk7F04AAFC() __asm__("fn_7F04AAFC");
-    virtual void Unk7F04AA80() __asm__("fn_7F04AA80");
-    virtual void Unk7F04AEA0() __asm__("fn_7F04AEA0");
-    virtual void Unk7F04AE44() __asm__("fn_7F04AE44");
-    virtual void Unk7F04B288() __asm__("fn_7F04B288");
-    virtual void Unk7F04B63C() __asm__("fn_7F04B63C");
-    virtual void Unk7F04B5A8() __asm__("fn_7F04B5A8");
-    virtual void Unk7F04B6F8() __asm__("fn_7F04B6F8");
-    virtual void Unk7F04B810() __asm__("fn_7F04B810");
+    virtual void SetTransform(const TMatrix44 &a_rcTransform);
+    virtual void Unk7F04AAFC(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fX3, TFLOAT a_fY3,
+                             TFLOAT a_fZ, TFLOAT a_fU1, TFLOAT a_fV1, TFLOAT a_fU2, TFLOAT a_fV2, TFLOAT a_fU3,
+                             TFLOAT a_fV3);
+    virtual void Unk7F04AA80(const TVector2 &a_rPos1, const TVector2 &a_rUV1, const TVector2 &a_rPos2,
+                             const TVector2 &a_rUV2, const TVector2 &a_rPos3, const TVector2 &a_rUV3, TFLOAT a_fZ);
+    virtual void Unk7F04AEA0(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ, TFLOAT a_fU1,
+                             TFLOAT a_fV1, TFLOAT a_fU2, TFLOAT a_fV2);
+    virtual void Unk7F04AE44(const TVector2 &a_rPos1, const TVector2 &a_rUV1, const TVector2 &a_rPos2,
+                             const TVector2 &a_rUV2, TFLOAT a_fZ);
+    virtual void Unk7F04B288(const TVector2 *a_pPositions, const TVector2 *a_pUVs, TINT a_iNumVertices);
+    virtual void Unk7F04B63C(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ);
+    virtual void Unk7F04B5A8(const TVector2 &a_rFrom, const TVector2 &a_rTo, TFLOAT a_fZ);
+    virtual void Unk7F04B6F8(const TVector2 &a_rMin, const TVector2 &a_rMax, TFLOAT a_fZ);
+    virtual void Unk7F04B810(const TVector2 &a_rMin, const TVector2 &a_rMax, TFLOAT a_fZ);
     virtual void Unk7F04C4CC() = 0;
     virtual void Unk7F04C4D0() = 0;
-    virtual void BeginMeshGeneration() __asm__("fn_7F04BAE8");
-    virtual void EndMeshGeneration() __asm__("fn_7F04BB00");
+    virtual void BeginMeshGeneration();
+    virtual void EndMeshGeneration();
 
-    TUINT8 m_aUnk0C[0x24];        // 0xC
-    TUINT32 m_uiColour;           // 0x30
-    TUINT8 m_aUnk34[0xAC];        // 0x34
-    ASpriteMaterial *m_pLineMaterial; // 0xE0: "LineMat"
-    ASpriteMaterial *m_pFillMaterial; // 0xE4: "FillMat"
-    TUINT8 m_aUnkE8[0x18];        // 0xE8
+    void Unk7F04B8B8(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ);
+    ASpriteMesh *Unk7F04BBB0();
+
+    TUINT32 m_uiFlags;                  // 0x10
+    TUINT32 m_uiUnk14;                  // 0x14
+    TFLOAT m_fUnk18;                    // 0x18: 1.0f
+    TUINT32 m_uiUnk1C;                  // 0x1C
+    TUINT32 m_uiUnk20;                  // 0x20
+    TUINT32 m_uiUnk24;                  // 0x24
+    TUINT32 m_uiUnk28;                  // 0x28
+    ASpriteMaterial *m_pMaterial;       // 0x2C
+    TUINT32 m_uiColour;                 // 0x30
+    TUINT32 m_uiUnk34;                  // 0x34
+    TVector2 m_vUnk38;                  // 0x38
+    TVector2 m_vUnk40;                  // 0x40
+    TUINT8 m_aUnk48[8];                 // 0x48
+    TMatrix44 m_mTransform;             // 0x50
+    TBOOL m_bTransformChanged;          // 0x90
+    TNodeList<ASpriteMeshNode> m_lMeshes; // 0x94
+    TNodeList<ASpriteMeshNode>::Iterator m_itCurrentMesh; // 0xA4
+    ASpriteMeshLockBuffer m_oLockBuffer; // 0xA8
+    TINT m_iNumIndices;                 // 0xD8
+    TINT m_iNumVertices;                // 0xDC
+    ASpriteMaterial *m_pLineMaterial;   // 0xE0: "LineMat"
+    ASpriteMaterial *m_pFillMaterial;   // 0xE4: "FillMat"
+    TUINT32 m_uiMeshFlags;              // 0xE8
+    TUINT16 m_uiMaxVertices;            // 0xEC
+    TUINT16 m_uiMaxIndices;             // 0xEE
+    ASpriteMesh *m_pInitialMeshAllocation; // 0xF0
+    TUINT8 m_aUnkF4[0xC];             // 0xF4
 };
+
+// Emitted after the static initialiser, as in the original.
+inline void ASpriteShader::SetColour(const void *a_pColour)
+{
+    const TUINT8 *p = (const TUINT8 *)a_pColour;
+    m_uiColour = (p[1] << 24) | (p[2] << 16) | (p[3] << 8) | p[0];
+}
+
+inline void ASpriteShader::Unk7F04BF28(TINT a_iUnk)
+{
+    m_uiColour = a_iUnk;
+}
 
 #endif

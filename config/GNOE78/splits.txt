@@ -371,10 +371,12 @@ game/Unk7F0489D4.cpp:
 	.ctors      start:0x7F3149F8 end:0x7F3149FC
 	.dtors      start:0x7F3152E8 end:0x7F3152EC
 
-game/Unk7F04A5A8.cpp:
+game/ASpriteShader.cpp:
 	.vmtext     start:0x7F04A5A8 end:0x7F04BF88
 	.ctors      start:0x7F3149FC end:0x7F314A00
 	.dtors      start:0x7F3152EC end:0x7F3152F0
+	.rodata     start:0x8004CBE0 end:0x8004CEC0
+	.bss        start:0x800EF200 end:0x800EF290
 
 game/ASpriteShaderHAL.cpp:
 	.vmtext     start:0x7F04BF88 end:0x7F04C7F8

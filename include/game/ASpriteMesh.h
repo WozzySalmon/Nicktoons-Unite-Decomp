@@ -2,28 +2,38 @@
 #define GAME_ASPRITEMESH_H
 
 #include "toshi/TMesh.h"
+#include "toshi/TVertexPoolResourceInterface.h"
+#include "toshi/TIndexPoolResourceInterface.h"
 
-// Placeholder for the sprite mesh (0x20 bytes) from game/Unk7F04A5A8.cpp.
-// The virtual slots are TMesh's plus Create, Lock and Unlock (OpenToshi's
-// ASpriteMesh); this unit only calls Create and inherits the other two.
+// What Lock fills in (OpenToshi's ASpriteMeshLockBuffer): the vertex streams
+// and the index buffer of the shader's current mesh.
+struct ASpriteMeshLockBuffer {
+    TVertexPoolResourceInterface::LockBuffer oVertices; // 0x0
+    TIndexPoolResourceInterface::LockBuffer oIndices;   // 0x28
+};
+
+// The sprite mesh (0x20 bytes) from game/Unk7F04A5A8.cpp. It is one mesh of
+// the shader's pool; its pools stay in the shader's lock buffer. TMesh's
+// slots are in toshi/TMesh.h; Create, Lock and Unlock are OpenToshi's.
 class ASpriteMesh : public TMesh {
     TDECLARE_CLASS();
 
 public:
-    ASpriteMesh() __asm__("fn_7F04BC44");
+    ASpriteMesh();
     virtual ~ASpriteMesh();
 
-    // ASpriteMesh's own overrides; the linker fills these slots from
-    // game/Unk7F04A5A8.cpp (the original's vtable proves they are there).
-    virtual TBOOL Validate() __asm__("fn_7F04BCD4");
-    virtual void Invalidate() __asm__("fn_7F04BD74");
+    virtual TBOOL Validate();
+    virtual void Invalidate();
 
     virtual TBOOL Create(TUINT32 a_uiFlags) = 0;
-    virtual TBOOL Lock(void *a_pLockBuffer) __asm__("fn_7F04BD8C");
-    virtual void Unlock(TUINT16 a_uiNumVertices, TUINT16 a_uiNumIndices) __asm__("fn_7F04BD94");
+    virtual TBOOL Lock(void *a_pLockBuffer);
+    virtual void Unlock(TUINT16 a_uiNumVertices, TUINT16 a_uiNumIndices);
 
-    TUINT32 m_iUnk10;    // 0x10
-    TUINT8 m_aUnk14[0xC]; // 0x14
+    TUINT32 m_iUnk10;                              // 0x10
+    TUINT16 m_uiNumVertices;                       // 0x14
+    TUINT16 m_uiNumIndices;                        // 0x16
+    TVertexPoolResourceInterface *m_pVertexPool;   // 0x18
+    TIndexPoolResourceInterface *m_pIndexPool;     // 0x1C
 };
 
 #endif

@@ -6746,3 +6746,27 @@ semantics and calls but ProDG's register allocation/store ordering differs.
 - `APropBomb` derives from `APropPickupable`, which already declares slots 84-91; declaring those slots again in a placeholder produced duplicate `__asm__` labels for the same original functions. Only its own slots 92 and 93 are needed for the manager's virtual call at vtable offset 0x2EC.
 - The original's `fcmpu`/`cror un,eq,lt`/`bso` sequence for the fade cutoff is not reproduced by any tested spelling of the `> 2.0f` comparison with ProDG 3.7 (`ble`, `bns` or `blt` come out instead). The two-byte difference in `fn_7F127B5C` is the order of the last cursor-index load and the result's array store.
 - The first global function is the manager's constructor, so the static initialisers are named `_GLOBAL_.I/D.__12TUnk7F1277E8` in GCC; `link.json` maps the original `_GLOBAL_.I/D.GetClass__C22APropCalamitousBarrier` names onto them. Re-running `tools/link_unit.py` after that change keeps both `OK` checks and `tools/check_link.py` at zero missing names.
+- `game/ASpriteShader.cpp` (was `game/Unk7F04A5A8.cpp`) has its real source
+  but stays NonMatching: 42/51 functions verify, 7 differ
+  (`__13ASpriteShader`, `_._13ASpriteShader`, `Create__13ASpriteShader`,
+  `Unk7F04AAFC`, `Unk7F04AEA0`, `Unk7F04B288`, `Unk7F04B6F8`). The unit is
+  left NonMatching so the `OK` check still passes.
+  The three classes are OpenToshi's sprite shader, material and mesh: a
+  `TNodeList` of the 256 meshes of the pool, a line and a fill material, and
+  direct GX FIFO generation of triangles, rectangles, strips and lines. The
+  names of `CreateMaterial`, `CreateMesh`, `CreateMeshPool`, `SetMaterial`,
+  `SetColour`, `Create`, `Lock`, `Unlock`, `Validate` and `Invalidate` come
+  from OpenToshi; the rest keep their addresses' names.
+  Surprises: the constructor's render-state array has a float at 0x18 (the
+  original loads 1.0f from `.rodata` with `lfs`); `SetTransformEnabled` is bit
+  26 of a 32-bit flags word and only matched with a bit-field assignment;
+  `SetBlendMode`/`SetPrimitiveType`/`SetTransformEnabled` return void here (the
+  original leaves r3 alone). `ASpriteMesh::Create` takes one argument in the
+  already-linked HAL unit although the base shader's `Create()` sets up three
+  arguments for the same virtual slot; the base declaration was restored to
+  one argument so the HAL unit keeps compiling. The original's
+  `fn_7F2B1440` is called with one argument in every function of this unit
+  (m2c's draft of `Unk7F04AEA0` misreads an unrelated `lis` as a second one).
+  Remaining differences are register allocation and loop/branch shape around
+  the GX setup, which could not be reproduced with the shared headers'
+  declarations.
