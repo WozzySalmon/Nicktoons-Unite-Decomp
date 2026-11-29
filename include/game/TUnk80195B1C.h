@@ -10,7 +10,10 @@
 // float at +0xE4.
 struct TUnk80195B1CObject {
     TFLOAT m_fUnk00;       // 0x00: AWalkerShockwave subtracts this from its radius
-    TUINT8 m_aUnk04[0x14]; // 0x04..0x17
+    TUINT8 m_aUnk04[0x4];  // 0x04..0x07
+    // AActor's c_r_hand breakpoint scales its direction by this float.
+    TFLOAT m_fUnk8;        // 0x08
+    TUINT8 m_aUnkC[0xC];   // 0x0C..0x17
     TFLOAT m_fUnk18;       // 0x18: AWalkerSchedule's slot 15 copies this
     TFLOAT m_fUnk1C;       // 0x1C: AWalkerSchedule's slot 15 copies this
     TUINT8 m_aUnk20[0x44]; // 0x20..0x63

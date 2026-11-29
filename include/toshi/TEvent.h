@@ -25,6 +25,7 @@ public:
 
 class TGenericEmitter {
 public:
+    TGenericEmitter() {}
     TGenericEmitter(void *a_pOwner);
     ~TGenericEmitter();
 

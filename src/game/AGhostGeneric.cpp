@@ -24,7 +24,7 @@ AGhostGeneric::AGhostGeneric()
     Unk7F0D65B0();
 
     {
-        TRef<AModelInstance> ref(m_pUnkE0->GetModelInstance());
+        TRef<AModelInstance> ref(((AAnimatableObject *)m_oListenerD4.m_pCaller)->GetModelInstance());
         AModelInstance *pUnk = ref.Get();
         TString8 sLocator("ch_r_locator");
         m_iUnk404 = pUnk->Unk7F05C1C0(sLocator);
@@ -49,7 +49,7 @@ AGhostGeneric::AGhostGeneric()
     m_iUnk410 = 0;
 
     {
-        TRef<AModelInstance> ref(m_pUnkE0->GetModelInstance());
+        TRef<AModelInstance> ref(((AAnimatableObject *)m_oListenerD4.m_pCaller)->GetModelInstance());
         AModelInstance *pUnk = ref.Get();
         pUnk->Unk7F05D948(&AGhostGeneric::Unk7F0DF95C, this);
     }
@@ -65,12 +65,12 @@ void AGhostGeneric::Unk7F084708()
     TMatrix44 mBone, mLocal, mMiddle, mOut, mResult;
 
     {
-        TRef<AModelInstance> ref(m_pUnkE0->GetModelInstance());
+        TRef<AModelInstance> ref(((AAnimatableObject *)m_oListenerD4.m_pCaller)->GetModelInstance());
         AModelInstance *pUnk = ref.Get();
         pUnk->Unk7F05C214(m_iUnk404, mBone);
     }
     {
-        TRef<AModelInstance> ref(m_pUnkE0->GetModelInstance());
+        TRef<AModelInstance> ref(((AAnimatableObject *)m_oListenerD4.m_pCaller)->GetModelInstance());
         AModelInstance *pUnk = ref.Get();
         pUnk->m_pUnk04->GetLocalMatrixImp(mLocal);
     }

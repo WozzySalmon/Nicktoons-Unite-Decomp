@@ -2,22 +2,36 @@
 #define GAME_AACTOR_H
 
 #include "game/ANTWorldEntityAnimated.h"
+#include "game/AAnimationBreakpointFrame.h"
+#include "game/AAnimatableObject.h"
+#include "toshi/TEvent.h"
 
-// Placeholder for AActor (0x170 bytes, align 16), whose unit
-// game/Unk7F19D478.cpp is still a stub. Its constructor calls
-// ANTWorldEntityAnimated's (fn_7F084BA4) and constructs a TGenericListener
-// at 0x150; the vtable entries it changes are given here.
 class AActor : public ANTWorldEntityAnimated {
     TDECLARE_CLASS();
 
 public:
-    AActor() __asm__("fn_7F19D510");
-    virtual ~AActor(); // slot 1: fn_7F19D568
+    AActor();
+    virtual ~AActor();
 
-    virtual void Unk6(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F19D5C4");  // slot 6
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F19DC48"); // slot 11
+    // Slots 6 and 11 of the main vtable (lbl_8008E6D0).
+    virtual void Unk6(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3);
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime);
 
-    TUINT8 m_aUnk150[0x20]; // 0x150: TGenericListener
+    // Connects this actor to the animatable object's model and its animation
+    // events. The second argument is stored at 0x4.
+    TBOOL Unk7F19D670(const TString8 &a_rString, void *a_pUnk4);
+    // Called for each c_r_hand breakpoint event (the middle argument is the
+    // emitter's owner and is not read here).
+    void Unk7F19D9CC(AAnimatableObject *a_pObject, AAnimationBreakpointFrame *a_pBreakpoint);
+    // Starts/stops the sound held in m_iUnk164.
+    void Unk7F19DCA8(TINT a_iEnable, TINT a_iSound);
+
+    static TBOOL Unk7F19D934(void *a_pCaller, void *a_pOwner, void *a_pData);
+    static TBOOL Unk7F19D954(void *a_pCaller, void *a_pOwner, void *a_pData);
+
+    TGenericListener m_oListener; // 0x150
+    TINT m_iUnk164;               // 0x164: the current sound id
+    TUINT8 m_aUnk168[8];          // 0x168..0x16F
 };
 
 #endif

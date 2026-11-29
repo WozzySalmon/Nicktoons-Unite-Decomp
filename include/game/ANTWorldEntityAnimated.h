@@ -2,6 +2,7 @@
 #define GAME_ANTWORLDENTITYANIMATED_H
 
 #include "game/ANTWorldEntity.h"
+#include "toshi/TEvent.h"
 
 class TPString8;
 class AAnimatableObject;
@@ -20,6 +21,11 @@ public:
     ANTWorldEntityAnimated() __asm__("fn_7F084BA4");
     ANTWorldEntityAnimated(const TPString8 &a_rName) __asm__("fn_7F08494C");
     virtual ~ANTWorldEntityAnimated(); // slot 1
+
+    // Model callback installed by AActor: r3 is the entity, which is passed
+    // on to fn_7F084EF4 (the unit of this class holds both functions).
+    static TBOOL Unk7F084F6C(void *a_pCaller, void *a_pOwner, void *a_pData)
+        __asm__("fn_7F084F6C");
 
     virtual void Unk5(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F085A78");   // slot 5
     virtual void Unk6(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F0859C4"); // slot 6
@@ -50,14 +56,9 @@ public:
 
     // Split out of the 0xD0 pad for AActorPatrick: its slot 86 calls
     // fn_7F020D04 and fn_7F020E64 on the object at 0xD0.
-    AAnimatableObject *m_pAnimD0; // 0xD0
-    TUINT8 m_aUnkD4[0x4];         // 0xD4..0xD7
-    // ASandyBehaviourEscort walks this chain of targets, calling slot 43
-    // on the object at 0xDC with the entity at 0xC8.
-    void *m_pUnkD8;               // 0xD8
-    ANTWorldEntity *m_pUnkDC;     // 0xDC
-    AAnimatableObject *m_pUnkE0; // 0xE0: an animatable object (AGhostGeneric reads its model)
-    TUINT8 m_aUnkE4[0x6C];        // 0xE4..0x14F
+    AAnimatableObject *m_pAnimD0;   // 0xD0
+    TGenericListener m_oListenerD4; // 0xD4..0xE7: the model's animation events
+    TUINT8 m_aUnkE8[0x68];          // 0xE8..0x14F
 };
 
 #endif

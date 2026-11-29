@@ -1,0 +1,29 @@
+#ifndef GAME_TUNK7F19D954_H
+#define GAME_TUNK7F19D954_H
+
+#include "toshi/Defines.h"
+
+class AAnimationBreakpointFrame;
+
+// One 0x14-byte animation event in the list the c_r_hand listener receives
+// (the count is at the start of the list, so the first event begins at +4).
+// The first word is the event's type; type 2 carries a breakpoint pointer.
+class TUnk7F19D954Entry {
+public:
+    TINT m_iType; // 0x0
+    TUINT8 m_aUnk4[0x8]; // 0x4..0xB
+    AAnimationBreakpointFrame *m_pBreakpoint; // 0xC (list + 0x10)
+    TUINT8 m_aUnk10[0x4]; // 0x10..0x13
+};
+
+// The list passed as the third argument of the TGenericListener callback.
+// fn_7F006228 reads its count; the records follow it at 0x14-byte strides.
+class TUnk7F19D954Data {
+public:
+    TINT m_iCount; // 0x0
+    TUnk7F19D954Entry m_aEntries[1]; // 0x4..
+
+    TINT GetCount() __asm__("fn_7F006228");
+};
+
+#endif

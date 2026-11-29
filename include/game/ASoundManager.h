@@ -15,6 +15,9 @@ public:
     TINT Unk7F03CE84(TINT a_iSound, const TVector3 &a_rcPosition, TFLOAT a_fVolume) __asm__("fn_7F03CE84");
     TINT Unk7F03CEBC(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fDistanceSq) __asm__("fn_7F03CEBC");
     void Unk7F03D078(TINT a_iSound) __asm__("fn_7F03D078");
+    // Plays a sound at a position with an explicit volume (AActor's slot 11).
+    void Unk7F03D92C(TINT a_iSound, const TVector3 &a_rcPosition, TFLOAT a_fVolume)
+        __asm__("fn_7F03D92C");
 
     static ASoundManager *ms_pSingleton __asm__("lbl_80195730");
 };

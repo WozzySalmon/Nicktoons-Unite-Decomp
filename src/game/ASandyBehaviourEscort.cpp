@@ -65,15 +65,15 @@ void ASandyBehaviourEscort::Unk7F1B7760()
     if (!(fDX * fDX + fDZ * fDZ > lbl_80195A90 * lbl_80195A90)) {
         if (m_iUnkEC != TNULL)
             return;
-        if (((ANTCharEntity *)m_pUnkC8)->m_pUnkDC != TNULL) {
+        if (((ANTCharEntity *)m_pUnkC8)->m_oListenerD4.m_pPrev != TNULL) {
             TINT iZero = 0;
             TINT aiUnk[2];
             aiUnk[0] = iZero;
             aiUnk[1] = iZero;
-            ((ANTCharEntity *)m_pUnkC8)->m_pUnkDC->Unk7F08467C((ANTWorldEntity *)m_pUnkC8, aiUnk);
+            ((ANTWorldEntity *)((ANTCharEntity *)m_pUnkC8)->m_oListenerD4.m_pPrev)->Unk7F08467C((ANTWorldEntity *)m_pUnkC8, aiUnk);
         }
         m_pUnkE0 = m_pUnkC8;
-        m_pUnkC8 = (ANTWorldEntity *)((ANTCharEntity *)m_pUnkC8)->m_pUnkD8;
+        m_pUnkC8 = (ANTWorldEntity *)((ANTCharEntity *)m_pUnkC8)->m_oListenerD4.m_pNext;
         if (m_pUnkC8 == TNULL)
             ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(1);
         return;

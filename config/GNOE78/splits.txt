@@ -2159,10 +2159,12 @@ game/AWeaponWaterSpray.cpp:
 	.rodata     start:0x8008E4F0 end:0x8008E648
 	.bss        start:0x8012BFE8 end:0x8012C018
 
-game/Unk7F19D478.cpp:
+game/AActor.cpp:
 	.vmtext     start:0x7F19D478 end:0x7F19DE10
 	.ctors      start:0x7F314E90 end:0x7F314E94
 	.dtors      start:0x7F315770 end:0x7F315774
+	.rodata     start:0x8008E648 end:0x8008E990
+	.bss        start:0x8012C018 end:0x8012C048
 
 game/AActorBoxGhost.cpp:
 	.vmtext     start:0x7F19DE10 end:0x7F19E3C4

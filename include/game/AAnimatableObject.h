@@ -53,6 +53,11 @@ public:
 
 private:
     TRef<AModelInstance> m_refModelInstance; // 0x3C
+
+public:
+    TUINT8 m_aUnk40[0x4];         // 0x40..0x43
+    TGenericEmitter m_oEmitter44; // 0x44..0x4F: AActor listens to this
+    TUINT8 m_aUnk50[0x4];         // 0x50..0x53
 };
 
 #endif
