@@ -4876,3 +4876,43 @@ vtable, and a TPString8Static holds "L13_CS2".
   to +0x24, while the original loads it after the add at +0x14. All of this
   unit's functions keep their C++ names; only functions in other units use
   `__asm__` address labels.
+- `game/APropPausedPlatform.cpp` (was `game/Unk7F14E008.cpp`) has its real
+  source but stays NonMatching: every function except `fn_7F14E150` matches
+  (its 265 instructions are 278 in the original; the first difference is the
+  saved-register set, `stmw r24` instead of `stmw r25`, and the order in which
+  the five live pointers are assigned). The class is an APropLift (a world
+  prop) whose slot 11 advances/backtracks a 0x40-byte entry array at 0x230,
+  calls two inherited virtuals with the two copied positions, and, when the
+  state at 0x198 is clear, calls slot 43 on the component-list head at 0x150
+  and clears the state at 0x170.
+- APropPlatform's TClass parent is AWorldPropAnimated and its main vtable is
+  the same `lbl_8007A1A8`, so the placeholder `APropPlatform` derives from the
+  shared `AWorldPropAnimated` (0x170 bytes) instead of copying its 83 slots.
+  That shared parent already supplies slot 11's `TFLOAT` argument and the
+  third base `TUnk7F13ED24` (list at 0x150, vtable pointer at 0x154). The
+  third base's second slot must keep the shared `Unk7F0828CC(TUnk7F069E78 *)`
+  name, as AWorldPropAnimated does; with a different name GCC writes a zero
+  this-adjustor in that vtable slot instead of `0xfeb00000`.
+- APropLift's placeholder declares only vtdiff's changes from
+  `lbl_8007A1A8`: slots 1, 11, 31, 32, 34, 35, 43, 54, 66 and the new slots
+  84-89; APropPausedPlatform changes only slots 1, 11 and 43. Slots 43 and 66
+  keep main's argument lists (`ANTWorldEntity *, void *` and
+  `const TVector4 &`); the old no-argument declarations made them new slots
+  and shifted the vtable, so `fn_7F14E150` passes `(this, 0)` to slot 43.
+- The three data types in that function are named after the functions whose
+  code proves their layouts: `TUnk7F14E150` (the 0x40-byte array entry),
+  `TUnk7F15000C` (the 0x10-byte position at 0x10 of an entry) and
+  `TUnk7F14FDE4` (the 0x34-byte header of an entry), each in its own header.
+  `TUnk7F14E150` derives from `TUnk7F14FDE4`; its copy constructor copies
+  only that header. Slots 85/87 and fn_7F14FDE4/fn_7F14FC98 take these types
+  by value, so GCC builds their argument copies in the stack slots seen in
+  the original instead of the unit copying fields by hand.
+- `fn_7F14E144` and `fn_7F14E150` are declared without `__asm__` labels and
+  their symbols are renamed to the compiled mangled names in link.json, as
+  the first global functions of the file define the `_GLOBAL_.I`/`.D` names;
+  those two globals already agree because `GetClass` is the file's first
+  global function.
+- The parent destructor had to be renamed `fn_7F14D8EC` ->
+  `._9APropLift` (with tools/rename.py): an `__asm__` name on a virtual
+  destructor makes the derived destructor fail to compile (`no matching
+  function for call to A::__dt(int&)`).

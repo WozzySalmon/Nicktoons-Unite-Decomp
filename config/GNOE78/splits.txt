@@ -1492,10 +1492,12 @@ game/Unk7F14D7EC.cpp:
 	.ctors      start:0x7F314D18 end:0x7F314D1C
 	.dtors      start:0x7F3155FC end:0x7F315600
 
-game/Unk7F14E008.cpp:
+game/APropPausedPlatform.cpp:
 	.vmtext     start:0x7F14E008 end:0x7F14E698
 	.ctors      start:0x7F314D1C end:0x7F314D20
 	.dtors      start:0x7F315600 end:0x7F315604
+	.rodata     start:0x80080A80 end:0x80080E08
+	.bss        start:0x8012AC60 end:0x8012AC90
 
 game/Unk7F14E698.cpp:
 	.vmtext     start:0x7F14E698 end:0x7F1509F8
