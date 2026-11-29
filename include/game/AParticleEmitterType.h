@@ -3,6 +3,7 @@
 
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "game/TUnk7F2342E4.h"
 
 class TSkeletonInstance;
 
@@ -32,7 +33,9 @@ public:
     TUINT32 m_uiUnk78; // 0x78: the colour it fades to
     TUINT8 m_aUnk7C[0xAC - 0x7C];
     void *m_pUnkAC;    // 0xAC: the emit strategy
-    TUINT8 m_aUnkB0[0xDC - 0xB0];
+    TUINT8 m_aUnkB0[0xC0 - 0xB0];
+    TVector4 m_vUnkC0; // 0xC0: four floats copied into new particles
+    TUnk7F2342E4 m_oUnkD0; // 0xD0: the particle test the emitters call
     TUINT32 m_uiUnkDC; // 0xDC: flags (0x10: AParticleAttractor's position follows the emitter)
     void *m_pUnkE0;    // 0xE0: an object with a listener list at 0x10
     TSkeletonInstance *m_pUnkE4; // 0xE4

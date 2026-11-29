@@ -20,6 +20,12 @@ public:
     void *Unk7F21D3C0(const TCHAR *a_szName, TBOOL a_bUnk) __asm__("fn_7F21D3C0");
     TINT Unk7F21D230(const TCHAR *a_szName) __asm__("fn_7F21D230");
 
+    TUINT8 m_aUnk00[0xF0];
+    TVector4 m_vUnkF0;   // 0xF0: the four corners of a flat particle
+    TVector4 m_vUnk100;  // 0x100
+    TVector4 m_vUnk110;  // 0x110
+    TVector4 m_vUnk120;  // 0x120
+
     static TUnk7F21D4E8 *ms_pSingleton __asm__("lbl_80195DF0");
 };
 

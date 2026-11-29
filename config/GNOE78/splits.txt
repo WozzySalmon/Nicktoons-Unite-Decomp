@@ -2876,10 +2876,12 @@ game/AParticleEmitterMesh.cpp:
 	.rodata     start:0x800A7258 end:0x800A7360
 	.bss        start:0x8012D904 end:0x8012D934
 
-game/Unk7F235448.cpp:
+game/AParticleEmitterQuad.cpp:
 	.vmtext     start:0x7F235448 end:0x7F236B6C
 	.ctors      start:0x7F31507C end:0x7F315080
 	.dtors      start:0x7F315928 end:0x7F31592C
+	.rodata     start:0x800A7360 end:0x800A7488
+	.bss        start:0x8012D934 end:0x8012D964
 
 game/Unk7F236B6C.cpp:
 	.vmtext     start:0x7F236B6C end:0x7F237CD4

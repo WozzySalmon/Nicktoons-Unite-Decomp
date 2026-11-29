@@ -17,7 +17,8 @@ class TUnk7F234660 {
 public:
     TUINT8 m_aUnk00[0x20];
     TVector4 m_vUnk20; // 0x20: the emitter's position
-    TUINT8 m_aUnk30[0xF0 - 0x30];
+    TVector4 m_vUnk30; // 0x30: the direction the quad emitter turns into Euler angles
+    TUINT8 m_aUnk40[0xF0 - 0x40];
 };
 
 // The object the particle system passes to AParticleEmitStrategy::Unk5 as
