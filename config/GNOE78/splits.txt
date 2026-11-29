@@ -1867,10 +1867,12 @@ game/AProjectileGhostFist.cpp:
 	.rodata     start:0x8008BC88 end:0x8008BDE8
 	.bss        start:0x8012B960 end:0x8012B990
 
-game/Unk7F184DDC.cpp:
+game/AProjectileGhostRageVortex.cpp:
 	.vmtext     start:0x7F184DDC end:0x7F1856EC
 	.ctors      start:0x7F314E1C end:0x7F314E20
 	.dtors      start:0x7F3156FC end:0x7F315700
+	.rodata     start:0x8008BDE8 end:0x8008BF38
+	.bss        start:0x8012B990 end:0x8012B9C0
 
 game/Unk7F1856EC.cpp:
 	.vmtext     start:0x7F1856EC end:0x7F185EE4

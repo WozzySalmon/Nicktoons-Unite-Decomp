@@ -47,6 +47,7 @@ public:
     void Unk7F05C5A0(TFLOAT a_fUnk) __asm__("fn_7F05C5A0");
     // Writes the world transform (the name and arguments are unknown).
     void Unk7F05BDBC(TMatrix44 &a_rMatrix) __asm__("fn_7F05BDBC");
+    // Sets the model's transform from a matrix (AProjectileGhostRageVortex).
     // Finds a bone by name (its index, or -1).
     TINT Unk7F05C16C(const TString8 &a_rName) __asm__("fn_7F05C16C");
     void Unk7F05D870() __asm__("fn_7F05D870");

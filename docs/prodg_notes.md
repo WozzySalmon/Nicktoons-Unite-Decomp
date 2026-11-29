@@ -5509,3 +5509,54 @@ Findings worth keeping:
     tools/rename.py to their mangled names (also listed in link.json);
     only the two helper constructors and the other units' functions keep
     address-name labels.
+- `game/AProjectileGhostRageVortex.cpp` (was `game/Unk7F184DDC.cpp`) has its
+  real source but stays NonMatching: the constructor, destructor, the new
+  virtual slot `Unk10` (`0x7F1851E8`) and the update `Unk03` (`0x7F1853F8`)
+  still differ from the original's register allocation/instruction order. The
+  class is a 0x70-byte `AProjectile` with two counted `AModelInstance`
+  references named `fx_vortexblowerpart01/02`, a particle effect at 0x48, an
+  entity whose translation it follows at 0x4C, three stage durations at 0x50,
+  a stage at 0x5C, a timer at 0x60 and a sound id at 0x64. `Unk11` cycles the
+  stage (0, 1, 2, then stop) and plays/stops sound 0x7A; `Unk03` drives the two
+  models' matrices and effect colour from the stage's progress.
+  - `Unk06`, `Unk07`, `Unk11`, all four class-registration functions, GetClass
+    and the static initialiser compare VERIFIED. The static initialiser fixes
+    the class at 0x8012B990, version 0x10000, size 0x70, alignment 16; its
+    vtable is `_vt.26AProjectileGhostRageVortex` (11 slots plus an empty slot)
+    and its name string is at 0x8008BF18.
+  - `Unk11` matches as a `switch` on the stage with case 0 and cases 1/2 each
+    repeating the timer assignment and returning; an if/else chain or a
+    `switch` with `break` adds a branch or changes the block order. There is
+    no `goto` in the source.
+  - The five functions above the static initialiser are declared without
+    address labels; `tools/rename.py` renamed their original `fn_` symbols to
+    their mangled names (`Unk03__26AProjectileGhostRageVortexf`,
+    `Unk06/Unk07__26AProjectileGhostRageVortex`,
+    `Unk11__26AProjectileGhostRageVortexi` and
+    `Unk10__26AProjectileGhostRageVortexP14ANTWorldEntityfff`).
+    `AModelInstance::Unk7F05C5A0` and `Unk7F05BEC0` already had declarations
+    in the header; only `Unk7F05BBDC` had to be added.
+  - The offset writes are real members now: the model's colour vector is
+    `AModelInstancePad::m_vUnk20` (already in the header), the effect holder's
+    matrix row is `TUnk7F22CF48Holder::m_vUnk90` and the effect object's
+    position is `TUnk7F22CF48Obj::m_vUnk20`; the latter two were added to
+    `include/game/AWeaponWaterSprayImpl.h` at their offsets. There are no
+    `(TUINT8 *)p + 0xN` casts in the source.
+  - `ASoundManager::Unk7F03CE84` had to be declared `TINT`: `Unk11` stores
+    its return value in `m_iUnk64`, which the old `void` declaration cannot
+    express.
+  - The constructor's zeroing loop over the two model pointers, and the
+    destructor's reverse loop, are what an array of `TRef<AModelInstance>`
+    emits; a raw-pointer array needs hand-written loops and gives a worse
+    match. `Unk10` now differs in only two instructions: the 0.0f constant's
+    `@ha` and the loop counter's `li` are emitted in the opposite order.
+    The remaining constructor difference is the second element's
+    address being kept in a register (`mr r27,r28`) instead of recomputed
+    from `this` (`addi r28,r29,0x44`) after the first assignment. In `Unk03`
+    the constants 0.7/1.7/1.0/20.0 are loaded in a different order and into
+    different general-purpose registers.
+  - `.rodata` is 0x8008BDE8-0x8008BF38 (bad_alloc, TRenderName's message, the
+    two TTextureFactory HAL names, the two effect names, eight floats, the
+    vtable, the class name); `.bss` is the 0x30 `ms_oClass` at 0x8012B990.
+    Including `toshi/TTextureFactory.h` first after `<new>` puts the strings
+    in the original order.
