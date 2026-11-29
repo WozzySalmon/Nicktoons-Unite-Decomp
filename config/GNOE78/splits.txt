@@ -2097,10 +2097,12 @@ game/Unk7F1A9868.cpp:
 	.ctors      start:0x7F314F00 end:0x7F314F04
 	.dtors      start:0x7F3157E0 end:0x7F3157E4
 
-game/Unk7F1A9D0C.cpp:
+game/AAlarmLight.cpp:
 	.vmtext     start:0x7F1A9D0C end:0x7F1AA064
 	.ctors      start:0x7F314F04 end:0x7F314F08
 	.dtors      start:0x7F3157E4 end:0x7F3157E8
+	.rodata     start:0x80095128 end:0x80095408
+	.bss        start:0x8012C89C end:0x8012C8CC
 
 game/Unk7F1AA064.cpp:
 	.vmtext     start:0x7F1AA064 end:0x7F1AA454

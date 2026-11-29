@@ -3158,3 +3158,26 @@ overlay set through `fn_7F011158`). Found:
   slot 69's 0.8f constant comes after the static initialiser's two strings.
   The inline virtual definitions follow this order after the static
   initialiser: destructor, 69, 84, 97, 96.
+- `game/AAlarmLight.cpp` (was `game/Unk7F1A9D0C.cpp`) is linked. AAlarmLight is
+  a 0xE0-byte, alignment-16 `ANTWorldEntity` with three own fields: `m_iUnkD0`
+  (pulse on), `m_fUnkD4` (overlay value) and `m_iUnkD8` (rising). Slot 43
+  (`Unk7F08467C`) toggles the pulse and calls `SetColourIndex` on the current
+  game state; slot 11 (`Unk7F082B5C`) ramps the value between 0.0 and 0.2 by
+  the frame time and writes `AGameState::SetColour(1, (int)(value * 255) |
+  0xFF000000)`. Its primary vtable differs from ANTWorldEntity's in exactly
+  slots 1 (destructor), 11 and 43; the secondary TObject vtable overrides
+  GetClass and the destructor. Both were renamed to `_vt.11AAlarmLight` and
+  `_vt.11AAlarmLight.7TObject`. All 12 functions and the whole unit are
+  byte-identical; fncmp leaves only the two `_GLOBAL_.I`/`_GLOBAL_.D` stubs
+  UNVERIFIED, as usual.
+  - The class needs an explicit 4-byte member at 0xDC: without it ProDG
+    computes 0xDC, while the original `TClass` size is 0xE0.
+  - The original's float branches are plain `bgt`/`blt`, not the `cror un,...;
+    bns` that `<=`/`>=` compile to. `if (m_fUnkD4 > 0.2f) { } else { ... }`
+    and `if (m_fUnkD4 < 0.2f) { } else { ... }` (with empty then-branches)
+    give the original's code.
+  - The `.rodata` range starts at 0x80095128 with "bad_alloc"; the original
+    puts TRenderName's "[ERROR] %s is to long..." string after it, so the
+    source has to include `toshi/TRenderName.h` even though no function uses
+    it. The next float constants and both vtables then land at their original
+    offsets.
