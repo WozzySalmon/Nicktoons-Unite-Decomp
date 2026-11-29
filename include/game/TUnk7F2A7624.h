@@ -15,7 +15,8 @@ class TUnk7F2A7624Base {
 public:
     TUnk7F2A7624 *m_pUnk00; // 0x0
     TUnk7F2A7624 *m_pUnk04; // 0x4
-    TUINT8 m_aUnk08[0x8];   // 0x8..0xF
+    TUINT8 m_aUnk08[0x4];   // 0x8..0xB
+    TFLOAT m_fUnk0C;        // 0xC: APropDoor's slot 34 doubles this float
 };
 
 class TUnk7F2A7624 : public TUnk7F2A7624Base, public TTransformObject {

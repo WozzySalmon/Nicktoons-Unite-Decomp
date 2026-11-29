@@ -10,6 +10,8 @@
 class TUnk7F02496C {
 public:
     TFLOAT Unk7F024674() __asm__("fn_7F024674");
+    // APropDoor uses the animation's current time for the open speed.
+    TFLOAT Unk7F02470C() __asm__("fn_7F02470C");
     void Unk7F024680(TFLOAT a_fUnk) __asm__("fn_7F024680");
     void Unk7F0246C8(TFLOAT a_fUnk) __asm__("fn_7F0246C8");
     void Unk7F024750(TFLOAT a_fUnk) __asm__("fn_7F024750");
