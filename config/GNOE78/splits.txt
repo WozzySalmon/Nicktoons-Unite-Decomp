@@ -1856,10 +1856,12 @@ game/Unk7F183040.cpp:
 	.ctors      start:0x7F314E14 end:0x7F314E18
 	.dtors      start:0x7F3156F4 end:0x7F3156F8
 
-game/Unk7F1841C4.cpp:
+game/AProjectileGhostFist.cpp:
 	.vmtext     start:0x7F1841C4 end:0x7F184DDC
 	.ctors      start:0x7F314E18 end:0x7F314E1C
 	.dtors      start:0x7F3156F8 end:0x7F3156FC
+	.rodata     start:0x8008BC88 end:0x8008BDE8
+	.bss        start:0x8012B960 end:0x8012B990
 
 game/Unk7F184DDC.cpp:
 	.vmtext     start:0x7F184DDC end:0x7F1856EC

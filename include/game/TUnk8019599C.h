@@ -32,7 +32,9 @@ public:
     TFLOAT m_fUnkF0;       // 0xF0
     TUINT8 m_aUnkF4[0x48]; // 0xF4
     TFLOAT m_fUnk13C;      // 0x13C
-    TUINT8 m_aUnk140[0x18C - 0x140]; // 0x140..0x18B
+    TUINT8 m_aUnk140[0x154 - 0x140]; // 0x140..0x153
+    TFLOAT m_fUnk154;      // 0x154: the ghost fist's speed when flag 4 is set
+    TUINT8 m_aUnk158[0x18C - 0x158]; // 0x158..0x18B
     TFLOAT m_fUnk18C;      // 0x18C: divides the ribbon effect's lifetime
 };
 

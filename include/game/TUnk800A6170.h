@@ -11,7 +11,8 @@
 // keeps the address of its vtable.
 class TUnk800A6170Data {
 public:
-    TUINT8 m_aUnk00[0x10]; // 0x0..0xF
+    TUINT16 m_uUnk00;      // 0x0: AProjectileGhostFist reads it as a count
+    TUINT8 m_aUnk02[0xE];  // 0x2..0xF
     TVector4 m_vUnk10;     // 0x10
     TUINT8 m_aUnk20[0xC];  // 0x20..0x2B
 };
@@ -23,6 +24,12 @@ public:
     void Unk7F22BE9C(TFLOAT a_fValue) __asm__("fn_7F22BE9C");
     void Unk7F229B7C(TFLOAT a_fValue) __asm__("fn_7F229B7C");
     void Unk7F22B778(TINT a_iFlag, TBOOL a_bSet) __asm__("fn_7F22B778");
+    // The ribbon's ring of sampled points, as called by AProjectileGhostFist.
+    TINT Unk7F22B5E0(const TVector4 &a_rVec1, const TVector4 &a_rVec2) __asm__("fn_7F22B5E0");
+    void Unk7F22BEB0(TINT a_iIndex, const TVector4 &a_rVec) __asm__("fn_7F22BEB0");
+    TFLOAT Unk7F22BEF8(TINT a_iIndex) __asm__("fn_7F22BEF8");
+    void Unk7F22BF20(TINT a_iIndex, TFLOAT a_fValue) __asm__("fn_7F22BF20");
+    TINT Unk7F22BF48(TINT a_iIndex) __asm__("fn_7F22BF48");
 
     // The original's .rodata keeps these two effect names before this
     // unit's floats: inline members whose code the linker removed. The

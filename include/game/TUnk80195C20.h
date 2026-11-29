@@ -26,15 +26,6 @@ public:
     TVector4 m_vUnkC0;     // 0xC0
     TUINT8 m_aUnkD0[0x14]; // 0xD0..0xE3, AWeaponGhostFist's hit parameters
     TFLOAT m_fUnkE4;       // 0xE4
-
-    // Functions in this unit are still the original's code; only the ones
-    // AWeaponGhostFist calls are declared, with their addresses' names.
-    void Unk7F1842F0(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F1842F0");
-    void Unk7F184C44(TINT a_iUnk) __asm__("fn_7F184C44");
-    void Unk7F184C4C(TFLOAT a_fValue) __asm__("fn_7F184C4C");
-    void Unk7F184C70(const TVector4 *a_pVec) __asm__("fn_7F184C70");
-    void Unk7F184CD4(TFLOAT a_fValue1, TFLOAT a_fValue2) __asm__("fn_7F184CD4");
-    void Unk7F184CE4(TFLOAT a_fValue) __asm__("fn_7F184CE4");
 };
 
 class TUnk80195C20 {

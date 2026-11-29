@@ -20,11 +20,16 @@ public:
 
     TUINT8 m_aUnk0[0x10]; // 0x0..0xF
     TVector4 m_vUnk10;    // 0x10: AProjectilePocketPoofer copies a vector here
+    TUINT8 m_aUnk20[0xBC]; // 0x20..0xDB
+    TUINT32 m_uUnkDC;     // 0xDC: bit 4 is read by AProjectileGhostFist
 };
 
 class TUnk7F22CF48Holder {
 public:
-    TUnk7F22CF48Obj *m_pUnk0;
+    TUnk7F22CF48Obj *m_pUnk0; // 0x0
+    TUnk7F22CF48Obj *m_pUnk4; // 0x4
+    TUINT8 m_aUnk8[0x80];     // 0x8..0x87
+    TINT m_iUnk88;            // 0x88
 };
 
 class TUnk7F22CE88Obj {

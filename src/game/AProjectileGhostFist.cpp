@@ -1,0 +1,202 @@
+// Unit 0x7F1841C4-0x7F184DDC (was game/Unk7F1841C4.cpp): AProjectileGhostFist
+// (include/game/AProjectileGhostFist.h).
+
+#include <new>
+// The original's .rodata has TTextureFactory's strings after "bad_alloc",
+// before this unit's strings, floats and vtable.
+#include "toshi/TTextureFactory.h"
+#include "game/AProjectileGhostFist.h"
+
+// The two 4-byte objects the effect creators take as TPString8 names.
+extern TPString8 lbl_80197050 __asm__("lbl_80197050");
+extern TPString8 lbl_80197054 __asm__("lbl_80197054");
+extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
+extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern TMatrix44 lbl_8012EE10 __asm__("lbl_8012EE10");
+extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
+
+TDEFINE_CLASS(AProjectileGhostFist, AProjectile, 0x10000, 16);
+
+AProjectileGhostFist::AProjectileGhostFist()
+    : AProjectile(0xD)
+    , m_fUnk40(-1.0f)
+    , m_pUnkD0(TNULL)
+    , m_pUnkD4(TNULL)
+    , m_iUnkD8(0)
+    , m_fUnkE4(lbl_801984D0)
+{
+}
+
+AProjectileGhostFist::~AProjectileGhostFist() {}
+
+void AProjectileGhostFist::Unk7F1842F0(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
+{
+    m_pUnk44 = a_pEntity;
+    m_iUnk48 = a_iUnk1;
+    m_iUnk30 = 1;
+    m_fUnk40 = 1.0f;
+    m_iUnk4C = a_iUnk2;
+    TFLOAT fSpeed;
+    if (a_iUnk2)
+        fSpeed = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk154;
+    else
+        fSpeed = 1.0f;
+    m_fUnk50 = fSpeed;
+    m_vUnk20.Multiply(m_fUnk50 * 0.2f);
+    ((ANTWorldEntity *)m_pUnk44)->Unk7F0840F0(m_vUnkC0);
+
+    m_pUnkD0 = (TUnk800A6170Effect *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D3C0("ribbon_particles", TFALSE);
+    if (m_pUnkD0) {
+        m_pUnkD0->Unk7F2218E0(TUnk7F21D4E8::ms_pSingleton->Unk7F21D230("ghostfist_projectile"));
+        m_pUnkD0->Unk7F22A928(0x3C);
+        m_pUnkD0->Unk7F22B778(1, TTRUE);
+        m_pUnkD0->Unk7F22B778(4, TTRUE);
+        m_pUnkD0->Unk7F22B778(2, TTRUE);
+
+        TFLOAT fHalf = 0.5f;
+        m_pUnkD0->m_fUnk60 = 1.0f / fHalf;
+        m_pUnkD0->m_fUnk64 = 1.0f;
+        m_pUnkD0->m_uUnk74 = 5;
+        m_pUnkD0->m_uUnk76 = 5;
+        m_pUnkD0->m_uUnk7C = 0xFFFFFFFF;
+        TVector4 oStart(m_vUnk10);
+        m_pUnkD0->m_vUnk10 = oStart;
+
+        TVector4 oDir(m_vUnk20.x, m_vUnk20.y, m_vUnk20.z);
+        oDir.Normalise();
+        TVector4 oScaled;
+        oScaled.Multiply(oDir, fHalf);
+        m_vUnkB0 = oScaled;
+        oDir.x = -oDir.x;
+        oDir.y = -oDir.y;
+        oDir.z = -oDir.z;
+        m_vUnkB0.y = oStart.y + 0.1f - m_vUnkC0.w;
+
+        m_mtx60 = lbl_8012EE10;
+        m_mtx60.Unk7F2933F8(oDir, TVector4::VEC_POSY);
+
+        m_fUnkE0 = lbl_801984C8 * 0.4375f;
+        m_fUnkA0 = lbl_801984C8 * 0.25f;
+        m_fUnkE4 = lbl_801984D0;
+        m_fUnkDC = m_fUnkA0;
+    }
+    if (a_iUnk2)
+        m_pUnkD4 = ((TUnk7F22CE88Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+            lbl_80197054, m_vUnkC0, TVector4::VEC_NEGY, TTRUE))->Unk7F22CE88Ex(lbl_80197050);
+    else
+        m_pUnkD4 = ((TUnk7F22CE88Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+            lbl_80197050, m_vUnkC0, TVector4::VEC_NEGY, TTRUE))->Unk7F22CE88Ex(lbl_80197050);
+}
+
+void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
+{
+    if (m_iUnk30 == 0)
+        return;
+
+    AProjectile::Unk03(a_fDeltaTime);
+
+    TVector4 oPos;
+    ((ANTWorldEntity *)m_pUnk44)->Unk7F0840F0(oPos);
+    m_vUnk10.Add(oPos - m_vUnkC0);
+    m_vUnkC0 = oPos;
+    m_fUnk40 += a_fDeltaTime;
+    if (!(m_fUnk40 < 1.0f)) {
+        Unk06();
+        return;
+    }
+
+    if (m_pUnkD0 == TNULL || m_pUnkD4 == TNULL)
+        return;
+
+    TFLOAT fMin = 1.0f;
+    if (m_pUnkD0->m_uUnk00)
+        fMin = m_pUnkD0->Unk7F22BEF8(m_pUnkD0->Unk7F22BF48(m_pUnkD0->m_uUnk00 - 1));
+
+    TVector4 oPosB0 = oPos + m_vUnkB0;
+    m_pUnkD0->m_vUnk10 = oPosB0;
+    TUnk7F22CF48Holder *pHolder = m_pUnkD4->m_pUnkC;
+    ((AParticle *)pHolder->m_pUnk0)->m_vUnk20 = oPosB0;
+
+    TFLOAT fStep = lbl_801984C8 * 0.025f;
+    TFLOAT fEnd = m_fUnkE4 * m_fUnk40 * 2.5f + m_fUnkDC;
+    TINT iMax = (TINT)((fEnd - m_fUnkA0) / (fStep * 6.0f)) + 1;
+    TINT iStep = 0;
+    while (m_fUnkA0 < m_fUnkE0 && m_fUnkA0 < fEnd) {
+        for (TINT i = 0; i < 6; ++i) {
+            TQuaternion oQuat = lbl_8012EEC0;
+            TFLOAT fAngle = m_fUnkA0;
+            if (m_iUnkD8 == 1)
+                oQuat.Unk7F294BB0(m_mtx60.AsBasisVector4(BASISVECTOR_UP), -fAngle);
+            else
+                oQuat.Unk7F294BB0(m_mtx60.AsBasisVector4(BASISVECTOR_UP), fAngle);
+
+            TVector4 oRot;
+            TQuaternion::RotateVector(oRot, oQuat, m_mtx60.AsBasisVector4(BASISVECTOR_FORWARD));
+            oRot.Multiply(1.0f);
+            TVector4 oOut = oRot;
+            if (!(pHolder->m_pUnk4->m_uUnkDC & 0x10))
+                oOut.Add(oPosB0);
+            AParticle *pParticle = m_pUnkD4->Unk7F233D80();
+            if (pParticle)
+                pParticle->m_vUnk10 = oOut;
+
+            if (i == 5) {
+                if (++iStep > iMax)
+                    iStep = iMax;
+                TINT iHit = m_pUnkD0->Unk7F22B5E0(oPosB0, oRot);
+                if (iHit > 0)
+                    m_pUnkD0->Unk7F22BF20(iHit, fMin + (1.0f - fMin) * ((TFLOAT)iStep / (TFLOAT)iMax));
+            }
+            m_fUnkA0 += fStep;
+        }
+    }
+    for (TINT i = m_pUnkD0->m_uUnk00 - 1; i >= 0; --i)
+        m_pUnkD0->Unk7F22BEB0(m_pUnkD0->Unk7F22BF48(i), oPosB0);
+}
+
+void AProjectileGhostFist::Unk06()
+{
+    AProjectile::Unk06();
+    if (m_pUnkD0) {
+        m_pUnkD0->Unk7F229B44();
+        m_pUnkD0 = TNULL;
+    }
+    if (m_pUnkD4) {
+        m_pUnkD4->m_pUnkC->m_iUnk88 = 1;
+        m_pUnkD4 = TNULL;
+    }
+}
+
+void AProjectileGhostFist::Unk07()
+{
+    Unk06();
+}
+
+void AProjectileGhostFist::Unk7F184C44(TINT a_iUnk)
+{
+    m_iUnkD8 = a_iUnk;
+}
+
+void AProjectileGhostFist::Unk7F184C4C(TFLOAT a_fValue)
+{
+    m_mtx60.Unk7F293358(a_fValue);
+}
+
+void AProjectileGhostFist::Unk7F184C70(const TVector4 &a_rVec)
+{
+    m_vUnkB0 = a_rVec;
+    m_vUnkB0.z = -m_vUnkB0.z;
+    TMatrix44::Unk7F293550(m_vUnkB0, m_mtx60, m_vUnkB0);
+}
+
+void AProjectileGhostFist::Unk7F184CD4(TFLOAT a_fValue1, TFLOAT a_fValue2)
+{
+    m_fUnkDC = a_fValue1;
+    m_fUnkE0 = a_fValue2;
+    m_fUnkA0 = a_fValue1;
+}
+
+void AProjectileGhostFist::Unk7F184CE4(TFLOAT a_fValue)
+{
+    m_fUnkE4 = a_fValue;
+}
