@@ -1,0 +1,195 @@
+// Unit 0x7F1A75F0-0x7F1A8090 (to be game/AZombieSchedule.cpp):
+// AZombieSchedule (include/game/AZombieSchedule.h).
+
+#include <new>
+// Nothing here uses it, but the original's .rodata has its string after
+// "bad_alloc", so the file includes the header that emits it.
+#include "toshi/TRenderName.h"
+#include "game/AAINavigator.h"
+#include "game/AAIBehaviour.h"
+#include "game/ANTWorldEntity.h"
+#include "game/ARandom.h"
+#include "game/AZombieBase.h"
+#include "game/AZombieSchedule.h"
+
+// Interrupt lists built by other units, in .sdata2.
+extern const TINT lbl_801981A4[2] __asm__("lbl_801981A4");
+extern const TINT lbl_801981AC __asm__("lbl_801981AC");
+
+// The task lists, in the order they appear in the original's .rodata.
+extern const TUnk7F1C2378Pair s_aAZombieScheduleWanderTasks[3] = {
+    {0, 0.0f}, {4, 0.0f}, {0xF, 0.0f},
+};
+extern const TUnk7F1C2378Pair s_aAZombieScheduleRecoilTasks[2] = {
+    {7, 0.0f}, {9, 1.47f},
+};
+extern const TUnk7F1C2378Pair s_aAZombieScheduleExorcisedTasks[5] = {
+    {7, 0.0f}, {9, 1.47f}, {0, 0.0f}, {4, 0.0f}, {0x97, 5.17f},
+};
+extern const TUnk7F1C2378Pair s_aAZombieScheduleCowerTasks[3] = {
+    {0, 0.0f}, {4, 0.0f}, {0x97, 5.17f},
+};
+extern const TUnk7F1C2378Pair s_aAZombieScheduleSummonTasks[5] = {
+    {0, 0.0f}, {4, 0.0f}, {0x21, 0.0f}, {0x98, 2.63f}, {0xF, 0.0f},
+};
+extern const TUnk7F1C2378Pair s_aAZombieScheduleRubEyesTasks[2] = {
+    {7, 0.0f}, {0x96, 2.98f},
+};
+extern const TUnk7F1C2378Pair s_aAZombieScheduleScratchHeadTasks[2] = {
+    {7, 0.0f}, {0x95, 3.17f},
+};
+extern const TUnk7F1C2378Pair s_aAZombieScheduleStunnedTasks[3] = {
+    {7, 0.0f}, {9, 1.04f}, {0x26, 0.0f},
+};
+
+TClass *AZombieSchedule::GetClass() const { return &ms_oClass; }
+TObject *AZombieSchedule::CreateTObject() { return new AZombieSchedule(); }
+TObject *AZombieSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AZombieSchedule(); }
+
+AZombieSchedule::AZombieSchedule()
+{
+    Unk7F1C17FC(1, lbl_801981A4, 2);
+    Unk7F1C17FC(0, lbl_801981A4, 2);
+    Unk7F1C17FC(0xD, lbl_801981A4, 2);
+    Unk7F1C17FC(0xE, lbl_801981A4, 2);
+}
+
+void *AZombieSchedule::Unk7F1A76E4() { return m_pUnk0C; }
+
+AAIBehaviour *AZombieSchedule::Unk7F1A76EC() { return m_pUnk20; }
+
+void AZombieSchedule::InitialiseClass()
+{
+    g_oUnk8012C6D8.m_iUnk0 = 0x7F;
+    g_oUnk8012C6D8.Get(0x7F)->Unk7F1C27E4(0x7F, s_aAZombieScheduleRecoilTasks, 2, lbl_801981A4, 2, "ZombieSchedule_Recoil");
+    g_oUnk8012C6D8.Get(0x80)->Unk7F1C27E4(0x80, s_aAZombieScheduleExorcisedTasks, 5, lbl_801981A4, 2, "ZombieSchedule_Exorcised");
+    g_oUnk8012C6D8.Get(0x81)->Unk7F1C27E4(0x81, s_aAZombieScheduleWanderTasks, 3, lbl_801981A4, 2, "ZombieSchedule_Wander");
+    g_oUnk8012C6D8.Get(0x82)->Unk7F1C27E4(0x82, s_aAZombieScheduleRubEyesTasks, 2, lbl_801981A4, 2, "ZombieSchedule_RubEyes");
+    g_oUnk8012C6D8.Get(0x83)->Unk7F1C27E4(0x83, s_aAZombieScheduleScratchHeadTasks, 2, lbl_801981A4, 2, "ZombieSchedule_ScratchHead");
+    g_oUnk8012C6D8.Get(0x84)->Unk7F1C27E4(0x84, s_aAZombieScheduleCowerTasks, 3, lbl_801981A4, 2, "ZombieSchedule_Cower");
+    g_oUnk8012C6D8.Get(0x85)->Unk7F1C27E4(0x85, s_aAZombieScheduleSummonTasks, 5, lbl_801981A4, 2, "ZombieSchedule_Summon");
+    g_oUnk8012C6D8.Get(0x86)->Unk7F1C27E4(0x86, s_aAZombieScheduleStunnedTasks, 3, &lbl_801981AC, 1, "ZombieSchedule_Stunned");
+}
+
+void AZombieSchedule::DeinitialiseClass() {}
+
+TBOOL AZombieSchedule::Unk7F1C0EC0(TINT a_iUnk)
+{
+    m_pUnk18->m_fUnkC = 0.0f;
+    switch (a_iUnk) {
+    case 0x95:
+    case 0x96:
+    case 0x97: {
+        return m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
+    }
+    case 0x26: {
+        ((AZombieBase *)Unk7F1A76E4())->Unk7F1A5FAC(1);
+        return m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x26);
+    }
+    case 0x21: {
+        if (Unk7F1A76EC()->Unk7F1B9338() != TNULL) {
+            ANTWorldEntity *pTarget = (ANTWorldEntity *)Unk7F1A76EC()->Unk7F1B9338();
+            ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
+            TVector4 v = pTarget->m_vTranslation - pOwner->m_vTranslation;
+            v.NormaliseXZ();
+            pOwner->Unk7F082814(TTRUE);
+        }
+        return TTRUE;
+    }
+    case 0x98: {
+        if (((AZombieBase *)Unk7F1A76E4())->Unk7F1A5BB0() == 0)
+            return 0;
+        return m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x98);
+    }
+    case 0xF: {
+        ((AZombieBase *)Unk7F1A76E4())->Unk7F1A5FAC(1);
+        TFLOAT fMin = 2.0f;
+        TFLOAT fMax = 5.0f;
+        m_fUnk40 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
+        return m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
+    }
+    case 0: {
+        TVector4 v = m_pUnk20->Unk7F1B7858(3.5f);
+        return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(v, 0, 0, 0.01f);
+    }
+    case 4: {
+        TINT iTask = m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1;
+        if (iTask == 0x80) {
+            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(1, -1.0f);
+            return TTRUE;
+        }
+        return m_pUnk20->Unk7F1B9C20(iTask, 4);
+    }
+    default:
+        return AAISchedule::Unk7F1C0EC0(a_iUnk);
+    }
+}
+
+void AZombieSchedule::Unk7F1C0358(TINT a_iUnk)
+{
+    switch (a_iUnk) {
+    case 0xF:
+        if (!(m_fUnk40 >= m_pUnk18->m_fUnkC))
+            Unk7F1A7EB0(0xF);
+        return;
+    case 9:
+    case 0x95:
+    case 0x96:
+    case 0x97:
+    case 0x98: {
+        TFLOAT fTask = m_pUnk18->Unk7F0E8424();
+        TFLOAT fZero = 0.0f;
+        if (!(fTask <= fZero)) {
+            TFLOAT fTime = m_pUnk18->m_fUnkC;
+            if (!(fTime <= m_pUnk18->Unk7F0E8424()))
+                Unk7F1A7EB0(a_iUnk);
+        }
+        return;
+    }
+    case 0x21:
+        Unk7F1A7EB0(0x21);
+        return;
+    case 0x26:
+        if (((AZombieBase *)Unk7F1A76E4())->m_iUnk328 == 0
+            && ((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() != 3)
+            Unk7F1A7EB0(0x26);
+        return;
+    default:
+        AAISchedule::Unk7F1C0358(a_iUnk);
+    }
+}
+
+void AZombieSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
+{
+    if (a_iUnk == 0x26)
+        ((AZombieBase *)Unk7F1A76E4())->Unk7F1A5FAC(0);
+    AAISchedule::Unk7F1C0B78(a_iUnk, a_bUnk);
+}
+
+void AZombieSchedule::Unk7F1A7EB0(TINT a_iUnk)
+{
+    if (a_iUnk == 0x26)
+        ((AZombieBase *)Unk7F1A76E4())->Unk7F1A5FAC(0);
+    AAISchedule::Unk7F1C0C58(a_iUnk, 0);
+}
+
+void *AZombieSchedule::Unk7F1C1D6C(TINT a_iUnk)
+{
+    TBOOL bInRange = 0;
+    if (a_iUnk >= g_oUnk8012C6D8.m_iUnk0)
+        bInRange = (a_iUnk < g_oUnk8012C6D8.m_iUnk0 + 8);
+    if (bInRange)
+        return g_oUnk8012C6D8.Get(a_iUnk);
+    return AAISchedule::Unk7F1C1D6C(a_iUnk);
+}
+
+TFLOAT AZombieSchedule::StrippedNegOne() { return -1.0f; }
+
+TClass AZombieSchedule::ms_oClass("AZombieSchedule", &AAISchedule::ms_oClass,
+                                  AZombieSchedule::CreateTObject,
+                                  AZombieSchedule::CreateTObjectInPlace,
+                                  AZombieSchedule::InitialiseClass,
+                                  AZombieSchedule::DeinitialiseClass,
+                                  0x10000, sizeof(AZombieSchedule), 4);
+
+TUnk7F1C27E4Table<8> g_oUnk8012C6D8;

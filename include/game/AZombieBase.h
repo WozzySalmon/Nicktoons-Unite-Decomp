@@ -22,6 +22,11 @@ public:
     virtual void Unk7F084654() __asm__("fn_7F1A4BA4");      // slot 35
     virtual TINT Unk7F084688() __asm__("fn_7F1A66C4");      // slot 45
     virtual TBOOL Unk7F0846BC() __asm__("fn_7F1A669C");     // slot 52
+    // The two members used by AZombieSchedule's slot-16 and slot-17
+    // overrides. The code is in this class's unit (fn_7F1A5BB0/5FAC).
+    TBOOL Unk7F1A5BB0() __asm__("fn_7F1A5BB0");
+    void Unk7F1A5FAC(TINT a_iUnk) __asm__("fn_7F1A5FAC");
+
     virtual void Unk7F07FA60() __asm__("fn_7F1A66CC");      // slot 110
     virtual TINT Unk7F080484() __asm__("fn_7F1A6658");      // slot 111
     virtual void Unk7F07C2F0() __asm__("fn_7F1A60A4");      // slot 133
@@ -31,7 +36,9 @@ public:
     virtual void Unk7F07C86C() __asm__("fn_7F1A4E1C");      // slot 141
     virtual void Unk7F1A6650() __asm__("fn_7F1A6650");      // slot 145
 
-    TUINT8 m_aUnk2E0[0x60]; // 0x2E0..0x33F
+    TUINT8 m_aUnk2E0[0x48]; // 0x2E0..0x327
+    TINT m_iUnk328; // 0x328: the flag fn_7F1A5FAC writes
+    TUINT8 m_aUnk32C[0x14]; // 0x32C..0x33F
 };
 
 #endif
