@@ -3,9 +3,10 @@
 
 #include "game/ANTWorldEntity.h"
 
-// A player entity (0x540 bytes; its unit is game/Unk7F09B16C.cpp). The
-// classes between this and ANTWorldEntity (ANTCharEntity, AActor,
-// ANTWorldEntityAnimated) are not declared yet, so their bytes are padding
+// A player entity (0x540 bytes; its unit is game/Unk7F09B16C.cpp, its
+// constructor fn_7F09B190). The classes between this and ANTWorldEntity
+// (ANTCharEntity, constructor fn_7F078DE0, and ANTWorldEntityAnimated,
+// fn_7F08494C) are not declared yet, so their bytes are padding
 // here, and the virtual functions after ANTWorldEntity's 71 are declared in
 // the order of APlayerEntity's main vtable (lbl_80058B28, slots 72-198),
 // each under the name of the function in that slot. The types are guesses
