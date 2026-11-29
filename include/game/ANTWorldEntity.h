@@ -80,7 +80,9 @@ public:
     virtual void Unk7F084610() __asm__("fn_7F084610"); // slot 16
     virtual TINT Unk7F084614() __asm__("fn_7F084614"); // slot 17: APropSnapTo's override returns 1
     virtual void Unk7F08461C(TINT a_iUnk) __asm__("fn_7F08461C"); // slot 18: AActorCarl passes 1
-    virtual void Unk7F082814() __asm__("fn_7F082814"); // slot 19
+    // Slot 19 sets or clears bit 4 of the byte at 0xB8 and passes the flag on
+    // to every component (fn_7F082814 reads it in r4).
+    virtual void Unk7F082814(TBOOL a_bOn) __asm__("fn_7F082814"); // slot 19
     virtual void Unk7F083414() __asm__("fn_7F083414"); // slot 20
     virtual TINT Unk7F083358() __asm__("fn_7F083358"); // slot 21: the ghost tests the result
     virtual void Unk7F083C50() __asm__("fn_7F083C50"); // slot 22
