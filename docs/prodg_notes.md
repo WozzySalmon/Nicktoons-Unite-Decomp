@@ -4711,3 +4711,31 @@ vtable, and a TPString8Static holds "L13_CS2".
     which objdiff's strict mode doesn't pair with `lbl_80095030`.
   - The float comparisons are `!(a <= b)`; `a > b` gives `ble`, and
     `bso` jumps over the block only with `cror` (as in AParticleScale).
+- `game/ACalamitousSchedule.cpp` (was `game/Unk7F11B4D0.cpp`) is linked. It is
+  Calamitous's 0x58-byte AEnemySchedule: InitialiseClass registers eight records
+  (0x9F-0xA6, Calamitous_Stage1.._Summon) in the 0x80129E44 table. Slot 16
+  (Unk7F1C0EC0) asks the behaviour about seven task ids (0xAB-0xB1) and then
+  starts 0xA2-0xA9 on the owner entity; slot 17 (Unk7F1C0358) gates those tasks
+  on the schedule's task time and, for 0xAF, a float behind lbl_80195B1C.
+  - Slot 17 only matches when the case labels are written in the order
+    0xF, 0xAB, 0xAC, 0xAE, 0xAF, 0xAD, 0xB0, 0xB1 (ProDG's switch tree then
+    compares 0xAD first and spills only r31). The two time-check groups must be
+    written out twice; in 0xAB/0xAC the failure branch is `return` and the
+    success path falls through to the call at the end of the case, with the
+    time comparison inverted (`if (fTime <= fLimit) return;`). That gives one
+    shared vtable-load/call tail with no `goto` or label.
+  - The eight task arrays and the three-interrupt int table were reconstructed
+    from .rodata: 4.2f, 2.0f, 4.0f and 10.0f are the task times. A `TSTRIPPED`
+    *member* declared in the class supplies the -1.0f at 0x8007253C that no
+    code uses (a free stand-in would put a function in .text); TRenderName.h
+    supplies the "[ERROR] ..." string after "bad_alloc".
+  - The helper called with the word before the owner entity is a member of the
+    placeholder class (`Unk7F118E68`), not a free `fn_` function; the five
+    overrides of this unit are declared without labels and renamed in
+    symbols.txt.
+  - The 0x80129E44 table has to be *defined* in this file (not just declared
+    `extern`) for its `m_iUnk0 = -1` to be in the static initialiser. Its local
+    static name must differ from AGiantClamSchedule's `s_aiUnkTasks`.
+  - Placeholder headers TUnk7F11BAB0.h (the owner's pointer at 0x850) and
+    TUnk80195B1C.h (the global's object at +0xC) only declare what this unit
+    reads.
