@@ -11,7 +11,8 @@ class AModelInstance;
 // game. Its main vtable, lbl_8009CC90, differs from
 // ANTWorldEntityAnimated's (lbl_80055178) in slots 1, 11, 14, 22, 33 and
 // 66, and adds six slots at 81-86 (tools/vtdiff.py). Only the members
-// read by game/AShieldCrockerValve.cpp are named.
+// read by game/AShieldCrockerValve.cpp and game/AShieldInvulnerability.cpp
+// are named.
 class AShield : public ANTWorldEntityAnimated {
     TDECLARE_CLASS();
 

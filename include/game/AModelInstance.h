@@ -3,6 +3,7 @@
 
 #include "toshi/Defines.h"
 #include "toshi/TMatrix44.h"
+#include "toshi/TVector4.h"
 
 class TString8;
 class TVector4;
@@ -25,7 +26,9 @@ public:
     TUnk7F2A7624 *m_pUnk04; // 0x4: the transform object a bone matrix is read from
     TUINT8 m_aUnk08[0xC];   // 0x8..0x13
     TUINT8 m_uiUnk14;      // 0x14
-    TUINT8 m_aUnk15[0xA3]; // 0x15..0xB7
+    TUINT8 m_aUnk15[0xB];  // 0x15..0x1F
+    TVector4 m_vUnk20;     // 0x20..0x2F: the four floats fn_7F1EDF00 writes
+    TUINT8 m_aUnk30[0x88]; // 0x30..0xB7
 };
 
 class AModelInstanceVTable {

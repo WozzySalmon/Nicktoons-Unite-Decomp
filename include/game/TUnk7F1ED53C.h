@@ -22,7 +22,11 @@ public:
     virtual void Unk7F1EDCD8() __asm__("fn_7F1EDCD8"); // slot 3
     virtual void Unk7F1ED944() __asm__("fn_7F1ED944"); // slot 4
 
-    TUINT8 m_aUnk00[0x34]; // 0x00..0x33
+    void Unk7F1EDF00(TFLOAT a_fUnk) __asm__("fn_7F1EDF00");
+
+    TUINT8 m_aUnk00[0xC];  // 0x00..0x0B
+    TINT m_iUnkC;          // 0x0C: -1 in the base, 0x41 in the impact effect
+    TUINT8 m_aUnk10[0x24]; // 0x10..0x33
 };
 
 #endif

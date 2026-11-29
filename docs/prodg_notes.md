@@ -4655,3 +4655,41 @@ vtable, and a TPString8Static holds "L13_CS2".
     because their call to the `scope:local` static initialiser cannot be
     checked there.
 - `game/APropSnapTo.cpp` (was `game/Unk7F1375A0.cpp`) has its real source but stays NonMatching: `Unk7F083A18__11APropSnapTo` (slot 70) is `differs: 38 vs 38 instructions, 28 differ` (register allocation and the interleaving of the copy to the hidden return slot). The other 14 functions, both vtables and the TClass match. APropSnapTo is a 0xE0-byte ANTWorldEntity: slot 34 reads "AABBDimensions" into a TVector4 and passes it to slot 66, plus "ActiveOnce" (0xD4) and "Active" (0xD0); slot 43 toggles 0xD0; slot 70 returns the entity's translation plus (0, -0.3f, 0, 1). The returned vector is written through the hidden return pointer in r3 (`mr r10,r3`), so slot 70 has no explicit arguments: main's `Unk7F083A18()` declaration was kept, with only its return type changed to `TVector4`. The original's slot 17 returns 1, so main's `Unk7F084614()` and the overrides in ANTWorldEntityAnimated/ANTWorldEntityStaticMesh return `TINT` now. No member of `TUnk7F23A0D8` was changed: main's `m_strUnk8` at 0x8 stays. `TUnk7F069E78` gains the vector and bool property getters at fn_7F069EB8/fn_7F069E98. All six other functions of this unit are declared without `__asm__` labels and renamed in link.json/symbols.txt to their mangled names. Rewriting `TVector4::operator+` as `return TVector4(...)` helped slot 70 but broke other Matching units, so `include/toshi/TVector4.h` is unchanged.
+- `game/AShieldInvulnerability.cpp` (was `game/Unk7F1F2734.cpp`) has its real
+  source but stays NonMatching: 14 of its 17 functions are VERIFIED, the two
+  `_GLOBAL_.I/.D` functions have matching instructions (UNVERIFIED only because
+  `__static_initialization_and_destruction_0` is local in `symbols.txt`), and
+  `fn_7F1F2A90` still differs (82 compiled vs 87 original instructions, 59
+  differing lines). Its original code keeps an extra null-checked refcount
+  increment that I could not produce from `TRef<AModelInstance>` here.
+- The original VM unit holds two source files. The first one,
+  `TUnk7F1F2734` (impact-effect ctor/dtor), owns .rodata 0x8009E698-0x8009E708:
+  its `"bad_alloc"` at 0x8009E698, the string `"fx_invulnerabilityshieldimpact"`
+  at 0x8009E6A8, its 1.0f and its vtable. The second file's `"bad_alloc"` starts
+  at 0x8009E708. The `link.json` range was corrected to the first file's block.
+  ProDG writes every vtable at the end of a translation unit, so one `.cpp`
+  cannot put the effect vtable before the shield file's strings: the full
+  unit's `.rodata` still cannot be linked from a single object.
+- `AShieldInvulnerability` is a NORUNTIME `AShield` subclass replacing slots
+  1, 11, 33, 82 and 83. Its constructor allocates three 0x40-byte effects and
+  sets 0x40 at 0x170; slot 33 copies the entity translation, adds
+  `m_fUnk174 * lbl_80198384` to its y component and passes it to an effect;
+  slot 82 forwards to AShield only while `m_iUnk15C` is nonzero.
+- Extends `AShield.h` with the default constructor declaration (the finished
+  `AShieldCrockerValve` needs it to compile), the four-argument setup function
+  `fn_7F1EC170`, `Unk7F1ED224`/`Unk7F1ED1F8` (address-named, both still carry
+  their original `__asm__` labels), and names for 0x160-0x17F instead of the
+  old pad. `TUnk7F1ED53C.h` gains the 0xC member, `Unk7F1EDF00` and the three
+  arguments its slot-2 virtual reads. `AModelInstance.h` names the four floats
+  at 0x20 written by both that method and `fn_7F1F2A90`. No class changes size
+  or vtable slots.
+- The first global function of the source is the effect constructor, so the
+  compiled static initialisers are `_GLOBAL_.I/.D.__12TUnk7F1F2734`; the
+  original's `GetClass`-named labels were renamed to them in `symbols.txt`
+  through `link.json`.
+- `link.json`'s old, wider `.rodata` range had split `lbl_8009EA68` and
+  created `lbl_8009EA80`, both outside the corrected range; those `symbols.txt`
+  lines were restored to their original form. Only the splits at the corrected
+  range's ends (0x8009E698 and 0x8009E708) remain.
+- `python3 configure.py && rm -f build/GNOE78/ok && ninja` ends with both
+  `OK`s; `tools/check_link.py` reports 183 linked units checked, 0 missing names.
