@@ -1377,3 +1377,29 @@ overlay set through `fn_7F011158`). Found:
 - `TUnk7F0115C4::GetCurrentState()` (fn_7F011E50) was added to
   `include/game/AApplication.h`: callers of that address use the returned
   object with `AGameState::SetColourIndex`.
+- `game/AParticleEmitSphere.cpp` (was `game/Unk7F230D0C.cpp`) has its real
+  source but stays NonMatching: only `Unk5` (fn_7F230E64) differs, with the
+  same random-direction/position logic in another register allocation. The
+  original keeps -1.0 in f30 (and reloads it into f31/f30 in the second and
+  third samples); ours loads -1.0 into f31 and 1.0 into f30 at the start and
+  has 196 instructions to the original's 208. Its two flag tests also use
+  fewer instructions than the original's `li r6,1; andi; bne; li r6,0; cmpwi`
+  pattern. The other 7 functions, the `.rodata` (0x800A6F38-0x800A7018, byte
+  for byte) and the `.bss` match; the unit's ranges and symbol renames are in
+  link.json.
+  - The class (0xC bytes, parent AParticleEmitStrategy) is a random point on a
+    sphere: "Radius" (0x4, default 0) scales a random unit direction and is
+    added to the emitter's position (the vector at +0x20 of the object its
+    emitter type points to). "InwardVelocity" (bit 0 at 0x8) negates the
+    direction; "InheritDir" (bit 1) copies the emitter type's vector at +0x90
+    instead. The property names come from the pooled strings at
+    lbl_80196D4C ("Radius"), lbl_80196CB4 ("InwardVelocity") and
+    lbl_80196C9C ("InheritDir"); the callers of Unk5 at 0x7F234660 and
+    0x7F23554C give the emitter arguments.
+  - `include/game/AParticleEmitStrategy.h`: the pure virtual Unk4 and Unk5
+    really take arguments (the parent header's no-argument declarations were
+    wrong); Unk4 gets the PProperties block, Unk5 the emitter, a direction
+    and a position vector.
+  - `include/game/AParticleEmitter.h` holds address-named layout placeholders
+    for the objects Unk5 reads (the emitter's type at +0xC, its object at +0
+    with a position at +0x20 and a velocity at +0x90).

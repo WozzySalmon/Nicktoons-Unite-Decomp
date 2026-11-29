@@ -1,0 +1,72 @@
+// Unit 0x7F230D0C-0x7F2312C4 (was game/Unk7F230D0C.cpp): AParticleEmitSphere
+// (include/game/AParticleEmitSphere.h).
+
+#include <new>
+// Nothing here uses it, but the original's .rodata has its strings after
+// "bad_alloc", so the file includes it or a header that does.
+#include "toshi/TTextureFactory.h"
+#include "game/AParticleEmitSphere.h"
+#include "game/AParticleEmitter.h"
+#include "toshi/PPropertyReader.h"
+#include "game/ARandom.h"
+
+// Pooled strings (a TPString8Initialiser table fills them in).
+extern TPString8 g_strRadius __asm__("lbl_80196D4C");
+extern TPString8 g_strInwardVelocity __asm__("lbl_80196CB4");
+extern TPString8 g_strInheritDir __asm__("lbl_80196C9C");
+
+TDEFINE_CLASS(AParticleEmitSphere, AParticleEmitStrategy, 0x10000, 4);
+
+AParticleEmitSphere::AParticleEmitSphere()
+    : m_fUnk4(0.0f)
+{
+    m_bUnk8 = 0;
+}
+
+void AParticleEmitSphere::Unk4(const PProperties *a_pProperties)
+{
+    a_pProperties->GetOptionalPropertyValue(m_fUnk4, g_strRadius);
+
+    TBOOL bInwardVelocity = 0;
+    a_pProperties->GetOptionalPropertyBool(bInwardVelocity, g_strInwardVelocity);
+    if (bInwardVelocity)
+        m_bUnk8 |= 1;
+
+    TBOOL bInheritDir = 0;
+    a_pProperties->GetOptionalPropertyBool(bInheritDir, g_strInheritDir);
+    if (bInheritDir)
+        m_bUnk8 |= 2;
+}
+
+void AParticleEmitSphere::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
+{
+    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+
+    TFLOAT fMinusOne = -1.0f;
+    TFLOAT fOne = 1.0f;
+
+    TVector4 vDirection;
+    vDirection.x = 2.0f * pRandom->GetFloat() + fMinusOne;
+    vDirection.y = 2.0f * pRandom->GetFloat() + fMinusOne;
+    vDirection.z = 2.0f * pRandom->GetFloat() + fMinusOne;
+    vDirection.w = fOne;
+    vDirection.Normalise();
+
+    TVector4 vOffset = vDirection;
+    vOffset.Multiply(m_fUnk4);
+
+    *a_pPosition = a_pEmitter->m_pUnkC->m_pUnk0->m_vUnk20 + vOffset;
+
+    TBOOL bInheritDir = (m_bUnk8 & 2) != 0;
+
+    if (bInheritDir) {
+        *a_pDirection = a_pEmitter->m_pUnkC->m_vUnk90;
+    } else {
+        TBOOL bInwardVelocity = (m_bUnk8 & 1) != 0;
+        if (bInwardVelocity) {
+            a_pDirection->Set(-vDirection.x, -vDirection.y, -vDirection.z, vDirection.w);
+        } else {
+            *a_pDirection = vDirection;
+        }
+    }
+}

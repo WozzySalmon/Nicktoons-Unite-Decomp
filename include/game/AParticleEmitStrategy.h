@@ -3,6 +3,10 @@
 
 #include "toshi/TObject.h"
 
+class AParticleEmitter;
+class PProperties;
+class TVector4;
+
 // Abstract base of the particle emitter shapes (AParticleEmitSphere...). No
 // data: 4 bytes, the vtable pointer.
 class AParticleEmitStrategy : public TObject {
@@ -10,9 +14,10 @@ class AParticleEmitStrategy : public TObject {
 
 public:
     virtual ~AParticleEmitStrategy() {}
-    // Pure virtual (vtable slots 4 and 5); what they do needs the derived classes.
-    virtual void Unk4() = 0;
-    virtual void Unk5() = 0;
+    // Pure virtual (vtable slots 4 and 5); their arguments are the ones the
+    // derived classes' code reads (the original declarations had none).
+    virtual void Unk4(const PProperties *a_pProperties) = 0;
+    virtual void Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition) = 0;
 };
 
 #endif

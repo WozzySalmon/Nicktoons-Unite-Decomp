@@ -2423,10 +2423,12 @@ game/Unk7F230704.cpp:
 	.ctors      start:0x7F315068 end:0x7F31506C
 	.dtors      start:0x7F315914 end:0x7F315918
 
-game/Unk7F230D0C.cpp:
+game/AParticleEmitSphere.cpp:
 	.vmtext     start:0x7F230D0C end:0x7F2312C4
 	.ctors      start:0x7F31506C end:0x7F315070
 	.dtors      start:0x7F315918 end:0x7F31591C
+	.rodata     start:0x800A6F38 end:0x800A7018
+	.bss        start:0x8012D844 end:0x8012D874
 
 game/AParticleEmitStrategy.cpp:
 	.vmtext     start:0x7F2312C4 end:0x7F231408
