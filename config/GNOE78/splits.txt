@@ -2348,10 +2348,12 @@ game/Unk7F1B9EFC.cpp:
 	.ctors      start:0x7F314F34 end:0x7F314F38
 	.dtors      start:0x7F315810 end:0x7F315814
 
-game/Unk7F1BC44C.cpp:
+game/AAINavigator.cpp:
 	.vmtext     start:0x7F1BC44C end:0x7F1BDB3C
 	.ctors      start:0x7F314F38 end:0x7F314F3C
 	.dtors      start:0x7F315814 end:0x7F315818
+	.rodata     start:0x80097C50 end:0x80097DC8
+	.bss        start:0x8012CC20 end:0x8012CC80
 
 game/AAIPath.cpp:
 	.vmtext     start:0x7F1BDB3C end:0x7F1BE4D0

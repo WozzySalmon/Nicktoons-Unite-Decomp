@@ -30,7 +30,7 @@ public:
     virtual void Unk7F1B9C64() __asm__("fn_7F0C3618"); // slot 40
     virtual void Unk7F1B9C6C() __asm__("fn_7F0C0F74"); // slot 41
     virtual void Unk7F1B91EC() __asm__("fn_7F0C0CBC"); // slot 42
-    virtual void Unk7F1B9C5C() __asm__("fn_7F0C3600"); // slot 46
+    virtual TBOOL Unk7F1B9C5C() __asm__("fn_7F0C3600"); // slot 46
     virtual void Unk7F0C16F8() __asm__("fn_7F0C16F8"); // slot 47
     virtual void Unk7F0C17FC() __asm__("fn_7F0C17FC"); // slot 48
     // fn_7F0C14B8 tests the target for null, then reads its translation at

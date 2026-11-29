@@ -11,8 +11,13 @@ class TUnk7F1B498C {
 public:
     TUINT8 m_aUnk00[0x0D]; // 0x00
     TUINT8 m_ucUnk0D; // 0x0D: 1 for a jump link (fn_7F1B498C's result)
+    TUINT8 m_aUnk0E[2]; // 0x0E..0x0F
+    TVector4 m_vPosition; // 0x10
+    TUINT8 m_aUnk20[0x1A]; // 0x20..0x39
+    TUINT8 m_ucUnk3A; // 0x3A: network region
     // Returns the link between two AI nodes (TNULL when there is none).
     static TUnk7F1B498C *Unk7F1B498C(TUnk7F1B498C *a_pNode1, TUnk7F1B498C *a_pNode2) __asm__("fn_7F1B498C");
+    void Unk7F1B4A4C(TFLOAT a_fUnk) __asm__("fn_7F1B4A4C");
 };
 
 class AAIWaypoint : public T2DList<AAIWaypoint>::Node {

@@ -82,7 +82,7 @@ public:
     virtual void Unk7F1B9C38() __asm__("fn_7F1B9C38"); // slot 43
     virtual void Unk7F1B9C44() __asm__("fn_7F1B9C44"); // slot 44
     virtual void Unk7F1B9C50() __asm__("fn_7F1B9C50"); // slot 45
-    virtual void Unk7F1B9C5C() __asm__("fn_7F1B9C5C"); // slot 46
+    virtual TBOOL Unk7F1B9C5C() __asm__("fn_7F1B9C5C"); // slot 46: returns 0
 
     TFLOAT m_fUnk18; // 0x18: set by ATimmyBehaviour's slot-12 override
     TUINT8 m_aUnk1C[0x8];             // 0x1C..0x23

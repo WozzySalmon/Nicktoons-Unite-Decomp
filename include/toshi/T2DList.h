@@ -54,6 +54,9 @@ public:
     public:
         Iterator() : m_pNode(TNULL) {}
         Iterator(T2GenericDList::Node *a_pNode) : m_pNode(a_pNode) {}
+        Iterator(T *a_pItem) : m_pNode(a_pItem) {}
+        Iterator(const T2DList *a_pList);
+        Iterator(const T2DList *a_pList, T *a_pItem);
         // Empty, but it makes an iterator variable take its stack slot
         // where it is declared, before the temporaries Begin and End
         // return (AGameState's loops).
@@ -68,15 +71,30 @@ public:
     };
 
     TBOOL IsEmpty() const;
+    TUINT Size() const;
     Iterator Begin() const;
     Iterator End() const;
     T *PopFront();
+    T *Back() const;
     // Deletes every element (virtual destructor).
     void DeleteAll();
     void PushBack(T *a_pItem);
-    // The original has an out-of-line copy of this in the AAIPath unit.
+    // The original has out-of-line copies of these in the AAINavigator unit.
     Iterator InsertAfter(Iterator a_itWhere, T *a_pItem);
+    Iterator InsertBefore(Iterator a_itWhere, T *a_pItem);
 };
+
+template <class T>
+T2DList<T>::Iterator::Iterator(const T2DList *a_pList)
+    : m_pNode(a_pList->m_oRoot.m_pNext)
+{
+}
+
+template <class T>
+T2DList<T>::Iterator::Iterator(const T2DList *a_pList, T *a_pItem)
+    : m_pNode(a_pItem)
+{
+}
 
 template <class T>
 TBOOL T2DList<T>::IsEmpty() const
@@ -90,6 +108,18 @@ T *T2DList<T>::PopFront()
     T *pItem = static_cast<T *>(m_oRoot.m_pNext);
     pItem->Remove();
     return pItem;
+}
+
+template <class T>
+TUINT T2DList<T>::Size() const
+{
+    return T2GenericDList::Size();
+}
+
+template <class T>
+T *T2DList<T>::Back() const
+{
+    return static_cast<T *>(m_oRoot.m_pPrev);
 }
 
 template <class T>
@@ -125,6 +155,13 @@ void T2DList<T>::PushBack(T *a_pItem)
 {
     T *pRoot = static_cast<T *>(&m_oRoot);
     a_pItem->InsertBefore(pRoot);
+}
+
+template <class T>
+typename T2DList<T>::Iterator T2DList<T>::InsertBefore(Iterator a_itWhere, T *a_pItem)
+{
+    a_pItem->InsertBefore(a_itWhere.m_pNode);
+    return Iterator(a_pItem);
 }
 
 #endif

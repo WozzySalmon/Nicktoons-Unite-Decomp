@@ -40,12 +40,12 @@ public:
 
     static OptimiseParams ms_oOptimiseParams;
 
-    // The out-of-line copies of these two T2DList<AAIWaypoint> operations
-    // live in game/Unk7F1BC44C.cpp.
-    static AAIWaypoint *Back(T2DList<AAIWaypoint> *a_pList) __asm__("fn_7F1BD92C");
-    static T2DList<AAIWaypoint>::Iterator Unk7F1BD934(T2DList<AAIWaypoint> *a_pList, AAIWaypoint *a_pItem) __asm__("fn_7F1BD934");
+    // Out-of-line copies emitted by AAINavigator's unit.
+    static AAIWaypoint *Back(T2DList<AAIWaypoint> *a_pList);
+    static T2DList<AAIWaypoint>::Iterator Unk7F1BD934(T2DList<AAIWaypoint> *a_pList, AAIWaypoint *a_pItem);
 
     T2DList<AAIWaypoint> m_Path; // 0x18
 };
+
 
 #endif

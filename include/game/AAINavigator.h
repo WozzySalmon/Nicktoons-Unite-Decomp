@@ -2,23 +2,93 @@
 #define GAME_AAINAVIGATOR_H
 
 #include "game/ANavigatingComponent.h"
-#include "toshi/TVector4.h"
+#include "game/AIMoveGoal.h"
+#include "game/AAIPath.h"
+#include "game/AAIWaypoint.h"
+#include "game/AAIPathFinder.h"
+#include "game/AAISteer.h"
+#include "game/AGndMotorComponent.h"
+#include "game/ANTCharEntity.h"
+#include "game/AConsoleVar.h"
 
-// Placeholder for the AI navigator (0x110 bytes). Its unit,
-// game/Unk7F1BC44C.cpp, is not decompiled yet; the functions below are the
-// ones ASanyEscortSchedule calls.
+// AAINavigator (OpenToshi's class of the same name) follows the current
+// waypoint with the ground motor. This older build has one path rather than
+// OpenToshi's double-buffered pair.
 class AAINavigator : public ANavigatingComponent {
+    TDECLARE_CLASS();
+
 public:
-    // Its class object (fn_7F074AB4 reads it).
-    static TClass ms_oClass;
+    enum STATE { STATE_None = 0, STATE_Moving = 1, STATE_Finished = 2 };
+    enum RESULT { RESULT_Reached = 0, RESULT_Failed = 1, RESULT_None = 2 };
+    enum eGroundGoal { GROUNDGOAL_Keep = 0, GROUNDGOAL_Ground = 1 };
 
-    void Unk7F1BCC7C(TINT a_iUnk) __asm__("fn_7F1BCC7C");
-    TBOOL Unk7F1BD1FC(const TVector4 &a_rUnk, void *a_pUnk, TINT a_iUnk,
-                      TFLOAT a_fUnk) __asm__("fn_7F1BD1FC");
+    struct BuildPathState {
+        TVector4 m_vStart;
+        TVector4 m_vGoal;
+    };
 
-    TUINT8 m_aUnk18[0xE8 - 0x18]; // 0x18..0xE7
-    TFLOAT m_fUnkE8;              // 0xE8
-    TUINT8 m_aUnkEC[0x110 - 0xEC]; // 0xEC..0x10F
+    AAINavigator();
+    virtual ~AAINavigator();
+    virtual void Unk8(); // ResetComponent
+    virtual void Unk9(TFLOAT a_fDeltaTime); // Tick
+
+    void Unk7F1BCC74();
+    void Unk7F1BCC78();
+
+    void Unk7F1BCC7C(TBOOL a_bStopMotor);
+    TBOOL GetEndGoal(TVector4 &a_rvOutGoal);
+    TINT GetNumWaypointsLeft() const;
+    TBOOL IsNearEndGoal(TFLOAT a_fDistance);
+    TBOOL FaceDirection(const TVector4 &a_rvFacing);
+    TBOOL DestinationValid(const TVector4 &a_rvGoal, TVector4 *a_pOutNodePosition);
+    TBOOL BuildPathLocal(BuildPathState &a_rState, TUnk7F1B498C *a_pGoalNode,
+                         void *a_pUnk, const TVector4 *a_pFacing, TFLOAT a_fRadius);
+    TBOOL BuildPathNetwork(BuildPathState &a_rState, TUnk7F1B498C *a_pStartNode,
+                           TUnk7F1B498C *a_pGoalNode, const TVector4 *a_pFacing);
+    TBOOL Unk7F1BD1FC(const TVector4 &a_rvGoal, void *a_pUnk,
+                      const TVector4 *a_pFacing, TFLOAT a_fDeltaTime);
+
+    static AConsoleVar cvShowWaypoints;
+    static AConsoleVar cvShowSteering;
+    static AConsoleVar cvOptimisePath;
+    static AConsoleVar cvShowGoal;
+
+private:
+    void SetGoalWaypoint(AAIWaypoint *a_pWaypoint, const TVector4 *a_pFacing);
+    void OnReachedGoal();
+    TBOOL AttemptSteer(TFLOAT a_fDeltaTime);
+    void CheckProgress();
+    TFLOAT UnkStripped1(TFLOAT a_fValue) TSTRIPPED;
+
+    STATE m_eState;                    // 0x18
+    AAIWaypoint *m_pCurrentWaypoint;    // 0x1C
+    TUnk7F1B498C *m_pCurrentLink;       // 0x20
+    TUINT8 m_aUnk24[0xC];               // 0x24..0x2F
+    AIMoveGoal_t m_CurrentGoal;         // 0x30
+    AIMoveGoal_t m_SteerGoal;           // 0x60
+    RESULT m_eResult;                   // 0x90
+    AAIPathFinder *m_pPathFinder;       // 0x94
+    AAIPath *m_pPath;                   // 0x98
+    AGndMotorComponent *m_pMotor;       // 0x9C
+    TFLOAT m_fUnkA0;                    // 0xA0
+    TUINT8 m_aUnkA4[0x3C];              // 0xA4..0xDF
+    TFLOAT m_fSteerEndTime;             // 0xE0
+    TFLOAT m_fUnkE4;                    // 0xE4
+public:
+    TUINT8 m_uiFlags;                   // 0xE8
+    TUINT8 m_aUnkE9[0x7];               // 0xE9..0xEF
+private:
+    TVector4 m_vLastPosition;           // 0xF0
+    TFLOAT m_fStuckTime;                // 0x100
+    TUINT8 m_aUnk104[0xC];              // 0x104..0x10F
 };
+
+// The original linker removed this inline member but kept its constants.
+inline TFLOAT AAINavigator::UnkStripped1(TFLOAT a_fValue)
+{
+    if (a_fValue > 0.0f)
+        return a_fValue;
+    return -1.0f;
+}
 
 #endif

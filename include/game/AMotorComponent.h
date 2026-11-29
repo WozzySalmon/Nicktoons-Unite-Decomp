@@ -2,6 +2,7 @@
 #define GAME_AMOTORCOMPONENT_H
 
 #include "game/ANavigatingComponent.h"
+#include "game/AIMoveGoal.h"
 #include "toshi/TVector2.h"
 #include "toshi/TVector4.h"
 
@@ -23,7 +24,7 @@ public:
     virtual TFLOAT Unk12() = 0;
     virtual void Unk13(TFLOAT a_fUnk) = 0;
     virtual TINT Unk14(TFLOAT a_fUnk, void *a_pUnk) = 0;
-    virtual TBOOL Unk15() = 0;
+    virtual TBOOL Unk15(TFLOAT a_fUnk = 0.0f) = 0;
     virtual TBOOL Unk16() = 0;
     virtual void Unk17(TVector4 &a_rOut) = 0;
     virtual void Unk18(const TVector4 &a_rVec) = 0;
@@ -36,7 +37,7 @@ public:
     virtual void Unk25(const TVector4 &a_rVec) = 0;
     virtual void Unk26() = 0;
     // AGndMotorComponent's reads only the second and third arguments.
-    virtual TINT Unk27(TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk) = 0;
+    virtual TINT Unk27(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType) = 0;
     virtual void Unk7F0BB14C(const TVector2 &a_rVec) __asm__("fn_7F0BB14C");
     virtual void Unk7F0BB150(TINT a_iUnk) __asm__("fn_7F0BB150");
     virtual void Unk7F0BB154(const TVector4 &a_rVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F0BB154");
