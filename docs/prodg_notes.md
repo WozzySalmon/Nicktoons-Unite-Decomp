@@ -2436,3 +2436,34 @@ overlay set through `fn_7F011158`). Found:
   AAISchedule. `APlayerSchedule.h` now derives from it and declares only its
   overrides; AJimmySchedule's slot 16 is `Unk7F1C0EC0` (was `Unk16`) and it
   lost its stale padding (it adds no data). The two stubs use the headers.
+- `game/APropTriggerReverb.cpp` (was `game/Unk7F154964.cpp`) is linked. It is
+  APropTrigger with no extra data: an inline virtual destructor, one override
+  of APropTrigger's function in two vtable slots (it only calls the parent's),
+  and two empty overrides. `include/game/APropTrigger.h` is a placeholder for
+  the still undecompiled parent; it derives from the shared `ANTWorldEntity`
+  and `TUnk7F13ED24`, not from a flat copy of their slots.
+  - `tools/vtdiff.py lbl_800824B8 ...` gives seven differing slots plus new
+    slot 72 against `lbl_80054DD8` (71 slots), against 20 differences with
+    `ANTWorldEntityAnimated`, 36 with `ANTCharEntity` and 44 with `AEnemy`.
+    So `APropTrigger : public ANTWorldEntity`, declaring only those seven
+    overrides (under `ANTWorldEntity.h`'s names) and `Unk7F153FCC` as a new
+    slot. Its data is `m_aUnkD8[0x28]` after the second base, to 0x100 bytes.
+  - APropTrigger has three vtable pointers in a 0x100-byte object: the primary
+    one at 0x14 (ANTWorldEntity's, 72 slots), TObject's at 0x18 and a two-slot
+    one at 0xD4. The last one's entries are -0xD0 (not -0xD4): its base begins
+    at 0xD0, with four bytes of data before its vtable pointer. Leaving any
+    of the seven overrides or the new slot out shifts TObject's vtable and
+    breaks the constructor's data.
+  - The later base is the shared `TUnk7F13ED24` (its constructor
+    `fn_7F13ED24` is called from `fn_7F153A10`), whose 8-byte layout replaces
+    the earlier placeholder. Its slot 2 and ANTWorldEntity's slot 34 share
+    the name `Unk7F0828CC`, so one override (`fn_7F153DFC` in the parent,
+    `fn_7F154A98` here) fills both tables. Changing the base renamed the
+    compound vtable to `_vt.18APropTriggerReverb.12TUnk7F13ED24`.
+  - The empty overrides must be defined after the forwarding one, in the
+    order of their addresses: GCC emits them in source order, and the linker
+    keeps that order, so defining `fn_7F154AB8` first put it at `fn_7F154A98`'s
+    address and failed the byte check.
+  - `TRenderName.h` supplies the two strings after `bad_alloc`; all three
+    vtables then start at the original offsets. The destructor calls
+    `_._12APropTrigger`, renamed from `fn_7F153AD4` with `tools/rename.py`.
