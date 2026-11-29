@@ -4613,3 +4613,44 @@ vtable, and a TPString8Static holds "L13_CS2".
   - All unit-local functions are declared without `__asm__` labels and renamed in `link.json`/`symbols.txt` to their ProDG mangled names (`__15AProjectileDrip`, `_._15AProjectileDrip`, `Unk03__15AProjectileDripf`, `Unk05__15AProjectileDripRC8TVector4T1`, `Unk7F17F828__15AProjectileDripiP9AParticleiff`, `Unk06__15AProjectileDrip`, `Unk07__15AProjectileDrip`).
   - New placeholders: `TUnk801958E8` (OPCODE collision world, `fn_7F063540`, `fn_7F0649E0/4/F4`, `fn_7F067D3C`) and `TUnk80195D60` (water effects, `fn_7F1E1590`), both still the original's code. `ASoundManager::Unk7F03CE84` takes a `TVector3`: the drip passes `m_vUnk10.AsVector3()` (OpenBarnyard's accessor, added to `include/toshi/TVector4.h`).
   - The original's third `.rodata` float at 0x8008B55C is another -1.0f that no retained code reads; a TSTRIPPED stand-in emits it in the wrong order, so it is left out.
+- `game/APropTriggerAnimation.cpp` (was `game/Unk7F1541D4.cpp`) is linked. It is a Toshi
+  runtime class with 0x130-byte objects (parent `APropTrigger`, version 0,
+  alignment 16). Its 0x100 member is a `TPString8` animation name; 0x104 is
+  the speed (default 1.0f), 0x108/0x10C are properties named "Loop" and
+  "TriggerOnce" in the original's strings, 0x118 is "Delay", and 0x114/0x11C
+  are countdowns; 0x120 is a state (1 = waiting for the animation).
+  - Slot 11 counts down 0x114 and, once 0x11C is counting, calls slot 83 of
+    the first entity in the trigger list (`Unk7F13DC64`, a virtual of
+    `AWorldPropAnimated`, with the pooled name, the speed and the "Loop" flag). It
+    then calls APropTrigger's slot 11. Slot 34 reads the five named
+    properties through `TUnk7F069E78`'s address-named getters. Slot 32 checks
+    the list's first entity is an `AWorldPropAnimated`, then slot 72 (`Unk7F153FCC`, with slot 32's object) and the
+    timeouts before starting the animation.
+  - `TRenderName.h` supplies the two strings after `bad_alloc`; the original's
+    constants for the two float tests are **0.0f** at 0x800827AC and
+    0x800827E4, not 1.0f/0.5f (the symbols say `data:float` but the bytes are
+    zero). Function order in the source matters: slot 34's strings are written
+    before slot 32's constant, as in the code order.
+  - Slot 32's original code copies its incoming r4 into r28 and passes it to
+    slot 72. `fn_7F153FCC` does read r4, and `APropTrigger`'s own slot 32 does
+    the same, but `APropTriggerEndLevel`'s override calls slot 72 with no
+    argument (r4 untouched). Declaring either virtual with an argument gives
+    our function the right `stmw r28`, `mr r28,r4` and `mr r4,r28` (only two
+    vtable-offset instructions then differ), but adds a vtable slot and/or
+    emits `crclr` in the already-linked APropTriggerEndLevel, breaking its OK
+    check. Declaring slot 72 variadic also adds `crclr` there. So the shared
+    declarations were left as they were and this function is left at its
+    closest version (57 vs 59 instructions, 55 differ); the other twelve
+    functions and the static initialiser verify.
+  - Added to `include/game/TUnk7F069E78.h`: `Unk7F069C10`, `Unk7F069E98` and
+    `Unk7F06A0D4` under their original names (float/int/pooled-string property
+    getters). Changed `AWorldPropAnimated`'s slot 83 to its real three-argument
+    `TFLOAT` signature; the class that calls it needed it.
+  - `link.json` also renames `fn_7F154388` and `fn_7F15444C` to the compiled
+    overrides' mangled names (`Unk7F082B5C__21APropTriggerAnimationf` and
+    `Unk7F0828CC__21APropTriggerAnimationP12TUnk7F069E78`), as the checker
+    paired them. After rerunning `link_unit.py`, all thirteen functions pair
+    by name in `symbols.txt`; `check_link.py` reports 169 linked units and 0
+    missing names. The two `_GLOBAL_` wrappers still show UNVERIFIED in fncmp
+    because their call to the `scope:local` static initialiser cannot be
+    checked there.

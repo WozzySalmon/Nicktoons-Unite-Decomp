@@ -32,7 +32,10 @@ public:
 
     virtual void Unk7F13D4A4() __asm__("fn_7F13D4A4"); // slot 81
     virtual void Unk7F13E2B8() __asm__("fn_7F13E2B8"); // slot 82
-    virtual void Unk7F13DC64() __asm__("fn_7F13DC64"); // slot 83
+    // Plays an animation: APropTriggerAnimation's slot 11 passes its
+    // "AnimationName", "Speed" and "Loop" properties and stores the duration
+    // this returns.
+    virtual TFLOAT Unk7F13DC64(const class TPString8 &a_rName, TFLOAT a_fSpeed, TBOOL a_bLoop) __asm__("fn_7F13DC64"); // slot 83
 
     TUINT8 m_aUnk158[0x170 - 0x158]; // 0x158..0x16F
 };
