@@ -48,8 +48,12 @@ class AModelInstance : public AModelInstanceRefCount, public AModelInstancePad, 
 public:
     // Stores its float on the model and sets a bit in its flags (fn_7F05C5A0).
     void Unk7F05C5A0(TFLOAT a_fUnk) __asm__("fn_7F05C5A0");
+    // Writes the world transform from a matrix (fn_7F05BBDC).
     // Writes the world transform (the name and arguments are unknown).
     void Unk7F05BDBC(TMatrix44 &a_rMatrix) __asm__("fn_7F05BDBC");
+    // Writes the model's transform into the argument; the vortex's helper
+    // calls it with just the model, leaving the caller's r4 in place.
+    void Unk7F05BF24() __asm__("fn_7F05BF24");
     // Sets the model's transform from a matrix (AProjectileGhostRageVortex).
     // Finds a bone by name (its index, or -1).
     TINT Unk7F05C16C(const TString8 &a_rName) __asm__("fn_7F05C16C");

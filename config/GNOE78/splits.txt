@@ -1822,10 +1822,12 @@ game/Unk7F17845C.cpp:
 	.ctors      start:0x7F314DE8 end:0x7F314DEC
 	.dtors      start:0x7F3156C8 end:0x7F3156CC
 
-game/Unk7F17985C.cpp:
+game/AProjectileAirBlastVortex.cpp:
 	.vmtext     start:0x7F17985C end:0x7F17A2F4
 	.ctors      start:0x7F314DEC end:0x7F314DF0
 	.dtors      start:0x7F3156CC end:0x7F3156D0
+	.rodata     start:0x8008AE58 end:0x8008AFB8
+	.bss        start:0x8012B750 end:0x8012B780
 
 game/Unk7F17A2F4.cpp:
 	.vmtext     start:0x7F17A2F4 end:0x7F17AE9C

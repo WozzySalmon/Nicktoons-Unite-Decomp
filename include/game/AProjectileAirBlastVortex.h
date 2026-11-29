@@ -1,0 +1,44 @@
+#ifndef GAME_APROJECTILEAIRBLASTVORTEX_H
+#define GAME_APROJECTILEAIRBLASTVORTEX_H
+
+#include "toshi/TMatrix44.h"
+#include "toshi/TRef.h"
+#include "toshi/TVector4.h"
+#include "game/AAnimationBreakpointParticles.h"
+#include "game/AModelInstance.h"
+#include "game/AProjectile.h"
+#include "game/AWeaponWaterSprayImpl.h"
+#include "game/TUnk7F05EF50.h"
+#include "game/TUnk7F1E2298.h"
+#include "game/TUnk7F1E4F50.h"
+#include "game/TUnk7F1E50DC.h"
+
+// A 0x170-byte projectile that follows the player around in a vortex: two
+// models (the "fx_vortexblowerpart01"/"02" strings), two keyframed values, a
+// small simulation object, a transform and the particle effect it drives.
+// The code is in src/game/AProjectileAirBlastVortex.cpp. The virtual slots
+// come from AProjectile's vtable; slot 11 is this class's own.
+class AProjectileAirBlastVortex : public AProjectile {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileAirBlastVortex();
+    virtual ~AProjectileAirBlastVortex();
+
+    virtual void Unk03(TFLOAT a_fDeltaTime);
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk11(const TMatrix44 &a_rcTransform);
+
+    TRef<AModelInstance> m_aModels[2]; // 0x40
+    TUnk7F1E4F50 m_oUnk48;             // 0x48
+    TUnk7F1E50DC m_oUnk8C;             // 0x8C
+    TUnk7F1E2298 m_oUnkD0;             // 0xD0
+    TUINT8 m_aUnk114[0xC];             // 0x114
+    TMatrix44 m_matUnk120;             // 0x120
+    TUnk7F22CE88Obj *m_pUnk160;        // 0x160: the particle effect
+    TINT m_iUnk164;                    // 0x164: its sound
+    TUINT8 m_aUnk168[0x8];             // 0x168
+};
+
+#endif

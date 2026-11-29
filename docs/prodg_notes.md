@@ -6032,3 +6032,36 @@ behaviour for a target and pushes a sequence near it on task 0x1B.
   makes the `subi` precede the vptr load; `if (!(time <= 0.67f))` gives the
   original `cror`/`bso`. A `TSTRIPPED` stand-in emits the second -1.0f
   between 0.67f and the vtable.
+- `game/AProjectileAirBlastVortex.cpp` (was `game/Unk7F17985C.cpp`) has its real
+  source but stays NonMatching after the rebase onto main's shared headers:
+  the constructor (169 vs 171 insns, 108 differ), destructor (78 vs 95, 92),
+  slot 11 (95 vs 95, 2) and slot 4 (153 vs 162, 155) keep ProDG's register
+  allocation instead of the original's. Nine of fifteen functions are VERIFIED
+  and the `.rodata` layout (the stripped `""`, "[ERROR]" and HAL strings, ten
+  floats, the 11-slot vtable, the class name) is byte identical; the unit is
+  linked as NonMatching so the original code is used and both `OK`s pass.
+  The class is an AProjectile with two counted `fx_vortexblowerpart0[12]`
+  models, two keyframe objects, a small simulation object, a transform and a
+  particle effect with a looping sound. Slot 11 is its own (a `TMatrix44`
+  transform), shared with AProjectileGhostRageVortex's vtable.
+  After the rebase: main's `AProjectile(TINT)` constructor, `AModelInstance`
+  vtable base, `AModelInstancePad::m_vUnk20` and `TUnk7F22CF48Obj::m_vUnk10`
+  are used as they are. Only the members/functions main lacked were added:
+  `Unk7F05BBDC`, `Unk7F05BF24`, `TUnk7F22CF48Obj::m_vUnk20`,
+  `TUnk7F22CF48Holder::m_vUnk90`; `Unk7F05BDBC` keeps main's non-const
+  `TMatrix44 &` and is only called with slot 4's non-const local matrix;
+  slot 11 calls the added `Unk7F05BBDC(const TMatrix44 &)` instead.
+  The other shared changes are a `TINT` return for `ASoundManager::Unk7F03CE84`
+  (this unit stores its result), the `TUnk8019599CInner` floats at 0x54..0x64
+  and `TMatrix44::Unk7F293658`.
+  The two helper objects are `TUnk7F1E50DC` (0x44 bytes, constructor
+  fn_7F1E50DC) and `TUnk7F1E2298` (0x44 bytes, constructor fn_7F1E2298); both
+  are named after their constructors' addresses. What still blocks a match is
+  `TRef<AModelInstance>`'s release sequence (the original has a second null
+  check and a virtual call through the vtable's this-adjustment, ProDG 3.7
+  merges them), and one extra live pointer in slot 4 (the original rereads the
+  position vector from the stack instead of keeping it in r23). Tried: several
+  member-initialiser/body orders for the two helper constructors, named locals
+  for the model array and the keyframe objects, two TString8 scopes, loading
+  the model manager before each string, direct `Add`/component-wise/`operator+`
+  position updates, and ProDG 3.5/3.5b140/3.7/3.8.1/3.9.3 for the first draft.

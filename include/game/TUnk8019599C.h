@@ -23,7 +23,11 @@ public:
     TFLOAT m_fUnk2C;       // 0x2C
     TFLOAT m_fUnk30;       // 0x30
     TFLOAT m_fUnk34;       // 0x34
-    TUINT8 m_aUnk38[0x30]; // 0x38
+    TUINT8 m_aUnk38[0x1C]; // 0x38..0x53
+    TFLOAT m_afUnk54[2];   // 0x54: the vortex models' rotation speeds
+    TFLOAT m_fUnk5C;       // 0x5C: bounds the vortex's first keyframed value
+    TFLOAT m_fUnk60;       // 0x60
+    TFLOAT m_fUnk64;       // 0x64: subtracted from the vortex effect's y
     TFLOAT m_fUnk68;       // 0x68
     TUINT8 m_aUnk6C[0x8];  // 0x6C..0x73
     TFLOAT m_fUnk74;       // 0x74: AProjectilePocketPoofer divides its time step by this

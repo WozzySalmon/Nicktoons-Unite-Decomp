@@ -51,6 +51,9 @@ public:
     // a_rOut = this * a_rcVector (a TVector4, with a translation column).
     static void Unk7F293550(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector)
         __asm__("fn_7F293550");
+    // a_rOut = a_rcMatrix * a_rcVector, including the translation row.
+    static void Unk7F293658(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector)
+        __asm__("fn_7F293658");
 
     // Rotations about one axis and a scale (OpenBarnyard's; the names come
     // from TTransformObject's Euler mode, which calls them in its axis order).
