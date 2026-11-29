@@ -1,0 +1,29 @@
+#ifndef GAME_TUNK7F14A874_H
+#define GAME_TUNK7F14A874_H
+
+#include "toshi/Defines.h"
+
+class ANTWorldEntity;
+
+// The nine counts are another unit's .rodata table (see notes.md).
+extern const TINT lbl_8007FB74[9];
+
+// The singleton at lbl_80195BD0: it owns the array of the six pickups a
+// power pickup can turn into. The functions that build and use it are static
+// functions in game/APickupUnlimitedPower.cpp; those the code cannot name
+// keep their addresses.
+class TUnk7F14A874 {
+public:
+    TUnk7F14A874();
+    void Unk7F14A88C(TINT a_iUnk);
+    void Unk7F14A8BC();
+    void Unk7F14A9E8();
+    ANTWorldEntity *Unk7F14AA28(TINT a_iUnk);
+    TUINT8 m_aUnk00[0x4];        // 0x0
+    ANTWorldEntity **m_apPickups; // 0x4
+    TINT m_iCount;                // 0x8
+
+    static TUnk7F14A874 *ms_pSingleton __asm__("lbl_80195BD0");
+};
+
+#endif

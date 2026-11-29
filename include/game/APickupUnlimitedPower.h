@@ -1,0 +1,41 @@
+#ifndef GAME_APICKUPUNLIMITEDPOWER_H
+#define GAME_APICKUPUNLIMITEDPOWER_H
+
+#include "game/APickupMega.h"
+#include "game/AModelInstance.h"
+#include "game/AAnimatableObject.h"
+#include "game/AAnimationBreakpointParticles.h"
+#include "game/TUnk7F14934C.h"
+#include "game/AWeaponWaterSprayImpl.h"
+
+// A 0x340-byte mega pickup that turns into any of six small pickups. Its
+// three 0x18-byte helpers describe the small pickups' effects. The code is
+// in src/game/APickupUnlimitedPower.cpp.
+class APickupUnlimitedPower : public APickupMega {
+    TDECLARE_CLASS();
+
+public:
+    APickupUnlimitedPower();
+    virtual ~APickupUnlimitedPower();
+
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime);
+    virtual void Unk7F084118(const TVector4 &a_rcPosition);
+    virtual void Unk7F082814(TBOOL a_bOn);
+    virtual void Unk7F083C50();
+    virtual void Unk7F1428AC();
+    virtual TINT Unk73(); // slot 73, pure in APickup2
+    virtual void Unk7F142384();
+    virtual void Unk7F1423E4();
+    virtual void Unk7F142E48(TINT a_iUnk); // slot 79
+
+    TUnk7F14934C m_aHelpers[3];       // 0x2E0..0x327
+    TINT m_aiBones[3];                // 0x328..0x333
+    TUnk7F22CF48Obj *m_apEffects[2];  // 0x334..0x33B
+    TUINT8 m_aUnk33C[0x340 - 0x33C];  // 0x33C..0x33F
+};
+
+// Inline in the original: emitted after the static initialiser.
+inline APickupUnlimitedPower::~APickupUnlimitedPower() {}
+inline TINT APickupUnlimitedPower::Unk73() { return -1; }
+
+#endif

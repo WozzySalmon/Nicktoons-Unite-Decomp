@@ -2,6 +2,7 @@
 #define GAME_APICKUPMEGA_H
 
 #include "game/APickupSphere.h"
+#include "game/AAnimatableObject.h"
 #include "toshi/TString8.h"
 #include "toshi/TVector4.h"
 
@@ -31,7 +32,8 @@ public:
     virtual void Unk7F1423E4() __asm__("fn_7F146018"); // slot 78
     virtual void Unk7F142E48(TINT a_iUnk) __asm__("fn_7F1462AC"); // slot 79
 
-    TUINT8 m_aUnk240[0x2E0 - 0x240]; // 0x240..0x2DF
+    AAnimatableObject m_oUnk240;            // 0x240..0x27F, counted model at +0x3C
+    TUINT8 m_aUnk280[0x2E0 - 0x280]; // 0x280..0x2DF
 };
 
 #endif
