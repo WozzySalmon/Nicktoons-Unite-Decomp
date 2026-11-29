@@ -77,7 +77,10 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    `.data` and `.bss` ranges in `splits.txt` (split any `symbols.txt` label that
    crosses a range end), then `ninja` must still print both `OK`s, and
    `tools/check_link.py` must find no missing names (Bustin' Out's notes say SN's
-   linker resolves a missing symbol to 0 without an error). Linked units are marked `Matching` in `configure.py`.
+   linker resolves a missing symbol to 0 without an error). `tools/link_unit.py
+   LINK.json` makes these edits (unit rename, ranges, label splits, symbol
+   renames, configure.py) from a small JSON file and refuses ranges that
+   overlap another unit's; its docstring has the format. Linked units are marked `Matching` in `configure.py`.
    - A unit with no global symbol gets a random `_GLOBAL_.I` name
      (`_GLOBAL_.I.src_game_Unk7F2847A4.cppTf8paa`), so leave that one as `fn_`.
    - Most units' `.rodata` starts with a `"bad_alloc"` string: GCC's `<new>`
