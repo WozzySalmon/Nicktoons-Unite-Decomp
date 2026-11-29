@@ -34,10 +34,13 @@ public:
 // The GUI system is ALetterBoxHudElement.h's TUnk801956D8.
 
 // The string manager (AApplication.cpp's TUnk7F05A498).
+class TUnk7F05A510;
 class TUnk7F05A498 {
 public:
     TINT Unk7F05A5E4(const TCHAR *a_szName) __asm__("fn_7F05A5E4");
     void Unk7F05A778(TINT a_iUnk) __asm__("fn_7F05A778");
+    // Looks a name up in its tables (fn_7F05A510), used by AGUITextureFactory.
+    TUnk7F05A510 *Unk7F05A510(const TCHAR *a_szName) __asm__("fn_7F05A510");
 
     static TUnk7F05A498 *ms_pSingleton __asm__("lbl_80195874");
 };
