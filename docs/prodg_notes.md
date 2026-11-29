@@ -5324,3 +5324,31 @@ vtable, and a TPString8Static holds "L13_CS2".
   `OK`s and `check_link.py` reports 0 missing names. The five functions of
   this unit no longer have address labels: `tools/link_unit.py` renamed their
   original symbols to their compiled mangled names.
+`game/AFxTorch.cpp` (was `game/Unk7F122D24.cpp`) has its real source but stays
+NonMatching: the destructor and slot 34 (`Unk7F0828CC`) differ because the
+counted model is a `TRef<AModelInstance>`. Its release compiles with an extra
+`addi r3,r3,0xb8` before the virtual delete call and without the original's
+pseudo-increment of the null pointer, a known open problem in AModelInstance's
+class layout; the original code used a manually counted pointer here. Do not
+work around it with a view class. Slot 19 now matches again because the shared
+declaration has `TBOOL a_bOn`.
+
+AFxTorch is a 0xF0-byte ANTWorldEntity that reads "FireType", "SmokeType",
+"AABBDimensions", "StartOn", "SmokeOffset", "GlowSize", "GlowOffset" and
+"GlowModel" in slot 34, starts/stops fire and smoke particle effects in slot 19,
+and plays a positional fire sound when the player is within 20 units (slot 11).
+
+Findings worth keeping:
+- Its vtable has two groups: the primary `lbl_80073BC8` (0x248 bytes, all
+  ANTWorldEntity slots) and the secondary TObject vtable `lbl_80073E10`.
+- The pooled strings are plain `TPString8` members; their implicit destructors
+  run between the destructor body and the TRef member's destructor, in the
+  same order as the original. There is no hand-written reference counting.
+- `AModelInstance.h` only needs `extern TMatrix44 lbl_8012EE10` added; the
+  current main already declares `m_vUnk20`, `Unk7F05BEC0` and `Unk7F05D8B4`.
+  `ASoundManager::Unk7F03CE84` returns the sound handle, and
+  `TUnk80195670`'s position is at 0x40; both changes are needed by slot 11.
+- The frame is 0x48 bytes; the glow's first vector shares the 0x20 slot with a
+  local buffer, which keeps the two float locals at 0x30/0x34. The second
+  vector's component stores are scheduled in a different order than the
+  original, which adds to slot 34's differences.

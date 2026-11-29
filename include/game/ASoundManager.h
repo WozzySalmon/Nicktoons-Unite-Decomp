@@ -11,7 +11,8 @@
 class ASoundManager {
 public:
     TINT Unk7F03CA00(const TPString8 &a_rName) __asm__("fn_7F03CA00");
-    void Unk7F03CE84(TINT a_iSound, const TVector3 &a_rcPosition, TFLOAT a_fVolume) __asm__("fn_7F03CE84");
+    // Returns the sound handle, or -1 (AFxTorch stores the result).
+    TINT Unk7F03CE84(TINT a_iSound, const TVector3 &a_rcPosition, TFLOAT a_fVolume) __asm__("fn_7F03CE84");
     TINT Unk7F03CEBC(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fDistanceSq) __asm__("fn_7F03CEBC");
     void Unk7F03D078(TINT a_iSound) __asm__("fn_7F03D078");
 

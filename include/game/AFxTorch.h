@@ -1,0 +1,47 @@
+#ifndef GAME_AFXTORCH_H
+#define GAME_AFXTORCH_H
+
+#include "game/AAnimationBreakpointParticles.h"
+#include "game/AModelInstance.h"
+#include "game/ANTWorldEntity.h"
+#include "toshi/TPString8.h"
+#include "toshi/TRef.h"
+
+class TUnk7F069E78;
+
+// A world entity (0xF0 bytes, alignment 16) that makes a flame and a smoke
+// particle effect at its position while it is switched on, and plays a
+// positional fire sound. The property names below are the strings its slot 34
+// reads; the members without a name are addressed by offset.
+class AFxTorch : public ANTWorldEntity {
+    TDECLARE_CLASS();
+
+public:
+    AFxTorch();
+    virtual ~AFxTorch();
+
+    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
+    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F082814(TBOOL a_bOn); // slot 19
+    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void Unk7F083C50(); // slot 22
+    virtual TINT Unk7F084614(); // slot 17
+
+    // Helpers in this unit; their names are their addresses in the original.
+    void Unk7F1233C8();
+    void Unk7F123498();
+    void Unk7F1235A0(TINT a_iOn);
+
+    TRef<AModelInstance> m_pModel;  // 0xD0, "GlowModel", counted pointer
+    void *m_pFireEffect;            // 0xD4, "FireType"
+    void *m_pSmokeEffect;           // 0xD8, "SmokeType"
+    TPString8 m_strFireType;        // 0xDC, "FireType"
+    TPString8 m_strSmokeType;       // 0xE0, "SmokeType"
+    TINT m_iStartOn;                // 0xE4, "StartOn"
+    TFLOAT m_fSmokeOffset;          // 0xE8, "SmokeOffset"
+    TINT m_iSound;                  // 0xEC
+};
+
+#endif
