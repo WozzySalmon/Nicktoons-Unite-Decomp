@@ -22,6 +22,17 @@ public:
     }
     ~TRef() { Destroy(); }
 
+    TRef &operator=(const TRef &a_rOther)
+    {
+        T *pOther = a_rOther.m_pPtr;
+        if (m_pPtr != pOther) {
+            Destroy();
+            m_pPtr = pOther;
+            Increment();
+        }
+        return *this;
+    }
+
     T *Get() const { return m_pPtr; }
     operator T *() const { return m_pPtr; }
     T *operator->() const { return m_pPtr; }

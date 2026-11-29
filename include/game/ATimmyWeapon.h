@@ -1,0 +1,102 @@
+#ifndef GAME_ATIMMYWEAPON_H
+#define GAME_ATIMMYWEAPON_H
+
+#include "game/AWeapon.h"
+#include "toshi/T2Allocator.h"
+#include "toshi/TRef.h"
+#include "toshi/TRefCounted.h"
+#include "toshi/TVector4.h"
+
+class TPString8;
+
+// The object whose pointer is lbl_80195678 (as in AApplication.h, named
+// after its singleton pointer). The four functions are the string-table
+// calls made by the powerup helpers; their argument types are the ones
+// their code reads.
+class TUnk80195678 {
+public:
+    void *Unk7F021938(TPString8 *a_pString) __asm__("fn_7F021938");
+    void *Unk7F021524(const TCHAR *a_szName, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F021524");
+    void *Unk7F02149C(void *a_pFound, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F02149C");
+    void Unk7F0218E8(void *a_pObj) __asm__("fn_7F0218E8");
+};
+
+// The counted object at the powerup data's 0x28: its TObject base is at 4
+// (the count comes first), so Delete is reached through the second base.
+class TUnk7F18B048 : public TRefCounted, public TObject {
+public:
+    virtual ~TUnk7F18B048() {}
+    void Unk7F023B34(class TUnk7F022F6C *a_pObj) __asm__("fn_7F023B34");
+};
+// The counted object at 0x3C: the count is at 0 and its vtable follows
+// 0xB4 bytes of data. Delete is the ordinary deleting destructor.
+class TUnk7F18B0A0 : public TRefCounted {
+public:
+    TINT m_aUnk04[0xB4 / 4];
+    virtual ~TUnk7F18B0A0() {}
+    void Delete() { delete this; }
+};
+
+// The object fn_7F05BBAC reads through (its result has a table at 0x3C).
+class TUnk7F05BBAC {
+public:
+    TINT m_aUnk[0x40 / 4];
+};
+
+// The "PowerupData" symbol's object (the result of fn_7F18AF44).
+class TUnk7F18AF44 {
+public:
+    TINT m_aUnk[0x28 / 4];
+    TRef<TUnk7F18B048> m_oUnk28;
+    TINT m_aUnk2C[(0x3C - 0x2C) / 4];
+    TRef<TUnk7F18B0A0> m_oUnk3C;
+
+    TUnk7F05BBAC *Unk7F05BBAC() __asm__("fn_7F05BBAC");
+};
+
+// The 0x14-byte structure fn_7F023748 fills: four floats and a word after
+// them. The powerup maker sets the fourth float and the trailing word.
+class TUnk7F023748 {
+public:
+    void Initialise() __asm__("fn_7F023748");
+    TVector4 m_oVec; // 0x0
+    TINT m_iUnk10;   // 0x10
+};
+
+// The 0x48-byte object built by fn_7F022F6C (its constructor takes an
+// allocator) and filled by fn_7F02322C.
+class TUnk7F022F6C {
+public:
+    TUnk7F022F6C(T2Allocator *a_pAllocator) __asm__("fn_7F022F6C");
+    void Unk7F02322C(TPString8 *a_pString, TUnk7F05BBAC *a_pObj, const TUnk7F023748 &a_rVec) __asm__("fn_7F02322C");
+    TINT m_aUnk[0x48 / 4];
+};
+
+// Timmy's weapon (0x10 bytes, no data of its own): the base of the other
+// Timmy weapons, such as AWeaponFreezeRay. Its unit also holds the loading
+// of the game's "PowerupData" symbol and the helpers that make powerups.
+class ATimmyWeapon : public AWeapon {
+    TDECLARE_CLASS();
+
+public:
+    virtual ~ATimmyWeapon() {}
+
+    void *Unk7F18AF44(TPString8 *a_pString) __asm__("fn_7F18AF44");
+    void Unk7F18AFC4(void *a_pObj) __asm__("fn_7F18AFC4");
+    void Unk7F18AFF0(TUnk7F18AF44 *a_pData, TPString8 *a_pName, TBOOL a_bFlag) __asm__("fn_7F18AFF0");
+
+    // AWeapon::Unk7F18B490 overridden with an empty body.
+    virtual void Unk7F18B490(TBOOL a_bUnk) __asm__("fn_7F18B264");
+
+    virtual void *Unk60() __asm__("fn_7F18B254");
+    virtual void Unk64(void *a_pUnk) __asm__("fn_7F18B25C");
+    virtual void Unk68() __asm__("fn_7F18B268");
+    virtual TINT Unk6C() __asm__("fn_7F18B26C");
+    virtual void Unk70() __asm__("fn_7F18B274");
+    virtual TVector4 Unk74() __asm__("fn_7F18B278");
+};
+
+void Unk7F18ADD0(const TCHAR *a_szFile) __asm__("fn_7F18ADD0");
+void Unk7F18AE60() __asm__("fn_7F18AE60");
+
+#endif

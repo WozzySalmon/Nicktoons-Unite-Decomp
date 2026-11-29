@@ -1732,10 +1732,12 @@ game/Unk7F18A464.cpp:
 	.ctors      start:0x7F314E38 end:0x7F314E3C
 	.dtors      start:0x7F315718 end:0x7F31571C
 
-game/Unk7F18ADD0.cpp:
+game/ATimmyWeapon.cpp:
 	.vmtext     start:0x7F18ADD0 end:0x7F18B300
 	.ctors      start:0x7F314E3C end:0x7F314E40
 	.dtors      start:0x7F31571C end:0x7F315720
+	.rodata     start:0x8008C870 end:0x8008C970
+	.bss        start:0x8012BB10 end:0x8012BB40
 
 game/Unk7F18B300.cpp:
 	.vmtext     start:0x7F18B300 end:0x7F18BB00
