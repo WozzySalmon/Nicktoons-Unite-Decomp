@@ -1,38 +1,126 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class ATeleportBlocker: the TClass object, GetClass, the functions
-// the TClass is built from (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F1AA84C-0x7F1AB218 (was game/Unk7F1AA84C.cpp): ATeleportBlocker
+// (include/game/ATeleportBlocker.h) and the three random helpers before it
+// (include/game/Unk7F1AA84C.h).
+
 #include <new>
-#include "toshi/TObject.h"
+#include "game/Unk7F1AA84C.h"
+#include "game/ATeleportBlocker.h"
+#include "game/ARandom.h"
+#include "game/ACameraCollisionEdge.h"
+#include "game/TUnk7F069E78.h"
 
-class ANTWorldEntity {
-public:
-    static TClass ms_oClass;
-};
+TVector4 &Unk7F1AA84C(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+{
+    TVector4 oVec;
+    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+    oVec = TVector4::VEC_ZERO;
 
-// A base class with 0x18 bytes of data before TObject.
-class TStubBase18 {
-    TUINT8 m_aUnk[0x18];
-};
+    TFLOAT fMin = a_fUnk1 / a_iUnk2;
+    TFLOAT fMax = a_fUnk1 / a_iUnk1;
+    oVec.x = ((fMin - fMax) * pRandom->GetFloat() + fMax) * a_pcBox->x;
 
-class ATeleportBlocker : public TStubBase18, public TObject {
-    TDECLARE_CLASS();
+    fMin = -a_fUnk2 / a_iUnk1;
+    oVec.y = (fMin - -a_fUnk2) * pRandom->GetFloat() + fMin;
 
-public:
-    virtual ~ATeleportBlocker();
+    pRandom->GetFloat();
+    oVec.z = a_pcBox->z;
 
-    ATeleportBlocker() __asm__("fn_7F1AAEF4");
+    a_rOut = oVec;
+    return a_rOut;
+}
 
-    TUINT8 m_aUnk[0xc4];
-};
+TVector4 &Unk7F1AAA8C(TVector4 &a_rOut, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+{
+    TVector4 oVec = TVector4::VEC_ZERO;
+    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+    TFLOAT fMin, fMax;
 
-TClass *ATeleportBlocker::GetClass() const { return &ms_oClass; }
-TObject *ATeleportBlocker::CreateTObject() { return new ATeleportBlocker(); }
-TObject *ATeleportBlocker::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ATeleportBlocker(); }
-void ATeleportBlocker::InitialiseClass() {}
-void ATeleportBlocker::DeinitialiseClass() {}
-TClass ATeleportBlocker::ms_oClass("ATeleportBlocker", &ANTWorldEntity::ms_oClass, ATeleportBlocker::CreateTObject, ATeleportBlocker::CreateTObjectInPlace,
-                       ATeleportBlocker::InitialiseClass, ATeleportBlocker::DeinitialiseClass, 0x0,
-                       sizeof(ATeleportBlocker), 16);
+    if (pRandom->GetInt(2) == 0) {
+        fMin = -a_fUnk1 / a_iUnk1;
+        fMax = -a_fUnk1 / a_iUnk2;
+    } else {
+        fMin = a_fUnk1 / a_iUnk2;
+        fMax = a_fUnk1 / a_iUnk1;
+    }
+    oVec.x = (fMax - fMin) * pRandom->GetFloat() + fMin;
+
+    fMin = -a_fUnk2 / a_iUnk1;
+    fMax = -a_fUnk2;
+    oVec.y = (fMax - fMin) * pRandom->GetFloat() + fMin;
+
+    if (pRandom->GetInt(2) == 0) {
+        fMin = -a_fUnk1 / a_iUnk1;
+        fMax = -a_fUnk1 / a_iUnk2;
+    } else {
+        fMin = a_fUnk1 / a_iUnk2;
+        fMax = a_fUnk1 / a_iUnk1;
+    }
+    oVec.z = (fMax - fMin) * pRandom->GetFloat() + fMin;
+
+    a_rOut = oVec;
+    return a_rOut;
+}
+
+// Stand-in, not code: the 0.0f follows the two helpers' int-to-float
+// constants in the original's .rodata.
+TFLOAT TUnk7F1AA84C::UnkStrippedZero()
+{
+    return 0.0f;
+}
+
+TINT Unk7F1AAE10(TINT a_iMin, TINT a_iMax)
+{
+    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+
+    if (a_iMin == a_iMax)
+        return a_iMin;
+    return pRandom->GetInt(a_iMax - a_iMin) + a_iMin;
+}
+
+TDEFINE_CLASS(ATeleportBlocker, ANTWorldEntity, 0, 16);
+
+ATeleportBlocker::ATeleportBlocker()
+    : m_iUnkD0(1)
+    , m_iUnkD4(0)
+{
+}
+
+ATeleportBlocker::~ATeleportBlocker()
+{
+    delete m_pUnk20;
+}
+
+// Stand-in, not code: the 0.0f follows this file's "bad_alloc" in the
+// original's .rodata, before slot 34's strings.
+TFLOAT ATeleportBlocker::UnkStrippedZero()
+{
+    return 0.0f;
+}
+
+void ATeleportBlocker::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+{
+    ANTWorldEntity::Unk7F0828CC(a_pProperties);
+
+    TVector4 oVec;
+    a_pProperties->Unk7F069D88(oVec, "AABBDimensions");
+    Unk7F082B04(oVec);
+    Unk7F0827A0();
+
+    m_pUnk20 = new TUnk7F068444(this, 0);
+    a_pProperties->Unk7F069E98(m_iUnkD0, "PreventTeleportIntoArea");
+    a_pProperties->Unk7F069E98(m_iUnkD4, "PreventTeleportOutOfArea");
+}
+
+// Stand-in, not code: the -1.0f follows this function's strings in the
+// original's .rodata, before the class's vtables.
+TFLOAT ATeleportBlocker::UnkStrippedNegOne()
+{
+    return -1.0f;
+}
+
+void ATeleportBlocker::Unk7F084654()
+{
+    TVector4 oVec = Unk7F0847A8();
+    m_pUnk20->m_vUnk10 = oVec;
+    m_pUnk20->m_vUnk20 = *Unk7F084640();
+}

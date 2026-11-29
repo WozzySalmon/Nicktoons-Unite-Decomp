@@ -1,0 +1,34 @@
+#ifndef GAME_ATELEPORTBLOCKER_H
+#define GAME_ATELEPORTBLOCKER_H
+
+#include "game/ANTWorldEntity.h"
+
+class TUnk7F069E78;
+
+// A world entity (0xE0 bytes, alignment 16) whose two properties control
+// teleporting into and out of its box. Slot 34 reads the box from the
+// "AABBDimensions" property and builds a collision filter at 0x20; slot 35
+// copies the box's two corners into that filter. Its only overrides are
+// those two slots and the destructor (vtdiff.py lbl_80095A90 lbl_80054DD8).
+class ATeleportBlocker : public ANTWorldEntity {
+    TDECLARE_CLASS();
+
+public:
+    ATeleportBlocker();
+    virtual ~ATeleportBlocker();
+
+    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F084654(); // slot 35
+
+    // Stand-ins for inline members the original linker removed. Their
+    // constants are this file's .rodata: 0.0f just after "bad_alloc",
+    // -1.0f after the property strings.
+    TSTRIPPED TFLOAT UnkStrippedZero();
+    TSTRIPPED TFLOAT UnkStrippedNegOne();
+
+    TINT m_iUnkD0;   // 0xD0, "PreventTeleportIntoArea"
+    TINT m_iUnkD4;   // 0xD4, "PreventTeleportOutOfArea"
+    TUINT8 m_aUnkD8[8]; // 0xD8..0xDF
+};
+
+#endif

@@ -11,7 +11,7 @@
 #include "toshi/TPString8.h"
 #include "toshi/TModel.h"
 
-TINT Unk7F1AAE10(TINT a_iMin, TINT a_iMax) __asm__("fn_7F1AAE10");
+TINT Unk7F1AAE10(TINT a_iMin, TINT a_iMax); // game/Unk7F1AA84C.cpp
 // Pooled strings (a TPString8Initialiser table fills them in).
 extern TPString8 g_strUnk80196E60 __asm__("lbl_80196E60");
 // The colour the pickup's constructor passes to APickupSphere. It is
