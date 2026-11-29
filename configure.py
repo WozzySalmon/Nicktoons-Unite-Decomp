@@ -547,6 +547,7 @@ config.libs = [
             Object(NonMatching, "game/AWaypointEntity.cpp"),
             Object(NonMatching, "game/AParticleEffectTrigger.cpp"),
             Object(NonMatching, "game/APropSwitch.cpp"),
+            Object(Matching, "game/ASpriteShaderHAL.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())
