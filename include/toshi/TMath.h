@@ -3,6 +3,8 @@
 
 #include "toshi/Defines.h"
 
+class TVector4;
+
 // Toshi's maths helpers, as in OpenBarnyard's TMathInline.h, with only what
 // the decompiled code uses so far.
 namespace TMath {
@@ -39,6 +41,10 @@ inline TFLOAT Abs(TFLOAT a_fValue) { return __builtin_fabsf(a_fValue); }
 // Writes the sine and the cosine of a_fAngle (AParticleEmitRing's call
 // passes them in this order; the function itself isn't decompiled yet).
 void Unk7F28FE58(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("fn_7F28FE58");
+
+// Signed angle in the XZ plane between two vectors (the components at 0
+// and 8); the game's math unit is Unk7F28F5D8.cpp.
+TFLOAT Unk7F28FEA4(const TVector4 &a_rcFirst, const TVector4 &a_rcSecond) __asm__("fn_7F28FEA4");
 
 } // namespace TMath
 

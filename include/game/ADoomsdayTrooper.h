@@ -33,7 +33,7 @@ public:
     virtual TFLOAT Unk7F080490() __asm__("fn_7F0D0450"); // slot 114
     virtual void Unk7F080494() __asm__("fn_7F0D1754"); // slot 115
     virtual void Unk7F07C2F0() __asm__("fn_7F0CF8C4"); // slot 133
-    virtual void Unk7F079730() __asm__("fn_7F0CE6DC"); // slot 134
+    virtual void *Unk7F079730() __asm__("fn_7F0CE6DC"); // slot 134
     virtual void Unk7F0797A4() __asm__("fn_7F0CE754"); // slot 136
     virtual void Unk7F080534() __asm__("fn_7F0CFDD4"); // slot 138
     virtual void Unk7F07BB8C() __asm__("fn_7F0CFF94"); // slot 140

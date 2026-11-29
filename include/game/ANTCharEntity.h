@@ -57,7 +57,7 @@ public:
     virtual void Unk7F07EB78() __asm__("fn_7F07EB78"); // slot 89
     virtual void Unk7F07EBF0() __asm__("fn_7F07EBF0"); // slot 90
     virtual void Unk7F0803C0() __asm__("fn_7F0803C0"); // slot 91
-    virtual void Unk7F0803CC() __asm__("fn_7F0803CC"); // slot 92
+    virtual TINT Unk7F0803CC() __asm__("fn_7F0803CC"); // slot 92: fn_7F0803CC returns the word at 0x164
     virtual void Unk7F07EB70() __asm__("fn_7F07EB70"); // slot 93
     virtual void Unk7F0803D4() __asm__("fn_7F0803D4"); // slot 94
     virtual void Unk7F0803DC() __asm__("fn_7F0803DC"); // slot 95
@@ -74,7 +74,7 @@ public:
     virtual void Unk7F07EA70() __asm__("fn_7F07EA70"); // slot 106
     virtual void Unk7F080474() __asm__("fn_7F080474"); // slot 107
     virtual void Unk7F08047C() __asm__("fn_7F08047C"); // slot 108
-    virtual void Unk7F07F678() __asm__("fn_7F07F678"); // slot 109
+    virtual void Unk7F07F678(TINT a_iUnk) __asm__("fn_7F07F678"); // slot 109: fn_7F07F678 reads r4
     virtual void Unk7F07FA60() __asm__("fn_7F07FA60"); // slot 110
     virtual TINT Unk7F080484() __asm__("fn_7F080484"); // slot 111: the original returns 1
     virtual void Unk7F07FC00() __asm__("fn_7F07FC00"); // slot 112
@@ -100,7 +100,7 @@ public:
     virtual void Unk7F079990() __asm__("fn_7F079990"); // slot 131
     virtual void Unk7F07A364() __asm__("fn_7F07A364"); // slot 132
     virtual void Unk7F07C2F0() __asm__("fn_7F07C2F0"); // slot 133
-    virtual void Unk7F079730() __asm__("fn_7F079730"); // slot 134
+    virtual void *Unk7F079730() __asm__("fn_7F079730"); // slot 134: fn_7F0F7988 returns the new behaviour
     virtual void Unk7F079814() __asm__("fn_7F079814"); // slot 135
     virtual void Unk7F0797A4() __asm__("fn_7F0797A4"); // slot 136
     virtual void Unk7F079888() __asm__("fn_7F079888"); // slot 137
@@ -114,25 +114,36 @@ public:
     virtual void Unk7F080548() __asm__("fn_7F080548"); // slot 143
     virtual void Unk7F07BFF8() __asm__("fn_7F07BFF8"); // slot 144
 
-    TUINT8 m_aUnk150[0xC];   // 0x150..0x15B
+    // Component setup helpers (their code is in game/Unk7F0768D4.cpp).
+    void Unk7F079494() __asm__("fn_7F079494");
+    void Unk7F079564() __asm__("fn_7F079564");
+    void Unk7F07A5C4(TINT a_iUnk) __asm__("fn_7F07A5C4");
+
+    TUINT8 m_aUnk150[0x8];   // 0x150..0x157
+    TFLOAT m_fUnk158;        // 0x158: copied from the rat's tuning data
     TFLOAT m_fUnk15C;        // 0x15C: movement speed
     TFLOAT m_fUnk160;        // 0x160 (read by the player behaviours)
     // AWeaponShrinkGun reads the aiming target here and calls this function
     // on the entity when no effect is active.
     void Unk7F099414() __asm__("fn_7F099414");
 
-    TUINT8 m_aUnk164[8];           // 0x164..0x16B
-    ANTWorldEntity *m_pUnk16C; // 0x16C
+    TINT m_iUnk164;                // 0x164
+    TUINT8 m_aUnk168[4];           // 0x168..0x16B
+    ANTWorldEntity *m_pUnk16C;     // 0x16C
     TUINT8 m_aUnk170[4];           // 0x170..0x173
     TINT m_iUnk174;          // 0x174: a state ATimmyBehaviour switches on
     TUINT8 m_aUnk178[0x4];   // 0x178..0x17B
     TINT m_iUnk17C;          // 0x17C (AEnemy's 0x18C)
     TINT m_iUnk180;          // 0x180 (AEnemy's 0x190)
-    TUINT8 m_aUnk184[0xBC];  // 0x184..0x23F
+    TUINT8 m_aUnk184[0x28];  // 0x184..0x1AB
+    TINT m_iUnk1AC;          // 0x1AC: decremented by AGhostRat's helper
+    TUINT8 m_aUnk1B0[0x90];  // 0x1B0..0x23F
     TFLOAT m_fUnk240;        // 0x240 (0x250 in AEnemy's 0x10-based entities)
     TUINT8 m_aUnk244[0x58];  // 0x244..0x29B
     TINT m_iUnk29C;          // 0x29C: APropPlayerTeleport tests it for Danny
-    TUINT8 m_aUnk2A0[0x30];  // 0x2A0..0x2CF
+    TUINT8 m_aUnk2A0[0x14];  // 0x2A0..0x2B3
+    TINT m_iUnk2B4;          // 0x2B4: blocks AGhostRat's interrupt
+    TUINT8 m_aUnk2B8[0x18];  // 0x2B8..0x2CF
     TVector4 m_vUnk2D0;      // 0x2D0: APropPlayerTeleport's new position
 };
 

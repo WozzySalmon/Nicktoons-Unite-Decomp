@@ -7,6 +7,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
 #include "toshi/TPString8.h"
+#include "toshi/TVector3.h"
 #include "toshi/TVector4.h"
 #include "toshi/TMatrix44.h"
 
@@ -71,6 +72,8 @@ public:
     TMatrix44 Unk7F083F24() __asm__("fn_7F083F24");
     // Stores the magnitude of the vector from slot 28 at 0x80.
     void Unk7F0827A0() __asm__("fn_7F0827A0");
+    // Walks the component list (game/Unk7F081F8C.cpp).
+    void Unk7F082720() __asm__("fn_7F082720");
     virtual ~ANTWorldEntity(); // slot 1: fn_7F0821E4
 
     virtual void Unk4() __asm__("fn_7F0846D4"); // slot 4

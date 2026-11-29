@@ -2,19 +2,43 @@
 #define GAME_AGHOSTRAT_H
 
 #include "game/AEnemy.h"
+#include "toshi/TVector3.h"
 
-// Placeholder for AGhostRat (0x430 bytes, align 16; its constructor is
-// fn_7F0F7448). This schedule's ANTEntityComponent owner pointer points at
-// this object's AEnemy part (+0x10), and AGhostRat keeps the ghost it is
-// paired with at +0x400 (fn_7F0F7E94 reads that object's translation).
+class AGhostRatBehaviour;
+class ANTCharEntity;
+
+// The ghost rat (0x430 bytes, align 16; TClass parent AEnemy). Its main
+// vtable is lbl_8006B850, the TUnk7F13ED24 base's is lbl_8006B830 and its
+// TObject vtable is lbl_8006BDF0. An ANTEntityComponent owner pointer points
+// at the AEnemy part (+0x10); the ghost it chases is kept at +0x400 (the
+// schedule reads that object's translation, fn_7F0F7E94 too). The code is in
+// src/game/AGhostRat.cpp.
 class AGhostRat : public AEnemy {
+    TDECLARE_CLASS();
+
 public:
-    AGhostRat() __asm__("fn_7F0F7448");
+    AGhostRat();
+    virtual ~AGhostRat(); // slot 1
 
-    void Unk7F0F7F00() __asm__("fn_7F0F7F00");
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void Unk7F084690(); // slot 46
+    virtual void Unk7F07C2F0(); // slot 133
+    virtual AGhostRatBehaviour *Unk7F079730(); // slot 134
+    virtual void Unk7F0797A4(); // slot 136
+    virtual void Unk7F07F5BC(TINT a_iUnk); // slot 142
+    virtual TINT Unk145(); // slot 145
+    virtual void Unk7F0BCCC0(); // slot 147
 
-    ANTWorldEntity *m_pUnk400; // 0x400
-    TUINT8 m_aUnk404[0x2C];    // 0x404..0x42F
+    // Non-virtual helpers, all before the static initialiser.
+    TBOOL Unk7F0F7E94();
+    void Unk7F0F7F00();
+    void Unk7F0F7FA0();
+
+    ANTCharEntity *m_pUnk400; // 0x400: the character being chased
+    TUINT8 m_aUnk404[0x1C];   // 0x404..0x41F
+    TFLOAT m_fUnk420;         // 0x420: chase timer
+    TUINT8 m_aUnk424[0xC];    // 0x424..0x42F
 };
 
 #endif

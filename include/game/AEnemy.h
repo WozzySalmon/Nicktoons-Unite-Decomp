@@ -59,6 +59,9 @@ public:
     virtual void Unk7F07C2F0() __asm__("fn_7F0BF954"); // slot 133
     virtual void Unk7F07BB8C() __asm__("fn_7F0BF9E4"); // slot 140
 
+    // Plays a reachable animation on the object at 0xE0 (fn_7F0BFAB4).
+    TBOOL Unk7F0BFAB4(const TPString8 &a_rName) __asm__("fn_7F0BFAB4");
+
     virtual TINT Unk145() = 0; // slot 145: pure (ASyndicateGrunt returns 0, its grunts 1/2/5)
     virtual void Unk7F0C07D8() __asm__("fn_7F0C07D8"); // slot 146
     virtual void Unk7F0BCCC0() __asm__("fn_7F0BCCC0"); // slot 147
@@ -83,7 +86,7 @@ public:
     virtual void Unk7F0BE470() __asm__("fn_7F0BE470"); // slot 166
     virtual void Unk7F0BF248() __asm__("fn_7F0BF248"); // slot 167
     virtual void Unk7F0BF42C() __asm__("fn_7F0BF42C"); // slot 168
-    virtual void Unk7F0BE018() __asm__("fn_7F0BE018"); // slot 169
+    virtual TBOOL Unk7F0BE018(TINT a_iUnk) __asm__("fn_7F0BE018"); // slot 169: returns a flag; AGhostRat passes r4
     virtual void Unk7F0BECEC() __asm__("fn_7F0BECEC"); // slot 170
     virtual void Unk7F0BEED0() __asm__("fn_7F0BEED0"); // slot 171
     virtual void Unk7F0BE268() __asm__("fn_7F0BE268"); // slot 172
@@ -94,7 +97,10 @@ public:
     virtual void Unk7F0BD0C0() __asm__("fn_7F0BD0C0"); // slot 177
     virtual void Unk7F0BD0A8() __asm__("fn_7F0BD0A8"); // slot 178
 
-    TUINT8 m_aUnk2F8[0x400 - 0x2F8]; // 0x2F8..0x3FF
+    TUINT8 m_aUnk2F8[0x3D8 - 0x2F8]; // 0x2F8..0x3D7
+    TINT m_iUnk3D8;          // 0x3D8: cleared by AGhostRat's slot 46
+    TINT m_iUnk3DC;          // 0x3DC: cleared by AGhostRat's slot 46
+    TUINT8 m_aUnk3E0[0x400 - 0x3E0]; // 0x3E0..0x3FF
 };
 
 #endif

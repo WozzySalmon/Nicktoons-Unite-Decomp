@@ -1034,10 +1034,12 @@ game/AWalkerSchedule.cpp:
 	.rodata     start:0x8006B4D8 end:0x8006B790
 	.bss        start:0x80129204 end:0x801292A8
 
-game/Unk7F0F73B0.cpp:
+game/AGhostRat.cpp:
 	.vmtext     start:0x7F0F73B0 end:0x7F0F81E8
 	.ctors      start:0x7F314BC8 end:0x7F314BCC
 	.dtors      start:0x7F3154AC end:0x7F3154B0
+	.rodata     start:0x8006B790 end:0x8006BE68
+	.bss        start:0x801292A8 end:0x8012932C
 
 game/Unk7F0F81E8.cpp:
 	.vmtext     start:0x7F0F81E8 end:0x7F0F86F8

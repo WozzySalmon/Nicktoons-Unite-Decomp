@@ -22,7 +22,9 @@ public:
     virtual void Unk7() __asm__("fn_7F0BB484"); // slot 7
     virtual void Unk8() __asm__("fn_7F0BB488"); // slot 8
     virtual void Unk9(TFLOAT a_fDeltaTime) __asm__("fn_7F0BB48C"); // slot 9
-    virtual void Unk10() __asm__("fn_7F0BB490"); // slot 10
+    // fn_7F0F7988 passes the owner as r4 to this slot.
+    virtual void Unk10(void *a_pUnk) __asm__("fn_7F0BB490"); // slot 10
+
 
     // Set by the constructor.
     TFLOAT m_fUnk08; // 0x08: 1/60
@@ -44,6 +46,6 @@ inline void ANTEntityComponent::Unk6() {}
 inline void ANTEntityComponent::Unk7() {}
 inline void ANTEntityComponent::Unk8() {}
 inline void ANTEntityComponent::Unk9(TFLOAT a_fDeltaTime) {}
-inline void ANTEntityComponent::Unk10() {}
+inline void ANTEntityComponent::Unk10(void *a_pUnk) {}
 
 #endif
