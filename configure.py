@@ -415,6 +415,7 @@ config.libs = [
             Object(Matching, "game/ALineShaderHAL.cpp"),
             Object(Matching, "game/AGUIEffectManager.cpp"),
             Object(Matching, "game/ACameraCollisionEdge.cpp"),
+            Object(NonMatching, "game/AParticleEmitLine.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

@@ -1,0 +1,97 @@
+// Unit 0x7F22FFEC-0x7F230704 (was game/Unk7F22FFEC.cpp): AParticleEmitLine
+// (include/game/AParticleEmitLine.h).
+
+#include <new>
+// Nothing here uses it, but the original's .rodata has its strings after
+// "bad_alloc", so the file includes it or a header that does.
+#include "toshi/TTextureFactory.h"
+#include "toshi/TMath.h"
+#include "game/AParticleEmitLine.h"
+#include "game/AParticleEmitter.h"
+#include "toshi/PPropertyReader.h"
+#include "game/ARandom.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TQuaternion.h"
+
+// Pooled strings (a TPString8Initialiser table fills them in).
+extern TPString8 g_strWidth __asm__("lbl_80196DE8");
+extern TPString8 g_strHalfAngle __asm__("lbl_80196C80");
+
+extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
+// The vector the angle is measured against (an up vector kept in .bss).
+extern TVector4 g_vUnk800E8A70 __asm__("lbl_800E8A70");
+extern TQuaternion g_oIdentityQuat __asm__("lbl_8012EEC0");
+
+TDEFINE_CLASS(AParticleEmitLine, AParticleEmitStrategy, 0x10000, 4);
+
+void AParticleEmitLine::Unk4(const PProperties *a_pProperties)
+{
+    a_pProperties->GetRequiredPropertyValue(m_fUnkC, g_strWidth);
+    m_fUnkC = m_fUnkC * 0.5f;
+
+    const PPropertyValue *pValue = a_pProperties->GetOptionalProperty(g_strHalfAngle, PPropertyValue::TYPE_ARRAY);
+    PPropertyValueArray *pArray = pValue->GetArray();
+    TFLOAT fFirst = pArray->GetValue(0)->GetFloat();
+    TFLOAT fSecond = pArray->GetValue(1)->GetFloat();
+    TFLOAT fAngle = fFirst * 0.01745329424738884f;
+    m_fUnk4 = fAngle;
+    m_fUnk8 = fSecond * 0.01745329424738884f;
+    if (!(g_fHalfPi >= fAngle))
+        m_fUnk4 = g_fHalfPi;
+    if (!(g_fHalfPi >= m_fUnk8))
+        m_fUnk8 = g_fHalfPi;
+}
+
+void AParticleEmitLine::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
+{
+    TVector4 vDirection = a_pEmitter->m_pUnkC->m_vUnk90;
+    vDirection.x = -vDirection.x;
+    vDirection.y = -vDirection.y;
+    vDirection.z = -vDirection.z;
+
+    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+    TVector4 vResult = TVector4::VEC_ZERO;
+    if (m_fUnk4 == 0.0f && m_fUnk8 == 0.0f) {
+        vResult = vDirection;
+    } else {
+        TFLOAT fDot = vDirection.Unk7F299154(g_vUnk800E8A70);
+        TMath::Unk7F28FC74(fDot, -1.0f, 1.0f);
+
+        TVector4 vAxis;
+        if (!(1.0f - TMath::Abs(fDot) >= 0.001f)) {
+            vAxis = TVector4::VEC_POSX;
+        } else {
+            vAxis.CrossProduct(vDirection, g_vUnk800E8A70);
+            vAxis.Normalise();
+        }
+
+        TFLOAT fAngle = m_fUnk4;
+        if (m_fUnk4 != m_fUnk8)
+            fAngle = m_fUnk4 + (m_fUnk8 - m_fUnk4) * pRandom->GetFloat();
+        if (pRandom->GetInt(2) == 0)
+            fAngle = -fAngle;
+
+        TQuaternion qRotation = g_oIdentityQuat;
+        qRotation.RotateAroundAxis(*(const TVector3 *)&vAxis, fAngle);
+        TQuaternion::RotateVector(vResult, qRotation, vDirection);
+    }
+
+    *a_pDirection = vResult;
+
+    TFLOAT fDotY = TMath::Abs(a_pDirection->Unk7F299154(TVector4::VEC_NEGY));
+
+    TMatrix44 mMatrix;
+    if (!(fDotY <= 0.9f))
+        mMatrix.Unk7F2933F8(*a_pDirection, TVector4::VEC_POSZ);
+    else
+        mMatrix.Unk7F2933F8(*a_pDirection, TVector4::VEC_NEGY);
+
+    TVector4 vLineDirection = *(const TVector4 *)&mMatrix;
+    TFLOAT fWidth = m_fUnkC;
+    TFLOAT fMin = -fWidth;
+    TFLOAT fDiff = fWidth - fMin;
+    TFLOAT fOffset = fMin + fDiff * pRandom->GetFloat();
+    TVector4 vOffset = vLineDirection * fOffset;
+    TVector4 vPosition = a_pEmitter->m_pUnkC->m_pUnk0->m_vUnk20 + vOffset;
+    *a_pPosition = vPosition;
+}

@@ -21,6 +21,12 @@ inline const T &Min(const T &a, const T &b)
 // a_fA + (a_fB - a_fA) * a_fT (out of line, in game/Unk7F28F5D8.cpp).
 TFLOAT Lerp(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fT) __asm__("fn_7F28FBDC");
 
+// Clamps a_fValue into [a_fMin, a_fMax] in place (the emit strategies call
+// it on the cosine of an angle). OpenBarnyard has no copy.
+void Unk7F28FC74(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("fn_7F28FC74");
+
+inline TFLOAT Abs(TFLOAT a_fValue) { return __builtin_fabsf(a_fValue); }
+
 } // namespace TMath
 
 #endif

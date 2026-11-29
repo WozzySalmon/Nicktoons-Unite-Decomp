@@ -24,6 +24,9 @@ public:
     PPropertyValueArray *GetArray() const __asm__("fn_7F28BADC");
     // The properties of a block value.
     PProperties *GetProperties() const __asm__("fn_7F28BAB4");
+    // The value as a float: an INT or FLOAT converted, anything else 0
+    // (OpenBarnyard's GetFloat).
+    TFLOAT GetFloat() const __asm__("fn_7F28B638");
 
     // The type of a block (the types are a table of TClass pointers in
     // .sdata in OpenBarnyard's order, INT at lbl_80195FC8).

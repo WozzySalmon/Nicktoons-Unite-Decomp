@@ -2424,10 +2424,12 @@ game/Unk7F22F9FC.cpp:
 	.ctors      start:0x7F315060 end:0x7F315064
 	.dtors      start:0x7F31590C end:0x7F315910
 
-game/Unk7F22FFEC.cpp:
+game/AParticleEmitLine.cpp:
 	.vmtext     start:0x7F22FFEC end:0x7F230704
 	.ctors      start:0x7F315064 end:0x7F315068
 	.dtors      start:0x7F315910 end:0x7F315914
+	.rodata     start:0x800A6D68 end:0x800A6E58
+	.bss        start:0x8012D7E4 end:0x8012D814
 
 game/Unk7F230704.cpp:
 	.vmtext     start:0x7F230704 end:0x7F230D0C
