@@ -2178,10 +2178,12 @@ game/Unk7F1A2F4C.cpp:
 	.ctors      start:0x7F314ED8 end:0x7F314EDC
 	.dtors      start:0x7F3157B8 end:0x7F3157BC
 
-game/Unk7F1A3D20.cpp:
+game/AFlyingDutchman.cpp:
 	.vmtext     start:0x7F1A3D20 end:0x7F1A43FC
 	.ctors      start:0x7F314EDC end:0x7F314EE0
 	.dtors      start:0x7F3157BC end:0x7F3157C0
+	.rodata     start:0x80092A78 end:0x80092E60
+	.bss        start:0x8012C4BC end:0x8012C4F8
 
 game/Unk7F1A43FC.cpp:
 	.vmtext     start:0x7F1A43FC end:0x7F1A6730

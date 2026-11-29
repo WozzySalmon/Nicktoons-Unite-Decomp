@@ -53,6 +53,8 @@ public:
     // Sets the model's transform from a matrix (AProjectileGhostRageVortex).
     // Finds a bone by name (its index, or -1).
     TINT Unk7F05C16C(const TString8 &a_rName) __asm__("fn_7F05C16C");
+    // Marks its skin materials (fn_7F05D180 reads no arguments but this).
+    void Unk7F05D180() __asm__("fn_7F05D180");
     void Unk7F05D870() __asm__("fn_7F05D870");
     void Unk7F05C808() __asm__("fn_7F05C808");
     void Unk7F05D2F0(const TVector4 &a_rVec) __asm__("fn_7F05D2F0");
