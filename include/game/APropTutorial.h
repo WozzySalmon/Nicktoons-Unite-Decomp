@@ -48,6 +48,7 @@ public:
     TUINT8 m_aUnk178[8];            // 0x178..0x17F
     TUnk7F1E8F14 m_oUnk180;         // 0x180
     TUnk7F1E6C70 m_oUnk1F0;         // 0x1F0
+    TUINT8 m_aUnk208[0x8];          // 0x208..0x20F
     TVector4 m_vUnk210;             // 0x210
     TFLOAT m_fUnk220;               // 0x220
     ANTWorldEntity *m_pUnk224;      // 0x224: the entity under the question mark

@@ -26,6 +26,7 @@ public:
                       TVector4 *a_pvOut, TINT *a_piOut, TUnk7F068444 *a_pFilter,
                       TFLOAT a_fDistance, TINT a_iUnk1, TINT a_iUnk2,
                       TINT a_iUnk3, TINT a_iUnk4) __asm__("fn_7F063110");
+    // Returns a hit object (cast to TUnk7F063540Hit by the callers).
     TINT Unk7F063540(const TVector4 &a_rStart, const TVector4 &a_rDirection, const TFLOAT &a_rDistance,
                      void *a_pHits, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5) __asm__("fn_7F063540");
     // The search APropTransporter::Unk7F13A280 uses before its slot-14 call.
@@ -41,6 +42,13 @@ public:
                      TINT a_iFlags, TINT a_iMask, TINT a_iUnk) __asm__("fn_7F063D0C");
 
     static TUnk801958E8 *ms_pSingleton __asm__("lbl_801958E8");
+};
+
+// The object fn_7F063540 returns for a hit; its type at 0x3C is read by
+// AProjectileFreezeRayCharged.
+struct TUnk7F063540Hit {
+    TUINT8 m_aUnk00[0x3C]; // 0x0..0x3B
+    TUINT32 m_uiUnk3C;     // 0x3C
 };
 
 // The trace returns a list of 0x14-byte records. Each record has a four-word

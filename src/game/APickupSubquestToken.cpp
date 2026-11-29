@@ -129,8 +129,8 @@ TUnk7F149AF8::~TUnk7F149AF8()
 
 void TUnk7F149AF8::Unk7F149F30(const TString8 &a_rName1, const TString8 &a_rName2, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3)
 {
-    m_oUnk50.m_fUnk18 = a_fUnk1;
-    m_oUnk50.m_fUnk1C = a_fUnk2;
+    m_fUnk68 = a_fUnk1;
+    m_fUnk6C = a_fUnk2;
     m_aUnk0[0] = lbl_801958A0->Unk7F05F25C(a_rName1);
     if (a_rName2.Length() != 0)
         m_aUnk0[1] = lbl_801958A0->Unk7F05F25C(a_rName2);
@@ -173,9 +173,9 @@ void TUnk7F149AF8::Unk7F14A250(const TMatrix44 &a_rMatrix, TFLOAT a_fScale)
     m_oUnk50.Unk7F1E6DA4(a_fScale);
     m_oMatrix.Unk7F293218(m_oUnk50.m_fUnk8 - fOld);
 
-    m_aUnk0[0]->Unk7F05D520(m_oUnk50.m_fUnk18 * a_fScale);
+    m_aUnk0[0]->Unk7F05D520(m_fUnk68 * a_fScale);
     if (Unk7F0D11F4(0, &m_aUnk0[1]))
-        m_aUnk0[1]->Unk7F05D520(m_oUnk50.m_fUnk1C * a_fScale);
+        m_aUnk0[1]->Unk7F05D520(m_fUnk6C * a_fScale);
 
     TMatrix44 oMatrix = a_rMatrix;
     Unk7F14A35C(oMatrix);

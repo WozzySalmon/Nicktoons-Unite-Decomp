@@ -1952,10 +1952,12 @@ game/Unk7F1820F8.cpp:
 	.ctors      start:0x7F314E10 end:0x7F314E14
 	.dtors      start:0x7F3156F0 end:0x7F3156F4
 
-game/Unk7F183040.cpp:
+game/AProjectileFreezeRayCharged.cpp:
 	.vmtext     start:0x7F183040 end:0x7F1841C4
 	.ctors      start:0x7F314E14 end:0x7F314E18
 	.dtors      start:0x7F3156F4 end:0x7F3156F8
+	.rodata     start:0x8008BB20 end:0x8008BC88
+	.bss        start:0x8012B930 end:0x8012B960
 
 game/AProjectileGhostFist.cpp:
 	.vmtext     start:0x7F1841C4 end:0x7F184DDC

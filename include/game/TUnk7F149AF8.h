@@ -26,7 +26,9 @@ public:
     TRef<AModelInstance> m_oUnk8;    // 0x8
     TINT m_iUnkC;                    // 0xC
     TMatrix44 m_oMatrix;             // 0x10
-    TUnk7F1E6C70 m_oUnk50;          // 0x50
+    TUnk7F1E6C70 m_oUnk50;          // 0x50..0x67
+    TFLOAT m_fUnk68;                 // 0x68: the two models' scales
+    TFLOAT m_fUnk6C;                 // 0x6C
 
     // The vtable pointer sits at 0x70, after the data of this class. GCC
     // puts it after all of a class's own data, so the size of 0x80 can't

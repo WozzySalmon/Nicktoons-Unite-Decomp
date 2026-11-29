@@ -46,7 +46,18 @@ public:
     TFLOAT m_fUnk94;       // 0x94: AJellyFishSchedule's slot 17 reads it
     TUINT8 m_aUnk98[0x10]; // 0x98..0xA7
     TFLOAT m_fUnkA8;       // 0xA8: compared with a player's squared XZ distance
-    TUINT8 m_aUnkAC[0x40]; // 0xAC..0xEB
+    TFLOAT m_fUnkAC;       // 0xAC: the freeze ray's model spin
+    TFLOAT m_fUnkB0;       // 0xB0: the freeze ray's height gain
+    TINT m_iUnkB4;         // 0xB4: the number of shards it fires
+    TFLOAT m_fUnkB8;       // 0xB8: the offset added to the impact height
+    TFLOAT m_fUnkBC;       // 0xBC: the shards' spread
+    TFLOAT m_fUnkC0;       // 0xC0: the search radius
+    TFLOAT m_fUnkC4;       // 0xC4: the crystal effect's time
+    TFLOAT m_fUnkC8;       // 0xC8: the lower model bound
+    TFLOAT m_fUnkCC;       // 0xCC: the second lower bound
+    TFLOAT m_fUnkD0;       // 0xD0: the first upper bound
+    TFLOAT m_fUnkD4;       // 0xD4: the second upper bound
+    TUINT8 m_aUnkD8[0x14]; // 0xD8..0xEB
     TFLOAT m_fUnkEC;       // 0xEC: ACrystalFire reads these two bounds
     TFLOAT m_fUnkF0;       // 0xF0
     TUINT8 m_aUnkF4[0x48]; // 0xF4

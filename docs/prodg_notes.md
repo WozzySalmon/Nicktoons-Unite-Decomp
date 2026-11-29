@@ -7542,3 +7542,39 @@ collision filter by -VEC_NEGY times slot 28's vector's y component.
 - The class overrides slots 1, 11, 12, 14, 20, 34 and 43 (`Unk7F08467C`, fn_7F141C28) in the main vtable, and slot 34 in `TUnk7F13ED24`'s second vtable. Slot 43's call passes one argument, but main's `ANTWorldEntity.h` takes two; its declaration was kept. Slot 20 uses main's two-argument form and the override was renamed `Unk7F083414__17APropDoorElectricPvi`.
 - On top of main's `AModelInstance.h` only `m_aUnk30` was split at 0x40 for the beams' `m_vUnk40` (main's `m_vUnk20` stays at 0x20). `toshi/TMatrix44.h` gained `Unk7F293658` (fn_7F293658).
 - Exact constants: 1/15, 0.33333334f and 0.0f in the helper constructor, 0.0222222246f (lbl_8007BD58) in `Unk7F141738`, 1.0f (lbl_8007BD5C) in `Unk7F141884`. The `.rodata` block claimed by `link.json` is 0x8007BD78-0x8007C090; the earlier block belongs to another source file of this unit.
+- `game/AProjectileFreezeRayCharged.cpp` (was `game/Unk7F183040.cpp`) has its
+  real source but stays NonMatching: the constructor (171 vs 142 insns),
+  destructor (144 vs 101), `Unk07` (42 vs 42) and the 0x99C-byte charge update
+  `Unk7F1836C0` (557 vs 615) do not match instruction for instruction. The
+  other 13 functions, the static initialiser, the callback and the class's
+  vtable/name match. The unit is linked as NonMatching, with its `.rodata`
+  0x8008BB20-0x8008BC88 and `.bss` 0x8012B930-0x8012B960.
+  - The 0xE0-byte class is an `AProjectile` with two counted models
+    ("fx_snowflake") at 0x40, an `ACrystalCentre` at 0x64, a charge controller
+    at 0x4C, an effect timer at 0x70 and a charge effect at 0xD0. `Unk03`
+    dispatches on the state at 0x68 (1 charging, 2 finished): the charge path
+    traces a line through the OPCODE world, finds nearby players, and fires
+    several shards with `TUnk80195C20::Unk7F16D5C4`, then plays a sound.
+  - The search `fn_7F075B94` takes both an integer in r9 and a float in f1.
+    `TUnk801959A0`'s six-argument declaration is used by other units, so this
+    unit uses a second declaration of the same address in `TUnk7F075B94Ex.h`.
+  - Rebased against main: models are `TRef<AModelInstance>` members written
+    with `m_oRef40 = p;` / `m_oRef44 = TNULL;`, `fn_7F05BBDC` is
+    `AModelInstance::Unk7F05BBDC(const TMatrix44 &)`, and the matrix is
+    `TMatrix44::IDENTITY`. There is no placement new, free helper, static
+    helper, `TUnk7F05D870Delete` or `AModelInstance **` left in the source.
+  - The trace's result is typed (`TUnk7F063540Hit::m_uiUnk3C` at 0x3C), its
+    return follows main's `TINT` signature, and the pooled name is released
+    the way main's AProjectileAirBlastGrenade does.
+  - On the last rebase only `TUnk8019599C.h` conflicted: main's version was
+    kept and its `m_aUnkAC[0x40]` was split into this unit's fields at 0xAC..
+    0xD4 (`m_fUnkAC`, `m_fUnkB0`, `m_iUnkB4`, `m_fUnkB8`, `m_fUnkBC`,
+    `m_fUnkC0`, `m_fUnkC4`, `m_fUnkC8`, `m_fUnkCC`, `m_fUnkD0`, `m_fUnkD4`)
+    plus padding at 0xD8. No other unit uses that array.
+  - Main's `TUnk7F1E6C70` had two floats at +0x18/+0x1C, but this unit's
+    crystal pointer at +0x64 and state at +0x68 prove that controller ends at
+    +0x18. It was shortened; `TUnk7F149AF8.h` now uses a derived holder with
+    those two scale floats at its own +0x18/+0x1C, so APickupSubquestToken
+    still builds. The other main headers (TUnk7F1E6E18, TUnk801958E8,
+    TUnk8019599C, TUnk80195C20) were extended only with the fields/functions
+    this unit reads, at their original offsets.

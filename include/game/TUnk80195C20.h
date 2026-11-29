@@ -33,9 +33,9 @@ public:
     TUINT8 m_aUnkD0[0x14]; // 0xD0..0xE3, AWeaponGhostFist's hit parameters
     TFLOAT m_fUnkE4;       // 0xE4
 
-    // AWeaponFreezeRay fills in the projectiles it creates with these two
-    // helpers (the second one takes a flag).
-    void Unk7F183518(void *a_pEntity) __asm__("fn_7F183518");
+    // AWeaponFreezeRay fills in the projectiles it creates with this helper
+    // (it takes a flag); the other one is AProjectileFreezeRayCharged's
+    // Unk7F183518.
     void Unk7F182934(void *a_pEntity, TINT a_iUnk) __asm__("fn_7F182934");
 };
 

@@ -9,6 +9,7 @@
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk8019599C.h"
+#include "game/AProjectileFreezeRayCharged.h"
 #include "game/TUnk80195C20.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TPString8Static.h"
@@ -177,7 +178,8 @@ void AWeaponFreezeRay::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
         vFireDirection.w = 0.0f;
         TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x11, vPosition, vFireDirection);
         if (pProjectile) {
-            pProjectile->Unk7F183518(m_pEntity);
+            // Type 0x11 is the charged freeze-ray projectile.
+            ((AProjectileFreezeRayCharged *)pProjectile)->Unk7F183518(static_cast<TUnk7F183518 *>(m_pEntity));
             Unk7F18B8E0(1, 2, 4);
         }
     }

@@ -24,7 +24,10 @@ public:
     // The constructor stores a TPString8's pooled pointer here; this unit
     // only needs to release it, so it is a pointer and not an owning member.
     TPooledString8 *m_pUnk00; // 0x0: the pooled name of the effect
-    TUINT8 m_aUnk04[0x4C];    // 0x4..0x4F
+    TINT m_iUnk4;             // 0x4: passed by the owner
+    TFLOAT m_fUnk8;           // 0x8
+    TFLOAT m_fUnkC;           // 0xC: the effect's timer
+    TUINT8 m_aUnk10[0x40];    // 0x10..0x4F
     void *m_pUnk50;        // 0x50: its vtable, lbl_8009C0A8
     TUINT8 m_aUnk54[0x4];  // 0x54..0x57
 };

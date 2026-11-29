@@ -1,0 +1,51 @@
+#ifndef GAME_APROJECTILEFREEZERAYCHARGED_H
+#define GAME_APROJECTILEFREEZERAYCHARGED_H
+
+#include "game/AProjectile.h"
+#include "game/ACrystalCentre.h"
+#include "game/AModelInstance.h"
+#include "game/AWeaponWaterSprayImpl.h"
+#include "game/TUnk7F183518.h"
+#include "game/TUnk7F1E6C70.h"
+#include "game/TUnk7F1E6E18.h"
+#include "toshi/TRef.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TQuaternion.h"
+
+// A 0xE0-byte, 16-aligned projectile named by the unit's
+// "AProjectileFreezeRayCharged" string. Its two counted models grow with a
+// charge controller at 0x4C, an effect timer follows at 0x70, and its update
+// traces the ground beneath it to shower the target with shards. The code is
+// in src/game/AProjectileFreezeRayCharged.cpp.
+class AProjectileFreezeRayCharged : public AProjectile {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileFreezeRayCharged();
+    virtual ~AProjectileFreezeRayCharged();
+
+    virtual void Unk03(TFLOAT a_fDeltaTime);
+    virtual void Unk04();
+    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Unk06();
+    virtual void Unk07();
+
+    // Sets the entity the charge belongs to and starts charging (fn_7F183518).
+    void Unk7F183518(TUnk7F183518 *a_pUnk);
+    void Unk7F18355C(TFLOAT a_fDeltaTime);
+    void Unk7F1836C0(TFLOAT a_fDeltaTime);
+
+    TRef<AModelInstance> m_oRef40;    // 0x40: "fx_snowflake"
+    TRef<AModelInstance> m_oRef44;    // 0x44: the second snowflake model
+    TUnk7F183518 *m_pUnk48;           // 0x48: the owner of the charge
+    TUnk7F1E6C70 m_oUnk4C;            // 0x4C: the two models' charge controller
+    ACrystalCentre *m_pUnk64;         // 0x64
+    TINT m_iUnk68;                    // 0x68: 0 idle, 1 charging, 2 finished
+    TUINT8 m_aUnk6C[4];               // 0x6C
+    TUnk7F1E6E18 m_oUnk70;            // 0x70: the charge effect's timer
+    TUINT8 m_aUnkC8[8];               // 0xC8..0xCF
+    TUnk7F22CF48Obj *m_pUnkD0;        // 0xD0: the charge effect
+    TUINT8 m_aUnkD4[0xC];             // 0xD4..0xDF
+};
+
+#endif
