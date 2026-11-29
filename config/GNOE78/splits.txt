@@ -85,10 +85,12 @@ game/AFrontEndState.cpp:
 	.rodata     start:0x800438C8 end:0x800439C8
 	.bss        start:0x800E87E4 end:0x800E8814
 
-game/Unk7F0091A0.cpp:
+game/ALoadingScreenState.cpp:
 	.vmtext     start:0x7F0091A0 end:0x7F009F24
 	.ctors      start:0x7F314948 end:0x7F31494C
 	.dtors      start:0x7F315244 end:0x7F315248
+	.rodata     start:0x800439C8 end:0x80043D10
+	.bss        start:0x800E8814 end:0x800E8844
 
 game/Unk7F009F24.cpp:
 	.vmtext     start:0x7F009F24 end:0x7F010164

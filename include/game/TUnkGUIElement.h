@@ -45,7 +45,8 @@ public:
     TUINT8 m_aUnk0C[0x20];
     TINT m_iUnk2C;             // 0x2C
     TINT m_iUnk30;             // 0x30
-    TUINT8 m_aUnk34[0xC];
+    TUINT8 m_aUnk34[0x8];
+    TINT m_iUnk3C;             // 0x3C: colour index of the loading screen's text
     TUINT32 m_uiFlags;         // 0x40: 1 shown (Render tests it)
     TUINT32 m_uiUnk44;         // 0x44
 

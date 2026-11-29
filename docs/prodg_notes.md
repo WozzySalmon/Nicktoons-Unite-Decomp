@@ -2139,3 +2139,35 @@ overlay set through `fn_7F011158`). Found:
   has to be declared in the parent header. Renamed `fn_7F0AF970` to the
   constructor, `fn_7F0AFA70` to the destructor and `lbl_8005AF40` to the
   class's vtable.
+- `game/ALoadingScreenState.cpp` (was `game/Unk7F0091A0.cpp`) has its real source
+  but stays NonMatching: three functions differ (`fn_7F009388`, `fn_7F009B24`,
+  `fn_7F009CF8`), so the unit cannot be linked as Matching. The other 12
+  functions and the static initialiser verify. `.bss` is the 0x30-byte TClass at
+  0x800E8814; the source writes the strings and floats used by this unit as
+  literals in the code and defines only the loading-name table under its real
+  name, so the table is in `.data` rather than the original's `.rodata` while
+  the unit is NonMatching.
+- The state builds the background picture, three loading icons and two text
+  elements on insertion, chooses one of four locale/character groups from the
+  word at +0x5C (DP/SB/TT/JN background names and texture-name table), and on
+  update replaces its 0x568-byte world with a new state pushed through the
+  game-state controller.
+- `fn_7F009258` is a second constructor: its 0x50-byte member copy is GCC's
+  inline struct copy, which emits the `addic. r10,r10,-24` unrolled loop; the
+  source needs a 20-word struct assignment and the zero stores written after
+  the pointer stores to get the original store order. The no-argument
+  constructor must be `inline` in the header or the two create functions emit
+  an out-of-line constructor call.
+- `TUnkGUIElement.h`'s `m_aUnk34` was split to expose the colour word at 0x3C:
+  the loading screen's text elements store the switch's colour there.
+- The three failing functions differ in register allocation and in the
+  compiler's int-to-float conversion constants: `fn_7F009388` keeps the root
+  element in r25 and the colour in r19; `fn_7F009B24` uses only f28-f31 as
+  saved float registers; `fn_7F009CF8` needs the conversion double at
+  0x80043AB8 named at the point where GCC emits the cast.
+- The header includes `ALetterBoxHudElement.h`, `TUnk801956B4.h` and
+  `TUnk80196100.h` instead of redeclaring `TUnk801956D8`, `TUnk801956B4` and
+  `TUnk80196100`; the last two headers gained the members this unit reads
+  (`TUnk801956B4::m_iUnkEC` at 0xEC), and `TUnk80196100::GetString` is used
+  for fn_7F2AF660. The loading-name table is defined under its real name near
+  the top of the source file.

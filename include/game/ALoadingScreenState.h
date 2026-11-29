@@ -1,0 +1,164 @@
+#ifndef GAME_ALOADINGSCREENSTATE_H
+#define GAME_ALOADINGSCREENSTATE_H
+
+#include "game/ANTGameState.h"
+#include "game/ALetterBoxHudElement.h"
+#include "game/TUnk801956B4.h"
+#include "game/TUnk80196100.h"
+#include "game/TUnkGUIElement.h"
+#include "toshi/TString8.h"
+
+// Placeholders for the objects the loading screen uses. They are named
+// after their instance pointers or the functions that build them.
+
+// The 0x50 bytes copied from the source state into the loading screen.
+struct TUnk5C {
+    TUINT32 m_aWords[0x14];
+};
+
+// The 0x568-byte world built by fn_7F06A114 (see AApplication.cpp).
+class TUnk7F06A114 {
+public:
+    TUINT8 m_aUnk00[0xD4];
+    TINT m_iUnkD4; // 0xD4
+};
+
+// The state created from the class at ALoadingScreenState+0xB0: its
+// constructor leaves +0x58 clear, and OnUpdate puts the old world there.
+class TUnk7F009CF8 : public TObject {
+public:
+    TUINT8 m_aUnk04[0x54];
+    TUnk7F06A114 *m_pUnk58; // 0x58
+};
+
+// The GUI system is ALetterBoxHudElement.h's TUnk801956D8.
+
+// The string manager (AApplication.cpp's TUnk7F05A498).
+class TUnk7F05A498 {
+public:
+    TINT Unk7F05A5E4(const TCHAR *a_szName) __asm__("fn_7F05A5E4");
+    void Unk7F05A778(TINT a_iUnk) __asm__("fn_7F05A778");
+
+    static TUnk7F05A498 *ms_pSingleton __asm__("lbl_80195874");
+};
+
+// The font used for the loading messages.
+class TUnk801956CC {
+public:
+    TFLOAT GetWidth(const void *a_pString, TFLOAT a_fScale) __asm__("fn_7F2AD250");
+
+    static TUnk801956CC *ms_pSingleton __asm__("lbl_801956CC");
+};
+
+// The text table is TUnk80196100.h's TUnk80196100.
+
+// The object in lbl_80195F10 (AApplication.cpp's TUnk80195F10).
+class TUnk80195F10 {
+public:
+    TUINT8 m_aUnk00[0x414];
+    TINT m_iUnk414; // 0x414
+
+    static TUnk80195F10 *ms_pSingleton __asm__("lbl_80195F10");
+};
+
+// TUnk801956B4 is declared in include/game/TUnk801956B4.h.
+
+// The state controller is AApplication.h's TUnk7F0115C4.
+
+// The objects returned by fn_7F2AECAC (a record of the string table).
+class TUnk7F2AECAC {
+public:
+    TUINT8 m_aUnk00[0x8];
+    TINT m_iUnk08;
+    TINT m_iUnk0C;
+    TINT m_iUnk10;
+    TINT m_iUnk14;
+    TUINT8 m_aUnk18[0x4];
+    TFLOAT m_fUnk1C;
+    TFLOAT m_fUnk20;
+    TFLOAT m_fUnk24;
+    TFLOAT m_fUnk28;
+    TFLOAT m_fUnk2C;
+    TFLOAT m_fUnk30;
+    TFLOAT m_fUnk34;
+    TFLOAT m_fUnk38;
+};
+
+// The text/icon elements made by the GUI functions (the picture is
+// TUnkGUIElement.h's TUnk7F03800C).
+class TUnk7F2AE5C0 : public TUnkGUIElement {
+public:
+    TUnk7F2AE5C0() __asm__("fn_7F2AE5C0");
+
+    TUINT8 m_aUnk48[0x28]; // to 0x70
+};
+
+class TUnk7F2AE940 : public TUnkGUIElement {
+public:
+    TUnk7F2AE940() __asm__("fn_7F2AE940");
+
+    TUINT8 m_aUnk48[0x4];
+    void *m_pUnk4C;  // 0x4C
+    TUINT8 m_aUnk50[0x8];
+    TINT m_iUnk58;   // 0x58
+    TINT m_iUnk5C;   // 0x5C
+    TUINT8 m_aUnk60[0x4];
+};
+
+void *Unk7F06A114(void *a_pWorld, void *a_pSource, TINT a_iUnk) __asm__("fn_7F06A114");
+void *Unk7F06D544(TINT a_iUnk) __asm__("fn_7F06D544");
+TBOOL Unk7F06BFA4(void *a_pWorld, TFLOAT a_fUnk) __asm__("fn_7F06BFA4");
+void Unk7F06C644(void *a_pWorld) __asm__("fn_7F06C644");
+void Unk7F28FC74(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("fn_7F28FC74");
+void Unk7F2AC944(void *a_pElement, TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3) __asm__("fn_7F2AC944");
+void Unk7F2AE640(void *a_pElement, TFLOAT a_f0, TFLOAT a_f1) __asm__("fn_7F2AE640");
+void Unk7F2AE710(void *a_pElement, void *a_pEntry) __asm__("fn_7F2AE710");
+void Unk7F2AE6CC(void *a_pElement, void *a_p0, void *a_p1, void *a_p2, void *a_p3) __asm__("fn_7F2AE6CC");
+void Unk7F2AE9D0(void *a_pElement, void *a_pFont, TFLOAT a_fScale) __asm__("fn_7F2AE9D0");
+TFLOAT Unk7F2AD250(void *a_pFont, const void *a_pString, TFLOAT a_fScale) __asm__("fn_7F2AD250");
+TUnk7F2AECAC *Unk7F2AECAC(const TCHAR *a_szName) __asm__("fn_7F2AECAC");
+void Unk7F2AEFB4() __asm__("fn_7F2AEFB4");
+TFLOAT Unk7F2AD1B8(void *a_pFont) __asm__("fn_7F2AD1B8");
+
+// The loading screen (0xE0 bytes). The new functions keep their addresses'
+// names except for the overrides, which take their names from AGameState.
+// The code is in src/game/ALoadingScreenState.cpp.
+class ALoadingScreenState : public ANTGameState {
+    TDECLARE_CLASS();
+
+public:
+    ALoadingScreenState();
+    ALoadingScreenState(void *a_pUnk, TINT a_iUnkAC, TClass *a_pClass) __asm__("fn_7F009258");
+    virtual ~ALoadingScreenState();
+
+    virtual TBOOL Unk5(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F009368");
+    virtual void OnInsertion() __asm__("fn_7F009388");
+    virtual void OnRemoval() __asm__("fn_7F009910");
+    void Unk7F009B24(TFLOAT a_fDeltaTime) __asm__("fn_7F009B24");
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F009CF8");
+    virtual void OnActivate() __asm__("fn_7F009DF4");
+    virtual void OnDeactivate() __asm__("fn_7F009E14");
+
+    TUnk7F06A114 *m_pUnk58;         // 0x58
+    TUnk5C m_oUnk5C;           // 0x5C
+    TINT m_iUnkAC;                      // 0xAC
+    TClass *m_pClassB0;                 // 0xB0
+    TUnk7F03800C *m_pPictureB4;         // 0xB4
+    TUnk7F2AE5C0 *m_pIconB8;         // 0xB8
+    TUnk7F2AE5C0 *m_pIconBC;         // 0xBC
+    TUnk7F2AE5C0 *m_pIconC0;         // 0xC0
+    TINT m_iUnkC4;                      // 0xC4
+    TUnk7F2AECAC *m_pEntryC8;   // 0xC8
+    TUnkGUIElement *m_pParentCC;        // 0xCC
+    TUnk7F2AE940 *m_pTextD0;         // 0xD0
+    TUnk7F2AE940 *m_pTextD4;         // 0xD4
+    TINT m_iUnkD8;                      // 0xD8
+    TINT m_iUnkDC;                      // 0xDC
+};
+
+inline ALoadingScreenState::ALoadingScreenState()
+{
+    m_pClassB0 = TNULL;
+}
+
+#endif

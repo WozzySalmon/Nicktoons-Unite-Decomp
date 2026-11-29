@@ -10,6 +10,9 @@ public:
     void Unk7F02F098() __asm__("fn_7F02F098");
 
     static TUnk801956B4 *ms_pSingleton __asm__("lbl_801956B4");
+
+    TUINT8 m_aUnk00[0xEC];
+    TINT m_iUnkEC; // 0xEC
 };
 
 #endif
