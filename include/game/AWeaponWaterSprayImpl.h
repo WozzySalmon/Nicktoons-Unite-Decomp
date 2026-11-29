@@ -22,7 +22,9 @@ public:
     TVector4 m_vUnk10;    // 0x10: AProjectilePocketPoofer copies a vector here
     TVector4 m_vUnk20;    // 0x20: AProjectileGhostRageVortex copies its position here
     TVector4 m_vUnk30;       // 0x30: AProjectileFlare's flame direction
-    TUINT8 m_aUnk40[0x9C];   // 0x40..0xDB
+    TUINT8 m_aUnk40[0x28];   // 0x40..0x67
+    TFLOAT m_fUnk68;         // 0x68: the fleabot-boss bombs read the effect's life here
+    TUINT8 m_aUnk6C[0x70];   // 0x6C..0xDB
     TUINT32 m_uUnkDC;     // 0xDC: bit 4 is read by AProjectileGhostFist
 };
 

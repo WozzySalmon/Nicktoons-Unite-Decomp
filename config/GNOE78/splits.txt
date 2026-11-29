@@ -1839,10 +1839,12 @@ game/Unk7F170D7C.cpp:
 	.ctors      start:0x7F314DCC end:0x7F314DD0
 	.dtors      start:0x7F3156AC end:0x7F3156B0
 
-game/Unk7F1720E8.cpp:
+game/AProjectileFleabotBossBomb.cpp:
 	.vmtext     start:0x7F1720E8 end:0x7F172DD0
 	.ctors      start:0x7F314DD0 end:0x7F314DD4
 	.dtors      start:0x7F3156B0 end:0x7F3156B4
+	.rodata     start:0x8008A5C0 end:0x8008A6E0
+	.bss        start:0x8012B600 end:0x8012B630
 
 game/Unk7F172DD0.cpp:
 	.vmtext     start:0x7F172DD0 end:0x7F174AB4

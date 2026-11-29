@@ -7302,3 +7302,65 @@ UNVERIFIED as expected, and two functions differ:
   - Both large functions keep the register-allocation problem AParticleEmitterMesh's had: the original keeps `pRandom` in r30, `pParticle` in r31 and the direction vector's address in r27, while ProDG picks r31 for the random pointer and r29 for the particle; Unk7's frame keeps one more eight-byte temporary (double conversion at +0x50 instead of +0x48). Reusing the direction-scale local for the second random box vector removed a whole 16-byte slot. A shared `0.0f` local and inlining the test object's calls did not reduce Unk7's instruction count and were reverted.
   - `.rodata` 0x800A7488-0x800A75A8 and `.bss` 0x8012D964-0x8012D994 are linked; the compiled `.rodata` bytes match the original over that range (vtable slots zeroed in the object). The next unit's `bad_alloc` starts at 0x800A75A8.
   - `self_check.py game/Unk7F236B6C.cpp` is clean (no problems); called with the post-link file name it misreads the linked unit's old name in `splits.txt`/`class_stubs.txt`.
+- `game/AProjectileFleabotBossBomb.cpp` (was `game/Unk7F1720E8.cpp`) has its
+  real source but stays NonMatching: 10/16 functions verify exactly (plus two
+  `_GLOBAL_` pairs that are UNVERIFIED until the unit is linked). The class is
+  a 0x70-byte `AProjectile`: an owner at 0x40, a splash effect at 0x44, two
+  spray particles at 0x48/0x4C, a collision count at 0x50, a bone id at 0x54,
+  a life/colour at 0x58, a second effect at 0x5C and the 0x10-byte
+  water-splash helper at 0x60. `Unk03` traces the flight path with OPCODE,
+  plays a sound, damages characters and shields, and spawns a surface effect
+  on platforms.
+- Rebased onto the newest main headers: `TUnk7F1E16F0.h`,
+  `AWeaponShrinkGunTargets.h` (which owns `TUnk80195D50` and the 10-argument
+  `Unk7F1E0B30` declaration), `AModelInstance.h`/`TRef.h` and
+  `AWeaponWaterSprayImpl.h` are main's; my duplicate helper headers were
+  deleted. Only one member was split out of main's padding where this unit's
+  code reads it: `TUnk7F22CF48Obj::m_fUnk68` at 0x68 (the previous
+  `m_aUnk30[0xAC]` became 0x38 + 4 + 0x70 bytes). `TUnk80195B1C.h` gained the
+  object at +0x10 with the three floats read by `fn_7F1E0B30`, rebased on
+  main's newer fields.
+- The helper's destructor is a real `~TUnk7F1E16F0()` from main's header;
+  `fn_7F1E170C` is renamed in `symbols.txt` to its compiled name
+  `_._12TUnk7F1E16F0` so the member destructor call targets the original code.
+  `Unk08` returns `m_fUnk58` and has to be inline in the class body: its
+  out-of-line copy is after the static initialiser in the original.
+- The byte casts from a hit's `TObject *` to its entity and from the owner to
+  its `TObject *` were replaced with `static_cast<ANTWorldEntity *>` and
+  `static_cast<TObject *>`; no byte arithmetic on entities remains. Doing the
+  entity cast once before the two `IsA` tests is 433 vs 425 instructions, the
+  same count as before the cast change and two fewer differing lines than
+  casting in each branch.
+- Main's newer `TRef` releases through an assignment of null, which adds two
+  stores to this unit's model release; `Unk03` is now 433 vs 425 instructions
+  (was 425 vs 425 before that header update). `Unk05` still keeps its 0.0f
+  literal in an FP register and saves one GPR fewer than the original, which
+  reloads it from an address held in r24; this was also a dead end in
+  `AProjectileFleabotBomb.cpp`. The remaining results:
+
+  ```
+    Unk05__26AProjectileFleabotBossBombRC8TVector4T1        differs    138 vs 136 insns, 96 differ
+    Unk03__26AProjectileFleabotBossBombf                    differs    433 vs 425 insns, 404 differ
+    __26AProjectileFleabotBossBomb                          differs     35 vs  35 insns,  2 differ
+    Unk06__26AProjectileFleabotBossBomb                     differs     45 vs  45 insns,  2 differ
+  ```
+
+  First differing lines as printed:
+
+  ```
+  !! stwu r1,-80(r1)                                    stwu r1, -0x40(r1)
+     mflr r0                                            mflr r0
+  !! stfd f29,56(r1)                                    stfd f30, 0x30(r1)
+  !! stfd f30,64(r1)                                    stfd f31, 0x38(r1)
+  !! stfd f31,72(r1)                                    stmw r24, 0x10(r1)
+  !! stmw r25,28(r1)                                    stw r0, 0x44(r1)
+  ```
+
+  ```
+  !! stwu r1,-5312(r1)                                  stwu r1, -0x14a0(r1)
+     mflr r0                                            mflr r0
+  !! stfd f31,5304(r1)                                  stfd f31, 0x1498(r1)
+  !! stmw r22,5264(r1)                                  stmw r25, 0x147c(r1)
+  !! stw r0,5316(r1)                                    stw r0, 0x14a4(r1)
+     mr r31,r3                                          mr r31, r3
+  ```
