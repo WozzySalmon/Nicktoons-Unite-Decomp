@@ -140,6 +140,12 @@ inline void operator delete(void *a_pMem)
 }
 
 // And the array forms (TModel::LoadTRB and ~TModel).
+// The particle emitters allocate from one of the game's memory blocks.
+inline void *operator new(TUINT a_uiSize, TMemory::MemBlock *a_pBlock)
+{
+    return TMalloc(a_uiSize, a_pBlock, TNULL, -1);
+}
+
 inline void *operator new[](TUINT a_uiSize)
 {
     return TMalloc(a_uiSize, TNULL, TNULL, -1);

@@ -439,6 +439,7 @@ config.libs = [
             Object(NonMatching, "game/AWeaponWaterSpray.cpp"),
             Object(Matching, "game/AJimmySchedule.cpp"),
             Object(NonMatching, "game/ALoadingScreenState.cpp"),
+            Object(NonMatching, "game/AParticleEmitterMesh.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

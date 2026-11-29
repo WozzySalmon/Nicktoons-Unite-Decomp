@@ -2512,10 +2512,12 @@ game/Unk7F231408.cpp:
 	.ctors      start:0x7F315074 end:0x7F315078
 	.dtors      start:0x7F315920 end:0x7F315924
 
-game/Unk7F234504.cpp:
+game/AParticleEmitterMesh.cpp:
 	.vmtext     start:0x7F234504 end:0x7F235448
 	.ctors      start:0x7F315078 end:0x7F31507C
 	.dtors      start:0x7F315924 end:0x7F315928
+	.rodata     start:0x800A7258 end:0x800A7360
+	.bss        start:0x8012D904 end:0x8012D934
 
 game/Unk7F235448.cpp:
 	.vmtext     start:0x7F235448 end:0x7F236B6C
