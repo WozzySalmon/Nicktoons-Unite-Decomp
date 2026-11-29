@@ -13,8 +13,8 @@ public:
     TGUIStyleBlock();
     virtual ~TGUIStyleBlock();
 
-    virtual TBOOL Load(PPropertyReader *a_pReader) __asm__("fn_7F281DC8");
-    virtual TBOOL Save(PPropertyWriter *a_pWriter) __asm__("fn_7F281F08");
+    virtual TBOOL Load(PPropertyReader *a_pReader);
+    virtual TBOOL Save(PPropertyWriter *a_pWriter);
 };
 
 #endif

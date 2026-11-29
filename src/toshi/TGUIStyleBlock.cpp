@@ -33,12 +33,16 @@ TBOOL TGUIStyleBlock::Load(PPropertyReader *a_pReader)
     if (pProperties) {
         TGUIManager *pManager = TGUIManager::GetSingleton();
         TGUIDeserialisable *pObject = TGUIDeserialisable::Create(pProperties);
-        if (!pObject || !pObject->GetClass()->IsA(&TGUIStyle::ms_oClass)) {
-            if (pObject) {
-                TString8 strMessage("Top-level style is not a TGUIStyle!");
-                a_pReader->Warning(strMessage);
-            }
+        // Two exits with the same tail: the compiler merges them after
+        // scheduling, and the warning's block is scheduled as one with its
+        // own delete (one `if (!pObject || ...)` exit schedules differently).
+        if (!pObject) {
+            delete pProperties;
+            return TFALSE;
+        }
 
+        if (!pObject->GetClass()->IsA(&TGUIStyle::ms_oClass)) {
+            a_pReader->Warning("Top-level style is not a TGUIStyle!");
             delete pProperties;
             return TFALSE;
         }

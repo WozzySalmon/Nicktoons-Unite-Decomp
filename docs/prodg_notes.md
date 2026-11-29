@@ -549,6 +549,14 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   lines and runs fncmp -q finds it fast). A store that is overwritten later
   in the function is scheduled first, so keep "redundant" stores the
   original has (GetMemInfo's second `m_uiLargestHole = 0`).
+- Identical exits are merged after scheduling (cross-jumping), so they
+  schedule differently from one shared exit. When the original jumps into
+  the middle of a `delete p; return 0;` tail and the instructions before
+  the jump are scheduled oddly (a stack address set up before `mr r3,rX`,
+  `addi r3,r1,8` before a string's `addi r4,r4,lo`), write the exits
+  separately: `if (!o) { delete p; return 0; } if (!ok) { warn; delete p;
+  return 0; }`, not `if (!o || !ok) { if (o) warn; delete p; return 0; }`.
+  That matched TGUIStyleBlock::Load; `tools/m2c.sh` can't show it.
 - Address arithmetic shape matters: `(TUINT)p + size + 0xC` gives
   `add; addi`, an inline returning `(void *)((TUINT)this + 0xC)` then
   `+ size` in a second statement gives `addi; add` on the same register.
