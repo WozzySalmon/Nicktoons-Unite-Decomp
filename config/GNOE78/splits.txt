@@ -3151,10 +3151,12 @@ game/Unk7F2B1F6C.cpp:
 	.ctors      start:0x7F3151E8 end:0x7F3151EC
 	.dtors      start:0x7F315A70 end:0x7F315A74
 
-game/Unk7F2B2894.cpp:
+toshi/TIndexPoolResource.cpp:
 	.vmtext     start:0x7F2B2894 end:0x7F2B2E24
 	.ctors      start:0x7F3151EC end:0x7F3151F0
 	.dtors      start:0x7F315A74 end:0x7F315A78
+	.rodata     start:0x800B1380 end:0x800B1450
+	.bss        start:0x80133980 end:0x801339B0
 
 game/Unk7F2B2E24.cpp:
 	.vmtext     start:0x7F2B2E24 end:0x7F2B38EC

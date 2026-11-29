@@ -1320,3 +1320,30 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     unit's `_GLOBAL_.I/.D` after it instead of after `GetClass`.
   - `.rodata` stops at 0x8008DA28, where the next unit's `bad_alloc` starts;
     `lbl_8008DA10` (the class name) had to be split there.
+- `toshi/TIndexPoolResource.cpp` (was `game/Unk7F2B2894.cpp`) is linked:
+  the GameCube TIndexPoolResource (0x3C bytes) is OpenBarnyard's platform
+  pool with one difference: instead of an index offset, pointer and lock
+  count at 0x38, it holds one pointer to an index-data buffer object whose
+  vtable is at 0x18. `Create` rounds `maxIndices * factory index size` up
+  to 32 bytes and constructs one of three buffers (0x1C, 0x30 or 0x24
+  bytes) according to `m_uiFlags & 7`, passing 0x20 as the allocation's
+  alignment and `flags & 0x20` as a bool. `Lock` calls Validate for the
+  dynamic usages and stores the buffer's returned pointer in
+  `LockBuffer::pBuffer` (+4, not `uiOffset`); `Unlock` pads the written
+  indices out to the next 32-byte boundary with TUtil::MemSet.
+  - Reading virtual calls in this engine: the vtable's first function
+    pointer is at vptr+0xC, and a call site loads the (zero) offset word
+    with `lha 8N(r9)` and the function with `lwz 8N+4(r9)`. So `lha
+    0x30(r9)` in OnDestroy is slot 5 (Invalidate), not DestroyResource;
+    `lha 0x28(r9)` in Lock is Validate. The buffer's slots 0/1/2/3 were
+    named `Unk08`/`Unk10`/`Unk18`/`Unk20` from those call offsets; there
+    is no decomp of this GameCube renderer to name them from.
+  - Matching details: `TBOOL bFlag = TFALSE; if (flags & 0x20) bFlag =
+    TTRUE;` before the size calculation keeps the zero in r28 across the
+    factory call and gives the branch + `li r28,1`. Using `TUINT uiType =
+    m_uiFlags & 7;` generates the original's `cmplwi` switch re-test;
+    a plain `m_uiFlags & 7` reuses the signed `cmpwi`. The state tests in
+    Validate/Invalidate needed explicit if/else (`bValid = 0` first) to
+    get `bne` with the zero branch in the fallthrough. `TINT iLockCount`
+    and a reloaded `m_uiFlags` give Lock the separate `clrlwi r0,r9,16`
+    and its common epilogue.
