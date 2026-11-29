@@ -520,6 +520,7 @@ config.libs = [
             Object(Matching, "game/ADoodleBobSchedule.cpp"),
             Object(NonMatching, "game/AGhostGeneric.cpp"),
             Object(NonMatching, "game/AShieldDoomsday.cpp"),
+            Object(Matching, "game/AShieldCalamitousCrocker.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

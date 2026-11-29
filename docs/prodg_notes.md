@@ -4446,3 +4446,27 @@ overlay set through `fn_7F011158`). Found:
   functions' renames and both vtables are there too.
 - Tool note: `tools/fncmp.py -v all` crashes at the end with
   `FileNotFoundError` for `out_3.9.3.o` when that compiler folder is missing.
+- `game/AShieldCalamitousCrocker.cpp` (was `game/Unk7F1F399C.cpp`): slot 14
+  (fn_7F1F3BBC) adds the offset at 0x180 to the position and passes it to
+  AShield's slot 14, which takes the position since main gave entity slot 14
+  its `const TVector4 &` argument. The constructor, destructor, five virtual
+  functions, the static initialiser, the class registration and all of
+  `.rodata` (strings, 1.0f/-1.0f/0.0f, both vtables and the class name) and
+  its `.bss` TClass verify.
+- The constructor is `AShield(&lbl_80197000, TString8("fx_crockershieldglow"),
+  a_pUnk, 1.0f)` followed by three `new TUnk7F1F4734` effects (TMalloc 0x40,
+  vtable lbl_8009FF98 at 0x34) and a copy of the caller's TVector4 to 0x180.
+  There is no class-specific operator new: the unit includes `<new>` first,
+  and the effect has eight bytes of padding after the 0x38-byte base so the
+  ordinary operator new emits the original's TMalloc(0x40, 0, 0, -1)+ctor
+  pair. The destructor calls the effects' virtual delete at vtable slot 1.
+- All of this unit's functions are declared without `__asm__` labels; their
+  original `fn_` names were renamed in `symbols.txt` to the mangled names
+  that ProDG emits (constructor, destructor and the five virtual overrides).
+- `TUnk7F1ED53C.h`'s slot 1 was corrected to take the three arguments that
+  `fn_7F1ED9E0` actually reads (slot 33 calls it with a vector built from
+  0x60 and `m_fUnk174 * lbl_80198384`, the caller's vector and the hit object).
+  Slot 2 stays argumentless: `fn_7F1EDC80` reads none.
+- .rodata begins with `bad_alloc`, then TRenderName.h's "[ERROR] %s is to
+  long..." string, then the pooled name, three floats, the two vtables and
+  the class name; two TSTRIPPED functions supply -1.0f and 0.0f in that order.
