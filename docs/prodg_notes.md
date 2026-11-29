@@ -3527,3 +3527,35 @@ overlay set through `fn_7F011158`). Found:
     `Unk7F1C0EC0__26ABikiniBottomRebelSchedulei` (0x7F0AE2E0) a single
     ternary as the virtual call's first argument makes the vtable loads
     precede the branch, as in the original.
+- `game/ABarrier.cpp` (was `game/Unk7F15D79C.cpp`) is linked. A world entity
+  (0xD0 bytes, no data of its own) whose slot 34 reads an "AABBDimensions"
+  vector (halved), calls slot 66 with it, copies it into the collision filter
+  at 0x20, and reads a "CollisionMask" name or list of names into the filter's
+  flags at 0x38; slots 12 and 14 copy the vector from slot 29 into the filter's
+  0x10. The destructor deletes the filter through the derived class's vtable.
+  vtdiff.py against ANTWorldEntity gives only slots 1, 12, 14 and 34; all
+  five non-registration functions are renamed to their mangled names in
+  link.json.
+- The filter is the 0x50-byte `TUnk7F06FA48`, but this unit constructs only its
+  0x40-byte base (fn_7F068444) and deletes through the base's vtable at +0x40.
+  `include/game/ACameraCollisionEdge.h` is used as main has it: its base's
+  `operator new` allocating 0x50 is required by the asm. Removing it makes
+  both this constructor and ACameraCollisionEdge's allocate 0x44 instead
+  (`li r3,68` against the original's `li r3,0x50`), so it was kept. The unit
+  includes `<new>` first for its registration's placement new.
+- `include/game/TUnk7F069E78.h` needed `Unk7F069EB8` (fills a vector), the
+  `Unk7F0699C0` property lookup, its 0x14-byte result (type at +8, count at
+  +0xC, string-pointer array or one string at +0x10), the free `fn_7F0626F4`
+  taking a plain `const char *`, and `lbl_80197CF8` (7, the default mask).
+  GCC only strength-reduces the mask loop when the array pointer is a local
+  and the array is indexed; that also chooses the original's registers.
+- Two stand-ins supply the leftovers in this unit's .rodata without a free
+  TSTRIPPED function. `ABarrier::UnkStripped1()` is declared TSTRIPPED and
+  defined inline in the header: its empty string is parsed before the unit's
+  other strings and gives the four zero bytes after "bad_alloc". The -1.0f
+  must sit after slot 34's 0.5f and before the vtables, so
+  `ABarrier::UnkStripped2()` is a TSTRIPPED static member declared in the
+  header and defined in the .cpp immediately after slot 34 (as in
+  AActorJorgen); an inline copy emits it at the end of the unit's rodata.
+  Without both constants the whole .data section and every absolute address
+  in the game shift by 8.

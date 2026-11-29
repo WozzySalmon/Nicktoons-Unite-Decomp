@@ -150,7 +150,6 @@ game/Unk7F1595C8.cpp
 game/Unk7F159C30.cpp
 game/Unk7F15A8FC.cpp
 game/Unk7F15C208.cpp
-game/Unk7F15D79C.cpp
 game/Unk7F15DC10.cpp
 game/Unk7F15E5FC.cpp
 game/Unk7F15FB5C.cpp

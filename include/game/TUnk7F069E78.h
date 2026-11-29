@@ -2,6 +2,8 @@
 #define GAME_TUNK7F069E78_H
 
 #include "toshi/Defines.h"
+#include "toshi/TPString8.h"
+#include "toshi/TVector4.h"
 
 // The property list passed to the world entities' slot 34 (Unk7F0828CC).
 // Its float getter takes the property name as a plain C string (fn_7F069C10
@@ -19,6 +21,25 @@ public:
     // Writes the value of the property a_pName to a_rValue (ATeleporterHelper
     // reads entity names with it).
     TBOOL Unk7F06A0F4(const char *&a_rValue, const char *a_pName) const __asm__("fn_7F06A0F4");
+    // Fills a vector from four named floats (fn_7F069D88).
+    void Unk7F069EB8(TVector4 &a_rValue, const char *a_pName) const __asm__("fn_7F069EB8");
+    // Finds a property by name; entries are 0x14 bytes each.
+    class TUnk7F0699C0 *Unk7F0699C0(const char *a_pName) const __asm__("fn_7F0699C0");
 };
+
+// One entry returned by TUnk7F069E78::Unk7F0699C0. Type 7 holds an array of
+// string pointers at 0x10, counted at 0xC; the other types hold one string.
+class TUnk7F0699C0 {
+public:
+    TUINT8 m_aUnk00[0x8];
+    TINT m_iUnk08;
+    TINT m_iUnk0C;
+    const char **m_pUnk10;
+};
+
+// fn_7F0626F4 maps one collision group name to its bit mask; it is called
+// with a plain C string. lbl_80197CF8 in .sdata2 holds the default mask, 7.
+extern const TINT lbl_80197CF8;
+TINT Unk7F0626F4(const char *a_szName) __asm__("fn_7F0626F4");
 
 #endif
