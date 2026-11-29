@@ -34,10 +34,13 @@ public:
     // The type of an array (after PROPNAME, as in OpenBarnyard).
     static const TClass *TYPE_ARRAY __asm__("lbl_80195FF0");
 
-    // OpenBarnyard's constructor from a pooled string and destructor; both
-    // are out of line here and keep their addresses.
-    PPropertyValue(const TPString8 &a_rString) __asm__("fn_7F28AA00");
-    ~PPropertyValue() __asm__("fn_7F28AD70");
+    // OpenBarnyard's constructors from an integer (fn_7F28A9B0 stores the
+    // INT type and the value) and from a pooled string, and its destructor
+    // (fn_7F28AD70, which frees the value by type). They are out of line in
+    // the unit that is not decompiled yet.
+    PPropertyValue(TINT a_iValue);
+    PPropertyValue(const TPString8 &a_rString);
+    ~PPropertyValue();
 
     const TClass *m_pType; // 0x0
     TUINT32 m_uValue;      // 0x4: OpenBarnyard's union of the values
