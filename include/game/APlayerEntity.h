@@ -27,7 +27,7 @@ public:
     virtual void Unk7F086538() __asm__("fn_7F086538"); // slot 78
     virtual void Unk7F0867E8() __asm__("fn_7F0867E8"); // slot 79
     virtual void Unk7F086264() __asm__("fn_7F086264"); // slot 80
-    virtual void Unk7F080388() __asm__("fn_7F080388"); // slot 81
+    virtual TBOOL Unk7F080388() __asm__("fn_7F080388"); // slot 81: AGameState tests it before adding a controller
     virtual void Unk7F0A7658() __asm__("fn_7F0A7658"); // slot 82
     virtual void Unk7F0A4EBC() __asm__("fn_7F0A4EBC"); // slot 83
     virtual void Unk7F0A7680() __asm__("fn_7F0A7680"); // slot 84

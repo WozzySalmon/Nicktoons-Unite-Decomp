@@ -10,7 +10,6 @@
 // The 1/60f multiplier in the preceding unit's .rodata.
 extern const TFLOAT lbl_800529CC[];
 
-extern TUnk80195D14 *lbl_80195D14;
 extern TUnk801956A0 *lbl_801956A0;
 extern TUnk80195730 *lbl_80195730;
 
@@ -25,7 +24,7 @@ TBOOL ANickToonsWorldState::Unk7F06F144(TINT a_iCommand, const TInputInterface::
     if (a_pEvent->m_pSource->GetClass()->IsA(pClass)) {
         TInputDevice *pDevice = a_pEvent->m_pSource;
         if (a_iCommand == 0x39 && a_pEvent->m_eEventType == 0) {
-            if (lbl_80195D14->Unk7F1C5B08(pDevice)) {
+            if (TUnk80195D14::ms_pSingleton->Unk7F1C5B08(pDevice)) {
                 lbl_801956A0->Unk7F0278CC(pDevice);
                 Unk7F06E690(5);
                 Unk7F06E780();
@@ -41,7 +40,7 @@ TBOOL ANickToonsWorldState::Unk7F06F144(TINT a_iCommand, const TInputInterface::
         if (bResult != 0)
             a_pEvent->StartRepeat();
     } else {
-        bResult = lbl_80195D14->Unk7F1C653C(a_iCommand, a_pEvent);
+        bResult = TUnk80195D14::ms_pSingleton->Unk7F1C653C(a_iCommand, a_pEvent);
     }
     if (bResult != 0)
         goto end;

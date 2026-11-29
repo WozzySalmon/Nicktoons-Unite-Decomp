@@ -8,6 +8,8 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TColor.h"
 #include "game/AGameState.h"
+#include "game/APlayerEntity.h"
+#include "game/TUnk80195D14.h"
 #include "game/TUnk7F0154C0.h"
 #include "game/TUnkGUIElement.h"
 
@@ -63,102 +65,6 @@ public:
     void Unk7F011B74() __asm__("fn_7F011B74");
     static TUnk7F0115C4 *ms_pSingleton __asm__("lbl_80195650");
 };
-
-// A player (a world entity: its vtable pointer is at 0x14).
-class TUnkPlayer {
-public:
-    TUINT8 m_aUnk00[0x14];
-    virtual void Unk0();
-    virtual void Unk1();
-    virtual void Unk2();
-    virtual void Unk3();
-    virtual void Unk4();
-    virtual void Unk5();
-    virtual void Unk6();
-    virtual void Unk7();
-    virtual void Unk8();
-    virtual void Unk9();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
-    virtual void Unk19();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
-    virtual void Unk25();
-    virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35();
-    virtual void Unk36();
-    virtual void Unk37();
-    virtual void Unk38();
-    virtual void Unk39();
-    virtual void Unk40();
-    virtual void Unk41();
-    virtual void Unk42();
-    virtual void Unk43();
-    virtual void Unk44();
-    virtual void Unk45();
-    virtual void Unk46();
-    virtual void Unk47();
-    virtual void Unk48();
-    virtual void Unk49();
-    virtual void Unk50();
-    virtual void Unk51();
-    virtual void Unk52();
-    virtual void Unk53();
-    virtual void Unk54();
-    virtual void Unk55();
-    virtual void Unk56();
-    virtual void Unk57();
-    virtual void Unk58();
-    virtual void Unk59();
-    virtual void Unk60();
-    virtual void Unk61();
-    virtual void Unk62();
-    virtual void Unk63();
-    virtual void Unk64();
-    virtual void Unk65();
-    virtual void Unk66();
-    virtual void Unk67();
-    virtual void Unk68();
-    virtual void Unk69();
-    virtual void Unk70();
-    virtual void Unk71();
-    virtual void Unk72();
-    virtual void Unk73();
-    virtual void Unk74();
-    virtual void Unk75();
-    virtual void Unk76();
-    virtual void Unk77();
-    virtual void Unk78();
-    virtual void Unk79();
-    virtual TBOOL Unk80();
-};
-
-// The players and their controllers.
-class TUnk80195D14 {
-public:
-    TUINT32 m_uiUnk00;
-    TUnkPlayer *m_apPlayers[4]; // 0x4
-    TINT m_aiControllers[4];    // 0x14
-};
-extern TUnk80195D14 *lbl_80195D14;
 
 // The state that asks for a missing controller (game/Unk7F012F1C.cpp).
 class AControllerRemovedState : public AGameState {
@@ -282,10 +188,10 @@ TBOOL AGameState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (!Unk7F010818()) {
         AControllerRemovedState *pState = new AControllerRemovedState(1, Unk24());
-        TUnk80195D14 *pPlayers = lbl_80195D14;
+        TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
 
         for (TINT i = 0; i < 4; i++) {
-            if (pPlayers->m_apPlayers[i]->Unk80())
+            if (pPlayers->m_apPlayers[i]->Unk7F080388())
                 pState->AddController(pPlayers->m_aiControllers[i]);
         }
 
