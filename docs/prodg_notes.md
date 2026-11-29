@@ -3088,3 +3088,16 @@ overlay set through `fn_7F011158`). Found:
   - The two vtables were renamed to `_vt.11AActorWorld` and
     `_vt.11AActorWorld.7TObject` in symbols.txt, and the constructor and
     destructor to `__11AActorWorld` / `_._11AActorWorld`.
+- `game/AJellyFishHarvesterBottom.cpp` (was `game/Unk7F0E7EE0.cpp`) is linked.
+  `AJellyFishHarvesterBottom` is a 0x160-byte child of `ANTWorldEntityAnimated`:
+  its constructor gives the entity the pooled name `"jellyfishharvesterbase"`
+  and installs its own primary (`lbl_80067DE8`) and TObject (`lbl_80068078`)
+  vtables; `Unk7F0E804C` (renamed from `fn_7F0E804C` to its compiled name
+  `Unk7F0E804C__25AJellyFishHarvesterBottomi`) calls slot 18 with 1 or 0
+  according to its argument.
+  The 0x10 bytes at 0x150 are never read by this unit's code.
+- Its `.rodata` needs the `TSTRIPPED` empty-string stand-in (as in
+  `AActorCarl`): without it GCC put the constructor's pooled string at
+  `bad_alloc+0xC`, where the original has four zero bytes and the string at
+  `+0x10`. The one-byte mismatch in the built `vmtext.bin` was the string's
+  `@l` immediate in the constructor, not a code-generation difference.

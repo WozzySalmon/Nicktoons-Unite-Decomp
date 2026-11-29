@@ -921,10 +921,12 @@ game/Unk7F0E76A0.cpp:
 	.ctors      start:0x7F314B8C end:0x7F314B90
 	.dtors      start:0x7F315470 end:0x7F315474
 
-game/Unk7F0E7EE0.cpp:
+game/AJellyFishHarvesterBottom.cpp:
 	.vmtext     start:0x7F0E7EE0 end:0x7F0E81A0
 	.ctors      start:0x7F314B90 end:0x7F314B94
 	.dtors      start:0x7F315474 end:0x7F315478
+	.rodata     start:0x80067DC0 end:0x800680C0
+	.bss        start:0x80128C7C end:0x80128CAC
 
 game/Unk7F0E81A0.cpp:
 	.vmtext     start:0x7F0E81A0 end:0x7F0E86AC

@@ -474,6 +474,7 @@ config.libs = [
             Object(Matching, "game/APropTriggerEndLevel.cpp"),
             Object(Matching, "game/AActorCindy.cpp"),
             Object(Matching, "game/AActorWorld.cpp"),
+            Object(Matching, "game/AJellyFishHarvesterBottom.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())
