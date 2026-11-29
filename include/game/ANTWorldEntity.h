@@ -3,6 +3,7 @@
 
 #include "toshi/T2SList.h"
 #include "game/ANTEntityComponent.h"
+#include "game/TUnk7F074AB4.h"
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
 #include "toshi/TPString8.h"
@@ -180,7 +181,7 @@ public:
     TUINT8 m_aUnk70[0x10];         // 0x70..0x7F
     TFLOAT m_fUnk80;               // 0x80: scaled by APickupSolid's fn_7F148100
     TUINT8 m_aUnk84[0x18];         // 0x84..0x9B
-    AMotorComponent *m_pMotor;     // 0x9C
+    TUnk7F074AB4 *m_pMotor;        // 0x9C
     TUINT8 m_aUnkA0[0x4];          // 0xA0
     AAIMoveProbe *m_pMoveProbe;    // 0xA4
     TUINT8 m_aUnkA8[0xC];          // 0xA8..0xB3

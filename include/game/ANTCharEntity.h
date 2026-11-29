@@ -122,7 +122,10 @@ public:
     TUINT8 m_aUnk178[0x4];   // 0x178..0x17B
     TINT m_iUnk17C;          // 0x17C (AEnemy's 0x18C)
     TINT m_iUnk180;          // 0x180 (AEnemy's 0x190)
-    TUINT8 m_aUnk184[0x15C]; // 0x184..0x2DF
+    TUINT8 m_aUnk184[0x118]; // 0x184..0x29B
+    TINT m_iUnk29C;          // 0x29C: APropPlayerTeleport tests it for Danny
+    TUINT8 m_aUnk2A0[0x30];  // 0x2A0..0x2CF
+    TVector4 m_vUnk2D0;      // 0x2D0: APropPlayerTeleport's new position
 };
 
 #endif

@@ -20,6 +20,10 @@ public:
     APlayerEntity(void *a_pUnk318, const TPString8 &a_rName) __asm__("fn_7F09B190");
 
     void Unk7F0A0190(TINT a_iUnk) __asm__("fn_7F0A0190");
+    // Both clear the player's teleport/harvest state (fn_7F0A33DC,
+    // fn_7F0A5E1C), called by APropPlayerTeleport.
+    void Unk7F0A33DC() __asm__("fn_7F0A33DC");
+    void Unk7F0A5E1C() __asm__("fn_7F0A5E1C");
 
     virtual void Unk7F09FC4C() __asm__("fn_7F09FC4C"); // slot 145
     virtual void Unk7F0A2B08() __asm__("fn_7F0A2B08"); // slot 146
@@ -81,7 +85,7 @@ public:
     TUINT8 m_aUnk2EC[0xC];         // 0x2EC..0x2F7
     TINT m_iUnk2F8;                // 0x2F8
     TUINT8 m_aUnk2FC[0x1C];        // 0x2FC..0x317
-    void *m_pUnk318;               // 0x318
+    TINT m_pUnk318;                // 0x318: the player index used for respawns
     TUINT8 m_aUnk31C[0x44C - 0x31C]; // 0x31C..0x44B
     TUnk7F0AEAF8 *m_pUnk44C;       // 0x44C: ADannyBehaviour's slot 25
 };

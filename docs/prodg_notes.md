@@ -5161,3 +5161,30 @@ vtable, and a TPString8Static holds "L13_CS2".
     "[ERROR] ..." string after "bad_alloc"; the constructor's 1.0f and two
     TSTRIPPED stand-ins (-1.0f, 0.0f) fill 0x8009FC4C-0x8009FC54 before the
     vtable. `.rodata` is 0x8009FC18-0x8009FF70, `.bss` the 0x30-byte TClass.
+- `game/APropPlayerTeleport.cpp` (was `game/Unk7F131DDC.cpp`) has its real
+  source but stays NonMatching: 15/23 functions match and the `.rodata`
+  layout is still wrong. The class is an `ANTWorldEntity` (0x140 bytes,
+  alignment 16, TClass version 0) whose six overrides are slots 1, 11, 32,
+  34, 35 and 43. It reads `AABBDimensions`/`RespawnPoint`/`TriggerOnce`/
+  `Delay`/`ForceUnshadow` in slot 34, and keeps a `T2Vector` of (player,
+  remaining delay) entries at 0xE0: slot 32 adds players, slot 11/43 and
+  `Unk7F1326CC` count their delays down and move them to a respawn offset,
+  then erase the entry. The four offsets are the static table
+  `APropPlayerTeleport_aOffsets`; the players come from
+  `TUnk80195D14::ms_pSingleton->m_apPlayers[0..3]`.
+  - The player list is OpenBarnyard's `T2Vector<T, 8>` (include/toshi/
+    T2Vector.h). Its `Size`, `PushBack`, `GetIterator` and `Erase` are
+    out-of-line explicit specializations in this unit, and the original
+    `fn_` names were renamed to GCC's template mangled names. The first three
+    now match byte for byte; `Erase` still differs in register allocation.
+  - Constructor field order matters: assigning `m_iUnkE0`/`m_iUnk128` before
+    `m_iUnk124`/`m_iUnk12C`/the delay makes ProDG use r28 for 0 and r7 for 1
+    as in the original.
+  - `include/toshi/TRenderName.h` must be included for the `[ERROR]` string
+    before the class's strings. The respawn-offset table is still emitted
+    after the vtables instead of at `lbl_80076CB0`, so the `.rodata` bytes do
+    not match and `matching` is false in `link.json`.
+  - `APlayerEntity`'s field at 0x318 is a `TINT` player index, not a pointer;
+    `TUnk801956B8::Unk7F02F6F4` takes that int as its first argument. The
+    motor at 0x9C is `TUnk7F074AB4` (include/game/TUnk7F074AB4.h), so its
+    collision-mask word at 0x24 is written without a cast.

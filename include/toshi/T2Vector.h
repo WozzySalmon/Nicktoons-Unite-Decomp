@@ -1,0 +1,41 @@
+#ifndef TOSHI_T2VECTOR_H
+#define TOSHI_T2VECTOR_H
+
+#include "toshi/Defines.h"
+
+// The fixed-capacity vector of OpenBarnyard (Toshi 2.0), with only the
+// members this game's units use. T is stored inline, so the object is a
+// count followed by MaxSize entries.
+template <class T, TINT MaxSize>
+class T2Vector {
+public:
+    class Iterator {
+    public:
+        Iterator() {}
+        Iterator(TINT a_iIndex, T2Vector *a_pVector)
+            : m_iIndex(a_iIndex), m_pVector(a_pVector)
+        {
+        }
+
+        T &Value() { return m_pVector->At(m_iIndex); }
+        T *Get() { return &m_pVector->At(m_iIndex); }
+        TINT Index() const { return m_iIndex; }
+
+        TINT m_iIndex;   // 0x0
+        T2Vector *m_pVector; // 0x4
+    };
+
+    TINT Size() const;
+    T *PushBack();
+    T &At(TINT a_iIndex) { return m_aItems[a_iIndex]; }
+    Iterator GetIterator(TINT a_iIndex);
+    Iterator Erase(const Iterator &a_rIterator);
+
+    TINT m_iNumElements; // 0x0
+    T m_aItems[MaxSize]; // 0x4
+};
+
+// Size, PushBack, GetIterator and Erase are instantiated out of line in the
+// unit that uses a given T2Vector (they have their own addresses there).
+
+#endif

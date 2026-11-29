@@ -19,6 +19,8 @@ public:
 
     TUINT8 m_aUnk150[0x164 - 0x150];
     void *m_pUnk164; // 0x164
+    TUINT8 m_aUnk168[0x10]; // 0x168..0x177
+    TINT m_iUnk178; // 0x178: APropPlayerTeleport sets this when it teleports
 
     static TUnk80195960 *ms_pSingleton __asm__("lbl_80195960");
 };

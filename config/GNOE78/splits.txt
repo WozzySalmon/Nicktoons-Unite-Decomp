@@ -1243,10 +1243,12 @@ game/Unk7F1304F4.cpp:
 	.ctors      start:0x7F314C64 end:0x7F314C68
 	.dtors      start:0x7F315548 end:0x7F31554C
 
-game/Unk7F131DDC.cpp:
+game/APropPlayerTeleport.cpp:
 	.vmtext     start:0x7F131DDC end:0x7F132904
 	.ctors      start:0x7F314C68 end:0x7F314C6C
 	.dtors      start:0x7F31554C end:0x7F315550
+	.rodata     start:0x80076C10 end:0x80076F90
+	.bss        start:0x8012A3CC end:0x8012A3FC
 
 game/Unk7F132904.cpp:
 	.vmtext     start:0x7F132904 end:0x7F1339CC

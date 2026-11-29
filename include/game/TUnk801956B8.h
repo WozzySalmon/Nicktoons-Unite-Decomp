@@ -7,7 +7,7 @@
 // original's code, so the function keeps its address's name.
 class TUnk801956B8 {
 public:
-    void Unk7F02F6F4(void *a_pUnk, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3,
+    void Unk7F02F6F4(TINT a_iUnk, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3,
                      TINT a_iUnk4) __asm__("fn_7F02F6F4");
 
     TUINT8 m_aUnk00[0x408];
