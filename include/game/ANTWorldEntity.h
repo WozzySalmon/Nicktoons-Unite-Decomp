@@ -39,7 +39,7 @@ public:
     virtual void Unk7F23A160() __asm__("fn_7F23A160"); // slot 10
 
     TUINT8 m_aUnk00[0x4]; // 0x00..0x03
-    void *m_pUnk4;        // 0x04: AActor stores its second argument here
+    TINT m_iUnk04;        // 0x04: the entity id (ANTEntityManager looks entities up by it; AActor stores its second argument here)
     // The world entity's name string: ANTWorldEntity's constructor builds it
     // at 0x8; AActorWanda's overwrites it with "wanda".
     TString8 m_strUnk8; // 0x08

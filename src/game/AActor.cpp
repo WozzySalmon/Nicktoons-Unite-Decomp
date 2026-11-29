@@ -37,7 +37,7 @@ void AActor::Unk6(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
     ANTWorldEntityAnimated::Unk6(a_iUnk1, a_iUnk2, a_iUnk3);
 }
 
-TBOOL AActor::Unk7F19D670(const TString8 &a_rString, void *a_pUnk4)
+TBOOL AActor::Unk7F19D670(const TString8 &a_rString, TINT a_iId)
 {
     TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_rString);
     void *pFound = TUnk80195678::ms_pSingleton->Unk7F021938(&strName);
@@ -62,7 +62,7 @@ TBOOL AActor::Unk7F19D670(const TString8 &a_rString, void *a_pUnk4)
         oModel2->Unk7F05D948(ANTWorldEntity::Unk7F083E9C, this);
     }
 
-    m_pUnk4 = a_pUnk4;
+    m_iUnk04 = a_iId;
     Unk7F08461C(0);
     m_oListener.Connect(&m_pAnimD0->m_oEmitter44, this, Unk7F19D934, 0);
     return TTRUE;

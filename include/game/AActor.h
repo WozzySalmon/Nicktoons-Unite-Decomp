@@ -19,7 +19,7 @@ public:
 
     // Connects this actor to the animatable object's model and its animation
     // events. The second argument is stored at 0x4.
-    TBOOL Unk7F19D670(const TString8 &a_rString, void *a_pUnk4);
+    TBOOL Unk7F19D670(const TString8 &a_rString, TINT a_iId);
     // Called for each c_r_hand breakpoint event (the middle argument is the
     // emitter's owner and is not read here).
     void Unk7F19D9CC(AAnimatableObject *a_pObject, AAnimationBreakpointFrame *a_pBreakpoint);
