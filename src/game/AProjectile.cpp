@@ -4,19 +4,13 @@
 #include <new>
 #include "game/AProjectile.h"
 #include "game/ARandom.h"
+#include "game/TUnk80195C20.h"
 #include "toshi/TStringManager.h"
 
 // Tables of projectile names in the game's .data; their strings are the
 // ones the two lookups compare.
 extern const TCHAR *lbl_800B81FC[10];
 extern const TCHAR *lbl_800B8224[3];
-
-// The object at lbl_80195C20, which Unk06 hands the projectile back to.
-class TUnk80195C20 {
-public:
-    void Unk7F16D650(AProjectile *a_pProjectile) __asm__("fn_7F16D650");
-};
-extern TUnk80195C20 *lbl_80195C20;
 
 TINT Unk7F16C240(TINT a_iUnk) __asm__("fn_7F16C240");
 TINT Unk7F16C368(const TCHAR *a_szName) __asm__("fn_7F16C368");
@@ -144,6 +138,6 @@ void AProjectile::Unk06()
     if (m_iUnk30 == 0)
         return;
 
-    lbl_80195C20->Unk7F16D650(this);
+    TUnk80195C20::ms_pSingleton->Unk7F16D650(this);
     m_iUnk30 = 0;
 }

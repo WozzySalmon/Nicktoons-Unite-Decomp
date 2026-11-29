@@ -27,6 +27,8 @@ public:
     virtual void Unk7F18BA1C() __asm__("fn_7F18BA1C"); // does nothing
     virtual void Unk7F18B490(TBOOL a_bUnk) __asm__("fn_7F18B490");
     virtual TINT Unk7F18B524(TBOOL a_bUnk1, TBOOL a_bUnk2) __asm__("fn_7F18B524");
+    // Calls fn_7F02F6F4 on the holding entity when it is an APlayerEntity.
+    void Unk7F18B8E0(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F18B8E0");
 
     AModelInstance *m_pUnk04; // 0x4: a counted model
     void *m_pEntity; // 0x8: the entity holding the weapon (fn_7F18B524 checks for an APlayerEntity)

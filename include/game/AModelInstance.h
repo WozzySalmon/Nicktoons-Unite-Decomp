@@ -4,6 +4,8 @@
 #include "toshi/Defines.h"
 #include "toshi/TMatrix44.h"
 
+class TString8;
+
 // A model instance (its unit is not decompiled yet). Only what
 // AAnimatableObject's counted pointer and the sound breakpoint need: the
 // reference count is at 0 and the TObject-like part with the virtual Delete
@@ -35,6 +37,11 @@ public:
     void Unk7F05D870() __asm__("fn_7F05D870");
     void Unk7F05C808() __asm__("fn_7F05C808");
     void Unk7F05C010(TINT a_iUnk) __asm__("fn_7F05C010");
+    void Unk7F05D0AC() __asm__("fn_7F05D0AC");
+    // Returns fn_7F05C16C()'s result; on -1 it calls fn_7F2A247C with a_rName.
+    TINT Unk7F05C1C0(const TString8 &a_rName) __asm__("fn_7F05C1C0");
+    // Multiplies a_rMatrix by matrices built from the model's transform.
+    void Unk7F05C25C(TINT a_iUnk, TMatrix44 &a_rMatrix) __asm__("fn_7F05C25C");
 };
 
 #endif

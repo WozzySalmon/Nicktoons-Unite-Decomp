@@ -1,0 +1,36 @@
+#ifndef GAME_TUNK80195C20_H
+#define GAME_TUNK80195C20_H
+
+// Placeholder for the projectile manager (its own unit is still the
+// original's code, so its other functions keep their addresses' names).
+// AProjectile's Unk06 hands completed projectiles back to it.
+
+#include "toshi/Defines.h"
+#include "toshi/TVector4.h"
+
+class AProjectile;
+
+// The object fn_7F16D5C4 allocates (fn_7F16D7CC) and fills in.
+class TUnk7F16D7CC {
+public:
+    TUINT8 m_aUnk00[0x40]; // 0x0
+    void *m_pUnk40;        // 0x40
+    TUINT8 m_aUnk44[0x40]; // 0x44
+    TINT m_iUnk84;         // 0x84
+    TUINT8 m_aUnk88[0x28]; // 0x88
+    void *m_pUnkB0;        // 0xB0
+    TBOOL m_bUnkB4;        // 0xB4
+    TUINT8 m_aUnkB8[0x8];  // 0xB8
+    TVector4 m_vUnkC0;     // 0xC0
+};
+
+class TUnk80195C20 {
+public:
+    void Unk7F16D650(AProjectile *a_pProjectile) __asm__("fn_7F16D650");
+    TUnk7F16D7CC *Unk7F16D5C4(TINT a_iValue, const TVector4 &a_rPos, const TVector4 &a_rDirection)
+        __asm__("fn_7F16D5C4");
+
+    static TUnk80195C20 *ms_pSingleton __asm__("lbl_80195C20");
+};
+
+#endif

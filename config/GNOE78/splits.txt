@@ -1762,10 +1762,12 @@ game/Unk7F18ED84.cpp:
 	.ctors      start:0x7F314E50 end:0x7F314E54
 	.dtors      start:0x7F315730 end:0x7F315734
 
-game/Unk7F18F4EC.cpp:
+game/AWeaponFlareGun.cpp:
 	.vmtext     start:0x7F18F4EC end:0x7F18FBD8
 	.ctors      start:0x7F314E54 end:0x7F314E58
 	.dtors      start:0x7F315734 end:0x7F315738
+	.rodata     start:0x8008D100 end:0x8008D230
+	.bss        start:0x8012BC90 end:0x8012BCC0
 
 game/Unk7F18FBD8.cpp:
 	.vmtext     start:0x7F18FBD8 end:0x7F191D90

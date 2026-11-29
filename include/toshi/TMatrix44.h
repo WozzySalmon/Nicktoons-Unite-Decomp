@@ -33,6 +33,8 @@ public:
     // Sets the matrix's rotation from a direction and an up vector, which
     // chooses the remaining axis (AParticleAttractor::Apply).
     void Unk7F2933F8(const TVector4 &a_rcDirection, const TVector4 &a_rcUp) __asm__("fn_7F2933F8");
+    // Rotates the matrix by the sine and cosine fn_7F28FE58 returns for a_fUnk.
+    void Unk7F293218(TFLOAT a_fUnk) __asm__("fn_7F293218");
     // a_rOut = this * a_rcVector (a TVector4, with a translation column).
     static void Unk7F293550(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector)
         __asm__("fn_7F293550");

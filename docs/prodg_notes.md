@@ -1644,3 +1644,44 @@ overlay set through `fn_7F011158`). Found:
 - `game/Unk7F0154C0.cpp` (the manager formerly in `game/AVideoHudElement.cpp`) is linked: 11 functions, its own `"bad_alloc"`/vtable at `0x80046148-0x80046170` and the singleton pointer at `0x80195660`. It is `AApplication.h`'s `TUnk7F0154C0` (`AGameState.cpp`'s `TUnk80195660`): a `TSingleton<T>` first base (4 bytes), a real `T2DList<AHudElement>` at 4 and the vtable pointer at 0xC, so the compiler's constructor and deleting destructor emit the singleton store, the node self-link, and the `& 1` free branch. The `fn_7F0158D4/8E4/8EC` copies need their bodies written with casts to `Iterator`/`T *` rather than calls to the templates. `Update` matched only with the current state's mask read through a pointer each iteration and `== TTRUE`/`== TFALSE` tests; the manager's header is included from `AApplication.h`, so `AApplication.h` itself is included in the `.cpp` (not in the manager header, which would be circular and would also bring its strings into every Matching unit that includes it).
 - `game/Unk7F015928.cpp` is linked: the second singleton's constructor and deleting destructor, `"bad_alloc"`/vtable at `0x80046170-0x80046198` and its pointer at `0x80195664`. Same layout as the manager (TSingleton base, 8 bytes of data, vptr at 0xC); no hand-written vtable stores.
 - `game/AVideoHudElement.cpp` is linked: `AVideoHudElement` (`0x50` bytes, node at 4, a word at 0xC that Unk05/Unk06 set, two vectors and a word at 0x40), with its `"bad_alloc"`, nine-entry vtable and name in `0x80046198-0x80046218`. Its six virtuals keep slot names and `fn_` labels; the constructor and destructor use their mangled names, so `GetClass` is the file's first global function and the `_GLOBAL_.I/.D.GetClass__C16AVideoHudElement` names are restored.
+- `game/AWeaponFlareGun.cpp` (was `game/Unk7F18F4EC.cpp`) has its real source
+  but stays NonMatching: `fn_7F18F8D0` differs in 36 of 116 instructions. The
+  other 13 functions (including the constructor, destructor and both create
+  functions), the `.rodata` 0x8008D100-0x8008D230 and the `.bss` TClass all
+  match; the linked build still passes both OK checks because the unit is
+  compiled from the original bytes. The only remaining difference is ProDG's
+  register allocation: the original keeps `a_rDirection` in r29 and the
+  normalized direction local in r28, ours does the reverse. Every differing
+  line is a register field, apart from a few dependent store orderings.
+- AWeaponFlareGun (0x1C bytes, parent AWeapon) loads two pooled-name models,
+  "jimmy_flaregun" and "jimmy_flaregoggles", keeps counted references to them
+  and looks up the "nozzle" joint of the gun (m_iUnk14) with fn_7F05C1C0.
+  Its destructor releases both models and returns them to the model manager
+  at lbl_801958A0; it releases m_pUnk18 a second time without a manager call.
+  Its extra virtual slot fn_7F18F8D0 takes the gun's world position and a
+  direction, builds a matrix from the direction, asks fn_7F16D5C4 for a
+  projectile, fills in the owner and optional offset, then calls
+  Unk7F18B524(owner, 1) and fn_7F18B8E0(1, 2, 4).
+- Matching notes: the constructor needs the model manager reloaded for each
+  model (one local per lookup) and the final gun pointer loaded before the
+  third TString8 is built; release blocks must delete through the member, not
+  the saved pointer, to keep the original's extra null test. The destructor's
+  third release needs a separately initialized `ppModel2` to get r26/r27/r28
+  assigned as in the original. The 0.017453294f (pi/180) at lbl_8008D1A0 must
+  be a literal in the source: an extern declaration gives the right lis/lfs
+  but leaves the constant's bytes as zero and shifts the vtable 8 bytes.
+- The `const TVector4 &`/`TVector4 *` choice, declaration order of the four
+  locals, by-value/pointer parameters, extra pointer locals, initializer vs
+  assignment and all five ProDG versions were tried for fn_7F18F8D0; the
+  instruction count and all data still match, only those registers differ.
+- Review follow-up: `fn_7F16D5C4` is a member of the projectile manager at
+  lbl_80195C20 (r3 is the manager, r4 the projectile type, r5/r6 the two
+  vectors the callee forwards to its virtual call). The placeholder class
+  moved out of `src/game/AProjectile.cpp` into
+  `include/game/TUnk80195C20.h`, with `Unk7F16D5C4` added and the global
+  written as `TUnk80195C20::ms_pSingleton` (AProjectile's `Unk06` now uses
+  the same singleton name). The object it returns, `TUnk7F16D7CC`, lives in
+  that header too. The free function at `fn_7F196500` is declared as
+  `Unk7F196500` with an `__asm__` label: r3 is the projectile type, not an
+  object. These declaration-only changes leave every fncmp result and both
+  OK checks unchanged.
