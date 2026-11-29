@@ -3,6 +3,7 @@
 
 #include "game/AEnemy.h"
 #include "toshi/TString8.h"
+#include "toshi/TVector4.h"
 
 class TPString8;
 class AWeaponGhostMace;
@@ -58,6 +59,9 @@ public:
     virtual void Unk7F0D6570() __asm__("fn_7F0D6570"); // slot 182
     virtual void Unk7F0D65B0() __asm__("fn_7F0D65B0"); // slot 183
 
+    void Unk7F0D7B20(TINT a_iUnk) __asm__("fn_7F0D7B20");
+    TBOOL Unk7F0D7F5C() __asm__("fn_7F0D7F5C");
+
     AWeaponGhostMace *m_pUnk400; // 0x400
     TINT m_iUnk404;            // 0x404: bone index of the mace locator
     TINT m_iUnk408;            // 0x408
@@ -68,9 +72,12 @@ public:
     TINT m_iUnk41C;            // 0x41C: bone index of the second locator
     TUINT m_uiUnk420;          // 0x420
     TFLOAT m_fUnk424;          // 0x424
-    TUINT8 m_aUnk428[0x8];     // 0x428..0x42F
+    TINT m_iUnk428;           // 0x428
+    TUINT8 m_aUnk42C[0x4];     // 0x42C..0x42F
     TINT m_iUnk430;            // 0x430
-    TUINT8 m_aUnk434[0x3C];    // 0x434..0x46F
+    TUINT8 m_aUnk434[0x1C];    // 0x434..0x44F
+    TVector4 m_vUnk450;         // 0x450
+    TUINT8 m_aUnk460[0x10];    // 0x460..0x46F
 };
 
 #endif

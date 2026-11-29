@@ -85,7 +85,8 @@ public:
     virtual TBOOL Unk7F1B9C5C() __asm__("fn_7F1B9C5C"); // slot 46: returns 0
 
     TFLOAT m_fUnk18; // 0x18: set by ATimmyBehaviour's slot-12 override
-    TUINT8 m_aUnk1C[0x8];             // 0x1C..0x23
+    TUINT m_uiUnk1C;                 // 0x1C
+    TUINT8 m_aUnk20[0x4];             // 0x20..0x23
     void *m_pUnk24;                   // 0x24: player iterator list
     TUINT8 m_aUnk28[0x9C];            // 0x28..0xC3
     TUnk80195B28Inner *m_pUnkC4;      // 0xC4

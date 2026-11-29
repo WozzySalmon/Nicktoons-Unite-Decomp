@@ -902,10 +902,12 @@ game/Unk7F0D9524.cpp:
 	.ctors      start:0x7F314B60 end:0x7F314B64
 	.dtors      start:0x7F315444 end:0x7F315448
 
-game/Unk7F0DADD4.cpp:
+game/AGhostSchedule.cpp:
 	.vmtext     start:0x7F0DADD4 end:0x7F0DC3B4
 	.ctors      start:0x7F314B64 end:0x7F314B68
 	.dtors      start:0x7F315448 end:0x7F31544C
+	.rodata     start:0x80064988 end:0x80064D68
+	.bss        start:0x80128880 end:0x80128980
 
 game/Unk7F0DC3B4.cpp:
 	.vmtext     start:0x7F0DC3B4 end:0x7F0DCBC4

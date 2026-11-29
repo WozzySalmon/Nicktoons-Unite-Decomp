@@ -6685,3 +6685,17 @@ semantics and calls but ProDG's register allocation/store ordering differs.
   The class registers schedules 0x90-0x9D ("Crocker_Fall" ... "Crocker_Stage3PatternB") in a 14-record table at 0x80129BC0 and 13 interrupt ids in its constructor. Its overrides translate task ids 0x9-0xAA into ACrockerBehaviour searches and ANTWorldEntity state changes via the behaviour's slot 33 and the entity's slot 25. The vtable is `_vt.16ACrockerSchedule` (27 slots); the implicit destructor stores AEnemySchedule's vtable and calls AAISchedule's destructor.
 
   Surprises: the original accesses the small task constants at 0x80197ED4/0x80197EDC through r13 (`@sda21`), while ProDG 3.7 emits `lis/addi` for `extern const` declarations of them; defining them locally with `lbl_` labels did not change that with the unit's flags, but cost one instruction. Keeping a local pointer to the first schedule name fixes the table/records/name registers (r28/r29/r30) in `InitialiseClass`, but the compiler then keeps a common `.rodata` base register for the other names, so the body still differs. Slot 17 takes `(TINT, TFLOAT)` in the shared `AEnemySchedule.h`; the override declaration here had to follow that signature.
+`game/AGhostSchedule.cpp` (was `game/Unk7F0DADD4.cpp`) is linked (NonMatching).
+
+- AGhostSchedule (0x80 bytes) derives from AEnemySchedule and registers nine
+  schedules (GHOSTSCHEDULE_SwingAttack .. GHOSTSCHEDULE_Death) in the table at
+  0x801288B0.
+- The three large overrides are now written in full: `Unk7F1C0EC0` (slot 16),
+  `Unk7F1C0358` (slot 17, with delta time) and `Unk7F1C0C58` (slot 15).
+  Their switch branches, calls and stores follow fn_7F0DB188, fn_7F0DB83C and
+  fn_7F0DBE84; they still differ in instruction selection/register allocation.
+- Ghost behaviour/target/motor vtable calls use no-data interface views in
+  TUnk7F0DB188Behaviour.h, TUnk7F0DB188Target.h and TUnk7F0DB188Ghost.h, keeping
+  the original slot offsets without changing shared virtual signatures.
+- `Unk7F0C7600` now verifies after keeping the singleton dereference inside
+  each switch case. The constructor differs only in its task-list data targets.

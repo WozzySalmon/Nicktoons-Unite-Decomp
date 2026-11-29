@@ -15,6 +15,7 @@ class AGhostBehaviour : public AEnemyBehaviour {
 
 public:
     AGhostBehaviour() __asm__("fn_7F0D958C");
+    void Unk7F0DAAB0() __asm__("fn_7F0DAAB0");
 
     virtual void Unk7F1B9C00() __asm__("fn_7F0D964C");                     // slot 11
     virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F0D968C"); // slot 12
@@ -31,7 +32,9 @@ public:
     virtual void Unk7F0C1E6C() __asm__("fn_7F0DA084");                     // slot 66
     virtual void Unk7F0DA0C4() __asm__("fn_7F0DA0C4");                     // slot 67
 
-    TUINT8 m_aUnk120[0x10]; // 0x120..0x12F
+    TINT m_iUnk120;       // 0x120
+    void *m_pUnk124;       // 0x124
+    TUINT8 m_aUnk128[0x8]; // 0x128..0x12F
 };
 
 #endif
