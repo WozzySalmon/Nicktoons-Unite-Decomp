@@ -557,6 +557,12 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   separately: `if (!o) { delete p; return 0; } if (!ok) { warn; delete p;
   return 0; }`, not `if (!o || !ok) { if (o) warn; delete p; return 0; }`.
   That matched TGUIStyleBlock::Load; `tools/m2c.sh` can't show it.
+- When the create functions zero some members inline, a TSTRIPPED inline
+  constructor on the class matches the code but also writes a copy of
+  itself, whose float constants stay in `.rodata`. If the original's
+  `.rodata` has no such constant, the class had no constructor: put the
+  zeroed members in a small struct with its own inline constructor (no
+  vtable, so it isn't written out). APropFlyThroughTrigger's `TUnk100`.
 - Address arithmetic shape matters: `(TUINT)p + size + 0xC` gives
   `add; addi`, an inline returning `(void *)((TUINT)this + 0xC)` then
   `+ size` in a second statement gives `addi; add` on the same register.
