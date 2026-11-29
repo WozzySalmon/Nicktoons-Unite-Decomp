@@ -5251,3 +5251,37 @@ vtable, and a TPString8Static holds "L13_CS2".
   - Slot 16's source order follows the original's case-block order (0x95–0x97, 0x26, 0x21, 0x98, 0xF, 0, 4); this is what gives the matching switch tree and register allocation (this in r31, argument in r29). The remaining differences there are the vector subtraction/NormaliseXZ scheduling and case 4's second reload of the behaviour pointer; no source form tried (operator-, explicit Set, scalar subtraction, temporaries, pointer/reference locals, pThis aliases, all five ProDG versions) matched both blocks.
   - Slot 14 (`fn_7F1A7E64`) calls the parent slot without its second argument (r5 is left alone), which main's two-argument `AAISchedule` declaration cannot express. `docs/prodg_notes.md` records the same limit for ASanyEscortSchedule and AVladSchedule; widening the shared declaration would turn the overrides in linked units into new vtable slots, so this difference remains.
   - The pair tables are `extern const` so they are emitted before the strings; the last `-1.0f` in `.rodata` comes from a TSTRIPPED member. The `.rodata` range starts at the "bad_alloc" block at 0x80094570 and ends before the next unit's block at 0x80094828; this unit has no empty-string gap after "bad_alloc" and only one source file.
+- `game/ASyndicateGruntSchedule.cpp` (was `game/Unk7F0CC704.cpp`) has its real
+  source but stays NonMatching: 10 of 16 functions verify; the four remaining
+  ones differ in instruction scheduling (and slot 17 lacks the delta-time
+  argument that the original reads in f1). Both binary checks still print OK
+  with 0 missing names.
+  - ASyndicateGruntSchedule is a 0x58-byte AEnemySchedule (TClass version
+    0x10000, alignment 4). `InitialiseClass` registers six schedules
+    (0x22-0x27, "GruntSchedule_FollowMobSequence", "_FleeSequence",
+    "_ShockSequence", "_SparkSequence", "_Recoil", "_KnockDown") in the
+    6-record table at 0x80128100; the constructor allows interrupts 0, 1,
+    0xD and 0xE. The two int lists after the class name are at 0x8005FDC8/0x8005FDF4.
+  - Its slot 16/17/19 handle the grunt's flee, shock, spark, knock-down and
+    knock-back tasks; the behaviour is ASyndicateGruntBehaviour (its extra
+    slot 67 at vtable+0x218 supplies a target vector), the navigator is
+    AAINavigator (fn_7F1BD1FC) and the state object is ASyndicateGrunt
+    (m_iUnk400/m_iUnk40C). The four floats read by slot 19 come from the
+    object at lbl_80195B7C+0x8, extended in TUnk80195B7C.h.
+  - All .rodata bytes outside the vtable match: header strings, five task
+    tables, six name strings, four literals plus the unused 0.5f from a
+    TSTRIPPED member, the vtable, the class name and the two int lists.
+    The unit's globals are class-prefixed so SN's linker can't bind them to
+    another unit's globals.
+  - AEnemySchedule.h declares slot 17 and fn_7F1C1A70 without the delta-time
+    argument that this unit's code reads in f1; changing the shared declaration
+    would change the matching derived schedules. Slot 17 therefore keeps the
+    shared argument list and calls Unk7F1C1A70() without that register, which
+    is the largest part of its difference. AEnemyBehaviour's slot 53 had to be
+    changed to return TFLOAT: the original's slot 17 reads the float left in
+    f1 by fn_7F0C3568.
+  - The original's slot-16 and InitialiseClass register allocation cannot be
+    reproduced with the source forms tried (the id is kept in r5 by the
+    original, and its table pointer/list registers are r29/r28/r30 rather
+    than ours). ProDG's tail merging also removes duplicated vtable-call
+    setups in slot 17.

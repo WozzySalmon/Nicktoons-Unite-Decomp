@@ -40,7 +40,8 @@ public:
     virtual void Unk7F0C15AC(TINT a_iUnk) __asm__("fn_7F0C15AC"); // slot 50
     virtual void Unk7F0C2374() __asm__("fn_7F0C2374"); // slot 51
     virtual void Unk7F0C229C() __asm__("fn_7F0C229C"); // slot 52
-    virtual void Unk7F0C3568() __asm__("fn_7F0C3568"); // slot 53
+    // ASyndicateGruntSchedule's slot 17 reads the float this returns in f1.
+    virtual TFLOAT Unk7F0C3568() __asm__("fn_7F0C3568"); // slot 53
     virtual void Unk7F0C18F8() __asm__("fn_7F0C18F8"); // slot 54
     virtual void Unk7F0C35C8() __asm__("fn_7F0C35C8"); // slot 55
     virtual void Unk7F0C1960() __asm__("fn_7F0C1960"); // slot 56

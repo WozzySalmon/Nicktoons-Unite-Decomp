@@ -37,7 +37,10 @@ public:
     virtual void Unk7F0BCCC0() __asm__("fn_7F0C9664"); // slot 147
     virtual TFLOAT Unk7F0CB044() __asm__("fn_7F0CB044"); // slot 179
 
-    TUINT8 m_aUnk400[0x30]; // 0x400..0x42F
+    TINT m_iUnk400;         // 0x400: the schedule's slot 16/19 reads this word
+    TUINT8 m_aUnk404[8];    // 0x404..0x40B
+    TINT m_iUnk40C;         // 0x40C: cleared by the schedule for id 0x3A
+    TUINT8 m_aUnk410[0x20]; // 0x410..0x42F
 };
 
 #endif

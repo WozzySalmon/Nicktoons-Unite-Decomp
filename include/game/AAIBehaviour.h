@@ -51,7 +51,8 @@ public:
     // ATimmyBehaviour's slot-25 override gives this slot's arguments and
     // return value; fn_7F1B7F64 itself stores through r4 and r5 and returns 1.
     virtual TBOOL Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2) __asm__("fn_7F1B7F64"); // slot 25
-    virtual void Unk7F1B7F84() __asm__("fn_7F1B7F84"); // slot 26
+    // fn_7F1B7F84 returns the owner's position in the vector argument.
+    virtual TBOOL Unk7F1B7F84(TVector4 *a_pOut) __asm__("fn_7F1B7F84"); // slot 26
     virtual void Unk7F1B833C() __asm__("fn_7F1B833C"); // slot 27
     virtual void Unk7F1B9350() __asm__("fn_7F1B9350"); // slot 28
     virtual TFLOAT Unk7F1B9C14() __asm__("fn_7F1B9C14"); // slot 29
