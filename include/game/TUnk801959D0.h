@@ -17,8 +17,10 @@ public:
     // passes the name on to fn_7F0835F0. Callers still load the pointer at
     // lbl_801959D0 into r3, so it is a member function.
     ANTWorldEntity *Unk7F081A3C(const TPString8 &a_rName) __asm__("fn_7F081A3C");
-    // Finds the avoidance barrier of the given class (APropSeesaw's slot 34).
-    AAvoidanceBarrier *Unk7F080774(const TClass *a_pClass) __asm__("fn_7F080774");
+    // Creates an object of a_pClass (TClass::CreateObject), adds it to this
+    // manager's list and returns it (APropSeesaw's avoidance barrier,
+    // APropCalamitousBarrier's parts).
+    ANTWorldEntity *Unk7F080774(const TClass *a_pClass) __asm__("fn_7F080774");
 
     static TUnk801959D0 *ms_pSingleton __asm__("lbl_801959D0");
 };

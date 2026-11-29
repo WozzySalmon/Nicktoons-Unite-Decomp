@@ -305,7 +305,7 @@ void APropSeesaw::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     Unk7F082720();
     Unk7F082B04(s_vecSeesawUnk8012B160);
 
-    m_pUnk188 = TUnk801959D0::ms_pSingleton->Unk7F080774(&AAvoidanceBarrier::ms_oClass);
+    m_pUnk188 = static_cast<AAvoidanceBarrier *>(TUnk801959D0::ms_pSingleton->Unk7F080774(&AAvoidanceBarrier::ms_oClass));
     m_pUnk188->Unk7F082B04(s_vecSeesawUnk8012B160 * 1.2f);
 }
 
