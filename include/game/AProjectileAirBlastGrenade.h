@@ -1,0 +1,49 @@
+#ifndef GAME_APROJECTILEAIRBLASTGRENADE_H
+#define GAME_APROJECTILEAIRBLASTGRENADE_H
+
+#include "game/AProjectile.h"
+#include "game/AProjectileAirBlastVortex.h"
+#include "game/AModelInstance.h"
+#include "game/TUnk7F1E6E18.h"
+#include "game/TUnk7F16D5C4.h"
+#include "game/AWeaponWaterSprayImpl.h"
+#include "toshi/TRef.h"
+
+// A 0xD0-byte projectile named by the unit's "AProjectileAirBlastGrenade"
+// string: a Jimmy air-blast grenade with a sphere and a glow model, an air
+// blast effect, and two update stages (flying and falling). The code is in
+// src/game/AProjectileAirBlastGrenade.cpp. The virtual functions keep the
+// names of AProjectile's slots; the others keep their addresses' names.
+class AProjectileAirBlastGrenade : public AProjectile {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileAirBlastGrenade();
+    virtual ~AProjectileAirBlastGrenade();
+
+    virtual void Unk03(TFLOAT a_fDeltaTime);
+    virtual void Unk04();
+    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Unk06();
+    virtual void Unk07();
+
+    void Unk7F1789E8(TUnk7F16D7CC *a_pUnk48, TINT a_iUnkC8, TFLOAT a_fUnk50);
+    void Unk7F178AD0(TFLOAT a_fDeltaTime);
+    void Unk7F179210(TFLOAT a_fDeltaTime);
+
+    TRef<AModelInstance> m_oRef40;    // 0x40: "jimmy_wpnsphere"
+    TRef<AModelInstance> m_oRef44;    // 0x44: "jimmy_weaponglow"
+    TUnk7F16D7CC *m_pUnk48;           // 0x48: the projectile that created it
+    TFLOAT m_fUnk4C;                  // 0x4C: countdown
+    TFLOAT m_fUnk50;                  // 0x50: model scale
+    TINT m_iUnk54;                    // 0x54: stage, 1 while flying, 2 after a hit
+    TUINT8 m_aUnk58[0x8];             // 0x58..0x5F
+    TUnk7F1E6E18 m_oEffect;           // 0x60
+    TUINT8 m_aUnkB8[0x8];             // 0xB8..0xBF
+    AProjectileAirBlastVortex *m_pUnkC0; // 0xC0: a vortex from the manager
+    void *m_pUnkC4;                   // 0xC4: the particle effect
+    TINT m_iUnkC8;                    // 0xC8: 0x64 for Jimmy's type
+    TFLOAT m_fUnkCC;                  // 0xCC
+};
+
+#endif

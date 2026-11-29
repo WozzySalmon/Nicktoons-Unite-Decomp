@@ -43,6 +43,8 @@ public:
 
     // Stores its float on the model and sets a bit in its flags (fn_7F05C5A0).
     void Unk7F05C5A0(TFLOAT a_fUnk) __asm__("fn_7F05C5A0");
+    // Reads a float property from the model (AProjectileAirBlastGrenade).
+    TFLOAT Unk7F05C5B8() __asm__("fn_7F05C5B8");
     // Writes the world transform from a matrix (fn_7F05BBDC).
     // Writes the world transform (the name and arguments are unknown).
     void Unk7F05BDBC(TMatrix44 &a_rMatrix) __asm__("fn_7F05BDBC");

@@ -6,6 +6,7 @@
 // AProjectile's Unk06 hands completed projectiles back to it.
 
 #include "toshi/Defines.h"
+#include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
 
 class AProjectile;
@@ -13,11 +14,16 @@ class AProjectile;
 // The object fn_7F16D5C4 allocates (fn_7F16D7CC) and fills in.
 class TUnk7F16D7CC {
 public:
-    TUINT8 m_aUnk00[0x40]; // 0x0
+    TUINT8 m_aUnk00[0x20]; // 0x0
+    TINT m_iUnk20;         // 0x20: the collision query's type filter
+    TUINT8 m_aUnk24[0x18]; // 0x24..0x3B
+    TINT m_iUnk3C;         // 0x3C: the collision query's owner type
     void *m_pUnk40;        // 0x40
     TUINT8 m_aUnk44[0x18]; // 0x44
     TFLOAT m_fUnk5C;       // 0x5C: ADripEmitter's random drip scale
-    TUINT8 m_aUnk60[0x24]; // 0x60
+    TUINT8 m_aUnk60[0x4];  // 0x60..0x63
+    TFLOAT m_fUnk64;       // 0x64: compared with each entity's translation.y
+    TUINT8 m_aUnk68[0x1C]; // 0x68..0x83
     TINT m_iUnk84;         // 0x84
     TUINT8 m_aUnk88[0x28]; // 0x88
     void *m_pUnkB0;        // 0xB0

@@ -6699,3 +6699,43 @@ semantics and calls but ProDG's register allocation/store ordering differs.
   the original slot offsets without changing shared virtual signatures.
 - `Unk7F0C7600` now verifies after keeping the singleton dereference inside
   each switch case. The constructor differs only in its task-list data targets.
+- `game/AProjectileAirBlastGrenade.cpp` (was `game/Unk7F17845C.cpp`) has its real
+  source but stays NonMatching: the destructor (141 vs 142 insns) and the two
+  collision/update helpers `Unk7F178AD0` (440 vs 464) and `Unk7F179210`
+  (267 vs 282) still differ in instruction order and register allocation. The
+  other 13 functions and the static initialiser compare VERIFIED and the unit
+  links with no missing names.
+  - The class is a 0xD0-byte `AProjectile`: two counted models named
+    `jimmy_wpnsphere`/`jimmy_weaponglow`, a pooled-name effect at 0x60, and
+    a flying stage (`Unk03` -> fn_7F178AD0) and a falling stage
+    (`Unk03` -> fn_7F179210). The latter asks fn_7F075B94 for nearby entities
+    and calls slot 33 on players, enemies, shields, interactable props and ice
+    cubes. The projectile at 0xC0 is an `AProjectileAirBlastVortex`: its
+    slot 11 takes the matrix and fn_7F17A1E0 returns its model matrix.
+  - Main's rename of fn_7F17A1E0 to `Unk7F17A1E0__FP25AProjectileAirBlastVortex`
+    means this unit declares the same free function with a `TMatrix44` result;
+    the other unit declares it `void`, but the caller here still supplies r4.
+  - The destructor has the effect's pooled name as a pointer (not an owning
+    `TPString8`) so that releasing it by `DecRefCount`/`Delete` appears in the
+    middle of the model releases; an owning member adds a second release at
+    the end. The remaining destructor difference is the store-before-compare
+    order of the decrement and register choice (r3 instead of r11).
+  - `TUnk8019599CInner` needed four more floats at their existing offsets
+    (0x3C, 0x40, 0x4C, 0x50); main's declarations were kept.
+  - The original's `.rodata` has a 0.0f at 0x8008ADA4 (the effect's third
+    constructor argument), 1.0f/2.0f at 0x8008ADA8/ADAC; writing those values
+    as literals in the source puts all the unit's constants at their original
+    offsets. Including `AWeaponGhostFist.h` here adds `TUnk800A6170`'s two
+    stripped ribbon strings, so this file declares its two float globals
+    directly instead.
+  - `TUnk801959A0::Unk7F075B94` reads a seventh (float) argument in this
+    unit's call (fn_7F1793B4), but the shared header has six. Adding a default
+    parameter would change `AEnemyBoss`'s matching call, so the header is
+    unchanged and this unit's search call is one instruction short.
+  - Recheck after the final review: `TUnk7F16D7CCVTable` was removed (the
+    projectile at 0xC0 is an `AProjectileAirBlastVortex`, so its slot 11 and
+    fn_7F17A1E0 are used directly). The object's `_GLOBAL_.I/.D` names are
+    already `GetClass__C26AProjectileAirBlastGrenade`, matching the original's,
+    so no static-initialiser renames were needed. `self_check.py` must be run
+    with the pre-link unit name `game/Unk7F17845C.cpp`; with the new name it
+    misreports the link_unit.py edits as changes to another unit.

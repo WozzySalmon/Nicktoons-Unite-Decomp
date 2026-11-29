@@ -1851,10 +1851,12 @@ game/AProjectileAirBlast.cpp:
 	.rodata     start:0x8008ABE0 end:0x8008AD08
 	.bss        start:0x8012B6F0 end:0x8012B720
 
-game/Unk7F17845C.cpp:
+game/AProjectileAirBlastGrenade.cpp:
 	.vmtext     start:0x7F17845C end:0x7F17985C
 	.ctors      start:0x7F314DE8 end:0x7F314DEC
 	.dtors      start:0x7F3156C8 end:0x7F3156CC
+	.rodata     start:0x8008AD08 end:0x8008AE58
+	.bss        start:0x8012B720 end:0x8012B750
 
 game/AProjectileAirBlastVortex.cpp:
 	.vmtext     start:0x7F17985C end:0x7F17A2F4

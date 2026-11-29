@@ -58,4 +58,8 @@ void Unk7F0649E0(TUnk7F0649Iterator *a_pOut, void *a_pList) __asm__("fn_7F0649E0
 void Unk7F0649F4(TUnk7F0649Iterator *a_pOut, void *a_pList) __asm__("fn_7F0649F4");
 void Unk7F067D3C(TVector4 *a_pOut, TUnk7F0649Hit *a_pHit) __asm__("fn_7F067D3C");
 
+// Turns a collision result into the world entity it hit (fn_7F069704).
+class ANTWorldEntity;
+ANTWorldEntity *Unk7F069704(void *a_pResult) __asm__("fn_7F069704");
+
 #endif
