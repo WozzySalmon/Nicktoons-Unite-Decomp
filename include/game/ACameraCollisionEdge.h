@@ -1,0 +1,103 @@
+#ifndef GAME_ACAMERACOLLISIONEDGE_H
+#define GAME_ACAMERACOLLISIONEDGE_H
+
+#include "toshi/TObject.h"
+#include "toshi/TString8.h"
+#include "toshi/TTransformObject.h"
+
+extern TMatrix44 lbl_8012EE10;
+extern TMatrix44 lbl_80126A10;
+extern const TFLOAT lbl_801984C8;
+extern const TFLOAT lbl_801984CC;
+
+// The objects of this unit have no constructors in Toshi decomps, so they
+// are named after the functions that make or use them.
+class ACameraCollisionEdge;
+class TUnk7F0674F8;
+
+class TUnk7F05F25C {
+public:
+    TUINT8 m_aUnk00[0x4];
+    TUnk7F0674F8 *m_pEntity; // 0x4
+};
+
+// The entity behind the "camera_collision" lookup; its transform is at +0x10.
+class TUnk7F0674F8 {
+public:
+    void **m_pUnk00; // 0x0
+    TUINT8 m_aUnk04[0xC];
+    TTransformObject m_oTransform; // 0x10
+};
+
+// The singleton's lookup and unregister functions.
+class TUnk801958A0 {
+public:
+    TUnk7F05F25C *Unk7F05F25C(const TString8 &a_rName) __asm__("fn_7F05F25C");
+    void Unk7F05F410(TUnk7F05F25C *a_pObject) __asm__("fn_7F05F410");
+
+    static TUnk801958A0 *ms_pSingleton __asm__("lbl_801958A0");
+};
+
+// The 0x94-byte collision set built by fn_7F067434; its virtual slot at
+// +0x90 is fn_7F06745C.
+class TUnk7F067434 {
+public:
+    TUnk7F067434() __asm__("fn_7F067434");
+    void Unk7F0674F8(void *a_pObject) __asm__("fn_7F0674F8");
+    virtual void Unk7F06745C(TINT a_iMode) __asm__("fn_7F06745C");
+    TUINT8 m_aUnk00[0x90];
+};
+
+// The 0x10-byte list built by fn_7F067DE0.
+class TUnk7F067DE0 {
+public:
+    TUnk7F067DE0() __asm__("fn_7F067DE0");
+    void Unk7F067E24(TUnk7F067434 *a_pSet, TUnk7F0674F8 *a_pEntity) __asm__("fn_7F067E24");
+    void Unk7F067DFC(TINT a_iMode) __asm__("fn_7F067DFC");
+    TUINT8 m_aUnk00[0x10];
+};
+
+// The 0x50-byte filter: a non-polymorphic 0x40-byte base built by
+// fn_7F068444, then a derived class whose vtable pointer ProDG places at
+// +0x40 after the base constructor returns.
+class TUnk7F068444 {
+public:
+    TUnk7F068444(ACameraCollisionEdge *a_pOwner, TINT a_iUnk) __asm__("fn_7F068444");
+    TUINT8 m_aUnk00[0x30];
+    TUnk7F067DE0 *m_pList; // 0x30
+    TUINT8 m_aUnk34[0xC];
+}; // 0x40
+
+class TUnk7F06FA48 : public TUnk7F068444 {
+public:
+    static void *operator new(unsigned int) { return TMalloc(0x50, TNULL, TNULL, -1); }
+    TUnk7F06FA48(ACameraCollisionEdge *a_pOwner, TINT a_iUnk);
+    virtual void Unk7F06FA48(TINT a_iMode) __asm__("fn_7F06FA48");
+    void Unk7F0685D4(TINT a_iMode) __asm__("fn_7F0685D4");
+}; // 0x44 in a 0x50-byte block
+
+inline TUnk7F06FA48::TUnk7F06FA48(ACameraCollisionEdge *a_pOwner, TINT a_iUnk)
+    : TUnk7F068444(a_pOwner, a_iUnk)
+{
+}
+
+inline void TUnk7F06FA48::Unk7F06FA48(TINT a_iMode)
+{
+    Unk7F0685D4(a_iMode);
+}
+
+class ACameraCollisionEdge : public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ACameraCollisionEdge();
+    virtual ~ACameraCollisionEdge();
+
+    TUnk7F05F25C *m_pObject;     // 0x04
+    TINT m_iUnk08;               // 0x08
+    TUnk7F06FA48 *m_pFilter;     // 0x0C
+    TUnk7F067434 *m_pSet;        // 0x10
+    TUnk7F067DE0 *m_pList;       // 0x14
+};
+
+#endif
