@@ -2996,3 +2996,20 @@ overlay set through `fn_7F011158`). Found:
   toshi/TRenderName.h. APickupMega's destructor (fn_7F145BCC) was renamed to
   `_._11APickupMega`: a destructor declaration cannot carry an `__asm__` name,
   or ProDG drops the call from the derived destructor.
+- `game/AActorWanda.cpp` (was `game/Unk7F1A255C.cpp`) is linked: both DOL
+  checks pass and `tools/check_link.py` reports 0 missing names. It is a
+  0x4C0-byte mini-game actor like AActorSam, with the same three vtable
+  pointers (0x14, 0x18, 0x154). Its constructor passes the pooled name
+  "actor_wanda" to AActorTokenMiniGame and then assigns the entity's name
+  string at 0x8 to "wanda"; the code at fn_7F082024 shows that offset 8 of
+  the world-entity base is a TString8, so `TUnk7F23A0D8` in
+  `include/game/ANTWorldEntity.h` now splits its 0x14 bytes into a pad and
+  that member. Its main vtable differs from the parent's only in the
+  destructor, slot 84 (an empty function) and a new slot 97 (returns 1);
+  the inline destructor and both overrides are emitted after the static
+  initialiser. `fn_7F1A25F4`, `fn_7F1A271C`, `fn_7F1A2764` and
+  `fn_7F1A2768` were renamed to the object's own compiler-written names
+  (`__11AActorWanda`, `_._11AActorWanda`, `Unk7F1A19F8__11AActorWanda`,
+  `Unk7F1A2768__11AActorWanda`), and the three `lbl_` vtable labels to
+  their `_vt.` names. The two inline overrides are declared without an
+  `__asm__` label, so the vtable and the linker both use those names.

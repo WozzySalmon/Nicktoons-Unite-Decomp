@@ -1,0 +1,26 @@
+#ifndef GAME_AACTORWANDA_H
+#define GAME_AACTORWANDA_H
+
+#include "game/AActorTokenMiniGame.h"
+
+// The Wanda actor of the mini-games (0x4c0 bytes). Its main vtable is
+// lbl_80091C98, which differs from AActorTokenMiniGame's in the destructor
+// and slots 84 and 97 (tools/vtdiff.py). The code is in
+// src/game/AActorWanda.cpp.
+class AActorWanda : public AActorTokenMiniGame {
+    TDECLARE_CLASS();
+
+public:
+    AActorWanda();
+    virtual ~AActorWanda();
+
+    virtual void Unk7F1A19F8(); // slot 84
+    virtual TINT Unk7F1A2768(); // slot 97
+};
+
+// Inline: the original emits these after the static initialiser.
+inline AActorWanda::~AActorWanda() {}
+inline void AActorWanda::Unk7F1A19F8() {}
+inline TINT AActorWanda::Unk7F1A2768() { return 1; }
+
+#endif

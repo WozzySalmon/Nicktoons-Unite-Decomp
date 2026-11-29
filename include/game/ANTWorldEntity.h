@@ -3,6 +3,7 @@
 
 #include "toshi/T2SList.h"
 #include "toshi/TObject.h"
+#include "toshi/TString8.h"
 #include "toshi/TVector4.h"
 #include "toshi/TMatrix44.h"
 
@@ -28,7 +29,10 @@ public:
     virtual void Unk7F23A158() __asm__("fn_7F23A158"); // slot 9
     virtual void Unk7F23A160() __asm__("fn_7F23A160"); // slot 10
 
-    TUINT8 m_aUnk00[0x14]; // 0x00
+    TUINT8 m_aUnk00[0x8]; // 0x00
+    // The world entity's name string: ANTWorldEntity's constructor builds it
+    // at 0x8; AActorWanda's overwrites it with "wanda".
+    TString8 m_strUnk8; // 0x08
 };
 
 // The base of the game's world entities (ANTWorldEntityAnimated, AActor...):

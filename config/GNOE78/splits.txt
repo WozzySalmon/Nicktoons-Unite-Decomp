@@ -2001,10 +2001,12 @@ game/Unk7F1A22EC.cpp:
 	.ctors      start:0x7F314EC8 end:0x7F314ECC
 	.dtors      start:0x7F3157A8 end:0x7F3157AC
 
-game/Unk7F1A255C.cpp:
+game/AActorWanda.cpp:
 	.vmtext     start:0x7F1A255C end:0x7F1A27C8
 	.ctors      start:0x7F314ECC end:0x7F314ED0
 	.dtors      start:0x7F3157AC end:0x7F3157B0
+	.rodata     start:0x80091C20 end:0x80091FF0
+	.bss        start:0x8012C3D8 end:0x8012C414
 
 game/Unk7F1A27C8.cpp:
 	.vmtext     start:0x7F1A27C8 end:0x7F1A2A30
