@@ -418,6 +418,7 @@ config.libs = [
         "toshi",
         [
             Object(Matching, "toshi/TObject.cpp"),
+            Object(NonMatching, "toshi/TSceneObject.cpp"),
             Object(Matching, "toshi/TGUIDisplayContext.cpp"),
             Object(Matching, "toshi/TScene.cpp"),
             Object(Matching, "toshi/PPropertyBlock.cpp"),

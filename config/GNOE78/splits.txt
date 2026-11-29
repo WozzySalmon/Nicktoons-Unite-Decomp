@@ -3135,10 +3135,12 @@ toshi/TScene.cpp:
 	.rodata     start:0x800B1000 end:0x800B10C8
 	.bss        start:0x801338C0 end:0x801338F0
 
-game/Unk7F2B1AA0.cpp:
+toshi/TSceneObject.cpp:
 	.vmtext     start:0x7F2B1AA0 end:0x7F2B1F6C
 	.ctors      start:0x7F3151E4 end:0x7F3151E8
 	.dtors      start:0x7F315A6C end:0x7F315A70
+	.rodata     start:0x800B10C8 end:0x800B12B8
+	.bss        start:0x801338F0 end:0x80133950
 
 game/Unk7F2B1F6C.cpp:
 	.vmtext     start:0x7F2B1F6C end:0x7F2B2894

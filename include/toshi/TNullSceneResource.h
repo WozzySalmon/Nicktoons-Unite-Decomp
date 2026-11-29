@@ -1,13 +1,15 @@
 #ifndef TOSHI_TNULLSCENERESOURCE_H
 #define TOSHI_TNULLSCENERESOURCE_H
 
-#include "toshi/TResource.h"
+#include "toshi/TSceneObject.h"
 
-// A scene's root "Viewports" resource (as in OpenJPOG). Its code is in
-// game/Unk7F2B1AA0.cpp, not decompiled yet; only its class is needed here.
-class TNullSceneResource : public TResource {
+// A scene object with no model (OpenJPOG's TNullSceneResource).
+class TNullSceneResource : public TSceneObject {
+    TDECLARE_CLASS();
+
 public:
-    static TClass ms_oClass __asm__("_18TNullSceneResource.ms_oClass");
+    TNullSceneResource();
+    virtual ~TNullSceneResource();
 };
 
 #endif
