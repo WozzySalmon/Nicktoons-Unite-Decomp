@@ -57,7 +57,11 @@ public:
     TFLOAT m_fUnkCC;       // 0xCC: the second lower bound
     TFLOAT m_fUnkD0;       // 0xD0: the first upper bound
     TFLOAT m_fUnkD4;       // 0xD4: the second upper bound
-    TUINT8 m_aUnkD8[0x14]; // 0xD8..0xEB
+    TFLOAT m_fUnkD8;       // 0xD8: AProjectileCleft's enemy collision distance
+    TUINT8 m_aUnkDC[4];    // 0xDC
+    TFLOAT m_fUnkE0;       // 0xE0: the bounds of its random projectile lifetime
+    TFLOAT m_fUnkE4;       // 0xE4
+    TUINT8 m_aUnkE8[4];    // 0xE8
     TFLOAT m_fUnkEC;       // 0xEC: ACrystalFire reads these two bounds
     TFLOAT m_fUnkF0;       // 0xF0
     TUINT8 m_aUnkF4[0x48]; // 0xF4

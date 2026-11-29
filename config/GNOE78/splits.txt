@@ -1899,10 +1899,12 @@ game/AProjectileAirBlastVortex.cpp:
 	.rodata     start:0x8008AE58 end:0x8008AFB8
 	.bss        start:0x8012B750 end:0x8012B780
 
-game/Unk7F17A2F4.cpp:
+game/AProjectileCleft.cpp:
 	.vmtext     start:0x7F17A2F4 end:0x7F17AE9C
 	.ctors      start:0x7F314DF0 end:0x7F314DF4
 	.dtors      start:0x7F3156D0 end:0x7F3156D4
+	.rodata     start:0x8008AFB8 end:0x8008B0D0
+	.bss        start:0x8012B780 end:0x8012B7B0
 
 game/AProjectileDebris.cpp:
 	.vmtext     start:0x7F17AE9C end:0x7F17BA28

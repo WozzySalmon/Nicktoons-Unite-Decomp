@@ -40,6 +40,10 @@ public:
     struct TUnk7F063540Hit *Unk7F063D0C(const TVector4 &a_rStart, const TVector4 &a_rDirection,
                      TFLOAT &a_rDistance, void *a_pFilter, void *a_pCallback,
                      TINT a_iFlags, TINT a_iMask, TINT a_iUnk) __asm__("fn_7F063D0C");
+    // AProjectileCleft's wider enemy search.
+    TBOOL Unk7F063950(const TFLOAT &a_rDistance, void *a_pFilter,
+                      TVector4 *a_pStart, TVector4 *a_pHit, TVector4 *a_pScaled,
+                      void *a_pUnk6, void *a_pUnk7) __asm__("fn_7F063950");
 
     static TUnk801958E8 *ms_pSingleton __asm__("lbl_801958E8");
 };

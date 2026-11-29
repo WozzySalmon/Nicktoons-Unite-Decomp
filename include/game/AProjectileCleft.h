@@ -1,0 +1,47 @@
+#ifndef GAME_APROJECTILECLEFT_H
+#define GAME_APROJECTILECLEFT_H
+
+#include "game/AProjectile.h"
+#include "game/AWeaponWaterSprayImpl.h"
+#include "toshi/TMatrix44.h"
+
+class ANTWorldEntity;
+
+// A 0x580-byte projectile named by the unit's "AProjectileCleft" string.
+// It traces a path towards the projectile's target, starting a particle
+// effect and steering up to twenty emitted particles with identity matrices
+// at 0x70. The code is in src/game/AProjectileCleft.cpp.
+class AProjectileCleft : public AProjectile {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileCleft();
+    virtual ~AProjectileCleft();
+
+    virtual void Unk03(TFLOAT a_fDeltaTime);
+    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Unk06();
+    virtual void Unk07();
+
+    void Unk7F17AD10(TFLOAT a_fUnk44, void *a_pUnk40);
+
+    ANTWorldEntity *m_pUnk40;          // 0x40
+    TFLOAT m_fUnk44;                   // 0x44
+    TFLOAT m_fUnk48;                   // 0x48
+    TUINT8 m_aUnk4C[4];                // 0x4C
+    TVector4 m_vUnk50;                 // 0x50
+    TINT m_iUnk60;                     // 0x60
+    TUnk7F22CE88Obj *m_pUnk64;         // 0x64: the projectile's effect
+    TFLOAT m_fUnk68;                   // 0x68
+    TUINT8 m_aUnk6C[4];                // 0x6C
+    TMatrix44 m_aMatrices[20];         // 0x70: one per emitted particle
+    TINT m_iUnk570;                    // 0x570: the next matrix's index
+    TUINT8 m_aUnk574[0xC];             // 0x574..0x57F
+
+    // Stand-in for a removed inline function: its -1.0f is in this unit's
+    // .rodata after Unk05's 0.0f.
+    static TFLOAT UnkStripped() TSTRIPPED;
+};
+
+
+#endif
