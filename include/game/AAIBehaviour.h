@@ -54,7 +54,8 @@ public:
     // fn_7F1B7F84 returns the owner's position in the vector argument.
     virtual TBOOL Unk7F1B7F84(TVector4 *a_pOut) __asm__("fn_7F1B7F84"); // slot 26
     virtual void Unk7F1B833C() __asm__("fn_7F1B833C"); // slot 27
-    virtual void Unk7F1B9350() __asm__("fn_7F1B9350"); // slot 28
+    // AGhostPirateSchedule calls this with an id and tests the result.
+    virtual TINT Unk7F1B9350(TINT a_iUnk) __asm__("fn_7F1B9350"); // slot 28
     virtual TFLOAT Unk7F1B9C14() __asm__("fn_7F1B9C14"); // slot 29
     virtual void Unk7F1B88A4() __asm__("fn_7F1B88A4"); // slot 30
     virtual void Unk7F1B854C() __asm__("fn_7F1B854C"); // slot 31

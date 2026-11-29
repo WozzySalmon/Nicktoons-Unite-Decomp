@@ -1,0 +1,75 @@
+#ifndef GAME_AGHOSTPIRATESCHEDULE_H
+#define GAME_AGHOSTPIRATESCHEDULE_H
+
+#include "game/AGhostSchedule.h"
+#include "game/ANTWorldEntity.h"
+#include "game/AMotorComponent.h"
+#include "game/TUnk7F074AB4.h"
+#include "game/AGhostPirateBehaviour.h"
+#include "game/AEnemy.h"
+#include "game/TUnk80195B34.h"
+#include "game/AAINavigator.h"
+#include "game/AAIDefaultSchedules.h"
+
+// The behaviour in AAISchedule's slot at 0x20 is a ghost pirate's
+// behaviour; the slots below are the ones this schedule calls, declared in
+// AGhostPirateBehaviour.h / AEnemyBehaviour.h / AAIBehaviour.h.
+
+// The motor of the entity in the slot at 0x0C. AMotorComponent declares the
+// virtual function; the data is read in AGhostSchedule's unit.
+class TUnk7F0DB188Motor : public TUnk7F074AB4 {
+public:
+    TUINT8 m_aUnk28[8];    // 0x28..0x2F
+    TVector4 m_vUnk30;     // 0x30
+    TUINT8 m_aUnk40[0x24]; // 0x40..0x63
+    TFLOAT m_fUnk64;       // 0x64
+};
+
+// The entity in AAISchedule's slot at 0x0C. The ANTWorldEntity part and
+// the fields read by the ghost schedules are declared here; its unit is
+// not decompiled.
+class TUnk7F0DAF60Entity : public ANTWorldEntity {
+public:
+    TUINT8 m_aUnkD0[0x8C]; // 0xD0..0x15B
+    TFLOAT m_fUnk15C;     // 0x15C
+    TUINT8 m_aUnk160[0x14]; // 0x160..0x173
+    TINT m_iUnk174;       // 0x174
+    TUINT8 m_aUnk178[0x2F0]; // 0x178..0x467
+    TINT m_iUnk468;       // 0x468
+};
+
+// A ghost's attack schedule (0x90 bytes). It maps the ghost's attacks to
+// the target's reactions; its TClass is initialised with the pooled name
+// "GHOSTPIRATESCHEDULE_RageAttack". The code is in
+// src/game/AGhostPirateSchedule.cpp.
+class AGhostPirateSchedule : public AGhostSchedule {
+    TDECLARE_CLASS();
+
+public:
+    AGhostPirateSchedule();
+    
+    virtual void *Unk7F1C1D6C(TINT a_iUnk); // slot 11
+    virtual void Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk); // slot 14
+    virtual void Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk); // slot 15
+    virtual TINT Unk7F1C0EC0(TINT a_iUnk); // slot 16
+    virtual void Unk7F1C0358(TINT a_iUnk);
+    void Unk7F0DEE18(TINT a_iUnk, TFLOAT a_fUnk); // slot 17
+    virtual TFLOAT Unk19(); // slot 19
+    virtual TFLOAT Unk25(); // slot 25
+    virtual TFLOAT Unk26(); // slot 26
+
+    void Unk7F1C1A70(TFLOAT a_fUnk) __asm__("fn_7F1C1A70");
+
+    // Stand-in for an empty string whose user was removed by the linker.
+    const TCHAR *UnkStripped() TSTRIPPED;
+
+
+    TUINT8 m_aUnk80[0x90 - 0x80]; // 0x80..0x8F
+};
+
+// Inline, emitted after this file's static initialiser.
+inline TFLOAT AGhostPirateSchedule::Unk25() { return 0.63f; }
+inline TFLOAT AGhostPirateSchedule::Unk26() { return 0.47f; }
+inline const TCHAR *AGhostPirateSchedule::UnkStripped() { return ""; }
+
+#endif

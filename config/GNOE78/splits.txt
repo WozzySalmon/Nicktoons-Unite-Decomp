@@ -916,10 +916,12 @@ game/AGhostPirateBehaviour.cpp:
 	.rodata     start:0x80065BB8 end:0x80065E80
 	.bss        start:0x80128A78 end:0x80128AA8
 
-game/Unk7F0DEA30.cpp:
+game/AGhostPirateSchedule.cpp:
 	.vmtext     start:0x7F0DEA30 end:0x7F0DF328
 	.ctors      start:0x7F314B74 end:0x7F314B78
 	.dtors      start:0x7F315458 end:0x7F31545C
+	.rodata     start:0x80065E80 end:0x80066068
+	.bss        start:0x80128AA8 end:0x80128AF0
 
 game/AGhostGeneric.cpp:
 	.vmtext     start:0x7F0DF328 end:0x7F0DFAB0

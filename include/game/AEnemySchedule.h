@@ -42,7 +42,7 @@ public:
     virtual TFLOAT Unk7F0C7600() __asm__("fn_7F0C7600"); // slot 19: the original returns a float in f1
     virtual void Unk7F0C760C() __asm__("fn_7F0C760C"); // slot 20
     virtual void Unk7F0C7618() __asm__("fn_7F0C7618"); // slot 21
-    virtual void Unk7F0C7624() __asm__("fn_7F0C7624"); // slot 22
+    virtual TFLOAT Unk7F0C7624() __asm__("fn_7F0C7624"); // slot 22
     // APhaseSoldierSchedule's override returns 0.7f from this slot.
     virtual TFLOAT Unk7F0C7630() __asm__("fn_7F0C7630"); // slot 23
     virtual void Unk7F0C763C() __asm__("fn_7F0C763C"); // slot 24
@@ -54,7 +54,9 @@ public:
     // Registers the enemy's task ids 0x0D-0x17 with the given table.
     void Unk7F0C591C(const void *a_pUnk) __asm__("fn_7F0C591C");
 
-    TUINT8 m_aUnk40[0x18]; // 0x40..0x57
+    TUINT8 m_aUnk40[4]; // 0x40
+    TFLOAT m_fUnk44;    // 0x44: the current attack's remaining time
+    TUINT8 m_aUnk48[0x58 - 0x48]; // 0x48..0x57
 };
 
 // AGiantClamSchedule's table of schedule definitions.

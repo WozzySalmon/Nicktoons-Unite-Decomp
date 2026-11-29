@@ -38,7 +38,9 @@ public:
     virtual TBOOL Unk7F0C14B8(class ANTWorldEntity *a_pTarget, TINT a_iUnk) __asm__("fn_7F0C14B8"); // slot 49
     // fn_7F0C15AC calls slot 49 with the result of slot 21 and its argument.
     virtual void Unk7F0C15AC(TINT a_iUnk) __asm__("fn_7F0C15AC"); // slot 50
-    virtual void Unk7F0C2374() __asm__("fn_7F0C2374"); // slot 51
+    // AGhostPirateSchedule calls this with seven arguments and tests the result.
+    virtual TBOOL Unk7F0C2374(void *a_pUnk, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3,
+                              TINT a_iUnk4, TINT a_iUnk5, void *a_pSelf, TFLOAT a_fUnk) __asm__("fn_7F0C2374"); // slot 51
     virtual void Unk7F0C229C() __asm__("fn_7F0C229C"); // slot 52
     // ASyndicateGruntSchedule's slot 17 reads the float this returns in f1.
     virtual TFLOAT Unk7F0C3568() __asm__("fn_7F0C3568"); // slot 53

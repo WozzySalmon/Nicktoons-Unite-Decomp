@@ -32,6 +32,11 @@ public:
     AEnemy(const TPString8 &a_rName) __asm__("fn_7F0BC9DC");
     virtual ~AEnemy(); // slot 1
 
+    // Components of an enemy call these on the AEnemy at 0x10 before the
+    // ANTEntityComponent at 0x20 (fn_7F0DD9E4 / fn_7F0DDEF0).
+    void Unk7F0DD9E4(TINT a_iUnk) __asm__("fn_7F0DD9E4");
+    void Unk7F0DDEF0(TINT a_iUnk) __asm__("fn_7F0DDEF0");
+
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F0BD14C"); // slot 11
     virtual void Unk7F084608() __asm__("fn_7F0BFE40"); // slot 15
     virtual void Unk7F083414(void *a_pUnk, TINT a_iCount) __asm__("fn_7F0BD794"); // slot 20

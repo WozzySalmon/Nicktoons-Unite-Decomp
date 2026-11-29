@@ -6239,3 +6239,29 @@ behaviour for a target and pushes a sequence near it on task 0x1B.
     slots; a two-element array gets within one instruction, but the scheduler
     moves the first `stfs` past the next call's setup and uses f0 instead of
     f1 for one reload.
+- `game/AGhostPirateSchedule.cpp` (was `game/Unk7F0DEA30.cpp`) has its real
+  source but stays NonMatching: the constructor's vtable-data check and
+  three large overrides still differ. The other code, the TClass, the
+  destructor, slot 15 and the small getters match.
+- Rebased onto main's shared headers: the behaviour is `AGhostPirateBehaviour`
+  with its real slots, the navigator call is `AAINavigator::Unk7F1BCC7C`,
+  and the singleton is `TUnk80195B34::ms_pSingleton` from main's header;
+  TUnk80195B34 gained the floats at 0x0C/0x10/0x14/0x1C that this unit
+  reads. AAIBehaviour's slot 28 and AEnemyBehaviour's slot 51 were widened
+  from this unit's calls; AEnemySchedule gained `m_fUnk44` at 0x44 and
+  slot 22's `TFLOAT` return. All other units still build.
+- The only byte cast left is the accepted enemy-owner adjust
+  `(AEnemy *)((TUINT8 *)m_pUnk0C - 0x10)` with a comment; entity, motor and
+  navigator pointers use `static_cast`. No placeholder pure-virtual slots,
+  stripped free functions, `goto`s or duplicated globals remain; globals
+  are class-prefixed and `UnkStripped()` returns `""` for the four bytes
+  after "bad_alloc".
+- `Unk25`/`Unk26` are inline definitions in the header, emitted after the
+  static initialiser. The destructor slot points at the implicit child
+  destructor, which stores AEnemySchedule's vtable and calls
+  AAISchedule's destructor, matching 0x7F0DF288.
+- All eight functions of this unit are declared with their C++ names; the
+  original `fn_7F...` symbols were renamed with `tools/rename.py` and
+  link.json. fncmp marks calls to the generated
+  `__static_initialization_and_destruction_0` UNVERIFIED because that name
+  is duplicated by every unit in symbols.txt.
