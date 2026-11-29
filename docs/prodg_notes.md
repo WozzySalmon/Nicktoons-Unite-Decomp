@@ -3604,3 +3604,31 @@ overlay set through `fn_7F011158`). Found:
 - `.rodata` is 0x8007B628-0x8007B9A0: "bad_alloc", TRenderName.h's "[ERROR]"
   string, "Delay", "PermanentTrigger", two 0.0f constants (one per function),
   then the three vtables and the class name.
+- `game/APropTriggerTogether.cpp` (was `game/Unk7F155494.cpp`) is linked. The
+  class is APropTrigger with four entity pointers at 0x100: slot 32 records a
+  player (checking `IsA(APlayerEntity)` and the four slots for duplicates),
+  slot 11 notifies the list's first entity through slot 43 when all four
+  slots are occupied, and then clears all four. Its inline destructor writes
+  its own three vtables; the constructor calls the four-pointer clear helper.
+- Slot 32 has the shared two-argument signature
+  `Unk7F0836B8(TObject *, TVector4 *)`, as in the already-corrected
+  `APropTrigger.h`/`ANTWorldEntity.h` and their other overrides. The original
+  body at 0x7F155588 reads only r4 (a player's `TObject`); r5 is unused, and
+  the body does not call the base. Declaring it with the old no-argument
+  signature, or under a second address name, creates a new vtable slot and
+  moves the vtable's function pointer. With the real signature and one
+  declaration, GCC emits slot 32 pointing straight at the member's mangled
+  name, so the function needs no `__asm__` label and is renamed in
+  `symbols.txt` like the slot-11 override and the clear helper.
+- `TClass *pClass = &APlayerEntity::ms_oClass;` as a local before the `IsA`
+  call is what makes the class pointer load happen before the virtual
+  `GetClass` call. Adding OpenBarnyard's inline `TObject::IsA` to the shared
+  header instead made the build grow by 0x48 bytes (the `OK` check failed).
+- Two coupled induction variables (`for (n = 0, i = 0; n < 4; ++n, ++i)`)
+  keep the array base in r31, the byte offset in r28 and the count in r27;
+  a single variable makes ProDG strength-reduce to a moving pointer. A match
+  found in slot 32 returns from the function rather than breaking the loop,
+  which is what makes the `bne` skip the second loop.
+- `TTextureFactory.h` (which includes `TRenderName.h`) supplies the unused
+  `"[ERROR]"` message and the two HAL names that follow `"bad_alloc"` in the
+  original's `.rodata`, before this unit's three vtables and class name.
