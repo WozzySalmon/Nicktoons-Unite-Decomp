@@ -44,6 +44,9 @@ public:
     TINT Unk7F05C1C0(const TString8 &a_rName) __asm__("fn_7F05C1C0");
     // Multiplies a_rMatrix by matrices built from the model's transform.
     void Unk7F05C25C(TINT a_iUnk, TMatrix44 &a_rMatrix) __asm__("fn_7F05C25C");
+    // Walks the child list and sets two float properties on the AFXMesh
+    // nodes (ACrystalFireCrack).
+    void Unk7F05CFAC(TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F05CFAC");
 };
 
 #endif

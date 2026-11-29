@@ -3,7 +3,8 @@
 
 #include "toshi/Defines.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk7F059F60.h"
+
+class AModelInstance;
 
 // The 0x30-byte object at ANTWorldEntityStaticMesh's 0xD0. Its constructor
 // (fn_7F059C10) takes the two owner vectors the mesh passes it and zeroes
@@ -20,7 +21,7 @@ public:
     TVector4 m_vUnk10;     // 0x10 (0xE0 in the entity)
     TUINT8 m_aUnk20[0x8];  // 0x20
     TFLOAT m_fUnk28;       // 0x28 (0xF8 in the entity)
-    TUnk7F059F60 *m_pUnk2C; // 0x2C
+    AModelInstance *m_pUnk2C; // 0x2C: the model instance
 };
 
 #endif

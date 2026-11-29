@@ -9,6 +9,7 @@
 #include "toshi/TTextureFactory.h"
 #include "game/ACrystalFireCrack.h"
 #include "toshi/TMatrix44.h"
+#include "game/AModelInstance.h"
 
 extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
 
