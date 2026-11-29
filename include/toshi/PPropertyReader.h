@@ -31,6 +31,11 @@ public:
     // The type of an array (after PROPNAME, as in OpenBarnyard).
     static const TClass *TYPE_ARRAY __asm__("lbl_80195FF0");
 
+    // OpenBarnyard's constructor from a pooled string and destructor; both
+    // are out of line here and keep their addresses.
+    PPropertyValue(const TPString8 &a_rString) __asm__("fn_7F28AA00");
+    ~PPropertyValue() __asm__("fn_7F28AD70");
+
     const TClass *m_pType; // 0x0
     TUINT32 m_uValue;      // 0x4: OpenBarnyard's union of the values
 };
@@ -46,11 +51,10 @@ public:
     PPropertyValue *GetValue(TINT a_iIndex) { return &(*this)[a_iIndex]; }
 };
 
-class PProperties : public TObject {
+class PProperties : public TObject, public TRefCounted {
 public:
-    // The constructor is out of line here (fn_7F285684). The destructor
-    // keeps its declaration: ProDG drops a `delete' call if an __asm__ label
-    // is put on a destructor.
+    // The constructor and destructor are out of line here (OpenBarnyard's
+    // versions) and keep their addresses.
     PProperties() __asm__("fn_7F285684");
     virtual ~PProperties();
 
@@ -90,24 +94,24 @@ public:
     TBOOL GetRequiredPropertyValue(TVector4 &a_rOut, const TPString8 &a_rcName) const
         __asm__("fn_7F2864AC");
 
-    // The class is 0x18 bytes in the game (its TClass version argument); only
-    // the list at 0x4..0xC is used by the code decompiled here.
-    TUINT8 m_aUnk[0x14];
+    // OpenBarnyard's (fn_7F285A44).
+    void AddProperty(const TPString8 &a_rcName, const PPropertyValue &a_rcValue)
+        __asm__("fn_7F285A44");
+
+    // OpenBarnyard's layout: the parent, an intrusive list of properties and
+    // their count; the list's nodes aren't needed by the code decompiled so
+    // far.
+    PProperties *m_pParent;   // 0x8
+    TUINT8 m_aUnkC[8];        // 0xC
+    TINT m_iNumProperties;    // 0x14
 };
 
 class PPropertyReader {
 public:
     // Reads the properties of a block.
     PProperties *LoadPropertyBlock() __asm__("fn_7F288658");
-    // Reports a problem with the block (fn_7F28A350).
-    void Unk7F28A350(const TString8 &a_rMessage) __asm__("fn_7F28A350");
-};
-
-// The writer of a .gui file (OpenBarnyard's PPropertyWriter).
-class PPropertyWriter {
-public:
-    TBOOL PutBlockHeader(const TPString8 &a_rcName) __asm__("fn_7F28CEA8");
-    TBOOL PutPropertyBlock(const PProperties *a_pProperties) __asm__("fn_7F28CF34");
+    // OpenBarnyard's (fn_7F28A350), with a TString8 message.
+    void Warning(const TString8 &a_rcMessage) __asm__("fn_7F28A350");
 };
 
 #endif

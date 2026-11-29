@@ -2681,10 +2681,12 @@ game/Unk7F280CDC.cpp:
 	.ctors      start:0x7F31511C end:0x7F315120
 	.dtors      start:0x7F3159C8 end:0x7F3159CC
 
-game/Unk7F2817AC.cpp:
+toshi/TGUIDialogBlock.cpp:
 	.vmtext     start:0x7F2817AC end:0x7F281CE0
 	.ctors      start:0x7F315120 end:0x7F315124
 	.dtors      start:0x7F3159CC end:0x7F3159D0
+	.rodata     start:0x800ACD80 end:0x800ACE18
+	.bss        start:0x8012E908 end:0x8012E944
 
 toshi/TGUIStyleBlock.cpp:
 	.vmtext     start:0x7F281CE0 end:0x7F28210C

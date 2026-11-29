@@ -4,6 +4,7 @@
 #include <new>
 #include "toshi/TGUIStyleBlock.h"
 #include "toshi/PPropertyReader.h"
+#include "toshi/PPropertyWriter.h"
 #include "toshi/TGUIDeserialisable.h"
 #include "toshi/TGUIStyle.h"
 #include "toshi/TGUIManager.h"
@@ -35,7 +36,7 @@ TBOOL TGUIStyleBlock::Load(PPropertyReader *a_pReader)
         if (!pObject || !pObject->GetClass()->IsA(&TGUIStyle::ms_oClass)) {
             if (pObject) {
                 TString8 strMessage("Top-level style is not a TGUIStyle!");
-                a_pReader->Unk7F28A350(strMessage);
+                a_pReader->Warning(strMessage);
             }
 
             delete pProperties;

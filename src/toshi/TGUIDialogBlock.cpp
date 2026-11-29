@@ -1,0 +1,77 @@
+// Unit 0x7F2817AC-0x7F281CE0 (was game/Unk7F2817AC.cpp): TGUIDialogBlock,
+// as in OpenBarnyard (TGUI/TGUIDialogBlock.cpp).
+
+#include <new>
+#include "toshi/TGUIDialogBlock.h"
+#include "toshi/PPropertyReader.h"
+#include "toshi/PPropertyWriter.h"
+#include "toshi/TPString8Static.h"
+#include "toshi/TGUIDeserialisable.h"
+#include "toshi/TGUIWidget.h"
+#include "toshi/TGUIManager.h"
+#include "toshi/TStringManager.h"
+
+extern TPString8Static s_strSkuFunction __asm__("lbl_8012E938");
+
+TGUIDialogBlock::TGUIDialogBlock()
+    : PPropertyBlock(TPString8::Create(TUnk80196050::GetTPString8Pool(), "dialog"), Priority(3))
+{
+}
+
+TGUIDialogBlock::~TGUIDialogBlock()
+{
+}
+
+TBOOL TGUIDialogBlock::Load(PPropertyReader *a_pReader)
+{
+    PProperties *pProperties = a_pReader->LoadPropertyBlock();
+    if (!pProperties)
+        return TTRUE;
+
+    TGUIDeserialisable *pObject = TGUIDeserialisable::Create(pProperties);
+    if (!pObject || !pObject->GetClass()->IsA(&TGUIWidget::ms_oClass)) {
+        {
+            TString8 strMessage("Top-level dialog is not a TGUIWidget!");
+            a_pReader->Warning(strMessage);
+        }
+        delete pProperties;
+        return TFALSE;
+    }
+
+    pObject->Deserialise(pProperties);
+    TSumOfMinterms oSkuFunction;
+    TGUIManager::ms_pSingleton->AddTopLevelInstance((TGUIWidget *)pObject, oSkuFunction);
+    delete pProperties;
+    return TTRUE;
+}
+
+TBOOL TGUIDialogBlock::Save(PPropertyWriter *a_pWriter)
+{
+    TGUIManager *pManager = TGUIManager::ms_pSingleton;
+    TNodeList<TGUIManager::TopLevelInfo> &rInstances = pManager->GetTopLevelInstanceList();
+    TNodeList<TGUIManager::TopLevelInfo>::Iterator it = rInstances.Begin();
+    TNodeList<TGUIManager::TopLevelInfo>::Iterator itEnd = rInstances.End();
+
+    for (; it != itEnd; it++) {
+        if (!a_pWriter->PutBlockHeader(m_strName))
+            return TFALSE;
+
+        PProperties oProperties;
+        if (it->m_oUnk10.Size() != 0) {
+            oProperties.AddProperty(s_strSkuFunction.m_oString,
+                                    PPropertyValue(it->m_oUnk10.MakeFunctionString(
+                                        TMinterm::ms_aEnglishOpNames, pManager->GetSkuArray())));
+        }
+        it->m_pWidget->Serialise(&oProperties);
+
+        if (!a_pWriter->PutPropertyBlock(&oProperties)) {
+            return TFALSE;
+        }
+    }
+    return TTRUE;
+}
+
+TDEFINE_CLASS_NORUNTIME(TGUIDialogBlock, PPropertyBlock, 0x10000, 1);
+
+// The dialog's SKU condition is always empty, so this string isn't read here.
+TPString8Static s_strSkuFunction("skufunction");

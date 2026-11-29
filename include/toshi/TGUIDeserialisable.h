@@ -1,19 +1,21 @@
 #ifndef TOSHI_TGUIDESERIALISABLE_H
 #define TOSHI_TGUIDESERIALISABLE_H
 
+#include "toshi/PPropertyReader.h"
 #include "toshi/TObject.h"
 
 class PProperties;
 
-// Base of the GUI objects built from a "[block]" of a .gui file, as in
-// OpenBarnyard (TGUI/TGUIDeserialisable.h). The parts this unit uses are
-// still the original's code: Create is fn_7F260728.
+// The base of the GUI objects built from a "[type]" property, as in
+// OpenBarnyard (TGUI/TGUIDeserialisable.h). Not decompiled yet: Create keeps
+// its address. The first virtual slots are TObject's, then Deserialise and
+// Serialise (OpenBarnyard's order).
 class TGUIDeserialisable : public TObject {
 public:
-    static TGUIDeserialisable *Create(const PProperties *a_pProperties) __asm__("fn_7F260728");
-
     virtual TBOOL Deserialise(const PProperties *a_pProperties) __asm__("fn_7F260014");
     virtual TBOOL Serialise(PProperties *a_pProperties) __asm__("fn_7F260438");
+
+    static TGUIDeserialisable *Create(const PProperties *a_pProperties) __asm__("fn_7F260728");
 };
 
 #endif

@@ -1572,3 +1572,9 @@ overlay set through `fn_7F011158`). Found:
   change is needed.
 - Tool issue: `tools/fncmp.py -v 3.9.3` reports a missing object because that
   compiler exits with a licence error; `-v all` therefore stops early.
+- `toshi/TGUIDialogBlock.cpp` (was `game/Unk7F2817AC.cpp`) has its real source but stays NonMatching: `Save__15TGUIDialogBlockP15PPropertyWriter` has the right calls and stack slots but ProDG allocates the live pointers one register differently (72 differing instructions); all the other 11 functions, including the static initialiser, are VERIFIED.
+  - The "[dialog]" block handler (as in OpenBarnyard's `TGUI/TGUIDialogBlock.cpp`): `Load` creates the top-level `TGUIDeserialisable`, checks it is a `TGUIWidget`, deserialises it and adds it to `TGUIManager`'s top-level instances with an empty SKU function; `Save` writes one block per top-level instance. The "skufunction" string is a `TPString8Static` built by the file's static initialiser.
+  - `TMinterm` needs a default constructor that zeroes both words: that is what produces the `new[]` zeroing loop in `Load`. It also changes ProDG's allocation enough to make it save the null-test in `cr4` across the calls (`mfcr`/`mcrf`/`mtcrf`). Without it, `Load` is 20 instructions short.
+  - Writing `pObject->GetClass()->IsA(...)` rather than an inherited inline `IsA` makes the TGUIWidget class pointer load happen after the virtual `GetClass` call, which is what the original does.
+  - `PProperties` is 0x18 bytes (`TObject`, `TRefCounted`, parent, list, count); giving the header that layout is needed for the local's stack slot and for the addresses of the value/string temporaries in `Save`.
+  - `fncmp` reports a false `$$` difference for the constructor and destructor's vtable target: its data check treats relocations to this file's still-unrenamed local functions as pointers to data. After linking (with the functions renamed in `symbols.txt`) both are VERIFIED.
