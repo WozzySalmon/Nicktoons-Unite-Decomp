@@ -3,7 +3,8 @@
 
 #include "toshi/Defines.h"
 
-// What the Bomber unit shows of the object pointed to by lbl_80195B7C.
+// What the grunt units show of the object pointed to by lbl_80195B7C:
+// the melee grunts read +4, the bombers +8.
 struct TUnk80195B7CA {
     TUINT8 m_aUnk0[4];
     TINT m_iUnk4; // read by ASyndicateGruntMelee's constructor

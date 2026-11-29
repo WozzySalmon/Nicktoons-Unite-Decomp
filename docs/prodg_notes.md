@@ -2745,3 +2745,27 @@ overlay set through `fn_7F011158`). Found:
   SetName string, the three vtables and the class name.
   `ADoomsdayTrooper`'s destructor is fn_7F0CE578 (`_._16ADoomsdayTrooper`).
 - `game/ASyndicateGruntMelee.cpp` (was `game/Unk7F0CC4AC.cpp`) is linked. It is the melee grunt, a sibling of ASyndicateGruntBomber: same 0x430 size, 0x10000 version, 16-byte alignment and three vtable pointers (0x24 main, 0x28 TObject, 0x2F4 list base). Unlike the Bomber, `fn_7F0CC544` calls `ASyndicateGrunt(0, 2)` and copies `g_pUnk80195B7C->m_pUnk0->m_iUnk4` (offset 4, not 8) to 0x18C/0x190; slot 145 returns 1 (not 2) and slot 179 reads `m_pUnk4->m_fUnk4` (offset 4, not 8). Those two extra fields were added to `include/game/TUnk80195B7C.h`. Its `.rodata` is 0x8005F4E0-0x8005FB38 (`"bad_alloc"`, the TRenderName message, the three vtables and the class name; the name label is cut at the end of the range) and its `.bss` is 0x801280D0-0x80128100 (the 0x30-byte TClass). All 12 functions match; `_GLOBAL_.I`/`_GLOBAL_.D` are UNVERIFIED in fncmp as expected for a newly linked unit.
+- `game/ASyndicateGruntUWMelee.cpp` (was `game/Unk7F0CD3EC.cpp`) is linked:
+  the melee grunt, another 0x440-byte subclass of ASyndicateGruntW. Its
+  constructor passes 2 to the parent constructor (the UWBomber passes 1) and
+  copies the word reached through `lbl_80195B7C->+0->+4` into 0x18c and 0x190
+  (ANTCharEntity's `m_iUnk17C`/`m_iUnk180`, moved by AEnemy's 0x10 prefix).
+  Slot 145 returns 4 and slot 179 reads the float reached through
+  `lbl_80195B7C->+4->+4` (the UWBomber reads +8). The inline destructor and
+  the two inline overrides are emitted after the static initialiser.
+  - `tools/vtdiff.py lbl_800604E0 lbl_80060B50` showed only the destructor
+    and slots 145/179 changed, exactly as for the UWBomber; the header
+    therefore derives from ASyndicateGruntW and declares those three. The
+    three vtable `lbl_` names were renamed to GCC's `_vt.` names, the
+    constructor to `__22ASyndicateGruntUWMelee` and the destructor to
+    `_._22ASyndicateGruntUWMelee`.
+  - The shared `include/game/TUnk80195B7C.h` had reserved 8 bytes at offset 0
+    of both inner objects; this unit's reads at +4 prove members there, so
+    the reservations were narrowed to 4 bytes and `m_iUnk4`/`m_fUnk4` added.
+    Offsets of the Bomber's `m_iUnk8`/`m_fUnk8` are unchanged.
+  - `.rodata` is 0x80060470-0x80060AC8: it ends at the next unit's
+    "bad_alloc" block, so link_unit.py split `lbl_80060AB0` (the class name
+    plus the next block) at that boundary. `.bss` holds the 0x30-byte TClass.
+  - fncmp reports the two `_GLOBAL_.I/.D` functions UNVERIFIED (their call to
+    the local static initialiser has no symbols.txt address), although the
+    linked object's code is 100% matched in objdiff's report.

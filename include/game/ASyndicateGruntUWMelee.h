@@ -1,0 +1,32 @@
+#ifndef GAME_ASYNDICATEGRUNTUWMELEE_H
+#define GAME_ASYNDICATEGRUNTUWMELEE_H
+
+#include "game/ASyndicateGruntW.h"
+#include "game/TUnk80195B7C.h"
+
+// The "melee" grunt. Its class object is 0x440 bytes, like its parent's.
+// tools/vtdiff.py lbl_800604E0 lbl_80060B50 shows only three changed slots:
+// the destructor (slot 1), slot 145 and slot 179. The names and signatures
+// of those slots come from ASyndicateGrunt/AEnemy's headers. The inline
+// definitions are after the destructor, in the original's emission order
+// after the static initialiser.
+class ASyndicateGruntUWMelee : public ASyndicateGruntW {
+    TDECLARE_CLASS();
+
+public:
+    ASyndicateGruntUWMelee();
+    virtual ~ASyndicateGruntUWMelee();
+    virtual TINT Unk145();
+    virtual TFLOAT Unk7F0CB044();
+};
+
+inline ASyndicateGruntUWMelee::~ASyndicateGruntUWMelee() {}
+
+inline TINT ASyndicateGruntUWMelee::Unk145() { return 4; }
+
+inline TFLOAT ASyndicateGruntUWMelee::Unk7F0CB044()
+{
+    return g_pUnk80195B7C->m_pUnk4->m_fUnk4;
+}
+
+#endif
