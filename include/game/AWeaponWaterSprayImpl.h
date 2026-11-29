@@ -7,12 +7,16 @@
 
 #include "toshi/Defines.h"
 #include "toshi/TMatrix44.h"
+#include "toshi/TNodeList.h"
 #include "toshi/TVector4.h"
 #include "game/AModelInstance.h"
+#include "game/AParticle.h"
 #include "game/TUnk80195C20.h"
 
 // The effect the weapon starts (0x7F22CE88 reads its 0x110, 0x7F22CF48
 // changes a flag on the object at its 0xC).
+class TUnk7F22CE88Obj;
+
 class TUnk7F22CF48Obj {
 public:
     void Unk7F22CF48Ex(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F22CF48");
@@ -26,6 +30,10 @@ public:
     TFLOAT m_fUnk68;         // 0x68: the fleabot-boss bombs read the effect's life here
     TUINT8 m_aUnk6C[0x70];   // 0x6C..0xDB
     TUINT32 m_uUnkDC;     // 0xDC: bit 4 is read by AProjectileGhostFist
+
+    // AShieldVlad's slot 3 reads the object at 0x110 of this effect.
+    TUINT8 m_aUnkE0[0x30]; // 0xE0..0x10F
+    TUnk7F22CE88Obj *m_pUnk110; // 0x110: the emitter in use (fn_7F22CE88 returns one)
 };
 
 class TUnk7F22CF48Holder {
@@ -44,9 +52,12 @@ public:
     // The effect's particle (AProjectileRemedy, ACrystalCentre).
     class AParticle *Unk7F233D80() __asm__("fn_7F233D80");
     TBOOL Unk7F233E20() __asm__("fn_7F233E20");
+    void Unk7F233DBC(TINT a_iCount) __asm__("fn_7F233DBC");
+    void Unk7F233FCC() __asm__("fn_7F233FCC");
 
     TUINT8 m_aUnk0[0xC]; // 0x0
     TUnk7F22CF48Holder *m_pUnkC; // 0xC
+    TNodeList<AParticle> m_oParticleList; // 0x10: the effect's particles
 };
 
 // Fills in the projectile made by TUnk80195C20::Unk7F16D5C4 (a free function

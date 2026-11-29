@@ -45,6 +45,9 @@ public:
 
         T *operator->() const { return m_pPtr; }
         operator T *() const { return m_pPtr; }
+        // OpenBarnyard's TNodeList::Iterator has these; the particle-list
+        // loops compare iterators with == (game/AShieldVlad.cpp).
+        TBOOL operator==(const Iterator &a_rOther) const { return m_pPtr == a_rOther.m_pPtr; }
         // Checks for TNULL (FindInterface's loop does).
         void operator++(TINT)
         {

@@ -2571,7 +2571,7 @@ game/Unk7F1F0768.cpp:
 	.ctors      start:0x7F314FB4 end:0x7F314FB8
 	.dtors      start:0x7F315868 end:0x7F31586C
 
-game/Unk7F1F1AF4.cpp:
+game/AShieldVlad.cpp:
 	.vmtext     start:0x7F1F1AF4 end:0x7F1F2734
 	.ctors      start:0x7F314FB8 end:0x7F314FBC
 	.dtors      start:0x7F31586C end:0x7F315870

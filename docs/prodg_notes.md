@@ -7495,3 +7495,43 @@ collision filter by -VEC_NEGY times slot 28's vector's y component.
   - Unmatched code: the constructor differs by one instruction and register allocation in the final ray loop (the original keeps the loop counter in r29 and the slot pointer in r30; ProDG assigns them the other way and recomputes the slot address); slots 11 and 14 keep their matrix/position pointers in different callee-saved registers and strength-reduce the helper array to a pointer increment where the original indexes with `slwi`. Tried references and pointers declared in various orders, matrix copies before/after calls, index and pointer loops, `TINT`/`TUINT` counters, and all five ProDG versions; none moved the registers. Everything else, including the inline destructor and both argument-taking slots, matches.
   - The compiled `.rodata` starts with "bad_alloc", the four-zero-byte gap, TRenderName's "[ERROR] ..." string and the two HAL names; the strings, constants and all four vtables are at the original offsets (0x8007C428–0x8007C7F0). No stripped stand-in was needed.
 - `game/AIceCube.cpp` (was `game/Unk7F1FBA84.cpp`) has its real source but stays NonMatching. The unit builds pools of 96 ice crystals, 32 fire crystals and 32 fire-crack crystals (`TUnk7F1FBFBC`), plus the 0x250-byte `AIceCube` static-mesh entity. `AIceCube` attaches to an entity, grows a `fx_waterpool` model through four keyframed values, fades, and emits ten `fx_iceshred` projectiles. 21 of 32 functions verify; the compiler-written global initialisers match apart from their same-unit static-initialiser call. The remaining differences are chiefly register allocation and scheduling in the pool constructor, attachment code, update state machine and projectile loop. Main's `TUnk7F1FBA84` placeholder is left unchanged; `APropCrockerValve` and `ANTWorldEntity` now use the real `AIceCube` pointer, while the pool manager uses the destructor's address-derived name so the two layouts do not collide. The original manager table has a null first virtual slot and its destructor second; modelling the first as pure gives the right code but GCC emits `__pure_virtual` instead of the original zero. `ANTWorldEntity` slot 57 takes an output vector and slot 60 returns an integer; the original callers prove those declarations. With main's current `TRef<AModelInstance>` destructor, removing the redundant explicit final release makes `AIceCube::~AIceCube()` verify exactly. `tools/vtcheck.py`, named in the task/docs, is absent in this worktree.
+- `game/AShieldVlad.cpp` (was `game/Unk7F1F1AF4.cpp`) has its real source but
+  stays NonMatching: 12/20 functions VERIFIED, 6 differ, 2 `_GLOBAL_.I/.D`
+  UNVERIFIED. The class is AShield with three `TUnk7F1F0CBC` impact effects at
+  0x150 and three 8-byte `TUnk7F1F0768` glow handles at 0x180; its main vtable
+  is lbl_8009E3A0 and its TObject vtable lbl_8009E660. Slot 81 raises the
+  shield (filter flag 0x80), slot 33 damages one of the 15 particle records
+  pointed to by AShieldBob's big impact effect (TUnk7F1F1AF4, vtable
+  lbl_8009E2E0), whose slot 1 spawns a `fx_vladshieldghost`-style particle
+  effect and slot 3 clears it. The original's `v.y += m_fUnk174 *
+  lbl_80198384` in slots 33/81/14 is easy to mistake for a `w` component.
+- The 15 records are a typed `TUnk7F1F1AF4Record[0x40]` array allocated with
+  `new TUnk7F1F1AF4Record[15]` (the empty inline constructor gives GCC the
+  original's 15-iteration delay loop) and freed with `delete[]`. Particles
+  point at `&m_pUnk44[j]` with j increasing by one, which fixes the old
+  double-multiply-by-0x40: the original stores base + 0, base + 0x40, ...
+  The particle list is a real `TNodeList<AParticle>` member at 0x10 of
+  `TUnk7F22CE88Obj`; the object at 0x110 is a typed `TUnk7F22CE88Obj *`.
+  OpenBarnyard's `TNodeList::Iterator` default constructor and `operator==`
+  were added to `include/toshi/TNodeList.h` to compile the loops. ProDG still
+  differs on the rotated-loop shape and on the constructor/destructor's
+  register allocation and implicit 0x40-byte TMatrix44 copy
+  (`addic. r9,r9,-24` instead of `subic. r9,r9,0x18`); all tried ProDG versions
+  agree. Slot 81 has a two-line scheduling difference because main's header and
+  AShieldCalamitousVlad.cpp declare `lbl_80198384` non-const.
+- `lbl_8009E2DC` (1.0f) is in the preceding unit's `.rodata`, before this
+  unit's `"bad_alloc"` at 0x8009E318, so it stays an external const float;
+  writing a literal costs an extra instruction. The effect vtable at
+  0x8009E2E0 likewise cannot be renamed by `link_unit.py`. The four zero bytes
+  after `"bad_alloc"` are represented by `AShieldVlad::UnkStripped()` returning
+  `""`; there is only one `"bad_alloc"` here, so no source split.
+- Main's declarations are used: `AShieldVlad.h` keeps its `(TINT, TFLOAT)`
+  constructor, address-labelled virtuals and the new slot-83 arguments, so its
+  `symbols.txt` names are the `fn_` names and link.json no longer renames
+  them; the glow handles use main's `TUnk7F1F0768` with only
+  `Unk7F1F0978` added. `include/game/TUnk7F1F0B4C.h` is main's unmodified
+  leftover header, still included by `AShieldCalamitousVlad.cpp`, so it was not
+  deleted. Missing members/declarations were added at their offsets to main's
+  `AWeaponWaterSprayImpl.h`, `AShieldVlad.h` and `TUnk7F1F0768.h`;
+  `AAnimationBreakpointParticles.h` still declares the singleton's
+  `Unk7F22CE88Ex`. Other users of those headers build and both OK checks pass.

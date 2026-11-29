@@ -19,6 +19,7 @@ public:
     // APickupSolid looks up an effect by name and then a bone inside it.
     void *Unk7F21D3C0(const TCHAR *a_szName, TBOOL a_bUnk) __asm__("fn_7F21D3C0");
     TINT Unk7F21D230(const TCHAR *a_szName) __asm__("fn_7F21D230");
+    class TUnk7F22CE88Obj *Unk7F22CE88Ex(const TPString8 &a_rName) __asm__("fn_7F22CE88");
 
     TUINT8 m_aUnk00[0xF0];
     TVector4 m_vUnkF0;   // 0xF0: the four corners of a flat particle
