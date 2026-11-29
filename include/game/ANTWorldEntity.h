@@ -100,7 +100,9 @@ public:
     virtual TVector4 *Unk7F084640() __asm__("fn_7F084640"); // slot 28
     virtual TVector4 Unk7F0847A8() __asm__("fn_7F0847A8"); // slot 29: out-of-line return by value
     virtual TINT Unk7F084648() __asm__("fn_7F084648"); // slot 30: AAvoidanceBarrier's override returns 0
-    virtual void Unk7F084834() __asm__("fn_7F084834"); // slot 31
+    // Slot 31: returns a vector by value (r3); the base returns a constant
+    // one, ANTCharEntity's override reads a_rcVec (r5).
+    virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, ANTWorldEntity *a_pEntity) __asm__("fn_7F084834"); // slot 31
     // Slot 32: a_rObject is the other object (ANTWorldEntity's own version
     // reacts when it is an ANTCharEntity) and a_pUnk is passed on to its
     // slot 33.
