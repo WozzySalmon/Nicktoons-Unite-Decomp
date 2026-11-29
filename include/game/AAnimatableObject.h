@@ -32,6 +32,9 @@ public:
     void Unk7F021188(TINT a_iUnk) __asm__("fn_7F021188");
     // Copies the model's animation state into the object at 0x18.
     TBOOL Unk7F020DF4(const TPString8 &a_rcName) __asm__("fn_7F020DF4");
+    // Returns the start and the end of the named animation.
+    TFLOAT Unk7F020F20(const TPString8 &a_rcName) __asm__("fn_7F020F20");
+    TFLOAT Unk7F020F98(const TPString8 &a_rcName) __asm__("fn_7F020F98");
     AModelInstance *GetModelInstance() { return m_refModelInstance.Get(); }
     TRef<AModelInstance> GetModelRef() const { return m_refModelInstance; }
 

@@ -6493,3 +6493,46 @@ hands the old model back to the manager). A model member is
 - `toshi/TGUIDeserialisable.cpp` (was `game/Unk7F25FC98.cpp`) has its real source but stays NonMatching: 20/26 functions are VERIFIED and the two `_GLOBAL_` stubs are UNVERIFIED only for their shared local static-init call. `FindPropertyInfo`, `Deserialise`, `Serialise` and `CreatePropertySets` still differ in iterator/stack scheduling. The class is OpenBarnyard's abstract base for GUI objects created from a `type` property: it installs and serialises property specs, finds specs by name, validates required/optional properties, creates the requested runtime class and builds the declaration-order/name-ordered spec sets.
 - The original `.rodata` is 0x800AA870-0x800AAAB0, `.bss` is 0x8012DD7C-0x8012DDB8 (the TClass and `ms_strType`), and the two Create guards are at 0x80197520/24. `link_unit.py` cut the auto `.sbss` hunk at 0x80197520 without preserving its preceding `lbl_8019751C`, leaving the linker with an undefined symbol and exit 99; giving this unit 0x8019751C-0x80197528 keeps that original word with the guards and restores both OKs.
 - `TGUIPropertySpec::Comparator` returns the negated string comparison in this build. `TGUITextureSection::GetName` is a `TSTRIPPED` inline accessor: an ordinary inline copy added eight bytes to that already-matching unit and shifted the constructor lists.
+- `game/AFairy.cpp` (was `game/Unk7F1A2F4C.cpp`) has its real source but stays
+  NonMatching: the destructor (`fn_7F1A3074`), the property hook
+  (`fn_7F1A3274`), the tick (`fn_7F1A34A0`) and slot 22 (`fn_7F1A3980`) still
+  differ (51, 106, 305 and 58 instructions respectively). The other 13
+  functions, the three vtables, the TClass and the `.rodata` bytes
+  (0x800926B0-0x80092A78) match; both OK checks pass with the unit linked as
+  NonMatching.
+  - The model at 0x178 is a `TRef<AModelInstance>` member, as in main's
+    AWeapon/AWeaponFlareGun: `m_pUnk178 = pNew` takes it, the destructor uses
+    `AModelInstance *pModel = m_pUnk178; m_pUnk178 = TNULL;
+    lbl_801958A0->Unk7F05F410(pModel);` before handing the old model back, and
+    the member's destructor releases it. No hand-written IncRefCount/
+    DecRefCount or `TUnk7F05D870Delete` cast remains (main's updated TRef has
+    the delete inside `Destroy()`, and AModelInstance has inline `Delete()`).
+    Switching to this TRef cut the destructor's differences from 93 to 51 and
+    the property hook's from 130 to 106.
+  - The fairy is an `AWorldPropAnimated` (0x190 bytes) with a counted
+    `"fx_fairyglow"` model, the `"c_spine"` bone, an `"anim_dest"` animation,
+    a 1.5-second flicker timer and a glow effect from `lbl_80195DF0`. The
+    strings, the vtable diffs and `TRef`/`TRandom` code in the original gave
+    the member layout and the vtable slots (1, 11, 19, 22, 33, 34, 48).
+  - Rebased onto main's shared headers: main already declares
+    `AModelInstance::Unk7F05BEC0/Unk7F05CBEC/Unk7F05D8B4` and
+    `TUnk7F22CE88Obj::Unk7F233D80`, so my earlier declarations of those in
+    `AModelInstance.h` and `ASoundManager.h` were deleted. Only
+    the animation-time getters `Unk7F020F20`/`Unk7F020F98` remain as
+    additions; main has since declared `Unk7F05BBDC` itself (with a
+    `const TMatrix44 &`), and the source uses `TMatrix44::IDENTITY` instead of
+    the old `lbl_8012EE10` global.
+    Slot 19 is main's `Unk7F082814(TBOOL a_bOn)` in all four entity headers.
+  - `fn_7F233D80` is called on the glow effect at 0x188, not on the sound
+    singleton: the original only reaches that call when the effect pointer
+    loaded at 0x7F1A36D0 is non-zero. Calling it through main's
+    `TUnk7F22CE88Obj::Unk7F233D80` is what the code does.
+  - The pooled string is named `s_strAnimDestAFairy` (class-prefixed, so SN's
+    linker cannot bind it to another unit's global).
+  - The original's tick keeps four floats alive across calls (the time delta
+    in f28, 1.0f in f29, 0.5f in f30 and the sine in f31) and reuses the dead
+    matrix's stack slot for the position vector; ProDG gives this source
+    different float registers and a 0x98-byte frame instead of 0xc8. The
+    destructor keeps one more saved register (r26 for the in-charge flag)
+    than this source. Matching those four functions needs the original's
+    local declaration order, not a different algorithm.

@@ -1,0 +1,40 @@
+#ifndef GAME_AFAIRY_H
+#define GAME_AFAIRY_H
+
+#include "game/AWorldPropAnimated.h"
+#include "game/AModelInstance.h"
+#include "game/AWeaponWaterSprayImpl.h"
+#include "toshi/TRef.h"
+
+class TUnk7F022F6C;
+
+// The fairy (0x190 bytes, 16-aligned): an animated world prop with a named
+// animation, a counted model, a bone index and a glow effect. Its code is in
+// src/game/AFairy.cpp (was game/Unk7F1A2F4C.cpp).
+class AFairy : public AWorldPropAnimated {
+    TDECLARE_CLASS();
+
+public:
+    AFairy();
+    virtual ~AFairy();
+
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F082814(TBOOL a_bOn); // slot 19
+    virtual void Unk7F083C50(); // slot 22
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
+    virtual TBOOL Unk7F08469C(); // slot 48
+
+    TBOOL Unk7F1A3B84(TFLOAT a_fDeltaTime);
+
+    TINT m_iUnk170;                    // 0x170
+    TUnk7F022F6C *m_pAnim174;          // 0x174: the "anim_dest" animation
+    TRef<AModelInstance> m_pUnk178;    // 0x178: the counted "fx_fairyglow" model
+    TINT m_iUnk17C;                    // 0x17C: the "c_spine" bone
+    TFLOAT m_fUnk180;                  // 0x180: the fairy's animation time
+    TFLOAT m_fUnk184;                  // 0x184: the glow's timer
+    TUnk7F22CE88Obj *m_pUnk188;        // 0x188: the glow effect
+    TUINT8 m_aUnk18C[0x4];             // 0x18C..0x18F
+};
+
+#endif

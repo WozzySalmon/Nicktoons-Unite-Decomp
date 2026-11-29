@@ -2205,10 +2205,12 @@ game/ABoxGhost.cpp:
 	.rodata     start:0x800922D8 end:0x800926B0
 	.bss        start:0x8012C444 end:0x8012C480
 
-game/Unk7F1A2F4C.cpp:
+game/AFairy.cpp:
 	.vmtext     start:0x7F1A2F4C end:0x7F1A3D20
 	.ctors      start:0x7F314ED8 end:0x7F314EDC
 	.dtors      start:0x7F3157B8 end:0x7F3157BC
+	.rodata     start:0x800926B0 end:0x80092A78
+	.bss        start:0x8012C480 end:0x8012C4BC
 
 game/AFlyingDutchman.cpp:
 	.vmtext     start:0x7F1A3D20 end:0x7F1A43FC
