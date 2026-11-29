@@ -147,7 +147,7 @@ void ASanyEscortSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
     if (a_iUnk == 4) {
         Unk7F1C0C58(4, 0);
         Unk7F1C1548(0x78);
-        ((AAINavigator *)m_pUnk20)->m_fUnkE8 = 2.0f;
+        static_cast<ASandyBehaviourEscort *>(m_pUnk20)->m_fUnkE8 = 2.0f;
     }
     AAISchedule::Unk7F1C0B78(a_iUnk, a_bUnk);
 }
