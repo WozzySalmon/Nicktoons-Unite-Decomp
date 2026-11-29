@@ -208,7 +208,7 @@ public:
     TPString8 m_strUnkB4;          // 0xB4
     TUINT8 m_ucUnkB8;               // 0xB8: bit 6 is set/cleared by AGiantClamSchedule
     TUINT8 m_aUnkB9[0x13];          // 0xB9
-    void *m_pUnkCC;                 // 0xCC: AEnemyBoss clears it when it dies
+    void *m_pUnkCC;                 // 0xCC: AEnemyBoss clears the pointer; the static mesh keeps a state word here
 };
 
 #endif

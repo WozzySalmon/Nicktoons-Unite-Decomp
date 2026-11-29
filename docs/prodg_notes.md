@@ -7452,3 +7452,39 @@ collision filter by -VEC_NEGY times slot 28's vector's y component.
   `m_iUnk2B4` is kept). The constructor now passes `TMatrix44::IDENTITY`, not
   a local `lbl_8012EE10` declaration; `lbl_8012EE10` is that static member.
   The three vtable labels were renamed to the mangled names GCC gives them.
+- `game/ANTWorldEntityStaticMesh.cpp` (was `game/Unk7F086C64.cpp`) has its real
+  source but stays NonMatching: slot 20 (`Unk7F083414__24ANTWorldEntityStaticMeshPvi`)
+  is 166 vs 185 instructions, 173 differing; `tools/fncmp.py --all` reports
+  16/19 VERIFIED, 2 UNVERIFIED (the `_GLOBAL_` pair) and that one difference.
+  This is a 0x100-byte world entity whose mesh object at 0xD0 holds a
+  rotation/translation-derived bounding volume and a model instance. Slot 34
+  reads the "Model" property and asks the manager at lbl_80195870 to attach
+  it; slot 20 transforms the mesh's two vectors, tests a 0x10-byte plane list,
+  and switches the state word at 0xCC; slots 17/18 are the getter/setter of
+  the flag at 0xF0.
+- The manager is main's `TUnk80195870::ms_pSingleton` with the real
+  `const TString8 *` name argument and no default: this unit passes
+  `&TPooledString8::m_oString` or `&TPString8::ms_sEmpty`, and main's
+  `ACrystal.cpp` passes `TNULL` as the name with the comment about r4.
+  `Unk7F059FB8` and `TUnk7F086FF4` were added to main's headers where this
+  unit needed them; no other unit's source was changed.
+- `TUnk7F059C10+0x8` is now declared as `TUnk7F086FF4 *m_pUnk8` with a
+  `TVector4 m_vUnk00` at 0, so slot 20 copies the four words as the original
+  does. The state word at +0x24 is `TINT m_iUnk24`. The second vector is
+  reached from `m_oUnkD0.m_pUnk2C` (the model instance) through two
+  `TUnk7F2A7624` pointers, not from the first record, as the asm shows.
+- `ANTWorldEntity::m_pUnkCC` stays main's `void *`: this unit casts its state
+  number when storing/comparing, leaving `AEnemyBoss.cpp` untouched; that
+  unit's slot 20 still verifies 23/23.
+- Slots 20 and 23 are overridden normally using main's shared declarations;
+  the unit's header has no address labels. Slot 14's `const TVector4 &`, slot
+  19's `int` and slot 55's `void` also come from main.
+- The camera object comes from main's `TUnk80195670::ms_pSingleton`; its
+  `TUnk7F01FEE4` only needed `m_vUnk40` at 0x40. `Unk7F05D8B4` is main's
+  `AModelInstance` member.
+- The float transformation is a swap: the sphere centre becomes
+  `(+oOther.x, -oOther.z, +oOther.y, 1)`, and the plane test compares
+  `dot(plane, centre) - plane.w` with `-oOther.w`. The draft's plane count,
+  mesh pointer and inside flag land in different registers from the original,
+  which is where most of the remaining difference lies; reading the second
+  vector as a matrix row also changes its loads from word copies to floats.

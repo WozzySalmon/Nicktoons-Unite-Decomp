@@ -3,29 +3,37 @@
 
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk7F059C10.h"
+#include "toshi/TPString8.h"
 
-// A world entity with a static mesh (0x100 bytes). Its unit,
-// game/Unk7F086C64.cpp, is not decompiled yet; its constructor is
-// fn_7F086CFC. Its main vtable is lbl_80055498: the slots below are the ones
-// whose function differs from ANTWorldEntity's (tools/vtdecl.py wrote them);
-// it adds none.
+class TUnk7F069E78;
+
+// A world entity with a static mesh (0x100 bytes, 16-byte aligned). Its
+// constructor builds the 0x30-byte mesh object at 0xD0 from the owner's
+// rotation (0x50) and translation (0x60). Slot 34 reads the "Model" property
+// and asks the manager at lbl_80195870 to attach it; slot 20 tests the
+// model's bounding sphere against a list of 0x10-byte planes and changes the
+// state word at 0xCC. The main vtable is lbl_80055498 (the overrides
+// below are the slots that differ from ANTWorldEntity's); the TObject
+// vtable, whose first slot is GetClass, is lbl_800556E0.
 class ANTWorldEntityStaticMesh : public ANTWorldEntity {
     TDECLARE_CLASS();
 
 public:
-    ANTWorldEntityStaticMesh() __asm__("fn_7F086CFC");
+    ANTWorldEntityStaticMesh();
+    ANTWorldEntityStaticMesh(const TPString8 &a_rName);
     virtual ~ANTWorldEntityStaticMesh(); // slot 1
 
-    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform) __asm__("fn_7F086F5C"); // slot 12
-    virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F086F7C"); // slot 14
-    virtual TINT Unk7F084614() __asm__("fn_7F086F4C"); // slot 17
-    virtual void Unk7F08461C(TINT a_iUnk) __asm__("fn_7F086F54"); // slot 18
-    virtual void Unk7F083414(void *a_pUnk, TINT a_iCount) __asm__("fn_7F086F9C"); // slot 20
-    virtual void Unk7F083C50() __asm__("fn_7F0872A4"); // slot 22
-    virtual void Unk7F084620(TFLOAT a_fUnk) __asm__("fn_7F087280"); // slot 23
-    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F086E60"); // slot 34
+    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
+    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
+    virtual TINT Unk7F084614(); // slot 17
+    virtual void Unk7F08461C(TINT a_iUnk); // slot 18
+    virtual void Unk7F083C50(); // slot 22
+    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
 
-    TUnk7F059C10 m_oUnkD0; // 0xD0..0xFF: the member this unit reads
+    virtual void Unk7F083414(void *a_pUnk, TINT a_iCount); // slot 20
+    virtual void Unk7F084620(TFLOAT a_fUnk); // slot 23
+
+    TUnk7F059C10 m_oUnkD0; // 0xD0..0xFF
 };
 
 #endif
