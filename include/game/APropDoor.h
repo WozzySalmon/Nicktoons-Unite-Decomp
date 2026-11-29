@@ -21,7 +21,7 @@ public:
     virtual void Unk7F084118() __asm__("fn_7F13F6B8"); // slot 14
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F13FBF4"); // slot 34
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2) = 0; // slot 43: pure in APropDoor
-    virtual void Unk7F082B04() __asm__("fn_7F13FB80"); // slot 66
+    virtual void Unk7F082B04(const TVector4 &a_rcColour) __asm__("fn_7F13FB80"); // slot 66
 
     void Unk7F13F93C() __asm__("fn_7F13F93C");
     void Unk7F13F9B4() __asm__("fn_7F13F9B4");

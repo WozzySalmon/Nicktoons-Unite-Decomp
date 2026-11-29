@@ -112,7 +112,8 @@ public:
     virtual void Unk7F08390C() __asm__("fn_7F08390C"); // slot 63
     virtual void Unk7F08394C() __asm__("fn_7F08394C"); // slot 64
     virtual void Unk7F084790() __asm__("fn_7F084790"); // slot 65
-    virtual void Unk7F082B04() __asm__("fn_7F082B04"); // slot 66
+    // Slot 66: ACrystalFireCrack passes TVector4(0.4f, 0.3f, 0.4f, 1.0f).
+    virtual void Unk7F082B04(const TVector4 &a_rcColour) __asm__("fn_7F082B04"); // slot 66
     virtual void Unk7F084794() __asm__("fn_7F084794"); // slot 67
     virtual void Unk7F084798() __asm__("fn_7F084798"); // slot 68
     virtual void Unk7F08479C() __asm__("fn_7F08479C"); // slot 69

@@ -25,7 +25,7 @@ public:
     virtual void Unk7F0836B8() __asm__("fn_7F142D38"); // slot 32
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F1423F0"); // slot 34
     virtual void Unk7F084654() __asm__("fn_7F142440"); // slot 35
-    virtual void Unk7F082B04() __asm__("fn_7F142464"); // slot 66
+    virtual void Unk7F082B04(const TVector4 &a_rcColour) __asm__("fn_7F142464"); // slot 66
 
     virtual void Unk7F1428AC() __asm__("fn_7F1428AC"); // slot 72
     virtual void Unk73() = 0; // slot 73: pure

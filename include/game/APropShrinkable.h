@@ -22,7 +22,7 @@ public:
     virtual void Unk7F084664() __asm__("fn_7F16BEDC"); // slot 40
     virtual void Unk7F08466C() __asm__("fn_7F16BEE4"); // slot 41
     virtual void Unk7F084674() __asm__("fn_7F16BEF8"); // slot 42
-    virtual void Unk7F082B04() __asm__("fn_7F16B818"); // slot 66
+    virtual void Unk7F082B04(const TVector4 &a_rcColour) __asm__("fn_7F16B818"); // slot 66
     virtual void Unk7F16BF0C(TINT a_iUnk) __asm__("fn_7F16BF0C"); // slot 72: stores at +0x180
 
     TUINT8 m_aUnk110[0x50]; // 0x110
