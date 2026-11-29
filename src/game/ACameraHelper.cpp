@@ -5,21 +5,7 @@
 // the 1.0f last, with lis in r7; see docs/prodg_notes.md).
 
 #include "game/ACameraHelper.h"
-
-// The object lbl_80195670 holds (unknown) and the one its fn_7F01FEE4
-// returns (the pointer at 0x4), which has a position at 0x30.
-class TUnk7F01FEE4 {
-public:
-    TUINT8 m_aUnk0[0x30];
-    TVector4 m_vPosition; // 0x30
-};
-
-class TUnk80195670 {
-public:
-    TUnk7F01FEE4 *GetUnk4() __asm__("fn_7F01FEE4");
-};
-
-extern TUnk80195670 *lbl_80195670;
+#include "game/TUnk80195670.h"
 
 TDEFINE_CLASS_NORUNTIME(ACameraHelper, TObject, 0x10000, 1);
 
@@ -30,6 +16,6 @@ void ACameraHelper::Unk7F01FB68()
 
 void ACameraHelper::Unk7F01FB74(TVector4 &a_rPosition)
 {
-    a_rPosition = lbl_80195670->GetUnk4()->m_vPosition;
+    a_rPosition = TUnk80195670::ms_pSingleton->GetUnk4()->m_vPosition;
     a_rPosition.w = 1.0f;
 }
