@@ -122,8 +122,8 @@ void TUnk7F1F6A24::Unk7F1F6ED4(TFLOAT a_fDelta)
     m_fUnk4 = rPair.m_fSecond;
 }
 
-TUnk7F1F6C94::TUnk7F1F6C94()
-    : TUnk7F1F6A24(0.0f)
+TUnk7F1F6C94::TUnk7F1F6C94(TFLOAT a_fDuration)
+    : TUnk7F1F6A24(a_fDuration)
 {
 }
 

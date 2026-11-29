@@ -39,7 +39,7 @@ public:
 // Random-order variant of the same value: vtable lbl_800A0770.
 class TUnk7F1F6C94 : public TUnk7F1F6A24 {
 public:
-    TUnk7F1F6C94();
+    TUnk7F1F6C94(TFLOAT a_fDuration);
     virtual ~TUnk7F1F6C94();
 
     virtual void Unk7F1F6ED4(TFLOAT a_fDelta); // slot 2
