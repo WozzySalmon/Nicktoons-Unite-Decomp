@@ -5,6 +5,8 @@
 #include "toshi/T2DList.h"
 #include "toshi/TVector4.h"
 
+class TUnk80195B28Inner;
+
 // The base of the AI behaviours (0xE0 bytes), an entity component. Its unit,
 // game/Unk7F1B73E4.cpp, is not decompiled yet; its constructor is
 // fn_7F1B7454. Its vtable is lbl_800977B0: the first slots below are the
@@ -52,7 +54,7 @@ public:
     virtual void Unk7F1B7F84() __asm__("fn_7F1B7F84"); // slot 26
     virtual void Unk7F1B833C() __asm__("fn_7F1B833C"); // slot 27
     virtual void Unk7F1B9350() __asm__("fn_7F1B9350"); // slot 28
-    virtual void Unk7F1B9C14() __asm__("fn_7F1B9C14"); // slot 29
+    virtual TFLOAT Unk7F1B9C14() __asm__("fn_7F1B9C14"); // slot 29
     virtual void Unk7F1B88A4() __asm__("fn_7F1B88A4"); // slot 30
     virtual void Unk7F1B854C() __asm__("fn_7F1B854C"); // slot 31
     virtual void Unk7F1B889C() __asm__("fn_7F1B889C"); // slot 32
@@ -80,7 +82,11 @@ public:
     virtual void Unk7F1B9C5C() __asm__("fn_7F1B9C5C"); // slot 46
 
     TFLOAT m_fUnk18; // 0x18: set by ATimmyBehaviour's slot-12 override
-    TUINT8 m_aUnk1C[0xB0]; // 0x1C
+    TUINT8 m_aUnk1C[0x8];             // 0x1C..0x23
+    void *m_pUnk24;                   // 0x24: player iterator list
+    TUINT8 m_aUnk28[0x9C];            // 0x28..0xC3
+    TUnk80195B28Inner *m_pUnkC4;      // 0xC4
+    TUINT8 m_aUnkC8[0x4];             // 0xC8..0xCB
     TFLOAT m_fUnkCC; // 0xCC: set to 4 by AJackFentonBehaviour's constructor
     TUINT8 m_aUnkD0[0x10]; // 0xD0..0xDF
 };

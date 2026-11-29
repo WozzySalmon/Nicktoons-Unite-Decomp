@@ -4916,3 +4916,46 @@ vtable, and a TPString8Static holds "L13_CS2".
   `._9APropLift` (with tools/rename.py): an `__asm__` name on a virtual
   destructor makes the derived destructor fail to compile (`no matching
   function for call to A::__dt(int&)`).
+- `game/AGhostPirateBehaviour.cpp` (was `game/Unk7F0DE2B8.cpp`) has its real
+  source but stays NonMatching: `fncmp --all` reports 12 VERIFIED, 2
+  UNVERIFIED (`_GLOBAL_.I`/`_GLOBAL_.D`: 0 differing instructions, one
+  local target it cannot check), and 2 differing functions:
+  `Unk7F1B7760` (168 vs 173 instructions, 77 differ) and `Unk7F0DE7F8`
+  (57 vs 66, 61 differ). The unit is linked from the original bytes with
+  its `.rodata`/`.bss` and the symbol renames.
+  - The behaviour watches the entity's movement state, tells the entity's
+    `AGhostSchedule` components about state changes and moves the entity
+    towards the closest player. Both component-list loops now use
+    `ANTWorldEntity::FindComponent<AGhostSchedule>()` and main's slot 12
+    `Unk7F1C1548(TINT)`; there is no hand-written list walk.
+  - The behaviour owns `m_fUnk18` (0x18, set to 0.2f), a player list at
+    0x24 and a float table pointer at 0xC4. The entity fields it reads are
+    `m_fUnk15C`, `m_fUnk160`, `m_iUnk174` and `m_iUnk420`.
+  - `AGhostPirateBehaviour.h` declares only the five slots this class
+    overrides (12, 14, 29, 33, 60), without labels. `AGhostBehaviour.h`
+    declares the slots AGhostBehaviour itself overrides, with its own
+    functions' labels; main's `AEnemyBehaviour.h` supplies the rest. Slot
+    35's three-argument declaration is inherited from main.
+  - The original vtable's slot 3 is a second local copy of
+    `AEnemyBehaviour::~AEnemyBehaviour`; declaring the inline destructor in
+    `AEnemyBehaviour.h` and not redeclaring one in `AGhostBehaviour.h`
+    reproduces it.
+  - The second `-1.0f` at 0x80065C38 comes from a TSTRIPPED member defined
+    out of line after the slot-33 function, as in AJackFentonBehaviour.
+  - All six functions of this unit use their compiled C++ names; the
+    original `fn_` symbols are renamed in `link.json`. All 67 vtable slots
+    resolve to the original addresses.
+  - `TUnk7F0DE3C8.h` is still needed for `m_fUnk15C`/`m_iUnk420`: main's
+    `AGhost` derives from `AEnemy`, whose 0x10-byte first base puts the
+    inherited `ANTCharEntity` fields 0x10 bytes higher than the original
+    code's offsets (verified: using AGhost moved `m_fUnk15C` from 0x15C to
+    0x16C and regressed the verified slot-12 function). `ANTWorldEntity*`
+    is used for `FindComponent`, the component list and the virtual calls,
+    as in the other matching ghost behaviours.
+  - `Unk7F0D9E34` is no longer declared separately: the slot-33 default
+    calls the parent's `Unk7F1B9C20`, which has the same original label.
+    `AEnemyBehaviour.h` keeps main's `void Unk7F0C227C()` signature for slot
+    60; the unit's four-argument implementation is a non-virtual overload,
+    and the virtual slot declaration carries the original's label so the
+    vtable still points at it. The parent's original helper
+    `Unk7F0DA1E4` is declared with its own label for the base call.

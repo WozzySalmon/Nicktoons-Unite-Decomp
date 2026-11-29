@@ -1,0 +1,29 @@
+#ifndef GAME_AGHOSTPIRATEBEHAVIOUR_H
+#define GAME_AGHOSTPIRATEBEHAVIOUR_H
+
+#include "game/AGhostBehaviour.h"
+
+// The ghost pirate's AI behaviour (0x130 bytes), in
+// src/game/AGhostPirateBehaviour.cpp. Only the slots it overrides are
+// declared: slots 12, 14, 29, 33 and 60. Everything else is inherited from
+// AGhostBehaviour, AEnemyBehaviour and main's AAIBehaviour.
+class AGhostPirateBehaviour : public AGhostBehaviour {
+    TDECLARE_CLASS();
+
+public:
+    AGhostPirateBehaviour();
+
+    virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk);   // slot 12
+    virtual void Unk7F1B7760();                            // slot 14
+    virtual TFLOAT Unk7F1B9C14();                          // slot 29
+    virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2); // slot 33
+    virtual TBOOL Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
+
+    void Unk7F0DE7F8();
+
+    // Stand-in for a function the original linker removed: its -1.0f is
+    // in this unit's .rodata, after the slot-33 switch's constant.
+    TFLOAT UnkStripped() TSTRIPPED;
+};
+
+#endif

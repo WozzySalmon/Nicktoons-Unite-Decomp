@@ -114,7 +114,8 @@ public:
     virtual void Unk7F080548() __asm__("fn_7F080548"); // slot 143
     virtual void Unk7F07BFF8() __asm__("fn_7F07BFF8"); // slot 144
 
-    TUINT8 m_aUnk150[0x10];  // 0x150..0x15F
+    TUINT8 m_aUnk150[0xC];   // 0x150..0x15B
+    TFLOAT m_fUnk15C;        // 0x15C: movement speed
     TFLOAT m_fUnk160;        // 0x160 (read by the player behaviours)
     TUINT8 m_aUnk164[0x10];  // 0x164..0x173
     TINT m_iUnk174;          // 0x174: a state ATimmyBehaviour switches on

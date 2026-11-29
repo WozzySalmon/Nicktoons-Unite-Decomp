@@ -1,0 +1,25 @@
+#ifndef GAME_TUNK80195B28_H
+#define GAME_TUNK80195B28_H
+
+#include "toshi/Defines.h"
+
+// The object whose pointer is at lbl_80195B28 (a pooled table of movement
+// offsets, to judge by the neighbouring unit fn_7F0DA1E4). Only the fields
+// read here are declared.
+class TUnk80195B28Inner {
+public:
+    TUINT8 m_aUnk00[0x8]; // 0x0
+    TFLOAT m_fUnk8;       // 0x8
+    TFLOAT m_fUnkC;       // 0xC
+};
+
+class TUnk80195B28 {
+public:
+    TUnk80195B28Inner *m_pUnk0; // 0x0
+    TUINT8 m_aUnk4[0x8];        // 0x4..0xB
+    TFLOAT m_fUnkC;             // 0xC
+
+    static TUnk80195B28 *ms_pSingleton __asm__("lbl_80195B28");
+};
+
+#endif

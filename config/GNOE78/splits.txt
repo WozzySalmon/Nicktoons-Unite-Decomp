@@ -895,10 +895,12 @@ game/Unk7F0DCBC4.cpp:
 	.ctors      start:0x7F314B6C end:0x7F314B70
 	.dtors      start:0x7F315450 end:0x7F315454
 
-game/Unk7F0DE2B8.cpp:
+game/AGhostPirateBehaviour.cpp:
 	.vmtext     start:0x7F0DE2B8 end:0x7F0DEA30
 	.ctors      start:0x7F314B70 end:0x7F314B74
 	.dtors      start:0x7F315454 end:0x7F315458
+	.rodata     start:0x80065BB8 end:0x80065E80
+	.bss        start:0x80128A78 end:0x80128AA8
 
 game/Unk7F0DEA30.cpp:
 	.vmtext     start:0x7F0DEA30 end:0x7F0DF328
