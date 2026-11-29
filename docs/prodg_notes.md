@@ -1191,3 +1191,36 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   difference is GCC's register allocation (`stmw r29` vs `stmw r28`) and a dead
   `Increment()` block after the release that the original emits but this
   source does not.
+- `toshi/TGUIDisplayContext.cpp` (was `game/Unk7F261408.cpp`) is linked. The
+  abstract display context (0x210 bytes, 27 virtual slots) owns a stack of 32
+  integer clip rectangles at 0x4 and two times at 0x208/0x20C. PushClip,
+  PopClip, PushRotation(float), DrawFormattedText and the stack's
+  Push/Push(copy)/Pop/Top are the only functions with code; the rest of the
+  vtable is pure virtual. The class, its layout and the vtable order come from
+  OpenBarnyard's `TGUIDisplayContext.h` (which already notes the Nicktoons
+  vtable). `Top` is `fn_7F034538`, emitted in the unit with
+  `AGUIDisplayContext`; `TGUIFont::GetLineSpacing` is `fn_7F262550` (a signed
+  byte at +0x8).
+- The constructor matched only when the 32 zero rectangles came from an
+  inlined default constructor of `TGUIRectangle` and `m_iTop` from an inlined
+  `ClipStack()` constructor: that puts the `m_iTop` store before the vtable
+  store and gives the `mtctr`/four-store loop. The two floats are assigned in
+  the body, after the loop, so the 0.0f literal lands at 0x800AAABC before the
+  vtable.
+- `DrawFormattedText` matched with `TNodeList<Segment>::Iterator` and its
+  postfix `it++` (which tests the node before advancing, as the original
+  does), a switch written in the order Left/Center/Right, and a local segment
+  pointer read from the iterator: the local is what makes GCC keep the x
+  argument in r30 and the segment in r31. The line height adds the font's
+  signed spacing byte to the segment height.
+- `include/toshi/TPString16.h` could not be included: its inline
+  `Create(TPString16Pool *, TINT)` puts a `L"%d"` literal in every unit's
+  `.rodata`, and here that would shift the vtable by 8 bytes and break the
+  whole link (the 0xC-0x11 bytes are the 0.0f constant plus padding).
+  `include/game/TGUIFormattedText.h` has a layout-only stand-in for the
+  pooled wide string instead; the `_10TPString16.ms_sEmpty` label is reached
+  with an `__asm__` name on an extern object. The same problem is noted in
+  `src/game/AApplication.cpp`.
+- `.rodata` is 0x800AAAB0-0x800AABC0 (`bad_alloc`, vtable, class name, 0.0f);
+  the label at 0x800AAAA8 and the one at 0x800AABA8 had to be split at
+  0x800AAAB0 and 0x800AABC0. `.bss` is the 0x30-byte TClass at 0x8012DDB8.

@@ -2546,10 +2546,12 @@ game/Unk7F25FC98.cpp:
 	.ctors      start:0x7F3150C4 end:0x7F3150C8
 	.dtors      start:0x7F315970 end:0x7F315974
 
-game/Unk7F261408.cpp:
+toshi/TGUIDisplayContext.cpp:
 	.vmtext     start:0x7F261408 end:0x7F261908
 	.ctors      start:0x7F3150C8 end:0x7F3150CC
 	.dtors      start:0x7F315974 end:0x7F315978
+	.rodata     start:0x800AAAB0 end:0x800AABC0
+	.bss        start:0x8012DDB8 end:0x8012DDE8
 
 game/Unk7F261908.cpp:
 	.vmtext     start:0x7F261908 end:0x7F26245C

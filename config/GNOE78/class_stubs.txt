@@ -340,7 +340,6 @@ game/Unk7F240B04.cpp
 game/Unk7F24187C.cpp
 game/Unk7F25E5D8.cpp
 game/Unk7F25FC98.cpp
-game/Unk7F261408.cpp
 game/Unk7F26245C.cpp
 game/Unk7F26D354.cpp
 game/Unk7F279570.cpp
