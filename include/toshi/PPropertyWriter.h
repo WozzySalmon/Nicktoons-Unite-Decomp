@@ -12,6 +12,13 @@ class PPropertyWriter {
 public:
     TBOOL PutBlockHeader(const TPString8 &a_rcName) __asm__("fn_7F28CEA8");
     TBOOL PutPropertyBlock(const PProperties *a_pProperties) __asm__("fn_7F28CF34");
+
+    // The overloads of OpenBarnyard's Put, in this game's address order.
+    TBOOL Put(const TPString8 &a_rcString) __asm__("fn_7F28D740");
+    TBOOL Put(TUINT a_uiValue) __asm__("fn_7F28D9CC");
+    TBOOL Put(TBOOL a_bValue) __asm__("fn_7F28DA88");
+    TBOOL PutSpace() __asm__("fn_7F28D134");
+    TBOOL PutEndLine() __asm__("fn_7F28D168");
 };
 
 #endif

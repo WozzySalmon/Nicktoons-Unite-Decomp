@@ -5,6 +5,7 @@
 #include "toshi/TPString8.h"
 #include "toshi/TRefCounted.h"
 #include "toshi/TArray.h"
+#include "toshi/TFileLexerUTF8.h"
 
 // The parts of the property parser's reader and property list that other
 // units use so far (OpenBarnyard's Plugins/PPropertyParser), not decompiled
@@ -20,6 +21,9 @@ public:
     // The value as an int: an INT or UINT32 as it is, a FLOAT converted,
     // anything else 0.
     TINT GetInteger() const __asm__("fn_7F28B560");
+    TBOOL GetBoolean() const __asm__("fn_7F28B6C0");
+    // OpenBarnyard's accessor of the pooled string held in the value.
+    TPString8 &GetTPString8() __asm__("fn_7F28B788");
     // The array of an array value.
     PPropertyValueArray *GetArray() const __asm__("fn_7F28BADC");
     // The properties of a block value.
@@ -40,9 +44,18 @@ public:
     // and from a pooled string, and its destructor (fn_7F28AD70, which frees
     // the value by type). They are out of line in the unit that is not
     // decompiled yet.
+    // The undefined-value constructor (fn_7F28A998) is used by the texture
+    // blocks' Load before reading token values.
+    PPropertyValue() __asm__("fn_7F28A998");
     PPropertyValue(TINT a_iValue);
     PPropertyValue(TFLOAT a_fValue);
     PPropertyValue(const TPString8 &a_rString);
+    // OpenBarnyard has a user-declared copy constructor: declaring it keeps
+    // calls returning a PPropertyValue by value from getting a crclr.
+    PPropertyValue(const PPropertyValue &a_rOther)
+        : m_pType(a_rOther.m_pType), m_uValue(a_rOther.m_uValue)
+    {
+    }
     ~PPropertyValue();
 
     const TClass *m_pType; // 0x0
@@ -124,6 +137,15 @@ public:
     PProperties *LoadPropertyBlock() __asm__("fn_7F288658");
     // OpenBarnyard's (fn_7F28A350), with a TString8 message.
     void Warning(const TString8 &a_rcMessage) __asm__("fn_7F28A350");
+    // OpenBarnyard's, with the offending token first (fn_7F28A484).
+    void Error(const TFileLexerUTF8::Token &a_rcToken, const TString8 &a_rcMessage)
+        __asm__("fn_7F28A484");
+    // OpenBarnyard's Token2Value (fn_7F288560) and GetLexer.
+    PPropertyValue Token2Value(const TFileLexerUTF8::Token &a_rcToken) __asm__("fn_7F288560");
+    TFileLexerUTF8 *GetLexer() const { return m_pLexer; }
+
+    TUINT8 m_aUnk[0x14]; // 0x0
+    TFileLexerUTF8 *m_pLexer; // 0x14
 };
 
 #endif

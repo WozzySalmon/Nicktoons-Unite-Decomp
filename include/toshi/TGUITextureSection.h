@@ -13,6 +13,8 @@
 class TGUITextureSection : public TObject, public TNodeList<TGUITextureSection>::TNode {
     TDECLARE_CLASS();
 
+    friend class TGUITextureSectionBlock;
+
 public:
     TGUITextureSection();
     TGUITextureSection(TINT16 a_iTexture, const TPString8 &a_rcName, TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight,

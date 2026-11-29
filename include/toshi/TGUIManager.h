@@ -6,6 +6,8 @@
 #include "toshi/TSumOfMinterms.h"
 
 class TGUIStyle;
+class TGUITextureFactory;
+class TGUITextureSection;
 
 // The parts of TGUIManager (a singleton, as in OpenBarnyard's
 // TGUI/TGUIManager.h) used by the style and dialog blocks. None of these
@@ -28,6 +30,14 @@ public:
     TArray<TPString8> &GetSkuArray() __asm__("fn_7F264974");
     void AddTopLevelInstance(TGUIWidget *a_pWidget, TSumOfMinterms &a_rSkuFunction)
         __asm__("fn_7F2643D0");
+
+    // The texture-section parts, as in OpenBarnyard (TGUIManager.h). The
+    // list is at 0x48 in this game, m_pTextureFactory at 0x14.
+    TINT16 FindTexture(const TPString8 &a_rcName) __asm__("fn_7F2642D0");
+    TGUITextureSection *FindTextureSection(const TPString8 &a_rcName) __asm__("fn_7F264308");
+    void AddTextureSection(TGUITextureSection *a_pSection) __asm__("fn_7F264568");
+    TNodeList<TGUITextureSection> *GetTextureSectionList() __asm__("fn_7F26496C");
+    TGUITextureFactory *GetTextureFactory() __asm__("fn_7F26498C");
 };
 
 #endif
