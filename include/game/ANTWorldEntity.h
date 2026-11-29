@@ -61,7 +61,7 @@ public:
     virtual void Unk7F084608() __asm__("fn_7F084608"); // slot 15
     virtual void Unk7F084610() __asm__("fn_7F084610"); // slot 16
     virtual void Unk7F084614() __asm__("fn_7F084614"); // slot 17
-    virtual void Unk7F08461C() __asm__("fn_7F08461C"); // slot 18
+    virtual void Unk7F08461C(TINT a_iUnk) __asm__("fn_7F08461C"); // slot 18: AActorCarl passes 1
     virtual void Unk7F082814() __asm__("fn_7F082814"); // slot 19
     virtual void Unk7F083414() __asm__("fn_7F083414"); // slot 20
     virtual void Unk7F083358() __asm__("fn_7F083358"); // slot 21

@@ -1892,10 +1892,12 @@ game/Unk7F19DE10.cpp:
 	.ctors      start:0x7F314E94 end:0x7F314E98
 	.dtors      start:0x7F315774 end:0x7F315778
 
-game/Unk7F19E3C4.cpp:
+game/AActorCarl.cpp:
 	.vmtext     start:0x7F19E3C4 end:0x7F19E62C
 	.ctors      start:0x7F314E98 end:0x7F314E9C
 	.dtors      start:0x7F315778 end:0x7F31577C
+	.rodata     start:0x8008ED20 end:0x8008F000
+	.bss        start:0x8012C09C end:0x8012C0CC
 
 game/Unk7F19E62C.cpp:
 	.vmtext     start:0x7F19E62C end:0x7F19E894

@@ -442,6 +442,7 @@ config.libs = [
             Object(NonMatching, "game/AParticleEmitterMesh.cpp"),
             Object(NonMatching, "game/ANamedAnimationSet.cpp"),
             Object(NonMatching, "game/AWeaponGhostFist.cpp"),
+            Object(Matching, "game/AActorCarl.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

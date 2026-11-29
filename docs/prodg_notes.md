@@ -2296,3 +2296,21 @@ overlay set through `fn_7F011158`). Found:
   `SetName` strings; including that header puts the vtable at 0x800B1D40 and
   the class name at 0x800B1E78. `Unk80041DFC`/`Unk80041F0C` stay free
   functions: as members they add an `mr r3,r31` after `Throw`.
+- `game/AActorCarl.cpp` (was `game/Unk7F19E3C4.cpp`) is linked: the Carl
+  actor, created by the pooled name `"SS_Carl"`. Its constructor passes the
+  name to `ANTWorldEntityAnimated`'s constructor (fn_7F08494C) and calls
+  slot 18 with 1 (a direct call: GCC resolves a virtual call on `this` in a
+  constructor). The class adds no data (0x150 bytes).
+  - `include/game/ANTWorldEntityAnimated.h` is the shared animated entity:
+    it derives from `ANTWorldEntity` and declares only the slots whose
+    function differs from ANTWorldEntity's vtable, then its nine new slots
+    (72-80). `tools/vtdiff.py VT [PARENT_VT]` lists those
+    differences from the original's tables. `APlayerEntity` now derives
+    from it, and the stub of its own unit (game/Unk7F0848B4.cpp) uses it.
+  - `fn_7F084CA4` (the destructor in ANTWorldEntityAnimated's vtable) was
+    renamed `_._22ANTWorldEntityAnimated` with tools/rename.py.
+  - The destructor must be defined out of line *before* the static
+    initialiser: an inline one is written after it, and the vtables then
+    hold its later address.
+  - The four zero bytes before `"SS_Carl"` are an empty string from an
+    inline member that the linker removed (`TSTRIPPED`).

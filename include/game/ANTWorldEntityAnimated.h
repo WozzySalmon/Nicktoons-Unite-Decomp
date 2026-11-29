@@ -1,0 +1,53 @@
+#ifndef GAME_ANTWORLDENTITYANIMATED_H
+#define GAME_ANTWORLDENTITYANIMATED_H
+
+#include "game/ANTWorldEntity.h"
+
+class TPString8;
+
+// A world entity with an animated model (0x150 bytes). Its unit,
+// game/Unk7F0848B4.cpp, is not decompiled yet. The actors (AActorCarl...)
+// and ANTCharEntity derive from it. Its main vtable is lbl_80055178: the
+// slots below are the ones whose function differs from ANTWorldEntity's
+// (slot numbers as in ANTWorldEntity.h; tools/vtdiff.py
+// lists them), then its nine new slots, 72-80. Each override keeps the
+// name of the slot in ANTWorldEntity.h and gets the original's function.
+class ANTWorldEntityAnimated : public ANTWorldEntity {
+    TDECLARE_CLASS();
+
+public:
+    ANTWorldEntityAnimated() __asm__("fn_7F084BA4");
+    ANTWorldEntityAnimated(const TPString8 &a_rName) __asm__("fn_7F08494C");
+    virtual ~ANTWorldEntityAnimated(); // slot 1
+
+    virtual void Unk5() __asm__("fn_7F085A78");                     // slot 5
+    virtual void Unk6() __asm__("fn_7F0859C4");                     // slot 6
+    virtual void Unk7() __asm__("fn_7F085E9C");                     // slot 7
+    virtual void Unk7F23A160() __asm__("fn_7F08621C");              // slot 10
+    virtual void Unk7F082B5C() __asm__("fn_7F084E84");              // slot 11
+    virtual TFLOAT Unk7F083FF4(class TUnk7F083F24 *a_pTransform) __asm__("fn_7F084F8C"); // slot 12
+    virtual void Unk7F084118() __asm__("fn_7F085078");              // slot 14
+    virtual void Unk7F084614() __asm__("fn_7F084EA4");              // slot 17
+    // Passes its argument on to the object at 0xD0 (fn_7F021188).
+    virtual void Unk7F08461C(TINT a_iUnk) __asm__("fn_7F084EC8");   // slot 18
+    virtual void Unk7F083414() __asm__("fn_7F08568C");              // slot 20
+    virtual void Unk7F083C50() __asm__("fn_7F08693C");              // slot 22
+    virtual void Unk7F084620() __asm__("fn_7F086870");              // slot 23
+    virtual void Unk7F0828CC() __asm__("fn_7F085248");              // slot 34
+    virtual void Unk7F084654() __asm__("fn_7F08565C");              // slot 35
+    virtual void Unk7F084708() __asm__("fn_7F086504");              // slot 55
+
+    virtual void Unk7F086BE0() __asm__("fn_7F086BE0"); // slot 72
+    virtual void Unk7F085164() __asm__("fn_7F085164"); // slot 73
+    virtual void Unk7F0860B8() __asm__("fn_7F0860B8"); // slot 74
+    virtual void Unk7F086A10() __asm__("fn_7F086A10"); // slot 75
+    virtual void Unk7F085EEC() __asm__("fn_7F085EEC"); // slot 76
+    virtual void Unk7F086BE8() __asm__("fn_7F086BE8"); // slot 77
+    virtual void Unk7F086538() __asm__("fn_7F086538"); // slot 78
+    virtual void Unk7F0867E8() __asm__("fn_7F0867E8"); // slot 79
+    virtual void Unk7F086264() __asm__("fn_7F086264"); // slot 80
+
+    TUINT8 m_aUnkD0[0x80]; // 0xD0..0x14F
+};
+
+#endif

@@ -1,32 +1,23 @@
 #ifndef GAME_APLAYERENTITY_H
 #define GAME_APLAYERENTITY_H
 
-#include "game/ANTWorldEntity.h"
+#include "game/ANTWorldEntityAnimated.h"
 
 // A player entity (0x540 bytes; its unit is game/Unk7F09B16C.cpp, its
-// constructor fn_7F09B190). The classes between this and ANTWorldEntity
-// (ANTCharEntity, constructor fn_7F078DE0, and ANTWorldEntityAnimated,
-// fn_7F08494C) are not declared yet, so their bytes are padding
-// here, and the virtual functions after ANTWorldEntity's 71 are declared in
-// the order of APlayerEntity's main vtable (lbl_80058B28, slots 72-198),
-// each under the name of the function in that slot. The types are guesses
-// (void, no arguments) unless a comment gives the code that shows them: fix
-// a slot's type here when your code calls it.
-class APlayerEntity : public ANTWorldEntity {
+// constructor fn_7F09B190). ANTCharEntity (constructor fn_7F078DE0), the
+// class between this and ANTWorldEntityAnimated, is not declared yet, so its
+// bytes are padding here, and the virtual functions after
+// ANTWorldEntityAnimated's 80 are declared in the order of APlayerEntity's
+// main vtable (lbl_80058B28, slots 81-198), each under the name of the
+// function in that slot. The types are guesses (void, no arguments) unless a
+// comment gives the code that shows them: fix a slot's type here when your
+// code calls it.
+class APlayerEntity : public ANTWorldEntityAnimated {
 public:
     static TClass ms_oClass;
 
     void Unk7F0A0190(TINT a_iUnk) __asm__("fn_7F0A0190");
 
-    virtual void Unk7F086BE0() __asm__("fn_7F086BE0"); // slot 72
-    virtual void Unk7F085164() __asm__("fn_7F085164"); // slot 73
-    virtual void Unk7F0860B8() __asm__("fn_7F0860B8"); // slot 74
-    virtual void Unk7F086A10() __asm__("fn_7F086A10"); // slot 75
-    virtual void Unk7F085EEC() __asm__("fn_7F085EEC"); // slot 76
-    virtual void Unk7F086BE8() __asm__("fn_7F086BE8"); // slot 77
-    virtual void Unk7F086538() __asm__("fn_7F086538"); // slot 78
-    virtual void Unk7F0867E8() __asm__("fn_7F0867E8"); // slot 79
-    virtual void Unk7F086264() __asm__("fn_7F086264"); // slot 80
     virtual TBOOL Unk7F080388() __asm__("fn_7F080388"); // slot 81: AGameState tests it before adding a controller
     virtual void Unk7F0A7658() __asm__("fn_7F0A7658"); // slot 82
     virtual void Unk7F0A4EBC() __asm__("fn_7F0A4EBC"); // slot 83
@@ -146,7 +137,7 @@ public:
     virtual void Unk7F0A7724() __asm__("fn_7F0A7724"); // slot 197
     virtual void Unk7F0A772C() __asm__("fn_7F0A772C"); // slot 198
 
-    TUINT8 m_aUnkD0[0x2E8 - 0xD0]; // 0xD0..0x2E7
+    TUINT8 m_aUnk150[0x2E8 - 0x150]; // 0x150..0x2E7
     TINT m_iUnk2E8;                // 0x2E8
     TUINT8 m_aUnk2EC[0xC];         // 0x2EC..0x2F7
     TINT m_iUnk2F8;                // 0x2F8
