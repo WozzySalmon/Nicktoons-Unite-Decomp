@@ -1,0 +1,58 @@
+#ifndef GAME_APROJECTILEFLARE_H
+#define GAME_APROJECTILEFLARE_H
+
+#include "game/AProjectile.h"
+#include "game/AAnimationBreakpointParticles.h"
+#include "game/AWeaponWaterSprayImpl.h"
+#include "game/AParticle.h"
+#include "game/TUnk80195C20.h"
+#include "game/TUnk7F1E16F0.h"
+#include "game/TUnk7F1F6318.h"
+#include "game/TUnk801958E8.h"
+
+class TVector4;
+
+// A 0xD0-byte projectile named by the unit's "AProjectileFlare" string: an
+// AProjectile that follows a decaying direction, emits a flame effect and
+// searches for things to burn when it stops. The code is in
+// src/game/AProjectileFlare.cpp.
+class AProjectileFlare : public AProjectile {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileFlare();
+    virtual ~AProjectileFlare();
+
+    virtual void Unk03(TFLOAT a_fDeltaTime);
+    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual TFLOAT Unk08();
+
+    void Unk7F1802D0();
+    void Unk7F180450();
+    void Unk7F1804E8();
+    void Unk7F180558(TFLOAT a_fUnk);
+
+    TUnk7F0649ListData *m_pUnk40;    // 0x40
+    AParticle *m_pUnk44;             // 0x44: the flame's particle
+    TUnk7F22CE90 *m_pUnk48;          // 0x48: the flame effect
+    TUnk7F22CF48Obj *m_pUnk4C;        // 0x4C: a flame particle
+    TUnk7F22CF48Obj *m_pUnk50;        // 0x50
+    TFLOAT m_fUnk54;                  // 0x54
+    TUINT8 m_aUnk58[8];               // 0x58..0x5F
+    TVector4 m_vUnk60;                // 0x60
+    TUnk7F1F6318 m_oUnk70;            // 0x70
+    TINT m_iUnk7C;                    // 0x7C
+    TFLOAT m_fUnk80;                  // 0x80
+    TINT m_iUnk84;                    // 0x84
+    TUnk7F1E16F0 m_oUnk88;            // 0x88
+    TUINT8 m_aUnk98[8];               // 0x98..0x9F
+    TVector4 m_vUnkA0;                // 0xA0
+    TINT m_iUnkB0;                    // 0xB0
+    TINT m_iUnkB4;                    // 0xB4
+    TUINT8 m_aUnkB8[8];               // 0xB8..0xBF
+    TVector4 m_vUnkC0;                // 0xC0
+};
+
+#endif

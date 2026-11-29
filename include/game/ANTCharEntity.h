@@ -36,7 +36,7 @@ public:
     virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, ANTWorldEntity *a_pEntity) __asm__("fn_7F07DA60"); // slot 31
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F07B414"); // slot 33
     virtual TINT Unk7F08466C() __asm__("fn_7F0803E8"); // slot 41: the original returns a testable int
-    virtual void Unk7F084674() __asm__("fn_7F080404"); // slot 42
+    virtual TINT Unk7F084674() __asm__("fn_7F080404"); // slot 42: AProjectileFlare tests the result
     virtual void Unk7F084680() __asm__("fn_7F080540"); // slot 44
     virtual TINT Unk7F084688() __asm__("fn_7F080390"); // slot 45
     // fn_7F10AAC8 compares this slot's float result with the task's time.
@@ -51,7 +51,7 @@ public:
     virtual void Unk7F07DB44() __asm__("fn_7F07DB44"); // slot 83
     virtual TBOOL Unk7F07DB8C() __asm__("fn_7F07DB8C"); // slot 84: returns a tested value in AProjectileWaterBomb
     virtual void *Unk7F0803B8() __asm__("fn_7F0803B8"); // slot 85: AWeapon reads the result
-    virtual void Unk7F07FAA4() __asm__("fn_7F07FAA4"); // slot 86
+    virtual TBOOL Unk7F07FAA4() __asm__("fn_7F07FAA4"); // slot 86
     virtual void Unk7F07FAB0() __asm__("fn_7F07FAB0"); // slot 87
     virtual void Unk7F07FABC() __asm__("fn_7F07FABC"); // slot 88
     virtual void Unk7F07EB78() __asm__("fn_7F07EB78"); // slot 89

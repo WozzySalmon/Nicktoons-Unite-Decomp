@@ -1910,10 +1910,12 @@ game/AProjectileDrip.cpp:
 	.rodata     start:0x8008B4E0 end:0x8008B5D0
 	.bss        start:0x8012B840 end:0x8012B870
 
-game/Unk7F17F9E4.cpp:
+game/AProjectileFlare.cpp:
 	.vmtext     start:0x7F17F9E4 end:0x7F180A14
 	.ctors      start:0x7F314E04 end:0x7F314E08
 	.dtors      start:0x7F3156E4 end:0x7F3156E8
+	.rodata     start:0x8008B5D0 end:0x8008B750
+	.bss        start:0x8012B870 end:0x8012B8A0
 
 game/AProjectileFlareFalling.cpp:
 	.vmtext     start:0x7F180A14 end:0x7F18146C

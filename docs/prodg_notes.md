@@ -7077,3 +7077,40 @@ UNVERIFIED as expected, and two functions differ:
     functions, the class data and the static initialiser match; both OK
     checks and `check_link.py` pass because the unit is linked from the
     original bytes.
+- `game/AProjectileFlare.cpp` (was `game/Unk7F17F9E4.cpp`) has its real
+  source but stays NonMatching: 14 of 21 functions are VERIFIED. The
+  constructor, `Unk03`, `Unk7F1802D0`, `Unk7F180558` and the callback's `Unk5`
+  still differ. The remaining differences are ProDG register/stack allocation
+  plus the extra two arguments the callback passes to APropTrigger's slot 32
+  (main's shared declaration has two, so the call cannot be written with four
+  without changing every override's vtable).
+- The class is a 0xD0-byte AProjectile that follows a decaying direction with
+  three particle pointers, then searches a radius for props/enemies to burn;
+  it derives from AProjectile (TObject at +8), with its own vectors at 0x60,
+  0xA0 and 0xC0 and two component objects at 0x70 and 0x88.
+- Main's `TUnk7F1F6318` and `TUnk7F1E16F0` declarations are used: the
+  components are real members constructed in the member-initialiser list.
+  Main's `TUnk7F1F6318` lacked the five functions the flare calls, so
+  `Unk7F1F638C/63D4/63F4/6414/66E8` were added with their address labels.
+  Main now declares slots 41, 86, 158 and 42 as testable types; only slot 42
+  still needed return-type corrections in `ANTWorldEntity`, `ANTCharEntity`
+  and `APropShrinkable`. The two external component destructors were renamed
+  in `symbols.txt` to their compiled `_._12TUnk...` names.
+- Main's `AWeaponWaterSprayImpl.h`, `APropIgnitableBreakable.h` and
+  `APropInteractable.h` are used as-is except for `TUnk7F22CF48Obj::m_vUnk30`
+  at 0x30, which main lacks. `include/game/TUnk7F180558.h` only declares
+  `TUnk7F180914` (the callback argument) with its real `m_pObj34` member.
+  All entity accesses use `static_cast<ANTWorldEntity &>` /
+  `static_cast<TObject *>` and the real `Unk7F084650` / `Unk7F0836B8` slots,
+  as in AProjectileFlareFalling; there are no byte casts.
+- A local `TINT iActive = 1;` was needed in `Unk05` to keep the constant in
+  r30 for both `m_iUnk30` and `m_iUnk7C`.
+- The callback object at `Unk03+0x70` uses the second vtable in this unit,
+  `_vt.12TUnk7F1808E0` (0x8008B688): seven inherited slots plus a deleting
+  destructor in slot 8. Its two functions are ordinary out-of-line
+  definitions, which puts them after the static initialiser as in the
+  original; `#pragma interface`/`implementation` was tried but removed
+  because this task disallows pragmas.
+- AProjectileFlare's `.rodata` (0x8008B5D0-0x8008B750) has one 1.0f and one
+  -1.0f constant whose producing inline members the original linker removed;
+  no stand-in is included, so the data is not byte-identical yet.

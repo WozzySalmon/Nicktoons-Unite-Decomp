@@ -21,7 +21,8 @@ public:
     TUINT8 m_aUnk0[0x10]; // 0x0..0xF
     TVector4 m_vUnk10;    // 0x10: AProjectilePocketPoofer copies a vector here
     TVector4 m_vUnk20;    // 0x20: AProjectileGhostRageVortex copies its position here
-    TUINT8 m_aUnk30[0xAC]; // 0x30..0xDB
+    TVector4 m_vUnk30;       // 0x30: AProjectileFlare's flame direction
+    TUINT8 m_aUnk40[0x9C];   // 0x40..0xDB
     TUINT32 m_uUnkDC;     // 0xDC: bit 4 is read by AProjectileGhostFist
 };
 

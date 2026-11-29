@@ -4,6 +4,13 @@
 #include "toshi/Defines.h"
 #include "toshi/TVector4.h"
 
+// The object the flare keeps at +0x40: the collision query reads its 0x20.
+class TUnk7F0649ListData {
+public:
+    TUINT8 m_aUnk[0x20];
+    TINT m_iUnk20;
+};
+
 // The OPCODE collision world in lbl_801958E8 (game/Unk7F062D44.cpp), still
 // the original's code. Only the trace called by the projectiles is declared.
 class TUnk7F068444;
@@ -58,6 +65,12 @@ struct TUnk7F0649Iterator {
 
 struct TUnk7F0649List {
     TUnk7F0649Node *m_pUnk0;
+};
+
+// The flare's search passes a list header followed by the 0x14-byte records.
+struct TUnk7F0649HitArray {
+    TUnk7F0649Node *m_pUnk0;
+    TUnk7F0649Node m_aNodes[256];
 };
 
 void Unk7F0649E0(TUnk7F0649Iterator *a_pOut, void *a_pList) __asm__("fn_7F0649E0");
