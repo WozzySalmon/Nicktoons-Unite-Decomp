@@ -432,6 +432,8 @@ config.libs = [
             Object(NonMatching, "game/AGUISoundFactory.cpp"),
             Object(NonMatching, "game/AActorComponent.cpp"),
             Object(NonMatching, "game/AWeapon.cpp"),
+            Object(Matching, "game/Unk7F006B28.cpp"),
+            Object(Matching, "game/Unk7F006C0C.cpp"),
             Object(Matching, "game/AFrontEndMainMenuState.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[

@@ -38,8 +38,16 @@ game/ARandom.cpp:
 	.bss        start:0x800E86F4 end:0x800E8724
 	.sdata      start:0x80195630 end:0x80195634
 
+game/Unk7F006B28.cpp:
+	.vmtext     start:0x7F006B28 end:0x7F006C0C
+	.rodata     start:0x80043074 end:0x80043088
+
+game/Unk7F006C0C.cpp:
+	.vmtext     start:0x7F006C0C end:0x7F006C64
+	.rodata     start:0x80043088 end:0x800430B0
+
 game/AFrontEndMainMenuState.cpp:
-	.vmtext     start:0x7F006B28 end:0x7F0077A0
+	.vmtext     start:0x7F006C64 end:0x7F0077A0
 	.ctors      start:0x7F314934 end:0x7F314938
 	.dtors      start:0x7F315230 end:0x7F315234
 	.rodata     start:0x800430B0 end:0x800432B0

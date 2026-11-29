@@ -1,7 +1,6 @@
-// Unit 0x7F006B28-0x7F0077A0 (was game/Unk7F006B28.cpp): AFrontEndMainMenuState
-// (include/game/AFrontEndMainMenuState.h), the Nicktoons main menu, and the
-// TRB loader helpers that precede it. The strings "Main" and "" are data of
-// the source files before this one; they are referenced by their labels.
+// Unit 0x7F006C64-0x7F0077A0: AFrontEndMainMenuState
+// (include/game/AFrontEndMainMenuState.h), the Nicktoons main menu. The TRB
+// helpers before it are game/Unk7F006B28.cpp.
 
 #include <new>
 #include "toshi/TTRB.h"
@@ -14,18 +13,13 @@
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AFrontEndPreLevelMovieState.h"
 #include "game/AFrontEndSplashState.h"
-#include "game/TUnk7F006C0C.h"
 #include "game/AGoddardSaveState.h"
 #include "game/TUnk801956D8.h"
 #include "game/TUnk801956B4.h"
 #include "game/TUnk80195710.h"
 #include "game/ANickToonsWorldState.h"
 
-extern const TCHAR lbl_80043080[] __asm__("lbl_80043080");
-extern const TCHAR lbl_80043098[] __asm__("lbl_80043098");
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
-void Unk7F006B28(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("fn_7F006B28");
-void Unk7F006BC0(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("fn_7F006BC0");
 
 const void *Unk7F06D3C0(TINT a_iLevel) __asm__("fn_7F06D3C0");
 void Unk7F00FD48(const void *a_pLevel) __asm__("fn_7F00FD48");
@@ -35,35 +29,6 @@ void Unk7F00FD48(const void *a_pLevel) __asm__("fn_7F00FD48");
 static const TCHAR *s_pszUnk0 = TNULL;
 static const TCHAR *s_pszUnk1 = TNULL;
 static const TCHAR *s_pszUnk2 = "bkg_Splash_NTU_NTSC_ENG";
-
-void Unk7F006B28(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName)
-{
-    *a_ppTRB = new TTRB;
-    if ((*a_ppTRB)->Load(a_szName, 0) != TTRB::ERROR_OK) {
-        if (*a_ppTRB)
-            delete *a_ppTRB;
-        *a_ppTRB = TNULL;
-        return;
-    }
-    *a_ppSymbol = (*a_ppTRB)->GetSymbolAddress(lbl_80043080);
-}
-
-void Unk7F006BC0(TTRB **a_ppTRB, void **a_ppSymbol)
-{
-    if (*a_ppTRB)
-        delete *a_ppTRB;
-    *a_ppTRB = TNULL;
-    *a_ppSymbol = TNULL;
-}
-
-void TUnk7F006C0C::Unk00(TINT a_iFlag)
-{
-    m_pUnk20 = lbl_80043098;
-    TFree(m_pUnk18);
-    TFree(m_pUnk1C);
-    if (a_iFlag & 1)
-        TFree(this);
-}
 
 TClass *AFrontEndMainMenuState::GetClass() const { return &ms_oClass; }
 TObject *AFrontEndMainMenuState::CreateTObject() { return new AFrontEndMainMenuState(); }
