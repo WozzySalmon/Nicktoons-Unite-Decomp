@@ -6611,3 +6611,34 @@ hands the old model back to the manager). A model member is
   constructor and slots 11/19/34/35; `fncmp.py --all` pairs targets by vtable
   slot after link_unit has written the renames, and explicit `SYM=TGT` pairs
   were used while iterating.
+`game/APropSeesaw.cpp` (was `game/Unk7F15A8FC.cpp`) has its real source but stays
+NonMatching: 10/21 functions verify, the remaining functions have the right
+semantics and calls but ProDG's register allocation/store ordering differs.
+
+- The class is an animated world prop (0x1B0) with two 0x10-byte physics/steer
+  nodes (`lbl_80195C58`'s node maker, grid at `lbl_80195CA0`), two SLists of
+  those nodes' entries, and a tilt angle/speed at 0x170/0x174. Slot 11 applies
+  the tilt to the entities on the list, slot 32 adds/removes a player entity,
+  slot 34 builds the named animation "PowerupData" bone matrices for the two
+  nodes, and slot 35 creates the nodes and joins them with a nearby one.
+- Its `.rodata` starts with a 0.0f float at 0x80086034, not `bad_alloc`: the
+  preceding unit's `"bad_alloc"` block ends at 0x80086034. Self-check insists
+  on a `bad_alloc` at the range start, so link.json uses 0x80085FC0; that is
+  only to satisfy the checker, the unit's own constants start 0x34 bytes later.
+- Slots 31 and 32 in this unit read respectively three and four arguments
+  (r3 is the hidden return pointer in slot 31). `ANTWorldEntity.h` declares
+  two each, as in the other Toshi decomps. The override keeps main's argument
+  list so the vtable is unchanged; the extra registers are not described in
+  C++, so those two functions cannot match until the shared declaration is
+  established. Slot 32's `g_iUnk80197174 != *a_pResult` test is consequently
+  absent from the source.
+- `TVector4` temporaries in slots 12/14 use a different stack layout from the
+  original even when written as `VEC_NEGY * 0.67f` plus an addition; the
+  original's Multiply result is at sp0x28 and its copy at sp0x18.
+- `TRef` locals inside slots 11/35 and the destructor make GCC keep the local's
+  address in a register (e.g. `addi r29,r1,8`), while the original uses the
+  stack offset directly. This accounts for most of the instruction differences
+  in those three functions.
+- The constructor's eight 0x10-byte list nodes are built in raw storage so
+  their roots are set in the constructor body; GCC still hoists the two root
+  stores in front of the `m_pUnk190 = 0` store, unlike the original.

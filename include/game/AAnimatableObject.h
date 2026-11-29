@@ -6,6 +6,7 @@
 #include "toshi/TRef.h"
 #include "game/AModelInstance.h"
 #include "game/TUnk7F0247A4.h"
+#include "game/TUnk7F02496C.h"
 // Not used here, but the units that include this header
 // (AAnimationBreakpointAnimation's, AAnimationBreakpointFrame's) have
 // TSkeleton.h's "[ERROR]" message, then TRenderName.h's "" (its copy of
@@ -22,7 +23,9 @@ class AAnimatableObject : public TObject {
     TDECLARE_CLASS();
 
 public:
-    TBOOL PlayAnimation(const TPString8 &a_rcName) __asm__("fn_7F020D04");
+    // Returns the playing animation, or TNULL; APropSeesaw reads its
+    // duration and bone matrices (the old TBOOL declaration was wrong).
+    TUnk7F02496C *PlayAnimation(const TPString8 &a_rcName) __asm__("fn_7F020D04");
     // Sets the animation's mode/visibility; APickupLife passes 0 and 1.
     TBOOL Unk7F020E64(const TPString8 &a_rcName) __asm__("fn_7F020E64");
     TBOOL Unk7F020ECC(const TPString8 &a_rcName) __asm__("fn_7F020ECC");

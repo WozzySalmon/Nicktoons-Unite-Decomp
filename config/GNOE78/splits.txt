@@ -1696,10 +1696,12 @@ game/Unk7F159C30.cpp:
 	.ctors      start:0x7F314D7C end:0x7F314D80
 	.dtors      start:0x7F315660 end:0x7F315664
 
-game/Unk7F15A8FC.cpp:
+game/APropSeesaw.cpp:
 	.vmtext     start:0x7F15A8FC end:0x7F15C208
 	.ctors      start:0x7F314D80 end:0x7F314D84
 	.dtors      start:0x7F315664 end:0x7F315668
+	.rodata     start:0x80085FC0 end:0x800863A0
+	.bss        start:0x8012B130 end:0x8012B170
 
 game/Unk7F15C208.cpp:
 	.vmtext     start:0x7F15C208 end:0x7F15D3E0

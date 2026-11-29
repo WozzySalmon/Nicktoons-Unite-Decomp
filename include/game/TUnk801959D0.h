@@ -4,6 +4,8 @@
 #include "toshi/Defines.h"
 
 class ANTWorldEntity;
+class AAvoidanceBarrier;
+class TClass;
 class TPString8;
 
 // Placeholder for the object whose pointer is at lbl_801959D0; its own unit is
@@ -15,6 +17,8 @@ public:
     // passes the name on to fn_7F0835F0. Callers still load the pointer at
     // lbl_801959D0 into r3, so it is a member function.
     ANTWorldEntity *Unk7F081A3C(const TPString8 &a_rName) __asm__("fn_7F081A3C");
+    // Finds the avoidance barrier of the given class (APropSeesaw's slot 34).
+    AAvoidanceBarrier *Unk7F080774(const TClass *a_pClass) __asm__("fn_7F080774");
 
     static TUnk801959D0 *ms_pSingleton __asm__("lbl_801959D0");
 };
