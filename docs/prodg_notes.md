@@ -6848,3 +6848,24 @@ semantics and calls but ProDG's register allocation/store ordering differs.
 - All of this unit's own functions are declared under their mangled names and
   renamed in `config/GNOE78/symbols.txt`; labels are only on functions in
   other units.
+- `game/APropPortal.cpp` (was `game/Unk7F132904.cpp`) has its real source but stays
+  NonMatching: 10/18 functions verify, including the constructor now that it
+  uses main's `TRef<AModelInstance>` release code and
+  `AModelInstance::Unk7F05BBDC(const TMatrix44 &)`. The unit is a portal prop:
+  it loads the counted `fx_portal_02` model, reads the `Scale` and `Type`
+  properties (`ghost` / `reality`), and runs a five-state scale animation on
+  `open`/`close` messages. The effect state at 0x178 is the shared
+  `TUnk7F1F6E64` class; the base's inline destructor is why APropPortal's
+  destructor stores lbl_800A06E0 at 0x180.
+- Slot 5 follows main's `void Unk5(TINT, void *)` declaration. The original
+  still sets r3 to 1 on its two early returns, so this function differs by two
+  instructions; restoring a `TBOOL` return would not override main's slot.
+- The counted model is a `TRef<AModelInstance>` member and all local references
+  are `TRef`s released with `ref = TNULL;`; there is no hand-written counting.
+  `TMatrix44::IDENTITY` replaces the old extern matrix. The remaining
+  differences are register allocation around those releases and the order of
+  the vector stores; the destructor also stores the external
+  `TUnk7F1F69B8` vtable, whose name is not in symbols.txt.
+- The class registration, both create functions, slot 18, the two open/close
+  helpers and the static initialiser match exactly. No shared header was
+  changed in this pass.

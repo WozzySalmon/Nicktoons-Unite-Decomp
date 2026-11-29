@@ -1296,10 +1296,12 @@ game/APropPlayerTeleport.cpp:
 	.rodata     start:0x80076C10 end:0x80076F90
 	.bss        start:0x8012A3CC end:0x8012A3FC
 
-game/Unk7F132904.cpp:
+game/APropPortal.cpp:
 	.vmtext     start:0x7F132904 end:0x7F1339CC
 	.ctors      start:0x7F314C6C end:0x7F314C70
 	.dtors      start:0x7F315550 end:0x7F315554
+	.rodata     start:0x80076F90 end:0x80077370
+	.bss        start:0x8012A3FC end:0x8012A42C
 
 game/APropPrism.cpp:
 	.vmtext     start:0x7F1339CC end:0x7F134934
