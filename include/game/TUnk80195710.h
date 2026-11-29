@@ -8,11 +8,15 @@
 class TUnk80195710 {
 public:
     void Unk7F03A2AC(TFLOAT a_fUnk) __asm__("fn_7F03A2AC");
+    // The first argument is the music id AMusicTrigger stores at +0xC.
+    void Unk7F03A21C(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F03A21C");
     void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F039E8C");
 
     static TUnk80195710 *ms_pSingleton __asm__("lbl_80195710");
 
-    TUINT8 m_aUnk00[0x1C];
+    TUINT8 m_aUnk00[0xC];
+    TINT m_iUnkC;
+    TUINT8 m_aUnk10[0xC];
     void *m_pUnk1C;
     TUINT8 m_aUnk20[0x4];
     void *m_pUnk24;

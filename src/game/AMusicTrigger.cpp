@@ -1,0 +1,59 @@
+// Unit 0x7F1AA454-0x7F1AA84C: AMusicTrigger (include/game/AMusicTrigger.h).
+// APropTrigger that reads a music id from its properties and changes the
+// music once, from slot 32 and from slot 43.
+
+#include <new>
+// The original's .rodata has TRenderName's two strings after "bad_alloc".
+#include "toshi/TRenderName.h"
+#include "game/AMusicTrigger.h"
+#include "game/TUnk7F069E78.h"
+#include "game/TUnk80195F00.h"
+#include "game/TUnk80195710.h"
+#include "toshi/TPString8Static.h"
+
+TDEFINE_CLASS(AMusicTrigger, APropTrigger, 0x0, 16);
+
+static TPString8Static s_strStreamName = "StreamName";
+
+AMusicTrigger::AMusicTrigger()
+    : m_iUnk100(-1), m_iUnk104(0)
+{
+}
+
+AMusicTrigger::~AMusicTrigger() {}
+
+void AMusicTrigger::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+{
+    TINT iMusic;
+    a_pProperties->Unk7F069E58(&iMusic, "Music");
+    m_iUnk100 = iMusic;
+    TINT iPlayImmediately = 0;
+    a_pProperties->Unk7F069CC4(&iPlayImmediately, "PlayImmediately");
+    APropTrigger::Unk7F0828CC(a_pProperties);
+}
+
+void AMusicTrigger::Unk7F0836B8()
+{
+    if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() != 1 && m_iUnk104 == 0) {
+        if (m_iUnk100 == -2)
+            TUnk80195710::ms_pSingleton->Unk7F03A2AC(3.0f);
+        else if (m_iUnk100 != -1) {
+            TUnk80195710::ms_pSingleton->Unk7F03A21C(m_iUnk100, 1.0f, -1.0f);
+            TUnk80195710::ms_pSingleton->m_iUnkC = m_iUnk100;
+        }
+        m_iUnk104 = 1;
+    }
+}
+
+void AMusicTrigger::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+{
+    if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() != 1 && m_iUnk104 == 0) {
+        if (m_iUnk100 == -2)
+            TUnk80195710::ms_pSingleton->Unk7F03A2AC(3.0f);
+        else if (m_iUnk100 != -1) {
+            TUnk80195710::ms_pSingleton->Unk7F03A21C(m_iUnk100, 1.0f, -1.0f);
+            TUnk80195710::ms_pSingleton->m_iUnkC = m_iUnk100;
+        }
+        m_iUnk104 = 1;
+    }
+}

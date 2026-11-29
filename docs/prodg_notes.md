@@ -3257,3 +3257,29 @@ overlay set through `fn_7F011158`). Found:
   load after the filter pointer and the `li r9, 0x211` in the constructor.
   The base implementations of slots 14 and 29 are called directly
   (qualified), while slot 29 from slot 14 is a real virtual call.
+- `game/AMusicTrigger.cpp` (was `game/Unk7F1AA454.cpp`) is linked: both DOL
+  checks pass, `tools/check_link.py` reports 0 missing names, objdiff pairs all
+  13 functions at 100%, and fncmp VERIFIES all eleven real functions (the two
+  `_GLOBAL_.I/.D` wrappers stay UNVERIFIED on their local static-init call).
+  `link.json` renames the constructor, destructor and all three slot
+  functions to their compiled names; dtk then pairs them by name in objdiff.
+  It is a 0x110-byte APropTrigger, TClass version 0, with a pooled `StreamName`
+  string. Its primary vtable has three overrides: slot 32 reads the "Music"
+  property (fn_7F069E58) into +0x100, slot 34 also reads "PlayImmediately"
+  (fn_7F069CC4) and calls the parent, and slot 43 repeats the slot-32 body.
+  Both music slots bail out while `fn_7F23AC40(lbl_80195F00) == 1` or +0x104
+  is already 1, and use the constants (3.0, -2) / (1.0, -1.0) on
+  `TUnk80195710` before setting +0x104.
+- The constructor sets +0x100 to -1 and +0x104 to 0; the compiler-written
+  destructor stores all three vtables (0x14, 0x18, 0xD4) and calls
+  `_._12APropTrigger`. `TRenderName.h` supplies the two unused strings after
+  "bad_alloc"; the two property names, five floats and an extra unused 0.0f
+  between them and the vtables come from the source in the same order.
+- New placeholder `include/game/TUnk80195F00.h` for the singleton pointer
+  `lbl_80195F00`; `TUnk7F069E78.h` gained the two property getters and
+  `TUnk80195710.h` gained `Unk7F03A21C(TINT, TFLOAT, TFLOAT)` and the +0xC
+  field it writes. All names are address names except the slot names, which
+  come from `APropTrigger.h`/`ANTWorldEntity.h`.
+- `tools/class_units.py` called the destructor "implicit (stores None)": its
+  `stored_vtable` only recognises `addi r9,r9,...`, while this destructor uses
+  r11/r10/r8 for the three vtable pointers.

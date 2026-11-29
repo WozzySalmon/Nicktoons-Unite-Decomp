@@ -2115,10 +2115,12 @@ game/Unk7F1AA064.cpp:
 	.ctors      start:0x7F314F08 end:0x7F314F0C
 	.dtors      start:0x7F3157E8 end:0x7F3157EC
 
-game/Unk7F1AA454.cpp:
+game/AMusicTrigger.cpp:
 	.vmtext     start:0x7F1AA454 end:0x7F1AA84C
 	.ctors      start:0x7F314F0C end:0x7F314F10
 	.dtors      start:0x7F3157EC end:0x7F3157F0
+	.rodata     start:0x800956D0 end:0x80095A08
+	.bss        start:0x8012C8FC end:0x8012C938
 
 game/Unk7F1AA84C.cpp:
 	.vmtext     start:0x7F1AA84C end:0x7F1AB218
