@@ -4581,3 +4581,13 @@ vtable, and a TPString8Static holds "L13_CS2".
     original has the constructor and the (out of line, empty) destructor
     between the create functions and the initialise functions, as in
     `game/AGoddardISDSchedule.cpp`.
+- `game/ABikiniBottomRebelBehaviour.cpp` (was `game/Unk7F0ADE48.cpp`): the
+  Bikini Bottom rebels' behaviour, a plain `AAIBehaviour` (0xE0 bytes,
+  alignment 16); `tools/vtdiff.py _vt.27ABikiniBottomRebelBehaviour
+  lbl_800977B0` gives its two overrides, slots 14 and 33. Slot 14 calls slot
+  12 of the owner's first ABikiniBottomRebelSchedule with 1, through
+  `ANTWorldEntity::FindComponent<T>()` (see AJackFentonBehaviour). Slot 33
+  maps 0x93 to id 0x6d and 4 to 0/1, then calls the owner's slot 25 with
+  -1.0f. This unit's `.rodata` has that -1.0f but not ADoodleBobBehaviour's
+  unused 0.0f, so the only TSTRIPPED member is
+  the inline one returning "" (the four zero bytes after "bad_alloc").

@@ -609,10 +609,12 @@ game/Unk7F0A9A08.cpp:
 	.ctors      start:0x7F314AAC end:0x7F314AB0
 	.dtors      start:0x7F315390 end:0x7F315394
 
-game/Unk7F0ADE48.cpp:
+game/ABikiniBottomRebelBehaviour.cpp:
 	.vmtext     start:0x7F0ADE48 end:0x7F0AE18C
 	.ctors      start:0x7F314AB0 end:0x7F314AB4
 	.dtors      start:0x7F315394 end:0x7F315398
+	.rodata     start:0x8005A3E0 end:0x8005A598
+	.bss        start:0x801277B8 end:0x801277E8
 
 game/ABikiniBottomRebelSchedule.cpp:
 	.vmtext     start:0x7F0AE18C end:0x7F0AE578
