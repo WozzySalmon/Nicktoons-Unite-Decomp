@@ -167,7 +167,11 @@ public:
     class TUnk7F068444 *m_pUnk20;  // 0x20
     TINT m_iUnk24;                 // 0x24: flags (| 0xA in ACalamitousCollisionEntity)
     T2GenericSList::Node m_oRoot;  // 0x28: the list of components
-    TUINT8 m_aUnk2C[0x34];         // 0x2C
+    TUINT8 m_aUnk2C[0x8];          // 0x2C..0x33
+    TObject *m_pUnk34;             // 0x34: AProjectilePocketPoofer's search result
+    TUINT8 m_aUnk38[0x4];          // 0x38..0x3B
+    TINT m_iUnk3C;                 // 0x3C: the search result's type
+    TUINT8 m_aUnk40[0x20];         // 0x40..0x5F
     TVector4 m_vTranslation;       // 0x60
     TUINT8 m_aUnk70[0x10];         // 0x70..0x7F
     TFLOAT m_fUnk80;               // 0x80: scaled by APickupSolid's fn_7F148100

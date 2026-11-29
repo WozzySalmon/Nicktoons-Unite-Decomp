@@ -17,6 +17,9 @@ class TUnk7F22CF48Obj {
 public:
     void Unk7F22CF48Ex(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F22CF48");
     void Unk7F22CF78() __asm__("fn_7F22CF78");
+
+    TUINT8 m_aUnk0[0x10]; // 0x0..0xF
+    TVector4 m_vUnk10;    // 0x10: AProjectilePocketPoofer copies a vector here
 };
 
 class TUnk7F22CF48Holder {

@@ -25,7 +25,9 @@ public:
     TFLOAT m_fUnk34;       // 0x34
     TUINT8 m_aUnk38[0x30]; // 0x38
     TFLOAT m_fUnk68;       // 0x68
-    TUINT8 m_aUnk6C[0x80]; // 0x6C
+    TUINT8 m_aUnk6C[0x8]; // 0x6C..0x73
+    TFLOAT m_fUnk74;      // 0x74: AProjectilePocketPoofer divides its time step by this
+    TUINT8 m_aUnk78[0x74]; // 0x78..0xEB
     TFLOAT m_fUnkEC;       // 0xEC: ACrystalFire reads these two bounds
     TFLOAT m_fUnkF0;       // 0xF0
     TUINT8 m_aUnkF4[0x48]; // 0xF4

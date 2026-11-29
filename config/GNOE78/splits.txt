@@ -1858,10 +1858,12 @@ game/Unk7F185EE4.cpp:
 	.ctors      start:0x7F314E24 end:0x7F314E28
 	.dtors      start:0x7F315704 end:0x7F315708
 
-game/Unk7F186D10.cpp:
+game/AProjectilePocketPoofer.cpp:
 	.vmtext     start:0x7F186D10 end:0x7F1875A8
 	.ctors      start:0x7F314E28 end:0x7F314E2C
 	.dtors      start:0x7F315708 end:0x7F31570C
+	.rodata     start:0x8008C190 end:0x8008C2A0
+	.bss        start:0x8012BA20 end:0x8012BA50
 
 game/Unk7F1875A8.cpp:
 	.vmtext     start:0x7F1875A8 end:0x7F1891C8

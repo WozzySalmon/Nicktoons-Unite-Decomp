@@ -4990,3 +4990,48 @@ vtable, and a TPString8Static holds "L13_CS2".
 - The string arguments and the two unused header strings come from
   `toshi/TRenderName.h` and `toshi/TTextureFactory.h`, as in
   `game/AWeaponGhostPhaseable.cpp`.
+- `game/AProjectilePocketPoofer.cpp` (was `game/Unk7F186D10.cpp`) has its real
+  source but stays NonMatching: every function except `Unk03` is VERIFIED, and
+  `Unk03` has 224 instructions against the original's 225 with 200 differing.
+  Its first differences are the frame and saved registers (the original saves
+  r27-r31 in a 0xa8 frame, this source saves r26-r31 in a 0xa0 frame); the rest
+  are register numbers, stack offsets and load/store ordering. The unit is
+  linked with the original bytes, so the OK check still passes.
+  - The 0x60-byte, 16-aligned class derives from `AProjectile` (Node at 0,
+    TObject at 8), overrides Unk03/05/06/07 and adds a non-virtual
+    `Unk7F186EC4`. Unk7F186EC4 starts two effects (one along the doubled
+    velocity), takes a particle from the second, and sets its 0x5C to 0.8f,
+    1.2f or 2.0f by the caller's type and a world type from
+    `Unk7F196290`. Unk03 counts a timer up to 1.0 with the frame time divided
+    by `TUnk8019599C::m_pUnk34->m_fUnk74`, then searches for an entity with
+    `fn_7F0640D8` and calls slot 33 of the hit's target unless it is a player.
+  - `Unk03` is written with two early returns and one shared tail call; the
+    original's second test is `cror un,eq,lt; bso` into the main body, which
+    ProDG emits here as `ble` into the early-exit block instead. No natural
+    if/else or switch form tried produced the original branch, so the earlier
+    `goto` was removed rather than kept as a trick.
+  - The constructor's five zero stores only match when written in the order
+    `m_pUnk44, m_pUnk48, m_pUnk4C, m_pUnk50, m_iUnk54`: ProDG emits the last
+    assignment's store first, and the original has the opposite rotation.
+  - `Unk7F186EC4` only matches if the first particle assignment is in the
+    condition (`if ((m_pUnk50 = pParticle) != TNULL)`), the world type is
+    fetched before `Unk7F233D80`, and the first write uses the local pointer
+    while the vector copy uses the member.
+  - `iParam` is written `!(m_iUnk54 ^ 1)`; `(0 - x) + x` folds to a constant.
+  - The 11-argument `fn_7F0640D8` declaration needs three stack words: r7 is
+    the owner object at 0x20 of m_pUnk44, and 0xC1/0xD1, 0x20 and
+    `lbl_80198068` are the stack arguments.
+  - All five functions defined in this unit are declared without `__asm__`
+    labels and renamed in `symbols.txt` to their mangled names; only calls to
+    other units' functions keep address names.
+  - `.rodata` is 0x8008C190-0x8008C2A0: bad_alloc, TTextureFactory's two
+    strings, the floats, the vtable and the class name. The original has an
+    unused -1.0f before the vtable; the source no longer has a stand-in for it
+    (a static TSTRIPPED free function was removed), so that one word differs
+    in the compiled object, but the linked unit uses the original bytes.
+    `.bss` is the 0x30 `ms_oClass` at 0x8012BA20.
+  - Shared headers: `ANTWorldEntity` gained `m_pUnk34` (0x34) and `m_iUnk3C`
+    (0x3C); `TUnk8019599CInner` gained `m_fUnk74` at 0x74;
+    `TUnk7F22CF48Obj` gained padding to 0x10 and `m_vUnk10` at 0x10. Each was
+    added by splitting an existing padding member, so no other unit's layout
+    changed; the full build of all other units still succeeds.
