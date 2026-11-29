@@ -2,7 +2,7 @@
 #define GAME_ASBL1SANDYESCORTSTATE_H
 
 #include "game/AMiniGameState.h"
-#include "game/TUnk7F0835F0.h"
+#include "game/ANTWorldEntity.h"
 #include "game/TUnk80195958.h"
 #include "game/TUnk80195960.h"
 #include "game/TUnk80196100.h"
@@ -35,7 +35,7 @@ public:
     void UnkStripped() TSTRIPPED;
     static void UnkPrint(const TCHAR *a_szName, TFLOAT a_fA, TFLOAT a_fB) TSTRIPPED;
 
-    TUnk7F0835F0 *m_pUnk5C; // 0x5C
+    ANTWorldEntity *m_pUnk5C; // 0x5C
     TINT m_iState60;        // 0x60: 3, 0, 1, 2
     TFLOAT m_fUnk64;        // 0x64: 0.5..10
     TFLOAT m_fUnk68;        // 0x68: elapsed time

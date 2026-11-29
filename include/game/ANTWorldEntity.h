@@ -7,6 +7,7 @@
 
 class AAIMoveProbe;
 class AMotorComponent;
+class TPString8;
 
 // ANTWorldEntity's first base: 0x14 bytes of data, then its vtable pointer
 // at 0x14 (GCC puts it after the data of the class that introduces virtual
@@ -42,6 +43,10 @@ class ANTWorldEntity : public TUnk7F23A0D8, public TObject {
 
 public:
     ANTWorldEntity() __asm__("fn_7F082024");
+
+    // Finds a world entity by its pooled name (ASBL1SandyEscortState looks
+    // up "sandy" with it).
+    static ANTWorldEntity *Unk7F0835F0(const TPString8 &a_rName) __asm__("fn_7F0835F0");
     virtual ~ANTWorldEntity(); // slot 1: fn_7F0821E4
 
     virtual void Unk4() __asm__("fn_7F0846D4"); // slot 4
@@ -83,7 +88,7 @@ public:
     virtual void Unk7F084674() __asm__("fn_7F084674"); // slot 42
     virtual void Unk7F08467C() __asm__("fn_7F08467C"); // slot 43
     virtual void Unk7F084680() __asm__("fn_7F084680"); // slot 44
-    virtual void Unk7F084688() __asm__("fn_7F084688"); // slot 45
+    virtual TINT Unk7F084688() __asm__("fn_7F084688"); // slot 45: tested != 0 by ASBL1SandyEscortState
     virtual void Unk7F084690() __asm__("fn_7F084690"); // slot 46
     virtual void Unk7F084694() __asm__("fn_7F084694"); // slot 47
     virtual void Unk7F08469C() __asm__("fn_7F08469C"); // slot 48

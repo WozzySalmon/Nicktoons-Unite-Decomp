@@ -8,7 +8,6 @@
 #include "toshi/TMath.h"
 
 // Unknown functions keep their addresses as names.
-TUnk7F0835F0 *Unk7F0835F0(TPString8Static *a_pName) __asm__("fn_7F0835F0");
 void Unk7F00FE58(void *a_pUnk, TINT a_iUnk) __asm__("fn_7F00FE58");
 
 // The original subtracts only x, y and z here (the step's w is unused).
@@ -33,7 +32,7 @@ ASBL1SandyEscortState::ASBL1SandyEscortState()
     m_vecUnk70 = TVector4::VEC_ZERO;
     m_vecUnk80 = TVector4::VEC_ZERO;
 
-    m_pUnk5C = Unk7F0835F0(&s_strSandy);
+    m_pUnk5C = ANTWorldEntity::Unk7F0835F0(s_strSandy.m_oString);
     if (m_pUnk5C)
         m_iState60 = 0;
 }
@@ -45,7 +44,7 @@ TBOOL ASBL1SandyEscortState::Unk27(TFLOAT a_fDeltaTime)
 
     switch (m_iState60) {
     case 0: {
-        if (m_pUnk5C->Unk44() != 0) {
+        if (m_pUnk5C->Unk7F084688() != 0) {
             m_iState60 = 1;
             pController->Unk7F070FF4(5);
             SetColourIndex(1);
@@ -70,15 +69,15 @@ TBOOL ASBL1SandyEscortState::Unk27(TFLOAT a_fDeltaTime)
             return TTRUE;
 
         m_iState60 = 2;
-        m_vecUnk70 = m_pUnk5C->m_vecUnk60;
+        m_vecUnk70 = m_pUnk5C->m_vTranslation;
 
         m_vecUnk70 = m_vecUnk70 + TVector4::VEC_NEGY * 15.0f;
         m_vecUnk70.x += 10.0f;
         m_vecUnk70.w += 10.0f;
 
-        ((TUnk7F01F518 *)pController->m_pUnk164)->Unk7F01F518(m_vecUnk70, m_pUnk5C->m_vecUnk60);
+        ((TUnk7F01F518 *)pController->m_pUnk164)->Unk7F01F518(m_vecUnk70, m_pUnk5C->m_vTranslation);
 
-        m_vecUnk80 = m_pUnk5C->m_vecUnk60 - m_vecUnk70;
+        m_vecUnk80 = m_pUnk5C->m_vTranslation - m_vecUnk70;
         m_vecUnk80.Normalise();
         return TTRUE;
     }
@@ -94,9 +93,9 @@ TBOOL ASBL1SandyEscortState::Unk27(TFLOAT a_fDeltaTime)
 
         m_fUnk68 += a_fDeltaTime;
 
-        if (TVector4::Distance(m_vecUnk70, m_pUnk5C->m_vecUnk60) > 0.0f) {
+        if (TVector4::Distance(m_vecUnk70, m_pUnk5C->m_vTranslation) > 0.0f) {
             SubtractStep(m_vecUnk70, m_vecUnk80 * a_fDeltaTime);
-            ((TUnk7F01F518 *)pController->m_pUnk164)->Unk7F01F518(m_vecUnk70, m_pUnk5C->m_vecUnk60);
+            ((TUnk7F01F518 *)pController->m_pUnk164)->Unk7F01F518(m_vecUnk70, m_pUnk5C->m_vTranslation);
         }
 
         ShowMessage(TUnk80196100::ms_pSingleton->GetString(0xBD), 1.0f, 400);
