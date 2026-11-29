@@ -3107,3 +3107,25 @@ overlay set through `fn_7F011158`). Found:
   - `include/game/ASSeqState.h` is a placeholder for the class whose unit is still original code: the name comes from its TClass, and the constructor keeps its address name. An opaque 0x3ac-byte array gives the class the size its callers allocate; the global `operator new` in `toshi/TMemory.h` then emits the original `TMalloc(0x3ac, 0, 0, -1)` with no null check. `<new>` is still included first in the unit, but its placement `operator new(void *)` was tried and adds a null check the original does not have.
   - In slot 94 the singleton pointer must be read into a local between the `TString8` constructor and the allocation; otherwise ProDG loads it just before the push and the instruction order differs. The destructor and slot 96 are inline in the header (after the static initialiser in the binary), slot 94 is an ordinary function before it; these two functions have no `__asm__` labels and were renamed in `symbols.txt` to their compiled names.
   - `toshi/TRenderName.h` is included for the unused `"[ERROR] ..."` string the original has between `"bad_alloc"` and `"L5_CS2"`. The TClass alignment (16) and version (0x10000) come straight from the static initialiser.
+- `game/AActorJorgen.cpp` (was `game/Unk7F1A06D4.cpp`) is linked and Matching:
+  both DOL checks pass, `tools/check_link.py` reports 0 missing names, and
+  objdiff pairs all 12 functions at 100%. It is a 0x4C0-byte mini-game actor
+  deriving from `AActorTokenMiniGame` (the TClass parent), with a pooled name
+  "actor_jorgen" and the TString8 at 0x8 overwritten with "jorgen".
+- `tools/vtdiff.py lbl_800904F0 lbl_800914F8` shows only three changed slots:
+  the destructor (inline, stores all three vtables then calls the parent's),
+  slot 35 and slot 96. Slot 35 calls the parent's `Unk7F084654`, then calls
+  slot 66 with the vector (0.8, 1.25, 0.8, 1.0) and copies that vector to
+  `m_pUnk20->m_vUnk20`. Slot 96 returns 0x1A. The slot names come from the
+  parent headers, not from a Toshi decomp.
+- Two existing headers were extended without changing any size:
+  `TUnk7F23A0D8` (ANTWorldEntity.h) splits its 0x14-byte pad so `m_oUnk08` is
+  the TString8 constructed by `fn_7F082024`, and `TUnk7F068444`
+  (ACameraCollisionEdge.h) splits its 0x30-byte pad so `m_vUnk20` is the
+  TVector4 this unit writes. `TRenderName.h` supplies the "[ERROR]" string,
+  and a `TSTRIPPED` static member supplies the -1.0f between the slot-35
+  constants and the vtables.
+- The constructor, slot 35, slot 96, the inline destructor and the three
+  vtable labels were renamed in `symbols.txt` by link.json; the original's
+  inline functions come after the static initialiser, with the destructor
+  before slot 96.

@@ -4,6 +4,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
 #include "toshi/TTransformObject.h"
+#include "toshi/TVector4.h"
 
 extern TMatrix44 lbl_8012EE10;
 extern TMatrix44 lbl_80126A10;
@@ -63,7 +64,8 @@ public:
 class TUnk7F068444 {
 public:
     TUnk7F068444(ACameraCollisionEdge *a_pOwner, TINT a_iUnk) __asm__("fn_7F068444");
-    TUINT8 m_aUnk00[0x30];
+    TUINT8 m_aUnk00[0x20];
+    TVector4 m_vUnk20;     // 0x20: AActorJorgen writes its colour vector here
     TUnk7F067DE0 *m_pList; // 0x30
     TUINT8 m_aUnk34[0x4];
     TINT m_iUnk38;         // 0x38: flags (APropGlowStatic sets 0x10)
