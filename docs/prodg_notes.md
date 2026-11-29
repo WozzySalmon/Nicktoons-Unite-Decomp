@@ -4591,3 +4591,19 @@ vtable, and a TPString8Static holds "L13_CS2".
   -1.0f. This unit's `.rodata` has that -1.0f but not ADoodleBobBehaviour's
   unused 0.0f, so the only TSTRIPPED member is
   the inline one returning "" (the four zero bytes after "bad_alloc").
+- `game/AGorillaBehaviour.cpp` (was `game/Unk7F1A938C.cpp`): the gorillas'
+  behaviour, a 0xE0-byte AAIBehaviour with an inline destructor (written
+  after the static initialiser).
+  - Slot 14 runs when `m_fUnk18 <= 0.0f`: it calls slot 36, then slot 12
+    (`Unk7F1C1548(0)`) of the owner's first AAISchedule. Slot 35 tests the
+    event id with fn_7F077700 (ids 0x3b-0x64) and skips 0x36 and 0x37; then
+    it calls `Unk7F1C1548(0x88)` on the owner's first AGorillaSchedule and
+    passes the owner to fn_7F1D9870 on the object lbl_80195D48 points to.
+    Both searches are `ANTWorldEntity::FindComponent<T>()`.
+  - Slot 33 maps ids 4/5/9/0xf/0x99 to states 1/1/3/2/0x70 of the owner's
+    `Unk7F084810(state, -1.0f)`. It only matched with its `switch` cases in
+    the original's block order (0xf, 5, 4, 9, 0x99) and the cast repeated in
+    each case: GCC merges the first four call tails and leaves the last
+    with its own copy of the call.
+  - The four zero bytes after "bad_alloc" in `.rodata` are the stripped
+    inline `UnkStripped()` returning "".

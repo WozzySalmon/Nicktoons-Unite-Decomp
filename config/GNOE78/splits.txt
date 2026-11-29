@@ -2155,10 +2155,12 @@ game/Unk7F1A8090.cpp:
 	.ctors      start:0x7F314EF8 end:0x7F314EFC
 	.dtors      start:0x7F3157D8 end:0x7F3157DC
 
-game/Unk7F1A938C.cpp:
+game/AGorillaBehaviour.cpp:
 	.vmtext     start:0x7F1A938C end:0x7F1A9868
 	.ctors      start:0x7F314EFC end:0x7F314F00
 	.dtors      start:0x7F3157DC end:0x7F3157E0
+	.rodata     start:0x80094E70 end:0x80095020
+	.bss        start:0x8012C824 end:0x8012C854
 
 game/Unk7F1A9868.cpp:
 	.vmtext     start:0x7F1A9868 end:0x7F1A9D0C
