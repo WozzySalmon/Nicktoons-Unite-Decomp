@@ -38,7 +38,7 @@ public:
     virtual void Unk7F084680() __asm__("fn_7F080540"); // slot 44
     virtual TINT Unk7F084688() __asm__("fn_7F080390"); // slot 45
     virtual void Unk7F0846AC() __asm__("fn_7F08052C"); // slot 50
-    virtual void Unk7F084724() __asm__("fn_7F07F8D8"); // slot 61
+    virtual void Unk7F084724(TVector4 &a_rOut) __asm__("fn_7F07F8D8"); // slot 61
     virtual void Unk7F082B04(const TVector4 &a_rcColour) __asm__("fn_7F07AEAC"); // slot 66
     virtual void Unk7F084794() __asm__("fn_7F07C818"); // slot 67
     virtual void Unk7F084798() __asm__("fn_7F08053C"); // slot 68

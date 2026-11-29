@@ -124,7 +124,8 @@ public:
     virtual void Unk7F084714() __asm__("fn_7F084714"); // slot 58
     virtual void Unk7F084718() __asm__("fn_7F084718"); // slot 59
     virtual void Unk7F08471C() __asm__("fn_7F08471C"); // slot 60
-    virtual void Unk7F084724() __asm__("fn_7F084724"); // slot 61
+    // Writes a position to a_rOut (r4): the base copies slot 29's vector there.
+    virtual void Unk7F084724(TVector4 &a_rOut) __asm__("fn_7F084724"); // slot 61
     virtual void Unk7F083804() __asm__("fn_7F083804"); // slot 62
     virtual void Unk7F08390C() __asm__("fn_7F08390C"); // slot 63
     virtual void Unk7F08394C() __asm__("fn_7F08394C"); // slot 64
