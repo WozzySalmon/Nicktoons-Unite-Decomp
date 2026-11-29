@@ -21,7 +21,7 @@ public:
     virtual void Unk7F084634() __asm__("fn_7F0D17D8"); // slot 27
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F0CEDDC"); // slot 33
     virtual void Unk7F084690() __asm__("fn_7F0CF688"); // slot 46
-    virtual void Unk7F08470C() __asm__("fn_7F0D1098"); // slot 56
+    virtual TINT Unk7F08470C() __asm__("fn_7F0D1098"); // slot 56
     virtual void Unk7F084714() __asm__("fn_7F0D1050"); // slot 58
     virtual void Unk7F084718() __asm__("fn_7F0D1174"); // slot 59
     virtual void Unk7F086BE8() __asm__("fn_7F0D0C7C"); // slot 77

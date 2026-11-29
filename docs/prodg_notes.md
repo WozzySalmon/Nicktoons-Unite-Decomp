@@ -2948,3 +2948,19 @@ overlay set through `fn_7F011158`). Found:
     at 0x8007F008/0x8007F028/0x8007F2B0 and the splits at 0x8007EF00/
     0x8007EF10/0x8007F2D8/0x8007F2E8 were restored to their original
     symbols.txt entries.
+- `game/AEnemyBoss.cpp` (was `game/Unk7F0C3678.cpp`) is linked: AEnemy with a 0x10-byte tail (health at 0x400 starting at -1, a HUD walk-bar at 0x404, a 0x20-byte helper at 0x408 and a flag at 0x40C). Each frame's delta time goes to AEnemy, the bar and the helper; taking damage lowers the health. A nearby-character search picks the closest one, and slot 99 calls ANTCharEntity's base implementation with `this + 0x10`.
+  - The parent is main's shared `AEnemy`; `AEnemyBoss` derives directly from it, with no flat copy of any entity slots. Its main vtable lbl_8005D2D0 is AEnemy's lbl_8005C838 with 21 overridden slots and one new slot, 179 (returns 0.0f); vtdiff against AEnemy gave exactly the declarations in `AEnemyBoss.h`.
+  - The original's code proves these corrections to main's shared headers: int-returning slots 40 (`ANTWorldEntity.h`, `AEnemy.h`, `APropShrinkable.h`), 56 (`ANTWorldEntity.h`, `AEnemy.h`), 111 (`ANTCharEntity.h`, `AEnemy.h`, `AZombieBase.h`), 157/161/163 (`AEnemy.h`), slot 65 `(void *, TINT)` (`ANTWorldEntity.h`), slot 73 `(TVector4 *)` (`ANTWorldEntityAnimated.h`, `APickup2.h`), and `void *m_pUnkCC` split out of `m_aUnkB9` at 0xCC (`ANTWorldEntity.h`).
+  - The HUD element is main's `TUnk7F01C4FC` (same vtable lbl_80046D98 as the old placeholder): slot 12 (`Unk7F0181B0`) and `Unk7F019B70` were added to it and the duplicate `TUnk7F0181B0.h` was deleted. `AHudElement(Mask = 0)` lets its external constructor derive from AHudElement; only the pointer and virtual calls matter to this unit.
+  - The search returns 8-byte `TUnk7F075B94Result` records whose first word is an `ANTWorldEntity *`; the key is `const void *`, which both this unit's `TVector4` and `AWeapon.cpp`'s `TUINT8 *` convert to without a cast. The code reads `apFound[i].m_pEntity->m_vTranslation` with no cast or `+ 0x60`. `src/game/AWeapon.cpp` was restored to main's version: its `goto`s and `AWeapon_StrippedConstant` stand-in are in HEAD, not part of this change, and that unit is NonMatching.
+  - The direction vector is the direct `fn_7F084050` call (`ANTCharEntity::Unk7F084050() const`); the newer `Unk7F083F24()`/`AsBasisVector4()` API is not used here and there is no `TMatrix44`/`TVector4` cast.
+  - Every function defined here has no `__asm__` label: `link.json` renames each original `fn_7F0C....` to its compiled mangled name. Labels remain only on functions of other units.
+  - GCC emits inline copies in definition order, not vtable order; the original's order after the static initialiser fixes the order of the `inline` definitions in the .cpp. `fn_7F083414` matches with the natural `void *pUnk = p->m_pUnkCC; if (pZero != pUnk) p->Unk7F084790(pUnk, 0); p->m_pUnkCC = pZero;`, with the store outside the `if`.
+  - `fn_7F0BCB90` was renamed `_._6AEnemy` in symbols.txt so the explicit base destructor call links; the destructor is otherwise an ordinary out-of-line function. Stale objects can hide header regressions: after a rebase, five Matching units only showed an extra 181st vtable slot when recompiled, shifting .data/.bss by 0x20.
+- The walk-bar `TUnk7F01C4FC` (include/game/ALetterBoxHudElement.h) now
+  derives from `TUnk7F017890` (constructor fn_7F017890, destructor
+  `_._12TUnk7F017890`), an AHudElement with slot 12. Its constructor in
+  src/game/ALetterBoxHudElement.cpp calls the parent's as a base instead of
+  as a member function and lets GCC store the vtable; its second function
+  is its destructor. Both now differ from the original only in the
+  vtable's contents (that unit stays NonMatching).

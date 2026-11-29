@@ -20,6 +20,8 @@ class ANTCharEntity : public ANTWorldEntityAnimated {
 
 public:
     ANTCharEntity(const TPString8 &a_rName) __asm__("fn_7F078DE0");
+    // Rotates (0, 0, 1) by the entity's rotation and returns it (fn_7F084050).
+    TVector4 Unk7F084050() const __asm__("fn_7F084050");
     virtual ~ANTCharEntity(); // slot 1
 
     virtual void Unk5() __asm__("fn_7F07CCA0"); // slot 5
@@ -71,7 +73,7 @@ public:
     virtual void Unk7F08047C() __asm__("fn_7F08047C"); // slot 108
     virtual void Unk7F07F678() __asm__("fn_7F07F678"); // slot 109
     virtual void Unk7F07FA60() __asm__("fn_7F07FA60"); // slot 110
-    virtual void Unk7F080484() __asm__("fn_7F080484"); // slot 111
+    virtual TINT Unk7F080484() __asm__("fn_7F080484"); // slot 111: the original returns 1
     virtual void Unk7F07FC00() __asm__("fn_7F07FC00"); // slot 112
     virtual void Unk7F08048C() __asm__("fn_7F08048C"); // slot 113
     virtual void Unk7F080490() __asm__("fn_7F080490"); // slot 114

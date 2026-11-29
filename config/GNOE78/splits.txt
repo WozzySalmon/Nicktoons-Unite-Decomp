@@ -735,10 +735,12 @@ game/Unk7F0C0AE4.cpp:
 	.ctors      start:0x7F314B04 end:0x7F314B08
 	.dtors      start:0x7F3153E8 end:0x7F3153EC
 
-game/Unk7F0C3678.cpp:
+game/AEnemyBoss.cpp:
 	.vmtext     start:0x7F0C3678 end:0x7F0C3DA8
 	.ctors      start:0x7F314B08 end:0x7F314B0C
 	.dtors      start:0x7F3153EC end:0x7F3153F0
+	.rodata     start:0x8005D250 end:0x8005D8B0
+	.bss        start:0x80127CF4 end:0x80127D24
 
 game/Unk7F0C3DA8.cpp:
 	.vmtext     start:0x7F0C3DA8 end:0x7F0C5534

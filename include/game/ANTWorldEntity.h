@@ -88,7 +88,7 @@ public:
     virtual void Unk7F084658() __asm__("fn_7F084658"); // slot 37
     virtual void Unk7F08465C() __asm__("fn_7F08465C"); // slot 38
     virtual void Unk7F084660() __asm__("fn_7F084660"); // slot 39
-    virtual void Unk7F084664() __asm__("fn_7F084664"); // slot 40
+    virtual TINT Unk7F084664() __asm__("fn_7F084664"); // slot 40: the original returns 1
     virtual void Unk7F08466C() __asm__("fn_7F08466C"); // slot 41
     virtual void Unk7F084674() __asm__("fn_7F084674"); // slot 42
     // Slot 43: APropShrinkableWithTrigger calls it on another entity with
@@ -107,7 +107,7 @@ public:
     virtual void Unk7F0846C4() __asm__("fn_7F0846C4"); // slot 53
     virtual void Unk7F0846CC() __asm__("fn_7F0846CC"); // slot 54
     virtual void Unk7F084708() __asm__("fn_7F084708"); // slot 55
-    virtual void Unk7F08470C() __asm__("fn_7F08470C"); // slot 56
+    virtual TINT Unk7F08470C() __asm__("fn_7F08470C"); // slot 56: the original returns 0 or 1
     virtual void Unk7F083758() __asm__("fn_7F083758"); // slot 57
     virtual void Unk7F084714() __asm__("fn_7F084714"); // slot 58
     virtual void Unk7F084718() __asm__("fn_7F084718"); // slot 59
@@ -116,7 +116,7 @@ public:
     virtual void Unk7F083804() __asm__("fn_7F083804"); // slot 62
     virtual void Unk7F08390C() __asm__("fn_7F08390C"); // slot 63
     virtual void Unk7F08394C() __asm__("fn_7F08394C"); // slot 64
-    virtual void Unk7F084790() __asm__("fn_7F084790"); // slot 65
+    virtual void Unk7F084790(void *a_pUnk, TINT a_iUnk) __asm__("fn_7F084790"); // slot 65: AEnemyBoss passes the 0xCC member and 0
     // Slot 66: ACrystalFireCrack passes TVector4(0.4f, 0.3f, 0.4f, 1.0f).
     virtual void Unk7F082B04(const TVector4 &a_rcColour) __asm__("fn_7F082B04"); // slot 66
     virtual void Unk7F084794() __asm__("fn_7F084794"); // slot 67
@@ -137,7 +137,8 @@ public:
     AAIMoveProbe *m_pMoveProbe;    // 0xA4
     TUINT8 m_aUnkA8[0x10];         // 0xA8
     TUINT8 m_ucUnkB8;               // 0xB8: bit 6 is set/cleared by AGiantClamSchedule
-    TUINT8 m_aUnkB9[0x17];          // 0xB9
+    TUINT8 m_aUnkB9[0x13];          // 0xB9
+    void *m_pUnkCC;                 // 0xCC: AEnemyBoss clears it when it dies
 };
 
 #endif

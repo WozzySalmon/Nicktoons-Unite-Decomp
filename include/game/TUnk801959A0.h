@@ -3,6 +3,8 @@
 
 #include "game/ANTWorldEntity.h"
 
+class TVector4;
+
 // The object whose pointer is at lbl_801959A0. Its unit is still the
 // original's code, so the search function keeps its address's name. The
 // callback is the object AWeapon passes to that search; its vtable is the
@@ -12,9 +14,16 @@ public:
     virtual TBOOL Unk1(ANTWorldEntity *a_pEntity) = 0;
 };
 
+// The search returns an array of 8-byte records: the entity in the first
+// word, another word the callers don't read.
+struct TUnk7F075B94Result {
+    ANTWorldEntity *m_pEntity;
+    void *m_pUnk04;
+};
+
 class TUnk801959A0 {
 public:
-    void *Unk7F075B94(void *a_pKey, TUINT32 *a_pCount, TUnk801959A0Callback *a_pCallback,
+    TUnk7F075B94Result *Unk7F075B94(const void *a_pKey, TUINT32 *a_pCount, TUnk801959A0Callback *a_pCallback,
                       TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F075B94");
 
     static TUnk801959A0 *ms_pSingleton __asm__("lbl_801959A0");

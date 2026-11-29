@@ -38,10 +38,10 @@ public:
     virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F0BFF28"); // slot 25
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F0BD818"); // slot 33
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F0BCC24"); // slot 34
-    virtual void Unk7F084664() __asm__("fn_7F0C0838"); // slot 40
+    virtual TINT Unk7F084664() __asm__("fn_7F0C0838"); // slot 40: the original returns 1
     virtual void Unk7F084690() __asm__("fn_7F0BE2BC"); // slot 46
     virtual TBOOL Unk7F0846BC() __asm__("fn_7F0C082C"); // slot 52
-    virtual void Unk7F08470C() __asm__("fn_7F0BF6CC"); // slot 56
+    virtual TINT Unk7F08470C() __asm__("fn_7F0BF6CC"); // slot 56: the original returns 0 or 1
     virtual void Unk7F084714() __asm__("fn_7F0BF770"); // slot 58
     virtual void Unk7F084718() __asm__("fn_7F0BF8DC"); // slot 59
     virtual TBOOL Unk7F080388() __asm__("fn_7F0C0824"); // slot 81
@@ -52,7 +52,7 @@ public:
     virtual void Unk7F07E5C4() __asm__("fn_7F0BF0E0"); // slot 102
     virtual void Unk7F080464() __asm__("fn_7F0C08D0"); // slot 104
     virtual void Unk7F08046C() __asm__("fn_7F0C08D8"); // slot 105
-    virtual void Unk7F080484() __asm__("fn_7F0C081C"); // slot 111
+    virtual TINT Unk7F080484() __asm__("fn_7F0C081C"); // slot 111: the original returns 1
     virtual void Unk7F07FC00() __asm__("fn_7F0BF60C"); // slot 112
     virtual void Unk7F0804D0() __asm__("fn_7F0C090C"); // slot 123
     virtual void Unk7F080504() __asm__("fn_7F0C08E0"); // slot 128
@@ -71,13 +71,13 @@ public:
     virtual void Unk7F0BDF80() __asm__("fn_7F0BDF80"); // slot 154
     virtual void Unk7F0C0834() __asm__("fn_7F0C0834"); // slot 155
     virtual void Unk7F0BFB04() __asm__("fn_7F0BFB04"); // slot 156
-    virtual void Unk7F0BE9C8() __asm__("fn_7F0BE9C8"); // slot 157
+    virtual TINT Unk7F0BE9C8() __asm__("fn_7F0BE9C8"); // slot 157: the original returns 0 or 1
     virtual void Unk7F0C0840() __asm__("fn_7F0C0840"); // slot 158
     virtual void Unk7F0BEBC0() __asm__("fn_7F0BEBC0"); // slot 159
     virtual void Unk7F0BFCB8() __asm__("fn_7F0BFCB8"); // slot 160
-    virtual void Unk7F0C0848() __asm__("fn_7F0C0848"); // slot 161
+    virtual TINT Unk7F0C0848() __asm__("fn_7F0C0848"); // slot 161: the original returns 0 or 1
     virtual void Unk7F0C0860() __asm__("fn_7F0C0860"); // slot 162
-    virtual void Unk7F0C088C() __asm__("fn_7F0C088C"); // slot 163
+    virtual TINT Unk7F0C088C() __asm__("fn_7F0C088C"); // slot 163: the original returns 0 or 1
     virtual void Unk7F0C08A4() __asm__("fn_7F0C08A4"); // slot 164
     virtual void Unk7F0BFD10() __asm__("fn_7F0BFD10"); // slot 165
     virtual void Unk7F0BE470() __asm__("fn_7F0BE470"); // slot 166

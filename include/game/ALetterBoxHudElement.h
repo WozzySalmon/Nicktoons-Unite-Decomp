@@ -84,26 +84,39 @@ struct TUnk24 {
     void *m_p20;
 };
 
-// A second class in this file: the JellyFishHarvester's walk-bar, a
-// AFloatHudElement-derived class (vtable lbl_80046D98). Its ctor and dtor
-// are the first two functions of the unit.
-class TUnk7F01C4FC {
+// The walk-bar's parent (game/Unk7F016E88.cpp, not decompiled): an
+// AHudElement-derived class whose constructor is fn_7F017890 (it calls
+// fn_7F018898, its own parent's) and whose destructor is fn_7F01792C. Only
+// what the walk-bar and AEnemyBoss use.
+class TUnk7F017890 : public AHudElement {
 public:
-    TUnk7F01C4FC(void *a_pUnk) __asm__("fn_7F01C4FC");
-    void Unk7F01C614() __asm__("fn_7F01C614");
+    TUnk7F017890(void *a_pUnk) __asm__("fn_7F017890");
+    virtual ~TUnk7F017890();
 
-    void Unk7F017890(void *a_pUnk) __asm__("fn_7F017890");
-    void Unk7F01792C() __asm__("fn_7F01792C");
+    virtual void Unk7F0181B0(TINT a_iUnk) __asm__("fn_7F0181B0"); // slot 12
+
     void Unk7F018998(TUnk24 a_oRecord) __asm__("fn_7F018998");
 
-    void *m_pVTable;
-    TUINT8 m_aUnk04[0x88];
-    void *m_p8C;
-    void *m_p90;
-    TUINT8 m_aUnk94[0x30];
+    TUINT8 m_aUnk18[0x8C - 0x18]; // 0x18
+    void *m_p8C;                  // 0x8C
+    void *m_p90;                  // 0x90
+    TUINT8 m_aUnk94[0x30];        // 0x94
+};
+
+// A second class in this file: the JellyFishHarvester's walk-bar (vtable
+// lbl_80046D98). Its constructor and destructor are the first two functions
+// of the unit. AEnemyBoss keeps one as its HUD element and calls slot 12
+// with 0 (attached) and 1 (damaged).
+class TUnk7F01C4FC : public TUnk7F017890 {
+public:
+    TUnk7F01C4FC(void *a_pUnk) __asm__("fn_7F01C4FC");
+    virtual ~TUnk7F01C4FC();
+
+    // Ignores its object: tests whether the current sequence state is an
+    // ASSeqState (the object pointer is in r3 at the call).
+    TBOOL Unk7F019B70() __asm__("fn_7F019B70");
 };
 
 extern TCHAR lbl_80046D84[] __asm__("lbl_80046D84");
-extern TCHAR lbl_80046D98[] __asm__("lbl_80046D98");
 
 #endif

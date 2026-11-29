@@ -9,13 +9,11 @@
 TDEFINE_CLASS(ALetterBoxHudElement, AHudElement, 0x10000, 4);
 
 TUnk7F01C4FC::TUnk7F01C4FC(void *a_pUnk)
+    : TUnk7F017890(a_pUnk)
 {
-    Unk7F017890(a_pUnk);
     TUnk24 oRecord;
-    void *pVTable = (void *)lbl_80046D98;
     TUnk8019565C *pUnk = (TUnk8019565C *)TUnk8019565C::ms_pSingleton->m_pUnk1C;
     void *p08 = TUnk801956C4::ms_pValue;
-    m_pVTable = pVTable;
     oRecord.m_p1C = *(void **)((char *)pUnk + 0x20);
     oRecord.m_p20 = *(void **)((char *)pUnk + 0x24);
     oRecord.m_p0C = *(void **)((char *)pUnk + 0x8);
@@ -31,10 +29,8 @@ TUnk7F01C4FC::TUnk7F01C4FC(void *a_pUnk)
 
 }
 
-void TUnk7F01C4FC::Unk7F01C614()
+TUnk7F01C4FC::~TUnk7F01C4FC()
 {
-    m_pVTable = (void *)lbl_80046D98;
-    Unk7F01792C();
 }
 
 ALetterBoxHudElement::ALetterBoxHudElement(TFLOAT a_fUnk0, TFLOAT a_fUnk1)
