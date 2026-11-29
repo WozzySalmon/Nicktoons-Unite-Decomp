@@ -2769,3 +2769,18 @@ overlay set through `fn_7F011158`). Found:
   - fncmp reports the two `_GLOBAL_.I/.D` functions UNVERIFIED (their call to
     the local static initialiser has no symbols.txt address), although the
     linked object's code is 100% matched in objdiff's report.
+- `game/AZombieFemale2.cpp` (was `game/Unk7F1A7188.cpp`) is linked. AZombieFemale2
+  is another 0x340-byte `AZombieBase` with no data of its own: the constructor
+  passes the pooled `"zombie_female2"` string to `fn_7F1A455C` and stores both
+  vtables, the inline destructor overwrites only slot 0 (same vtable shape as
+  `AZombieFemale`'s), and the rest is class registration. It matches the
+  sibling unit function for function; the only new file is
+  `include/game/AZombieFemale2.h`. Its `.rodata` is 0x80093B98-0x80094088
+  (its `"bad_alloc"` block through the end of its class-name string, just
+  before the next unit's `"bad_alloc"`), and its `.bss` is 0x8012C630-0x8012C66C
+  (the static string then the `TClass`). The main vtable at 0x80093BA8 and
+  the three-slot TObject vtable at 0x80094040 needed `_vt.14AZombieFemale2`
+  and `_vt.14AZombieFemale2.7TObject` names; `s_strZombieFemale2` is a new
+  name for 0x8012C630 because `s_strUnk` is already used by the previous
+  unit. All 10 functions verify; only the two `_GLOBAL_.I/.D` functions stay
+  UNVERIFIED until the unit is linked, as usual.

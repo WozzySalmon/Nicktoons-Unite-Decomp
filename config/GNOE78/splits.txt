@@ -2029,10 +2029,12 @@ game/AZombieFemale.cpp:
 	.rodata     start:0x800936A8 end:0x80093B98
 	.bss        start:0x8012C5F4 end:0x8012C630
 
-game/Unk7F1A7188.cpp:
+game/AZombieFemale2.cpp:
 	.vmtext     start:0x7F1A7188 end:0x7F1A73BC
 	.ctors      start:0x7F314EEC end:0x7F314EF0
 	.dtors      start:0x7F3157CC end:0x7F3157D0
+	.rodata     start:0x80093B98 end:0x80094088
+	.bss        start:0x8012C630 end:0x8012C66C
 
 game/Unk7F1A73BC.cpp:
 	.vmtext     start:0x7F1A73BC end:0x7F1A75F0
