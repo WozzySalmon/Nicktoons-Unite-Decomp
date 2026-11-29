@@ -14,7 +14,8 @@
 #include "game/TUnk7F0DE3C8.h"
 #include "game/TUnk80195B28.h"
 #include "game/TUnk80195B34.h"
-#include "game/TUnk7F0AED5C.h"
+#include "game/TUnk7F0AEBDCNode.h"
+#include "toshi/T2DList.h"
 #include "toshi/TVector4.h"
 
 extern TFLOAT lbl_801984EC __asm__("lbl_801984EC");
@@ -109,25 +110,25 @@ TBOOL AGhostPirateBehaviour::Unk7F0C227C(TFLOAT *a_pfUnk1, TFLOAT *a_pfUnk2, TFL
 
 void AGhostPirateBehaviour::Unk7F0DE7F8()
 {
-    TUnk7F0AED5CIterator aBest[1];
-    aBest[0].m_pPtr = TNULL;
+    // The players list at 0x24, as ADannyBehaviour's slot 22 reads it.
+    T2DList<TUnk7F0AEBDCNode> *pList = (T2DList<TUnk7F0AEBDCNode> *)&m_pUnk24;
+    TUnk7F0AEBDCNode *pBest = TNULL;
     TFLOAT fBest = lbl_801984EC;
-    TUnk7F0AED5CIterator oEnd = Unk7F0AED6C(&m_pUnk24);
-    TUnk7F0AED5CIterator oNode = Unk7F0AED5C(&m_pUnk24);
-    TUnk7F0AED5CNode *pNode = (TUnk7F0AED5CNode *)oNode.m_pPtr;
-
-    while (pNode != (TUnk7F0AED5CNode *)oEnd.m_pPtr) {
-        if ((TINT)pNode->m_pPlayer != ((ANTWorldEntity *)m_pUnk0C)->Unk7F083358()) {
-            TFLOAT fDistance = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, pNode->m_pPlayer->m_vTranslation);
+    T2DList<TUnk7F0AEBDCNode>::Iterator end = pList->End();
+    T2DList<TUnk7F0AEBDCNode>::Iterator it = pList->Begin();
+    while (it != end) {
+        TUnk7F0AEBDCNode *pNode = (TUnk7F0AEBDCNode *)it.m_pNode;
+        if ((TINT)pNode->m_pUnk08 != ((ANTWorldEntity *)m_pUnk0C)->Unk7F083358()) {
+            TFLOAT fDistance = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, pNode->m_pUnk08->m_vTranslation);
             if (!(fDistance >= fBest)) {
-                aBest[0].m_pPtr = pNode;
+                pBest = pNode;
                 fBest = fDistance;
             }
         }
-        pNode = pNode->m_pNext;
+        it++;
     }
 
-    if (aBest[0].m_pPtr)
+    if (pBest)
         ((ANTWorldEntity *)m_pUnk0C)->Unk7F084664();
 }
 

@@ -265,7 +265,9 @@ class TUnk7F240BBCBase { // a Toshi TObject: vtable at 0
     // The asm names are the functions in AUnk80042AF0's vtable (0x80042AF0) at
     // each slot. Some may be overrides from a class in between.
 public:
-    virtual TClass *GetClass() __asm__("fn_7F240B04");
+    // Slot 0 is SaveLoadSKU's GetClass: this class is SaveLoadSKU or derives
+    // from it without its own GetClass.
+    virtual TClass *GetClass() __asm__("GetClass__C11SaveLoadSKU");
     virtual void Delete() __asm__("Delete__7TObject");
     virtual ~TUnk7F240BBCBase();
     virtual void Unk4() __asm__("fn_7F0102FC");
