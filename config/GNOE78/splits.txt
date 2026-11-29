@@ -2168,10 +2168,12 @@ game/AGorillaBehaviour.cpp:
 	.rodata     start:0x80094E70 end:0x80095020
 	.bss        start:0x8012C824 end:0x8012C854
 
-game/Unk7F1A9868.cpp:
+game/AGorillaSchedule.cpp:
 	.vmtext     start:0x7F1A9868 end:0x7F1A9D0C
 	.ctors      start:0x7F314F00 end:0x7F314F04
 	.dtors      start:0x7F3157E0 end:0x7F3157E4
+	.rodata     start:0x80095020 end:0x80095128
+	.bss        start:0x8012C854 end:0x8012C89C
 
 game/AAlarmLight.cpp:
 	.vmtext     start:0x7F1A9D0C end:0x7F1AA064

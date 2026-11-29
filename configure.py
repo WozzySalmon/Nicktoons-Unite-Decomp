@@ -531,6 +531,7 @@ config.libs = [
             Object(Matching, "game/APropTriggerAnimation.cpp"),
             Object(NonMatching, "game/APropSnapTo.cpp"),
             Object(NonMatching, "game/AShieldInvulnerability.cpp"),
+            Object(Matching, "game/AGorillaSchedule.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

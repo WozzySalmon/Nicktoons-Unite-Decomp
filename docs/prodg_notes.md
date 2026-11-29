@@ -4693,3 +4693,21 @@ vtable, and a TPString8Static holds "L13_CS2".
   range's ends (0x8009E698 and 0x8009E708) remain.
 - `python3 configure.py && rm -f build/GNOE78/ok && ninja` ends with both
   `OK`s; `tools/check_link.py` reports 183 linked units checked, 0 missing names.
+- `game/AGorillaSchedule.cpp` (was `game/Unk7F1A9868.cpp`) is linked. The
+  schedule registers one definition, "GorillaSchedule_Recoil" (id 0x88), in
+  the one-record table at 0x8012C884; its constructor inserts two entries in
+  AAISchedule's tree at 0x28 with fn_7F1C17FC. Slot 16 forwards the ids
+  4, 5, 9, 0xF and 0x99 to AAIBehaviour's slot 33; slot 17 checks the
+  current task's float against zero and calls slot 15 for 9 and 0x99; slot 11
+  returns the record for 0x88.
+  - m_pUnk20 is the AAIBehaviour that runs the schedule, not an
+    ANTWorldEntity: the vtable call is at AAIBehaviour's slot 33
+    (Unk7F1B9C20, two TINTs). m_pUnk4 is a pointer to a pointer to the
+    {task, float} table; the code reloads the table pointer for each read.
+  - The four zero bytes between "bad_alloc" and the task table are the
+    stripped inline `UnkStripped()` returning "" (as in AActorGary.h); the
+    table is a plain local static array in InitialiseClass. A wrapper struct
+    with a leading zero word gives the same bytes but a different symbol,
+    which objdiff's strict mode doesn't pair with `lbl_80095030`.
+  - The float comparisons are `!(a <= b)`; `a > b` gives `ble`, and
+    `bso` jumps over the block only with `cror` (as in AParticleScale).
