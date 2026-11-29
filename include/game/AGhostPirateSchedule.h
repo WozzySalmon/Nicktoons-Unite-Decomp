@@ -53,9 +53,9 @@ public:
     virtual void Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk); // slot 15
     virtual TINT Unk7F1C0EC0(TINT a_iUnk); // slot 16
     virtual void Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
-    virtual TFLOAT Unk19(); // slot 19
-    virtual TFLOAT Unk25(); // slot 25
-    virtual TFLOAT Unk26(); // slot 26
+    virtual TFLOAT Unk7F0C7600(); // slot 19
+    virtual TFLOAT Unk7F0C7648(); // slot 25
+    virtual TFLOAT Unk7F0C7654(); // slot 26
 
     void Unk7F1C1A70(TFLOAT a_fUnk) __asm__("fn_7F1C1A70");
 
@@ -67,8 +67,8 @@ public:
 };
 
 // Inline, emitted after this file's static initialiser.
-inline TFLOAT AGhostPirateSchedule::Unk25() { return 0.63f; }
-inline TFLOAT AGhostPirateSchedule::Unk26() { return 0.47f; }
+inline TFLOAT AGhostPirateSchedule::Unk7F0C7648() { return 0.63f; }
+inline TFLOAT AGhostPirateSchedule::Unk7F0C7654() { return 0.47f; }
 inline const TCHAR *AGhostPirateSchedule::UnkStripped() { return ""; }
 
 #endif

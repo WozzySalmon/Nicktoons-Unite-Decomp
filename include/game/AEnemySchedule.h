@@ -38,14 +38,14 @@ public:
     // fn_7F0E23DC calls slot 18 and tests its result.
     virtual TBOOL Unk7F0C7660() __asm__("fn_7F0C7660"); // slot 18
     virtual TFLOAT Unk7F0C7600() __asm__("fn_7F0C7600"); // slot 19: the original returns a float in f1
-    virtual void Unk7F0C760C() __asm__("fn_7F0C760C"); // slot 20
-    virtual void Unk7F0C7618() __asm__("fn_7F0C7618"); // slot 21
+    virtual TFLOAT Unk7F0C760C() __asm__("fn_7F0C760C"); // slot 20
+    virtual TFLOAT Unk7F0C7618() __asm__("fn_7F0C7618"); // slot 21
     virtual TFLOAT Unk7F0C7624() __asm__("fn_7F0C7624"); // slot 22
     // APhaseSoldierSchedule's override returns 0.7f from this slot.
     virtual TFLOAT Unk7F0C7630() __asm__("fn_7F0C7630"); // slot 23
-    virtual void Unk7F0C763C() __asm__("fn_7F0C763C"); // slot 24
-    virtual void Unk7F0C7648() __asm__("fn_7F0C7648"); // slot 25
-    virtual void Unk7F0C7654() __asm__("fn_7F0C7654"); // slot 26
+    virtual TFLOAT Unk7F0C763C() __asm__("fn_7F0C763C"); // slot 24
+    virtual TFLOAT Unk7F0C7648() __asm__("fn_7F0C7648"); // slot 25
+    virtual TFLOAT Unk7F0C7654() __asm__("fn_7F0C7654"); // slot 26
 
     // Registers a task id with the tree at 0x28 and the given table.
     void Unk7F1C17FC(TINT a_iUnk, const void *a_pUnk, TINT a_iCount) __asm__("fn_7F1C17FC");

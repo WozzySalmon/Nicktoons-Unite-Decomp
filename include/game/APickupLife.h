@@ -26,17 +26,7 @@ public:
     virtual TINT Unk73(); // slot 73
     virtual void Unk7F142384(); // slot 77
     virtual void Unk7F1423E4(); // slot 78
-    // The original's slot-79 body reads r4 even though main's shared
-    // declaration of that slot has no argument. It stays a separate member
-    // here so the shared vtable slot's signature is unchanged.
-    void Unk7F144D38(TINT a_iUnk);
-    void Unk7F148F78(TINT a_iUnk) __asm__("fn_7F148F78");
-
-    // The original's calls to APickupSphere's slots 81/82 pass f1; main's
-    // shared no-argument declarations are kept, so these are separate
-    // direct calls to the same functions (no new virtual slots).
-    void Unk7F149230(TFLOAT a_fUnk) __asm__("fn_7F149230");
-    void Unk7F149254(TFLOAT a_fUnk) __asm__("fn_7F149254");
+    virtual void Unk7F142E48(TINT a_iUnk); // slot 79
 
     void Unk7F144D98(const TString8 &a_rName);
     void Unk7F145064();

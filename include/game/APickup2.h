@@ -39,7 +39,7 @@ public:
     virtual void Unk7F142F54() __asm__("fn_7F142F54"); // slot 76
     virtual void Unk7F142384() __asm__("fn_7F142384"); // slot 77
     virtual void Unk7F1423E4() __asm__("fn_7F1423E4"); // slot 78
-    virtual void Unk7F142E48() __asm__("fn_7F142E48"); // slot 79
+    virtual void Unk7F142E48(TINT a_iUnk) __asm__("fn_7F142E48"); // slot 79: every override reads r4
 
     TUINT8 m_aUnk110[0x10];          // 0x110..0x11F
     TVector4 m_vUnk120;              // 0x120: its Magnitude is scaled by APickupSolid

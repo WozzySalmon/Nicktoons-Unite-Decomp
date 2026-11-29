@@ -70,9 +70,9 @@ void APickupLife::Unk7F1423E4()
     APickupSphere::Unk7F1423E4();
 }
 
-void APickupLife::Unk7F144D38(TINT a_iUnk)
+void APickupLife::Unk7F142E48(TINT a_iUnk)
 {
-    Unk7F148F78(a_iUnk);
+    APickupSphere::Unk7F142E48(a_iUnk);
     TBOOL bFlag = TFALSE;
     if (m_iUnk130 != 4 && m_iUnk130 != 1)
         bFlag = TTRUE;

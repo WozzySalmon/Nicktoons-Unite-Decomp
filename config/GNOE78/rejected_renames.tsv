@@ -14,3 +14,5 @@
 0x7F2A84A8	ProcessRepeats__12TInputDeviceRQ215TInputInterface12EventEmitterf	EventEmitter is TEmitter<TInputInterface, InputEvent>, not a nested class (OpenJPOG, OpenBarnyard)
 0x7F2A85E4	ThrowRepeatEvent__12TInputDeviceRQ215TInputInterface12EventEmitterPQ212TInputDevice10RepeatInfof	EventEmitter is TEmitter<TInputInterface, InputEvent>, not a nested class (OpenJPOG, OpenBarnyard)
 0x7F01530C	__11AHudElementi	the argument is a TUINT32 mask (OpenBarnyard; AHudManager tests it with and.)
+0x7F0D5FE8	Unk7F1C0EC0__18AJellyFishSchedulei	it is slot 17 (Unk7F1C0358) in _vt.18AJellyFishSchedule; slot 16 is 0x7F0D5D28
+0x7F1AA190	Unk7F08467C__7AFxGlowP14ANTWorldEntityPv	it is slot 34 (Unk7F0828CC, the properties callback) in _vt.7AFxGlow; slot 43 is 0x7F1AA324

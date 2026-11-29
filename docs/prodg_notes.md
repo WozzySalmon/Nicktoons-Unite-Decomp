@@ -2469,7 +2469,16 @@ overlay set through `fn_7F011158`). Found:
   Slot 17 (`Unk7F1C0358`) takes `(TINT, TFLOAT a_fDeltaTime)`: AAISchedule's
   own `fn_7F1C0358` saves f1 at entry. With the old one-argument declaration,
   APopperSchedule's and AGhostPirateSchedule's float-reading functions could
-  not override it, and their vtables kept the parent's slot.
+  not override it, and their vtables kept the parent's slot. AEnemySchedule's
+  slots 19-26 all return a float (each original is `lfs f1; blr`); an
+  override must use the parent's slot name (`Unk7F0C7600`, not `Unk19`) or
+  it becomes a new slot at the end of the vtable.
+- A slot holding the parent's function in a compiled vtable (`$$` on the
+  constructor's vtable load; `tools/vtcheck.py UNIT` names the slot) came,
+  every time so far, from an override whose arguments or name differ from
+  the shared declaration (schedule slot 17, pickup slots 79-82), or from a
+  function renamed to the wrong slot (AJellyFishSchedule's and AFxGlow's
+  slot names were swapped; rejected_renames.tsv has both).
 - `game/APropTriggerReverb.cpp` (was `game/Unk7F154964.cpp`) is linked. It is
   APropTrigger with no extra data: an inline virtual destructor, one override
   of APropTrigger's function in two vtable slots (it only calls the parent's),

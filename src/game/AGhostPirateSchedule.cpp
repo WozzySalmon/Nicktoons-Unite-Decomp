@@ -160,12 +160,12 @@ void AGhostPirateSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
     AGhostSchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
 }
 
-TFLOAT AGhostPirateSchedule::Unk19()
+TFLOAT AGhostPirateSchedule::Unk7F0C7600()
 {
     TUnk7F0DAF60Entity *pEntity = static_cast<TUnk7F0DAF60Entity *>(m_pUnk0C);
     if (pEntity->m_iUnk174 == 0xF)
         return TUnk80195B34::ms_pSingleton->m_fUnk10;
-    return AGhostSchedule::Unk19();
+    return AGhostSchedule::Unk7F0C7600();
 }
 
 void *AGhostPirateSchedule::Unk7F1C1D6C(TINT a_iUnk)

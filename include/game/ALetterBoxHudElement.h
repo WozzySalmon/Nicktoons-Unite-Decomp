@@ -93,7 +93,16 @@ public:
     TUnk7F017890(void *a_pUnk) __asm__("fn_7F017890");
     virtual ~TUnk7F017890();
 
+    // Its vtable (lbl_80046618) overrides AHudElement's slots 6-10 and
+    // adds 12 and 13; the walk-bar's is the same but for its destructor.
+    virtual TBOOL OnAttach() __asm__("fn_7F01795C");                  // slot 6
+    virtual void OnDetach() __asm__("fn_7F018020");                   // slot 7
+    virtual TBOOL Show() __asm__("fn_7F018170");                      // slot 8
+    virtual void Hide() __asm__("fn_7F018190");                       // slot 9
+    virtual void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F018458");  // slot 10
     virtual void Unk7F0181B0(TINT a_iUnk) __asm__("fn_7F0181B0"); // slot 12
+    // Returns the word at 0x18.
+    virtual void *Unk7F019BCC() __asm__("fn_7F019BCC"); // slot 13
 
     void Unk7F018998(TUnk24 a_oRecord) __asm__("fn_7F018998");
 

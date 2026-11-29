@@ -37,6 +37,10 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    try every ProDG version, `-q` for one line). Its docstring lists every check.
    In short: the instructions, every call and data target by address (`@@`), and
    the bytes of strings, constants and tables against the original game (`$$`).
+   A `$$` on a constructor's or destructor's vtable load means the vtable's
+   words differ: `tools/vtcheck.py UNIT` names each slot that differs (after
+   `ninja`). A slot holding the parent's function usually means the
+   override's arguments differ from the shared declaration of that slot.
    It prints VERIFIED (exit 0), UNVERIFIED (exit 3: the code matches, but some
    targets could only be checked for consistency, `%%`, because their names
    aren't in `symbols.txt` yet) or differs (exit 1). Only VERIFIED counts as a

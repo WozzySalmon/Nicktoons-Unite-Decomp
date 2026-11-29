@@ -31,12 +31,13 @@ public:
     virtual void Unk7F1428AC() __asm__("fn_7F148DF0"); // slot 72
     virtual void Unk7F142384() __asm__("fn_7F148828"); // slot 77
     virtual void Unk7F1423E4() __asm__("fn_7F14894C"); // slot 78
-    // The original's slot 79 reads r4 (fn_7F148F78 and its overrides all
-    // XOR it with 1), so the shared declaration takes the flag.
-    virtual void Unk7F142E48() __asm__("fn_7F148F78"); // slot 79
-    virtual void Unk7F1491B8() __asm__("fn_7F1491B8"); // slot 80
-    virtual void Unk7F149230() __asm__("fn_7F149230"); // slot 81
-    virtual void Unk7F149254() __asm__("fn_7F149254"); // slot 82
+    // Slot 79 reads r4 (fn_7F148F78 and its overrides all XOR it with 1);
+    // slots 80-82 take a float in f1 (fn_7F1491B8 keeps it, fn_7F149254
+    // stores it, APickupLife's constructor passes 0.78f to slot 81).
+    virtual void Unk7F142E48(TINT a_iUnk) __asm__("fn_7F148F78"); // slot 79
+    virtual void Unk7F1491B8(TFLOAT a_fUnk) __asm__("fn_7F1491B8"); // slot 80
+    virtual void Unk7F149230(TFLOAT a_fUnk) __asm__("fn_7F149230"); // slot 81
+    virtual void Unk7F149254(TFLOAT a_fUnk) __asm__("fn_7F149254"); // slot 82
 
     TUINT8 m_aUnk180[0x240 - 0x180]; // 0x180..0x23F
 };
