@@ -761,10 +761,12 @@ game/Unk7F0CB0C8.cpp:
 	.ctors      start:0x7F314B1C end:0x7F314B20
 	.dtors      start:0x7F315400 end:0x7F315404
 
-game/Unk7F0CC254.cpp:
+game/ASyndicateGruntBomber.cpp:
 	.vmtext     start:0x7F0CC254 end:0x7F0CC4AC
 	.ctors      start:0x7F314B20 end:0x7F314B24
 	.dtors      start:0x7F315404 end:0x7F315408
+	.rodata     start:0x8005EE88 end:0x8005F4E0
+	.bss        start:0x801280A0 end:0x801280D0
 
 game/Unk7F0CC4AC.cpp:
 	.vmtext     start:0x7F0CC4AC end:0x7F0CC704

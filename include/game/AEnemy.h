@@ -59,7 +59,7 @@ public:
     virtual void Unk7F07C2F0() __asm__("fn_7F0BF954"); // slot 133
     virtual void Unk7F07BB8C() __asm__("fn_7F0BF9E4"); // slot 140
 
-    virtual void Unk145() = 0; // slot 145: pure
+    virtual TINT Unk145() = 0; // slot 145: pure (ASyndicateGrunt returns 0, its grunts 1/2/5)
     virtual void Unk7F0C07D8() __asm__("fn_7F0C07D8"); // slot 146
     virtual void Unk7F0BCCC0() __asm__("fn_7F0BCCC0"); // slot 147
     virtual void Unk7F0C0800() __asm__("fn_7F0C0800"); // slot 148

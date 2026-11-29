@@ -2375,3 +2375,33 @@ overlay set through `fn_7F011158`). Found:
   before `TDEFINE_CLASS` both for the static initialiser's call order and for
   the original's function order (the registration functions precede the
   constructor in the object).
+- `game/ASyndicateGruntBomber.cpp` (was `game/Unk7F0CC254.cpp`) is linked:
+  all 12 functions and the whole 0x658-byte `.rodata` match; both `OK`s pass.
+  The 0x430-byte grunt derives from `ASyndicateGrunt` (TObject at 0x28). Its
+  constructor calls the parent with `(0, 1)` and copies a word at a global
+  (`lbl_80195B7C`) into ANTCharEntity's 0x17C/0x180 (0x18C/0x190 of the grunt); the inline destructor and the three
+  registration functions are unchanged from the first draft. The two inline
+  getters return 2 and a float from that global (offsets 0x4/0x8).
+  - The unit holds several source files. All its code belongs to the **earlier**
+    file, whose `.rodata` is 0x8005EE88-0x8005F4E0: `"bad_alloc"`, TRenderName's
+    `[ERROR] %s is to long...`, the small vtable (0x8005EED8), the 179-slot big
+    vtable (0x8005EEF8), the three-slot TObject vtable (0x8005F4A0) and the
+    class name. The range must start at that file's `"bad_alloc"`, not at its
+    first vtable. The next `"bad_alloc"` at 0x8005F4E0 and its message belong
+    to a later source file with no code here; they stay original bytes. A
+    person can split the unit at 0x8005F4E0.
+  - `ASyndicateGrunt` derives from the shared `AEnemy`: its main vtable
+    `lbl_8005E500` differs from AEnemy's `lbl_8005C838` only in the 21
+    overrides listed in its header and the new slot 179 (`tools/vtdiff.py` /
+    `tools/vtdecl.py`). AEnemy already supplies the 0x10 prefix (vptr 0x24,
+    TObject 0x28) and `TUnk7F13ED24` at 0x2F0 (the shared header, not a local
+    copy); the parent adds only 0x30 bytes of padding to 0x430. `Unk145`
+    returns an int (0 in the parent, 2/1/5 in its grunts), so AEnemy's pure
+    slot 145 was changed from `void` to `TINT`, and ANTCharEntity's padding at
+    0x17C/0x180 was split into `m_iUnk17C`/`m_iUnk180`.
+  - The vtables and the two inline overrides are written without help: the
+    constructor needs the vtables, and they point at the inline functions.
+  - The parent's destructor `fn_7F0C9508` was renamed `_._15ASyndicateGrunt`
+    with `tools/rename.py` (outside this unit's ranges, so `link_unit.py` can't
+    do it). The three vtable labels were renamed from `lbl_` to their compiled
+    `_vt.` names (`_vt.21ASyndicateGruntBomber.7TObject` for the TObject one).
