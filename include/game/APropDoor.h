@@ -23,7 +23,9 @@ public:
     virtual void Unk7F08467C() = 0; // slot 43: pure in APropDoor
     virtual void Unk7F082B04() __asm__("fn_7F13FB80"); // slot 66
 
+    void Unk7F13F93C() __asm__("fn_7F13F93C");
     void Unk7F13F9B4() __asm__("fn_7F13F9B4");
+    void Unk7F13FA20() __asm__("fn_7F13FA20");
 
     TUINT8 m_aUnk170[0x1A0 - 0x170]; // 0x170..0x19F
 };

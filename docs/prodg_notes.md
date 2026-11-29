@@ -2405,3 +2405,27 @@ overlay set through `fn_7F011158`). Found:
     with `tools/rename.py` (outside this unit's ranges, so `link_unit.py` can't
     do it). The three vtable labels were renamed from `lbl_` to their compiled
     `_vt.` names (`_vt.21ASyndicateGruntBomber.7TObject` for the TObject one).
+- `game/APropDoorManual.cpp` (was `game/Unk7F140904.cpp`) is linked. It is a
+  world-prop door whose three small methods forward to APropDoor's
+  state-setting functions (`fn_7F13F9B4`, `fn_7F13F93C`, `fn_7F13FA20`). The
+  constructor calls APropDoorToggle's (`fn_7F140C20`) and overwrites the three
+  inherited vtable pointers; its inline destructor overwrites them again and
+  calls APropDoorToggle's destructor. The parent's destructor had to be renamed
+  `_._15APropDoorToggle`: with an `__asm__` name on a virtual destructor, the
+  derived destructor does not compile.
+- `include/game/APropDoorToggle.h` derives APropDoorToggle from the shared
+  `APropDoor`, because the stub's `APropDoorToggle::ms_oClass` names `APropDoor`
+  as its TClass parent. `tools/vtdiff.py lbl_8007B348 lbl_8007A940` shows only
+  slots 1, 11 and 43 changed and no new slots, so the placeholder declares only
+  those three overrides. APropDoor's shared `TUnk7F13ED24` base gives the third
+  vtable pointer at 0x154; its slot-2 override (`Unk7F0828CC`, `fn_7F13FBF4`)
+  covers both that vtable and APropDoor's slot 34. No shared header was edited.
+- GCC's first word in each 8-byte vtable slot is the this-adjustor of the base
+  object in 16.16 fixed point: 0 for the primary, `0xffe80000` (-0x18) for
+  TObject and `0xfeb00000` (-0x150) for `TUnk7F13ED24`, whose list occupies
+  0x150..0x157 and whose vtable pointer is at 0x154. The compiled secondary
+  vtable is named `_vt.15APropDoorManual.12TUnk7F13ED24`; link.json renames the
+  original label to that name.
+- The unit's `.rodata` also has TRenderName.h's unused message after
+  `"bad_alloc"` (its `""` merges with the string terminator); including that
+  header is needed for the bytes to match.

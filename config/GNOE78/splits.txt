@@ -1273,10 +1273,12 @@ game/Unk7F1401C0.cpp:
 	.ctors      start:0x7F314CB4 end:0x7F314CB8
 	.dtors      start:0x7F315598 end:0x7F31559C
 
-game/Unk7F140904.cpp:
+game/APropDoorManual.cpp:
 	.vmtext     start:0x7F140904 end:0x7F140B88
 	.ctors      start:0x7F314CB8 end:0x7F314CBC
 	.dtors      start:0x7F31559C end:0x7F3155A0
+	.rodata     start:0x8007AF88 end:0x8007B2D8
+	.bss        start:0x8012A780 end:0x8012A7B0
 
 game/Unk7F140B88.cpp:
 	.vmtext     start:0x7F140B88 end:0x7F140E5C
