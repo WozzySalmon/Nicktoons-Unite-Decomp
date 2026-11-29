@@ -13,4 +13,12 @@ class TUnk7F063540Base {
 class TUnk7F063540Result : public TUnk7F063540Base, public TObject {
 };
 
+// AProjectileWaterBomb reads a pointer to a TObject at +0x34 in the hit
+// record returned by the same search. Its own unit is still original code.
+class TUnk7F063540WaterBombResult {
+public:
+    TUINT8 m_aUnk00[0x34];
+    TObject *m_pUnk34;
+};
+
 #endif

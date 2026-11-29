@@ -1816,10 +1816,12 @@ game/Unk7F174AB4.cpp:
 	.ctors      start:0x7F314DD8 end:0x7F314DDC
 	.dtors      start:0x7F3156B8 end:0x7F3156BC
 
-game/Unk7F175460.cpp:
+game/AProjectileWaterBomb.cpp:
 	.vmtext     start:0x7F175460 end:0x7F175D88
 	.ctors      start:0x7F314DDC end:0x7F314DE0
 	.dtors      start:0x7F3156BC end:0x7F3156C0
+	.rodata     start:0x8008A988 end:0x8008AAA0
+	.bss        start:0x8012B690 end:0x8012B6C0
 
 game/Unk7F175D88.cpp:
 	.vmtext     start:0x7F175D88 end:0x7F1771B4

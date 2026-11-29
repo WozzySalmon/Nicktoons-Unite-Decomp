@@ -1,0 +1,41 @@
+#ifndef GAME_APROJECTILEWATERBOMB_H
+#define GAME_APROJECTILEWATERBOMB_H
+
+#include "game/AAnimationBreakpointParticles.h"
+#include "game/AParticle.h"
+#include "game/AProjectile.h"
+#include "game/ANTWorldEntity.h"
+#include "game/AWeaponWaterSprayImpl.h"
+#include "game/TUnk7F1E16F0.h"
+
+// A 0x70-byte projectile named by the unit's "AProjectileWaterBomb" string.
+// It derives from AProjectile, starts two water-spray particles and one
+// splash effect, and looks for something to damage as it travels. The code
+// is in src/game/AProjectileWaterBomb.cpp.
+class AProjectileWaterBomb : public AProjectile {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileWaterBomb();
+    virtual ~AProjectileWaterBomb();
+
+    virtual void Unk03(TFLOAT a_fDeltaTime);
+    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Unk06();
+    virtual void Unk07();
+
+    // Stand-ins for removed members: their literals are the two words before
+    // this class's vtable in the original's .rodata.
+    TFLOAT UnkStripped1() TSTRIPPED;
+    TFLOAT UnkStripped2() TSTRIPPED;
+
+    ANTWorldEntity *m_pUnk40;        // 0x40
+    TUnk7F22CE90 *m_pUnk44;          // 0x44: the first splash effect
+    AParticle *m_pUnk48[2];          // 0x48: the two spray particles
+    TUnk7F22CF48Obj *m_pUnk50;       // 0x50: the second splash effect
+    TUnk7F1E16F0 m_oUnk54;           // 0x54, 0x10 bytes
+    TFLOAT m_fUnk64;                 // 0x64: starts at 0, set to 2 by Unk05
+    TUINT8 m_aUnk68[8];              // 0x68
+};
+
+#endif

@@ -6276,3 +6276,32 @@ behaviour for a target and pushes a sequence near it on task 0x1B.
   - Slot 33 switches on the **first** integer argument here, though ADoodleBobBehaviour's override switches on the second; the declaration is unchanged, only the body differs.
   - Vtable offsets must be decoded with the 12-byte GCC header: 0x158/0x15C is ANTWorldEntity's slot 43 (`Unk7F08467C`), 0x170/0x174 is slot 46 (`Unk7F084690`) and 0x168/0x16C is slot 45 (`Unk7F084688`); none of these is a slot 86/90/92 call.
   - Shared headers: after the rebase, main's `AAIBehaviour.h` (which now also types slots 19 and 29) was kept and only its 0xC8 pad was replaced with the needed `ANTWorldEntity *m_pUnkC8`. We also added `ANTWorldEntity::m_pUnkA8`, `ANTWorldEntityAnimated::m_pUnkD8`/`m_pUnkDC`, a float `ANTCharEntity::m_fUnk178`, and `TUnk8019599C::m_pUnk20`/inner `m_fUnk0C`; no shared virtual signature was changed. New placeholder header: `ASandy.h` (its TClass and `ASandy::Unk7F0A95A0()`); main's `ANTWorldEntity.h` was kept on rebase because it now supplies `m_pUnkA8` itself. `TUnk80195D14.h` gained the member `Unk7F1C6710(const TVector4 &, TINT)`, which reads the `m_apPlayers` array through `this`; both helpers were changed from free functions to members without changing any code.
+- `game/AProjectileWaterBomb.cpp` (was `game/Unk7F175460.cpp`) has its real
+  source but stays NonMatching. It is an `AProjectile` (0x70 bytes) that starts
+  two spray particles and a water-splash helper, then searches for an entity to
+  hit. GetClass, the create functions, the class initialisers, the constructor,
+  destructor, Unk06, Unk07 and the static initialiser verify; Unk05 (148/141,
+  106 differ) and Unk03 (219/233, 223 differ) do not. Both differ in register
+  allocation and in the original's reload of its own 0.0f literal after calls.
+  The early-return control flow is kept (no goto); the flag test in Unk05 is
+  in split-if form, which is closest.
+- The two words before this class's vtable are produced by two TSTRIPPED
+  *member* stand-ins in `AProjectileWaterBomb.h`. They are emitted with the
+  class's vtables and only their literals survive in .rodata.
+- The byte casts were replaced with real members and C++ base conversions:
+  the collision hit's TObject pointer is `m_pUnk34` on a new
+  `TUnk7F063540WaterBombResult` added to main's `TUnk7F063540.h`; the entity is
+  reached with `&static_cast<ANTCharEntity &>(static_cast<ANTWorldEntity &>(*pObject))`
+  and the weapon's TObject with `static_cast<TObject *>(m_pUnk40)`. Main's
+  `TUnk801958E8::Unk7F063540` and `TUnk7F0649Hit` are used for the query.
+- The water-effect manager uses main's `TUnk80195D60.h`, and the 0x10 helper
+  uses main's `TUnk7F1E16F0.h`: the outer destructor is empty so the compiler
+  calls the helper's destructor (main's `_._12TUnk7F1E16F0`) with flag 2,
+  as the original does.
+- `ANTCharEntity`'s slot 84 (fn_7F07DB8C) returns a tested value, not `void`;
+  Unk03 branches on its result and the function itself returns a TINT.
+- `class_units.py` reports `dtor=inline` for this class, but fn_7F175574 is
+  before the static initialiser in the unit and is an out-of-line destructor;
+  writing it inline in the header would put it after the initialiser.
+- `tools/fncmp.py ... -v all` crashes on the 3.9.3 compiler: its object is
+  missing from the temporary directory before `Elf()` is called.
