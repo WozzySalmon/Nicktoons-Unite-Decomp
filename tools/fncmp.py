@@ -1,17 +1,24 @@
 #!/usr/bin/env python3
-"""Compile a test file with ProDG and compare one function with the original.
+"""Compile a test file with ProDG and compare function(s) with the original.
 
 Usage:
-  tools/fncmp.py SRC SYMBOL TARGET [-v VERSION|all] [-q] [-- extra ngccc flags]
+  tools/fncmp.py SRC SYMBOL TARGET [-v VERSION|all] [-q] [--pairs] [-- extra ngccc flags]
+  tools/fncmp.py SRC --all [-v VERSION] [-q] [--pairs] [-- extra ngccc flags]
+  tools/fncmp.py SRC SYM1=TGT1 [SYM2=TGT2 ...] [-v VERSION] [-q] [--pairs] [-- extra ngccc flags]
 
   SRC     C or C++ file
   SYMBOL  the function's name in the compiled object (mangled for C++)
   TARGET  the original function's name in build/GNOE78/asm (e.g. fn_7F004110);
           UNIT:NAME looks only in that unit's file, for a local name every
           unit has (game/Unk7F22E870:__static_initialization_and_destruction_0)
+  --all   compile SRC once and compare every function of its unit (auto-matching
+          exact names, link.json renames, Unk<HEX> names, and ctor/dtor);
+          prints a summary table plus diffs for differing functions (omit diffs
+          with -q)
+  SYM=TGT compile SRC once and compare each listed SYMBOL against TARGET
   -v      ProDG version folder under build/compilers/ProDG (default 3.7), or
           "all" to try every version
-  -q      print only the summary line
+  -q      print only the summary line(s)
   --pairs print each compiled name that was only checked for consistency, with
           the original name it pairs with
 
@@ -58,6 +65,7 @@ and the include paths. The compile goes through tools/prodg_cc.py like the
 build's, and SYMBOL is always emitted if the file offers it as a template
 instance, so a template function can be compared before it is renamed.
 """
+import json
 import os
 import re
 import struct
@@ -255,6 +263,9 @@ class Elf:
     def function(self, name):
         return next((s for s in self.symbols if s["name"] == name and s["type"] == 2), None)
 
+    def defined_functions(self):
+        return [s["name"] for s in self.symbols if s["type"] == 2 and s["shndx"] != 0 and s["name"]]
+
     def symbol_at(self, shndx, offset, kind=None):
         """A named symbol at that place of a section (functions first)."""
         hits = [s for s in self.symbols if s["shndx"] == shndx and s["value"] == offset and s["name"]
@@ -281,7 +292,26 @@ def describe(elf, sym, addend):
     return (sym["name"] + (f"+{addend:#x}" if addend else "")), ("local", sym["shndx"], sym["value"] + addend)
 
 
-def object_words(elf, obj, symbol):
+def disassemble_all(obj):
+    """Disassemble all executable sections of `obj` once: (section_name, offset) -> text."""
+    dump = subprocess.run(
+        [BIN / "powerpc-eabi-objdump", "-d", "-M", "gekko", obj],
+        capture_output=True, text=True, check=True,
+    ).stdout
+    texts = {}
+    sec = None
+    for line in dump.splitlines():
+        sm = re.match(r"^Disassembly of section (\S+):$", line)
+        if sm:
+            sec = sm.group(1)
+            continue
+        m = re.match(r"\s+([0-9a-f]+):\s+(?:[0-9a-f]{2} ){4}\s*(.*)", line)
+        if m and sec is not None:
+            texts[(sec, int(m.group(1), 16))] = re.sub(r"\s+", " ", m.group(2)).strip()
+    return texts
+
+
+def object_words(elf, obj, symbol, all_texts=None):
     """(word, kind, text, display target, place) for each instruction of a compiled function."""
     fn = elf.function(symbol)
     if fn is None:
@@ -289,15 +319,19 @@ def object_words(elf, obj, symbol):
     shndx, start, end = fn["shndx"], fn["value"], fn["value"] + fn["size"]
     code = elf.section_bytes(shndx)
     relocs = elf.relocs.get(shndx, {})
-    dump = subprocess.run(
-        [BIN / "powerpc-eabi-objdump", "-d", "-M", "gekko", "--disassemble=" + symbol, obj],
-        capture_output=True, text=True, check=True,
-    ).stdout
-    texts = {}
-    for line in dump.splitlines():
-        m = re.match(r"\s+([0-9a-f]+):\s+(?:[0-9a-f]{2} ){4}\s*(.*)", line)
-        if m:
-            texts[int(m.group(1), 16)] = re.sub(r"\s+", " ", m.group(2)).strip()
+    sec_name = elf.sections[shndx]["name"]
+    if all_texts is not None:
+        texts = {off: all_texts.get((sec_name, off), "") for off in range(start, end, 4)}
+    else:
+        dump = subprocess.run(
+            [BIN / "powerpc-eabi-objdump", "-d", "-M", "gekko", "--disassemble=" + symbol, obj],
+            capture_output=True, text=True, check=True,
+        ).stdout
+        texts = {}
+        for line in dump.splitlines():
+            m = re.match(r"\s+([0-9a-f]+):\s+(?:[0-9a-f]{2} ){4}\s*(.*)", line)
+            if m:
+                texts[int(m.group(1), 16)] = re.sub(r"\s+", " ", m.group(2)).strip()
     out = []
     for off in range(start, end, 4):
         word, = struct.unpack_from(">I", code, off)
@@ -414,8 +448,14 @@ def compile_src(src, version, flags, out, symbol=None):
     cc = PRODG / version
     env = dict(os.environ, SN_NGC_PATH=str(cc))
     unit = source_unit(src)
+    also_args = []
+    if isinstance(symbol, (list, tuple, set)):
+        for s in symbol:
+            also_args.extend(["--also", s])
+    elif symbol:
+        also_args.extend(["--also", symbol])
     wrapper = [sys.executable, ROOT / "tools/prodg_cc.py", *(["--unit", unit] if unit else []),
-               *(["--also", symbol] if symbol else []), "--"]
+               *also_args, "--"]
     r = subprocess.run(
         # "-fno-repo" (not a ProDG flag) drops -frepo, for a unit compiled
         # without the template repository (configure.py cflags_game_norepo).
@@ -497,6 +537,190 @@ def compare(elf, ours, theirs, verbose, target=None):
     return (UNVERIFIED if unverified else VERIFIED), diffs, unverified
 
 
+def find_unit_asm(src):
+    """Locate the build/GNOE78/asm/<unit>.s file for `src`."""
+    asm_root = ROOT / "build/GNOE78/asm"
+    unit = source_unit(src)
+    if unit:
+        p = asm_root / (unit[:-4] + ".s")
+        if p.is_file():
+            return unit[:-4], p
+    # If link.json already renamed the unit before ninja regenerated asm/, check both.
+    lj = ROOT / "link.json"
+    if lj.is_file():
+        try:
+            link = json.loads(lj.read_text())
+            for key in ("name", "unit"):
+                u = link.get(key)
+                if u:
+                    p = asm_root / (u[:-4] + ".s")
+                    if p.is_file():
+                        return u[:-4], p
+        except Exception:
+            pass
+    sys.exit(f"Could not find build/GNOE78/asm/.s for {src}")
+
+
+def run_batch_all(src, version, flags, quiet, show_pairs):
+    """Compile `src` once and compare every function in its unit's .s file."""
+    asm_unit, asm_path = find_unit_asm(src)
+    asm_text = asm_path.read_text()
+    theirs_map = functions_in_file(asm_path)
+    m = re.search(r"GetClass__C(\w+)", asm_text)
+    mangled = m.group(1) if m else None
+    renames = {}
+    lj = ROOT / "link.json"
+    if lj.is_file():
+        try:
+            renames = json.loads(lj.read_text()).get("renames", {})
+        except Exception:
+            pass
+
+    rank_of = {VERIFIED: 2, UNVERIFIED: 1, DIFFERS: 0}
+    labels = {VERIFIED: "VERIFIED", UNVERIFIED: "UNVERIFIED", DIFFERS: "differs"}
+    worst = VERIFIED
+
+    with tempfile.TemporaryDirectory() as tmp:
+        obj = Path(tmp) / f"out_{version}.o"
+        compile_src(src, version, flags, obj)
+        elf = Elf(obj)
+        all_texts = disassemble_all(obj)
+        compiled_fns = elf.defined_functions()
+        compiled_set = set(compiled_fns)
+        words_cache = {}
+
+        def get_words(sym):
+            if sym not in words_cache:
+                words_cache[sym] = object_words(elf, obj, sym, all_texts=all_texts)
+            return words_cache[sym]
+
+        matched_entries = []  # (orig_name, sym, res, diffs, unv, pairing, ours_len, theirs_len)
+        used_syms = set()
+        unresolved = []
+
+        for orig_name, theirs in theirs_map.items():
+            cands = []
+            if orig_name in compiled_set:
+                cands.append(orig_name)
+            if orig_name in renames and renames[orig_name] in compiled_set and renames[orig_name] not in cands:
+                cands.append(renames[orig_name])
+            if mangled:
+                for special in (f"__{mangled}", f"_._{mangled}"):
+                    if special in compiled_set and special not in cands:
+                        cands.append(special)
+            hm = re.fullmatch(r"fn_([0-9A-Fa-f]{8})", orig_name)
+            if hm:
+                hx = hm.group(1).upper()
+                for sym in compiled_fns:
+                    if f"UNK{hx}" in sym.upper() and sym not in cands:
+                        cands.append(sym)
+            # Evaluate candidates and pick the best match
+            best = None
+            for sym in cands:
+                ours = get_words(sym)
+                res, diffs, unv = compare(elf, ours, theirs, verbose=False, target=orig_name)
+                cand = (rank_of[res], -diffs, sym, res, diffs, unv, dict(compare.pairing), len(ours))
+                if best is None or cand[:2] > best[:2]:
+                    best = cand
+                if sym == orig_name or res == VERIFIED:
+                    break
+            if best is not None and (best[3] == VERIFIED or best[2] == orig_name or best[2] == renames.get(orig_name)):
+                _, _, sym, res, diffs, unv, pairing, olen = best
+                used_syms.add(sym)
+                matched_entries.append([orig_name, sym, res, diffs, unv, pairing, olen, len(theirs)])
+            else:
+                unresolved.append((len(matched_entries), orig_name, theirs, best))
+                matched_entries.append([orig_name, None, DIFFERS, len(theirs), 0, {}, 0, len(theirs)])
+
+        # Second pass: try matching unresolved functions against remaining compiled symbols
+        for idx, orig_name, theirs, fallback in unresolved:
+            best = fallback
+            if not orig_name.startswith(("__static", "_GLOBAL_")):
+                for sym in compiled_fns:
+                    if sym in used_syms:
+                        continue
+                    ours = get_words(sym)
+                    res, diffs, unv = compare(elf, ours, theirs, verbose=False, target=orig_name)
+                    cand = (rank_of[res], -diffs, sym, res, diffs, unv, dict(compare.pairing), len(ours))
+                    if best is None or cand[:2] > best[:2]:
+                        best = cand
+                    if res == VERIFIED:
+                        break
+            if best is not None:
+                _, _, sym, res, diffs, unv, pairing, olen = best
+                used_syms.add(sym)
+                matched_entries[idx] = [orig_name, sym, res, diffs, unv, pairing, olen, len(theirs)]
+
+        # Print summary table
+        n_ver = n_unv = n_diff = 0
+        diff_items = []
+        for orig_name, sym, res, diffs, unv, pairing, olen, tlen in matched_entries:
+            worst = max(worst, res, key=[VERIFIED, UNVERIFIED, DIFFERS].index)
+            if sym is None:
+                n_diff += 1
+                print(f"  {orig_name:<55} MISSING    (not found in compiled object)")
+                continue
+            if res == VERIFIED:
+                n_ver += 1
+            elif res == UNVERIFIED:
+                n_unv += 1
+            else:
+                n_diff += 1
+                diff_items.append((orig_name, sym))
+            as_note = f" [as {sym}]" if sym != orig_name else ""
+            unv_note = f", {unv} unverified" if unv else ""
+            print(f"  {orig_name:<55} {labels[res]:<10} {olen} vs {tlen} insns, {diffs} differ{unv_note}{as_note}")
+            if show_pairs and pairing:
+                for o_n, t_n in sorted(pairing.items()):
+                    print(f"    pair {o_n} {t_n}")
+
+        print(f"ProDG {version} summary ({asm_unit}): {n_ver}/{len(matched_entries)} VERIFIED, {n_unv} UNVERIFIED, {n_diff} differ")
+
+        if not quiet and diff_items:
+            for orig_name, sym in diff_items:
+                print(f"\n=== {orig_name} (compiled as {sym}) ===")
+                compare(elf, get_words(sym), theirs_map[orig_name], verbose=True, target=orig_name)
+
+    sys.exit(worst)
+
+
+def run_batch_pairs(src, pair_specs, version, flags, quiet, show_pairs):
+    """Compile `src` once and compare each SYM=TGT pair."""
+    pairs = []
+    for spec in pair_specs:
+        sym, _, tgt = spec.partition("=")
+        pairs.append((sym, tgt))
+    theirs_list = [target_words(tgt) for _, tgt in pairs]
+    labels = {VERIFIED: "VERIFIED", UNVERIFIED: "UNVERIFIED", DIFFERS: "differs"}
+    worst = VERIFIED
+    with tempfile.TemporaryDirectory() as tmp:
+        obj = Path(tmp) / f"out_{version}.o"
+        compile_src(src, version, flags, obj, symbol=[s for s, _ in pairs])
+        elf = Elf(obj)
+        all_texts = disassemble_all(obj)
+        diff_items = []
+        for (sym, tgt), theirs in zip(pairs, theirs_list):
+            if elf.function(sym) is None:
+                worst = DIFFERS
+                print(f"  {tgt:<55} MISSING    ({sym} not found in object)")
+                continue
+            ours = object_words(elf, obj, sym, all_texts=all_texts)
+            res, diffs, unv = compare(elf, ours, theirs, verbose=False, target=tgt.rpartition(":")[2])
+            worst = max(worst, res, key=[VERIFIED, UNVERIFIED, DIFFERS].index)
+            unv_note = f", {unv} unverified" if unv else ""
+            print(f"  {tgt:<55} {labels[res]:<10} {len(ours)} vs {len(theirs)} insns, {diffs} differ{unv_note}")
+            if show_pairs:
+                for o_n, t_n in sorted(compare.pairing.items()):
+                    print(f"    pair {o_n} {t_n}")
+            if res == DIFFERS:
+                diff_items.append((sym, tgt, ours, theirs))
+        if not quiet and diff_items:
+            for sym, tgt, ours, theirs in diff_items:
+                print(f"\n=== {tgt} (compiled as {sym}) ===")
+                compare(elf, ours, theirs, verbose=True, target=tgt.rpartition(":")[2])
+    sys.exit(worst)
+
+
 def main():
     args = sys.argv[1:]
     flags = []
@@ -513,6 +737,17 @@ def main():
     show_pairs = "--pairs" in args
     if show_pairs:
         args.remove("--pairs")
+    batch_all = "--all" in args
+    if batch_all:
+        args.remove("--all")
+        if len(args) != 1:
+            sys.exit("Usage: tools/fncmp.py SRC --all [-v VERSION] [-q] [--pairs] [-- extra flags]")
+        run_batch_all(args[0], version, flags, quiet, show_pairs)
+        return
+    if len(args) >= 2 and all("=" in a for a in args[1:]):
+        run_batch_pairs(args[0], args[1:], version, flags, quiet, show_pairs)
+        return
+
     src, symbol, target = args
     versions = sorted(p.name for p in PRODG.iterdir()) if version == "all" else [version]
     theirs = target_words(target)

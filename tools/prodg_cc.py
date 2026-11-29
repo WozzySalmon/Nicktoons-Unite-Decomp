@@ -30,6 +30,7 @@ import fcntl
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 from pathlib import Path
@@ -37,6 +38,41 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 NM = ROOT / "build/binutils/powerpc-eabi-nm"
 CONFIG = ROOT / "config/GNOE78"
+COMPILE_TIMEOUT = int(os.environ.get("PRODG_CC_TIMEOUT", "90"))
+COMPILE_RETRIES = int(os.environ.get("PRODG_CC_RETRIES", "3"))
+
+
+def run_compiler(cmd, obj, rpo):
+    """Run the compiler in its own process group with a timeout and retries.
+
+    wibo/ProDG occasionally hangs in futex_wait (or inside a child ngcas/cc1plus
+    process), which would otherwise hold the .rpo lock indefinitely.
+    """
+    saved_rpo = rpo.read_bytes() if rpo.exists() else None
+    for attempt in range(1, COMPILE_RETRIES + 1):
+        p = subprocess.Popen(cmd, start_new_session=True)
+        try:
+            rc = p.wait(timeout=COMPILE_TIMEOUT)
+            return rc
+        except subprocess.TimeoutExpired:
+            try:
+                os.killpg(p.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            p.wait()
+            if obj.exists():
+                obj.unlink(missing_ok=True)
+            if saved_rpo is None:
+                rpo.unlink(missing_ok=True)
+            else:
+                rpo.write_bytes(saved_rpo)
+            print(
+                f"prodg_cc: compiler timed out after {COMPILE_TIMEOUT}s "
+                f"(attempt {attempt}/{COMPILE_RETRIES})",
+                file=sys.stderr,
+                flush=True,
+            )
+    sys.exit(f"prodg_cc: compiler timed out after {COMPILE_RETRIES} attempts")
 
 
 def unit_ranges(unit):
@@ -90,14 +126,14 @@ def main():
             rpo.unlink()
         try:
             for _ in range(20):
-                r = subprocess.run(cmd)
-                if r.returncode:
-                    sys.exit(r.returncode)
+                rc = run_compiler(cmd, obj, rpo)
+                if rc:
+                    sys.exit(rc)
                 if not rpo.exists():
                     break
                 lines = rpo.read_text().splitlines()
                 if only is None:
-                    out = subprocess.run([NM, obj], capture_output=True, text=True, check=True).stdout
+                    out = subprocess.run([NM, obj], capture_output=True, text=True, check=True, timeout=30).stdout
                     wanted = {l.split()[-1] for l in out.splitlines() if l.split()[:1] == ["U"]}
                 else:
                     wanted = only
