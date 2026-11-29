@@ -1,0 +1,26 @@
+#ifndef GAME_AACTORSAM_H
+#define GAME_AACTORSAM_H
+
+#include "game/AActorTokenMiniGame.h"
+
+// One of the actors of the mini-games (0x4c0 bytes). Its main vtable is
+// lbl_80090CB0, which differs from AActorTokenMiniGame's in three slots:
+// the destructor and two inline functions. The code is in
+// src/game/AActorSam.cpp.
+class AActorSam : public AActorTokenMiniGame {
+    TDECLARE_CLASS();
+
+public:
+    AActorSam();
+    virtual ~AActorSam();
+
+    virtual void Unk7F1A1C0C() __asm__("fn_7F1A1030"); // copies m_fUnk28C to m_fUnk288
+    virtual TINT Unk7F1A228C() __asm__("fn_7F1A1028"); // returns 0x1c
+};
+
+// Inline: the original emits these after the static initialiser.
+inline AActorSam::~AActorSam() {}
+inline TINT AActorSam::Unk7F1A228C() { return 0x1c; }
+inline void AActorSam::Unk7F1A1C0C() { m_fUnk288 = m_fUnk28C; }
+
+#endif

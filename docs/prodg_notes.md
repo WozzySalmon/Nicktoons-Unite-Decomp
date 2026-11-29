@@ -2496,3 +2496,32 @@ overlay set through `fn_7F011158`). Found:
   the same `""` from an inline member function (the class that had it is
   unknown). The vtable has GCC's trailing zero slot and the TClass arguments
   are 0x10000/16.
+- `game/AActorSam.cpp` (was `game/Unk7F1A0E30.cpp`) is linked and Matching:
+  both DOL checks pass and `tools/check_link.py` reports 0 missing names.
+  It is a 0x4C0-byte mini-game actor with three vtable pointers (0x14, 0x18,
+  0x154) and a pooled name "actor_sam". Its only own logic is the
+  constructor, the destructor and two inline virtual slots (one copies the
+  float at 0x28C to 0x288, one returns 0x1C).
+- `AActorTokenMiniGame` derives from `AWorldPropAnimated`, its TClass parent
+  (the stub's `&AWorldPropAnimated::ms_oClass`). `tools/vtdiff.py lbl_800914F8`
+  against that class's `lbl_8007A1A8` shows only eight differing slots
+  (including the destructor) and thirteen new ones, 84-96; the shared class's
+  0x170 bytes already include `ANTWorldEntityAnimated` and `TUnk7F13ED24` at
+  0x150, so no other base or pad is needed. The declarations come from
+  `tools/vtdecl.py`; slot 96 has a `TINT` return type from AActorSam's inline
+  override. Naming slot 34's override `Unk7F0828CC` after the shared header
+  also overrides `TUnk7F13ED24`'s slot 2; with that declaration ProDG emits
+  the secondary vtable's `-0x150` adjustment itself, so the earlier two-byte
+  difference at 0x80090CA0 disappeared (a flat placeholder base made GCC emit
+  zero there, and `ngcld` overwrote dtk's fixup).
+- The primary vtable has 97 pairs; declaring a 97th named virtual slot adds an
+  extra pair (0x318 bytes instead of 0x310). The linker emits the last zero pair
+  itself, so only the 96 slots numbered 1..96 in the shared headers are
+  declared. `TRenderName.h` (not `TSkeleton.h`) gives the `[ERROR]` string at
+  0x80090C50, four bytes later than TSkeleton's; that shifts the three vtables
+  to their retail offsets.
+- ProDG cannot call a destructor declared with an `__asm__` name
+  (`~T() __asm__("fn_...")` gives "no matching function for call to `__dt(int&)`"),
+  so `fn_7F1A157C` was renamed with `tools/rename.py` to
+  `_._19AActorTokenMiniGame`. `link_unit.py` refuses that rename because the
+  function lies outside this unit's ranges.
