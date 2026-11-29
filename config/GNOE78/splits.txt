@@ -1702,10 +1702,12 @@ game/Unk7F15E5FC.cpp:
 	.ctors      start:0x7F314D94 end:0x7F314D98
 	.dtors      start:0x7F315678 end:0x7F31567C
 
-game/Unk7F15FB5C.cpp:
+game/AHardDeathZone.cpp:
 	.vmtext     start:0x7F15FB5C end:0x7F1603D4
 	.ctors      start:0x7F314D98 end:0x7F314D9C
 	.dtors      start:0x7F31567C end:0x7F315680
+	.rodata     start:0x800872E8 end:0x800875F8
+	.bss        start:0x8012B270 end:0x8012B2A0
 
 game/ARespawnPoint.cpp:
 	.vmtext     start:0x7F1603D4 end:0x7F1605DC

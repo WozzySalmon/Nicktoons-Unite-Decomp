@@ -107,6 +107,18 @@ public:
     // this one, AParticleAffector::Create GetString8).
     operator const TString8 *() const { return m_pPtr ? &m_pPtr->m_oString : &ms_sEmpty; }
 
+    // OpenBarnyard's overload. AHardDeathZone's name comparison assigns a
+    // pooled-string pointer through it.
+    TPString8 &operator=(TPooledString8 *a_pString)
+    {
+        if (m_pPtr != a_pString) {
+            Decrement();
+            m_pPtr = a_pString;
+            Increment();
+        }
+        return *this;
+    }
+
     TPString8 &operator=(const TPString8 &a_rOther)
     {
         // The other pointer is read first (TPString8Static::DeinitialiseStatic).

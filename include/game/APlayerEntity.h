@@ -86,7 +86,9 @@ public:
     TINT m_iUnk2F8;                // 0x2F8
     TUINT8 m_aUnk2FC[0x1C];        // 0x2FC..0x317
     TINT m_pUnk318;                // 0x318: the player index used for respawns
-    TUINT8 m_aUnk31C[0x44C - 0x31C]; // 0x31C..0x44B
+    TUINT8 m_aUnk31C[0x528 - 0x31C]; // 0x31C..0x527
+    TUINT32 m_uiFlags528;          // 0x528: set by AHardDeathZone
+    TUINT8 m_aUnk52C[0x540 - 0x52C]; // 0x52C..0x53F
     TUnk7F0AEAF8 *m_pUnk44C;       // 0x44C: ADannyBehaviour's slot 25
 };
 

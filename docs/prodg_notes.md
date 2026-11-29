@@ -5882,3 +5882,30 @@ behaviour for a target and pushes a sequence near it on task 0x1B.
   - Built against main's shared headers: `ANTWorldEntity.h` (slots 28 and 61 already have the signatures this unit needs), `ANTCharEntity.h`, `TRef.h` and `TUnk80195D88.h` are unchanged by this unit. `AModelInstance.h` gained `Unk7F05D180` (fn_7F05D180 reads no arguments beyond this). `fn_7F1A40E8` is renamed to the compiled `Unk7F084724__15AFlyingDutchmanR8TVector4` via `link.json`/`tools/rename.py`, and no own function has an `__asm__` label. The four zero bytes after `bad_alloc` come from the TSTRIPPED `UnkStripped2()` returning `""`; the `-1.0f` after `L6_CS2` comes from `UnkStripped()`.
   - What main's `TRef.h` would need for these functions to verify (not worked around here): after `DecRefCount() == 0` the original reloads the pointer from the local and null-checks it again before `Delete`; after storing null it emits a dead `IncRefCount()` check on that value. The original's `Delete` call loads the vtable from `object+0xB8`, sets `li r4,3`, reads `lha r3,8(vt)` and `lwz r0,12(vt)`, then calls `add r3,object,r3` — the unadjusted object pointer. main's secondary `AModelInstanceVTable` at +0xB8 makes GCC emit `addi r0,r11,0xB8` and `add r3,r0,r3`.
   - Slot 61 additionally differs in its first branch: the original copies slot 29's result with direct r1-relative loads (`lwz r9,8(r1)`, `lwz r11,12(r1)`, `lwz r10,16(r1)`, `lwz r0,20(r1)`) and stores words 0 and 3 before a shared tail stores words 1 and 2; this compiler reuses the dead vtable register as a base pointer. Tried without effect: named/`TVector4` temporary, early return vs if/else, pointer local, field-by-field assignment, `Set`, cast copy, by-value/reference helpers for the slot-29 call, and inner scopes for the counted pointer.
+- `game/AHardDeathZone.cpp` (was `game/Unk7F15FB5C.cpp`, renamed by
+  `link_unit.py`) has its real source but stays NonMatching: the slot-32 body
+  `Unk7F0836B8__14AHardDeathZoneR7TObjectP8TVector4` (145 vs 148, 142 differ)
+  and `Unk7F160038__14AHardDeathZone` (160 vs 160, 136 differ) do not match.
+  The destructor's single unchecked target remains; everything else verifies.
+  AHardDeathZone is a runtime ADeathZone (TClass version 0x10000, size 0x1E0,
+  alignment 16) with a list of caught players at 0x1C0, a state at 0x1C8 and a
+  timer at 0x1D0.
+- ADeathZone derives from ANTWorldEntity: its main vtable lbl_80087060 has only
+  seven differences from lbl_80054DD8 (slots 1, 11, 12, 14, 32, 34, 35),
+  against 16 from ANTWorldEntityAnimated and 30+ from ANTCharEntity/AEnemy.
+  `include/game/ADeathZone.h` declares only those slots, using main's current
+  argument lists (slot 14 `const TVector4 &`, slot 32 `TObject &, TVector4 *`).
+  The entity reached through slot 32's TObject reference is a
+  `static_cast<APlayerEntity *>(&static_cast<ANTWorldEntity &>(a_rObject))`;
+  no byte arithmetic is used.
+- Main already declares `m_iUnk24` at 0x24 and `TPString8 m_strUnkB4` at 0xB4;
+  the unit uses those. Added `m_uiFlags528` at 0x528 in APlayerEntity.h, the
+  only member main lacks at an offset this code reads. TPString8 gained
+  `operator=(TPooledString8 *)` as in OpenBarnyard: fn_7F15FC88's name loop
+  assigns a pooled pointer and increments its refcount in that order.
+- All own-unit functions are declared by mangled C++ names (no `__asm__` labels)
+  and renamed in config/GNOE78/symbols.txt via link.json. The ADeathZone parent
+  destructor keeps its fn_ name: renaming it makes the stub object define the
+  same symbol twice.
+- `#pragma interface` in include/game/TUnk7F1E4F50.h is pre-existing on main;
+  this unit did not add it.
