@@ -2,9 +2,9 @@
 // AAnimationBreakpointSound (include/game/AAnimationBreakpointSound.h).
 
 #include <new>
+#include "game/AAnimationBreakpointSound.h"
 #include "toshi/TStringManager.h"
 #include "game/AAnimatableObject.h"
-#include "game/AAnimationBreakpointSound.h"
 #include "game/ASoundManager.h"
 
 // The pooled string "Sound" (a TPString8Initialiser table fills it in).
@@ -51,12 +51,12 @@ void AAnimationBreakpointSound::Execute(AAnimatableObject *a_pObject, TFLOAT a_f
 {
     AModelInstance *pModel;
     {
-        TRef<AModelInstance> oModel(a_pObject->GetModelInstance());
+        TRef<AModelInstance> oModel = a_pObject->GetModelRef();
         pModel = oModel.Get();
     }
     if (pModel) {
         TMatrix44 oMatrix;
         pModel->Unk7F05BDBC(oMatrix);
-        ASoundManager::ms_pSingleton->Unk7F03CE84(m_iSoundId, *(const TVector3 *)&oMatrix.m_f41, 7.0f);
+        ASoundManager::ms_pSingleton->Unk7F03CE84(m_iSoundId, *(const TVector3 *)&oMatrix.m_f41, 2500.0f);
     }
 }

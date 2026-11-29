@@ -1211,22 +1211,23 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   - The constructor's three zero stores match only in the order
     0x34, 0x38, 0x3c. Slot 8 (`Unk08`) must be defined before the empty
     `OnDestroy` (slot 7), or the two swap places in the code.
-- `game/AAnimationBreakpointSound.cpp` (was `game/Unk7F0269A4.cpp`) has its real
-  source but stays NonMatching: `fn_7F026C48` (`Execute`) generates 52 instead
-  of 58 instructions. Every other function, including the static initialiser,
-  matches. `AAnimationBreakpointSound` (0xC bytes, parent
+- `game/AAnimationBreakpointSound.cpp` (was `game/Unk7F0269A4.cpp`) is
+  linked. `AAnimationBreakpointSound` (0xC bytes, parent
   `AAnimationBreakpoint`) stores a sound ID at 0x8. `Create` reads the pooled
   string "Sound"; the second virtual (`fn_7F026B00`) uppercases it with
   `TString8::MakeUpper`, pools it and looks it up with
   `ASoundManager::FindSound`; `fn_7F026C10` sets both the time and the ID;
-  `Execute` takes a counted model-instance pointer from
-  `AAnimatableObject+0x3C`, gets a world matrix from it and plays the ID at
-  7.0f volume. The counted pointer's `Delete()` is virtual through a vtable at
-  object+0xB8 (like `AAnimatableObject`'s own destructor), so a placeholder
-  `TRef`/`AModelInstance` pair reproduces the copy/release code. The remaining
-  difference is GCC's register allocation (`stmw r29` vs `stmw r28`) and a dead
-  `Increment()` block after the release that the original emits but this
-  source does not.
+  `Execute` copies the object's counted model pointer, gets a world matrix
+  from it and plays the ID with 2500.0f (not 7.0f: fncmp's `$$` on the
+  constant showed the bytes). Found there:
+  - The model pointer is copied from the object's `TRef` (`GetModelRef()`,
+    the copy constructor): it reads the pointer after storing the null.
+    Constructing the TRef from the raw pointer (`GetModelInstance()`) loads
+    it first (14 instructions differ).
+  - The empty string right after "bad_alloc" (a stripped inline returning
+    `""`, as AActorGary's) only lands before TRenderName.h's "[ERROR] ..."
+    string when the class's header is the first include: GCC writes an
+    inline function's strings when it parses the function.
 - `toshi/TGUIDisplayContext.cpp` (was `game/Unk7F261408.cpp`) is linked. The
   abstract display context (0x210 bytes, 27 virtual slots) owns a stack of 32
   integer clip rectangles at 0x4 and two times at 0x208/0x20C. PushClip,

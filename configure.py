@@ -405,7 +405,7 @@ config.libs = [
             Object(Matching, "game/Unk7F299EC0.cpp"),
             Object(NonMatching, "game/Unk7F29A52C.cpp"),
             Object(Matching, "game/AGUIRenderObject.cpp"),
-            Object(NonMatching, "game/AAnimationBreakpointSound.cpp"),
+            Object(Matching, "game/AAnimationBreakpointSound.cpp"),
             Object(Matching, "game/ANTWorldGameState.cpp"),
             Object(Matching, "game/AWeaponGhostPhaseable.cpp"),
             Object(Matching, "game/ASSeqFade.cpp"),

@@ -22,6 +22,13 @@ public:
     virtual TBOOL Unk7F026C10(TFLOAT a_fTime, TINT a_iSound) __asm__("fn_7F026C10");
 
     TINT m_iSoundId; // 0x8
+
+    // Stand-in for the empty string the original's .rodata keeps right
+    // after "bad_alloc"; the function that used it was removed by the
+    // linker (as AActorGary's UnkStripped).
+    const TCHAR *UnkStripped() TSTRIPPED;
 };
+
+inline const TCHAR *AAnimationBreakpointSound::UnkStripped() { return ""; }
 
 #endif
