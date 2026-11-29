@@ -25,10 +25,10 @@ AMusicTrigger::~AMusicTrigger() {}
 void AMusicTrigger::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
     TINT iMusic;
-    a_pProperties->Unk7F069E58(&iMusic, "Music");
+    a_pProperties->Unk7F069E58(iMusic, "Music");
     m_iUnk100 = iMusic;
-    TINT iPlayImmediately = 0;
-    a_pProperties->Unk7F069CC4(&iPlayImmediately, "PlayImmediately");
+    TBOOL bPlayImmediately = TFALSE;
+    a_pProperties->Unk7F069CC4(bPlayImmediately, "PlayImmediately");
     APropTrigger::Unk7F0828CC(a_pProperties);
 }
 

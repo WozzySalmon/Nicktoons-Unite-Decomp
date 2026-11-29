@@ -9,10 +9,10 @@
 class TUnk7F069E78 {
 public:
     TBOOL Unk7F069E78(TFLOAT &a_rValue, const char *a_pName) const __asm__("fn_7F069E78");
-    // Both write a TINT at the address in the first argument: AMusicTrigger
-    // reads "Music" and "PlayImmediately" with them.
-    TBOOL Unk7F069E58(TINT *a_pValue, const char *a_szName) const __asm__("fn_7F069E58");
-    TBOOL Unk7F069CC4(TINT *a_pValue, const char *a_szName) const __asm__("fn_7F069CC4");
+    // Each writes the value of the property a_pName to a_rValue (an int and
+    // a flag: AMusicTrigger reads "Music" and "PlayImmediately" with them).
+    TBOOL Unk7F069E58(TINT &a_rValue, const char *a_pName) const __asm__("fn_7F069E58");
+    TBOOL Unk7F069CC4(TBOOL &a_rValue, const char *a_pName) const __asm__("fn_7F069CC4");
 };
 
 #endif
