@@ -1834,10 +1834,12 @@ game/Unk7F175D88.cpp:
 	.ctors      start:0x7F314DE0 end:0x7F314DE4
 	.dtors      start:0x7F3156C0 end:0x7F3156C4
 
-game/Unk7F1771B4.cpp:
+game/AProjectileAirBlast.cpp:
 	.vmtext     start:0x7F1771B4 end:0x7F17845C
 	.ctors      start:0x7F314DE4 end:0x7F314DE8
 	.dtors      start:0x7F3156C4 end:0x7F3156C8
+	.rodata     start:0x8008ABE0 end:0x8008AD08
+	.bss        start:0x8012B6F0 end:0x8012B720
 
 game/Unk7F17845C.cpp:
 	.vmtext     start:0x7F17845C end:0x7F17985C

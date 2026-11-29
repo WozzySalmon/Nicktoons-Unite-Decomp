@@ -35,6 +35,8 @@ public:
     // Returns the start and the end of the named animation.
     TFLOAT Unk7F020F20(const TPString8 &a_rcName) __asm__("fn_7F020F20");
     TFLOAT Unk7F020F98(const TPString8 &a_rcName) __asm__("fn_7F020F98");
+    void Unk7F0210AC() __asm__("fn_7F0210AC");
+    TFLOAT Unk7F024674() const __asm__("fn_7F024674");
     AModelInstance *GetModelInstance() { return m_refModelInstance.Get(); }
     TRef<AModelInstance> GetModelRef() const { return m_refModelInstance; }
 

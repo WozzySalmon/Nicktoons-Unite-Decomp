@@ -49,6 +49,7 @@ public:
     // Writes the model's transform into the argument; the vortex's helper
     // calls it with just the model, leaving the caller's r4 in place.
     void Unk7F05BF24() __asm__("fn_7F05BF24");
+    void Unk7F05BFBC(TVector4 &a_rOut) __asm__("fn_7F05BFBC");
     // Sets the model's transform from a matrix (AProjectileGhostRageVortex).
     // Finds a bone by name (its index, or -1).
     TINT Unk7F05C16C(const TString8 &a_rName) __asm__("fn_7F05C16C");
