@@ -27,17 +27,17 @@ struct TUnk30 {
 };
 
 void Unk7F2BA4B0(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix) __asm__("fn_7F2BA4B0");
-void fn_8003E4B8(const TUnk30 *a_pMatrix, TINT a_iType) __asm__("fn_8003E4B8");
-void fn_8003972C() __asm__("fn_8003972C");
-void fn_80038EA4(TINT a_iUnk0, TINT a_iUnk1) __asm__("fn_80038EA4");
-void fn_80039764(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4) __asm__("fn_80039764");
-void fn_8003BE80(TINT a_iUnk) __asm__("fn_8003BE80");
-void fn_8003A21C(TINT a_iUnk) __asm__("fn_8003A21C");
-void fn_8003DAD4(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_8003DAD4");
-void fn_8003D640(TINT a_iUnk0, TINT a_iUnk1) __asm__("fn_8003D640");
-void fn_8003BEBC(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5, TINT a_iUnk6)
+void Unk8003E4B8(const TUnk30 *a_pMatrix, TINT a_iType) __asm__("fn_8003E4B8");
+void Unk8003972C() __asm__("fn_8003972C");
+void Unk80038EA4(TINT a_iUnk0, TINT a_iUnk1) __asm__("fn_80038EA4");
+void Unk80039764(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4) __asm__("fn_80039764");
+void Unk8003BE80(TINT a_iUnk) __asm__("fn_8003BE80");
+void Unk8003A21C(TINT a_iUnk) __asm__("fn_8003A21C");
+void Unk8003DAD4(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_8003DAD4");
+void Unk8003D640(TINT a_iUnk0, TINT a_iUnk1) __asm__("fn_8003D640");
+void Unk8003BEBC(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5, TINT a_iUnk6)
     __asm__("fn_8003BEBC");
-void fn_8003AD0C(TINT a_iUnk) __asm__("fn_8003AD0C");
-void fn_8003AAEC(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_8003AAEC");
+void Unk8003AD0C(TINT a_iUnk) __asm__("fn_8003AD0C");
+void Unk8003AAEC(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_8003AAEC");
 
 #endif
