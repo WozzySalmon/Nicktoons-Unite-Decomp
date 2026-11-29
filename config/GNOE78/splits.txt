@@ -1950,10 +1950,12 @@ game/Unk7F19EB88.cpp:
 	.ctors      start:0x7F314EA4 end:0x7F314EA8
 	.dtors      start:0x7F315784 end:0x7F315788
 
-game/Unk7F19FD18.cpp:
+game/AActorGary.cpp:
 	.vmtext     start:0x7F19FD18 end:0x7F19FF80
 	.ctors      start:0x7F314EA8 end:0x7F314EAC
 	.dtors      start:0x7F315788 end:0x7F31578C
+	.rodata     start:0x8008FAC0 end:0x8008FDA0
+	.bss        start:0x8012C1B0 end:0x8012C1E0
 
 game/Unk7F19FF80.cpp:
 	.vmtext     start:0x7F19FF80 end:0x7F1A01E8

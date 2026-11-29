@@ -2964,3 +2964,14 @@ overlay set through `fn_7F011158`). Found:
   as a member function and lets GCC store the vtable; its second function
   is its destructor. Both now differ from the original only in the
   vtable's contents (that unit stays NonMatching).
+- `game/AActorGary.cpp` (was `game/Unk7F19FD18.cpp`) is linked: the Gary
+  actor, a 0x150-byte `ANTWorldEntityAnimated` with no data of its own. Its
+  constructor creates the pooled name `"SS_gary"`, passes it to
+  `fn_7F08494C`, and calls slot 18 with 1, as `AActorCarl` does. The destructor
+  is defined out of line before the static initialiser so the two vtables
+  hold its address. Both vtables were renamed to `_vt.10AActorGary` and
+  `_vt.10AActorGary.7TObject`.
+  - The original's `.rodata` has an empty string between `"bad_alloc"` and
+    `"SS_gary"`, from a function the linker removed. A `TSTRIPPED` stand-in
+    emits it; without it the name string lands six bytes early and the OK
+    check fails (the same gap as in `AActorCarl`).
