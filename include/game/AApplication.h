@@ -252,7 +252,10 @@ public:
     TBOOL Init() __asm__("fn_7F055C88");                     // fn_7F055C88
     TBOOL Unk55CD0() __asm__("fn_7F055CD0");                 // fn_7F055CD0
     void Shutdown() __asm__("fn_7F055FC8");                  // fn_7F055FC8
-    TINT m_unk00[0x5C / 4];
+    static TUnk7F055728 *ms_pSingleton __asm__("lbl_80195858");
+    TINT m_unk00[0x14 / 4];
+    TFLOAT m_fUnk14; // 0x14: the far fog distance (game/ASysShaderHAL.cpp)
+    TINT m_unk18[(0x5C - 0x18) / 4];
     virtual ~TUnk7F055728();
 };
 

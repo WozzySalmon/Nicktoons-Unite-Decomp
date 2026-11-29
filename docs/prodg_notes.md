@@ -6822,3 +6822,29 @@ semantics and calls but ProDG's register allocation/store ordering differs.
   `m_fUnk128` keep their offsets. The empty string
   after "bad_alloc" is a TSTRIPPED `UnkStripped()` on the class, as in
   AActorGary.h.
+- `game/ASysShaderHAL.cpp` (was `game/Unk7F047534.cpp`) has its real source but
+  stays NonMatching: four functions differ (`Render__13ASysShaderHALPv`,
+  `StartFlush__13ASysShaderHAL`, `SetOrderTable__15ASysMaterialHALP11TOrderTable`,
+  `PreRender__15ASysMaterialHAL`), so it is linked from the original bytes. It
+  is the GameCube sys shader, material and mesh (OpenBarnyard's three HAL
+  classes): four priority-list order tables in the shader (0x14 bytes each),
+  a registered order table in the material (0x70), and a mesh that adds a
+  render packet.
+- ProDG folds consecutive texture blend-mode values in `PreRender` into range
+  tests when they are written as `||` or a `switch`; the original compares
+  them one by one. A nested `if`/`else if` chain with a `TBOOL` keeps the
+  comparison chain but adds four instructions, so the function stays
+  NonMatching now that `goto` is not used.
+- `StartFlush`'s float constants had to be emitted in the original order
+  (1.0 before 255.0) by declaring the 1.0 local just before the fog-colour
+  conversion.
+- `dolphin/gx.h` is the SDK header and is left untouched; `game/ASysShaderHALGX.h`
+  renames its address-named GX declarations to `Unk...` while including it
+  (and undefines those macros afterwards), so each GX function has one
+  declaration and this unit's source uses no `fn_` C++ names. The extra GX
+  entries the SDK header lacks are declared there directly. The halfword
+  FIFO stores cast the address of the SDK's existing data member; no
+  `volatile` is written in this unit.
+- All of this unit's own functions are declared under their mangled names and
+  renamed in `config/GNOE78/symbols.txt`; labels are only on functions in
+  other units.

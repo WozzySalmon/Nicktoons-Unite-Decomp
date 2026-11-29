@@ -356,10 +356,12 @@ game/ASysShader.cpp:
 	.bss        start:0x800E8FE0 end:0x800E9070
 	.sdata      start:0x801957A0 end:0x801957A4 align:4
 
-game/Unk7F047534.cpp:
+game/ASysShaderHAL.cpp:
 	.vmtext     start:0x7F047534 end:0x7F0484D0
 	.ctors      start:0x7F3149F0 end:0x7F3149F4
 	.dtors      start:0x7F3152E0 end:0x7F3152E4
+	.rodata     start:0x8004C4E0 end:0x8004C700
+	.bss        start:0x800E9070 end:0x800E9100
 
 game/ASkinShader.cpp:
 	.vmtext     start:0x7F0484D0 end:0x7F0489D4

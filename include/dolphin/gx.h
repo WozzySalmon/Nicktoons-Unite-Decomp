@@ -53,4 +53,17 @@ void Unk8003E07C(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_8003E07C"
 void Unk8003E0B0(TINT a_iUnk) __asm__("fn_8003E0B0");
 void Unk8003E558(TINT a_iUnk) __asm__("fn_8003E558");
 
+void Unk80039F48(TINT a_iUnk0, const void *a_pUnk1, TINT a_iUnk2) __asm__("fn_80039F48");
+void Unk8003DEAC(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_8003DEAC");
+void Unk8003E1E4(TINT a_iUnk0, TINT a_iUnk1) __asm__("fn_8003E1E4");
+
+// The fog call (both of the original's callers pass r3, f1-f4 and the
+// address of a 4-byte copy in r4): GX's GXSetFog(type, startz, endz, nearz,
+// farz, colour), with the colour struct passed by value.
+struct GXColor {
+    TUINT8 r, g, b, a;
+};
+void Unk8003DC98(TINT a_iType, TFLOAT a_fStartZ, TFLOAT a_fEndZ, TFLOAT a_fNearZ, TFLOAT a_fFarZ, GXColor a_oColour)
+    __asm__("fn_8003DC98");
+
 #endif
