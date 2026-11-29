@@ -2459,9 +2459,15 @@ game/AShieldCrockerValve.cpp:
 	.bss        start:0x8012D1E4 end:0x8012D214
 
 game/Unk7F1F34B4.cpp:
-	.vmtext     start:0x7F1F34B4 end:0x7F1F399C
+	.vmtext     start:0x7F1F34B4 end:0x7F1F3524
+	.rodata     start:0x8009F170 end:0x8009F1D0
+
+game/AShieldCalamitous.cpp:
+	.vmtext     start:0x7F1F3524 end:0x7F1F399C
 	.ctors      start:0x7F314FC8 end:0x7F314FCC
 	.dtors      start:0x7F31587C end:0x7F315880
+	.rodata     start:0x8009F1D0 end:0x8009F528
+	.bss        start:0x8012D214 end:0x8012D244
 
 game/AShieldCalamitousCrocker.cpp:
 	.vmtext     start:0x7F1F399C end:0x7F1F3E1C

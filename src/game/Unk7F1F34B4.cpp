@@ -1,21 +1,28 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class AShieldCalamitous: the TClass object, GetClass, the functions
-// the TClass is built from (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F1F34B4-0x7F1F3524: TUnk7F1F34B4, the "fx_ttshieldimpact" effect
+// (include/game/TUnk7F1F34B4.h) that AShieldCalamitous creates. A source
+// file of its own: its "bad_alloc", string, constant and vtable come before
+// the next file's "bad_alloc" in .rodata (as game/Unk7F1F31EC.cpp before
+// AShieldCrockerValve).
 #include <new>
-#include "toshi/TObject.h"
+#include "game/TUnk7F1F34B4.h"
 
-class AShield {
-public:
-    static TClass ms_oClass;
-};
+// Stripped by the original linker; defined here, before the destructor, its
+// string and 1.0f come before the vtable.
+TUnk7F1F34B4::TUnk7F1F34B4()
+    : TUnk7F1ED53C(TString8("fx_ttshieldimpact"), 1.0f)
+{
+}
 
-class AShieldCalamitous {
-    TDECLARE_CLASS();
+TUnk7F1F34B4::~TUnk7F1F34B4()
+{
+}
 
-    TUINT8 m_aUnk[0x1bc];
-};
+void TUnk7F1F34B4::Unk7F1ED9E0(const TVector4 &a_rPosition, TVector4 *a_pUnk, void *a_pUnk2)
+{
+    TUnk7F1ED53C::Unk7F1ED9E0(a_rPosition, a_pUnk, a_pUnk2);
+}
 
-TDEFINE_CLASS_NORUNTIME(AShieldCalamitous, AShield, 0x10000, 1);
+void TUnk7F1F34B4::Unk7F1EDCD8()
+{
+    TUnk7F1ED53C::Unk7F1EDCD8();
+}
