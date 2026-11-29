@@ -150,7 +150,7 @@ void AEntityAnimUnitTest::Unk7F082B5C(TFLOAT a_fDeltaTime)
     m_pUnk20->m_vUnk10 = oResult;
 }
 
-TVector4 AEntityAnimUnitTest::Unk7F084834(const TVector4 &a_rVec, ANTWorldEntity *a_pUnk)
+TVector4 AEntityAnimUnitTest::Unk7F084834(const TVector4 &a_rVec, AMotorComponent *a_pMotor)
 {
     TFLOAT fOne = 1.0f;
     TFLOAT fZero = 0.0f;

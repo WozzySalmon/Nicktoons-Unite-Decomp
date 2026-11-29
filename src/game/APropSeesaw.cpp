@@ -194,13 +194,13 @@ void APropSeesaw::Unk7F082B5C(TFLOAT a_fDeltaTime)
         pAnim->Unk7F024680(m_fUnk174 * m_fUnk178);
 }
 
-TVector4 APropSeesaw::Unk7F084834(const TVector4 &a_rcVec, ANTWorldEntity *a_pEntity)
+TVector4 APropSeesaw::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
     TVector4 oResult;
     if (!(a_rcVec.y > 0.0f)) {
         oResult.Set(0.0f, 0.0f, 0.0f, 1.0f);
     } else {
-        AMotorComponent *pComponent = (AMotorComponent *)a_pEntity;
+        AMotorComponent *pComponent = a_pMotor;
         ANTWorldEntity *pEntity = (ANTWorldEntity *)pComponent->m_pUnk0C;
         TMatrix44 oMatrix = Unk7F083F24();
         TMatrix44 oInverse;

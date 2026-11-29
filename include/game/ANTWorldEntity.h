@@ -113,7 +113,9 @@ public:
     virtual TINT Unk7F084648() __asm__("fn_7F084648"); // slot 30: AAvoidanceBarrier's override returns 0
     // Slot 31: returns a vector by value (r3); the base returns a constant
     // one, ANTCharEntity's override reads a_rcVec (r5).
-    virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, ANTWorldEntity *a_pEntity) __asm__("fn_7F084834"); // slot 31
+    // The second argument is the motor component asking: AGndMotorComponent
+    // passes itself (its only callers, in Unk7F0B6614.s: mr r6, r28).
+    virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor) __asm__("fn_7F084834"); // slot 31
     // Slot 32: a_rObject is the other object (ANTWorldEntity's own version
     // reacts when it is an ANTCharEntity) and a_pUnk is passed on to its
     // slot 33.

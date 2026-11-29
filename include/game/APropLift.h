@@ -15,7 +15,7 @@ public:
     virtual ~APropLift(); // slot 1: fn_7F14D8EC
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F14D934"); // slot 11
-    virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, ANTWorldEntity *a_pEntity) __asm__("fn_7F1504D4"); // slot 31
+    virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor) __asm__("fn_7F1504D4"); // slot 31
     virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3) __asm__("fn_7F150428"); // slot 32
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F14ED44"); // slot 34
     virtual void Unk7F084654() __asm__("fn_7F150574"); // slot 35
