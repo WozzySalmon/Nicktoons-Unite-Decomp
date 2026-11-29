@@ -3124,10 +3124,12 @@ game/Unk7F2B086C.cpp:
 	.ctors      start:0x7F3151DC end:0x7F3151E0
 	.dtors      start:0x7F315A64 end:0x7F315A68
 
-game/Unk7F2B17C0.cpp:
+toshi/TScene.cpp:
 	.vmtext     start:0x7F2B17C0 end:0x7F2B1AA0
 	.ctors      start:0x7F3151E0 end:0x7F3151E4
 	.dtors      start:0x7F315A68 end:0x7F315A6C
+	.rodata     start:0x800B1000 end:0x800B10C8
+	.bss        start:0x801338C0 end:0x801338F0
 
 game/Unk7F2B1AA0.cpp:
 	.vmtext     start:0x7F2B1AA0 end:0x7F2B1F6C

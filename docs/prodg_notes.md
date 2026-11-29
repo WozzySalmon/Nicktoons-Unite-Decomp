@@ -1138,3 +1138,26 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
     `?:` jumps to the empty string, where `GetString8`'s `if` jumps to the
     pooled one (AParticleAffector::Create needs `GetString8`).
   - `TMath::Lerp` (fn_7F28FBDC, a + (b - a) * t) is out of line.
+- `toshi/TScene.cpp` (was `game/Unk7F2B17C0.cpp`) is linked. It is OpenJPOG's
+  `TScene`: a `TResource` with a matrix stack at 0x50 (Top's `fn_7F055534`
+  indexes 20 matrices from +0x10, and the constructor runs their empty inline
+  constructors in a 20-iteration `bdnz` loop), the "Viewports" root at 0x560
+  and five cameras at 0x564, deleted in the destructor. `Create` makes the
+  "ViewportNULL" `TNullResource` and "Viewports" `TNullSceneResource` through
+  `TRenderInterface::CreateResource` (`fn_7F2B0F0C`), then calls
+  `TResource::Create`. The field names and `Create` come from OpenJPOG;
+  `TMatrixStack`/`Top` from OpenBarnyard. The five words at 0x34-0x40, the
+  word at 0x4C and the 0x18 bytes after the cameras are unused here and keep
+  address-style names.
+- The constructor matches only with the scalar fields in the initializer
+  list: that puts the 0.0 load before the field stores and the empty matrix
+  loop after them, as in the original. Writing the same stores in the body
+  puts the loop first. The default `TMatrixStack()` (m_iTop = 0) supplies the
+  `stw 0, 0x50` before the loop.
+- `TRenderName.h` has to be included (it is not used by any code here) for
+  its "[ERROR]" string to precede the 0.0 float in `.rodata`. The unit's
+  `.rodata` is 0x800B1000-0x800B10C8, which needs two label splits: the
+  previous unit's `lbl_800B0FF8` crosses 0x800B1000 and `lbl_800B10C0`
+  crosses 0x800B10C8. `TNullSceneResource` is a placeholder header for the
+  second class's `ms_oClass` label. Renamed `fn_7F2B1830` to `__6TScene` and
+  `fn_7F2B18D0` to `_._6TScene`; `fn_7F2B193C` keeps its address name.

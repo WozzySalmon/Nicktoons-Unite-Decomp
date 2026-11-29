@@ -11,11 +11,17 @@ class TQuaternion;
 // of src/toshi/TTransformObject.cpp. The names are OpenBarnyard's.
 class TMatrixStack {
 public:
+    TMatrixStack() : m_iTop(0) {}
+
     TMatrix44 &Top() __asm__("fn_7F055534");
     void PushNull() __asm__("fn_7F2A79F4");
     void Pop() __asm__("fn_7F0555D0");
 
-    TINT m_iTop; // 0x0
+    // Top() indexes the matrices from 0x10 with 0x40-byte elements; TScene's
+    // constructor runs their empty inline constructors 20 times.
+    TINT m_iTop;               // 0x0
+    TUINT8 m_aUnk04[0xC];      // 0x4
+    TMatrix44 m_aMatrices[20]; // 0x10
 };
 
 // Toshi's transform (0x60 bytes): a matrix, a quaternion or Euler angles
