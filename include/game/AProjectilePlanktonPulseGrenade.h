@@ -1,0 +1,51 @@
+#ifndef GAME_APROJECTILEPLANKTONPULSEGRENADE_H
+#define GAME_APROJECTILEPLANKTONPULSEGRENADE_H
+
+#include "game/AProjectile.h"
+#include "game/TUnk7F1E16F0.h"
+#include "game/AWeaponWaterSprayImpl.h"
+
+class TUnk7F022F6C;
+class TUnk7F021524;
+class TUnk7F177094;
+
+// A 0x80-byte, 16-aligned projectile named by the unit's
+// "AProjectilePlanktonPulseGrenade" string. It carries a target entity at
+// 0x50, a laser-pulse effect at 0x44, a named animation at 0x4C and a second
+// effect at 0x5C. Its update traces a line to the first hit and damages the
+// entity there, or follows its target when one is set. The code is in
+// src/game/AProjectilePlanktonPulseGrenade.cpp.
+class AProjectilePlanktonPulseGrenade : public AProjectile {
+    TDECLARE_CLASS();
+
+public:
+    AProjectilePlanktonPulseGrenade();
+    virtual ~AProjectilePlanktonPulseGrenade();
+
+    virtual void Unk03(TFLOAT a_fDeltaTime);
+    virtual void Unk04();
+    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual TFLOAT Unk08();
+
+    void Unk7F176360(const TVector4 &a_rUnk20);
+    void Unk7F176EFC();
+    void Unk7F177094(TINT a_iUnk1, TINT a_iUnk2);
+
+    TUnk7F177094 *m_pUnk40;     // 0x40: the entity the projectile belongs to
+    TUnk7F021524 *m_pUnk44;     // 0x44
+    TINT m_iUnk48;              // 0x48
+    TUnk7F022F6C *m_pUnk4C;     // 0x4C
+    TINT m_iUnk50;              // 0x50: the target-tracking flag
+    TINT m_iUnk54;              // 0x54
+    TFLOAT m_fUnk58;            // 0x58
+    TUnk7F22CF48Obj *m_pUnk5C;  // 0x5C
+    TUnk7F1E16F0 m_oUnk60;      // 0x60
+    TFLOAT m_fUnk70;            // 0x70
+    TUINT8 m_aUnk74[0xC];       // 0x74..0x7F
+};
+
+inline TFLOAT AProjectilePlanktonPulseGrenade::Unk08() { return m_fUnk58; }
+
+#endif

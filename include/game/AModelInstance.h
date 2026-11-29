@@ -86,6 +86,7 @@ public:
     void Unk7F05D584(const TVector4 &a_rVec) __asm__("fn_7F05D584");
     void Unk7F05CBEC() __asm__("fn_7F05CBEC");
     void Unk7F05D8B4() __asm__("fn_7F05D8B4");
+    void Unk7F05C990() __asm__("fn_7F05C990");
     // Sets the model's transform from a_rcTransform (r3 is the model, r4
     // the matrix, which is only read).
     void Unk7F05BBDC(const TMatrix44 &a_rcTransform) __asm__("fn_7F05BBDC");

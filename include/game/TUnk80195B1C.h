@@ -12,7 +12,11 @@ struct TUnk80195B1CObject {
     TUINT8 m_aUnk0[0x18];  // 0x00..0x17
     TFLOAT m_fUnk18;       // 0x18: AWalkerSchedule's slot 15 copies this
     TFLOAT m_fUnk1C;       // 0x1C: AWalkerSchedule's slot 15 copies this
-    TUINT8 m_aUnk20[0xC4]; // 0x20..0xE3
+    TUINT8 m_aUnk20[0x44]; // 0x20..0x63
+    TFLOAT m_fUnk64;       // 0x64: the pulse grenade reads these three
+    TFLOAT m_fUnk68;       // 0x68
+    TFLOAT m_fUnk6C;       // 0x6C
+    TUINT8 m_aUnk70[0x74]; // 0x70..0xE3
     TFLOAT m_fUnkE4;       // 0xE4
     TUINT8 m_aUnkE8[0x10]; // 0xE8..0xF7
     TFLOAT m_fUnkF8;       // 0xF8
@@ -23,6 +27,7 @@ struct TUnk80195B1CObject {
 struct TUnk80195B1C {
     TUINT8 m_aUnk0[0xC];       // 0x00..0x0B
     TUnk80195B1CObject *m_pUnkC; // 0x0C
+    TUnk80195B1CObject *m_pUnk10; // 0x10: the aiming values read by the pulse grenade
 };
 
 extern TUnk80195B1C *g_pUnk80195B1C __asm__("lbl_80195B1C");

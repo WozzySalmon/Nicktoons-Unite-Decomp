@@ -1861,10 +1861,12 @@ game/AProjectileWaterBomb.cpp:
 	.rodata     start:0x8008A988 end:0x8008AAA0
 	.bss        start:0x8012B690 end:0x8012B6C0
 
-game/Unk7F175D88.cpp:
+game/AProjectilePlanktonPulseGrenade.cpp:
 	.vmtext     start:0x7F175D88 end:0x7F1771B4
 	.ctors      start:0x7F314DE0 end:0x7F314DE4
 	.dtors      start:0x7F3156C0 end:0x7F3156C4
+	.rodata     start:0x8008AAA0 end:0x8008ABE0
+	.bss        start:0x8012B6C0 end:0x8012B6F0
 
 game/AProjectileAirBlast.cpp:
 	.vmtext     start:0x7F1771B4 end:0x7F17845C

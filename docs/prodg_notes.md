@@ -7249,3 +7249,48 @@ UNVERIFIED as expected, and two functions differ:
   - `fn_7F311380`, `fn_7F3115AC` and `fn_7F312088` are declared as
     `TMath::Unk7F...` with `__asm__` labels, since no Toshi decomp names those
     maths functions (acos, atan2 and sqrt in effect).
+- `game/AProjectilePlanktonPulseGrenade.cpp` (was `game/Unk7F175D88.cpp`) has its
+  real source but stays NonMatching: `Unk05` (9 of 278 instructions differ),
+  `Unk03` (506 of 524) and `Unk7F176EFC` (27 of 103) do not yet match; the other
+  14 functions (including both create functions, the constructor, destructor,
+  Unk04/06/07/08, Unk7F177094 and the static initialiser) VERIFY. The unit is
+  linked NonMatching, so the OK check still passes.
+  - The 0x80-byte, 16-aligned class derives from `AProjectile`. Its constructor
+    passes 0x1F to the parent and builds the 0x10-byte `TUnk7F1E16F0` at 0x60;
+    `Unk05` looks up the pooled `fx_laserpulseeye` effect and starts a named
+    animation through the effect's `AAnimatableObject` part. `Unk03` follows a
+    target when the flag at 0x50 is set, otherwise traces a line with the
+    OPCODE world, sends a damage notification to a character/shield hit and
+    loops over the hit records; both `Unk07` and the hit path call `Unk06`
+    virtually (vtable slot at +0x38/0x3C).
+  - Copying a model `TRef` from `m_oRef3C` directly gives an extra address
+    calculation; `((AAnimatableObject *)p)->GetModelRef()` matches ProDG's
+    copy (found in `Unk04`, then used in the other functions). Writing a
+    model's four vector fields through a `TVector4 *pVec` local matched
+    `Unk7F176360` exactly and reduced `Unk05` from 57 to 9 differences.
+    `Unk05` still chooses r28 for the second vector argument where the
+    original keeps the first; every way of spelling the two copies left the
+    same 9 instructions. `Unk03` still saves one register too many (frame
+    0x14B0 against 0x14A0) and indexes the 256 hit records where the original
+    increments a pointer (a pointer loop changed neither), so it remains far
+    off. Keeping a named `TUnk7F022F6C *pAnim` in `Unk7F176EFC` cut its
+    differences from 37 to 27 (only saved-register numbering remains).
+  - The hit record is `TUnk7F063540WaterBombResult` (`m_pUnk34` at 0x34), and
+    the character is reached with `static_cast<ANTCharEntity *>(static_cast<ANTWorldEntity *>(pObject))`; the owner is `static_cast<TObject *>(m_pUnk40)`. No byte-arithmetic casts are left in the unit.
+  - `.rodata` is 0x8008AAA0-0x8008ABE0: `bad_alloc`, TRenderName's message,
+    TTextureFactory's two strings, the constructor/Unk05/Unk360/Unk03 floats,
+    the vtable and the class name. `.bss` is the 0x30 `ms_oClass` at
+    0x8012B6C0. `lbl_8008AB60` became `_vt.31AProjectilePlanktonPulseGrenade`;
+    the 11 original `fn_` names were renamed to their ProDG mangled names in
+    `link.json`, explicitly including `fn_7F177094` ->
+    `Unk7F177094__31AProjectilePlanktonPulseGrenadeii` and `fn_7F177154` ->
+    `Unk08__31AProjectilePlanktonPulseGrenade` (both VERIFIED).
+    `fn_7F176EFC`'s `Unk7F023B34` call keeps the old named animation set
+    pointer from the first `TRef` copy.
+  - Shared headers extended: `AModelInstance::Unk7F05C990` and
+    `TUnk7F021524::m_oRef28`/`GetNamedRef()`. After the rebase, main's
+    `include/game/TUnk80195B1C.h` was kept: its `m_fUnkE4` at 0xE4 and the
+    other members are unchanged, and only `m_pUnk10` at 0x10 plus the three
+    floats at 0x64/0x68/0x6C were added (splitting `m_aUnk20` and its tail
+    padding). New placeholder `TUnk7F177094` is the owner entity with the word
+    at 0xD0 that `Unk7F177094` copies into the grenade's 0x48.
