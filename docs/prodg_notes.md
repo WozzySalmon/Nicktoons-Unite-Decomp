@@ -1161,3 +1161,17 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   crosses 0x800B10C8. `TNullSceneResource` is a placeholder header for the
   second class's `ms_oClass` label. Renamed `fn_7F2B1830` to `__6TScene` and
   `fn_7F2B18D0` to `_._6TScene`; `fn_7F2B193C` keeps its address name.
+- `game/AGUIRenderObject.cpp` (was `game/Unk7F035068.cpp`) is linked. Not
+  OpenJPOG's AGUIRenderObject (a GUI component): a 0x40-byte `TResource`
+  with an object at 0x2c that points back to it, pointers at 0x34 and 0x38
+  and a word at 0x3c. Setting either pointer (fn_7F0351CC, fn_7F035288)
+  divides the 0x34 object's two floats by the 0x38 object's shorts at
+  0x6c/0x6e and stores them at 0x21c/0x220 of the 0x38 object's 0xcc.
+  Findings:
+  - GCC 2.95 puts the vtable pointer after the data members of the class
+    that introduces virtual functions: the 0x34 object's is at 0x430
+    (0x430 bytes of members, then a virtual function), and the 0xcc object
+    needs its virtual functions in a base without data to have it at 0.
+  - The constructor's three zero stores match only in the order
+    0x34, 0x38, 0x3c. Slot 8 (`Unk08`) must be defined before the empty
+    `OnDestroy` (slot 7), or the two swap places in the code.

@@ -404,6 +404,7 @@ config.libs = [
             Object(Matching, "game/Unk7F299E00.cpp"),
             Object(Matching, "game/Unk7F299EC0.cpp"),
             Object(NonMatching, "game/Unk7F29A52C.cpp"),
+            Object(Matching, "game/AGUIRenderObject.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())
