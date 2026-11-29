@@ -24,7 +24,7 @@ TVector4 g_vUnk8012A970(0.52f, 0.96f, 0.0f, 1.0f);
 
 APickupLife::APickupLife()
     : APickupSphere(0x82, TString8("LifePickUp"), TString8("LifePickUpGlow"),
-                    TString8("[ERROR] %s is to long, needs to be less then %d characters\n"),
+                    TString8(""),
                     g_vUnk8012A970, 1.75f, 0.0f, 0.02f,
                     0.5f, 0.0f, 0.0f, 0.0f, 0.0f)
 {
