@@ -69,6 +69,9 @@ public:
     void Unk7F05BEC0(const TVector4 &a_rVec) __asm__("fn_7F05BEC0");
     void Unk7F05CBEC() __asm__("fn_7F05CBEC");
     void Unk7F05D8B4() __asm__("fn_7F05D8B4");
+    // Sets the model's transform from a_rcTransform (r3 is the model, r4
+    // the matrix, which is only read).
+    void Unk7F05BBDC(const TMatrix44 &a_rcTransform) __asm__("fn_7F05BBDC");
     // Returns fn_7F05C16C()'s result; on -1 it calls fn_7F2A247C with a_rName.
     TINT Unk7F05C1C0(const TString8 &a_rName) __asm__("fn_7F05C1C0");
     // Writes the transform of a bone into a_rMatrix (the bone index comes

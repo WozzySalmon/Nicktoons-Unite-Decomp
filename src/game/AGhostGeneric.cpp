@@ -15,10 +15,6 @@
 // Pooled string (a TPString8Static fills it in).
 static TPString8Static s_strGhostGen = "ghostgen";
 
-// The matrix is the first argument and the model the second; this is a free
-// helper in the model's unit (fn_7F05BBDC), not a member of the ghost.
-static void Unk7F05BBDC(TMatrix44 &a_rMatrix, AModelInstance *a_pModel) __asm__("fn_7F05BBDC");
-
 TDEFINE_CLASS(AGhostGeneric, AGhost, 0x10000, 16);
 
 AGhostGeneric::AGhostGeneric()
@@ -83,7 +79,7 @@ void AGhostGeneric::Unk7F084708()
     mMiddle = mResult;
     mOut = mMiddle;
 
-    Unk7F05BBDC(mOut, m_pUnk400->Unk7F18B468());
+    m_pUnk400->Unk7F18B468()->Unk7F05BBDC(mOut);
 }
 
 // The model's callback (registered in the constructor): a_pArg is the ghost.
