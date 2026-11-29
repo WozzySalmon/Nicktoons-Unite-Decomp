@@ -290,10 +290,12 @@ game/AGUIRenderObject.cpp:
 	.rodata     start:0x80048D80 end:0x80048E50
 	.bss        start:0x800E8DC4 end:0x800E8DF4
 
-game/Unk7F035548.cpp:
+game/AGUISoundFactory.cpp:
 	.vmtext     start:0x7F035548 end:0x7F035CA8
 	.ctors      start:0x7F3149D0 end:0x7F3149D4
 	.dtors      start:0x7F3152C4 end:0x7F3152C8
+	.rodata     start:0x80048E50 end:0x80048EB8
+	.bss        start:0x800E8DF4 end:0x800E8E30
 
 game/Unk7F035CA8.cpp:
 	.vmtext     start:0x7F035CA8 end:0x7F036A68

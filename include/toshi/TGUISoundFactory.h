@@ -16,9 +16,12 @@ public:
     virtual ~TGUISoundFactory();
 
     // Gives the ID of a named sound; the name is OpenBarnyard's guess.
+    // AGUISoundFactory's code shows that all three slots are used with a
+    // PPropertyName: the second returns a sound ID too, and the third
+    // returns a PPropertyName by value (hidden result pointer in r3).
     virtual TINT16 GetSoundID(const PPropertyName &a_rcName) = 0;
-    virtual void Unknown_0x18() = 0;
-    virtual void Unknown_0x1C() = 0;
+    virtual TINT16 Unknown_0x18(const PPropertyName &a_rcName) = 0;
+    virtual PPropertyName Unknown_0x1C() = 0;
 };
 
 #endif
