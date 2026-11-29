@@ -1711,10 +1711,12 @@ game/Unk7F1595C8.cpp:
 	.ctors      start:0x7F314D78 end:0x7F314D7C
 	.dtors      start:0x7F31565C end:0x7F315660
 
-game/Unk7F159C30.cpp:
+game/APropAnemone.cpp:
 	.vmtext     start:0x7F159C30 end:0x7F15A8FC
 	.ctors      start:0x7F314D7C end:0x7F314D80
 	.dtors      start:0x7F315660 end:0x7F315664
+	.rodata     start:0x80085C00 end:0x80085FC0
+	.bss        start:0x8012B0F8 end:0x8012B130
 
 game/APropSeesaw.cpp:
 	.vmtext     start:0x7F15A8FC end:0x7F15C208

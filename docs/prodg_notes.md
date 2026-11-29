@@ -7114,3 +7114,40 @@ UNVERIFIED as expected, and two functions differ:
 - AProjectileFlare's `.rodata` (0x8008B5D0-0x8008B750) has one 1.0f and one
   -1.0f constant whose producing inline members the original linker removed;
   no stand-in is included, so the data is not byte-identical yet.
+- `game/APropAnemone.cpp` (was `game/Unk7F159C30.cpp`) has its real source but
+  stays NonMatching: the class registration, static initialiser, create
+  functions and eleven virtual/inline functions verify; the constructor,
+  destructor, slots 33/34/84, the nearby-object search and its two helpers
+  do not. It is linked with `.rodata` 0x80085C00-0x80085FC0, `.bss`
+  0x8012B0F8-0x8012B130 (the 0x38-byte class label split at +0x30), and every
+  function renamed from its `fn_` address to the compiler's mangled name.
+  The full build ends with both OKs and no missing link names.
+- APropAnemone (0x1B0, parent APropTramp) reacts to a water-spray hit by
+  setting a state flag, switching named animations on the AAnimatableObject
+  at 0xD0 and setting/clearing flags on the elements of a vector held by the
+  object found by `fn_7F1AE040` (stored at 0x1A8). It has three vtables: the
+  main one at 0x14, TObject's at 0x18 and TUnk7F13ED24's at 0x154.
+- All of this unit's constants are written in the code (`2.0f`, `0.5f`, `0.2f`,
+  `-1.0f`, `TVector4(0, -1, 0, 1)`), not as `lbl_80085...` references. A
+  TSTRIPPED member returning `""` accounts for the empty string left in
+  `.rodata` after "bad_alloc". `_21AProjectileWaterSpray.ms_oClass` is
+  reached through a placeholder AProjectileWaterSpray class with a real
+  static member. The nearby object is main's `TUnk7F1B4744`, reached through
+  `TUnk80195C58::ms_pSingleton->Unk7F1AE040`; its vector at 0x20 is a real
+  member (`m_oVector20`), not a byte cast. `fn_7F15A7E0` is the second
+  constructor of `TUnk7F0B4748`
+  (with an unused flag), which reproduces its `mr r9,r3` exactly.
+- Main's shared headers are used: slot 11 takes `TFLOAT`, slot 32 takes
+  `(TObject &, TVector4 *)`, slot 34 takes `TUnk7F069E78 *`, APropTramp's
+  slots 14/66 take `const TVector4 &`, and slot 12 takes `const TMatrix44 &`.
+  The named-animation set is read from main's
+  `AAnimatableObject::m_oUnk18.m_pNamedAnimationSet`; the deleted named
+  animations use main's `~TUnk7F022F6C()` via `delete`. Main's
+  `AModelInstance`, `PlayAnimation` (returning `TUnk7F02496C *`), the
+  animation's `Unk7F0246C8` member, `Unk7F020F98` and
+  `Unk7F069CC4(TBOOL &, const char *)` are used as main declares them. The
+  only declaration added to a main header is `AAnimatableObject::Unk7F020C54`,
+  which this unit calls and main lacks; all other units still build.
+- GCC will not put the constructor's zero stores in the original's order
+  (0x1AC, 0x190, 0x1A0, 0x1A4, 0x1A8), and it merges the two identical TRef
+  increment/destructor blocks that the original duplicates in slot 34.

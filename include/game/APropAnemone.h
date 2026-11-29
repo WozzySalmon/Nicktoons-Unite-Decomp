@@ -1,0 +1,50 @@
+#ifndef GAME_APROPANEMONE_H
+#define GAME_APROPANEMONE_H
+
+#include "game/APropTramp.h"
+#include "game/ATimmyWeapon.h"
+#include "game/TUnk80195C58.h"
+#include "game/TUnk7F0B4748.h"
+
+// An anemone prop (0x1B0 bytes), as decompiled in src/game/APropAnemone.cpp.
+// It plays one of two named animations according to whether a property is
+// set, and keeps the animation and model references of its AAnimatableObject
+// in sync with the objects it finds nearby.
+class APropAnemone : public APropTramp {
+    TDECLARE_CLASS();
+
+public:
+    APropAnemone();
+    virtual ~APropAnemone();
+
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk); // slot 32
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34, TUnk7F13ED24 slot 2
+    virtual void Unk7F084658(); // slot 37
+    virtual void Unk7F08465C(); // slot 38
+    virtual void Unk7F084660(); // slot 39
+    virtual void Unk7F07DB8C(); // slot 84
+    virtual void Unk03(); // TUnk7F13ED24 slot 3
+
+    // Inline in the class's source: the original emits them after the
+    // static initialiser, in this declaration order.
+    TBOOL Unk7F15A88C();
+    virtual TBOOL Unk7F084694(); // slot 47
+    virtual TINT Unk85(); // slot 85
+
+    void Unk7F15A3D4(TINT a_iState);
+
+    // Stand-in for the empty string the linker left in this file's .rodata
+    // after "bad_alloc"; the function that used it was stripped.
+    const TCHAR *UnkStripped() TSTRIPPED;
+
+    TUnk7F022F6C *m_pAnimation1; // 0x1A0
+    TUnk7F022F6C *m_pAnimation2; // 0x1A4
+    TUnk7F1B4744 *m_pFound;      // 0x1A8
+    TINT m_iUnk1AC;              // 0x1AC
+};
+
+inline const TCHAR *APropAnemone::UnkStripped() { return ""; }
+
+#endif

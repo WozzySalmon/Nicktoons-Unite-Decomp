@@ -29,6 +29,8 @@ public:
     // Sets the animation's mode/visibility; APickupLife passes 0 and 1.
     TBOOL Unk7F020E64(const TPString8 &a_rcName) __asm__("fn_7F020E64");
     TBOOL Unk7F020ECC(const TPString8 &a_rcName) __asm__("fn_7F020ECC");
+    // Tests the visibility/flag named by a_rcName (slot 11 reads it).
+    TBOOL Unk7F020C54(const TPString8 &a_rcName) const __asm__("fn_7F020C54");
     // Advances the named animations (AActorFlyingDutchmanShip's slot 11).
     void Unk7F0206E8(TFLOAT a_fDeltaTime) __asm__("fn_7F0206E8");
     // Passes a_iUnk on to the model's Unk7F05C010 (fn_7F021188).
