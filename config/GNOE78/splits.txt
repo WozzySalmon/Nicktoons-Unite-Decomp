@@ -2723,10 +2723,12 @@ game/Unk7F2847A4.cpp:
 	.data       start:0x800B8584 end:0x800B863C
 	.bss        start:0x8012EA28 end:0x8012EA38
 
-game/Unk7F284820.cpp:
+toshi/TGUITextureAnimation.cpp:
 	.vmtext     start:0x7F284820 end:0x7F284E8C
 	.ctors      start:0x7F315138 end:0x7F31513C
 	.dtors      start:0x7F3159E0 end:0x7F3159E4
+	.rodata     start:0x800AD1B0 end:0x800AD228
+	.bss        start:0x8012EA38 end:0x8012EA68
 
 game/Unk7F284E8C.cpp:
 	.vmtext     start:0x7F284E8C end:0x7F2867F0

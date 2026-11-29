@@ -1611,3 +1611,33 @@ overlay set through `fn_7F011158`). Found:
   - Added to existing headers: `PPropertyValue::GetFloat()` (fn_7F28B638,
     OpenBarnyard's name), `TMath::Unk7F28FC74` (clamp) and `TMath::Abs` in
     `include/toshi/TMath.h` (GCC emits one `fabs` for `__builtin_fabsf`).
+- `toshi/TGUITextureAnimation.cpp` (was `game/Unk7F284820.cpp`) has its real
+  source but stays NonMatching: only the copy constructor
+  (`fn_7F284A74`, 68 vs 69 instructions, 44 differing words) does not match.
+  The class is OpenBarnyard's animated texture section: a frequency (1.0 by
+  default), and a TArray of 8-byte frames, frame 0 being the section's own
+  rectangle. Frame 1 starts at index 0 and `fmodf(time, frequency * count) /
+  frequency` picks the frame for the float `GetBBox`.
+- The constructor and `GetBBox`/`SetBBox` only match with the `if (frame == 0)`
+  form of the branches (OpenBarnyard writes `!= 0`, which GCC emits with the
+  opposite branch). `SetBBox`'s four base-rectangle stores match in the order
+  x, y, width, height.
+- ProDG needs a named `TArray<Frame> &rFrames = m_aFrames;` local in the
+  full-frames constructor: writing `m_aFrames.Resize(...)` / `SetSize(...)`
+  directly leaves two live copies of the array address in registers and
+  emits `stmw r27` instead of the original's `stmw r28`. With the reference
+  every function except the copy constructor matches.
+- The copy constructor's array copy allocates `new Frame[n]` unconditionally
+  (a TArray copy constructor was added to `include/toshi/TArray.h` for this),
+  with the zeroing loop coming from `Frame()`'s inline constructor; a
+  field-wise `Frame::operator=` gives the original's four `lhz`/`sth` copies
+  instead of two word copies. Its remaining difference is register
+  allocation: ProDG puts `this` in r31 and recomputes the source array
+  address in the copy loop; the original keeps `this` in r29, the source
+  array in r28 and reuses r30 for the frame count. No tried source form
+  (locals, references, pointers, getters, array-copy forms) changed that
+  allocation without changing the loop.
+- `.rodata` is 0x800AD1B0-0x800AD228 (`bad_alloc`, the 1.0f float, the int to
+  float conversion double, the vtable and the class name); `.bss` is
+  0x8012EA38-0x8012EA68. `_vt.20TGUITextureAnimation`, `__20TGUITextureAnimation`
+  and `_._20TGUITextureAnimation` are the renamed symbols.

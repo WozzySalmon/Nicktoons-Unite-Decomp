@@ -42,6 +42,18 @@ public:
             m_pData = TNULL;
     }
 
+    // Copying an array in this game allocates its whole data buffer at once
+    // (TArray<TGUITextureAnimation::Frame>'s elements are then zeroed by
+    // their constructor) instead of going through Resize.
+    TArray(const TArray &a_rOther)
+    {
+        m_pData = TNULL;
+        m_iNumElements = a_rOther.Size();
+        m_iGrowSize = a_rOther.GetGrowSize();
+        m_iNumAllocElements = a_rOther.Size();
+        m_pData = new T[m_iNumAllocElements];
+    }
+
     // delete[]: for an element type with a destructor GCC destroys the
     // elements and frees the block from its count in front
     // (ALoadTimeProfiler's TArray<TString8>); for the others it is TFree.
@@ -69,7 +81,13 @@ public:
 
     TINT Size() const { return m_iNumElements; }
 
+    void SetSize(TINT a_iSize) { m_iNumElements = a_iSize; }
+
+    TINT GetGrowSize() const { return m_iGrowSize; }
+
     T &operator[](TINT a_iIndex) { return m_pData[a_iIndex]; }
+
+    const T &operator[](TINT a_iIndex) const { return m_pData[a_iIndex]; }
 
     T &Pop() { return m_pData[--m_iNumElements]; }
 

@@ -428,6 +428,7 @@ config.libs = [
         "toshi",
         [
             Object(Matching, "toshi/TObject.cpp"),
+            Object(NonMatching, "toshi/TGUITextureAnimation.cpp"),
             Object(NonMatching, "toshi/TGUIDialogBlock.cpp"),
             Object(NonMatching, "toshi/TGUIStyleBlock.cpp"),
             Object(Matching, "toshi/TVertexPoolResource.cpp"),
