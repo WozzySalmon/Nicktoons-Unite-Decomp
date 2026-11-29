@@ -17,6 +17,16 @@ public:
     void Unk7F059D54(TFLOAT a_fValue) __asm__("fn_7F059D54");
     void Unk7F059D94(TFLOAT a_fValue) __asm__("fn_7F059D94");
 
+    // APickupSolid checks the pointer at 0x2C three times before writing
+    // m_fUnk28; the original calls this inline helper on each occasion.
+    TBOOL Unk2C() const
+    {
+        TBOOL bFlag = TTRUE;
+        if (m_pUnk2C == TNULL)
+            bFlag = TFALSE;
+        return bFlag;
+    }
+
     TUINT8 m_aUnk00[0x10]; // 0x00
     TVector4 m_vUnk10;     // 0x10 (0xE0 in the entity)
     TUINT8 m_aUnk20[0x8];  // 0x20

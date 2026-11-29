@@ -25,13 +25,17 @@ public:
     TFLOAT m_fUnk68;       // 0x68
     TUINT8 m_aUnk6C[0xD0]; // 0x6C
     TFLOAT m_fUnk13C;      // 0x13C
+    TUINT8 m_aUnk140[0x18C - 0x140]; // 0x140..0x18B
+    TFLOAT m_fUnk18C;      // 0x18C: divides the ribbon effect's lifetime
 };
 
 // The object at TUnk8019599C::m_pUnk00. Only the members other units read
 // so far.
 class TUnk8019599CEntry {
 public:
-    TUINT8 m_aUnk00[0x10]; // 0x0
+    TUINT8 m_aUnk00[0x8];  // 0x0
+    TFLOAT m_fUnk08;       // 0x8: APickupSolid's fn_7F147E90 copies it
+    TINT m_iUnk0C;         // 0xC: same function copies it to 0x198
     TINT m_iUnk10;         // 0x10: ADoomsdayTrooperUW starts its two counters at it
     TUINT8 m_aUnk14[0x84]; // 0x14
     TFLOAT m_fUnk98;       // 0x98: AJimmyBehaviour's slot 25 reads it
@@ -45,7 +49,9 @@ public:
     TUnk8019599CEntry *m_pUnk00; // 0x0
     TUINT8 m_aUnk04[0x4];        // 0x4
     TUnk8019599CEntry *m_pUnk08; // 0x8: AJimmyBehaviour's slot 25 reads it
-    TUINT8 m_aUnk0C[0x28];       // 0xC
+    TUINT8 m_aUnk0C[0x20];       // 0xC..0x2B
+    TUnk8019599CEntry *m_pUnk2C; // 0x2C
+    TUINT8 m_aUnk30[0x4];        // 0x30..0x33
     TUnk8019599CInner *m_pUnk34; // 0x34
     TUINT8 m_aUnk38[0x10];       // 0x38
     TUnk8019599CInner *m_pUnk48; // 0x48

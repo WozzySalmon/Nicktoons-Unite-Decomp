@@ -2,27 +2,55 @@
 #define GAME_APICKUPSOLID_H
 
 #include "game/APickup2.h"
+class TUnk800A6170Effect;
 
-// A solid pickup (0x19C bytes). Its TClass parent is APickup2, so it derives
-// from that shared class. tools/vtdecl.py
-// (lbl_8007F028 against lbl_8007C168) lists only these changed slots; the
-// other 73 slots, including slot 34 and the TUnk7F13ED24 base at 0x100, come
-// from APickup2. The three vtable pointers are at 0x14, 0x18 and 0x104.
+class TString8;
+
+// A solid pickup (0x1A0 bytes, 16-byte aligned). It is an APickup2 whose
+// slots 11, 72-75 and 77 are replaced; the fields at 0x180..0x19B are a
+// short-lived ribbon-particle effect and the timers that count it down. Its
+// vtable is lbl_8007F2B0 (the TObject at 0x18) and the secondary tables are
+// lbl_8007F008 and lbl_8007F028. The code is in src/game/APickupSolid.cpp.
 class APickupSolid : public APickup2 {
+    TDECLARE_CLASS();
+
 public:
-    static TClass ms_oClass;
+    // The non-default constructor calls APickup2's fn_7F14218C with the two
+    // forwarded arguments and a_iUnk = 0. The default one is inline: the
+    // create functions call only fn_7F13E784 before setting this class's
+    // three vtable pointers.
+    APickupSolid(TINT a_iUnk160, const TString8 &a_rName, TFLOAT a_fUnk110);
+    // TSTRIPPED keeps the out-of-line copy of this inline constructor out of
+    // the unit: the original creates it inline in the two create functions,
+    // with no separate function between the static initialiser and dtor.
+    APickupSolid() TSTRIPPED;
 
-    APickupSolid(TINT a_iUnk, const TString8 &a_rName, TFLOAT a_fUnk) __asm__("fn_7F147BEC");
+    // Both are emitted after the static initialiser in the original unit.
     virtual ~APickupSolid() {}
+    virtual TINT Unk73() { return 0; } // slot 73 (main's APickup2 declares TINT)
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F147D0C"); // slot 11
-    virtual void Unk7F1428AC() __asm__("fn_7F147E3C"); // slot 72
-    virtual TINT Unk73() __asm__("fn_7F148354");      // slot 73
-    virtual void Unk7F1429D8() __asm__("fn_7F147E08"); // slot 74
-    virtual void Unk7F142F50() __asm__("fn_7F147E70"); // slot 75
-    virtual void Unk7F142384() __asm__("fn_7F147C90"); // slot 77
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F1428AC(); // slot 72
+    virtual void Unk7F1429D8(); // slot 74
+    virtual void Unk7F142F50(); // slot 75
+    virtual void Unk7F142384(); // slot 77
 
-    TUINT8 m_aUnk180[0x20]; // 0x180..0x19F
+    void Unk7F147E90();
+    void Unk7F147EC4(TFLOAT a_fDeltaTime);
+    void Unk7F148004();
+    void Unk7F148100();
+    void Unk7F148220();
+
+    TUnk800A6170Effect *m_pUnk180;  // 0x180
+    TINT m_iUnk184;           // 0x184
+    TINT m_iUnk188;           // 0x188
+    TFLOAT m_fUnk18C;         // 0x18C
+    TFLOAT m_fUnk190;         // 0x190
+    TFLOAT m_fUnk194;         // 0x194
+    TINT m_iUnk198;           // 0x198
+    TUINT8 m_aUnk19C[4];      // 0x19C..0x19F
 };
+
+inline APickupSolid::APickupSolid() {}
 
 #endif

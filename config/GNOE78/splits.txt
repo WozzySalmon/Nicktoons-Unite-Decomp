@@ -1425,10 +1425,12 @@ game/Unk7F14746C.cpp:
 	.ctors      start:0x7F314CFC end:0x7F314D00
 	.dtors      start:0x7F3155E0 end:0x7F3155E4
 
-game/Unk7F147AEC.cpp:
+game/APickupSolid.cpp:
 	.vmtext     start:0x7F147AEC end:0x7F1483B4
 	.ctors      start:0x7F314D00 end:0x7F314D04
 	.dtors      start:0x7F3155E4 end:0x7F3155E8
+	.rodata     start:0x8007EF10 end:0x8007F2E8
+	.bss        start:0x8012AB00 end:0x8012AB30
 
 game/Unk7F1483B4.cpp:
 	.vmtext     start:0x7F1483B4 end:0x7F14934C

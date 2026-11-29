@@ -16,7 +16,12 @@ class APickup2 : public AWorldPropStatic {
 
 public:
     // a_iUnk160 is stored at 0x160 and a_fUnk110 at 0x110; a_rName is passed
-    // on, and a_iUnk is tested against 0 (APickupSolid passes 0).
+    // on, and a_iUnk is tested against 0 (APickupSolid passes 0). The default
+    // constructor is inline: APickupSolid's create functions call only
+    // fn_7F13E784 and then set the derived vtables.
+    // TSTRIPPED: the stub unit that includes this header must not emit an
+    // out-of-line copy of the inline default constructor.
+    APickup2() TSTRIPPED;
     APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT a_fUnk110) __asm__("fn_7F14218C");
     virtual ~APickup2(); // slot 1
 
@@ -36,9 +41,15 @@ public:
     virtual void Unk7F1423E4() __asm__("fn_7F1423E4"); // slot 78
     virtual void Unk7F142E48() __asm__("fn_7F142E48"); // slot 79
 
-    TUINT8 m_aUnk110[0x15C - 0x110]; // 0x110..0x15B
+    TUINT8 m_aUnk110[0x10];          // 0x110..0x11F
+    TVector4 m_vUnk120;              // 0x120: its Magnitude is scaled by APickupSolid
+    TINT m_iUnk130;                  // 0x130
+    TUINT8 m_aUnk134[0x24];          // 0x134..0x157
+    TINT m_iUnk158;                  // 0x158: checked by APickupSolid's slot-11 override
     TUINT32 m_uiUnk15C;              // 0x15C: set to 4 by APickupHealth
     TUINT8 m_aUnk160[0x180 - 0x160]; // 0x160..0x17F
 };
+
+inline APickup2::APickup2() {}
 
 #endif

@@ -145,7 +145,9 @@ public:
     T2GenericSList::Node m_oRoot;  // 0x28: the list of components
     TUINT8 m_aUnk2C[0x34];         // 0x2C
     TVector4 m_vTranslation;       // 0x60
-    TUINT8 m_aUnk70[0x2C];         // 0x70
+    TUINT8 m_aUnk70[0x10];         // 0x70..0x7F
+    TFLOAT m_fUnk80;               // 0x80: scaled by APickupSolid's fn_7F148100
+    TUINT8 m_aUnk84[0x18];         // 0x84..0x9B
     AMotorComponent *m_pMotor;     // 0x9C
     TUINT8 m_aUnkA0[0x4];          // 0xA0
     AAIMoveProbe *m_pMoveProbe;    // 0xA4

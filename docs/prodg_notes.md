@@ -3797,3 +3797,37 @@ overlay set through `fn_7F011158`). Found:
   - All five of this unit's ordinary functions and its constructor/destructor
     are declared without `__asm__` labels and renamed in link.json; the first
     global function is still GetClass, so the `_GLOBAL_.I/.D` names agree.
+- `game/APickupSolid.cpp` (was `game/Unk7F147AEC.cpp`) is linked. APickupSolid
+  (0x1A0 bytes, 16-byte aligned) is an APickup2 whose slots 11, 72-75 and 77
+  are replaced: it starts a named ribbon-particle effect from the singleton at
+  lbl_80195DF0, follows a bone, and counts the effect down with the timers at
+  0x184..0x198. Slot 73 returns 0 (main's APickup2 declares TINT). The three
+  vtables are at 0x8007F008/0x8007F028/0x8007F2B0.
+- The effect returned by fn_7F21D3C0 is the particle system whose constructor
+  fn_7F229A9C stores vtable lbl_800A6170 at +0x2C (base lbl_800A62E0). The
+  class is named after that vtable; the slots the pickup calls are declared
+  with the functions in the table (slot 5 fn_7F22A928, slot 9 fn_7F2218E0,
+  slot 20 fn_7F229B44). The vptr must be introduced by a base with 0x2C bytes
+  of data and no fields of its own: ProDG then adds the slot's delta to the
+  object pointer, as in the original. Its TSTRIPPED inline members leave the
+  "ribbon_particles"/"interp_ribbon_particles" strings in this unit's .rodata.
+- Matching details: the field stores in the constructor need an initializer
+  list, the pointer test at 0xFC is one inline helper on TUnk7F059C10 called
+  three times, `!(x > 0.0f)` is what produces the original's float branches,
+  and `fn_7F147D0C` uses a `switch` on the state at 0x130. Both default
+  constructors (APickup2's and APickupSolid's) are TSTRIPPED: `-fno-weak`
+  otherwise emits out-of-line copies that shift later functions. The
+  parameterised constructor keeps its mangled name
+  (`__12APickupSolidiRC8TString8f`). All the unit's own functions are declared
+  without `__asm__` labels and renamed in `symbols.txt`; labels are kept only
+  for callees in other units.
+- The singleton's object at +0x2C uses main's TUnk8019599CEntry (with fields
+  at 0x8/0xC), and the object at +0x34 uses main's TUnk8019599CInner (with a
+  field at 0x18C): no duplicate view classes were added. The owner transform
+  is a `TMatrix44` from `ANTWorldEntity::Unk7F083F24()`; its first row is
+  copied to the effect at +0x90.
+- Unresolved: `game/ACameraCollisionEdge.cpp` still has its four static
+  TSTRIPPED stand-ins. Moving them to inline TSTRIPPED members of classes in
+  `ACameraCollisionEdge.h` either emitted the strings before
+  "camera_collision" and dropped the float constants, or emitted no data at
+  all, so the unit's .rodata stopped matching; the original code was kept.

@@ -16,6 +16,9 @@ class AAnimatableObject;
 class TUnk7F21D4E8 {
 public:
     void *Unk7F21D4E8(const TPString8 &a_rName, const TVector4 &a_rcPosition, const TVector4 &a_rcDirection, TBOOL a_bUnk) __asm__("fn_7F21D4E8");
+    // APickupSolid looks up an effect by name and then a bone inside it.
+    void *Unk7F21D3C0(const TCHAR *a_szName, TBOOL a_bUnk) __asm__("fn_7F21D3C0");
+    TINT Unk7F21D230(const TCHAR *a_szName) __asm__("fn_7F21D230");
 
     static TUnk7F21D4E8 *ms_pSingleton __asm__("lbl_80195DF0");
 };
