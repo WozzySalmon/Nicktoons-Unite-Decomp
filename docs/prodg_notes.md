@@ -4363,3 +4363,44 @@ overlay set through `fn_7F011158`). Found:
   the class has a stripped inline `UnkStripped()` returning `""` (as in
   AActorGary.h); without it every later object sits 4 bytes early. Slot 16
   returns the call results (it had no return statements).
+- `game/AGhostGeneric.cpp` (was `game/Unk7F0DF328.cpp`) has its real source
+  but stays NonMatching: the constructor `__13AGhostGeneric` and slot 55
+  `Unk7F084708__13AGhostGeneric` still differ. The other eleven functions,
+  the whole `.rodata` (0x80066068-0x80066730) and the TClass in `.bss` match.
+  The class is AGhost (TClass parent AEnemy, 0x470 bytes) with a ghost mace
+  at 0x400, two locator bone indices (0x404, 0x41C) and a callback on the
+  counted model reached through the component at 0xE0 (+0x3C). Its
+  constructor sets up the mace and a bone-transform matrix; slot 55 builds
+  that matrix and hands it to fn_7F05BBDC.
+  `include/game/AGhost.h` declares the parent's slots from tools/vtdecl.py on
+  lbl_80063FB0 against lbl_8005C838; slot 11's `TFLOAT` argument and slots
+  56/111/157's `TINT` returns come from main's headers. The counted object is
+  the real `AModelInstance` (its unit has fn_7F05C1C0, fn_7F05C214 and
+  fn_7F05D948): the three calls use TRef copies and plain member calls, with
+  no hand-written reference counting. The pooled "ghostgen" string is
+  `TPString8Static s_strGhostGen`, with lbl_80128AF0 renamed to that name;
+  the AGhost constructor takes the pooled string by const reference, as the
+  original call passes just its address. The unit's own functions have no
+  `__asm__` labels and are renamed to their mangled names in link.json;
+  AGhost's destructor fn_7F0D6500 was renamed to `_._6AGhost` with
+  tools/rename.py.
+  Shared header changes: `ANTWorldEntityAnimated.h`'s 0xD4 pad was split to
+  declare `AAnimatableObject *m_pUnkE0` at 0xE0 (its object keeps a
+  counted model at 0x3C, as AAnimatableObject does); `AModelInstance.h`
+  declares fn_7F05C214/fn_7F05D948 and exposes the transform pointer at +0x4.
+  With the component member declared in the shared header, the constructor's
+  three vtable stores come out in the original's order (primary, secondary,
+  main), which the earlier accessor-based source did not.
+  What still differs: both functions use a smaller frame and different saved
+  registers (the original saves r27-r31 and keeps its two TRef temporaries in
+  r27/r28 at sp8; ours coalesces them to r28 and saves r28-r31). Slot 55 also
+  places its TRef temporary at 0x148 instead of 0xC8, so the last two matrices
+  are 8 bytes low; the original decrements the count with `subi r9,r9,0x1`,
+  ours via TRef.h/DecRefCount with `addi r9,r9,-1`. Tried: direct and copy
+  initialisation of the TRef copies, a reference to the member, moving the
+  matrix declarations between the two blocks, declaring fn_7F05C214 as a
+  constructor with placement new (added a null check) and as a method (the
+  current form), and ProDG 3.5/3.8.1. `fncmp -v all` crashes on ProDG 3.9.3
+  (`out_3.9.3.o` is not written).
+- The model callback (fn_7F0DF95C) is a static member taking `void *`; it
+  calls slot 55 on the ghost.

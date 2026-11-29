@@ -6,6 +6,7 @@
 
 class TString8;
 class TVector4;
+class TUnk7F2A7624;
 
 // A model instance (its unit is not decompiled yet). Only what
 // AAnimatableObject's counted pointer and the sound breakpoint need: the
@@ -21,7 +22,8 @@ public:
 
 class AModelInstancePad {
 public:
-    TUINT8 m_aUnk04[0x10]; // 0x4..0x13
+    TUnk7F2A7624 *m_pUnk04; // 0x4: the transform object a bone matrix is read from
+    TUINT8 m_aUnk08[0xC];   // 0x8..0x13
     TUINT8 m_uiUnk14;      // 0x14
     TUINT8 m_aUnk15[0xA3]; // 0x15..0xB7
 };
@@ -42,8 +44,13 @@ public:
     void Unk7F05D2F0(const TVector4 &a_rVec) __asm__("fn_7F05D2F0");
     void Unk7F05C010(TINT a_iUnk) __asm__("fn_7F05C010");
     void Unk7F05D0AC() __asm__("fn_7F05D0AC");
+    // Registers a callback and its argument on the model.
+    void Unk7F05D948(void (*a_pCallback)(void *), void *a_pArg) __asm__("fn_7F05D948");
     // Returns fn_7F05C16C()'s result; on -1 it calls fn_7F2A247C with a_rName.
     TINT Unk7F05C1C0(const TString8 &a_rName) __asm__("fn_7F05C1C0");
+    // Writes the transform of a bone into a_rMatrix (the bone index comes
+    // from Unk7F05C1C0).
+    void Unk7F05C214(TINT a_iBone, TMatrix44 &a_rMatrix) __asm__("fn_7F05C214");
     // Multiplies a_rMatrix by matrices built from the model's transform.
     void Unk7F05C25C(TINT a_iUnk, TMatrix44 &a_rMatrix) __asm__("fn_7F05C25C");
     // Walks the child list and sets two float properties on the AFXMesh
