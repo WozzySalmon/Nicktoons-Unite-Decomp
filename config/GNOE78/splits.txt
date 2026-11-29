@@ -1239,10 +1239,12 @@ game/Unk7F124A04.cpp:
 	.ctors      start:0x7F314C44 end:0x7F314C48
 	.dtors      start:0x7F315528 end:0x7F31552C
 
-game/Unk7F1277E8.cpp:
+game/APropCalamitousBarrier.cpp:
 	.vmtext     start:0x7F1277E8 end:0x7F128C9C
 	.ctors      start:0x7F314C48 end:0x7F314C4C
 	.dtors      start:0x7F31552C end:0x7F315530
+	.rodata     start:0x80074AA8 end:0x80074E98
+	.bss        start:0x8012A234 end:0x8012A264
 
 game/Unk7F128C9C.cpp:
 	.vmtext     start:0x7F128C9C end:0x7F129738

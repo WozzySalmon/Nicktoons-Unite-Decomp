@@ -61,6 +61,9 @@ public:
     void Unk7F05C808() __asm__("fn_7F05C808");
     // Writes the transform from a direction vector (APickupLife's slot 14).
     void Unk7F05BD54(const TVector4 &a_rVec, const TVector4 &a_rDir) __asm__("fn_7F05BD54");
+    // Returns 1 when the model has a hierarchy to which the scroll/alpha
+    // setters apply (fn_7F05C5C4).
+    TINT Unk7F05C5C4() __asm__("fn_7F05C5C4");
     void Unk7F05D2F0(const TVector4 &a_rVec) __asm__("fn_7F05D2F0");
     void Unk7F05C010(TINT a_iUnk) __asm__("fn_7F05C010");
     // Applies a vector to the model's FX state (AProjectileDebris).
