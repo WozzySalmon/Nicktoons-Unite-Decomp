@@ -1799,3 +1799,40 @@ overlay set through `fn_7F011158`). Found:
     conversion.
   - The original's degree-to-radian constant is 0x3C8EFA36, so the literal
     here is `0.017453294f`; `0.017453292f` compiles to 0x3C8EFA35.
+- `game/ALetterBoxHudElement.cpp` (was `game/Unk7F01C4FC.cpp`) has its real
+  source but stays NonMatching: the JellyFishHarvester walk-bar constructor
+  (`fn_7F01C4FC`, 5 instructions of scheduling) and `OnAttach`
+  (`fn_7F01C7B4`, 47 vs 49 instructions) do not match. All the other 16
+  functions and the static initialiser are VERIFIED. The unit is listed as
+  NonMatching with its `.rodata` (0x80046E10-0x80046EF0) and `.bss`
+  (0x800E89F4-0x800E8A24) ranges, so the `OK` check still passes.
+- The class is the black-bar HUD element of OpenBarnyard's
+  `HUD/ALetterBoxHudElement.{h,cpp}`: mask 0x20, a `TGenericListener` member at
+  0x18, two integer rectangles at 0x30/0x40 (top and bottom bars), and two
+  0.5625f aspect ratios at 0x50/0x54. `OnAttach` computes the bar heights from
+  the screen size at `TUnk801956D8+4+0x6C/0x6E`; `Show`/`Hide` connect and
+  disconnect an event listener; the callback draws the two filled rectangles
+  in black through `TGUIDisplayContext::Imp_DrawFilledRectangle` (the wrapper
+  in OpenBarnyard's `TGUIDisplayContext.cpp`, written as an inline member of
+  ALetterBoxHudElement here). The constructor's two default float arguments
+  create the two separate 0.5625f constants at 0x80046E5C/0x80046E60.
+- The first two functions of the unit are a constructor/destructor of a
+  separate, unregistered 0xC4-byte class whose vtable is `lbl_80046D98` and
+  whose record has the pooled string "JellyFishHarvester"; they are named by
+  address. `fn_7F01C4FC` still differs in the first ten instructions: this
+  ProDG schedules the vtable address after the `lbl_8019565C` load and the
+  `0xEB`/`lbl_80196100` setup before the vtable store, while the original does
+  the opposite (5 differing instruction words, including two relocation
+  kinds). No source order of the statements changed it, nor any of the five
+  ProDG versions.
+- `fn_7F01C7B4` reads an incoming register r10 twice (`mr r30,r10`, `mr r9,r10`)
+  and saves r30/r31, while keeping the screen height in r11 and the bar heights
+  in r0/r9. No formulation of the arithmetic reproduced those dead copies or
+  that register allocation (tried separate and inline products, named and
+  unnamed float conversions, and four orders of the rectangle stores).
+- Adding the OpenBarnyard `DrawFilledRectangle` inline wrapper to
+  `include/toshi/TGUIDisplayContext.h` broke the `OK` check: that header's
+  inline members are emitted out of line in another linked unit (it rebuilt
+  `toshi/TGUIDisplayContext.o` and shifted `.vmtext` by 0x60). Keeping the
+  wrapper inline in this unit's own header gives identical code for the caller
+  and leaves the other unit untouched.

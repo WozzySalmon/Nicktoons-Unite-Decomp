@@ -160,10 +160,12 @@ game/Unk7F018898.cpp:
 	.ctors      start:0x7F314974 end:0x7F314978
 	.dtors      start:0x7F31526C end:0x7F315270
 
-game/Unk7F01C4FC.cpp:
+game/ALetterBoxHudElement.cpp:
 	.vmtext     start:0x7F01C4FC end:0x7F01CAE0
 	.ctors      start:0x7F314978 end:0x7F31497C
 	.dtors      start:0x7F315270 end:0x7F315274
+	.rodata     start:0x80046E10 end:0x80046EF0
+	.bss        start:0x800E89F4 end:0x800E8A24
 
 game/Unk7F01CAE0.cpp:
 	.vmtext     start:0x7F01CAE0 end:0x7F01FB44
