@@ -2331,3 +2331,7 @@ overlay set through `fn_7F011158`). Found:
   `// slot N` comments, with the child's functions) and new slots.
   AEnemy's own overrides have delta -0x10 in the table: they adjust `this`
   from the ANTCharEntity part back to the whole object.
+- `include/game/AAIBehaviour.h` (0xE0 bytes, constructor fn_7F1B7454, vtable
+  lbl_800977B0) derives from ANTEntityComponent (TObject's three slots come
+  first, so ANTEntityComponent's own slots are 4-10); its slots were written
+  by `tools/vtdecl.py`.

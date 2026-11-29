@@ -16,13 +16,13 @@ class ANTEntityComponent : public TObject, public T2GenericSList::Node {
 public:
     ANTEntityComponent();
     virtual ~ANTEntityComponent() {}
-    virtual void SetUnk10(TINT a_iUnk) __asm__("fn_7F0BB474");
-    virtual void Unk5() __asm__("fn_7F0BB47C");
-    virtual void Unk6() __asm__("fn_7F0BB480");
-    virtual void Unk7() __asm__("fn_7F0BB484");
-    virtual void Unk8() __asm__("fn_7F0BB488");
-    virtual void Unk9(TFLOAT a_fDeltaTime) __asm__("fn_7F0BB48C");
-    virtual void Unk10() __asm__("fn_7F0BB490");
+    virtual void SetUnk10(TINT a_iUnk) __asm__("fn_7F0BB474"); // slot 4
+    virtual void Unk5() __asm__("fn_7F0BB47C"); // slot 5
+    virtual void Unk6() __asm__("fn_7F0BB480"); // slot 6
+    virtual void Unk7() __asm__("fn_7F0BB484"); // slot 7
+    virtual void Unk8() __asm__("fn_7F0BB488"); // slot 8
+    virtual void Unk9(TFLOAT a_fDeltaTime) __asm__("fn_7F0BB48C"); // slot 9
+    virtual void Unk10() __asm__("fn_7F0BB490"); // slot 10
 
     // Set by the constructor.
     TFLOAT m_fUnk08; // 0x08: 1/60

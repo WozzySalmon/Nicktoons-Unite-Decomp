@@ -6,8 +6,8 @@ and prints, for each slot that differs, the declaration to put in the
 child class: an override copies the parent's declaration of that slot
 (found in the HEADERs by its "// slot N" comment; a later header wins)
 with the child's function as its label; a new slot is named after its
-function, void with no arguments (a new pure slot is UnkN() = 0). The destructor (slot 1) is left out:
-declare it yourself. Example, AEnemy's main vtable against ANTCharEntity's:
+function, void with no arguments (a new pure slot is UnkN() = 0). The destructor (slot 1, or a `_._` name)
+and GetClass are left out: declare them yourself. Example, AEnemy's main vtable against ANTCharEntity's:
 
     python3 tools/vtdecl.py lbl_8005C838 lbl_800545E8 include/game/ANTWorldEntity.h \\
         include/game/ANTWorldEntityAnimated.h include/game/ANTCharEntity.h
@@ -35,8 +35,8 @@ def main():
     for line in out.splitlines():
         p = line.split()
         slot, delta, fn, kind = int(p[0]), p[1], p[2], p[3]
-        if slot == 1:
-            continue
+        if slot == 1 or fn.startswith(("_._", "GetClass__")):
+            continue  # the destructor and TObject's GetClass: declared by hand
         if fn == "__pure_virtual" and kind == "new":
             print(f"    virtual void Unk{slot}() = 0; // slot {slot}: pure")
             continue
