@@ -15,7 +15,7 @@ extern TFLOAT lbl_80198384 __asm__("lbl_80198384");
 extern TFLOAT lbl_80198398 __asm__("lbl_80198398");
 
 AShieldPopper::AShieldPopper(void *a_pOwner)
-    : AShield(lbl_80197030, "fx_vladshieldglow", a_pOwner, 0.35f)
+    : AShield(lbl_80197030, "fx_vladshieldglow", a_pOwner, 1.4f)
 {
     for (TINT i = 0; i < 3; i++)
         m_apUnk150[i] = new TUnk7F1F4810();
