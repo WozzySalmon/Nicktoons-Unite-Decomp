@@ -20,6 +20,8 @@ public:
 
     // Called by AJellyFishHarvesterSchedule's slot 17.
     void Unk7F1C1A70() __asm__("fn_7F1C1A70");
+    // Returns the AI behaviour at 0x20 (fn_7F0C59F8).
+    void *Unk7F0C59F8() __asm__("fn_7F0C59F8");
 
     virtual void Unk8() __asm__("fn_7F0C596C"); // slot 8
     // fn_7F0E2468 uses this slot's id and returns the schedule-table record.

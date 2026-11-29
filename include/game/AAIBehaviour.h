@@ -35,7 +35,9 @@ public:
     virtual void Unk7F1B9434() __asm__("fn_7F1B9434"); // slot 18
     virtual void Unk7F1B7858() __asm__("fn_7F1B7858"); // slot 19
     virtual void Unk7F1B79E8() __asm__("fn_7F1B79E8"); // slot 20
-    virtual void Unk7F1B9338() __asm__("fn_7F1B9338"); // slot 21
+    // fn_7F1B9338 returns the pointer at 0xC4->0x8; APlanktonSchedule's
+    // fn_7F10A914 passes it to the behaviour's slot 49.
+    virtual void *Unk7F1B9338() __asm__("fn_7F1B9338"); // slot 21
     // fn_7F1B9280 returns the list node it found in r3, and its override
     // fn_7F0AEBDC returns the same node (ADannyBehaviour).
     virtual T2GenericDList::Node *Unk7F1B9280() __asm__("fn_7F1B9280"); // slot 22

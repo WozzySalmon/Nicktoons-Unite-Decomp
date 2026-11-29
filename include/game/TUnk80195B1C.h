@@ -3,11 +3,14 @@
 
 #include "toshi/Defines.h"
 
-// What ACalamitousSchedule reads through the sdata pointer at 0x80195B1C:
-// a pointer at +0xC to an object whose float at +0x128 is the time limit
-// for the 0xAF interrupt.
+// What the schedules read through the sdata pointer at 0x80195B1C: a
+// pointer at +0xC to an object whose float at +0x128 is the time limit for
+// ACalamitousSchedule's 0xAF interrupt (APlanktonSchedule's slot 19 reads
+// the float at +0xF8).
 struct TUnk80195B1CObject {
-    TUINT8 m_aUnk0[0x128]; // 0x00..0x127
+    TUINT8 m_aUnk0[0xF8];  // 0x00..0xF7
+    TFLOAT m_fUnkF8;       // 0xF8
+    TUINT8 m_aUnkFC[0x2C]; // 0xFC..0x127
     TFLOAT m_fUnk128;      // 0x128
 };
 

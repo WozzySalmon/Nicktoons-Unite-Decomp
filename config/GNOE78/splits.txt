@@ -1099,10 +1099,12 @@ game/Unk7F109C5C.cpp:
 	.ctors      start:0x7F314C04 end:0x7F314C08
 	.dtors      start:0x7F3154E8 end:0x7F3154EC
 
-game/Unk7F10A73C.cpp:
+game/APlanktonSchedule.cpp:
 	.vmtext     start:0x7F10A73C end:0x7F10AF08
 	.ctors      start:0x7F314C08 end:0x7F314C0C
 	.dtors      start:0x7F3154EC end:0x7F3154F0
+	.rodata     start:0x8006FD90 end:0x80070008
+	.bss        start:0x801298E8 end:0x80129990
 
 game/Unk7F10AF08.cpp:
 	.vmtext     start:0x7F10AF08 end:0x7F111658

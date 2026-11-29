@@ -4739,3 +4739,46 @@ vtable, and a TPString8Static holds "L13_CS2".
   - Placeholder headers TUnk7F11BAB0.h (the owner's pointer at 0x850) and
     TUnk80195B1C.h (the global's object at +0xC) only declare what this unit
     reads.
+- `game/APlanktonSchedule.cpp` (was `game/Unk7F10A73C.cpp`) has its real source
+  but stays NonMatching: 13 of its 15 functions and all of its data match. The
+  two that do not are slot 16 (`Unk7F1C0EC0__17APlanktonSchedulei`, 0x7F10A914:
+  `ProDG 3.7      differs: 102 vs 109 instructions, 99 differ`, first differing
+  line `!! cmpwi r4,33` / `mr r5, r4`) and slot 17 (`Unk7F1C0358__17APlanktonSchedulei`, 0x7F10AAC8:
+  `ProDG 3.7      differs: 112 vs 138 instructions, 132 differ`, first differing
+  line `!! mr r30,r3` / `mr r31, r3`). Tried for slot 16: switch vs nested
+  range tests, locals for the schedule id, the manager and the two behaviour
+  pointers, `goto` to the end of the switch, and all four ProDG versions.
+  The original copies `this` to r31 and the id to r5 and duplicates the
+  vtable loads and the slot-33 call in both arms; the compiled code keeps
+  them in fewer registers and merges the two call tails.
+  Slot 17 (`fn_7F10AAC8`, `fn_7F0C660C`) reads a float in f1, but
+  `AEnemySchedule.h` declares it `Unk7F1C0358(TINT)`. The derived class keeps
+  that shared declaration so its vtable is right; a two-argument override
+  becomes an extra vtable slot instead of replacing slot 17.
+- The schedule registers five definitions (ids 0x8A-0x8E) in the table at
+  0x80129924. `PlanktonSchedule_Dash` uses the 0x70-byte interrupt list at
+  `lbl_80197E5C`; declaring that as `const TINT` (not an array) makes GCC
+  load its address as `li r7, lbl_80197E5C@sda21`, which is what the original
+  does. The tables and strings are emitted in source order ahead of the
+  floats, vtable and class name. `s_strStunned = "stunned_flinch"` is the
+  only TPString8Static the static initialiser constructs.
+- `.rodata` has two values no analysed function uses: "centreway" after the
+  TRenderName message and -1.0f after slot 19's constants. Two `TSTRIPPED`
+  inline members of APlanktonSchedule (`StrippedString`, `StrippedConstant`)
+  emit them in that order; a stripped free function would not be a stand-in
+  for the original's class code.
+- The five task tables are defined after GetClass and the two Create functions,
+  so GCC names the static initialiser after GetClass (the original's name).
+  Defining them first names it after `s_aPlanktonBombardTasks`. The own functions have
+  no address labels: their `fn_` names are renamed in link.json to the
+  mangled names from `objdump -t`.
+- Shared headers extended: `AAIBehaviour::Unk7F1B9338` (slot 21) returns the
+  `void *` that `fn_7F10A914` passes to slot 49; `ANTWorldEntity::Unk7F0846AC`
+  and `ANTCharEntity::Unk7F0846AC` (slot 50) return the `TFLOAT` compared in
+  slot 17; `ANTCharEntity::Unk7F080490` (slot 114) returns the `TFLOAT`
+  compared for schedule 0xB8, so `ASyndicateGrunt.h` and
+  `ADoomsdayTrooper.h` were changed to match; `TUnk80195D14` gained
+  `Unk7F1C73CC`, and `AEnemySchedule` gained `Unk7F0C59F8`.
+- New placeholders: `APlankton.h` (an AEnemyBoss with fields at 0x418 and
+  0x424), `AEnemyBehaviour.h` (slots 47-50 of lbl_8005CFC8),
+  `TUnk80195B1C.h` (the object with the float at 0xF8).

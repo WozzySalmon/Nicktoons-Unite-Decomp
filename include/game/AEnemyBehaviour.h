@@ -33,8 +33,11 @@ public:
     virtual void Unk7F1B9C5C() __asm__("fn_7F0C3600"); // slot 46
     virtual void Unk7F0C16F8() __asm__("fn_7F0C16F8"); // slot 47
     virtual void Unk7F0C17FC() __asm__("fn_7F0C17FC"); // slot 48
-    virtual void Unk7F0C14B8() __asm__("fn_7F0C14B8"); // slot 49
-    virtual void Unk7F0C15AC() __asm__("fn_7F0C15AC"); // slot 50
+    // fn_7F0C14B8 tests the target for null, then reads its translation at
+    // 0x60 and calls a search on the behaviour's entity.
+    virtual TBOOL Unk7F0C14B8(class ANTWorldEntity *a_pTarget, TINT a_iUnk) __asm__("fn_7F0C14B8"); // slot 49
+    // fn_7F0C15AC calls slot 49 with the result of slot 21 and its argument.
+    virtual void Unk7F0C15AC(TINT a_iUnk) __asm__("fn_7F0C15AC"); // slot 50
     virtual void Unk7F0C2374() __asm__("fn_7F0C2374"); // slot 51
     virtual void Unk7F0C229C() __asm__("fn_7F0C229C"); // slot 52
     virtual void Unk7F0C3568() __asm__("fn_7F0C3568"); // slot 53

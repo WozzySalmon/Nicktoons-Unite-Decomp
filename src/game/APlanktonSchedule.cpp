@@ -1,0 +1,190 @@
+// Unit 0x7F10A73C-0x7F10AF08 (to become game/APlanktonSchedule.cpp):
+// APlanktonSchedule (include/game/APlanktonSchedule.h).
+
+#include <new>
+// Nothing here uses it, but the original's .rodata has TRenderName's
+// "[ERROR]" message after "bad_alloc" (at 0x8006FDA0).
+#include "toshi/TRenderName.h"
+#include "toshi/TPString8Static.h"
+#include "game/APlanktonSchedule.h"
+#include "game/AEnemyBehaviour.h"
+#include "game/AAnimatableObject.h"
+#include "game/ANTCharEntity.h"
+#include "game/APlankton.h"
+#include "game/TUnk80195B1C.h"
+#include "game/TUnk80195D14.h"
+#include "game/TUnk80195F00.h"
+
+extern const TINT lbl_80197E5C __asm__("lbl_80197E5C");
+
+static TPString8Static s_strStunned = "stunned_flinch";
+extern TUnk7F1C27E4Table<5> g_oUnk80129924;
+
+TClass *APlanktonSchedule::GetClass() const { return &ms_oClass; }
+TObject *APlanktonSchedule::CreateTObject() { return new APlanktonSchedule(); }
+TObject *APlanktonSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APlanktonSchedule(); }
+
+// The task pairs and interrupt list used by InitialiseClass, in emission
+// order. The first table starts at an 8-byte boundary; its pairs are 8 bytes,
+// so no extra alignment is needed here.
+extern const TUnk7F1C2378Pair s_aPlanktonBombardTasks[3] = {
+    {0xB5, 3.17f}, {0x21, 0.0f}, {0xB4, 3.0f},
+};
+extern const TUnk7F1C2378Pair s_aPlanktonLaserTasks[2] = {
+    {0xB3, 1.93f}, {0x1F, 0.0f},
+};
+extern const TUnk7F1C2378Pair s_aPlanktonDashTasks[6] = {
+    {0x21, 0.0f}, {0x1F, 0.0f}, {0xB7, 0.5f}, {0xB8, 0.0f}, {0xB9, 0.33f}, {0xBA, 1.67f},
+};
+extern const TUnk7F1C2378Pair s_aPlanktonFleeTasks[2] = {
+    {0xB6, 2.33f}, {0x21, 0.0f},
+};
+extern const TUnk7F1C2378Pair s_aPlanktonStunnedTasks[4] = {
+    {7, 0.0f}, {0xBB, 2.47f}, {0x26, 0.0f}, {0x29, 2.53f},
+};
+void APlanktonSchedule::InitialiseClass()
+{
+    const void *pList = TNULL;
+    g_oUnk80129924.m_iUnk0 = 0x8A;
+    g_oUnk80129924.Get(0x8A)->Unk7F1C27E4(0x8A, s_aPlanktonBombardTasks, 3, pList, 0, "PlanktonSchedule_Bombard");
+    pList = TNULL;
+    g_oUnk80129924.Get(0x8B)->Unk7F1C27E4(0x8B, s_aPlanktonLaserTasks, 2, pList, 0, "PlanktonSchedule_Laser");
+    g_oUnk80129924.Get(0x8C)->Unk7F1C27E4(0x8C, s_aPlanktonDashTasks, 6, &lbl_80197E5C, 1, "PlanktonSchedule_Dash");
+    pList = TNULL;
+    g_oUnk80129924.Get(0x8D)->Unk7F1C27E4(0x8D, s_aPlanktonFleeTasks, 2, pList, 0, "PlanktonSchedule_Flee");
+    pList = TNULL;
+    g_oUnk80129924.Get(0x8E)->Unk7F1C27E4(0x8E, s_aPlanktonStunnedTasks, 4, pList, 0, "PlanktonSchedule_Stunned");
+}
+
+void APlanktonSchedule::DeinitialiseClass() {}
+
+APlanktonSchedule::APlanktonSchedule() {}
+
+TBOOL APlanktonSchedule::Unk7F1C0EC0(TINT a_iUnk)
+{
+    TINT iUnk = a_iUnk;
+    m_pUnk18->m_fUnkC = 0.0f;
+    switch (iUnk) {
+    case 0x21: {
+        AEnemyBehaviour *pBehaviour = (AEnemyBehaviour *)Unk7F0C59F8();
+        if (pBehaviour->Unk7F0C14B8((ANTWorldEntity *)((AEnemyBehaviour *)m_pUnk20)->Unk7F1B9338(), 0))
+            ((AEnemyBehaviour *)m_pUnk20)->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x21);
+        else {
+            pBehaviour = (AEnemyBehaviour *)Unk7F0C59F8();
+            pBehaviour->Unk7F0C14B8((ANTWorldEntity *)TUnk80195D14::ms_pSingleton->Unk7F1C73CC(), 0);
+            ((AEnemyBehaviour *)m_pUnk20)->Unk7F1B9C20(-1, 0x21);
+        }
+        return TFALSE;
+    }
+    case 0xB2:
+    case 0xB3:
+    case 0xB4:
+    case 0xB5:
+    case 0xB6:
+    case 0xB7:
+    case 0xB8:
+    case 0xB9:
+    case 0xBA:
+    case 0xBB:
+        ((AEnemyBehaviour *)m_pUnk20)->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, -1);
+        return TFALSE;
+    default:
+        break;
+    }
+    return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
+}
+
+void APlanktonSchedule::Unk7F1C0358(TINT a_iUnk)
+{
+    if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() == 1)
+        return;
+    switch (a_iUnk) {
+    case 0x1F: {
+        AEnemyBehaviour *pBehaviour = (AEnemyBehaviour *)Unk7F0C59F8();
+        pBehaviour->Unk7F0C15AC(0);
+        AEnemySchedule::Unk7F1C0358(a_iUnk);
+        break;
+    }
+    case 0x26: {
+        TFLOAT fLimit = m_pUnk18->m_fUnkC;
+        ANTCharEntity *pEntity = (ANTCharEntity *)((TUINT8 *)m_pUnk0C - 0x10);
+        if (!(fLimit <= pEntity->Unk7F1074C4()))
+            return;
+        if (((APlankton *)m_pUnk0C)->m_pAnimD0->Unk7F020E64(s_strStunned.m_oString) != 0)
+            return;
+        Unk7F1C0C58(0x26, 0);
+        break;
+    }
+    case 0xB8: {
+        ANTCharEntity *pEntity = (ANTCharEntity *)((TUINT8 *)m_pUnk0C - 0x10);
+        TFLOAT fLimit = m_pUnk18->m_fUnkC;
+        if (!(fLimit <= pEntity->Unk7F0846AC()))
+            return;
+        Unk7F1C0C58(0xB8, 0);
+        break;
+    }
+    case 0xB5:
+        if (((APlankton *)m_pUnk0C)->m_iUnk424 != 1)
+            return;
+        Unk7F1C0C58(0xB5, 0);
+        break;
+    case 0x28:
+    case 0x29:
+    case 0xB2:
+    case 0xB6:
+    case 0xB7:
+    case 0xB9:
+    case 0xBA:
+    case 0xBB:
+        if (Unk7F0C7660() == 0)
+            return;
+        Unk7F1C0C58(a_iUnk, 0);
+        break;
+    default:
+        AEnemySchedule::Unk7F1C0358(a_iUnk);
+    }
+}
+
+TFLOAT APlanktonSchedule::Unk7F0C7600()
+{
+    switch (((APlankton *)m_pUnk0C)->m_iUnk418) {
+    case 1:
+        return 1.0f;
+    case 2:
+        return g_pUnk80195B1C->m_pUnkC->m_fUnkF8;
+    default:
+        return 0.0f;
+    }
+}
+
+void APlanktonSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
+{
+    AEnemySchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
+}
+
+void *APlanktonSchedule::Unk7F1C1D6C(TINT a_iUnk)
+{
+    TBOOL bInRange = 0;
+    if (a_iUnk >= g_oUnk80129924.m_iUnk0)
+        bInRange = (a_iUnk < g_oUnk80129924.m_iUnk0 + 5);
+    if (bInRange)
+        return g_oUnk80129924.Get(a_iUnk);
+    return AEnemySchedule::Unk7F1C1D6C(a_iUnk);
+}
+
+TFLOAT APlanktonSchedule::StrippedConstant()
+{
+    static const TFLOAT s_fNegOne[1] = {-1.0f};
+    return s_fNegOne[0];
+}
+
+TClass APlanktonSchedule::ms_oClass("APlanktonSchedule", &AEnemySchedule::ms_oClass,
+                                     APlanktonSchedule::CreateTObject,
+                                     APlanktonSchedule::CreateTObjectInPlace,
+                                     APlanktonSchedule::InitialiseClass,
+                                     APlanktonSchedule::DeinitialiseClass,
+                                     0x10000, sizeof(APlanktonSchedule), 4);
+
+TUnk7F1C27E4Table<5> g_oUnk80129924;
+// The table's base id is set in InitialiseClass; its constructor runs after
+// the TClass's.

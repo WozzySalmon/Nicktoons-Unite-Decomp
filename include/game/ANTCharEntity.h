@@ -22,6 +22,8 @@ public:
     ANTCharEntity(const TPString8 &a_rName) __asm__("fn_7F078DE0");
     // Rotates (0, 0, 1) by the entity's rotation and returns it (fn_7F084050).
     TVector4 Unk7F084050() const __asm__("fn_7F084050");
+    // Ignores its receiver and reads a float from lbl_80195B1C's object.
+    TFLOAT Unk7F1074C4() const __asm__("fn_7F1074C4");
     virtual ~ANTCharEntity(); // slot 1
 
     virtual void Unk5() __asm__("fn_7F07CCA0"); // slot 5
@@ -37,7 +39,8 @@ public:
     virtual void Unk7F084674() __asm__("fn_7F080404"); // slot 42
     virtual void Unk7F084680() __asm__("fn_7F080540"); // slot 44
     virtual TINT Unk7F084688() __asm__("fn_7F080390"); // slot 45
-    virtual void Unk7F0846AC() __asm__("fn_7F08052C"); // slot 50
+    // fn_7F10AAC8 compares this slot's float result with the task's time.
+    virtual TFLOAT Unk7F0846AC() __asm__("fn_7F08052C"); // slot 50
     virtual void Unk7F084724(TVector4 &a_rOut) __asm__("fn_7F07F8D8"); // slot 61
     virtual void Unk7F082B04(const TVector4 &a_rcColour) __asm__("fn_7F07AEAC"); // slot 66
     virtual void Unk7F084794() __asm__("fn_7F07C818"); // slot 67
@@ -76,7 +79,8 @@ public:
     virtual TINT Unk7F080484() __asm__("fn_7F080484"); // slot 111: the original returns 1
     virtual void Unk7F07FC00() __asm__("fn_7F07FC00"); // slot 112
     virtual void Unk7F08048C() __asm__("fn_7F08048C"); // slot 113
-    virtual void Unk7F080490() __asm__("fn_7F080490"); // slot 114
+    // fn_7F10AAC8 compares this slot's float result with the task's time.
+    virtual TFLOAT Unk7F080490() __asm__("fn_7F080490"); // slot 114
     virtual void Unk7F080494() __asm__("fn_7F080494"); // slot 115
     virtual void Unk7F0804A0() __asm__("fn_7F0804A0"); // slot 116
     virtual void Unk7F0804A8() __asm__("fn_7F0804A8"); // slot 117

@@ -32,7 +32,7 @@ public:
     virtual TINT Unk7F080484() __asm__("fn_7F0D9478"); // slot 111
     virtual void Unk7F07FC00() __asm__("fn_7F0D8E8C"); // slot 112
     virtual void Unk7F08048C() __asm__("fn_7F0D8CD4"); // slot 113
-    virtual void Unk7F080490() __asm__("fn_7F0D8E0C"); // slot 114
+    virtual TFLOAT Unk7F080490() __asm__("fn_7F0D8E0C"); // slot 114
     virtual void Unk7F080494() __asm__("fn_7F0D946C"); // slot 115
     virtual void Unk7F0804C0() __asm__("fn_7F0D7B04"); // slot 120
     virtual void Unk7F0804C4() __asm__("fn_7F0D9480"); // slot 121
