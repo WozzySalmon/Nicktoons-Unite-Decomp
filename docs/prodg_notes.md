@@ -3309,3 +3309,26 @@ overlay set through `fn_7F011158`). Found:
   for strict mode; unlike the bronze token, this unit's vtables are all
   inside its own range. `link_unit.py` splits `lbl_8007E420` at 0x8007E438,
   where the next unit's "bad_alloc" block begins.
+- `game/APickupNickTokenSilver.cpp` (was `game/Unk7F146F14.cpp`) is linked: all
+  616 code bytes and the unit's `.rodata`/`.bss` ranges match byte for byte,
+  `main.dol`/`vmtext.bin` both print OK and `check_link.py` reports 0 missing
+  names. It is the silver Nick token: an `APickupSolid` whose constructor
+  passes `"nicktokensilver"`, type `0x7D` and `0.0f` to the parent, then writes
+  2 at 0x15C; slot 73 returns 10.
+  - The class mirrors `APickupNickToken` exactly: both inline functions are
+    empty/in-one-line and appear after the static initialiser (the inline
+    destructor `fn_7F1470D4`, then `Unk73` `fn_7F14711C`), so `TDEFINE_CLASS`
+    and an inline `Unk73` in the header give the original function order.
+    `vtdecl.py lbl_8007E740 lbl_8007E0B0` shows the two vtables differ only in
+    the destructor's address; the main vtables differ at the destructor and
+    slot 73, so no new slots were needed.
+  - `link.json` renames the constructor, inline destructor, slot-73 override
+    and the three vtables stored by the constructor. `.rodata`
+    `0x8007E438-0x8007E780` starts at the unit's `"bad_alloc"` block (the
+    previous unit's `APickupNickTokenGold` string ends at 0x8007E438) and
+    includes the `TRenderName.h` "[ERROR] ..." string, the token name, the
+    constructor's 0.0f, and the own vtables before the class name. `.bss`
+    `0x8012AA70-0x8012AAA0` is the 0x30-byte `ms_oClass`.
+  - fncmp is VERIFIED for all nine non-`_GLOBAL_` functions; the two
+    `_GLOBAL_.I/.D` functions are UNVERIFIED only because their target, the
+    local static initialiser, has no address name in `symbols.txt`.
