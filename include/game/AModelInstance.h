@@ -97,6 +97,8 @@ public:
     // two models; their arguments and return types come from those calls.
     void Unk7F05CEC8(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F05CEC8");
     void Unk7F05CD80(TINT a_iUnk) __asm__("fn_7F05CD80");
+    // Scales the model's size (called by the two pickup helpers).
+    void Unk7F05D520(TFLOAT a_fUnk) __asm__("fn_7F05D520");
 };
 
 #endif

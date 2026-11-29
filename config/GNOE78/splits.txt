@@ -1524,10 +1524,12 @@ game/Unk7F1483B4.cpp:
 	.ctors      start:0x7F314D04 end:0x7F314D08
 	.dtors      start:0x7F3155E8 end:0x7F3155EC
 
-game/Unk7F14934C.cpp:
+game/APickupSubquestToken.cpp:
 	.vmtext     start:0x7F14934C end:0x7F14A7A4
 	.ctors      start:0x7F314D08 end:0x7F314D0C
 	.dtors      start:0x7F3155EC end:0x7F3155F0
+	.rodata     start:0x8007F7E0 end:0x8007FB28
+	.bss        start:0x8012AB60 end:0x8012AB90
 
 game/Unk7F14A7A4.cpp:
 	.vmtext     start:0x7F14A7A4 end:0x7F14BA28

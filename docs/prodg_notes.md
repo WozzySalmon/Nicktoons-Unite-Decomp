@@ -6649,3 +6649,34 @@ semantics and calls but ProDG's register allocation/store ordering differs.
   - `TUnk7F1F8024` is a 0xC-byte model holder whose methods live in the following unit; it is declared with address-named functions.
   - The writer-order quirks are in the unresolved functions: GCC reorders independent float stores (fn_7F1F6EC0, fn_7F1F7B64) and reloads the duration instead of keeping it in a register (fn_7F1F6AEC), and the wrap loops in fn_7F1F6ED4 use `cror so` where the original uses `cror un`. The constructor's defaults also land in different registers and the `.rodata` constants follow a different order.
   - Names: `AWalkerShield` from the TClass name string; slot names (`Unk7F082B5C`, `Unk7F083FF4`, `Unk7F084118`, `Unk7F08461C`) from the parent headers and `vtdecl.py`; everything else from function addresses. No Toshi decomp has this class.
+- `game/APickupSubquestToken.cpp` (was `game/Unk7F14934C.cpp`) has its real
+  source but stays NonMatching: 15/25 functions verify, 2 are UNVERIFIED only
+  until their local `_GLOBAL_.I/.D` targets are named, and 8 still differ.
+  The class is an APickupSolid with the "jw_spanna" model, type 0x7B and slot
+  73 returning 0; its constructor, inline destructor, class registration and
+  static initialiser all match. The unit also holds two helpers:
+  `TUnk7F14934C` (0x18 bytes, the "powerupsmall" models embedded in
+  APickupUnlimitedPower) and `TUnk7F149AF8` (0x80 bytes, the "DamageBoost"
+  models embedded twice in APickupDamageBoost). Both keep two model refs at
+  0/4, a third at 8, and a one-slot vtable at 0x14 / 0x70.
+- The helpers' rodata (model names, glow constants at 0x8007F7A0-0x8007F7C4,
+  and their one-slot vtables) sits *before* this unit's `bad_alloc` block at
+  0x8007F7E0, i.e. in a different source file's data. A single source file
+  emits those literals and vtables in its own object, so the unit's rodata
+  cannot be linked byte-for-byte yet; it keeps the original bytes.
+- The exact float values matter: 0x8007F7A0 = 1.0, 0x8007F7A4 = 0.05,
+  0x8007F7A8 = 30.0, 0x8007F7AC/0x8007F7B0 = 0.33, 0x8007F7B4/0x8007F7C4 =
+  1.0, 0x8007F7B8 = 0.5, 0x8007F7BC = 4.0, 0x8007F7C0 = 0.3. The
+  DamageBoost setter's two branches are `(x - 0.5f) * 4.0f - 1.0f` for x > 0.5
+  and `2.0f * (1.0f - 2.0f * x) - 1.0f` otherwise.
+- `TMatrix44::Multiply` writes into a local matrix, which the original copies
+  to a second local before using its forward and translation rows; writing the
+  vector result into separate locals instead of those rows adds a whole stack
+  frame's worth of code (98 vs 95 instructions in Unk7F14A35C).
+- ProDG picks different store orders for the same TVector4 literal depending
+  on the surrounding expression: the two constructors differ from the original
+  only in the order of two `stfs`/`lwz` pairs (8 and 12 instructions).
+- The two matching destructors of the helpers use an explicit pointer-induction
+  release loop; the compiler still keeps one extra CR save and emits 4 more
+  instructions than the original.
+- The checker's rename findings were already applied: every function this unit defines (including the two inline members and the local `_GLOBAL_.I/.D` names) is mapped in `link.json`, the original symbol names in `symbols.txt` are the compiled mangled names, and `self_check.py game/Unk7F14934C.cpp` is clean. Rerunning `link_unit.py` would now refuse to rename symbols that are already renamed.

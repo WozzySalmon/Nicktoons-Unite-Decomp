@@ -1,0 +1,33 @@
+#ifndef GAME_TUNK7F149AF8_H
+#define GAME_TUNK7F149AF8_H
+
+#include "game/AModelInstance.h"
+#include "game/TUnk7F1E6C70.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TRef.h"
+
+// The 0x80-byte helper embedded twice in APickupDamageBoost (at 0x250,
+// stride 0x80). It owns the "DamageBoost" model, a matrix and a glow
+// controller; the code is in src/game/APickupSubquestToken.cpp. Its one-slot
+// vtable is lbl_8007F7C8.
+class TUnk7F149AF8 {
+public:
+    TUnk7F149AF8();
+    virtual ~TUnk7F149AF8();
+
+    void Unk7F149F30(const TString8 &a_rName1, const TString8 &a_rName2, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3);
+    void Unk7F14A1F0(TINT a_iUnk);
+    void Unk7F14A250(const TMatrix44 &a_rMatrix, TFLOAT a_fScale);
+    void Unk7F14A35C(const TMatrix44 &a_rMatrix);
+    void Unk7F14A4E4();
+
+    TRef<AModelInstance> m_aUnk0[2]; // 0x0, 0x4
+    TRef<AModelInstance> m_oUnk8;    // 0x8
+    TINT m_iUnkC;                    // 0xC
+    TMatrix44 m_oMatrix;             // 0x10
+    TUnk7F1E6C70 m_oUnk50;          // 0x50
+
+    // The vtable pointer sits at 0x70, after the data of this class.
+};
+
+#endif
