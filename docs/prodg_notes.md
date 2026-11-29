@@ -5392,3 +5392,51 @@ Findings worth keeping:
     holder). The ribbon helper functions were added to `TUnk800A6170.h` and
     `m_fUnk154` to `TUnk8019599CInner`; other units using those headers
     still build.
+- `game/AProjectileCrockerSpawnGrunt.cpp` (was `game/Unk7F17031C.cpp`) has its
+  real source but stays NonMatching. All class-registration functions, the
+  constructor, `Unk04`, `Unk07`, `Unk7F170C28` and the static initialiser
+  verify; `Unk03` (214 original instructions), `Unk06` (70), `Unk05` (140) and
+  the destructor (72) do not. The unit is linked with its `.rodata`
+  (0x8008A298-0x8008A3D8) and `.bss` (0x8012B5A0-0x8012B5D0). The projectile
+  is an AProjectile (vptr at 8) with a 0x40-byte trajectory helper at 0x50
+  (TUnk7F1ACC00, whose unit is still the original's code) and two
+  `TRef<AModelInstance>` references at 0x90/0x94 ("fx_crockerspawngrenade"
+  and "...grenadeglow" from the model-manager singleton at lbl_801958A0).
+  Its update advances the trajectory, runs a 0x100-entry collision query and
+  calls the damage helper, then always calls the virtual release.
+
+- The two model references are now real counted members (`TRef<AModelInstance>
+  m_pUnk90/m_pUnk94`), assigned from the manager lookup and released with
+  `m_pUnk90 = TNULL;`. No reference count is written by hand. With TRef, the
+  releases compile with `addi r3,r3,0xb8` before the virtual `Delete(3)` call
+  and without the original's extra reload/null check; the destructor's
+  compiler-written TRef cleanups also run in a different order from the
+  original's. This is the known open problem in AModelInstance's class
+  layout: its TObject-like part is at 0xB8, so `Delete()` through the C++
+  vptr at 0 is not the original call. `Unk05`, `Unk06` and the destructor are
+  therefore left differing rather than worked around with a view class or
+  hand-written refcount code.
+
+- All six of this unit's own functions are declared without `__asm__` labels
+  and renamed in symbols.txt to their mangled names (constructor, destructor,
+  Unk03-Unk07 and Unk7F170C28). Only the out-of-unit trajectory destructor
+  keeps an `__asm__`-free declaration plus a separate `tools/rename.py`:
+  `fn_7F1ACD68` -> `_._12TUnk7F1ACC00`, because `link_unit.py` refuses renames
+  outside the unit's ranges.
+
+- Main's `include/game/TUnk801958E8.h` declares `Unk7F063540` with a TINT
+  result; the call here needs the result as a pointer. No declaration was
+  changed: the integer is cast at the call site, which emits the same `mr. r3,r3`
+  and use of r3. `AProjectile`'s constructor argument is a TINT on main, so
+  this unit passes `0x1B` as an int. Main's `AModelInstance.h` lacked only
+  `Unk7F05BBDC(const TMatrix44 &)`, which was added there.
+
+- `Unk03` initialises a 0x100-element, 0x14-byte local array that no call ever
+  reads. A local `TUnk7F1708AC aUnk[0x100]` with an inline constructor
+  reproduces the loop (and the 0x1488-byte stack frame), but the compiled code
+  keeps the table 4 bytes lower than the original and drops some of the dead
+  copies of the target/negated direction vectors, so it still differs.
+
+- Full check after this review: `python3 configure.py && rm -f build/GNOE78/ok
+  && ninja` prints both `main.dol: OK` and `vmtext.bin: OK`;
+  `tools/check_link.py` reports 200 linked units, 0 missing names.

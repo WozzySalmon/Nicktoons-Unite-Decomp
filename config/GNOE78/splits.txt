@@ -1754,10 +1754,12 @@ game/Unk7F16F954.cpp:
 	.ctors      start:0x7F314DC4 end:0x7F314DC8
 	.dtors      start:0x7F3156A4 end:0x7F3156A8
 
-game/Unk7F17031C.cpp:
+game/AProjectileCrockerSpawnGrunt.cpp:
 	.vmtext     start:0x7F17031C end:0x7F170D7C
 	.ctors      start:0x7F314DC8 end:0x7F314DCC
 	.dtors      start:0x7F3156A8 end:0x7F3156AC
+	.rodata     start:0x8008A298 end:0x8008A3D8
+	.bss        start:0x8012B5A0 end:0x8012B5D0
 
 game/Unk7F170D7C.cpp:
 	.vmtext     start:0x7F170D7C end:0x7F1720E8

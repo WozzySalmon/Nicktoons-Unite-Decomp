@@ -1,0 +1,28 @@
+#ifndef GAME_TUNK7F1ACC00_H
+#define GAME_TUNK7F1ACC00_H
+
+#include "toshi/Defines.h"
+#include "toshi/TVector4.h"
+
+// A 0x40-byte trajectory/planner helper whose unit (game/Unk7F1ACA78.cpp) is
+// still the original's code. The functions here are the ones the crocker
+// projectiles call; the class keeps their addresses as names.
+class TUnk7F1ACC00 {
+public:
+    TUnk7F1ACC00() __asm__("fn_7F1ACC00");
+    ~TUnk7F1ACC00(); // fn_7F1ACD68
+
+    void Unk7F1ACF14(TFLOAT a_fDeltaTime) __asm__("fn_7F1ACF14");
+    void Unk7F1ACF3C(TVector4 &a_rOut, TFLOAT a_fValue) __asm__("fn_7F1ACF3C");
+    void Unk7F1ACD90(TVector4 &a_rOut, const TVector4 &a_rStart, const TVector4 &a_rEnd, TFLOAT a_fValue) __asm__("fn_7F1ACD90");
+
+    TVector4 m_vUnk00; // 0x00
+    TVector4 m_vUnk10; // 0x10
+    TVector4 m_vUnk20; // 0x20
+    TFLOAT m_fUnk30;   // 0x30
+    TFLOAT m_fUnk34;   // 0x34
+    TFLOAT m_fUnk38;   // 0x38
+    TINT m_iUnk3C;     // 0x3C
+};
+
+#endif
