@@ -2069,3 +2069,45 @@ overlay set through `fn_7F011158`). Found:
   declared pure there so no second vtable is emitted. `PrintMemInfo` is a
   plain free-function declaration, as in AApplication.cpp: its ProDG mangling
   already gives `PrintMemInfo__FPCcPQ27TMemory8MemBlock`.
+- `toshi/TGUIEffectManager.cpp` (was `game/Unk7F261908.cpp`) has its real
+  source but stays NonMatching: the six
+  `CreateTObject`/`CreateTObjectInPlace` functions of TGUIConstantFunction,
+  TGUISineFunction and TGUISawtoothFunction each lack the original's dead
+  store of TGUIFunction's vtable before the derived vtable store (28/31 and
+  25/28 instructions). `TGUISawtoothFunction::ComputeNormalised` also loads
+  its 1.0f from a later `.rodata` copy (our literal is at 0x800AADF8, the
+  original's `lbl_800AADE0` is at 0x800AADE0). fncmp verifies 36 functions,
+  including the static initialiser and the four TPString8Static property
+  names; objdiff strict mode pairs 34/42 (it also counts
+  ComputeNormalised__20TGUIConstantFunctionf as a data mismatch).
+- These are OpenJPOG's TGuiInterface classes, so the unit and both headers
+  live under `toshi/`: `TGUIEffectManager` has no data; `TGUIFunction` has
+  frequency, phase, scale and offset at 0x4-0x10, Deserialise/Serialise in
+  the base, pure Clone and ComputeNormalised, and the three concrete
+  functions implement them (constant returns 0.0f, sine is `sinf(x * pi)`,
+  sawtooth is `2 * fmodf(x, 1) - 1`).
+- Plain float literals in Deserialise and the two compute functions produce
+  the same `.rodata` bytes and order as named static constants (verified by
+  comparing the compiled sections), so the four `s_f*` objects and their
+  symbol renames were dropped; GCC writes each function's constants before
+  the next function's.
+- `Serialise` builds real `PPropertyValue` values in four scoped blocks. The
+  earlier stand-in was only needed when PPropertyValue's destructor had an
+  `__asm__` label: ProDG 3.7 hit "Internal compiler error 42" constructing
+  such a class from a float. With the unlabelled destructor now in main,
+  the four temporaries share stack slot 8 and all calls verify. The base
+  copy constructor needs the float copy order phase, frequency, offset,
+  scale for Clone to match.
+- The unit owns `.rodata` 0x800AABC0-0x800AADE8 and `.bss`
+  0x8012DDE8-0x8012DF08. The four TPString8Static objects are real globals
+  renamed in `symbols.txt`; the derived vtables, the constructor and the
+  nine functions after the static initialiser have their mangled names. A
+  review checker suggested swapping the Constant and Sine destructor
+  pairings, but the original Constant vtable at 0x800AAC98 points its
+  destructor slot at 0x7F26219C and the Sine one at 0x800AAC50 at
+  0x7F262250, so the names follow the vtables. `link_unit.py` refuses to
+  rename a symbol back to a `lbl_` name, so `tools/rename.py` was used for
+  the four float-label reversions.
+- `tools/fncmp.py -v all` crashes for ProDG 3.9.3 here: it looks for
+  `out_3.9.3.o` in a temporary folder that was never created
+  (`FileNotFoundError`). The other four versions run.

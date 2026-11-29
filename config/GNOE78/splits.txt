@@ -2623,10 +2623,12 @@ toshi/TGUIDisplayContext.cpp:
 	.rodata     start:0x800AAAB0 end:0x800AABC0
 	.bss        start:0x8012DDB8 end:0x8012DDE8
 
-game/Unk7F261908.cpp:
+toshi/TGUIEffectManager.cpp:
 	.vmtext     start:0x7F261908 end:0x7F26245C
 	.ctors      start:0x7F3150CC end:0x7F3150D0
 	.dtors      start:0x7F315978 end:0x7F31597C
+	.rodata     start:0x800AABC0 end:0x800AADE8
+	.bss        start:0x8012DDE8 end:0x8012DF08
 
 game/Unk7F26245C.cpp:
 	.vmtext     start:0x7F26245C end:0x7F2631C8
