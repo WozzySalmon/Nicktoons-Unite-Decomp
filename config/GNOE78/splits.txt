@@ -1599,10 +1599,12 @@ game/Unk7F15648C.cpp:
 	.ctors      start:0x7F314D5C end:0x7F314D60
 	.dtors      start:0x7F315640 end:0x7F315644
 
-game/Unk7F156B48.cpp:
+game/APropSwitch.cpp:
 	.vmtext     start:0x7F156B48 end:0x7F157324
 	.ctors      start:0x7F314D60 end:0x7F314D64
 	.dtors      start:0x7F315644 end:0x7F315648
+	.rodata     start:0x80084388 end:0x80084728
+	.bss        start:0x8012AF9C end:0x8012AFCC
 
 game/Unk7F157324.cpp:
 	.vmtext     start:0x7F157324 end:0x7F157BDC

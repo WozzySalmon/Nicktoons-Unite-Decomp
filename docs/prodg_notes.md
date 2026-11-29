@@ -5098,3 +5098,37 @@ vtable, and a TPString8Static holds "L13_CS2".
     `do/while(0)`, a TBOOL temporary, a union alias at 0xD8 and a precomputed
     difference were all tried; none produces f0 in the test and f31/f30 after
     the branch. The other four compiler versions give the same result.
+- `game/APropSwitch.cpp` (was `game/Unk7F156B48.cpp`) has its real source but
+  stays NonMatching: 19 of 21 functions and the static initialiser verify, but
+  `Unk7F0828CC__11APropSwitchP12TUnk7F069E78` (`differs: 63 vs 69 instructions,
+  54 differ`) and `Unk7F156F48__11APropSwitchf` (`differs: 111 vs 144
+  instructions, 131 differ`) do not. The original's counted-pointer cleanups
+  keep two copies of the TRef destructor (and a dead increment of the TNULL
+  pointer held in a callee-saved register before the call); ProDG merges the
+  cleanups and folds the constant zero, so neither function's tail matches.
+  Tried TRef's destructor as `Destroy()` and as `*this = TNULL`, direct and
+  copy construction, default construction plus assignment, nested blocks,
+  early returns, and inline helpers. The `.rodata` and `.bss` ranges, vtables,
+  class registration and all other code do match; the unit is linked as
+  NonMatching so both `OK`s still pass.
+- APropSwitch (0x190 bytes, alignment 16) is an AWorldPropAnimated that reads
+  "Delay", "TriggerOnce" and "Activated" in slot 34, counts two timers down in
+  slot 11, changes the model instance's sound state through `TRef` in slot 11's
+  helper, and exposes state 0/1 through its two new slots 84/85 (inline, after
+  the static initialiser). The two constructors differ only in the pooled name
+  passed to the parent and in the initial values of the 0x180..0x18C fields;
+  both call ANTWorldEntityAnimated's slot 18 with 1.
+- `include/game/AWorldPropAnimated.h` gained its second constructor
+  (`fn_7F13D0B0`, `const TPString8 &`), which APropSwitch's named constructor
+  calls. `fn_7F13D120` was renamed `_._18AWorldPropAnimated` with tools/rename.py
+  so the compiled APropSwitch destructor can call the original parent bytes.
+- ProDG emits consecutive stores of the same float constant in a surprising
+  order: the first constructor matches with source stores 170, 174, 178, 17C,
+  the second with 178, 17C, 180, 184, and `Unk7F1571D0` with 17C then 180.
+  The slot-48 condition is `(m_iUnk170 == 0 || m_iUnk174 == 0) && !(m_fUnk180 > 0)`,
+  not the conjunction suggested by a quick reading of m2c.
+- The original's slot 48 returns a value (`fn_7F1A227C` returns 1 in
+  AActorTokenMiniGame), so `ANTWorldEntity.h` and `AActorTokenMiniGame.h` now
+  declare `TBOOL Unk7F08469C()`. `AModelInstance.h` gained the two sound-state
+  functions called with its counted pointer (`fn_7F05CA5C`, `fn_7F05D9BC`).
+  The 0x80084408 constant is 1.2f, not 0.3f.

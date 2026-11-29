@@ -51,6 +51,9 @@ public:
     void Unk7F05D0AC() __asm__("fn_7F05D0AC");
     // Registers a callback and its argument on the model.
     void Unk7F05D948(void (*a_pCallback)(void *), void *a_pArg) __asm__("fn_7F05D948");
+    // fn_7F05D9BC(a_iState, a_fTime) writes four fields at 0xA8..0xB4.
+    void Unk7F05D9BC(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F05D9BC");
+    void Unk7F05CA5C() __asm__("fn_7F05CA5C");
     // Returns fn_7F05C16C()'s result; on -1 it calls fn_7F2A247C with a_rName.
     TINT Unk7F05C1C0(const TString8 &a_rName) __asm__("fn_7F05C1C0");
     // Writes the transform of a bone into a_rMatrix (the bone index comes
