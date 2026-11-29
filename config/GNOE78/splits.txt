@@ -2337,9 +2337,15 @@ game/Unk7F1F2CDC.cpp:
 	.dtors      start:0x7F315874 end:0x7F315878
 
 game/Unk7F1F31EC.cpp:
-	.vmtext     start:0x7F1F31EC end:0x7F1F34B4
+	.vmtext     start:0x7F1F31EC end:0x7F1F3288
+	.rodata     start:0x8009EDF8 end:0x8009EE48
+
+game/AShieldCrockerValve.cpp:
+	.vmtext     start:0x7F1F3288 end:0x7F1F34B4
 	.ctors      start:0x7F314FC4 end:0x7F314FC8
 	.dtors      start:0x7F315878 end:0x7F31587C
+	.rodata     start:0x8009EE48 end:0x8009F170
+	.bss        start:0x8012D1E4 end:0x8012D214
 
 game/Unk7F1F34B4.cpp:
 	.vmtext     start:0x7F1F34B4 end:0x7F1F399C

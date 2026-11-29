@@ -1,21 +1,14 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class AShieldCrockerValve: the TClass object, GetClass, the functions
-// the TClass is built from (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
-#include <new>
-#include "toshi/TObject.h"
+// Unit 0x7F1F31EC-0x7F1F3288: TUnk7F1F31EC, the shield-impact effect
+// (include/game/TUnk7F1F31EC.h) that AShieldCrockerValve creates. A source
+// file of its own: its string, constant and vtable come before the next
+// file's "bad_alloc" in .rodata, and it reads no <new>.
+#include "game/TUnk7F1F31EC.h"
 
-class AShield {
-public:
-    static TClass ms_oClass;
-};
+TUnk7F1F31EC::TUnk7F1F31EC()
+    : TUnk7F1ED53C(TString8("fx_dpshieldimpact"), 1.25f)
+{
+}
 
-class AShieldCrockerValve {
-    TDECLARE_CLASS();
-
-    TUINT8 m_aUnk[0x17c];
-};
-
-TDEFINE_CLASS_NORUNTIME(AShieldCrockerValve, AShield, 0x10000, 1);
+TUnk7F1F31EC::~TUnk7F1F31EC()
+{
+}

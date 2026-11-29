@@ -442,6 +442,8 @@ config.libs = [
             Object(NonMatching, "game/AParticleEmitterMesh.cpp"),
             Object(NonMatching, "game/ANamedAnimationSet.cpp"),
             Object(NonMatching, "game/AWeaponGhostFist.cpp"),
+            Object(Matching, "game/Unk7F1F31EC.cpp"),
+            Object(Matching, "game/AShieldCrockerValve.cpp"),
             Object(Matching, "game/AActorCarl.cpp"),
             Object(Matching, "game/APropDoorTriggerOnce.cpp"),
             Object(Matching, "game/AZombieFemale.cpp"),
