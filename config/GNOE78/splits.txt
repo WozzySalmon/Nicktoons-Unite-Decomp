@@ -953,10 +953,12 @@ game/Unk7F0EAAFC.cpp:
 	.ctors      start:0x7F314B9C end:0x7F314BA0
 	.dtors      start:0x7F315480 end:0x7F315484
 
-game/Unk7F0EB25C.cpp:
+game/AGoddardISDSchedule.cpp:
 	.vmtext     start:0x7F0EB25C end:0x7F0EB888
 	.ctors      start:0x7F314BA0 end:0x7F314BA4
 	.dtors      start:0x7F315484 end:0x7F315488
+	.rodata     start:0x80068DB0 end:0x80068FF8
+	.bss        start:0x80128E54 end:0x80128ED8
 
 game/Unk7F0EB888.cpp:
 	.vmtext     start:0x7F0EB888 end:0x7F0ED2B0

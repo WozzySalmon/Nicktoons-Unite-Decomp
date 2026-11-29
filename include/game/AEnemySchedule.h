@@ -30,10 +30,12 @@ public:
     virtual void Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk) __asm__("fn_7F0C70A8"); // slot 15
     virtual TBOOL Unk7F1C0EC0(TINT a_iUnk) __asm__("fn_7F0C5A00"); // slot 16
     virtual void Unk7F1C0358(TINT a_iUnk) __asm__("fn_7F0C660C"); // slot 17
+    // The slot-14 implementation itself, called directly by derived schedules.
+    void Unk7F0C6F68(TINT a_iUnk) __asm__("fn_7F0C6F68");
 
     // fn_7F0E23DC calls slot 18 and tests its result.
     virtual TBOOL Unk7F0C7660() __asm__("fn_7F0C7660"); // slot 18
-    virtual void Unk7F0C7600() __asm__("fn_7F0C7600"); // slot 19
+    virtual TFLOAT Unk7F0C7600() __asm__("fn_7F0C7600"); // slot 19: the original returns a float in f1
     virtual void Unk7F0C760C() __asm__("fn_7F0C760C"); // slot 20
     virtual void Unk7F0C7618() __asm__("fn_7F0C7618"); // slot 21
     virtual void Unk7F0C7624() __asm__("fn_7F0C7624"); // slot 22

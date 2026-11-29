@@ -3837,3 +3837,42 @@ overlay set through `fn_7F011158`). Found:
   `ACameraCollisionEdge.h` either emitted the strings before
   "camera_collision" and dropped the float constants, or emitted no data at
   all, so the unit's .rodata stopped matching; the original code was kept.
+- `game/AGoddardISDSchedule.cpp` (was `game/Unk7F0EB25C.cpp`) is linked.
+  AGoddard's enemy schedule (0x58 bytes, no data of its own) registers four
+  schedules ("GoddardISD_PulseAttack", "_BeamAttack", "_ClawAttack", "_Spawn")
+  in the 4-record table at 0x80128E84. Its overrides use the schedule manager
+  at 0x18 and the AI behaviour at 0x20 (slot 33), and slot 19 reads the enemy
+  state at 0x174 to pick one of three floats behind lbl_80195B4C.
+  - The owner at 0x0C is the schedule's `ANTWorldEntity` part; the enemy is
+    `AGoddardISD` (0x500 bytes, its own unit is game/Unk7F0E86AC.cpp), whose
+    AEnemy part starts 0x10 earlier. `Unk7F0E9BCC` is its member and `m_iUnk400`
+    its word at 0x400. The casts go through an `ANTCharEntity &`: a direct
+    `static_cast<AGoddardISD &>(*static_cast<ANTWorldEntity *>(...))` makes
+    ProDG emit a null test the original does not have; the intermediate
+    reference and a plain pointer cast with the original's null check in
+    case 0x10 give the original instructions.
+  - AEnemySchedule slot 19 (`Unk7F0C7600`) returns a float, as its code and
+    the override show. Slot 14 keeps AAISchedule's `(TINT, TBOOL)` signature;
+    a one-argument override would not match the base slot and would shift all
+    later vtable entries. `fn_7F0C6F68` itself reads only `(this, id)`, so
+    slot 14 calls that implementation as an AEnemySchedule member after the
+    0x72 case; passing the unused flag through the virtual base requires
+    saving r5 across the call to `AGoddardISD::Unk7F0E9BCC` and emits 21
+    instructions instead of the original's 19.
+  - The four task tables are `static const` *inside* `InitialiseClass`: that
+    emits them after the header strings and before the literals/vtable, as
+    in the original. Making them `extern const` gives the same bytes but also
+    creates `_GLOBAL_.I/D.s_aPulseTasks` ctors, which the original does not
+    have; defining them at namespace scope with plain `const` puts them after
+    the strings instead.
+  - The two unread floats after the 0.0/0.5 literals come from TSTRIPPED
+    stand-ins defined out of line after the virtual functions; inline in the
+    class they were emitted after the class-name string.
+  - The inherited inline AEnemySchedule destructor is emitted in this unit as
+    `_._19AGoddardISDSchedule` (it stores AEnemySchedule's vtable and calls
+    ~AAISchedule), like fn_7F0EB800.
+  - The six own overrides are declared without `__asm__` labels and renamed
+    in symbols.txt to their mangled names; only the calls into other units
+    (`fn_7F1C17FC`, `fn_7F0E9BCC`, `fn_7F0C6F68`) keep address labels. The
+    schedule manager at 0x18 is main's `TUnk7F1C2810` from
+    `TUnk7F1C27E4.h`, not a second definition.
