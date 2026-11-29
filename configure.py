@@ -582,6 +582,7 @@ config.libs = [
             Object(NonMatching, "game/AGhostRat.cpp"),
             Object(NonMatching, "game/AFreeCamera.cpp"),
             Object(NonMatching, "game/AGhostPirateSchedule.cpp"),
+            Object(NonMatching, "game/ASandyBehaviourEscort.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

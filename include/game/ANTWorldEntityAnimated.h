@@ -51,7 +51,11 @@ public:
     // Split out of the 0xD0 pad for AActorPatrick: its slot 86 calls
     // fn_7F020D04 and fn_7F020E64 on the object at 0xD0.
     AAnimatableObject *m_pAnimD0; // 0xD0
-    TUINT8 m_aUnkD4[0xC];         // 0xD4..0xDF
+    TUINT8 m_aUnkD4[0x4];         // 0xD4..0xD7
+    // ASandyBehaviourEscort walks this chain of targets, calling slot 43
+    // on the object at 0xDC with the entity at 0xC8.
+    void *m_pUnkD8;               // 0xD8
+    ANTWorldEntity *m_pUnkDC;     // 0xDC
     AAnimatableObject *m_pUnkE0; // 0xE0: an animatable object (AGhostGeneric reads its model)
     TUINT8 m_aUnkE4[0x6C];        // 0xE4..0x14F
 };

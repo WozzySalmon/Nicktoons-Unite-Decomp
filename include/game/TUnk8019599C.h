@@ -12,7 +12,7 @@ public:
     TFLOAT m_fUnk00;       // 0x0: AJimmyBehaviour's slot 25 reads these three
     TFLOAT m_fUnk04;       // 0x4
     TFLOAT m_fUnk08;       // 0x8
-    TUINT8 m_aUnk0C[0x4];  // 0xC
+    TFLOAT m_fUnk0C;       // 0xC: the escort distance threshold
     TFLOAT m_fUnk10;       // 0x10
     TFLOAT m_fUnk14;       // 0x14
     TFLOAT m_fUnk18;       // 0x18

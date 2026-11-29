@@ -5,6 +5,7 @@
 #include "toshi/T2DList.h"
 #include "toshi/TVector4.h"
 
+class ANTWorldEntity;
 class TUnk80195B28Inner;
 
 // The base of the AI behaviours (0xE0 bytes), an entity component. Its unit,
@@ -88,7 +89,8 @@ public:
     void *m_pUnk24;                   // 0x24: player iterator list
     TUINT8 m_aUnk28[0x9C];            // 0x28..0xC3
     TUnk80195B28Inner *m_pUnkC4;      // 0xC4
-    TUINT8 m_aUnkC8[0x4];             // 0xC8..0xCB
+    // The next target in ASandyBehaviourEscort's escort chain.
+    ANTWorldEntity *m_pUnkC8;        // 0xC8
     TFLOAT m_fUnkCC; // 0xCC: set to 4 by AJackFentonBehaviour's constructor
     TUINT8 m_aUnkD0[0x10]; // 0xD0..0xDF
 };

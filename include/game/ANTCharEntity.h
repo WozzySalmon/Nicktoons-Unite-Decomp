@@ -132,7 +132,7 @@ public:
     ANTWorldEntity *m_pUnk16C;     // 0x16C
     TUINT8 m_aUnk170[4];           // 0x170..0x173
     TINT m_iUnk174;          // 0x174: a state ATimmyBehaviour switches on
-    TUINT8 m_aUnk178[0x4];   // 0x178..0x17B
+    TFLOAT m_fUnk178;        // 0x178: the escort's event cooldown
     TINT m_iUnk17C;          // 0x17C (AEnemy's 0x18C)
     TINT m_iUnk180;          // 0x180 (AEnemy's 0x190)
     TUINT8 m_aUnk184[0x28];  // 0x184..0x1AB

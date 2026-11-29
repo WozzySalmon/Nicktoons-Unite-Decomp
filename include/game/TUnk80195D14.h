@@ -26,6 +26,8 @@ public:
     TBOOL Unk7F1C653C(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F1C653C");
     // Walks m_apPlayers and returns the first one whose slot 81 succeeds.
     APlayerEntity *Unk7F1C73CC() __asm__("fn_7F1C73CC");
+    // Searches the four players for a position.
+    TFLOAT Unk7F1C6710(const TVector4 &a_rcPos, TINT a_iUnk) __asm__("fn_7F1C6710");
 
     // The player in slot a_iIndex, or TNULL past the last one (inline: its
     // index test is in AFlyThroughState::OnInsertion).
