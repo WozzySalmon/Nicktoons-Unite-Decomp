@@ -1,0 +1,39 @@
+#ifndef GAME_APICKUPDAMAGEBOOST_H
+#define GAME_APICKUPDAMAGEBOOST_H
+
+#include "game/APickupSmall.h"
+#include "game/AWeaponWaterSprayImpl.h"
+#include "game/TUnk7F149AF8.h"
+#include "toshi/TMatrix44.h"
+
+// A small damage-boost pickup (0x420 bytes, 16-byte aligned): an APickupSmall
+// with three 0x80-byte helpers, a matrix and a particle effect. The names of
+// its slots come from APickupSphere.h/APickup2.h (tools/vtdecl.py); the code
+// is in src/game/APickupDamageBoost.cpp.
+class APickupDamageBoost : public APickupSmall {
+    TDECLARE_CLASS();
+
+public:
+    APickupDamageBoost();
+
+    // The original emits the destructor and slot 73 after the static
+    // initialiser.
+    virtual ~APickupDamageBoost() {}
+
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
+    virtual void Unk7F082814(TBOOL a_bOn); // slot 19
+    virtual void Unk7F083C50(); // slot 22
+    virtual void Unk7F1428AC(); // slot 72
+    virtual TINT Unk73(); // slot 73
+    virtual void Unk7F142384(); // slot 77
+    virtual void Unk7F1423E4(); // slot 78
+    virtual void Unk7F142E48(TINT a_iUnk); // slot 79
+
+    TUnk7F149AF8 m_aUnk250[3]; // 0x250..0x3CF: three 0x80-byte helpers
+    TMatrix44 m_mUnk3D0;           // 0x3D0 (translation row at 0x400)
+    TUnk7F22CF48Obj *m_pUnk410;   // 0x410
+    TUINT8 m_aUnk414[0xC];         // 0x414..0x41F
+};
+
+#endif

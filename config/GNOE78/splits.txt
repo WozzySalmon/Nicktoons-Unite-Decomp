@@ -1458,10 +1458,12 @@ game/Unk7F142168.cpp:
 	.ctors      start:0x7F314CCC end:0x7F314CD0
 	.dtors      start:0x7F3155B0 end:0x7F3155B4
 
-game/Unk7F142FB4.cpp:
+game/APickupDamageBoost.cpp:
 	.vmtext     start:0x7F142FB4 end:0x7F143A68
 	.ctors      start:0x7F314CD0 end:0x7F314CD4
 	.dtors      start:0x7F3155B4 end:0x7F3155B8
+	.rodata     start:0x8007C428 end:0x8007C7F0
+	.bss        start:0x8012A8B0 end:0x8012A8E0
 
 game/APickupHealth.cpp:
 	.vmtext     start:0x7F143A68 end:0x7F143D58

@@ -1,0 +1,145 @@
+// Unit 0x7F142FB4-0x7F143A68 (game/Unk7F142FB4.cpp): APickupDamageBoost.
+
+#include <new>
+#include "toshi/TTextureFactory.h" // its inline HAL names and TRenderName's "[ERROR] ..." string
+#include "toshi/TString8.h"
+#include "game/AAnimationBreakpointParticles.h"
+#include "game/AWeaponWaterSprayImpl.h"
+#include "game/APickupDamageBoost.h"
+
+TDEFINE_CLASS(APickupDamageBoost, APickupSmall, 0x10000, 16);
+
+extern TPString8 lbl_80197164 __asm__("lbl_80197164");
+extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+
+APickupDamageBoost::APickupDamageBoost()
+    : APickupSmall(0x81, TString8("damageboost"), TString8("damageboostrays"),
+                   TString8("damageboostrays"), TVector4(0.996f, 0.367f, 0.039f, 0.0f),
+                   1.0f, 0.15f, 0.02f)
+{
+    m_mUnk3D0 = TMatrix44::IDENTITY;
+    m_pUnk410 = TNULL;
+
+    for (TINT i = 0; i <= 2; i++) {
+        TString8 oName("damageboostrays");
+        TString8 oName2("damageboostrays");
+        m_aUnk250[i].Unk7F149F30(
+            oName, oName2, lbl_801984D0 * 0.1f, lbl_801984D0 * -0.12f,
+            (TFLOAT)(i + 1) * (1.0f / 3.0f));
+    }
+
+    m_uiUnk15C = 9;
+}
+
+void APickupDamageBoost::Unk7F082B5C(TFLOAT a_fDeltaTime)
+{
+    if (m_iUnk158 != 0)
+        return;
+    if (!(m_ucUnkB8 & 0x10) && m_iUnk130 != 2 && m_iUnk130 != 4)
+        return;
+
+    APickupSmall::Unk7F082B5C(a_fDeltaTime);
+    TMatrix44 &m = m_mUnk3D0;
+    TVector4 &v = m_vTranslation;
+    m.Unk7F2932B8(a_fDeltaTime * 3.0f);
+    m.GetTranslation() = v;
+    TMatrix44 oMatrix = m;
+    for (TINT i = 0; i <= 2; i++)
+        m_aUnk250[i].Unk7F14A250(oMatrix, a_fDeltaTime);
+    if (m_pUnk410)
+        m_pUnk410->m_vUnk20 = v;
+}
+
+void APickupDamageBoost::Unk7F1428AC()
+{
+    APickupSphere::Unk7F1428AC();
+}
+
+void APickupDamageBoost::Unk7F142384()
+{
+    APickupSphere::Unk7F142384();
+    for (TINT i = 0; i < 3; i++)
+        m_aUnk250[i].Unk7F14A1F0(1);
+    if (m_ucUnkB8 & 0x10) {
+        m_pUnk410 = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+            lbl_80197164, m_vTranslation, TVector4::VEC_NEGY, 1);
+    }
+}
+
+void APickupDamageBoost::Unk7F1423E4()
+{
+    APickupSphere::Unk7F1423E4();
+    TINT i;
+    for (i = 0; i < 3; i++)
+        m_aUnk250[i].Unk7F14A1F0(0);
+    if (m_pUnk410) {
+        m_pUnk410->Unk7F22CF48Ex(0, 1);
+        m_pUnk410 = TNULL;
+    }
+}
+
+void APickupDamageBoost::Unk7F084118(const TVector4 &a_rcPosition)
+{
+    APickupSphere::Unk7F084118(a_rcPosition);
+    m_mUnk3D0.GetTranslation() = m_vTranslation;
+    TMatrix44 oMatrix = m_mUnk3D0;
+    for (TINT i = 0; i <= 2; i++)
+        m_aUnk250[i].Unk7F14A35C(oMatrix);
+    if (m_pUnk410)
+        m_pUnk410->m_vUnk20 = m_vTranslation;
+}
+
+void APickupDamageBoost::Unk7F083C50()
+{
+    APickupSphere::Unk7F083C50();
+    if (m_ucUnkB8 & 0x10) {
+        for (TINT i = 0; i < 3; i++)
+            m_aUnk250[i].Unk7F14A4E4();
+    }
+}
+
+void APickupDamageBoost::Unk7F082814(TBOOL a_bOn)
+{
+    if (Unk7F084614()) {
+        APickupSphere::Unk7F082814(a_bOn);
+        if (a_bOn) {
+            m_pUnk410 = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                lbl_80197164, m_vTranslation, TVector4::VEC_NEGY, 1);
+        } else if (m_pUnk410) {
+            m_pUnk410->Unk7F22CF48Ex(0, 1);
+            m_pUnk410 = TNULL;
+        }
+    }
+}
+
+void APickupDamageBoost::Unk7F142E48(TINT a_iUnk)
+{
+    APickupSphere::Unk7F142E48(a_iUnk);
+    TBOOL bUnk = (m_iUnk130 != 4 && m_iUnk130 != 1);
+    if (bUnk) {
+        for (TINT i = 0; i < 3; i++)
+            m_aUnk250[i].Unk7F14A1F0(a_iUnk ^ 1);
+        if (a_iUnk != 0) {
+            if (m_ucUnkB8 & 0x10) {
+                for (TINT i = 0; i < 3; i++)
+                    m_aUnk250[i].Unk7F14A1F0(0);
+                if (m_pUnk410) {
+                    m_pUnk410->Unk7F22CF48Ex(0, 1);
+                    m_pUnk410 = TNULL;
+                }
+            }
+        } else if (m_ucUnkB8 & 0x10) {
+            for (TINT i = 0; i < 3; i++)
+                m_aUnk250[i].Unk7F14A1F0(1);
+            if (!m_pUnk410) {
+                m_pUnk410 = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                    lbl_80197164, m_vTranslation, TVector4::VEC_NEGY, 1);
+            }
+        }
+    }
+}
+
+inline TINT APickupDamageBoost::Unk73()
+{
+    return -1;
+}

@@ -6,8 +6,9 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TRef.h"
 
-// The 0x80-byte helper embedded twice in APickupDamageBoost (at 0x250,
-// stride 0x80). It owns the "DamageBoost" model, a matrix and a glow
+// The 0x80-byte helper embedded three times in APickupDamageBoost (at
+// 0x250, stride 0x80: its constructor calls this class's constructor at
+// that stride and stores no other vtable). It owns the "DamageBoost" model, a matrix and a glow
 // controller; the code is in src/game/APickupSubquestToken.cpp. Its one-slot
 // vtable is lbl_8007F7C8.
 class TUnk7F149AF8 {
@@ -27,7 +28,11 @@ public:
     TMatrix44 m_oMatrix;             // 0x10
     TUnk7F1E6C70 m_oUnk50;          // 0x50
 
-    // The vtable pointer sits at 0x70, after the data of this class.
-};
+    // The vtable pointer sits at 0x70, after the data of this class. GCC
+    // puts it after all of a class's own data, so the size of 0x80 can't
+    // come from more members: the class is 16-byte aligned (the original's
+    // TClass records alignment 0x10 for most classes with vectors or
+    // matrices; main's TVector4 and TMatrix44 don't model it yet).
+} __attribute__((aligned(16)));
 
 #endif
