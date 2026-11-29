@@ -1996,10 +1996,12 @@ game/Unk7F1A6730.cpp:
 	.ctors      start:0x7F314EE4 end:0x7F314EE8
 	.dtors      start:0x7F3157C4 end:0x7F3157C8
 
-game/Unk7F1A6F54.cpp:
+game/AZombieFemale.cpp:
 	.vmtext     start:0x7F1A6F54 end:0x7F1A7188
 	.ctors      start:0x7F314EE8 end:0x7F314EEC
 	.dtors      start:0x7F3157C8 end:0x7F3157CC
+	.rodata     start:0x800936A8 end:0x80093B98
+	.bss        start:0x8012C5F4 end:0x8012C630
 
 game/Unk7F1A7188.cpp:
 	.vmtext     start:0x7F1A7188 end:0x7F1A73BC

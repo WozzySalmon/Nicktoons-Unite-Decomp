@@ -2353,3 +2353,25 @@ overlay set through `fn_7F011158`). Found:
   `fn_7F13F418` was renamed `_._9APropDoor` with tools/rename.py.
 - `include/toshi/TRenderName.h` is included for the unused "[ERROR]" string
   in the original's `.rodata`.
+- `game/AZombieFemale.cpp` (was `game/Unk7F1A6F54.cpp`) is linked. AZombieFemale
+  (0x340 bytes) is an AZombieBase whose only own code is the constructor (it
+  passes the pooled "zombie_female" string to the base constructor and stores
+  both its vtables), the empty inline destructor and the class registration.
+  `include/game/AZombieBase.h` derives AZombieBase from the shared
+  `ANTCharEntity`: `tools/vtdiff.py lbl_80092F58 lbl_800545E8` lists 16
+  differences (15 overrides and one new slot, 145), fewer than against
+  `AEnemy` (35), `ANTWorldEntityAnimated` (87) or `ANTWorldEntity` (104), and
+  ANTCharEntity's vtable pointers at 0x14/0x18 are the ones this constructor
+  writes. The declarations come from `tools/vtdecl.py` with the chain's
+  headers; the extra 0x60 bytes to 0x340 are padding. AZombieBase's destructor
+  had to keep its C++ name: ProDG will not compile a derived destructor against
+  a base destructor carrying an `__asm__("fn_...")` label (it looks for a
+  `__dt(int)` overload). `tools/rename.py` renamed `fn_7F1A4840` to
+  `_._11AZombieBase` outside `link_unit.py`, because the callee is outside this
+  unit's ranges. The unit's `.rodata` starts at its own `"bad_alloc"` block,
+  0x800936A8, and ends at 0x80093B98; the next block at 0x80093B98 is the next
+  unit's `"bad_alloc"`. `s_strUnk` is a real static object in this unit's
+  `.bss` (renamed from `lbl_8012C5F4` by `link_unit.py`), and is declared
+  before `TDEFINE_CLASS` both for the static initialiser's call order and for
+  the original's function order (the registration functions precede the
+  constructor in the object).

@@ -1,0 +1,37 @@
+#ifndef GAME_AZOMBIEBASE_H
+#define GAME_AZOMBIEBASE_H
+
+#include "game/ANTCharEntity.h"
+
+// AZombieBase (0x340 bytes), the parent of AZombieFemale. Its main vtable is
+// lbl_80092F58; tools/vtdiff.py against ANTCharEntity's lbl_800545E8 gives
+// the overrides below and one new slot, 145. Its unit,
+// game/Unk7F1A43FC.cpp, is still original code: the constructor takes a
+// pooled string (fn_7F1A455C) and the destructor is fn_7F1A4840.
+class AZombieBase : public ANTCharEntity {
+    TDECLARE_CLASS();
+
+public:
+    AZombieBase(const TPString8 &a_rUnk) __asm__("fn_7F1A455C");
+    virtual ~AZombieBase();
+
+    virtual void Unk7F082B5C() __asm__("fn_7F1A4C74");      // slot 11
+    virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F1A6034"); // slot 25
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F1A4FF8"); // slot 33
+    virtual void Unk7F0828CC() __asm__("fn_7F1A4A0C");      // slot 34
+    virtual void Unk7F084654() __asm__("fn_7F1A4BA4");      // slot 35
+    virtual TINT Unk7F084688() __asm__("fn_7F1A66C4");      // slot 45
+    virtual TBOOL Unk7F0846BC() __asm__("fn_7F1A669C");     // slot 52
+    virtual void Unk7F07FA60() __asm__("fn_7F1A66CC");      // slot 110
+    virtual void Unk7F080484() __asm__("fn_7F1A6658");      // slot 111
+    virtual void Unk7F07C2F0() __asm__("fn_7F1A60A4");      // slot 133
+    virtual void Unk7F079730() __asm__("fn_7F1A4928");      // slot 134
+    virtual void Unk7F0797A4() __asm__("fn_7F1A499C");      // slot 136
+    virtual void Unk7F080534() __asm__("fn_7F1A627C");      // slot 138
+    virtual void Unk7F07C86C() __asm__("fn_7F1A4E1C");      // slot 141
+    virtual void Unk7F1A6650() __asm__("fn_7F1A6650");      // slot 145
+
+    TUINT8 m_aUnk2E0[0x60]; // 0x2E0..0x33F
+};
+
+#endif
