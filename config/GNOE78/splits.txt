@@ -1766,10 +1766,12 @@ game/ABarrier.cpp:
 	.rodata     start:0x80086A20 end:0x80086CD8
 	.bss        start:0x8012B1D0 end:0x8012B200
 
-game/Unk7F15DC10.cpp:
+game/ADamageBarrier.cpp:
 	.vmtext     start:0x7F15DC10 end:0x7F15E5FC
 	.ctors      start:0x7F314D90 end:0x7F314D94
 	.dtors      start:0x7F315674 end:0x7F315678
+	.rodata     start:0x80086CD8 end:0x80086FA8
+	.bss        start:0x8012B200 end:0x8012B230
 
 game/Unk7F15E5FC.cpp:
 	.vmtext     start:0x7F15E5FC end:0x7F15FB5C

@@ -1,0 +1,154 @@
+// Unit 0x7F15DC10-0x7F15E5FC: ADamageBarrier (include/game/ADamageBarrier.h).
+
+#include <new>
+#include "game/ADamageBarrier.h"
+#include "game/ACameraCollisionEdge.h"
+#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/ATimmyWeapon.h"
+#include "game/TUnk7F069E78.h"
+
+TDEFINE_CLASS(ADamageBarrier, ANTWorldEntity, 0x10000, 16);
+
+ADamageBarrier::ADamageBarrier() : m_iUnkD0(0)
+{
+}
+
+ADamageBarrier::~ADamageBarrier()
+{
+    AModelInstance *pModel = m_pModel.Get();
+    if (pModel != TNULL) {
+        m_pModel = TNULL;
+        TUnk801958A0::ms_pSingleton->Unk7F05F410((TUnk7F05F25C *)pModel);
+    }
+
+    if (m_pUnk20 != TNULL) {
+        if (m_pUnk20->m_pList)
+            m_pUnk20->m_pList->Unk7F067DFC(3);
+        delete m_pUnk20;
+    }
+}
+
+void ADamageBarrier::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+{
+    ANTWorldEntity::Unk7F0828CC(a_pProperties);
+
+    TPString8 oName;
+    if (a_pProperties->Unk7F069F8C(oName, "Model")) {
+        if (oName.GetString8().Length() > 0) {
+            TUnk801958A0 *pManager = TUnk801958A0::ms_pSingleton;
+            const TString8 *pName = oName;
+            AModelInstance *pNew = (AModelInstance *)pManager->Unk7F05F25C(*pName);
+            m_pModel = pNew;
+        }
+    }
+
+    m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), -1);
+
+    TVector4 oVec;
+    a_pProperties->Unk7F069D88(oVec, "AABBDimensions");
+    Unk7F082B04(oVec);
+    Unk7F0827A0();
+
+    TINT iUnk44 = m_pModel.Get()->m_pUnk18->m_iUnk44;
+    TUnk7F067434 *pSet = (TUnk7F067434 *)(TUINT)iUnk44;
+    if (pSet != TNULL) {
+        TUnk7F067DE0 *pList = new TUnk7F067DE0();
+        pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pModel.Get()->m_pUnk04);
+        m_pUnk20->m_pList = pList;
+    } else {
+        m_pUnk20->m_vUnk20 = oVec;
+    }
+}
+
+void ADamageBarrier::Unk7F084654()
+{
+    AModelInstance *pModel = m_pModel.Get();
+    TMatrix44 oMatrix = Unk7F083F24();
+    pModel->Unk7F05BBDC(oMatrix);
+    m_pModel.Get()->Unk7F05BEC0(m_vTranslation);
+    m_pUnk20->m_iUnk38 = 0;
+}
+
+void ADamageBarrier::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+{
+    if (m_iUnkD0 == 1)
+        ANTWorldEntity::Unk7F0836B8(a_rObject, a_pUnk, a_pUnk2, TNULL);
+}
+
+void ADamageBarrier::Unk7F082B5C(TFLOAT a_fDeltaTime)
+{
+    ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
+}
+
+void ADamageBarrier::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+{
+    if (m_iUnkD0 == 1) {
+        Unk7F0823C4(TTRUE);
+        m_iUnkD0 = 0;
+    } else {
+        Unk7F0823C4(TFALSE);
+        m_iUnkD0 = 1;
+    }
+}
+
+void ADamageBarrier::Unk7F15E184(TINT a_iUnk)
+{
+    if (a_iUnk == 1) {
+        Unk7F0823C4(TTRUE);
+        m_iUnkD0 = a_iUnk;
+        Unk7F15E1E4();
+        return;
+    }
+    Unk7F0823C4(TFALSE);
+    m_iUnkD0 = 0;
+}
+
+void ADamageBarrier::Unk7F15E1E4()
+{
+    TUnk7F15E538 oCallback(this);
+    TUINT32 uiCount;
+    TUnk7F075B94Result *apFound = TUnk801959A0::ms_pSingleton->Unk7F075B94(
+        &m_vTranslation, &uiCount, &oCallback, 1, 0x1F4, 0, 1.5f);
+
+    TUINT32 i = 0;
+    TUnk7F075B94Result *pCur = apFound;
+    while (i < uiCount) {
+        ANTWorldEntity *pEntity = pCur->m_pEntity;
+        pCur++;
+        TVector4 oVec = pEntity->m_vTranslation;
+        Unk7F0836B8(*static_cast<TObject *>(pEntity), &oVec, TNULL, TNULL);
+        i++;
+    }
+}
+
+void ADamageBarrier::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+{
+    TVector4 *pOld = &m_vTranslation;
+    TVector4 oOld = *pOld;
+    ANTWorldEntity::Unk7F083FF4(a_rcTransform);
+    TVector4 oVec = Unk7F0847A8();
+    m_pUnk20->m_vUnk10 = oVec;
+
+    if (m_ucUnkB8 & 4) {
+        TFLOAT fX = m_vTranslation.x - oOld.x;
+        TFLOAT fY = m_vTranslation.y - oOld.y;
+        TFLOAT fDist = fX * fX + fY * fY;
+        if (fDist > 0.0f)
+            TUnk801959A0::ms_pSingleton->Unk7F075594(this, 0);
+    }
+}
+
+void ADamageBarrier::Unk7F084118(const TVector4 &a_rcPosition)
+{
+    TVector4 oOld = m_vTranslation;
+    ANTWorldEntity::Unk7F084118(a_rcPosition);
+    TVector4 oVec = Unk7F0847A8();
+    m_pUnk20->m_vUnk10 = oVec;
+
+    if (m_ucUnkB8 & 4) {
+        TFLOAT fX = m_vTranslation.x - oOld.x;
+        TFLOAT fY = m_vTranslation.y - oOld.y;
+        if (fX * fX + fY * fY > -1.0f)
+            TUnk801959A0::ms_pSingleton->Unk7F075594(this, 0);
+    }
+}
