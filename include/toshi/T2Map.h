@@ -9,9 +9,19 @@ class T2Pair {
 public:
     // One constructor with a default value: a separate key-only constructor
     // (m_Second(V())) builds the pair through a pointer register in
-    // TPString8Pool::Remove and TPString8::Create.
-    T2Pair(const K &a_rFirst, const V &a_rSecond = V()) : m_First(a_rFirst), m_Second(a_rSecond) {}
-    T2Pair(const T2Pair &a_rOther) : m_First(a_rOther.m_First), m_Second(a_rOther.m_Second) {}
+    // TPString8Pool::Remove and TPString8::Create. Both constructors assign
+    // in the body: with a TPString8 key, ANamedAnimationSet's tree Insert
+    // (fn_7F0242D8) default-constructs the key and then assigns it.
+    T2Pair(const K &a_rFirst, const V &a_rSecond = V())
+    {
+        m_First = a_rFirst;
+        m_Second = a_rSecond;
+    }
+    T2Pair(const T2Pair &a_rOther)
+    {
+        m_First = a_rOther.m_First;
+        m_Second = a_rOther.m_Second;
+    }
 
     static TINT Compare(const T2Pair &a, const T2Pair &b) { return C::Compare(a.m_First, b.m_First); }
 
@@ -26,10 +36,12 @@ public:
     typedef T2Pair<K, V, C> Pair;
     typedef T2RedBlackTree<Pair, Pair> Tree;
     typedef typename Tree::Iterator Iterator;
+    typedef typename Tree::Node Node;
 
     T2Map(T2Allocator *a_pAllocator);
     ~T2Map();
 
+    TBOOL IsEmpty() const;
     Iterator Begin();
     Iterator End();
     void Remove(Iterator a_oIterator);
@@ -45,6 +57,12 @@ T2Map<K, V, C>::T2Map(T2Allocator *a_pAllocator) : Tree(a_pAllocator)
 template <class K, class V, class C>
 T2Map<K, V, C>::~T2Map()
 {
+}
+
+template <class K, class V, class C>
+TBOOL T2Map<K, V, C>::IsEmpty() const
+{
+    return m_iNumElements == 0;
 }
 
 template <class K, class V, class C>

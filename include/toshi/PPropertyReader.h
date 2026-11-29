@@ -104,6 +104,9 @@ public:
         __asm__("fn_7F2864AC");
 
     // OpenBarnyard's (fn_7F285A44).
+    // Advances the property iterator (a_iState is the word at this+0xC).
+    PProperties *Unk7F285CBC(const TPString8 &a_rcName, void **a_ppState) const __asm__("fn_7F285CBC");
+
     void AddProperty(const TPString8 &a_rcName, const PPropertyValue &a_rcValue)
         __asm__("fn_7F285A44");
 

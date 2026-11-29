@@ -211,10 +211,12 @@ game/Unk7F022DFC.cpp:
 	.vmtext     start:0x7F022DFC end:0x7F0238EC
 	.ctors      start:0x7F314990 end:0x7F314994
 
-game/Unk7F0238EC.cpp:
+game/ANamedAnimationSet.cpp:
 	.vmtext     start:0x7F0238EC end:0x7F024610
 	.ctors      start:0x7F314994 end:0x7F314998
 	.dtors      start:0x7F315288 end:0x7F31528C
+	.rodata     start:0x80047AF8 end:0x80047B48
+	.bss        start:0x800E8B54 end:0x800E8B84
 
 game/Unk7F024610.cpp:
 	.vmtext     start:0x7F024610 end:0x7F025A88

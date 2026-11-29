@@ -5,9 +5,12 @@
 #include "toshi/T2Allocator.h"
 #include "toshi/TRef.h"
 #include "toshi/TRefCounted.h"
+#include "toshi/TPString8.h"
 #include "toshi/TVector4.h"
 
 class TPString8;
+class PProperties;
+class TSkeleton;
 
 // The object whose pointer is lbl_80195678 (as in AApplication.h, named
 // after its singleton pointer). The four functions are the string-table
@@ -63,13 +66,25 @@ public:
     TINT m_iUnk10;   // 0x10
 };
 
-// The 0x48-byte object built by fn_7F022F6C (its constructor takes an
-// allocator) and filled by fn_7F02322C.
+// The 0x48-byte named animation built by fn_7F022F6C (its constructor takes
+// an allocator) and filled by fn_7F02322C. ANamedAnimationSet uses its two
+// pooled names at 0 and 4, its flag at 0xC and its flag at 0x44; the other
+// words are still opaque. The declarations of the other functions come from
+// ANamedAnimationSet's code (the anchor names are their addresses).
 class TUnk7F022F6C {
 public:
     TUnk7F022F6C(T2Allocator *a_pAllocator) __asm__("fn_7F022F6C");
+    void Unk7F022FFC(TINT a_iMode) __asm__("fn_7F022FFC");
     void Unk7F02322C(TPString8 *a_pString, TUnk7F05BBAC *a_pObj, const TUnk7F023748 &a_rVec) __asm__("fn_7F02322C");
-    TINT m_aUnk[0x48 / 4];
+    void Unk7F02312C() __asm__("fn_7F02312C");
+    TBOOL Unk7F02338C(const PProperties *a_pProperties, TSkeleton *a_pSkeleton) __asm__("fn_7F02338C");
+
+    TPString8 m_oName;               // 0x0
+    TPString8 m_oExportedName;       // 0x4
+    TINT16 m_iUnk8;                  // 0x8
+    TINT m_iUnkC;                    // 0xC
+    TINT m_aUnk10[(0x44 - 0x10) / 4];
+    TINT m_iUnk44;                   // 0x44
 };
 
 // Timmy's weapon (0x10 bytes, no data of its own): the base of the other

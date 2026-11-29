@@ -30,6 +30,13 @@ public:
 // which fills in a pointer instead).
 class TPString8 {
 public:
+    // Orders pooled strings by their pooled pointer (OpenBarnyard's
+    // TPString8::Comparator). T2Map's pair uses C::Compare.
+    struct Comparator {
+        static TINT Compare(const TPString8 &a_rFirst, const TPString8 &a_rSecond) { return a_rFirst.Compare(a_rSecond); }
+        TINT operator()(const TPString8 &a_rFirst, const TPString8 &a_rSecond) const { return Compare(a_rFirst, a_rSecond); }
+    };
+
     // Defined first: GCC 2.95 emits an unused local copy of an inline
     // function that is used in the class before its definition.
     void Increment()
