@@ -10,6 +10,8 @@
 class PPropertyName {
 public:
     PPropertyName() __asm__("fn_7F2869F8");
+    PPropertyName(const TPString8 &a_rName) __asm__("fn_7F286A0C");
+    PPropertyName(const TPString8 &a_rName, const TPString8 &a_rSubName) __asm__("fn_7F286A48");
     ~PPropertyName();
     PPropertyName &operator=(const PPropertyName &a_rOther) __asm__("fn_7F286EC4");
 
@@ -35,5 +37,8 @@ public:
     TPString8 m_strName;    // 0x0
     TPString8 m_strSubName; // 0x4
 };
+
+// The text of a property name, as OpenBarnyard's operator+ (0x7F286FEC).
+TString8 operator+(const TString8 &a_rString, const PPropertyName &a_rName) __asm__("fn_7F286FEC");
 
 #endif

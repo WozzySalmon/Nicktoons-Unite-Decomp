@@ -11,6 +11,7 @@
 // units use so far (OpenBarnyard's Plugins/PPropertyParser), not decompiled
 // yet: the functions keep their addresses' names.
 class PProperties;
+class PPropertyName;
 class PPropertyValueArray;
 class PPropertyWriter;
 class TVector4;
@@ -22,12 +23,26 @@ public:
     // anything else 0.
     TINT GetInteger() const __asm__("fn_7F28B560");
     TBOOL GetBoolean() const __asm__("fn_7F28B6C0");
+    // OpenBarnyard's IsType, CanBeType, IsDefined, IsEmpty and GetTObject.
+    TBOOL IsType(const TClass *a_pType) const __asm__("fn_7F28B320");
+    TBOOL CanBeType(const TClass *a_pType) const __asm__("fn_7F28B334");
+    TBOOL IsDefined() const __asm__("fn_7F28B0F8");
+    TBOOL IsEmpty() const __asm__("fn_7F28B114");
+    TObject *GetTObject() const __asm__("fn_7F28BAE4");
+    // Returns the pooled string (or the empty one), OpenBarnyard's
+    // GetTPString8 with a pointer return in this engine.
+    TPString8 *Unk7F28B944() const __asm__("fn_7F28B944");
+    // OpenBarnyard's ToString: the type's name, or "TNULL".
+    static const TCHAR *ToString(const TClass *a_pType) __asm__("fn_7F28C748");
+    // Two no-op casts of GetTObject() used by Serialise. Their names are the
+    // addresses: no Toshi decomp has them. Defined in this unit.
+    TObject *Unk7F2612B4() const;
+    TObject *Unk7F2612D4() const;
     // OpenBarnyard's accessor of the pooled string held in the value.
     TPString8 &GetTPString8() __asm__("fn_7F28B788");
     // The array of an array value.
     PPropertyValueArray *GetArray() const __asm__("fn_7F28BADC");
-    // OpenBarnyard's IsType, constructor from an array and assignment.
-    TBOOL IsType(const TClass *a_pType) const __asm__("fn_7F28B320");
+    // OpenBarnyard's constructor from an array and assignment.
     PPropertyValue(PPropertyValueArray *a_pArray) __asm__("fn_7F28AB74");
     PPropertyValue &operator=(const PPropertyValue &a_rOther) __asm__("fn_7F28B098");
     // The properties of a block value.
@@ -39,6 +54,7 @@ public:
     // The type of a block (the types are a table of TClass pointers in
     // .sdata in OpenBarnyard's order, INT at lbl_80195FC8).
     static const TClass *TYPE_INT __asm__("lbl_80195FC8");
+    static const TClass *TYPE_TPSTRING8 __asm__("lbl_80195FD8");
     static const TClass *TYPE_FLOAT __asm__("lbl_80195FD0");
     static const TClass *TYPE_PROPS __asm__("lbl_80195FE8");
     // The type of an array (after PROPNAME, as in OpenBarnyard).
@@ -130,6 +146,11 @@ public:
 
     void AddProperty(const TPString8 &a_rcName, const PPropertyValue &a_rcValue)
         __asm__("fn_7F285A44");
+
+    // OpenBarnyard's GetProperty, by name and by property name. The first
+    // builds a PPropertyName and calls the second.
+    const PPropertyValue *GetProperty(const TPString8 &a_rcName) const __asm__("fn_7F2858A4");
+    const PPropertyValue *GetProperty(const PPropertyName &a_rcName) const __asm__("fn_7F285944");
 
     // OpenBarnyard's layout: the parent, an intrusive list of properties and
     // their count; the list's nodes aren't needed by the code decompiled so

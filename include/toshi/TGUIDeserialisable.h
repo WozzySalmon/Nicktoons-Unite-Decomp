@@ -1,38 +1,93 @@
 #ifndef TOSHI_TGUIDESERIALISABLE_H
 #define TOSHI_TGUIDESERIALISABLE_H
 
+#include "toshi/PPropertyName.h"
+#include "toshi/TGUIPropertySpec.h"
 #include "toshi/PPropertyReader.h"
 #include "toshi/TArray.h"
+#include "toshi/TPString8Static.h"
 #include "toshi/TObject.h"
-#include "toshi/TPString8.h"
-
-class PProperties;
-class TGUIPropertySpec;
 
 // The base of the GUI objects built from a "[type]" property, as in
-// OpenBarnyard (TGUI/TGUIDeserialisable.h). Not decompiled yet: Create keeps
-// its address. The first virtual slots are TObject's, then Deserialise and
-// Serialise (OpenBarnyard's order).
+// OpenBarnyard (TGUI/TGUIDeserialisable.h). The code is in
+// src/toshi/TGUIDeserialisable.cpp; the TClass is registered as abstract
+// (its create functions return TNULL). The first virtual slots are
+// TObject's, then Deserialise and Serialise (OpenBarnyard's order).
 class TGUIDeserialisable : public TObject {
 public:
     typedef TArray<TGUIPropertySpec *> PropertySet;
 
+    TDECLARE_CLASS();
+
+    TGUIDeserialisable();
     virtual ~TGUIDeserialisable();
 
-    virtual TBOOL Deserialise(const PProperties *a_pProperties) __asm__("fn_7F260014");
-    virtual TBOOL Serialise(PProperties *a_pProperties) __asm__("fn_7F260438");
+    virtual TBOOL Deserialise(const PProperties *a_pProperties);
+    virtual TBOOL Serialise(PProperties *a_pProperties);
 
-    // OpenBarnyard's TGUIDeserialisable: these four slots follow Serialise.
-    virtual TINT GetPropertyCount() const __asm__("fn_7F260DB8");
-    virtual const TGUIPropertySpec *FindPropertyInfo(const TPString8 &a_rName) const __asm__("fn_7F25FDA0");
-    virtual const TGUIPropertySpec *GetPropertyInfo(TINT a_iIndex) const __asm__("fn_7F25FF64");
-    virtual TBOOL ValidatePropertyInfo(const TGUIPropertySpec *a_pSpec) const __asm__("fn_7F25FFB0");
+    virtual TINT GetPropertyCount() const;
+    virtual const TGUIPropertySpec *FindPropertyInfo(const TPString8 &a_rName) const;
+    virtual const TGUIPropertySpec *GetPropertyInfo(TINT a_iIndex) const;
+    virtual TBOOL ValidatePropertyInfo(const TGUIPropertySpec *a_pSpec) const;
 
     virtual PropertySet *GetPropertyInfoSet() const = 0;
     virtual PropertySet *GetPropertyInfoOrderedSet() const = 0;
 
-    static TGUIDeserialisable *Create(const PProperties *a_pProperties) __asm__("fn_7F260728");
-    static TClass ms_oClass;
+    TBOOL SetProperty(const TPString8 &a_rName, const PPropertyValue &a_rcValue);
+
+    const PPropertyValue *GetRequiredProperty(const PProperties *a_pProperties, const PPropertyName &a_rName,
+                                              const TClass *a_pType) const;
+    const PPropertyValue *GetRequiredProperty(const PProperties *a_pProperties, const TPString8 &a_rName,
+                                              const TClass *a_pType) const;
+    const PPropertyValue *GetRequiredProperty(const PProperties *a_pProperties, const TPString8 &a_rName,
+                                              const TPString8 &a_rSubName, const TClass *a_pType) const;
+
+    const PPropertyValue *GetOptionalProperty(const PProperties *a_pProperties, const PPropertyName &a_rName,
+                                              const TClass *a_pType) const;
+    const PPropertyValue *GetOptionalProperty(const PProperties *a_pProperties, const TPString8 &a_rName,
+                                              const TClass *a_pType) const;
+    const PPropertyValue *GetOptionalProperty(const PProperties *a_pProperties, const TPString8 &a_rName,
+                                              const TPString8 &a_rSubName, const TClass *a_pType) const;
+
+    static TGUIDeserialisable *Create(const PProperties *a_pProperties);
+
+    // OpenBarnyard's names (the game calls them from class static initialisers).
+    static void CreatePropertySets(PropertySet *&a_rpSet, PropertySet *&a_rpOrderedSet, const PropertySet &a_rcSpecs);
+    static void AddPropertySpec(PropertySet *a_pSet, PropertySet *a_pOrderedSet, TGUIPropertySpec *a_pSpec) TSTRIPPED;
+    static void DestroyPropertySets(PropertySet *&a_rpSet, PropertySet *&a_rpOrderedSet);
+
+    // The class's own "type" string (a TPString8Static, created in the static
+    // initialiser as OpenBarnyard notes for the PS2 game).
+    static TPString8Static ms_strType;
 };
+
+inline void TGUIDeserialisable::AddPropertySpec(PropertySet *a_pSet, PropertySet *a_pOrderedSet, TGUIPropertySpec *a_pSpec)
+{
+    a_pSet->Push(a_pSpec);
+
+    TGUIPropertySpec::Comparator oComparator;
+    TINT iLow = 0;
+    TINT iHigh = a_pOrderedSet->Size() - 1;
+
+    while (iLow <= iHigh) {
+        TINT iMiddle = (iLow + iHigh) / 2;
+        TINT iCompare = oComparator((*a_pOrderedSet)[iMiddle], a_pSpec);
+
+        if (iCompare < 0) {
+            iHigh = iMiddle - 1;
+        }
+        else if (iCompare > 0) {
+            iLow = iMiddle + 1;
+        }
+        else {
+            iLow = iMiddle + 1;
+            while (iLow <= iHigh && oComparator((*a_pOrderedSet)[iLow], a_pSpec) == 0)
+                iLow++;
+            break;
+        }
+    }
+
+    a_pOrderedSet->InsertBefore(PropertySet::Iterator(iLow, a_pOrderedSet), a_pSpec);
+}
 
 #endif

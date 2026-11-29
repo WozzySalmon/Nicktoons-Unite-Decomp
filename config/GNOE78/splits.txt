@@ -2928,10 +2928,13 @@ toshi/TGUIAudioContext.cpp:
 	.rodata     start:0x800AA818 end:0x800AA870
 	.bss        start:0x8012DD4C end:0x8012DD7C
 
-game/Unk7F25FC98.cpp:
+toshi/TGUIDeserialisable.cpp:
 	.vmtext     start:0x7F25FC98 end:0x7F261408
 	.ctors      start:0x7F3150C4 end:0x7F3150C8
 	.dtors      start:0x7F315970 end:0x7F315974
+	.rodata     start:0x800AA870 end:0x800AAAB0
+	.bss        start:0x8012DD7C end:0x8012DDB8
+	.sbss       start:0x8019751C end:0x80197528
 
 toshi/TGUIDisplayContext.cpp:
 	.vmtext     start:0x7F261408 end:0x7F261908

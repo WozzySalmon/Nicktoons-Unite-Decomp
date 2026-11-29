@@ -31,6 +31,8 @@ public:
 
     void Set(TINT16 a_iTexture, const TPString8 &a_rcName, TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight,
              TINT a_iRotation, TBOOL a_bWrap, TBOOL a_bMirrorX, TBOOL a_bMirrorY) __asm__("fn_7F26D710");
+    const TPString8 &GetName() const TSTRIPPED;
+
     void Assign(const TGUITextureSection &a_rcOther) __asm__("fn_7F26D624");
 
 protected:
@@ -49,6 +51,9 @@ protected:
 
 // Inline in the original: the linker kept their out-of-line copies because
 // they are virtual (they are after the static initialiser in the unit).
+// The original inlined this accessor without keeping an out-of-line copy.
+inline const TPString8 &TGUITextureSection::GetName() const { return m_strName; }
+
 inline void TGUITextureSection::GetBBox(TUINT16 &a_rX, TUINT16 &a_rY, TUINT16 &a_rWidth, TUINT16 &a_rHeight, TFLOAT) const
 {
     a_rX = m_uiX;

@@ -13,6 +13,7 @@ public:
     class Iterator {
     public:
         Iterator() : m_iIndex(0), m_poArray(TNULL) {}
+        Iterator(TINT a_iIndex, TArray *a_poArray) : m_iIndex(a_iIndex), m_poArray(a_poArray) {}
 
         T *operator->() const { return &m_poArray->m_pData[m_iIndex]; }
         T &operator*() const { return m_poArray->m_pData[m_iIndex]; }
@@ -79,6 +80,22 @@ public:
         return it;
     }
 
+    Iterator Begin() const
+    {
+        Iterator it;
+        it.m_iIndex = (m_iNumElements == 0) ? -1 : 0;
+        it.m_poArray = const_cast<TArray *>(this);
+        return it;
+    }
+
+    Iterator End() const
+    {
+        Iterator it;
+        it.m_iIndex = -1;
+        it.m_poArray = const_cast<TArray *>(this);
+        return it;
+    }
+
     TINT Size() const { return m_iNumElements; }
 
     void SetSize(TINT a_iSize) { m_iNumElements = a_iSize; }
@@ -95,6 +112,35 @@ public:
     {
         GrowBy(1);
         m_pData[m_iNumElements++] = a_rElement;
+    }
+
+    void InsertBefore(Iterator a_itInsertBefore, const T &a_rElement)
+    {
+        TINT iIndex = a_itInsertBefore.m_iIndex;
+        if (m_iNumAllocElements < m_iNumElements + 1) {
+            TINT iNewSize = m_iNumAllocElements + TArrayMax(1, m_iGrowSize);
+            T *pNewBuffer = new T[iNewSize];
+
+            if (m_pData) {
+                for (TINT i = iIndex; i > 0; i--)
+                    pNewBuffer[i - 1] = m_pData[i - 1];
+
+                for (TINT i = iIndex; i < m_iNumElements; i++)
+                    pNewBuffer[i + 1] = m_pData[i];
+
+                delete[] m_pData;
+            }
+
+            m_iNumAllocElements = iNewSize;
+            m_pData = pNewBuffer;
+        }
+        else if (iIndex < m_iNumElements) {
+            for (TINT i = m_iNumElements - 1; i >= iIndex; i--)
+                m_pData[i + 1] = m_pData[i];
+        }
+
+        m_pData[iIndex] = a_rElement;
+        m_iNumElements++;
     }
 
     void Clear()

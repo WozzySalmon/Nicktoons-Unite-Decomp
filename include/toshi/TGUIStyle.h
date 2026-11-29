@@ -10,6 +10,12 @@
 class TGUIStyle : public TGUIDeserialisable, public TNodeList<TGUIStyle>::TNode {
 public:
     static TClass ms_oClass;
+
+    const TPString8 &GetName() const { return m_strName; }
+
+private:
+    TUINT8 m_aUnk10[0x8]; // 0x10..0x17
+    TPString8 m_strName;   // 0x18: TGUIDeserialisable::Serialise reads it
 };
 
 #endif

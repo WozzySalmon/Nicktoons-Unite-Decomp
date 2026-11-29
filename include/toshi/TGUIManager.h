@@ -21,6 +21,12 @@ public:
     };
 
     static TGUIManager *GetSingleton() { return ms_pSingleton; }
+
+    // OpenBarnyard's error reports: one message, or a class name and a
+    // message. Both are in another unit and keep their addresses.
+    static void Error(const TString8 &a_rcMessage) __asm__("fn_7F264E5C");
+    static void Error(const TString8 &a_rcClass, const TString8 &a_rcMessage)
+        __asm__("fn_7F264D24");
     static TGUIManager *ms_pSingleton __asm__("lbl_80195F70");
 
     void AddStyleInstance(TGUIStyle *a_pStyle) __asm__("fn_7F2643A0");
