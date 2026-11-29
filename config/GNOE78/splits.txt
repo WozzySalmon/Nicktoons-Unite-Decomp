@@ -2139,10 +2139,12 @@ game/Unk7F1AA84C.cpp:
 	.ctors      start:0x7F314F10 end:0x7F314F14
 	.dtors      start:0x7F3157F0 end:0x7F3157F4
 
-game/Unk7F1AB218.cpp:
+game/ATeleporterHelper.cpp:
 	.vmtext     start:0x7F1AB218 end:0x7F1AB5C4
 	.ctors      start:0x7F314F14 end:0x7F314F18
 	.dtors      start:0x7F3157F4 end:0x7F3157F8
+	.rodata     start:0x80095D18 end:0x80095FD8
+	.bss        start:0x8012C968 end:0x8012C998
 
 game/Unk7F1AB5C4.cpp:
 	.vmtext     start:0x7F1AB5C4 end:0x7F1ABBCC

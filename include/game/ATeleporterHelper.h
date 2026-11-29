@@ -1,0 +1,51 @@
+#ifndef GAME_ATELEPORTERHELPER_H
+#define GAME_ATELEPORTERHELPER_H
+
+#include "toshi/Defines.h"
+#include "game/ANTWorldEntity.h"
+
+class TUnk7F069E78;
+
+// The second argument the helper passes to slot 43 of the target entity in
+// fn_7F1AB474: a word 2, then the destination entity.
+struct TUnk7F1AB474 {
+    TINT m_iUnk0;
+    void *m_pUnk4;
+};
+
+// A world entity that reads the property names "TargetEntity" and
+// "DestinationEntity" (fn_7F1AB33C), resolves the two names it was given to
+// world entities (fn_7F1AB394) and asks the target entity to use the
+// destination (fn_7F1AB474). Its data ends at 0xD8; the class is 0xE0 bytes,
+// aligned to 16. The code is in src/game/ATeleporterHelper.cpp.
+class ATeleporterHelper : public ANTWorldEntity {
+    TDECLARE_CLASS();
+
+public:
+    ATeleporterHelper();
+    virtual ~ATeleporterHelper();
+
+    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F084654(); // slot 35
+    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+
+    // Stand-in for an inline member the original linker removed: its 0.0f
+    // constant is the four zero bytes after "bad_alloc" in this unit's
+    // .rodata (as in ADoodleBobBehaviour).
+    static TSTRIPPED TFLOAT UnkStripped();
+
+    // 0xD0 and 0xD4: the names read from the "TargetEntity" and
+    // "DestinationEntity" properties, replaced (slot 35) by the entities with
+    // those names.
+    union {
+        const TCHAR *m_szTargetEntity;
+        ANTWorldEntity *m_pTargetEntity;
+    };
+    union {
+        const TCHAR *m_szDestinationEntity;
+        ANTWorldEntity *m_pDestinationEntity;
+    };
+    TUINT8 m_aUnkD8[8]; // 0xD8: padding to the class size 0xE0
+};
+
+#endif

@@ -16,6 +16,9 @@ public:
     TBOOL Unk7F069C10(TFLOAT &a_rValue, const char *a_pName) const __asm__("fn_7F069C10");
     // Finds a string property of a_pName and writes it to a_rValue.
     TBOOL Unk7F069ED8(const char *&a_rValue, const char *a_pName) const __asm__("fn_7F069ED8");
+    // Writes the value of the property a_pName to a_rValue (ATeleporterHelper
+    // reads entity names with it).
+    TBOOL Unk7F06A0F4(const char *&a_rValue, const char *a_pName) const __asm__("fn_7F06A0F4");
 };
 
 #endif

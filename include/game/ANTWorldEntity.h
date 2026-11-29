@@ -48,6 +48,9 @@ class ANTWorldEntity : public TUnk7F23A0D8, public TObject {
 
 public:
     ANTWorldEntity() __asm__("fn_7F082024");
+    // Sets or clears bit 2 of the byte at 0xB8. fn_7F0823C4 calls
+    // fn_7F0753E4, or fn_7F075594 with 0, when the bit changes.
+    void Unk7F0823C4(TBOOL a_bSet) __asm__("fn_7F0823C4");
 
     // Finds a world entity by its pooled name (ASBL1SandyEscortState looks
     // up "sandy" with it).

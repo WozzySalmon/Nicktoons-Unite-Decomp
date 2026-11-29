@@ -3404,3 +3404,28 @@ overlay set through `fn_7F011158`). Found:
     virtual overrides (Unk7F0828CC, Unk7F0836B8, Unk7F08467C, Unk7F1552E4)
     and the destructor fn_7F1553F4 (`_._16APropTriggerText`); only calls to
     other units' functions keep `fn_` labels.
+- `game/ATeleporterHelper.cpp` (was `game/Unk7F1AB218.cpp`) is linked. The class
+  is an `ANTWorldEntity` (TObject at 0x18) with two entities at 0xD0 and 0xD4,
+  eight bytes of padding to 0xE0 and alignment 16. Slot 34 reads the properties
+  named "TargetEntity" and "DestinationEntity" with `fn_7F06A0F4` (the getter
+  in `TUnk7F069E78.h` that copies a property's value word), slot 35 turns the
+  two names into world entities with `ANTWorldEntity::Unk7F0835F0`, and slot 43
+  calls the target's own slot 43 with `{2, destination}`. All 11 ordinary
+  functions and the static initialiser match; the two `_GLOBAL_.I/.D` remain
+  UNVERIFIED in fncmp as usual. The three slot overrides, the constructor and
+  the destructor are renamed to their ProDG mangled names in `symbols.txt`;
+  both vtables got `_vt.17ATeleporterHelper` and
+  `_vt.17ATeleporterHelper.7TObject`.
+- Matching details: the constructor's zero stores came out in the original's
+  order (0xD4, then 0xD0) only with an initializer list in that order, not with
+  assignments in the body. Slot 35 matched with one `ANTWorldEntity *` local
+  assigned twice and the member stores after each `TPString8` temporary is
+  released; separate locals or direct member stores put the result in the
+  wrong register. The original's `.rodata` has four zero bytes after
+  "bad_alloc" that no code uses; a `TSTRIPPED` **member** stand-in with a 0.0f
+  constant (the convention used by `ADoodleBobBehaviour`) puts them there and
+  shifts "TargetEntity" and both vtables to their original offsets. A
+  `static TSTRIPPED` free function did the same, but it is not the form used
+  for a removed inline member of a class.
+- Added to shared headers: `ANTWorldEntity::Unk7F0823C4` (the bit-2 setter at
+  0xB8) and `TUnk7F069E78::Unk7F06A0F4` (the word-valued property getter).
