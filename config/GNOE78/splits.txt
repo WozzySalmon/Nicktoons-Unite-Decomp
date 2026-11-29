@@ -1362,10 +1362,12 @@ game/Unk7F146748.cpp:
 	.ctors      start:0x7F314CE8 end:0x7F314CEC
 	.dtors      start:0x7F3155CC end:0x7F3155D0
 
-game/Unk7F146A44.cpp:
+game/APickupNickToken.cpp:
 	.vmtext     start:0x7F146A44 end:0x7F146CAC
 	.ctors      start:0x7F314CEC end:0x7F314CF0
 	.dtors      start:0x7F3155D0 end:0x7F3155D4
+	.rodata     start:0x8007DDA8 end:0x8007E0F0
+	.bss        start:0x8012AA10 end:0x8012AA40
 
 game/Unk7F146CAC.cpp:
 	.vmtext     start:0x7F146CAC end:0x7F146F14

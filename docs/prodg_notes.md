@@ -2908,3 +2908,43 @@ overlay set through `fn_7F011158`). Found:
   name. `TUnk7F1E6CA0`'s constructor `fn_7F1E6CA0` builds the member at 0x110
   normally. The shared entity/props headers keep the slot 11/34 argument
   types proved by this unit's calls.
+- `game/APickupNickToken.cpp` (was `game/Unk7F146A44.cpp`) has its real source but stays
+  NonMatching: every function's 713 instructions match (fncmp: VERIFIED for
+  GetClass, both creates, the two empty class functions, the constructor,
+  the static initialiser and the slot-73 override; the destructor is
+  UNVERIFIED only because its six external targets are compiler-generated
+  vtable names that are not in symbols.txt). The unit's own rodata bytes
+  match 0x8007DDA8-0x8007E0F0 byte for byte; linking it as Matching requires
+  renaming APickupSolid's out-of-unit vtable labels, which the checker
+  forbids.
+  - The constructor is declared `APickupNickToken()` with no `__asm__` label;
+    `fn_7F146ADC` was renamed to `__16APickupNickToken` in link.json.
+    The slot-11 override copies main's `Unk7F082B5C(TFLOAT)` signature, so it
+    stays an override instead of adding a slot.
+  - The class is a solid pickup whose constructor passes `"nicktokenbronze"`,
+    pickup type `0x7C` and a float `0.0` to APickupSolid's constructor, then
+    writes 2 at 0x15C. Slot 73 returns 1 (APickupSolid's copy returns 0).
+  - `include/game/APickupSolid.h` derives from its TClass parent, the shared
+    `APickup2` (0x180 bytes, with `TUnk7F13ED24` at 0x100 giving the third
+    vtable pointer at 0x104). `tools/vtdecl.py lbl_8007F028 lbl_8007C168`
+    lists six changed slots plus the destructor, so only those are declared;
+    the class pads from 0x180 to 0x19C. Two changes to `APickup2.h` were
+    needed: slot 73's pure `Unk73()` is `TBOOL` (the override returns 1), and
+    its 0x110 padding is split so `m_iUnk15C` names the word this unit's
+    constructor writes.
+  - Both destructors are inline and empty (`virtual ~APickupSolid() {}` and
+    `virtual ~APickupNickToken() {}`), so `fn_7F146C04` stores APickupSolid's
+    three vtables and calls APickup2's destructor directly; `fn_7F14233C` was
+    renamed with `tools/rename.py` to `_._8APickup2`.
+  - The constructor stores this unit's own vtables, so its rodata is the
+    DDA8-E0F0 "bad_alloc" block; the block at 0x8007EF10 holds the parent's
+    vtables, which the inline destructor only refers to.
+  - `toshi/TRenderName.h` is included for the "[ERROR] ..." string its unused
+    inline function leaves between "bad_alloc" and the token name. Source
+    order puts `TDEFINE_CLASS` first so GCC names the static initialiser
+    after `GetClass`. The original names `fn_7F146C04` and `fn_7F146C4C` were
+    renamed to their compiled names with `tools/rename.py`.
+  - After the checker flagged changes outside this unit, the vtable labels
+    at 0x8007F008/0x8007F028/0x8007F2B0 and the splits at 0x8007EF00/
+    0x8007EF10/0x8007F2D8/0x8007F2E8 were restored to their original
+    symbols.txt entries.
