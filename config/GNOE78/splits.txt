@@ -2335,10 +2335,12 @@ game/Unk7F2017A8.cpp:
 	.ctors      start:0x7F315014 end:0x7F315018
 	.dtors      start:0x7F3158C4 end:0x7F3158C8
 
-game/Unk7F201FD8.cpp:
+game/ASBL1SandyEscortState.cpp:
 	.vmtext     start:0x7F201FD8 end:0x7F202744
 	.ctors      start:0x7F315018 end:0x7F31501C
 	.dtors      start:0x7F3158C8 end:0x7F3158CC
+	.rodata     start:0x800A2CA0 end:0x800A2E28
+	.bss        start:0x8012D538 end:0x8012D568
 
 game/Unk7F202744.cpp:
 	.vmtext     start:0x7F202744 end:0x7F21863C

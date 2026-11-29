@@ -1865,3 +1865,35 @@ overlay set through `fn_7F011158`). Found:
     `_GLOBAL_.I.GetClass__C29AAnimationBreakpointParticles` as in the original.
     That name would have to be renamed in `symbols.txt` if the unit is
     switched to Matching.
+- `game/ASBL1SandyEscortState.cpp` (was `game/Unk7F201FD8.cpp`) has its real source
+  but stays NonMatching: `Unk27` (fn_7F202140) has the original's logic, stack
+  frame and constants, but ProDG saves r28..31 instead of r27..31 and keeps the
+  state in r9 instead of r29; 322 instructions against the original's 316.
+  The other 10 functions and all of the unit's `.rodata`/`.bss` match.
+- The class (0x90 bytes, version 0, alignment 16) is a mini-game state that
+  looks up the pooled character "sandy" (a `TPString8Static` at lbl_8012D568)
+  and runs four steps: wait for a virtual check on that character, move to a
+  point 15 units against VEC_NEGY and 10 units off in x/w, approach the
+  character in state 2 with a message, and end the level after 255 seconds
+  of accumulated frame time. `SetColour(1, (TINT)(m_fUnk64 * 1.0f))` drives
+  an overlay colour from a value clamped to 0.5..10.
+- `Unk7F0835F0` is a free function, not a member: its first argument is a
+  `TPString8Static` used as a key (the tree node at +0x10 is compared to it);
+  it has the address name with an `__asm__` label.
+- Matching details: the constructor needs `m_pUnk5C(TNULL)` in the initializer
+  list for the original's store order; the TClass must be constructed before
+  `s_strSandy`; the capitalised "Sandy" between the TRenderName error string
+  and the floats comes from a `TSTRIPPED` inline member. `TMath::Max` was
+  added to the existing header for the symmetric clamp in state 2.
+- `Unk7F01F518` is a member of the object at `pController->m_pUnk164`
+  (it writes that object's vector at +0x40); `Unk7F2AF660` is a member of the
+  text table at lbl_80196100 (it reads +0x1C8 of its object). Both have
+  `__asm__` labels. `Unk7F00FE58` stays free: its r3 is only a switch value.
+- `include/game/TUnk7F0835F0.h` declares the returned character: 0x14 bytes of
+  data, then its vtable pointer, then the vector at +0x60. ProDG's vtable has
+  an 8-byte header and 8 bytes per slot (this-delta, function); the original
+  reads the delta at `vptr+0x168` and the function at `vptr+0x16C`, which is
+  slot 44, so the base declares `Unk00`..`Unk44` by number. A real virtual
+  call reproduces the original's `lha`/`lwz`/`add` sequence exactly (a
+  hand-made function-pointer table does not put the vptr at +0x14). The
+  controller uses main's `include/game/TUnk80195960.h`.

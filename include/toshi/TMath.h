@@ -18,6 +18,15 @@ inline const T &Min(const T &a, const T &b)
     return a;
 }
 
+// The other clamp, used with the bounds first (ASBL1SandyEscortState).
+template <class T>
+inline const T &Max(const T &a, const T &b)
+{
+    if (!(a >= b))
+        return b;
+    return a;
+}
+
 // a_fA + (a_fB - a_fA) * a_fT (out of line, in game/Unk7F28F5D8.cpp).
 TFLOAT Lerp(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fT) __asm__("fn_7F28FBDC");
 
