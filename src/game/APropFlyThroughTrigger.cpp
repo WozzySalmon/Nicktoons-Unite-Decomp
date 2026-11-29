@@ -16,7 +16,7 @@ void APropFlyThroughTrigger::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
     APropTrigger::Unk7F0828CC(a_pProperties);
     a_pProperties->Unk7F069F8C(m_strCameraAnim, "CameraAnim");
-    a_pProperties->Unk7F069C10(m_fDuration, "Duration");
+    a_pProperties->Unk7F069C10(m_oUnk100.m_fDuration, "Duration");
     a_pProperties->Unk7F069F8C(m_strOnEndTarget, "OnEndTarget");
 }
 
@@ -37,7 +37,7 @@ void APropFlyThroughTrigger::Unk7F151A98()
     TBOOL bEmpty = (pString != TNULL) ? pString->m_oString.Length() == 0 : 1;
     if (!bEmpty) {
         TUnk7F0115C4 *pManager = TUnk7F0115C4::ms_pSingleton;
-        AFlyThroughState *pState = new AFlyThroughState(this, m_strCameraAnim, m_fDuration);
+        AFlyThroughState *pState = new AFlyThroughState(this, m_strCameraAnim, m_oUnk100.m_fDuration);
         pManager->Unk7F011918(pState);
     }
 }

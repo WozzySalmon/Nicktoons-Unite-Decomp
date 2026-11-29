@@ -4,6 +4,15 @@
 #include "game/APropTrigger.h"
 #include "toshi/TPString8.h"
 
+// The trigger's 8 bytes at 0x100, zeroed by their own constructor: the
+// trigger has no constructor of its own (an inline one would be written out
+// with a third 0.0f constant, which the original's .rodata doesn't have).
+struct TUnk100 {
+    TUnk100() : m_iUnk0(0), m_fDuration(0.0f) {}
+    TINT m_iUnk0;       // 0x0
+    TFLOAT m_fDuration; // 0x4: property "Duration"
+};
+
 // A trigger that starts a fly-through camera state. It reads "CameraAnim",
 // "Duration" and "OnEndTarget" from its properties; after it has fired once
 // (m_iUnkE0) it pushes an AFlyThroughState and can call slot 43 on the entity
@@ -12,10 +21,6 @@ class APropFlyThroughTrigger : public APropTrigger {
     TDECLARE_CLASS();
 
 public:
-    // Inlined in the create functions. GCC also writes a copy of it, which
-    // the original's linker removed as unused: TSTRIPPED, defined after the
-    // class (see ASSeqFlag.h).
-    APropFlyThroughTrigger() TSTRIPPED;
     virtual ~APropFlyThroughTrigger() {}
 
     virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk); // slot 32
@@ -26,15 +31,10 @@ public:
     void Unk7F151A98();
     void Unk7F151B80();
 
-    TINT m_iUnk100;                 // 0x100: set to 0
-    TFLOAT m_fDuration;             // 0x104: property "Duration"
+    TUnk100 m_oUnk100;              // 0x100
     TPString8 m_strCameraAnim;      // 0x108: property "CameraAnim"
     TPString8 m_strOnEndTarget;     // 0x10C: property "OnEndTarget"
 };
 
-inline APropFlyThroughTrigger::APropFlyThroughTrigger()
-    : m_iUnk100(0), m_fDuration(0.0f)
-{
-}
 
 #endif

@@ -4111,12 +4111,14 @@ overlay set through `fn_7F011158`). Found:
     All six non-registration functions are declared without `__asm__` labels;
     `link.json` and `tools/rename.py` give them their compiled mangled names,
     and `fn_7F151D24` was renamed `_._22APropFlyThroughTrigger`.
-  - All 15 functions match, but the unit is not linked: the inline
-    constructor (`m_iUnk100(0), m_fDuration(0.0f)`) is TSTRIPPED, and its
-    stripped copy still leaves a `0.0f` after the class name in `.rodata`
-    (0x330 bytes against the original's 0x328). The original's two create
-    functions use their own `0.0f` (lbl_80081A3C, lbl_80081A40) and nothing
-    follows the name, so its constructor had some other form.
+  - It is linked. The class has no constructor: its words at 0x100 and
+    0x104 are a member struct (`TUnk100`) whose own inline constructor
+    zeroes them. A TSTRIPPED constructor on the class matched every function
+    but its stripped copy left a third `0.0f` after the class name (0x330
+    bytes of `.rodata` against 0x328); the original's two create functions
+    each use their own `0.0f` (lbl_80081A3C, lbl_80081A40) and nothing
+    follows the name. A struct without a vtable doesn't get its inline
+    constructor written out, so the constant goes away.
 - `game/AFlyThroughState.cpp` (was `game/Unk7F1C7E78.cpp`) has its real
   source but stays NonMatching: only `OnInsertion` (`fn_7F1C7FD0`) differs,
   in its four-player loop. The original counts a loop variable up and tests
