@@ -2668,3 +2668,34 @@ overlay set through `fn_7F011158`). Found:
   because the compiled target is unnamed `.rodata+0x10`; that resolves after
   linking. `docs/prodag_notes.md` appears in a directory listing but opening
   it by path intermittently fails with `ENOENT` (read via `find ... -exec`).
+- `game/APropShrinkableWithTrigger.cpp` (was `game/Unk7F16BF6C.cpp`) is linked.
+  The 0x1A0-byte class registers a runtime TClass under APropShrinkable and
+  overrides three inherited vtables: the 73-slot one at +0x14 (slots 1 and 11),
+  TUnk7F13ED24's at +0x104 (slot 2, the same function as slot 34) and TObject's
+  at +0x18 (GetClass and the destructor). Slot 11 calls slot 43 of the object
+  returned by `fn_7F13F218(this+0x100)` once, when the word at +0x160 is 3 and
+  the word at +0x190 is 0, then sets +0x190 and calls APropShrinkable's slot 11.
+  - APropShrinkable now derives from its TClass parent, the shared
+    `AWorldPropStatic` (0x110 bytes, lbl_8007A528), which already has
+    ANTWorldEntityStaticMesh and the 8-byte TUnk7F13ED24 at +0x100. The
+    overrides are only what `tools/vtdecl.py lbl_80089860 lbl_8007A528`
+    prints (slots 11, 12, 14, 33, 34, 40-42, 66 and the new slot 72, whose
+    `fn_7F16BF0C` stores its argument at +0x180), plus the destructor. Its
+    own data fills 0x110..0x18F, with `m_iUnk160` at 0x160.
+  - GCC 2.95 places a class's vptr *after all* of that class's data, which is
+    why TUnk7F13ED24's only data is its 4 bytes at +0x100 and the rest of the
+    object belongs to the derived classes.
+  - The unit's `.rodata` starts with `"bad_alloc"` and TRenderName's inline
+    `SetName` strings; including `toshi/TRenderName.h` (not TSkeleton.h, which
+    has the same warning string) gives the original's six padding bytes before
+    the string and the 8-byte alignment of the first vtable.
+  - `fn_7F16B548` was renamed `_._15APropShrinkable`: the out-of-line parent
+    destructor is called by the compiler-written destructor, and a virtual
+    destructor can't carry an `__asm__` name. All 12 functions and the static
+    initialiser compare VERIFIED.
+  - This unit's calls gave the shared slots their types: slot 11 takes the
+    frame's TFLOAT, and slot 43 is called on another entity with this prop
+    and 0 (`(ANTWorldEntity *, void *)` in main; AActorTokenMiniGame's
+    override reads the second argument as a struct pointer).
+    `TUnk7F13ED24::Unk7F13F218` returns the entity of the list's first node.
+    The two overrides are renamed to their mangled names.

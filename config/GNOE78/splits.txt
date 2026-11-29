@@ -1604,10 +1604,12 @@ game/Unk7F16B3A8.cpp:
 	.ctors      start:0x7F314DB0 end:0x7F314DB4
 	.dtors      start:0x7F315694 end:0x7F315698
 
-game/Unk7F16BF6C.cpp:
+game/APropShrinkableWithTrigger.cpp:
 	.vmtext     start:0x7F16BF6C end:0x7F16C240
 	.ctors      start:0x7F314DB4 end:0x7F314DB8
 	.dtors      start:0x7F315698 end:0x7F31569C
+	.rodata     start:0x80089AF0 end:0x80089DF8
+	.bss        start:0x8012B430 end:0x8012B460
 
 game/AProjectile.cpp:
 	.vmtext     start:0x7F16C240 end:0x7F16C7F8

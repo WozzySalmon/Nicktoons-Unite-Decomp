@@ -454,6 +454,7 @@ config.libs = [
             Object(Matching, "game/AProjectileRemedy.cpp"),
             Object(Matching, "game/ASyndicateGruntUWBomber.cpp"),
             Object(Matching, "game/ADoodleBobBehaviour.cpp"),
+            Object(Matching, "game/APropShrinkableWithTrigger.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())
