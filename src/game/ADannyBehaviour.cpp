@@ -8,6 +8,7 @@
 #include "game/APlayerEntity.h"
 #include "game/ARandom.h"
 #include "game/TUnk7F0AEAF8.h"
+#include "game/TUnk7F0AFC6C.h"
 #include "game/TUnk7F0AEBDCNode.h"
 #include "toshi/T2DList.h"
 #include "game/TUnk8019599C.h"
