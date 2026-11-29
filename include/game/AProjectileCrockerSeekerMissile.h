@@ -1,0 +1,63 @@
+#ifndef GAME_APROJECTILECROCKERSEEKERMISSILE_H
+#define GAME_APROJECTILECROCKERSEEKERMISSILE_H
+
+#include "game/AParticle.h"
+#include "game/AProjectile.h"
+#include "game/AAnimationBreakpointParticles.h"
+#include "game/AWeaponWaterSprayImpl.h"
+#include "game/ANTWorldEntity.h"
+#include "game/TUnk7F16D5C4.h"
+#include "game/TUnk80195B1C.h"
+
+class AProjectileCrockerSeekerMissile;
+
+// The 0x10-byte second base of the seeker missile. It keeps two distances
+// computed from the projectile's last and current positions and a flag that
+// says whether they have been computed. Its functions keep their addresses'
+// names; its unit is game/AProjectileCrockerSeekerMissile.cpp.
+class TUnk7F1700B4 {
+public:
+    TUnk7F1700B4();
+    AProjectileCrockerSeekerMissile *Unk7F1700C0();
+    void Unk7F1700C8(const TVector4 &a_rVector);
+    void Unk7F170134(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, const TVector4 &a_rVector, TFLOAT a_f4);
+
+    TFLOAT m_fUnk00; // 0x00
+    TFLOAT m_fUnk04; // 0x04
+    TINT m_iUnk08;   // 0x08: set to 1 by Unk7F1700C8
+    TUINT8 m_aUnk0C[0x4]; // 0x0C..0x0F
+};
+
+// A 0x70-byte projectile named by the unit's string: an AProjectile with a
+// small distance helper base, two lifetimes at 0x58 and 0x5C, and the effects
+// it starts at 0x60, 0x64 and 0x68. Its slot 3 steers it towards a target and
+// collides with the entities in its path.
+class AProjectileCrockerSeekerMissile : public AProjectile, public TUnk7F1700B4 {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileCrockerSeekerMissile();
+    virtual ~AProjectileCrockerSeekerMissile();
+
+    virtual void Unk03(TFLOAT a_fDeltaTime);
+    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Unk06();
+    virtual void Unk07();
+
+    // Stand-in for the empty string the original's .rodata keeps just after
+    // "bad_alloc"; the function that used it was removed by the linker.
+    const TCHAR *UnkStripped() TSTRIPPED;
+
+    TUnk7F16D5C4 *m_pUnk50; // 0x50: the owner of the projectile
+    ANTWorldEntity *m_pUnk54; // 0x54: Unk03 reads the vector from its slot 28
+    TFLOAT m_fUnk58;     // 0x58
+    TFLOAT m_fUnk5C;     // 0x5C
+    TUnk7F22CE90 *m_pUnk60; // 0x60: the effect released by Unk06
+    TUnk7F22CE90 *m_pUnk64; // 0x64: the effect released by Unk06
+    AParticle *m_pUnk68; // 0x68: the particle released by Unk06
+    TUINT8 m_aUnk6C[0x4]; // 0x6C..0x6F
+};
+
+inline const TCHAR *AProjectileCrockerSeekerMissile::UnkStripped() { return ""; }
+
+#endif

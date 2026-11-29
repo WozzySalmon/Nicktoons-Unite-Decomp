@@ -6781,3 +6781,44 @@ semantics and calls but ProDG's register allocation/store ordering differs.
 - The destructor releases each reference only inside the non-null branch, with the pointer loaded twice (test, then use). That reproduces the original's register allocation exactly; only the unresolved `_vt.12TUnk7F1F69B8` vtable reloc keeps fncmp at UNVERIFIED.
 
 - Remaining differences: GCC still saves an extra float register and allocates a larger frame in slot 34 (0xC0 vs 0xA8), slot 35 (0xC8 vs 0xC0) and slot 11 (0x80 vs 0x70). Slot 11 also emits `cror so,eq,lt` where the original uses `cror un,eq,lt` for the distance test. The two `0.0f` constants near `m_fUnk144` are emitted in a different order (original: 54.106f at 0x80077418, 0.0f at 0x8007741C). `GetUnk4__12TUnk7F01FCE8` and the template singleton reloc still pair only by consistency, as in main's `APropPrismMain`.
+- `game/AProjectileCrockerSeekerMissile.cpp` (was `game/Unk7F16F954.cpp`) has its
+  real source but stays NonMatching: `Unk03__31AProjectileCrockerSeekerMissilef`
+  (slot 3, was fn_7F16FBB8) is 170 instructions from a match. Everything else in
+  the unit verifies. No byte-offset casts remain: the owner is a
+  `TUnk7F16D5C4 *` with `m_pUnk18`/`m_pUnk20`, the search result is main's
+  `TUnk7F063540Result` (its TObject base is at 0x34), the helper base converts
+  to the derived class with `static_cast`, and the hit entity is a
+  `static_cast<ANTCharEntity &>` from a `TObject &`. All seven other functions written here, plus the
+  constructor, destructor, helper constructor and vtable, are named by their
+  compiled mangled names in `symbols.txt`; only calls into other units keep
+  `__asm__("fn_...")` labels. The class is a 0x70-byte
+  AProjectile with a second, 0x10-byte base (`TUnk7F1700B4`) at 0x40 that caches
+  two intercept distances; slot 3 steers at the entity in the projectile's +0x54
+  slot, searches for a hit along the flight direction and damages a player with
+  ANTCharEntity's slot 33. Its .rodata starts with TTextureFactory's strings,
+  then the constants (0, 1, 0.5, 0.25, 450, DEG2RAD, 10, 8, -1) and the vtable.
+- The two helpers in game/Unk7F16C7F8.cpp take five or nine arguments; the
+  first one ignores its last two, but the caller still passes them. Their
+  declarations' parameter order is interleaved because GCC 2.95's float
+  register allocation in `fn_7F170134` depends on it: a plain
+  `(vectors, floats)` order swaps f1 and f2 in the saved registers.
+- The search is main's `TUnk801958E8::ms_pSingleton->Unk7F063540(start,
+  direction, distance, hits, ...)` (include/game/TUnk801958E8.h); the hit array
+  is main's `TUnk7F0649Hit[256]`. The last two arguments are the mask -0x294 and
+  lbl_80198068. This replaced a local free-function declaration and raw
+  byte-array loop when the shared header appeared.
+- Unk03's float literals are loaded from .rodata; the source has to keep the
+  products in locals (`TFLOAT fAngle = 450.0f; fAngle * DEG2RAD`) because GCC
+  folds two literal operands into one constant.
+- The original copies `m_vUnk10` into a local with word (lwz/stw) loads while
+  keeping `this` in r29; a word-wise copy did that but used casts, so the source
+  now uses `TVector4 oPrevious(x, y, z, w)`. It still differs in those four
+  loads (float instead of word), the delta vector's float registers and eight
+  bytes of stack frame (0x1490 instead of 0x1498) around the hit vectors.
+- Updated to main's shared headers: `AProjectile`'s constructor takes a TINT,
+  and `TUnk80195B1C.h` now owns `g_pUnk80195B1C` and the object at +0xC. Only
+  `m_fUnkE4` (the seeker missile's lifetime limit) was added to that object,
+  splitting main's `m_aUnk20` so `m_fUnk18`, `m_fUnk1C`, `m_fUnkF8` and
+  `m_fUnk128` keep their offsets. The empty string
+  after "bad_alloc" is a TSTRIPPED `UnkStripped()` on the class, as in
+  AActorGary.h.

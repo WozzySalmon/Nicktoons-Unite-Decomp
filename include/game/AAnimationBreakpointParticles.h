@@ -29,6 +29,9 @@ class TUnk7F22CE90 {
 public:
     void Unk7F22CE90(AModelInstance *a_pModel, TINT a_iBone, TBOOL a_bUnk1, TBOOL a_bUnk2) __asm__("fn_7F22CE90");
     void Unk7F22CF78() __asm__("fn_7F22CF78");
+
+    TUINT8 m_aUnk00[0x20]; // 0x00..0x1F
+    TVector4 m_vUnk20;     // 0x20: the seeker missile sets it from its position
 };
 
 // The object at AAnimationBreakpointParticles+0x8. Its three functions only

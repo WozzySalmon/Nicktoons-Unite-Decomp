@@ -6,12 +6,15 @@
 // What the schedules read through the sdata pointer at 0x80195B1C: a
 // pointer at +0xC to an object whose float at +0x128 is the time limit for
 // ACalamitousSchedule's 0xAF interrupt (APlanktonSchedule's slot 19 reads
-// the float at +0xF8).
+// the float at +0xF8). AProjectileCrockerSeekerMissile's slot 3 reads the
+// float at +0xE4.
 struct TUnk80195B1CObject {
     TUINT8 m_aUnk0[0x18];  // 0x00..0x17
     TFLOAT m_fUnk18;       // 0x18: AWalkerSchedule's slot 15 copies this
     TFLOAT m_fUnk1C;       // 0x1C: AWalkerSchedule's slot 15 copies this
-    TUINT8 m_aUnk20[0xD8]; // 0x20..0xF7
+    TUINT8 m_aUnk20[0xC4]; // 0x20..0xE3
+    TFLOAT m_fUnkE4;       // 0xE4
+    TUINT8 m_aUnkE8[0x10]; // 0xE8..0xF7
     TFLOAT m_fUnkF8;       // 0xF8
     TUINT8 m_aUnkFC[0x2C]; // 0xFC..0x127
     TFLOAT m_fUnk128;      // 0x128

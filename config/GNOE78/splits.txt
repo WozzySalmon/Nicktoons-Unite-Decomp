@@ -1806,10 +1806,12 @@ game/Unk7F16E12C.cpp:
 	.ctors      start:0x7F314DC0 end:0x7F314DC4
 	.dtors      start:0x7F3156A0 end:0x7F3156A4
 
-game/Unk7F16F954.cpp:
+game/AProjectileCrockerSeekerMissile.cpp:
 	.vmtext     start:0x7F16F954 end:0x7F17031C
 	.ctors      start:0x7F314DC4 end:0x7F314DC8
 	.dtors      start:0x7F3156A4 end:0x7F3156A8
+	.rodata     start:0x8008A178 end:0x8008A298
+	.bss        start:0x8012B570 end:0x8012B5A0
 
 game/AProjectileCrockerSpawnGrunt.cpp:
 	.vmtext     start:0x7F17031C end:0x7F170D7C
