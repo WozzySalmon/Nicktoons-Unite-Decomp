@@ -1994,10 +1994,12 @@ game/AActorSam.cpp:
 	.rodata     start:0x80090C40 end:0x80091000
 	.bss        start:0x8012C2DC end:0x8012C318
 
-game/Unk7F1A1094.cpp:
+game/AActorSandy.cpp:
 	.vmtext     start:0x7F1A1094 end:0x7F1A1360
 	.ctors      start:0x7F314EC0 end:0x7F314EC4
 	.dtors      start:0x7F3157A0 end:0x7F3157A4
+	.rodata     start:0x80091000 end:0x800913C8
+	.bss        start:0x8012C318 end:0x8012C354
 
 game/Unk7F1A1360.cpp:
 	.vmtext     start:0x7F1A1360 end:0x7F1A22EC
