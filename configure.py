@@ -502,6 +502,7 @@ config.libs = [
             Object(Matching, "game/APropMiniGameTrigger.cpp"),
             Object(NonMatching, "game/AFxGlow.cpp"),
             Object(NonMatching, "game/APropSectionRespawnPoint.cpp"),
+            Object(Matching, "game/ADoomsdayTrooperShielded.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

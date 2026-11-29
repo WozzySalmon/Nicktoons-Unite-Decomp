@@ -46,7 +46,7 @@ public:
     virtual void Unk7F0BF248() __asm__("fn_7F0CEC28"); // slot 167
     virtual void Unk7F0BECEC() __asm__("fn_7F0D11BC"); // slot 170
     virtual void Unk7F0C0908() __asm__("fn_7F0D0EE8"); // slot 174
-    virtual void Unk7F0D17D0() __asm__("fn_7F0D17D0"); // slot 179 (new)
+    virtual TINT Unk7F0D17D0() __asm__("fn_7F0D17D0"); // slot 179 (new): fn_7F0D17D0 returns 0 in r3
 
     TUINT8 m_aUnk400[0x610 - 0x400]; // 0x400..0x60F
 };

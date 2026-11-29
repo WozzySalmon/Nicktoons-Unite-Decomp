@@ -3729,3 +3729,27 @@ overlay set through `fn_7F011158`). Found:
     `tools/link_unit.py`.
   - `TUnk7F069E78.h` gained `Unk7F069EB8(TVector4 &, const char *)`
     (`fn_7F069EB8`), and `TUnk80195D14.h` gained the vector at 0x2F0.
+- `game/ADoomsdayTrooperShielded.cpp` (was `game/Unk7F0D33B8.cpp`) is linked.
+  A 0x610-byte `ADoomsdayTrooper` enemy: its constructor forwards the in-charge
+  flag to the parent constructor and stores the three vtable pointers (0x24,
+  0x28, 0x2F4); the destructor stores them back and calls the parent's. Four
+  overrides (slots 11, 20, 33, 147) are tail-call forwarders to the parent.
+  Slot 145 returns 8 and slot 179 returns 1 (the sibling underwater classes
+  return 9 and 1, plain `ADoomsdayTrooperUW` returns 7 and 0).
+  - Its `.rodata` is 0x80062840-0x80062EA0: `"bad_alloc"` plus TRenderName's
+    inline `SetName` message, the `TUnk7F13ED24` vtable, the 179-slot main
+    vtable, TObject's vtable and the class name. The range starts at the
+    `"bad_alloc"` block, immediately after the previous unit's class-name
+    string. `.bss` is the 0x30-byte TClass at 0x8012853C.
+  - The header written with the sibling unit declared only `static TClass
+    ms_oClass`; this unit needs `TDECLARE_CLASS()` as well to compile
+    `TDEFINE_CLASS`.
+  - Slot 179 was declared `void` in `ADoomsdayTrooper.h` (and in the derived
+    header), but `fn_7F0D17D0` returns 0 in r3 and `fn_7F0D360C` returns 1, so
+    both declarations now say `TINT`. The compiled constructor symbol has the
+    argument suffix `__24ADoomsdayTrooperShieldedi`.
+  - All 16 functions compare VERIFIED except the two `_GLOBAL_.I`/`.D`
+    wrappers, which are UNVERIFIED only for their shared local static-init
+    call, as in the other class-registration units. objdiff: 100% of code,
+    16/16 functions; the `.rodata` percentage stays low because its strings
+    have no matching names, but the ROM's OK check passes.

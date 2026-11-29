@@ -833,10 +833,12 @@ game/ADoomsdayTrooperUW.cpp:
 	.rodata     start:0x800621E8 end:0x80062840
 	.bss        start:0x8012850C end:0x8012853C
 
-game/Unk7F0D33B8.cpp:
+game/ADoomsdayTrooperShielded.cpp:
 	.vmtext     start:0x7F0D33B8 end:0x7F0D3674
 	.ctors      start:0x7F314B48 end:0x7F314B4C
 	.dtors      start:0x7F31542C end:0x7F315430
+	.rodata     start:0x80062840 end:0x80062EA0
+	.bss        start:0x8012853C end:0x8012856C
 
 game/ADoomsdayTrooperShieldedUW.cpp:
 	.vmtext     start:0x7F0D3674 end:0x7F0D38A4

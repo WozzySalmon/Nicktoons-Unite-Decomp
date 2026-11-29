@@ -10,17 +10,17 @@
 // names come from the shared headers; the functions are from its vtable.
 class ADoomsdayTrooperShielded : public ADoomsdayTrooper {
 public:
-    static TClass ms_oClass;
+    TDECLARE_CLASS();
 
-    ADoomsdayTrooperShielded(TINT a_iUnk = 0) __asm__("fn_7F0D3458");
+    ADoomsdayTrooperShielded(TINT a_iUnk = 0);
     virtual ~ADoomsdayTrooperShielded(); // slot 1: fn_7F0D34AC
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F0D3514"); // slot 11
-    virtual void Unk7F083414() __asm__("fn_7F0D3534"); // slot 20
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F0D3554"); // slot 33
-    virtual TINT Unk145() __asm__("fn_7F0D3614"); // slot 145
-    virtual void Unk7F0BCCC0() __asm__("fn_7F0D34F4"); // slot 147
-    virtual void Unk7F0D17D0() __asm__("fn_7F0D360C"); // slot 179
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F083414(); // slot 20
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual TINT Unk145(); // slot 145: returns 8
+    virtual void Unk7F0BCCC0(); // slot 147
+    virtual TINT Unk7F0D17D0(); // slot 179: returns 1
 
 };
 
