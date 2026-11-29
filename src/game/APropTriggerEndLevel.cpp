@@ -5,7 +5,7 @@
 
 TDEFINE_CLASS(APropTriggerEndLevel, APropTrigger, 0x10000, 16);
 
-void APropTriggerEndLevel::Unk7F0836B8(TObject *a_pObject, TVector4 *a_pUnk)
+void APropTriggerEndLevel::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk)
 {
     if (Unk7F153FCC())
         TUnk80195958::ms_pSingleton->Unk7F06EFE8(1);

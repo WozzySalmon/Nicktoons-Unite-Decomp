@@ -89,10 +89,10 @@ public:
     virtual TVector4 Unk7F0847A8() __asm__("fn_7F0847A8"); // slot 29: out-of-line return by value
     virtual TINT Unk7F084648() __asm__("fn_7F084648"); // slot 30: AAvoidanceBarrier's override returns 0
     virtual void Unk7F084834() __asm__("fn_7F084834"); // slot 31
-    // Slot 32: a_pObject is the other object (ANTWorldEntity's own version
+    // Slot 32: a_rObject is the other object (ANTWorldEntity's own version
     // reacts when it is an ANTCharEntity) and a_pUnk is passed on to its
     // slot 33.
-    virtual void Unk7F0836B8(TObject *a_pObject, TVector4 *a_pUnk) __asm__("fn_7F0836B8"); // slot 32
+    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk) __asm__("fn_7F0836B8"); // slot 32
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F084650"); // slot 33
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F0828CC"); // slot 34: APropGlowStatic reads its properties
     virtual void Unk7F084654() __asm__("fn_7F084654"); // slot 35

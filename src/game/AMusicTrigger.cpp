@@ -32,7 +32,7 @@ void AMusicTrigger::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     APropTrigger::Unk7F0828CC(a_pProperties);
 }
 
-void AMusicTrigger::Unk7F0836B8(TObject *a_pObject, TVector4 *a_pUnk)
+void AMusicTrigger::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk)
 {
     if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() != 1 && m_iUnk104 == 0) {
         if (m_iUnk100 == -2)
