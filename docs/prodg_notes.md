@@ -35,6 +35,12 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   was dereferenced. This is how entity slot 32 was found to take a
   `TObject &` (APropTriggerTogether: no check; APropSectionRespawnPoint:
   a check).
+- Walking an entity's component list (ANTWorldEntity's `m_oRoot`; a
+  component's list node is at 4), the node-to-component step matches only as
+  `(T *)((TUINT8 *)pNode - 4)`. A reference cast written in the loop, or an
+  inline helper doing it, changes the whole function's register allocation
+  and stack frame (tried in AActorComponent's fn_7F0B6204). Perhaps a macro
+  in the original; keep the byte form in such loops.
 - An inline destructor `virtual ~T() {}` stores its own vtable pointer and calls the
   base destructor with the in-charge flag; an implicit one doesn't store its
   own (an inline base destructor inlined into it still stores the base's).
