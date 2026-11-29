@@ -24,6 +24,7 @@ public:
     void *Unk7F021524(const TCHAR *a_szName, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F021524");
     void *Unk7F02149C(void *a_pFound, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F02149C");
     void Unk7F0218E8(void *a_pObj) __asm__("fn_7F0218E8");
+
 };
 
 // The counted object at the powerup data's 0x28: its TObject base is at 4

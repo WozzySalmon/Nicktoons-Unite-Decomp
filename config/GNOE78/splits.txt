@@ -1431,10 +1431,12 @@ game/Unk7F143D58.cpp:
 	.ctors      start:0x7F314CD8 end:0x7F314CDC
 	.dtors      start:0x7F3155BC end:0x7F3155C0
 
-game/Unk7F1448EC.cpp:
+game/APickupLife.cpp:
 	.vmtext     start:0x7F1448EC end:0x7F14562C
 	.ctors      start:0x7F314CDC end:0x7F314CE0
 	.dtors      start:0x7F3155C0 end:0x7F3155C4
+	.rodata     start:0x8007CF78 end:0x8007D310
+	.bss        start:0x8012A940 end:0x8012A980
 
 game/Unk7F14562C.cpp:
 	.vmtext     start:0x7F14562C end:0x7F14644C

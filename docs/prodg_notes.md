@@ -5947,3 +5947,46 @@ behaviour for a target and pushes a sequence near it on task 0x1B.
   `TUnk8019599C::m_pUnk20` (0x20) and `TUnk8019599CInner::m_fUnk94` (0x94),
   which slot 17 reads; main's `m_fUnk74` and all other declarations are
   unchanged.
+- `game/APickupLife.cpp` (was `game/Unk7F1448EC.cpp`) has its real source but
+  stays NonMatching: 11 of 20 functions verify, the two `_GLOBAL_.I/.D` stubs
+  are UNVERIFIED only for their shared local static-init call, and seven
+  functions differ. Six of those differ only around
+  `TRef<AModelInstance>` at AAnimatableObject's 0x3C: the original ends each
+  use with a null store followed by a dead
+  `if (pNull) pNull->m_iRefCount++`, and decrements with `subi` (post-decrement),
+  while ProDG's `TRef` from main folds the dead increment and uses `addi`.
+  Tried: explicit `= TNULL`, default-plus-assignment assignment from a
+  temporary `TRef`, changing `~TRef` in the shared header to `*this = TNULL`
+  (which reproduced the construction sequence exactly but still left the
+  release and register allocation different and was reverted), and
+  hand-written refcount code in AWeaponGhostPhaseable's style (closest:
+  49 vs 54 instructions, 49 differing, but it needs a second view class and
+  different callee-saved registers). Slot 11 was fixed by giving
+  fn_7F1AAE10 its real two-argument signature: its asm reads only r3/r4,
+  and the original's r5 was a leftover mask, which now makes slot 11 VERIFIED.
+  The constructor and destructor differ only in `$$` data-label checks
+  (`lbl_8007CF84` and `_vt.11APickupLife`); their instructions match.
+  The whole `.rodata` block 0x8007CF78-0x8007D310 (strings, constants, three
+  vtables, class name and the 0.52/0.96/0/1 vector) and `.bss`
+  0x8012A940-0x8012A980 match byte for byte; both binaries still pass.
+- The class is a 0x250-byte APickupSphere: the constructor passes 0x82,
+  "LifePickUp", "LifePickUpGlow", TRenderName's "[ERROR] ..." string, the
+  (0.52, 0.96, 0, 1) vector and eight floats to fn_7F1483D8, then looks up
+  the "LifePickUp" model and builds its named animation. Slot 11 ramps the
+  glow between 1 and 1.5, slot 77 resets it to 1, slot 72/78/79 call the
+  parent after releasing the model, and slot 73 returns 1. The extra-life
+  behaviour itself is in the parent's unit; OpenToshi's `APickupLife` is a
+  different, later game and only supplied the class name.
+- APickupSphere's constructor declaration changed from four arguments to the
+  full one because fn_7F1483D8 reads r4 (0x82), r5-r7 (three TString8s), r8
+  (the vector) and f1-f8 (eight floats); no other source calls it. Its slots
+  81/82 and its `m_aUnk180` padding stay as main declares them: the calls
+  with f1 in this unit are separate address-named members in APickupLife.h,
+  and slot 11 reads the glow pointer out of the padding. The singleton
+  pointer is `TUnk80195678::ms_pSingleton` (added to the existing header;
+  main has no declaration for lbl_80195678), and the unit's bss vector is
+  `g_vUnk8012A970`, renamed from `lbl_8012A970` in link.json.
+- The vtable labels are `_vt.11APickupLife` (main, 0x8007D028),
+  `_vt.11APickupLife.7TObject` (0x8007D2C8) and
+  `_vt.11APickupLife.12TUnk7F13ED24` (0x8007D008). `TDEFINE_CLASS` has to
+  come before the vector's definition so the TClass is constructed first.

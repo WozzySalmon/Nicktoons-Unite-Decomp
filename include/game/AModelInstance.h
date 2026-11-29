@@ -57,6 +57,8 @@ public:
     void Unk7F05D180() __asm__("fn_7F05D180");
     void Unk7F05D870() __asm__("fn_7F05D870");
     void Unk7F05C808() __asm__("fn_7F05C808");
+    // Writes the transform from a direction vector (APickupLife's slot 14).
+    void Unk7F05BD54(const TVector4 &a_rVec, const TVector4 &a_rDir) __asm__("fn_7F05BD54");
     void Unk7F05D2F0(const TVector4 &a_rVec) __asm__("fn_7F05D2F0");
     void Unk7F05C010(TINT a_iUnk) __asm__("fn_7F05C010");
     void Unk7F05D0AC() __asm__("fn_7F05D0AC");

@@ -23,6 +23,7 @@ class AAnimatableObject : public TObject {
 
 public:
     TBOOL PlayAnimation(const TPString8 &a_rcName) __asm__("fn_7F020D04");
+    // Sets the animation's mode/visibility; APickupLife passes 0 and 1.
     TBOOL Unk7F020E64(const TPString8 &a_rcName) __asm__("fn_7F020E64");
     TBOOL Unk7F020ECC(const TPString8 &a_rcName) __asm__("fn_7F020ECC");
     // Advances the named animations (AActorFlyingDutchmanShip's slot 11).
