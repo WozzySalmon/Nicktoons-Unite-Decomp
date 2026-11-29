@@ -45,7 +45,9 @@ public:
     virtual void Unk7F084714(TINT a_iUnk);                                         // slot 58
     virtual TINT Unk7F08471C();                                         // slot 60
 
-    void Unk7F13B418(TINT a_iUnk0, TVector4 &a_rVec, const TCHAR *a_szName, TINT a_iLevel, TINT a_iInfinite, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3);
+    // r4 goes to slot 14 (the position) and r5 to slot 66 (lha 0x70 and
+    // 0x210 in the original), then r5 is copied to the 0x20 object.
+    void Unk7F13B418(const TVector4 &a_rcPosition, const TVector4 &a_rcColour, const TCHAR *a_szName, TINT a_iLevel, TFLOAT a_f1, TINT a_iInfinite, TFLOAT a_f2, TFLOAT a_f3);
     TBOOL Unk7F13BE50();
     void Unk7F13BE88(TINT a_iLevel);
     void Unk7F13BECC();

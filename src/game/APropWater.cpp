@@ -46,26 +46,27 @@ APropWater::~APropWater()
 {
 }
 
-void APropWater::Unk7F13B418(TINT a_iUnk0, TVector4 &a_rVec, const TCHAR *a_szName, TINT a_iLevel, TINT a_iInfinite, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
+void APropWater::Unk7F13B418(const TVector4 &a_rcPosition, const TVector4 &a_rcColour, const TCHAR *a_szName, TINT a_iLevel, TFLOAT a_f1, TINT a_iInfinite, TFLOAT a_f2, TFLOAT a_f3)
 {
-    Unk7F084790(&a_rVec, 0);
+    Unk7F082B04(a_rcColour);
+    TUnk7F059C10 *pModel = &m_oUnkD0;
     Unk7F0827A0();
     TString8 sName((T2Allocator *)TNULL);
     sName = a_szName;
-    TUnk80195870::ms_pSingleton->Unk7F059F60(&sName, &m_oUnkD0);
-    if (m_oUnkD0.m_pUnk2C->Unk7F05C5C4() == 1)
-        m_oUnkD0.m_pUnk2C->Unk7F05CEC8(0, 0);
+    TUnk80195870::ms_pSingleton->Unk7F059F60(&sName, pModel);
+    if (pModel->m_pUnk2C->Unk7F05C5C4() == 1)
+        pModel->m_pUnk2C->Unk7F05CEC8(0, 0);
     Unk7F13BE88(a_iLevel);
     m_fUnk128 = a_f1;
     m_fUnk114 = m_fUnk118;
     m_iUnk148 = a_iInfinite;
-    m_pUnk20->m_vUnk10 = a_rVec;
+    m_pUnk20->m_vUnk20 = a_rcColour;
     m_pUnk20->m_iUnk38 = 0;
     m_oUnk164.Set(a_f2, a_f3);
-    Unk7F08461C(a_iUnk0);
-    Unk7F0840B4(0);
-    TVector4 v(m_fUnk80, 0.0f, 0.0f, 0.0f);
-    m_oUnkD0.m_pUnk2C->Unk7F05D2F0(v);
+    Unk7F084118(a_rcPosition);
+    Unk7F08461C(0);
+    TVector4 v(0.0f, 0.0f, 0.0f, m_fUnk80);
+    pModel->m_pUnk2C->Unk7F05D2F0(v);
 }
 
 void APropWater::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
