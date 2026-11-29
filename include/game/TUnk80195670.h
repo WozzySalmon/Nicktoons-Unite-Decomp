@@ -7,8 +7,9 @@
 // lbl_80195670); it has a position at 0x30.
 class TUnk7F01FEE4 {
 public:
-    TUINT8 m_aUnk0[0x40];
-    TVector4 m_vPosition; // 0x40
+    TUINT8 m_aUnk0[0x30];
+    TVector4 m_vPosition; // 0x30 (ACameraHelper)
+    TVector4 m_vUnk40;    // 0x40 (AFxTorch and APropPrismMain measure distances to it)
 };
 
 // Placeholder for the object whose pointer is at lbl_80195670 (unknown; its
