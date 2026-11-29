@@ -2,6 +2,7 @@
 #define GAME_ANTWORLDENTITY_H
 
 #include "toshi/T2SList.h"
+#include "game/ANTEntityComponent.h"
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
 #include "toshi/TPString8.h"
@@ -143,6 +144,21 @@ public:
     virtual TFLOAT Unk7F08479C() __asm__("fn_7F08479C"); // slot 69
     virtual void Unk7F083A18() __asm__("fn_7F083A18"); // slot 70
     virtual void Unk7F083B04() __asm__("fn_7F083B04"); // slot 71
+
+    // The first component of class T (TNULL if none). Inline: the
+    // behaviours' slot 12 overrides (AJackFentonBehaviour's fn_7F0FA970)
+    // and AAIBehaviour's fn_7F1B7760 walk the list the same way.
+    template <class T>
+    T *FindComponent()
+    {
+        TClass *pClass = &T::ms_oClass;
+        T2SList<ANTEntityComponent>::Iterator end = &m_oRoot;
+        for (T2SList<ANTEntityComponent>::Iterator it = m_oRoot.Next(); it != end; it++) {
+            if (it->GetClass()->IsA(pClass) == TTRUE)
+                return (T *)(ANTEntityComponent *)it;
+        }
+        return TNULL;
+    }
 
     TUINT8 m_aUnk1C[4];            // 0x1C
     class TUnk7F068444 *m_pUnk20;  // 0x20

@@ -4555,3 +4555,29 @@ vtable, and a TPString8Static holds "L13_CS2".
 - The table at `.bss` 0x80129520 is the unit's own `TUnk7F1C27E4Table<2>`; it
   was renamed from `lbl_80129520` to `g_oUnk80129520` in link.json. The
   `stripped -1.0f` at `.rodata` 0x8006D80C is emitted by a TSTRIPPED member.
+- `game/AJackFentonBehaviour.cpp` (was `game/Unk7F0FA87C.cpp`): Jack
+  Fenton's 0x120-byte enemy behaviour. Its parent AEnemyBehaviour (0x120,
+  66 vtable slots, `include/game/AEnemyBehaviour.h`) derives from main's
+  AAIBehaviour; `tools/vtdiff.py _vt.15AEnemyBehaviour lbl_800977B0` shows
+  14 overrides and slots 47-66 as new. The constructor stores 4.0f at 0xCC
+  and 0 at 0x18.
+  - Its slot 14 override (fn_7F0FA970) draws `GetInt(10) == 1` and passes
+    it to slot 12 of the owner's first AEnemySchedule component. The search
+    is `ANTWorldEntity::FindComponent<T>()`, an inline member template that
+    walks the component list at 0x28 with `T2SList<ANTEntityComponent>::Iterator`
+    (new in `include/toshi/T2SList.h`, like T2DList's iterator: it holds the
+    node pointer, so every use converts it with a null test and -4) and
+    returns TNULL when nothing matches. The early return gives the
+    original's block order; a loop with `break` and one call after it does
+    not. AAIBehaviour's own fn_7F1B7760 does the same search for an
+    AAISchedule.
+  - The -1.0f after the constructor's constants (nothing uses it) comes
+    from `AJackFentonBehaviour::UnkStripped()`, a TSTRIPPED function defined
+    after the constructor; defined inline, its constant came after the
+    vtable. `.rodata` is `bad_alloc`,
+    TRenderName.h's "[ERROR] %s is to long..." (the file includes it), 4.0f,
+    0.0f, -1.0f, the vtable and the class name.
+  - The class functions are written out instead of `TDEFINE_CLASS`: the
+    original has the constructor and the (out of line, empty) destructor
+    between the create functions and the initialise functions, as in
+    `game/AGoddardISDSchedule.cpp`.

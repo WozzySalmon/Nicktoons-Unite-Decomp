@@ -38,4 +38,25 @@ public:
     mutable Node m_oRoot; // 0x0
 };
 
+// The typed list (OpenBarnyard's T2SList<T>): T derives from
+// T2GenericSList::Node. Its iterator holds the node pointer and converts it
+// to T * when used (a null test, then the node's offset in T), like
+// T2DList's.
+template <class T>
+class T2SList : public T2GenericSList {
+public:
+    class Iterator {
+    public:
+        Iterator(T2GenericSList::Node *a_pNode) : m_pNode(a_pNode) {}
+        ~Iterator() {}
+
+        T *operator->() const { return static_cast<T *>(m_pNode); }
+        operator T *() const { return static_cast<T *>(m_pNode); }
+        TBOOL operator!=(const Iterator &a_rOther) const { return m_pNode != a_rOther.m_pNode; }
+        void operator++(int) { m_pNode = m_pNode->Next(); }
+
+        T2GenericSList::Node *m_pNode; // 0x0
+    };
+};
+
 #endif

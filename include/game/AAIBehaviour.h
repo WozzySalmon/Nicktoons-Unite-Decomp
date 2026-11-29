@@ -70,7 +70,9 @@ public:
     virtual void Unk7F1B9C5C() __asm__("fn_7F1B9C5C"); // slot 46
 
     TFLOAT m_fUnk18; // 0x18: set by ATimmyBehaviour's slot-12 override
-    TUINT8 m_aUnk1C[0xE0 - 0x1C]; // 0x1C..0xDF
+    TUINT8 m_aUnk1C[0xB0]; // 0x1C
+    TFLOAT m_fUnkCC; // 0xCC: set to 4 by AJackFentonBehaviour's constructor
+    TUINT8 m_aUnkD0[0x10]; // 0xD0..0xDF
 };
 
 #endif
