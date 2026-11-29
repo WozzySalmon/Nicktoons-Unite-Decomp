@@ -54,6 +54,8 @@ public:
     static ANTWorldEntity *Unk7F0835F0(const TPString8 &a_rName) __asm__("fn_7F0835F0");
     // The rotation (0x50) and translation (0x60) as a matrix.
     TMatrix44 Unk7F083F24() __asm__("fn_7F083F24");
+    // Stores the magnitude of the vector from slot 28 at 0x80.
+    void Unk7F0827A0() __asm__("fn_7F0827A0");
     virtual ~ANTWorldEntity(); // slot 1: fn_7F0821E4
 
     virtual void Unk4() __asm__("fn_7F0846D4"); // slot 4
@@ -133,7 +135,7 @@ public:
 
     TUINT8 m_aUnk1C[4];            // 0x1C
     class TUnk7F068444 *m_pUnk20;  // 0x20
-    TUINT8 m_aUnk24[4];            // 0x24
+    TINT m_iUnk24;                 // 0x24: flags (| 0xA in ACalamitousCollisionEntity)
     T2GenericSList::Node m_oRoot;  // 0x28: the list of components
     TUINT8 m_aUnk2C[0x34];         // 0x2C
     TVector4 m_vTranslation;       // 0x60

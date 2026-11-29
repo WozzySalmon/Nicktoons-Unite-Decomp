@@ -483,6 +483,7 @@ config.libs = [
             Object(Matching, "game/AAlarmLight.cpp"),
             Object(Matching, "game/ABobBehaviour.cpp"),
             Object(Matching, "game/ATimer.cpp"),
+            Object(Matching, "game/ACalamitousCollisionEntity.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

@@ -3236,3 +3236,24 @@ overlay set through `fn_7F011158`). Found:
   Surprising: the two property-set pointers are small-data globals (`lbl_80195F68/6C`), not class members; the spec's vtable pointer is at 0x24 (data before it), so `delete spec` is an indirect call through that slot with an in-charge flag of 3. `Deserialise`/`Serialise` normalise the parent's TBOOL with `== TFALSE` then `return TTRUE`, which is what gives the original's `li r3,0; beq; li r3,1` order. `IsLinked() == TTRUE` (not a bare `IsLinked()`) is needed for the destructor's 0/1 compare. The vtable's last three `Clone`/`DoPack`/`DoLayout` slots are `__pure_virtual`.
 - The four virtuals implemented here (`Deserialise`, `Serialise`, `GetPropertyInfoSet`, `GetPropertyInfoOrderedSet`) are declared without `__asm__` labels: they belong to this unit, so `tools/rename.py` gave the original symbols their mangled names and `link.json` records the four renames.
 - `include/toshi/TGUIDeserialisable.h` gained the four virtuals between `Serialise` and the two pure property-set getters, a destructor and `ms_oClass` (all from OpenBarnyard and the vtable in `Unk7F25FC98.cpp`), so `TGUILayoutManager` has the original's 14 vtable slots.
+- `game/ACalamitousCollisionEntity.cpp` (was `game/Unk7F11B138.cpp`) is linked.
+  A 0xd0-byte `ANTWorldEntity` with no data of its own: its constructor builds
+  a 0x50-byte collision filter at 0x20 and passes it the entity's TObject at
+  0x18 with the vector (3.5, 10, 3, 1); slot 14 copies slot 29's vector into
+  the filter at 0x10, slot 66 copies its argument into 0x20 and calls
+  `fn_7F0827A0` (magnitude to 0x80). Its main vtable differs from
+  `ANTWorldEntity`'s in slots 1, 14 and 66.
+  The shared `TUnk7F06FA48` is used for the filter: its existing class
+  allocator provides the 0x50-byte block, a `TObject *` constructor overload
+  in its header calls `fn_7F068444`, and its virtual slot deletes the filter
+  with flag 3. `m_vUnk10` was added at 0x10 to the existing `TUnk7F068444`.
+  No `operator new` or inline constructor is added in this unit's header;
+  `<new>` is first in the .cpp and the finished `ACameraCollisionEdge` unit's
+  inline constructor and vtable are untouched.
+  `.rodata` needs two stand-ins declared on `ACalamitousCollisionEntity`:
+  an empty string from the inline `UnkStripped1()` and a -1.0f from the
+  TSTRIPPED `UnkStripped2()` (0x800720FC and 0x80072110, before the vtables).
+  Declaring `lbl_80197CFC` `const` was necessary to get ProDG to schedule its
+  load after the filter pointer and the `li r9, 0x211` in the constructor.
+  The base implementations of slots 14 and 29 are called directly
+  (qualified), while slot 29 from slot 14 is a real virtual call.
