@@ -143,7 +143,10 @@ public:
     TINT m_iUnk29C;          // 0x29C: APropPlayerTeleport tests it for Danny
     TUINT8 m_aUnk2A0[0x14];  // 0x2A0..0x2B3
     TINT m_iUnk2B4;          // 0x2B4: blocks AGhostRat's interrupt
-    TUINT8 m_aUnk2B8[0x18];  // 0x2B8..0x2CF
+    // APropTrigger's slot 72 reads the entity at 0x2B8 (its TObject
+    // subobject is at +0x18); main's padding covered 0x2B8..0x2CF.
+    TObject *m_pUnk2B8;      // 0x2B8
+    TUINT8 m_aUnk2BC[0x14];  // 0x2BC..0x2CF
     TVector4 m_vUnk2D0;      // 0x2D0: APropPlayerTeleport's new position
 };
 

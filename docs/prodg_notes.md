@@ -7398,3 +7398,57 @@ handle; its slot 33 applies a hit to the owner and scales damage for players.
 - The static initialiser's compiled name is
   `_GLOBAL_.I.GetClass__C7AShield`, the same as the original: the class
   registration macro is the first global definition in the file.
+`game/APropTrigger.cpp` (was `game/Unk7F153978.cpp`) has its real source but
+stays NonMatching: `Unk7F0828CC__12APropTriggerP12TUnk7F069E78`
+(`fn_7F153DFC`, 71 vs 71 instructions, 2 differ) and `fn_7F153FCC` (63 vs 66,
+59 differ) do not match. The other 15 functions and the static initialiser
+fncmp-VERIFY; the unit's `.rodata` bytes and layout match the original
+(0x800823F8-0x80082758).
+
+APropTrigger (0x100 bytes, alignment 16) is the base of the trigger classes:
+ANTWorldEntity plus TUnk7F13ED24 at 0xD0, a TUnk7F068444 collision filter at
+0x20, the "TriggerOnce" flag at 0xE4 and a `T2DynamicVector<TClass *>` member
+at 0xE8. Slot 34 reads "AABBDimensions" and fills the vector from
+"CanTrigger" (type 7 is a list of names); slot 72 checks a touched object and
+the entity carried by a character at 0x2B4/0x2B8. Slots 12 and 14 offset the
+collision filter by -VEC_NEGY times slot 28's vector's y component.
+
+- After the rebase, main's `T2DynamicVector` already declares
+  `PushBack(const T &)`, `IsEmpty()` and a non-const `operator[]`; my duplicate
+  definition of `PushBack(const T &)` was deleted. The `TClass *`
+  specialization stays in `include/toshi/T2DynamicVector.h`, so Clear,
+  PushBack, Size and the template vtable keep their original names and no
+  config outside this unit changes. `IsEmpty` is this unit's own copy and was
+  renamed to `IsEmpty__Ct15T2DynamicVector1ZP6TClass`. It must be out of line:
+  declared inline, GCC folded it into slot 72 instead of calling
+  `fn_7F1540D4`. The destructor stays inline so it is folded into APropTrigger's
+  destructor.
+- `TUnk7F0699C0::m_pUnk10` is main's `const char **`. Slot 34 casts it to
+  `const char *` for the non-type-7 case, as ABarrier.cpp and
+  APropDoorHold.cpp do; a union was tried and removed.
+- Slots 12 and 14 matched only with `TVector4 *pTranslation = &m_vTranslation;`
+  before the base call and the *single expression*
+  `*pTranslation + (TVector4::VEC_NEGY * Unk7F084640()->y)` in a named local.
+  Naming the product first, assigning it in two statements, or storing the sum
+  straight into the filter all move the 16-byte temporaries and save r28.
+  Main's slot 14 takes `const TVector4 &`; the override copies that signature.
+- The slot-34 loop matches with `pName[i]` in a `for` body (the original uses
+  `slwi`/`lwzx` and a pointer increment); `++pName` in the `for` increment
+  moves the update after the PushBack call. Its only remaining difference is
+  argument shuffling before `fn_7F069EB8`: the original has `addi r5` before
+  `mr r3`, ProDG emits them the other way round in every form tried.
+- `fn_7F153FCC` needs two GetClass calls on the argument (one for comparison,
+  one for IsA). Every natural control form tried (early return, if/else with
+  break, `while`, `switch`, `do/while`, `for(;;)`, a boolean `||`, `continue`)
+  still leaves ProDG using four callee-saved registers where the original uses
+  six; it also hoists `ANTCharEntity::ms_oClass` out of the loop into r25 (the
+  original computes it in r30 inside the loop) and rotates the loop so the
+  wanted class is loaded at the bottom. A `goto` version was tried and
+  removed; the current source uses a `switch` with `break` and one shared
+  return.
+- The only remaining header change on top of main is in `ANTCharEntity.h`:
+  main's `m_aUnk2B8[0x18]` became `m_pUnk2B8` plus padding, because the asm
+  reads a pointer at 0x2B8 whose TObject subobject is at +0x18 (main's
+  `m_iUnk2B4` is kept). The constructor now passes `TMatrix44::IDENTITY`, not
+  a local `lbl_8012EE10` declaration; `lbl_8012EE10` is that static member.
+  The three vtable labels were renamed to the mangled names GCC gives them.

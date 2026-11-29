@@ -3,6 +3,8 @@
 
 #include "toshi/T2Allocator.h"
 
+class TClass;
+
 // Toshi's growable array. The field layout is OpenBarnyard's: the element count
 // at 0x8 and the element pointer at 0x10 match every copy of Clear() in the game
 // (fn_7F0060E8 destroys TString8s, 12 bytes each). Unlike OpenBarnyard, the
@@ -58,6 +60,7 @@ public:
     T *PushBack();
     void PushBack(const T &a_rItem);
     TINT Size() const;
+    TBOOL IsEmpty() const;
 
     T &operator[](TINT a_iIndex) { return ((T *)m_poElements)[a_iIndex]; }
 };
@@ -99,6 +102,12 @@ template <class T>
 TINT T2DynamicVector<T>::Size() const
 {
     return m_iNumElements;
+}
+
+template <class T>
+TBOOL T2DynamicVector<T>::IsEmpty() const
+{
+    return m_iNumElements == 0;
 }
 
 #endif
