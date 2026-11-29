@@ -1502,3 +1502,38 @@ overlay set through `fn_7F011158`). Found:
   `lis 0xcc01 / stfs -0x8000(r9)` addressing. `toshi/TRenderName.h` is included
   for the "[ERROR] %s is to long..." string its inline SetName leaves in this
   unit's .rodata; no function in the unit uses it.
+- `game/AGUIEffectManager.cpp` (was `game/Unk7F0346FC.cpp`) is linked. Its
+  `.rodata` ends at 0x80048C98, where the next unit's first `"bad_alloc"`
+  starts. Two things needed stand-ins for code the linker removed:
+  - The effect class (`TUnk7F034800Effect`: inline virtual destructor, two
+    pure virtuals) has no non-inline virtual function, so nothing in the unit
+    made the compiler write its vtable (0x80048C58) and inline destructor
+    (`fn_7F034A5C`, after the static initialiser). A `TSTRIPPED` function
+    that calls the destructor directly
+    (`p->TUnk7F034800Effect::~TUnk7F034800Effect()`) does, and adds no data.
+  - After `fn_7F0348D0`'s constants (0.0f, 1.0f at 0x80048BB4) come six that
+    no code uses (0.0, 1.0, 0.0, 1.0, 1.0, 0.0): three `TSTRIPPED` float
+    functions give them.
+- The class is a singleton TTask: `TSingleton<AGUIEffectManager>` supplies the
+  4-byte base at 0x20 and the template static pointer at 0x801956D4 (renamed in
+  `symbols.txt` to `_t10TSingleton1Z17AGUIEffectManager.ms_pSingleton`, as in
+  `game/ARandom.cpp`). The T2DList root is at 0x24. The ctor stores `this` in
+  the singleton, the dtor clears it. `OnUpdate` walks the list, subtracts the
+  frame time from each effect and calls `fn_7F0348D0`; mode 1 computes
+  `1 - t/duration`, mode 2 `t/duration`, both with 0/1 at the ends. When time
+  runs out, virtual slot 2 is called and `T2GenericDList::Node::Remove`
+  (`fn_7F299E38`) unlinks the effect.
+- ProDG layouts: the effect's vtable pointer is at 0x14, after its data; vtable
+  slots are 8 bytes (a `this` delta then a function) after 8 bytes of header,
+  so slot *n*'s function is at vtable+0xC+8*n. A virtual call on the effect's
+  single class adds the slot's delta to the object base; making the virtuals
+  come from a second base adds a fixed adjustment and changes the code.
+- `fn_7F0348D0` only matches with `goto`: `if (!(fTime <= 0.0f))` gives
+  `cror so,eq,lt; bso` and `if (fTime > 0.0f)` gives `ble`, while the original
+  has plain `bgt` to the out-of-line positive path. Direct calls in the zero
+  path also reproduce the original's float registers (f13 for case 1's time,
+  f0 for case 2's).
+- `fn_7F0349AC`/`fn_7F0349BC` are `T2DList<T>::Begin/End`: their 4-byte Iterator
+  has a destructor, so ProDG passes it by hidden pointer. They are members of
+  an address-named list class because the element type's name is not in the
+  game.

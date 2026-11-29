@@ -245,10 +245,13 @@ game/Unk7F03014C.cpp:
 	.ctors      start:0x7F3149BC end:0x7F3149C0
 	.dtors      start:0x7F3152B0 end:0x7F3152B4
 
-game/Unk7F0346FC.cpp:
+game/AGUIEffectManager.cpp:
 	.vmtext     start:0x7F0346FC end:0x7F034AE8
 	.ctors      start:0x7F3149C0 end:0x7F3149C4
 	.dtors      start:0x7F3152B4 end:0x7F3152B8
+	.rodata     start:0x80048B40 end:0x80048C98
+	.bss        start:0x800E8D34 end:0x800E8D64
+	.sdata      start:0x801956D4 end:0x801956D8
 
 game/AGUIGameHudChange.cpp:
 	.vmtext     start:0x7F034AE8 end:0x7F034E94
