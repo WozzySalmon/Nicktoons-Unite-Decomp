@@ -1,0 +1,39 @@
+#ifndef GAME_ACALAMITOUSTURRET_H
+#define GAME_ACALAMITOUSTURRET_H
+
+#include "game/ANTWorldEntityAnimated.h"
+#include "game/ANamedAnimationSet.h"
+
+class TUnk7F022F6C;
+
+// A world entity (0x160 bytes) that fires Calamitous' turret projectiles. It
+// builds two named animations at 0x150 and 0x154 when constructed with a
+// pooled name, and slot 11 counts m_fUnk158 down to zero, clearing the model
+// instance's vector at 0x50 when it expires. Its main vtable differs from
+// ANTWorldEntityAnimated's in slots 1 (the destructor) and 11.
+class ACalamitousTurret : public ANTWorldEntityAnimated {
+    TDECLARE_CLASS();
+
+public:
+    ACalamitousTurret();
+    ACalamitousTurret(const TPString8 &a_rName);
+    virtual ~ACalamitousTurret();
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+
+    void Unk7F11C0A0();
+    void Unk7F11C1CC();
+    void Unk7F11C214();
+
+    // Stand-in for the empty string the original keeps in the four zero
+    // bytes after "bad_alloc" (an inline function removed by the linker).
+    const TCHAR *UnkStripped() TSTRIPPED;
+
+    TUnk7F022F6C *m_pUnk150; // 0x150
+    TUnk7F022F6C *m_pUnk154; // 0x154
+    TFLOAT m_fUnk158;        // 0x158
+    TINT m_iUnk15C;          // 0x15C
+};
+
+inline const TCHAR *ACalamitousTurret::UnkStripped() { return ""; }
+
+#endif

@@ -1157,10 +1157,12 @@ game/ACalamitousSchedule.cpp:
 	.rodata     start:0x800723A8 end:0x80072640
 	.bss        start:0x80129E14 end:0x80129EE8
 
-game/Unk7F11BE1C.cpp:
+game/ACalamitousTurret.cpp:
 	.vmtext     start:0x7F11BE1C end:0x7F11C6BC
 	.ctors      start:0x7F314C28 end:0x7F314C2C
 	.dtors      start:0x7F31550C end:0x7F315510
+	.rodata     start:0x80072640 end:0x80072978
+	.bss        start:0x80129EE8 end:0x80129F18
 
 game/Unk7F11C6BC.cpp:
 	.vmtext     start:0x7F11C6BC end:0x7F1216B8

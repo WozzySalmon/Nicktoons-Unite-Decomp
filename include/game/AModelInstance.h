@@ -7,6 +7,7 @@
 
 class TString8;
 class TVector4;
+class TUnk7F05BBAC;
 class TUnk7F2A7624;
 class TSkeletonInstance;
 
@@ -29,7 +30,10 @@ public:
     TUINT8 m_uiUnk14;      // 0x14
     TUINT8 m_aUnk15[0xB];  // 0x15..0x1F
     TVector4 m_vUnk20;     // 0x20..0x2F: the four floats fn_7F1EDF00 writes
-    TUINT8 m_aUnk30[0x88]; // 0x30..0xB7
+    TUINT8 m_aUnk30[0x20]; // 0x30..0x4F
+    // ACalamitousTurret clears this vector when its timer expires.
+    TVector4 m_vUnk50;     // 0x50
+    TUINT8 m_aUnk60[0x58]; // 0x60..0xB7
 };
 
 class AModelInstanceVTable {
@@ -50,6 +54,9 @@ public:
     void Unk7F05D2F0(const TVector4 &a_rVec) __asm__("fn_7F05D2F0");
     void Unk7F05C010(TINT a_iUnk) __asm__("fn_7F05C010");
     void Unk7F05D0AC() __asm__("fn_7F05D0AC");
+    // fn_7F05BBAC reads the named-animation chain through this object's
+    // +4, +8 and +C pointers.
+    TUnk7F05BBAC *Unk7F05BBAC() __asm__("fn_7F05BBAC");
     // Registers a callback and its argument on the model.
     void Unk7F05D948(void (*a_pCallback)(void *), void *a_pArg) __asm__("fn_7F05D948");
     // fn_7F05D9BC(a_iState, a_fTime) writes four fields at 0xA8..0xB4.

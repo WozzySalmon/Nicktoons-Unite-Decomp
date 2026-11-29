@@ -26,6 +26,7 @@ public:
     TBOOL Unk7F020E64(const TPString8 &a_rcName) __asm__("fn_7F020E64");
     TBOOL Unk7F020ECC(const TPString8 &a_rcName) __asm__("fn_7F020ECC");
     AModelInstance *GetModelInstance() { return m_refModelInstance.Get(); }
+    TRef<AModelInstance> GetModelRef() const { return m_refModelInstance; }
 
 private:
     TUINT8 m_aUnk00[0x14]; // 0x04..0x17, after TObject's vtable pointer
