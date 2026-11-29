@@ -4470,3 +4470,28 @@ overlay set through `fn_7F011158`). Found:
 - .rodata begins with `bad_alloc`, then TRenderName.h's "[ERROR] %s is to
   long..." string, then the pooled name, three floats, the two vtables and
   the class name; two TSTRIPPED functions supply -1.0f and 0.0f in that order.
+- `game/AShieldCalamitousPlankton.cpp` (was `game/Unk7F1F3E1C.cpp`) has its
+  real source. Slot 14 (fn_7F1F403C) adds the offset at 0x180 to the
+  position and passes it on to AShield's slot 14, as in
+  AShieldCalamitousCrocker. The constructor uses main's AShield constructor
+  and TUnk7F1F4734.h.
+- The constructor builds three 0x40-byte effects with `fn_7F1F4734`, copies
+  the argument vector to 0x180, clears 0x170; slot 81 sets the collision
+  filter's flag at 0x38 to 0x80; slot 33 calls slot 1 of one effect with
+  the entity's translation at 0x60, scaled in `y` by
+  `m_fUnk174 * lbl_80198384 (-0.65f)`.
+- `fn_7F1F403C` reads a `TVector4` argument and passes it to
+  `fn_7F1ED258`, but `AShield.h`'s slot 14 takes no arguments (the
+  declaration was written from AShieldCrockerValve's override, whose source
+  calls the base with none). Declaring the override with the vector gave
+  14 differing instructions and appended an 89th vtable slot (0x2C8);
+  copying the shared declaration instead makes the vtable match but leaves
+  the body at `8 vs 32 instructions, 31 differ` (the forwarding override
+  cannot read the caller's r4). Changing the shared declaration would
+  break the already linked AShieldCrockerValve unit.
+- `include/game/AShield.h` gained the constructor (with default arguments so
+  the existing derived stubs stay default-constructible), two effect-search
+  helpers under their address names and named members at 0x170/0x174.
+  `include/game/TUnk7F1ED53C.h` now declares the arguments callers pass to
+  slots 1 and 2. New placeholders: `ACalamitous.h` (TClass only) and
+  `TUnk7F1F4734.h` (0x40-byte effect).

@@ -1,0 +1,33 @@
+#ifndef GAME_ASHIELDCALAMITOUSPLANKTON_H
+#define GAME_ASHIELDCALAMITOUSPLANKTON_H
+
+#include "game/AShield.h"
+
+// AShieldCalamitousPlankton (0x190 bytes): the shield with three small
+// "fx_planktonshieldglow" effects. Its primary vtable is lbl_8009F910 and
+// its TObject vtable lbl_8009FBD0. It replaces AShield's slots 1, 11, 14,
+// 33, 81 and 82. The constructor's second argument is stored in AShield at
+// 0x160; its third argument is copied to the vector at 0x180.
+class AShieldCalamitousPlankton : public AShield {
+    TDECLARE_CLASS();
+
+public:
+    AShieldCalamitousPlankton(void *a_pUnk, const TVector4 &a_rcUnk);
+    ~AShieldCalamitousPlankton(); // slot 1: fn_7F1F3F2C
+
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void Unk7F1ECAC4(); // slot 81
+    virtual void Unk7F1ECBF8(); // slot 82
+
+    // Stand-ins for removed inline functions: their -1.0f and 0.0f are in
+    // this unit's .rodata, after the constructor's 1.0f (as in
+    // AShieldCalamitousCrocker).
+    TFLOAT UnkStrippedNegOne() TSTRIPPED;
+    TFLOAT UnkStrippedZero() TSTRIPPED;
+
+    TVector4 m_vUnk180; // 0x180..0x18F
+};
+
+#endif
