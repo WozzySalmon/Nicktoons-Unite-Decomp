@@ -9,7 +9,8 @@
 // the float at +0xF8). AProjectileCrockerSeekerMissile's slot 3 reads the
 // float at +0xE4.
 struct TUnk80195B1CObject {
-    TUINT8 m_aUnk0[0x18];  // 0x00..0x17
+    TFLOAT m_fUnk00;       // 0x00: AWalkerShockwave subtracts this from its radius
+    TUINT8 m_aUnk04[0x14]; // 0x04..0x17
     TFLOAT m_fUnk18;       // 0x18: AWalkerSchedule's slot 15 copies this
     TFLOAT m_fUnk1C;       // 0x1C: AWalkerSchedule's slot 15 copies this
     TUINT8 m_aUnk20[0x44]; // 0x20..0x63

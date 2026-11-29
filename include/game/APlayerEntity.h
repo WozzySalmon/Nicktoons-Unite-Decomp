@@ -4,6 +4,7 @@
 #include "game/ANTCharEntity.h"
 
 class TUnk7F0AEAF8;
+class AShield;
 
 // A player entity (0x540 bytes; its unit is game/Unk7F09B16C.cpp, its
 // constructor fn_7F09B190). Its own virtual functions, after
@@ -25,6 +26,8 @@ public:
     // Called by APlayerInputComponent when a controller event stops its repeats.
     void Unk7F09C8C8() __asm__("fn_7F09C8C8");
     void Unk7F0A5668(TINT a_iUnk) __asm__("fn_7F0A5668");
+    // The shield in this player's 0x3A8 slot (fn_7F0A5660).
+    AShield *Unk7F0A5660() __asm__("fn_7F0A5660");
     // Both clear the player's teleport/harvest state (fn_7F0A33DC,
     // fn_7F0A5E1C), called by APropPlayerTeleport.
     void Unk7F0A33DC() __asm__("fn_7F0A33DC");
