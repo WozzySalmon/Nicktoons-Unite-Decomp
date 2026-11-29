@@ -3,21 +3,45 @@
 
 #include "toshi/TObject.h"
 #include "toshi/TPString8.h"
+#include "toshi/TRefCounted.h"
+#include "toshi/TArray.h"
 
 // The parts of the property parser's reader and property list that other
 // units use so far (OpenBarnyard's Plugins/PPropertyParser), not decompiled
 // yet: the functions keep their addresses' names.
 class PProperties;
+class PPropertyValueArray;
 
 // A property's value (OpenBarnyard's PPropertyValue): its type is a TClass.
 class PPropertyValue {
 public:
+    // The value as an int: an INT or UINT32 as it is, a FLOAT converted,
+    // anything else 0.
+    TINT GetInteger() const __asm__("fn_7F28B560");
+    // The array of an array value.
+    PPropertyValueArray *GetArray() const __asm__("fn_7F28BADC");
     // The properties of a block value.
     PProperties *GetProperties() const __asm__("fn_7F28BAB4");
 
     // The type of a block (the types are a table of TClass pointers in
     // .sdata in OpenBarnyard's order, INT at lbl_80195FC8).
     static const TClass *TYPE_PROPS __asm__("lbl_80195FE8");
+    // The type of an array (after PROPNAME, as in OpenBarnyard).
+    static const TClass *TYPE_ARRAY __asm__("lbl_80195FF0");
+
+    const TClass *m_pType; // 0x0
+    TUINT32 m_uValue;      // 0x4: OpenBarnyard's union of the values
+};
+
+// An array of values (OpenBarnyard's PPropertyValueArray, 0x14 bytes). As
+// OpenBarnyard notes for the retail game, the values are a
+// TArray<PPropertyValue> base at 0x4 (callers add 4 before reading them).
+class PPropertyValueArray : public TRefCounted, public TArray<PPropertyValue> {
+public:
+    // OpenBarnyard's (not called by the code decompiled so far).
+    PPropertyValueArray(TINT a_iSize);
+
+    PPropertyValue *GetValue(TINT a_iIndex) { return &(*this)[a_iIndex]; }
 };
 
 class PProperties : public TObject {
@@ -27,6 +51,8 @@ public:
     // The named property's value if it has type a_pType, else TNULL. Two
     // functions with the same code: by the getters' order below, the first
     // (fn_7F285B58) is the optional one.
+    const PPropertyValue *GetOptionalProperty(const TPString8 &a_rcName, const TClass *a_pType) const
+        __asm__("fn_7F285B58");
     const PPropertyValue *GetRequiredProperty(const TPString8 &a_rcName, const TClass *a_pType) const
         __asm__("fn_7F285BA8");
 

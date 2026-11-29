@@ -1089,6 +1089,18 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   variables, `register`, the declaration first, `?:` forms, `== TFALSE`,
   a found flag, the branches swapped. The second part
   (`m_uiAlpha = iAlpha = TFLOAT(iAlpha);`, chained) matches.
+- `game/AParticleColour.cpp` (was `game/Unk7F22DEA4.cpp`) is linked:
+  fades a particle's colour from its emitter type's (0x74) to C0 over its
+  life or its test's range. Findings:
+  - C0 is an array (`PPropertyValue::TYPE_ARRAY`, `lbl_80195FF0`, after
+    PROPNAME in OpenBarnyard's order) of four ints, read with
+    OpenBarnyard's `GetOptionalProperty` (fn_7F285B58), `GetArray`
+    (fn_7F28BADC) and `GetInteger` (fn_7F28B560). The code adds 4 to the
+    array and reloads the data pointer at 0xC of that for every value:
+    the values are a `TArray<PPropertyValue>` base at 0x4, as OpenBarnyard
+    notes for the retail game (`PPropertyValueArray`, PPropertyReader.h).
+  - Vtable slot 5 (AParticleAffector's `Unk5`, empty) takes a colour word:
+    Colour's tints C0's red, green and blue with it.
 - `game/AParticleDrag.cpp` (was `game/Unk7F22E53C.cpp`) has its real
   source but stays NonMatching: `Apply` (fn_7F22E634) schedules its two
   vector copies differently. The original loads and stores the particle's

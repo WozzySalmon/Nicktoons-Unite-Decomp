@@ -2367,10 +2367,12 @@ game/Unk7F22D7C4.cpp:
 	.ctors      start:0x7F315048 end:0x7F31504C
 	.dtors      start:0x7F3158F4 end:0x7F3158F8
 
-game/Unk7F22DEA4.cpp:
+game/AParticleColour.cpp:
 	.vmtext     start:0x7F22DEA4 end:0x7F22E53C
 	.ctors      start:0x7F31504C end:0x7F315050
 	.dtors      start:0x7F3158F8 end:0x7F3158FC
+	.rodata     start:0x800A6828 end:0x800A6910
+	.bss        start:0x8012D6C4 end:0x8012D6F4
 
 game/AParticleDrag.cpp:
 	.vmtext     start:0x7F22E53C end:0x7F22E870

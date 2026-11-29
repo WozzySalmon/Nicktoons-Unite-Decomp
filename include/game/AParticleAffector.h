@@ -27,8 +27,9 @@ public:
     virtual void Create(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType) __asm__("fn_7F22D218");
     // Changes a particle (the subclasses check the test first).
     virtual void Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime) = 0;
-    // Does nothing here, and no subclass replaces it.
-    virtual void Unk5() __asm__("fn_7F22D3C0");
+    // Takes a colour word. Does nothing here; AParticleColour tints its
+    // colour with it.
+    virtual void Unk5(TUINT32 a_uiColour) __asm__("fn_7F22D3C0");
 
     AParticleTest *m_pTest;               // 0x4
     TBOOL m_bAffectsPrimary;              // 0x8
@@ -37,6 +38,6 @@ public:
 };
 
 // Inline, emitted after the static initialiser.
-inline void AParticleAffector::Unk5() {}
+inline void AParticleAffector::Unk5(TUINT32 a_uiColour) {}
 
 #endif
