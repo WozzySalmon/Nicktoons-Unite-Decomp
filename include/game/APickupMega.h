@@ -32,8 +32,11 @@ public:
     virtual void Unk7F1423E4() __asm__("fn_7F146018"); // slot 78
     virtual void Unk7F142E48(TINT a_iUnk) __asm__("fn_7F1462AC"); // slot 79
 
-    AAnimatableObject m_oUnk240;            // 0x240..0x27F, counted model at +0x3C
-    TUINT8 m_aUnk280[0x2E0 - 0x280]; // 0x280..0x2DF
+    // The constructor stores fn_7F02149C's result here (stw r3, 0x240), and
+    // APickupUnlimitedPower reads the counted model through it (lwz 0x240,
+    // then lwz 0x3C): a pointer, not an embedded object.
+    AAnimatableObject *m_pUnk240;    // 0x240
+    TUINT8 m_aUnk244[0x2E0 - 0x244]; // 0x244..0x2DF
 };
 
 #endif

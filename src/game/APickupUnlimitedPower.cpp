@@ -114,7 +114,7 @@ APickupUnlimitedPower::APickupUnlimitedPower()
     for (TINT i = 0; i < 3; i++) {
         TString8 strName;
         strName.Format("dummyp0%d", i + 1);
-        TRef<AModelInstance> oModel(m_oUnk240.GetModelRef());
+        TRef<AModelInstance> oModel(m_pUnk240->GetModelRef());
         m_aiBones[i] = oModel->Unk7F05C1C0(TString8(strName));
         TString8 strRays1("powerupsmallrays");
         TString8 strRays2("powerupsmallrays");
@@ -130,7 +130,7 @@ void APickupUnlimitedPower::Unk7F082B5C(TFLOAT a_fDeltaTime)
         for (TINT i = 0; i < 3; i++) {
             TMatrix44 oMatrix;
             {
-                TRef<AModelInstance> oModel(m_oUnk240.GetModelRef());
+                TRef<AModelInstance> oModel(m_pUnk240->GetModelRef());
                 oModel->Unk7F05C25C(m_aiBones[i], oMatrix);
             }
             TMatrix44 oMatrixCopy = oMatrix;
@@ -151,7 +151,7 @@ void APickupUnlimitedPower::Unk7F084118(const TVector4 &a_rcPosition)
     for (TINT i = 0; i < 3; i++) {
         TMatrix44 oMatrix;
         {
-            TRef<AModelInstance> oModel(m_oUnk240.GetModelRef());
+            TRef<AModelInstance> oModel(m_pUnk240->GetModelRef());
             oModel->Unk7F05C25C(m_aiBones[i], oMatrix);
         }
         TMatrix44 oMatrixCopy = oMatrix;
