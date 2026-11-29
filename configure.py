@@ -411,6 +411,7 @@ config.libs = [
             Object(Matching, "game/ASSeqFade.cpp"),
             Object(NonMatching, "game/AParticleEmitSphere.cpp"),
             Object(Matching, "game/AProjectile.cpp"),
+            Object(Matching, "game/AGUIGameHudChange.cpp", cflags=cflags_game_norepo),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

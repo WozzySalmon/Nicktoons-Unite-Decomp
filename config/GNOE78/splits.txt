@@ -250,10 +250,12 @@ game/Unk7F0346FC.cpp:
 	.ctors      start:0x7F3149C0 end:0x7F3149C4
 	.dtors      start:0x7F3152B4 end:0x7F3152B8
 
-game/Unk7F034AE8.cpp:
+game/AGUIGameHudChange.cpp:
 	.vmtext     start:0x7F034AE8 end:0x7F034E94
 	.ctors      start:0x7F3149C4 end:0x7F3149C8
 	.dtors      start:0x7F3152B8 end:0x7F3152BC
+	.rodata     start:0x80048CA8 end:0x80048D10
+	.bss        start:0x800E8D64 end:0x800E8D94
 
 game/AGUIInputContext.cpp:
 	.vmtext     start:0x7F034E94 end:0x7F035068

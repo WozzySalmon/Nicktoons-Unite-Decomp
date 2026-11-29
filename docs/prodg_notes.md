@@ -1457,3 +1457,28 @@ overlay set through `fn_7F011158`). Found:
   - `.rodata` is 0x800B1838-0x800B1908: `bad_alloc`, the TRenderName
     message, the vtable and the class name. The identical second block at
     0x800B1908 belongs to the next unit (its floats follow at 0x800B1958).
+- `game/AGUIGameHudChange.cpp` (was `game/Unk7F034AE8.cpp`) is linked. The
+  unit holds two source files: AGameState's HUD parameters (`TUnk7F034AE8`,
+  nine zeroed words, `SetFlags` only stores a changed value) and OpenBarnyard's
+  AGUIGameHudChange (0xC bytes: TObject, the AThrowableEvent base at +4, one
+  word at +8). `Throw()` walks the event's listener list and then calls the
+  catch-all global emitter. The inline constructor's copy is TSTRIPPED, as
+  the original linker removed it.
+- The listener list is `TGlobalEmitter<AGUIGameHudChange>::sm_oListeners`:
+  the compiler writes its common symbol and the `if (++__sn... == 1)`
+  initialiser itself only without `-frepo`, so this unit is compiled with
+  `cflags_game_norepo` (as toshi/TGlobalEmitter.cpp). The root and counter
+  symbols are named like TGlobalEmitter's at 0x80197C0C; the root's second
+  word is part of the 8-byte root, not a separate label. The commons need no
+  `.sbss` range: giving this unit one makes dtk report a cyclic link order
+  (the auto data object covering that address refers back to this unit).
+- Calling `TGlobalEmitter<TGenericGlobalEvent>::Throw` makes the compiler
+  emit its own common and out-of-line instance here; the `extern template`
+  declaration in the header suppresses it, leaving only the call to
+  TGlobalEmitter.cpp's copy. Without that declaration the static initialiser
+  has 114 instructions instead of 76.
+- Both source files have a `"bad_alloc"` block: the HUD parameters' at
+  0x80048C98 (nothing else in it) and AGUIGameHudChange's at 0x80048CA8.
+  The one `.cpp` gives only the second, so the unit's `.rodata` starts at
+  0x80048CA8 and the first block belongs to no unit (dtk keeps its bytes).
+  Splitting the unit into its two files would close the gap.
