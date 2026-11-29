@@ -10,6 +10,8 @@
 // base class's data, so the object is 0x18 bytes (fn_7F01476C, the TString8
 // version's destructor, stores the vtable lbl_80045DC0 there).
 class T2GenericDynamicVector {
+    friend class TUnk7F1F6A24;
+
 public:
     // Out of line here (inline in OpenBarnyard), in src/toshi/T2DynamicVector.cpp.
     T2GenericDynamicVector(T2Allocator *a_pAllocator, TINT a_iInitialSize, TINT a_iGrowSize, TINT a_iElementSize);
@@ -54,6 +56,7 @@ public:
 
     void Clear();
     T *PushBack();
+    void PushBack(const T &a_rItem);
     TINT Size() const;
 
     T &operator[](TINT a_iIndex) { return ((T *)m_poElements)[a_iIndex]; }
@@ -78,6 +81,18 @@ T *T2DynamicVector<T>::PushBack()
     T *pElement = &((T *)m_poElements)[m_iNumElements];
     m_iNumElements++;
     return pElement;
+}
+
+// OpenBarnyard's PushBack(const T&), used by the animated-value vector in
+// game/AWalkerShield.cpp: the copy is a word pair.
+template <class T>
+void T2DynamicVector<T>::PushBack(const T &a_rItem)
+{
+    Grow(1, sizeof(T));
+    T *pElement = (T *)(m_iNumElements * sizeof(T) + (TUINT)m_poElements);
+    if (pElement != TNULL)
+        *pElement = a_rItem;
+    m_iNumElements++;
 }
 
 template <class T>

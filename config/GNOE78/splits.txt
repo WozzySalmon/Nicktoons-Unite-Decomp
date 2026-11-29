@@ -2599,10 +2599,12 @@ game/Unk7F1F53C4.cpp:
 	.vmtext     start:0x7F1F53C4 end:0x7F1F69B8
 	.ctors      start:0x7F314FE0 end:0x7F314FE4
 
-game/Unk7F1F69B8.cpp:
+game/AWalkerShield.cpp:
 	.vmtext     start:0x7F1F69B8 end:0x7F1F8024
 	.ctors      start:0x7F314FE4 end:0x7F314FE8
 	.dtors      start:0x7F315894 end:0x7F315898
+	.rodata     start:0x800A07F0 end:0x800A0B78
+	.bss        start:0x8012D310 end:0x8012D340
 
 game/Unk7F1F8024.cpp:
 	.vmtext     start:0x7F1F8024 end:0x7F1F9CB0
