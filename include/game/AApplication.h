@@ -209,6 +209,7 @@ public:
 struct TUnk7F240314_C0 {
     TFLOAT m_fUnk0;
     TFLOAT m_fUnk4;
+    TINT m_iUnk8;
     TINT Unk7F240914() __asm__("fn_7F240914"); // fn_7F240914
 };
 class TUnk7F240314_C {
@@ -220,6 +221,7 @@ class TUnk7F240314 { // 0x10 bytes, at AApplication+0x68
 public:
     TUnk7F240314(TINT a_iUnk, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4) __asm__("fn_7F240314");
     ~TUnk7F240314(); // fn_7F2403BC
+    void Unk7F2405BC(TUnk7F240314 *a_pOther) __asm__("fn_7F2405BC");
     TINT m_unk00[3];
     TUnk7F240314_C *m_pUnkC;
 };

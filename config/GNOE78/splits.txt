@@ -2126,10 +2126,12 @@ game/Unk7F1D5DCC.cpp:
 	.ctors      start:0x7F314F68 end:0x7F314F6C
 	.dtors      start:0x7F315838 end:0x7F31583C
 
-game/Unk7F1D7108.cpp:
+game/AGoddardSaveState.cpp:
 	.vmtext     start:0x7F1D7108 end:0x7F1D78B4
 	.ctors      start:0x7F314F6C end:0x7F314F70
 	.dtors      start:0x7F31583C end:0x7F315840
+	.rodata     start:0x8009A618 end:0x8009A758
+	.bss        start:0x8012CF70 end:0x8012CFA0
 
 game/Unk7F1D78B4.cpp:
 	.vmtext     start:0x7F1D78B4 end:0x7F1D8960
