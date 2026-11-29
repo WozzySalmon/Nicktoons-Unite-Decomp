@@ -4,6 +4,8 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "game/ASBL1SandyEscortState.h"
+inline void ASBL1SandyEscortState::UnkStripped() { UnkPrint("Sandy", 1.0f, 0.0f); }
+inline void ASBL1SandyEscortState::UnkPrint(const TCHAR *, TFLOAT, TFLOAT) {}
 #include "game/TUnk80195960.h"
 #include "toshi/TMath.h"
 

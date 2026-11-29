@@ -31,7 +31,8 @@ public:
     virtual TBOOL Unk27(TFLOAT a_fDeltaTime) __asm__("fn_7F202140");
 
     // These two inline functions are not called. The original's .rodata
-    // keeps their "Sandy" string and their 1.0f/0.0f constants.
+    // keeps their "Sandy" string and their 1.0f/0.0f constants. Defined in
+    // the .cpp: other units that read this header don't have the string.
     void UnkStripped() TSTRIPPED;
     static void UnkPrint(const TCHAR *a_szName, TFLOAT a_fA, TFLOAT a_fB) TSTRIPPED;
 
@@ -43,8 +44,5 @@ public:
     TVector4 m_vecUnk70;    // 0x70
     TVector4 m_vecUnk80;    // 0x80
 };
-
-inline void ASBL1SandyEscortState::UnkStripped() { UnkPrint("Sandy", 1.0f, 0.0f); }
-inline void ASBL1SandyEscortState::UnkPrint(const TCHAR *, TFLOAT, TFLOAT) {}
 
 #endif

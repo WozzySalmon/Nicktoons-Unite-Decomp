@@ -8,7 +8,7 @@
 #include "game/APropMiniGameTrigger.h"
 #include "game/ADPL1RatCatchingState.h"
 #include "game/ASBL1RebelFindingState.h"
-#include "game/TUnk7F202048.h"
+#include "game/ASBL1SandyEscortState.h"
 #include "game/TUnk80195958.h"
 #include "game/TUnk7F069E78.h"
 
@@ -41,7 +41,7 @@ void APropMiniGameTrigger::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         pState->AddChildState(new ASBL1RebelFindingState());
         break;
     case 2:
-        pState->AddChildState(new TUnk7F202048());
+        pState->AddChildState(new ASBL1SandyEscortState());
         break;
     }
 }
