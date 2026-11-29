@@ -4,6 +4,8 @@
 #include "game/ANTWorldEntityAnimated.h"
 
 class TUnk7F1ED53C;
+class AAnimatableObject;
+class AModelInstance;
 
 // AShield (0x180 bytes), the parent of the shields in this part of the
 // game. Its main vtable, lbl_8009CC90, differs from
@@ -14,6 +16,11 @@ class AShield : public ANTWorldEntityAnimated {
     TDECLARE_CLASS();
 
 public:
+    AShield();
+    // The shields' constructors call this base constructor with a pooled name
+    // and a radius (fn_7F1EC170).
+    AShield(void *a_pAllocator, const TString8 &a_rName, void *a_pOwner,
+            TFLOAT a_fUnk) __asm__("fn_7F1EC170");
     ~AShield(); // slot 1: fn_7F1EC6D8 (renamed _._7AShield)
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F1ED094"); // slot 11
@@ -29,9 +36,20 @@ public:
     virtual void Unk7F1ED4D4() __asm__("fn_7F1ED4D4"); // slot 85
     virtual void Unk7F1ED4DC() __asm__("fn_7F1ED4DC"); // slot 86
 
+    // Looks for one of the three effects at 0x150, by a word at its 0x14 or
+    // by its byte at 0x8 (fn_7F1ED224 and fn_7F1ED1F8).
+    TBOOL Unk7F1ED224(void *a_pUnk) __asm__("fn_7F1ED224");
+    TUnk7F1ED53C *Unk7F1ED1F8() __asm__("fn_7F1ED1F8");
+
     TUnk7F1ED53C *m_apUnk150[3]; // 0x150, 0x154, 0x158
     TINT m_iUnk15C;              // 0x15C: 1 while a shield is up
-    TUINT8 m_aUnk160[0x20];      // 0x160..0x17F
+    void *m_pUnk160;             // 0x160: translation copied for slot 14
+    TUINT8 m_aUnk164[0x4];       // 0x164
+    AModelInstance *m_pModel168; // 0x168
+    TUINT8 m_aUnk16C[0x4];       // 0x16C
+    TINT m_iUnk170;              // 0x170: AShieldDoomsday sets it to 0xA0
+    TFLOAT m_fUnk174;            // 0x174: set by the base constructor
+    TUINT8 m_aUnk178[0x8];       // 0x178..0x17F
 };
 
 #endif

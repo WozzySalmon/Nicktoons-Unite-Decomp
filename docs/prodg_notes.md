@@ -4404,3 +4404,45 @@ overlay set through `fn_7F011158`). Found:
   (`out_3.9.3.o` is not written).
 - The model callback (fn_7F0DF95C) is a static member taking `void *`; it
   calls slot 55 on the ghost.
+- `game/AShieldDoomsday.cpp` (was `game/Unk7F1F2CDC.cpp`) has its real source but
+  stays NonMatching: `Unk7F1ECAC4` (slot 81) compiles to 72 instead of 80
+  instructions (75 differing lines). The original keeps a second live register
+  across the `fn_7F05C5A0` call (`stmw r29` / `li r30,0` / `addi r29,r1,8`)
+  and emits a dead reference-count increment after releasing the model; the
+  plain `TRef<AModelInstance>` source here does neither. The other six
+  functions and the static initialiser are VERIFIED; the unit is linked
+  NonMatching, so both binary checks still pass.
+- The class is AShield with three `TUnk7F1F31EC` impact effects at 0x150. Its
+  constructor is `AShield(...)` (fn_7F1EC170) with the pooled name
+  "fx_vladshieldglow" and radius 1.25f; slot 81 raises the shield, slot 33 hits
+  one of the four key ranges (8-13 and 0x6F) and makes the active effect
+  ignore the hit, otherwise spawning a small effect at the entity's position
+  with its y raised by `lbl_80198384 * 1.25f`.
+- `AShield` needed its construction helper declared as a base constructor, and
+  the members at 0x160/0x168/0x170/0x174 that the shields use (the pad to
+  0x180 is 8 bytes at 0x178). The slot-14 call with a `TVector4 *` in slot 81
+  is a virtual slot-18 call (`Unk7F08461C(1)`) followed by a slot-14 call that
+  leaves the vector in r4; the parent's declarations were left alone.
+- `TUnk7F1ED9E0` is slot 1 of the shield effect and takes three arguments
+  (position, vector, word); the old zero-argument declaration was wrong as
+  proved by AShieldDoomsday's call. Slot 81's model is held by the real
+  `TRef<AModelInstance>` from `AAnimatableObject + 0x3C`; the hand-written
+  counted-pointer view previously used here was removed. `Unk7F05C5A0` is
+  declared on the real `AModelInstance` class.
+- `include/game/TUnk7F0247A4.h` had 0x14 trailing bytes, which put the model
+  reference at 0x40; the original reads it at 0x3C (and the header's own
+  comment says 0x18..0x3B), so the trailing pad is 0x10. No linked unit
+  changed.
+- The three `.rodata` floats are emitted in function order: 1.25 from the
+  constructor, 1.25 from slot 33, then -1.0f from a `TSTRIPPED` member defined
+  after slot 33 (not `inline`, or GCC appends its constant after the class
+  name). The 0.5f used by slot 81 is `lbl_80198398` in sdata2, not a local
+  literal. The effect class in `TUnk7F1F31EC.h` has eight bytes of padding at
+  0x38 so `new TUnk7F1F31EC` uses `<new>`'s inline global `operator new` and
+  allocates 0x40; a class-specific `operator new` in that shared header made
+  the sibling unit emit an extra copy and broke the OK check.
+- The constructor is declared without an `fn_` label and renamed from
+  `fn_7F1F2D00` to `__15AShieldDoomsdayPv` in `link.json`; the other six
+  functions' renames and both vtables are there too.
+- Tool note: `tools/fncmp.py -v all` crashes at the end with
+  `FileNotFoundError` for `out_3.9.3.o` when that compiler folder is missing.

@@ -48,6 +48,8 @@ class ANTWorldEntity : public TUnk7F23A0D8, public TObject {
 
 public:
     ANTWorldEntity() __asm__("fn_7F082024");
+    // Copies the translation at 0x60 into a vector (fn_7F0840F0).
+    void Unk7F0840F0(TVector4 &a_rOut) __asm__("fn_7F0840F0");
     // Sets or clears bit 2 of the byte at 0xB8. fn_7F0823C4 calls
     // fn_7F0753E4, or fn_7F075594 with 0, when the bit changes.
     void Unk7F0823C4(TBOOL a_bSet) __asm__("fn_7F0823C4");

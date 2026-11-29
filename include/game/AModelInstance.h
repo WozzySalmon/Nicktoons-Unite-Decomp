@@ -35,6 +35,8 @@ public:
 
 class AModelInstance : public AModelInstanceRefCount, public AModelInstancePad, public AModelInstanceVTable {
 public:
+    // Stores its float on the model and sets a bit in its flags (fn_7F05C5A0).
+    void Unk7F05C5A0(TFLOAT a_fUnk) __asm__("fn_7F05C5A0");
     // Writes the world transform (the name and arguments are unknown).
     void Unk7F05BDBC(TMatrix44 &a_rMatrix) __asm__("fn_7F05BDBC");
     // Finds a bone by name (its index, or -1).

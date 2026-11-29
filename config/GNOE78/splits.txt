@@ -2398,10 +2398,12 @@ game/Unk7F1F2734.cpp:
 	.ctors      start:0x7F314FBC end:0x7F314FC0
 	.dtors      start:0x7F315870 end:0x7F315874
 
-game/Unk7F1F2CDC.cpp:
+game/AShieldDoomsday.cpp:
 	.vmtext     start:0x7F1F2CDC end:0x7F1F31EC
 	.ctors      start:0x7F314FC0 end:0x7F314FC4
 	.dtors      start:0x7F315874 end:0x7F315878
+	.rodata     start:0x8009EA80 end:0x8009EDE8
+	.bss        start:0x8012D1B4 end:0x8012D1E4
 
 game/Unk7F1F31EC.cpp:
 	.vmtext     start:0x7F1F31EC end:0x7F1F3288
