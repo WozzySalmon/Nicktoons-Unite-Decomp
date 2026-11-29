@@ -43,7 +43,8 @@ public:
     virtual void Unk7F1A1CFC() __asm__("fn_7F1A1CFC"); // slot 95
     virtual TINT Unk7F1A228C() __asm__("fn_7F1A228C"); // slot 96: AActorSam returns 0x1c
 
-    TUINT8 m_aUnk170[0x118]; // 0x170..0x287
+    TUINT8 m_aUnk170[0x114]; // 0x170..0x283
+    TINT m_iUnk284;          // 0x284: AActorTucker stores 3 here
     TFLOAT m_fUnk288;        // 0x288: AActorSam copies m_fUnk28C here
     TFLOAT m_fUnk28C;        // 0x28C
     TUINT8 m_aUnk290[0x214]; // 0x290..0x4A3

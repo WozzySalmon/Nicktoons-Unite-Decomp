@@ -3014,3 +3014,18 @@ overlay set through `fn_7F011158`). Found:
   their `_vt.` names. The two inline overrides are declared without an
   `__asm__` label, so the vtable and the linker both use those names.
 - `game/AActorGoddard.cpp` (was `game/Unk7F19FF80.cpp`) is linked: the Goddard mini-game actor, a 0x4C0-byte AActorTokenMiniGame whose main vtable differs from its parent's only in the inline destructor and slot 96 (`Unk7F1A228C`, returns 0x22). Its constructor passes the pooled `actor_goddard` name to the parent and then assigns the literal "Goddard" to the inherited TString8 at 0x8; that base member is now declared in `ANTWorldEntity.h` (its constructor calls `TString8::__8TString8PCcP11T2Allocator` at 0x8). The unit's .rodata is `bad_alloc`, TRenderName's "[ERROR]" string, "Goddard", the three vtables (secondary, main, TObject), the pooled name and the class name; only the include of `toshi/TRenderName.h` is needed for the unused "[ERROR]" string. The pooled name is this unit's own `s_strActorGoddard` at 0x8012C1E0, and the three vtables are named as in `game/AActorSam.cpp`. Like the constructor and destructor, the slot-96 override is defined without an `fn_...` label: it is renamed from `fn_7F1A0188` to its compiled name `Unk7F1A228C__13AActorGoddard`, so the original's vtable relocation resolves to it.
+- `game/AActorTucker.cpp` (was `game/Unk7F1A22EC.cpp`) is linked. Another
+  0x4c0-byte mini-game actor, like AActorSam: its constructor passes a unit-local
+  `TPString8Static s_strActorTucker = "actor_tucker"` to
+  `AActorTokenMiniGame(const TPString8 &)`, then installs the three vtables.
+  Its main vtable differs from AActorTokenMiniGame's only in the destructor and
+  slots 91, 93 and 96; all four are inline, so GCC emits the destructor,
+  `Unk7F1A228C` (0x1d), `Unk7F1A1C0C` (copies m_fUnk28C to m_fUnk288) and
+  `Unk7F1A1C70` (stores 3 at 0x284) after the static initialiser in that order.
+  `AActorTokenMiniGame.h` gained `m_iUnk284` by splitting its 0x170 array; the
+  object's size and all previously matched code are unchanged. As in AActorSam,
+  including `toshi/TRenderName.h` puts the unused "[ERROR] ..." string after
+  "bad_alloc" in this unit's .rodata (0x80091858-0x80091C20). The three
+  inline overrides are declared without `__asm__` labels: link_unit.py renames
+  their original `fn_` symbols to `Unk7F1A228C__12AActorTucker`,
+  `Unk7F1A1C0C__12AActorTucker` and `Unk7F1A1C70__12AActorTucker`.

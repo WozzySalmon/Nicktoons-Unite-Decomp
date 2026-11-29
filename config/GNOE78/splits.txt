@@ -1998,10 +1998,12 @@ game/Unk7F1A1360.cpp:
 	.ctors      start:0x7F314EC4 end:0x7F314EC8
 	.dtors      start:0x7F3157A4 end:0x7F3157A8
 
-game/Unk7F1A22EC.cpp:
+game/AActorTucker.cpp:
 	.vmtext     start:0x7F1A22EC end:0x7F1A255C
 	.ctors      start:0x7F314EC8 end:0x7F314ECC
 	.dtors      start:0x7F3157A8 end:0x7F3157AC
+	.rodata     start:0x80091858 end:0x80091C20
+	.bss        start:0x8012C39C end:0x8012C3D8
 
 game/AActorWanda.cpp:
 	.vmtext     start:0x7F1A255C end:0x7F1A27C8
