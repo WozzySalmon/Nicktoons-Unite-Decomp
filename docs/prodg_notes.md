@@ -1403,3 +1403,33 @@ overlay set through `fn_7F011158`). Found:
   - `include/game/AParticleEmitter.h` holds address-named layout placeholders
     for the objects Unk5 reads (the emitter's type at +0xC, its object at +0
     with a position at +0x20 and a velocity at +0x90).
+- `game/AProjectile.cpp` (was `game/Unk7F16C240.cpp`) is linked. The 0x40-byte
+  AProjectile is a `T2GenericDList::Node` (its constructor sets both pointers
+  to itself, before the TObject constructor at +8) followed by a TObject at
+  +8, two TVector4s, an int, a lifetime float (6.0f initially) and a pointer.
+  Its ten virtual slots are GetClass, TObject::Delete, the destructor, an
+  update, an empty slot, an init that copies two vectors and starts the
+  lifetime, a release through `fn_7F16D650` at `lbl_80195C20`, a pure virtual
+  called when the lifetime expires, and two float getters (0.0f and 1.0f).
+  The four free functions map projectile indices to other indices, using
+  `ARandom`'s TRandom for the three random cases and two string tables in
+  .data. OpenBarnyard's AProjectile has the same class name but a different
+  layout and functions, so all the other names are address/slot names.
+- The `0xFFFF8000` word before the GetClass, destructor and pure-virtual
+  entries in its vtable, and the 0 before the other entries, come from the
+  Node/TObject multiple inheritance (TObject is at +8). The vtable bytes and
+  the constructor's self-pointer stores match with `T2GenericDList::Node` as
+  the first base.
+- `Unk7F16C240` needs labels (`ret0`/`ret1`/`ret2`) inside the switch cases:
+  ProDG puts a shared return block after the branch only when it is written
+  inline there, not when the cases use `goto` to a label outside the case.
+  `Unk7F16C440` matches only with separate `return 10;` statements in cases
+  1, 2, 0 (fallthrough compiles to a range check instead). `Unk03`
+  (`fn_7F16C550`) needs OpenBarnyard's `TVector4::Add` (added to the header): `TVector4 vOffset = m_vUnk20 * delta;` alone copies the whole
+  temporary at once and loads both y/z offsets before the y store; through
+  `Add` the compiler reloads each offset after the previous store.
+- All 22 functions and the static initialiser are VERIFIED; the object's
+  function order matters for the link: the four free functions precede the
+  TClass functions, the destructor is out of line right after the
+  constructor, and `Unk7F16C72C` is inline (so it is emitted after the
+  static initialiser with the other inline virtuals).

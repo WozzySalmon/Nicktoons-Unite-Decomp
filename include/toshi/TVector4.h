@@ -79,6 +79,13 @@ public:
         TVector4 vResult(x - a_rcOther.x, y - a_rcOther.y, z - a_rcOther.z, w);
         return vResult;
     }
+    // OpenBarnyard's Add: x, y and z only.
+    void Add(const TVector4 &a_rcVec)
+    {
+        x += a_rcVec.x;
+        y += a_rcVec.y;
+        z += a_rcVec.z;
+    }
     TVector4 operator*(TFLOAT a_fScalar) const
     {
         TVector4 vResult;
