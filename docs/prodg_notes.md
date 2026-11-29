@@ -2342,3 +2342,14 @@ overlay set through `fn_7F011158`). Found:
   bytes) derives from ANTWorldEntity. TUnk7F13ED24's slot 2 has the name of
   ANTWorldEntity's slot 34 (`Unk7F0828CC`): AEnemy and both props put the
   same function in the two slots, so one override fills both tables.
+- `game/APropDoorTriggerOnce.cpp` (was `game/Unk7F1412E4.cpp`) is linked. A
+  door trigger that adds no data to APropDoor (0x1a0 bytes, alignment 16):
+  its constructor and destructor only set the three vtable pointers, slot 32
+  is an empty inline function (written after the static initialiser), and
+  slot 43 calls APropDoor's fn_7F13F9B4.
+- `include/game/APropDoor.h` derives APropDoor from the shared
+  `AWorldPropAnimated` and declares only the slots that differ
+  (`tools/vtdecl.py lbl_8007A940 lbl_8007A1A8 ...`); slot 43 is pure.
+  `fn_7F13F418` was renamed `_._9APropDoor` with tools/rename.py.
+- `include/toshi/TRenderName.h` is included for the unused "[ERROR]" string
+  in the original's `.rodata`.

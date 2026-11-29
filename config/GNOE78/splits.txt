@@ -1286,10 +1286,12 @@ game/Unk7F140E5C.cpp:
 	.ctors      start:0x7F314CC0 end:0x7F314CC4
 	.dtors      start:0x7F3155A4 end:0x7F3155A8
 
-game/Unk7F1412E4.cpp:
+game/APropDoorTriggerOnce.cpp:
 	.vmtext     start:0x7F1412E4 end:0x7F14152C
 	.ctors      start:0x7F314CC4 end:0x7F314CC8
 	.dtors      start:0x7F3155A8 end:0x7F3155AC
+	.rodata     start:0x8007B9A0 end:0x8007BCF8
+	.bss        start:0x8012A810 end:0x8012A840
 
 game/Unk7F14152C.cpp:
 	.vmtext     start:0x7F14152C end:0x7F142168
