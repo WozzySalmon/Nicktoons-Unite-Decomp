@@ -5778,3 +5778,50 @@ Findings worth keeping:
   - The `0x7f0a7ccc` word at 0x8008E1A4 is a float constant of a function the original linker removed. The earlier free TSTRIPPED stand-in put it after the vtable, so it was removed; emitting it at the right offset would need the real inline member, not a stand-in. This is the other reason the unit cannot be linked as Matching yet. The four constants in this unit's own `.rodata` are literals.
   - `AWeapon::Unk7F18B490` keeps main's one-argument declaration. The unit's own functions have no asm labels; `link.json` maps the original `fn_` names and `_GLOBAL_.I/.D.GetClass...` to their mangled names.
   - `tools/check_link.py` once reported 0 missing names while the linker failed with exit 99 because a renamed constructor still had an `__asm__` label; `tools/fncmp.py -v all` crashes when an optional ProDG version folder is absent.
+- `game/AShieldPopper.cpp` (was `game/Unk7F1F4EA0.cpp`) has its real source
+  but stays NonMatching: slot 81 (`Unk7F1ECAC4`) and slot 33 (`Unk7F084650`)
+  do not compile to the original's instructions. Everything else is verified
+  or instruction-identical: the constructor (47/47 instructions, one `$$`
+  data check in fncmp), the destructor, slots 82/11/14, all four TClass
+  registration functions, `GetClass` and the static initialiser. The unit is
+  linked with the original bytes: both DOL OKs, 0 missing names.
+
+  `AShieldPopper` is an `AShield` with three `TUnk7F1F4810` impact effects at
+  0x150, created with a pooled name ("vlad") and a 0.35f lifetime. Slot 81
+  raises the shield, clears a collision filter's flag and refreshes its
+  model; slot 33 applies a shield hit to the owner (an `APlayerEntity` part
+  at +0x160 inside an object with a 0x10-byte leading base).
+
+- Matching findings (against main's current headers):
+  - Main already declares the `AShield` constructor, the two effect helpers,
+    `m_pModel168`, `m_iUnk170`, the three-argument `TUnk7F1ED53C` slot 1 and
+    the vector argument on slot 14; this unit only adds what main lacks:
+    `AAnimatableObject::GetRefModelInstance()`, the `AShieldPopper` class and
+    two placeholders (`TUnk7F1F4810`, `TUnk7F0A7658`).
+  - Main's `ANTWorldEntity::Unk7F0840F0(TVector4 &)` and slot 14's
+    `Unk7F084118(const TVector4 &)` are followed exactly; slot 14 is now
+    called on `this` (the original loads its vtable at `this + 0x14`).
+  - The constructor must not store 0 at 0x168: `AShield`'s constructor
+    already did. Removing that line left all 47 instructions matching.
+  - There is no class `operator new`: the unit starts with `<new>`, and
+    Toshi's global inline `operator new` emits `TMalloc(0x70, TNULL, TNULL,
+    -1)` in the original's r4/r5/r6/r3 order. `TUnk7F1F4810` carries 0x38
+    bytes of trailing padding so its size is the 0x70 bytes allocated.
+  - `.rodata` now matches the original byte for byte: a `TSTRIPPED` member
+    returning `""` supplies the four zero bytes after "bad_alloc", and a
+    `TSTRIPPED` member returning -1.0f, emitted after slot 33, supplies the
+    third float. Slot 33's own 0.35f stays second.
+  - The constructor is this unit's own function: no `__asm__` label, and
+    `symbols.txt` renames it to `__13AShieldPopperPv`.
+  - Slot 17's `Unk7F084614()` and main's no-argument `Unk7F0A3D8C()` cannot
+    express the arguments/return value the original uses; changing shared
+    declarations broke other linked units earlier, so this source follows
+    main and leaves the difference documented.
+  - The owner's first virtual call reads its vtable at `owner - 0x10 + 0x24`
+    with a zero this-delta; a call through `APlayerEntity` reads it at +0x14
+    and passes the base pointer, which is the remaining slot-33 difference
+    along with the second virtual's vtable offset and the float registers.
+  - `TRef`'s destruction in slot 81 is emitted after all the later calls
+    rather than immediately after `Unk7F05C5A0`, and its decrement is
+    `addi -1` where the original has `subi 1`; this is the main reason slot
+    81 does not match.
