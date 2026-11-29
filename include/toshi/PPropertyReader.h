@@ -26,6 +26,10 @@ public:
     TPString8 &GetTPString8() __asm__("fn_7F28B788");
     // The array of an array value.
     PPropertyValueArray *GetArray() const __asm__("fn_7F28BADC");
+    // OpenBarnyard's IsType, constructor from an array and assignment.
+    TBOOL IsType(const TClass *a_pType) const __asm__("fn_7F28B320");
+    PPropertyValue(PPropertyValueArray *a_pArray) __asm__("fn_7F28AB74");
+    PPropertyValue &operator=(const PPropertyValue &a_rOther) __asm__("fn_7F28B098");
     // The properties of a block value.
     PProperties *GetProperties() const __asm__("fn_7F28BAB4");
     // The value as a float: an INT or FLOAT converted, anything else 0
@@ -34,6 +38,7 @@ public:
 
     // The type of a block (the types are a table of TClass pointers in
     // .sdata in OpenBarnyard's order, INT at lbl_80195FC8).
+    static const TClass *TYPE_INT __asm__("lbl_80195FC8");
     static const TClass *TYPE_FLOAT __asm__("lbl_80195FD0");
     static const TClass *TYPE_PROPS __asm__("lbl_80195FE8");
     // The type of an array (after PROPNAME, as in OpenBarnyard).
@@ -67,9 +72,13 @@ public:
 class PPropertyValueArray : public TRefCounted, public TArray<PPropertyValue> {
 public:
     // OpenBarnyard's (not called by the code decompiled so far).
+    PPropertyValueArray() : TArray<PPropertyValue>(0, 0) {}
     PPropertyValueArray(TINT a_iSize);
 
     PPropertyValue *GetValue(TINT a_iIndex) { return &(*this)[a_iIndex]; }
+    // OpenBarnyard's (fn_7F28C8FC): the array holds values of a_pType when
+    // a_iSize is -1, or exactly a_iSize of them otherwise.
+    TBOOL CanBeTypeArray(const TClass *a_pType, TINT a_iSize) __asm__("fn_7F28C8FC");
 };
 
 class PProperties : public TObject, public TRefCounted {
@@ -141,6 +150,8 @@ public:
         __asm__("fn_7F28A484");
     // OpenBarnyard's Token2Value (fn_7F288560) and GetLexer.
     PPropertyValue Token2Value(const TFileLexerUTF8::Token &a_rcToken) __asm__("fn_7F288560");
+    // OpenBarnyard's GetValue
+    TBOOL GetValue(PPropertyValue &a_rOut) const __asm__("fn_7F2896BC");
     TFileLexerUTF8 *GetLexer() const { return m_pLexer; }
 
     TUINT8 m_aUnk[0x14]; // 0x0

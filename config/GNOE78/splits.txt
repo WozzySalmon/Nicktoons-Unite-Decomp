@@ -3068,7 +3068,7 @@ toshi/TGUIStyleBlock.cpp:
 	.rodata     start:0x800ACE18 end:0x800ACEA8
 	.bss        start:0x8012E944 end:0x8012E980
 
-game/Unk7F28210C.cpp:
+toshi/TGUITextureAnimationBlock.cpp:
 	.vmtext     start:0x7F28210C end:0x7F283730
 	.ctors      start:0x7F315128 end:0x7F31512C
 	.dtors      start:0x7F3159D4 end:0x7F3159D8

@@ -12,6 +12,8 @@
 class TGUITextureAnimation : public TGUITextureSection {
     TDECLARE_CLASS();
 
+    friend class TGUITextureAnimationBlock;
+
 public:
     struct Frame {
         Frame()

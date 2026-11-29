@@ -6468,3 +6468,6 @@ AWeaponGhostPhaseable's destructors match without hand-written counting
 (`AModelInstance *pModel = m_pModel; m_pModel = TNULL;` where the original
 hands the old model back to the manager). A model member is
 `TRef<AModelInstance> m_pX;`; write `m_pX = p;` / `m_pX = TNULL;`.
+- `toshi/TGUITextureAnimationBlock.cpp` (was `game/Unk7F28210C.cpp`) is linked as NonMatching: the constructor, destructor, class registration, static init and the two simple class functions match, but `Load` and `Save` differ in instruction order/register allocation from the original (872 and 428 instructions differ respectively), so the unit keeps the original bytes.
+- Class `TGUITextureAnimationBlock` derives from `PPropertyBlock`; its header is `include/toshi/TGUITextureAnimationBlock.h`. The block reads `[textureanimations]` sections and writes them back.
+- Header changes: `PPropertyReader` gained `GetValue`, `IsType`, copy constructor and `operator=` for `PPropertyValue`, `CanBeTypeArray`, and `TYPE_INT`; `PPropertyWriter` gained `Put(TFLOAT)` and `Put(const PPropertyValue &, TINT)`; `TGUITextureAnimation` gained `friend class TGUITextureAnimationBlock`.
