@@ -235,7 +235,6 @@ game/Unk7F1974E8.cpp
 game/Unk7F198E30.cpp
 game/Unk7F19A674.cpp
 game/Unk7F19B2BC.cpp
-game/Unk7F19C7C0.cpp
 game/Unk7F19D478.cpp
 game/Unk7F19DE10.cpp
 game/Unk7F19E3C4.cpp

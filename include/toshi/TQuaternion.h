@@ -4,6 +4,8 @@
 #include "toshi/TVector3.h"
 #include "toshi/TVector4.h"
 
+class TMatrix44;
+
 // Toshi's quaternion (0x10 bytes), as in OpenToshi (de Blob). It has no
 // operator= of its own: copies are word copies. The code is in
 // src/toshi/TQuaternion.cpp, in the order of the declarations below.
@@ -42,6 +44,8 @@ public:
     void Unk7F294BB0(const TVector4 &a_rcAxis, TFLOAT a_fAngle) __asm__("fn_7F294BB0");
     void SetRotation(const TVector3 &a_rcAxis, TFLOAT a_fAngle);
     static void Slerp(TQuaternion &a_rOut, const TQuaternion &a_rStart, const TQuaternion &a_rEnd, TFLOAT a_fProgress);
+    // Reads a matrix and writes a quaternion (game/Unk7F292AE8.cpp).
+    void Unk7F293890(const TMatrix44 &a_rMatrix) __asm__("fn_7F293890");
     // q * v * conjugate(q). Neither matches yet: four registers of the
     // vector's loads differ.
     static void RotateVector(TVector3 &a_rOut, const TQuaternion &a_rcQuat, const TVector3 &a_rcVec) __asm__("fn_7F294E88");

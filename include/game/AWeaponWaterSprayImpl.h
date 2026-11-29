@@ -1,0 +1,47 @@
+#ifndef GAME_AWEAPONWATERSPRAYIMPL_H
+#define GAME_AWEAPONWATERSPRAYIMPL_H
+
+// Placeholders for the objects game/AWeaponWaterSpray.cpp uses whose own
+// units are still the original's code. Their functions keep their addresses'
+// names.
+
+#include "toshi/Defines.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TVector4.h"
+#include "game/AModelInstance.h"
+#include "game/TUnk80195C20.h"
+
+// The effect the weapon starts (0x7F22CE88 reads its 0x110, 0x7F22CF48
+// changes a flag on the object at its 0xC).
+class TUnk7F22CF48Obj {
+public:
+    void Unk7F22CF48Ex(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F22CF48");
+};
+
+class TUnk7F22CF48Holder {
+public:
+    TUnk7F22CF48Obj *m_pUnk0;
+};
+
+class TUnk7F22CE88Obj {
+public:
+    TUnk7F22CE88Obj *Unk7F22CE88Ex(const class TPString8 &a_rName) __asm__("fn_7F22CE88");
+    void *Unk7F233D80() __asm__("fn_7F233D80");
+
+    TUINT8 m_aUnk0[0xC]; // 0x0
+    TUnk7F22CF48Holder *m_pUnkC; // 0xC
+};
+
+// Fills in the projectile made by TUnk80195C20::Unk7F16D5C4 (a free function
+// in game/Unk7F18A464.cpp). Its last two arguments are a vector and the
+// value of lbl_8008E5B4, which its code reads.
+void Unk7F18AB18(TUnk7F16D7CC *a_pProjectile, void *a_pUnk, void *a_pEntity, TINT a_iType,
+                 TINT a_iUnk, const TVector4 *a_pVector, TFLOAT a_fUnk) __asm__("fn_7F18AB18");
+
+// The floor-like helper in game/Unk7F28F5D8.cpp.
+TINT Unk7F28FD88(TFLOAT a_fValue) __asm__("fn_7F28FD88");
+
+// The 16 pooled names in lbl_800B8230 (the weapons' names).
+extern const TCHAR *lbl_800B8230[16];
+
+#endif

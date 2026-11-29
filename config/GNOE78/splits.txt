@@ -1867,10 +1867,12 @@ game/Unk7F19B2BC.cpp:
 	.ctors      start:0x7F314E88 end:0x7F314E8C
 	.dtors      start:0x7F315768 end:0x7F31576C
 
-game/Unk7F19C7C0.cpp:
+game/AWeaponWaterSpray.cpp:
 	.vmtext     start:0x7F19C7C0 end:0x7F19D478
 	.ctors      start:0x7F314E8C end:0x7F314E90
 	.dtors      start:0x7F31576C end:0x7F315770
+	.rodata     start:0x8008E4F0 end:0x8008E648
+	.bss        start:0x8012BFE8 end:0x8012C018
 
 game/Unk7F19D478.cpp:
 	.vmtext     start:0x7F19D478 end:0x7F19DE10
