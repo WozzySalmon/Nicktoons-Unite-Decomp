@@ -1318,10 +1318,13 @@ game/APropTransporter.cpp:
 	.rodata     start:0x80078F60 end:0x80079280
 	.bss        start:0x8012A5AC end:0x8012A5DC
 
-game/Unk7F13A40C.cpp:
+game/APropTutorial.cpp:
 	.vmtext     start:0x7F13A40C end:0x7F13AFD4
 	.ctors      start:0x7F314C94 end:0x7F314C98
 	.dtors      start:0x7F315578 end:0x7F31557C
+	.rodata     start:0x80079280 end:0x80079678
+	.bss        start:0x8012A5DC end:0x8012A60C
+	.sdata      start:0x80195BB8 end:0x80195BC0
 
 game/Unk7F13AFD4.cpp:
 	.vmtext     start:0x7F13AFD4 end:0x7F13C34C

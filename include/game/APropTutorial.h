@@ -1,0 +1,58 @@
+#ifndef GAME_APROPTUTORIAL_H
+#define GAME_APROPTUTORIAL_H
+
+#include "game/AWorldPropAnimated.h"
+#include "game/TUnk7F1E6C70.h"
+#include "game/TUnk7F1E8F14.h"
+#include "game/TUnk80195D88.h"
+
+class TUnk7F069E78;
+
+// TObject is at +0x18 in an ANTWorldEntity; the reference cast has no null
+// check, unlike a pointer cast.
+inline ANTWorldEntity *AsWorldEntity(TObject &a_rObject)
+{
+    return &static_cast<ANTWorldEntity &>(a_rObject);
+}
+class TUnk7F22CE88Obj;
+
+// The question-mark prop (0x230 bytes, aligned to 16): it is the floating
+// "?" over the player when the game is showing a tutorial hint. Its code is
+// in src/game/APropTutorial.cpp. The overrides are the slots tools/vtdiff.py
+// prints for lbl_80079398 against AWorldPropAnimated's lbl_8007A1A8; slot
+// 34's function is also TUnk7F13ED24's slot 2 (lbl_80079378).
+class APropTutorial : public AWorldPropAnimated {
+    TDECLARE_CLASS();
+
+public:
+    APropTutorial();
+    virtual ~APropTutorial(); // slot 1
+
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
+    virtual void Unk7F082814(TBOOL a_bOn); // slot 19
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
+    virtual TBOOL Unk7F08469C(); // slot 48, inline after the class
+
+    void Unk7F13AA34();
+    void Unk7F13AD58();
+
+    static TFLOAT UnkStripped() TSTRIPPED;
+
+    static TUnk7F22CE88Obj *ms_pUnk80195BB8;
+    static TINT ms_iUnkBBC;
+
+    TUINT8 m_aUnk170[4];            // 0x170..0x173
+    TINT m_iUnk174;                 // 0x174: the "Locale" text index
+    TUINT8 m_aUnk178[8];            // 0x178..0x17F
+    TUnk7F1E8F14 m_oUnk180;         // 0x180
+    TUnk7F1E6C70 m_oUnk1F0;         // 0x1F0
+    TVector4 m_vUnk210;             // 0x210
+    TFLOAT m_fUnk220;               // 0x220
+    ANTWorldEntity *m_pUnk224;      // 0x224: the entity under the question mark
+    TUnk7F1F8410 *m_pUnk228;        // 0x228: its registration with TUnk80195D88
+    TUINT8 m_aUnk22C[4];            // 0x22C..0x22F
+};
+
+#endif

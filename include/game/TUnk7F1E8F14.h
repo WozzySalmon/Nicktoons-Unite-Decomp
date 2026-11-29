@@ -1,0 +1,28 @@
+#ifndef GAME_TUNK7F1E8F14_H
+#define GAME_TUNK7F1E8F14_H
+
+#include "toshi/Defines.h"
+
+class TVector4;
+class AParticle;
+
+// The 0x70-byte object the question-mark prop holds at +0x180. Its unit,
+// game/Unk7F1E8A5C.cpp, is still the original's code; the functions keep
+// their addresses' names. Its first word is a pointer released by
+// Unk7F1E8FDC; Unk7F1E8F20 and Unk7F1E9388 write its colour and size.
+class TUnk7F1E8F14 {
+public:
+    TUnk7F1E8F14() __asm__("fn_7F1E8F14");
+    void Unk7F1E8F20(const TVector4 &a_rcVector, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F1E8F20");
+    void Unk7F1E8F50(AParticle *a_pParticle) __asm__("fn_7F1E8F50");
+    void Unk7F1E8FDC() __asm__("fn_7F1E8FDC");
+    void Unk7F1E907C(const TVector4 &a_rcPosition, TFLOAT a_fUnk) __asm__("fn_7F1E907C");
+    void Unk7F1E9388(TFLOAT a_fUnk) __asm__("fn_7F1E9388");
+
+    TINT m_iUnk00;         // 0x0: a registered effect or particle
+    TUINT8 m_aUnk04[0x50]; // 0x4..0x53
+    TFLOAT m_fUnk54;       // 0x54: the colour's first component
+    TUINT8 m_aUnk58[0x18]; // 0x58..0x6F
+};
+
+#endif

@@ -22,6 +22,8 @@ public:
     TUINT8 m_aUnk00[0x58];
     TFLOAT m_fUnk58; // 0x58: the message time AActorBoxGhost uses
     TFLOAT m_fUnk5C; // 0x5C: how long APropTriggerText shows its message
+    TUINT8 m_aUnk60[4]; // 0x60
+    TFLOAT m_fUnk64;    // 0x64: the question-mark message's time
 };
 
 #endif
