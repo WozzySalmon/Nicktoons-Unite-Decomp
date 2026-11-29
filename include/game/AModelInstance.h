@@ -35,7 +35,9 @@ public:
     TUnk7F022F6C *m_pUnk18; // 0x18
     TUINT8 m_aUnk1C[0x4];   // 0x1C..0x1F
     TVector4 m_vUnk20;     // 0x20..0x2F: the four floats fn_7F1EDF00 writes
-    TUINT8 m_aUnk30[0x20]; // 0x30..0x4F
+    TUINT8 m_aUnk30[0x10]; // 0x30..0x3F
+    // APropDoorElectric's electric beams reflect this position.
+    TVector4 m_vUnk40;     // 0x40..0x4F
     // ACalamitousTurret clears this vector when its timer expires.
     TVector4 m_vUnk50;     // 0x50
     TUINT8 m_aUnk60[0x58]; // 0x60..0xB7

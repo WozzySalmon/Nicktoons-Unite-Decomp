@@ -1448,10 +1448,12 @@ game/APropDoorTriggerOnce.cpp:
 	.rodata     start:0x8007B9A0 end:0x8007BCF8
 	.bss        start:0x8012A810 end:0x8012A840
 
-game/Unk7F14152C.cpp:
+game/APropDoorElectric.cpp:
 	.vmtext     start:0x7F14152C end:0x7F142168
 	.ctors      start:0x7F314CC8 end:0x7F314CCC
 	.dtors      start:0x7F3155AC end:0x7F3155B0
+	.rodata     start:0x8007BD78 end:0x8007C090
+	.bss        start:0x8012A840 end:0x8012A880
 
 game/Unk7F142168.cpp:
 	.vmtext     start:0x7F142168 end:0x7F142FB4
