@@ -1,27 +1,11 @@
 // Stub written by tools/gen_class_stubs.py: only the registration of
 // class ANTWorldEntity: the TClass object, GetClass, the functions
 // the TClass is built from (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
+// the original's code). The class is declared in
+// include/game/ANTWorldEntity.h. The rest of the unit is still the
 // original's code.
 #include <new>
-#include "toshi/TObject.h"
-
-// A base class with 0x18 bytes of data before TObject.
-class TStubBase18 {
-    TUINT8 m_aUnk[0x18];
-};
-
-class ANTWorldEntity : public TStubBase18, public TObject {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~ANTWorldEntity();
-
-    ANTWorldEntity() __asm__("fn_7F082024");
-
-    TUINT8 m_aUnk[0xb4];
-};
+#include "game/ANTWorldEntity.h"
 
 TClass *ANTWorldEntity::GetClass() const { return &ms_oClass; }
 TObject *ANTWorldEntity::CreateTObject() { return new ANTWorldEntity(); }

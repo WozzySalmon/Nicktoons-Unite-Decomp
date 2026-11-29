@@ -1,0 +1,125 @@
+#ifndef GAME_ANTWORLDENTITY_H
+#define GAME_ANTWORLDENTITY_H
+
+#include "toshi/T2SList.h"
+#include "toshi/TObject.h"
+#include "toshi/TVector4.h"
+
+class AAIMoveProbe;
+class AMotorComponent;
+
+// ANTWorldEntity's first base: 0x14 bytes of data, then its vtable pointer
+// at 0x14 (GCC puts it after the data of the class that introduces virtual
+// functions). Its name is unknown: named after its destructor. Its vtable
+// (lbl_800A7A20, 10 slots) and its inline functions are written after the
+// static initialiser of game/ASSeq's unit.
+class TUnk7F23A0D8 {
+public:
+    virtual ~TUnk7F23A0D8(); // slot 1: fn_7F23A0D8
+    virtual void Unk7F23A12C() __asm__("fn_7F23A12C");
+    virtual void Unk7F23A134() __asm__("fn_7F23A134");
+    virtual void Unk4() = 0;
+    virtual void Unk5() = 0;
+    virtual void Unk6() = 0;
+    virtual void Unk7() = 0;
+    virtual void Unk8() = 0;
+    virtual void Unk7F23A158() __asm__("fn_7F23A158");
+    virtual void Unk7F23A160() __asm__("fn_7F23A160");
+
+    TUINT8 m_aUnk00[0x14]; // 0x00
+};
+
+// The base of the game's world entities (ANTWorldEntityAnimated, AActor...):
+// 0xD0 bytes, TObject at 0x18. Its unit, game/Unk7F081F8C.cpp, is not
+// decompiled yet. The virtual functions are declared in the order of its
+// main vtable (lbl_80054DD8, at 0x14): each keeps the name of ANTWorldEntity's
+// own function in that slot, and its type is a guess (void with no
+// arguments) unless a comment gives the code that shows it. When your code
+// calls a slot, fix its type here from the call. The members are the ones
+// decompiled code reads, with padding between them.
+class ANTWorldEntity : public TUnk7F23A0D8, public TObject {
+    TDECLARE_CLASS();
+
+public:
+    ANTWorldEntity() __asm__("fn_7F082024");
+    virtual ~ANTWorldEntity(); // slot 1: fn_7F0821E4
+
+    virtual void Unk4() __asm__("fn_7F0846D4"); // slot 4
+    virtual void Unk5() __asm__("fn_7F082CF4"); // slot 5
+    virtual void Unk6() __asm__("fn_7F082F30"); // slot 6
+    virtual void Unk7() __asm__("fn_7F083184"); // slot 7
+    virtual void Unk8() __asm__("fn_7F083348"); // slot 8
+    virtual void Unk7F082B5C() __asm__("fn_7F082B5C"); // slot 11
+    virtual void Unk7F083FF4() __asm__("fn_7F083FF4"); // slot 12
+    virtual void Unk7F0840B4() __asm__("fn_7F0840B4"); // slot 13
+    virtual void Unk7F084118() __asm__("fn_7F084118"); // slot 14
+    virtual void Unk7F084608() __asm__("fn_7F084608"); // slot 15
+    virtual void Unk7F084610() __asm__("fn_7F084610"); // slot 16
+    virtual void Unk7F084614() __asm__("fn_7F084614"); // slot 17
+    virtual void Unk7F08461C() __asm__("fn_7F08461C"); // slot 18
+    virtual void Unk7F082814() __asm__("fn_7F082814"); // slot 19
+    virtual void Unk7F083414() __asm__("fn_7F083414"); // slot 20
+    virtual void Unk7F083358() __asm__("fn_7F083358"); // slot 21
+    virtual void Unk7F083C50() __asm__("fn_7F083C50"); // slot 22
+    virtual void Unk7F084620() __asm__("fn_7F084620"); // slot 23
+    virtual void Unk7F084624() __asm__("fn_7F084624"); // slot 24
+    virtual void Unk7F084810() __asm__("fn_7F084810"); // slot 25
+    virtual void Unk7F08462C() __asm__("fn_7F08462C"); // slot 26
+    virtual void Unk7F084634() __asm__("fn_7F084634"); // slot 27
+    virtual void Unk7F084640() __asm__("fn_7F084640"); // slot 28
+    virtual void Unk7F0847A8() __asm__("fn_7F0847A8"); // slot 29
+    virtual void Unk7F084648() __asm__("fn_7F084648"); // slot 30
+    virtual void Unk7F084834() __asm__("fn_7F084834"); // slot 31
+    virtual void Unk7F0836B8() __asm__("fn_7F0836B8"); // slot 32
+    virtual void Unk7F084650() __asm__("fn_7F084650"); // slot 33
+    virtual void Unk7F0828CC() __asm__("fn_7F0828CC"); // slot 34
+    virtual void Unk7F084654() __asm__("fn_7F084654"); // slot 35
+    virtual void Unk7F082CE0() __asm__("fn_7F082CE0"); // slot 36
+    virtual void Unk7F084658() __asm__("fn_7F084658"); // slot 37
+    virtual void Unk7F08465C() __asm__("fn_7F08465C"); // slot 38
+    virtual void Unk7F084660() __asm__("fn_7F084660"); // slot 39
+    virtual void Unk7F084664() __asm__("fn_7F084664"); // slot 40
+    virtual void Unk7F08466C() __asm__("fn_7F08466C"); // slot 41
+    virtual void Unk7F084674() __asm__("fn_7F084674"); // slot 42
+    virtual void Unk7F08467C() __asm__("fn_7F08467C"); // slot 43
+    virtual void Unk7F084680() __asm__("fn_7F084680"); // slot 44
+    virtual void Unk7F084688() __asm__("fn_7F084688"); // slot 45
+    virtual void Unk7F084690() __asm__("fn_7F084690"); // slot 46
+    virtual void Unk7F084694() __asm__("fn_7F084694"); // slot 47
+    virtual void Unk7F08469C() __asm__("fn_7F08469C"); // slot 48
+    virtual void Unk7F0846A4() __asm__("fn_7F0846A4"); // slot 49
+    virtual void Unk7F0846AC() __asm__("fn_7F0846AC"); // slot 50
+    virtual void Unk7F0846B4() __asm__("fn_7F0846B4"); // slot 51
+    virtual void Unk7F0846BC() __asm__("fn_7F0846BC"); // slot 52
+    virtual void Unk7F0846C4() __asm__("fn_7F0846C4"); // slot 53
+    virtual void Unk7F0846CC() __asm__("fn_7F0846CC"); // slot 54
+    virtual void Unk7F084708() __asm__("fn_7F084708"); // slot 55
+    virtual void Unk7F08470C() __asm__("fn_7F08470C"); // slot 56
+    virtual void Unk7F083758() __asm__("fn_7F083758"); // slot 57
+    virtual void Unk7F084714() __asm__("fn_7F084714"); // slot 58
+    virtual void Unk7F084718() __asm__("fn_7F084718"); // slot 59
+    virtual void Unk7F08471C() __asm__("fn_7F08471C"); // slot 60
+    virtual void Unk7F084724() __asm__("fn_7F084724"); // slot 61
+    virtual void Unk7F083804() __asm__("fn_7F083804"); // slot 62
+    virtual void Unk7F08390C() __asm__("fn_7F08390C"); // slot 63
+    virtual void Unk7F08394C() __asm__("fn_7F08394C"); // slot 64
+    virtual void Unk7F084790() __asm__("fn_7F084790"); // slot 65
+    virtual void Unk7F082B04() __asm__("fn_7F082B04"); // slot 66
+    virtual void Unk7F084794() __asm__("fn_7F084794"); // slot 67
+    virtual void Unk7F084798() __asm__("fn_7F084798"); // slot 68
+    virtual void Unk7F08479C() __asm__("fn_7F08479C"); // slot 69
+    virtual void Unk7F083A18() __asm__("fn_7F083A18"); // slot 70
+    virtual void Unk7F083B04() __asm__("fn_7F083B04"); // slot 71
+
+    TUINT8 m_aUnk1C[0xC];          // 0x1C
+    T2GenericSList::Node m_oRoot;  // 0x28: the list of components
+    TUINT8 m_aUnk2C[0x34];         // 0x2C
+    TVector4 m_vTranslation;       // 0x60
+    TUINT8 m_aUnk70[0x2C];         // 0x70
+    AMotorComponent *m_pMotor;     // 0x9C
+    TUINT8 m_aUnkA0[0x4];          // 0xA0
+    AAIMoveProbe *m_pMoveProbe;    // 0xA4
+    TUINT8 m_aUnkA8[0x28];         // 0xA8
+};
+
+#endif
