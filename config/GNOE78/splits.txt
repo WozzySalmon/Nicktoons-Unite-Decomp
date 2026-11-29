@@ -1879,10 +1879,12 @@ game/Unk7F172DD0.cpp:
 	.ctors      start:0x7F314DD4 end:0x7F314DD8
 	.dtors      start:0x7F3156B4 end:0x7F3156B8
 
-game/Unk7F174AB4.cpp:
+game/AProjectileVladFastAttackMissile.cpp:
 	.vmtext     start:0x7F174AB4 end:0x7F175460
 	.ctors      start:0x7F314DD8 end:0x7F314DDC
 	.dtors      start:0x7F3156B8 end:0x7F3156BC
+	.rodata     start:0x8008A868 end:0x8008A988
+	.bss        start:0x8012B660 end:0x8012B690
 
 game/AProjectileWaterBomb.cpp:
 	.vmtext     start:0x7F175460 end:0x7F175D88

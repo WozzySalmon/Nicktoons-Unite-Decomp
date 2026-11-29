@@ -15,6 +15,7 @@ public:
     void Unk7F1E1740() __asm__("fn_7F1E1740");
     void Unk7F1E18F0() __asm__("fn_7F1E18F0");
     void Unk7F1E187C() __asm__("fn_7F1E187C");
+    void Unk7F1E194C(const TVector4 &a_rVec, TFLOAT a_fUnk) __asm__("fn_7F1E194C");
 
     void *m_pUnk0;
     TUINT32 m_uiUnk4;

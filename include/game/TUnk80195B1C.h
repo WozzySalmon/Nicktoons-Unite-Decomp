@@ -16,7 +16,14 @@ struct TUnk80195B1CObject {
     TUINT8 m_aUnkC[0xC];   // 0x0C..0x17
     TFLOAT m_fUnk18;       // 0x18: AWalkerSchedule's slot 15 copies this
     TFLOAT m_fUnk1C;       // 0x1C: AWalkerSchedule's slot 15 copies this
-    TUINT8 m_aUnk20[0x44]; // 0x20..0x63
+    TUINT8 m_aUnk20[0x18]; // 0x20..0x37
+    TFLOAT m_fUnk38;       // 0x38: read by the Vlad fast-attack missile
+    TUINT8 m_aUnk3C[0x8];  // 0x3C..0x43
+    TFLOAT m_fUnk44;       // 0x44
+    TFLOAT m_fUnk48;       // 0x48
+    TFLOAT m_fUnk4C;       // 0x4C
+    TFLOAT m_fUnk50;       // 0x50
+    TUINT8 m_aUnk54[0x10]; // 0x54..0x63
     TFLOAT m_fUnk64;       // 0x64: the pulse grenade reads these three
     TFLOAT m_fUnk68;       // 0x68
     TFLOAT m_fUnk6C;       // 0x6C
