@@ -3,18 +3,27 @@
 
 #include "toshi/Defines.h"
 
-// Placeholder for the object whose pointer is at lbl_8019599C (its own unit
-// is still the original's code). Only the members other units read so far.
+class TUnk7F039648;
+
+// The object at TUnk8019599C::m_pUnk34. Only the members other units read
+// so far.
 class TUnk8019599CInner {
 public:
     TUINT8 m_aUnk00[0x68]; // 0x0
     TFLOAT m_fUnk68;       // 0x68
+    TUINT8 m_aUnk6C[0xD0]; // 0x6C
+    TFLOAT m_fUnk13C;      // 0x13C
 };
 
+// Placeholder for the object whose pointer is at lbl_8019599C (the TRB
+// symbol lbl_80053078 is resolved into it at start-up; its own unit is
+// still the original's code). Only the members other units read so far.
 class TUnk8019599C {
 public:
     TUINT8 m_aUnk00[0x34];       // 0x0
     TUnk8019599CInner *m_pUnk34; // 0x34
+    TUINT8 m_aUnk38[0x14];       // 0x38
+    TUnk7F039648 *m_pUnk4C;      // 0x4C: its eight floats at 0..0x1C are set by another unit
 
     static TUnk8019599C *ms_pSingleton __asm__("lbl_8019599C");
 };

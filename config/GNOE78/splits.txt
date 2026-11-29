@@ -1824,10 +1824,12 @@ game/AWeaponGhostCutlass.cpp:
 	.rodata     start:0x8008D688 end:0x8008D730
 	.bss        start:0x8012BD78 end:0x8012BDB4
 
-game/Unk7F193344.cpp:
+game/AWeaponGhostFist.cpp:
 	.vmtext     start:0x7F193344 end:0x7F193C9C
 	.ctors      start:0x7F314E68 end:0x7F314E6C
 	.dtors      start:0x7F315748 end:0x7F31574C
+	.rodata     start:0x8008D730 end:0x8008D818
+	.bss        start:0x8012BDB4 end:0x8012BDE4
 
 game/AWeaponGhostMace.cpp:
 	.vmtext     start:0x7F193C9C end:0x7F193E84

@@ -162,7 +162,10 @@ public:
 class TUnk7F039648 { // 0x38 bytes, at AApplication+0x4C; vtable at 0x34
 public:
     TUnk7F039648() __asm__("fn_7F039648");
-    TINT m_unk00[0x34 / 4];
+    // AWeaponGhostFist reads the first eight words as floats.
+    TFLOAT m_fUnk00, m_fUnk04, m_fUnk08, m_fUnk0C;
+    TFLOAT m_fUnk10, m_fUnk14, m_fUnk18, m_fUnk1C;
+    TINT m_unk20[(0x34 - 0x20) / 4];
     virtual ~TUnk7F039648();
 };
 class TUnk7F02132C { // 0x20 bytes, at AApplication+0x50

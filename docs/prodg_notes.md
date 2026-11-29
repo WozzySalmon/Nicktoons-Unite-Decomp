@@ -2189,3 +2189,46 @@ overlay set through `fn_7F011158`). Found:
   TPString8 keys. That gives fn_7F0242D8's default-construct-then-assign
   order, and toshi/TPString8.cpp (linked, T2Pair<const TCHAR *, ...>)
   still builds to the original bytes.
+- `game/AWeaponGhostFist.cpp` (was `game/Unk7F193344.cpp`) has its real source
+  but stays NonMatching: `fn_7F193680` still differs in 31 instructions
+  (319 vs 319); every other function and all of `.rodata`/`.bss` match. The
+  build still prints both OKs and `check_link.py` reports 0 missing names.
+
+  AWeaponGhostFist is a 0x60-byte AWeapon (its C++ parent is AWeapon: the
+  constructor calls AWeapon's and its vtable has AWeapon's twelve entries
+  plus one), but its `TClass` parent is TObject. It keeps two 0x10-byte
+  helper objects (`TUnk7F1E52B8`) at +0x10/+0x20, a fuse at +0x30/+0x34,
+  a hit vector at +0x40 and three ints at +0x50..+0x58. The extra virtual
+  slot creates a hit through `TUnk80195C20::Unk7F16D5C4`, asks the entity's
+  part at +0x9C for a damage value (vtable offset 0x5C, no argument, returns
+  a float), then applies four sets of particle colour/scale parameters to
+  the returned `TUnk7F16D7CC`. No Toshi decomp has this class, so its own
+  names are address names; the calls use the `Unk...` declarations already
+  in `AWeapon.h`, `AWeaponFlareGunImpl.h`, `TUnk80195C40.h` and
+  `TUnk80195C20.h`, never `fn_...` names.
+
+  Matching notes:
+  - Calling the base constructor as a statement (`AWeapon::AWeapon();`)
+    builds a temporary in GCC 2.95 (an extra constructor and destructor
+    call). It must be a base-class initialiser.
+  - An inline destructor must not call its base destructor explicitly: GCC
+    then emits a second base destructor call with the in-charge flag 2.
+  - The two stores in the constructor come out in the original's order only
+    when the source writes `m_iUnk34` before `m_iUnk54`.
+  - `TUnk7F1E52B8`'s `fn_7F1E52B8` is a real constructor and `fn_7F1E52F8`
+    is its destructor (it frees when bit 0 of the in-charge flag is set).
+    The helper objects are constructed and destroyed implicitly in
+    declaration order; the destructor's original symbol was renamed to
+    `_._12TUnk7F1E52B8` so the implicit calls verify.
+  - The first angle/state dispatch is an `if`/`else if` chain with an
+    explicit empty `else return;`, not a `switch`: that is what lets GCC keep
+    the two float results in f1/f2 instead of saving f29/f30/f31. The second
+    dispatch is a `switch` with a `break` in every arm, so GCC cross-jumps
+    the common tail as the original does.
+  - The remaining difference is the 16-byte copy of the hit vector before
+    `Unk7F16D5C4`: the original writes it into the outgoing argument slot at
+    r1+8 with four `lwz`/`stw` pairs (the same stack slot the colour vector
+    reuses later), while the closest source keeps the copy in a named local
+    at r1+0x18 and uses address registers. Giving TVector4 a user copy
+    constructor makes GCC copy with `lfs`/`stfs` instead, and passing it by
+    value without one makes no copy at all.
