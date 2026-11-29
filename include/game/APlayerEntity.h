@@ -24,6 +24,7 @@ public:
     void Unk7F01D494() __asm__("fn_7F01D494");
     // Called by APlayerInputComponent when a controller event stops its repeats.
     void Unk7F09C8C8() __asm__("fn_7F09C8C8");
+    void Unk7F0A5668(TINT a_iUnk) __asm__("fn_7F0A5668");
     // Both clear the player's teleport/harvest state (fn_7F0A33DC,
     // fn_7F0A5E1C), called by APropPlayerTeleport.
     void Unk7F0A33DC() __asm__("fn_7F0A33DC");

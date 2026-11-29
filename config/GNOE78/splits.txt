@@ -2531,10 +2531,12 @@ game/Unk7F1EB0BC.cpp:
 	.ctors      start:0x7F314F9C end:0x7F314FA0
 	.dtors      start:0x7F315850 end:0x7F315854
 
-game/Unk7F1EC14C.cpp:
+game/AShield.cpp:
 	.vmtext     start:0x7F1EC14C end:0x7F1ED53C
 	.ctors      start:0x7F314FA0 end:0x7F314FA4
 	.dtors      start:0x7F315854 end:0x7F315858
+	.rodata     start:0x8009CBF8 end:0x8009CF80
+	.bss        start:0x8012D064 end:0x8012D094
 
 game/Unk7F1ED53C.cpp:
 	.vmtext     start:0x7F1ED53C end:0x7F1EE4F8

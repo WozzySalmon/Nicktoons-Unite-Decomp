@@ -7364,3 +7364,37 @@ UNVERIFIED as expected, and two functions differ:
   !! stw r0,5316(r1)                                    stw r0, 0x14a4(r1)
      mr r31,r3                                          mr r31, r3
   ```
+`game/AShield.cpp` (was `game/Unk7F1EC14C.cpp`) is linked as NonMatching:
+18 of 27 functions verify, 2 are UNVERIFIED only because their names are
+local (`_GLOBAL_.I`/`.D`), and 7 still differ. The class is the 0x180-byte
+base of the shields: it owns the collision filter, a named animation, up to
+three impact effects at 0x150, a counted glow model at 0x168 and a sound
+handle; its slot 33 applies a hit to the owner and scales damage for players.
+
+- The original calls slot 77 of the owner with a `TVector4` written through
+  r4 (a by-value return). `ADoomsdayTrooper.h` declares that shared slot with
+  no arguments, so changing `ANTWorldEntityAnimated.h`'s declaration to take
+  a vector made a new virtual slot and shifted the vtables of every derived
+  unit. The shared declaration was kept; this function cannot match without
+  changing the shared slot.
+- Slot 3 of `TUnk7F1ED53C` (`fn_7F1EDCD8`) is called from slot 11 with f1,
+  but `TUnk7F1F34B4.h` declares it with no arguments; slot 4
+  (`fn_7F1ED944`) does take a float. The unit calls slot 4, leaving two
+  differing instructions in slot 11.
+- Slot 83 takes the hit position and direction (`main`'s `AShield.h` has
+  that declaration); the base ignores them but its slot-33 caller passes both.
+  Calling the owner's inherited `GetClass()` on the typed `m_pUnk160`
+  member removes the null check that a reference cast to its `TObject` base
+  generated.
+- Current main's `TRef` destructor (`*this = TNULL`) makes the counted-model
+  release blocks in the constructor and destructor match; what remains there
+  is register allocation and field-store order.
+- The constructor, destructor, `Unk7F1EC8E0`, slot 33 and slot 14 still
+  differ in register allocation and in the order of the loop counters;
+  slot 14's loop uses `addic.` where the original uses `subic.`.
+- The file includes `TTextureFactory.h` so that the unused inline HAL-name
+  strings and TRenderName's message land in this unit's `.rodata` range
+  before the vtables, as in the original.
+- The static initialiser's compiled name is
+  `_GLOBAL_.I.GetClass__C7AShield`, the same as the original: the class
+  registration macro is the first global definition in the file.
