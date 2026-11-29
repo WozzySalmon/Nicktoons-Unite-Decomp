@@ -1,8 +1,74 @@
 #ifndef TOSHI_TGUITEXTURESECTION_H
 #define TOSHI_TGUITEXTURESECTION_H
 
-// The class is registered in game/Unk7F26D354.cpp, which has no header yet.
-// The display context only passes pointers to it to drawing functions.
-class TGUITextureSection;
+#include "toshi/TNodeList.h"
+#include "toshi/TPString8.h"
+#include "toshi/TObject.h"
+
+// A named rectangle of a GUI texture ("[texturesections]" blocks), as in
+// OpenBarnyard (TGUI/TGUITextureSection.h): a texture ID, a pooled name,
+// position and size, a rotation and wrap/mirror flags. 0x24 bytes: the
+// TNodeList node sits at 0x4, after TObject's vtable pointer. The code is in
+// src/toshi/TGUITextureSection.cpp.
+class TGUITextureSection : public TObject, public TNodeList<TGUITextureSection>::TNode {
+    TDECLARE_CLASS();
+
+public:
+    TGUITextureSection();
+    TGUITextureSection(TINT16 a_iTexture, const TPString8 &a_rcName, TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight,
+                       TINT a_iRotation, TBOOL a_bWrap, TBOOL a_bMirrorX, TBOOL a_bMirrorY) __asm__("fn_7F26D43C");
+    TGUITextureSection(const TGUITextureSection &a_rcOther) __asm__("fn_7F26D508");
+    virtual ~TGUITextureSection();
+
+    virtual TGUITextureSection *Clone() const __asm__("fn_7F26D5E0");
+    // The float version comes first in this game's vtable, as OpenBarnyard
+    // notes (the int version ignores its frame argument too).
+    virtual void GetBBox(TUINT16 &a_rX, TUINT16 &a_rY, TUINT16 &a_rWidth, TUINT16 &a_rHeight, TFLOAT a_fTime) const __asm__("fn_7F26D874");
+    virtual void GetBBox(TUINT16 &a_rX, TUINT16 &a_rY, TUINT16 &a_rWidth, TUINT16 &a_rHeight, TINT a_iFrame) const __asm__("fn_7F26D898");
+    virtual void SetBBox(TUINT16 a_uiX, TUINT16 a_uiY, TUINT16 a_uiWidth, TUINT16 a_uiHeight, TINT a_iFrame) __asm__("fn_7F26D8BC");
+
+    void Set(TINT16 a_iTexture, const TPString8 &a_rcName, TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight,
+             TINT a_iRotation, TBOOL a_bWrap, TBOOL a_bMirrorX, TBOOL a_bMirrorY) __asm__("fn_7F26D710");
+    void Assign(const TGUITextureSection &a_rcOther) __asm__("fn_7F26D624");
+
+protected:
+    TINT16 m_iTexture; // 0x10, -1 if not set
+    TPString8 m_strName; // 0x14
+    TUINT16 m_uiX; // 0x18
+    TUINT16 m_uiY; // 0x1A
+    TUINT16 m_uiWidth; // 0x1C
+    TUINT16 m_uiHeight; // 0x1E
+
+    TUINT32 m_uiRotation : 2; // 0x20
+    TUINT32 m_bWrap : 1;
+    TUINT32 m_bMirrorX : 1;
+    TUINT32 m_bMirrorY : 1;
+};
+
+// Inline in the original: the linker kept their out-of-line copies because
+// they are virtual (they are after the static initialiser in the unit).
+inline void TGUITextureSection::GetBBox(TUINT16 &a_rX, TUINT16 &a_rY, TUINT16 &a_rWidth, TUINT16 &a_rHeight, TFLOAT) const
+{
+    a_rX = m_uiX;
+    a_rY = m_uiY;
+    a_rWidth = m_uiWidth;
+    a_rHeight = m_uiHeight;
+}
+
+inline void TGUITextureSection::GetBBox(TUINT16 &a_rX, TUINT16 &a_rY, TUINT16 &a_rWidth, TUINT16 &a_rHeight, TINT) const
+{
+    a_rX = m_uiX;
+    a_rY = m_uiY;
+    a_rWidth = m_uiWidth;
+    a_rHeight = m_uiHeight;
+}
+
+inline void TGUITextureSection::SetBBox(TUINT16 a_uiX, TUINT16 a_uiY, TUINT16 a_uiWidth, TUINT16 a_uiHeight, TINT)
+{
+    m_uiX = a_uiX;
+    m_uiY = a_uiY;
+    m_uiWidth = a_uiWidth;
+    m_uiHeight = a_uiHeight;
+}
 
 #endif

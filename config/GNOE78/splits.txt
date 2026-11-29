@@ -2606,10 +2606,12 @@ toshi/TGUITextureFactory.cpp:
 	.rodata     start:0x800AB6D0 end:0x800AB768
 	.bss        start:0x8012E1E4 end:0x8012E214
 
-game/Unk7F26D354.cpp:
+toshi/TGUITextureSection.cpp:
 	.vmtext     start:0x7F26D354 end:0x7F26D928
 	.ctors      start:0x7F3150F0 end:0x7F3150F4
 	.dtors      start:0x7F31599C end:0x7F3159A0
+	.rodata     start:0x800AB768 end:0x800AB7D8
+	.bss        start:0x8012E214 end:0x8012E244
 
 game/Unk7F26D928.cpp:
 	.vmtext     start:0x7F26D928 end:0x7F276650
