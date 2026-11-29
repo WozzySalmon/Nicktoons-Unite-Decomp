@@ -3583,3 +3583,24 @@ overlay set through `fn_7F011158`). Found:
   `Unk7F1B7F64__15AJimmyBehaviourPfT1`), and link.json records all five.
   The two `_GLOBAL_.I/.D` functions stay UNVERIFIED in fncmp because they
   call the unit-local static initialiser, which has no global name.
+- `game/APropDoorTrigger.cpp` (was `game/Unk7F140E5C.cpp`) is linked. A door
+  trigger (0x1b0 bytes, alignment 16) that adds a "Delay" float, a countdown,
+  a "PermanentTrigger" pooled-string flag and a delay-counter state to
+  APropDoor. Its overrides are the destructor, slot 11 (counts the delay down
+  and closes the door at zero), slot 34 (reads the two properties) and slot 43
+  (sets the flag when the triggering entity's name at 0xB4 matches).
+- `include/game/TUnk7F069E78.h`: fn_7F069C10 reads a float property,
+  fn_7F069F8C reads a pooled-string property (both take a C-string name).
+  `include/game/ANTWorldEntity.h` has a TPString8 at 0xB4 (read by slot 43),
+  and `include/game/APropDoor.h` has the trigger's two state ints at 0x170
+  and 0x174.
+- Matching details: the three constructor assignments must be in an
+  initialiser list (body assignments change the store order); slot 11 needs
+  `if (!(m_fUnk1A4 > 0.0f))` rather than `<=`, which emits `cror`/`bns`
+  instead of the original's `bgt`; slot 43 needs a default-constructed
+  TPString8 assigned in an inner block (the default store, `cmpw` and refcount
+  increment, then the destructor before the result is tested), and both
+  operands use `GetString8()` rather than the implicit TString8 conversion.
+- `.rodata` is 0x8007B628-0x8007B9A0: "bad_alloc", TRenderName.h's "[ERROR]"
+  string, "Delay", "PermanentTrigger", two 0.0f constants (one per function),
+  then the three vtables and the class name.

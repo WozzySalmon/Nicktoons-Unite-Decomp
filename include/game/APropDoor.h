@@ -27,7 +27,9 @@ public:
     void Unk7F13F9B4() __asm__("fn_7F13F9B4");
     void Unk7F13FA20() __asm__("fn_7F13FA20");
 
-    TUINT8 m_aUnk170[0x1A0 - 0x170]; // 0x170..0x19F
+    TINT m_iUnk170;                         // 0x170: the trigger's state in APropDoorTrigger
+    TINT m_iUnk174;                         // 0x174
+    TUINT8 m_aUnk178[0x1A0 - 0x178];        // 0x178..0x19F
 };
 
 #endif

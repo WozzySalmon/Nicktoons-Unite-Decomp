@@ -4,12 +4,12 @@
 #include "toshi/T2SList.h"
 #include "toshi/TObject.h"
 #include "toshi/TString8.h"
+#include "toshi/TPString8.h"
 #include "toshi/TVector4.h"
 #include "toshi/TMatrix44.h"
 
 class AAIMoveProbe;
 class AMotorComponent;
-class TPString8;
 
 // ANTWorldEntity's first base: 0x14 bytes of data, then its vtable pointer
 // at 0x14 (GCC puts it after the data of the class that introduces virtual
@@ -149,7 +149,10 @@ public:
     AMotorComponent *m_pMotor;     // 0x9C
     TUINT8 m_aUnkA0[0x4];          // 0xA0
     AAIMoveProbe *m_pMoveProbe;    // 0xA4
-    TUINT8 m_aUnkA8[0x10];         // 0xA8
+    TUINT8 m_aUnkA8[0xC];          // 0xA8..0xB3
+    // APropDoorTrigger's slot 43 copies this pooled string and compares it
+    // with the door's "PermanentTrigger" property.
+    TPString8 m_strUnkB4;          // 0xB4
     TUINT8 m_ucUnkB8;               // 0xB8: bit 6 is set/cleared by AGiantClamSchedule
     TUINT8 m_aUnkB9[0x13];          // 0xB9
     void *m_pUnkCC;                 // 0xCC: AEnemyBoss clears it when it dies

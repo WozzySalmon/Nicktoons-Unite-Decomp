@@ -5,6 +5,8 @@
 #include "toshi/TPString8.h"
 #include "toshi/TVector4.h"
 
+class TPString8;
+
 // The property list passed to the world entities' slot 34 (Unk7F0828CC).
 // Its float getter takes the property name as a plain C string (fn_7F069C10
 // compares it case-insensitively), so it is not PProperties.
@@ -25,6 +27,7 @@ public:
     void Unk7F069EB8(TVector4 &a_rValue, const char *a_pName) const __asm__("fn_7F069EB8");
     // Finds a property by name; entries are 0x14 bytes each.
     class TUnk7F0699C0 *Unk7F0699C0(const char *a_pName) const __asm__("fn_7F0699C0");
+    TBOOL Unk7F069F8C(TPString8 &a_rString, const char *a_pName) const __asm__("fn_7F069F8C");
 };
 
 // One entry returned by TUnk7F069E78::Unk7F0699C0. Type 7 holds an array of
