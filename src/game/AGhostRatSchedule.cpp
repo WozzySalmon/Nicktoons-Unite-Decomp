@@ -99,7 +99,7 @@ TBOOL AGhostRatSchedule::Unk7F1C0EC0(TINT a_iUnk)
     return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
 }
 
-void AGhostRatSchedule::Unk7F1C0358(TINT a_iUnk)
+void AGhostRatSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     TFLOAT fDeltaTime = g_pUnk80195B40->m_fUnk14;
     switch (a_iUnk) {
@@ -119,7 +119,7 @@ void AGhostRatSchedule::Unk7F1C0358(TINT a_iUnk)
     }
     case 0x0F: {
         if (m_pUnk18->Unk7F0E8424() != 0.0f) {
-            AEnemySchedule::Unk7F1C0358(a_iUnk);
+            AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
             return;
         }
         TFLOAT fTime = m_fUnk58 - fDeltaTime;
@@ -134,7 +134,7 @@ void AGhostRatSchedule::Unk7F1C0358(TINT a_iUnk)
         Unk7F1C0C58(a_iUnk, TFALSE);
         return;
     default:
-        AEnemySchedule::Unk7F1C0358(a_iUnk);
+        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
         return;
     }
 }

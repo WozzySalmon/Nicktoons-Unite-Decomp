@@ -31,9 +31,7 @@ public:
     virtual void Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk) __asm__("fn_7F0C6F68"); // slot 14
     virtual void Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk) __asm__("fn_7F0C70A8"); // slot 15
     virtual TBOOL Unk7F1C0EC0(TINT a_iUnk) __asm__("fn_7F0C5A00"); // slot 16
-    virtual void Unk7F1C0358(TINT a_iUnk) __asm__("fn_7F0C660C"); // slot 17
-    // The slot-17 body itself, called directly with the delta time in f1.
-    void Unk7F0C660C(TINT a_iUnk, TFLOAT a_fDeltaTime) __asm__("fn_7F0C660C");
+    virtual void Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime) __asm__("fn_7F0C660C"); // slot 17
     // The slot-14 implementation itself, called directly by derived schedules.
     void Unk7F0C6F68(TINT a_iUnk) __asm__("fn_7F0C6F68");
 

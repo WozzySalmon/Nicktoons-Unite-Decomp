@@ -140,7 +140,7 @@ TBOOL AVladSchedule::Unk7F1C0EC0(TINT a_iUnk)
     }
 }
 
-void AVladSchedule::Unk7F1C0358(TINT a_iUnk)
+void AVladSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     TFLOAT fDelta = 0.0f;
     switch (a_iUnk) {
@@ -161,7 +161,7 @@ void AVladSchedule::Unk7F1C0358(TINT a_iUnk)
         } else if (Unk7F0C7660() != 0) {
             Unk7F1C0C58(9, 0);
         } else {
-            AEnemySchedule::Unk7F1C0358(a_iUnk);
+            AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
         }
         break;
     case 0x10:

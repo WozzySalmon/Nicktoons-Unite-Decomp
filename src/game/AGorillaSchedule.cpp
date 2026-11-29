@@ -49,7 +49,7 @@ TBOOL AGorillaSchedule::Unk7F1C0EC0(TINT a_iUnk)
     }
 }
 
-void AGorillaSchedule::Unk7F1C0358(TINT a_iUnk)
+void AGorillaSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     if (a_iUnk == 9 || a_iUnk == 0x99) {
         if (Unk7F1A9AEC()) {
@@ -57,7 +57,7 @@ void AGorillaSchedule::Unk7F1C0358(TINT a_iUnk)
             return;
         }
     } else {
-        AAISchedule::Unk7F1C0358(a_iUnk);
+        AAISchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
     }
 }
 

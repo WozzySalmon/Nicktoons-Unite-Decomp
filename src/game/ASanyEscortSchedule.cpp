@@ -88,7 +88,7 @@ TBOOL ASanyEscortSchedule::Unk7F1C0EC0(TINT a_iUnk)
     }
 }
 
-void ASanyEscortSchedule::Unk7F1C0358(TINT a_iUnk)
+void ASanyEscortSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     AAIBehaviour *pUnk20 = m_pUnk20;
     AFriendEntity *pFriend = 0;
@@ -117,7 +117,7 @@ void ASanyEscortSchedule::Unk7F1C0358(TINT a_iUnk)
                 break;
             }
         }
-        AAISchedule::Unk7F1C0358(4);
+        AAISchedule::Unk7F1C0358(4, a_fDeltaTime);
         break;
     }
     case 0xF: {
@@ -131,13 +131,13 @@ void ASanyEscortSchedule::Unk7F1C0358(TINT a_iUnk)
                 break;
             }
         } else {
-            AAISchedule::Unk7F1C0358(0xF);
+            AAISchedule::Unk7F1C0358(0xF, a_fDeltaTime);
             break;
         }
         break;
     }
     default:
-        AAISchedule::Unk7F1C0358(a_iUnk);
+        AAISchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
         break;
     }
 }

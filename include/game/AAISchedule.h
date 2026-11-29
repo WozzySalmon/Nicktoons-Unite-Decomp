@@ -38,7 +38,7 @@ public:
     virtual void Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk) __asm__("fn_7F1C0B78"); // slot 14
     virtual void Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk) __asm__("fn_7F1C0C58"); // slot 15: AGiantClamSchedule passes (id, 0)
     virtual TBOOL Unk7F1C0EC0(TINT a_iUnk) __asm__("fn_7F1C0EC0"); // slot 16: AJimmySchedule passes 0x12
-    virtual void Unk7F1C0358(TINT a_iUnk) __asm__("fn_7F1C0358"); // slot 17
+    virtual void Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime) __asm__("fn_7F1C0358"); // slot 17
 
     // Registers the schedules allowed to interrupt a_eSchedule; the game's
     // derived schedules use it for the custom interrupts in their

@@ -87,7 +87,7 @@ TINT AGhostPirateSchedule::Unk7F1C0EC0(TINT a_iUnk)
     }
 }
 
-void AGhostPirateSchedule::Unk7F0DEE18(TINT a_iUnk, TFLOAT a_fUnk)
+void AGhostPirateSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     TINT iUnk = a_iUnk;
     switch (iUnk) {
@@ -96,7 +96,7 @@ void AGhostPirateSchedule::Unk7F0DEE18(TINT a_iUnk, TFLOAT a_fUnk)
             Unk7F1C0C58(0x57, 0);
             break;
         }
-        m_fUnk44 -= a_fUnk;
+        m_fUnk44 -= a_fDeltaTime;
         if (m_fUnk44 > -1.0f) {
             m_fUnk44 = Unk7F0C7624();
             TUINT8 aUnk[16];
@@ -108,7 +108,7 @@ void AGhostPirateSchedule::Unk7F0DEE18(TINT a_iUnk, TFLOAT a_fUnk)
         }
         static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F0C3568();
         if (static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F1B9350(0xF) == 0)
-            Unk7F1C1A70(a_fUnk);
+            Unk7F1C1A70(a_fDeltaTime);
         break;
     }
     case 0x56:
@@ -117,7 +117,7 @@ void AGhostPirateSchedule::Unk7F0DEE18(TINT a_iUnk, TFLOAT a_fUnk)
             Unk7F1C0C58(iUnk, 0);
         break;
     default:
-        AGhostSchedule::Unk7F1C0358(iUnk);
+        AGhostSchedule::Unk7F1C0358(iUnk, a_fDeltaTime);
         break;
     }
 }

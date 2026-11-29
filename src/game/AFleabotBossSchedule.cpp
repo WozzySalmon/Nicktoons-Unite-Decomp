@@ -141,7 +141,7 @@ TBOOL AFleabotBossSchedule::Unk7F1C0EC0(TINT a_iUnk)
     }
 }
 
-void AFleabotBossSchedule::Unk7F1C0358(TINT a_iUnk)
+void AFleabotBossSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     AFleabotBossSchedule *pThis = this;
     switch (a_iUnk) {
@@ -166,7 +166,7 @@ void AFleabotBossSchedule::Unk7F1C0358(TINT a_iUnk)
             pThis->Unk7F1C0C58(a_iUnk, 0);
         return;
     default:
-        AEnemySchedule::Unk7F1C0358(a_iUnk);
+        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
     }
 }
 

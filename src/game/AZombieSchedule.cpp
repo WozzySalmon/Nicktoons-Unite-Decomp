@@ -125,7 +125,7 @@ TBOOL AZombieSchedule::Unk7F1C0EC0(TINT a_iUnk)
     }
 }
 
-void AZombieSchedule::Unk7F1C0358(TINT a_iUnk)
+void AZombieSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0xF:
@@ -155,7 +155,7 @@ void AZombieSchedule::Unk7F1C0358(TINT a_iUnk)
             Unk7F1A7EB0(0x26);
         return;
     default:
-        AAISchedule::Unk7F1C0358(a_iUnk);
+        AAISchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
     }
 }
 

@@ -81,7 +81,7 @@ TBOOL APopperSchedule::Unk7F1C0EC0(TINT a_iUnk)
     }
 }
 
-void APopperSchedule::Unk7F105E08(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void APopperSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0x10:
@@ -102,7 +102,7 @@ void APopperSchedule::Unk7F105E08(TINT a_iUnk, TFLOAT a_fDeltaTime)
                 Unk7F1C0C58(m_pUnk18->m_pUnk4 != TNULL ? (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_iUnk0 : -1, 0);
             }
         } else {
-            AEnemySchedule::Unk7F0C660C(a_iUnk, a_fDeltaTime);
+            AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
         }
         return;
     }
@@ -110,7 +110,7 @@ void APopperSchedule::Unk7F105E08(TINT a_iUnk, TFLOAT a_fDeltaTime)
         Unk7F1C0C58(0x29, 0);
         return;
     default:
-        AEnemySchedule::Unk7F0C660C(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
         return;
     }
 }

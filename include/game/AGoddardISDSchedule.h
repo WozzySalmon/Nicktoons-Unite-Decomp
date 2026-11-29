@@ -21,7 +21,7 @@ public:
     virtual void Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk); // slot 14
     virtual void Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk); // slot 15
     virtual TBOOL Unk7F1C0EC0(TINT a_iUnk); // slot 16
-    virtual void Unk7F1C0358(TINT a_iUnk); // slot 17
+    virtual void Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
     virtual TFLOAT Unk7F0C7600(); // slot 19
 
     // fn_7F1C17FC adds the table of task ids to the schedule's 0x18 object.

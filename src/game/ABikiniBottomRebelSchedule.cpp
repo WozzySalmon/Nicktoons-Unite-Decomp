@@ -46,7 +46,7 @@ TBOOL ABikiniBottomRebelSchedule::Unk7F1C0EC0(TINT a_iUnk)
     return AAISchedule::Unk7F1C0EC0(a_iUnk);
 }
 
-void ABikiniBottomRebelSchedule::Unk7F1C0358(TINT a_iUnk)
+void ABikiniBottomRebelSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     if (a_iUnk == 0x93) {
         TFLOAT fUnk = (m_pUnk18->m_pUnk4 != TNULL) ? (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_fUnk4 : 0.0f;
@@ -60,7 +60,7 @@ void ABikiniBottomRebelSchedule::Unk7F1C0358(TINT a_iUnk)
         Unk7F1C0C58(a_iUnk, 0);
         return;
     }
-    AAISchedule::Unk7F1C0358(a_iUnk);
+    AAISchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
 }
 
 void *ABikiniBottomRebelSchedule::Unk7F1C1D6C(TINT a_iUnk)

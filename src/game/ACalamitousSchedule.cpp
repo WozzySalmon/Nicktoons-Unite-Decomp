@@ -119,7 +119,7 @@ TBOOL ACalamitousSchedule::Unk7F1C0EC0(TINT a_iUnk)
     return TTRUE;
 }
 
-void ACalamitousSchedule::Unk7F1C0358(TINT a_iUnk)
+void ACalamitousSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0xAB:
@@ -166,7 +166,7 @@ void ACalamitousSchedule::Unk7F1C0358(TINT a_iUnk)
             Unk7F1C0C58(0xB1, 0);
         return;
     default:
-        AEnemySchedule::Unk7F1C0358(a_iUnk);
+        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
         return;
     }
 }

@@ -107,7 +107,7 @@ TBOOL APhaseSoldierSchedule::Unk7F1C0EC0(TINT a_iUnk)
     }
 }
 
-void APhaseSoldierSchedule::Unk7F1C0358(TINT a_iUnk)
+void APhaseSoldierSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0x66:
@@ -135,7 +135,7 @@ void APhaseSoldierSchedule::Unk7F1C0358(TINT a_iUnk)
         Unk7F1C0C58(a_iUnk, 0);
         return;
     default:
-        AEnemySchedule::Unk7F1C0358(a_iUnk);
+        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
         return;
     }
 }

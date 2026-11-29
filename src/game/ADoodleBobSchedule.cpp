@@ -42,7 +42,7 @@ TBOOL ADoodleBobSchedule::Unk7F1C0EC0(TINT a_iUnk)
     }
 }
 
-void ADoodleBobSchedule::Unk7F1C0358(TINT a_iUnk)
+void ADoodleBobSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     if (a_iUnk == 0x94) {
         TFLOAT f = m_pUnk18->Unk7F0E8424();
@@ -55,7 +55,7 @@ void ADoodleBobSchedule::Unk7F1C0358(TINT a_iUnk)
                 Unk7F1C0C58(a_iUnk, 0);
         }
     } else {
-        AAISchedule::Unk7F1C0358(a_iUnk);
+        AAISchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
     }
 }
 

@@ -177,7 +177,7 @@ TBOOL AWalkerSchedule::Unk7F1C0EC0(TINT a_iUnk)
     return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
 }
 
-void AWalkerSchedule::Unk7F1C0358(TINT a_iUnk)
+void AWalkerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 9:
@@ -208,7 +208,7 @@ void AWalkerSchedule::Unk7F1C0358(TINT a_iUnk)
     case 0x84:
         break;
     default:
-        AEnemySchedule::Unk7F1C0358(a_iUnk);
+        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
         return;
     }
     if (Unk7F0C7660())

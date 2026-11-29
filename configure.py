@@ -574,7 +574,7 @@ config.libs = [
             Object(NonMatching, "game/AHardDeathZone.cpp"),
             Object(NonMatching, "game/AJellyFishSchedule.cpp"),
             Object(NonMatching, "game/APickupLife.cpp"),
-            Object(NonMatching, "game/APopperSchedule.cpp"),
+            Object(Matching, "game/APopperSchedule.cpp"),
             Object(NonMatching, "game/AProjectileAirBlastVortex.cpp"),
             Object(NonMatching, "game/ACrystal.cpp"),
             Object(Matching, "game/APropTriggerSS.cpp"),

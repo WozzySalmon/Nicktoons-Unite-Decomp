@@ -52,8 +52,7 @@ public:
     virtual void Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk); // slot 14
     virtual void Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk); // slot 15
     virtual TINT Unk7F1C0EC0(TINT a_iUnk); // slot 16
-    virtual void Unk7F1C0358(TINT a_iUnk);
-    void Unk7F0DEE18(TINT a_iUnk, TFLOAT a_fUnk); // slot 17
+    virtual void Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
     virtual TFLOAT Unk19(); // slot 19
     virtual TFLOAT Unk25(); // slot 25
     virtual TFLOAT Unk26(); // slot 26

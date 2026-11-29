@@ -16,7 +16,7 @@ public:
     virtual void *Unk7F1C1D6C(TINT a_iUnk); // slot 11
     virtual void Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk); // slot 14
     virtual TBOOL Unk7F1C0EC0(TINT a_iUnk); // slot 16
-    virtual void Unk7F1C0358(TINT a_iUnk); // slot 17
+    virtual void Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
     // The original's slot-17 code also reads a delta time in f1, which the
     // shared declaration does not have; its body is kept under its address.
     void Unk7F0CCB68(TINT a_iUnk, TFLOAT a_fUnk);

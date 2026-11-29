@@ -66,7 +66,7 @@ TBOOL AGoddardISDSchedule::Unk7F1C0EC0(TINT a_iUnk)
     }
 }
 
-void AGoddardISDSchedule::Unk7F1C0358(TINT a_iUnk)
+void AGoddardISDSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0x10:
@@ -82,7 +82,7 @@ void AGoddardISDSchedule::Unk7F1C0358(TINT a_iUnk)
             Unk7F1C0C58(0x72, 0);
         return;
     default:
-        AEnemySchedule::Unk7F1C0358(a_iUnk);
+        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
     }
 }
 

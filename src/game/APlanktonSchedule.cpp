@@ -94,7 +94,7 @@ TBOOL APlanktonSchedule::Unk7F1C0EC0(TINT a_iUnk)
     return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
 }
 
-void APlanktonSchedule::Unk7F1C0358(TINT a_iUnk)
+void APlanktonSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() == 1)
         return;
@@ -102,7 +102,7 @@ void APlanktonSchedule::Unk7F1C0358(TINT a_iUnk)
     case 0x1F: {
         AEnemyBehaviour *pBehaviour = (AEnemyBehaviour *)Unk7F0C59F8();
         pBehaviour->Unk7F0C15AC(0);
-        AEnemySchedule::Unk7F1C0358(a_iUnk);
+        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
         break;
     }
     case 0x26: {
@@ -141,7 +141,7 @@ void APlanktonSchedule::Unk7F1C0358(TINT a_iUnk)
         Unk7F1C0C58(a_iUnk, 0);
         break;
     default:
-        AEnemySchedule::Unk7F1C0358(a_iUnk);
+        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
     }
 }
 

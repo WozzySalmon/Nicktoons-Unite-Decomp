@@ -66,7 +66,7 @@ TBOOL AJellyFishHarvesterSchedule::Unk7F1C0EC0(TINT a_iUnk)
     }
 }
 
-void AJellyFishHarvesterSchedule::Unk7F1C0358(TINT a_iUnk)
+void AJellyFishHarvesterSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0x61:
@@ -80,7 +80,7 @@ void AJellyFishHarvesterSchedule::Unk7F1C0358(TINT a_iUnk)
         return;
     }
     default:
-        AEnemySchedule::Unk7F1C0358(a_iUnk);
+        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
     }
 }
 

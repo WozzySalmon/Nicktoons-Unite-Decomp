@@ -140,7 +140,7 @@ TBOOL AJellyFishSchedule::Unk7F1C0EC0(TINT a_iUnk)
     }
 }
 
-void AJellyFishSchedule::Unk7F1C0358(TINT a_iUnk)
+void AJellyFishSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     AJellyFish *pOwner = (AJellyFish *)m_pUnk0C;
     TUnk7F1C2810 *pUnk = (TUnk7F1C2810 *)pOwner;
@@ -178,7 +178,7 @@ void AJellyFishSchedule::Unk7F1C0358(TINT a_iUnk)
         return;
     }
     default:
-        AAISchedule::Unk7F1C0358(a_iUnk);
+        AAISchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
     }
 }
 

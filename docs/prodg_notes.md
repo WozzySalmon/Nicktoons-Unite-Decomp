@@ -2466,6 +2466,10 @@ overlay set through `fn_7F011158`). Found:
   AAISchedule. `APlayerSchedule.h` now derives from it and declares only its
   overrides; AJimmySchedule's slot 16 is `Unk7F1C0EC0` (was `Unk16`) and it
   lost its stale padding (it adds no data). The two stubs use the headers.
+  Slot 17 (`Unk7F1C0358`) takes `(TINT, TFLOAT a_fDeltaTime)`: AAISchedule's
+  own `fn_7F1C0358` saves f1 at entry. With the old one-argument declaration,
+  APopperSchedule's and AGhostPirateSchedule's float-reading functions could
+  not override it, and their vtables kept the parent's slot.
 - `game/APropTriggerReverb.cpp` (was `game/Unk7F154964.cpp`) is linked. It is
   APropTrigger with no extra data: an inline virtual destructor, one override
   of APropTrigger's function in two vtable slots (it only calls the parent's),
@@ -3549,7 +3553,7 @@ overlay set through `fn_7F011158`). Found:
     `link.json`, not `__asm__` labels; the functions are declared and
     defined as ordinary members of the class.
 
-  - Registers in `Unk7F1C0358__26ABikiniBottomRebelSchedulei` (0x7F0AE348)
+  - Registers in `Unk7F1C0358__26ABikiniBottomRebelScheduleif` (0x7F0AE348)
     are sensitive to the source shape: a ternary (rather than an `if`
     that assigns a default first) makes GCC emit the two constant loads
     and the duplicated task-table read; the call passes the original
@@ -4751,7 +4755,7 @@ vtable, and a TPString8Static holds "L13_CS2".
   but stays NonMatching: 13 of its 15 functions and all of its data match. The
   two that do not are slot 16 (`Unk7F1C0EC0__17APlanktonSchedulei`, 0x7F10A914:
   `ProDG 3.7      differs: 102 vs 109 instructions, 99 differ`, first differing
-  line `!! cmpwi r4,33` / `mr r5, r4`) and slot 17 (`Unk7F1C0358__17APlanktonSchedulei`, 0x7F10AAC8:
+  line `!! cmpwi r4,33` / `mr r5, r4`) and slot 17 (`Unk7F1C0358__17APlanktonScheduleif`, 0x7F10AAC8:
   `ProDG 3.7      differs: 112 vs 138 instructions, 132 differ`, first differing
   line `!! mr r30,r3` / `mr r31, r3`). Tried for slot 16: switch vs nested
   range tests, locals for the schedule id, the manager and the two behaviour
@@ -4790,7 +4794,7 @@ vtable, and a TPString8Static holds "L13_CS2".
 - New placeholders: `APlankton.h` (an AEnemyBoss with fields at 0x418 and
   0x424), `AEnemyBehaviour.h` (slots 47-50 of lbl_8005CFC8),
   `TUnk80195B1C.h` (the object with the float at 0xF8).
-- `game/ASanyEscortSchedule.cpp` (was `game/Unk7F0B56B0.cpp`) has its real source but stays NonMatching after the rebase: slot 17 (`Unk7F1C0358__19ASanyEscortSchedulei`, originally `fn_7F0B59B8`, 112 vs 133 instructions) and slot 14 (`Unk7F1C0B78__19ASanyEscortScheduleii`, originally `fn_7F0B5BCC`, 37 vs 35) differ. Every other function, the static initialiser and the vtable/data checks pass, and the unit is linked as NonMatching with both `OK` checks green.
+- `game/ASanyEscortSchedule.cpp` (was `game/Unk7F0B56B0.cpp`) has its real source but stays NonMatching after the rebase: slot 17 (`Unk7F1C0358__19ASanyEscortScheduleif`, originally `fn_7F0B59B8`, 112 vs 133 instructions) and slot 14 (`Unk7F1C0B78__19ASanyEscortScheduleii`, originally `fn_7F0B5BCC`, 37 vs 35) differ. Every other function, the static initialiser and the vtable/data checks pass, and the unit is linked as NonMatching with both `OK` checks green.
 
   The class registers one schedule, `Sandy_Escort_Flee` (base id `0x79` in the table at `0x80127AB4`), overrides schedule-table lookup for `0x77`/`0x78` (default records) and `0x79` (its own record), and special-cases the escort's movement schedules `0x4`, `0xF`, `0x10`, `0x90`-`0x92`. Slot 11's two-comparison in-range test is the same codegen AGiantClamSchedule uses for its table.
 

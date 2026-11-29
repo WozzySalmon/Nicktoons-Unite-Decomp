@@ -27,7 +27,7 @@ public:
 
     virtual void *Unk7F1C1D6C(TINT a_iUnk); // slot 11
     virtual TBOOL Unk7F1C0EC0(TINT a_iUnk); // slot 16
-    virtual void Unk7F1C0358(TINT a_iUnk); // slot 17
+    virtual void Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
 };
 
 #endif

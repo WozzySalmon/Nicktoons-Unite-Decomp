@@ -17,7 +17,7 @@ public:
     virtual TBOOL Unk7F1C0EC0(TINT a_iUnk); // slot 16
     // Slot 17: the original's function reads a float in f1, which the
     // shared AEnemySchedule.h declaration does not have; see notes.md.
-    virtual void Unk7F1C0358(TINT a_iUnk); // slot 17
+    virtual void Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
     virtual TFLOAT Unk7F0C7600(); // slot 19
 
     // Stand-ins for inline members removed by the linker (TSTRIPPED): they
