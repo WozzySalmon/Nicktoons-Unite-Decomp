@@ -124,7 +124,9 @@ public:
     AMotorComponent *m_pMotor;     // 0x9C
     TUINT8 m_aUnkA0[0x4];          // 0xA0
     AAIMoveProbe *m_pMoveProbe;    // 0xA4
-    TUINT8 m_aUnkA8[0x28];         // 0xA8
+    TUINT8 m_aUnkA8[0x10];         // 0xA8
+    TUINT8 m_ucUnkB8;               // 0xB8: bit 6 is set/cleared by AGiantClamSchedule
+    TUINT8 m_aUnkB9[0x17];          // 0xB9
 };
 
 #endif

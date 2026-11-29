@@ -2525,3 +2525,54 @@ overlay set through `fn_7F011158`). Found:
   so `fn_7F1A157C` was renamed with `tools/rename.py` to
   `_._19AActorTokenMiniGame`. `link_unit.py` refuses that rename because the
   function lies outside this unit's ranges.
+- `game/AGiantClamSchedule.cpp` (was `game/Unk7F0E2164.cpp`) is linked. The
+  schedule registers four schedules in the table at 0x80128BBC (ids 0x3C-0x3F:
+  "Scare", "Snap", "Trampoline", "Idle", with {int,float} task lists and an int
+  list of 13 entries), and overrides three AEnemySchedule slots: slot 11 finds
+  a record in that table, slot 16 translates task ids 0x5B-0x5E into states
+  0x3C-0x3F on the owner entity (setting or clearing its 0xB8 bit 6 for
+  0x5C/0x5D) with a time of -1.0f, and slot 17 forwards them after slot 18
+  returns nonzero. The destructor stores AEnemySchedule's vtable and calls
+  AAISchedule's destructor. AEnemySchedule derives from the shared
+  AAISchedule.h; ANTWorldEntity gained the byte at 0xB8.
+  Matching notes:
+  - AEnemySchedule.h includes AAISchedule.h and declares only the slots whose
+    functions differ from AAISchedule's vtable lbl_80098010, as listed by
+    `tools/vtdecl.py _vt.14AEnemySchedule lbl_80098010
+    include/game/ANTEntityComponent.h include/game/AAISchedule.h`. Its own
+    copies of ANTEntityComponent/AAISchedule/APlayerSchedule are gone.
+  - The code proves wider signatures for AAISchedule's slots 11, 14, 15 and
+    17 than their old placeholder declarations (a record pointer and/or an id
+    and a bool), so those declarations in AAISchedule.h and APlayerSchedule.h
+    were corrected and AEnemySchedule's overrides use them; otherwise each
+    override becomes an overload and adds a vtable slot. Slot 16 keeps one
+    argument: r5 is left untouched from the caller, so the parent call still
+    matches without a second parameter.
+  - The switch's cases must be written in the order 0x5E, 0x5B, 0x5C, 0x5D:
+    GCC emits case blocks in source order, and the original's branch tree has
+    that block order. A switch with the four consecutive cases also gives the
+    original `cmpwi 0x5B; blt` pair; an explicit `x < 0x5B` is strength-reduced
+    to `cmpwi 0x5A; ble`. The source's functions are in the original's address
+    order, so every function lands at its original address.
+  - Clearing bit 6 needs a 32-bit temporary (`TINT f = m_ucUnkB8; f &= ~0x40;
+    m_ucUnkB8 = f`); writing `m_ucUnkB8 &= ~0x40` gives `andi. 0xBF` instead
+    of the original `rlwinm 0,26,24`.
+  - InitialiseClass's two task tables must be `extern const` definitions so GCC
+    emits them before the strings. GCC then names the global-init functions
+    after that first global object, `_GLOBAL_.I/D.s_aSnapTasks`; link.json
+    renames symbols.txt's `_GLOBAL_.I/D.GetClass__C18AGiantClamSchedule` to
+    those compiled names. fncmp leaves the two functions UNVERIFIED because it
+    cannot check their call to the local static initialiser, but their code and
+    the linked bytes match.
+  - The 13-int table is `static const`, so it is emitted after the vtable and
+    class name in raw .rodata (the linker uses the raw object, not dtk's
+    reordered obj/ copy). The sdata2 task pairs are declared as arrays of
+    unknown size so the code uses `lis/addi`, not an sdata21 reference.
+  - The original's second -1.0f before the vtable comes from removed code. A
+    static member of AGiantClamSchedule declared TSTRIPPED and defined before
+    the TClass in the source gives that constant in .rodata, with its code in
+    .stripped; a free TSTRIPPED function or an inline member writes the
+    constant too late (after the int table) or into .sdata2.
+  - ProDG 3.7 silently writes an empty object if this file uses placement new
+    without including `<new>`; TRenderName.h supplies the "[ERROR]" string
+    between "bad_alloc" and the first task table.

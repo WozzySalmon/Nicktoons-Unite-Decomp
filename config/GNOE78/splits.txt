@@ -890,10 +890,12 @@ game/Unk7F0E16B8.cpp:
 	.ctors      start:0x7F314B80 end:0x7F314B84
 	.dtors      start:0x7F315464 end:0x7F315468
 
-game/Unk7F0E2164.cpp:
+game/AGiantClamSchedule.cpp:
 	.vmtext     start:0x7F0E2164 end:0x7F0E25F8
 	.ctors      start:0x7F314B84 end:0x7F314B88
 	.dtors      start:0x7F315468 end:0x7F31546C
+	.rodata     start:0x80067088 end:0x80067290
+	.bss        start:0x80128B8C end:0x80128C10
 
 game/Unk7F0E25F8.cpp:
 	.vmtext     start:0x7F0E25F8 end:0x7F0E76A0

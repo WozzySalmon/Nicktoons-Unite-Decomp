@@ -14,11 +14,11 @@ public:
     APlayerSchedule() __asm__("fn_7F0B2A40");
     virtual ~APlayerSchedule() {}
 
-    virtual void Unk7F1C1D6C() __asm__("fn_7F0B46E4"); // slot 11
-    virtual void Unk7F1C0B78() __asm__("fn_7F0B2AFC"); // slot 14
-    virtual void Unk7F1C0C58() __asm__("fn_7F0B2B6C"); // slot 15
+    virtual void *Unk7F1C1D6C(TINT a_iUnk) __asm__("fn_7F0B46E4"); // slot 11
+    virtual void Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk) __asm__("fn_7F0B2AFC"); // slot 14
+    virtual void Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk) __asm__("fn_7F0B2B6C"); // slot 15
     virtual TBOOL Unk7F1C0EC0(TINT a_iUnk) __asm__("fn_7F0B2D30"); // slot 16
-    virtual void Unk7F1C0358() __asm__("fn_7F0B3708"); // slot 17
+    virtual void Unk7F1C0358(TINT a_iUnk) __asm__("fn_7F0B3708"); // slot 17
 
     TUINT8 m_aUnk40[0x60 - 0x40]; // 0x40..0x5F
 };

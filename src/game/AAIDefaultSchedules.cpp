@@ -65,4 +65,4 @@ TClass AAIDefaultSchedules::ms_oClass("AAIDefaultSchedules", &TObject::ms_oClass
                                       AAIDefaultSchedules::DeinitialiseClass,
                                       0x10000, sizeof(AAIDefaultSchedules), 4);
 
-TUnk7F1C27E4Table lbl_8012CD70 __asm__("lbl_8012CD70");
+TUnk7F1C27E4Table<12> lbl_8012CD70 __asm__("lbl_8012CD70");

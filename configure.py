@@ -450,6 +450,7 @@ config.libs = [
             Object(Matching, "game/APropTriggerReverb.cpp"),
             Object(Matching, "game/ATimmyBehaviour.cpp"),
             Object(Matching, "game/AActorSam.cpp"),
+            Object(Matching, "game/AGiantClamSchedule.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

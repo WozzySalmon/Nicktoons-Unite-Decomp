@@ -1,0 +1,36 @@
+#ifndef GAME_TUNK7F1C27E4_H
+#define GAME_TUNK7F1C27E4_H
+
+#include "toshi/Defines.h"
+
+// The schedule definitions: tables of 0x14-byte records filled by
+// fn_7F1C27E4, which ignores its first argument (the id). Each table starts
+// with a base id (-1 before the class's InitialiseClass sets it), then its
+// records, indexed relative to that id. AAIDefaultSchedules has 12 records
+// (lbl_8012CD70), AEnemySchedule's derived schedules their own tables
+// (AGiantClamSchedule: 4 at 0x80128BBC).
+struct TUnk7F1C27E4Record {
+    TINT m_aiUnk[5];
+
+    void Unk7F1C27E4(TINT a_iUnk, const void *a_pUnk0, TINT a_iUnk1,
+                     const void *a_pUnk2, TINT a_iUnk2,
+                     const void *a_pName) __asm__("fn_7F1C27E4");
+};
+
+template <int N>
+struct TUnk7F1C27E4Table {
+    TUnk7F1C27E4Table() { m_iUnk0 = -1; }
+
+    TUnk7F1C27E4Record *Get(TINT a_iId) { TUnk7F1C27E4Record *p = m_aRecords; return &p[a_iId - m_iUnk0]; }
+
+    TINT m_iUnk0;
+    TUnk7F1C27E4Record m_aRecords[N];
+};
+
+// A schedule's task list: pairs of a task id and a float (2.3f, 1.0f, ...).
+struct TUnk7F1C2378Pair {
+    TINT m_iUnk0;
+    TFLOAT m_fUnk4;
+};
+
+#endif
