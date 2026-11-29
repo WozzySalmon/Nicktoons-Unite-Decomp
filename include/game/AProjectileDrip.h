@@ -1,0 +1,35 @@
+#ifndef GAME_APROJECTILEDRIP_H
+#define GAME_APROJECTILEDRIP_H
+
+#include "game/AParticle.h"
+#include "game/AProjectile.h"
+
+// A 0x60-byte projectile named by the unit's "AProjectileDrip" string: an
+// AProjectile with a target vector at 0x20, a target particle at 0x44, two
+// tuning floats at 0x48/0x4C and a sound index at 0x50. Its update traces a
+// line to the ground and plays a splash there. The code is in
+// src/game/AProjectileDrip.cpp.
+class AProjectileDrip : public AProjectile {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileDrip();
+    virtual ~AProjectileDrip();
+
+    virtual void Unk03(TFLOAT a_fDeltaTime);
+    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Unk06();
+    virtual void Unk07();
+
+
+    void Unk7F17F828(TINT a_iUnk, AParticle *a_pUnk, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+
+    TINT m_iUnk40;         // 0x40
+    AParticle *m_pUnk44;   // 0x44
+    TFLOAT m_fUnk48;       // 0x48
+    TFLOAT m_fUnk4C;       // 0x4C
+    TINT m_iUnk50;         // 0x50
+    TUINT8 m_aUnk54[0xC];  // 0x54
+};
+
+#endif

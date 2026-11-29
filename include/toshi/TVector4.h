@@ -3,12 +3,18 @@
 
 #include "toshi/Defines.h"
 
+class TVector3;
+
 // Toshi's 4D vector. Most functions are out of line, as in OpenToshi's (de
 // Blob) TVector4; the code is in src/toshi/TVector4.cpp, in the order of the
 // declarations below. Functions whose name or kind (static or member) the
 // code can't show keep their address names.
 class TVector4 {
 public:
+    // OpenBarnyard's: the first three components as a TVector3.
+    TVector3 &AsVector3() { return *reinterpret_cast<TVector3 *>(this); }
+    const TVector3 &AsVector3() const { return *reinterpret_cast<const TVector3 *>(this); }
+
     // Defined first: GCC 2.95 doesn't inline a member function into an
     // inline function defined before it in the class.
     void Set(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ, TFLOAT a_fW)

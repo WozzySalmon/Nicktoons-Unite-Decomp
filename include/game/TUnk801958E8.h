@@ -1,0 +1,45 @@
+#ifndef GAME_TUNK801958E8_H
+#define GAME_TUNK801958E8_H
+
+#include "toshi/Defines.h"
+#include "toshi/TVector4.h"
+
+// The OPCODE collision world in lbl_801958E8 (game/Unk7F062D44.cpp), still
+// the original's code. Only the trace called by the projectiles is declared.
+class TUnk801958E8 {
+public:
+    TINT Unk7F063540(const TVector4 &a_rStart, const TVector4 &a_rDirection, const TFLOAT &a_rDistance,
+                     void *a_pHits, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5) __asm__("fn_7F063540");
+
+    static TUnk801958E8 *ms_pSingleton __asm__("lbl_801958E8");
+};
+
+// The trace returns a list of 0x14-byte records. Each record has a four-word
+// header before the hit data; the list iterators below point at the headers.
+struct TUnk7F0649Hit {
+    TINT m_iUnk0;
+    TINT m_iUnk4;
+    TINT m_iUnk8;
+    TFLOAT m_fUnkC;
+    TINT m_iUnk10;
+};
+
+struct TUnk7F0649Node {
+    TINT m_iUnk0;
+    TUnk7F0649Hit m_oHit;
+};
+
+struct TUnk7F0649Iterator {
+    TINT m_iUnk0;
+    TUnk7F0649Node *m_pUnk4;
+};
+
+struct TUnk7F0649List {
+    TUnk7F0649Node *m_pUnk0;
+};
+
+void Unk7F0649E0(TUnk7F0649Iterator *a_pOut, void *a_pList) __asm__("fn_7F0649E0");
+void Unk7F0649F4(TUnk7F0649Iterator *a_pOut, void *a_pList) __asm__("fn_7F0649F4");
+void Unk7F067D3C(TVector4 *a_pOut, TUnk7F0649Hit *a_pHit) __asm__("fn_7F067D3C");
+
+#endif
