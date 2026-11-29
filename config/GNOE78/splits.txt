@@ -2885,10 +2885,12 @@ game/AParticleEmitterQuad.cpp:
 	.rodata     start:0x800A7360 end:0x800A7488
 	.bss        start:0x8012D934 end:0x8012D964
 
-game/Unk7F236B6C.cpp:
+game/AParticleEmitterSprite.cpp:
 	.vmtext     start:0x7F236B6C end:0x7F237CD4
 	.ctors      start:0x7F315080 end:0x7F315084
 	.dtors      start:0x7F31592C end:0x7F315930
+	.rodata     start:0x800A7488 end:0x800A75A8
+	.bss        start:0x8012D964 end:0x8012D994
 
 game/AParticleAgeFractionTest.cpp:
 	.vmtext     start:0x7F237CD4 end:0x7F237FAC
