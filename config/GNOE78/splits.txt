@@ -2447,10 +2447,12 @@ game/AParticleEmitLine.cpp:
 	.rodata     start:0x800A6D68 end:0x800A6E58
 	.bss        start:0x8012D7E4 end:0x8012D814
 
-game/Unk7F230704.cpp:
+game/AParticleEmitRing.cpp:
 	.vmtext     start:0x7F230704 end:0x7F230D0C
 	.ctors      start:0x7F315068 end:0x7F31506C
 	.dtors      start:0x7F315914 end:0x7F315918
+	.rodata     start:0x800A6E58 end:0x800A6F38
+	.bss        start:0x8012D814 end:0x8012D844
 
 game/AParticleEmitSphere.cpp:
 	.vmtext     start:0x7F230D0C end:0x7F2312C4

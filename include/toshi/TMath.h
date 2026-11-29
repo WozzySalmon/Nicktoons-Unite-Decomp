@@ -27,6 +27,10 @@ void Unk7F28FC74(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("fn_7F
 
 inline TFLOAT Abs(TFLOAT a_fValue) { return __builtin_fabsf(a_fValue); }
 
+// Writes the sine and the cosine of a_fAngle (AParticleEmitRing's call
+// passes them in this order; the function itself isn't decompiled yet).
+void Unk7F28FE58(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("fn_7F28FE58");
+
 } // namespace TMath
 
 #endif
