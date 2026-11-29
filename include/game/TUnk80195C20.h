@@ -15,7 +15,9 @@ class TUnk7F16D7CC {
 public:
     TUINT8 m_aUnk00[0x40]; // 0x0
     void *m_pUnk40;        // 0x40
-    TUINT8 m_aUnk44[0x40]; // 0x44
+    TUINT8 m_aUnk44[0x18]; // 0x44
+    TFLOAT m_fUnk5C;       // 0x5C: ADripEmitter's random drip scale
+    TUINT8 m_aUnk60[0x24]; // 0x60
     TINT m_iUnk84;         // 0x84
     TUINT8 m_aUnk88[0x28]; // 0x88
     void *m_pUnkB0;        // 0xB0
@@ -33,6 +35,9 @@ public:
     void Unk7F184C70(const TVector4 *a_pVec) __asm__("fn_7F184C70");
     void Unk7F184CD4(TFLOAT a_fValue1, TFLOAT a_fValue2) __asm__("fn_7F184CD4");
     void Unk7F184CE4(TFLOAT a_fValue) __asm__("fn_7F184CE4");
+    // Set up a drip projectile from the emitter's type and drop parameters.
+    void Unk7F17F828(TINT a_iUnk, void *a_pUnk, TFLOAT a_fGravity,
+                     TFLOAT a_fFriction, TINT a_iType) __asm__("fn_7F17F828");
 };
 
 class TUnk80195C20 {

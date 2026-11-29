@@ -4959,3 +4959,34 @@ vtable, and a TPString8Static holds "L13_CS2".
     and the virtual slot declaration carries the original's label so the
     vtable still points at it. The parent's original helper
     `Unk7F0DA1E4` is declared with its own label for the base call.
+- `game/ADripEmitter.cpp` (was `game/Unk7F122540.cpp`) is linked as NonMatching:
+  15 of its 16 functions and all of its `.rodata` bytes match, but slot 34
+  (`Unk7F0828CC__12ADripEmitterP12TUnk7F069E78`) has two instructions in the
+  opposite order (GCC emits `mr r3,r30` before `addi r4,r1,8`, the original has
+  `addi r4,r1,0x8` first). Tried pointer/reference/cast forms of both arguments,
+  a static overload of `Unk7F069EB8`, extra locals to change register
+  allocation, and every ProDG version; all give the same two differences.
+  ADripEmitter is a 0x100-byte world entity that reads nine properties in slot
+  34, then on a timer makes the projectile manager create a drip projectile,
+  starts/keeps a particle effect and sets the projectile's random 0x5C scale.
+- Slot 14 (`0x7F1228B8`) copies the 16-byte position into a local and passes it
+  to `fn_7F084118`. Main's `ANTWorldEntity` already declares both that argument
+  and slot 28's `TVector4 *` return, so no shared-header change is needed here.
+  ADripEmitter's override is one declaration with no `__asm__` label, renamed
+  from `fn_7F1228B8` to `Unk7F084118__12ADripEmitterRC8TVector4` by link.json.
+- The only other header changed here is `include/game/TUnk80195C20.h`: it
+  exposes `TFLOAT m_fUnk5C` at 0x5C (the random drip scale) and declares
+  `Unk7F17F828` on `TUnk7F16D7CC`. All other shared declarations and the
+  symbols of other units come from main.
+- The constructor's four constants are `-1.0f` (timer and both drip times),
+  `0.0f` (InitSpeed), `9.8f` (Gravity) and `1.0f` (Friction); the earlier
+  reading of `9.9f`/two `1.0f`s came from misaligning the hex dump by a word.
+- Getting `Unk7F1229B4` to match required: a named `TRandom *` for the first
+  random call and a direct singleton access for the second (GCC otherwise
+  allocates the ISAAC counter to r9 instead of r0), separate locals for the
+  second size range, writing the direction as `VEC_POSY * m_fInitSpeed`
+  inline in the call, and declaring `Unk7F17F828`'s type last so GCC loads
+  `m_iType`/`m_fGravity`/`m_fFriction` in the original order.
+- The string arguments and the two unused header strings come from
+  `toshi/TRenderName.h` and `toshi/TTextureFactory.h`, as in
+  `game/AWeaponGhostPhaseable.cpp`.

@@ -1170,10 +1170,12 @@ game/Unk7F1216B8.cpp:
 	.ctors      start:0x7F314C30 end:0x7F314C34
 	.dtors      start:0x7F315514 end:0x7F315518
 
-game/Unk7F122540.cpp:
+game/ADripEmitter.cpp:
 	.vmtext     start:0x7F122540 end:0x7F122D24
 	.ctors      start:0x7F314C34 end:0x7F314C38
 	.dtors      start:0x7F315518 end:0x7F31551C
+	.rodata     start:0x80073758 end:0x80073AD8
+	.bss        start:0x8012A144 end:0x8012A174
 
 game/Unk7F122D24.cpp:
 	.vmtext     start:0x7F122D24 end:0x7F12378C
