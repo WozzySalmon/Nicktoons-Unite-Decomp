@@ -2314,3 +2314,11 @@ overlay set through `fn_7F011158`). Found:
     hold its later address.
   - The four zero bytes before `"SS_Carl"` are an empty string from an
     inline member that the linker removed (`TSTRIPPED`).
+- `include/game/ANTCharEntity.h` (0x2E0 bytes, constructor fn_7F078DE0,
+  vtable lbl_800545E8) sits between `ANTWorldEntityAnimated` and
+  `APlayerEntity`. Its slots were generated from the vtables with
+  `tools/vtdiff.py`: the overrides of slots 1-80 under the base's names, then
+  its new slots 81-144; the player's slot types and comments moved with them.
+  APlayerEntity keeps only its own slots (145-198) and now declares its
+  constructor (fn_7F09B190: the first argument goes to 0x318). The stubs of
+  the two parents' units use the shared headers.
