@@ -1756,10 +1756,12 @@ game/Unk7F1875A8.cpp:
 	.ctors      start:0x7F314E2C end:0x7F314E30
 	.dtors      start:0x7F31570C end:0x7F315710
 
-game/Unk7F1891C8.cpp:
+game/AProjectileRemedy.cpp:
 	.vmtext     start:0x7F1891C8 end:0x7F1896A4
 	.ctors      start:0x7F314E30 end:0x7F314E34
 	.dtors      start:0x7F315710 end:0x7F315714
+	.rodata     start:0x8008C4B0 end:0x8008C5B0
+	.bss        start:0x8012BA80 end:0x8012BAB0
 
 game/Unk7F1896A4.cpp:
 	.vmtext     start:0x7F1896A4 end:0x7F18A464

@@ -2576,3 +2576,27 @@ overlay set through `fn_7F011158`). Found:
   - ProDG 3.7 silently writes an empty object if this file uses placement new
     without including `<new>`; TRenderName.h supplies the "[ERROR]" string
     between "bad_alloc" and the first task table.
+- `game/AProjectileRemedy.cpp` (was `game/Unk7F1891C8.cpp`) is linked. Its
+  0x60-byte, 16-aligned class derives from the existing `AProjectile`
+  (`T2GenericDList::Node` at 0, `TObject` at 8). It overrides the parent's
+  update (`Unk03`), vector init (`Unk05`), release (`Unk06`) and pure virtual
+  (`Unk07`) slots; `Unk04`/`Unk08`/`Unk09` stay AProjectile's inline functions.
+  Unk05 takes the last vector as a direction, starts the effect whose name is
+  the pooled string at `lbl_801971DC`, takes a particle from it and gives that
+  particle the first vector and a white colour. Unk03 advances the second
+  vector by 4 times the frame time, then fades the particle's alpha from 255
+  to 0 as the countdown drops below 0.5; Unk06 releases both objects.
+  - The model header needs a 4-byte gap at 0x48 before the particle pointer at
+    0x4C (the constructor zeroes 0x44 and 0x4C only) and 0x10 bytes of tail
+    padding, for `sizeof == 0x60`.
+  - `Unk03` only matches with a `goto`: `if (f > 0.0f)` gives `ble`, while the
+    original has a plain `bgt` to the positive path. The alpha test is written
+    `!(f >= 0.5f)` (the original's `cror un,eq,gt; bso`); `f < 0.5f` gives
+    `bge`. The `-256` mask must sit in a named `TINT` local: inlined into the
+    assignment to `AParticle::m_uiColour` ProDG emits `oris`/`ori`, while a
+    named one gives the original's `li r0,-0x100; or r9,r9,r0`.
+  - `.rodata` is 0x8008C4B0-0x8008C5B0 (bad_alloc and TTextureFactory's two
+    strings, five floats, the vtable, the class name) and `.bss` is the 0x30
+    `ms_oClass` at 0x8012BA80. `fn_7F189260` became `__17AProjectileRemedy`,
+    `fn_7F1892AC` became `_._17AProjectileRemedy` and `lbl_8008C538` became
+    `_vt.17AProjectileRemedy`.
