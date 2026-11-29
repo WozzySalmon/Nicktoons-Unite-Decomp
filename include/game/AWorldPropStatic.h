@@ -18,7 +18,7 @@ public:
 
     virtual TFLOAT Unk7F083FF4(class TUnk7F083F24 *a_pTransform) __asm__("fn_7F13EA64"); // slot 12
     virtual void Unk7F084118() __asm__("fn_7F13EB4C"); // slot 14
-    virtual void Unk7F0828CC() __asm__("fn_7F13E934"); // slot 34
+    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F13E934"); // slot 34
 
     TUINT8 m_aUnk108[0x110 - 0x108]; // 0x108..0x10F
 };

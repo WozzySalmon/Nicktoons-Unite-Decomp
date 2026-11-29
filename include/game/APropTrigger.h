@@ -24,11 +24,11 @@ public:
     virtual ~APropTrigger(); // fn_7F153AD4, now _._12APropTrigger
 
     // tools/vtdecl.py lbl_800824B8 lbl_80054DD8 include/game/ANTWorldEntity.h:
-    virtual void Unk7F082B5C() __asm__("fn_7F153F18"); // slot 11
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F153F18"); // slot 11
     virtual TFLOAT Unk7F083FF4(class TUnk7F083F24 *a_pTransform) __asm__("fn_7F153BA0"); // slot 12
     virtual void Unk7F084118() __asm__("fn_7F153C9C"); // slot 14
     virtual void Unk7F0836B8() __asm__("fn_7F153F38"); // slot 32
-    virtual void Unk7F0828CC() __asm__("fn_7F153DFC"); // slot 34 and TUnk7F13ED24 slot 2
+    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F153DFC"); // slot 34 and TUnk7F13ED24 slot 2
     virtual void Unk7F082B04() __asm__("fn_7F153D98"); // slot 66
     virtual void Unk7F153FCC() __asm__("fn_7F153FCC"); // slot 72
 

@@ -22,10 +22,10 @@ public:
     AActorTokenMiniGame(const TPString8 &a_rName) __asm__("fn_7F1A1478");
     virtual ~AActorTokenMiniGame(); // slot 1: fn_7F1A157C (renamed by tools/rename.py; ProDG drops a destructor call with an asm label)
 
-    virtual void Unk7F082B5C() __asm__("fn_7F1A1854"); // slot 11
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F1A1854"); // slot 11
     virtual void Unk7F084834() __asm__("fn_7F1A1F60"); // slot 31
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F1A1AF8"); // slot 33
-    virtual void Unk7F0828CC() __asm__("fn_7F1A1604"); // slot 34
+    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F1A1604"); // slot 34
     virtual void Unk7F084654() __asm__("fn_7F1A1784"); // slot 35
     virtual void Unk7F08467C() __asm__("fn_7F1A1D24"); // slot 43
     virtual void Unk7F08469C() __asm__("fn_7F1A227C"); // slot 48

@@ -14,7 +14,7 @@ public:
     ASyndicateGrunt(TINT a_iUnk0, TINT a_iUnk4) __asm__("fn_7F0C90A4");
     virtual ~ASyndicateGrunt(); // slot 1: fn_7F0C9508
 
-    virtual void Unk7F082B5C() __asm__("fn_7F0C9690"); // slot 11
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F0C9690"); // slot 11
     virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F0CA910"); // slot 25
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F0C9B34"); // slot 33
     virtual void Unk7F084690() __asm__("fn_7F0C9B80"); // slot 46

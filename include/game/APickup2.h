@@ -20,10 +20,10 @@ public:
     APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT a_fUnk110) __asm__("fn_7F14218C");
     virtual ~APickup2(); // slot 1
 
-    virtual void Unk7F082B5C() __asm__("fn_7F1424C8"); // slot 11
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F1424C8"); // slot 11
     virtual void Unk7F084118() __asm__("fn_7F14288C"); // slot 14
     virtual void Unk7F0836B8() __asm__("fn_7F142D38"); // slot 32
-    virtual void Unk7F0828CC() __asm__("fn_7F1423F0"); // slot 34
+    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F1423F0"); // slot 34
     virtual void Unk7F084654() __asm__("fn_7F142440"); // slot 35
     virtual void Unk7F082B04() __asm__("fn_7F142464"); // slot 66
 

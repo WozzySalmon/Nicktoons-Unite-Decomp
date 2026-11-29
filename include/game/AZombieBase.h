@@ -15,10 +15,10 @@ public:
     AZombieBase(const TPString8 &a_rUnk) __asm__("fn_7F1A455C");
     virtual ~AZombieBase();
 
-    virtual void Unk7F082B5C() __asm__("fn_7F1A4C74");      // slot 11
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F1A4C74");      // slot 11
     virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F1A6034"); // slot 25
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F1A4FF8"); // slot 33
-    virtual void Unk7F0828CC() __asm__("fn_7F1A4A0C");      // slot 34
+    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F1A4A0C");      // slot 34
     virtual void Unk7F084654() __asm__("fn_7F1A4BA4");      // slot 35
     virtual TINT Unk7F084688() __asm__("fn_7F1A66C4");      // slot 45
     virtual TBOOL Unk7F0846BC() __asm__("fn_7F1A669C");     // slot 52

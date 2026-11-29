@@ -22,7 +22,7 @@ public:
     virtual void Unk7F083414() __asm__("fn_7F086F9C"); // slot 20
     virtual void Unk7F083C50() __asm__("fn_7F0872A4"); // slot 22
     virtual void Unk7F084620() __asm__("fn_7F087280"); // slot 23
-    virtual void Unk7F0828CC() __asm__("fn_7F086E60"); // slot 34
+    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F086E60"); // slot 34
 
     TUINT8 m_aUnkD0[0x100 - 0xD0]; // 0xD0..0xFF
 };

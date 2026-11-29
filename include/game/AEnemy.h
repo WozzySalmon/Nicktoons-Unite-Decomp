@@ -32,12 +32,12 @@ public:
     AEnemy(const TPString8 &a_rName) __asm__("fn_7F0BC9DC");
     virtual ~AEnemy(); // slot 1
 
-    virtual void Unk7F082B5C() __asm__("fn_7F0BD14C"); // slot 11
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F0BD14C"); // slot 11
     virtual void Unk7F084608() __asm__("fn_7F0BFE40"); // slot 15
     virtual void Unk7F083414() __asm__("fn_7F0BD794"); // slot 20
     virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F0BFF28"); // slot 25
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F0BD818"); // slot 33
-    virtual void Unk7F0828CC() __asm__("fn_7F0BCC24"); // slot 34
+    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F0BCC24"); // slot 34
     virtual void Unk7F084664() __asm__("fn_7F0C0838"); // slot 40
     virtual void Unk7F084690() __asm__("fn_7F0BE2BC"); // slot 46
     virtual TBOOL Unk7F0846BC() __asm__("fn_7F0C082C"); // slot 52

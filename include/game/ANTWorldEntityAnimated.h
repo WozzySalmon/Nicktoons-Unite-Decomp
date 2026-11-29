@@ -24,7 +24,7 @@ public:
     virtual void Unk6() __asm__("fn_7F0859C4");                     // slot 6
     virtual void Unk7() __asm__("fn_7F085E9C");                     // slot 7
     virtual void Unk7F23A160() __asm__("fn_7F08621C");              // slot 10
-    virtual void Unk7F082B5C() __asm__("fn_7F084E84");              // slot 11
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F084E84");              // slot 11
     virtual TFLOAT Unk7F083FF4(class TUnk7F083F24 *a_pTransform) __asm__("fn_7F084F8C"); // slot 12
     virtual void Unk7F084118() __asm__("fn_7F085078");              // slot 14
     virtual void Unk7F084614() __asm__("fn_7F084EA4");              // slot 17
@@ -33,7 +33,7 @@ public:
     virtual void Unk7F083414() __asm__("fn_7F08568C");              // slot 20
     virtual void Unk7F083C50() __asm__("fn_7F08693C");              // slot 22
     virtual void Unk7F084620() __asm__("fn_7F086870");              // slot 23
-    virtual void Unk7F0828CC() __asm__("fn_7F085248");              // slot 34
+    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F085248");              // slot 34
     virtual void Unk7F084654() __asm__("fn_7F08565C");              // slot 35
     virtual void Unk7F084708() __asm__("fn_7F086504");              // slot 55
 

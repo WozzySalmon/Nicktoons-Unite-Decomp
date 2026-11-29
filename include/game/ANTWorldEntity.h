@@ -54,7 +54,7 @@ public:
     virtual void Unk6() __asm__("fn_7F082F30"); // slot 6
     virtual void Unk7() __asm__("fn_7F083184"); // slot 7
     virtual void Unk8() __asm__("fn_7F083348"); // slot 8
-    virtual void Unk7F082B5C() __asm__("fn_7F082B5C"); // slot 11
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F082B5C"); // slot 11: the overrides read f1
     virtual TFLOAT Unk7F083FF4(class TUnk7F083F24 *a_pTransform) __asm__("fn_7F083FF4"); // slot 12
     virtual void Unk7F0840B4() __asm__("fn_7F0840B4"); // slot 13
     virtual void Unk7F084118() __asm__("fn_7F084118"); // slot 14
@@ -77,7 +77,7 @@ public:
     virtual void Unk7F084834() __asm__("fn_7F084834"); // slot 31
     virtual void Unk7F0836B8() __asm__("fn_7F0836B8"); // slot 32
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F084650"); // slot 33
-    virtual void Unk7F0828CC() __asm__("fn_7F0828CC"); // slot 34
+    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F0828CC"); // slot 34: APropGlowStatic reads its properties
     virtual void Unk7F084654() __asm__("fn_7F084654"); // slot 35
     virtual void Unk7F082CE0() __asm__("fn_7F082CE0"); // slot 36
     virtual void Unk7F084658() __asm__("fn_7F084658"); // slot 37
