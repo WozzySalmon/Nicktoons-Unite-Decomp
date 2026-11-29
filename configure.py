@@ -486,6 +486,7 @@ config.libs = [
             Object(Matching, "game/ACalamitousCollisionEntity.cpp"),
             Object(Matching, "game/AMusicTrigger.cpp"),
             Object(Matching, "game/APickupMegaPower.cpp"),
+            Object(Matching, "game/APickupNickTokenGold.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

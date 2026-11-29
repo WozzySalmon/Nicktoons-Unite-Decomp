@@ -3293,3 +3293,19 @@ overlay set through `fn_7F011158`). Found:
   stores the same three vtables as the sibling. Its `.rodata` has the
   `[ERROR] %s is to long...` string after "bad_alloc", so the source includes
   `toshi/TRenderName.h` for it, as APickupMegaHealth does.
+- `game/APickupNickTokenGold.cpp` (was `game/Unk7F146CAC.cpp`) is linked; all 11
+  functions match exactly, and the binary's SHA-1 checks pass. It is the gold
+  Nick token: an `APickupSolid` (an `APickup2`) constructed with model name
+  `"nicktokengold"`, pickup type `0x7E` and float `0.0`, then word `0x15C = 2`.
+  Its inline slot-73 override returns 50 (bronze returns 1). It is source-
+  identical to `APickupNickToken.cpp` apart from those literals, its own
+  vtables and the class name; `TDEFINE_CLASS` and both inline virtuals (empty
+  destructor, then `Unk73`) have to stay in that order to put the functions
+  before/after the static initialiser as in the original.
+- The unit's linked `.rodata` is 0x8007E0F0-0x8007E438: "bad_alloc", the
+  `TRenderName.h` inline `SetName` error string, the class-name string, then
+  the three vtables. Renaming the three original `lbl_` vtable labels to the
+  compiler's `_vt.20APickupNickTokenGold...` names (in link.json) is enough
+  for strict mode; unlike the bronze token, this unit's vtables are all
+  inside its own range. `link_unit.py` splits `lbl_8007E420` at 0x8007E438,
+  where the next unit's "bad_alloc" block begins.
