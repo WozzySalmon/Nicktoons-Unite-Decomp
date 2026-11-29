@@ -28,6 +28,7 @@ public:
     void Unk7F0A5668(TINT a_iUnk) __asm__("fn_7F0A5668");
     // The shield in this player's 0x3A8 slot (fn_7F0A5660).
     AShield *Unk7F0A5660() __asm__("fn_7F0A5660");
+    ANTWorldEntity *Unk7F0A0CE8(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F0A0CE8");
     // Both clear the player's teleport/harvest state (fn_7F0A33DC,
     // fn_7F0A5E1C), called by APropPlayerTeleport.
     void Unk7F0A33DC() __asm__("fn_7F0A33DC");
@@ -88,9 +89,11 @@ public:
     virtual void Unk7F0A7724() __asm__("fn_7F0A7724"); // slot 197
     virtual void Unk7F0A772C() __asm__("fn_7F0A772C"); // slot 198
 
-    TUINT8 m_aUnk2E0[0x2E8 - 0x2E0]; // 0x2E0..0x2E7
+    TUINT8 m_aUnk2E0[0x4];        // 0x2E0..0x2E3
+    TINT m_iUnk2E4;               // 0x2E4: AWeaponQuarterBackGear's state test
     TINT m_iUnk2E8;                // 0x2E8
-    TUINT8 m_aUnk2EC[0xC];         // 0x2EC..0x2F7
+    TUINT8 m_aUnk2EC[0x8];         // 0x2EC..0x2F3
+    TINT m_iUnk2F4;               // 0x2F4: AWeaponQuarterBackGear's state test
     TINT m_iUnk2F8;                // 0x2F8
     TUINT8 m_aUnk2FC[0x14];        // 0x2FC..0x30F
     TINT m_iUnk310;                // 0x310: read by APlayerInputComponent's camera-key handler

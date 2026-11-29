@@ -26,7 +26,8 @@ public:
     TFLOAT m_fUnk38;       // 0x38: scales AProjectileAirBlast's cone direction
     TFLOAT m_fUnk3C;       // 0x3C: divides the air-blast grenade's scale step
     TFLOAT m_fUnk40;       // 0x40: its acceleration
-    TUINT8 m_aUnk44[0x8];  // 0x44..0x4B
+    TFLOAT m_fUnk44;       // 0x44: AWeaponQuarterBackGear passes it to motor slot 20
+    TFLOAT m_fUnk48;       // 0x48: AWeaponQuarterBackGear's attack duration
     TFLOAT m_fUnk4C;       // 0x4C: its life after a hit
     TFLOAT m_fUnk50;       // 0x50: its initial effect scale
     TFLOAT m_afUnk54[2];   // 0x54: the vortex models' rotation speeds
@@ -100,7 +101,7 @@ public:
     TUnk8019599CInner *m_pUnk20; // 0x20: AJellyFishSchedule's slot 17 reads its 0x94
     TUINT8 m_aUnk24[0x8];        // 0x24..0x2B
     TUnk8019599CEntry *m_pUnk2C; // 0x2C
-    TUINT8 m_aUnk30[0x4];        // 0x30..0x33
+    TUnk8019599CInner *m_pUnk30; // 0x30: AWeaponQuarterBackGear reads its float at 4
     TUnk8019599CInner *m_pUnk34; // 0x34
     TUINT8 m_aUnk38[0x10];       // 0x38
     TUnk8019599CInner *m_pUnk48; // 0x48
