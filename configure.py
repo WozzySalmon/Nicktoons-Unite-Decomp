@@ -457,6 +457,7 @@ config.libs = [
             Object(Matching, "game/APropShrinkableWithTrigger.cpp"),
             Object(Matching, "game/ACrystalFireCrack.cpp"),
             Object(Matching, "game/ADoomsdayTrooperUW.cpp"),
+            Object(Matching, "game/ASyndicateGruntMelee.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

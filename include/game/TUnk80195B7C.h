@@ -5,13 +5,15 @@
 
 // What the Bomber unit shows of the object pointed to by lbl_80195B7C.
 struct TUnk80195B7CA {
-    TUINT8 m_aUnk0[8];
-    TINT m_iUnk8;
+    TUINT8 m_aUnk0[4];
+    TINT m_iUnk4; // read by ASyndicateGruntMelee's constructor
+    TINT m_iUnk8; // read by ASyndicateGruntBomber's constructor
 };
 
 struct TUnk80195B7CB {
-    TUINT8 m_aUnk0[8];
-    TFLOAT m_fUnk8;
+    TUINT8 m_aUnk0[4];
+    TFLOAT m_fUnk4; // read by ASyndicateGruntMelee::Unk7F0CB044
+    TFLOAT m_fUnk8; // read by ASyndicateGruntBomber::Unk7F0CB044
 };
 
 struct TUnk80195B7C {
