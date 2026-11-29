@@ -23,7 +23,7 @@ public:
     virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F0C16A4"); // slot 12
     virtual void Unk7F1B7758() __asm__("fn_7F0C32E0"); // slot 13
     virtual TBOOL Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2) __asm__("fn_7F0C21E8"); // slot 25
-    virtual void Unk7F1B833C() __asm__("fn_7F0C1200"); // slot 27
+    virtual TINT Unk7F1B833C(ANTCharEntity *a_pEntity) __asm__("fn_7F0C1200"); // slot 27
     virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F0C206C"); // slot 33
     virtual void Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk) __asm__("fn_7F0C1A28"); // slot 35
     virtual void Unk7F1B9CA0() __asm__("fn_7F0C13EC"); // slot 39

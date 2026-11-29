@@ -1,0 +1,36 @@
+#ifndef GAME_AZOMBIEBEHAVIOUR_H
+#define GAME_AZOMBIEBEHAVIOUR_H
+
+#include "game/AAIBehaviour.h"
+#include "game/ANTWorldEntity.h"
+
+class ANTCharEntity;
+class AZombieBase;
+
+// The behaviour of the zombies (0xE0 bytes, aligned to 16, all of it in
+// AAIBehaviour). Its vtable is _vt.16AZombieBehaviour; tools/vtdiff.py
+// against lbl_800977B0 (AAIBehaviour) gives four overrides, slots 14, 27,
+// 33 and 41, besides GetClass and the inline destructor. The code is in
+// game/AZombieBehaviour.cpp.
+class AZombieBehaviour : public AAIBehaviour {
+    TDECLARE_CLASS();
+
+public:
+    AZombieBehaviour();
+    virtual ~AZombieBehaviour() {}
+
+    AZombieBase *Unk7F1A67DC();
+
+    virtual void Unk7F1B7760(); // slot 14
+    virtual TINT Unk7F1B833C(ANTCharEntity *a_pEntity); // slot 27 (fn_7F1A6D08)
+    virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2); // slot 33
+    virtual void Unk7F1B9C6C(); // slot 41
+
+    TINT Unk7F1A696C();
+    TINT Unk7F1A69F4();
+    TFLOAT Unk7F1A6C54();
+
+    TFLOAT UnkStripped() TSTRIPPED;
+};
+
+#endif

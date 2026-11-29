@@ -6,6 +6,7 @@
 #include "toshi/TVector4.h"
 
 class ANTWorldEntity;
+class ANTCharEntity;
 class TUnk80195B28Inner;
 
 // The base of the AI behaviours (0xE0 bytes), an entity component. Its unit,
@@ -54,7 +55,9 @@ public:
     virtual TBOOL Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2) __asm__("fn_7F1B7F64"); // slot 25
     // fn_7F1B7F84 returns the owner's position in the vector argument.
     virtual TBOOL Unk7F1B7F84(TVector4 *a_pOut) __asm__("fn_7F1B7F84"); // slot 26
-    virtual void Unk7F1B833C() __asm__("fn_7F1B833C"); // slot 27
+    // Slot 27: the overrides read r4 as an entity (TObject at 0x18) and
+    // return a value; the base returns 0.
+    virtual TINT Unk7F1B833C(ANTCharEntity *a_pEntity) __asm__("fn_7F1B833C"); // slot 27
     // AGhostPirateSchedule calls this with an id and tests the result.
     virtual TINT Unk7F1B9350(TINT a_iUnk) __asm__("fn_7F1B9350"); // slot 28
     virtual TFLOAT Unk7F1B9C14() __asm__("fn_7F1B9C14"); // slot 29

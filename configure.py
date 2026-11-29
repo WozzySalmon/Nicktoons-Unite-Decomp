@@ -606,6 +606,7 @@ config.libs = [
             Object(NonMatching, "game/APropPortal.cpp"),
             Object(NonMatching, "game/ADoomsdayTrooperSchedule.cpp"),
             Object(NonMatching, "game/Unk7F1AA84C.cpp"),
+            Object(NonMatching, "game/AZombieBehaviour.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

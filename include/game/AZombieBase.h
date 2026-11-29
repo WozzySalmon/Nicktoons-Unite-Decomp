@@ -36,7 +36,15 @@ public:
     virtual void Unk7F07C86C() __asm__("fn_7F1A4E1C");      // slot 141
     virtual void Unk7F1A6650() __asm__("fn_7F1A6650");      // slot 145
 
-    TUINT8 m_aUnk2E0[0x48]; // 0x2E0..0x327
+    // Used by this unit's fn_7F1A5858 and slot 14.
+    TBOOL Unk7F1A5858() __asm__("fn_7F1A5858");
+
+    TUINT8 m_aUnk2E0[0x8];  // 0x2E0..0x2E7
+    TFLOAT m_fUnk2E8;       // 0x2E8
+    TUINT8 m_aUnk2EC[0x4];  // 0x2EC..0x2EF
+    TINT m_iUnk2F0;         // 0x2F0
+    TINT m_iUnk2F4;         // 0x2F4
+    TUINT8 m_aUnk2F8[0x30]; // 0x2F8..0x327
     TINT m_iUnk328; // 0x328: the flag fn_7F1A5FAC writes
     TUINT8 m_aUnk32C[0x14]; // 0x32C..0x33F
 };

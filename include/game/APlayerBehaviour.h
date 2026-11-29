@@ -22,7 +22,7 @@ public:
     virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F0AFDBC"); // slot 12
     virtual void Unk7F1B7760() __asm__("fn_7F0AFFA8"); // slot 14
     virtual void Unk7F1B79E8() __asm__("fn_7F0B1D4C"); // slot 20
-    virtual void Unk7F1B833C() __asm__("fn_7F0B0434"); // slot 27
+    virtual TINT Unk7F1B833C(ANTCharEntity *a_pEntity) __asm__("fn_7F0B0434"); // slot 27
     virtual TFLOAT Unk7F1B9C14() __asm__("fn_7F0B0F68"); // slot 29
     // fn_7F0B0554 tests r4/r5 and returns TBOOL, as AAIBehaviour's slot 33
     // does in ADoodleBobBehaviour.

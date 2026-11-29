@@ -6934,3 +6934,60 @@ UNVERIFIED as expected, and two functions differ:
   - The helpers draw a random point from a box with three inlined `TRandom::GetFloat()` calls. ProDG does not cache `&m_pRandrsl[0]` across the draws the way the original does; writing the ISAAC draw explicitly was tried again after the rebase and was worse (143/144, 133 differ), so the closest honest source using `TRandom::GetFloat()` is kept.
   - Main's `include/game/TUnk7F069E78.h` already declares both property getters this unit needs (`void Unk7F069D88(...)` and `TBOOL Unk7F069E98(TINT &, ...)`); no change to that header is needed. The new component/list/entity-lookup rules do not apply here.
   - `UnkStrippedZero`/`UnkStrippedNegOne` are ordinary non-static stand-ins for inline members the original linker removed; their data is the 0.0f before the second `"bad_alloc"` and the -1.0f after the property strings.
+- `game/AZombieBehaviour.cpp` (was `game/Unk7F1A6730.cpp`) has its real source
+  but stays NonMatching: `fn_7F1A67E4`, `fn_7F1A69F4`, `fn_7F1A6AA0` and
+  `fn_7F1A6D08` do not compare byte for byte. The other 14 functions verify,
+  the compiled `.rodata` (bad_alloc, TSkeleton.h's warning string, four floats,
+  the 46-slot vtable and the class name) matches the original bytes at
+  0x800934B0-0x800936A8, and the static initialiser verifies. Its `.bss` is the
+  0x30-byte `ms_oClass` at 0x8012C5C4.
+- The zombie behaviour (0xE0 bytes, alignment 16, an AAIBehaviour) overrides
+  slots 14, 27, 33 and 41. Slot 14 restarts a timer from the owner's slot 24,
+  picks a schedule, and calls slot 12 of the first AAISchedule in the owner's
+  singly linked component list. Slots 696C/69F4 pick state numbers from an
+  ARandom roll and the distance to `Unk7F1B9338()`'s entity. Slot 33 maps ten
+  argument values to the owner's slot-25 state; case 4 also uses `lbl_80195B88`
+  as a squared-distance threshold, except when the owner's words at 0x2F0/0x2F4
+  are 0/-1. Slot 27 tests the argument entity's class against APlayerEntity and
+  AEnemy and returns a word at AEnemy+0x2C4.
+- Shared headers: main's AAIBehaviour slot 21 returns `void *`; this unit casts
+  it to `ANTWorldEntity *` where it reads the translation at +0x60. Slot 27 keeps main's
+  `void ()` declaration in both AAIBehaviour.h and APlayerBehaviour.h. Because
+  the original slot-27 implementation reads r4, its code is a separate member
+  `Unk7F1A6D08(ANTCharEntity *)` whose compiled symbol is renamed in link.json;
+  the slot is now declared without any address label (declared, not
+  defined), and the function itself has no address label; the vtable entry
+  still compares correctly, so the constructor and destructor verify.
+  Changing AAIBehaviour.h/APlayerBehaviour.h slot 27 to the argument
+  signature (which would allow a plain override) changes other Matching
+  units and breaks both OK checks, so main's declaration was kept.
+  ANTWorldEntity slot 24 returns TINT
+  (fn_7F084624 returns the word at 0x88). After the rebase, main's
+  AZombieBase.h was extended again with `Unk7F1A5858` and the members
+  `m_fUnk2E8`, `m_iUnk2F0`, `m_iUnk2F4` inside its 0x2E0 pad; ANTCharEntity.h
+  gained `m_iUnk2B4` at 0x2B4 (the word the slot-27 code reads). The list's
+  node is converted with `static_cast<AAISchedule *>` and the entity's TObject
+  base with `static_cast<TObject *>`; no byte-offset cast remains.
+- All eight own-unit functions are declared and defined without C++ names from
+  addresses; their compiled symbols were renamed to the mangled names in
+  link.json. There is no `goto` in the source: fn_7F1A69F4 uses a `bRoll` flag
+  and one shared roll block, but ProDG schedules `li r3,0x84` before the float
+  load instead of after `fcmpu` (4 instructions differ); the goto form matched
+  exactly.
+- Unresolved codegen differences: fn_7F1A67E4 (81 vs 98 instructions) keeps the list's node/sentinel in
+  r30/r27 instead of the original's stack slots at r1+8/r1+0xC (tried a
+  pFound local, two separate downcasts, an inline helper and an array of two
+  pointers); fn_7F1A6AA0 emits `lis`/`lwz` in the opposite order in each switch
+  arm and has 6 more instructions (tried variable declaration/assignment
+  orders, a comma expression, per-arm calls, an inline helper and a default
+  float argument); fn_7F1A6D08 (69 vs 75 instructions) loads the two `ms_oClass` addresses with
+  `lis r11; addi r30,r11` instead of `lis r30; addi r30,r30` and uses r11 for
+  the vptr load in the else arm. All ProDG versions 3.5-3.9.3 produce the same
+  differences.
+- The missing code does not affect the final binary: the unit is listed as
+  NonMatching and linked from the original bytes; both OK checks and
+  `tools/check_link.py` pass. The rebased main also has a duplicate
+  `game/APropFlyThroughTrigger.cpp` entry in configure.py, which makes
+  `python3 configure.py` fail independently of this unit; the check above
+  was run with that duplicate line removed temporarily and restored
+  afterwards.
