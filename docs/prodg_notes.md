@@ -1433,3 +1433,27 @@ overlay set through `fn_7F011158`). Found:
   TClass functions, the destructor is out of line right after the
   constructor, and `Unk7F16C72C` is inline (so it is emitted after the
   static initialiser with the other inline virtuals).
+- `toshi/TVertexPoolResource.cpp` (was `game/Unk7F2B5AB4.cpp`) is linked:
+  the GameCube TVertexPoolResource (0x60 bytes), the vertex counterpart of
+  TIndexPoolResource. `Create` adds each factory stream's 32-byte-rounded
+  size into an offset table at 0x3C while keeping a running total, then
+  allocates one of the same three GameCube vertex buffers (0x1C, 0x30, 0x24)
+  at 0x5C from `m_uiFlags & 7`, with 0x20 alignment and `a_uiFlags & 8` as
+  the bool. `Lock` fills `LockBuffer::apStreams` with the buffer base plus
+  each offset; `Unlock` zero-pads each stream to the 32-byte boundary and
+  calls the buffer's Unk10. `fn_7F2B5FD0` returns one stream pointer;
+  `fn_7F2B6028` is the out-of-line GetFactory.
+  - The parent is 0x38 bytes, but the stream offsets start at 0x3C: a
+    4-byte member at 0x38 is needed before the eight-word array to get the
+    original's store offsets and constructor loop.
+  - Matching the code: `bFlag |= TTRUE` (not `= TTRUE`) gives `ori
+    r28,r28,1`; declaring the stream count before the accumulator gives
+    the right register order in Create's loop; Lock needs an empty
+    `case 1` and a cached stream count; and in Unlock the pointer to
+    `m_VertexFormat` must stay live across the loop (used for each stream
+    size) — computing a separate `pFormats` pointer instead puts the loop
+    counter and count in the opposite registers, while calling GetFactory
+    twice matches the registers but adds a call.
+  - `.rodata` is 0x800B1838-0x800B1908: `bad_alloc`, the TRenderName
+    message, the vtable and the class name. The identical second block at
+    0x800B1908 belongs to the next unit (its floats follow at 0x800B1958).

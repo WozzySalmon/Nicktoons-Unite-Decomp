@@ -423,6 +423,7 @@ config.libs = [
         "toshi",
         [
             Object(Matching, "toshi/TObject.cpp"),
+            Object(Matching, "toshi/TVertexPoolResource.cpp"),
             Object(Matching, "toshi/TGUITextureSection.cpp"),
             Object(Matching, "toshi/TIndexPoolResource.cpp"),
             Object(NonMatching, "toshi/TSceneObject.cpp"),

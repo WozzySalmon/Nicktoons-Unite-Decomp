@@ -3176,10 +3176,12 @@ game/Unk7F2B38EC.cpp:
 	.ctors      start:0x7F3151F4 end:0x7F3151F8
 	.dtors      start:0x7F315A7C end:0x7F315A80
 
-game/Unk7F2B5AB4.cpp:
+toshi/TVertexPoolResource.cpp:
 	.vmtext     start:0x7F2B5AB4 end:0x7F2B6120
 	.ctors      start:0x7F3151F8 end:0x7F3151FC
 	.dtors      start:0x7F315A80 end:0x7F315A84
+	.rodata     start:0x800B1838 end:0x800B1908
+	.bss        start:0x80133A00 end:0x80133A30
 
 game/Unk7F2B6120.cpp:
 	.vmtext     start:0x7F2B6120 end:0x7F2B9E7C
