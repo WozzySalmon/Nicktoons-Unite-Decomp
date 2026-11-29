@@ -3457,3 +3457,38 @@ overlay set through `fn_7F011158`). Found:
   check even though this unit's own fncmp results are unaffected. This unit
   includes AAnimatableObject.h directly; its strings were already expected in
   the original's rodata.
+- `game/AAvoidanceBarrier.cpp` (was `game/Unk7F15D3E0.cpp`) is linked. A
+  `TDECLARE_CLASS` `AAvoidanceBarrier` (`ANTWorldEntity`, 0xD0/16, 1.0) that
+  allocates a `TUnk7F068444` collision filter (0x50 bytes) at 0x20 in its
+  constructor and frees it through the filter's virtual slot with flag 3 in
+  its destructor. Its overrides are slots 12/14 (which copy slot 29's
+  `TVector4` into the filter at +0x10), slot 66 (which copies the colour
+  argument to +0x20 and calls fn_7F0827A0) and slot 30 (an inline override
+  returning 0). Assigning `m_pUnk20->m_vUnk10 = Unk7F0847A8();` directly
+  makes ProDG load the member pointer before the virtual call; binding the
+  call's result to a local `TVector4` first gives the original registers.
+- The filter's 0x40-byte base is constructed in a 0x50-byte block. The
+  placeholder `TUnk7F15D478` (`include/game/TUnk7F15D478.h`) has that size
+  and the constructor `fn_7F068444`; `<new>` is included first in the unit,
+  and its ordinary `operator new` calls TMalloc(0x50) with no null check.
+  No new `operator new` overload or member was added. The destructor calls the
+  virtual slot through main's `TUnk7F06FA48` (its vptr is at +0x40), so the
+  base need not be made polymorphic. The missing member `m_vUnk10` was added
+  to main's `TUnk7F068444` at 0x10.
+- The -1.0f and zero word between `"bad_alloc"` and this unit's vtable are the
+  constants of a removed inline member. The stand-in is `AAvoidanceBarrier::
+  UnkStripped1`, declared `TSTRIPPED` in the class in `AAvoidanceBarrier.h`.
+  Its definition is in the .cpp before the TClass, not `inline`: ProDG defers
+  inline bodies to the end of the translation unit, which moved the constants
+  after the class name and broke the byte order. The TClass and the other
+  class functions are written out instead of using `TDEFINE_CLASS`, so
+  `GetClass` is still the file's first global symbol and the `_GLOBAL_.I/.D`
+  names remain the original's.
+- `ANTWorldEntity`'s slot 30 returns `TINT`, not `void` (the override's
+  `li r3, 0`), and it has the non-virtual fn_7F0827A0. Both declarations were
+  added/fixed in `include/game/ANTWorldEntity.h`; other units using the header
+  still build.
+- The unit's `.rodata` is 0x80086780-0x80086A20 and its `.bss` is the 0x30-byte
+  `ms_oClass`. The constructor, destructor, three overridden virtuals, the
+  inline slot-30 override, both vtables and the original `fn_` labels were
+  renamed to the compiled names in the link.
