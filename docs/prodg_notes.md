@@ -2975,3 +2975,24 @@ overlay set through `fn_7F011158`). Found:
     `"SS_gary"`, from a function the linker removed. A `TSTRIPPED` stand-in
     emits it; without it the name string lands six bytes early and the OK
     check fails (the same gap as in `AActorCarl`).
+- `game/APickupMegaHealth.cpp` (was `game/Unk7F14644C.cpp`) is linked. The
+  constructor delegates to `APickupMega::APickupMega` (fn_7F145650) with 0x77,
+  the strings "healthmega", "healthmegaglow", "healthmegarays", the vector
+  (0.84, 1, 0, 0), the pooled string at lbl_8019708C and the floats 1.5, 0.15
+  and 0.02 (0.01 gives the wrong word in .rodata); it then sets APickup2's
+  `m_uiUnk15C` to 4. Slot 73, pure in APickup2, returns 50 in an inline
+  function emitted after the static initialiser, as in APickupHealth.
+- The parent is now the real chain `APickupMega : APickupSphere` (0x2E0
+  bytes): APickupMega.h declares only the eight slot overrides that
+  `tools/vtdecl.py lbl_8007D3B0 lbl_8007F3A0` prints and pads 0x240..0x2DF.
+  A flat class over ANTWorldEntity with stub bases redeclared slots owned by
+  ANTWorldEntityStaticMesh, AWorldPropStatic and APickup2/APickupSphere, which
+  grew the vtable to 0x2C8 and broke both checks. The vptr at 0x104 belongs
+  to TUnk7F13ED24 (at 0x100, as in AWorldPropStatic); its second slot is the
+  function shared with main vtable slot 34 (fn_7F1423F0), so no separate
+  override is needed to give it the original's -0x100 this delta. Its vtable
+  is named `_vt.17APickupMegaHealth.12TUnk7F13ED24`.
+- The "[ERROR] %s is to long" string before the strings comes from including
+  toshi/TRenderName.h. APickupMega's destructor (fn_7F145BCC) was renamed to
+  `_._11APickupMega`: a destructor declaration cannot carry an `__asm__` name,
+  or ProDG drops the call from the derived destructor.

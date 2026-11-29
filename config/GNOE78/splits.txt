@@ -1354,10 +1354,12 @@ game/Unk7F14562C.cpp:
 	.ctors      start:0x7F314CE0 end:0x7F314CE4
 	.dtors      start:0x7F3155C4 end:0x7F3155C8
 
-game/Unk7F14644C.cpp:
+game/APickupMegaHealth.cpp:
 	.vmtext     start:0x7F14644C end:0x7F146748
 	.ctors      start:0x7F314CE4 end:0x7F314CE8
 	.dtors      start:0x7F3155C8 end:0x7F3155CC
+	.rodata     start:0x8007D688 end:0x8007DA18
+	.bss        start:0x8012A9B0 end:0x8012A9E0
 
 game/Unk7F146748.cpp:
 	.vmtext     start:0x7F146748 end:0x7F146A44
