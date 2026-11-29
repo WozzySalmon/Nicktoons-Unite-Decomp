@@ -3168,10 +3168,12 @@ game/Unk7F28A998.cpp:
 	.ctors      start:0x7F315148 end:0x7F31514C
 	.dtors      start:0x7F3159F0 end:0x7F3159F4
 
-game/Unk7F28CCCC.cpp:
+game/PPropertyWriter.cpp:
 	.vmtext     start:0x7F28CCCC end:0x7F28DF4C
 	.ctors      start:0x7F31514C end:0x7F315150
 	.dtors      start:0x7F3159F4 end:0x7F3159F8
+	.rodata     start:0x800AD7D0 end:0x800AD878
+	.bss        start:0x8012ECF0 end:0x8012ED20
 
 game/Unk7F28DF4C.cpp:
 	.vmtext     start:0x7F28DF4C end:0x7F28E1AC

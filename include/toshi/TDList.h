@@ -61,9 +61,31 @@ public:
 template <class T>
 class TDList : public TGenericDList {
 public:
+    // A single pointer that walks to the list's root (OpenJPOG's TDList
+    // Iterator). The null check on ++ comes from the game's code.
+    class Iterator {
+    public:
+        Iterator() : m_pPtr(TNULL) {}
+        Iterator(T *a_pPtr) : m_pPtr(a_pPtr) {}
+
+        TBOOL operator!=(const Iterator &a_rOther) const { return m_pPtr != a_rOther.m_pPtr; }
+        T *operator->() const { return m_pPtr; }
+        T &operator*() const { return *m_pPtr; }
+        void operator++()
+        {
+            if (m_pPtr)
+                m_pPtr = static_cast<T *>(m_pPtr->Next());
+        }
+
+        T *m_pPtr;
+    };
+
     T *Begin() const { return static_cast<T *>(m_oRoot.m_pNext); }
     TNode *End() const { return const_cast<TNode *>(&m_oRoot); }
     T *Tail() const { return static_cast<T *>(m_oRoot.m_pPrev); }
+
+    Iterator IteratorBegin() const { return Iterator(static_cast<T *>(m_oRoot.m_pNext)); }
+    Iterator IteratorEnd() { return Iterator(static_cast<T *>(&m_oRoot)); }
 };
 
 // A list kept sorted by each node's priority (lowest first).

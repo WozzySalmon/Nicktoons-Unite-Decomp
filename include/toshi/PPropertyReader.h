@@ -5,7 +5,9 @@
 #include "toshi/TPString8.h"
 #include "toshi/TRefCounted.h"
 #include "toshi/TArray.h"
+#include "toshi/TDList.h"
 #include "toshi/TFileLexerUTF8.h"
+#include "toshi/PPropertyName.h"
 
 // The parts of the property parser's reader and property list that other
 // units use so far (OpenBarnyard's Plugins/PPropertyParser), not decompiled
@@ -14,6 +16,7 @@ class PProperties;
 class PPropertyName;
 class PPropertyValueArray;
 class PPropertyWriter;
+class TPString16;
 class TVector4;
 
 // A property's value (OpenBarnyard's PPropertyValue): its type is a TClass.
@@ -25,6 +28,10 @@ public:
     TBOOL GetBoolean() const __asm__("fn_7F28B6C0");
     // OpenBarnyard's IsType, CanBeType, IsDefined, IsEmpty and GetTObject.
     TBOOL IsType(const TClass *a_pType) const __asm__("fn_7F28B320");
+    const TClass *GetType() const __asm__("fn_7F28B558");
+    // As an int: an INT or UINT32 as it is, a FLOAT converted. TUINT keeps
+    // PPropertyWriter::Put(TUINT) unambiguous (TBOOL and TINT are both int).
+    TUINT GetUINT32() const __asm__("fn_7F28B5B4");
     TBOOL CanBeType(const TClass *a_pType) const __asm__("fn_7F28B334");
     TBOOL IsDefined() const __asm__("fn_7F28B0F8");
     TBOOL IsEmpty() const __asm__("fn_7F28B114");
@@ -32,6 +39,11 @@ public:
     // Returns the pooled string (or the empty one), OpenBarnyard's
     // GetTPString8 with a pointer return in this engine.
     TPString8 *Unk7F28B944() const __asm__("fn_7F28B944");
+    // The other value accessors used by PPropertyWriter::Put; the first two
+    // return pooled strings.
+    const TPString16 *GetString16Value() const __asm__("fn_7F28BA0C");
+    const TWCHAR *GetString16A() const __asm__("fn_7F28BA88");
+    const PPropertyName *GetPropertyName() const __asm__("fn_7F28BAD4");
     // OpenBarnyard's ToString: the type's name, or "TNULL".
     static const TCHAR *ToString(const TClass *a_pType) __asm__("fn_7F28C748");
     // Two no-op casts of GetTObject() used by Serialise. Their names are the
@@ -53,10 +65,17 @@ public:
 
     // The type of a block (the types are a table of TClass pointers in
     // .sdata in OpenBarnyard's order, INT at lbl_80195FC8).
+    static const TClass *TYPE_UNDEF __asm__("lbl_80195FC4");
     static const TClass *TYPE_INT __asm__("lbl_80195FC8");
-    static const TClass *TYPE_TPSTRING8 __asm__("lbl_80195FD8");
+    static const TClass *TYPE_UINT32 __asm__("lbl_80195FCC");
     static const TClass *TYPE_FLOAT __asm__("lbl_80195FD0");
+    static const TClass *TYPE_BOOL __asm__("lbl_80195FD4");
+    static const TClass *TYPE_TPSTRING8 __asm__("lbl_80195FD8");
+    static const TClass *TYPE_STRING16 __asm__("lbl_80195FDC");
+    static const TClass *TYPE_STRING16A __asm__("lbl_80195FE0");
+    static const TClass *TYPE_LOCALEID __asm__("lbl_80195FE4");
     static const TClass *TYPE_PROPS __asm__("lbl_80195FE8");
+    static const TClass *TYPE_PROPNAME __asm__("lbl_80195FEC");
     // The type of an array (after PROPNAME, as in OpenBarnyard).
     static const TClass *TYPE_ARRAY __asm__("lbl_80195FF0");
 
@@ -95,6 +114,17 @@ public:
     // OpenBarnyard's (fn_7F28C8FC): the array holds values of a_pType when
     // a_iSize is -1, or exactly a_iSize of them otherwise.
     TBOOL CanBeTypeArray(const TClass *a_pType, TINT a_iSize) __asm__("fn_7F28C8FC");
+};
+
+// A named value in a PProperties list (OpenBarnyard's PProperty): the list
+// node, then the name and the value.
+class PProperty : public TDList<PProperty>::TNode {
+public:
+    const PPropertyName &GetName() const { return m_oName; }
+    const PPropertyValue &GetValue() const { return m_oValue; }
+
+    PPropertyName m_oName;   // 0x8
+    PPropertyValue m_oValue; // 0x10
 };
 
 class PProperties : public TObject, public TRefCounted {
@@ -153,11 +183,12 @@ public:
     const PPropertyValue *GetProperty(const PPropertyName &a_rcName) const __asm__("fn_7F285944");
 
     // OpenBarnyard's layout: the parent, an intrusive list of properties and
-    // their count; the list's nodes aren't needed by the code decompiled so
-    // far.
-    PProperties *m_pParent;   // 0x8
-    TUINT8 m_aUnkC[8];        // 0xC
-    TINT m_iNumProperties;    // 0x14
+    // their count.
+    TDList<PProperty> &GetProperties() { return m_llProperties; }
+
+    PProperties *m_pParent;           // 0x8
+    TDList<PProperty> m_llProperties; // 0xC
+    TINT m_iNumProperties;            // 0x14
 };
 
 class PPropertyReader {
