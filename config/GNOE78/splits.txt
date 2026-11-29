@@ -741,10 +741,12 @@ game/ANTEntityComponent.cpp:
 	.rodata     start:0x8005C2F0 end:0x8005C380
 	.bss        start:0x80127BBC end:0x80127BEC
 
-game/Unk7F0BB4EC.cpp:
+game/APlayerInputComponent.cpp:
 	.vmtext     start:0x7F0BB4EC end:0x7F0BC670
 	.ctors      start:0x7F314AF8 end:0x7F314AFC
 	.dtors      start:0x7F3153DC end:0x7F3153E0
+	.rodata     start:0x8005C380 end:0x8005C478
+	.bss        start:0x80127BEC end:0x80127C1C
 
 game/AStaticMotor.cpp:
 	.vmtext     start:0x7F0BC670 end:0x7F0BC9B8

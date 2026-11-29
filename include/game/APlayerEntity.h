@@ -20,6 +20,10 @@ public:
     APlayerEntity(void *a_pUnk318, const TPString8 &a_rName) __asm__("fn_7F09B190");
 
     void Unk7F0A0190(TINT a_iUnk) __asm__("fn_7F0A0190");
+    void Unk7F01D468() __asm__("fn_7F01D468");
+    void Unk7F01D494() __asm__("fn_7F01D494");
+    // Called by APlayerInputComponent when a controller event stops its repeats.
+    void Unk7F09C8C8() __asm__("fn_7F09C8C8");
     // Both clear the player's teleport/harvest state (fn_7F0A33DC,
     // fn_7F0A5E1C), called by APropPlayerTeleport.
     void Unk7F0A33DC() __asm__("fn_7F0A33DC");
@@ -84,11 +88,15 @@ public:
     TINT m_iUnk2E8;                // 0x2E8
     TUINT8 m_aUnk2EC[0xC];         // 0x2EC..0x2F7
     TINT m_iUnk2F8;                // 0x2F8
-    TUINT8 m_aUnk2FC[0x1C];        // 0x2FC..0x317
+    TUINT8 m_aUnk2FC[0x14];        // 0x2FC..0x30F
+    TINT m_iUnk310;                // 0x310: read by APlayerInputComponent's camera-key handler
+    TUINT8 m_aUnk314[0x4];         // 0x314..0x317
     TINT m_pUnk318;                // 0x318: the player index used for respawns
     TUINT8 m_aUnk31C[0x44C - 0x31C]; // 0x31C..0x44B
     TUnk7F0AEAF8 *m_pUnk44C;       // 0x44C: ADannyBehaviour's slot 25
-    TUINT8 m_aUnk450[0x528 - 0x450]; // 0x450..0x527
+    TUINT8 m_aUnk450[0x90];        // 0x450..0x4DF
+    void *m_pUnk4E0;               // 0x4E0: the entity whose slot 24 APlayerInputComponent reads
+    TUINT8 m_aUnk4E4[0x528 - 0x4E4]; // 0x4E4..0x527
     TUINT32 m_uiFlags528;          // 0x528: set by AHardDeathZone
     TUINT8 m_aUnk52C[0x540 - 0x52C]; // 0x52C..0x53F (the TClass size is 0x540)
 };

@@ -7,16 +7,22 @@
 #include "game/TUnk80195960.h"
 #include "game/TUnk80196100.h"
 #include "toshi/TPString8Static.h"
+#include "toshi/TVector3.h"
 #include "toshi/TVector4.h"
 
 // The object the controller keeps at +0x164; the function writes its
-// vector at +0x40. It has no other known members.
+// vector at +0x40. APlayerInputComponent reads its camera directions at
+// 0x10 and 0x30 (fn_7F0BBD40).
 class TUnk7F01F518 {
 public:
     void Unk7F01F518(const TVector4 &a_rFrom, const TVector4 &a_rTo) __asm__("fn_7F01F518");
 
-    TUINT8 m_aUnk00[0x40];
-    TVector4 m_vecUnk40; // 0x40
+    TUINT8 m_aUnk00[0x10];  // 0x00..0x0F
+    TVector3 m_vecUnk10;    // 0x10: camera direction
+    TUINT8 m_aUnk1C[0x14];  // 0x1C..0x2F
+    TVector3 m_vecUnk30;    // 0x30: camera direction
+    TUINT8 m_aUnk3C[0x4];   // 0x3C..0x3F
+    TVector4 m_vecUnk40;    // 0x40
 };
 
 // 0x90 bytes, as in the game. The code is in

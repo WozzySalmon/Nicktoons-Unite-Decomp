@@ -28,6 +28,9 @@ public:
     APlayerEntity *Unk7F1C73CC() __asm__("fn_7F1C73CC");
     // Searches the four players for a position.
     TFLOAT Unk7F1C6710(const TVector4 &a_rcPos, TINT a_iUnk) __asm__("fn_7F1C6710");
+    // Returns the index of the controller in m_aiControllers (5 if absent).
+    TINT Unk7F1C69C4(void *a_pController) __asm__("fn_7F1C69C4");
+    void Unk7F1C6110(TINT a_iPlayer, TINT a_iValue) __asm__("fn_7F1C6110");
 
     // The player in slot a_iIndex, or TNULL past the last one (inline: its
     // index test is in AFlyThroughState::OnInsertion).

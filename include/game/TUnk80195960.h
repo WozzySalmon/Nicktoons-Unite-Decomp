@@ -16,6 +16,7 @@ public:
     TBOOL Unk7F073500(const TPString8 &a_rName) __asm__("fn_7F073500");
     void Unk7F070FF4(TINT a_iUnk) __asm__("fn_7F070FF4");
     void Unk7F071F60(TINT a_iValue, TFLOAT a_f1, TFLOAT a_f2) __asm__("fn_7F071F60");
+    void Unk7F071614(const class TVector2 &a_rAxes) __asm__("fn_7F071614");
 
     TUINT8 m_aUnk150[0x164 - 0x150];
     void *m_pUnk164; // 0x164
