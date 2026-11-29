@@ -2078,10 +2078,12 @@ game/Unk7F1C01DC.cpp:
 	.ctors      start:0x7F314F44 end:0x7F314F48
 	.dtors      start:0x7F315820 end:0x7F315824
 
-game/Unk7F1C2378.cpp:
+game/AAIDefaultSchedules.cpp:
 	.vmtext     start:0x7F1C2378 end:0x7F1C27E4
 	.ctors      start:0x7F314F48 end:0x7F314F4C
 	.dtors      start:0x7F315824 end:0x7F315828
+	.rodata     start:0x80098130 end:0x80098358
+	.bss        start:0x8012CD40 end:0x8012CE64
 
 game/Unk7F1C27E4.cpp:
 	.vmtext     start:0x7F1C27E4 end:0x7F1C7E78

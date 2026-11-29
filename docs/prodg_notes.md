@@ -1748,3 +1748,28 @@ overlay set through `fn_7F011158`). Found:
 - The counted objects use main's `include/toshi/TRef.h`: `TRef<TUnk7F18B048>` (TObject base at 4) and `TRef<TUnk7F18B0A0>` (vtable after 0xB4 bytes, `Delete` calling the deleting destructor), as do the 0x28/0x3C fields of the powerup data. TRef gains only an `operator=(const TRef &)` (no existing function changed), and added `IncRefCount`/`DecRefCount` to `include/toshi/TRefCounted.h` because main's `TRef` calls them: they pre-increment/pre-decrement the stored count. The first reference uses the existing `TRef(T *)` constructor, the second the assignment. Even with those additions, `TRef::Destroy`'s null store outside its `if` makes GCC keep the address of the local in a register, where the original stores through `r1 + 8` directly (the first differing block in fncmp); the old hand-written pointer classes reached 51/58 differing instructions but are gone.
 - The callees in r3 are members of placeholder classes named after their pointers/functions: `TUnk80195678` for the four string-table calls, `TUnk7F022F6C` (a 0x48-byte class built with `new`) for the object constructor and `Unk7F02322C`, `TUnk7F05BBAC` for the table-holding object, `TUnk7F18B048::Unk7F023B34`, and `TUnk7F023748` for the 0x14-byte vector-plus-word structure that replaces the local anonymous struct.
 - All names beyond `ATimmyWeapon`, `AWeapon` and the inherited `Unk7F18B490` are address names: the class has no counterpart in the Toshi decomps. The new virtuals are named by vtable slot (`Unk60`, `Unk64`, ...). The placeholders only describe layouts the code proves; their names come from the addresses of their functions or singleton pointer.
+- `game/AAIDefaultSchedules.cpp` (was `game/Unk7F1C2378.cpp`) has its real
+  source but stays NonMatching: `InitialiseClass__19AAIDefaultSchedules`
+  differs (170 vs 172 instructions, 154 differ). The other eight functions
+  verify, including the static initialiser. The `.rodata` is written as
+  typed `static const` data and string literals now, so GCC places the
+  strings before the vtable and the static arrays after the class name;
+  it no longer matches the original byte order. The build links the unit
+  from the original bytes.
+  - The class is a 4-byte TObject with an implicit destructor.
+    `TUnk7F1C27E4Table`'s constructor sets the base id to -1 and its inline
+    `Get(TINT)` indexes twelve 0x14-byte records relative to that id.
+    `InitialiseClass` sets the base id to 0 and calls
+    `TUnk7F1C27E4Record::Unk7F1C27E4` (`fn_7F1C27E4`) twelve times, once per
+    Default_* schedule. The data is a 19-element array of {int, float}
+    pairs at 0x8009813C, three int lists at 0x800982FC/0x80098328/0x80098344,
+    and small {int, float} constants in .sdata2 at 0x801981DC/E4/EC/F4.
+  - The original's calls use `lis`/`addi` to each interior constant and name,
+    and keep the table base, records pointer and list pointer in r28/r29/r30.
+    ProDG uses `.rodata+offset` relocations for the merged string literals,
+    computes the interior addresses from the table bases, and allocates
+    r29/r30/r31 plus a hoisted r28. No source form tried (inline `Get`,
+    setter, static `Get`, table reference, one combined int array, address
+    labels versus offsets) matched, in any of the five compiler versions.
+  - Linking needs `split_labels` at 0x80098130 (a previous unit's label ends
+    at 0x8009813C) and at 0x80098358 (`lbl_80098344` has a 0x30 size).
