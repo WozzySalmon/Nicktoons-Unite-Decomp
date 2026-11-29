@@ -1251,3 +1251,27 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   vtable, shifting all vmtext code by 12 bytes and breaking the `OK` check.
   It was reverted; the loops use `m_eState` directly. Do not add inline
   members to a header class whose vtable is emitted elsewhere.
+- `game/ANTWorldGameState.cpp` (was `game/Unk7F06F144.cpp`) is linked: the
+  0x5C-byte base of the world states, a runtime class (version 0x10000,
+  alignment 4). Its only member is a pointer at 0x58 to a large object whose
+  vtable pointer is at 0x560; the inline-style destructor deletes it with its
+  in-charge flag 3 and then clears the pointer. The unit also emits two
+  ANickToonsWorldState functions: the command handler in slot 6 of that
+  class's vtable (`fn_7F06F144`) and the camera-input helper (`fn_7F06F2A4`).
+  All the addresses' names are kept.
+  - The axis-pair helper `fn_7F06F36C` returns an 8-byte struct by value.
+    With a plain struct the call got a `crclr` and the copy used `lfs`/`stfs`;
+    a user-declared copy constructor copying the two words through a float/int
+    union gives the original's `lwz`/`stw` copy and no `crclr`.
+  - The 1/60f multiplier is in the preceding unit's `.rodata`
+    (`lbl_800529CC`, just before this unit's `"bad_alloc"`). A local literal
+    puts a second copy at `bad_alloc+0xC` and the link lands one byte off;
+    declaring it as `extern const TFLOAT lbl_800529CC[]` and reading `[0]`
+    gives the original `lis`/`lfs`. A plain `extern TFLOAT` or a static member
+    with an `__asm__` label instead uses small-data addressing.
+  - `fn_7F06F144` needs a `goto` to one shared `return TTRUE`: four separate
+    `return TTRUE;` statements give four `li r3,1` blocks instead of the
+    original's single one. The `TClass *` local must be declared before the
+    first jump, since C++ forbids jumping over its initialisation.
+  - `_GLOBAL_.I/.D` are named after `fn_7F06F144`, the first global symbol in
+    the file, not after `GetClass`.

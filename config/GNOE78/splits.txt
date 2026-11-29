@@ -441,10 +441,12 @@ game/Unk7F06D3C0.cpp:
 	.ctors      start:0x7F314A48 end:0x7F314A4C
 	.dtors      start:0x7F315330 end:0x7F315334
 
-game/Unk7F06F144.cpp:
+game/ANTWorldGameState.cpp:
 	.vmtext     start:0x7F06F144 end:0x7F06F61C
 	.ctors      start:0x7F314A4C end:0x7F314A50
 	.dtors      start:0x7F315334 end:0x7F315338
+	.rodata     start:0x800529D0 end:0x80052AE0
+	.bss        start:0x801269A8 end:0x801269D8
 
 game/Unk7F06F61C.cpp:
 	.vmtext     start:0x7F06F61C end:0x7F06FAC0

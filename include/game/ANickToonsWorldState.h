@@ -1,0 +1,80 @@
+#ifndef GAME_ANICKTOONSWORLDSTATE_H
+#define GAME_ANICKTOONSWORLDSTATE_H
+
+#include "game/ANTWorldGameState.h"
+#include "toshi/TInputDeviceController.h"
+
+// The object at ANickToonsWorldState+0x64 (named after one of its
+// functions); its functions keep their addresses' names.
+class TUnk7F071634 {
+public:
+    void Unk7F071634(TFLOAT a_fValue) __asm__("fn_7F071634");
+    void Unk7F071664(TFLOAT a_fValue) __asm__("fn_7F071664");
+    void Unk7F07123C(TFLOAT a_fValue) __asm__("fn_7F07123C");
+    void Unk7F0714CC(TFLOAT a_fValue) __asm__("fn_7F0714CC");
+
+    TUINT8 m_aUnk00[0x160];
+    TINT m_iUnk160;
+};
+
+// A pair of values that fn_7F06F36C builds from an input event. The
+// original copies the pair with word loads and stores, so the fields are
+// unions and its copy constructor copies the words.
+class TUnk7F06F36C {
+public:
+    TUnk7F06F36C() {}
+    TUnk7F06F36C(const TUnk7F06F36C &a_rOther)
+        : m_uiUnk0(a_rOther.m_uiUnk0), m_uiUnk4(a_rOther.m_uiUnk4) {}
+
+    union {
+        TFLOAT m_fUnk0;  // 0x0
+        TUINT32 m_uiUnk0;
+    };
+    union {
+        TFLOAT m_fUnk4;  // 0x4
+        TUINT32 m_uiUnk4;
+    };
+};
+
+// Singletons the world state's command handler uses, with only what it
+// calls.
+class TUnk80195D14 {
+public:
+    TBOOL Unk7F1C5B08(TInputDevice *a_pDevice) __asm__("fn_7F1C5B08");
+    TBOOL Unk7F1C653C(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F1C653C");
+};
+
+class TUnk801956A0 {
+public:
+    void Unk7F0278CC(TInputDevice *a_pDevice) __asm__("fn_7F0278CC");
+};
+
+class TUnk80195730 {
+public:
+    void Unk7F03CBE8(TINT a_iValue) __asm__("fn_7F03CBE8");
+};
+
+// ANickToonsWorldState is 0x12C bytes; only the parts the functions in
+// this unit use are declared. The class's own TClass is registered in
+// game/Unk7F06D3C0.cpp.
+class ANickToonsWorldState : public ANTWorldGameState {
+public:
+    // The ANickToonsWorldState vtable is emitted in that class's own unit;
+    // declaring this as a plain member here avoids a second copy.
+    TBOOL Unk7F06F144(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F06F144");
+    TBOOL Unk7F06F2A4(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F06F2A4");
+    TBOOL Unk7F06E314(TINT a_iCommand) __asm__("fn_7F06E314");
+    void Unk7F06E42C(TInputDevice *a_pDevice) __asm__("fn_7F06E42C");
+    void Unk7F06E690(TINT a_iValue) __asm__("fn_7F06E690");
+    void Unk7F06E780() __asm__("fn_7F06E780");
+    static TUnk7F06F36C Unk7F06F36C(ANTWorldGameState *a_pState,
+                                        const TInputInterface::InputEvent *a_pEvent,
+                                        TINT a_iDoodad) __asm__("fn_7F06F36C");
+
+    TUINT8 m_aUnk5C[0x8];          // 0x5C
+    TUnk7F071634 *m_pUnk64; // 0x64
+    TUINT8 m_aUnk68[0x30];         // 0x68
+    TINT m_iUnk98;                 // 0x98
+};
+
+#endif
