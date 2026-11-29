@@ -5909,3 +5909,41 @@ behaviour for a target and pushes a sequence near it on task 0x1B.
   same symbol twice.
 - `#pragma interface` in include/game/TUnk7F1E4F50.h is pre-existing on main;
   this unit did not add it.
+- `game/AJellyFishSchedule.cpp` (was `game/Unk7F0D5A14.cpp`) has its real
+  source but stays NonMatching: the class, its six schedule definitions, the
+  .rodata layout (0x80063BB0-0x80063E30) and the .bss table (0x801286BC) are
+  reproduced. Verified now: `GetClass`, both create functions, the owner
+  helper `Unk7F0D5D20`, slot 8 (`FindComponent<AAIBehaviour>`), slots 11,
+  14, 15, DeinitialiseClass and the static initialiser. Still different:
+  InitialiseClass (register allocation), the state switch in slot 16 and the
+  timing switch in slot 17 (switch-block/prologue layout, data bytes are
+  right). The constructor and inline destructor only fail fncmp's vtable-data
+  check, which compares the code bytes of every function in that vtable.
+  The schedule is an AAISchedule (not an enemy schedule); it looks for an
+  AAIBehaviour among its owner's components, sets the jellyfish's state
+  (0..5), and handles nine task ids in slot 16 and the interrupt/timing ids
+  in slot 17. Two of the six schedules pass the address of a five-word table
+  at 0x80063E08 as their interrupt list; the constructor registers the same
+  table. Slot 16's task 0x43 calls AJellyFish's slot 96 with the translations
+  at 0x60 and 0x1C0. Two records use their own name string as a one-word
+  task-override pointer, a one-pair table {0x0F, 10.0f} is unused, the last
+  pair table has a third unused {0,0} pair, and the 0x2A call passes its name
+  with length 3 while 0x2E passes 3 pairs.
+  All control flow is ordinary switch/if/else with `break` and shared
+  returns, no `goto`. In slot 15 the inverted first test
+  (`if (a_iUnk != 0x43) { ... } else { ... }`) is what makes GCC emit the
+  original's branch tree with the 0x43 body last.
+  `fn_7F0D5AD0` is renamed to `Unk8__18AJellyFishSchedule`. AJellyFish's
+  slots 84-88 reuse main's `APropLift.h` names and signatures (including the
+  by-value `TUnk7F15000C` arguments), so no address is declared twice.
+  Rebased onto main: the component walk uses `ANTWorldEntity::FindComponent`
+  and main's `T2SList<T>::Iterator`; `AAISchedule.h` is main's, with the int
+  at 0x1C written through `m_aUnk1C`; AJellyFish's slots 81-83 reuse the
+  shared names/signatures from `AWorldPropAnimated.h`; an `UnkStripped` inline
+  member accounts for the four zero bytes after "bad_alloc"; every global is
+  class-prefixed (`s_aAJellyFishScheduleZapTasks`, etc.); `Unk7F0D5D20` is
+  defined here without an address label.
+  Main's `TUnk8019599C.h` was extended at its existing offsets with
+  `TUnk8019599C::m_pUnk20` (0x20) and `TUnk8019599CInner::m_fUnk94` (0x94),
+  which slot 17 reads; main's `m_fUnk74` and all other declarations are
+  unchanged.

@@ -25,9 +25,11 @@ public:
     TFLOAT m_fUnk34;       // 0x34
     TUINT8 m_aUnk38[0x30]; // 0x38
     TFLOAT m_fUnk68;       // 0x68
-    TUINT8 m_aUnk6C[0x8]; // 0x6C..0x73
-    TFLOAT m_fUnk74;      // 0x74: AProjectilePocketPoofer divides its time step by this
-    TUINT8 m_aUnk78[0x74]; // 0x78..0xEB
+    TUINT8 m_aUnk6C[0x8];  // 0x6C..0x73
+    TFLOAT m_fUnk74;       // 0x74: AProjectilePocketPoofer divides its time step by this
+    TUINT8 m_aUnk78[0x1C]; // 0x78..0x93
+    TFLOAT m_fUnk94;       // 0x94: AJellyFishSchedule's slot 17 reads it
+    TUINT8 m_aUnk98[0x54]; // 0x98..0xEB
     TFLOAT m_fUnkEC;       // 0xEC: ACrystalFire reads these two bounds
     TFLOAT m_fUnkF0;       // 0xF0
     TUINT8 m_aUnkF4[0x48]; // 0xF4
@@ -62,7 +64,9 @@ public:
     TUnk8019599CEntry *m_pUnk00; // 0x0
     TUINT8 m_aUnk04[0x4];        // 0x4
     TUnk8019599CEntry *m_pUnk08; // 0x8: AJimmyBehaviour's slot 25 reads it
-    TUINT8 m_aUnk0C[0x20];       // 0xC..0x2B
+    TUINT8 m_aUnk0C[0x14];       // 0xC..0x1F
+    TUnk8019599CInner *m_pUnk20; // 0x20: AJellyFishSchedule's slot 17 reads its 0x94
+    TUINT8 m_aUnk24[0x8];        // 0x24..0x2B
     TUnk8019599CEntry *m_pUnk2C; // 0x2C
     TUINT8 m_aUnk30[0x4];        // 0x30..0x33
     TUnk8019599CInner *m_pUnk34; // 0x34
