@@ -38,11 +38,25 @@ protected:
 template <class T>
 class T2DynamicVector : public T2GenericDynamicVector {
 public:
-    virtual ~T2DynamicVector();
+    T2DynamicVector(T2Allocator *a_pAllocator, TINT a_iInitialSize, TINT a_iGrowSize)
+        : T2GenericDynamicVector(a_pAllocator, a_iInitialSize, a_iGrowSize, sizeof(T))
+    {
+    }
+
+    virtual ~T2DynamicVector()
+    {
+        Clear();
+        if (m_pAllocator != TNULL)
+            Reallocate(0, sizeof(T));
+        else
+            m_poElements = TNULL;
+    }
 
     void Clear();
+    T *PushBack();
+    TINT Size() const;
 
-    TINT Size() const { return m_iNumElements; }
+    T &operator[](TINT a_iIndex) { return ((T *)m_poElements)[a_iIndex]; }
 };
 
 // Defined outside the class, so -frepo emits the chosen instances before the
@@ -51,9 +65,25 @@ public:
 template <class T>
 void T2DynamicVector<T>::Clear()
 {
-    for (TINT i = 0; i < Size(); i++)
+    for (TINT i = 0; i < m_iNumElements; i++)
         ((T *)m_poElements + i)->~T();
     m_iNumElements = 0;
+}
+
+template <class T>
+T *T2DynamicVector<T>::PushBack()
+{
+    Grow(1, sizeof(T));
+    new (&((T *)m_poElements)[m_iNumElements]) T();
+    T *pElement = &((T *)m_poElements)[m_iNumElements];
+    m_iNumElements++;
+    return pElement;
+}
+
+template <class T>
+TINT T2DynamicVector<T>::Size() const
+{
+    return m_iNumElements;
 }
 
 #endif

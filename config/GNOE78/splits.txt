@@ -2587,10 +2587,12 @@ game/AMiniGameState.cpp:
 	.rodata     start:0x800A2830 end:0x800A2940
 	.bss        start:0x8012D4A8 end:0x8012D4D8
 
-game/Unk7F200B7C.cpp:
+game/ASBL1BoulderChaseState.cpp:
 	.vmtext     start:0x7F200B7C end:0x7F2017A8
 	.ctors      start:0x7F315010 end:0x7F315014
 	.dtors      start:0x7F3158C0 end:0x7F3158C4
+	.rodata     start:0x800A2940 end:0x800A2B28
+	.bss        start:0x8012D4D8 end:0x8012D508
 
 game/Unk7F2017A8.cpp:
 	.vmtext     start:0x7F2017A8 end:0x7F201FD8

@@ -1,0 +1,40 @@
+#ifndef GAME_ASBL1BOULDERCHASESTATE_H
+#define GAME_ASBL1BOULDERCHASESTATE_H
+
+#include "game/AMiniGameState.h"
+#include "game/TUnk80195D14.h"
+#include "game/APlayerEntity.h"
+#include "game/AWaypointEntity.h"
+#include "game/TUnk80195960.h"
+#include "game/TUnk80195670.h"
+#include "game/ASBL1SandyEscortState.h"
+#include "toshi/T2DynamicVector.h"
+#include "game/TUnk7F2015DC.h"
+
+// A mini-game state (0x98 bytes) that follows the curves named BoulderCam0
+// and BoulderCamTarget0 with the boulders, using the controllers' positions
+// and the objects named Bstart and Bend. The strings in the code give those
+// names; the rest keep their addresses. The code is in
+// src/game/ASBL1BoulderChaseState.cpp.
+class ASBL1BoulderChaseState : public AMiniGameState {
+    TDECLARE_CLASS();
+
+public:
+    ASBL1BoulderChaseState();
+    virtual ~ASBL1BoulderChaseState();
+
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+    virtual TBOOL Unk27(TFLOAT a_fDeltaTime);
+
+    void Unk7F200D44(const TCHAR *a_szName, T2DynamicVector<TUnk7F2015DC> *a_pCurves);
+    TBOOL Unk7F201378(TFLOAT a_fDeltaTime);
+
+    T2DynamicVector<TUnk7F2015DC> m_vecCameras; // 0x5C
+    T2DynamicVector<TUnk7F2015DC> m_vecTargets; // 0x74
+    TINT m_iUnk8C;                // 0x8C: the current camera/curve index
+    TFLOAT m_fUnk90;              // 0x90: the position along it
+    TFLOAT m_fUnk94;              // 0x94: the time before the next camera
+};
+
+#endif

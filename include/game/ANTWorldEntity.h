@@ -12,6 +12,7 @@
 
 class AAIMoveProbe;
 class AMotorComponent;
+class TUnk7F0AFC6C;
 
 // ANTWorldEntity's first base: 0x14 bytes of data, then its vtable pointer
 // at 0x14 (GCC puts it after the data of the class that introduces virtual
@@ -182,7 +183,7 @@ public:
     TFLOAT m_fUnk80;               // 0x80: scaled by APickupSolid's fn_7F148100
     TUINT8 m_aUnk84[0x18];         // 0x84..0x9B
     TUnk7F074AB4 *m_pMotor;        // 0x9C
-    TUINT8 m_aUnkA0[0x4];          // 0xA0
+    TUnk7F0AFC6C *m_pUnkA0;       // 0xA0
     AAIMoveProbe *m_pMoveProbe;    // 0xA4
     TUINT8 m_aUnkA8[0xC];          // 0xA8..0xB3
     // APropDoorTrigger's slot 43 copies this pooled string and compares it

@@ -5285,3 +5285,42 @@ vtable, and a TPString8Static holds "L13_CS2".
     original, and its table pointer/list registers are r29/r28/r30 rather
     than ours). ProDG's tail merging also removes duplicated vtable-call
     setups in slot 17.
+- `game/ASBL1BoulderChaseState.cpp` (was `game/Unk7F200B7C.cpp`) has its real
+  source but stays NonMatching: `Unk7F200D44`, `OnInsertion` and
+  `Unk7F201378` still differ in register allocation/scheduling (114, 2 and
+  112 differing instructions). The other functions, the TClass and both
+  vtables match. The unit is linked as NonMatching, so the build still ends
+  with both `OK`s.
+- The class is an `AMiniGameState` (0x98 bytes) with two 0x18-byte vectors of
+  the 0x50-byte `TUnk7F28ED54` curves. `OnInsertion` looks up the objects
+  named `BoulderCam0`/`BoulderCamTarget0` and builds the curves from their
+  `Bstart`/`Bend` chains; `Unk27` walks them and moves a camera. The vector's
+  element stride is 0x50 although the curve itself is 0x4C bytes, so the
+  elements need four bytes of padding (`TUnk7F2015DC`).
+- The named entities are chained by main's `AWaypointEntity::m_pUnkD0`, just
+  past `ANTWorldEntity`; the lookups use `ANTWorldEntity::Unk7F0835F0`. The
+  controller object's pointer is main's `TUnk80195670::ms_pSingleton`. The player list is main's
+  `TUnk80195D14::ms_pSingleton->m_apPlayers`, each an `APlayerEntity`. The
+  calls through the player's vtable use the slot declarations in main's
+  `ANTWorldEntity.h`/`APlayerEntity.h`; slot 14 in main takes the position,
+  while `fn_7F080388` is the no-argument getter in slot 81. The two positions
+  belong to the direct `fn_7F0B1B84` call in the other branch.
+- The vector destructor checks `m_pAllocator`, not `m_iAllocSize`. `Clear` is
+  an out-of-line copy called from the destructor, while the rest of the inline
+  destructor is folded into the owner's destructor. `Unk27` inlines
+  `AMiniGameState::OnUpdate`, which calls `Unk27` again through its vtable
+  slot when `m_bUnk58` is set; this is what the original emits.
+- The unit's `.rodata` also holds `"Bstart"`, `"Bend"` and the float 25.0;
+  the strings are the text of two `TPString8Static`s used by the player
+  lookups. No stand-in emits them yet.
+- After the rebase onto the newest main, the unit uses main's
+  `ANTWorldEntity::Unk7F0835F0`, `APlayerEntity` and
+  `TUnk80195D14::ms_pSingleton->m_apPlayers`; the only shared-header changes
+  are the slot types/members needed by these calls and the template additions
+  to `T2DynamicVector.h`. The two vectors are now `T2DynamicVector<T>` members:
+  GCC writes `PushBack`, `Size` and the inline destructor, and the unit has a
+  `Clear` specialization that destroys the curve through its vtable. The five
+  template symbols were renamed in `link.json`. The full build prints both
+  `OK`s and `check_link.py` reports 0 missing names. The five functions of
+  this unit no longer have address labels: `tools/link_unit.py` renamed their
+  original symbols to their compiled mangled names.
