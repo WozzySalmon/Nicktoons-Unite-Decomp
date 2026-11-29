@@ -25,6 +25,16 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   of a class without a destructor calls its free (`include/toshi/TMemory.h`). The
   size in `li r3, N` must match, so unknown classes need padding to their size.
 - Constructors return `this`: `m_p = new T; if (!m_p->Init()) return;` reuses r3.
+- A cast to a class whose base sits at an offset (an entity from its TObject at
+  0x18) adds a null check when it converts a pointer (`cmpwi rX,0; beq; subi
+  r4,rX,0x18`) and none when it converts a reference
+  (`&static_cast<ANTWorldEntity &>(a_rObject)`: a bare `subi`), and none
+  either for `static_cast<T *>(&a_rObject)`: GCC knows the address of a
+  reference isn't null. Through a local pointer (`TObject *p = &a_rObject;`)
+  the check comes back. ProDG doesn't remove a null check after the pointer
+  was dereferenced. This is how entity slot 32 was found to take a
+  `TObject &` (APropTriggerTogether: no check; APropSectionRespawnPoint:
+  a check).
 - An inline destructor `virtual ~T() {}` stores its own vtable pointer and calls the
   base destructor with the in-charge flag; an implicit one doesn't store its
   own (an inline base destructor inlined into it still stores the base's).
