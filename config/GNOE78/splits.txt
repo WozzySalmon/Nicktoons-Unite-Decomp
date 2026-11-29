@@ -1197,10 +1197,12 @@ game/AParticleEffectTrigger.cpp:
 	.rodata     start:0x80073E48 end:0x800741B8
 	.bss        start:0x8012A1A4 end:0x8012A1D4
 
-game/Unk7F1240DC.cpp:
+game/APropBall.cpp:
 	.vmtext     start:0x7F1240DC end:0x7F124A04
 	.ctors      start:0x7F314C40 end:0x7F314C44
 	.dtors      start:0x7F315524 end:0x7F315528
+	.rodata     start:0x800741B8 end:0x80074560
+	.bss        start:0x8012A1D4 end:0x8012A204
 
 game/Unk7F124A04.cpp:
 	.vmtext     start:0x7F124A04 end:0x7F1277E8

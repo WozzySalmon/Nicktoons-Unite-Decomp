@@ -9,6 +9,7 @@ class TString8;
 class TVector4;
 class TUnk7F05BBAC;
 class TUnk7F2A7624;
+class TUnk7F022F6C; // APropBall's Unk7F1244CC reads m_iUnk44 at model + 0x18
 class TSkeletonInstance;
 
 // A model instance (its unit is not decompiled yet). Only what
@@ -28,7 +29,9 @@ public:
     TUnk7F2A7624 *m_pUnk04; // 0x4: the transform object a bone matrix is read from
     TUINT8 m_aUnk08[0xC];   // 0x8..0x13
     TUINT8 m_uiUnk14;      // 0x14
-    TUINT8 m_aUnk15[0xB];  // 0x15..0x1F
+    TUINT8 m_aUnk15[0x3];  // 0x15..0x17
+    TUnk7F022F6C *m_pUnk18; // 0x18
+    TUINT8 m_aUnk1C[0x4];   // 0x1C..0x1F
     TVector4 m_vUnk20;     // 0x20..0x2F: the four floats fn_7F1EDF00 writes
     TUINT8 m_aUnk30[0x20]; // 0x30..0x4F
     // ACalamitousTurret clears this vector when its timer expires.

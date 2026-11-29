@@ -5560,3 +5560,45 @@ Findings worth keeping:
     vtable, the class name); `.bss` is the 0x30 `ms_oClass` at 0x8012B990.
     Including `toshi/TTextureFactory.h` first after `<new>` puts the strings
     in the original order.
+- `game/APropBall.cpp` (was `game/Unk7F1240DC.cpp`) has its real source but stays
+  NonMatching: `Unk7F1244CC__9APropBall`, `Unk7F1246DC__9APropBallR9TPString8`
+  and the destructor do not match. It is a 0x270-byte pickupable ball: the
+  constructor builds a 0x50 collision probe and looks up a counted model with
+  the pooled name at `lbl_80196BE4`. Slot 32 checks whether the other object is
+  a character, calls its motor's `Unk17` with the ball's vector at 0x170 and
+  sets that vector's y to -4.0f; it is VERIFIED with main's
+  `Unk7F0836B8(TObject &, TVector4 *)` signature and the mangled name
+  `Unk7F0836B8__9APropBallR7TObjectP8TVector4`. The class has three vtables
+  (`_vt.9APropBall` at 0x80074240, `.7TObject` at 0x80074528 and
+  `.12TUnk7F13ED24` at 0x80074220); its `"bad_alloc"`, error string, six floats
+  and name fill 0x800741B8-0x80074560. The static initialiser, constructor,
+  create functions, all five small overrides, slot 32, the inline slot-49
+  override and the three vtables/rodata bytes match.
+- After the rebase, main's shared declarations are used unchanged wherever they
+  exist: slot 28 returns `TVector4 *`, slot 32 takes `TObject &`/`TVector4 *`,
+  slot 33 takes `(void *, TINT, TVector4 *)`, slot 66 takes `const TVector4 &`,
+  slot 72 takes no arguments. Only two shared return types needed correcting
+  from the asm: slot 48 (`fn_7F16A154`) and slot 49 (`fn_7F0846A4`,
+  `fn_7F16A11C`) return `TBOOL`. The only member main lacked was the counted
+  model's field at model + 0x18, added as `AModelInstancePad::m_pUnk18` at its
+  offset without changing the class size. The 0xD0 field is main's `m_pAnimD0`,
+  cast to the counted-model placeholder here.
+- The parent header `APropPickupable.h` derives from main's shared
+  `AWorldPropAnimated` (its TClass parent). `vtdiff.py` of lbl_80088D08 against
+  lbl_8007A1A8 gives only slots 1, 11, 33, 34, 35, 48, 49 and new 81-91; the
+  header declares those (84-91 as new, since AWorldPropAnimated has 81-83), so
+  it does not duplicate an ancestor's slots. `APropPickupable` is 0x24C bytes,
+  leaving APropBall's members at 0x254..0x26F; the eight bytes at 0x24C are
+  padding, since without them GCC puts the counted pointers at 0x250/0x254.
+- The remaining `-1.0f` at 0x80074218 belongs to the original's slot 32 code;
+  it is absent from this object's `.rodata`, but the original bytes are linked.
+  All of this unit's formerly `fn_` functions, plus the constructor, destructor,
+  slot 49 and its three vtables, were renamed through `link.json`; no
+  declaration here carries an `__asm__` label from another unit's function.
+- Unresolved: the original's TRef assignments leave a dead null-pointer branch
+  and increment in the destructor, `Unk7F1244CC__9APropBall` and
+  `Unk7F1246DC__9APropBallR9TPString8`; ProDG 3.7 removes that code here,
+  including with OpenBarnyard's `Create`/`Destroy` bodies and with the increment
+  moved out of line. Earlier attempts to move ACameraCollisionEdge's free
+  stand-ins into inline members or to replace its class `operator new` broke
+  the linked bytes, so those two files remain at main's version.

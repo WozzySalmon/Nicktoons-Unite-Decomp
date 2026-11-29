@@ -561,6 +561,7 @@ config.libs = [
             Object(NonMatching, "game/AProjectileCrockerSpawnGrunt.cpp"),
             Object(NonMatching, "game/AProjectileFlareFalling.cpp"),
             Object(NonMatching, "game/AProjectileGhostRageVortex.cpp"),
+            Object(NonMatching, "game/APropBall.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())
