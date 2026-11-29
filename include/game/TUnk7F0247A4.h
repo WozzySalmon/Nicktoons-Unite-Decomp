@@ -14,7 +14,7 @@ public:
 
     TUINT8 m_aUnk00[0x10];                    // 0x00..0x0F
     ANamedAnimationSet *m_pNamedAnimationSet; // 0x10 (AAnimatableObject's 0x28)
-    TUINT8 m_aUnk14[0x14];                    // 0x14..0x27: fn_7F0247A4 writes through 0x20
+    TUINT8 m_aUnk14[0x10];                    // 0x14..0x23: fn_7F0247A4 writes through 0x20
 };
 
 #endif
