@@ -6105,3 +6105,40 @@ behaviour for a target and pushes a sequence near it on task 0x1B.
 - The manager constructor and the default `ACrystal` constructor are declared
   without labels and were renamed to their ProDG names in `symbols.txt`; the
   singleton's symbol likewise follows the class's current name.
+- `game/APropTriggerSS.cpp` (was `game/Unk7F154BB0.cpp`) is linked. The class
+  reads its properties (`Unk7F0828CC`): a pooled string "Sequence" and a
+  boolean "EndLevel". Slot 32 (after APropTrigger's slot-72 player test) and
+  slot 43 call `Unk7F154D98`, which starts that named scripted sequence: it
+  requires a nonempty name, a clear 0x104 flag and no running sequence, marks
+  the flag, empties the TUnk7F13ED24 list, looks the name up twice in the
+  controller at lbl_80195F00 (skipping a found object whose word at 0x3C is
+  1), then pushes a new ASSeqState. Slot 72 extends the parent's test with an
+  APlayerEntity check on the `TObject &` it receives and calls that entity's
+  slot 81; `static_cast<ANTWorldEntity &>(a_rObject)` gives the -0x18 owner
+  adjustment without a null check, and `static_cast<ANTCharEntity &>` from
+  that reference is a no-op. The inline destructor lets TPString8's implicit
+  member destructor release the name; it also installs the three vtable
+  pointers.
+  - Both shared virtual overrides now copy `APropTrigger.h`'s argument lists:
+    slot 32 is `(TObject &, TVector4 *)` and slot 72 is `(TObject &)`. Using a
+    pointer instead of the reference for slot 32, or declaring slot 72 without
+    the reference, makes a new slot and shifts the three vtables. The two
+    functions were renamed in symbols.txt by link_unit.py to their mangled
+    names (`Unk7F0836B8__14APropTriggerSSR7TObjectP8TVector4` and
+    `Unk7F153FCC__14APropTriggerSSR7TObject`); no function here keeps an
+    `__asm__` label.
+  - A user-written inline constructor would be emitted out of line after the
+    static initialiser and shift every later function. The two zero words at
+    0x100/0x104 instead come from two 4-byte members whose own constructors
+    initialise them, so the create functions still call fn_7F153A10 directly.
+  - The first condition in `Unk7F154D98` needs a ternary over `m_pPtr` (not
+    `GetString8()`) to produce `srwi.`/`mfcr` and the null branch that
+    materialises 1; the later name uses need TPString8's conversion operator,
+    whose null test jumps to the empty string (`GetString8()` jumps the other
+    way). `fn_7F23AC6C` is deliberately called twice, once per operand of the
+    `||`.
+  - The `.rodata` range is 0x80083098-0x800833A8 (two strings, three vtables,
+    the class name) and `.bss` is 0x8012AE70-0x8012AEA0 (just `ms_oClass`).
+    All ordinary functions verify; the two `_GLOBAL_` wrappers stay UNVERIFIED
+    in fncmp because they call the `scope:local` static initialiser, while
+    objdiff reports 100% code and complete data.

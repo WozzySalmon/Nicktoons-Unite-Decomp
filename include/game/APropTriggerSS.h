@@ -1,0 +1,43 @@
+#ifndef GAME_APROPTRIGGERSS_H
+#define GAME_APROPTRIGGERSS_H
+
+#include "game/APropTrigger.h"
+#include "toshi/TPString8.h"
+
+// An APropTrigger that starts a scripted sequence when a player enters it.
+// The property list supplies the sequence's name ("Sequence") and the
+// EndLevel flag; 0x100 and 0x104 are extra state of this class.
+class APropTriggerSS : public APropTrigger {
+    TDECLARE_CLASS();
+
+public:
+    // The create functions inline this constructor. GCC also writes it out
+    // of line here (this unit has the vtable), and the original linker
+    // removed that unused copy: TSTRIPPED, defined after the class.
+    APropTriggerSS() TSTRIPPED;
+
+    // The inline destructor's only work is the implicit TPString8 member
+    // destructor (the pooled sequence name); GCC writes the three vtable
+    // assignments at the start of its body.
+    virtual ~APropTriggerSS() {}
+
+    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34 and TUnk7F13ED24 slot 2
+    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk); // slot 32
+    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual TBOOL Unk7F153FCC(TObject &a_rObject); // slot 72
+
+    void Unk7F154D98();
+
+    TINT m_iUnk100;          // 0x100: the EndLevel property
+    TINT m_iUnk104;          // 0x104: set once the sequence has been started
+    TPString8 m_strSequence; // 0x108
+    TUINT8 m_aUnk10C[4];     // 0x10C..0x10F
+};
+
+inline APropTriggerSS::APropTriggerSS()
+    : m_iUnk100(0)
+    , m_iUnk104(0)
+{
+}
+
+#endif

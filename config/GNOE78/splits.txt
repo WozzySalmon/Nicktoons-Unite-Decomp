@@ -1596,10 +1596,12 @@ game/APropTriggerReverb.cpp:
 	.rodata     start:0x80082D98 end:0x80083098
 	.bss        start:0x8012AE40 end:0x8012AE70
 
-game/Unk7F154BB0.cpp:
+game/APropTriggerSS.cpp:
 	.vmtext     start:0x7F154BB0 end:0x7F1550DC
 	.ctors      start:0x7F314D48 end:0x7F314D4C
 	.dtors      start:0x7F31562C end:0x7F315630
+	.rodata     start:0x80083098 end:0x800833A8
+	.bss        start:0x8012AE70 end:0x8012AEA0
 
 game/APropTriggerText.cpp:
 	.vmtext     start:0x7F1550DC end:0x7F155494
