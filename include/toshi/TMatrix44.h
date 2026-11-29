@@ -6,6 +6,7 @@
 class TPlane;
 class TQuaternion;
 class TVector3;
+class TVector4;
 
 // Toshi's 4x4 matrix (0x40 bytes), with only what the skeleton code uses.
 // The code is in game/Unk7F292AE8.cpp, not decompiled yet: the functions
@@ -29,6 +30,12 @@ public:
     // a_rOut = a_rcMatrix * a_rcVector (OpenBarnyard's).
     static void TransformVector(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector)
         __asm__("fn_7F2934D4");
+    // Sets the matrix's rotation from a direction and an up vector, which
+    // chooses the remaining axis (AParticleAttractor::Apply).
+    void Unk7F2933F8(const TVector4 &a_rcDirection, const TVector4 &a_rcUp) __asm__("fn_7F2933F8");
+    // a_rOut = this * a_rcVector (a TVector4, with a translation column).
+    static void Unk7F293550(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector)
+        __asm__("fn_7F293550");
 
     // Rotations about one axis and a scale (OpenBarnyard's; the names come
     // from TTransformObject's Euler mode, which calls them in its axis order).

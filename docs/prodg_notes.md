@@ -1089,6 +1089,15 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   variables, `register`, the declaration first, `?:` forms, `== TFALSE`,
   a found flag, the branches swapped. The second part
   (`m_uiAlpha = iAlpha = TFLOAT(iAlpha);`, chained) matches.
+- `game/AParticleAttractor.cpp` (was `game/Unk7F22D7C4.cpp`) has its real
+  source but stays NonMatching: `Apply` (fn_7F22D8F4, 292 instructions)
+  has the same instructions in another register allocation. The original
+  keeps `&TVector4::VEC_NEGY` in r24 for both its uses, saves r22-r31
+  (ours r21-r31) and has a 0xF0-byte frame (ours 0xF8: 8 bytes more of
+  locals). Reading the emitter pointer (the particle's 0x50, then 0xC)
+  before the matrix copy puts its first load where the original has it.
+  Everything else matches. The position flag is the emitter type's 0xDC
+  (`AParticleEmitterType.h`).
 - `game/AParticleColour.cpp` (was `game/Unk7F22DEA4.cpp`) is linked:
   fades a particle's colour from its emitter type's (0x74) to C0 over its
   life or its test's range. Findings:

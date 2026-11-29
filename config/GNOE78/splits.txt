@@ -2362,10 +2362,12 @@ game/AParticleAlpha.cpp:
 	.rodata     start:0x800A6670 end:0x800A6748
 	.bss        start:0x8012D664 end:0x8012D694
 
-game/Unk7F22D7C4.cpp:
+game/AParticleAttractor.cpp:
 	.vmtext     start:0x7F22D7C4 end:0x7F22DEA4
 	.ctors      start:0x7F315048 end:0x7F31504C
 	.dtors      start:0x7F3158F4 end:0x7F3158F8
+	.rodata     start:0x800A6748 end:0x800A6828
+	.bss        start:0x8012D694 end:0x8012D6C4
 
 game/AParticleColour.cpp:
 	.vmtext     start:0x7F22DEA4 end:0x7F22E53C

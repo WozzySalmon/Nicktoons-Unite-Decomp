@@ -74,6 +74,11 @@ public:
         TVector4 vResult(x + a_rcOther.x, y + a_rcOther.y, z + a_rcOther.z, w);
         return vResult;
     }
+    TVector4 operator-(const TVector4 &a_rcOther) const
+    {
+        TVector4 vResult(x - a_rcOther.x, y - a_rcOther.y, z - a_rcOther.z, w);
+        return vResult;
+    }
     TVector4 operator*(TFLOAT a_fScalar) const
     {
         TVector4 vResult;

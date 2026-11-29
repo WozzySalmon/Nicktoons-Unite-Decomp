@@ -11,6 +11,7 @@
 // yet: the functions keep their addresses' names.
 class PProperties;
 class PPropertyValueArray;
+class TVector4;
 
 // A property's value (OpenBarnyard's PPropertyValue): its type is a TClass.
 class PPropertyValue {
@@ -79,6 +80,10 @@ public:
         __asm__("fn_7F286464");
     TBOOL GetRequiredPropertyValue(TPString8 &a_rOut, const TPString8 &a_rcName) const
         __asm__("fn_7F286488");
+    // The reader's vector getter writes the three components of a vector
+    // (AParticleAttractor::Create), leaving its fourth alone.
+    TBOOL GetRequiredPropertyValue(TVector4 &a_rOut, const TPString8 &a_rcName) const
+        __asm__("fn_7F2864AC");
 };
 
 class PPropertyReader {
