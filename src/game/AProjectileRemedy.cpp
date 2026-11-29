@@ -13,7 +13,7 @@ extern TPString8 lbl_801971DC;
 TDEFINE_CLASS(AProjectileRemedy, AProjectile, 0x10000, 16);
 
 AProjectileRemedy::AProjectileRemedy()
-    : AProjectile((void *)1)
+    : AProjectile(1)
 {
     m_pUnk44 = TNULL;
     m_pUnk4C = TNULL;

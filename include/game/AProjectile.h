@@ -13,7 +13,7 @@ class AProjectile : public T2GenericDList::Node, public TObject {
     TDECLARE_CLASS();
 
 public:
-    AProjectile(void *a_pUnk38) __asm__("fn_7F16C494");
+    AProjectile(TINT a_iUnk38) __asm__("fn_7F16C494");
     virtual ~AProjectile();
 
     virtual void Unk03(TFLOAT a_fDeltaTime) __asm__("fn_7F16C550");
@@ -32,7 +32,7 @@ public:
     TVector4 m_vUnk20;  // 0x20
     TINT m_iUnk30;      // 0x30
     TFLOAT m_fUnk34;    // 0x34: 6.0f from Unk7F16C540
-    void *m_pUnk38;     // 0x38: set by the constructor
+    TINT m_iUnk38;      // 0x38: set by the constructor (AProjectileRemedy passes 1, AProjectileDrip 3)
     TUINT8 m_aUnk3C[4]; // 0x3C
 };
 

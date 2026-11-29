@@ -104,10 +104,10 @@ TINT Unk7F16C440(TINT a_iUnk)
 
 TDEFINE_CLASS_NORUNTIME(AProjectile, TObject, 0x10000, 1);
 
-AProjectile::AProjectile(void *a_pUnk38)
+AProjectile::AProjectile(TINT a_iUnk38)
 {
     m_iUnk30 = 0;
-    m_pUnk38 = a_pUnk38;
+    m_iUnk38 = a_iUnk38;
 }
 
 AProjectile::~AProjectile() {}
