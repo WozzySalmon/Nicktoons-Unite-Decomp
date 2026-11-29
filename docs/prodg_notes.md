@@ -6991,3 +6991,22 @@ UNVERIFIED as expected, and two functions differ:
   `python3 configure.py` fail independently of this unit; the check above
   was run with that duplicate line removed temporarily and restored
   afterwards.
+- `game/AWeaponFreezeRay.cpp` (was `game/Unk7F191D90.cpp`) has its real source but
+  stays NonMatching: the TClass, static name, `bad_alloc` block and 10 of the 20
+  functions match; the remaining 8 functions differ in register allocation and
+  TRef instantiation. The class is a Timmy weapon: it holds two counted models
+  (`fx_snowflake`, `fx_glowwhite`), caches the "nozzle" joint of the first in a
+  PowerupData object, starts/stops a snow effect from `fn_7F21D4E8`, and aims
+  projectiles with the entity motor's damage float.
+- The original writes its model references through `TRef` assignments whose
+  decrement is emitted in a callee-saved register across calls (`subi` rather
+  than `addi r9,r9,-1`), which keeps the null-increment branch alive. Writing
+  the same TRef assignment in the source produces the branch in `r0`, which
+  ProDG folds away; this accounts for most of the remaining differences in the
+  constructor, destructor, Unk64, Unk7F18B490, Unk70 and Unk7F18BA10.
+- The entity's damage part at 0x9C is read through `ANTWorldEntity::m_pMotor`
+  (the same object `AWeaponGhostFist` queries) instead of a byte cast.
+- `AModelInstance.h` gained four model helpers and `TUnk80195C20.h` two
+  projectile-fill helpers. On the rebased main, `TUnk7F22CF48Obj` already has
+  the velocity vector at 0x20; only the six freeze-ray tuning floats at
+  0x78..0x90 needed splitting out of `TUnk8019599CInner::m_aUnk78`.

@@ -36,7 +36,13 @@ public:
     TFLOAT m_fUnk68;       // 0x68
     TUINT8 m_aUnk6C[0x8];  // 0x6C..0x73
     TFLOAT m_fUnk74;       // 0x74: AProjectilePocketPoofer divides its time step by this
-    TUINT8 m_aUnk78[0x1C]; // 0x78..0x93
+    TFLOAT m_fUnk78;       // 0x78: the freeze ray's wide-beam speed
+    TFLOAT m_fUnk7C;       // 0x7C: the freeze ray's narrow-beam speed
+    TFLOAT m_fUnk80;       // 0x80: the freeze ray's wide-beam rotation
+    TFLOAT m_fUnk84;       // 0x84: the freeze ray's time-step scale
+    TFLOAT m_fUnk88;       // 0x88: the snowflake model's velocity
+    TFLOAT m_fUnk8C;       // 0x8C: the glow model's velocity
+    TFLOAT m_fUnk90;       // 0x90
     TFLOAT m_fUnk94;       // 0x94: AJellyFishSchedule's slot 17 reads it
     TUINT8 m_aUnk98[0x54]; // 0x98..0xEB
     TFLOAT m_fUnkEC;       // 0xEC: ACrystalFire reads these two bounds

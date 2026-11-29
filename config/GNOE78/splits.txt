@@ -2034,10 +2034,12 @@ game/Unk7F18FBD8.cpp:
 	.ctors      start:0x7F314E58 end:0x7F314E5C
 	.dtors      start:0x7F315738 end:0x7F31573C
 
-game/Unk7F191D90.cpp:
+game/AWeaponFreezeRay.cpp:
 	.vmtext     start:0x7F191D90 end:0x7F192F74
 	.ctors      start:0x7F314E5C end:0x7F314E60
 	.dtors      start:0x7F31573C end:0x7F315740
+	.rodata     start:0x8008D468 end:0x8008D5E0
+	.bss        start:0x8012BD00 end:0x8012BD3C
 
 game/AWeaponGhostBaton.cpp:
 	.vmtext     start:0x7F192F74 end:0x7F19315C
