@@ -36,7 +36,7 @@ void AProjectileRemedy::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20
         lbl_801971DC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk44) {
         TUnk7F22CE88Obj *pObj = ((TUnk7F22CE88Obj *)m_pUnk44)->Unk7F22CE88Ex(lbl_801971DC);
-        m_pUnk4C = (AParticle *)pObj->Unk7F233D80();
+        m_pUnk4C = pObj->Unk7F233D80();
         if (m_pUnk4C) {
             m_pUnk4C->m_vUnk10 = a_rUnk10;
             m_pUnk4C->m_uiColour = 0xFFFFFFFF;

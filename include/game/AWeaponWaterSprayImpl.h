@@ -27,7 +27,8 @@ public:
 class TUnk7F22CE88Obj {
 public:
     TUnk7F22CE88Obj *Unk7F22CE88Ex(const class TPString8 &a_rName) __asm__("fn_7F22CE88");
-    void *Unk7F233D80() __asm__("fn_7F233D80");
+    // The effect's particle (AProjectileRemedy, ACrystalCentre).
+    class AParticle *Unk7F233D80() __asm__("fn_7F233D80");
     TBOOL Unk7F233E20() __asm__("fn_7F233E20");
 
     TUINT8 m_aUnk0[0xC]; // 0x0

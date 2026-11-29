@@ -39,6 +39,7 @@ public:
     union {
         TINT m_iUnk6C;
         TFLOAT m_fUnk6C;
+        class TMatrix44 *m_pUnk6C; // ACrystalCentre and ACrystalFire set their effect matrix here
     };
     TFLOAT m_fUnk70;      // 0x70
     TFLOAT m_fUnk74;      // 0x74

@@ -9,7 +9,7 @@
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/ARandom.h"
-#include "game/TUnk7F233D80.h"
+#include "game/AParticle.h"
 #include "toshi/TMath.h"
 
 // Pooled string (a TPString8Initialiser table fills it in).
@@ -46,7 +46,7 @@ void ACrystalCentre::Unk7F1FB784(const TVector4 &a_rUnk1, const TVector4 &a_rUnk
         lbl_80196FFC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect != 0) {
         m_pUnk1E4 = pEffect->Unk7F22CE88Ex(lbl_80196FFC);
-        TUnk7F233D80 *pObj = (TUnk7F233D80 *)m_pUnk1E4->Unk7F233D80();
+        AParticle *pObj = m_pUnk1E4->Unk7F233D80();
         if (pObj != 0) {
             TVector4 v = a_rUnk1;
             v.w += -0.02f;
