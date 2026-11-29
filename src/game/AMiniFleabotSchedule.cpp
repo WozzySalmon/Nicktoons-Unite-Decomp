@@ -1,0 +1,150 @@
+// Unit 0x7F0FE490-0x7F0FEC20 (to be game/AMiniFleabotSchedule.cpp):
+// AMiniFleabotSchedule (include/game/AMiniFleabotSchedule.h).
+
+#include <new>
+// Nothing here uses it, but the original's .rodata has its strings after
+// "bad_alloc", so the file includes the header that emits them.
+#include "toshi/TRenderName.h"
+#include "game/AMiniFleabotSchedule.h"
+#include "game/AMiniFleabot.h"
+#include "game/AEnemy.h"
+#include "game/ARandom.h"
+#include "game/TUnk80195B58.h"
+
+// The constants the original holds in this unit's .rodata, in emission order.
+extern const TUnk7F1C2378Pair s_aMiniFleabotMissileTasks[3] = {
+    {7, 0.0f}, {0x86, 5.0f}, {0xF, 0.0f},
+};
+extern const TUnk7F1C2378Pair s_aMiniFleabotMoveTasks[3] = {
+    {7, 0.0f}, {0x87, 0.0f}, {0xF, 0.0f},
+};
+// The int table after the vtable and the class name.
+static const TINT s_aiMiniFleabotTasks[10] = {
+    0x64, 4, 0x16, 0x17, 0x10, 9, 0xA, 0xB, 0x13, 0x14,
+};
+
+TClass *AMiniFleabotSchedule::GetClass() const { return &ms_oClass; }
+TObject *AMiniFleabotSchedule::CreateTObject() { return (TObject *)new AMiniFleabotSchedule(); }
+TObject *AMiniFleabotSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AMiniFleabotSchedule(); }
+
+void AMiniFleabotSchedule::InitialiseClass()
+{
+    const void *pList = s_aiMiniFleabotTasks;
+    g_oUnk80129520.m_iUnk0 = 0x63;
+    g_oUnk80129520.Get(0x63)->Unk7F1C27E4(0x63, s_aMiniFleabotMoveTasks, 3, pList, 10, "MiniFleabot_Missile");
+    g_oUnk80129520.Get(0x64)->Unk7F1C27E4(0x64, s_aMiniFleabotMissileTasks, 3, pList, 10, "MiniFleabot_Move");
+}
+
+void AMiniFleabotSchedule::DeinitialiseClass() {}
+
+AMiniFleabotSchedule::AMiniFleabotSchedule()
+    : m_fUnk58(1.0f), m_iUnk5C(0)
+{
+}
+
+void AMiniFleabotSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
+{
+    if (a_iUnk == 0x63) {
+        // The owner is the enemy's entity part, 0x10 into AEnemy; a cast adds a
+        // null check the original doesn't have (as in AFleabotBossSchedule).
+        ((AMiniFleabot *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0FBA10();
+        return;
+    }
+    Unk7F0C6F68(a_iUnk);
+}
+
+void AMiniFleabotSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
+{
+    if (a_iUnk == 0x10) {
+        TUINT8 *pBytes = (TUINT8 *)m_pUnk0C - 0x10;
+        ((AEnemy *)pBytes)->Unk7F0C07D8();
+        return;
+    }
+    AEnemySchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
+}
+
+TBOOL AMiniFleabotSchedule::Unk7F1C0EC0(TINT a_iUnk)
+{
+    switch (a_iUnk) {
+    case 4:
+    case 0x86: {
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x60, -1.0f);
+        TFLOAT fMin = g_pUnk80195B58->m_pUnk0->m_fUnk10;
+        TFLOAT fMax = g_pUnk80195B58->m_pUnk0->m_fUnkC;
+        TFLOAT fValue = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
+        TINT iCount = m_iUnk5C;
+        m_fUnk58 = fValue;
+        m_fUnk58 = fValue + g_pUnk80195B58->m_pUnk0->m_fUnk14 * (TFLOAT)iCount;
+        m_iUnk5C = iCount + 1;
+        return TTRUE;
+    }
+    case 0x87: {
+        m_iUnk5C = 0;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x65, -1.0f);
+        TFLOAT fMin = g_pUnk80195B58->m_pUnk0->m_fUnk1C;
+        TFLOAT fMax = g_pUnk80195B58->m_pUnk0->m_fUnk18;
+        m_fUnk58 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
+        return TTRUE;
+    }
+    case 0xF:
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(2, -1.0f);
+        return TTRUE;
+    default:
+        return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
+    }
+}
+
+void AMiniFleabotSchedule::Unk7F1C0358(TINT a_iUnk)
+{
+    switch (a_iUnk) {
+    case 4:
+    case 0x86:
+        if (((AMiniFleabot *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk400 == 0
+            && ((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() == 0x63)
+            Unk7F1C0C58(a_iUnk, 0);
+        // fall through
+    case 0x87:
+        if (!(m_pUnk18->m_fUnkC <= g_pUnk80195B58->m_pUnk0->m_fUnk20))
+            Unk7F1C0C58(a_iUnk, 0);
+        return;
+    case 0x10:
+        if (Unk7F0C7660() != 0)
+            Unk7F1C0C58(a_iUnk, 0);
+        return;
+    case 0xF: {
+        TUnk7F1C2810 *pManager = m_pUnk18;
+        if (!(pManager->m_fUnkC <= m_fUnk58)) {
+            Unk7F1C0C58(pManager->m_pUnk4 != TNULL
+                            ? (*pManager->m_pUnk4)[pManager->m_iUnk0].m_iUnk0 : -1, 0);
+        }
+        return;
+    }
+    case 0x1E:
+        if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() != 0x1B)
+            Unk7F1C0C58(a_iUnk, 0);
+        return;
+    default:
+        AEnemySchedule::Unk7F1C0358(a_iUnk);
+    }
+}
+
+void *AMiniFleabotSchedule::Unk7F1C1D6C(TINT a_iUnk)
+{
+    TBOOL bInRange = 0;
+    if (a_iUnk >= g_oUnk80129520.m_iUnk0)
+        bInRange = (a_iUnk < g_oUnk80129520.m_iUnk0 + 2);
+    if (bInRange)
+        return g_oUnk80129520.Get(a_iUnk);
+    return AEnemySchedule::Unk7F1C1D6C(a_iUnk);
+}
+
+TFLOAT AMiniFleabotSchedule::StrippedNegOne() { return -1.0f; }
+
+TClass AMiniFleabotSchedule::ms_oClass("AMiniFleabotSchedule", &AEnemySchedule::ms_oClass,
+                                       AMiniFleabotSchedule::CreateTObject,
+                                       AMiniFleabotSchedule::CreateTObjectInPlace,
+                                       AMiniFleabotSchedule::InitialiseClass,
+                                       AMiniFleabotSchedule::DeinitialiseClass,
+                                       0x10000, sizeof(AMiniFleabotSchedule), 4);
+
+TUnk7F1C27E4Table<2> g_oUnk80129520;

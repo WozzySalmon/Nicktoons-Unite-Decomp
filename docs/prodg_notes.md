@@ -4528,3 +4528,30 @@ vtable, and a TPString8Static holds "L13_CS2".
 - The five overrides are the unit's own functions: they are declared without
   original-name labels and `symbols.txt` uses their mangled names, added to
   `link.json`'s renames.
+- `game/AMiniFleabotSchedule.cpp` (was `game/Unk7F0FE490.cpp`) is linked: all 15
+  functions and all five sections are 100% in objdiff, both OKs. The schedule
+  registers "MiniFleabot_Missile" and "MiniFleabot_Move" in a 2-record table at
+  0x80129520. Its slot 16 picks a random delay from the MiniFleabotData floats
+  at `m_pUnk0->0xC/0x10/0x14`, using `TRandom::GetFloat()` for a range and
+  `m_iUnk5C` for a growing offset; slot 17 checks the current manager task and
+  enemy type before forwarding.
+- The task tables must be `extern const` (external linkage) to be emitted before
+  the string literals; a `static const int` list is emitted after the vtable and
+  class name. A side effect is that GCC names this unit's `_GLOBAL_.I`/`.D`
+  functions after `s_aMissileTasks`, while the original's are named after
+  `GetClass`; link.json renames the original two symbols to the compiled names.
+  The five virtual overrides are declared without `__asm__` labels and renamed
+  in link.json / tools/rename.py to their mangled C++ names.
+- Statement order inside the two float assignments matters: the second
+  `m_fUnk58` store has to precede `m_iUnk5C = iCount + 1` or ProDG schedules the
+  increment and the constants into different registers.
+- Three slot offsets in the shared headers needed care: the component pointer at
+  0x0C minus 0x10 is the AEnemy (slot 146, `Unk7F0C07D8`, is called for id 0x10),
+  the word at component+0x3F0 is the mini fleabot's 0x400 (AMiniFleabot
+  derives from AEnemy; fn_7F0FBA10 is its member), and the call at
+  vtable+0x90 is slot 18 (`Unk7F0C7660()`), not slot 16. `ANTWorldEntity`'s slot
+  24 (`Unk7F084624`) returns the word at 0x88, so its declaration was changed
+  from `void` to `TINT` after the original compared the result with 0x63/0x1B.
+- The table at `.bss` 0x80129520 is the unit's own `TUnk7F1C27E4Table<2>`; it
+  was renamed from `lbl_80129520` to `g_oUnk80129520` in link.json. The
+  `stripped -1.0f` at `.rodata` 0x8006D80C is emitted by a TSTRIPPED member.
