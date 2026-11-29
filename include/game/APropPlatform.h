@@ -16,10 +16,32 @@ class APropPlatform : public AWorldPropAnimated {
 
 public:
     APropPlatform() __asm__("fn_7F14E730");
+    APropPlatform(const class TPString8 &a_rName, TINT a_iUnk) __asm__("fn_7F14E910");
 
 
     void Unk7F14FDE4(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime) __asm__("fn_7F14FDE4");
     void Unk7F14FC98(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime) __asm__("fn_7F14FC98");
+    // APropPlatform's overrides of AWorldPropAnimated's slots (its unit is
+    // still original code): they are needed here to write its vtable.
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F14F1E0"); // slot 11
+    virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F13DAB8"); // slot 14
+    virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, ANTWorldEntity *a_pEntity) __asm__("fn_7F1504D4"); // slot 31
+    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3) __asm__("fn_7F150428"); // slot 32
+    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F14ED44"); // slot 34
+    virtual void Unk7F084654() __asm__("fn_7F150574"); // slot 35
+    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2) __asm__("fn_7F1504C0"); // slot 43
+    virtual void Unk7F0846CC() __asm__("fn_7F150914"); // slot 54
+    virtual void Unk7F082B04(const TVector4 &a_rcColour) __asm__("fn_7F1503B4"); // slot 66
+
+    virtual void Unk7F1505B0() __asm__("fn_7F1505B0"); // slot 84
+    virtual void Unk7F150928(TUnk7F15000C a_oPos1, TUnk7F15000C a_oPos2,
+                             TFLOAT a_fDeltaTime) __asm__("fn_7F150928"); // slot 85
+    virtual void Unk7F14F90C() __asm__("fn_7F14F90C"); // slot 86
+    virtual void Unk7F15000C(TUnk7F15000C a_oPos1, TUnk7F15000C a_oPos2,
+                             TVector4 *a_pVector, TFLOAT a_fUnk) __asm__("fn_7F15000C"); // slot 87
+    virtual void Unk7F14FEEC() __asm__("fn_7F14FEEC"); // slot 88
+    virtual void Unk7F15092C() __asm__("fn_7F15092C"); // slot 89
+
 
     TINT m_iUnk170;           // 0x170
     TUINT8 m_aUnk174[0x20];   // 0x174

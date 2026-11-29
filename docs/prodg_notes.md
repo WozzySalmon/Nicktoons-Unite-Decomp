@@ -7657,3 +7657,47 @@ collision filter by -VEC_NEGY times slot 28's vector's y component.
 - Main's declarations are used throughout: `AModelInstance::Unk7F05BBDC(const TMatrix44 &)`, `TMatrix44::IDENTITY`, main's `TBOOL PlayAnimation` (its result is unused here), `AAnimatableObject::GetModelRef()` for counted models, and main's `AShield` slots 85/86 (`TBOOL` for both; the earlier TINT change to slot 85 was dropped in the rebase and the code still compiles and verifies). Only two members main lacks were added to its headers: `AAnimatableObject::Unk7F0210AC` and `TUnk7F022F6C::Unk7F0246C8` (ATimmyWeapon.h); `APlayerEntity::Unk7F0A5660` is another local addition. The newest main turned `TUnk80195B1C::m_fUnk10` into a pointer to a second parameter object, which matches the asm (`lwz r9,0x10(r11); lfs f0,0(r9)`); the source now uses `g_pUnk80195B1C->m_pUnk10->m_fUnk00`, and `m_fUnk00` was split out of main's `m_aUnk0` at offset 0 without changing any other field offsets. A `TSTRIPPED UnkStripped()` documents the four zero bytes after "bad_alloc"; its "" is merged with TRenderName.h's. The m2c draft's `fn_7F05CBEC` call in fn_7F1EB470 was wrong: the original only calls that function twice in the constructor, both on the model at 0x3C; the +0x28 object is only counted and released there.
 - Tool note: `fncmp --all` pairs the five large functions with the wrong compiled symbols when several constructor/destructor-like functions exist; use explicit `SYMBOL=TARGET` pairs. Variant searches over declaration/statement order improved fn_7F1EB470 to 64 differing instructions (two member stores instead of `Set(0,0,0,0)`), fn_7F1EB610 to 75 (a temporary `TVector4` for the model vector) and the constructor to 55 (`GetModelRef()` for the counted model); the destructor is down to 4 differing instructions (scheduling of `li r0,0` against the load of `m_pAnimD0->m_oUnk18.m_pNamedAnimationSet`). None reached a full match.
 - `game/AWeaponQuarterBackGear.cpp` (was `game/Unk7F1974E8.cpp`) has its real source but stays NonMatching after the shared-header review. Jimmy's gear keeps TRef-counted helmet/pads models, their spine/head bones, attack timers and motor/particle state. 16 of 26 functions verify, including the constructor, destructor and registration. The remaining differences are temporary TRef register allocation, direct TRef null tests (the original calls a comparison helper), reflection/vector scheduling, local vector subtraction, three zero stores, the particle timer's block layout, and the final two state-word loads. Slot 47 is now declared from AGndMotorComponent's real vtable as `Unk7F0BABB4`; no placeholder pure-virtual slot remains.
+- `game/APropSmallBubblePlatform.cpp` (was `game/Unk7F1509F8.cpp`) has its real
+  source but stays NonMatching: the constructor (`__24APropSmallBubblePlatform`)
+  and slot 34 (`Unk7F0828CC`) still differ. The other ten functions and the
+  static initialiser verify; both OKs and `check_link.py` pass because the unit
+  is linked from its original bytes. Its `.rodata` range is
+  0x800812A8-0x80081648 (the next file's `bad_alloc` starts at 0x80081648).
+
+  The class is an `APropPlatform` with 0.67 in a float at 0x260: its constructor
+  calls the parent constructor with the pooled name "bubble", plays
+  `Unk7F08461C(1)`, and gives the model instance a (0.67, 0.67, 0.67, 1)
+  vector at 0x20. Slot 32 stops "anim_idle" and calls the parent; slot 43 starts
+  "anim_move"; slot 11 kills the animations when the model is not visible.
+
+  Surprises while matching:
+  - The unit now builds against main's shared headers: main's
+    `ANTWorldEntityAnimated::m_pAnimD0`, `AAnimatableObject::m_oUnk18`,
+    `AModelInstance::m_vUnk20`, `TUnk7F13ED24`, `ANTWorldEntity::Unk7F084640`
+    (which returns `TVector4 *`) and `TUnk7F068444` (whose `operator new`
+    allocates 0x50, so the source uses plain `new`, not placement new).
+    `HasAnimation` is main's `Unk7F020E64`, `FinishAnimation` is `Unk7F020DF4`, and `m_oUnk18.Unk7F024BC8()` now returns a pointer (main's declarations).
+  - Main's `APropPlatform.h` had only the data members, so the named
+    `fn_7F14E910` constructor and the slot overrides (with main's argument
+    lists) were added there as declarations; the original's vtable has 90
+    slots and the parent's header writes only 83. Slot 32 is declared once,
+    with main's four-argument signature and `fn_7F150428`'s label.
+  - The five functions of this unit that used to carry `fn_` labels as C++
+    names are declared without them and renamed in `symbols.txt` to the mangled
+    names shown by `objdump -t`; all five renames are in `link.json`. The
+    parent's `fn_7F150428` is declared once, on APropPlatform's slot-32
+    override; the slot-32 override in this unit has main's signature and needs
+    no label, so its symbol is
+    `Unk7F0836B8__24APropSmallBubblePlatformR7TObjectP8TVector4PvT3`.
+  - Slots 31, 85 and 87 use `APropLift.h`'s argument lists (slot 31 returns a
+    `TVector4`; slots 85/87 take two `TUnk7F15000C` values plus a float or a
+    vector pointer), so they do not add slots.
+  - `TRenderName.h` is included before `AAnimatableObject.h` to put its empty
+    string (four zero bytes) before "[ERROR]", as in the original.
+  - The original has two unused floats (-1.0f, 0.0f) after its last function
+    constant; with no stand-in for them this object's vtables sit 8 bytes
+    before the original's, so the destructor's vtable data check differs. The
+    NonMatching unit still links the original bytes, so the game is unchanged.
+  - A virtual base destructor declared without an `__asm__` name gives an
+    `_._13APropPlatform` reference that `check_link.py` cannot resolve while
+    the parent's unit is still original bytes.
