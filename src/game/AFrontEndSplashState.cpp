@@ -10,11 +10,10 @@
 #include "toshi/TStringManager.h"
 #include "game/AFrontEndSplashState.h"
 #include "game/TUnk80196100.h"
+#include "game/TUnk801956C0.h"
 
 // The classes AFrontEndSplashState uses, named after their constructors or
 // their instance pointers, with only what it uses.
-
-class TUnk801956C0;
 
 // A text box (0xEC bytes, in game/Unk7F202744.cpp).
 class TUnk7F214FF0 : public TUnk7F038B90 {
@@ -23,15 +22,6 @@ public:
     void SetText(TUnk801956C0 *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3) __asm__("fn_7F21515C");
 
     TUINT8 m_aUnk58[0xEC - 0x58];
-};
-
-// The font.
-class TUnk801956C0 {
-public:
-    // The width of a_wszText at a_fScale?
-    TFLOAT GetWidth(const TWCHAR *a_wszText, TFLOAT a_fScale) __asm__("fn_7F2AD250");
-
-    static TUnk801956C0 *ms_pSingleton __asm__("lbl_801956C0");
 };
 
 // The GUI system (as in AGameState.cpp).
