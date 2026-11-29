@@ -510,6 +510,7 @@ config.libs = [
             Object(NonMatching, "game/ADannyBehaviour.cpp"),
             Object(NonMatching, "game/AAIPath.cpp"),
             Object(NonMatching, "game/AActorHarvesterSuck.cpp"),
+            Object(NonMatching, "game/AActorBoxGhost.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

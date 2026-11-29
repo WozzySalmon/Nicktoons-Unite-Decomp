@@ -4012,3 +4012,40 @@ overlay set through `fn_7F011158`). Found:
   - fn_7F1E5474 is a real constructor of the 0xA0-byte member (it returns `this`), so an implicit member construction gives the original's vptr-store/address computation order; calling it as an ordinary member hoists `addi r3,r30,0x170` above the first vptr store. fn_7F1E5760 is its destructor (bit 0 of the in-charge flag frees it): declaring `~TUnk7F1E5474();` and renaming it with tools/rename.py to `_._12TUnk7F1E5474` lets the implicit member destruction call verify with flag 2; an ordinary member with the flag or an `__asm__` label on the destructor drops or miscompiles that call.
   - AActor's destructor is fn_7F19D568; it was renamed with tools/rename.py to `_._6AActor` so the implicit base-destructor call verifies. An `__asm__` label on that non-virtual-in-charge destructor makes ProDG emit a broken `__dt` call.
   - The vector slot order that matches the original needs vDir at r1+8, vPos at r1+18, the scaled vector at r1+48, its word copy at r1+38 and the outgoing argument at r1+28. A local `TUnk7F1E5474 *pUnk = &m_oUnk170;` before the test (slot 11) or just after the vDir construction (slot 18) makes GCC use the original's r28/r29/r30 (helper, vDir, translation) and puts the Multiply result in r1+48. Tried: `vDir * -2.0f` as a temporary or named local, `vPos + vScaled` and `vScaled + vPos`, constructor-style vPos, explicit `Multiply`, `vTarget.Add(...)`, explicit field assignments, by-value and const-ref helper arguments, pointer locals for vDir/pos, and declaration-order swaps. All keep the same data flow; the remaining difference is that the original interleaves the 1.0f/-2.0f constant loads and the y/z/x/w word copies of m_vTranslation, and has one fewer instruction, while the closest source copies x/y/z/w and computes y+1 first. No shared declaration appears to be wrong: slot 11's float argument is the shared header's.
+- `game/AActorBoxGhost.cpp` (was `game/Unk7F19DE10.cpp`) has its real source
+  but stays NonMatching: the constructor and destructor differ.
+  `AWorldPropAnimated::Unk7F13E2C0` (fn_7F13E2C0) takes a `TPString8` by
+  value: the caller adds the reference and the callee releases it (checked
+  with ProDG: the caller then calls no destructor). The original's caller
+  builds the argument as an empty string followed by an assignment (stores
+  0, compares the old and new pointers, then adds the reference), which
+  main's copy constructor doesn't give: 73 vs 76 instructions. A hand-made
+  string holder that copied that order was removed.
+- AActorBoxGhost is a 0x180-byte animated world prop: it gives itself the
+  pooled name "BoxGhost", the short name "boxGhost" at 0x8, and asks
+  AWorldPropAnimated to build the named animation "Talk_BL6" at 0x178.
+  Slot 33 either adds ADPL1RatCatchingState as a child of lbl_80195958 or
+  shows message 0xAE/0xB0; slot 11 tries "Idle" and reads a TFLOAT in the
+  shared slot 11 declaration; slot 12/34 keep main's TMatrix44 and
+  TUnk7F069E78 argument lists. `Unk7F19E254` sets its flag at 0x170.
+- The destructor reads the named-animation pointer at AAnimatableObject's
+  0x28 (main's `m_oUnk18.m_pNamedAnimationSet`), the animation at 0x178 and
+  the message time at 0x58 of the huddata block at lbl_8019565C's 0x30.
+  Slot 48 of the shared entity returns TBOOL in both this unit
+  (fn_7F19E364) and AActorTokenMiniGame (fn_7F1A227C), so both declarations
+  were changed together.
+- The destructor still differs because GCC keeps the flag argument in r29
+  and the TRef temporary's address in r30, with a 0x20-byte frame; the
+  original has the flag in r30, uses r1-relative addressing for the local
+  and a 0x18-byte frame. Tried: the TRef local in a nested scope and at the
+  top of the body, a scoped/no-scope temporary, default-construct plus
+  assignment, an inline helper taking the set and animation, an inline
+  helper taking `this`, copy initialization, a counted local with its own
+  Release(TNULL) method, and a local pointer to the animatable. The best
+  form (inline StopAnimation helper with a TRef local) leaves 65 vs 65
+  instructions, 27 differing; the remaining differences all follow from
+  that register allocation.
+- The five unit-owned functions have mangled names in symbols.txt and no
+  `__asm__` label; `__asm__` remains only on other units' functions. The
+  three pooled strings are defined under their C++ names and the original
+  bss labels are renamed to them in link.json.

@@ -1975,10 +1975,12 @@ game/Unk7F19D478.cpp:
 	.ctors      start:0x7F314E90 end:0x7F314E94
 	.dtors      start:0x7F315770 end:0x7F315774
 
-game/Unk7F19DE10.cpp:
+game/AActorBoxGhost.cpp:
 	.vmtext     start:0x7F19DE10 end:0x7F19E3C4
 	.ctors      start:0x7F314E94 end:0x7F314E98
 	.dtors      start:0x7F315774 end:0x7F315778
+	.rodata     start:0x8008E990 end:0x8008ED20
+	.bss        start:0x8012C048 end:0x8012C09C
 
 game/AActorCarl.cpp:
 	.vmtext     start:0x7F19E3C4 end:0x7F19E62C

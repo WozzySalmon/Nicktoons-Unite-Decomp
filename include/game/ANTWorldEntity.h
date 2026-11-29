@@ -111,7 +111,7 @@ public:
     virtual TINT Unk7F084688() __asm__("fn_7F084688"); // slot 45: tested != 0 by ASBL1SandyEscortState
     virtual void Unk7F084690() __asm__("fn_7F084690"); // slot 46
     virtual TBOOL Unk7F084694() __asm__("fn_7F084694"); // slot 47
-    virtual void Unk7F08469C() __asm__("fn_7F08469C"); // slot 48
+    virtual TBOOL Unk7F08469C() __asm__("fn_7F08469C"); // slot 48: fn_7F19E364 returns 1
     virtual void Unk7F0846A4() __asm__("fn_7F0846A4"); // slot 49
     virtual void Unk7F0846AC() __asm__("fn_7F0846AC"); // slot 50
     virtual void Unk7F0846B4() __asm__("fn_7F0846B4"); // slot 51

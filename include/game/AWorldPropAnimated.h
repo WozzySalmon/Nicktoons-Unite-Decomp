@@ -4,6 +4,8 @@
 #include "game/ANTWorldEntityAnimated.h"
 #include "game/TUnk7F13ED24.h"
 
+#include "toshi/TPString8.h"
+
 // An animated world prop (0x170 bytes), with TUnk7F13ED24 at 0x150: the doors
 // derive from it. Its unit, game/Unk7F13CFA8.cpp, is not decompiled yet; its
 // constructor is fn_7F13D040. Its main vtable is lbl_8007A1A8: the slots below
@@ -15,7 +17,13 @@ class AWorldPropAnimated : public ANTWorldEntityAnimated, public TUnk7F13ED24 {
 
 public:
     AWorldPropAnimated() __asm__("fn_7F13D040");
+    AWorldPropAnimated(const TPString8 &a_rName) __asm__("fn_7F13D0B0");
     virtual ~AWorldPropAnimated(); // slot 1
+
+    // Builds the named animation and returns it (AActorBoxGhost keeps it at
+    // 0x178). The name is passed by value: the caller adds the reference and
+    // the callee releases it.
+    class TUnk7F022F6C *Unk7F13E2C0(TPString8 a_strName, TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F13E2C0");
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F13DE64"); // slot 11
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform) __asm__("fn_7F13D90C"); // slot 12

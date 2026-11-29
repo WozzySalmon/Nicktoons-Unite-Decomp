@@ -19,7 +19,8 @@ public:
 // units read.
 class TUnk8019565C30 {
 public:
-    TUINT8 m_aUnk00[0x5C];
+    TUINT8 m_aUnk00[0x58];
+    TFLOAT m_fUnk58; // 0x58: the message time AActorBoxGhost uses
     TFLOAT m_fUnk5C; // 0x5C: how long APropTriggerText shows its message
 };
 
