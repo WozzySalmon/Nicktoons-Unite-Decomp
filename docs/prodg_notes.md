@@ -7151,3 +7151,28 @@ UNVERIFIED as expected, and two functions differ:
 - GCC will not put the constructor's zero stores in the original's order
   (0x1AC, 0x190, 0x1A0, 0x1A4, 0x1A8), and it merges the two identical TRef
   increment/destructor blocks that the original duplicates in slot 34.
+- `game/APropCrockerValve.cpp` (was `game/Unk7F128C9C.cpp`) has its real
+  source but stays NonMatching: the 0x190-byte prop behind Crocker's shield.
+  It is an AWorldPropAnimated named "TT_Generator"; its constructor creates
+  an AShieldCalamitousCrocker at 0x170 with (0,-2,0,1), keeps a timer in
+  m_fUnk184 and fades the model's 0x50 vector when a nearby player is found
+  (four APlayerEntity slots, the radius at TUnk8019599CInner+0xA8). Slot 11
+  is the one that does not match: 224 instructions against the original's
+  230, with the near/far blocks in the other order and a dead
+  `if (pNull) pNull->IncRefCount()` after each TRef release (the known
+  ProDG TRef limitation; an explicit null assignment gave 276 instructions).
+  Slot 58 also differs: fn_7F1296AC stores r4, an argument main's
+  no-argument shared slot does not declare. Everything else verifies,
+  including the static initialiser. The TDEFINE_CLASS comes before the
+  pooled-name TPString8Static so the class name string and TClass
+  construction come first; the static has a class-prefixed name
+  (`s_strAPropCrockerValveTTGenerator`). The four zero bytes after
+  "bad_alloc" are a TSTRIPPED inline returning "", as in AActorGary.h.
+  Main's single-class AModelInstance (vtable at 0xB8, inline `Delete()`) is
+  used through `TRef<AModelInstance>`; no helper for fn_7F05BBDC is declared
+  here. Members added to main's headers at their exact offsets:
+  `TUnk8019599CInner::m_fUnkA8` (0xA8, split out of main's 0x98 padding) and
+  `ANTWorldEntity::m_pUnk38` (0x38, replacing padding). AShield's slot 86
+  declaration returns TBOOL (fn_7F1ED4DC reads m_iUnk15C); AAnimatableObject
+  has `Unk7F021188(TINT)` because its caller passes 0. New placeholder
+  header: game/TUnk7F1FBA84.h for the effect at 0x38.

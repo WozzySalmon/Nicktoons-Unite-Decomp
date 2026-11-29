@@ -145,7 +145,7 @@ public:
     virtual void Unk7F084708() __asm__("fn_7F084708"); // slot 55
     virtual TINT Unk7F08470C() __asm__("fn_7F08470C"); // slot 56: the original returns 0 or 1
     virtual void Unk7F083758() __asm__("fn_7F083758"); // slot 57
-    virtual void Unk7F084714() __asm__("fn_7F084714"); // slot 58
+    virtual void Unk7F084714(TINT a_iUnk) __asm__("fn_7F084714"); // slot 58 (overrides store or test r4)
     virtual void Unk7F084718() __asm__("fn_7F084718"); // slot 59
     virtual void Unk7F08471C() __asm__("fn_7F08471C"); // slot 60
     // Writes a position to a_rOut (r4): the base copies slot 29's vector there.
@@ -187,7 +187,8 @@ public:
     T2GenericSList::Node m_oRoot;  // 0x28: the list of components
     TUINT8 m_aUnk2C[0x8];          // 0x2C..0x33
     TObject *m_pUnk34;             // 0x34: AProjectilePocketPoofer's search result
-    TUINT8 m_aUnk38[0x4];          // 0x38..0x3B
+    // APropCrockerValve's fn_7F129380 calls Unk7F1FD024 on this effect.
+    class TUnk7F1FBA84 *m_pUnk38;  // 0x38
     TINT m_iUnk3C;                 // 0x3C: the search result's type
     TUINT8 m_aUnk40[0x20];         // 0x40..0x5F
     TVector4 m_vTranslation;       // 0x60

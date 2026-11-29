@@ -44,7 +44,9 @@ public:
     TFLOAT m_fUnk8C;       // 0x8C: the glow model's velocity
     TFLOAT m_fUnk90;       // 0x90
     TFLOAT m_fUnk94;       // 0x94: AJellyFishSchedule's slot 17 reads it
-    TUINT8 m_aUnk98[0x54]; // 0x98..0xEB
+    TUINT8 m_aUnk98[0x10]; // 0x98..0xA7
+    TFLOAT m_fUnkA8;       // 0xA8: compared with a player's squared XZ distance
+    TUINT8 m_aUnkAC[0x40]; // 0xAC..0xEB
     TFLOAT m_fUnkEC;       // 0xEC: ACrystalFire reads these two bounds
     TFLOAT m_fUnkF0;       // 0xF0
     TUINT8 m_aUnkF4[0x48]; // 0xF4

@@ -1254,10 +1254,12 @@ game/APropCalamitousBarrier.cpp:
 	.rodata     start:0x80074AA8 end:0x80074E98
 	.bss        start:0x8012A234 end:0x8012A264
 
-game/Unk7F128C9C.cpp:
+game/APropCrockerValve.cpp:
 	.vmtext     start:0x7F128C9C end:0x7F129738
 	.ctors      start:0x7F314C4C end:0x7F314C50
 	.dtors      start:0x7F315530 end:0x7F315534
+	.rodata     start:0x80074E98 end:0x80075290
+	.bss        start:0x8012A264 end:0x8012A2A0
 
 game/Unk7F129738.cpp:
 	.vmtext     start:0x7F129738 end:0x7F12B05C

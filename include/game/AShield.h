@@ -40,7 +40,8 @@ public:
     virtual void Unk7F1ED4CC() __asm__("fn_7F1ED4CC"); // slot 84
     // AProjectileAirBlastGrenade tests the result of this slot.
     virtual TBOOL Unk7F1ED4D4() __asm__("fn_7F1ED4D4"); // slot 85
-    virtual void Unk7F1ED4DC() __asm__("fn_7F1ED4DC"); // slot 86
+    // Returns m_iUnk15C (fn_7F1ED4DC).
+    virtual TBOOL Unk7F1ED4DC() __asm__("fn_7F1ED4DC"); // slot 86
 
     // Looks for one of the three effects at 0x150, by a word at its 0x14 or
     // by its byte at 0x8 (fn_7F1ED224 and fn_7F1ED1F8).
