@@ -72,7 +72,7 @@ public:
     virtual void Unk7F0C0834() __asm__("fn_7F0C0834"); // slot 155
     virtual void Unk7F0BFB04() __asm__("fn_7F0BFB04"); // slot 156
     virtual TINT Unk7F0BE9C8() __asm__("fn_7F0BE9C8"); // slot 157: the original returns 0 or 1
-    virtual void Unk7F0C0840() __asm__("fn_7F0C0840"); // slot 158
+    virtual TINT Unk7F0C0840() __asm__("fn_7F0C0840"); // slot 158: the schedules test its result
     virtual void Unk7F0BEBC0() __asm__("fn_7F0BEBC0"); // slot 159
     virtual void Unk7F0BFCB8() __asm__("fn_7F0BFCB8"); // slot 160
     virtual TINT Unk7F0C0848() __asm__("fn_7F0C0848"); // slot 161: the original returns 0 or 1

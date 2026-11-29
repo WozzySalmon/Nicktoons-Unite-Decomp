@@ -5990,3 +5990,45 @@ behaviour for a target and pushes a sequence near it on task 0x1B.
   `_vt.11APickupLife.7TObject` (0x8007D2C8) and
   `_vt.11APickupLife.12TUnk7F13ED24` (0x8007D008). `TDEFINE_CLASS` has to
   come before the vector's definition so the TClass is constructed first.
+- `game/APopperSchedule.cpp` (was `game/Unk7F105A7C.cpp`) has its real source
+  but stays NonMatching: every function's instructions fncmp-VERIFY, but the
+  unit's compiled vtable does not match the original's bytes, so the original
+  data is linked instead. `main.dol` and `vmtext.bin` both check OK and
+  `tools/check_link.py` finds 0 missing names. It is a 0x58-byte
+  AEnemySchedule registering 0x6C-0x6E ("Popper_Turn", "Popper_FastMissile",
+  "Popper_SlowMissile") in the table at 0x801296F8. Slot 16 forwards the
+  missile ids 0x8D-0x8F to the behaviour's slot 33 and handles the turn ids
+  9-0xE; slot 17 checks the task time against 0.67f before re-issuing a task;
+  slot 11 looks the record up.
+- The slot-17 body (`fn_7F105E08`) reads f1 at entry and passes it to
+  `fn_7F0C660C`, but main's shared AAISchedule.h/AEnemySchedule.h declare the
+  slot with one argument (AJellyFishHarvesterSchedule, AGiantClamSchedule and
+  three other compiled overrides use that signature). Widening the shared
+  virtual breaks those units' definitions or their vtables, so the body is a
+  single non-virtual `Unk7F105E08(TINT, TFLOAT)` member, declared without an
+  asm label and renamed in `symbols.txt`, and `AEnemySchedule.h` has a
+  non-virtual `Unk7F0C660C(TINT, TFLOAT)` declaration for the direct base
+  call. APopperSchedule therefore does not override slot 17: its compiled
+  vtable has AEnemySchedule's function there and an extra slot, which is why
+  the unit cannot be linked as Matching.
+- The behaviour at 0x20 is used as `m_pUnk20` directly (its header already
+  has the right type), the owner at 0x0C is a `static_cast<ANTWorldEntity *>`
+  from the component's `void *`, and the two owner-adjust casts keep a
+  comment: m_pUnk0C addresses the owner's ANTCharEntity base, with AEnemy
+  0x10 bytes earlier.
+- `AEnemy::Unk7F0C0840` (slot 158) is declared TINT: both AEnemySchedule's
+  own code and this unit's slots 16/17 test its result.
+- The object at 0x18 is `TUnk7F1C2810`: slot 16 reads the index at 0x8, but
+  slot 17 reads the different index at 0x0. Both read the pair list at 0x4.
+- The turn-task array is `s_aTurnTasksPopper`: AFleabotBossSchedule, linked by
+  a newer main, also defines `s_aTurnTasks`, and the collision changed a
+  relocation in this unit's original bytes until the name was made unique.
+- The constructor's instructions all match; its only fncmp difference is the
+  vtable data (`$$` on the `addi` that loads `_vt.15APopperSchedule`), because
+  the compiled vtable has AEnemySchedule's slot 17 and an extra slot.
+- Matching notes that still apply to the verified code: the case bodies of
+  slot 16 have to be written in the order 0x8E, 0x8F, 0x8D for ProDG to lay
+  them out as in the original; a local AEnemy pointer in the 9-0xE cases
+  makes the `subi` precede the vptr load; `if (!(time <= 0.67f))` gives the
+  original `cror`/`bso`. A `TSTRIPPED` stand-in emits the second -1.0f
+  between 0.67f and the vtable.

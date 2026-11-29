@@ -1,0 +1,143 @@
+// Unit 0x7F105A7C-0x7F106104 (was game/Unk7F105A7C.cpp):
+// APopperSchedule (include/game/APopperSchedule.h).
+
+#include <new>
+// Nothing here uses it, but the original's .rodata has its strings after
+// "bad_alloc", so the file includes the header that emits them.
+#include "toshi/TRenderName.h"
+#include "game/APopperSchedule.h"
+#include "game/AAIBehaviour.h"
+#include "game/AEnemy.h"
+
+extern TUnk7F1C27E4Table<3> g_oUnk801296F8;
+
+// The task lists, in the original's .rodata order.
+extern const TUnk7F1C2378Pair s_aFastMissileTasks[3] = {
+    {7, 0.0f}, {0x8e, 0.95f}, {0x0f, 2.15f},
+};
+extern const TUnk7F1C2378Pair s_aSlowMissileTasks[3] = {
+    {7, 0.0f}, {0x8f, 2.45f}, {0x0f, 2.15f},
+};
+extern const TUnk7F1C2378Pair s_aTurnTasksPopper[2] = {
+    {7, 0.0f}, {0x8d, 1.8f},
+};
+// The int table after the vtable and the class name.
+static const TINT s_aiUnkTasksPopper[12] = {
+    4, 7, 5, 4, 0x16, 0x17, 0x10, 9, 10, 11, 0x13, 0x14,
+};
+
+TClass *APopperSchedule::GetClass() const { return &ms_oClass; }
+TObject *APopperSchedule::CreateTObject() { return new APopperSchedule(); }
+TObject *APopperSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APopperSchedule(); }
+
+void APopperSchedule::InitialiseClass()
+{
+    const void *pList = s_aiUnkTasksPopper;
+    g_oUnk801296F8.m_iUnk0 = 0x6c;
+    g_oUnk801296F8.Get(0x6c)->Unk7F1C27E4(0x6c, s_aTurnTasksPopper, 2, pList, 12, "Popper_Turn");
+    g_oUnk801296F8.Get(0x6e)->Unk7F1C27E4(0x6e, s_aSlowMissileTasks, 3, pList, 12, "Popper_SlowMissile");
+    g_oUnk801296F8.Get(0x6d)->Unk7F1C27E4(0x6d, s_aFastMissileTasks, 3, pList, 12, "Popper_FastMissile");
+}
+
+void APopperSchedule::DeinitialiseClass() {}
+
+APopperSchedule::APopperSchedule() {}
+
+TBOOL APopperSchedule::Unk7F1C0EC0(TINT a_iUnk)
+{
+    switch (a_iUnk) {
+    case 0x8e:
+        if (m_pUnk20->Unk7F1B9C20(
+                m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x8e) == 0)
+            static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084810(0x67, -1.0f);
+        return TTRUE;
+    case 0x8f:
+        if (m_pUnk20->Unk7F1B9C20(
+                m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x8f) == 0)
+            static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084810(0x68, -1.0f);
+        return TTRUE;
+    case 0x8d:
+        if (m_pUnk20->Unk7F1B9C20(
+                m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x8d) == 0)
+            static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084810(0x69, -1.0f);
+        return TTRUE;
+    case 9:
+    case 0xA:
+    case 0xB:
+    case 0xC:
+    case 0xD:
+    case 0xE: {
+        // m_pUnk0C points at the ANTCharEntity base of the owner; AEnemy is
+        // 0x10 bytes before it, as in the other enemy schedules.
+        AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
+        if (pEnemy->Unk7F0C0840() != 0) {
+            static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084810(0x1e, -1.0f);
+            return TTRUE;
+        }
+        return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
+    }
+    default:
+        return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
+    }
+}
+
+void APopperSchedule::Unk7F105E08(TINT a_iUnk, TFLOAT a_fDeltaTime)
+{
+    switch (a_iUnk) {
+    case 0x10:
+    case 0x8d:
+    case 0x8e:
+    case 0x8f:
+        if (Unk7F0C7660() != 0)
+            Unk7F1C0C58(a_iUnk, 0);
+        return;
+    case 9:
+    case 0xA:
+    case 0xB: {
+        // m_pUnk0C points at the ANTCharEntity base of the owner; AEnemy is
+        // 0x10 bytes before it, as in the other enemy schedules.
+        AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
+        if (pEnemy->Unk7F0C0840() != 0) {
+            if (!(m_pUnk18->m_fUnkC <= 0.67f)) {
+                Unk7F1C0C58(m_pUnk18->m_pUnk4 != TNULL ? (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_iUnk0 : -1, 0);
+            }
+        } else {
+            AEnemySchedule::Unk7F0C660C(a_iUnk, a_fDeltaTime);
+        }
+        return;
+    }
+    case 0x29:
+        Unk7F1C0C58(0x29, 0);
+        return;
+    default:
+        AEnemySchedule::Unk7F0C660C(a_iUnk, a_fDeltaTime);
+        return;
+    }
+}
+
+void *APopperSchedule::Unk7F1C1D6C(TINT a_iUnk)
+{
+    TINT iBase = g_oUnk801296F8.m_iUnk0;
+    TBOOL bInRange = 0;
+
+    if (a_iUnk >= iBase)
+        bInRange = (a_iUnk < iBase + 3);
+    if (bInRange)
+        return g_oUnk801296F8.Get(a_iUnk);
+    return AEnemySchedule::Unk7F1C1D6C(a_iUnk);
+}
+
+TFLOAT APopperSchedule::StrippedConstant()
+{
+    static const TFLOAT s_fNegOne[1] = {-1.0f};
+    return s_fNegOne[0];
+}
+
+TClass APopperSchedule::ms_oClass("APopperSchedule", &AEnemySchedule::ms_oClass,
+                                  APopperSchedule::CreateTObject,
+                                  APopperSchedule::CreateTObjectInPlace,
+                                  APopperSchedule::InitialiseClass,
+                                  APopperSchedule::DeinitialiseClass,
+                                  0x10000, sizeof(APopperSchedule), 4);
+
+TUnk7F1C27E4Table<3> g_oUnk801296F8;
