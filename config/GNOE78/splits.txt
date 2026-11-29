@@ -2004,10 +2004,12 @@ game/AActorJorgen.cpp:
 	.rodata     start:0x80090468 end:0x80090848
 	.bss        start:0x8012C24C end:0x8012C288
 
-game/Unk7F1A09D8.cpp:
+game/AActorPatrick.cpp:
 	.vmtext     start:0x7F1A09D8 end:0x7F1A0E30
 	.ctors      start:0x7F314EB8 end:0x7F314EBC
 	.dtors      start:0x7F315798 end:0x7F31579C
+	.rodata     start:0x80090848 end:0x80090C40
+	.bss        start:0x8012C288 end:0x8012C2DC
 
 game/AActorSam.cpp:
 	.vmtext     start:0x7F1A0E30 end:0x7F1A1094

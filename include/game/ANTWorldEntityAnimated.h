@@ -4,6 +4,7 @@
 #include "game/ANTWorldEntity.h"
 
 class TPString8;
+class AAnimatableObject;
 
 // A world entity with an animated model (0x150 bytes). Its unit,
 // game/Unk7F0848B4.cpp, is not decompiled yet. The actors (AActorCarl...)
@@ -47,7 +48,10 @@ public:
     virtual void Unk7F0867E8() __asm__("fn_7F0867E8"); // slot 79
     virtual void Unk7F086264() __asm__("fn_7F086264"); // slot 80
 
-    TUINT8 m_aUnkD0[0x80]; // 0xD0..0x14F
+    // Split out of the 0xD0 pad for AActorPatrick: its slot 86 calls
+    // fn_7F020D04 and fn_7F020E64 on the object at 0xD0.
+    AAnimatableObject *m_pAnimD0; // 0xD0
+    TUINT8 m_aUnkD4[0x7C];        // 0xD4..0x14F
 };
 
 #endif

@@ -22,6 +22,7 @@ class AAnimatableObject : public TObject {
 
 public:
     TBOOL PlayAnimation(const TPString8 &a_rcName) __asm__("fn_7F020D04");
+    TBOOL Unk7F020E64(const TPString8 &a_rcName) __asm__("fn_7F020E64");
     AModelInstance *GetModelInstance() { return m_refModelInstance.Get(); }
 
 private:

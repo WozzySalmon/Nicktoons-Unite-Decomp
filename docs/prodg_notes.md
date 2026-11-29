@@ -3429,3 +3429,31 @@ overlay set through `fn_7F011158`). Found:
   for a removed inline member of a class.
 - Added to shared headers: `ANTWorldEntity::Unk7F0823C4` (the bit-2 setter at
   0xB8) and `TUnk7F069E78::Unk7F06A0F4` (the word-valued property getter).
+- `game/AActorPatrick.cpp` (was `game/Unk7F1A09D8.cpp`) is linked: both
+  binary checks pass and `tools/check_link.py` reports 0 missing names. It is
+  a 0x4D0-byte, alignment-16 `AActorTokenMiniGame` with a pooled `"patrick"`
+  name and an animation timer at 0x4C0. `tools/vtdiff.py` against the parent's
+  `lbl_800914F8` lists four changed slots: the inline destructor, slot 11,
+  slot 86 and slot 96. Slot 86 plays `"follow_me"` when the timer is negative
+  and a `GetInt(2)` roll is 1; otherwise, if neither `"idle_lp"` nor
+  `"follow_me"` is playing, it plays `"idle_lp"` and sets the timer with the
+  inlined `TRandom::GetFloat()` in [0.5, 2.0). Slot 11 counts the timer down
+  by its delta when `m_ucUnkB8 & 0x10` and forwards to the parent. Slot 96
+  returns 0x21. All names of overrides come from the parent headers; the new
+  call `Unk7F020E64` keeps its address name.
+- The float tests have to be negated (`!(m_fUnk4C0 >= 0.0f)`,
+  `!(m_fUnk4C0 <= 0.0f)`) for ProDG's `cror; bso`, as in the other actor
+  units. The two locals `fMin = 0.5f` and `fMax = 2.0f` keep GCC from folding
+  them into 1.5 and make it allocate f31/f30 across the inlined `Isaac`
+  call: this gives the original's `stfd f30/f31` prologue and the constants
+  at 0x8009089C/0x800908A0. The 0xC pad after m_fUnk4C0 gives the TClass its
+  0x4D0 size (the C++ class without it is 0x4C4).
+- `include/game/ANTWorldEntityAnimated.h` splits its 0xD0 pad into
+  `AAnimatableObject *m_pAnimD0` plus the remaining 0x7C bytes; the pointer is
+  what slot 86 uses. `include/game/AAnimatableObject.h` declares
+  `fn_7F020E64` with its address name. Including AAnimatableObject.h *from*
+  ANTWorldEntityAnimated.h must not be done: it makes every actor unit emit
+  extra header strings, shifting all later units' data and breaking the OK
+  check even though this unit's own fncmp results are unaffected. This unit
+  includes AAnimatableObject.h directly; its strings were already expected in
+  the original's rodata.
