@@ -13,7 +13,7 @@ class APropTriggerEndLevel : public APropTrigger {
 public:
     virtual ~APropTriggerEndLevel() {}
 
-    virtual void Unk7F0836B8(); // slot 32
+    virtual void Unk7F0836B8(TObject *a_pObject, TVector4 *a_pUnk); // slot 32
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 };
 
