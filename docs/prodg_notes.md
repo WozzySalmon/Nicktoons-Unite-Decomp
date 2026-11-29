@@ -35,6 +35,12 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   was dereferenced. This is how entity slot 32 was found to take a
   `TObject &` (APropTriggerTogether: no check; APropSectionRespawnPoint:
   a check).
+- A class passed by value (a `TPString8` too) is built by the caller in its
+  own frame, passed by address, and destroyed by the callee: the caller
+  calls no destructor after the call, and the callee ends with the
+  parameter's destructor (AWorldPropAnimated's fn_7F13E2C0 releases its
+  `TPString8` name at the end). Write such a parameter as a by-value class,
+  not as a reference to a hand-made holder.
 - Walking an entity's component list (ANTWorldEntity's `m_oRoot`; a
   component's list node is at 4), the node-to-component step matches only as
   `(T *)((TUINT8 *)pNode - 4)`. A reference cast written in the loop, or an
