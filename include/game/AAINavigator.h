@@ -9,6 +9,9 @@
 // ones ASanyEscortSchedule calls.
 class AAINavigator : public ANavigatingComponent {
 public:
+    // Its class object (fn_7F074AB4 reads it).
+    static TClass ms_oClass;
+
     void Unk7F1BCC7C(TINT a_iUnk) __asm__("fn_7F1BCC7C");
     TBOOL Unk7F1BD1FC(const TVector4 &a_rUnk, void *a_pUnk, TINT a_iUnk,
                       TFLOAT a_fUnk) __asm__("fn_7F1BD1FC");

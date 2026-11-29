@@ -6,8 +6,17 @@
 
 // The OPCODE collision world in lbl_801958E8 (game/Unk7F062D44.cpp), still
 // the original's code. Only the trace called by the projectiles is declared.
+class TUnk7F068444;
+
 class TUnk801958E8 {
 public:
+    // The collision search used by AEntityAnimUnitTest. Its two output
+    // pointers are a vector and an integer.
+    void *Unk7F063110(const TVector4 &a_rvStart, const TVector4 &a_rvEnd,
+                      const TVector4 &a_rvDirection, TFLOAT *a_pfDelta,
+                      TVector4 *a_pvOut, TINT *a_piOut, TUnk7F068444 *a_pFilter,
+                      TFLOAT a_fDistance, TINT a_iUnk1, TINT a_iUnk2,
+                      TINT a_iUnk3, TINT a_iUnk4) __asm__("fn_7F063110");
     TINT Unk7F063540(const TVector4 &a_rStart, const TVector4 &a_rDirection, const TFLOAT &a_rDistance,
                      void *a_pHits, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5) __asm__("fn_7F063540");
     // The search APropTransporter::Unk7F13A280 uses before its slot-14 call.

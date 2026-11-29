@@ -6142,3 +6142,45 @@ behaviour for a target and pushes a sequence near it on task 0x1B.
     All ordinary functions verify; the two `_GLOBAL_` wrappers stay UNVERIFIED
     in fncmp because they call the `scope:local` static initialiser, while
     objdiff reports 100% code and complete data.
+- `game/AEntityAnimUnitTest.cpp` (was `game/Unk7F07496C.cpp`) has its real source
+  but stays NonMatching only in slot 11
+  (`Unk7F082B5C__19AEntityAnimUnitTestf`, 107 vs 106 instructions, 53 differ:
+  after a float copy and subtraction it orders the word stores before the
+  float operations where the original interleaves them; one line is only dtk's
+  `cror un` vs binutils' `cror so` spelling). The other 16 functions, both
+  `_GLOBAL_` wrappers and the static initialiser are fncmp-VERIFIED, and the
+  unit still links with both binary checks OK.
+  The class (0xE0 bytes, parent ANTWorldEntity) is a moving platform: it builds
+  six entity components from `ANTWorldEntity+0x9C`, sets up a TUnk7F068444
+  collision filter, and in slot 11 calls the collision manager's
+  `Unk7F063110` search, moves the hit entity to the carried position and
+  copies its position back into the filter. Slot 31 returns (0, -y-1, 0, 1).
+  `fn_7F07496C` and `fn_7F0749F4` (the EntityData.trb loader and unloader)
+  belong to an earlier source file in this unit: their two string constants
+  (`"data/EntityData.trb"`, `"Main"`) are at 0x80053064/0x80053078, outside
+  this unit's `.rodata` range. A person splitting the unit should move those
+  functions and strings into that earlier file.
+  The six-pointer block is `TUnk7F074AC0` (fn_7F074AB4 returns void, so it is
+  a member, not a constructor); its helper takes `TObject *&`. The zeroing
+  function is `TUnk7F074A90`'s constructor; assigning its members in offset
+  order makes GCC emit the original's store order. Both helper classes were
+  added to main's `TUnk7F074AB4.h` beside its existing TUnk7F074AB4 motor.
+  The hit record (`TUnk7F063110Hit`, in its own header) holds a `TObject *` at
+  0x34: it is the entity's part at +0x18, so slot 11 forms a reference and
+  uses `static_cast<ANTWorldEntity *>(&rObject)`, which subtracts the offset
+  without a null test (a pointer cast would add one); the entity's translation
+  is read from `ANTWorldEntity::m_vTranslation`.
+  Slot 11 calls main's slot 14 `Unk7F084118(const TVector4 &)` and slot 29
+  `Unk7F0847A8()` on that entity. `fn_7F063110` is a member of main's
+  `TUnk801958E8`, with `TVector4 *` and `TINT *` outputs.
+  TRenderName.h supplies the "[ERROR]" string. The two unused float stand-ins
+  are now TSTRIPPED members of AEntityAnimUnitTest (UnkStripped1/2), placed
+  where their constants go. The three TPString8Statics hold
+  "soak_01".."soak_03"; no code reads them.
+  Slot 31 of the original reads a vector in r5 and an entity in r6, but the
+  shared ANTWorldEntity.h declaration must stay `void Unk7F084834()` for the
+  compiled subclasses. The real two-argument function `Unk7F074FA4` is
+  declared and defined without a label; the virtual declaration occupying
+  slot 31 copies the shared signature and carries the original's
+  `fn_7F074FA4` name, so no mangled name is used as an assembler label and no
+  shared declaration was changed.
