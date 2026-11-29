@@ -642,10 +642,12 @@ game/ADoodleBobBehaviour.cpp:
 	.rodata     start:0x8005AA70 end:0x8005AC20
 	.bss        start:0x80127890 end:0x801278C0
 
-game/Unk7F0AF118.cpp:
+game/ADoodleBobSchedule.cpp:
 	.vmtext     start:0x7F0AF118 end:0x7F0AF4F0
 	.ctors      start:0x7F314AC4 end:0x7F314AC8
 	.dtors      start:0x7F3153A8 end:0x7F3153AC
+	.rodata     start:0x8005AC20 end:0x8005AD18
+	.bss        start:0x801278C0 end:0x80127908
 
 game/AJimmyBehaviour.cpp:
 	.vmtext     start:0x7F0AF4F0 end:0x7F0AF900

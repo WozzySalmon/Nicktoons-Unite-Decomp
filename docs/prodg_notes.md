@@ -4323,3 +4323,43 @@ overlay set through `fn_7F011158`). Found:
   `Unk7F293358` (`fn_7F293358`), the rotation with the opposite sign to
   `Unk7F293178`'s. All names except the slot names inherited from ACrystal and
   ANTWorldEntity are the functions' addresses (no Toshi decomp has this class).
+- `game/ADoodleBobSchedule.cpp` (was `game/Unk7F0AF118.cpp`) has its real
+  source: all 13 functions fncmp-VERIFY, and both `_GLOBAL_.I/.D` have 0
+  differing instructions (UNVERIFIED only for their unpairable call target).
+  The unit still stays NonMatching because its `.rodata` is emitted 4 bytes
+  early: the table is at offset 0xC instead of 0x10, and the vtable/class
+  name shift with it. `main.dol` and `vmtext.bin` both check OK and
+  `tools/check_link.py` finds 0 missing names.
+- ADoodleBobSchedule is a 0x40-byte AAISchedule that registers schedule 0x7d
+  ("ADoodleBobSchedule") with one default-schedule record,
+  "DoodleBob_AvoidAttack". Slot 11 (`Unk7F1C1D6C`) finds that record, slot 16
+  (`Unk7F1C0EC0`) forwards schedule 0x94 to the behaviour's virtual slot 33,
+  and slot 17 (`Unk7F1C0358`) calls the schedule's slot 15 when the task time
+  exceeds the task's float parameter. `tools/vtdecl.py` against
+  `lbl_80098010` shows only slots 11, 16 and 17 differ from AAISchedule, so
+  the class declares only those three.
+- The duplicate `TUnk7F1C2810` header was deleted. Main's
+  `include/game/TUnk7F1C27E4.h` already has the manager type (with
+  `const TUnk7F1C2378Pair **m_pUnk4`) and the inline helpers
+  `Unk7F0E8424()` (the task's float parameter, or 0) and `Unk7F0E8438()`
+  (the task time). Calling those helpers directly on `m_pUnk18`, with no
+  local pointer, is what gives fn_7F0AF2C0 its original `mr r10,r9` and its
+  52-instruction form; a saved local pointer does not.
+- Main's shared headers supply AAISchedule (AAISchedulePure/
+  ANTEntityComponent, with the manager at 0x18 and the behaviour at 0x20)
+  and AAIBehaviour. AJimmySchedule, AGiantClamSchedule and ATimmyBehaviour
+  all still fncmp-VERIFY.
+- The three virtuals of this unit are declared without `__asm__` labels and
+  renamed in `symbols.txt` to their mangled names; labels are only for
+  functions in other units.
+- The static table at 0x801278F0 needs its base id set to -1 by a constructor
+  that runs *after* the TClass's (the object is defined after `ms_oClass`),
+  which is what gives the static initialiser its 0x10-byte frame. The table
+  at 0x8005AC30 needs external linkage to be emitted before the strings and
+  vtable rather than at the end of `.rodata`.
+- Tool note: `tools/fncmp.py ... -v all` crashes at the end because the
+  `build/compilers/ProDG/3.9.3` folder does not exist on this machine.
+- The `.rodata` has four zero bytes after "bad_alloc" (an unused `""`), so
+  the class has a stripped inline `UnkStripped()` returning `""` (as in
+  AActorGary.h); without it every later object sits 4 bytes early. Slot 16
+  returns the call results (it had no return statements).
