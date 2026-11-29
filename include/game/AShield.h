@@ -17,9 +17,11 @@ class AShield : public ANTWorldEntityAnimated {
 
 public:
     AShield();
-    // The shields' constructors call this base constructor with a pooled name
-    // and a radius (fn_7F1EC170).
-    AShield(void *a_pAllocator, const TString8 &a_rName, void *a_pOwner,
+    // The shields' constructors call this base constructor (fn_7F1EC170)
+    // with their pooled name (passed on to ANTWorldEntityAnimated's
+    // constructor), the glow effect's name, the value kept at 0x160 and the
+    // float kept at 0x174.
+    AShield(const TPString8 &a_rName, const TString8 &a_rEffectName, void *a_pOwner,
             TFLOAT a_fUnk) __asm__("fn_7F1EC170");
     ~AShield(); // slot 1: fn_7F1EC6D8 (renamed _._7AShield)
 

@@ -17,7 +17,7 @@ extern TPString8 lbl_80197020 __asm__("lbl_80197020");
 extern TFLOAT lbl_80198384 __asm__("lbl_80198384");
 
 AShieldCalamitousPlankton::AShieldCalamitousPlankton(void *a_pUnk, const TVector4 &a_rcUnk)
-    : AShield(&lbl_80197020, TString8("fx_planktonshieldglow", TNULL), a_pUnk, 1.0f)
+    : AShield(lbl_80197020, TString8("fx_planktonshieldglow", TNULL), a_pUnk, 1.0f)
 {
     Unk7F0827A0();
     for (TINT i = 0; i < 3; i++)
