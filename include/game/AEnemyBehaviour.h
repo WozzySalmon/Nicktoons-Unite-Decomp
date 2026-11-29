@@ -47,7 +47,9 @@ public:
     virtual void Unk7F0C2F40() __asm__("fn_7F0C2F40"); // slot 57
     virtual void Unk7F0C35D4() __asm__("fn_7F0C35D4"); // slot 58
     virtual void Unk7F0C35E4() __asm__("fn_7F0C35E4"); // slot 59
-    virtual void Unk7F0C227C() __asm__("fn_7F0C227C"); // slot 60
+    // fn_7F0C227C writes two floats through r4 and r6 and returns 0; the
+    // ghost pirate's override reads all four arguments.
+    virtual TBOOL Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk) __asm__("fn_7F0C227C"); // slot 60
     virtual void Unk7F0C35EC() __asm__("fn_7F0C35EC"); // slot 61
     virtual void Unk7F0C35F4() __asm__("fn_7F0C35F4"); // slot 62
     virtual void Unk7F0C1E2C() __asm__("fn_7F0C1E2C"); // slot 63
