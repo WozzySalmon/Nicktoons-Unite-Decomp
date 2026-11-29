@@ -21,7 +21,7 @@ public:
     virtual ~AEnemyBoss(); // slot 1, and slot 1 of TUnk7F13ED24
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F083414();                 // slot 20
+    virtual void Unk7F083414(void *a_pUnk, TINT a_iCount); // slot 20
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual TINT Unk7F084664();                 // slot 40
     virtual TINT Unk7F08470C();                 // slot 56

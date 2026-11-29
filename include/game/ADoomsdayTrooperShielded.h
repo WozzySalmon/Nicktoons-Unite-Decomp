@@ -16,7 +16,7 @@ public:
     virtual ~ADoomsdayTrooperShielded(); // slot 1: fn_7F0D34AC
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F083414(); // slot 20
+    virtual void Unk7F083414(void *a_pUnk, TINT a_iCount); // slot 20
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual TINT Unk145(); // slot 145: returns 8
     virtual void Unk7F0BCCC0(); // slot 147

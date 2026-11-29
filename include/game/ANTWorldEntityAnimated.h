@@ -31,9 +31,9 @@ public:
     virtual TINT Unk7F084614() __asm__("fn_7F084EA4");              // slot 17
     // Passes its argument on to the object at 0xD0 (fn_7F021188).
     virtual void Unk7F08461C(TINT a_iUnk) __asm__("fn_7F084EC8");   // slot 18
-    virtual void Unk7F083414() __asm__("fn_7F08568C");              // slot 20
+    virtual void Unk7F083414(void *a_pUnk, TINT a_iCount) __asm__("fn_7F08568C"); // slot 20
     virtual void Unk7F083C50() __asm__("fn_7F08693C");              // slot 22
-    virtual void Unk7F084620() __asm__("fn_7F086870");              // slot 23
+    virtual void Unk7F084620(TFLOAT a_fUnk) __asm__("fn_7F086870"); // slot 23
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F085248");              // slot 34
     virtual void Unk7F084654() __asm__("fn_7F08565C");              // slot 35
     virtual void Unk7F084708() __asm__("fn_7F086504");              // slot 55

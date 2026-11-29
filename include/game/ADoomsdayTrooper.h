@@ -15,7 +15,7 @@ public:
     virtual ~ADoomsdayTrooper(); // slot 1: fn_7F0CE578
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F0CE9B0"); // slot 11
-    virtual void Unk7F083414() __asm__("fn_7F0D0A9C"); // slot 20
+    virtual void Unk7F083414(void *a_pUnk, TINT a_iCount) __asm__("fn_7F0D0A9C"); // slot 20
     virtual void Unk7F083C50() __asm__("fn_7F0CEC58"); // slot 22
     virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F0CECA4"); // slot 25
     virtual void Unk7F084634() __asm__("fn_7F0D17D8"); // slot 27

@@ -17,7 +17,7 @@ ADoomsdayTrooperShielded::~ADoomsdayTrooperShielded() {}
 
 void ADoomsdayTrooperShielded::Unk7F0BCCC0() { ADoomsdayTrooper::Unk7F0BCCC0(); }
 void ADoomsdayTrooperShielded::Unk7F082B5C(TFLOAT a_fDeltaTime) { ADoomsdayTrooper::Unk7F082B5C(a_fDeltaTime); }
-void ADoomsdayTrooperShielded::Unk7F083414() { ADoomsdayTrooper::Unk7F083414(); }
+void ADoomsdayTrooperShielded::Unk7F083414(void *a_pUnk, TINT a_iCount) { ADoomsdayTrooper::Unk7F083414(a_pUnk, a_iCount); }
 void ADoomsdayTrooperShielded::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     ADoomsdayTrooper::Unk7F084650(a_pUnk, a_iUnk, a_pOut);

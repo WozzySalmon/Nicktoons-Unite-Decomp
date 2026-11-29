@@ -114,11 +114,11 @@ void AEnemyBoss::Unk7F0C3B14(TUnk7F01C4FC *a_pElement)
 // The shape of an inlined setter (`if (m_pUnkCC != a_pNew) release the old
 // one; m_pUnkCC = a_pNew;`) called with TNULL: the plain `if (m_pUnkCC)`
 // form compiles one instruction shorter.
-void AEnemyBoss::Unk7F083414()
+void AEnemyBoss::Unk7F083414(void *a_pUnk, TINT a_iCount)
 {
     ANTWorldEntity *p = this;
     void *pZero = TNULL;
-    AEnemy::Unk7F083414();
+    AEnemy::Unk7F083414(a_pUnk, a_iCount);
     void *pUnk = p->m_pUnkCC;
     if (pZero != pUnk)
         p->Unk7F084790(pUnk, 0);

@@ -20,9 +20,9 @@ public:
     virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F086F7C"); // slot 14
     virtual TINT Unk7F084614() __asm__("fn_7F086F4C"); // slot 17
     virtual void Unk7F08461C(TINT a_iUnk) __asm__("fn_7F086F54"); // slot 18
-    virtual void Unk7F083414() __asm__("fn_7F086F9C"); // slot 20
+    virtual void Unk7F083414(void *a_pUnk, TINT a_iCount) __asm__("fn_7F086F9C"); // slot 20
     virtual void Unk7F083C50() __asm__("fn_7F0872A4"); // slot 22
-    virtual void Unk7F084620() __asm__("fn_7F087280"); // slot 23
+    virtual void Unk7F084620(TFLOAT a_fUnk) __asm__("fn_7F087280"); // slot 23
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F086E60"); // slot 34
 
     TUnk7F059C10 m_oUnkD0; // 0xD0..0xFF: the member this unit reads
