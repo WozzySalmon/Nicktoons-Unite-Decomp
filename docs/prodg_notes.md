@@ -3029,3 +3029,31 @@ overlay set through `fn_7F011158`). Found:
   inline overrides are declared without `__asm__` labels: link_unit.py renames
   their original `fn_` symbols to `Unk7F1A228C__12AActorTucker`,
   `Unk7F1A1C0C__12AActorTucker` and `Unk7F1A1C70__12AActorTucker`.
+- `game/APropTriggerEndLevel.cpp` (was `game/Unk7F1546BC.cpp`) is linked. The
+  class ends the level: slot 32 calls APropTrigger's slot-72 player check
+  (`fn_7F153FCC`) and, when it returns nonzero, calls `fn_7F06EFE8(1)` on the
+  `lbl_80195958` singleton (which writes 1 at 0x88 and the argument at 0x90);
+  slot 43 calls that function unconditionally. There is no constructor or own
+  data: the create functions call `fn_7F153A10` (APropTrigger's constructor)
+  directly.
+  - The three vtable pointers (0x14, 0x18, 0xD4) are installed by the create
+    functions and by a virtual destructor defined inline in the class body; GCC
+    emits it after the static initialiser, as in the original. Its three vtable
+    labels and the destructor were renamed in `symbols.txt` by link_unit.py.
+  - `fn_7F153FCC` was declared `void` in `APropTrigger.h`; its own code returns
+    0/1 in r3 and this unit's slot 32 tests it, so the shared declaration was
+    changed to `TBOOL` (no mangling change). The original slot-32 code leaves
+    r4 alone for that call, although `fn_7F153FCC` reads r4; the call passes no
+    argument.
+  - The slot-32 and slot-43 overrides are defined in this unit, so their
+    declarations have no `__asm__` label; `fn_7F1547BC` and `fn_7F154804` were
+    renamed in `symbols.txt` to GCC's mangled names
+    (`Unk7F0836B8__20APropTriggerEndLevel` and
+    `Unk7F08467C__20APropTriggerEndLevelP14ANTWorldEntityPv`).
+  - `toshi/TRenderName.h`'s unused inline `SetName` supplies the two strings
+    after `bad_alloc` (0x80082A98-0x80082D98); APropTrigger's own vtable entries
+    and this class's overrides occupy the rest. All nine ordinary functions
+    verify; the two `_GLOBAL_` wrappers stay UNVERIFIED in fncmp because their
+    call to the `scope:local` static initialiser cannot be checked there
+    (objdiff reports 100%). The `.bss` range holds only `ms_oClass` (0x30 bytes
+    at 0x8012AE10).

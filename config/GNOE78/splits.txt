@@ -1473,10 +1473,12 @@ game/Unk7F1541D4.cpp:
 	.ctors      start:0x7F314D3C end:0x7F314D40
 	.dtors      start:0x7F315620 end:0x7F315624
 
-game/Unk7F1546BC.cpp:
+game/APropTriggerEndLevel.cpp:
 	.vmtext     start:0x7F1546BC end:0x7F154964
 	.ctors      start:0x7F314D40 end:0x7F314D44
 	.dtors      start:0x7F315624 end:0x7F315628
+	.rodata     start:0x80082A98 end:0x80082D98
+	.bss        start:0x8012AE10 end:0x8012AE40
 
 game/APropTriggerReverb.cpp:
 	.vmtext     start:0x7F154964 end:0x7F154BB0

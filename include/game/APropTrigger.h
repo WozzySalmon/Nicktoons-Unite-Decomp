@@ -29,7 +29,8 @@ public:
     virtual void Unk7F0836B8() __asm__("fn_7F153F38"); // slot 32
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F153DFC"); // slot 34 and TUnk7F13ED24 slot 2
     virtual void Unk7F082B04(const TVector4 &a_rcColour) __asm__("fn_7F153D98"); // slot 66
-    virtual void Unk7F153FCC() __asm__("fn_7F153FCC"); // slot 72
+    // fn_7F153FCC returns 0/1; APropTriggerEndLevel's slot 32 tests it.
+    virtual TBOOL Unk7F153FCC() __asm__("fn_7F153FCC"); // slot 72
 
     TUINT8 m_aUnkD8[0x28]; // 0xD8..0xFF: the original class is 0x100 bytes
 };

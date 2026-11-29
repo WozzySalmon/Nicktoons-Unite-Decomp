@@ -471,6 +471,7 @@ config.libs = [
             Object(Matching, "game/AActorWanda.cpp"),
             Object(Matching, "game/AActorGoddard.cpp"),
             Object(Matching, "game/AActorTucker.cpp"),
+            Object(Matching, "game/APropTriggerEndLevel.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())
