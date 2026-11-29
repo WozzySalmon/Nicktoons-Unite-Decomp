@@ -58,37 +58,35 @@ public:
     TUINT8 m_aUnk00[0x10];
 };
 
-// The 0x50-byte filter: a non-polymorphic 0x40-byte base built by
-// fn_7F068444, then a derived class whose vtable pointer ProDG places at
-// +0x40 after the base constructor returns.
+// The filter built by fn_7F068444: 0x40 bytes of data, then its vtable
+// pointer at 0x40 (lbl_8004FE78, one slot: the destructor fn_7F0685D4).
+// The original allocates 0x50 bytes for it, more than the 0x44 this
+// layout gives, hence the class's own operator new.
 class TUnk7F068444 {
 public:
-    TUnk7F068444(ACameraCollisionEdge *a_pOwner, TINT a_iUnk) __asm__("fn_7F068444");
-    TUINT8 m_aUnk00[0x20];
+    static void *operator new(unsigned int) { return TMalloc(0x50, TNULL, TNULL, -1); }
+    TUnk7F068444(TObject *a_pOwner, TINT a_iUnk) __asm__("fn_7F068444");
+    virtual ~TUnk7F068444();
+
+    TUINT8 m_aUnk00[0x10];
+    TVector4 m_vUnk10;     // 0x10: ACalamitousCollisionEntity copies slot 29 here
     TVector4 m_vUnk20;     // 0x20: AActorJorgen writes its colour vector here
     TUnk7F067DE0 *m_pList; // 0x30
     TUINT8 m_aUnk34[0x4];
     TINT m_iUnk38;         // 0x38: flags (APropGlowStatic sets 0x10)
     TUINT8 m_aUnk3C[0x4];
-}; // 0x40
+}; // 0x44
 
+// ACameraCollisionEdge's filter. It declares no destructor: the one the
+// compiler writes (fn_7F06FA48, in its vtable lbl_80052B78) only calls the
+// base destructor.
 class TUnk7F06FA48 : public TUnk7F068444 {
 public:
-    static void *operator new(unsigned int) { return TMalloc(0x50, TNULL, TNULL, -1); }
-    TUnk7F06FA48(ACameraCollisionEdge *a_pOwner, TINT a_iUnk);
-    virtual void Unk7F06FA48(TINT a_iMode) __asm__("fn_7F06FA48");
-    void Unk7F0685D4(TINT a_iMode) __asm__("fn_7F0685D4");
-}; // 0x44 in a 0x50-byte block
-
-inline TUnk7F06FA48::TUnk7F06FA48(ACameraCollisionEdge *a_pOwner, TINT a_iUnk)
-    : TUnk7F068444(a_pOwner, a_iUnk)
-{
-}
-
-inline void TUnk7F06FA48::Unk7F06FA48(TINT a_iMode)
-{
-    Unk7F0685D4(a_iMode);
-}
+    TUnk7F06FA48(TObject *a_pOwner, TINT a_iUnk)
+        : TUnk7F068444(a_pOwner, a_iUnk)
+    {
+    }
+};
 
 class ACameraCollisionEdge : public TObject {
     TDECLARE_CLASS();

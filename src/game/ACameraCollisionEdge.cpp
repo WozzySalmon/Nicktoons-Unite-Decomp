@@ -76,8 +76,7 @@ TSTRIPPED static TFLOAT ACameraCollisionEdge_StrippedMinusOne(TFLOAT a_fValue)
 
 ACameraCollisionEdge::~ACameraCollisionEdge()
 {
-    if (m_pFilter)
-        m_pFilter->Unk7F06FA48(3);
+    delete m_pFilter;
     if (m_pList)
         m_pList->Unk7F067DFC(3);
     if (m_pSet)
