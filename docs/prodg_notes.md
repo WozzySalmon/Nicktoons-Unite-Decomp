@@ -3632,3 +3632,31 @@ overlay set through `fn_7F011158`). Found:
 - `TTextureFactory.h` (which includes `TRenderName.h`) supplies the unused
   `"[ERROR]"` message and the two HAL names that follow `"bad_alloc"` in the
   original's `.rodata`, before this unit's three vtables and class name.
+- `game/APropMiniGameTrigger.cpp` (was `game/Unk7F151E38.cpp`) is linked. The
+  class is an APropTrigger whose slot 34 reads the pooled-string property
+  "MiniGame" and maps it (case-insensitively) to 0/1/2 for "rat_catching",
+  "rebel_finding" and "sandy_escort", or 4 for an unknown name; slot 43 adds
+  the corresponding mini-game state to the game-state singleton, and slot 32
+  asks the parent's slot-72 test to do it once. Its three vtables (main,
+  TUnk7F13ED24 and TObject) sit between those strings and the class name.
+- The class has 8 more bytes of data than the two words the code writes: the
+  constructor allocates 0x110, so an 8-byte padding member at 0x108 is needed
+  to give `sizeof` the original value.
+- `Unk7F152164` is a member, not a static helper: with `this` in r3 the calls
+  in slot 34 put the string in r4, matching the original's register allocation
+  instruction for instruction.
+- The mini-game names are also referenced by a `.data` table in an unlinked
+  unit. Once this unit owns them, those labels must be defined here: they are
+  written as `extern const TCHAR` arrays (plain `const` arrays with internal
+  linkage are dropped by GCC) and renamed to the C++ names in link.json.
+- Including `ASBL1SandyEscortState.h` adds that class's stripped "Sandy"
+  string, which the original's .rodata does not have here, so the 0x90-byte
+  state is declared in a constructor-named placeholder header instead.
+- As in the other linked class units, no function of this unit keeps its
+  `fn_` label: the constructor, the virtual destructor, the three slot
+  overrides and `Unk7F152164` are all declared without `__asm__` and renamed
+  in link.json. A label left on the constructor leaves the mangled name
+  undefined (ngcld exits 99 silently); labels on the others are unnecessary
+  once the unit owns its functions.
+- `TUnk7F069E78.h` already had int-property getters from another unit; this
+  unit adds only the pooled-string getter `Unk7F06A0D4`, which slot 34 calls.

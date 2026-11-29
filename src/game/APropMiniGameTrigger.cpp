@@ -1,0 +1,73 @@
+#include <new>
+// Nothing here uses it, but the original's .rodata has its
+// "[ERROR] %s is to long..." after "bad_alloc".
+#include "toshi/TRenderName.h"
+#include "toshi/TObject.h"
+#include "toshi/TPString8.h"
+#include "toshi/TStringManager.h"
+#include "game/APropMiniGameTrigger.h"
+#include "game/ADPL1RatCatchingState.h"
+#include "game/ASBL1RebelFindingState.h"
+#include "game/TUnk7F202048.h"
+#include "game/TUnk80195958.h"
+#include "game/TUnk7F069E78.h"
+
+// The three mini-game names, followed by one more string in another unit.
+extern const TCHAR *lbl_800B81B4[4];
+
+TDEFINE_CLASS(APropMiniGameTrigger, APropTrigger, 0x10000, 16);
+
+APropMiniGameTrigger::APropMiniGameTrigger() : m_iUnk100(4), m_iUnk104(0) {}
+
+APropMiniGameTrigger::~APropMiniGameTrigger() {}
+
+void APropMiniGameTrigger::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk)
+{
+    if (!m_iUnk104 && Unk7F153FCC() && m_iUnk100 != 4) {
+        Unk7F08467C(TNULL, TNULL);
+        m_iUnk104 = 1;
+    }
+}
+
+void APropMiniGameTrigger::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+{
+    AGameState *pState = (AGameState *)TUnk80195958::ms_pSingleton;
+
+    switch (m_iUnk100) {
+    case 0:
+        pState->AddChildState(new ADPL1RatCatchingState());
+        break;
+    case 1:
+        pState->AddChildState(new ASBL1RebelFindingState());
+        break;
+    case 2:
+        pState->AddChildState(new TUnk7F202048());
+        break;
+    }
+}
+
+void APropMiniGameTrigger::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+{
+    APropTrigger::Unk7F0828CC(a_pProperties);
+
+    TPString8 strName;
+    a_pProperties->Unk7F06A0D4(strName, "MiniGame");
+    m_iUnk100 = Unk7F152164(strName.GetString8().m_pBuffer);
+}
+
+TINT APropMiniGameTrigger::Unk7F152164(const TCHAR *a_szName)
+{
+    for (TINT i = 0; i < 3; i++) {
+        if (TStringManager::String8CompareNoCase(lbl_800B81B4[i], a_szName, -1) == 0)
+            return i;
+    }
+    return 4;
+}
+
+// The original's .rodata has these three property names after "MiniGame" and
+// before the vtables, and its mini-game name table in .data points at them.
+// They are named so that table can still refer to them after this unit is
+// linked (the original labels are renamed to these names in link.json).
+extern const TCHAR g_szRatCatching[] = "rat_catching";
+extern const TCHAR g_szRebelFinding[] = "rebel_finding";
+extern const TCHAR g_szSandyEscort[] = "sandy_escort";

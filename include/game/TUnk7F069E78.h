@@ -7,6 +7,8 @@
 
 class TPString8;
 
+class TPString8;
+
 // The property list passed to the world entities' slot 34 (Unk7F0828CC).
 // Its float getter takes the property name as a plain C string (fn_7F069C10
 // compares it case-insensitively), so it is not PProperties.
@@ -28,6 +30,8 @@ public:
     // Finds a property by name; entries are 0x14 bytes each.
     class TUnk7F0699C0 *Unk7F0699C0(const char *a_pName) const __asm__("fn_7F0699C0");
     TBOOL Unk7F069F8C(TPString8 &a_rString, const char *a_pName) const __asm__("fn_7F069F8C");
+    // Looks up a pooled-string property by name (fn_7F069F8C).
+    TBOOL Unk7F06A0D4(TPString8 &a_rValue, const TCHAR *a_pName) const __asm__("fn_7F06A0D4");
 };
 
 // One entry returned by TUnk7F069E78::Unk7F0699C0. Type 7 holds an array of

@@ -499,6 +499,7 @@ config.libs = [
             Object(Matching, "game/AJimmyBehaviour.cpp"),
             Object(Matching, "game/APropDoorTrigger.cpp"),
             Object(Matching, "game/APropTriggerTogether.cpp"),
+            Object(Matching, "game/APropMiniGameTrigger.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())
