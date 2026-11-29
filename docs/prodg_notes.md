@@ -5670,3 +5670,50 @@ Findings worth keeping:
   order; every expression form tried kept that order.
 - The compile-time float 0.13333f is 0.1333300024 and 0.066666f is
   0.0666659996; both match the game's single-precision words.
+- `game/APropSwitchSlam.cpp` (was `game/Unk7F1582C8.cpp`) has its real source
+  but stays NonMatching. Two functions do not match with main's engine
+  headers and the plain TRef/TPString8 forms:
+  - `_._15APropSwitchSlam` (the destructor): 66 compiled instructions against
+    the original's 65, 51 differing. Main's `TRef::Destroy` stores its null
+    pointer outside its `if`, so ProDG keeps the local's address in r30 and
+    puts the hidden destructor flag in r29; the original has the flag in r30
+    and no address register. The original stores the null pointer only on the
+    non-null path. Tried copy construction, raw-pointer construction,
+    assignment, a local at function scope and a temporary expression, plus
+    dropping the extra test of the named-animation-set pointer (the original
+    calls through it unconditionally). Main's TRef.h and TPString8.h are
+    untouched and no holder class remains.
+  - `Unk7F084654__15APropSwitchSlam` (slot 35, `fn_7F158594`): 105 compiled
+    instructions against the original's 113, 98 differing. It builds a named
+    animation on the object at 0xD0. The original's second reference keeps a
+    dead reference-count increment and puts the vector at r1+0x10 with seven
+    saved registers, while ProDG gives it r1+0x28 and six.
+  Every other function in the unit is VERIFIED, as are its three vtables, its
+  TClass and the .rodata bytes (0x80084E20-0x80085188).
+  - The object at 0xD0 is main's `AAnimatableObject` (`m_pAnimD0`): the
+    animation set is `m_pAnimD0->m_oUnk18.m_pNamedAnimationSet` (an
+    `ANamedAnimationSet`), the model is `m_pAnimD0->GetModelRef()` (an
+    `AModelInstance`), animation playback is `PlayAnimation`, and the named
+    animation is `TUnk7F022F6C` from ATimmyWeapon.h. No reinterpret_cast is
+    used; the earlier placeholder objects were removed from this unit.
+  - No helper is needed for the pooled string: `TPString8::Create` is called
+    with a temporary the parent constructor uses directly. The counted
+    objects are plain `TRef<ANamedAnimationSet>` and `TRef<AModelInstance>`,
+    and the animation is freed with `delete`.
+  - The parent chain is `ANTWorldEntityAnimated` -> `AWorldPropAnimated` ->
+    `APropSwitch`; this unit uses main's APropSwitch.h, AWorldPropAnimated.h
+    and TUnk7F13ED24.h unchanged. The shared list class holds a
+    `T2GenericSList` by value, so its vptr is at +4 (0x154 in the prop), and
+    its slot 2 has the same name as main vtable slot 34. `Unk7F0828CC` is
+    therefore overridden once, not twice; `tools/vtdiff.py` gave the other
+    slots. The overrides of slots 11, 34 and 43 use main's typed signatures
+    (`TFLOAT`, `TUnk7F069E78 *` and `ANTWorldEntity *, void *`).
+  - The two virtual functions this unit defines, slot 33
+    (`Unk7F084650__15APropSwitchSlamPviP8TVector4`) and slot 35
+    (`Unk7F084654__15APropSwitchSlam`), are declared without address labels
+    and renamed in link.json/symbols.txt; address labels remain only on
+    functions whose code is in other units.
+  - The `#pragma interface` in main's include/game/TUnk7F1E4F50.h is not from
+    this unit. Removing it was tested and broke both OK checks: the header
+    needs it for the vtable and out-of-line destructor used by
+    ACrystalFireCrack.

@@ -1634,10 +1634,12 @@ game/Unk7F157BDC.cpp:
 	.ctors      start:0x7F314D68 end:0x7F314D6C
 	.dtors      start:0x7F31564C end:0x7F315650
 
-game/Unk7F1582C8.cpp:
+game/APropSwitchSlam.cpp:
 	.vmtext     start:0x7F1582C8 end:0x7F158850
 	.ctors      start:0x7F314D6C end:0x7F314D70
 	.dtors      start:0x7F315650 end:0x7F315654
+	.rodata     start:0x80084E20 end:0x80085188
+	.bss        start:0x8012B02C end:0x8012B05C
 
 game/Unk7F158850.cpp:
 	.vmtext     start:0x7F158850 end:0x7F158FB0

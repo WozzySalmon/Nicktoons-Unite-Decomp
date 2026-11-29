@@ -76,7 +76,7 @@ public:
     TUnk7F022F6C(T2Allocator *a_pAllocator) __asm__("fn_7F022F6C");
     // fn_7F022FFC, renamed: a destructor can't carry an __asm__ name.
     ~TUnk7F022F6C();
-    void Unk7F02322C(TPString8 *a_pString, TUnk7F05BBAC *a_pObj, const TUnk7F023748 &a_rVec) __asm__("fn_7F02322C");
+    TBOOL Unk7F02322C(TPString8 *a_pString, TUnk7F05BBAC *a_pObj, const TUnk7F023748 &a_rVec) __asm__("fn_7F02322C"); // returns 1 on success
     void Unk7F02312C() __asm__("fn_7F02312C");
     TBOOL Unk7F02338C(const PProperties *a_pProperties, TSkeleton *a_pSkeleton) __asm__("fn_7F02338C");
 
