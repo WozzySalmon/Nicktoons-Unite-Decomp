@@ -10,7 +10,7 @@
 #include "game/ANickToonsWorldState.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk801958E8.h"
-#include "game/TUnk801959A0.h"
+#include "game/AEntityHash.h"
 #include "game/APropIgnitableBreakable.h"
 #include "game/APropInteractable.h"
 #include "game/TUnk7F180558.h"
@@ -245,14 +245,14 @@ void AProjectileFlare::Unk7F180558(TFLOAT a_fUnk)
     TVector4 vPosition(m_vUnk10);
     TUINT32 uiCount;
     TUINT32 i = 0;
-    TUnk7F075B94Result *apFound = TUnk801959A0::ms_pSingleton->Unk7F075B94(
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
         &vPosition, &uiCount, TNULL, 0, 0x1F4, 0, a_fUnk);
     TClass *pIgnitableClass = &APropIgnitableBreakable::ms_oClass;
     TClass *pInteractableClass = &APropInteractable::ms_oClass;
     TClass *pEnemyClass = &AEnemy::ms_oClass;
 
     while (i < uiCount) {
-        TUnk7F075B94Result *pCur = apFound + i;
+        AEntityHashResult *pCur = apFound + i;
         ANTWorldEntity *pEntity = pCur->m_pEntity;
         if (pEntity->GetClass()->IsA(pIgnitableClass) != 0 ||
             pEntity->GetClass()->IsA(pInteractableClass) != 0) {

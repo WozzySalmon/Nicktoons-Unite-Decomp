@@ -20,7 +20,7 @@
 #include "game/ASoundManager.h"
 #include "game/TUnk801956B8.h"
 #include "game/TUnk8019599C.h"
-#include "game/TUnk801959A0.h"
+#include "game/AEntityHash.h"
 #include "game/TUnk80195D14.h"
 #include "game/TUnk7F1277E8.h"
 #include "game/TUnk80197CFC.h"
@@ -370,7 +370,7 @@ void APropBomb::Unk7F126804()
     if (m_vUnk170.MagnitudeSq() <= 0.01f)
         return;
     TUINT32 iCount;
-    TUnk7F075B94Result *aResults = TUnk801959A0::ms_pSingleton->Unk7F075B94(
+    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(
         &m_vTranslation, &iCount, TNULL, 0, 0, 500,
         TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk60);
     for (TUINT32 i = 0; i < iCount; i++) {
@@ -485,7 +485,7 @@ void APropBomb::Unk7F126EE8()
     TUnk7F127678 oCallback;
     oCallback.m_pBomb = this;
     TUINT32 iCount;
-    TUnk7F075B94Result *aResults = TUnk801959A0::ms_pSingleton->Unk7F075B94(
+    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(
         &m_vTranslation, &iCount, &oCallback, 0, 0, 500, fRadius);
     ANTWorldEntity **pIds = (iCount > 0) ? new ANTWorldEntity *[iCount] : TNULL;
     for (TUINT32 i = 0; i < iCount; i++)

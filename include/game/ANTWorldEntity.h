@@ -222,8 +222,8 @@ public:
     TINT m_iUnk88;                 // 0x88: AJellyFish's animation state
     TFLOAT m_fUnk8C;               // 0x8C
     TFLOAT m_fUnk90;               // 0x90
-    void *m_pUnk94;                 // 0x94: set for every managed entity
-    TUINT8 m_aUnk98[4];             // 0x98..0x9B
+    TUINT m_uiUnk94;               // 0x94: AEntityHash's query stamp
+    class AEntityHashRef *m_pHashRefs; // 0x98: the entity's hash links
     TUnk7F074AB4 *m_pMotor;        // 0x9C
     TUnk7F0AFC6C *m_pUnkA0;       // 0xA0
     AAIMoveProbe *m_pMoveProbe;    // 0xA4

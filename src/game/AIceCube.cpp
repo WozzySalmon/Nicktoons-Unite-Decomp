@@ -15,7 +15,7 @@
 #include "game/ASoundManager.h"
 #include "game/TUnk7F05EF50.h"
 #include "game/TUnk8019599C.h"
-#include "game/TUnk801959A0.h"
+#include "game/AEntityHash.h"
 #include "game/ANTEntityManager.h"
 #include "game/TUnk80195C20.h"
 #include "game/TUnk7F1FBFBC.h"
@@ -292,10 +292,10 @@ void AIceCube::Unk7F1FC928()
                         ? m_pUnk210->Unk7F084640()->x
                         : m_pUnk210->Unk7F084640()->z;
     TUINT32 uiCount;
-    TUnk7F075B94Result *apFound = TUnk801959A0::ms_pSingleton->Unk7F075B94(
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
         &m_vTranslation, &uiCount, TNULL, 0, 0x1F4, 0, fRadius);
 
-    TUnk7F075B94Result *pFound = apFound;
+    AEntityHashResult *pFound = apFound;
     for (TUINT32 i = 0; i < uiCount; i++, pFound++) {
         ANTWorldEntity *pEntity = pFound->m_pEntity;
         if (pEntity->GetClass()->IsA(&ANTCharEntity::ms_oClass)

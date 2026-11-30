@@ -15,7 +15,7 @@
 #include "game/AShield.h"
 #include "game/TUnk7F05EF50.h"
 #include "game/TUnk8019599C.h"
-#include "game/TUnk801959A0.h"
+#include "game/AEntityHash.h"
 #include "game/TUnk801958E8.h"
 #include "game/TUnk80195C20.h"
 
@@ -274,7 +274,7 @@ void AProjectileAirBlastGrenade::Unk7F179210(TFLOAT a_fDeltaTime)
     m_oRef40->Unk7F05BBDC(oMatrix);
     m_oEffect.Unk7F1E7084(a_fDeltaTime);
 
-    TUnk7F075B94Result *apFound = TUnk801959A0::ms_pSingleton->Unk7F075B94(
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
         &m_vUnk10, &uiCount, TNULL, 0, 500, 0, m_fUnkCC);
     for (i = 0; i < uiCount; i++) {
         ANTWorldEntity *pEntity = apFound[i].m_pEntity;

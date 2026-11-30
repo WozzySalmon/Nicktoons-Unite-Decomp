@@ -20,7 +20,7 @@
 #include "game/TUnk7F05EF50.h"
 #include "game/TUnk7F063540.h"
 #include "game/TUnk801958E8.h"
-#include "game/TUnk801959A0.h"
+#include "game/AEntityHash.h"
 #include "game/TUnk80195B1C.h"
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
@@ -137,8 +137,8 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
         }
 
         TUINT32 uiFound;
-        TUnk7F075B94Result *apFound = TUnk801959A0::ms_pSingleton->Unk7F075B94(
-            &m_vUnk20, &uiFound, (TUnk801959A0Callback *)TNULL, 0, 0x1F4, 0, 0.05f);
+        AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
+            &m_vUnk20, &uiFound, (AEntityHashCallback *)TNULL, 0, 0x1F4, 0, 0.05f);
         for (TUINT32 i = 0; i < uiFound; ++i) {
             ANTWorldEntity *pEntity = apFound[i].m_pEntity;
             if (pEntity == m_pActor)
@@ -199,8 +199,8 @@ void AProjectileVlad::Unk7F1739E0(const TVector4 &a_rPosition)
     }
 
     TUINT32 uiCount;
-    TUnk7F075B94Result *apFound = TUnk801959A0::ms_pSingleton->Unk7F075B94(
-        &m_vUnk10, &uiCount, (TUnk801959A0Callback *)TNULL, 0, 0x1F4, 0,
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
+        &m_vUnk10, &uiCount, (AEntityHashCallback *)TNULL, 0, 0x1F4, 0,
         g_pUnk80195B1C->m_pUnk10->m_fUnk18);
     for (TUINT i = 0; i < uiCount; ++i) {
         ANTWorldEntity *pEntity = apFound[i].m_pEntity;

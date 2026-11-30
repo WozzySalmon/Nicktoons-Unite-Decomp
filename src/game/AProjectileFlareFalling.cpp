@@ -12,7 +12,7 @@
 #include "game/ARandom.h"
 #include "game/APropIgnitableBreakable.h"
 #include "game/APropInteractable.h"
-#include "game/TUnk801959A0.h"
+#include "game/AEntityHash.h"
 
 // A pooled name (a TPString8Initialiser table fills it in).
 extern TPString8 lbl_80196F94;
@@ -53,7 +53,7 @@ void AProjectileFlareFalling::Unk7F18105C(TFLOAT a_fUnk)
 {
     TVector4 oBox(m_vUnk10);
     TUINT32 uiCount;
-    TUnk7F075B94Result *apFound = TUnk801959A0::ms_pSingleton->Unk7F075B94(
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
         &oBox, &uiCount, TNULL, 0, 500, 0, a_fUnk);
     TClass *pIgnitableClass = &APropIgnitableBreakable::ms_oClass;
     TClass *pInteractableClass = &APropInteractable::ms_oClass;

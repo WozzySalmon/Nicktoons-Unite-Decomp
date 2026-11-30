@@ -13,7 +13,7 @@
 #include "game/AAnimatableObject.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/ATimmyWeapon.h"
-#include "game/TUnk801959A0.h"
+#include "game/AEntityHash.h"
 #include "game/APlayerEntity.h"
 #include "game/APropSwitchSlamRepeating.h"
 
@@ -108,7 +108,7 @@ TBOOL APropSwitchSlamRepeating::Unk7F158D78()
 {
     TUINT32 uiCount;
     TUINT32 uiIndex = 0;
-    TUnk7F075B94Result *pResults = TUnk801959A0::ms_pSingleton->Unk7F075B94(
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
         &m_vTranslation, &uiCount, TNULL, 0, 0x1F4, 0,
         1.0f);
 

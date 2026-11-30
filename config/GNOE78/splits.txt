@@ -540,10 +540,12 @@ game/AEntityAnimUnitTest.cpp:
 	.bss        start:0x80126A90 end:0x80126AE4
 	.sdata      start:0x80195998 end:0x8019599C
 
-game/Unk7F075134.cpp:
+game/AEntityHash.cpp:
 	.vmtext     start:0x7F075134 end:0x7F076214
 	.ctors      start:0x7F314A5C end:0x7F314A60
 	.dtors      start:0x7F315344 end:0x7F315348
+	.rodata     start:0x80053C50 end:0x80053D50
+	.bss        start:0x80126AE4 end:0x80126B14
 
 game/Unk7F076214.cpp:
 	.vmtext     start:0x7F076214 end:0x7F0768D4

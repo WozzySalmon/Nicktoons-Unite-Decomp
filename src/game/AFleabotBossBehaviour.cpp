@@ -12,7 +12,7 @@
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk7F076068.h"
 #include "game/TUnk80195B1C.h"
-#include "game/TUnk801959A0.h"
+#include "game/AEntityHash.h"
 
 extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 
@@ -95,7 +95,7 @@ TINT AFleabotBossBehaviour::Unk67()
     ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
     TUnk7F076068 oCallback(pEntity);
     TUINT32 uiCount;
-    TUnk7F075B94Result *apFound = TUnk801959A0::ms_pSingleton->Unk7F075B94(
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
         &pEntity->m_vTranslation, &uiCount, &oCallback, 0, 0x1F4, 0, Unk7F1B9C14());
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->GetClass()->IsA(&AMiniFleabot::ms_oClass))

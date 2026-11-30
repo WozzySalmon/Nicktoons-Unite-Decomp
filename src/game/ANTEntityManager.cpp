@@ -13,7 +13,7 @@
 #include "game/APickup2.h"
 #include "game/TUnk7F069E78.h"
 #include "game/TUnk7F13ED24.h"
-#include "game/TUnk801959A0.h"
+#include "game/AEntityHash.h"
 #include "game/TUnk80195AE0.h"
 #include "game/TUnk80195C50.h"
 #include "game/TUnk7F05EF50.h"
@@ -46,7 +46,7 @@ ANTEntityManager::ANTEntityManager() : m_oTree(&lbl_80197624)
 {
     ms_pSingleton = this;
     ms_iUnk04 = 1;
-    TUnk801959A0::ms_pSingleton->Unk7F075F0C(this, 0xC, 0xC, -1000.0f, -1000.0f,
+    AEntityHash::ms_pSingleton->Unk7F075F0C(this, 0xC, 0xC, -1000.0f, -1000.0f,
                                                1000.0f, 1000.0f);
 }
 
@@ -67,7 +67,7 @@ ANTWorldEntity *ANTEntityManager::Unk7F080774(TClass *a_pClass)
 {
     ANTWorldEntity *pEntity = EntityFromObject(*a_pClass->CreateObject());
     pEntity->GetEntityNode()->InsertAfter(&m_oEntities.m_oRoot);
-    TUnk801959A0::ms_pSingleton->Unk7F075594(pEntity, 0);
+    AEntityHash::ms_pSingleton->Unk7F075594(pEntity, 0);
     pEntity->m_ucUnkB8 |= 0x20;
     return pEntity;
 }
@@ -82,7 +82,7 @@ void ANTEntityManager::Unk7F080828(ANTWorldEntity *a_pEntity)
 {
     m_oEntities.T2GenericSList::PushBack(a_pEntity->GetEntityNode());
     a_pEntity->m_ucUnkB8 |= 0x20;
-    TUnk801959A0::ms_pSingleton->Unk7F075594(a_pEntity, 0);
+    AEntityHash::ms_pSingleton->Unk7F075594(a_pEntity, 0);
 }
 
 void ANTEntityManager::Unk7F080878(ANTWorldEntity *a_pEntity)
@@ -112,7 +112,7 @@ TBOOL ANTEntityManager::Unk7F080938(TClass *a_pClass)
 
 void ANTEntityManager::Unk7F0809E4(TFLOAT a_fDeltaTime)
 {
-    TUnk801959A0 *pSearch = TUnk801959A0::ms_pSingleton;
+    AEntityHash *pSearch = AEntityHash::ms_pSingleton;
     TFLOAT fZero = 0.0f;
     T2SList<ANTWorldEntity>::Iterator it = m_oEntities.Begin();
     T2SList<ANTWorldEntity>::Iterator end = m_oEntities.End();
@@ -130,12 +130,12 @@ void ANTEntityManager::Unk7F0809E4(TFLOAT a_fDeltaTime)
     }
 }
 
-void ANTEntityManager::Unk7F080B2C(void *a_pUnk)
+void ANTEntityManager::Unk7F080B2C(TUINT a_uiUnk)
 {
     T2SList<ANTWorldEntity>::Iterator it = m_oEntities.Begin();
     T2SList<ANTWorldEntity>::Iterator end = m_oEntities.End();
     for (; it != end; it++)
-        it->m_pUnk94 = a_pUnk;
+        it->m_uiUnk94 = a_uiUnk;
 }
 
 void ANTEntityManager::Unk7F080B88(const TString8 &a_rName)
@@ -200,7 +200,7 @@ void ANTEntityManager::Unk7F080B88(const TString8 &a_rName)
                 }
                 if (rEntry.m_pProperties)
                     pEntity->Unk7F084118(*rEntry.m_pPosition);
-                TUnk801959A0::ms_pSingleton->Unk7F075594(pEntity, 0);
+                AEntityHash::ms_pSingleton->Unk7F075594(pEntity, 0);
             }
         }
     }

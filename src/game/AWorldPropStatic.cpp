@@ -9,7 +9,7 @@
 #include "game/ACameraCollisionEdge.h"
 #include "game/AModelInstance.h"
 #include "game/TUnk7F069E78.h"
-#include "game/TUnk801959A0.h"
+#include "game/AEntityHash.h"
 #include "game/ATimmyWeapon.h"
 
 TDEFINE_CLASS(AWorldPropStatic, ANTWorldEntityStaticMesh, 0x10000, 16);
@@ -25,7 +25,7 @@ TSTRIPPED inline void AWorldPropStatic::Unk7F13EAA4(const TVector4 &a_rOld, cons
                          (a_rTrans.z - a_rOld.z) * (a_rTrans.z - a_rOld.z);
         if (fDistSq <= 0.0f)
             return;
-        TUnk801959A0::ms_pSingleton->Unk7F075594(this, 0);
+        AEntityHash::ms_pSingleton->Unk7F075594(this, 0);
     }
 }
 

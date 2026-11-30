@@ -10,7 +10,7 @@
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/AGndMotorComponent.h"
 #include "game/TUnk801958E8.h"
-#include "game/TUnk801959A0.h"
+#include "game/AEntityHash.h"
 
 // The same label AProjectileCrockerSeekerMissile uses for its trace argument.
 extern TINT lbl_80198068 __asm__("lbl_80198068");
@@ -261,7 +261,7 @@ void AProjectileCrockerToyBlast::Unk7F171E5C()
     TUINT32 uiCount;
     TUINT32 i = 0;
     TUINT32 iNext;
-    TUnk7F075B94Result *pResults = TUnk801959A0::ms_pSingleton->Unk7F075B94(
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
         &m_vUnk10, &uiCount, TNULL, 0, 0x1F4, 0, m_fUnkA4 * 0.5f);
     for (; i < uiCount; i = iNext) {
         iNext = i + 1;

@@ -18,7 +18,7 @@
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/TUnk801958E8.h"
 #include "game/TUnk7F063540.h"
-#include "game/TUnk801959A0.h"
+#include "game/AEntityHash.h"
 #include "game/TUnk80195B70.h"
 #include "game/TUnk80195DB8.h"
 
@@ -301,7 +301,7 @@ void AProjectilePopperMine::Unk7F18870C()
     TUnk80195B70Inner *pSettings = TUnk80195B70::ms_pSingleton->m_pUnk0;
     TFLOAT fUnk = m_iUnk58 == 0 ? pSettings->m_fUnk8 : pSettings->m_fUnkC;
     TUINT32 uiCount;
-    TUnk7F075B94Result *apFound = TUnk801959A0::ms_pSingleton->Unk7F075B94(
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
         &m_vUnk10, &uiCount, 0, 0, 500, 0, fUnk);
 
     ANTCharEntity *pOwner = static_cast<ANTCharEntity *>(m_pUnk7C);
@@ -337,7 +337,7 @@ void AProjectilePopperMine::Unk7F1888E0()
     TINT iType = m_pUnk7C && static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 ? 0x33 : 0x4F;
     TVector4 v(m_vUnk10);
     TUINT32 uiCount;
-    TUnk7F075B94Result *apFound = TUnk801959A0::ms_pSingleton->Unk7F075B94(
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
         &v, &uiCount, 0, 0, 500, 0, TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk10);
     TObject *pOwner = m_pUnk7C ? static_cast<TObject *>(m_pUnk7C) : TNULL;
 

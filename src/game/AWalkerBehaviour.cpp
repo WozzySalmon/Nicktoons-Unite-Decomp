@@ -10,7 +10,7 @@
 #include "game/ANTWorldEntity.h"
 #include "game/ARandom.h"
 #include "game/AWalkerSchedule.h"
-#include "game/TUnk801959A0.h"
+#include "game/AEntityHash.h"
 #include "game/TUnk80195B1C.h"
 #include "game/TUnk7F076068.h"
 #include "game/TUnk7F0F5E48.h"
@@ -199,7 +199,7 @@ TINT AWalkerBehaviour::Unk67()
     ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
     TUINT32 uiCount;
     TUnk7F076068 oCallback(pOwner);
-    TUnk7F075B94Result *apFound = TUnk801959A0::ms_pSingleton->Unk7F075B94(
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
         &pOwner->m_vTranslation, &uiCount, &oCallback, 0, 0x1F4, 0,
         Unk7F1B9C14() + 4.0f);
     TINT iCount = 0;

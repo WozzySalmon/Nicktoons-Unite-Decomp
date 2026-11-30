@@ -107,11 +107,11 @@ void ADamageBarrier::Unk7F15E1E4()
 {
     TUnk7F15E538 oCallback(this);
     TUINT32 uiCount;
-    TUnk7F075B94Result *apFound = TUnk801959A0::ms_pSingleton->Unk7F075B94(
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
         &m_vTranslation, &uiCount, &oCallback, 1, 0x1F4, 0, 1.5f);
 
     TUINT32 i = 0;
-    TUnk7F075B94Result *pCur = apFound;
+    AEntityHashResult *pCur = apFound;
     while (i < uiCount) {
         ANTWorldEntity *pEntity = pCur->m_pEntity;
         pCur++;
@@ -134,7 +134,7 @@ void ADamageBarrier::Unk7F083FF4(const TMatrix44 &a_rcTransform)
         TFLOAT fY = m_vTranslation.y - oOld.y;
         TFLOAT fDist = fX * fX + fY * fY;
         if (fDist > 0.0f)
-            TUnk801959A0::ms_pSingleton->Unk7F075594(this, 0);
+            AEntityHash::ms_pSingleton->Unk7F075594(this, 0);
     }
 }
 
@@ -149,6 +149,6 @@ void ADamageBarrier::Unk7F084118(const TVector4 &a_rcPosition)
         TFLOAT fX = m_vTranslation.x - oOld.x;
         TFLOAT fY = m_vTranslation.y - oOld.y;
         if (fX * fX + fY * fY > -1.0f)
-            TUnk801959A0::ms_pSingleton->Unk7F075594(this, 0);
+            AEntityHash::ms_pSingleton->Unk7F075594(this, 0);
     }
 }

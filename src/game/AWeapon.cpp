@@ -9,14 +9,14 @@
 #include "game/ANTWorldEntity.h"
 #include "game/APlayerEntity.h"
 #include "game/TUnk80195C40.h"
-#include "game/TUnk801959A0.h"
+#include "game/AEntityHash.h"
 #include "game/TUnk801956B8.h"
 
 TDEFINE_CLASS(AWeapon, TObject, 0x10000, 4);
 
 // The callback the entity search calls for each candidate. Its vtable is the
 // table at 0x8008C9E8; the object keeps the weapon's entity at +4.
-class TUnk8008C9E8 : public TUnk801959A0Callback {
+class TUnk8008C9E8 : public AEntityHashCallback {
 public:
     TUnk8008C9E8(ANTWorldEntity *a_pEntity) : m_pEntity(a_pEntity) {}
     virtual TBOOL Unk1(ANTWorldEntity *a_pEntity) __asm__("fn_7F18BA20");
@@ -96,7 +96,7 @@ TINT AWeapon::Unk7F18B644(void *a_pVec, TINT a_iUnk, TFLOAT a_fDotLimit, TFLOAT 
     TUnk8008C9E8 oSearch((ANTWorldEntity *)m_pEntity);
 
     TUINT32 uiCount;
-    void *pResults = TUnk801959A0::ms_pSingleton->Unk7F075B94((TUINT8 *)m_pEntity + 0x60,
+    void *pResults = AEntityHash::ms_pSingleton->Unk7F075B94((TUINT8 *)m_pEntity + 0x60,
                                                                 &uiCount, &oSearch, 0, 0x1F4, 0, a_fDotLimit);
     TUINT32 iByte = 0; // the running count of targets actually handled
     TUINT32 i = 0;

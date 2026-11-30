@@ -1,0 +1,167 @@
+#ifndef GAME_AENTITYHASH_H
+#define GAME_AENTITYHASH_H
+
+#include "toshi/TObject.h"
+#include "toshi/TVector4.h"
+#include "toshi/TVector3.h"
+#include "game/ANTEntityManager.h"
+
+
+class AEntityHashRef;
+class AEntityHashCell;
+class AEntityHash;
+
+// A spatial hash of the world entities (0x16030 bytes), the same class as
+// OpenToshi's AEntityHash (de Blob). This engine's copy has 4096 cells, a
+// pool of 1024 refs and 501 result pointers. Only the names of the functions
+// that can be identified from that decomp are kept; everything else is named
+// after its address. The code is in src/game/AEntityHash.cpp.
+
+// The cell roots and the refs share the same list-link layout: a word at 0
+// (the cell pointer in a ref) and the links at +4 and +8. They are separate
+// classes so that the word at 0 keeps its own type in each; the loops walk
+// the links with the root/ref type that owns them.
+class AEntityHashCell {
+public:
+    TINT m_iUnk0;              // 0x0 (unused in a root)
+    AEntityHashRef *m_pNext;   // 0x4
+    AEntityHashRef *m_pPrev;   // 0x8
+    TINT m_iCount;             // 0xC
+};
+
+// A link of an entity into one cell (0x14 bytes): the cell at 0, the list
+// links at 4 and 8, the entity at 0xC and the entity's next link at 0x10.
+class AEntityHashRef {
+public:
+    AEntityHashRef() {}
+    AEntityHashRef(AEntityHashRef *a_pNextRef, ANTWorldEntity *a_pEntity);
+    void Unk7F075E88(TINT a_iFlag);
+
+    AEntityHashCell *m_pCell;   // 0x0
+    AEntityHashRef *m_pNext;    // 0x4
+    AEntityHashRef *m_pPrev;    // 0x8
+    ANTWorldEntity *m_pEntity;  // 0xC
+    AEntityHashRef *m_pNextRef; // 0x10
+};
+
+// The free-list allocator at AEntityHash+0x40: one real class with the ten
+// virtual functions of the vtable at 0x80053CB0, defined out of line in
+// src/game/AEntityHash.cpp.
+class TUnk7F0760B4 {
+public:
+    virtual void *Unk7F0760B4(TINT a_iUnk);
+    virtual TINT Unk7F0760D4();
+    virtual void Unk7F0760DC(AEntityHashRef *a_pRef);
+    virtual TBOOL Unk7F0760FC();
+    virtual void *Unk7F076114();
+    virtual TINT Unk7F07615C();
+    virtual TINT Unk7F076164();
+    virtual TINT Unk7F07618C();
+    virtual TBOOL Unk7F076194(const void *a_pIndex);
+    virtual ~TUnk7F0760B4();
+
+    // Out of line here (fn_7F29A52C, fn_7F29A560, fn_7F29A584 and
+    // fn_7F29A598 in other units).
+    void Unk7F29A52C(void *a_pFirst, TINT a_iCount, TINT a_iStride) __asm__("fn_7F29A52C");
+    TINT Unk7F29A560() __asm__("fn_7F29A560");
+    void *Unk7F29A584() __asm__("fn_7F29A584");
+    void Unk7F29A598(void *a_pNode) __asm__("fn_7F29A598");
+};
+
+// The allocator's storage, at AEntityHash+0x40: the vptr comes from the base,
+// the free-list head is at +4, the refs from +0x10 and the extra list root
+// at +0x5010.
+class TUnk7F075044 : public TUnk7F0760B4 {
+public:
+    void *Unk7F0760B4(TINT a_iUnk);
+    TINT Unk7F0760D4();
+    void Unk7F0760DC(AEntityHashRef *a_pRef);
+    TBOOL Unk7F0760FC();
+    void *Unk7F076114();
+    TINT Unk7F07615C();
+    TINT Unk7F076164();
+    TINT Unk7F07618C();
+    TBOOL Unk7F076194(const void *a_pIndex);
+    ~TUnk7F075044();
+
+    void *m_pUnk4;                     // 0x4
+    TUINT8 m_aUnk8[8];                 // 0x8..0xF
+    AEntityHashRef m_aRefs[0x400];     // 0x10
+    AEntityHashCell m_Unk5050;         // 0x5010
+};
+
+class AEntityHashCallback {
+public:
+    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity) = 0;
+};
+
+struct AEntityHashResult {
+    ANTWorldEntity *m_pEntity;
+    TFLOAT m_fUnk04;
+};
+
+extern AEntityHash *s_pAEntityHashSingleton __asm__("lbl_801959A0");
+
+template <class T>
+class TUnk7F075134Singleton {
+protected:
+    TUnk7F075134Singleton() { s_pAEntityHashSingleton = static_cast<T *>(this); }
+    ~TUnk7F075134Singleton() { s_pAEntityHashSingleton = TNULL; }
+};
+
+class AEntityHash : public TObject, public TUnk7F075134Singleton<AEntityHash> {
+    TDECLARE_CLASS();
+
+public:
+    AEntityHash();
+    virtual ~AEntityHash();
+
+    void Unk7F0753E4(ANTWorldEntity *a_pEntity);
+    AEntityHashRef *Unk7F075498(ANTWorldEntity *a_pEntity, AEntityHashRef *a_pNextRef);
+    TINT Unk7F07550C(TFLOAT a_fValue);
+    TINT Unk7F075550(TFLOAT a_fValue);
+    AEntityHashRef *Unk7F075594(ANTWorldEntity *a_pEntity, TINT a_iUnk);
+    TBOOL Unk7F075704(ANTWorldEntity *a_pEntity, const TVector3 &a_rcPosition, TINT a_iUnk,
+                      TUINT32 *a_pCount, TINT a_iMax, TFLOAT a_fRadius);
+    void Unk7F07583C(const TVector3 *a_pPosition, TUINT32 *a_pCount, TINT a_iUnk, TINT a_iMax,
+                     AEntityHashCallback *a_pCallback, TFLOAT a_fRadius);
+    AEntityHashResult *Unk7F07596C(ANTWorldEntity *a_pEntity, TUINT32 *a_pCount,
+                                    AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax,
+                                    TFLOAT a_fRadius);
+    AEntityHashResult *Unk7F075B94(const void *a_pKey, TUINT32 *a_pCount,
+                                    AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax, TINT a_iUnk2,
+                                    TFLOAT a_fRadius);
+    TUINT32 Unk7F075EB0();
+    void Unk7F075F0C(ANTEntityManager *a_pManager, TFLOAT a_fMinX, TFLOAT a_fMinY, TFLOAT a_fMaxX,
+                     TFLOAT a_fMaxY, TINT a_iXDiv, TINT a_iYDiv);
+
+    static TUINT32 ms_uiTimeStamp __asm__("lbl_801959A4");
+    static AEntityHash *ms_pSingleton __asm__("lbl_801959A0");
+
+    // Scratch fields of the brute-force query, in the padding after TObject.
+    TUINT32 *m_pQueryCount;       // 0x8
+    TINT m_iQueryUse3D;           // 0xC
+    TINT m_iQueryMax;             // 0x10
+    TUINT8 m_aUnk14[0xC];         // 0x14..0x1F
+    TVector3 m_vQuery;            // 0x20
+    TUINT8 m_aUnk2C[4];           // 0x2C
+    TFLOAT m_fQueryRadius;        // 0x30
+    TBOOL m_bQueryFull;           // 0x34
+    ANTEntityManager *m_pManager;     // 0x38
+    TUINT32 m_uiUnk3C;            // 0x3C
+    TUnk7F075044 m_oFreeList;     // 0x40
+    TFLOAT m_fMaxX;               // 0x5060
+    TFLOAT m_fMaxY;               // 0x5064
+    TINT m_iXDiv;                 // 0x5068
+    TINT m_iYDiv;                 // 0x506C
+    TFLOAT m_fCellWidth;          // 0x5070
+    TFLOAT m_fCellHeight;         // 0x5074
+    TFLOAT m_fInvCellWidth;       // 0x5078
+    TFLOAT m_fInvCellHeight;      // 0x507C
+    TFLOAT m_fXOffset;            // 0x5080
+    TFLOAT m_fYOffset;            // 0x5084
+    AEntityHashCell m_aCells[64][64];    // 0x5088
+    AEntityHashResult m_apResults[501]; // 0x15088
+};
+
+#endif

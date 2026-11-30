@@ -10,7 +10,7 @@
 #include "game/ANTWorldEntity.h"
 #include "game/AVlad.h"
 #include "game/AVladSchedule.h"
-#include "game/TUnk80053D10.h"
+#include "game/TUnk7F076068.h"
 #include "game/TUnk80195D48.h"
 
 // Written out instead of TDEFINE_CLASS: the original has the initialise
@@ -66,12 +66,12 @@ void AVladBehaviour::Unk7F1B7760()
 TINT AVladBehaviour::Unk7F0F1A54()
 {
     ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
-    TUnk80053D10 oCallback(pOwner);
+    TUnk7F076068 oCallback(pOwner);
     TUINT32 uiCount;
-    TUnk801959A0 *pSingleton = TUnk801959A0::ms_pSingleton;
+    AEntityHash *pSingleton = AEntityHash::ms_pSingleton;
     TVector4 *pPosition = &pOwner->m_vTranslation;
     TFLOAT fRadius = Unk7F1B9C14();
-    TUnk7F075B94Result *apFound = pSingleton->Unk7F075B94(pPosition, &uiCount, &oCallback, 0, 0x1F4, 0, fRadius);
+    AEntityHashResult *apFound = pSingleton->Unk7F075B94(pPosition, &uiCount, &oCallback, 0, 0x1F4, 0, fRadius);
     TINT iCount = 0;
     for (TUINT32 i = 0; i < uiCount; ++i) {
         if (apFound[i].m_pEntity->GetClass()->IsA(&AGhostGuard::ms_oClass))

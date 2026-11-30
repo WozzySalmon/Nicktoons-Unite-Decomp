@@ -9398,3 +9398,66 @@ Things worth keeping:
 - Main's `APickupSphere` layout is unchanged: models at 0x180, timer at 0x188, `TUnk7F1E8F14` at 0x1A0, fields through 0x234. `Unk7F1E9390()` was added to `TUnk7F1E8F14.h`; the effect-name pointer is `lbl_80197168` in `AAnimationBreakpointParticles.h`. Main's `APickup2` members at 0x134-0x15C, including `m_vUnk140`, are used directly.
 - `TRef.h`, `TRenderName.h` (including its inline body), `TRenderName`'s inline body and `TUnk7F1E6C70.h` are main's exact versions. The warning string is written as a literal in the constructor (only one `.rodata` copy). `TUnk7F05EF50` gained its singleton pointer and `AModelInstance` two setters. The constructor uses `TMatrix44::IDENTITY` for lbl_8012EE10.
 - `fn_7F1E8BE4` cannot be renamed from this unit's `link.json` because it lies outside its ranges; the unit is NonMatching so the undefined C++ destructor name is not used in the final binary. The remaining fncmp differences are genuine codegen differences in the constructor, destructor and slot 11.
+- `game/AEntityHash.cpp` (was `game/Unk7F075134.cpp`) has its real source but
+  stays NonMatching: 21/34 functions verify. It is OpenToshi's spatial hash of
+  world entities (`AEntityHash` from de Blob) with this engine's 4096 cells,
+  1024 refs and 501 result pointers.
+- The allocator at +0x40 is the real class `TUnk7F075044`, deriving from the
+  data-free `TUnk7F0760B4` that declares the ten slots of the vtable at
+  `0x80053CB0`. Its head is a pointer, its slots are defined on the class
+  that owns the data, and the slot calls in `Unk7F0753E4` and `Unk7F075498`
+  go through a base reference. `Unk7F075E88` is a member of `AEntityHashRef`
+  (its flag-form destructor).
+- `fn_7F076068` now comes from the AFleabotBoss job's
+  `include/game/TUnk7F076068.h`; this unit only defines its callback function.
+  The brute-force walk uses the list node of `TUnk7F080774`, which is a
+  member of the entity at +0x1C (shown by `fn_7F080774`), converted in one
+  documented place. Cell roots and refs have the same list-link layout, but
+  a common C++ base changes the ref's field offsets, so they remain separate
+  classes with the links declared at their real offsets.
+- With main's headers, `ANTWorldEntity` keeps `m_iUnk84`, `m_pMotor` and
+  `m_pUnk94`, which now shares its offset with the hash stamp in an anonymous
+  union, and splits `m_aUnk98` for the ref list at 0x98. The manager-list
+  node is main's `T2SList<ANTWorldEntity>::Node` base. `ANTEntityManager`
+  supplies `Unk7F080774`, `Unk7F080B2C` and the entity list.
+- Tried and rejected: walking the manager list with `T2SList<ANTWorldEntity>`
+  iterators in `Unk7F07583C` (76 vs 76 instructions, more differences than
+  the raw node walk). a common node base for refs and cells (moves the ref's
+  cell pointer from +0 to +0xC), virtual/non-virtual variants of the
+  allocator destructor (either the vtable store or the function body stops
+  matching), and swapping the count/flag arguments of `Unk7F075704`.
+- Remaining mismatches: the constructor's cell loop has a different outer
+  counter/pointer allocation, the destructor lacks the pool's inline
+  destructor store, `Unk7F075498` has a different saved-register allocation,
+  the two cell-index functions branch with `bge` instead of `blt`, and the
+  four query functions differ in register allocation, float order and loop
+  structure.
+- `fn_7F075B94` is called by already linked units through main's
+  `TUnk801959A0` declaration; the real seven-argument search here keeps its
+  own mangled name, so `fncmp --all` pairs the original address with it.
+- Tool notes: `link_unit.py` refuses `fn_`/`lbl_` rename targets and stops on
+  stale keys, requiring `tools/rename.py` and pruning of `link.json`. When a
+  symbol is renamed away from its source-level `__asm__` label, `fncmp`
+  stops pairing it until the label and `symbols.txt` agree.
+
+- Review round: main's `TUnk801959A0` placeholder was removed; its callback,
+  result struct and singleton now live in `AEntityHash.h`. All sources and
+  headers that used the placeholder were updated to `AEntityHash` (includes,
+  type names, `ms_pSingleton`), and `fn_7F075B94`'s declaration now takes
+  `const void *`, as the callers and the original asm do. `fncmp --all` on
+  touched units still reports their previous counts (AEnemyBoss 36/38,
+  AWeapon 20/23, ANTEntityManager 22/37, AFleabotBossBehaviour 9/13,
+  AIceCube 21/32, AWalkerBehaviour 12/18, AVladBehaviour 10/14,
+  APropBomb 16/34).
+- The member at 0x94 is now the integer `m_uiUnk94`; main's
+  `ANTEntityManager::Unk7F080B2C` casts the pointer it stores to that type.
+  Cell roots and refs still need casts between their two classes: a shared
+  C++ base changes the ref's cell pointer from +0 to +0xC, and merging the
+  two classes would make the cell count and the entity pointer share +0xC
+  without a union or a type-pun.
+
+- The landing checker flags the 20 `src/game/*.cpp` files updated for the
+  `TUnk801959A0` -> `AEntityHash` rename as forbidden changes; those edits
+  were explicitly required by the review. Its `AWeapon.cpp` `goto` and
+  `TSTRIPPED` findings are pre-existing main code (only the include and type
+  names in that file were changed).

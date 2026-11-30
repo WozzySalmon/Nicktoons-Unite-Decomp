@@ -10,10 +10,10 @@
 #include "game/ARandom.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk7F05EF50.h"
-#include "game/TUnk801959A0.h"
+#include "game/AEntityHash.h"
 #include "game/TUnk8019599C.h"
 #include "game/ANTEntityManager.h"
-#include "game/TUnk801959A0.h"
+#include "game/AEntityHash.h"
 #include "game/TUnk80195C20.h"
 #include "game/TUnk80195DA0.h"
 #include "game/TUnk8008BBF0.h"
@@ -233,7 +233,7 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
                 TUnk8019599CInner *pParams = TUnk8019599C::ms_pSingleton->m_pUnk34;
                 TUINT32 uiCount = 0;
                 TUnk8008BBF0 oCallback;
-                TUnk7F075B94Result *aResults = TUnk801959A0::ms_pSingleton->Unk7F075B94(
+                AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(
                     &vHit, &uiCount, &oCallback, 0, 0x1F4, 0, pParams->m_fUnkC0);
                 for (TUINT32 i = 0; i < uiCount; ++i) {
                     ANTWorldEntity *pEntity = aResults[i].m_pEntity;

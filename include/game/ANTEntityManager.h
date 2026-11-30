@@ -79,7 +79,7 @@ public:
     void Unk7F080878(ANTWorldEntity *a_pEntity);
     TBOOL Unk7F080938(TClass *a_pClass);
     void Unk7F0809E4(TFLOAT a_fDeltaTime);
-    void Unk7F080B2C(void *a_pUnk);
+    void Unk7F080B2C(TUINT a_uiUnk);
     void Unk7F080B88(const TString8 &a_rName);
     void Unk7F0811DC();
     void Unk7F081680(void *a_pUnk, TINT a_iUnk);

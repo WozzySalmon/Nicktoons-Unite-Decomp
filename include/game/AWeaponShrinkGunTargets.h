@@ -7,7 +7,7 @@
 #include "game/ANTCharEntity.h"
 #include "game/TUnk80195C40.h"
 #include "game/TUnk8019599C.h"
-#include "game/TUnk801959A0.h"
+#include "game/AEntityHash.h"
 #include "game/AWeaponFlareGunImpl.h"
 
 // The objects the gun aims at are ANTWorldEntity's: its first vptr is at

@@ -16,7 +16,7 @@
 #include "game/ARandom.h"
 #include "game/TUnk801958E8.h"
 #include "game/TUnk8019599C.h"
-#include "game/TUnk801959A0.h"
+#include "game/AEntityHash.h"
 #include "game/TUnk80195B98.h"
 #include "game/TUnk80195670.h"
 #include "game/TUnk7F17BA28Hit.h"
@@ -184,7 +184,7 @@ TBOOL AProjectileDoodleBob::Unk7F17D104(TVector4 &a_rOut, TFLOAT a_fUnk)
 {
     TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk34;
     TUINT32 iCount;
-    TUnk7F075B94Result *pResults = TUnk801959A0::ms_pSingleton->Unk7F075B94(&m_vUnk10, &iCount, TNULL, 0, 0, 0x1E, a_fUnk);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vUnk10, &iCount, TNULL, 0, 0, 0x1E, a_fUnk);
 
     T2DynamicVector<ANTWorldEntity *> oVector(&lbl_80197624, 0, 4);
     for (TUINT32 i = 0; i < iCount; i++) {

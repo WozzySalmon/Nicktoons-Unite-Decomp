@@ -4,7 +4,7 @@
 #include "game/ANTWorldEntity.h"
 #include "game/AModelInstance.h"
 #include "game/ANTCharEntity.h"
-#include "game/TUnk801959A0.h"
+#include "game/AEntityHash.h"
 #include "toshi/TRef.h"
 
 class TUnk7F069E78;
@@ -40,7 +40,7 @@ public:
 
 // The entity-search callback used by Unk7F15E1E4. Its vtable is the table at
 // 0x80086D10; it skips the barrier itself and accepts character entities.
-class TUnk7F15E538 : public TUnk801959A0Callback {
+class TUnk7F15E538 : public AEntityHashCallback {
 public:
     TUnk7F15E538(ANTWorldEntity *a_pEntity) : m_pEntity(a_pEntity) {}
     virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
