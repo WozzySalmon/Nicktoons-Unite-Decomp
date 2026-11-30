@@ -57,8 +57,7 @@ void AJellyFishHarvesterBehaviour::Unk7F1B7760()
 
     Unk7F1B9C30();
     if (Unk7F1B9338() == 0) {
-        Unk7F1B9C6C();
-        Unk7F1B9C64();
+        Unk7F1B9C64(Unk7F1B9C6C());
     }
 
     TINT iStateId;

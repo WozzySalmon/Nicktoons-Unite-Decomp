@@ -1,0 +1,26 @@
+#ifndef GAME_TUNK7F1C2928_H
+#define GAME_TUNK7F1C2928_H
+
+#include "toshi/Defines.h"
+
+class TUnk7F0AEBDCNode;
+
+// The 0x10-byte target registry built by fn_7F1C2928 and used by the
+// behaviours' slot 40. Its own unit (game/Unk7F1C27E4.cpp) is still the
+// original's code; only the functions this unit calls are declared here.
+class TUnk7F1C2928 {
+public:
+    TUnk7F1C2928() __asm__("fn_7F1C2928");
+    ~TUnk7F1C2928();
+
+    void Unk7F1C296C() __asm__("fn_7F1C296C");
+    void Unk7F1C29DC() __asm__("fn_7F1C29DC");
+    void Unk7F1C2C54(TINT a_iId) __asm__("fn_7F1C2C54");
+    void Unk7F1C2D34(TINT a_iId) __asm__("fn_7F1C2D34");
+
+    TUINT8 m_aUnk00[0x10]; // 0x00..0x0F
+};
+
+extern TUnk7F1C2928 g_oUnk801294E0;
+
+#endif

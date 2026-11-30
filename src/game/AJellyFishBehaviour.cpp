@@ -85,4 +85,4 @@ void AJellyFishBehaviour::Unk7F1B88AC(TObject *, TINT a_iId, const TVector4 &)
 // Stand-in for the stripped inline function that leaves -1.0f here.
 TFLOAT AJellyFishBehaviour::UnkStrippedFloat() { return -1.0f; }
 
-inline void AJellyFishBehaviour::Unk7F1B9C64() {}
+inline void AJellyFishBehaviour::Unk7F1B9C64(TUnk7F0AEBDCNode *) {}

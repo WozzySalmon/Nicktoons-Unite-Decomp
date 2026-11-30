@@ -29,8 +29,8 @@ public:
     virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F0B0554"); // slot 33
     virtual void Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk) __asm__("fn_7F0B06C4"); // slot 35
     virtual void Unk7F1B8028() __asm__("fn_7F0B0060"); // slot 36
-    virtual void Unk7F1B9C64() __asm__("fn_7F0B0CE4"); // slot 40
-    virtual void Unk7F1B9C6C() __asm__("fn_7F0B0D50"); // slot 41
+    virtual void Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget) __asm__("fn_7F0B0CE4"); // slot 40
+    virtual TUnk7F0AEBDCNode *Unk7F1B9C6C() __asm__("fn_7F0B0D50"); // slot 41
     virtual TINT Unk7F1B91EC(ANTCharEntity *a_pEntity) __asm__("fn_7F0B0284"); // slot 42
     virtual void Unk7F1B9C38() __asm__("fn_7F0AFB60"); // slot 43
     virtual void Unk7F1B9C44() __asm__("fn_7F0B0E18"); // slot 44

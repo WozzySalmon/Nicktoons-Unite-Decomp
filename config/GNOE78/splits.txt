@@ -1125,10 +1125,12 @@ game/Unk7F0FAB60.cpp:
 	.ctors      start:0x7F314BDC end:0x7F314BE0
 	.dtors      start:0x7F3154C0 end:0x7F3154C4
 
-game/Unk7F0FDE58.cpp:
+game/AMiniFleabotBehaviour.cpp:
 	.vmtext     start:0x7F0FDE58 end:0x7F0FE490
 	.ctors      start:0x7F314BE0 end:0x7F314BE4
 	.dtors      start:0x7F3154C4 end:0x7F3154C8
+	.rodata     start:0x8006D4B8 end:0x8006D750
+	.bss        start:0x801294B0 end:0x801294F0
 
 game/AMiniFleabotSchedule.cpp:
 	.vmtext     start:0x7F0FE490 end:0x7F0FEC20

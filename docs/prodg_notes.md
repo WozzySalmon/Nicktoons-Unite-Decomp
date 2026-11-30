@@ -9092,3 +9092,47 @@ state/enemy flag.
   - Reading the TriggerBy table through main's `lbl_800B81B4` (instead of an extern declaration of `lbl_800B81C0`) costs one instruction in `Unk7F1528A0`, so that function no longer verifies; its old code did match.
   - Only this unit's source was edited. `include/game/TUnk7F069E78.h` and `include/toshi/T2DynamicVector.h` are back to main's versions; AEntityAnimUnitTest, ABarrier, APropTransporter and APropDoorHold were checked with `tools/fncmp.py --all -q` and are unchanged. `tools/unitcmp.py` does not exist in this worktree.
   - The remaining thirteen functions (fn_7F152354, 7F152460, 7F152544, 7F1528A0, 7F152908, 7F152B40, 7F152DD4, 7F1531BC, 7F153320, fn_7F153518 and the three PushBacks) have the right calls, data and operations, but ProDG allocates different registers/stack slots or orders address operands differently; fn_7F152DD4 is also 49 instructions shorter than the original. `include/game/ANTCharEntity.h` already had m_fUnk158 in main, so no change to it was needed.
+- `game/AMiniFleabotBehaviour.cpp` (was `game/Unk7F0FDE58.cpp`) has its real
+  source but stays NonMatching: 12 of 15 functions verify, slot 14
+  (`Unk7F1B7760`) does not (197 compiled vs 205 original instructions, 135
+  differences). The rest of the binary still builds OK.
+  - The mini fleabot's behaviour (0x130 bytes) writes 0.2f at 0x18, 1 at the
+    enemy's 0x404 (slot 57) and a target pointer at 0xC4 (slot 40). Slot 14
+    picks the "MiniFleabot_Move" (0x63) or "MiniFleabot_Missile" (0x64)
+    schedule from a distance and an angle. Its floats are 0.0f, 0.2f, 0.3f
+    and an unused -1.0f (a TSTRIPPED member), then the vtable and name.
+  - After the rebase, main's declarations in AAIBehaviour.h were kept (slot
+    42 takes an entity and returns TINT, m_pUnk24 is a
+    TUnk7F0AEBDCNodeList). Only the two slots the originals prove wrong were
+    changed there and in AEnemyBehaviour.h/APlayerBehaviour.h: slot 40 takes
+    a `TUnk7F0AEBDCNode *` (fn_7F0C3618 stores r4 at 0xC4) and slot 41
+    returns one (fn_7F0C0F74 leaves the pointer in r3).
+  - One type now covers 0xC4, slot 40's argument and slot 41's result:
+    `TUnk7F0AEBDCNode` (next/prev/entity at 0/4/8). Its word at 0x8 is the
+    entity pointer, passed to the target registry as a TINT; `m_fUnk0C` at
+    0xC is the float AGhostPirateBehaviour reads with `lfs f0, 0xc(r9)`.
+    The old TUnk80195B28Inner/_First/_4 placeholders were dropped.
+    AAIBehaviour's `m_fUnkC == 0.0f` test with CR7 is reproduced by a
+    boolean local (`extrwi` and `rlwinm r0,r0,31,31,31` are one word).
+  - AJellyFishBehaviour has one pointer-argument slot-40 override (its old
+    second overload grew the vtable from 0x180 to 0x188); its symbol was
+    renamed. AJellyFishHarvesterBehaviour and AGiantClamBehaviour now pass
+    slot 41's node straight to slot 40; AGiantClamBehaviour's duplicate
+    non-virtual `Unk7F0C3618` declaration is gone and its slot-41 override
+    returns the list node (with main's `IsEmpty() == 1` order).
+  - The unit owns the 0x10-byte target registry at 0x801294E0, constructed
+    and destructed by its static initialiser. The destructor is another
+    unit's function, so fn_7F1C2944 was renamed to `_._12TUnk7F1C2928`; a
+    non-virtual destructor cannot carry an `__asm__` label here.
+  - `lbl_801984C8` comes from `game/ACameraCollisionEdge.h` now, not a local
+    extern.
+  - Slot 14 cannot be matched while AMotorComponent's slot 15 keeps its
+    shared `TFLOAT = 0.0f` parameter: the original's call passes nothing and
+    our compiler emits an extra `fmr f1,f31`. Removing that parameter makes
+    the function much closer (135 differing instructions), but AStaticMotor
+    then needs a matching override and the older one-argument callers need
+    an overload; a TSTRIPPED overload kept the code close but the link
+    failed, and a qualified call through such an overload was devirtualised.
+    The vector arithmetic also allocates its subtraction temporary at
+    r1+0x28 where the original uses r1+0x48, and computes the components in
+    a different order.

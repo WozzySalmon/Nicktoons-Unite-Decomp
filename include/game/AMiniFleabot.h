@@ -19,6 +19,7 @@ public:
     void Unk7F0FBA10() __asm__("fn_7F0FBA10");
 
     TINT m_iUnk400; // 0x400
+    TINT m_iUnk404; // 0x404: set to 1 by AMiniFleabotBehaviour's slot 57
 };
 
 #endif

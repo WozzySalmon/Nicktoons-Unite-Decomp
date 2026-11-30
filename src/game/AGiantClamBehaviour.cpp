@@ -80,8 +80,7 @@ void AGiantClamBehaviour::Unk7F1B7760()
         return;
 
     if (pOwner->m_pUnk430 != TNULL) {
-        Unk7F1B9C6C();
-        Unk7F0C3618(TNULL);
+        Unk7F1B9C64(Unk7F1B9C6C());
     }
     Unk7F1B9C04();
 
@@ -99,7 +98,7 @@ void AGiantClamBehaviour::Unk7F1B7760()
             if (((ANTCharEntity *)Unk7F1B9338())->GetClass()->IsA(pCharClass)) {
                 if (((ANTCharEntity *)Unk7F1B9338())->Unk7F0803B8() != 0
                     || ((ANTCharEntity *)Unk7F1B9338())->Unk7F07DB8C() != 0) {
-                    Unk7F0C3618(Unk7F1B9338());
+                    Unk7F1B9C64(Unk7F1B9C6C());
                     return;
                 }
             }
@@ -131,10 +130,11 @@ void AGiantClamBehaviour::Unk7F1B7760()
     ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGiantClamSchedule>()->Unk7F1C1548(iSchedule);
 }
 
-void AGiantClamBehaviour::Unk7F1B9C6C()
+TUnk7F0AEBDCNode *AGiantClamBehaviour::Unk7F1B9C6C()
 {
-    if (!m_pUnk24.IsEmpty())
-        Unk7F1B9280();
+    if (m_pUnk24.IsEmpty() == 1)
+        return TNULL;
+    return (TUnk7F0AEBDCNode *)Unk7F1B9280();
 }
 
 T2GenericDList::Node *AGiantClamBehaviour::Unk7F1B9280()

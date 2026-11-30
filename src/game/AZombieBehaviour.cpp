@@ -170,9 +170,9 @@ TFLOAT AZombieBehaviour::UnkStripped()
     return 0.0f;
 }
 
-void AZombieBehaviour::Unk7F1B9C6C()
+TUnk7F0AEBDCNode *AZombieBehaviour::Unk7F1B9C6C()
 {
-    Unk7F1B9280();
+    return (TUnk7F0AEBDCNode *)Unk7F1B9280();
 }
 
 TINT AZombieBehaviour::Unk7F1B833C(ANTCharEntity *a_pEntity)

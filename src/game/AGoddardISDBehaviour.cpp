@@ -49,7 +49,7 @@ void AGoddardISDBehaviour::Unk7F1B7760()
     if (Unk7F1B9338() != 0) {
         TBOOL bInRange = 0;
         if (m_pUnkC4 != TNULL)
-            bInRange = m_pUnkC4->m_fUnkC == 0.0f;
+            bInRange = m_pUnkC4->m_fUnk0C == 0.0f;
         if (bInRange) {
             switch (Unk7F0EAFEC(Unk7F0C3568())) {
             case 0x19:

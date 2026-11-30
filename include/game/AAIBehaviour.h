@@ -8,7 +8,6 @@
 
 class ANTWorldEntity;
 class ANTCharEntity;
-class TUnk80195B28Inner;
 
 // The base of the AI behaviours (0xE0 bytes), an entity component. Its unit,
 // game/Unk7F1B73E4.cpp, is not decompiled yet; its constructor is
@@ -80,8 +79,10 @@ public:
     virtual void Unk7F1B9C30() __asm__("fn_7F1B9C30"); // slot 37
     virtual void Unk7F1B8A80() __asm__("fn_7F1B8A80"); // slot 38
     virtual TBOOL Unk7F1B9CA0() __asm__("fn_7F1B9CA0"); // slot 39
-    virtual void Unk7F1B9C64() __asm__("fn_7F1B9C64"); // slot 40
-    virtual void Unk7F1B9C6C() __asm__("fn_7F1B9C6C"); // slot 41
+    // fn_7F0C3618 stores its second argument at 0xC4; fn_7F0C0F74
+    // returns that node pointer (AGiantClamBehaviour passes it on).
+    virtual void Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget) __asm__("fn_7F1B9C64"); // slot 40
+    virtual TUnk7F0AEBDCNode *Unk7F1B9C6C() __asm__("fn_7F1B9C6C"); // slot 41
     // fn_7F0C0CBC tests the entity in r4 and returns a value in r3.
     virtual TINT Unk7F1B91EC(ANTCharEntity *a_pEntity) __asm__("fn_7F1B91EC"); // slot 42
     virtual void Unk7F1B9C38() __asm__("fn_7F1B9C38"); // slot 43
@@ -95,7 +96,7 @@ public:
     TUINT m_uiUnk20;                  // 0x20
     TUnk7F0AEBDCNodeList m_pUnk24;    // 0x24: list of the nearby characters
     TUINT8 m_aUnk2C[0x98];            // 0x2C..0xC3
-    TUnk80195B28Inner *m_pUnkC4;      // 0xC4
+    TUnk7F0AEBDCNode *m_pUnkC4;       // 0xC4
     // The next target in ASandyBehaviourEscort's escort chain.
     ANTWorldEntity *m_pUnkC8;        // 0xC8
     TFLOAT m_fUnkCC; // 0xCC: set to 4 by AJackFentonBehaviour's constructor
