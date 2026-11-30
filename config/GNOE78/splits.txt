@@ -2745,10 +2745,12 @@ game/Unk7F1ED53C.cpp:
 game/Unk7F1EDF54.cpp:
 	.vmtext     start:0x7F1EDF54 end:0x7F1EDFF8
 
-game/Unk7F1EDFF8.cpp:
+game/AShieldJimmy.cpp:
 	.vmtext     start:0x7F1EDFF8 end:0x7F1EE4F8
 	.ctors      start:0x7F314FA4 end:0x7F314FA8
 	.dtors      start:0x7F315858 end:0x7F31585C
+	.rodata     start:0x8009D118 end:0x8009D498
+	.bss        start:0x8012D094 end:0x8012D0C4
 
 game/Unk7F1EE4F8.cpp:
 	.vmtext     start:0x7F1EE4F8 end:0x7F1EF3F8

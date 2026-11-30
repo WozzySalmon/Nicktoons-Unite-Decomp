@@ -10068,3 +10068,167 @@ GetClass, CreateTObject, CreateTObjectInPlace, InitialiseClass, DeinitialiseClas
   - The closest-node AI network is main's `TUnk80195C58` singleton (`lbl_80195C58`), extended with `GetClosestNodes`, `FindPath` and the result struct. `TUnk7F1B498C` gained `m_uiUnk3C` at 0x3C. The search radius and refresh threshold are literals `4.0f` and `0.04f * 1.0000001f` (the original's float word is one ULP above 0.04f).
   - `PathFindLocal_Imp` now writes the waypoint creation separately for the clear ground probe and the clear obstruction re-probe (as the asm does), plus the motor/speed comparison, detour magnitude and triangulate-before-obstruction-type order; the duplicated `if (!bAddGround)` is gone. The node cache is the address-named `TUnk7F1BF6C0`, not a descriptive name. It is still much smaller than the original because ProDG hoists and merges the vector temporaries differently.
   - The three removed helpers still have names in `symbols.txt` (the unit is NonMatching, so their original bytes are linked); `fncmp --all` pairs those names with an unrelated compiled function, so use explicit `SYM=TGT` pairs when checking this unit.
+- `game/AShieldJimmy.cpp` (was `game/Unk7F1ED53C.cpp`) has its real source but
+  stays NonMatching: 15 of 25 functions verify; the small shield-effect base's
+  constructor/deleting destructor, `Unk7F1ED944`, `Unk7F1ED9E0`,
+  `Unk7F1EDE8C`, `Unk7F1EDF00` and AShieldJimmy's destructor still differ.
+  - Jimmy's shield is 0x1B0 bytes (TClass parent AShield). Its constructor adds
+    three 0x10-byte `TUnk7F1EE4F8` effects at 0x180 (their implicit array
+    constructors are the loop in the original), three `TUnk7F1EDF54` impact
+    effects at 0x150 and sets m_iUnk170 to 0x40; slots 81/82/11/14/83 forward
+    to the three glow effects. Slot 83 calls the particle manager with the
+    pooled effect name lbl_80197204 and the two vectors its shared
+    declaration does not have; as in AShieldCalamitousVlad its body is a
+    member of a derived placeholder.
+  - The unit holds **two** source files. The shield file owns `bad_alloc`,
+    TRenderName/TTextureFactory's strings, `fx_jnshieldglow`, the two vtables
+    and `AShieldJimmy` (0x8009D118-0x8009D498). The earlier effect file's
+    `fx_shieldflash`, its 28 floats, `fx_jnshieldimpact`, its 1.0f and the two
+    effect vtables are in 0x8009D004-0x8009D118; the code using those labels is
+    in this unit but the data is not owned by any unit's range. A person should
+    split that source file out rather than move the labels into this range.
+    This is why self_check's "extern rodata before this unit's range" review
+    lines remain.
+  - The effect base's vtable (lbl_8009D080) and the impact effect's vtable
+    (lbl_8009D0E0) are emitted by earlier files, so the constructors store
+    those addresses explicitly and the slots are ordinary members of a
+    base-of-layout (`TUnk7F1ED53CBase`, the same pattern as
+    `TUnk7F00B270Base`). Defining the effect's destructor here, or putting an
+    `_._12TUnk7F1ED53C` asm label on any declaration, makes ProDG emit an
+    **empty object** with no diagnostics; the deleting destructor's body is
+    therefore named `Unk7F1ED74C__12TUnk7F1ED53Ci` in symbols.txt.
+  - Constants reached from the earlier file are declared as
+    `extern const TFLOAT lbl_8009Dxxx[]` and indexed with `[0]`; a scalar
+    extern makes ProDG use a wrong relocation kind. The extern empty TString8
+    at lbl_8009D080 doubles as the base effect's model name.
+  - Matching tricks that worked: `m_fUnk4 <= 0.0f` (not `!(> 0)`) emits the
+    original's `cror`/`bso`; `__builtin_fabsf(dot) <= 0.9f` inside a negated
+    test keeps the matrix branch order; `v.y += lbl_80198384` (not `v.w`)
+    matches slots 81 and 14; in-place `fRadius = fRadius * m_fUnk30` plus a
+    separate `const TFLOAT fOne` matches slot 3 exactly. The AShieldJimmy
+    constructor matches only after removing its two explicit vtable stores:
+    the compiler writes them itself because the class's virtuals are defined
+    here. A `TUnk7F1EE708Call` alias avoids a second declaration of
+    fn_7F1EE708 in TUnk7F1EE4F8.h.
+
+- Review follow-up: the two `extern` declarations for `lbl_8009D1A0`/`lbl_8009D460`
+  were unnecessary once AShieldJimmy's constructor stopped storing its vtables
+  by hand, and are removed. `TUnk7F1ED53CBase` is a layout base (vptr at 0x34),
+  not a copy of the effect class; `TUnk7F1EE708Call` is an alias for the other
+  unit's fn_7F1EE708, needed because AShieldJimmy's 0x10-byte objects and
+  AShieldCalamitous's 8-byte view share the storage at 0x180. Slot 83's vtable
+  declaration carries the compiled name of the placeholder member because the
+  original vtable slot must resolve to that function; a plain fn_ label would
+  be unverifiable after the symbol rename. `m_aUnk180` is a macro alias to
+  `m_aGhost` so that AShieldCalamitous.cpp still compiles.
+- Seven functions still differ and the linking check still fails; the unit is
+  therefore left NonMatching as instructed. Every attempt to strip the eight
+  differing functions so that the binary used the original bytes failed:
+  ProDG's objcopy refuses a stripped function that a kept function or an
+  emitted vtable still references, and labelling a destructor with its
+  original `_._12...` name makes ProDG emit an empty object.
+
+- After the rebase, main's AWeaponWaterSprayImpl.h was kept: only m_pUnkA8 at
+  0xA8 of TUnk7F22CF48Obj and Unk7F233DBC on TUnk7F22CE88Obj were added to it,
+  preserving every existing offset. main's AModelInstance.h already declared
+  fn_7F05BBDC, so the duplicate declaration was removed. The layout base was
+  renamed TEffectLayout; the fn_7F1EE708 alias is now a static member of
+  TUnk7F1EE708 itself, so that address has one declaration.
+
+- Latest review fixes: slot 83 and slot 3 now use the original fn_ labels on
+  both the shared declarations and the placeholder bodies (symbols.txt keeps
+  fn_7F1EE3A0 / fn_7F1EDCD8), so no mangled-name asm labels remain. The
+  fn_7F1EE708 alias was removed; slot 81 casts to TUnk7F1EE708, leaving one
+  declaration. After the second rebase, main's AWeaponWaterSprayImpl.h was
+  kept again: only m_pUnkA8 at 0xA8 of TUnk7F22CF48Obj (its 0x30 array was
+  shortened by 0x78 bytes, keeping the object's size) and Unk7F233DBC on
+  TUnk7F22CE88Obj were added. All other units still build. The OK check still
+  fails because seven functions do not match; the unit remains NonMatching.
+
+- Last review note: the two remaining fn_ labels on slot 3 and slot 83 are on
+  declarations of functions whose bodies are in this unit because the shared
+  slots' argument lists differ from the bodies'. Removing those labels and
+  renaming the symbols leaves the other Matching unit Unk7F1F34B4.cpp with an
+  unresolved no-argument call, so they were kept; this is a known unresolved
+  tool/declaration conflict, not a new naming guess.
+
+- Slot 3 now has one declaration, `Unk7F1EDCD8(TFLOAT = 0.0f)`, no asm label;
+  symbols.txt names it Unk7F1EDCD8__12TUnk7F1ED53Cf and link.json holds the
+  rename. Slot 83 still needs its fn_ label because adding the two vectors to
+  the shared AShield slot would shift slots 84-86 in every linked entity unit.
+- The remaining `(TUINT8 *)this + 0x34` stores are the vtable pointer itself;
+  the effect vtable belongs to an earlier file, and TEffectLayout ends exactly
+  at 0x34 so adding a member there would move the implicit vptr to 0x38.
+
+- After the third rebase, main's AShieldJimmy.h was kept: the shared slot 83
+  now takes both vectors, so the placeholder was removed, slot 83 is defined
+  as AShieldJimmy::Unk7F1ECD24 with no asm label, and fn_7F1EE3A0 was renamed
+  to its mangled name through tools/rename.py. The extern lbl_8012EE10 was
+  replaced with TMatrix44::IDENTITY. The remaining byte casts set the effect
+  vptrs, which live in an earlier file; TEffectLayout ends at 0x34, so a real
+  member there would move the implicit vptr. The build still lacks both OKs
+  because seven functions differ.
+
+- Fourth rebase: main's TUnk7F1ED53C.h was kept again. Its raw-byte view was
+  replaced in place by the counted models and named fields at the same
+  offsets; main's slot-4 signature `Unk7F1ED944(TFLOAT)` was followed because
+  AShield.cpp calls it that way. main's AWeaponWaterSprayImpl.h also replaced
+  our version; only m_pUnkA8 at 0xA8 of TUnk7F22CF48Obj (its 0x6C array
+  shortened accordingly) and Unk7F233DBC on TUnk7F22CE88Obj were re-added.
+  Every other unit compiles. The build still lacks both OKs because seven
+  functions differ.
+
+- Fifth rebase: main's AWeaponWaterSprayImpl.h was kept and already declares
+  fn_7F233DBC with a TINT argument and m_iUnkA8 at 0xA8; the source now uses
+  those exact declarations. Every unit compiles, check_link is clean, but the
+  binary check still fails because seven functions differ.
+
+- Sixth rebase: main's AWeaponWaterSprayImpl.h now declares fn_7F233DBC with a
+  TINT count and m_iUnkA8 at 0xA8; the source uses those names directly. All
+  units compile and check_link is clean. The OK check still fails for the
+  seven unchanged differing functions.
+
+- No new main changes in this pass. The byte casts are still the effect vptrs
+  (tables from the earlier source file, TEffectLayout ends at 0x34); the extern
+  rodata labels are still listed here for the person splitting that file. The
+  seven differing functions remain unmatched; all other units build and
+  check_link is clean.
+
+- The m_aUnk180 compatibility macro in AShieldJimmy.h leaked into later
+  headers (AShieldVlad.h etc.) and broke their member declarations; those
+  headers now #undef it after their include guards. AShieldJimmy's constructor
+  stays VERIFIED through the implicit construction of its three 0x10-byte
+  members. The OK check still fails only for the seven differing functions.
+
+- No further source changes in this pass. All ProDG versions tried (3.5,
+  3.5b140, 3.7, 3.8.1, 3.9.3) give the same differences for the two small
+  unmatched helpers, so the mismatch is in the source form, not the compiler
+  version. The unit stays NonMatching.
+
+- Tried the reviewer's real-destructor form: defining the two virtual
+  destructors removes the four hand vptr stores and makes GCC emit both effect
+  vtables, but it places those vtables after AShieldJimmy's in this single
+  translation unit, whereas the original has them before its bad_alloc. The
+  form needs a separate source file/unit for the effect file; that split is
+  not available within this task's file rules, so the previous (best-matching)
+  form was restored.
+
+- Main split the unit into three source files. The impact-effect file now
+  matches fully (2/2). The base-effect file is 2/8 (six functions differ) and
+  its rodata still has one fewer 1.0f constant at 0x8009D01C; AShieldJimmy is
+  12/15 with only its destructor differing. Real destructors removed the four
+  hand vptr stores; symbols.txt was renamed to the compiled names with
+  tools/rename.py. The full build still lacks both OKs.
+
+- With the unit split, OK passes after restoring main's fn_ labels on the
+  base effect's shared slots and keeping the slot-3 body in a separate
+  address-named member (the no-arg virtual slot is unchanged). The impact
+  effect unit is 2/2; AShieldJimmy's destructor is reduced to 14 differing
+  instructions by `while (i--)`; only register allocation differs now.
+
+- Person review fixes: TUnk7F1EE4F8.h was deleted; its constructor and
+  functions were added to main's TUnk7F1EE708 (the same 0x10-byte objects at
+  0x180), AShieldJimmy keeps main's m_aUnk180[3], and the m_aUnk180 macro and
+  all its #undef lines are gone. Slot 3 is now one no-argument virtual
+  function with main's fn_ label; its body reads an uninitialised f1, so
+  fn_7F1EDCD8 differs by 100 lines, as expected from the asm. OK still passes.
