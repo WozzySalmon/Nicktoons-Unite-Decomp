@@ -705,6 +705,7 @@ config.libs = [
             Object(Matching, "game/APropEndLevel.cpp"),
             Object(NonMatching, "game/APickupInvulnerability.cpp"),
             Object(NonMatching, "game/AEntityHash.cpp"),
+            Object(NonMatching, "game/AProjectileWaterCannon.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

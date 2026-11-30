@@ -9461,3 +9461,40 @@ Things worth keeping:
   were explicitly required by the review. Its `AWeapon.cpp` `goto` and
   `TSTRIPPED` findings are pre-existing main code (only the include and type
   names in that file were changed).
+- `game/AProjectileWaterCannon.cpp` (was `game/Unk7F1896A4.cpp`) has its real
+  source but stays NonMatching. It is a 0x60-byte AProjectile with a state at
+  0x54: state 1 traces a line with fn_7F063540, skips jellyfish harvesters and
+  Calamitous, and calls the hit helper; state 2 shrinks the water spray's scale
+  as its lifetime counts down. The effect at 0x44 is released with
+  fn_7F22CF48(0, 1); the model at 0x48 is a `TRef<AModelInstance>`, released by
+  assigning TNULL and unregistered with fn_7F05F410.
+- 10 of 16 functions verify: the five class functions, the constructor, Unk07,
+  Unk05, Unk7F18A24C and the static initialiser. Unk03 and the hit helper
+  fn_7F189BE0 differ in local stack/register allocation; Unk06 and the
+  deleting destructor differ only in when main's TRef null pointer is
+  materialised (4 and 8 instructions respectively).
+- The newest main headers are used unchanged: AJellyFishHarvester from
+  AWeaponShrinkGunTargets.h, TMatrix44::IDENTITY, main's TRef and
+  AModelInstance::Unk7F05BBDC(const TMatrix44 &), main's TUnk7F0649HitArray,
+  main's seven-argument TUnk801959A0::Unk7F075B94, the pointer-returning
+  TUnk801958E8::Unk7F063540 and its five-argument Unk7F063950. The hit target
+  is `TUnk7F063540Hit::m_pUnk34` at +0x34; no extra target member or forward
+  declaration was needed.
+- fn_7F063950's asm reads only r4..r8: r9/r10 in the original are leftovers
+  from the four-word copy of vStart into a stack vector immediately before
+  the call. The source now makes that copy as a normal `TVector4 vPosition(vStart)`
+  and passes its address; the two int pun arguments and the derived search
+  view are gone.
+- The pooled strings lbl_80197078/lbl_80197080 are declared in this unit's
+  header with their address labels. The empty string in .rodata comes from
+  TRenderName.h's inline SetName (via TTextureFactory.h) and the -1.0f at
+  0x8008C628 is Unk03's hit-record initialiser, so the class needs no
+  UnkStripped stand-ins.
+- Both TUnk80195B1CObject and TUnk7F0F5E48Object (main's object at +0xC) have
+  a real TFLOAT m_fUnk30 at offset 0x30: main's m_aUnk20 is split into 0x10
+  bytes, the float and four bytes of padding. No union or cast is used, and
+  all other units still build with these additions.
+- No reinterpret_cast, type-punning union or __builtin_memcpy remains in this
+  unit's source. The projectile's TObject at +8 is `&m_vUnk10`, the player
+  entity uses static_cast, the const vector argument uses const_cast, and the
+  effect pointer is TUnk7F22CF48Obj * with m_vUnk20/m_vUnk30 members.

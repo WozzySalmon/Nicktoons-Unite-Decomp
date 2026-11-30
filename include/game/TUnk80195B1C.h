@@ -19,7 +19,9 @@ struct TUnk80195B1CObject {
     TFLOAT m_fUnk14;       // 0x14: AJellyFishHarvesterBehaviour's slots 67/68
     TFLOAT m_fUnk18;       // 0x18: AWalkerSchedule's slot 15 copies this
     TFLOAT m_fUnk1C;       // 0x1C: AWalkerSchedule's slot 15 copies this
-    TUINT8 m_aUnk20[0x18]; // 0x20..0x37
+    TUINT8 m_aUnk20[0x10]; // 0x20..0x2F
+    TFLOAT m_fUnk30;       // 0x30: AProjectileWaterCannon's search radius
+    TUINT8 m_aUnk34[0x4];  // 0x34..0x37
     TFLOAT m_fUnk38;       // 0x38: read by the Vlad fast-attack missile
     TUINT8 m_aUnk3C[0x8];  // 0x3C..0x43
     TFLOAT m_fUnk44;       // 0x44
@@ -59,7 +61,9 @@ struct TUnk7F0F5E48Object {
     TUINT8 m_aUnk10[0x8]; // 0x10..0x17
     TFLOAT m_fUnk18;      // 0x18
     TFLOAT m_fUnk1C;      // 0x1C
-    TUINT8 m_aUnk20[0x18]; // 0x20..0x37
+    TUINT8 m_aUnk20[0x10]; // 0x20..0x2F
+    TFLOAT m_fUnk30;       // 0x30: AProjectileWaterCannon's search radius
+    TUINT8 m_aUnk34[0x4];  // 0x34..0x37
     TFLOAT m_fUnk38;      // 0x38
     TUINT8 m_aUnk3C[0x8];  // 0x3C..0x43
     TFLOAT m_fUnk44;      // 0x44

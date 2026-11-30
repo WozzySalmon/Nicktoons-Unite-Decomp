@@ -1,0 +1,45 @@
+#ifndef GAME_APROJECTILEWATERCANNON_H
+#define GAME_APROJECTILEWATERCANNON_H
+
+#include "game/AProjectile.h"
+#include "game/AModelInstance.h"
+#include "game/AEntityHash.h"
+#include "game/AWeaponWaterSprayImpl.h"
+#include "toshi/TPString8.h"
+#include "toshi/TRef.h"
+
+// A 0x60-byte projectile named by the unit's "AProjectileWaterCannon" string:
+// an AProjectile with a state at 0x54, a lifetime at 0x50, a counted model
+// instance at 0x48, an effect at 0x44 and a speed at 0x4C. Its first update
+// traces a line for a target and then homes in on it; its second update
+// shrinks the water spray's scale. The code is in
+// src/game/AProjectileWaterCannon.cpp.
+class AProjectileWaterCannon : public AProjectile {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileWaterCannon();
+    virtual ~AProjectileWaterCannon();
+
+    virtual void Unk03(TFLOAT a_fDeltaTime);
+    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Unk06();
+    virtual void Unk07();
+
+    void Unk7F189BE0(const TVector4 &a_rPosition);
+    void Unk7F18A24C(TFLOAT a_fDeltaTime);
+
+    TINT m_iUnk40;          // 0x40: stored as an integer zero
+    TUnk7F22CF48Obj *m_pUnk44; // 0x44: the particle effect
+    TRef<AModelInstance> m_pUnk48; // 0x48: the counted model instance
+    TFLOAT m_fUnk4C;        // 0x4C: -1 at construction
+    TFLOAT m_fUnk50;        // 0x50: lifetime, -1 at construction
+    TINT m_iUnk54;          // 0x54: 0, 1 (tracing) or 2 (shrinking)
+    TUINT8 m_aUnk58[8];     // 0x58..0x5F
+};
+
+// Pooled names (a TPString8Initialiser table fills them in).
+extern TPString8 lbl_80197078 __asm__("lbl_80197078");
+extern TPString8 lbl_80197080 __asm__("lbl_80197080");
+
+#endif

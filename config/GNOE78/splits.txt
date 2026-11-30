@@ -2147,10 +2147,12 @@ game/AProjectileRemedy.cpp:
 	.rodata     start:0x8008C4B0 end:0x8008C5B0
 	.bss        start:0x8012BA80 end:0x8012BAB0
 
-game/Unk7F1896A4.cpp:
+game/AProjectileWaterCannon.cpp:
 	.vmtext     start:0x7F1896A4 end:0x7F18A464
 	.ctors      start:0x7F314E34 end:0x7F314E38
 	.dtors      start:0x7F315714 end:0x7F315718
+	.rodata     start:0x8008C5B0 end:0x8008C6F0
+	.bss        start:0x8012BAB0 end:0x8012BAE0
 
 game/AProjectileWaterSpray.cpp:
 	.vmtext     start:0x7F18A464 end:0x7F18ADD0
