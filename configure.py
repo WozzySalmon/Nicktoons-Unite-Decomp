@@ -683,6 +683,7 @@ config.libs = [
             Object(NonMatching, "game/APropIgnitableBreakable.cpp"),
             Object(NonMatching, "game/ANTEntityManager.cpp"),
             Object(NonMatching, "game/ASSeqState.cpp"),
+            Object(NonMatching, "game/TGUIComponent.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

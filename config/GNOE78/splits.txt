@@ -3211,10 +3211,12 @@ game/Unk7F276650.cpp:
 	.ctors      start:0x7F3150F8 end:0x7F3150FC
 	.dtors      start:0x7F3159A4 end:0x7F3159A8
 
-game/Unk7F279570.cpp:
+game/TGUIComponent.cpp:
 	.vmtext     start:0x7F279570 end:0x7F27ADA4
 	.ctors      start:0x7F3150FC end:0x7F315100
 	.dtors      start:0x7F3159A8 end:0x7F3159AC
+	.bss        start:0x8012E4A4 end:0x8012E564
+	.sdata      start:0x80195FB8 end:0x80195FC4
 
 game/Unk7F27ADA4.cpp:
 	.vmtext     start:0x7F27ADA4 end:0x7F27C82C

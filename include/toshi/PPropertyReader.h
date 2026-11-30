@@ -90,6 +90,8 @@ public:
     PPropertyValue(TINT a_iValue);
     PPropertyValue(TFLOAT a_fValue);
     PPropertyValue(const TPString8 &a_rString);
+    PPropertyValue(PProperties *a_pProperties) __asm__("fn_7F28AAC4");
+    PPropertyValue(unsigned char a_bValue) __asm__("fn_7F28A9EC");
     // The copy constructor (fn_7F28AD38): stores the undefined type, then
     // assigns the other value (fn_7F28C404, which counts pooled strings and
     // arrays). Declaring it also keeps calls returning a PPropertyValue by
@@ -139,6 +141,8 @@ public:
     // (fn_7F285B58) is the optional one.
     const PPropertyValue *GetOptionalProperty(const TPString8 &a_rcName, const TClass *a_pType) const
         __asm__("fn_7F285B58");
+    const PPropertyValue *GetOptionalProperty(const TPString8 &a_rcName, const TPString8 &a_rcSubName, const TClass *a_pType) const
+        __asm__("fn_7F285BF8");
     const PPropertyValue *GetRequiredProperty(const TPString8 &a_rcName, const TClass *a_pType) const
         __asm__("fn_7F285BA8");
 
@@ -176,6 +180,8 @@ public:
 
     void AddProperty(const TPString8 &a_rcName, const PPropertyValue &a_rcValue)
         __asm__("fn_7F285A44");
+    void AddProperty(const TPString8 &a_rcName, const TPString8 &a_rcSubName, const PPropertyValue &a_rcValue)
+        __asm__("fn_7F285A94");
 
     // Reads a property block out of a TTRB symbol (OpenBarnyard's
     // PPropertyBlock's loader is not in this build).

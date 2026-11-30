@@ -99,7 +99,6 @@ game/Unk7F23A0D8.cpp
 game/Unk7F23EF68.cpp
 game/Unk7F240B04.cpp
 game/Unk7F24187C.cpp
-game/Unk7F279570.cpp
 game/Unk7F284E8C.cpp
 game/Unk7F2869F8.cpp
 game/Unk7F2AE338.cpp
