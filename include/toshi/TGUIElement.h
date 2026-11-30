@@ -37,6 +37,7 @@ public:
     // destructor is declared without a name label: ProDG drops calls to
     // destructors that carry one.
     TGUIElement() __asm__("fn_7F27ADA4");
+    TGUIElement(const TGUIElement &a_rcOther) __asm__("fn_7F27AF10");
     ~TGUIElement();
 
     TGUIElement &operator=(const TGUIElement &a_rcOther) __asm__("fn_7F27AE30");
