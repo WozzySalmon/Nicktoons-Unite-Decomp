@@ -34,9 +34,12 @@ public:
     virtual void Unk7F082B04(const TVector4 &a_rcColour) __asm__("fn_7F1503B4"); // slot 66
 
     virtual void Unk7F1505B0() __asm__("fn_7F1505B0"); // slot 84
-    virtual void Unk7F150928(TUnk7F15000C a_oPos1, TUnk7F15000C a_oPos2,
-                             TFLOAT a_fDeltaTime) __asm__("fn_7F150928"); // slot 85
-    virtual void Unk7F14F90C() __asm__("fn_7F14F90C"); // slot 86
+    // Slot 85 is an empty function; the platforms' slot-32 overrides call it
+    // with no arguments set. Slot 86 compares r4 and r5 as vectors and keeps
+    // f1 (fn_7F14F90C); APropPausedPlatform's update calls it.
+    virtual void Unk7F150928() __asm__("fn_7F150928"); // slot 85
+    virtual void Unk7F14F90C(TUnk7F15000C a_oPos1, TUnk7F15000C a_oPos2,
+                             TFLOAT a_fDeltaTime) __asm__("fn_7F14F90C"); // slot 86
     virtual void Unk7F15000C(TUnk7F15000C a_oPos1, TUnk7F15000C a_oPos2,
                              TVector4 *a_pVector, TFLOAT a_fUnk) __asm__("fn_7F15000C"); // slot 87
     virtual void Unk7F14FEEC() __asm__("fn_7F14FEEC"); // slot 88

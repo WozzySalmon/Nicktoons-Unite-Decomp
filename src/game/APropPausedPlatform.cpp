@@ -61,7 +61,7 @@ void APropPausedPlatform::Unk7F082B5C(TFLOAT a_fDeltaTime)
         }
     }
 
-    Unk7F150928(m_oUnk1B0, m_oUnk1C0, a_fDeltaTime);
+    Unk7F14F90C(m_oUnk1B0, m_oUnk1C0, a_fDeltaTime);
 
     TUnk7F14E150 *pEntry = &pEntries->m_pEntries[m_iUnk194];
     Unk7F14FDE4(*pEntry, a_fDeltaTime);
