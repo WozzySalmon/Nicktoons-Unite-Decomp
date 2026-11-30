@@ -10,6 +10,7 @@ class TUnk80195B28Inner {
 public:
     TUINT8 m_aUnk00[0x8]; // 0x0
     TFLOAT m_fUnk8;       // 0x8
+    // AGoddardISDBehaviour's slot 14 reads the float at 0xC here.
     TFLOAT m_fUnkC;       // 0xC
     TUINT8 m_aUnk10[0x1C]; // 0x10..0x2B
     TFLOAT m_fUnk2C;      // 0x2C

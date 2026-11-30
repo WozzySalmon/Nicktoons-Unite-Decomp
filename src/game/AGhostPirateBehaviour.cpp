@@ -55,7 +55,7 @@ void AGhostPirateBehaviour::Unk7F1B7760()
     Unk7F1B8028();
     iSchedule = 1;
     if (Unk7F1B9338() != 0 && m_pUnkC4 && m_pUnkC4->m_fUnk8 == 0.0f) {
-        ((TUnk7F0DE3C8 *)m_pUnk0C)->Unk7F0803DC();
+        ((TUnk7F0DE3C8 *)m_pUnk0C)->Unk7F0803DC(0xF);
         iSchedule = 0x3A;
     }
     ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGhostSchedule>()->Unk7F1C1548(iSchedule);

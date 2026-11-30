@@ -9009,3 +9009,45 @@ state/enemy flag.
 - Serialise implemented from asm but differs badly (330/262).
 - TGUIElement.h provisional; other-unit methods asm-labeled. Unit NonMatching; `.bss 0x8012E4A4-0x8012E564`, `.sdata 0x80195FB8-0x80195FC4`; rodata not linked.
 - No git commits made.
+- `game/AGoddardISDBehaviour.cpp` (was `game/Unk7F0EAAFC.cpp`) is linked. Goddard's
+  0x120-byte `AEnemyBehaviour`: slot 14 checks the motor and the owner's state,
+  then starts one of the schedule ids 0x4B/0x4C/0x4D from the owner's component
+  list (via `ANTWorldEntity::FindComponent<AGoddardISDSchedule>()`); slot 33 maps
+  task ids 0x10/0x71-0x75 to animation states; slot 39 and the extra helper
+  compare squared distances against the float block behind `lbl_80195B4C+8`;
+  slot 60 returns that block's three groups. Names are from the parent headers
+  or the functions' addresses.
+  - The class is registered with the functions written out (the original puts
+    `InitialiseClass`/`DeinitialiseClass` **before** the constructor and
+    destructor, unlike `AJackFentonBehaviour`).
+  - Slot 15: main now declares `AMotorComponent::Unk15()` without an argument
+    and `AStaticMotor`'s override similarly; that is what this unit needs (no
+    caller sets f1 and `fn_7F0BC834` ignores its registers). The old
+    `Unk15(TFLOAT = 0.0f)` emitted an extra `fmr f1,f31` here. My earlier edits
+    to those two headers were replaced by main's equivalent versions.
+  - Slot 95 `Unk7F0803DC` takes the state in r4: `fn_7F0803DC` stores it at
+    0x174 and `fn_7F0D817C` compares it with 0xE. Both shared declarations
+    still need `TINT` with no default (main has not changed them); the original
+    callers pass `fn_7F194FCC`'s result in `APlayerInputComponent` and 0xF in
+    `AGhostPirateBehaviour`, so those two source files had to pass the argument
+    explicitly to keep compiling. main's `AGhost.h` text was the starting
+    point; the declaration was changed from the callee's own code.
+  - `fn_7F00FC90` is `IsEmpty()` of the list at `AAIBehaviour+0x24`; main's
+    `TUnk7F0AEBDCNodeList` (a `T2DList<TUnk7F0AEBDCNode>`) now declares it with
+    that address, so the old free-function declaration was deleted.
+  - The owner is used as `ANTCharEntity *` locals at each use, keeping the
+    original's reloads of `m_pUnk0C` and its register allocation.
+  - `lbl_80195B4C` holds three pointers to one 0x34-byte float block; the
+    header declares only `m_afUnk0[0xD]`, indexed by offset/4. The schedule's
+    `[0..2]`, slot 29's `[1]`, slot 39's `[4]`/`[11]`, the helper's
+    `[4]`/`[6]`/`[10]` and slot 60's `[0..2]`/`[5..7]`/`[10..12]` are the
+    floats the code reads.
+  - `.rodata` is `bad_alloc`, `TRenderName.h`'s "[ERROR]" string,
+    `TTextureFactory.h`'s two HAL name strings (include it for the strings),
+    0.0f/0.2f/-1.0f/-1.0f/0.0f, the 66-slot vtable and the class name. The
+    `TSTRIPPED` members are inline after the class; two out-of-line stripped
+    helpers return their literals so those constants land before the vtable
+    (an inline literal lands after the class name instead).
+  - fncmp's disassembler prints the identical bytes `0x4C620B82` as
+    `cror un,eq,gt` for the original and `cror so,eq,gt` for the compiled
+    object; that is not a code difference.

@@ -169,11 +169,7 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
                 TUnk80195C40::ms_pSingleton->Unk7F19519C(iPlayer);
                 APlayerEntity *pOther = TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer);
                 if (pOther != TNULL) {
-                    // The original passes this icon to slot 95; ANTCharEntity's
-                    // shared declaration has no arguments (AGhost.h's override
-                    // confirms it), so it cannot be expressed here.
-                    TUnk80195C40::ms_pSingleton->Unk7F194FCC(iPlayer);
-                    pOther->Unk7F0803DC();
+                    pOther->Unk7F0803DC(TUnk80195C40::ms_pSingleton->Unk7F194FCC(iPlayer));
                 }
             }
         }
@@ -188,11 +184,7 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
                 TUnk80195C40::ms_pSingleton->Unk7F195204(iPlayer);
                 APlayerEntity *pOther = TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer);
                 if (pOther != TNULL) {
-                    // The original passes this icon to slot 95; ANTCharEntity's
-                    // shared declaration has no arguments (AGhost.h's override
-                    // confirms it), so it cannot be expressed here.
-                    TUnk80195C40::ms_pSingleton->Unk7F194FCC(iPlayer);
-                    pOther->Unk7F0803DC();
+                    pOther->Unk7F0803DC(TUnk80195C40::ms_pSingleton->Unk7F194FCC(iPlayer));
                 }
             }
         }

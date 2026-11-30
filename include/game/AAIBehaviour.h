@@ -79,7 +79,7 @@ public:
     virtual void Unk7F1B8028() __asm__("fn_7F1B8028"); // slot 36
     virtual void Unk7F1B9C30() __asm__("fn_7F1B9C30"); // slot 37
     virtual void Unk7F1B8A80() __asm__("fn_7F1B8A80"); // slot 38
-    virtual void Unk7F1B9CA0() __asm__("fn_7F1B9CA0"); // slot 39
+    virtual TBOOL Unk7F1B9CA0() __asm__("fn_7F1B9CA0"); // slot 39
     virtual void Unk7F1B9C64() __asm__("fn_7F1B9C64"); // slot 40
     virtual void Unk7F1B9C6C() __asm__("fn_7F1B9C6C"); // slot 41
     // fn_7F0C0CBC tests the entity in r4 and returns a value in r3.

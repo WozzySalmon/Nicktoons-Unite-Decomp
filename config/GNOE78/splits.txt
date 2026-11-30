@@ -1020,10 +1020,12 @@ game/Unk7F0E86AC.cpp:
 	.ctors      start:0x7F314B98 end:0x7F314B9C
 	.dtors      start:0x7F31547C end:0x7F315480
 
-game/Unk7F0EAAFC.cpp:
+game/AGoddardISDBehaviour.cpp:
 	.vmtext     start:0x7F0EAAFC end:0x7F0EB25C
 	.ctors      start:0x7F314B9C end:0x7F314BA0
 	.dtors      start:0x7F315480 end:0x7F315484
+	.rodata     start:0x80068AF0 end:0x80068DB0
+	.bss        start:0x80128E24 end:0x80128E54
 
 game/AGoddardISDSchedule.cpp:
 	.vmtext     start:0x7F0EB25C end:0x7F0EB888
