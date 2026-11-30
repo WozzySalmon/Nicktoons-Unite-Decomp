@@ -82,7 +82,6 @@ void AGiantClamBehaviour::Unk7F1B7760()
     if (pOwner->m_pUnk430 != TNULL) {
         Unk7F1B9C64(Unk7F1B9C6C());
     }
-    Unk7F1B9C04();
 
     TINT iSchedule = 0x3F;
     TBOOL bSkipChecks = TTRUE;

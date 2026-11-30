@@ -67,7 +67,6 @@ void ASyndicateGruntBehaviour::Unk7F1B7760()
     TINT iSchedule = -1;
     Unk7F1B8028();
     if (Unk7F1B9338() != 0 && m_pUnkC4 && m_pUnkC4->m_fUnk0C == 0.0f) {
-        Unk7F1B9C04();
         TINT iResult = Unk7F0CBE38(Unk7F0C3568());
         if (Unk7F0CBCB0((ANTCharEntity *)Unk7F1B9338()) == 0) {
             switch (iResult) {

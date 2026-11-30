@@ -33,7 +33,7 @@ public:
     virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F1B7740"); // slot 12
     virtual void Unk7F1B7758() __asm__("fn_7F1B7758"); // slot 13
     virtual void Unk7F1B7760() __asm__("fn_7F1B7760"); // slot 14
-    virtual TBOOL Unk7F1B9C04() __asm__("fn_7F1B9C04"); // slot 15: AEnemySchedule tests r3
+    virtual void Unk7F1B9C04(ANTWorldEntity *a_pEntity) __asm__("fn_7F1B9C04"); // slot 15: stores a_pEntity in m_pUnkC8 (stw r4, 0xc8(r3))
     virtual TVector4 Unk7F1B93D4() __asm__("fn_7F1B93D4"); // slot 16: APatrick reads a vector
     virtual ANTWorldEntity *Unk7F1B9C0C() __asm__("fn_7F1B9C0C"); // slot 17: APatrick reads an entity
     virtual void Unk7F1B9434() __asm__("fn_7F1B9434"); // slot 18

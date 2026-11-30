@@ -215,12 +215,12 @@ void AEnemySchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     AEnemyBehaviour *pBehaviour = Unk7F0C59F8();
     switch (a_iUnk) {
     case 0x25:
-        if (pBehaviour->Unk7F1B9C04() == 0)
+        if (Unk7F0C7660() == 0)
             break;
         Unk7F1C0C58(a_iUnk, 0);
         break;
     case 0x26:
-        if (pBehaviour->Unk7F1B9C04() == 0 && !(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_ucUnkB8 & 0x10))
+        if (Unk7F0C7660() == 0 && !(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_ucUnkB8 & 0x10))
             break;
         Unk7F1C0C58(a_iUnk, 0);
         break;
@@ -234,7 +234,7 @@ void AEnemySchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     }
     case 0x10:
-        if (pBehaviour->Unk7F1B9C04() != 0 || !(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_ucUnkB8 & 0x10))
+        if (Unk7F0C7660() != 0 || !(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_ucUnkB8 & 0x10))
             Unk7F1C0C58(0x10, 0);
         break;
     case 0x18:
@@ -276,20 +276,20 @@ void AEnemySchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         TFLOAT fLimit = pBehaviour->Unk7F0C3568();
         TFLOAT fLimit2 = pBehaviour->Unk7F0C3568();
         fLimit2 *= fLimit2;
-        if (fRand <= fLimit2 || pBehaviour->Unk7F1B9C04() != 0)
+        if (fRand <= fLimit2 || Unk7F0C7660() != 0)
             Unk7F1C0C58(0x2A, 0);
         break;
     }
     case 0x9:
-        if (pBehaviour->Unk7F1B9C04() == 0 || static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084624() != 3)
+        if (Unk7F0C7660() == 0 || static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084624() != 3)
             Unk7F1C0C58(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0);
         break;
     case 0xA:
-        if (pBehaviour->Unk7F1B9C04() == 0 || static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084624() != 0x81)
+        if (Unk7F0C7660() == 0 || static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084624() != 0x81)
             Unk7F1C0C58(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0);
         break;
     case 0xB:
-        if (pBehaviour->Unk7F1B9C04() == 0 || static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084624() != 0xB)
+        if (Unk7F0C7660() == 0 || static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084624() != 0xB)
             Unk7F1C0C58(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0);
         break;
     }

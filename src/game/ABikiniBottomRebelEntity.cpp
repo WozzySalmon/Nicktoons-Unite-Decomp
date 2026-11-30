@@ -127,7 +127,7 @@ void ABikiniBottomRebelEntity::Unk7F0828CC(TUnk7F069E78 *a_pUnk)
 void ABikiniBottomRebelEntity::Unk7F084654()
 {
     m_pUnk2F8 = ANTWorldEntity::Unk7F0835F0(m_strUnk2F4);
-    m_pUnkA0->Unk7F1B9C04();
+    m_pUnkA0->Unk7F1B9C04(m_pUnk2F8);
 
     for (TINT i = 0; i < 16; i++) {
         TString8 &rString = m_aUnk33C[i];

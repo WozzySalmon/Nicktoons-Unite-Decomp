@@ -27,7 +27,7 @@ void ADoomsdayTrooperBehaviour::Unk7F1B7760()
     }
     if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() == 0x83)
         return;
-    Unk7F1B9C04();
+    Unk7F1B8028();
     TINT iFlag = 0;
     if (Unk7F1B9338() != TNULL && m_pUnkC4 != TNULL)
         iFlag = (m_pUnkC4->m_fUnk0C == 0.0f);
