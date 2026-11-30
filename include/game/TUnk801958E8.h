@@ -19,13 +19,18 @@ class TObject;
 
 class TUnk801958E8 {
 public:
-    // The collision search used by AEntityAnimUnitTest. Its two output
-    // pointers are a vector and an integer.
-    void *Unk7F063110(const TVector4 &a_rvStart, const TVector4 &a_rvEnd,
+    TUINT8 m_aUnk00[0x20];  // 0x00..0x1F
+    TUnk7F068444 *m_pUnk20; // 0x20: APickup2 passes it to Unk7F063110
+
+    // The collision search. r4 is the start, r5 the filter vector built by
+    // the entity's slot 28 (AEntityAnimUnitTest passes its 0x10 vector), r6
+    // the direction, r7/r8/r9 the three outputs and r10 the entity to skip.
+    // The four words after the float are the owner, flags, mask and 0x27.
+    void *Unk7F063110(const TVector4 &a_rStart, const TVector4 &a_rvFilter,
                       const TVector4 &a_rvDirection, TFLOAT *a_pfDelta,
-                      TVector4 *a_pvOut, TINT *a_piOut, TUnk7F068444 *a_pFilter,
-                      TFLOAT a_fDistance, TINT a_iUnk1, TINT a_iUnk2,
-                      TINT a_iUnk3, TINT a_iUnk4) __asm__("fn_7F063110");
+                      TVector4 *a_pvOut, TINT *a_piOut, void *a_pIgnored,
+                      TFLOAT a_fDistance, void *a_pOwner, TINT a_iFlags,
+                      TINT a_iMask, TINT a_iUnk) __asm__("fn_7F063110");
     // Returns a hit object (cast to TUnk7F063540Hit by the callers).
     TINT Unk7F063540(const TVector4 &a_rStart, const TVector4 &a_rDirection, const TFLOAT &a_rDistance,
                      void *a_pHits, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5) __asm__("fn_7F063540");

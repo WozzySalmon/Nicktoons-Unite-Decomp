@@ -17,4 +17,7 @@ public:
     void Unk7F059FB8(TUnk7F059C10 *a_pNode) __asm__("fn_7F059FB8");
 };
 
+// Square of the nearest-player search radius.
+extern TFLOAT lbl_80195BC0;
+
 #endif

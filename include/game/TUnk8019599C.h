@@ -76,7 +76,8 @@ public:
 // so far.
 class TUnk8019599CEntry {
 public:
-    TUINT8 m_aUnk00[0x8];  // 0x0
+    TFLOAT m_fUnk00;       // 0x0: APickup2 scales its acceleration by this
+    TFLOAT m_fUnk04;       // 0x4: its square is the players' search radius
     TFLOAT m_fUnk08;       // 0x8: APickupSolid's fn_7F147E90 copies it
     TINT m_iUnk0C;         // 0xC: same function copies it to 0x198
     TINT m_iUnk10;         // 0x10: ADoomsdayTrooperUW starts its two counters at it

@@ -8293,3 +8293,51 @@ Things worth keeping for the next pass:
     header declares as returning void*; the test in the asm is after that
     call, not after slot 37.
 - `game/AWeaponAirBlaster.cpp` (was `game/Unk7F18BB00.cpp`) has its real source but stays NonMatching: six functions still differ, mostly in ProDG's register allocation (the original keeps `this` in r31 in the destructor and the loop counters in r31 in the constructor, while this source gets r30/r31 swapped). All twelve inherited vtable slots match `AWeapon` and slot 13 is the blaster's own; its `TClass` is registered with `TObject` as parent, as in `AWeaponWaterSpray`. The weapon owns three 0x70-byte effects (`TUnk7F1E8F14`, the class main shares with APropTutorial), constructed as a real array at +0x40, +0xB0 and +0x120, three counted models (`TRef<AModelInstance>`, including AWeapon's `m_pUnk04`), and fires `Unk7F18C154`/`Unk7F18CCB4` directly from the player code. Against main's headers this uses `AModelInstance::Unk7F05BBDC(const TMatrix44 &)`, the projectile classes' `Unk7F1776BC`/`Unk7F1789E8` declarations, `TUnk7F1E8F14`'s argument order, `TUnk7F21D4E8::Unk7F22CE88Ex` (r3 is the effect manager), and the split `m_fUnk44`/`m_fUnk48` of main's `TUnk8019599CInner`. The object at `TUnk8019599C::m_pUnk4C` has its own class, `TUnk801959C4C`, in its own header: it is a larger object than the 0x38-byte `TUnk7F039648` at AApplication+0x4C, and main's `AApplication.h` is unchanged. The four zero bytes after "bad_alloc" are covered by `UnkStripped()`: it stands for an unknown inline member of AWeaponAirBlaster that returned the empty string and was removed by the original linker, so the original function's address is not known. The 2-pi value is the literal 6.2831855f; the one-shot value used by the second projectile call is a function-local static with its compiler guard (the original's lbl_80197410/14). Matrix rows are read with `GetTranslation3()`, `GetTranslation()` and `AsBasisVector4()` (the first two were added to main's TMatrix44.h from OpenBarnyard). Main's `TTextureFactory.h` and `AWeaponGhostFist.h` now bring two extra "ribbon" strings into this unit's .rodata that the original does not have; with a NonMatching link the original data is still used, but that would need stand-ins if this unit were switched to Matching.
+- `game/APickup2.cpp` (was `game/Unk7F142168.cpp`) has its real source but stays
+  NonMatching: 20 of 26 functions verify, but the constructor, the reset in
+  slot 77, the slot-11 update and the movement function do not. The unit is linked (both `OK`s, 0 missing names) with its
+  `.rodata` 0x8007C090-0x8007C428 and `.bss` 0x8012A880-0x8012A8B0.
+  - The class is the 0x180-byte base of the pickups. Slots 72-79 are the pickup
+    state machine: timer/movement, respawn and the entity/player interaction.
+    Slot 34 reads the "Respawn" float property; slot 79 now follows main's
+    `Unk7F142E48(TINT)` declaration and verifies.
+  - `TUnk7F068444`'s `m_iUnk38` is cleared by the constructor; the constructor
+    also sets `lbl_80195BC0` to the square of `TUnk8019599C::m_pUnk2C->m_fUnk04`
+    (the nearest-player search radius). The pickup's own `Unk7F0847A8()` (slot
+    29) supplies the origin of the OPCODE trace in slot 11, not the player's.
+  - Slot 74 is now written from the asm: it stores the r4 object at 0x170,
+    sets state 2 and adds r5.x/y/z to `m_vUnk120`. Main's declaration had no
+    arguments, so `APickupSolid.h/.cpp` had to forward the two arguments too;
+    `Unk7F1429D8__12APickupSolid` was renamed accordingly. Those two changes
+    are outside this unit but are required by the original's shared slot.
+  - The `TSTRIPPED` stand-ins are gone. The -1.0f at 0x8007C140 is emitted by
+    a real out-of-line member `Unk7F142F58()` placed after `Unk7F142A1C`; the
+    four bytes at 0x144 are the vtable's 8-byte alignment padding.
+  - The four bytes at 0x8007C140 are a stripped -1.0f and the four at 0x144 a
+    stripped empty string, emitted by two `TSTRIPPED` statics after
+    `Unk7F142A1C`; without them every vtable in the range is eight bytes early.
+  - The TUnk7F13ED24 base, the player's TObject subobject and the entity's
+    TObject subobject are reached with static_cast, not byte arithmetic.
+
+  - Main's four-argument slot 32 declaration is used; the compiled symbol is
+    `Unk7F0836B8__8APickup2R7TObjectP8TVector4PvT3` (GCC reuses T3 for the
+    second void *). The player-failure helper now verifies: the slot-45 test
+    must be `if (slot45 == 0) return;` inside the slot-81 success branch.
+
+  - `Unk7F068608` is a member of TUnk7F068444 (r3 is the component), not a
+    free function. Unk7F063110's real call takes the slot-28 filter vector in
+    r5, the entity to skip in r10, and four stack words: owner, flags, mask
+    and 0x27; its declaration in TUnk801958E8.h was corrected and the other
+    caller in src/game/AEntityAnimUnitTest.cpp still builds. The last rebase
+    restored main's older declaration again; it was re-applied and the full
+    build still passes.
+
+  - Main's declarations are used for `TUnk80195870::Unk7F059F60`,
+    `TUnk801958E8::Unk7F063110`, the player searches, the model functions and
+    `TMatrix44::IDENTITY`. The narrower `Unk7F059F60` declaration (no pooled
+    name) changes the constructor's register allocation, so it is still the
+    largest single difference.
+  - ProDG's register allocation in the constructor and in the two movement
+    functions did not match after trying local pointers for the model object,
+    the translation and the temporaries, alternate statement orders and the
+    inline/out-of-line forms of the vector arithmetic.

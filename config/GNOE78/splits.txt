@@ -1479,10 +1479,12 @@ game/APropDoorElectric.cpp:
 	.rodata     start:0x8007BD78 end:0x8007C090
 	.bss        start:0x8012A840 end:0x8012A880
 
-game/Unk7F142168.cpp:
+game/APickup2.cpp:
 	.vmtext     start:0x7F142168 end:0x7F142FB4
 	.ctors      start:0x7F314CCC end:0x7F314CD0
 	.dtors      start:0x7F3155B0 end:0x7F3155B4
+	.rodata     start:0x8007C090 end:0x8007C428
+	.bss        start:0x8012A880 end:0x8012A8B0
 
 game/APickupDamageBoost.cpp:
 	.vmtext     start:0x7F142FB4 end:0x7F143A68

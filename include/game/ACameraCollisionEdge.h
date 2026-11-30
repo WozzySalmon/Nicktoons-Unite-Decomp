@@ -74,6 +74,13 @@ public:
     TUINT8 m_aUnk34[0x4];
     TINT m_iUnk38;         // 0x38: flags (APropGlowStatic sets 0x10)
     TUINT8 m_aUnk3C[0x4];
+
+    // The collision query; r3 is this component. The vector at r5 is the
+    // filter built by the entity's slot 28.
+    TINT Unk7F068608(const TVector4 &a_rEnd, void *a_pUnk,
+                     const TVector4 &a_rDirection, const TFLOAT *a_pDistance,
+                     const TVector4 &a_rVelocity, TVector4 *a_pOut,
+                     TINT a_iUnk, TINT a_iStack, TFLOAT a_fUnk) __asm__("fn_7F068608");
 }; // 0x44
 
 // ACameraCollisionEdge's filter. It declares no destructor: the one the
@@ -100,5 +107,6 @@ public:
     TUnk7F067434 *m_pSet;        // 0x10
     TUnk7F067DE0 *m_pList;       // 0x14
 };
+
 
 #endif

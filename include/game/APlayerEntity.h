@@ -100,7 +100,7 @@ public:
     TINT m_iUnk2F8;                // 0x2F8
     TUINT8 m_aUnk2FC[0x14];        // 0x2FC..0x30F
     TINT m_iUnk310;                // 0x310: read by APlayerInputComponent's camera-key handler
-    TUINT8 m_aUnk314[0x4];         // 0x314..0x317
+    TINT m_iUnk314;                // 0x314: player id copied by APickup2
     TINT m_pUnk318;                // 0x318: the player index used for respawns
     TUINT8 m_aUnk31C[0x44C - 0x31C]; // 0x31C..0x44B
     TUnk7F0AEAF8 *m_pUnk44C;       // 0x44C: ADannyBehaviour's slot 25

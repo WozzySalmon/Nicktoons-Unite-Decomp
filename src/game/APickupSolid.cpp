@@ -8,6 +8,7 @@
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMath.h"
 #include "game/APickupSolid.h"
+#include "game/TUnk801958E8.h"
 #include "game/TUnk800A6170.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/TUnk8019599C.h"
@@ -70,9 +71,9 @@ void APickupSolid::Unk7F082B5C(TFLOAT a_fDeltaTime)
     Unk7F148004();
 }
 
-void APickupSolid::Unk7F1429D8()
+void APickupSolid::Unk7F1429D8(TUnk801958E8 *a_pUnk, const TVector4 &a_rOffset)
 {
-    APickup2::Unk7F1429D8();
+    APickup2::Unk7F1429D8(a_pUnk, a_rOffset);
     Unk7F148100();
 }
 
