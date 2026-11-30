@@ -1,15 +1,52 @@
-#ifndef GAME_ASYNDICATEGRUNT_BEHAVIOUR_H
-#define GAME_ASYNDICATEGRUNT_BEHAVIOUR_H
+#ifndef GAME_ASYNDICATEGRUNTBEHAVIOUR_H
+#define GAME_ASYNDICATEGRUNTBEHAVIOUR_H
 
 #include "game/AEnemyBehaviour.h"
 
-// Placeholder for ASyndicateGruntBehaviour (game/Unk7F0CB0C8.cpp): its
-// TClass parent is AEnemyBehaviour (0x120 bytes) and its vtable adds slot 67.
-class ASyndicateGruntBehaviour : public AEnemyBehaviour {
-public:
-    static TClass ms_oClass;
+class ASyndicateGruntSchedule;
+class TUnk7F0AEBDCNode;
 
-    virtual void Unk67(TVector4 *a_pOut, TINT a_iUnk) __asm__("fn_7F0CB9A8"); // slot 67
+// The syndicate grunt's AI behaviour (0x130 bytes), in
+// src/game/ASyndicateGruntBehaviour.cpp. It chooses the grunt's next schedule
+// from its target's state (slot 14), translates schedule ids into the
+// entity's movement states (slot 33), and keeps the owner's target and its
+// request count in the list manager at lbl_80128060 (slots 40, 63 and 65).
+// Slot 67 writes a normalized offset towards the current target; the grunt's
+// schedule calls it for its flee task. Only the slots that differ from
+// AEnemyBehaviour (tools/vtdiff.py against lbl_8005CFC8) are declared here.
+class ASyndicateGruntBehaviour : public AEnemyBehaviour {
+    TDECLARE_CLASS();
+
+public:
+    ASyndicateGruntBehaviour();
+    virtual ~ASyndicateGruntBehaviour();
+
+    virtual void Unk7F1B7740(TINT a_iId, void *a_pUnk); // slot 12
+    virtual void Unk7F1B7760(); // slot 14
+    virtual TFLOAT Unk7F1B9C14(); // slot 29
+    virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2); // slot 33
+    virtual void Unk7F1B9C64(TUnk7F0AEBDCNode *a_pNode); // slot 40
+    virtual TUnk7F0AEBDCNode *Unk7F1B9C6C(); // slot 41
+    virtual TBOOL Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
+    virtual TFLOAT Unk7F0C35F4(); // slot 62
+    virtual void Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 63
+    virtual TINT Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2); // slot 65
+    virtual TBOOL Unk67(TVector4 *a_pOut, TINT a_iUnk); // slot 67
+
+    // The helpers below keep their addresses: no Toshi decomp has them.
+    void Unk7F0CB4E8();
+    void Unk7F0CBCD8(ANTCharEntity *a_pTarget, TINT a_iState);
+    TINT Unk7F0CBE38(TFLOAT a_fDistance);
+    void Unk7F0CBF30();
+    TINT Unk7F0CBC88(ANTCharEntity *a_pTarget);
+    TINT Unk7F0CBCB0(ANTCharEntity *a_pTarget);
+
+    // Stand-ins for functions the original linker removed: their constants
+    // are in this unit's .rodata.
+    TFLOAT UnkStripped() TSTRIPPED;
+
+    TINT m_iUnk120; // 0x120: the current target-request state
+    TUINT8 m_aUnk124[0xC]; // 0x124..0x12F
 };
 
 #endif

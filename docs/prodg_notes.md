@@ -9967,3 +9967,68 @@ Shared declarations changed in this job (all proved by the original asm). Baseli
 - After the latest merge, g_pUnk80195B64 replaces lbl_80195B64, the behaviour uses Unk7F0EDCA8/Unk7F0EDCCC(APhaseSoldier *) and reads m_oSummon.m_iUnk150; APhaseSoldierBehaviour.cpp needed the merge-applied member call to build. APhaseSoldierBehaviour.cpp is main's unmodified source: its old `m_iUnk560` name is mapped in include/game/APhaseSoldierBehaviour.h and `fn_7F0EC3C0` is kept as the original symbol name in symbols.txt. Slot 133 now takes main's `TINT` argument. The model callback is now a non-static member `Unk7F0ECF1C(void *)` named `Unk7F0ECF1C__13APhaseSoldierPv`; slot 138 takes the breakpoint frame, whose real shared declaration is in main, and slot 85 returns a pointer instead of an int. `Unk7F074AB4` is called as `TUnk7F074AC0::Unk7F074AB4` and `Unk7F1FF90C` as `TUnk80195DB8::Unk7F1FF90C`, both with address labels. No `TTRUE` guard, int-to-pointer pun or reinterpret_cast remains. Model references are `TRef<AModelInstance>` objects.
 - Main still declares slots 104/105 as `void`, 133/173 with no arguments and 147 without its `TBOOL`; the asm proves otherwise, but correcting them breaks Matching units, so those overrides cannot match. The constructor, slot 11 and the large state functions differ in register allocation/stack layout; slot 55 is 125 vs 124 instructions, and slots 104/105 are one `blr` vs `li r3,1`.
 - The unit has no .rodata/.bss ranges in splits.txt: with ranges, dtk linked this NonMatching unit's data and both binary checksums failed. The statics and vtables therefore keep their address names in symbols.txt and are defined without `__asm__` labels in the source; all 25 functions have C++ names in symbols.txt via link.json. The external APhaseSoldierSummon destructor is renamed to `_._19APhaseSoldierSummon` so ProDG emits the member-destructor call; the callback and slot 138 symbols are `Unk7F0ECF1C__13APhaseSoldierPv` and `Unk7F080534__13APhaseSoldierP25AAnimationBreakpointFrame` after their signatures were corrected.
+- `game/ASyndicateGruntBehaviour.cpp` (was `game/Unk7F0CB0C8.cpp`) is linked as
+  NonMatching: 19 of 27 functions verify, both `OK`s pass and check_link.py
+  reports 0 missing names. The 0x130-byte AEnemyBehaviour subclass chooses the
+  grunt's next schedule from the owner's state and its target (slot 14), maps
+  schedule ids to the entity's movement states (slot 33), tracks target
+  requests in the 0x10-byte list manager at lbl_80128060 (slots 40/63/65) and
+  answers the grunt schedule's flee query with a point offset towards the
+  target (slot 67, `Unk67`).
+  - The manager at lbl_80128060 is main's `TUnk7F1C2928` class
+    (include/game/TUnk7F1C2928.h), with constructor fn_7F1C2928 and the
+    destructor named `_._12TUnk7F1C2928`. Main declares Unk7F1C2A14,
+    Unk7F1C2C54 and Unk7F1C2D34 with an ANTCharEntity *; the missing
+    Unk7F1C2AA4, Unk7F1C2B34 and Unk7F1C2BC4 were added once to main's class
+    with the same parameter type. The unit defines its own global object so
+    GCC emits its constructor and destructor calls; link_unit.py refuses
+    renames outside the unit's ranges.
+  - The 67-slot vtable and every constant in .rodata match after linking:
+    `bad_alloc`, TRenderName's message, 4.0f/0.0f (constructor), 0.0f/0.2f/1.0f
+    (slot 14), -1.0f (slot 33), 0.0f (slot 67), 0.0f (the distance helper),
+    0.0f/1.0f/0.5f/-15.0f and the 2^52 double (the ray-cast helper), the
+    stripped -1.0f, the vtable, the class name and the stripped inline 1.4f.
+    The 1.0f at 0x8005EC24 belongs to the ray cast's initial distance (not a
+    second copy of the 0.5f scale). The 2*pi rotation step is now a 6.2831853f
+    literal in the source, not an extern lbl_801984D0.
+  - Shared declarations proved wrong by this unit's code and changed (all
+    other units still build): slot 15 returns TINT (ANTWorldEntity.h, AEnemy.h);
+    AEnemyBehaviour slots 62 (TFLOAT), 63 (three ints) and 65 (two ints,
+    TINT) take/return the values the original reads); slot 56 and slot 15
+    use main's TBOOL declarations and slot 61 main's TINT, with the call to
+    slot 56 written in main's `(float, entity)` argument order;
+    AGhostBehaviour.h's slot-63 override was widened to the same three ints,
+    restoring AGhostPirateBehaviour to 12/16 VERIFIED. After the second
+    rebase main declares AAIBehaviour slot 40 with a TUnk7F0AEBDCNode
+    argument, slot 41 with that pointer as its result, and m_pUnkC4 as that
+    type; the grunt now uses those declarations, so slot 40, slot 41's call
+    site and the slot-65 body verify. AEnemyBehaviour and AGhostBehaviour
+    declare slots 63/65 with the three/two arguments the original bodies
+    read, so the grunt's constructor vtable matches. ADoomsdayTrooperBehaviour.h
+    still declares those slots without arguments (its source defines them
+    without arguments and cannot be edited here), so that unit drops from
+    13 to 12 VERIFIED in its constructor's vtable. m_pUnk24 is main's real
+    TUnk7F0AEBDCNodeList, used directly for Begin/End. Slot 14 tests main's
+    real TUnk7F0AEBDCNode::m_fUnk0C at +0xC (the earlier m_fUnk8 reading was
+    an offset mistake), and no union is needed. Main's slot 95 takes a TINT;
+    the grunt's helper passes its 6/7 result. Main also declares
+    Unk7F0C1308; the duplicate declaration in AEnemyBehaviour.h was removed.
+    The three local manager wrappers take ANTCharEntity * and their symbols
+    were renamed to the new mangled names with tools/rename.py.
+  - Owner access goes through `static_cast<ASyndicateGrunt *>((AEnemy *)
+    ((TUINT8 *)m_pUnk0C - 0x10))` (the component's m_pUnk0C points at the
+    owner's ANTCharEntity base, 0x10 into AEnemy) and then reads the real
+    `m_iUnk400`/`m_iUnk40C` members; no raw `+offset` pointer casts remain.
+  - Unmatched: slot 14 (owner kept in r9/r10, mfcr/extrwi after the m_fUnk0C
+    compare), slot 41 (the original's two T2DList iterators are 0x10 apart on
+    the stack), slot 67 (stack vector copy order), fn_7F0CBE38 (the original's
+    `li r31,6` is scheduled before the GetInt call), fn_7F0CBF30 (register
+    allocation and the motor's default argument) and slot 63 (enemy slot 157
+    reads three arguments its shared declaration lacks).
+  - self_check.py reports `splits.txt: another unit changed`,
+    `class_stubs.txt: unexpected change` and `forbidden file changed:
+    src/game/Unk7F0CB0C8.cpp` for the old Unk name after link_unit.py renames
+    the unit; that is the linker tool's own rename, not an extra edit.
+  - After the rebase, main's AGhost.h was kept (the saved version had widened
+    slot 95); ANTCharEntity.h was restored to main so both slot-95 declarations
+    agree again. Every other unit still builds and both `OK`s pass.

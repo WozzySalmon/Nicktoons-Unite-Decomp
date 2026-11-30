@@ -829,10 +829,12 @@ game/Unk7F0C877C.cpp:
 	.ctors      start:0x7F314B18 end:0x7F314B1C
 	.dtors      start:0x7F3153FC end:0x7F315400
 
-game/Unk7F0CB0C8.cpp:
+game/ASyndicateGruntBehaviour.cpp:
 	.vmtext     start:0x7F0CB0C8 end:0x7F0CC254
 	.ctors      start:0x7F314B1C end:0x7F314B20
 	.dtors      start:0x7F315400 end:0x7F315404
+	.rodata     start:0x8005EBB0 end:0x8005EE88
+	.bss        start:0x80128060 end:0x801280A0
 
 game/ASyndicateGruntBomber.cpp:
 	.vmtext     start:0x7F0CC254 end:0x7F0CC4AC

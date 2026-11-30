@@ -58,10 +58,10 @@ public:
     // ghost pirate's override reads all four arguments.
     virtual TBOOL Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk) __asm__("fn_7F0C227C"); // slot 60
     virtual TINT Unk7F0C35EC() __asm__("fn_7F0C35EC"); // slot 61: the original returns an int
-    virtual void Unk7F0C35F4() __asm__("fn_7F0C35F4"); // slot 62
-    virtual void Unk7F0C1E2C() __asm__("fn_7F0C1E2C"); // slot 63
+    virtual TFLOAT Unk7F0C35F4() __asm__("fn_7F0C35F4"); // slot 62
+    virtual void Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F0C1E2C"); // slot 63
     virtual void Unk7F0C3608() __asm__("fn_7F0C3608"); // slot 64
-    virtual void Unk7F0C3610() __asm__("fn_7F0C3610"); // slot 65
+    virtual TINT Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F0C3610"); // slot 65
     virtual void Unk7F0C1E6C() __asm__("fn_7F0C1E6C"); // slot 66
 
     TUINT8 m_aUnkE0[0x120 - 0xE0]; // 0xE0

@@ -56,7 +56,7 @@ void ADoomsdayTrooperBehaviour::Unk7F1B7760()
     pSchedule->Unk7F1C1548(iSchedule);
 }
 
-void ADoomsdayTrooperBehaviour::Unk7F0C1E2C()
+void ADoomsdayTrooperBehaviour::Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
     // AEnemy's ANTCharEntity base is at +0x10: the component owner is
     // that base, so adjust back to AEnemy before the downcast.
@@ -67,7 +67,7 @@ void ADoomsdayTrooperBehaviour::Unk7F0C1E2C()
     pEnemyBase->Unk7F0BE9C8();
 }
 
-void ADoomsdayTrooperBehaviour::Unk7F0C3610()
+TINT ADoomsdayTrooperBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2)
 {
     void *pFound = Unk7F0C1308(0);
     if (pFound != TNULL)

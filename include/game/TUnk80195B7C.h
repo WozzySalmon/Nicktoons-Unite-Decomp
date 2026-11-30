@@ -13,9 +13,23 @@ struct TUnk80195B7CA {
 };
 
 struct TUnk80195B7CB {
-    TUINT8 m_aUnk0[4];
+    TFLOAT m_fUnk0; // read by ASyndicateGruntBehaviour's slot 60/41
     TFLOAT m_fUnk4; // read by ASyndicateGruntMelee::Unk7F0CB044
     TFLOAT m_fUnk8; // read by ASyndicateGruntBomber::Unk7F0CB044
+    TUINT8 m_aUnkC[4];      // 0xC
+    TFLOAT m_fUnk10;        // 0x10
+    TFLOAT m_fUnk14;        // 0x14
+    TFLOAT m_fUnk18;        // 0x18
+    TFLOAT m_fUnk1C;        // 0x1C
+    TFLOAT m_fUnk20;        // 0x20
+    TUINT8 m_aUnk24[0x14];  // 0x24..0x37
+    TFLOAT m_fUnk38;        // 0x38
+    TUINT8 m_aUnk3C[0xC];   // 0x3C..0x47
+    TFLOAT m_fUnk48;        // 0x48
+    TUINT8 m_aUnk4C[0x14];  // 0x4C..0x5F
+    TFLOAT m_fUnk60;        // 0x60
+    TUINT8 m_aUnk64[0xC];   // 0x64..0x6F
+    TFLOAT m_fUnk70;        // 0x70
 };
 
 // The grunt schedule's slot 19 reads four floats from the object at +8.
