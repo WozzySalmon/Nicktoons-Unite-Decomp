@@ -1,13 +1,72 @@
 #ifndef GAME_APROPIGNITABLEBREAKABLE_H
 #define GAME_APROPIGNITABLEBREAKABLE_H
 
-#include "toshi/TObject.h"
+#include "game/APropBreakable.h"
+#include "game/AModelInstance.h"
+#include "game/TUnk7F069E78.h"
+#include "toshi/TPString8.h"
+#include "toshi/TRef.h"
 
-// Its own unit is still the original's code. Only the class object is needed
-// here: AProjectileFlareFalling tests search results against it with IsA.
-class APropIgnitableBreakable {
+class TUnk7F22CF48Obj;
+
+// A breakable prop that can be set alight by a flare (0x2F0 bytes, as its
+// TClass says). It reads "IgniteType", "IgniteState", "IgniteTime",
+// "FireType", "SmokeType", "GlowSize", "GlowModel" and the two animation
+// names from its properties, starts and stops smoke/flame effects and a
+// fire sound, and tells its TUnk7F13ED24 relatives when it ignites.
+// The code is in src/game/APropIgnitableBreakable.cpp.
+class APropIgnitableBreakable : public APropBreakable {
+    TDECLARE_CLASS();
+
 public:
-    static TClass ms_oClass;
+    APropIgnitableBreakable();
+    virtual ~APropIgnitableBreakable(); // slot 1
+
+    // The overrides are the differences between lbl_800768B8 and its
+    // parent's lbl_80087978 (tools/vtdiff.py); their signatures come from
+    // the parent's headers.
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F083C50(); // slot 22
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34 and TUnk7F13ED24 slot 2
+    virtual void Unk7F082814(TBOOL a_bOn); // slot 19
+    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void Unk96(); // slot 96
+    virtual void Unk97(); // slot 97, new in this class
+    // Inline: the original emits it after the static initialiser.
+    virtual TBOOL Unk7F084694(); // slot 47
+
+    void Unk7F13116C();
+    void Unk7F131274();
+    TINT Unk7F1312BC(const char *a_pName);
+    TINT Unk7F131324(const char *a_pName);
+    void Unk7F131388();
+    void Unk7F13159C();
+    void Unk7F1317B4();
+    void Unk7F131810(TBOOL a_bUnk);
+    void Unk7F131AFC();
+    void Unk7F131B44(TPString8 *a_pName);
+    void Unk7F131BDC(TBOOL a_bOn);
+
+    TFLOAT m_fUnk2A0;          // 0x2A0: time left before the fire goes out
+    TFLOAT m_fUnk2A4;          // 0x2A4: "IgniteTime", default 5.0
+    TINT m_iUnk2A8;            // 0x2A8: 0 not ignited, 1 ignited
+    TINT m_iUnk2AC;            // 0x2AC: "IgniteType"
+    TPString8 m_strUnk2B0;      // 0x2B0: "FireType"
+    TPString8 m_strUnk2B4;      // 0x2B4: "SmokeType"
+    TPString8 m_strUnk2B8;      // 0x2B8: "SmokeOffType"
+    TFLOAT m_fUnk2BC;          // 0x2BC: "GlowSize", default 0.3
+    TUnk7F22CF48Obj *m_pUnk2C0; // 0x2C0: the ignite flame effect
+    TUnk7F22CF48Obj *m_pUnk2C4; // 0x2C4: the smoke effect
+    TRef<AModelInstance> m_pUnk2C8; // 0x2C8: "GlowModel", counted
+    TINT m_iUnk2CC;            // 0x2CC: the "flame" bone of the animatable
+    TPString8 m_strUnk2D0;      // 0x2D0: "AnimationOnIgnite"
+    TPString8 m_strUnk2D4;      // 0x2D4: "AnimationOnPutOut"
+    TBOOL m_bUnk2D8;           // 0x2D8: an animation was played
+    TINT m_iSoundHandle;       // 0x2DC: -1 when no sound is playing
+    TINT m_iUnk2E0;            // 0x2E0: "TriggerOnce"
+    TINT m_iUnk2E4;            // 0x2E4
+    TUINT8 m_aUnk2E8[0x2F0 - 0x2E8]; // 0x2E8..0x2EF
 };
 
 #endif

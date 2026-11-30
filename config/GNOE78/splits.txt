@@ -1332,10 +1332,12 @@ game/APropGoddard.cpp:
 	.data       start:0x800B8168 end:0x800B8180
 	.bss        start:0x8012A360 end:0x8012A39C
 
-game/Unk7F1304F4.cpp:
+game/APropIgnitableBreakable.cpp:
 	.vmtext     start:0x7F1304F4 end:0x7F131DDC
 	.ctors      start:0x7F314C64 end:0x7F314C68
 	.dtors      start:0x7F315548 end:0x7F31554C
+	.rodata     start:0x800766E8 end:0x80076C10
+	.bss        start:0x8012A39C end:0x8012A3CC
 
 game/APropPlayerTeleport.cpp:
 	.vmtext     start:0x7F131DDC end:0x7F132904
