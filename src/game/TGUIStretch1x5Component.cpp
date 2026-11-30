@@ -1,0 +1,191 @@
+// Unit 0x7F27ECA8-0x7F27F8F4 (was game/Unk7F27ECA8.cpp):
+// TGUIStretch1x5Component (include/toshi/TGUIStretch1x5Component.h), as in
+// OpenBarnyard's Toshi/Source/TGUI/TGUIStretch1x5Component.cpp.
+
+#include <new>
+
+#include "toshi/TGUIStretch1x5Component.h"
+#include "toshi/TGUIColour.h"
+#include "toshi/TGUIDisplayContext.h"
+#include "toshi/TGUIManager.h"
+#include "toshi/TGUIRectangle.h"
+#include "toshi/TMath.h"
+#include "toshi/TStringManager.h"
+#include "toshi/TClass.h"
+
+// TGUIStretch1x5Component's class registration.
+TClass *TGUIStretch1x5Component::GetClass() const
+{
+    return &ms_oClass;
+}
+
+TObject *TGUIStretch1x5Component::CreateTObject()
+{
+    return new TGUIStretch1x5Component();
+}
+
+TObject *TGUIStretch1x5Component::CreateTObjectInPlace(void *a_pPtr)
+{
+    return new (a_pPtr) TGUIStretch1x5Component();
+}
+
+const TGUIComponentInfo *TGUIStretch1x5Component::GetComponentInfo() const
+{
+    return &ms_component_info;
+}
+
+TGUIStretch1x5Component::TGUIStretch1x5Component()
+{
+}
+
+TGUIStretch1x5Component::TGUIStretch1x5Component(const TGUIStretch1x5Component &a_rcOther)
+    : TGUIComponent(a_rcOther)
+{
+    CopyElements(m_aElements, a_rcOther.m_aElements, Element_NUMOF);
+}
+
+TGUIStretch1x5Component::~TGUIStretch1x5Component()
+{
+}
+
+void TGUIStretch1x5Component::InitialiseClass()
+{
+    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "left"));
+    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "leftish"));
+    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "middle"));
+    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "rightish"));
+    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "right"));
+    ms_component_info.SetComponentName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "TGUIStretch1x5Component"));
+    ms_component_info.SetComponentLabel(TPString8::Create(TUnk80196050::GetTPString8Pool(), "1x5 Horizontal Stretch"));
+
+    TGUIManager::AddComponentClass(&ms_component_info);
+}
+
+void TGUIStretch1x5Component::DeinitialiseClass()
+{
+    ms_component_info.Clear();
+}
+
+TGUIStretch1x5Component *TGUIStretch1x5Component::Clone() const
+{
+    return new TGUIStretch1x5Component(*this);
+}
+
+TBOOL TGUIStretch1x5Component::GetPreferredSize(PPropertyValue *a_pParameters, TINT &a_rWidth, TINT &a_rHeight, TINT16 a_iMaxWidth, TINT16 a_iMaxHeight) const
+{
+    TINT iHeight = 0;
+    TINT iLeftWidth = 0;
+    TINT iMiddleWidth = 0;
+    TINT iRightWidth = 0;
+    CalculateDimensions(a_pParameters, iHeight, iLeftWidth, iMiddleWidth, iRightWidth);
+
+    a_rWidth = iLeftWidth + iMiddleWidth + iRightWidth + m_iMarginLeft + m_iMarginBottom;
+    a_rHeight = iHeight + m_iMarginTop + m_iMarginRight;
+
+    return TTRUE;
+}
+
+void TGUIStretch1x5Component::Paint(TGUIDisplayContext *a_pDisplayContext, PPropertyValue *a_pParameters, const TGUIRectangle &a_rcRect, TGUIComponentCache *a_pCache) const
+{
+    TINT iHeight = 0;
+    TINT iLeftWidth = 0;
+    TINT iMiddleWidth = 0;
+    TINT iRightWidth = 0;
+    CalculateDimensions(a_pParameters, iHeight, iLeftWidth, iMiddleWidth, iRightWidth);
+
+    TINT iAvailable = a_rcRect.m_iWidth - m_iMarginLeft - m_iMarginRight;
+
+    if (iAvailable < iLeftWidth + iRightWidth) {
+        TINT iSides = iLeftWidth + iRightWidth;
+        iLeftWidth = TINT(TFLOAT(iLeftWidth) * (TFLOAT(iAvailable) / TFLOAT(iSides)));
+        iRightWidth = iAvailable - iLeftWidth;
+    }
+
+    TINT iSpace = a_rcRect.m_iWidth - iLeftWidth - iMiddleWidth - iRightWidth - m_iMarginLeft - m_iMarginRight;
+    TINT iLeftishWidth = iSpace / 2;
+    TINT iRightishWidth = iSpace - iLeftishWidth;
+
+    TINT iLeftX = a_rcRect.m_iX + m_iMarginLeft;
+    TINT iLeftishX = iLeftX + iLeftWidth;
+    TINT iMiddleX = iLeftishX + iLeftishWidth;
+    TINT iRightishX = iMiddleX + iMiddleWidth;
+    TINT iRightX = a_rcRect.m_iX + a_rcRect.m_iWidth - iRightWidth - m_iMarginRight;
+    TINT iY = a_rcRect.m_iY + m_iMarginTop;
+    iHeight = a_rcRect.m_iHeight - m_iMarginTop - m_iMarginBottom;
+
+    if (!m_apFunctions[Function_Alpha] && !m_apFunctions[Function_Size]) {
+        if (iLeftWidth > 0) {
+            TGUIRectangle oRect(iLeftX, iY, iLeftWidth, iHeight);
+            m_aElements[Element_Left].Paint(a_pDisplayContext, a_pParameters, &oRect);
+        }
+        if (iLeftishWidth > 0) {
+            TGUIRectangle oRect(iLeftishX, iY, iLeftishWidth, iHeight);
+            m_aElements[Element_Leftish].Paint(a_pDisplayContext, a_pParameters, &oRect);
+        }
+        if (iMiddleWidth > 0) {
+            TGUIRectangle oRect(iMiddleX, iY, iMiddleWidth, iHeight);
+            m_aElements[Element_Middle].Paint(a_pDisplayContext, a_pParameters, &oRect);
+        }
+        if (iRightishWidth > 0) {
+            TGUIRectangle oRect(iRightishX, iY, iRightishWidth, iHeight);
+            m_aElements[Element_Rightish].Paint(a_pDisplayContext, a_pParameters, &oRect);
+        }
+        if (iRightWidth > 0) {
+            TGUIRectangle oRect(iRightX, iY, iRightWidth, iHeight);
+            m_aElements[Element_Right].Paint(a_pDisplayContext, a_pParameters, &oRect);
+        }
+        return;
+    }
+
+    TGUIRectangle oOffset(0, 0, 0, 0);
+    TGUIColour oColour;
+
+    if (m_apFunctions[Function_Alpha])
+        oColour = TGUIColour(TUINT8(255), TUINT8(255), TUINT8(255), TUINT8(ComputeAlphaFunction(a_pDisplayContext->m_fTime)));
+
+    if (m_apFunctions[Function_Size])
+        ComputeSizeFunction(a_pDisplayContext->m_fTime, oOffset);
+
+    iLeftX -= oOffset.m_iWidth;
+    iRightX += oOffset.m_iWidth;
+
+    if (iLeftWidth >= 0) {
+        TGUIRectangle oRect(iLeftX, iY, iLeftWidth, iHeight);
+        m_aElements[Element_Left].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
+    }
+    if (iLeftishWidth >= 0) {
+        TGUIRectangle oRect(iLeftishX, iY, iLeftishWidth, iHeight);
+        m_aElements[Element_Leftish].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
+    }
+    if (iMiddleWidth >= 0) {
+        TGUIRectangle oRect(iMiddleX, iY, iMiddleWidth, iHeight);
+        m_aElements[Element_Middle].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
+    }
+    if (iRightishWidth >= 0) {
+        TGUIRectangle oRect(iRightishX, iY, iRightishWidth, iHeight);
+        m_aElements[Element_Rightish].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
+    }
+    if (iRightWidth >= 0) {
+        TGUIRectangle oRect(iRightX, iY, iRightWidth, iHeight);
+        m_aElements[Element_Right].Paint(a_pDisplayContext, a_pParameters, &oRect, &oOffset, oColour);
+    }
+}
+
+void TGUIStretch1x5Component::CalculateDimensions(PPropertyValue *a_pParameters, TINT &a_rHeight, TINT &a_rLeftWidth, TINT &a_rMiddleWidth, TINT &a_rRightWidth) const
+{
+    TINT i;
+    TINT aSizes[Element_NUMOF][2];
+
+    for (i = 0; i < Element_NUMOF; i++)
+        m_aElements[i].GetPreferredSize(a_pParameters, aSizes[i][0], aSizes[i][1]);
+
+    a_rHeight = TMath::Max(aSizes[Element_Left][1], TMath::Max(aSizes[Element_Right][1], aSizes[Element_Middle][1]));
+    a_rLeftWidth = aSizes[Element_Left][0];
+    a_rMiddleWidth = aSizes[Element_Middle][0];
+    a_rRightWidth = aSizes[Element_Right][0];
+}
+
+TClass TGUIStretch1x5Component::ms_oClass("TGUIStretch1x5Component", &TGUIComponent::ms_oClass, TGUIStretch1x5Component::CreateTObject,
+                                          TGUIStretch1x5Component::CreateTObjectInPlace, TGUIStretch1x5Component::InitialiseClass,
+                                          TGUIStretch1x5Component::DeinitialiseClass, 0x10000, sizeof(TGUIStretch1x5Component), 4);
+TGUIComponentInfo TGUIStretch1x5Component::ms_component_info;

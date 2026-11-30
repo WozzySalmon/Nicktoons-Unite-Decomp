@@ -10437,3 +10437,51 @@ GetClass, CreateTObject, CreateTObjectInPlace, InitialiseClass, DeinitialiseClas
 - `TGUIElement`'s constructor keeps its address label; its destructor cannot
   (`_._11TGUIElement`, renamed from fn_7F27ADE4), or ProDG drops the calls
   from the component's destructor.
+- `game/TGUIStretch1x5Component.cpp` (was `game/Unk7F27ECA8.cpp`) has its real
+  source but stays NonMatching: only `Paint` still differs (14 of 17 functions
+  verify, 2 are the expected `_GLOBAL_.I/.D`). It is OpenBarnyard's
+  `TGUIStretch1x5Component`: five `TGUIElement`s (0x24 each, at 0x20) laid out
+  left/leftish/middle/rightish/right, with the left and right ones shrinking
+  proportionally when they do not fit and the middle one keeping its width;
+  `GetPreferredSize` adds the bottom margin to the width and the right margin
+  to the height, as in the Nicktoons code OpenBarnyard notes. The local
+  `TGUIComponentInfo` registers the five element names and the "1x5 Horizontal
+  Stretch" label at static init.
+  - The class destructor is compiler-generated: the member loop, the parent
+    destructor with flag 0 and the `fn_7F265368` free match once the class
+    declares `operator delete` with that address. `fn_7F27ADE4` (TGUIElement's
+    non-virtual destructor) was renamed `_._11TGUIElement` in symbols.txt so
+    ProDG emits the call.
+  - The three creation functions match with the sibling GUI components'
+    pattern: a TSTRIPPED class `operator new` defined inline in the .cpp as a
+    call to the existing free `Unk7F265318` declaration (in
+    `game/TGUIVerticalTripletComponent.h`), a TSTRIPPED placement form, and a
+    class `operator delete`. A direct `__asm__` label on `operator new` made
+    ProDG emit an empty object when the same unit also defines a static
+    `TClass`; the inline definition avoids that and also avoids GCC's
+    placement-new null check. Do not add a second declaration of
+    `fn_7F265318`: use the free one from the sibling header.
+  - Adding an inline `TGUIDisplayContext::GetCurrentTime()` to its header broke
+    `toshi/TGUIDisplayContext.cpp` (a linked unit emits every inline member of a
+    class whose vtable it writes). A derived view that exposes the protected
+    `m_fTime` from this unit's header avoids that.
+  - `CalculateDimensions` needed its five width/height pairs interleaved
+    (`TINT aSizes[5][2]`), and the inner `TMath::Max` has the right (righthand)
+    element first: `Max(h0, Max(h4, h2))`.
+  - `Paint` has the same instructions as the original but GCC 2.95 puts the
+    rectangle at 0x18, the colour at 0x38, the size-offset at 0x40 and the four
+    locals at 0x28; the original uses 0x20, 0x18, 0x8 and 0x30 respectively.
+    Declaration order, plain structs and raw arrays were tried without changing
+    GCC's slot assignment.
+  - fncmp:
+    ```
+    Paint__C23TGUIStretch1x5ComponentP18TGUIDisplayContextP14PPropertyValueRC13TGUIRectangleP18TGUIComponentCache differs    322 vs 321 insns, 313 differ
+    ```
+    First differing lines:
+    ```
+    !! stwu r1,-136(r1)                                   stwu r1, -0x98(r1)
+    !! stmw r18,80(r1)                                    stmw r17, 0x5c(r1)
+    !! li r0,0                                            li r24, 0x0
+    !! mr r30,r3                                          mr r29, r3
+    !! stw r0,52(r1)                                      addi r5, r1, 0x30
+    ```

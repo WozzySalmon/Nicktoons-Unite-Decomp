@@ -17,6 +17,7 @@ class TGUIDisplayContext : public TObject {
     TDECLARE_CLASS();
 
     // The component paint functions evaluate their functions at m_fTime.
+    friend class TGUIStretch1x5Component;
     friend class TGUIStretch5x1Component;
     friend class TGUIVerticalTripletComponent;
     friend class TGUIFrameComponent;
