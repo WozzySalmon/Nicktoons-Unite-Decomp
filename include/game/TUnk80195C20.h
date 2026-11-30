@@ -37,10 +37,6 @@ public:
     // (it takes a flag); the other one is AProjectileFreezeRayCharged's
     // Unk7F183518.
     void Unk7F182934(void *a_pEntity, TINT a_iUnk) __asm__("fn_7F182934");
-    // The two functions AWeaponDoodleBob calls on the projectile it gets
-    // from Unk7F16D5C4.
-    void Unk7F17DAE0(void *a_pEntity) __asm__("fn_7F17DAE0");
-    void Unk7F17D9FC() __asm__("fn_7F17D9FC");
 };
 
 class TUnk80195C20 {

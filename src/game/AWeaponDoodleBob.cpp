@@ -70,11 +70,12 @@ void AWeaponDoodleBob::Unk7F18BA10(const TVector4 &a_rDirection, TBOOL a_bUnk)
         vVelocity.Multiply((fHigh - fLow) * fRandom + fLow);
         if (m_pUnk1C)
             m_pUnk1C->Unk7F17D9FC();
-        m_pUnk1C = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x12, vStart, vVelocity);
+        // The pool hands out the plane as its placeholder element type.
+        m_pUnk1C = (AProjectileDoodleBob *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x12, vStart, vVelocity);
         if (m_pUnk1C) {
             if (a_bUnk == 1)
-                m_pUnk1C->m_bUnkB4 |= 0x20;
-            m_pUnk1C->Unk7F17DAE0(m_pEntity);
+                m_pUnk1C->SetFlagBit(0, 0x20);
+            m_pUnk1C->Unk11(m_pEntity);
         }
         Unk7F18B524(a_bUnk, 1);
     }

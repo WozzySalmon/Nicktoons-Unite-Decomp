@@ -2,6 +2,7 @@
 #define GAME_AWEAPONDOODLEBOB_H
 
 #include "game/AWeapon.h"
+#include "game/AProjectileDoodleBob.h"
 #include "game/TUnk80195C20.h"
 #include "toshi/TVector4.h"
 
@@ -26,7 +27,7 @@ public:
     TFLOAT m_fUnk10; // 0x10
     TINT m_iUnk14;   // 0x14: 0 before a throw, 1 while it flies, 2 when spent
     TINT m_iUnk18;   // 0x18
-    TUnk7F16D7CC *m_pUnk1C; // 0x1C: the thrown plane
+    AProjectileDoodleBob *m_pUnk1C; // 0x1C: the thrown plane
 };
 
 // GCC (with -fno-weak) emits a copy of this inline virtual function in the
