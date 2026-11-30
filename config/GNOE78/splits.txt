@@ -1866,10 +1866,12 @@ game/APropSeesaw.cpp:
 	.rodata     start:0x80085FC0 end:0x800863A0
 	.bss        start:0x8012B130 end:0x8012B170
 
-game/Unk7F15C208.cpp:
+game/APropTramp.cpp:
 	.vmtext     start:0x7F15C208 end:0x7F15D3E0
 	.ctors      start:0x7F314D84 end:0x7F314D88
 	.dtors      start:0x7F315668 end:0x7F31566C
+	.rodata     start:0x800863A0 end:0x80086780
+	.bss        start:0x8012B170 end:0x8012B1A0
 
 game/AAvoidanceBarrier.cpp:
 	.vmtext     start:0x7F15D3E0 end:0x7F15D79C

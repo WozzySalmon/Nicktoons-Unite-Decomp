@@ -30,7 +30,10 @@ public:
     virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F13DAB8"); // slot 14
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F13D1D0"); // slot 34
 
-    virtual void Unk7F13D4A4() __asm__("fn_7F13D4A4"); // slot 81
+    // The original body reads four arguments (r4-r7): an array of vectors,
+    // a vector, a name and one more word.
+    virtual void Unk7F13D4A4(TVector4 *a_pVectors, TVector4 *a_pVector,
+                             const TCHAR *a_szName, void *a_pUnk) __asm__("fn_7F13D4A4"); // slot 81
     virtual void Unk7F13E2B8() __asm__("fn_7F13E2B8"); // slot 82
     // Plays an animation: APropTriggerAnimation's slot 11 passes its
     // "AnimationName", "Speed" and "Loop" properties and stores the duration
