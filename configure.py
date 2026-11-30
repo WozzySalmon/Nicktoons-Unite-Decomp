@@ -648,6 +648,7 @@ config.libs = [
             Object(NonMatching, "game/AActorTokenMiniGame.cpp"),
             Object(NonMatching, "game/AGhostGuard.cpp"),
             Object(NonMatching, "game/APropSwitchPressure.cpp"),
+            Object(NonMatching, "game/APropSwitchQuarterBackSmash.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

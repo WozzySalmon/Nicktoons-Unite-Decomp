@@ -7989,3 +7989,41 @@ Things worth keeping for the next pass:
 - The `[ERROR] %s is to long...` string before "pressurebutton" comes from
   including toshi/TRenderName.h, as in APropSwitchSlam.cpp. lbl_80196E6C,
   lbl_80196E70 are TPString8 names; lbl_8019727C is a TINT, outside this unit.
+- `game/APropSwitchQuarterBackSmash.cpp` (was `game/Unk7F157BDC.cpp`) has its
+  real source but stays NonMatching: slot 35 (`Unk7F084654`) differs in 59 of
+  113 instructions; the other 12 functions verify and the two `_GLOBAL_`
+  initialisers are UNVERIFIED as usual. The unit is linked NonMatching with
+  its `.rodata` (0x80084AA8-0x80084E20) and `.bss` (0x8012AFFC-0x8012B02C)
+  ranges; both DOL checks pass and `check_link.py` reports 0 missing names.
+
+  The 0x1A0-byte APropSwitch child fires once ("wallslam") when slot 32 sees
+  an enemy whose slot 24 returns 0xC or a Jimmy whose slot 24 returns 0x87 or
+  0x88, provided a word in the fourth slot-32 argument equals
+  `lbl_8019727C`. Slot 35 builds a named animation and adds it to the set at
+  `m_pAnimD0 + 0x28`; slot 48 is the inline `TFALSE` override after the static
+  initialiser. The helpers at `fn_7F1580A4`/`fn_7F15814C` take a `TObject &`:
+  downcasting *from a reference* avoids the null test ProDG emits for a
+  pointer downcast, matching the original. They keep the class pointer in a
+  local (`pClass`) so it is loaded into r30 before the `GetClass` call.
+
+  The constructor verifies with `m_iUnk194(0)` after `m_pUnk190(TNULL)` (the
+  two zero stores come out in the original's order). The destructor verifies
+  only when the named-animation `TRef` has its own nested scope: without it
+  ProDG moves the `delete m_pUnk190` before the reference release. Slot 32
+  passes `&a_rObject`, not its `TVector4 *` argument, to the parent's slot 33.
+  The three vtables are the class's own: main at 0x80084B20, TUnk7F13ED24 at
+  0x80084B00 (offset-to-top -0x150), TObject at 0x80084DD8 (-0x18). The
+  `"[ERROR]"` string before `"wallslam"` comes from `toshi/TRenderName.h`, as
+  in APropSwitchSlam.
+
+  Slot 35 still differs because our compiler keeps the stack address of the
+  `TRef` locals in r26 from the first reference block and gives the zero
+  pointer/animation/vector registers r30/r29/r27; the original only materialises
+  r26 at the second release and uses r29/r27/r30/r25 instead. Constructor,
+  assignment, temporary and explicit-release forms of the two `TRef`s, extra
+  pointer locals, statement reordering and all five ProDG versions were tried;
+  the difference count never went below 59 (or above 59 with other forms).
+
+  One shared declaration was extended: `include/game/AJimmy.h` now declares
+  `static TClass ms_oClass`, because `fn_7F1580A4` loads `_6AJimmy.ms_oClass`
+  and the inherited `APlayerEntity::ms_oClass` is a different class.

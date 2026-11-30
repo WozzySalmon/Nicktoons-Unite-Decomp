@@ -1716,10 +1716,12 @@ game/APropSwitchPressure.cpp:
 	.rodata     start:0x80084728 end:0x80084AA8
 	.bss        start:0x8012AFCC end:0x8012AFFC
 
-game/Unk7F157BDC.cpp:
+game/APropSwitchQuarterBackSmash.cpp:
 	.vmtext     start:0x7F157BDC end:0x7F1582C8
 	.ctors      start:0x7F314D68 end:0x7F314D6C
 	.dtors      start:0x7F31564C end:0x7F315650
+	.rodata     start:0x80084AA8 end:0x80084E20
+	.bss        start:0x8012AFFC end:0x8012B02C
 
 game/APropSwitchSlam.cpp:
 	.vmtext     start:0x7F1582C8 end:0x7F158850

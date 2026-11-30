@@ -1,0 +1,32 @@
+#ifndef GAME_APROPSWITCHQUARTERBACKSMASH_H
+#define GAME_APROPSWITCHQUARTERBACKSMASH_H
+
+#include "game/APropSwitch.h"
+
+class TUnk7F022F6C;
+
+// The quarter-back-smash switch (0x1A0 bytes): a switch that fires when a
+// player or an enemy of a certain type touches it, playing "wallslam" once.
+// Its code is in src/game/APropSwitchQuarterBackSmash.cpp.
+class APropSwitchQuarterBackSmash : public APropSwitch {
+    TDECLARE_CLASS();
+
+public:
+    APropSwitchQuarterBackSmash();
+    virtual ~APropSwitchQuarterBackSmash();
+
+    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void Unk7F084654(); // slot 35
+    virtual TBOOL Unk7F08469C() { return TFALSE; } // slot 48
+
+    // The helpers in this unit: the first recognises Jimmy (slot 24 is 0x87
+    // or 0x88), the second an enemy whose slot 24 is 0xC.
+    TBOOL Unk7F1580A4(TObject &a_rObject);
+    TBOOL Unk7F15814C(TObject &a_rObject);
+
+    TUnk7F022F6C *m_pUnk190; // 0x190: the named animation
+    TINT m_iUnk194;          // 0x194: already fired
+    TUINT8 m_aUnk198[0x8];   // 0x198..0x19F
+};
+
+#endif
