@@ -4,6 +4,7 @@
 #include "toshi/Defines.h"
 
 class TUnk7F0AEBDCNode;
+class ANTCharEntity;
 
 // The 0x10-byte target registry built by fn_7F1C2928 and used by the
 // behaviours' slot 40. Its own unit (game/Unk7F1C27E4.cpp) is still the
@@ -17,6 +18,7 @@ public:
     void Unk7F1C29DC() __asm__("fn_7F1C29DC");
     void Unk7F1C2C54(TINT a_iId) __asm__("fn_7F1C2C54");
     void Unk7F1C2D34(TINT a_iId) __asm__("fn_7F1C2D34");
+    TBOOL Unk7F1C2A14(ANTCharEntity *a_pEntity) __asm__("fn_7F1C2A14");
 
     TUINT8 m_aUnk00[0x10]; // 0x00..0x0F
 };

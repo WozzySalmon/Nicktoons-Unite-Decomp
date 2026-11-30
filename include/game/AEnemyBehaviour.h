@@ -25,6 +25,8 @@ public:
     virtual TBOOL Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2) __asm__("fn_7F0C21E8"); // slot 25
     virtual TINT Unk7F1B833C(ANTCharEntity *a_pEntity) __asm__("fn_7F0C1200"); // slot 27
     virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F0C206C"); // slot 33
+    // fn_7F0C1308 finds the character in the owner's list with this id.
+    void *Unk7F0C1308(TINT a_iId) __asm__("fn_7F0C1308");
     virtual void Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk) __asm__("fn_7F0C1A28"); // slot 35
     virtual TBOOL Unk7F1B9CA0() __asm__("fn_7F0C13EC"); // slot 39
     virtual void Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget) __asm__("fn_7F0C3618"); // slot 40

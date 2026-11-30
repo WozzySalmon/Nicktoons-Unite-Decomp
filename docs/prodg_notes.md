@@ -9311,3 +9311,20 @@ Things worth keeping:
 - The 16 weapon names are one local `s_aPhaseShiftNames` table; a
   `TSTRIPPED` member returning `""` supplies the four zero bytes after
   `"bad_alloc"`.
+- `game/ADoomsdayTrooperBehaviour.cpp` (was `game/Unk7F0D1874.cpp`) has its real
+  source but stays NonMatching: 13 of its 22 functions verify. The remaining
+  differences are the schedule-choice if-chain (slot 14), slot 63's store
+  order, slot 65's missing argument in main's declaration, slot 40's redundant
+  null test, slot 41's iterator register layout and slot 33's duplicate case
+  bodies.
+  - The class is a 0x130-byte AEnemyBehaviour with one new word, the last
+    chosen attack id at 0x120. Slot 14 picks a DoomsdayTrooper schedule, slot 41
+    picks the nearest character in the list at 0x24, slot 33 maps task ids onto
+    animation states, and slot 63 times the stun. The task registry is main's
+    `TUnk7F1C2928` at `g_oUnk801283F8`; `m_pUnkC4` is main's
+    `TUnk7F0AEBDCNode *`, so its `m_pUnk08` and `m_fUnk0C` are used directly.
+  - `<new>` is included for placement new. With main's slot-40 argument the
+    `.rodata` range can start at the block's `bad_alloc` (0x80061B60) and end at
+    the next one (0x80061E30), and both link checks pass.
+  - The owner of the enemy component is the ANTCharEntity base 0x10 into
+    AEnemy; that documented adjustment is the only byte cast in the source.

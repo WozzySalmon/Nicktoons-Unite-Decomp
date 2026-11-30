@@ -13,7 +13,7 @@ public:
     void *m_pNext; // 0x0
     void *m_pPrev; // 0x4
     ANTCharEntity *m_pUnk08; // 0x8
-    TFLOAT m_fUnk0C;         // 0xC
+    TFLOAT m_fUnk0C;         // 0xC: ADoomsdayTrooperBehaviour's slot 14 reads this
 };
 
 // The doubly linked player list at 0x24 of an AI behaviour. Its IsEmpty

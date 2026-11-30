@@ -1,0 +1,47 @@
+#ifndef GAME_ADOOMSDAYTROOPERBEHAVIOUR_H
+#define GAME_ADOOMSDAYTROOPERBEHAVIOUR_H
+
+#include "game/ADoomsdayTrooper.h"
+#include "game/ADoomsdayTrooperSchedule.h"
+#include "game/AEnemyBehaviour.h"
+#include "game/ANTWorldEntity.h"
+#include "game/ARandom.h"
+#include "game/TUnk7F0AEBDCNode.h"
+#include "game/TUnk8019599C.h"
+#include "game/TUnk7F1C27E4.h"
+#include "game/TUnk7F1C2928.h"
+#include "toshi/T2DList.h"
+
+extern TUnk7F1C2928 g_oUnk801283F8;
+
+class ADoomsdayTrooperBehaviour : public AEnemyBehaviour {
+    TDECLARE_CLASS();
+
+public:
+    ADoomsdayTrooperBehaviour();
+    virtual ~ADoomsdayTrooperBehaviour();
+
+    virtual void Unk7F1B7760(); // slot 14
+    virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk); // slot 12
+    virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2); // slot 33
+    virtual TBOOL Unk7F1B9CA0(); // slot 39
+    virtual void Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget); // slot 40
+    virtual TUnk7F0AEBDCNode *Unk7F1B9C6C(); // slot 41
+    virtual TBOOL Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
+    virtual void Unk7F0C1E2C(); // slot 63
+    virtual void Unk7F0C3610(); // slot 65
+    virtual void Unk7F0C1E6C(); // slot 66
+    virtual TFLOAT Unk7F1B9C14(); // slot 29: inline, emitted after the static initialiser
+
+    TINT Unk7F0D20E8(TFLOAT a_fUnk);
+
+    TINT m_iUnk120;                 // 0x120: the last chosen attack id
+    TUINT8 m_aUnk124[0x130 - 0x124]; // 0x124..0x12F
+};
+
+inline TFLOAT ADoomsdayTrooperBehaviour::Unk7F1B9C14()
+{
+    return TUnk8019599C::ms_pSingleton->m_pUnk40->m_fUnk00;
+}
+
+#endif

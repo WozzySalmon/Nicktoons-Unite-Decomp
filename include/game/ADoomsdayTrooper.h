@@ -51,9 +51,13 @@ public:
     // ADoomsdayTrooperSchedule reads the current-task value here.
     void Unk7F0D0260(TINT a_iUnk) __asm__("fn_7F0D0260");
     TBOOL Unk7F0D0ADC() __asm__("fn_7F0D0ADC");
+    TINT Unk7F0D0C68() __asm__("fn_7F0D0C68");
     TINT Unk7F0D0C60() __asm__("fn_7F0D0C60");
 
-    TUINT8 m_aUnk400[0x610 - 0x400]; // 0x400..0x60F
+    TUINT8 m_aUnk400[0x43C - 0x400]; // 0x400..0x43B
+    TFLOAT m_fUnk43C;               // 0x43C: the behaviour's timed stun value
+    TINT m_iUnk440;                 // 0x440: its counter (owner pointer +0x430)
+    TUINT8 m_aUnk444[0x610 - 0x444]; // 0x444..0x60F
 
 };
 
