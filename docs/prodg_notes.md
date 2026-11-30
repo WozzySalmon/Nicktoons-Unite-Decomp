@@ -10232,3 +10232,59 @@ GetClass, CreateTObject, CreateTObjectInPlace, InitialiseClass, DeinitialiseClas
   all its #undef lines are gone. Slot 3 is now one no-argument virtual
   function with main's fn_ label; its body reads an uninitialised f1, so
   fn_7F1EDCD8 differs by 100 lines, as expected from the asm. OK still passes.
+- `game/ASkinShaderHAL.cpp` (was `game/Unk7F0489D4.cpp`) has its real source
+  but stays NonMatching: 37 of 47 functions verify, 7 differ (StartFlush,
+  SetBlendMode, PreRender, the mesh's Render, the shader's Render, the 0xC
+  helper and fn_7F049A14). The three classes are OpenBarnyard's HAL skin
+  shader/material/mesh (five order tables at 0x34; the material's order table
+  is at 0x58 and its word at 0x5C is left unset). The shader's Create creates
+  all five tables with priorities -400, 1000, 1010, -390 and 2500.
+- Main now gives the `"bad_alloc"` block at 0x8004CBE0 to
+  `game/ASpriteShader.cpp`, so this NonMatching unit has no rodata range of
+  its own (the overlapping range was removed from splits.txt; link_unit.py
+  cannot remove a range). The HAL vtables at 0x8004C9F8/CA48/CAA0 and the
+  class names after them are in the preceding part of rodata. The float
+  labels there have to be declared as unsized `TCHAR` arrays with address
+  labels and read through a `TFLOAT *`: an `extern TFLOAT` is addressed with
+  sda21 by ProDG instead of lis/lfs. The identity matrix comes from
+  `TMatrix44::IDENTITY` (main renamed lbl_8012EE10).
+- `TMaterial::PreRender` (shared header) has no argument, but the original's
+  slot reads its render packet from r4. I did not bind a second declaration
+  to the same vtable label, so PreRender and the two large Render functions
+  do not match. PreRender's body now reads the material's own
+  `m_pTextures[0..2]` and `m_Flags/m_iUnk60/m_iUnk5C/m_eBlendMode`, not a
+  cast of the material to TRenderPacket. `Unk7F04A264` uses `m_pTextures[3]`
+  and `m_Flags` the same way; its argument is a `TTexture *` whose 0xC list
+  and 0x10 count are named fields in main's `TTexture.h` (the 0x18-byte list
+  entry is `TUnk7F049A14`). The shader's Render uses `TRenderPacket` fields
+  (`m_oModelViewMatrix`, `m_pBones`, a `GXColor` union at 0x7C) and typed
+  sub-mesh/bone objects in `include/game/TUnk7F049C5C.h`; the matrices at
+  lbl_800E9260/lbl_800EC230 are extern arrays of `TUnk30`, not byte-offset
+  casts. The helper classes that duplicated shared classes were deleted
+  (`include/game/ASkinShaderHALData.h` is gone). This unit's constants are
+  literals; only the pooled string lbl_8004C9C4 is an extern label, once.
+  `TRenderPacket.h`'s 0xAC pad is now named `m_aUnkAC` (0xAE is `m_aUnkAE`).
+  The byte at 0x7C has its real type `TUINT8`: both this unit's and
+  AWorldShaderHAL's assembler use `stb`/`lbz` there, so the union with
+  `GXColor` was removed. The skin mesh's Render now assigns the packet's
+  typed `m_uiUnk50`, `m_oUnk58`, `m_auiUnk64` and `m_fUnk*` fields instead
+  of writing through an int pointer; the ambient colour is read through
+  `TVector4` fields. The shader's Render copies `GXColor` fields into the
+  `TUnk30` members, calls the stream pointers as `const void *` fields, and
+  `fn_7F049A14` is now the constructor of `TUnk7F049A14Entry`; it is declared
+  without an `__asm__` label and renamed in `symbols.txt`/`link.json` to the
+  compiled name `__17TUnk7F049A14Entry`. The loop constructs each entry in
+  place with placement new. The unused `static Unk7F049A14` declaration in
+  `ASkinMaterialHAL.h` was deleted. The shader's singleton pointer is declared
+  with the original `.sdata` label `lbl_801957B0` (the linker resolves it to
+  the same sda21 offset as `_t10TSingleton1Z11ASkinShader.ms_pSingleton`),
+  so the SetBlendMode body needs no cast and no mangled asm label. `ASkinMaterial`'s 0x50/0x54 fields are
+  typed as pointers but keep their `m_iUnk50`/`m_iUnk54` names: renaming
+  them would require editing `src/game/ASkinShader.cpp` (another unit's
+  source), which this unit may not do.
+- Main's `TOrderTable` calls `Unk7F2B2E24()` / `Unk7F2B2E44(2)` explicitly
+  in ASysShaderHAL's constructor and destructor. This unit does the same;
+  fn_7F2B2E44 keeps its address name so that unit still links. Main later
+  made `DeregisterMaterial` a non-static member (the table is r3), so the
+  extra member declaration I had added to `TOrderTable.h` was removed and
+  this unit now calls main's declaration.

@@ -3,6 +3,9 @@
 
 #include "toshi/TMaterial.h"
 
+class ASkinMeshHAL;
+class TUnk7F049C5CTex;
+
 // The skin material (0x58 bytes): as AFXMaterial
 // (include/game/AFXMaterial.h), with one more word. The new functions keep
 // their addresses' names (the names are OpenBarnyard's). Both Create
@@ -27,8 +30,8 @@ public:
 
     BLENDMODE m_eBlendMode; // 0x48
     TINT m_iUnk4C;          // 0x4C
-    TINT m_iUnk50;          // 0x50
-    TINT m_iUnk54;          // 0x54
+    TUnk7F049C5CTex *m_pUnk50; // 0x50: the skin data
+    ASkinMeshHAL *m_pUnk54;    // 0x54: the mesh
 };
 
 inline TBOOL ASkinMaterial::Create(BLENDMODE a_eBlendMode)

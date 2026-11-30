@@ -1,0 +1,512 @@
+// Unit 0x7F0489D4-0x7F04A5A8 (was game/Unk7F0489D4.cpp): the GameCube
+// skin shader, material and mesh (include/game/ASkinShaderHAL.h,
+// ASkinMaterialHAL.h and ASkinMeshHAL.h).
+
+#include <new>
+#include "dolphin/gx.h"
+#include "game/AApplication.h"
+#include "toshi/TTexture.h"
+#include "toshi/TRenderPacket.h"
+#include "game/ASkinShaderHAL.h"
+#include "game/ASkinMaterialHAL.h"
+#include "game/ASkinMeshHAL.h"
+#include "toshi/TRenderInterface.h"
+#include "toshi/TRenderContext.h"
+
+extern TUnk30 s_aSkinMatrices[] __asm__("lbl_800E9260");
+extern TUnk30 s_aSkinEndMatrices[] __asm__("lbl_800EC230");
+
+TMatrix44 s_oSkinMatrix = TMatrix44::IDENTITY;
+static const TFLOAT s_fLerp = 0.74f;
+
+TDEFINE_CLASS(ASkinShaderHAL, ASkinShader, 0x10000, 16);
+TDEFINE_CLASS(ASkinMaterialHAL, ASkinMaterial, 0x10000, 4);
+TDEFINE_CLASS(ASkinMeshHAL, ASkinMesh, 0x10000, 4);
+
+ASkinShaderHAL::ASkinShaderHAL()
+{
+    m_oTable0.Unk7F2B2E24();
+    m_oTable1.Unk7F2B2E24();
+    m_oTable2.Unk7F2B2E24();
+    m_oTable3.Unk7F2B2E24();
+    m_oTable4.Unk7F2B2E24();
+}
+
+ASkinShaderHAL::~ASkinShaderHAL()
+{
+    m_oTable4.Unk7F2B2E44(2);
+    m_oTable3.Unk7F2B2E44(2);
+    m_oTable2.Unk7F2B2E44(2);
+    m_oTable1.Unk7F2B2E44(2);
+    m_oTable0.Unk7F2B2E44(2);
+}
+
+void ASkinShaderHAL::OnDestroy()
+{
+    TShader::OnDestroy();
+}
+
+TBOOL ASkinShaderHAL::Create()
+{
+    TOrderTable *pTables = &m_oTable0;
+    pTables[0].Create(this, -400);
+    pTables[1].Create(this, 1000);
+    pTables[2].Create(this, 1010);
+    pTables[3].Create(this, -390);
+    pTables[4].Create(this, 2500);
+    m_iUnk98 = 0;
+    Validate();
+    TShader::Create();
+    m_pUnk9C = CreateMaterial("no_mat");
+    m_pUnk9C->Create(ASkinMaterialHAL::BLENDMODE_DEFAULT);
+    return TTRUE;
+}
+
+ASkinMaterial *ASkinShaderHAL::CreateMaterial(const TCHAR *a_szName)
+{
+    ASkinMaterialHAL *pMaterial = new ASkinMaterialHAL();
+    pMaterial->m_pShader = this;
+    return pMaterial;
+}
+
+ASkinMesh *ASkinShaderHAL::CreateMesh(const TCHAR *a_szName)
+{
+    ASkinMeshHAL *pMesh = new ASkinMeshHAL();
+    pMesh->m_pOwnerShader = this;
+    return pMesh;
+}
+
+void ASkinShaderHAL::Flush()
+{
+    TRenderInterface::GetSingleton()->GetCurrentContext();
+    Unk8003E07C(1, 3, 1);
+    Unk8003DFD0(1, 4, 5, 0xF);
+    (&m_oTable0)[0].Render();
+    (&m_oTable0)[3].Render();
+    (&m_oTable0)[1].Render();
+    Unk8003E0B0(1);
+}
+
+void ASkinShaderHAL::StartFlush()
+{
+    Unk8003E1E4(1, 0);
+    Unk8003E07C(1, 3, 1);
+    Unk8003DFD0(1, 4, 5, 0xF);
+
+    TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
+    TVector4 oFog = pContext->m_FogColor;
+
+    GXColor colour;
+    colour.r = (TUINT8)(TINT)(oFog.x * 255.0f);
+    colour.g = (TUINT8)(TINT)(oFog.z * 255.0f);
+    colour.b = (TUINT8)(TINT)(oFog.y * 255.0f);
+    colour.a = 0xFF;
+    Unk8003DC98(2, pContext->m_fFogDistanceStart, pContext->m_fFogDistanceEnd,
+                1.0f, TUnk7F055728::ms_pSingleton->m_fUnk14, colour);
+    Unk8003DEAC(0, 0, 0);
+}
+
+void ASkinShaderHAL::EndFlush()
+{
+    GXColor oColour = { 0, 0, 0, 0 };
+    Unk8003DC98(0, 0.0f, 1.0f, 0.1f, 1.0f, oColour);
+    Unk8003DAD4(0, 0, 0, 4);
+    Unk8003DAD4(1, 1, 1, 4);
+    Unk8003DAD4(2, 2, 2, 4);
+    Unk8003E024(1);
+    Unk8003E07C(1, 3, 1);
+    Unk8003E0B0(1);
+}
+
+ASkinMaterialHAL::ASkinMaterialHAL()
+    : m_pOrderTable(TNULL), m_iUnk60(0)
+{
+}
+
+void ASkinMaterialHAL::OnDestroy()
+{
+    SetOrderTable(TNULL, 0);
+    TMaterial::OnDestroy();
+}
+
+void ASkinMaterialHAL::SetOrderTable(TOrderTable *a_pOrderTable, TINT)
+{
+    TOrderTable *pOld = m_pOrderTable;
+    if (a_pOrderTable != pOld) {
+        if (pOld)
+            pOld->DeregisterMaterial(m_pRegMaterial);
+        if (a_pOrderTable)
+            a_pOrderTable->RegisterMaterial(this);
+        m_pOrderTable = a_pOrderTable;
+    }
+}
+
+void ASkinMaterialHAL::SetBlendMode(BLENDMODE a_eBlendMode)
+{
+    if (m_eBlendMode == 2)
+        return;
+
+    switch (a_eBlendMode) {
+    case 0:
+        SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable0, 0);
+        break;
+    case 2:
+        SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable4, 0);
+        break;
+    case 3:
+        SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable2, 0);
+        break;
+    case 9:
+        SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable3, 0);
+        break;
+    case 1:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+        SetOrderTable(&static_cast<ASkinShaderHAL *>(ASkinShader::ms_pSingleton)->m_oTable1, 0);
+        break;
+    }
+    ASkinMaterial::SetBlendMode(a_eBlendMode);
+}
+
+TBOOL ASkinMaterialHAL::Create(BLENDMODE a_eBlendMode)
+{
+    SetBlendMode(a_eBlendMode);
+    return ASkinMaterial::Create(a_eBlendMode);
+}
+
+void ASkinMaterialHAL::PreRender()
+{
+    TTexture *pLight0 = m_pTextures[1];
+    TTexture *pLight1 = m_pTextures[2];
+    TTexture *pTexture = m_pTextures[0];
+    TINT iHasLighting = 0, iNumLights = 1, iHasTex0 = 0;
+
+    Unk8003A2EC();
+    Unk80039F8C();
+
+    if (m_iUnk60 != 0) {
+        if (pLight0 != TNULL) {
+            pLight0->Unk7F2B459C(0, 0);
+            iHasLighting = 1;
+            iHasTex0 = 1;
+            pLight0->Unk7F2B4AC8(1, 3);
+            iNumLights = 2;
+        }
+        if (pLight1 != TNULL) {
+            pLight1->Unk7F2B459C(0, 0);
+            if (pLight1->Unk7F2B4AC8(2, 3) == TFALSE)
+                pLight1->Unk7F2B4AC8(1, 3);
+            iHasLighting = 1;
+            iNumLights++;
+        }
+    }
+
+    if (pTexture != TNULL) {
+        Unk8003DC70(1);
+        Unk8003DAD4(0, 0, 0, 4);
+        Unk8003D640(0, 0);
+        pTexture->Unk7F2B4AC8(0, 0);
+        if (pTexture->Unk7F2B4AC8(0, 0) == TFALSE) {
+            Unk8003A21C(2);
+            Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);
+            Unk80039F9C(1, 0xA, 0x13, 0x3C, 0, 0x7D);
+            Unk8003DC70(iNumLights);
+            Unk8003D640(0, 3);
+            Unk8003D640(1, 3);
+            Unk8003D640(2, 3);
+            Unk8003DAD4(0, 0, 0, 0xFF);
+            Unk8003DAD4(1, 1, 1, 0xFF);
+            Unk8003DAD4(2, 1, 2, 0xFF);
+        } else {
+            Unk8003A21C(1);
+            Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);
+        }
+    }
+
+    if (iHasLighting != 0) {
+        Unk8003D6CC(0, 0xF, 0xF, 0xF, 8);
+        Unk8003D754(0, 0, 0, 0, 1, 0);
+        Unk8003D710(0, 7, 7, 7, 1);
+        Unk8003D7BC(0, 0, 0, 0, 1, 0);
+        if (iHasTex0 != 0) {
+            Unk8003D6CC(1, 0xF, 8, 0xC, 0);
+            Unk8003D754(1, 1, 0, 0, 1, 0);
+            Unk8003D710(1, 7, 7, 7, 1);
+            Unk8003D6CC(2, 0xF, 8, 0xC, 0);
+            Unk8003D754(2, 0, 0, 0, 1, 0);
+            Unk8003D710(2, 7, 7, 7, 1);
+            Unk8003D7BC(2, 0, 0, 0, 1, 0);
+        } else {
+            Unk8003D6CC(1, 0xF, 8, 0xC, 0);
+            Unk8003D754(1, 0, 0, 0, 1, 0);
+            Unk8003D710(1, 7, 7, 7, 6);
+            Unk8003D7BC(1, 0, 0, 0, 1, 0);
+        }
+    }
+    Unk8003BE80(1);
+    if (iHasLighting != 0) {
+        Unk8003BEBC(0, 1, 0, 0, 3, 2, 2);
+        Unk8003BEBC(2, 0, 0, 0, 2, 2, 2);
+        Unk8003BEBC(1, 0, 0, 0, 0, 2, 2);
+        Unk8003BEBC(3, 0, 0, 0, 0, 2, 2);
+    } else {
+        Unk8003BEBC(0, 1, 0, 0, 4, 2, 2);
+        Unk8003BEBC(2, 0, 0, 0, 2, 2, 2);
+    }
+    Unk8003AD0C(1);
+    Unk8003E024(1);
+    Unk8003DA04(6, 0x80, 1, 0, 0);
+    Unk8003DFD0(1, 4, 5, 0xF);
+
+    switch (m_eBlendMode) {
+    case 0:
+        Unk8003E0B0(1);
+        if (pLight0 != TNULL && pLight0->m_iUnk70 == 2)
+            Unk8003E0B0(0);
+        else
+            Unk8003E0B0(1);
+        break;
+    case 1:
+        Unk8003E0B0(0);
+        Unk8003E07C(1, 3, 0);
+        break;
+    case 2:
+    case 3:
+        Unk8003E0B0(0);
+        Unk8003DA04(6, 1, 1, 0, 0);
+        Unk8003E07C(1, 3, 1);
+        Unk8003AD0C(0);
+        Unk8003DFD0(1, 4, 5, 0xF);
+        break;
+    case 4:
+        Unk8003E0B0(0);
+        Unk8003DA04(6, 1, 1, 0, 0);
+        Unk8003E07C(1, 3, 1);
+        Unk8003AD0C(0);
+        Unk8003DFD0(1, 4, 5, 0xF);
+        Unk8003D710(0, 7, 4, 1, 7);
+        Unk8003D7BC(0, 0, 0, 0, 1, 0);
+        break;
+    case 5:
+    case 7:
+        Unk8003E0B0(0);
+        Unk8003DA04(6, 1, 1, 0, 0);
+        break;
+    case 6:
+    case 8:
+        Unk8003E0B0(0);
+        Unk8003DA04(6, 1, 1, 0, 0);
+        Unk8003E07C(1, 3, 0);
+        break;
+    case 9:
+        Unk8003E0B0(0);
+        Unk8003AD0C(1);
+        Unk8003DA04(6, 0x80, 1, 0, 0);
+        Unk8003E07C(1, 3, 1);
+        Unk8003DFD0(0, 4, 5, 0xF);
+        Unk8003E024(0);
+        break;
+    }
+    if (m_iUnk5C == 3)
+        Unk8003AD0C(1);
+}
+
+void ASkinMaterialHAL::PostRender()
+{
+    Unk8003E07C(1, 3, 1);
+    Unk8003DFD0(1, 4, 5, 0xF);
+    Unk8003DA04(6, 0xA, 1, 0, 0);
+    Unk8003E024(1);
+}
+
+TUnk7F049A14Entry::TUnk7F049A14Entry()
+{
+    TINT i = 0, j = 0;
+
+    if (m_aUnk0C[0] != 0xFF) {
+        do {
+            TUINT8 idx = m_aUnk0C[i++];
+            Unk8003E4B8(&s_aSkinMatrices[idx], j);
+            Unk8003E508(&s_aSkinEndMatrices[idx], j);
+            j += 3;
+        } while (i <= 9 && m_aUnk0C[i] != 0xFF);
+    }
+    Unk8003E2D0((TINT)(TUINT)m_pUnk00, (TINT)m_uiUnk04);
+}
+
+ASkinMeshHAL::ASkinMeshHAL()
+    : m_iUnk20(0)
+{
+}
+
+TBOOL ASkinMeshHAL::Render()
+{
+    TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
+    TRenderContext *pContext = pRenderer->GetCurrentContext();
+    if (!(0.2f < pContext->m_fUnk3B0))
+        return TTRUE;
+
+    TRegMaterial *pReg = (TRegMaterial *)m_pMaterial->m_pRegMaterial;
+    TRenderPacket *pPacket = pReg->AddRenderPacket(this);
+    pPacket->SetModelViewMatrix(pContext->m_oModelViewMatrix);
+
+    pPacket->m_uiUnk50 = (TUINT32)pContext->m_pCurrentSkeletonInstance;
+    pPacket->m_oUnk58.Set(pContext->m_AmbientColor.x, pContext->m_AmbientColor.y, pContext->m_AmbientColor.z);
+    pPacket->m_auiUnk64[0] = pRenderer->m_auiUnkE0[0];
+    pPacket->m_auiUnk64[1] = pRenderer->m_auiUnkE0[1];
+    pPacket->m_auiUnk64[2] = pRenderer->m_auiUnkE0[2];
+    pPacket->m_auiUnk7C = (TUINT8)(TINT)(pContext->m_fUnk3B0 * 255.0f);
+
+    s_oSkinMatrix = pContext->m_oWorldViewMatrix;
+    return TTRUE;
+}
+
+void ASkinMeshHAL::OnDestroy()
+{
+    ASkinMesh::OnDestroy();
+}
+
+void ASkinShaderHAL::Render(void *a_pRenderPacket)
+{
+    TRenderPacket *pOriginal = (TRenderPacket *)a_pRenderPacket;
+    ASkinMaterialHAL *pMaterial = static_cast<ASkinMaterialHAL *>(pOriginal->m_pUnk54);
+    ASkinMeshHAL *pMesh = pOriginal->m_pSkinMesh;
+    TUnk7F049C5CTex *pSkin = pOriginal->m_pSkin;
+    TRegMaterial *pReg = (TRegMaterial *)pMaterial->m_pRegMaterial;
+    TRenderPacket *pPacket = pReg->AddRenderPacket(pMesh);
+    pPacket->SetModelViewMatrix(TRenderInterface::GetSingleton()->GetCurrentContext()->m_oModelViewMatrix);
+
+    Unk8003A2EC();
+    Unk80039F8C();
+
+    if (pMaterial->m_iUnk60 == 0) {
+        if (pMaterial->m_Flags & 8)
+            Unk8003E1E4(1, pPacket->m_auiUnk7C);
+        else
+            Unk8003E1E4(1, 0);
+    }
+
+    GXColor oColour;
+    oColour.r = pPacket->m_auiUnk7C;
+    oColour.g = 0xFF;
+    oColour.b = 0xFF;
+    oColour.a = 0;
+    Unk8003D824(1, &oColour);
+
+    GXColor oBlend;
+    oBlend.r = (TUINT8)(TINT)(pPacket->m_oUnk58.x * 255.0f);
+    oBlend.g = (TUINT8)(TINT)(pPacket->m_oUnk58.y * 255.0f);
+    oBlend.b = (TUINT8)(TINT)(pPacket->m_oUnk58.z * 255.0f);
+
+    TFLOAT oOther[3];
+    oOther[0] = 0.47f;
+    oOther[1] = 0.74f;
+    oOther[2] = 0.47f;
+
+    TVector4 vDir;
+    TMatrix44::Unk7F2935F4(vDir, s_oSkinMatrix, pSkin, &s_fLerp,
+                           &oBlend, oBlend.r, oOther, oBlend.g);
+    vDir.x *= 1000000.0f;
+    vDir.y = -vDir.y * 1000000.0f;
+    vDir.z = -vDir.z * 1000000.0f;
+
+    if (pMaterial->m_iUnk60 != 0) {
+        TINT32 c0 = (TINT32)0x00FF0000, c1 = (TINT32)0xFF000000, o1Colour;
+        Unk8003BC28(&oColour, &c0);
+        Unk8003BC28(&o1Colour, &c1);
+        Unk8003BC18(&o1Colour, vDir.x, vDir.y, vDir.z);
+        Unk8003BC18(&oColour, 0.0f, 0.0f, 1000000.0f);
+        Unk8003BC34(&oColour, 1);
+        Unk8003BC34(&o1Colour, 2);
+        TINT32 cAlpha = 0xFF000000 | (TINT32)oColour.r;
+        Unk8003BCB0(0, &oColour);
+        Unk8003BCB0(2, &oColour);
+        Unk8003BCB0(1, &cAlpha);
+        Unk8003BCB0(3, &oColour);
+    } else {
+        Unk8003BC28(&oColour, &oColour);
+        Unk8003BC18(&oColour, vDir.x, vDir.y, vDir.z);
+        Unk8003BC34(&oColour, 4);
+        Unk8003BCB0(0, &oColour);
+        Unk8003BCB0(2, &oColour);
+        Unk8003BCB0(1, &oColour);
+        Unk8003BCB0(3, &oColour);
+    }
+
+    Unk8003BD98(4, &oColour);
+    Unk8003BD98(5, &oColour);
+    Unk8003D824(1, &oColour);
+    Unk8003972C();
+
+    TUnk7F049C5CTex *pTex = pSkin->m_pUnk20;
+    Unk80038EA4(0, 1);
+    Unk80038EA4(9, pTex->m_bUnk1D);
+    Unk80038EA4(0xA, pTex->m_bUnk1E);
+    Unk80038EA4(0xD, pTex->m_bUnk1F);
+    Unk80039764(0, 9, 1, 3, pTex->m_bUnk1C);
+    Unk80039764(0, 0xA, 0, 1, 6);
+    Unk80039764(0, 0xD, 1, 3, 8);
+    Unk80039F48(9, pTex->m_iUnk00, 6);
+    Unk80039F48(0xA, pTex->m_iUnk04, 3);
+    Unk80039F48(0xD, pTex->m_iUnk08, 4);
+
+    TUnk7F049C5CTable *pTable = pTex->m_pTable;
+    TINT iNum = pTable->m_iCount;
+    TUnk7F049C5CEntry *pEntries = pTable->m_pEntries;
+    for (TINT i = 0; i < iNum; i++) {
+        TUnk7F049C5CEntry *pEntry = &pEntries[i];
+        TMatrix44 oMatrix;
+        if (pEntry->m_auiBones[0] == 1) {
+            oMatrix.Multiply(pPacket->m_oModelViewMatrix,
+                             pPacket->m_pBones[pEntry->m_auiBones[1]].m_oTransform);
+        } else {
+            TMatrix44 oWeighted;
+            TMatrix44::Unk7F292D94(oWeighted, &pPacket->m_pBones[pEntry->m_auiBones[1]].m_oTransform,
+                                   pEntry->m_afWeights[0]);
+            for (TINT j = 1; j < pEntry->m_auiBones[0]; j++) {
+                TMatrix44 oTemp;
+                TMatrix44::Unk7F292D94(oTemp, &pPacket->m_pBones[pEntry->m_auiBones[1 + j]].m_oTransform,
+                                       pEntry->m_afWeights[1 + j]);
+                oWeighted.Unk7F292CC4(oWeighted, oTemp);
+            }
+            oMatrix.Multiply(pPacket->m_oModelViewMatrix, oWeighted);
+        }
+        Unk7F2BA4B0(&s_aSkinMatrices[i], &oMatrix);
+        Unk8001FA6C(&s_aSkinMatrices[i], &oColour);
+        TUnk30 &oOut = s_aSkinEndMatrices[i];
+        oOut.m_af[0] = (TFLOAT)oColour.r;
+        oOut.m_af[1] = (TFLOAT)oColour.g;
+        oOut.m_af[2] = (TFLOAT)oColour.b;
+        oOut.m_af[4] = (TFLOAT)oColour.a;
+    }
+
+    Unk80015744(s_aSkinMatrices, iNum * 0x30);
+    Unk80015744(s_aSkinEndMatrices, iNum * 0x30);
+    for (TINT i = 0; i < pTex->m_iUnk10; i++)
+        new (&pTex->m_pUnk0C[i]) TUnk7F049A14Entry;
+}
+
+TBOOL ASkinMaterialHAL::Unk7F04A264(TTexture *a_pTexture)
+{
+    OnDestroy();
+    m_pTextures[3] = a_pTexture;
+
+    TINT i = 0;
+    while (i < a_pTexture->m_iUnk10) {
+        TUnk7F049A14Entry *pEntry = &a_pTexture->m_pUnk0C[i];
+        i++;
+        Unk80015714(pEntry->m_pUnk00, pEntry->m_uiUnk04);
+    }
+    m_Flags |= 1;
+    return TTRUE;
+}
+
+inline TINT ASkinShaderHAL::AddLight(const TVector3 &, TFLOAT) { return -1; }
+inline void ASkinShaderHAL::SetLight(TINT, const TVector3 &, TFLOAT) {}
+inline void ASkinShaderHAL::RemoveLight(TINT) {}
+inline void ASkinShaderHAL::Unk24() {}
+inline TFLOAT ASkinShaderHAL::Unk25() { return 0.0f; }
+

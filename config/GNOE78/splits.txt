@@ -379,10 +379,11 @@ game/ASkinShader.cpp:
 	.ctors      start:0x7F3149F4 end:0x7F3149F8
 	.dtors      start:0x7F3152E4 end:0x7F3152E8
 
-game/Unk7F0489D4.cpp:
+game/ASkinShaderHAL.cpp:
 	.vmtext     start:0x7F0489D4 end:0x7F04A5A8
 	.ctors      start:0x7F3149F8 end:0x7F3149FC
 	.dtors      start:0x7F3152E8 end:0x7F3152EC
+	.bss        start:0x800E9190 end:0x800E9260
 
 game/ASpriteShader.cpp:
 	.vmtext     start:0x7F04A5A8 end:0x7F04BF88

@@ -75,6 +75,13 @@ public:
     void PushQuaternion(const TQuaternion &a_rcQuat, const TMatrix44 &a_rcParent, const TVector3 &a_rcTranslation)
         __asm__("fn_7F293B98");
 
+    // The skin shader's matrix helpers (their code is in this class's unit).
+    void Unk7F292CC4(TMatrix44 &a_rOut, const TMatrix44 &a_rcOther) __asm__("fn_7F292CC4");
+    static void Unk7F292D94(TMatrix44 &a_rOut, const void *a_pData, TFLOAT a_fScale) __asm__("fn_7F292D94");
+    static void Unk7F2935F4(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const void *a_pData,
+                            const TFLOAT *a_pScale, const void *a_pColour, TINT a_iUnk0,
+                            const void *a_pOther, TINT a_iUnk1) __asm__("fn_7F2935F4");
+
     // A row as a vector (OpenBarnyard's).
     TVector4 &AsBasisVector4(BASISVECTOR a_iIndex) { return *(TVector4 *)((TUINT8 *)this + a_iIndex * 0x10); }
     const TVector4 &AsBasisVector4(BASISVECTOR a_iIndex) const

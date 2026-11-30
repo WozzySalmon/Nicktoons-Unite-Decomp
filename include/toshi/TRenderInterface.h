@@ -120,7 +120,9 @@ public:
     TUINT32 m_uiUnk0C;       // 0xC
     TUINT32 m_uiUnk10;       // 0x10
     TUINT32 m_uiUnk14;       // 0x14
-    TUINT8 m_aUnk18[0xC8];   // 0x18..0xE0
+    TUINT8 m_aUnk18[0x88];   // 0x18..0xA0
+    TUINT32 m_auiUnkA0[3];    // 0xA0: copied into skin render packets
+    TUINT8 m_aUnkAC[0x34];    // 0xAC..0xE0
     TUINT32 m_auiUnkE0[3];    // 0xE0: copied into world render packets
     TUINT8 m_aUnkEC[0x74];    // 0xEC..0x160
     // The renderer's keyframe library manager is embedded here: TModel and
