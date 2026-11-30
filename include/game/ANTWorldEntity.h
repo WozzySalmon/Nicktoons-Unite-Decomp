@@ -176,6 +176,9 @@ public:
     virtual TVector4 Unk7F083A18() __asm__("fn_7F083A18"); // slot 70
     virtual void Unk7F083B04() __asm__("fn_7F083B04"); // slot 71
 
+    // Collision proximity test (fn_7F1B713C) on this entity's position.
+    TBOOL Unk7F1B713C(const TVector4 *a_pPosition) __asm__("fn_7F1B713C");
+
     // The first component of class T (TNULL if none). Inline: the
     // behaviours' slot 12 overrides (AJackFentonBehaviour's fn_7F0FA970)
     // and AAIBehaviour's fn_7F1B7760 walk the list the same way.

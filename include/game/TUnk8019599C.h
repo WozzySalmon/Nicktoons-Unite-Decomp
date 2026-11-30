@@ -44,7 +44,7 @@ public:
     TFLOAT m_fUnk8C;       // 0x8C: the glow model's velocity
     TFLOAT m_fUnk90;       // 0x90
     TFLOAT m_fUnk94;       // 0x94: AJellyFishSchedule's slot 17 reads it
-    TUINT8 m_aUnk98[0x4];  // 0x98..0x9B
+    TFLOAT m_fUnk98;       // 0x98: AProjectileDoodleBob's maximum turn angle
     TFLOAT m_fUnk9C;       // 0x9C: AGiantClamBehaviour's bearing limit
     TFLOAT m_fUnkA0;       // 0xA0: AGiantClamBehaviour's search cone
     TFLOAT m_fUnkA4;       // 0xA4
@@ -88,7 +88,14 @@ public:
     TFLOAT m_fUnk1C;       // 0x1C: AWeaponDoodleBob reads these three
     TFLOAT m_fUnk20;       // 0x20
     TFLOAT m_fUnk24;       // 0x24
-    TUINT8 m_aUnk28[0x24]; // 0x28..0x4B
+    TFLOAT m_fUnk28;       // 0x28: AProjectileDoodleBob's bounce timer
+    TFLOAT m_fUnk2C;       // 0x2C: its falling acceleration
+    TFLOAT m_fUnk30;       // 0x30: its forward impulse
+    TFLOAT m_fUnk34;       // 0x34: its random spread
+    TFLOAT m_fUnk38;       // 0x38: its maximum switch angle
+    TFLOAT m_fUnk3C;       // 0x3C: its switch search radius
+    TFLOAT m_fUnk40;       // 0x40: its bounce impulse
+    TUINT8 m_aUnk44[0x8];  // 0x44..0x4B
     TFLOAT m_fUnk4C;       // 0x4C: the bomb's pickup timer
     TUINT8 m_aUnk50[0x8];  // 0x50..0x57
     TFLOAT m_fUnk58;       // 0x58: the bomb's search radius

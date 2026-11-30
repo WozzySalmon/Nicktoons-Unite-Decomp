@@ -42,6 +42,22 @@ protected:
 template <class T>
 class T2DynamicVector : public T2GenericDynamicVector {
 public:
+    class Iterator {
+    public:
+        Iterator() {}
+        Iterator(TINT a_iIndex, T2DynamicVector *a_pVector)
+            : m_iIndex(a_iIndex), m_pVector(a_pVector)
+        {
+        }
+
+        T &Value() { return (*m_pVector)[m_iIndex]; }
+        T *Get() { return &(*m_pVector)[m_iIndex]; }
+        TINT Index() const { return m_iIndex; }
+
+        TINT m_iIndex;              // 0x0
+        T2DynamicVector *m_pVector; // 0x4
+    };
+
     T2DynamicVector(T2Allocator *a_pAllocator, TINT a_iInitialSize, TINT a_iGrowSize)
         : T2GenericDynamicVector(a_pAllocator, a_iInitialSize, a_iGrowSize, sizeof(T))
     {
@@ -61,6 +77,8 @@ public:
     void PushBack(const T &a_rItem);
     TINT Size() const;
     TBOOL IsEmpty() const;
+    Iterator Begin();
+    Iterator End();
 
     T &operator[](TINT a_iIndex) { return ((T *)m_poElements)[a_iIndex]; }
 };

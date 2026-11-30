@@ -2009,10 +2009,12 @@ game/AProjectileDebris.cpp:
 	.rodata     start:0x8008B0D0 end:0x8008B1E8
 	.bss        start:0x8012B7B0 end:0x8012B7E0
 
-game/Unk7F17BA28.cpp:
+game/AProjectileDoodleBob.cpp:
 	.vmtext     start:0x7F17BA28 end:0x7F17DB40
 	.ctors      start:0x7F314DF8 end:0x7F314DFC
 	.dtors      start:0x7F3156D8 end:0x7F3156DC
+	.rodata     start:0x8008B1E8 end:0x8008B348
+	.bss        start:0x8012B7E0 end:0x8012B810
 
 game/Unk7F17DB40.cpp:
 	.vmtext     start:0x7F17DB40 end:0x7F17F2C4
