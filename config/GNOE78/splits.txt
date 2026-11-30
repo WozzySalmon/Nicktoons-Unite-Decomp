@@ -121,7 +121,10 @@ game/ANTGameState.cpp:
 	.bss        start:0x800E88A4 end:0x800E88D4
 
 game/Unk7F012F1C.cpp:
-	.vmtext     start:0x7F012F1C end:0x7F014118
+	.vmtext     start:0x7F012F1C end:0x7F0136F8
+
+game/Unk7F0136F8.cpp:
+	.vmtext     start:0x7F0136F8 end:0x7F014118
 	.ctors      start:0x7F31495C end:0x7F314960
 	.dtors      start:0x7F315258 end:0x7F31525C
 
