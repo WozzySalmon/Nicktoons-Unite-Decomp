@@ -684,7 +684,7 @@ config.libs = [
             Object(NonMatching, "game/ANTEntityManager.cpp"),
             Object(NonMatching, "game/ASSeqState.cpp"),
             Object(NonMatching, "game/TGUIComponent.cpp"),
-            Object(NonMatching, "game/AGoddardISDBehaviour.cpp"),
+            Object(Matching, "game/AGoddardISDBehaviour.cpp"),
             Object(NonMatching, "game/AWeaponUpgradeInfoState.cpp"),
             Object(NonMatching, "game/AProjectileVlad.cpp"),
             Object(NonMatching, "game/AProjectileDoodleBob.cpp"),
