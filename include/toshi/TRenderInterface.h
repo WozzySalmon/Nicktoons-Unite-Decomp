@@ -9,6 +9,7 @@
 
 class TCameraObject;
 class TResource;
+class TUnk7F046A64;
 class TModel;
 class TPlane;
 
@@ -47,6 +48,8 @@ public:
     virtual ~TRenderInterface();
 
     TRenderContext *GetCurrentContext() __asm__("fn_7F2B1440");
+    // The root of the renderer's resource tree (renderer+0x13C).
+    TUnk7F046A64 *GetResourceRoot() __asm__("fn_7F2B0F04");
     // Takes the resource out of the renderer's tree and deletes it (the
     // name is OpenBarnyard's).
     void DestroyResource(TResource *a_pResource) __asm__("fn_7F2B1038");

@@ -20,6 +20,7 @@ class TObject;
 
 class TUnk801958E8 {
 public:
+    void Unk7F064710(TUnk7F068444 *a_pFilter) __asm__("fn_7F064710");
     TUINT8 m_aUnk00[0x20];  // 0x00..0x1F
     TUnk7F068444 *m_pUnk20; // 0x20: APickup2 passes it to Unk7F063110
 

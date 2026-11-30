@@ -1,0 +1,291 @@
+// Unit 0x7F045BDC-0x7F046C78: ATerrainInterface and ATerrainSection
+// (include/game/ATerrainInterface.h). ATerrainInterface is the terrain
+// manager singleton; ATerrainSection is the 0x2960-byte model node it keeps.
+#include <new>
+#include "toshi/TTextureFactory.h"
+#include "game/ATerrainInterface.h"
+#include "game/ASkinShader.h"
+#include "game/Unk7F28E5DC.h"
+#include "game/TUnk801958E8.h"
+#include "toshi/T2DList.h"
+#include "toshi/TRenderInterface.h"
+#include "toshi/TStringManager.h"
+
+static TBOOL Unk7F29C820() __asm__("fn_7F29C820");
+static void Unk7F064D1C() __asm__("fn_7F064D1C");
+static void Unk7F2AF7D0(TINT a_iUnk) __asm__("fn_7F2AF7D0");
+static void Unk7F05B9B0() __asm__("fn_7F05B9B0");
+
+extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
+
+
+
+TDEFINE_CLASS(ATerrainInterface, TResource, 0x10000, 4);
+inline ATerrainSection::ATerrainSection(TINT a_iMode)
+    : m_oUnkC(), m_oList28E4(), m_oFilter2900(static_cast<TObject *>(this), a_iMode)
+{
+}
+
+TDEFINE_CLASS(ATerrainSection, TObject, 0x10000, 16);
+
+// The callback registered on each model instance: it updates the skeleton,
+// picks the current render context's skeleton and refreshes its meshes.
+void Unk7F045D98(TUnk7F0674F8 *a_pEntity)
+{
+    static TINT s_iInitialised __asm__("lbl_801972F4");
+    static TVector4 s_oDefaultSkinColour __asm__("lbl_800E8F70");
+    TUnk7F2A2D4C *pSkeleton = a_pEntity->m_pSkeleton04;
+    pSkeleton->UpdateState();
+    TRenderInterface::GetSingleton()->GetCurrentContext()->m_pCurrentSkeletonInstance = pSkeleton;
+    TResource **pMeshes = a_pEntity->m_apMeshes18;
+    if (s_iInitialised == 0) {
+        s_iInitialised = 1;
+        s_oDefaultSkinColour.Set(1.0f, 1.0f, 1.0f, 1.0f);
+    }
+    ASkinShader::GetSingleton()->m_vUnk20 = s_oDefaultSkinColour;
+    for (TINT i = 0; i < a_pEntity->m_iMeshIndex14; i++)
+        pMeshes[i]->DestroyResource();
+}
+
+ATerrainInterface::ATerrainInterface()
+{
+    m_bUnk30 = Unk7F29C820();
+    m_llSections3C.m_oRoot.m_pNext = &m_llSections3C.m_oRoot;
+    m_llModels50.m_oRoot.m_pNext = &m_llModels50.m_oRoot;
+    m_bUnk58 = 0;
+    m_oAllocator34.m_pMemBlock = TNULL;
+    m_iUnk54 = 0;
+    Unk7F064D1C();
+}
+
+ATerrainInterface::~ATerrainInterface()
+{
+    Unk7F064D54();
+    m_llModels50.Clear();
+    m_llSections3C.Clear();
+}
+
+void ATerrainInterface::DestroyResource()
+{
+    TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
+    if (pRenderer->Unk06() == 1)
+        pRenderer->Unk07();
+    while (m_llSections3C.Begin() != m_llSections3C.End()) {
+        T2GenericSList::Node *pNode = m_llSections3C.PopFront();
+        ATerrainSection *pSection = static_cast<ATerrainSection *>(pNode);
+        TUnk7F067434 *pSet = pSection->m_pCollisionSet28E0;
+        if (pSection->m_oFilter2900.m_oNode.m_pNext != &pSection->m_oFilter2900.m_oNode) {
+            (&pSection->m_oFilter2900)->m_pList = TNULL;
+            pSection->m_oFilter2900.m_oNode.Remove();
+        }
+        if (pSet != TNULL)
+            pSet->Unk7F06745C(3);
+        pSection->m_pCollisionSet28E0 = TNULL;
+        pSection->Delete();
+    }
+    while (m_llModels50.Begin() != m_llModels50.End()) {
+        TUnk7F045FB4 *pNode = static_cast<TUnk7F045FB4 *>(m_llModels50.PopFront());
+        TUnk801958A0::ms_pSingleton->Unk7F05F410(pNode->m_pModel);
+        TFree(pNode);
+    }
+    pRenderer->FlushDyingResources();
+    TResource::DestroyResource();
+}
+
+void ATerrainInterface::Unk7F045F84(const TCHAR *a_szName)
+{
+    TUnk7F045FB4 *pNode = (TUnk7F045FB4 *)TMalloc(8, g_pUnk800E86D0[0], 0, -1);
+    pNode->m_pNext = pNode;
+    pNode->InsertAfter(&m_llModels50.m_oRoot);
+    TUnk801958A0 *pManager = TUnk801958A0::ms_pSingleton;
+    {
+        TString8 sName(a_szName, 0);
+        pNode->m_pModel = pManager->Unk7F05F25C(sName);
+    }
+    pNode->m_pModel->m_uiFlags14 |= 4;
+    TUnk7F0674F8 *pEntity = pNode->m_pModel->m_pEntity;
+    TUnk7F2A2D4C *pB = pEntity->m_pSkeleton04;
+    if (pB->m_pUnk00->m_iUnk8 > 0 && pB->m_pUnk00->m_iUnk30 > 0) {
+        pB->m_pUnk10 = TNULL;
+        pB->m_pfnUnk0C = Unk7F05B9B0;
+    } else {
+        TUnk7F2A2D4C *pOther = pEntity->m_pSkeleton04;
+        pOther->m_pfnUnk0C = TNULL;
+        pOther->m_pUnk10 = TNULL;
+        pEntity->m_pSkeleton04->m_pfnUnk08 = TNULL;
+    }
+    Unk7F046684(pEntity, 0)->m_pNode2950 = pNode;
+}
+
+void ATerrainInterface::Unk7F046080(T2GenericSList::Node *a_pNode)
+{
+    T2SList<ATerrainSection>::Iterator it(m_llSections3C.Begin());
+    T2SList<ATerrainSection>::Iterator end(m_llSections3C.End());
+    while (it != end) {
+        T2GenericSList::Node *pNode = it;
+        if (pNode == a_pNode) {
+            ATerrainSection *pFound = it;
+            m_llSections3C.Erase(pNode, pNode->Next());
+            if (pFound != TNULL)
+                delete pFound;
+            return;
+        }
+        it++;
+    }
+}
+
+void ATerrainInterface::Unk7F046124(TUnk7F04616C *a_pArg)
+{
+    TFLOAT fUnk = 10000.0f;
+    m_fUnk4C = fUnk;
+    m_iUnk44 = 10000;
+    m_fUnk48 = fUnk;
+    m_fUnk40 = fUnk;
+    TString8 sName(TNULL);
+    TINT iCount;
+    TBOOL bFromArray;
+    if (a_pArg->m_pNameVector08 != TNULL && a_pArg->m_pNameVector08->Size() > 0) {
+        iCount = a_pArg->m_pNameVector08->Size();
+        bFromArray = TFALSE;
+    } else {
+        iCount = a_pArg->m_iNumNames04;
+        bFromArray = TTRUE;
+    }
+    for (TINT i = 0; i < iCount; i++) {
+        const TCHAR *szName;
+        if (bFromArray)
+            szName = a_pArg->m_apszNames00[i];
+        else
+            szName = (*a_pArg->m_pNameVector08)[i];
+        sName.Format(szName, i);
+        TUnk7F045FB4 *pNode = (TUnk7F045FB4 *)TMalloc(8, g_pUnk800E86D0[0], 0, -1);
+        pNode->m_pNext = pNode;
+        pNode->InsertAfter(&m_llModels50.m_oRoot);
+        {
+            TString8 sModelName(szName, 0);
+            TString8 sCopy(sModelName, 0);
+            pNode->m_pModel = TUnk801958A0::ms_pSingleton->Unk7F05F25C(sCopy);
+        }
+        TUnk7F0674F8 *pEntity = pNode->m_pModel->m_pEntity;
+        pEntity->m_pSkeleton04->m_pfnUnk08 = Unk7F045D98;
+        ATerrainSection *pSection = Unk7F046684(pEntity, sName);
+        pSection->m_pNode2950 = pNode;
+        TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
+        Unk7F2AF7D0(1);
+        TUnk7F0674F8 *pOther = pEntity->m_pSkeleton04->m_pUnk04;
+        if (pOther->m_pUnk00 != TNULL) {
+            TUnk7F067434 *pSet = new TUnk7F067434();
+            pSection->m_pCollisionSet28E0 = pSet;
+            pSet->Unk7F0674F8(*pOther->m_pUnk00);
+            pSet->Unk7F00FCC8();
+            pSection->m_oList28E4.Unk7F067E24(pSet, *pOther->m_pUnk00);
+            (&pSection->m_oFilter2900)->m_pList = (&pSection->m_oList28E4);
+            TUnk801958E8::ms_pSingleton->Unk7F064710(&pSection->m_oFilter2900);
+        }
+    }
+    TResource *pResource = static_cast<TResource *>(this);
+    TUnk7F046A64 *pTree = TRenderInterface::GetSingleton()->GetResourceRoot();
+    TResource *pRoot = pTree->GetRoot();
+    pTree->Remove(pResource, TFALSE);
+    if (pRoot->m_Next != TNULL) {
+        pResource->m_Next = pRoot->m_Next;
+        pResource->m_Prev = pRoot->m_Next->m_Prev;
+        pRoot->m_Next->m_Prev->m_Next = pResource;
+        pRoot->m_Next = pRoot->m_Next->m_Prev;
+    } else {
+        pRoot->m_Child = pResource;
+    }
+    pTree->m_Count++;
+    pResource->m_Next = pRoot;
+    pResource->m_Prev = pRoot;
+}
+
+void ATerrainInterface::Unk7F0465F0(T2GenericSList::Node *a_pNode)
+{
+    for (T2GenericSList::Node *pNode = m_llModels50.Begin(); pNode != m_llModels50.End(); pNode = pNode->Next()) {
+        if (pNode == a_pNode) {
+            m_llModels50.Erase(pNode, pNode->Next());
+            TUnk801958A0::ms_pSingleton->Unk7F05F410(static_cast<TUnk7F045FB4 *>(pNode)->m_pModel);
+            TFree(pNode);
+            return;
+        }
+    }
+}
+
+void ATerrainSection::Unk7F046890()
+{
+    (m_pUnk08)->m_iFlags70 |= 1;
+    (m_pUnk08)->m_iFlags70 |= 4;
+    (m_pUnk08)->m_fUnk88 = 1.0f;
+    (m_pUnk08)->m_fUnk84 = 1.0f;
+    (m_pUnk08)->m_fUnk7C = 10000000.0f;
+    (m_pUnk08)->m_fUnk80 = 10000001.0f;
+}
+
+ATerrainSection::~ATerrainSection()
+{
+    ATerrainInterface::GetSingleton()->Unk7F0465F0(m_pNode2950);
+}
+
+ATerrainSection *ATerrainInterface::Unk7F046684(TUnk7F0674F8 *a_pEntity, const TCHAR *a_szName2)
+{
+    ATerrainSection *pSection = new ATerrainSection();
+    pSection->m_pUnk08 = a_pEntity;
+    pSection->m_pCollisionSet28E0 = TNULL;
+    pSection->m_uiFlags28DF = 1;
+    (&pSection->m_oFilter2900)->m_pList = (&pSection->m_oList28E4);
+    pSection->m_sName28D0.m_pBuffer = TNULL;
+    pSection->m_pNode2950 = TNULL;
+    TTransformObject *pTransform = &a_pEntity->m_oTransform;
+    TVector3 vEuler(1.570796f, 0.0f, 0.0f);
+    pTransform->SetEuler(vEuler);
+    pTransform->SetTranslate(TVector3::VEC_ZERO);
+    TUnk7F0674F8 *pOther = a_pEntity->m_pSkeleton04->m_pUnk04;
+    if (pOther->m_pUnk00 != TNULL) {
+        a_pEntity->m_iFlags70 |= 5;
+        a_pEntity->m_fUnk88 = 1.0f;
+        a_pEntity->m_pSkeleton04->m_pfnUnk08 = Unk7F045D98;
+    } else {
+        a_pEntity->m_pSkeleton04->m_pfnUnk08 = TNULL;
+        a_pEntity->m_pSkeleton04->m_pfnUnk0C = TNULL;
+        a_pEntity->m_pSkeleton04->m_pUnk10 = TNULL;
+    }
+    pSection->m_uiFlags28DF |= 1;
+    ATerrainInterface::GetSingleton()->m_bUnk58 = 1;
+    if (a_szName2 != TNULL)
+        TStringManager::String8Copy(pSection->m_sName28D0.m_pBuffer, a_szName2, 14);
+    m_llSections3C.PushBack(pSection);
+    return pSection;
+}
+
+void ATerrainInterface::Unk7F046804()
+{
+    TRenderInterface::GetSingleton()->GetCurrentContext();
+    if (m_bUnk58 == 1)
+        m_bUnk58 = 0;
+    T2SList<ATerrainSection>::Iterator it(m_llSections3C.Begin());
+    T2SList<ATerrainSection>::Iterator end(m_llSections3C.End());
+    while (it != end) {
+        it->Unk7F046890();
+        it++;
+    }
+}
+
+// TNodeTree<TResource>::Remove with the "move children to the parent" flag.
+// GCC writes this inline function after the static initialiser, as in the
+// original. The first argument is the tree (renderer+0x138).
+inline TResource *TUnk7F046A64::Remove(TResource *a_pNode, TBOOL a_bFlag)
+{
+    TResource *pNode = a_pNode;
+    if (a_bFlag == TTRUE) {
+        while (pNode->Child() != TNULL) {
+            TResource *pChild = pNode->Child();
+            TResource *pNewParent = (pNode->m_Parent == &(static_cast<TUnk7F046A64 *>(pNode->m_Tree))->m_Root)
+                                        ? TNULL
+                                        : pNode->m_Parent;
+            TNodeTree<TResource>::Remove(*pChild, TFALSE);
+            TNodeTree<TResource>::Insert(pNewParent != TNULL ? pNewParent : GetRoot(), pChild);
+        }
+    }
+    return TNodeTree<TResource>::Remove(*pNode, TFALSE);
+}
