@@ -10,6 +10,8 @@
 
 class AAnimatableObject;
 
+extern TPString8 lbl_80197168 __asm__("lbl_80197168");
+
 // The manager of particle effects (its unit is still the original's code).
 // Only the function that creates an effect is known here; its name and the
 // other arguments are unknown, so they keep their address names.

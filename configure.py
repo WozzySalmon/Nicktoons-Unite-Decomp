@@ -703,6 +703,7 @@ config.libs = [
             Object(NonMatching, "game/APropShakable.cpp"),
             Object(NonMatching, "game/AJellyFish.cpp"),
             Object(Matching, "game/APropEndLevel.cpp"),
+            Object(NonMatching, "game/APickupInvulnerability.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

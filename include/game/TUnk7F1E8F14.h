@@ -18,6 +18,8 @@ public:
     void Unk7F1E8FDC() __asm__("fn_7F1E8FDC");
     void Unk7F1E907C(const TVector4 &a_rcPosition, TFLOAT a_fUnk) __asm__("fn_7F1E907C");
     void Unk7F1E9388(TFLOAT a_fUnk) __asm__("fn_7F1E9388");
+    // Returns the vector at this+0x10, whose first word is at this+0.
+    TVector4 *Unk7F1E9390() __asm__("fn_7F1E9390");
 
     TINT m_iUnk00;         // 0x0: a registered effect or particle
     TUINT8 m_aUnk04[0x50]; // 0x4..0x53

@@ -32,7 +32,9 @@ public:
 
     TRef<AModelInstance> m_aModels[2]; // 0x40
     TUnk7F1E4F50 m_oUnk48;             // 0x48
-    TUnk7F1E50DC m_oUnk8C;             // 0x8C
+    TUnk7F1E50DC m_oUnk8C;              // 0x8C..0xBF
+    TINT m_iUnkC0;                     // 0xC0: the active stage
+    TUINT8 m_aUnkC4[0xC];              // 0xC4..0xCF
     TUnk7F1E2298 m_oUnkD0;             // 0xD0
     TUINT8 m_aUnk114[0xC];             // 0x114
     TMatrix44 m_matUnk120;             // 0x120

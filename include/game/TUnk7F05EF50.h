@@ -22,6 +22,7 @@ public:
     AModelInstance *Unk7F05F25C(const TString8 &a_rName) __asm__("fn_7F05F25C");
     void Unk7F05F410(AModelInstance *a_pModel) __asm__("fn_7F05F410");
 
+    static TUnk7F05EF50 *ms_pSingleton __asm__("lbl_801958A0");
     TINT m_unk00[0x24 / 4];
 };
 

@@ -1558,10 +1558,12 @@ game/APickupHealth.cpp:
 	.rodata     start:0x8007C7F0 end:0x8007CB68
 	.bss        start:0x8012A8E0 end:0x8012A910
 
-game/Unk7F143D58.cpp:
+game/APickupInvulnerability.cpp:
 	.vmtext     start:0x7F143D58 end:0x7F1448EC
 	.ctors      start:0x7F314CD8 end:0x7F314CDC
 	.dtors      start:0x7F3155BC end:0x7F3155C0
+	.rodata     start:0x8007CB68 end:0x8007CF78
+	.bss        start:0x8012A910 end:0x8012A940
 
 game/APickupLife.cpp:
 	.vmtext     start:0x7F1448EC end:0x7F14562C

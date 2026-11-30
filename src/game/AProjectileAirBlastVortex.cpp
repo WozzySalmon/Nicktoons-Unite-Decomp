@@ -74,7 +74,7 @@ void AProjectileAirBlastVortex::Unk11(const TMatrix44 &a_rcTransform)
 
     m_oUnk48.Unk7F1E5038();
     m_oUnk8C.Unk7F1E51A8();
-    m_oUnk8C.m_iUnk34 = 0;
+    m_iUnkC0 = 0;
     m_oUnkD0.Unk7F1E2310();
 
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
@@ -118,9 +118,9 @@ void AProjectileAirBlastVortex::Unk03(TFLOAT a_fDeltaTime)
         return;
     }
     if (!(fValue < 1.0f))
-        m_oUnk8C.m_iUnk34 = 1;
+        m_iUnkC0 = 1;
     TMath::Unk7F28FC74(fValue, 0.0f, 1.0f);
-    if (m_oUnk8C.m_iUnk34)
+    if (m_iUnkC0)
         m_oUnk8C.Unk7F1E51C4(a_fDeltaTime);
 
     TVector4 oColour(m_oUnk8C.m_fUnk24, m_oUnk8C.m_fUnk24, 1.0f, 1.0f);
