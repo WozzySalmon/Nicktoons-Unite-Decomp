@@ -85,11 +85,7 @@ TBOOL ALetterBoxHudElement::Unk7F01C92C(void *a_pOwner, TINT *a_pData)
 {
     if (*a_pData == 0)
     {
-        TGUIColour oColour;
-        oColour.m_uiAlpha = 0xFF;
-        oColour.m_uiRed = 0;
-        oColour.m_uiGreen = 0;
-        oColour.m_uiBlue = 0;
+        TGUIColour oColour(0, 0, 0, 0xFF);
         TGUIDisplayContext *pContext = ((TUnk801956D8 *)a_pOwner)->m_pUnkCC;
 
         Unk0(pContext, m_oUnk30, oColour);

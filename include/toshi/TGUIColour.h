@@ -13,6 +13,11 @@ public:
         : m_uiAlpha(255), m_uiRed(255), m_uiGreen(255), m_uiBlue(255)
     {
     }
+    // OpenBarnyard's TGUIColour(red, green, blue, alpha).
+    TGUIColour(TUINT8 a_uiRed, TUINT8 a_uiGreen, TUINT8 a_uiBlue, TUINT8 a_uiAlpha)
+        : m_uiAlpha(a_uiAlpha), m_uiRed(a_uiRed), m_uiGreen(a_uiGreen), m_uiBlue(a_uiBlue)
+    {
+    }
 
     TUINT8 m_uiAlpha; // 0x0
     TUINT8 m_uiRed;   // 0x1
