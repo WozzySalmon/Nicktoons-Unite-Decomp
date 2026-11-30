@@ -11,6 +11,7 @@
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk8019599C.h"
 #include "game/AProjectileFreezeRayCharged.h"
+#include "game/AProjectileFreezeRay.h"
 #include "game/TUnk80195C20.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TPString8Static.h"
@@ -190,7 +191,8 @@ void AWeaponFreezeRay::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
         vDirection.w = 0.0f;
         TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x10, vPosition, vDirection);
         if (pProjectile)
-            pProjectile->Unk7F182934(m_pEntity, 0);
+            // Type 0x10 is the freeze-ray projectile.
+            ((AProjectileFreezeRay *)pProjectile)->Unk7F182934(static_cast<TUnk7F1820F8Obj *>(m_pEntity), 0);
     }
     Unk7F18B524(a_bUnk, 1);
 }
