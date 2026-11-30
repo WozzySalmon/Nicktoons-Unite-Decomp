@@ -3,6 +3,7 @@
 
 #include <new>
 #include "game/AGoddardSaveState.h"
+#include "game/AGoddardSlotSelect.h"
 #include "toshi/TUtil.h"
 #include "toshi/TStringManager.h"
 
@@ -24,7 +25,7 @@ void TUnk7F1D7108::Unk17()
 
     switch (m_aUnk[0x74 / 4 - 1]) {
     case 1: {
-        TUnk7F1D78B4 *pSelect = new TUnk7F1D78B4();
+        AGoddardSlotSelect *pSelect = new AGoddardSlotSelect();
         pSelect->Unk7F1D7B78(m_pUnkAC, m_pUnkB0);
         TUnk7F0115C4::ms_pSingleton->Unk7F011918(pSelect);
         break;
@@ -71,8 +72,8 @@ AGoddardSaveState::~AGoddardSaveState()
 
 void AGoddardSaveState::Unk7F1D73C0()
 {
-    m_pUnk5C->m_pUnkC->m_unk00[3] = 1;
-    TUtil::MemCopy(&m_pUnk5C->m_pUnkC->m_unk00[4], g_oTheApp.m_pUnk6C, 0x38);
+    m_pUnk5C->m_pUnkC->m_aSlots[0].m_iState = 1;
+    TUtil::MemCopy(&m_pUnk5C->m_pUnkC->m_aSlots[0].m_oData, g_oTheApp.m_pUnk6C, 0x38);
 
     TINT iZero = 0;
     TUnk7F240314_C0 oUnk = g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0;

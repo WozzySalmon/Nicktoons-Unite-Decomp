@@ -2,6 +2,7 @@
 #define GAME_AAPPLICATION_H
 
 #include "toshi/TApplication.h"
+#include "game/TUnk7F20F8C4.h"
 #include "toshi/TEvent.h"
 #include "toshi/TString8.h"
 #include "toshi/TClass.h"
@@ -244,10 +245,21 @@ struct TUnk7F240314_C0 {
     TINT m_iUnk8;
     TINT Unk7F240914() __asm__("fn_7F240914"); // fn_7F240914
 };
+class TUnk7F20F8C4Slot;
+
+// One save-slot record, 0x3C bytes. The state word is at 0x0 (0xC in
+// TUnk7F240314_C) and the 0x38-byte GUI data follows it.
+class TUnk7F240314_CSlot {
+public:
+    TINT m_iState;            // 0x0
+    TUnk7F20F8C4Slot m_oData; // 0x4..0x3B
+};
+
 class TUnk7F240314_C {
 public:
-    TINT m_unk00[0xC0 / 4];
-    TUnk7F240314_C0 m_oUnkC0;
+    TINT m_aPad00[3];                // 0x0..0xB
+    TUnk7F240314_CSlot m_aSlots[3];  // 0xC..0xBF
+    TUnk7F240314_C0 m_oUnkC0;        // 0xC0
 };
 class TUnk7F240314 { // 0x10 bytes, at AApplication+0x68
 public:

@@ -13,6 +13,7 @@
 // children are a list whose root is at 0x24.
 class TUnkGUIElement {
 public:
+    TUnkGUIElement() __asm__("fn_7F2AC23C");
     // Takes the element out of its parent's list.
     void Unk7F2AC218() __asm__("fn_7F2AC218");
     // Inline (OpenBarnyard's RemoveSelf): the front-end states clear the

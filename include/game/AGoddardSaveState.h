@@ -4,6 +4,7 @@
 #include "game/AApplication.h"
 #include "game/ANTGameState.h"
 #include "toshi/TPString8.h"
+#include "toshi/TString16.h"
 
 class AGoddardSaveState;
 
@@ -22,23 +23,22 @@ public:
 };
 
 // The number dialog (game/Unk7F014118.cpp): the answer goes to a_pAnswer.
+// 0x88 bytes: both this unit and AGoddardSaveState.cpp allocate exactly
+// this size in their TMalloc(0x88) before fn_7F0147DC.
 class TUnk7F0147DC : public AGameState {
 public:
     TUnk7F0147DC(TINT a_iText, TINT *a_pAnswer, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F0147DC");
+
+    // fn_7F0147DC writes these fields; the 0x78 one is a TString16.
+    TUINT8 m_aPad58[4];     // 0x58..0x5B
+    TINT m_aUnk5C[7];       // 0x5C..0x77
+    TString16 m_oUnk78;     // 0x78..0x83
+    TINT m_iUnk84;          // 0x84..0x87
 };
 
 class TUnk7F1D0750 {
 public:
     void Unk7F1D07F8(TINT a_iUnk) __asm__("fn_7F1D07F8");
-};
-
-// AGoddardSlotSelect (game/Unk7F1D78B4.cpp), which the slot list creates and
-// initialises with the save state and its memory object.
-class TUnk7F1D78B4 {
-public:
-    TUnk7F1D78B4() __asm__("fn_7F1D7924");
-    void Unk7F1D7B78(AGoddardSaveState *a_pState, TUnk7F240314 *a_pMemory) __asm__("fn_7F1D7B78");
-    TUINT8 m_aUnk[0x354];
 };
 
 // The save/load bases (game/Unk7F240B04.cpp and AApplication.cpp). Their
@@ -112,9 +112,14 @@ public:
 };
 
 // The menu that asks where to save (0xB4 bytes, constructor fn_7F00F70C).
+// 0xB4 bytes: the slot-select state's TMalloc(0xB4) before fn_7F00F70C
+// proves this size; the members beyond the parent are not read here.
 class TUnk7F00F70C : public TUnk7F240BBCGoddard {
 public:
     TUnk7F00F70C(TINT *a_pAnswer, TUnk7F240314 *a_pMemory) __asm__("fn_7F00F70C");
+
+    TINT *m_pAnswerAC;        // 0xAC
+    TUnk7F240314 *m_pMemoryB0;// 0xB0
 };
 
 // The state that saves and loads a Goddard game (0x6C bytes). Its own
