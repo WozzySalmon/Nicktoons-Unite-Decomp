@@ -20,6 +20,7 @@ class TGUIDisplayContext : public TObject {
     friend class TGUIStretch5x1Component;
     friend class TGUIVerticalTripletComponent;
     friend class TGUIFrameComponent;
+    friend class TGUIHorizontalTripletComponent;
 
 public:
     static const TINT MAX_CLIP_DEPTH = 32;

@@ -3325,10 +3325,12 @@ game/TGUIFrameComponent.cpp:
 	.rodata     start:0x800AC7A8 end:0x800AC8A0
 	.bss        start:0x8012E684 end:0x8012E6E0
 
-game/Unk7F27DB0C.cpp:
+game/TGUIHorizontalTripletComponent.cpp:
 	.vmtext     start:0x7F27DB0C end:0x7F27E5B4
 	.ctors      start:0x7F315108 end:0x7F31510C
 	.dtors      start:0x7F3159B4 end:0x7F3159B8
+	.rodata     start:0x800AC8A0 end:0x800AC980
+	.bss        start:0x8012E6E0 end:0x8012E73C
 
 game/TGUIIconComponent.cpp:
 	.vmtext     start:0x7F27E5B4 end:0x7F27ECA8

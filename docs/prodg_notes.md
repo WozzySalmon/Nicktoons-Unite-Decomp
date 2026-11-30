@@ -10412,3 +10412,28 @@ GetClass, CreateTObject, CreateTObjectInPlace, InitialiseClass, DeinitialiseClas
     `TUnk7F0147DC` (writes at 0x5C..0x84, size 0x88) and `TUnk7F00F70C`
     (writes at 0xAC/0xB0, size 0xB4). The slot record lives in its own
     `game/TUnk7F20F8C4.h` header, named after the function that consumes it.
+- `game/TGUIHorizontalTripletComponent.cpp` (was `game/Unk7F27DB0C.cpp`) has its
+  real source but stays NonMatching: 14 functions are VERIFIED, the two
+  `_GLOBAL_.I/.D` functions are UNVERIFIED (expected while the unit is not
+  linked), and `Paint` differs. The closest form compiled to 254 instructions
+  against the original's 262; the difference begins with the frame layout
+  (the original keeps the four sizes at 0x30-0x3c, the offset rectangle at
+  0x8, the colour at 0x18 and the paint rectangle at 0x20, with the zero in
+  r27). Tried declaration orders for the offset/colour/rect/size locals, a
+  single function-scope rect, a struct of sizes, a named zero, and both the
+  helper-call and the fully inlined forms of the alpha/size functions.
+- The component is OpenBarnyard's "1x3 Horizontal Stretch": three 0x24-byte
+  `TGUIElement`s at 0x20, with margins and optional alpha/size functions.
+  `CalculateDimensions` needs an interleaved (width, height) array to match;
+  its `TMath::Max` arguments are in the order (right, middle) inside the
+  inner max.
+- After the rebase it follows the other linked TGUI components: `TSTRIPPED`
+  allocator operators declared in the class and defined inline in the unit,
+  `TSTRIPPED ComputeAlphaFunction`/`ComputeSizeFunction` using main's
+  `TGUIFunction::Compute` and `TMath::Unk7F28FCA0`, and a
+  `friend class TGUIHorizontalTripletComponent;` in TGUIDisplayContext so
+  Paint reads `m_fTime` directly (an inline getter there would emit an
+  out-of-line copy in that already-linked unit).
+- `TGUIElement`'s constructor keeps its address label; its destructor cannot
+  (`_._11TGUIElement`, renamed from fn_7F27ADE4), or ProDG drops the calls
+  from the component's destructor.
