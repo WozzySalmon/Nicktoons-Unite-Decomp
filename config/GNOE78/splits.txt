@@ -944,10 +944,12 @@ game/AGhostGuard.cpp:
 	.rodata     start:0x80064D68 end:0x80065430
 	.bss        start:0x80128980 end:0x801289BC
 
-game/Unk7F0DCBC4.cpp:
+game/AGhostPirate.cpp:
 	.vmtext     start:0x7F0DCBC4 end:0x7F0DE2B8
 	.ctors      start:0x7F314B6C end:0x7F314B70
 	.dtors      start:0x7F315450 end:0x7F315454
+	.rodata     start:0x80065430 end:0x80065BB8
+	.bss        start:0x801289BC end:0x80128A78
 
 game/AGhostPirateBehaviour.cpp:
 	.vmtext     start:0x7F0DE2B8 end:0x7F0DEA30

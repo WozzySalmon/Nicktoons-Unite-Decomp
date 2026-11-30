@@ -38,7 +38,7 @@ public:
     virtual void Unk7F0804C0() __asm__("fn_7F0D7B04"); // slot 120
     virtual void Unk7F0804C4() __asm__("fn_7F0D9480"); // slot 121
     virtual void Unk7F07A364() __asm__("fn_7F0D804C"); // slot 132
-    virtual void Unk7F07C2F0() __asm__("fn_7F0D825C"); // slot 133
+    virtual void Unk7F07C2F0(TINT a_iUnk) __asm__("fn_7F0D825C"); // slot 133 (fn_7F0D825C reads r4)
     virtual void *Unk7F079730() __asm__("fn_7F0D6928"); // slot 134
     virtual void Unk7F0797A4() __asm__("fn_7F0D69A0"); // slot 136
     virtual void Unk7F080534() __asm__("fn_7F0D84E4"); // slot 138
@@ -51,7 +51,7 @@ public:
     virtual void Unk7F0BF248() __asm__("fn_7F0D80A4"); // slot 167
     virtual void Unk7F0BF42C() __asm__("fn_7F0D80FC"); // slot 168
     virtual void Unk7F0BEED0() __asm__("fn_7F0D8224"); // slot 171
-    virtual void Unk7F0C0908() __asm__("fn_7F0D8B6C"); // slot 174
+    virtual void Unk7F0C0908(ANTWorldEntity *a_pEntity, void *a_pUnk) __asm__("fn_7F0D8B6C"); // slot 174 (fn_7F0D8B6C reads r4/r5)
     virtual void Unk7F0BD6E0() __asm__("fn_7F0D6EC4"); // slot 176
     virtual void Unk7F0D71A4() __asm__("fn_7F0D71A4"); // slot 179
     virtual void Unk7F0D76A4() __asm__("fn_7F0D76A4"); // slot 180

@@ -23,7 +23,7 @@ public:
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void Unk7F084690(); // slot 46
-    virtual void Unk7F07C2F0(); // slot 133
+    virtual void Unk7F07C2F0(TINT a_iUnk); // slot 133
     virtual AGhostRatBehaviour *Unk7F079730(); // slot 134
     virtual void Unk7F0797A4(); // slot 136
     virtual void Unk7F07F5BC(TINT a_iUnk); // slot 142

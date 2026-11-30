@@ -694,6 +694,7 @@ config.libs = [
             Object(NonMatching, "game/APropCurvePlatform.cpp"),
             Object(NonMatching, "game/AWalkerBehaviour.cpp"),
             Object(NonMatching, "game/ASSeq.cpp"),
+            Object(NonMatching, "game/AGhostPirate.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

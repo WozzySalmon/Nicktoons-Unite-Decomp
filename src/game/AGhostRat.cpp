@@ -217,9 +217,9 @@ void AGhostRat::Unk7F07F5BC(TINT a_iUnk)
     pChar->m_iUnk24 = lbl_80197CFC | 8;
 }
 
-void AGhostRat::Unk7F07C2F0()
+void AGhostRat::Unk7F07C2F0(TINT a_iUnk)
 {
-    AEnemy::Unk7F07C2F0();
+    AEnemy::Unk7F07C2F0(a_iUnk);
 }
 
 TBOOL AGhostRat::Unk7F0F7E94()

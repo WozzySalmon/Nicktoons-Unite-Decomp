@@ -34,8 +34,8 @@ public:
 
     // Components of an enemy call these on the AEnemy at 0x10 before the
     // ANTEntityComponent at 0x20 (fn_7F0DD9E4 / fn_7F0DDEF0).
-    void Unk7F0DD9E4(TINT a_iUnk) __asm__("fn_7F0DD9E4");
-    void Unk7F0DDEF0(TINT a_iUnk) __asm__("fn_7F0DDEF0");
+    void Unk7F0DD9E4(TINT a_iUnk);
+    void Unk7F0DDEF0(TINT a_iUnk);
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F0BD14C"); // slot 11
     virtual void Unk7F084608() __asm__("fn_7F0BFE40"); // slot 15
@@ -61,7 +61,7 @@ public:
     virtual void Unk7F07FC00() __asm__("fn_7F0BF60C"); // slot 112
     virtual void Unk7F0804D0() __asm__("fn_7F0C090C"); // slot 123
     virtual void Unk7F080504() __asm__("fn_7F0C08E0"); // slot 128
-    virtual void Unk7F07C2F0() __asm__("fn_7F0BF954"); // slot 133
+    virtual void Unk7F07C2F0(TINT a_iUnk = 0) __asm__("fn_7F0BF954"); // slot 133
     virtual void Unk7F07BB8C() __asm__("fn_7F0BF9E4"); // slot 140
 
     // Plays a reachable animation on the object at 0xE0 (fn_7F0BFAB4).
@@ -94,9 +94,16 @@ public:
     virtual TBOOL Unk7F0BE018(TINT a_iUnk) __asm__("fn_7F0BE018"); // slot 169: returns a flag; AGhostRat passes r4
     virtual void Unk7F0BECEC() __asm__("fn_7F0BECEC"); // slot 170
     virtual void Unk7F0BEED0() __asm__("fn_7F0BEED0"); // slot 171
-    virtual void Unk7F0BE268() __asm__("fn_7F0BE268"); // slot 172
-    virtual void Unk7F0C00D4() __asm__("fn_7F0C00D4"); // slot 173
-    virtual void Unk7F0C0908() __asm__("fn_7F0C0908"); // slot 174
+    // fn_7F0BE268 tests r4; AGhostPirate's fn_7F0DDEF0 passes a flag.
+    virtual void Unk7F0BE268(TINT a_iUnk) __asm__("fn_7F0BE268"); // slot 172
+    // fn_7F0C00D4 reads r4-r7 and f1-f2 (an entity, two ids, a vector and
+    // two floats); AGhostPirate's fn_7F0DD3C4 passes them.
+    virtual TBOOL Unk7F0C00D4(ANTWorldEntity *a_pEntity, TINT a_iUnk1, TINT a_iUnk2,
+                             const TVector4 &a_rVector, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+        __asm__("fn_7F0C00D4"); // slot 173
+    // fn_7F0D8B6C reads r4 and r5.
+    virtual void Unk7F0C0908(ANTWorldEntity *a_pEntity, void *a_pUnk)
+        __asm__("fn_7F0C0908"); // slot 174
     virtual void Unk7F0C091C() __asm__("fn_7F0C091C"); // slot 175
     virtual void Unk7F0BD6E0() __asm__("fn_7F0BD6E0"); // slot 176
     virtual void Unk7F0BD0C0() __asm__("fn_7F0BD0C0"); // slot 177

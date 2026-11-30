@@ -25,7 +25,7 @@ public:
     virtual void Unk7F084654(); // slot 35: pooled names of the animations
     virtual TBOOL Unk7F08469C() { return 1; } // slot 48
 
-    virtual void Unk7F07C2F0(); // slot 133
+    virtual void Unk7F07C2F0(TINT a_iUnk); // slot 133
     virtual void *Unk7F079730(); // slot 134: adds a behaviour
     virtual void Unk7F0797A4(); // slot 136: adds a schedule
     virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141

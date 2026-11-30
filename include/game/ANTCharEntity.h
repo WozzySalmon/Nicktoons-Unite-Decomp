@@ -97,14 +97,17 @@ public:
     virtual void Unk7F0804D0() __asm__("fn_7F0804D0"); // slot 123
     virtual void Unk7F0804E0() __asm__("fn_7F0804E0"); // slot 124
     virtual void Unk7F0804EC() __asm__("fn_7F0804EC"); // slot 125
-    virtual void Unk7F07BE88() __asm__("fn_7F07BE88"); // slot 126
+    // fn_7F07BE88 writes a four-float vector through r5 (the state in r4
+    // selects which of two colour tables to copy); AGhostPirate's slot-126
+    // override reads both.
+    virtual void Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut) __asm__("fn_7F07BE88"); // slot 126
     virtual void Unk7F0804F8() __asm__("fn_7F0804F8"); // slot 127
     virtual void Unk7F080504() __asm__("fn_7F080504"); // slot 128
     virtual void Unk7F07B170() __asm__("fn_7F07B170"); // slot 129
     virtual void Unk7F079A08() __asm__("fn_7F079A08"); // slot 130
     virtual void Unk7F079990() __asm__("fn_7F079990"); // slot 131
     virtual void Unk7F07A364() __asm__("fn_7F07A364"); // slot 132
-    virtual void Unk7F07C2F0() __asm__("fn_7F07C2F0"); // slot 133
+    virtual void Unk7F07C2F0(TINT a_iUnk = 0) __asm__("fn_7F07C2F0"); // slot 133 (fn_7F07C2F0 reads r4)
     virtual void *Unk7F079730() __asm__("fn_7F079730"); // slot 134: fn_7F0F7988 returns the new behaviour
     virtual void Unk7F079814() __asm__("fn_7F079814"); // slot 135
     virtual void Unk7F0797A4() __asm__("fn_7F0797A4"); // slot 136

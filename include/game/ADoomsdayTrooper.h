@@ -32,7 +32,7 @@ public:
     virtual void Unk7F08048C() __asm__("fn_7F0D03E4"); // slot 113
     virtual TFLOAT Unk7F080490() __asm__("fn_7F0D0450"); // slot 114
     virtual void Unk7F080494() __asm__("fn_7F0D1754"); // slot 115
-    virtual void Unk7F07C2F0() __asm__("fn_7F0CF8C4"); // slot 133
+    virtual void Unk7F07C2F0(TINT a_iUnk) __asm__("fn_7F0CF8C4"); // slot 133
     virtual void *Unk7F079730() __asm__("fn_7F0CE6DC"); // slot 134
     virtual void Unk7F0797A4() __asm__("fn_7F0CE754"); // slot 136
     virtual void Unk7F080534() __asm__("fn_7F0CFDD4"); // slot 138
@@ -45,7 +45,7 @@ public:
     virtual void Unk7F0BE470() __asm__("fn_7F0CF7D8"); // slot 166
     virtual void Unk7F0BF248() __asm__("fn_7F0CEC28"); // slot 167
     virtual void Unk7F0BECEC() __asm__("fn_7F0D11BC"); // slot 170
-    virtual void Unk7F0C0908() __asm__("fn_7F0D0EE8"); // slot 174
+    virtual void Unk7F0C0908(ANTWorldEntity *a_pEntity, void *a_pUnk) __asm__("fn_7F0D0EE8"); // slot 174
     virtual TINT Unk7F0D17D0() __asm__("fn_7F0D17D0"); // slot 179 (new): fn_7F0D17D0 returns 0 in r3
 
     // ADoomsdayTrooperSchedule reads the current-task value here.

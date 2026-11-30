@@ -167,7 +167,7 @@ void ABikiniBottomRebelEntity::Unk7F084650(void *a_pPlayer, TINT a_iUnk, TVector
 }
 
 // fn_7F121E10
-void ABikiniBottomRebelEntity::Unk7F07C2F0()
+void ABikiniBottomRebelEntity::Unk7F07C2F0(TINT a_iUnk)
 {
     switch (m_iUnk404) {
     case 0x6D:
@@ -194,7 +194,7 @@ void ABikiniBottomRebelEntity::Unk7F07C2F0()
         return;
     }
     default:
-        ANTCharEntity::Unk7F07C2F0();
+        ANTCharEntity::Unk7F07C2F0(a_iUnk);
         return;
     }
 }
@@ -203,7 +203,7 @@ void ABikiniBottomRebelEntity::Unk7F07C2F0()
 void ABikiniBottomRebelEntity::Unk7F07C86C(TFLOAT a_fDeltaTime)
 {
     if (Unk7F084624() != 2) {
-        ANTCharEntity::Unk7F07C2F0();
+        ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
         return;
     }
 
