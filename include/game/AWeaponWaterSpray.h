@@ -22,7 +22,8 @@ public:
     virtual TINT Unk7F18BA04();
     virtual void Unk7F18BA0C(TFLOAT a_fDeltaTime) __asm__("fn_7F19CBA0");
     virtual TBOOL Unk7F18B4BC();
-    virtual void Unk7F19CAD4() __asm__("fn_7F19CAD4");
+    // Starts firing. Its argument is unused, but the sprinkler passes 0.
+    virtual void Unk7F19CAD4(TBOOL a_bUnk) __asm__("fn_7F19CAD4");
 
     // Takes the model by reference: the original moves it into m_oModel.
     void Unk7F19C988(TRef<AModelInstance> &a_rModel, TINT a_iJoint) __asm__("fn_7F19C988");

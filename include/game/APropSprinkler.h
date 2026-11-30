@@ -1,0 +1,49 @@
+#ifndef GAME_APROPSPRINKLER_H
+#define GAME_APROPSPRINKLER_H
+
+#include "game/AWorldPropAnimated.h"
+#include "game/AWeaponWaterSpray.h"
+#include "game/AAnimationBreakpointFrame.h"
+#include "toshi/TEvent.h"
+#include "game/TUnk7F19D954.h"
+
+extern TPString8 g_strSplashShieldImpact __asm__("lbl_80197250");
+extern TPString8 g_strAnimMove __asm__("lbl_80196E68");
+extern TPString8 g_strStartFiring __asm__("lbl_80196D84");
+extern TPString8 g_strStopFiring __asm__("lbl_80196D90");
+
+// A sprinkler prop (0x190 bytes, alignment 16): a world prop with a water
+// spray weapon. It plays "anim_move" while spraying and listens to animation
+// breakpoints named "StartFiring" and "StopFiring".
+class APropSprinkler : public AWorldPropAnimated {
+    TDECLARE_CLASS();
+
+public:
+    APropSprinkler();
+    virtual ~APropSprinkler();
+
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime);                 // slot 11
+    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform);      // slot 12
+    virtual void Unk7F084118(const TVector4 &a_rcPosition);        // slot 14
+    virtual void Unk7F082814(TBOOL a_bOn);                         // slot 19
+    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties);   // slot 34
+    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual TINT Unk7F08470C() { return 1; }                       // slot 56 (inline)
+    virtual void Unk7F083758(TVector4 &a_rOut);                    // slot 57
+    virtual void Unk7F084714(TINT a_iUnk);                         // slot 58
+    virtual void Unk7F082B04(const TVector4 &a_rcColour);          // slot 66
+
+    TINT Unk7F1383BC(void *a_pUnk, TUnk7F19D954Data *a_pData);
+    void Unk7F138434(void *a_pUnk, AAnimationBreakpointFrame *a_pFrame);
+    void Unk7F138628();
+    void Unk7F138650();
+
+    TGenericListener m_oListener; // 0x170
+    AWeaponWaterSpray *m_pWeapon; // 0x184
+    TINT m_iUnk188;                // 0x188: whether the sprinkler is spraying
+    TUINT8 m_aUnk18C[4];           // 0x18C..0x18F
+};
+
+TBOOL Unk7F13839C(void *a_pCaller, void *a_pOwner, void *a_pData);
+
+#endif

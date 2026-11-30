@@ -79,7 +79,7 @@ void AWeaponWaterSpray::Unk7F19C988(TRef<AModelInstance> &a_rModel, TINT a_iJoin
     a_rModel = TNULL;
 }
 
-void AWeaponWaterSpray::Unk7F19CAD4()
+void AWeaponWaterSpray::Unk7F19CAD4(TBOOL a_bUnk)
 {
     m_iState = 1;
     m_iUnk50 = -1;

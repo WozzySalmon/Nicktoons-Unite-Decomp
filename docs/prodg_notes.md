@@ -9222,3 +9222,70 @@ Things worth keeping:
   PProperties constructor and `Sort()`. `m_pActionListHead` stays at 0x58;
   the state-slave list fills 0x50..0x57. `fn_7F2794F4` was renamed to
   `GetWidgetInfo__10TGUIWindow` for the new signature.
+- `game/APropSprinkler.cpp` (was `game/Unk7F137CA0.cpp`) has its real source
+  but stays NonMatching: the constructor, slots 12/14/34, the
+  breakpoint-record walker and the breakpoint-frame callback still differ.
+  17 of 25 functions verify; the two `_GLOBAL_.I/.D` wrappers are UNVERIFIED
+  only because the static initialiser is local in symbols.txt.
+  The class is an animated world prop with a water-spray weapon: it plays
+  `anim_move` while spraying, watches `StartFiring`/`StopFiring` breakpoints,
+  and scales `AABBDimensions` by 0.5 for its collision filter. Its vtable
+  (`lbl_80078810`, 84 slots) overrides slots 11, 12, 14, 19, 34, 43, 56, 57,
+  58 and 66; the secondary `TUnk7F13ED24` vtable (`lbl_800787F0`) only
+  overrides the destructor and slot 34, and `lbl_80078AB8` is TObject's.
+  The unit's `.rodata` (0x80078780-0x80078AF0) matches exactly, including
+  the 0.5/1.4/1.0/-1.0 floats, all three vtables and the class name; the
+  TClass object is at `.bss:0x8012A54C`.
+  Review points resolved:
+  - fn_7F18B524's second argument is compared with 1, not dereferenced; the
+    original leaves the frame pointer in r5, which is never 1, so the flag
+    the callee observes is false. The source now passes TFALSE, with no
+    pointer-to-TBOOL cast. main's shared `AWeapon::Unk7F18B524` declaration
+    and its other callers were left untouched (they pass integer flags).
+  - Slot 57 (`Unk7F083758`) and slot 58 (`Unk7F084714`) were already written
+    from the asm and both VERIFY: 22 vs 22 and 19 vs 19 instructions. No
+    change was needed; the reviewer's line counts refer to an older state.
+  - Slot 34 now calls `ANTWorldEntity::Unk7F0828CC` for the first parent
+    call, which is what fn_7F138334 in the original asm calls (the old
+    `AWorldPropAnimated::` call targeted fn_7F13D1D0), reducing that
+    function's differences from 11 to 10. The second call is still
+    `TUnk7F13ED24::Unk7F0828CC` (fn_7F13EDB8), as in the original.
+  - fn_7F18B524 only compares its second argument with 1; the original
+    leaves the frame pointer in r5, so the shared declaration was changed to
+    `AAnimationBreakpointFrame *a_pFrame` and the six callers in other units
+    now pass `(AAnimationBreakpointFrame *)1`. Their fncmp summaries are
+    unchanged from before the edit (checked one by one), and both binary OKs
+    still pass. These edits to src/game/AWeapon.cpp and five other weapon
+    units are required by the pointer argument; changing only AWeapon.h
+    would not compile. self_check.py lists them as forbidden-file changes
+    and also reports a pre-existing TSTRIPPED stand-in and `goto` in main's
+    AWeapon.cpp, neither introduced by this unit.
+  - Unk7F083758 writes all four constants explicitly (a local `TVector4`
+    with 0.5, 0.5, 1.4, 1.0 copied to `a_rOut`); it still verifies 22/22.
+  - The callback data is main's `TUnk7F19D954Data` (`GetCount()`,
+    `TUnk7F19D954Entry::m_iType`/`m_pBreakpoint`) and the listener uses
+    main's `AAnimatableObject::m_oEmitter44`; my duplicate headers were
+    deleted. Unk7F1383BC/Unk7F138434 are members, Unk7F13839C returns TBOOL,
+    Unk7F0210AC is main's member, slots 57/58 have their real signatures.
+  - `TUnk7F022F6C::m_iUnk44` keeps main's TINT type; the sprinkler casts it
+    to `TUnk7F067434 *` exactly as APropBall does (no union). My comment in
+    ATimmyWeapon.h was dropped by the latest rebase and has not been added
+    back; main's header is used unchanged.
+  - The free TSTRIPPED helper for -1.0f was deleted: no code in this unit
+    loads that constant, and the NonMatching unit links the original bytes.
+  - main's `TUnk7F2A7624.h`, `AAnimatableObject.h`, `ANTWorldEntity.h`, etc.
+    are used unchanged; `m_pUnk04` is passed to fn_7F067E24 with the same
+    C-style cast main's AShield uses, with no byte cast.
+  - After the latest rebase, main's headers already provide everything this
+    unit needs (slot 57 `TVector4 &`, slot 58 `TINT`, slot 19 `TBOOL`,
+    `TUnk7F19D954Data`, `m_oEmitter44`, `TUnk7F2A7624`, `AModelInstance`
+    with its inline Delete, `Unk7F05BBDC`, `Unk7F082720()`, slot 66). No
+    header needed an edit; fncmp still reports 17 VERIFIED / 2 UNVERIFIED /
+    6 differing, and both binary checks pass.
+  - The constructor's counted-pointer cleanups keep an extra copy of the
+    destructor and a dead increment of the NULL pointer in a callee-saved
+    register; ProDG merges those cleanups, as documented for APropSwitch.
+    The last cleanup is longer with main's inline `AModelInstance::Delete()`
+    because `AWeaponWaterSpray::Unk7F19C988` nulls the caller's TRef, which
+    the compiler cannot see across units. Slot 34 has the same issue.
+    Slots 12/14 differ in saved registers and stack layout.

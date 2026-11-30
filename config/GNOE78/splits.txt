@@ -1406,10 +1406,12 @@ game/APropSoundEmitter.cpp:
 	.rodata     start:0x80078478 end:0x80078780
 	.bss        start:0x8012A51C end:0x8012A54C
 
-game/Unk7F137CA0.cpp:
+game/APropSprinkler.cpp:
 	.vmtext     start:0x7F137CA0 end:0x7F138780
 	.ctors      start:0x7F314C88 end:0x7F314C8C
 	.dtors      start:0x7F31556C end:0x7F315570
+	.rodata     start:0x80078780 end:0x80078AF0
+	.bss        start:0x8012A54C end:0x8012A57C
 
 game/Unk7F138780.cpp:
 	.vmtext     start:0x7F138780 end:0x7F139F50
