@@ -4,6 +4,7 @@
 #include "game/AGameState.h"
 #include "toshi/Defines.h"
 
+class TUnk80195958;
 class TUnk801959B8;
 
 // The end-of-level callback holder at TUnk80195958's 0x58. APropTriggerText
@@ -13,6 +14,9 @@ class TUnk80195958Inner {
 public:
     TUINT8 m_aUnk00[0x8];
     void *m_pUnk08;
+    TUINT8 m_aUnk0C[0x54];
+    TUnk80195958 *m_pUnk60; // 0x60: the object the callback is called on
+    void (*m_pfUnk64)(void *, const TWCHAR *, TINT, TFLOAT); // 0x64
 };
 
 // The object in lbl_80195958. Only the members the decompiled units read.

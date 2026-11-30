@@ -8534,3 +8534,51 @@ Things worth keeping for the next pass:
   ignores an `__asm__` label on a template static-data definition
   (`TSingleton<T>::ms_pSingleton` was tried), which is why the singleton
   base is a non-template class.
+- `game/ABikiniBottomRebelEntity.cpp` (was `game/Unk7F1216B8.cpp`) has its real
+  source but stays NonMatching: 9 of 18 functions match (the class registration,
+  both create functions, both empty static functions, slots 134/136/43, the
+  end-level callback and slot 48's one-line inline body; the static initialiser
+  is instruction-identical but UNVERIFIED on its .bss targets). The class is an
+  `AFriendEntity` (itself an `ANTCharEntity`) with a 0x410-byte layout: 16 pooled
+  animation names at 0x33C, a pooled "TargetPath" at 0x2F4, 16 found world
+  entities at 0x2FC, and the animation timer at 0x3FC. Slot 34 reads
+  "TargetPath", "Targets", "BumpLineJustFound" and "BumpLineMoveOn"; slot 133
+  picks `idle_lp`, `idle2`, `idle3`, `salute`, `run_lp` or `walk_lp` by name (or
+  by a random 0..5 roll in `ARandom::GetFloat() * 5.0f`); slot 141 advances the
+  animation and resets it to a 7-second window when an animation ends.
+  - The default arm of slot 133 calls `ANTCharEntity::Unk7F07C2F0()`, and every
+    case stores its pooled animation name in `m_strUnk2F4` before calling
+    `Unk146()`. The original's cases at 0x7F121E54/0x7F121E64/0x7F121E74
+    (names at lbl_8012A0F0/FC/108) and the random case at 0x7F121F34 all load
+    the primary vtable with `lwz r9,0x14(r30)` and branch to 0x7F121F64; there
+    `lha r3,0x490(r9)`, `lwz r0,0x494(r9)` and `blrl` call slot 146 with the
+    name still in r4. `Unk7F1222C8`
+    uses a typed `TUnk80195958 *m_pUnk60` member instead of pointer arithmetic,
+    `m_apUnk2FC` is a typed `ANTWorldEntity *[16]`, `m_pUnk2F8` is an
+    `ANTWorldEntity *`, the component search uses `FindComponent<T>()`, and the
+    unused callback
+    typedef was removed. `m_pUnkA0` keeps main's real `TUnk7F0AFC6C *` type (which derives from
+    `AAIBehaviour`), so the slot-15 call needs no union or cast.
+  - Slots 133/134/136 and Unk146 are real virtual overrides with main's shared
+    signatures; the address-labelled non-virtual stand-ins are gone. The 16
+    TString8 names are a typed member array, the zero loop writes the typed
+    pointer array, and the component-adding call is an inline member of
+    ANTWorldEntity. The second definition of lbl_80195958 was removed and the
+    callback fields were added to main's TUnk80195958Inner; Unk7F1222C8 no
+    longer verifies after that structural change.
+  - Built against main's headers: `TUnk7F069E78`'s property getters,
+    `TUnk801959D0::Unk7F081A3C(const TPString8 &)`, `TUnk8019565C30::m_fUnk58`,
+    `ANTWorldEntityAnimated::m_pAnimD0`, `AAnimatableObject::Unk7F020F98(name)`,
+    `TUnk7F074AC0::Unk7F074AB4(owner)`, `AAINavigator::Unk7F1BCC7C`/
+    `FaceDirection`, `FindComponent<T>` and `T2SList<T>::Iterator`. The four
+    zero bytes after "bad_alloc" come from `ABikiniBottomRebelBehaviour::UnkStripped()`.
+  - The three address-labelled base-call aliases (`fn_7F07C86C`, `fn_7F0828CC`,
+    `fn_7F08565C`) were removed: the calls now use qualified base members, and
+    slot 141's shared declaration takes `TFLOAT` in ANTCharEntity and all of its
+    overrides. The component-adding alias also became main's
+    `TUnk7F074AC0::Unk7F074AB4(owner)`.
+  - The pooled-string globals are class-prefixed (`s_strABikiniBottomRebelEntity...`)
+    to avoid SN's silent global binding between units.
+  - `tools/fncmp.py -v all` crashes in the 3.9.3 pass (`Elf(obj)`), so only
+    versions 3.5-3.8.1 are comparable; none of them matches the remaining
+    functions.

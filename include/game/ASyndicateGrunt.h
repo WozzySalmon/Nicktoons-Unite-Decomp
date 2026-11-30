@@ -32,7 +32,7 @@ public:
     virtual void Unk7F0797A4() __asm__("fn_7F0C95F0"); // slot 136
     virtual void Unk7F080534() __asm__("fn_7F0CA270"); // slot 138
     virtual void Unk7F07BB8C() __asm__("fn_7F0CA650"); // slot 140
-    virtual void Unk7F07C86C() __asm__("fn_7F0CA0F0"); // slot 141
+    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime) __asm__("fn_7F0CA0F0"); // slot 141
     virtual TINT Unk145() __asm__("fn_7F0CB03C"); // slot 145: returns 0
     virtual void Unk7F0BCCC0() __asm__("fn_7F0C9664"); // slot 147
     virtual TFLOAT Unk7F0CB044() __asm__("fn_7F0CB044"); // slot 179

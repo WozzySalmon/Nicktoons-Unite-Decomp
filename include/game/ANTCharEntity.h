@@ -107,7 +107,7 @@ public:
     virtual void Unk7F080534() __asm__("fn_7F080534"); // slot 138
     virtual void Unk7F080538() __asm__("fn_7F080538"); // slot 139
     virtual void Unk7F07BB8C() __asm__("fn_7F07BB8C"); // slot 140
-    virtual void Unk7F07C86C() __asm__("fn_7F07C86C"); // slot 141
+    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime) __asm__("fn_7F07C86C"); // slot 141
     // AGhostRat's override fn_7F0F7D64 tests r4, and its schedule passes 0
     // or 1; the base declaration must have that argument.
     virtual void Unk7F07F5BC(TINT a_iUnk) __asm__("fn_7F07F5BC"); // slot 142

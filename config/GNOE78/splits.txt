@@ -1234,10 +1234,12 @@ game/Unk7F11C6BC.cpp:
 	.ctors      start:0x7F314C2C end:0x7F314C30
 	.dtors      start:0x7F315510 end:0x7F315514
 
-game/Unk7F1216B8.cpp:
+game/ABikiniBottomRebelEntity.cpp:
 	.vmtext     start:0x7F1216B8 end:0x7F122540
 	.ctors      start:0x7F314C30 end:0x7F314C34
 	.dtors      start:0x7F315514 end:0x7F315518
+	.rodata     start:0x80073148 end:0x80073758
+	.bss        start:0x8012A0C0 end:0x8012A144
 
 game/ADripEmitter.cpp:
 	.vmtext     start:0x7F122540 end:0x7F122D24

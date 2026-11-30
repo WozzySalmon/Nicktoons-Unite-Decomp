@@ -1,0 +1,52 @@
+#ifndef GAME_ABIKINIBOTTOMREBELENTITY_H
+#define GAME_ABIKINIBOTTOMREBELENTITY_H
+
+#include "game/AFriendEntity.h"
+#include "toshi/TString8.h"
+#include "toshi/TPString8.h"
+
+class APlayerEntity;
+class TPString8;
+class TVector4;
+class TUnk7F069E78;
+
+// A Bikini Bottom rebel (0x410 bytes, 16-byte aligned). Its unit registers
+// the class and holds the overrides listed below; the other virtual slots
+// come from the parent (tools/vtdiff.py against lbl_800545E8).
+class ABikiniBottomRebelEntity : public AFriendEntity {
+    TDECLARE_CLASS();
+
+public:
+    ABikiniBottomRebelEntity();
+    virtual ~ABikiniBottomRebelEntity();
+
+    virtual void Unk7F084650(void *a_pPlayer, TINT a_iUnk, TVector4 *a_pVec); // slot 33
+    virtual void Unk7F0828CC(TUnk7F069E78 *a_pUnk); // slot 34
+    virtual void Unk7F084654(); // slot 35: pooled names of the animations
+    virtual TBOOL Unk7F08469C() { return 1; } // slot 48
+
+    virtual void Unk7F07C2F0(); // slot 133
+    virtual void *Unk7F079730(); // slot 134: adds a behaviour
+    virtual void Unk7F0797A4(); // slot 136: adds a schedule
+    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
+
+    virtual void Unk146();
+
+    bool Unk7F122164(const TPString8 &a_rName, TFLOAT a_fDeltaTime);
+    void Unk7F12223C();
+    void Unk7F1222C8();
+
+    TUINT8 m_aUnk2E0[0x10];          // 0x2E0..0x2EF: padding to the first member
+    TINT m_iUnk2F0;                  // 0x2F0
+    TPString8 m_strUnk2F4;           // 0x2F4: pooled animation name
+    ANTWorldEntity *m_pUnk2F8;       // 0x2F8: the entity found by its name
+    ANTWorldEntity *m_apUnk2FC[16];   // 0x2FC: the entities found by name
+    TString8 m_aUnk33C[16];          // 0x33C: 16 animation names
+    TFLOAT m_fUnk3FC;                // 0x3FC: time left in the current animation
+    TINT m_iUnk400;                  // 0x400
+    TINT m_iUnk404;                  // 0x404: BumpLineJustFound
+    TINT m_iUnk408;                  // 0x408: BumpLineMoveOn
+    TUINT8 m_aUnk40C[4];             // 0x40C: alignment padding
+};
+
+#endif
