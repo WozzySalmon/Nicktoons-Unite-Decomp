@@ -38,6 +38,7 @@ public:
     void Unk7F06E690(TINT a_iValue) __asm__("fn_7F06E690");
     void Unk7F06E780() __asm__("fn_7F06E780");
 
+    static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     static TUnk80195958 *ms_pSingleton __asm__("lbl_80195958");
 };
 

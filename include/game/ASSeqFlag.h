@@ -20,6 +20,10 @@ public:
 
     // Clears all the flags.
     void Clear() __asm__("fn_7F23D040");
+    // Inlined into ASSeq; the copies ProDG writes with -fno-weak are
+    // stripped, as in the other headers with inline members.
+    void Set(TINT a_iFlag) TSTRIPPED;
+    TBOOL IsSet(TINT a_iFlag) const TSTRIPPED;
 
     TINT m_iNumFlags; // 0x4
     TUINT *m_pFlags;  // 0x8: one bit per flag, 32 to a word
@@ -27,6 +31,18 @@ public:
 
 inline ASSeqFlag::ASSeqFlag()
 {
+}
+
+inline void ASSeqFlag::Set(TINT a_iFlag)
+{
+    TINT iWord = a_iFlag / 32;
+    m_pFlags[iWord] |= 1 << (a_iFlag - iWord * 32);
+}
+
+inline TBOOL ASSeqFlag::IsSet(TINT a_iFlag) const
+{
+    TINT iWord = a_iFlag / 32;
+    return (m_pFlags[iWord] & (1 << (a_iFlag - iWord * 32))) != 0;
 }
 
 #endif

@@ -21,7 +21,14 @@ public:
         __asm__("fn_7F03D92C");
     void Unk7F03D768(TINT a_iSound, TFLOAT a_fVolume) __asm__("fn_7F03D768");
     TFLOAT Unk7F03D8EC(TINT a_iId) __asm__("fn_7F03D8EC");
+    void Unk7F03DA64(TINT a_iSound, TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2) __asm__("fn_7F03DA64");
+    TINT Unk7F040FB4(TINT a_iSound) __asm__("fn_7F040FB4");
+    TFLOAT Unk7F03CAC4(TINT a_iSound) __asm__("fn_7F03CAC4");
+    TINT Unk7F03E3D0(TINT a_iSound) __asm__("fn_7F03E3D0");
+    TINT Unk7F03E370(TINT a_iSound) __asm__("fn_7F03E370");
 
+    // sdata2 constant used by the sequence sound restart; another unit owns it.
+    static const TFLOAT ms_fVolume3 __asm__("lbl_80197C6C");
     static ASoundManager *ms_pSingleton __asm__("lbl_80195730");
 };
 
