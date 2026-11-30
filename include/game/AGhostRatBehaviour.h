@@ -3,13 +3,24 @@
 
 #include "game/AEnemyBehaviour.h"
 
-// Placeholder for AGhostRat's behaviour (its class registration is in
-// game/Unk7F0F81E8.cpp, still the original's code). AGhostRat creates one in
-// slot 134 and inserts it into the entity's component list.
+// The ghost rat's enemy behaviour (0x120 bytes, like its parent). Slot 14
+// picks a schedule from the owner's component list: 0x5D if the motor is
+// not moving, 0x5C while the rat is out of range, and 0x5F when it has
+// reached the character it chases (with the chase flag set at 0x164). Slot
+// 12 reacts to the id 0x5F. The code is in game/AGhostRatBehaviour.cpp.
 class AGhostRatBehaviour : public AEnemyBehaviour {
-public:
-    static TClass ms_oClass;
+    TDECLARE_CLASS();
 
+public:
+    AGhostRatBehaviour();
+    virtual ~AGhostRatBehaviour();
+
+    virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk); // slot 12
+    virtual void Unk7F1B7760(); // slot 14
+
+    // Stand-in for a function the original linker removed: its -1.0f is
+    // in this unit's .rodata, after slot 14's constant.
+    TFLOAT UnkStripped() TSTRIPPED;
 };
 
 #endif

@@ -24,7 +24,10 @@ public:
     virtual TFLOAT Unk12() = 0;
     virtual void Unk13(TFLOAT a_fUnk) = 0;
     virtual TINT Unk14(TFLOAT a_fUnk, void *a_pUnk) = 0;
-    virtual TBOOL Unk15(TFLOAT a_fUnk = 0.0f) = 0;
+    // fn_7F0BAB28 reads no floating-point argument (only the word at 0x80
+    // and the two floats at 0x84/0x88), and main's calls pass none: this
+    // slot takes no argument.
+    virtual TBOOL Unk15() = 0;
     virtual TBOOL Unk16() = 0;
     virtual void Unk17(TVector4 &a_rOut) = 0;
     virtual void Unk18(const TVector4 &a_rVec) = 0;

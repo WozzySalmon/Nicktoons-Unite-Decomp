@@ -1081,10 +1081,12 @@ game/AGhostRat.cpp:
 	.rodata     start:0x8006B790 end:0x8006BE68
 	.bss        start:0x801292A8 end:0x8012932C
 
-game/Unk7F0F81E8.cpp:
+game/AGhostRatBehaviour.cpp:
 	.vmtext     start:0x7F0F81E8 end:0x7F0F86F8
 	.ctors      start:0x7F314BCC end:0x7F314BD0
 	.dtors      start:0x7F3154B0 end:0x7F3154B4
+	.rodata     start:0x8006BE68 end:0x8006C100
+	.bss        start:0x8012932C end:0x80129360
 
 game/AGhostRatSchedule.cpp:
 	.vmtext     start:0x7F0F86F8 end:0x7F0F8F28

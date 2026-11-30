@@ -344,7 +344,7 @@ TBOOL AAINavigator::BuildPathLocal(BuildPathState &a_rState,
 TBOOL AAINavigator::Unk7F1BD1FC(const TVector4 &a_rvGoal, void *a_pUnk,
                                 const TVector4 *a_pFacing, TFLOAT a_fDeltaTime)
 {
-    if (!m_pMotor->Unk15(0.03f))
+    if (!m_pMotor->Unk15())
         return TTRUE;
     BuildPathState oState;
     oState.m_vStart = TVector4::VEC_ZERO;

@@ -26,15 +26,13 @@ AVladBehaviour::~AVladBehaviour() {}
 
 void AVladBehaviour::Unk7F1B7760()
 {
-    // The 0.0f passed to Unk15 is this unit's first float constant.
-    TFLOAT fZero = 0.0f;
     if (((AVlad *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk498 == 8) {
         ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AVladSchedule>()->Unk7F1C1548(1);
         return;
     }
     if (m_fUnk18 > 0.2f)
         return;
-    if (((ANTWorldEntity *)m_pUnk0C)->m_pMotor->Unk15(fZero) == 0
+    if (((ANTWorldEntity *)m_pUnk0C)->m_pMotor->Unk15() == 0
         && ((AVlad *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk498 != 6) {
         m_fUnk18 = -1.0f;
         return;

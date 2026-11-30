@@ -20,7 +20,7 @@ public:
     virtual TFLOAT Unk12() __asm__("fn_7F0BC81C");
     virtual void Unk13(TFLOAT a_fUnk) __asm__("fn_7F0BC828");
     virtual TINT Unk14(TFLOAT a_fUnk, void *a_pUnk) __asm__("fn_7F0BC82C");
-    virtual TBOOL Unk15(TFLOAT a_fUnk) __asm__("fn_7F0BC834");
+    virtual TBOOL Unk15() __asm__("fn_7F0BC834");
     virtual TBOOL Unk16() __asm__("fn_7F0BC83C");
     virtual void Unk17(TVector4 &a_rOut) __asm__("fn_7F0BC844");
     virtual void Unk18(const TVector4 &a_rVec) __asm__("fn_7F0BC870");
@@ -57,7 +57,7 @@ inline TFLOAT AStaticMotor::Unk11() { return 0.0f; }
 inline TFLOAT AStaticMotor::Unk12() { return 0.0f; }
 inline void AStaticMotor::Unk13(TFLOAT a_fUnk) {}
 inline TINT AStaticMotor::Unk14(TFLOAT a_fUnk, void *a_pUnk) { return 0; }
-inline TBOOL AStaticMotor::Unk15(TFLOAT a_fUnk) { return TFALSE; }
+inline TBOOL AStaticMotor::Unk15() { return TFALSE; }
 inline TBOOL AStaticMotor::Unk16() { return TFALSE; }
 inline void AStaticMotor::Unk17(TVector4 &a_rOut) { a_rOut = TVector4::VEC_ZERO; }
 inline void AStaticMotor::Unk18(const TVector4 &a_rVec) {}
