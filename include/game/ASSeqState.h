@@ -7,7 +7,7 @@
 #include "game/TUnk7F21863C.h"
 #include "game/TUnk7F218C84.h"
 #include "game/TUnkGUIElement.h"
-#include "game/TUnk7F23AB94.h"
+#include "game/ASSeq.h"
 #include "toshi/TString8.h"
 
 class TPString8;
@@ -58,7 +58,7 @@ public:
     TString8 m_oUnk5C;              // 0x5C
     ALetterBoxHudElement m_oLetterBox; // 0x68
     TINT m_iUnkC0;                  // 0xC0
-    TUnk7F23AB94 *m_pUnkC4;         // 0xC4
+    ASSeq *m_pUnkC4;                // 0xC4: the sequence being played
     TFLOAT m_fUnkC8;                // 0xC8
     TFLOAT m_fUnkCC;                // 0xCC
     TUnk7F218C84 m_oUnkD0;          // 0xD0

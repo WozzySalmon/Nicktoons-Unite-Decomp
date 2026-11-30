@@ -1,7 +1,7 @@
 #ifndef GAME_TUNK80195F00_H
 #define GAME_TUNK80195F00_H
 
-#include "game/TUnk7F23AB94.h"
+class ASSeq;
 #include "toshi/Defines.h"
 
 // Placeholder for the object at lbl_80195F00, named after the singleton
@@ -9,8 +9,8 @@
 class TUnk80195F00 {
 public:
     TBOOL Unk7F23AC40() __asm__("fn_7F23AC40");
-    // Finds a character's model instance by its sequence name.
-    TUnk7F23AB94 *Unk7F23AB94(const TCHAR *a_szName) __asm__("fn_7F23AB94");
+    // Finds the loaded sequence (ASSeq) with this name.
+    ASSeq *Unk7F23AB94(const TCHAR *a_szName) __asm__("fn_7F23AB94");
     void Unk7F23A4AC(TFLOAT a_fDeltaTime) __asm__("fn_7F23A4AC");
 
     TUINT8 m_aUnk00[0x5C]; // 0x00..0x5B

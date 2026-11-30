@@ -60,11 +60,10 @@ ASSeqState::ASSeqState(const TString8 &a_rName, TINT a_iUnk)
 ASSeqState::~ASSeqState()
 {
     Unk7F23EE44(0);
-    if (m_pUnkC4) {
-        m_pUnkC4->Unk7F2AC218();
-        m_pUnkC4->m_pParent = TNULL;
-        if (m_pUnkC4)
-            delete m_pUnkC4;
+    if (m_pUnk38C) {
+        m_pUnk38C->RemoveFromParent();
+        if (m_pUnk38C)
+            delete m_pUnk38C;
     }
     TBOOL bChanged = TFALSE;
     for (TINT i = 0; i < 4; i++) {
@@ -97,7 +96,7 @@ void ASSeqState::Unk7F23D43C()
         pState->m_iUnk394 = 0;
                 const TFLOAT fOne = 1.0f;
         const TFLOAT fZero = 0.0f;
-        pState->m_pUnkC4->m_uiFlags &= ~1u;
+        pState->m_pUnk38C->m_uiFlags &= ~1u;
         pState->m_oUnkD0.m_pUnk60 = TNULL;
         pState->m_oUnkD0.m_pUnk64 = TNULL;
         for (TINT i = 0; i < 4; i++) {
@@ -159,7 +158,7 @@ void ASSeqState::OnInsertion()
 
     m_pUnkC4 = TUnk80195F00::ms_pSingleton->Unk7F23AB94(m_oUnk5C.m_pBuffer);
     if (m_pUnkC4 && m_iUnk388)
-        m_pUnkC4->m_iUnk18 = m_iUnk388;
+        m_pUnkC4->m_bPlaying = m_iUnk388;
 
     m_fUnkC8 = TUnk80195960::ms_pSingleton->m_pUnk164->m_fUnk98;
     m_pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(lbl_80196C1C);
@@ -299,14 +298,14 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
     TUnk80195960::ms_pSingleton->Unk7F2AC424(a_fDeltaTime);
     TUnk80195C50::ms_pSingleton->Unk7F1AC0D4(TUnk80195670::ms_pSingleton->GetUnk4());
 
-    if (m_pUnkC4->m_iUnk18 != 0) {
+    if (m_pUnkC4->m_bPlaying != 0) {
         TFLOAT fValue = 0.0f;
         ASSeqFade *pFade = (ASSeqFade *)TUnk80195F00::ms_pSingleton->m_pUnk5C;
         if (pFade->Unk7F23CDAC() && !Unk7(TNULL))
             fValue = m_fUnk3A8 + a_fDeltaTime;
         m_fUnk3A8 = fValue;
         if (m_fUnk3A8 >= 5.0f)
-            m_pUnkC4->Unk7F238F78(m_iUnk388);
+            m_pUnkC4->Stop(m_iUnk388);
         m_fUnkCC += a_fDeltaTime;
         m_oUnkD0.Unk7F218E44(a_fDeltaTime);
         return AGameState::OnUpdate(a_fDeltaTime);
