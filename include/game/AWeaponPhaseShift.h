@@ -1,0 +1,49 @@
+#ifndef GAME_AWEAPONPHASESHIFT_H
+#define GAME_AWEAPONPHASESHIFT_H
+
+#include "game/AWeapon.h"
+#include "game/TUnk80195C40.h"
+
+// Danny's phase shift (0x2C bytes). The manager at lbl_80195C40 holds the
+// four players' weapon slots and their per-player state; this weapon's
+// update (slot 11) drives its three timers through it. The code is in
+// src/game/AWeaponPhaseShift.cpp.
+//
+// The virtual functions keep their parents' names, their addresses' names
+// where the parents do not declare them (neither Toshi decomp has AWeapon).
+class AWeaponPhaseShift : public AWeapon {
+    TDECLARE_CLASS();
+
+public:
+    AWeaponPhaseShift();
+    virtual ~AWeaponPhaseShift();
+
+    // Both are inline in the original: GCC writes them after the static
+    // initialiser (fn_7F197480 and fn_7F197488).
+    TINT Unk7F18BA04() { return 2; }
+    TBOOL Unk7F18B4BC() { return TFALSE; }
+
+    void Unk7F18BA0C(TFLOAT a_fDeltaTime); // fn_7F196EB4
+    TINT Unk7F197134(TINT a_iMode); // fn_7F197134
+    void Unk7F19725C(TINT a_iMode); // fn_7F19725C
+    void Unk7F1972AC(TINT a_iMode); // fn_7F1972AC
+    void Unk7F197320(TINT a_iMode); // fn_7F197320
+    TBOOL Unk7F1973B8(); // fn_7F1973B8
+    void Unk7F1973D8(); // fn_7F1973D8
+
+    // Stand-in: the original has four zero bytes after "bad_alloc" before
+    // the first weapon name (an unused inline member returning "").
+    const TCHAR *UnkStripped() TSTRIPPED;
+
+    TINT m_iUnk10;   // 0x10: the mode
+    TFLOAT m_fUnk14; // 0x14: time until the mode ends
+    TFLOAT m_fUnk18; // 0x18
+    TINT m_iUnk1C;   // 0x1C: the secondary mode
+    TFLOAT m_fUnk20; // 0x20
+    TFLOAT m_fUnk24; // 0x24: time until the secondary mode ends
+    TFLOAT m_fUnk28; // 0x28
+};
+
+inline const TCHAR *AWeaponPhaseShift::UnkStripped() { return ""; }
+
+#endif

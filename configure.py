@@ -697,6 +697,7 @@ config.libs = [
             Object(NonMatching, "game/AGhostPirate.cpp"),
             Object(NonMatching, "game/TGUIWindow.cpp"),
             Object(NonMatching, "game/APropSprinkler.cpp"),
+            Object(NonMatching, "game/AWeaponPhaseShift.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

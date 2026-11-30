@@ -9289,3 +9289,25 @@ Things worth keeping:
     because `AWeaponWaterSpray::Unk7F19C988` nulls the caller's TRef, which
     the compiler cannot see across units. Slot 34 has the same issue.
     Slots 12/14 differ in saved registers and stack layout.
+- `game/AWeaponPhaseShift.cpp` (was `game/Unk7F1948BC.cpp`, NonMatching)
+  holds two source files: the weapon-state manager `TUnk80195C40` (0x520
+  bytes, vtable pointer at 0x51C; `include/game/TUnk80195C40.h`) and
+  `AWeaponPhaseShift`, Danny's 0x2C-byte weapon. The manager has two
+  identical 0x288-byte blocks (at +4 and +0x28C): four players' 0x24-byte
+  weapon descriptors, a growable array (`TUnk7F1952B4Buffer`) and a
+  red-black tree (`TUnk7F196928`, the generic tree with no data of its own).
+  `fn_7F196500`'s weapon-to-group mapping is a switch; the 16x3 int table
+  at 0x8008DC58 is indexed by that group.
+- `fn_7F1969A8` calls the tree's destructor (`fn_7F196958`) with its own
+  flag still in r4, which an explicit destructor call can't write; the
+  header declares `DestroyWithFlag(TINT) __asm__("_._12TUnk7F196928")`.
+- `TUnk7F2402AC` (AApplication+0x6C) holds 16 weapon-state bytes at 0x8
+  (`stbx` in `fn_7F1966F4`) and 16 `TUINT16` timers at 0x18.
+- The object at a player's 0x554 is Danny's (`ADanny::m_pUnk554`; ADanny is
+  0x590 bytes, parent APlayerEntity); the weapon tests
+  `IsA(&ADanny::ms_oClass)` first.
+- `ANTCharEntity`'s slot 94 (`fn_7F0803D4`) takes a `TINT`: both calls here
+  pass 0 in r4.
+- The 16 weapon names are one local `s_aPhaseShiftNames` table; a
+  `TSTRIPPED` member returning `""` supplies the four zero bytes after
+  `"bad_alloc"`.

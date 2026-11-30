@@ -24,6 +24,8 @@ public:
 
 class T2GenericRedBlackTree {
 public:
+    // For wrappers whose allocator is supplied by a later placement new.
+    T2GenericRedBlackTree() {}
     T2GenericRedBlackTree(T2Allocator *a_pAllocator);
     ~T2GenericRedBlackTree();
 

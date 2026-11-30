@@ -63,7 +63,8 @@ public:
     virtual TFLOAT Unk7F0803C0() __asm__("fn_7F0803C0"); // slot 91: returns 1.5f
     virtual TINT Unk7F0803CC() __asm__("fn_7F0803CC"); // slot 92: fn_7F0803CC returns the word at 0x164
     virtual void Unk7F07EB70() __asm__("fn_7F07EB70"); // slot 93
-    virtual void Unk7F0803D4() __asm__("fn_7F0803D4"); // slot 94
+    // AWeaponPhaseShift passes 0 in r4 to slot 94 (fn_7F196EB4).
+    virtual TINT Unk7F0803D4(TINT a_iUnk) __asm__("fn_7F0803D4"); // slot 94
     // fn_7F0803DC stores r4 at 0x174.
     virtual void Unk7F0803DC(TINT a_iState) __asm__("fn_7F0803DC"); // slot 95
     virtual void Unk7F07CB10() __asm__("fn_7F07CB10"); // slot 96

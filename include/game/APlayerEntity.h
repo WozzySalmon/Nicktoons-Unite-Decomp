@@ -22,6 +22,9 @@ public:
     APlayerEntity(void *a_pUnk318, const TPString8 &a_rName) __asm__("fn_7F09B190");
 
     void Unk7F0A0190(TINT a_iUnk) __asm__("fn_7F0A0190");
+    // AWeaponPhaseShift reads the weapon state and clears the collision mask.
+    TINT Unk7F0A34A8() __asm__("fn_7F0A34A8");
+    void Unk7F0A55FC() __asm__("fn_7F0A55FC");
     void Unk7F01D468() __asm__("fn_7F01D468");
     void Unk7F01D494() __asm__("fn_7F01D494");
     // Called by APlayerInputComponent when a controller event stops its repeats.

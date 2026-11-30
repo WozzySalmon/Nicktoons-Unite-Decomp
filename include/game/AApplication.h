@@ -276,7 +276,9 @@ class TUnk7F2402AC { // 0x38 bytes, at AApplication+0x6C; freed without a destru
 public:
     TUnk7F2402AC() { Init(); }
     void Init() __asm__("fn_7F2402AC");
-    TINT m_unk00[0x38 / 4];
+    TUINT8 m_aUnk00[0x8];  // 0x0..0x7
+    TUINT8 m_aUnk8[0x10];  // 0x8..0x17: weapon state bytes written by fn_7F1966F4
+    TUINT16 m_aiUnk18[0x10]; // 0x18..0x37: weapon timers
 };
 
 class TUnk7F055728 { // 0x60 bytes, at AApplication+0x24; vtable at 0x5C
