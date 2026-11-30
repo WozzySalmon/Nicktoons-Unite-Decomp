@@ -10,6 +10,4 @@
 #include "game/TUnk8019599C.h"
 #include "game/TUnk80195C40.h"
 
-TINT Unk7F196500(TINT a_iValue) __asm__("fn_7F196500");
-
 #endif

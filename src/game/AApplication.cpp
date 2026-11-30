@@ -8,6 +8,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TThread.h"
+#include "game/TUnk80195C40.h"
 
 // Functions from other files, not identified yet. C names, so they link to the
 // original code's symbols.
@@ -190,13 +191,6 @@ public:
     ~TUnk80195698(); // fn_7F026E88
     UNK_SINGLETON_STATICS(TUnk80195698, "lbl_80195698");
     TINT m_unk00[0x38 / 4];
-};
-class TUnk80195C40 { // vtable at 0x51C
-public:
-    TUnk80195C40() __asm__("fn_7F194E2C"); // fn_7F194E2C, 0x520 bytes
-    UNK_SINGLETON_STATICS(TUnk80195C40, "lbl_80195C40");
-    TINT m_unk00[0x51C / 4];
-    virtual ~TUnk80195C40();
 };
 class TUnk80195D0C { // vtable at 0x8
 public:
