@@ -11,7 +11,10 @@ public:
     TFLOAT m_fUnk0;       // 0x0
     TFLOAT m_fUnk4;       // 0x4
     TFLOAT m_fUnk8;       // 0x8
-    TUINT8 m_aUnkC[0x18]; // 0xC..0x23
+    TFLOAT m_fUnkC;       // 0xC: projectile speeds
+    TFLOAT m_fUnk10;      // 0x10: the mine's search radius
+    TUINT8 m_aUnk14[0xC]; // 0x14..0x1F
+    TFLOAT m_fUnk20;      // 0x20: the mine's roll speed
     TFLOAT m_fUnk24;      // 0x24
 };
 

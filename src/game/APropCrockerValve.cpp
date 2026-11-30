@@ -10,22 +10,19 @@
 #include "game/AAnimatableObject.h"
 #include "game/TUnk8019599C.h"
 #include "game/TUnk80195D14.h"
+#include "game/TUnk80195DB8.h"
 #include "game/APlayerEntity.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TRef.h"
 
-extern TINT lbl_80195DB8;
-extern TINT lbl_80196F14;
-extern TINT lbl_80196F18;
+extern TPString8 lbl_80196F14;
+extern TPString8 lbl_80196F18;
 extern const TFLOAT lbl_801984D0;
 // A static vector of AWorldPropAnimated's unit (0x8012A6D0).
 extern TVector4 lbl_8012A6D0;
 
 // Free functions in units that are still the original's code.
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
-void Unk7F1FF90C(TINT a_iUnk, const TVector4 *a_pVector, void *a_pUnk1, void *a_pUnk2,
-                 const TString8 &a_rStr1, const TString8 &a_rStr2, TINT a_iUnk2,
-                 const TVector4 *a_pVector2, TINT a_iUnk3, TFLOAT a_fUnk) __asm__("fn_7F1FF90C");
 
 TDEFINE_CLASS(APropCrockerValve, ANTWorldEntityAnimated, 0x10000, 16);
 
@@ -141,14 +138,15 @@ void APropCrockerValve::Unk7F084718()
         return;
     }
 
-    TINT iUnk = lbl_80195DB8;
+    TUnk80195DB8 *pMgr = TUnk80195DB8::ms_pSingleton;
     TVector4 vUnk = Unk7F0847A8();
     {
         TString8 strExplosion("fx_ddaytrooperexplosion");
         TString8 strExplosionAdd("fx_ddaytrooperexplosionadd");
         TVector4 vColour(0.992156982421875f, 0.5568600296974182f, 0.2980389893054962f, 1.0f);
-        Unk7F1FF90C(iUnk, &vUnk, &lbl_80196F18, &lbl_80196F14,
-                    strExplosion, strExplosionAdd, 0, &vColour, 1, 0.75f);
+        pMgr->Unk7F1FF90C(
+            vUnk, lbl_80196F18, lbl_80196F14, strExplosion, strExplosionAdd,
+            0, vColour, 1, 0.75f);
     }
 
     m_fUnk174 = 0.0f;

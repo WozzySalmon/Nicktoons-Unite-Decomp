@@ -2082,10 +2082,12 @@ game/AProjectilePocketPoofer.cpp:
 	.rodata     start:0x8008C190 end:0x8008C2A0
 	.bss        start:0x8012BA20 end:0x8012BA50
 
-game/Unk7F1875A8.cpp:
+game/AProjectilePopperMine.cpp:
 	.vmtext     start:0x7F1875A8 end:0x7F1891C8
 	.ctors      start:0x7F314E2C end:0x7F314E30
 	.dtors      start:0x7F31570C end:0x7F315710
+	.rodata     start:0x8008C2A0 end:0x8008C4B0
+	.bss        start:0x8012BA50 end:0x8012BA80
 
 game/AProjectileRemedy.cpp:
 	.vmtext     start:0x7F1891C8 end:0x7F1896A4

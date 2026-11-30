@@ -1,0 +1,53 @@
+#ifndef GAME_APROJECTILEPOPPERMINE_H
+#define GAME_APROJECTILEPOPPERMINE_H
+
+#include "game/AProjectile.h"
+#include "game/AModelInstance.h"
+#include "game/TUnk7F1E16F0.h"
+#include "toshi/TRef.h"
+
+class ANTWorldEntity;
+
+// A 0x80-byte, 16-aligned projectile named by the unit's
+// "AProjectilePopperMine" string: a mine with three models, a countdown and
+// a state machine in m_iUnk5C. The code is in
+// src/game/AProjectilePopperMine.cpp. The virtual functions keep the names of
+// AProjectile's slots; the new slot and the other functions are named after
+// their addresses.
+class AProjectilePopperMine : public AProjectile {
+    TDECLARE_CLASS();
+
+public:
+    AProjectilePopperMine();
+    virtual ~AProjectilePopperMine();
+
+    virtual void Unk03(TFLOAT a_fDeltaTime);
+    virtual void Unk04();
+    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual TFLOAT Unk08();
+    virtual void Unk7F189168(ANTWorldEntity *a_pOwner); // slot 11
+
+    void Unk7F18870C();
+    void Unk7F1888E0();
+    void Unk7F188B00();
+
+    TFLOAT UnkStripped1() TSTRIPPED;
+
+    TFLOAT m_fUnk40;                // 0x40: random spread, in radians
+    TFLOAT m_fUnk44;                // 0x44
+    TFLOAT m_fUnk48;                // 0x48
+    TRef<AModelInstance> m_pUnk4C;  // 0x4C: the mine's body
+    TRef<AModelInstance> m_pUnk50;  // 0x50: the pulse
+    TRef<AModelInstance> m_pUnk54;  // 0x54: the glow
+    TINT m_iUnk58;                  // 0x58: 0 or 1, picked by Unk05
+    TINT m_iUnk5C;                  // 0x5C: the state machine
+    TFLOAT m_fUnk60;                // 0x60: the arming/explosion timer
+    TFLOAT m_fUnk64;                // 0x64: the pulse timer
+    TFLOAT m_fUnk68;                // 0x68: the glow size
+    TUnk7F1E16F0 m_oUnk6C;          // 0x6C
+    ANTWorldEntity *m_pUnk7C;       // 0x7C: the owner, set by slot 11
+};
+
+#endif
