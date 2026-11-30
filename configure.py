@@ -722,6 +722,7 @@ config.libs = [
             Object(NonMatching, "game/APropTramp.cpp"),
             Object(NonMatching, "game/APhaseSoldier.cpp"),
             Object(NonMatching, "game/ASyndicateGruntBehaviour.cpp"),
+            Object(NonMatching, "game/AProjectileDoomsdayLaser.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

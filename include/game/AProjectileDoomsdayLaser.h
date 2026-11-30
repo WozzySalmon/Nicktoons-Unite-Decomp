@@ -1,0 +1,59 @@
+#ifndef GAME_APROJECTILEDOOMSDAYLASER_H
+#define GAME_APROJECTILEDOOMSDAYLASER_H
+
+#include "game/AProjectile.h"
+#include "game/AModelInstance.h"
+#include "game/AAnimatableObject.h"
+#include "game/AWeaponWaterSprayImpl.h"
+#include "game/TUnk7F1E16F0.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TRef.h"
+
+class TUnk7F022F6C;
+class ANTCharEntity;
+class ANTWorldEntity;
+
+// A 0xE0-byte projectile named by the unit's "AProjectileDoomsdayLaser"
+// string. The code is in src/game/AProjectileDoomsdayLaser.cpp.
+class AProjectileDoomsdayLaser : public AProjectile {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileDoomsdayLaser(TINT a_iUnk38, TINT a_iUnkC4, TINT a_iUnkC8);
+    virtual ~AProjectileDoomsdayLaser();
+
+    virtual void Unk03(TFLOAT a_fDeltaTime);
+    virtual void Unk04();
+    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual TFLOAT Unk08();
+    virtual TFLOAT Unk09();
+    virtual TINT Unk11();
+    virtual void Unk12(TINT a_iUnk);
+
+    TObject *Unk7F17ECD4(TINT a_iUnk);
+    void Unk7F17EFEC();
+
+    TRef<AModelInstance> m_pUnk40; // 0x40
+    AAnimatableObject *m_pUnk44;   // 0x44
+    TUnk7F022F6C *m_pUnk48;        // 0x48
+    TUnk7F22CE88Obj *m_pUnk4C;     // 0x4C
+    TFLOAT m_fUnk50;               // 0x50
+    TFLOAT m_fUnk54;               // 0x54
+    TFLOAT m_fUnk58;               // 0x58
+    TUINT8 m_aUnk5C[4];            // 0x5C
+    TMatrix44 m_mUnk60;            // 0x60
+    TFLOAT m_fUnkA0;               // 0xA0
+    ANTCharEntity *m_pUnkA4;       // 0xA4
+    TINT m_iUnkA8;                 // 0xA8
+    TFLOAT m_fUnkAC;               // 0xAC
+    TVector4 m_vUnkB0;             // 0xB0
+    TINT m_iUnkC0;                 // 0xC0
+    TINT m_iUnkC4;                 // 0xC4
+    TINT m_iUnkC8;                 // 0xC8
+    TUnk7F1E16F0 m_oUnkCC;         // 0xCC
+    TUINT8 m_aUnkDC[4];            // 0xDC
+};
+
+#endif

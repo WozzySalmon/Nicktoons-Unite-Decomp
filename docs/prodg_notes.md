@@ -10032,3 +10032,25 @@ Shared declarations changed in this job (all proved by the original asm). Baseli
   - After the rebase, main's AGhost.h was kept (the saved version had widened
     slot 95); ANTCharEntity.h was restored to main so both slot-95 declarations
     agree again. Every other unit still builds and both `OK`s pass.
+- 13 VERIFIED, 2 UNVERIFIED (_GLOBAL_.I/.D), 6 differ
+- Unit linked as NonMatching (`link.json`), bss range `0x8012B810-0x8012B840`
+- `python3 configure.py && ninja` OK (main.dol + vmtext.bin)
+- `python3 tools/check_link.py`: 210 linked units checked, 0 missing names
+
+GetClass, CreateTObject, CreateTObjectInPlace, InitialiseClass, DeinitialiseClass, _._dtor, Unk7F17ECD4, Unk07, Unk08, Unk09, Unk11, Unk12, __static_initialization_and_destruction_0
+
+- `__24AProjectileDoomsdayLaseriii` (ctor): 100 vs 71 insns, 96 differ. `m_oUnkCC` is a real member initialized in the ctor init list; original placement-newed it at end of body. Init-list construction moves it before body stores and changes codegen heavily.
+- `Unk05__24AProjectileDoomsdayLaserRC8TVector4T1`: 369 vs 368 insns, 210 differ. Improved from 364-diff state: fMin/fMax/fTwoPi locals restore f30/f31 callee-saved FPRs. Remaining diffs are dominated by r25-missing register shift (frame 0x58 vs 0x68, stmw r26 vs r25) and 2*pi loaded as rodata literal (lis/lfs) instead of `lbl_801984D0@sda21`.
+- `Unk03__24AProjectileDoomsdayLaserf`: 603 vs 630 insns, 618 differ. Large update/particle/collision/fade. Register allocation still far off (r16-r31 vs r21-r31, frame 0xf0 vs 0xe8); branch encoding differs (ble/bge vs cror/bso for float compares). Needs deeper structural work.
+- `Unk06__24AProjectileDoomsdayLaser`: 101 vs 102 insns, 24 differ. TRef cleanup/scheduling.
+- `Unk04__24AProjectileDoomsdayLaser`: 59 vs 59 insns, 12 differ. TRef local construction/scheduling and regalloc.
+- `Unk7F17EFEC__24AProjectileDoomsdayLaser`: 103 vs 99 insns, 86 differ. TRef/temp structure differs.
+
+- Point 1: removed duplicate `fScale2`; single `fScale = 1.0f - 2.0f * m_fUnkAC` used for both the comparison and the scale stores in `Unk03`.
+- Point 2: removed `extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0")`; uses in Unk05/Unk03 written as `6.283185307f` literal. Note: the literal compiles to rodata lis/lfs loads, not the original `lbl_801984D0@sda21` load, which contributes to Unk05/Unk03 diffs.
+- Point 3: removed `(ANTWorldEntity *)(void *)` cast on `Unk7F064424` return in favor of `static_cast<ANTWorldEntity *>(static_cast<void *>(...))` (plain static_cast from `TObject *` to `ANTWorldEntity *` would insert a -0x18 this-adjustment because TObject is at +0x18 in ANTWorldEntity); removed unnecessary `(AAnimatableObject *)` casts on `Unk7F021524`/`Unk7F02149C` (main returns `AAnimatableObject *`); gave `pEffect` its real type `TUnk7F22CE88Obj *`.
+- Point 4: partially addressed. Unk05 improved from 364 to 210 diffs by restoring f30/f31 callee-saved live ranges. Unk03 remains structurally off.
+
+- `lbl_801984D0` is sdata2 at 0x801984D0 (not in this unit's sdata2 range). Review requested a float literal; the compiler emits rodata constants instead of sda21 loads.
+- `lbl_8008B450` (_vt) not renamed because symbol is outside the unit's current split ranges.
+- `tools/self_check.py` not present in this worktree.

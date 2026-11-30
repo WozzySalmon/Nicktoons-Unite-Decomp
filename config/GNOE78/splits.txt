@@ -2070,10 +2070,11 @@ game/AProjectileDoodleBob.cpp:
 	.rodata     start:0x8008B1E8 end:0x8008B348
 	.bss        start:0x8012B7E0 end:0x8012B810
 
-game/Unk7F17DB40.cpp:
+game/AProjectileDoomsdayLaser.cpp:
 	.vmtext     start:0x7F17DB40 end:0x7F17F2C4
 	.ctors      start:0x7F314DFC end:0x7F314E00
 	.dtors      start:0x7F3156DC end:0x7F3156E0
+	.bss        start:0x8012B810 end:0x8012B840
 
 game/AProjectileDrip.cpp:
 	.vmtext     start:0x7F17F2C4 end:0x7F17F9E4
