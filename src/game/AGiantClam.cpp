@@ -194,7 +194,7 @@ void AGiantClam::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2
 
 void AGiantClam::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) {}
 
-void AGiantClam::Unk7F080534(AAnimationBreakpointFrame *a_pFrame)
+void AGiantClam::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
     ANTCharEntity *pChar = &static_cast<ANTCharEntity &>(*this);
     Unk7F0E088C(TNULL);

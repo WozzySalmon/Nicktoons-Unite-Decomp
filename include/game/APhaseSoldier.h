@@ -28,7 +28,7 @@ public:
     virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133
     virtual APhaseSoldierBehaviour *Unk7F079730(); // slot 134
     virtual void Unk7F0797A4(); // slot 136
-    virtual void Unk7F080534(AAnimationBreakpointFrame *a_pFrame); // slot 138
+    virtual void Unk7F080534(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
     virtual void Unk7F0BCCC0(); // slot 147
     virtual void Unk7F0BF248(); // slot 167
 

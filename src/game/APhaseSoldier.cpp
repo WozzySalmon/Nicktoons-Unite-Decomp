@@ -254,10 +254,11 @@ void APhaseSoldier::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
     }
 }
 
-void APhaseSoldier::Unk7F080534(AAnimationBreakpointFrame *a_pFrame)
+void APhaseSoldier::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
     ANTCharEntity *pChar = this;
-    if (a_pFrame->GetClass()->IsA(&AAnimationBreakpointFrame::ms_oClass)) {
+    if (a_pBreakpoint->GetClass()->IsA(&AAnimationBreakpointFrame::ms_oClass)) {
+        AAnimationBreakpointFrame *a_pFrame = static_cast<AAnimationBreakpointFrame *>(a_pBreakpoint);
         TRef<AModelInstance> oRef = pChar->m_pAnimD0->GetModelRef();
         AModelInstance *pModel = oRef.Get();
         TMatrix44 oMatrix;

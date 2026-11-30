@@ -113,7 +113,7 @@ public:
     virtual void Unk7F079814() __asm__("fn_7F079814"); // slot 135
     virtual void Unk7F0797A4() __asm__("fn_7F0797A4"); // slot 136
     virtual void Unk7F079888() __asm__("fn_7F079888"); // slot 137
-    virtual void Unk7F080534(class AAnimationBreakpointFrame *a_pFrame) __asm__("fn_7F080534"); // slot 138: APhaseSoldier reads r4
+    virtual void Unk7F080534(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk) __asm__("fn_7F080534"); // slot 138: fn_7F07B334 passes the breakpoint (r4) and an entry's word at 0xC (r5); APhaseSoldier reads r4, the enemies r5
     virtual void Unk7F080538() __asm__("fn_7F080538"); // slot 139
     virtual void Unk7F07BB8C() __asm__("fn_7F07BB8C"); // slot 140
     virtual void Unk7F07C86C(TFLOAT a_fDeltaTime) __asm__("fn_7F07C86C"); // slot 141

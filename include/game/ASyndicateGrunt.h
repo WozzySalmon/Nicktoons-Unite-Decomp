@@ -30,7 +30,7 @@ public:
     virtual void Unk7F07C2F0(TINT a_iUnk) __asm__("fn_7F0C9E94"); // slot 133
     virtual void *Unk7F079730() __asm__("fn_7F0C9578"); // slot 134
     virtual void Unk7F0797A4() __asm__("fn_7F0C95F0"); // slot 136
-    virtual void Unk7F080534(class AAnimationBreakpointFrame *a_pFrame) __asm__("fn_7F0CA270"); // slot 138
+    virtual void Unk7F080534(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk) __asm__("fn_7F0CA270"); // slot 138
     virtual void Unk7F07BB8C() __asm__("fn_7F0CA650"); // slot 140
     virtual void Unk7F07C86C(TFLOAT a_fDeltaTime) __asm__("fn_7F0CA0F0"); // slot 141
     virtual TINT Unk145() __asm__("fn_7F0CB03C"); // slot 145: returns 0
