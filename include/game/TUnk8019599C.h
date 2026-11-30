@@ -44,7 +44,10 @@ public:
     TFLOAT m_fUnk8C;       // 0x8C: the glow model's velocity
     TFLOAT m_fUnk90;       // 0x90
     TFLOAT m_fUnk94;       // 0x94: AJellyFishSchedule's slot 17 reads it
-    TUINT8 m_aUnk98[0x10]; // 0x98..0xA7
+    TUINT8 m_aUnk98[0x4];  // 0x98..0x9B
+    TFLOAT m_fUnk9C;       // 0x9C: AGiantClamBehaviour's bearing limit
+    TFLOAT m_fUnkA0;       // 0xA0: AGiantClamBehaviour's search cone
+    TFLOAT m_fUnkA4;       // 0xA4
     TFLOAT m_fUnkA8;       // 0xA8: compared with a player's squared XZ distance
     TFLOAT m_fUnkAC;       // 0xAC: the freeze ray's model spin
     TFLOAT m_fUnkB0;       // 0xB0: the freeze ray's height gain
@@ -107,7 +110,9 @@ public:
     TUnk8019599CEntry *m_pUnk2C; // 0x2C
     TUnk8019599CInner *m_pUnk30; // 0x30: AWeaponQuarterBackGear reads its float at 4
     TUnk8019599CInner *m_pUnk34; // 0x34
-    TUINT8 m_aUnk38[0x10];       // 0x38
+    TUINT8 m_aUnk38[0x8];        // 0x38..0x3F
+    TUnk8019599CInner *m_pUnk40; // 0x40: AGiantClamBehaviour's slot 29 reads its 0x4
+    TUnk8019599CInner *m_pUnk44; // 0x44: AGiantClamBehaviour's slot 14 reads its 0x4
     TUnk8019599CInner *m_pUnk48; // 0x48
     TUnk8019599CObject4C *m_pUnk4C;     // 0x4C: its eight floats at 0..0x1C are set by another unit
 

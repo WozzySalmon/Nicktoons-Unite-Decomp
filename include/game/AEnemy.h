@@ -104,7 +104,8 @@ public:
 
     TUINT8 m_aUnk2F8[0x3C4 - 0x2F8]; // 0x2F8..0x3C3
     TINT m_iUnk3C4;          // 0x3C4: bit 2 is set by ADeathZone's slot 11
-    TUINT8 m_aUnk3C8[0x3D8 - 0x3C8]; // 0x3C8..0x3D7
+    TUINT8 m_aUnk3C8[0x3D4 - 0x3C8]; // 0x3C8..0x3D3
+    TUINT m_uiUnk3D4;        // 0x3D4: bit 3 disables AGiantClamBehaviour's target checks
     TINT m_iUnk3D8;          // 0x3D8: cleared by AGhostRat's slot 46
     TINT m_iUnk3DC;          // 0x3DC: cleared by AGhostRat's slot 46
     TUINT8 m_aUnk3E0[0x400 - 0x3E0]; // 0x3E0..0x3FF

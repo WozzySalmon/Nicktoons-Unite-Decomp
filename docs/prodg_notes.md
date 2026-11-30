@@ -8691,3 +8691,40 @@ Things worth keeping for the next pass:
   "%s.tkl" string its LoadLibrary functions use is at 0x8004EA2C, inside an
   earlier source file's block. Splitting the unit further is needed before
   this .cpp could be linked Matching.
+`game/AGiantClamBehaviour.cpp` (was `game/Unk7F0E16B8.cpp`) has its real
+source but stays NonMatching: slots 14, 22 and 41 still differ in instruction
+order/stack layout. The class is a 0x120-byte AEnemyBehaviour; its slot 14
+picks one of AGiantClamSchedule's schedules (0x3C/0x3D/0x3F) from the
+target's height, XZ distance and bearing, slot 22 searches the behaviour's
+character list for the nearest clamped node, slot 27 reports APlayerEntity
+as 1 and AEnemy by its 0x2B4 flag, and slot 42 tests the target's player
+state/enemy flag.
+
+- The constructor's 5.5f/0.3f and the slot-14/22 constants are literals in
+  code; their bytes sit between the TRenderName string and the vtable. The
+  four zeros after "bad_alloc" come from a stripped inline member returning
+  `""`, and the -1.0f after the last angle constant from an inline stripped
+  float defined after the class.
+- `AAIBehaviour`'s member at 0x24 is a `T2DList<TUnk7F0AEBDCNode>` root (8
+  bytes; the following padding moves to 0x2C to keep the class 0xE0). Its
+  out-of-line `IsEmpty` copy is fn_7F00FC90, declared on the typed list.
+- The behaviour's owner pointer is the `ANTCharEntity` part of AGiantClam at
+  0x10. Its +0x3C4 flag is hence AEnemy's 0x3D4 word (a bit-3 flag), and its
+  +0x420 word is AGiantClam's `m_pUnk430`; both are declared in the real
+  classes' headers, not in a stand-in.
+- In slot 42 a direct `static_cast<AEnemy *>(ANTCharEntity *)` adds a null
+  check ProDG emits for the downcast; the original adjusts by the size of
+  AEnemy's first (0x10-byte) base with no check. Casting through void after
+  that typed byte adjustment keeps the function byte-for-byte identical.
+- AAIBehaviour's slot 42 had to return TINT and take the entity in r4 (the
+  base's code tests that entity); AEnemyBehaviour's and APlayerBehaviour's
+  declarations were updated with it. Slot 40 keeps its shared no-argument
+  declaration because AJellyFishBehaviour overrides it that way; the call
+  that stores r4 at 0xC4 is therefore made directly to the external
+  fn_7F0C3618. Slot 41's original returns the node found by slot 22, but
+  AAIBehaviour declares it void and AZombieBehaviour.cpp defines an override
+  with that void signature, so it cannot be fixed from this unit's files;
+  the slot-41 code and the slot-14 call that uses its result cannot be
+  expressed in C++ without changing that shared declaration.
+- Register allocation needs two distinct `TClass *` locals for the two IsA
+  tests in each function; reusing one changes every instruction.

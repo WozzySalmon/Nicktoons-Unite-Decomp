@@ -3,6 +3,7 @@
 
 #include "game/ANTEntityComponent.h"
 #include "toshi/T2DList.h"
+#include "game/TUnk7F0AEBDCNode.h"
 #include "toshi/TVector4.h"
 
 class ANTWorldEntity;
@@ -81,7 +82,8 @@ public:
     virtual void Unk7F1B9CA0() __asm__("fn_7F1B9CA0"); // slot 39
     virtual void Unk7F1B9C64() __asm__("fn_7F1B9C64"); // slot 40
     virtual void Unk7F1B9C6C() __asm__("fn_7F1B9C6C"); // slot 41
-    virtual void Unk7F1B91EC() __asm__("fn_7F1B91EC"); // slot 42
+    // fn_7F0C0CBC tests the entity in r4 and returns a value in r3.
+    virtual TINT Unk7F1B91EC(ANTCharEntity *a_pEntity) __asm__("fn_7F1B91EC"); // slot 42
     virtual void Unk7F1B9C38() __asm__("fn_7F1B9C38"); // slot 43
     virtual void Unk7F1B9C44() __asm__("fn_7F1B9C44"); // slot 44
     virtual void Unk7F1B9C50() __asm__("fn_7F1B9C50"); // slot 45
@@ -91,8 +93,8 @@ public:
     TUINT m_uiUnk1C;                 // 0x1C
     // AFleabotBossBehaviour's slot 14 tests bit 0 of this word.
     TUINT m_uiUnk20;                  // 0x20
-    void *m_pUnk24;                   // 0x24: player iterator list
-    TUINT8 m_aUnk28[0x9C];            // 0x28..0xC3
+    TUnk7F0AEBDCNodeList m_pUnk24;    // 0x24: list of the nearby characters
+    TUINT8 m_aUnk2C[0x98];            // 0x2C..0xC3
     TUnk80195B28Inner *m_pUnkC4;      // 0xC4
     // The next target in ASandyBehaviourEscort's escort chain.
     ANTWorldEntity *m_pUnkC8;        // 0xC8
