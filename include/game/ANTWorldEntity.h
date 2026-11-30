@@ -82,6 +82,10 @@ public:
     void Unk7F0827A0() __asm__("fn_7F0827A0");
     // Walks the component list (game/Unk7F081F8C.cpp).
     void Unk7F082720() __asm__("fn_7F082720");
+    // AJellyFish's slot 97 passes a normalised direction, a float written
+    // through r5, the frame time and five tuning floats (fn_7F082520).
+    void Unk7F082520(const TVector4 &a_rcDirection, TFLOAT &a_rfOut, TFLOAT a_fDeltaTime,
+                     TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4, TFLOAT a_f5) __asm__("fn_7F082520");
     virtual ~ANTWorldEntity(); // slot 1: fn_7F0821E4
 
     virtual void Unk4() __asm__("fn_7F0846D4"); // slot 4
@@ -215,7 +219,9 @@ public:
     TVector4 m_vUnk70;             // 0x70..0x7F: APropShakable reads a spawned entity's position here
     TFLOAT m_fUnk80;               // 0x80: scaled by APickupSolid's fn_7F148100
     TINT m_iUnk84;                 // 0x84: pathfinding flags (0x10 walk, 0x2 network)
-    TUINT8 m_aUnk88[0xC];           // 0x88..0x93
+    TINT m_iUnk88;                 // 0x88: AJellyFish's animation state
+    TFLOAT m_fUnk8C;               // 0x8C
+    TFLOAT m_fUnk90;               // 0x90
     void *m_pUnk94;                 // 0x94: set for every managed entity
     TUINT8 m_aUnk98[4];             // 0x98..0x9B
     TUnk7F074AB4 *m_pMotor;        // 0x9C

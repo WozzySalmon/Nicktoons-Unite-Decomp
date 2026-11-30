@@ -49,7 +49,8 @@ public:
     // fn_7F14FEEC reads two vectors, an output vector and a step float.
     virtual void Unk7F14FEEC(const TVector4 &a_rVec1, const TVector4 &a_rVec2,
                              TVector4 *a_pOut, TFLOAT a_fStep) __asm__("fn_7F14FEEC"); // slot 88
-    virtual void Unk7F15092C() __asm__("fn_7F15092C"); // slot 89
+    // fn_7F0D43AC reads the other entity in r4.
+    virtual void Unk7F15092C(ANTWorldEntity *a_pEntity) __asm__("fn_7F15092C"); // slot 89
 
     void Unk7F150388() __asm__("fn_7F150388");
 
@@ -63,8 +64,8 @@ public:
     TINT m_iUnk194;           // 0x194
     TINT m_iUnk198;           // 0x198
     TUINT8 m_aUnk19C[0x14];   // 0x19C
-    TUnk7F15000C m_oUnk1B0;   // 0x1B0
-    TUnk7F15000C m_oUnk1C0;   // 0x1C0
+    TVector4 m_oUnk1B0;       // 0x1B0
+    TVector4 m_oUnk1C0;       // 0x1C0
     TINT m_iUnk1D0;           // 0x1D0
     TINT m_iUnk1D4;           // 0x1D4
     TINT m_iUnk1D8;           // 0x1D8

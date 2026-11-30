@@ -120,7 +120,7 @@ TBOOL AJellyFishSchedule::Unk7F1C0EC0(TINT a_iUnk)
         Unk7F0D5D20()->Unk7F0D4B14();
         AJellyFish *pOwner = (AJellyFish *)m_pUnk0C;
         TVector4 oFrom = pOwner->m_vTranslation;
-        TVector4 oTo = Unk7F0D5D20()->m_vTranslation1C0;
+        TVector4 oTo = Unk7F0D5D20()->m_oUnk1C0;
         TVector4 oOut;
         Unk7F0D5D20()->Unk7F0D4780(oFrom, oTo, oOut);
         TINT iArg = m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1;
@@ -168,7 +168,7 @@ void AJellyFishSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     case 0x43: {
         AJellyFish *pJelly = (AJellyFish *)((ANTEntityComponent *)m_pUnk0C);
-        TVector4 oTo = pJelly->m_vTranslation1C0;
+        TVector4 oTo = pJelly->m_oUnk1C0;
         if (TVector4::VEC_ZERO.IsEqual(oTo)) {
             Unk7F1C0B78(a_iUnk, TTRUE);
             return;

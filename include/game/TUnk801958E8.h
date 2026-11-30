@@ -3,6 +3,7 @@
 
 #include "toshi/Defines.h"
 #include "toshi/TVector4.h"
+#include "game/TUnk7F063110.h"
 
 // The object the flare keeps at +0x40: the collision query reads its 0x20.
 class TUnk7F0649ListData {
@@ -36,7 +37,8 @@ public:
     struct TUnk7F063540Hit *Unk7F063540(const TVector4 &a_rStart, const TVector4 &a_rDirection, const TFLOAT &a_rDistance,
                                         void *a_pHits, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5) __asm__("fn_7F063540");
     // The search APropTransporter::Unk7F13A280 uses before its slot-14 call.
-    TINT Unk7F062DA0(const TVector4 &a_rcUnk, void *a_pUnk, void *a_pUnk2,
+    // AJellyFish reads the hit object's fields, so the result is a pointer.
+    TUnk7F063110Hit *Unk7F062DA0(const TVector4 &a_rcUnk, void *a_pUnk, void *a_pUnk2,
                      void *a_pUnk3, TINT a_iUnk, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F062DA0");
     // The projectile trace, whose hit data holds the target's TObject.
     TObject *Unk7F064424(TVector4 *a_pQuery, TFLOAT *a_pfValue, void *a_pUnk,

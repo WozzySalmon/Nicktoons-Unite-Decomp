@@ -34,7 +34,7 @@ public:
                               TVector4 *a_pVector, TFLOAT a_fUnk) __asm__("fn_7F15000C"); // slot 87
     virtual void Unk7F14FEEC(const TVector4 &a_rVec1, const TVector4 &a_rVec2,
                              TVector4 *a_pOut, TFLOAT a_fStep) __asm__("fn_7F14FEEC"); // slot 88
-    virtual void Unk7F15092C() __asm__("fn_7F15092C"); // slot 89
+    virtual void Unk7F15092C(ANTWorldEntity *a_pEntity) __asm__("fn_7F15092C"); // slot 89
 
     TINT m_iUnk260;          // 0x260
     TUINT8 m_aUnk264[0xC];   // 0x264

@@ -909,10 +909,12 @@ game/ADoomsdayTrooperShieldedUW.cpp:
 	.rodata     start:0x80062EA0 end:0x80063500
 	.bss        start:0x8012856C end:0x8012859C
 
-game/Unk7F0D38A4.cpp:
+game/AJellyFish.cpp:
 	.vmtext     start:0x7F0D38A4 end:0x7F0D531C
 	.ctors      start:0x7F314B50 end:0x7F314B54
 	.dtors      start:0x7F315434 end:0x7F315438
+	.rodata     start:0x80063500 end:0x800639B0
+	.bss        start:0x8012859C end:0x8012865C
 
 game/AJellyFishBehaviour.cpp:
 	.vmtext     start:0x7F0D531C end:0x7F0D5A14
