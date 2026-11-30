@@ -3334,10 +3334,12 @@ game/Unk7F2804F8.cpp:
 	.ctors      start:0x7F315118 end:0x7F31511C
 	.dtors      start:0x7F3159C4 end:0x7F3159C8
 
-game/Unk7F280CDC.cpp:
+game/TGUIVerticalTripletComponent.cpp:
 	.vmtext     start:0x7F280CDC end:0x7F2817AC
 	.ctors      start:0x7F31511C end:0x7F315120
 	.dtors      start:0x7F3159C8 end:0x7F3159CC
+	.rodata     start:0x800ACCA0 end:0x800ACD80
+	.bss        start:0x8012E8AC end:0x8012E908
 
 toshi/TGUIDialogBlock.cpp:
 	.vmtext     start:0x7F2817AC end:0x7F281CE0
