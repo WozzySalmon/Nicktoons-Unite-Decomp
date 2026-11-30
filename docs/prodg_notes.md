@@ -8215,3 +8215,40 @@ Things worth keeping for the next pass:
 - Slot 14 reads a `const TVector4 &`, as main's shared entity headers declare.
   Slot 17 returns a `TINT` (its code returns 0 and this unit's slot 11 compares
   it), which is why `Unk7F084614` is declared with that return type.
+- `game/AWeaponDoodleBob.cpp` (was `game/Unk7F18ED84.cpp`) has its real source
+  but stays NonMatching: the constructor, setter and throw differ in
+  register allocation and stack-slot order. Everything else verifies:
+  GetClass, both create functions, the two empty class functions, the timer,
+  state reset, slot-12 virtual, destructor, class registration, static
+  initialiser and `_GLOBAL_.I/.D` names.
+  - The class is a 0x20-byte AWeapon. Its TClass is built with
+    `TObject::ms_oClass` as the parent (not `AWeapon::ms_oClass`), version
+    0x10000, size 0x20, alignment 4. The model is loaded by the name
+    `"bob_paperplane"`; the entity lookup uses `"ch_r_locator"`.
+  - Writing the four fields in the constructor's initializer list made it
+    VERIFIED. `lbl_8008D044` really holds 0.0f (checked with
+    `fncmp.original_bytes`), so `m_fUnk10` starts at zero, not one.
+  - Main now makes `AWeapon::m_pUnk04` a `TRef<AModelInstance>`, so the
+    constructor writes `m_pUnk04 = pManager->Unk7F05F25C(oName);` and the
+    destructor writes `m_pUnk04 = TNULL;`: no local counted pointers, no
+    `TUnk7F05D870Delete` and no pointer-to-member tricks. The setter and
+    throw use `TRef<AModelInstance>` locals for the entity's model.
+  - The 13-slot vtable adds one virtual after AWeapon's twelve: slot 12 is
+    `Unk7F18F3D0` (state 1, timer 0), a real C++ name. The throw uses main's
+    `TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x12, vStart, vVelocity)`,
+    which returns `TUnk7F16D7CC *`; `m_pUnk1C` has that type and calls its
+    `Unk7F17DAE0` and `Unk7F17D9FC` (declared on main's TUnk7F16D7CC).
+    There is no second definition of AProjectileDoodleBob here.
+  - The word at +0xB4 is main's `TUnk7F16D7CC::m_bUnkB4` (`TBOOL`, a whole
+    word): this unit ORs 0x20 into it, AWeaponFlareGun/AProjectileFlare
+    store 0/1. No union is needed and neither other unit was changed.
+    The speed floats at +0x1C/+0x20/+0x24 of
+    `TUnk8019599C::ms_pSingleton->m_pUnk08` are main's
+    `TUnk8019599CEntry` members, added at those offsets in the rebased
+    header; other users of the header still build and match.
+  - The object in `lbl_80195B98` is `include/game/TUnk80195B98.h`:
+    constructor `fn_7F12AB84`, size 0x70, vtable at +0x6C;
+    `delete ms_pSingleton` calls its virtual destructor with mode 3.
+  - Floats are literals; the 1/2^31 scale and its bias come from main's
+    inline `TRandom::GetFloat`. The header comment names
+    `src/game/AWeaponDoodleBob.cpp`.

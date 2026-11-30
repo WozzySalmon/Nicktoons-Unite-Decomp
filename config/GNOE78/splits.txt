@@ -2089,10 +2089,12 @@ game/Unk7F18D698.cpp:
 	.ctors      start:0x7F314E4C end:0x7F314E50
 	.dtors      start:0x7F31572C end:0x7F315730
 
-game/Unk7F18ED84.cpp:
+game/AWeaponDoodleBob.cpp:
 	.vmtext     start:0x7F18ED84 end:0x7F18F4EC
 	.ctors      start:0x7F314E50 end:0x7F314E54
 	.dtors      start:0x7F315730 end:0x7F315734
+	.rodata     start:0x8008CFE8 end:0x8008D100
+	.bss        start:0x8012BC60 end:0x8012BC90
 
 game/AWeaponFlareGun.cpp:
 	.vmtext     start:0x7F18F4EC end:0x7F18FBD8
