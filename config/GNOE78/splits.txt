@@ -549,10 +549,13 @@ game/Unk7F0768D4.cpp:
 	.ctors      start:0x7F314A64 end:0x7F314A68
 	.dtors      start:0x7F31534C end:0x7F315350
 
-game/Unk7F0805A8.cpp:
+game/ANTEntityManager.cpp:
 	.vmtext     start:0x7F0805A8 end:0x7F081F8C
 	.ctors      start:0x7F314A68 end:0x7F314A6C
 	.dtors      start:0x7F315350 end:0x7F315354
+	.rodata     start:0x80054AE8 end:0x80054C38
+	.bss        start:0x80126BBC end:0x80126BF0
+	.sdata      start:0x801959D0 end:0x801959D8
 
 game/Unk7F081F8C.cpp:
 	.vmtext     start:0x7F081F8C end:0x7F0848B4

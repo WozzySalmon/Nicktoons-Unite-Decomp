@@ -11,7 +11,7 @@
 #include "toshi/TMatrix44.h"
 #include "game/TUnk7F1277E8.h"
 #include "game/APropBomb.h"
-#include "game/TUnk801959D0.h"
+#include "game/ANTEntityManager.h"
 #include "game/TUnk7F05EF50.h"
 #include "game/AAnimatableObject.h"
 #include "game/TUnk7F069E78.h"
@@ -39,7 +39,7 @@ void TUnk7F1277E8::Unk7F127888()
 {
     APropBomb *pBomb = TNULL;
     for (TUINT i = 0; i <= 2; i++) {
-        pBomb = static_cast<APropBomb *>(TUnk801959D0::ms_pSingleton->Unk7F080774(&APropBomb::ms_oClass));
+        pBomb = static_cast<APropBomb *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&APropBomb::ms_oClass));
         pBomb->m_iUnk250 = i;
         Unk7F127A94(&m_oArray8, &pBomb);
     }

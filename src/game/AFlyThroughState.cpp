@@ -89,7 +89,7 @@ TBOOL AFlyThroughState::OnUpdate(TFLOAT a_fDeltaTime)
     }
 
     TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFD80(0);
-    TUnk801959D0::ms_pSingleton->Unk7F0809E4(a_fDeltaTime);
+    ANTEntityManager::ms_pSingleton->Unk7F0809E4(a_fDeltaTime);
     TUnk80195C20::ms_pSingleton->Unk7F16D41C(a_fDeltaTime);
     TUnk80195D30::ms_pSingleton->Unk7F1D8C40(a_fDeltaTime);
     TUnk80195960::ms_pSingleton->Unk7F082B5C(a_fDeltaTime);

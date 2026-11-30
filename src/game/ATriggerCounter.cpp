@@ -9,7 +9,7 @@
 #include "game/APlayerEntity.h"
 #include "game/TUnk801959B8.h"
 #include "game/TUnk80195958.h"
-#include "game/TUnk801959D0.h"
+#include "game/ANTEntityManager.h"
 #include "game/TUnk80195D08.h"
 #include "game/TUnk80195D14.h"
 #include "toshi/TStringManager.h"
@@ -61,11 +61,11 @@ void ATriggerCounter::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 void ATriggerCounter::Unk7F084654()
 {
     TINT i;
-    TUnk801959D0 *pSingleton;
-    m_pActivator = TUnk801959D0::ms_pSingleton->Unk7F081A3C(m_strActivator);
+    ANTEntityManager *pSingleton;
+    m_pActivator = ANTEntityManager::ms_pSingleton->Unk7F081A3C(m_strActivator);
     for (i = 0; i < 0x21; i++) {
         if (m_aStartTargets[i] && m_aStartTargets[i].m_iStrLen) {
-            pSingleton = TUnk801959D0::ms_pSingleton;
+            pSingleton = ANTEntityManager::ms_pSingleton;
             TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), m_aStartTargets[i]);
             m_apTargets[i] = pSingleton->Unk7F081A3C(strName);
         } else {

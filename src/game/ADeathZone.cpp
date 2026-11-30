@@ -16,7 +16,7 @@
 #include "game/TUnk7F069E78.h"
 #include "game/TUnk80195960.h"
 #include "game/TUnk8019599C.h"
-#include "game/TUnk801959D0.h"
+#include "game/ANTEntityManager.h"
 #include "game/TUnk80195D14.h"
 #include "game/TUnk80195F00.h"
 #include "game/AWeaponGhostFist.h"
@@ -111,7 +111,7 @@ void ADeathZone::Unk7F084654()
         ANTWorldEntity *pFound;
         {
             TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), *pString, 0);
-            pFound = TUnk801959D0::ms_pSingleton->Unk7F081A3C(oName);
+            pFound = ANTEntityManager::ms_pSingleton->Unk7F081A3C(oName);
         }
         *pResult = pFound;
         pResult++;

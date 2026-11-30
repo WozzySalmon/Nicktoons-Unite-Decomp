@@ -26,7 +26,9 @@ class TUnk7F0AFC6C;
 class TUnk7F23A0D8 {
 public:
     virtual ~TUnk7F23A0D8(); // slot 1: fn_7F23A0D8
-    virtual void Unk7F23A12C() __asm__("fn_7F23A12C"); // slot 2
+    // ANTEntityManager::Unk7F081798 calls this slot and passes the returned
+    // pointer to TString8::CompareNoCase; fn_7F23A12C leaves that pointer in r3.
+    virtual TString8 *Unk7F23A12C() __asm__("fn_7F23A12C"); // slot 2
     virtual void Unk7F23A134() __asm__("fn_7F23A134"); // slot 3
     virtual void Unk4() = 0;
     // The original passes a mode and a properties pointer to slot 5, and
@@ -55,7 +57,7 @@ public:
 // arguments) unless a comment gives the code that shows it. When your code
 // calls a slot, fix its type here from the call. The members are the ones
 // decompiled code reads, with padding between them.
-class ANTWorldEntity : public TUnk7F23A0D8, public TObject {
+class ANTWorldEntity : public TUnk7F23A0D8, public TObject, public T2SList<ANTWorldEntity>::Node {
     TDECLARE_CLASS();
 
 public:
@@ -188,7 +190,10 @@ public:
         return TNULL;
     }
 
-    TUINT8 m_aUnk1C[4];            // 0x1C
+    // ANTEntityManager's entity-list node is this base at 0x1C; returning it
+    // from a member avoids a null check on the base conversion.
+    T2SList<ANTWorldEntity>::Node *GetEntityNode() { return this; }
+
     class TUnk7F068444 *m_pUnk20;  // 0x20
     TINT m_iUnk24;                 // 0x24: flags (| 0xA in ACalamitousCollisionEntity)
     T2GenericSList::Node m_oRoot;  // 0x28: the list of components
@@ -205,7 +210,9 @@ public:
     TUINT8 m_aUnk70[0x10];         // 0x70..0x7F
     TFLOAT m_fUnk80;               // 0x80: scaled by APickupSolid's fn_7F148100
     TINT m_iUnk84;                 // 0x84: pathfinding flags (0x10 walk, 0x2 network)
-    TUINT8 m_aUnk88[0x14];          // 0x88..0x9B
+    TUINT8 m_aUnk88[0xC];           // 0x88..0x93
+    void *m_pUnk94;                 // 0x94: set for every managed entity
+    TUINT8 m_aUnk98[4];             // 0x98..0x9B
     TUnk7F074AB4 *m_pMotor;        // 0x9C
     TUnk7F0AFC6C *m_pUnkA0;       // 0xA0
     AAIMoveProbe *m_pMoveProbe;    // 0xA4

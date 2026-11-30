@@ -16,7 +16,7 @@
 #include "game/TUnk7F1C9FA4.h"
 #include "game/TUnk8019565C.h"
 #include "game/TUnk80195958.h"
-#include "game/TUnk801959D0.h"
+#include "game/ANTEntityManager.h"
 #include "game/TUnk80195D40.h"
 #include "game/TUnk80195F00.h"
 #include "game/TUnk80195F28.h"
@@ -89,7 +89,7 @@ void AActorTokenMiniGame::Unk7F084654()
     TString8 *pStr = m_aStr294;
     for (TINT i = 0x21; i != 0; i--) {
         if (*pStr && pStr->Length()) {
-            TUnk801959D0 *pSingleton = TUnk801959D0::ms_pSingleton;
+            ANTEntityManager *pSingleton = ANTEntityManager::ms_pSingleton;
             TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), *pStr, TNULL);
             *ppEntity = pSingleton->Unk7F081A3C(oName);
         } else {

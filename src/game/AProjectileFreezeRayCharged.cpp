@@ -12,7 +12,7 @@
 #include "game/TUnk7F05EF50.h"
 #include "game/TUnk801959A0.h"
 #include "game/TUnk8019599C.h"
-#include "game/TUnk801959D0.h"
+#include "game/ANTEntityManager.h"
 #include "game/TUnk801959A0.h"
 #include "game/TUnk80195C20.h"
 #include "game/TUnk80195DA0.h"
@@ -64,7 +64,7 @@ AProjectileFreezeRayCharged::AProjectileFreezeRayCharged()
     m_oRef40->Unk7F05D2F0(vScale);
 
     m_pUnk64 = static_cast<ACrystalCentre *>(
-        TUnk801959D0::ms_pSingleton->Unk7F080774(&ACrystalCentre::ms_oClass));
+        ANTEntityManager::ms_pSingleton->Unk7F080774(&ACrystalCentre::ms_oClass));
     {
         TString8 oName("fx_icecrystal03", 0);
         m_pUnk64->Unk7F1FA494(pParams->m_fUnkC4);

@@ -12,7 +12,7 @@
 #include "game/ATimmyWeapon.h"
 #include "game/TUnk7F069E78.h"
 #include "game/TUnk80195870.h"
-#include "game/TUnk801959D0.h"
+#include "game/ANTEntityManager.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 
@@ -84,7 +84,7 @@ void APropWaterCrater::Unk7F13C748(const TVector4 &a_rUnk1, const TVector4 &a_rC
                                    TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3)
 {
     m_fUnk114 = 0.15f;
-    m_pUnk110 = (APropWater *)TUnk801959D0::ms_pSingleton->Unk7F080774(&APropWater::ms_oClass);
+    m_pUnk110 = (APropWater *)ANTEntityManager::ms_pSingleton->Unk7F080774(&APropWater::ms_oClass);
 
     TVector4 vUnk1(a_rUnk1);
     TVector4 vUnk2(a_rUnk2);

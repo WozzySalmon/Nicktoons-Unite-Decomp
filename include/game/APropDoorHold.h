@@ -3,7 +3,7 @@
 
 #include "game/APropDoor.h"
 #include "game/TUnk7F069E78.h"
-#include "game/TUnk801959D0.h"
+#include "game/ANTEntityManager.h"
 #include "toshi/TPString8.h"
 
 // A door that holds itself open while its child triggers are held (0x1C0

@@ -17,6 +17,7 @@ public:
     static TUnk7F05EF50 *ms_pUnk801958A0 __asm__("lbl_801958A0");
     // Finds a model by its name; the caller passes the result's slot in r3.
     TUnk7F021D50Model *Unk7F05F088(TString8 &a_rResult) __asm__("fn_7F05F088");
+    AModelInstance *Unk7F05F15C(const TString8 &a_rName) __asm__("fn_7F05F15C");
 
     AModelInstance *Unk7F05F25C(const TString8 &a_rName) __asm__("fn_7F05F25C");
     void Unk7F05F410(AModelInstance *a_pModel) __asm__("fn_7F05F410");

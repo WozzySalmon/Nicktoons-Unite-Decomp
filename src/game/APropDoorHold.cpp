@@ -37,7 +37,7 @@ void APropDoorHold::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     if (pProperty->m_iUnk08 == 7) {
         const char **pValues = pProperty->m_pUnk10;
         for (TINT i = 0; i < pProperty->m_iUnk0C && i <= 1; i++) {
-            TUnk801959D0 *pMgr = TUnk801959D0::ms_pSingleton;
+            ANTEntityManager *pMgr = ANTEntityManager::ms_pSingleton;
             {
                 TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), pValues[i], 0);
                 m_apUnk1A8[i] = pMgr->Unk7F081A3C(strName);
@@ -49,7 +49,7 @@ void APropDoorHold::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
             }
         }
     } else {
-        TUnk801959D0 *pMgr = TUnk801959D0::ms_pSingleton;
+        ANTEntityManager *pMgr = ANTEntityManager::ms_pSingleton;
         {
             TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), (const char *)pProperty->m_pUnk10, 0);
             m_apUnk1A8[0] = pMgr->Unk7F081A3C(strName);

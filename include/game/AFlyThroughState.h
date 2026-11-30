@@ -11,7 +11,7 @@
 #include "game/TUnk80195960.h"
 #include "game/TUnk80195C20.h"
 #include "game/TUnk80195670.h"
-#include "game/TUnk801959D0.h"
+#include "game/ANTEntityManager.h"
 #include "game/TUnk80195AE0.h"
 #include "game/TUnk80195C50.h"
 #include "game/TUnk80195D14.h"

@@ -21,8 +21,12 @@ struct TUnk7F075B94Result {
     void *m_pUnk04;
 };
 
+class ANTEntityManager;
+
 class TUnk801959A0 {
 public:
+    void Unk7F075F0C(ANTEntityManager *a_pManager, TINT a_iUnk1, TINT a_iUnk2,
+                     TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TFLOAT a_fUnk4) __asm__("fn_7F075F0C");
     TUnk7F075B94Result *Unk7F075B94(const void *a_pKey, TUINT32 *a_pCount, TUnk801959A0Callback *a_pCallback,
                       TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TFLOAT a_fRadius) __asm__("fn_7F075B94");
     // Registers a moved entity in the grid: the world prop's slots 12/14

@@ -8,7 +8,7 @@
 #include "game/APickupNickTokenGold.h"
 #include "game/APickupSubquestToken.h"
 #include "game/TUnk7F14A874.h"
-#include "game/TUnk801959D0.h"
+#include "game/ANTEntityManager.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "toshi/TPString8.h"
@@ -27,12 +27,12 @@ void Unk7F13F060(T2GenericSList *a_pList) __asm__("fn_7F13F060");
 static ANTWorldEntity *Unk7F14A7A4(TINT a_iIndex)
 {
     switch (a_iIndex) {
-    case 0: return TUnk801959D0::ms_pSingleton->Unk7F080774(&APickupPower::ms_oClass);
-    case 1: return TUnk801959D0::ms_pSingleton->Unk7F080774(&APickupHealth::ms_oClass);
-    case 2: return TUnk801959D0::ms_pSingleton->Unk7F080774(&APickupNickToken::ms_oClass);
-    case 3: return TUnk801959D0::ms_pSingleton->Unk7F080774(&APickupNickTokenSilver::ms_oClass);
-    case 4: return TUnk801959D0::ms_pSingleton->Unk7F080774(&APickupNickTokenGold::ms_oClass);
-    case 5: return TUnk801959D0::ms_pSingleton->Unk7F080774(&APickupSubquestToken::ms_oClass);
+    case 0: return ANTEntityManager::ms_pSingleton->Unk7F080774(&APickupPower::ms_oClass);
+    case 1: return ANTEntityManager::ms_pSingleton->Unk7F080774(&APickupHealth::ms_oClass);
+    case 2: return ANTEntityManager::ms_pSingleton->Unk7F080774(&APickupNickToken::ms_oClass);
+    case 3: return ANTEntityManager::ms_pSingleton->Unk7F080774(&APickupNickTokenSilver::ms_oClass);
+    case 4: return ANTEntityManager::ms_pSingleton->Unk7F080774(&APickupNickTokenGold::ms_oClass);
+    case 5: return ANTEntityManager::ms_pSingleton->Unk7F080774(&APickupSubquestToken::ms_oClass);
     default: return TNULL;
     }
 }

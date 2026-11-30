@@ -16,7 +16,7 @@
 #include "game/TUnk7F05EF50.h"
 #include "game/TUnk8019599C.h"
 #include "game/TUnk801959A0.h"
-#include "game/TUnk801959D0.h"
+#include "game/ANTEntityManager.h"
 #include "game/TUnk80195C20.h"
 #include "game/TUnk7F1FBFBC.h"
 #include "game/AProjectileDebris.h"
@@ -41,21 +41,21 @@ TUnk7F1FBFBC::TUnk7F1FBFBC()
     m_pUnk284 = TNULL;
 
     for (TINT i = 0; i < 0x60; i++) {
-        ACrystalIce *pIce = static_cast<ACrystalIce *>(TUnk801959D0::ms_pSingleton->Unk7F080774(&ACrystalIce::ms_oClass));
+        ACrystalIce *pIce = static_cast<ACrystalIce *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&ACrystalIce::ms_oClass));
         m_apUnk04[i] = pIce;
         TString8 oName("fx_icecrystal03");
         pIce->Unk7F1FA050();
     }
 
     for (ACrystalFire **p = m_apUnk184; p != m_apUnk184 + 0x20; p++) {
-        ACrystalFire *pFire = static_cast<ACrystalFire *>(TUnk801959D0::ms_pSingleton->Unk7F080774(&ACrystalFire::ms_oClass));
+        ACrystalFire *pFire = static_cast<ACrystalFire *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&ACrystalFire::ms_oClass));
         *p = pFire;
         TString8 oName("fx_cleftguyfire");
         pFire->Unk7F1FA050();
     }
 
     for (ACrystalFireCrack **p = m_apUnk204; p != m_apUnk204 + 0x20; p++) {
-        ACrystalFireCrack *pCrack = static_cast<ACrystalFireCrack *>(TUnk801959D0::ms_pSingleton->Unk7F080774(&ACrystalFireCrack::ms_oClass));
+        ACrystalFireCrack *pCrack = static_cast<ACrystalFireCrack *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&ACrystalFireCrack::ms_oClass));
         *p = pCrack;
         TString8 oName("fx_cleftguycrack");
         pCrack->Unk7F1FA050();

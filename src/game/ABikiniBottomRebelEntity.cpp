@@ -16,7 +16,7 @@
 #include "game/TUnk80196100.h"
 #include "game/TUnk80195D40.h"
 #include "game/TUnk80195F28.h"
-#include "game/TUnk801959D0.h"
+#include "game/ANTEntityManager.h"
 #include "game/TUnk80195958.h"
 #include "game/TUnk8019565C.h"
 #include "toshi/TPString8Static.h"
@@ -134,7 +134,7 @@ void ABikiniBottomRebelEntity::Unk7F084654()
         if (rString != TNULL && (TUINT)rString.m_iStrLen > 0) {
             TPString8 strTemp = TPString8::Create(TUnk80196050::GetTPString8Pool(),
                                                   rString, TNULL);
-            m_apUnk2FC[i] = TUnk801959D0::ms_pSingleton->Unk7F081A3C(strTemp);
+            m_apUnk2FC[i] = ANTEntityManager::ms_pSingleton->Unk7F081A3C(strTemp);
         } else {
             m_apUnk2FC[i] = TNULL;
         }

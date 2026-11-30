@@ -7,7 +7,7 @@
 #include "toshi/TRenderName.h"
 #include "game/APropTransporter.h"
 #include "game/TUnk801958E8.h"
-#include "game/TUnk801959D0.h"
+#include "game/ANTEntityManager.h"
 #include "toshi/TPString8Pool.h"
 #include "toshi/TStringManager.h"
 #include "toshi/Defines.h"
@@ -40,7 +40,7 @@ void APropTransporter::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
 void APropTransporter::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    TUnk801959D0 *pSingleton = TUnk801959D0::ms_pSingleton;
+    ANTEntityManager *pSingleton = ANTEntityManager::ms_pSingleton;
     TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
     TUnk7F13ED24 *pList = this;
 
