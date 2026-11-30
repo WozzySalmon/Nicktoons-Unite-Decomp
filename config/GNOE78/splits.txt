@@ -2022,10 +2022,12 @@ game/AProjectileGhostWail.cpp:
 	.rodata     start:0x8008BF38 end:0x8008C058
 	.bss        start:0x8012B9C0 end:0x8012B9F0
 
-game/Unk7F185EE4.cpp:
+game/AProjectileGruntBomb.cpp:
 	.vmtext     start:0x7F185EE4 end:0x7F186D10
 	.ctors      start:0x7F314E24 end:0x7F314E28
 	.dtors      start:0x7F315704 end:0x7F315708
+	.rodata     start:0x8008C058 end:0x8008C190
+	.bss        start:0x8012B9F0 end:0x8012BA20
 
 game/AProjectilePocketPoofer.cpp:
 	.vmtext     start:0x7F186D10 end:0x7F1875A8

@@ -18,6 +18,8 @@ public:
     // Plays a sound at a position with an explicit volume (AActor's slot 11).
     void Unk7F03D92C(TINT a_iSound, const TVector3 &a_rcPosition, TFLOAT a_fVolume)
         __asm__("fn_7F03D92C");
+    void Unk7F03D768(TINT a_iSound, TFLOAT a_fVolume) __asm__("fn_7F03D768");
+    TFLOAT Unk7F03D8EC(TINT a_iId) __asm__("fn_7F03D8EC");
 
     static ASoundManager *ms_pSingleton __asm__("lbl_80195730");
 };

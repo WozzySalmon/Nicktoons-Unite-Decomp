@@ -8124,3 +8124,65 @@ Things worth keeping for the next pass:
   `Unk7F05BBDC` is main's const member, and `lbl_801958A0` is read through main's
   declaration. Changing APickupMega's slot-79 signature shifts later `.rodata`
   by 0x10 and breaks the OK check, so main's declaration is kept.
+- `game/AProjectileGruntBomb.cpp` (was `game/Unk7F185EE4.cpp`) is linked as
+  NonMatching: 13 of 18 functions verify. The differing ones are the
+  constructor (`__20AProjectileGruntBomb`, 3 store-order differences),
+  `Unk05` (`Unk05__20AProjectileGruntBombRC8TVector4T1`, 0x7F18606C) and
+  `Unk03` (`Unk03__20AProjectileGruntBombf`, 0x7F186408). All of the unit's
+  `.rodata` (0x8008C058-0x8008C190), the vtable, the class name and the
+  `TClass` in `.bss` (0x8012B9F0) match; `main.dol` and `vmtext.bin` pass
+  `OK` and `check_link.py` reports 0 missing names.
+  - The 0x80-byte AProjectile starts a named particle effect with two
+    particles in `Unk05`, moves them and the owner's model joint in `Unk03`,
+    traces for a hit, plays/ramps a looping sound (`Unk7F186ADC`,
+    `Unk7F186B90`) and releases its particles in `Unk06`. Slot 8 (`Unk07`)
+    forwards to `Unk06`; slot 9 returns the effect phase at 0x58.
+  - `Unk03` keeps the model in a `TRef<AModelInstance>`; its constructor and
+    destructor match the original's hand-written reference-count sequence.
+    It also keeps two separate copies of the victim's slot-33 hit call, but
+    ProDG merges them into one shared tail, unlike the original. `Unk05`
+    loads π and the int-to-float conversion constant into different float
+    registers here, so its 144 instructions differ from the original's 139.
+  - The -1.0f at the end of the unit's constants (0x8008C114) is unused by
+    every retained function. A `TSTRIPPED` member `StrippedConstant()`
+    declared in the class and defined in the .cpp emits it just before the
+    vtable; an inline definition in the header emitted it after the class
+    name instead, and a free TSTRIPPED function was rejected by self-check.
+  - The byte-cast entity adjustments were replaced by `static_cast`:
+    `static_cast<ANTCharEntity &>(*pVictim)` for the hit's TObject at +0x18
+    and `static_cast<TObject *>(m_pUnk40)` for the firing entity. Using main's
+    `TUnk7F1E16F0` (constructor/destructor of the 0x10-byte object at +0x60)
+    instead of a duplicate address-named class costs the three post-call
+    zero stores in the constructor: ProDG emits them in increasing offset
+    order, the original in 0x4C, 0x74, 0x48 order. Calling the constructor
+    from the body with placement new added a null check, so the object is
+    constructed in the member initializer list. The matrix is copied with
+    `AsBasisVector4(BASISVECTOR_RIGHT)`; both effect pointers are typed as
+    `TUnk7F22CF48Obj *` (the object `fn_7F21D4E8` returns), with a cast to
+    `TUnk7F22CE88Obj *` only for `fn_7F22CE88`. No extra declaration was
+    added to main's effect classes.
+  - Shared headers extended: `ASoundManager` gained `Unk7F03D768` (two
+    arguments) and `Unk7F03D8EC`; `ANTCharEntity` gained a flag at 0x2B4.
+    Main's `Unk7F03CE84` already returns the sound id, `ANTWorldEntity`
+    already has `m_pUnk34`, `AWeaponWaterSprayImpl` already has `m_vUnk20`,
+    and `TUnk801958E8::Unk7F063540` keeps main's `TINT` return (a handle
+    class would be returned through a hidden pointer by GCC 2.95 and break
+    the other callers); this unit uses the same C-style handle-to-result
+    cast as `AProjectileCrockerSpawnGrunt` and `AProjectileWaterBomb`.
+    `TUnk801958E8::TUnk7F0649Hit::m_iUnk10` keeps main's `TINT` type: the
+    asm and AProjectilePlanktonPulseGrenade show it holds a TObject pointer,
+    but renaming it would require editing nine other units, which this
+    worktree may not change, so this unit casts that word to `TObject *`.
+    Main's
+    `AWeaponShrinkGunTargets.h` and `TUnk7F063540.h` are included, so my
+    earlier duplicate `TUnk80195D50`, `APropPlatform`, result-struct and
+    collision-record placeholders were dropped. `Unk7F1E0B30` is called with main's
+    declaration; this unit leaves two pointer arguments at zero where the
+    original leaves unrelated register values.
+  - Retried both large mismatches: typing the shield victim as `AShield *`
+    did not stop ProDG from merging the two slot-33 call tails, and writing
+    the initial phase as integer `0` did not change Unk05's float-register
+    allocation. Splitting the two particle pointers into separate fields
+    fixed nothing in the constructor and broke `Unk06`, so they are an array
+    again. The analogous `AProjectilePocketPoofer::Unk03` on main also has an
+    unmatched frame and register allocation.

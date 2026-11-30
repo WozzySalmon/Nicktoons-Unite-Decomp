@@ -1,0 +1,56 @@
+#ifndef GAME_APROJECTILEGRUNTBOMB_H
+#define GAME_APROJECTILEGRUNTBOMB_H
+
+#include "game/AParticle.h"
+#include "game/AProjectile.h"
+#include "game/AWeaponWaterSprayImpl.h"
+#include "game/TUnk7F1E16F0.h"
+
+class ANTCharEntity;
+class APlayerEntity;
+class TPString8;
+
+// A 0x80-byte projectile named by the unit's "AProjectileGruntBomb" string.
+// It derives from AProjectile (a T2GenericDList::Node at 0 and a TObject at
+// +8). Unk05 starts a particle effect with two particles, Unk03 steers them
+// and traces for a hit, and Unk06 releases them. The code is in
+// src/game/AProjectileGruntBomb.cpp.
+class AProjectileGruntBomb : public AProjectile {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileGruntBomb();
+    virtual ~AProjectileGruntBomb();
+
+    virtual void Unk03(TFLOAT a_fDeltaTime);
+    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual TFLOAT Unk08() { return m_fUnk58; }
+
+    void Unk7F186298(const TVector4 &a_rUnk20);
+    void Unk7F186ADC(TBOOL a_bStart);
+    void Unk7F186B90(TFLOAT a_fDeltaTime);
+
+    // Stand-ins for functions the original's linker removed. The constant
+    // of the second one stays in .rodata before the vtable.
+    TSTRIPPED TFLOAT StrippedConstant();
+    TSTRIPPED TFLOAT StrippedNegOne();
+
+    APlayerEntity *m_pUnk40;       // 0x40: the entity that fired the projectile
+    TUnk7F22CF48Obj *m_pUnk44;     // 0x44: the particle effect
+    AParticle *m_apUnk48[2];       // 0x48, 0x4C: its two particles
+    TINT m_iUnk50;                 // 0x50: a second effect is active
+    TINT m_iUnk54;                 // 0x54: the model joint
+    TFLOAT m_fUnk58;               // 0x58: the effect's phase
+    TUnk7F22CF48Obj *m_pUnk5C;     // 0x5C: the impact effect
+    TUnk7F1E16F0 m_oUnk60;         // 0x60
+    TINT m_iUnk70;                 // 0x70: the looping sound
+    TINT m_iUnk74;                 // 0x74: whether it is playing
+    TFLOAT m_fUnk78;               // 0x78: its volume
+    TUINT8 m_aUnk7C[4];            // 0x7C..0x7F
+};
+
+inline TFLOAT AProjectileGruntBomb::StrippedConstant() { return m_fUnk58; }
+
+#endif
