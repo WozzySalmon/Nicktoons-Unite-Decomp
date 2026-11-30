@@ -5,6 +5,7 @@
 #include "toshi/TRenderContext.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector2.h"
+#include "toshi/TKeyframeLibraryManager.h"
 
 class TCameraObject;
 class TResource;
@@ -119,10 +120,10 @@ public:
     TUINT8 m_aUnk18[0xC8];   // 0x18..0xE0
     TUINT32 m_auiUnkE0[3];    // 0xE0: copied into world render packets
     TUINT8 m_aUnkEC[0x74];    // 0xEC..0x160
-    // TModel.cpp and AKeyFrameLibraryManager.cpp both read the library
-    // manager here (the original addresses it as TRenderInterface+0x160).
-    TKeyframeLibraryManager *m_pKeyframeLibraryManager; // 0x160
-    TUINT8 m_aUnk164[0x53C]; // 0x164..0x6A0
+    // The renderer's keyframe library manager is embedded here: TModel and
+    // AKeyFrameLibraryManager take its address (`addi r3, rX, 0x160`).
+    TKeyframeLibraryManager m_oKeyframeLibraryManager; // 0x160
+    TUINT8 m_aUnk16C[0x534]; // 0x16C..0x6A0
 
     static TRenderInterface *ms_pSingleton __asm__("lbl_80197BCC");
 };

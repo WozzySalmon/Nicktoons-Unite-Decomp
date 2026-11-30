@@ -117,7 +117,7 @@ AKeyFrameLibraryManager *TSingleton<AKeyFrameLibraryManager>::ms_pSingleton = TN
 
 static inline TKeyframeLibraryManager *GetLibraryManager()
 {
-    return TRenderInterface::GetSingleton()->m_pKeyframeLibraryManager;
+    return &TRenderInterface::GetSingleton()->m_oKeyframeLibraryManager;
 }
 
 AKeyFrameLibraryManager::AKeyFrameLibraryManager()

@@ -9,6 +9,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
+#include "toshi/TKeyframeLibraryManager.h"
 
 class TFile;
 class TSkeleton;
@@ -86,21 +87,6 @@ public:
     TAnimTranslationKey *m_pTranslations; // 0x1C
     TAnimQuaternionKey *m_pQuaternions;   // 0x20
     TFLOAT *m_pScales;                    // 0x24
-};
-
-class TKeyframeLibraryManager {
-public:
-    TKeyframeLibraryManager() __asm__("fn_7F2A1DEC");
-    ~TKeyframeLibraryManager();
-
-    // Reads a library from a file (OpenBarnyard reads a TRB file instead).
-    TKeyframeLibrary *LoadLibrary(TFile *a_pFile) __asm__("fn_7F2A1E80");
-    TKeyframeLibrary *LoadLibrary(const TCHAR *a_szFilePath) __asm__("fn_7F2A1F64");
-    void UnloadLibrary(TKeyframeLibrary *a_pLibrary) __asm__("fn_7F2A1FE8");
-    TKeyframeLibrary *GetLibrary(const TCHAR *a_szName) __asm__("fn_7F2A2044");
-
-    TQList<TKeyframeLibrary> m_List; // 0x0
-    TINT m_iNumLibraries;            // 0x8
 };
 
 class TSkeletonSequenceBone {
