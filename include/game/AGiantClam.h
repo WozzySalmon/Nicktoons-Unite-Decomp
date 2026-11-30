@@ -2,19 +2,53 @@
 #define GAME_AGIANTCLAM_H
 
 #include "game/AEnemy.h"
+#include "toshi/T2DynamicVector.h"
+#include "toshi/T2GlobalAllocator.h"
+#include "toshi/TPString8.h"
 
-class TPString8;
+extern T2GlobalAllocator lbl_80197624;
 
-// Placeholder for the giant clam enemy (0x440 bytes), whose own unit is
-// game/Unk7F0DFAB0.cpp. Its behaviour's owner pointer is the ANTCharEntity
-// part at 0x10, so the word the behaviour reads at +0x420 is m_pUnk430 here.
-// The flag at +0x3C4 is AEnemy::m_uiUnk3D4 (bit 3).
+class APlayerEntity;
+class APlayerInputComponent;
+class AStaticMotor;
+class ANTWorldEntity;
+
+// The giant clam enemy (0x440 bytes), parent AEnemy. It keeps a list of the
+// players near it, a position to aim at and a target. Its main vtable is
+// lbl_800667E8, its TObject vtable lbl_80066D88, its TUnk7F13ED24 vtable
+// lbl_800667C8 and its vector's vtable lbl_80066DB0. The code is in
+// src/game/AGiantClam.cpp (was game/Unk7F0DFAB0.cpp).
 class AGiantClam : public AEnemy {
-public:
-    AGiantClam(const TPString8 &a_rName) __asm__("fn_7F0DFB48");
+    TDECLARE_CLASS();
 
-    TUINT8 m_aUnk400[0x430 - 0x400]; // 0x400..0x42F
-    void *m_pUnk430;                 // 0x430: the enemy being handled
+public:
+    AGiantClam();
+    virtual ~AGiantClam(); // slot 1
+
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32 (main)
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual TINT Unk7F08470C(); // slot 56
+    virtual void Unk7F084790(void *a_pUnk, TINT a_iUnk); // slot 65
+    virtual void Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut); // slot 126
+    virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133
+    virtual void *Unk7F079730(); // slot 134: returns the new behaviour
+    virtual void Unk7F079814(); // slot 135
+    virtual void Unk7F0797A4(); // slot 136
+    virtual void Unk7F080534(); // slot 138
+    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
+    virtual TINT Unk145(); // slot 145
+    virtual void Unk7F0BCCC0(); // slot 147
+
+    // Non-virtual helpers.
+    AStaticMotor *Unk7F0DFD04();
+    void Unk7F0E088C(ANTCharEntity *a_pTarget);
+
+    T2DynamicVector<ANTWorldEntity *> m_vecPlayers; // 0x400: nearby players
+    TUINT8 m_aUnk418[0x8];             // 0x418..0x41F
+    TVector4 m_vUnk420;                // 0x420
+    ANTCharEntity *m_pUnk430;          // 0x430: the target being handled
+    TUINT8 m_aUnk434[0xC];             // 0x434..0x43F
 };
 
 #endif

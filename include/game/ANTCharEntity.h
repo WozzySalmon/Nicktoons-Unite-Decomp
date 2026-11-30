@@ -127,6 +127,8 @@ public:
     void Unk7F079494() __asm__("fn_7F079494");
     void Unk7F079564() __asm__("fn_7F079564");
     void Unk7F07A5C4(TINT a_iUnk) __asm__("fn_7F07A5C4");
+    // Called by AGiantClam's constructor before its other components.
+    void Unk7F082720() __asm__("fn_7F082720");
 
     TUINT8 m_aUnk150[0x8];   // 0x150..0x157
     TFLOAT m_fUnk158;        // 0x158: copied from the rat's tuning data
@@ -144,7 +146,9 @@ public:
     TFLOAT m_fUnk178;        // 0x178: the escort's event cooldown
     TINT m_iUnk17C;          // 0x17C (AEnemy's 0x18C)
     TINT m_iUnk180;          // 0x180 (AEnemy's 0x190)
-    TUINT8 m_aUnk184[0x28];  // 0x184..0x1AB
+    TUINT8 m_aUnk184[0xC];   // 0x184..0x18F
+    TINT m_iUnk190;          // 0x190: set by AGiantClam
+    TUINT8 m_aUnk194[0x18];  // 0x194..0x1AB
     TINT m_iUnk1AC;          // 0x1AC: decremented by AGhostRat's helper
     TUINT8 m_aUnk1B0[0x7C];  // 0x1B0..0x22B
     TINT m_iUnk22C;          // 0x22C: set to 1 on a character in a death zone
@@ -156,7 +160,7 @@ public:
     TINT m_iUnk29C;          // 0x29C: APropPlayerTeleport tests it for Danny
     TUINT8 m_aUnk2A0[0x14];  // 0x2A0..0x2B3
     TINT m_iUnk2B4;          // 0x2B4: blocks AGhostRat's interrupt
-    // APropTrigger's slot 72 reads the entity at 0x2B8 (its TObject
+    // The entity whose component list AGiantClam walks (its TObject
     // subobject is at +0x18); main's padding covered 0x2B8..0x2CF.
     TObject *m_pUnk2B8;      // 0x2B8
     TUINT8 m_aUnk2BC[0x10];  // 0x2BC..0x2CB

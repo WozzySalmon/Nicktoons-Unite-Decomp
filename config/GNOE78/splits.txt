@@ -984,10 +984,12 @@ game/AGhostGeneric.cpp:
 	.rodata     start:0x80066068 end:0x80066730
 	.bss        start:0x80128AF0 end:0x80128B2C
 
-game/Unk7F0DFAB0.cpp:
+game/AGiantClam.cpp:
 	.vmtext     start:0x7F0DFAB0 end:0x7F0E16B8
 	.ctors      start:0x7F314B7C end:0x7F314B80
 	.dtors      start:0x7F315460 end:0x7F315464
+	.rodata     start:0x80066730 end:0x80066DD8
+	.bss        start:0x80128B2C end:0x80128B5C
 
 game/AGiantClamBehaviour.cpp:
 	.vmtext     start:0x7F0E16B8 end:0x7F0E2164

@@ -5,6 +5,7 @@
 #include "toshi/TVector4.h"
 
 class APlayerEntity;
+class ANTWorldEntity;
 
 // The object at the players' 0x2B0 (its size is unknown). It holds four
 // (flag, effect) pairs from 0x0 and a mode at 0x24; fn_7F1DFD80 sets the
@@ -13,6 +14,8 @@ class APlayerEntity;
 class TUnk80195D142B0 {
 public:
     void Unk7F1DFD80(TINT a_iMode) __asm__("fn_7F1DFD80");
+    // AGiantClam passes the target and a grab/release flag.
+    void Unk7F1DFDFC(ANTWorldEntity *a_pTarget, TINT a_iUnk) __asm__("fn_7F1DFDFC");
 
     TUINT8 m_aUnk00[0x24];
     TINT m_iMode; // 0x24

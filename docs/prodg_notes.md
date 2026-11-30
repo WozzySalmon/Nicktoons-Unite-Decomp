@@ -9595,3 +9595,44 @@ Things worth keeping:
   - Main's `PProperties` uses `TDList<PProperty>`: `LoadFromProperties` walks `GetProperties().Begin()/End()` and reads the name and array through `PProperty::GetName()/GetValue()`. `TUnk80195D1C`'s singleton is held in a typed pointer; `Unk7F1C7740` is a non-static member. `Unk7F027A38`/`Unk7F027B70` are typed static callbacks (receiver, owner, event), cast to `TGenericListener::t_Callback` when registered. There are no `reinterpret_cast`s in this unit.
   - The D-pad mapping in the older game is UP=16, DOWN=17, LEFT=18, RIGHT=19; `TUnk80195698::Unk7F026F80` only verifies with that order. `Unk7F027DA8` returns -1 for a non-GC device, and `Unk7F027D10` takes the command by const reference (its mangled name changed accordingly).
   - ProDG writes static data members declared with `__asm__("lbl_...")` as absolute `lwz rX,0(0)` in a scratch compile, while the game uses sda21; this is a relocation kind difference in fncmp, not a source difference. Renaming the three vtables to the original `lbl_800482A0/C8/F8` made the destructor and `Init` comparison targets checkable. The include chain `AApplication.h -> ANickToonsWorldState.h -> TUnk801956A0.h` has no cycle.
+- `game/AGiantClam.cpp` (was `game/Unk7F0DFAB0.cpp`) has its real source but
+  stays NonMatching after the rebase onto main: 17 of 29 functions verify byte
+  for byte, 2 have matching instructions with unresolved targets, and 10
+  differ. Both build OKs and `check_link.py` (0 missing names) still pass.
+
+  The class is a trap enemy (0x440 bytes, parent AEnemy). It keeps a
+  `T2DynamicVector<ANTWorldEntity *>` of nearby players at 0x400, a target
+  position at 0x420 and the target character at 0x430. It builds a static
+  motor, a behaviour and a schedule, lists nearby players each frame, and
+  switches animations on schedule ids 0x3C-0x3F.
+
+  Matching findings:
+  - The five former helper functions are now the virtual overrides
+    themselves (slots 126/133/138/141/147), using main's signatures. The
+    unit now compiles exactly 29 functions, like the original. The inline
+    thunks and separate address-named helpers are gone; their symbols were
+    renamed to the compiled override names.
+  - The nearby-player vector is a plain `T2DynamicVector<ANTWorldEntity *>`;
+    Clear, Size, PushBack(const T &) and the inline destructor are the
+    template's copies at fn_7F0E14BC/DC/E4/F0, all four verified. Their
+    symbols and the vector's vtable were renamed to the compiled names and
+    the unit owns its .rodata/.bss ranges.
+  - `m_pUnk430` and `Unk7F0E088C`'s argument are `ANTCharEntity *`, as in
+    AGiantClamBehaviour. Player-only fields/calls use `static_cast` after the
+    original's `IsA(&APlayerEntity::ms_oClass)` test; the AEnemy-only slots
+    147/178 use the same `void *` downcast pattern as the behaviour unit.
+    `m_pUnk320` and `Unk7F0A5660()` keep main's `APropBomb *`/`AShield *`
+    types. Added `APlayerEntity::m_iUnk340` at its original offset.
+  - Slot 11 now includes slot 149/52/178 checks, the held-bomb slot 33 call,
+    the `pUnk2B8` component list and the input component; Unk7F0E088C now
+    includes slot 178, the held-bomb slot 33 call, slot 82/25/85/109/14 and
+    both component-list branches. They are still 387/470 of 419/587
+    instructions from matching; the remaining gaps are register allocation
+    and manual component-loop shapes.
+  - The real AGiantClam.h replaces main's placeholder and keeps its
+    `m_pUnk430` word and AEnemy's `m_uiUnk3D4`; AGiantClamBehaviour's own
+    header is included, so no stand-in class remains. Slots 133/141 take
+    TINT/TFLOAT as main declares.
+  - The remaining differences are register allocation and the original's
+    word-store copy in slot 126; the address-named helpers cover shared slots
+    whose declarations lack the arguments the original reads.

@@ -30,6 +30,9 @@ public:
     // Called by APlayerInputComponent when a controller event stops its repeats.
     void Unk7F09C8C8() __asm__("fn_7F09C8C8");
     void Unk7F0A5668(TINT a_iUnk) __asm__("fn_7F0A5668");
+    // Called by AGiantClam when it grabs and releases a player.
+    void Unk7F0A5498(TINT a_iUnk) __asm__("fn_7F0A5498");
+    TINT Unk7F0A6F0C() __asm__("fn_7F0A6F0C");
     // The shield in this player's 0x3A8 slot (fn_7F0A5660).
     AShield *Unk7F0A5660() __asm__("fn_7F0A5660");
     ANTWorldEntity *Unk7F0A0CE8(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F0A0CE8");
@@ -108,7 +111,9 @@ public:
     TINT m_pUnk318;                // 0x318: the player index used for respawns
     TUINT8 m_aUnk31C[0x4];         // 0x31C..0x31F
     APropBomb *m_pUnk320;         // 0x320: the bomb a player is carrying
-    TUINT8 m_aUnk324[0x44C - 0x324]; // 0x324..0x44B
+    TUINT8 m_aUnk324[0x1C];          // 0x324..0x33F
+    TINT m_iUnk340;                  // 0x340: the player's held prop flag
+    TUINT8 m_aUnk344[0x44C - 0x344]; // 0x344..0x44B
     TUnk7F0AEAF8 *m_pUnk44C;       // 0x44C: ADannyBehaviour's slot 25
     TUINT8 m_aUnk450[0x4DC - 0x450]; // 0x450..0x4DB
     TINT m_iUnk4DC;                // 0x4DC: ATriggerCounter's slot 43
