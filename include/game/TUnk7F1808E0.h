@@ -14,7 +14,7 @@ class AProjectileFlare;
 // emitted after its static initialiser.
 class TUnk7F1808E0 : public TUnk7F1808E0Base {
 public:
-    virtual TBOOL Unk5(ANTWorldEntity *a_pEntity);
+    virtual TBOOL Unk5(TUnk7F063540Hit *a_pHit);
     virtual TBOOL Unk7(ANTWorldEntity *a_pEntity) __asm__("fn_7F069940");
     virtual ~TUnk7F1808E0();
 

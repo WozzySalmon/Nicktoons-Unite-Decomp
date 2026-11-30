@@ -178,8 +178,8 @@ void AProjectileAirBlastGrenade::Unk7F178AD0(TFLOAT a_fDeltaTime)
     }
 
     if (TUnk801958E8::ms_pSingleton->Unk7F063540(
-            vPrev, vDelta, fDistance, &oList, m_pUnk48->m_iUnk20,
-            0, 0x28, iFlags, lbl_80198068) != TNULL) {
+            vPrev, vDelta, fDistance, &oList, (void *)m_pUnk48->m_iUnk20,
+            TNULL, 0x28, iFlags, lbl_80198068) != TNULL) {
         Unk7F0649E0(&itBegin, &oList);
         Unk7F0649F4(&itEnd, &oList);
         if (itBegin.m_iUnk0 != itEnd.m_iUnk0 || itBegin.m_pUnk4 != itEnd.m_pUnk4) {

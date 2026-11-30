@@ -9517,3 +9517,75 @@ Things worth keeping:
 - `TUnk7F18AF44` was deleted: the powerup data is `AAnimatableObject`, `Unk7F18AF44` returns that type, `Unk7F18AFF0` takes it and reads `m_oUnk18.m_pNamedAnimationSet` / `GetModelInstance()`. `AWeapon::Unk7F18B644` now takes `const TVector4 &`. `unitcmp.py` outputs for ATimmyWeapon, AWeapon, AWeaponAirBlaster, AWeaponGhostFist and AWeaponFreezeRay are byte-for-byte unchanged before and after these edits (no unit got worse).
 
 - `TUnk7F18B048` and `TUnk7F18B0A0` were deleted from `ATimmyWeapon.h`; `Unk7F18AFF0` uses `ANamedAnimationSet::Unk7F023B34` and `AAnimatableObject::Unk7F05BBAC`. `unitcmp` has `fn_7F18AFF0` back at 103 vs 103 / 64 differ, the same as main. `fn_7F186EC4` was restored to main's mangled name and the call goes through `AProjectilePocketPoofer`, the class in the original's relocation.
+- `game/AProjectileFreezeRay.cpp` (was `game/Unk7F1820F8.cpp`) has its real
+  source but stays NonMatching: `Unk03`, `Unk7F182A04` and the callback's
+  `Unk04` still differ. The constructor, destructor, `Unk05`, `Unk06`,
+  `Unk07`, `Unk7F182934`, the class registration and the static initialiser
+  are VERIFIED, as is `fn_7F182EBC` (13 instructions); the two
+  `_GLOBAL_.I/.D` stubs are UNVERIFIED as usual before a Matching link.
+  The 0x480-byte, 16-aligned projectile derives from `AProjectile` (the
+  `T2GenericDList::Node` at 0 puts its vtable pointer at +8). It overrides
+  `Unk03` (trace the segment travelled and release on a hit), `Unk05`
+  (pick a random lifetime, start the effect and aim its cross product),
+  `Unk06` (release the effect) and the pure `Unk07` (call `Unk06` virtually).
+  Its 16 trail matrices at 0x70 are indexed by the counter at 0x470; the
+  trace helper uses 256 OPCODE hit records and two traces, the second one
+  with a normal filter.
+  - The callback derives from main's `TUnk7F1808E0Base`, so slots 1-4 and 6
+    use main's declarations; it overrides slot 5 (`Unk5`) and slot 7
+    (`fn_7F069940`) and supplies the out-of-line destructor in slot 8.
+    `Unk5` takes its real argument, main's `TUnk7F063540Hit *`. Main's base
+    and derived headers were changed to that virtual signature. Because
+    AProjectileFlare.cpp's definition was changed to that signature and
+    reads the entity from `a_pHit->m_pUnk34`; Flare's fncmp summary is
+    unchanged. WaterSpray's `TUnk8008C780Obj::Unk5` was changed the same way
+    and its symbol renamed; that unit is back to 13/17 VERIFIED.
+    ProDG moves the vtable pointer to +0x14 for a polymorphic class that
+    declares data; deriving keeps the inherited pointer at 0 and the owner
+    at +4, as in main's `TUnk7F1808E0`. Main's `TUnk7F063540Hit` was split
+    at 0x34/0x38 (a `TObject *` and a halfword) while keeping its 0x40 size;
+    `TUnk7F180914` was left as main had it. The trace records use main's
+    `TUnk7F0649HitArray`. The entity conversion is
+    `static_cast<ANTWorldEntity &>`; no byte casts remain.
+  - `Unk5` (slot 5) and the deleting destructor (slot 8) are written out of
+    line after the static initialiser, in that order, as in the original.
+    That is what makes ProDG emit both functions and the query vtable;
+    keeping either inline leaves them out of the object. A `TSTRIPPED`
+    stand-in is not needed. `lbl_8008BA58` is renamed to
+    `_vt.12TUnk7F182EBC` in link.json.
+  - Main's `TUnk8019599CInner` now names the floats through 0x94 and
+    `m_fUnkA8`; the four floats at 0x98..0xA4 were added by splitting its
+    `m_aUnk98[0x10]`, keeping the class size. `TUnk80195C20.h` is main's
+    unchanged `m_aUnkB8[0x8]`; reading bit 0x80 uses `m_aUnkB8[0]`.
+    `Unk7F233D80` and `lbl_801984D0` come from main's
+    `AWeaponWaterSprayImpl.h` and `AWeaponGhostFist.h`; the two result
+    objects now use main's `TUnk80195DA0::ms_pSingleton->Unk7F1FD598` and
+    `TUnk7F1FBFBC::ms_pSingleton->Unk7F1FBC1C`. The first trace uses
+    main's `TUnk801958E8::Unk7F063D0C`, both traces in `Unk7F182A04` use
+    main's `Unk7F063540` with its hit array, and the hit-to-entity step uses
+    the one-argument `Unk7F069704(void *)`. The callback uses main's
+    four-argument slot 32 `ANTWorldEntity::Unk7F0836B8`. The effect at +0x68
+    is a typed `TUnk7F22CE88Obj *`. The value at +0x40's object +0x20 is a
+    real `void *m_pUnk20` (as in AProjectileDebris and AAINavigator): it is
+    passed uncast to `Unk7F063D0C`'s `void *a_pFilter`. Main's
+    `Unk7F063540` now declares its filter and callback parameters as
+    `void *`, matching the pointers the original passes in r7/r8; main's
+    callers were updated to pass pointers or TNULL, and their fncmp summaries
+    are unchanged (they are all NonMatching). `afDistance[2]` was replaced
+    by the two original locals; both distances are loaded from m_fUnk9C as
+    in the original (0x1470 and 0x1474 on its stack), and each trace
+    initializes its 256 hit records in its own loop.
+  - `Unk03` still differs: 341 vs 348 instructions (register allocation,
+    stack offsets and the float-constant register). `Unk7F182A04` still
+    differs: 247 vs 264 instructions (register allocation and the trace
+    vectors' stack layout). `Unk04` still differs: 56 vs 62 instructions;
+    the original calls vtable slot 32 with four arguments (a pointer plus
+    three zeroes), while main's `ANTWorldEntity::Unk7F0836B8` declares two,
+    so the shared declaration was not changed. Grouping the hit list and its
+    records in one local struct does give the original's 0x10 list / 0x14
+    records layout and the seven saved GPRs.
+  - `.rodata` would be 0x8008B9B0-0x8008BB20 (`bad_alloc`, TTextureFactory's
+    three strings, the constants, the query vtable, the class vtable and the
+    class name) and `.bss` the 0x30 `ms_oClass` at 0x8012B900. link.json has
+    all eleven renames; the unit is linked NonMatching so the original bytes
+    are used.

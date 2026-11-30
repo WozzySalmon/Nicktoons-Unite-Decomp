@@ -155,8 +155,8 @@ void AProjectileFlare::Unk03(TFLOAT a_fDeltaTime)
         TUnk7F1808E0 oCallback;
         oCallback.m_pOwner = this;
         if (TUnk801958E8::ms_pSingleton->Unk7F063540(
-                vStart, vDelta, fDistance, &oHits, m_pUnk40->m_iUnk20,
-                (TINT)&oCallback, 0x20, 0xC1, lbl_80198068) != 0) {
+                vStart, vDelta, fDistance, &oHits, (void *)m_pUnk40->m_iUnk20,
+                &oCallback, 0x20, 0xC1, lbl_80198068) != 0) {
             Unk7F1802D0();
         }
         return;
@@ -294,11 +294,10 @@ TFLOAT AProjectileFlare::Unk08()
     return 1.5625f;
 }
 
-TBOOL TUnk7F1808E0::Unk5(ANTWorldEntity *a_pEntity)
+TBOOL TUnk7F1808E0::Unk5(TUnk7F063540Hit *a_pHit)
 {
     TClass *pTriggerClass = &APropTrigger::ms_oClass;
-    TUnk7F180914 *pArg = (TUnk7F180914 *)a_pEntity;
-    TObject *pObject = pArg->m_pObj34;
+    TObject *pObject = a_pHit->m_pUnk34;
     ANTWorldEntity *pEntity = &static_cast<ANTWorldEntity &>(*pObject);
     if (pEntity->GetClass()->IsA(pTriggerClass) != 0) {
         pEntity->Unk7F0836B8(*pObject, TNULL, TNULL, TNULL);

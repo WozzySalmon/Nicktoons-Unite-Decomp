@@ -199,7 +199,7 @@ void AProjectileFleabotBossBomb::Unk03(TFLOAT a_fDeltaTime)
         }
 
         ANTWorldEntity *pResult = (ANTWorldEntity *)TUnk801958E8::ms_pSingleton->Unk7F063540(
-            vStart, vDirection, fDistance, &oList, (TINT)m_pUnk40->m_pUnk20, 0, 0, -0x93, lbl_80198068);
+            vStart, vDirection, fDistance, &oList, m_pUnk40->m_pUnk20, TNULL, 0, -0x93, lbl_80198068);
         if (pResult == TNULL) {
             if (m_oUnk60.m_pUnk8)
                 m_oUnk60.Unk7F1E18F0();

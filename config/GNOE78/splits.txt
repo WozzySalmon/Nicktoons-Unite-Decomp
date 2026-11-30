@@ -2086,10 +2086,12 @@ game/AProjectileFleabotBomb.cpp:
 	.rodata     start:0x8008B890 end:0x8008B9B0
 	.bss        start:0x8012B8D0 end:0x8012B900
 
-game/Unk7F1820F8.cpp:
+game/AProjectileFreezeRay.cpp:
 	.vmtext     start:0x7F1820F8 end:0x7F183040
 	.ctors      start:0x7F314E10 end:0x7F314E14
 	.dtors      start:0x7F3156F0 end:0x7F3156F4
+	.rodata     start:0x8008B9B0 end:0x8008BB20
+	.bss        start:0x8012B900 end:0x8012B930
 
 game/AProjectileFreezeRayCharged.cpp:
 	.vmtext     start:0x7F183040 end:0x7F1841C4

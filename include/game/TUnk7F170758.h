@@ -10,7 +10,7 @@
 class TUnk7F170758 {
 public:
     TUINT8 m_aUnk00[0x30];
-    TINT m_iUnk30;         // 0x30
+    void *m_pUnk30;         // 0x30
     TUINT8 m_aUnk34[0x3DC]; // 0x34..0x40F
     TINT m_iUnk410;        // 0x410
 };

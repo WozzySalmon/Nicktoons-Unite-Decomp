@@ -122,7 +122,7 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
         }
         TUINT32 uiCount = 0;
         TUnk7F063540VladResult *pHit = (TUnk7F063540VladResult *)TUnk801958E8::ms_pSingleton->Unk7F063540(
-            m_vUnk10, m_vUnk20, fDistance, aHits, 0, 0, 0, 0x27, -0x294);
+            m_vUnk10, m_vUnk20, fDistance, aHits, TNULL, TNULL, 0, 0x27, -0x294);
         if (pHit) {
             if ((pHit->m_pEntity->GetClass()->IsA(&AEnemy::ms_oClass) == false ||
                  static_cast<ANTCharEntity *>(pHit->m_pEntity)->m_iUnk29C != 0) &&

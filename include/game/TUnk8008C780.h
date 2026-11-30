@@ -22,7 +22,7 @@ public:
 // fn_7F069940.
 class TUnk8008C780Obj : public TUnk7F1808E0Base {
 public:
-    virtual TBOOL Unk5(ANTWorldEntity *a_pEntity);
+    virtual TBOOL Unk5(TUnk7F063540Hit *a_pHit);
     virtual TBOOL Unk7(ANTWorldEntity *a_pEntity) __asm__("fn_7F069940");
     virtual ~TUnk8008C780Obj() {}
 

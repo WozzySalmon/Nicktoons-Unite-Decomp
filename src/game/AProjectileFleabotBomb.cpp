@@ -183,8 +183,8 @@ void AProjectileFleabotBomb::Unk03(TFLOAT a_fDeltaTime)
         }
 
         TUnk7F063540Hit *pHit = (TUnk7F063540Hit *)TUnk801958E8::ms_pSingleton->Unk7F063540(
-            oStart, oDirection, fDistance, aHits, (TINT)m_pOwner40->m_pUnk20,
-            lbl_80198068, 0, -0x93, lbl_80198068);
+            oStart, oDirection, fDistance, aHits, m_pOwner40->m_pUnk20,
+            (void *)lbl_80198068, 0, -0x93, lbl_80198068);
         if (pHit) {
             TVector4 oImpact = oStart + oDirection * fDistance;
             ASoundManager::ms_pSingleton->Unk7F03CE84(0x10A, oImpact.AsVector3(), -1.0f);

@@ -74,7 +74,7 @@ void AProjectileWaterSpray::Unk03(TFLOAT a_fDeltaTime)
         pIgnore = m_pUnk40->m_pUnk20;
 
     pResult = (TUnk7F063540WaterBombResult *)TUnk801958E8::ms_pSingleton->Unk7F063540(
-        vUnk10, vUnk20, fDistance, &oList, (TINT)pIgnore, (TINT)&oCallback, 0, 0x41, lbl_80198068);
+        vUnk10, vUnk20, fDistance, &oList, pIgnore, &oCallback, 0, 0x41, lbl_80198068);
     if (pResult != TNULL) {
         TVector4 oStep;
         TVector4 oHit;
@@ -166,9 +166,9 @@ void AProjectileWaterSpray::Unk7F18AB18(AParticle *a_pParticle, void *a_pEntity,
 }
 
 
-TBOOL TUnk8008C780Obj::Unk5(ANTWorldEntity *a_pEntity)
+TBOOL TUnk8008C780Obj::Unk5(TUnk7F063540Hit *a_pHit)
 {
-    TObject *pResultObject = a_pEntity->m_pUnk34;
+    TObject *pResultObject = a_pHit->m_pUnk34;
     TClass *pClass;
     pClass = &APropTrigger::ms_oClass;
     if (pResultObject->GetClass()->IsA(pClass)) {

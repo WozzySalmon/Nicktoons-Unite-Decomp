@@ -35,7 +35,7 @@ public:
     // The ray cast: the first hit, or TNULL (fn_7F063540 returns r21, set
     // from a list entry's word at 0x20 or a found record).
     struct TUnk7F063540Hit *Unk7F063540(const TVector4 &a_rStart, const TVector4 &a_rDirection, const TFLOAT &a_rDistance,
-                                        void *a_pHits, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5) __asm__("fn_7F063540");
+                                        void *a_pHits, void *a_pFilter, void *a_pCallback, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5) __asm__("fn_7F063540");
     // The search APropTransporter::Unk7F13A280 uses before its slot-14 call.
     // AJellyFish reads the hit object's fields, so the result is a pointer.
     TUnk7F063110Hit *Unk7F062DA0(const TVector4 &a_rcUnk, void *a_pUnk, void *a_pUnk2,
@@ -58,6 +58,8 @@ public:
 
 // The object fn_7F063540 (and fn_7F063D0C) returns for a hit; its type at
 // 0x3C is read by AProjectileFreezeRayCharged and AProjectileCleft.
+class ANTWorldEntity;
+
 struct TUnk7F063540Hit {
     TUINT8 m_aUnk00[0x34]; // 0x0..0x33
     TObject *m_pUnk34;     // 0x34: the hit entity's TObject (the fleabot bombs)

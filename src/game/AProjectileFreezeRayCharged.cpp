@@ -7,6 +7,7 @@
 #include "toshi/TTextureFactory.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AProjectileFreezeRayCharged.h"
+#include "game/AProjectileFreezeRay.h"
 #include "game/ARandom.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk7F05EF50.h"
@@ -196,8 +197,8 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
     }
 
     TUnk7F063540Hit *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
-        vStart, vDirection, fDistance, (void *)&oList, m_pUnk48->m_iUnk20,
-        0, 0x28, 0xC1, lbl_80198068);
+        vStart, vDirection, fDistance, (void *)&oList, m_pUnk48->m_pUnk20,
+        TNULL, 0x28, 0xC1, lbl_80198068);
     if (pHit != 0) {
         TUnk7F0649Iterator oBegin;
         TUnk7F0649Iterator oEnd;
@@ -262,7 +263,7 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
                     vAxis.Multiply(pParams->m_fUnk78);
                     TUnk7F16D7CC *pShard = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x10, vShard, vAxis);
                     if (pShard)
-                        pShard->Unk7F182934(m_pUnk48, 1);
+                        ((AProjectileFreezeRay *)pShard)->Unk7F182934((TUnk7F1820F8Obj *)m_pUnk48, 1);
                 }
 
                 TMatrix44 oMatrix;

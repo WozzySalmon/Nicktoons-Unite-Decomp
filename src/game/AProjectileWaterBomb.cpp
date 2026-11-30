@@ -145,7 +145,7 @@ void AProjectileWaterBomb::Unk03(TFLOAT a_fDeltaTime)
 
     TUnk7F063540Hit *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
         vStart, vDirection, fDistance, aItems,
-        (TINT)m_pUnk40->m_pUnk20, 0, 0, -0x93, lbl_80198068);
+        m_pUnk40->m_pUnk20, TNULL, 0, -0x93, lbl_80198068);
     if (pRayHit == 0) {
         if (m_oUnk54.m_pUnk8)
             m_oUnk54.Unk7F1E18F0();

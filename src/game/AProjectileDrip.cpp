@@ -91,7 +91,7 @@ void AProjectileDrip::Unk03(TFLOAT a_fDeltaTime)
         aHits[i].m_iUnk10 = 0;
     }
 
-    if (TUnk801958E8::ms_pSingleton->Unk7F063540(vStart, vDirection, fDistance, aHits, m_iUnk40, 0, 0, -0xB1, 0x27)) {
+    if (TUnk801958E8::ms_pSingleton->Unk7F063540(vStart, vDirection, fDistance, aHits, (void *)m_iUnk40, TNULL, TNULL, -0xB1, 0x27)) {
         TUnk7F0649Iterator oCur;
         TUnk7F0649Iterator oEnd;
         ASoundManager::ms_pSingleton->Unk7F03CE84(100, m_vUnk10.AsVector3(), -1.0f);
