@@ -10,7 +10,9 @@ class AFleabotBoss : public AEnemyBoss {
 public:
     AFleabotBoss(const TPString8 &a_rName) __asm__("fn_7F0FECB8");
 
-    TUINT8 m_aUnk410[8]; // 0x410..0x417
+    // The behaviour reads the boss's action at 0x410 (1, 2, 3, 4 or 6).
+    TINT m_iUnk410;      // 0x410
+    TUINT8 m_aUnk414[4]; // 0x414..0x417
     TINT m_iUnk418;      // 0x418
     TUINT8 m_aUnk41C[0x5B0 - 0x41C]; // 0x41C..0x5AF
 };

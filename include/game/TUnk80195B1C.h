@@ -13,7 +13,9 @@ struct TUnk80195B1CObject {
     TUINT8 m_aUnk04[0x4];  // 0x04..0x07
     // AActor's c_r_hand breakpoint scales its direction by this float.
     TFLOAT m_fUnk8;        // 0x08
-    TUINT8 m_aUnkC[0xC];   // 0x0C..0x17
+    // AFleabotBossBehaviour's slot 14 scales its search radius with this.
+    TFLOAT m_fUnkC;        // 0x0C
+    TUINT8 m_aUnk10[8];    // 0x10..0x17
     TFLOAT m_fUnk18;       // 0x18: AWalkerSchedule's slot 15 copies this
     TFLOAT m_fUnk1C;       // 0x1C: AWalkerSchedule's slot 15 copies this
     TUINT8 m_aUnk20[0x18]; // 0x20..0x37
@@ -27,7 +29,11 @@ struct TUnk80195B1CObject {
     TFLOAT m_fUnk64;       // 0x64: the pulse grenade reads these three
     TFLOAT m_fUnk68;       // 0x68
     TFLOAT m_fUnk6C;       // 0x6C
-    TUINT8 m_aUnk70[0x74]; // 0x70..0xE3
+    TUINT8 m_aUnk70[0xC]; // 0x70..0x7B
+    // AFleabotBossBehaviour's slot-4 case compares the slot-27 result with
+    // this word.
+    TINT m_iUnk7C;        // 0x7C
+    TUINT8 m_aUnk80[0x64]; // 0x80..0xE3
     TFLOAT m_fUnkE4;       // 0xE4
     TUINT8 m_aUnkE8[0x10]; // 0xE8..0xF7
     TFLOAT m_fUnkF8;       // 0xF8
@@ -39,7 +45,11 @@ struct TUnk80195B1CObject {
 struct TUnk80195B1C {
     static TUnk80195B1C *ms_pUnk80195B1C __asm__("lbl_80195B1C");
 
-    TUINT8 m_aUnk0[0xC];       // 0x00..0x0B
+    TUINT8 m_aUnk0[4];         // 0x00..0x03
+    // AFleabotBossBehaviour's slot 29 reads this object's float at +0x8.
+    TUnk80195B1CObject *m_pUnk4; // 0x04
+    // AFleabotBossBehaviour's slot 14 reads this object's float at +0xC.
+    TUnk80195B1CObject *m_pUnk8; // 0x08
     TUnk80195B1CObject *m_pUnkC; // 0x0C
     TUnk80195B1CObject *m_pUnk10; // 0x10: the aiming values read by the pulse grenade
 };

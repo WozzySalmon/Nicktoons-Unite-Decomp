@@ -89,7 +89,8 @@ public:
 
     TFLOAT m_fUnk18; // 0x18: set by ATimmyBehaviour's slot-12 override
     TUINT m_uiUnk1C;                 // 0x1C
-    TUINT8 m_aUnk20[0x4];             // 0x20..0x23
+    // AFleabotBossBehaviour's slot 14 tests bit 0 of this word.
+    TUINT m_uiUnk20;                  // 0x20
     void *m_pUnk24;                   // 0x24: player iterator list
     TUINT8 m_aUnk28[0x9C];            // 0x28..0xC3
     TUnk80195B28Inner *m_pUnkC4;      // 0xC4

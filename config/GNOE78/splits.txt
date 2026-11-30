@@ -1116,10 +1116,12 @@ game/Unk7F0FEC20.cpp:
 	.ctors      start:0x7F314BE8 end:0x7F314BEC
 	.dtors      start:0x7F3154CC end:0x7F3154D0
 
-game/Unk7F102344.cpp:
+game/AFleabotBossBehaviour.cpp:
 	.vmtext     start:0x7F102344 end:0x7F102A18
 	.ctors      start:0x7F314BEC end:0x7F314BF0
 	.dtors      start:0x7F3154D0 end:0x7F3154D4
+	.rodata     start:0x8006E120 end:0x8006E3C0
+	.bss        start:0x80129588 end:0x801295B8
 
 game/AFleabotBossSchedule.cpp:
 	.vmtext     start:0x7F102A18 end:0x7F1031F8

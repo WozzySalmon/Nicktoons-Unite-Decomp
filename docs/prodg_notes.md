@@ -7855,3 +7855,25 @@ With main's two-argument slot 83 the constructor, destructor and slot-83 body no
   Matching notes: the unit's own `.rodata` constants are written as float literals (5.0f, 30.0f, 1.6f, 0.0f, 0.1f, 1.0f, -1.0f, 1.5f), not as `lbl_8008A8*` labels. A cached local settings pointer changes register allocation, so the constructor re-reads `g_pUnk80195B1C->m_pUnk10` for each call; a `const TVector4 *pZero` declared before the particle copy fixes `Unk05`'s register allocation; taking a pointer to the local `vOld` fixes `Unk7F175024`'s register allocation, but not its instruction scheduling. `TUnk80195B1CSettings` is the object at `g_pUnk80195B1C + 0x10`.
 
   Main's `include/game/AWeaponWaterSprayImpl.h` already declares `TUnk7F22CF48Obj::m_vUnk20` at +0x20, so no change to that shared header is needed. The four zero bytes after "bad_alloc" in the unit's `.rodata` are covered by `AProjectileVladFastAttackMissile::UnkStripped()`, a `TSTRIPPED` inline returning `""`, as in AActorGary.h. The settings pointer at `g_pUnk80195B1C + 0x10` uses main's `TUnk80195B1CObject` type (main's `m_pUnk10`), not a second settings struct; the floats this unit reads at +0x38/+0x44/+0x48/+0x4C/+0x50 were added to that shared object at their offsets. The 0x50 helper is main's `TUnk7F1E16F0` (its destructor `fn_7F1E170C` is already renamed in symbols.txt) and the 0x60 helper is the 0x18-byte `TUnk7F1E6CA0`, because the asm here stores the second effect at projectile +0x78 (the object's +0x18) while main's `TUnk7F1E6C70` has floats there in another unit; calling `fn_7F1E6C70` uses main's single declaration through placement construction of that storage (one extra instruction in the already differing constructor). No union is used. There is now one declaration each of `fn_7F1E16F0`, `fn_7F1E1740`, `fn_7F1E187C`, `fn_7F1E69A4` and `fn_7F1E6C70`, all from main's headers. No placement new, operator new overload, byte cast on list nodes or unprefixed global was introduced.
+- `game/AFleabotBossBehaviour.cpp` (was `game/Unk7F102344.cpp`) has its real
+  source but stays NonMatching: the class registration, constructor,
+  destructor, slot 29 and the static initialiser match; slot 14
+  (fn_7F102420, 261 instructions) and slot 67 (fn_7F102834) do not. The
+  behaviour reads the boss's action word at 0x410, keeps the matching
+  AFleabotBossSchedule informed, and in the summon case counts nearby
+  AMiniFleabots with an entity-search callback (vtable lbl_80053D10). Its
+  .rodata is "bad_alloc", TRenderName.h's "[ERROR]" string, 0.0f/0.2f/0.25f/
+  -1.0f, the vtable and the class name.
+  - ProDG assigns different registers than the original in slot 14 (f1
+    instead of f13 for the first 0.0f, r11/r9/r4 instead of r9/r10/r11 for
+    the owner/motor/vtable temporaries) and keeps the address of the search's
+    output count in a saved register in slot 67, where the original recomputes
+    it at the call. Both differences survive all five ProDG versions.
+  - Shared header declarations proven by this unit: AAISchedule's slot 13
+    reads r4 (it was declared with no arguments); AAIBehaviour's 0x20 word is
+    read as a flag; the AFleabotBoss word at 0x410 and TUnk80195B1C's words
+    at +0x7C and the pointers at +0x4/+0x8 were split out of padding arrays.
+  - A class's own vtable can be renamed with link.json, but the callback
+    vtable lives in another unit's .rodata, so its label cannot be renamed
+    without tripping the worker's out-of-unit check; the callback class is
+    declared in include/game/TUnk7F076068.h with an external virtual function.

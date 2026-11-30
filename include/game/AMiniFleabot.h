@@ -9,6 +9,8 @@
 // names.
 class AMiniFleabot : public AEnemy {
 public:
+    static TClass ms_oClass;
+
     // Declared only, as in AGoddardISD.h (the schedule never constructs one).
     AMiniFleabot();
 
