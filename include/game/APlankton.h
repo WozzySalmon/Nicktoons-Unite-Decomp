@@ -12,10 +12,10 @@ public:
 
     APlankton(const TPString8 &a_rName) __asm__("fn_7F10619C");
 
-    TUINT8 m_aUnk410[0x8]; // 0x410..0x417
-    TINT m_iUnk418;        // 0x418: 1 in slot 19's first case
-    TUINT8 m_aUnk41C[0x8]; // 0x41C..0x423
-    TINT m_iUnk424;        // 0x424: 1 in schedule 0xB5
+    TUINT8 m_aUnk410[0x18]; // 0x410..0x427
+    TINT m_iUnk428;         // 0x428: 1 in slot 19's first case
+    TUINT8 m_aUnk42C[0x8];  // 0x42C..0x433
+    TINT m_iUnk434;         // 0x434: 1 in schedule 0xB5
 };
 
 #endif

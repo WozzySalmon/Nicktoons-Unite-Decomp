@@ -124,7 +124,8 @@ void APlanktonSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         break;
     }
     case 0xB5:
-        if (((APlankton *)m_pUnk0C)->m_iUnk424 != 1)
+        // m_pUnk0C is the ANTCharEntity part, 0x10 into the boss.
+        if (((APlankton *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk434 != 1)
             return;
         Unk7F1C0C58(0xB5, 0);
         break;
@@ -147,7 +148,8 @@ void APlanktonSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 
 TFLOAT APlanktonSchedule::Unk7F0C7600()
 {
-    switch (((APlankton *)m_pUnk0C)->m_iUnk418) {
+    // m_pUnk0C is the ANTCharEntity part, 0x10 into the boss.
+    switch (((APlankton *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk428) {
     case 1:
         return 1.0f;
     case 2:
