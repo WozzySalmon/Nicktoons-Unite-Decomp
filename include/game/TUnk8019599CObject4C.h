@@ -18,7 +18,9 @@ public:
     TFLOAT m_fUnk14;       // 0x14
     TFLOAT m_fUnk18;       // 0x18
     TFLOAT m_fUnk1C;       // 0x1C
-    TUINT8 m_aUnk20[0x2C]; // 0x20..0x4B
+    TUINT8 m_aUnk20[0x24]; // 0x20..0x43
+    TFLOAT m_fUnk44;       // 0x44: AWeaponStarFlinger's dot limit
+    TFLOAT m_fUnk48;       // 0x48: its aim angle in degrees
     TFLOAT m_fUnk4C;       // 0x4C
     TFLOAT m_fUnk50;       // 0x50
 };

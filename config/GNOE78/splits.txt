@@ -2284,10 +2284,13 @@ game/AWeaponShrinkGun.cpp:
 	.rodata     start:0x8008E0E8 end:0x8008E238
 	.bss        start:0x8012BF10 end:0x8012BF40
 
-game/Unk7F19B2BC.cpp:
+game/AWeaponStarFlinger.cpp:
 	.vmtext     start:0x7F19B2BC end:0x7F19C7C0
 	.ctors      start:0x7F314E88 end:0x7F314E8C
 	.dtors      start:0x7F315768 end:0x7F31576C
+	.rodata     start:0x8008E238 end:0x8008E408
+	.bss        start:0x8012BF40 end:0x8012BFE8
+	.sbss       start:0x80197458 end:0x80197460
 
 game/AWeaponWaterSpray.cpp:
 	.vmtext     start:0x7F19C7C0 end:0x7F19D478

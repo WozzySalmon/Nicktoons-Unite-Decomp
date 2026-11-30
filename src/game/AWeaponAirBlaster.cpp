@@ -237,7 +237,7 @@ void AWeaponAirBlaster::Unk7F18C500(const TVector4 *a_pVec)
         TINT iMode = 1;
         if (m_iState == 2)
             iMode = 2;
-        Unk7F18B644(const_cast<TVector4 *>(a_pVec), iMode,
+        Unk7F18B644(*a_pVec, iMode,
                     TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk4C,
                     s_fUnk);
       }

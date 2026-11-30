@@ -4,6 +4,7 @@
 #include <new>
 #include "toshi/TTextureFactory.h"
 #include "game/AWeaponFreezeRay.h"
+#include "game/AAnimatableObject.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
@@ -24,13 +25,13 @@ extern TPString8 lbl_80197068 __asm__("lbl_80197068");
 AWeaponFreezeRay::AWeaponFreezeRay()
     : m_pEffect20(TNULL), m_iUnk24(0)
 {
-    m_pUnk18 = static_cast<TUnk7F18AF44 *>(Unk7F18AF44(&g_oAWeaponFreezeRayName.m_oString));
+    m_pUnk18 = Unk7F18AF44(&g_oAWeaponFreezeRayName.m_oString);
     {
-        TRef<TUnk7F18B0A0> oRef = m_pUnk18->m_oUnk3C;
+        TRef<AModelInstance> oRef = m_pUnk18->GetModelRef();
         ((AModelInstance *)oRef.Get())->Unk7F05D0AC();
     }
     {
-        TRef<TUnk7F18B0A0> oRef = m_pUnk18->m_oUnk3C;
+        TRef<AModelInstance> oRef = m_pUnk18->GetModelRef();
         TString8 oName("nozzle", 0);
         m_iUnk1C = ((AModelInstance *)oRef.Get())->Unk7F05C1C0(oName);
     }
@@ -84,7 +85,7 @@ AWeaponFreezeRay::~AWeaponFreezeRay()
 void AWeaponFreezeRay::Unk64(void *a_pUnk)
 {
     {
-        TRef<TUnk7F18B0A0> oRef = m_pUnk18->m_oUnk3C;
+        TRef<AModelInstance> oRef = m_pUnk18->GetModelRef();
         ((AModelInstance *)oRef.Get())->Unk7F05D948(&ANTWorldEntity::Unk7F083E9C, a_pUnk);
     }
     m_pEntity = a_pUnk;
@@ -99,7 +100,7 @@ void AWeaponFreezeRay::Unk7F18B490(TBOOL a_bUnk)
     m_iUnk24 = a_bUnk;
     if (a_bUnk) {
         TMatrix44 oMatrix;
-        TRef<TUnk7F18B0A0> oRef = m_pUnk18->m_oUnk3C;
+        TRef<AModelInstance> oRef = m_pUnk18->GetModelRef();
         ((AModelInstance *)oRef.Get())->Unk7F05C25C(m_iUnk1C, oMatrix);
         m_pEffect20 = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
             lbl_80197068, *(const TVector4 *)&oMatrix.m_f41, TVector4::VEC_POSY, 1);
@@ -114,7 +115,7 @@ void AWeaponFreezeRay::Unk7F18B490(TBOOL a_bUnk)
 void AWeaponFreezeRay::Unk70()
 {
     TMatrix44 oMatrix;
-    TRef<TUnk7F18B0A0> oRef = m_pUnk18->m_oUnk3C;
+    TRef<AModelInstance> oRef = m_pUnk18->GetModelRef();
     ((AModelInstance *)oRef.Get())->Unk7F05C25C(m_iUnk1C, oMatrix);
     TVector4 vPosition = *(const TVector4 *)&oMatrix.m_f41;
     if (m_pEffect20)
@@ -148,7 +149,7 @@ void AWeaponFreezeRay::Unk7F19285C(TFLOAT a_fValue)
         TFLOAT fValue = pInner->m_fUnk88 * a_fValue;
         pModel->m_vUnk20.Set(fValue, fValue, fValue, 1.0f);
     }
-    TRef<TUnk7F18B0A0> oRef = m_pUnk18->m_oUnk3C;
+    TRef<AModelInstance> oRef = m_pUnk18->GetModelRef();
     AModelInstance *pModel = (AModelInstance *)oRef.Get();
     pModel->m_vUnk20.Set(a_fValue, a_fValue, a_fValue, 1.0f);
 }
@@ -157,7 +158,7 @@ void AWeaponFreezeRay::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
 {
     TVector4 vPosition;
     TMatrix44 oMatrix;
-    TRef<TUnk7F18B0A0> oRef = m_pUnk18->m_oUnk3C;
+    TRef<AModelInstance> oRef = m_pUnk18->GetModelRef();
     ((AModelInstance *)oRef.Get())->Unk7F05C25C(m_iUnk1C, oMatrix);
     vPosition = *(const TVector4 *)&oMatrix.m_f41;
     ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(Unk60());
@@ -197,11 +198,11 @@ void AWeaponFreezeRay::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
 TVector4 AWeaponFreezeRay::Unk74()
 {
     TMatrix44 oMatrix;
-    TRef<TUnk7F18B0A0> oRef = m_pUnk18->m_oUnk3C;
+    TRef<AModelInstance> oRef = m_pUnk18->GetModelRef();
     ((AModelInstance *)oRef.Get())->Unk7F05C25C(m_iUnk1C, oMatrix);
     return *(const TVector4 *)&oMatrix.m_f41;
 }
 
 inline TINT AWeaponFreezeRay::Unk7F18BA04() { return 0xF; }
-inline TINT AWeaponFreezeRay::Unk6C() { return (TINT)m_pUnk18; }
+inline void *AWeaponFreezeRay::Unk6C() { return m_pUnk18; }
 inline TBOOL AWeaponFreezeRay::Unk7F18B470() { return (TBOOL)m_iUnk24; }

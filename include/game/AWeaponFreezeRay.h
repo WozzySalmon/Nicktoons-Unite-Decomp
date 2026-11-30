@@ -28,7 +28,7 @@ public:
     virtual TBOOL Unk7F18B470(); // inline: the flag at 0x18
     virtual void Unk7F18B490(TBOOL a_bUnk);
     virtual void Unk64(void *a_pUnk);
-    virtual TINT Unk6C(); // inline: the word at 0x18
+    virtual void *Unk6C(); // inline: the word at 0x18
     virtual void Unk70();
     virtual TVector4 Unk74();
 
@@ -37,7 +37,7 @@ public:
 
     TRef<AModelInstance> m_oUnk10; // 0x10: the "fx_snowflake" model
     TRef<AModelInstance> m_oUnk14; // 0x14: the "fx_glowwhite" model
-    TUnk7F18AF44 *m_pUnk18;          // 0x18: the powerup data
+    AAnimatableObject *m_pUnk18;     // 0x18: the powerup data
     TINT m_iUnk1C;                   // 0x1C: the "nozzle" joint
     TUnk7F22CF48Obj *m_pEffect20;    // 0x20: the active particle effect
     TINT m_iUnk24;                   // 0x24: 0 or 1

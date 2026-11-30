@@ -20,37 +20,10 @@ class AAnimationBreakpointSound;
 // the powerup helpers.
 typedef TUnk7F02132C TUnk80195678;
 
-// The counted object at the powerup data's 0x28: its TObject base is at 4
-// (the count comes first), so Delete is reached through the second base.
-class TUnk7F18B048 : public TRefCounted, public TObject {
-public:
-    virtual ~TUnk7F18B048() {}
-    void Unk7F023B34(class TUnk7F022F6C *a_pObj) __asm__("fn_7F023B34");
-};
-// The counted object at 0x3C: the count is at 0 and its vtable follows
-// 0xB4 bytes of data. Delete is the ordinary deleting destructor.
-class TUnk7F18B0A0 : public TRefCounted {
-public:
-    TINT m_aUnk04[0xB4 / 4];
-    virtual ~TUnk7F18B0A0() {}
-    void Delete() { delete this; }
-};
-
 // The object fn_7F05BBAC reads through (its result has a table at 0x3C).
 class TUnk7F05BBAC {
 public:
     TINT m_aUnk[0x40 / 4];
-};
-
-// The "PowerupData" symbol's object (the result of fn_7F18AF44).
-class TUnk7F18AF44 {
-public:
-    TINT m_aUnk[0x28 / 4];
-    TRef<TUnk7F18B048> m_oUnk28;
-    TINT m_aUnk2C[(0x3C - 0x2C) / 4];
-    TRef<TUnk7F18B0A0> m_oUnk3C;
-
-    TUnk7F05BBAC *Unk7F05BBAC() __asm__("fn_7F05BBAC");
 };
 
 // The 0x14-byte structure fn_7F023748 fills: four floats and a word after
@@ -108,17 +81,17 @@ class ATimmyWeapon : public AWeapon {
 public:
     virtual ~ATimmyWeapon() {}
 
-    void *Unk7F18AF44(TPString8 *a_pString) __asm__("fn_7F18AF44");
+    class AAnimatableObject *Unk7F18AF44(TPString8 *a_pString) __asm__("fn_7F18AF44");
     void Unk7F18AFC4(void *a_pObj) __asm__("fn_7F18AFC4");
-    void Unk7F18AFF0(TUnk7F18AF44 *a_pData, TPString8 *a_pName, TBOOL a_bFlag) __asm__("fn_7F18AFF0");
+    void Unk7F18AFF0(class AAnimatableObject *a_pData, TPString8 *a_pName, TBOOL a_bFlag) __asm__("fn_7F18AFF0");
 
     // AWeapon::Unk7F18B490 overridden with an empty body.
     virtual void Unk7F18B490(TBOOL a_bUnk) __asm__("fn_7F18B264");
 
     virtual void *Unk60() __asm__("fn_7F18B254");
     virtual void Unk64(void *a_pUnk) __asm__("fn_7F18B25C");
-    virtual void Unk68() __asm__("fn_7F18B268");
-    virtual TINT Unk6C() __asm__("fn_7F18B26C");
+    virtual void Unk68(TINT a_iUnk) __asm__("fn_7F18B268");
+    virtual void *Unk6C() __asm__("fn_7F18B26C");
     virtual void Unk70() __asm__("fn_7F18B274");
     virtual TVector4 Unk74() __asm__("fn_7F18B278");
 };

@@ -89,9 +89,9 @@ TINT AWeapon::Unk7F18B524(TBOOL a_bUnk1, TBOOL a_bUnk2)
     return 0;
 }
 
-TINT AWeapon::Unk7F18B644(void *a_pVec, TINT a_iUnk, TFLOAT a_fDotLimit, TFLOAT a_fMaxDist)
+TINT AWeapon::Unk7F18B644(const TVector4 &a_rVec, TINT a_iUnk, TFLOAT a_fDotLimit, TFLOAT a_fMaxDist)
 {
-    void *pVec = a_pVec;
+    const TVector4 *pVec = &a_rVec;
     TINT iParam = a_iUnk;
     TUnk8008C9E8 oSearch((ANTWorldEntity *)m_pEntity);
 

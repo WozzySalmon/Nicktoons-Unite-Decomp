@@ -8,13 +8,16 @@
 #include "toshi/Defines.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
+#include "game/TUnk7F16D5C4.h"
 
 class AProjectile;
 
 // The object fn_7F16D5C4 allocates (fn_7F16D7CC) and fills in.
 class TUnk7F16D7CC {
 public:
-    TUINT8 m_aUnk00[0x20]; // 0x0
+    TUINT8 m_aUnk00[0x8];  // 0x0..0x7
+    AProjectile *m_pUnk08; // 0x8: the projectile whose Unk06 the owner calls
+    TUINT8 m_aUnk0C[0x14]; // 0xC..0x1F
     TINT m_iUnk20;         // 0x20: the collision query's type filter
     TUINT8 m_aUnk24[0x18]; // 0x24..0x3B
     TINT m_iUnk3C;         // 0x3C: the collision query's owner type

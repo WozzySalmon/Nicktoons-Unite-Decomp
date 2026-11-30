@@ -34,7 +34,8 @@ public:
     TFLOAT m_fUnk60;       // 0x60
     TFLOAT m_fUnk64;       // 0x64: subtracted from the vortex effect's y
     TFLOAT m_fUnk68;       // 0x68
-    TUINT8 m_aUnk6C[0x8];  // 0x6C..0x73
+    TFLOAT m_fUnk6C;       // 0x6C: AWeaponStarFlinger's projectile speed
+    TFLOAT m_fUnk70;       // 0x70: its second projectile's spin
     TFLOAT m_fUnk74;       // 0x74: AProjectilePocketPoofer divides its time step by this
     TFLOAT m_fUnk78;       // 0x78: the freeze ray's wide-beam speed
     TFLOAT m_fUnk7C;       // 0x7C: the freeze ray's narrow-beam speed
