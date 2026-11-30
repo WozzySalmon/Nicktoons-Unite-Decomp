@@ -269,7 +269,7 @@ game/AAnimationBreakpointSound.cpp:
 	.rodata     start:0x80047F38 end:0x80047FF8
 	.bss        start:0x800E8C44 end:0x800E8C74
 
-game/Unk7F026E40.cpp:
+game/AInputMap.cpp:
 	.vmtext     start:0x7F026E40 end:0x7F0289C8
 	.ctors      start:0x7F3149B0 end:0x7F3149B4
 	.dtors      start:0x7F3152A4 end:0x7F3152A8

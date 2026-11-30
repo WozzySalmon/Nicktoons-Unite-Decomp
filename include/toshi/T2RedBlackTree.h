@@ -96,6 +96,9 @@ public:
         m_pAllocator->Delete(pNode);
     }
 
+    void DeleteNodes(Iterator *a_pIt, Iterator *a_pEnd);
+    void Clear();
+
     Iterator Insert(const T &a_rValue);
 
     // Removes every node in [a_rpFirst, a_rpLast). Defined where the
@@ -128,6 +131,25 @@ T2RedBlackTree<T, C>::T2RedBlackTree(T2Allocator *a_pAllocator) : T2GenericRedBl
 template <class T, class C>
 T2RedBlackTree<T, C>::~T2RedBlackTree()
 {
+}
+
+template <class T, class C>
+void T2RedBlackTree<T, C>::DeleteNodes(Iterator *a_pIt, Iterator *a_pEnd)
+{
+    Node *pNode = a_pIt->m_pNode;
+    while (pNode != a_pEnd->m_pNode) {
+        Node *pNext = static_cast<Node *>(GetSuccessorOf(pNode));
+        Delete(pNode);
+        pNode = pNext;
+    }
+}
+
+template <class T, class C>
+void T2RedBlackTree<T, C>::Clear()
+{
+    Iterator it = Begin();
+    Iterator end = End();
+    DeleteNodes(&it, &end);
 }
 
 template <class T, class C>

@@ -54,13 +54,13 @@ TBOOL ANTGameState::Unk7(void *a_pUnk)
 TBOOL ANTGameState::Unk8(void *a_pInputEvent)
 {
     if (TUnk801956B4::IsSingletonCreated() && !TUnk801956B4::ms_pSingleton->m_bUnkEC) {
-        TUnkCommand oCommand = TUnk801956A0::ms_pSingleton->GetCommand(a_pInputEvent);
+        TUnkCommand oCommand = TUnk801956A0::ms_pSingleton->Unk7F027BF4(static_cast<TInputDevice *>(a_pInputEvent));
         TUnk801956B4::ms_pSingleton->Unk7F02E6FC(&oCommand);
     }
 
     TUnkCommand oCommand = Unk7F012F1C(a_pInputEvent);
 
-    if (oCommand.m_iUnk0C == 0 && oCommand.m_iCommand == 6) {
+    if (oCommand.m_pUnk0C == TNULL && oCommand.m_iCommand == 6) {
         if (TUnk801956B4::IsSingletonCreated() && !TUnk801956B4::ms_pSingleton->m_bUnkEC) {
             AInGameMainMenuState *pState = new AInGameMainMenuState(5, oCommand);
             pState->SetInputEvent(a_pInputEvent);

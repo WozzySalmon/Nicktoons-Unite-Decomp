@@ -8,6 +8,8 @@
 #include "toshi/TSingleton.h"
 #include "game/ARandom.h"
 #include "game/TUnk7F05EF50.h"
+#include "game/ANickToonsWorldState.h"
+#include "toshi/TInputInterface.h"
 #include "toshi/T2DList.h"
 #include "toshi/TTRB.h"
 
@@ -97,6 +99,8 @@ public:
     void Unk7F011918(void *a_pUnk) __asm__("fn_7F011918");   // fn_7F011918
     void Unk7F012120() __asm__("fn_7F012120");               // fn_7F012120
     void Unk7F0117E8() __asm__("fn_7F0117E8");               // fn_7F0117E8
+    void Unk7F011E78(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F011E78");
+    TBOOL Unk7F011F7C(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F011F7C");
     void Shutdown() __asm__("fn_7F011FD0");                  // fn_7F011FD0
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     static TUnk7F0115C4 *ms_pSingleton __asm__("lbl_80195650"); // lbl_80195650
@@ -210,15 +214,6 @@ public:
     TINT m_iUnk14;            // 0x14, set from AApplication::SetUnk78
     TTRB *m_pTrb18;           // 0x18
     Data *m_pMain1C; // 0x1C, the TRB symbol "Main"
-};
-class TUnk7F0274D8 { // 0x70 bytes, at AApplication+0x60; vtable at 0x6C
-public:
-    TUnk7F0274D8() __asm__("fn_7F0274D8");
-    TBOOL Init() __asm__("fn_7F0276E4");                     // fn_7F0276E4
-    void Shutdown() __asm__("fn_7F02779C");                  // fn_7F02779C
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F0277D4"); // fn_7F0277D4
-    TINT m_unk00[0x6C / 4];
-    virtual ~TUnk7F0274D8();
 };
 class TUnk7F051598 { // base of TUnk7F0516D4 (constructor fn_7F051598); vtable at 0x20
 public:
@@ -353,7 +348,7 @@ public:
     TUnk7F0154C0 *m_pUnk54;
     TUnk7F0115C4 *m_pUnk58;
     TUnk7F035CA8 *m_pUnk5C;
-    TUnk7F0274D8 *m_pUnk60;
+    TUnk801956A0 *m_pUnk60;
     TUnk7F0516D4 *m_pUnk64;
     TUnk7F240314 *m_pUnk68;
     TUnk7F2402AC *m_pUnk6C;

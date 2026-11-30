@@ -188,7 +188,7 @@ public:
 };
 class TUnk80195698 {
 public:
-    TUnk80195698() __asm__("fn_7F026E40"); // fn_7F026E40, 0x38 bytes
+    TUnk80195698(); // fn_7F026E40, 0x38 bytes
     ~TUnk80195698(); // fn_7F026E88
     UNK_SINGLETON_STATICS(TUnk80195698, "lbl_80195698");
     TINT m_unk00[0x38 / 4];
@@ -479,7 +479,7 @@ void AApplication::InitApp()
     m_pUnk20->Update(0.0f);
     new TUnk80195F10;
     PrintMemInfo("13", TNULL);
-    m_pUnk60 = new TUnk7F0274D8;
+    m_pUnk60 = new TUnk801956A0;
     if (!m_pUnk60->Init())
         return;
 

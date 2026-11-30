@@ -1,0 +1,70 @@
+#ifndef GAME_AINPUTMAP_H
+#define GAME_AINPUTMAP_H
+
+#include "toshi/TObject.h"
+#include "toshi/TPString8.h"
+#include "toshi/PPropertyName.h"
+#include "toshi/T2RedBlackTree.h"
+#include "toshi/TInputInterface.h"
+#include "toshi/TModel.h"
+
+class PProperties;
+
+// AInputMap as in OpenBarnyard: a name and a red-black tree whose nodes hold
+// an input doodad and the command bound to it. The tree is walked by the
+// out-of-line Begin/End copies below.
+class AInputMap : public TObject {
+    TDECLARE_CLASS();
+
+public:
+    typedef TInputDevice::Doodad Doodad;
+
+    struct Mapping {
+        Doodad m_iDoodad; // 0x0
+        TINT m_iCommand;  // 0x4
+    };
+
+    AInputMap(const TPString8 &a_rName);
+    virtual ~AInputMap();
+
+    TBOOL LoadFromProperties(PProperties &a_rProperties);
+    Doodad GetCommandDoodad(TINT a_iCommand);
+
+    struct Comparator {
+        static TINT Compare(const Mapping &a_rFirst, const Mapping &a_rSecond)
+        {
+            return a_rFirst.m_iDoodad - a_rSecond.m_iDoodad;
+        }
+    };
+
+    class CommandMap : public T2RedBlackTree<Mapping, Comparator> {
+    public:
+        CommandMap(T2Allocator *a_pAllocator);
+        ~CommandMap();
+
+        Iterator Begin();
+        Iterator End();
+        Iterator Insert(const TINT &a_rDoodad, const TINT &a_rCommand);
+    };
+
+    TPString8 m_Name; // 0x04
+    CommandMap m_DoodadToCommandMap; // 0x08
+};
+
+// The copies of these template functions in this unit are explicit
+// specialisations, so that they are emitted with the game's order and names.
+template <>
+T2RedBlackTree<AInputMap::Mapping, AInputMap::Comparator>::T2RedBlackTree(T2Allocator *);
+template <>
+T2RedBlackTree<AInputMap::Mapping, AInputMap::Comparator>::~T2RedBlackTree();
+template <>
+void T2RedBlackTree<AInputMap::Mapping, AInputMap::Comparator>::DeleteNodes(
+    T2RedBlackTree<AInputMap::Mapping, AInputMap::Comparator>::Iterator *,
+    T2RedBlackTree<AInputMap::Mapping, AInputMap::Comparator>::Iterator *);
+template <>
+void T2RedBlackTree<AInputMap::Mapping, AInputMap::Comparator>::Clear();
+template <>
+T2RedBlackTree<AInputMap::Mapping, AInputMap::Comparator>::Iterator
+T2RedBlackTree<AInputMap::Mapping, AInputMap::Comparator>::Insert(const AInputMap::Mapping &);
+
+#endif
