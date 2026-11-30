@@ -16,6 +16,9 @@
 class TGUIDisplayContext : public TObject {
     TDECLARE_CLASS();
 
+    // The component paint functions evaluate their functions at m_fTime.
+    friend class TGUIStretch5x1Component;
+
 public:
     static const TINT MAX_CLIP_DEPTH = 32;
 

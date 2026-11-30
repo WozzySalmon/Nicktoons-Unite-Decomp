@@ -3322,10 +3322,12 @@ game/Unk7F27ECA8.cpp:
 	.ctors      start:0x7F315110 end:0x7F315114
 	.dtors      start:0x7F3159BC end:0x7F3159C0
 
-game/Unk7F27F8F4.cpp:
+toshi/TGUIStretch5x1Component.cpp:
 	.vmtext     start:0x7F27F8F4 end:0x7F2804F8
 	.ctors      start:0x7F315114 end:0x7F315118
 	.dtors      start:0x7F3159C0 end:0x7F3159C4
+	.rodata     start:0x800ACB10 end:0x800ACBF8
+	.bss        start:0x8012E7F4 end:0x8012E850
 
 game/Unk7F2804F8.cpp:
 	.vmtext     start:0x7F2804F8 end:0x7F280CDC

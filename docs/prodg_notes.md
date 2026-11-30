@@ -9776,3 +9776,36 @@ Things worth keeping:
 - ProDG drops a call to an external destructor declared with an `__asm__` name label, so the TGUIElement destructor at `fn_7F27ADE4` was renamed to `_._11TGUIElement` in `symbols.txt` (with `tools/rename.py`) and declared without a label in `include/toshi/TGUIElement.h`.
 - The class has the `operator new`/`operator delete` of OpenBarnyard's `TGUIMemory`, mapped to `fn_7F265318`/`fn_7F265368`. Its member placement `operator new` emits `__nw__17TGUIIconComponentUiPv`; harmless for a NonMatching unit, but using the global `::new (p)` instead removes those two extra functions (and makes the unit's code 8 bytes shorter).
 - Adding an inline `TGUIDisplayContext::GetCurrentTime()` to a shared header emits an out-of-line copy in every unit that includes it with `-fno-weak`, breaking the build's OK check. Reading the protected `m_fTime` through a `friend` declaration does not; `include/toshi/TGUIDisplayContext.h` has only the friend.
+- `toshi/TGUIStretch5x1Component.cpp` (was `game/Unk7F27F8F4.cpp`) has its real
+  source but stays NonMatching: only `Paint` differs (294 vs 298 instructions,
+  248 differ). The other 14 functions verify, and the build passes both OKs.
+  The class is OpenBarnyard's "5x1 Vertical Stretch" component: five
+  `TGUIElement`s at 0x20 (top, upper, middle, lower, bottom); the upper and
+  lower elements fill the space around the middle one, and the top/bottom
+  elements shrink proportionally when they do not fit. `CalculateDimensions`
+  is virtual in this game (vtable slot 13, unlike the 1x5 component) and takes
+  four `TINT &` outputs, not the parent's max-width/max-height arguments.
+  The preferred-height/width arrays are interleaved as `TINT [5][2]` in the
+  original, and the maximum is taken in the order top, bottom, middle.
+- Its `.rodata` is `0x800ACB10-0x800ACBF8` and `.bss` is `0x8012E7F4-0x8012E850`.
+  The 2^52 conversion constant at 0x800ACB70 and 255.0f at 0x800ACB78 are
+  written by `Paint` (the float ratio must be a separate local for GCC to
+  emit the conversions in the original order). The strings come from
+  `InitialiseClass`, which registers "top"/"upper"/"middle"/"lower"/"bottom"
+  and the component name and label as separate `TPString8` temporaries; a
+  single reused local changes the whole function's register allocation.
+- `TGUIStretch5x1Component` needs its own `operator new` (`fn_7F265318`) and
+  placement `operator new` without a null check; `operator delete` is
+  `fn_7F265368`. The element array's destructor calls need the TGUIElement
+  destructor renamed to `_._11TGUIElement` in `symbols.txt`.
+- `TGUIDisplayContext::GetCurrentTime()` as an added inline getter changes the
+  code of already linked units, so the friend declaration in
+  `TGUIDisplayContext.h` (giving this class access to protected `m_fTime` at
+  0x20C) is the way to read the function time without breaking the build.
+- `Paint` still cannot be matched: ProDG allocates an 8-byte-smaller stack
+  frame (0x80 instead of 0x88), putting `oOffset` at sp8, the paint rectangles
+  at sp18 instead of sp20, the dimension locals at sp28 instead of sp30, the
+  colour at sp38 instead of sp18, and the alpha temporary at sp3C instead of
+  sp40. Moving and reordering those declarations (nine variants tried) did
+  not change the slot assignment. The float conversion and scaling sequence,
+  the clipping call and the paint calls are otherwise the same.
