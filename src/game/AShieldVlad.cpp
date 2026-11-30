@@ -71,9 +71,9 @@ void TUnk7F1F1AF4::Unk7F1ED9E0(const TVector4 &a_rPosition, TVector4 *a_pUnk, vo
     }
 }
 
-void TUnk7F1F1AF4::Unk7F1EDCD8()
+void TUnk7F1F1AF4::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
 {
-    TUnk7F1ED53C::Unk7F1EDCD8();
+    TUnk7F1ED53C::Unk7F1EDCD8(a_fDeltaTime);
     TUnk7F22CE88Obj *pEffectList = m_pUnk40;
     if (pEffectList != TNULL) {
         TUnk7F22CF48Obj *pEffect = pEffectList->m_pUnkC->m_pUnk0;

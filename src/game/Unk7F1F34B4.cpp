@@ -22,7 +22,7 @@ void TUnk7F1F34B4::Unk7F1ED9E0(const TVector4 &a_rPosition, TVector4 *a_pUnk, vo
     TUnk7F1ED53C::Unk7F1ED9E0(a_rPosition, a_pUnk, a_pUnk2);
 }
 
-void TUnk7F1F34B4::Unk7F1EDCD8()
+void TUnk7F1F34B4::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
 {
-    TUnk7F1ED53C::Unk7F1EDCD8();
+    TUnk7F1ED53C::Unk7F1EDCD8(a_fDeltaTime);
 }

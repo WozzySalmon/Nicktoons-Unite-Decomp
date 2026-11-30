@@ -250,7 +250,7 @@ void AShield::Unk7F082B5C(TFLOAT a_fDeltaTime)
         oModel->Unk7F05C5A0(fLargest);
     }
     for (TINT i = 0; i < 3; i++)
-        m_apUnk150[i]->Unk7F1ED944(a_fDeltaTime);
+        m_apUnk150[i]->Unk7F1EDCD8(a_fDeltaTime);
 }
 
 TUnk7F1ED53C *AShield::Unk7F1ED1F8()
@@ -283,7 +283,7 @@ void AShield::Unk7F084118(const TVector4 &a_rcPosition)
     TINT i = 3;
     do {
         if ((*pp)->m_iUnk8 != 0)
-            (*pp)->Unk7F1EDCD8();
+            (*pp)->Unk7F1ED944(v);
         pp++;
     } while (--i);
 }

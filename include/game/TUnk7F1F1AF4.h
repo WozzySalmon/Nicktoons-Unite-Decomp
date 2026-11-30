@@ -25,7 +25,7 @@ public:
 
     virtual void Unk7F1ED9E0(const TVector4 &a_rPosition, TVector4 *a_pUnk,
                              void *a_pUnk2); // slot 1
-    virtual void Unk7F1EDCD8(); // slot 3
+    virtual void Unk7F1EDCD8(TFLOAT a_fDeltaTime); // slot 3
 
     TUINT8 m_aUnk38[0x8];       // 0x38..0x3F
     TUnk7F22CE88Obj *m_pUnk40;  // 0x40: a particle effect, with a list at +0x10
