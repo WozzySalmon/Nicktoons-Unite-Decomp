@@ -1709,10 +1709,12 @@ game/APropSwitch.cpp:
 	.rodata     start:0x80084388 end:0x80084728
 	.bss        start:0x8012AF9C end:0x8012AFCC
 
-game/Unk7F157324.cpp:
+game/APropSwitchPressure.cpp:
 	.vmtext     start:0x7F157324 end:0x7F157BDC
 	.ctors      start:0x7F314D64 end:0x7F314D68
 	.dtors      start:0x7F315648 end:0x7F31564C
+	.rodata     start:0x80084728 end:0x80084AA8
+	.bss        start:0x8012AFCC end:0x8012AFFC
 
 game/Unk7F157BDC.cpp:
 	.vmtext     start:0x7F157BDC end:0x7F1582C8

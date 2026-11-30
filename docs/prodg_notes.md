@@ -7953,3 +7953,39 @@ Things worth keeping for the next pass:
     0x80128980-0x801289BC (the pooled string and the `TClass`). All functions
     are renamed through `link.json`, with no `__asm__` labels on the unit's own
     functions.
+- `game/APropSwitchPressure.cpp` (was `game/Unk7F157324.cpp`) has its real
+  source but stays NonMatching: `Unk7F084654` (slot 35, `fn_7F157850`) is 164
+  compiled instructions against the original's 165, 119 differing. It builds
+  the switch's two named animations (`TUnk7F022F6C`, from ATimmyWeapon.h) and
+  adds them to the named animation set at the animatable object's 0x28. The
+  code is the same shape (two `TRef<AModelInstance>` scopes around
+  `Unk7F02322C`, one `TRef<ANamedAnimationSet>` released before them); the
+  differences are register colours and the original's extra
+  `addi r28,r1,8` / `mr r25,r28` pair before the first `fn_7F05BBAC`, where
+  ProDG keeps one address for both TRef locals. Slam's slot 35 has the same
+  problem. Tried named/anonymous and scoped TRefs, default-construct-then-assign,
+  temporary expressions, pointer locals declared before/after the allocations,
+  all five ProDG versions; the instruction count and register colours never
+  changed. Every other function, all three vtables, "pressurebutton", the two
+  floats, the TClass and the .rodata range match.
+- Slot 32 (`Unk7F0836B8`, `fn_7F157620`) is the parent's `TVector4 *` slot,
+  not slot 33: the original's vtable has `fn_7F157620` at slot 32 and the
+  parent's `Unk7F084650` unchanged at slot 33. It reads the fourth argument
+  (`a_pUnk3`) as a `TINT *` and compares it with the .sbss global
+  lbl_8019727C. The original's `TBOOL` local must be written out (set 1,
+  clear it on equality, test it) or GCC folds the branch.
+- Slot 11 (`Unk7F082B5C`) passes `(TObject *)this` to the parent's slot 33:
+  the implicit `this` → `void *` conversion has no this-delta, while the
+  cast to `TObject *` gives the original's `addi r4, r3, 0x18`. Its state
+  assignment (`m_iUnk198 = 2`) must be duplicated in both branches to get
+  the original's one shared `li`/`stw` block.
+- The destructor needs each `TRef<ANamedAnimationSet>` written as a
+  default-constructed local followed by `oRef = GetSet(this);` inside its
+  own scope. Constructing it with the pointer, or releasing it after the
+  `delete`, makes ProDG emit the delete before the reference release.
+- The constructor's four zero/3 stores only match with an initialiser list
+  in member declaration order; assigning them in the body makes GCC reorder
+  the three zero stores.
+- The `[ERROR] %s is to long...` string before "pressurebutton" comes from
+  including toshi/TRenderName.h, as in APropSwitchSlam.cpp. lbl_80196E6C,
+  lbl_80196E70 are TPString8 names; lbl_8019727C is a TINT, outside this unit.

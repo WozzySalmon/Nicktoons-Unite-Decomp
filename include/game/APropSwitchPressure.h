@@ -1,13 +1,36 @@
 #ifndef GAME_APROPSWITCHPRESSURE_H
 #define GAME_APROPSWITCHPRESSURE_H
 
-#include "toshi/TClass.h"
+#include "game/APropSwitch.h"
 
-// A pressure switch (unit game/Unk7F157330.cpp, not decompiled yet). Only its
-// TClass is needed to recognise it in APropDoorHold::Unk7F08467C.
-class APropSwitchPressure {
+class TPString8;
+class TUnk7F022F6C;
+
+// The pressure switch (0x1B0 bytes, alignment 16), in
+// src/game/APropSwitchPressure.cpp. Slot 32 counts down a press, slot 11
+// advances it, and slot 35 builds its two named animations. The names of
+// the slots come from ANTWorldEntity.h; the other functions are named
+// after their addresses.
+class APropSwitchPressure : public APropSwitch {
+    TDECLARE_CLASS();
+
 public:
-    static TClass ms_oClass;
+    APropSwitchPressure();
+    virtual ~APropSwitchPressure();
+
+    void Unk7F1577D8(const TPString8 &a_rName);
+
+    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F084654();                    // slot 35
+    virtual TBOOL Unk7F08469C() { return TFALSE; } // slot 48
+
+    TUnk7F022F6C *m_pUnk190; // 0x190: the two named animations
+    TUnk7F022F6C *m_pUnk194; // 0x194
+    TINT m_iUnk198;          // 0x198: the press state
+    TINT m_iUnk19C;          // 0x19C
+    TFLOAT m_fUnk1A0;        // 0x1A0: the countdown
+    TINT m_aUnk1A4[3];       // 0x1A4..0x1AF
 };
 
 #endif
