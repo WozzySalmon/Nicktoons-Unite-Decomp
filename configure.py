@@ -644,6 +644,7 @@ config.libs = [
             Object(NonMatching, "game/APropDoor.cpp"),
             Object(NonMatching, "game/Unk7F135708.cpp"),
             Object(NonMatching, "game/AProjectileVladFastAttackMissile.cpp"),
+            Object(Matching, "game/APhaseSoldierBehaviour.cpp"),
             Object(NonMatching, "game/AFleabotBossBehaviour.cpp"),
             Object(NonMatching, "game/AActorTokenMiniGame.cpp"),
             Object(NonMatching, "game/AGhostGuard.cpp"),

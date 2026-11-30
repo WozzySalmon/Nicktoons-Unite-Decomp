@@ -60,9 +60,6 @@ public:
     virtual void Unk49();  // slot 49
     virtual void Unk50(TINT a_iUnk); // slot 50
 
-    // fn_7F0EDBB4 is called with this object in r3.
-    TBOOL Unk7F0EDBB4() __asm__("fn_7F0EDBB4");
-
     TUINT8 m_aUnk04[0x130 - 0x4];
     TINT m_iUnk130; // 0x130
 };

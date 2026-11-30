@@ -10,11 +10,11 @@
 #include "game/AAINavigator.h"
 #include "game/TUnk7F1C27E4.h"
 #include "game/TUnk7F0EDF34.h"
+#include "game/APhaseSoldierBehaviour.h"
 #include "toshi/TVector4.h"
 
 // Globals built by other units.
 extern void *lbl_80195B64;
-extern void Unk7F0EDA38(TVector4 *a_pOut, TUnk7F0EDF34 *a_pUnk) __asm__("fn_7F0EDA38");
 extern TUnk7F1C27E4Table<4> g_oUnk80129028;
 
 // The task tables, in the original's .rodata order. These are definitions:
@@ -54,9 +54,9 @@ APhaseSoldier *APhaseSoldierSchedule::Unk7F0EDF28()
     return (APhaseSoldier *)((TUINT8 *)m_pUnk0C - 0x10);
 }
 
-TUnk7F0EDF34 *APhaseSoldierSchedule::Unk7F0EDF34()
+APhaseSoldierBehaviour *APhaseSoldierSchedule::Unk7F0EDF34()
 {
-    return (TUnk7F0EDF34 *)m_pUnk20;
+    return static_cast<APhaseSoldierBehaviour *>(m_pUnk20);
 }
 
 void APhaseSoldierSchedule::InitialiseClass()
@@ -78,11 +78,11 @@ TBOOL APhaseSoldierSchedule::Unk7F1C0EC0(TINT a_iUnk)
     switch (a_iUnk) {
     case 0x68: {
         TVector4 vec;
-        Unk7F0EDA38(&vec, Unk7F0EDF34());
+        APhaseSoldierBehaviour::Unk7F0EDA38(&vec, Unk7F0EDF34());
         TVector4 *pVec = &vec;
         if (TVector4::VEC_ZERO.IsEqual(*pVec) != 1) {
             ((ANTWorldEntity *)m_pUnk0C)->Unk7F084118(*pVec);
-            Unk7F0EDF34()->Unk50(0);
+            Unk7F0EDF34()->Unk7F0C15AC(0);
             ((AAINavigator *)m_pUnk24)->Unk7F1BCC7C(1);
             return 1;
         }
@@ -122,7 +122,7 @@ void APhaseSoldierSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         }
         return;
     case 0x68: {
-        TUnk7F0EDF34 *pUnk = Unk7F0EDF34();
+        APhaseSoldierBehaviour *pUnk = Unk7F0EDF34();
         if (pUnk->Unk7F0EDBB4() == 0 && Unk7F0EDF34()->m_iUnk130 <= *(TINT *)*(void **)((char *)lbl_80195B64 + 4)) {
             Unk7F1C0B78(0x68, 0);
             return;

@@ -96,7 +96,7 @@ public:
     virtual void Unk7F0840B4(TINT a_iUnk) __asm__("fn_7F0840B4"); // slot 13: APropWater passes 0
     // Sets the position (copies a_rcPosition to 0x60).
     virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F084118"); // slot 14
-    virtual void Unk7F084608() __asm__("fn_7F084608"); // slot 15
+    virtual TBOOL Unk7F084608() __asm__("fn_7F084608"); // slot 15: fn_7F084608 returns 0
     virtual void Unk7F084610() __asm__("fn_7F084610"); // slot 16
     virtual TINT Unk7F084614() __asm__("fn_7F084614"); // slot 17: APropSnapTo's override returns 1
     virtual void Unk7F08461C(TINT a_iUnk) __asm__("fn_7F08461C"); // slot 18: AActorCarl passes 1

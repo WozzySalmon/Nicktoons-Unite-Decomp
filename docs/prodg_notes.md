@@ -9338,3 +9338,46 @@ Things worth keeping:
   - `.rodata` needs `TTextureFactory.h` and two `TSTRIPPED` stand-ins: one returns `""` for the four zero words after "bad_alloc", the other keeps the property literals in the original order. That made slot 34 and the vector copies match.
   - The singleton is main's `ANTEntityManager` (the former `TUnk801959D0`), so the lookup and count message go through `ANTEntityManager::ms_pSingleton->Unk7F081A3C`/`Unk7F08186C`. Main's `TUnk80195AE0::Unk7F0C4380` keeps its argument list but returns `TUnk7F0C4380 *`: `stwx r3,...` at 0x7F16AD1C stores r3 from the call. The counted model is a scoped `TRef<AModelInstance>` and the lookup uses `TUnk801959D0::Unk7F081A3C`.
   - The constructor, destructor and three large slots still differ in register allocation and statement scheduling; the destructor's cleanup sequence is emitted twice here, and slot 33's final branch needs a virtual slot 179 not declared in a shared header.
+- `game/APhaseSoldierBehaviour.cpp` (was `game/Unk7F0ED2B0.cpp`) is linked. The
+  phase soldier's AI behaviour tracks up to three targets, starts schedules
+  0x45/0x46 from the owner's component list, and computes a teleport position
+  from the random generator and a virtual search on its owner. Its eight
+  overrides are slots 9, 12, 14, 29, 33, 56, 60 and 61; all 24 functions match.
+- All calls go through real classes: `APhaseSoldier` inherits the owner's
+  slots 24, 45 and 95 and `m_vTranslation`/`m_iUnk174`, the motor is reached
+  with `AMotorComponent::Unk15`, and tracked targets use
+  `AEnemy::Unk7F0C0800` (slot 148). No slot-numbering helper classes or
+  inline cast helpers remain.
+- `AEnemyBehaviour::Unk7F0C2374` (slot 51) takes six integer/pointer
+  arguments and a float, as `fn_7F0C2374` reads r4..r9 and f1. The
+  schedules' "eighth argument" (in r10) was a leftover, never read: the
+  schedules no longer pass it, and their code is unchanged.
+- `AEnemyBehaviour::Unk7F0C1960` (slot 56) and `Unk7F0C35EC` (slot 61) had
+  declarations with no return value, although the original functions return
+  TBOOL and TINT; fixed both, and `AGhostBehaviour`'s slot-61 override, so the
+  overrides stay in the same vtable slots. Slot 56's arguments are declared
+  `(TFLOAT, ANTWorldEntity *)` because that gives the original prologue's
+  register order. `ANTWorldEntity::Unk7F084608`, `AEnemy::Unk7F0C0800` and
+  `ANTCharEntity::Unk7F084688` are declared with the return values the
+  original code tests.
+- `Unk7F0EDA38` takes the result's address in r3 and the behaviour in r4 and
+  returns the address: a static member `(TVector4 *, APhaseSoldierBehaviour
+  *)`. Written as a by-value member (`TVector4 Unk7F0EDA38()`, which passes
+  the same registers) it is 2 instructions off (the first zero copy's
+  `lwz`/`addi` order). APhaseSoldierSchedule now calls it, and keeps the real
+  `APhaseSoldierBehaviour` at 0x20 (`Unk7F0EDF34()`).
+- Slot 9 uses a plain `while (i != 0)` loop with `pp` initialised before the
+  counter; that order makes ProDG emit the pointer `addi` before the counter
+  `li`. The timer is reset only when its comparison is unordered, written as
+  two negated comparisons because that is the form which produces the
+  original `cror un,eq,lt; bso; bgt` sequence.
+- The globals at 0x801973D0/0x801973D4 are `Unk7F0EDBB4`'s function-local
+  static and its guard (`static TFLOAT s = x * x;` gives the same code, and
+  the .o has the same .sbss order). Defining them in the unit (as statics or
+  data members) makes dtk report a cyclic link order through
+  `auto_09_80196EC0_sbss`, or moves small data by 8 bytes, so they stay
+  extern declarations bound to the original addresses (nu-swarm
+  tmp/todo.md).
+- Function order in the object matters: dtk pastes the object's `.vmtext`
+  section at the unit's start, so `Unk7F0EDBB4` must stay between
+  `Unk7F0EDA38` and slot 56.

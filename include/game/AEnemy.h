@@ -38,7 +38,7 @@ public:
     void Unk7F0DDEF0(TINT a_iUnk);
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F0BD14C"); // slot 11
-    virtual void Unk7F084608() __asm__("fn_7F0BFE40"); // slot 15
+    virtual TBOOL Unk7F084608() __asm__("fn_7F0BFE40"); // slot 15
     virtual void Unk7F083414(void *a_pUnk, TINT a_iCount) __asm__("fn_7F0BD794"); // slot 20
     virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F0BFF28"); // slot 25
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F0BD818"); // slot 33
@@ -70,7 +70,7 @@ public:
     virtual TINT Unk145() = 0; // slot 145: pure (ASyndicateGrunt returns 0, its grunts 1/2/5)
     virtual void Unk7F0C07D8() __asm__("fn_7F0C07D8"); // slot 146
     virtual void Unk7F0BCCC0() __asm__("fn_7F0BCCC0"); // slot 147
-    virtual void Unk7F0C0800() __asm__("fn_7F0C0800"); // slot 148
+    virtual TBOOL Unk7F0C0800() __asm__("fn_7F0C0800"); // slot 148: the phase soldier tests it
     virtual void Unk7F0C0818() __asm__("fn_7F0C0818"); // slot 149
     virtual void Unk7F0BE1E4() __asm__("fn_7F0BE1E4"); // slot 150
     virtual void Unk7F0BFDC4() __asm__("fn_7F0BFDC4"); // slot 151

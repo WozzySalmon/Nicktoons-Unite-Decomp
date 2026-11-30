@@ -40,22 +40,24 @@ public:
     virtual TBOOL Unk7F0C14B8(class ANTWorldEntity *a_pTarget, TINT a_iUnk) __asm__("fn_7F0C14B8"); // slot 49
     // fn_7F0C15AC calls slot 49 with the result of slot 21 and its argument.
     virtual void Unk7F0C15AC(TINT a_iUnk) __asm__("fn_7F0C15AC"); // slot 50
-    // AGhostPirateSchedule calls this with seven arguments and tests the result.
+    // fn_7F0C2374 reads r4..r9 and f1: six integer/pointer arguments and a
+    // float, with no eighth argument.
     virtual TBOOL Unk7F0C2374(void *a_pUnk, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3,
-                              TINT a_iUnk4, TINT a_iUnk5, void *a_pSelf, TFLOAT a_fUnk) __asm__("fn_7F0C2374"); // slot 51
+                              TINT a_iUnk4, TINT a_iUnk5, TFLOAT a_fUnk) __asm__("fn_7F0C2374"); // slot 51
     virtual void Unk7F0C229C() __asm__("fn_7F0C229C"); // slot 52
     // ASyndicateGruntSchedule's slot 17 reads the float this returns in f1.
     virtual TFLOAT Unk7F0C3568() __asm__("fn_7F0C3568"); // slot 53
     virtual void Unk7F0C18F8() __asm__("fn_7F0C18F8"); // slot 54
     virtual void Unk7F0C35C8() __asm__("fn_7F0C35C8"); // slot 55
-    virtual void Unk7F0C1960() __asm__("fn_7F0C1960"); // slot 56
+    // fn_7F0C1960 reads r4 as an entity and f1 as a float, and returns TBOOL.
+    virtual TBOOL Unk7F0C1960(TFLOAT a_fUnk, ANTWorldEntity *a_pEntity) __asm__("fn_7F0C1960"); // slot 56
     virtual void Unk7F0C2F40() __asm__("fn_7F0C2F40"); // slot 57
     virtual void Unk7F0C35D4() __asm__("fn_7F0C35D4"); // slot 58
     virtual void Unk7F0C35E4() __asm__("fn_7F0C35E4"); // slot 59
     // fn_7F0C227C writes two floats through r4 and r6 and returns 0; the
     // ghost pirate's override reads all four arguments.
     virtual TBOOL Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk) __asm__("fn_7F0C227C"); // slot 60
-    virtual void Unk7F0C35EC() __asm__("fn_7F0C35EC"); // slot 61
+    virtual TINT Unk7F0C35EC() __asm__("fn_7F0C35EC"); // slot 61: the original returns an int
     virtual void Unk7F0C35F4() __asm__("fn_7F0C35F4"); // slot 62
     virtual void Unk7F0C1E2C() __asm__("fn_7F0C1E2C"); // slot 63
     virtual void Unk7F0C3608() __asm__("fn_7F0C3608"); // slot 64

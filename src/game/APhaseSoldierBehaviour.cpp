@@ -1,0 +1,312 @@
+// Unit 0x7F0ED2B0-0x7F0EDE60 (was game/Unk7F0ED2B0.cpp):
+// APhaseSoldierBehaviour (include/game/APhaseSoldierBehaviour.h).
+
+#include <new>
+// The original's .rodata has this header's string between "bad_alloc" and
+// the first float, so the file includes it (as AJackFentonBehaviour does).
+#include "toshi/TRenderName.h"
+#include "game/APhaseSoldierBehaviour.h"
+#include "game/APhaseSoldier.h"
+#include "game/APhaseSoldierSchedule.h"
+#include "game/AMotorComponent.h"
+#include "game/TUnk7F0AEBDCNode.h"
+#include "game/TUnk80195B28.h"
+#include "game/ARandom.h"
+#include "toshi/TVector4.h"
+
+extern void Unk7F0EC3C0(APhaseSoldier *a_pOwner) __asm__("fn_7F0EC3C0");
+// Unk7F0EDBB4's squared distance and its "set" flag. In the original they
+// are a function-local static and its guard: `static TFLOAT s_fDistanceSq =
+// m_fUnk8 * m_fUnk8;` compiles to the same code, but when the unit is linked
+// its two .sbss words move small data by 8 bytes (open; see tmp/todo.md).
+extern TFLOAT APhaseSoldierBehaviour_ms_fDistanceSq __asm__("lbl_801973D0");
+extern TINT APhaseSoldierBehaviour_ms_iDistanceSqReady __asm__("lbl_801973D4");
+
+TClass *APhaseSoldierBehaviour::GetClass() const { return &ms_oClass; }
+TObject *APhaseSoldierBehaviour::CreateTObject() { return new APhaseSoldierBehaviour(); }
+TObject *APhaseSoldierBehaviour::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APhaseSoldierBehaviour(); }
+void APhaseSoldierBehaviour::InitialiseClass() {}
+void APhaseSoldierBehaviour::DeinitialiseClass() {}
+
+APhaseSoldierBehaviour::APhaseSoldierBehaviour()
+{
+    m_iUnk120 = 0;
+}
+
+APhaseSoldierBehaviour::~APhaseSoldierBehaviour() {}
+
+APhaseSoldier *APhaseSoldierBehaviour::Unk7F0ED394()
+{
+    // ANTEntityComponent's owner pointer is the AEnemy subobject, 0x10 before it.
+    AEnemy *pOwner = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
+    return static_cast<APhaseSoldier *>(pOwner);
+}
+
+void APhaseSoldierBehaviour::Unk9(TFLOAT a_fDeltaTime)
+{
+    APhaseSoldier **pp = m_apUnk124;
+    TINT i = 3;
+    while (i != 0) {
+        if (*pp && (*pp)->Unk7F0C0800() == 0)
+            Unk7F0EDD14(*pp);
+        pp++;
+        i--;
+    }
+
+    // As the asm has it: fcmpu, cror un,eq,lt, then bso and bgt both skip
+    // the store, so it only runs when the float is a NaN.
+    if (!(m_fUnk134 <= 0.0f) && !(m_fUnk134 > 0.0f))
+        m_iUnk130 = i;
+    AEnemyBehaviour::Unk9(a_fDeltaTime);
+}
+
+void APhaseSoldierBehaviour::Unk7F1B7760()
+{
+    if (m_fUnk18 > 0.0f)
+        return;
+
+    if (Unk7F0ED394()->m_pMotor->Unk15() == 0) {
+        m_fUnk18 = 0.2f;
+        return;
+    }
+    if (Unk7F0ED394()->Unk7F084624() == 0x83)
+        return;
+
+    Unk7F1B8028();
+    TINT iMode;
+    if (Unk7F1B9338() != 0) {
+        TINT bC4 = 0;
+        if (m_pUnkC4)
+            bC4 = m_pUnkC4->m_fUnk0C == 0.0f;
+        if (bC4) {
+            TBOOL bBusy = Unk7F0ED394()->m_iUnk560 != 0;
+            if (bBusy == 0) {
+                if (m_iUnk120 <= 2) {
+                    iMode = 0x45;
+                    Unk7F0ED394()->Unk7F0803DC(0x13);
+                } else {
+                    iMode = 0x0E;
+                    if (Unk7F0EDBB4() == 0)
+                        iMode = 0x46;
+                }
+            } else {
+                iMode = 0x0F;
+                if (ARandom::GetSingleton()->m_oRandom.GetInt(10) <= 6)
+                    iMode = 1;
+            }
+        } else {
+            iMode = 0x0F;
+            if (ARandom::GetSingleton()->m_oRandom.GetInt(10) <= 6)
+                iMode = 1;
+        }
+    } else {
+        iMode = 0x0F;
+        if (ARandom::GetSingleton()->m_oRandom.GetInt(10) <= 6)
+            iMode = 1;
+    }
+    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<APhaseSoldierSchedule>()->Unk7F1C1548(iMode);
+}
+
+void APhaseSoldierBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
+{
+    switch (a_iUnk) {
+    case 0x45:
+        if ((TINT)a_pUnk == 1) {
+            m_iUnk130++;
+            if (m_iUnk130 >= g_pUnk80195B64->m_pUnk4->m_iUnk0)
+                m_fUnk134 = g_pUnk80195B64->m_pUnk4->m_fUnk4;
+        } else {
+            m_iUnk130 = 0;
+        }
+        Unk7F0EC3C0(Unk7F0ED394());
+        break;
+    case 0x46:
+        if ((TINT)a_pUnk == 0) {
+            m_iUnk130++;
+            if (m_iUnk130 >= g_pUnk80195B64->m_pUnk4->m_iUnk0)
+                m_fUnk134 = g_pUnk80195B64->m_pUnk4->m_fUnk4;
+        }
+        break;
+    case 5:
+    case 6:
+    case 9:
+    case 10:
+    case 11:
+        if (Unk7F0ED394()->Unk7F084688() == 0)
+            Unk7F0ED394()->Unk7F0EC950(0);
+        m_iUnk130 = 0;
+        break;
+    default:
+        m_iUnk130 = 0;
+        break;
+    }
+    AEnemyBehaviour::Unk7F1B7740(a_iUnk, a_pUnk);
+}
+
+TBOOL APhaseSoldierBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
+{
+    TBOOL bResult = 1;
+    switch (a_iArg2) {
+    case 0x4:
+    case 0x5:
+    case 0x1A:
+    case 0x1B:
+    case 0x1D: {
+        // ANTEntityComponent's owner pointer is the AEnemy subobject, 0x10 before it.
+        AEnemy *pOwner = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
+        if (static_cast<APhaseSoldier *>(pOwner)->m_iUnk408 == 3) {
+            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(1, -1.0f);
+            break;
+        }
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0, -1.0f);
+        break;
+    }
+    case 0x66:
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x41, -1.0f);
+        break;
+    case 0x67:
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x42, -1.0f);
+        break;
+    case 0x69:
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x43, -1.0f);
+        break;
+    case 0x6A:
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x44, -1.0f);
+        break;
+    case 0x6B:
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x45, -1.0f);
+        break;
+    case 0x10:
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x83, -1.0f);
+        break;
+    default:
+        return AEnemyBehaviour::Unk7F1B9C20(a_iArg1, a_iArg2);
+    }
+    return bResult;
+}
+
+TBOOL APhaseSoldierBehaviour::Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
+{
+    if (a_iUnk == -1)
+        a_iUnk = ((ANTCharEntity *)m_pUnk0C)->m_iUnk174;
+    TUnk80195B64B *pData = g_pUnk80195B64->m_pUnk8;
+    switch (a_iUnk) {
+    case 0x13:
+        *a_pf1 = pData->m_fUnk10;
+        *a_pf2 = pData->m_fUnk10;
+        *a_pf3 = 0.5f;
+        return 1;
+    case 0x11:
+        *a_pf1 = 0.1f;
+        *a_pf2 = pData->m_fUnk0;
+        *a_pf3 = 0.5f;
+        return 1;
+    default:
+        return AEnemyBehaviour::Unk7F0C227C(a_pf1, a_pf2, a_pf3, -1);
+    }
+}
+
+TINT APhaseSoldierBehaviour::Unk7F0C35EC()
+{
+    switch (((ANTCharEntity *)m_pUnk0C)->m_iUnk174) {
+    case 0x13:
+        return g_pUnk80195B64->m_pUnk8->m_iUnk8;
+    case 0x11:
+        return g_pUnk80195B64->m_pUnk8->m_iUnkC;
+    default:
+        return 6;
+    }
+}
+
+// Also called by APhaseSoldierSchedule::Unk7F1C0EC0. It takes the result's
+// address in r3 and the behaviour in r4, and returns the address.
+TVector4 *APhaseSoldierBehaviour::Unk7F0EDA38(TVector4 *a_pOut, APhaseSoldierBehaviour *a_pBehaviour)
+{
+    if (a_pBehaviour->Unk7F1B9338() == 0) {
+        *a_pOut = TVector4::VEC_ZERO;
+    } else {
+        a_pBehaviour->Unk7F0ED394()->Unk7F0803DC(0x13);
+
+        TVector4 vec;
+        vec = TVector4::VEC_ZERO;
+        TINT iRandom = ARandom::GetSingleton()->m_oRandom.GetInt(a_pBehaviour->Unk7F0C35EC());
+        if (a_pBehaviour->Unk7F0C2374(&vec, iRandom, 0, 0, 1, 1, -1.0f) == 0)
+            *a_pOut = TVector4::VEC_ZERO;
+        else
+            *a_pOut = vec;
+    }
+    return a_pOut;
+}
+
+TBOOL APhaseSoldierBehaviour::Unk7F0EDBB4()
+{
+    TUnk7F0AEBDCNode *pNode = (TUnk7F0AEBDCNode *)Unk7F1B9280();
+    if (APhaseSoldierBehaviour_ms_iDistanceSqReady == 0) {
+        TFLOAT f = g_pUnk80195B64->m_pUnk4->m_fUnk8;
+        APhaseSoldierBehaviour_ms_iDistanceSqReady = 1;
+        APhaseSoldierBehaviour_ms_fDistanceSq = f * f;
+    }
+    TVector4 &rPlayer = pNode->m_pUnk08->m_vTranslation;
+    TVector4 &rOwner = Unk7F0ED394()->m_vTranslation;
+    return TVector4::DistanceSq(rPlayer, rOwner) >= APhaseSoldierBehaviour_ms_fDistanceSq;
+}
+
+TBOOL APhaseSoldierBehaviour::Unk7F0C1960(TFLOAT a_fUnk, ANTWorldEntity *a_pEntity)
+{
+    TFLOAT fUnk = a_fUnk;
+    APhaseSoldier *pOwner = Unk7F0ED394();
+    if (pOwner->m_iUnk174 == 0x13)
+        return 0;
+    return AEnemyBehaviour::Unk7F0C1960(fUnk, a_pEntity);
+}
+
+void APhaseSoldierBehaviour::Unk7F0EDCA8()
+{
+    m_iUnk120 = 0;
+    APhaseSoldier **pp = &m_apUnk124[2];
+    TINT i = 3;
+    do {
+        *pp = TNULL;
+        pp--;
+        i--;
+    } while (i != 0);
+}
+
+void APhaseSoldierBehaviour::Unk7F0EDCCC(APhaseSoldier *a_pTarget)
+{
+    if (!a_pTarget)
+        return;
+    APhaseSoldier **pp = m_apUnk124;
+    for (TINT i = 0; i < 3; i++) {
+        if (!m_apUnk124[i]) {
+            pp[i] = a_pTarget;
+            m_iUnk120++;
+            return;
+        }
+    }
+}
+
+void APhaseSoldierBehaviour::Unk7F0EDD14(APhaseSoldier *a_pTarget)
+{
+    if (!a_pTarget)
+        return;
+    APhaseSoldier **pp = m_apUnk124;
+    for (TINT i = 0; i < 3; i++) {
+        if (a_pTarget == m_apUnk124[i]) {
+            pp[i] = TNULL;
+            m_iUnk120--;
+            return;
+        }
+    }
+}
+
+TFLOAT APhaseSoldierBehaviour::UnkStripped() { return -1.0f; }
+
+
+
+TClass APhaseSoldierBehaviour::ms_oClass("APhaseSoldierBehaviour", &AEnemyBehaviour::ms_oClass,
+                                         APhaseSoldierBehaviour::CreateTObject,
+                                         APhaseSoldierBehaviour::CreateTObjectInPlace,
+                                         APhaseSoldierBehaviour::InitialiseClass,
+                                         APhaseSoldierBehaviour::DeinitialiseClass,
+                                         0x10000, sizeof(APhaseSoldierBehaviour), 16);

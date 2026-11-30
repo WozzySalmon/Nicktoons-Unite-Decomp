@@ -14,7 +14,7 @@ public:
 
     // Non-virtual helpers, before the static initialiser.
     class APhaseSoldier *Unk7F0EDF28();
-    class TUnk7F0EDF34 *Unk7F0EDF34();
+    class APhaseSoldierBehaviour *Unk7F0EDF34();
 
     virtual void *Unk7F1C1D6C(TINT a_iUnk); // slot 11
     virtual TBOOL Unk7F1C0EC0(TINT a_iUnk); // slot 16

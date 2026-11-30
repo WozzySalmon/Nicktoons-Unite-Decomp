@@ -1,0 +1,57 @@
+#ifndef GAME_APHASESOLDIERBEHAVIOUR_H
+#define GAME_APHASESOLDIERBEHAVIOUR_H
+
+#include "game/AEnemyBehaviour.h"
+#include "game/ANTWorldEntity.h"
+#include "game/APhaseSoldier.h"
+#include "game/TUnk80195B64.h"
+#include "toshi/TVector4.h"
+
+// The phase soldier's AI behaviour (0x140 bytes), in
+// src/game/APhaseSoldierBehaviour.cpp. It keeps up to three targets at 0x124,
+// a counter at 0x120 and a retry timer at 0x130/0x134. The overrides are
+// slots 9, 12, 14, 29, 33, 56, 60 and 61 of AEnemyBehaviour.
+class APhaseSoldierBehaviour : public AEnemyBehaviour {
+    TDECLARE_CLASS();
+
+public:
+    APhaseSoldierBehaviour();
+    virtual ~APhaseSoldierBehaviour();
+
+    virtual void Unk9(TFLOAT a_fDeltaTime);                          // slot 9
+    virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk);             // slot 12
+    virtual void Unk7F1B7760();                                      // slot 14
+    virtual TFLOAT Unk7F1B9C14();                                    // slot 29
+    virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2);           // slot 33
+    virtual TBOOL Unk7F0C1960(TFLOAT a_fUnk, ANTWorldEntity *a_pEntity); // slot 56
+    virtual TBOOL Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3,
+                              TINT a_iUnk);                          // slot 60
+    virtual TINT Unk7F0C35EC();                                      // slot 61
+
+    APhaseSoldier *Unk7F0ED394();
+    TBOOL Unk7F0EDBB4();
+    void Unk7F0EDCA8();
+    void Unk7F0EDCCC(APhaseSoldier *a_pTarget);
+    void Unk7F0EDD14(APhaseSoldier *a_pTarget);
+
+    // The original call passes the output vector in r3 and the behaviour in
+    // r4, so this member's `this` is the vector at the ABI level.
+    static TVector4 *Unk7F0EDA38(TVector4 *a_pOut, APhaseSoldierBehaviour *a_pBehaviour);
+
+    // Stand-in for a function the original linker removed: its -1.0f is the
+    // last float in this unit's .rodata.
+    TFLOAT UnkStripped() TSTRIPPED;
+
+    TINT m_iUnk120;                   // 0x120
+    APhaseSoldier *m_apUnk124[3];      // 0x124..0x12F
+    TINT m_iUnk130;                   // 0x130
+    TFLOAT m_fUnk134;                 // 0x134
+    TUINT8 m_aUnk138[0x8];            // 0x138..0x13F
+};
+
+inline TFLOAT APhaseSoldierBehaviour::Unk7F1B9C14()
+{
+    return g_pUnk80195B64->m_pUnk0->m_fUnk4;
+}
+
+#endif
