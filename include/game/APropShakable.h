@@ -1,0 +1,66 @@
+#ifndef GAME_APROPSHAKABLE_H
+#define GAME_APROPSHAKABLE_H
+
+#include "game/AWorldPropAnimated.h"
+#include "game/ANTWorldEntity.h"
+#include "game/TUnk7F069A64.h"
+#include "game/TUnk7F16B0DC.h"
+#include "toshi/T2DynamicVector.h"
+
+class TUnk7F069E78;
+class TUnk7F0C4380;
+class TUnk7F022F6C;
+
+// A shakable world prop (0x1D0 bytes, 16-aligned). It builds pickups from the
+// "Target" property when a player reaches it and hands them the player's
+// position and rotation. The code is in src/game/APropShakable.cpp.
+class APropShakable : public AWorldPropAnimated {
+    TDECLARE_CLASS();
+
+public:
+    APropShakable();
+    virtual ~APropShakable(); // slot 1: fn_7F16A3DC
+
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11: fn_7F16A9A8
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33: fn_7F16A9E8
+    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34: fn_7F16A584
+    virtual void Unk7F084654(); // slot 35: fn_7F16A890
+    virtual TINT Unk7F084688(); // slot 45: fn_7F16B2A8
+    virtual TBOOL Unk7F084694(); // slot 47: fn_7F16B2A0
+    virtual TINT Unk7F16B2D0(); // slot 84
+    virtual ANTWorldEntity *Unk7F16B2D8(); // slot 85
+    virtual TBOOL Unk7F16B02C(ANTWorldEntity *a_pTarget); // slot 86
+
+    void Unk7F16AE70(); // fn_7F16AE70
+    // Stand-in for the empty string the original keeps just after
+    // "bad_alloc" (an inline member whose caller was linked away).
+    const TCHAR *UnkStripped() TSTRIPPED;
+    void Unk7F16A690(TUnk7F069E78 *a_pProperties); // fn_7F16A690
+
+    TUnk7F022F6C *m_pUnk170;            // 0x170: the named animation
+    TPString8 m_strUnk174;              // 0x174: "Type"
+    TINT m_iUnk178;                     // 0x178: "NoOfPickups"
+    TINT m_iUnk17C;                     // 0x17C
+    ANTWorldEntity *m_pUnk180;          // 0x180
+    T2DynamicVector<TUnk7F16B0DC> m_oVector; // 0x184..0x19B
+    TUnk7F0C4380 *m_apUnk19C[3];        // 0x19C..0x1A7
+    TFLOAT m_fUnk1A8;                   // 0x1A8
+    TINT m_iUnk1AC;                     // 0x1AC
+    TINT m_iUnk1B0;                     // 0x1B0
+    TPString8 m_strUnk1B4;              // 0x1B4: "ParticleSystemType"
+    TINT m_iUnk1B8;                     // 0x1B8
+    TINT m_iUnk1BC;                     // 0x1BC: "TriggerOnce"
+    TINT m_iUnk1C0; // 0x1C0: the pickup type; its high byte is copied into each record
+    TUINT8 m_aUnk1C4[0xC];              // 0x1C4..0x1CF
+};
+
+inline TBOOL APropShakable::Unk7F084694() { return TTRUE; }
+inline TINT APropShakable::Unk7F084688()
+{
+    return (m_iUnk1B8 != 0 && m_iUnk1BC != 0) ? 1 : 0;
+}
+inline TINT APropShakable::Unk7F16B2D0() { return m_iUnk17C; }
+inline ANTWorldEntity *APropShakable::Unk7F16B2D8() { return m_pUnk180; }
+
+inline const TCHAR *APropShakable::UnkStripped() { return ""; }
+#endif

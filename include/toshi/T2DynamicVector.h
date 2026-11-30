@@ -128,4 +128,16 @@ TBOOL T2DynamicVector<T>::IsEmpty() const
     return m_iNumElements == 0;
 }
 
+template <class T>
+typename T2DynamicVector<T>::Iterator T2DynamicVector<T>::Begin()
+{
+    return Iterator(0, this);
+}
+
+template <class T>
+typename T2DynamicVector<T>::Iterator T2DynamicVector<T>::End()
+{
+    return Iterator(m_iNumElements, this);
+}
+
 #endif

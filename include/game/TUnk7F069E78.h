@@ -3,12 +3,14 @@
 
 #include "toshi/Defines.h"
 #include "toshi/TPString8.h"
+#include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
 
 // The property list passed to the world entities' slot 34 (Unk7F0828CC).
 // Its float getter takes the property name as a plain C string (fn_7F069C10
 // compares it case-insensitively), so it is not PProperties.
 class TPString8;
+class TUnk7F069A64List;
 
 class TUnk7F069E78 {
 public:
@@ -36,6 +38,18 @@ public:
     // Looks up a pooled-string property by name (fn_7F069F8C).
     TBOOL Unk7F06A0D4(TPString8 &a_rValue, const TCHAR *a_pName) const __asm__("fn_7F06A0D4");
     TBOOL Unk7F069E98(TINT &a_rValue, const char *a_pName) const __asm__("fn_7F069E98");
+    // Returns the list behind a type-8 property (fn_7F069A64).
+    TUnk7F069A64List *Unk7F069A64() const __asm__("fn_7F069A64");
+    // These three read an int, a TBOOL and a byte out of a property entry.
+    TBOOL Unk7F069B5C(TBOOL &a_rValue, const char *a_pName) const __asm__("fn_7F069B5C");
+
+    // The type-8 entries returned by Unk7F069A64 are property lists with a
+    // class name at 0, a matrix at 0xC and a vector at 0x10.
+    const char *m_szClassName; // 0x0
+    TINT m_iUnk4;              // 0x4
+    void *m_pUnk8;             // 0x8
+    TMatrix44 *m_pMatrix;      // 0xC
+    TVector4 *m_pVector;       // 0x10
 };
 
 // One entry returned by TUnk7F069E78::Unk7F0699C0. Type 7 holds an array of

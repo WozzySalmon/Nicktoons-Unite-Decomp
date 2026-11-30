@@ -212,7 +212,7 @@ public:
     TUINT8 m_aUnk40[0x10];         // 0x40..0x4F
     TVector4 m_vRotation;          // 0x50..0x5F: passed to TUnk7F059C10 with the translation
     TVector4 m_vTranslation;       // 0x60
-    TUINT8 m_aUnk70[0x10];         // 0x70..0x7F
+    TVector4 m_vUnk70;             // 0x70..0x7F: APropShakable reads a spawned entity's position here
     TFLOAT m_fUnk80;               // 0x80: scaled by APickupSolid's fn_7F148100
     TINT m_iUnk84;                 // 0x84: pathfinding flags (0x10 walk, 0x2 network)
     TUINT8 m_aUnk88[0xC];           // 0x88..0x93

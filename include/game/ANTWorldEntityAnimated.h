@@ -58,7 +58,9 @@ public:
     // fn_7F020D04 and fn_7F020E64 on the object at 0xD0.
     AAnimatableObject *m_pAnimD0;   // 0xD0
     TGenericListener m_oListenerD4; // 0xD4..0xE7: the model's animation events
-    TUINT8 m_aUnkE8[0x68];          // 0xE8..0x14F
+    TUINT8 m_aUnkE8[0x118 - 0xE8];  // 0xE8..0x117
+    TUINT8 m_ucUnk118;              // 0x118: APropShakable clears bit 6 on its spawned entity
+    TUINT8 m_aUnk119[0x150 - 0x119]; // 0x119..0x14F
 };
 
 #endif

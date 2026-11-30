@@ -26,6 +26,8 @@ public:
     class ANTWorldEntity *Unk7F13F218() __asm__("fn_7F13F218");
     // Walks the list and passes a_pEntity to each node's entity.
     void Unk7F13F230(class ANTWorldEntity *a_pEntity) __asm__("fn_7F13F230");
+    // Adds a node holding a_pEntity to the list (fn_7F13EFD0).
+    TBOOL Unk7F13EFD0(class ANTWorldEntity *a_pEntity) __asm__("fn_7F13EFD0");
 
     // Returns the list node's string by value (r3 is its return slot).
     TString8 Unk7F13EF18(TINT a_iIndex) __asm__("fn_7F13EF18");
