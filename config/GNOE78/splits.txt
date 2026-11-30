@@ -466,10 +466,13 @@ game/ANTWorldShader.cpp:
 game/Unk7F051598.cpp:
 	.vmtext     start:0x7F051598 end:0x7F052BAC
 
-game/Unk7F052BAC.cpp:
+game/AKeyFrameLibraryManager.cpp:
 	.vmtext     start:0x7F052BAC end:0x7F053798
 	.ctors      start:0x7F314A2C end:0x7F314A30
 	.dtors      start:0x7F31531C end:0x7F315320
+	.rodata     start:0x8004E9E0 end:0x8004EA78
+	.bss        start:0x8010D960 end:0x8010D990
+	.sdata      start:0x80195840 end:0x80195844
 
 game/Unk7F053798.cpp:
 	.vmtext     start:0x7F053798 end:0x7F055728

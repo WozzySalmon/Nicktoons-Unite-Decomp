@@ -673,6 +673,7 @@ config.libs = [
             Object(NonMatching, "game/ADeathZone.cpp"),
             Object(NonMatching, "game/APropTrampPlatform.cpp"),
             Object(NonMatching, "game/APickupSmall.cpp"),
+            Object(NonMatching, "game/AKeyFrameLibraryManager.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

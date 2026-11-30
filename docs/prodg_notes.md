@@ -8652,3 +8652,42 @@ Things worth keeping for the next pass:
   AModelInstance.h (apart from the default argument) were left untouched. `src/game/Unk7F14746C.cpp` was restored from HEAD and the real
   source moved to `src/game/APickupSmall.cpp`; no other unit's source was
   changed. tools/unitcmp.py does not exist in this checkout.
+- `game/AKeyFrameLibraryManager.cpp` (was `game/Unk7F051598.cpp`) has its real
+  source but stays NonMatching. The dtk unit is 0x2200 bytes: only
+  0x7F052BAC-0x7F053798 belongs to AKeyFrameLibraryManager. The 47 functions
+  at 0x7F051598-0x7F052A74 are another source file's code (a TGenericEmitter
+  subclass and the movie/viewport code) and are NOT decompiled here. They
+  need their own unit before this one can be linked Matching; their original
+  bytes are still linked. They are, in address order:
+  fn_7F051598, fn_7F0515F8, fn_7F051654, fn_7F051664, fn_7F051670,
+  fn_7F051674, fn_7F051678, fn_7F051680, fn_7F0516AC, fn_7F0516B4,
+  fn_7F0516BC, fn_7F0516C4, fn_7F0516CC, fn_7F0516D0, fn_7F0516D4,
+  fn_7F051708, fn_7F051784, fn_7F0517B4, fn_7F051820, fn_7F051878,
+  fn_7F051984, fn_7F051A5C, fn_7F051B74, fn_7F051BC4, fn_7F051D04,
+  fn_7F051F30, fn_7F052004, fn_7F05208C, fn_7F05224C, fn_7F052284,
+  fn_7F0522D8, fn_7F052308, fn_7F052338, fn_7F052394, fn_7F052430,
+  fn_7F052464, fn_7F052524, fn_7F0525CC, fn_7F0525F8, fn_7F052618,
+  fn_7F052638, fn_7F05265C, fn_7F052664, fn_7F05266C, fn_7F052674,
+  fn_7F052A34, fn_7F052A74.
+  OpenBarnyard supplies the class, member and LoadLibrary/UnrefLibrary/
+  UnloadAllLibraries names; the tree helpers keep their addresses' names.
+  The class is OpenBarnyard's AKeyFrameLibraryManager in an older form: a
+  TString8-keyed T2Map of TKeyframeLibrary* at 0x8, a TMutex at 0x20, and its
+  singleton pointer in .sdata.
+- The T2Map/T2RedBlackTree template copies match after explicit
+  specialisation of the eleven copies the original emits here. The generic
+  T2Pair is used: its two constructors now copy m_First with TString8's copy
+  constructor, as fn_7F0534E4/fn_7F05363C prove (the previous body assigned
+  it). T2Map::Clear and T2RedBlackTree::Erase are defined in the .cpp:
+  inline definitions get folded into Clear/UnloadAllLibraries, while the
+  original calls them out of line. Erase's loop (fn_7F053378,
+  42 vs 43 insns) and the five real member functions differ in register
+  allocation/loop shape.
+- TRenderInterface's member at 0x160 is named m_pKeyframeLibraryManager:
+  this unit and TModel.cpp both read it (main's helper used a cast from
+  GetSingleton()+0x160). The header change keeps the object's size and the
+  compiled addressing identical; both OK checks still pass.
+- The unit's .rodata starts at the "bad_alloc" at 0x8004E9E0, but the
+  "%s.tkl" string its LoadLibrary functions use is at 0x8004EA2C, inside an
+  earlier source file's block. Splitting the unit further is needed before
+  this .cpp could be linked Matching.

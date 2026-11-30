@@ -51,7 +51,7 @@ struct TTMDCollisionHeader {
 // The renderer's keyframe library manager (at 0x160 in TRenderInterface).
 static inline TKeyframeLibraryManager &GetKeyframeLibraryManager()
 {
-    return *(TKeyframeLibraryManager *)((TUINT8 *)TRenderInterface::GetSingleton() + 0x160);
+    return *TRenderInterface::GetSingleton()->m_pKeyframeLibraryManager;
 }
 
 TModelCollisionData::TModelCollisionData()

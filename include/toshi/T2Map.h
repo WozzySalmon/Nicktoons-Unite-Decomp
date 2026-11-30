@@ -9,17 +9,15 @@ class T2Pair {
 public:
     // One constructor with a default value: a separate key-only constructor
     // (m_Second(V())) builds the pair through a pointer register in
-    // TPString8Pool::Remove and TPString8::Create. Both constructors assign
-    // in the body: with a TPString8 key, ANamedAnimationSet's tree Insert
-    // (fn_7F0242D8) default-constructs the key and then assigns it.
-    T2Pair(const K &a_rFirst, const V &a_rSecond = V())
+    // TPString8Pool::Remove and TPString8::Create. m_First is copy-constructed:
+    // the tree's Insert (fn_7F0534E4) calls TString8's copy constructor, not
+    // its assignment operator. m_Second is assigned in the body.
+    T2Pair(const K &a_rFirst, const V &a_rSecond = V()) : m_First(a_rFirst)
     {
-        m_First = a_rFirst;
         m_Second = a_rSecond;
     }
-    T2Pair(const T2Pair &a_rOther)
+    T2Pair(const T2Pair &a_rOther) : m_First(a_rOther.m_First)
     {
-        m_First = a_rOther.m_First;
         m_Second = a_rOther.m_Second;
     }
 
@@ -42,6 +40,8 @@ public:
     ~T2Map();
 
     TBOOL IsEmpty() const;
+    // Defined where the instantiating unit can write it out of line.
+    void Clear();
     Iterator Begin();
     Iterator End();
     void Remove(Iterator a_oIterator);
