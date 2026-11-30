@@ -35,6 +35,8 @@ public:
     void Unk7F2AE640(TFLOAT a_f0, TFLOAT a_f1) __asm__("fn_7F2AE640");
     void Unk7F2AE684(TINT a_iUnk, const TFLOAT *a_pf0, const TFLOAT *a_pf1,
                      const TFLOAT *a_pf2, const TFLOAT *a_pf3) __asm__("fn_7F2AE684");
+    // Offsets of the element inside its parent (fourth argument unused here).
+    void Unk7F2AC944(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("fn_7F2AC944");
     // Inline: AGameState::SetColourIndex loads the element once and shares
     // the store.
     void SetFlag(TUINT32 a_uiFlag, TBOOL a_bSet)
@@ -57,7 +59,8 @@ public:
     TFLOAT m_fUnk28;   // 0x28
     TINT m_iUnk2C;             // 0x2C
     TINT m_iUnk30;             // 0x30
-    TUINT8 m_aUnk34[0x8];
+    TFLOAT m_fUnk34;           // 0x34
+    TINT m_iUnk38;             // 0x38
     TINT m_iUnk3C;             // 0x3C: colour index of the loading screen's text
     TUINT32 m_uiFlags;         // 0x40: 1 shown (Render tests it)
     TUINT32 m_uiUnk44;         // 0x44

@@ -2585,10 +2585,12 @@ game/Unk7F1D3A94.cpp:
 	.vmtext     start:0x7F1D3A94 end:0x7F1D517C
 	.ctors      start:0x7F314F60 end:0x7F314F64
 
-game/Unk7F1D517C.cpp:
+game/AWeaponUpgradeInfoState.cpp:
 	.vmtext     start:0x7F1D517C end:0x7F1D5DCC
 	.ctors      start:0x7F314F64 end:0x7F314F68
 	.dtors      start:0x7F315834 end:0x7F315838
+	.rodata     start:0x8009A188 end:0x8009A410
+	.bss        start:0x8012CF10 end:0x8012CF40
 
 game/Unk7F1D5DCC.cpp:
 	.vmtext     start:0x7F1D5DCC end:0x7F1D7108

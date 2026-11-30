@@ -95,15 +95,14 @@ class TUnk7F2AE5C0 : public TUnkGUIElement {
 public:
     TUnk7F2AE5C0() __asm__("fn_7F2AE5C0");
 
-    TUINT8 m_aUnk48[0x24]; // to 0x70
+    TUINT8 m_aUnk4C[0x24]; // to 0x70 (the vtable pointer is at 0x48)
 };
 
 class TUnk7F2AE940 : public TUnkGUIElement {
 public:
     TUnk7F2AE940() __asm__("fn_7F2AE940");
 
-    TUINT8 m_aUnk48[0x4];
-    void *m_pUnk4C;  // 0x4C
+    void *m_pUnk4C;  // 0x4C (the vtable pointer is at 0x48)
     TUINT8 m_aUnk50[0x8];
     TINT m_iUnk58;   // 0x58
     TINT m_iUnk5C;   // 0x5C
@@ -115,7 +114,6 @@ void *Unk7F06D544(TINT a_iUnk) __asm__("fn_7F06D544");
 TBOOL Unk7F06BFA4(void *a_pWorld, TFLOAT a_fUnk) __asm__("fn_7F06BFA4");
 void Unk7F06C644(void *a_pWorld) __asm__("fn_7F06C644");
 void Unk7F28FC74(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("fn_7F28FC74");
-void Unk7F2AC944(void *a_pElement, TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3) __asm__("fn_7F2AC944");
 void Unk7F2AE640(void *a_pElement, TFLOAT a_f0, TFLOAT a_f1) __asm__("fn_7F2AE640");
 void Unk7F2AE710(void *a_pElement, void *a_pEntry) __asm__("fn_7F2AE710");
 void Unk7F2AE6CC(void *a_pElement, void *a_p0, void *a_p1, void *a_p2, void *a_p3) __asm__("fn_7F2AE6CC");

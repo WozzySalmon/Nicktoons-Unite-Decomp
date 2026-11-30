@@ -13,6 +13,9 @@ class TUnk801956AC {
 public:
     static TUnk801956AC *ms_pSingleton __asm__("lbl_801956AC");
     void *GetInputMap(const TPString8 &a_rName) __asm__("fn_7F028BA0");
+    // Pushes and pops the input map around a game state.
+    void Unk7F02D464(void *a_pUnk) __asm__("fn_7F02D464");
+    void Unk7F02D4A8() __asm__("fn_7F02D4A8");
 };
 
 // The number dialog (game/Unk7F014118.cpp): the answer goes to a_pAnswer.

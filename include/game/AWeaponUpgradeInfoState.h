@@ -1,0 +1,98 @@
+#ifndef GAME_AWEAPONUPGRADEINFOSTATE_H
+#define GAME_AWEAPONUPGRADEINFOSTATE_H
+
+#include "game/AGoddardSaveState.h"
+#include "game/ALoadingScreenState.h"
+#include "game/ANTGameState.h"
+#include "game/AWeaponUpgradeState.h"
+#include "game/TUnk801956C0.h"
+#include "game/TUnk80196100.h"
+#include "game/TUnk8009A1E8.h"
+#include "game/TUnkGUIElement.h"
+#include "toshi/TString8.h"
+#include "toshi/TStringManager.h"
+
+// TUnk7F2AE940, TUnk7F2AE5C0 and their GUI functions are declared in
+// include/game/ALoadingScreenState.h.
+
+// A picture GUI element (0xB4 bytes: new fn_7F21A4EC).
+class TUnk7F21A4EC : public TUnkGUIElement {
+public:
+    void Create(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, void *a_pUnk, TFLOAT a_fScale) __asm__("fn_7F21A4EC");
+    void Unk7F21AF44(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight) __asm__("fn_7F21AF44");
+    void Unk7F21B3FC() __asm__("fn_7F21B3FC");
+
+    TUINT8 m_aUnk4C[0x50];
+    TUnkGUIElement *m_pUnk9C; // 0x9C: this picture's children
+    TUINT8 m_aUnkA0[0x14];
+};
+
+// A GUI element with a label (0x74 bytes: new fn_7F203B2C).
+class TUnk7F203B2C : public TUnkGUIElement {
+public:
+    void Create(TINT a_iUnk, const TWCHAR *a_wszText, TFLOAT a_fScale) __asm__("fn_7F203B2C");
+    void Unk7F203D2C() __asm__("fn_7F203D2C");
+
+    TUINT8 m_aUnk4C[0x28];
+};
+
+// The info box shown over the weapon upgrade screen (0x70 bytes). Its
+// vtable is lbl_8009A108, emitted by the unit before this one. The three
+// new virtual functions keep their slots' addresses' names.
+class TUnk7F1CEFE4 : public TUnkGUIElement {
+public:
+    TUnk7F1CEFE4(void *a_pUnk) __asm__("fn_7F1CEFE4");
+
+    AWeaponUpgradeState *m_pUnk4C; // 0x4C
+};
+
+class TUnk7F1D517C : public TUnk7F1CEFE4 {
+public:
+    TUnk7F1D517C(void *a_pUnk, const TWCHAR *a_wszText, TINT a_iUnk1, TINT a_iUnk2);
+    virtual ~TUnk7F1D517C(); // fn_7F1D5448
+    virtual void Unk12();
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual TBOOL Unk11(TINT a_iCommand, void *a_pEvent);
+    virtual TINT Unk13();
+
+    void Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_iUnk1, TINT a_iUnk2);
+
+    TINT m_iUnk50;             // 0x50
+    TINT m_iUnk54;             // 0x54: 13
+    TUnk7F21A4EC *m_pUnk58;    // 0x58
+    TUnk7F2AE940 *m_pUnk5C;    // 0x5C
+    TUnk7F203B2C *m_pUnk60;    // 0x60
+    TUnk7F203B2C *m_pUnk64;    // 0x64
+    TINT m_iUnk68;             // 0x68
+    TINT m_iUnk6C;             // 0x6C
+};
+
+// 0x2D4 bytes. m_iUnk2C4 indexes the upgrade shown; m_strUnk2C8 holds its
+// name from strpool.dat. The virtual functions after the static initialiser
+// are inline, in the same order as the original's .s file.
+class AWeaponUpgradeInfoState : public ANTGameState {
+    TDECLARE_CLASS();
+
+public:
+    AWeaponUpgradeInfoState();
+
+    inline virtual ~AWeaponUpgradeInfoState();
+    inline virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    inline void Unk7F1D5854(TINT a_iIndex, const TCHAR *a_szName);
+    inline virtual void OnInsertion();
+    inline virtual void OnRemoval();
+    inline virtual void OnActivate();
+    inline virtual void OnDeactivate();
+    inline virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+
+    TINT m_iUnk58;               // 0x58
+    TUnk7F2AE940 *m_pUnk5C;      // 0x5C
+    TUnk7F2AE5C0 *m_pUnk60;      // 0x60
+    TUnk7F2AE5C0 *m_pUnk64;      // 0x64
+    TUnk7F21A4EC *m_pUnk68;      // 0x68
+    TWCHAR m_wszText[0x12C];     // 0x6C: formatted name and description
+    TINT m_iUnk2C4;              // 0x2C4: the upgrade shown
+    TString8 m_strUnk2C8;        // 0x2C8
+};
+
+#endif

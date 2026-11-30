@@ -167,7 +167,7 @@ void ALoadingScreenState::OnInsertion()
     Unk7F2AE9D0(m_pTextD4, pFontC0, 1.0f);
     m_pTextD4->m_pUnk4C = pString;
     m_pTextD4->m_iUnk5C = iOne;
-    Unk7F2AC944(m_pTextD4, 0.0f, fScale * 0.75f, 0.0f, 0.0f);
+    m_pTextD4->Unk7F2AC944(0.0f, fScale * 0.75f, 0.0f);
     m_pTextD4->m_iUnk58 = 1;
     m_pParentCC->AddChildTail(m_pTextD4);
     m_pTextD4->m_iUnk3C = iColour;
@@ -230,14 +230,12 @@ void ALoadingScreenState::Unk7F009B24(TFLOAT a_fDeltaTime)
     TFLOAT fHeight = (TFLOAT)(TINT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C);
     TFLOAT fNegWidth = -fWidth * 0.5f;
 
-    Unk7F2AC944(m_pIconB8, 0.5f, fWidth * fVar + fNegWidth,
-                1.0f, 1.0f);
-    Unk7F2AC944(m_pIconC0, fWidth * 0.5f, 1.0f, 1.0f, 1.0f);
+    m_pIconB8->Unk7F2AC944(0.5f, fWidth * fVar + fNegWidth, 1.0f);
+    m_pIconC0->Unk7F2AC944(fWidth * 0.5f, 1.0f, 1.0f);
 
     TFLOAT fHeightScaled = fWidth * fVar;
     m_pIconBC->SetDimensions(fHeightScaled, fHeight);
-    Unk7F2AC944(m_pIconBC, fHeightScaled * 0.5f + fNegWidth,
-                1.0f, 1.0f, 1.0f);
+    m_pIconBC->Unk7F2AC944(fHeightScaled * 0.5f + fNegWidth, 1.0f, 1.0f);
 
     TFLOAT f0 = (TFLOAT)pEntry->m_iUnk0C;
     TFLOAT f1 = (TFLOAT)pEntry->m_iUnk10;
