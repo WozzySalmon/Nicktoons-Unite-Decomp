@@ -1,5 +1,6 @@
 #ifndef GAME_ASYNDICATEGRUNT_H
 #define GAME_ASYNDICATEGRUNT_H
+class AAnimationBreakpoint;
 
 #include "game/AEnemy.h"
 
@@ -25,13 +26,13 @@ public:
     virtual void Unk7F08046C() __asm__("fn_7F0CB068"); // slot 105
     virtual void Unk7F08048C() __asm__("fn_7F0CABF0"); // slot 113
     virtual TFLOAT Unk7F080490() __asm__("fn_7F0CAC44"); // slot 114
-    virtual void Unk7F080494() __asm__("fn_7F0CB054"); // slot 115
+    virtual TFLOAT Unk7F080494() __asm__("fn_7F0CB054"); // slot 115
     virtual void Unk7F0804C4() __asm__("fn_7F0C9DD0"); // slot 121
     virtual void Unk7F07C2F0(TINT a_iUnk) __asm__("fn_7F0C9E94"); // slot 133
     virtual void *Unk7F079730() __asm__("fn_7F0C9578"); // slot 134
     virtual void Unk7F0797A4() __asm__("fn_7F0C95F0"); // slot 136
     virtual void Unk7F080534(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk) __asm__("fn_7F0CA270"); // slot 138
-    virtual void Unk7F07BB8C() __asm__("fn_7F0CA650"); // slot 140
+    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry) __asm__("fn_7F0CA650"); // slot 140
     virtual void Unk7F07C86C(TFLOAT a_fDeltaTime) __asm__("fn_7F0CA0F0"); // slot 141
     virtual TINT Unk145() __asm__("fn_7F0CB03C"); // slot 145: returns 0
     virtual void Unk7F0BCCC0() __asm__("fn_7F0C9664"); // slot 147

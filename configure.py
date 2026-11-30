@@ -726,6 +726,7 @@ config.libs = [
             Object(NonMatching, "game/AAIPathFinder.cpp"),
             Object(NonMatching, "game/AShieldJimmy.cpp"),
             Object(NonMatching, "game/ASkinShaderHAL.cpp"),
+            Object(NonMatching, "game/AJackFenton.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

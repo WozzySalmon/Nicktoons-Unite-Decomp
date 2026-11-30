@@ -1,5 +1,6 @@
 #ifndef GAME_AGHOST_H
 #define GAME_AGHOST_H
+class AAnimationBreakpoint;
 
 #include "game/AEnemy.h"
 #include "toshi/TString8.h"
@@ -34,7 +35,7 @@ public:
     virtual void Unk7F07FC00() __asm__("fn_7F0D8E8C"); // slot 112
     virtual void Unk7F08048C() __asm__("fn_7F0D8CD4"); // slot 113
     virtual TFLOAT Unk7F080490() __asm__("fn_7F0D8E0C"); // slot 114
-    virtual void Unk7F080494() __asm__("fn_7F0D946C"); // slot 115
+    virtual TFLOAT Unk7F080494() __asm__("fn_7F0D946C"); // slot 115
     virtual void Unk7F0804C0() __asm__("fn_7F0D7B04"); // slot 120
     virtual void Unk7F0804C4() __asm__("fn_7F0D9480"); // slot 121
     virtual void Unk7F07A364() __asm__("fn_7F0D804C"); // slot 132
@@ -42,7 +43,7 @@ public:
     virtual void *Unk7F079730() __asm__("fn_7F0D6928"); // slot 134
     virtual void Unk7F0797A4() __asm__("fn_7F0D69A0"); // slot 136
     virtual void Unk7F080534(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk) __asm__("fn_7F0D84E4"); // slot 138
-    virtual void Unk7F07BB8C() __asm__("fn_7F0D839C"); // slot 140
+    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry) __asm__("fn_7F0D839C"); // slot 140
     virtual void Unk7F0BCCC0() __asm__("fn_7F0D6A14"); // slot 147
     virtual void Unk7F0BE57C(TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F0D713C"); // slot 152
     virtual void Unk7F0C0834() __asm__("fn_7F0D6F10"); // slot 155

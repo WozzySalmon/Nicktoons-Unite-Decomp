@@ -1,5 +1,6 @@
 #ifndef GAME_AENEMY_H
 #define GAME_AENEMY_H
+class AAnimationBreakpoint;
 
 #include "game/ANTCharEntity.h"
 #include "game/TUnk7F13ED24.h"
@@ -62,7 +63,7 @@ public:
     virtual void Unk7F0804D0() __asm__("fn_7F0C090C"); // slot 123
     virtual void Unk7F080504() __asm__("fn_7F0C08E0"); // slot 128
     virtual void Unk7F07C2F0(TINT a_iUnk = 0) __asm__("fn_7F0BF954"); // slot 133
-    virtual void Unk7F07BB8C() __asm__("fn_7F0BF9E4"); // slot 140
+    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry) __asm__("fn_7F0BF9E4"); // slot 140
 
     // Plays a reachable animation on the object at 0xE0 (fn_7F0BFAB4).
     TBOOL Unk7F0BFAB4(const TPString8 &a_rName) __asm__("fn_7F0BFAB4");
@@ -112,9 +113,14 @@ public:
 
     TUINT8 m_aUnk2F8[8];              // 0x2F8..0x2FF
     TINT m_iUnk300;                  // 0x300
-    TUINT8 m_aUnk304[0xC0];          // 0x304..0x3C3
+    TUINT8 m_aUnk304[0xB0];          // 0x304..0x3B3
+    class TUnk7F1E5D34 *m_pUnk3B4;  // 0x3B4: Jack's hand effect
+    TUINT8 m_aUnk3B8[0x4];          // 0x3B8..0x3BB
+    TINT m_iUnk3BC;                 // 0x3BC
+    TUINT8 m_aUnk3C0[0x4];          // 0x3C0..0x3C3
     TINT m_iUnk3C4;          // 0x3C4: bit 2 is set by ADeathZone's slot 11
-    TUINT8 m_aUnk3C8[0x3D4 - 0x3C8]; // 0x3C8..0x3D3
+    TUINT8 m_aUnk3C8[0x8];         // 0x3C8..0x3CF
+    TINT m_iUnk3D0;                // 0x3D0: Jack checks it in slot 11
     TUINT m_uiUnk3D4;        // 0x3D4: bit 3 disables AGiantClamBehaviour's target checks
     TINT m_iUnk3D8;          // 0x3D8: cleared by AGhostRat's slot 46
     TINT m_iUnk3DC;          // 0x3DC: cleared by AGhostRat's slot 46

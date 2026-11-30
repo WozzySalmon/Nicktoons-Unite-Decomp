@@ -1,0 +1,64 @@
+#ifndef GAME_AJACKFENTON_H
+#define GAME_AJACKFENTON_H
+
+#include "game/AEnemy.h"
+#include "game/AModelInstance.h"
+#include "game/TUnk7F1F6E64.h"
+#include "toshi/TRef.h"
+
+class AAIBehaviour;
+class AAnimationBreakpoint;
+class AAIPathFinder;
+class TPString8;
+class TVector4;
+
+// Jack Fenton (0x450 bytes), an enemy with two glove models whose bones are
+// driven by two animated values. Its main vtable is lbl_8006C458 (AEnemy's
+// 178 slots with the overrides below), its TUnk7F13ED24 table lbl_8006C438
+// and its TObject table lbl_8006C9F8. The code is in src/game/AJackFenton.cpp.
+class AJackFenton : public AEnemy {
+    TDECLARE_CLASS();
+
+public:
+    AJackFenton();
+    virtual ~AJackFenton(); // slot 1
+
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F08461C(TINT a_iUnk); // slot 18
+    virtual void Unk7F083C50(); // slot 22
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut); // slot 33
+    virtual TINT Unk7F084664(); // slot 40
+    virtual void Unk7F084690(); // slot 46
+    virtual TBOOL Unk7F080388(); // slot 81
+    virtual TINT Unk7F0803D4(TINT a_iUnk = 0); // slot 94
+    virtual void Unk7F07E24C(); // slot 99
+    virtual void Unk7F080464(); // slot 104
+    virtual void Unk7F08046C(); // slot 105
+    virtual void Unk7F08048C(); // slot 113
+    virtual TFLOAT Unk7F080490(); // slot 114
+    virtual TFLOAT Unk7F080494(); // slot 115
+    virtual void Unk7F07C2F0(TINT a_iUnk); // slot 133
+    virtual void *Unk7F079730(); // slot 134
+    virtual void Unk7F0797A4(); // slot 136
+    virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
+    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
+    virtual TINT Unk145(); // slot 145
+    virtual void Unk7F0BCCC0(); // slot 147
+    virtual void Unk7F0BFB04(); // slot 156
+    virtual TINT Unk7F0C0840(); // slot 158
+    virtual void Unk7F0BEBC0(); // slot 159
+
+    TINT m_iUnk400; // 0x400: the glove state
+    TRef<AModelInstance> m_refUnk404; // 0x404: the left glove
+    TRef<AModelInstance> m_refUnk408; // 0x408: the right glove
+    TFLOAT m_fUnk40C; // 0x40C
+    TFLOAT m_fUnk410; // 0x410
+    TINT m_iUnk414; // 0x414: the left glove's hand bone
+    TINT m_iUnk418; // 0x418: the right glove's hand bone
+    TUnk7F1F6E64 m_oUnk41C; // 0x41C
+    TUnk7F1F6E64 m_oUnk430; // 0x430
+    TUINT8 m_aUnk444[0xC]; // 0x444..0x44F
+};
+
+#endif

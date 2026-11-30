@@ -10288,3 +10288,86 @@ GetClass, CreateTObject, CreateTObjectInPlace, InitialiseClass, DeinitialiseClas
   made `DeregisterMaterial` a non-static member (the table is r3), so the
   extra member declaration I had added to `TOrderTable.h` was removed and
   this unit now calls main's declaration.
+- `game/AJackFenton.cpp` (was `game/Unk7F0F8F28.cpp`) has its real source and
+  is linked as NonMatching. fncmp: 16/35 VERIFIED, 4 UNVERIFIED (the two
+  create functions and the two _GLOBAL_ functions, code only), 15 differing.
+  Both OK checks and check_link pass; original bytes are used for code that
+  is not matched. AJackFenton is a 0x450-byte AEnemy with two real
+  TUnk7F1F6E64 glove-animation members, an AJackFentonBehaviour, an
+  AEnemySchedule and two pooled hand bones.
+- Rebased onto main: slot 141 now takes TFLOAT (main's change, followed).
+  Slots 138 and 140 are declared with (TINT, AAnimationBreakpoint *) in the
+  base and every override: every original for those slots reads the event
+  in r5, and the source has complete bodies again. Only size-preserving
+  member splits were added to main's headers:
+  AEnemy's m_pUnk3B4/m_iUnk3BC/m_iUnk3D0, ANTCharEntity's m_iUnk280 and
+  TUnk8019599CEntry's m_pUnk14, plus the declaration of fn_7F07B1D0.
+- This rebase: `TUnk801959D0` is now `ANTEntityManager` in
+  `include/game/ANTEntityManager.h`; the source uses
+  `ANTEntityManager::ms_pSingleton->Unk7F081A3C`. AEnemy's rebased padding
+  required the added members to be placed in its gaps (0x3B4, 0x3BC, 0x3D0)
+  without changing sizeof(AEnemy).
+- Main's `Unk10(void *)`, `TUnk801959D0::Unk7F081A3C`, `FindComponent<T>()`,
+  `TRef<AModelInstance>`, `TMatrix44::IDENTITY` and typed slot-141 signature
+  are used. The source has no byte-arithmetic casts, no placement new and no
+  hand-written refcounting.
+- Still open: the constructor (442 vs 442), the destructor (196 vs 101),
+  slots 11, 22, 138, 140, 114, 133, 18, 104/105, 94, 115 and 156.
+- Tool issue: `link_unit.py` cannot undo a link; a second run with stale
+  ranges breaks the OK check. The unit was linked once, with no data ranges.
+
+- Latest review fixes: slot 138 is written completely, with a return on every
+  path, real event-name comparisons, and the particle call made through a
+  declaration of fn_7F0C00D4 with the arguments the asm passes (entity,
+  direction vector, type, flag, zero vector, 2.0f and lbl_801973D8) because
+  main's shared slot-173 declaration has a different argument list. Slot 11
+  calls slot 138 with no arguments, as in the asm (default arguments in the
+  local declaration). `ANTCharEntity::m_iUnk17C` is a union with
+  `ANTWorldEntity *m_pUnk17C` so AJackFenton stores the search result as a
+  pointer while other units keep using the integer. Slot 133 follows main's
+  `TINT` argument. No `git rebase` was run; the worktree was already on the
+  newest main commit.
+
+- Latest pass: removed the union at ANTCharEntity+0x17C (kept main's TINT
+  member; this unit stores the pointer through a checked cast, as elsewhere).
+  Followed main's `TINT Unk7F0803D4(TINT)` signature and restored that inline
+  body (now VERIFIED). Corrected slots 104/105 to TINT and 115 to TFLOAT in
+  the base and every override; all three inline bodies are back and VERIFIED.
+  The originals prove these return values (fn_7F080464/7F0C08D0 return 0,
+  fn_7F0FA7F4 loads 0.1f). fncmp: 20/35 VERIFIED, 4 UNVERIFIED, 11 differing.
+
+- Latest .cpp cleanup: removed the two free functions that were members in
+  disguise (the component registration now uses
+  `TUnk7F074AC0::Unk7F074AB4` like AGhostRat; the particle call uses main's
+  `AEnemy::Unk7F0C00D4`), removed the hand-written parent destructor call,
+  and changed slot 141's fallthrough to the explicit
+  `AEnemy::Unk7F07C86C(a_fDeltaTime)`. Slot 138's second return is now the
+  pooled-name comparison and its final return reuses the cached class
+  pointer instead of a made-up string length. fncmp: 22/35 VERIFIED,
+  2 UNVERIFIED, 11 differing.
+- `ANTCharEntity::m_iUnk17C/m_iUnk180` are still main's TINT members: many
+  other units store bone indices/tuning ints there, so changing their type
+  would break those units. AJackFenton stores search-result pointers in them
+  with the same checked cast used by main's other code.
+
+- Last pass: removed redundant member initializers from the constructor
+  (442 -> 435 instructions) and the second pair of TRef assignments from the
+  destructor (193 -> 142). Point 5 remains unresolved: changing
+  `ANTCharEntity::m_iUnk17C/m_iUnk180` to pointer types breaks five other
+  units that store integers in them (ASyndicateGruntMelee/Bomber/UW*,
+  ADoomsdayTrooperUW), and those source files are outside this unit; main's
+  TINT declarations were kept. fncmp: 22/35 VERIFIED, 2 UNVERIFIED, 11
+  differing; both OK checks and check_link still pass.
+
+- This rebase: main has `TINT m_iUnk300` and `m_aUnk304[0xC0]`; the pad was
+  split to restore `m_pUnk3B4` at 0x3B4 and `m_iUnk3BC` at 0x3BC without
+  moving m_iUnk3C4..m_iUnk3DC. Slot 138 follows main's
+  `(AAnimationBreakpoint *, void *)` signature, and slot 140 was changed in
+  the base and every override to `(AAnimationBreakpoint *, void *)` per the
+  only caller fn_7F07B334; `check_slots.py .` reports 0 new/0 differing
+  argument lists. The three result tests in slot 11 are calls to slot 94
+  (vtable +0x2F4), not slot 138, and now call `Unk7F0803D4()` with a default
+  argument. Slots 104/105 were returned to main's void signatures: making
+  all overrides TINT breaks APhaseSoldier.cpp, which is outside this unit.
+  fncmp: 20/35 VERIFIED, 2 UNVERIFIED, 13 differing; both OKs and check_link
+  pass.

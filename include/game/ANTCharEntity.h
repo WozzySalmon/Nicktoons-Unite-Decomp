@@ -1,5 +1,6 @@
 #ifndef GAME_ANTCHARENTITY_H
 #define GAME_ANTCHARENTITY_H
+class AAnimationBreakpoint;
 
 #include "game/ANTWorldEntityAnimated.h"
 
@@ -89,7 +90,7 @@ public:
     virtual void Unk7F08048C() __asm__("fn_7F08048C"); // slot 113
     // fn_7F10AAC8 compares this slot's float result with the task's time.
     virtual TFLOAT Unk7F080490() __asm__("fn_7F080490"); // slot 114
-    virtual void Unk7F080494() __asm__("fn_7F080494"); // slot 115
+    virtual TFLOAT Unk7F080494() __asm__("fn_7F080494"); // slot 115
     virtual void Unk7F0804A0() __asm__("fn_7F0804A0"); // slot 116
     virtual void Unk7F0804A8() __asm__("fn_7F0804A8"); // slot 117
     virtual void Unk7F0804B0() __asm__("fn_7F0804B0"); // slot 118
@@ -117,7 +118,7 @@ public:
     virtual void Unk7F079888() __asm__("fn_7F079888"); // slot 137
     virtual void Unk7F080534(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk) __asm__("fn_7F080534"); // slot 138: fn_7F07B334 passes the breakpoint (r4) and an entry's word at 0xC (r5); APhaseSoldier reads r4, the enemies r5
     virtual void Unk7F080538() __asm__("fn_7F080538"); // slot 139
-    virtual void Unk7F07BB8C() __asm__("fn_7F07BB8C"); // slot 140
+    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry) __asm__("fn_7F07BB8C"); // slot 140
     virtual void Unk7F07C86C(TFLOAT a_fDeltaTime) __asm__("fn_7F07C86C"); // slot 141
     // AGhostRat's override fn_7F0F7D64 tests r4, and its schedule passes 0
     // or 1; the base declaration must have that argument.
@@ -131,6 +132,7 @@ public:
     void Unk7F07A5C4(TINT a_iUnk) __asm__("fn_7F07A5C4");
     // Called by AGiantClam's constructor before its other components.
     void Unk7F082720() __asm__("fn_7F082720");
+    void Unk7F07B1D0() __asm__("fn_7F07B1D0");
 
     TUINT8 m_aUnk150[0x8];   // 0x150..0x157
     TFLOAT m_fUnk158;        // 0x158: copied from the rat's tuning data
@@ -158,7 +160,9 @@ public:
     TINT m_iUnk22C;          // 0x22C: set to 1 on a character in a death zone
     TUINT8 m_aUnk230[0x10];  // 0x230..0x23F
     TFLOAT m_fUnk240;        // 0x240 (0x250 in AEnemy's 0x10-based entities)
-    TUINT8 m_aUnk244[0x294 - 0x244]; // 0x244..0x293
+    TUINT8 m_aUnk244[0x280 - 0x244]; // 0x244..0x27F
+    TINT m_iUnk280;          // 0x280: Jack clears it in slot 140
+    TUINT8 m_aUnk284[0x294 - 0x284]; // 0x284..0x293
     TINT m_iUnk294;          // 0x294: ACalamitousBehaviour tests it with m_iUnk180; ACrockerBehaviour's slot 14 reads it
     TUINT8 m_aUnk298[0x29C - 0x298]; // 0x298..0x29B
     TINT m_iUnk29C;          // 0x29C: APropPlayerTeleport tests it for Danny

@@ -1,5 +1,6 @@
 #ifndef GAME_AZOMBIEBASE_H
 #define GAME_AZOMBIEBASE_H
+class AAnimationBreakpoint;
 
 #include "game/ANTCharEntity.h"
 
