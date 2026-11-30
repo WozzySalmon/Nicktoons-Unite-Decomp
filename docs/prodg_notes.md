@@ -8252,3 +8252,21 @@ Things worth keeping for the next pass:
   - Floats are literals; the 1/2^31 scale and its bias come from main's
     inline `TRandom::GetFloat`. The header comment names
     `src/game/AWeaponDoodleBob.cpp`.
+- `game/ACrockerBehaviour.cpp` (was `game/Unk7F111658.cpp`) has its real source but
+  stays NonMatching: 17/28 functions verify, including both class registration
+  functions, the constructor/destructor, slot 35, the waypoint-name search
+  (`Unk7F1120DC` is three instructions off), and the small waypoint-table
+  helpers. The unit is linked as NonMatching because the slot-14 state machine,
+  the vector-add/subtract helpers and the waypoint-table constructor don't
+  match ProDG's register allocation.
+  - ACrocker's behaviour starts schedules 0x91/0x93..0x97, and allocates a
+    0x700-byte table of "Stage%dwaypoint_%.2d" translations (three stages) with
+    each waypoint's five nearest neighbours for its random/nearest searches.
+  - The behaviour's fields at 0x120, 0x124, 0x128 and 0x130 need a 4-byte gap at
+    0x12C so the vector lands at 0x130 while sizeof stays 0x140; the reads at
+    0x17C/0x180/0x294 are ANTCharEntity's, not ANTWorldEntity's (extending
+    ANTWorldEntity.h changes every derived class's size and breaks the build).
+  - `Unk7F112050`'s original loop has only a counter, no memory operation: a
+    self-copy of the neighbour array compiles to those six instructions.
+  - `fn_7F111FF0` is 10.0f for an out-of-range stage; the stage radii are the
+    floats at +0xD4/+0xD8/+0xDC of the object behind lbl_80195B1C+0xC.

@@ -1,18 +1,39 @@
 #ifndef GAME_ACROCKERBEHAVIOUR_H
 #define GAME_ACROCKERBEHAVIOUR_H
 
-#include "toshi/Defines.h"
+#include "game/AEnemyBehaviour.h"
 #include "toshi/TVector4.h"
 
-// Placeholder for ACrockerBehaviour (0x140 bytes), whose unit is still a
-// stub. Only the non-virtual functions ACrockerSchedule calls are declared.
-class ACrockerBehaviour {
+class TUnk7F111F98;
+
+// Crocker's enemy behaviour (0x140 bytes). Its slot 14 watches the boss's
+// state and starts one of the schedules 0x91/0x93..0x96; slot 35 starts
+// 0x90 or 0x97. The other functions search the table of stage waypoints
+// the behaviour allocates in Unk7F111F98, and set the target position
+// used by ACrocker. The code is in src/game/ACrockerBehaviour.cpp.
+class ACrockerBehaviour : public AEnemyBehaviour {
+    TDECLARE_CLASS();
+
 public:
-    // Search for a target position; the three later registers and f1 that
-    // the original passes are not read by the function.
-    void Unk7F111BB4(TVector4 *a_pUnk) __asm__("fn_7F111BB4");
-    void Unk7F111CBC(TVector4 *a_pUnk) __asm__("fn_7F111CBC");
-    TBOOL Unk7F111EDC() __asm__("fn_7F111EDC");
+    ACrockerBehaviour();
+    virtual ~ACrockerBehaviour();
+
+    virtual void Unk7F1B7760(); // slot 14
+    virtual void Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
+
+    void Unk7F111BB4(TVector4 *a_pUnk);
+    void Unk7F111CBC(TVector4 *a_pUnk);
+    void Unk7F111D2C(TVector4 &a_rOut);
+    void Unk7F111DEC();
+    TBOOL Unk7F111EDC();
+    void Unk7F111F98();
+    TFLOAT Unk7F111FF0(TINT a_iStage);
+
+    TINT m_iUnk120;          // 0x120: stage (-1, 0, 1, 2)
+    TINT m_iUnk124;          // 0x124: search state
+    TUnk7F111F98 *m_pUnk128; // 0x128: the waypoint table
+    TINT m_iUnk12C;          // 0x12C: not written by this unit
+    TVector4 m_vUnk130;      // 0x130: the target position
 };
 
 #endif

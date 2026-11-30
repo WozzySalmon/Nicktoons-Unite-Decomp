@@ -1171,10 +1171,12 @@ game/Unk7F10AF08.cpp:
 	.ctors      start:0x7F314C0C end:0x7F314C10
 	.dtors      start:0x7F3154F0 end:0x7F3154F4
 
-game/Unk7F111658.cpp:
+game/ACrockerBehaviour.cpp:
 	.vmtext     start:0x7F111658 end:0x7F1125A0
 	.ctors      start:0x7F314C10 end:0x7F314C14
 	.dtors      start:0x7F3154F4 end:0x7F3154F8
+	.rodata     start:0x80070C08 end:0x80070ED0
+	.bss        start:0x80129B60 end:0x80129B90
 
 game/ACrockerSchedule.cpp:
 	.vmtext     start:0x7F1125A0 end:0x7F11399C

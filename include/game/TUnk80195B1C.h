@@ -33,7 +33,11 @@ struct TUnk80195B1CObject {
     // AFleabotBossBehaviour's slot-4 case compares the slot-27 result with
     // this word.
     TINT m_iUnk7C;        // 0x7C
-    TUINT8 m_aUnk80[0x64]; // 0x80..0xE3
+    TUINT8 m_aUnk80[0x54]; // 0x80..0xD3
+    TFLOAT m_fUnkD4;       // 0xD4: read by ACrockerBehaviour's Unk7F111FF0
+    TFLOAT m_fUnkD8;       // 0xD8
+    TFLOAT m_fUnkDC;       // 0xDC
+    TUINT8 m_aUnkE0[0x4];  // 0xE0..0xE3
     TFLOAT m_fUnkE4;       // 0xE4
     TUINT8 m_aUnkE8[0x10]; // 0xE8..0xF7
     TFLOAT m_fUnkF8;       // 0xF8

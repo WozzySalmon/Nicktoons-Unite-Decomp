@@ -16,6 +16,9 @@
 class TUnk7F01F518 {
 public:
     void Unk7F01F518(const TVector4 &a_rFrom, const TVector4 &a_rTo) __asm__("fn_7F01F518");
+    // ACrockerBehaviour's waypoint search calls this on the object at
+    // TUnk80195960::m_pUnk164, passing a waypoint position.
+    TBOOL Unk7F01F974(const TVector4 &a_rcPosition) __asm__("fn_7F01F974");
 
     TUINT8 m_aUnk00[0x10];  // 0x00..0x0F
     TVector3 m_vecUnk10;    // 0x10: camera direction

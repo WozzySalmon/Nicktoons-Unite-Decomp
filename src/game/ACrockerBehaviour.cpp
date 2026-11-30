@@ -1,0 +1,300 @@
+// Unit 0x7F111658-0x7F1125A0 (was game/Unk7F111658.cpp): ACrockerBehaviour
+// (include/game/ACrockerBehaviour.h) and the waypoint table it allocates
+// (include/game/TUnk7F111F98.h).
+
+#include <new>
+// The original's .rodata has this header's "[ERROR] %s is to long..." message
+// between "bad_alloc" and the constructor's floats.
+#include "toshi/TRenderName.h"
+#include "game/ACrockerBehaviour.h"
+#include "game/TUnk7F111F98.h"
+#include "game/ACrockerSchedule.h"
+#include "game/ACrocker.h"
+#include "game/ANTWorldEntity.h"
+#include "game/ANTCharEntity.h"
+#include "game/ARandom.h"
+#include "game/ASBL1SandyEscortState.h"
+#include "game/TUnk80195960.h"
+#include "game/TUnk80195B1C.h"
+#include "toshi/TStringManager.h"
+
+// Written out instead of TDEFINE_CLASS: the original has the constructor and
+// destructor between the create functions and the initialise functions.
+TClass *ACrockerBehaviour::GetClass() const { return &ms_oClass; }
+TObject *ACrockerBehaviour::CreateTObject() { return new ACrockerBehaviour(); }
+TObject *ACrockerBehaviour::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ACrockerBehaviour(); }
+
+ACrockerBehaviour::ACrockerBehaviour()
+{
+    m_iUnk120 = -1;
+    m_iUnk124 = 0;
+    m_pUnk128 = TNULL;
+    m_vUnk130.Set(0.0f, 0.0f, 0.0f, 1.0f);
+}
+
+ACrockerBehaviour::~ACrockerBehaviour()
+{
+    if (m_pUnk128) {
+        TFree(m_pUnk128);
+        m_pUnk128 = TNULL;
+    }
+}
+
+void ACrockerBehaviour::InitialiseClass() {}
+void ACrockerBehaviour::DeinitialiseClass() {}
+
+TClass ACrockerBehaviour::ms_oClass("ACrockerBehaviour", &AEnemyBehaviour::ms_oClass,
+                                    ACrockerBehaviour::CreateTObject,
+                                    ACrockerBehaviour::CreateTObjectInPlace,
+                                    ACrockerBehaviour::InitialiseClass,
+                                    ACrockerBehaviour::DeinitialiseClass, 0x10000,
+                                    sizeof(ACrockerBehaviour), 16);
+
+void ACrockerBehaviour::Unk7F1B7760()
+{
+    TINT iSchedule = 1;
+    TBOOL bLowHealth = TFALSE;
+    TINT iState = m_iUnk120;
+    ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
+    ACrocker *pBoss = (ACrocker *)((TUINT8 *)pEntity - 0x10);
+
+    switch (iState) {
+    case -1:
+        iState = 0;
+        pBoss->Unk7F10F16C(Unk7F111FF0(pBoss->m_iUnk410));
+        break;
+    case 0:
+        if (pBoss->Unk7F10F174()) {
+            if (((ANTCharEntity *)pEntity)->m_iUnk17C + ((ANTCharEntity *)pEntity)->m_iUnk294 <
+                ((ANTCharEntity *)pEntity)->m_iUnk180)
+                bLowHealth = TTRUE;
+            else
+                iState = 2;
+        }
+        break;
+    case 2:
+        if (pBoss->m_iUnk410 == 0)
+            iState = 0;
+        else if (pBoss->m_iUnk410 >= 0 && pBoss->m_iUnk410 <= 2)
+            iState = 1;
+        break;
+    case 1:
+        iState = 0;
+        break;
+    }
+
+    if (bLowHealth) {
+        iSchedule = 0x91;
+    } else {
+        if (iState != m_iUnk120) {
+            m_iUnk120 = iState;
+            if (iState == 0) {
+                pBoss->Unk7F10F16C(Unk7F111FF0(pBoss->m_iUnk410));
+                m_iUnk124 = iState;
+            } else {
+                m_iUnk124 = 0;
+            }
+        }
+        switch (m_iUnk120) {
+        case 0: iSchedule = 0x94; break;
+        case 1: iSchedule = 0x95; break;
+        case 2: iSchedule = 0x96; break;
+        }
+        if (iSchedule == 0x96 && pBoss->m_iUnk410 == 0)
+            iSchedule = 0x93;
+    }
+    pEntity->FindComponent<ACrockerSchedule>()->Unk7F1C1548(iSchedule);
+}
+
+void ACrockerBehaviour::Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
+{
+    if (((ANTCharEntity *)m_pUnk0C)->m_iUnk180 == 0) {
+        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACrockerSchedule>()->Unk7F1C1548(0x90);
+        m_iUnk124 = 0;
+        ((ACrocker *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F10F16C(0.0f);
+    } else {
+        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACrockerSchedule>()->Unk7F1C1548(0x97);
+        m_iUnk124 = 1;
+    }
+}
+
+void ACrockerBehaviour::Unk7F111BB4(TVector4 *a_pUnk)
+{
+    TBOOL bFound = TFALSE;
+    TINT iWaypoint = 0;
+    TINT iTry = 0;
+    while (TTRUE) {
+        iWaypoint = m_pUnk128->Unk7F11232C();
+        TUnk7F111F98Waypoint *pWaypoint = m_pUnk128->Unk7F11248C(iWaypoint);
+        if (TVector4::DistanceSq(TUnk80195960::ms_pSingleton->m_vTranslation, pWaypoint->m_vecPosition) <= 100.0f)
+            continue;
+        if (((TUnk7F01F518 *)TUnk80195960::ms_pSingleton->m_pUnk164)->Unk7F01F974(pWaypoint->m_vecPosition) == 1)
+            bFound = TTRUE;
+        iTry++;
+        if (bFound)
+            break;
+        if (iTry > 0x13)
+            break;
+    }
+    if (bFound) {
+        m_pUnk128->Unk7F112484(iWaypoint);
+        m_vUnk130 = *a_pUnk;
+        if (m_iUnk124 > 0) {
+            m_iUnk124--;
+            m_vUnk130.y -= 1.0f;
+        }
+    }
+}
+
+void ACrockerBehaviour::Unk7F111CBC(TVector4 *a_pUnk)
+{
+    ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
+    m_pUnk128->Unk7F112484(m_pUnk128->Unk7F11238C(pEntity->m_vTranslation));
+    m_vUnk130 = *a_pUnk;
+}
+
+void ACrockerBehaviour::Unk7F111D2C(TVector4 &a_rOut)
+{
+    TUnk7F111F98Waypoint *pWaypoint = m_pUnk128->Unk7F11248C(m_pUnk128->Unk7F1124A8());
+    TVector4 vResult = pWaypoint->m_vecPosition + m_vUnk130;
+    a_rOut = vResult;
+}
+
+void ACrockerBehaviour::Unk7F111DEC()
+{
+    m_iUnk120 = -1;
+    m_iUnk124 = 0;
+    m_pUnk128->Unk7F11231C(0);
+    m_pUnk128->Unk7F112484(0);
+    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACrockerSchedule>()->Unk7F113820();
+}
+
+TBOOL ACrockerBehaviour::Unk7F111EDC()
+{
+    TVector4 vTarget;
+    Unk7F111D2C(vTarget);
+    TVector4 vDelta = vTarget - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
+    vDelta.w = 0.0f;
+    return vDelta.MagnitudeSq() < 0.01f;
+}
+
+void ACrockerBehaviour::Unk7F111F98()
+{
+    TUnk7F111F98 *pTable = (TUnk7F111F98 *)TMalloc(0x700);
+    pTable->Unk7F112050();
+    m_pUnk128 = pTable;
+    pTable->Unk7F112068();
+    m_pUnk128->Unk7F11231C(0);
+}
+
+TFLOAT ACrockerBehaviour::Unk7F111FF0(TINT a_iStage)
+{
+    switch (a_iStage) {
+    case 0: return TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkD4;
+    case 1: return TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkD8;
+    case 2: return TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkDC;
+    default: return 10.0f;
+    }
+}
+
+void TUnk7F111F98::Unk7F112050()
+{
+    m_iUnk0 = 0;
+    // An empty loop over the 0x24 neighbours (GCC 2.95 keeps empty loops).
+    for (TINT i = 0; i < 0x24; i++) {
+    }
+}
+
+void TUnk7F111F98::Unk7F112068()
+{
+    m_iNumWaypoints = 0;
+    m_iUnk490 = 0;
+    for (TINT i = 0; i <= 2; i++)
+        Unk7F1120DC(i);
+    m_iUnk6EC = 0xCCCCCCCC;
+    m_iUnk0 = 1;
+    m_iNumWaypoints = 0xDDDDDDDD;
+    m_iUnk490 = 0xDDDDDDDD;
+}
+
+void TUnk7F111F98::Unk7F1120DC(TINT a_iStage)
+{
+    TUnk7F111F98Stage *pStage = &m_aStages[a_iStage];
+    pStage->m_iNumWaypoints = 0;
+    pStage->m_pWaypoints = &m_aWaypoints[m_iNumWaypoints];
+    TString8 sName((T2Allocator *)TNULL);
+
+    for (TINT iWaypoint = 0;; iWaypoint++) {
+        sName.Format("Stage%dwaypoint_%.2d", a_iStage + 1, iWaypoint + 1);
+        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), sName);
+        ANTWorldEntity *pEntity = TNULL;
+        if (oName.GetString8().Length() != 0) {
+            ANTWorldEntity *pFound = ANTWorldEntity::Unk7F0835F0(oName);
+            if (pFound != TNULL)
+                pEntity = pFound;
+        }
+        if (pEntity == TNULL)
+            break;
+        m_iNumWaypoints++;
+        TUnk7F111F98Waypoint *pWaypoint = &pStage->m_pWaypoints[pStage->m_iNumWaypoints++];
+        pWaypoint->m_vecPosition = pEntity->m_vTranslation;
+    }
+
+    for (TINT i = 0; i < pStage->m_iNumWaypoints; i++) {
+        TUnk7F111F98Waypoint *pCurrent = &pStage->m_pWaypoints[i];
+        pCurrent->m_iNumNeighbours = 0;
+        pCurrent->m_piNeighbours = &m_aiNeighbours[m_iUnk490];
+        for (TINT iOffset = -2; iOffset <= 2; iOffset++) {
+            TINT iIndex = i + iOffset;
+            if (iIndex != i && iIndex >= 0 && iIndex < pStage->m_iNumWaypoints) {
+                m_iUnk490++;
+                pCurrent->m_piNeighbours[pCurrent->m_iNumNeighbours++] = iIndex;
+            }
+        }
+    }
+}
+
+void TUnk7F111F98::Unk7F11231C(TINT a_iStage)
+{
+    m_iUnk6EC = a_iStage;
+    m_iUnk6F0 = 0;
+}
+
+TINT TUnk7F111F98::Unk7F11232C()
+{
+    TUnk7F111F98Stage *pStage = &m_aStages[m_iUnk6EC];
+    TUnk7F111F98Waypoint *pWaypoint = &pStage->m_pWaypoints[m_iUnk6F0];
+    return pWaypoint->m_piNeighbours[ARandom::GetSingleton()->m_oRandom.GetInt(pWaypoint->m_iNumNeighbours)];
+}
+
+TINT TUnk7F111F98::Unk7F11238C(const TVector4 &a_rcPosition)
+{
+    TUnk7F111F98Stage *pStage = &m_aStages[m_iUnk6EC];
+    TINT iBest = -1;
+    TFLOAT fBest = 0.0f;
+    for (TINT i = 0; i < pStage->m_iNumWaypoints; i++) {
+        TVector4 vDelta = pStage->m_pWaypoints[i].m_vecPosition - a_rcPosition;
+        TFLOAT fDistance = vDelta.Magnitude();
+        if (fDistance < fBest || iBest == -1) {
+            fBest = fDistance;
+            iBest = i;
+        }
+    }
+    return iBest;
+}
+
+void TUnk7F111F98::Unk7F112484(TINT a_iIndex)
+{
+    m_iUnk6F0 = a_iIndex;
+}
+
+TUnk7F111F98Waypoint *TUnk7F111F98::Unk7F11248C(TINT a_iIndex)
+{
+    TUnk7F111F98Stage *pStage = &m_aStages[m_iUnk6EC];
+    return &pStage->m_pWaypoints[a_iIndex];
+}
+
+TINT TUnk7F111F98::Unk7F1124A8()
+{
+    return m_iUnk6F0;
+}
