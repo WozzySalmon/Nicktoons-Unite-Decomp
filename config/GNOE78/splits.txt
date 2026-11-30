@@ -547,10 +547,12 @@ game/AEntityHash.cpp:
 	.rodata     start:0x80053C50 end:0x80053D50
 	.bss        start:0x80126AE4 end:0x80126B14
 
-game/Unk7F076214.cpp:
+game/AFriendEntity.cpp:
 	.vmtext     start:0x7F076214 end:0x7F0768D4
 	.ctors      start:0x7F314A60 end:0x7F314A64
 	.dtors      start:0x7F315348 end:0x7F31534C
+	.rodata     start:0x80053D60 end:0x800542A0
+	.bss        start:0x80126B14 end:0x80126B44
 
 game/Unk7F0768D4.cpp:
 	.vmtext     start:0x7F0768D4 end:0x7F0805A8

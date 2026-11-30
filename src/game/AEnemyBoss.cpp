@@ -125,10 +125,10 @@ void AEnemyBoss::Unk7F083414(void *a_pUnk, TINT a_iCount)
     p->m_pUnkCC = pZero;
 }
 
-void AEnemyBoss::Unk7F0C3BC8(TINT a_iUnk)
+void AEnemyBoss::Unk7F0C3BC8(TINT a_iUnk, TINT a_iRange)
 {
     if (m_pUnk408 != TNULL)
-        m_pUnk408->Unk7F0874B4(a_iUnk);
+        m_pUnk408->Unk7F0874B4(a_iUnk, a_iRange);
 }
 
 void AEnemyBoss::Unk7F0C3BF4(TINT a_iUnk)

@@ -17,7 +17,8 @@ public:
 
     virtual void Unk7F087464(TFLOAT a_fUnk) __asm__("fn_7F087464");
 
-    void Unk7F0874B4(TINT a_iUnk) __asm__("fn_7F0874B4");
+    // The second argument goes to TRandom::GetInt (r5).
+    void Unk7F0874B4(TINT a_iUnk, TINT a_iRange) __asm__("fn_7F0874B4");
     void Unk7F087758(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F087758");
 
     ANTCharEntity *m_pUnk00; // 0x00: passed to the constructor

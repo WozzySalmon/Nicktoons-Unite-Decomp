@@ -3,6 +3,10 @@
 
 #include "toshi/T2Allocator.h"
 
+// fn_7F28FD20 turns a float difference into a comparison result (its own
+// unit is still the original code; the name is unknown).
+TINT Unk7F28FD20(TFLOAT a_fValue) __asm__("fn_7F28FD20");
+
 class TClass;
 
 // Toshi's growable array. The field layout is OpenBarnyard's: the element count
@@ -45,10 +49,7 @@ public:
     class Iterator {
     public:
         Iterator() {}
-        Iterator(TINT a_iIndex, T2DynamicVector *a_pVector)
-            : m_iIndex(a_iIndex), m_pVector(a_pVector)
-        {
-        }
+        Iterator(T2DynamicVector *a_pVector, TINT a_iIndex);
 
         T &Value() { return (*m_pVector)[m_iIndex]; }
         T *Get() { return &(*m_pVector)[m_iIndex]; }
@@ -79,9 +80,33 @@ public:
     TBOOL IsEmpty() const;
     Iterator Begin();
     Iterator End();
+    Iterator Insert(const Iterator &a_rIt, const T &a_rItem);
+    TINT Unk7F076214(T a_rFirst, T a_rSecond) const;
 
     T &operator[](TINT a_iIndex) { return ((T *)m_poElements)[a_iIndex]; }
 };
+
+template <class T>
+T2DynamicVector<T>::Iterator::Iterator(T2DynamicVector *a_pVector, TINT a_iIndex)
+    : m_iIndex(a_iIndex), m_pVector(a_pVector)
+{
+}
+
+template <class T>
+TINT T2DynamicVector<T>::Unk7F076214(T a_rFirst, T a_rSecond) const
+{
+    return Unk7F28FD20(a_rFirst->m_fUnk4 - a_rSecond->m_fUnk4);
+}
+
+template <class T>
+typename T2DynamicVector<T>::Iterator T2DynamicVector<T>::Insert(const Iterator &a_rIt, const T &a_rItem)
+{
+    InsertGap(a_rIt.m_iIndex, 1, sizeof(T));
+    T *pElement = (T *)(a_rIt.m_iIndex * sizeof(T) + (TUINT)m_poElements);
+    if (pElement != TNULL)
+        *pElement = a_rItem;
+    return Iterator(this, a_rIt.m_iIndex);
+}
 
 // Defined outside the class, so -frepo emits the chosen instances before the
 // unit's static initialiser and inline virtual functions, as in the original.
@@ -131,13 +156,13 @@ TBOOL T2DynamicVector<T>::IsEmpty() const
 template <class T>
 typename T2DynamicVector<T>::Iterator T2DynamicVector<T>::Begin()
 {
-    return Iterator(0, this);
+    return Iterator(this, 0);
 }
 
 template <class T>
 typename T2DynamicVector<T>::Iterator T2DynamicVector<T>::End()
 {
-    return Iterator(m_iNumElements, this);
+    return Iterator(this, m_iNumElements);
 }
 
 #endif

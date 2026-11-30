@@ -35,10 +35,10 @@ APatrick::APatrick()
                 TUnk80195718::ms_pSingleton->m_pUnk4->m_fUnk04,
                 TUnk80195718::ms_pSingleton->m_pUnk4->m_fUnk08);
 
-    if (m_pUnk2E0) {
-        TUnk7F0154C0::ms_pSingleton->RemoveMessageBox(m_pUnk2E0);
-        delete m_pUnk2E0;
-        m_pUnk2E0 = TNULL;
+    if (m_pHudElement) {
+        TUnk7F0154C0::ms_pSingleton->RemoveMessageBox(m_pHudElement);
+        delete m_pHudElement;
+        m_pHudElement = TNULL;
     }
 
     m_strUnk8 = "patrick";
@@ -103,7 +103,7 @@ TBOOL APatrick::Unk7F09AD78()
     return TFALSE;
 }
 
-void APatrick::Unk7F076878()
+void APatrick::Unk149()
 {
     TINT b = 0;
     TVector4 vUnk = m_pUnkA0->Unk7F1B93D4();

@@ -20,7 +20,7 @@ public:
     virtual void Unk6(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 6
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
-    virtual void Unk7F076878(); // slot 149
+    virtual void Unk149(); // slot 149
     virtual TBOOL Unk7F0A946C(); // slot 150
     virtual void Unk7F0A9800(); // slot 151
     virtual const TCHAR *Unk7F0A99A4(); // slot 152

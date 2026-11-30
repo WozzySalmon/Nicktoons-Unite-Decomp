@@ -2,20 +2,29 @@
 #define GAME_AFRIENDENTITY_H
 
 #include "game/ANTCharEntity.h"
+#include "game/TUnk7F01D9B8.h"
+#include "game/TUnk7F0873E0.h"
 
 class TPString8;
 
-// Placeholder for AFriendEntity (a character entity), whose unit,
-// game/Unk7F076214.cpp, is not decompiled yet. Slots 145-147 are not used
-// here; slot 148 is called by ASanyEscortSchedule when the friend is the
-// Sandy the escort follows.
+// A friend character (0x2F0 bytes), the parent of the playable companions
+// (ASandy...). Its unit, game/Unk7F076214.cpp, is decompiled in
+// game/AFriendEntity.cpp. The main vtable is _vt.13AFriendEntity (slots
+// 145-149: Unk145, Unk146, Unk147, Unk148, Unk149); the TObject subobject's
+// is _vt.13AFriendEntity.7TObject.
 class AFriendEntity : public ANTCharEntity {
 public:
     static TClass ms_oClass;
     AFriendEntity();
-    // The unit's constructor passes the pooled name to fn_7F076450.
-    AFriendEntity(const TPString8 &a_rName) __asm__("fn_7F076450");
-    virtual ~AFriendEntity();
+    AFriendEntity(const TPString8 &a_rName);
+
+    virtual TClass *GetClass() const;
+    static TObject *CreateTObject();
+    static TObject *CreateTObjectInPlace(void *a_pPtr);
+    static void InitialiseClass();
+    static void DeinitialiseClass();
+
+    virtual ~AFriendEntity(); // slot 1
 
     // Other units' functions called directly by ABikiniBottomRebelEntity.
     void Unk7F079494() __asm__("fn_7F079494");
@@ -23,10 +32,37 @@ public:
     void Unk7F082720() __asm__("fn_7F082720");
     void Unk7F07A5C4(TINT a_iUnk) __asm__("fn_7F07A5C4");
 
-    virtual void Unk145();
-    virtual void Unk146();
-    virtual void Unk147();
-    virtual void Unk148();
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F084690();                     // slot 46
+    virtual TBOOL Unk7F080388();                    // slot 81
+
+    // Main's void guesses for slots 145/146 are corrected here: fn_7F076864
+    // returns r3=0, and Unk146 forwards its argument to fn_7F020E64, whose
+    // other asm callers pass pooled-string addresses.
+    virtual TBOOL Unk145();                         // slot 145
+    virtual TBOOL Unk146(const TPString8 &a_rName); // slot 146
+    virtual void Unk147();                          // slot 147
+    virtual void Unk148();                          // slot 148
+    virtual void Unk149();                          // slot 149
+
+    void Unk7F076560();
+    void Unk7F076680(TUnk7F01D9B8 *a_pHudElement);
+    void Unk7F0766D8(TINT a_iUnk);
+    void Unk7F076760(TINT a_iUnk, TINT a_iRange);
+    void Unk7F07678C(TINT a_iUnk);
+    void Unk7F0767A0(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2);
+
+    TUnk7F01D9B8 *m_pHudElement;  // 0x2E0
+    TINT m_iUnk2E4;               // 0x2E4
+    TUnk7F0873E0 *m_pHelper;      // 0x2E8
+    TUINT8 m_aUnk2EC[0x4];        // 0x2EC..0x2EF
 };
+
+// The original emits these after the static initialiser, in this order.
+inline TBOOL AFriendEntity::Unk145() { return TFALSE; }
+inline TBOOL AFriendEntity::Unk7F080388() { return m_iUnk2B4; }
+inline void AFriendEntity::Unk147() { Unk7F0766D8(0); }
+inline void AFriendEntity::Unk148() {}
+inline void AFriendEntity::Unk149() {}
 
 #endif
