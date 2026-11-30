@@ -2,11 +2,14 @@
 #define GAME_APICKUPMEGA_H
 
 #include "game/APickupSphere.h"
+#include "game/TUnk7F14746C.h"
 #include "game/AAnimatableObject.h"
 #include "toshi/TString8.h"
 #include "toshi/TVector4.h"
 
 class TPString8;
+class TUnk7F18AF44;
+class TUnk7F022F6C;
 
 // The 0x2E0-byte parent of APickupMegaHealth. Its unit,
 // game/Unk7F14562C.cpp, is not decompiled yet; its constructor is
@@ -20,23 +23,30 @@ class APickupMega : public APickupSphere {
 public:
     APickupMega(TINT a_iUnk04, const TString8 &a_rStr1, const TString8 &a_rStr2,
                 const TVector4 &a_rVector, TPString8 *a_pStr, const TString8 &a_rStr3,
-                TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3) __asm__("fn_7F145650");
+                TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3);
     ~APickupMega();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F146078"); // slot 11
-    virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F145EA8"); // slot 14
-    virtual void Unk7F082814(TBOOL a_bOn) __asm__("fn_7F145B54"); // slot 19
-    virtual void Unk7F083C50() __asm__("fn_7F1461D4"); // slot 22
-    virtual void Unk7F1428AC() __asm__("fn_7F145F94"); // slot 72
-    virtual void Unk7F142384() __asm__("fn_7F145FB4"); // slot 77
-    virtual void Unk7F1423E4() __asm__("fn_7F146018"); // slot 78
-    virtual void Unk7F142E48(TINT a_iUnk) __asm__("fn_7F1462AC"); // slot 79
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
+    virtual void Unk7F082814(TBOOL a_bOn); // slot 19
+    virtual void Unk7F083C50(); // slot 22
+    virtual void Unk7F1428AC(); // slot 72
+    virtual void Unk7F142384(); // slot 77
+    virtual void Unk7F1423E4(); // slot 78
+    virtual void Unk7F142E48(TINT a_iUnk); // slot 79
 
+private:
+    void Unk7F145D10();
+
+public:
     // The constructor stores fn_7F02149C's result here (stw r3, 0x240), and
     // APickupUnlimitedPower reads the counted model through it (lwz 0x240,
     // then lwz 0x3C): a pointer, not an embedded object.
     AAnimatableObject *m_pUnk240;    // 0x240
-    TUINT8 m_aUnk244[0x2E0 - 0x244]; // 0x244..0x2DF
+    TUnk7F022F6C *m_pUnk244; // 0x244: its named animation
+    TUnk7F14746C m_aUnk248[7]; // 0x248..0x2D3
+    TFLOAT m_fUnk2D4;          // 0x2D4
+    TUINT8 m_aUnk2D8[8];       // 0x2D8..0x2DF
 };
 
 #endif

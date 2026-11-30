@@ -5,6 +5,7 @@
 #include "toshi/TVector4.h"
 
 class AModelInstance;
+class TMatrix44;
 
 // The 0x10-byte record at TUnk7F059C10+0x8. Its four words are copied into
 // the stack vector in ANTWorldEntityStaticMesh's slot 20.
@@ -23,6 +24,7 @@ public:
     // The two setters APropGlowStatic calls on the object at 0xD0.
     void Unk7F059D54(TFLOAT a_fValue) __asm__("fn_7F059D54");
     void Unk7F059D94(TFLOAT a_fValue) __asm__("fn_7F059D94");
+    void Unk7F059C54(TINT a_iBone, TMatrix44 &a_rOut) __asm__("fn_7F059C54");
 
     // APickupSolid checks the pointer at 0x2C three times before writing
     // m_fUnk28; the original calls this inline helper on each occasion.

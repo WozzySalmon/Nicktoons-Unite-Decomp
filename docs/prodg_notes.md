@@ -10626,3 +10626,83 @@ Asm proofs for the shared declarations changed from main:
   - One-line change to `src/game/AJellyFishSchedule.cpp` is unavoidable: main's `AAISchedule` now names the dword at 0x1C `m_iUnk1C`, and that unit's `Unk8` used the old array name; without the change neither that unit nor the build compiles. The macro alias and duplicate member were both tried and reverted (a duplicate member changes every derived class's size and breaks both OKs). Its asm stores a word at 0x1C, so `m_iUnk1C = 0;` is the faithful statement; fncmp for that unit stays 12/17.
 
   - Rebase fix: `src/game/AJellyFishSchedule.cpp` is back to main's version, and main's `AAISchedule::m_aUnk1C[4]` is used again with typed `GetUnk1C()`/`SetUnk1C()` accessors in the header; no macro, no other source file changed. Main's `AEnemy` padding now has `m_aUnk304[0xC0]`; `m_iUnk3BC` was re-added only in the gap 0x3BC..0x3BF, leaving all of main's members at their offsets. Build, check_link, fncmp (18 verified) and self-check are clean.
+- `game/APickupMega.cpp` (was `game/Unk7F14562C.cpp`) has its real source but stays
+  NonMatching: 8/19 functions verify, nine still differ (mostly the `TRef`
+  scopes, now also the compiler-emitted holder array). The class is the
+  0x2E0-byte pickup with an `AAnimatableObject *` at 0x240, a named animation
+  at 0x244, seven 0x14-byte locator holders at 0x248 and a timer at 0x2D4;
+  its TClass has no runtime create.
+- After APickupSmall landed, main's `include/game/TUnk7F14746C.h` is used
+  unchanged: `TUnk7F14746C m_aUnk248[7]` with its constructor and virtual
+  destructor emitted by the compiler, and the five helpers called as members.
+  `Unk7F1475A4` now takes `(const TString8 &, TUnk7F059C10 *, TINT, TFLOAT)`,
+  with `m_pUnk04`/`m_pUnk08` typed the same way and `Unk7F059C54(TINT,
+  TMatrix44 &)` declared on `TUnk7F059C10` (its only caller is APickupSmall).
+  This unit passes `a_pStr->GetString8()`, `&m_oUnkD0` and `iBone` directly —
+  no type puns. The out-of-line definition in `src/game/APickupSmall.cpp`
+  was retyped to match as this review required; its instructions are the
+  same and its fncmp result is unchanged (13/18 VERIFIED, 2 UNVERIFIED,
+  3 differ; `Unk7F1475A4` and `Unk7F147674` still VERIFIED). `m_pUnk240` is main's `AAnimatableObject *`; `GetModelInstance()`
+  gives the counted model and `m_oUnk18.m_pNamedAnimationSet` the animation
+  set, so `ATimmyWeapon.h` is back to main's version unchanged.
+- `Unk7F1475A4` is called with `a_pStr`, `&m_oUnkD0` and `iBone` directly, and
+  `(TFLOAT)(i + 1)`;
+  `Unk7F1476B8()` takes no argument in main's header, so the original's dead
+  `li r4, 1/0/iFlag` is gone and slots 77-79 no longer match byte for byte.
+  A default argument was tried to restore them but it breaks APickupSmall's
+  out-of-line definition, so it was reverted.
+- The int-to-float conversion is `(TFLOAT)(i + 1)` and the constants are
+  literals (2.0f, 1.0f, 1/7); `lbl_80197624` comes from `toshi/TModel.h`.
+  The newest main headers add shared-inline strings before "locator_0%d", so
+  this unit's `.rodata` no longer matches byte for byte: it is linked
+  NonMatching and the original bytes are kept.
+- `APickupMegaHealth` and `APickupMegaPower` still verify 9/11 each (0
+  differing functions); APickupSmall still builds with main's holder class.
+
+
+```
+  __11APickupMegaiRC8TString8T2RC8TVector4P9TPString8T2fff differs    331 vs 321 insns, 276 differ
+  Unk7F082814__11APickupMegai                             VERIFIED   30 vs 30 insns, 0 differ
+  _._11APickupMega                                        differs    53 vs 81 insns, 72 differ
+  Unk7F145D10__11APickupMega                              differs   105 vs 102 insns, 100 differ
+  Unk7F084118__11APickupMegaRC8TVector4                   differs    59 vs 59 insns, 16 differ
+  Unk7F1428AC__11APickupMega                              VERIFIED   8 vs 8 insns, 0 differ
+  Unk7F142384__11APickupMega                              differs    24 vs 25 insns, 10 differ
+  Unk7F1423E4__11APickupMega                              differs    23 vs 24 insns, 10 differ
+  Unk7F082B5C__11APickupMegaf                             differs    88 vs 87 insns, 36 differ
+  Unk7F083C50__11APickupMega                              differs    54 vs 54 insns, 11 differ
+  Unk7F142E48__11APickupMegai                             differs    42 vs 44 insns, 33 differ
+  __static_initialization_and_destruction_0               VERIFIED   38 vs 38 insns, 0 differ
+  ProDG 3.7 summary (game/APickupMega): 8/19 VERIFIED, 2 UNVERIFIED, 9 differ
+```
+
+First differing lines of the constructor:
+
+```
+!! stwu r1,-144(r1)                                   stwu r1, -0x88(r1)
+   mflr r0                                            mflr r0
+!! stfd f29,120(r1)                                   stfd f29, 0x70(r1)
+!! stfd f30,128(r1)                                   stfd f30, 0x78(r1)
+!! stfd f31,136(r1)                                   stfd f31, 0x80(r1)
+!! stmw r23,84(r1)                                    stmw r22, 0x48(r1)
+!! stw r0,148(r1)                                     stw r0, 0x8c(r1)
+   mr r28,r4                                          mr r28, r4
+!! mr r31,r3                                          mr r26, r3
+   mr r27,r5                                          mr r27, r5
+```
+
+First differing lines of `Unk7F083C50` (the same `TRef` pattern in the other five):
+
+```
+!! stw r31,20(r1)                                     stmw r30, 0x10(r1)
+   stw r0,28(r1)                                      stw r0, 0x1c(r1)
+   mr r31,r3                                          mr r31, r3
+   bl <fn_7F149150>                                   bl fn_7F149150
+   lbz r0,184(r31)                                    lbz r0, 0xb8(r31)
+   andi. r9,r0,16                                     andi. r9, r0, 0x10
+!! beq ...                                            beq .L_7F146298
+!! lwz r9,576(r31)                                    li r0, 0x0
+!! li r0,0                                            lwz r9, 0x240(r31)
+   stw r0,8(r1)                                       stw r0, 0x8(r1)
+!! addi r31,r1,8                                      lwz r3, 0x3c(r9)
+```

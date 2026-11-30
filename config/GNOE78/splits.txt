@@ -1590,10 +1590,12 @@ game/APickupLife.cpp:
 	.rodata     start:0x8007CF78 end:0x8007D310
 	.bss        start:0x8012A940 end:0x8012A980
 
-game/Unk7F14562C.cpp:
+game/APickupMega.cpp:
 	.vmtext     start:0x7F14562C end:0x7F14644C
 	.ctors      start:0x7F314CE0 end:0x7F314CE4
 	.dtors      start:0x7F3155C4 end:0x7F3155C8
+	.rodata     start:0x8007D310 end:0x8007D688
+	.bss        start:0x8012A980 end:0x8012A9B0
 
 game/APickupMegaHealth.cpp:
 	.vmtext     start:0x7F14644C end:0x7F146748

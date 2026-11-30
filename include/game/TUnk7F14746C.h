@@ -8,8 +8,8 @@
 
 #include "game/AModelInstance.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/TUnk7F059C10.h"
 #include "game/TUnk7F05EF50.h"
-#include "game/TUnk7F059C54.h"
 #include "toshi/TRef.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
@@ -17,14 +17,14 @@
 class TUnk7F14746C {
 public:
     TRef<AModelInstance> m_refModel; // 0x00
-    TUnk7F059C54 *m_pUnk04;         // 0x04
-    void *m_pUnk08;                 // 0x08
+    TUnk7F059C10 *m_pUnk04;         // 0x04
+    TINT m_iUnk08;                 // 0x08: the bone index
     TFLOAT m_fUnk0C;                // 0x0C
 
     TUnk7F14746C();
     virtual ~TUnk7F14746C(); // fn_7F147488
 
-    void Unk7F1475A4(const TString8 &a_rName, TUnk7F059C54 *a_pUnk, void *a_pUnk2, TFLOAT a_fUnk);
+    void Unk7F1475A4(const TString8 &a_rName, TUnk7F059C10 *a_pUnk, TINT a_iBone, TFLOAT a_fUnk);
     void Unk7F147674();
     void Unk7F1476B8();
     void Unk7F1476DC(TFLOAT a_fUnk);
