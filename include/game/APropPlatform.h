@@ -17,6 +17,7 @@ class APropPlatform : public AWorldPropAnimated {
 public:
     APropPlatform() __asm__("fn_7F14E730");
     APropPlatform(const class TPString8 &a_rName, TINT a_iUnk) __asm__("fn_7F14E910");
+    virtual ~APropPlatform(); // slot 1: fn_7F14ECA8
 
 
     void Unk7F14FDE4(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime) __asm__("fn_7F14FDE4");
@@ -47,7 +48,8 @@ public:
 
 
     TINT m_iUnk170;           // 0x170
-    TUINT8 m_aUnk174[0x20];   // 0x174
+    TINT m_iUnk174;           // 0x174
+    TUINT8 m_aUnk178[0x1C];   // 0x178..0x193
     TINT m_iUnk194;           // 0x194
     TINT m_iUnk198;           // 0x198
     TUINT8 m_aUnk19C[0x14];   // 0x19C

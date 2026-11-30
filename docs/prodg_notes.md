@@ -8728,3 +8728,42 @@ state/enemy flag.
   expressed in C++ without changing that shared declaration.
 - Register allocation needs two distinct `TClass *` locals for the two IsA
   tests in each function; reusing one changes every instruction.
+- `game/APropBubblePlatform.cpp` (was `game/Unk7F14BA28.cpp`) has its real
+  source but stays NonMatching: 15 of 22 functions verify. The unit holds two
+  classes: `TUnk7F14BA28`, a sorted (id, float) table loaded from
+  "Powerup.trb" at boot (its `new[]` array keeps an 8-byte TMalloc cookie, so
+  the entries need a user-declared destructor to make ProDG emit the backwards
+  delete loop), and `APropBubblePlatform`, which gives the player the bubble
+  powerup. The prop's eight changed vtable slots were found by diffing its
+  main vtable at 0x80080028 against APropPlatform's at 0x80080F80.
+- The constructor opens "Powerup.trb" with `Format("data\\common\\%s", name)`
+  and inserts ids 6, 7 and 8 from the TRB's "PowerupData" floats; the weapon
+  code reads ids 7 and 8 through the singleton at lbl_80195BD8. Entry 6 is
+  inserted but not read here.
+- `fn_7F14C2DC` calls slot 85 with no arguments, although APropPlatform.h
+  declares that slot with two `TUnk7F15000C` values and a float (the shared
+  declaration comes from APropPausedPlatform's call). Passing the three
+  arguments makes 20 extra instructions; the slot is left with the parent's
+  declaration rather than binding two signatures to one slot.
+- APropBubblePlatform's slot 34 builds an `APropTramp` (0x1A0 bytes, its
+  constructor `fn_7F15C34C` takes the pooled name and this platform), then
+  passes the colour {2.5, 1.5, 2.5, 1.0} at lbl_8012ABF0 to slot 66. The colour's static initialiser matches only when the vector is
+  defined *after* `TDEFINE_CLASS`, so its constants come after the TClass call.
+- An entry's `~TUnk7F14BA28Entry() {}` is needed for the delete[] loop in
+  `fn_7F14BA8C` and the reallocation copies in `fn_7F14BBDC`; with a trivial
+  destructor GCC removes the loop and the function no longer matches.
+- The first `bad_alloc` in the unit's rodata is followed by the format string,
+  the TRB name and the helper class's vtable, then a *second* `bad_alloc` and
+  the TRenderName message. A matching unit cannot own the first block:
+  `prodg_cc.py` suppresses data whose labels are in symbols.txt inside the
+  unit's ranges, so those labels would be undefined at link time. The linked
+  NonMatching unit's `.rodata` is therefore cut at 0x8007FFB8, as suggested;
+  the first block stays original bytes.
+- The powerup table's two binary searches are written as ordinary code that
+  returns the insertion index / value, not as helpers with out-parameters;
+  the sorted insert follows OpenBarnyard's `SortedArray::Insert`.
+- APropPlatform now names the word at 0x174 `m_iUnk174`; the following opaque
+  bytes start at 0x178, so no other class's offsets change.
+- `fn_7F14ECA8` (APropPlatform's destructor) was renamed to
+  `_._13APropPlatform` with `tools/rename.py`: a derived destructor cannot
+  call a destructor carrying an `__asm__` label.

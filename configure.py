@@ -675,6 +675,7 @@ config.libs = [
             Object(NonMatching, "game/APickupSmall.cpp"),
             Object(NonMatching, "game/AKeyFrameLibraryManager.cpp"),
             Object(NonMatching, "game/AGiantClamBehaviour.cpp"),
+            Object(NonMatching, "game/APropBubblePlatform.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

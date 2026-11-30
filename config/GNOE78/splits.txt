@@ -1615,10 +1615,12 @@ game/APickupUnlimitedPower.cpp:
 	.rodata     start:0x8007FB98 end:0x8007FF78
 	.bss        start:0x8012AB90 end:0x8012ABC0
 
-game/Unk7F14BA28.cpp:
+game/APropBubblePlatform.cpp:
 	.vmtext     start:0x7F14BA28 end:0x7F14C7E8
 	.ctors      start:0x7F314D10 end:0x7F314D14
 	.dtors      start:0x7F3155F4 end:0x7F3155F8
+	.rodata     start:0x8007FF78 end:0x8007FFB8
+	.bss        start:0x8012ABC0 end:0x8012AC00
 
 game/Unk7F14C7E8.cpp:
 	.vmtext     start:0x7F14C7E8 end:0x7F14D7EC
