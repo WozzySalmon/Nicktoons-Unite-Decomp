@@ -101,7 +101,15 @@ struct TUnk7F0649HitArray {
 
 void Unk7F0649E0(TUnk7F0649Iterator *a_pOut, void *a_pList) __asm__("fn_7F0649E0");
 void Unk7F0649F4(TUnk7F0649Iterator *a_pOut, void *a_pList) __asm__("fn_7F0649F4");
-void Unk7F067D3C(TVector4 *a_pOut, TUnk7F0649Hit *a_pHit) __asm__("fn_7F067D3C");
+// fn_7F18A578 passes the search's list here, AProjectileDrip passes a hit.
+void Unk7F067D3C(TVector4 *a_pOut, void *a_pUnk) __asm__("fn_7F067D3C");
+
+// The object whose +0x20 is the entity a projectile tells the search to
+// ignore (read at 0x7F18A76C).
+struct TUnk7F063540Source {
+    TUINT8 m_aUnk00[0x20];
+    TObject *m_pUnk20;
+};
 
 // Turns a collision result into the world entity it hit (fn_7F069704).
 class ANTWorldEntity;

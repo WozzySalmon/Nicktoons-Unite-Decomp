@@ -2101,10 +2101,12 @@ game/Unk7F1896A4.cpp:
 	.ctors      start:0x7F314E34 end:0x7F314E38
 	.dtors      start:0x7F315714 end:0x7F315718
 
-game/Unk7F18A464.cpp:
+game/AProjectileWaterSpray.cpp:
 	.vmtext     start:0x7F18A464 end:0x7F18ADD0
 	.ctors      start:0x7F314E38 end:0x7F314E3C
 	.dtors      start:0x7F315718 end:0x7F31571C
+	.rodata     start:0x8008C6F0 end:0x8008C848
+	.bss        start:0x8012BAE0 end:0x8012BB10
 
 game/ATimmyWeapon.cpp:
 	.vmtext     start:0x7F18ADD0 end:0x7F18B300

@@ -62,12 +62,6 @@ public:
     TNodeList<AParticle> m_oParticleList; // 0x10: the effect's particles
 };
 
-// Fills in the projectile made by TUnk80195C20::Unk7F16D5C4 (a free function
-// in game/Unk7F18A464.cpp). Its last two arguments are a vector and the
-// value of lbl_8008E5B4, which its code reads.
-void Unk7F18AB18(TUnk7F16D7CC *a_pProjectile, void *a_pUnk, void *a_pEntity, TINT a_iType,
-                 TINT a_iUnk, const TVector4 *a_pVector, TFLOAT a_fUnk) __asm__("fn_7F18AB18");
-
 // The floor-like helper in game/Unk7F28F5D8.cpp.
 TINT Unk7F28FD88(TFLOAT a_fValue) __asm__("fn_7F28FD88");
 

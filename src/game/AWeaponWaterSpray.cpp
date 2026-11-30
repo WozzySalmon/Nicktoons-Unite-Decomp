@@ -13,6 +13,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
 #include "game/AWeaponWaterSpray.h"
+#include "game/AProjectileWaterSpray.h"
 
 // The linker removed a function that used this string, but left the string.
 // What the function did is unknown.
@@ -197,14 +198,15 @@ void AWeaponWaterSpray::Unk7F19D1F0(TMatrix44 &a_rMatrix, TVector4 &a_rVector, T
         *(const TVector4 *)&a_rMatrix.m_f41, a_rVector);
     if (pProjectile == TNULL)
         return;
-    void *pMatrix = m_pUnk10->Unk7F233D80();
-    if (pMatrix != TNULL) {
+    AParticle *pParticle = m_pUnk10->Unk7F233D80();
+    if (pParticle != TNULL) {
         TINT iNext = m_iUnk50 + 1;
         m_iUnk50 = iNext % 20;
         void *pEntity = TNULL;
         if (m_pEntity)
             pEntity = m_pEntity;
-        Unk7F18AB18(pProjectile, pMatrix, pEntity, a_iValue, m_iUnk50 == 0, &a_rDirection, 0.2f);
+        ((AProjectileWaterSpray *)pProjectile)->Unk7F18AB18(
+            pParticle, pEntity, a_iValue, m_iUnk50 == 0, a_rDirection, 0.2f);
     }
     else {
         TUnk80195C20::ms_pSingleton->Unk7F16D650((AProjectile *)pProjectile);
