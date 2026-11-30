@@ -1324,10 +1324,13 @@ game/APropGlowStatic.cpp:
 	.rodata     start:0x80076010 end:0x80076338
 	.bss        start:0x8012A330 end:0x8012A360
 
-game/Unk7F12FBC8.cpp:
+game/APropGoddard.cpp:
 	.vmtext     start:0x7F12FBC8 end:0x7F1304F4
 	.ctors      start:0x7F314C60 end:0x7F314C64
 	.dtors      start:0x7F315544 end:0x7F315548
+	.rodata     start:0x80076338 end:0x800766E8
+	.data       start:0x800B8168 end:0x800B8180
+	.bss        start:0x8012A360 end:0x8012A39C
 
 game/Unk7F1304F4.cpp:
 	.vmtext     start:0x7F1304F4 end:0x7F131DDC

@@ -84,7 +84,9 @@ public:
     TPString8 m_oExportedName;       // 0x4
     TINT16 m_iUnk8;                  // 0x8
     TINT m_iUnkC;                    // 0xC
-    TINT m_aUnk10[(0x30 - 0x10) / 4];
+    TINT m_aUnk10[(0x28 - 0x10) / 4];     // 0x10
+    TFLOAT m_fUnk28;                     // 0x28: the animation's duration, read by APropGoddard's timer
+    TINT m_aUnk2C[(0x30 - 0x2C) / 4];    // 0x2C
     // The named animations' breakpoint vector (count at +8, data at +0x10).
     struct BreakpointList {
         TINT m_aUnk00[2];
