@@ -66,4 +66,14 @@ struct GXColor {
 void Unk8003DC98(TINT a_iType, TFLOAT a_fStartZ, TFLOAT a_fEndZ, TFLOAT a_fNearZ, TFLOAT a_fFarZ, GXColor a_oColour)
     __asm__("fn_8003DC98");
 
+void Unk80039F8C() __asm__("fn_80039F8C");
+void Unk8003D710(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4)
+    __asm__("fn_8003D710");
+void Unk8003D7BC(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5)
+    __asm__("fn_8003D7BC");
+void Unk8003D824(TINT a_iUnk, const void *a_pColour) __asm__("fn_8003D824");
+void Unk8003E2D0(TINT a_iUnk0, TINT a_iUnk1) __asm__("fn_8003E2D0");
+void Unk8003E870(TINT a_iUnk) __asm__("fn_8003E870");
+void Unk80015714(void *a_pData, TUINT a_uiSize) __asm__("fn_80015714");
+
 #endif

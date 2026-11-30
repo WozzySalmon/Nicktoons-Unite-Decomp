@@ -1,0 +1,439 @@
+// Unit 0x7F04D634-0x7F04EA24: the GameCube world shader, its material and
+// its mesh (include/game/AWorldShaderHAL.h).
+
+#include <new>
+// Nothing here uses it, but the original's .rodata has TRenderName.h's two
+// strings and the two HAL names after "bad_alloc", so the file includes it
+// or a header that does.
+#include "toshi/TTextureFactory.h"
+#include "toshi/TTexture.h"
+#include "toshi/TRenderInterface.h"
+#include "toshi/TOrderTable.h"
+#include "toshi/TMutex.h"
+#include "toshi/TMemory.h"
+#include "dolphin/gx.h"
+#include "game/AApplication.h"
+#include "game/ASysMesh.h"
+#include "game/AWorldShaderHAL.h"
+#include "game/TUnk7F04E78C.h"
+#include "toshi/TRenderPacket.h"
+
+extern TPlane lbl_800EF4D0[6] __asm__("lbl_800EF4D0");
+extern TMutex *lbl_801957EC __asm__("lbl_801957EC");
+extern TINT lbl_801957E8 __asm__("lbl_801957E8");
+extern TINT lbl_801957F0 __asm__("lbl_801957F0");
+extern TINT lbl_801957F4 __asm__("lbl_801957F4");
+extern TINT lbl_801957F8 __asm__("lbl_801957F8");
+extern TINT lbl_801957FC __asm__("lbl_801957FC");
+extern TINT lbl_80195800 __asm__("lbl_80195800");
+extern TINT lbl_80195804 __asm__("lbl_80195804");
+extern TINT lbl_80195808 __asm__("lbl_80195808");
+
+TClass *AWorldShaderHAL::GetClass() const { return &ms_oClass; }
+TObject *AWorldShaderHAL::CreateTObject() { return new AWorldShaderHAL(); }
+TObject *AWorldShaderHAL::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AWorldShaderHAL(); }
+
+TClass AWorldShaderHAL::ms_oClass("AWorldShaderHAL", &AWorldShader::ms_oClass, AWorldShaderHAL::CreateTObject,
+                                  AWorldShaderHAL::CreateTObjectInPlace, AWorldShaderHAL::InitialiseClass,
+                                  AWorldShaderHAL::DeinitialiseClass, 0x10000, sizeof(AWorldShaderHAL), 4);
+
+TDEFINE_CLASS(AWorldMaterialHAL, AWorldMaterial, 0x10000, 4);
+TDEFINE_CLASS(AWorldMeshHAL, AWorldMesh, 0x10000, 4);
+
+void AWorldShaderHAL::InitialiseClass()
+{
+    lbl_801957EC = (TMutex *)TMalloc(0x18, TNULL, TNULL, -1);
+    lbl_801957EC->Create();
+}
+
+void AWorldShaderHAL::DeinitialiseClass()
+{
+    lbl_801957EC->Destroy();
+    TFree(lbl_801957EC);
+}
+
+AWorldShaderHAL::AWorldShaderHAL()
+{
+    m_oUnk20.Unk7F2B2E24();
+    m_oUnk34.Unk7F2B2E24();
+    m_oUnk48.Unk7F2B2E24();
+    m_oUnk5C.Unk7F2B2E24();
+}
+
+AWorldShaderHAL::~AWorldShaderHAL()
+{
+    m_oUnk5C.Unk7F2B2E44(2);
+    m_oUnk48.Unk7F2B2E44(2);
+    m_oUnk34.Unk7F2B2E44(2);
+    m_oUnk20.Unk7F2B2E44(2);
+}
+
+TBOOL AWorldShaderHAL::Create()
+{
+    TMutexLock oLock(lbl_801957EC);
+
+    m_oUnk20.Create(this, -2000);
+    m_oUnk34.Create(this, 100);
+    m_oUnk48.Create(this, 110);
+    m_oUnk5C.Create(this, 150);
+
+    m_uiUnk70 = 0;
+    Validate();
+    TShader::Create();
+    m_pUnk74 = CreateMaterial("no_mat");
+    m_pUnk74->Create(0);
+    return TTRUE;
+}
+
+void AWorldShaderHAL::OnDestroy()
+{
+    TMutexLock oLock(lbl_801957EC);
+    TShader::OnDestroy();
+}
+
+AWorldMesh *AWorldShaderHAL::CreateMesh(const TCHAR *a_szName)
+{
+    TMutexLock oLock(lbl_801957EC);
+    AWorldMeshHAL *pMesh = new AWorldMeshHAL();
+    pMesh->m_pOwnerShader = this;
+    return pMesh;
+}
+
+AWorldMaterial *AWorldShaderHAL::CreateMaterial(const TCHAR *a_szName)
+{
+    TMutexLock oLock(lbl_801957EC);
+    AWorldMaterialHAL *pMaterial = new AWorldMaterialHAL();
+    pMaterial->m_pShader = this;
+    return pMaterial;
+}
+
+void AWorldShaderHAL::Flush()
+{
+    TMutexLock oLock(lbl_801957EC);
+    TRenderInterface::GetSingleton()->GetCurrentContext();
+    Unk8003E07C(1, 3, 1);
+    Unk8003DFD0(1, 4, 5, 0xF);
+    m_oUnk20.Render();
+    m_oUnk34.Render();
+    Unk8003E0B0(1);
+}
+
+void AWorldShaderHAL::StartFlush()
+{
+    lbl_801957F0 = 1;
+    Unk8003E1E4(1, 0);
+    Unk8003E07C(1, 3, 1);
+    Unk8003DFD0(1, 4, 5, 0xF);
+    Unk8003BE80(1);
+    Unk8003BEBC(0, 0, 0, 1, 1, 0, 2);
+    Unk8003BEBC(2, 0, 1, 1, 0, 0, 2);
+    Unk8003AD0C(1);
+    Unk8003E07C(1, 3, 1);
+    Unk8003E558(0);
+
+    TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
+    TVector4 oFog = pContext->m_FogColor;
+    GXColor oColour = { (TUINT8)(oFog.x * 255.0f), (TUINT8)(oFog.y * 255.0f), (TUINT8)(oFog.z * 255.0f), 0xFF };
+
+    Unk8003DC98(2, pContext->m_fFogDistanceStart, pContext->m_fFogDistanceEnd, 1.0f,
+                TUnk7F055728::ms_pSingleton->m_fUnk14, oColour);
+    Unk8003DEAC(0, 0, 0);
+}
+
+void AWorldShaderHAL::EndFlush()
+{
+    Unk8003E870(0);
+    GXColor oColour = { 0, 0, 0, 0 };
+    Unk8003DC98(0, 0.0f, 1.0f, 0.1f, 1.0f, oColour);
+    TUINT32 uiColour = 0xFF000000;
+    Unk8003D824(1, &uiColour);
+    Unk8003E024(1);
+    Unk8003E07C(1, 3, 1);
+    Unk8003DFD0(1, 4, 5, 0xF);
+    Unk8003E0B0(1);
+}
+
+AWorldMaterialHAL::AWorldMaterialHAL()
+{
+    m_pUnk5C = TNULL;
+}
+
+TBOOL AWorldMaterialHAL::Create(BLENDMODE a_eBlendMode)
+{
+    SetBlendMode(a_eBlendMode);
+    return AWorldMaterial::Create(a_eBlendMode);
+}
+
+void AWorldMaterialHAL::OnDestroy()
+{
+    SetOrderTable(TNULL);
+    TMaterial::OnDestroy();
+}
+
+void AWorldMaterialHAL::SetOrderTable(TOrderTable *a_pOrderTable, TINT a_iUnk)
+{
+    if (a_pOrderTable != m_pUnk5C) {
+        if (m_pUnk5C != TNULL) {
+            m_pUnk5C->DeregisterMaterial(m_pRegMaterial);
+        }
+        if (a_pOrderTable != TNULL)
+            a_pOrderTable->RegisterMaterial(this);
+        m_pUnk5C = a_pOrderTable;
+    }
+}
+
+void AWorldMaterialHAL::SetBlendMode(BLENDMODE a_eBlendMode)
+{
+    TINT iMode = a_eBlendMode;
+
+    switch (iMode) {
+    case 0:
+        SetOrderTable(&((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_oUnk20);
+        break;
+    case 1:
+        SetOrderTable(&((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_oUnk34);
+        break;
+    case 2:
+        SetOrderTable(&((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_oUnk48);
+        break;
+    case 3:
+        SetOrderTable(&((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_oUnk34);
+        break;
+    case 4:
+        SetOrderTable(&((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_oUnk34);
+        break;
+    case 5:
+        SetOrderTable(&((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_oUnk34);
+        break;
+    case 6:
+        SetOrderTable(&((AWorldShaderHAL *)AWorldShader::GetSingleton())->m_oUnk5C);
+        break;
+    }
+    AWorldMaterial::SetBlendMode(iMode);
+}
+
+void AWorldMaterialHAL::PreRender()
+{
+    TTexture *pTexture = m_pTextures[0];
+
+    lbl_801957E8 = 0;
+    Unk8003DC70(1);
+    Unk8003D640(0, 0);
+    Unk8003DAD4(0, 0, 0, 4);
+    pTexture->Unk7F2B4AC8(0, 0);
+    Unk8003A21C(1);
+    Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);
+    if (lbl_801957F4 != 0)
+        lbl_801957F0 = 1;
+
+    switch (m_eBlendMode) {
+    case 0: {
+        if (pTexture != TNULL) {
+            TINT uiFormat = (TINT)pTexture->m_iUnk70;
+            if (uiFormat == 5 || uiFormat == 6 || uiFormat == 14 ||
+                ((uiFormat == 8 || uiFormat == 9) &&
+                 (pTexture->m_iUnk74 == 2 || pTexture->m_iUnk74 == 0))) {
+                if (lbl_801957F0 != 2) {
+                    Unk8003E0B0(0);
+                    Unk8003DA04(4, 0x7F, 1, 0, 0);
+                    lbl_801957F0 = 2;
+                }
+            } else if (lbl_801957F0 != 8) {
+                Unk8003E0B0(1);
+                lbl_801957F0 = 8;
+            }
+        } else if (lbl_801957F0 != 4) {
+            Unk8003E0B0(1);
+            lbl_801957F0 = 4;
+        }
+        if (lbl_801957F8 != 0)
+            Unk8003DAD4(0, 0xFF, 0xFF, 4);
+        return;
+    }
+    case 4:
+        if (lbl_801957F0 != 0x10) {
+            Unk8003E0B0(0);
+            Unk8003DA04(6, 1, 1, 0, 0);
+            Unk8003E07C(1, 3, 0);
+            Unk8003DFD0(1, 4, 5, 0xF);
+            lbl_801957F0 = 0x10;
+        }
+        return;
+    case 1: {
+        if (lbl_801957F0 != 0x20) {
+            Unk8003E0B0(0);
+            Unk8003DA04(6, 1, 1, 0, 0);
+            Unk8003E07C(1, 3, 0);
+            Unk8003AD0C(0);
+            Unk8003DFD0(1, 4, 5, 0xF);
+            TINT iFlag = lbl_801957FC;
+            lbl_801957F0 = 0x20;
+            if (iFlag != 0)
+                Unk8003DAD4(0, 0xFF, 0xFF, 4);
+        }
+        return;
+    }
+    case 2: {
+        if (lbl_801957F0 != 0x40) {
+            Unk8003E0B0(0);
+            Unk8003DA04(6, 1, 1, 0, 0);
+            Unk8003E07C(1, 3, 1);
+            Unk8003AD0C(0);
+            Unk8003DFD0(1, 4, 5, 0xF);
+            Unk8003D710(0, 7, 4, 1, 7);
+            Unk8003D7BC(0, 0, 0, 0, 1, 0);
+            TINT iFlag = lbl_80195800;
+            lbl_801957F0 = 0x40;
+            if (iFlag != 0)
+                Unk8003DAD4(0, 0xFF, 0xFF, 4);
+        }
+        return;
+    }
+    case 6: {
+        if (lbl_801957F0 != 0x80) {
+            Unk8003E0B0(0);
+            Unk8003DA04(6, 1, 1, 0, 0);
+            Unk8003E07C(1, 3, 1);
+            Unk8003DFD0(1, 4, 5, 0xF);
+            TINT iFlag = lbl_80195804;
+            lbl_801957F0 = 0x80;
+            if (iFlag != 0)
+                Unk8003DAD4(0, 0xFF, 0xFF, 4);
+        }
+        return;
+    }
+    case 3:
+        if (lbl_801957F0 != 0x100) {
+            Unk8003E0B0(0);
+            Unk8003DA04(6, 1, 1, 0, 0);
+            Unk8003E07C(1, 3, 0);
+            lbl_801957F0 = 0x100;
+        }
+        return;
+    case 5:
+        if (lbl_801957F0 != 0x200) {
+            Unk8003E0B0(0);
+            Unk8003DA04(6, 1, 1, 0, 0);
+            Unk8003E07C(1, 3, 0);
+            lbl_801957F0 = 0x200;
+        }
+        return;
+    }
+}
+
+void AWorldMaterialHAL::PostRender()
+{
+}
+
+AWorldMeshHAL::AWorldMeshHAL()
+{
+    m_pUnk14 = TNULL;
+}
+
+TBOOL AWorldMeshHAL::Render()
+{
+    TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
+    TINT iClip = 0x3F;
+    TRenderContext *pContext = pRenderer->GetCurrentContext();
+    TBOOL bUnk = (m_bUnk18 & 1) != 0;
+    TMatrix44 *pMatrix = &pContext->m_oModelViewMatrix;
+
+    if (!bUnk) {
+        TMatrix44 oInverse;
+        oInverse.InvertOrthogonal(*pMatrix);
+
+        TPlane *pPlane = lbl_800EF4D0;
+        TPlane *pWorldPlane = &pContext->m_aFrustumPlanes[0];
+        TPlane *pEnd = &pContext->m_aFrustumPlanes[TRenderContext::NUM_PLANES];
+        do {
+            TMatrix44::TransformPlaneOrthogonal(*pPlane, oInverse, *pWorldPlane);
+            pWorldPlane++;
+            pPlane++;
+        } while (pWorldPlane <= pEnd);
+
+        lbl_801957E8 = 1;
+        iClip = TRenderContext::CullSphereToFrustum(m_pUnk14->m_oSphere, lbl_800EF4D0, 0x3F, -1);
+        if (iClip == -1)
+            return TTRUE;
+    }
+
+    TRegMaterial *pReg = m_pMaterial->m_pRegMaterial;
+    TRenderPacket *pPacket = pReg->AddRenderPacket(this);
+    pMatrix->Unk7F2B36E4();
+
+    pPacket->m_uiUnk50 = pContext->m_eFlags;
+    pPacket->m_oUnk58.Set(pContext->m_AmbientColor.x, pContext->m_AmbientColor.y, pContext->m_AmbientColor.z);
+    pPacket->m_auiUnk64[0] = pRenderer->m_auiUnkE0[0];
+    pPacket->m_auiUnk64[1] = pRenderer->m_auiUnkE0[1];
+    pPacket->m_auiUnk64[2] = pRenderer->m_auiUnkE0[2];
+
+    if (iClip == 0) {
+        pPacket->m_fUnk70 = 1.0f;
+    } else {
+        pPacket->m_fUnk70 = 0.0f;
+    }
+    pPacket->m_fUnk74 = 0.0f;
+    pPacket->m_fUnk78 = 0.0f;
+    pPacket->m_auiUnk7C = (TUINT8)(pContext->m_fUnk3B0 * 255.0f);
+    return TTRUE;
+}
+
+void AWorldShaderHAL::Unk7F04E5AC()
+{
+    Unk8003E2D0(m_oUnk20.m_iUnk00, m_oUnk20.m_iUnk04);
+}
+
+void AWorldShaderHAL::Render(void *a_pRenderPacket)
+{
+    TRenderPacket *pPacket = (TRenderPacket *)a_pRenderPacket;
+    TMutexLock oLock(lbl_801957EC);
+
+    if (lbl_80195808 != 0) {
+        if (pPacket->m_fUnk70 != 0.0f)
+            Unk8003E870(1);
+        else
+            Unk8003E870(0);
+    }
+
+    if ((pPacket->m_pUnk54->m_Flags & 8) != 0)
+        Unk8003E1E4(1, 0xFF);
+    else
+        Unk8003E1E4(1, 0);
+
+    TUINT32 uiColour = pPacket->m_auiUnk7C;
+    Unk8003D824(1, &uiColour);
+    Unk8003972C();
+
+    AWorldMeshHAL *pMesh = static_cast<AWorldMeshHAL *>(pPacket->m_pMesh);
+    TUnk7F04E78C *pUnk = pMesh->m_pUnk14;
+    Unk80038EA4(9, pUnk->m_auiUnk30[1]);
+    Unk80038EA4(0xB, pUnk->m_auiUnk30[2]);
+    Unk80038EA4(0xD, pUnk->m_auiUnk30[3]);
+    Unk80039764(0, 9, 1, 3, pUnk->m_auiUnk30[0]);
+    Unk80039764(0, 0xB, 0, 0, 0);
+    Unk80039764(0, 0xD, 1, 3, 8);
+    Unk80039F48(9, pUnk->m_apUnk10[0], 6);
+    Unk80039F48(0xB, pUnk->m_apUnk10[2], 2);
+    Unk80039F48(0xD, pUnk->m_apUnk10[1], 4);
+    Unk80039F8C();
+
+    TUnk30 oModelView;
+    Unk7F2BA4B0(&oModelView, &pPacket->m_oModelViewMatrix);
+    Unk8003E4B8(&oModelView, 0);
+    Unk7F04E5AC();
+}
+
+TBOOL AWorldMeshHAL::Unk7F04E78C(TUnk7F04E78C *a_pUnk)
+{
+    m_bUnk18 = 0;
+    Validate();
+    m_pUnk14 = a_pUnk;
+    Unk80015714(a_pUnk->m_pUnk20, a_pUnk->m_uiUnk24);
+    m_State |= State_Created;
+    return TTRUE;
+}
+
+void AWorldMeshHAL::OnDestroy()
+{
+    AWorldMesh::OnDestroy();
+}

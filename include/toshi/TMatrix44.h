@@ -48,6 +48,8 @@ public:
     void Unk7F2933F8(const TVector4 &a_rcDirection, const TVector4 &a_rcUp) __asm__("fn_7F2933F8");
     // Rotates the matrix by the sine and cosine fn_7F28FE58 returns for a_fUnk.
     void Unk7F293218(TFLOAT a_fUnk) __asm__("fn_7F293218");
+    // Used by the world mesh's Render (the renderer's current matrix).
+    void Unk7F2B36E4() __asm__("fn_7F2B36E4");
     // Rotates the matrix by fn_7F28FE58's sine and cosine of a_fUnk
     // (ACrystalCentre's random spin).
     void Unk7F293358(TFLOAT a_fUnk) __asm__("fn_7F293358");

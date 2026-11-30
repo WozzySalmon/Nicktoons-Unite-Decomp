@@ -32,7 +32,9 @@ public:
     // (ASysMaterialHAL::SetOrderTable), and the function reads only r4.
     void DeregisterMaterial(void *a_pRegMaterial) __asm__("fn_7F2B3224");
 
-    TUINT8 m_aUnk00[0x14]; // 0x0: the priority-list node and material list
+    TINT m_iUnk00;         // 0x0: the priority-list node's next pointer
+    TINT m_iUnk04;         // 0x4: its previous pointer
+    TUINT8 m_aUnk08[0xC];  // 0x8: priority and the material list
 };
 
 #endif

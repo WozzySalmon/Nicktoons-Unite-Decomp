@@ -412,10 +412,12 @@ game/AWorldShader.cpp:
 	.bss        start:0x800EF440 end:0x800EF4D0
 	.sdata      start:0x801957E0 end:0x801957E4 align:4
 
-game/Unk7F04D634.cpp:
+game/AWorldShaderHAL.cpp:
 	.vmtext     start:0x7F04D634 end:0x7F04EA24
 	.ctors      start:0x7F314A10 end:0x7F314A14
 	.dtors      start:0x7F315300 end:0x7F315304
+	.rodata     start:0x8004D718 end:0x8004D968
+	.bss        start:0x800EF530 end:0x800EF5C0
 
 game/AWaterShader.cpp:
 	.vmtext     start:0x7F04EA24 end:0x7F04EDF0

@@ -5,6 +5,7 @@
 
 class TShader;
 class TTexture;
+class TRegMaterial;
 
 // A material (0x48 bytes), as in OpenBarnyard with 5 texture stages. The
 // code is in src/toshi/TShader.cpp.
@@ -29,7 +30,7 @@ public:
 
     TUINT32 m_Flags;          // 0x4
     TShader *m_pShader;       // 0x8
-    void *m_pRegMaterial;     // 0xC
+    TRegMaterial *m_pRegMaterial; // 0xC
     TUINT32 m_iNumTex;        // 0x10
     TTexture *m_pTextures[5]; // 0x14
     TCHAR m_szName[0x20];     // 0x28

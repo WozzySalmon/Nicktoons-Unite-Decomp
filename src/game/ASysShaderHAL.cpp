@@ -80,7 +80,7 @@ void ASysShaderHAL::Render(void *a_pRenderPacket)
 {
     TRenderPacket *pPacket = (TRenderPacket *)a_pRenderPacket;
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
-    ASysMesh *pMesh = pPacket->m_pMesh;
+    ASysMesh *pMesh = static_cast<ASysMesh *>(pPacket->m_pMesh);
     TRenderContext *pContext = pRenderer->GetCurrentContext();
     TUnk30 oModelView;
 

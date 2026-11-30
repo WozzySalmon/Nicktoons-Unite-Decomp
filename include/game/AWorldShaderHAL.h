@@ -1,0 +1,82 @@
+#ifndef GAME_AWORLDSHADERHAL_H
+#define GAME_AWORLDSHADERHAL_H
+
+#include "game/AWorldShader.h"
+#include "game/AWorldMaterial.h"
+#include "game/AWorldMesh.h"
+#include "toshi/TOrderTable.h"
+#include "toshi/TRenderContext.h"
+#include "game/TUnk7F04E78C.h"
+
+// The GameCube/HAL world shader, its material and its mesh (the same three
+// classes as in OpenBarnyard's platform ports). The code is in
+// src/game/AWorldShaderHAL.cpp. The new virtual functions keep their slots'
+// names; the overrides keep their parents' declarations.
+class AWorldShaderHAL : public AWorldShader {
+    TDECLARE_CLASS();
+
+public:
+    AWorldShaderHAL();
+    virtual ~AWorldShaderHAL();
+
+    virtual void OnDestroy();
+    virtual void Flush();
+    virtual void StartFlush();
+    virtual void EndFlush();
+    virtual TBOOL Create();
+    virtual void Render(void *a_pRenderPacket);
+    virtual AWorldMaterial *CreateMaterial(const TCHAR *a_szName);
+    virtual AWorldMesh *CreateMesh(const TCHAR *a_szName);
+
+    virtual TINT Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+
+    void Unk7F04E5AC();
+
+    TUINT32 m_uiUnk1C;    // 0x1C
+    TOrderTable m_oUnk20; // 0x20
+    TOrderTable m_oUnk34; // 0x34
+    TOrderTable m_oUnk48; // 0x48
+    TOrderTable m_oUnk5C; // 0x5C
+    TUINT32 m_uiUnk70;             // 0x70
+    AWorldMaterial *m_pUnk74;      // 0x74: the "no_mat" material
+};
+
+class AWorldMaterialHAL : public AWorldMaterial {
+    TDECLARE_CLASS();
+
+public:
+    AWorldMaterialHAL();
+
+    virtual void OnDestroy();
+    virtual TBOOL Create(BLENDMODE a_eBlendMode);
+    virtual void PreRender();
+    virtual void PostRender();
+    virtual void SetBlendMode(BLENDMODE a_eBlendMode);
+
+    void SetOrderTable(TOrderTable *a_pOrderTable, TINT a_iUnk = 0);
+
+    TOrderTable *m_pUnk5C; // 0x5C
+};
+
+class AWorldMeshHAL : public AWorldMesh {
+    TDECLARE_CLASS();
+
+public:
+    AWorldMeshHAL();
+
+    virtual TBOOL Render();
+    virtual void OnDestroy();
+
+    TBOOL Unk7F04E78C(TUnk7F04E78C *a_pUnk);
+
+    TUnk7F04E78C *m_pUnk14; // 0x14
+    TUINT8 m_bUnk18; // 0x18
+};
+
+inline TINT AWorldShaderHAL::Unk22() { return -1; }
+inline void AWorldShaderHAL::Unk23() {}
+inline void AWorldShaderHAL::Unk24() {}
+
+#endif
