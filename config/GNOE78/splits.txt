@@ -1820,10 +1820,13 @@ game/ADamageBarrier.cpp:
 	.rodata     start:0x80086CD8 end:0x80086FA8
 	.bss        start:0x8012B200 end:0x8012B230
 
-game/Unk7F15E5FC.cpp:
+game/ADeathZone.cpp:
 	.vmtext     start:0x7F15E5FC end:0x7F15FB5C
 	.ctors      start:0x7F314D94 end:0x7F314D98
 	.dtors      start:0x7F315678 end:0x7F31567C
+	.rodata     start:0x80086FA8 end:0x800872E8
+	.bss        start:0x8012B230 end:0x8012B270
+	.sbss       start:0x80197404 end:0x8019740C
 
 game/AHardDeathZone.cpp:
 	.vmtext     start:0x7F15FB5C end:0x7F1603D4

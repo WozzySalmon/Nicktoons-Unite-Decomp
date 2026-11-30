@@ -22,6 +22,8 @@ public:
     void *m_pUnk164; // 0x164
     TUINT8 m_aUnk168[0x10]; // 0x168..0x177
     TINT m_iUnk178; // 0x178: APropPlayerTeleport sets this when it teleports
+    TUINT8 m_aUnk17C[0x1A0 - 0x17C]; // 0x17C..0x19F
+    TVector4 m_vUnk1A0; // 0x1A0: the position ADeathZone measures respawn points from (fn_7F15EED4)
 
     static TUnk80195960 *ms_pSingleton __asm__("lbl_80195960");
 };

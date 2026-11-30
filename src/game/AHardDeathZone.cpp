@@ -14,7 +14,6 @@
 
 extern TINT lbl_80195C18 __asm__("lbl_80195C18");
 extern TUINT32 lbl_80197CFC __asm__("lbl_80197CFC");
-extern TDeathZoneList lbl_80197404 __asm__("lbl_80197404");
 
 // Loaded into f30/f31 in fn_7F160038.
 static const TFLOAT s_fZero = 0.0f;
@@ -32,27 +31,26 @@ AHardDeathZone::~AHardDeathZone() {}
 
 void AHardDeathZone::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    if (TDeathZoneList::IsEmpty(&m_oList))
+    if (m_oList.IsEmpty())
         return;
 
-    TDeathZoneNode &a_rNode = static_cast<TDeathZoneNode &>(a_rObject);
-    TDeathZoneNode *a_pNode = &a_rNode;
-    if (!a_pNode->GetClass()->IsA(&APlayerEntity::ms_oClass))
+    ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(a_rObject);
+    if (!rEntity.GetClass()->IsA(&APlayerEntity::ms_oClass))
         return;
     // The node is the player's TObject subobject, 0x18 into the entity.
     APlayerEntity *pPlayer = static_cast<APlayerEntity *>(&static_cast<ANTWorldEntity &>(a_rObject));
     if (!pPlayer->Unk7F080388())
         return;
 
-    TDeathZoneNodeRef it = TDeathZoneList::Begin(&m_oList);
+    TDeathZoneNodeRef it = m_oList.Begin();
     TBOOL bFound = TFALSE;
-    TDeathZoneNodeRef end = TDeathZoneList::End(&m_oList);
+    TDeathZoneNodeRef end = m_oList.End();
 
     while (it.m_pNode != end.m_pNode) {
         TINT iCompare;
         {
             TPString8 strFirst;
-            strFirst = a_pNode->m_pName9C;
+            strFirst = rEntity.m_strUnkB4;
             TPString8 strSecond(it.m_pNode->m_pUnk08->m_strUnkB4);
             iCompare = ((const TString8 *)strFirst)->CompareNoCase(((const TString8 *)strSecond)->m_pBuffer, -1);
         }
@@ -65,7 +63,7 @@ void AHardDeathZone::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_p
                 it.m_pNode->m_pUnk08->m_iUnk24 = 0;
             }
         }
-        it.m_pNode = it.m_pNode->m_pNext;
+        it.m_pNode = it.m_pNode->NextEntry();
     }
 
     if (m_iState1C8 == 3 && !bFound) {
@@ -113,8 +111,7 @@ void AHardDeathZone::Unk7F160038()
 
     pPlayer->m_uiFlags528 = 0;
     pPlayer->m_iUnk24 = lbl_80197CFC | 0x108;
-    TVector4 vPos;
-    ADeathZone::Unk7F15EED4(&vPos, this);
+    TVector4 vPos = Unk7F15EED4();
 
     TUnk80195D14::ms_pSingleton->m_apPlayers[0]->Unk7F084118(vPos);
     TVector4 v1 = vPos + TVector4(0.0f, 0.0f, 1.0f, 1.0f);
@@ -124,9 +121,9 @@ void AHardDeathZone::Unk7F160038()
     TVector4 v3 = vPos + TVector4(1.0f, 0.0f, 1.0f, 1.0f);
     TUnk80195D14::ms_pSingleton->m_apPlayers[3]->Unk7F084118(v3);
     for (;;) {
-        if (TDeathZoneList::IsEmpty(&m_oList))
+        if (m_oList.IsEmpty())
             break;
-        TDeathZoneList::PushBack(&lbl_80197404, TDeathZoneList::PopFront(&m_oList));
+        s_aADeathZoneFreeList80197404.PushBack(m_oList.PopFront());
     }
     m_pEntity1D4 = TNULL;
 }

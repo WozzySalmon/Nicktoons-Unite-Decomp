@@ -24,6 +24,9 @@ public:
     TVector4 Unk7F084050() const __asm__("fn_7F084050");
     // Ignores its receiver and reads a float from lbl_80195B1C's object.
     TFLOAT Unk7F1074C4() const __asm__("fn_7F1074C4");
+    // fn_7F080240 copies this character's vector at 0x2D0 into slot 14 and
+    // clears the motor's vector; the death zones call it on entry and exit.
+    void Unk7F080240() __asm__("fn_7F080240");
     virtual ~ANTCharEntity(); // slot 1
 
     virtual void Unk5(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F07CCA0"); // slot 5
@@ -137,7 +140,9 @@ public:
     TINT m_iUnk180;          // 0x180 (AEnemy's 0x190)
     TUINT8 m_aUnk184[0x28];  // 0x184..0x1AB
     TINT m_iUnk1AC;          // 0x1AC: decremented by AGhostRat's helper
-    TUINT8 m_aUnk1B0[0x90];  // 0x1B0..0x23F
+    TUINT8 m_aUnk1B0[0x7C];  // 0x1B0..0x22B
+    TINT m_iUnk22C;          // 0x22C: set to 1 on a character in a death zone
+    TUINT8 m_aUnk230[0x10];  // 0x230..0x23F
     TFLOAT m_fUnk240;        // 0x240 (0x250 in AEnemy's 0x10-based entities)
     TUINT8 m_aUnk244[0x294 - 0x244]; // 0x244..0x293
     TINT m_iUnk294;          // 0x294: ACalamitousBehaviour tests it with m_iUnk180; ACrockerBehaviour's slot 14 reads it
@@ -148,7 +153,8 @@ public:
     // APropTrigger's slot 72 reads the entity at 0x2B8 (its TObject
     // subobject is at +0x18); main's padding covered 0x2B8..0x2CF.
     TObject *m_pUnk2B8;      // 0x2B8
-    TUINT8 m_aUnk2BC[0x14];  // 0x2BC..0x2CF
+    TUINT8 m_aUnk2BC[0x10];  // 0x2BC..0x2CB
+    TINT m_iUnk2CC;          // 0x2CC: set with m_iUnk22C by ADeathZone
     TVector4 m_vUnk2D0;      // 0x2D0: APropPlayerTeleport's new position
 };
 
