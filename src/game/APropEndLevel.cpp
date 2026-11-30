@@ -1,0 +1,34 @@
+// game/APropEndLevel.cpp (0x7F12ADAC-0x7F12B05C, was game/Unk7F12ADAC.cpp):
+// APropEndLevel (include/game/APropEndLevel.h). The DoodleBob state objects
+// before it are another source file (game/Unk7F129738.cpp).
+
+#include <new>
+// The original's .rodata has TRenderName's "" and "[ERROR]" strings after
+// "bad_alloc", as in game/AGameState.cpp.
+#include "toshi/TRenderName.h"
+#include "game/TUnk7F069E78.h"
+#include "game/TUnk80195958.h"
+#include "game/APropEndLevel.h"
+
+TDEFINE_CLASS(APropEndLevel, AWorldPropStatic, 0x10000, 16);
+
+APropEndLevel::APropEndLevel()
+{
+    m_iUnk110 = 1;
+}
+
+APropEndLevel::~APropEndLevel()
+{
+}
+
+void APropEndLevel::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+{
+    if (a_iUnk == 0x8E)
+        TUnk80195958::ms_pSingleton->Unk7F06EFE8(m_iUnk110);
+}
+
+void APropEndLevel::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+{
+    a_pProperties->Unk7F069CC4(m_iUnk110, "ShowGoddard");
+    AWorldPropStatic::Unk7F0828CC(a_pProperties);
+}

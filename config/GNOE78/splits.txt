@@ -1326,10 +1326,12 @@ game/APropCrockerValve.cpp:
 game/Unk7F129738.cpp:
 	.vmtext     start:0x7F129738 end:0x7F12ADAC
 
-game/Unk7F12ADAC.cpp:
+game/APropEndLevel.cpp:
 	.vmtext     start:0x7F12ADAC end:0x7F12B05C
 	.ctors      start:0x7F314C50 end:0x7F314C54
 	.dtors      start:0x7F315534 end:0x7F315538
+	.rodata     start:0x80075368 end:0x80075660
+	.bss        start:0x8012A2A0 end:0x8012A2D0
 
 game/APropFleabossGenerator.cpp:
 	.vmtext     start:0x7F12B05C end:0x7F12C2EC

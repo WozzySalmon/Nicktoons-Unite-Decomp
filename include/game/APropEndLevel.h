@@ -1,0 +1,30 @@
+#ifndef GAME_APPROPENDLEVEL_H
+#define GAME_APPROPENDLEVEL_H
+
+#include "game/AWorldPropStatic.h"
+
+class TUnk7F069E78;
+
+// A static world prop (0x120 bytes) that, when a DoodleBob projectile passes
+// the level's end, gathers the nearby enemies and jellyfish and tells them to
+// react to it. The "ShowGoddard" property is read in slot 34. The code is in
+// src/game/APropEndLevel.cpp.
+class APropEndLevel : public AWorldPropStatic {
+    TDECLARE_CLASS();
+
+public:
+    APropEndLevel();
+    virtual ~APropEndLevel();
+
+    // Slots 33, 34 and 48 of AWorldPropStatic (the declarations in
+    // include/game/ANTWorldEntity.h). Slot 48 is inline: GCC writes it after
+    // the static initialiser in the original.
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut);
+    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties);
+    TBOOL Unk7F08469C() { return TTRUE; }
+
+    TINT m_iUnk110;            // 0x110: the "ShowGoddard" flag
+    TUINT8 m_aUnk114[0xC];     // 0x114..0x11F: tail padding to 0x120
+};
+
+#endif
