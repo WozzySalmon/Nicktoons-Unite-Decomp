@@ -76,6 +76,7 @@ public:
     Iterator End() const;
     T *PopFront();
     T *PopBack();
+    T *Front() const;
     T *Back() const;
     // Removes a_rIterator's node and returns the following one.
     Iterator Erase(Iterator &a_rIterator);
@@ -117,6 +118,12 @@ template <class T>
 TUINT T2DList<T>::Size() const
 {
     return T2GenericDList::Size();
+}
+
+template <class T>
+T *T2DList<T>::Front() const
+{
+    return static_cast<T *>(m_oRoot.m_pNext);
 }
 
 template <class T>

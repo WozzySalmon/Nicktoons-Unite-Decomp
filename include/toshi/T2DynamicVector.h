@@ -69,6 +69,15 @@ public:
         {
             return m_iIndex == a_rOther.m_iIndex && m_pVector == a_rOther.m_pVector;
         }
+        TBOOL operator!=(const Iterator &a_rOther) const
+        {
+            return !(*this == a_rOther);
+        }
+        Iterator &operator--()
+        {
+            m_iIndex--;
+            return *this;
+        }
 
         TINT m_iIndex;              // 0x0
         T2DynamicVector *m_pVector; // 0x4

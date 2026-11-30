@@ -2610,10 +2610,12 @@ game/AAIPath.cpp:
 	.data       start:0x800B8270 end:0x800B8280
 	.bss        start:0x8012CC80 end:0x8012CCB0
 
-game/Unk7F1BE4D0.cpp:
+game/AAIPathFinder.cpp:
 	.vmtext     start:0x7F1BE4D0 end:0x7F1C01DC
 	.ctors      start:0x7F314F40 end:0x7F314F44
 	.dtors      start:0x7F31581C end:0x7F315820
+	.rodata     start:0x80097E58 end:0x80097F98
+	.bss        start:0x8012CCB0 end:0x8012CCE0
 
 game/Unk7F1C01DC.cpp:
 	.vmtext     start:0x7F1C01DC end:0x7F1C2378

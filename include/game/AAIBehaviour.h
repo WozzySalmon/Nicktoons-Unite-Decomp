@@ -62,7 +62,9 @@ public:
     virtual TINT Unk7F1B9350(TINT a_iUnk) __asm__("fn_7F1B9350"); // slot 28
     virtual TFLOAT Unk7F1B9C14() __asm__("fn_7F1B9C14"); // slot 29
     virtual void Unk7F1B88A4() __asm__("fn_7F1B88A4"); // slot 30
-    virtual void Unk7F1B854C() __asm__("fn_7F1B854C"); // slot 31
+    // fn_7F1B854C reads the vector in r4 and the float in f1 and returns a
+    // 0/1 result (AAIPathFinder's obstruction check calls this slot).
+    virtual TBOOL Unk7F1B854C(const TVector4 &a_rDirection, TFLOAT a_fRadius) __asm__("fn_7F1B854C"); // slot 31
     virtual void Unk7F1B889C() __asm__("fn_7F1B889C"); // slot 32
     // ADoodleBobBehaviour's slot 33 calls this with two arguments and tests
     // its result as a TBOOL (fn_7F0AEF94); this implementation ignores them.

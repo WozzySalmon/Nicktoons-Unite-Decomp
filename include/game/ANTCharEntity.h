@@ -58,7 +58,9 @@ public:
     virtual TBOOL Unk7F07FAA4() __asm__("fn_7F07FAA4"); // slot 86
     virtual void Unk7F07FAB0() __asm__("fn_7F07FAB0"); // slot 87
     virtual void Unk7F07FABC() __asm__("fn_7F07FABC"); // slot 88
-    virtual void Unk7F07EB78() __asm__("fn_7F07EB78"); // slot 89
+    // fn_7F07EB78 reads the two vectors in r4/r5 and returns a 0/1 result
+    // (AAIPathFinder's extra jump precondition).
+    virtual TBOOL Unk7F07EB78(const TVector4 &a_rcStart, const TVector4 &a_rcGoal) __asm__("fn_7F07EB78"); // slot 89
     virtual void Unk7F07EBF0() __asm__("fn_7F07EBF0"); // slot 90
     virtual TFLOAT Unk7F0803C0() __asm__("fn_7F0803C0"); // slot 91: returns 1.5f
     virtual TINT Unk7F0803CC() __asm__("fn_7F0803CC"); // slot 92: fn_7F0803CC returns the word at 0x164

@@ -1,0 +1,467 @@
+// Unit 0x7F1BE4D0-0x7F1C01DC: AAIPathFinder, the component that finds a
+// path for an AI character (OpenToshi's class of the same name).
+#include <new>
+
+#include "game/AAIPathFinder.h"
+#include "game/TUnk7F0AFC6C.h"
+#include "game/TUnk80195C58.h"
+#include "game/ANTEntityManager.h"
+#include "game/AMotorComponent.h"
+#include "game/ANTWorldEntity.h"
+#include "toshi/T2GlobalAllocator.h"
+
+extern T2GlobalAllocator lbl_80197624;
+
+TDEFINE_CLASS(AAIPathFinder, ANavigatingComponent, 0x10000, 16);
+
+AAIPathFinder::AAIPathFinder()
+    : ANTEntityComponent(), m_oNodes(&lbl_80197624, 0x10, 0x10)
+{
+    m_oStartCache.m_iFilledSize = 0;
+    m_oEndCache.m_iFilledSize = 0;
+    m_iUnk1C = 0xFF;
+    m_pProbe = TNULL;
+}
+
+AAIPathFinder::~AAIPathFinder()
+{
+}
+
+void AAIPathFinder::Unk8()
+{
+    ANTCharEntity *pEntity = (ANTCharEntity *)m_pUnk0C;
+    m_pProbe = pEntity->FindComponent<AAIMoveProbe>();
+}
+
+TBOOL AAIPathFinder::Unk7F1BE650(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TObject *a_pObstruction)
+{
+    if (a_pObstruction->GetClass()->IsA(&ANTCharEntity::ms_oClass) == 0)
+        return TFALSE;
+
+    // a_pObstruction is the entity's TObject part at +0x18, so the +0x88
+    // read in the asm is the entity's m_pUnkA0 at +0xA0: its AAIBehaviour.
+    TUnk7F0AFC6C *pOther = EntityFromObject(*a_pObstruction)->m_pUnkA0;
+    if (pOther == TNULL)
+        return TFALSE;
+
+    TVector4 vSide(a_rvGoal.x - a_rvStart.x, a_rvGoal.y - a_rvStart.y,
+                   a_rvGoal.z - a_rvStart.z, a_rvGoal.w);
+    TVector4 vDirection = vSide;
+    vDirection.NormaliseXZ();
+    vSide.CrossProduct(vDirection, TVector4::VEC_NEGY);
+
+    const TVector4 *pBox = ((ANTCharEntity *)m_pUnk0C)->Unk7F084640();
+    const TVector4 *pBox2 = ((ANTCharEntity *)m_pUnk0C)->Unk7F084640();
+    if (!(pBox->y > pBox2->x))
+        pBox = pBox2;
+    TFLOAT fSize = pBox->x;
+
+    vSide.Multiply(fSize * 2.5f);
+    TFLOAT fRadius = fSize * 1.1f;
+    if (pOther->Unk7F1B854C(vSide, fRadius) != 0)
+        return TTRUE;
+
+    vSide.x = -vSide.x;
+    vSide.y = -vSide.y;
+    vSide.z = -vSide.z;
+    return pOther->Unk7F1B854C(vSide, fRadius) != 0;
+}
+
+TINT AAIPathFinder::PathFindLocal(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, AAIPath *a_pPath, TFLOAT a_fRadius)
+{
+    a_pPath->ClearPath();
+    if (!(TVector4::DistanceSq(a_rvStart, a_rvGoal) >= a_fRadius * a_fRadius))
+        return 2;
+
+    TUINT uiFlags = ((ANTCharEntity *)m_pUnk0C)->m_iUnk84;
+    TBOOL bWalk = 1;
+    if ((uiFlags & 0x10) == 0)
+        bWalk = 0;
+    TBOOL bFly = 1;
+    if ((uiFlags & 0x8) == 0)
+        bFly = 0;
+    TBOOL bJump = 1;
+    if ((uiFlags & 0x4) == 0)
+        bJump = 0;
+    TBOOL bOnGround = ((ANTCharEntity *)m_pUnk0C)->m_pMotor->Unk15();
+
+    TINT iResult = -1;
+    if (bWalk && bOnGround) {
+        iResult = PathFindLocal_Imp(a_rvStart, a_rvGoal, a_pPath, a_fRadius, 0);
+        if (iResult > 0)
+            return iResult;
+    }
+    if (bJump && bOnGround && ((ANTCharEntity *)m_pUnk0C)->Unk7F07EB78(a_rvStart, a_rvGoal) != 0) {
+        iResult = PathFindLocal_Imp(a_rvStart, a_rvGoal, a_pPath, a_fRadius, 1);
+        if (iResult > 0)
+            return iResult;
+    }
+    if (bFly) {
+        iResult = PathFindLocal_Imp(a_rvStart, a_rvGoal, a_pPath, a_fRadius, 2);
+        if (iResult > 0)
+            return iResult;
+    }
+    return iResult;
+}
+
+TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 &a_rvGoal,
+                                      AAIPath *a_pPath, TFLOAT a_fRadius, TINT a_eMoveKind)
+{
+    a_pPath->ClearPath();
+    TINT iResult = 3;
+    TVector4 vStart = a_rvStart;
+    TVector4 vGoal = a_rvGoal;
+    ANTCharEntity *pEntity = (ANTCharEntity *)m_pUnk0C;
+
+    switch (a_eMoveKind) {
+    case 0:
+        iResult = m_pProbe->CheckGroundMove(vStart, vGoal, pEntity->Unk7F0803CC());
+        if (!IsBlocked(iResult)) {
+            AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
+            pWaypoint->m_vPosition = vGoal;
+            pWaypoint->m_fRadius = a_fRadius;
+            pWaypoint->m_pNode = TNULL;
+            pWaypoint->ClearFlags();
+            a_pPath->m_Path.PushBack(pWaypoint);
+            return 1;
+        }
+        break;
+    case 1:
+        iResult = m_pProbe->CheckJumpMove(vStart, vGoal, pEntity->Unk7F0803CC());
+        if (!IsBlocked(iResult)) {
+            AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
+            pWaypoint->m_vPosition = vGoal;
+            pWaypoint->m_fRadius = a_fRadius;
+            pWaypoint->m_pNode = TNULL;
+            pWaypoint->ClearFlags();
+            pWaypoint->m_uiFlags |= 2;
+            a_pPath->m_Path.PushBack(pWaypoint);
+            return 1;
+        }
+        break;
+    case 2:
+        iResult = m_pProbe->CheckFlyMove(vStart, vGoal, pEntity->Unk7F0803CC());
+        if (!IsBlocked(iResult)) {
+            AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
+            pWaypoint->m_vPosition = a_rvGoal;
+            pWaypoint->m_fRadius = a_fRadius;
+            pWaypoint->m_pNode = TNULL;
+            pWaypoint->ClearFlags();
+            pWaypoint->m_uiFlags |= 4;
+            a_pPath->m_Path.PushBack(pWaypoint);
+            return 1;
+        }
+        break;
+    }
+
+    if (m_pProbe->m_pUnk20 != TNULL && m_pProbe->m_pUnk20->m_iUnk3C == 2) {
+            ANTCharEntity *pObstruction = m_pProbe->m_pUnk20;
+            AMotorComponent *pTheirMotor = pObstruction->m_pMotor;
+            if (pTheirMotor != TNULL) {
+                TFLOAT fDistSq = (vGoal.x - a_rvStart.x) * (vGoal.x - a_rvStart.x) +
+                                 (vGoal.z - a_rvStart.z) * (vGoal.z - a_rvStart.z);
+                AMotorComponent *pOurMotor = ((ANTCharEntity *)m_pUnk0C)->FindComponent<AMotorComponent>();
+                TBOOL bMoveSameWay = 0;
+                if (pOurMotor != TNULL) {
+                    TFLOAT fFacingDistance = pTheirMotor->Unk23().Unk7F299154(pOurMotor->Unk23());
+                    if (!(fFacingDistance < 0.2f)) {
+                        TFLOAT fTheirSpeed = pOurMotor->Unk11();
+                        if (!(fTheirSpeed > 0.1f))
+                            bMoveSameWay = 0;
+                        else
+                            bMoveSameWay = 1;
+                    } else {
+                        bMoveSameWay = 1;
+                    }
+                }
+                if (bMoveSameWay || Unk7F1BE650(a_rvStart, a_rvGoal, pObstruction->m_pUnk34)) {
+                    TVector4 vGoalCopy = a_rvGoal;
+                    iResult = m_pProbe->CheckGroundMove(vStart, vGoalCopy, 2);
+                    if (!IsBlocked(iResult)) {
+                        AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
+                        pWaypoint->m_vPosition = vGoalCopy;
+                        pWaypoint->m_fRadius = a_fRadius;
+                        pWaypoint->m_pNode = TNULL;
+                        pWaypoint->ClearFlags();
+                        a_pPath->m_Path.PushBack(pWaypoint);
+                        return 1;
+                    }
+                }
+            }
+        }
+    if (iResult == 5)
+        return 1;
+    if ((pEntity->m_iUnk84 & 0x1) != 0) {
+        TVector4 vDelta(a_rvGoal.x - a_rvStart.x, a_rvGoal.y - a_rvStart.y,
+                        a_rvGoal.z - a_rvStart.z, a_rvGoal.w);
+        TVector4 vMagnitude = vDelta;
+        TFLOAT fDistance = vMagnitude.Magnitude();
+        TVector4 vApex;
+        if (Unk7F1BFBC0(a_rvStart, a_rvGoal, vApex, fDistance, a_eMoveKind)) {
+            AAIWaypoint *pGoal = AAIWaypoint::GetFreeWaypoint();
+            AAIWaypoint *pApex = AAIWaypoint::GetFreeWaypoint();
+            pGoal->m_fRadius = 0.01f;
+            pGoal->m_vPosition = a_rvGoal;
+            pGoal->m_pNode = TNULL;
+            pGoal->ClearFlags();
+            pApex->m_fRadius = 0.01f;
+            pApex->m_vPosition = vApex;
+            pApex->m_pNode = TNULL;
+            pApex->ClearFlags();
+            a_pPath->m_Path.PushBack(pApex);
+            a_pPath->m_Path.PushBack(pGoal);
+            return 1;
+        }
+    }
+    if (m_pProbe->m_pUnk20 != TNULL) {
+        pEntity->Unk7F084610();
+        TUINT uiType = m_pProbe->m_pUnk20->m_iUnk3C;
+        if ((uiType - 1) <= 1)
+            return -2;
+        if (uiType != 0)
+            return -1;
+    }
+    return -1;
+}
+
+TINT AAIPathFinder::PathFindNetwork(const TVector4 &a_rvStart, TUnk7F1B498C *a_pEndNode, AAIPath *a_pPath)
+{
+    TINT iMoveKind;
+    TUnk7F1B498C *pStartNode = GetClosestReachableNode(a_rvStart, m_oStartCache, iMoveKind, 0, 1);
+    if (pStartNode == TNULL)
+        return -1;
+    if (PathFindLocal(a_rvStart, pStartNode->m_vPosition, a_pPath, 0.01f) <= 0)
+        return -1;
+    if (a_pEndNode == TNULL || a_pEndNode->m_ucUnk3A != pStartNode->m_ucUnk3A)
+        return -1;
+    if (PathFindNetwork(pStartNode, a_pEndNode, a_pPath) > 0) {
+        if (iMoveKind == 1)
+            a_pPath->m_Path.Front()->m_uiFlags |= 2;
+        else if (iMoveKind == 2)
+            a_pPath->m_Path.Front()->m_uiFlags |= 4;
+        return 1;
+    }
+    return -1;
+}
+
+TINT AAIPathFinder::PathFindNetwork(TUnk7F1B498C *a_pStartNode, TUnk7F1B498C *a_pEndNode, AAIPath *a_pPath)
+{
+    ANTCharEntity *pEntity = (ANTCharEntity *)m_pUnk0C;
+    m_oNodes.Clear();
+    if (TUnk80195C58::ms_pSingleton->FindPath(a_pStartNode, a_pEndNode, pEntity, &m_oNodes, m_iUnk1C, 0) == 0)
+        return -1;
+
+    a_pPath->ClearPath();
+    T2DynamicVector<TUnk7F1B498C *>::Iterator it = m_oNodes.End();
+    T2DynamicVector<TUnk7F1B498C *>::Iterator begin = m_oNodes.Begin();
+    AAIWaypoint *pPrevious = TNULL;
+    do {
+        --it;
+        TUnk7F1B498C *pNode = it.Value();
+        AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
+        pWaypoint->m_vPosition = pNode->m_vPosition;
+        pWaypoint->m_fRadius = 0.01f;
+        pWaypoint->m_pNode = (TUnk7F1B498C *)pNode;
+        pWaypoint->ClearFlags();
+        a_pPath->m_Path.PushBack(pWaypoint);
+        if (pPrevious != TNULL) {
+            TUnk7F1B498C *pLink = TUnk7F1B498C::Unk7F1B498C(pPrevious->m_pNode, (TUnk7F1B498C *)pNode);
+            if (pLink != TNULL && pLink->m_ucUnk0D == 1) {
+                pPrevious->m_fRadius = 0.05f;
+                pWaypoint->m_fRadius = 0.05f;
+            }
+        }
+        pPrevious = pWaypoint;
+    } while (it != begin);
+    return 1;
+}
+
+TINT AAIPathFinder::PathFindNetwork(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, AAIPath *a_pPath)
+{
+    TINT iStartMoveKind;
+    TUnk7F1B498C *pStartNode = GetClosestReachableNode(a_rvStart, m_oStartCache, iStartMoveKind, 0, 1);
+    if (pStartNode == TNULL)
+        return -1;
+    if (PathFindLocal(a_rvStart, pStartNode->m_vPosition, a_pPath, 0.01f) <= 0)
+        return -1;
+    TINT iEndMoveKind;
+    TUnk7F1B498C *pEndNode = GetClosestReachableNode(a_rvGoal, m_oEndCache, iEndMoveKind, 1, 1);
+    if (pEndNode == TNULL || pEndNode->m_ucUnk3A != pStartNode->m_ucUnk3A)
+        return -1;
+    if (PathFindLocal(pEndNode->m_vPosition, a_rvGoal, a_pPath, 0.01f) <= 0)
+        return -1;
+    if (PathFindNetwork(pStartNode, pEndNode, a_pPath) <= 0)
+        return -1;
+
+    AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
+    pWaypoint->m_vPosition = a_rvGoal;
+    pWaypoint->m_fRadius = 0.01f;
+    pWaypoint->m_pNode = TNULL;
+    pWaypoint->ClearFlags();
+    a_pPath->m_Path.PushBack(pWaypoint);
+    if (iEndMoveKind == 1)
+        pWaypoint->m_uiFlags |= 2;
+    else if (iEndMoveKind == 2)
+        pWaypoint->m_uiFlags |= 4;
+    if (iStartMoveKind == 1)
+        a_pPath->m_Path.Front()->m_uiFlags |= 2;
+    else if (iStartMoveKind == 2)
+        a_pPath->m_Path.Front()->m_uiFlags |= 4;
+    return 1;
+}
+
+TBOOL AAIPathFinder::DestinationValid(const TVector4 &a_rvGoal, TVector4 *a_pOutPosition)
+{
+    TINT iMoveKind;
+    TUnk7F1B498C *pNode = GetClosestReachableNode(a_rvGoal, m_oEndCache, iMoveKind, 1, 2);
+    if (pNode != TNULL) {
+        if (a_pOutPosition != TNULL)
+            *a_pOutPosition = pNode->m_vPosition;
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+TUnk7F1B498C *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, TUnk7F1BF6C0 &a_rCache,
+                                                TINT &a_rMoveKind, TBOOL a_bFromNode, TUINT a_uiProbeFlags)
+{
+    if (a_rCache.m_iFilledSize == 0 ||
+        !(TVector4::DistanceSq(a_rCache.m_vPosition, a_rvPosition) <= 0.04f * 1.0000001f)) {
+        TUnk7F1AE13CResult *pNodes = TUnk80195C58::ms_pSingleton->GetClosestNodes(a_rvPosition, 4, 4.0f, 0xFF);
+        for (TINT i = 0; i < pNodes->Size(); i++)
+            a_rCache.m_apNodes[i] = pNodes->m_aNodes[i].m_pNode;
+        a_rCache.m_iFilledSize = pNodes->Size();
+        a_rCache.m_vPosition = a_rvPosition;
+    }
+
+    ANTCharEntity *pEntity = (ANTCharEntity *)m_pUnk0C;
+    AAIMoveProbe *pProbe = pEntity->m_pMoveProbe;
+    TINT iNumNodes = a_rCache.m_iFilledSize;
+    TVector4 vStart = a_rvPosition;
+    TVector4 vEnd = a_rvPosition;
+    TUINT uiFlags = pEntity->m_iUnk84;
+    TBOOL bJump = 1;
+    if ((uiFlags & 0x4) == 0)
+        bJump = 0;
+    TBOOL bFly = 1;
+    if ((uiFlags & 0x8) == 0)
+        bFly = 0;
+
+    if ((uiFlags & 0x10) != 0) {
+        for (TINT i = 0; i < iNumNodes; i++) {
+            TUnk7F1B498C *pNode = a_rCache.m_apNodes[i];
+            if ((pNode->m_uiUnk3C & 8) == 0)
+                continue;
+            TVector4 vNode = pNode->m_vPosition;
+            if (a_bFromNode)
+                vStart = vNode;
+            else
+                vEnd = vNode;
+            if (pProbe->CheckGroundMove(vStart, vEnd, a_uiProbeFlags) == 5) {
+                a_rMoveKind = 0;
+                return pNode;
+            }
+        }
+    }
+    if (bJump) {
+        vStart = a_rvPosition;
+        vEnd = a_rvPosition;
+        for (TINT i = 0; i < iNumNodes; i++) {
+            TUnk7F1B498C *pNode = a_rCache.m_apNodes[i];
+            if ((pNode->m_uiUnk3C & 8) == 0)
+                continue;
+            if (a_bFromNode)
+                vStart = pNode->m_vPosition;
+            else
+                vEnd = pNode->m_vPosition;
+            if (pEntity->Unk7F07EB78(vStart, vEnd) != 0 &&
+                pProbe->CheckJumpMove(vStart, vEnd, a_uiProbeFlags) == 5) {
+                a_rMoveKind = 1;
+                return pNode;
+            }
+        }
+    }
+    if (bFly) {
+        vStart = a_rvPosition;
+        vEnd = a_rvPosition;
+        for (TINT i = 0; i < iNumNodes; i++) {
+            TUnk7F1B498C *pNode = a_rCache.m_apNodes[i];
+            if ((pNode->m_uiUnk3C & 8) == 0)
+                continue;
+            if (a_bFromNode)
+                vStart = pNode->m_vPosition;
+            else
+                vEnd = pNode->m_vPosition;
+            if (pProbe->CheckFlyMove(vStart, vEnd, a_uiProbeFlags) == 5) {
+                a_rMoveKind = 2;
+                return pNode;
+            }
+        }
+    }
+    return TNULL;
+}
+
+TBOOL AAIPathFinder::Unk7F1BFBC0(const TVector4 &a_rvStart, const TVector4 &a_rvGoal,
+                                 TVector4 &a_rvOutApex, TFLOAT a_fDistance, TINT a_eMoveKind)
+{
+    if (a_eMoveKind != 0)
+        return TFALSE;
+
+    TVector4 vDirection(a_rvGoal.x - a_rvStart.x, a_rvGoal.y - a_rvStart.y,
+                        a_rvGoal.z - a_rvStart.z, a_rvGoal.w);
+    vDirection.NormaliseXZ();
+    TVector4 vSide;
+    vSide.CrossProduct(vDirection, TVector4::VEC_NEGY);
+
+    ANTCharEntity *pEntity = (ANTCharEntity *)m_pUnk0C;
+    TFLOAT fStep = -pEntity->Unk7F084640()->y * 4.0f;
+    TVector4 vAlong;
+    vAlong.Multiply(vSide, fStep);
+    TVector4 vOffset;
+    vOffset.Multiply(vAlong, 1.0f);
+    TVector4 vApex(a_rvStart.x - vOffset.x, a_rvStart.y - vOffset.y,
+                   a_rvStart.z - vOffset.z, a_rvStart.w);
+    TVector4 avApexes[2];
+    TINT iNumApexes = 0;
+    TINT iApex = -1;
+    do {
+        if (iApex != 0)
+            avApexes[iNumApexes++] = vApex;
+        vAlong.Multiply(vSide, fStep);
+        vApex.x += vAlong.x;
+        vApex.y += vAlong.y;
+        vApex.z += vAlong.z;
+        iApex++;
+    } while (iApex <= 1);
+
+    AAIMoveProbe *pProbe = pEntity->m_pMoveProbe;
+    for (TINT i = 0; i < iNumApexes; i++) {
+        a_rvOutApex = avApexes[i];
+        TINT iResult = pProbe->CheckGroundMove(a_rvStart, a_rvOutApex, 2);
+        if (IsBlocked(iResult))
+            continue;
+        if (iResult == 5) {
+            TVector4 vGoal = a_rvGoal;
+            iResult = pProbe->CheckGroundMove(a_rvOutApex, vGoal, 2);
+            if (IsBlocked(iResult))
+                continue;
+            if (iResult == 5)
+                return TTRUE;
+        }
+    }
+    return TFALSE;
+}
+
+TBOOL AAIPathFinder::IsBlocked(TINT a_eProbeResult)
+{
+    if (a_eProbeResult >= 0) {
+        if (a_eProbeResult > 4) {
+            if (a_eProbeResult == 5)
+                return TFALSE;
+            else
+                return TTRUE;
+        } else
+            return TTRUE;
+    } else
+        return TTRUE;
+}

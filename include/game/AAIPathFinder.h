@@ -1,31 +1,52 @@
 #ifndef GAME_AAIPATHFINDER_H
 #define GAME_AAIPATHFINDER_H
 
-#include "game/ANTEntityComponent.h"
+#include "game/AAIMoveProbe.h"
 #include "game/AAIPath.h"
+#include "game/ANTEntityComponent.h"
+#include "game/ANTCharEntity.h"
+#include "toshi/T2DynamicVector.h"
 #include "toshi/TVector4.h"
 
-// AAIPathFinder (OpenToshi's class of the same name, 0x30 bytes). Only the
-// entry points AAINavigator uses are declared; its TClass is registered in
-// game/Unk7F1BE4B8.cpp, which is still the original's code. AGhostRat finds
-// it in its component list in its constructor.
+// AAIPathFinder (OpenToshi's class of the same name). The game's version is
+// 0xA0 bytes: an ANTEntityComponent, the last obstruction at 0x18, the path
+// flags at 0x1C, two three-node caches at 0x20 and 0x50, and the vector of
+// network nodes being made into a path at 0x80. The class registration and
+// the functions below are in game/AAIPathFinder.cpp. The names of the path
+// entry points are the ones main's header already gives (OpenToshi's).
+struct TUnk7F1BF6C0 {
+    TUnk7F1B498C *m_apNodes[3]; // 0x00
+    TUINT8 m_aUnk0C[4];         // 0x0C..0x0F
+    TVector4 m_vPosition;       // 0x10
+    TINT m_iFilledSize;         // 0x20
+    TUINT8 m_aUnk24[0xC];       // 0x24..0x2F: the caches are 0x30 apart
+};
+
 class AAIPathFinder : public ANTEntityComponent {
     TDECLARE_CLASS();
 
 public:
-    TINT PathFindLocal(const TVector4 &a_rvStart, const TVector4 &a_rvGoal,
-                       AAIPath *a_pPath, TFLOAT a_fRadius) __asm__("fn_7F1BE838");
-    TINT PathFindNetwork(const TVector4 &a_rvStart, TUnk7F1B498C *a_pGoalNode,
-                         AAIPath *a_pPath) __asm__("fn_7F1BF1C0");
-    TINT PathFindNetwork(TUnk7F1B498C *a_pStartNode, TUnk7F1B498C *a_pGoalNode,
-                         AAIPath *a_pPath) __asm__("fn_7F1BF2C0");
-    TINT PathFindNetwork(const TVector4 &a_rvStart, const TVector4 &a_rvGoal,
-                         AAIPath *a_pPath) __asm__("fn_7F1BF464");
-    TBOOL DestinationValid(const TVector4 &a_rvGoal, TVector4 *a_pOutNodePosition)
-        __asm__("fn_7F1BF644");
+    AAIPathFinder();
+    virtual ~AAIPathFinder();
+    virtual void Unk8(); // ANTEntityComponent's slot 8
 
-    TUINT8 m_aUnk18[0x4]; // 0x18..0x1B
-    TINT m_iUnk1C;        // 0x1C: set to 4 by AGhostRat's constructor
-};
+    TBOOL Unk7F1BE650(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TObject *a_pObstruction);
+    TINT PathFindLocal(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, AAIPath *a_pPath, TFLOAT a_fRadius);
+    TINT PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, AAIPath *a_pPath, TFLOAT a_fRadius, TINT a_eMoveKind);
+    TINT PathFindNetwork(const TVector4 &a_rvStart, TUnk7F1B498C *a_pGoalNode, AAIPath *a_pPath);
+    TINT PathFindNetwork(TUnk7F1B498C *a_pStartNode, TUnk7F1B498C *a_pGoalNode, AAIPath *a_pPath);
+    TINT PathFindNetwork(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, AAIPath *a_pPath);
+    TBOOL DestinationValid(const TVector4 &a_rvGoal, TVector4 *a_pOutNodePosition);
+    TUnk7F1B498C *GetClosestReachableNode(const TVector4 &a_rvPosition, TUnk7F1BF6C0 &a_rCache,
+                                         TINT &a_rMoveKind, TBOOL a_bFromNode, TUINT a_uiProbeFlags);
+    TBOOL Unk7F1BFBC0(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TVector4 &a_rvOutApex, TFLOAT a_fDistance, TINT a_eMoveKind);
+    TBOOL IsBlocked(TINT a_eProbeResult);
+
+    AAIMoveProbe *m_pProbe;               // 0x18: found by Unk8
+    TINT m_iUnk1C;                        // 0x1C: 0xFF at construction
+    TUnk7F1BF6C0 m_oStartCache;           // 0x20
+    TUnk7F1BF6C0 m_oEndCache;             // 0x50
+    T2DynamicVector<TUnk7F1B498C *> m_oNodes; // 0x80
+} __attribute__((aligned(16))); // 0xA0 bytes: the original's TVector4 is 16-aligned
 
 #endif
