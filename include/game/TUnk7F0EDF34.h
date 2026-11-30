@@ -7,7 +7,9 @@
 // helper that returns it. The code here calls virtual slots 33 and 50 and
 // reads the int at 0x130; fn_7F0EDA38 calls slot 21 on it. Its vtable is not
 // written in this unit, so the intervening slots only fix their offsets.
-class TUnk7F0EDF34 {
+// Vtable is at 0, so the data sits in the derived class (GCC 2.95 puts a
+// root class's vptr after its data).
+class TUnk7F0EDF34Base {
 public:
     virtual void Unk01();  // slot 1
     virtual void Unk02();  // slot 2
@@ -59,7 +61,10 @@ public:
     virtual void Unk48();  // slot 48
     virtual void Unk49();  // slot 49
     virtual void Unk50(TINT a_iUnk); // slot 50
+};
 
+class TUnk7F0EDF34 : public TUnk7F0EDF34Base {
+public:
     TUINT8 m_aUnk04[0x130 - 0x4];
     TINT m_iUnk130; // 0x130
 };

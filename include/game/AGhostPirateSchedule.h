@@ -15,11 +15,12 @@
 // behaviour; the slots below are the ones this schedule calls, declared in
 // AGhostPirateBehaviour.h / AEnemyBehaviour.h / AAIBehaviour.h.
 
-// The motor of the entity in the slot at 0x0C. AMotorComponent declares the
-// virtual function; the data is read in AGhostSchedule's unit.
-class TUnk7F0DB188Motor : public TUnk7F074AB4 {
+// The motor of the entity in the slot at 0x0C. AMotorComponent (0x18 bytes)
+// declares the virtual functions; the data is read in AGhostSchedule's and
+// AGhostPirateSchedule's units (0x30 and 0x64).
+class TUnk7F0DB188Motor : public AMotorComponent {
 public:
-    TUINT8 m_aUnk28[8];    // 0x28..0x2F
+    TUINT8 m_aUnk18[0x18]; // 0x18..0x2F
     TVector4 m_vUnk30;     // 0x30
     TUINT8 m_aUnk40[0x24]; // 0x40..0x63
     TFLOAT m_fUnk64;       // 0x64

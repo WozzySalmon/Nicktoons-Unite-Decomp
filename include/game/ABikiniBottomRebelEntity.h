@@ -36,7 +36,6 @@ public:
     void Unk7F12223C();
     void Unk7F1222C8();
 
-    TUINT8 m_aUnk2E0[0x10];          // 0x2E0..0x2EF: padding to the first member
     TINT m_iUnk2F0;                  // 0x2F0
     TPString8 m_strUnk2F4;           // 0x2F4: pooled animation name
     ANTWorldEntity *m_pUnk2F8;       // 0x2F8: the entity found by its name
