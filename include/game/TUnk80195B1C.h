@@ -14,8 +14,9 @@ struct TUnk80195B1CObject {
     // AActor's c_r_hand breakpoint scales its direction by this float.
     TFLOAT m_fUnk8;        // 0x08
     // AFleabotBossBehaviour's slot 14 scales its search radius with this.
-    TFLOAT m_fUnkC;        // 0x0C
-    TUINT8 m_aUnk10[8];    // 0x10..0x17
+    TFLOAT m_fUnkC;        // 0x0C: also AJellyFishHarvesterBehaviour's slot 29
+    TUINT8 m_aUnk10[0x4];  // 0x10..0x13
+    TFLOAT m_fUnk14;       // 0x14: AJellyFishHarvesterBehaviour's slots 67/68
     TFLOAT m_fUnk18;       // 0x18: AWalkerSchedule's slot 15 copies this
     TFLOAT m_fUnk1C;       // 0x1C: AWalkerSchedule's slot 15 copies this
     TUINT8 m_aUnk20[0x18]; // 0x20..0x37
@@ -49,8 +50,10 @@ struct TUnk80195B1CObject {
 struct TUnk80195B1C {
     static TUnk80195B1C *ms_pUnk80195B1C __asm__("lbl_80195B1C");
 
-    TUINT8 m_aUnk0[4];         // 0x00..0x03
-    // AFleabotBossBehaviour's slot 29 reads this object's float at +0x8.
+    TUINT8 m_aUnk0[0x4];       // 0x00..0x03
+    // AFleabotBossBehaviour's slot 29 reads this object's float at +0x8;
+    // AJellyFishHarvesterBehaviour's slots 67, 68 and 29 read floats from
+    // the objects behind m_pUnk4 and m_pUnk8.
     TUnk80195B1CObject *m_pUnk4; // 0x04
     // AFleabotBossBehaviour's slot 14 reads this object's float at +0xC.
     TUnk80195B1CObject *m_pUnk8; // 0x08

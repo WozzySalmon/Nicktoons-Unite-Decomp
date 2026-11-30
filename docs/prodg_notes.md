@@ -8270,3 +8270,25 @@ Things worth keeping for the next pass:
     self-copy of the neighbour array compiles to those six instructions.
   - `fn_7F111FF0` is 10.0f for an out-of-range stage; the stage radii are the
     floats at +0xD4/+0xD8/+0xDC of the object behind lbl_80195B1C+0xC.
+- `game/AJellyFishHarvesterBehaviour.cpp` (was `game/Unk7F0E76A0.cpp`) has its
+  real source but stays NonMatching: the slot-14 override `Unk7F1B7760` and
+  the helper `Unk7F0E7C6C` still differ (233/240 and 69/69 instructions).
+  The class is a 0x140-byte AEnemyBehaviour; its vtable has the overrides of
+  slots 12, 14, 29 and 35 and the new slots 67/68. The slot-14 override
+  checks the motor and the owner, translates the target vector, switches on
+  the state at 0x120 and sends a state code to the first
+  AJellyFishHarvesterSchedule component with FindComponent<T>(). The three
+  inline functions after the static initialiser read floats behind the
+  sdata pointer at lbl_80195B1C (two at +8->0x14, one at +4->0xC).
+  - The four floats in .rodata are loaded through *labels one word before*
+    the values I first used: lbl_80067B5C is 0.0f (the padding after the
+    TRenderName message), then 0.2f, 1.4f and 0.3f; the -1.0f at
+    lbl_80067B6C is emitted by a TSTRIPPED stand-in, as in other units.
+  - AEnemyBehaviour's slot 40 (fn_7F0C3618) takes a pointer in r4 and slot
+    41 (fn_7F0C0F74) returns one; AAIBehaviour.h declares both with no
+    arguments. Changing the shared headers broke other compiled units
+    (APlayerBehaviour's overrides no longer matched), so this unit calls
+    the two slots as declared and the code differs by the missing `mr r4,r3`.
+  - The original's slot-41/40 calls are preceded by slot 21, which the
+    header declares as returning void*; the test in the asm is after that
+    call, not after slot 37.
