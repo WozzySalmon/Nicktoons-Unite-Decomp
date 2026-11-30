@@ -1,0 +1,24 @@
+#ifndef GAME_TUNK7F1C9FA4_H
+#define GAME_TUNK7F1C9FA4_H
+
+#include "toshi/Defines.h"
+class TUnk7F1CE928;
+
+// Placeholder for the in-game menu state built by fn_7F1C9FA4 (0xA4 bytes)
+// and the object at its 0x5C, which fn_7F1CE928 fills with a message. Only
+// the members these units need are declared.
+class TUnk7F1C9FA4 {
+public:
+    TUnk7F1C9FA4(TINT a_iUnk) __asm__("fn_7F1C9FA4");
+    TUINT8 m_aUnk00[0x5C];
+    TUnk7F1CE928 *m_pUnk5C; // 0x5C
+    TUINT8 m_aUnk60[0xA4 - 0x60]; // the rest of the 0xA4-byte state
+};
+
+class TUnk7F1CE928 {
+public:
+    // Constructed in the storage at TUnk7F1C9FA4::m_pUnk5C.
+    TUnk7F1CE928(const TWCHAR *a_pText, TINT a_iUnk) __asm__("fn_7F1CE928");
+};
+
+#endif

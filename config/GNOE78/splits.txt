@@ -2260,10 +2260,12 @@ game/AActorSandy.cpp:
 	.rodata     start:0x80091000 end:0x800913C8
 	.bss        start:0x8012C318 end:0x8012C354
 
-game/Unk7F1A1360.cpp:
+game/AActorTokenMiniGame.cpp:
 	.vmtext     start:0x7F1A1360 end:0x7F1A22EC
 	.ctors      start:0x7F314EC4 end:0x7F314EC8
 	.dtors      start:0x7F3157A4 end:0x7F3157A8
+	.rodata     start:0x800913C8 end:0x80091858
+	.bss        start:0x8012C354 end:0x8012C39C
 
 game/AActorTucker.cpp:
 	.vmtext     start:0x7F1A22EC end:0x7F1A255C

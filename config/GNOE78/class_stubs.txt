@@ -114,7 +114,6 @@ game/Unk7F19421C.cpp
 game/Unk7F1948BC.cpp
 game/Unk7F198E30.cpp
 game/Unk7F19B2BC.cpp
-game/Unk7F1A1360.cpp
 game/Unk7F1A8090.cpp
 game/Unk7F1AD1B8.cpp
 game/Unk7F1B4744.cpp

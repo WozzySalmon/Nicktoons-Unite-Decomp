@@ -7877,3 +7877,49 @@ With main's two-argument slot 83 the constructor, destructor and slot-83 body no
     vtable lives in another unit's .rodata, so its label cannot be renamed
     without tripping the worker's out-of-unit check; the callback class is
     declared in include/game/TUnk7F076068.h with an external virtual function.
+`game/AActorTokenMiniGame.cpp` (was `game/Unk7F1A1360.cpp`) has its real
+source but stays NonMatching: 25/35 functions are VERIFIED, 2 are
+UNVERIFIED only for the `_GLOBAL_.I`/`.D` targets, and 8 differ from the
+original's instruction stream. The class is the 0x4C0-byte base of the
+mini-game actors: it reads five text properties and five message indexes,
+resolves up to 33 named entities, runs the token mini-game state machine
+(slots 91-95), follows a player and shows the end-of-level messages. Its two
+pooled animation names ("idle_lp", "talk") are TPString8Statics in the unit.
+
+Things worth keeping for the next pass:
+
+- The constructor default-constructs 33 TString8 slots; GCC's implicit array
+  constructor emits a 32-iteration loop for an array of 33 (`li r29,0x20`),
+  and the destructor's implicit array destruction emits the matching 33
+  destructions. The compiler-created destructor's register allocation
+  (`addic. r29` vs `addic. r0` plus a copy) is still one instruction off.
+- The original's callers pass arguments through slots 87/88/91-95 (r4=component,
+  r5=0x8D, r6=vector; r5=0; r4/r5/r6=0/-1/0). Main's shared headers declare
+  these slots with no arguments, so this unit uses main's signatures to keep
+  every vtable aligned; the callers' extra register setup is consequently
+  missing and `Unk7F084650`/`Unk7F08467C` no longer match. A future fix needs
+  an agreed signature change in the shared headers, not a local one.
+- Slot 31 uses main's `AMotorComponent *a_pMotor` declaration (all callers in
+  Unk7F0B6614.s pass the component in r6). The owner is read through the
+  real `m_pUnk0C` member of `ANTEntityComponent`. Only the register
+  allocation of the difference and NormaliseXZ calls is still off.
+- `Unk7F084654` writes `TNULL` directly and uses `TString8::Length()`; the
+  register allocation of the two zero stores is still two instructions off.
+  There is no artificial null-pointer local or offset-based string read.
+- `m_pUnk4A4` is an `ATriggerCounter *`; `ATriggerCounter.h` is only a
+  placeholder class deriving from ANTWorldEntity so the pointer can be
+  stored, without redefining ATriggerCounter's layout.
+- In `Unk7F1A20F8`, the asm at 0x7F1A2138-0x7F1A2144 loads the vtable of the
+  object at r4, calls GetClass and tests `IsA(APlayerEntity::ms_oClass)`
+  before subtracting 0x18 from that pointer. That is why the `TObject *`
+  parameter is static_cast to `ANTWorldEntity *` (docs/prodg_notes.md).
+- `TUnk7F1CE928`'s address-named function is its constructor, so the call is
+  written as placement new into `TUnk7F1C9FA4::m_pUnk5C`. The standard
+  placement `operator new` from <new> adds a null check the original does
+  not emit.
+- AGameState's slot at vtable offset 0x68 is `HideMessage`; calling it here
+  matches the original instruction for instruction.
+- The symbol renames in link.json/symbols.txt are kept even for functions
+  that do not verify: AActorGoddard, AActorJorgen, AActorPatrick, AActorSam,
+  AActorSandy and other derived units reference these mangled names, so
+  restoring `fn_` names breaks the final link (the OK check fails).
