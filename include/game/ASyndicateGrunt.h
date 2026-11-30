@@ -4,6 +4,8 @@ class AAnimationBreakpoint;
 
 #include "game/AEnemy.h"
 
+class AAnimationBreakpointFrame;
+
 // ASyndicateGrunt (0x430 bytes) is registered in game/Unk7F0C877C.cpp. Its
 // main vtable is lbl_8005E500, whose only differences from AEnemy's
 // lbl_8005C838 are the overrides below (tools/vtdiff.py). Its constructor is
@@ -25,7 +27,7 @@ public:
     virtual void Unk7F080464() __asm__("fn_7F0CB060"); // slot 104
     virtual void Unk7F08046C() __asm__("fn_7F0CB068"); // slot 105
     virtual void Unk7F08048C() __asm__("fn_7F0CABF0"); // slot 113
-    virtual TFLOAT Unk7F080490() __asm__("fn_7F0CAC44"); // slot 114
+    virtual TFLOAT Unk7F080490(TINT a_iUnk) __asm__("fn_7F0CAC44"); // slot 114
     virtual TFLOAT Unk7F080494() __asm__("fn_7F0CB054"); // slot 115
     virtual void Unk7F0804C4() __asm__("fn_7F0C9DD0"); // slot 121
     virtual void Unk7F07C2F0(TINT a_iUnk) __asm__("fn_7F0C9E94"); // slot 133

@@ -731,6 +731,7 @@ config.libs = [
             Object(NonMatching, "game/TGUIHorizontalTripletComponent.cpp"),
             Object(NonMatching, "game/TGUIStretch1x5Component.cpp"),
             Object(NonMatching, "game/AWeaponRemedy.cpp"),
+            Object(NonMatching, "game/AGorilla.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

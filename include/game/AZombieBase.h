@@ -4,6 +4,8 @@ class AAnimationBreakpoint;
 
 #include "game/ANTCharEntity.h"
 
+class AAnimationBreakpointFrame;
+
 // AZombieBase (0x340 bytes), the parent of AZombieFemale. Its main vtable is
 // lbl_80092F58; tools/vtdiff.py against ANTCharEntity's lbl_800545E8 gives
 // the overrides below and one new slot, 145. Its unit,

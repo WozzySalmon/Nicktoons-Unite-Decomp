@@ -9,6 +9,8 @@ class AAnimationBreakpoint;
 class TPString8;
 class AWeaponGhostPhaseable;
 
+class AAnimationBreakpointFrame;
+
 // The shared ghost base (0x470 bytes, TClass parent AEnemy). Its unit,
 // game/Unk7F0D6434.cpp, is still the original's code. Only the slots and
 // members the derived ghost units use are declared here. The overrides and
@@ -34,7 +36,7 @@ public:
     virtual TINT Unk7F080484() __asm__("fn_7F0D9478"); // slot 111
     virtual void Unk7F07FC00() __asm__("fn_7F0D8E8C"); // slot 112
     virtual void Unk7F08048C() __asm__("fn_7F0D8CD4"); // slot 113
-    virtual TFLOAT Unk7F080490() __asm__("fn_7F0D8E0C"); // slot 114
+    virtual TFLOAT Unk7F080490(TINT a_iUnk) __asm__("fn_7F0D8E0C"); // slot 114
     virtual TFLOAT Unk7F080494() __asm__("fn_7F0D946C"); // slot 115
     virtual void Unk7F0804C0() __asm__("fn_7F0D7B04"); // slot 120
     virtual void Unk7F0804C4() __asm__("fn_7F0D9480"); // slot 121

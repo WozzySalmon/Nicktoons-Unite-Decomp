@@ -2505,10 +2505,12 @@ game/AZombieSchedule.cpp:
 	.rodata     start:0x80094570 end:0x80094828
 	.bss        start:0x8012C6A8 end:0x8012C77C
 
-game/Unk7F1A8090.cpp:
+game/AGorilla.cpp:
 	.vmtext     start:0x7F1A8090 end:0x7F1A938C
 	.ctors      start:0x7F314EF8 end:0x7F314EFC
 	.dtors      start:0x7F3157D8 end:0x7F3157DC
+	.rodata     start:0x80094828 end:0x80094E70
+	.bss        start:0x8012C77C end:0x8012C824
 
 game/AGorillaBehaviour.cpp:
 	.vmtext     start:0x7F1A938C end:0x7F1A9868

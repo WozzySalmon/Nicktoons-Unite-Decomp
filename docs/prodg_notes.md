@@ -10506,3 +10506,43 @@ DIFFERS: __13AWeaponRemedyP9TPString8 (248 vs 217, 237 differ), Unk7F18BA14__13A
 
 - 5 functions still differ structurally (stack frame/register allocation/TRef local copy/destroy ordering/control flow). BA14/498 are 1 insn off; ctor/BA0C/A214 are larger mismatches.
 - Unit remains `NonMatching`; switching to `Matching` would break required `main.dol`/`vmtext.bin` sha1 OK checks.
+`game/AGorilla.cpp` (was `game/Unk7F1A8090.cpp`) has its real source but stays
+NonMatching: 12/24 functions VERIFIED, 4 UNVERIFIED (code-identical; their
+targets are local statics or vtable slots), 8 differ. Both OK checks pass and
+`check_link.py` reports 0 missing names.
+
+AGorilla (0x300, TClass parent AFriendEntity) is a friend character: it builds
+a `TRef<AModelInstance>` pair of hand transforms at the "smashImpact" breakpoint
+and hands them to the shrink-gun aiming effect, searches nearby entities in slot
+150, and plays "smash"/"recoil"/fidget animations from slot 141. Slots 134/136
+create the gorilla's own behaviour and schedule.
+
+Rebase/review fixes:
+- Main's AFriendEntity now owns slots 145-149 as Unk145..Unk149; AGorilla's
+  inline Unk145 returns `TBOOL TTRUE` (`li r3,1` in fn_7F1A932C).
+- `m_pUnk2B8` keeps main's `TObject *` type (AGiantClam.cpp reads it as one);
+  the slot-33 call converts locally with `static_cast<ANTCharEntity *>`. ProDG's
+  downcast code adds a null check, so that function is now one of the differing
+  ones.
+- Slot 138 uses main's `Unk7F080534(AAnimationBreakpoint *, void *)`: the name
+  strings are read through the second argument (r5), as fn_7F1A8D84 does. No
+  derived enum/prop header was changed for that slot.
+- The class layout was reduced to main's AFriendEntity size (0x2F0): the
+  countdown/bone members are at 0x2F0..0x2FC and `sizeof(AGorilla)` is 0x300.
+- `Unk7F084634` returns 0.7f: `lbl_80195C4C` is a shared .sdata global,
+  not this unit's own data, so the extern declaration stays.
+
+Asm proofs for the shared declarations changed from main:
+- slot 27: fn_7F084634 loads a float from lbl_80055064; slot 114:
+  fn_7F1A8B94 tests r4; slot 122: fn_7F07DA44 adds r4 to its 0x294 word;
+  slot 140: fn_7F07BB8C reads the second argument's word at 0x8.
+- AFriendEntity slots 11/46/81 come from its own vtable lbl_80053DB0;
+  without them the primary vtable of AGorilla has the parent's functions.
+- Slot 24 returns the state tested by slot 141; its float comparisons use
+  negated `<`/`>` so GCC emits `blt`/`bgt` instead of `cror`.
+- `Unk7F080490` returns `-1.0f`, the value the asm leaves in f1; ProDG's extra
+  reload leaves it differing. `45.0f * 0.01745329424738884f` stays a `fmuls`
+  of two rodata loads in the original, but ProDG folds the literals, so
+  Unk7F1A84E4 still differs.
+- The only string-only header is TTextureFactory.h: its `[ERROR]` message and
+  two HAL names are the only header strings in the compiled `.rodata`.

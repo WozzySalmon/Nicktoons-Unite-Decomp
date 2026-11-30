@@ -4,6 +4,8 @@ class AAnimationBreakpoint;
 
 #include "game/AEnemy.h"
 
+class AAnimationBreakpointFrame;
+
 // ADoomsdayTrooper (0x610 bytes). Its main vtable is lbl_800613A0, stored at
 // 0x24 by fn_7F0CE008. tools/vtdiff.py against AEnemy (lbl_8005C838) lists
 // the overrides below; AEnemy is the closest shared class (31 changed slots
@@ -19,7 +21,7 @@ public:
     virtual void Unk7F083414(void *a_pUnk, TINT a_iCount) __asm__("fn_7F0D0A9C"); // slot 20
     virtual void Unk7F083C50() __asm__("fn_7F0CEC58"); // slot 22
     virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F0CECA4"); // slot 25
-    virtual void Unk7F084634() __asm__("fn_7F0D17D8"); // slot 27
+    virtual TFLOAT Unk7F084634() __asm__("fn_7F0D17D8"); // slot 27
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F0CEDDC"); // slot 33
     virtual void Unk7F084690() __asm__("fn_7F0CF688"); // slot 46
     virtual TINT Unk7F08470C() __asm__("fn_7F0D1098"); // slot 56
@@ -31,7 +33,7 @@ public:
     virtual void Unk7F080464() __asm__("fn_7F0D1760"); // slot 104
     virtual void Unk7F08046C() __asm__("fn_7F0D1798"); // slot 105
     virtual void Unk7F08048C() __asm__("fn_7F0D03E4"); // slot 113
-    virtual TFLOAT Unk7F080490() __asm__("fn_7F0D0450"); // slot 114
+    virtual TFLOAT Unk7F080490(TINT a_iUnk) __asm__("fn_7F0D0450"); // slot 114
     virtual TFLOAT Unk7F080494() __asm__("fn_7F0D1754"); // slot 115
     virtual void Unk7F07C2F0(TINT a_iUnk) __asm__("fn_7F0CF8C4"); // slot 133
     virtual void *Unk7F079730() __asm__("fn_7F0CE6DC"); // slot 134

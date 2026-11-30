@@ -238,7 +238,7 @@ void AJackFenton::Unk7F08048C()
     }
 }
 
-TFLOAT AJackFenton::Unk7F080490()
+TFLOAT AJackFenton::Unk7F080490(TINT a_iUnk)
 {
     static_cast<AEnemy *>(this)->Unk7F08048C();
     return 0.0f;

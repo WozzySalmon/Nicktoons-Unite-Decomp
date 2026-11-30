@@ -9,6 +9,8 @@ class AAnimationBreakpoint;
 class TPString8;
 class TVector4;
 
+class AAnimationBreakpointFrame;
+
 // AEnemy's first base (0x10 bytes): a list node whose links point at itself,
 // then 8 bytes the constructor leaves alone. Its real type is unknown.
 class TStubBaseNode10 : public TGenericDList::TNode {

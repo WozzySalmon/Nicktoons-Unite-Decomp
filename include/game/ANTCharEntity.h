@@ -89,7 +89,7 @@ public:
     virtual void Unk7F07FC00() __asm__("fn_7F07FC00"); // slot 112
     virtual void Unk7F08048C() __asm__("fn_7F08048C"); // slot 113
     // fn_7F10AAC8 compares this slot's float result with the task's time.
-    virtual TFLOAT Unk7F080490() __asm__("fn_7F080490"); // slot 114
+    virtual TFLOAT Unk7F080490(TINT a_iUnk) __asm__("fn_7F080490"); // slot 114
     virtual TFLOAT Unk7F080494() __asm__("fn_7F080494"); // slot 115
     virtual void Unk7F0804A0() __asm__("fn_7F0804A0"); // slot 116
     virtual void Unk7F0804A8() __asm__("fn_7F0804A8"); // slot 117
@@ -97,7 +97,7 @@ public:
     virtual void Unk7F0804B8() __asm__("fn_7F0804B8"); // slot 119
     virtual void Unk7F0804C0() __asm__("fn_7F0804C0"); // slot 120
     virtual void Unk7F0804C4() __asm__("fn_7F0804C4"); // slot 121
-    virtual void Unk7F07DA44() __asm__("fn_7F07DA44"); // slot 122
+    virtual void Unk7F07DA44(TINT a_iUnk) __asm__("fn_7F07DA44"); // slot 122
     virtual void Unk7F0804D0() __asm__("fn_7F0804D0"); // slot 123
     virtual void Unk7F0804E0() __asm__("fn_7F0804E0"); // slot 124
     virtual void Unk7F0804EC() __asm__("fn_7F0804EC"); // slot 125

@@ -1,0 +1,46 @@
+#ifndef GAME_AGORILLA_H
+#define GAME_AGORILLA_H
+
+#include "game/AFriendEntity.h"
+#include "game/AAnimationBreakpointFrame.h"
+
+class TVector4;
+
+// A gorilla (0x300 bytes): its TClass derives from AFriendEntity's. The
+// overrides come from tools/vtdiff.py on lbl_80094920 against AFriendEntity's
+// lbl_80053DB0, with the slots' names from the parent headers. Slot 150 is
+// new here. The code is in src/game/AGorilla.cpp.
+class AGorilla : public AFriendEntity {
+    TDECLARE_CLASS();
+
+public:
+    AGorilla();
+    virtual ~AGorilla();
+
+    virtual TFLOAT Unk7F084634(); // slot 27
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual TINT Unk7F080484(); // slot 111, inline after the static initialiser
+    virtual void Unk7F08048C(); // slot 113
+    virtual TFLOAT Unk7F080490(TINT a_iUnk); // slot 114
+    virtual void Unk7F07C2F0(TINT a_iState); // slot 133
+    virtual void *Unk7F079730(); // slot 134
+    virtual void Unk7F0797A4(); // slot 136
+    virtual void Unk7F080534(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
+    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
+    virtual TBOOL Unk145(); // slot 145, inline after the static initialiser
+    virtual TINT Unk7F1A857C(const TVector4 &a_rcDirection, TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2); // slot 150
+
+    // Called by slot 138 for the "smashImpact" animation breakpoint.
+    void Unk7F1A84E4();
+
+    TFLOAT m_fUnk2F0;    // 0x2F0: countdown reduced by slot 141
+    TINT m_iUnk2F4;      // 0x2F4: "c_l_hand" bone
+    TINT m_iUnk2F8;      // 0x2F8: "c_r_hand" bone
+    TINT m_iUnk2FC;      // 0x2FC
+};
+
+inline TINT AGorilla::Unk7F080484() { return 1; }
+inline TBOOL AGorilla::Unk145() { return TTRUE; }
+
+#endif
