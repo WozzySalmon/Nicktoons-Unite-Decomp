@@ -61,6 +61,8 @@ public:
     TUINT8 m_aUnk00[0x414];
     TINT m_iUnk414; // 0x414
 
+    TBOOL Unk7F23F120() __asm__("fn_7F23F120");
+
     static TUnk80195F10 *ms_pSingleton __asm__("lbl_80195F10");
 };
 
@@ -76,7 +78,7 @@ public:
     TINT m_iUnk0C;
     TINT m_iUnk10;
     TINT m_iUnk14;
-    TUINT8 m_aUnk18[0x4];
+    TINT m_iUnk18;
     TFLOAT m_fUnk1C;
     TFLOAT m_fUnk20;
     TFLOAT m_fUnk24;
@@ -93,7 +95,7 @@ class TUnk7F2AE5C0 : public TUnkGUIElement {
 public:
     TUnk7F2AE5C0() __asm__("fn_7F2AE5C0");
 
-    TUINT8 m_aUnk48[0x28]; // to 0x70
+    TUINT8 m_aUnk48[0x24]; // to 0x70
 };
 
 class TUnk7F2AE940 : public TUnkGUIElement {

@@ -1,17 +1,82 @@
 #ifndef GAME_ASSEQSTATE_H
 #define GAME_ASSEQSTATE_H
 
+#include "game/ALetterBoxHudElement.h"
+#include "game/ALoadingScreenState.h"
 #include "game/ANTGameState.h"
+#include "game/TUnk7F21863C.h"
+#include "game/TUnk7F218C84.h"
+#include "game/TUnkGUIElement.h"
+#include "game/TUnk7F23AB94.h"
 #include "toshi/TString8.h"
 
-// A game state of the sequence system (0x3AC bytes): its constructor takes a
-// TString8 name and a flag, and is in game/Unk7F23D16C.cpp, whose TClass is
-// named ASSeqState in symbols.txt. Only the parts AActorCosmo uses are here.
-class ASSeqState : public ANTGameState {
-public:
-    ASSeqState(const TString8 &a_rName, TINT a_iUnk) __asm__("fn_7F23D190");
+class TPString8;
+class TUnk7F2AECAC;
 
-    TUINT8 m_aUnk58[0x3AC - 0x58]; // 0x58..0x3AB
+extern TPString8 lbl_80196C1C __asm__("lbl_80196C1C");
+extern TBOOL (*lbl_801960F0)(void *);
+
+// The scripted-sequence state (0x3AC bytes). Its constructor takes the
+// sequence's name and a flag; the code is in src/game/ASSeqState.cpp (was
+// game/Unk7F23D16C.cpp). The virtual overrides keep their parents' names.
+// The other functions keep their addresses' names; those that are inline in
+// the original are defined after the class.
+class ASSeqState : public ANTGameState {
+    TDECLARE_CLASS();
+
+public:
+    ASSeqState(const TString8 &a_rName, TINT a_iUnk);
+    virtual ~ASSeqState();
+
+    virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent);
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+    virtual TBOOL Unk7(void *a_pUnk);
+    virtual TBOOL IsMessageShown();
+    virtual void ShowMessage(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iPriority);
+    virtual void HideMessage();
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+    virtual void OnActivate();
+    virtual void OnDeactivate();
+
+    // Resets the four letterbox text slots (called when the sequence skips).
+    void Unk7F23D43C();
+    void Unk7F23E46C(TINT a_iMode);
+    // Adds a character's portrait and the chapter title to the letterbox.
+    void Unk7F23E474(TINT a_iCharacter, TINT a_iUnk);
+    static TUnk7F2AECAC *Unk7F23E918(TINT a_iCharacter);
+    const TCHAR *Unk7F23EC34(TINT a_iCharacter);
+    void Unk7F23EE44(TINT a_iValue);
+
+    // The pointer to the sequence state being played (lbl_80195F08).
+    static ASSeqState *ms_pSingleton __asm__("lbl_80195F08");
+
+    virtual TINT Unk23();
+
+    TUINT8 m_aUnk58[4];             // 0x58
+    TString8 m_oUnk5C;              // 0x5C
+    ALetterBoxHudElement m_oLetterBox; // 0x68
+    TINT m_iUnkC0;                  // 0xC0
+    TUnk7F23AB94 *m_pUnkC4;         // 0xC4
+    TFLOAT m_fUnkC8;                // 0xC8
+    TFLOAT m_fUnkCC;                // 0xCC
+    TUnk7F218C84 m_oUnkD0;          // 0xD0
+    TINT m_aiUnk138[4];             // 0x138
+    TINT m_aiUnk148[4];             // 0x148
+    TUnk7F2AE5C0 m_aUnk158[4];      // 0x158
+    TUnk7F2AE5C0 m_oUnk318;         // 0x318
+    TINT m_iUnk388;                 // 0x388
+    TUnk7F21863C *m_pUnk38C;        // 0x38C
+    TINT m_iUnk390;                 // 0x390
+    TINT m_iUnk394;                 // 0x394
+    TINT m_iUnk398;                 // 0x398
+    TFLOAT m_fUnk39C;               // 0x39C
+    TINT m_iUnk3A0;                 // 0x3A0
+    TINT m_iUnk3A4;                 // 0x3A4
+    TFLOAT m_fUnk3A8;               // 0x3A8
 };
+
+inline TINT ASSeqState::Unk23() { return 1; }
 
 #endif

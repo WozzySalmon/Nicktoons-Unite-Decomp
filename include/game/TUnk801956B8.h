@@ -7,6 +7,8 @@
 // original's code, so the function keeps its address's name.
 class TUnk801956B8 {
 public:
+    static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
+
     void Unk7F02F6F4(TINT a_iUnk, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3,
                      TINT a_iUnk4) __asm__("fn_7F02F6F4");
 

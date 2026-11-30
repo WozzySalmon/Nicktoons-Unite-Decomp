@@ -23,6 +23,7 @@ public:
 class TUnk80195D14 {
 public:
     TBOOL Unk7F1C5B08(TInputDevice *a_pDevice) __asm__("fn_7F1C5B08");
+    void Unk7F1C7358() __asm__("fn_7F1C7358");
     TBOOL Unk7F1C653C(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F1C653C");
     // Walks m_apPlayers and returns the first one whose slot 81 succeeds.
     APlayerEntity *Unk7F1C73CC() __asm__("fn_7F1C73CC");

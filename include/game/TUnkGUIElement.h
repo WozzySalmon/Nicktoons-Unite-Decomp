@@ -30,6 +30,11 @@ public:
     // and are drawn below the others.
     void AddChildHead(TUnkGUIElement *a_pChild) __asm__("fn_7F2AC310");
     void AddChildTail(TUnkGUIElement *a_pChild) __asm__("fn_7F2AC354");
+    void Unk7F2AC9D8(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F2AC9D8");
+    void Unk7F2AE610(TINT a_iUnk) __asm__("fn_7F2AE610");
+    void Unk7F2AE640(TFLOAT a_f0, TFLOAT a_f1) __asm__("fn_7F2AE640");
+    void Unk7F2AE684(TINT a_iUnk, const TFLOAT *a_pf0, const TFLOAT *a_pf1,
+                     const TFLOAT *a_pf2, const TFLOAT *a_pf3) __asm__("fn_7F2AE684");
     // Inline: AGameState::SetColourIndex loads the element once and shares
     // the store.
     void SetFlag(TUINT32 a_uiFlag, TBOOL a_bSet)
@@ -42,7 +47,14 @@ public:
 
     TUINT8 m_aUnk00[0x8];
     TUnkGUIElement *m_pParent; // 0x8
-    TUINT8 m_aUnk0C[0x20];
+    TFLOAT m_fUnk0C;   // 0x0C
+    TFLOAT m_fUnk10;   // 0x10
+    TFLOAT m_fUnk14;   // 0x14
+    TFLOAT m_fUnk18;   // 0x18
+    TFLOAT m_fUnk1C;   // 0x1C
+    TFLOAT m_fUnk20;   // 0x20
+    TFLOAT m_fUnk24;   // 0x24
+    TFLOAT m_fUnk28;   // 0x28
     TINT m_iUnk2C;             // 0x2C
     TINT m_iUnk30;             // 0x30
     TUINT8 m_aUnk34[0x8];

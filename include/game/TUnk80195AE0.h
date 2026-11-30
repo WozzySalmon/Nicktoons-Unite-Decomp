@@ -11,6 +11,8 @@ class TUnk80195AE0 {
 public:
     void Unk7F0C47C0(TINT a_iValue) __asm__("fn_7F0C47C0");
     void Unk7F0C404C(TINT a_iKey, TINT a_iCount) __asm__("fn_7F0C404C");
+    // Called once for each controller in OnUpdate.
+    void Unk7F0C4894(TINT a_iIndex) __asm__("fn_7F0C4894");
     void Unk7F0C4380(TINT a_iUnk1, const TVector4 &a_rVec, const TQuaternion &a_rQuat, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5) __asm__("fn_7F0C4380");
 
     static TUnk80195AE0 *ms_pSingleton __asm__("lbl_80195AE0");

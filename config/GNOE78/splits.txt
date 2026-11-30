@@ -3076,10 +3076,12 @@ game/ASSeqFlag.cpp:
 	.rodata     start:0x800A7CF0 end:0x800A7D38
 	.bss        start:0x8012DB08 end:0x8012DB38
 
-game/Unk7F23D16C.cpp:
+game/ASSeqState.cpp:
 	.vmtext     start:0x7F23D16C end:0x7F23EF68
 	.ctors      start:0x7F3150A4 end:0x7F3150A8
 	.dtors      start:0x7F315950 end:0x7F315954
+	.rodata     start:0x800A7D38 end:0x800A83F0
+	.bss        start:0x8012DB38 end:0x8012DB68
 
 game/Unk7F23EF68.cpp:
 	.vmtext     start:0x7F23EF68 end:0x7F240B04

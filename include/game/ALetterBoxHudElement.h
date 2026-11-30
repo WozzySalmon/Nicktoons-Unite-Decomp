@@ -2,6 +2,7 @@
 #define GAME_ALETTERBOXHUDELEMENT_H
 
 #include "game/AHudElement.h"
+#include "game/TUnkGUIElement.h"
 #include "game/TUnk8019565C.h"
 #include "game/TUnk80196100.h"
 #include "toshi/TEvent.h"
@@ -61,7 +62,11 @@ public:
     TINT16 m_iUnk6C;
     TINT16 m_iUnk6E;
     TUINT8 m_aUnk70[0x5C];
-    TGUIDisplayContext *m_pUnkCC;
+    TGUIDisplayContext *m_pUnkCC; // 0xCC
+    // Other units (AFrontEndSplashState, AGameState) use the same pointer as
+    // the root TUnkGUIElement.
+    TUnkGUIElement *GetRootElement() const { return (TUnkGUIElement *)m_pUnkCC; }
+    TINT m_iUnkD0;                 // 0xD0
 
     static TUnk801956D8 *ms_pSingleton __asm__("lbl_801956D8");
 };
