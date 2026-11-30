@@ -138,7 +138,8 @@ public:
     // itself and 0; AActorTokenMiniGame's override reads a_pUnk2 as a
     // struct (a word, then an entity whose position it takes).
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2) __asm__("fn_7F08467C"); // slot 43
-    virtual void Unk7F084680() __asm__("fn_7F084680"); // slot 44
+    // AProjectileVlad tests this slot's result (the original returns 1).
+    virtual TBOOL Unk7F084680() __asm__("fn_7F084680"); // slot 44
     virtual TINT Unk7F084688() __asm__("fn_7F084688"); // slot 45: tested != 0 by ASBL1SandyEscortState
     virtual void Unk7F084690() __asm__("fn_7F084690"); // slot 46
     virtual TBOOL Unk7F084694() __asm__("fn_7F084694"); // slot 47

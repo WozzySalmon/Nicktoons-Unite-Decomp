@@ -40,7 +40,8 @@ public:
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F07B414"); // slot 33
     virtual TINT Unk7F08466C() __asm__("fn_7F0803E8"); // slot 41: the original returns a testable int
     virtual TINT Unk7F084674() __asm__("fn_7F080404"); // slot 42: AProjectileFlare tests the result
-    virtual void Unk7F084680() __asm__("fn_7F080540"); // slot 44
+    // fn_7F080540 returns 1 (AProjectileVlad tests the slot result).
+    virtual TBOOL Unk7F084680() __asm__("fn_7F080540"); // slot 44
     virtual TINT Unk7F084688() __asm__("fn_7F080390"); // slot 45
     // fn_7F10AAC8 compares this slot's float result with the task's time.
     virtual TFLOAT Unk7F0846AC() __asm__("fn_7F08052C"); // slot 50

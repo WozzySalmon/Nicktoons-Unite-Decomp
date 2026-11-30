@@ -1946,10 +1946,12 @@ game/AProjectileFleabotBossBomb.cpp:
 	.rodata     start:0x8008A5C0 end:0x8008A6E0
 	.bss        start:0x8012B600 end:0x8012B630
 
-game/Unk7F172DD0.cpp:
+game/AProjectileVlad.cpp:
 	.vmtext     start:0x7F172DD0 end:0x7F174AB4
 	.ctors      start:0x7F314DD4 end:0x7F314DD8
 	.dtors      start:0x7F3156B4 end:0x7F3156B8
+	.rodata     start:0x8008A6E0 end:0x8008A868
+	.bss        start:0x8012B630 end:0x8012B660
 
 game/AProjectileVladFastAttackMissile.cpp:
 	.vmtext     start:0x7F174AB4 end:0x7F175460

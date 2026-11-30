@@ -13,6 +13,15 @@ class TUnk7F063540Base {
 class TUnk7F063540Result : public TUnk7F063540Base, public TObject {
 };
 
+// AProjectileVlad's hit record holds the entity it hit at +0x34; its class
+// is tested against AEnemy/ACalamitous and its ANTCharEntity fields are read.
+class ANTWorldEntity;
+class TUnk7F063540VladResult {
+public:
+    TUINT8 m_aUnk00[0x34];
+    ANTWorldEntity *m_pEntity; // 0x34: the hit entity
+};
+
 // AProjectileWaterBomb reads a pointer to a TObject at +0x34 in the hit
 // record returned by the same search. Its own unit is still original code.
 class TUnk7F063540WaterBombResult {

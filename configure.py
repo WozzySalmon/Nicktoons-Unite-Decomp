@@ -686,6 +686,7 @@ config.libs = [
             Object(NonMatching, "game/TGUIComponent.cpp"),
             Object(NonMatching, "game/AGoddardISDBehaviour.cpp"),
             Object(NonMatching, "game/AWeaponUpgradeInfoState.cpp"),
+            Object(NonMatching, "game/AProjectileVlad.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

@@ -1,24 +1,53 @@
 #ifndef GAME_APROJECTILEVLAD_H
 #define GAME_APROJECTILEVLAD_H
 
+#include "game/AModelInstance.h"
 #include "game/AProjectile.h"
+#include "game/AWeaponWaterSprayImpl.h"
+#include "game/AAnimatableObject.h"
+#include "game/ATimmyWeapon.h"
+#include "game/TUnk7F1E16F0.h"
+#include "toshi/TRef.h"
 
+// A 0x90-byte projectile named by the unit's "AProjectileVlad" string. It
+// starts a charge effect, seeks a target and spawns two rings. Its code is in
+// src/game/AProjectileVlad.cpp.
 class AActor;
 
-// AProjectileVlad is projectile type 0x13: fn_7F16D5C4 allocates 0x90 bytes
-// for it, but this view declares only the inherited 0x40-byte AProjectile
-// data and the vtable needed for the call. Its vtable is
-// lbl_8008A7F0: slots 3-10 are the parent's destructor and Unk03-Unk09
-// (fn_7F1730CC, fn_7F173240, fn_7F173CF8, fn_7F174054, fn_7F173DEC,
-// fn_7F174020, fn_7F16C714 and fn_7F16C720), and slot 11 is this class's
-// Unk7F174A54, which stores the actor at +0x40. The unit that owns the
-// class is still the original's code, so no vtable is emitted here.
 class AProjectileVlad : public AProjectile {
-public:
-    AProjectileVlad() __asm__("fn_7F172E68");
-    virtual ~AProjectileVlad() __asm__("fn_7F1730CC");
+    TDECLARE_CLASS();
 
-    virtual void Unk7F174A54(AActor *a_pActor) __asm__("fn_7F174A54"); // slot 11
+public:
+    AProjectileVlad();
+    virtual ~AProjectileVlad();
+
+    virtual void Unk03(TFLOAT a_fDeltaTime);
+    virtual void Unk04();
+    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Unk06();
+    virtual void Unk07();
+    // Slot 11 (fn_7F174A54): AActor passes itself when it fires one.
+    virtual void Unk7F174A54(AActor *a_pActor);
+
+    void Unk7F1739E0(const TVector4 &a_rPosition);
+    void Unk7F174750(TINT a_iIndex, TFLOAT a_fDeltaTime);
+    void Unk7F174824();
+
+    AActor *m_pActor;                 // 0x40: the actor that fired it (slot 11)
+    TINT m_iUnk44;                    // 0x44: 1 after Unk05, 2 after a hit
+    AAnimatableObject *m_pUnk48;      // 0x48: the charge effect (named animations + model)
+    TUnk7F022F6C *m_pUnk4C;           // 0x4C
+    TRef<AModelInstance> m_aModel50[2]; // 0x50
+    TUINT8 m_aUnk58[4];                 // 0x58
+    TRef<AModelInstance> m_aModel5C[2]; // 0x5C
+    TFLOAT m_afUnk64[2];              // 0x64
+    TFLOAT m_afUnk6C[2];              // 0x6C
+    TUnk7F22CF48Obj *m_pUnk74;        // 0x74: the spawn effect
+    TUnk7F1E16F0 m_oUnk78;            // 0x78
+    TFLOAT m_fUnk88;                  // 0x88: the charge time
+    TUINT8 m_aUnk8C[4];               // 0x8C
 };
+
+inline void AProjectileVlad::Unk7F174A54(AActor *a_pActor) { m_pActor = a_pActor; }
 
 #endif
