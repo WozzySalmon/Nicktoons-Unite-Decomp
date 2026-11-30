@@ -9,6 +9,7 @@
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TThread.h"
 #include "game/TUnk80195C40.h"
+#include "game/AEntityHash.h"
 
 // Functions from other files, not identified yet. C names, so they link to the
 // original code's symbols.
@@ -528,7 +529,7 @@ void AApplication::InitApp()
     m_pUnk20->Update(0.0f);
     m_pRandom = new ARandom;
     m_pUnk40 = new TUnk7F05EF50;
-    m_pUnk44 = new TUnk7F0751A8;
+    m_pUnk44 = new AEntityHash;
     TUnk801956AC::GetSingleton()->Unk7F028C7C();
     PrintMemInfo("23", TNULL);
     m_pUnk50 = new TUnk7F02132C;

@@ -160,17 +160,7 @@ public:
     TUnk7F028A38() __asm__("fn_7F028A38");
     TINT m_unk04[(0xFC - 4) / 4];
 };
-class TUnk7F0751A8Base { // vtable at 0, so the data is in the derived class
-public:
-    virtual void Unk1();
-    virtual void Unk2();
-    virtual ~TUnk7F0751A8Base();
-};
-class TUnk7F0751A8 : public TUnk7F0751A8Base { // 0x16030 bytes, at AApplication+0x44
-public:
-    TUnk7F0751A8() __asm__("fn_7F0751A8");
-    TINT m_unk04[(0x16030 - 4) / 4];
-};
+class AEntityHash; // 0x16030 bytes, at AApplication+0x44 (game/AEntityHash.h)
 class TUnk7F039648 { // 0x38 bytes, at AApplication+0x4C; vtable at 0x34
 public:
     TUnk7F039648() __asm__("fn_7F039648");
@@ -356,7 +346,7 @@ public:
     ARandom *m_pRandom;
     TUnk7F028A38 *m_pUnk3C;
     TUnk7F05EF50 *m_pUnk40;
-    TUnk7F0751A8 *m_pUnk44;
+    AEntityHash *m_pUnk44;
     TUnk7F03AE80 *m_pUnk48;
     TUnk7F039648 *m_pUnk4C;
     TUnk7F02132C *m_pUnk50;
