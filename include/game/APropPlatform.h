@@ -43,24 +43,35 @@ public:
     virtual void Unk7F150928() __asm__("fn_7F150928"); // slot 85
     virtual void Unk7F14F90C(TUnk7F15000C a_oPos1, TUnk7F15000C a_oPos2,
                              TFLOAT a_fDeltaTime) __asm__("fn_7F14F90C"); // slot 86
-    virtual void Unk7F15000C(TUnk7F15000C a_oPos1, TUnk7F15000C a_oPos2,
-                             TVector4 *a_pVector, TFLOAT a_fUnk) __asm__("fn_7F15000C"); // slot 87
-    virtual void Unk7F14FEEC() __asm__("fn_7F14FEEC"); // slot 88
+    // fn_7F15000C returns r3, which APropCurvePlatform's slot 90 tests.
+    virtual TBOOL Unk7F15000C(TUnk7F15000C a_oPos1, TUnk7F15000C a_oPos2,
+                              TVector4 *a_pVector, TFLOAT a_fUnk) __asm__("fn_7F15000C"); // slot 87
+    // fn_7F14FEEC reads two vectors, an output vector and a step float.
+    virtual void Unk7F14FEEC(const TVector4 &a_rVec1, const TVector4 &a_rVec2,
+                             TVector4 *a_pOut, TFLOAT a_fStep) __asm__("fn_7F14FEEC"); // slot 88
     virtual void Unk7F15092C() __asm__("fn_7F15092C"); // slot 89
+
+    void Unk7F150388() __asm__("fn_7F150388");
 
 
     TINT m_iUnk170;           // 0x170
     TINT m_iUnk174;           // 0x174
-    TUINT8 m_aUnk178[0x1C];   // 0x178..0x193
+    TINT m_iUnk178;           // 0x178
+    TUINT8 m_aUnk17C[0x4];    // 0x17C
+    TVector4 m_vUnk180;       // 0x180
+    TFLOAT m_fUnk190;         // 0x190
     TINT m_iUnk194;           // 0x194
     TINT m_iUnk198;           // 0x198
     TUINT8 m_aUnk19C[0x14];   // 0x19C
     TUnk7F15000C m_oUnk1B0;   // 0x1B0
     TUnk7F15000C m_oUnk1C0;   // 0x1C0
     TINT m_iUnk1D0;           // 0x1D0
-    TUINT8 m_aUnk1D4[0xC];    // 0x1D4
+    TINT m_iUnk1D4;           // 0x1D4
+    TINT m_iUnk1D8;           // 0x1D8
+    TINT m_iUnk1DC;           // 0x1DC
     TVector4 m_vUnk1E0;       // 0x1E0
-    TUINT8 m_aUnk1F0[0x8];    // 0x1F0..0x1F7
+    TINT m_iUnk1F0;           // 0x1F0
+    TINT m_iUnk1F4;           // 0x1F4
     TINT m_iUnk1F8;           // 0x1F8
     TUINT8 m_aUnk1FC[0x28];   // 0x1FC..0x223
     TINT m_iUnk224;           // 0x224

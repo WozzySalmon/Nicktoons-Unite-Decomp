@@ -1636,10 +1636,12 @@ game/APropBubblePlatform.cpp:
 	.rodata     start:0x8007FF78 end:0x8007FFB8
 	.bss        start:0x8012ABC0 end:0x8012AC00
 
-game/Unk7F14C7E8.cpp:
+game/APropCurvePlatform.cpp:
 	.vmtext     start:0x7F14C7E8 end:0x7F14D7EC
 	.ctors      start:0x7F314D14 end:0x7F314D18
 	.dtors      start:0x7F3155F8 end:0x7F3155FC
+	.rodata     start:0x80080348 end:0x80080700
+	.bss        start:0x8012AC00 end:0x8012AC30
 
 game/APropLift.cpp:
 	.vmtext     start:0x7F14D7EC end:0x7F14E008

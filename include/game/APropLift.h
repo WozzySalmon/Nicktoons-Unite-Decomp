@@ -30,9 +30,10 @@ public:
     virtual void Unk7F150928() __asm__("fn_7F150928"); // slot 85
     virtual void Unk7F14F90C(TUnk7F15000C a_oPos1, TUnk7F15000C a_oPos2,
                              TFLOAT a_fDeltaTime) __asm__("fn_7F14F90C"); // slot 86
-    virtual void Unk7F15000C(TUnk7F15000C a_oPos1, TUnk7F15000C a_oPos2,
-                             TVector4 *a_pVector, TFLOAT a_fUnk) __asm__("fn_7F15000C"); // slot 87
-    virtual void Unk7F14FEEC() __asm__("fn_7F14FEEC"); // slot 88
+    virtual TBOOL Unk7F15000C(TUnk7F15000C a_oPos1, TUnk7F15000C a_oPos2,
+                              TVector4 *a_pVector, TFLOAT a_fUnk) __asm__("fn_7F15000C"); // slot 87
+    virtual void Unk7F14FEEC(const TVector4 &a_rVec1, const TVector4 &a_rVec2,
+                             TVector4 *a_pOut, TFLOAT a_fStep) __asm__("fn_7F14FEEC"); // slot 88
     virtual void Unk7F15092C() __asm__("fn_7F15092C"); // slot 89
 
     TINT m_iUnk260;          // 0x260
