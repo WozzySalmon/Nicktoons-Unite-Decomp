@@ -8599,3 +8599,56 @@ Things worth keeping for the next pass:
   APropTrampPlatform (0x290, parent APropLift) carries a separate APropTramp at 0x270, a named animation at 0x274, a 3.5 float at 0x278, the "LiftPattern" flag at 0x27C and the "Stopper" pooled string at 0x280. Slot 34 creates the trampoline from the model's pooled name and calls slot 90, which builds a named animation and adds it to the model's animation set. Slot 11 picks APropLift vs APropPlatform behaviour by 0x27C; slot 43 compares the "Stopper" name with the other entity's 0xB4 name.
 
   Shared declarations stay as main has them: slot 85 takes two `TUnk7F15000C` values and a float, and slot 32's fourth argument is a `void *`. That argument is converted once to a `TPString8 *` local for the comparison with `lbl_80197128`; `m_strUnk280` is a real `TPString8`, and slot 34 uses `GetModelRef()` rather than the model reference member. `APropTramp`'s `fn_7F15C34C` constructor is declared `(const TPString8 &, APropTrampPlatform *)`, matching its reads of r4/r5.
+- `game/APickupSmall.cpp` has the real source (APickupSmall and the small
+  model helper) and stays NonMatching; `game/Unk7F14746C.cpp` was restored
+  from HEAD. The helper's destructor (7 of 71: zero-register scheduling),
+  `fn_7F1476B8` (6 of 10: main's declaration requires an argument for
+  fn_7F05C010) and `fn_7F1476DC` (18 of 40: float-register allocation)
+  differ. Everything else verifies; the full build prints both OKs and
+  check_link reports 0 missing names.
+  - The helper's model is a `TRef<AModelInstance>` member, as main's counted
+    models are; `m_refModel = p;` and `m_refModel = TNULL;` are the only
+    operations. With main's AModelInstance layout the release once more
+    shows the known `addi r3,r3,0xb8` before the virtual delete, so the
+    helper's destructor stays differing; its allocator verifies with this
+    form. fn_7F059C54 is the helper's constructor, invoked with placement
+    new; `<new>` is included first in the unit. No hand-written counting,
+    TUnk7F05D870Delete, view class, operator new overload or static helper
+    remains. fn_7F059C54 is a constructor again (the review's rule), so
+    fn_7F147674 uses placement new and differs. The interpolation table is a local static const array of the
+    two constants at 0x80197FBC, and slot 11 calls
+    APickupSphere::Unk7F082B5C directly.
+  - `APickupSmall` (0x250 bytes) derives from the real APickup2 through
+    APickupSphere. `TUnk7F13ED24` inside APickup2 at 0x100 supplies the
+    vtable at +0x104. fn_7F1477A0 uses main's typed constructor signature
+    (three names, a vector and three floats) and passes them to
+    fn_7F1483D8 as a base constructor; GCC then writes the three vtables at
+    0x14, 0x18 and 0x104; the destructor stores the same three.
+  - fn_7F147864 wraps the phase with `while (x >= 2.0f)` and passes
+    `Unk7F147968(...)` straight into `Unk7F05C5A0`. `Unk7F147968` matches
+    with a local `fOne = 1.0f` and the table declared as a scalar extern
+    indexed through `&lbl_80197FBC`.
+  - The unit's `.rodata` has two `"bad_alloc"` blocks; link.json records
+    0x8007EB00-0x8007EBA0, but the unit is left NonMatching with no data
+    ranges applied.
+- Header changes on top of main, each proved by this unit's asm:
+  - `include/game/APickup2.h`: named members at 0x130 and 0x158 by splitting
+    existing padding (no size change).
+  - `include/game/APickupSphere.h`: its ms_oClass (parent of APickupSmall's
+    TClass), the model pointer at 0x180 named with its real type
+    (AModelInstance *m_aUnk180, still read by APickupLife) and the second
+    model at 0x184, the wide constructor signature of
+    fn_7F1483D8 and the direct call to fn_7F148A40.
+  - `include/game/APickupSmall.h`: TDECLARE_CLASS, the interpolation helper
+    Unk7F147968 and m_fUnk240 at 0x240; the labels on its own constructor
+    and slot-11 function were removed so their names are the mangled ones in
+    symbols.txt.
+  - `include/game/AModelInstance.h`: declared fn_7F05BBDC, fn_7F05CD80,
+    fn_7F05C5A0, fn_7F05D2F0 and the default value for fn_7F05C010.
+- `config/GNOE78/symbols.txt` renames the eight own-unit functions from their
+  `fn_` labels to the mangled names emitted by ProDG (recorded in link.json).
+  src/game/APickupLife.cpp was restored from HEAD; main's TRef.h,
+  TPString8.h, AWeaponGhostPhaseableImpl.h and
+  AModelInstance.h (apart from the default argument) were left untouched. `src/game/Unk7F14746C.cpp` was restored from HEAD and the real
+  source moved to `src/game/APickupSmall.cpp`; no other unit's source was
+  changed. tools/unitcmp.py does not exist in this checkout.

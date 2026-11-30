@@ -1,0 +1,34 @@
+#ifndef GAME_TUNK7F14746C_H
+#define GAME_TUNK7F14746C_H
+
+// The 0x14-byte helper the mega pickup keeps an array of: a named model
+// instance (fn_7F1475A4's name is passed to the model manager), two values
+// used to build its transform, and a phase used for its scale. Its unit is
+// game/Unk7F14746C.cpp, so the functions keep their addresses' names.
+
+#include "game/AModelInstance.h"
+#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/TUnk7F05EF50.h"
+#include "game/TUnk7F059C54.h"
+#include "toshi/TRef.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TString8.h"
+
+class TUnk7F14746C {
+public:
+    TRef<AModelInstance> m_refModel; // 0x00
+    TUnk7F059C54 *m_pUnk04;         // 0x04
+    void *m_pUnk08;                 // 0x08
+    TFLOAT m_fUnk0C;                // 0x0C
+
+    TUnk7F14746C();
+    virtual ~TUnk7F14746C(); // fn_7F147488
+
+    void Unk7F1475A4(const TString8 &a_rName, TUnk7F059C54 *a_pUnk, void *a_pUnk2, TFLOAT a_fUnk);
+    void Unk7F147674();
+    void Unk7F1476B8();
+    void Unk7F1476DC(TFLOAT a_fUnk);
+
+}; // 0x14
+
+#endif

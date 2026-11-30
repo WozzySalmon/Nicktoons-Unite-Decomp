@@ -1575,10 +1575,12 @@ game/APickupPower.cpp:
 	.rodata     start:0x8007E780 end:0x8007EB00
 	.bss        start:0x8012AAA0 end:0x8012AAD0
 
-game/Unk7F14746C.cpp:
+game/APickupSmall.cpp:
 	.vmtext     start:0x7F14746C end:0x7F147AEC
 	.ctors      start:0x7F314CFC end:0x7F314D00
 	.dtors      start:0x7F3155E0 end:0x7F3155E4
+	.rodata     start:0x8007EB00 end:0x8007EBA0
+	.bss        start:0x8012AAD0 end:0x8012AB00
 
 game/APickupSolid.cpp:
 	.vmtext     start:0x7F147AEC end:0x7F1483B4

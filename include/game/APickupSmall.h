@@ -2,6 +2,7 @@
 #define GAME_APICKUPSMALL_H
 
 #include "game/APickupSphere.h"
+#include "game/AModelInstance.h"
 #include "toshi/TString8.h"
 #include "toshi/TVector4.h"
 
@@ -12,16 +13,19 @@
 // APickupHealth's unit, as in the original.
 class APickupSmall : public APickupSphere {
 public:
-    static TClass ms_oClass;
+    TDECLARE_CLASS();
 
     APickupSmall(TINT a_iUnk, const TString8 &a_rName, const TString8 &a_rName2,
                  const TString8 &a_rName3, const TVector4 &a_rVector,
-                 TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3) __asm__("fn_7F1477A0");
+                 TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3);
     virtual ~APickupSmall() {}
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F147864"); // slot 11
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
 
-    TUINT8 m_aUnk240[0x250 - 0x240]; // 0x240..0x24F
+    TFLOAT Unk7F147968(TINT a_iIndex, TFLOAT a_fValue);
+
+    TFLOAT m_fUnk240;            // 0x240
+    TUINT8 m_aUnk244[0x250 - 0x244]; // 0x244..0x24F
 };
 
 #endif
