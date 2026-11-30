@@ -8,7 +8,8 @@
 // used because no Toshi decomp has the class.
 class TUnk7F1F0CBC : public TUnk7F1ED53C {
 public:
-    TUnk7F1F0CBC(TFLOAT a_fUnk) __asm__("fn_7F1F0CBC");
+    TUnk7F1F0CBC(TFLOAT a_fUnk);
+    virtual ~TUnk7F1F0CBC(); // slot 0: fn_7F1F0D38
 
     TUINT8 m_aUnk38[0x8]; // 0x38..0x3F
 };

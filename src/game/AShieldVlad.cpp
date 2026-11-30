@@ -108,13 +108,6 @@ TDEFINE_CLASS_NORUNTIME(AShieldVlad, AShield, 0x10000, 1);
 AShieldVlad::AShieldVlad(TINT a_iUnk, TFLOAT a_fUnk)
     : AShield(lbl_80197030, TString8("fx_vladshieldglow", TNULL), (void *)a_iUnk, a_fUnk)
 {
-    TUnk7F1F0768 *pGhost = m_aUnk180;
-    TINT iGhost = 2;
-    do {
-        pGhost->Unk7F1F0768Ctor();
-        pGhost++;
-    } while (iGhost-- != 0);
-
     TUnk7F1F0768 *pGhost0 = m_aUnk180;
     TUnk7F1F0768 *pGhost1 = m_aUnk180 + 1;
     TUnk7F1F0768 *pGhost2 = m_aUnk180 + 2;
@@ -153,15 +146,6 @@ AShieldVlad::~AShieldVlad()
         if (p)
             delete p;
     } while (--i);
-
-    TUnk7F1F0768 *p = &m_aUnk180[3];
-    TUnk7F1F0768 *pStart = m_aUnk180;
-    if (pStart != TNULL && pStart != p) {
-        do {
-            --p;
-            p->Unk7F1F0868(0);
-        } while (p != pStart);
-    }
 }
 
 void AShieldVlad::Unk7F1ECAC4()

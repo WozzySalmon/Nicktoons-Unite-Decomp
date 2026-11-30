@@ -2779,10 +2779,12 @@ game/AShieldDanny.cpp:
 	.rodata     start:0x8009DA20 end:0x8009DDB0
 	.bss        start:0x8012D0F4 end:0x8012D124
 
-game/Unk7F1F0768.cpp:
+game/AShieldBob.cpp:
 	.vmtext     start:0x7F1F0768 end:0x7F1F1AF4
 	.ctors      start:0x7F314FB4 end:0x7F314FB8
 	.dtors      start:0x7F315868 end:0x7F31586C
+	.rodata     start:0x8009DE50 end:0x8009E250
+	.bss        start:0x8012D124 end:0x8012D154
 
 game/AShieldVlad.cpp:
 	.vmtext     start:0x7F1F1AF4 end:0x7F1F2734

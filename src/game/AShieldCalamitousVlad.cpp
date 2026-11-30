@@ -7,7 +7,6 @@
 #include "toshi/TRenderName.h"
 #include "game/AShieldCalamitousVlad.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk7F1F0B4C.h"
 
 // The shared -0.65f in .sdata2, reached through r13.
 extern TFLOAT lbl_80198384;

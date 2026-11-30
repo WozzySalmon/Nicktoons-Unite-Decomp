@@ -19,13 +19,6 @@ TDEFINE_CLASS_NORUNTIME(AShieldDanny, AShield, 0x10000, 1);
 AShieldDanny::AShieldDanny(void *a_pUnk)
     : AShield(lbl_80197008, TString8("fx_dpshieldglow", TNULL), a_pUnk, 1.0f)
 {
-    TUnk7F1F0768 *pGhost = m_aGhost;
-    TINT i = 2;
-    do {
-        pGhost->Unk7F1F0768Ctor();
-        pGhost++;
-    } while (i-- != 0);
-
     TUnk7F1F0768 *p0 = &m_aGhost[0];
     TUnk7F1F0768 *p1 = &m_aGhost[1];
     TUnk7F1F0768 *p2 = &m_aGhost[2];
@@ -59,13 +52,6 @@ AShieldDanny::~AShieldDanny()
         if (p)
             delete p;
     } while (--i);
-
-    TUnk7F1F0768 *pBegin = m_aGhost;
-    if (pBegin != TNULL) {
-        TUnk7F1F0768 *pGhost = pBegin + 3;
-        while (pBegin != pGhost)
-            (--pGhost)->Unk7F1F0868(0);
-    }
 }
 
 void AShieldDanny::Unk7F082B5C(TFLOAT a_fDeltaTime)
