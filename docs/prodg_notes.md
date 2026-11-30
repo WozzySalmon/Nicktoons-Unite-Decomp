@@ -11,6 +11,11 @@ decompiling Nicktoons Unite! (GameCube, GNOE78) with SN ProDG (GCC 2.95).
   virtual destructor: `lwz r9, 0xNN(rX)`. A class's vtable has one 8-byte entry
   per virtual function (dump it from `build/GNOE78/asm/auto_05_*_rodata.s`); declare
   them all, in order, or the vtable and the destructor's slot come out wrong.
+- A linked unit that calls a name no object defines can make SN's linker
+  (`ngcld.exe` under wibo) stop with exit code 99 and no message, after it
+  has read every object. It happened when a function was renamed in
+  `symbols.txt` while a `Matching` unit still called it by its old
+  `__asm__("fn_...")` label. `tools/check_link.py` names the missing symbol.
 - Mangling: constructor `__12AApplication`, destructor `_._12AApplication`, vtable
   `_vt.12AApplication`, method `Name__12AApplicationFv`, plain `Name__Fv`.
 - Destructors take an "in-charge" flag: 2 = destroy only, 3 = destroy and free.
