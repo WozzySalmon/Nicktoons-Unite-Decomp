@@ -246,9 +246,7 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TVector4 vHit;
         TVector4 vScaled;
         TFLOAT fDistance = 0.0f;
-        TVector4 vA = oPos * 1.8f;
-        TVector4 vB = TVector4::VEC_NEGY * 0.2f;
-        if (TUnk801958E8::ms_pSingleton->Unk7F063950(fDistance, m_pUnk20, &vStart, &vHit, &vScaled, &vA, &vB) == 1) {
+        if (TUnk801958E8::ms_pSingleton->Unk7F063950(fDistance, m_pUnk20, &vStart, &vHit, &vScaled) == 1) {
             TFLOAT fDot = vScaled.Unk7F299154(TVector4::VEC_POSZ);
             if (fDot > 0.0f) {
                 TVector4 vNeg(vScaled.x * -1.0f, vScaled.y * -1.0f, vScaled.z * -1.0f, vScaled.w);

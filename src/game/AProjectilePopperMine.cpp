@@ -135,8 +135,7 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
 
             TVector4 v58, v68;
             if (TUnk801958E8::ms_pSingleton->Unk7F063950(
-                    fHeight, m_pUnk7C->m_pUnk20, &vOld, &v58, &v68,
-                    m_pUnk7C, TNULL)) {
+                    fHeight, m_pUnk7C->m_pUnk20, &vOld, &v58, &v68)) {
                 TMatrix44 oMat = TMatrix44::IDENTITY;
                 if (TMath::Abs(v68.Unk7F299154(TVector4::VEC_POSZ)) >= 0.9f) {
                     oMat.Unk7F2933F8(v68, TVector4::VEC_POSZ);

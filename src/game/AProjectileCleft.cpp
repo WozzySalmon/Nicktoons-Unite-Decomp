@@ -65,8 +65,7 @@ void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
         TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk34;
         TFLOAT fEnemyDistance = pInner->m_fUnkD8;
         TBOOL bHit = TUnk801958E8::ms_pSingleton->Unk7F063950(
-            fEnemyDistance, m_pUnk40->m_pUnk20, &vStart, &vHit, &vScaled,
-            TUnk8019599C::ms_pSingleton, pInner);
+            fEnemyDistance, m_pUnk40->m_pUnk20, &vStart, &vHit, &vScaled);
         if (bHit != 0 && 0.3f <= vScaled.Unk7F299154(TVector4::VEC_NEGY)) {
             if (m_pUnk64 != TNULL) {
                 m_pUnk64->m_pUnkC->m_pUnk0->m_vUnk20 = vHit;
