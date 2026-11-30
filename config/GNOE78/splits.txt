@@ -1075,10 +1075,12 @@ game/Unk7F0F25A8.cpp:
 	.ctors      start:0x7F314BBC end:0x7F314BC0
 	.dtors      start:0x7F3154A0 end:0x7F3154A4
 
-game/Unk7F0F5D60.cpp:
+game/AWalkerBehaviour.cpp:
 	.vmtext     start:0x7F0F5D60 end:0x7F0F69C8
 	.ctors      start:0x7F314BC0 end:0x7F314BC4
 	.dtors      start:0x7F3154A4 end:0x7F3154A8
+	.rodata     start:0x8006B1C8 end:0x8006B4D8
+	.bss        start:0x801291D4 end:0x80129204
 
 game/AWalkerSchedule.cpp:
 	.vmtext     start:0x7F0F69C8 end:0x7F0F73B0

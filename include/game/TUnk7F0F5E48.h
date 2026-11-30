@@ -1,0 +1,22 @@
+#ifndef GAME_TUNK7F0F5E48_H
+#define GAME_TUNK7F0F5E48_H
+
+#include "game/ANTWorldEntity.h"
+#include "game/AAIBehaviour.h"
+
+// The walking boss entity as its behaviour sees it: an ANTWorldEntity with
+// the behaviour pointer at 0xB0 and the fields the behaviour reads at
+// 0x864, 0xA5C and 0xAB8. The class name is the address of the behaviour's
+// slot-14 override, which reads all four; the entity's own unit is still
+// the original's code.
+class TUnk7F0F5E48 : public ANTWorldEntity {
+public:
+    TUINT8 m_aUnkD0[0x864 - 0xD0];   // 0xD0..0x863
+    TINT m_iUnk864;                  // 0x864
+    TUINT8 m_aUnk868[0xA5C - 0x868]; // 0x868..0xA5B
+    TINT m_iUnkA5C;                  // 0xA5C: compared as an integer
+    TUINT8 m_aUnkA60[0xAB8 - 0xA60]; // 0xA60..0xAB7
+    TINT m_iUnkAB8;                  // 0xAB8: the task selector
+};
+
+#endif

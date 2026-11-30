@@ -11,6 +11,7 @@
 #include "toshi/TVector4.h"
 #include "toshi/TMatrix44.h"
 
+class AAIBehaviour;
 class AIceCube;
 class AAIMoveProbe;
 class AAISteer;
@@ -222,7 +223,7 @@ public:
     AAIMoveProbe *m_pMoveProbe;    // 0xA4
     AAINavigator *m_pUnkA8;        // 0xA8: AWalkerSchedule calls its Unk7F1BD1FC
     AAISteer *m_pUnkAC;            // 0xAC: steering component
-    TUINT8 m_aUnkB0[4];            // 0xB0..0xB3
+    AAIBehaviour *m_pUnkB0;        // 0xB0: the AI behaviour that owns this entity
     // APropDoorTrigger's slot 43 copies this pooled string and compares it
     // with the door's "PermanentTrigger" property.
     TPString8 m_strUnkB4;          // 0xB4

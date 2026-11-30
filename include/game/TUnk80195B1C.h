@@ -10,7 +10,7 @@
 // float at +0xE4.
 struct TUnk80195B1CObject {
     TFLOAT m_fUnk00;       // 0x00: AWalkerShockwave subtracts this from its radius
-    TUINT8 m_aUnk04[0x4];  // 0x04..0x07
+    TFLOAT m_fUnk04;       // 0x04: AWalkerBehaviour's slots 25/29 read this
     // AActor's c_r_hand breakpoint scales its direction by this float.
     TFLOAT m_fUnk8;        // 0x08
     // AFleabotBossBehaviour's slot 14 scales its search radius with this.
@@ -47,6 +47,44 @@ struct TUnk80195B1CObject {
     TFLOAT m_fUnk128;      // 0x128: ACalamitousSchedule's time limit
 };
 
+// The object at +0xC of TUnk80195B1C. This is distinct from the object at
+// +0x4/+0x8/+0x10: fn_7F0F5E48 loads its first word with `lwz` and compares
+// it with a pointer, so that word is an integer here. The rest of the fields
+// are the ones the other units read through this pointer, at their offsets.
+struct TUnk7F0F5E48Object {
+    TINT m_iUnk00;        // 0x00
+    TFLOAT m_fUnk04;      // 0x04
+    TFLOAT m_fUnk8;       // 0x08
+    TFLOAT m_fUnkC;       // 0x0C
+    TUINT8 m_aUnk10[0x8]; // 0x10..0x17
+    TFLOAT m_fUnk18;      // 0x18
+    TFLOAT m_fUnk1C;      // 0x1C
+    TUINT8 m_aUnk20[0x18]; // 0x20..0x37
+    TFLOAT m_fUnk38;      // 0x38
+    TUINT8 m_aUnk3C[0x8];  // 0x3C..0x43
+    TFLOAT m_fUnk44;      // 0x44
+    TFLOAT m_fUnk48;      // 0x48
+    TFLOAT m_fUnk4C;      // 0x4C
+    TFLOAT m_fUnk50;      // 0x50
+    TUINT8 m_aUnk54[0x10]; // 0x54..0x63
+    TFLOAT m_fUnk64;      // 0x64
+    TFLOAT m_fUnk68;      // 0x68
+    TFLOAT m_fUnk6C;      // 0x6C
+    TUINT8 m_aUnk70[0xC];  // 0x70..0x7B
+    TINT m_iUnk7C;        // 0x7C
+    TUINT8 m_aUnk80[0x54]; // 0x80..0xD3
+    TFLOAT m_fUnkD4;      // 0xD4
+    TFLOAT m_fUnkD8;      // 0xD8
+    TFLOAT m_fUnkDC;      // 0xDC
+    TUINT8 m_aUnkE0[0x4]; // 0xE0..0xE3
+    TFLOAT m_fUnkE4;      // 0xE4
+    TUINT8 m_aUnkE8[0x10]; // 0xE8..0xF7
+    TFLOAT m_fUnkF8;      // 0xF8
+    TUINT8 m_aUnkFC[0x28]; // 0xFC..0x123
+    TFLOAT m_fUnk124;     // 0x124
+    TFLOAT m_fUnk128;     // 0x128
+};
+
 struct TUnk80195B1C {
     static TUnk80195B1C *ms_pUnk80195B1C __asm__("lbl_80195B1C");
 
@@ -58,7 +96,7 @@ struct TUnk80195B1C {
     TUnk80195B1CObject *m_pUnk4; // 0x04
     // AFleabotBossBehaviour's slot 14 reads this object's float at +0xC.
     TUnk80195B1CObject *m_pUnk8; // 0x08
-    TUnk80195B1CObject *m_pUnkC; // 0x0C
+    TUnk7F0F5E48Object *m_pUnkC; // 0x0C
     TUnk80195B1CObject *m_pUnk10; // 0x10: the aiming values read by the pulse grenade
 };
 

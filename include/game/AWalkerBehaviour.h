@@ -1,14 +1,39 @@
 #ifndef GAME_AWALKERBEHAVIOUR_H
 #define GAME_AWALKERBEHAVIOUR_H
 
-#include "game/AAIBehaviour.h"
+#include "game/AEnemyBehaviour.h"
 
-// Placeholder for the walking enemy's behaviour, whose constructor is
-// fn_7F0F5DD0. Only the field AWalkerSchedule's slot 16 writes is here.
-class AWalkerBehaviour : public AAIBehaviour {
+// The walking boss's behaviour (0x130 bytes, parent AEnemyBehaviour). Its
+// unit is src/game/AWalkerBehaviour.cpp. AAIBehaviour's slot 24 reports the
+// state checked here, and slot 15 of the entity (AEnemy::Unk7F084608) says
+// whether the behaviour may pick a new schedule. New virtual slots 67 and
+// 68 count nearby ghost guards and ask the navigator to move away.
+class AWalkerBehaviour : public AEnemyBehaviour {
+    TDECLARE_CLASS();
+
 public:
-    TUINT8 m_aUnkE0[0x124 - 0xE0]; // 0xE0..0x123
-    TFLOAT m_fUnk124; // 0x124: set to 4.0f on task 0x82
+    AWalkerBehaviour();
+
+    virtual void Unk9(TFLOAT a_fDeltaTime); // slot 9
+    virtual void Unk7F1B7760(); // slot 14: choose a schedule
+    virtual TVector4 Unk7F1B7858(TFLOAT a_fDeltaTime); // slot 19
+    virtual TBOOL Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2); // slot 25
+    virtual TFLOAT Unk7F1B9C14(); // slot 29
+    virtual TINT Unk67(); // slot 67: number of ghost guards nearby
+    virtual void Unk68(TFLOAT a_fMin, TFLOAT a_fMax); // slot 68: move away
+
+    TBOOL Unk7F0F6200(); // true when the target is within the facing angle
+
+    // An inline member the original linker removed: its "" is the four
+    // zero bytes after "bad_alloc" in this unit's .rodata.
+    const TCHAR *UnkStripped() TSTRIPPED;
+
+    TUINT8 m_aUnk120[0x4]; // 0x120..0x123
+    TFLOAT m_fUnk124; // 0x124: -1 at first, then a countdown
+    TINT m_iUnk128;   // 0x128: set for the chosen schedule
+    TUINT8 m_aUnk12C[0x4]; // 0x12C..0x12F
 };
+
+inline const TCHAR *AWalkerBehaviour::UnkStripped() { return ""; }
 
 #endif
