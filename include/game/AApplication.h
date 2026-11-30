@@ -8,6 +8,8 @@
 #include "toshi/TSingleton.h"
 #include "game/ARandom.h"
 #include "game/TUnk7F05EF50.h"
+#include "toshi/T2DList.h"
+#include "toshi/TTRB.h"
 
 class AApplication;
 class AGameState;
@@ -178,14 +180,46 @@ public:
     TINT m_unk20[(0x34 - 0x20) / 4];
     virtual ~TUnk7F039648();
 };
+class AAnimatableObject;
+class TUnk7F021D50;
+
+// The 0x10-byte model entries in the "Main" TRB symbol.
+class TFile;
+
 class TUnk7F02132C { // 0x20 bytes, at AApplication+0x50
 public:
-    TUnk7F02132C() __asm__("fn_7F02132C");
+    struct Entry {
+        const TCHAR *m_szModel;    // 0x0
+        const TCHAR *m_szAnimation; // 0x4
+        TFLOAT m_fTime;            // 0x8
+        TINT m_iSound;             // 0xC
+    };
+    struct Data {
+        TINT m_iCount;             // 0x0
+        Entry m_aEntries[1];       // 0x4, stride 0x10
+    };
+    static TUnk7F02132C *ms_pSingleton __asm__("lbl_80195678");
+    TUnk7F02132C();
     ~TUnk7F02132C();                  // fn_7F021360
-    TBOOL Init(const TCHAR *a_szFile) __asm__("fn_7F0213B4"); // fn_7F0213B4
-    void Shutdown() __asm__("fn_7F021430");                  // fn_7F021430
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F021A80"); // fn_7F021A80
-    TINT m_unk00[0x20 / 4];
+    TBOOL Init(const TCHAR *a_szFile); // fn_7F0213B4
+    void Shutdown();                  // fn_7F021430
+    void Update(TFLOAT a_fDeltaTime); // fn_7F021A80
+
+    void Unk7F021478();
+    AAnimatableObject *Unk7F02149C(void *a_pFound, TINT a_iUnk1, TINT a_iUnk2);
+    AAnimatableObject *Unk7F021524(const TCHAR *a_szName, TINT a_iUnk1, TINT a_iUnk2);
+    void Unk7F0215AC(AAnimatableObject *a_pObject);
+    void Unk7F0218E8(void *a_pObject);
+    void *Unk7F021938(const TPString8 *a_pName);
+    void Unk7F0219C4(TFile *a_pFile, const TCHAR *a_szName);
+    void Unk7F021A2C();
+
+    TINT m_iUnk00;                          // 0x0, never read or written
+    T2DList<AAnimatableObject> m_oList04; // 0x4: the object's node is at +4
+    T2DList<TUnk7F021D50> m_oList0C;      // 0xC
+    TINT m_iUnk14;            // 0x14, set from AApplication::SetUnk78
+    TTRB *m_pTrb18;           // 0x18
+    Data *m_pMain1C; // 0x1C, the TRB symbol "Main"
 };
 class TUnk7F0274D8 { // 0x70 bytes, at AApplication+0x60; vtable at 0x6C
 public:

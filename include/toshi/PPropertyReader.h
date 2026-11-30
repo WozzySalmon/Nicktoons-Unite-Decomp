@@ -177,6 +177,12 @@ public:
     void AddProperty(const TPString8 &a_rcName, const PPropertyValue &a_rcValue)
         __asm__("fn_7F285A44");
 
+    // Reads a property block out of a TTRB symbol (OpenBarnyard's
+    // PPropertyBlock's loader is not in this build).
+    static TBOOL Unk7F2854F0(void *a_pSymbol, PProperties &a_rOut) __asm__("fn_7F2854F0");
+    // Finds the named child of a property block, in its own pool.
+    PProperties *Unk7F2862CC(const TPString8 &a_rcName) __asm__("fn_7F2862CC");
+
     // OpenBarnyard's GetProperty, by name and by property name. The first
     // builds a PPropertyName and calls the second.
     const PPropertyValue *GetProperty(const TPString8 &a_rcName) const __asm__("fn_7F2858A4");
@@ -193,8 +199,14 @@ public:
 
 class PPropertyReader {
 public:
+    PPropertyReader() __asm__("fn_7F2871A0");
+    // The original's destroying destructor, called with flag 2 here.
+    void Unk7F287240(TINT a_iFlag) __asm__("fn_7F287240");
+
     // Reads the properties of a block.
     PProperties *LoadPropertyBlock() __asm__("fn_7F288658");
+    // Loads the named block into a_rOut from this reader.
+    TBOOL Unk7F287CBC(const TString8 &a_rcName, PProperties &a_rOut, PProperties *a_pParent, TINT a_iUnk) __asm__("fn_7F287CBC");
     // OpenBarnyard's (fn_7F28A350), with a TString8 message.
     void Warning(const TString8 &a_rcMessage) __asm__("fn_7F28A350");
     // OpenBarnyard's, with the offending token first (fn_7F28A484).

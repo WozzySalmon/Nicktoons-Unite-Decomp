@@ -2,6 +2,7 @@
 #define GAME_ATIMMYWEAPON_H
 
 #include "game/AWeapon.h"
+#include "game/AApplication.h"
 #include "toshi/T2Allocator.h"
 #include "toshi/TRef.h"
 #include "toshi/TRefCounted.h"
@@ -11,22 +12,13 @@
 class TPString8;
 class PProperties;
 class TSkeleton;
-class AAnimatableObject;
+class AAnimationBreakpoint;
+class AAnimationBreakpointSound;
 
-// The object whose pointer is lbl_80195678 (as in AApplication.h, named
-// after its singleton pointer). The four functions are the string-table
-// calls made by the powerup helpers; their argument types are the ones
-// their code reads.
-class TUnk80195678 {
-public:
-    static TUnk80195678 *ms_pSingleton __asm__("lbl_80195678");
-
-    void *Unk7F021938(TPString8 *a_pString) __asm__("fn_7F021938");
-    AAnimatableObject *Unk7F021524(const TCHAR *a_szName, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F021524");
-    AAnimatableObject *Unk7F02149C(void *a_pFound, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F02149C");
-    void Unk7F0218E8(void *a_pObj) __asm__("fn_7F0218E8");
-
-};
+// AApplication's animation-breakpoint database, whose singleton pointer is
+// lbl_80195678. The four methods below are the string-table calls made by
+// the powerup helpers.
+typedef TUnk7F02132C TUnk80195678;
 
 // The counted object at the powerup data's 0x28: its TObject base is at 4
 // (the count comes first), so Delete is reached through the second base.
@@ -85,12 +77,23 @@ public:
     void Unk7F0246C8(TFLOAT a_fUnk) __asm__("fn_7F0246C8");
     void Unk7F02312C() __asm__("fn_7F02312C");
     TBOOL Unk7F02338C(const PProperties *a_pProperties, TSkeleton *a_pSkeleton) __asm__("fn_7F02338C");
+    // Adds the breakpoint to this named animation.
+    void Unk7F0235F4(AAnimationBreakpoint *a_pBreakpoint, TString8 *a_pName) __asm__("fn_7F0235F4");
 
     TPString8 m_oName;               // 0x0
     TPString8 m_oExportedName;       // 0x4
     TINT16 m_iUnk8;                  // 0x8
     TINT m_iUnkC;                    // 0xC
-    TINT m_aUnk10[(0x44 - 0x10) / 4];
+    TINT m_aUnk10[(0x30 - 0x10) / 4];
+    // The named animations' breakpoint vector (count at +8, data at +0x10).
+    struct BreakpointList {
+        TINT m_aUnk00[2];
+        TINT m_iCount;
+        TINT m_aUnk0C;
+        AAnimationBreakpointSound **m_ppBreakpoints;
+    };
+    BreakpointList m_oBreakpoints; // 0x30
+
     TINT m_iUnk44;                   // 0x44
 };
 

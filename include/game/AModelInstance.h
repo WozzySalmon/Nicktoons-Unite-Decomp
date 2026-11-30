@@ -78,6 +78,8 @@ public:
     // fn_7F05BBAC reads the named-animation chain through this object's
     // +4, +8 and +C pointers.
     TUnk7F05BBAC *Unk7F05BBAC() __asm__("fn_7F05BBAC");
+    // The model's name (Toshi's name for the object at model+0x20).
+    TString8 *Unk7F05BBD0() __asm__("fn_7F05BBD0");
     // Registers a callback and its argument on the model.
     void Unk7F05D948(void (*a_pCallback)(void *), void *a_pArg) __asm__("fn_7F05D948");
     // fn_7F05D9BC(a_iState, a_fTime) writes four fields at 0xA8..0xB4.
@@ -97,9 +99,6 @@ public:
     // Sets the model's transform from a_rcTransform (r3 is the model, r4
     // the matrix, which is only read).
     void Unk7F05BBDC(const TMatrix44 &a_rcTransform) __asm__("fn_7F05BBDC");
-    // The name at +0x18 of the object reached through this model's +0x18
-    // (APropDoor's slot 34 compares it with "dp_l2_garagedoor").
-    TString8 *Unk7F05BBD0() __asm__("fn_7F05BBD0");
     // Returns fn_7F05C16C()'s result; on -1 it calls fn_7F2A247C with a_rName.
     TINT Unk7F05C1C0(const TString8 &a_rName) __asm__("fn_7F05C1C0");
     // Writes the transform of a bone into a_rMatrix (the bone index comes

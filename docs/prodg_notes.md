@@ -8460,3 +8460,77 @@ Things worth keeping for the next pass:
   `.rodata` and the `TClass` before the string in `.bss`, as the original
   does. The constructor's null store in a `TRef` must precede reading the
   animation set's ref pointer to match the destructor's instruction order.
+- `game/AAnimationBreakpoint.cpp` (was `game/Unk7F02132C.cpp`) has its real
+  source but stays NonMatching: 36/50 functions verify; twelve still differ
+  (`fn_7F02132C`, `fn_7F0215AC`, `fn_7F021C84`, `fn_7F021D50`,
+  `fn_7F021D94`, `fn_7F021E68`, `fn_7F022520`, `fn_7F0227B8`,
+  `fn_7F022838`, `fn_7F0228EC`, `fn_7F022900`, `fn_7F0229A8`) and the two
+  `_GLOBAL_.I/.D.lbl_80195678` pairs are UNVERIFIED because their original
+  names are local. The linked build still uses the original bytes for this
+  unit and prints both OKs; `check_link.py` reports zero missing names.
+- The unit holds two classes. `TUnk7F02132C` is AApplication's 0x20-byte
+  animation-breakpoint database: a 4-byte singleton pointer at 0
+  (`lbl_80195678`, stored by the small `CSingletonPtr` base), two `T2DList`
+  roots at 4 and 0xC, a language/flag word at 0x14 and a TTRB with its
+  "Main" symbol at 0x18/0x1C. The full declaration now lives in
+  `include/game/AApplication.h`, where the shorter one used to be;
+  `ATimmyWeapon.h`'s `TUnk80195678` became a typedef to it. The two lists
+  are real `T2DList<AAnimatableObject>` and `T2DList<TUnk7F021D50>` members;
+  their original out-of-line helpers are explicit specializations of
+  `T2DList<T>::IsEmpty/PopFront/DeleteAll/PushBack/Begin/End/PopBack`, so
+  they no longer sit on the manager. `TUnk7F021D50::m_aUnk10` is a real
+  `TRef<ANamedAnimationSet>[4]`. The vector at its +0xC is a real
+  `TUnk7F021D50Sets` container whose `Unk7F0228EC`/`Unk7F022900`/
+  `Unk7F0229A8` are members; the overlay class and count-pointer helpers
+  are gone. Main's invented-looking top-level data types were moved inside
+  `TUnk7F02132C` as `Entry` and `Data`.
+  With main's
+  real `PProperties` layout, the property iterator state is
+  `m_llProperties.Begin()` (the word at +0xC), not an opaque byte array.
+  The animatable
+  object's list node is a real `T2DList<AAnimatableObject>::Node` base at 0x4
+  (added to main's `AAnimatableObject.h`, which was kept after the rebase),
+  so the helper functions use `static_cast` through that base instead of
+  byte arithmetic. The proof is in the original constructor fn_7F0204E8:
+  `7F02050C stw r9, 0x4(r30)` with `r9 = this+4` stores `next`, and
+  `7F020514 stw r9, 0x4(r9)` stores `prev = this+4` at `this+8` — the two
+  self-links of an empty list root at +4/+8. The TRB "Main" symbol and its entries, the breakpoint
+  vector in `TUnk7F022F6C`, and the model-manager result are typed members
+  too. The four counted animation-set references are reached through
+  `TRef<ANamedAnimationSet>` assignments; no reference count is touched by
+  hand. All functions
+  this unit defines are declared without `__asm__` labels and renamed in
+  `link.json`; only the constructor, Init, Shutdown and Update keep their
+  address labels, because AApplication.cpp's local singleton class calls
+  those four by name.
+- `Init` loads `data/animBPs.trb`; `Unk7F0215AC` walks its 0x10-byte model
+  entries, compares the model name from `fn_7F05BBD0`, looks up the named
+  animation set and attaches an `AAnimationBreakpointSound` for entries
+  that are not there yet. Its list/vector helpers are the original's
+  out-of-line `T2DList` and `TRef` copies, so they must be kept as separate
+  named functions instead of inlined templates.
+- `TUnk7F021D50` (0x24 bytes) is one named model in the database: a list
+  node, its pooled name, a count plus four counted references to
+  `ANamedAnimationSet` at 0xC/0x10, and a model-manager result at 0x20.
+  `Unk7F021E68` loads and recurses through the model's TRB: the symbol
+  looked up at 0x8004799C is "Main" (not the "%s" that follows it),
+  "Include" selects the nested file and "NamedAnimationSet" selects the
+  property blocks passed to `Unk7F022520`. `AAnimationBreakpoint` is
+  OpenBarnyard's base class; its `CreateBreakpoint` (the
+  `AAnimationBreakpoint%s` name and `TClass::Find`), `Create` and `SetTime`
+  all verify.
+- The "bad_alloc" block of this source file is at 0x800479C8-0x80047A58 and
+  holds, in function order, a 0.0f for the breakpoint constructor, the
+  `AAnimationBreakpoint%s` string, three -1.0f constants, the six-slot
+  vtable and the class name. The strings at 0x800478E0-0x800479C4
+  ("Main", "%s", "%s%s.ini", "%s%s", "%s.trb") belong to the earlier source
+  file (game/Unk7F0204C4.cpp); the loader here spells them as literals.
+  The `.sdata` range in `link.json` is deliberately 0x8019567C-0x80195680,
+  a neighbouring unowned word: the singleton pointer itself stays under
+  `lbl_80195678` because AApplication.cpp and APropBall.cpp bind to it.
+- `check_link.py` needs the renames in `link.json` for every function and
+  for `lbl_80047A00` (`_vt.20AAnimationBreakpoint`), plus the two
+  `_GLOBAL_.I/.D` names taken from the file's first static datum. ProDG
+  ignores an `__asm__` label on a template static-data definition
+  (`TSingleton<T>::ms_pSingleton` was tried), which is why the singleton
+  base is a non-template class.
