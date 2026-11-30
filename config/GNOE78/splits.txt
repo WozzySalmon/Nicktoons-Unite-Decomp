@@ -1690,6 +1690,8 @@ game/Unk7F1522BC.cpp:
 	.vmtext     start:0x7F1522BC end:0x7F153978
 	.ctors      start:0x7F314D34 end:0x7F314D38
 	.dtors      start:0x7F315618 end:0x7F31561C
+	.rodata     start:0x80082050 end:0x800823F8
+	.bss        start:0x8012AD80 end:0x8012ADB0
 
 game/APropTrigger.cpp:
 	.vmtext     start:0x7F153978 end:0x7F1541D4
