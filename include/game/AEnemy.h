@@ -32,6 +32,8 @@ class AEnemy : public TStubBaseNode10, public ANTCharEntity, public TUnk7F13ED24
     TDECLARE_CLASS();
 
 public:
+    void Unk7F0BE428() __asm__("fn_7F0BE428");
+    TBOOL Unk7F0BFD58(TVector4 *a_pOut) __asm__("fn_7F0BFD58");
     AEnemy(const TPString8 &a_rName) __asm__("fn_7F0BC9DC");
     virtual ~AEnemy(); // slot 1
 
@@ -118,7 +120,7 @@ public:
     TUINT8 m_aUnk304[0xB0];          // 0x304..0x3B3
     class TUnk7F1E5D34 *m_pUnk3B4;  // 0x3B4: Jack's hand effect
     TUINT8 m_aUnk3B8[0x4];          // 0x3B8..0x3BB
-    TINT m_iUnk3BC;                 // 0x3BC
+    TINT m_iUnk3BC;                 // 0x3BC: cleared by Unk7F0C70A8
     TUINT8 m_aUnk3C0[0x4];          // 0x3C0..0x3C3
     TINT m_iUnk3C4;          // 0x3C4: bit 2 is set by ADeathZone's slot 11
     TUINT8 m_aUnk3C8[0x8];         // 0x3C8..0x3CF

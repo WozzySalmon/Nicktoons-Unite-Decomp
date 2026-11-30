@@ -815,10 +815,12 @@ game/Unk7F0C3DA8.cpp:
 	.ctors      start:0x7F314B0C end:0x7F314B10
 	.dtors      start:0x7F3153F0 end:0x7F3153F4
 
-game/Unk7F0C5534.cpp:
+game/AEnemySchedule.cpp:
 	.vmtext     start:0x7F0C5534 end:0x7F0C7748
 	.ctors      start:0x7F314B10 end:0x7F314B14
 	.dtors      start:0x7F3153F4 end:0x7F3153F8
+	.rodata     start:0x8005DF88 end:0x8005E2F0
+	.bss        start:0x80127DFC end:0x80127EDC
 
 game/Unk7F0C7748.cpp:
 	.vmtext     start:0x7F0C7748 end:0x7F0C877C

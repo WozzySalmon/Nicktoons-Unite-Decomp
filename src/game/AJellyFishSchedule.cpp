@@ -68,7 +68,7 @@ void AJellyFishSchedule::DeinitialiseClass() {}
 void AJellyFishSchedule::Unk8()
 {
     m_pUnk20 = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAIBehaviour>();
-    ((TINT *)m_aUnk1C)[0] = 0;
+    m_iUnk1C = 0;
 }
 
 void *AJellyFishSchedule::Unk7F1C1D6C(TINT a_iUnk)

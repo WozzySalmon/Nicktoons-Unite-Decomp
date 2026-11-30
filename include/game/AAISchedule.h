@@ -48,7 +48,7 @@ public:
     void Unk7F1C17FC(TINT a_eSchedule, const TINT *a_pSchedules, TINT a_iNumSchedules) __asm__("fn_7F1C17FC");
 
     TUnk7F1C2810 *m_pUnk18; // 0x18: the schedule manager (fn_7F1C2810)
-    TUINT8 m_aUnk1C[4];     // 0x1C
+    TINT m_iUnk1C;          // 0x1C
     class AAIBehaviour *m_pUnk20; // 0x20: the behaviour that runs this schedule
     void *m_pUnk24;         // 0x24: the navigator used by ASanyEscortSchedule
     TUINT8 m_aUnk28[0x18];  // 0x28..0x3F

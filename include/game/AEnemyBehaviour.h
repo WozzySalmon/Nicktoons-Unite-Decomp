@@ -15,6 +15,9 @@ class AEnemyBehaviour : public AAIBehaviour {
 public:
     static TClass ms_oClass;
 
+    TFLOAT Unk7F0C186C() __asm__("fn_7F0C186C");
+    TBOOL Unk7F0C2D58(TINT a_iUnk0, TINT a_iUnk1, TFLOAT a_fUnk) __asm__("fn_7F0C2D58");
+
     AEnemyBehaviour() __asm__("fn_7F0C0C04");
     virtual ~AEnemyBehaviour() {}
 
