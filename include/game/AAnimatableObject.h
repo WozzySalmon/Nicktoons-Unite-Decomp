@@ -28,6 +28,9 @@ public:
     TUnk7F02496C *PlayAnimation(const TPString8 &a_rcName) __asm__("fn_7F020D04");
     // Sets the animation's mode/visibility; APickupLife passes 0 and 1.
     TBOOL Unk7F020E64(const TPString8 &a_rcName) __asm__("fn_7F020E64");
+    // Applies a speed/weight to the named animation (fn_7F021050 reads the
+    // string pointer in r4 and the float in f1).
+    void Unk7F021050(const TPString8 &a_rcName, TFLOAT a_fUnk) __asm__("fn_7F021050");
     TBOOL Unk7F020ECC(const TPString8 &a_rcName) __asm__("fn_7F020ECC");
     // Tests the visibility/flag named by a_rcName (slot 11 reads it).
     TBOOL Unk7F020C54(const TPString8 &a_rcName) const __asm__("fn_7F020C54");

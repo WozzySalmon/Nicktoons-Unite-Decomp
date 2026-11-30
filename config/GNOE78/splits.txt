@@ -1732,10 +1732,12 @@ game/APropSwitchSlam.cpp:
 	.rodata     start:0x80084E20 end:0x80085188
 	.bss        start:0x8012B02C end:0x8012B05C
 
-game/Unk7F158850.cpp:
+game/APropSwitchSlamRepeating.cpp:
 	.vmtext     start:0x7F158850 end:0x7F158FB0
 	.ctors      start:0x7F314D70 end:0x7F314D74
 	.dtors      start:0x7F315654 end:0x7F315658
+	.rodata     start:0x80085188 end:0x80085508
+	.bss        start:0x8012B05C end:0x8012B08C
 
 game/APropSwitchTarget.cpp:
 	.vmtext     start:0x7F158FB0 end:0x7F1595C8

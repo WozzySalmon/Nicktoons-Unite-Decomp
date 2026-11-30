@@ -8038,3 +8038,31 @@ Things worth keeping for the next pass:
 - Slot 14 only verified once the bit test was written through a named `TINT iMask` and a `TBOOL`: that keeps `li r8,1; li r9,1; lwz r11,0x124; slw r9,r9,r0; and. r0,r11,r9` in the original order. `Unk7F11B004` needed the same named mask and a `TBOOL bUsed` that is compared with `TFALSE`, plus `for (i = 0, iUnused = 0; ...)` to get the two initial `li`s in the original order.
 - The virtual call at behaviour-vtable offset 0x120 is slot 36 (`Unk7F1B8028`), not slot 11: `vtdecl` lists the shared slots with 1-based numbers, but the vtable entries are 8-byte (adjustor, function) pairs, so 0x120/8 is index 36.
 - `.rodata` is the same layout as AJackFentonBehaviour's: `bad_alloc`, TRenderName.h's "[ERROR] %s is to long...", slot 14's -1.0f/0.0f, the two format strings, 1.0f and the unused -1.0f (from a `TSTRIPPED` stand-in), then the vtable and class name. `include/game/TUnk80195958.h` gained `m_fUnk9C` (slot 35 stores 1.0f there), `include/game/ANTCharEntity.h` gained `m_iUnk294`, and `include/game/TUnk7F11BAB0.h` gained the attack index, shield counters and 0x858 float read by this unit.
+- `game/APropSwitchSlamRepeating.cpp` (was `game/Unk7F158850.cpp`) is linked
+  as NonMatching: 11 of 15 functions VERIFIED, the two `_GLOBAL_` wrappers
+  UNVERIFIED as expected, and two functions differ. It is the repeating slam
+  switch: a hit with keys 0x28..0x2B starts the named "slambutton" animation and
+  sets state 0x194 to 1 or 2; slot 11 replays it with weight 0.0f while no
+  player entity is within 1.0 of the switch. The player test searches through
+  `TUnk801959A0::Unk7F075B94` and checks `GetClass()->IsA(APlayerEntity)`.
+- `Unk7F084654` (113 instructions) and the player test `Unk7F158D78`
+  (79 against 80) differ only in GCC's register allocation and scheduling:
+  the original's `Unk7F084654` keeps `m_pAnimD0`, the new animation, the
+  reference local and the vector in r9/r27/r28/r25 with a 0x48-byte frame;
+  this compilation keeps one fewer saved register and a 0x40-byte frame.
+  The player test assigns the constant pointer, the position pointer and the
+  byte offset to r29/r31/r31 in the original and r26/r29/r31 here, and its
+  vector subtraction loads the four components in a different order (the
+  logic and call targets are the same).
+- The destructor matches once the `TRef<ANamedAnimationSet>` local is default
+  constructed, assigned, destroyed in its own inner block (so its release is
+  before `delete m_pUnk190`) and the assignment form is used; the sibling
+  `APropSwitchSlam` unit keeps the same TRef pattern but its destructor still
+  differs.
+- `include/game/AAnimatableObject.h`: added `Unk7F021050(const TPString8 &,
+  TFLOAT) __asm__("fn_7F021050")`; the update calls it with the pooled
+  "slambutton" string and 0.0f (the two floats after the string in .rodata
+  are 0.0f at 0x800851E0 and 1.0f at 0x800851E4, not a large negative number).
+- `.rodata` 0x80085188-0x80085508 and `.bss` 0x8012B05C-0x8012B08C were linked;
+  the three vtables were renamed from `lbl_` names in `symbols.txt` and all
+  other bytes and relocations match the original.
