@@ -11,10 +11,10 @@
 #include "game/TUnk7F1C27E4.h"
 #include "game/TUnk7F0EDF34.h"
 #include "game/APhaseSoldierBehaviour.h"
+#include "game/TUnk80195B64.h"
 #include "toshi/TVector4.h"
 
 // Globals built by other units.
-extern void *lbl_80195B64;
 extern TUnk7F1C27E4Table<4> g_oUnk80129028;
 
 // The task tables, in the original's .rodata order. These are definitions:
@@ -123,7 +123,7 @@ void APhaseSoldierSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     case 0x68: {
         APhaseSoldierBehaviour *pUnk = Unk7F0EDF34();
-        if (pUnk->Unk7F0EDBB4() == 0 && Unk7F0EDF34()->m_iUnk130 <= *(TINT *)*(void **)((char *)lbl_80195B64 + 4)) {
+        if (pUnk->Unk7F0EDBB4() == 0 && Unk7F0EDF34()->m_iUnk130 <= g_pUnk80195B64->m_pUnk4->m_iUnk0) {
             Unk7F1C0B78(0x68, 0);
             return;
         }
