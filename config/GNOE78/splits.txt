@@ -1098,10 +1098,12 @@ game/AVladSchedule.cpp:
 	.rodata     start:0x8006A748 end:0x8006A9C0
 	.bss        start:0x80129100 end:0x801291A4
 
-game/Unk7F0F25A8.cpp:
+game/AWalker.cpp:
 	.vmtext     start:0x7F0F25A8 end:0x7F0F5D60
 	.ctors      start:0x7F314BBC end:0x7F314BC0
 	.dtors      start:0x7F3154A0 end:0x7F3154A4
+	.rodata     start:0x8006A9C0 end:0x8006B1C8
+	.bss        start:0x801291A4 end:0x801291D4
 
 game/AWalkerBehaviour.cpp:
 	.vmtext     start:0x7F0F5D60 end:0x7F0F69C8

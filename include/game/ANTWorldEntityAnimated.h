@@ -48,7 +48,7 @@ public:
     virtual void Unk7F085164(TVector4 *a_pOut) __asm__("fn_7F085164"); // slot 73: AEnemyBoss passes a direction vector
     virtual void Unk7F0860B8() __asm__("fn_7F0860B8"); // slot 74
     virtual void Unk7F086A10() __asm__("fn_7F086A10"); // slot 75
-    virtual void Unk7F085EEC() __asm__("fn_7F085EEC"); // slot 76
+    virtual TBOOL Unk7F085EEC(void *a_pUnk) __asm__("fn_7F085EEC"); // slot 76
     virtual void Unk7F086BE8() __asm__("fn_7F086BE8"); // slot 77
     virtual void Unk7F086538() __asm__("fn_7F086538"); // slot 78
     virtual void Unk7F0867E8() __asm__("fn_7F0867E8"); // slot 79

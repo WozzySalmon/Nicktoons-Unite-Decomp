@@ -1,0 +1,89 @@
+#ifndef GAME_AWALKER_H
+#define GAME_AWALKER_H
+
+#include "game/AEnemyBoss.h"
+#include "game/AWalkerBehaviour.h"
+#include "game/AWalkerShield.h"
+#include "game/AWalkerShockwave.h"
+#include "game/TUnk7F1DB3D8.h"
+#include "game/TUnk7F1EA950.h"
+#include "game/TUnk7F1E37D8.h"
+#include "toshi/TVector4.h"
+
+class AAnimationBreakpointFrame;
+class TUnk7F0F5A7C;
+
+// The walking boss (0xB20 bytes, align 16, TClass parent AEnemyBoss). It
+// owns two shockwaves, a shield, a movement helper, an attack state block
+// and a camera/search effect. Its main vtable is lbl_8006ABF0, the
+// TUnk7F13ED24 base's lbl_8006ABD0 and its TObject vtable lbl_8006B198.
+// The code is in src/game/AWalker.cpp (was game/Unk7F0F25A8.cpp).
+class AWalker : public AEnemyBoss {
+    TDECLARE_CLASS();
+
+public:
+    AWalker();
+    virtual ~AWalker(); // slot 1
+
+    // Virtual slots, named after AEnemyBoss's / ANTWorldEntity's slot.
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F083414(void *a_pUnk, TINT a_iCount); // slot 20
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut); // slot 33
+    virtual void Unk7F084690(); // slot 46
+    virtual void Unk7F084708(); // slot 55
+    virtual TBOOL Unk7F085EEC(void *a_pUnk); // slot 76
+    virtual void Unk7F07DD00(); // slot 98 (inline)
+    virtual void Unk7F07C2F0(TINT a_iState); // slot 133
+    virtual AWalkerBehaviour *Unk7F079730(); // slot 134
+    virtual void Unk7F0797A4(); // slot 136
+    virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
+    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
+    virtual TINT Unk145(); // slot 145 (inline)
+    virtual void Unk7F0BCCC0(); // slot 147
+    virtual void Unk7F0BE1E4(TINT a_iUnk, void *a_pUnk2, void *a_pUnk3); // slot 150
+    virtual void Unk7F0BFB04(); // slot 156
+
+    // Helpers, all before the unit's static initialiser.
+    void Unk7F0F363C(TINT a_iUnk1, TINT a_iUnk2);
+    void Unk7F0F3648(TFLOAT a_fDeltaTime);
+    void Unk7F0F370C(TINT a_iState);
+    void Unk7F0F3AF4();
+    void Unk7F0F4DA8();
+    void Unk7F0F53E4();
+    void Unk7F0F5684();
+
+    AWalkerShockwave m_aShockwaves[2];       // 0x410
+    TUnk7F1DB3D8 m_oUnk6F0;                  // 0x6F0
+    TUnk7F1EA950 m_oUnk780;                  // 0x780
+    AWalkerShield m_oShield890;              // 0x890
+    TINT m_iUnkA50;                          // 0xA50
+    TINT m_iUnkA54;                          // 0xA54
+    TINT m_iBoneA58;                         // 0xA58: "c_r_foot"
+    TINT m_iBoneA5C;                         // 0xA5C: "c_l_finger0"
+    TINT m_iBoneA60;                         // 0xA60: "c_r_finger0"
+    TINT m_iBoneA64;                         // 0xA64: "c_l_hand"
+    TINT m_iBoneA68;                         // 0xA68: "c_head"
+    TINT m_iUnkA6C;                          // 0xA6C
+    TINT m_iUnkA70;                          // 0xA70
+    TINT m_iUnkA74;                          // 0xA74: the current point index
+    TFLOAT m_fUnkA78;                        // 0xA78
+    TFLOAT m_fUnkA7C;                        // 0xA7C
+    TVector4 m_vUnkA80;                      // 0xA80
+    TINT m_iUnkA90;                          // 0xA90
+    ANTWorldEntity *m_pTargetA94;            // 0xA94
+    ANTWorldEntity *m_aTargetsA98[4];        // 0xA98: the ghost-point names
+    ANTWorldEntity *m_aPointsAA8[4];         // 0xAA8: the four points
+    TINT m_aFlagsAB8[4];                     // 0xAB8: one flag per point
+    TINT m_iStateAC8;                        // 0xAC8
+    TUINT8 m_aUnkACC[0x4];                   // 0xACC..0xACF
+    TUnk7F1E37D8 m_oUnkAD0;                  // 0xAD0: the effect block
+    TUINT8 m_aUnkB10[0x10];                  // 0xB10..0xB1F
+};
+
+// The original's inline virtual functions, emitted after its static
+// initialiser in this order.
+inline TINT AWalker::Unk145() { return 0x12; }
+inline void AWalker::Unk7F07DD00() { static_cast<ANTCharEntity *>(this)->Unk7F07E24C(); }
+
+#endif

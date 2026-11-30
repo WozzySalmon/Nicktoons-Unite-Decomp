@@ -55,7 +55,7 @@ struct TUnk80195B1CObject {
 // are the ones the other units read through this pointer, at their offsets.
 struct TUnk7F0F5E48Object {
     TINT m_iUnk00;        // 0x00
-    TFLOAT m_fUnk04;      // 0x04
+    TINT m_iUnk04;        // 0x04: read with lwz by AWalker
     TFLOAT m_fUnk8;       // 0x08
     TFLOAT m_fUnkC;       // 0x0C
     TUINT8 m_aUnk10[0x8]; // 0x10..0x17

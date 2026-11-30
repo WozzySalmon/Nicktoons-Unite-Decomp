@@ -78,7 +78,7 @@ public:
     virtual void Unk7F0BCCC0() __asm__("fn_7F0BCCC0"); // slot 147
     virtual TBOOL Unk7F0C0800() __asm__("fn_7F0C0800"); // slot 148: the phase soldier tests it
     virtual void Unk7F0C0818() __asm__("fn_7F0C0818"); // slot 149
-    virtual void Unk7F0BE1E4() __asm__("fn_7F0BE1E4"); // slot 150
+    virtual void Unk7F0BE1E4(TINT a_iUnk, void *a_pUnk2, void *a_pUnk3) __asm__("fn_7F0BE1E4"); // slot 150: fn_7F0BE1E4 reads r4 and r6
     virtual void Unk7F0BFDC4() __asm__("fn_7F0BFDC4"); // slot 151
     virtual void Unk7F0BE57C(TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F0BE57C"); // slot 152
     virtual void Unk7F0BFE78() __asm__("fn_7F0BFE78"); // slot 153
