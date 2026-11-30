@@ -129,11 +129,11 @@ void AProjectileCrockerSeekerMissile::Unk03(TFLOAT a_fDeltaTime)
             pHit->m_iUnk10 = 0;
         }
 
-        TINT iFound = TUnk801958E8::ms_pSingleton->Unk7F063540(
+        TUnk7F063540Hit *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
             oPrevious, oDirection, fDistance, aHits, (TINT)m_pUnk50->m_pUnk20,
             0, 0, -0x294, lbl_80198068);
-        if (iFound) {
-            TUnk7F063540Result *pResult = (TUnk7F063540Result *)iFound;
+        if (pRayHit) {
+            TUnk7F063540Result *pResult = (TUnk7F063540Result *)pRayHit;
             TObject &rObject = *pResult;
             if (!rObject.GetClass()->IsA(&ACalamitous::ms_oClass)) {
                 if (rObject.GetClass()->IsA(&APlayerEntity::ms_oClass)) {

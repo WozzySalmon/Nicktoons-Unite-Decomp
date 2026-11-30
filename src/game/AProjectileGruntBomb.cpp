@@ -202,10 +202,10 @@ void AProjectileGruntBomb::Unk03(TFLOAT a_fDeltaTime)
 
         // As in AProjectileCrockerSpawnGrunt and AProjectileWaterBomb, the
         // trace hands back a result pointer through a TINT handle.
-        TINT iResult = TUnk801958E8::ms_pSingleton->Unk7F063540(
+        TUnk7F063540Hit *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
             m_vUnk10, vDirection, fDistance, aHits, (TINT)m_pUnk40->m_pUnk20, 0, 0, iHitType,
             lbl_80198068);
-        TUnk7F063540Result *pResult = (TUnk7F063540Result *)iResult;
+        TUnk7F063540Result *pResult = (TUnk7F063540Result *)pRayHit;
         if (pResult != TNULL) {
             TVector4 vScaled;
             vScaled.Multiply(vDirection, fDistance);

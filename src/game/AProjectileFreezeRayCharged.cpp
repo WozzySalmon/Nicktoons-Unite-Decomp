@@ -195,11 +195,10 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
         aHits[i].m_iUnk10 = 0;
     }
 
-    TINT iHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+    TUnk7F063540Hit *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
         vStart, vDirection, fDistance, (void *)&oList, m_pUnk48->m_iUnk20,
         0, 0x28, 0xC1, lbl_80198068);
-    if (iHit != 0) {
-        TUnk7F063540Hit *pHit = (TUnk7F063540Hit *)iHit;
+    if (pHit != 0) {
         TUnk7F0649Iterator oBegin;
         TUnk7F0649Iterator oEnd;
         Unk7F0649E0(&oBegin, &oList);

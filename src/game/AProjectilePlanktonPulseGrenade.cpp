@@ -217,10 +217,10 @@ void AProjectilePlanktonPulseGrenade::Unk03(TFLOAT a_fDeltaTime)
 
         TINT iUnk8 = -0xB1;
         TINT iUnkC = lbl_80198068;
-        TINT iResult = TUnk801958E8::ms_pSingleton->Unk7F063540(
+        TUnk7F063540Hit *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
             vStart, vDirection, fDistance, aHits, (TINT)m_pUnk40->m_pUnk20, 0, 0, iUnk8, iUnkC);
-        if (iResult) {
-            TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)iResult;
+        if (pRayHit) {
+            TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)pRayHit;
             TVector4 vOffset;
             vOffset.Multiply(vDirection, fDistance);
             TVector4 vHit = vStart + vOffset;

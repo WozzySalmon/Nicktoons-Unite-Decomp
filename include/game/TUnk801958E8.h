@@ -31,9 +31,10 @@ public:
                       TVector4 *a_pvOut, TINT *a_piOut, void *a_pIgnored,
                       TFLOAT a_fDistance, void *a_pOwner, TINT a_iFlags,
                       TINT a_iMask, TINT a_iUnk) __asm__("fn_7F063110");
-    // Returns a hit object (cast to TUnk7F063540Hit by the callers).
-    TINT Unk7F063540(const TVector4 &a_rStart, const TVector4 &a_rDirection, const TFLOAT &a_rDistance,
-                     void *a_pHits, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5) __asm__("fn_7F063540");
+    // The ray cast: the first hit, or TNULL (fn_7F063540 returns r21, set
+    // from a list entry's word at 0x20 or a found record).
+    struct TUnk7F063540Hit *Unk7F063540(const TVector4 &a_rStart, const TVector4 &a_rDirection, const TFLOAT &a_rDistance,
+                                        void *a_pHits, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5) __asm__("fn_7F063540");
     // The search APropTransporter::Unk7F13A280 uses before its slot-14 call.
     TINT Unk7F062DA0(const TVector4 &a_rcUnk, void *a_pUnk, void *a_pUnk2,
                      void *a_pUnk3, TINT a_iUnk, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F062DA0");

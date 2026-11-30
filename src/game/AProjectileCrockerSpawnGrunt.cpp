@@ -82,15 +82,15 @@ void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
         TINT iResult = 0;
         TINT iUnk8 = -0x93;
         TINT iUnkC = lbl_80198068;
-        TINT iFound = TUnk801958E8::ms_pSingleton->Unk7F063540(
+        TUnk7F063540Hit *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
             pThis->m_vUnk10, vDirection, fDistance, (void *)&iResult,
             pThis->m_pUnk40->m_iUnk30, 0, 0, iUnk8, iUnkC);
-        if (iFound) {
+        if (pRayHit) {
             TINT iMode = 1;
             if (pThis->m_pUnk40 && pThis->m_pUnk40->m_iUnk410 == 0)
                 iMode = 2;
 
-            TUnk7F063540Result *pResult = (TUnk7F063540Result *)iFound;
+            TUnk7F063540Result *pResult = (TUnk7F063540Result *)pRayHit;
             if (!pResult->GetClass()->IsA(&ANTWorldEntity::ms_oClass))
                 TUnk80195AE0::ms_pSingleton->Unk7F0C4380(iMode, vPredict, lbl_8012EEC0, 1, 1, 0, 1);
 
