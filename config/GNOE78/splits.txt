@@ -2078,10 +2078,12 @@ game/AWeapon.cpp:
 	.rodata     start:0x8008C970 end:0x8008CA78
 	.bss        start:0x8012BB40 end:0x8012BB70
 
-game/Unk7F18BB00.cpp:
+game/AWeaponAirBlaster.cpp:
 	.vmtext     start:0x7F18BB00 end:0x7F18CDDC
 	.ctors      start:0x7F314E44 end:0x7F314E48
 	.dtors      start:0x7F315724 end:0x7F315728
+	.rodata     start:0x8008CA78 end:0x8008CC50
+	.bss        start:0x8012BB70 end:0x8012BBA0
 
 game/Unk7F18CDDC.cpp:
 	.vmtext     start:0x7F18CDDC end:0x7F18D698

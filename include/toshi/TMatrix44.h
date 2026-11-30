@@ -79,6 +79,12 @@ public:
     }
     TVector4 &GetTranslation() { return AsBasisVector4(BASISVECTOR_TRANSLATION); }
     const TVector4 &GetTranslation() const { return AsBasisVector4(BASISVECTOR_TRANSLATION); }
+    // OpenBarnyard's TMatrix44 has these too; the first three floats of a
+    // row are a TVector3.
+    TVector3 &AsBasisVector3(BASISVECTOR a_iIndex) { return *(TVector3 *)((TUINT8 *)this + a_iIndex * 0x10); }
+    const TVector3 &AsBasisVector3(BASISVECTOR a_iIndex) const { return *(const TVector3 *)((const TUINT8 *)this + a_iIndex * 0x10); }
+    TVector3 &GetTranslation3() { return AsBasisVector3(BASISVECTOR_TRANSLATION); }
+    const TVector3 &GetTranslation3() const { return AsBasisVector3(BASISVECTOR_TRANSLATION); }
 
     TFLOAT m_f11, m_f12, m_f13, m_f14; // 0x0
     TFLOAT m_f21, m_f22, m_f23, m_f24; // 0x10

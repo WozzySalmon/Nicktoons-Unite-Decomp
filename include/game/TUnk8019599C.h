@@ -2,8 +2,7 @@
 #define GAME_TUNK8019599C_H
 
 #include "toshi/Defines.h"
-
-class TUnk7F039648;
+#include "game/TUnk8019599CObject4C.h"
 
 // The object at TUnk8019599C::m_pUnk34. Only the members other units read
 // so far.
@@ -109,7 +108,7 @@ public:
     TUnk8019599CInner *m_pUnk34; // 0x34
     TUINT8 m_aUnk38[0x10];       // 0x38
     TUnk8019599CInner *m_pUnk48; // 0x48
-    TUnk7F039648 *m_pUnk4C;      // 0x4C: its eight floats at 0..0x1C are set by another unit
+    TUnk8019599CObject4C *m_pUnk4C;     // 0x4C: its eight floats at 0..0x1C are set by another unit
 
     static TUnk8019599C *ms_pSingleton __asm__("lbl_8019599C");
 };
