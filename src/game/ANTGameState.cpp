@@ -3,23 +3,9 @@
 
 #include <new>
 #include "game/ANTGameState.h"
+#include "game/TUnk801956A0.h"
 
 // The classes ANTGameState uses, with only what it uses.
-
-// An input command (16 bytes).
-struct TUnkCommand {
-    TINT m_iUnk00;
-    TINT m_iUnk04;
-    TINT m_iCommand; // 0x8
-    TINT m_iUnk0C;
-};
-
-// Gives the command of an input event.
-class TUnk801956A0 {
-public:
-    TUnkCommand GetCommand(void *a_pInputEvent) __asm__("fn_7F027BF4");
-    static TUnk801956A0 *ms_pSingleton __asm__("lbl_801956A0");
-};
 
 class TUnk801956B4 {
 public:

@@ -4,6 +4,7 @@
 #include "game/ANTWorldGameState.h"
 #include "toshi/TInputDeviceController.h"
 #include "game/TUnk80195D14.h"
+#include "game/TUnk801956A0.h"
 
 // The object at ANickToonsWorldState+0x64 (named after one of its
 // functions); its functions keep their addresses' names.
@@ -38,11 +39,7 @@ public:
 };
 
 // Singletons the world state's command handler uses, with only what it
-// calls.
-class TUnk801956A0 {
-public:
-    void Unk7F0278CC(TInputDevice *a_pDevice) __asm__("fn_7F0278CC");
-};
+// calls (TUnk801956A0 is in its own header).
 
 class TUnk80195730 {
 public:
