@@ -717,6 +717,7 @@ config.libs = [
             Object(NonMatching, "game/TGUIVerticalTripletComponent.cpp"),
             Object(NonMatching, "game/APlanktonBehaviour.cpp"),
             Object(NonMatching, "game/TGUIFrameComponent.cpp"),
+            Object(NonMatching, "game/APropGeneratorMain.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())
