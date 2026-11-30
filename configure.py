@@ -652,6 +652,7 @@ config.libs = [
             Object(NonMatching, "game/APropSwitchTarget.cpp"),
             Object(NonMatching, "game/ACalamitousBehaviour.cpp"),
             Object(NonMatching, "game/APropSwitchSlamRepeating.cpp"),
+            Object(NonMatching, "game/APropLever.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

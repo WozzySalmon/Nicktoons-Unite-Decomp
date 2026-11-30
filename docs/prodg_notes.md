@@ -8066,3 +8066,35 @@ Things worth keeping for the next pass:
 - `.rodata` 0x80085188-0x80085508 and `.bss` 0x8012B05C-0x8012B08C were linked;
   the three vtables were renamed from `lbl_` names in `symbols.txt` and all
   other bytes and relocations match the original.
+- `game/APropLever.cpp` (was `game/Unk7F15648C.cpp`) has its real source but
+  stays NonMatching: 14 of 15 functions agree, `Unk7F15686C__10APropLever`
+  (`fn_7F15686C`, 112 vs 112 instructions, 59 differing) does not. The unit is
+  linked (the .rodata bytes 0x80084010-0x80084388, all four vtables, the
+  TClass and the .bss statics agree); the OK check and check_link.py pass with
+  the unit linked from the original bytes.
+  - The lever is an `APropSwitch` (pooled name "lever") with one named
+    animation at +0x190 and a float at +0x194. Slot 33 plays the "Pulled"
+    animation when the lever's animation exists; slot 34 resets the named
+    animation from the model's animation set. Slot 85 returns 0 instead of
+    the parent's 1 and is inline (it is emitted after the static initialiser).
+  - `s_strPulled` is a TPString8Static in this unit at 0x8012AF90; it is
+    initialised after the TClass by the static initialiser (declaration order
+    in the .cpp controls that order, and hence the order of "APropLever" and
+    "Pulled" in .rodata). The constructor's 0.0f and slot 33's 1.0f sit
+    between "lever" and the three vtables.
+  - The destructor matches once the `TRef<ANamedAnimationSet>` is default
+    constructed, assigned with `oRef = GetSet(this)` and released in its own
+    inner block before `delete m_pUnk190` (the sibling APropSwitchSlam, which
+    uses direct construction, documents its 25 differing instructions).
+  - `Unk7F15686C` has the same TRef codegen problem as APropSeesaw's
+    `Unk7F15BD04`, AShield's `Unk7F1EC8E0` and APropSwitchSlam's slot 35: the
+    original keeps a dead reference-count increment after storing null into
+    the model's TRef at function end and uses seven saved registers, while
+    ProDG drops the dead increment and uses six. Tried direct/copy/default
+    construction, raw-pointer and TRef assignment, an explicit null
+    assignment, a local animation pointer, and several declaration orders;
+    the direct construction from `GetModelRef()` stays closest (59 differing
+    instructions). Main's TRef.h was left unchanged.
+  - `AModelInstance::Unk7F05CB24` (`fn_7F05CB24`) was added to
+    include/game/AModelInstance.h: slot 34 calls it on the animatable
+    object's model through a TRef before rebuilding the animation.
