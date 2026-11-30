@@ -11,7 +11,7 @@ game/Unk7F02E34C.cpp
 game/Unk7F03014C.cpp
 game/Unk7F037D6C.cpp
 game/Unk7F053798.cpp
-game/Unk7F06D3C0.cpp
+game/Unk7F06D6E0.cpp
 game/Unk7F075134.cpp
 game/Unk7F076214.cpp
 game/Unk7F0768D4.cpp
@@ -77,7 +77,7 @@ game/Unk7F1C84DC.cpp
 game/Unk7F1D5DCC.cpp
 game/Unk7F1D78B4.cpp
 game/Unk7F1E69A4.cpp
-game/Unk7F1ED53C.cpp
+game/Unk7F1EDFF8.cpp
 game/Unk7F1F0768.cpp
 game/Unk7F1FE320.cpp
 game/Unk7F2017A8.cpp

@@ -506,7 +506,10 @@ game/Unk7F067CF8.cpp:
 	.dtors      start:0x7F31532C end:0x7F315330
 
 game/Unk7F06D3C0.cpp:
-	.vmtext     start:0x7F06D3C0 end:0x7F06F144
+	.vmtext     start:0x7F06D3C0 end:0x7F06D6E0
+
+game/Unk7F06D6E0.cpp:
+	.vmtext     start:0x7F06D6E0 end:0x7F06F144
 	.ctors      start:0x7F314A48 end:0x7F314A4C
 	.dtors      start:0x7F315330 end:0x7F315334
 
@@ -2699,7 +2702,13 @@ game/AShield.cpp:
 	.bss        start:0x8012D064 end:0x8012D094
 
 game/Unk7F1ED53C.cpp:
-	.vmtext     start:0x7F1ED53C end:0x7F1EE4F8
+	.vmtext     start:0x7F1ED53C end:0x7F1EDF54
+
+game/Unk7F1EDF54.cpp:
+	.vmtext     start:0x7F1EDF54 end:0x7F1EDFF8
+
+game/Unk7F1EDFF8.cpp:
+	.vmtext     start:0x7F1EDFF8 end:0x7F1EE4F8
 	.ctors      start:0x7F314FA4 end:0x7F314FA8
 	.dtors      start:0x7F315858 end:0x7F31585C
 
