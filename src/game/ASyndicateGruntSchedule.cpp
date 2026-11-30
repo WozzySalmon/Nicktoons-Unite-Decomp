@@ -144,11 +144,11 @@ void ASyndicateGruntSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     }
 }
 
-void ASyndicateGruntSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
+void ASyndicateGruntSchedule::Unk7F1C0B78(TINT a_iUnk)
 {
     if (a_iUnk == 0x38)
         ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(2, -1.0f);
-    Unk7F0C6F68(a_iUnk);
+    AEnemySchedule::Unk7F1C0B78(a_iUnk);
 }
 
 TBOOL ASyndicateGruntSchedule::Unk7F0CCEA0()

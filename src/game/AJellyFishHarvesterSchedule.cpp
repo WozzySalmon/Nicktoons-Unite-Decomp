@@ -39,9 +39,9 @@ AJellyFishHarvesterSchedule::AJellyFishHarvesterSchedule()
     Unk7F1C17FC(1, s_aiUnkTasksJF, 12);
 }
 
-void AJellyFishHarvesterSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
+void AJellyFishHarvesterSchedule::Unk7F1C0B78(TINT a_iUnk)
 {
-    AEnemySchedule::Unk7F1C0B78(a_iUnk, a_bUnk);
+    AEnemySchedule::Unk7F1C0B78(a_iUnk);
 }
 
 void AJellyFishHarvesterSchedule::Unk7F0E8364(TINT a_iUnk)

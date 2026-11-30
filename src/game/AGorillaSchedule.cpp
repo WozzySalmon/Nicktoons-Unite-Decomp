@@ -66,9 +66,9 @@ void AGorillaSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
     AAISchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
 }
 
-void AGorillaSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
+void AGorillaSchedule::Unk7F1C0B78(TINT a_iUnk)
 {
-    AAISchedule::Unk7F1C0B78(a_iUnk, a_bUnk);
+    AAISchedule::Unk7F1C0B78(a_iUnk);
 }
 
 TBOOL AGorillaSchedule::Unk7F1A9AEC()

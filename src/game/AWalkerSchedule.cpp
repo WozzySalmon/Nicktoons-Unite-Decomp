@@ -66,7 +66,7 @@ AWalkerSchedule::AWalkerSchedule()
     Unk7F1C17FC(1, s_aiAWalkerScheduleUnk758, 14);
 }
 
-void AWalkerSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
+void AWalkerSchedule::Unk7F1C0B78(TINT a_iUnk)
 {
     AWalkerSchedule *pThis = this;
     TINT iUnk = a_iUnk;
@@ -82,7 +82,7 @@ void AWalkerSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
         pThis->Unk7F1C0C58(iUnk, 0);
         break;
     }
-    AEnemySchedule::Unk7F0C6F68(iUnk);
+    AEnemySchedule::Unk7F1C0B78(iUnk);
 }
 
 void AWalkerSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)

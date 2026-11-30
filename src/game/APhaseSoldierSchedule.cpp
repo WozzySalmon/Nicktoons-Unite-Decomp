@@ -124,7 +124,7 @@ void APhaseSoldierSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x68: {
         APhaseSoldierBehaviour *pUnk = Unk7F0EDF34();
         if (pUnk->Unk7F0EDBB4() == 0 && Unk7F0EDF34()->m_iUnk130 <= g_pUnk80195B64->m_pUnk4->m_iUnk0) {
-            Unk7F1C0B78(0x68, 0);
+            Unk7F1C0B78(0x68);
             return;
         }
         Unk7F1C0C58(a_iUnk, 0);

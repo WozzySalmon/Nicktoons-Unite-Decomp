@@ -143,7 +143,7 @@ TBOOL AGhostSchedule::Unk7F1C0EC0(TINT a_iUnk)
     switch (a_iUnk) {
     case 0x46:
         if (pBehaviourShort->Unk60(pBehaviour->m_pUnk124, 1.0f)) {
-            Unk7F1C0B78(0x46, TFALSE);
+            Unk7F1C0B78(0x46);
             return TTRUE;
         }
         if (pBehaviourVt->Unk51(&m_vUnk70, -1, -1.0f, pBehaviour->m_pUnk124, 1, 1, 1))
@@ -154,7 +154,7 @@ TBOOL AGhostSchedule::Unk7F1C0EC0(TINT a_iUnk)
     case 0x48: {
         TUnk7F0DB188Target *pTarget = (TUnk7F0DB188Target *)pBehaviour->m_pUnk124;
         if (pTarget == TNULL || pTarget->Unk7F084614() == 0) {
-            Unk7F1C0B78(a_iUnk, TFALSE);
+            Unk7F1C0B78(a_iUnk);
             return TTRUE;
         }
         if (!pBehaviourShort->Unk60(pBehaviour->m_pUnk124, 1.0f))
@@ -235,11 +235,11 @@ void AGhostSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0xF:
         if ((pBehaviour->m_uiUnk1C & 0x10) &&
             (pBehaviourVt->Unk21() == TNULL || pBehaviourVt->Unk17() != 0))
-            Unk7F1C0B78(iTask, TFALSE);
+            Unk7F1C0B78(iTask);
         break;
     case 0x46:
         if (pTarget == TNULL)
-            Unk7F1C0B78(0x46, TFALSE);
+            Unk7F1C0B78(0x46);
         if ((Unk7F0C7660() && pBehaviourShort->Unk60(pTarget, 1.0f)) ||
             pBehaviourShort->Unk60(pTarget, 0.55f))
             Unk7F1C0C58(a_iUnk, TFALSE);
@@ -248,7 +248,7 @@ void AGhostSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     case 0x48:
         if (pTarget == TNULL || pTarget->Unk7F084614() == 0) {
-            Unk7F1C0B78(0x48, TFALSE);
+            Unk7F1C0B78(0x48);
             return;
         }
         if (pBehaviour->m_iUnk120 == 0) {
@@ -278,7 +278,7 @@ void AGhostSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x4F:
         switch (pGhost->m_iUnk428) {
         case -1:
-            Unk7F1C0B78(0x4F, TFALSE);
+            Unk7F1C0B78(0x4F);
             return;
         case 0:
             pBehaviourVt->Unk50();
@@ -321,7 +321,7 @@ void AGhostSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
     case 0x49:
         Unk7F0DAF60();
         if (pGhost->Unk7F0D7F5C() == 0)
-            Unk7F1C0B78(0x49, TFALSE);
+            Unk7F1C0B78(0x49);
         break;
     case 0x4A:
         if (pGhost->m_iUnk430 != 3)
@@ -360,23 +360,23 @@ void AGhostSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
     AEnemySchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
 }
 
-void AGhostSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
+void AGhostSchedule::Unk7F1C0B78(TINT a_iUnk)
 {
     if (a_iUnk == 0x4F) {
         static_cast<AGhost *>(Unk7F0DAF60())->Unk7F0D7B20(3);
         m_vUnk70 = TVector4::VEC_ZERO;
         m_iUnk58 = 0;
         ((AAINavigator *)m_pUnk24)->Unk7F1BCC7C(1);
-        AEnemySchedule::Unk7F0C6F68(0x4F);
+        AEnemySchedule::Unk7F1C0B78(0x4F);
         return;
     }
     if (a_iUnk == 0x48) {
         ((AAINavigator *)m_pUnk24)->Unk7F1BCC7C(1);
         static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->Unk7F0DAAB0();
-        AEnemySchedule::Unk7F0C6F68(0x48);
+        AEnemySchedule::Unk7F1C0B78(0x48);
         return;
     }
-    AEnemySchedule::Unk7F0C6F68(a_iUnk);
+    AEnemySchedule::Unk7F1C0B78(a_iUnk);
 }
 
 

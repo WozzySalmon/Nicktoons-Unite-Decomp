@@ -159,11 +159,11 @@ void AZombieSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     }
 }
 
-void AZombieSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
+void AZombieSchedule::Unk7F1C0B78(TINT a_iUnk)
 {
     if (a_iUnk == 0x26)
         ((AZombieBase *)Unk7F1A76E4())->Unk7F1A5FAC(0);
-    AAISchedule::Unk7F1C0B78(a_iUnk, a_bUnk);
+    AAISchedule::Unk7F1C0B78(a_iUnk);
 }
 
 void AZombieSchedule::Unk7F1A7EB0(TINT a_iUnk)

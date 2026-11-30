@@ -42,7 +42,7 @@ AMiniFleabotSchedule::AMiniFleabotSchedule()
 {
 }
 
-void AMiniFleabotSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
+void AMiniFleabotSchedule::Unk7F1C0B78(TINT a_iUnk)
 {
     if (a_iUnk == 0x63) {
         // The owner is the enemy's entity part, 0x10 into AEnemy; a cast adds a
@@ -50,7 +50,7 @@ void AMiniFleabotSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
         ((AMiniFleabot *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0FBA10();
         return;
     }
-    Unk7F0C6F68(a_iUnk);
+    AEnemySchedule::Unk7F1C0B78(a_iUnk);
 }
 
 void AMiniFleabotSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)

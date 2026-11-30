@@ -170,7 +170,7 @@ void AJellyFishSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         AJellyFish *pJelly = (AJellyFish *)((ANTEntityComponent *)m_pUnk0C);
         TVector4 oTo = pJelly->m_oUnk1C0;
         if (TVector4::VEC_ZERO.IsEqual(oTo)) {
-            Unk7F1C0B78(a_iUnk, TTRUE);
+            Unk7F1C0B78(a_iUnk);
             return;
         }
         if (!(TVector4::DistanceSq(pOwner->m_vTranslation, oTo) > 0.01f))
@@ -182,7 +182,7 @@ void AJellyFishSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     }
 }
 
-void AJellyFishSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
+void AJellyFishSchedule::Unk7F1C0B78(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x3D:
@@ -192,7 +192,7 @@ void AJellyFishSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
     case 0x45:
         return;
     default:
-        AAISchedule::Unk7F1C0B78(a_iUnk, a_bUnk);
+        AAISchedule::Unk7F1C0B78(a_iUnk);
     }
 }
 

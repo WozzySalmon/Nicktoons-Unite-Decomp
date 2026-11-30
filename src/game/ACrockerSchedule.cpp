@@ -115,9 +115,9 @@ ACrockerSchedule::ACrockerSchedule()
 
 ACrockerSchedule::~ACrockerSchedule() {}
 
-void ACrockerSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
+void ACrockerSchedule::Unk7F1C0B78(TINT a_iUnk)
 {
-    AEnemySchedule::Unk7F0C6F68(a_iUnk);
+    AEnemySchedule::Unk7F1C0B78(a_iUnk);
 }
 
 void ACrockerSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
@@ -397,7 +397,7 @@ void ACrockerSchedule::Unk7F113820()
     TINT iTask = -1;
     if (m_pUnk18->m_pUnk4 != TNULL)
         iTask = (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_iUnk0;
-    Unk7F1C0B78(iTask, TFALSE);
+    Unk7F1C0B78(iTask);
 }
 
 TClass ACrockerSchedule::ms_oClass("ACrockerSchedule", &AEnemySchedule::ms_oClass,

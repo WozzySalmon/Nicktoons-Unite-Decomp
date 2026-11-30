@@ -74,7 +74,7 @@ AFleabotBossSchedule::AFleabotBossSchedule()
     Unk7F1C17FC(4, &lbl_80197E50, 1);
 }
 
-void AFleabotBossSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
+void AFleabotBossSchedule::Unk7F1C0B78(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x88:
@@ -83,7 +83,7 @@ void AFleabotBossSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
         Unk7F1C0C58(a_iUnk, 0);
         return;
     }
-    Unk7F0C6F68(a_iUnk);
+    AEnemySchedule::Unk7F1C0B78(a_iUnk);
 }
 
 void AFleabotBossSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)

@@ -82,7 +82,7 @@ AVladSchedule::AVladSchedule()
     Unk7F1C17FC(1, s_aiUnk8006A984, 14);
 }
 
-void AVladSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
+void AVladSchedule::Unk7F1C0B78(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x77:
@@ -93,7 +93,7 @@ void AVladSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
         ((AVlad *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0F12C0();
         break;
     }
-    AEnemySchedule::Unk7F1C0B78(a_iUnk, a_bUnk);
+    AEnemySchedule::Unk7F1C0B78(a_iUnk);
 }
 
 void AVladSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)

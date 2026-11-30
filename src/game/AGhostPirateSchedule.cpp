@@ -103,7 +103,7 @@ void AGhostPirateSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
             if (static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F0C2374(aUnk, -1, 0, 1, 0, 0, TUnk80195B34::ms_pSingleton->m_fUnk1C) != 0)
                 static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F1B9C20(-1, 0x57);
             else
-                Unk7F1C0B78(0x57, 0);
+                Unk7F1C0B78(0x57);
             break;
         }
         static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F0C3568();
@@ -122,12 +122,12 @@ void AGhostPirateSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     }
 }
 
-void AGhostPirateSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
+void AGhostPirateSchedule::Unk7F1C0B78(TINT a_iUnk)
 {
     TINT iAttack = a_iUnk;
 
     if (a_iUnk > 0x57) {
-        AGhostSchedule::Unk7F1C0B78(a_iUnk, a_bUnk);
+        AGhostSchedule::Unk7F1C0B78(a_iUnk);
         return;
     }
     if (a_iUnk == 0x57)
@@ -135,10 +135,10 @@ void AGhostPirateSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
     else if (a_iUnk == 0x2A)
         iAttack = 0x2A;
     else {
-        AGhostSchedule::Unk7F1C0B78(a_iUnk, a_bUnk);
+        AGhostSchedule::Unk7F1C0B78(a_iUnk);
         return;
     }
-    Unk7F1C0C58(iAttack, a_bUnk);
+    Unk7F1C0C58(iAttack, TFALSE);
 }
 
 void AGhostPirateSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)

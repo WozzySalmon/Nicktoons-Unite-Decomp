@@ -64,9 +64,9 @@ ACalamitousSchedule::ACalamitousSchedule() {}
 
 ACalamitousSchedule::~ACalamitousSchedule() {}
 
-void ACalamitousSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
+void ACalamitousSchedule::Unk7F1C0B78(TINT a_iUnk)
 {
-    Unk7F0C6F68(a_iUnk);
+    AEnemySchedule::Unk7F1C0B78(a_iUnk);
 }
 
 void ACalamitousSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)

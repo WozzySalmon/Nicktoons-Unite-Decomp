@@ -128,7 +128,7 @@ void ADoomsdayTrooperSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fUnk)
         switch (pEntity->m_iUnk440) {
         case -1: {
             AEnemySchedule *pBase = this;
-            pBase->Unk7F1C0B78(0x2C, 0);
+            pBase->Unk7F1C0B78(0x2C);
             return;
         }
         case 3:
@@ -206,7 +206,7 @@ void ADoomsdayTrooperSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fUnk)
     }
 }
 
-void ADoomsdayTrooperSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
+void ADoomsdayTrooperSchedule::Unk7F1C0B78(TINT a_iUnk)
 {
     if (a_iUnk == 0x1D) {
         (static_cast<AAINavigator *>(m_pUnk24))->Unk7F1BCC7C(1);
@@ -218,7 +218,7 @@ void ADoomsdayTrooperSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
         // Enemy component's owner adjust: AEnemy starts 0x10 before m_pUnk0C.
         ((ADoomsdayTrooper *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0D0260(0);
     }
-    Unk7F0C6F68(a_iUnk);
+    AEnemySchedule::Unk7F1C0B78(a_iUnk);
 }
 
 void ADoomsdayTrooperSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)

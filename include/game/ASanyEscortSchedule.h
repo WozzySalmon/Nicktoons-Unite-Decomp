@@ -16,7 +16,7 @@ public:
     virtual ~ASanyEscortSchedule() {} // slot 3, emitted after the static initialiser
 
     virtual void *Unk7F1C1D6C(TINT a_iUnk); // slot 11
-    virtual void Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk); // slot 14
+    virtual void Unk7F1C0B78(TINT a_iUnk); // slot 14
     virtual TBOOL Unk7F1C0EC0(TINT a_iUnk); // slot 16
     virtual void Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
 };

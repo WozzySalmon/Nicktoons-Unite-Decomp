@@ -86,15 +86,13 @@ void AGoddardISDSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     }
 }
 
-void AGoddardISDSchedule::Unk7F1C0B78(TINT a_iUnk, TBOOL a_bUnk)
+void AGoddardISDSchedule::Unk7F1C0B78(TINT a_iUnk)
 {
     if (a_iUnk == 0x72) {
         ANTCharEntity &oEntity = *static_cast<ANTCharEntity *>(static_cast<ANTWorldEntity *>(m_pUnk0C));
         static_cast<AGoddardISD &>(oEntity).Unk7F0E9BCC();
     }
-    // fn_7F0C6F68 itself reads only (this, id); the shared slot's flag is
-    // unused there, so the direct call passes the words the original passes.
-    Unk7F0C6F68(a_iUnk);
+    AEnemySchedule::Unk7F1C0B78(a_iUnk);
 }
 
 void AGoddardISDSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
