@@ -61,6 +61,29 @@ public:
     static TPString8Static ms_strType;
 };
 
+inline void TGUIDeserialisable::DestroyPropertySets(PropertySet *&a_rpSet, PropertySet *&a_rpOrderedSet)
+{
+    PropertySet *pSet = a_rpSet;
+    PropertySet::Iterator itEnd = pSet->End();
+    PropertySet::Iterator it = pSet->Begin();
+    for (; it != itEnd; ++it) {
+        TGUIPropertySpec *pSpec = *it;
+        if (pSpec)
+            delete pSpec;
+    }
+    if (pSet->m_pData)
+        TFree(pSet->m_pData);
+    TFree(pSet);
+
+    pSet = a_rpOrderedSet;
+    if (pSet->m_pData)
+        TFree(pSet->m_pData);
+    TFree(pSet);
+
+    a_rpOrderedSet = TNULL;
+    a_rpSet = TNULL;
+}
+
 inline void TGUIDeserialisable::AddPropertySpec(PropertySet *a_pSet, PropertySet *a_pOrderedSet, TGUIPropertySpec *a_pSpec)
 {
     a_pSet->Push(a_pSpec);

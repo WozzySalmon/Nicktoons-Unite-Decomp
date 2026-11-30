@@ -9175,3 +9175,50 @@ Things worth keeping:
 - All offsets into the entity bases are written as `static_cast` to the class that owns the member (`ANTCharEntity`, `AEnemy`, `ANTWorldEntity`, `TUnk7F13ED24`); no byte-offset casts remain. The schedule lookup uses `FindComponent<AGhostSchedule>()`.
 - Main now supplies `include/game/ATriggerCounter.h`; the old placeholder was dropped and its real `ms_oClass` is used. The two colour tables are class-prefixed globals (`s_aAGhostPirateColourNormal`, `s_aAGhostPirateColourStunned`).
 - ProDG's linker exits 99 with no message when this object is linked (matching = true), even before data ranges are added; `check_link.py` finds no missing names.
+- `game/TGUIWindow.cpp` (was `game/Unk7F276650.cpp`) has its real source but stays
+  NonMatching: 17 of 29 functions verify, 2 are UNVERIFIED only because
+  `_GLOBAL_.I/.D.GetClass__C10TGUIWindow` can't be checked until the unit is
+  linked. The rest differ in register allocation / temporary placement (the
+  large property-list, focus-map and serialise functions) and in the
+  `GetAutoFocus` branch order. The unit is linked as NonMatching; both OK
+  checks and `tools/check_link.py` pass.
+- The class is the abstract focus/state-slave window of OpenBarnyard's
+  `TGUI/TGUIWindow.cpp`: it registers a `default_focus` property, a widget
+  description with `background`/`border` components, and reads/writes the
+  `focusmap` and `stateslaves` property blocks. Its 0x98-byte parent is
+  TGUIWidget, with the state-slave list at 0x50, the name at 0x60 and 43
+  virtual slots; this class adds `GetAutoFocus` as slot 44.
+- A class's `operator delete` declared with the original's name
+  (`fn_7F265368`) makes ProDG emit the deleting destructor's `flag & 1` free
+  in a virtual destructor that is otherwise implicit; the empty destructor
+  then matches exactly, including the parent destructor's flag 0.
+- `__asm__` on a virtual or non-virtual destructor breaks ProDG's destructor
+  calls. `fn_7F26E9B0` and `fn_7F26E01C` had to be renamed with
+  `tools/rename.py` to `_._10TGUIWidget` and `_._14TGUIWidgetInfo` so the
+  plain declarations could be used. `fn_7F265D40` is the full
+  TGUIPropertySpecSimple constructor, not `Clone` as the stub named it.
+- `focusmap`, `neighbour`, `default_focus` and `stateslaves` are four
+  `TPString8Static` objects (0xC each) after the widget description; the
+  focus map elements need an empty destructor for GCC to emit the original's
+  backwards destroy loop in the destructor.
+- The original's `DestroyPropertySets` deletes the specs through the
+  unordered set only, then frees both arrays; an inline definition in
+  `TGUIDeserialisable.h` reproduces that (still 11 instructions short of a
+  match in this unit's DeinitialiseClass).
+- The RecurseTree callback and CanFocus are non-static members of TGUIWidget
+  (called on the widget), not static functions taking a widget pointer; the
+  unused clone_stateslaves_callback stand-in was removed. The class-specific
+  `operator delete` is also declared non-static (ProDG still emits the deleting
+  destructor's `flag & 1` call with r3 = this), so TGUIWindow.h has no static
+  function taking an object pointer.
+- After the rebase onto main's shared headers, this unit uses main's
+  declarations: `TGUIWidget`'s slot 11 signature was changed from
+  `Unk7F082B5C(TFLOAT)` to `GetPropertyInfoOrderedSet()` because this unit's
+  vtable slot 11 is `fn_7F26D94C`; slot 12 is main's `void *GetWidgetInfo()`,
+  so the override and its callers cast the pointer to `TGUIWidgetInfo *`.
+  `TGUIWidgetInfo` is now the struct in main's `TGUIWidget.h` (extended at its
+  real offsets), `include/toshi/TGUIWidgetInfo.h` was removed, `TGUIScreen`
+  gained `ms_oClass`, and `PPropertyReader.h` gained the parent-taking
+  PProperties constructor and `Sort()`. `m_pActionListHead` stays at 0x58;
+  the state-slave list fills 0x50..0x57. `fn_7F2794F4` was renamed to
+  `GetWidgetInfo__10TGUIWindow` for the new signature.

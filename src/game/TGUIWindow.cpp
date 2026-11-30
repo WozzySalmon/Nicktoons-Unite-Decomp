@@ -1,0 +1,425 @@
+// Unit 0x7F276650-0x7F279570 (was game/Unk7F276650.cpp): TGUIWindow,
+// as in OpenBarnyard (Toshi/Source/TGUI/TGUIWindow.cpp). The class is
+// abstract in this game (its create functions return TNULL).
+
+#include <new>
+#include "toshi/TGUIWindow.h"
+#include "toshi/TGUIPropertySpec.h"
+#include "toshi/TGUIManager.h"
+#include "toshi/TGUIScreen.h"
+#include "toshi/TStringManager.h"
+#include "toshi/PPropertyReader.h"
+
+// The class owns four pooled strings and its widget description, all built in
+// the static initialiser (they have no C++ names in the original).
+
+TClass *TGUIWindow::GetClass() const { return &ms_oClass; }
+TObject *TGUIWindow::CreateTObject() { return TNULL; }
+TObject *TGUIWindow::CreateTObjectInPlace(void *a_pPtr) { return TNULL; }
+
+TGUIDeserialisable::PropertySet *TGUIWindow::GetPropertyInfoSet() const { return ms_oPropertySet; }
+TGUIDeserialisable::PropertySet *TGUIWindow::GetPropertyInfoOrderedSet() const { return ms_oPropertySetOrdered; }
+
+TGUIWindow::~TGUIWindow() {}
+
+void TGUIWindow::ResetParameters()
+{
+    TGUIWidget::ResetParameters();
+}
+
+void TGUIWindow::InitialiseClass()
+{
+    TPString8 strCategory = TPString8::Create(TUnk80196050::GetTPString8Pool(), "TGUIWindow");
+    CreatePropertySets(ms_oPropertySet, ms_oPropertySetOrdered, *TGUIWidget::ms_oPropertySet);
+
+    TGUIPropertySpecSimple *pSpec = new TGUIPropertySpecSimple(
+        TPString8::Create(TUnk80196050::GetTPString8Pool(), "default_focus"),
+        (TGUIPropertySpecSimple::t_Setter)&TGUIWindow::Set_default_focus_property,
+        (TGUIPropertySpecSimple::t_Getter)&TGUIWindow::Get_default_focus_property,
+        PPropertyValue::TYPE_TPSTRING8, strCategory, TFALSE, &ms_oClass, 0);
+    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec);
+
+    ms_pWidgetInfo.AddComponentName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "background"));
+    ms_pWidgetInfo.AddComponentName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "border"));
+    ms_pWidgetInfo.SetWidgetName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "TGUIWindow"));
+    ms_pWidgetInfo.SetWidgetLabel(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Window"));
+    ms_pWidgetInfo.SetProperties(ms_oPropertySet, ms_oPropertySetOrdered);
+    ms_pWidgetInfo.AddStateVars(TGUIWidget::ms_oWidgetInfo.m_aStateVars);
+    ms_pWidgetInfo.SetConcrete(TFALSE);
+    TGUIManager::AddWidgetClass(&ms_pWidgetInfo);
+}
+
+void TGUIWindow::DeinitialiseClass()
+{
+    ms_pWidgetInfo.Clear();
+    DestroyPropertySets(ms_oPropertySet, ms_oPropertySetOrdered);
+}
+
+TBOOL TGUIWindow::Deserialise(const PProperties *a_pProperties)
+{
+    if (!TGUIWidget::Deserialise(a_pProperties))
+        return TFALSE;
+
+    const PPropertyValue *pValue = a_pProperties->GetProperty(str_default_focus.m_oString);
+    if (pValue) {
+        if (!pValue->IsType(PPropertyValue::TYPE_TPSTRING8)) {
+            TGUIManager::Error(TString8("Incorrect type for property 'default_focus'"));
+            return TFALSE;
+        }
+        Set_default_focus_property(*pValue);
+    }
+
+    if (!DeserialiseFocusMap(a_pProperties))
+        return TFALSE;
+    if (!DeserialiseStateSlaves(a_pProperties))
+        return TFALSE;
+    return TTRUE;
+}
+
+TBOOL TGUIWindow::DeserialiseFocusMap(const PProperties *a_pProperties)
+{
+    const PPropertyValue *pFocusMap = GetOptionalProperty(a_pProperties, str_focusmap.m_oString, PPropertyValue::TYPE_PROPS);
+    if (!pFocusMap)
+        return TTRUE;
+
+    PProperties *pProperties = pFocusMap->GetProperties();
+    for (TDList<PProperty>::Iterator it = (PProperty *)pProperties->GetProperties().Begin();
+         it != (PProperty *)pProperties->GetProperties().End(); ++it) {
+        TPString8 strWidget = it->GetName().GetName();
+        TPString8 strDirection = it->GetName().GetSubName();
+        const PPropertyValue &rcValue = it->GetValue();
+
+        TGUIWidget *pWidget = FindNamedChild(strWidget);
+        if (!pWidget) {
+            TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Unknown widget '" +
+                               strWidget + "' found in focusmap!");
+            continue;
+        }
+
+        NeighbourDirection eDirection = GetDirectionEnum(strDirection);
+        if (eDirection == NeighbourDirection_NUMOF) {
+            TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Child widget '" + strWidget +
+                               "' has illegal neighbour direction '" + strDirection + "' in focusmap!");
+            continue;
+        }
+
+        if (!rcValue.IsType(PPropertyValue::TYPE_TPSTRING8)) {
+            TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Child widget '" + strWidget +
+                               "' has illegal neighbour type in focusmap!");
+            continue;
+        }
+
+        TGUIWidget *pNeighbour = FindNamedChild(*rcValue.Unk7F28B944());
+        if (!pNeighbour) {
+            TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Child widget '" + strWidget +
+                               "' has unkown neighbour '" + *rcValue.Unk7F28B944() + "' in direction '" +
+                               strDirection + "' in focusmap!");
+            continue;
+        }
+
+        FocusNeighbour oEntry;
+        oEntry.m_pWidget = pWidget;
+        oEntry.m_eDirection = eDirection;
+        oEntry.m_pNeighbour = pNeighbour;
+        TINT iIndex = 0;
+        TINT iLow = 0;
+        TINT iHigh = m_aFocusMap.Size() - 1;
+        while (iLow <= iHigh) {
+            TINT iMiddle = (iLow + iHigh) >> 1;
+            const FocusNeighbour &rcEntry = m_aFocusMap[iMiddle];
+            TINT iCompare = (TINT)pWidget - (TINT)rcEntry.m_pWidget;
+            if (iCompare == 0)
+                iCompare = eDirection - rcEntry.m_eDirection;
+            if (iCompare < 0)
+                iHigh = iMiddle - 1;
+            else {
+                iLow = iMiddle + 1;
+                if (iCompare == 0) {
+                    while (iLow <= iHigh && m_aFocusMap[iLow].m_pWidget == pWidget &&
+                           m_aFocusMap[iLow].m_eDirection == eDirection)
+                        iLow++;
+                    break;
+                }
+            }
+        }
+        iIndex = iLow;
+        m_aFocusMap.InsertBefore(TArray<FocusNeighbour>::Iterator(iIndex, &m_aFocusMap), oEntry);
+    }
+
+    return TTRUE;
+}
+
+TBOOL TGUIWindow::DeserialiseStateSlaves(const PProperties *a_pProperties)
+{
+    const PPropertyValue *pStateSlaves = GetOptionalProperty(a_pProperties, str_stateslaves.m_oString, PPropertyValue::TYPE_PROPS);
+    if (!pStateSlaves)
+        return TTRUE;
+
+    PProperties *pProperties = pStateSlaves->GetProperties();
+    for (TDList<PProperty>::Iterator it = (PProperty *)pProperties->GetProperties().Begin();
+         it != (PProperty *)pProperties->GetProperties().End(); ++it) {
+        const TPString8 &rcMasterName = it->GetName().GetName();
+        const TPString8 &rcSlaveName = it->GetName().GetSubName();
+        TGUIWidget *pMaster = (m_strName == rcMasterName) ? this : FindNamedChild(rcMasterName);
+        TGUIWidget *pSlave = (m_strName == rcSlaveName) ? this : FindNamedChild(rcSlaveName);
+
+        if (!pMaster) {
+            TGUIManager::Error(TString8("TGUIWidget: Unknown child widget '") + rcSlaveName +
+                               "' given for master of state slave");
+            continue;
+        }
+        if (!pSlave) {
+            TGUIManager::Error(TString8("TGUIWidget: Unknown child widget '") + rcSlaveName +
+                               "' given for slave of state master");
+            continue;
+        }
+
+        const PPropertyValue &rcValue = it->GetValue();
+        TUINT uiMask = 0;
+        if (rcValue.GetType() == PPropertyValue::TYPE_TPSTRING8) {
+            const TGUIStateVarInfo *pStateVar = ((TGUIWidgetInfo *)pMaster->GetWidgetInfo())->GetStateVarInfo(*rcValue.Unk7F28B944());
+            if (!pStateVar) {
+                TGUIManager::Error(TString8("TGUIWidget: Unknown state '") + rcSlaveName + "' for state slave");
+                continue;
+            }
+            uiMask = pStateVar->m_uiMask;
+        }
+        else if (rcValue.GetType() == PPropertyValue::TYPE_ARRAY) {
+            PPropertyValueArray *pArray = rcValue.GetArray();
+            for (TINT i = 0; i < pArray->Size(); i++) {
+                const PPropertyValue *pState = pArray->GetValue(i);
+                if (pState->GetType() != PPropertyValue::TYPE_TPSTRING8)
+                    continue;
+                const TGUIStateVarInfo *pStateVar = ((TGUIWidgetInfo *)pMaster->GetWidgetInfo())->GetStateVarInfo(*pState->Unk7F28B944());
+                if (pStateVar)
+                    uiMask |= pStateVar->m_uiMask;
+                else
+                    TGUIManager::Error(TString8("TGUIWidget: Unknown state '") + rcSlaveName + "' for state slave");
+            }
+        }
+        else {
+            TGUIManager::Error(TString8("TGUIWidget: Incorrect type of 'stateslave' property"));
+            continue;
+        }
+
+        pMaster->AddStateSlave(pSlave, uiMask);
+    }
+
+    return TTRUE;
+}
+
+TBOOL TGUIWindow::Serialise(PProperties *a_pProperties)
+{
+    if (!TGUIWidget::Serialise(a_pProperties))
+        return TFALSE;
+
+    if (m_pDefaultFocus)
+        a_pProperties->AddProperty(str_default_focus.m_oString, PPropertyValue(m_pDefaultFocus->GetName()));
+
+    if (!SerialiseFocusMap(a_pProperties))
+        return TFALSE;
+
+    SerialiseStateSlavesData oData;
+    oData.pWindow = this;
+    oData.pProperties = new PProperties(a_pProperties);
+
+    RecurseTree(TNULL, TNULL, &TGUIWidget::serialise_stateslaves_callback, &oData);
+
+    if (oData.pProperties->GetProperties().IsEmpty()) {
+        delete oData.pProperties;
+        return TTRUE;
+    }
+
+    oData.pProperties->Sort();
+    a_pProperties->AddProperty(str_stateslaves.m_oString, PPropertyValue(oData.pProperties));
+
+    return TTRUE;
+}
+
+TBOOL TGUIWindow::SerialiseFocusMap(PProperties *a_pProperties)
+{
+    PProperties *pProperties = new PProperties();
+    a_pProperties->AddProperty(str_focusmap.m_oString, PPropertyValue(pProperties));
+
+    TArray<FocusNeighbour>::Iterator it = m_aFocusMap.Begin();
+    TArray<FocusNeighbour>::Iterator itEnd = m_aFocusMap.End();
+    for (; it != itEnd; ++it) {
+        const FocusNeighbour &rcEntry = *it;
+        if (rcEntry.m_pWidget->GetName().GetString8().Length() == 0) {
+            TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Source widget has no name!");
+        }
+        else if (rcEntry.m_pNeighbour->GetName().GetString8().Length() == 0) {
+            TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "':" +
+                               *GetDirectionName(rcEntry.m_eDirection) + " neighbour of widget '" +
+                               rcEntry.m_pWidget->GetName() + "' does not have a name!");
+        }
+        else {
+            pProperties->AddProperty(rcEntry.m_pWidget->GetName(), *GetDirectionName(rcEntry.m_eDirection),
+                                     PPropertyValue(rcEntry.m_pNeighbour->GetName()));
+        }
+    }
+
+    pProperties->Sort();
+    return TTRUE;
+}
+
+TBOOL TGUIWidget::serialise_stateslaves_callback(void *a_pUserData)
+{
+    TGUIWindow::SerialiseStateSlavesData *pData = (TGUIWindow::SerialiseStateSlavesData *)a_pUserData;
+    if (this->GetName().GetString8().Length() == 0) {
+        if (!this->GetStateSlaveList().IsEmpty())
+            TGUIManager::Error(TString8("TGUIWindow: Can't store slave states of widget without a name!"));
+        return TTRUE;
+    }
+
+    for (TDList<TGUIWidget::StateSlaveInfo>::Iterator it = (TGUIWidget::StateSlaveInfo *)this->GetStateSlaveList().Begin();
+         it != (TGUIWidget::StateSlaveInfo *)this->GetStateSlaveList().End(); ++it) {
+        TGUIWidget *pSlave = it->m_pSlave;
+        if (pSlave->GetName().GetString8().Length() == 0) {
+            TGUIManager::Error(TString8("TGUIWindow: Can't store slave widget withou a name!"));
+            continue;
+        }
+
+        PPropertyValueArray *pStates = new PPropertyValueArray();
+        const TGUIWidgetInfo *pWidgetInfo = (TGUIWidgetInfo *)pSlave->GetWidgetInfo();
+        for (TINT i = 0; i < pWidgetInfo->GetStateVarCount(); i++) {
+            const TGUIStateVarInfo *pStateVar = pWidgetInfo->GetStateVarInfo(i);
+            if (pStateVar->m_uiMask & it->m_uiMask)
+                pStates->Push(PPropertyValue(pStateVar->m_strName));
+        }
+        pData->pProperties->AddProperty(this->GetName(), pSlave->GetName(), PPropertyValue(pStates));
+    }
+
+    return TTRUE;
+}
+
+TGUIWidget *TGUIWindow::GetFocusNeighbour(TGUIWidget *a_pWidget, NeighbourDirection a_eDirection)
+{
+    FocusNeighbour oKey;
+    oKey.m_eDirection = NeighbourDirection_NUMOF;
+    oKey.m_pWidget = a_pWidget;
+    oKey.m_eDirection = a_eDirection;
+    oKey.m_pNeighbour = TNULL;
+
+    TArray<FocusNeighbour>::Iterator it(FindFocusNeighbourEntry(oKey), &m_aFocusMap);
+    if (it == m_aFocusMap.End())
+        return TNULL;
+    return it->m_pNeighbour;
+}
+
+void TGUIWindow::NotifyParentChange(TGUIWidget *a_pParent)
+{
+    if (a_pParent) {
+        const TClass *pScreenClass = &TGUIScreen::ms_oClass;
+        a_pParent->GetClass()->IsA(pScreenClass);
+        m_pLastFocus = m_pDefaultFocus;
+    }
+    TGUIWidget::NotifyParentChange(a_pParent);
+}
+
+void TGUIWindow::NotifyDescendantRemoval(TGUIWidget *a_pWidget)
+{
+    if (a_pWidget == m_pLastFocus)
+        m_pLastFocus = TNULL;
+    if (a_pWidget == m_pDefaultFocus)
+        m_pDefaultFocus = TNULL;
+
+    TArray<FocusNeighbour>::Iterator it = m_aFocusMap.Begin();
+    TArray<FocusNeighbour>::Iterator itEnd = m_aFocusMap.End();
+    for (; it != itEnd; ++it) {
+        FocusNeighbour *pEntry = &(*it);
+        if (pEntry->m_pWidget == a_pWidget || pEntry->m_pNeighbour == a_pWidget) {
+            TINT iIndex = it.m_iIndex;
+            for (TINT j = iIndex; j < it.m_poArray->Size() - 1; j++) {
+                (*it.m_poArray)[j].m_pWidget = (*it.m_poArray)[j + 1].m_pWidget;
+                (*it.m_poArray)[j].m_eDirection = (*it.m_poArray)[j + 1].m_eDirection;
+                (*it.m_poArray)[j].m_pNeighbour = (*it.m_poArray)[j + 1].m_pNeighbour;
+            }
+            it.m_iIndex = iIndex - 1;
+            if (it.m_iIndex < -1)
+                it.m_iIndex = -1;
+            it.m_poArray->SetSize(it.m_poArray->Size() - 1);
+        }
+    }
+
+    TGUIWidget::NotifyDescendantRemoval(a_pWidget);
+}
+
+void TGUIWindow::NotifyFocusLost(TGUIWidget *a_pNewFocus, TGUIWidget *a_pOldFocus)
+{
+    m_pLastFocus = (a_pOldFocus != this) ? a_pOldFocus : TNULL;
+    TGUIWidget::NotifyFocusLost(a_pNewFocus, a_pOldFocus);
+}
+
+void TGUIWindow::NotifyFocusGained(TGUIWidget *a_pNewFocus, TGUIWidget *a_pOldFocus)
+{
+    TGUIWidget::NotifyFocusGained(a_pNewFocus, a_pOldFocus);
+}
+
+TGUIWidget *TGUIWindow::GetAutoFocus()
+{
+    if (m_pLastFocus && m_pLastFocus->AcceptsFocus() && m_pLastFocus->CanFocus())
+        return m_pLastFocus;
+
+    if (!m_pDefaultFocus)
+        return this;
+
+    if (m_pDefaultFocus->AcceptsFocus() && m_pDefaultFocus->CanFocus())
+        return m_pDefaultFocus;
+
+    TGUIWidget *pWidget = TNULL;
+    if (m_pDefaultFocus) {
+        pWidget = FindFocusNeighbour(m_pDefaultFocus, NeighbourDirection_South);
+        if (pWidget)
+            return pWidget;
+    }
+    pWidget = FindFocusNeighbour(m_pDefaultFocus, NeighbourDirection_North);
+    if (pWidget)
+        return pWidget;
+    pWidget = FindFocusNeighbour(m_pDefaultFocus, NeighbourDirection_East);
+    if (pWidget)
+        return pWidget;
+    pWidget = FindFocusNeighbour(m_pDefaultFocus, NeighbourDirection_West);
+    if (pWidget)
+        return pWidget;
+
+    return this;
+}
+
+TGUIWidget *TGUIWindow::FindFocusNeighbour(TGUIWidget *a_pWidget, NeighbourDirection a_eDirection)
+{
+    TGUIWidget *pNeighbour = GetFocusNeighbour(a_pWidget, a_eDirection);
+    for (TINT i = 0; i < 32; i++) {
+        if (!pNeighbour || pNeighbour == a_pWidget)
+            return TNULL;
+        if (pNeighbour->AcceptsFocus() && pNeighbour->CanFocus())
+            return pNeighbour;
+        pNeighbour = GetFocusNeighbour(pNeighbour, a_eDirection);
+    }
+    return TNULL;
+}
+
+void TGUIWindow::Set_default_focus_property(const PPropertyValue &a_rcValue)
+{
+    m_pDefaultFocus = FindNamedChild(*a_rcValue.Unk7F28B944());
+}
+
+PPropertyValue TGUIWindow::Get_default_focus_property() const
+{
+    if (!m_pDefaultFocus)
+        return PPropertyValue(TPString8());
+    return PPropertyValue(m_pDefaultFocus->GetName());
+}
+
+TGUIDeserialisable::PropertySet *TGUIWindow::ms_oPropertySet = TNULL;
+TGUIDeserialisable::PropertySet *TGUIWindow::ms_oPropertySetOrdered = TNULL;
+
+TClass TGUIWindow::ms_oClass("TGUIWindow", &TGUIWidget::ms_oClass, TGUIWindow::CreateTObject,
+                             TGUIWindow::CreateTObjectInPlace, TGUIWindow::InitialiseClass,
+                             TGUIWindow::DeinitialiseClass, 0x10000, sizeof(TGUIWindow), 1);
+
+TGUIWidgetInfo TGUIWindow::ms_pWidgetInfo;
+TPString8Static TGUIWindow::str_focusmap("focusmap");
+TPString8Static TGUIWindow::str_neighbour("neighbour");
+TPString8Static TGUIWindow::str_default_focus("default_focus");
+TPString8Static TGUIWindow::str_stateslaves("stateslaves");

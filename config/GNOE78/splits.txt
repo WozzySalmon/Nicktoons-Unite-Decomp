@@ -3230,10 +3230,13 @@ game/Unk7F26D928.cpp:
 	.ctors      start:0x7F3150F4 end:0x7F3150F8
 	.dtors      start:0x7F3159A0 end:0x7F3159A4
 
-game/Unk7F276650.cpp:
+game/TGUIWindow.cpp:
 	.vmtext     start:0x7F276650 end:0x7F279570
 	.ctors      start:0x7F3150F8 end:0x7F3150FC
 	.dtors      start:0x7F3159A4 end:0x7F3159A8
+	.rodata     start:0x800ABD40 end:0x800AC1D0
+	.bss        start:0x8012E3F8 end:0x8012E4A4
+	.sdata      start:0x80195FB0 end:0x80195FB8
 
 game/TGUIComponent.cpp:
 	.vmtext     start:0x7F279570 end:0x7F27ADA4

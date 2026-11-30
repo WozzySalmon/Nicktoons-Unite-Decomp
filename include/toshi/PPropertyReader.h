@@ -134,7 +134,9 @@ public:
     // The constructor and destructor are out of line here (OpenBarnyard's
     // versions) and keep their addresses.
     PProperties() __asm__("fn_7F285684");
+    PProperties(PProperties *a_pParent) __asm__("fn_7F2856DC");
     virtual ~PProperties();
+    void Sort() __asm__("fn_7F285CF4");
 
     // The named property's value if it has type a_pType, else TNULL. Two
     // functions with the same code: by the getters' order below, the first

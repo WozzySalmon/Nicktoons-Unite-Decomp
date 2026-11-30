@@ -9,6 +9,7 @@
 class TGUIStyle;
 class TGUITextureFactory;
 class TGUITextureSection;
+class TGUIWidgetInfo;
 
 // The parts of TGUIManager (a singleton, as in OpenBarnyard's
 // TGUI/TGUIManager.h) used by the style and dialog blocks. None of these
@@ -22,6 +23,10 @@ public:
     };
 
     static TGUIManager *GetSingleton() { return ms_pSingleton; }
+
+    // Registers a widget class's description (the widget classes' static
+    // initialisers call it; the code is in another unit).
+    static void AddWidgetClass(TGUIWidgetInfo *a_pInfo) __asm__("fn_7F264CC4");
 
     // OpenBarnyard's error reports: one message, or a class name and a
     // message. Both are in another unit and keep their addresses.

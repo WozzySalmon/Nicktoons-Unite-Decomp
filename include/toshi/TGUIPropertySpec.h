@@ -62,7 +62,15 @@ public:
 // TGUIPropertySpecSimple). Both functions are in another unit.
 class TGUIPropertySpecSimple : public TGUIPropertySpec {
 public:
+    typedef void (TGUIDeserialisable::*t_Setter)(const PPropertyValue &a_rcValue);
+    typedef PPropertyValue (TGUIDeserialisable::*t_Getter)() const;
+
     TGUIPropertySpecSimple(const TPString8 &a_rName) __asm__("fn_7F265CEC");
+    // fn_7F265D40 is the full constructor (the code stores its vtable at
+    // +0x24); the stub's "Clone" name came from a wrong mapping.
+    TGUIPropertySpecSimple(const TPString8 &a_rName, t_Setter a_pSetter, t_Getter a_pGetter,
+                           const TClass *a_pType, const TPString8 &a_rcCategory, TBOOL a_bAutoInstall,
+                           const TClass *a_pSourceClass, TINT a_iSortHint) __asm__("fn_7F265D40");
     ~TGUIPropertySpecSimple();
     virtual TGUIPropertySpec *Clone() const __asm__("fn_7F265D40");
     virtual void set(TGUIDeserialisable *a_pObject, const PPropertyValue &a_rcValue) const __asm__("fn_7F265DB0");

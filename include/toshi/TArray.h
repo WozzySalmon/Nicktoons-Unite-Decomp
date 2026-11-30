@@ -19,6 +19,7 @@ public:
         T &operator*() const { return m_poArray->m_pData[m_iIndex]; }
 
         TBOOL operator!=(const Iterator &a_rIt) const { return m_iIndex != a_rIt.m_iIndex; }
+        TBOOL operator==(const Iterator &a_rIt) const { return m_iIndex == a_rIt.m_iIndex; }
 
         Iterator &operator++()
         {
