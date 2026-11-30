@@ -2,20 +2,57 @@
 #define GAME_APHASESOLDIER_H
 
 #include "game/AEnemy.h"
+#include "game/APhaseSoldierSummon.h"
 
-// Placeholder for the phase soldier itself (its unit is
-// game/Unk7F0EB920.cpp, not decompiled yet). AEnemySchedule points at the
-// enemy's AEnemy subobject plus 0x10; the code here only reads its state word
-// at 0x408 and sets it through fn_7F0EC950.
+class AAnimationBreakpointFrame;
+class APhaseSoldierBehaviour;
+class APhaseSoldierSummon;
+
+// The phase soldier (0x620 bytes), an AEnemy with locator bones and a
+// summon helper. Its code is in src/game/APhaseSoldier.cpp.
 class APhaseSoldier : public AEnemy {
-public:
-    APhaseSoldier() __asm__("fn_7F0EB920");
-    void Unk7F0EC950(TINT a_iState) __asm__("fn_7F0EC950");
+    TDECLARE_CLASS();
 
-    TUINT8 m_aUnk400[0x8]; // 0x400..0x407
-    TINT m_iUnk408;        // 0x408: the phase soldier's movement state
-    TUINT8 m_aUnk40C[0x560 - 0x40C]; // 0x40C..0x55F
-    TINT m_iUnk560;        // 0x560: tested by the behaviour's slot 14
+public:
+    APhaseSoldier();
+    virtual ~APhaseSoldier(); // slot 1
+
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void Unk7F084690(); // slot 46
+    virtual void Unk7F084708(); // slot 55
+    virtual TINT Unk7F08470C(); // slot 56
+    virtual void *Unk7F0803B8(); // slot 85
+    virtual TINT Unk145(); // slot 145
+    virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime); // slot 25
+    virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133
+    virtual APhaseSoldierBehaviour *Unk7F079730(); // slot 134
+    virtual void Unk7F0797A4(); // slot 136
+    virtual void Unk7F080534(AAnimationBreakpointFrame *a_pFrame); // slot 138
+    virtual void Unk7F0BCCC0(); // slot 147
+    virtual void Unk7F0BF248(); // slot 167
+
+    // Written out of line after the static initialiser.
+    virtual void Unk7F080464(); // slot 104
+    virtual void Unk7F08046C(); // slot 105
+    virtual void Unk7F0804C4(); // slot 121
+
+    // Non-virtual helpers (all before the static initialiser).
+    APhaseSoldierBehaviour *Unk7F0EBE84();
+    void Unk7F0EC274();
+    void Unk7F0EC3C0();
+    TBOOL Unk7F0EC400();
+    void Unk7F0EC950(TINT a_iState);
+    void Unk7F0ECF1C(void *a_pUnk);
+
+    TINT m_iUnk400;                // 0x400: locator bone name
+    TINT m_iUnk404;                // 0x404
+    TINT m_iUnk408;                // 0x408: 0, 1 or 3
+    TINT m_iUnk40C;                // 0x40C
+    APhaseSoldierSummon m_oSummon; // 0x410..0x5FF
+    TINT m_iTargetCount600;        // 0x600
+    TINT m_aiTargets604[4];        // 0x604..0x613
+    TUINT8 m_aUnk614[0xC];         // 0x614..0x61F
 };
 
 #endif

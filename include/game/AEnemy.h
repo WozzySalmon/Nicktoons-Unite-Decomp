@@ -66,6 +66,7 @@ public:
 
     // Plays a reachable animation on the object at 0xE0 (fn_7F0BFAB4).
     TBOOL Unk7F0BFAB4(const TPString8 &a_rName) __asm__("fn_7F0BFAB4");
+    void Unk7F0BDF20(TINT a_iUnk) __asm__("fn_7F0BDF20");
 
     virtual TINT Unk145() = 0; // slot 145: pure (ASyndicateGrunt returns 0, its grunts 1/2/5)
     virtual void Unk7F0C07D8() __asm__("fn_7F0C07D8"); // slot 146
@@ -109,7 +110,9 @@ public:
     virtual void Unk7F0BD0C0() __asm__("fn_7F0BD0C0"); // slot 177
     virtual void Unk7F0BD0A8() __asm__("fn_7F0BD0A8"); // slot 178
 
-    TUINT8 m_aUnk2F8[0x3C4 - 0x2F8]; // 0x2F8..0x3C3
+    TUINT8 m_aUnk2F8[8];              // 0x2F8..0x2FF
+    TINT m_iUnk300;                  // 0x300
+    TUINT8 m_aUnk304[0xC0];          // 0x304..0x3C3
     TINT m_iUnk3C4;          // 0x3C4: bit 2 is set by ADeathZone's slot 11
     TUINT8 m_aUnk3C8[0x3D4 - 0x3C8]; // 0x3C8..0x3D3
     TUINT m_uiUnk3D4;        // 0x3D4: bit 3 disables AGiantClamBehaviour's target checks

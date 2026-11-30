@@ -35,7 +35,7 @@ public:
     virtual void Unk7F07C2F0(TINT a_iUnk) __asm__("fn_7F0CF8C4"); // slot 133
     virtual void *Unk7F079730() __asm__("fn_7F0CE6DC"); // slot 134
     virtual void Unk7F0797A4() __asm__("fn_7F0CE754"); // slot 136
-    virtual void Unk7F080534() __asm__("fn_7F0CFDD4"); // slot 138
+    virtual void Unk7F080534(class AAnimationBreakpointFrame *a_pFrame) __asm__("fn_7F0CFDD4"); // slot 138
     virtual void Unk7F07BB8C() __asm__("fn_7F0CFF94"); // slot 140
     virtual TINT Unk145() __asm__("fn_7F0D174C"); // slot 145 (pure in AEnemy)
     virtual void Unk7F0BCCC0() __asm__("fn_7F0CE7C8"); // slot 147

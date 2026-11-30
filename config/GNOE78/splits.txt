@@ -1055,7 +1055,7 @@ game/AGoddardISDSchedule.cpp:
 	.rodata     start:0x80068DB0 end:0x80068FF8
 	.bss        start:0x80128E54 end:0x80128ED8
 
-game/Unk7F0EB888.cpp:
+game/APhaseSoldier.cpp:
 	.vmtext     start:0x7F0EB888 end:0x7F0ED2B0
 	.ctors      start:0x7F314BA4 end:0x7F314BA8
 	.dtors      start:0x7F315488 end:0x7F31548C

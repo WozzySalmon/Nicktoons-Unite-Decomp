@@ -14,7 +14,6 @@
 #include "game/ARandom.h"
 #include "toshi/TVector4.h"
 
-extern void Unk7F0EC3C0(APhaseSoldier *a_pOwner) __asm__("fn_7F0EC3C0");
 // Unk7F0EDBB4's squared distance and its "set" flag. In the original they
 // are a function-local static and its guard: `static TFLOAT s_fDistanceSq =
 // m_fUnk8 * m_fUnk8;` compiles to the same code, but when the unit is linked
@@ -79,7 +78,7 @@ void APhaseSoldierBehaviour::Unk7F1B7760()
         if (m_pUnkC4)
             bC4 = m_pUnkC4->m_fUnk0C == 0.0f;
         if (bC4) {
-            TBOOL bBusy = Unk7F0ED394()->m_iUnk560 != 0;
+            TBOOL bBusy = Unk7F0ED394()->m_oSummon.m_iUnk150 != 0;
             if (bBusy == 0) {
                 if (m_iUnk120 <= 2) {
                     iMode = 0x45;
@@ -118,7 +117,7 @@ void APhaseSoldierBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
         } else {
             m_iUnk130 = 0;
         }
-        Unk7F0EC3C0(Unk7F0ED394());
+        Unk7F0ED394()->Unk7F0EC3C0();
         break;
     case 0x46:
         if ((TINT)a_pUnk == 0) {

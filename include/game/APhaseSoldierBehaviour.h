@@ -54,4 +54,5 @@ inline TFLOAT APhaseSoldierBehaviour::Unk7F1B9C14()
     return g_pUnk80195B64->m_pUnk0->m_fUnk4;
 }
 
+
 #endif

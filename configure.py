@@ -720,6 +720,7 @@ config.libs = [
             Object(NonMatching, "game/APropGeneratorMain.cpp"),
             Object(NonMatching, "game/APropBreakable.cpp"),
             Object(NonMatching, "game/APropTramp.cpp"),
+            Object(NonMatching, "game/APhaseSoldier.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

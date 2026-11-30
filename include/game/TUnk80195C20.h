@@ -28,7 +28,9 @@ public:
     TFLOAT m_fUnk64;       // 0x64: compared with each entity's translation.y
     TUINT8 m_aUnk68[0x1C]; // 0x68..0x83
     TINT m_iUnk84;         // 0x84
-    TUINT8 m_aUnk88[0x28]; // 0x88
+    TUINT8 m_aUnk88[0x1C]; // 0x88..0xA3
+    class ANTWorldEntity *m_pUnkA4; // 0xA4: the summoning enemy
+    TUINT8 m_aUnkA8[0x8];  // 0xA8..0xAF
     void *m_pUnkB0;        // 0xB0
     TBOOL m_bUnkB4;        // 0xB4
     TUINT8 m_aUnkB8[0x8];  // 0xB8

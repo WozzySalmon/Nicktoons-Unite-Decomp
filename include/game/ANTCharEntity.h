@@ -113,7 +113,7 @@ public:
     virtual void Unk7F079814() __asm__("fn_7F079814"); // slot 135
     virtual void Unk7F0797A4() __asm__("fn_7F0797A4"); // slot 136
     virtual void Unk7F079888() __asm__("fn_7F079888"); // slot 137
-    virtual void Unk7F080534() __asm__("fn_7F080534"); // slot 138
+    virtual void Unk7F080534(class AAnimationBreakpointFrame *a_pFrame) __asm__("fn_7F080534"); // slot 138: APhaseSoldier reads r4
     virtual void Unk7F080538() __asm__("fn_7F080538"); // slot 139
     virtual void Unk7F07BB8C() __asm__("fn_7F07BB8C"); // slot 140
     virtual void Unk7F07C86C(TFLOAT a_fDeltaTime) __asm__("fn_7F07C86C"); // slot 141
@@ -150,7 +150,9 @@ public:
     TINT m_iUnk190;          // 0x190: set by AGiantClam
     TUINT8 m_aUnk194[0x18];  // 0x194..0x1AB
     TINT m_iUnk1AC;          // 0x1AC: decremented by AGhostRat's helper
-    TUINT8 m_aUnk1B0[0x7C];  // 0x1B0..0x22B
+    TUINT8 m_aUnk1B0[0x74];  // 0x1B0..0x223
+    void *m_pUnk224;          // 0x224
+    TUINT8 m_aUnk228[4];     // 0x228..0x22B
     TINT m_iUnk22C;          // 0x22C: set to 1 on a character in a death zone
     TUINT8 m_aUnk230[0x10];  // 0x230..0x23F
     TFLOAT m_fUnk240;        // 0x240 (0x250 in AEnemy's 0x10-based entities)

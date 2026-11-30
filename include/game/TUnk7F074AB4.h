@@ -22,6 +22,8 @@ public:
 
     TUINT8 m_aUnk18[0xC]; // 0x18..0x23
     TINT m_iUnk24;        // 0x24
+    TUINT8 m_aUnk28[0x10]; // 0x28..0x37
+    TINT m_iUnk38;        // 0x38: animation mask
 };
 
 

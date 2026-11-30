@@ -30,8 +30,8 @@ public:
            TUINT32 a_uiClassAlignment);
     ~TClass();
 
+    TObject *CreateObject() const; // a const member of TClass, as its mangled name shows
     TBOOL operator==(const TClass &a_rClass) const; // compares the names' addresses
-    TObject *CreateObject() const;
     void Initialize();
     void Deinitialize();
     TClass *GetParent() const;

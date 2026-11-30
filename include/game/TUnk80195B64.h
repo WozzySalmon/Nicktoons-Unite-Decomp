@@ -8,9 +8,11 @@
 // int and two floats, the third two floats at 0 and 0x10 and two ints at
 // 0x8 and 0xC.
 struct TUnk80195B64A {
-    TINT m_iUnk0;
-    TFLOAT m_fUnk4;
-    TFLOAT m_fUnk8;
+    TINT m_iUnk0;    // 0x0
+    TFLOAT m_fUnk4;  // 0x4
+    TFLOAT m_fUnk8;  // 0x8
+    TFLOAT m_fUnkC;  // 0xC: APhaseSoldier
+    TFLOAT m_fUnk10; // 0x10: APhaseSoldier's slot 121 stores it
 };
 
 struct TUnk80195B64B {
