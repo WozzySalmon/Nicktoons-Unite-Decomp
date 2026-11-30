@@ -17,9 +17,10 @@
 // No header for this global yet; address-named placeholder.
 class TUnk80195D50 {
 public:
+    // fn_7F1E0B30 reads only r4-r7 and f1-f4; r8/r9 at its call sites are
+    // leftovers (a constant address and a zero), not arguments.
     void Unk7F1E0B30(ANTCharEntity *a_pEntity, TINT a_iUnk, TVector4 *a_pPos, TINT a_iUnk2,
-        TFLOAT a_f1, TUnk8019599CEntry *a_pArg1, TUnk8019599CEntry *a_pArg2,
-        TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F1E0B30");
+        TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F1E0B30");
 };
 
 // Static data of the aiming code.

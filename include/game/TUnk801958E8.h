@@ -56,7 +56,9 @@ public:
 // The object fn_7F063540 (and fn_7F063D0C) returns for a hit; its type at
 // 0x3C is read by AProjectileFreezeRayCharged and AProjectileCleft.
 struct TUnk7F063540Hit {
-    TUINT8 m_aUnk00[0x3C]; // 0x0..0x3B
+    TUINT8 m_aUnk00[0x34]; // 0x0..0x33
+    TObject *m_pUnk34;     // 0x34: the hit entity's TObject (the fleabot bombs)
+    TUINT8 m_aUnk38[0x4];  // 0x38..0x3B
     TUINT32 m_uiUnk3C;     // 0x3C
 };
 

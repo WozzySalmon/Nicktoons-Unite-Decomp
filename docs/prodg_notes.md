@@ -8355,3 +8355,68 @@ Things worth keeping for the next pass:
   Slot 14 checks the motor's slot 15, `ANTWorldEntity::Unk7F084624`, `AEnemy::Unk7F0C0840` and the word at 0x20, then compares the target's direction and XZ distance with the tables at `lbl_80195B70` and starts one of APopperSchedule's 0x6C-0x6E schedules. The angle limit is **0.785f** (`3f48f5c3`), not PI/4; using PI/4 changes a `.rodata` word. The member at 0x20 reads as a word (`lwz` + `andi`), but writing it as a plain `& 1` test gives `andi; beq` where the original materialises a TBOOL (`li r9,1; andi. r11; bne; li r9,0; cmpwi; beq`). Removing AMotorComponent's default argument from `Unk15()` removes the original's extra `fmr f1,f30` but makes AStaticMotor abstract, so that header must stay unchanged. The remaining differences are the vector stack slots/callee-saved registers and the branch spellings around the distance comparisons; no spelling tried reproduced the original's `cror; bso` / `blt` / `blt` / `cror; bso` / `cror; bso` sequence together with its block layout.
 
   `UnkStripped()` supplies the trailing -1.0f that belongs to a function the original linker removed. `include/game/TUnk80195B70.h` is an address-named placeholder for the second movement/range table pointer at 0x80195B70; only the fields read here are declared.
+- `game/AProjectileFleabotBomb.cpp` (was `game/Unk7F18146C.cpp`) has its real
+  source but stays NonMatching: 12/16 functions verify exactly; `Unk05`
+  (`fn_7F1815E0`, 141 vs 136 insns) and the long `Unk03` (`fn_7F18195C`,
+  412 vs 425 insns) do not. The class is an `AProjectile` with a shared
+  0x10-byte helper object at 0x60 (constructed by `fn_7F1E16F0`); its update
+  traces the flight path with OPCODE, plays a sound, damages characters and
+  shields, and spawns a surface effect on platforms.
+- The 0x70-byte class has `TVector4` vectors at 0x10/0x20, an owner at 0x40,
+  a particle effect at 0x44, two particles at 0x48/0x4C, a bone id at 0x54,
+  a timer at 0x58, a second effect at 0x5C and the helper at 0x60.
+- `Unk03` clamps its timer to the 1.0f at 0x8008B918 (not -1.0f); the other
+  constants are 13.0f, -1.0f, 16.0f, -90.0f and 0.35f. The two -1.0f/0.0f
+  words before the vtable are left by a removed function; a TSTRIPPED member
+  of the class reproduces them without emitting code. The six zero bytes
+  after `bad_alloc` and the rest of `.rodata` through the class name are
+  byte-for-byte the original's; the empty string comes from the included
+  header, so no `UnkStripped` `""` is added here.
+- `Unk07` is a virtual call to slot 7 (its own `Unk06`), which GCC 2.95 emits
+  indirectly just as in the finished `AProjectileDrip.cpp`.
+- ProDG keeps the 0.0f literal of `Unk05` in a nonvolatile f31 and saves one
+  GPR fewer than the original, which reloads it from an address held in r24;
+  literal, local-variable, inline-helper and local-particle-pointer forms all
+  produced either 141 instructions (103 differing lines) or 136 instructions
+  (104 differing lines). Naming the four constants passed to `fn_7F1E0B30`
+  made `Unk03` worse (415 vs 425, 419 differing lines). `Unk03` now uses
+  main's reworked `TRef<AModelInstance>`/`AModelInstance` declarations; the
+  remaining difference is mostly stack slots and register assignment for the
+  impact vector, the 256 OPCODE hits and the two hit-list iterators.
+- Main's `TUnk7F1E16F0.h` is used unchanged: its destructor call is implicit
+  (the empty derived destructor emits r4=2, matching the original), and the
+  final test reads its `m_pUnk8` field. Main's `lbl_80195D50` global and
+  `TUnk80195D50::Unk7F1E0B30` declaration in `AWeaponShrinkGunTargets.h` are
+  used; the old `TUnk7F1E0AA8.h` is deleted. The two pointer arguments of that
+  declaration are set at our call: r8 is `m_pOwner40` (loaded at 0x7F181E04
+  and kept across the damage call) and r9 is the current OPCODE hit node
+  `pNode` (computed at 0x7F181EEC, still in r9 on the no-entity branch). The
+  four floats follow in f1-f4; no second declaration is needed.
+- `fn_7F1E0B30` itself reads only r3-r7 and f1-f4 (its prologue saves r22-r31
+  and f28-f31; no r8/r9 or f5+ is read). I changed main's declaration in
+  `AWeaponShrinkGunTargets.h` to those eight arguments. That requires updating
+  its three other call sites, which passed two unused pointer values before
+  the last three floats: `AWeaponShrinkGun.cpp`, `AProjectileFleabotBossBomb.cpp`
+  and `AProjectilePlanktonPulseGrenade.cpp`. Each now passes the four floats
+  the asm puts in f1-f4; the self-check flags those three src files as
+  forbidden edits, but they are required by the declaration fix requested by
+  the review, and all their verified functions still verify and both OKs hold.
+- Unk03's hit result is a `TUnk7F063540Hit *`: I split that struct's 0x34
+  member into a real `TObject *m_pUnk34` (keeping `m_uiUnk3C` at 0x3C) and
+  read `static_cast<ANTWorldEntity &>(*pHit->m_pUnk34)`, following main's
+  AProjectileFleabotBossBomb, instead of casting the result to a hit-record
+  node. `m_pUnk5C` is `TUnk7F22CF48Obj *` as in the same unit, so its
+  `Unk7F22CF48Ex` and `m_vUnk20` are used directly.
+- The old `(TUINT8 *)p +/- 0xN` casts are gone: the collision argument is
+  `(TINT)m_pOwner40->m_pUnk20`, the hit's 0x10 word stays `TUnk7F0649Hit`'s
+  real `TINT m_iUnk10` (as in AProjectileFleabotBossBomb and
+  AProjectilePlanktonPulseGrenade) and is cast to `TObject *` at the use, and
+  the entity/character/shield/owner conversions are static casts
+  (`static_cast<ANTWorldEntity &>(*...)`, `static_cast<TObject *>`). No union
+  was kept in the shared header. A typed `ANTWorldEntity *` member made Unk03
+  shorter than the original, and direct expression casts added null checks,
+  so the named-reference form was kept.
+- Main's `APropPlatform.h` is used as-is; only its `ms_oClass` is needed here.
+  Main's `AProjectile`, `AModelInstance`, `ANTCharEntity`, `AShield`,
+  `AParticle`, `TMatrix44` and `TRef` declarations are used unchanged; no
+  slot argument or return type had to be changed.

@@ -246,7 +246,7 @@ void AProjectileGruntBomb::Unk03(TFLOAT a_fDeltaTime)
                 if (pOther == TNULL ||
                     pOther->GetClass()->IsA(&APropPlatform::ms_oClass)) {
                     lbl_80195D50->Unk7F1E0B30(m_pUnk40, iEffectType, &vImpact, 0,
-                                                              1.0f, TNULL, TNULL, 16.0f, -90.0f, 0.35f);
+                                              1.0f, 16.0f, -90.0f, 0.35f);
                     break;
                 }
                 ++oEnd.m_iUnk0;

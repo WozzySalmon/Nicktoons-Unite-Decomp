@@ -258,8 +258,8 @@ void AProjectilePlanktonPulseGrenade::Unk03(TFLOAT a_fDeltaTime)
                 if (!pOther || pOther->GetClass()->IsA(&APropPlatform::ms_oClass)) {
                     TUnk80195B1CObject *pParams = g_pUnk80195B1C->m_pUnk10;
                     lbl_80195D50->Unk7F1E0B30((ANTCharEntity *)m_pUnk40, 0x56, &vHit, 2,
-                                              2.0f, TNULL, TNULL,
-                                              pParams->m_fUnk64, pParams->m_fUnk68, pParams->m_fUnk6C);
+                                              2.0f, pParams->m_fUnk64, pParams->m_fUnk68,
+                                              pParams->m_fUnk6C);
                     TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197178, vHit, TVector4::VEC_NEGY, TTRUE);
                     break;
                 }

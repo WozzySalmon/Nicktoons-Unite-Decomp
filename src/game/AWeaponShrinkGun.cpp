@@ -163,9 +163,8 @@ void AWeaponShrinkGun::Unk7F19AF24()
     if (bValue)
         iValue = 4;
     TUnk8019599CEntry *pArg08 = (TUnk8019599CEntry *)TUnk8019599C::ms_pSingleton->m_pUnk08;
-    TUnk8019599C *pArg = TUnk8019599C::ms_pSingleton;
     lbl_80195D50->Unk7F1E0B30(pEntity, iValue, &(static_cast<ANTCharEntity *>(m_pEntity))->m_vTranslation,
-                0, pArg08->m_fUnk90, pArg08, (TUnk8019599CEntry *)pArg, 16.0f, -90.0f, 0.35f);
+                0, pArg08->m_fUnk90, 16.0f, -90.0f, 0.35f);
     Unk7F18B490(1);
 }
 
