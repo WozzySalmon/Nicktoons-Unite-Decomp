@@ -32,7 +32,7 @@ public:
     virtual TINT Unk11();
     virtual void Unk12(TINT a_iUnk);
 
-    TObject *Unk7F17ECD4(TINT a_iUnk);
+    ANTWorldEntity *Unk7F17ECD4(TINT a_iUnk);
     void Unk7F17EFEC();
 
     TRef<AModelInstance> m_pUnk40; // 0x40

@@ -26,13 +26,6 @@ extern TINT lbl_80198068 __asm__("lbl_80198068");
 
 static TUnk80195678 *s_pUnk __asm__("lbl_80195678");
 
-// The OPCODE cone trace. The arguments are the start, direction, a pointer
-// the hit is returned through, a class filter and the remaining search
-// parameters; the unit that owns it is still the original's code.
-ANTWorldEntity *Unk7F064424(TUnk801958E8 *a_pWorld, const TVector4 &a_rStart,
-                            const TVector4 &a_rDirection, void **a_ppUnk,
-                            TINT a_iFilter, TINT a_iUnk1, TINT a_iUnk2,
-                            TINT a_iUnk3, TINT a_iUnk4) __asm__("fn_7F064424");
 
 TDEFINE_CLASS(AProjectileAirBlast, AProjectile, 0x10000, 16);
 
@@ -185,33 +178,40 @@ void AProjectileAirBlast::Unk03(TFLOAT a_fDeltaTime)
         oModel->Unk7F05C5A0(m_fUnk54 / fDuration);
     }
 
-    TVector4 vNeg;
+    // The trace writes the hit distance through fDist.
+    TFLOAT fDist = -1.0f;
+    TFLOAT fRadius = m_fUnk5C * 0.279f;
+
+    TVector4 vDirection;
     {
         TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());
-        oModel->Unk7F05BFBC(vNeg);
+        oModel->Unk7F05BFBC(vDirection);
     }
-    TVector4 vFlipped(-vNeg.x, -vNeg.y, -vNeg.z, vNeg.w);
+    vDirection.x = -vDirection.x;
+    vDirection.y = -vDirection.y;
+    vDirection.z = -vDirection.z;
 
     TMatrix44 oMatrix;
     {
         TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());
         oModel->Unk7F05C25C(m_iUnk50, oMatrix);
     }
-    TVector4 vPos(oMatrix.m_f41, oMatrix.m_f42, oMatrix.m_f43, m_fUnk5C * 0.279f);
+    TVector4 vPos(oMatrix.m_f41, oMatrix.m_f42, oMatrix.m_f43, oMatrix.m_f44);
+    vPos.w = fRadius;
 
-    TVector4 vScaled;
-    vScaled.Multiply(vFlipped, -1.0f);
-    void *pFound = TNULL;
-    ANTWorldEntity *pEntity = Unk7F064424(TUnk801958E8::ms_pSingleton, vPos,
-                                          TVector4::VEC_ZERO, &pFound,
-                                          (TINT)m_pUnk4C->m_pUnk20, 0, 0x20, 0xC1,
-                                          lbl_80198068);
-    if (pEntity && (TUINT)(pEntity->m_iUnk3C - 1) <= 1U) {
-        TVector4 vSum = vPos + vScaled;
-        vSum.w = 1.0f;
-        TObject &oObject = *pEntity->m_pUnk34;
-        ANTWorldEntity *pTarget = &static_cast<ANTWorldEntity &>(oObject);
-        pTarget->Unk7F084650(static_cast<TObject *>(this), m_iUnk48 != 0 ? 2 : 1, &vSum);
+    TUINT8 aUnk10[0x10];
+    ANTWorldEntity *pEntity = TUnk801958E8::ms_pSingleton->Unk7F064424(
+        &vPos, &fDist, aUnk10, m_pUnk4C->m_pUnk20, TNULL, 0x20, 0xC1, lbl_80198068);
+    if (pEntity) {
+        if ((TUINT)(pEntity->m_iUnk3C - 1) <= 1U) {
+            TVector4 vScaled;
+            vScaled.Multiply(vDirection, fDist);
+            TVector4 vSum = vPos + vScaled;
+            vSum.w = 1.0f;
+            TObject &oObject = *pEntity->m_pUnk34;
+            ANTWorldEntity *pTarget = &static_cast<ANTWorldEntity &>(oObject);
+            pTarget->Unk7F084650(static_cast<TObject *>(this), m_iUnk48 != 0 ? 2 : 1, &vSum);
+        }
     }
 }
 

@@ -17,6 +17,7 @@ public:
 class TUnk7F068444;
 
 class TObject;
+class ANTWorldEntity;
 
 class TUnk801958E8 {
 public:
@@ -41,10 +42,12 @@ public:
     // AJellyFish reads the hit object's fields, so the result is a pointer.
     TUnk7F063110Hit *Unk7F062DA0(const TVector4 &a_rcUnk, void *a_pUnk, void *a_pUnk2,
                      void *a_pUnk3, TINT a_iUnk, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F062DA0");
-    // The projectile trace, whose hit data holds the target's TObject.
-    TObject *Unk7F064424(TVector4 *a_pQuery, TFLOAT *a_pfValue, void *a_pUnk,
-                         void *a_pIgnored, void *a_pUnk2, TINT a_iUnk1, TINT a_iUnk2,
-                         TINT a_iUnk3) __asm__("fn_7F064424");
+    // The projectile trace: the entity hit, or TNULL. Its callers (AirBlast,
+    // DoomsdayLaser, GhostWail) read its type at 0x3C and the TObject it
+    // belongs to at 0x34, with no adjust on the returned pointer.
+    ANTWorldEntity *Unk7F064424(TVector4 *a_pQuery, TFLOAT *a_pfValue, void *a_pUnk,
+                                void *a_pIgnored, void *a_pUnk2, TINT a_iUnk1, TINT a_iUnk2,
+                                TINT a_iUnk3) __asm__("fn_7F064424");
     // The shorter ray cast (fn_7F063D0C): the first hit, or TNULL.
     struct TUnk7F063540Hit *Unk7F063D0C(const TVector4 &a_rStart, const TVector4 &a_rDirection,
                      TFLOAT &a_rDistance, void *a_pFilter, void *a_pCallback,

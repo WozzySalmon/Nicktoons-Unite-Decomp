@@ -63,10 +63,10 @@ void AProjectileGhostWail::Unk03(TFLOAT a_fDeltaTime)
     oQuery.w = m_fUnk8C * 0.5f;
     TVector4 oUnk;
     TFLOAT fDist = 0.0f;
-    TObject *pFound = TUnk801958E8::ms_pSingleton->Unk7F064424(
+    ANTWorldEntity *pFound = TUnk801958E8::ms_pSingleton->Unk7F064424(
         &oQuery, &fDist, &oUnk, m_pUnk44->m_pUnk20, TNULL, 0x22, 0xC1, 0x27);
     if (pFound) {
-        ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(*pFound);
+        ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(*pFound->m_pUnk34);
         switch (m_iUnk9C) {
         case 0:
             rTarget.Unk7F084650(static_cast<TObject *>(this), 0x1A, &m_vUnk10);
