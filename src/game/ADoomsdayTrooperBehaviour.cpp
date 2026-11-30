@@ -83,9 +83,9 @@ void ADoomsdayTrooperBehaviour::Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget)
             TUnk7F0AEBDCNode *pOld = m_pUnkC4;
             if (pOld != a_pTarget) {
                 if (pOld != TNULL)
-                    g_oUnk801283F8.Unk7F1C2D34((TINT)pOld->m_pUnk08);
+                    g_oUnk801283F8.Unk7F1C2D34(pOld->m_pUnk08);
                 if (a_pTarget != TNULL)
-                    g_oUnk801283F8.Unk7F1C2C54((TINT)a_pTarget->m_pUnk08);
+                    g_oUnk801283F8.Unk7F1C2C54(a_pTarget->m_pUnk08);
                 m_pUnkC4 = a_pTarget;
             }
         }

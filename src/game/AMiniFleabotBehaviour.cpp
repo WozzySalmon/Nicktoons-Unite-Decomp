@@ -28,9 +28,9 @@ void AMiniFleabotBehaviour::DeinitialiseClass() { g_oUnk801294E0.Unk7F1C29DC(); 
 void AMiniFleabotBehaviour::Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget)
 {
     if (m_pUnkC4 != TNULL)
-        g_oUnk801294E0.Unk7F1C2D34((TINT)m_pUnkC4->m_pUnk08);
+        g_oUnk801294E0.Unk7F1C2D34(m_pUnkC4->m_pUnk08);
     if (a_pTarget != TNULL)
-        g_oUnk801294E0.Unk7F1C2C54((TINT)a_pTarget->m_pUnk08);
+        g_oUnk801294E0.Unk7F1C2C54(a_pTarget->m_pUnk08);
     m_pUnkC4 = a_pTarget;
 }
 
