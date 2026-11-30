@@ -688,6 +688,7 @@ config.libs = [
             Object(NonMatching, "game/AWeaponUpgradeInfoState.cpp"),
             Object(NonMatching, "game/AProjectileVlad.cpp"),
             Object(NonMatching, "game/AProjectileDoodleBob.cpp"),
+            Object(NonMatching, "game/APropLift.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

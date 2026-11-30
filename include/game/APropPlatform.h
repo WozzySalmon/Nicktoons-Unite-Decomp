@@ -22,6 +22,8 @@ public:
 
     void Unk7F14FDE4(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime) __asm__("fn_7F14FDE4");
     void Unk7F14FC98(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime) __asm__("fn_7F14FC98");
+    // Reverses the sign of the float at 0x30 of every entry.
+    void Unk7F14FE8C() __asm__("fn_7F14FE8C");
     // APropPlatform's overrides of AWorldPropAnimated's slots (its unit is
     // still original code): they are needed here to write its vtable.
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F14F1E0"); // slot 11
@@ -58,7 +60,9 @@ public:
     TINT m_iUnk1D0;           // 0x1D0
     TUINT8 m_aUnk1D4[0xC];    // 0x1D4
     TVector4 m_vUnk1E0;       // 0x1E0
-    TUINT8 m_aUnk1F0[0x34];   // 0x1F0
+    TUINT8 m_aUnk1F0[0x8];    // 0x1F0..0x1F7
+    TINT m_iUnk1F8;           // 0x1F8
+    TUINT8 m_aUnk1FC[0x28];   // 0x1FC..0x223
     TINT m_iUnk224;           // 0x224
     TUINT8 m_aUnk228[0x8];    // 0x228
     TUnk7F0D5074 m_oEntries;  // 0x230

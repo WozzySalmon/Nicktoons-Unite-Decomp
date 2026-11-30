@@ -1,13 +1,19 @@
 #ifndef GAME_TUNK7F15000C_H
 #define GAME_TUNK7F15000C_H
 
-#include "toshi/Defines.h"
+#include "toshi/TVector4.h"
 
-// A 0x10-byte position (the first word, then three more words) passed to
-// fn_7F15000C and fn_7F150928.
+// A 0x10-byte position passed to fn_7F14F90C and fn_7F15000C. The platform
+// copies its translation into one of these positions, so the position holds
+// a TVector4 rather than a second set of words.
 struct TUnk7F15000C {
-    TINT m_i00;
-    TINT m_ai04[3];
+    TVector4 m_oPos;
+
+    TUnk7F15000C &operator=(const TVector4 &a_rVec)
+    {
+        m_oPos = a_rVec;
+        return *this;
+    }
 };
 
 #endif

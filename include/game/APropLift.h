@@ -3,18 +3,18 @@
 
 #include "game/APropPlatform.h"
 
-// Placeholder for APropLift (its unit is still the original's code): 0x270
-// bytes, with the vtables inherited from APropPlatform. The overrides below
-// are the ones in its main vtable lbl_80080770 that differ from
-// APropPlatform's; slots 84-89 are new.
+// A 0x270-byte platform that runs along a path of entries, moving between
+// them and turning around at the ends (the code is in
+// src/game/APropLift.cpp). The overrides below are the ones in its main
+// vtable that differ from APropPlatform's; slots 84-89 are new.
 class APropLift : public APropPlatform {
     TDECLARE_CLASS();
 
 public:
-    APropLift() __asm__("fn_7F14D884");
-    virtual ~APropLift(); // slot 1: fn_7F14D8EC
+    APropLift();
+    virtual ~APropLift(); // slot 1
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F14D934"); // slot 11
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor) __asm__("fn_7F1504D4"); // slot 31
     virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3) __asm__("fn_7F150428"); // slot 32
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F14ED44"); // slot 34
