@@ -67,6 +67,8 @@ public:
     void RotateX(TFLOAT a_fAngle) __asm__("fn_7F293038");
     void RotateY(TFLOAT a_fAngle) __asm__("fn_7F2930D8");
     void RotateZ(TFLOAT a_fAngle) __asm__("fn_7F293178");
+    // Calls RotateX, RotateY and RotateZ in order (fn_7F292FDC).
+    void Unk7F292FDC(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("fn_7F292FDC");
     void Scale(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("fn_7F292ED8");
     // this = a_rcParent with the rotation a_rcQuat and the translation
     // a_rcTranslation (OpenBarnyard's PushQuaternion).

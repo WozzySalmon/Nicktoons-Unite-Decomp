@@ -9641,3 +9641,49 @@ Things worth keeping:
   - `AFriendEntity` (0x2F0, parent `ANTCharEntity`, NORUNTIME) owns a `TUnk7F01D9B8` HUD message box at 0x2E0 (not main's `ACamera`) and main's `TUnk7F0873E0` helper at 0x2E8. Main's rebased header was extended, keeping its other declarations; slots 145/146 keep the signatures proven by asm (`TBOOL Unk145()`, `TBOOL Unk146(const TPString8 &)`), with `ASandy.h` consistent. `Unk7F0874B4(TINT)` takes one argument, as does `Unk7F076760` (symbol `Unk7F076760__13AFriendEntityi`).
   - Main's `ANTCharEntity.h` and `ANTWorldEntityAnimated.h` are used as rebased, including `m_iUnk2B4`, `m_pUnk2B8`, `m_iUnk2CC`, `m_vUnk2D0`, `TGenericListener` at 0xD4 and slot 31's `AMotorComponent *`. No other unit's source was edited.
 - Tool notes: `tools/fncmp.py ... -v all` crashes with `FileNotFoundError` for `out_3.9.3.o`; `tools/fncmp.py SRC --all` checks every function at once.
+- `game/AWeaponFoamGloves.cpp` (was `game/Unk7F18FBD8.cpp`) is linked as NonMatching:
+  10 of its 22 functions verify exactly (`GetClass`, both create functions,
+  both class-state functions, `Unk7F18B490`, `Unk7F190778`, `Unk7F1913E0`,
+  the static data's initialiser and the inline `Unk7F18BA04`). The
+  constructor, destructor, `Unk7F18BA14`, `Unk7F18BA10`, `Unk7F18BA0C`,
+  `Unk7F190DB8`, `Unk7F19144C`, `Unk7F1914BC`, `Unk7F191768` and
+  `Unk7F191A30` still differ. Jimmy's foam gloves (0x74 bytes, parent
+  AWeapon) load two glove models ("bob_glove_R"/"bob_glove_L"), two
+  "trail" bones and two "fx_sbtrail" effects, make two `TUnk7F1E6BEC`
+  ribbon effects (main's class, constructor fn_7F1E69A4), and drive four
+  glove timers and a ribbon trail from `Unk7F18BA0C`.
+- Its `.rodata` starts at 0x8008D230. Including `toshi/TRenderName.h`
+  before main's unmodified `AAnimatableObject.h` emits the stripped `""`
+  before TSkeleton's "[ERROR]" message, in the original's order; this
+  unit's own `TSTRIPPED` stand-ins then supply the two HAL names and the
+  three ribbon effect names. `#include <new>` first supplies `bad_alloc`.
+  `.bss` holds the 0x30-byte `TClass` and a four-float scale vector
+  (1,1,1,1) built in the static initialiser. `s_oFoamGloveScale` and
+  `s_fFoamGloveAngle` are named in C++ and renamed in `link.json`; the
+  angle constant itself is extern (a defined `const float` goes to
+  `.sdata2` under ProDG, not `.rodata`).
+- `AWeapon::Unk7F18B644`'s first parameter is now `const TVector4 &` in
+  main's shared header; its definition and the three callers were updated
+  with no change to their fncmp summaries (20/23, 8/16 and 16/19).
+  `s_fFoamGlovesAimCache` and `s_iFoamGlovesAimInitialised` are this unit's
+  `.sbss` data (renamed in `link.json`); `lbl_80197234` belongs to
+  `game/Unk7F1F53C4.cpp` and is declared in a header named for it.
+  The five remaining `.rodata` strings come from TSTRIPPED members declared
+  in the class and defined inline after it.
+- The glove/trail models are `TRef<AModelInstance>` members. The ribbon
+  walks use `TUnk7F22CE88Obj::m_oParticleList`'s `Head()`/`End()` and
+  `AParticle::m_iUnk6C`; the effect's "still running" test is
+  `pHolder->m_pUnk0->m_pUnk110->Unk7F233E20()` on main's
+  `TUnk7F22CE88Obj`. Matrix rows are read with
+  `TMatrix44::AsBasisVector4()`/`GetTranslation()`, never byte casts.
+- Settings floats live in main's shared classes at their exact offsets:
+  `TUnk801959CObject4C::m_fUnk38/0x3C` (merged into main's 0x20 pad
+  alongside its 0x44/0x48 floats) and
+  `TUnk8019599CEntry::m_fUnk78/0x7C` (split out of main's pads).
+  `TUnk7F1E6BEC` is main's class; `Unk7F1E6AEC` was added, and its
+  constructor's first parameter was changed from `TINT` to `void *`:
+  fn_7F1E69A4 stores r4 as a pointer at +0xA0 and the missile passes
+  literal 0 there, so both callers still compile and compare the same.
+- Added declarations in shared headers: `Unk7F292FDC` in `TMatrix44.h`,
+  `Unk7F233E20` on `TUnk7F22CF48Obj`. The unit does not use
+  `TUnk801959D0`/`ANTEntityManager`.

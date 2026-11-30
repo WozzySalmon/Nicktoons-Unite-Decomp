@@ -102,7 +102,10 @@ public:
     TFLOAT m_fUnk58;       // 0x58: the bomb's search radius
     TFLOAT m_fUnk5C;       // 0x5C: its radius when thrown
     TFLOAT m_fUnk60;       // 0x60: the plankton search radius
-    TUINT8 m_aUnk64[0x2C]; // 0x64..0x8F
+    TUINT8 m_aUnk64[0x14]; // 0x64..0x77
+    TFLOAT m_fUnk78;       // 0x78: AWeaponFoamGloves' glove effect speed
+    TFLOAT m_fUnk7C;       // 0x7C
+    TUINT8 m_aUnk80[0x10]; // 0x80..0x8F
     TFLOAT m_fUnk90;       // 0x90: AWeaponShrinkGun's aiming code reads it
     TUINT8 m_aUnk94[4];    // 0x94..0x97
     TFLOAT m_fUnk98;       // 0x98: AJimmyBehaviour's slot 25 reads it

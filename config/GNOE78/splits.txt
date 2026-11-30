@@ -2212,10 +2212,13 @@ game/AWeaponFlareGun.cpp:
 	.rodata     start:0x8008D100 end:0x8008D230
 	.bss        start:0x8012BC90 end:0x8012BCC0
 
-game/Unk7F18FBD8.cpp:
+game/AWeaponFoamGloves.cpp:
 	.vmtext     start:0x7F18FBD8 end:0x7F191D90
 	.ctors      start:0x7F314E58 end:0x7F314E5C
 	.dtors      start:0x7F315738 end:0x7F31573C
+	.rodata     start:0x8008D230 end:0x8008D468
+	.bss        start:0x8012BCC0 end:0x8012BD00
+	.sbss       start:0x80197430 end:0x80197438
 
 game/AWeaponFreezeRay.cpp:
 	.vmtext     start:0x7F191D90 end:0x7F192F74
