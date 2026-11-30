@@ -1141,10 +1141,12 @@ game/Unk7F1031F8.cpp:
 	.ctors      start:0x7F314BF4 end:0x7F314BF8
 	.dtors      start:0x7F3154D8 end:0x7F3154DC
 
-game/Unk7F105464.cpp:
+game/APopperBehaviour.cpp:
 	.vmtext     start:0x7F105464 end:0x7F105A7C
 	.ctors      start:0x7F314BF8 end:0x7F314BFC
 	.dtors      start:0x7F3154DC end:0x7F3154E0
+	.rodata     start:0x8006ED30 end:0x8006EFD8
+	.bss        start:0x80129698 end:0x801296C8
 
 game/APopperSchedule.cpp:
 	.vmtext     start:0x7F105A7C end:0x7F106104
