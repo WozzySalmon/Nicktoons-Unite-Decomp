@@ -1188,10 +1188,12 @@ game/Unk7F11399C.cpp:
 	.ctors      start:0x7F314C18 end:0x7F314C1C
 	.dtors      start:0x7F3154FC end:0x7F315500
 
-game/Unk7F11A790.cpp:
+game/ACalamitousBehaviour.cpp:
 	.vmtext     start:0x7F11A790 end:0x7F11B138
 	.ctors      start:0x7F314C1C end:0x7F314C20
 	.dtors      start:0x7F315500 end:0x7F315504
+	.rodata     start:0x80071E40 end:0x800720F0
+	.bss        start:0x80129DB4 end:0x80129DE4
 
 game/ACalamitousCollisionEntity.cpp:
 	.vmtext     start:0x7F11B138 end:0x7F11B4D0

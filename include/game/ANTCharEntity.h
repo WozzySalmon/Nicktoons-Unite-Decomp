@@ -139,7 +139,9 @@ public:
     TINT m_iUnk1AC;          // 0x1AC: decremented by AGhostRat's helper
     TUINT8 m_aUnk1B0[0x90];  // 0x1B0..0x23F
     TFLOAT m_fUnk240;        // 0x240 (0x250 in AEnemy's 0x10-based entities)
-    TUINT8 m_aUnk244[0x58];  // 0x244..0x29B
+    TUINT8 m_aUnk244[0x294 - 0x244]; // 0x244..0x293
+    TINT m_iUnk294;          // 0x294: ACalamitousBehaviour tests it with m_iUnk180
+    TUINT8 m_aUnk298[0x29C - 0x298]; // 0x298..0x29B
     TINT m_iUnk29C;          // 0x29C: APropPlayerTeleport tests it for Danny
     TUINT8 m_aUnk2A0[0x14];  // 0x2A0..0x2B3
     TINT m_iUnk2B4;          // 0x2B4: blocks AGhostRat's interrupt

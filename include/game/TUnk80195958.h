@@ -17,6 +17,8 @@ public:
 class TUnk80195958 : public AGameState {
 public:
     TUnk80195958Inner *m_pUnk58; // 0x58
+    TUINT8 m_aUnk5C[0x40];       // 0x5C..0x9B
+    TFLOAT m_fUnk9C;             // 0x9C: ACalamitousBehaviour sets this to 1.0f
 
     // fn_7F06EFE8 stores a_iUnk at 0x90 and 1 at 0x88.
     void Unk7F06EFE8(TINT a_iUnk) __asm__("fn_7F06EFE8");

@@ -3,17 +3,23 @@
 
 #include "game/ANTWorldEntity.h"
 
-// The entity ACalamitousSchedule's 0xC member points at: an ANTWorldEntity
-// (its vtable pointer is at 0x14, as in AGiantClamSchedule) with a pointer to
-// another entity at 0x850. The pointer is tested by the 0xAB..0xAF tasks.
+// The enemy entity whose ANTCharEntity subobject is at m_pUnk0C+0x10: the
+// code in ACalamitousSchedule and ACalamitousBehaviour reaches it with
+// ((TUINT8 *)m_pUnk0C - 0x10). The fields below are the ones those units read.
 class TUnk7F11BAB0 : public ANTWorldEntity {
 public:
     // Called with the word before the entity; the code is in ACalamitous's
     // unit and has no mangled name here.
     TBOOL Unk7F118E68() __asm__("fn_7F118E68");
+    // Fires the turret: reads the attack index at 0x41C of r3 (ACalamitous' unit).
+    void Unk7F117F2C() __asm__("fn_7F117F2C");
 
-    TUINT8 m_aUnkD0[0x780]; // 0xD0..0x84F
-    void *m_pUnk850;        // 0x850
+    TUINT8 m_aUnkD0[0x41C - 0xD0];   // 0xD0..0x41B
+    TINT m_iUnk41C;                  // 0x41C: the current attack index
+    TUINT8 m_aUnk420[0x850 - 0x420]; // 0x420..0x84F
+    void *m_pUnk850;                 // 0x850
+    TUINT8 m_aUnk854[0x4];           // 0x854..0x857
+    TFLOAT m_fUnk858;                // 0x858: 0 while the barrier is inactive
 };
 
 #endif
