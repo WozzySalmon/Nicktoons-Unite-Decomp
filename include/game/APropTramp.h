@@ -5,6 +5,7 @@
 #include "toshi/TMatrix44.h"
 
 class TUnk7F069E78;
+class APropPlatform;
 
 // A trampoline prop (0x1A0 bytes): its unit, game/Unk7F15C208.cpp, is not
 // decompiled yet. Its TClass parent is AWorldPropAnimated and its main vtable
@@ -15,6 +16,9 @@ class APropTramp : public AWorldPropAnimated {
 
 public:
     APropTramp() __asm__("fn_7F15C2A0");
+    // fn_7F15C34C builds the trampoline carried by APropTrampPlatform. It
+    // takes the pooled name (unused by the constructor) and its owner.
+    APropTramp(const TPString8 &a_rName, APropPlatform *a_pOwner) __asm__("fn_7F15C34C");
     virtual ~APropTramp(); // slot 1: fn_7F15C5B0
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F15C7D8"); // slot 11

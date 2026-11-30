@@ -1639,10 +1639,12 @@ game/APropSmallBubblePlatform.cpp:
 	.rodata     start:0x800812A8 end:0x80081648
 	.bss        start:0x8012ACC0 end:0x8012ACF0
 
-game/Unk7F150F1C.cpp:
+game/APropTrampPlatform.cpp:
 	.vmtext     start:0x7F150F1C end:0x7F15186C
 	.ctors      start:0x7F314D28 end:0x7F314D2C
 	.dtors      start:0x7F31560C end:0x7F315610
+	.rodata     start:0x80081648 end:0x800819F0
+	.bss        start:0x8012ACF0 end:0x8012AD20
 
 game/APropFlyThroughTrigger.cpp:
 	.vmtext     start:0x7F15186C end:0x7F151E38
