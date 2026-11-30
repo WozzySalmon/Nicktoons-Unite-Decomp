@@ -8429,3 +8429,34 @@ Things worth keeping for the next pass:
 - The four zero bytes after "bad_alloc" come from slot 34's `""` literal, with TRenderName.h supplying the following "[ERROR] ..." string. A `TSTRIPPED UnkStripped()` stand-in was removed: the `.rodata` bytes and both data checks still pass without it. No byte-offset pun was added to TString8 either: testing the `m_iStrLen` bitfield directly makes GCC emit the original's `lwz r0,4(rN); srwi. r9,r0,8; beq` sequence, and slot 35 verifies. (`m_iExcessLen >> 8` is always zero in an 8-bit bitfield, so it cannot be used.)
 - `Unk7F1C50C4` takes no value argument: it clears the players' 0x4DC field itself. TUnk80195958's counter-HUD pointer is at 0x60, with four bytes of padding at 0x5C. `Unk7F1C53B8` maps the "CounterType" string to a number and returns 0xB when no name matches; slot 34 turns that into 0.
 - link.json keeps the 0x80083CE0-0x80084010 `.rodata` and 0x8012AF30-0x8012AF60 `.bss` ranges. Symbol renames for the constructor, destructor, slots 34/35/43, both helpers and three vtables were applied through link_unit.py and are already in `symbols.txt` (so its final `renames` map is empty). Slot 34's copy loop is now one natural `while (iCount < count && iCount + 1 <= 0x20)` condition; that reproduces the original's `cmpw` at the top and `addi r0,i,1; cmpwi r0,0x20; ble` at the bottom, with signed `TINT iCount`. Slot 43 has no `goto`: the name search is a `for` with `i < 0x10 && pName->m_iStrLen`, and the name write-back is guarded by `i < 0x10 && !pName->m_iStrLen`, which is what distinguishes an empty slot from a match. The target loop is pointer-based with a `do ... while (*ppTarget)`. Scalar member reorderings, a nested data struct, do/while and goto forms were also tried, and all five ProDG versions give the same result for all three differing functions.
+- `game/APropValve.cpp` (was `game/Unk7F1595C8.cpp`) is linked as NonMatching:
+  13 of 16 functions and all three vtables, the class name, the pooled string
+  and the floats verify; only the helper `Unk7F159944__10APropValve`
+  (`fn_7F159944`, 112 instructions, 50 differ) does not. The build still ends
+  in both `OK`s.
+- The valve switch (0x1A0 bytes) is an `APropSwitch` named "Valve". Slot 33
+  checks for the player being Timmy (the trigger is the player's `TObject`
+  subobject, so `m_iUnk174` is at +0x15C from it) and plays the static
+  "valve_open" named animation; slot 34 calls the helper that builds it from
+  `PowerupData`, the model's named-animation set and a `TUnk7F023748`. The
+  trigger argument is passed as `void *`; cast it to a `TObject &` first and
+  use `static_cast<APlayerEntity &>(rObject)` to reach the player's `m_iUnk174`
+  (the direct pointer downcast emits a null check, the reference cast does
+  not). Slots 69 and 85 are inline after the static initialiser; 69 returns
+  twice a local float 0.4f (`f + f`, not a folded constant).
+- The helper's original code keeps dead counted-pointer increments and
+  allocates seven callee-saved registers: the first set pointer in r28, the
+  animation in r27, the null ref pointer in r29, the vector address in r30
+  and a copy of it in r25. ProDG 3.7 (and 3.5, 3.8.1, 3.9.3) put the first
+  set pointer in r27, reload the animation from the member and assign the
+  other registers one lower. `TBOOL bResult = TFALSE;` reduces the diff from
+  59 to 50; changing the TRef construction/scopes and local order, holding
+  the animation in a local pointer (which does put it in r27 and the first
+  set pointer in r28, but moves the ref-address and vector-copy registers),
+  and every ProDG version tried did not produce a match. APropSwitchSlam's
+  identical helper has the same problem.
+- The static string keeps a non-static, externally linked definition placed
+  after `TDEFINE_CLASS`: GCC then writes "APropValve" before "valve_open" in
+  `.rodata` and the `TClass` before the string in `.bss`, as the original
+  does. The constructor's null store in a `TRef` must precede reading the
+  animation set's ref pointer to match the destructor's instruction order.

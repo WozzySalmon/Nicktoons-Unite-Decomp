@@ -1766,10 +1766,12 @@ game/APropSwitchTarget.cpp:
 	.rodata     start:0x80085508 end:0x80085880
 	.bss        start:0x8012B08C end:0x8012B0BC
 
-game/Unk7F1595C8.cpp:
+game/APropValve.cpp:
 	.vmtext     start:0x7F1595C8 end:0x7F159C30
 	.ctors      start:0x7F314D78 end:0x7F314D7C
 	.dtors      start:0x7F31565C end:0x7F315660
+	.rodata     start:0x80085880 end:0x80085C00
+	.bss        start:0x8012B0BC end:0x8012B0F8
 
 game/APropAnemone.cpp:
 	.vmtext     start:0x7F159C30 end:0x7F15A8FC
