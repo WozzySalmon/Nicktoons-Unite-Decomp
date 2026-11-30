@@ -10,6 +10,7 @@
 class TUnk7F1E6C70 {
 public:
     TUnk7F1E6C70(TFLOAT a_fMin, TFLOAT a_fChangeAcc, TFLOAT a_fDuration) __asm__("fn_7F1E6C70");
+    void Unk7F1E6CE4() __asm__("fn_7F1E6CE4");
     void Unk7F1E6DA4(TFLOAT a_fDelta) __asm__("fn_7F1E6DA4");
     // Sets a mode (0 or 1) and the current value read through m_fUnk8.
     void Unk7F1E6D0C(TINT a_iMode, TFLOAT a_fValue) __asm__("fn_7F1E6D0C");

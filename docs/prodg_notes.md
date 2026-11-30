@@ -8098,3 +8098,29 @@ Things worth keeping for the next pass:
   - `AModelInstance::Unk7F05CB24` (`fn_7F05CB24`) was added to
     include/game/AModelInstance.h: slot 34 calls it on the animatable
     object's model through a TRef before rebuilding the animation.
+- `game/APickupSphere.cpp` (was `game/Unk7F1483B4.cpp`) has its real source but stays
+  NonMatching: the constructor, destructor and slot-11 update do not match, so 18 of
+  23 functions verify. It is linked with its `.rodata` and `.bss` ranges; the full
+  build prints both OKs and `tools/check_link.py` reports 0 missing names.
+- APickupSphere (0x240 bytes) is the parent of APickupSmall and APickupMega. It holds
+  two `TRef<AModelInstance>` models at 0x180/0x184, main's 0x18-byte `TUnk7F1E6C70`
+  glow controller at 0x188 and the scale/particle controller `TUnk7F1E8F14` at 0x1A0.
+  Slot 11 adds the translation delta to all three components of `m_vUnk210` and
+  passes the updated position to APickup2; slots 77-79 share the glow particle
+  effect at lbl_80195BC8 and its counter lbl_80195BCC; slots 80-82 set flash values.
+- `fn_7F0D11F4` has one shared declaration, in AModelInstance.h, with the
+  `TRef<AModelInstance> *` type the asm and APickupSubquestToken prove; this unit
+  no longer declares it locally with `const void *`. `TUnk7F1E6C70.h` keeps only
+  the one `Unk7F1E6CE4` method this unit needs added to main's class; the delta
+  components are stored in `m_vUnk210`, not in the glow object.
+- APickup2's fields at 0x134..0x15C use the same names as the APickup2 unit
+  (`m_iUnk134`, `m_aUnk138`, `m_vUnk140`, `m_fUnk150`, `m_fUnk154`). Main's
+  `APickupSphere.h` already had the correct constructor, slot-79 `TINT` and float
+  slot-80..82 signatures; only `TDECLARE_CLASS()`, the verified members and
+  removal of `__asm__` labels on this unit's functions were needed.
+- Matching details: the effect code needs a `TBOOL` local computed from the
+  particle pointer before the branch, and the helper call must be outside the
+  if/else. Counted models use main's `TRef`, the matrix is `TMatrix44::IDENTITY`,
+  `Unk7F05BBDC` is main's const member, and `lbl_801958A0` is read through main's
+  declaration. Changing APickupMega's slot-79 signature shifts later `.rodata`
+  by 0x10 and breaks the OK check, so main's declaration is kept.

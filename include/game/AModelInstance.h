@@ -4,6 +4,7 @@
 #include "toshi/Defines.h"
 #include "toshi/TEvent.h"
 #include "toshi/TMatrix44.h"
+#include "toshi/TRef.h"
 #include "toshi/TVector4.h"
 
 class TString8;
@@ -116,5 +117,8 @@ public:
     // Scales the model's size (called by the two pickup helpers).
     void Unk7F05D520(TFLOAT a_fUnk) __asm__("fn_7F05D520");
 };
+
+// Compares the first word of a TRef's pointer with a_iUnk (fn_7F0D11F4).
+TBOOL Unk7F0D11F4(TINT a_iUnk, TRef<AModelInstance> *a_pRef) __asm__("fn_7F0D11F4");
 
 #endif

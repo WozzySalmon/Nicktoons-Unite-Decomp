@@ -1563,10 +1563,12 @@ game/APickupSolid.cpp:
 	.rodata     start:0x8007EF10 end:0x8007F2E8
 	.bss        start:0x8012AB00 end:0x8012AB30
 
-game/Unk7F1483B4.cpp:
+game/APickupSphere.cpp:
 	.vmtext     start:0x7F1483B4 end:0x7F14934C
 	.ctors      start:0x7F314D04 end:0x7F314D08
 	.dtors      start:0x7F3155E8 end:0x7F3155EC
+	.rodata     start:0x8007F2E8 end:0x8007F678
+	.bss        start:0x8012AB30 end:0x8012AB60
 
 game/APickupSubquestToken.cpp:
 	.vmtext     start:0x7F14934C end:0x7F14A7A4

@@ -41,10 +41,15 @@ public:
     virtual void Unk7F1423E4() __asm__("fn_7F1423E4"); // slot 78
     virtual void Unk7F142E48(TINT a_iUnk) __asm__("fn_7F142E48"); // slot 79: every override reads r4
 
-    TUINT8 m_aUnk110[0x10];          // 0x110..0x11F
+    TFLOAT m_fUnk110;                // 0x110: read as a float by APickupSphere
+    TUINT8 m_aUnk114[0xC];           // 0x114..0x11F
     TVector4 m_vUnk120;              // 0x120: its Magnitude is scaled by APickupSolid
     TINT m_iUnk130;                  // 0x130
-    TUINT8 m_aUnk134[0x24];          // 0x134..0x157
+    TINT m_iUnk134;                  // 0x134
+    TUINT8 m_aUnk138[0x8];           // 0x138..0x13F
+    TVector4 m_vUnk140;              // 0x140
+    TFLOAT m_fUnk150;                // 0x150
+    TFLOAT m_fUnk154;                // 0x154
     TINT m_iUnk158;                  // 0x158: checked by APickupSolid's slot-11 override
     TUINT32 m_uiUnk15C;              // 0x15C: set to 4 by APickupHealth
     TUINT8 m_aUnk160[0x180 - 0x160]; // 0x160..0x17F
