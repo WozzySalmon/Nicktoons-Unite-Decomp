@@ -30,21 +30,21 @@ void AWeaponGhostFist::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 void AWeaponGhostFist::Unk7F1934CC(const TVector4 &a_rVec, const TVector4 &a_rVec1)
 {
     m_unk10.Unk7F1E5320(a_rVec);
-    if (TUnk80195C40::ms_pSingleton->Unk7F196290(Unk7F196500(0), 0) == 2)
+    if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) == 2)
         m_unk20.Unk7F1E5320(a_rVec1);
 }
 
 void AWeaponGhostFist::Unk7F18BA1C()
 {
     m_unk10.Unk7F1E53A8();
-    if (TUnk80195C40::ms_pSingleton->Unk7F196290(Unk7F196500(0), 0) == 2)
+    if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) == 2)
         m_unk20.Unk7F1E53A8();
 }
 
 void AWeaponGhostFist::Unk7F19358C(const TVector4 &a_rVec, const TVector4 &a_rVec1)
 {
     m_unk10.Unk7F1E5410(a_rVec);
-    if (TUnk80195C40::ms_pSingleton->Unk7F196290(Unk7F196500(0), 0) == 2)
+    if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) == 2)
         m_unk20.Unk7F1E5410(a_rVec1);
 }
 
@@ -52,7 +52,7 @@ void AWeaponGhostFist::Unk7F1935F0(const TVector4 &a_rVec, const TVector4 &a_rVe
 {
     m_vec40 = a_rVec;
     m_unk10.Unk7F1E5410(a_rVec1);
-    if (TUnk80195C40::ms_pSingleton->Unk7F196290(Unk7F196500(0), 0) == 2)
+    if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) == 2)
         m_unk20.Unk7F1E5410(a_rVec2);
 }
 
@@ -60,7 +60,7 @@ void AWeaponGhostFist::Unk7F193680(const TVector4 &a_rVec)
 {
     m_fUnk30 = 0.0f;
     m_unk10.Unk7F1E53A8();
-    TINT iState = TUnk80195C40::ms_pSingleton->Unk7F196290(Unk7F196500(0), 0);
+    TINT iState = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0);
     if (iState == 2)
         m_unk20.Unk7F1E53A8();
 

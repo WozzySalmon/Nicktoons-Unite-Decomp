@@ -201,7 +201,7 @@ void AWeaponAirBlaster::Unk7F18C500(const TVector4 *a_pVec)
     oMatrix.Unk7F293358(6.2831855f * ARandom::ms_pSingleton->m_oRandom.GetFloat());
     if (m_iState == 2)
         Unk7F18B8E0(1, 2, 4);
-    TINT iValue = TUnk80195C40::ms_pSingleton->Unk7F196290(Unk7F196500(8), 8) ^ 2;
+    TINT iValue = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(8), 8) ^ 2;
     if (m_iState == 2) {
       if (iValue == 1) {
         TVector4 vDir = vForward;

@@ -68,7 +68,7 @@ void AProjectilePocketPoofer::Unk7F186EC4(TUnk7F16D5C4 *a_pOwner, TINT a_iType)
         lbl_801971B0, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk48) {
         TUnk7F22CE88Obj *pObj = ((TUnk7F22CE88Obj *)m_pUnk48)->Unk7F22CE88Ex(lbl_801971B0);
-        TINT iType = TUnk80195C40::ms_pSingleton->Unk7F196290(Unk7F196500(0xC), 0xC);
+        TINT iType = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0xC), 0xC);
         AParticle *pParticle = (AParticle *)pObj->Unk7F233D80();
         if ((m_pUnk50 = pParticle) != TNULL) {
             TFLOAT fUnk5C;
@@ -142,7 +142,7 @@ void AProjectilePocketPoofer::Unk03(TFLOAT a_fDeltaTime)
     TVector4 vDelta = m_vUnk10 - vPrev;
     TVector4 oCopy = vDelta;
     fMag = oCopy.NormaliseMag();
-    TINT iType = TUnk80195C40::ms_pSingleton->Unk7F196290(Unk7F196500(0xC), 0xC);
+    TINT iType = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0xC), 0xC);
     TINT iParam = 0;
     if (iType == 2)
         iParam = !(m_iUnk54 ^ 1);

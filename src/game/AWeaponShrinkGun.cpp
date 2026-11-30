@@ -82,7 +82,7 @@ void AWeaponShrinkGun::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     if (iIndex > -1) {
         TUINT uiState = (TUINT)(pEffects[iIndex].m_iUnk7C - 2);
         if (uiState <= 1 && iIndex <= 3) {
-            if (TUnk80195C40::ms_pSingleton->Unk7F196290(Unk7F196500(9), 9) == 2) {
+            if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(9), 9) == 2) {
                 ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(m_pEntity);
                 ANTWorldEntity *pCurrent = m_aUnk2E8[iIndex];
                 TVector4 oBase = pCurrent->m_vTranslation;
@@ -157,7 +157,7 @@ void AWeaponShrinkGun::Unk7F19AF24()
 {
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
     ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(m_pEntity);
-    TINT iType = Unk7F196500(9);
+    TINT iType = TUnk80195C40::Unk7F196500(9);
     TBOOL bValue = pManager->Unk7F196290(iType, 9) == 0;
     TINT iValue = 5;
     if (bValue)

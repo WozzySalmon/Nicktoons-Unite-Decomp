@@ -52,7 +52,7 @@ TBOOL AWeapon::Unk7F18B4BC()
 {
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
     TINT iParam = Unk7F18BA04();
-    void *pEntity = (void *)Unk7F196500(iParam);
+    void *pEntity = (void *)TUnk80195C40::Unk7F196500(iParam);
     if (pManager->Unk7F196290((TINT)pEntity, iParam) == 0)
         return TFALSE;
     return TTRUE;

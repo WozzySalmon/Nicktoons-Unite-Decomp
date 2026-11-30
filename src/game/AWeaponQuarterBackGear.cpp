@@ -211,7 +211,7 @@ void AWeaponQuarterBackGear::Unk7F19839C()
         vDirection.NormaliseXZ();
         TVector4 vForward = ((APlayerEntity *)m_pEntity)->Unk7F084050();
         if (!(vForward.GetAngleBetweenVector(vDirection) > fLimit)) {
-            TINT iType = TUnk80195C40::ms_pSingleton->Unk7F196290(Unk7F196500(0xB), 0xB);
+            TINT iType = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0xB), 0xB);
             if (m_bUnk14 == 1) {
                 switch (iType) {
                 case 1:

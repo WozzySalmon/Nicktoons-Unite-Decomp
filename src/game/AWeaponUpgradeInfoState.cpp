@@ -192,7 +192,7 @@ void AWeaponUpgradeInfoState::OnInsertion()
     m_pUnk5C = new TUnk7F2AE940();
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
     TINT iId, iName;
-    if (pManager->Unk7F196290(Unk7F196500(iIndex), iIndex) == 1) {
+    if (pManager->Unk7F196290(TUnk80195C40::Unk7F196500(iIndex), iIndex) == 1) {
         iId = ms_aUpgradeText[iIndex].m_iId2;
         iName = ms_aUpgradeText[iIndex].m_iName2;
     } else {
