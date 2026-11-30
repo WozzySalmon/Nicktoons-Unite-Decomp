@@ -1914,10 +1914,12 @@ game/ARespawnPoint.cpp:
 	.rodata     start:0x800875F8 end:0x80087888
 	.bss        start:0x8012B2A0 end:0x8012B2D0
 
-game/Unk7F1605DC.cpp:
+game/APropBreakable.cpp:
 	.vmtext     start:0x7F1605DC end:0x7F1617F0
 	.ctors      start:0x7F314DA0 end:0x7F314DA4
 	.dtors      start:0x7F315684 end:0x7F315688
+	.rodata     start:0x80087888 end:0x80087CD8
+	.bss        start:0x8012B2D0 end:0x8012B300
 
 game/Unk7F1617F0.cpp:
 	.vmtext     start:0x7F1617F0 end:0x7F1684F4

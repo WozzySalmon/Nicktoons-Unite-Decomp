@@ -2,6 +2,7 @@
 #define TOSHI_T2DYNAMICVECTOR_H
 
 #include "toshi/T2Allocator.h"
+#include "toshi/TUtil.h"
 
 // fn_7F28FD20 turns a float difference into a comparison result (its own
 // unit is still the original code; the name is unknown).
@@ -49,11 +50,25 @@ public:
     class Iterator {
     public:
         Iterator() {}
+        Iterator(const Iterator &a_rOther)
+            : m_iIndex(a_rOther.m_iIndex), m_pVector(a_rOther.m_pVector)
+        {
+        }
         Iterator(T2DynamicVector *a_pVector, TINT a_iIndex);
+        // APropBreakable's vector instances use the argument order of the
+        // original's Iterator constructor.
+        Iterator(TINT a_iIndex, T2DynamicVector *a_pVector)
+            : m_iIndex(a_iIndex), m_pVector(a_pVector)
+        {
+        }
 
         T &Value() { return (*m_pVector)[m_iIndex]; }
         T *Get() { return &(*m_pVector)[m_iIndex]; }
         TINT Index() const { return m_iIndex; }
+        TBOOL operator==(const Iterator &a_rOther) const
+        {
+            return m_iIndex == a_rOther.m_iIndex && m_pVector == a_rOther.m_pVector;
+        }
 
         TINT m_iIndex;              // 0x0
         T2DynamicVector *m_pVector; // 0x4
@@ -81,6 +96,8 @@ public:
     Iterator Begin();
     Iterator End();
     Iterator Insert(const Iterator &a_rIt, const T &a_rItem);
+    Iterator Find(const T &a_rValue);
+    Iterator Erase(const Iterator &a_rIterator);
     TINT Unk7F076214(T a_rFirst, T a_rSecond) const;
 
     T &operator[](TINT a_iIndex) { return ((T *)m_poElements)[a_iIndex]; }
@@ -156,13 +173,39 @@ TBOOL T2DynamicVector<T>::IsEmpty() const
 template <class T>
 typename T2DynamicVector<T>::Iterator T2DynamicVector<T>::Begin()
 {
-    return Iterator(this, 0);
+    return Iterator(0, this);
 }
 
 template <class T>
 typename T2DynamicVector<T>::Iterator T2DynamicVector<T>::End()
 {
-    return Iterator(this, m_iNumElements);
+    return Iterator(m_iNumElements, this);
+}
+
+template <class T>
+typename T2DynamicVector<T>::Iterator T2DynamicVector<T>::Find(const T &a_rValue)
+{
+    Iterator itEnd = Begin();
+    Iterator it = itEnd;
+    for (;;) {
+        itEnd = End();
+        if (it == itEnd)
+            break;
+        if ((*this)[it.m_iIndex] == a_rValue)
+            return it;
+        it.m_iIndex++;
+    }
+    return End();
+}
+
+template <class T>
+typename T2DynamicVector<T>::Iterator T2DynamicVector<T>::Erase(const Iterator &a_rIterator)
+{
+    TINT iIndex = a_rIterator.m_iIndex;
+    T *pElement = &(*this)[iIndex];
+    TUtil::MemMove(pElement, pElement + 1, (m_iNumElements - iIndex - 1) * sizeof(T));
+    m_iNumElements--;
+    return Iterator(iIndex, this);
 }
 
 #endif

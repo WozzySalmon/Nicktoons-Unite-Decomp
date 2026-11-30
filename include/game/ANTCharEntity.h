@@ -68,7 +68,7 @@ public:
     // fn_7F0803DC stores r4 at 0x174.
     virtual void Unk7F0803DC(TINT a_iState) __asm__("fn_7F0803DC"); // slot 95
     virtual void Unk7F07CB10() __asm__("fn_7F07CB10"); // slot 96
-    virtual void Unk7F08045C() __asm__("fn_7F08045C"); // slot 97
+    virtual TINT Unk7F08045C() __asm__("fn_7F08045C"); // slot 97: APropBreakable subtracts its result
     virtual void Unk7F07DD00() __asm__("fn_7F07DD00"); // slot 98
     virtual void Unk7F07E24C() __asm__("fn_7F07E24C"); // slot 99
     virtual void Unk7F07E374() __asm__("fn_7F07E374"); // slot 100

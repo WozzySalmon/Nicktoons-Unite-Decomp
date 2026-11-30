@@ -14,6 +14,9 @@ class APropPickupable : public AWorldPropAnimated {
 
 public:
     APropPickupable(TINT a_i188, TINT a_i18C, TFLOAT a_f190, TFLOAT a_f1F8, TFLOAT a_f200) __asm__("fn_7F16877C");
+    // fn_7F16859C is the same constructor with its two float arguments fixed
+    // to the constants in that function; APropBreakable calls it.
+    APropPickupable(TINT a_i188, TINT a_i18C) __asm__("fn_7F16859C");
     virtual ~APropPickupable(); // slot 1
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F168BA8"); // slot 11
@@ -27,7 +30,9 @@ public:
     virtual void Unk85() __asm__("fn_7F16A18C"); // slot 85
     virtual TBOOL Unk86() __asm__("fn_7F16A194"); // slot 86: APropBomb's slot 49 tests it
     virtual void Unk87() __asm__("fn_7F16A1AC"); // slot 87
-    virtual void Unk88() __asm__("fn_7F168AB8"); // slot 88
+    // fn_7F168AB8 reads two data blocks (0x40 and 0x10 bytes) through its
+    // first two arguments and two words through the last two.
+    virtual void Unk88(const void *a_pUnk0, const void *a_pUnk1, TINT a_iUnk2, TINT a_iUnk3, TFLOAT a_fUnk4, TFLOAT a_fUnk5) __asm__("fn_7F168AB8"); // slot 88
     virtual void Unk89() __asm__("fn_7F16A19C"); // slot 89
     virtual TBOOL Unk90() __asm__("fn_7F16A1A4"); // slot 90: APropBomb's override returns 1
     virtual void Unk91() __asm__("fn_7F16A034"); // slot 91
@@ -42,7 +47,7 @@ public:
     TUINT8 m_aUnk1A8[0x204 - 0x1A8]; // 0x1A8..0x203
     TINT m_iUnk204;     // 0x204
     ANTWorldEntity *m_pUnk208; // 0x208: the entity the bomb hit
-    TUINT8 m_aUnk20C[0x24C - 0x20C]; // 0x20C..0x24B
+    TUINT8 m_aUnk20C[0x250 - 0x20C]; // 0x20C..0x24F: TClass size 0x250
 };
 
 #endif

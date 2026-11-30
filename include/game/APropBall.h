@@ -26,7 +26,7 @@ public:
     void Unk7F1244CC();
     void Unk7F1246DC(TPString8 &a_rName);
 
-    TUINT8 m_aPad24C[0x8]; // 0x24C..0x253: keeps the members below 8-aligned
+    TUINT8 m_aPad250[0x4]; // 0x250..0x253: keeps the members below 8-aligned
     TINT m_iUnk254; // 0x254
     TRef<AModelInstance> m_oRef258; // 0x258
     TRef<AModelInstance> m_oRef25C; // 0x25C

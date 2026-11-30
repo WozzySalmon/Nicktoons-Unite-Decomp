@@ -50,7 +50,6 @@ public:
     void Unk7F1274CC();
 
 
-    TUINT8 m_aUnk24C[4]; // 0x24C..0x24F
     TINT m_iUnk250;      // 0x250: the bomb's index, read by the manager
     TINT m_iUnk254;      // 0x254: the bomb's state
     TFLOAT m_fUnk258;    // 0x258: the countdown

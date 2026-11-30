@@ -154,7 +154,7 @@ public:
     virtual TFLOAT Unk7F0846AC() __asm__("fn_7F0846AC"); // slot 50
     virtual TINT Unk7F0846B4() __asm__("fn_7F0846B4"); // slot 51
     virtual TBOOL Unk7F0846BC() __asm__("fn_7F0846BC"); // slot 52
-    virtual void Unk7F0846C4() __asm__("fn_7F0846C4"); // slot 53
+    virtual TINT Unk7F0846C4() __asm__("fn_7F0846C4"); // slot 53: APropBreakable compares the result with 1
     virtual void Unk7F0846CC() __asm__("fn_7F0846CC"); // slot 54
     virtual void Unk7F084708() __asm__("fn_7F084708"); // slot 55
     virtual TINT Unk7F08470C() __asm__("fn_7F08470C"); // slot 56: the original returns 0 or 1
