@@ -10485,3 +10485,24 @@ GetClass, CreateTObject, CreateTObjectInPlace, InitialiseClass, DeinitialiseClas
     !! mr r30,r3                                          mr r29, r3
     !! stw r0,52(r1)                                      addi r5, r1, 0x30
     ```
+- Linked as `Object(NonMatching, "game/AWeaponRemedy.cpp")` in `configure.py` (unit `game/Unk7F198E30.cpp`, rodata 0x8008DF98-0x8008E0E8, bss 0x8012BEE0-0x8012BF10).
+- `python3 configure.py && rm -f build/GNOE78/ok && ninja`: `build/GNOE78/main.dol: OK`, `build/GNOE78/vmtext.bin: OK`.
+- `build/GNOE78/main.dol` sha1: `b3a22ad27d8880bd0e929cd3ef66b55193f3f10e`
+- `build/GNOE78/vmtext.bin` sha1: `d4972ba6344c67b7b58230e6b8d6a46ea270591d`
+- `python3 tools/check_link.py`: `210 linked units checked, 0 missing names`.
+- `python3 tools/fncmp.py --all src/game/AWeaponRemedy.cpp`: **17/24 VERIFIED, 2 UNVERIFIED, 5 differ** (ProDG 3.7).
+
+- `AWeaponRemedy::m_aUnk90` byte-array storage replaced with real member `TUnk7F1E6C70 m_oUnk90; // 0x90`, constructed in ctor init list; uses `&m_oUnk90`/`m_oUnk90.` (no placement-new byte array).
+- Removed unrelated-class casts in AWeaponRemedy: `TUnk7F21D4E8::Unk7F21D4E8(...)` now returns `TUnk7F22CF48Obj *` (declared once in `include/game/AAnimationBreakpointParticles.h`); `TUnk7F22CF48Obj` declares `Unk7F22CE88Ex` (`fn_7F22CE88`, same getter as asm `lwz r3,0x110(r3); blr`) in `include/game/AWeaponWaterSprayImpl.h`. `m_pUnk80/m_pUnk84` remain `TUnk7F22CF48Obj*`; `m_pUnk88` remains `TUnk7F22CE88Obj*` (different object kind returned by `Unk7F22CE88Ex`).
+- No other unit source files changed. Full build still OK.
+
+- Config restored from HEAD and relinked via `link.json` + `tools/link_unit.py`.
+- `m_pUnk8C` is `TRef<AModelInstance>` (TRef semantics). Uses `TMatrix44::IDENTITY`, main AAnimatableObject API.
+- No `extern "C"`/fn-named C++ calls in AWeaponRemedy.cpp. Uses `AEntityHash::ms_pSingleton->Unk7F075B94(..., 0, 500, 0, 2.0f)` and `TUnk7F1F9CB0::ms_pSingleton->Unk7F1F9D14(5, pPlayer)` with asm label on declaration.
+
+VERIFIED: GetClass__C13AWeaponRemedy, CreateTObject__13AWeaponRemedy, CreateTObjectInPlace__13AWeaponRemedyPv, InitialiseClass__13AWeaponRemedy, DeinitialiseClass__13AWeaponRemedy, _._13AWeaponRemedy, Unk7F1992F4__13AWeaponRemedy, Unk7F199328__13AWeaponRemedy, Unk7F199354__13AWeaponRemedy, Unk7F199490__13AWeaponRemedyi, Unk7F199594__13AWeaponRemedy, Unk7F19A038__13AWeaponRemedyi, Unk7F19A128__13AWeaponRemedy, Unk7F19A1C8__13AWeaponRemedyi, __static_initialization_and_destruction_0, Unk7F18BA04__13AWeaponRemedy, Unk7F18B4BC__13AWeaponRemedy.
+UNVERIFIED: _GLOBAL_.I.GetClass__C13AWeaponRemedy, _GLOBAL_.D.GetClass__C13AWeaponRemedy (1 unverified target each).
+DIFFERS: __13AWeaponRemedyP9TPString8 (248 vs 217, 237 differ), Unk7F18BA14__13AWeaponRemedyPv (63 vs 64, 21 differ), Unk7F199498__13AWeaponRemedy (62 vs 63, 41 differ), Unk7F18BA0C__13AWeaponRemedyf (659 vs 672, 665 differ), Unk7F19A214__13AWeaponRemedy (220 vs 216, 212 differ).
+
+- 5 functions still differ structurally (stack frame/register allocation/TRef local copy/destroy ordering/control flow). BA14/498 are 1 insn off; ctor/BA0C/A214 are larger mismatches.
+- Unit remains `NonMatching`; switching to `Matching` would break required `main.dol`/`vmtext.bin` sha1 OK checks.

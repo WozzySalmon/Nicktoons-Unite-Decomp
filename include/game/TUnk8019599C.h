@@ -68,7 +68,22 @@ public:
     TUINT8 m_aUnkE8[4];    // 0xE8
     TFLOAT m_fUnkEC;       // 0xEC: ACrystalFire reads these two bounds
     TFLOAT m_fUnkF0;       // 0xF0
-    TUINT8 m_aUnkF4[0x48]; // 0xF4
+    TUINT8 m_aUnkF4[0xC];  // 0xF4..0xFF
+    TFLOAT m_fUnk100;      // 0x100
+    TFLOAT m_fUnk104;      // 0x104
+    TFLOAT m_fUnk108;      // 0x108
+    TFLOAT m_fUnk10C;      // 0x10C
+    TFLOAT m_fUnk110;      // 0x110
+    TFLOAT m_fUnk114;      // 0x114
+    TFLOAT m_fUnk118;      // 0x118
+    TFLOAT m_fUnk11C;      // 0x11C
+    TFLOAT m_fUnk120;      // 0x120
+    TFLOAT m_fUnk124;      // 0x124
+    TFLOAT m_fUnk128;      // 0x128
+    TFLOAT m_fUnk12C;      // 0x12C
+    TFLOAT m_fUnk130;      // 0x130
+    TFLOAT m_fUnk134;      // 0x134
+    TUINT8 m_aUnk138[4];   // 0x138..0x13B
     TFLOAT m_fUnk13C;      // 0x13C
     TUINT8 m_aUnk140[0x154 - 0x140]; // 0x140..0x153
     TFLOAT m_fUnk154;      // 0x154: the ghost fist's speed when flag 4 is set
@@ -103,7 +118,10 @@ public:
     TFLOAT m_fUnk58;       // 0x58: the bomb's search radius
     TFLOAT m_fUnk5C;       // 0x5C: its radius when thrown
     TFLOAT m_fUnk60;       // 0x60: the plankton search radius
-    TUINT8 m_aUnk64[0x14]; // 0x64..0x77
+    TUINT8 m_aUnk64[0x8];  // 0x64..0x6B
+    TINT m_iUnk6C;         // 0x6C: AWeaponRemedy reads these three
+    TINT m_iUnk70;         // 0x70
+    TINT m_iUnk74;         // 0x74
     TFLOAT m_fUnk78;       // 0x78: AWeaponFoamGloves' glove effect speed
     TFLOAT m_fUnk7C;       // 0x7C
     TUINT8 m_aUnk80[0x10]; // 0x80..0x8F

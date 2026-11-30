@@ -2296,10 +2296,12 @@ game/AWeaponQuarterBackGear.cpp:
 	.rodata     start:0x8008DE28 end:0x8008DF98
 	.bss        start:0x8012BEB0 end:0x8012BEE0
 
-game/Unk7F198E30.cpp:
+game/AWeaponRemedy.cpp:
 	.vmtext     start:0x7F198E30 end:0x7F19A674
 	.ctors      start:0x7F314E80 end:0x7F314E84
 	.dtors      start:0x7F315760 end:0x7F315764
+	.rodata     start:0x8008DF98 end:0x8008E0E8
+	.bss        start:0x8012BEE0 end:0x8012BF10
 
 game/AWeaponShrinkGun.cpp:
 	.vmtext     start:0x7F19A674 end:0x7F19B2BC

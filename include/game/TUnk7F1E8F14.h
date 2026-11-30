@@ -13,6 +13,7 @@ class AParticle;
 class TUnk7F1E8F14 {
 public:
     TUnk7F1E8F14() __asm__("fn_7F1E8F14");
+    void Unk7F1E8EDC(const TVector4 &a_rcVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F1E8EDC");
     void Unk7F1E8F20(const TVector4 &a_rcVector, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F1E8F20");
     void Unk7F1E8F50(AParticle *a_pParticle) __asm__("fn_7F1E8F50");
     void Unk7F1E8FDC() __asm__("fn_7F1E8FDC");

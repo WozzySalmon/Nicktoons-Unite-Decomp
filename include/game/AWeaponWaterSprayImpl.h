@@ -19,6 +19,7 @@ class TUnk7F22CE88Obj;
 
 class TUnk7F22CF48Obj {
 public:
+    TUnk7F22CE88Obj *Unk7F22CE88Ex(const class TPString8 &a_rName) __asm__("fn_7F22CE88");
     void Unk7F22CF48Ex(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F22CF48");
     void Unk7F22CF78() __asm__("fn_7F22CF78");
 
