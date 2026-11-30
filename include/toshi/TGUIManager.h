@@ -6,6 +6,7 @@
 #include "toshi/TNodeList.h"
 #include "toshi/TSumOfMinterms.h"
 
+class TGUIComponentInfo;
 class TGUIStyle;
 class TGUITextureFactory;
 class TGUITextureSection;
@@ -27,6 +28,10 @@ public:
     // Registers a widget class's description (the widget classes' static
     // initialisers call it; the code is in another unit).
     static void AddWidgetClass(TGUIWidgetInfo *a_pInfo) __asm__("fn_7F264CC4");
+
+    // Registers a component class's description (OpenBarnyard's
+    // TGUIManager::AddComponentClass; the code is in another unit).
+    static void AddComponentClass(TGUIComponentInfo *a_pInfo) __asm__("fn_7F264CF4");
 
     // OpenBarnyard's error reports: one message, or a class name and a
     // message. Both are in another unit and keep their addresses.

@@ -3310,10 +3310,12 @@ game/Unk7F27DB0C.cpp:
 	.ctors      start:0x7F315108 end:0x7F31510C
 	.dtors      start:0x7F3159B4 end:0x7F3159B8
 
-game/Unk7F27E5B4.cpp:
+game/TGUIIconComponent.cpp:
 	.vmtext     start:0x7F27E5B4 end:0x7F27ECA8
 	.ctors      start:0x7F31510C end:0x7F315110
 	.dtors      start:0x7F3159B8 end:0x7F3159BC
+	.rodata     start:0x800AC980 end:0x800ACA28
+	.bss        start:0x8012E73C end:0x8012E798
 
 game/Unk7F27ECA8.cpp:
 	.vmtext     start:0x7F27ECA8 end:0x7F27F8F4

@@ -36,6 +36,9 @@ TFLOAT Lerp(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fT) __asm__("fn_7F28FBDC");
 // it on the cosine of an angle). OpenBarnyard has no copy.
 void Unk7F28FC74(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("fn_7F28FC74");
 
+// The integer form of the clamp (OpenBarnyard's TMath::Clip), in place.
+void Unk7F28FCA0(TINT &a_rValue, TINT a_iMin, TINT a_iMax) __asm__("fn_7F28FCA0");
+
 inline TFLOAT Abs(TFLOAT a_fValue) { return __builtin_fabsf(a_fValue); }
 
 // Writes the sine and the cosine of a_fAngle (AParticleEmitRing's call

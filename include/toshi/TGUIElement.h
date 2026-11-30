@@ -8,7 +8,9 @@
 
 class PProperties;
 class PPropertyValue;
+class TGUIDisplayContext;
 class TGUIFont;
+class TGUIRectangle;
 class TGUITextureSection;
 
 // A part of a TGUIComponent (OpenBarnyard's TGUI/TGUIElement.h): a texture
@@ -30,6 +32,13 @@ public:
         Fill_NUMOF = 3
     };
 
+    // From OpenBarnyard's TGUI/TGUIElement.cpp; the code is in
+    // game/Unk7F27ADA4.cpp, which has no decompiled source yet. The
+    // destructor is declared without a name label: ProDG drops calls to
+    // destructors that carry one.
+    TGUIElement() __asm__("fn_7F27ADA4");
+    ~TGUIElement();
+
     TGUIElement &operator=(const TGUIElement &a_rcOther) __asm__("fn_7F27AE30");
 
     TBOOL GetParameter(PProperties *a_pProperties) __asm__("fn_7F27AFB8");
@@ -37,6 +46,11 @@ public:
 
     const TClass *GetType() const __asm__("fn_7F27AF84");
     void SetParameter(TINT a_iIndex) __asm__("fn_7F27AF4C");
+
+    void GetPreferredSize(PPropertyValue *a_pParameters, TINT &a_rWidth, TINT &a_rHeight) const __asm__("fn_7F27BA9C");
+    void Paint(TGUIDisplayContext *a_pDisplayContext, PPropertyValue *a_pParameters, const TGUIRectangle *a_pRect) const __asm__("fn_7F27BCC4");
+    void Paint(TGUIDisplayContext *a_pDisplayContext, PPropertyValue *a_pParameters, const TGUIRectangle *a_pRect,
+               const TGUIRectangle *a_pOffset, const TGUIColour &a_rcColour) const __asm__("fn_7F27BEE4");
 
     ElementType GetElementType() const { return m_eType; }
     TINT GetParameterID() const { return m_iParameter; }

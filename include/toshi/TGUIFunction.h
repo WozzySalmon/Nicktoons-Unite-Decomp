@@ -24,6 +24,13 @@ public:
     virtual TBOOL Serialise(PProperties *a_pProperties) __asm__("fn_7F261E08");
     virtual TFLOAT ComputeNormalised(TFLOAT a_fValue) = 0;
 
+    // OpenBarnyard's TGUIFunction::Compute, inlined into the components'
+    // Paint functions in this game.
+    TFLOAT Compute(TFLOAT a_fX)
+    {
+        return ComputeNormalised(a_fX * m_fFrequency + m_fPhase) * m_fScale + m_fOffset;
+    }
+
     TFLOAT m_fFrequency; // 0x4
     TFLOAT m_fPhase;     // 0x8
     TFLOAT m_fScale;     // 0xC
