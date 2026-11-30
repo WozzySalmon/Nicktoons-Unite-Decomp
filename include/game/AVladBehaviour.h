@@ -1,0 +1,27 @@
+#ifndef GAME_AVLADBEHAVIOUR_H
+#define GAME_AVLADBEHAVIOUR_H
+
+#include "game/AEnemyBehaviour.h"
+#include "game/TUnk80195B1C.h"
+
+// Vlad's enemy behaviour (0x120 bytes, like its parent). The code is in
+// src/game/AVladBehaviour.cpp: slot 14 picks a Vlad schedule, slot 35 passes
+// a player contact on to a schedule, slot 67 counts nearby ghost guards and
+// slot 29 returns the search radius from the shared object at 0x80195B1C.
+class AVladBehaviour : public AEnemyBehaviour {
+    TDECLARE_CLASS();
+
+public:
+    AVladBehaviour();
+    virtual ~AVladBehaviour(); // slot 3
+
+    virtual void Unk7F1B7760(); // slot 14
+    virtual TFLOAT Unk7F1B9C14(); // slot 29
+    virtual void Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
+    virtual TINT Unk7F0F1A54(); // slot 67
+};
+
+// The inline override is emitted after this unit's static initialiser.
+inline TFLOAT AVladBehaviour::Unk7F1B9C14() { return g_pUnk80195B1C->m_pUnk4->m_fUnk00; }
+
+#endif

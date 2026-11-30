@@ -53,7 +53,8 @@ struct TUnk80195B1C {
     TUINT8 m_aUnk0[0x4];       // 0x00..0x03
     // AFleabotBossBehaviour's slot 29 reads this object's float at +0x8;
     // AJellyFishHarvesterBehaviour's slots 67, 68 and 29 read floats from
-    // the objects behind m_pUnk4 and m_pUnk8.
+    // the objects behind m_pUnk4 and m_pUnk8; AVladBehaviour's slot 29
+    // returns m_pUnk4's float at +0x0.
     TUnk80195B1CObject *m_pUnk4; // 0x04
     // AFleabotBossBehaviour's slot 14 reads this object's float at +0xC.
     TUnk80195B1CObject *m_pUnk8; // 0x08

@@ -1040,10 +1040,12 @@ game/Unk7F0EE484.cpp:
 	.ctors      start:0x7F314BB0 end:0x7F314BB4
 	.dtors      start:0x7F315494 end:0x7F315498
 
-game/Unk7F0F16A4.cpp:
+game/AVladBehaviour.cpp:
 	.vmtext     start:0x7F0F16A4 end:0x7F0F1E5C
 	.ctors      start:0x7F314BB4 end:0x7F314BB8
 	.dtors      start:0x7F315498 end:0x7F31549C
+	.rodata     start:0x8006A4B8 end:0x8006A748
+	.bss        start:0x801290D0 end:0x80129100
 
 game/AVladSchedule.cpp:
 	.vmtext     start:0x7F0F1E5C end:0x7F0F25A8
