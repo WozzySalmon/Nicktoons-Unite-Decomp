@@ -17,11 +17,6 @@
 extern TPString8 lbl_80196C88;
 extern T2GlobalAllocator lbl_80197624;
 
-static inline ANamedAnimationSet *GetSet(APropSwitchSlam *a_pThis)
-{
-    return a_pThis->m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-}
-
 TDEFINE_CLASS(APropSwitchSlam, APropSwitch, 0x10000, 16);
 
 APropSwitchSlam::APropSwitchSlam()
@@ -33,7 +28,7 @@ APropSwitchSlam::APropSwitchSlam()
 APropSwitchSlam::~APropSwitchSlam()
 {
     if (m_pAnimD0 && m_pUnk190) {
-        TRef<ANamedAnimationSet> oRef(GetSet(this));
+        TRef<ANamedAnimationSet> oRef(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
         oRef->Unk7F023B6C(m_pUnk190);
         if (m_pUnk190)
             delete m_pUnk190;
@@ -59,7 +54,7 @@ void APropSwitchSlam::Unk7F084650(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
 
 void APropSwitchSlam::Unk7F084654()
 {
-    ANamedAnimationSet *pSet = GetSet(this);
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
     ANamedAnimationSet *pFirst;
     {
         TRef<ANamedAnimationSet> oRef(pSet);

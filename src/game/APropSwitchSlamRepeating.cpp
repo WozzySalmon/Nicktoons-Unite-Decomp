@@ -20,11 +20,6 @@
 extern TPString8 lbl_80196C88;
 extern T2GlobalAllocator lbl_80197624;
 
-static inline ANamedAnimationSet *GetSet(APropSwitchSlamRepeating *a_pThis)
-{
-    return a_pThis->m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-}
-
 TDEFINE_CLASS(APropSwitchSlamRepeating, APropSwitch, 0x10000, 16);
 
 APropSwitchSlamRepeating::APropSwitchSlamRepeating()
@@ -38,7 +33,7 @@ APropSwitchSlamRepeating::~APropSwitchSlamRepeating()
     if (m_pAnimD0 && m_pUnk190) {
         {
             TRef<ANamedAnimationSet> oRef;
-            oRef = GetSet(this);
+            oRef = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
             oRef->Unk7F023B6C(m_pUnk190);
         }
         if (m_pUnk190)
@@ -84,7 +79,7 @@ void APropSwitchSlamRepeating::Unk7F084654()
     ANamedAnimationSet *pFirst;
     {
         TRef<ANamedAnimationSet> oRef;
-        oRef = GetSet(this);
+        oRef = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
         pFirst = oRef.Get();
     }
 

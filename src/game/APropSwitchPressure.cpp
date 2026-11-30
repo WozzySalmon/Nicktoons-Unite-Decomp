@@ -18,11 +18,6 @@ extern TPString8 lbl_80196E70;
 extern TINT lbl_8019727C;
 extern T2GlobalAllocator lbl_80197624;
 
-static inline ANamedAnimationSet *GetSet(APropSwitchPressure *a_pThis)
-{
-    return a_pThis->m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-}
-
 TDEFINE_CLASS(APropSwitchPressure, APropSwitch, 0x10000, 16);
 
 APropSwitchPressure::APropSwitchPressure()
@@ -40,7 +35,7 @@ APropSwitchPressure::~APropSwitchPressure()
         if (m_pUnk190) {
             {
                 TRef<ANamedAnimationSet> oRef;
-                oRef = GetSet(this);
+                oRef = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
                 oRef->Unk7F023B6C(m_pUnk190);
             }
             if (m_pUnk190)
@@ -49,7 +44,7 @@ APropSwitchPressure::~APropSwitchPressure()
         if (m_pUnk194) {
             {
                 TRef<ANamedAnimationSet> oRef;
-                oRef = GetSet(this);
+                oRef = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
                 oRef->Unk7F023B6C(m_pUnk194);
             }
             if (m_pUnk194)
@@ -120,7 +115,7 @@ void APropSwitchPressure::Unk7F084654()
 {
     ANamedAnimationSet *pFirst;
     {
-        TRef<ANamedAnimationSet> oRef(GetSet(this));
+        TRef<ANamedAnimationSet> oRef(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
         pFirst = oRef.Get();
     }
 
