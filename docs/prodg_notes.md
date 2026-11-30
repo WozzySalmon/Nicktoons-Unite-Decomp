@@ -9815,3 +9815,66 @@ Things worth keeping:
 - `CalculateDimensions` matches only with a `TINT aSizes[3][2]` (each element's width and height adjacent, as `fn_7F27BA9C` reads them) and `Max(Middle, Bottom)` order inside `Max(Top, ...)`; separate width/height arrays give a different stack layout.
 - `TGUIVerticalTripletComponent::GetElements` is inline in the header: it must come after the static initialiser, as in the original. `m_fTime` of TGUIDisplayContext is read directly (a friend declaration in the shared header) because adding a public getter changes that Matching unit's code.
 - The unit's `.rodata` starts with `"bad_alloc"`, then the five component strings in `InitialiseClass`, the 0x4330000000000000 conversion double (after `GetPreferredSize`), and the vtable. `.bss` holds the 0x30-byte `ms_oClass` and the 0x2C-byte `ms_component_info`.
+- `game/APlanktonBehaviour.cpp` (was `game/Unk7F109C5C.cpp`) has its real
+  source but stays NonMatching: 13/17 functions verify. The two that do not
+  are `Unk7F0C14B8` (fn_7F10A020, 193 vs 246 instructions) and `Unk7F1B9C6C`
+  (fn_7F10A3F8, 113 vs 118); the build still prints both OKs with 0 missing
+  names. APlanktonBehaviour is the plankton boss's 0x120-byte enemy
+  behaviour, with overrides of slots 14, 29, 33, 41, 49, 59 and 60.
+  - Slot 33's ten cases each repeat the owner's slot-25 call with a different
+    id and -1.0f; writing the call in every case (not a shared tail) and
+    placing the cases in the original's block order (B2, B5, B6, B3, B4,
+    B7..BB), with `break` and one `return 1` after the switch, reproduces the
+    93-instruction switch exactly.
+  - Slot 14's `case 0: break;` is needed for GCC's `ble` in the state switch;
+    the component search is `FindComponent<APlanktonSchedule>()` followed by
+    an unconditional slot-12 call (the original dereferences TNULL when no
+    schedule is present). Slot 60 needs the 0x1C case first and the parent
+    call as the fallthrough.
+  - Slot 41 returns a node: the original's tail does `mr r3,r28`, `mr r3,r27`
+    or returns the result of a virtual call. The shared declaration in
+    `AAIBehaviour.h` (and the overrides in `AEnemyBehaviour.h`,
+    `APlayerBehaviour.h`, `AGiantClamBehaviour.h`, `AZombieBehaviour.h` and
+    this class) now returns `TUnk7F0AEBDCNode *` in merged main; the other
+    units are untouched. The slot-22 helper `Unk7F1B9280` is still declared
+    in main as returning `T2GenericDList::Node *`, while the original
+    returns the node found in the `TUnk7F0AEBDCNode` list; changing that
+    shared declaration breaks `ADannyBehaviour.h`/`AGiantClamBehaviour.h`
+    overrides and their sources, so this unit keeps a single cast on that
+    one call and the other units are left alone.
+    Main's `TUnk7F0AEBDCNodeList m_pUnk24` at 0x24 is used directly through
+    `Begin()`/`End()`; `m_uiUnk20` was already a `TUINT` in main and is not
+    read here. Slot 40 is left as main declares it (this unit gives no
+    evidence about its argument).
+  - Both state reads use main's `m_iUnk428` at APlankton+0x428: slot 14's
+    `pPlankton` is the `- 0x10` pointer its asm computes, and slot 49 uses
+    the same local pattern. Since m_pUnk0C points 0x10 into APlankton, the
+    vectors read at m_pUnk0C+0x460/470/490/4B0 are now declared at
+    APlankton+0x470/480/4A0/4C0 and read through that same `pPlankton`;
+    no byte-cast arithmetic undoes an owner adjustment.
+  - The class registration is `TDEFINE_CLASS(APlanktonBehaviour,
+    AEnemyBehaviour, 0x10000, 16)`, which emits the five registration
+    functions in the original's order and keeps their .rodata layout.
+  - The shared slot 59 declaration in `AEnemyBehaviour.h` had to change from
+    `void` to `TBOOL Unk7F0C35E4()`. The proof is in the code: the parent
+    `fn_7F0C35E4` is `li r3, 0x1; blr`, and this unit's `fn_7F10A6DC` is
+    `li r3, 0x0; blr`; declaring the override `void` compiles to a bare
+    `blr` (1 vs 2 instructions). The only other declaration/definition of
+    this slot is this class's inline override, and the full build compiles
+    both. `ANTWorldEntity.h` and `ANTCharEntity.h` were tried and left
+    unchanged (the vtable calls in this unit use slot 25
+    `Unk7F084810(TINT, TFLOAT)` and slots 45/81).
+  - `.rodata` is exactly 0x2B0 bytes at 0x8006FAE0: `bad_alloc`, TRenderName's
+    "[ERROR]" string, the "centreway" string parsed from APlanktonSchedule.h,
+    eight floats (-1, 0, 0, -1, 0, 3.5, 1, -1, then 20 after the class name),
+    the vtable and "APlanktonBehaviour". The eight floats include a stripped
+    -1.0f after slot 60's constants, emitted by `UnkStripped()`.
+  - Slot 49's three direction vectors are written as plain `operator-`
+    expressions, but the original spills both operands of each subtraction
+    to different stack slots (0x28/0x38/0x48) and has a 0xA8-byte frame;
+    every source form tried (named temporaries, assignments, references,
+    pointer to the corner array, scalar constructor, all ProDG versions)
+    either emits 193-195 instructions with direct float loads or 217-267 with
+    the wrong slot layout. Slot 41 keeps f29/f30/f31 and a 0x48-byte frame
+    where the original keeps only f30/f31 and a 0x58-byte frame; the missing
+    register is the -1.0f constant reloaded at each best-distance test.

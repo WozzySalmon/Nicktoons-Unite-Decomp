@@ -1,0 +1,40 @@
+#ifndef GAME_APLANKTONBEHAVIOUR_H
+#define GAME_APLANKTONBEHAVIOUR_H
+
+#include "game/AEnemyBehaviour.h"
+
+class ANTWorldEntity;
+
+// The plankton boss's AI behaviour (0x120 bytes, like AEnemyBehaviour). Its
+// unit is src/game/APlanktonBehaviour.cpp (was game/Unk7F109C5C.cpp).
+// tools/vtdiff.py against _vt.15AEnemyBehaviour shows overrides of slots 14,
+// 29, 33, 41, 49, 59 and 60; the names are those of the shared declarations.
+class APlanktonBehaviour : public AEnemyBehaviour {
+    TDECLARE_CLASS();
+
+public:
+    APlanktonBehaviour();
+    virtual ~APlanktonBehaviour();
+
+    virtual void Unk7F1B7760(); // slot 14
+    virtual TFLOAT Unk7F1B9C14(); // slot 29: inline
+    virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2); // slot 33
+    virtual TUnk7F0AEBDCNode *Unk7F1B9C6C(); // slot 41
+    virtual TBOOL Unk7F0C14B8(ANTWorldEntity *a_pTarget, TINT a_iUnk); // slot 49
+    virtual TBOOL Unk7F0C35E4(); // slot 59: inline
+    virtual TBOOL Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
+
+    // Stand-in for a stripped inline member: its -1.0f is in this unit's
+    // .rodata after slot 60's constants.
+    TFLOAT UnkStripped() TSTRIPPED;
+};
+
+// Inline: emitted after the static initialiser.
+inline TFLOAT APlanktonBehaviour::Unk7F1B9C14()
+{
+    return 20.0f;
+}
+
+inline TBOOL APlanktonBehaviour::Unk7F0C35E4() { return TFALSE; }
+
+#endif

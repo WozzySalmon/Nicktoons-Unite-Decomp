@@ -1207,10 +1207,12 @@ game/Unk7F106104.cpp:
 	.ctors      start:0x7F314C00 end:0x7F314C04
 	.dtors      start:0x7F3154E4 end:0x7F3154E8
 
-game/Unk7F109C5C.cpp:
+game/APlanktonBehaviour.cpp:
 	.vmtext     start:0x7F109C5C end:0x7F10A73C
 	.ctors      start:0x7F314C04 end:0x7F314C08
 	.dtors      start:0x7F3154E8 end:0x7F3154EC
+	.rodata     start:0x8006FAE0 end:0x8006FD90
+	.bss        start:0x801298B8 end:0x801298E8
 
 game/APlanktonSchedule.cpp:
 	.vmtext     start:0x7F10A73C end:0x7F10AF08

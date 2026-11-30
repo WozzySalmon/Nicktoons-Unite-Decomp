@@ -53,7 +53,7 @@ public:
     virtual TBOOL Unk7F0C1960(TFLOAT a_fUnk, ANTWorldEntity *a_pEntity) __asm__("fn_7F0C1960"); // slot 56
     virtual void Unk7F0C2F40() __asm__("fn_7F0C2F40"); // slot 57
     virtual void Unk7F0C35D4() __asm__("fn_7F0C35D4"); // slot 58
-    virtual void Unk7F0C35E4() __asm__("fn_7F0C35E4"); // slot 59
+    virtual TBOOL Unk7F0C35E4() __asm__("fn_7F0C35E4"); // slot 59
     // fn_7F0C227C writes two floats through r4 and r6 and returns 0; the
     // ghost pirate's override reads all four arguments.
     virtual TBOOL Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk) __asm__("fn_7F0C227C"); // slot 60
