@@ -6,7 +6,7 @@
 #include "toshi/TVector4.h"
 
 class TPString8;
-class AWeaponGhostMace;
+class AWeaponGhostPhaseable;
 
 // The shared ghost base (0x470 bytes, TClass parent AEnemy). Its unit,
 // game/Unk7F0D6434.cpp, is still the original's code. Only the slots and
@@ -29,7 +29,7 @@ public:
     virtual TINT Unk7F08470C() __asm__("fn_7F0D93F4"); // slot 56
     virtual void Unk7F07FAB0() __asm__("fn_7F0D9494"); // slot 87
     virtual void Unk7F0803DC() __asm__("fn_7F0D817C"); // slot 95
-    virtual void Unk7F080474() __asm__("fn_7F0D945C"); // slot 107
+    virtual TINT Unk7F080474() __asm__("fn_7F0D945C"); // slot 107: fn_7F0D945C returns r3
     virtual TINT Unk7F080484() __asm__("fn_7F0D9478"); // slot 111
     virtual void Unk7F07FC00() __asm__("fn_7F0D8E8C"); // slot 112
     virtual void Unk7F08048C() __asm__("fn_7F0D8CD4"); // slot 113
@@ -62,7 +62,8 @@ public:
     void Unk7F0D7B20(TINT a_iUnk) __asm__("fn_7F0D7B20");
     TBOOL Unk7F0D7F5C() __asm__("fn_7F0D7F5C");
 
-    AWeaponGhostMace *m_pUnk400; // 0x400
+    // The ghost's weapon: AGhostGeneric has a mace, AGhostGuard a baton.
+    AWeaponGhostPhaseable *m_pUnk400; // 0x400
     TINT m_iUnk404;            // 0x404: bone index of the mace locator
     TINT m_iUnk408;            // 0x408
     TINT m_iUnk40C;            // 0x40C

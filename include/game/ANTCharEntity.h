@@ -72,7 +72,7 @@ public:
     virtual void Unk7F080464() __asm__("fn_7F080464"); // slot 104
     virtual void Unk7F08046C() __asm__("fn_7F08046C"); // slot 105
     virtual void Unk7F07EA70() __asm__("fn_7F07EA70"); // slot 106
-    virtual void Unk7F080474() __asm__("fn_7F080474"); // slot 107
+    virtual TINT Unk7F080474() __asm__("fn_7F080474"); // slot 107: AGhost's fn_7F0D945C and AGhostGuard's override return r3
     virtual void Unk7F08047C() __asm__("fn_7F08047C"); // slot 108
     virtual void Unk7F07F678(TINT a_iUnk) __asm__("fn_7F07F678"); // slot 109: fn_7F07F678 reads r4
     virtual void Unk7F07FA60() __asm__("fn_7F07FA60"); // slot 110

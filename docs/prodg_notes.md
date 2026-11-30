@@ -7923,3 +7923,33 @@ Things worth keeping for the next pass:
   that do not verify: AActorGoddard, AActorJorgen, AActorPatrick, AActorSam,
   AActorSandy and other derived units reference these mangled names, so
   restoring `fn_` names breaks the final link (the OK check fails).
+- `game/AGhostGuard.cpp` (was `game/Unk7F0DC3B4.cpp`) has its real source but
+  stays NonMatching: the linked unit uses the original bytes, while 12 of its
+  16 functions verify and the two `_GLOBAL_.I/.D` functions stay UNVERIFIED as
+  usual. It is the ghost guard: an `AGhost` (0x470 bytes) with an
+  `AWeaponGhostBaton` at 0x400, a "ch_r_locator" bone at 0x404, a second
+  "locator_01" bone at 0x41C and a callback on the counted model reached from
+  the component at 0xE0. The overrides are the five slots from
+  `tools/vtdecl.py lbl_80064E28 lbl_80066120`: 35, 55, 57, 107 and 145;
+  slot 57 calls `ANTWorldEntity::Unk7F083758` and multiplies the result by
+  `(2, 2, 1)`.
+  - Constructing the `TRef<AModelInstance>` from `GetModelRef()` (a copy) rather
+    than `GetModelInstance()` (a pointer) made the constructor go from 146 to
+    49 differing instructions; ProDG then writes the original's
+    `li r0,0; stw r0,8(r1); lwz r11,0x3c(r9)` sequence. Writing the two slot-55
+    model accesses as `GetModelRef().Get()->...` temporaries puts the reference
+    at 0xC8 and the three matrices at 0x88/0xD0/0x110, the original's offsets,
+    but the diff count stays 161 (frame 0x160 vs 0x158, saved r28-r31 vs
+    r30-r31, and `addi r9,r9,-1` from `TRef.h`'s `DecRefCount` against the
+    original's `subi`). As in `AGhostGeneric`, those two functions are left
+    differing rather than changing the shared `TRef`.
+  - `AGhost::m_pUnk400` now has the common type `AWeaponGhostPhaseable *`: main
+    stores a mace there in `AGhostGeneric` and a baton here. Slot 107's return
+    type changed from `void` to `TINT` in `AGhost.h` and `ANTCharEntity.h`:
+    `fn_7F0D945C` loads r3 and this unit's override returns `li r3,0`.
+  - `.rodata` is 0x80064D68-0x80065430 (1736 bytes, exactly the size of the
+    compiled block: "bad_alloc" and the header strings, the two locator names,
+    0.9f/2.0f/1.0f, the three vtables, "ghostguard", the class name); `.bss` is
+    0x80128980-0x801289BC (the pooled string and the `TClass`). All functions
+    are renamed through `link.json`, with no `__asm__` labels on the unit's own
+    functions.
