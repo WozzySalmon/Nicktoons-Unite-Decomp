@@ -8767,3 +8767,52 @@ state/enemy flag.
 - `fn_7F14ECA8` (APropPlatform's destructor) was renamed to
   `_._13APropPlatform` with `tools/rename.py`: a derived destructor cannot
   call a destructor carrying an `__asm__` label.
+- `game/APropBomb.cpp` (was `game/Unk7F124A04.cpp`) has its real source but
+  stays NonMatching: the constructor and destructor, slot 11, slots 33/49/31,
+  the two search helpers, the animation/collision helpers, slot 92 and the
+  callback's filter do not verify; 16 functions verify. Slot 11 is written
+  as the original's eight-state switch with every call and branch shape
+  from the asm, but its 1448 instructions still differ from the original's
+  1270; the class registration and all small helpers verify. The state-6
+  branch now includes the particle spawns, OPCODE search, matrix rotation,
+  the four-player effect loop, the sound and the state-7 fade; the state-8
+  branch returns the bomb to the manager and the switch ends with the
+  model-position helper It is a 0x290-byte
+  APropPickupable thrown by the bubble wand: it keeps four counted bubble
+  models at 0x260..0x26F, a countdown at 0x258, a state word at 0x254 and a
+  colour vector at 0x280. The vtable is `_vt.9APropBomb` at 0x80074710;
+  slots 92 and 93 are the two functions the bomb manager calls.
+- The class registers with `APropPickupable::ms_oClass`; its three vtables
+  (`_vt.9APropBomb`, `.7TObject` at 0x80074A08 and `.12TUnk7F13ED24` at
+  0x800746F0) and the callback's one-slot table at 0x800746D8 are emitted
+  by GCC. The fourth TObject vtable slot is APropBall's `Unk7F0836B8`, so
+  APropBomb derives from APropPickupable directly, not from APropBall.
+- `include/game/APropPickupable.h` gained the members this unit reads at
+  0x180, 0x194, 0x198, 0x204 and 0x208; slots 86 and 90 had to change from
+  `void` to `TBOOL` because this unit's overrides test their return values
+  (`fn_7F1273C0` uses `xori` on slot 86, `fn_7F12766C` returns 1).
+  `TUnk8019599CEntry` gained the floats at 0x4C, 0x58, 0x5C and 0x60, and
+  `APlayerEntity` gained a pointer at 0x320 (the original compares it with
+  the bomb pointer in the search callback); all were inside existing
+  padding, so no other unit's bytes changed. The callback compares the
+  candidate entity and the player's 0x320 field as pointers, and the
+  helper at 0x7F126EE8 copies the search results into an array of
+  `ANTWorldEntity *`, not `TINT`.
+- A `TUnk80197CFC` placeholder class is needed for the `.sdata2` flags word:
+  reading it as a plain `extern` makes ProDG emit an absolute reloc rather
+  than the original's `sda21`. The "centreway" string between TRenderName's
+  message and TTextureFactory's strings comes from a `TSTRIPPED` stand-in
+  (`TUnk800745AC`); without it the constructor's float constants are four
+  bytes too early and `fncmp` reports a wrong value at `lbl_80074620`.
+- Slot 11's first comparison has to be against 7.8f (not 8.0f): that is the
+  first constant of its pool at 0x80074630, and getting it wrong shifts every
+  later float by four bytes and makes `check_consts.py` read 0.75f where the
+  original has 0.9090906f.
+- The animation object is used through `AAnimatableObject::GetModelRef()`
+  rather than a cast to `TUnk7F021524`, and the collision filter is built
+  with `static_cast<TObject *>(this)`: its constructor takes `TObject *`.
+- The static initialiser, five class-registration functions, slots 12, 14,
+  18, 22, 90 and 84, the two reset helpers (fn_7F127444/7F1274CC) and
+  fn_7F127234 verify exactly. The destructor's four explicit TRef releases
+  reproduce the original's dead null branches and the implicit reverse
+  release loop; only instruction scheduling keeps it from matching.

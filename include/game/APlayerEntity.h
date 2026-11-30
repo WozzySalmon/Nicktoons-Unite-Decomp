@@ -5,6 +5,7 @@
 
 class TUnk7F0AEAF8;
 class AShield;
+class APropBomb;
 
 // A player entity (0x540 bytes; its unit is game/Unk7F09B16C.cpp, its
 // constructor fn_7F09B190). Its own virtual functions, after
@@ -102,7 +103,9 @@ public:
     TINT m_iUnk310;                // 0x310: read by APlayerInputComponent's camera-key handler
     TINT m_iUnk314;                // 0x314: player id copied by APickup2
     TINT m_pUnk318;                // 0x318: the player index used for respawns
-    TUINT8 m_aUnk31C[0x44C - 0x31C]; // 0x31C..0x44B
+    TUINT8 m_aUnk31C[0x4];         // 0x31C..0x31F
+    APropBomb *m_pUnk320;         // 0x320: the bomb a player is carrying
+    TUINT8 m_aUnk324[0x44C - 0x324]; // 0x324..0x44B
     TUnk7F0AEAF8 *m_pUnk44C;       // 0x44C: ADannyBehaviour's slot 25
     TUINT8 m_aUnk450[0x4DC - 0x450]; // 0x450..0x4DB
     TINT m_iUnk4DC;                // 0x4DC: ATriggerCounter's slot 43

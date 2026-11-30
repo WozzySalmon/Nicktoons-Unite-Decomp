@@ -1279,10 +1279,12 @@ game/APropBall.cpp:
 	.rodata     start:0x800741B8 end:0x80074560
 	.bss        start:0x8012A1D4 end:0x8012A204
 
-game/Unk7F124A04.cpp:
+game/APropBomb.cpp:
 	.vmtext     start:0x7F124A04 end:0x7F1277E8
 	.ctors      start:0x7F314C44 end:0x7F314C48
 	.dtors      start:0x7F315528 end:0x7F31552C
+	.rodata     start:0x80074560 end:0x80074A40
+	.bss        start:0x8012A204 end:0x8012A234
 
 game/APropCalamitousBarrier.cpp:
 	.vmtext     start:0x7F1277E8 end:0x7F128C9C

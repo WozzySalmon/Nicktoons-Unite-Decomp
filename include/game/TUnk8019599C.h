@@ -88,7 +88,13 @@ public:
     TFLOAT m_fUnk1C;       // 0x1C: AWeaponDoodleBob reads these three
     TFLOAT m_fUnk20;       // 0x20
     TFLOAT m_fUnk24;       // 0x24
-    TUINT8 m_aUnk28[0x68]; // 0x28..0x8F
+    TUINT8 m_aUnk28[0x24]; // 0x28..0x4B
+    TFLOAT m_fUnk4C;       // 0x4C: the bomb's pickup timer
+    TUINT8 m_aUnk50[0x8];  // 0x50..0x57
+    TFLOAT m_fUnk58;       // 0x58: the bomb's search radius
+    TFLOAT m_fUnk5C;       // 0x5C: its radius when thrown
+    TFLOAT m_fUnk60;       // 0x60: the plankton search radius
+    TUINT8 m_aUnk64[0x2C]; // 0x64..0x8F
     TFLOAT m_fUnk90;       // 0x90: AWeaponShrinkGun's aiming code reads it
     TUINT8 m_aUnk94[4];    // 0x94..0x97
     TFLOAT m_fUnk98;       // 0x98: AJimmyBehaviour's slot 25 reads it

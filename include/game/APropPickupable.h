@@ -25,15 +25,24 @@ public:
 
     virtual void Unk84() __asm__("fn_7F169844"); // slot 84
     virtual void Unk85() __asm__("fn_7F16A18C"); // slot 85
-    virtual void Unk86() __asm__("fn_7F16A194"); // slot 86
+    virtual TBOOL Unk86() __asm__("fn_7F16A194"); // slot 86: APropBomb's slot 49 tests it
     virtual void Unk87() __asm__("fn_7F16A1AC"); // slot 87
     virtual void Unk88() __asm__("fn_7F168AB8"); // slot 88
     virtual void Unk89() __asm__("fn_7F16A19C"); // slot 89
-    virtual void Unk90() __asm__("fn_7F16A1A4"); // slot 90
+    virtual TBOOL Unk90() __asm__("fn_7F16A1A4"); // slot 90: APropBomb's override returns 1
     virtual void Unk91() __asm__("fn_7F16A034"); // slot 91
 
     TVector4 m_vUnk170; // 0x170: zero in the parent's constructor
-    TUINT8 m_aUnk180[0x24C - 0x180]; // 0x180..0x24B
+    TINT m_iUnk180;     // 0x180: APropBomb's helper searches only when it is set
+    TUINT8 m_aUnk184[0x10]; // 0x184..0x193
+    ANTWorldEntity *m_pUnk194; // 0x194: the player that threw an APropBomb
+    TINT m_iUnk198;     // 0x198: the bomb's pickup state
+    TUINT8 m_aUnk19C[8]; // 0x19C..0x1A3
+    TINT m_iUnk1A4;     // 0x1A4: APropBomb's helper reports this count
+    TUINT8 m_aUnk1A8[0x204 - 0x1A8]; // 0x1A8..0x203
+    TINT m_iUnk204;     // 0x204
+    ANTWorldEntity *m_pUnk208; // 0x208: the entity the bomb hit
+    TUINT8 m_aUnk20C[0x24C - 0x20C]; // 0x20C..0x24B
 };
 
 #endif

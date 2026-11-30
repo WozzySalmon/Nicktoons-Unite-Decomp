@@ -2,24 +2,67 @@
 #define GAME_APROPBOMB_H
 
 #include "game/APropPickupable.h"
+#include "game/AModelInstance.h"
+#include "game/ANTWorldEntity.h"
+#include "toshi/TRef.h"
+#include "toshi/TVector4.h"
 
-// Placeholder for the bomb entity created for APropCalamitousBarrier by
-// fn_7F080774. Its own unit (game/Unk7F124A04.cpp) is still the original's
-// code. It is a pickupable prop with two more virtual slots (92 and 93), so
-// slot 93 has the same vtable offset (0x2EC) as in the original. The helper in
-// APropCalamitousBarrier's unit only reads m_iUnk250 and calls slot 93.
+class TPString8;
+class TUnk7F068444;
+class TUnk7F067DE0;
+class APlankton;
+
+// A bubble bomb (0x290 bytes), created for APropCalamitousBarrier and thrown
+// by AWeaponBubbleWand. Its unit is game/APropBomb.cpp (was
+// game/Unk7F124A04.cpp). The overrides are the ones in lbl_80074710 that
+// differ from APropPickupable's vtable (tools/vtdiff.py); slots 92 and 93
+// are new, and are the two the bomb manager calls.
 class APropBomb : public APropPickupable {
+    TDECLARE_CLASS();
+
 public:
-    APropBomb() __asm__("fn_7F124A9C");
+    APropBomb();
+    virtual ~APropBomb(); // slot 1
 
-    static TClass ms_oClass;
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
+    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
+    virtual void Unk7F08461C(TINT a_iUnk); // slot 18
+    virtual void Unk7F083C50(); // slot 22
+    virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual TBOOL Unk7F0846A4(); // slot 49
+    virtual void Unk84(); // slot 84
+    virtual TBOOL Unk90(); // slot 90
+    virtual void Unk92(); // slot 92: called by APropCalamitousBarrier's unit
+    virtual void Unk93(); // slot 93: called by the bomb manager
 
-    virtual void Unk92() __asm__("fn_7F125288"); // slot 92
-    virtual void Unk93() __asm__("fn_7F125380"); // slot 93
+    void Unk7F1253F8();
+    void Unk7F126804();
+    void Unk7F126998();
+    void Unk7F126BB4(TPString8 &a_rName);
+    void Unk7F126DE0();
+    void Unk7F126EE8();
+    void Unk7F127234(TINT a_iUnk);
+    TBOOL Unk7F127260(ANTWorldEntity *a_pEntity) const;
+    TBOOL Unk7F127424() const;
+    void Unk7F127444();
+    void Unk7F1274CC();
+
 
     TUINT8 m_aUnk24C[4]; // 0x24C..0x24F
-    TINT m_iUnk250;      // 0x250: the bomb's index
-    TUINT8 m_aUnk254[8]; // 0x254..0x25B
+    TINT m_iUnk250;      // 0x250: the bomb's index, read by the manager
+    TINT m_iUnk254;      // 0x254: the bomb's state
+    TFLOAT m_fUnk258;    // 0x258: the countdown
+    TINT m_iUnk25C;      // 0x25C: passed to the animation's constructor
+    TRef<AModelInstance> m_oRef260;    // 0x260
+    TRef<AModelInstance> m_oRef264;    // 0x264
+    TRef<AModelInstance> m_aRefs268[2]; // 0x268..0x26F
+    TFLOAT m_fUnk270;    // 0x270
+    TFLOAT m_fUnk274;    // 0x274
+    TINT m_iUnk278;      // 0x278
+    TUINT8 m_aUnk27C[4]; // 0x27C..0x27F: keeps the vector 0x10-aligned
+    TVector4 m_vUnk280;  // 0x280..0x28F
 };
 
 #endif
