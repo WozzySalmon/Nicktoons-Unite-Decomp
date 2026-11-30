@@ -4,6 +4,9 @@
 // the original's code). The class layout is a placeholder of the
 // right size, not the real one. The rest of the unit is still the
 // original's code.
+// The unit starts at GetClass (0x7F052BAC): the 49 functions before it
+// (game/Unk7F051598.cpp, another source file) are still the original's
+// bytes.
 #include <new>
 #include "toshi/TObject.h"
 
