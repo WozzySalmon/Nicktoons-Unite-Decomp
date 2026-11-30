@@ -691,6 +691,7 @@ config.libs = [
         "toshi",
         [
             Object(Matching, "toshi/TObject.cpp"),
+            Object(NonMatching, "toshi/TGUIInputContext.cpp"),
             Object(NonMatching, "toshi/TGUIDeserialisable.cpp"),
             Object(NonMatching, "toshi/TGUITextureAnimationBlock.cpp"),
             Object(NonMatching, "toshi/TGUILayoutManager.cpp"),

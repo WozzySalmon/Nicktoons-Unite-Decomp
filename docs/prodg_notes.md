@@ -8880,3 +8880,41 @@ state/enemy flag.
     0x8008C848) and `.bss` is the 0x30 `ms_oClass` at 0x8012BAE0. All of this
     unit's functions are named from their C++ declarations in
     `symbols.txt`; none keeps an `fn_` label.
+- `toshi/TGUIInputContext.cpp` (was `game/Unk7F26245C.cpp`) has its real
+  source but stays NonMatching: most functions verify, but
+  `GetStringDimensions`, `BreakStringEuropean`, TGUIInputContext's
+  constructor/destructor and `UpdateStatusDisplay` still differ in register
+  allocation and store order. All of the unit's functions are declared without
+  `__asm__` labels and renamed in `symbols.txt` to ProDG's mangled names;
+  `link.json` records the mapping. The two destructors that free their object
+  are real destructors; ProDG's generated D0 wrapper supplies the in-charge
+  flag test. `TPString8` and `TRef<TPooledString16>` handle the counted
+  objects, with main's copy-order fix for `TPString8`.
+- The unit holds more than one source file's code. The counted command object
+  (`__12TUnk7F26245C`-`Unk7F262524`) and the TGUIFont text layout
+  (`GetFontHeight`-`BreakStringEuropean`, apart from `Unk7F26252C`, which is
+  TGUIInputContext's accessor) belong to earlier source files: their rodata
+  (the floats/strings before 0x800AAE38 and the vtable at 0x800AAE08) is not
+  owned by this unit. A person should split it there. `TUnk7F26245C` is one
+  class whose 0x10 bytes of data put the vptr at +0x10, so GCC writes the
+  store; its vtable is `_vt.12TUnk7F26245C`. `TUnk7F263134`'s vtable is
+  `_vt.12TUnk7F263134`, in this unit's rodata. The linked rodata range is
+  0x800AAE38 (this file's `bad_alloc`) to 0x800AAEC0 (the next file's).
+- `TGUIFont` keeps only the data pointer this unit reads:
+  `GetLineSpacing` is `lwz r9,0(r3); lbz r3,9(r9)`, i.e.
+  `m_poData->m_iLineSpacing`; the stale field at +8 is gone.
+  `TGUIDisplayContext`'s DrawFormattedText (`fn_7F261614`) still verifies, and
+  no TGUIWidget subclass exists in main's sources, so the two pure virtuals
+  added to `TGUIWidget` shift no other vtable (`tools/vtcheck.py`).
+- `TGUIScreen::m_pFocusedWidget` is at 0x100. `TGUIManager` derives from
+  TObject (its original constructor calls `__7TObject` and stores the vtable
+  at +0); the action map is a typed `TGUIActionMap *` at +0x70. The
+  `GetActionLabel` argument is the result of `FindMapping`, as the original's
+  `and. r4,r27,r3` before the call shows. Widget actions have real
+  `TGUIWidgetAction *` and `const TWCHAR *` members.
+- `BreakStringEuropean` accumulates
+  `iLineWidth += iWordWidth + iNumSpaces * iSpaceWidth` and writes each line
+  through one inline `AddLineSegment` helper, which GCC emits three times as
+  the original's three `TMalloc(0x20)` blocks do.
+- The TGUIInputContext vtable's pure `SetContextCommand` slot is at +0x3C;
+  `UpdateStatusDisplay` calls it through the derived class's vtable.

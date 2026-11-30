@@ -1,6 +1,7 @@
 #ifndef TOSHI_TGUIMANAGER_H
 #define TOSHI_TGUIMANAGER_H
 
+#include "toshi/TGUIActionMap.h"
 #include "toshi/TGUIWidget.h"
 #include "toshi/TNodeList.h"
 #include "toshi/TSumOfMinterms.h"
@@ -13,7 +14,7 @@ class TGUITextureSection;
 // TGUI/TGUIManager.h) used by the style and dialog blocks. None of these
 // functions is decompiled yet, so they keep their addresses. The two lists are at the same
 // offsets as in OpenBarnyard (0x2C and 0x5C).
-class TGUIManager {
+class TGUIManager : public TObject {
 public:
     struct TopLevelInfo : public TNodeList<TopLevelInfo>::TNode {
         TGUIWidget *m_pWidget;          // 0xC
@@ -44,6 +45,9 @@ public:
     void AddTextureSection(TGUITextureSection *a_pSection) __asm__("fn_7F264568");
     TNodeList<TGUITextureSection> *GetTextureSectionList() __asm__("fn_7F26496C");
     TGUITextureFactory *GetTextureFactory() __asm__("fn_7F26498C");
+
+    TUINT8 m_aUnk04[0x6C];       // 0x4
+    TGUIActionMap *m_pActionMap; // 0x70
 };
 
 #endif
