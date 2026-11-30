@@ -1,19 +1,43 @@
 #ifndef GAME_ATRIGGERCOUNTER_H
 #define GAME_ATRIGGERCOUNTER_H
 
-#include "toshi/TClass.h"
 #include "game/ANTWorldEntity.h"
+#include "game/TUnk7F13ED24.h"
+#include "game/TUnk7F069E78.h"
 
-// Placeholder for ATriggerCounter, whose own unit (game/Unk7F155BD0.cpp) is
-// still the original's code. Only the TClass object another unit compares
-// against, the function that ends the counter, and the base used for the
-// pointers stored in AActorTokenMiniGame are declared here; its own layout
-// is not redefined.
-class ATriggerCounter : public ANTWorldEntity {
+// A world entity (0x3D0 bytes, alignment 16) with the shared TUnk7F13ED24
+// base at 0xD0, like ATimer. The string in its TClass is its only name.
+// vtdiff.py lbl_80083D90 lbl_80054DD8 gives four overrides (slots 1, 34,
+// 35 and 43); the later base's vtable (lbl_80083D70) uses the same two
+// functions as slots 1 and 2. Slot 34 reads "Activator", "Counter",
+// "ShowCounterHud", "StartTargets" and "CounterType"; slot 35 resolves
+// those strings to the entities themselves.
+class ATriggerCounter : public ANTWorldEntity, public TUnk7F13ED24 {
+    TDECLARE_CLASS();
+
 public:
-    void Unk7F156338(TINT a_iUnk) __asm__("fn_7F156338");
+    ATriggerCounter();
+    virtual ~ATriggerCounter();
 
-    static TClass ms_oClass;
+    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34 / TUnk7F13ED24 slot 2
+    virtual void Unk7F084654(); // slot 35
+    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+
+    TBOOL Unk7F156304();
+    void Unk7F156338(TBOOL a_bShow);
+
+    TUINT8 m_aUnkD8[8]; // 0xD8..0xDF
+    TINT m_iCounter; // 0xE0, "Counter"
+    TINT m_iUnkE4;   // 0xE4: a copy of m_iCounter made by slot 34
+    TString8 m_aUnkE8[16]; // 0xE8..0x1A7: names slot 43 compares with the triggering entity's name and writes back
+    TPString8 m_strActivator; // 0x1A8, "Activator"
+    ANTWorldEntity *m_pActivator; // 0x1AC: the entity named by m_strActivator
+    TINT m_iUnk1B0; // 0x1B0: 1 while counting
+    TBOOL m_bShowCounterHud; // 0x1B4, "ShowCounterHud"
+    TString8 m_aStartTargets[33]; // 0x1B8..0x343, "StartTargets"
+    ANTWorldEntity *m_apTargets[33]; // 0x344..0x3C7
+    TINT m_iCounterType; // 0x3C8, "CounterType"
+    TUINT8 m_aUnk3CC[4]; // 0x3CC..0x3CF
 };
 
 #endif

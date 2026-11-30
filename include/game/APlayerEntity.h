@@ -104,7 +104,8 @@ public:
     TINT m_pUnk318;                // 0x318: the player index used for respawns
     TUINT8 m_aUnk31C[0x44C - 0x31C]; // 0x31C..0x44B
     TUnk7F0AEAF8 *m_pUnk44C;       // 0x44C: ADannyBehaviour's slot 25
-    TUINT8 m_aUnk450[0x90];        // 0x450..0x4DF
+    TUINT8 m_aUnk450[0x4DC - 0x450]; // 0x450..0x4DB
+    TINT m_iUnk4DC;                // 0x4DC: ATriggerCounter's slot 43
     void *m_pUnk4E0;               // 0x4E0: the entity whose slot 24 APlayerInputComponent reads
     TUINT8 m_aUnk4E4[0x528 - 0x4E4]; // 0x4E4..0x527
     TUINT32 m_uiFlags528;          // 0x528: set by AHardDeathZone

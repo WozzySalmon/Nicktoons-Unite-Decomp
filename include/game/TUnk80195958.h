@@ -4,6 +4,8 @@
 #include "game/AGameState.h"
 #include "toshi/Defines.h"
 
+class TUnk801959B8;
+
 // The end-of-level callback holder at TUnk80195958's 0x58. APropTriggerText
 // reaches ShowMessage through slot 12 of the vtable at 0, the slot
 // AGameState puts it in (compare ASBL1SandyEscortState).
@@ -17,7 +19,9 @@ public:
 class TUnk80195958 : public AGameState {
 public:
     TUnk80195958Inner *m_pUnk58; // 0x58
-    TUINT8 m_aUnk5C[0x40];       // 0x5C..0x9B
+    TUINT8 m_aUnk5C[4];          // 0x5C..0x5F
+    TUnk801959B8 *m_pUnk60;      // 0x60: ATriggerCounter's counter HUD
+    TUINT8 m_aUnk64[0x38];       // 0x64..0x9B
     TFLOAT m_fUnk9C;             // 0x9C: ACalamitousBehaviour sets this to 1.0f
 
     // fn_7F06EFE8 stores a_iUnk at 0x90 and 1 at 0x88.

@@ -1710,10 +1710,12 @@ game/Unk7F155894.cpp:
 	.ctors      start:0x7F314D54 end:0x7F314D58
 	.dtors      start:0x7F315638 end:0x7F31563C
 
-game/Unk7F155BD0.cpp:
+game/ATriggerCounter.cpp:
 	.vmtext     start:0x7F155BD0 end:0x7F15648C
 	.ctors      start:0x7F314D58 end:0x7F314D5C
 	.dtors      start:0x7F31563C end:0x7F315640
+	.rodata     start:0x80083CE0 end:0x80084010
+	.bss        start:0x8012AF30 end:0x8012AF60
 
 game/APropLever.cpp:
 	.vmtext     start:0x7F15648C end:0x7F156B48
