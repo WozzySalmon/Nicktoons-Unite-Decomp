@@ -8186,3 +8186,32 @@ Things worth keeping for the next pass:
     fixed nothing in the constructor and broke `Unk06`, so they are an array
     again. The analogous `AProjectilePocketPoofer::Unk03` on main also has an
     unmatched frame and register allocation.
+- `game/APropWaterCrater.cpp` (was `game/Unk7F13C34C.cpp`) has its real source
+  but stays NonMatching: the property reader `Unk7F0828CC`, the setup function
+  `Unk7F13C748` and slot 14 (`Unk7F084118`) still differ from the original.
+  The class is an `AWorldPropStatic` (0x120 bytes) that reads the `WaterName`,
+  `WaterModel`, `WaterLevel`, `WaterDepth`, `InfiniteWater`, `WaterScaleX`,
+  `WaterScaleY` and `WaterOffset` properties, creates the water prop with
+  `fn_7F080774`, and starts/stops the `ch_nozzle` effect in slot 11.
+- The constructor, destructor, both create functions, `GetClass`, the static
+  initialiser, slots 11, 12 and 18 all verify. The vtable stores in the
+  constructor and destructor only verify after the three vtable labels are
+  renamed in `symbols.txt`; ProDG's `-fno-weak` emits a separate vtable for
+  each base with a vtable pointer.
+- The water prop is main's `include/game/APropWater.h`; the local placeholder
+  was deleted. `Unk7F13B418` uses main's argument list. In fn_7F13B418's asm,
+  `mr r25,r4` then `mr r4,r25` before the vtable call at `lha 0x70` passes r4
+  as the position (slot 14), and `mr r29,r5` followed by `lwz 0/4/8/0xc(r29)`
+  reads r5 as the colour vector (slot 66, then the 0x20 object's `m_vUnk20`).
+  The float argument between `a_iLevel` and `a_iInfinite` in main's signature
+  is needed because the original copies f1 into `m_fUnk128` first;
+  the registers are the same either way. The remaining mismatch in
+  `Unk7F13C748` is the saved FPR choice and the caller's stack slots.
+  Main's `TUnk801959D0.h` declares the factory. Main's
+  `AModelInstance::m_pUnk18` (0x18) and `TUnk80195870.h` are used as they are;
+  the `fn_7F059F60` call uses main's name/mesh pointer arguments directly.
+- `_GLOBAL_.I`/`_GLOBAL_.D` stay UNVERIFIED (their call to the static
+  initialiser has no address name), as expected for this unit.
+- Slot 14 reads a `const TVector4 &`, as main's shared entity headers declare.
+  Slot 17 returns a `TINT` (its code returns 0 and this unit's slot 11 compares
+  it), which is why `Unk7F084614` is declared with that return type.
