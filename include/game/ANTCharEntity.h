@@ -78,8 +78,8 @@ public:
     virtual void Unk7F07E49C() __asm__("fn_7F07E49C"); // slot 101
     virtual void Unk7F07E5C4() __asm__("fn_7F07E5C4"); // slot 102
     virtual void Unk7F07F1A4() __asm__("fn_7F07F1A4"); // slot 103
-    virtual void Unk7F080464() __asm__("fn_7F080464"); // slot 104
-    virtual void Unk7F08046C() __asm__("fn_7F08046C"); // slot 105
+    virtual TBOOL Unk7F080464() __asm__("fn_7F080464"); // slot 104
+    virtual TBOOL Unk7F08046C() __asm__("fn_7F08046C"); // slot 105
     virtual void Unk7F07EA70() __asm__("fn_7F07EA70"); // slot 106
     virtual TINT Unk7F080474() __asm__("fn_7F080474"); // slot 107: AGhost's fn_7F0D945C and AGhostGuard's override return r3
     virtual void Unk7F08047C() __asm__("fn_7F08047C"); // slot 108
@@ -145,7 +145,7 @@ public:
     TINT m_iUnk164;                // 0x164
     TUINT8 m_aUnk168[4];           // 0x168..0x16B
     ANTWorldEntity *m_pUnk16C;     // 0x16C
-    TUINT8 m_aUnk170[4];           // 0x170..0x173
+    void *m_pUnk170;               // 0x170: the Doomsday trooper's behaviour
     TINT m_iUnk174;          // 0x174: a state ATimmyBehaviour switches on
     TFLOAT m_fUnk178;        // 0x178: the escort's event cooldown
     TINT m_iUnk17C;          // 0x17C (AEnemy's 0x18C)

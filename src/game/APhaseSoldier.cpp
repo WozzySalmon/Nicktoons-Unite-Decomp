@@ -392,8 +392,8 @@ void APhaseSoldier::Unk7F0ECF1C(void *a_pUnk)
 }
 
 inline TINT APhaseSoldier::Unk145() { return 0xD; }
-inline void APhaseSoldier::Unk7F080464() {}
-inline void APhaseSoldier::Unk7F08046C() {}
+inline TBOOL APhaseSoldier::Unk7F080464() { return TFALSE; }
+inline TBOOL APhaseSoldier::Unk7F08046C() { return TFALSE; }
 inline void APhaseSoldier::Unk7F0804C4()
 {
     m_fUnk178 = g_pUnk80195B64->m_pUnk0->m_fUnk10;

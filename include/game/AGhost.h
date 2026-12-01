@@ -54,7 +54,7 @@ public:
     virtual void Unk7F0BF248() __asm__("fn_7F0D80A4"); // slot 167
     virtual void Unk7F0BF42C() __asm__("fn_7F0D80FC"); // slot 168
     virtual void Unk7F0BEED0() __asm__("fn_7F0D8224"); // slot 171
-    virtual void Unk7F0C0908(ANTWorldEntity *a_pEntity, void *a_pUnk) __asm__("fn_7F0D8B6C"); // slot 174 (fn_7F0D8B6C reads r4/r5)
+    virtual void Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk) __asm__("fn_7F0D8B6C"); // slot 174 (fn_7F0D8B6C reads r4/r5)
     virtual void Unk7F0BD6E0() __asm__("fn_7F0D6EC4"); // slot 176
     virtual void Unk7F0D71A4() __asm__("fn_7F0D71A4"); // slot 179
     virtual void Unk7F0D76A4() __asm__("fn_7F0D76A4"); // slot 180

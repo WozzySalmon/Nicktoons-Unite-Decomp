@@ -10,7 +10,7 @@
 
 // The helper at fn_7F0D11F4 tests one pointer against the first word of the
 // argument; the code here passes 0 and the address of a model reference.
-TBOOL Unk7F0D11F4(TINT a_iUnk, TRef<class AModelInstance> *a_pRef) __asm__("fn_7F0D11F4");
+TBOOL Unk7F0D11F4(TINT a_iUnk, TRef<class AModelInstance> *a_pRef);
 
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 

@@ -399,8 +399,8 @@ void AJackFenton::Unk7F0BFB04()
 // The rest are the original's inline virtual functions: GCC writes them
 // after the static initialiser, in the order of these definitions.
 inline TINT AJackFenton::Unk145() { return 0x14; }
-inline void AJackFenton::Unk7F080464() {}
-inline void AJackFenton::Unk7F08046C() {}
+inline TBOOL AJackFenton::Unk7F080464() { return TFALSE; }
+inline TBOOL AJackFenton::Unk7F08046C() { return TFALSE; }
 inline TINT AJackFenton::Unk7F084664() { return 0; }
 inline void AJackFenton::Unk7F084690() {}
 inline TINT AJackFenton::Unk7F0C0840() { return static_cast<ANTCharEntity *>(this)->m_iUnk2B4 ^ 1; }

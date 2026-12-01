@@ -247,9 +247,9 @@ void AGhostPirate::Unk7F0DD3C4()
     }
 }
 
-void AGhostPirate::Unk7F0C0908(ANTWorldEntity *a_pEntity, void *a_pUnk)
+void AGhostPirate::Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 {
-    (void)a_pUnk;
+    (void)a_iUnk;
 
     if (a_pEntity == TNULL)
         return;
@@ -343,7 +343,7 @@ void AGhostPirate::Unk7F0DD9E4(TINT a_iUnk)
 
 void AGhostPirate::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    (void)a_pUnk;
+    (void)a_iUnk;
     (void)a_pOut;
 
     if (a_iUnk == 0x68) {

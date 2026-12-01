@@ -25,7 +25,8 @@ struct TUnk80195AFCObject {
 };
 
 struct TUnk80195AFC {
-    TUINT8 m_aUnk0[0x8];        // 0x00..0x07
+    TINT *m_pUnk0; // 0x00
+    TINT m_iUnk4;               // 0x04
     TUnk80195AFCEntry *m_pUnk8; // 0x08
     TUnk80195AFCObject *m_pUnkC; // 0x0C
 };

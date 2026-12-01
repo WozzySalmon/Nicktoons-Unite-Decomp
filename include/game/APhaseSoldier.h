@@ -33,8 +33,8 @@ public:
     virtual void Unk7F0BF248(); // slot 167
 
     // Written out of line after the static initialiser.
-    virtual void Unk7F080464(); // slot 104
-    virtual void Unk7F08046C(); // slot 105
+    virtual TBOOL Unk7F080464(); // slot 104
+    virtual TBOOL Unk7F08046C(); // slot 105
     virtual void Unk7F0804C4(); // slot 121
 
     // Non-virtual helpers (all before the static initialiser).

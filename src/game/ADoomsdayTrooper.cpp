@@ -1,0 +1,834 @@
+// Unit 0x7F0CDF68-0x7F0D1874: ADoomsdayTrooper, the Doomsday trooper enemy.
+// It owns a behaviour, a schedule, a shield and a missile/aim helper, and
+// switches between its pooled animation names on animation breakpoints.
+
+#include <new>
+// The original has TRenderName.h's message, TTextureFactory.h's two HAL
+// names and the three ribbon-particle names after its "bad_alloc".
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
+#include "game/AWeaponFoamGloves.h"
+#include "toshi/TObject.h"
+#include "toshi/TPString8Static.h"
+#include "toshi/TRef.h"
+#include "toshi/TMath.h"
+#include "game/AAnimatableObject.h"
+#include "game/ADoomsdayTrooper.h"
+#include "game/TUnk7F0AFC6C.h"
+#include "game/ADoomsdayTrooperBehaviour.h"
+#include "game/ADoomsdayTrooperSchedule.h"
+#include "game/AAIPathFinder.h"
+#include "game/AMotorComponent.h"
+#include "game/AModelInstance.h"
+#include "game/AIceCube.h"
+#include "game/AAnimationBreakpointParticles.h"
+#include "game/TUnk80195AFC.h"
+#include "game/ACameraCollisionEdge.h"
+#include "game/TUnk7F1E5D34.h"
+#include "game/AWeaponWaterSprayImpl.h"
+#include "game/TUnk80195D40.h"
+#include "game/TUnk80195DB8.h"
+#include "game/TUnk7F16D5C4.h"
+#include "game/AAnimationBreakpointFrame.h"
+#include "game/AAISchedule.h"
+#include "game/AAINavigator.h"
+#include "game/APlayerEntity.h"
+#include "game/ARandom.h"
+
+// The pooled animation names, in the order of this unit's static initialiser.
+static TPString8Static s_strDoomsdayName __asm__("lbl_8012823C") = "doomsday";
+static TPString8Static s_strDoomsdayUWName __asm__("lbl_80128248") = "doomsdayuw";
+static TPString8Static s_strRecoil __asm__("lbl_80128254") = "recoil";
+static TPString8Static s_strSpin __asm__("lbl_80128260") = "spin";
+static TPString8Static s_strDeath __asm__("lbl_8012826C") = "death";
+static TPString8Static s_strRestart __asm__("lbl_80128278") = "restart";
+static TPString8Static s_strKnockDown __asm__("lbl_80128284") = "knockDown";
+static TPString8Static s_strKnockStand __asm__("lbl_80128290") = "knockStand";
+static TPString8Static s_strKnockBStart __asm__("lbl_8012829C") = "knockBStart";
+static TPString8Static s_strKnockDBHit __asm__("lbl_801282A8") = "knockDB_Hit";
+static TPString8Static s_strKnockDownBack __asm__("lbl_801282B4") = "knock_down_back";
+static TPString8Static s_strImpactStart __asm__("lbl_801282C0") = "ImpactStart";
+static TPString8Static s_strImpactEnd __asm__("lbl_801282CC") = "ImpactEnd";
+static TPString8Static s_strSoundImpact __asm__("lbl_801282D8") = "SoundImpact";
+static TPString8Static s_strTriggerFront __asm__("lbl_801282E4") = "TriggerFront";
+static TPString8Static s_strTriggerBack __asm__("lbl_801282F0") = "TriggerBack";
+static TPString8Static s_strTrigger __asm__("lbl_801282FC") = "Trigger";
+static TPString8Static s_strMissileAim __asm__("lbl_80128308") = "doomsday_missile_aim";
+static TPString8Static s_strMissileCharge __asm__("lbl_80128314") = "doomsday_missile_charge";
+static TPString8Static s_strMissileFire __asm__("lbl_80128320") = "doomsday_missile_fire";
+static TPString8Static s_strMissileEnd __asm__("lbl_8012832C") = "doomsday_missile_end";
+static TPString8Static s_strDashHold __asm__("lbl_80128338") = "dash_hold";
+static TPString8Static s_strDashCharge __asm__("lbl_80128344") = "dash_charge";
+static TPString8Static s_strDashSlowdown __asm__("lbl_80128350") = "dash_slowdown";
+static TPString8Static s_strDashBrake __asm__("lbl_8012835C") = "dash_brake";
+static TPString8Static s_strDoomsdayDash __asm__("lbl_80128368") = "doomsday_dash";
+static TPString8Static s_strBlockStart __asm__("lbl_80128374") = "doomsday_blockstart";
+static TPString8Static s_strBlockLoop __asm__("lbl_80128380") = "doomsday_blockloop";
+static TPString8Static s_strBlockEnd __asm__("lbl_8012838C") = "doomsday_blockend";
+static TPString8Static s_strStunned __asm__("lbl_80128398") = "stunned";
+static TPString8Static s_strStunnedAwaken __asm__("lbl_801283A4") = "stunnedAwaken";
+static TPString8Static s_strStunnedFlinch __asm__("lbl_801283B0") = "stunnedFlinch";
+static TPString8Static s_strIdle __asm__("lbl_801283BC") = "idle_lp";
+
+// Entry points in units that are still the original's code, named by address.
+void Unk7F0BD794() __asm__("fn_7F0BD794");
+void Unk7F05F410(void *a_pUnk, void *a_pModel) __asm__("fn_7F05F410");
+void *Unk7F05F25C(void *a_pUnk, const TString8 &a_rName) __asm__("fn_7F05F25C");
+TFLOAT Unk7F312390(TFLOAT *a_pf, TFLOAT a_fUnk) __asm__("fn_7F312390");
+TFLOAT Unk7F311380() __asm__("fn_7F311380");
+TFLOAT Unk7F312088(TFLOAT a_fUnk) __asm__("fn_7F312088");
+ANTWorldEntity *Unk7F0C13B8(void *a_pUnk, TINT a_iUnk) __asm__("fn_7F0C13B8");
+
+extern void *lbl_801958A0 __asm__("lbl_801958A0");
+extern TPString8 lbl_80196F14 __asm__("lbl_80196F14");
+extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");
+extern TPString8 lbl_80196F1C __asm__("lbl_80196F1C");
+extern const TFLOAT lbl_801984CC __asm__("lbl_801984CC");
+extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern const TINT lbl_80197CF8 __asm__("lbl_80197CF8");
+extern const TINT lbl_80197CFC __asm__("lbl_80197CFC");
+extern TFLOAT lbl_801973B4 __asm__("lbl_801973B4");
+extern TINT lbl_801973B8 __asm__("lbl_801973B8");
+extern TFLOAT lbl_801973BC __asm__("lbl_801973BC");
+extern TINT lbl_801973C0 __asm__("lbl_801973C0");
+
+TDEFINE_CLASS(ADoomsdayTrooper, AEnemy, 0x10000, 16);
+
+inline const TCHAR *ADoomsdayTrooper::UnkStrippedBH() { return "BH"; }
+inline const TCHAR *ADoomsdayTrooper::UnkStrippedEmpty() { return ""; }
+inline TFLOAT ADoomsdayTrooper::UnkStrippedMinusOne() { return -1.0f; }
+
+ADoomsdayTrooper::ADoomsdayTrooper(TINT a_iUnk)
+    : AEnemy((a_iUnk == 0 ? s_strDoomsdayName : s_strDoomsdayUWName).m_oString),
+      m_oShield(&static_cast<ANTCharEntity &>(*this))
+{
+    m_oUnk400.m_iUnk18 = 0;
+    m_fUnk43C = 0.0f;
+    m_oUnk400.m_iUnk1C = 0;
+    m_oUnk400.m_iUnk20 = 0;
+    m_oUnk400.m_pUnk24 = 0;
+    m_pModel428 = TNULL;
+    m_iUnk440 = 0;
+    m_iUnk450 = -1;
+    m_fUnk44C = 0.0f;
+    m_fUnk448 = 0.0f;
+
+    m_iUnk600 = 0;
+    m_iUnk5F4 = 0;
+
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    pChar->Unk7F079494();
+    pChar->Unk7F079564();
+    pChar->Unk7F082720();
+
+    T2GenericSList::Node *pNode = m_oRoot.Next();
+    T2GenericSList::Node *pEnd = &m_oRoot;
+    AAIPathFinder *pPathFinder = TNULL;
+    while (pNode != pEnd) {
+        pPathFinder = static_cast<AAIPathFinder *>(pNode);
+        if (pPathFinder->GetClass()->IsA(&AAIPathFinder::ms_oClass))
+            break;
+        pNode = pNode->Next();
+    }
+    pPathFinder->m_iUnk1C = 4;
+
+    pChar->ANTWorldEntityAnimated::Unk7F08461C(1);
+    pChar->Unk7F07A5C4(0);
+    pChar->Unk7F082B04(TVector4(0.4f, 0.7f, 0.4f, 1.0f));
+    pChar->m_fUnk158 = 2.0f;
+    pChar->m_fUnk15C = 2.0f;
+
+    TINT iType = Unk7F0D0E44();
+    pChar->m_iUnk17C = iType;
+    pChar->m_iUnk180 = iType;
+
+    pNode = m_oRoot.Next();
+    AMotorComponent *pMotor = TNULL;
+    while (pNode != pEnd) {
+        pMotor = static_cast<AMotorComponent *>(pNode);
+        if (pMotor->GetClass()->IsA(&AMotorComponent::ms_oClass))
+            break;
+        pNode = pNode->Next();
+    }
+    pMotor->Unk13(0.6f);
+
+    TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelInstance());
+    TString8 sBone("ch_weapon_tip_locator");
+    m_iUnk430 = oModel->Unk7F05C1C0(sBone);
+    sBone = "ch_weapon_butt_locator";
+    m_iUnk434 = oModel->Unk7F05C1C0(sBone);
+    sBone = "c_r_forearm";
+    m_iUnk438 = oModel->Unk7F05C1C0(sBone);
+
+    pChar->m_iUnk84 &= ~4;
+    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 1.0f);
+    m_oUnk400.m_pUnk24 = new TUnk7F1E5D34(static_cast<ANTWorldEntity *>(this), -0.4f);
+}
+
+ADoomsdayTrooper::~ADoomsdayTrooper()
+{
+    m_pModel428 = TNULL;
+    if (m_pUnk3B4 != TNULL)
+        m_pUnk3B4->Unk7F1E5FC0(3);
+}
+
+void *ADoomsdayTrooper::Unk7F079730()
+{
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ADoomsdayTrooperBehaviour *pBehaviour =
+        (ADoomsdayTrooperBehaviour *)ADoomsdayTrooperBehaviour::ms_oClass.CreateObject();
+    pBehaviour->Unk10(pChar);
+    pBehaviour->m_pUnk0C = pChar;
+    pBehaviour->InsertAfter(&m_oRoot);
+    pChar->m_oComponents.Unk7F074AB4(pBehaviour);
+    return pBehaviour;
+}
+
+void ADoomsdayTrooper::Unk7F0797A4()
+{
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ADoomsdayTrooperSchedule *pSchedule =
+        (ADoomsdayTrooperSchedule *)ADoomsdayTrooperSchedule::ms_oClass.CreateObject();
+    pSchedule->Unk10(pChar);
+    pSchedule->m_pUnk0C = pChar;
+    pSchedule->InsertAfter(&m_oRoot);
+    pChar->m_oComponents.Unk7F074AB4(pSchedule);
+}
+
+void ADoomsdayTrooper::Unk7F0BCCC0()
+{
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    m_iUnk600 = 0;
+    m_fUnk444 = 0.0f;
+    TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelInstance());
+    TString8 sBone("c_spine");
+    m_iUnk5FC = oModel->Unk7F05C1C0(sBone);
+
+    AEnemy::Unk7F0BCCC0();
+    m_fUnk43C = 0.0f;
+    m_iUnk440 = 0;
+
+    T2GenericSList::Node *pNode = m_oRoot.Next();
+    T2GenericSList::Node *pEnd = &m_oRoot;
+    ADoomsdayTrooperSchedule *pSchedule = TNULL;
+    while (pNode != pEnd) {
+        pSchedule = static_cast<ADoomsdayTrooperSchedule *>(pNode);
+        if (pSchedule->GetClass()->IsA(&ADoomsdayTrooperSchedule::ms_oClass))
+            break;
+        pNode = pNode->Next();
+    }
+    pSchedule->Unk7F1C1548(1);
+}
+
+void ADoomsdayTrooper::Unk7F082B5C(TFLOAT a_fDeltaTime)
+{
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    AEnemy::Unk7F082B5C(a_fDeltaTime);
+
+    if (!(m_fUnk43C <= 0.0f)) {
+        m_iUnk3BC = -1;
+        pChar->m_iUnk280 = 0;
+        m_fUnk43C = 0.0f;
+        m_iUnk440 = 0;
+    }
+
+    TINT iState = Unk7F084624();
+    if ((TUINT)(iState - 0x27) <= 2U)
+        Unk7F0CF504();
+    else if (iState == 0x2C) {
+        if (m_iUnk450 == 1 || m_iUnk450 == 2)
+            Unk7F0D0AF4(a_fDeltaTime);
+    }
+
+    if (!(m_fUnk444 <= 0.0f)) {
+        m_fUnk444 -= a_fDeltaTime;
+        if (!(m_fUnk444 > 0.0f)) {
+            m_fUnk444 = 0.0f;
+            Unk7F0D10E0(1);
+            if (pChar->m_pAnimD0->Unk7F020E64(s_strKnockDownBack.m_oString) != 0
+                || pChar->m_pAnimD0->Unk7F020E64(s_strImpactEnd.m_oString) != 0)
+                Unk7F0BFAB4(s_strSoundImpact.m_oString);
+        }
+    }
+
+    TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelInstance());
+    TMatrix44 mBone;
+    oModel->Unk7F05C25C(m_iUnk430, mBone);
+    m_oUnk400.Unk7F1E36CC(&mBone, a_fDeltaTime);
+    Unk7F0D0744(a_fDeltaTime);
+    if (m_oShield.m_iUnk15C != 0)
+        m_oShield.Unk7F082B5C(a_fDeltaTime);
+}
+
+void ADoomsdayTrooper::Unk7F083414(void *a_pUnk, TINT a_iCount)
+{
+    Unk7F0BD794();
+    if (m_oShield.m_iUnk15C != 0)
+        m_oShield.Unk7F083C50();
+}
+
+void ADoomsdayTrooper::Unk7F0BF248()
+{
+    m_fUnk444 = 0.0f;
+    AEnemy::Unk7F0BF248();
+}
+
+void ADoomsdayTrooper::Unk7F083C50()
+{
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    pChar->ANTCharEntity::Unk7F083C50();
+    if (Unk7F0D11F4(0, &m_pModel428) != 0)
+        m_pModel428->Unk7F05D8B4();
+}
+
+void ADoomsdayTrooper::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
+{
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    AEnemyBehaviour *pBehaviour = static_cast<AEnemyBehaviour *>(static_cast<AAIBehaviour *>(pChar->m_oComponents.m_pBehaviour));
+    if (pChar->m_oComponents.m_pUnk14 != TNULL)
+        pBehaviour->Unk7F1B88AC((TObject *)0, 0, TVector4::VEC_ZERO); // fn_7F0CECA4 stores 0 at +0x180
+
+    TINT iAnim = Unk7F084624();
+    if (iAnim == 0x23)
+        Unk7F0D054C();
+    else if (iAnim == 0x29)
+        Unk7F0D09E0();
+    else if (a_iState == 2)
+        Unk7F0BFAB4(s_strKnockDBHit.m_oString);
+
+    if (a_iState != 3 && a_iState != 0x81 && a_iState != 0xB && a_iState != 0xC && a_iState != 0xD) {
+        pBehaviour->Unk7F1B88AC((TObject *)1, 0, TVector4::VEC_ZERO);
+        pChar->Unk7F0803DC(1);
+    }
+    AEnemy::Unk7F084810(a_iState, a_fTime);
+}
+
+void ADoomsdayTrooper::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+{
+    if (m_oShield.m_iUnk15C != 0) {
+        m_oShield.Unk7F084650(a_pUnk, a_iUnk, a_pOut);
+        return;
+    }
+    if ((Unk7F084624() == 0x23 && m_oUnk400.m_iUnk1C == 1 && a_iUnk != 0x11 && a_iUnk != 0x8C)
+        || Unk7F0D0ADC() == 0)
+        return;
+    if (a_iUnk == 0)
+        return;
+
+    ANTWorldEntity *pTarget = Unk7F0C13B8(static_cast<ANTCharEntity *>(this)->m_pUnk170, a_iUnk);
+    if (pTarget != TNULL) {
+        TVector4 vDir(pTarget->m_vTranslation.x - m_vUnk70.x,
+                      pTarget->m_vTranslation.y - m_vUnk70.y,
+                      pTarget->m_vTranslation.z - m_vUnk70.z,
+                      pTarget->m_vTranslation.w);
+        TVector4 vFacing = static_cast<ANTCharEntity *>(this)->Unk7F084050();
+        vDir.NormaliseXZ();
+        vFacing.NormaliseXZ();
+        if (!(vFacing.GetAngleBetweenVector(vDir) > -lbl_801984CC)
+            && !(vFacing.GetAngleBetweenVector(vDir) < lbl_801984CC))
+            return;
+    }
+    AEnemy::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
+}
+
+void ADoomsdayTrooper::Unk7F0CF304(TINT a_iUnk)
+{
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    TINT iBone = pChar->m_iUnk2B4 != 0 ? 0x2F : 0x3E;
+    if (lbl_801973B8 == 0) {
+        TFLOAT fDegrees = 90.0f;
+        lbl_801973B4 = Unk7F312390(&fDegrees, fDegrees * 0.017453294f);
+        lbl_801973B8 = 1;
+    }
+    TVector4 vDir = pChar->Unk7F084050();
+    if (a_iUnk != 1)
+        vDir.Multiply(-1.0f);
+    TVector4 vZero = TVector4::VEC_ZERO;
+    Unk7F0C00D4(static_cast<ANTWorldEntity *>(this), iBone, 1, vZero, 1.7f, lbl_801973B4);
+}
+
+void ADoomsdayTrooper::Unk7F0CF434()
+{
+    if (lbl_801973C0 == 0) {
+        TFLOAT fDegrees = 45.0f;
+        lbl_801973BC = Unk7F312390(&fDegrees, fDegrees * 0.017453294f);
+        lbl_801973C0 = 1;
+    }
+    TVector4 vDir = static_cast<ANTCharEntity *>(this)->Unk7F084050();
+    Unk7F0C00D4(static_cast<ANTWorldEntity *>(this), 0x40, 1, TVector4::VEC_ZERO, 1.7f, lbl_801973BC);
+}
+
+void ADoomsdayTrooper::Unk7F0CF504()
+{
+    if ((m_uiUnk3D4 & 8) != 0)
+        return;
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    ANTWorldEntity *pTarget = pChar->m_iUnk2B4 == 0
+        ? Unk7F0C13B8(pChar->m_oComponents.m_pMotor, 5)
+        : static_cast<APlayerEntity *>(pChar->m_pUnk2B8)->Unk7F0A0CE8(5, 0);
+    if (pTarget != TNULL) {
+        TFLOAT fX = pTarget->m_vTranslation.x - m_vTranslation.x;
+        TFLOAT fZ = pTarget->m_vTranslation.z - m_vTranslation.z;
+        TFLOAT fRange = 0.59f / Unk7F312088(fX * fX + fZ * fZ);
+        if (!(fRange < -1.0f) && !(fRange > 1.0f)) {
+            TVector4 vDir(pTarget->m_vTranslation.x - m_vTranslation.x,
+                          pTarget->m_vTranslation.y - m_vTranslation.y,
+                          pTarget->m_vTranslation.z - m_vTranslation.z,
+                          pTarget->m_vTranslation.w);
+            vDir.RotateY(-Unk7F311380());
+            vDir.w = 0.0f;
+            vDir.NormaliseXZ();
+            pChar->m_pAnimD0->GetModelInstance()->Unk7F05BEC0(vDir);
+        }
+    }
+}
+
+void ADoomsdayTrooper::Unk7F084690()
+{
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    pChar->m_iUnk294 = 0;
+    m_iUnk190 = 0;
+    AEnemy::Unk7F084690();
+    TVector4 vPos;
+    pChar->Unk7F0840F0(vPos);
+    TUnk80195DB8::ms_pSingleton->Unk7F1FF90C(vPos, lbl_80196F18,
+        lbl_80196F14, TString8("doomsday_blockstart"), TString8("doomsday_blockend"),
+        1, TVector4(m_fUnk444, 0.0f, 0.0f, 0.0f), 0, 0.75f);
+    Unk7F0D10E0(0);
+    AEnemy::Unk7F08462C();
+    AEnemy::Unk7F084708();
+}
+
+void ADoomsdayTrooper::Unk7F0BE470()
+{
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    m_iUnk190 = 0;
+    pChar->m_iUnk22C = 0;
+    T2GenericSList::Node *pNode = m_oRoot.Next();
+    T2GenericSList::Node *pEnd = &m_oRoot;
+    ADoomsdayTrooperSchedule *pSchedule = TNULL;
+    while (pNode != pEnd) {
+        pSchedule = static_cast<ADoomsdayTrooperSchedule *>(pNode);
+        if (pSchedule->GetClass()->IsA(&ADoomsdayTrooperSchedule::ms_oClass))
+            break;
+        pNode = pNode->Next();
+    }
+    pSchedule->Unk7F1C1548(0x10);
+}
+
+void ADoomsdayTrooper::Unk7F07C2F0(TINT a_iUnk)
+{
+    m_oUnk400.Unk7F1E363C();
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    AEnemyBehaviour *pBehaviour = static_cast<AEnemyBehaviour *>(static_cast<AAIBehaviour *>(pChar->m_oComponents.m_pBehaviour));
+    switch (a_iUnk) {
+    case 0x2B: Unk7F0BFAB4(s_strDashHold.m_oString); return;
+    case 0x2C: Unk7F0BFAB4(s_strDashCharge.m_oString); return;
+    case 0x24:
+        Unk7F0BFAB4(s_strMissileAim.m_oString);
+        m_fUnk444 = 0.8f;
+        return;
+    case 0x25: Unk7F0BFAB4(s_strMissileCharge.m_oString); return;
+    case 0x26:
+        Unk7F0D10E0(0);
+        AEnemy::Unk7F084810(2, -1.0f);
+        return;
+    case 0x23:
+        if (Unk7F0BFAB4(s_strRecoil.m_oString) == TFALSE) {
+            if (pChar->m_iUnk2B4 == 1) {
+                pBehaviour->Unk7F1B88AC((TObject *)1, 0, TVector4::VEC_ZERO);
+                pBehaviour->Unk7F1B88AC((TObject *)1, 0, TVector4::VEC_ZERO);
+            }
+            Unk7F0D0548();
+        }
+        return;
+    case 0x27:
+        if (Unk7F0BFAB4(s_strSpin.m_oString) == TFALSE && pChar->m_iUnk2B4 == 1) {
+            pBehaviour->Unk7F1B88AC((TObject *)1, 0, TVector4::VEC_ZERO);
+            pBehaviour->Unk7F1B88AC((TObject *)1, 0, TVector4::VEC_ZERO);
+        }
+        break;
+    case 0x28:
+        if (Unk7F0BFAB4(s_strDeath.m_oString) == TFALSE)
+            m_oUnk400.Unk7F1E363C();
+        break;
+    case 0x29:
+        if (Unk7F0BFAB4(s_strRestart.m_oString) == TFALSE) {
+            pChar->m_pAnimD0->PlayAnimation(s_strRestart.m_oString);
+            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelInstance());
+            TMatrix44 mBone;
+            oModel->Unk7F05C25C(m_iUnk430, mBone);
+            Unk7F0D0550();
+        }
+        break;
+    case 0x2A: Unk7F0BFAB4(s_strKnockDown.m_oString); return;
+    case 0x7C: Unk7F0BFAB4(s_strKnockDBHit.m_oString); return;
+    case 0x7A: Unk7F0BFAB4(s_strKnockStand.m_oString); return;
+    case 0x81: Unk7F0BFAB4(s_strKnockDownBack.m_oString); return;
+    case 0x80: Unk7F0BFAB4(s_strImpactStart.m_oString); return;
+    case 0x83: Unk7F0BFAB4(s_strTriggerBack.m_oString); return;
+    case 0x1F: Unk7F0BFAB4(s_strStunned.m_oString); return;
+    case 0x20: Unk7F0BFAB4(s_strStunnedAwaken.m_oString); return;
+    case 0x1E: Unk7F0BFAB4(s_strStunnedFlinch.m_oString); return;
+    default: AEnemy::Unk7F07C2F0(a_iUnk); break;
+    }
+}
+
+void ADoomsdayTrooper::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+{
+    AEnemyBehaviour *pBehaviour = TNULL;
+    if (a_pBreakpoint->GetClass() != &AAnimationBreakpointFrame::ms_oClass)
+        return;
+    AAnimationBreakpointFrame *pFrame = (AAnimationBreakpointFrame *)a_pBreakpoint;
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    if (pFrame->m_strName == s_strRecoil.m_oString) {
+        m_oUnk400.m_iUnk1C = 1;
+        return;
+    }
+    if (pFrame->m_strName == s_strKnockStand.m_oString) {
+        m_oUnk400.m_iUnk1C = 0;
+        Unk7F0D054C();
+        return;
+    }
+    if (pFrame->m_strName == s_strDashHold.m_oString) {
+        Unk7F0CF304(1);
+        return;
+    }
+    if (pFrame->m_strName == s_strDashCharge.m_oString) {
+        Unk7F0CF304(0);
+        return;
+    }
+    if (pFrame->m_strName == s_strDashBrake.m_oString) {
+        Unk7F0CF434();
+        return;
+    }
+    if (pFrame->m_strName == s_strKnockDown.m_oString) {
+        m_iUnk450 = 1;
+        AEnemyBehaviour *pBehaviour = (AEnemyBehaviour *)pChar->m_oComponents.m_pUnk14;
+        pBehaviour->Unk7F1B88AC((TObject *)1, 0, TVector4::VEC_ZERO);
+        m_fUnk5F0 = 13.0f;
+        Unk7F0D10E0(0);
+        return;
+    }
+    if (pFrame->m_strName == s_strSpin.m_oString) {
+        m_iUnk450 = 2;
+        TVector4 vDir = pChar->Unk7F084050();
+        vDir.NormaliseXZ();
+        return;
+    }
+    if (pFrame->m_strName == s_strKnockDBHit.m_oString) {
+        m_iUnk450 = 3;
+        m_fUnk44C = 0.0f;
+        pBehaviour->Unk7F1B88AC((TObject *)0, 0, TVector4::VEC_ZERO);
+        return;
+    }
+    if (pFrame->m_strName == s_strKnockBStart.m_oString)
+        Unk7F0BDF20(0xF9);
+}
+
+void ADoomsdayTrooper::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+{
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    AEnemyBehaviour *pBehaviour = (AEnemyBehaviour *)pChar->m_oComponents.m_pUnk14;
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
+    if (!(pFrame->m_strName == s_strRecoil.m_oString) && pChar->m_iUnk2B4 != 1) {
+        if (pFrame->m_strName == s_strSpin.m_oString && pChar->m_iUnk2B4 == 1) {
+            if (Unk7F0C13B8(pChar->m_pAnimD0, 4) == TNULL)
+                AEnemy::Unk7F084810(0x28, -1.0f);
+            else
+                m_oUnk400.Unk7F1E363C();
+        } else if (pFrame->m_strName == s_strRestart.m_oString) {
+            pChar->m_pAnimD0->PlayAnimation(s_strMissileCharge.m_oString);
+            pBehaviour->Unk7F0C15AC(0);
+        } else if (pFrame->m_strName == s_strMissileFire.m_oString) {
+            pBehaviour->Unk7F0C15AC(1);
+            pChar->Unk7F0803DC(1);
+            pBehaviour->Unk7F0C15AC(0);
+            AEnemy::Unk7F084810(2, -1.0f);
+            Unk7F0BDF20(pChar->Unk7F084688() ? 1 : 0);
+        } else if (pFrame->m_strName == s_strRecoil.m_oString) {
+            Unk7F0D054C();
+        } else if (pFrame->m_strName == s_strMissileAim.m_oString) {
+            pChar->m_pAnimD0->PlayAnimation(s_strMissileFire.m_oString);
+            AEnemy::Unk7F084810(0x25, -1.0f);
+        } else if (pFrame->m_strName == s_strTrigger.m_oString) {
+            AEnemy::Unk7F084810(2, -1.0f);
+        }
+    } else {
+        pBehaviour->Unk7F1B88AC((TObject *)0, 0, TVector4::VEC_ZERO);
+        AEnemy::Unk7F084810(2, -1.0f);
+    }
+    AEnemy::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
+}
+
+void ADoomsdayTrooper::Unk7F0D0260(TINT a_iUnk)
+{
+    m_oUnk400.m_iUnk18 = a_iUnk;
+    m_fUnk5F0 = 0.0f;
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    if (a_iUnk != 0) {
+        pChar->m_iUnk164 = 0xF;
+        pChar->m_iUnk84 &= ~1;
+        pChar->m_pUnk20->m_iUnk38 = 2;
+        pChar->m_iUnk24 = 0x240;
+        pChar->m_oComponents.m_pMotor->Unk7F0BB150(2);
+        m_iUnk450 = 0;
+        return;
+    }
+    pChar->m_iUnk164 = 1;
+    pChar->m_iUnk84 |= 1;
+    pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8;
+    pChar->m_iUnk24 = lbl_80197CFC | 8;
+    pChar->m_oComponents.m_pMotor->Unk13(pChar->m_fUnk15C + pChar->m_fUnk158 * pChar->m_fUnk160);
+    m_fUnk44C = 0.0f;
+    m_iUnk450 = -1;
+}
+
+void ADoomsdayTrooper::Unk7F0C0818()
+{
+    if (Unk7F084624() == 0x80
+        && static_cast<ANTCharEntity *>(this)->m_pAnimD0->Unk7F020E64(s_strKnockStand.m_oString) == 0)
+        this->Unk7F084810(2, -1.0f);
+}
+
+void ADoomsdayTrooper::Unk7F08048C()
+{
+    static_cast<ANTCharEntity *>(this)->Unk7F0803DC(0);
+    AEnemy::Unk7F084810(0x23, -1.0f);
+}
+
+TFLOAT ADoomsdayTrooper::Unk7F080490(TINT a_iUnk)
+{
+    if (Unk7F0D0ADC() != 0) {
+        static_cast<ANTCharEntity *>(this)->Unk7F0803CC();
+        AEnemy::Unk7F084810(0x27, -1.0f);
+        return -1.0f;
+    }
+    if (Unk7F084624() == 0x28) {
+        AEnemy::Unk7F084810(0x29, -1.0f);
+        return -1.0f;
+    }
+    static_cast<ANTCharEntity *>(this)->Unk7F0803DC(0);
+    AEnemy::Unk7F084810(0x23, -1.0f);
+    return -1.0f;
+}
+
+void ADoomsdayTrooper::Unk7F0D0548() {}
+
+void ADoomsdayTrooper::Unk7F0D054C() {}
+
+void ADoomsdayTrooper::Unk7F0D0550()
+{
+    if (m_oUnk400.m_pUnk24 == 0) {
+        m_oUnk400.m_pUnk24 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F1C,
+            TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+        Unk7F0D0744(0.0f);
+    }
+    if (m_oUnk400.m_pUnk24 != 0) {
+        ((AParticleSystemGeneric *)m_oUnk400.m_pUnk24)->Unk7F22CF78();
+    }
+    if (m_pModel428 == TNULL) {
+        TRef<AModelInstance> oModel((AModelInstance *)Unk7F05F25C(lbl_801958A0, TString8("fx_ddaytroopermissileadd")));
+        m_pModel428 = oModel;
+        m_pModel428->Unk7F05C010(1);
+        m_pModel428->Unk7F05C808();
+        m_pModel428->m_uiUnk14 |= 0x10;
+    }
+    m_fUnk42C = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.05f, 0.1f);
+}
+
+void ADoomsdayTrooper::Unk7F0D0744(TFLOAT a_fDeltaTime)
+{
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelInstance());
+    TMatrix44 mBone;
+    oModel->Unk7F05C25C(m_iUnk430, mBone);
+    if (Unk7F0D11F4(0, &m_pModel428) != 0) {
+        if (!(m_fUnk42C <= 0.0f)) {
+            m_fUnk42C -= a_fDeltaTime;
+            if (!(m_fUnk42C > 0.0f)) {
+                m_fUnk42C = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.05f, 0.1f);
+                m_pModel428->m_fUnk30 = lbl_801984D0
+                    * ARandom::GetSingleton()->m_oRandom.GetFloat();
+            }
+        }
+        m_pModel428->Unk7F05BEC0(m_vTranslation);
+    }
+    if (m_oUnk400.m_pUnk24 != 0)
+        static_cast<AParticleSystemGeneric *>(m_oUnk400.m_pUnk24)->m_vUnk20 = mBone.GetTranslation();
+}
+
+void ADoomsdayTrooper::Unk7F0D09E0()
+{
+    if (m_oUnk400.m_pUnk24 != 0) {
+        static_cast<AParticleSystemGeneric *>(m_oUnk400.m_pUnk24)->Unk7F22CF48(0, 1);
+        m_oUnk400.m_pUnk24 = 0;
+    }
+    if (m_pModel428 != TNULL) {
+        AModelInstance *pOld = m_pModel428;
+        m_pModel428 = TNULL;
+        Unk7F05F410(lbl_801958A0, pOld);
+    }
+}
+
+TBOOL ADoomsdayTrooper::Unk7F0D0ADC()
+{
+    return m_oShield.m_iUnk15C == 0 ? TFALSE : TTRUE;
+}
+
+void ADoomsdayTrooper::Unk7F0D0AF4(TFLOAT a_fDeltaTime)
+{
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    TVector4 vDir = pChar->Unk7F084050();
+    TVector4 vFacing;
+    static_cast<AEnemyBehaviour *>(static_cast<AAIBehaviour *>(pChar->m_oComponents.m_pBehaviour))->Unk7F0C229C();
+    TVector4 vScaled = vDir * m_fUnk5F0;
+    vScaled.Multiply(a_fDeltaTime);
+    vScaled.Multiply(5.0f);
+    TVector4 vGoal = vScaled + m_vTranslation;
+    if (static_cast<AAINavigator *>(pChar->m_oComponents.m_pNavigator)->DestinationValid(vGoal, 0) == 0) {
+        m_fUnk5F0 = 0.0f;
+        vFacing = TVector4::VEC_ZERO;
+    }
+    static_cast<AEnemyBehaviour *>(static_cast<AAIBehaviour *>(pChar->m_oComponents.m_pBehaviour))->Unk7F0C229C();
+}
+
+TINT ADoomsdayTrooper::Unk7F0D0C60()
+{
+    return m_oShield.m_iUnk15C;
+}
+
+TINT ADoomsdayTrooper::Unk7F0D0C68()
+{
+    TINT iRet = m_iUnk5F4;
+    m_iUnk5F4 = 0;
+    return iRet;
+}
+
+TBOOL ADoomsdayTrooper::Unk7F0BDF80()
+{
+    TBOOL bResult = TFALSE;
+    AEnemy::Unk7F0BDF80();
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    if (pChar->m_iUnk2B4 == 0) {
+        TINT iState = Unk7F084624();
+        if (iState <= 0x25) {
+            if (iState >= 0x24)
+                bResult = Unk7F0D0C60() ^ 1;
+            else if (iState == 0x23)
+                bResult = TFALSE;
+        } else if (iState == 0x2C) {
+            bResult = TFALSE;
+        }
+    }
+    return bResult;
+}
+
+TINT ADoomsdayTrooper::Unk7F0D0E44()
+{
+    TINT iState = Unk145();
+    switch (iState) {
+    case 6: return g_pUnk80195AFC->m_pUnk0[0];
+    case 7: return g_pUnk80195AFC->m_pUnk0[2];
+    case 8: return g_pUnk80195AFC->m_pUnk0[1];
+    case 9: return g_pUnk80195AFC->m_pUnk0[3];
+    default: return 0xA;
+    }
+}
+
+void ADoomsdayTrooper::Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk)
+{
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    if (pChar->m_iUnk2B4 == 0 && a_pEntity != TNULL) {
+        a_pEntity->GetClass();
+        if (a_pEntity->GetClass()->IsA(&APlayerEntity::ms_oClass) && a_iUnk == 0x40
+            && (static_cast<APlayerEntity *>(a_pEntity)->Unk7F0A6F0C() != 0 || Unk7F084688() != 0)) {
+            T2GenericSList::Node *pNode = m_oRoot.Next();
+            T2GenericSList::Node *pEnd = &m_oRoot;
+            AAISchedule *pSchedule = TNULL;
+            while (pNode != pEnd) {
+                pSchedule = static_cast<AAISchedule *>(pNode);
+                if (pSchedule->GetClass()->IsA(&AAISchedule::ms_oClass))
+                    break;
+                pNode = pNode->Next();
+            }
+            pSchedule->Unk7F1C1548(4);
+        }
+    }
+}
+
+void ADoomsdayTrooper::Unk7F084714(TINT a_iUnk)
+{
+    m_iUnk600 = a_iUnk;
+    if (a_iUnk != 0)
+        Unk7F0D09E0();
+    AEnemy::Unk7F084714(a_iUnk);
+}
+
+TINT ADoomsdayTrooper::Unk7F08470C()
+{
+    return m_oShield.m_iUnk15C == 0 && AEnemy::Unk7F08470C() != 0;
+}
+
+void ADoomsdayTrooper::Unk7F0D10E0(TINT a_iUnk)
+{
+    if (a_iUnk != 0) {
+        if (m_oShield.m_iUnk15C == 0)
+            m_oShield.AShield::Unk7F1ECAC4();
+        if (m_iUnk600 != 0 && static_cast<ANTCharEntity *>(this)->m_pUnk38 != TNULL) {
+            TBOOL bValid = static_cast<ANTCharEntity *>(this)->m_pUnk38->m_iUnk230 != -1;
+            if (bValid)
+                static_cast<ANTCharEntity *>(this)->m_pUnk38->Unk7F1FD024();
+        }
+    } else if (m_oShield.m_iUnk15C != 0) {
+        m_oShield.AShield::Unk7F1ECBF8();
+    }
+}
+
+void ADoomsdayTrooper::Unk7F086BE8()
+{
+    // The original writes its vector through r4, which the shared slot
+    // declaration does not have; the whole computation is kept here.
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelInstance());
+    TMatrix44 mBone;
+    oModel->Unk7F05C25C(m_iUnk5FC, mBone);
+    TVector4 a_rOut = mBone.GetTranslation() - m_vUnk70;
+    a_rOut.y = 0.0f;
+}
+
+void ADoomsdayTrooper::Unk7F084718()
+{
+    if (Unk7F0D0C60() != 0) {
+        static_cast<ANTCharEntity *>(this)->m_pUnk38 = TNULL;
+        return;
+    }
+    AEnemy::Unk7F084718();
+}
+
+void ADoomsdayTrooper::Unk7F0BECEC()
+{
+    AEnemy::Unk7F0BECEC();
+    m_fUnk444 = 0.0f;
+}
+
+TBOOL Unk7F0D11F4(TINT a_iUnk, TRef<AModelInstance> *a_pRef)
+{
+    return *(void **)a_pRef != (void *)a_iUnk;
+}
+
+// The original's inline virtual functions, after the static initialiser, in
+// the order in which its compiler emitted them.
+TINT ADoomsdayTrooper::Unk145() { return 6; }
+TFLOAT ADoomsdayTrooper::Unk7F080494() { return -1.0f; }
+TBOOL ADoomsdayTrooper::Unk7F080464() { return Unk7F0C0840() ^ 1; }
+TBOOL ADoomsdayTrooper::Unk7F08046C() { return Unk7F0C0840() ^ 1; }
+TINT ADoomsdayTrooper::Unk7F0D17D0() { return 0; }
+TFLOAT ADoomsdayTrooper::Unk7F084634() { return 0.5f; }
+TFLOAT ADoomsdayTrooper::Unk7F07FAB0()
+{
+    // The original returns the base's value, or f1 unchanged (this float).
+    if (0.5f == m_fUnk44C)
+        return ANTCharEntity::Unk7F07FAB0();
+}
+

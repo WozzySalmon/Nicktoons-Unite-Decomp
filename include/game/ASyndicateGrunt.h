@@ -24,8 +24,8 @@ public:
     virtual void Unk7F07E24C() __asm__("fn_7F0C9BDC"); // slot 99
     virtual void Unk7F07E374() __asm__("fn_7F0CAADC"); // slot 100
     virtual void Unk7F07E49C() __asm__("fn_7F0CA9C8"); // slot 101
-    virtual void Unk7F080464() __asm__("fn_7F0CB060"); // slot 104
-    virtual void Unk7F08046C() __asm__("fn_7F0CB068"); // slot 105
+    virtual TBOOL Unk7F080464() __asm__("fn_7F0CB060"); // slot 104
+    virtual TBOOL Unk7F08046C() __asm__("fn_7F0CB068"); // slot 105
     virtual void Unk7F08048C() __asm__("fn_7F0CABF0"); // slot 113
     virtual TFLOAT Unk7F080490(TINT a_iUnk) __asm__("fn_7F0CAC44"); // slot 114
     virtual TFLOAT Unk7F080494() __asm__("fn_7F0CB054"); // slot 115

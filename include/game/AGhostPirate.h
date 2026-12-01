@@ -40,7 +40,7 @@ public:
     virtual void Unk7F0BCCC0(); // slot 147: fn_7F0DD104
     virtual void Unk7F0BE470(); // slot 166: fn_7F0DDBAC
     virtual void Unk7F0BEED0(); // slot 171: fn_7F0DDF6C
-    virtual void Unk7F0C0908(ANTWorldEntity *a_pEntity, void *a_pUnk); // slot 174: fn_7F0DD624
+    virtual void Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 174: fn_7F0DD624
     virtual void Unk7F0D6570(); // slot 182: fn_7F0DCFD8
 
     // Helpers before the static initialiser.

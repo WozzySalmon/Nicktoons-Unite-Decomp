@@ -61,8 +61,8 @@ public:
     virtual void Unk7F07E374() __asm__("fn_7F0BF040"); // slot 100
     virtual void Unk7F07E49C() __asm__("fn_7F0BF090"); // slot 101
     virtual void Unk7F07E5C4() __asm__("fn_7F0BF0E0"); // slot 102
-    virtual void Unk7F080464() __asm__("fn_7F0C08D0"); // slot 104
-    virtual void Unk7F08046C() __asm__("fn_7F0C08D8"); // slot 105
+    virtual TBOOL Unk7F080464() __asm__("fn_7F0C08D0"); // slot 104
+    virtual TBOOL Unk7F08046C() __asm__("fn_7F0C08D8"); // slot 105
     virtual TINT Unk7F080484() __asm__("fn_7F0C081C"); // slot 111: the original returns 1
     virtual void Unk7F07FC00() __asm__("fn_7F0BF60C"); // slot 112
     virtual void Unk7F0804D0() __asm__("fn_7F0C090C"); // slot 123
@@ -108,8 +108,8 @@ public:
     virtual TBOOL Unk7F0C00D4(ANTWorldEntity *a_pEntity, TINT a_iUnk1, TINT a_iUnk2,
                              const TVector4 &a_rVector, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
         __asm__("fn_7F0C00D4"); // slot 173
-    // fn_7F0D8B6C reads r4 and r5.
-    virtual void Unk7F0C0908(ANTWorldEntity *a_pEntity, void *a_pUnk)
+    // fn_7F0D8B6C reads r4 and r5; ADoomsdayTrooper compares r5 with 0x40.
+    virtual void Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk)
         __asm__("fn_7F0C0908"); // slot 174
     virtual void Unk7F0C091C() __asm__("fn_7F0C091C"); // slot 175
     virtual void Unk7F0BD6E0() __asm__("fn_7F0BD6E0"); // slot 176

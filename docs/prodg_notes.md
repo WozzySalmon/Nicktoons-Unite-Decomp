@@ -11286,3 +11286,21 @@ Older notes above use names that are gone; read them as:
 - Review fixes (this pass): the 12 functions reported MISSING by `fncmp --all` were caused by missing `TDEFINE_CLASS`/static init emission and by pool methods having mangled names instead of `fn_7F1B9D*` labels; adding `TDEFINE_CLASS` and `__asm__` labels to `TUnk7F1B9D9C`'s methods restored them (no MISSING remain). `AAIBehaviourAux.h` was removed: `AAIBehaviourEnemy`, the search callback, and the 0xC4/0xC8 view classes now live in `AAIBehaviour.cpp`; the five non-virtual helpers are members declared in `AAIBehaviour.h`. The header keeps real typed members at their offsets (pool at 0x30, `m_fUnkC0` at 0xC0, timers at 0xD0-0xDC). 
 
 - Typed-member investigation: `AAIBehaviour.h` is included by 5 Matching units (`AFleabotBossSchedule.cpp`, `ABikiniBottomRebelSchedule.cpp`, `AGorillaSchedule.cpp`, `APopperSchedule.cpp`, `ACalamitousSchedule.cpp`) plus other NonMatching units. With the current typed layout (declarations only, no inline bodies added to the header; `TUnk7F1B9D9C` is a POD header with no inline method definitions), `python3 configure.py && rm -f build/GNOE78/ok && ninja` still ends in both `OK`s and `check_link.py` reports 0 missing names. The earlier notes claim that typed members broke `vmtext.bin` is not reproducible in this state; the likely cause of the earlier breakage was an inline definition or a non-POD/virtual member type emitting extra code/vtables into including TUs, not the typed members themselves.
+- `game/ADoomsdayTrooper.cpp` (was `game/Unk7F0CDF68.cpp`) has its real source but stays
+  NonMatching. `link.json` keeps the unit NonMatching; a full `ninja` run prints both
+  `OK`s and `tools/check_link.py` finds 0 missing names.
+- The class is a 0x610-byte AEnemy (TClass parent AEnemy, 0x10000, align 16, runtime).
+  It embeds a 0x28-byte `TUnk7F1E34B0` helper at +0x400, a `TRef<AModelInstance>` at
+  +0x428, bone ids at +0x430/+0x434/+0x438/+0x5FC, an `AShieldDoomsday m_oShield` member
+  at +0x460 (constructed in the constructor's initialiser list), and 33 pooled
+  `TPString8Static` animation names in the static initialiser.
+- Review fixes applied: the shield is a real `AShieldDoomsday m_oShield` member (not raw
+  storage/cast); `TUnk7F0D0E44Entry.h` overlay removed and `g_pUnk80195AFC->m_pUnk0` typed
+  as `TINT *` with `AEnemy::m_iUnk3BC` used directly; object-as-first-arg free decls for
+  AModelInstance/APlayerEntity/TUnk7F1E5D34 members removed and called as members;
+  `m_pMotor` component accesses use the `((TUnk7F074AC0 *)&pChar->m_pMotor)->m_pUnkXX`
+  form; `m_oUnk400` comment corrected to 0x400..0x427.
+- `Unk7F0C0834` (slot 155, fn_7F0CEF6C, 103 insns) and `Unk7F07E24C` (slot 99,
+  fn_7F0CF108, 127 insns) are not written: the earlier bodies were short guesses. They
+  are declared with their original symbol labels in `ADoomsdayTrooper.h` and noted here
+  per review; the unit stays NonMatching.
