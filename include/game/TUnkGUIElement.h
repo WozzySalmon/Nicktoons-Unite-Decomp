@@ -82,6 +82,19 @@ public:
     virtual void Unk10();
 };
 
+// The GUI elements with data after the vptr: the compiler puts the vptr at
+// 0x48, so these members begin at 0x4C in the derived object.
+class TUnk7F204B5CData : public TUnkGUIElement {
+public:
+    TUINT8 m_aUnk4C[0x28]; // 0x4C..0x73
+    TFLOAT m_fUnk74;       // 0x74: walk-bar scale
+    TUINT8 m_aUnk78[0x8];  // 0x78..0x7F
+    TFLOAT m_fUnk80;       // 0x80: walk-bar scale
+    TFLOAT m_fUnk84;       // 0x84: walk-bar scale
+    TUINT8 m_aUnk88[0xC]; // 0x88..0x93
+    TINT m_iUnk94;        // 0x94: colour index
+};
+
 // A GUI element with 9 more slots (0x58 bytes, in game/Unk7F037D6C.cpp:
 // constructor fn_7F038B90, vtable lbl_80049418), the base of the text box
 // and of AGameState's rectangle. Its slots 11 to 14 do nothing here.
@@ -133,5 +146,10 @@ public:
     void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F2BA838");
 };
 extern TUnk7F2BA68C *lbl_80196140;
+
+// Screen bounds in lbl_801956DC/E0/E4, used by the GUI's scroll helpers.
+extern TINT lbl_801956DC;
+extern TINT lbl_801956E0;
+extern TINT lbl_801956E4;
 
 #endif

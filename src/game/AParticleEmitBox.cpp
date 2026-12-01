@@ -19,7 +19,7 @@ extern TPString8 g_strHeight __asm__("lbl_80196C84");
 extern TPString8 g_strEmitFromCenter __asm__("lbl_80196C34");
 extern TPString8 g_strHalfAngle __asm__("lbl_80196C80");
 
-extern TVector4 lbl_800E8A70;
+extern TVector4 s_oCameraDirection;
 extern const TFLOAT lbl_801984D0;
 extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 
@@ -108,13 +108,13 @@ void AParticleEmitBox::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection
             vResult = vVelocity;
         } else {
             vResult = TVector4::VEC_ZERO;
-            TFLOAT fDot = vVelocity.Unk7F299154(lbl_800E8A70);
+            TFLOAT fDot = vVelocity.Unk7F299154(s_oCameraDirection);
             Unk7F28FC74(fDot, -1.0f, 1.0f);
 
             if (1.0f - __builtin_fabsf(fDot) < 0.001f) {
                 vScaled = TVector4::VEC_POSX;
             } else {
-                vScaled.CrossProduct(vVelocity, lbl_800E8A70);
+                vScaled.CrossProduct(vVelocity, s_oCameraDirection);
                 vScaled.Normalise();
             }
 

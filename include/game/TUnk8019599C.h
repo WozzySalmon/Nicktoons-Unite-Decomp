@@ -144,7 +144,8 @@ public:
     TUnk8019599CEntry *m_pUnk00; // 0x0
     TUINT8 m_aUnk04[0x4];        // 0x4
     TUnk8019599CEntry *m_pUnk08; // 0x8: AJimmyBehaviour's slot 25 reads it
-    TUINT8 m_aUnk0C[0x14];       // 0xC..0x1F
+    TUnk8019599CInner *m_pUnk0C; // 0xC
+    TUINT8 m_aUnk10[0x10];       // 0x10..0x1F
     TUnk8019599CInner *m_pUnk20; // 0x20: AJellyFishSchedule's slot 17 reads its 0x94
     TUINT8 m_aUnk24[0x8];        // 0x24..0x2B
     TUnk8019599CEntry *m_pUnk2C; // 0x2C
@@ -156,7 +157,14 @@ public:
     TUnk8019599CInner *m_pUnk48; // 0x48
     TUnk8019599CObject4C *m_pUnk4C;     // 0x4C: its eight floats at 0..0x1C are set by another unit
 
+    TUnk8019599CInner *GetUnk0C() const;
+
     static TUnk8019599C *ms_pSingleton __asm__("lbl_8019599C");
 };
+
+inline TUnk8019599CInner *TUnk8019599C::GetUnk0C() const
+{
+    return m_pUnk0C;
+}
 
 #endif

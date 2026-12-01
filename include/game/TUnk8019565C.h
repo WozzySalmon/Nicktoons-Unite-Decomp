@@ -3,21 +3,27 @@
 
 #include "toshi/Defines.h"
 
-class TUnk8019565C20;
-
 // The object in lbl_8019565C (the "Main" symbol of huddata.trb, built in
 // game/Unk7F015224.cpp). Only the members the decompiled units read.
+class TUnk8019565C00;
+class TUnk8019565C20;
+
 class TUnk8019565C {
 public:
-    TUINT8 m_aUnk00[0x1C];
+    TUnk8019565C00 *m_pUnk00; // 0x0: the walk-bar record block
+    TUnk8019565C00 *m_pUnk04; // 0x4
+    TUnk8019565C00 *m_pUnk08; // 0x8
+    TUnk8019565C00 *m_pUnk0C; // 0xC
+    TUnk8019565C00 *m_pUnk10; // 0x10
+    TUINT8 m_aUnk14[0x8];     // 0x14..0x1B
     void *m_pUnk1C; // 0x1C: read by fn_7F01C4FC
     TUnk8019565C20 *m_pUnk20; // 0x20: the player colour/position data
-    TUINT8 m_aUnk24[0x8];    // 0x24..0x2B
+    TUnk8019565C00 *m_pUnk24; // 0x24
+    TUnk8019565C00 *m_pUnk28; // 0x28
     void *m_pUnk2C; // 0x2C
     class TUnk8019565C30 *m_pUnk30; // 0x30: another block of huddata data
     TUINT8 m_aUnk34[0x8];
     class TUnk8019565C3C *m_pUnk3C; // 0x3C: colour arrays read by the save-slot state
-
     TUINT8 m_aUnk40[0x9C]; // 0x40..0xDB
     TFLOAT m_fUnkDC;   // 0xDC
     TUINT8 m_aUnkE0[0x90]; // 0xE0..0x16F
@@ -33,14 +39,65 @@ public:
     TFLOAT m_fUnk1D8;  // 0x1D8
     TFLOAT m_fUnk1DC;  // 0x1DC
 
+
     static TUnk8019565C *ms_pSingleton __asm__("lbl_8019565C");
 };
 
-// The huddata block at TUnk8019565C's 0x20. Only the fields ASandy's
+
+// The huddata block at TUnk8019565C+0, read by the boss HUD elements. Only
+// the members this unit reads are declared.
+class TUnk8019565C00 {
+public:
+    void *m_pUnk00;      // 0x0
+    void *m_pUnk04;      // 0x4
+    void *m_pUnk08;      // 0x8
+    void *m_pUnk0C;      // 0xC
+    void *m_pUnk10;      // 0x10
+    void *m_pUnk14;      // 0x14
+    void *m_pUnk18;      // 0x18
+    void *m_pUnk1C;      // 0x1C
+    void *m_pUnk20;      // 0x20
+    void *m_pUnk24;      // 0x24
+    void *m_pUnk28;      // 0x28
+    void *m_pUnk2C;      // 0x2C
+    TUINT8 m_aUnk30[0x158]; // 0x30..0x187
+    TFLOAT m_fUnk188;    // 0x188
+    TUINT8 m_aUnk18C[0xC];
+    TFLOAT m_fUnk198;    // 0x198
+    TFLOAT m_fUnk19C;    // 0x19C
+    TFLOAT m_fUnk1A0;    // 0x1A0
+    TUINT8 m_aUnk1A4[0x3C]; // 0x1A4..0x1DF
+    TFLOAT m_fUnk1E0;    // 0x1E0
+    TFLOAT m_fUnk1E4;
+    TFLOAT m_fUnk1E8;
+    TFLOAT m_fUnk1EC;
+    TFLOAT m_fUnk1F0;
+    TFLOAT m_fUnk1F4;
+    TFLOAT m_fUnk1F8;
+    TFLOAT m_fUnk1FC;
+    TFLOAT m_fUnk200;
+    TFLOAT m_fUnk204;
+    TFLOAT m_fUnk208;
+    TFLOAT m_fUnk20C;
+    TFLOAT m_fUnk210;
+    TFLOAT m_fUnk214;
+};
+
+// The huddata block at TUnk8019565C's 0x20: the walk-bar record pointers
+// ACamera's HUD elements copy, then the player colour and offset ASandy's
 // constructor reads.
 class TUnk8019565C20 {
 public:
-    TUINT8 m_aUnk00[0x28]; // 0x00..0x27
+    void *m_pUnk00;        // 0x00
+    void *m_pUnk04;        // 0x04
+    void *m_pUnk08;        // 0x08
+    void *m_pUnk0C;        // 0x0C
+    void *m_pUnk10;        // 0x10
+    void *m_pUnk14;        // 0x14
+    void *m_pUnk18;        // 0x18
+    void *m_pUnk1C;        // 0x1C
+    void *m_pUnk20;        // 0x20
+    void *m_pUnk24;        // 0x24
     TFLOAT m_fUnk28;       // 0x28: the icon's y offset
     TFLOAT m_fUnk2C;       // 0x2C: the icon's red component
     TFLOAT m_fUnk30;       // 0x30: green

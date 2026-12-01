@@ -19,7 +19,7 @@ extern TPString8 g_strHalfAngle __asm__("lbl_80196C80");
 
 extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
 // The vector the angle is measured against (an up vector kept in .bss).
-extern TVector4 g_vUnk800E8A70 __asm__("lbl_800E8A70");
+extern TVector4 g_vUnk800E8A70 __asm__("s_oCameraDirection");
 extern TQuaternion g_oIdentityQuat __asm__("lbl_8012EEC0");
 
 TDEFINE_CLASS(AParticleEmitLine, AParticleEmitStrategy, 0x10000, 4);

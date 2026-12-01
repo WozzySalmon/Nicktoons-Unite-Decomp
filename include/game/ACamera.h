@@ -1,44 +1,297 @@
 #ifndef GAME_ACAMERA_H
 #define GAME_ACAMERA_H
 
-#include "toshi/TObject.h"
+#include "game/AHudElement.h"
+#include "game/TUnk7F01D9B8.h"
+#include "game/TUnk7F01F154.h"
+#include "game/ALetterBoxHudElement.h"
+#include "game/TUnk8019565C.h"
+#include "game/TUnk80196100.h"
+#include "game/TUnkGUIElement.h"
+#include "game/TUnk8019599C.h"
+#include "toshi/TEvent.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TQuaternion.h"
 #include "toshi/TVector4.h"
+#include "toshi/TMath.h"
+#include "game/TUnk7F311134.h"
+#include "game/TUnk7F2AF1E8.h"
+#include "game/TUnk7F20A7EC.h"
+#include "game/TUnk7F07E9D4.h"
+#include "game/TUnk7F2AE9EC.h"
+#include "game/TUnk7F056B20.h"
+#include "game/ACameraCollisionEdge.h"
+#include "game/AApplication.h"
 
-// Placeholder for the camera class (0x110 bytes). Only what this unit's code
-// shows is declared: the constructor and destructor of the other unit, and
-// the matrix/translation vectors its free-camera subclass reads and writes.
-// The code is in the unit ending at 0x7F01FCE8.
+// The camera's own matrix (0x10) and a second matrix (0x50), followed by
+// the projection settings. The inline functions below are emitted after the
+// static initialiser in this unit, as in the original.
 class ACamera : public TObject {
+    TDECLARE_CLASS();
+
 public:
-    ACamera() __asm__("fn_7F01F38C");
+    ACamera();
     virtual ~ACamera();
-    static TClass ms_oClass;
 
-    // Both keep r3 as the camera and only use the float arguments.
-    void Unk7F01F600(TFLOAT a_fValue) __asm__("fn_7F01F600");
-    void Unk7F01F628(TFLOAT a_fAngle, TFLOAT a_fUnk) __asm__("fn_7F01F628");
+    inline void Unk7F01F518(const TVector4 &a_rcPosition, const TVector4 &a_rcTarget);
+    inline void Unk7F01F5D4(const TVector4 &a_rcVec);
+    inline void Unk7F01F600(TFLOAT a_fValue);
+    inline void Unk7F01F628(TFLOAT a_f0, TFLOAT a_f1);
+    inline void Unk7F01F7BC(const TVector4 &a_rcVec);
+    inline void Unk7F01F848(const TVector4 &a_rcVec);
+    inline void Unk7F01F8B4(const TVector4 &a_rcVec);
+    inline void Unk7F01F920(const TVector4 *a_pVec, TINT a_iCount);
+    inline TBOOL Unk7F01F974(const void *a_pData);
 
-    // The effect hooks called from ANickToonsWorldState (their r3 is the
-    // camera/effect object, so all take a float in f1).
-    void Unk7F01D090() __asm__("fn_7F01D090");
-    void Unk7F01D0EC(TINT a_iValue) __asm__("fn_7F01D0EC");
-    void Unk7F01D18C(TFLOAT a_fValue) __asm__("fn_7F01D18C");
-    void Unk7F01D1C4(TFLOAT a_fValue) __asm__("fn_7F01D1C4");
-    void Unk7F01D1FC(TFLOAT a_fValue) __asm__("fn_7F01D1FC");
-    void Unk7F01D4C0() __asm__("fn_7F01D4C0");
-    void Unk7F01D4EC() __asm__("fn_7F01D4EC");
-    void Unk7F01D518(TINT a_iFlag) __asm__("fn_7F01D518");
-    void Unk7F01D544(TFLOAT a_fValue) __asm__("fn_7F01D544");
-    void Unk7F01D98C(TFLOAT a_fValue) __asm__("fn_7F01D98C");
-    void Unk7F01D934() __asm__("fn_7F01D934");
-    void Unk7F01D960(TINT a_iFlag) __asm__("fn_7F01D960");
+    TUINT8 m_aUnk04[0xC];    // 0x4..0xF
+    TVector4 m_vUnk10;       // 0x10
+    TVector4 m_vUnk20;       // 0x20
+    TVector4 m_vPosition;    // 0x30
+    TVector4 m_vUnk40;       // 0x40
+    TVector4 m_vUnk50;       // 0x50
+    TVector4 m_vUnk60;       // 0x60
+    TVector4 m_vUnk70;       // 0x70
+    TVector4 m_vUnk80;       // 0x80
 
-    TUINT8 m_aUnk4[0xC];   // 0x4
-    TVector4 m_vUnk10;     // 0x10
-    TVector4 m_vUnk20;     // 0x20
-    TVector4 m_vPosition;  // 0x30
-    TVector4 m_vUnk40;     // 0x40
-    TUINT8 m_aUnk50[0xC0]; // 0x50..0x110
+    TFLOAT m_f90;          // 0x90
+    TFLOAT m_f94;          // 0x94
+    TFLOAT m_f98;          // 0x98
+    TFLOAT m_f9C;          // 0x9C
+    TFLOAT m_fA0;          // 0xA0
+    TUINT8 m_aUnkA4[0xC];  // 0xA4..0xAF
+    TFLOAT m_afUnkB0[24];  // 0xB0: six vectors copied by Unk7F01F920
 };
+
+extern TVector4 s_oCameraDirection;
+extern TFLOAT s_afCameraTuning[4];
+extern TFLOAT lbl_80196B64;
+
+// The GUI elements the HUD elements below allocate. Their constructors are
+// in other units; the sizes are the ones those constructors allocate.
+class TUnk7F204B5C : public TUnk7F204B5CData {
+public:
+    TUnk7F204B5C(const TCHAR *a_szName) __asm__("fn_7F204B5C");
+    void Unk7F20DE58() __asm__("fn_7F20DE58");
+    TUINT8 m_aUnk98[0x124 - 0x98];
+};
+class TUnk7F204E20 : public TUnkGUIElement {
+public:
+    TUnk7F204E20(TINT a_i0, const TUnk24 &a_roRecord, TINT a_i4, TINT a_i5, TINT a_i6,
+                 TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2) __asm__("fn_7F204E20");
+    void Unk7F2056E4() __asm__("fn_7F2056E4");
+    void Unk7F205708() __asm__("fn_7F205708");
+    void Unk7F20572C() __asm__("fn_7F20572C");
+    void Unk7F205750() __asm__("fn_7F205750");
+    void Unk7F205774() __asm__("fn_7F205774");
+    void Unk7F2057BC(TINT a_iFlag) __asm__("fn_7F2057BC");
+    void Unk7F205814(TFLOAT a_fValue) __asm__("fn_7F205814");
+    void Unk7F2058F4() __asm__("fn_7F2058F4");
+    void Unk7F205918() __asm__("fn_7F205918");
+    TUINT8 m_aUnk4C[0xC];  // 0x4C..0x57
+    TINT m_iUnk58;         // 0x58
+    TUINT8 m_aUnk5C[0x8];  // 0x5C..0x63
+    TINT m_iUnk64;         // 0x64
+    TUINT8 m_aUnk68[0x80 - 0x68]; // 0x68..0x7F
+};
+class TUnk7F20A894 : public TUnk7F204B5CData {
+public:
+    TUnk7F20A894() __asm__("fn_7F20A894");
+    void Unk7F20AEEC() __asm__("fn_7F20AEEC");
+    void Unk7F20AF38(TUINT32 a_uiColour) __asm__("fn_7F20AF38");
+    void Unk7F20AE74(TINT a_iFlag) __asm__("fn_7F20AE74");
+    void Unk7F20AF24(TFLOAT a_fValue) __asm__("fn_7F20AF24");
+    TUINT8 m_aUnk98[0x118 - 0x98];
+};
+// The text object the overlay-shadow element edits through its pointer at
+// 0xB8; only the two integers it writes are declared.
+class TUnk7F20E4B0Text {
+public:
+    TUINT8 m_aUnk00[0x4C];
+    TINT m_iUnk4C; // 0x4C
+    TUINT8 m_aUnk50[0xC];
+    TINT m_iUnk5C; // 0x5C
+};
+
+class TUnk7F20E4B0 : public TUnkGUIElement {
+public:
+    TUnk7F20E4B0() __asm__("fn_7F20E4B0");
+    virtual void GetDimensions(TFLOAT &a_rX, TFLOAT &a_rY) __asm__("fn_7F20E5C8");
+
+    TUINT8 m_aUnk4C[0x14];      // 0x4C..0x5F
+    TUnkGUIElement *m_pUnk60;   // 0x60
+    TUINT8 m_aUnk64[0xC];       // 0x64..0x6F
+    TVector4 m_vUnk70;          // 0x70
+    TVector4 m_vUnk80;          // 0x80
+    TUINT8 m_aUnk90[0x28];      // 0x90..0xB7
+    TUnk7F20E4B0Text *m_pText;  // 0xB8
+    TUINT8 m_aUnkBC[0x38];      // 0xBC..0xF3
+    TUINT32 m_uiUnkF4;          // 0xF4
+    TUINT8 m_aUnkF8[0x11C - 0xF8];
+};
+class TUnk7F038C88 : public TUnk7F204B5CData {
+public:
+    TUnk7F038C88() __asm__("fn_7F038C88");
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16(TINT a_iUnk);
+    TUINT8 m_aUnk98[0xC8 - 0x98];
+};
+
+// The GUI manager whose root element is at 0x24 (the same object as
+// TUnk801956D8's m_pUnkCC in other units).
+class TUnk80195DE0 {
+public:
+    TUINT8 m_aUnk00[0x24];
+    TUnkGUIElement *m_pUnk24;
+
+    static TUnk80195DE0 *ms_pSingleton __asm__("lbl_80195DE0");
+};
+
+// "Plankton" (the string in this unit): the walk-bar derived class whose
+// constructor is fn_7F01CAE0. It changes only its destructor.
+class TUnk7F01CAE0 : public TUnk7F017890 {
+public:
+    TUnk7F01CAE0(void *a_pUnk);
+    virtual ~TUnk7F01CAE0();
+};
+
+// "ScrewBit"/"WireBit": the HUD element with seven GUI elements and a
+// listener, whose constructor is fn_7F01CC28.
+class TUnk7F01CC28 : public AHudElement {
+public:
+    TUnk7F01CC28();
+    virtual ~TUnk7F01CC28();
+
+    virtual TBOOL OnAttach();
+    virtual void OnDetach();
+    virtual TBOOL Show();
+    virtual void Hide();
+    virtual void Update(TFLOAT a_fDeltaTime);
+
+    static TBOOL Unk7F01D084();
+    void Unk7F01D064();
+    void Unk7F01CF48();
+    void Unk7F01CFA8();
+    void Unk7F01D090();
+    void Unk7F01D0EC(TINT a_iUnk);
+    void Unk7F01D18C(TFLOAT a_fUnk);
+    void Unk7F01D1C4(TFLOAT a_fUnk);
+    void Unk7F01D1FC(TFLOAT a_fUnk);
+
+    TGenericListener m_oListener;   // 0x18
+    TUnk7F204B5C *m_apElements[6]; // 0x2C..0x40
+    TUnk7F204B5C *m_pElement;      // 0x44
+};
+
+// The single-GUI-element HUD element built by fn_7F01D234.
+class TUnk7F01D234 : public AHudElement {
+public:
+    TUnk7F01D234(TINT a_i0, const TUnk24 &a_roRecord, const TVector4 &a_rcPos,
+                 TINT a_i4, TINT a_i5, TINT a_i6, TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2);
+    virtual ~TUnk7F01D234();
+
+    virtual TBOOL OnAttach();
+    virtual void OnDetach();
+    virtual TBOOL Show();
+    virtual void Hide();
+    virtual void Update(TFLOAT a_fDeltaTime);
+
+    void Unk7F01D43C();
+    void Unk7F01D468();
+    void Unk7F01D494();
+    void Unk7F01D4C0();
+    void Unk7F01D4EC();
+    // These wrappers leave r4/f1 for the GUI call (ANickToonsWorldState
+    // passes a flag or a float).
+    void Unk7F01D518(TINT a_iFlag);
+    void Unk7F01D544(TFLOAT a_fValue);
+    void Unk7F01D570();
+    void Unk7F01D59C();
+    TINT Unk7F01D5C8();
+    TINT Unk7F01D5D4();
+
+    TUnk7F204E20 *m_pElement; // 0x18
+};
+
+// The HUD element built by fn_7F01D5E0, with a listener and one GUI element.
+class TUnk7F01D5E0 : public AHudElement {
+public:
+    TUnk7F01D5E0(TVector4 *a_p0, TFLOAT a_f0, TFLOAT a_f1);
+    virtual ~TUnk7F01D5E0();
+
+    virtual TBOOL OnAttach();
+    virtual void OnDetach();
+    virtual TBOOL Show();
+    virtual void Hide();
+    virtual void Update(TFLOAT a_fDeltaTime);
+
+    static TBOOL Unk7F01D928();
+    void Unk7F01D908();
+    void Unk7F01D934();
+    void Unk7F01D960(TINT a_iFlag);
+    void Unk7F01D98C(TFLOAT a_fValue);
+
+    TGenericListener m_oListener;   // 0x18
+    TUnk7F20A894 *m_pElement;       // 0x2C
+};
+
+// The overlay-shadow HUD element built by fn_7F01DBCC.
+class TUnk7F01DBCC : public AHudElement {
+public:
+    TUnk7F01DBCC(TINT a_iUnk);
+    virtual ~TUnk7F01DBCC();
+
+    virtual TBOOL OnAttach();
+    virtual void OnDetach();
+    virtual TBOOL Show();
+    virtual void Hide();
+    virtual void Update(TFLOAT a_fDeltaTime);
+
+    void Unk7F01DFF4(TINT a_iUnk);
+    void Unk7F01E048(TINT a_iUnk, TFLOAT a_fUnk);
+    void Unk7F01E054(TFLOAT a_fDeltaTime);
+    void Unk7F01E18C(TINT a_iUnk);
+    void Unk7F01E22C(TINT a_iUnk);
+    TINT Unk7F01E2CC();
+    void Unk7F01E2D4(TINT a_iUnk);
+    void Unk7F01E560(TVector4 &a_rOut);
+    void Unk7F01E788();
+    void Unk7F01E7E4(TINT a_iUnk);
+    void Unk7F01E840(TINT a_iUnk);
+    void Unk7F01E8F4(TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2);
+    void Unk7F01EC5C(TFLOAT a_fUnk);
+    void Unk7F01ECC8(TINT &a_rValue, TFLOAT a_fUnk);
+    TBOOL Unk7F01EE08(TINT *a_pValue, TINT a_iUnk);
+    TBOOL Unk7F01EF0C(TINT *a_pValue, TINT a_iUnk);
+
+    TINT m_iUnk18;                // 0x18
+    TFLOAT m_fUnk1C;              // 0x1C
+    TFLOAT m_fUnk20;              // 0x20
+    TINT m_iUnk24;                // 0x24
+    TUnk7F20E4B0 *m_pElement28;   // 0x28
+    TINT m_iUnk2C;                // 0x2C
+    TINT m_iUnk30;                // 0x30
+    TINT m_iUnk34;                // 0x34
+    TINT m_iUnk38;                // 0x38
+    TUnkGUIElement *m_pUnk3C;     // 0x3C
+    TUnkGUIElement *m_pUnk40;     // 0x40
+    TUnk7F038C88 *m_pElement44;  // 0x44
+    TUnk7F038C88 *m_pElement48;  // 0x48
+    TINT m_iUnk4C;                // 0x4C
+    TINT m_iUnk50;                // 0x50
+    TINT m_iUnk54;                // 0x54
+    class TUnk801956CC *m_pUnk58; // 0x58
+};
+
+// "Vlad": the walk-bar derived class built by fn_7F01F00C.
+class TUnk7F01F00C : public TUnk7F017890 {
+public:
+    TUnk7F01F00C(void *a_pUnk);
+    virtual ~TUnk7F01F00C();
+};
+
 
 #endif

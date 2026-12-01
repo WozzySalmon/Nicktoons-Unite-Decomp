@@ -25,8 +25,9 @@ public:
     // AWeaponPhaseShift reads the weapon state and clears the collision mask.
     TINT Unk7F0A34A8() __asm__("fn_7F0A34A8");
     void Unk7F0A55FC() __asm__("fn_7F0A55FC");
-    void Unk7F01D468() __asm__("fn_7F01D468");
-    void Unk7F01D494() __asm__("fn_7F01D494");
+    // TUnk7F01D234's functions (game/ACamera.cpp), called on this object.
+    void Unk7F01D468() __asm__("Unk7F01D468__12TUnk7F01D234");
+    void Unk7F01D494() __asm__("Unk7F01D494__12TUnk7F01D234");
     // Called by APlayerInputComponent when a controller event stops its repeats.
     void Unk7F09C8C8() __asm__("fn_7F09C8C8");
     void Unk7F0A5668(TINT a_iUnk) __asm__("fn_7F0A5668");

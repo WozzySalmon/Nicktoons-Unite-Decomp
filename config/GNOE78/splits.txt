@@ -187,10 +187,12 @@ game/ALetterBoxHudElement.cpp:
 	.rodata     start:0x80046E10 end:0x80046EF0
 	.bss        start:0x800E89F4 end:0x800E8A24
 
-game/Unk7F01CAE0.cpp:
+game/ACamera.cpp:
 	.vmtext     start:0x7F01CAE0 end:0x7F01FB44
 	.ctors      start:0x7F31497C end:0x7F314980
 	.dtors      start:0x7F315274 end:0x7F315278
+	.rodata     start:0x80046EF0 end:0x80046FC0
+	.bss        start:0x800E8A30 end:0x800E8A80
 
 game/ACameraHelper.cpp:
 	.vmtext     start:0x7F01FB44 end:0x7F01FCE8

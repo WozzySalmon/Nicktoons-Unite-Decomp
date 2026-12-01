@@ -11608,3 +11608,50 @@ Findings worth keeping:
   empty "ranges" object leaves them in splits.txt), and `fncmp --all` pairs
   functions by size/order, so a single wrong-sized function mispairs all
   later ones; explicit `SYMBOL=TARGET` pairs are needed while iterating.
+- `game/ACamera.cpp` (was `game/Unk7F01CAE0.cpp`) has its real source but stays
+  NonMatching: 55 of 96 functions verify, 4 are UNVERIFIED (the two `_GLOBAL_`
+  pairs and the TUnk7F01F154 destructor target), and 37 still differ (mostly the
+  HUD-element constructors and the overlay-shadow helpers, whose virtual calls
+  and register allocation I could not reproduce). It is linked with
+  `matching: false`; the retail bytes are still used for this unit, so both OKs
+  and `check_link.py` pass.
+
+  The unit is nine unrelated classes that the original linker put in one
+  object: `ACamera` (a 0x110-byte `TObject` with two 4x4 matrices at 0x10/0x50,
+  five projection floats and six vectors at 0xB0) and eight HUD elements boss
+  fights create: the walk-bars "Plankton", "Sandy", "Vlad" and "Walker"
+  (the first and third derive from the 14-slot walk-bar in
+  `include/game/ALetterBoxHudElement.h`; the others from the 17-slot class
+  built by `fn_7F016E88`), the two "ScrewBit"/"WireBit" and single-element
+  HUD elements, and the overlay-shadow element.
+
+  Only the first class's vtable (0x80046F48) is owned by this unit's
+  `.rodata` range; the other eight vtables from 0x80046FE0 to 0x80047620 are
+  stored by constructors and destructors here too. The `.rodata` range is
+  0x80046EF0-0x80046FC0. It ends at the next file's `"bad_alloc"`, as the
+  checker requires; the other eight vtables keep their original `lbl_` names
+  and bytes.
+
+  Things worth keeping:
+  - `ACamera::~ACamera` is a separate out-of-line function (fn_7F01F4E8). An
+    inline body in the header made AFreeCamera call TObject's destructor instead
+    of ACamera's and dropped AFreeCamera's `_._11AFreeCamera` from VERIFIED.
+  - `Unk7F01F848`/`Unk7F01F8B4` are 0x40-byte word-copy loops (6 words per
+    iteration, two iterations, then 4 words). Using a single temp variable
+    produces the original's `r0`-only load/store pattern and makes both
+    VERIFIED.
+  - `TUnk7F204B5CData::m_iUnk94` is at 0x94 (after `m_aUnk88[0xC]`). The
+    0x97 access in `TUnk7F01DBCC::Unk7F01E054` is the low byte of that TINT on
+    big-endian (`(TUINT8)m_pElement44->m_iUnk94`), not a float at an odd
+    offset.
+  - `TUnk7F01D9B8`'s constructor calls `fn_7F016E88`, so it derives from the
+    17-slot class built there, not directly from `AHudElement`. The same holds
+    for `TUnk7F01F154` / `lbl_80047540`.
+  - The original's `.rodata` has a separate `"bad_alloc"` block for each of
+    the nine source files merged into this unit; one C++ file can only emit
+    one, so even with all code matching the unit could not be linked as
+    `Matching` without splitting the source into nine files.
+  - The static initialiser also initialises `s_afCameraTuning` (0x800E8A60),
+    `s_oCameraDirection` (0x800E8A70) and `lbl_80196B64` at run time; plain
+    constant initialisers are emitted into `.data` instead, so it still
+    differs by 18 instructions.

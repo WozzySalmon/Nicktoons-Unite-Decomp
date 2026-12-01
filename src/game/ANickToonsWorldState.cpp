@@ -55,8 +55,10 @@ extern TUINT8 lbl_801956A0[];
 
 TINT Unk7F006238(void *a_pUnk) __asm__("fn_7F006238");
 void *Unk7F01A1A0(void) __asm__("fn_7F01A1A0");
-void *Unk7F01CC28(void) __asm__("fn_7F01CC28");
-void *Unk7F01D5E0(TVector4 *a_pVec, TFLOAT a_f1, TFLOAT a_f2) __asm__("fn_7F01D5E0");
+// TUnk7F01CC28's constructor (game/ACamera.cpp).
+void *Unk7F01CC28(void) __asm__("__12TUnk7F01CC28");
+// TUnk7F01D5E0's constructor (game/ACamera.cpp).
+void *Unk7F01D5E0(TVector4 *a_pVec, TFLOAT a_f1, TFLOAT a_f2) __asm__("__12TUnk7F01D5E0P8TVector4ff");
 void Unk7F00FE58(TINT a_iCommand, TINT a_iUnk) __asm__("fn_7F00FE58");
 void Unk7F03A2AC(void *a_pUnk, const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("fn_7F03A2AC");
 void Unk7F03E060(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__("fn_7F03E060");
@@ -139,7 +141,7 @@ void ANickToonsWorldState::OnDeactivate()
         APlayerEntity *pPlayer = (i <= 3) ? TUnk80195D14::ms_pSingleton->m_apPlayers[i] : TNULL;
         if (pPlayer != TNULL && (void *)pPlayer->m_iUnk310 != TNULL) {
             void *pUnk = (void *)pPlayer->m_iUnk310;
-            ((ACamera *)pUnk)->Unk7F01D4C0();
+            ((TUnk7F01D234 *)pUnk)->Unk7F01D4C0();
         }
     }
 
@@ -434,21 +436,21 @@ void TUnk80195958::Unk7F06E690(TINT a_iPlayer)
         for (TINT i = 0; i < 4; ++i) {
             APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
             if (pPlayer != TNULL && (void *)pPlayer->m_iUnk310 != TNULL) {
-                ((ACamera *)pPlayer->m_iUnk310)->Unk7F01D4EC();
-                ((ACamera *)pPlayer->m_iUnk310)->Unk7F01D4EC();
+                ((TUnk7F01D234 *)pPlayer->m_iUnk310)->Unk7F01D4EC();
+                ((TUnk7F01D234 *)pPlayer->m_iUnk310)->Unk7F01D4EC();
             }
         }
     } else {
         APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(a_iPlayer);
         if (pPlayer != TNULL && (void *)pPlayer->m_iUnk310 != TNULL) {
-            ((ACamera *)pPlayer->m_iUnk310)->Unk7F01D4EC();
-            ((ACamera *)pPlayer->m_iUnk310)->Unk7F01D4EC();
+            ((TUnk7F01D234 *)pPlayer->m_iUnk310)->Unk7F01D4EC();
+            ((TUnk7F01D234 *)pPlayer->m_iUnk310)->Unk7F01D4EC();
         }
     }
     if (m_pUnkAC != TNULL)
-        ((ACamera *)m_pUnkAC)->Unk7F01D934();
+        ((TUnk7F01D5E0 *)m_pUnkAC)->Unk7F01D934();
     if (m_pUnkB0 != TNULL)
-        ((ACamera *)m_pUnkB0)->Unk7F01D090();
+        ((TUnk7F01CC28 *)m_pUnkB0)->Unk7F01D090();
 }
 
 void TUnk80195958::Unk7F06E780()
@@ -458,12 +460,12 @@ void TUnk80195958::Unk7F06E780()
     for (; i <= 3; ++i) {
         APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
         if (pPlayer != TNULL && (void *)pPlayer->m_iUnk310 != TNULL)
-            ((ACamera *)pPlayer->m_iUnk310)->Unk7F01D518(1);
+            ((TUnk7F01D234 *)pPlayer->m_iUnk310)->Unk7F01D518(1);
     }
     if (m_pUnkAC != TNULL)
-        ((ACamera *)m_pUnkAC)->Unk7F01D960(1);
+        ((TUnk7F01D5E0 *)m_pUnkAC)->Unk7F01D960(1);
     if (m_pUnkB0 != TNULL)
-        ((ACamera *)m_pUnkB0)->Unk7F01D0EC(1);
+        ((TUnk7F01CC28 *)m_pUnkB0)->Unk7F01D0EC(1);
 }
 
 void ANickToonsWorldState::Unk7F06E820()
@@ -471,14 +473,14 @@ void ANickToonsWorldState::Unk7F06E820()
     for (TINT i = 0; i < 4; ++i) {
         APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
         if (pPlayer != TNULL && (void *)pPlayer->m_iUnk310 != TNULL)
-            ((ACamera *)TUnk8019565C::ms_pSingleton)->Unk7F01D544(TUnk8019565C::ms_pSingleton->m_fUnkDC);
+            ((TUnk7F01D234 *)TUnk8019565C::ms_pSingleton)->Unk7F01D544(TUnk8019565C::ms_pSingleton->m_fUnkDC);
     }
     if (m_pUnkAC != TNULL)
-        ((ACamera *)TUnk8019565C::ms_pSingleton)->Unk7F01D98C(TUnk8019565C::ms_pSingleton->m_fUnk170);
+        ((TUnk7F01D5E0 *)TUnk8019565C::ms_pSingleton)->Unk7F01D98C(TUnk8019565C::ms_pSingleton->m_fUnk170);
     if (m_pUnkB0 != TNULL) {
-        ((ACamera *)TUnk8019565C::ms_pSingleton)->Unk7F01D18C(TUnk8019565C::ms_pSingleton->m_fUnk1D4);
-        ((ACamera *)m_pUnkB0)->Unk7F01D1C4(TUnk8019565C::ms_pSingleton->m_fUnk1D8);
-        ((ACamera *)m_pUnkB0)->Unk7F01D1FC(TUnk8019565C::ms_pSingleton->m_fUnk1DC);
+        ((TUnk7F01CC28 *)TUnk8019565C::ms_pSingleton)->Unk7F01D18C(TUnk8019565C::ms_pSingleton->m_fUnk1D4);
+        ((TUnk7F01CC28 *)m_pUnkB0)->Unk7F01D1C4(TUnk8019565C::ms_pSingleton->m_fUnk1D8);
+        ((TUnk7F01CC28 *)m_pUnkB0)->Unk7F01D1FC(TUnk8019565C::ms_pSingleton->m_fUnk1DC);
     }
 }
 

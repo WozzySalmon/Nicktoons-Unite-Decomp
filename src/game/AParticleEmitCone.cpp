@@ -16,7 +16,7 @@
 extern TPString8 g_strConeHalfAngle __asm__("lbl_80196BFC");
 
 // Globals built by other units.
-extern const TVector4 g_vUnk800E8A70 __asm__("lbl_800E8A70");
+extern const TVector4 g_vUnk800E8A70 __asm__("s_oCameraDirection");
 extern TQuaternion g_oIdentityQuat __asm__("lbl_8012EEC0");
 extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
 extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
