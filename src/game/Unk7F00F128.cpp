@@ -1,0 +1,137 @@
+// Unit 0x7F00F128-0x7F00F598: TUnk7F00F128, the main menu's movies screen
+// (include/game/TUnk7F00B270.h).
+#include <new>
+// Nothing here uses it, but the .rodata has its HAL class names after the
+// "[ERROR]" string, as AFrontEndSplashState.cpp's does.
+#include "toshi/TTextureFactory.h"
+#include "toshi/TPString8.h"
+#include "toshi/TStringManager.h"
+#include "toshi/TString8.h"
+#include "game/TUnk7F00B270.h"
+#include "game/AApplication.h"
+#include "game/AFrontEndMainMenuState.h"
+#include "game/AGoddardSlotSelect.h"
+#include "game/AMoviePlayer.h"
+#include "game/ASoundManager.h"
+#include "game/TUnk7F2AF1E8.h"
+#include "game/TUnk80196100.h"
+
+// The movies, by entry number (entry 0, "xsave", isn't on this screen).
+static const TCHAR *s_apszMovies[5] = { "xsave", "tak", "byard", "sb_lcp", "nickp1" };
+
+TUnk7F00F128::TUnk7F00F128(AFrontEndMainMenuState *a_pState)
+    : TUnk7F00B270(a_pState, 4)
+{
+    m_iUnk08 = 3;
+}
+
+void Unk7F00F57C(void *a_pData);
+
+void TUnk7F00F128::Unk01()
+{
+    // The original keeps the array's address in a saved register (r24)
+    // set among the loop's hoisted constants; this form schedules it one
+    // place earlier (4 instructions differ). Setting pScale inside the loop
+    // matches, but no one would write that.
+    TFLOAT af[6];
+    TFLOAT *pScale = af;
+
+    for (TINT i = 1; i <= 4; i++) {
+        m_aEntries[i].m_pScreen = this;
+        m_aEntries[i].m_iIndex = i;
+        m_pMenu->Unk7F20F5DC(TUnk80196100::ms_pSingleton->GetString(0x110 + i), Unk7F00F57C, &m_aEntries[i], 0, -1.0f, -1.0f)
+            ->SetEnabled(TTRUE);
+    }
+
+    m_pMenu->Unk7F20F970(-1, 0.0f, 0.0f, -1.0f, 50.0f);
+
+    TFLOAT fScale = 0.82f;
+    TFLOAT *pTransform = &m_pMenu->m_pUnkC->m_fUnk0C;
+    Unk7F2AF1E8((TVector4 *)af);
+    af[0] = fScale;
+    af[1] = 0.0f;
+    af[2] = 0.0f;
+    af[3] = fScale;
+    af[4] = 0.0f;
+    af[5] = 0.0f;
+    Unk7F2AF228(pTransform, pScale);
+
+    TUnk7F00B270::Unk01();
+}
+
+TUnk7F00F128::~TUnk7F00F128()
+{
+}
+
+void TUnk7F00F128::Unk02()
+{
+}
+
+void TUnk7F00F128::Unk06(TFLOAT a_fDeltaTime)
+{
+    if (m_pMenu->Unk7F20FE48(a_fDeltaTime) == 2)
+        m_iUnk08 = 0;
+
+    switch (m_iUnk08) {
+    case 0:
+        if (AMoviePlayer::ms_pSingleton->IsMoviePlaying())
+            AMoviePlayer::ms_pSingleton->StopMovie();
+        SwitchTo(new TUnk7F00ACE8(m_pState));
+        break;
+    case 1: {
+        Unk7F00B7E4(0);
+        TUnk7F055728::ms_pSingleton->m_bUnk50 = TFALSE;
+        const TCHAR *szRegion = "_NTSC";
+        TString8 strName;
+        strName.Format("%s%s", s_apszMovies[m_iMovie], szRegion);
+        AMoviePlayer::ms_pSingleton->PlayMovie(strName.m_pBuffer, 0, ASoundManager::ms_pSingleton->Unk7F03D688(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")));
+        m_iUnk08 = 2;
+        break;
+    }
+    case 2:
+        if (!AMoviePlayer::ms_pSingleton->IsMoviePlaying()) {
+            TUnk7F055728::ms_pSingleton->m_bUnk50 = TTRUE;
+            m_iUnk08 = 3;
+            Unk7F00B7E4(1);
+        }
+        break;
+    }
+}
+
+void TUnk7F00F128::Unk08()
+{
+}
+
+void TUnk7F00F128::Unk07()
+{
+}
+
+TBOOL TUnk7F00F128::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+{
+    switch (m_iUnk08) {
+    case 3:
+        return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
+    case 2:
+        if (a_pEvent->m_eEventType != TInputInterface::EVENT_TYPE_GONE_DOWN)
+            return TFALSE;
+        switch (a_iCommand) {
+        case 0x10:
+        case 0x11:
+        case 0x12:
+        case 0x13:
+            return TFALSE;
+        }
+        AMoviePlayer::ms_pSingleton->StopMovie();
+        return TTRUE;
+    }
+
+    return TFALSE;
+}
+
+// The entries' callback: a_pData is one of the screen's m_aEntries.
+void Unk7F00F57C(void *a_pData)
+{
+    TUnk7F00B270::Entry *pEntry = static_cast<TUnk7F00B270::Entry *>(a_pData);
+    pEntry->m_pScreen->m_iUnk08 = 1;
+    static_cast<TUnk7F00F128 *>(pEntry->m_pScreen)->m_iMovie = pEntry->m_iIndex;
+}

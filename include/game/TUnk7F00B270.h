@@ -219,6 +219,24 @@ public:
     TINT m_iOldValue;          // 0x2C: the toggle's value when the screen opened
 };
 
+// The movies screen (0x44 bytes, game/Unk7F00F128.cpp): four entries
+// (texts 0x111 to 0x114), each playing a movie; any button but 0x10 to 0x13
+// stops it.
+class TUnk7F00F128 : public TUnk7F00B270 {
+public:
+    TUnk7F00F128(AFrontEndMainMenuState *a_pState);
+    virtual ~TUnk7F00F128();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk06(TFLOAT a_fDeltaTime);
+    virtual void Unk08();
+    virtual void Unk07();
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+
+    Entry m_aEntries[5]; // 0x18: 1 to 4 are the entries' callback data
+    TINT m_iMovie;       // 0x40: the chosen movie (1 to 4)
+};
+
 // The other screens, until their files are written: the constructor and
 // the overrides, named after the original functions (from their vtables),
 // so the classes can be created.
@@ -233,19 +251,6 @@ public:
     virtual void Unk08() __asm__("fn_7F00A490");
 
     TUINT8 m_aUnk18[0x60 - 0x18];
-};
-
-class TUnk7F00F128 : public TUnk7F00B270 {
-public:
-    TUnk7F00F128(AFrontEndMainMenuState *a_pState) __asm__("fn_7F00F128");
-    virtual void Unk01() __asm__("fn_7F00F170");
-    virtual void Unk02() __asm__("fn_7F00F2C4");
-    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F00F4E4");
-    virtual void Unk06(TFLOAT a_fDeltaTime) __asm__("fn_7F00F2C8");
-    virtual void Unk07() __asm__("fn_7F00F4E0");
-    virtual void Unk08() __asm__("fn_7F00F4DC");
-
-    TUINT8 m_aUnk18[0x44 - 0x18];
 };
 
 class TUnk7F00D59C : public TUnk7F00B270 {

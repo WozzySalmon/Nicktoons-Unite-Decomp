@@ -300,7 +300,9 @@ public:
     static TUnk7F055728 *ms_pSingleton __asm__("lbl_80195858");
     TINT m_unk00[0x14 / 4];
     TFLOAT m_fUnk14; // 0x14: the far fog distance (game/ASysShaderHAL.cpp)
-    TINT m_unk18[(0x5C - 0x18) / 4];
+    TINT m_unk18[(0x50 - 0x18) / 4];
+    TBOOL m_bUnk50; // 0x50: TFALSE while a movie plays (the front end's movie states)
+    TINT m_unk54[(0x5C - 0x54) / 4];
     virtual ~TUnk7F055728();
 };
 

@@ -140,12 +140,13 @@ public:
     void Unk7F20F970(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F20F970");
 };
 
-// The menu's highlight-bar object (fn_7F038698).
-class TUnk7F038698 {
+// The menu's highlight-bar object (fn_7F038698), a GUI element: the
+// movies screen scales it through its transform at 0xC.
+class TUnk7F038698 : public TUnkGUIElement {
 public:
     void Unk7F21A84C(TINT a_bOn) __asm__("fn_7F21A84C");
 
-    TUINT8 m_aUnk00[0xBC];
+    TUINT8 m_aUnk4C[0xBC - 0x4C];
     TINT m_iUnkBC; // 0xBC
 };
 
