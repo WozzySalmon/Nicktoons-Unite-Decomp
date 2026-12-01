@@ -13,11 +13,15 @@ class AParticle;
 class TUnk7F1E8F14 {
 public:
     TUnk7F1E8F14() __asm__("fn_7F1E8F14");
+    // Zeroes the first word, then Unk7F1E8F20 with the same arguments.
+    TUnk7F1E8F14(const TVector4 &a_rcVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F1E8EDC");
     void Unk7F1E8EDC(const TVector4 &a_rcVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F1E8EDC");
     void Unk7F1E8F20(const TVector4 &a_rcVector, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F1E8F20");
     void Unk7F1E8F50(AParticle *a_pParticle) __asm__("fn_7F1E8F50");
     void Unk7F1E8FDC() __asm__("fn_7F1E8FDC");
+    void Unk7F1E9014(TFLOAT a_fUnk) __asm__("fn_7F1E9014");
     void Unk7F1E907C(const TVector4 &a_rcPosition, TFLOAT a_fUnk) __asm__("fn_7F1E907C");
+    void Unk7F1E90B8(const TVector4 &a_rVec) __asm__("fn_7F1E90B8");
     void Unk7F1E9388(TFLOAT a_fUnk) __asm__("fn_7F1E9388");
     // Returns the vector at this+0x10, whose first word is at this+0.
     TVector4 *Unk7F1E9390() __asm__("fn_7F1E9390");

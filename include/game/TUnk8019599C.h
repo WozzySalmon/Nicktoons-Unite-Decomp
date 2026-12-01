@@ -87,7 +87,10 @@ public:
     TFLOAT m_fUnk13C;      // 0x13C
     TUINT8 m_aUnk140[0x154 - 0x140]; // 0x140..0x153
     TFLOAT m_fUnk154;      // 0x154: the ghost fist's speed when flag 4 is set
-    TUINT8 m_aUnk158[0x18C - 0x158]; // 0x158..0x18B
+    TUINT8 m_aUnk158[0x180 - 0x158]; // 0x158..0x17F
+    TFLOAT m_fUnk180;      // 0x180: phase-soldier charge timing (read by APhaseSoldierSummon)
+    TFLOAT m_fUnk184;      // 0x184
+    TFLOAT m_fUnk188;      // 0x188
     TFLOAT m_fUnk18C;      // 0x18C: divides the ribbon effect's lifetime
 };
 

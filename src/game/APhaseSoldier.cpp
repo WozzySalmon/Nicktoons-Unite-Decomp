@@ -139,7 +139,7 @@ void APhaseSoldier::Unk7F082B5C(TFLOAT a_fDeltaTime)
     APhaseSoldierSummon *pSummon = &m_oSummon;
     TBOOL bActive = pSummon->m_iUnk150 != 0;
     if (bActive)
-        pSummon->Unk7F1E799C(a_fDeltaTime);
+        pSummon->APhaseSoldierSummon::Unk7F082B5C(a_fDeltaTime);
 }
 
 void APhaseSoldier::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
@@ -201,7 +201,7 @@ void APhaseSoldier::Unk7F0EC3C0()
     APhaseSoldierSummon *pSummon = &m_oSummon;
     TBOOL bActive = pSummon->m_iUnk150 != 0;
     if (bActive)
-        pSummon->Unk7F1E7864();
+        pSummon->APhaseSoldierSummon::Unk82();
 }
 
 TBOOL APhaseSoldier::Unk7F0EC400()
@@ -241,12 +241,12 @@ void APhaseSoldier::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
         switch (a_iState) {
         case 0x44:
             Unk7F0EC274();
-            m_oSummon.Unk7F1E7740();
+            m_oSummon.Unk81();
             break;
         case 0x45: {
             APhaseSoldierSummon *pSummon = &m_oSummon;
             if ((TUINT)(pSummon->m_iUnk150 - 1) <= 1U)
-                pSummon->Unk7F1E7864();
+                pSummon->APhaseSoldierSummon::Unk82();
             break;
         }
         }
@@ -378,9 +378,9 @@ void APhaseSoldier::Unk7F084708()
         vPos.y += oMatrix.m_f21;
         vPos.z += oMatrix.m_f31;
         vPos.Divide(2.0f);
-        pSummon->Unk7F1E7AA0(vPos);
+        pSummon->APhaseSoldierSummon::Unk7F084118(vPos);
         }
-        pSummon->Unk7F1E7B48();
+        pSummon->APhaseSoldierSummon::Unk7F083C50();
     } else {
         Unk7F0EC3C0();
     }

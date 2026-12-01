@@ -1,7 +1,11 @@
 #ifndef GAME_APHASESOLDIERSUMMON_H
 #define GAME_APHASESOLDIERSUMMON_H
 
-#include "toshi/Defines.h"
+#include "game/AModelInstance.h"
+#include "game/ANTWorldEntityAnimated.h"
+#include "game/TUnk7F1E8F14.h"
+#include "toshi/TRef.h"
+#include "toshi/TVector4.h"
 
 // Placeholder for the summon helper owned by APhaseSoldier at +0x410. Its
 // unit (game/Unk7F1E715C.cpp) is still the original's code: its constructor
@@ -9,31 +13,46 @@
 // drives the summon phases; 0x158 is its owner. Only the fields and calls
 // APhaseSoldier needs are declared here.
 class ANTWorldEntity;
-class TVector4;
+class TUnk7F022F6C;
 
-class APhaseSoldierSummon {
+// The world entity that summons the phase soldiers (0x1F0 bytes), built at
+// APhaseSoldier+0x410. The vtable at 0x8009C170 overrides parent slots
+// 1/11/14/18/22 and adds four slots; the asm of 7F1E7180 shows the parent is
+// ANTWorldEntityAnimated, so main's placeholder base/declarations are wrong.
+class APhaseSoldierSummon : public ANTWorldEntityAnimated {
+    TDECLARE_CLASS();
+
 public:
-    APhaseSoldierSummon(ANTWorldEntity *a_pOwner) __asm__("fn_7F1E7180");
-    ~APhaseSoldierSummon();
+    APhaseSoldierSummon(ANTWorldEntity *a_pOwner);
+    virtual ~APhaseSoldierSummon();
 
-    void Unk7F1E7740() __asm__("fn_7F1E7740");
-    void Unk7F1E7864() __asm__("fn_7F1E7864");
-    void Unk7F1E799C(TFLOAT a_fDeltaTime) __asm__("fn_7F1E799C");
-    void Unk7F1E7AA0(const TVector4 &a_rPosition) __asm__("fn_7F1E7AA0");
-    void Unk7F1E7B48() __asm__("fn_7F1E7B48");
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime);              // slot 11
+    virtual void Unk7F084118(const TVector4 &a_rcPosition);     // slot 14
+    virtual void Unk7F08461C(TINT a_iUnk);                      // slot 18
+    virtual void Unk7F083C50();                                 // slot 22
+    virtual void Unk81();                                       // slot 81
+    virtual void Unk82();                                       // slot 82
+    virtual TINT Unk83();                                       // slot 83
+    virtual TBOOL Unk84();                                      // slot 84
 
-    TUINT8 m_aUnk00[0x14];      // 0x0..0x13
-    void *m_pUnk14;             // 0x14: vtable
-    void *m_pUnk18;             // 0x18: vtable
-    TUINT8 m_aUnk1C[0x134];     // 0x1C..0x14F
-    TINT m_iUnk150;             // 0x150: summon phase
-    TFLOAT m_fUnk154;           // 0x154
-    ANTWorldEntity *m_pUnk158;  // 0x158: the soldier
-    TUINT8 m_aUnk15C[0x30];     // 0x15C..0x18B
-    TUINT8 m_aUnk18C[0x58];     // 0x18C..0x1E3
-    void *m_pUnk1E4;            // 0x1E4
-    void *m_pUnk1E8;            // 0x1E8
-    TUINT8 m_aUnk1EC[4];        // 0x1EC..0x1EF
+    void Unk7F1E75A8();
+    void Unk7F1E7910();
+    void Unk7F1E7BB8(TFLOAT a_fUnk);
+
+    TINT m_iUnk150;                   // 0x150: summon phase
+    TFLOAT m_fUnk154;                 // 0x154
+    ANTWorldEntity *m_pUnk158;        // 0x158: the summoning soldier
+    TRef<AModelInstance> m_refUnk15C; // 0x15C
+    TUnk7F022F6C *m_pUnk160;          // 0x160
+    TUINT8 m_aUnk164[0xC];            // 0x164..0x16F
+    TUnk7F1E8F14 m_oUnk170;           // 0x170
+    void *m_pUnk1E0;                  // 0x1E0
+    void *m_pUnk1E4;                  // 0x1E4
+    void *m_pUnk1E8;                  // 0x1E8
+    TUINT8 m_aUnk1EC[4];              // 0x1EC..0x1EF
 };
+
+inline TINT APhaseSoldierSummon::Unk83() { return (TUINT)(m_iUnk150 - 1) < 2; }
+inline TBOOL APhaseSoldierSummon::Unk84() { return m_iUnk150 != 0; }
 
 #endif

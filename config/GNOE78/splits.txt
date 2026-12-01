@@ -2737,10 +2737,12 @@ game/Unk7F1E69A4.cpp:
 game/Unk7F1E6E18.cpp:
 	.vmtext     start:0x7F1E6E18 end:0x7F1E715C
 
-game/Unk7F1E715C.cpp:
+game/APhaseSoldierSummon.cpp:
 	.vmtext     start:0x7F1E715C end:0x7F1E7DC8
 	.ctors      start:0x7F314F90 end:0x7F314F94
 	.dtors      start:0x7F315848 end:0x7F31584C
+	.rodata     start:0x8009C0C0 end:0x8009C460
+	.bss        start:0x8012CFE4 end:0x8012D014
 
 game/Unk7F1E7DC8.cpp:
 	.vmtext     start:0x7F1E7DC8 end:0x7F1E8A5C

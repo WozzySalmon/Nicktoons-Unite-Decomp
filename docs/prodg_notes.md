@@ -10959,3 +10959,20 @@ Older notes above use names that are gone; read them as:
     Not changed by: declaring the locals first or at the top, an early
     return, a struct of the saved values, a member-wise copy for TVector2,
     or any ProDG version.
+- `game/APhaseSoldierSummon.cpp` (0x7F1E715C-0x7F1E7DC8) is real source,
+  NonMatching. APhaseSoldierSummon is a 0x1F0-byte ANTWorldEntityAnimated:
+  it owns a named model (0x15C), a 0x70-byte charge effect (`TUnk7F1E8F14`
+  at 0x170) and three effect handles at 0x1E0. Its added virtuals are Unk81
+  (`fn_7F1E7740`), Unk82 (`fn_7F1E7864`), Unk83 (`fn_7F1E7D40`, returns
+  `(TUINT)(m_iUnk150 - 1) < 2`) and Unk84 (`fn_7F1E7D58`, `m_iUnk150 != 0`).
+  The constructor takes the summoning soldier's entity; the pooled name is
+  `lbl_8019701C`.
+- `fn_7F1E8EDC` is a second `TUnk7F1E8F14` constructor (it zeroes the first
+  word, then calls `fn_7F1E8F20` with its arguments): the original builds
+  the member with it in the initialiser list and never calls the default
+  constructor `fn_7F1E8F14`. AWeaponRemedy's `m_oUnk10` is built the same
+  way (its unit still calls it as a member function).
+- The constructor's model reference is a function-scope `TRef` (released at
+  the end), and the effect name is a temporary `TString8`. What still
+  differs: ours keeps the reference's address in a register, so the two
+  stores of 0 in its destructor are not merged.

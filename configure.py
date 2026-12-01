@@ -743,6 +743,7 @@ config.libs = [
             Object(NonMatching, "game/AGhostBehaviour.cpp"),
             Object(Matching, "game/TGUITextComponent.cpp"),
             Object(NonMatching, "game/TLightingNode.cpp"),
+            Object(NonMatching, "game/APhaseSoldierSummon.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())
