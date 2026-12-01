@@ -26,9 +26,13 @@ public:
 // Validate reads them). Its class name is not known.
 class ASpriteTexture : public TTextureResource {
 public:
-    TUINT8 m_aUnk38[0x60]; // 0x38
+    TUINT8 m_aUnk38[0x38]; // 0x38
+    TINT m_iUnk70;         // 0x70: texture format
+    TINT m_iUnk74;         // 0x74: texture flags
+    TUINT8 m_aUnk78[0x20]; // 0x78
     TUINT16 m_iWidth;      // 0x98
     TUINT16 m_iHeight;     // 0x9A
+
 };
 
 #endif

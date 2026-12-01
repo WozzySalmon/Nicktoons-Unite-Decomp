@@ -6,18 +6,19 @@
 #include "toshi/TPString8.h"
 #include "toshi/TTextureResource.h"
 #include "toshi/TArray.h"
+#include "toshi/TRefCounted.h"
 
 class TUnk7F05A510;
+class TTexture;
 
-// The object returned by fn_7F05A510: the sprite material to use for a
-// texture name, with the texture resource at 0x1C.
-class TUnk7F05A510 {
+class TUnk7F05A510 : public TRefCounted {
 public:
-    TUINT8 m_aUnk00[0x10];   // 0x0
-    TINT m_iUnk10;           // 0x10
-    void *m_pUnk14;          // 0x14
-    TUINT32 m_iUnk18;        // 0x18
+    TUINT8 m_aUnk04[0x18];      // 0x4..0x1B
     ASpriteTexture *m_pTexture; // 0x1C
+
+    // TRef calls Delete when the count reaches zero; fn_7F05AB6C is the
+    // original's release of this object.
+    void Delete() __asm__("fn_7F05AB6C");
 };
 
 // The renderer's material library manager (fn_7F036BD4+0x60). Its slot 6
@@ -43,7 +44,7 @@ public:
 class TUnk80196130 {
 public:
     TUINT8 m_aUnk00[8]; // 0x0
-    TINT m_iUnk8;       // 0x8
+    TINT m_iUnk8; // 0x8: default texture
 
     static TUnk80196130 *ms_pSingleton __asm__("lbl_80196130");
 };

@@ -492,10 +492,11 @@ game/Unk7F055728.cpp:
 	.vmtext     start:0x7F055728 end:0x7F05DBBC
 	.ctors      start:0x7F314A34 end:0x7F314A38
 
-game/Unk7F05DBBC.cpp:
+game/AModelLoader.cpp:
 	.vmtext     start:0x7F05DBBC end:0x7F05EF50
 	.ctors      start:0x7F314A38 end:0x7F314A3C
 	.dtors      start:0x7F315324 end:0x7F315328
+	.rodata     start:0x8004F478 end:0x8004F588
 
 game/Unk7F05EF50.cpp:
 	.vmtext     start:0x7F05EF50 end:0x7F062D44

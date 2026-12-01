@@ -11180,3 +11180,21 @@ Older notes above use names that are gone; read them as:
 - TUnk7F15039CGroup is a real 0xC-byte sub-struct member at APropPlatform's 0x1D4; Unk7F15039C is its member (r3 = struct address). Flat access macros in APropPlatform.h keep other units compiling. The invented standalone TUnk7F15039C.h is removed.
 - Unk7F150758's 1.0f comes from lbl_80080F58; ASoundManager::Unk7F03D2F4 is (TINT, TFLOAT) as the original call site sets only r4/f1. The -0.001f/0.0f/0.001f clamps in Unk7F15000C match the original rodata bytes at 0x80080F38/3C/40.
 - Still far from matching: the two ctors, _._13APropPlatform, Unk7F0828CC, Unk7F082B5C (528 vs 459 insns), Unk7F14F90C, Unk7F14FC98, Unk7F14FEEC, Unk7F15000C (174 vs 223), Unk7F15039C (5 vs 6, store order), Unk7F0836B8, Unk7F084834, Unk7F150660, PushBack (42 vs 44), Unk7F0846CC (6 vs 5, branch vs subfic/adde booleanize).
+- `game/AModelLoader.cpp` (was `game/Unk7F05DBBC.cpp`) is real source,
+  NonMatching (most of its 29 functions match; the constructor,
+  `GetMaterial`, `DestroyMaterial`, the two Begin helpers and the static
+  initialiser differ in register allocation). It is OpenToshi's
+  `AModelLoader`: a `TObject` + `TSingleton<AModelLoader>` whose constructor
+  installs the two TModel loading callbacks, allocates 512 material records
+  and the reference-node pool, and creates a default `ASkinMaterial`.
+  `GetMaterial` builds a shader-prefixed name and looks it up under a mutex.
+- Its `.rodata` (0x8004F478-0x8004F588) holds two strings of stripped inline
+  members, `"SB_VolLight"` and `"SB_Caustics"` (`include/game/TUnk7F05DBBC.h`,
+  TSTRIPPED). The 100-iteration delay in the static initialiser is a
+  TSTRIPPED inline constructor of a 4-byte static at 0x80197338.
+- The unit holds its own copies of `T2DList` members (PushBack, IsEmpty,
+  PopFront, Begin, End, PopBack, InsertAfter) for its two node types
+  (`AModelLoader::TUnk7F05EBC4`, `AModelLoader::TUnk7F05EBF0`); the two
+  Begin copies lack the original's `mr r9,r3`. The counted sprite material
+  `TUnk7F05A510` derives from `TRefCounted` (count at 0x18) and is held in
+  `TRef`s.
