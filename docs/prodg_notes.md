@@ -11819,10 +11819,29 @@ Findings worth keeping:
   (their bodies are drafts or stubs) and the two `.rodata` constants at
   `0x800561E4`/`0x80056AE0`, whose bytes belong to this unit but cannot be
   placed correctly while those functions differ.
-- `game/ADanny.cpp` (was `game/Unk7F090440.cpp`) has its real source but stays NonMatching. ADanny is Danny's 0x590-byte player entity (parent `APlayerEntity`): it builds the ghost fist/phase-shift weapons and shield, registers an `ADannyBehaviour` and an `APlayerSchedule`, and drives the pooled ghost-fist/ghost-wail/thermos/combo animations through `TUnk80195C40`. The 37 pooled animation names are file-scope `TPString8Static` objects in the original's order.
-- The real vtable is `lbl_80056C90` (0x650 bytes); `lbl_800572E0` is only its TObject secondary vtable. `tools/class_units.py` reports just the latter. The slot names/arguments come from `tools/vtdecl.py` against APlayerEntity's `lbl_80058B28`.
-- Shared declarations proved wrong by this unit's ASM and corrected: APlayerEntity slots 145, 163, 187, 195, 196, 197 and 198, and ANTCharEntity slot 93. `APlayerEntity::~APlayerEntity` was renamed to `_._13APlayerEntity` so the implicit base-destructor call links. Slot 110 returns a float although the shared slot is void; its code is kept as a separate non-virtual `Unk7F094F24()` rather than breaking the Matching units that override the slot.
-- The constructor and the large overrides (slots 6, 11, 25, 138, 140, 141, 148, 162, 167, 171, 193) are declared only; the original's bytes are linked for them. Their bodies need the m2c drafts.
-- The unit keeps no `.rodata` range: its compiled `.rodata` still has the ribbon strings inherited through `AWeaponGhostFist.h`/`TUnk800A6170.h` in place of the original's `TTextureFactoryHAL`/`TTextureResourceHAL` strings, so it cannot pass a byte-for-byte data check yet. The original's data labels in `symbols.txt` were left at main's values.
-- The rebase kept main's `TUnk7F1E5D34.h` and `TUnk8019599C.h`; this unit only added the members it reads (`m_fUnk138` at 0x138, `m_fUnk178` at 0x178) and uses `m_pUnk3B4->Unk7F1E5FC0(3)` as main declares it.
-- Tool notes: `tools/class_units.py` under-reports this unit's vtables, and `self_check.py`'s slot-140 warning came from the pre-rebase `AEnemy.h`; this worktree's `ANTCharEntity.h` now declares that slot with two arguments and `ADanny.h` matches it.
+- `game/ADanny.cpp` (was `game/Unk7F090440.cpp`) has real source but stays
+  NonMatching (46 of 58 functions VERIFIED). ADanny is Danny's 0x590-byte
+  player entity. Its vtable is `lbl_80056C90` (`lbl_800572E0` is the TObject
+  secondary vtable). The source is in the original's function order;
+  `Unk7F09C7FC`/`Unk7F0A772C` and the enemy-search callback
+  (`TUnk7F095728::Unk1`) are inline, after the static initialiser.
+  - Not decompiled yet (empty, marked): the constructor past its first calls,
+    slots 6, 11, 25, 138, 140, 141 and 162.
+  - Near misses: the destructor (TUnk7F1E6BEC's vtable pointer is at 0xB0 in
+    the original, 0x70 here, as in ABob); `Unk7F0A76E8` (3 instructions:
+    the model references' frame slot); `Unk7F0A76F8` (ProDG folds
+    `x == 0 || x == 1` into one unsigned compare, the original compares
+    twice; a switch gives a range check instead).
+  - `s_strAmusing01/02` keep their `lbl_801270E8/F4` names: another unit has
+    statics with the same names, and two global symbols with one name made
+    the linker send this unit's references to the other unit's objects
+    (vmtext.bin failed). fncmp shows `@@` on them in `Unk7F0A7724`.
+  - Codegen found here: a range test `cmpwi 2; bgt; cmpwi 0; blt` is a
+    `switch` with cases 0..2; `!(a >= b)` gives `cror un, eq, gt`; a field
+    read before a call (`lwz r30` before `bl`) needs a local copied first;
+    a global read with `lis/@l` instead of r13 is bigger than 8 bytes.
+  - Shared declarations fixed from this unit's code: APlayerEntity slots 148,
+    157 and 165 take an int (APlayerInputComponent passes 0 and 1); slot 110
+    returns a float (ANTCharEntity, AZombieBase); APlayerEntity's 0x444 is
+    the current AWeapon and 0x454 an int. AShieldPopper passes its first
+    argument to slot 157 (r4 is unchanged at the call).
