@@ -3860,7 +3860,10 @@ game/Unk7F2ABEBC.cpp:
 	.dtors      start:0x7F315A5C end:0x7F315A60
 
 game/Unk7F2AE338.cpp:
-	.vmtext     start:0x7F2AE338 end:0x7F2B086C
+	.vmtext     start:0x7F2AE338 end:0x7F2B0324
+
+game/Unk7F2B0324.cpp:
+	.vmtext     start:0x7F2B0324 end:0x7F2B086C
 	.ctors      start:0x7F3151D8 end:0x7F3151DC
 	.dtors      start:0x7F315A60 end:0x7F315A64
 

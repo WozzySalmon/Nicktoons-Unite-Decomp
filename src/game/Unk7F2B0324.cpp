@@ -1,4 +1,5 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
+// Stub written by tools/gen_class_stubs.py (moved from game/Unk7F2AE338.cpp,
+// whose range holds the eleven source files before this one): only the registration of
 // class TLightingNode: the TClass object, GetClass, the functions
 // the TClass is built from and the destructor (a non-empty initialise function stays
 // the original's code). The class layout is a placeholder of the
