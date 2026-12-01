@@ -24,6 +24,9 @@ public:
     TFLOAT Unk7F03D8EC(TINT a_iId) __asm__("fn_7F03D8EC");
     void Unk7F03DA64(TINT a_iSound, TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2) __asm__("fn_7F03DA64");
     TINT Unk7F040FB4(TINT a_iSound) __asm__("fn_7F040FB4");
+    // Stores a_bOn; when it is 0, sets every one of the 128 sounds' volume
+    // (the main menu's first screen calls it with 0).
+    void Unk7F03DCB8(TBOOL a_bOn) __asm__("fn_7F03DCB8");
     TFLOAT Unk7F03CAC4(TINT a_iSound) __asm__("fn_7F03CAC4");
     TINT Unk7F03E3D0(TINT a_iSound) __asm__("fn_7F03E3D0");
     TINT Unk7F03E370(TINT a_iSound) __asm__("fn_7F03E370");

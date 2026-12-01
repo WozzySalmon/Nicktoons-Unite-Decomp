@@ -790,6 +790,7 @@ config.libs = [
             Object(NonMatching, "game/AAIMoveSolver.cpp"),
             Object(NonMatching, "game/AAINetworkCreationState.cpp"),
             Object(NonMatching, "game/Unk7F00B270.cpp"),
+            Object(NonMatching, "game/Unk7F00B874.cpp"),
             Object(NonMatching, "game/AGameLoader.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[

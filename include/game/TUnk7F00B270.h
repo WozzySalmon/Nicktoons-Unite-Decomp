@@ -2,6 +2,7 @@
 #define GAME_TUNK7F00B270_H
 
 #include "toshi/Defines.h"
+#include "toshi/TInputInterface.h"
 
 class AFrontEndMainMenuState;
 class TUnk7F20EFA4;
@@ -33,7 +34,8 @@ public:
     // Colours the menu and loads its text.
     virtual void Unk01();
     virtual void Unk02() = 0;
-    virtual TBOOL Unk03() = 0;
+    // Passes the command on to the screen (its menu, normally).
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) = 0;
     virtual TBOOL Unk04();
     virtual void Unk05();
     virtual void Unk06(TFLOAT a_fDeltaTime) = 0;
@@ -44,29 +46,66 @@ public:
     virtual TBOOL Unk11();
 };
 
-// Two of the screens, until their files are written: the constructor
-// AFrontEndMainMenuState calls, and the base's pure slots (named after the
-// original functions, so the classes can be created).
+// The first screen of the main menu (0x20 bytes, game/Unk7F00B874.cpp):
+// three entries (text 0x119, 0xFA and 0x10F); each sets m_iUnk08 to the
+// step Unk06 takes next.
+class TUnk7F00B874 : public TUnk7F00B270 {
+public:
+    TUnk7F00B874(AFrontEndMainMenuState *a_pState);
+    virtual ~TUnk7F00B874();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+    virtual void Unk06(TFLOAT a_fDeltaTime);
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual TBOOL Unk09() { return TTRUE; }
+
+    TINT m_iUnk18;          // 0x18
+    TUnk7F00B874 *m_pSelf;  // 0x1C: the entries' callbacks get its address
+};
+
+// The other screens, until their files are written: the constructor and
+// the overrides, named after the original functions (from their vtables),
+// so the classes can be created.
 class TUnk7F00A524 : public TUnk7F00B270 {
 public:
     TUnk7F00A524(AFrontEndMainMenuState *a_pState, TINT a_iUnk) __asm__("fn_7F00A524");
-    virtual void Unk02() __asm__("fn_7F00A614");
-    virtual TBOOL Unk03() __asm__("fn_7F00A738");
+    virtual void Unk01() __asm__("fn_7F00A614");
+    virtual void Unk02() __asm__("fn_7F00A738");
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F00A7A8");
     virtual void Unk06(TFLOAT a_fDeltaTime) __asm__("fn_7F00A870");
     virtual void Unk07() __asm__("fn_7F00A7A4");
     virtual void Unk08() __asm__("fn_7F00A7A0");
+
     TUINT8 m_aUnk18[0x90 - 0x18];
 };
 
-class TUnk7F00B874 : public TUnk7F00B270 {
+class TUnk7F00ACE8 : public TUnk7F00B270 {
 public:
-    TUnk7F00B874(AFrontEndMainMenuState *a_pState) __asm__("fn_7F00B874");
-    virtual void Unk02() __asm__("fn_7F00B8C0");
-    virtual TBOOL Unk03() __asm__("fn_7F00BA40");
-    virtual void Unk06(TFLOAT a_fDeltaTime) __asm__("fn_7F00BA7C");
-    virtual void Unk07() __asm__("fn_7F00BBB4");
-    virtual void Unk08() __asm__("fn_7F00BBE4");
-    TUINT8 m_aUnk18[0x20 - 0x18];
+    TUnk7F00ACE8(AFrontEndMainMenuState *a_pState) __asm__("fn_7F00ACE8");
+    virtual void Unk01() __asm__("fn_7F00AD30");
+    virtual void Unk02() __asm__("fn_7F00AE80");
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F00AF6C");
+    virtual void Unk06(TFLOAT a_fDeltaTime) __asm__("fn_7F00AE84");
+    virtual void Unk07() __asm__("fn_7F00AF68");
+    virtual void Unk08() __asm__("fn_7F00AF64");
+
+    TUINT8 m_aUnk18[0x30 - 0x18];
+};
+
+class TUnk7F00D59C : public TUnk7F00B270 {
+public:
+    TUnk7F00D59C(AFrontEndMainMenuState *a_pState, TINT a_iUnk) __asm__("fn_7F00D59C");
+    virtual void Unk01() __asm__("fn_7F00D610");
+    virtual void Unk02() __asm__("fn_7F00D750");
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F00D754");
+    virtual void Unk06(TFLOAT a_fDeltaTime) __asm__("fn_7F00D93C");
+    virtual void Unk07() __asm__("fn_7F00DC90");
+    virtual void Unk08() __asm__("fn_7F00DCC0");
+    virtual void Unk10(TINT a_iUnk) __asm__("fn_7F00D860");
+
+    TUINT8 m_aUnk18[0x2C - 0x18];
 };
 
 #endif

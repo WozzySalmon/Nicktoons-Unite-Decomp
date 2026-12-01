@@ -235,7 +235,7 @@ TBOOL AFrontEndMainMenuState::ProcessCommand(TINT a_iCommand, const TInputInterf
     if ((m_bUnk50 & 1) == 0)
         return TFALSE;
     m_fUnk68 = 0.0f;
-    return m_pUnk58 == TNULL ? TFALSE : m_pUnk58->Unk03();
+    return m_pUnk58 == TNULL ? TFALSE : m_pUnk58->ProcessCommand(a_iCommand, a_pInputEvent);
 }
 
 TBOOL AFrontEndMainMenuState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)

@@ -77,11 +77,15 @@ public:
                  TUINT8 a_uiUnk4, TINT a_iUnk5, TFLOAT a_fUnk6,
                  TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F20EFA4");
     virtual ~TUnk7F20EFA4();
-    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F01049C");
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F20FEFC");
     // TTRUE while the menu is still moving (slot 2, fn_7F210048).
     virtual TBOOL Unk2() __asm__("fn_7F210048");
 
     void Unk7F20F5D0(TFLOAT a_f0, TFLOAT a_f1) __asm__("fn_7F20F5D0");
+    // Adds an entry (a text box, TUnk7F214FF0) showing a_wszText; choosing
+    // it calls a_pCallback(a_pData). a_iFont 0: the menu's own.
+    TUnk7F038B90 *Unk7F20F5DC(const TWCHAR *a_wszText, void (*a_pCallback)(void *), void *a_pData,
+                              TINT a_iFont, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F20F5DC");
     TINT Unk7F20FE48(TFLOAT a_fDeltaTime) __asm__("fn_7F20FE48");
     void Unk7F210220(TINT a_bOn) __asm__("fn_7F210220");
     TUnk7F2101F0 *Unk7F2101F0(TINT a_iIndex) __asm__("fn_7F2101F0");
