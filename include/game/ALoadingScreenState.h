@@ -96,7 +96,7 @@ public:
     TINT m_iUnk0C;
     TINT m_iUnk10;
     TINT m_iUnk14;
-    TINT m_iUnk18;
+    TUnkGUIElement *m_pUnk18; // 0x18: GUI element with its vtable at 0
     TFLOAT m_fUnk1C;
     TFLOAT m_fUnk20;
     TFLOAT m_fUnk24;

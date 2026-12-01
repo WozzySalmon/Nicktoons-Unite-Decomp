@@ -3,6 +3,7 @@
 
 #include <new>
 #include "game/AGoddardSaveState.h"
+#include "game/AWeaponUpgradeInfoState.h"
 #include "game/AGoddardSlotSelect.h"
 #include "toshi/TUtil.h"
 #include "toshi/TStringManager.h"

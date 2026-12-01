@@ -31,10 +31,11 @@ public:
     // and are drawn below the others.
     void AddChildHead(TUnkGUIElement *a_pChild) __asm__("fn_7F2AC310");
     void AddChildTail(TUnkGUIElement *a_pChild) __asm__("fn_7F2AC354");
+    void Unk7F2AC3C0(TUnkGUIElement *a_pChild1, TUnkGUIElement *a_pChild2) __asm__("fn_7F2AC3C0");
     void Unk7F2AC9D8(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F2AC9D8");
     void Unk7F2AE610(TINT a_iUnk) __asm__("fn_7F2AE610");
     void Unk7F2AE640(TFLOAT a_f0, TFLOAT a_f1) __asm__("fn_7F2AE640");
-    void Unk7F2AE684(TINT a_iUnk, const TFLOAT *a_pf0, const TFLOAT *a_pf1,
+    void Unk7F2AE684(void *a_pUnk, const TFLOAT *a_pf0, const TFLOAT *a_pf1,
                      const TFLOAT *a_pf2, const TFLOAT *a_pf3) __asm__("fn_7F2AE684");
     // Offsets of the element inside its parent (fourth argument unused here).
     void Unk7F2AC944(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("fn_7F2AC944");
@@ -75,7 +76,7 @@ public:
     virtual void Unk4();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
     virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
-    virtual void Unk7();
+    virtual void Unk7(TINT a_iUnk); // fn_7F2AC9E4: the upgrade state passes 6
     virtual void Unk8();
     virtual void Unk9();
     virtual void Unk10();

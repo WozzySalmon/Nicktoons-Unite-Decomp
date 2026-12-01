@@ -2,6 +2,7 @@
 // Not all functions are decompiled yet; see config/GNOE78/symbols.txt.
 
 #include "game/AApplication.h"
+#include "game/TUnk80195D1C.h"
 #include "game/SaveLoad.h"
 #include "game/TUnk80196104.h"
 #include "game/TUnk7F038FFC.h"
@@ -177,13 +178,6 @@ public:
     UNK_SINGLETON_STATICS(TUnk80195D0C, "lbl_80195D0C");
     TINT m_unk00[2];
     virtual ~TUnk80195D0C();
-};
-class TUnk80195D1C { // vtable at 0x24
-public:
-    TUnk80195D1C() __asm__("fn_7F1C76B4"); // fn_7F1C76B4, 0x28 bytes
-    UNK_SINGLETON_STATICS(TUnk80195D1C, "lbl_80195D1C");
-    TINT m_unk00[0x24 / 4];
-    virtual ~TUnk80195D1C();
 };
 extern "C" {
 void fn_7F2AEC4C(void);

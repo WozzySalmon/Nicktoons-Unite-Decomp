@@ -23,7 +23,8 @@ public:
     void *m_pUnk1C;
     TUINT8 m_aUnk20[0x4];
     void *m_pUnk24;
-    TUINT8 m_aUnk28[0x48 - 0x28];
+    TUINT8 m_aUnk28[0x44 - 0x28];
+    TINT m_iUnk44; // 0x44
 };
 
 #endif

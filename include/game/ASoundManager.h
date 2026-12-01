@@ -26,6 +26,9 @@ public:
     TFLOAT Unk7F03CAC4(TINT a_iSound) __asm__("fn_7F03CAC4");
     TINT Unk7F03E3D0(TINT a_iSound) __asm__("fn_7F03E3D0");
     TINT Unk7F03E370(TINT a_iSound) __asm__("fn_7F03E370");
+    // Adds/removes a named sound category (called with "InGame" and
+    // "Music" by the weapon-upgrade state).
+    void Unk7F03E060(const TPString8 &a_rName, TINT a_iUnk) __asm__("fn_7F03E060");
 
     // sdata2 constant used by the sequence sound restart; another unit owns it.
     static const TFLOAT ms_fVolume3 __asm__("lbl_80197C6C");

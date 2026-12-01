@@ -9,10 +9,13 @@ public:
     virtual ~TUnk80195D1C();
 
     void Unk7F1C7740(TINT a_iIndex, TINT a_iDelta) __asm__("fn_7F1C7740");
+    void Unk7F1C7934() __asm__("fn_7F1C7934");
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     static TUnk80195D1C *ms_pSingleton __asm__("lbl_80195D1C");
 
-    TINT m_unk00[0x24 / 4];
+    TUINT8 m_aUnk00[0x4]; // 0x0
+    TINT m_aiOld[4];      // 0x4..0x13: copied to 0x14 by fn_7F1D6084
+    TINT m_aiNew[4];      // 0x14..0x23: the current four controller words
 };
 
 #endif

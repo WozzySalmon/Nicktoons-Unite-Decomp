@@ -11081,3 +11081,21 @@ Older notes above use names that are gone; read them as:
 - The header needs one extra word at 0x41C before the bone ids: without it every member from 0x430 on is four bytes early, which shows up as `!!` on every field access. `T2GenericDynamicVector` gained `friend class AJellyFishHarvester` so the two free-standing vector helpers can read its protected count and element pointer.
 - Slots 86/87 and 140 in `ANTCharEntity.h` (and the overrides in `AGhost.h`, `ADoomsdayTrooper.h`, `ASyndicateGrunt.h`, `AEnemy.h`) were corrected: functions `fn_7F07FAA4`/`fn_7F07FAB0` return a float in f1, and slot 140 takes a breakpoint and a payload. Slot 122's `Unk7F07DA44` reads r4, so it now takes an argument. The r4 read by slot 147 is left as a local: changing `AEnemyBoss::Unk7F0BCCC0`'s declaration breaks the many derived definitions that take no argument.
 - The original's `.rodata` starts with `TRenderName.h` and `TTextureFactory.h`'s inline strings; both headers are included. The two inline slot functions' 60.0f constants and slot 126's four-word colour table are local statics so they are emitted in `.rodata`, not `.sdata2`. The first float constant of the constructor is the zero at 0x800673B0, so the source stores 0.0f to 0x434 before the 11.0f/10.0f stores.
+- `game/AWeaponUpgradeState.cpp` (was `game/Unk7F1D5DCC.cpp`) is real source,
+  NonMatching (11 of 25 functions match; most others differ in saved-register
+  choice). AWeaponUpgradeState (0x78 bytes, runtime class, version 0, parent
+  ANTGameState) is Goddard's weapon-upgrade menu: it pushes the
+  "GoddardInterfaceMap" input map, keeps a meter (0x6C), a page (0x68) and
+  three GUI objects (0x58/0x5C/0x60), and on insertion/removal swaps the four
+  players' control words held by `lbl_80195D1C` (`m_aiOld[4]` at 0x4,
+  `m_aiNew[4]` at 0x14). Overrides: ProcessCommand (slot 7),
+  OnUpdate/OnInsertion/OnRemoval (15-17), OnActivate/OnDeactivate (20-21),
+  Unk23 (24).
+- Its `.rodata` holds four player names ("Jimmy", "Danny", "Timmy", "Bob")
+  from four stripped inline functions (TSTRIPPED in the class header).
+- `lbl_800997C8` and `lbl_80099850` are vtables of the earlier source file
+  (the 0xEC-byte GUI element built by `fn_7F1CF054`, with destructors
+  `fn_7F1D06E4`/`fn_7F1D0704`, now in `game/Unk7F1CAEC0.cpp`); `OnInsertion`
+  selects one of the two explicitly.
+- `TUnk80195D1C` moved from `AApplication.cpp` to its own header;
+  `TUnk7F1D0750` is `AGoddardSaveState.h`'s class.

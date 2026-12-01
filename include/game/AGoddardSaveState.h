@@ -36,11 +36,6 @@ public:
     TINT m_iUnk84;          // 0x84..0x87
 };
 
-class TUnk7F1D0750 {
-public:
-    void Unk7F1D07F8(TINT a_iUnk) __asm__("fn_7F1D07F8");
-};
-
 // The save/load bases (game/Unk7F240B04.cpp and AApplication.cpp). Their
 // GetClass and Delete are inherited from the real classes, so the vtable
 // slots carry the originals' mangled names.

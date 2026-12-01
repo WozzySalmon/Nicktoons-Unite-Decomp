@@ -4,7 +4,6 @@
 #include "game/AGoddardSaveState.h"
 #include "game/ALoadingScreenState.h"
 #include "game/ANTGameState.h"
-#include "game/AWeaponUpgradeState.h"
 #include "game/TUnk801956C0.h"
 #include "game/TUnk80196100.h"
 #include "game/TUnk8009A1E8.h"
@@ -39,11 +38,23 @@ public:
 // The info box shown over the weapon upgrade screen (0x70 bytes). Its
 // vtable is lbl_8009A108, emitted by the unit before this one. The three
 // new virtual functions keep their slots' addresses' names.
+class AWeaponUpgradeState;
+
 class TUnk7F1CEFE4 : public TUnkGUIElement {
 public:
     TUnk7F1CEFE4(void *a_pUnk) __asm__("fn_7F1CEFE4");
 
+    virtual TBOOL Unk11(); // slot 12: fn_7F1CF6AC
+    virtual void Unk12();  // slot 13: fn_7F1D0050
+    virtual TINT Unk13();  // slot 14: fn_7F1D06DC
+
     AWeaponUpgradeState *m_pUnk4C; // 0x4C
+};
+
+class TUnk7F1D0750 : public TUnk7F1CEFE4 {
+public:
+    TUnk7F1D0750(AWeaponUpgradeState *a_pState, TINT a_iUnk) __asm__("fn_7F1D0750");
+    void Unk7F1D07F8(TINT a_iUnk) __asm__("fn_7F1D07F8");
 };
 
 class TUnk7F1D517C : public TUnk7F1CEFE4 {

@@ -9,6 +9,7 @@
 #include "toshi/TPString8.h"
 #include "game/AWeaponFlareGunImpl.h"
 #include "game/AWeaponUpgradeInfoState.h"
+#include "game/AWeaponUpgradeState.h"
 #include "game/TUnk80195C40.h"
 
 // The text ids of the 16 upgrades (include/game/TUnk8009A1E8.h); the second

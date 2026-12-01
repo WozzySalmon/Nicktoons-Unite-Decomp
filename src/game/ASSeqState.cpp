@@ -425,7 +425,7 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
         af1[0] = (TFLOAT)pEntry->m_fUnk24; af1[1] = (TFLOAT)pEntry->m_fUnk28;
         af2[0] = (TFLOAT)pEntry->m_fUnk2C; af2[1] = (TFLOAT)pEntry->m_fUnk30;
         af3[0] = (TFLOAT)pEntry->m_fUnk34; af3[1] = (TFLOAT)pEntry->m_fUnk38;
-        pIcon->Unk7F2AE684( pEntry->m_iUnk18, af0, af1, af2, af3);
+        pIcon->Unk7F2AE684( pEntry->m_pUnk18, af0, af1, af2, af3);
         if (m_oUnkD0.m_pUnk60 == TNULL) {
             pIcon->m_iUnk2C = a_iUnk;
             pIcon->m_iUnk30 = 6;
@@ -444,7 +444,7 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
         af1[0] = (TFLOAT)pEntry->m_fUnk1C; af1[1] = (TFLOAT)pEntry->m_fUnk20;
         af2[0] = (TFLOAT)pEntry->m_fUnk34; af2[1] = (TFLOAT)pEntry->m_fUnk38;
         af3[0] = (TFLOAT)pEntry->m_fUnk2C; af3[1] = (TFLOAT)pEntry->m_fUnk30;
-        pIcon->Unk7F2AE684( pEntry->m_iUnk18, af0, af1, af2, af3);
+        pIcon->Unk7F2AE684( pEntry->m_pUnk18, af0, af1, af2, af3);
         if (m_oUnkD0.m_pUnk64 == TNULL) {
             pIcon->m_iUnk2C = 2;
             pIcon->m_iUnk30 = 8;
@@ -465,7 +465,7 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
         TUnk7F2AECAC *pTitle = Unk7F2AECAC("JimmyHair");
         pName->Unk7F2AE640((TFLOAT)(TINT)(pTitle->m_iUnk10 - pTitle->m_iUnk08),
                     (TFLOAT)(TINT)(pTitle->m_iUnk14 - pTitle->m_iUnk0C));
-        pName->Unk7F2AE684( pTitle->m_iUnk18, af0, af1, af2, af3);
+        pName->Unk7F2AE684( pTitle->m_pUnk18, af0, af1, af2, af3);
         pName->m_iUnk2C = 1;
         pName->m_iUnk30 = 7;
         pName->m_uiFlags |= 1u;
