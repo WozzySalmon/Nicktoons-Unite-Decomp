@@ -7,6 +7,7 @@ class AAnimationBreakpoint;
 class TPString8;
 class TUnk7F0BF9E4;
 class TVector4;
+class TUnk7F069E78;
 
 // A character entity (0x2E0 bytes): the player entities, the enemies and
 // the other characters derive from it. Its unit, game/Unk7F0768D4.cpp, is

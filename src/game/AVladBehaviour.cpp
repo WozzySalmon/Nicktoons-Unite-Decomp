@@ -83,7 +83,7 @@ TINT AVladBehaviour::Unk7F0F1A54()
 void AVladBehaviour::Unk7F1B88AC(TObject *, TINT, const TVector4 &)
 {
     AVlad *pVlad = (AVlad *)((TUINT8 *)m_pUnk0C - 0x10);
-    if (pVlad->m_iUnk190 <= 0) {
+    if (pVlad->m_iUnk180 <= 0) {
         if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() != 0x83) {
             ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AVladSchedule>()->Unk7F1C1548(7);
             ((ANTWorldEntity *)m_pUnk0C)->Unk7F084690();

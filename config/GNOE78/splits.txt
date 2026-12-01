@@ -1118,7 +1118,7 @@ game/APhaseSoldierSchedule.cpp:
 	.rodata     start:0x80069AB8 end:0x80069D00
 	.bss        start:0x80128FF8 end:0x8012907C
 
-game/Unk7F0EE484.cpp:
+game/AVlad.cpp:
 	.vmtext     start:0x7F0EE484 end:0x7F0F16A4
 	.ctors      start:0x7F314BB0 end:0x7F314BB4
 	.dtors      start:0x7F315494 end:0x7F315498

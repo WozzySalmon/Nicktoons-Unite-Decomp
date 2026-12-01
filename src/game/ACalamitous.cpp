@@ -63,7 +63,7 @@ TObject *ACalamitous::CreateTObject() { return new ACalamitous(); }
 TObject *ACalamitous::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ACalamitous(); }
 
 void Unk7F1E291C(void *a_pOut, TINT a_iFlag) __asm__("fn_7F1E291C");
-void Unk7F1E98E8(void *a_pOut, TINT a_iFlag) __asm__("fn_7F1E98E8");
+void Unk7F1E98E8(void *a_pOut, TINT a_iFlag) __asm__("_._12TUnk7F1E939C");
 void Unk7F28FBE8(TFLOAT *a_pValue) __asm__("fn_7F28FBE8");
 TINT Unk7F113A34(TINT a_iUnk);
 TINT Unk7F118A0C(TINT a_iUnk);

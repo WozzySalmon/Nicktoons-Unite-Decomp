@@ -12155,3 +12155,8 @@ Findings worth keeping:
 - `AAIBehaviour.cpp` calls three of the holder's functions through free-function declarations whose first argument is `&TUnk80195D14::m_aiControllers[i]` and whose owner argument is a pointer. Their labels now point at the holder's member names; which object is really passed is unresolved.
 - APlayerEntity's slot 158 returns a float (AJimmy's `fn_7F0997C4` loads f1); slot 195 returns a string ("Jimmy").
 - The holder's code comes before `TDEFINE_CLASS(AJimmy, ...)` so the static initialiser is named after its constructor (`_GLOBAL_.I.__12TUnk7F0958F0`), as in the original. The two vtables keep their `lbl_` names until the unit has a `.rodata` range.
+- NonMatching, linked from the original bytes. 14 of 36 functions verify; 17 are empty bodies with the original's size (the swarm's drafts are far off).
+- The swarm's symbol names had been paired with the original functions by position, which put most names on the wrong address. They were re-paired: overrides from the original vtable (`lbl_80069E90`: in dtk's listing, the word at index w holds slot (w-1)/2), helpers by the address in their name. Three of the job's "helpers" were overrides: slot 33 (0x2B8 bytes, at 0x7F0F01F8), slot 134 (creates the behaviour) and slot 136 (creates the schedule).
+- Slot 158 returns `(m_iUnk498 ^ 8) == 0` (`xori; subfic; adde`). The job had it inverted.
+- Slot 179 (`fn_7F0EF870`) is written but differs: the original puts the `0.0f` path first.
+- ACalamitous called `fn_7F1E98E8` through a free-function declaration; it is `TUnk7F1E939C`'s destructor (AVlad holds one at 0x4B0), so the declaration's label is now `_._12TUnk7F1E939C`.

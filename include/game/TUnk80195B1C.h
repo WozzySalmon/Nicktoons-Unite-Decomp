@@ -97,7 +97,18 @@ struct TUnk7F0F5E48Object {
     TFLOAT m_fUnk98;      // 0x98
     TFLOAT m_fUnk9C;      // 0x9C
     TFLOAT m_fUnkA0;      // 0xA0
-    TUINT8 m_aUnkA4[0x30]; // 0xA4..0xD3
+    TUINT8 m_aUnkA4[0x4]; // 0xA4..0xA7
+    TFLOAT m_fUnkA8;      // 0xA8: AVlad's health-bar interpolation
+    TFLOAT m_fUnkAC;      // 0xAC
+    TFLOAT m_fUnkB0;      // 0xB0
+    TFLOAT m_fUnkB4;      // 0xB4
+    TFLOAT m_fUnkB8;      // 0xB8
+    TFLOAT m_fUnkBC;      // 0xBC
+    TFLOAT m_fUnkC0;      // 0xC0
+    TFLOAT m_fUnkC4;      // 0xC4
+    TFLOAT m_fUnkC8;      // 0xC8
+    TINT m_iUnkCC;        // 0xCC: the maximum number of Vlad's summons
+    TFLOAT m_fUnkD0;      // 0xD0: the summon timer after one dies
     TFLOAT m_fUnkD4;      // 0xD4
     TFLOAT m_fUnkD8;      // 0xD8
     TFLOAT m_fUnkDC;      // 0xDC
