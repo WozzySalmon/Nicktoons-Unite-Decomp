@@ -44,7 +44,8 @@ public:
     virtual void Unk02() = 0;
     // Passes the command on to the screen (its menu, normally).
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) = 0;
-    virtual TBOOL Unk04();
+    // Passes the event on to the screen's menu.
+    virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pEvent);
     virtual void Unk05();
     virtual void Unk06(TFLOAT a_fDeltaTime) = 0;
     virtual void Unk07() = 0;
@@ -332,7 +333,7 @@ public:
     virtual void Unk01() __asm__("fn_7F00C6E4");
     virtual void Unk02() __asm__("fn_7F00C714");
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F00C874");
-    virtual TBOOL Unk04() __asm__("fn_7F00C9DC");
+    virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F00C9DC");
     virtual void Unk05() __asm__("fn_7F00C944");
     virtual void Unk06(TFLOAT a_fDeltaTime) __asm__("fn_7F00C7A0");
     virtual void Unk07() __asm__("fn_7F00C770");

@@ -805,6 +805,7 @@ config.libs = [
             Object(Matching, "game/Unk7F00F70C.cpp"),
             Object(Matching, "game/Unk7F00F7F0.cpp"),
             Object(Matching, "game/Unk7F00B874.cpp"),
+            Object(Matching, "game/Unk7F00BD3C.cpp"),
             Object(Matching, "game/Unk7F00D43C.cpp"),
             Object(Matching, "game/AGameLoader.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).

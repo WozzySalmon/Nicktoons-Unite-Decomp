@@ -241,7 +241,7 @@ TBOOL AFrontEndMainMenuState::ProcessInput(const TInputInterface::InputEvent *a_
 {
     if ((m_bUnk50 & 1) == 0)
         return TFALSE;
-    return m_pUnk58 == TNULL ? TFALSE : m_pUnk58->Unk04();
+    return m_pUnk58 == TNULL ? TFALSE : m_pUnk58->ProcessInput(a_pInputEvent);
 }
 
 void AFrontEndMainMenuState::Unk4(const TInputInterface::InputEvent *a_pInputEvent)

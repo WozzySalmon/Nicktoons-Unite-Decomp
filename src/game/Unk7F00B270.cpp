@@ -70,9 +70,9 @@ void TUnk7F00B270::SwitchTo(TUnk7F00B270 *a_pNext)
     delete this;
 }
 
-TBOOL TUnk7F00B270::Unk04()
+TBOOL TUnk7F00B270::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
 {
-    return m_pMenu == TNULL ? TFALSE : m_pMenu->Unk2();
+    return m_pMenu == TNULL ? TFALSE : m_pMenu->ProcessInput(a_pEvent);
 }
 
 void TUnk7F00B270::Unk01()

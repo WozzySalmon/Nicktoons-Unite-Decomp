@@ -2,15 +2,46 @@
 #define GAME_TUNK7F00BD3C_H
 
 #include "game/AFrontEndState.h"
+#include "toshi/TString16.h"
+
+class TUnk7F20EFA4;
+class TUnkGUIElement;
+class TUnk7F2AE5C0;
 
 // The main menu's question dialog (0x8C bytes, game/Unk7F00BD3C.cpp): shows
-// text a_iText and writes the answer to a_pAnswer (1: no, as the save screen reads it). Until its file
-// is written, only the constructor is declared, with the original's name.
+// text a_iText over a dark panel with a_iNumAnswers answers. With two, they
+// are yes (text 0x156, answer 0) and no (0x157, answer 1), no first when
+// a_bNoFirst; otherwise one entry (text 0, answer 0). When an answer is
+// chosen, it is written to *a_pAnswer (when given) and the dialog removes
+// itself. It has no TClass of its own.
 class TUnk7F00BD3C : public AFrontEndState {
 public:
-    TUnk7F00BD3C(TINT a_iText, TINT *a_pAnswer, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F00BD3C");
+    TUnk7F00BD3C(TINT a_iText, TINT *a_pAnswer, TINT a_iNumAnswers, TBOOL a_bNoFirst);
+    virtual ~TUnk7F00BD3C();
 
-    TUINT8 m_aUnk58[0x8C - 0x58];
+    void Unk7F00C014();
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnDeactivate();
+    virtual void OnActivate();
+    virtual void OnSuspend();
+    virtual void OnResume(AGameState *a_pPreviousState);
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent);
+    virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent);
+    virtual void Unk4(const TInputInterface::InputEvent *a_pInputEvent);
+
+    TUnk7F00BD3C *m_pSelf;       // 0x58: the entries' callbacks get its address
+    TINT m_iAnswer;              // 0x5C: 2 until an answer is chosen
+    TUnk7F20EFA4 *m_pMenu;       // 0x60
+    TUnkGUIElement *m_pElement;  // 0x64: the menu's element
+    TINT m_iStyle;               // 0x68: the menu's text style (3)
+    TINT m_iNumAnswers;          // 0x6C
+    TINT *m_pAnswer;             // 0x70
+    TINT m_iText;                // 0x74
+    TUnk7F2AE5C0 *m_pPanel;      // 0x78: the dark panel behind the menu
+    TString16 m_strText;         // 0x7C
+    TBOOL m_bNoFirst;            // 0x88
 };
 
 #endif

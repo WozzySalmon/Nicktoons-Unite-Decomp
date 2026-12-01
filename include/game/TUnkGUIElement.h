@@ -49,6 +49,14 @@ public:
             m_uiFlags &= ~a_uiFlag;
     }
 
+    // OpenBarnyard's SetAttachment (anchor at 0x2C, pivot at 0x30) and Show.
+    void SetAttachment(TINT a_iAnchor, TINT a_iPivot)
+    {
+        m_iUnk2C = a_iAnchor;
+        m_iUnk30 = a_iPivot;
+    }
+    void Show() { m_uiFlags |= 1; }
+
     // A hook every visibility test asks first (TNULL: none), then flag 1.
     TBOOL IsVisible()
     {
