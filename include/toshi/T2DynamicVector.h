@@ -114,6 +114,8 @@ public:
     T *PushBack();
     void PushBack(const T &a_rItem);
     TINT Size() const;
+    // Instantiated out of line by the unit that uses it (AInputMapManager).
+    TINT Capacity() const;
     TBOOL IsEmpty() const;
     Iterator Begin();
     Iterator End();

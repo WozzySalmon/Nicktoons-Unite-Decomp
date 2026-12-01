@@ -45,6 +45,38 @@ public:
         Iterator Begin();
         Iterator End();
         Iterator Insert(const TINT &a_rDoodad, const TINT &a_rCommand);
+
+        // The last binding of a doodad, and the next binding of the same
+        // doodad after a_pNode (OpenBarnyard's T2Map::FindLast/FindNext;
+        // AInputMapManager::GetEventCommands).
+        Iterator FindLast(Doodad a_iDoodad) const
+        {
+            Mapping oKey;
+            oKey.m_iDoodad = a_iDoodad;
+            const Mapping &rKey = oKey;
+            Node *pNode = static_cast<Node *>(m_oRoot.m_pLeft);
+            while (pNode != &ms_oNil) {
+                TINT iCmp = Comparator::Compare(pNode->m_Value, rKey);
+                if (iCmp == 0) {
+                    while (pNode->m_pLeft != &ms_oNil &&
+                           Comparator::Compare(static_cast<Node *>(pNode->m_pLeft)->m_Value, rKey) == 0)
+                        pNode = static_cast<Node *>(pNode->m_pLeft);
+                    Iterator it(pNode);
+                    return it;
+                }
+                pNode = static_cast<Node *>(iCmp > 0 ? pNode->m_pLeft : pNode->m_pRight);
+            }
+            return static_cast<Node *>(&m_oRoot);
+        }
+        Iterator FindNext(Node *a_pNode, Doodad a_iDoodad) const
+        {
+            Node *pNext = static_cast<Node *>(GetSuccessorOf(a_pNode));
+            if (pNext->m_Value.m_iDoodad == a_iDoodad) {
+                Iterator it(pNext);
+                return it;
+            }
+            return static_cast<Node *>(&m_oRoot);
+        }
     };
 
     TPString8 m_Name; // 0x04

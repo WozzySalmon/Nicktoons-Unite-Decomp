@@ -784,6 +784,7 @@ config.libs = [
             Object(NonMatching, "game/ASSeqController.cpp"),
             Object(NonMatching, "game/AJimmy.cpp"),
             Object(NonMatching, "game/AVlad.cpp"),
+            Object(NonMatching, "game/AInputMapManager.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

@@ -193,7 +193,7 @@ public:
 };
 class TUnk801956AC {
 public:
-    void Unk7F028C7C() __asm__("fn_7F028C7C"); // fn_7F028C7C
+    void Unk7F028C7C() __asm__("ReadControlsData__16AInputMapManager"); // fn_7F028C7C
     UNK_SINGLETON_STATICS(TUnk801956AC, "lbl_801956AC");
 };
 // game/AEntityAnimUnitTest.cpp's two free functions.

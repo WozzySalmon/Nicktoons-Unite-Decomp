@@ -11,10 +11,29 @@ class T2Vector {
 public:
     class Iterator {
     public:
-        Iterator() {}
+        Iterator() : m_iIndex(0), m_pVector(TNULL) {}
         Iterator(TINT a_iIndex, T2Vector *a_pVector)
             : m_iIndex(a_iIndex), m_pVector(a_pVector)
         {
+        }
+        Iterator(const Iterator &a_rOther) : m_iIndex(a_rOther.m_iIndex), m_pVector(a_rOther.m_pVector) {}
+
+        Iterator &operator=(const Iterator &a_rOther)
+        {
+            if (this != &a_rOther) {
+                m_pVector = a_rOther.m_pVector;
+                m_iIndex = a_rOther.m_iIndex;
+            }
+            return *this;
+        }
+        TBOOL operator!=(const Iterator &a_rOther) const
+        {
+            return m_iIndex != a_rOther.m_iIndex || m_pVector != a_rOther.m_pVector;
+        }
+        Iterator &operator++()
+        {
+            m_iIndex++;
+            return *this;
         }
 
         T &Value() { return m_pVector->At(m_iIndex); }
@@ -26,7 +45,13 @@ public:
     };
 
     TINT Size() const;
+    TBOOL IsEmpty() const;
     T *PushBack();
+    void PushBack(const T &a_rItem);
+    T &Back();
+    void PopBack();
+    Iterator Begin();
+    Iterator End();
     T &At(TINT a_iIndex) { return m_aItems[a_iIndex]; }
     Iterator GetIterator(TINT a_iIndex);
     Iterator Erase(const Iterator &a_rIterator);
@@ -35,7 +60,7 @@ public:
     T m_aItems[MaxSize]; // 0x4
 };
 
-// Size, PushBack, GetIterator and Erase are instantiated out of line in the
+// The members without a body are instantiated out of line in the
 // unit that uses a given T2Vector (they have their own addresses there).
 
 #endif

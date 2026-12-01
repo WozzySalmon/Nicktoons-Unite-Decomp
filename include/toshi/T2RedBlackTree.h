@@ -60,6 +60,7 @@ public:
 
     class Iterator {
     public:
+        Iterator() : m_pNode(TNULL) {}
         Iterator(Node *a_pNode) : m_pNode(a_pNode) {}
         // A copy constructor of its own: calls to functions returning an
         // Iterator then have no crclr (it isn't returned as a C struct).

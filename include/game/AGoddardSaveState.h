@@ -13,13 +13,13 @@ class AGoddardSaveState;
 class TUnk801956AC {
 public:
     static TUnk801956AC *ms_pSingleton __asm__("lbl_801956AC");
-    void *GetInputMap(const TPString8 &a_rName) __asm__("fn_7F028BA0");
+    void *GetInputMap(const TPString8 &a_rName) __asm__("FindMap__16AInputMapManagerRC9TPString8");
     // Pushes and pops the input map around a game state.
-    void Unk7F02D464(void *a_pUnk) __asm__("fn_7F02D464");
-    void Unk7F02D4A8() __asm__("fn_7F02D4A8");
+    void Unk7F02D464(void *a_pUnk) __asm__("PushInputMap__16AInputMapManagerP9AInputMap");
+    void Unk7F02D4A8() __asm__("PopInputMap__16AInputMapManager");
     // AInputMapManager's string-to-ID lookups (OpenBarnyard).
-    TINT GetCommandCode(const TPString8 &a_rName) __asm__("fn_7F02CF58");
-    TINT GetDoodadFromKey(const TPString8 &a_rName) __asm__("fn_7F02D07C");
+    TINT GetCommandCode(const TPString8 &a_rName) __asm__("GetCommandCode__16AInputMapManagerRC9TPString8");
+    TINT GetDoodadFromKey(const TPString8 &a_rName) __asm__("GetDoodadFromKey__16AInputMapManagerRC9TPString8");
 };
 
 // The number dialog (game/Unk7F014118.cpp): the answer goes to a_pAnswer.

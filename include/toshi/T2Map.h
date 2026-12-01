@@ -21,6 +21,10 @@ public:
         m_Second = a_rOther.m_Second;
     }
 
+    // By value, as in OpenBarnyard (AInputMapManager::GetCommandCode copies
+    // the value before comparing its name).
+    V GetSecond() const { return m_Second; }
+
     static TINT Compare(const T2Pair &a, const T2Pair &b) { return C::Compare(a.m_First, b.m_First); }
 
     K m_First;  // 0x0
@@ -46,7 +50,22 @@ public:
     Iterator End();
     void Remove(Iterator a_oIterator);
     Iterator Insert(const K &a_rKey, const V &a_rValue);
+    // Compares the key itself: no pair is built (AInputMapManager).
+    Iterator Find(const K &a_rKey)
+    {
+        Node *pNode = static_cast<Node *>(this->m_oRoot.m_pLeft);
+        while (pNode != &this->ms_oNil) {
+            TINT iCmp = C::Compare(pNode->m_Value.m_First, a_rKey);
+            if (iCmp == 0) {
+                Iterator it(pNode);
+                return it;
+            }
+            pNode = static_cast<Node *>(iCmp > 0 ? pNode->m_pLeft : pNode->m_pRight);
+        }
+        return static_cast<Node *>(&this->m_oRoot);
+    }
     Iterator FindLast(const K &a_rKey) { return Tree::FindLast(Pair(a_rKey)); }
+    TBOOL IsValid(const Iterator &a_rIt) { return a_rIt != End(); }
 };
 
 template <class K, class V, class C>

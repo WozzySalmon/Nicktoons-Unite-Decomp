@@ -54,7 +54,7 @@ public:
 // The input map manager (AApplication.cpp's TUnk801956AC).
 class TUnk801956AC {
 public:
-    void *GetInputMap(const TPString8 &a_rName) __asm__("fn_7F028BA0");
+    void *GetInputMap(const TPString8 &a_rName) __asm__("FindMap__16AInputMapManagerRC9TPString8");
 
     static TUnk801956AC *ms_pSingleton __asm__("lbl_801956AC");
 };

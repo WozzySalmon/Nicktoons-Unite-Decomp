@@ -278,7 +278,7 @@ game/AInputMap.cpp:
 	.ctors      start:0x7F3149B0 end:0x7F3149B4
 	.dtors      start:0x7F3152A4 end:0x7F3152A8
 
-game/Unk7F0289C8.cpp:
+game/AInputMapManager.cpp:
 	.vmtext     start:0x7F0289C8 end:0x7F02E34C
 	.ctors      start:0x7F3149B4 end:0x7F3149B8
 	.dtors      start:0x7F3152A8 end:0x7F3152AC

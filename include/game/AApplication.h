@@ -149,7 +149,7 @@ public:
 };
 class TUnk7F028A38 : public TUnk7F028A38Base { // 0xFC bytes, at AApplication+0x3C
 public:
-    TUnk7F028A38() __asm__("fn_7F028A38");
+    TUnk7F028A38() __asm__("__16AInputMapManager");
     TINT m_unk04[(0xFC - 4) / 4];
 };
 class AEntityHash; // 0x16030 bytes, at AApplication+0x44 (game/AEntityHash.h)
