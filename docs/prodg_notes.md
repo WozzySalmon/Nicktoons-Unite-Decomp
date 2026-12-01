@@ -12090,3 +12090,20 @@ Findings worth keeping:
     zeroed with `memset` before its four floats are stored; a `static
     TVector4` with a constructor gives the same stores without the
     `memset`, so it is a near miss.
+- `game/AWeaponBubbleWand.cpp` (was `game/Unk7F18CDDC.cpp`) has real source
+  for `AWeaponBubbleWand`, Bob's bubble wand, but stays NonMatching: 11 of
+  its 14 functions verify, the constructor and destructor included. The
+  destructor deletes the bubble-bomb manager singleton (`TUnk7F1277E8`)
+  that the constructor creates.
+  - The word at 0x1C is the bomb being charged (`APropBomb *m_pUnk1C`);
+    ABob now reads it as that pointer.
+  - Slot 13 (`Unk7F18D078`, the throw) is an empty body with the
+    original's size: it stores the holder into `APropBomb`'s word at 0x25C
+    (main has it as an integer) and passes the charge state to the bomb's
+    slot 92 (main declares it without an argument). A swarm draft is kept
+    outside the repo.
+  - `Unk7F18D47C` calls `AModelInstance::Unk7F05BBDC` without setting r4,
+    although the shared declaration takes a matrix; `Unk7F18BA0C` and
+    `Unk7F18D4F8` differ in register use only.
+  - `TUnk8019599C`'s record at `m_pUnk08` has the bubble speed at 0x50
+    and a float at 0x54 whose address the ray cast receives.

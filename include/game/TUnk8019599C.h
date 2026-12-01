@@ -124,7 +124,8 @@ public:
     TFLOAT m_fUnk44;       // 0x44: the scale APropEndLevel uses when the flag is set
     TUINT8 m_aUnk48[0x4];  // 0x48..0x4B
     TFLOAT m_fUnk4C;       // 0x4C: the bomb's pickup timer
-    TUINT8 m_aUnk50[0x8];  // 0x50..0x57
+    TFLOAT m_fUnk50;       // 0x50: AWeaponBubbleWand's bubble speed
+    TFLOAT m_fUnk54;       // 0x54: AWeaponBubbleWand reads it
     TFLOAT m_fUnk58;       // 0x58: the bomb's search radius
     TFLOAT m_fUnk5C;       // 0x5C: its radius when thrown
     TFLOAT m_fUnk60;       // 0x60: the plankton search radius

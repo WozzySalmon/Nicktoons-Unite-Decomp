@@ -2,20 +2,54 @@
 #define GAME_AWEAPONBUBBLEWAND_H
 
 #include "game/AWeapon.h"
+#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/ANTCharEntity.h"
+#include "game/AWeaponWaterSprayImpl.h"
+#include "game/AAnimationBreakpointParticles.h"
+#include "game/TUnk801958E8.h"
+#include "game/TUnk7F1277E8.h"
+#include "game/APropBomb.h"
+#include "game/TUnk8019599C.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TVector4.h"
 
-// The wand Bob throws bubbles with (0x20 bytes). Its unit is still the
-// original's code (game/Unk7F18CDDC.cpp); only the slot ABob calls is
-// declared, after AWeapon's twelve slots.
+// The Bubbles' wand (0x20 bytes). It keeps the model in AWeapon's m_pUnk04,
+// a "nozzle" attachment at 0x10, an effect object at 0x18 and the entity that
+// owns the effect at 0x1C. Its TClass registers TObject as the parent, but
+// the C++ base and the vtable are AWeapon's.
 class AWeaponBubbleWand : public AWeapon {
-public:
-    AWeaponBubbleWand() __asm__("fn_7F18CE4C");
-    virtual void Unk7F18D078(TINT) __asm__("fn_7F18D078"); // slot 13: ABob passes 0
-    void Unk7F18D39C() __asm__("fn_7F18D39C"); // ABob calls it when the charge is cancelled
+    TDECLARE_CLASS();
 
-    TUINT8 m_aUnk10[0x4]; // 0x10..0x13
-    TINT m_iUnk14;        // 0x14: ABob sets it to 1 when it charges the wand
-    TUINT8 m_aUnk18[0x4]; // 0x18..0x1B
-    TINT m_iUnk1C;        // 0x1C: the bubble being charged (ABob copies it to 0x320)
+public:
+    AWeaponBubbleWand();
+
+    virtual ~AWeaponBubbleWand()
+    {
+        AModelInstance *pModel = m_pUnk04;
+        if (pModel) {
+            m_pUnk04 = TNULL;
+            lbl_801958A0->Unk7F05F410(pModel);
+        }
+        TUnk7F1277E8 *pUnk = TUnk7F1277E8::ms_pSingleton;
+        if (pUnk)
+            delete pUnk;
+    }
+
+    // AWeapon's slots 3, 4 and 10; slot 3 is written inline, after the
+    // static initialiser, as in the original.
+    virtual TINT Unk7F18BA04() { return 4; }
+    virtual void Unk7F18BA0C(TFLOAT a_fDeltaTime);
+    virtual void Unk7F18B490(TBOOL a_bUnk);
+    virtual void Unk7F18D078(TINT a_iUnk); // slot 13: ABob passes 0
+
+    void Unk7F18D39C();
+    void Unk7F18D47C();
+    TBOOL Unk7F18D4F8(TVector4 &a_rVec);
+
+    TINT m_iUnk10;    // 0x10: the "nozzle" bone index returned by Unk7F05C16C
+    TINT m_iUnk14;    // 0x14: the effect's state
+    AParticleSystemGeneric *m_pUnk18; // 0x18: an effect object
+    APropBomb *m_pUnk1C; // 0x1C: the bomb entity holding the effect
 };
 
 #endif

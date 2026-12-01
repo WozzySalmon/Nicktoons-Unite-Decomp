@@ -2264,10 +2264,12 @@ game/AWeaponAirBlaster.cpp:
 	.rodata     start:0x8008CA78 end:0x8008CC50
 	.bss        start:0x8012BB70 end:0x8012BBA0
 
-game/Unk7F18CDDC.cpp:
+game/AWeaponBubbleWand.cpp:
 	.vmtext     start:0x7F18CDDC end:0x7F18D698
 	.ctors      start:0x7F314E48 end:0x7F314E4C
 	.dtors      start:0x7F315728 end:0x7F31572C
+	.rodata     start:0x8008CC50 end:0x8008CD78
+	.bss        start:0x8012BBA0 end:0x8012BBD0
 
 game/Unk7F18D698.cpp:
 	.vmtext     start:0x7F18D698 end:0x7F18ED84

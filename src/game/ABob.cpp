@@ -430,7 +430,7 @@ void ABob::Unk7F0A3240()
     case 1: {
         m_pAnimD0->Unk7F020DF4(s_strWandCharging.m_oString);
         m_pAnimD0->Unk7F020DF4(s_strWandCharged.m_oString);
-        TBOOL bCharged = ((AWeaponBubbleWand *)m_pUnk548)->m_iUnk1C != 0;
+        TBOOL bCharged = ((AWeaponBubbleWand *)m_pUnk548)->m_pUnk1C != TNULL;
         if (bCharged) {
             ((AWeaponBubbleWand *)m_pUnk548)->Unk7F18D39C();
             m_pUnk320 = TNULL;
@@ -543,10 +543,10 @@ void ABob::Unk7F08CED4()
     if (iWeapon == 1) {
         ((AWeaponBubbleWand *)m_pUnk548)->m_iUnk14 = iWeapon;
         ((AWeaponBubbleWand *)m_pUnk548)->Unk7F18D078(0);
-        TBOOL bCharged = ((AWeaponBubbleWand *)m_pUnk548)->m_iUnk1C != 0;
+        TBOOL bCharged = ((AWeaponBubbleWand *)m_pUnk548)->m_pUnk1C != TNULL;
         if (bCharged == TTRUE) {
             m_pAnimD0->PlayAnimation(s_strWandCharged.m_oString);
-            m_pUnk320 = (APropBomb *)((AWeaponBubbleWand *)m_pUnk548)->m_iUnk1C;
+            m_pUnk320 = ((AWeaponBubbleWand *)m_pUnk548)->m_pUnk1C;
             m_vUnk330 = *Unk7F084640();
             m_iUnk344 = iWeapon;
             Unk7F09F0B0(1);
