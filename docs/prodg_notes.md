@@ -11055,3 +11055,14 @@ Older notes above use names that are gone; read them as:
   and `lbl_800883E8` belong to the earlier one (now in
   `game/Unk7F1617F0.cpp`). The original destructor `fn_7F168968` stores that
   file's vtables (`lbl_800887E8`, `lbl_800887C8`, `lbl_80088810`).
+- `game/APropStamper.cpp` (was `game/Unk7F138780.cpp`) is real source,
+  NonMatching (22 of 34 functions match). APropStamper (0x240 bytes, align
+  0x10, runtime, parent `AWorldPropAnimated`, vtable 0x80078EF8) is the
+  stamping prop with constant and triggered modes.
+- `fn_7F139BF8`/`fn_7F139C04` are members of `TUnk7F0628F4::Stack` (the
+  count and the element at an index). The unit also holds its own copies of
+  the `T2DynamicVector<ANTWorldEntity *>` functions (`fn_7F139A3C`,
+  `fn_7F139C14`, `fn_7F139C28`, `fn_7F139D1C`, `fn_7F139C3C`): another unit
+  owns the mangled names, so `TUnk7F17BA28Vector.h` binds them by address.
+- Still differing: the constructor and slot 11 (`Unk7F082B5C`) in register
+  choice; `Unk7F139444` keeps a larger stack frame (592 vs 472 bytes).

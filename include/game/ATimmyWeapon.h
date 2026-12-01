@@ -52,6 +52,8 @@ public:
     TBOOL Unk7F02338C(const PProperties *a_pProperties, TSkeleton *a_pSkeleton) __asm__("fn_7F02338C");
     // Adds the breakpoint to this named animation.
     void Unk7F0235F4(AAnimationBreakpoint *a_pBreakpoint, TString8 *a_pName) __asm__("fn_7F0235F4");
+    TFLOAT Unk7F024674() __asm__("fn_7F024674");
+    TFLOAT Unk7F02470C() __asm__("fn_7F02470C");
 
     TPString8 m_oName;               // 0x0
     TPString8 m_oExportedName;       // 0x4

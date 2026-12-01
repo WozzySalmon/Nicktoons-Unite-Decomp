@@ -1460,10 +1460,13 @@ game/APropSprinkler.cpp:
 	.rodata     start:0x80078780 end:0x80078AF0
 	.bss        start:0x8012A54C end:0x8012A57C
 
-game/Unk7F138780.cpp:
+game/APropStamper.cpp:
 	.vmtext     start:0x7F138780 end:0x7F139F50
 	.ctors      start:0x7F314C8C end:0x7F314C90
 	.dtors      start:0x7F315570 end:0x7F315574
+	.rodata     start:0x80078AF0 end:0x80078F60
+	.bss        start:0x8012A57C end:0x8012A5AC
+	.sdata      start:0x80195BB0 end:0x80195BB8
 
 game/APropTransporter.cpp:
 	.vmtext     start:0x7F139F50 end:0x7F13A40C
