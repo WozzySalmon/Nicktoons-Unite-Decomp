@@ -192,6 +192,33 @@ public:
     TUnk7F2034D0 *m_pCaption; // 0x28
 };
 
+class TUnk7F2107E0;
+
+// An on/off option screen (0x30 bytes, game/Unk7F00DD40.cpp): texts 0x104
+// (0x106 and 0x105 for its two values) and 0x167 (leave). The value is
+// lbl_80195920, which the playable characters read to pick their model.
+class TUnk7F00DD40 : public TUnk7F00B270 {
+public:
+    TUnk7F00DD40(AFrontEndMainMenuState *a_pState);
+    virtual ~TUnk7F00DD40();
+    virtual void Unk01();
+    // Shows the stored value.
+    void Unk7F00DFCC();
+    virtual void Unk02();
+    virtual void Unk06(TFLOAT a_fDeltaTime);
+    // Stores the toggle's value.
+    void Unk7F00E10C();
+    virtual void Unk08();
+    virtual void Unk07();
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+
+    TUnk7F2107E0 *m_pToggle;   // 0x18
+    Entry m_aEntries[1];       // 0x1C: the toggle's callback data
+    TUnk7F00DD40 *m_pSelf;     // 0x24: the leave entry's callback data
+    TINT m_iUnk28;             // 0x28
+    TINT m_iOldValue;          // 0x2C: the toggle's value when the screen opened
+};
+
 // The other screens, until their files are written: the constructor and
 // the overrides, named after the original functions (from their vtables),
 // so the classes can be created.
@@ -206,19 +233,6 @@ public:
     virtual void Unk08() __asm__("fn_7F00A490");
 
     TUINT8 m_aUnk18[0x60 - 0x18];
-};
-
-class TUnk7F00DD40 : public TUnk7F00B270 {
-public:
-    TUnk7F00DD40(AFrontEndMainMenuState *a_pState) __asm__("fn_7F00DD40");
-    virtual void Unk01() __asm__("fn_7F00DD90");
-    virtual void Unk02() __asm__("fn_7F00E030");
-    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F00E12C");
-    virtual void Unk06(TFLOAT a_fDeltaTime) __asm__("fn_7F00E034");
-    virtual void Unk07() __asm__("fn_7F00E128");
-    virtual void Unk08() __asm__("fn_7F00E124");
-
-    TUINT8 m_aUnk18[0x30 - 0x18];
 };
 
 class TUnk7F00F128 : public TUnk7F00B270 {

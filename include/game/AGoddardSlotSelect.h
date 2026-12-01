@@ -71,6 +71,49 @@ struct TUnk7F2103A4 {
     TUINT8 m_aUnk04[0x3C];
 };
 
+// What fn_7F20F818 builds a menu's on/off entry from (0x30 bytes). The
+// empty texts are a 4-byte L"" in the original's .rodata (GCC's wchar_t),
+// first in the string pool of the unit that builds one.
+struct TUnk7F20F818 {
+    TUnk7F20F818()
+    {
+        m_pFont = TNULL;
+        m_pMaterial = TNULL;
+        m_wszTitle = (const TWCHAR *)L"";
+        m_wszOn = (const TWCHAR *)L"";
+        m_wszOff = (const TWCHAR *)L"";
+        m_fUnk18 = 1.0f;
+        m_fUnk1C = 1.25f;
+        m_fUnk20 = 0.0f;
+        m_fUnk24 = 0.0f;
+        m_fUnk28 = 0.0f;
+        m_iUnk2C = 0;
+    }
+
+    TUnk801956C0 *m_pFont;     // 0x0
+    TUnk7F2AECAC *m_pMaterial; // 0x4
+    TUINT32 m_uiColour;        // 0x8
+    const TWCHAR *m_wszTitle;  // 0xC
+    const TWCHAR *m_wszOn;     // 0x10
+    const TWCHAR *m_wszOff;    // 0x14
+    TFLOAT m_fUnk18;           // 0x18
+    TFLOAT m_fUnk1C;           // 0x1C
+    TFLOAT m_fUnk20;           // 0x20
+    TFLOAT m_fUnk24;           // 0x24
+    TFLOAT m_fUnk28;           // 0x28
+    TINT m_iUnk2C;             // 0x2C
+};
+
+// A menu's on/off entry (0x84 bytes, constructor fn_7F2107E0).
+class TUnk7F2107E0 {
+public:
+    // Sets the value (0 or 1).
+    void Unk7F21130C(TINT a_iValue, TINT a_iUnk) __asm__("fn_7F21130C");
+
+    TUINT8 m_aUnk00[0x7C];
+    TINT m_iValue; // 0x7C
+};
+
 class TUnk7F20EFA4 : public TUnk7F210220 {
 public:
     TUnk7F20EFA4(TINT a_iUnk0, TUnkGUIElement *a_pElement, TINT a_iUnk2, TINT a_iUnk3,
@@ -82,6 +125,8 @@ public:
     virtual TBOOL Unk2() __asm__("fn_7F210048");
 
     void Unk7F20F5D0(TFLOAT a_f0, TFLOAT a_f1) __asm__("fn_7F20F5D0");
+    // Adds an on/off entry; choosing it calls a_pCallback(a_pData).
+    TUnk7F2107E0 *Unk7F20F818(const TUnk7F20F818 &a_rEntry, void (*a_pCallback)(void *), void *a_pData) __asm__("fn_7F20F818");
     // Adds an entry (a text box, TUnk7F214FF0) showing a_wszText; choosing
     // it calls a_pCallback(a_pData). a_iFont 0: the menu's own.
     TUnk7F038B90 *Unk7F20F5DC(const TWCHAR *a_wszText, void (*a_pCallback)(void *), void *a_pData,

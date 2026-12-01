@@ -1,5 +1,6 @@
 // Unit 0x7F00E174-0x7F00E458: TUnk7F00E174, the main menu's concept-art
-// gallery (include/game/TUnk7F00B270.h).
+// gallery (include/game/TUnk7F00B270.h). Its .rodata has no "[ERROR]"
+// string after "bad_alloc", so it doesn't include toshi/TRenderName.h.
 #include <new>
 #include "game/TUnk7F00B270.h"
 #include "game/AFrontEndMainMenuState.h"
@@ -9,7 +10,6 @@
 #include "game/TUnk801956D8.h"
 #include "game/TUnk8019565C.h"
 #include "game/TUnk80195710.h"
-#include "toshi/TRenderName.h"
 
 TUnk7F00E174::TUnk7F00E174(AFrontEndMainMenuState *a_pState)
     : TUnk7F00E458(a_pState, 0x107, 50, "bkg_Concept")

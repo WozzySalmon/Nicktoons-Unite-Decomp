@@ -22,7 +22,8 @@ public:
     TUnk8019565C00 *m_pUnk28; // 0x28
     class TUnk8019565C2C *m_pUnk2C; // 0x2C: the front-end menu colours
     class TUnk8019565C30 *m_pUnk30; // 0x30: another block of huddata data
-    TUINT8 m_aUnk34[0x8];
+    class TUnk8019565C34 *m_pUnk34; // 0x34: the option toggles' look
+    TUINT8 m_aUnk38[0x4];
     class TUnk8019565C3C *m_pUnk3C; // 0x3C: colour arrays read by the save-slot state
     TUINT8 m_aUnk40[0x9C]; // 0x40..0xDB
     TFLOAT m_fUnkDC;   // 0xDC
@@ -46,6 +47,18 @@ public:
 
 // The huddata block at TUnk8019565C+0x2C: the front-end menus' colours
 // (TUnk7F00B270::Unk01), red, green and blue from 0 to 1.
+// The huddata block at TUnk8019565C+0x34 (the main menu's toggle screen
+// reads it).
+class TUnk8019565C34 {
+public:
+    TFLOAT m_afColour[3]; // 0x0
+    TUINT8 m_aUnkC[0x40 - 0xC];
+    TFLOAT m_fUnk40;      // 0x40
+    TFLOAT m_fUnk44;      // 0x44
+    TFLOAT m_fUnk48;      // 0x48
+    TFLOAT m_fUnk4C;      // 0x4C
+};
+
 class TUnk8019565C2C {
 public:
     TUINT8 m_aUnk00[0x1C];
