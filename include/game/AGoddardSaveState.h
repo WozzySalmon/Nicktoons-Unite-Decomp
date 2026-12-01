@@ -121,6 +121,22 @@ public:
     TUnk7F240314 *m_pMemoryB0;// 0xB0
 };
 
+class TUnk7F00D59C;
+
+// The object the main menu's save/load screen (TUnk7F00D59C) opens for
+// its save entry (0xB4 bytes, game/Unk7F00F598.cpp): when the base is
+// done, the screen goes to the step for its result, or (result 1) to the
+// save screen TUnk7F00F7F0.
+class TUnk7F00F598 : public TUnk7F240BBCGoddard {
+public:
+    TUnk7F00F598(TUnk7F00D59C *a_pScreen, TUnk7F240314 *a_pMemory);
+    virtual void Unk17();
+    virtual ~TUnk7F00F598();
+
+    TUnk7F00D59C *m_pScreen;   // 0xAC
+    TUnk7F240314 *m_pMemory;   // 0xB0
+};
+
 // The state that saves and loads a Goddard game (0x6C bytes). Its own
 // functions keep their addresses' names. The code is in
 // src/game/AGoddardSaveState.cpp.

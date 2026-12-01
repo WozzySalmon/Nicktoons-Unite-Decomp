@@ -12223,3 +12223,8 @@ Findings worth keeping:
     - The music loop passes 1.0f (`lbl_80045704`); the -1.0f after it in `.rodata` belongs to a stripped function (`AGameLoader_StrippedConstant`).
     - The unit needs its `.bss` range (`ms_oClass`, 0x800E8844-0x800E8874) as well as `.rodata`; without it the TClass is placed twice and every later `.bss` address moves by 0x30.
     - Shared: `TUnk80195C40::Unk7F1967B8` takes the save data (`const TUnk7F2402AC *`: its state bytes at 8, its timers at 0x18), not two arrays; `TUnk80195958Inner`'s word at 8 is the level (`m_uiUnk08`); `TUnk7F2B38EC::Unk7F2B3964` is static (called without an object); the GUI system (`TUnk801956D8`, both copies) gets `Shutdown` (`fn_7F0366D4`) and its `AGUITextureFactory` at 0x38.
+  - `game/Unk7F00D43C.cpp`, the save/load screen (`TUnk7F00D59C`, 0x2C bytes) and the object its load entry opens (`TUnk7F00D43C`, a `TUnk7F240BBCGoddard`, 0xB4 bytes): all 16 functions VERIFIED, linked (Matching), `.rodata` 0x80044B18-0x80044D18. The load object's destructor is inline (`virtual ~TUnk7F00D43C() {}`, written after the screen's code); its constructor and `Unk17` are out of line before the screen.
+    - `Unk06`'s switch names the waiting steps 3, 5 and 10 as empty cases: without `case 10`, GCC splits the compare tree for 6-9 at 7 instead of 8.
+    - The constructor's stores come out in the original order with `m_pMemory = TNULL;` first, then the two answers.
+    - In `TUnk7F00D43C::Unk17`, `new TUnk7F00AFB8(...)` goes into a local before `m_pScreen->SwitchTo(...)`; written inline, GCC keeps `m_pScreen` in a saved register instead of loading it again.
+    - `TUnk7F00F598`'s class moved from its source file to `AGoddardSaveState.h` so this screen can create one.

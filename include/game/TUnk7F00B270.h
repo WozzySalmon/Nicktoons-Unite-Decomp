@@ -341,22 +341,34 @@ public:
     TUINT8 m_aUnk18[0x58 - 0x18];
 };
 
-// The other screens, until their files are written: the constructor and
-// the overrides, named after the original functions (from their vtables),
-// so the classes can be created.
+// The save/load screen (0x2C bytes, game/Unk7F00D43C.cpp): two entries,
+// save (text 0xF6) and load (0x11C), under the title 0xF5. Each makes new
+// save data (m_pMemory) and opens a save/load object on it, which calls
+// Unk10 with the next step when it is done. With a_bCheck, the save
+// entry's step (2) starts at once.
 class TUnk7F00D59C : public TUnk7F00B270 {
 public:
-    TUnk7F00D59C(AFrontEndMainMenuState *a_pState, TINT a_iUnk) __asm__("fn_7F00D59C");
-    void Unk7F00DC4C() __asm__("fn_7F00DC4C");
-    virtual void Unk01() __asm__("fn_7F00D610");
-    virtual void Unk02() __asm__("fn_7F00D750");
-    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F00D754");
-    virtual void Unk06(TFLOAT a_fDeltaTime) __asm__("fn_7F00D93C");
-    virtual void Unk07() __asm__("fn_7F00DC90");
-    virtual void Unk08() __asm__("fn_7F00DCC0");
-    virtual void Unk10(TINT a_iUnk) __asm__("fn_7F00D860");
+    TUnk7F00D59C(AFrontEndMainMenuState *a_pState, TBOOL a_bCheck);
+    virtual void Unk01();
+    virtual ~TUnk7F00D59C();
+    virtual void Unk02();
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+    // Makes slot 0 of m_pMemory the game's save data.
+    void Unk7F00D78C();
+    // 9: asks (text 0x3CC) into m_iAnswer; 10: deletes m_pMemory and
+    // starts a new game. Other steps are only stored.
+    virtual void Unk10(TINT a_iStep);
+    virtual void Unk06(TFLOAT a_fDeltaTime);
+    // Deletes m_pMemory.
+    void Unk7F00DC4C();
+    virtual void Unk07();
+    virtual void Unk08();
 
-    TUINT8 m_aUnk18[0x2C - 0x18];
+    TINT m_iUnk18;              // 0x18
+    TUnk7F00D59C *m_pSelf;      // 0x1C: the entries' callbacks get its address
+    TUnk7F240314 *m_pMemory;    // 0x20
+    TINT m_iSaveAnswer;         // 0x24: TUnk7F00F70C's result
+    TINT m_iAnswer;             // 0x28: the question's answer
 };
 
 #endif

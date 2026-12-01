@@ -4,18 +4,6 @@
 #include "game/TUnk7F00B270.h"
 #include "game/AGoddardSaveState.h"
 
-// The object (0xB4 bytes): when the base is done, the screen goes to the
-// step for its result, or (result 1) to TUnk7F00F7F0.
-class TUnk7F00F598 : public TUnk7F240BBCGoddard {
-public:
-    TUnk7F00F598(TUnk7F00D59C *a_pScreen, TUnk7F240314 *a_pMemory);
-    virtual void Unk17();
-    virtual ~TUnk7F00F598();
-
-    TUnk7F00D59C *m_pScreen;   // 0xAC
-    TUnk7F240314 *m_pMemory;   // 0xB0
-};
-
 TUnk7F00F598::TUnk7F00F598(TUnk7F00D59C *a_pScreen, TUnk7F240314 *a_pMemory)
     : TUnk7F240BBCGoddard(a_pMemory, 1)
 {

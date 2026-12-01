@@ -1,0 +1,247 @@
+// Unit 0x7F00D43C-0x7F00DD40: TUnk7F00D59C, the main menu's save/load
+// screen (include/game/TUnk7F00B270.h), and the load object it opens.
+#include <new>
+#include "toshi/TRenderName.h"
+#include "toshi/TUtil.h"
+#include "game/TUnk7F00B270.h"
+#include "game/TUnk7F00BD3C.h"
+#include "game/AApplication.h"
+#include "game/AFrontEndMainMenuState.h"
+#include "game/AGoddardSaveState.h"
+#include "game/AGoddardSlotSelect.h"
+#include "game/ASoundManager.h"
+#include "game/TUnk80195D0C.h"
+#include "game/TUnk80195D1C.h"
+#include "game/TUnk80196100.h"
+
+// The object the load entry opens (0xB4 bytes). When the base is done:
+// with result 1, the load screen if a slot holds a game (else the screen
+// says so, step 8); otherwise the screen goes back to its menu.
+class TUnk7F00D43C : public TUnk7F240BBCGoddard {
+public:
+    TUnk7F00D43C(TUnk7F00D59C *a_pScreen, TUnk7F240314 *a_pMemory);
+    virtual ~TUnk7F00D43C() {}
+    virtual void Unk17();
+
+    TUnk7F00D59C *m_pScreen;   // 0xAC
+    TUnk7F240314 *m_pMemory;   // 0xB0
+};
+
+TUnk7F00D43C::TUnk7F00D43C(TUnk7F00D59C *a_pScreen, TUnk7F240314 *a_pMemory)
+    : TUnk7F240BBCGoddard(a_pMemory, 1)
+{
+    m_pScreen = a_pScreen;
+    m_pMemory = a_pMemory;
+}
+
+void TUnk7F00D43C::Unk17()
+{
+    TUnk7F240BBCGoddard::Unk17();
+
+    if (m_aUnk[0x74 / 4 - 1] == 1) {
+        TBOOL bFound = TFALSE;
+        for (TINT i = 0; i <= 2; i++) {
+            if (m_pMemory->m_pUnkC->GetSlot(i)->m_iState) {
+                bFound = TTRUE;
+                break;
+            }
+        }
+
+        if (bFound) {
+            TUnk7F00AFB8 *pNext = new TUnk7F00AFB8(m_pScreen->m_pState, m_pMemory);
+            m_pScreen->SwitchTo(pNext);
+        } else {
+            m_pScreen->Unk7F00DC4C();
+            m_pScreen->Unk10(8);
+        }
+    } else {
+        m_pScreen->Unk7F00DC4C();
+        m_pScreen->Unk10(0);
+    }
+}
+
+TUnk7F00D59C::TUnk7F00D59C(AFrontEndMainMenuState *a_pState, TBOOL a_bCheck)
+    : TUnk7F00B270(a_pState, 2)
+{
+    m_pMemory = TNULL;
+    m_iSaveAnswer = 0;
+    m_iAnswer = 1;
+    m_iUnk08 = a_bCheck ? 2 : 0;
+    m_pSelf = this;
+}
+
+void Unk7F00DCF0(void *a_pData);
+void Unk7F00DD00(void *a_pData);
+
+void TUnk7F00D59C::Unk01()
+{
+    ASoundManager::ms_pSingleton->Unk7F03DCB8(TFALSE);
+
+    m_pMenu->Unk7F20F5DC(TUnk80196100::ms_pSingleton->GetString(0xF6), Unk7F00DCF0, &m_pSelf, 0, -1.0f, -1.0f)
+        ->SetEnabled(TTRUE);
+    m_pMenu->Unk7F20F5DC(TUnk80196100::ms_pSingleton->GetString(0x11C), Unk7F00DD00, &m_pSelf, 0, -1.0f, -1.0f);
+    m_pMenu->Unk7F2102EC(TUnk80196100::ms_pSingleton->GetString(0xF5));
+    m_pMenu->Unk7F20F970(-1, 0.0f, 0.0f, -1.0f, 50.0f);
+
+    m_iUnk10 = 3;
+    TUnk7F00B270::Unk01();
+}
+
+TUnk7F00D59C::~TUnk7F00D59C()
+{
+}
+
+void TUnk7F00D59C::Unk02()
+{
+}
+
+TBOOL TUnk7F00D59C::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+{
+    return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
+}
+
+void TUnk7F00D59C::Unk7F00D78C()
+{
+    TINT iSlot = 0;
+
+    m_pMemory->m_pUnkC->GetSlot(iSlot)->m_oData.Init();
+    m_pMemory->m_pUnkC->GetSlot(iSlot)->m_iState = 1;
+
+    // Take the slots, but keep the options.
+    TUnk7F240314_C0 oOptions = g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0;
+    g_oTheApp.m_pUnk68->Unk7F2405BC(m_pMemory);
+    g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0 = oOptions;
+
+    TUtil::MemCopy(g_oTheApp.m_pUnk6C, &m_pMemory->m_pUnkC->GetSlot(iSlot)->m_oData, sizeof(TUnk7F2402AC));
+    TUnk80195D1C::ms_pSingleton->Unk7F1C796C();
+    TUnk80195D0C::ms_pSingleton->Unk7F1C5508();
+    g_oTheApp.m_unk70 = iSlot;
+}
+
+void TUnk7F00D59C::Unk10(TINT a_iStep)
+{
+    switch (a_iStep) {
+    case 9: {
+        TUnk7F00BD3C *pQuestion = new TUnk7F00BD3C(0x3CC, &m_iAnswer, 2, 1);
+        m_pState->m_iUnk74 = 0;
+        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pQuestion);
+        break;
+    }
+    case 10: {
+        Unk7F00DC4C();
+        g_oTheApp.m_unk70 = 0;
+        g_oTheApp.m_pUnk6C->Init();
+        TUnk7F240314_C *pData = g_oTheApp.m_pUnk68->m_pUnkC;
+        pData->GetSlot(0)->m_oData.Init();
+        pData->GetSlot(0)->m_iState = 1;
+        m_pState->Unk7F0076A0(0xE);
+        SwitchTo(TNULL);
+        return;
+    }
+    }
+    m_iUnk08 = a_iStep;
+}
+
+void TUnk7F00D59C::Unk06(TFLOAT a_fDeltaTime)
+{
+    if (m_pMenu->Unk7F20FE48(a_fDeltaTime) == 2)
+        m_iUnk08 = 1;
+
+    switch (m_iUnk08) {
+    case 8: {
+        TUnk7F00BD3C *pMessage = new TUnk7F00BD3C(0x3CB, TNULL, 1, 0);
+        m_pState->m_iUnk74 = 0;
+        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pMessage);
+        m_iUnk08 = 0;
+        break;
+    }
+    case 1:
+        SwitchTo(new TUnk7F00B874(m_pState));
+        break;
+    case 9:
+        if (m_iAnswer == 0)
+            m_iUnk08 = 6;
+        else
+            Unk10(10);
+        break;
+    case 6: {
+        Unk7F00D78C();
+        if (m_pMemory)
+            delete m_pMemory;
+        m_pMemory = TNULL;
+        TUnk7F00F70C *pSave = new TUnk7F00F70C(&m_iSaveAnswer, g_oTheApp.m_pUnk68);
+        pSave->Unk34();
+        m_pState->m_iUnk74 = 0;
+        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pSave);
+        m_iUnk08 = 7;
+        break;
+    }
+    case 7:
+        switch (m_iSaveAnswer) {
+        case 0:
+            m_iUnk08 = 0;
+            break;
+        case 2:
+            m_iUnk08 = 2;
+            break;
+        default:
+            m_pState->Unk7F0076A0(0xE);
+            SwitchTo(TNULL);
+            break;
+        }
+        break;
+    case 2: {
+        m_pMemory = new TUnk7F240314(0x2000, 0x20, 0x2040, 0);
+        TUnk7F00F598 *pSaveLoad = new TUnk7F00F598(this, m_pMemory);
+        pSaveLoad->Unk32();
+        m_pState->m_iUnk74 = 0;
+        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pSaveLoad);
+        m_iUnk08 = 3;
+        break;
+    }
+    case 4: {
+        m_pMemory = new TUnk7F240314(0x2000, 0x20, 0x2040, 0);
+        TUnk7F00D43C *pLoad = new TUnk7F00D43C(this, m_pMemory);
+        pLoad->Unk31();
+        m_pState->m_iUnk74 = 0;
+        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pLoad);
+        m_iUnk08 = 5;
+        break;
+    }
+    case 3:
+    case 5:
+    case 10:
+        // Waiting for the save/load object (10: Unk10 has already left).
+        break;
+    }
+}
+
+void TUnk7F00D59C::Unk7F00DC4C()
+{
+    if (m_pMemory)
+        delete m_pMemory;
+    m_pMemory = TNULL;
+}
+
+void TUnk7F00D59C::Unk07()
+{
+    if (m_pMenu)
+        m_pMenu->Unk7F210220(TTRUE);
+}
+
+void TUnk7F00D59C::Unk08()
+{
+    if (m_pMenu)
+        m_pMenu->Unk7F210220(TFALSE);
+}
+
+// The two entries' callbacks: a_pData is the screen's m_pSelf.
+void Unk7F00DCF0(void *a_pData)
+{
+    (*static_cast<TUnk7F00D59C **>(a_pData))->m_iUnk08 = 2;
+}
+
+void Unk7F00DD00(void *a_pData)
+{
+    (*static_cast<TUnk7F00D59C **>(a_pData))->m_iUnk08 = 4;
+}
