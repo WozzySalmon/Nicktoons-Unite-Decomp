@@ -781,6 +781,7 @@ config.libs = [
             Object(NonMatching, "game/AFloatHudElement.cpp"),
             Object(NonMatching, "game/AMultiViewportManager.cpp"),
             Object(NonMatching, "game/APlankton.cpp"),
+            Object(NonMatching, "game/ASSeqController.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

@@ -5,7 +5,7 @@
 #include "game/ATimmyWeapon.h"
 #include "game/AWeaponGhostFist.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk7F23AC6C.h"
+#include "game/ASSeq.h"
 #include "game/TUnk80195960.h"
 #include "game/AAnimatableObject.h"
 #include "game/AAIPathFinder.h"
@@ -73,7 +73,6 @@ TDEFINE_CLASS(APlankton, AEnemyBoss, 0x10000, 16);
 extern TUnk80195AE0 *lbl_80195AE0 __asm__("lbl_80195AE0");
 extern TUnk7F0115C4 *lbl_80195650 __asm__("lbl_80195650");
 extern const TFLOAT lbl_801984CC __asm__("lbl_801984CC");
-extern ASSeqController *lbl_80195F00 __asm__("lbl_80195F00");
 extern TPString8 lbl_80196FE0 __asm__("lbl_80196FE0");
 extern TPString8 lbl_80196FE4 __asm__("lbl_80196FE4");
 extern TPString8 lbl_8019707C __asm__("lbl_8019707C");
@@ -131,7 +130,7 @@ TINT APlankton::Unk7F1072A0()
         m_vUnk460 = m_v4D0;
         if (!(TVector4::DistanceSq(m_vTranslation, m_vUnk460) <= 0.25f)) {
             m_fUnk44C = TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkE8;
-            if (lbl_80195F00->Unk7F23AC40() == 0)
+            if (ASSeqController::ms_pSingleton->Unk7F23AC40() == 0)
                 Unk7F0C3BC8(0x264, TUnk80195718::ms_pSingleton->m_pUnk10->m_iUnk14);
             return 1;
         }

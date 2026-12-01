@@ -3237,10 +3237,13 @@ game/ASSeq.cpp:
 	.bss        start:0x8012DA54 end:0x8012DA84
 	.sdata      start:0x80195EF8 end:0x80195F00
 
-game/Unk7F23A0D8.cpp:
+game/ASSeqController.cpp:
 	.vmtext     start:0x7F23A0D8 end:0x7F23C9A4
 	.ctors      start:0x7F315098 end:0x7F31509C
 	.dtors      start:0x7F315944 end:0x7F315948
+	.rodata     start:0x800A7A80 end:0x800A7C40
+	.bss        start:0x8012DA84 end:0x8012DAD8
+	.sdata      start:0x80195F00 end:0x80195F08
 
 game/ASSeqFade.cpp:
 	.vmtext     start:0x7F23C9A4 end:0x7F23CECC

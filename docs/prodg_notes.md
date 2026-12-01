@@ -12142,3 +12142,11 @@ Findings worth keeping:
 - `fn_7F1090B8` matches with the source order 0x4F8, 0x4FC, 0x500.
 - `fn_7F1090DC` (stubbed) calls slot 42 of the alarm light (`m_pUnk4E0`, an ANTWorldEntity) with `(this as ANTCharEntity, 0)`; ANTWorldEntity.h declares slot 42 with no arguments.
 - `TUnk80195718` gets pointers at 0x8, 0xC and 0x10 (APlankton reads 0x10).
+- NonMatching, linked from the original bytes. 28 of 64 functions verify. The constructor, destructor and ten large functions are empty bodies with the original's size (the swarm's drafts were far off); the tree and vector template helpers they use are therefore not emitted.
+- The unit starts with the scripted-entity base class `TUnk7F23A0D8` (destructor and slots 2, 3, 9, 10, declared in `ANTWorldEntity.h`), then `ASSeqController` (0x6A0 bytes).
+- `ASSeqController` derives from `TObject` and `TSingleton<ASSeqController>`: the constructor stores the singleton right after `TObject`'s constructor, which is `TSingleton`'s inline constructor. The pointer at `0x80195F00` is the template's static member `_t10TSingleton1Z15ASSeqController.ms_pSingleton` (this unit's `.sdata`).
+- The old stand-ins for the same objects are gone: `TUnk80195F00` is a typedef of `ASSeqController`, and `TUnk7F23AC6C.h` (a stand-in for `ASSeq`) was deleted; its two users include `game/ASSeq.h`.
+- `fn_7F23B15C` matches with `Unk7F23AF1C(i, pFound ? pFound : pActor, 0)`; an `if` that overwrites `pFound` gives different registers.
+- `fn_7F23BF64` reads only its first argument (the old symbol name had two).
+- Slot 3 of `TUnk7F23A0D8` assigns its `const TCHAR *` argument to the string at 0x8. `AGoddardISD`'s destructor called it with no argument; the original calls the virtual destructor (`delete m_pModel4F0`), which now verifies.
+- `fn_7F23C100`, `fn_7F23C1FC`, `fn_7F23C290` and `fn_7F23C2C8` are `T2DynamicVector<ASSeq *>::Begin`, `T2DynamicVector<ANTWorldEntity *>::IsEmpty` and `T2RedBlackTree<TUnk7F23B224, TUnk7F23B224>::Begin`/`End`. They keep address names until the stubbed functions that instantiate them are written.

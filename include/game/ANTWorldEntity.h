@@ -31,8 +31,8 @@ public:
     virtual ~TUnk7F23A0D8(); // slot 1: fn_7F23A0D8
     // ANTEntityManager::Unk7F081798 calls this slot and passes the returned
     // pointer to TString8::CompareNoCase; fn_7F23A12C leaves that pointer in r3.
-    virtual TString8 *Unk7F23A12C() __asm__("fn_7F23A12C"); // slot 2
-    virtual void Unk7F23A134() __asm__("fn_7F23A134"); // slot 3
+    virtual TString8 *Unk7F23A12C(); // slot 2
+    virtual void Unk7F23A134(const TCHAR *a_szName); // slot 3
     virtual void Unk4() = 0;
     // The original passes a mode and a properties pointer to slot 5, and
     // three words to slot 6 (fn_7F082CF4, fn_7F082F30 read them).
@@ -42,8 +42,8 @@ public:
     // (fn_7F083184 tests r4, keeps r5 and f1; ASSeq's update calls it).
     virtual void Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk) = 0;
     virtual void Unk8() = 0;
-    virtual void Unk7F23A158() __asm__("fn_7F23A158"); // slot 9
-    virtual void Unk7F23A160() __asm__("fn_7F23A160"); // slot 10
+    virtual TINT Unk7F23A158(); // slot 9
+    virtual void Unk7F23A160(); // slot 10
 
     TINT m_iUnk00;        // 0x00: ASyndicateGrunt clears it on a prop's 0x38 entity
     TINT m_iUnk04;        // 0x04: the entity id (ANTEntityManager looks entities up by it; AActor stores its second argument here)

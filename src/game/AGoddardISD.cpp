@@ -136,7 +136,7 @@ AGoddardISD::~AGoddardISD()
 {
     Unk7F0E91A4(0);
     if (m_pModel4F0 != TNULL)
-        m_pModel4F0->Unk7F23A134();
+        delete m_pModel4F0;
     m_oUnk430.Unk7F1DCBC0(2);
 }
 

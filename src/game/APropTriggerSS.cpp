@@ -4,7 +4,7 @@
 #include "game/APropTriggerSS.h"
 #include "game/ASSeqController.h"
 #include "game/ASSeqState.h"
-#include "game/TUnk7F23AC6C.h"
+#include "game/ASSeq.h"
 #include "game/AApplication.h"
 #include "game/APlayerEntity.h"
 #include "game/TUnk7F069E78.h"
@@ -42,7 +42,7 @@ void APropTriggerSS::Unk7F154D98()
             if (ASSeqController::ms_pSingleton->Unk7F23AC6C(
                     ((const TString8 *)m_strSequence)->m_pBuffer) == TNULL
                 || ASSeqController::ms_pSingleton->Unk7F23AC6C(
-                    ((const TString8 *)m_strSequence)->m_pBuffer)->m_iUnk3C != 1) {
+                    ((const TString8 *)m_strSequence)->m_pBuffer)->m_bUnk3C != 1) {
                 TUnk7F0115C4::ms_pSingleton->Unk7F011918(
                     new ASSeqState(*(const TString8 *)m_strSequence, m_iUnk100));
             }

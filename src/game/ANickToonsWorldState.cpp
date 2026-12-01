@@ -67,7 +67,6 @@ void Unk7F1C7568(TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C7568");
 void Unk7F1CAAEC(void *a_pState, void *a_pEvent) __asm__("fn_7F1CAAEC");
 void Unk7F1C7134(TVector4 *a_pOut, TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C7134");
 void Unk7F218080(void *a_pUnk1, TUnk7F2AE5C0 *a_pUnk2) __asm__("fn_7F218080");
-void Unk7F23B15C(TUnk80195F00 *a_pUnk) __asm__("fn_7F23B15C");
 void Unk7F2AF2A4(const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("fn_7F2AF2A4");
 void Unk7F2AE610(TUnk7F2AE5C0 *a_pObject) __asm__("fn_7F2AE610");
 TUnk7F071634 *Unk7F06FB78(void *a_pWorld) __asm__("fn_7F06FB78");
@@ -187,7 +186,7 @@ void ANickToonsWorldState::OnInsertion()
     g_oTheApp.SetUnk74(1);
     TMalloc(0x560, TNULL, TNULL, -1);
     m_pUnk64 = Unk7F06FB78(m_pUnk58);
-    Unk7F23B15C(TUnk80195F00::ms_pSingleton);
+    TUnk80195F00::ms_pSingleton->Unk7F23B15C();
     Unk7F0710C4(m_pUnk64, TUnk80195D14::ms_pSingleton->m_apPlayers);
     Unk7F070F60(m_pUnk64, g_oTheApp.m_pUnk34->GetUnk4());
     Unk7F06EFF8();

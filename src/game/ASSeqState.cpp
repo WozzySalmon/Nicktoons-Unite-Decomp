@@ -190,7 +190,7 @@ void ASSeqState::OnInsertion()
     if (pEntity)
         pEntity->Unk7F08461C(TFALSE);
     if (!g_oTheApp.m_unkBC)
-        ((ASSeqFade *)TUnk80195F00::ms_pSingleton->m_pUnk5C)->Reset(TTRUE);
+        (TUnk80195F00::ms_pSingleton->m_pFade)->Reset(TTRUE);
     sName.Release(TNULL);
 }
 
@@ -272,7 +272,7 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
         TUnk80195710::ms_pSingleton->Unk7F03A324(1, 1.0f);
     }
     if (m_iUnkC0 == 1) {
-        ASSeqFade *pFade = (ASSeqFade *)TUnk80195F00::ms_pSingleton->m_pUnk5C;
+        ASSeqFade *pFade = TUnk80195F00::ms_pSingleton->m_pFade;
         TBOOL bSkip = TFALSE;
         if (!(pFade->m_fTime > pFade->m_fDuration))
             bSkip = !pFade->m_bFadingIn;
@@ -300,7 +300,7 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
 
     if (m_pUnkC4->m_bPlaying != 0) {
         TFLOAT fValue = 0.0f;
-        ASSeqFade *pFade = (ASSeqFade *)TUnk80195F00::ms_pSingleton->m_pUnk5C;
+        ASSeqFade *pFade = TUnk80195F00::ms_pSingleton->m_pFade;
         if (pFade->Unk7F23CDAC() && !Unk7(TNULL))
             fValue = m_fUnk3A8 + a_fDeltaTime;
         m_fUnk3A8 = fValue;
