@@ -11958,3 +11958,21 @@ Findings worth keeping:
     two of its functions, and the rat's `Unk7F1FF628`.
   - ACrocker calls the ten-rat manager through `TUnk7F1FE320::ms_pSingleton`
     instead of `fn_` labels.
+- `game/Unk7F04F9F8.cpp` has real source for `AFXShaderHAL` (an `AFXShader`,
+  0x80 bytes), `AFXMaterialHAL` (an `AFXMaterial`, 0x9C bytes) and
+  `AFXMeshHAL` (an `AFXMesh`, 0x28 bytes), but stays NonMatching: 39 of 45
+  functions verify. Its `.bss` holds a matrix (`s_aUnk800EF800`, set to
+  identity by the static initialiser) and two arrays of 0x500 `TUnk30`s.
+  - Not decompiled yet (empty bodies with the original's size):
+    `AFXShaderHAL::StartFlush` and `Render`, `AFXMaterialHAL::SetBlendMode`
+    and `PreRender`, `AFXMeshHAL::Render`. A swarm draft of them is kept
+    outside the repo; it called GX functions through function-pointer casts
+    and read floats from `TOrderTable`'s list pointers through unions.
+  - Near miss: `Unk7F050810` (38 vs 39 instructions: the original walks the
+    index bytes with `lbzu`).
+  - The material's and the mesh's destructors are implicit: the originals
+    have no vtable store, which an empty written destructor adds.
+  - `AFXMaterialHAL`'s five pairs at 0x58 are `TVector2`s: the constructor's
+    empty five-step loop is their (empty) constructor, and the loop that
+    follows clears them with `Set(0.0f, 0.0f)`.
+  - `include/dolphin/gx.h` gained `fn_8003A67C` and `fn_8003E58C`.

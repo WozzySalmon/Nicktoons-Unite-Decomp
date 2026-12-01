@@ -90,6 +90,8 @@ void Unk8003C440(GXTexObj *a_pTexture, TUINT8 *a_pData, TUINT16 a_uiW, TUINT16 a
 void Unk8003C814(GXTexObj *a_pTexture, TINT a_iFlag) __asm__("fn_8003C814");
 void Unk8003D754(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5) __asm__("fn_8003D754");
 void Unk8003A2EC() __asm__("fn_8003A2EC");
+void Unk8003A67C() __asm__("fn_8003A67C");
+void Unk8003E58C(const TFLOAT *a_pUnk, TINT a_iUnk0, TINT a_iUnk1) __asm__("fn_8003E58C");
 void Unk8003BC28(void *a_pOut, const void *a_pValue) __asm__("fn_8003BC28");
 void Unk8003BC18(void *a_pOut, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("fn_8003BC18");
 void Unk8003BC34(void *a_pOut, TINT a_iUnk) __asm__("fn_8003BC34");

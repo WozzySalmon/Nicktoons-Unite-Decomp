@@ -469,6 +469,8 @@ game/Unk7F04F9F8.cpp:
 	.vmtext     start:0x7F04F9F8 end:0x7F0511F0
 	.ctors      start:0x7F314A24 end:0x7F314A28
 	.dtors      start:0x7F315314 end:0x7F315318
+	.rodata     start:0x8004E1A8 end:0x8004E428
+	.bss        start:0x800EF800 end:0x8010D8D0
 
 game/ANTWorldShader.cpp:
 	.vmtext     start:0x7F0511F0 end:0x7F051598

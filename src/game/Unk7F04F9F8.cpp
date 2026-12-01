@@ -1,77 +1,236 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// classes AFXShaderHAL, AFXMaterialHAL and AFXMeshHAL: the TClass object, GetClass, the functions
-// the TClass is built from (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F04F9F8-0x7F0511F0 (was game/Unk7F04F9F8.cpp): the GameCube HAL
+// effects shader, its material and its mesh (include/game/AFXShaderHAL.h).
+
 #include <new>
-#include "toshi/TObject.h"
+// Nothing here uses it, but the original's .rodata has its strings after
+// "bad_alloc", so the file includes it or a header that does.
+#include "toshi/TTextureFactory.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TRenderInterface.h"
+#include "dolphin/gx.h"
+#include "dolphin/mtx.h"
+#include "game/AFXShaderHAL.h"
+#include "toshi/TRenderPacket.h"
+#include "game/TUnk7F050818.h"
+#include "game/TUnk7F050A5C.h"
+#include "game/TUnk7F0508F4.h"
+#include "game/TUnk7F050A70.h"
+#include "toshi/TTexture.h"
+#include "game/AFXMaterial.h"
+#include "game/AFXMesh.h"
+#include "game/ACameraCollisionEdge.h"
+#include "game/AApplication.h"
 
-class AFXShader {
-public:
-    static TClass ms_oClass;
-};
+extern TMatrix44 s_aUnk800EF800;
+extern TUnk30 s_aUnk800EF8D0[0x500];
+extern TUnk30 s_aUnk800FE8D0[0x500];
 
-class AFXMaterial {
-public:
-    static TClass ms_oClass;
-};
+extern TINT lbl_80195820 __asm__("lbl_80195820");
+extern TUINT8 lbl_80195858[] __asm__("lbl_80195858");
+extern TFLOAT lbl_80195824 __asm__("lbl_80195824");
 
-class AFXMesh {
-public:
-    static TClass ms_oClass;
-};
+static struct SUnk800EF800Init {
+    SUnk800EF800Init()
+    {
+        s_aUnk800EF800 = TMatrix44::IDENTITY;
+    }
+} s_Unk800EF800Init;
 
-class AFXShaderHAL {
-    TDECLARE_CLASS();
+TDEFINE_CLASS(AFXShaderHAL, AFXShader, 0x10000, 16);
+TDEFINE_CLASS(AFXMaterialHAL, AFXMaterial, 0x10000, 4);
+TDEFINE_CLASS(AFXMeshHAL, AFXMesh, 0x10000, 4);
 
-public:
-    AFXShaderHAL() __asm__("fn_7F04FB48");
+AFXShaderHAL::AFXShaderHAL()
+{
+    m_oUnk34.Unk7F2B2E24();
+    m_oUnk48.Unk7F2B2E24();
+    m_oUnk5C.Unk7F2B2E24();
+}
 
-    TUINT8 m_aUnk[0x7c];
-};
+AFXShaderHAL::~AFXShaderHAL()
+{
+    m_oUnk5C.Unk7F2B2E44(2);
+    m_oUnk48.Unk7F2B2E44(2);
+    m_oUnk34.Unk7F2B2E44(2);
+}
 
-class AFXMaterialHAL {
-    TDECLARE_CLASS();
+TBOOL AFXShaderHAL::Create()
+{
+    m_oUnk34.Create(this, -0x172);
+    m_oUnk48.Create(this, 0x5DC);
+    m_oUnk5C.Create(this, 0x898);
+    m_iUnk70 = 0;
+    Validate();
+    TShader::Create();
+    m_pUnk74 = CreateMaterial("no_mat");
+    m_pUnk74->Create(AFXMaterial::BLENDMODE_DEFAULT);
+    return TTRUE;
+}
 
-public:
-    AFXMaterialHAL() __asm__("fn_7F04FFDC");
+void AFXShaderHAL::OnDestroy()
+{
+    TShader::OnDestroy();
+}
 
-    TUINT8 m_aUnk[0x98];
-};
+AFXMesh *AFXShaderHAL::CreateMesh(const TCHAR *a_szName)
+{
+    AFXMeshHAL *pMesh = new AFXMeshHAL();
+    pMesh->m_pOwnerShader = this;
+    return pMesh;
+}
 
-class AFXMeshHAL {
-    TDECLARE_CLASS();
+AFXMaterial *AFXShaderHAL::CreateMaterial(const TCHAR *a_szName)
+{
+    AFXMaterialHAL *pMaterial = new AFXMaterialHAL();
+    pMaterial->m_pShader = this;
+    return pMaterial;
+}
 
-public:
-    AFXMeshHAL() __asm__("fn_7F0508AC");
+void AFXShaderHAL::Flush()
+{
+    TRenderInterface::ms_pSingleton->GetCurrentContext();
+    Unk8003E07C(1, 3, 1);
+    Unk8003DFD0(1, 4, 5, 0xF);
+    Unk8003A67C();
+    Unk80039F8C();
+    m_oUnk34.Render();
+    m_oUnk48.Render();
+    Unk8003E0B0(1);
+}
 
-    TUINT8 m_aUnk[0x24];
-};
+void AFXShaderHAL::StartFlush()
+{
+    // Not decompiled yet: the original is 0x18C bytes.
+}
 
-TClass *AFXShaderHAL::GetClass() const { return &ms_oClass; }
-TObject *AFXShaderHAL::CreateTObject() { return (TObject *)new AFXShaderHAL(); }
-TObject *AFXShaderHAL::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AFXShaderHAL(); }
-void AFXShaderHAL::InitialiseClass() {}
-void AFXShaderHAL::DeinitialiseClass() {}
-TClass AFXShaderHAL::ms_oClass("AFXShaderHAL", &AFXShader::ms_oClass, AFXShaderHAL::CreateTObject, AFXShaderHAL::CreateTObjectInPlace,
-                       AFXShaderHAL::InitialiseClass, AFXShaderHAL::DeinitialiseClass, 0x10000,
-                       sizeof(AFXShaderHAL), 16);
+void AFXShaderHAL::EndFlush()
+{
+    GXColor oColour = { 0, 0, 0, 0 };
+    Unk8003DC98(0, 0.0f, 1.0f, 0.1f, 1.0f, oColour);
+    Unk8003E024(1);
+    Unk8003E07C(1, 3, 1);
+    Unk8003E0B0(1);
+}
 
-TClass *AFXMaterialHAL::GetClass() const { return &ms_oClass; }
-TObject *AFXMaterialHAL::CreateTObject() { return (TObject *)new AFXMaterialHAL(); }
-TObject *AFXMaterialHAL::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AFXMaterialHAL(); }
-void AFXMaterialHAL::InitialiseClass() {}
-void AFXMaterialHAL::DeinitialiseClass() {}
-TClass AFXMaterialHAL::ms_oClass("AFXMaterialHAL", &AFXMaterial::ms_oClass, AFXMaterialHAL::CreateTObject, AFXMaterialHAL::CreateTObjectInPlace,
-                       AFXMaterialHAL::InitialiseClass, AFXMaterialHAL::DeinitialiseClass, 0x10000,
-                       sizeof(AFXMaterialHAL), 4);
+AFXMaterialHAL::AFXMaterialHAL()
+    : m_pUnk54(TNULL)
+{
+    m_iUnk94 = 0;
+    m_fUnk98 = 0.0f;
+    for (TINT i = 0; i < 5; i++) {
+        m_aUnk58[i].Set(0.0f, 0.0f);
+        m_aUnk80[i] = 0;
+    }
+}
 
-TClass *AFXMeshHAL::GetClass() const { return &ms_oClass; }
-TObject *AFXMeshHAL::CreateTObject() { return (TObject *)new AFXMeshHAL(); }
-TObject *AFXMeshHAL::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AFXMeshHAL(); }
-void AFXMeshHAL::InitialiseClass() {}
-void AFXMeshHAL::DeinitialiseClass() {}
-TClass AFXMeshHAL::ms_oClass("AFXMeshHAL", &AFXMesh::ms_oClass, AFXMeshHAL::CreateTObject, AFXMeshHAL::CreateTObjectInPlace,
-                       AFXMeshHAL::InitialiseClass, AFXMeshHAL::DeinitialiseClass, 0x10000,
-                       sizeof(AFXMeshHAL), 4);
+TBOOL AFXMaterialHAL::Create(AFXMaterial::BLENDMODE a_eBlendMode)
+{
+    SetBlendMode(a_eBlendMode);
+    SetBlendMode(a_eBlendMode);
+    return TMaterial::Create();
+}
+
+void AFXMaterialHAL::OnDestroy()
+{
+    Unk7F050114(TNULL, 0);
+    TMaterial::OnDestroy();
+}
+
+void AFXMaterialHAL::Unk7F050114(void *a_pUnk, TINT /*a_iUnk*/)
+{
+    if (a_pUnk != m_pUnk54) {
+        if (m_pUnk54 != TNULL) {
+            ((TOrderTable *)m_pUnk54)->DeregisterMaterial(m_pRegMaterial);
+        }
+        if (a_pUnk != TNULL) {
+            ((TOrderTable *)a_pUnk)->RegisterMaterial(this);
+        }
+        m_pUnk54 = a_pUnk;
+    }
+}
+
+void AFXMaterialHAL::SetBlendMode(AFXMaterial::BLENDMODE a_eBlendMode)
+{
+    // Not decompiled yet: the original is 0xCC bytes.
+}
+
+void AFXMaterialHAL::Unk7F050240(TINT a_iUnk)
+{
+    m_iUnk94 = a_iUnk;
+}
+
+void AFXMaterialHAL::Unk7F050248(TINT a_iIndex, TFLOAT a_fUnk0, TFLOAT a_fUnk1)
+{
+    m_aUnk58[a_iIndex].x = a_fUnk0;
+    m_aUnk58[a_iIndex].y = a_fUnk1;
+}
+
+void AFXMaterialHAL::Unk7F050260(TINT a_iIndex, TINT a_iUnk)
+{
+    m_aUnk80[a_iIndex] = a_iUnk;
+}
+
+void AFXMaterialHAL::PreRender()
+{
+    // Not decompiled yet: the original is 0x59C bytes.
+}
+
+void AFXMaterialHAL::PostRender()
+{
+}
+
+AFXMeshHAL::AFXMeshHAL()
+{
+    m_pUnk20 = TNULL;
+}
+
+void Unk7F050810(TUnk7F050818 *p)
+{
+    TINT i = 0;
+    TINT j = 0;
+    if (p->m_aUnkC[0] != 0xFF) {
+        do {
+            TUINT8 b = p->m_aUnkC[i];
+            i++;
+            Unk8003E4B8(&s_aUnk800EF8D0[b], j);
+            Unk8003E508(&s_aUnk800FE8D0[b], j);
+            j += 3;
+            if (i > 9) break;
+        } while (p->m_aUnkC[i] != 0xFF);
+    }
+    Unk8003E2D0(p->m_iUnk0, p->m_iUnk4);
+}
+
+TBOOL AFXMeshHAL::Render()
+{
+    // Not decompiled yet: the original is 0x168 bytes.
+}
+
+void AFXShaderHAL::Render(void *a_pRenderPacket)
+{
+    // Not decompiled yet: the original is 0x464 bytes.
+}
+
+TBOOL AFXMeshHAL::Unk7F050EBC(void *a_pUnk)
+{
+    Validate();
+    m_pUnk20 = a_pUnk;
+    TINT i = 0;
+    TINT count = ((TUnk7F050A5C *)m_pUnk20)->m_iCount;
+    if (i < count) {
+        do {
+            TUnk7F050A5C *pData = (TUnk7F050A5C *)m_pUnk20;
+            TUnk7F050818 *pNode = &pData->m_pNodes[i];
+            Unk80015714((void *)pNode->m_iUnk0, (unsigned int)pNode->m_iUnk4);
+            i++;
+        } while (i < ((TUnk7F050A5C *)m_pUnk20)->m_iCount);
+    }
+    m_State |= 1;
+    return TTRUE;
+}
+
+void AFXMeshHAL::OnDestroy()
+{
+    AFXMesh::OnDestroy();
+}
+
