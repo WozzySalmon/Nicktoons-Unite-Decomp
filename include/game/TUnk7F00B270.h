@@ -253,9 +253,27 @@ public:
     TUINT8 m_aUnk18[0x60 - 0x18];
 };
 
+class TUnk7F240314;
+
+// Derives from the save-slot screen base (game/Unk7F00E674.cpp), whose
+// slots it inherits.
+class TUnk7F00F7F0 : public TUnk7F00B270 {
+public:
+    TUnk7F00F7F0(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory) __asm__("fn_7F00F7F0");
+    virtual void Unk01() __asm__("fn_7F00FB30");
+    virtual void Unk02() __asm__("fn_7F00EE5C");
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F00EF40");
+    virtual void Unk06(TFLOAT a_fDeltaTime) __asm__("fn_7F00F870");
+    virtual void Unk07() __asm__("fn_7F00EF10");
+    virtual void Unk08() __asm__("fn_7F00EEE0");
+
+    TUINT8 m_aUnk18[0x308 - 0x18];
+};
+
 class TUnk7F00D59C : public TUnk7F00B270 {
 public:
     TUnk7F00D59C(AFrontEndMainMenuState *a_pState, TINT a_iUnk) __asm__("fn_7F00D59C");
+    void Unk7F00DC4C() __asm__("fn_7F00DC4C");
     virtual void Unk01() __asm__("fn_7F00D610");
     virtual void Unk02() __asm__("fn_7F00D750");
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F00D754");

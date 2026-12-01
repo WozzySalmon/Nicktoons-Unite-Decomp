@@ -111,7 +111,11 @@ public:
 // proves this size; the members beyond the parent are not read here.
 class TUnk7F00F70C : public TUnk7F240BBCGoddard {
 public:
-    TUnk7F00F70C(TINT *a_pAnswer, TUnk7F240314 *a_pMemory) __asm__("fn_7F00F70C");
+    // Code in game/Unk7F00F70C.cpp: *a_pAnswer becomes 1, 2 (result -8) or
+    // 0 when the base is done.
+    TUnk7F00F70C(TINT *a_pAnswer, TUnk7F240314 *a_pMemory);
+    virtual ~TUnk7F00F70C();
+    virtual void Unk17();
 
     TINT *m_pAnswerAC;        // 0xAC
     TUnk7F240314 *m_pMemoryB0;// 0xB0
