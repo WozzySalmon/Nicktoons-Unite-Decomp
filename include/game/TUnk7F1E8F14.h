@@ -29,7 +29,8 @@ public:
     TINT m_iUnk00;         // 0x0: a registered effect or particle
     TUINT8 m_aUnk04[0x50]; // 0x4..0x53
     TFLOAT m_fUnk54;       // 0x54: the colour's first component
-    TUINT8 m_aUnk58[0x18]; // 0x58..0x6F
+    TUINT8 m_aUnk58[0x14]; // 0x58..0x6B
+    TFLOAT m_fUnk6C;       // 0x6C: rat's timer (TUnk7F1FE5D0)
 };
 
 #endif

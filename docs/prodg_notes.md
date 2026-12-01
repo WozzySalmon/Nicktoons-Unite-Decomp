@@ -11931,3 +11931,30 @@ Findings worth keeping:
     `TUnk7F110EBC`, so that class probably derives from it.
   - `Unk7F110898` reads the stage at 0x410; ACrockerSchedule declares it as
     its own member and now calls it by the name it has here.
+- `game/ADPL1RatCatchingState.cpp` (was `game/Unk7F1FE320.cpp`) has its real
+  source but stays NonMatching: 12 of 40 functions verify. Before the
+  rat-catching state, the code range holds four unregistered helper classes:
+  a ten-rat manager (`TUnk7F1FE320`, singleton `lbl_80195DA8`), a 0xC0-byte
+  rat (`TUnk7F1FE5D0`), an eight-rat manager (`TUnk80195DB8`) and a target
+  spawner (`TUnk7F1FFB9C`).
+  - This dtk unit is several original source files: its `.rodata` has
+    `"bad_alloc"` blocks at 0x800A23B8, 0x800A23E8, 0x800A2598, 0x800A25C8
+    and 0x800A26A8. The vtables of the two managers sit in the blocks at
+    0x800A23B8 (`lbl_800A23D0`) and 0x800A2598
+    (`lbl_800A25B0`); they keep their labels until the split. The unit owns only the last block
+    (0x800A26A8-0x800A2830, the state's own file); it has to be split into
+    one unit per file before it can be linked.
+  - Not decompiled yet (empty bodies with the original's size): 21
+    functions, among them both managers' constructors and destructors, the
+    rat's update functions and `OnInsertion`. A swarm draft of them is kept
+    outside the repo; it used byte arrays and casts in place of the helper
+    classes and declared `TUnk80195DB8::Unk7F1FF90C` twice with different
+    arguments.
+  - `TUnk80195DB8::Unk7F1FF90C` keeps the arguments APropCrockerValve,
+    AProjectilePopperMine and four more units pass; it is now named by its
+    mangled name in `symbols.txt`.
+  - Near misses (two to seven instructions in a different order): the
+    eight-rat manager's three small functions, the spawner's constructor and
+    two of its functions, and the rat's `Unk7F1FF628`.
+  - ACrocker calls the ten-rat manager through `TUnk7F1FE320::ms_pSingleton`
+    instead of `fn_` labels.

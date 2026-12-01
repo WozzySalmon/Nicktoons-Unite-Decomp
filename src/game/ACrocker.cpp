@@ -13,6 +13,7 @@
 #include "game/ACrocker.h"
 #include "game/ACrockerBehaviour.h"
 #include "game/ACrockerSchedule.h"
+#include "game/TUnk7F1FE320.h"
 #include "game/AAnimatableObject.h"
 #include "game/ANTWorldEntityAnimated.h"
 #include "game/AAnimationBreakpointParticles.h"
@@ -40,8 +41,6 @@
 class TUnk7F01C4FC;
 void Unk7F1C79A4() __asm__("fn_7F1C79A4");
 TINT Unk7F1C7A24() __asm__("fn_7F1C7A24");
-void Unk7F1FE384(void *a_pObj, void *a_pPlayer) __asm__("fn_7F1FE384");
-void Unk7F1FE4A4(void *a_pObj, TFLOAT a_fValue) __asm__("fn_7F1FE4A4");
 TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
 void Unk800092B8(void (*a_pFn)()) __asm__("fn_800092B8");
 
@@ -77,7 +76,6 @@ extern TINT lbl_801973F4 __asm__("lbl_801973F4");
 extern TFLOAT lbl_801973F8 __asm__("lbl_801973F8");
 extern TFLOAT lbl_801973FC __asm__("lbl_801973FC");
 extern TUnk80195AE0 *lbl_80195AE0 __asm__("lbl_80195AE0");
-extern void *lbl_80195DA8 __asm__("lbl_80195DA8");
 extern TPString8 lbl_800E86DC __asm__("lbl_800E86DC");
 TString8 s_strRechargeName;
 extern TPString8 lbl_80196EFC __asm__("lbl_80196EFC");
@@ -217,7 +215,7 @@ void Unk7F110F30(TUnk7F110EBC *a_pState)
 void Unk7F110F54()
 {
     for (TINT i = 0; i < 4; ++i)
-        Unk7F1FE384(lbl_80195DA8, TUnk80195D14::ms_pSingleton->GetPlayer(i));
+        TUnk7F1FE320::ms_pSingleton->Unk7F1FE384(TUnk80195D14::ms_pSingleton->GetPlayer(i));
 }
 
 void Unk7F110FB0()
@@ -229,7 +227,7 @@ TINT Unk7F111010(TFLOAT a_fDeltaTime)
 {
     TINT iResult = Unk7F1C7A24();
     g_oTheApp.m_pUnk30->Update(a_fDeltaTime);
-    Unk7F1FE4A4(lbl_80195DA8, a_fDeltaTime);
+    TUnk7F1FE320::ms_pSingleton->Unk7F1FE4A4(a_fDeltaTime);
     return iResult;
 }
 
