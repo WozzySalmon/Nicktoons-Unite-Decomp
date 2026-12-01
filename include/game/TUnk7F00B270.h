@@ -302,6 +302,35 @@ public:
     TINT m_iSlotState;   // 0x304: the slot's state before saving
 };
 
+// The load screen (0x2FC bytes, game/Unk7F00AFB8.cpp, title text 0x11C):
+// empty slots can't be chosen. Choosing a slot loads it; a slot that was
+// never played starts a new game (TUnk7F00C614 otherwise).
+class TUnk7F00AFB8 : public TUnk7F00E674 {
+public:
+    TUnk7F00AFB8(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory);
+    virtual ~TUnk7F00AFB8();
+    virtual void Unk06(TFLOAT a_fDeltaTime);
+    virtual void Unk01();
+    virtual void Unk12();
+};
+
+// The screen after loading a slot (0x58 bytes, game/Unk7F00C614.cpp), until
+// its file is written.
+class TUnk7F00C614 : public TUnk7F00B270 {
+public:
+    TUnk7F00C614(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory) __asm__("fn_7F00C614");
+    virtual void Unk01() __asm__("fn_7F00C6E4");
+    virtual void Unk02() __asm__("fn_7F00C714");
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F00C874");
+    virtual TBOOL Unk04() __asm__("fn_7F00C9DC");
+    virtual void Unk05() __asm__("fn_7F00C944");
+    virtual void Unk06(TFLOAT a_fDeltaTime) __asm__("fn_7F00C7A0");
+    virtual void Unk07() __asm__("fn_7F00C770");
+    virtual void Unk08() __asm__("fn_7F00C740");
+
+    TUINT8 m_aUnk18[0x58 - 0x18];
+};
+
 class TUnk7F00D59C : public TUnk7F00B270 {
 public:
     TUnk7F00D59C(AFrontEndMainMenuState *a_pState, TINT a_iUnk) __asm__("fn_7F00D59C");
