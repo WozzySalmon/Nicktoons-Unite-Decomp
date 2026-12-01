@@ -54,7 +54,8 @@ extern TINT lbl_80195DE4;
 extern TUINT8 lbl_801956A0[];
 
 TINT Unk7F006238(void *a_pUnk) __asm__("fn_7F006238");
-void *Unk7F01A1A0(void) __asm__("fn_7F01A1A0");
+// TUnk801959B8's constructor (game/AFloatHudElement.cpp).
+void *Unk7F01A1A0(void) __asm__("__12TUnk801959B8");
 // TUnk7F01CC28's constructor (game/ACamera.cpp).
 void *Unk7F01CC28(void) __asm__("__12TUnk7F01CC28");
 // TUnk7F01D5E0's constructor (game/ACamera.cpp).

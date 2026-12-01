@@ -15,6 +15,7 @@
 #include "toshi/TThread.h"
 #include "game/TUnk80195C40.h"
 #include "game/AEntityHash.h"
+#include "game/TUnk80195DE0.h"
 
 // Functions from other files, not identified yet. C names, so they link to the
 // original code's symbols.
@@ -143,15 +144,6 @@ public:
     UNK_SINGLETON_STATICS(TUnk80195710, "lbl_80195710");
     TINT m_unk00[0x48 / 4];
 };
-class TUnk80195DE0 { // vtable at 0x40
-public:
-    TUnk80195DE0() __asm__("fn_7F205A24"); // fn_7F205A24, 0x44 bytes
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F20A58C"); // fn_7F20A58C
-    UNK_SINGLETON_STATICS(TUnk80195DE0, "lbl_80195DE0");
-    TINT m_unk00[0x40 / 4];
-    virtual ~TUnk80195DE0();
-};
-
 // Used by AApplication::OnDestroy.
 class TUnk80197BCC {
 public:

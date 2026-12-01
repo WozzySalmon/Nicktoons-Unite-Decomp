@@ -175,7 +175,7 @@ game/Unk7F016E88.cpp:
 	.vmtext     start:0x7F016E88 end:0x7F018898
 	.ctors      start:0x7F314970 end:0x7F314974
 
-game/Unk7F018898.cpp:
+game/AFloatHudElement.cpp:
 	.vmtext     start:0x7F018898 end:0x7F01C4FC
 	.ctors      start:0x7F314974 end:0x7F314978
 	.dtors      start:0x7F31526C end:0x7F315270

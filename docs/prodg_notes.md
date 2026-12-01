@@ -12107,3 +12107,24 @@ Findings worth keeping:
     `Unk7F18D4F8` differ in register use only.
   - `TUnk8019599C`'s record at `m_pUnk08` has the bubble speed at 0x50
     and a float at 0x54 whose address the ray cast receives.
+- `game/AFloatHudElement.cpp` (was `game/Unk7F018898.cpp`) has real source
+  for the HUD elements in 0x7F018898-0x7F01C4FC but stays NonMatching: 24
+  of its 60 functions verify. The unit holds `TUnk7F018898` (score labels,
+  vtable `lbl_80046700`), `TUnk7F019BD4` (the boss score popup,
+  `lbl_80046810`), `TUnk801959B8` (the counter HUD, `lbl_80046928`), the
+  two boss bars `TUnk7F01B184`/`TUnk7F01B398` and the registered
+  `AFloatHudElement` (`lbl_80046C20`).
+  - 34 functions are empty bodies with the original's size; a swarm
+    draft of them is kept outside the repo.
+  - `fn_7F018998` and `fn_7F019BCC` (slot 13, which returns the word at
+    0x18) are also called on `TUnk7F017890` and `TUnk7F016E88` objects,
+    whose headers declare them with those labels, so they keep the labels
+    here too. `fn_7F019B70` (`TUnk7F01C4FC`'s) is the same.
+  - `TUnk7F019BD4`'s and both bars' constructors pass their caller's r4
+    straight to the parent constructor, so they take a pointer argument
+    (the bars' is the boss, as AFleabotBoss's call shows).
+    `include/game/TUnk7F01B398.h` now holds the real bar class.
+  - `TUnk801959B8`'s word at 0x38 is the `TUnk7F2AECAC` record pointer
+    (`fn_7F01AEE8` stores `fn_7F1C5104`'s result there).
+  - `TUnk80195DE0` moved from AApplication.cpp to its own header: the
+    counter HUD reaches the root GUI element through its 0x4.
