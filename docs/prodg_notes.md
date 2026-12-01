@@ -11198,3 +11198,16 @@ Older notes above use names that are gone; read them as:
   Begin copies lack the original's `mr r9,r3`. The counted sprite material
   `TUnk7F05A510` derives from `TRefCounted` (count at 0x18) and is held in
   `TRef`s.
+- `game/AGUIAudioContext.cpp` (was `game/Unk7F02E34C.cpp`) has its real source but
+  stays NonMatching: 22 of 53 functions verify, four match except for a target
+  that is only checked for consistency, and 27 still differ.  The original unit
+  contains four source files (four `bad_alloc` blocks in 0x800487A0-0x800487F8);
+  one .cpp cannot reproduce all of their .rodata.
+- The unit holds four objects: `TUnk801956B4` (the controller-command manager at
+  lbl_801956B4, whose vtable is at 0xF0), `TUnk801956B8` (the GUI display context
+  at lbl_801956B8, 32 button entries and a vtable at 0x40C), `TUnk7F02FA7C`
+  (the controller glyphs at lbl_801956BC), and AGUIAudioContext, whose PlaySound
+  plays a cue when the sound manager exists. fn_7F02FE88 loads the GUI's five
+  fonts into lbl_801956C0..D0.
+- `fn_7F02F1DC`/`fn_7F02F1F0` are constructors of the command-array
+  iterator (the second takes an end tag), not methods.

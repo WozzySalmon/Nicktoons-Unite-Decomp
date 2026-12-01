@@ -2,6 +2,7 @@
 // Not all functions are decompiled yet; see config/GNOE78/symbols.txt.
 
 #include "game/AApplication.h"
+#include "game/TUnk801956B4.h"
 #include "game/TUnk80195D1C.h"
 #include "game/SaveLoad.h"
 #include "game/TUnk80196104.h"
@@ -134,14 +135,6 @@ public:
     void Update() __asm__("fn_7F05F9DC");      // fn_7F05F9DC
     UNK_SINGLETON_STATICS(TUnk801958A0, "lbl_801958A0");
 };
-class TUnk801956B4 { // vtable at 0xF0
-public:
-    TUnk801956B4() __asm__("fn_7F02E34C"); // fn_7F02E34C, 0xF4 bytes
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F02EB90"); // fn_7F02EB90
-    UNK_SINGLETON_STATICS(TUnk801956B4, "lbl_801956B4");
-    TINT m_unk00[0xF0 / 4];
-    virtual ~TUnk801956B4();
-};
 class TUnk80195710 {
 public:
     TUnk80195710() __asm__("fn_7F039DC4"); // fn_7F039DC4, 0x48 bytes
@@ -181,7 +174,7 @@ public:
 };
 extern "C" {
 void fn_7F2AEC4C(void);
-void fn_7F02FEF4(void);
+void Unk7F02FEF4();
 void fn_7F2ADD08(const TCHAR *a_szFile);
 void fn_7F2ADC38(void);
 void fn_7F2BA7F0(void);
@@ -221,7 +214,7 @@ void fn_7F006B28(TINT *, TINT *, TINT);
 void fn_7F015224(void);
 void fn_7F2ADC3C(const TCHAR *a_szFile);
 void fn_7F2AEBC4(const TCHAR *a_szFile);
-void fn_7F02FE88(void);
+void Unk7F02FE88();
 }
 
 // The object InitApp makes last. Its class is defined in this file: the vtable
@@ -465,7 +458,7 @@ void AApplication::InitApp()
     m_pUnk20->Update(0.0f);
     fn_7F2ADC3C("data/gui/fonts.trb");
     fn_7F2AEBC4("data/gui/texsec.trb");
-    fn_7F02FE88();
+    Unk7F02FE88();
     PrintMemInfo("16", TNULL);
     m_pUnk20->Update(0.0f);
     m_pUnkD0 = new TUnk7F2458BC;
@@ -484,10 +477,10 @@ void AApplication::InitApp()
 
     PrintMemInfo("17", TNULL);
     m_pUnk28 = new TUnk7F02FA7C;
-    if (!m_pUnk28->Init())
+    if (!m_pUnk28->Unk7F02FAC8())
         return;
 
-    m_pUnk2C = new TUnk7F02F338;
+    m_pUnk2C = new TUnk801956B8;
     PrintMemInfo("18", TNULL);
     m_pUnk58 = new TUnk7F0115C4;
     if (!m_pUnk58->Init())
@@ -619,9 +612,9 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
                 if (m_pUnk34)
                     m_pUnk34->Update(a_fDeltaTime);
                 if (m_pUnk28)
-                    m_pUnk28->Update(a_fDeltaTime);
+                    m_pUnk28->Unk7F02FB6C(a_fDeltaTime);
                 if (m_pUnk2C)
-                    m_pUnk2C->Update(a_fDeltaTime);
+                    m_pUnk2C->Unk7F02F408(a_fDeltaTime);
                 if (TUnk80195DE0::IsSingletonCreated())
                     TUnk80195DE0::GetSingleton()->Update(a_fDeltaTime);
                 if (m_pUnk30)
@@ -635,9 +628,9 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
                     m_pUnk48->Update(a_fDeltaTime);
                     m_pUnk58->Update(a_fDeltaTime);
                     if (m_pUnk28)
-                        m_pUnk28->Update(a_fDeltaTime);
+                        m_pUnk28->Unk7F02FB6C(a_fDeltaTime);
                     if (m_pUnk2C)
-                        m_pUnk2C->Update(a_fDeltaTime);
+                        m_pUnk2C->Unk7F02F408(a_fDeltaTime);
                 }
             }
             m_pUnk24->Update(a_fDeltaTime);
@@ -665,7 +658,7 @@ TBOOL AApplication::OnDestroy()
         delete m_pUnkD0;
         m_pUnkD0 = TNULL;
         fn_7F2AEC4C();
-        fn_7F02FEF4();
+        Unk7F02FEF4();
         fn_7F2ADD08("data/gui/fonts.trb");
         fn_7F2ADC38();
         TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_unkC4);
@@ -718,7 +711,7 @@ TBOOL AApplication::OnDestroy()
             m_pUnk30 = TNULL;
         }
         if (m_pUnk28) {
-            m_pUnk28->Shutdown();
+            m_pUnk28->Unk7F02FBFC();
             delete m_pUnk28;
             m_pUnk28 = TNULL;
         }

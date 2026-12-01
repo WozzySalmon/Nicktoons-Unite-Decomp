@@ -7,6 +7,7 @@
 #include <new>
 #include "game/SaveLoad.h"
 #include "game/TUnk801956BC.h"
+#include "game/TUnk7F02FA7C.h"
 #include "game/TUnk7F23FA40.h"
 #include "game/ASaveLoadJobs.h"
 #include "game/AApplication.h"
@@ -29,7 +30,6 @@
 
 extern const TCHAR *lbl_80195F18 __asm__("lbl_80195F18");
 
-void Unk7F02FCFC(TBOOL) __asm__("fn_7F02FCFC");
 TINT16 Unk7F06D3D4(TINT16) __asm__("fn_7F06D3D4");
 
 TDEFINE_CLASS_NORUNTIME(SaveLoad, ANTGameState, 0x10000, 1);
@@ -439,10 +439,10 @@ void Unk7F240648(TUnk7F240314_C0 *a_pThis)
         a_pThis->m_iUnk8 = iVal;
         g_oTheApp.m_pUnk48->Unk7F03FD24(a_pThis->Unk7F240914());
     }
-    if (TUnk801956BC::ms_pSingleton) {
+    if (TUnk7F02FA7C::ms_pSingleton) {
         TINT b = a_pThis->m_bUnk9 ^ 1;
         TBOOL bNeg = (TBOOL)(b != 0);
-        Unk7F02FCFC(!bNeg);
+        TUnk7F02FA7C::ms_pSingleton->Unk7F02FCFC(!bNeg);
     }
 }
 

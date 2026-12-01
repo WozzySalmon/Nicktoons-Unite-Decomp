@@ -35,6 +35,8 @@ public:
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     // Walks m_apPlayers and returns the first one whose slot 81 succeeds.
     APlayerEntity *Unk7F1C73CC() __asm__("fn_7F1C73CC");
+    void Unk7F1C5D64(TObject *a_pObject, TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2,
+                     void *a_pEntry, TINT a_iUnk3, TINT a_iIndex) __asm__("fn_7F1C5D64");
     // Searches the four players for a position.
     TFLOAT Unk7F1C6710(const TVector4 &a_rcPos, TINT a_iUnk) __asm__("fn_7F1C6710");
     // Returns the index of the controller in m_aiControllers (5 if absent).

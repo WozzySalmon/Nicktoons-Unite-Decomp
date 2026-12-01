@@ -1,18 +1,34 @@
 #ifndef GAME_TUNK801956B4_H
 #define GAME_TUNK801956B4_H
 
-#include "toshi/Defines.h"
+#include "game/TUnk7F02F0BCArray.h"
 
-// The manager at lbl_801956B4 (vtable at 0xF0). Only the function the main
-// menu calls is declared.
+// The manager at lbl_801956B4 (vtable at 0xF0).
 class TUnk801956B4 {
 public:
-    void Unk7F02F098() __asm__("fn_7F02F098");
+    TUnk801956B4();
+    virtual ~TUnk801956B4();
 
+    void Unk7F02E498(TINT a_iUnk, const TUnkCommand *a_pCommand, TINT a_iValue);
+    TBOOL Unk7F02E58C(const TUnkCommand *a_pCommand, TINT *a_pOut);
+    void Unk7F02E6FC(const TUnkCommand *a_pCommand);
+    TBOOL Unk7F02E7E8(const TUnkCommand *a_pCommand);
+    TBOOL Unk7F02E908(const TUnkCommand *a_pCommand);
+    TBOOL Unk7F02EA28(const TUnkCommand *a_pCommand, TINT a_i0, TINT a_i1, TINT a_i2);
+    void Update(TFLOAT a_fDeltaTime);
+    void Unk7F02EB94(TINT a_iUnk);
+    void Unk7F02ED38(TINT a_iUnk);
+    void Unk7F02F074();
+    void Unk7F02F098();
+
+    TINT m_iUnk00;               // 0x000: padding before the command arrays
+    TUnk7F02F0BCArray m_oUnk04; // 0x004
+    TUnk7F02F0BCArray m_oUnk78; // 0x078
+    TINT m_iUnkEC;              // 0x0EC
+
+    static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
+    static TUnk801956B4 *GetSingleton() { return ms_pSingleton; }
     static TUnk801956B4 *ms_pSingleton __asm__("lbl_801956B4");
-
-    TUINT8 m_aUnk00[0xEC];
-    TINT m_iUnkEC; // 0xEC
 };
 
 #endif

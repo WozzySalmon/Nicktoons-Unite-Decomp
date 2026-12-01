@@ -6,17 +6,7 @@
 #include "game/AInGameMainMenuState.h"
 #include "game/TUnk801956A0.h"
 
-// The classes ANTGameState uses, with only what it uses.
-
-class TUnk801956B4 {
-public:
-    void Unk7F02E6FC(TUnkCommand *a_pCommand) __asm__("fn_7F02E6FC");
-    static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-    static TUnk801956B4 *ms_pSingleton __asm__("lbl_801956B4");
-
-    TUINT8 m_aUnk00[0xEC];
-    TBOOL m_bUnkEC; // 0xEC
-};
+#include "game/TUnk801956B4.h"
 
 // The first function of game/Unk7F012F1C.cpp: a command 7 for any event.
 TUnkCommand Unk7F012F1C(void *a_pInputEvent) __asm__("fn_7F012F1C");
@@ -45,7 +35,7 @@ TBOOL ANTGameState::Unk7(void *a_pUnk)
 
 TBOOL ANTGameState::Unk8(void *a_pInputEvent)
 {
-    if (TUnk801956B4::IsSingletonCreated() && !TUnk801956B4::ms_pSingleton->m_bUnkEC) {
+    if (TUnk801956B4::IsSingletonCreated() && !TUnk801956B4::ms_pSingleton->m_iUnkEC) {
         TUnkCommand oCommand = TUnk801956A0::ms_pSingleton->Unk7F027BF4(static_cast<TInputDevice *>(a_pInputEvent));
         TUnk801956B4::ms_pSingleton->Unk7F02E6FC(&oCommand);
     }
@@ -53,7 +43,7 @@ TBOOL ANTGameState::Unk8(void *a_pInputEvent)
     TUnkCommand oCommand = Unk7F012F1C(a_pInputEvent);
 
     if (oCommand.m_pUnk0C == TNULL && oCommand.m_iCommand == 6) {
-        if (TUnk801956B4::IsSingletonCreated() && !TUnk801956B4::ms_pSingleton->m_bUnkEC) {
+        if (TUnk801956B4::IsSingletonCreated() && !TUnk801956B4::ms_pSingleton->m_iUnkEC) {
             AInGameMainMenuState *pState = new AInGameMainMenuState(5, oCommand);
             pState->SetInputEvent(a_pInputEvent);
             TUnk7F0115C4::ms_pSingleton->PushState(pState);

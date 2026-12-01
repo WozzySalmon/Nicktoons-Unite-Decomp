@@ -755,6 +755,7 @@ config.libs = [
             Object(NonMatching, "game/Unk7F11C6BC.cpp"),
             Object(NonMatching, "game/APropPlatform.cpp"),
             Object(NonMatching, "game/AModelLoader.cpp"),
+            Object(NonMatching, "game/AGUIAudioContext.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

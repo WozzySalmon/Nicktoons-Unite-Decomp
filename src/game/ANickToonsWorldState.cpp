@@ -57,8 +57,6 @@ void *Unk7F01A1A0(void) __asm__("fn_7F01A1A0");
 void *Unk7F01CC28(void) __asm__("fn_7F01CC28");
 void *Unk7F01D5E0(TVector4 *a_pVec, TFLOAT a_f1, TFLOAT a_f2) __asm__("fn_7F01D5E0");
 void Unk7F00FE58(TINT a_iCommand, TINT a_iUnk) __asm__("fn_7F00FE58");
-void Unk7F02EB94(void *a_pUnk, TINT a_iUnk) __asm__("fn_7F02EB94");
-void Unk7F02F654(void *a_pUnk) __asm__("fn_7F02F654");
 void Unk7F03A2AC(void *a_pUnk, const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("fn_7F03A2AC");
 void Unk7F03E060(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__("fn_7F03E060");
 void Unk7F1C7568(TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C7568");
@@ -131,8 +129,8 @@ void ANickToonsWorldState::OnActivate()
     }
     Unk7F267BC0(TUnk801956D8::ms_pSingleton->m_pUnk4, 0);
     m_iUnk78 = 0;
-    if (Unk7F006238(&TUnk801956B4::ms_pSingleton->m_aUnk00[4]) == 1)
-        Unk7F02EB94(TUnk801956B4::ms_pSingleton, 0);
+    if (Unk7F006238(&TUnk801956B4::ms_pSingleton->m_oUnk04) == 1)
+        TUnk801956B4::ms_pSingleton->Unk7F02EB94(0);
 }
 
 void ANickToonsWorldState::OnDeactivate()
@@ -146,7 +144,7 @@ void ANickToonsWorldState::OnDeactivate()
     }
 
     TUnk801956D8::ms_pSingleton->m_iUnkD0 = 2;
-    Unk7F02F654(TUnk801956B8::ms_pSingleton);
+    TUnk801956B8::ms_pSingleton->Unk7F02F654();
     AGameState *pState = TUnk7F0115C4::ms_pSingleton->m_pCurrentState;
     if (pState != TNULL) {
         pState->Delete();
@@ -220,7 +218,7 @@ void ANickToonsWorldState::OnRemoval()
 {
     TFLOAT fZero = 0.0f;
     Unk7F03A2AC(TUnk80195710::ms_pSingleton, &fZero, 0.0f);
-    Unk7F02F654(TUnk801956B8::ms_pSingleton);
+    TUnk801956B8::ms_pSingleton->Unk7F02F654();
     TUnk801956B4::ms_pSingleton->m_iUnkEC = 2;
     lbl_80195F34 = 0;
     g_oTheApp.SetUnk74(0);

@@ -6,6 +6,7 @@
 #include "game/TUnk7F028174.h"
 #include "game/TUnk80195698.h"
 #include "game/TUnk801956BC.h"
+#include "game/TUnk7F02FA7C.h"
 #include "game/TUnk801956D8.h"
 #include "game/TUnk80195C40.h"
 #include "game/TUnk80195D0C.h"
@@ -377,7 +378,7 @@ TUnkCommand TUnk801956A0::Unk7F027BF4(TInputDevice *a_pDevice)
 
 void TUnk801956A0::Unk7F027CD8(TInputDevice *a_pDevice, TINT a_iIndex)
 {
-    m_apCommands[a_iIndex] = static_cast<TUnk801956BC *>(TUnk801956BC::ms_pSingleton->Unk7F02FDA0());
+    m_apCommands[a_iIndex] = static_cast<TUnk801956BC *>(TUnk7F02FA7C::ms_pSingleton->Unk7F02FDA0());
 }
 
 TINT TUnk801956A0::Unk7F027D10(const TUnkCommand &a_rCommand)

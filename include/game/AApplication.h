@@ -112,22 +112,8 @@ public:
 };
 
 #include "game/TUnk7F0154C0.h"
-class TUnk7F02FA7C { // 0xC bytes, at AApplication+0x28
-public:
-    TUnk7F02FA7C() __asm__("fn_7F02FA7C");
-    ~TUnk7F02FA7C();                  // fn_7F02FA98
-    TBOOL Init() __asm__("fn_7F02FAC8");                     // fn_7F02FAC8
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F02FB6C"); // fn_7F02FB6C
-    void Shutdown() __asm__("fn_7F02FBFC");                  // fn_7F02FBFC
-    TINT m_unk00[0xC / 4];
-};
-class TUnk7F02F338 { // 0x410 bytes, at AApplication+0x2C; vtable at 0x40C
-public:
-    TUnk7F02F338() __asm__("fn_7F02F338");
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F02F408"); // fn_7F02F408
-    TINT m_unk00[0x40C / 4];
-    virtual ~TUnk7F02F338();
-};
+#include "game/TUnk7F02FA7C.h"  // at AApplication+0x28
+#include "game/TUnk801956B8.h"  // at AApplication+0x2C
 class TUnk7F21C7A0 { // 0x160 bytes, at AApplication+0x30
 public:
     TUnk7F21C7A0() __asm__("fn_7F21C7A0");
@@ -370,7 +356,7 @@ public:
     TUnk7F013380 *m_pUnk20;
     TUnk7F055728 *m_pUnk24;
     TUnk7F02FA7C *m_pUnk28;
-    TUnk7F02F338 *m_pUnk2C;
+    TUnk801956B8 *m_pUnk2C;
     TUnk7F21C7A0 *m_pUnk30;
     TUnk7F01FCE8 *m_pUnk34;
     ARandom *m_pRandom;
