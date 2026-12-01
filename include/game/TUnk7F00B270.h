@@ -112,20 +112,43 @@ public:
     TBOOL m_bToFirst;            // 0x8C
 };
 
+// A screen with two entries (0x30 bytes, game/Unk7F00ACE8.cpp): text 0x103
+// opens TUnk7F00F128, text 0x101 the credits; it goes back to the first
+// screen when the menu closes.
+class TUnk7F00ACE8 : public TUnk7F00B270 {
+public:
+    // What each entry's callback gets: the entry's number sets the step.
+    struct Entry {
+        TUnk7F00ACE8 *m_pScreen;
+        TINT m_iIndex;
+    };
+
+    TUnk7F00ACE8(AFrontEndMainMenuState *a_pState);
+    virtual ~TUnk7F00ACE8();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk06(TFLOAT a_fDeltaTime);
+    virtual void Unk08();
+    virtual void Unk07();
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+
+    Entry m_aEntries[3]; // 0x18: entry 0 has no menu entry
+};
+
 // The other screens, until their files are written: the constructor and
 // the overrides, named after the original functions (from their vtables),
 // so the classes can be created.
-class TUnk7F00ACE8 : public TUnk7F00B270 {
+class TUnk7F00F128 : public TUnk7F00B270 {
 public:
-    TUnk7F00ACE8(AFrontEndMainMenuState *a_pState) __asm__("fn_7F00ACE8");
-    virtual void Unk01() __asm__("fn_7F00AD30");
-    virtual void Unk02() __asm__("fn_7F00AE80");
-    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F00AF6C");
-    virtual void Unk06(TFLOAT a_fDeltaTime) __asm__("fn_7F00AE84");
-    virtual void Unk07() __asm__("fn_7F00AF68");
-    virtual void Unk08() __asm__("fn_7F00AF64");
+    TUnk7F00F128(AFrontEndMainMenuState *a_pState) __asm__("fn_7F00F128");
+    virtual void Unk01() __asm__("fn_7F00F170");
+    virtual void Unk02() __asm__("fn_7F00F2C4");
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F00F4E4");
+    virtual void Unk06(TFLOAT a_fDeltaTime) __asm__("fn_7F00F2C8");
+    virtual void Unk07() __asm__("fn_7F00F4E0");
+    virtual void Unk08() __asm__("fn_7F00F4DC");
 
-    TUINT8 m_aUnk18[0x30 - 0x18];
+    TUINT8 m_aUnk18[0x44 - 0x18];
 };
 
 class TUnk7F00D59C : public TUnk7F00B270 {
