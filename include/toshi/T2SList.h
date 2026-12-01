@@ -59,6 +59,20 @@ public:
 
         T2GenericSList::Node *m_pNode; // 0x0
     };
+
+    // OpenBarnyard's: the list is cleared when it goes (AAINetwork).
+    ~T2SList() { Clear(); }
+
+    // Deletes every node (AAINetwork).
+    void DeleteAll()
+    {
+        while (Begin() != End())
+            delete static_cast<T *>(PopFront());
+    }
+
+    // Unlinks the node at a_oIt (AAINetwork). It hides the base's
+    // Erase(Node *, Node *): call that one as T2GenericSList::Erase.
+    T2GenericSList::Node *Erase(Iterator a_oIt) { return T2GenericSList::Erase(a_oIt.m_pNode, a_oIt.m_pNode->Next()); }
 };
 
 #endif

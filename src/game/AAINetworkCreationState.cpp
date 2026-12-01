@@ -1,4 +1,4 @@
-// Unit 0x7F1ADB7C-0x7F1B4744: the AI network code and AAINetworkCreationState.
+// Unit 0x7F1B1768-0x7F1B4744: AAINetworkCreationState, the AI network editor.
 // Only the class registration is written (from the class stub); the class
 // layout is a placeholder of the right size, and the rest of the unit is
 // still the original's code.

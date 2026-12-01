@@ -2724,8 +2724,13 @@ game/Unk7F1ACA78.cpp:
 game/AAIMoveSolver.cpp:
 	.vmtext     start:0x7F1AD1B8 end:0x7F1ADB7C
 
+game/AAINetwork.cpp:
+	.vmtext     start:0x7F1ADB7C end:0x7F1B1768
+	.rodata     start:0x80096488 end:0x80096918
+	.sdata      start:0x80195C58 end:0x80195C88
+
 game/AAINetworkCreationState.cpp:
-	.vmtext     start:0x7F1ADB7C end:0x7F1B4744
+	.vmtext     start:0x7F1B1768 end:0x7F1B4744
 	.ctors      start:0x7F314F24 end:0x7F314F28
 	.dtors      start:0x7F315800 end:0x7F315804
 
