@@ -25,6 +25,7 @@ public:
 
     TINT Unk7F0C4794(TINT a_iId) __asm__("fn_7F0C4794");
     void Unk7F0C4630(AEnemy *a_pEnemy) __asm__("fn_7F0C4630");
+    TINT Unk7F0C4768(TINT a_iId) __asm__("fn_7F0C4768");
 
     static TUnk80195AE0 *ms_pSingleton __asm__("lbl_80195AE0");
 };

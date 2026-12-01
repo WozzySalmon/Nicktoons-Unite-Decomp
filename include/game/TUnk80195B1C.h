@@ -42,7 +42,10 @@ struct TUnk80195B1CObject {
     TFLOAT m_fUnkDC;       // 0xDC
     TUINT8 m_aUnkE0[0x4];  // 0xE0..0xE3
     TFLOAT m_fUnkE4;       // 0xE4
-    TUINT8 m_aUnkE8[0x10]; // 0xE8..0xF7
+    TFLOAT m_fUnkE8;       // 0xE8
+    TFLOAT m_fUnkEC;       // 0xEC
+    TFLOAT m_fUnkF0;       // 0xF0
+    TFLOAT m_fUnkF4;       // 0xF4
     TFLOAT m_fUnkF8;       // 0xF8
     TUINT8 m_aUnkFC[0x28]; // 0xFC..0x123
     TFLOAT m_fUnk124;      // 0x124: APropShieldGenerator's fade-out limit
@@ -100,7 +103,10 @@ struct TUnk7F0F5E48Object {
     TFLOAT m_fUnkDC;      // 0xDC
     TUINT8 m_aUnkE0[0x4]; // 0xE0..0xE3
     TFLOAT m_fUnkE4;      // 0xE4
-    TUINT8 m_aUnkE8[0x10]; // 0xE8..0xF7
+    TFLOAT m_fUnkE8;       // 0xE8
+    TFLOAT m_fUnkEC;       // 0xEC
+    TFLOAT m_fUnkF0;       // 0xF0
+    TFLOAT m_fUnkF4;       // 0xF4
     TFLOAT m_fUnkF8;      // 0xF8
     TUINT8 m_aUnkFC[0x28]; // 0xFC..0x123
     TFLOAT m_fUnk124;     // 0x124

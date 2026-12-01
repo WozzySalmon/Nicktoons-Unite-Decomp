@@ -22,6 +22,9 @@ class TUnk80195718 {
 public:
     TUnk80195718Inner *m_pUnk0;     // 0x0
     TUnk80195718Inner *m_pUnk4;     // 0x4
+    TUnk80195718Inner *m_pUnk8;     // 0x8
+    TUnk80195718Inner *m_pUnkC;     // 0xC
+    TUnk80195718Inner *m_pUnk10;    // 0x10: APlankton reads it
 
     static TUnk80195718 *ms_pSingleton __asm__("lbl_80195718");
 };

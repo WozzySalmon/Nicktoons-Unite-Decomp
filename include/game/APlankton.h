@@ -2,34 +2,118 @@
 #define GAME_APLANKTON_H
 
 #include "game/AEnemyBoss.h"
+#include "game/TUnk7F1DC898.h"
+#include "game/TUnk7F1E5D34.h"
+#include "game/TUnk7F1E7DC8.h"
+#include "toshi/TPString8Static.h"
+#include "toshi/TRef.h"
 
-// Placeholder for the plankton boss (0x770 bytes), whose unit is
-// game/Unk7F106104.cpp and whose TClass parent is AEnemyBoss. Only the
-// members APlanktonSchedule's overrides read are declared here.
+class AModelInstance;
+class AAnimationBreakpoint;
+class ANTWorldEntity;
+class TVector4;
+class ASSeq;
+
+// The plankton boss (0x770 bytes, align 16). Its TClass parent is AEnemyBoss.
+// The code is in src/game/APlankton.cpp (was game/Unk7F106104.cpp).
 class APlankton : public AEnemyBoss {
+    TDECLARE_CLASS();
+
 public:
-    static TClass ms_oClass;
+    APlankton();
+    virtual ~APlankton(); // slot 1: inline
 
-    APlankton(const TPString8 &a_rName) __asm__("fn_7F10619C");
+    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
+    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
+    virtual void Unk7F083C50(); // slot 22
+    virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime); // slot 25
+    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void Unk7F084654(); // slot 35
+    virtual void Unk7F084690(); // slot 46
+    virtual void Unk7F07E24C(); // slot 99: inline
+    virtual TFLOAT Unk7F080494(); // slot 115
+    virtual TINT Unk7F0804B8(); // slot 119: inline
+    virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133
+    virtual void *Unk7F079730(); // slot 134
+    virtual void Unk7F0797A4(); // slot 136
+    virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
+    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
+    virtual TINT Unk145(); // slot 145: inline
+    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
+    virtual TINT Unk7F0C0840(); // slot 158: inline
+    virtual TFLOAT Unk7F0C3D00(); // slot 179
+    virtual TINT Unk180(void *a_pUnk); // slot 180: inline
 
-    // APlanktonBehaviour's slot 14 calls these two state helpers; their
-    // code is in game/Unk7F106104.cpp and reads the state at 0x428.
-    TINT Unk7F107A98() __asm__("fn_7F107A98");
-    TINT Unk7F1072A0() __asm__("fn_7F1072A0");
+    void Unk7F106ED4();
+    TINT Unk7F1072A0();
+    TINT Unk7F107A98();
+    void Unk7F1080C8();
+    TINT Unk7F108260(TFLOAT a_fDeltaTime);
+    TINT Unk7F108378();
+    void Unk7F10886C();
+    void Unk7F1088F8();
+    void Unk7F108B70();
+    void Unk7F108DEC(TFLOAT a_fDeltaTime);
+    void Unk7F1090B8();
+    void Unk7F1090DC();
+    void Unk7F109158(TFLOAT a_fDeltaTime);
+    void Unk7F109378();
+    TINT Unk7F109538();
 
-    TUINT8 m_aUnk410[0x18]; // 0x410..0x427
-    TINT m_iUnk428;         // 0x428: 1 in slot 19's first case
-    TUINT8 m_aUnk42C[0x8];  // 0x42C..0x433
-    TINT m_iUnk434;         // 0x434: 1 in schedule 0xB5
-    TUINT8 m_aUnk438[0x470 - 0x438]; // 0x438..0x46F
-    // The behaviour's m_pUnk0C points 0x10 into APlankton: its reads at
-    // m_pUnk0C+0x460/470/490/4B0 are these members at +0x470/480/4A0/4C0.
-    TVector4 m_v470;      // 0x470
-    TVector4 m_v480;      // 0x480
-    TUINT8 m_aUnk490[0x4A0 - 0x490]; // 0x490..0x49F
-    TVector4 m_v4A0;      // 0x4A0
-    TUINT8 m_aUnk4B0[0x4C0 - 0x4B0]; // 0x4B0..0x4BF
-    TVector4 m_v4C0;      // 0x4C0
+    TRef<AModelInstance> m_oUnk410; // 0x410: "ch_l_locator"
+    TRef<AModelInstance> m_oUnk414; // 0x414: "ch_r_locator"
+    TINT m_iUnk418;                 // 0x418: "ch_l_eye"
+    TINT m_iUnk41C;                 // 0x41C: "ch_r_eye"
+    TINT m_iUnk420;                 // 0x420: "mouthl"
+    TINT m_iUnk424;                 // 0x424: "mouthr"
+    TINT m_iUnk428;                 // 0x428: the movement state
+    TINT m_iUnk42C;                 // 0x42C: 6
+    TINT m_iUnk430;                 // 0x430: remaining floor dashes
+    TINT m_iUnk434;                 // 0x434: spawned-minion counter
+    TINT m_iUnk438;                 // 0x438: spawn minions
+    TINT m_iUnk43C;                 // 0x43C: next minion spawn point
+    TINT m_iUnk440;                 // 0x440: dash-to-target
+    TINT m_iUnk444;                 // 0x444: dash-to-centre
+    TINT m_iUnk448;                 // 0x448: bomb stuck to the boss
+    TFLOAT m_fUnk44C;               // 0x44C
+    TINT m_iUnk450;                 // 0x450: state timer
+    TUINT8 m_aUnk454[0xC];          // 0x454..0x45F
+    TVector4 m_vUnk460;             // 0x460: the current destination
+    TVector4 m_v470;             // 0x470..0x4C0: waypoint 0..4
+    TVector4 m_v480;
+    TVector4 m_v490;
+    TVector4 m_v4A0;
+    TVector4 m_v4B0;
+    TVector4 m_v4C0;                // 0x4C0
+    TVector4 m_v4D0;             // 0x4D0: "centreway"
+    ANTWorldEntity *m_pUnk4E0;      // 0x4E0: "alarmlight01"
+    TINT m_iUnk4E4;                 // 0x4E4
+    void *m_apUnk4E8[4];            // 0x4E8: active pulse grenades
+    TFLOAT m_fUnk4F8;               // 0x4F8
+    TFLOAT m_fUnk4FC;               // 0x4FC: time until the next grenade
+    TINT m_iUnk500;                 // 0x500: next grenade slot
+    TUINT8 m_aUnk504[0xC];          // 0x504..0x50F
+    TUnk7F1DC898 m_aUnk510[2];      // 0x510, 0x5D0: "floorway0%d"
+    TUnk7F1E7DC8 m_aUnk690[2];      // 0x690, 0x6E0
+    TUINT8 m_aUnk730[0x20];         // 0x730..0x74F
+    class APropBomb *m_pUnk750;     // 0x750
+    TINT m_aiUnk754[2];             // 0x754: active bubble effects
+    TFLOAT m_fUnk75C;               // 0x75C: beam charge
+    TFLOAT m_fUnk760;               // 0x760: minion spawn timer
+    TINT m_iUnk764;                 // 0x764: minion spawn count
+    TUINT8 m_aUnk768[0x8];          // 0x768..0x76F
 };
+
+inline void APlankton::Unk7F07E24C() { AEnemy::Unk7F07E24C(); }
+inline TINT APlankton::Unk7F0804B8() { return 0; }
+inline TINT APlankton::Unk145() { return 0x19; }
+inline TINT APlankton::Unk7F0C0840()
+{
+    // Not decompiled yet: the original is 0x78 bytes.
+}
 
 #endif

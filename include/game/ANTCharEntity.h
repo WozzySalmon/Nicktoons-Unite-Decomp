@@ -95,7 +95,7 @@ public:
     virtual TBOOL Unk7F0804A0() __asm__("fn_7F0804A0"); // slot 116: returns 1
     virtual void Unk7F0804A8() __asm__("fn_7F0804A8"); // slot 117
     virtual void Unk7F0804B0() __asm__("fn_7F0804B0"); // slot 118
-    virtual void Unk7F0804B8() __asm__("fn_7F0804B8"); // slot 119
+    virtual TINT Unk7F0804B8() __asm__("fn_7F0804B8"); // slot 119
     virtual void Unk7F0804C0() __asm__("fn_7F0804C0"); // slot 120
     virtual void Unk7F0804C4() __asm__("fn_7F0804C4"); // slot 121
     virtual void Unk7F07DA44(TINT a_iUnk) __asm__("fn_7F07DA44"); // slot 122

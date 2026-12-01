@@ -12135,3 +12135,10 @@ Findings worth keeping:
 - `fn_7F053E48` matches with the record's `m_iUnk18` stored last in the source: the scheduler moves it first.
 - `TMatrixStack::Top`/`Pop` are defined here (`Top__12TMatrixStack`, `Pop__12TMatrixStack`); `Pop` returns the new top. `TRenderInterface` holds the stack at 0x190.
 - `ANTEntityManager.cpp` declares `fn_7F0538E4` with a name string as its third argument, but the function copies a `TVector4` from `r5`. One of the two is wrong; the declaration only got its new label here.
+- NonMatching, linked from the original bytes. 23 of 50 functions verify; 26 are empty bodies with the original's size (the swarm's drafts are in the swarm's `tmp/drafts/APlankton_job_drafts.cpp`, but they were far off).
+- APlankton is the plankton boss (0x770 bytes, align 16, parent AEnemyBoss). ANTCharEntity sits at +0x10, so the entity's position `m_vTranslation` is at APlankton+0x70 (not the `m_vUnk70` member, which is at +0x80).
+- Slot 147 passes its argument to AEnemyBoss's and then calls the schedule's slot 12 (`Unk7F1C1548`, offset 0x60) on `FindComponent<APlanktonSchedule>()` with no null check. Slot 6 returns ANTCharEntity's result. Slot 99 calls AEnemy's version (`fn_7F0BEF34`), not AEnemyBoss's.
+- `fn_7F1072A0`'s two distance tests return 1 when the boss is *not* within 0.5 of the target (`!(d <= 0.25f)`, giving `cror un, eq, lt; bso`).
+- `fn_7F1090B8` matches with the source order 0x4F8, 0x4FC, 0x500.
+- `fn_7F1090DC` (stubbed) calls slot 42 of the alarm light (`m_pUnk4E0`, an ANTWorldEntity) with `(this as ANTCharEntity, 0)`; ANTWorldEntity.h declares slot 42 with no arguments.
+- `TUnk80195718` gets pointers at 0x8, 0xC and 0x10 (APlankton reads 0x10).
