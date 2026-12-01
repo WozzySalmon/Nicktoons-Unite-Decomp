@@ -155,7 +155,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
     }
 
     if (m_pProbe->m_pUnk20 != TNULL && m_pProbe->m_pUnk20->m_iUnk3C == 2) {
-            ANTCharEntity *pObstruction = m_pProbe->m_pUnk20;
+            ANTCharEntity *pObstruction = static_cast<ANTCharEntity *>(m_pProbe->m_pUnk20->m_pUnk34);
             AMotorComponent *pTheirMotor = pObstruction->m_oComponents.m_pMotor;
             if (pTheirMotor != TNULL) {
                 TFLOAT fDistSq = (vGoal.x - a_rvStart.x) * (vGoal.x - a_rvStart.x) +

@@ -4,6 +4,7 @@
 #include "game/ANTEntityComponent.h"
 #include "toshi/TClass.h"
 #include "toshi/TVector4.h"
+#include "game/TUnk7F068444.h"
 
 class ANTCharEntity;
 
@@ -21,7 +22,12 @@ public:
     TINT CheckFlyMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TUINT a_uiFlags) __asm__("fn_7F1BC054");
 
     TUINT8 m_aUnk18[0x8];    // 0x18..0x1F
-    ANTCharEntity *m_pUnk20; // 0x20: the last obstruction entity
+    // 0x20: the collision object of the last obstruction; its owner (0x34)
+    // is the entity, its owner kind (0x3C) 2 for a moving one.
+    TUnk7F068444 *m_pUnk20;
+    TUINT8 m_aUnk24[0xC];    // 0x24..0x2F
+    // 0x30: the obstruction's normal, zero when there is none (AAISteer).
+    TVector4 m_vObstructionNormal;
 };
 
 #endif
