@@ -1262,10 +1262,12 @@ game/APlanktonSchedule.cpp:
 	.rodata     start:0x8006FD90 end:0x80070008
 	.bss        start:0x801298E8 end:0x80129990
 
-game/Unk7F10AF08.cpp:
+game/ACrocker.cpp:
 	.vmtext     start:0x7F10AF08 end:0x7F111658
 	.ctors      start:0x7F314C0C end:0x7F314C10
 	.dtors      start:0x7F3154F0 end:0x7F3154F4
+	.rodata     start:0x80070008 end:0x80070C08
+	.bss        start:0x80129990 end:0x80129B60
 
 game/ACrockerBehaviour.cpp:
 	.vmtext     start:0x7F111658 end:0x7F1125A0

@@ -28,8 +28,9 @@ public:
     void Unk7F113820();
 
     // Called with the schedule as its this pointer at 0x7F113488; its body
-    // is in ACrocker's unit.
-    TFLOAT Unk7F110898() __asm__("fn_7F110898");
+    // is in ACrocker's unit, written there as a function of the boss (it
+    // reads the stage at 0x410).
+    TFLOAT Unk7F110898() __asm__("Unk7F110898__FPC8ACrocker");
 };
 
 // The schedule definitions built by InitialiseClass.

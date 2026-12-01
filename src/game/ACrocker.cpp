@@ -1,0 +1,538 @@
+// Unit 0x7F10AF08-0x7F111658 (was game/Unk7F10AF08.cpp): ACrocker.
+// The wand-wielding boss. The stage changes the pattern of power drains,
+// missiles, toy blasts and grunt spawns; the wand has bone-attached effects.
+
+#include <new>
+// The original's .rodata has TRenderName.h's message after "bad_alloc".
+#include "toshi/TRenderName.h"
+// The two strings of this header sit between the TRenderName message and
+// the first string this file uses.
+#include "toshi/TTextureFactory.h"
+#include "toshi/TPString8Static.h"
+#include "toshi/TStringManager.h"
+#include "game/ACrocker.h"
+#include "game/ACrockerBehaviour.h"
+#include "game/ACrockerSchedule.h"
+#include "game/AAnimatableObject.h"
+#include "game/ANTWorldEntityAnimated.h"
+#include "game/AAnimationBreakpointParticles.h"
+#include "game/APlayerEntity.h"
+#include "game/ASoundManager.h"
+#include "game/APropCrockerValve.h"
+#include "game/TUnk80195B1C.h"
+#include "game/TUnk80195C20.h"
+#include "game/TUnk80195AE0.h"
+#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/TUnk80195D14.h"
+#include "game/TUnk80195960.h"
+#include "game/TUnk7F111F98.h"
+#include "game/TUnk7F16D5C4.h"
+#include "game/TUnk7F10F500.h"
+#include "game/TUnk7F110914.h"
+#include "game/AApplication.h"
+#include "game/AAISteer.h"
+#include "game/APlayerBehaviour.h"
+#include "game/ARandom.h"
+#include "game/ASSeqState.h"
+#include "toshi/TMatrix44.h"
+
+// Functions of other units that the code calls but whose class is not known.
+class TUnk7F01C4FC;
+void Unk7F1C79A4() __asm__("fn_7F1C79A4");
+TINT Unk7F1C7A24() __asm__("fn_7F1C7A24");
+void Unk7F1FE384(void *a_pObj, void *a_pPlayer) __asm__("fn_7F1FE384");
+void Unk7F1FE4A4(void *a_pObj, TFLOAT a_fValue) __asm__("fn_7F1FE4A4");
+TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
+void Unk800092B8(void (*a_pFn)()) __asm__("fn_800092B8");
+
+// The pooled animation and locator names, in the order of the static
+// initialiser (all are TPString8Statics in .bss).
+TPString8Static s_strCrockerBoss = "crocker_boss";
+TPString8Static s_strCrockerIdle = "idle_lp";
+TPString8Static s_strCrockerLaugh = "laugh";
+TPString8Static s_strCrockerStrafestart = "strafe_start";
+TPString8Static s_strCrockerStrafe = "strafe";
+TPString8Static s_strCrockerStrafeend = "strafe_end";
+TPString8Static s_strCrockerRecharge = "recharge";
+TPString8Static s_strCrockerKnockback = "knock_back";
+TPString8Static s_strCrockerFlyright = "fly_right";
+TPString8Static s_strCrockerFlyleft = "fly_left";
+TPString8Static s_strCrockerFallstart = "fall_start";
+TPString8Static s_strCrockerFallloop = "fall_loop";
+TPString8Static s_strCrockerFallend = "fall_end";
+TPString8Static s_strCrockerReturn = "return";
+TPString8Static s_strCrockerAttackpowerdrain = "attack_power_drain";
+TPString8Static s_strCrockerAttackrapidmissiles = "attack_rapid_missiles";
+TPString8Static s_strCrockerAttacktoyblast = "attack_toy_blast";
+TPString8Static s_strCrockerAttackspawngrunts = "attack_spawn_grunts";
+TPString8Static s_strCrockerSpawngruntfire = "spawn_grunt_fire";
+TPString8Static s_strCrockerPowerdrainfireleft = "power_drain_fire_left";
+TPString8Static s_strCrockerPowerdrainfireright = "power_drain_fire_right";
+TPString8Static s_strCrockerToyblastfire = "toy_blast_fire";
+TPString8Static s_strCrockerRapidmissilefire = "rapid_missile_fire";
+TPString8Static s_strCrockerKnockbackend = "knockback_end";
+TPString8Static s_strCrockerStrafebegincharge = "strafe_begin_charge";
+
+extern TINT lbl_801973F4 __asm__("lbl_801973F4");
+extern TFLOAT lbl_801973F8 __asm__("lbl_801973F8");
+extern TFLOAT lbl_801973FC __asm__("lbl_801973FC");
+extern TUnk80195AE0 *lbl_80195AE0 __asm__("lbl_80195AE0");
+extern void *lbl_80195DA8 __asm__("lbl_80195DA8");
+extern TPString8 lbl_800E86DC __asm__("lbl_800E86DC");
+TString8 s_strRechargeName;
+extern TPString8 lbl_80196EFC __asm__("lbl_80196EFC");
+extern TPString8 lbl_80196F08 __asm__("lbl_80196F08");
+extern TPString8 lbl_80196EF0 __asm__("lbl_80196EF0");
+extern TPString8 lbl_80196EE4 __asm__("lbl_80196EE4");
+extern TUnk80195C20 *lbl_80195C20 __asm__("lbl_80195C20");
+extern TUnk80195960 *lbl_80195960 __asm__("lbl_80195960");
+TINT g_aCrockerStateVtable[31];
+
+TClass *ACrocker::GetClass() const { return &ms_oClass; }
+TObject *ACrocker::CreateTObject() { return new ACrocker(); }
+TObject *ACrocker::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ACrocker(); }
+void ACrocker::InitialiseClass() {}
+void ACrocker::DeinitialiseClass() {}
+
+ACrocker::ACrocker()
+    : AEnemyBoss(s_strCrockerBoss.m_oString), m_oUnk5B0(1.2f, 3.0f, 0.3f, 30.0f)
+{
+    // Not decompiled yet: the original is 0xB80 bytes.
+}
+
+ACrocker::~ACrocker()
+{
+    // Not decompiled yet: the original is 0x3C0 bytes.
+}
+
+// Helpers built from the object's state flags.
+void TUnk7F10F500::Unk7F10F654() { m_iUnkC = 1; }
+void TUnk7F10F500::Unk7F10F660() { m_iUnkC = 0; }
+
+void Unk7F10EC48();
+void Unk7F110914(TUnk7F110914 *a_pRecord, const TCHAR *a_szName);
+void Unk7F110B14(TUnk7F110AD4 *a_pRecord, TUnk7F110914 *a_pValue);
+void Unk7F110B24(TUnk7F110AD4 *a_pRecord);
+
+void Unk7F10EC48()
+{
+    (&s_strRechargeName)->~TString8();
+}
+
+// ---- waypoint-list helpers -----------------------------------------------
+
+static void Unk7F110958(TUnk7F110914 *a_pRecord);
+static void Unk7F110988(TUnk7F110914 *a_pRecord, const TCHAR *a_szName);
+static void Unk7F111074(TUnk7F111074 *a_pList, TINT a_iFirst, TINT a_iLast);
+static TINT Unk7F1110AC(const TUnk7F111074 *a_pList);
+static TINT Unk7F1110B4(const TUnk7F111074 *a_pList, TINT a_iIndex);
+static void Unk7F1110C0(TUnk7F111074 *a_pList, TINT a_iIndex);
+static void Unk7F11051C(ACrocker *a_pBoss);
+
+TFLOAT Unk7F110898(const ACrocker *a_pBoss)
+{
+    switch (a_pBoss->m_iUnk410) {
+    case 2: return 11.5f;
+    default: return 8.5f;
+    }
+}
+
+TUnk7F110914::TUnk7F110914()
+    : m_iUnk0(0)
+{
+}
+
+void Unk7F1108D4(TUnk7F110914 *a_pRecord, TINT a_iFlag)
+{
+    Unk7F110958(a_pRecord);
+    if (a_iFlag & 1)
+        TFree(a_pRecord);
+}
+
+void Unk7F110914(TUnk7F110914 *a_pRecord, const TCHAR *a_szName)
+{
+    if (a_pRecord->m_iUnk0 == 0) {
+        a_pRecord->m_iUnkD0 = 0;
+        Unk7F110988(a_pRecord, a_szName);
+        a_pRecord->m_iUnk0 = 1;
+    }
+}
+
+void Unk7F110958(TUnk7F110914 *a_pRecord)
+{
+    if (a_pRecord->m_iUnk0)
+        a_pRecord->m_iUnk0 = 0;
+}
+
+TINT Unk7F110970(const TUnk7F110914 *a_pRecord) { return a_pRecord->m_iUnkD0; }
+
+TVector4 *Unk7F110978(TUnk7F110914 *a_pList, TINT a_iIndex)
+{
+    return &a_pList->m_avUnk10[a_iIndex];
+}
+
+void Unk7F110988(TUnk7F110914 *a_pRecord, const TCHAR *a_szName)
+{
+    // Not decompiled yet: the original is 0x14C bytes.
+}
+
+TUnk7F110AD4::TUnk7F110AD4()
+    : m_pUnk0(TNULL), m_pUnk4(TNULL)
+{
+}
+
+void Unk7F110B14(TUnk7F110AD4 *a_pRecord, TUnk7F110914 *a_pValue) { a_pRecord->m_pUnk0 = a_pValue; }
+void Unk7F110B1C(TUnk7F110AD4 *a_pRecord, TUnk7F110B68Node *a_pValue) { a_pRecord->m_pUnk4 = a_pValue; }
+
+void Unk7F110B24(TUnk7F110AD4 *a_pRecord)
+{
+    Unk7F111074(&a_pRecord->m_oUnk8, 0, Unk7F110970(a_pRecord->m_pUnk0));
+}
+
+TBOOL Unk7F110B68(TUnk7F110AD4 *a_pRecord, TVector4 &a_rOut)
+{
+    // Not decompiled yet: the original is 0xFC bytes.
+}
+
+// ---- the state that plays the stage's cut scene --------------------------
+
+TUnk7F110EBC *Unk7F110EBC(TUnk7F110EBC *a_pState, ACrocker *a_pBoss)
+{
+    Unk7F1C79A4();
+    a_pState->m_pUnk0 = (void *)g_aCrockerStateVtable;
+    a_pState->m_pUnk64 = a_pBoss;
+    return a_pState;
+}
+
+void Unk7F110F00(TUnk7F110EBC *a_pState)
+{
+    // Not decompiled yet: the original is 0x30 bytes.
+}
+
+void Unk7F110F30(TUnk7F110EBC *a_pState)
+{
+    Unk7F11051C(a_pState->m_pUnk64);
+}
+
+void Unk7F110F54()
+{
+    for (TINT i = 0; i < 4; ++i)
+        Unk7F1FE384(lbl_80195DA8, TUnk80195D14::ms_pSingleton->GetPlayer(i));
+}
+
+void Unk7F110FB0()
+{
+    // Not decompiled yet: the original is 0x60 bytes.
+}
+
+TINT Unk7F111010(TFLOAT a_fDeltaTime)
+{
+    TINT iResult = Unk7F1C7A24();
+    g_oTheApp.m_pUnk30->Update(a_fDeltaTime);
+    Unk7F1FE4A4(lbl_80195DA8, a_fDeltaTime);
+    return iResult;
+}
+
+TUnk7F111074::TUnk7F111074() { SetCount(0); }
+
+void Unk7F111074(TUnk7F111074 *a_pList, TINT a_iFirst, TINT a_iLast)
+{
+    for (TINT i = 0; i < a_iLast - a_iFirst; ++i)
+        *a_pList->At(i) = a_iFirst + i;
+    a_pList->SetCount(a_iLast - a_iFirst);
+}
+
+TINT Unk7F1110AC(const TUnk7F111074 *a_pList) { return a_pList->Count(); }
+
+TINT Unk7F1110B4(const TUnk7F111074 *a_pList, TINT a_iIndex) { return *a_pList->At(a_iIndex); }
+
+void Unk7F1110C0(TUnk7F111074 *a_pList, TINT a_iIndex)
+{
+    *a_pList->At(a_iIndex) = *a_pList->At(a_pList->Count() - 1);
+    a_pList->SetCount(a_pList->Count() - 1);
+}
+
+void ACrocker::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+{
+    // Not decompiled yet: the original is 0xF4 bytes.
+}
+
+// Not written yet: the original function is still linked from the game bytes.
+
+// Not written yet: the original function is still linked from the game bytes.
+
+// Not written yet: the original function is still linked from the game bytes.
+
+// Not written yet: the original function is still linked from the game bytes.
+
+void ACrocker::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+{
+    // Not decompiled yet: the original is 0x14C bytes.
+}
+
+void ACrocker::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
+{
+    // Not decompiled yet: the original is 0x594 bytes.
+}
+
+void ACrocker::Unk7F07C2F0(TINT a_iUnk)
+{
+    // Not decompiled yet: the original is 0x388 bytes.
+}
+
+void ACrocker::Unk7F07C86C(TFLOAT a_fDeltaTime)
+{
+    // Near miss: the original keeps this in r31 and the ANTCharEntity part in
+    // r30; here they are swapped.
+    ANTCharEntity *pChar = this;
+    if (pChar->Unk7F084624() == 1) {
+        switch (m_iUnk414) {
+        case 1:
+            if (!pChar->m_pAnimD0->Unk7F020E64(s_strCrockerFlyleft.m_oString))
+                pChar->m_pAnimD0->PlayAnimation(s_strCrockerFlyleft.m_oString);
+            break;
+        case 2:
+            if (!pChar->m_pAnimD0->Unk7F020E64(s_strCrockerFlyright.m_oString))
+                pChar->m_pAnimD0->PlayAnimation(s_strCrockerFlyright.m_oString);
+            break;
+        }
+    }
+}
+
+TVector4 ACrocker::Unk7F0847A8()
+{
+    TVector4 v = m_vTranslation;
+    v.y -= 3.0f;
+    return v;
+}
+
+void ACrocker::Unk7F10E47C()
+{
+    // Not decompiled yet: the original is 0x118 bytes.
+}
+
+void ACrocker::Unk7F10E594()
+{
+    // Not decompiled yet: the original is 0x138 bytes.
+}
+
+void ACrocker::Unk7F10E6CC()
+{
+    // Not decompiled yet: the original is 0xDC bytes.
+}
+
+void ACrocker::Unk7F10E7A8(TINT a_iEffect)
+{
+    // Not decompiled yet: the original is 0xF4 bytes.
+}
+
+void ACrocker::Unk7F10E89C()
+{
+    // Not decompiled yet: the original is 0x13C bytes.
+}
+
+void ACrocker::Unk7F10E9D8()
+{
+    if (m_pUnk554) {
+        m_pUnk554->Unk7F22CF48(0, 1);
+        m_pUnk554 = TNULL;
+        m_iUnk558 = 0;
+    }
+}
+
+void ACrocker::Unk7F10EA24()
+{
+    // Near miss: the original reads m_iUnk17C after loading the slot.
+    Unk7F07DA44(m_iUnk17C);
+}
+
+void ACrocker::Unk7F10EA60(TINT *a_pCount, ANTWorldEntity **a_pEntities) const
+{
+    TString8 sName;
+    TINT iStage = m_iUnk410;
+    for (TINT i = 0; i < 4; ++i) {
+        sName.Format("Stage%dvalve_0%d", iStage + 1, i + 1);
+        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), sName, TNULL);
+        a_pEntities[i] = ANTWorldEntity::Unk7F0835F0(oName);
+    }
+    *a_pCount = 4;
+}
+
+void ACrocker::Unk7F10EB40(TINT a_iUnk)
+{
+    // Not decompiled yet: the original is 0x68 bytes.
+}
+
+TBOOL ACrocker::Unk7F10EBA8() const { return m_vUnk610.y <= m_fUnk63C; }
+TBOOL ACrocker::Unk7F10EBC4() const
+{
+    // Not decompiled yet: the original is 0x84 bytes.
+}
+
+void ACrocker::Unk7F10EC74(TVector4 &a_rOut) const
+{
+    // Not decompiled yet: the original is 0xF4 bytes.
+}
+
+void ACrocker::Unk7F10ED68(TVector4 &a_rOut1, TVector4 &a_rOut2)
+{
+    // Not decompiled yet: the original is 0x348 bytes.
+}
+
+TBOOL ACrocker::Unk7F10F0B0() const { return (m_vUnk610 - m_vUnk640).MagnitudeSq() >= 0.01f; }
+TBOOL ACrocker::Unk7F10F14C() const { return m_fUnk660 >= 40.0f; }
+void ACrocker::Unk7F10F16C(TFLOAT a_fValue) { m_fUnk66C = a_fValue; }
+TBOOL ACrocker::Unk7F10F174() const { return m_fUnk66C <= 0.0f; }
+
+void ACrocker::Unk7F10F194(TINT a_iHand)
+{
+    // Not decompiled yet: the original is 0x250 bytes.
+}
+
+void ACrocker::Unk7F10F3E4()
+{
+    // Not decompiled yet: the original is 0x11C bytes.
+}
+
+TUnk7F10F500::TUnk7F10F500()
+{
+    m_fUnk0 = 0.0f;
+    m_fUnk4 = 0.0f;
+    m_fUnk8 = 0.0f;
+    m_iUnkC = 0;
+}
+
+void TUnk7F10F500::Unk7F10F524(TFLOAT a_fDeltaTime)
+{
+    // Not decompiled yet: the original is 0xB8 bytes.
+}
+
+void TUnk7F10F500::Unk7F10F5DC(TVector4 &a_rOut)
+{
+    Unk7F312518(m_fUnk0);
+    a_rOut.x = 0.0f;
+    a_rOut.y = Unk7F312518(m_fUnk4) * m_fUnk8 * 0.4f;
+    a_rOut.z = 0.0f;
+    a_rOut.w = 1.0f;
+}
+
+void ACrocker::Unk7F10FD78()
+{
+    TVector4 v;
+    AAIBehaviour *pBehaviour = static_cast<ANTWorldEntity &>(*this).m_oComponents.m_pBehaviour;
+    static_cast<ACrockerBehaviour *>(pBehaviour)->Unk7F111D2C(v);
+    m_vUnk610 = v;
+}
+
+void ACrocker::Unk7F10FDD4(TFLOAT a_fDeltaTime)
+{
+    // Not decompiled yet: the original is 0x21C bytes.
+}
+
+void ACrocker::Unk7F10FFF0()
+{
+    // Not decompiled yet: the original is 0x2F8 bytes.
+}
+
+void ACrocker::Unk7F1104A4(TBOOL a_bOn)
+{
+    if (a_bOn == 1) {
+        if (m_iUnk680 == -1)
+            m_iUnk680 = ASoundManager::ms_pSingleton->Unk7F03CE84(0xA1, *(const TVector3 *)&static_cast<ANTWorldEntity &>(*this).m_vTranslation, -1.0f);
+    } else if (m_iUnk680 != -1) {
+        ASoundManager::ms_pSingleton->Unk7F03D078(m_iUnk680);
+        m_iUnk680 = -1;
+    }
+}
+
+void ACrocker::Unk7F084654()
+{
+    // Not decompiled yet: the original is 0x420 bytes.
+}
+
+void ACrocker::Unk7F07BFF8(TFLOAT a_fDeltaTime)
+{
+    // Not decompiled yet: the original is 0xAC bytes.
+}
+
+void ACrocker::Unk7F10D084(void *a_pArg)
+{
+    // Not decompiled yet: the original is 0x38 bytes.
+}
+
+void ACrocker::Unk7F083C50()
+{
+    // Not decompiled yet: the original is 0x40 bytes.
+}
+
+void ACrocker::Unk7F082814(TBOOL a_bOn)
+{
+    // Not decompiled yet: the original is 0xC8 bytes.
+}
+
+void *ACrocker::Unk7F079730()
+{
+    ACrockerBehaviour *pBehaviour = (ACrockerBehaviour *)ACrockerBehaviour::ms_oClass.CreateObject();
+    pBehaviour->Unk10(static_cast<ANTCharEntity *>(this));
+    pBehaviour->m_pUnk0C = static_cast<ANTCharEntity *>(this);
+    pBehaviour->InsertAfter(&m_oRoot);
+    m_oComponents.Unk7F074AB4(pBehaviour);
+    return pBehaviour;
+}
+
+void ACrocker::Unk7F0797A4()
+{
+    ACrockerSchedule *pSchedule = (ACrockerSchedule *)ACrockerSchedule::ms_oClass.CreateObject();
+    pSchedule->Unk10(static_cast<ANTCharEntity *>(this));
+    pSchedule->m_pUnk0C = static_cast<ANTCharEntity *>(this);
+    pSchedule->InsertAfter(&m_oRoot);
+    m_oComponents.Unk7F074AB4(pSchedule);
+}
+
+void ACrocker::Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fDeltaTime)
+{
+    // Not decompiled yet: the original is 0x150 bytes.
+}
+
+static void Unk7F11051C(ACrocker *a_pBoss)
+{
+    // Not decompiled yet: the original is 0x37C bytes.
+}
+
+TUnk7F110C64 *Unk7F110C64(const TVector4 &a_r1, const TVector4 &a_r2, const TVector4 &a_r3)
+{
+    // Not decompiled yet: the original is 0x90 bytes.
+}
+
+TBOOL Unk7F110CF4(TUnk7F110C64 *a_pObj, const TVector4 &a_rPos)
+{
+    // Not decompiled yet: the original is 0x1C8 bytes.
+}
+
+TINT Unk7F1115F8() { return 1; }
+
+TClass ACrocker::ms_oClass("ACrocker", &AEnemyBoss::ms_oClass, ACrocker::CreateTObject,
+                           ACrocker::CreateTObjectInPlace, ACrocker::InitialiseClass,
+                           ACrocker::DeinitialiseClass, 0x10000, sizeof(ACrocker), 16);
+
+inline TINT ACrocker::Unk145() { return 0x18; }
+
+TBOOL ACrocker::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+{
+    // Not decompiled yet: the original is 0x70C bytes.
+}
+
+void ACrocker::Unk7F082B5C(TFLOAT a_fDeltaTime)
+{
+    // Not decompiled yet: the original is 0xAF8 bytes.
+}
+
+void ACrocker::Unk7F084708()
+{
+    // Not decompiled yet: the original is 0x1E0 bytes.
+}
+
+void ACrocker::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+{
+    // Not decompiled yet: the original is 0x5C0 bytes.
+}

@@ -11903,3 +11903,31 @@ Findings worth keeping:
   - `include/game/TUnk7F11BAB0.h` (used by ACalamitousBehaviour and
     ACalamitousSchedule) is a placeholder for ACalamitous; its two
     functions now use ACalamitous's mangled names.
+- `game/ACrocker.cpp` (was `game/Unk7F10AF08.cpp`) has its real source but stays
+  NonMatching: 43 of 83 functions verify, with the class registration and the
+  static initialiser. ACrocker is the 0x690-byte wand boss (an `AEnemyBoss`):
+  the stage at 0x410, the animation state at 0x414, the aim and strafe
+  vectors at 0x600-0x650 and the waypoint records at 0x678/0x67C.
+  - Not decompiled yet (empty bodies with the original's size): the
+    constructor past its base call (0xB80 bytes), the destructor (0x3C0) and
+    35 more functions. A swarm draft of them is kept outside the repo; it
+    was far from the original (wrong strings, a breakpoint compared with a
+    string, invented member names).
+  - Near misses: `Unk7F07C86C` (this and the ANTCharEntity part swap
+    registers), `Unk7F10EA24` (the original reads `m_iUnk17C` after loading
+    the slot) and `Unk7F10F0B0` (the vector difference's loads are ordered
+    differently, as in ACalamitous's `Unk7F118E68`).
+  - Its vtables are `_vt.8ACrocker` (0x80070498), `_vt.8ACrocker.7TObject`
+    (0x80070A40) and `_vt.8ACrocker.12TUnk7F13ED24` (0x80070478).
+  - The helper objects in `include/game/TUnk7F110914.h` have constructors
+    in this unit: `TUnk7F110914` (an empty 12-step loop for its `TVector4`
+    array), `TUnk7F110AD4` (two null pointers, then its index list) and
+    `TUnk7F111074` (count 0). The record's positions start at 0x10.
+  - The other helpers are written as free functions that take the helper
+    object, as the swarm job named them; the code can't show whether the
+    originals were member functions.
+  - `Unk7F110F54` walks the four players with `TUnk80195D14::GetPlayer`.
+  - `fn_7F110F00` calls `AFadeTransitionState`'s destructor on
+    `TUnk7F110EBC`, so that class probably derives from it.
+  - `Unk7F110898` reads the stage at 0x410; ACrockerSchedule declares it as
+    its own member and now calls it by the name it has here.
