@@ -758,6 +758,7 @@ config.libs = [
             Object(NonMatching, "game/AGUIAudioContext.cpp"),
             Object(NonMatching, "game/TGUIScreen.cpp"),
             Object(NonMatching, "game/TGUIStyle.cpp"),
+            Object(NonMatching, "game/AAIBehaviour.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

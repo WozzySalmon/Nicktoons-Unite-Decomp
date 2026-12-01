@@ -2623,10 +2623,12 @@ game/Unk7F1B6EEC.cpp:
 	.ctors      start:0x7F314F2C end:0x7F314F30
 	.dtors      start:0x7F315808 end:0x7F31580C
 
-game/Unk7F1B73E4.cpp:
+game/AAIBehaviour.cpp:
 	.vmtext     start:0x7F1B73E4 end:0x7F1B9EFC
 	.ctors      start:0x7F314F30 end:0x7F314F34
 	.dtors      start:0x7F31580C end:0x7F315810
+	.rodata     start:0x80097678 end:0x800979B0
+	.bss        start:0x8012CB70 end:0x8012CBA0
 
 game/Unk7F1B9EFC.cpp:
 	.vmtext     start:0x7F1B9EFC end:0x7F1BC44C

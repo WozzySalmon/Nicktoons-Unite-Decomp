@@ -24,7 +24,7 @@ public:
     virtual void Unk9(TFLOAT a_fDeltaTime) __asm__("fn_7F0C0C78"); // slot 9
     virtual void Unk7F1B9C00(TINT a_iUnk) __asm__("fn_7F0C1614"); // slot 11
     virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F0C16A4"); // slot 12
-    virtual void Unk7F1B7758() __asm__("fn_7F0C32E0"); // slot 13
+    virtual TBOOL Unk7F1B7758() __asm__("fn_7F0C32E0"); // slot 13
     virtual TBOOL Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2) __asm__("fn_7F0C21E8"); // slot 25
     virtual TINT Unk7F1B833C(ANTCharEntity *a_pEntity) __asm__("fn_7F0C1200"); // slot 27
     virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F0C206C"); // slot 33

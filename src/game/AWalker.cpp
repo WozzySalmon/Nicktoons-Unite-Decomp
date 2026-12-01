@@ -5,6 +5,7 @@
 #include "game/AWalker.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AAINavigator.h"
+#include "game/AAIBehaviour.h"
 #include "game/AEntityHash.h"
 #include "game/AAnimatableObject.h"
 #include "game/AAnimationBreakpointFrame.h"
@@ -60,7 +61,6 @@ extern const TINT lbl_80197CF8 __asm__("lbl_80197CF8");
 static void Unk7F5A44(void *a_pArg);
 
 TBOOL Unk7F0776EC(TINT a_iState) __asm__("fn_7F0776EC");
-void Unk7F1B8318(void *a_pBehaviour) __asm__("fn_7F1B8318");
 void Unk7F1DC84C() __asm__("fn_7F1DC84C");
 
 TDEFINE_CLASS(AWalker, AEnemyBoss, 0x10000, 16);
@@ -783,7 +783,7 @@ void AWalker::Unk7F0F53E4()
         ANTWorldEntity *pGhost = ANTWorldEntity::Unk7F0835F0(sName);
         TUnk7F0C4380 *pSpawned = TUnk80195AE0::ms_pSingleton->Unk7F0C4380(
             0xF, vTarget, lbl_8012EEC0, 1, 1, pGhost, 1, 0, 1);
-        Unk7F1B8318(pSpawned->m_oComponents.m_pUnk14);
+        pSpawned->m_oComponents.m_pUnk14->Unk7F1B8318();
     }
 }
 

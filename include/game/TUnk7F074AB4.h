@@ -53,7 +53,7 @@ public:
     AAINavigator *m_pNavigator;   // 0xC (entity 0xA8)
     AAISteer *m_pSteer;           // 0x10 (entity 0xAC)
     // 0x14 (entity 0xB0): Unk7F074AB4 stores an AActorComponent here, but the
-    // AI code reads it as an AAIBehaviour (m_iUnk10, fn_7F1B8318).
+    // AI code reads it as an AAIBehaviour (m_iUnk10, AAIBehaviour::Unk7F1B8318).
     AAIBehaviour *m_pUnk14;
 };
 

@@ -34,9 +34,9 @@ public:
     virtual void Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget) __asm__("fn_7F0B0CE4"); // slot 40
     virtual TUnk7F0AEBDCNode *Unk7F1B9C6C() __asm__("fn_7F0B0D50"); // slot 41
     virtual TINT Unk7F1B91EC(ANTCharEntity *a_pEntity) __asm__("fn_7F0B0284"); // slot 42
-    virtual void Unk7F1B9C38() __asm__("fn_7F0AFB60"); // slot 43
-    virtual void Unk7F1B9C44() __asm__("fn_7F0B0E18"); // slot 44
-    virtual void Unk7F1B9C50() __asm__("fn_7F0B1E7C"); // slot 45
+    virtual TFLOAT Unk7F1B9C38() __asm__("fn_7F0AFB60"); // slot 43
+    virtual TFLOAT Unk7F1B9C44() __asm__("fn_7F0B0E18"); // slot 44
+    virtual TFLOAT Unk7F1B9C50() __asm__("fn_7F0B1E7C"); // slot 45
     virtual void Unk7F0B0E4C() __asm__("fn_7F0B0E4C"); // slot 47
     virtual void Unk7F0B0F9C() __asm__("fn_7F0B0F9C"); // slot 48
     virtual void Unk7F0B10DC() __asm__("fn_7F0B10DC"); // slot 49
