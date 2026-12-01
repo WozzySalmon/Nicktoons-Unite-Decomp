@@ -1281,10 +1281,12 @@ game/ACrockerSchedule.cpp:
 	.rodata     start:0x80070ED0 end:0x80071370
 	.bss        start:0x80129B90 end:0x80129CDC
 
-game/Unk7F11399C.cpp:
+game/ACalamitous.cpp:
 	.vmtext     start:0x7F11399C end:0x7F11A790
 	.ctors      start:0x7F314C18 end:0x7F314C1C
 	.dtors      start:0x7F3154FC end:0x7F315500
+	.rodata     start:0x80071370 end:0x80071E40
+	.bss        start:0x80129CDC end:0x80129DB4
 
 game/ACalamitousBehaviour.cpp:
 	.vmtext     start:0x7F11A790 end:0x7F11B138

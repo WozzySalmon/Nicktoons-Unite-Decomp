@@ -8,11 +8,11 @@
 // ((TUINT8 *)m_pUnk0C - 0x10). The fields below are the ones those units read.
 class TUnk7F11BAB0 : public ANTWorldEntity {
 public:
-    // Called with the word before the entity; the code is in ACalamitous's
-    // unit and has no mangled name here.
-    TBOOL Unk7F118E68() __asm__("fn_7F118E68");
-    // Fires the turret: reads the attack index at 0x41C of r3 (ACalamitous' unit).
-    void Unk7F117F2C() __asm__("fn_7F117F2C");
+    // This class is a placeholder for ACalamitous (game/ACalamitous.h); these
+    // two are ACalamitous's functions, called by their names there.
+    TBOOL Unk7F118E68() __asm__("Unk7F118E68__11ACalamitous");
+    // Fires the turret: reads the attack index at 0x41C of r3.
+    void Unk7F117F2C() __asm__("Unk7F117F2C__11ACalamitous");
 
     TUINT8 m_aUnkD0[0x41C - 0xD0];   // 0xD0..0x41B
     TINT m_iUnk41C;                  // 0x41C: the current attack index

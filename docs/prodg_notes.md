@@ -11869,3 +11869,37 @@ Findings worth keeping:
     get the original's `cmpwi 2; beq; ble; cmpwi 3; bne`.
   - `Unk7F084708` reads pi and pi/2 from `.sdata2` (`lbl_801984C8`,
     `lbl_801984CC`).
+- `game/ACalamitous.cpp` (was `game/Unk7F11399C.cpp`) has its real source but stays
+  NonMatching: 31 of 60 functions verify, with the class registration, the
+  destructor and the static initialiser (fourteen pooled strings).
+  ACalamitous is the final boss (0x890 bytes), an `AEnemyBoss` with four
+  turrets (0x4D0), four shields (0x4E0) and the current character index at
+  0x41C.
+  - Not decompiled yet (empty bodies with the original's size): the
+    constructor past its base call (0xD94 bytes) and 25 attack and state
+    functions. A swarm draft of them is kept outside the repo; it was far
+    from the original (wrong slots, raw casts, a float copied into an int).
+  - Near misses: `Unk7F07C2F0` (the original tests 0xA5 with `bgt`, 0xA3
+    with `bge` and 0xA1 with `blt`; ProDG rewrites the constants),
+    `Unk7F084708` (the original indexes its two arrays with two counters),
+    `Unk7F115194` (two instructions swapped) and `Unk7F118E68` (the same
+    instructions in a different order).
+  - The unit owns `.rodata` 0x80071370-0x80071E40 and `.bss`
+    0x80129CDC-0x80129DB4 (the `TClass` and fourteen `TPString8Static`s).
+    The static initialiser matches only with the `TClass` definition before
+    the `TPString8Static` definitions.
+  - The destructor deletes the four shields and the four turrets in one loop,
+    clears 0x854 and destroys the two helpers at 0x500 and 0x560.
+  - Slots 134, 136, 138, 141 and 144 are overrides of ANTCharEntity's
+    slots; slot 144 (`Unk7F07BFF8`) takes a float in the base as well.
+  - `Unk7F117F5C` and `Unk7F118D58` return a `TMatrix44` and a `TVector4` by
+    value (the result's address in r3, `this` in r4). `Unk7F11A074`,
+    `Unk7F11A130`, `Unk7F11A1F0` and `Unk7F11A28C` are static.
+  - `Unk7F11A304`'s second argument is a position (`const TVector3 *`); with
+    none it plays the sound at the boss's translation.
+  - `Unk7F11A3C0` reads the entity's words at 0x3C and 0x40 as objects, but
+    APropStamper reads 0x3C as a type number, so `ANTWorldEntity.h` keeps
+    an int there and this function casts.
+  - `include/game/TUnk7F11BAB0.h` (used by ACalamitousBehaviour and
+    ACalamitousSchedule) is a placeholder for ACalamitous; its two
+    functions now use ACalamitous's mangled names.

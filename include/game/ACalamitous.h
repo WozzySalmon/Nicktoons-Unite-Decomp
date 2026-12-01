@@ -1,13 +1,125 @@
 #ifndef GAME_ACALAMITOUS_H
 #define GAME_ACALAMITOUS_H
 
-#include "toshi/TObject.h"
+#include "game/AEnemyBoss.h"
+#include "toshi/TPString8Static.h"
+#include "toshi/TRef.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TVector4.h"
 
-// A placeholder for the boss whose TClass is tested in
-// AShieldCalamitousCrocker's slot 33. Its unit is game/Unk7F11399C.cpp.
-class ACalamitous {
+class ASSeq;
+
+class ACalamitousBehaviour;
+class ACalamitousSchedule;
+class APropDoor;
+class TUnk7F01C4FC;
+class ACalamitousTurret;
+class AShield;
+class ACalamitousCollisionEntity;
+class ANTEntityManager;
+
+// The final boss (0x890 bytes): a boss with four turrets (one per character),
+// four shields and four spawn points. It keeps the current character index at
+// 0x41C into most of its four-element arrays. Its vtables are
+// _vt.11ACalamitous (0x80071738), _vt.11ACalamitous.7TObject (0x80071CE0) and
+// _vt.11ACalamitous.12TUnk7F13ED24 (0x80071718). The unit's code is in game/ACalamitous.cpp.
+class ACalamitous : public AEnemyBoss {
+    TDECLARE_CLASS();
+
 public:
-    static TClass ms_oClass;
+    ACalamitous();
+    virtual ~ACalamitous(); // slot 1: fn_7F1147F4
+
+    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11: fn_7F114EA0
+    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14: fn_7F119610
+    virtual void Unk7F083414(void *a_pUnk, TINT a_iCount); // slot 20: fn_7F1180B4
+    virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime); // slot 25
+    virtual TVector4 Unk7F0847A8(); // slot 29: fn_7F11A6E8
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33: fn_7F115408
+    virtual void Unk7F084654(); // slot 35
+    virtual void Unk7F084708(); // slot 55: fn_7F1152B4
+    virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133: fn_7F115DCC
+    virtual void *Unk7F079730(); // slot 134
+    virtual void Unk7F0797A4(); // slot 136
+    virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
+    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140: fn_7F11561C
+    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
+    virtual void Unk7F07BFF8(TFLOAT a_fDeltaTime); // slot 144
+    virtual TINT Unk145(); // slot 145: fn_7F11A6E0
+    virtual TINT Unk7F0C0840(); // slot 158: fn_7F11A71C
+    virtual TFLOAT Unk7F0C3D00(); // slot 179: fn_7F11A714
+
+    // Non-virtual functions, named after the address of their original code.
+    void Unk7F115194();
+    static void Unk7F1153D0(void *a_pArg);
+    class APlayerEntity *Unk7F116118();
+    void Unk7F116330();
+    void Unk7F116550(TFLOAT a_fDeltaTime);
+    void Unk7F11688C(TFLOAT a_fDeltaTime);
+    void Unk7F116C88();
+    class APlayerEntity *Unk7F116F24();
+    void Unk7F1173C8();
+    void Unk7F11757C(TFLOAT a_fDeltaTime);
+    void Unk7F1176B0();
+    void Unk7F117A0C();
+    void Unk7F117C28();
+    void Unk7F117F2C();
+    TMatrix44 Unk7F117F5C();
+    void Unk7F118144();
+    void Unk7F1185B4();
+    void Unk7F118A78(TFLOAT a_fDeltaTime);
+    TBOOL Unk7F118E68();
+    TVector4 Unk7F118D58();
+    void Unk7F1196E8(TFLOAT a_fDeltaTime);
+    void Unk7F119750(TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+    void Unk7F119960(TFLOAT a_fDeltaTime);
+    void Unk7F119A98();
+    void Unk7F119DD8(TVector4 &a_rPosition);
+    static TFLOAT Unk7F11A074(TVector4 &a_rOut, const TVector4 &a_rFrom, const TVector4 &a_rTo);
+    static void Unk7F11A130(TVector4 &a_rOut, const TVector4 &a_rDir, TFLOAT a_fAngle);
+    static TFLOAT Unk7F11A1F0(const TVector4 &a_rDir, const TVector4 &a_rFrom, const TVector4 &a_rTo);
+    static void Unk7F11A28C(TVector4 &a_rDir, TFLOAT a_fAngle);
+    void Unk7F11A304(TINT a_iUnk, const TVector3 *a_pPosition);
+    TINT Unk7F11A3B0(TINT a_iUnk);
+    void Unk7F11A3C0(TINT a_iUnk);
+
+    TFLOAT m_fUnk410; // 0x410
+    TFLOAT m_fUnk414; // 0x414
+    TFLOAT m_fUnk418; // 0x418
+    TINT m_iUnk41C;   // 0x41C: the current character (0..3)
+    TINT m_aiUnk420[4]; // 0x420..0x42F: model bone indices
+    TINT m_aiUnk430[4]; // 0x430..0x43F: second set of bone indices
+    TVector4 m_vecUnk440; // 0x440..0x44F
+    TINT m_aiUnk450[8];  // 0x450..0x46F: attack counters and timers
+    TFLOAT m_fUnk470; // 0x470
+    TFLOAT m_fUnk474; // 0x474
+    TFLOAT m_fUnk478; // 0x478
+    TINT m_aiUnk47C[4]; // 0x47C..0x48B
+    TFLOAT m_afUnk48C[4]; // 0x48C..0x49B: turret activation timers
+    TFLOAT m_afUnk49C[4]; // 0x49C..0x4AB: turret attack timers
+    TINT m_iUnk4AC;
+    TVector4 m_vecUnk4B0; // 0x4B0..0x4BF: the boss's old position
+    TVector4 m_vecUnk4C0; // 0x4C0..0x4CF: the player's position
+    ACalamitousTurret *m_apTurret[4]; // 0x4D0..0x4DF
+    AShield *m_apShield[4]; // 0x4E0..0x4EF: one shield per character
+    TINT m_aiUnk4F0[4]; // 0x4F0..0x4FF: spawn offsets
+    TUINT8 m_aUnk500[0x60]; // 0x500..0x55F: the Vlad effect helper
+    TUINT8 m_aUnk560[0x2E0]; // 0x560..0x83F: the other effect helper
+    ANTCharEntity *m_pChar840; // 0x840
+    TUINT8 m_aUnk844[0xC]; // 0x844..0x84F
+    APropDoor *m_pUnk850; // 0x850
+    ACalamitousCollisionEntity *m_pCollision854; // 0x854
+    TFLOAT m_fUnk858; // 0x858
+    TFLOAT m_fUnk85C; // 0x85C
+    TINT m_iUnk860; // 0x860
+    TFLOAT m_fUnk864; // 0x864
+    TINT m_iUnk868; // 0x868
+    TINT m_iUnk86C; // 0x86C
+    TFLOAT m_fUnk870; // 0x870
+    TINT m_iUnk874; // 0x874
+    TUINT8 m_aUnk878[0x8]; // 0x878..0x87F
+    TVector4 m_vecUnk880; // 0x880..0x88F
 };
 
 #endif

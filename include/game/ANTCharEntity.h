@@ -125,7 +125,7 @@ public:
     // or 1; the base declaration must have that argument.
     virtual void Unk7F07F5BC(TINT a_iUnk) __asm__("fn_7F07F5BC"); // slot 142
     virtual void Unk7F080548() __asm__("fn_7F080548"); // slot 143
-    virtual void Unk7F07BFF8() __asm__("fn_7F07BFF8"); // slot 144
+    virtual void Unk7F07BFF8(TFLOAT a_fDeltaTime) __asm__("fn_7F07BFF8"); // slot 144: reads f1
     void Unk7F07FAF0() __asm__("fn_7F07FAF0");
 
     // Component setup helpers (their code is in game/Unk7F0768D4.cpp).
