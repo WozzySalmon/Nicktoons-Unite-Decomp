@@ -64,7 +64,9 @@ void AShieldPopper::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         return;
 
     TUnk7F0A7658 *pOwner = (TUnk7F0A7658 *)((char *)m_pUnk160 - 0x10);
-    pOwner->Unk7F0A3D8C(); // slot 156: the original tests its result
+    // Slot 157 (0x4E8). r4 still holds a_pUnk at the call, so it is passed
+    // through; the original also tests the result, which this doesn't model.
+    pOwner->Unk7F0A3D8C((TINT)a_pUnk);
     if (Unk7F1ED224(a_pUnk) != 0)
         return;
     TUnk7F1ED53C *pEffect = Unk7F1ED1F8();

@@ -30,7 +30,7 @@ public:
     TBOOL Unk7F1A5BB0() __asm__("fn_7F1A5BB0");
     void Unk7F1A5FAC(TINT a_iUnk) __asm__("fn_7F1A5FAC");
 
-    virtual void Unk7F07FA60() __asm__("fn_7F1A66CC");      // slot 110
+    virtual TFLOAT Unk7F07FA60() __asm__("fn_7F1A66CC");      // slot 110
     virtual TINT Unk7F080484() __asm__("fn_7F1A6658");      // slot 111
     virtual void Unk7F07C2F0(TINT a_iUnk) __asm__("fn_7F1A60A4");      // slot 133
     virtual void *Unk7F079730() __asm__("fn_7F1A4928");      // slot 134

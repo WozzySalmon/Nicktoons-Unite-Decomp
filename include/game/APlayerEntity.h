@@ -5,6 +5,8 @@
 
 class TUnk7F0AEAF8;
 class AShield;
+class TUnk7F1E5D34;
+class TUnk7F1E6BEC;
 class APropBomb;
 
 // A player entity (0x540 bytes; its unit is game/Unk7F09B16C.cpp, its
@@ -14,6 +16,7 @@ class APropBomb;
 // slot; its overrides of earlier slots are not declared. The types are
 // guesses (void, no arguments) unless a comment gives the code that shows
 // them: fix a slot's type here when your code calls it.
+class AWeapon;
 class APlayerEntity : public ANTCharEntity {
 public:
     static TClass ms_oClass;
@@ -48,21 +51,25 @@ public:
     virtual void Unk7F0804EC() __asm__("fn_7F0A3B64"); // slot 125
     virtual void Unk7F079814() __asm__("fn_7F09B89C"); // slot 135
 
-    // Other functions in this unit, declared with their addresses so that
-    // the vtable keeps the original layout.
-    void Unk7F09F92C(TINT, TINT, TINT) __asm__("fn_7F09F92C");
-    void Unk7F09D9F8(TFLOAT) __asm__("fn_7F09D9F8");
-    void Unk7F09BD5C(TINT) __asm__("fn_7F09BD5C");
-    void Unk7F0A07C4(TINT, TFLOAT) __asm__("fn_7F0A07C4");
+    virtual void Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) __asm__("fn_7F09F92C"); // slot 6
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F09D9F8"); // slot 11
+    virtual void Unk7F08461C(TINT a_iUnk) __asm__("fn_7F09BD5C"); // slot 18
+    virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F0A07C4"); // slot 25
+    virtual void Unk7F084690() __asm__("fn_7F0A2C20"); // slot 46
+    virtual void Unk7F084708() __asm__("fn_7F09D9A8"); // slot 55
+    virtual void Unk7F084798(TINT, TINT, TINT) __asm__("fn_7F0A2564"); // slot 68
+    virtual TBOOL Unk7F0803DC(TINT a_iState) __asm__("fn_7F0A6EC8"); // slot 95
+    virtual void Unk7F07C2F0(TINT a_iUnk = 0) __asm__("fn_7F0A03BC"); // slot 133
+    virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk) __asm__("fn_7F0A1BC4"); // slot 138
+    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry) __asm__("fn_7F0A20B8"); // slot 140
+    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime) __asm__("fn_7F0A1DC0"); // slot 141
+
+    // Other functions of this unit that subclasses call.
     TBOOL Unk7F0A6934(TINT a_iState) __asm__("fn_7F0A6934");
     void Unk7F09F0B0(TINT a_iUnk) __asm__("fn_7F09F0B0");
-    void Unk7F0A2C20() __asm__("fn_7F0A2C20");
-    void Unk7F09D9A8() __asm__("fn_7F09D9A8");
-    void Unk7F0A2564(TINT, TINT, TINT) __asm__("fn_7F0A2564");
-    void Unk7F0A6EC8(TINT) __asm__("fn_7F0A6EC8");
-    void Unk7F0A1BC4(TINT, void *) __asm__("fn_7F0A1BC4");
-    void Unk7F0A20B8(TINT, void *) __asm__("fn_7F0A20B8");
-    void Unk7F0A1DC0(TFLOAT) __asm__("fn_7F0A1DC0");
+    void Unk7F0A43A4() __asm__("fn_7F0A43A4");
+    TINT Unk7F0A5ACC(void *a_pUnk) __asm__("fn_7F0A5ACC");
+    TINT Unk7F0A6908() __asm__("fn_7F0A6908");
 
     void Unk7F0A0190(TINT a_iUnk) __asm__("fn_7F0A0190");
     // AWeaponPhaseShift reads the weapon state and clears the collision mask.
@@ -80,6 +87,8 @@ public:
     // The shield in this player's 0x3A8 slot (fn_7F0A5660).
     AShield *Unk7F0A5660() __asm__("fn_7F0A5660");
     ANTWorldEntity *Unk7F0A0CE8(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F0A0CE8");
+    // True when the player has at least a_iCost of m_iUnk2E4 and isn't busy.
+    TBOOL Unk7F0A0C94(TINT a_iCost) __asm__("fn_7F0A0C94");
     // Both clear the player's teleport/harvest state (fn_7F0A33DC,
     // fn_7F0A5E1C), called by APropPlayerTeleport.
     void Unk7F0A33DC() __asm__("fn_7F0A33DC");
@@ -95,16 +104,16 @@ public:
     virtual void Unk7F09FC4C(TINT) __asm__("fn_7F09FC4C"); // slot 145: ABob's constructor passes 0
     virtual TBOOL Unk7F0A2B08() __asm__("fn_7F0A2B08"); // slot 146
     virtual TBOOL Unk7F09CFE4() __asm__("fn_7F09CFE4"); // slot 147
-    virtual void Unk7F09B9C8() __asm__("fn_7F09B9C8"); // slot 148
+    virtual void Unk7F09B9C8(TINT a_iUnk) __asm__("fn_7F09B9C8"); // slot 148
     virtual void Unk7F09C968(TINT) __asm__("fn_7F09C968"); // slot 149
-    virtual void Unk7F09D14C() __asm__("fn_7F09D14C"); // slot 150
+    virtual TINT Unk7F09D14C() __asm__("fn_7F09D14C"); // slot 150 (returns an int)
     virtual void Unk7F0A2D5C() __asm__("fn_7F0A2D5C"); // slot 151
     virtual void Unk7F0A2DE0() __asm__("fn_7F0A2DE0"); // slot 152
     virtual void Unk7F09C650() __asm__("fn_7F09C650"); // slot 153
     virtual void Unk7F0A3AE0() __asm__("fn_7F0A3AE0"); // slot 154
     virtual TBOOL Unk7F0A3BDC() __asm__("fn_7F0A3BDC"); // slot 155
     virtual void Unk7F0A3CFC() __asm__("fn_7F0A3CFC"); // slot 156
-    virtual void Unk7F0A3D8C() __asm__("fn_7F0A3D8C"); // slot 157
+    virtual void Unk7F0A3D8C(TINT a_iUnk) __asm__("fn_7F0A3D8C"); // slot 157
     virtual TFLOAT Unk158() = 0; // slot 158: pure
     virtual void Unk7F0A7654() __asm__("fn_7F0A7654"); // slot 159
     virtual TBOOL Unk7F0A56A8() __asm__("fn_7F0A56A8"); // slot 160
@@ -112,7 +121,7 @@ public:
     virtual void Unk7F0A76E4(TINT) __asm__("fn_7F0A76E4"); // slot 162
     virtual TBOOL Unk7F09C768(TINT) __asm__("fn_7F09C768"); // slot 163
     virtual void Unk7F09BDF0() __asm__("fn_7F09BDF0"); // slot 164
-    virtual void Unk7F09D298() __asm__("fn_7F09D298"); // slot 165
+    virtual void Unk7F09D298(TINT a_iUnk) __asm__("fn_7F09D298"); // slot 165
     virtual void Unk7F0A2F74() __asm__("fn_7F0A2F74"); // slot 166
     virtual void Unk7F0A76E8() __asm__("fn_7F0A76E8"); // slot 167
     virtual void Unk7F0A76EC(TINT) __asm__("fn_7F0A76EC"); // slot 168
@@ -134,7 +143,7 @@ public:
     virtual void Unk7F0A4120() __asm__("fn_7F0A4120"); // slot 184
     virtual void Unk7F0A41E4() __asm__("fn_7F0A41E4"); // slot 185
     virtual void Unk7F0A428C() __asm__("fn_7F0A428C"); // slot 186
-    virtual void Unk7F0A433C() __asm__("fn_7F0A433C"); // slot 187
+    virtual void Unk7F0A433C(TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F0A433C"); // slot 187: reads r4 and f1
     virtual void Unk7F0A7704() __asm__("fn_7F0A7704"); // slot 188
     virtual void Unk7F0A4400() __asm__("fn_7F0A4400"); // slot 189
     virtual void Unk7F0A46B0() __asm__("fn_7F0A46B0"); // slot 190
@@ -145,7 +154,7 @@ public:
     virtual const TCHAR *Unk195() = 0; // slot 195: pure; returns the character's name ("Bob")
     virtual TINT Unk7F0A771C() __asm__("fn_7F0A771C"); // slot 196
     virtual TINT Unk7F0A7724(TINT) __asm__("fn_7F0A7724"); // slot 197
-    virtual void Unk7F0A772C() __asm__("fn_7F0A772C"); // slot 198
+    virtual TINT Unk7F0A772C() __asm__("fn_7F0A772C"); // slot 198 (returns an int)
 
     TUINT8 m_aUnk2E0[0x4];        // 0x2E0..0x2E3
     TINT m_iUnk2E4;               // 0x2E4: AWeaponQuarterBackGear's state test
@@ -167,21 +176,23 @@ public:
     TINT m_iUnk380;                  // 0x380
     TFLOAT m_fUnk384;                // 0x384
     TUINT8 m_aUnk388[0x3A8 - 0x388]; // 0x388..0x3A7
-    void *m_pUnk3A8;                 // 0x3A8
+    AShield *m_pUnk3A8;              // 0x3A8: the player's shield
     TUINT8 m_aUnk3AC[0x4];           // 0x3AC..0x3AF
-    void *m_pUnk3B0;                 // 0x3B0
-    void *m_pUnk3B4;                 // 0x3B4
-    TUINT8 m_aUnk3B8[0x4];           // 0x3B8..0x3BB
+    TUnk7F1E6BEC *m_pUnk3B0;         // 0x3B0: a ribbon effect
+    TUnk7F1E5D34 *m_pUnk3B4;         // 0x3B4: the hand effect
+    TINT m_iUnk3B8;                  // 0x3B8
     TINT m_iUnk3BC;                  // 0x3BC
     TUINT8 m_aUnk3C0[0x8];           // 0x3C0..0x3C7
     TINT m_iUnk3C8;                  // 0x3C8
     TINT m_iUnk3CC;                  // 0x3CC
     TINT m_iUnk3D0;                  // 0x3D0
     TUINT8 m_aUnk3D4[0x444 - 0x3D4]; // 0x3D4..0x443
-    TINT m_iUnk444;                  // 0x444
+    AWeapon *m_pUnk444;              // 0x444: the weapon in use (Danny stores his ghost fist)
     TUINT8 m_aUnk448[0x44C - 0x448]; // 0x448..0x44B
     TUnk7F0AEAF8 *m_pUnk44C;       // 0x44C: ADannyBehaviour's slot 25
-    TUINT8 m_aUnk450[0x4DC - 0x450]; // 0x450..0x4DB
+    TFLOAT m_fUnk450;                // 0x450: Danny's damage scale
+    TINT m_iUnk454;                  // 0x454
+    TUINT8 m_aUnk458[0x4DC - 0x458]; // 0x458..0x4DB
     TINT m_iUnk4DC;                // 0x4DC: ATriggerCounter's slot 43
     void *m_pUnk4E0;               // 0x4E0: the entity whose slot 24 APlayerInputComponent reads
     TUINT8 m_aUnk4E4[0x524 - 0x4E4]; // 0x4E4..0x523

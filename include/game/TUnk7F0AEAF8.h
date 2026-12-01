@@ -11,7 +11,11 @@
 // forwards to its behaviour at 0xA0. Its own class is unknown.
 class TUnk7F0AEAF8 : public ANTWorldEntity {
 public:
-    TUINT8 m_aUnkD0[0x2D0 - 0xD0]; // 0xD0..0x2CF
+    TUINT8 m_aUnkD0[0x158 - 0xD0]; // 0xD0..0x157
+    TFLOAT m_fUnk158;             // 0x158
+    TFLOAT m_fUnk15C;             // 0x15C
+    TFLOAT m_fUnk160;             // 0x160
+    TUINT8 m_aUnk164[0x2D0 - 0x164]; // 0x164..0x2CF
     TVector4 m_vUnk2D0;            // 0x2D0
 };
 

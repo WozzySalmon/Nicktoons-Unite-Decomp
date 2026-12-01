@@ -129,9 +129,9 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
         m_iUnk24 = 0;
     }
     if (m_iUnk28 != 0)
-        pPlayer->Unk7F0A3D8C();
+        pPlayer->Unk7F0A3D8C(0);
     if (m_iUnk2C != 0) {
-        pPlayer->Unk7F0A3D8C();
+        pPlayer->Unk7F0A3D8C(1);
         m_iUnk28 = 0;
         m_iUnk2C = 0;
     }
@@ -148,7 +148,7 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
         m_iUnk54 = 0;
     }
     if (m_iUnk58 != 0) {
-        pPlayer->Unk7F09B9C8();
+        pPlayer->Unk7F09B9C8(0);
         m_iUnk58 = 0;
     }
     if (m_iUnk5C != 0) {
@@ -156,7 +156,7 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
         m_iUnk5C = 0;
     }
     if (m_iUnk60 != 0) {
-        pPlayer->Unk7F09B9C8();
+        pPlayer->Unk7F09B9C8(1);
         m_iUnk60 = 0;
     }
     if (m_iUnk40 != 0) {

@@ -107,7 +107,7 @@ TINT ABob::Unk7F084614()
 }
 void ABob::Unk7F08461C(TINT a_iUnk)
 {
-    APlayerEntity::Unk7F09BD5C(a_iUnk);
+    APlayerEntity::Unk7F08461C(a_iUnk);
     if (m_oComponents.m_pUnk14->m_iUnk10 == 0)
         Unk7F0A76EC(a_iUnk);
 }
@@ -118,7 +118,7 @@ void ABob::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
     if (m_iUnk56C != 0 && a_iState != 0x84)
         return;
     if (m_iUnk55C == 0) {
-        APlayerEntity::Unk7F0A07C4(a_iState, a_fTime);
+        APlayerEntity::Unk7F084810(a_iState, a_fTime);
         return;
     }
     if (a_iState != Unk7F084624() && a_iState == 0x83)
@@ -133,7 +133,7 @@ void ABob::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
     if (a_iState != 3 && a_iState != 0x81 && a_iState != 0xB)
         m_oComponents.m_pMotor->Unk7F0BB174(1);
     if ((TUINT32)(a_iState - 0xF) > 1)
-        APlayerEntity::Unk7F0A07C4(a_iState, a_fTime);
+        APlayerEntity::Unk7F084810(a_iState, a_fTime);
 }
 TFLOAT ABob::Unk7F082CE0() { return 0.5f; }
 void ABob::Unk7F084690()
@@ -155,7 +155,7 @@ void ABob::Unk7F084690()
         m_iUnk380 = 0;
         m_fUnk384 = 0.0f;
     }
-    APlayerEntity::Unk7F0A2C20();
+    APlayerEntity::Unk7F084690();
 }
 void ABob::Unk7F084708()
 {
@@ -197,7 +197,7 @@ void ABob::Unk7F084798(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
     }
     m_oComponents.m_pMotor->Unk37(0);
     m_oComponents.m_pMotor->Unk41(0);
-    APlayerEntity::Unk7F0A2564(a_iUnk1, a_iUnk2, a_iUnk3);
+    APlayerEntity::Unk7F084798(a_iUnk1, a_iUnk2, a_iUnk3);
 }
 TINT ABob::Unk7F07EB70(TINT a_iMode)
 {
@@ -281,7 +281,7 @@ void ABob::Unk7F07C86C(TFLOAT a_fDeltaTime)
     if (m_iUnk55C == 1 && Unk7F084624() == 2 && m_iUnk564 == 0)
         m_pUnk560->PlayAnimation(s_strIdleSoaked.m_oString);
     if (!bHandled)
-        APlayerEntity::Unk7F0A1DC0(a_fDeltaTime);
+        APlayerEntity::Unk7F07C86C(a_fDeltaTime);
 }
 TBOOL ABob::Unk7F0A2B08()
 {
@@ -736,10 +736,10 @@ ABob::ABob()
 
 ABob::~ABob()
 {
-    delete (AShieldBob *)m_pUnk3A8;
+    delete m_pUnk3A8;
     if (m_pUnk3B4 != TNULL)
-        ((TUnk7F1E5D34 *)m_pUnk3B4)->Unk7F1E5FC0(3);
-    delete (TUnk7F1E6BEC *)m_pUnk3B0;
+        m_pUnk3B4->Unk7F1E5FC0(3);
+    delete m_pUnk3B0;
     if (m_pUnk558 != TNULL)
         m_pUnk558->Unk7F1F561C(3);
     delete (AWeapon *)m_pUnk54C;

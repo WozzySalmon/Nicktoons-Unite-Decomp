@@ -83,11 +83,12 @@ public:
     TFLOAT m_fUnk12C;      // 0x12C
     TFLOAT m_fUnk130;      // 0x130
     TFLOAT m_fUnk134;      // 0x134
-    TUINT8 m_aUnk138[4];   // 0x138..0x13B
+    union { TUINT8 m_aUnk138[4]; TFLOAT m_fUnk138; }; // 0x138..0x13B
     TFLOAT m_fUnk13C;      // 0x13C
     TUINT8 m_aUnk140[0x154 - 0x140]; // 0x140..0x153
     TFLOAT m_fUnk154;      // 0x154: the ghost fist's speed when flag 4 is set
-    TUINT8 m_aUnk158[0x17C - 0x158]; // 0x158..0x17B
+    TUINT8 m_aUnk158[0x178 - 0x158]; // 0x158..0x177
+    TFLOAT m_fUnk178;      // 0x178: Danny's slot 158
     TFLOAT m_fUnk17C;      // 0x17C: ABob's slot 158 reads it through the singleton
     TFLOAT m_fUnk180;      // 0x180: phase-soldier charge timing (read by APhaseSoldierSummon)
     TFLOAT m_fUnk184;      // 0x184
@@ -100,7 +101,10 @@ public:
 class TUnk8019599CEntry {
 public:
     TFLOAT m_fUnk00;       // 0x0: APickup2 scales its acceleration by this
-    TFLOAT m_fUnk04;       // 0x4: its square is the players' search radius
+    union {                // 0x4: its square is the players' search radius;
+        TFLOAT m_fUnk04;   // ADanny's constructor copies it as an int
+        TINT m_iUnk04;
+    };
     TFLOAT m_fUnk08;       // 0x8: APickupSolid's fn_7F147E90 copies it
     TINT m_iUnk0C;         // 0xC: same function copies it to 0x198
     TINT m_iUnk10;         // 0x10: ADoomsdayTrooperUW starts its two counters at it
