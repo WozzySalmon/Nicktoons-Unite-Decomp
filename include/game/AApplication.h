@@ -106,7 +106,8 @@ public:
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     static TUnk7F0115C4 *ms_pSingleton __asm__("lbl_80195650"); // lbl_80195650
 
-    TINT m_unk00[0x60 / 4];
+    TINT m_unk00[0x5C / 4];
+    AGameState *m_pCurrentState; // 0x5C
     virtual ~TUnk7F0115C4();
 };
 

@@ -54,6 +54,9 @@ public:
 };
 
 // The object in lbl_801956D8: the GUI manager (as in AGameState.cpp).
+// TUnk801956D8.h declares the same object with TUINT32 m_uiUnkD0 when it is
+// included first; only one definition is active in a translation unit.
+#ifndef GAME_TUNK801956D8_H
 class TUnk801956D8 {
 public:
     TUINT8 m_aUnk00[0x4];
@@ -70,6 +73,7 @@ public:
 
     static TUnk801956D8 *ms_pSingleton __asm__("lbl_801956D8");
 };
+#endif
 
 class TUnk801956C4 {
 public:

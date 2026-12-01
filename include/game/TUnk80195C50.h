@@ -12,6 +12,9 @@ public:
     void Unk7F1ABD14(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, const char **a_pUnk3,
                      TINT a_iUnk4, TINT a_iUnk5) __asm__("fn_7F1ABD14");
 
+    TUINT8 m_aUnk00[0x50];
+    TINT m_iUnk50; // 0x50
+
     static TUnk80195C50 *ms_pSingleton __asm__("lbl_80195C50");
 };
 

@@ -15,6 +15,21 @@ public:
     TUINT8 m_aUnk34[0x8];
     class TUnk8019565C3C *m_pUnk3C; // 0x3C: colour arrays read by the save-slot state
 
+    TUINT8 m_aUnk40[0x9C]; // 0x40..0xDB
+    TFLOAT m_fUnkDC;   // 0xDC
+    TUINT8 m_aUnkE0[0x90]; // 0xE0..0x16F
+    TFLOAT m_fUnk170;  // 0x170
+    TUINT8 m_aUnk174[4]; // 0x174
+
+    TFLOAT m_fUnk178;  // 0x178
+    TFLOAT m_fUnk17C;  // 0x17C
+    TFLOAT m_fUnk180;  // 0x180
+    TFLOAT m_fUnk184;  // 0x184
+    TUINT8 m_aUnk188[0x4C]; // 0x188..0x1D3
+    TFLOAT m_fUnk1D4;  // 0x1D4
+    TFLOAT m_fUnk1D8;  // 0x1D8
+    TFLOAT m_fUnk1DC;  // 0x1DC
+
     static TUnk8019565C *ms_pSingleton __asm__("lbl_8019565C");
 };
 

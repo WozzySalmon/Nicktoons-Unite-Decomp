@@ -2,6 +2,7 @@
 #define GAME_TUNK80195958_H
 
 #include "game/AGameState.h"
+#include "game/ANickToonsWorldState.h"
 #include "toshi/Defines.h"
 
 class TUnk80195958;
@@ -25,17 +26,21 @@ public:
     TUnk80195958Inner *m_pUnk58; // 0x58
     TUINT8 m_aUnk5C[4];          // 0x5C..0x5F
     TUnk801959B8 *m_pUnk60;      // 0x60: ATriggerCounter's counter HUD
-    TUINT8 m_aUnk64[0x94 - 0x64]; // 0x64
+    TUINT8 m_aUnk64[0x24];       // 0x64..0x87
+    TINT m_iUnk88;               // 0x88
+    TUINT8 m_aUnk8C[4];          // 0x8C..0x8F
+    TINT m_iUnk90;               // 0x90
     TINT m_iUnk94;               // 0x94
     // APropGoddard's state 4 decrements it and the animation's state 3
     // increments it before playing.
-    TINT m_iUnk98;              // 0x98
+    TINT m_iUnk98;               // 0x98
     TFLOAT m_fUnk9C;             // 0x9C: ACalamitousBehaviour sets this to 1.0f
+    TUINT8 m_aUnkA0[0xC];        // 0xA0..0xAB
+    void *m_pUnkAC;              // 0xAC
+    void *m_pUnkB0;              // 0xB0
 
-    // fn_7F06EFE8 stores a_iUnk at 0x90 and 1 at 0x88.
     void Unk7F06EFE8(TINT a_iUnk) __asm__("fn_7F06EFE8");
-    // The command handlers called by APlayerInputComponent.
-    void Unk7F06E42C(class TInputDevice *a_pDevice) __asm__("fn_7F06E42C");
+    TBOOL Unk7F06E42C(class TInputDevice *a_pDevice) __asm__("fn_7F06E42C");
     void Unk7F06E690(TINT a_iValue) __asm__("fn_7F06E690");
     void Unk7F06E780() __asm__("fn_7F06E780");
 

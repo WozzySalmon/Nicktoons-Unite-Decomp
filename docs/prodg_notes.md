@@ -11099,3 +11099,40 @@ Older notes above use names that are gone; read them as:
   selects one of the two explicitly.
 - `TUnk80195D1C` moved from `AApplication.cpp` to its own header;
   `TUnk7F1D0750` is `AGoddardSaveState.h`'s class.
+- `game/ANickToonsWorldState.cpp` (was `game/Unk7F06D6E0.cpp`) has its real source but stays
+  NonMatching: 28 of 42 functions verify, 2 local static-init globals are
+  UNVERIFIED, and 12 still differ (the constructor/destructor, OnDeactivate,
+  OnInsertion, OnRemoval, OnResume, OnUpdate, Unk7F06E690, Unk7F06E820,
+  Unk7F06EA30, Unk7F06EB10 and Unk7F06EE14). The preceding file
+  `game/Unk7F06D3C0.cpp` (NonMatching) holds the five level-table functions;
+  4 of them verify and `Unk7F06D3C0`'s target is UNVERIFIED because its
+  original still uses the `fn_` name.
+- The level-table file defines the 18-entry, 0x50-byte `s_aNickToonsLevels`
+  (`TLevelEntry`, include/game/TLevelEntry.h) from the original bytes at
+  0x80051A48: level id, directory,
+  WorldCommon file, asset-table pointer, five TRB names, script/render names
+  and the remaining loader words. Paths and TRB names are string literals,
+  and the pointers to tables outside this unit use their existing labels.
+  `Unk7F06D3C0` returns `const TLevelEntry *`; `Unk7F06D544` returns `TWCHAR *`.
+- `TUnk80195958` is the same object as the `ANickToonsWorldState` singleton:
+  its `m_iUnk88/90/98`, `m_fUnk9C`, `m_pUnkAC/B0` and the command handlers
+  `Unk7F06E42C/E690/E780/EFE8` are really the world state's. Until the two
+  classes are merged, both declare the handlers with their original labels
+  (`fn_7F06E42C`...), and this unit defines them through `TUnk80195958`.
+- The effect hooks fn_7F01D090/D0EC/D18C/D1C4/D1FC/D4C0/D4EC/D518/D544/D934/
+  D960/D98C are declared as members of `ACamera` (include/game/ACamera.h),
+  with their original labels; their r3 is the camera/effect object. The
+  in-game menu is created with `new AWeaponUpgradeState()` (main's
+  constructor declaration), not with the former free `Unk7F1D5E3C`.
+- `TUnk801956D8.h` and `ALetterBoxHudElement.h` each declare the GUI manager
+  with the 0xD0 word's real type for their callers (`TUINT32 m_uiUnkD0` /
+  `TINT m_iUnkD0`), guarded so only one definition is active; there is no
+  union. Main's duplicate `TUnk80195C40::m_iUnk518` was removed.
+- `TUnk801959D0` is now `ANTEntityManager`; the trigger-name cleanup calls
+  `Unk7F081A3C` on its singleton. The GUI element at +0xB4 is main's
+  `TUnk7F2AE5C0` member; no placement new is used. The 0x14-byte prefix of
+  `TUnk7F071634` carries the real first eleven slots of lbl_80052D98, slot 11
+  being fn_7F0705A8.
+- The original passes unused flag/float arguments to several of these effect
+  hooks; their declarations include them because the call sites load those
+  registers.

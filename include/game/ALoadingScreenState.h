@@ -133,7 +133,7 @@ public:
 };
 
 void *Unk7F06A114(void *a_pWorld, void *a_pSource, TINT a_iUnk) __asm__("fn_7F06A114");
-void *Unk7F06D544(TINT a_iUnk) __asm__("fn_7F06D544");
+void *Unk7F06D544(TINT a_iUnk);
 TBOOL Unk7F06BFA4(void *a_pWorld, TFLOAT a_fUnk) __asm__("fn_7F06BFA4");
 void Unk7F06C644(void *a_pWorld) __asm__("fn_7F06C644");
 void Unk7F28FC74(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("fn_7F28FC74");

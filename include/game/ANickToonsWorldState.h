@@ -2,21 +2,53 @@
 #define GAME_ANICKTOONSWORLDSTATE_H
 
 #include "game/ANTWorldGameState.h"
+#ifdef ANICKTOONSWORLDSTATE_SOURCE
+#include "game/ALoadingScreenState.h"
+#endif
+#include "game/AHudElement.h"
 #include "toshi/TInputDeviceController.h"
 #include "game/TUnk80195D14.h"
 #include "game/TUnk801956A0.h"
 
 // The object at ANickToonsWorldState+0x64 (named after one of its
-// functions); its functions keep their addresses' names.
-class TUnk7F071634 {
+// functions); its functions keep their addresses' names. Its 0x14-byte
+// data base is followed by a vtable whose slot 11 the world state calls.
+class TWorldStateUnk64Prefix {
+public:
+    TUINT8 m_aUnk00[0x14];
+};
+
+// The first eleven slots of lbl_80052D98 (the world object's vtable at
+// TUnk7F071634+0x14), each named after the function in that slot. Only
+// slot 11 is called here; the others are declared to keep the slot numbers.
+class TWorldStateUnk64VTable : public TWorldStateUnk64Prefix {
+public:
+    virtual void Unk7F070468() = 0;  // slot 1
+    virtual void Delete__7TObject() = 0; // slot 2
+    virtual void Unk7F23A134() = 0;  // slot 3
+    virtual void Unk7F0846D4() = 0;  // slot 4
+    virtual void Unk7F0729AC() = 0;  // slot 5
+    virtual void Unk7F07169C() = 0;  // slot 6
+    virtual void Unk7F085E9C() = 0;  // slot 7
+    virtual void Unk7F083348() = 0;  // slot 8
+    virtual void Unk7F23A158() = 0;  // slot 9
+    virtual void Unk7F08621C() = 0;  // slot 10
+    virtual void Unk7F0705A8() = 0;  // slot 11
+};
+
+class TUnk7F071634 : public TWorldStateUnk64VTable {
 public:
     void Unk7F071634(TFLOAT a_fValue) __asm__("fn_7F071634");
     void Unk7F071664(TFLOAT a_fValue) __asm__("fn_7F071664");
     void Unk7F07123C(TFLOAT a_fValue) __asm__("fn_7F07123C");
     void Unk7F0714CC(TFLOAT a_fValue) __asm__("fn_7F0714CC");
+    void Unk7F0710F4(TFLOAT a_fValue) __asm__("fn_7F0710F4");
+    void Unk7F071384(TFLOAT a_fValue) __asm__("fn_7F071384");
 
-    TUINT8 m_aUnk00[0x160];
-    TINT m_iUnk160;
+    TUINT8 m_aUnk18[0x148]; // 0x18
+    TINT m_iUnk160;        // 0x160
+    TUINT8 m_aUnk164[0x14]; // 0x164..0x177
+    TINT m_iUnk178;        // 0x178
 };
 
 // A pair of values that fn_7F06F36C builds from an input event. The
@@ -63,27 +95,90 @@ public:
     static TUnk80195730 *ms_pSingleton __asm__("lbl_80195730");
 };
 
-// ANickToonsWorldState is 0x12C bytes; only the parts the functions in
-// this unit use are declared. The class's own TClass is registered in
-// game/Unk7F06D3C0.cpp.
+// ANickToonsWorldState is 0x12C bytes; the fields the functions in
+// game/ANickToonsWorldState.cpp use are declared. The virtual overrides are
+// in the same order as the inherited slots (AGameState's, then
+// ANTGameState's); GetClass and the destructor come from TDECLARE_CLASS and
+// ANTWorldGameState.
+class TUnk7F2AE5C0;
 class ANickToonsWorldState : public ANTWorldGameState {
+    TDECLARE_CLASS();
+
 public:
-    // The ANickToonsWorldState vtable is emitted in that class's own unit;
-    // declaring this as a plain member here avoids a second copy.
-    TBOOL Unk7F06F144(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F06F144");
-    TBOOL Unk7F06F2A4(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F06F2A4");
-    TBOOL Unk7F06E314(TINT a_iCommand) __asm__("fn_7F06E314");
-    void Unk7F06E42C(TInputDevice *a_pDevice) __asm__("fn_7F06E42C");
+    ANickToonsWorldState();
+    virtual ~ANickToonsWorldState();
+
+    virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent);
+    virtual TBOOL Unk7(void *a_pUnk);
+    virtual TBOOL Unk8(void *a_pUnk);
+    virtual void HideMessage();
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+    virtual void OnResume(AGameState *a_pPreviousState);
+    virtual void OnActivate();
+    virtual void OnDeactivate();
+    virtual TINT Unk23();
+    virtual TINT Unk24();
+    virtual TBOOL Unk25(TInputDevice *a_pDevice);
+
+    // Non-virtual members, named after their addresses.
+    TBOOL Unk7F06E42C(TInputDevice *a_pDevice) __asm__("fn_7F06E42C");
     void Unk7F06E690(TINT a_iValue) __asm__("fn_7F06E690");
     void Unk7F06E780() __asm__("fn_7F06E780");
+    TBOOL Unk7F06F144(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F06F144");
+    TBOOL Unk7F06F2A4(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F06F2A4");
+    TBOOL Unk7F06E314(TINT a_iCommand);
+    void Unk7F06E2DC();
+    TBOOL Unk7F06E48C(TInputDevice *a_pDevice);
+    TBOOL Unk7F06E538(TInputDevice *a_pDevice);
+    TBOOL Unk7F06E5E4(TInputDevice *a_pDevice);
+    void Unk7F06E820();
+    void Unk7F06E900(TFLOAT a_fDeltaTime);
+    void Unk7F06E96C(TFLOAT a_fDeltaTime);
+    // Uses only the singleton; AInputMap's combo passes 0 (unused).
+    static TBOOL Unk7F06E9E4(TINT a_iUnused);
+    void Unk7F06EA30();
+    void Unk7F06EABC();
+    void Unk7F06EB10();
+    void Unk7F06EE14(const TCHAR *a_szName);
+    void Unk7F06EF64();
+    void Unk7F06EFF8();
     static TUnk7F06F36C Unk7F06F36C(ANTWorldGameState *a_pState,
                                         const TInputInterface::InputEvent *a_pEvent,
                                         TINT a_iDoodad) __asm__("fn_7F06F36C");
 
-    TUINT8 m_aUnk5C[0x8];          // 0x5C
+    TUINT8 m_aUnk5C[4];     // 0x5C
+    AHudElement *m_pUnk60;  // 0x60
     TUnk7F071634 *m_pUnk64; // 0x64
-    TUINT8 m_aUnk68[0x30];         // 0x68
-    TINT m_iUnk98;                 // 0x98
+    TINT m_iUnk68;          // 0x68
+    TFLOAT m_fUnk6C;        // 0x6C
+    TFLOAT m_fUnk70;        // 0x70
+    TINT m_iUnk74;          // 0x74
+    TINT m_iUnk78;          // 0x78
+    TFLOAT m_fUnk7C;        // 0x7C
+    TINT m_iUnk80;          // 0x80
+    TFLOAT m_fUnk84;        // 0x84
+    TINT m_iUnk88;          // 0x88
+    TINT m_iUnk8C;          // 0x8C
+    TINT m_iUnk90;          // 0x90
+    TINT m_iUnk94;          // 0x94
+    TINT m_iUnk98;          // 0x98
+    TFLOAT m_fUnk9C;        // 0x9C
+    TINT m_iUnkA0;          // 0xA0
+    TINT m_iUnkA4;          // 0xA4
+    TINT m_iUnkA8;          // 0xA8
+    void *m_pUnkAC;         // 0xAC
+    void *m_pUnkB0;         // 0xB0
+#ifdef ANICKTOONSWORLDSTATE_SOURCE
+    TUnk7F2AE5C0 m_oUnkB4; // 0xB4
+#else
+    TUINT8 m_aUnkB4[0x70]; // 0xB4: TUnk7F2AE5C0
+#endif
+    TINT m_iUnk124;        // 0x124
+    TUINT8 m_aUnk128[4];   // 0x128..0x12B
 };
+
+inline TBOOL ANickToonsWorldState::Unk25(TInputDevice *a_pDevice) { return TTRUE; }
 
 #endif

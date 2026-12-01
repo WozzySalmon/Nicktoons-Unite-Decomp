@@ -16,7 +16,6 @@
 
 void Unk7F00D3BC() __asm__("fn_7F00D3BC");
 void Unk7F0A0CD4(TINT a_iValue) __asm__("fn_7F0A0CD4");
-void Unk7F06E9E4(TINT a_iValue) __asm__("fn_7F06E9E4");
 void Unk7F2ABFA4(void *a_pCommand) __asm__("fn_7F2ABFA4");
 
 void Unk7F027188();
@@ -198,7 +197,7 @@ void Unk7F0273D0() { TUnk80195C40::ms_pSingleton->Unk7F196180(0); }
 void Unk7F0273F8() { TUnk80195C40::ms_pSingleton->Unk7F196180(1); }
 void Unk7F027420() { TUnk80195C40::ms_pSingleton->Unk7F196180(2); }
 void Unk7F027448() { Unk7F0A0CD4(0); }
-void Unk7F02746C() { Unk7F06E9E4(0); }
+void Unk7F02746C() { ANickToonsWorldState::Unk7F06E9E4(0); }
 void Unk7F027490() { TUnk80195D0C::ms_pSingleton->Unk7F1C549C(1); }
 void Unk7F0274B8() { Unk7F00D3BC(); }
 

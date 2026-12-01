@@ -5,6 +5,15 @@
 
 // The GUI system (OpenBarnyard's AGUISystem), only as far as its HUD user
 // needs: ApplyHUDParams is fn_7F03682C, the singleton is at lbl_801956D8.
+#include "game/TUnkGUIElement.h"
+
+class TUnk801956D8_4;
+class TGUIDisplayContext;
+
+// ALetterBoxHudElement.h declares the same object with TINT m_iUnkD0 when
+// it is included first; this header is used by units that call it
+// m_uiUnkD0. Only one definition is active in a translation unit.
+#ifndef GAME_ALETTERBOXHUDELEMENT_H
 class TUnk801956D8 {
 public:
     void ApplyHUDParams() __asm__("fn_7F03682C");
@@ -12,8 +21,17 @@ public:
 
     static TUnk801956D8 *ms_pSingleton __asm__("lbl_801956D8");
 
-    TUINT8 m_aUnk00[0xD0];
+    TUINT8 m_aUnk00[0x4];
+    TUnk801956D8_4 *m_pUnk4; // 0x4: the screen dimensions at 0x6C/0x6E
+    TUINT8 m_aUnk08[0x64];
+    TINT16 m_iUnk6C;
+    TINT16 m_iUnk6E;
+    TUINT8 m_aUnk70[0x5C];
+    TGUIDisplayContext *m_pUnkCC; // 0xCC
     TUINT32 m_uiUnkD0; // 0xD0: 0xF while the main menu is active
+    // Other units use the same pointer as the root TUnkGUIElement.
+    TUnkGUIElement *GetRootElement() const { return (TUnkGUIElement *)m_pUnkCC; }
 };
+#endif
 
 #endif
