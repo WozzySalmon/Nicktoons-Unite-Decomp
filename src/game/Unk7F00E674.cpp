@@ -1,0 +1,217 @@
+// Unit 0x7F00E674-0x7F00F128: TUnk7F00E674, the main menu's save-slot
+// screens' base (include/game/TUnk7F00B270.h), and the level table the slot
+// entries take their level's name and icon from.
+#include <new>
+#include "toshi/TRenderName.h"
+#include "toshi/PPropertyReader.h"
+#include "game/TUnk7F00B270.h"
+#include "game/AFrontEndMainMenuState.h"
+#include "game/AGoddardSlotSelect.h"
+#include "game/AApplication.h"
+#include "game/TUnk801956C0.h"
+#include "game/TUnk8019565C.h"
+#include "game/TUnk80196100.h"
+
+// A level: its name text, its number in the save data (-1: none) and its
+// icon material.
+struct TUnk80045010 {
+    TINT m_iText;
+    TINT m_iLevel;
+    const TCHAR *m_szIcon;
+};
+
+extern const TUnk80045010 g_aUnk80045010[16];
+
+const TUnk80045010 g_aUnk80045010[16] = {
+    { 0x9A, 0, "DP1" },
+    { 0x9B, 1, "DP2" },
+    { 0x9C, 2, "DP3" },
+    { 0x9D, 3, "DP4" },
+    { 0x99, 4, "SB1" },
+    { 0xA2, 5, "SB2" },
+    { 0xA3, 6, "SB3" },
+    { 0xA4, 7, "SB4" },
+    { 0x9E, 8, "TT1" },
+    { 0x9F, 9, "TT2" },
+    { 0xA0, -1, "CleftBoyWonder" },
+    { 0xA1, 10, "TT3" },
+    { 0xA5, 11, "JN1" },
+    { 0xA6, -1, "FlareGun" },
+    { 0xA7, -1, "Helmet" },
+    { 0xA8, 12, "JN2" },
+};
+
+TUnk7F00E674::TUnk7F00E674(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory, TBOOL a_bDisableEmpty)
+    : TUnk7F00B270(a_pState, 3)
+{
+    m_pMemory = a_pMemory;
+    m_iSlot = 0;
+    m_bDisableEmpty = a_bDisableEmpty;
+}
+
+void Unk7F00F06C(void *a_pData);
+
+void TUnk7F00E674::Unk01()
+{
+    TUnk8019565C3C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk3C;
+    TUnk7F1D7E78 oRecord;
+    TUnk7F20F8C4Slot oSlot;
+
+    TUINT32 uiColour0 = (TINT)(pColours->m_fUnk34 * 255.0f) << 24 |
+                        (TINT)(pColours->m_fUnk38 * 255.0f) << 16 |
+                        (TINT)(pColours->m_fUnk3C * 255.0f) << 8 | 0xFF;
+    TUINT32 uiColour1 = (TINT)(pColours->m_fUnk10 * 255.0f) << 24 |
+                        (TINT)(pColours->m_fUnk14 * 255.0f) << 16 |
+                        (TINT)(pColours->m_fUnk18 * 255.0f) << 8 | 0xFF;
+    TUINT32 uiColour2 = (TINT)(pColours->m_fUnk1C * 255.0f) << 24 |
+                        (TINT)(pColours->m_fUnk20 * 255.0f) << 16 |
+                        (TINT)(pColours->m_fUnk24 * 255.0f) << 8 | 0xFF;
+    TUINT32 uiColour3 = (TINT)(pColours->m_fUnk00 * 255.0f) << 24 |
+                        (TINT)(pColours->m_fUnk04 * 255.0f) << 16 |
+                        (TINT)(pColours->m_fUnk08 * 255.0f) << 8 |
+                        (TINT)(pColours->m_fUnk0C * 255.0f);
+
+    for (TINT i = 0; i <= 2; i++) {
+        m_aEntries[i].m_pScreen = this;
+        m_aEntries[i].m_iIndex = i;
+
+        oSlot = m_pMemory->m_pUnkC->m_aSlots[i].m_oData;
+        if (oSlot.m_uUnk04 & 0x8000)
+            oSlot.m_uUnk04 = 0;
+        TINT16 iLevel = oSlot.m_uUnk04;
+        if (iLevel > 13)
+            iLevel = 12;
+
+        oRecord = TUnk7F1D7E78();
+        oRecord.m_p00 = TUnk801956C0::ms_pUnk801956CC;
+        oRecord.m_p04 = TUnk801956C0::ms_pUnk801956C4;
+        oRecord.m_p08 = TUnk801956C0::ms_pUnk801956C4;
+        oRecord.m_p0C = TUnk801956C0::ms_pSingleton;
+        oRecord.m_p10 = Unk7F2AECAC("HighlightBarMenu");
+        oRecord.m_p14 = Unk7F2AECAC(Unk7F00F0F0(iLevel));
+        oRecord.m_p18 = Unk7F2AECAC("LivesBg");
+        oRecord.m_ui1C = uiColour1;
+        oRecord.m_ui20 = uiColour2;
+        oRecord.m_ui24 = uiColour0;
+        oRecord.m_ui28 = uiColour2;
+        oRecord.m_ui2C = uiColour3;
+
+        Unk7F0124B0(m_aTexts[0].m_wszText, 0x40, 0x5D, PPropertyValue(i + 1));
+        oRecord.m_wsz30 = m_aTexts[0].m_wszText;
+        Unk7F012460(m_aTexts[1].m_wszText, 0x40, Unk7F00F0B8(iLevel));
+        oRecord.m_wsz34 = m_aTexts[1].m_wszText;
+        Unk7F0124B0(m_aTexts[2].m_wszText, 0x40, 0x5D, PPropertyValue(oSlot.m_uUnk02));
+        oRecord.m_wsz38 = m_aTexts[2].m_wszText;
+        oRecord.m_wsz3C = TS16_LITERAL("\000X\000");
+
+        TFLOAT fPercent = (TFLOAT)Unk7F06D50C(iLevel) / (TFLOAT)Unk7F06D4DC() * 100.0f;
+        TINT iPercent = (TINT)fPercent;
+        if (oSlot.m_uUnk06 & 1)
+            iPercent = 100;
+        Unk7F0124B0(m_aTexts[3].m_wszText, 0x40, 0x117, PPropertyValue(iPercent));
+        oRecord.m_wsz40 = m_aTexts[3].m_wszText;
+        oRecord.m_wsz44 = TUnk80196100::ms_pSingleton->GetString(0x11B);
+
+        oRecord.m_f48 = pColours->m_fUnk40;
+        oRecord.m_f4C = pColours->m_fUnk4C;
+        oRecord.m_f50 = pColours->m_fUnk50;
+        oRecord.m_f54 = pColours->m_fUnk54;
+        oRecord.m_f58 = pColours->m_fUnk58;
+        oRecord.m_f5C = pColours->m_fUnk44;
+        oRecord.m_f60 = pColours->m_fUnk48;
+        oRecord.m_f64 = pColours->m_fUnk80;
+        m_pMenu->Unk7F20F8C4(&oRecord, Unk7F00F06C, &m_aEntries[i]);
+    }
+
+    m_pMenu->m_pUnkC->m_iUnkBC = 1;
+    Unk7F00EF78();
+    m_pMenu->m_pUnkC->Unk7F21A84C(0);
+
+    TUnk8019565C2C *pTitle = TUnk8019565C::ms_pSingleton->m_pUnk2C;
+    m_pMenu->Unk7F2104F4(TUnk80196100::ms_pSingleton->GetString(0x118),
+                         (TINT)(pTitle->m_afUnk20[0] * 255.0f) << 24 |
+                         (TINT)(pTitle->m_afUnk20[1] * 255.0f) << 16 |
+                         (TINT)(pTitle->m_afUnk20[2] * 255.0f) << 8 | 0xFF);
+
+    m_iUnk10 = 4;
+    TUnk7F00B270::Unk01();
+}
+
+TUnk7F00E674::~TUnk7F00E674()
+{
+}
+
+void TUnk7F00E674::Unk02()
+{
+}
+
+void TUnk7F00E674::Unk06(TFLOAT a_fDeltaTime)
+{
+    if (m_pMenu->Unk7F20FE48(a_fDeltaTime) == 2) {
+        if (m_pMemory)
+            delete m_pMemory;
+        m_pMemory = TNULL;
+        SwitchTo(new TUnk7F00D59C(m_pState, 0));
+    }
+}
+
+void TUnk7F00E674::Unk08()
+{
+    if (m_pMenu)
+        m_pMenu->Unk7F210220(TFALSE);
+}
+
+void TUnk7F00E674::Unk07()
+{
+    if (m_pMenu)
+        m_pMenu->Unk7F210220(TTRUE);
+}
+
+TBOOL TUnk7F00E674::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+{
+    return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
+}
+
+void TUnk7F00E674::Unk7F00EF78()
+{
+    for (TINT i = 0; i <= 2; i++) {
+        TUnk7F240314_CSlot *pSlot = &m_pMemory->m_pUnkC->m_aSlots[i];
+        if (pSlot->m_iState == 0) {
+            m_pMenu->Unk7F2101F0(i)->Unk7F212F4C(TUnk80196100::ms_pSingleton->GetString(0x95));
+            m_pMenu->Unk7F2101F0(i)->Unk7F212FF4(0);
+            if (m_bDisableEmpty)
+                m_pMenu->Unk7F2101F0(i)->SetEnabled(TFALSE);
+        }
+    }
+    m_pMenu->Unk7F20F970(0, TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk60, 0.0f, -1.0f, 50.0f);
+}
+
+// The entries' callback: a_pData is the entry's TUnk7F00B270::Entry.
+void Unk7F00F06C(void *a_pData)
+{
+    TUnk7F00B270::Entry *pEntry = static_cast<TUnk7F00B270::Entry *>(a_pData);
+    TINT iSlot = pEntry->m_iIndex;
+    static_cast<TUnk7F00E674 *>(pEntry->m_pScreen)->m_iSlot = iSlot;
+    if (iSlot <= 2)
+        static_cast<TUnk7F00E674 *>(pEntry->m_pScreen)->Unk12();
+}
+
+TINT Unk7F00F0B8(TINT a_iLevel)
+{
+    const TUnk80045010 *pLevel = g_aUnk80045010;
+    for (TINT i = 0; i < 16; i++, pLevel++) {
+        if (pLevel->m_iLevel == a_iLevel)
+            return pLevel->m_iText;
+    }
+    return -1;
+}
+
+const TCHAR *Unk7F00F0F0(TINT a_iLevel)
+{
+    const TUnk80045010 *pLevel = g_aUnk80045010;
+    for (TINT i = 0; i < 16; i++, pLevel++) {
+        if (pLevel->m_iLevel == a_iLevel)
+            return pLevel->m_szIcon;
+    }
+    return "";
+}

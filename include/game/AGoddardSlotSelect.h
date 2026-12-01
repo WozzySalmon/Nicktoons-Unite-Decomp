@@ -138,6 +138,8 @@ public:
     void Unk7F2103A4(const TUnk7F2103A4 *a_pData) __asm__("fn_7F2103A4");
     void Unk7F2104F4(const TWCHAR *a_wszText, TUINT32 a_uiColour) __asm__("fn_7F2104F4");
     void Unk7F20F970(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F20F970");
+    // Adds a save slot's entry; choosing it calls a_pCallback(a_pData).
+    void Unk7F20F8C4(const struct TUnk7F1D7E78 *a_pRecord, void (*a_pCallback)(void *), void *a_pData) __asm__("fn_7F20F8C4");
 };
 
 // The menu's highlight-bar object (fn_7F038698), a GUI element: the
@@ -150,30 +152,60 @@ public:
     TINT m_iUnkBC; // 0xBC
 };
 
-// The 0x68-byte record filled by fn_7F1D7E78 and passed to fn_7F20F8C4.
+// The 0x68-byte record a save slot's menu entry is built from
+// (fn_7F20F8C4). The empty texts are the 4-byte L"" (as in TUnk7F20F818).
 struct TUnk7F1D7E78 {
-    void *m_p00, *m_p04, *m_p08, *m_p0C;
-    void *m_p10, *m_p14, *m_p18;
+    TUnk7F1D7E78()
+    {
+        m_p00 = TUnk801956C0::ms_pUnk801956C4;
+        m_p04 = TUnk801956C0::ms_pUnk801956C4;
+        m_p08 = TUnk801956C0::ms_pUnk801956C4;
+        m_p0C = TUnk801956C0::ms_pSingleton;
+        m_p10 = TNULL;
+        m_p14 = TNULL;
+        m_p18 = TNULL;
+        m_ui1C = 0xFF0000FF;
+        m_ui20 = 0xFFFFFFFF;
+        m_ui24 = 0xFFFFFFFF;
+        m_ui28 = 0xFF00FF;
+        m_ui2C = 0xFF00FF;
+        m_wsz30 = (const TWCHAR *)L"";
+        m_wsz34 = (const TWCHAR *)L"";
+        m_wsz38 = (const TWCHAR *)L"";
+        m_wsz3C = (const TWCHAR *)L"";
+        m_wsz40 = (const TWCHAR *)L"";
+        m_wsz44 = (const TWCHAR *)L"";
+        m_f48 = 0.0f;
+        m_f4C = 0.0f;
+        m_f50 = 0.0f;
+        m_f58 = 0.5f;
+        m_f5C = 0.9f;
+        m_f60 = 1.0f;
+        m_f64 = 0.0f;
+    }
+
+    TUnk801956C0 *m_p00, *m_p04, *m_p08, *m_p0C; // fonts
+    TUnk7F2AECAC *m_p10, *m_p14, *m_p18;         // materials
     TUINT32 m_ui1C, m_ui20, m_ui24, m_ui28, m_ui2C;
-    const TUnk7F0124B0 *m_p30, *m_p34, *m_p38;
-    const TCHAR *m_sz3C;
-    const TUnk7F0124B0 *m_p40;
-    const TWCHAR *m_wsz44;
+    const TWCHAR *m_wsz30, *m_wsz34, *m_wsz38, *m_wsz3C, *m_wsz40, *m_wsz44;
     TFLOAT m_f48, m_f4C, m_f50, m_f54, m_f58, m_f5C, m_f60, m_f64;
 };
 
 // A menu entry returned by TUnk7F20EFA4::Unk7F2101F0.
-class TUnk7F2101F0 {
+class TUnk7F2101F0 : public TUnk7F038B90 {
 public:
     void Unk7F212F4C(const TWCHAR *a_wszText) __asm__("fn_7F212F4C");
     void Unk7F212FF4(TINT a_iUnk) __asm__("fn_7F212FF4");
 };
 
 void Unk7F2039CC(TUINT a_uiUnk, TINT *a_pData) __asm__("fn_7F2039CC");
-void Unk7F0124B0(void *a_pObject, TINT a_i0, TINT a_i1, const PPropertyValue *a_pValue) __asm__("fn_7F0124B0");
-void Unk7F012460(void *a_pObject, TINT a_i0, TINT a_i1) __asm__("fn_7F012460");
-TINT Unk7F00F0B8(TINT a_iIndex) __asm__("fn_7F00F0B8");
-const TCHAR *Unk7F00F0F0(TINT a_iIndex) __asm__("fn_7F00F0F0");
+// Writes text a_iText into a_wszOut (a_iSize characters), formatted with a_rValue.
+void Unk7F0124B0(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText, const PPropertyValue &a_rValue) __asm__("fn_7F0124B0");
+// Copies text a_iText into a_wszOut (a_iSize characters).
+void Unk7F012460(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText) __asm__("fn_7F012460");
+// A level's name text and icon material name (game/Unk7F00E674.cpp).
+TINT Unk7F00F0B8(TINT a_iLevel);
+const TCHAR *Unk7F00F0F0(TINT a_iLevel);
 TINT Unk7F06D4DC() __asm__("fn_7F06D4DC");
 TINT Unk7F06D50C(TINT a_iIndex) __asm__("fn_7F06D50C");
 TUnk7F2AECAC *Unk7F2AECAC(const TCHAR *a_szName) __asm__("fn_7F2AECAC");

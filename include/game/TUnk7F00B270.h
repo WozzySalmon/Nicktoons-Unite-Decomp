@@ -3,6 +3,7 @@
 
 #include "toshi/Defines.h"
 #include "toshi/TInputInterface.h"
+#include "game/TUnk7F0124B0.h"
 
 class AFrontEndMainMenuState;
 class TUnk7F20EFA4;
@@ -255,19 +256,43 @@ public:
 
 class TUnk7F240314;
 
-// Derives from the save-slot screen base (game/Unk7F00E674.cpp), whose
-// slots it inherits.
-class TUnk7F00F7F0 : public TUnk7F00B270 {
+// The save-slot screens' base (game/Unk7F00E674.cpp): a menu of the three
+// slots of a_pMemory's save data, each showing its level, its icon and
+// two numbers. Choosing a slot stores its number in m_iSlot and calls
+// Unk12. When the menu closes, it deletes a_pMemory and goes back to
+// TUnk7F00D59C. With a_bDisableEmpty, empty slots can't be chosen.
+class TUnk7F00E674 : public TUnk7F00B270 {
+public:
+    TUnk7F00E674(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory, TBOOL a_bDisableEmpty);
+    virtual void Unk01();
+    virtual ~TUnk7F00E674();
+    virtual void Unk02();
+    virtual void Unk06(TFLOAT a_fDeltaTime);
+    virtual void Unk08();
+    virtual void Unk07();
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+    // The chosen slot is m_iSlot.
+    virtual void Unk12() = 0;
+
+    // Shows the empty slots as empty.
+    void Unk7F00EF78();
+
+    TUnk7F240314 *m_pMemory;  // 0x18
+    TINT m_iSlot;             // 0x1C
+    TUINT8 m_aUnk20[0xC0];    // 0x20
+    Entry m_aEntries[3];      // 0xE0
+    TBOOL m_bDisableEmpty;    // 0xF8
+    TUnk7F0124B0 m_aTexts[4]; // 0xFC: the entries' texts
+};
+
+class TUnk7F00F7F0 : public TUnk7F00E674 {
 public:
     TUnk7F00F7F0(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory) __asm__("fn_7F00F7F0");
     virtual void Unk01() __asm__("fn_7F00FB30");
-    virtual void Unk02() __asm__("fn_7F00EE5C");
-    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F00EF40");
     virtual void Unk06(TFLOAT a_fDeltaTime) __asm__("fn_7F00F870");
-    virtual void Unk07() __asm__("fn_7F00EF10");
-    virtual void Unk08() __asm__("fn_7F00EEE0");
+    virtual void Unk12() __asm__("fn_7F00FB7C");
 
-    TUINT8 m_aUnk18[0x308 - 0x18];
+    TUINT8 m_aUnk2FC[0x308 - 0x2FC];
 };
 
 class TUnk7F00D59C : public TUnk7F00B270 {

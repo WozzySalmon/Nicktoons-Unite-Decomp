@@ -15,6 +15,12 @@ typedef int TBOOL; // bool is 4 bytes with this compiler; the game uses an int t
 typedef char TCHAR;
 typedef unsigned short TWCHAR; // 16-bit character (TString16)
 
+// A 16-bit string literal. ProDG's wchar_t has 4 bytes (and no -fshort-wchar),
+// the game's 16-bit strings 2: they are written as narrow literals with a 0
+// byte before each character (big-endian), which also keeps them in the
+// order of the code, as literals.
+#define TS16_LITERAL(STR) ((const TWCHAR *)STR)
+
 #define TNULL 0
 #define TTRUE 1
 #define TFALSE 0
