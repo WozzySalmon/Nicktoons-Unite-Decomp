@@ -83,7 +83,7 @@ public:
     virtual void Unk7F0BFDC4() __asm__("fn_7F0BFDC4"); // slot 151
     virtual void Unk7F0BE57C(TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F0BE57C"); // slot 152
     virtual void Unk7F0BFE78() __asm__("fn_7F0BFE78"); // slot 153
-    virtual void Unk7F0BDF80() __asm__("fn_7F0BDF80"); // slot 154
+    virtual TBOOL Unk7F0BDF80() __asm__("fn_7F0BDF80"); // slot 154
     virtual void Unk7F0C0834() __asm__("fn_7F0C0834"); // slot 155
     virtual void Unk7F0BFB04() __asm__("fn_7F0BFB04"); // slot 156
     virtual TINT Unk7F0BE9C8() __asm__("fn_7F0BE9C8"); // slot 157: the original returns 0 or 1

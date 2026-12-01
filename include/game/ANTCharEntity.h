@@ -171,7 +171,9 @@ public:
     // The entity whose component list AGiantClam walks (its TObject
     // subobject is at +0x18); main's padding covered 0x2B8..0x2CF.
     TObject *m_pUnk2B8;      // 0x2B8
-    TUINT8 m_aUnk2BC[0x10];  // 0x2BC..0x2CB
+    TUINT8 m_aUnk2BC[0x4];   // 0x2BC..0x2BF
+    TINT m_iUnk2C0;          // 0x2C0: Goddard copies a bone index here
+    TUINT8 m_aUnk2C4[0x8];   // 0x2C4..0x2CB
     TINT m_iUnk2CC;          // 0x2CC: set with m_iUnk22C by ADeathZone
     TVector4 m_vUnk2D0;      // 0x2D0: APropPlayerTeleport's new position
 };

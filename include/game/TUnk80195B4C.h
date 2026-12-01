@@ -12,8 +12,13 @@ struct TUnk80195B4CFloats {
     TFLOAT m_afUnk0[0xD]; // 0x00..0x30
 };
 
+struct TUnk80195B4C00 {
+    TINT m_iUnk00;          // 0x00
+    TFLOAT m_afUnk04[0xC];  // 0x04..0x30
+};
+
 struct TUnk80195B4C {
-    TUnk80195B4CFloats *m_pUnk0;   // 0x00
+    TUnk80195B4C00 *m_pUnk0;   // 0x00
     TUnk80195B4CFloats *m_pUnk4;   // 0x04
     TUnk80195B4CFloats *m_pUnk8;   // 0x08
 };

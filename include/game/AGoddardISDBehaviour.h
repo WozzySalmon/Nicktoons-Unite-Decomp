@@ -40,7 +40,7 @@ public:
 // Inline: emitted after the static initialiser.
 inline TFLOAT AGoddardISDBehaviour::Unk7F1B9C14()
 {
-    return g_pUnk80195B4C->m_pUnk0->m_afUnk0[1];
+    return g_pUnk80195B4C->m_pUnk0->m_afUnk04[0];
 }
 
 #endif

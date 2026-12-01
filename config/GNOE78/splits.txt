@@ -1043,10 +1043,12 @@ game/AJellyFishHarvesterSchedule.cpp:
 	.rodata     start:0x800680C0 end:0x800682A8
 	.bss        start:0x80128CAC end:0x80128D1C
 
-game/Unk7F0E86AC.cpp:
+game/AGoddardISD.cpp:
 	.vmtext     start:0x7F0E86AC end:0x7F0EAAFC
 	.ctors      start:0x7F314B98 end:0x7F314B9C
 	.dtors      start:0x7F31547C end:0x7F315480
+	.rodata     start:0x800682A8 end:0x80068AF0
+	.bss        start:0x80128D1C end:0x80128E24
 
 game/AGoddardISDBehaviour.cpp:
 	.vmtext     start:0x7F0EAAFC end:0x7F0EB25C
