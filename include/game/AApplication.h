@@ -258,7 +258,8 @@ public:
     TUINT m_uiUnk4;                 // 0x4
     TUINT m_uiUnk8;                 // 0x8
     TUnk7F240314_CSlot m_aSlots[3]; // 0xC..0xBF
-    TUnk7F240314_C0 m_oUnkC0;        // 0xC0
+    TUnk7F240314_C0 m_oUnkC0;        // 0xC0 (0xC bytes: AFB8's screen copies it)
+    TUINT8 m_uiUnkCC;                // 0xCC: bits 0 to 2 (the main menu's TUnk7F00A9AC counts them)
 };
 class TUnk7F240314 { // 0x10 bytes, at AApplication+0x68
 public:

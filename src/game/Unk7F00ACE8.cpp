@@ -74,6 +74,6 @@ TBOOL TUnk7F00ACE8::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
 // The entries' callback: a_pData is one of the screen's m_aEntries.
 void Unk7F00AFA4(void *a_pData)
 {
-    TUnk7F00ACE8::Entry *pEntry = static_cast<TUnk7F00ACE8::Entry *>(a_pData);
+    TUnk7F00B270::Entry *pEntry = static_cast<TUnk7F00B270::Entry *>(a_pData);
     pEntry->m_pScreen->m_iUnk08 = pEntry->m_iIndex + 1;
 }

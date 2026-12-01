@@ -14,6 +14,13 @@ class TUnkGUIElement;
 // pointer at 0x14. The virtual functions keep their slot numbers.
 class TUnk7F00B270 {
 public:
+    // What a menu entry's callback gets in some screens: the entry's
+    // number sets the screen's step (m_iUnk08).
+    struct Entry {
+        TUnk7F00B270 *m_pScreen;
+        TINT m_iIndex;
+    };
+
     // a_iNumItems: the menu's entries (no menu when 0).
     TUnk7F00B270(AFrontEndMainMenuState *a_pState, TINT a_iNumItems);
 
@@ -117,12 +124,6 @@ public:
 // screen when the menu closes.
 class TUnk7F00ACE8 : public TUnk7F00B270 {
 public:
-    // What each entry's callback gets: the entry's number sets the step.
-    struct Entry {
-        TUnk7F00ACE8 *m_pScreen;
-        TINT m_iIndex;
-    };
-
     TUnk7F00ACE8(AFrontEndMainMenuState *a_pState);
     virtual ~TUnk7F00ACE8();
     virtual void Unk01();
@@ -135,9 +136,68 @@ public:
     Entry m_aEntries[3]; // 0x18: entry 0 has no menu entry
 };
 
+// A screen with three entries (0x30 bytes, game/Unk7F00A9AC.cpp): texts
+// 0x104, 0x107 and 0x108; as many are enabled as the save data has bits
+// set in TUnk7F240314_C::m_uiUnkCC. It goes back to
+// TUnk7F00ACE8 when the menu closes.
+class TUnk7F00A9AC : public TUnk7F00B270 {
+public:
+    TUnk7F00A9AC(AFrontEndMainMenuState *a_pState);
+    virtual ~TUnk7F00A9AC();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk06(TFLOAT a_fDeltaTime);
+    virtual void Unk08();
+    virtual void Unk07();
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+
+    Entry m_aEntries[3]; // 0x18
+};
+
 // The other screens, until their files are written: the constructor and
 // the overrides, named after the original functions (from their vtables),
 // so the classes can be created.
+class TUnk7F009F24 : public TUnk7F00B270 {
+public:
+    TUnk7F009F24(AFrontEndMainMenuState *a_pState) __asm__("fn_7F009F24");
+    virtual void Unk01() __asm__("fn_7F009F6C");
+    virtual void Unk02() __asm__("fn_7F00A384");
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F00A498");
+    virtual void Unk06(TFLOAT a_fDeltaTime) __asm__("fn_7F00A388");
+    virtual void Unk07() __asm__("fn_7F00A494");
+    virtual void Unk08() __asm__("fn_7F00A490");
+
+    TUINT8 m_aUnk18[0x60 - 0x18];
+};
+
+class TUnk7F00DD40 : public TUnk7F00B270 {
+public:
+    TUnk7F00DD40(AFrontEndMainMenuState *a_pState) __asm__("fn_7F00DD40");
+    virtual void Unk01() __asm__("fn_7F00DD90");
+    virtual void Unk02() __asm__("fn_7F00E030");
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F00E12C");
+    virtual void Unk06(TFLOAT a_fDeltaTime) __asm__("fn_7F00E034");
+    virtual void Unk07() __asm__("fn_7F00E128");
+    virtual void Unk08() __asm__("fn_7F00E124");
+
+    TUINT8 m_aUnk18[0x30 - 0x18];
+};
+
+// Derives from an abstract screen (game/Unk7F00E458.cpp, vtable
+// 0x80044EF8) whose slots it inherits.
+class TUnk7F00E174 : public TUnk7F00B270 {
+public:
+    TUnk7F00E174(AFrontEndMainMenuState *a_pState) __asm__("fn_7F00E174");
+    virtual void Unk01() __asm__("fn_7F00E4C0");
+    virtual void Unk02() __asm__("fn_7F00E510");
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F00E53C");
+    virtual void Unk06(TFLOAT a_fDeltaTime) __asm__("fn_7F00E318");
+    virtual void Unk07() __asm__("fn_7F00E538");
+    virtual void Unk08() __asm__("fn_7F00E534");
+
+    TUINT8 m_aUnk18[0x2C - 0x18];
+};
+
 class TUnk7F00F128 : public TUnk7F00B270 {
 public:
     TUnk7F00F128(AFrontEndMainMenuState *a_pState) __asm__("fn_7F00F128");
