@@ -114,6 +114,8 @@ public:
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F210048");
 
     void Unk7F20F5D0(TFLOAT a_f0, TFLOAT a_f1) __asm__("fn_7F20F5D0");
+    // The command a button event stands for.
+    static TINT Unk7F2100B8(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F2100B8");
     // Adds an on/off entry; choosing it calls a_pCallback(a_pData).
     TUnk7F2107E0 *Unk7F20F818(const TUnk7F20F818 &a_rEntry, void (*a_pCallback)(void *), void *a_pData) __asm__("fn_7F20F818");
     // Adds an entry (a text box, TUnk7F214FF0) showing a_wszText; choosing
@@ -138,8 +140,14 @@ public:
 class TUnk7F038698 : public TUnkGUIElement {
 public:
     void Unk7F21A84C(TINT a_bOn) __asm__("fn_7F21A84C");
+    // The selected entry's number.
+    TINT Unk7F038B4C() __asm__("fn_7F038B4C");
+    void Unk7F21B3A4(TFLOAT a_fUnk) __asm__("fn_7F21B3A4");
+    void Unk7F21B3D0(TFLOAT a_fUnk) __asm__("fn_7F21B3D0");
 
-    TUINT8 m_aUnk4C[0xBC - 0x4C];
+    TUINT8 m_aUnk4C[0xB0 - 0x4C];
+    TINT m_iUnkB0; // 0xB0
+    TUINT8 m_aUnkB4[0xBC - 0xB4];
     TINT m_iUnkBC; // 0xBC
 };
 

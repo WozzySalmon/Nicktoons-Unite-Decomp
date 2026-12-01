@@ -117,7 +117,7 @@ void TUnk7F00B270::Unk7F00B7E4(TINT a_iOn)
     }
 }
 
-void TUnk7F00B270::Unk05()
+void TUnk7F00B270::Unk05(const TInputInterface::InputEvent *a_pEvent)
 {
 }
 

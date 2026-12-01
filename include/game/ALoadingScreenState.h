@@ -7,6 +7,7 @@
 #include "game/TUnk80196100.h"
 #include "game/TUnkGUIElement.h"
 #include "toshi/TString8.h"
+#include "toshi/TVector2.h"
 #include "toshi/TFileStream.h"
 
 // Placeholders for the objects the loading screen uses. They are named
@@ -116,8 +117,10 @@ public:
     // The constructor returns the object it initialises (fn_7F2AE5C0).
     TUnk7F2AE5C0 *Init() __asm__("fn_7F2AE5C0");
     void Unk7F2AE64C(TINT a_iValue) __asm__("fn_7F2AE64C");
-    void Unk7F2AE748(void *a_p0, void *a_p1, void *a_p2, void *a_p3) __asm__("fn_7F2AE748");
-    void Unk7F2AE6CC(void *a_p0, void *a_p1, void *a_p2, void *a_p3) __asm__("fn_7F2AE6CC");
+    // Gets and sets the picture's four corners' texture coordinates.
+    void Unk7F2AE748(TVector2 *a_pUV0, TVector2 *a_pUV1, TVector2 *a_pUV2, TVector2 *a_pUV3) __asm__("fn_7F2AE748");
+    void Unk7F2AE6CC(const TVector2 *a_pUV0, const TVector2 *a_pUV1, const TVector2 *a_pUV2,
+                     const TVector2 *a_pUV3) __asm__("fn_7F2AE6CC");
 
     TUINT8 m_aUnk4C[0x24]; // to 0x70 (the vtable pointer is at 0x48)
 };

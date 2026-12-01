@@ -247,7 +247,7 @@ TBOOL AFrontEndMainMenuState::ProcessInput(const TInputInterface::InputEvent *a_
 void AFrontEndMainMenuState::Unk4(const TInputInterface::InputEvent *a_pInputEvent)
 {
     if (m_pUnk58)
-        m_pUnk58->Unk05();
+        m_pUnk58->Unk05(a_pInputEvent);
 }
 
 void AFrontEndMainMenuState::SetMenu(TUnk7F00B270 *a_pMenu)

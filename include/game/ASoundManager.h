@@ -27,6 +27,8 @@ public:
     // Stores a_bOn; when it is 0, sets every one of the 128 sounds' volume
     // (the main menu's first screen calls it with 0).
     void Unk7F03DCB8(TBOOL a_bOn) __asm__("fn_7F03DCB8");
+    // Plays front-end sound a_iSound (1: can't, 7: page turn in the level picker).
+    void Unk7F03CBE8(TINT a_iSound) __asm__("fn_7F03CBE8");
     // The volume of a group of sounds ("InGame": what the movies play at).
     TFLOAT Unk7F03D688(const TPString8 &a_rName) __asm__("fn_7F03D688");
     TFLOAT Unk7F03CAC4(TINT a_iSound) __asm__("fn_7F03CAC4");

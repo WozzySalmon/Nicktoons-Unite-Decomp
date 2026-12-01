@@ -66,6 +66,17 @@ public:
     TFLOAT m_afUnk20[3]; // 0x20: the save-slot screens' title
     TFLOAT m_afUnk2C[3]; // 0x2C: the menu's title
     TFLOAT m_afUnk38[3]; // 0x38: the menu's highlight bar
+    TFLOAT m_fUnk44;     // 0x44
+    TFLOAT m_afUnk48[3]; // 0x48: the level picker's arrows
+    TFLOAT m_fUnk54;     // 0x54
+    TFLOAT m_fUnk58;     // 0x58
+    TFLOAT m_fUnk5C;     // 0x5C: the arrows' distance from the middle
+    TFLOAT m_fUnk60;     // 0x60: the level picker's menu
+    TFLOAT m_fUnk64;     // 0x64
+    TFLOAT m_fUnk68;     // 0x68: its entries' text scale
+    TFLOAT m_fUnk6C;     // 0x6C: the arrows' height scale
+    TFLOAT m_fUnk70;     // 0x70
+    TFLOAT m_fUnk74;     // 0x74
 };
 
 // The huddata block at TUnk8019565C+0, read by the boss HUD elements. Only

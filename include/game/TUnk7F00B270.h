@@ -46,7 +46,7 @@ public:
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) = 0;
     // Passes the event on to the screen's menu.
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pEvent);
-    virtual void Unk05();
+    virtual void Unk05(const TInputInterface::InputEvent *a_pEvent);
     virtual void Unk06(TFLOAT a_fDeltaTime) = 0;
     virtual void Unk07() = 0;
     virtual void Unk08() = 0;
@@ -325,21 +325,51 @@ public:
     virtual void Unk12();
 };
 
-// The screen after loading a slot (0x58 bytes, game/Unk7F00C614.cpp), until
-// its file is written.
+class TUnk7F20E260;
+
+// The level picker (0x58 bytes, game/Unk7F00C614.cpp), opened after a slot
+// is loaded: pages of four levels (title text 0x11A), up to the last one
+// the save has reached, with an arrow above and below when there are more.
+// Choosing a level starts it (level 0 starts 0xE); leaving goes back to
+// the load screen.
 class TUnk7F00C614 : public TUnk7F00B270 {
 public:
-    TUnk7F00C614(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory) __asm__("fn_7F00C614");
-    virtual void Unk01() __asm__("fn_7F00C6E4");
-    virtual void Unk02() __asm__("fn_7F00C714");
-    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F00C874");
-    virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F00C9DC");
-    virtual void Unk05() __asm__("fn_7F00C944");
-    virtual void Unk06(TFLOAT a_fDeltaTime) __asm__("fn_7F00C7A0");
-    virtual void Unk07() __asm__("fn_7F00C770");
-    virtual void Unk08() __asm__("fn_7F00C740");
+    TUnk7F00C614(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory);
+    virtual ~TUnk7F00C614();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk08();
+    virtual void Unk07();
+    virtual void Unk06(TFLOAT a_fDeltaTime);
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+    virtual void Unk05(const TInputInterface::InputEvent *a_pEvent);
+    virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pEvent);
 
-    TUINT8 m_aUnk18[0x58 - 0x18];
+    // Up (0x10) and down (0x11) turn the page at its ends; TTRUE: the menu
+    // handles the command.
+    TBOOL Unk7F00CAAC(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+    // Builds the page's entries.
+    void Unk7F00CB30();
+    // Down: TTRUE if the next level is on this page.
+    TBOOL Unk7F00CCF0();
+    // Shows the page from a_iFirst, with the first (a_bAtTop) or last entry
+    // selected.
+    void Unk7F00CDE4(TINT a_iFirst, TBOOL a_bAtTop);
+    // Up: TTRUE if the previous level is on this page.
+    TBOOL Unk7F00CE64();
+    // Makes the two arrows.
+    void Unk7F00CF20();
+    // Deletes the arrows.
+    void Unk7F00D33C();
+
+    Entry m_aEntries[4];             // 0x18: the entries' callback data (screen, level)
+    TINT m_iSelected;                // 0x38
+    TINT m_iFirst;                   // 0x3C: the page's first level
+    TINT m_iLevel;                   // 0x40: the chosen level (-1: none)
+    TINT m_iUnk44;                   // 0x44
+    TINT m_iNumShown;                // 0x48: the page's entries that can be chosen
+    TUnk7F20E260 *m_apArrows[2];     // 0x4C: up, down
+    TUnk7F240314 *m_pMemory;         // 0x54
 };
 
 // The save/load screen (0x2C bytes, game/Unk7F00D43C.cpp): two entries,

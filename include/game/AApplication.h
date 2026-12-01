@@ -247,6 +247,17 @@ public:
 
     // 0x00..0x07; in a save slot, [1] is shown with text 0x5D, [2] is the
     // level (bit 15 set: none) and bit 0 of [3] hides the percentage.
+    // The last level reached: word 2, cleared (and stored back) when bit 15
+    // is set.
+    TINT16 GetLevel()
+    {
+        TUINT16 uiLevel = m_aUnk00[2];
+        if (uiLevel & 0x8000)
+            uiLevel = 0;
+        m_aUnk00[2] = uiLevel;
+        return uiLevel;
+    }
+
     TUINT16 m_aUnk00[4];
     TUINT8 m_aUnk8[0x10];    // 0x08..0x17: weapon state bytes
     TUINT16 m_aiUnk18[0x10]; // 0x18..0x37: weapon timers

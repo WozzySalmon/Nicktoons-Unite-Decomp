@@ -15,7 +15,8 @@
 #include "toshi/TKernelInterface.h"
 #include "toshi/TUtil.h"
 
-void Unk7F00D3BC() __asm__("fn_7F00D3BC");
+// The cheat that opens every level (game/Unk7F00C614.cpp).
+void Unk7F00D3BC();
 void Unk7F0A0CD4(TINT a_iValue) __asm__("fn_7F0A0CD4");
 void Unk7F2ABFA4(void *a_pCommand) __asm__("fn_7F2ABFA4");
 
