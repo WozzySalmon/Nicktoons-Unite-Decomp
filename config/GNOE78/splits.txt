@@ -94,6 +94,7 @@ game/ALoadingScreenState.cpp:
 
 game/Unk7F009F24.cpp:
 	.vmtext     start:0x7F009F24 end:0x7F00A4E0
+	.rodata     start:0x80043D10 end:0x80043E10
 
 game/Unk7F00A4E0.cpp:
 	.vmtext     start:0x7F00A4E0 end:0x7F00A9AC

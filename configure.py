@@ -789,6 +789,7 @@ config.libs = [
             Object(NonMatching, "game/AParticleEmitter.cpp"),
             Object(NonMatching, "game/AAIMoveSolver.cpp"),
             Object(NonMatching, "game/AAINetworkCreationState.cpp"),
+            Object(Matching, "game/Unk7F009F24.cpp"),
             Object(NonMatching, "game/Unk7F00A4E0.cpp"),
             Object(NonMatching, "game/Unk7F00A9AC.cpp"),
             Object(NonMatching, "game/Unk7F00ACE8.cpp"),

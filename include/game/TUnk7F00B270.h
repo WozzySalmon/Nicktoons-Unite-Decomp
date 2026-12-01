@@ -238,20 +238,30 @@ public:
     TINT m_iMovie;       // 0x40: the chosen movie (1 to 4)
 };
 
-// The other screens, until their files are written: the constructor and
-// the overrides, named after the original functions (from their vtables),
-// so the classes can be created.
+// The options screen (0x60 bytes, game/Unk7F009F24.cpp): four on/off
+// options (texts 0x109, 0x10A, 0x10C and 0x10D; 0x156 and 0x157 for their
+// values) and leave (0x167). The options change as the toggles do; closing
+// the menu puts the old values back. Both go back to TUnk7F00A9AC.
 class TUnk7F009F24 : public TUnk7F00B270 {
 public:
-    TUnk7F009F24(AFrontEndMainMenuState *a_pState) __asm__("fn_7F009F24");
-    virtual void Unk01() __asm__("fn_7F009F6C");
-    virtual void Unk02() __asm__("fn_7F00A384");
-    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F00A498");
-    virtual void Unk06(TFLOAT a_fDeltaTime) __asm__("fn_7F00A388");
-    virtual void Unk07() __asm__("fn_7F00A494");
-    virtual void Unk08() __asm__("fn_7F00A490");
+    TUnk7F009F24(AFrontEndMainMenuState *a_pState);
+    virtual void Unk01();
+    virtual ~TUnk7F009F24();
+    // Shows the options' values.
+    void Unk7F00A1EC();
+    // Sets the options from the toggles.
+    void Unk7F00A308();
+    virtual void Unk02();
+    virtual void Unk06(TFLOAT a_fDeltaTime);
+    virtual void Unk08();
+    virtual void Unk07();
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
 
-    TUINT8 m_aUnk18[0x60 - 0x18];
+    TUnk7F2107E0 *m_apToggles[4]; // 0x18
+    Entry m_aEntries[4];          // 0x28: the toggles' callback data
+    TUnk7F009F24 *m_pSelf;        // 0x48: the leave entry's callback data
+    TINT m_iUnk4C;                // 0x4C
+    TINT m_aiOldValues[4];        // 0x50: the toggles' values when the screen opened
 };
 
 class TUnk7F240314;
@@ -331,6 +341,9 @@ public:
     TUINT8 m_aUnk18[0x58 - 0x18];
 };
 
+// The other screens, until their files are written: the constructor and
+// the overrides, named after the original functions (from their vtables),
+// so the classes can be created.
 class TUnk7F00D59C : public TUnk7F00B270 {
 public:
     TUnk7F00D59C(AFrontEndMainMenuState *a_pState, TINT a_iUnk) __asm__("fn_7F00D59C");
