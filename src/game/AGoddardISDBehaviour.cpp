@@ -33,7 +33,7 @@ void AGoddardISDBehaviour::Unk7F1B7760()
         return;
     {
         ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
-        if (pOwner->m_pMotor->Unk15() == 0) {
+        if (pOwner->m_oComponents.m_pMotor->Unk15() == 0) {
             m_fUnk18 = 0.2f;
             return;
         }

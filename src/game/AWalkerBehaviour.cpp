@@ -50,12 +50,12 @@ void AWalkerBehaviour::Unk7F1B7760()
     if (m_fUnk18 > 0.0f)
         return;
 
-    if (((ANTWorldEntity *)m_pUnk0C)->m_pMotor->Unk15() == 0) {
+    if (((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk15() == 0) {
         m_fUnk18 = 0.2f;
         return;
     }
     if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() == 0x83 ||
-        ((ANTWorldEntity *)m_pUnk0C)->m_pUnkB0->m_iUnk10 == 1)
+        ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pUnk14->m_iUnk10 == 1)
         return;
 
     TINT iTask = 1;
@@ -191,7 +191,7 @@ void AWalkerBehaviour::Unk68(TFLOAT a_fMin, TFLOAT a_fMax)
     pDir->RotateY(pRandom->GetFloatMinMax(fMin, fMax));
     TVector4 oGoal(pOwner->m_vTranslation.x - pDir->x, pOwner->m_vTranslation.y - pDir->y,
                    pOwner->m_vTranslation.z - pDir->z, pOwner->m_vTranslation.w);
-    pOwner->m_pUnkA8->Unk7F1BD1FC(oGoal, 0, 0, 0.01f);
+    pOwner->m_oComponents.m_pNavigator->Unk7F1BD1FC(oGoal, 0, 0, 0.01f);
 }
 
 TINT AWalkerBehaviour::Unk67()

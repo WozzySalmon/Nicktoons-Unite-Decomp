@@ -88,7 +88,7 @@ void APropTramp::Unk7F082B5C(TFLOAT a_fDeltaTime)
             if (iType == 0x85 || iType == 0x86)
                 bSkip = TFALSE;
         } else {
-            bSkip = pEntity->m_pMotor->Unk7F0BB158();
+            bSkip = pEntity->m_oComponents.m_pMotor->Unk7F0BB158();
         }
         if (bSkip == TFALSE)
             continue;
@@ -97,7 +97,7 @@ void APropTramp::Unk7F082B5C(TFLOAT a_fDeltaTime)
             ((APlayerEntity *)pEntity)->Unk7F0A3240();
 
         TVector4 vPos;
-        pEntity->m_pMotor->Unk17(vPos);
+        pEntity->m_oComponents.m_pMotor->Unk17(vPos);
 
         APlayerInputComponent *pInput = TNULL;
         T2SList<ANTEntityComponent>::Iterator it = pEntity->m_oRoot.Next();
@@ -113,14 +113,14 @@ void APropTramp::Unk7F082B5C(TFLOAT a_fDeltaTime)
             TFLOAT fDiv = (TFLOAT)pInput->m_iUnk30;
             if (fLen / fDiv > 0.0f) {
                 TVector4 v(0.0f, f, 1.0f, 1.0f);
-                pEntity->m_pMotor->Unk7F0BB154(v, 0.0f, -15.0f);
+                pEntity->m_oComponents.m_pMotor->Unk7F0BB154(v, 0.0f, -15.0f);
             } else {
                 TVector4 v(-vPos.x, f, -m.m_f22, 1.0f);
-                pEntity->m_pMotor->Unk7F0BB154(v, 0.0f, -15.0f);
+                pEntity->m_oComponents.m_pMotor->Unk7F0BB154(v, 0.0f, -15.0f);
             }
         } else {
             TVector4 v(-vPos.x, f, -m.m_f22, 1.0f);
-            pEntity->m_pMotor->Unk7F0BB154(v, 0.0f, -15.0f);
+            pEntity->m_oComponents.m_pMotor->Unk7F0BB154(v, 0.0f, -15.0f);
         }
         pEntity->Unk7F084810(0x14, -1.0f);
     }

@@ -268,7 +268,7 @@ void AProjectileCrockerToyBlast::Unk7F171E5C()
         ANTWorldEntity *pEntity = pResults[i].m_pEntity;
         TClass *pClass = pEntity->GetClass();
         if (pClass->IsA(&ANTCharEntity::ms_oClass)) {
-            TUnk7F074AB4 *pMotor = pEntity->m_pMotor;
+            TUnk7F074AB4 *pMotor = pEntity->m_oComponents.m_pMotor;
             TClass *pMotorObjectClass = pMotor->GetClass();
             if (pMotorObjectClass->IsA(&AGndMotorComponent::ms_oClass)) {
                 if (pMotor->Unk16()) {

@@ -28,7 +28,7 @@ void AActorComponent::Unk9(TFLOAT a_fDeltaTime)
         oTransform.Unk7F2932B8((m_fUnk20 * 0.017453294f / m_fUnk24) * a_fDeltaTime);
 
         pOwner->Unk7F083FF4(oTransform);
-        pOwner->m_pMotor->Unk25(oTransform.AsBasisVector4(BASISVECTOR_FORWARD));
+        pOwner->m_oComponents.m_pMotor->Unk25(oTransform.AsBasisVector4(BASISVECTOR_FORWARD));
 
         if (!(m_fUnk1C < m_fUnk24))
             m_iUnk18 = 0;
@@ -47,7 +47,7 @@ void AActorComponent::Unk9(TFLOAT a_fDeltaTime)
         TFLOAT fDistanceSq = oDelta.y * oDelta.y + oDelta.x * oDelta.x;
         if (fDistanceSq >= 0.040000003f) {
             pOwner->Unk7F084810(2, -1.0f);
-            pOwner->m_pMotor->Unk26();
+            pOwner->m_oComponents.m_pMotor->Unk26();
             m_iUnk44 = 0;
             return;
         }

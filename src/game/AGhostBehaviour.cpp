@@ -95,7 +95,7 @@ void AGhostBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
         ((AEnemyBehaviour *)this)->Unk7F0C16F8();
     } else if (a_iUnk == 0x34) {
         ANTCharEntity *pEntity = (ANTCharEntity *)m_pUnk0C;
-        ((ANTWorldEntity *)m_pUnk0C)->m_pMotor->Unk13(pEntity->m_fUnk15C * pEntity->m_fUnk160 + pEntity->m_fUnk15C);
+        ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk13(pEntity->m_fUnk15C * pEntity->m_fUnk160 + pEntity->m_fUnk15C);
         AEnemy *pEnemy = Unk7F0D9640();
         TINT iFlags = static_cast<ANTCharEntity *>(pEnemy)->Unk7F07EB70();
         static_cast<ANTCharEntity *>(pEnemy)->m_iUnk164 = iFlags & ~4;
@@ -393,7 +393,7 @@ void AGhostBehaviour::Unk7F0DAAB0()
     if (m_iUnk120 == 0) {
         Unk7F1A63CC(m_pUnk124, m_pUnk0C);
         static_cast<AGhost *>(Unk7F0D9640())->m_pUnk42C = m_pUnk124;
-        ((ANTWorldEntity *)m_pUnk124)->m_pMotor->Unk37(0);
+        ((ANTWorldEntity *)m_pUnk124)->m_oComponents.m_pMotor->Unk37(0);
     }
     m_pUnk124 = TNULL;
     m_iUnk120 = 2;

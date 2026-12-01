@@ -204,7 +204,7 @@ void AWalker::Unk7F082B5C(TFLOAT a_fDeltaTime)
                             pPoint->m_vTranslation.z - pChar->m_vUnk70.z,
                             pPoint->m_vTranslation.w);
         vDirection.NormaliseXZ();
-        pChar->m_pMotor->Unk25(vDirection);
+        pChar->m_oComponents.m_pMotor->Unk25(vDirection);
     } else if (m_iStateAC8 == 3 || m_iStateAC8 == 6) {
         Unk7F0BE1E4(0, TNULL, TNULL);
     }
@@ -289,7 +289,7 @@ void AWalker::Unk7F0F370C(TINT a_iState)
         pChar->Unk7F07F678(1);
         pChar->Unk7F083C50();
         pChar->m_iUnk164 = 7;
-        pChar->m_pMotor->m_iUnk24 = 0x10;
+        pChar->m_oComponents.m_pMotor->m_iUnk24 = 0x10;
         pChar->m_iUnk24 = 0x50;
         Unk7F0BE1E4(0, TNULL, TNULL);
 
@@ -299,8 +299,8 @@ void AWalker::Unk7F0F370C(TINT a_iState)
                             pPoint->m_vTranslation.z - pChar->m_vUnk70.z,
                             pPoint->m_vTranslation.w);
         vDirection.NormaliseXZ();
-        pChar->m_pUnkA8->Unk7F1BD1FC(vDirection, 0, 0, 0.0f);
-        pChar->m_pMotor->Unk25(vDirection);
+        pChar->m_oComponents.m_pNavigator->Unk7F1BD1FC(vDirection, 0, 0, 0.0f);
+        pChar->m_oComponents.m_pMotor->Unk25(vDirection);
         break;
     }
     case 5: {
@@ -308,7 +308,7 @@ void AWalker::Unk7F0F370C(TINT a_iState)
         pChar->Unk7F07F678(0);
         pChar->Unk7F083C50();
         pChar->m_iUnk164 = a_iState;
-        pChar->m_pMotor->m_iUnk24 = 3;
+        pChar->m_oComponents.m_pMotor->m_iUnk24 = 3;
         pChar->m_iUnk24 = lbl_80197CFC | 2;
         Unk7F0F4DA8();
 
@@ -318,7 +318,7 @@ void AWalker::Unk7F0F370C(TINT a_iState)
                             pPoint->m_vTranslation.z - pChar->m_vUnk70.z,
                             pPoint->m_vTranslation.w);
         vDirection.NormaliseXZ();
-        pChar->m_pMotor->Unk25(vDirection);
+        pChar->m_oComponents.m_pMotor->Unk25(vDirection);
         break;
     }
     case 6:
@@ -381,7 +381,7 @@ AWalkerBehaviour *AWalker::Unk7F079730()
     pBehaviour->Unk10(pChar);
     pBehaviour->m_pUnk0C = pChar;
     pBehaviour->InsertAfter(&pChar->m_oRoot);
-    ((TUnk7F074AC0 *)&pChar->m_pMotor)->Unk7F074AB4(pBehaviour);
+    pChar->m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
 
@@ -393,7 +393,7 @@ void AWalker::Unk7F0797A4()
     pSchedule->Unk10(pChar);
     pSchedule->m_pUnk0C = pChar;
     pSchedule->InsertAfter(&pChar->m_oRoot);
-    ((TUnk7F074AC0 *)&pChar->m_pMotor)->Unk7F074AB4(pSchedule);
+    pChar->m_oComponents.Unk7F074AB4(pSchedule);
 }
 
 void AWalker::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
@@ -504,12 +504,12 @@ void AWalker::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pBreakpoint);
 
-    if (pChar->m_pUnkB0->m_iUnk10 == 1)
+    if (pChar->m_oComponents.m_pUnk14->m_iUnk10 == 1)
         return;
 
     const void *iId = pFrame->m_strName.m_pPtr;
     if (iId == lbl_801972D4.m_pPtr) {
-            pChar->m_pMotor->m_iUnk24 = lbl_80197CF8 & 0xFFFFFFEF;
+            pChar->m_oComponents.m_pMotor->m_iUnk24 = lbl_80197CF8 & 0xFFFFFFEF;
         pChar->m_iUnk24 = lbl_80197CFC | 2;
         m_aFlagsAB8[m_iUnkA74] = 1;
         Unk7F0F4DA8();
@@ -526,7 +526,7 @@ void AWalker::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             m_aFlagsAB8[2] != 0 && m_aFlagsAB8[3] != 0)
             Unk7F0F370C(6);
     } else if (iId == lbl_80197160.m_pPtr) {
-        pChar->m_pMotor->m_iUnk24 = 0;
+        pChar->m_oComponents.m_pMotor->m_iUnk24 = 0;
         pChar->m_iUnk24 = 0x40;
         pChar->Unk7F07F678(0);
         pChar->Unk7F07BB8C(TNULL, TNULL);
@@ -576,7 +576,7 @@ void AWalker::Unk7F07C2F0(TINT a_iState)
                                 pPoint->m_vTranslation.z - pChar->m_vUnk70.z,
                                 pPoint->m_vTranslation.w);
             vDirection.NormaliseXZ();
-            pChar->m_pMotor->Unk25(vDirection);
+            pChar->m_oComponents.m_pMotor->Unk25(vDirection);
         }
         break;
     case 0x56:
@@ -595,9 +595,9 @@ void AWalker::Unk7F07C2F0(TINT a_iState)
             TFLOAT fDist = TVector4::DistanceXZ(pChar->m_vUnk70, pPoint->m_vTranslation);
             TVector4 vForce = m_vUnkA80 * 1.965f;
             vForce.Multiply(vForce, fDist);
-            pChar->m_pMotor->Unk7F0BB154(vForce, 0.5f, -15.0f);
+            pChar->m_oComponents.m_pMotor->Unk7F0BB154(vForce, 0.5f, -15.0f);
             pChar->m_iUnk24 = 0x40;
-            pChar->m_pMotor->m_iUnk24 = 0x40;
+            pChar->m_oComponents.m_pMotor->m_iUnk24 = 0x40;
             m_oUnkAD0.Unk7F1E382C(pChar->Unk7F084050());
         }
         break;
@@ -631,7 +631,7 @@ void AWalker::Unk7F07C2F0(TINT a_iState)
         }
         break;
     default:
-        if (pChar->m_pUnkB0->m_iUnk10 == 0)
+        if (pChar->m_oComponents.m_pUnk14->m_iUnk10 == 0)
             AEnemy::Unk7F07C2F0(a_iState);
         break;
     }
@@ -678,7 +678,7 @@ void AWalker::Unk7F07C86C(TFLOAT a_fDeltaTime)
         pAnim->PlayAnimation(lbl_801970A8);
     }
 
-    AMotorComponent *pMotor = pChar->m_pMotor;
+    AMotorComponent *pMotor = pChar->m_oComponents.m_pMotor;
     TFLOAT fSpeed = 1.0f;
     if (pMotor->Unk7F0BB178() != 0) {
         TVector4 vFace = pChar->Unk7F084050();
@@ -783,7 +783,7 @@ void AWalker::Unk7F0F53E4()
         ANTWorldEntity *pGhost = ANTWorldEntity::Unk7F0835F0(sName);
         TUnk7F0C4380 *pSpawned = TUnk80195AE0::ms_pSingleton->Unk7F0C4380(
             0xF, vTarget, lbl_8012EEC0, 1, 1, pGhost, 1, 0, 1);
-        Unk7F1B8318(pSpawned->m_pUnkB0);
+        Unk7F1B8318(pSpawned->m_oComponents.m_pUnk14);
     }
 }
 

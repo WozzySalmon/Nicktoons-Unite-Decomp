@@ -94,7 +94,7 @@ APhaseSoldier::~APhaseSoldier()
 
 APhaseSoldierBehaviour *APhaseSoldier::Unk7F0EBE84()
 {
-    return (APhaseSoldierBehaviour *)m_pUnkA0;
+    return (APhaseSoldierBehaviour *)m_oComponents.m_pBehaviour;
 }
 
 APhaseSoldierBehaviour *APhaseSoldier::Unk7F079730()
@@ -103,7 +103,7 @@ APhaseSoldierBehaviour *APhaseSoldier::Unk7F079730()
     pBehaviour->Unk10(static_cast<ANTCharEntity *>(this));
     pBehaviour->m_pUnk0C = static_cast<ANTCharEntity *>(this);
     pBehaviour->InsertAfter(&this->m_oRoot);
-    ((TUnk7F074AC0 *)&m_pMotor)->Unk7F074AB4(pBehaviour);
+    m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
 
@@ -113,7 +113,7 @@ void APhaseSoldier::Unk7F0797A4()
     pSchedule->Unk10(static_cast<ANTCharEntity *>(this));
     pSchedule->m_pUnk0C = static_cast<ANTCharEntity *>(this);
     pSchedule->InsertAfter(&this->m_oRoot);
-    ((TUnk7F074AC0 *)&m_pMotor)->Unk7F074AB4(pSchedule);
+    m_oComponents.Unk7F074AB4(pSchedule);
 }
 
 void APhaseSoldier::Unk7F0BCCC0()
@@ -314,13 +314,13 @@ void APhaseSoldier::Unk7F0EC950(TINT a_iState)
         // fallthrough
     case 0:
         pChar->Unk7F07F678(0);
-        static_cast<ANTWorldEntity *>(pChar)->m_pMotor->m_iUnk38 = 0x10;
+        static_cast<ANTWorldEntity *>(pChar)->m_oComponents.m_pMotor->m_iUnk38 = 0x10;
         static_cast<ANTWorldEntity *>(pChar)->m_iUnk24 = 0x50;
         pChar->Unk7F07F5BC(0);
         return;
     case 3:
         pChar->Unk7F07F678(0);
-        static_cast<ANTWorldEntity *>(pChar)->m_pMotor->m_iUnk38 = lbl_80197CF8 & ~0x10;
+        static_cast<ANTWorldEntity *>(pChar)->m_oComponents.m_pMotor->m_iUnk38 = lbl_80197CF8 & ~0x10;
         static_cast<ANTWorldEntity *>(pChar)->m_iUnk24 = TUnk80197CFC::ms_iFlags | 8;
         pChar->Unk7F07F5BC(0);
         return;

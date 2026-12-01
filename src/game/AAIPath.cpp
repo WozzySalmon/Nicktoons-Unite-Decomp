@@ -148,7 +148,7 @@ TBOOL AAIPath::LookAheadOptimiseRecursive(AAIWaypoint *a_pWaypoint, const TVecto
 TBOOL AAIPath::CanShortcut(const TVector4 &a_rvPosition) const
 {
     ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
-    AAIMoveProbe *pProbe = pEntity->m_pMoveProbe;
+    AAIMoveProbe *pProbe = pEntity->m_oComponents.m_pMoveProbe;
     TVector4 vGoal = a_rvPosition;
     return pProbe->CheckGroundMove(pEntity->m_vTranslation, vGoal, 2) == 5;
 }

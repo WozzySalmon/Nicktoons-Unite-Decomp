@@ -21,6 +21,7 @@
 #include "game/APropBomb.h"
 #include "game/AStaticMotor.h"
 #include "game/TUnk80195D14.h"
+#include "game/TUnk7F0AFC6C.h"
 
 // Pooled strings built by another unit.
 extern TPString8 lbl_80197058 __asm__("lbl_80197058");
@@ -77,7 +78,7 @@ AStaticMotor *AGiantClam::Unk7F0DFD04()
     pMotor->Unk10(pOwner);
     pMotor->m_pUnk0C = pOwner;
     pMotor->InsertAfter(&pThis->m_oRoot);
-    ((TUnk7F074AC0 *)&static_cast<ANTWorldEntity &>(*this).m_pMotor)->Unk7F074AB4(pMotor);
+    static_cast<ANTWorldEntity &>(*this).m_oComponents.Unk7F074AB4(pMotor);
     return pMotor;
 }
 
@@ -87,7 +88,7 @@ void AGiantClam::Unk7F082B5C(TFLOAT a_fDeltaTime)
         return;
 
     if (m_pUnk430 != TNULL) {
-        m_pUnk430->m_pMotor->Unk10(m_pUnk430);
+        m_pUnk430->m_oComponents.m_pMotor->Unk10(m_pUnk430);
         if (m_pUnk430->Unk7F080388() != 0) {
             ANTWorldEntity *pOther = static_cast<ANTWorldEntity *>(m_pUnk430->m_pUnk2B8);
             if (m_pUnk430->Unk7F0846BC() != 0) {
@@ -121,10 +122,10 @@ void AGiantClam::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     for (TINT i = 0; i < m_vecPlayers.Size(); i++) {
         ANTWorldEntity *pEntity = m_vecPlayers[i];
-        if (pEntity->m_pMotor->Unk7F0BB158() == 0)
+        if (pEntity->m_oComponents.m_pMotor->Unk7F0BB158() == 0)
             continue;
         TVector4 vDir;
-        pEntity->m_pMotor->Unk17(vDir);
+        pEntity->m_oComponents.m_pMotor->Unk17(vDir);
         TFLOAT fDist = s_fNeg11_5 - vDir.x;
         APlayerInputComponent *pInput = pEntity->FindComponent<APlayerInputComponent>();
         TFLOAT fMag = pInput->m_vUnk1C.Magnitude();
@@ -134,9 +135,9 @@ void AGiantClam::Unk7F082B5C(TFLOAT a_fDeltaTime)
         } else {
             v.Set(-vDir.y, fDist, -vDir.z, s_fOne2);
         }
-        pEntity->m_pMotor->Unk7F0BB154(v, s_fOne2, s_fNeg15);
+        pEntity->m_oComponents.m_pMotor->Unk7F0BB154(v, s_fOne2, s_fNeg15);
         TVector4 v2(s_fHalf, 0.1f, s_fHalf, 2.5f);
-        pEntity->m_pMotor->Unk7F0BB164(v2, s_fHalf);
+        pEntity->m_oComponents.m_pMotor->Unk7F0BB164(v2, s_fHalf);
         pEntity->Unk7F084790(0, 20);
     }
     m_vecPlayers.Clear();
@@ -151,7 +152,7 @@ void *AGiantClam::Unk7F079730()
     p->Unk10(pOwner);
     p->m_pUnk0C = pOwner;
     p->InsertAfter(&pThis->m_oRoot);
-    ((TUnk7F074AC0 *)&static_cast<ANTWorldEntity &>(*this).m_pMotor)->Unk7F074AB4(p);
+    static_cast<ANTWorldEntity &>(*this).m_oComponents.Unk7F074AB4(p);
     return p;
 }
 
@@ -163,7 +164,7 @@ void AGiantClam::Unk7F0797A4()
     p->Unk10(pOwner);
     p->m_pUnk0C = pOwner;
     p->InsertAfter(&pThis->m_oRoot);
-    ((TUnk7F074AC0 *)&static_cast<ANTWorldEntity &>(*this).m_pMotor)->Unk7F074AB4(p);
+    static_cast<ANTWorldEntity &>(*this).m_oComponents.Unk7F074AB4(p);
 }
 
 void AGiantClam::Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut)
@@ -201,7 +202,7 @@ void AGiantClam::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
     m_vUnk420 = TVector4::VEC_ZERO;
     if (pChar->Unk7F084614() == 0x3D) {
         AAIBehaviour *pBehaviour = static_cast<AAIBehaviour *>(
-            ((TUnk7F074AC0 *)&static_cast<ANTWorldEntity &>(*this).m_pMotor)->m_pUnk04);
+            static_cast<ANTWorldEntity &>(*this).m_oComponents.m_pBehaviour);
         Unk7F0E088C(static_cast<ANTCharEntity *>(pBehaviour->Unk7F1B9338()));
         AGiantClamSchedule *pSchedule = static_cast<ANTWorldEntity &>(*this).FindComponent<AGiantClamSchedule>();
         if (pSchedule != TNULL)
@@ -214,7 +215,7 @@ void AGiantClam::Unk7F0E088C(ANTCharEntity *a_pTarget)
     if (a_pTarget != TNULL) {
         if (m_pUnk430 == TNULL) {
             m_pUnk430 = a_pTarget;
-            a_pTarget->m_pMotor->Unk10(a_pTarget);
+            a_pTarget->m_oComponents.m_pMotor->Unk10(a_pTarget);
             if (a_pTarget->Unk7F080388() != 0) {
                 if (a_pTarget->Unk7F0846BC() != 0) {
                     if (a_pTarget->m_iUnk2B4 != 0) {
@@ -258,11 +259,11 @@ void AGiantClam::Unk7F0E088C(ANTCharEntity *a_pTarget)
         TVector4 v2(v.x, v.y, v.z, v.w);
         v2.NormaliseXZ();
         m_pUnk430->Unk7F084118(m_vUnk420);
-        m_pUnk430->m_pMotor->Unk25(v2);
+        m_pUnk430->m_oComponents.m_pMotor->Unk25(v2);
         ((ANTWorldEntityAnimated *)m_pUnk430)->Unk7F085164(&v2);
         m_pUnk430->Unk7F08461C(1);
-        m_pUnk430->m_pMotor->Unk37(0);
-        m_pUnk430->m_pMotor->Unk10(m_pUnk430);
+        m_pUnk430->m_oComponents.m_pMotor->Unk37(0);
+        m_pUnk430->m_oComponents.m_pMotor->Unk10(m_pUnk430);
         ANTWorldEntity *pOther = static_cast<ANTWorldEntity *>(m_pUnk430->m_pUnk2B8);
         if (m_pUnk430->Unk7F0846BC() != 0) {
             pOther->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;

@@ -212,7 +212,7 @@ void AWeaponAirBlaster::Unk7F18C500(const TVector4 *a_pVec)
         oDirection.Unk7F293218(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk44 * 0.017453294f);
         TVector4 vAim = oDirection.AsBasisVector4(BASISVECTOR_FORWARD);
         // The motor at ANTWorldEntity+0x9C answers the damage query in slot 11.
-        TFLOAT fDamage = static_cast<ANTWorldEntity *>(m_pEntity)->m_pMotor->Unk11();
+        TFLOAT fDamage = static_cast<ANTWorldEntity *>(m_pEntity)->m_oComponents.m_pMotor->Unk11();
         TVector4 vScaled;
         vScaled.Multiply(vAim, fDamage * 0.5f);
         TVector4 vExtra;
@@ -229,7 +229,7 @@ void AWeaponAirBlaster::Unk7F18C500(const TVector4 *a_pVec)
         AProjectileAirBlast *pProjectile = (AProjectileAirBlast *)
             TUnk80195C20::ms_pSingleton->Unk7F16D5C4(8, vForward, TVector4::VEC_ZERO);
         if (pProjectile) {
-            static_cast<ANTWorldEntity *>(m_pEntity)->m_pMotor->Unk11();
+            static_cast<ANTWorldEntity *>(m_pEntity)->m_oComponents.m_pMotor->Unk11();
             pProjectile->Unk7F1776BC(static_cast<ANTWorldEntity *>(m_pEntity), bUnk, oMatrix);
         }
         static TFLOAT s_fUnk = Unk7F312390(

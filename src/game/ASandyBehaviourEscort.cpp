@@ -79,7 +79,7 @@ void ASandyBehaviourEscort::Unk7F1B7760()
         return;
     }
     if (m_iUnkEC == TNULL && Unk7F0B558C() == 0) {
-        AAINavigator *pNav = (AAINavigator *)((ANTCharEntity *)m_pUnk0C)->m_pUnkA8;
+        AAINavigator *pNav = (AAINavigator *)((ANTCharEntity *)m_pUnk0C)->m_oComponents.m_pNavigator;
         if (pNav->Unk7F1BD1FC(((ANTCharEntity *)m_pUnkC8)->m_vTranslation, TNULL, 0, 0.01f) == 0) {
             ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(0x77);
             return;

@@ -147,7 +147,7 @@ void *AGoddardISD::Unk7F079730()
     pBehaviour->Unk10(pOwner);
     pBehaviour->m_pUnk0C = pOwner;
     pBehaviour->InsertAfter(&m_oRoot);
-    ((TUnk7F074AC0 *)&m_pMotor)->Unk7F074AB4(pBehaviour);
+    m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
 
@@ -158,7 +158,7 @@ void AGoddardISD::Unk7F0797A4()
     pSchedule->Unk10(pOwner);
     pSchedule->m_pUnk0C = pOwner;
     pSchedule->InsertAfter(&m_oRoot);
-    ((TUnk7F074AC0 *)&m_pMotor)->Unk7F074AB4(pSchedule);
+    m_oComponents.Unk7F074AB4(pSchedule);
 }
 
 void AGoddardISD::Unk7F0BCCC0()
@@ -251,7 +251,7 @@ void AGoddardISD::Unk7F0E9270(TFLOAT a_fDeltaTime)
     }
     TVector4 vStart = oBoneMatrix.GetTranslation();
     TVector4 vTarget;
-    AModelInstance *pTargetModel = (AModelInstance *)m_pUnkA0->Unk7F1B9338();
+    AModelInstance *pTargetModel = (AModelInstance *)m_oComponents.m_pBehaviour->Unk7F1B9338();
     if (pTargetModel == TNULL) {
         TVector4 vDirection = Unk7F084050();
         vDirection.Multiply(vDirection, 3.0f);
@@ -262,12 +262,12 @@ void AGoddardISD::Unk7F0E9270(TFLOAT a_fDeltaTime)
     TVector4 vDelta = vTarget - vStart;
     vDelta.RotateY(g_pUnk80195B4C->m_pUnk0->m_afUnk04[1] * -0.5f);
     vDelta.NormaliseXZ();
-    m_pMotor->Unk25(vDelta);
+    m_oComponents.m_pMotor->Unk25(vDelta);
 }
 
 void AGoddardISD::Unk7F0E966C()
 {
-    AModelInstance *pTargetModel = (AModelInstance *)m_pUnkA0->Unk7F1B9338();
+    AModelInstance *pTargetModel = (AModelInstance *)m_oComponents.m_pBehaviour->Unk7F1B9338();
     TMatrix44 oBoneMatrix;
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());

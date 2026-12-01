@@ -31,7 +31,7 @@ void AGhostPirateBehaviour::Unk7F1B7740(TINT a_iUnk, void *)
 
     ((TUnk7F0DE3C8 *)m_pUnk0C)->m_fUnk15C = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk8;
     TUnk7F0DE3C8 *pEntity = (TUnk7F0DE3C8 *)m_pUnk0C;
-    pEntity->m_pMotor->Unk13(pEntity->m_fUnk15C * pEntity->m_fUnk160 + pEntity->m_fUnk15C);
+    pEntity->m_oComponents.m_pMotor->Unk13(pEntity->m_fUnk15C * pEntity->m_fUnk160 + pEntity->m_fUnk15C);
 }
 
 void AGhostPirateBehaviour::Unk7F1B7760()
@@ -42,7 +42,7 @@ void AGhostPirateBehaviour::Unk7F1B7760()
         return;
     if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() == 0x83)
         return;
-    if (((ANTWorldEntity *)m_pUnk0C)->m_pMotor->Unk15() == 0) {
+    if (((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk15() == 0) {
         m_fUnk18 = 0.2f;
         return;
     }

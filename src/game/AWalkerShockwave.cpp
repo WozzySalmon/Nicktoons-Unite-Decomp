@@ -220,7 +220,7 @@ void AWalkerShockwave::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     for (TINT i = 0; i <= 3; i++) {
         APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
-        if (!pPlayer->m_pMotor->Unk15())
+        if (!pPlayer->m_oComponents.m_pMotor->Unk15())
             continue;
 
         TFLOAT fDist = TVector4::DistanceXZ(pPlayer->m_vTranslation, vOwner);

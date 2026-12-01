@@ -305,7 +305,7 @@ TINT ASyndicateGruntBehaviour::Unk7F0CBE38(TFLOAT a_fDistance)
 void ASyndicateGruntBehaviour::Unk7F0CBF30()
 {
     ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
-    TUnk7F074AB4 *pMotor = pEntity->m_pMotor;
+    TUnk7F074AB4 *pMotor = pEntity->m_oComponents.m_pMotor;
     if (pMotor->Unk15() == 0)
         return;
 

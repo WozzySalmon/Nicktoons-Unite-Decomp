@@ -101,7 +101,7 @@ void AWeaponQuarterBackGear::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                     vDirection.z -= vReflected.z;
                     vDirection.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk20 * 0.6f);
                     vDirection.y = -4.0f;
-                    ((AJimmy *)m_pEntity)->m_pMotor->Unk7F0BB154(vDirection,
+                    ((AJimmy *)m_pEntity)->m_oComponents.m_pMotor->Unk7F0BB154(vDirection,
                         TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk48 * 0.5f, -15.0f);
                     Unk7F18B8E0(1, 2, 2);
                 }
@@ -150,11 +150,11 @@ void AWeaponQuarterBackGear::Unk7F198024(const TVector4 &a_rDirection, TBOOL a_b
     TVector4 vDirection = a_rDirection;
     vDirection.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk20);
     Unk7F18BA1C();
-    ((APlayerEntity *)m_pEntity)->m_pMotor->Unk7F0BB154(vDirection,
+    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk7F0BB154(vDirection,
         TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk48, -15.0f);
     ((APlayerEntity *)m_pEntity)->m_fUnk15C = TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk20;
-    ((APlayerEntity *)m_pEntity)->m_pMotor->Unk13(TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk40);
-    ((APlayerEntity *)m_pEntity)->m_pMotor->Unk20(TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk44);
+    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk13(TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk40);
+    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk20(TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk44);
 
     if (a_bUnk == 1) {
         TUnk8019599CInner *pData = TUnk8019599C::ms_pSingleton->m_pUnk20;
@@ -184,15 +184,15 @@ void AWeaponQuarterBackGear::Unk7F198274()
     m_fUnk18 = 0.0f;
     Unk7F1982EC();
     Unk7F18BA1C();
-    ((AGndMotorComponent *)((APlayerEntity *)m_pEntity)->m_pMotor)->Unk7F0BABB4();
+    ((AGndMotorComponent *)((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor)->Unk7F0BABB4();
 }
 
 void AWeaponQuarterBackGear::Unk7F1982EC()
 {
-    ((APlayerEntity *)m_pEntity)->m_pMotor->Unk26();
-    ((APlayerEntity *)m_pEntity)->m_pMotor->Unk20(TUnk8019599C::ms_pSingleton->m_pUnk30->m_fUnk04);
+    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk26();
+    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk20(TUnk8019599C::ms_pSingleton->m_pUnk30->m_fUnk04);
     ((APlayerEntity *)m_pEntity)->m_fUnk15C = m_fUnk2C;
-    ((APlayerEntity *)m_pEntity)->m_pMotor->Unk43(1);
+    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk43(1);
     m_bUnk14 = TFALSE;
     m_bUnk1C = TFALSE;
 }
@@ -329,10 +329,10 @@ TBOOL AWeaponQuarterBackGear::Unk7F198C40()
 
 void AWeaponQuarterBackGear::Unk7F198CB8()
 {
-    ((APlayerEntity *)m_pEntity)->m_pMotor->Unk37(1);
+    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk37(1);
 }
 
 void AWeaponQuarterBackGear::Unk7F18BA1C()
 {
-    ((APlayerEntity *)m_pEntity)->m_pMotor->Unk37(0);
+    ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk37(0);
 }

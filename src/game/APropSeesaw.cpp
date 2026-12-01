@@ -173,7 +173,7 @@ void APropSeesaw::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 fValue = g_fUnk80195C04;
 
             TVector4 oPos;
-            TUnk7F074AB4 *pMotor = pNode->m_pEntity->m_pMotor;
+            TUnk7F074AB4 *pMotor = pNode->m_pEntity->m_oComponents.m_pMotor;
             pMotor->Unk17(oPos);
             if (oPos.y < -fValue * g_fUnk80195BFC) {
                 oPos.y = -fValue * g_fUnk80195BFC;
@@ -271,7 +271,7 @@ void APropSeesaw::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk
                         TMatrix44::Unk7F293550(oVec, oInverse, oVec);
                         pNode->m_fUnk8 = oVec.x;
 
-                        TUnk7F074AB4 *pMotor = ((ANTWorldEntity *)&a_rObject)->m_pMotor;
+                        TUnk7F074AB4 *pMotor = ((ANTWorldEntity *)&a_rObject)->m_oComponents.m_pMotor;
                         TVector4 oOut;
                         pMotor->Unk17(oOut);
                         pNode->m_fUnkC = 2.0f * oOut.y;

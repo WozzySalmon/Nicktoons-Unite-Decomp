@@ -381,7 +381,7 @@ void APropBomb::Unk7F126804()
             continue;
         if (pEntity->GetClass()->IsA(&APlankton::ms_oClass)) {
             if (pEntity->Unk7F084624() == 0x77) {
-                TVector4 v = pEntity->Unk7F084834(m_vUnk280, m_pMotor);
+                TVector4 v = pEntity->Unk7F084834(m_vUnk280, m_oComponents.m_pMotor);
                 continue;
             }
         }

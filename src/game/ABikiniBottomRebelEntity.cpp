@@ -51,7 +51,7 @@ ABikiniBottomRebelEntity::ABikiniBottomRebelEntity()
     Unk7F082720();
     Unk7F07A5C4(0);
 
-    m_pMotor->Unk13(2.0f);
+    m_oComponents.m_pMotor->Unk13(2.0f);
 
     TVector4 oUnk(0.15f, 0.6f, 1.0f, 0.15f);
     Unk7F082B04(oUnk);
@@ -79,7 +79,7 @@ void *ABikiniBottomRebelEntity::Unk7F079730()
     pBehaviour->m_pUnk0C = this;
     pBehaviour->InsertAfter(&m_oRoot);
     // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
-    ((TUnk7F074AC0 *)&m_pMotor)->Unk7F074AB4(pBehaviour);
+    m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
 
@@ -92,7 +92,7 @@ void ABikiniBottomRebelEntity::Unk7F0797A4()
     pSchedule->m_pUnk0C = this;
     pSchedule->InsertAfter(&m_oRoot);
     // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
-    ((TUnk7F074AC0 *)&m_pMotor)->Unk7F074AB4(pSchedule);
+    m_oComponents.Unk7F074AB4(pSchedule);
 }
 
 // fn_7F121A50
@@ -127,7 +127,7 @@ void ABikiniBottomRebelEntity::Unk7F0828CC(TUnk7F069E78 *a_pUnk)
 void ABikiniBottomRebelEntity::Unk7F084654()
 {
     m_pUnk2F8 = ANTWorldEntity::Unk7F0835F0(m_strUnk2F4);
-    m_pUnkA0->Unk7F1B9C04(m_pUnk2F8);
+    m_oComponents.m_pBehaviour->Unk7F1B9C04(m_pUnk2F8);
 
     for (TINT i = 0; i < 16; i++) {
         TString8 &rString = m_aUnk33C[i];
@@ -156,8 +156,8 @@ void ABikiniBottomRebelEntity::Unk7F084650(void *a_pPlayer, TINT a_iUnk, TVector
 
     TVector4 oDir = ((ANTWorldEntity *)a_pPlayer)->m_vTranslation - m_vTranslation;
     oDir.NormaliseXZ();
-    m_pUnkA8->Unk7F1BCC7C(1);
-    m_pUnkA8->FaceDirection(oDir);
+    m_oComponents.m_pNavigator->Unk7F1BCC7C(1);
+    m_oComponents.m_pNavigator->FaceDirection(oDir);
 
     ANTEntityComponent *pBehaviour = FindComponent<ABikiniBottomRebelSchedule>();
     if (pBehaviour != TNULL && m_iUnk2F0 == 0) {

@@ -94,8 +94,8 @@ TBOOL APlanktonBehaviour::Unk7F0C14B8(ANTWorldEntity *a_pTarget, TINT a_iUnk)
     }
 
     if (a_iUnk == 0)
-        return !pOwner->m_pUnkA8->FaceDirection(vDir);
-    pOwner->m_pMotor->Unk25(vDir);
+        return !pOwner->m_oComponents.m_pNavigator->FaceDirection(vDir);
+    pOwner->m_oComponents.m_pMotor->Unk25(vDir);
     return TTRUE;
 }
 

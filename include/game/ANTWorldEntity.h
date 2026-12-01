@@ -224,12 +224,7 @@ public:
     TFLOAT m_fUnk90;               // 0x90
     TUINT m_uiUnk94;               // 0x94: AEntityHash's query stamp
     class AEntityHashRef *m_pHashRefs; // 0x98: the entity's hash links
-    TUnk7F074AB4 *m_pMotor;        // 0x9C
-    TUnk7F0AFC6C *m_pUnkA0;       // 0xA0
-    AAIMoveProbe *m_pMoveProbe;    // 0xA4
-    AAINavigator *m_pUnkA8;        // 0xA8: AWalkerSchedule calls its Unk7F1BD1FC
-    AAISteer *m_pUnkAC;            // 0xAC: steering component
-    AAIBehaviour *m_pUnkB0;        // 0xB0: the AI behaviour that owns this entity
+    TUnk7F074AC0 m_oComponents;   // 0x9C..0xB3: the motor, AI and actor components
     // APropDoorTrigger's slot 43 copies this pooled string and compares it
     // with the door's "PermanentTrigger" property.
     TPString8 m_strUnkB4;          // 0xB4

@@ -25,10 +25,10 @@ APatrick::APatrick()
     Unk7F08461C(0);
     m_fUnk15C = 3.0f;
     m_fUnk158 = 2.5f;
-    m_pUnkA0->m_iUnkF0 = 1;
+    m_oComponents.m_pBehaviour->m_iUnkF0 = 1;
     m_iUnk84 &= ~4;
-    m_pUnkA0->m_iUnkF4 = 0;
-    Unk7F085164(&m_pMotor->Unk24());
+    m_oComponents.m_pBehaviour->m_iUnkF4 = 0;
+    Unk7F085164(&m_oComponents.m_pMotor->Unk24());
     Unk7F076560();
     Unk7F07678C(0x289);
     Unk7F0767A0(TUnk80195718::ms_pSingleton->m_pUnk4->m_iUnk00,
@@ -62,7 +62,7 @@ void APatrick::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     if (Unk7F084614()) {
         ASandy::Unk7F082B5C(a_fDeltaTime);
-        if (m_pUnk2F0 && m_pUnkA0->Unk7F1B9C0C() == TNULL)
+        if (m_pUnk2F0 && m_oComponents.m_pBehaviour->Unk7F1B9C0C() == TNULL)
             m_pUnk2F0->m_iUnk6C = 0;
 
         if (Unk7F09AD78() && Unk7F084624() == 1) {
@@ -78,7 +78,7 @@ void APatrick::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
 TBOOL APatrick::Unk7F09AD78()
 {
-    ANTWorldEntity *pState = m_pUnkA0->Unk7F1B9C0C();
+    ANTWorldEntity *pState = m_oComponents.m_pBehaviour->Unk7F1B9C0C();
     if (!pState)
         return TFALSE;
 
@@ -106,7 +106,7 @@ TBOOL APatrick::Unk7F09AD78()
 void APatrick::Unk149()
 {
     TINT b = 0;
-    TVector4 vUnk = m_pUnkA0->Unk7F1B93D4();
+    TVector4 vUnk = m_oComponents.m_pBehaviour->Unk7F1B93D4();
     if (vUnk.IsEqual(TVector4::VEC_ZERO) != 1)
         b = m_iUnk318 == 1;
     if (b != 0) {

@@ -40,7 +40,7 @@ TBOOL AAIPathFinder::Unk7F1BE650(const TVector4 &a_rvStart, const TVector4 &a_rv
 
     // a_pObstruction is the entity's TObject part at +0x18, so the +0x88
     // read in the asm is the entity's m_pUnkA0 at +0xA0: its AAIBehaviour.
-    TUnk7F0AFC6C *pOther = EntityFromObject(*a_pObstruction)->m_pUnkA0;
+    TUnk7F0AFC6C *pOther = EntityFromObject(*a_pObstruction)->m_oComponents.m_pBehaviour;
     if (pOther == TNULL)
         return TFALSE;
 
@@ -83,7 +83,7 @@ TINT AAIPathFinder::PathFindLocal(const TVector4 &a_rvStart, const TVector4 &a_r
     TBOOL bJump = 1;
     if ((uiFlags & 0x4) == 0)
         bJump = 0;
-    TBOOL bOnGround = ((ANTCharEntity *)m_pUnk0C)->m_pMotor->Unk15();
+    TBOOL bOnGround = ((ANTCharEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk15();
 
     TINT iResult = -1;
     if (bWalk && bOnGround) {
@@ -156,7 +156,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
 
     if (m_pProbe->m_pUnk20 != TNULL && m_pProbe->m_pUnk20->m_iUnk3C == 2) {
             ANTCharEntity *pObstruction = m_pProbe->m_pUnk20;
-            AMotorComponent *pTheirMotor = pObstruction->m_pMotor;
+            AMotorComponent *pTheirMotor = pObstruction->m_oComponents.m_pMotor;
             if (pTheirMotor != TNULL) {
                 TFLOAT fDistSq = (vGoal.x - a_rvStart.x) * (vGoal.x - a_rvStart.x) +
                                  (vGoal.z - a_rvStart.z) * (vGoal.z - a_rvStart.z);
@@ -335,7 +335,7 @@ TUnk7F1B498C *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPositio
     }
 
     ANTCharEntity *pEntity = (ANTCharEntity *)m_pUnk0C;
-    AAIMoveProbe *pProbe = pEntity->m_pMoveProbe;
+    AAIMoveProbe *pProbe = pEntity->m_oComponents.m_pMoveProbe;
     TINT iNumNodes = a_rCache.m_iFilledSize;
     TVector4 vStart = a_rvPosition;
     TVector4 vEnd = a_rvPosition;
@@ -434,7 +434,7 @@ TBOOL AAIPathFinder::Unk7F1BFBC0(const TVector4 &a_rvStart, const TVector4 &a_rv
         iApex++;
     } while (iApex <= 1);
 
-    AAIMoveProbe *pProbe = pEntity->m_pMoveProbe;
+    AAIMoveProbe *pProbe = pEntity->m_oComponents.m_pMoveProbe;
     for (TINT i = 0; i < iNumApexes; i++) {
         a_rvOutApex = avApexes[i];
         TINT iResult = pProbe->CheckGroundMove(a_rvStart, a_rvOutApex, 2);

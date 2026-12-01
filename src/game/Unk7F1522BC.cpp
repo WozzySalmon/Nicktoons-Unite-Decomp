@@ -96,7 +96,7 @@ void APropTravelator::Unk7F082B5C(TFLOAT a_fDeltaTime)
         if (Unk7F153140(rEntry.m_pEntity) == 0) {
             if (rEntry.m_pEntity->GetClass()->IsA(&ANTCharEntity::ms_oClass)) {
                 ANTCharEntity *pChar = static_cast<ANTCharEntity *>(rEntry.m_pEntity);
-                TUnk7F074AB4 *pMotor = pChar->m_pMotor;
+                TUnk7F074AB4 *pMotor = pChar->m_oComponents.m_pMotor;
                 pMotor->Unk13(rEntry.m_afUnk20[3]);
                 pChar->m_fUnk15C = rEntry.m_afUnk20[3];
                 pChar->m_fUnk158 = rEntry.m_afUnk20[5];
@@ -152,7 +152,7 @@ void APropTravelator::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_
     for (TINT i = 4; i < 7; i++)
         oEntry.m_afUnk20[i] = 0.0f;
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(pEntity);
-    oEntry.m_afUnk20[1] = pChar->m_pMotor->Unk12();
+    oEntry.m_afUnk20[1] = pChar->m_oComponents.m_pMotor->Unk12();
     oEntry.m_afUnk20[6] = pChar->m_fUnk15C;
     oEntry.m_afUnk20[5] = pChar->m_fUnk158;
     oEntry.m_afUnk20[2] = TMath::Max(TMath::Max(pChar->m_fUnk15C, oEntry.m_afUnk20[1]),
@@ -187,7 +187,7 @@ void APropTravelator::Unk7F152DD4(TFLOAT a_fDeltaTime)
             TVector4 oDirection;
             oDirection.Divide(rEntry.m_vecUnk10, rEntry.m_fUnk04);
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(pEntity);
-            TUnk7F074AB4 *pMotor = pChar->m_pMotor;
+            TUnk7F074AB4 *pMotor = pChar->m_oComponents.m_pMotor;
             pMotor->Unk7F0BB154(oDirection, rEntry.m_fUnk04, -15.0f);
             if (rEntry.m_afUnk20[0] <= 0.0f) {
                 rEntry.m_afUnk20[0] = rEntry.m_fUnk04;

@@ -108,7 +108,7 @@ void AGhostRat::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_fUnk420 -= a_fDeltaTime;
 
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(pThis);
-    AMotorComponent *pMotor = pChar->m_pMotor;
+    AMotorComponent *pMotor = pChar->m_oComponents.m_pMotor;
     *pDir = pMotor->Unk24();
     pDir->NormaliseXZ();
 
@@ -137,7 +137,7 @@ AGhostRatBehaviour *AGhostRat::Unk7F079730()
     pBehaviour->m_pUnk0C = pChar;
     pBehaviour->InsertAfter(&m_oRoot);
     // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
-    ((TUnk7F074AC0 *)&pChar->m_pMotor)->Unk7F074AB4(pBehaviour);
+    pChar->m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
 
@@ -150,7 +150,7 @@ void AGhostRat::Unk7F0797A4()
     pSchedule->m_pUnk0C = pChar;
     pSchedule->InsertAfter(&m_oRoot);
     // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
-    ((TUnk7F074AC0 *)&pChar->m_pMotor)->Unk7F074AB4(pSchedule);
+    pChar->m_oComponents.Unk7F074AB4(pSchedule);
 }
 
 void AGhostRat::Unk7F0BCCC0()

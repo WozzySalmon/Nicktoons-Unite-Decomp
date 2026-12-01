@@ -64,14 +64,14 @@ TBOOL AAINavigator::AttemptSteer(TFLOAT a_fDeltaTime)
         m_fSteerEndTime = g_oTheApp.m_fUnk84 + pEntity->Unk7F0803C0();
         m_uiFlags |= 1;
         m_SteerGoal = m_CurrentGoal;
-        static_cast<AAISteer *>(pEntity->m_pUnkAC)->Unk8();
+        static_cast<AAISteer *>(pEntity->m_oComponents.m_pSteer)->Unk8();
     } else if (m_fSteerEndTime < g_oTheApp.m_fUnk84) {
         m_fSteerEndTime = 0.0f;
         m_uiFlags &= ~1;
         return TFALSE;
     }
 
-    AAISteer *pSteer = static_cast<AAISteer *>(pEntity->m_pUnkAC);
+    AAISteer *pSteer = static_cast<AAISteer *>(pEntity->m_oComponents.m_pSteer);
     AAIWaypoint *pWaypoint = pSteer->AttemptSteer(a_fDeltaTime, m_SteerGoal);
     if (AAINavigator::cvShowSteering.GetBool())
         pSteer->Unk8();
@@ -290,7 +290,7 @@ TBOOL AAINavigator::BuildPathNetwork(BuildPathState &a_rState,
     Unk7F1BCC7C(TFALSE);
     ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_pUnk0C);
     if (pEntity->m_iUnk84 & 2) {
-        pEntity->m_pMotor->Unk18(a_pStartNode->m_vPosition);
+        pEntity->m_oComponents.m_pMotor->Unk18(a_pStartNode->m_vPosition);
         if (m_pPathFinder->PathFindNetwork(a_pStartNode, a_pGoalNode, m_pPath) == 1) {
             SetGoalWaypoint(m_pPath->m_Path.Begin(), a_pFacing);
             m_eState = STATE_Moving;

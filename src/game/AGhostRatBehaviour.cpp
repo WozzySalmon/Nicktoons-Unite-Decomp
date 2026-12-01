@@ -33,7 +33,7 @@ void AGhostRatBehaviour::Unk7F1B7760()
     if (m_fUnk18 > 0.0f)
         return;
 
-    AMotorComponent *pMotor = ((ANTWorldEntity *)m_pUnk0C)->m_pMotor;
+    AMotorComponent *pMotor = ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor;
     if (pMotor->Unk15() == 0) {
         ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGhostRatSchedule>()->Unk7F1C1548(0x5D);
         return;

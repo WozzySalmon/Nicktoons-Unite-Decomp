@@ -150,7 +150,7 @@ void APropPlayerTeleport::Unk7F132398()
         TFLOAT fDelay = m_fUnk130;
         pEntry->m_pPlayer = pPlayer;
         pEntry->m_fDelay = fDelay;
-        pPlayer->m_pMotor->Unk37(1);
+        pPlayer->m_oComponents.m_pMotor->Unk37(1);
     }
 }
 void APropPlayerTeleport::Unk7F1324C8(TINT a_iArg, TFLOAT a_fDelta)
@@ -172,11 +172,11 @@ void APropPlayerTeleport::Unk7F1324C8(TINT a_iArg, TFLOAT a_fDelta)
             if (pPlayer->m_pUnk44C != TNULL) {
                 pPlayer->m_pUnk44C->Unk7F084118(vDestination);
                 pPlayer->m_pUnk44C->m_vUnk2D0 = vDestination;
-                pMotor = pPlayer->m_pUnk44C->m_pMotor;
+                pMotor = pPlayer->m_pUnk44C->m_oComponents.m_pMotor;
             } else {
                 pPlayer->Unk7F084118(vDestination);
                 pPlayer->m_vUnk2D0 = vDestination;
-                pMotor = pPlayer->m_pMotor;
+                pMotor = pPlayer->m_oComponents.m_pMotor;
             }
             pMotor->m_iUnk24 = lbl_80197CFC | 0x108;
             pMotor->Unk25(Unk7F084050());

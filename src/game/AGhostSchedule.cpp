@@ -162,8 +162,8 @@ TBOOL AGhostSchedule::Unk7F1C0EC0(TINT a_iUnk)
             (pTarget->m_iUnk2F4 != -1 || pTarget->m_pUnk2F0 != TNULL))
             return TFALSE;
         if (pBehaviour->m_iUnk120 == 0)
-            pTarget->m_pMotor->Unk37(1);
-        pOwner->m_pMotor->Unk14(TVector4::Distance(pTarget->m_vTranslation, pOwner->m_vTranslation) * (5.0f / 6.0f), TNULL);
+            pTarget->m_oComponents.m_pMotor->Unk37(1);
+        pOwner->m_oComponents.m_pMotor->Unk14(TVector4::Distance(pTarget->m_vTranslation, pOwner->m_vTranslation) * (5.0f / 6.0f), TNULL);
         pGhost->Unk7F0D7B20(2);
         if (((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(pTarget->m_vTranslation, TNULL, TNULL, 0.01f) == 0) {
             pBehaviourVt->Unk33(iTask, a_iUnk);
@@ -173,7 +173,7 @@ TBOOL AGhostSchedule::Unk7F1C0EC0(TINT a_iUnk)
     }
     case 0x4C:
         if (pBehaviourShort->Unk60(TNULL, 1.0f)) {
-            ((TUnk7F0EDF34 *)pOwner->m_pMotor)->Unk27();
+            ((TUnk7F0EDF34 *)pOwner->m_oComponents.m_pMotor)->Unk27();
             return pBehaviourVt->Unk33(iTask, a_iUnk);
         }
         return TFALSE;
@@ -191,7 +191,7 @@ TBOOL AGhostSchedule::Unk7F1C0EC0(TINT a_iUnk)
         }
         return TTRUE;
     case 0x53: {
-        pOwner->m_pMotor->Unk7F0BB154(pGhost->m_vUnk450, 0.5f, -15.0f);
+        pOwner->m_oComponents.m_pMotor->Unk7F0BB154(pGhost->m_vUnk450, 0.5f, -15.0f);
         pGhostVt->Unk182(0);
         pGhost->Unk7F0D7B20(0);
         return pBehaviourVt->Unk33(iTask, a_iUnk);

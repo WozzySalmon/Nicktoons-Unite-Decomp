@@ -233,8 +233,8 @@ void AJackFenton::Unk7F08048C()
         break;
     }
     if (pEnemy->Unk7F080388() != 0) {
-        pEnemy->m_pMotor->Unk8();
-        pEnemy->m_pMotor->Unk41(1);
+        pEnemy->m_oComponents.m_pMotor->Unk8();
+        pEnemy->m_oComponents.m_pMotor->Unk41(1);
     }
 }
 
@@ -267,7 +267,7 @@ void AJackFenton::Unk7F07C2F0(TINT a_iUnk)
             pEntity->Unk7F083C50();
         }
     } else {
-        m_pMotor->Unk41(0);
+        m_oComponents.m_pMotor->Unk41(0);
         AEnemy::Unk7F07C2F0(a_iUnk);
     }
 }
@@ -297,7 +297,7 @@ void *AJackFenton::Unk7F079730()
     pBehaviour->Unk10(pEntity);
     pBehaviour->m_pUnk0C = pEntity;
     pBehaviour->InsertAfter(&pEntity->m_oRoot);
-    ((TUnk7F074AC0 *)&pEntity->m_pMotor)->Unk7F074AB4(pBehaviour);
+    pEntity->m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
 
@@ -308,7 +308,7 @@ void AJackFenton::Unk7F0797A4()
     pSchedule->Unk10(pEntity);
     pSchedule->m_pUnk0C = pEntity;
     pSchedule->InsertAfter(&pEntity->m_oRoot);
-    ((TUnk7F074AC0 *)&pEntity->m_pMotor)->Unk7F074AB4(pSchedule);
+    pEntity->m_oComponents.Unk7F074AB4(pSchedule);
 }
 
 void AJackFenton::Unk7F0BCCC0()
@@ -333,7 +333,7 @@ void AJackFenton::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
     TClass *pClass = pEvent->GetClass();
     if (pClass == &AAnimationBreakpointFrame::ms_oClass) {
         if (pEvent->m_strName == lbl_80196C90) {
-            static_cast<AEnemy *>(this)->m_pMotor->Unk41(0);
+            static_cast<AEnemy *>(this)->m_oComponents.m_pMotor->Unk41(0);
             TVector4 vUp = static_cast<ANTWorldEntity *>(this)->Unk7F084050();
             TINT iType = 0x1D;
             if (pEntity->Unk7F084624() == 0x5C)
@@ -341,7 +341,7 @@ void AJackFenton::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
             else if (pEntity->Unk7F084624() == 0x5D)
                 iType = 0x1F;
             vUp.Multiply(3.0f);
-            static_cast<AEnemy *>(this)->m_pMotor->Unk7F0BB154(vUp, 0.15f, -15.0f);
+            static_cast<AEnemy *>(this)->m_oComponents.m_pMotor->Unk7F0BB154(vUp, 0.15f, -15.0f);
             if (lbl_801973DC == 0) {
                 lbl_801973D8 = Unk7F312390(35.0f * 0.01745329424738884f);
                 lbl_801973DC = 1;
@@ -350,7 +350,7 @@ void AJackFenton::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
             static_cast<AEnemy *>(this)->Unk7F0C00D4(
                 pEntity, iType, 1, vDir, 2.0f, lbl_801973D8);
         } else if (pEvent->m_strName == lbl_80196C8C) {
-            static_cast<AEnemy *>(this)->m_pMotor->Unk41(1);
+            static_cast<AEnemy *>(this)->m_oComponents.m_pMotor->Unk41(1);
             return;
         }
     }
@@ -377,11 +377,11 @@ void AJackFenton::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntr
     else {
         if (pEvent->m_strName == lbl_801971D8) {
             if (pChar->m_iUnk2B4 != 0)
-                m_pMotor->Unk8();
+                m_oComponents.m_pMotor->Unk8();
             m_iUnk3BC = -1;
             pChar->m_iUnk280 = 0;
         }
-        m_pMotor->Unk41(0);
+        m_oComponents.m_pMotor->Unk41(0);
     }
     static_cast<ANTWorldEntity *>(this)->Unk7F084810(iState, -1.0f);
 }

@@ -134,7 +134,7 @@ void AGorilla::Unk7F07C86C(TFLOAT a_fDeltaTime)
     case 0x70: {
         if (m_pAnimD0->Unk7F020E64(s_strAGorillaSmash.m_oString) == TFALSE)
             m_pAnimD0->PlayAnimation(s_strAGorillaSmash.m_oString);
-        m_pMotor->Unk37(1);
+        m_oComponents.m_pMotor->Unk37(1);
         break;
     }
     case 2: {
@@ -212,11 +212,11 @@ void AGorilla::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     if (pFrame->m_strName == s_strAGorillaSmash.m_oString) {
-        m_pMotor->Unk37(0);
+        m_oComponents.m_pMotor->Unk37(0);
         if (m_iUnk2B4 != 0)
             Unk7F084810(2, -1.0f);
     } else if (pFrame->m_strName == s_strAGorillaRecoil.m_oString) {
-        m_pMotor->Unk7F0BB174(1);
+        m_oComponents.m_pMotor->Unk7F0BB174(1);
         if (m_iUnk2B4 != 0)
             Unk7F084810(2, -1.0f);
     }
@@ -263,7 +263,7 @@ void *AGorilla::Unk7F079730()
     pBehaviour->m_pUnk0C = this;
     pBehaviour->InsertAfter(&m_oRoot);
     // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
-    ((TUnk7F074AC0 *)&m_pMotor)->Unk7F074AB4(pBehaviour);
+    m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
 
@@ -274,5 +274,5 @@ void AGorilla::Unk7F0797A4()
     pSchedule->m_pUnk0C = this;
     pSchedule->InsertAfter(&m_oRoot);
     // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
-    ((TUnk7F074AC0 *)&m_pMotor)->Unk7F074AB4(pSchedule);
+    m_oComponents.Unk7F074AB4(pSchedule);
 }

@@ -93,7 +93,7 @@ AGhostPirate::AGhostPirate()
         pUnk->Unk7F05D948(&AGhostPirate::Unk7F0DD9AC, this);
     }
 
-    pChar->m_pMotor->Unk13(pChar->m_fUnk15C * pChar->m_fUnk160 + pChar->m_fUnk15C);
+    pChar->m_oComponents.m_pMotor->Unk13(pChar->m_fUnk15C * pChar->m_fUnk160 + pChar->m_fUnk15C);
 }
 
 AGhostPirate::~AGhostPirate()
@@ -119,7 +119,7 @@ AGhostPirateBehaviour *AGhostPirate::Unk7F079730()
     pBehaviour->Unk10(pChar);
     pBehaviour->m_pUnk0C = pChar;
     pBehaviour->InsertAfter(&m_oRoot);
-    ((TUnk7F074AC0 *)&pChar->m_pMotor)->Unk7F074AB4(pBehaviour);
+    pChar->m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
 
@@ -132,7 +132,7 @@ void AGhostPirate::Unk7F0797A4()
     pSchedule->Unk10(pChar);
     pSchedule->m_pUnk0C = pChar;
     pSchedule->InsertAfter(&m_oRoot);
-    ((TUnk7F074AC0 *)&pChar->m_pMotor)->Unk7F074AB4(pSchedule);
+    pChar->m_oComponents.Unk7F074AB4(pSchedule);
 }
 
 void AGhostPirate::Unk7F0BCCC0()
@@ -151,7 +151,7 @@ void AGhostPirate::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TVector4 vDirection = pChar->Unk7F084050();
 
         vDirection.RotateY(2.0f * -lbl_801984C8 * (a_fDeltaTime * 3.7037036f));
-        static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pMotor->Unk25(vDirection);
+        static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor->Unk25(vDirection);
         Unk7F0DD3C4();
 
         if (m_pUnk47C == TNULL) {
@@ -213,7 +213,7 @@ void AGhostPirate::Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut)
 void AGhostPirate::Unk7F0DD3C4()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
-    TUnk7F0DB188Motor *pMotor = (TUnk7F0DB188Motor *)pChar->m_pMotor;
+    TUnk7F0DB188Motor *pMotor = (TUnk7F0DB188Motor *)pChar->m_oComponents.m_pMotor;
     TVector4 vZero = TVector4::VEC_ZERO;
     TVector4 vDirection;
 
@@ -226,7 +226,7 @@ void AGhostPirate::Unk7F0DD3C4()
                     TUnk80195B34::ms_pSingleton->m_fUnk18,
                     Unk7F312390(180.0f * 0.017453294f)) != 0) {
         if (m_iUnk4A0 != 0)
-            ((AGhostPirateBehaviour *)(((TUnk7F074AC0 *)pMotor)->m_pUnk04))->Unk7F0DE7F8();
+            ((AGhostPirateBehaviour *)pChar->m_oComponents.m_pBehaviour)->Unk7F0DE7F8();
 
         if (!m_vUnk490.IsEqual(TVector4::VEC_ZERO)) {
             TVector4 vDelta;
@@ -265,8 +265,8 @@ void AGhostPirate::Unk7F0C0908(ANTWorldEntity *a_pEntity, void *a_pUnk)
     }
 
     if (m_iUnk4A0 == 0) {
-        TUnk7F074AC0 *pComponents = (TUnk7F074AC0 *)&pChar->m_pMotor;
-        AAIBehaviour *pBehaviour = (AAIBehaviour *)pComponents->m_pUnk04;
+        TUnk7F074AC0 *pComponents = &pChar->m_oComponents;
+        AAIBehaviour *pBehaviour = (AAIBehaviour *)pComponents->m_pBehaviour;
 
         if (a_pEntity == pBehaviour->Unk7F1B9338()) {
             m_iUnk4A0 = 1;

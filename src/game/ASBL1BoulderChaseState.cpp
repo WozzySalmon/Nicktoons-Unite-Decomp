@@ -102,7 +102,7 @@ void ASBL1BoulderChaseState::OnInsertion()
 
         if (pStart != TNULL && pTarget != TNULL) {
             if (!pPlayer->Unk7F080388()) {
-                pPlayer->m_pUnkA0->Unk7F0B1B84(pStart->m_vTranslation, pTarget->m_vTranslation);
+                pPlayer->m_oComponents.m_pBehaviour->Unk7F0B1B84(pStart->m_vTranslation, pTarget->m_vTranslation);
             } else {
                 pPlayer->Unk7F084118(pStart->m_vTranslation);
                 pPlayer->Unk7F0A33DC();
@@ -121,7 +121,7 @@ void ASBL1BoulderChaseState::OnRemoval()
     for (TUINT iCount = 4; iCount != 0; iCount--) {
         APlayerEntity *pPlayer = *ppPlayer++;
         if (pPlayer != TNULL)
-            pPlayer->m_pUnkA0->Unk7F0B1C28();
+            pPlayer->m_oComponents.m_pBehaviour->Unk7F0B1C28();
     }
 }
 

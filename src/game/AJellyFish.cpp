@@ -79,7 +79,7 @@ void AJellyFish::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
 void AJellyFish::Unk7F0D3BCC()
 {
-    m_pUnkA0->Unk7F1B7760();
+    m_oComponents.m_pBehaviour->Unk7F1B7760();
 }
 
 TObject *AJellyFish::Unk7F0D3C04()
@@ -88,7 +88,7 @@ TObject *AJellyFish::Unk7F0D3C04()
     pBehaviour->Unk10(this);
     pBehaviour->m_pUnk0C = this;
     pBehaviour->InsertAfter(&m_oRoot);
-    ((TUnk7F074AC0 *)&m_pMotor)->Unk7F074AB4(pBehaviour);
+    m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
 
@@ -98,7 +98,7 @@ void AJellyFish::Unk7F0D3C78()
     pSchedule->Unk10(this);
     pSchedule->m_pUnk0C = this;
     pSchedule->InsertAfter(&m_oRoot);
-    ((TUnk7F074AC0 *)&m_pMotor)->Unk7F074AB4(pSchedule);
+    m_oComponents.Unk7F074AB4(pSchedule);
 }
 
 void AJellyFish::Unk7F0D3CE8()
@@ -107,7 +107,7 @@ void AJellyFish::Unk7F0D3CE8()
     pMotor->Unk10(this);
     pMotor->m_pUnk0C = this;
     pMotor->InsertAfter(&m_oRoot);
-    ((TUnk7F074AC0 *)&m_pMotor)->Unk7F074AB4(pMotor);
+    m_oComponents.Unk7F074AB4(pMotor);
 }
 
 void AJellyFish::Unk7F0D3D58()
@@ -116,7 +116,7 @@ void AJellyFish::Unk7F0D3D58()
     pNavigator->Unk10(this);
     pNavigator->m_pUnk0C = this;
     pNavigator->InsertAfter(&m_oRoot);
-    ((TUnk7F074AC0 *)&m_pMotor)->Unk7F074AB4(pNavigator);
+    m_oComponents.Unk7F074AB4(pNavigator);
 }
 
 void AJellyFish::Unk7F082B5C(TFLOAT a_fDeltaTime)
@@ -167,7 +167,7 @@ void AJellyFish::Unk7F0D3F80()
     // The hit stores the entity's TObject; the entity starts 0x18 before it.
     TObject &rObject = *pResult->m_pUnk34;
     ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
-    if (m_pUnkA0->Unk7F1B833C(static_cast<ANTCharEntity *>(&rEntity)) != 0)
+    if (m_oComponents.m_pBehaviour->Unk7F1B833C(static_cast<ANTCharEntity *>(&rEntity)) != 0)
         rEntity.Unk7F084650(static_cast<TObject *>(this), 0x41, &m_vTranslation);
 }
 
@@ -228,7 +228,7 @@ void AJellyFish::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (Unk7F084624() == 0x83)
         return;
-    m_pUnkA0->Unk7F1B88AC((TObject *)a_pUnk, a_iUnk, *a_pOut);
+    m_oComponents.m_pBehaviour->Unk7F1B88AC((TObject *)a_pUnk, a_iUnk, *a_pOut);
 }
 
 void AJellyFish::Unk7F084810(TINT a_iUnk1, TFLOAT a_fUnk)
@@ -245,7 +245,7 @@ void AJellyFish::Unk7F084810(TINT a_iUnk1, TFLOAT a_fUnk)
 
 void AJellyFish::Unk7F0D4604(TFLOAT a_fDeltaTime)
 {
-    TVector4 vDir = m_pMotor->Unk24();
+    TVector4 vDir = m_oComponents.m_pMotor->Unk24();
     vDir.NormaliseXZ();
 
     TFLOAT fOut = 0.0f;
@@ -266,7 +266,7 @@ void AJellyFish::Unk7F0D4780(const TVector4 &a_rFrom, const TVector4 &a_rTo, TVe
 
     vFrom = a_rTo - a_rFrom;
     vFrom.NormaliseXZ();
-    m_pMotor->Unk25(vFrom);
+    m_oComponents.m_pMotor->Unk25(vFrom);
 }
 
 void AJellyFish::Unk7F0D48F4(TINT a_iUnk)

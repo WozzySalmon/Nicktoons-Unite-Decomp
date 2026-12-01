@@ -70,24 +70,26 @@ TBOOL Unk7F074A60(TINT a_iIndex)
     }
 }
 
-TUnk7F074A90::TUnk7F074A90()
+TUnk7F074AC0::TUnk7F074AC0()
 {
-    m_i00 = 0;
-    m_i04 = 0;
-    m_i08 = 0;
-    m_i0C = 0;
-    m_i10 = 0;
-    m_i14 = 0;
+    m_pMotor = TNULL;
+    m_pBehaviour = TNULL;
+    m_pMoveProbe = TNULL;
+    m_pNavigator = TNULL;
+    m_pSteer = TNULL;
+    m_pUnk14 = TNULL;
 }
 
 void TUnk7F074AC0::Unk7F074AB4(TObject *a_pOwner)
 {
-    if (!Unk7F074B94(&AMotorComponent::ms_oClass, a_pOwner, m_pUnk00) &&
-        !Unk7F074B94(&AAIBehaviour::ms_oClass, a_pOwner, m_pUnk04) &&
-        !Unk7F074B94(&AAIMoveProbe::ms_oClass, a_pOwner, m_pUnk08) &&
-        !Unk7F074B94(&AAINavigator::ms_oClass, a_pOwner, m_pUnk0C) &&
-        !Unk7F074B94(&AAISteer::ms_oClass, a_pOwner, m_pUnk10)) {
-        Unk7F074B94(&AActorComponent::ms_oClass, a_pOwner, m_pUnk14);
+    // Each slot is filled through a TObject reference (one function serves
+    // all six types).
+    if (!Unk7F074B94(&AMotorComponent::ms_oClass, a_pOwner, (TObject *&)m_pMotor) &&
+        !Unk7F074B94(&AAIBehaviour::ms_oClass, a_pOwner, (TObject *&)m_pBehaviour) &&
+        !Unk7F074B94(&AAIMoveProbe::ms_oClass, a_pOwner, (TObject *&)m_pMoveProbe) &&
+        !Unk7F074B94(&AAINavigator::ms_oClass, a_pOwner, (TObject *&)m_pNavigator) &&
+        !Unk7F074B94(&AAISteer::ms_oClass, a_pOwner, (TObject *&)m_pSteer)) {
+        Unk7F074B94(&AActorComponent::ms_oClass, a_pOwner, (TObject *&)m_pUnk14);
     }
 }
 

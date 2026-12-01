@@ -164,7 +164,7 @@ void AWeaponFreezeRay::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
     vPosition = *(const TVector4 *)&oMatrix.m_f41;
     ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(Unk60());
     // The motor is also the part whose slot 11 gives the damage value.
-    TUnk7F193680Part *pPart = (TUnk7F193680Part *)pEntity->m_pMotor;
+    TUnk7F193680Part *pPart = (TUnk7F193680Part *)pEntity->m_oComponents.m_pMotor;
     TFLOAT fDamage = pPart->Unk5C();
 
     if (a_bUnk) {

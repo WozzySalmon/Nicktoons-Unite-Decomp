@@ -147,9 +147,9 @@ void AWeaponPhaseShift::Unk7F197320(TINT a_iMode)
     m_iUnk1C = a_iMode;
     ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pEntity;
     if (a_iMode == 1)
-        pEntity->m_pMotor->Unk7F0BAC00(TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk00);
+        pEntity->m_oComponents.m_pMotor->Unk7F0BAC00(TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk00);
     else {
-        pEntity->m_pMotor->Unk7F0BAC00(1.0f);
+        pEntity->m_oComponents.m_pMotor->Unk7F0BAC00(1.0f);
         m_fUnk20 = 0.0f;
     }
 }

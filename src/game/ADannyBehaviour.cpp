@@ -42,7 +42,7 @@ TBOOL ADannyBehaviour::Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2)
     ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
     TUnk7F0AEAF8 *pUnk = ((APlayerEntity *)pOwner)->m_pUnk44C;
     if (pUnk != TNULL)
-        return pUnk->m_pUnkA0->Unk7F1B7F64(a_pf1, a_pf2);
+        return pUnk->m_oComponents.m_pBehaviour->Unk7F1B7F64(a_pf1, a_pf2);
 
     switch (pOwner->m_iUnk174) {
     case 0:
