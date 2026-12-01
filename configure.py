@@ -702,6 +702,7 @@ config.libs = [
             Object(NonMatching, "game/ADoomsdayTrooperBehaviour.cpp"),
             Object(NonMatching, "game/APropShakable.cpp"),
             Object(NonMatching, "game/AJellyFish.cpp"),
+            Object(NonMatching, "game/Unk7F129738.cpp"),
             Object(Matching, "game/APropEndLevel.cpp"),
             Object(NonMatching, "game/APickupInvulnerability.cpp"),
             Object(NonMatching, "game/AEntityHash.cpp"),
