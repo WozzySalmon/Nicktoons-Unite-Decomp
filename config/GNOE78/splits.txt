@@ -3957,10 +3957,11 @@ game/Unk7F2B2E24.cpp:
 	.ctors      start:0x7F3151F0 end:0x7F3151F4
 	.dtors      start:0x7F315A78 end:0x7F315A7C
 
-game/Unk7F2B38EC.cpp:
+toshi/TVertexFactoryResource.cpp:
 	.vmtext     start:0x7F2B38EC end:0x7F2B5AB4
 	.ctors      start:0x7F3151F4 end:0x7F3151F8
 	.dtors      start:0x7F315A7C end:0x7F315A80
+	.rodata     start:0x800B1770 end:0x800B1838
 
 toshi/TVertexPoolResource.cpp:
 	.vmtext     start:0x7F2B5AB4 end:0x7F2B6120

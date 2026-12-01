@@ -24,10 +24,14 @@ extern TUnk800E8550 lbl_800E8550 __asm__("lbl_800E8550");
 // A 0xC-byte object made by fn_7F2B9FB4 and released by fn_7F2BA00C.
 class TUnk7F2B5658 {
 public:
-    TUnk7F2B5658() __asm__("fn_7F2B5658");
-    void Unk7F2B5790(TINT a_iFlag) __asm__("fn_7F2B5790");
+    TUnk7F2B5658();
+    void Unk7F2B5790(TINT a_iFlag);
+    class TUnk7F2B45F4 *Unk7F2B57C0(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4,
+                                    TUINT a_ui5, void *a_p6, void *a_p7);
 
-    TUINT8 m_aUnk00[0xC];
+    TUINT8 *m_pUnk00; // 0x0
+    class TUnk7F2B45F4 *m_pUnk04; // 0x4
+    class TUnk7F2B45F4 *m_pUnk08; // 0x8
 };
 
 class TUnk7F2BD170 {

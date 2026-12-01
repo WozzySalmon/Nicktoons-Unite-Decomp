@@ -3,6 +3,14 @@
 
 #include "toshi/TMatrix44.h"
 
+class TUnk7F2B45F4;
+
+// The 4-byte register block the GX texture helpers receive in r3. Callers
+// pass the texture object and its sub-blocks at 0x20, 0x48 and 0x54.
+struct GXTexObj {
+    TUINT32 m_uiReg; // 0x0
+};
+
 // The part of Nintendo's GX library this unit needs. The library stays the
 // original's code in main.dol; no descriptive names for its functions are
 // known, so they are declared with their addresses.
@@ -40,7 +48,7 @@ void Unk8003BEBC(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_
 void Unk8003AD0C(TINT a_iUnk) __asm__("fn_8003AD0C");
 void Unk8003AAEC(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_8003AAEC");
 
-void Unk7F2B4AC8(void *a_pTexture, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F2B4AC8");
+void Unk7F2B4AC8(void *a_pTexture, TINT a_iUnk1, TINT a_iUnk2);
 void Unk80039F9C(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5)
     __asm__("fn_80039F9C");
 void Unk8003BCB0(TINT a_iUnk, const void *a_pValue) __asm__("fn_8003BCB0");
@@ -78,6 +86,9 @@ void Unk8003D824(TINT a_iUnk, const void *a_pColour) __asm__("fn_8003D824");
 void Unk8003E2D0(TINT a_iUnk0, TINT a_iUnk1) __asm__("fn_8003E2D0");
 void Unk8003E870(TINT a_iUnk) __asm__("fn_8003E870");
 void Unk80015714(void *a_pData, TUINT a_uiSize) __asm__("fn_80015714");
+void Unk8003C440(GXTexObj *a_pTexture, TUINT8 *a_pData, TUINT16 a_uiW, TUINT16 a_uiH, TUINT a_uiType, TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3) __asm__("fn_8003C440");
+void Unk8003C814(GXTexObj *a_pTexture, TINT a_iFlag) __asm__("fn_8003C814");
+void Unk8003D754(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5) __asm__("fn_8003D754");
 void Unk8003A2EC() __asm__("fn_8003A2EC");
 void Unk8003BC28(void *a_pOut, const void *a_pValue) __asm__("fn_8003BC28");
 void Unk8003BC18(void *a_pOut, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("fn_8003BC18");
@@ -86,4 +97,13 @@ void Unk8001FA6C(void *a_pOut, const void *a_pData) __asm__("fn_8001FA6C");
 void Unk80015744(void *a_pData, TUINT a_uiSize) __asm__("fn_80015744");
 void Unk8003E508(const TUnk30 *a_pData, TINT a_iUnk) __asm__("fn_8003E508");
 
+void Unk800156E8(void *a_pData, TUINT a_uiSize) __asm__("fn_800156E8");
+void Unk7F292C28(void *a_pContext, void *a_pUnk0, TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, void *a_pUnk1, void *a_pUnk2) __asm__("fn_7F292C28");
+void Unk8003C1F4(void *a_pTexture, void *a_pData, TUINT16 a_uiW, TUINT16 a_uiH, TUINT a_uiType, TUINT a_ui0, TUINT a_ui1, TUINT a_ui2) __asm__("fn_8003C1F4");
+void Unk8003C488(void *a_pTexture, TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4, TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2) __asm__("fn_8003C488");
+void Unk8003C7DC(void *a_pOut, void *a_pData, TUINT a_ui0, TUINT16 a_ui1) __asm__("fn_8003C7DC");
+void Unk8003C788(void *a_pTexture, TUINT a_iUnk) __asm__("fn_8003C788");
+void Unk8003D93C(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2) __asm__("fn_8003D93C");
+void Unk8003D984(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4) __asm__("fn_8003D984");
+void Unk8003E340(void *a_pOut, TUINT a_uiFlag) __asm__("fn_8003E340");
 #endif

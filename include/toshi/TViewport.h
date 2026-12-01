@@ -8,12 +8,18 @@
 // it calls TRenderContext's constructor and stores its own vtable at 0x3C4.
 class TUnk7F2B3F60 : public TRenderContext {
 public:
-    TUnk7F2B3F60(TRenderInterface *a_pRenderer) __asm__("fn_7F2B3F60");
+    TUnk7F2B3F60(TRenderInterface *a_pRenderer);
     ~TUnk7F2B3F60();
 
     void Update();
+    void Unk7F2B4038();
+    void Unk7F2B4158();
+    void Unk7F2B42E4();
+    void Unk7F2B43C4();
+    void Unk7F2B44B4();
 
-    TUINT8 m_aUnk[0x48];
+    TUINT8 m_aUnk[0x8];    // 0x3C8
+    TUINT8 m_aUnk3D0[0x40]; // 0x3D0
 };
 
 class TViewportBase {

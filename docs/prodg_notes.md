@@ -11136,3 +11136,34 @@ Older notes above use names that are gone; read them as:
 - The original passes unused flag/float arguments to several of these effect
   hooks; their declarations include them because the call sites load those
   registers.
+- `toshi/TVertexFactoryResource.cpp` (was `game/Unk7F2B38EC.cpp`) has its real
+  source but stays NonMatching: 45 of 67 functions match. The unit holds four
+  things: `TVertexFactoryResource` (the GameCube vertex factory, which makes
+  `TVertexPoolResource`s through the renderer, as in OpenBarnyard/OpenJPOG),
+  the three intrusive data-buffer classes used by the index/vertex pools,
+  `TUnk7F2B3F60` (the render context whose `Update` builds the GX projection
+  and frustum planes), and `TUnk7F2B5658` (two 8x8 RGB565 dither textures
+  allocated with `TMalloc(0xA4)`).
+- ProDG writes `TResource` vtable entries as 8-byte pairs (a this-delta word
+  and the function word); the buffer classes place their vptr at 0x18 behind a
+  non-polymorphic intrusive-list node. Declaring the class
+  `TUnk80012EBC` with a member named `__pure_virtual()` and the three abstract
+  slots as `= 0` makes ProDG emit `0x80012EBC` in those slots, matching the
+  original vtable without an `__asm__` label on a mangled declaration.
+- `Unk7F2B499C` is a member function whose argument is passed in r4: it takes
+  the texture format explicitly and does not read `this`. Two of its switch
+  trees (`Unk7F2B499C`, `Unk7F2B4F88`) still differ only in GCC's pivot choice
+  for the values below 8.
+- The SDK calls in this unit need exact arities: a variadic declaration of
+  `fn_8003DC70` emits a `crclr` that the original does not have, and two
+  overloads (one argument / one argument plus pointer) match it exactly.
+  `Unk8003DAD4` comes from `include/dolphin/gx.h`.
+- The original's `.rodata` here contains four separate `bad_alloc` blocks (one
+  per source file folded into this unit). The unit's claimed range is only
+  `0x800B1770-0x800B1838`, the last file's block, so the other three blocks and
+  their vtables keep their original `lbl_` names outside this unit. One
+  translation unit cannot emit all four blocks in the original order.
+- The GX helpers it calls are declared once, in `include/dolphin/gx.h`;
+  `fn_8003DC70` reads only r3 and is declared with fixed arguments (a
+  variadic declaration adds a `crclr`). `Unk8003C440`/`Unk8003C814` take a
+  `GXTexObj *`.
