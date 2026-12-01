@@ -26,7 +26,7 @@ public:
     TUINT32 m_uiUnk50;    // 0x50: flags (world) / skeleton pointer (skin)
     TMaterial *m_pUnk54;  // 0x54
     TVector3 m_oUnk58;     // 0x58: ambient/skin colour
-    TUINT32 m_auiUnk64[3]; // 0x64
+    TFLOAT m_afUnk64[3];  // 0x64: the renderer's light colour, first row
     TFLOAT m_fUnk70;      // 0x70
     TFLOAT m_fUnk74;      // 0x74
     TFLOAT m_fUnk78;      // 0x78

@@ -3888,10 +3888,12 @@ game/Unk7F2AF838.cpp:
 game/Unk7F2AF938.cpp:
 	.vmtext     start:0x7F2AF938 end:0x7F2B0324
 
-game/Unk7F2B0324.cpp:
+game/TLightingNode.cpp:
 	.vmtext     start:0x7F2B0324 end:0x7F2B086C
 	.ctors      start:0x7F3151D8 end:0x7F3151DC
 	.dtors      start:0x7F315A60 end:0x7F315A64
+	.rodata     start:0x800B0D08 end:0x800B0DE8
+	.bss        start:0x80133860 end:0x80133890
 
 game/Unk7F2B086C.cpp:
 	.vmtext     start:0x7F2B086C end:0x7F2B17C0

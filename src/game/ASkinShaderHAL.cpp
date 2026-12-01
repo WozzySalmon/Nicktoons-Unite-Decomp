@@ -355,9 +355,9 @@ TBOOL ASkinMeshHAL::Render()
 
     pPacket->m_uiUnk50 = (TUINT32)pContext->m_pCurrentSkeletonInstance;
     pPacket->m_oUnk58.Set(pContext->m_AmbientColor.x, pContext->m_AmbientColor.y, pContext->m_AmbientColor.z);
-    pPacket->m_auiUnk64[0] = pRenderer->m_auiUnkE0[0];
-    pPacket->m_auiUnk64[1] = pRenderer->m_auiUnkE0[1];
-    pPacket->m_auiUnk64[2] = pRenderer->m_auiUnkE0[2];
+    pPacket->m_afUnk64[0] = pRenderer->m_LightColour.m_f11;
+    pPacket->m_afUnk64[1] = pRenderer->m_LightColour.m_f12;
+    pPacket->m_afUnk64[2] = pRenderer->m_LightColour.m_f13;
     pPacket->m_auiUnk7C = (TUINT8)(TINT)(pContext->m_fUnk3B0 * 255.0f);
 
     s_oSkinMatrix = pContext->m_oWorldViewMatrix;

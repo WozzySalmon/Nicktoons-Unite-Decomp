@@ -123,8 +123,7 @@ public:
     TVector4 m_vUnk170;                       // 0x170: w is a distance fade
     TVector4 m_vUnk180;                       // 0x180
     TVector3 m_vUnk190;                       // 0x190
-    TFLOAT m_fUnk19C;                         // 0x19C
-    TFLOAT m_fUnk1A0;                         // 0x1A0
+    TVector2 m_vUnk19C;                       // 0x19C: copied as a pair (TLightingNode)
     TFLOAT m_fFogDistanceStart;               // 0x1A4
     TFLOAT m_fFogDistanceEnd;                 // 0x1A8
     TUINT8 m_aUnk1AC[4];                      // 0x1AC

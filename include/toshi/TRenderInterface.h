@@ -89,8 +89,9 @@ public:
     virtual void *CreateRenderContext();
     virtual void *Unk22();
     virtual void Unk23(void *a_pUnk);
-    virtual void Unk24() __asm__("fn_7F2B1584");
-    virtual void Unk25() __asm__("fn_7F2B15F0");
+    // OpenBarnyard's: copy the matrix into m_LightDirection / m_LightColour.
+    virtual void SetLightDirectionMatrix(const TMatrix44 &a_rMatrix) __asm__("fn_7F2B1584");
+    virtual void SetLightColourMatrix(const TMatrix44 &a_rMatrix) __asm__("fn_7F2B15F0");
     // OpenBarnyard's ConnectDefaultViewportHandlers (slot 0xD8).
     virtual void ConnectDefaultViewportHandlers(void *a_pViewport) __asm__("fn_7F2B1458");
     virtual TINT Unk27();
@@ -121,10 +122,9 @@ public:
     TUINT32 m_uiUnk10;       // 0x10
     TUINT32 m_uiUnk14;       // 0x14
     TUINT8 m_aUnk18[0x88];   // 0x18..0xA0
-    TUINT32 m_auiUnkA0[3];    // 0xA0: copied into skin render packets
-    TUINT8 m_aUnkAC[0x34];    // 0xAC..0xE0
-    TUINT32 m_auiUnkE0[3];    // 0xE0: copied into world render packets
-    TUINT8 m_aUnkEC[0x74];    // 0xEC..0x160
+    TMatrix44 m_LightDirection; // 0xA0
+    TMatrix44 m_LightColour;    // 0xE0: its first row is copied into render packets
+    TUINT8 m_aUnk120[0x40];     // 0x120..0x160
     // The renderer's keyframe library manager is embedded here: TModel and
     // AKeyFrameLibraryManager take its address (`addi r3, rX, 0x160`).
     TKeyframeLibraryManager m_oKeyframeLibraryManager; // 0x160
