@@ -7,7 +7,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TFile.h"
 
-// The disc's file system (0x28 bytes), in game/Unk7F2AE338.cpp: only its
+// The disc's file system (0x28 bytes), in game/Unk7F2AF938.cpp: only its
 // constructor is used here.
 class TNativeFileSystem {
 public:
