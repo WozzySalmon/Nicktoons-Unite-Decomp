@@ -1,5 +1,6 @@
 #ifndef GAME_AENEMYBEHAVIOUR_H
 #define GAME_AENEMYBEHAVIOUR_H
+class ANTCharEntity;
 
 #include "game/AAIBehaviour.h"
 

@@ -43,7 +43,7 @@ public:
     virtual void Unk7F23A158() __asm__("fn_7F23A158"); // slot 9
     virtual void Unk7F23A160() __asm__("fn_7F23A160"); // slot 10
 
-    TUINT8 m_aUnk00[0x4]; // 0x00..0x03
+    TINT m_iUnk00;        // 0x00: ASyndicateGrunt clears it on a prop's 0x38 entity
     TINT m_iUnk04;        // 0x04: the entity id (ANTEntityManager looks entities up by it; AActor stores its second argument here)
     // The world entity's name string: ANTWorldEntity's constructor builds it
     // at 0x8; AActorWanda's overwrites it with "wanda".

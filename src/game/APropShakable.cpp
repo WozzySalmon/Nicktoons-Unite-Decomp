@@ -41,7 +41,7 @@ TINT Unk7F16C240(TINT a_iType) __asm__("fn_7F16C240");
 TINT Unk7F16C368(const TCHAR *a_szName) __asm__("fn_7F16C368");
 TINT Unk7F076FD0(void *a_pValue) __asm__("fn_7F076FD0");
 TBOOL Unk7F0776EC(void *a_pValue) __asm__("fn_7F0776EC");
-TINT Unk7F0C877C(const TClass *a_pClass) __asm__("fn_7F0C877C");
+TINT Unk7F0C877C(const TClass *a_pClass);
 
 TDEFINE_CLASS(APropShakable, AWorldPropAnimated, 0x10000, 16);
 

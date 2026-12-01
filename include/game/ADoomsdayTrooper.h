@@ -17,6 +17,8 @@ class TVector4;
 // (0x2F4). vtdecl against AEnemy names the overrides below. The code is in
 // src/game/ADoomsdayTrooper.cpp.
 class ADoomsdayTrooper : public AEnemy {
+public:
+
     TDECLARE_CLASS();
 
 public:

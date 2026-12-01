@@ -10,6 +10,8 @@
 // The inline definitions are after the destructor, in the original's
 // emission order after the static initialiser.
 class ASyndicateGruntUWBomber : public ASyndicateGruntW {
+public:
+
     TDECLARE_CLASS();
 
 public:

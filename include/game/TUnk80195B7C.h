@@ -6,7 +6,7 @@
 // What the grunt units show of the object pointed to by lbl_80195B7C:
 // the melee grunts read +4, the bombers +8.
 struct TUnk80195B7CA {
-    TUINT8 m_aUnk0[4];
+    TINT m_iUnk0;    // 0x0: copied to the grunt's 0x190
     TINT m_iUnk4; // read by ASyndicateGruntMelee's constructor
     TINT m_iUnk8; // read by ASyndicateGruntBomber's constructor
     TINT m_iUnkC; // read by ASyndicateGruntW's constructor
@@ -37,8 +37,9 @@ struct TUnk7F0CCF44Data {
     TFLOAT m_fUnk0;
     TFLOAT m_fUnk4;
     TFLOAT m_fUnk8;
-    TUINT8 m_aUnkC[8];
-    TFLOAT m_fUnk14;
+    TFLOAT m_fUnkC;  // 0xC: grunt slot 121
+    TFLOAT m_fUnk10; // 0x10
+    TFLOAT m_fUnk14; // 0x14
 };
 
 struct TUnk80195B7C {

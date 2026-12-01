@@ -1,6 +1,8 @@
 #ifndef GAME_AJACKFENTONBEHAVIOUR_H
 #define GAME_AJACKFENTONBEHAVIOUR_H
 
+class TClass;
+
 #include "game/AEnemyBehaviour.h"
 
 // Jack Fenton's enemy behaviour (0x120 bytes, like its parent). Its

@@ -11,6 +11,8 @@
 // below are the ones that differ from AGhostGeneric's vtable
 // (tools/vtdecl.py on lbl_80064E28 against lbl_80066120).
 class AGhostGuard : public AGhost {
+public:
+
     TDECLARE_CLASS();
 
 public:

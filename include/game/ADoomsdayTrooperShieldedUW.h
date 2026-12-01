@@ -7,6 +7,8 @@
 // lbl_800634B8 for TObject, lbl_80062F10 for the entity chain; the only
 // slot that differs from ADoomsdayTrooperShielded is slot 145 (returns 9).
 class ADoomsdayTrooperShieldedUW : public ADoomsdayTrooperShielded {
+public:
+
     TDECLARE_CLASS();
 
 public:

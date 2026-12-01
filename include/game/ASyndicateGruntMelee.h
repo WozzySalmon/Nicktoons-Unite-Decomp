@@ -9,6 +9,8 @@
 // changes to the parent's vtable are slots 145 (1 instead of 0) and
 // 179 (a different global offset).
 class ASyndicateGruntMelee : public ASyndicateGrunt {
+public:
+
     TDECLARE_CLASS();
 
 public:

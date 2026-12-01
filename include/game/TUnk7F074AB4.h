@@ -14,11 +14,15 @@ public:
     // Slots 38..42 of the ground motor's vtable (lbl_8005BEE8), named after
     // the first function in each (tools/vtdiff.py). Only slot 42 is called
     // here; the others keep its slot numbering correct.
+    virtual void Unk7F0B94C8() __asm__("fn_7F0B94C8");
+    virtual void Unk7F0BABF8(TINT a_iUnk) __asm__("fn_7F0BABF8");
     virtual void Unk7F0BAC20() __asm__("fn_7F0BAC20");
     virtual void Unk7F0BAC28() __asm__("fn_7F0BAC28");
     virtual void Unk7F0BAC34() __asm__("fn_7F0BAC34");
     virtual void Unk7F0BAC3C(TINT a_iUnk) __asm__("fn_7F0BAC3C");
     virtual void Unk7F0BAC00(TFLOAT a_fValue) __asm__("fn_7F0BAC00");
+    virtual void Unk7F0BAC08(TINT a_iUnk) __asm__("fn_7F0BAC08");
+    virtual void Unk7F0BAC10(TINT a_iUnk) __asm__("fn_7F0BAC10");
 
     TUINT8 m_aUnk18[0xC]; // 0x18..0x23
     TINT m_iUnk24;        // 0x24

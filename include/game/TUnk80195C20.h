@@ -22,7 +22,10 @@ public:
     TUINT8 m_aUnk24[0x18]; // 0x24..0x3B
     TINT m_iUnk3C;         // 0x3C: the collision query's owner type
     void *m_pUnk40;        // 0x40
-    TUINT8 m_aUnk44[0x18]; // 0x44
+    TUINT8 m_aUnk44[0xC];  // 0x44..0x4F
+    TINT m_iUnk50;         // 0x50: 1 when the grunt shock is created
+    TINT m_iUnk54;         // 0x54: the grunt bone id
+    TUINT8 m_aUnk58[0x4];  // 0x58..0x5B
     TFLOAT m_fUnk5C;       // 0x5C: ADripEmitter's random drip scale
     TUINT8 m_aUnk60[0x4];  // 0x60..0x63
     TFLOAT m_fUnk64;       // 0x64: compared with each entity's translation.y

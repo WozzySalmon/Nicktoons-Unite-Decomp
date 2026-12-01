@@ -14,6 +14,8 @@ class ANTCharEntity;
 // schedule reads that object's translation, fn_7F0F7E94 too). The code is in
 // src/game/AGhostRat.cpp.
 class AGhostRat : public AEnemy {
+public:
+
     TDECLARE_CLASS();
 
 public:

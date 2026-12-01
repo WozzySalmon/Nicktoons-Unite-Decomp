@@ -229,7 +229,7 @@ void AEnemyTrigger::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
             oEntry.m_ucUnk30 = 1;
             oEntry.m_ucUnk31 = 1;
             oEntry.m_ucUnk32 = 2;
-            oEntry.m_iUnk00 = TUnk80195AE0::Unk7F0C877C(pClass);
+            oEntry.m_iUnk00 = Unk7F0C877C(pClass);
             oEntry.m_qUnk20.Unk7F293890(*pDesc->m_pMatrix);
             oEntry.m_vUnk10 = *pDesc->m_pVector;
 

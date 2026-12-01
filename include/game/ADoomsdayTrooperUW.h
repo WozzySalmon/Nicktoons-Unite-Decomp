@@ -7,6 +7,8 @@
 // lbl_80062800 and its TClass object is at 0x8012850C. The only slot that
 // differs from ADoomsdayTrooper is slot 145 (tools/vtdecl.py).
 class ADoomsdayTrooperUW : public ADoomsdayTrooper {
+public:
+
     TDECLARE_CLASS();
 
 public:

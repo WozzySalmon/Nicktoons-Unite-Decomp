@@ -8,6 +8,9 @@
 // is in game/Unk7F0FEC20.cpp (still a stub).
 class AFleabotBoss : public AEnemyBoss {
 public:
+    static TClass ms_oClass; // registered in the stub for AFleabotBoss
+
+public:
     AFleabotBoss(const TPString8 &a_rName) __asm__("fn_7F0FECB8");
 
     // The behaviour reads the boss's action at 0x410 (1, 2, 3, 4 or 6).

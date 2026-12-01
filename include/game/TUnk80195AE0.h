@@ -25,9 +25,11 @@ public:
 
     TINT Unk7F0C4794(TINT a_iId) __asm__("fn_7F0C4794");
     void Unk7F0C4630(AEnemy *a_pEnemy) __asm__("fn_7F0C4630");
-    static TINT Unk7F0C877C(const TClass *a_pClass) __asm__("fn_7F0C877C");
 
     static TUnk80195AE0 *ms_pSingleton __asm__("lbl_80195AE0");
 };
+
+// The enemy type number of a class (defined in game/ASyndicateGrunt.cpp).
+TINT Unk7F0C877C(const TClass *a_pClass);
 
 #endif

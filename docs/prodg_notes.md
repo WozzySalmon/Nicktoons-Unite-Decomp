@@ -11304,3 +11304,137 @@ Older notes above use names that are gone; read them as:
   fn_7F0CF108, 127 insns) are not written: the earlier bodies were short guesses. They
   are declared with their original symbol labels in `ADoomsdayTrooper.h` and noted here
   per review; the unit stays NonMatching.
+`game/ASyndicateGrunt.cpp` (was `game/Unk7F0C877C.cpp`) has its real source but
+stays NonMatching: 23 of 40 functions are VERIFIED, 2 are UNVERIFIED only
+because the static initialiser's `TPString8Static` addresses are not in
+symbols.txt, and 15 differ. `python3 configure.py && rm -f build/GNOE78/ok &&
+ninja` still prints both OKs and `tools/check_link.py` finds 0 missing names.
+The self-check (`/root/projects/nu-swarm/self_check.py`) is clean.
+
+What the class does: the base of the syndicate grunts and troopers. Its
+constructor builds the AI components, looks up "ch_r_locator" and creates an
+effect at 0x3B4. The two lookup helpers at the start of the unit map the 27
+enemy TClasses to a 0..26 enum and back. The first five functions belong to a
+separate breakable-toy spawner that creates ten props from
+`TMatrix44::IDENTITY`. The rest are animation/shock/schedule callbacks.
+
+Findings worth keeping:
+- Deleted the numbered-slot classes. The three prop calls now go through
+  main's APropBreakable (`Unk7F08461C`, `Unk91`, `Unk92`), and the effect's
+  second vtable at TUnk7F16D7CC+8 is AProjectile's: Unk7F0C9E34 calls its
+  `Unk06()`. The spawner is now the `TUnk7F0C8CD0(ANTEntityManager *)`
+  constructor, renamed in symbols.txt and link.json.
+- Deleted TUnkEnemyClasses.h. Main's headers are included for the 22 enemy
+  classes it had; AJackFenton.h was copied from the newest main and its two
+  slot declarations were aligned to this worktree's AEnemy. AWalker and
+  APopper are declared in their behaviour headers (main still has no header
+  for the enemies themselves).
+- Removed the T2SList iterator constructor; the doubly linked node is cast
+  with main's C-style idiom at the call site. The matrix/vector casts were
+  replaced with `TMatrix44::AsBasisVector4(BASISVECTOR_RIGHT)`, and the
+  bogus slot-26 calls with a string cast to TVector4 were removed.
+- Rebasing onto main changed slot 104/105 to void again (APhaseSoldier.cpp
+  defines them with no return value), so those two inline functions no
+  longer match; slot 115 stays TFLOAT and still matches. Main's AEnemy slot
+  140 is no-arg while its ANTCharEntity slot 140 takes two arguments; using
+  no-arg in the grunt created an extra vtable slot in every AEnemy-derived
+  Matching unit and broke both OK checks, so the asm-proven two-argument
+  declaration is kept in AEnemy/ADoomsdayTrooper/AGhost/ASyndicateGrunt.
+- No `reinterpret_cast` remains in src/game/ASyndicateGrunt.cpp: the six
+  component block uses main's `(TUnk7F074AC0 *)&m_pMotor` idiom, the
+  behaviour pointer is read through that block, the hit-search function
+  returns `TObject *` in this unit's declaration, the toy breakable's
+  cleared word is `AIceCube::m_iUnk00`, and the component-list iterator is
+  built directly from `T2DList<Node>::Iterator::m_pNode` (T2SList's Iterator
+  gained a matching constructor). Slot 32 receives the entity through its
+  declared `TObject *` parameter.
+- Slot 114's original body leaves f1 from the previous virtual call, so the
+  source must not `return 0.0f`; dropping the return made fn_7F0CAC44 match.
+- This rebase removed the function-like macro in TUnkEnemyClasses.h: main now
+  owns headers for 22 of the 25 enemy classes, so the unit includes them and
+  only AJackFenton, AWalker and APopper remain placeholders. Main's AVlad and
+  ACrocker headers lacked `ms_oClass`; the static member was added to each.
+- All `(TUINT8 *)p + 0xN` casts in the source were replaced: entity subobjects
+  use `static_cast` from `this`, the prop's TObject is converted with
+  `static_cast<ANTWorldEntity &>(*static_cast<TObject *>(pProp))`, the hit
+  result likewise, the behaviour list uses `m_pUnk24.Begin()` and a node
+  reinterpret cast, and the six component pointers use
+  `reinterpret_cast<TUnk7F074AC0 *>(&m_pMotor)`. `ANTCharEntity::m_fUnk178`
+  replaced the 0x188 byte cast, and `m_iUnk428` is a real member.
+- Slot 95 now takes the state from r4: `Unk7F0803DC(6)`.
+- Inline helper functions added to shared headers are emitted in the unit that
+  owns those headers and shift every later address: adding non-virtual
+  no-arg overloads to AAIBehaviour and a helper to ANTWorldEntity broke both
+  OK checks until they became default arguments and in-source casts. The
+  ANTEntityComponent `GetListNode()` helper is marked TSTRIPPED so its
+  emitted copy is discarded while the call still inlines to the original code.
+- The function-like macro was replaced by explicit class declarations (no
+  macros in headers).
+- Rebased again: main now provides `ANTEntityManager` (`include/game/ANTEntityManager.h`)
+  instead of `TUnk801959D0`; the spawner takes that type and its mangled name
+  was updated in `symbols.txt` and `link.json` with `tools/rename.py`. Main's
+  `APropBreakable` declares the prop's slot 92 (`Unk92`) with the matrix and
+  vector, so the duplicate address-named declaration in my placeholder was
+  deleted. A `TSTRIPPED` `UnkStripped()` returning `""` accounts for the four
+  zero bytes after "bad_alloc".
+- Main again kept its own base headers: the signature changes proven by this
+  unit (AEnemy/ANTCharEntity slots 104/105/115/133/138/140/153/172 and
+  AAIBehaviour slots 32/37/43/44) were re-applied, and matching derived
+  headers (APlayerBehaviour slots 43/44, ADoomsdayTrooper, AGhost,
+  AZombieBase) were kept in step. AEnemy and AAIBehaviour also keep a
+  non-virtual no-arg overload of the slot with the argument so other units'
+  calls still compile. A vtable mismatch in ABobBehaviour and friends had
+  shifted all of .rodata and broken both OK checks until APlayerBehaviour's
+  slots 43/44 were brought in line.
+- Rebased onto main's shared headers: main's declarations were kept where
+  possible. The asm proves that AEnemy/ANTCharEntity slots 104/105 return
+  TINT, slot 115 returns TFLOAT, slot 140 reads an animatable object and a
+  breakpoint, slot 138 reads a breakpoint, slot 141 reads a delta time,
+  slot 153 reads a target and returns TBOOL, and slot 172 reads an int; slot
+  133 reads the state in r4. Those signatures were changed in the shared
+  headers and propagated to ADoomsdayTrooper.h, AGhost.h and AZombieBase.h.
+  AEnemy slot 133 keeps a non-virtual no-arg overload so AGhostRat.cpp (which
+  calls the parent with no argument) still builds.
+- Zombie vtables grew by one slot when AZombieBase's slot-133 override was
+  left with a different signature from AEnemy's: this shifted all of .data
+  by 0x18 and broke both OK checks. Matching the signature restored them.
+- AAIBehaviour slots 32/37/43/44 also read arguments that main's declarations
+  omitted; they now take a sender/id/vector or a TINT. Slot 27's
+  `ANTCharEntity *` argument and slot 35's three arguments were already
+  correct in main.
+- Slots 147 (fn_7F0BCCC0) and 95 (fn_7F0803DC) really read arguments that
+  main's declarations omit, but changing them breaks Matching units that call
+  the parent with no argument; the grunt's bodies call them with no argument
+  and those two functions therefore still differ.
+- The prop's second vtable (viewed at the object's +0x14) needs a placeholder
+  with a 0x14-byte base so the this-adjust is from the object start, and the
+  method must take no C++ argument: the original leaves r4 holding the prop
+  itself. Calling it through the right view made fn_7F0C8F8C VERIFIED.
+- The effect created by fn_7F16D5C4 has a second vtable pointer at +8. A
+  placeholder with an 8-byte base, six virtual slots then a no-arg pure
+  virtual made fn_7F0C9E34 VERIFIED.
+- Component searches use `ANTWorldEntity::FindComponent<T>()` and
+  `T2SList<T>::Iterator`, as required; the hand-written node loops were
+  removed. This cost the exact match of three schedule functions but follows
+  the shared class layout.
+- Main renamed `fn_7F074AB4` to
+  `Unk7F074AB4__12TUnk7F074AC0P7TObject`; calling it as a member of
+  `TUnk7F074AC0` changed two functions from UNVERIFIED to VERIFIED.
+- The unit's .rodata is two source files: the first holds the toy strings,
+  the 0x7F0C8EFC vtable and "bad_alloc", the other holds "bad_alloc" again,
+  the class vtables, the pooled names and the class name. Splitting it needs
+  a second entry in splits.txt/configure.py, which link_unit.py cannot add to
+  a NonMatching unit; the data is not owned by this unit, so this does not
+  affect the OK check.
+- AEnemy's pad at 0x2F8 was split for the effect pointer at 0x3B4, keeping the
+  class 0x400 bytes and ASyndicateGrunt 0x430 bytes. ANTCharEntity gained
+  m_fUnk188 at 0x188 and m_iUnk2C4 at 0x2C4.
+- The float at 0x8005EBA8 is reached by lis/lfs: an `extern TFLOAT` makes
+  ProDG use a small-data load, while a class-prefixed static array forces the
+  original's non-small-data load.
+- ProDG 2.95 silently stops emitting the rest of the file when an identifier
+  contains `?` (a placeholder left in a member call): the compiler returns 0
+  and writes an object with only the first few functions. No diagnostic.
+- `TClass::operator==` calls need the original source order: the enum lookup
+  checks APlankton (25) before ACrocker (24), while the reverse lookup lists
+  ACrocker's case before APlankton's.

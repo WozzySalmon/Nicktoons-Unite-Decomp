@@ -119,8 +119,8 @@ public:
     TUINT8 m_aUnk2F8[8];              // 0x2F8..0x2FF
     TINT m_iUnk300;                  // 0x300
     TUINT8 m_aUnk304[0xB0];          // 0x304..0x3B3
-    class TUnk7F1E5D34 *m_pUnk3B4;  // 0x3B4: Jack's hand effect
-    TUINT8 m_aUnk3B8[0x4];          // 0x3B8..0x3BB
+    class TUnk7F1E5D34 *m_pUnk3B4;  // 0x3B4: Jack's hand effect; the grunt's destructor releases it
+    void *m_pUnk3B8;                 // 0x3B8
     TINT m_iUnk3BC;                 // 0x3BC: cleared by Unk7F0C70A8
     TUINT8 m_aUnk3C0[0x4];          // 0x3C0..0x3C3
     TINT m_iUnk3C4;          // 0x3C4: bit 2 is set by ADeathZone's slot 11

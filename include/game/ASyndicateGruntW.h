@@ -11,6 +11,8 @@
 // lbl_8005E500 lists exactly the overrides below, whose names and arguments
 // come from the AEnemy/ANTCharEntity chain's headers.
 class ASyndicateGruntW : public ASyndicateGrunt {
+public:
+
     TDECLARE_CLASS();
 
 public:

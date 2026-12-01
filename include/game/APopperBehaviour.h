@@ -1,12 +1,19 @@
 #ifndef GAME_APOPPERBEHAVIOUR_H
 #define GAME_APOPPERBEHAVIOUR_H
 
+class TClass;
+
 #include "game/AEnemyBehaviour.h"
 
 // The popper enemy's AI behaviour (0x130 bytes). Slot 14 compares the target's
 // direction and distance with the tables at lbl_80195B70, then starts one of
 // APopperSchedule's schedules 0x6C-0x6E. The code is in
 // src/game/APopperBehaviour.cpp.
+class APopper {
+public:
+    static TClass ms_oClass; // registered in that enemy's stub
+};
+
 class APopperBehaviour : public AEnemyBehaviour {
     TDECLARE_CLASS();
 

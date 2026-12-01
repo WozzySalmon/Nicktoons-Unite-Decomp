@@ -10,6 +10,8 @@
 // names come from the shared headers; the functions are from its vtable.
 class ADoomsdayTrooperShielded : public ADoomsdayTrooper {
 public:
+
+public:
     TDECLARE_CLASS();
 
     ADoomsdayTrooperShielded(TINT a_iUnk = 0);

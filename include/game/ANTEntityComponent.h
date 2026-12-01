@@ -26,6 +26,8 @@ public:
     virtual void Unk10(void *a_pUnk) __asm__("fn_7F0BB490"); // slot 10
 
 
+    T2GenericSList::Node *GetListNode() TSTRIPPED; // the list node is at +4
+
     // Set by the constructor.
     TFLOAT m_fUnk08; // 0x08: 1/60
     // 0x0C: TNULL at first. An object whose vtable pointer is at 0x14
@@ -47,5 +49,6 @@ inline void ANTEntityComponent::Unk7() {}
 inline void ANTEntityComponent::Unk8() {}
 inline void ANTEntityComponent::Unk9(TFLOAT a_fDeltaTime) {}
 inline void ANTEntityComponent::Unk10(void *a_pUnk) {}
+inline T2GenericSList::Node *ANTEntityComponent::GetListNode() { return this; }
 
 #endif

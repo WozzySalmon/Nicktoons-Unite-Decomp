@@ -9,6 +9,8 @@
 // and a callback on the counted object at 0xE0. The code is in
 // src/game/AGhostGeneric.cpp (was game/Unk7F0DF328.cpp).
 class AGhostGeneric : public AGhost {
+public:
+
     TDECLARE_CLASS();
 
 public:

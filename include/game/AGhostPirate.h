@@ -18,6 +18,8 @@ class TUnk7F0DDBACEntity;
 // a timer, and the swing/rage attack, with the last known target and its
 // distance at 0x480. The code is in src/game/AGhostPirate.cpp.
 class AGhostPirate : public AGhost {
+public:
+
     TDECLARE_CLASS();
 
 public:
