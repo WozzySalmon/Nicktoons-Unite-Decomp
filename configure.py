@@ -773,6 +773,7 @@ config.libs = [
             Object(NonMatching, "game/ACrocker.cpp"),
             Object(NonMatching, "game/ADPL1RatCatchingState.cpp"),
             Object(NonMatching, "game/Unk7F04F9F8.cpp"),
+            Object(NonMatching, "game/AGUIDisplayContext.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

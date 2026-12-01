@@ -112,6 +112,8 @@ public:
     TBOOL IsCreated() __asm__("fn_7F2B0EF0");
     TBOOL IsDisplayCreated() __asm__("fn_7F2B0EF8");
     void FlushDyingResources() __asm__("fn_7F2B114C");
+    // fn_7F2B145C takes the renderer singleton (the callers pass it in r3).
+    void Unk7F2B145C() __asm__("fn_7F2B145C");
 
     static TClass ms_oClass;
 

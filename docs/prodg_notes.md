@@ -11976,3 +11976,23 @@ Findings worth keeping:
     empty five-step loop is their (empty) constructor, and the loop that
     follows clears them with `Set(0.0f, 0.0f)`.
   - `include/dolphin/gx.h` gained `fn_8003A67C` and `fn_8003E58C`.
+- `game/AGUIDisplayContext.cpp` (was `game/Unk7F03014C.cpp`) has its real
+  source but stays NonMatching: 30 of 42 functions verify. AGUIDisplayContext
+  is the game's `TGUIDisplayContext`: it draws GUI rectangles, lines, texture
+  sections and labels through its sprite shader (0x214).
+  - Not decompiled yet (empty bodies with the original's size): the
+    constructor's body, `BeginScene`, `PushRotation`,
+    `Imp_DrawTextureSection`, `DrawTexturePie`, both `DrawLabel`s and the two
+    tiled texture functions (`Unk7F032BCC`, `Unk7F0330B4`). A swarm draft of
+    them is kept outside the repo.
+  - `DrawLine`, `Imp_DrawFilledRectangle` and `Imp_DrawOutlineRectangle`
+    are near misses (126 vs 125 instructions). Building the two `TVector2`s
+    inside the shader call, not as locals, gives the original's order (the
+    slot is loaded before the arguments are computed); one register
+    assignment still differs.
+  - AGUIAudioContext's `.bss` range ended 0x30 bytes too late: it held this
+    class's `TClass` (0x800E8D04). It now ends at 0x800E8D04.
+  - The swarm draft of `DrawLabel` calls slot 4 of the object
+    `fn_7F2BA830` returns (`TUnk7F2BA68C`'s word at 0), with four `TUINT16`
+    pointers and the time, as a GUI element. AApplication deletes that
+    object as a `TUnk7F038FFC`. Which class it is is still open.

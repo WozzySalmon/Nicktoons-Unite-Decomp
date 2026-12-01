@@ -1,0 +1,251 @@
+// Unit 0x7F03014C-0x7F0346FC: AGUIDisplayContext
+// (include/game/AGUIDisplayContext.h).
+
+#include <new>
+#include "game/AGUIDisplayContext.h"
+#include "game/AGUITextureFactory.h"
+#include "game/ASpriteShader.h"
+#include "game/TUnkGUIElement.h"
+#include "toshi/TGUIFormattedText.h"
+#include "toshi/TRenderContext.h"
+#include "toshi/TGUITextureSection.h"
+#include "toshi/TMath.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TRenderInterface.h"
+#include "toshi/TStringManager.h"
+#include "toshi/TVector2.h"
+#include "toshi/TVector4.h"
+#include "toshi/TGUIFont.h"
+#include "toshi/TResource.h"
+
+extern ASpriteShader *lbl_801957D0;
+
+TDEFINE_CLASS(AGUIDisplayContext, TGUIDisplayContext, 0x10000, 16);
+
+AGUIDisplayContext::AGUIDisplayContext()
+{
+    // Not decompiled yet: the original is 0xD8 bytes.
+}
+
+AGUIDisplayContext::~AGUIDisplayContext()
+{
+    if (m_pTextureFactory)
+        delete m_pTextureFactory;
+}
+
+void AGUIDisplayContext::Unk7F030300(AGUITextureFactory *a_pTextureFactory)
+{
+    m_pTextureFactory = a_pTextureFactory;
+    Unk7F03032C();
+}
+
+TINT AGUIDisplayContext::Unk31() { return 0; }
+
+void AGUIDisplayContext::Unk7F03032C()
+{
+    m_pTextureFactory->Create(this);
+    m_pGUIRoot = TRenderInterface::GetSingleton()->CreateResource(&TNullResource::ms_oClass, "GUIRoot", TNULL);
+    m_pShader = lbl_801957D0;
+}
+
+void AGUIDisplayContext::BeginScene()
+{
+    // Not decompiled yet: the original is 0x274 bytes.
+}
+
+void AGUIDisplayContext::EndScene()
+{
+    m_pShader->EndMeshGeneration();
+    TRenderInterface::GetSingleton()->Unk7F2B145C();
+}
+
+void AGUIDisplayContext::PushRotation(TFLOAT a_fAngle, TINT a_iCentreX, TINT a_iCentreY)
+{
+    // Not decompiled yet: the original is 0x210 bytes.
+}
+
+void AGUIDisplayContext::PushScale(TFLOAT a_fScaleX, TFLOAT a_fScaleY)
+{
+    TMatrix44 oMatrix = *m_oTransformStack.Unk7F034510();
+    oMatrix.Scale(a_fScaleX, a_fScaleY, 1.0f);
+    m_oTransformStack.Unk7F03454C(oMatrix);
+    m_pShader->SetTransform(*m_oTransformStack.Unk7F034510());
+}
+
+void AGUIDisplayContext::PopTransform()
+{
+    m_oTransformStack.Unk7F0345D4();
+    m_pShader->SetTransform(*m_oTransformStack.Unk7F034510());
+}
+
+void AGUIDisplayContext::PushModulateColour(const TGUIColour &a_rcColour) {}
+void AGUIDisplayContext::PopModulateColour() {}
+void AGUIDisplayContext::PushAdditiveColour(const TGUIColour &a_rcColour) {}
+void AGUIDisplayContext::PopAdditiveColour() {}
+void AGUIDisplayContext::BeginPostpone() {}
+void AGUIDisplayContext::EndPostpone() {}
+void AGUIDisplayContext::DrawPostpone() {}
+
+void AGUIDisplayContext::DrawLine(TINT a_iX1, TINT a_iY1, TINT a_iX2, TINT a_iY2, const TGUIColour &a_rcColour)
+{
+    m_pShader->SetColour(&a_rcColour);
+
+    m_pShader->Unk7F04B5A8(TVector2((TFLOAT)a_iX1 + (TFLOAT)m_oClipStack.Top().m_iX,
+                                    (TFLOAT)a_iY1 + (TFLOAT)m_oClipStack.Top().m_iY),
+                           TVector2((TFLOAT)a_iX2 + (TFLOAT)m_oClipStack.Top().m_iX,
+                                    (TFLOAT)a_iY2 + (TFLOAT)m_oClipStack.Top().m_iY),
+                           (TFLOAT)m_iDepth);
+    m_iDepth--;
+}
+
+// The side of the square (0 right, 1 bottom, 2 left, 3 top) the direction
+// a_fAngle (0 to 2 PI) crosses. As in OpenBarnyard's PGUITRDisplayContext.
+static inline TINT GetPieSide(TFLOAT a_fAngle)
+{
+    if (a_fAngle > TMath::PI * 1.75f)
+        return 0;
+    if (!(a_fAngle > TMath::PI * 0.25f))
+        return 0;
+    if (!(a_fAngle > TMath::PI * 0.75f))
+        return 1;
+    return (a_fAngle > TMath::PI * 1.25f) ? 3 : 2;
+}
+
+// The point of side a_iSide of the square -1..1 in the direction a_fAngle.
+static inline void GetPieSidePoint(TINT a_iSide, TFLOAT a_fAngle, TFLOAT &a_rX, TFLOAT &a_rY)
+{
+    if (a_iSide == 0) {
+        a_rX = 1.0f;
+        a_rY = fn_7F3125F4(a_fAngle);
+    } else if (a_iSide == 1) {
+        a_rX = -fn_7F3125F4(a_fAngle - 0.5f * TMath::PI);
+        a_rY = 1.0f;
+    } else if (a_iSide == 2) {
+        a_rX = -1.0f;
+        a_rY = -fn_7F3125F4(a_fAngle - TMath::PI);
+    } else {
+        a_rX = fn_7F3125F4(a_fAngle - 0.5f * (3.0f * TMath::PI));
+        a_rY = -1.0f;
+    }
+}
+
+void AGUIDisplayContext::DrawTexturePie(const TGUITextureSection *a_pTextureSection, const TGUIColour &a_rcColour,
+                                        TINT a_iX, TINT a_iY, TFLOAT a_fStartAngle, TFLOAT a_fEndAngle)
+{
+    // Not decompiled yet: the original is 0xEC0 bytes.
+}
+
+void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont *a_pFont,
+                                   const TGUIColour &a_rcColour, const TWCHAR *a_wszLabel)
+{
+    // Not decompiled yet: the original is 0x3D0 bytes.
+}
+
+void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont *a_pFont,
+                                   const TGUIColour &a_rcColour, const TWCHAR *a_wszLabel,
+                                   const TGUIRectangle *a_pOffset)
+{
+    // Not decompiled yet: the original is 0x4C0 bytes.
+}
+
+void AGUIDisplayContext::Imp_DrawTextureSection(const TGUITextureSection *a_pTextureSection,
+                                                const TGUIColour &a_rcColour, TINT a_iX, TINT a_iY, TINT a_iWidth,
+                                                TINT a_iHeight, TGUIAlignment a_eAlignX, TGUIAlignment a_eAlignY)
+{
+    // Not decompiled yet: the original is 0x194 bytes.
+}
+
+void AGUIDisplayContext::Imp_DrawFilledRectangle(TINT a_iX1, TINT a_iY1, TINT a_iX2, TINT a_iY2,
+                                                 const TGUIColour &a_rcColour)
+{
+    m_pShader->SetColour(&a_rcColour);
+    m_pShader->Unk7F04B810(TVector2((TFLOAT)a_iX1 + (TFLOAT)m_oClipStack.Top().m_iX,
+                                    (TFLOAT)a_iY1 + (TFLOAT)m_oClipStack.Top().m_iY),
+                           TVector2((TFLOAT)a_iX2 + (TFLOAT)m_oClipStack.Top().m_iX,
+                                    (TFLOAT)a_iY2 + (TFLOAT)m_oClipStack.Top().m_iY),
+                           (TFLOAT)m_iDepth);
+    m_iDepth--;
+}
+
+void AGUIDisplayContext::Imp_DrawOutlineRectangle(TINT a_iX1, TINT a_iY1, TINT a_iX2, TINT a_iY2,
+                                                  const TGUIColour &a_rcColour)
+{
+    m_pShader->SetColour(&a_rcColour);
+    m_pShader->Unk7F04B6F8(TVector2((TFLOAT)a_iX1 + (TFLOAT)m_oClipStack.Top().m_iX,
+                                    (TFLOAT)a_iY1 + (TFLOAT)m_oClipStack.Top().m_iY),
+                           TVector2((TFLOAT)a_iX2 + (TFLOAT)m_oClipStack.Top().m_iX,
+                                    (TFLOAT)a_iY2 + (TFLOAT)m_oClipStack.Top().m_iY),
+                           (TFLOAT)m_iDepth);
+    m_iDepth--;
+}
+
+TFLOAT AGUIDisplayContext::GetBackDepth() { return -15.0f; }
+TFLOAT AGUIDisplayContext::GetFrontDepth() { return -6551.5f; }
+TFLOAT AGUIDisplayContext::GetDepthIncrement() { return -1.0f; }
+
+void AGUIDisplayContext::Unk7F032008(TINT a_iDirection, TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2,
+                                     TFLOAT a_fDepth, TFLOAT a_fU1, TFLOAT a_fV1, TFLOAT a_fU2, TFLOAT a_fV2)
+{
+    TFLOAT fX1 = a_fX1 + (TFLOAT)m_oClipStack.Top().m_iX;
+    TFLOAT fY1 = a_fY1 + (TFLOAT)m_oClipStack.Top().m_iY;
+    TFLOAT fX2 = a_fX2 + (TFLOAT)m_oClipStack.Top().m_iX;
+    TFLOAT fY2 = a_fY2 + (TFLOAT)m_oClipStack.Top().m_iY;
+    m_pShader->Unk7F04AEA0(fX1, fY1, fX2, fY2, a_fDepth, a_fU1, a_fV1, a_fU2, a_fV2);
+}
+
+void AGUIDisplayContext::Unk7F032190(TINT a_iDirection, TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2,
+                                     TFLOAT a_fDepth, TFLOAT a_fU1, TFLOAT a_fV1, TFLOAT a_fU2, TFLOAT a_fV2)
+{
+    TFLOAT fX1 = a_fX1 + (TFLOAT)m_oClipStack.Top().m_iX;
+    TFLOAT fY1 = a_fY1 + (TFLOAT)m_oClipStack.Top().m_iY;
+    TFLOAT fX2 = a_fX2 + (TFLOAT)m_oClipStack.Top().m_iX;
+    TFLOAT fY2 = a_fY2 + (TFLOAT)m_oClipStack.Top().m_iY;
+    m_pShader->Unk7F04AEA0(fX1, fY1, fX2, fY2, a_fDepth, a_fU1, a_fV1, a_fU2, a_fV2);
+}
+
+void AGUIDisplayContext::Unk7F032BCC(const TGUITextureSection *a_pTextureSection, const TGUIColour &a_rcColour,
+                                     TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TINT a_iOffsetX,
+                                     TINT a_iOffsetY)
+{
+    // Not decompiled yet: the original is 0x4E8 bytes.
+}
+
+void AGUIDisplayContext::Unk7F0330B4(const TGUITextureSection *a_pTextureSection, const TGUIColour &a_rcColour,
+                                     TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TINT a_iOffsetX,
+                                     TINT a_iOffsetY)
+{
+    // Not decompiled yet: the original is 0x145C bytes.
+}
+
+TGUIRectangle &TGUIDisplayContext::ClipStack::Top()
+{
+    return m_aRects[m_iTop];
+}
+
+TMatrix44 *AGUIDisplayContextTransformStack::Unk7F034510()
+{
+    return &m_aMatrices[m_iTop];
+}
+
+TGUIColour *AGUIDisplayContextColourStack::Unk7F034524()
+{
+    return &m_aColours[m_iTop];
+}
+
+void AGUIDisplayContextTransformStack::Unk7F03454C(const TMatrix44 &a_rcMatrix)
+{
+    TINT iTop = m_iTop + 1;
+    m_iTop = iTop;
+    if (iTop <= 31)
+        m_aMatrices[iTop] = a_rcMatrix;
+}
+
+TMatrix44 *AGUIDisplayContextTransformStack::Unk7F0345D4()
+{
+    TINT iTop = m_iTop - 1;
+    m_iTop = iTop;
+    if (iTop < 0)
+        m_iTop = 0;
+    return &m_aMatrices[m_iTop];
+}
+

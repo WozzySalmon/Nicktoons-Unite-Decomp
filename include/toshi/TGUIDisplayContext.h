@@ -34,7 +34,7 @@ public:
         void Push(const TGUIRectangle &a_rcRect) __asm__("fn_7F26176C");
         void Push() __asm__("fn_7F2617AC");
         TGUIRectangle &Pop() __asm__("fn_7F2617E4");
-        TGUIRectangle &Top() __asm__("fn_7F034538");
+        TGUIRectangle &Top();
 
         TINT m_iTop;                             // 0x0
         TGUIRectangle m_aRects[MAX_CLIP_DEPTH];  // 0x4

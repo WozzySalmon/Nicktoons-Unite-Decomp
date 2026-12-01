@@ -9,6 +9,8 @@ class TVector4;
 // the decompiled code uses so far.
 namespace TMath {
 
+const TFLOAT PI = 3.1415927f;
+
 // Returns a when both are equal. OpenBarnyard has (b < a) ? b : a; the
 // compare and the branches in AParticleDrag::Apply (a <= b jumps to a)
 // need this form.
