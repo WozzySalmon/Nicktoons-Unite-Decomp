@@ -44,8 +44,12 @@ public:
         T2Vector *m_pVector; // 0x4
     };
 
+    T2Vector() { m_iNumElements = 0; }
+
     TINT Size() const;
     TBOOL IsEmpty() const;
+    // Clears every item, then the count (AParticleEmitterType's affectors).
+    void Clear();
     T *PushBack();
     void PushBack(const T &a_rItem);
     T &Back();
@@ -62,5 +66,41 @@ public:
 
 // The members without a body are instantiated out of line in the
 // unit that uses a given T2Vector (they have their own addresses there).
+// These have a generic body (AParticleEmitterType's affectors); the other
+// users write their copies as explicit specialisations.
+template <class T, TINT MaxSize>
+TBOOL T2Vector<T, MaxSize>::IsEmpty() const
+{
+    return m_iNumElements == 0;
+}
+
+template <class T, TINT MaxSize>
+void T2Vector<T, MaxSize>::Clear()
+{
+    for (TINT i = 0; i < m_iNumElements; i++)
+        m_aItems[i] = T();
+
+    m_iNumElements = 0;
+}
+
+template <class T, TINT MaxSize>
+T &T2Vector<T, MaxSize>::Back()
+{
+    return m_aItems[m_iNumElements - 1];
+}
+
+template <class T, TINT MaxSize>
+void T2Vector<T, MaxSize>::PopBack()
+{
+    m_iNumElements--;
+    m_aItems[m_iNumElements] = T();
+}
+
+template <class T, TINT MaxSize>
+void T2Vector<T, MaxSize>::PushBack(const T &a_rItem)
+{
+    m_aItems[m_iNumElements] = a_rItem;
+    m_iNumElements++;
+}
 
 #endif

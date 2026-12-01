@@ -3176,7 +3176,7 @@ game/AParticleEmitStrategy.cpp:
 	.rodata     start:0x800A7018 end:0x800A7078
 	.bss        start:0x8012D874 end:0x8012D8A4
 
-game/Unk7F231408.cpp:
+game/AParticleEmitter.cpp:
 	.vmtext     start:0x7F231408 end:0x7F234504
 	.ctors      start:0x7F315074 end:0x7F315078
 	.dtors      start:0x7F315920 end:0x7F315924

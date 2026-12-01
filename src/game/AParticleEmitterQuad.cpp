@@ -9,7 +9,6 @@
 #include "game/AParticleEmitStrategy.h"
 #include "game/ARandom.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk7F2342E4.h"
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TQuaternion.h"
@@ -145,10 +144,10 @@ AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
                                 (TUINT32)((TINT)(uiToD - uiFromD) * fT + uiFromD);
     }
 
-    if ((m_pUnkC->m_pUnk4->m_uiUnkDC & 2) || m_pUnkC->m_pUnk4->m_oUnkD0.Unk7F2342E4() == 1)
+    if ((m_pUnkC->m_pUnk4->m_uiUnkDC & 2) || m_pUnkC->m_pUnk4->m_oUnkD0.IsEmpty() == 1)
         pParticle->m_iUnk60 = 0;
     else
-        pParticle->m_iUnk60 = pRandom->GetInt(m_pUnkC->m_pUnk4->m_oUnkD0.Unk7F23437C());
+        pParticle->m_iUnk60 = pRandom->GetInt(m_pUnkC->m_pUnk4->m_oUnkD0.Size());
 
     // The quad's remaining data: an orthonormal basis around the emitter's
     // direction, turned into the Euler angles the particle renders with.

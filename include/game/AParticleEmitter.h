@@ -5,6 +5,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 #include "toshi/TNodeList.h"
+#include "toshi/T2DList.h"
 #include "game/AParticle.h"
 #include "game/AParticleEmitterType.h"
 #include "game/AParticleSystemGeneric.h"
@@ -30,25 +31,33 @@ public:
     TVector4 m_vUnk60;              // 0x60
     TFLOAT m_fUnk70;                // 0x70: size range override
     TFLOAT m_fUnk74;                // 0x74
-    TUINT8 m_aUnk78[0x80 - 0x78];
+    TFLOAT m_fUnk78;                // 0x78: the emitter's age (AParticleEmitter::Unk7F233B68)
+    TUINT8 m_aUnk7C[0x80 - 0x7C];
     TFLOAT m_fUnk80;                // 0x80
     TINT m_iUnk84;                  // 0x84: AParticleSystemGeneric::Unk7F22CF78 sets it to 1
     TINT m_iUnk88;                  // 0x88: set to 1 by the projectiles that end their trail
     TINT m_iUnk8C;                  // 0x8C: AParticleSystemGeneric::Unk7F22CF48's first argument
     TVector4 m_vUnk90;              // 0x90: the emitter's velocity
+    TINT m_iUnkA0;                  // 0xA0: the live particles (AParticleEmitter::Unk7F233F84)
+    TUINT8 m_aUnkA4[0xC0 - 0xA4];
+    TINT m_iUnkC0;                  // 0xC0
+    TINT m_iUnkC4;                  // 0xC4
+    TINT m_iUnkC8;                  // 0xC8
 };
 
-// The particle emitter (0x20 bytes; its code is in game/Unk7F231408.cpp,
-// not decompiled yet). It has Toshi's vtable at 0, a node at 4, the object
-// above at 0xC and a TNodeList<AParticle> at 0x10. The virtual functions
-// without a name in the game keep their vtable slot numbers.
-class AParticleEmitter : public TObject {
+// The particle emitter (0x20 bytes; its code is in game/AParticleEmitter.cpp).
+// It has Toshi's vtable at 0, a list node at 4, the object above at 0xC and
+// a TNodeList<AParticle> at 0x10. The virtual functions without a name in
+// the game keep their vtable slot numbers.
+class AParticleEmitter : public TObject, public T2DList<AParticleEmitter>::Node {
+    TDECLARE_CLASS();
+
 public:
-    AParticleEmitter() __asm__("fn_7F232744");
+    AParticleEmitter();
     virtual ~AParticleEmitter();
 
     virtual void Unk3() __asm__("fn_7F232948");
-    virtual void Unk4() __asm__("fn_7F2344A8");
+    virtual void Unk4();
     virtual void Unk5() __asm__("fn_7F232A70");
     virtual void Unk6() __asm__("fn_7F232B60");
     virtual AParticle *Unk7(TFLOAT a_fUnused) = 0;
@@ -60,25 +69,32 @@ public:
     virtual TINT Unk10(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rCorner0, TVector4 &a_rCorner1,
                        TVector4 &a_rCorner2, TVector4 &a_rCorner3, TFLOAT a_fUnk) = 0;
 
-    // Both take the emitter as their only argument and are called by the
-    // emitters' particle functions (fn_7F233F84 sets a flag, fn_7F233E44
-    // allocates and initialises a particle).
-    TBOOL Unk7F233F84() __asm__("fn_7F233F84");
-    AParticle *Unk7F233E44() __asm__("fn_7F233E44");
-    // The emitter's particle functions other units call.
-    AParticle *Unk7F233D80() __asm__("fn_7F233D80");
-    TBOOL Unk7F233E20() __asm__("fn_7F233E20");
-    void Unk7F233DBC(TINT a_iCount) __asm__("fn_7F233DBC");
-    void Unk7F233FCC() __asm__("fn_7F233FCC");
-
-    static TClass ms_oClass;
+    // Called by the emitters' particle functions: Unk7F233F84 checks the
+    // type's live-particle limit, Unk7F233E44 takes a particle from the
+    // pool, resets it and adds it to the list.
+    TBOOL Unk7F233F84();
+    AParticle *Unk7F233E44();
+    // Emits one particle, or a_iCount particles, through slot 7.
+    AParticle *Unk7F233D80();
+    void Unk7F233DBC(TINT a_iCount);
+    TBOOL Unk7F233E20();
+    void Unk7F233E2C(TINT a_iValue);
+    TINT Unk7F233E38();
+    // TTRUE once the emitter is done (stopped, or past its type's
+    // lifetime, AParticleEmitterType::m_fUnk18, unless that is -1).
+    TBOOL Unk7F233B68();
+    // Turns the matrix of each particle that has one to face the camera.
+    void Unk7F233FCC();
 
     // The CreateTObject functions of AParticleEmitterMesh, Quad and Sprite
     // all pass lbl_800E86D0[0] to TMalloc, so the block comes from here.
 
-    TUINT8 m_aUnk04[0xC - 0x4];
     TUnk7F2346A0 *m_pUnkC; // 0xC
     TNodeList<AParticle> m_oParticleList; // 0x10: the emitter's particles
 };
+
+// Inline in the original: GCC emits its out-of-line copy after the unit's
+// static initialiser.
+inline void AParticleEmitter::Unk4() {}
 
 #endif

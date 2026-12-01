@@ -69,7 +69,7 @@ void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
         if (bHit != 0 && 0.3f <= vScaled.Unk7F299154(TVector4::VEC_NEGY)) {
             if (m_pUnk64 != TNULL) {
                 m_pUnk64->m_pUnkC->m_pUnk0->m_vUnk20 = vHit;
-                m_fUnk68 = m_pUnk64->m_pUnkC->m_pUnk4->m_vUnk10.w * a_fDeltaTime + m_fUnk68;
+                m_fUnk68 = m_pUnk64->m_pUnkC->m_pUnk4->m_fUnk1C * a_fDeltaTime + m_fUnk68;
                 TINT iCount = (TINT)m_fUnk68;
                 if (iCount > 0) {
                     for (TINT i = iCount; i > 0; i--) {

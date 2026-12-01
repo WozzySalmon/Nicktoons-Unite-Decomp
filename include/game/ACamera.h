@@ -44,6 +44,11 @@ public:
     inline TBOOL Unk7F01F974(const void *a_pData);
 
     TUINT8 m_aUnk04[0xC];    // 0x4..0xF
+    // The four vectors at 0x10 are the camera's matrix (rows right, up,
+    // forward, translation): AParticleEmitter::Unk7F233FCC reads them
+    // through it.
+    TMatrix44 &GetMatrix() { return *(TMatrix44 *)&m_vUnk10; }
+
     TVector4 m_vUnk10;       // 0x10
     TVector4 m_vUnk20;       // 0x20
     TVector4 m_vPosition;    // 0x30

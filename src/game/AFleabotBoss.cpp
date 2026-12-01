@@ -44,7 +44,6 @@
 // Pooled strings held in other units.
 void Unk7F082C48(TVector4 *a_pOut, ANTWorldEntity *a_pEntity) __asm__("fn_7F082C48");
 void Unk7F0843B0(void *a_pOut, void *a_pUnk1, TPString8Static *a_pName, void *a_pOwner) __asm__("fn_7F0843B0");
-AParticle *Unk7F233D80() __asm__("fn_7F233D80");
 
 extern void *lbl_80126C60 __asm__("lbl_80126C60");
 

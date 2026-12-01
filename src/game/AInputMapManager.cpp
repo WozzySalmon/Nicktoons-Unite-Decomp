@@ -83,10 +83,6 @@ AInputMapManager::AInputMapManager()
     : m_pActiveInputMap(TNULL), m_oDoodadToNameMap(&lbl_80197624), m_oKeyMap(&lbl_80197624),
       m_oCommandMap(&lbl_80197624)
 {
-    // The original zeroes the count with the other member initialisers,
-    // before the maps are built (a zeroing T2Vector constructor would, but
-    // APropPlayerTeleport's vector shows none).
-    m_InputMaps.m_iNumElements = 0;
     InitGamepadDoodads();
     InitCommandMap();
 }

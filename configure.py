@@ -786,6 +786,7 @@ config.libs = [
             Object(NonMatching, "game/AVlad.cpp"),
             Object(NonMatching, "game/AInputMapManager.cpp"),
             Object(NonMatching, "game/AAISteer.cpp"),
+            Object(NonMatching, "game/AParticleEmitter.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

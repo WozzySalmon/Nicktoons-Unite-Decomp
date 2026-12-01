@@ -3,6 +3,8 @@
 
 #include "game/APlayerEntity.h"
 
+class AParticleEmitter;
+
 // Bob, one of the four player characters (0x5C0 bytes, parent
 // APlayerEntity). Its unit, game/Unk7F08B5CC.cpp, registers the class with
 // TClass. No Toshi decomp has this class, so its own functions are named
@@ -97,7 +99,7 @@ public:
     TINT m_iUnk56C;    // 0x56C
     TINT m_iUnk570[8]; // 0x570..0x58F: drip joint names
     TFLOAT m_fUnk590;  // 0x590: the soak timer
-    TINT m_iUnk594;    // 0x594: the drip particle system (fn_7F233D80 looks it up)
+    AParticleEmitter *m_pUnk594; // 0x594: the drip emitter (Unk7F08DCC4 takes a particle from it)
     TINT m_iUnk598;    // 0x598
     TFLOAT m_fUnk59C;  // 0x59C: the soak level
     TINT m_iUnk5A0;    // 0x5A0: the last random karate animation

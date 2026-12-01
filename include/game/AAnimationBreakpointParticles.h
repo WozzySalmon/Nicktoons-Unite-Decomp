@@ -10,6 +10,7 @@
 #include "game/AParticleSystemGeneric.h"
 
 class AAnimatableObject;
+class AParticle;
 
 extern TPString8 lbl_80197168 __asm__("lbl_80197168");
 
@@ -22,6 +23,11 @@ public:
     // APickupSolid looks up an effect by name and then a bone inside it.
     void *Unk7F21D3C0(const TCHAR *a_szName, TBOOL a_bUnk) __asm__("fn_7F21D3C0");
     TINT Unk7F21D230(const TCHAR *a_szName) __asm__("fn_7F21D230");
+    // Takes back a particle (AParticleEmitter's destructor passes each of
+    // its particles to it).
+    // Hands out a free particle, or TNULL (AParticleEmitter::Unk7F233E44).
+    AParticle *Unk7F21FC34() __asm__("fn_7F21FC34");
+    void Unk7F21FCEC(AParticle *a_pParticle) __asm__("fn_7F21FCEC");
 
     TUINT8 m_aUnk00[0xF0];
     TVector4 m_vUnkF0;   // 0xF0: the four corners of a flat particle

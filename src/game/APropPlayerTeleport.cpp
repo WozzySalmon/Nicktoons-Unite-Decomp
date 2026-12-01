@@ -39,10 +39,12 @@ T2Vector<TUnk7F132398Entry, 8>::Iterator APropPlayerTeleportList::Erase(const It
 
 TDEFINE_CLASS(APropPlayerTeleport, ANTWorldEntity, 0x0, 16);
 
+// Differs: T2Vector's constructor zeroes m_oPlayers' count with the member
+// initialisers, but the original zeroes it once, late, in the body (after
+// m_iUnk128), so the original's container is probably not a T2Vector.
 APropPlayerTeleport::APropPlayerTeleport()
 {
     m_vUnkD0 = TVector4::VEC_ZERO;
-    m_oPlayers.m_iNumElements = 0;
     m_iUnk128 = 0;
     m_iUnk124 = 1;
     m_iUnk12C = 1;

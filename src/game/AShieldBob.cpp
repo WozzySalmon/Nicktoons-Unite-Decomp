@@ -19,7 +19,6 @@
 #include "game/AShieldDoomsday.h"
 
 extern TFLOAT Unk7F1EDE8C(TUnk7F1ED53C *a_pUnk) __asm__("fn_7F1EDE8C");
-extern TINT Unk7F233DBC(TUINT32 a_uiUnk) __asm__("fn_7F233DBC");
 extern TPString8 lbl_80196EA4 __asm__("lbl_80196EA4");
 extern TPString8 lbl_801971FC __asm__("lbl_801971FC");
 extern TPString8 lbl_80197024 __asm__("lbl_80197024");
@@ -262,7 +261,9 @@ void AShieldBob::Unk7F1ECD24(const TVector4 &a_rcPosition, const TVector4 &a_rcD
 {
     AShield::Unk7F1ECD24(a_rcPosition, a_rcDirection);
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971FC, a_rcPosition, a_rcDirection, 1);
-    if (pEffect != TNULL)
-        Unk7F233DBC(((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(lbl_801971FC)->m_pUnkC->m_pUnk4->m_iUnkA8);
+    if (pEffect != TNULL) {
+        AParticleEmitter *pEmitter = ((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(lbl_801971FC);
+        pEmitter->Unk7F233DBC(pEmitter->m_pUnkC->m_pUnk4->m_iUnkA8);
+    }
 }
 

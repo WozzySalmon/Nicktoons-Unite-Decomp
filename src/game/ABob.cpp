@@ -41,7 +41,6 @@ extern TPString8 lbl_80196E8C __asm__("lbl_80196E8C");
 extern TPString8 lbl_801970F8 __asm__("lbl_801970F8");
 extern TINT lbl_80195920;
 extern TINT lbl_801959E8;
-void *Unk7F233D80(TINT a_iUnk) __asm__("fn_7F233D80");
 
 
 
@@ -566,7 +565,7 @@ void ABob::Unk7F08CED4()
 
 void ABob::Unk7F08DCC4()
 {
-    if (m_iUnk594 == 0)
+    if (m_pUnk594 == TNULL)
         return;
     TRandom &rRandom = ARandom::ms_pSingleton->m_oRandom;
     m_fUnk590 = rRandom.GetFloatMinMax(0.5f, 2.0f) * 0.33f;
@@ -580,7 +579,7 @@ void ABob::Unk7F08DCC4()
     TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(3, oMatrix.GetTranslation(), vVelocity);
     if (pProjectile == TNULL)
         return;
-    AParticle *pParticle = (AParticle *)Unk7F233D80(m_iUnk594);
+    AParticle *pParticle = m_pUnk594->Unk7F233D80();
     if (pParticle != TNULL)
         ((AProjectileDrip *)pProjectile)->Unk7F17F828((TINT)m_pUnk20, pParticle, 9.8f, 1.0f, 0);
     else
@@ -674,7 +673,7 @@ ABob::ABob()
     , m_iUnk568(0)
     , m_iUnk56C(0)
     , m_fUnk590(-1.0f)
-    , m_iUnk594(0)
+    , m_pUnk594(TNULL)
     , m_iUnk598(0)
     , m_fUnk59C(0.0f)
     , m_iUnk5A0(-1)

@@ -10,7 +10,6 @@
 #include "game/ARandom.h"
 #include "game/TUnk80195670.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk7F2342E4.h"
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector3.h"
@@ -87,11 +86,11 @@ AParticle *AParticleEmitterSprite::Unk7(TFLOAT a_fUnused)
         pParticle->m_fAge = m_pUnkC->m_pUnk4->m_fUnk24 +
                             (m_pUnkC->m_pUnk4->m_fUnk28 - m_pUnkC->m_pUnk4->m_fUnk24) * pRandom->GetFloat();
 
-    TUnk7F2342E4 &oTest = m_pUnkC->m_pUnk4->m_oUnkD0;
-    if ((m_pUnkC->m_pUnk4->m_uiUnkDC & 2) || oTest.Unk7F2342E4() == TTRUE)
+    T2DList<TUnk7F234350> &oTest = m_pUnkC->m_pUnk4->m_oUnkD0;
+    if ((m_pUnkC->m_pUnk4->m_uiUnkDC & 2) || oTest.IsEmpty() == TTRUE)
         pParticle->m_iUnk60 = 0;
     else
-        pParticle->m_iUnk60 = pRandom->GetInt(oTest.Unk7F23437C());
+        pParticle->m_iUnk60 = pRandom->GetInt(oTest.Size());
 
     TFLOAT fScale = m_pUnkC->m_pUnk4->m_fUnk44 +
                     (m_pUnkC->m_pUnk4->m_fUnk48 - m_pUnkC->m_pUnk4->m_fUnk44) * pRandom->GetFloat();
