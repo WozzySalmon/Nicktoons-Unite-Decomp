@@ -10,6 +10,7 @@
 // that overrides don't create new slots and shift the vtable.
 struct TGUIWidgetAction;
 struct TGUIWidgetInfo;
+class TGUIStyleParameterInfo;
 
 struct TGUIStateVarInfo {
     TPString8 m_strName; // 0x0
@@ -107,6 +108,13 @@ public:
     void RecurseTree(void *a_pPre, void *a_pPost, RecurseCallback a_fnCallback, void *a_pUserData)
         __asm__("fn_7F274CE4");
     TBOOL CanFocus() __asm__("fn_7F273E0C");
+    // Updates a widget after one of the style's parameters or fixed
+    // properties changed (fn_7F274ED8).
+    void NotifyStyleChanged() __asm__("fn_7F274ED8");
+    // The setters/getters behind a style parameter's property spec
+    // (fn_7F273988 and fn_7F273A48).
+    void Set_style_parameter(const PPropertyValue &a_rcValue, TGUIStyleParameterInfo *a_pParameter) __asm__("fn_7F273988");
+    PPropertyValue Get_style_parameter(TGUIStyleParameterInfo *a_pParameter) const __asm__("fn_7F273A48");
     TBOOL serialise_stateslaves_callback(void *a_pUserData);
     static NeighbourDirection GetDirectionEnum(const TPString8 &a_rName) __asm__("fn_7F2754B4");
     static TPString8 *GetDirectionName(NeighbourDirection a_eDirection) __asm__("fn_7F2754A0");
@@ -153,14 +161,26 @@ struct TGUIWidgetInfo {
     const TGUIStateVarInfo *GetStateVarInfo(const TPString8 &a_rName) const __asm__("fn_7F26E3AC");
 
     void AddComponentName(const TPString8 &a_rName) { m_aComponentNames.Push(a_rName); }
+    // TGUIStyle reads the other component-name array, whose count is at
+    // 0x1C and whose data pointer is at 0x24.
+    TINT GetComponentCount() const { return m_oUnk1C.m_iCount; }
+    const TPString8 &GetComponentName(TINT a_iIndex) const { return m_oUnk1C.m_pData[a_iIndex]; }
+    TINT GetComponentIndex(const TPString8 &a_rName) const __asm__("fn_7F26E3FC");
+    const TPString8 &GetWidgetName() const { return m_strWidgetName; }
+    PropertySet *GetProperties() const { return m_pProperties; }
+    const TGUIPropertySpec *GetPropertyInfo(const TPString8 &a_rName) const __asm__("fn_7F275084");
     TINT GetStateVarCount() const { return m_aStateVars.Size(); }
     const TGUIStateVarInfo *GetStateVarInfo(TINT a_iIndex) const { return &m_aStateVars[a_iIndex]; }
 
     TPString8 m_strWidgetName;              // 0x0
     TPString8 m_strWidgetLabel;             // 0x4
     const TClass *m_pClass;                 // 0x8
-    TArray<TPString8> m_aComponentNames;    // 0xC
-    TUINT8 m_aUnk1C[0xC];                   // 0x1C
+    TArray<TPString8> m_aComponentNames;    // 0xC: main's member, used by AddComponentName
+    struct TUnk7F26D954 {
+        TINT m_iCount;                      // 0x1C: count of the array TGUIStyle reads
+        TUINT8 m_aUnk20[4];                 // 0x20
+        TPString8 *m_pData;                 // 0x24
+    } m_oUnk1C;
     TArray<TGUIStateVarInfo> m_aStateVars;  // 0x28
     PropertySet *m_pProperties;             // 0x38
     PropertySet *m_pOrderedProperties;      // 0x3C

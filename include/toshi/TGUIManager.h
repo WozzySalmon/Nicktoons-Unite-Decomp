@@ -26,6 +26,13 @@ public:
 
     static TGUIManager *GetSingleton() { return ms_pSingleton; }
 
+    // The widget classes and the named styles (fn_7F26421C and fn_7F264278
+    // return the found object, TNULL when there is none).
+    TGUIWidgetInfo *FindWidgetClass(const TPString8 &a_rName) __asm__("fn_7F26421C");
+    TGUIStyle *FindStyleInstance(const TPString8 &a_rName) __asm__("fn_7F264278");
+    // The widgets using a style (fn_7F264AE0).
+    TNodeList<TopLevelInfo> *FindStyleReferences(const TGUIStyle *a_pStyle) __asm__("fn_7F264AE0");
+
     // Registers a widget class's description (the widget classes' static
     // initialisers call it; the code is in another unit).
     static void AddWidgetClass(TGUIWidgetInfo *a_pInfo) __asm__("fn_7F264CC4");

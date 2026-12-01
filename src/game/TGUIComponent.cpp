@@ -286,21 +286,21 @@ TINT TGUIComponentCache::ms_iNumCaches = 0;
 
 TGUIComponentCache::TGUIComponentCache()
 {
-    m_uiUnkC = 0;
+    m_oBBox.m_iHeight = 0;
     ms_iNumCaches++;
-    m_uiUnk0 = 0;
-    m_uiUnk4 = 0;
-    m_uiUnk8 = 0;
+    m_oBBox.m_iX = 0;
+    m_oBBox.m_iY = 0;
+    m_oBBox.m_iWidth = 0;
     m_oList.m_oRoot.m_pNext = &m_oList.m_oRoot;
     m_oList.m_oRoot.m_pPrev = &m_oList.m_oRoot;
 }
 
 TGUIComponentCache &TGUIComponentCache::operator=(const TGUIComponentCache &a_rOther)
 {
-    m_uiUnk0 = a_rOther.m_uiUnk0;
-    m_uiUnk4 = a_rOther.m_uiUnk4;
-    m_uiUnk8 = a_rOther.m_uiUnk8;
-    m_uiUnkC = a_rOther.m_uiUnkC;
+    m_oBBox.m_iX = a_rOther.m_oBBox.m_iX;
+    m_oBBox.m_iY = a_rOther.m_oBBox.m_iY;
+    m_oBBox.m_iWidth = a_rOther.m_oBBox.m_iWidth;
+    m_oBBox.m_iHeight = a_rOther.m_oBBox.m_iHeight;
     Invalidate();
     return *this;
 }

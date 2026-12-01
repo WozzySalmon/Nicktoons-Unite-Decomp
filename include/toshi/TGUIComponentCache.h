@@ -3,6 +3,7 @@
 
 #include "toshi/TObject.h"
 #include "toshi/TDList.h"
+#include "toshi/TGUIRectangle.h"
 
 class TGUIComponent;
 
@@ -27,17 +28,13 @@ public:
     void Invalidate();
 
     Data *FindData(const TGUIComponent *a_pComponent) const;
+    const TGUIRectangle &GetBBox() const { return m_oBBox; }
 
-    TINT GetUnk8() const { return m_uiUnk8; }
-    TINT GetUnkC() const { return m_uiUnkC; }
 
     static TINT ms_iNumCaches;
 
 private:
-    TUINT m_uiUnk0;        // 0x00
-    TUINT m_uiUnk4;        // 0x04
-    TUINT m_uiUnk8;        // 0x08
-    TUINT m_uiUnkC;        // 0x0C
+    TGUIRectangle m_oBBox; // 0x00
     TDList<Data> m_oList;  // 0x10
 };
 

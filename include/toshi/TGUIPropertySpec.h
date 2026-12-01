@@ -69,6 +69,8 @@ public:
 
     const TPString8 &GetName() const { return m_strName; }
     const TClass *GetType() const { return m_pType; }
+    void SetName(const TPString8 &a_rName) { m_strName = a_rName; }
+    void SetType(const TClass *a_pType) { m_pType = a_pType; }
     TBOOL AllowsAutoInstall() const { return m_bAutoInstall; }
     TBOOL IsEnumerated() const { return m_eKind == KIND_ENUMERATED && m_iEnumCount > 0; }
     const TClass *GetSourceClass() const { return m_pSourceClass; }

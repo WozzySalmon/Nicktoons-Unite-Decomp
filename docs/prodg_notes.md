@@ -11257,3 +11257,27 @@ Older notes above use names that are gone; read them as:
   field at +0x1C is an `TINT` enum count, not a union with a class pointer:
   no other unit reads a base-class pointer there. `fn_7F265318` is the screen's `operator new` (a pooled
   allocator), `fn_7F265368` its `operator delete`.
+- `game/TGUIStyle.cpp` (was `game/Unk7F268898.cpp`) is linked: `main.dol` and
+  `vmtext.bin` pass the OK check and `check_link.py` reports 0 missing names.
+  27/61 functions verify under fncmp; the rest still differ. The class is the
+  TGUI style of a widget class: root components (margins + states with rules
+  and component lists), style parameters and fixed widget properties.
+
+  Review fixes applied: the destructor now uses `delete[]` for the root-component
+  and parameter arrays with a TSTRIPPED destructor on TGUIStyleRootComponent
+  that deletes its states, and TPString8/TNodeList destructors handle the rest;
+  the inline members that the original linker stripped (margin getters/setters,
+  GetName/SetName, GetMargins, GetRootComponent, GetParameterCount/Name,
+  GetWidgetInfo, TGUIStyleParameterInfo getters, TGUIStyleRootComponent::GetState,
+  the TGUIStyleState and TGUIStyleFixedWidgetProperty constructors, the
+  3-argument DeclareParameter) are declared TSTRIPPED and defined in-class;
+  `TGUIWidgetInfo`'s anonymous component-name struct is now named
+  `TUnk7F26D954`; the `TGUIWidgetInfo` forward declaration uses `struct`.
+  The object still has 61 functions.
+
+  Surprises worth keeping:
+  - TGUIStyle's margins are top, right, left, bottom (0x38, 0x3A, 0x3C, 0x3E),
+    TINT16, not OpenBarnyard's order.
+  - TGUIWidgetInfo has two component-name arrays; the one TGUIStyle reads has
+    count at 0x1C and data at 0x24, kept as the named struct `m_oUnk1C`.
+  - TNodeList::Iterator comparisons need a named end iterator.

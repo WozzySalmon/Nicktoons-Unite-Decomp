@@ -3328,10 +3328,13 @@ toshi/TGUISoundFactory.cpp:
 	.rodata     start:0x800AB388 end:0x800AB3F0
 	.bss        start:0x8012E0F4 end:0x8012E124
 
-game/Unk7F268898.cpp:
+game/TGUIStyle.cpp:
 	.vmtext     start:0x7F268898 end:0x7F26D1D4
 	.ctors      start:0x7F3150E8 end:0x7F3150EC
 	.dtors      start:0x7F315994 end:0x7F315998
+	.rodata     start:0x800AB3F0 end:0x800AB6D0
+	.bss        start:0x8012E124 end:0x8012E1E4
+	.sdata      start:0x80195F84 end:0x80195F8C
 
 toshi/TGUITextureFactory.cpp:
 	.vmtext     start:0x7F26D1D4 end:0x7F26D354

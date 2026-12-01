@@ -114,8 +114,8 @@ void TGUITextComponent::DestroyCache(void *a_pData) const
 TGUIFormattedText *TGUITextComponent::BuildCache(PPropertyValue *a_pParameters, TGUIComponentCache *a_pCache) const
 {
     TGUIFormattedText *pText = new TGUIFormattedText();
-    TINT iWidth = a_pCache->GetUnk8() - m_iMarginLeft - m_iMarginRight;
-    TINT iHeight = a_pCache->GetUnkC() - m_iMarginTop - m_iMarginBottom;
+    TINT iWidth = a_pCache->GetBBox().m_iWidth - m_iMarginLeft - m_iMarginRight;
+    TINT iHeight = a_pCache->GetBBox().m_iHeight - m_iMarginTop - m_iMarginBottom;
     m_aElements[Element_Text].FormatText(a_pParameters, iWidth, iHeight, iWidth, iHeight, pText);
     return pText;
 }
