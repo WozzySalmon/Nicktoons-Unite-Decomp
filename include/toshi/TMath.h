@@ -43,6 +43,10 @@ void Unk7F28FCA0(TINT &a_rValue, TINT a_iMin, TINT a_iMax) __asm__("fn_7F28FCA0"
 
 inline TFLOAT Abs(TFLOAT a_fValue) { return __builtin_fabsf(a_fValue); }
 
+// Rounds to the nearest integer (adds 0.5 or -0.5, then truncates); the
+// game's math unit is Unk7F28F5D8.cpp.
+TINT Unk7F28FD48(TFLOAT a_fValue) __asm__("fn_7F28FD48");
+
 // Writes the sine and the cosine of a_fAngle (AParticleEmitRing's call
 // passes them in this order; the function itself isn't decompiled yet).
 void Unk7F28FE58(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("fn_7F28FE58");

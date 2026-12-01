@@ -5,12 +5,10 @@
 
 #include "toshi/TVector4.h"
 
-// OpenToshi's AAIMoveSolver (0x30 bytes): the constraints around an AI
-// character's facing and a second list, both T2DynamicVectors. Its code is
-// in game/Unk7F1AD1B8.cpp (with the AI network), not decompiled yet: the
-// functions keep their addresses' names, except the constructor and
-// destructor and the constraint vector's template functions, which
-// AAISteer's code shows.
+// OpenToshi's AAIMoveSolver (0x30 bytes): picks the yaw an AI character
+// steers to. The constraints (arcs of yaw with a weight) are spread over 60
+// buckets of 6 degrees and the heaviest bucket wins. Its code is the start
+// of game/AAIMoveSolver.cpp.
 class AAIMoveSolver {
 public:
     enum CONSTRAINTTYPE {
@@ -51,12 +49,29 @@ public:
     AAIMoveSolver();
     ~AAIMoveSolver();
 
-    void AddConstraint(const Constraint &a_rcConstraint) __asm__("fn_7F1AD2D4");
+    void AddConstraint(const Constraint &a_rcConstraint);
+    void Reset();
+    TBOOL Solve(ConstraintList &a_rSuggestions, TFLOAT &a_rfSolution);
+    // A member here (OpenToshi's is static): the original passes this.
+    void NormaliseContraints(ConstraintList &a_rConstraints);
+
+    static TINT DirectionToYaw(const TVector4 &a_rcDirection);
     // The unit vector on the XZ plane for a yaw in degrees.
-    static TVector4 YawToDirection(TFLOAT a_fYaw) __asm__("fn_7F1AD944");
+    static TVector4 YawToDirection(TINT a_iYaw);
+    static TVector4 YawToDirection(TFLOAT a_fYaw);
+    static TFLOAT YawDelta(TFLOAT a_fYaw1, TFLOAT a_fYaw2);
+
+    static void WrapYaw(TINT &a_riYaw)
+    {
+        if (a_riYaw < 0)
+            a_riYaw += 360;
+        // As in OpenToshi: 360 itself is let through.
+        if (a_riYaw > 360)
+            a_riYaw -= 360;
+    }
 
     ConstraintList m_lConstraints; // 0x00
-    ConstraintList m_lUnk18;       // 0x18
+    ConstraintList m_lTempConstraints; // 0x18: Solve's copy of every constraint
 };
 
 #endif

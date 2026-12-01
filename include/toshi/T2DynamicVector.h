@@ -84,7 +84,12 @@ public:
         }
         TBOOL operator!=(const Iterator &a_rOther) const
         {
-            return !(*this == a_rOther);
+            return m_iIndex != a_rOther.m_iIndex || m_pVector != a_rOther.m_pVector;
+        }
+        Iterator &operator++()
+        {
+            m_iIndex++;
+            return *this;
         }
         Iterator &operator--()
         {
