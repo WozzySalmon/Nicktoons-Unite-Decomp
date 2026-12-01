@@ -20,6 +20,7 @@ public:
     void Unk7F03D92C(TINT a_iSound, const TVector3 &a_rcPosition, TFLOAT a_fVolume)
         __asm__("fn_7F03D92C");
     void Unk7F03D768(TINT a_iSound, TFLOAT a_fVolume) __asm__("fn_7F03D768");
+    void Unk7F03D2F4(TINT a_iSound, TFLOAT a_fVolume) __asm__("fn_7F03D2F4");
     TFLOAT Unk7F03D8EC(TINT a_iId) __asm__("fn_7F03D8EC");
     void Unk7F03DA64(TINT a_iSound, TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2) __asm__("fn_7F03DA64");
     TINT Unk7F040FB4(TINT a_iSound) __asm__("fn_7F040FB4");

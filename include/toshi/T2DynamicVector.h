@@ -8,6 +8,7 @@
 // unit is still the original code; the name is unknown).
 TINT Unk7F28FD20(TFLOAT a_fValue) __asm__("fn_7F28FD20");
 
+struct TUnk7F14E150;
 class TClass;
 
 // Toshi's growable array. The field layout is OpenBarnyard's: the element count
@@ -45,11 +46,15 @@ protected:
     // For the game's vectors whose constructor isn't decompiled yet.
     T2GenericDynamicVector() {}
 
+public:
     T2Allocator *m_pAllocator; // 0x0
     TINT m_iGrowSize;          // 0x4
     TINT m_iNumElements;       // 0x8
     TINT m_iAllocSize;         // 0xC
-    void *m_poElements;        // 0x10
+    union {
+        void *m_poElements;        // 0x10
+        TUnk7F14E150 *m_pEntries;  // 0x10
+    };
 };
 
 template <class T>

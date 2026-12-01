@@ -1723,10 +1723,11 @@ game/APropPausedPlatform.cpp:
 	.rodata     start:0x80080A80 end:0x80080E08
 	.bss        start:0x8012AC60 end:0x8012AC90
 
-game/Unk7F14E698.cpp:
+game/APropPlatform.cpp:
 	.vmtext     start:0x7F14E698 end:0x7F1509F8
 	.ctors      start:0x7F314D20 end:0x7F314D24
 	.dtors      start:0x7F315604 end:0x7F315608
+	.bss        start:0x8012AC90 end:0x8012ACC0
 
 game/APropSmallBubblePlatform.cpp:
 	.vmtext     start:0x7F1509F8 end:0x7F150F1C

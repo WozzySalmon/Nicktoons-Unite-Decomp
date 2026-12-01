@@ -6,78 +6,102 @@
 #include "game/TUnk7F15000C.h"
 #include "game/TUnk7F14FDE4.h"
 
-// Placeholder for APropPlatform (its unit is still the original's code): a
-// 0x260-byte world prop. Its main vtable is AWorldPropAnimated's
-// lbl_8007A1A8, with no slot of its own changed, so it derives from that
-// shared class; TUnk7F13ED24 supplies the list/vtable pointer at 0x150.
-// The members are the ones APropPausedPlatform's code reads.
+// The 0xC-byte scalar group at APropPlatform's 0x1D4. Its function clears
+// the three words in the order 8, 0, 4.
+struct TUnk7F15039CGroup {
+    TINT m_iUnk1D4; // 0x0
+    TINT m_iUnk1D8; // 0x4
+    TINT m_iUnk1DC; // 0x8
+
+    void Unk7F15039C();
+};
+
+// A moving platform (0x260 bytes). The field layout is main's: every word
+// from 0x170 to 0x22F has its own member, and the path vector starts at
+// 0x230. The four words after it are this unit's sound state.
 class APropPlatform : public AWorldPropAnimated {
     TDECLARE_CLASS();
 
 public:
-    APropPlatform() __asm__("fn_7F14E730");
-    APropPlatform(const class TPString8 &a_rName, TINT a_iUnk) __asm__("fn_7F14E910");
-    virtual ~APropPlatform(); // slot 1: fn_7F14ECA8
+    APropPlatform();
+    APropPlatform(const TPString8 &a_rName, TINT a_iUnk);
+    virtual ~APropPlatform(); // slot 1
 
+    void Unk7F14FDE4(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime);
+    void Unk7F14FC98(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime);
+    void Unk7F14FE8C();
+    void Unk7F150388();
 
-    void Unk7F14FDE4(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime) __asm__("fn_7F14FDE4");
-    void Unk7F14FC98(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime) __asm__("fn_7F14FC98");
-    // Reverses the sign of the float at 0x30 of every entry.
-    void Unk7F14FE8C() __asm__("fn_7F14FE8C");
-    // APropPlatform's overrides of AWorldPropAnimated's slots (its unit is
-    // still original code): they are needed here to write its vtable.
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F14F1E0"); // slot 11
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F13DAB8"); // slot 14
-    virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor) __asm__("fn_7F1504D4"); // slot 31
-    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3) __asm__("fn_7F150428"); // slot 32
-    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F14ED44"); // slot 34
-    virtual void Unk7F084654() __asm__("fn_7F150574"); // slot 35
-    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2) __asm__("fn_7F1504C0"); // slot 43
-    virtual TINT Unk7F0846CC() __asm__("fn_7F150914"); // slot 54
-    virtual void Unk7F082B04(const TVector4 &a_rcColour) __asm__("fn_7F1503B4"); // slot 66
+    virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
+    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F084654(); // slot 35
+    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual TINT Unk7F0846CC() { return m_iUnk198 != 1; } // slot 54
+    virtual void Unk7F082B04(const TVector4 &a_rcColour); // slot 66
 
-    virtual void Unk7F1505B0() __asm__("fn_7F1505B0"); // slot 84
-    // Slot 85 is an empty function; the platforms' slot-32 overrides call it
-    // with no arguments set. Slot 86 compares r4 and r5 as vectors and keeps
-    // f1 (fn_7F14F90C); APropPausedPlatform's update calls it.
-    virtual void Unk7F150928() __asm__("fn_7F150928"); // slot 85
+    virtual void Unk7F1505B0(); // slot 84
+    virtual void Unk7F150928() {} // slot 85
     virtual void Unk7F14F90C(TUnk7F15000C a_oPos1, TUnk7F15000C a_oPos2,
-                             TFLOAT a_fDeltaTime) __asm__("fn_7F14F90C"); // slot 86
-    // fn_7F15000C returns r3, which APropCurvePlatform's slot 90 tests.
+                             TFLOAT a_fDeltaTime); // slot 86
     virtual TBOOL Unk7F15000C(TUnk7F15000C a_oPos1, TUnk7F15000C a_oPos2,
-                              TVector4 *a_pVector, TFLOAT a_fUnk) __asm__("fn_7F15000C"); // slot 87
-    // fn_7F14FEEC reads two vectors, an output vector and a step float.
+                              TVector4 *a_pVector, TFLOAT a_fUnk); // slot 87
     virtual void Unk7F14FEEC(const TVector4 &a_rVec1, const TVector4 &a_rVec2,
-                             TVector4 *a_pOut, TFLOAT a_fStep) __asm__("fn_7F14FEEC"); // slot 88
+                             TVector4 *a_pOut, TFLOAT a_fStep); // slot 88
     // fn_7F0D43AC reads the other entity in r4.
-    virtual void Unk7F15092C(ANTWorldEntity *a_pEntity) __asm__("fn_7F15092C"); // slot 89
+    virtual void Unk7F15092C(ANTWorldEntity *a_pEntity) {} // slot 89
 
-    void Unk7F150388() __asm__("fn_7F150388");
-
+    TINT Unk7F14F178(const char *a_pName);
+    void Unk7F1505C4();
+    void Unk7F150608();
+    TBOOL Unk7F150660();
+    void Unk7F150758(TFLOAT a_fDistance);
 
     TINT m_iUnk170;           // 0x170
     TINT m_iUnk174;           // 0x174
     TINT m_iUnk178;           // 0x178
-    TUINT8 m_aUnk17C[0x4];    // 0x17C
+    TUINT8 m_aUnk17C[4];      // 0x17C
     TVector4 m_vUnk180;       // 0x180
     TFLOAT m_fUnk190;         // 0x190
     TINT m_iUnk194;           // 0x194
     TINT m_iUnk198;           // 0x198
-    TUINT8 m_aUnk19C[0x14];   // 0x19C
+    TUINT8 m_aUnk19C[4];      // 0x19C
+    TVector4 m_vUnk1A0;       // 0x1A0
     TVector4 m_oUnk1B0;       // 0x1B0
     TVector4 m_oUnk1C0;       // 0x1C0
     TINT m_iUnk1D0;           // 0x1D0
-    TINT m_iUnk1D4;           // 0x1D4
-    TINT m_iUnk1D8;           // 0x1D8
-    TINT m_iUnk1DC;           // 0x1DC
+    TUnk7F15039CGroup m_oUnk1D4; // 0x1D4
     TVector4 m_vUnk1E0;       // 0x1E0
     TINT m_iUnk1F0;           // 0x1F0
     TINT m_iUnk1F4;           // 0x1F4
     TINT m_iUnk1F8;           // 0x1F8
-    TUINT8 m_aUnk1FC[0x28];   // 0x1FC..0x223
+    TINT m_iUnk1FC;           // 0x1FC
+    TFLOAT m_fUnk200;         // 0x200
+    TFLOAT m_fUnk204;         // 0x204
+    TINT m_iUnk208;           // 0x208
+    TINT m_iUnk20C;           // 0x20C
+    TFLOAT m_fUnk210;         // 0x210
+    TFLOAT m_fUnk214;         // 0x214
+    TFLOAT m_fUnk218;         // 0x218
+    TFLOAT m_fUnk21C;         // 0x21C
+    TINT m_iUnk220;           // 0x220
     TINT m_iUnk224;           // 0x224
-    TUINT8 m_aUnk228[0x8];    // 0x228
+    TINT m_iUnk228;           // 0x228
+    TINT m_iUnk22C;           // 0x22C
     TUnk7F0D5074 m_oEntries;  // 0x230
+    TINT m_iSound;            // 0x248
+    TINT m_iUnk24C;           // 0x24C
+    TFLOAT m_fUnk250;         // 0x250
+    TFLOAT m_fUnk254;         // 0x254
+    TUINT8 m_aUnk258[0x8];    // 0x258
 };
+
+// Compatibility: keep direct member names for code that accesses the 0x1D4
+// group as flat APropPlatform members.
+#define m_iUnk1D4 m_oUnk1D4.m_iUnk1D4
+#define m_iUnk1D8 m_oUnk1D4.m_iUnk1D8
+#define m_iUnk1DC m_oUnk1D4.m_iUnk1DC
 
 #endif
