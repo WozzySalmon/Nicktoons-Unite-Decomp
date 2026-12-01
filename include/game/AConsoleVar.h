@@ -8,6 +8,7 @@
 class AConsoleVar {
 public:
     AConsoleVar(const TCHAR *a_szName, TINT a_iValue) __asm__("fn_7F24587C");
+    AConsoleVar(const TCHAR *a_szName, TFLOAT a_fValue) __asm__("fn_7F24584C");
     ~AConsoleVar();
 
     TBOOL GetBool() const { return m_bValue; }

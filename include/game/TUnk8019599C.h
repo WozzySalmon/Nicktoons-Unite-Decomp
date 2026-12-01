@@ -87,7 +87,8 @@ public:
     TFLOAT m_fUnk13C;      // 0x13C
     TUINT8 m_aUnk140[0x154 - 0x140]; // 0x140..0x153
     TFLOAT m_fUnk154;      // 0x154: the ghost fist's speed when flag 4 is set
-    TUINT8 m_aUnk158[0x174 - 0x158]; // 0x158..0x173
+    TUINT8 m_aUnk158[0x170 - 0x158]; // 0x158..0x16F
+    TFLOAT m_fUnk170;      // 0x170: AJimmy's slot 158 (fn_7F0997C4) returns it
     TFLOAT m_fUnk174;      // 0x174: ATimmy's slot 158 reads it
     TFLOAT m_fUnk178;      // 0x178: Danny's slot 158
     TFLOAT m_fUnk17C;      // 0x17C: ABob's slot 158 reads it through the singleton

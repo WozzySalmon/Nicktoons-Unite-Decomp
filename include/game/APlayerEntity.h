@@ -120,7 +120,7 @@ public:
     virtual TBOOL Unk7F0A3BDC() __asm__("fn_7F0A3BDC"); // slot 155
     virtual void Unk7F0A3CFC() __asm__("fn_7F0A3CFC"); // slot 156
     virtual void Unk7F0A3D8C(TINT a_iUnk) __asm__("fn_7F0A3D8C"); // slot 157
-    virtual TFLOAT Unk158() = 0; // slot 158: pure
+    virtual TFLOAT Unk158() = 0; // slot 158: pure, returns a float (AJimmy's fn_7F0997C4 loads f1)
     virtual void Unk7F0A7654() __asm__("fn_7F0A7654"); // slot 159
     virtual TBOOL Unk7F0A56A8() __asm__("fn_7F0A56A8"); // slot 160
     virtual void Unk7F0A706C() __asm__("fn_7F0A706C"); // slot 161
@@ -189,7 +189,7 @@ public:
     TINT m_iUnk3B8;                  // 0x3B8
     TINT m_iUnk3BC;                  // 0x3BC
     TUINT8 m_aUnk3C0[0x8];           // 0x3C0..0x3C7
-    TINT m_iUnk3C8;                  // 0x3C8
+    TINT m_iUnk3C8;                  // 0x3C8: sound handle (AJimmy's slot 159 stops it)
     TINT m_iUnk3CC;                  // 0x3CC
     TINT m_iUnk3D0;                  // 0x3D0
     TUINT8 m_aUnk3D4[0x400 - 0x3D4]; // 0x3D4..0x3FF

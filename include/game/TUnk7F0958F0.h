@@ -1,0 +1,30 @@
+#ifndef GAME_TUNK7F0958F0_H
+#define GAME_TUNK7F0958F0_H
+
+#include "toshi/TVector4.h"
+
+// The four-entry holder embedded in APlayerEntity-derived characters (at
+// 0x60 in fn_7F1C55BC, at 0x310 in AEnemy). Each entry is a direction, a
+// timer and a state word; its vtable pointer is at 0x80 and the vtable has
+// one slot, a destructor.
+class TUnk7F0958F0 {
+public:
+    struct Entry {
+        TVector4 m_vUnk00;  // 0x00
+        TFLOAT m_fUnk10;    // 0x10
+        TINT m_iUnk14;      // 0x14
+        TUINT8 m_aUnk18[8]; // 0x18..0x1F
+    }; // 0x20
+
+    TUnk7F0958F0();
+    virtual ~TUnk7F0958F0();
+    TINT Unk7F095A74(TVector4 *a_pOut, TINT a_iIndex, TINT a_iState, TFLOAT a_fValue);
+    Entry *Unk7F095B20(TINT a_iIndex);
+    void Unk7F095B2C(TFLOAT a_fValue);
+    TINT Unk7F095B70();
+    void Unk7F095BAC(TINT a_iState);
+
+    Entry m_aEntries[4]; // 0x00..0x7F
+};
+
+#endif
