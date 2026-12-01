@@ -32,7 +32,7 @@ public:
     virtual ~ANTCharEntity(); // slot 1
 
     virtual void Unk5(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F07CCA0"); // slot 5
-    virtual void Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) __asm__("fn_7F07CFD4"); // slot 6
+    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) __asm__("fn_7F07CFD4"); // slot 6
     virtual void Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk) __asm__("fn_7F07D84C"); // slot 7
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F079B10"); // slot 11
     virtual void Unk7F082814(TBOOL a_bOn) __asm__("fn_7F07F7B4"); // slot 19
@@ -68,7 +68,7 @@ public:
     virtual TINT Unk7F0803CC() __asm__("fn_7F0803CC"); // slot 92: fn_7F0803CC returns the word at 0x164
     virtual TINT Unk7F07EB70(TINT) __asm__("fn_7F07EB70"); // slot 93: returns -1; ABob's maps 0x85/0x86 to 0x2B
     // AWeaponPhaseShift passes 0 in r4 to slot 94 (fn_7F196EB4).
-    virtual TINT Unk7F0803D4(TINT a_iUnk) __asm__("fn_7F0803D4"); // slot 94
+    virtual TINT Unk7F0803D4() __asm__("fn_7F0803D4"); // slot 94: no caller sets r4
     // fn_7F0803DC stores r4 at 0x174.
     virtual TBOOL Unk7F0803DC(TINT a_iState) __asm__("fn_7F0803DC"); // slot 95: returns 1
     virtual void Unk7F07CB10() __asm__("fn_7F07CB10"); // slot 96
@@ -136,6 +136,7 @@ public:
     // Called by AGiantClam's constructor before its other components.
     void Unk7F082720() __asm__("fn_7F082720");
     void Unk7F07B1D0() __asm__("fn_7F07B1D0");
+    void Unk7F07F624() __asm__("fn_7F07F624");
 
     TUINT8 m_aUnk150[0x8];   // 0x150..0x157
     TFLOAT m_fUnk158;        // 0x158: copied from the rat's tuning data

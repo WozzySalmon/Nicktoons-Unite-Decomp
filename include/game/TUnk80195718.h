@@ -14,7 +14,7 @@ public:
     TFLOAT m_fUnk08;                // 0x8
     TFLOAT m_fUnk0C;                // 0xC: ADanny reads it
     TINT m_iUnk10;                  // 0x10
-    TUINT8 m_aUnk14[0x4];           // 0x14..0x17
+    TINT m_iUnk14;                  // 0x14
     TINT m_iUnk18;                  // 0x18
 };
 

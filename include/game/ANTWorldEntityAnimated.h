@@ -28,7 +28,7 @@ public:
         __asm__("fn_7F084F6C");
 
     virtual void Unk5(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F085A78");   // slot 5
-    virtual void Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) __asm__("fn_7F0859C4"); // slot 6
+    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) __asm__("fn_7F0859C4"); // slot 6
     virtual void Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk) __asm__("fn_7F085E9C"); // slot 7
     virtual void Unk7F23A160() __asm__("fn_7F08621C");              // slot 10
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F084E84");              // slot 11

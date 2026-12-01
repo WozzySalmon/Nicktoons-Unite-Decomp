@@ -53,7 +53,7 @@ public:
     ADanny();
     virtual ~ADanny();
 
-    virtual void Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
+    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual TINT Unk7F084624(); // slot 24
     virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime); // slot 25
@@ -62,7 +62,7 @@ public:
     virtual void Unk7F084708(); // slot 55
     virtual void Unk7F084798(TINT, TINT, TINT); // slot 68
     virtual TINT Unk7F07EB70(TINT a_iUnk); // slot 93
-    virtual TINT Unk7F0803D4(TINT a_iUnk); // slot 94
+    virtual TINT Unk7F0803D4(); // slot 94
     virtual TBOOL Unk7F0803DC(TINT a_iState); // slot 95
     virtual TFLOAT Unk7F07FA60(); // slot 110
         virtual void Unk7F079990(); // slot 131: fn_7F0918A8

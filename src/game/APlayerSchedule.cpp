@@ -228,7 +228,7 @@ TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
         if (Unk7F0B2C40() == 0)
             return 0;
         if ((static_cast<APlayerEntity *>(m_pUnk0C))->m_iUnk174 != 0) {
-            (static_cast<APlayerEntity *>(m_pUnk0C))->Unk7F0803D4(0);
+            (static_cast<APlayerEntity *>(m_pUnk0C))->Unk7F0803D4();
             TUnk80195C40::ms_pSingleton->Unk7F19526C((static_cast<APlayerEntity *>(m_pUnk0C))->m_pUnk318);
         }
         (static_cast<APlayerEntity *>(m_pUnk0C))->Unk7F0A2D5C();
@@ -469,7 +469,7 @@ void APlayerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
             (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_fUnk4 : 0.0f;
         if (m_pUnk18->m_fUnkC <= fTaskDuration)
             return;
-        if ((static_cast<APlayerEntity *>(m_pUnk0C))->Unk7F0803D4(a_iUnk) != 0)
+        if ((static_cast<APlayerEntity *>(m_pUnk0C))->Unk7F0803D4() != 0)
             return;
         Unk7F1C0C58(a_iUnk, 0);
         return;

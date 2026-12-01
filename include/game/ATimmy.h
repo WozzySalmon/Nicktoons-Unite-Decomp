@@ -2,15 +2,103 @@
 #define GAME_ATIMMY_H
 
 #include "game/APlayerEntity.h"
+#include "game/AWeapon.h"
+#include "game/AWeaponFreezeRay.h"
+#include "game/AWeaponStarFlinger.h"
+#include "game/AShield.h"
+#include "game/ANTWorldEntityAnimated.h"
+#include "game/AWeaponRemedy.h"
+#include "game/TUnk7F18D708.h"
+#include "game/TUnk7F1E6BEC.h"
+#include "toshi/TPString8.h"
+#include "toshi/TRef.h"
+#include "toshi/TVector4.h"
 
-// Timmy's player entity (0x540 bytes). Its unit, game/Unk7F0A9A08.cpp, is
-// still a stub; this declaration is only for its TClass, which the valve
-// switch tests against the player that triggers it.
+class AModelInstance;
+class AAnimationBreakpoint;
+class TUnk7F069E78;
+class APropValve;
+
+// Timmy's player entity (0x5B0 bytes). Its main vtable is lbl_80059B18
+// (renamed to this class's vtable) and its TObject vtable lbl_8005A158.
+// The overrides keep the names and argument types of the slots in the
+// parent headers (tools/vtdecl.py against lbl_80058B28); the other
+// functions keep their addresses' names.
 class ATimmy : public APlayerEntity {
-public:
-    ATimmy() __asm__("fn_7F0A9AA0");
+    TDECLARE_CLASS();
 
-    static TClass ms_oClass;
+public:
+    ATimmy();
+    virtual ~ATimmy(); // slot 1
+
+    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F08461C(TINT a_iUnk); // slot 18
+    virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime); // slot 25
+    virtual TFLOAT Unk7F082CE0(); // slot 36
+    virtual void Unk7F084690(); // slot 46
+    virtual void Unk7F084708(); // slot 55
+    virtual void Unk7F084798(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 68
+    virtual TINT Unk7F07EB70(TINT a_iState = 0); // slot 93
+    virtual TBOOL Unk7F0803DC(TINT a_iState); // slot 95
+    virtual void Unk7F079990(); // slot 131
+    virtual void Unk7F07A364(); // slot 132
+    virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133
+    virtual void *Unk7F079730(); // slot 134
+    virtual void Unk7F0797A4(); // slot 136
+    virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
+    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
+    virtual void Unk7F09FC4C(TINT a_iUnk = 0); // slot 145
+    virtual void Unk7F09C968(TINT a_iUnk = 0); // slot 149
+    virtual TBOOL Unk7F0A3BDC(); // slot 155
+    virtual TFLOAT Unk158(); // slot 158
+    virtual void Unk7F0A7654(); // slot 159
+    virtual TBOOL Unk7F0A56A8(); // slot 160
+    virtual void Unk7F0A76E4(TINT a_iUnk); // slot 162
+    virtual TBOOL Unk7F09C768(TINT); // slot 163
+    virtual TINT Unk7F09BDF0(void *a_pUnk); // slot 164
+    virtual void Unk7F0A76E8(); // slot 167
+    virtual void Unk7F0A76EC(TINT); // slot 168
+    virtual void Unk7F0A76F8(); // slot 171
+    virtual void Unk7F0A3240(); // slot 176
+    virtual void Unk7F0A7704(); // slot 188
+    virtual TBOOL Unk7F0A7708(); // slot 192
+    virtual void Unk7F0A7710(TINT a_iUnk); // slot 193
+    virtual AWeapon * Unk7F0A7714(); // slot 194
+    virtual const TCHAR *Unk195(); // slot 195
+    virtual TINT Unk7F0A771C(); // slot 196
+    virtual TINT Unk7F0A7724(TINT a_iUnk); // slot 197
+
+    // Non-virtual functions of this unit.
+    void Unk7F0AB20C();
+    TINT Unk7F0ACE90();
+    void Unk7F0AD010();
+    void Unk7F0AD1FC();
+    TBOOL Unk7F0AD334();
+
+    TINT m_iUnk540;                 // 0x540
+    TINT m_iUnk544;                 // 0x544: bone "c_r_locator"
+    TINT m_iUnk548;                 // 0x548: bone "c_r_forearm"
+    TINT m_iUnk54C;                 // 0x54C
+    TINT m_iUnk550;                 // 0x550
+    AWeaponStarFlinger *m_pWeapon554; // 0x554
+    TUnk7F18D708 *m_pWeapon558;     // 0x558: the chin-trail weapon
+    AWeaponFreezeRay *m_pWeapon55C; // 0x55C
+    AWeaponRemedy *m_pRemedy560;    // 0x560
+    ATimmyWeapon *m_pActiveWeapon;       // 0x564
+    TINT m_iUnk568;                 // 0x568
+    TINT m_iUnk56C;                 // 0x56C
+    TFLOAT m_fUnk570;               // 0x570
+    TFLOAT m_fUnk574;               // 0x574
+    TINT m_iUnk578;                 // 0x578
+    void *m_pUnk57C;                // 0x57C: the valve being used
+    TVector4 m_vUnk580;             // 0x580..0x58F
+    TINT m_iBone590;                // 0x590: bone "ch_r_locator"
+    TINT m_iUnk594;                 // 0x594: index into m_apModel598
+    TRef<AModelInstance> m_aModel598[2]; // 0x598, 0x59C, counted
+    TINT m_iUnk5A0;                 // 0x5A0
+    TUINT8 m_aUnk5A4[0xC];          // 0x5A4..0x5AF (size 0x5B0)
 };
 
 #endif

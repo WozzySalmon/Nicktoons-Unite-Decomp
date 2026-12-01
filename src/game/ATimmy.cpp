@@ -1,0 +1,798 @@
+// Timmy's player entity (was game/Unk7F0A9A08.cpp).
+#include <new>
+#include "toshi/TPString8Static.h"
+#include "toshi/TMath.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TSkeleton.h"
+#include "toshi/TVector4.h"
+#include "game/ATimmy.h"
+#include "game/TUnk7F1E5D34.h"
+#include "game/AAnimatableObject.h"
+#include "game/AModelInstance.h"
+#include "game/ASoundManager.h"
+#include "game/AShieldTimmy.h"
+#include "game/ATimmyBehaviour.h"
+#include "game/APlayerSchedule.h"
+#include "game/AAnimationBreakpointFrame.h"
+#include "game/APropValve.h"
+#include "game/TUnk80195D14.h"
+#include "game/TUnk80195D40.h"
+#include "game/TUnk80195C40.h"
+#include "game/TUnk8019599C.h"
+#include "game/TUnk80195718.h"
+#include "game/TUnk7F05EF50.h"
+#include "game/TUnk7F1E6BEC.h"
+#include "game/TUnk7F074AB4.h"
+#include "game/AActorComponent.h"
+
+extern TINT lbl_80195920 __asm__("lbl_80195920");
+extern TPString8 lbl_80197280 __asm__("lbl_80197280");
+extern TPString8 lbl_80197288 __asm__("lbl_80197288");
+extern const TFLOAT lbl_801984C8; // pi
+extern const TFLOAT lbl_801984CC; // pi / 2
+extern TPString8 lbl_80196DD0 __asm__("lbl_80196DD0");
+
+TINT Unk7F0A6934() __asm__("fn_7F0A6934");
+void Unk7F09BD5C() __asm__("fn_7F09BD5C");
+TBOOL Unk7F074A30(TINT a_iIndex);
+TBOOL Unk7F074A60(TINT a_iIndex);
+/* fn_7F024B3C is TUnk7F0247A4::Unk7F024B3C, declared in TUnk7F0247A4.h. */
+void Unk7F0210AC(AAnimatableObject *a_pObject) __asm__("fn_7F0210AC");
+
+// Pooled animation names, defined at the end of this file in the order of
+// the original static initialiser.
+extern TPString8Static g_strEndToyZap;
+extern TPString8Static g_strToyZapFire;
+extern TPString8Static g_strSlamCharging;
+extern TPString8Static g_strSlamCharged;
+extern TPString8Static g_strSlamChargedO;
+extern TPString8Static g_strSlamChargingO;
+extern TPString8Static g_strSlamFire;
+extern TPString8Static g_strSlamFireO;
+extern TPString8Static g_strEndFire;
+extern TPString8Static g_strAttackCombo1;
+extern TPString8Static g_strAttackCombo2;
+extern TPString8Static g_strAttackCombo3;
+extern TPString8Static g_strAttackCombo1O;
+extern TPString8Static g_strAttackCombo2O;
+extern TPString8Static g_strAttackCombo3O;
+extern TPString8Static g_strCanCombo2;
+extern TPString8Static g_strCanCombo3;
+extern TPString8Static g_strComboEnd;
+extern TPString8Static g_strSlamFireAnim;
+extern TPString8Static g_strFreezeCharging;
+extern TPString8Static g_strFreezeCharged;
+extern TPString8Static g_strFreezeChargedO;
+extern TPString8Static g_strFreezeChargingO;
+extern TPString8Static g_strFreezeFire;
+extern TPString8Static g_strEndFreezeRay;
+extern TPString8Static g_strRemedyStart;
+extern TPString8Static g_strRemedyLoop;
+extern TPString8Static g_strRemedyEnd;
+extern TPString8Static g_strOpenRemedyBox;
+extern TPString8Static g_strShowRemedyBox;
+extern TPString8Static g_strAmusing01;
+extern TPString8Static g_strAmusing02;
+extern TPString8Static g_strShowProp;
+extern TPString8Static g_strHideProp;
+extern TPString8Static g_strOpenValve;
+extern TPString8Static g_strTouchValve;
+extern TPString8Static g_strLeverPull;
+extern TPString8Static g_strStartCleftTrail;
+extern TPString8Static g_strEndCleftTrail;
+extern TPString8Static g_strRestart;
+extern TPString8Static g_strIdleSS;
+extern TPString8Static g_strWalkSS;
+extern TPString8Static g_strRunSS;
+
+TDEFINE_CLASS(ATimmy, APlayerEntity, 0x10000, 16);
+
+static const char *s_szChRLocator = "ch_r_locator";
+static const char *s_szCForearm = "c_r_forearm";
+static const char *s_szTimmy = "Timmy";
+static const char *s_szBalloon = "Timmy_Balloon";
+static const char *s_szComic = "Timmy_Comic";
+
+ATimmy::ATimmy()
+    : APlayerEntity(1, lbl_80195920 ? lbl_80197288 : lbl_80197280)
+{
+    // Not decompiled yet past the base constructor: the original is 0x784
+    // bytes. It sets up the fields, creates the star flinger, the chin-trail
+    // weapon, the freeze ray, the remedy box and the shield, and looks up the
+    // locator bones (the swarm job's draft is in nu-swarm/tmp/drafts).
+}
+
+ATimmy::~ATimmy()
+{
+    m_pAnimD0 = (AAnimatableObject *)m_pWeapon554->Unk6C();
+    delete m_pUnk3A8;
+    if (m_pUnk3B4 != TNULL)
+        m_pUnk3B4->Unk7F1E5FC0(3);
+    delete m_pUnk3B0; // near miss: the original's vtable pointer is at 0xB0 (see ABob)
+    delete m_pWeapon554;
+    delete m_pWeapon558;
+    delete m_pWeapon55C;
+    delete m_pRemedy560;
+    for (TINT i = 0; i < 2; i++) {
+        AModelInstance *pModel = m_aModel598[i];
+        m_aModel598[i] = TNULL;
+        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+    }
+}
+
+void *ATimmy::Unk7F079730()
+{
+    ATimmyBehaviour *pBehaviour = (ATimmyBehaviour *)ATimmyBehaviour::ms_oClass.CreateObject();
+    pBehaviour->Unk10(this);
+    pBehaviour->m_pUnk0C = this;
+    pBehaviour->InsertAfter(&m_oRoot);
+    m_oComponents.Unk7F074AB4(static_cast<TObject *>(pBehaviour));
+    return pBehaviour;
+}
+
+void ATimmy::Unk7F0797A4()
+{
+    APlayerSchedule *pSchedule = (APlayerSchedule *)APlayerSchedule::ms_oClass.CreateObject();
+    pSchedule->Unk10(this);
+    pSchedule->m_pUnk0C = this;
+    pSchedule->InsertAfter(&m_oRoot);
+    m_oComponents.Unk7F074AB4(static_cast<TObject *>(pSchedule));
+}
+
+void ATimmy::Unk7F082B5C(TFLOAT a_fDeltaTime)
+{
+    if (Unk7F0803D4() != 0)
+        Unk7F07B1D0();
+    APlayerEntity::Unk7F082B5C(a_fDeltaTime);
+    m_pActiveWeapon->Unk7F18BA0C(a_fDeltaTime);
+    if (m_iUnk174 == 2) {
+        if (m_iUnk340 == 1)
+            Unk7F084708();
+        if (!(m_fUnk570 <= 0.0f)) {
+            m_fUnk570 -= a_fDeltaTime;
+            if (!(m_fUnk570 > 0.0f))
+                m_iUnk56C = 0;
+        }
+        if (m_iUnk56C == 3 && !m_pAnimD0->Unk7F020E64(g_strAttackCombo1.m_oString) &&
+            !m_pAnimD0->Unk7F020E64(g_strAttackCombo2.m_oString) &&
+            !m_pAnimD0->Unk7F020E64(g_strAttackCombo3.m_oString) &&
+            !m_pAnimD0->Unk7F020E64(g_strAttackCombo1O.m_oString) &&
+            !m_pAnimD0->Unk7F020E64(g_strAttackCombo2O.m_oString) &&
+            !m_pAnimD0->Unk7F020E64(g_strAttackCombo3O.m_oString))
+            m_iUnk56C = 0;
+    }
+    if (m_pRemedy560 != TNULL) {
+        m_pRemedy560->Unk7F18BA0C(a_fDeltaTime);
+        TBOOL bEmpty;
+        if (m_pRemedy560->m_iUnkC0 != 0 && (bEmpty = m_iUnk2E4 + m_iUnk2F4 <= 0) == TTRUE) {
+            Unk7F0AD1FC();
+            m_fUnk574 = -1.0f;
+        } else if (!(m_fUnk574 < 0.0f)) {
+            m_fUnk574 += a_fDeltaTime;
+            if (!(m_fUnk574 < TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk64))
+                Unk7F0AD010();
+        }
+    }
+    if (m_iUnk578 != 0) {
+        if (m_iUnk578 == 1) {
+            if (m_iUnk400 == 1) {
+                if (m_iUnk404 == 0) {
+                    m_iUnk578 = 0;
+                    m_pUnk57C = TNULL;
+                } else if (m_iUnk174 == 2 && m_pUnk57C != TNULL) {
+                    Unk7F084810(0xAB, -1.0f);
+                    m_iUnk578 = 0;
+                }
+            }
+        } else {
+            m_iUnk578 = 0;
+            m_pUnk57C = TNULL;
+        }
+    }
+}
+
+void ATimmy::Unk7F079990()
+{
+    if (m_iUnk31C != 2)
+        APlayerEntity::Unk7F079990();
+}
+
+void ATimmy::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+{
+    // Not decompiled yet: the original is 0x394 bytes.
+}
+
+void ATimmy::Unk7F084690()
+{
+    Unk7F0210AC(m_pAnimD0);
+    m_fUnk384 = 0.0f;
+    m_iUnk31C = 0;
+    m_iUnk56C = 0;
+    m_iUnk380 = 0;
+    APlayerEntity::Unk7F084690();
+}
+
+void ATimmy::Unk7F09FC4C(TINT a_iUnk)
+{
+    if (m_pRemedy560) {
+        Unk7F0AD1FC();
+        m_fUnk574 = -1.0f;
+    }
+    APlayerEntity::Unk7F09FC4C(a_iUnk);
+}
+
+void ATimmy::Unk7F08461C(TINT a_iUnk)
+{
+    Unk7F09BD5C();
+    if (m_pActiveWeapon)
+        m_pActiveWeapon->Unk7F18B490(a_iUnk);
+}
+
+void ATimmy::Unk7F084708()
+{
+    if (m_pActiveWeapon != TNULL)
+        m_pActiveWeapon->Unk70();
+    if (m_pRemedy560->m_iUnkC0 == 1)
+        m_pRemedy560->Unk7F199594();
+    if (m_iUnk524 == 1 && (m_aModel598[m_iUnk594]->m_uiUnk14 & 1)) {
+        TMatrix44 oMatrix;
+        {
+            TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+            oModel->Unk7F05C25C(m_iBone590, oMatrix);
+        }
+        oMatrix.Unk7F293218(-lbl_801984CC);
+        oMatrix.Unk7F2932B8(lbl_801984C8);
+        m_aModel598[m_iUnk594]->Unk7F05BBDC(oMatrix);
+    }
+    APlayerEntity::Unk7F084708();
+}
+
+void ATimmy::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+{
+    // Not decompiled yet: the original is 0x604 bytes.
+}
+
+void ATimmy::Unk7F0AB20C()
+{
+    m_iUnk568 = 2;
+    // The empty case 1 gives the original's compare order (2, then < 2, then 3).
+    switch (m_iUnk174) {
+    case 1:
+        break;
+    case 3:
+        if (Unk7F084624() == 2)
+            m_pAnimD0->PlayAnimation(g_strFreezeCharged.m_oString);
+        else
+            m_pAnimD0->PlayAnimation(g_strFreezeChargedO.m_oString);
+        break;
+    case 2:
+        if (Unk7F084624() == 2)
+            m_pAnimD0->PlayAnimation(g_strSlamCharged.m_oString);
+        else
+            m_pAnimD0->PlayAnimation(g_strSlamChargedO.m_oString);
+        break;
+    }
+}
+
+void ATimmy::Unk7F0A76E8()
+{
+    m_iUnk31C = 2;
+    m_iUnk568 = 1;
+    switch (m_iUnk174) {
+    case 0:
+        m_pWeapon554->Unk7F19C510();
+        break;
+    case 3:
+        if (Unk7F084624() == 2)
+            m_pAnimD0->PlayAnimation(g_strFreezeCharging.m_oString);
+        else
+            m_pAnimD0->PlayAnimation(g_strFreezeChargingO.m_oString);
+        break;
+    case 2:
+        if (Unk7F084624() == 2)
+            m_pAnimD0->PlayAnimation(g_strSlamCharging.m_oString);
+        else
+            m_pAnimD0->PlayAnimation(g_strSlamChargingO.m_oString);
+        break;
+    }
+}
+
+TBOOL ATimmy::Unk7F09C768(TINT a_iUnk)
+{
+    return APlayerEntity::Unk7F09C768(a_iUnk);
+}
+
+void ATimmy::Unk7F0A76E4(TINT a_iUnk)
+{
+    if (m_iUnk568 == 1 && m_iUnk174 == 3 &&
+        !m_pAnimD0->Unk7F020E64(g_strFreezeCharging.m_oString) &&
+        !m_pAnimD0->Unk7F020E64(g_strFreezeChargingO.m_oString))
+        m_iUnk568 = 0;
+    m_iUnk31C = 1;
+    m_pAnimD0->Unk7F020DF4(g_strFreezeCharging.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strFreezeChargingO.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strFreezeChargedO.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strFreezeCharged.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strSlamCharging.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strSlamChargingO.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strSlamChargedO.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strSlamCharged.m_oString);
+    m_iUnk550 = a_iUnk;
+    if (Unk7F080388() && m_iUnk568 != 0 && m_iUnk174 != 0)
+        return;
+    switch (m_iUnk174) {
+    case 0:
+        m_pAnimD0->PlayAnimation(g_strToyZapFire.m_oString);
+        Unk7F084810(0x84, -1.0f);
+        m_iUnk31C = 1;
+        break;
+    case 3:
+        m_pAnimD0->PlayAnimation(g_strFreezeFire.m_oString);
+        Unk7F084810(0x84, -1.0f);
+        m_iUnk31C = 1;
+        break;
+    case 2: {
+        // Near miss (2 instructions): the original shares one PlayAnimation call
+        // between the four combo animations below.
+        TBOOL bStarted = TTRUE;
+        TBOOL bMoving = m_oComponents.m_pMotor->Unk11() > 0.1f;
+        switch (m_iUnk56C) {
+        case 0:
+            if (!bMoving)
+                m_pAnimD0->PlayAnimation(g_strAttackCombo1.m_oString);
+            else
+                m_pAnimD0->PlayAnimation(g_strAttackCombo1O.m_oString);
+            m_iUnk56C = 3;
+            m_pWeapon558->Unk7F18B524(0, 1);
+            break;
+        case 1:
+            if (!bMoving) {
+                m_pAnimD0->PlayAnimation(g_strAttackCombo2.m_oString);
+            } else {
+                m_pAnimD0->Unk7F020DF4(g_strAttackCombo1.m_oString);
+                m_pAnimD0->Unk7F020DF4(g_strAttackCombo1O.m_oString);
+                m_pAnimD0->PlayAnimation(g_strAttackCombo2O.m_oString);
+            }
+            m_iUnk56C = 3;
+            m_pWeapon558->Unk7F18B524(0, 1);
+            break;
+        default:
+            bStarted = TFALSE;
+            break;
+        }
+        if (bStarted == TTRUE) {
+            if (!bMoving)
+                Unk7F084810(0x84, -1.0f);
+            m_iUnk31C = bStarted;
+        }
+        break;
+    }
+    }
+}
+
+void ATimmy::Unk7F084798(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+{
+    if (!Unk7F084688() && !Unk7F08045C()) {
+        Unk7F0A3240();
+        APlayerEntity::Unk7F084798(a_iUnk1, a_iUnk2, a_iUnk3);
+    }
+}
+
+void ATimmy::Unk7F07C86C(TFLOAT a_fDeltaTime)
+{
+    // Not decompiled yet: the original is 0x4A4 bytes.
+}
+
+void ATimmy::Unk7F0A76F8()
+{
+    if (m_iUnk31C == 2) {
+        switch (m_iUnk174) {
+        case 3:
+            if (!m_pAnimD0->Unk7F020E64(g_strFreezeCharged.m_oString) &&
+                !m_pAnimD0->Unk7F020E64(g_strFreezeCharging.m_oString) &&
+                !m_pAnimD0->Unk7F020E64(g_strFreezeChargedO.m_oString) &&
+                !m_pAnimD0->Unk7F020E64(g_strFreezeChargingO.m_oString))
+                m_iUnk31C = 0;
+            break;
+        case 2:
+            if (!m_pAnimD0->Unk7F020E64(g_strSlamCharged.m_oString) &&
+                !m_pAnimD0->Unk7F020E64(g_strSlamCharging.m_oString) &&
+                !m_pAnimD0->Unk7F020E64(g_strSlamChargedO.m_oString) &&
+                !m_pAnimD0->Unk7F020E64(g_strSlamChargingO.m_oString))
+                m_iUnk31C = 0;
+            break;
+        }
+    } else if (m_iUnk31C == 1) {
+        if (!m_pAnimD0->Unk7F020E64(g_strToyZapFire.m_oString) &&
+            !m_pAnimD0->Unk7F020E64(g_strFreezeFire.m_oString) &&
+            !m_pAnimD0->Unk7F020E64(g_strSlamFire.m_oString) &&
+            !m_pAnimD0->Unk7F020E64(g_strSlamFireO.m_oString) &&
+            !m_pAnimD0->Unk7F020E64(g_strAttackCombo1.m_oString) &&
+            !m_pAnimD0->Unk7F020E64(g_strAttackCombo2.m_oString) &&
+            !m_pAnimD0->Unk7F020E64(g_strAttackCombo3.m_oString) &&
+            !m_pAnimD0->Unk7F020E64(g_strAttackCombo1O.m_oString) &&
+            !m_pAnimD0->Unk7F020E64(g_strAttackCombo2O.m_oString) &&
+            !m_pAnimD0->Unk7F020E64(g_strAttackCombo3O.m_oString))
+            m_iUnk31C = 0;
+    }
+}
+
+TINT ATimmy::Unk7F07EB70(TINT a_iState)
+{
+    switch (a_iState) {
+    case 0x85:
+    case 0x86:
+        return 0x29;
+    default:
+        return -1;
+    }
+}
+
+TBOOL ATimmy::Unk7F0803DC(TINT a_iState)
+{
+    // Not decompiled yet: the original is 0x4A0 bytes.
+}
+
+TBOOL ATimmy::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+{
+    m_pRemedy560->Unk7F19A1C8(0);
+    m_pRemedy560->Unk7F199354();
+    if (APlayerEntity::Unk6(a_iUnk1, a_pUnk2, a_iUnk3) == 1) {
+        if (a_iUnk1 != 0) {
+            m_pActiveWeapon->Unk7F18B490(0);
+            m_pActiveWeapon->Unk68(0);
+            m_pAnimD0->Unk7F021188(0);
+            Unk7F086BE0((AAnimatableObject *)m_pWeapon554->Unk6C());
+            m_pAnimD0->Unk7F021188(1);
+            m_pAnimD0->PlayAnimation(g_strIdleSS.m_oString);
+        } else {
+            m_pWeapon554->Unk68(0);
+            m_pActiveWeapon->Unk68(1);
+            m_pAnimD0->Unk7F021188(0);
+            Unk7F086BE0((AAnimatableObject *)m_pActiveWeapon->Unk6C());
+            m_pAnimD0->Unk7F021188(1);
+            m_pActiveWeapon->Unk7F18B490(1);
+        }
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+TFLOAT ATimmy::Unk158()
+{
+    return TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk174;
+}
+
+void ATimmy::Unk7F07A364()
+{
+    ANTCharEntity::Unk7F07A364();
+    m_pWeapon554->Unk7F19BAB0(m_fUnk240);
+    {
+        TRef<AModelInstance> oModel(((AAnimatableObject *)m_pWeapon558->Unk6C())->GetModelRef());
+        oModel->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
+    }
+    m_pWeapon55C->Unk7F19285C(m_fUnk240);
+    {
+        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        oModel->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
+    }
+}
+
+void ATimmy::Unk7F0A7654()
+{
+}
+
+void ATimmy::Unk7F0A3240()
+{
+    m_fUnk384 = 0.0f;
+    m_iUnk380 = 0;
+    m_iUnk31C = 0;
+    m_iUnk568 = 0;
+    m_iUnk56C = 0;
+    m_pAnimD0->Unk7F020DF4(g_strFreezeCharging.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strFreezeChargingO.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strFreezeChargedO.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strFreezeCharged.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strSlamCharging.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strSlamChargingO.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strSlamChargedO.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strSlamCharged.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strSlamFire.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strSlamFireO.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strAttackCombo1.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strAttackCombo2.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strAttackCombo3.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strAttackCombo1O.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strAttackCombo2O.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strAttackCombo3O.m_oString);
+    m_pRemedy560->Unk7F19A1C8(0);
+    m_pRemedy560->Unk7F199354();
+    m_fUnk574 = -1.0f;
+    m_oComponents.m_pMotor->Unk37(0);
+    m_oComponents.m_pMotor->Unk43(1);
+    m_pAnimD0->Unk7F020DF4(g_strRemedyStart.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strRemedyLoop.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strRemedyEnd.m_oString);
+    Unk7F0AD1FC();
+    if (m_pActiveWeapon != TNULL)
+        m_pActiveWeapon->Unk7F18BA1C();
+    APlayerEntity::Unk7F0A3240();
+}
+
+TBOOL ATimmy::Unk7F0A3BDC()
+{
+    TBOOL bAttack = TFALSE;
+    TINT iUnk340 = m_iUnk340;
+    if (Unk7F084624() == 0x85 || Unk7F084624() == 0x86)
+        bAttack = TTRUE;
+    TBOOL bUnk = Unk7F07EA70();
+    TINT iState = m_pRemedy560->m_iUnkC0;
+    TBOOL bResult = TFALSE;
+    if (APlayerEntity::Unk7F0A3BDC() && iUnk340 == 0 && !bAttack && !bUnk)
+        bResult = iState == 0;
+    return bResult;
+}
+
+TINT ATimmy::Unk7F0A56A8()
+{
+    TINT iResult = 0;
+    if (m_pRemedy560->m_iUnkC0 == 0) {
+        TINT i = APlayerEntity::Unk7F0A56A8();
+        iResult = (0 - (i ^ 1)) + (i ^ 1) + ((i ^ 1) == 0);
+    }
+    return iResult;
+}
+
+TFLOAT ATimmy::Unk7F082CE0()
+{
+    return 0.5f;
+}
+
+void ATimmy::Unk7F0AD010()
+{
+    if (m_iUnk174 == 2) {
+        TINT iBone;
+        {
+            TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+            iBone = oModel->Unk7F05C1C0("ch_main_locator");
+        }
+        m_pRemedy560->Unk7F199490(iBone);
+    } else {
+        m_pRemedy560->Unk7F199498();
+    }
+    if (Unk7F0AD334() == 1) {
+        Unk7F0A76EC(0);
+        m_pRemedy560->Unk7F19A038(1);
+        m_pAnimD0->PlayAnimation(g_strRemedyStart.m_oString);
+        Unk7F084810(0x8B, -1.0f);
+        m_oComponents.m_pMotor->Unk37(1);
+        m_oComponents.m_pMotor->Unk43(0);
+        m_iUnk5A0 = m_iUnk174;
+        Unk7F0803DC(1);
+    }
+}
+
+void ATimmy::Unk7F0AD1FC()
+{
+    if (m_pRemedy560->m_iUnkC0 == 1) {
+        m_pRemedy560->Unk7F199328();
+        m_pRemedy560->Unk7F19A038(0);
+        Unk7F0803DC(m_iUnk5A0);
+        if (m_pAnimD0->Unk7F020E64(g_strRemedyLoop.m_oString) == 1) {
+            m_pAnimD0->Unk7F020DF4(g_strRemedyLoop.m_oString);
+            m_pAnimD0->PlayAnimation(g_strRemedyEnd.m_oString);
+        } else {
+            Unk7F0A76EC(1);
+            m_pAnimD0->Unk7F020DF4(g_strRemedyStart.m_oString);
+            Unk7F084810(2, -1.0f);
+        m_oComponents.m_pMotor->Unk37(0);
+        m_oComponents.m_pMotor->Unk43(1);
+        }
+        m_fUnk574 = 0.0f;
+    }
+}
+
+TBOOL ATimmy::Unk7F0AD334()
+{
+    if ((Unk7F084624() == 2 || Unk7F074A60(Unk7F084624())) && m_iUnk340 == 0) {
+        TBOOL bEmpty = m_iUnk2E4 + m_iUnk2F4 <= 0;
+        if (!bEmpty && m_iUnk578 == 0 && m_iUnk430 == 0 && m_iUnk40C == 0 &&
+            TUnk80195C40::ms_pSingleton->Unk7F19620C(TUnk80195C40::Unk7F196500(0xD), 0xD) != 0)
+            return TTRUE;
+    }
+    return TFALSE;
+}
+
+TINT ATimmy::Unk7F09BDF0(void *a_pUnk)
+{
+    ANTWorldEntity *pValve = (ANTWorldEntity *)a_pUnk;
+    if (pValve != TNULL && pValve->IsA(&APropValve::ms_oClass) && m_iUnk174 == 2) {
+        TVector4 vDir = pValve->Unk7F084050();
+        vDir.Normalise();
+        m_vUnk580 = pValve->m_vTranslation;
+        m_vUnk580.y = m_vTranslation.y;
+        TVector4 vOffset = vDir * 0.926f;
+        m_vUnk580.Add(vOffset);
+        vDir.Multiply(-1.0f);
+        Unk7F0A4400(&m_vUnk580, &vDir);
+        m_iUnk578 = 1;
+        m_pUnk57C = a_pUnk;
+        return 1;
+    }
+    return APlayerEntity::Unk7F09BDF0(a_pUnk);
+}
+
+AWeapon *ATimmy::Unk7F0A7714()
+{
+    return m_pActiveWeapon;
+}
+
+TINT ATimmy::Unk7F0A7708()
+{
+    TINT bCan = 1;
+    if (m_iUnk2E4 + m_iUnk2F4 > 0)
+        bCan = 0;
+    if (bCan == 1) {
+        ((APlayerEntity *)this)->Unk7F0A41E4();
+        return 0;
+    }
+    return Unk7F0AD334();
+}
+
+void ATimmy::Unk7F0A7710(TINT a_iUnk)
+{
+    if (a_iUnk != 0) {
+        Unk7F0AD1FC();
+        m_fUnk574 = -1.0f;
+    } else {
+        m_fUnk574 = 0.0f;
+    }
+}
+
+const TCHAR *ATimmy::Unk195()
+{
+    return "Timmy";
+}
+
+TINT ATimmy::Unk7F0A771C()
+{
+    switch (m_iUnk174) {
+    case 0: return 2;
+    case 2: return 2;
+    case 3: return 2;
+    default: return 0;
+    }
+}
+void ATimmy::Unk7F0A7704()
+{
+    ASoundManager::ms_pSingleton->Unk7F03CE84(0xAC, m_vTranslation.AsVector3(), -1.0f);
+}
+
+void ATimmy::Unk7F0A76EC(TBOOL a_bUnk)
+{
+    if (m_pActiveWeapon)
+        m_pActiveWeapon->Unk7F18B490(a_bUnk);
+}
+
+void ATimmy::Unk7F07C2F0(TINT a_iUnk)
+{
+    if (m_iUnk174 != 2 || a_iUnk != 0x84) {
+        if (a_iUnk == 0xAB) {
+            if (!m_pAnimD0->Unk7F020E64(g_strOpenValve.m_oString)) {
+                m_pAnimD0->PlayAnimation(g_strOpenValve.m_oString);
+                Unk7F08462C(m_pAnimD0->Unk7F020F98(g_strOpenValve.m_oString));
+            }
+        } else if (m_oComponents.m_pUnk14->m_iUnk10 != 0) {
+            switch (a_iUnk) {
+            case 2:
+                if (!m_pAnimD0->Unk7F020E64(g_strIdleSS.m_oString)) { m_pAnimD0->PlayAnimation(g_strIdleSS.m_oString); return; }
+                break;
+            case 0:
+                if (!m_pAnimD0->Unk7F020E64(g_strWalkSS.m_oString)) { m_pAnimD0->PlayAnimation(g_strWalkSS.m_oString); return; }
+                break;
+            case 1:
+                if (!m_pAnimD0->Unk7F020E64(g_strRunSS.m_oString)) { m_pAnimD0->PlayAnimation(g_strRunSS.m_oString); return; }
+                break;
+            default:
+                APlayerEntity::Unk7F07C2F0(a_iUnk);
+                return;
+            }
+        } else {
+            APlayerEntity::Unk7F07C2F0(a_iUnk);
+        }
+    }
+}
+
+void ATimmy::Unk7F09C968(TINT a_iUnk)
+{
+    if ((m_iUnk56C == 1 || m_iUnk56C == 2) && a_iUnk == 1 && Unk7F074A30(Unk7F084624()) == 0) {
+        m_iUnk380 = 0;
+        if (m_iUnk3B8 == 1)
+            Unk7F0A3240();
+        if (Unk7F0A0C94(Unk7F0A7714()->Unk7F18B524(0, 0)) == 1)
+            Unk7F0A76E4(0);
+    } else {
+        APlayerEntity::Unk7F09C968(a_iUnk);
+    }
+}
+
+void ATimmy::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
+{
+    if (Unk7F0A6934(a_iState) == 0) {
+        if (a_iState == 0x92)
+            Unk7F0A76EC(0);
+        else if (Unk7F084624() == 0x92)
+            Unk7F0A76EC(1);
+        else if (Unk7F084624() == 0x85 && m_pActiveWeapon == m_pWeapon558)
+            static_cast<TUnk7F18D708 *>(m_pActiveWeapon)->Unk7F18E018(2);
+        APlayerEntity::Unk7F084810(a_iState, a_fTime);
+    }
+}
+
+TINT ATimmy::Unk7F0ACE90()
+{
+    TFLOAT fValue = m_oComponents.m_pMotor->Unk11();
+    TFLOAT fLimit = m_fUnk15C * m_fUnk160 + m_fUnk15C;
+    return fValue >= fLimit;
+}
+
+TINT ATimmy::Unk7F0A7724(TINT a_iUnk)
+{
+    if (m_iUnk174 == 2) {
+        m_pAnimD0->PlayAnimation(g_strAmusing01.m_oString);
+        m_iUnk594 = a_iUnk;
+        return 1;
+    }
+    switch (a_iUnk) {
+    case 0:
+        m_pAnimD0->PlayAnimation(g_strAmusing01.m_oString);
+        return 1;
+    case 1:
+        m_pAnimD0->PlayAnimation(g_strAmusing02.m_oString);
+        return 1;
+    }
+    return 0;
+}// Pooled strings, in the original's order.
+TPString8Static g_strEndToyZap("EndToyZap");
+TPString8Static g_strToyZapFire("toyzap_FIRE");
+TPString8Static g_strSlamCharging("slam_CHARGING");
+TPString8Static g_strSlamCharged("slam_CHARGED");
+TPString8Static g_strSlamChargedO("slam_CHARGED_o");
+TPString8Static g_strSlamChargingO("slam_CHARGING_o");
+TPString8Static g_strSlamFire("slam_FIRE");
+TPString8Static g_strSlamFireO("slam_FIRE_o");
+TPString8Static g_strEndFire("EndFire");
+TPString8Static g_strAttackCombo1("attack_combo1");
+TPString8Static g_strAttackCombo2("attack_combo2");
+TPString8Static g_strAttackCombo3("attack_combo3");
+TPString8Static g_strAttackCombo1O("attack_combo1_o");
+TPString8Static g_strAttackCombo2O("attack_combo2_o");
+TPString8Static g_strAttackCombo3O("attack_combo3_o");
+TPString8Static g_strCanCombo2("CanCombo2");
+TPString8Static g_strCanCombo3("CanCombo3");
+TPString8Static g_strComboEnd("ComboEnd");
+TPString8Static g_strSlamFireAnim("SlamFire");
+TPString8Static g_strFreezeCharging("freezeray_CHARGING");
+TPString8Static g_strFreezeCharged("freezeray_CHARGED");
+TPString8Static g_strFreezeChargedO("freezeray_CHARGEDo");
+TPString8Static g_strFreezeChargingO("freezeray_CHARGINGo");
+TPString8Static g_strFreezeFire("freezeray_FIRE");
+TPString8Static g_strEndFreezeRay("EndFreezeRay");
+TPString8Static g_strRemedyStart("remedy_start");
+TPString8Static g_strRemedyLoop("remedy_loop");
+TPString8Static g_strRemedyEnd("remedy_end");
+TPString8Static g_strOpenRemedyBox("openRemedyBox");
+TPString8Static g_strShowRemedyBox("showRemedyBox");
+TPString8Static g_strAmusing01("amusing_01");
+TPString8Static g_strAmusing02("amusing_02");
+TPString8Static g_strShowProp("show_prop");
+TPString8Static g_strHideProp("hide_prop");
+TPString8Static g_strOpenValve("open_valve");
+TPString8Static g_strTouchValve("TouchValve");
+TPString8Static g_strLeverPull("lever_pull");
+TPString8Static g_strStartCleftTrail("startCleftTrail");
+TPString8Static g_strEndCleftTrail("endCleftTrail");
+TPString8Static g_strRestart("restart");
+TPString8Static g_strIdleSS("idleSS");
+TPString8Static g_strWalkSS("walkSS");
+TPString8Static g_strRunSS("runSS");

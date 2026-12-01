@@ -395,7 +395,7 @@ void ADoomsdayTrooper::Unk7F084690()
         lbl_80196F14, TString8("doomsday_blockstart"), TString8("doomsday_blockend"),
         1, TVector4(m_fUnk444, 0.0f, 0.0f, 0.0f), 0, 0.75f);
     Unk7F0D10E0(0);
-    AEnemy::Unk7F08462C();
+    AEnemy::Unk7F084690();
     AEnemy::Unk7F084708();
 }
 

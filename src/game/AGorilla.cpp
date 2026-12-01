@@ -122,8 +122,7 @@ void AGorilla::Unk7F07C86C(TFLOAT a_fDeltaTime)
     case 3: {
         if (m_pAnimD0->Unk7F020E64(s_strAGorillaRecoil.m_oString) == TFALSE) {
             m_pAnimD0->PlayAnimation(s_strAGorillaRecoil.m_oString);
-            m_pAnimD0->Unk7F020F98(s_strAGorillaRecoil.m_oString);
-            Unk7F08462C();
+            Unk7F08462C(m_pAnimD0->Unk7F020F98(s_strAGorillaRecoil.m_oString));
         } else if (!(m_pAnimD0->Unk7F020F20(s_strAGorillaRecoil.m_oString) + a_fDeltaTime <
                      m_pAnimD0->Unk7F020F98(s_strAGorillaRecoil.m_oString))) {
             Unk7F084810(2, -1.0f);

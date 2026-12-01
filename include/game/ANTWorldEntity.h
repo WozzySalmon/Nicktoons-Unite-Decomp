@@ -37,7 +37,7 @@ public:
     // The original passes a mode and a properties pointer to slot 5, and
     // three words to slot 6 (fn_7F082CF4, fn_7F082F30 read them).
     virtual void Unk5(TINT a_iUnk, void *a_pUnk) = 0;
-    virtual void Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) = 0;
+    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) = 0;
     // Slot 7 takes a mode in r4, a script instance in r5 and a float in f1
     // (fn_7F083184 tests r4, keeps r5 and f1; ASSeq's update calls it).
     virtual void Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk) = 0;
@@ -92,7 +92,7 @@ public:
 
     virtual void Unk4() __asm__("fn_7F0846D4"); // slot 4
     virtual void Unk5(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F082CF4"); // slot 5
-    virtual void Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) __asm__("fn_7F082F30"); // slot 6
+    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) __asm__("fn_7F082F30"); // slot 6: ANTCharEntity's returns 1 or 0; ATimmy tests it
     virtual void Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk) __asm__("fn_7F083184"); // slot 7
     virtual void Unk8() __asm__("fn_7F083348"); // slot 8
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F082B5C"); // slot 11: the overrides read f1
@@ -116,7 +116,7 @@ public:
     virtual void Unk7F084620(TFLOAT a_fUnk) __asm__("fn_7F084620"); // slot 23: ANTWorldEntityStaticMesh's override stores f1
     virtual TINT Unk7F084624() __asm__("fn_7F084624"); // slot 24: AFleabotBossSchedule compares it with 0x63
     virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F084810"); // slot 25
-    virtual void Unk7F08462C() __asm__("fn_7F08462C"); // slot 26
+    virtual void Unk7F08462C(TFLOAT a_fUnk) __asm__("fn_7F08462C"); // slot 26: stores f1 at 0x90
     virtual TFLOAT Unk7F084634() __asm__("fn_7F084634"); // slot 27
     // fn_7F084724 and ABoxGhost read the vector this returns (+0x70).
     virtual TVector4 *Unk7F084640() __asm__("fn_7F084640"); // slot 28
@@ -181,7 +181,7 @@ public:
     // APropSnapTo's override writes the returned vector through r3 (the
     // hidden return pointer), with no explicit arguments.
     virtual TVector4 Unk7F083A18() __asm__("fn_7F083A18"); // slot 70
-    virtual void Unk7F083B04() __asm__("fn_7F083B04"); // slot 71
+    virtual void Unk7F083B04(void *a_pUnk) __asm__("fn_7F083B04"); // slot 71
 
     // Collision proximity test (fn_7F1B713C) on this entity's position.
     TBOOL Unk7F1B713C(const TVector4 *a_pPosition) __asm__("fn_7F1B713C");

@@ -14,7 +14,7 @@ public:
     virtual ~AActor();
 
     // Slots 6 and 11 of the main vtable (lbl_8008E6D0).
-    virtual void Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3);
+    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3);
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime);
 
     // Connects this actor to the animatable object's model and its animation

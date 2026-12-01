@@ -406,7 +406,7 @@ inline void AJackFenton::Unk7F084690() {}
 inline TINT AJackFenton::Unk7F0C0840() { return static_cast<ANTCharEntity *>(this)->m_iUnk2B4 ^ 1; }
 inline void AJackFenton::Unk7F0BEBC0() {}
 inline TBOOL AJackFenton::Unk7F080388() { return static_cast<ANTCharEntity *>(this)->m_iUnk2B4; }
-inline TINT AJackFenton::Unk7F0803D4(TINT a_iUnk)
+inline TINT AJackFenton::Unk7F0803D4()
 {
     AEnemy *pEnemy = this;
     TINT iResult = 0;

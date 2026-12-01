@@ -230,10 +230,11 @@ TVector4 AFleabotBoss::Unk7F0FF8CC()
     case 2:
     case 6:
     case 5: {
-        ANTWorldEntity &oSteer = (ANTWorldEntity &)*((TUnk7F074AC0 *)&this->m_oComponents.m_pSteer)->m_pBehaviour;
-        if (oSteer.Unk7F083358() != 0) {
+        // The AI behaviour (0xB0): its slot 21 and slot 26, which fills v.
+        AAIBehaviour *pBehaviour = this->m_oComponents.m_pUnk14;
+        if (pBehaviour->Unk7F1B9338() != 0) {
             TVector4 v;
-            oSteer.Unk7F08462C();
+            pBehaviour->Unk7F1B7F84(&v);
             v = v - oBoss.m_vTranslation;
             v.NormaliseXZ();
             return v;
@@ -284,10 +285,10 @@ void AFleabotBoss::Unk7F082B5C(TFLOAT a_fDeltaTime)
         if (!(m_fUnk438 <= 2.2f))
             Unk7F101F50();
 
-        ANTWorldEntity &oSteer = (ANTWorldEntity &)*((TUnk7F074AC0 *)&m_oComponents.m_pSteer)->m_pBehaviour;
-        if (oSteer.Unk7F083358() != 0) {
+        AAIBehaviour *pBehaviour = m_oComponents.m_pUnk14;
+        if (pBehaviour->Unk7F1B9338() != 0) {
             TVector4 vTarget;
-            oSteer.Unk7F08462C();
+            pBehaviour->Unk7F1B7F84(&vTarget);
             vTarget = vTarget - ((ANTWorldEntity *)this)->m_vTranslation;
             vTarget.NormaliseXZ();
             TVector4 vFacing = Unk7F084050();

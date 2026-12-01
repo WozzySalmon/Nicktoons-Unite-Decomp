@@ -311,7 +311,7 @@ void ASandy::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     }
 }
 
-void ASandy::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL ASandy::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     if (a_iUnk1 == TNULL) {
         const TCHAR *szName = a_pUnk2->GetName();
@@ -333,7 +333,7 @@ void ASandy::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             }
         }
     }
-    ANTCharEntity::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
+    return ANTCharEntity::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
 }
 
 void ASandy::Unk7F0A9800()

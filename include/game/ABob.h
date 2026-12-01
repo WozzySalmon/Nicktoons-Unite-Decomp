@@ -17,7 +17,7 @@ public:
 
     // Overrides of shared slots, in vtable order. The parent function is
     // named in the comment; the types are the parent's declarations.
-    virtual void Unk6(TINT, ASSeq *, TINT); // slot 6
+    virtual TBOOL Unk6(TINT, ASSeq *, TINT); // slot 6
     virtual void Unk7F082B5C(TFLOAT); // slot 11
     virtual TINT Unk7F084614(); // slot 17
     virtual void Unk7F08461C(TINT); // slot 18

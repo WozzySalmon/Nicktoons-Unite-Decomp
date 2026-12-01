@@ -90,7 +90,7 @@ static TPString8Static s_strKaratebothtrailstart = "karateBothTrailStart";
 static TPString8Static s_strKaraterighttrailstart = "karateRightTrailStart";
 static TPString8Static s_strDoodlebobfire = "DoodleBobFire";
 
-void ABob::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL ABob::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     // Not decompiled yet: the original is 0x174 bytes.
 }

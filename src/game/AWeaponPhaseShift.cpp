@@ -75,7 +75,7 @@ void AWeaponPhaseShift::Unk7F18BA0C(TFLOAT a_fDeltaTime)
             }
             if (pEntity->m_iUnk2E4 + pEntity->m_iUnk2F4 <= 0) {
                 m_fUnk18 = 0.0f;
-                pEntity->Unk7F0803D4(0);
+                pEntity->Unk7F0803D4();
                 pManager->Unk7F19526C(pEntity->m_pUnk318);
                 pEntity->Unk7F0A55FC();
                 TUnk80195958::ms_pSingleton->Unk7F06E690(5);

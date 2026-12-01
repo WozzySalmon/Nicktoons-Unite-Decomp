@@ -17,7 +17,7 @@ public:
     ASandy(const TCHAR *a_szName);
     virtual ~ASandy();
 
-    virtual void Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
+    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime = -1.0f); // slot 25
     virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34

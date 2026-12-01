@@ -124,9 +124,9 @@ void APatrick::Unk149()
 }
 
 // Inline: the original emits these after the static initialiser.
-inline void APatrick::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+inline TBOOL APatrick::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
-    ANTCharEntity::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
+    return ANTCharEntity::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
 }
 
 inline TBOOL APatrick::Unk7F0A946C()

@@ -87,7 +87,8 @@ public:
     TFLOAT m_fUnk13C;      // 0x13C
     TUINT8 m_aUnk140[0x154 - 0x140]; // 0x140..0x153
     TFLOAT m_fUnk154;      // 0x154: the ghost fist's speed when flag 4 is set
-    TUINT8 m_aUnk158[0x178 - 0x158]; // 0x158..0x177
+    TUINT8 m_aUnk158[0x174 - 0x158]; // 0x158..0x173
+    TFLOAT m_fUnk174;      // 0x174: ATimmy's slot 158 reads it
     TFLOAT m_fUnk178;      // 0x178: Danny's slot 158
     TFLOAT m_fUnk17C;      // 0x17C: ABob's slot 158 reads it through the singleton
     TFLOAT m_fUnk180;      // 0x180: phase-soldier charge timing (read by APhaseSoldierSummon)
@@ -127,7 +128,8 @@ public:
     TFLOAT m_fUnk58;       // 0x58: the bomb's search radius
     TFLOAT m_fUnk5C;       // 0x5C: its radius when thrown
     TFLOAT m_fUnk60;       // 0x60: the plankton search radius
-    TUINT8 m_aUnk64[0x8];  // 0x64..0x6B
+    TFLOAT m_fUnk64;       // 0x64: ATimmy's remedy-box delay
+    TUINT8 m_aUnk68[0x4];  // 0x68..0x6B
     TINT m_iUnk6C;         // 0x6C: AWeaponRemedy reads these three
     TINT m_iUnk70;         // 0x70
     TINT m_iUnk74;         // 0x74

@@ -617,7 +617,7 @@ void ADanny::Unk7F0A7710(TINT a_iUnk)
     Unk7F084810(0x13, -1.0f);
 }
 
-void ADanny::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+TBOOL ADanny::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     // Not decompiled yet: the original is 0x59C bytes.
 }
@@ -629,7 +629,7 @@ TFLOAT ADanny::Unk7F07FA60()
 
 TFLOAT ADanny::Unk7F082CE0() { return 1.0f; }
 
-TINT ADanny::Unk7F0803D4(TINT a_iUnk)
+TINT ADanny::Unk7F0803D4()
 {
     TINT iRet = 0;
     if (m_iUnk31C != 0 || Unk7F084624() == 0x84 || Unk7F084624() == 0x8A)

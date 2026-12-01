@@ -11845,3 +11845,45 @@ Findings worth keeping:
     returns a float (ANTCharEntity, AZombieBase); APlayerEntity's 0x444 is
     the current AWeapon and 0x454 an int. AShieldPopper passes its first
     argument to slot 157 (r4 is unchanged at the call).
+- `game/ATimmy.cpp` (was `game/Unk7F0A9A08.cpp`) has its real source but stays
+  NonMatching: 26/53 functions verify, including the class registration, the
+  static initialiser (43 pooled animation names) and the small slot overrides.
+  Timmy is an `APlayerEntity`: four weapons (star flinger, chin trail, freeze
+  ray, remedy box), a shield, two counted effect models and a large animation
+  state machine. Its main vtable is `lbl_80059B18`, its TObject vtable
+  `lbl_8005A158`.
+  - Several shared slot declarations had to be widened to the arguments the
+    original functions actually use: slots 68, 71, 93, 95, 133, 145, 149, 155,
+    158, 160, 162, 164, 167-168, 187-189, 192-197; the new parameters have
+    defaults so existing callers still compile.
+  - The constructor/destructor emit inlined `TString8`/`TRef` temporaries;
+    they need scoped locals to get the original's instruction count (still
+    unmatched here).
+  - GCC reorders stores of several zero-valued fields; for slot 46 the
+    matching statement order is `m_fUnk384, m_iUnk31C, m_iUnk56C, m_iUnk380`.
+  - The object at `ATimmy+0x3B0` is `TUnk7F1E6BEC`, but the destructor the
+    unit calls is the embedded object at +0xB0 (vtable `lbl_8009BFD8`),
+    declared as `TUnk8009BFD8` in its header.
+  - ProDG 2.95 turns a two-sided range test into `addi/cmplwi` instead of the
+    original's two `cmpwi`s (slot 93); that function stays two instructions
+    off.
+  - The two models at +0x598 are `TRef<AModelInstance>`; the destructor
+    hands them back to the model manager before releasing them. The old
+    hand-written `IncRefCount`/`DecRefCount` and byte-offset casts are gone.
+  - Slot 140 (`Unk7F07BB8C`) takes `(AAnimationBreakpoint *, void *)`, and the
+    event entry is read as `AAnimationBreakpointFrame`; its old zero-argument
+    declaration added a spurious vtable slot.
+  - The component block at +0x9C is reached at each call site as
+    `((TUnk7F074AC0 *)&m_pMotor)`, not through an inline member of the shared
+    `ANTWorldEntity` (with -fno-weak that would add a function to its unit).
+    `TUnk7F074AC0::m_pUnk14` stays `TObject *`, as main passes it to
+    `Unk7F074B94` by reference; the flag at +0x10 is read with a call-site
+    `static_cast<AActorComponent *>`. The TObject subobject is reached with
+    `static_cast<TObject *>(this)`.
+  - Review fixes: the external fn_7F0A.../fn_7F07B1D0/fn_7F07F624 helpers are
+    declared as members of `APlayerEntity`/`ANTCharEntity` and called on the
+    object; fake-arg casts were removed; `Unk7F199328`/`Unk7F199594` are called
+    on `m_pRemedy560`; `Unk7F0AD010`/`Unk7F0AD1FC` use the motor vtable calls
+    the asm shows (`Unk7F0BAC20`/`Unk7F0BAC10`) instead of direct stores;
+    `Unk7F074A30`/`Unk7F074A60` keep their natural ProDG mangling to match the
+    existing symbols. The end-of-remedy `m_fUnk574` is `0.0f` per `lbl_80059AF4`.

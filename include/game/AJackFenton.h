@@ -30,7 +30,7 @@ public:
     virtual TINT Unk7F084664(); // slot 40
     virtual void Unk7F084690(); // slot 46
     virtual TBOOL Unk7F080388(); // slot 81
-    virtual TINT Unk7F0803D4(TINT a_iUnk = 0); // slot 94
+    virtual TINT Unk7F0803D4(); // slot 94
     virtual void Unk7F07E24C(); // slot 99
     virtual TBOOL Unk7F080464(); // slot 104
     virtual TBOOL Unk7F08046C(); // slot 105
