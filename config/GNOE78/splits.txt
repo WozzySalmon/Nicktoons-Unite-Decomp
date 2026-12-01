@@ -3911,10 +3911,11 @@ toshi/TVertexPoolResource.cpp:
 game/Unk7F2B6120.cpp:
 	.vmtext     start:0x7F2B6120 end:0x7F2B66C0
 
-game/Unk7F2B66C0.cpp:
+game/LexerT.cpp:
 	.vmtext     start:0x7F2B66C0 end:0x7F2B9E7C
 	.ctors      start:0x7F3151FC end:0x7F315200
 	.dtors      start:0x7F315A84 end:0x7F315A88
+	.rodata     start:0x800B1978 end:0x800B1CF0
 
 toshi/TRenderGCInterface.cpp:
 	.vmtext     start:0x7F2B9E7C end:0x7F2BA68C

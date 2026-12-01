@@ -33,6 +33,8 @@ public:
         TArray *m_poArray;  // 0x4
     };
 
+    TArray() : m_iGrowSize(0), m_iNumElements(0), m_iNumAllocElements(0), m_pData(TNULL) {}
+
     TArray(TINT a_iGrowSize, TINT a_iSize)
     {
         m_iNumElements = 0;

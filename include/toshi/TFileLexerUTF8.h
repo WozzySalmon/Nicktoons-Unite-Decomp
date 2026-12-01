@@ -3,6 +3,10 @@
 
 #include "toshi/Defines.h"
 #include "toshi/TPString8.h"
+#include "toshi/TObject.h"
+#include "toshi/TFile.h"
+#include "toshi/TArray.h"
+#include "toshi/TEvent.h"
 
 // The token types of Toshi's text lexers, with the values and names from
 // OpenBarnyard (File/TFileLexer.h). This game's token type 0x12 is IDENT and
@@ -38,49 +42,228 @@ public:
     };
 };
 
-// The lexer of the .gui files (OpenBarnyard's File/TFileLexerUTF8.h). Only
-// the parts the property blocks use are declared. The functions keep their
-// addresses: the lexer itself isn't decompiled yet.
-class TFileLexerUTF8 {
+// The lexer of the .gui files (OpenBarnyard's TFileLexerUTF8, registered as
+// "LexerT" in this game). Full declaration, used by this unit and by the
+// property blocks.
+class TFileLexerUTF8 : public TObject
+{
 public:
+    TDECLARE_CLASS();
+
+    typedef TFileLexer::TOKEN TokenType;
+
     class Token {
     public:
         Token() : m_eType(TFileLexer::TOKEN_EOF), m_iLine(0) {}
-        // OpenBarnyard's Token destructor: identifiers, strings, comments
-        // and #include names hold a pooled string. Written out here because
-        // ProDG emits a call for a helper function even at -O2.
+        Token(TokenType a_eType, TINT a_iLine) : m_eType(a_eType), m_iLine(a_iLine) {}
+        Token(TokenType a_eType, TINT a_iLine, const TPString8 &a_rcString)
+            : m_eType(a_eType), m_iLine(a_iLine)
+        {
+            m_uValue.pString = TNULL;
+            *(TPString8 *)&m_uValue.pString = a_rcString;
+        }
+        Token(TINT a_iLine, TINT a_iValue) : m_eType(TFileLexer::TOKEN_INTEGER), m_iLine(a_iLine)
+        {
+            m_uValue.iValue = a_iValue;
+        }
+        Token(TINT a_iLine, TUINT32 a_uiValue) : m_eType(TFileLexer::TOKEN_UINTEGER), m_iLine(a_iLine)
+        {
+            m_uValue.uiValue = a_uiValue;
+        }
+        Token(TINT a_iLine, TFLOAT a_fValue) : m_eType(TFileLexer::TOKEN_FLOAT), m_iLine(a_iLine)
+        {
+            m_uValue.fValue = a_fValue;
+        }
+        Token(const Token &a_rOther) : m_eType(TFileLexer::TOKEN_EOF) { assign(a_rOther); }
         ~Token()
         {
             if (m_eType == TFileLexer::TOKEN_IDENT || m_eType == TFileLexer::TOKEN_STRING ||
-                m_eType == TFileLexer::TOKEN_COMMENT || m_eType == TFileLexer::TOKEN_INCLUDE)
-                ((TPString8 *)&m_uValue)->~TPString8();
+                m_eType == TFileLexer::TOKEN_COMMENT || m_eType == TFileLexer::TOKEN_INCLUDE) {
+                ((TPString8 *)&m_uValue.pString)->~TPString8();
+            }
+        }
+        Token &operator=(const Token &a_rOther)
+        {
+            assign(a_rOther);
+            return *this;
         }
 
-        TFileLexer::TOKEN GetType() const { return m_eType; }
+        void assign(const Token &a_rOther);
+        TString8 tostring() const TSTRIPPED;
 
-        TFileLexer::TOKEN m_eType; // 0x0
-        TINT m_iLine;              // 0x4
+        TokenType GetType() const TSTRIPPED;
+        TINT GetLine() const TSTRIPPED;
+        TFLOAT GetFloat() const { return m_uValue.fValue; }
+        TINT GetInteger() const { return m_uValue.iValue; }
+        TUINT32 GetUInteger() const { return m_uValue.uiValue; }
+        const TPString8 &GetString() const { return *(const TPString8 *)&m_uValue.pString; }
+        TPString8 &GetString() TSTRIPPED;
+
+        static TBOOL IsStringType(TokenType a_eType) TSTRIPPED;
+
+
+    public:
+        TokenType m_eType; // 0x0
+        TINT m_iLine;      // 0x4
         union {
-            TINT m_iValue;
-            TFLOAT m_fValue;
-            TPooledString8 *m_pString;
+            TINT iValue;
+            TUINT32 uiValue;
+            TFLOAT fValue;
+            TPooledString8 *pString; // holds a TPString8
         } m_uValue; // 0x8
     };
 
-    // The lookahead function fills in a token through its first argument.
-    // Declaring it as a static member with that argument gives the same call
-    // as the game's, with no hidden result object, and lets a named Token be
-    // constructed (and destroyed) by the caller.
-    struct TokenTypeResult {
-        TFileLexer::TOKEN m_eType;
-        TUINT8 m_aPadding[8];
-    };
-    static void Unk7F2B6FAC(void *a_pResult, TFileLexerUTF8 *a_pLexer, TINT a_iDistance)
-        __asm__("fn_7F2B6FAC");
+    struct ParseError {
+        TINT m_iLine;        // 0x0
+        const TCHAR *m_szError; // 0x4
 
-    TBOOL Expect(TFileLexer::TOKEN a_eType) __asm__("fn_7F2B6DEC");
-    Token GetNextToken() __asm__("fn_7F2B70E0");
-    Token PeekNextToken(TINT a_iDistance) __asm__("fn_7F2B6FAC");
+        ParseError &operator=(const ParseError &a_rOther) TSTRIPPED;
+    };
+
+    // The older, top-index-first stack in OpenBarnyard (its methods are
+    // out of line in this game: fn_7F2B9CD0 and the ones after it).
+    struct PreprocessorStack {
+        static const TINT MAX_STATES = 32;
+
+        void Clear();
+        TINT *Top();
+        TINT Size() const;
+        TINT *At(TINT a_iIndex);
+        void Push(const TINT &a_rcState);
+        TBOOL IsEmpty() const;
+        TINT *Pop();
+
+        TINT m_iTop;                  // 0x0
+        TINT m_aStates[MAX_STATES];   // 0x4
+    };
+
+    typedef TEmitter<TFileLexerUTF8, ParseError> Emitter;
+
+    enum FLAGS_ {
+        FLAGS_NONE = 0,
+        FLAGS_COMMENTS = 1,
+        FLAGS_ALLOWPREPROCESSOR = 2,
+        FLAGS_EOF = 4,
+        FLAGS_LOWERCASE = 8,
+    };
+
+    TFileLexerUTF8();
+    TFileLexerUTF8(TFile *a_pInputStream, TINT a_iTokenLookaheadSize);
+    virtual ~TFileLexerUTF8();
+
+    void Define(const TCHAR *a_szDefinition);
+    void Undef(const TCHAR *a_szDefinition);
+    TBOOL IfDef(const TCHAR *a_szDefinition);
+
+
+    TBOOL Expect(TokenType a_eType);
+    TBOOL Expect(TokenType a_eType, Token &a_rToken);
+
+    Token GetNextToken();
+    Token PeekNextToken(TINT a_iDistance);
+    Token GetLastToken() TSTRIPPED;
+
+    void SetCharacterLookaheadSize(TINT a_iLookaheadSize);
+    void SetInputStream(TFile *a_pInputStream);
+
+    Emitter *GetParseErrorEmitter() TSTRIPPED;
+    TUINT32 GetFlags() const TSTRIPPED;
+    void SetFlags(TUINT32 a_uiFlags) TSTRIPPED;
+
+    static const TCHAR *tostring(TokenType a_eType) TSTRIPPED;
+
+protected:
+    TBOOL ComputePreprocessorAllow();
+    void DefinePlatformSymbols();
+
+    Token get_next_token();
+    void skipWhiteSpace(TBOOL *a_pbInclude);
+    void fillLookAhead();
+
+    void ThrowError(const TCHAR *a_szError) TSTRIPPED;
+    void advance() TSTRIPPED;
+    void advance(TINT a_iDistance) TSTRIPPED;
+    TINT peek() TSTRIPPED;
+    TINT peek(TINT a_iDistance) TSTRIPPED;
+    static TINT RoundUpToPowerOfTwo(TINT a_iValue) TSTRIPPED;
+
+private:
+    TFile *m_pFile;                   // 0x4
+    TBOOL m_bOutputComments;          // 0x8
+    TINT m_iStringMode;               // 0xC
+    TINT m_iCharLookaheadSize;        // 0x10
+    TINT m_iCharLookaheadMask;        // 0x14
+    TINT *m_piCharLookahead;          // 0x18
+    TINT m_iCharLookaheadBack;        // 0x1C
+    TINT m_iCharLookaheadFront;       // 0x20
+    TINT m_iLine;                     // 0x24
+    TINT m_iTokenLookaheadSize;       // 0x28
+    TINT m_iTokenLookaheadMask;       // 0x2C
+    Token m_oToken;                   // 0x30
+    Token *m_pLookaheadTokens;        // 0x3C
+    TINT m_iTokenLookaheadBuffered;   // 0x40
+    TINT m_iTokenLookaheadFront;      // 0x44
+    TINT m_iTokenLookaheadBack;       // 0x48
+    PreprocessorStack m_oPreprocessorStack; // 0x4C
+    TINT m_aUnknown[2];               // 0xD0
+    TArray<TPString8> m_aDefines;     // 0xD8
+    TUINT32 m_uiFlags;                // 0xE8
+    Emitter m_oEmitter;               // 0xEC
+
+
 };
+
+// Written out of line where the lexer's vtable is; the original linker
+// dropped that copy.
+inline TPString8 &TFileLexerUTF8::Token::GetString() { return *(TPString8 *)&m_uValue.pString; }
+
+
+// GCC writes out-of-line copies of every inline member of a class whose
+// vtable is emitted here; the original linker discarded these, leaving their
+// strings in .rodata.
+inline TFileLexerUTF8::TokenType TFileLexerUTF8::Token::GetType() const { return m_eType; }
+inline TINT TFileLexerUTF8::Token::GetLine() const { return m_iLine; }
+inline TFileLexerUTF8::ParseError &TFileLexerUTF8::ParseError::operator=(const ParseError &a_rOther)
+{
+    m_iLine = a_rOther.m_iLine;
+    m_szError = a_rOther.m_szError;
+    return *this;
+}
+inline TFileLexerUTF8::Token TFileLexerUTF8::GetLastToken() { return Token(m_oToken); }
+inline TFileLexerUTF8::Emitter *TFileLexerUTF8::GetParseErrorEmitter() { return &m_oEmitter; }
+inline TUINT32 TFileLexerUTF8::GetFlags() const { return m_uiFlags; }
+inline void TFileLexerUTF8::SetFlags(TUINT32 a_uiFlags) { m_uiFlags = a_uiFlags; }
+inline void TFileLexerUTF8::ThrowError(const TCHAR *a_szError)
+{
+    ParseError oError;
+    oError.m_iLine = m_iLine;
+    oError.m_szError = a_szError;
+    m_oEmitter.Throw(oError);
+}
+inline void TFileLexerUTF8::advance()
+{
+    m_iCharLookaheadBack = (m_iCharLookaheadBack + 1) & m_iCharLookaheadMask;
+    m_piCharLookahead[m_iCharLookaheadFront] = m_pFile->GetCChar();
+    m_iCharLookaheadFront = m_iCharLookaheadBack;
+}
+inline void TFileLexerUTF8::advance(TINT a_iDistance)
+{
+    m_iCharLookaheadBack = (m_iCharLookaheadBack + a_iDistance) & m_iCharLookaheadMask;
+    fillLookAhead();
+}
+inline TINT TFileLexerUTF8::peek() { return m_piCharLookahead[m_iCharLookaheadBack]; }
+inline TINT TFileLexerUTF8::peek(TINT a_iDistance)
+{
+    return m_piCharLookahead[(m_iCharLookaheadBack + a_iDistance) & m_iCharLookaheadMask];
+}
+inline TINT TFileLexerUTF8::RoundUpToPowerOfTwo(TINT a_iValue)
+{
+    TINT iResult = 1;
+    while (iResult < a_iValue)
+        iResult <<= 1;
+    return iResult;
+}
+
+
 
 #endif

@@ -31,9 +31,8 @@ TBOOL TGUITextureSectionBlock::Load(PPropertyReader *a_pReader)
     for (;;) {
         TFileLexerUTF8::Token oToken = pLexer->PeekNextToken(0);
         // The game only reads the second token's type.
-        TFileLexerUTF8::TokenTypeResult oNext;
-        TFileLexerUTF8::Unk7F2B6FAC(&oNext, pLexer, 0);
-        if (oToken.GetType() != TFileLexer::TOKEN_STRING && oNext.m_eType != TFileLexer::TOKEN_IDENT)
+        TFileLexerUTF8::Token oNext = pLexer->PeekNextToken(0);
+        if (oToken.GetType() != TFileLexer::TOKEN_STRING && oNext.GetType() != TFileLexer::TOKEN_IDENT)
             return TTRUE;
 
         // The game has this unused value; the animation block declares it too

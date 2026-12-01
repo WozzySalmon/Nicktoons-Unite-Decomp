@@ -41,6 +41,7 @@ public:
 template <class Owner, class Data>
 class TEmitter : public TGenericEmitter {
 public:
+    TEmitter() {}
     TEmitter(Owner *a_pOwner) : TGenericEmitter(a_pOwner) {}
 
     void Throw(const Data &a_rData) { TGenericEmitter::Throw((void *)&a_rData); }

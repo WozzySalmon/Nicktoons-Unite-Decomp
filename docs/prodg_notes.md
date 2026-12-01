@@ -10718,3 +10718,54 @@ First differing lines of `Unk7F083C50` (the same `TRef` pattern in the other fiv
 
 - Review fixes applied: `TUnk7F02496C` gained the 8-byte padding before `m_pPooled8` (offset 0x8); `TUnk7F0247A4::GetNextSet()` was removed and its two callers now use `&pSet->m_oList08`; `TUnk7F1DB3D8`'s opaque word at 0x7C is now `m_iUnk7C`; `AEnemy::Unk7F0BE1E4` (slot 150) now takes `(TINT, void *, void *)` because `fn_7F0BE1E4` reads r4 and r6 (r5 is unused), matching `AFleabotBoss`'s declaration. `ANTWorldEntityAnimated::Unk7F085EEC` (slot 76) stays `TBOOL(void *)`.
 - Lead review correction: line 3 and line 9 above are out of date. Slot 156 has no argument (only slot 150 takes `(TINT, void *, void *)`); the settings word at +0x4 of `TUnk7F0F5E48Object` is a plain `TINT m_iUnk04` (no union); `GetNextSet()` was removed. Slot 150 callers in undecompiled units pass different registers (APlayerInputComponent and Unk7F0B2868 set r4/r5, Unk7F0BC9B8 sets r4-r7): those may be another class branch's slot 150.
+- `game/LexerT.cpp` (was `game/Unk7F2B6120.cpp`) has its real source but stays
+  NonMatching: 14 of the 38 functions in the unit VERIFY, 4 are UNVERIFIED
+  (code identical, only local/link names), and 20 differ. It is the same lexer
+  as main's `TFileLexerUTF8`: identical token layout (type/line/4-byte value),
+  the same `GetNextToken` at 0x7F2B70E0 and `PeekNextToken` at 0x7F2B6FAC, and
+  OpenBarnyard's note that Nicktoons registers this class's TClass as
+  `"LexerT"`. The source uses and extends main's
+  `include/toshi/TFileLexerUTF8.h`, which now holds the full single
+  `TFileLexerUTF8` definition (no `#ifdef`/dual-definition macro). Inline
+  members that the original linker stripped out of this unit are declared
+  `TSTRIPPED` in the class and defined `inline` after it in the header, so
+  other units that include the header (directly, or through
+  `PPropertyReader.h`/`PPropertyWriter.h`) keep the same codegen.
+- `TFileLexerUTF8::Token` keeps OpenBarnyard's `m_uValue` union (`iValue`,
+  `uiValue`, `fValue`, `pString`); the string is reached as a `TPString8`
+  through `GetStringRef()`, exactly as in OpenBarnyard. Construction,
+  `assign` and the destructor use `TPString8::operator=` and
+  `TPString8::~TPString8()`, so ProDG emits the reference counting itself;
+  there is no hand-written `IncRefCount`/`DecRefCount`/`Delete` left.
+- `Unk7F2B6FAC` is the original address of `PeekNextToken`; its declaration in
+  the shared header keeps the static `Unk7F2B6FAC` name with
+  `__asm__("PeekNextToken__14TFileLexerUTF8i")` for
+  `TGUITextureSectionBlock.cpp`, while `PeekNextToken` is defined in this unit
+  under its mangled name.
+- The six TViewport SKU hooks at 0x7F2B6120-0x7F2B66BC (`fn_7F2B6120`,
+  `fn_7F2B6148`, `fn_7F2B614C`, `fn_7F2B6150`, `fn_7F2B66B8`, `fn_7F2B66BC`)
+  belong to `toshi/TViewport.cpp`, not this unit: their `__asm__` labels have
+  been restored in `include/toshi/TViewport.h` and their symbols reverted to
+  `fn_` names. They are intentionally not defined or compared here.
+  `TUnk7F2B3F60::Update` keeps its label on slot 4 of that object's vtable
+  (`fn_7F2B3FCC`), which `BeginSKU` calls.
+- `get_next_token`, `Define` and `IfDef` are written in full from
+  OpenBarnyard's `TFileLexerUTF8.cpp` (comment handling, preprocessor
+  directives, the sorted `TArray<TPString8>` insert and the number scanning).
+  They still differ: 1085 vs 1489, 255 vs 293 and 45 vs 77 instructions. The
+  gaps are in the inlined character-class tests and in the compiler's
+  register allocation, not missing source blocks. The first differing lines
+  are the prologues / branch order.
+- This unit originally held two source files. The earlier file's `.rodata`
+  block is 0x800B1908-0x800B1978 (`"bad_alloc"`, the TRenderName
+  `"[ERROR] %s is to long..."` string and the conversion constants
+  `lbl_800B1958/1960/1968/196C/1970` used by `BeginSKU`); no unit owns that
+  block after this link, which starts at the lexer file's second
+  `"bad_alloc"` at 0x800B1978. A future split should move the six TViewport
+  hooks and that range into `toshi/TViewport.cpp`. The lexer file's range is
+  0x800B1978-0x800B1CF0, with its vtable at 0x800B1CC0 and class name
+  `"LexerT"` at 0x800B1CE8.
+- Names: class, token, preprocessor stack and method names from OpenBarnyard's
+  `TFileLexerUTF8` (the same class, registered as `"LexerT"`); TViewport slot
+  names from `include/toshi/TViewport.h`; `TUnk7F2B3F60::Update` from its
+  vtable; helpers with addresses only where no Toshi decomp names them.
