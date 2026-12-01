@@ -87,7 +87,7 @@ public:
     virtual void Unk7F07F678(TINT a_iUnk) __asm__("fn_7F07F678"); // slot 109: fn_7F07F678 reads r4
     virtual TFLOAT Unk7F07FA60() __asm__("fn_7F07FA60"); // slot 110
     virtual TINT Unk7F080484() __asm__("fn_7F080484"); // slot 111: the original returns 1
-    virtual void Unk7F07FC00() __asm__("fn_7F07FC00"); // slot 112
+    virtual void Unk7F07FC00(TINT a_iUnk) __asm__("fn_7F07FC00"); // slot 112: AGhost reads r4
     virtual void Unk7F08048C() __asm__("fn_7F08048C"); // slot 113
     // fn_7F10AAC8 compares this slot's float result with the task's time.
     virtual TFLOAT Unk7F080490(TINT a_iUnk) __asm__("fn_7F080490"); // slot 114

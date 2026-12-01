@@ -64,7 +64,7 @@ public:
     virtual TBOOL Unk7F080464() __asm__("fn_7F0C08D0"); // slot 104
     virtual TBOOL Unk7F08046C() __asm__("fn_7F0C08D8"); // slot 105
     virtual TINT Unk7F080484() __asm__("fn_7F0C081C"); // slot 111: the original returns 1
-    virtual void Unk7F07FC00() __asm__("fn_7F0BF60C"); // slot 112
+    virtual void Unk7F07FC00(TINT a_iUnk) __asm__("fn_7F0BF60C"); // slot 112: AGhost reads r4 and passes it on
     virtual void Unk7F0804D0() __asm__("fn_7F0C090C"); // slot 123
     virtual void Unk7F080504() __asm__("fn_7F0C08E0"); // slot 128
     virtual void Unk7F07C2F0(TINT a_iUnk = 0) __asm__("fn_7F0BF954"); // slot 133
@@ -84,7 +84,7 @@ public:
     virtual void Unk7F0BE57C(TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F0BE57C"); // slot 152
     virtual void Unk7F0BFE78() __asm__("fn_7F0BFE78"); // slot 153
     virtual TBOOL Unk7F0BDF80() __asm__("fn_7F0BDF80"); // slot 154
-    virtual void Unk7F0C0834() __asm__("fn_7F0C0834"); // slot 155
+    virtual void Unk7F0C0834(ANTWorldEntity *a_pEntity) __asm__("fn_7F0C0834"); // slot 155: AGhost reads an entity in r4
     virtual void Unk7F0BFB04() __asm__("fn_7F0BFB04"); // slot 156
     virtual TINT Unk7F0BE9C8() __asm__("fn_7F0BE9C8"); // slot 157: the original returns 0 or 1
     virtual TINT Unk7F0C0840() __asm__("fn_7F0C0840"); // slot 158: the schedules test its result
@@ -112,7 +112,7 @@ public:
     virtual void Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk)
         __asm__("fn_7F0C0908"); // slot 174
     virtual void Unk7F0C091C() __asm__("fn_7F0C091C"); // slot 175
-    virtual void Unk7F0BD6E0() __asm__("fn_7F0BD6E0"); // slot 176
+    virtual TINT Unk7F0BD6E0() __asm__("fn_7F0BD6E0"); // slot 176: AGhost's override returns 0/1
     virtual void Unk7F0BD0C0() __asm__("fn_7F0BD0C0"); // slot 177
     virtual void Unk7F0BD0A8() __asm__("fn_7F0BD0A8"); // slot 178
 

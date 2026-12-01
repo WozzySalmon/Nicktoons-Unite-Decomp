@@ -12016,3 +12016,31 @@ Findings worth keeping:
     `fn_7F168398` in slots 7 and 5; the two classes should become one.
   - `Unk7F166B04` reads the flags word at 0x1D4 (not the hit points at
     0x1B4) and sets its "sound played" flag after each sound call.
+- `game/AGhost.cpp` (was `game/Unk7F0D6434.cpp`) has real source for
+  `AGhost`, the shared base of the ghost enemies, but stays NonMatching: 30
+  of its 55 functions verify. Its vtables are `_vt.6AGhost` (stored at 0x24),
+  `_vt.6AGhost.7TObject` (0x28) and `_vt.6AGhost.12TUnk7F13ED24` (0x2F4).
+  - `include/game/AGhost.h` now declares the members from 0x400 to 0x46F
+    from the unit's own loads and stores. The word at 0x408 is an integer
+    (the constructor stores 0 with `stw`); AGhostBehaviour reads it as a
+    float through its own view of the owner. The float at 0x418 and the
+    ribbon effect at 0x460 are new.
+  - Shared slots changed from AGhost's code: slot 112 (`Unk7F07FC00`) takes
+    a `TINT` (AGhost reads r4 and passes it to AEnemy's), slot 155
+    (`Unk7F0C0834`) an `ANTWorldEntity *`, and slot 176 (`Unk7F0BD6E0`)
+    returns a `TINT`. Slot 16 (`Unk7F084610`) also reads a record in r4
+    (its words at 0x38 and 0x3C); AAIPathFinder's call is followed by a
+    read of `m_pProbe->m_pUnk20->m_iUnk3C`, so that record is probably the
+    argument. The declaration is unchanged and AGhost's override is empty.
+  - Most of the overrides call the slots on `this`, not on the
+    `ANTCharEntity` base: the vtable is loaded from 0x24 of the ghost and
+    the this-adjustment starts from `this + 0x10`. A stored member of the
+    base (`m_iUnk174`, `m_pUnk16C`) is written through `this` too.
+  - `TUnk80195B28`'s two records are not one class: AGhost copies the
+    word at 0 of `m_pUnk0` as an integer, and AGhostBehaviour reads the
+    words at 0x10-0x1C of `m_pUnk4` both as floats and as integers. The
+    functions that need them (`Unk7F0D65B0`, `Unk7F0D7840`) are empty bodies.
+  - 21 functions are empty bodies with the original's size; a swarm draft
+    of them is kept outside the repo. Near misses: the constructor (the
+    same 16 stores in another order), `Unk7F080490` (the original returns
+    without loading f1 again) and `Unk7F08048C` (one register copy).
