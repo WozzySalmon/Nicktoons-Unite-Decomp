@@ -56,6 +56,7 @@
 #include "game/AProjectile.h"
 #include "game/AWalkerBehaviour.h"
 #include "game/APopperBehaviour.h"
+#include "game/APopper.h"
 #include "game/AJackFenton.h"
 #include "game/AJackFentonBehaviour.h"
 #include "game/TUnk7F1E5D34.h"
@@ -101,9 +102,6 @@ TObject *Unk7F063110(TUnk801958E8 *, TVector4 *, const TVector4 *, const TVector
     void *, void *, void *, void *, TFLOAT, TINT, TINT, TINT, TINT) __asm__("fn_7F063110");
 TUnk7F16D7CC *Unk7F16D5C4(TUnk80195C20 *, TINT, const TVector4 &, const TVector4 &) __asm__("fn_7F16D5C4");
 void Unk7F083FF4(void *a_pAnim, TFLOAT a_fTime) __asm__("fn_7F084F8C");
-// AEnemy::Unk7F0BCCC0 reads the argument in r4, but its shared declaration
-// has none (AEnemyBoss overrides it without one). A separate declaration of
-// the same address is used for this call.
 // AEnemyBehaviour slot 153 and AAIBehaviour slot 27 read an argument that
 // their shared declarations lack; the address-named declarations are for the
 // calls made through the objects' own code.
@@ -302,10 +300,10 @@ void ASyndicateGrunt::Unk7F0797A4()
     ((TUnk7F074AC0 *)&(static_cast<ANTWorldEntity *>(this)->m_oComponents.m_pMotor))->Unk7F074AB4(pSchedule);
 }
 
-void ASyndicateGrunt::Unk7F0BCCC0()
+void ASyndicateGrunt::Unk7F0BCCC0(TINT a_iUnk)
 {
-    m_iUnk418 ^= 1;
-    AEnemy::Unk7F0BCCC0();
+    m_iUnk418 = a_iUnk ^ 1;
+    AEnemy::Unk7F0BCCC0(a_iUnk);
 }
 
 void ASyndicateGrunt::Unk7F082B5C(TFLOAT a_fDeltaTime)

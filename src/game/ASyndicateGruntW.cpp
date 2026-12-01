@@ -78,9 +78,9 @@ void ASyndicateGruntW::Unk7F0C091C()
     m_pModel430->Unk7F05C5A0(0.0f);
 }
 
-void ASyndicateGruntW::Unk7F0BCCC0()
+void ASyndicateGruntW::Unk7F0BCCC0(TINT a_iUnk)
 {
-    ASyndicateGrunt::Unk7F0BCCC0();
+    ASyndicateGrunt::Unk7F0BCCC0(a_iUnk);
     ANTWorldEntityAnimated::Unk7F08461C(0);
 }
 

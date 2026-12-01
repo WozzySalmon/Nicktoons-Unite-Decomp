@@ -161,15 +161,14 @@ void AGoddardISD::Unk7F0797A4()
     m_oComponents.Unk7F074AB4(pSchedule);
 }
 
-void AGoddardISD::Unk7F0BCCC0()
+void AGoddardISD::Unk7F0BCCC0(TINT a_iUnk)
 {
-    TBOOL a_bUnk = m_iUnk400;
-    if (a_bUnk)
+    if (a_iUnk)
         Unk7F0EA0B8(1);
     else
         Unk7F0E91A4(0);
     m_oUnk430.Unk7F1DDA30();
-    AEnemy::Unk7F0BCCC0();
+    AEnemy::Unk7F0BCCC0(a_iUnk);
 }
 
 void AGoddardISD::Unk7F084690()

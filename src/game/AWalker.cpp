@@ -734,9 +734,9 @@ void AWalker::Unk7F084690()
     m_oUnkAD0.Unk7F1E3988();
 }
 
-void AWalker::Unk7F0BCCC0()
+void AWalker::Unk7F0BCCC0(TINT a_iUnk)
 {
-    AEnemyBoss::Unk7F0BCCC0();
+    AEnemyBoss::Unk7F0BCCC0(a_iUnk);
     T2GenericSList::Node *pNode = static_cast<ANTCharEntity *>(this)->m_oRoot.Next();
     T2GenericSList::Node *pEnd = &static_cast<ANTCharEntity *>(this)->m_oRoot;
     AWalkerSchedule *pSchedule = TNULL;

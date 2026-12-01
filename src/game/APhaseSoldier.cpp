@@ -116,9 +116,9 @@ void APhaseSoldier::Unk7F0797A4()
     m_oComponents.Unk7F074AB4(pSchedule);
 }
 
-void APhaseSoldier::Unk7F0BCCC0()
+void APhaseSoldier::Unk7F0BCCC0(TINT a_iUnk)
 {
-    AEnemy::Unk7F0BCCC0();
+    AEnemy::Unk7F0BCCC0(a_iUnk);
     m_iUnk40C = 0;
     APhaseSoldierBehaviour *pBehaviour = Unk7F0EBE84();
     pBehaviour->Unk7F0EDCA8();

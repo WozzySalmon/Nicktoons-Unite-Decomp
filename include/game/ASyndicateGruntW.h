@@ -24,7 +24,7 @@ public:
     virtual void Unk7F083C50(); // slot 22
     virtual void Unk7F07A364(); // slot 132
     virtual TINT Unk145(); // slot 145: returns 3
-    virtual void Unk7F0BCCC0(); // slot 147
+    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
     virtual void Unk7F0C091C(); // slot 175
 
     TRef<AModelInstance> m_pModel430; // 0x430: a counted model instance

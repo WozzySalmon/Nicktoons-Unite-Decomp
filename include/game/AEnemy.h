@@ -76,7 +76,7 @@ public:
 
     virtual TINT Unk145() = 0; // slot 145: pure (ASyndicateGrunt returns 0, its grunts 1/2/5)
     virtual void Unk7F0C07D8() __asm__("fn_7F0C07D8"); // slot 146
-    virtual void Unk7F0BCCC0() __asm__("fn_7F0BCCC0"); // slot 147
+    virtual void Unk7F0BCCC0(TINT a_iUnk) __asm__("fn_7F0BCCC0"); // slot 147
     virtual TBOOL Unk7F0C0800() __asm__("fn_7F0C0800"); // slot 148: the phase soldier tests it
     virtual void Unk7F0C0818() __asm__("fn_7F0C0818"); // slot 149
     virtual void Unk7F0BE1E4(TINT a_iUnk, void *a_pUnk2, void *a_pUnk3) __asm__("fn_7F0BE1E4"); // slot 150: fn_7F0BE1E4 reads r4 and r6
@@ -118,7 +118,10 @@ public:
 
     TUINT8 m_aUnk2F8[8];              // 0x2F8..0x2FF
     TINT m_iUnk300;                  // 0x300
-    TUINT8 m_aUnk304[0xB0];          // 0x304..0x3B3
+    TUINT8 m_aUnk304[0x9C];          // 0x304..0x39F
+    TINT m_iUnk3A0;                  // 0x3A0
+    TFLOAT m_fUnk3A4;                // 0x3A4
+    TUINT8 m_aUnk3A8[0xC];           // 0x3A8..0x3B3
     class TUnk7F1E5D34 *m_pUnk3B4;  // 0x3B4: Jack's hand effect; the grunt's destructor releases it
     void *m_pUnk3B8;                 // 0x3B8
     TINT m_iUnk3BC;                 // 0x3BC: cleared by Unk7F0C70A8

@@ -68,7 +68,7 @@ public:
     virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 140
     virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT Unk145(); // slot 145
-    virtual void Unk7F0BCCC0(); // slot 147
+    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
     virtual TBOOL Unk7F0C0800(); // slot 148
     virtual void Unk7F0BE1E4(TINT a_iUnk, void *a_pUnk2, void *a_pUnk3); // slot 150
     virtual TINT Unk7F0C0840(); // slot 158

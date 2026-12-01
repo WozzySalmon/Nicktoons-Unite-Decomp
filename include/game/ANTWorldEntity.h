@@ -12,6 +12,7 @@
 #include "toshi/TMatrix44.h"
 
 class AAIBehaviour;
+class TUnk7F0247A4;
 class AIceCube;
 class AAIMoveProbe;
 class AAISteer;
@@ -229,7 +230,10 @@ public:
     // with the door's "PermanentTrigger" property.
     TPString8 m_strUnkB4;          // 0xB4
     TUINT8 m_ucUnkB8;               // 0xB8: bit 6 is set/cleared by AGiantClamSchedule
-    TUINT8 m_aUnkB9[0x13];          // 0xB9
+    TUINT8 m_aUnkB9[0x3];           // 0xB9..0xBB
+    TUnk7F0247A4 *m_pUnkBCList;     // 0xBC: second effect list
+    TUnk7F0247A4 *m_pUnkC0List;     // 0xC0: third effect list
+    TUINT8 m_aUnkC4[0x8];           // 0xC4..0xCB
     void *m_pUnkCC;                 // 0xCC: AEnemyBoss clears the pointer; the static mesh keeps a state word here
 };
 

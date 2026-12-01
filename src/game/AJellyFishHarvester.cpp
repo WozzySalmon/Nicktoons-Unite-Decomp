@@ -768,10 +768,9 @@ void AJellyFishHarvester::Unk7F084690()
     Unk7F0E33C0(0);
 }
 
-void AJellyFishHarvester::Unk7F0BCCC0()
+void AJellyFishHarvester::Unk7F0BCCC0(TINT a_iUnk)
 {
-    TINT a_iUnk = 1;
-    AEnemyBoss::Unk7F0BCCC0();
+    AEnemyBoss::Unk7F0BCCC0(a_iUnk);
     AJellyFishHarvesterSchedule *pSchedule = FindComponent<AJellyFishHarvesterSchedule>();
     if (pSchedule)
         pSchedule->Unk7F1C1548(1);

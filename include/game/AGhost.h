@@ -46,7 +46,7 @@ public:
     virtual void Unk7F0797A4() __asm__("fn_7F0D69A0"); // slot 136
     virtual void Unk7F080534(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk) __asm__("fn_7F0D84E4"); // slot 138
     virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry) __asm__("fn_7F0D839C"); // slot 140
-    virtual void Unk7F0BCCC0() __asm__("fn_7F0D6A14"); // slot 147
+    virtual void Unk7F0BCCC0(TINT a_iUnk) __asm__("fn_7F0D6A14"); // slot 147
     virtual void Unk7F0BE57C(TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F0D713C"); // slot 152
     virtual void Unk7F0C0834() __asm__("fn_7F0D6F10"); // slot 155
     virtual TINT Unk7F0BE9C8() __asm__("fn_7F0D81DC"); // slot 157

@@ -1,0 +1,489 @@
+#include <new>
+#include "game/APopper.h"
+#include "game/AAIPathFinder.h"
+#include "game/AAIBehaviour.h"
+#include "game/APopperBehaviour.h"
+#include "game/APopperSchedule.h"
+#include "game/AMotorComponent.h"
+#include "game/AShieldPopper.h"
+#include "game/AProjectilePopperMine.h"
+#include "game/AAnimationBreakpointFrame.h"
+#include "game/TUnk80195C20.h"
+#include "game/TUnk80195D40.h"
+#include "game/TUnk80195B70.h"
+#include "game/TUnk80195DB8.h"
+#include "game/TUnk7F1E5D34.h"
+#include "game/TUnk7F0A0CE8.h"
+#include "game/TUnk7F074AB4.h"
+#include "game/ACameraCollisionEdge.h"
+#include "game/TUnk7F02496C.h"
+#include "game/AAnimatableObject.h"
+#include "toshi/TString8.h"
+#include "toshi/TPString8.h"
+#include "toshi/TPString8Static.h"
+#include "toshi/TMemory.h"
+#include "toshi/TRef.h"
+#include "toshi/TVector4.h"
+
+extern TPString8 lbl_801971B8 __asm__("lbl_801971B8");
+extern TPString8 lbl_80196F14 __asm__("lbl_80196F14");
+extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");
+extern TPString8 lbl_80196F7C __asm__("lbl_80196F7C");
+extern TPString8 lbl_80196F80 __asm__("lbl_80196F80");
+extern TPString8 lbl_801970A0 __asm__("lbl_801970A0");
+extern TPString8 lbl_801970A8 __asm__("lbl_801970A8");
+extern TPString8 lbl_801971D8 __asm__("lbl_801971D8");
+extern TPString8 lbl_8019722C __asm__("lbl_8019722C");
+extern TPString8 lbl_8019726C __asm__("lbl_8019726C");
+extern TPString8 lbl_80197270 __asm__("lbl_80197270");
+extern TPString8 lbl_8019728C __asm__("lbl_8019728C");
+extern TPString8 lbl_80197290 __asm__("lbl_80197290");
+extern TPString8 lbl_801972C4 __asm__("lbl_801972C4");
+extern TPooledString8 *lbl_80197224 __asm__("lbl_80197224");
+extern TPooledString8 *lbl_80197228 __asm__("lbl_80197228");
+extern TUnk80195B70 **lbl_80195B70 __asm__("lbl_80195B70");
+extern const TFLOAT lbl_801984CC __asm__("lbl_801984CC");
+
+static TPString8Static s_strSoundImpact __asm__("lbl_8012965C") = "SoundImpact";
+
+TDEFINE_CLASS(APopper, AEnemy, 0x10000, 16);
+
+APopper::APopper()
+    : AEnemy(lbl_801971B8)
+{
+    m_pUnk41C = TNULL;
+    m_fUnk404 = -1.0f;
+    Unk7F08461C(1);
+    Unk7F079494();
+    Unk7F079564();
+    Unk7F082720();
+    Unk7F07A5C4(0);
+    TVector4 vColour(0.65f, 1.2f, 0.65f, 1.0f);
+    Unk7F082B04(vColour);
+    AAIPathFinder *pFinder = FindComponent<AAIPathFinder>();
+    pFinder->m_iUnk1C = 4;
+    m_fUnk15C = 1.0f;
+    m_fUnk158 = 1.0f;
+    m_iUnk17C = (*lbl_80195B70)->m_pUnk0->m_iUnk0;
+    m_iUnk180 = m_iUnk17C;
+    AMotorComponent *pMotor = FindComponent<AMotorComponent>();
+    AIMoveGoal_t goal;
+    pMotor->Unk27(goal, 0.6f, 0);
+    m_iUnk84 &= ~4;
+    m_pUnk3B4 = new TUnk7F1E5D34(this, 2.5f);
+    TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 2.5f);
+    Unk7F103634();
+}
+
+APopper::~APopper()
+{
+    if (m_pUnk3B4 != TNULL)
+        m_pUnk3B4->Unk7F1E5FC0(3);
+    if (m_pUnk41C != TNULL) {
+        if (m_pUnk41C->Unk7F1ED4DC() != 0)
+            m_pUnk41C->Unk7F1ECBF8();
+        delete m_pUnk41C;
+    }
+}
+
+void APopper::Unk7F103634()
+{
+    TString8 str((T2Allocator *)TNULL);
+    for (TINT i = 0; i < 4; i++) {
+        str.Format("ch_gun%d", i + 1);
+        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+        m_aUnk408[i] = ref->Unk7F05C1C0(str);
+    }
+    TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+    TString8 strCentre("ch_guncentre", (T2Allocator *)TNULL);
+    m_iUnk418 = ref->Unk7F05C1C0(strCentre);
+}
+
+void APopper::Unk7F082B5C(TFLOAT a_fDeltaTime)
+{
+    AEnemy::Unk7F082B5C(a_fDeltaTime);
+    Unk7F103D30();
+    if (m_iUnk2B4 == 1) {
+        TVector4 *pTarget = &m_oComponents.m_pMotor->Unk24();
+        if (pTarget != TNULL) {
+            TVector4 vTarget = *pTarget;
+            TVector4 vDir = Unk7F084050();
+            TFLOAT fAngle = vDir.GetAngleBetweenVector(vTarget);
+            if (fAngle > 0.5f) {
+                m_oComponents.m_pMotor->Unk37(1);
+                Unk7F084810(0x6B, -1.0f);
+            } else if (fAngle < -0.5f) {
+                m_oComponents.m_pMotor->Unk37(1);
+                Unk7F084810(0x6A, -1.0f);
+            } else {
+                m_oComponents.m_pMotor->Unk37(0);
+                TFLOAT f = m_oComponents.m_pMotor->Unk11();
+                if (f > 0.0f) {
+                    if (Unk7F084624() != 0)
+                        Unk7F084810(2, -1.0f);
+                } else {
+                    Unk7F084810(1, -1.0f);
+                }
+            }
+        }
+    }
+    if (m_pUnk41C != TNULL) {
+        if (Unk7F084688() == 0 && m_iUnk2B4 == 0 && Unk7F084674() == 0
+            && Unk7F08466C() == 0 && Unk7F0C0840() == 0 && m_pUnk3B8 == TNULL) {
+            if (m_pUnk41C->Unk7F1ED4DC() != 0) {
+                m_pUnk41C->Unk7F082B5C(a_fDeltaTime);
+                TMatrix44 mGun;
+                m_pAnimD0->GetModelInstance()->Unk7F05C25C(m_iUnk418, mGun);
+                TVector4 vGun = mGun.AsBasisVector4(BASISVECTOR_RIGHT);
+                TVector4 vPos = vGun;
+                vPos.w += Unk7F084640()->y * 0.85f;
+                m_pUnk41C->Unk7F084118(vPos);
+            } else if (m_pUnk41C->Unk7F1ED4DC() != 0) {
+                m_pUnk41C->Unk7F1ECBF8();
+            } else {
+                m_pUnk41C->Unk7F1ECAC4();
+            }
+        } else if (m_pUnk41C->Unk7F1ED4DC() != 0) {
+            m_pUnk41C->Unk7F1ECBF8();
+        }
+    }
+    if (m_pUnk3B8 != TNULL)
+        Unk7F0BE268(0);
+    if (m_fUnk404 > 0.0f)
+        m_fUnk404 -= a_fDeltaTime;
+}
+
+void APopper::Unk7F103D30()
+{
+    AAnimatableObject *pAnimE0 = (AAnimatableObject *)m_oListenerD4.m_pCaller;
+    ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.m_pUnk14->Unk7F1B9338();
+    if (pTarget == TNULL)
+        return;
+    TVector4 vTarget = pTarget->m_vTranslation;
+    TVector4 vDir = Unk7F084050();
+    TVector4 vPos = m_vTranslation + vDir;
+    TVector4 vDelta = vTarget - vPos;
+    vDelta.NormaliseXZ();
+    TVector4 vFacing = Unk7F084050();
+    vFacing.NormaliseXZ();
+    m_fUnk400 = vFacing.GetAngleBetweenVector(vDelta);
+    TVector4 vCross;
+    vCross.CrossProduct(vDelta, vFacing);
+    if (pAnimE0->Unk7F020E64(lbl_80196F7C) == 0)
+        pAnimE0->PlayAnimation(lbl_80196F7C);
+    TUnk7F02496C *pNode = pAnimE0->m_oUnk18.Unk7F024B3C(&pAnimE0->m_oUnk18, &lbl_80196F7C);
+    if (pNode == TNULL)
+        pNode = pAnimE0->m_oUnk18.Unk7F024B3C(&pAnimE0->m_oUnk18.m_oList08, &lbl_80196F7C);
+    if (vCross.y <= 0.0f) {
+        TFLOAT fHalfPi = 0.5f * lbl_801984CC;
+        if (m_fUnk400 > fHalfPi) {
+            if (pNode != TNULL)
+                pNode->Unk7F024680(1.0f);
+        } else {
+            if (pNode != TNULL)
+                pNode->Unk7F024680(m_fUnk400 / lbl_801984CC + 0.5f);
+        }
+    } else {
+        TFLOAT fHalfPi = 0.5f * lbl_801984CC;
+        if (m_fUnk400 > fHalfPi) {
+            if (pNode != TNULL)
+                pNode->Unk7F024680(0.0f);
+        } else {
+            if (pNode != TNULL)
+                pNode->Unk7F024680(0.5f - m_fUnk400 / lbl_801984CC);
+        }
+    }
+}
+
+void *APopper::Unk7F079730()
+{
+    ANTWorldEntity *pOwner = this;
+    APopperBehaviour *pBehaviour = (APopperBehaviour *)APopperBehaviour::ms_oClass.CreateObject();
+    pBehaviour->Unk10(pOwner);
+    pBehaviour->m_pUnk0C = pOwner;
+    pBehaviour->InsertAfter(&m_oRoot);
+    m_oComponents.Unk7F074AB4(pBehaviour);
+    return pBehaviour;
+}
+
+void APopper::Unk7F0797A4()
+{
+    ANTWorldEntity *pOwner = this;
+    APopperSchedule *pSchedule = (APopperSchedule *)APopperSchedule::ms_oClass.CreateObject();
+    pSchedule->Unk10(pOwner);
+    pSchedule->m_pUnk0C = pOwner;
+    pSchedule->InsertAfter(&m_oRoot);
+    m_oComponents.Unk7F074AB4(pSchedule);
+}
+
+void APopper::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+{
+    if (a_iUnk == 3) {
+        if (m_fUnk404 >= 0.0f)
+            return;
+        m_fUnk404 = 3.0f;
+    }
+    if (m_pUnk41C != TNULL && m_pUnk41C->Unk7F1ED4DC() != 0) {
+        m_pUnk41C->Unk7F084650(a_pUnk, a_iUnk, a_pOut);
+        return;
+    }
+    AEnemy::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
+}
+
+void APopper::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+{
+    if (a_pBreakpoint->GetClass() != &AAnimationBreakpointFrame::ms_oClass)
+        return;
+
+    ANTWorldEntity *pOwner = this;
+    TINT iAnim = Unk7F084624();
+    if (iAnim == 0x67) {
+        TMatrix44 mGun;
+        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+        ref->Unk7F05C25C(m_aUnk408[0], mGun);
+        TVector4 vGun = mGun.AsBasisVector4(BASISVECTOR_RIGHT);
+
+        ANTWorldEntity *pTarget = TNULL;
+        if (m_iUnk2B4 == 0) {
+            pTarget = (ANTWorldEntity *)m_oComponents.m_pUnk14->Unk7F1B9338();
+        } else {
+            pTarget = ((TUnk7F0A0CE8 *)m_pUnk2B8)->Unk7F0A0CE8(5, 0);
+        }
+
+        TVector4 vDir;
+        TFLOAT fUnk = 0.0f;
+        if (pTarget == TNULL) {
+            vDir = Unk7F084050();
+            vDir.w = vDir.w;
+        } else {
+            TVector4 vTargetPos = pTarget->Unk7F0847A8();
+            vDir = vTargetPos - vGun;
+            fUnk = TVector4::DistanceXZ(pTarget->m_vTranslation, m_vTranslation);
+        }
+
+        vDir.Normalise();
+        vDir.Multiply((*lbl_80195B70)->m_pUnk0->m_fUnk1C);
+        vDir.y -= (*lbl_80195B70)->m_pUnk0->m_fUnk18 * fUnk;
+        TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0xF, vGun, vDir);
+        if (pProjectile != TNULL) {
+            ((AProjectilePopperMine *)pProjectile)->Unk7F189168(pOwner);
+            ((AProjectilePopperMine *)pProjectile)->m_iUnk58 = 1;
+        }
+    } else if (iAnim == 0x68) {
+        TVector4 vBase = m_vTranslation;
+        for (TINT i = 0; i < 4; i++) {
+            TMatrix44 mGun;
+            TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+            ref->Unk7F05C25C(m_aUnk408[i], mGun);
+            TVector4 vGun = mGun.AsBasisVector4(BASISVECTOR_RIGHT);
+            TVector4 vDelta = vGun - vBase;
+            vDelta.NormaliseXZ();
+            if (a_pUnk == lbl_80197228)
+                vDelta.Multiply((*lbl_80195B70)->m_pUnk0->m_fUnk14);
+            else if (a_pUnk == lbl_80197224)
+                vDelta.Multiply(2.0f * (*lbl_80195B70)->m_pUnk0->m_fUnk14);
+            TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0xF, vGun, vDelta);
+            if (pProjectile != TNULL) {
+                ((AProjectilePopperMine *)pProjectile)->Unk7F189168(pOwner);
+                ((AProjectilePopperMine *)pProjectile)->m_iUnk58 = 0;
+            }
+        }
+    } else if (((AAnimationBreakpointFrame *)a_pUnk)->m_strName.GetPtr() == s_strSoundImpact.m_oString.GetPtr()) {
+        Unk7F0BDF20(0x103);
+    }
+}
+
+void APopper::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+{
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
+    (void)a_pBreakpoint;
+    if (pFrame->m_strName == lbl_801971D8 || pFrame->m_strName == lbl_8019726C) {
+        if (m_iUnk2B4 == 1)
+            Unk7F084810(2, -1.0f);
+        m_oComponents.m_pMotor->Unk7F0BB174(1);
+        return;
+    }
+    if (pFrame->m_strName == lbl_80197270) {
+        if (m_iUnk2B4 == 1) {
+            Unk7F084810(2, -1.0f);
+            m_oComponents.m_pMotor->Unk7F0BB174(1);
+        }
+    } else if (pFrame->m_strName == lbl_80196F80 || pFrame->m_strName == lbl_8019722C) {
+        if (m_iUnk2B4 == 1) {
+            Unk7F084810(2, -1.0f);
+            Unk7F0803DC(-1);
+            m_oComponents.m_pMotor->Unk7F0BB174(1);
+        }
+    } else {
+        AEnemy::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
+    }
+}
+
+void APopper::Unk7F07C2F0(TINT a_iUnk)
+{
+    AAnimatableObject *pAnimE0 = (AAnimatableObject *)m_oListenerD4.m_pCaller;
+    if (a_iUnk != 0x1E) {
+        if (a_iUnk <= 0x1E) {
+            if (a_iUnk != 2) {
+                if (a_iUnk <= 2) {
+                    if (a_iUnk >= 0) {
+                        if (m_pAnimD0->Unk7F020E64(lbl_801972C4) == 0)
+                            m_pAnimD0->PlayAnimation(lbl_801972C4);
+                    } else
+                        AEnemy::Unk7F07C2F0(a_iUnk);
+                } else if (a_iUnk != 3) {
+                    if ((a_iUnk <= 0xD) && (a_iUnk >= 0xB)) {
+                        if (pAnimE0->Unk7F020E64(lbl_801971D8) == 0)
+                            pAnimE0->PlayAnimation(lbl_801971D8);
+                    } else
+                        AEnemy::Unk7F07C2F0(a_iUnk);
+                } else if (pAnimE0->Unk7F020E64(lbl_801971D8) == 0)
+                    pAnimE0->PlayAnimation(lbl_801971D8);
+            } else if (m_pAnimD0->Unk7F020E64(lbl_801970A0) == 0)
+                m_pAnimD0->PlayAnimation(lbl_801970A0);
+        } else {
+            switch (a_iUnk) {
+            case 0x69: {
+                TVector4 *pTarget = &m_oComponents.m_pMotor->Unk24();
+                if (pTarget != TNULL) {
+                    TVector4 vDelta = *pTarget - m_vTranslation;
+                    vDelta.NormaliseXZ();
+                    TVector4 vDir = Unk7F084050();
+                    vDir.GetAngleBetweenVector(vDelta);
+                    vDir.NormaliseXZ();
+                    vDelta.NormaliseXZ();
+                    vDir.GetAngleBetweenVector(vDelta);
+                    TVector4 vCross;
+                    vCross.CrossProduct(vDelta, vDir);
+                    if (vCross.z < 0.0f) {
+                        if (pAnimE0->Unk7F020E64(lbl_80197290) == 0)
+                            pAnimE0->PlayAnimation(lbl_80197290);
+                    } else if (pAnimE0->Unk7F020E64(lbl_8019728C) == 0)
+                        pAnimE0->PlayAnimation(lbl_8019728C);
+                    Unk7F0BF248();
+                }
+                break;
+            }
+            case 0x67:
+                if (pAnimE0->Unk7F020E64(lbl_80196F80) == 0)
+                    pAnimE0->PlayAnimation(lbl_80196F80);
+                break;
+            case 0x68:
+                if (pAnimE0->Unk7F020E64(lbl_8019722C) == 0)
+                    pAnimE0->PlayAnimation(lbl_8019722C);
+                break;
+            case 0x6B:
+                if (m_pAnimD0->Unk7F020E64(lbl_80197290) == 0)
+                    m_pAnimD0->PlayAnimation(lbl_80197290);
+                break;
+            case 0x6A:
+                if (m_pAnimD0->Unk7F020E64(lbl_8019728C) == 0)
+                    m_pAnimD0->PlayAnimation(lbl_8019728C);
+                break;
+            case 0x1F:
+                if (m_pAnimD0->Unk7F020E64(lbl_80197270) == 0)
+                    m_pAnimD0->PlayAnimation(lbl_80197270);
+                break;
+            case 0x83:
+                if (pAnimE0->Unk7F020E64(lbl_801970A8) == 0)
+                    pAnimE0->PlayAnimation(lbl_801970A8);
+                break;
+            }
+        }
+    } else if (m_pAnimD0->Unk7F020E64(lbl_8019726C) == 0)
+        m_pAnimD0->PlayAnimation(lbl_8019726C);
+    if (pAnimE0->Unk7F020E64(lbl_80196F7C) == 1) {
+        TUnk7F02496C *pEffect = pAnimE0->m_oUnk18.Unk7F024B3C(&pAnimE0->m_oUnk18, &lbl_80196F7C);
+        if (pEffect == TNULL)
+            pEffect = pAnimE0->m_oUnk18.Unk7F024B3C(&pAnimE0->m_oUnk18.m_oList08, &lbl_80196F7C);
+        if (pEffect != TNULL) {
+            if (a_iUnk == 0x68)
+                pEffect->Unk7F024750(0.0f);
+            else
+                pEffect->Unk7F024750(1.0f);
+        }
+    }
+}
+
+void APopper::Unk7F07C86C(TFLOAT a_fDeltaTime)
+{
+    ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
+}
+
+void APopper::Unk7F084690()
+{
+    m_fUnk3A4 = -1.0f;
+    m_iUnk3A0 = 0;
+    Unk7F08461C(0);
+    TVector4 vPos = Unk7F0847A8();
+    TString8 str1("fx_ddaytrooperexplosion", TNULL);
+    TString8 str2("fx_ddaytrooperexplosionadd", TNULL);
+    TVector4 vColour(0.99215698f, 0.55686003f, 0.29803899f, 1.0f);
+    TUnk80195DB8::ms_pSingleton->Unk7F1FF90C(vPos, lbl_80196F18, lbl_80196F14,
+                                               str1, str2, 0, vColour, 0, 0.75f);
+    m_pUnk20->m_iUnk38 = 0;
+    m_iUnk24 = 0;
+    Unk7F0BE268(0);
+    AEnemy::Unk7F084690();
+}
+
+void APopper::Unk7F0BCCC0(TINT a_iUnk)
+{
+    AEnemy::Unk7F0BCCC0(a_iUnk);
+    APopperSchedule *pSchedule = FindComponent<APopperSchedule>();
+    pSchedule->Unk7F1C1D6C(1);
+    if (a_iUnk != 0) {
+        m_pUnk41C = new AShieldPopper((ANTWorldEntity *)this);
+        m_pUnk41C->Unk7F1ECAC4();
+        return;
+    }
+    if (m_pUnk41C != TNULL) {
+        if (m_pUnk41C->Unk7F1ED4DC() != 0)
+            m_pUnk41C->Unk7F1ECBF8();
+        delete m_pUnk41C;
+        m_pUnk41C = TNULL;
+    }
+    pSchedule = FindComponent<APopperSchedule>();
+    pSchedule->Unk7F1C1D6C(0);
+    pSchedule->m_iUnk1C = 0;
+    pSchedule->m_pUnk18->Unk7F1C2854();
+}
+
+void APopper::Unk7F083414(void *a_pUnk, TINT a_iCount)
+{
+    AEnemy::Unk7F083414(a_pUnk, a_iCount);
+    if (m_pUnk41C != TNULL && m_pUnk41C->Unk7F1ED4DC() != 0)
+        m_pUnk41C->Unk7F083C50();
+}
+
+void APopper::Unk7F08048C()
+{
+    ANTWorldEntity *pOwner = this;
+    m_oComponents.m_pMotor->Unk7F0BB174(0);
+    m_oComponents.m_pMotor->Unk26();
+    Unk7F0803DC(0);
+    pOwner->Unk7F084810(0x67, -1.0f);
+}
+
+TFLOAT APopper::Unk7F080490(TINT a_iUnk)
+{
+    ANTWorldEntity *pOwner = this;
+    if (a_iUnk == 1) {
+        m_oComponents.m_pMotor->Unk7F0BB174(1);
+        pOwner->Unk7F084810(2, -1.0f);
+    } else {
+        m_oComponents.m_pMotor->Unk7F0BB174(0);
+        m_oComponents.m_pMotor->Unk26();
+        Unk7F0803DC(0x1B);
+        pOwner->Unk7F084810(0x68, -1.0f);
+    }
+    return -1.0f;
+}
+
+inline void APopper::Unk7F0BEBC0() {}
+inline TINT APopper::Unk145() { return 0x17; }
+inline TINT APopper::Unk7F08470C() { return Unk7F0C0840(); }
+inline void APopper::Unk7F07DD00() { Unk7F07E24C(); }
+inline void APopper::Unk7F07F1A4() {}
+inline TFLOAT APopper::Unk7F080494() { return -1.0f; }
+inline TINT APopper::Unk7F080484() { return 1; }

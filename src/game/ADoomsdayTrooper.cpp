@@ -195,7 +195,7 @@ void ADoomsdayTrooper::Unk7F0797A4()
     pChar->m_oComponents.Unk7F074AB4(pSchedule);
 }
 
-void ADoomsdayTrooper::Unk7F0BCCC0()
+void ADoomsdayTrooper::Unk7F0BCCC0(TINT a_iUnk)
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     m_iUnk600 = 0;
@@ -204,7 +204,7 @@ void ADoomsdayTrooper::Unk7F0BCCC0()
     TString8 sBone("c_spine");
     m_iUnk5FC = oModel->Unk7F05C1C0(sBone);
 
-    AEnemy::Unk7F0BCCC0();
+    AEnemy::Unk7F0BCCC0(a_iUnk);
     m_fUnk43C = 0.0f;
     m_iUnk440 = 0;
 

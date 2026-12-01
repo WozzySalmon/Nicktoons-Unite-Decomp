@@ -30,7 +30,7 @@ public:
     virtual void Unk7F0797A4(); // slot 136
     virtual void Unk7F07F5BC(TINT a_iUnk); // slot 142
     virtual TINT Unk145(); // slot 145
-    virtual void Unk7F0BCCC0(); // slot 147
+    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
 
     // Non-virtual helpers, all before the static initialiser.
     TBOOL Unk7F0F7E94();

@@ -11438,3 +11438,75 @@ Findings worth keeping:
 - `TClass::operator==` calls need the original source order: the enum lookup
   checks APlankton (25) before ACrocker (24), while the reverse lookup lists
   ACrocker's case before APlankton's.
+- `game/APopper.cpp` (was `game/Unk7F1031F8.cpp`) is linked NonMatching: 18/32
+  functions VERIFIED, 2 `_GLOBAL_` constructors UNVERIFIED and 12 functions
+  still differ. Main's shared declarations were adopted: slots 114/115/133/138
+  keep main's signatures, so `Unk7F080534` is an empty no-arg override here
+  (the old body triggered a silent ProDG 3.7 codegen truncation of the whole
+  object); slot 141 uses `ANTCharEntity::Unk7F07C86CBase()` to keep both the
+  shared `TFLOAT` declaration and fn_7F104CDC matching.
+- The gun-bone lookup uses `TRef<AModelInstance>` locals copied from
+  `AAnimatableObject::GetModelRef()`; the destructor releases the model. No
+  hand-written reference counting remains.
+- The static initialiser builds a `TPString8Static` ("SoundImpact") at
+  0x8012965C before the `TClass`; `.rodata` runs from `bad_alloc` at 0x8006E618
+  to the next one at 0x8006ED30. Pooled names are class-prefixed statics in
+  `APopperStrings.h`.
+- Members added in main's gaps: `ANTWorldEntity::m_iUnk94` (union with
+  `m_pUnk94`), `m_pUnkB0`, `m_pUnkBCList`, `m_pUnkC0List`, `AEnemy`'s 0x3A0-0x3B8
+  fields, and `TUnk80195B70Inner`'s 0x14-0x1C floats. The motor calls use real
+  `AMotorComponent` slots and `GetComponentBlock()`; effect searches are
+  members of the `TPString8`/`TUnk7F0247A4` objects passed in r3.
+- `Unk7F07C86CBase` and `Unk7F0BDF20` are declarations with the original's
+  address names; all other external calls use their producing class's members.
+- The constructor passes `2.5f` to fn_7F1E5D34: `fncmp.original_bytes(0x8006E67C,4)`
+  is `40200000`, so the earlier -0.5f was the wrong constant.
+- Both unions are gone. `ANTWorldEntity` keeps main's `void *m_pUnk94`; the
+  constructor clears bit 2 of the *inherited* `m_iUnk84` at APopper+0x94
+  (ANTWorldEntity+0x84). `TUnk80195B70Inner` keeps main's `TFLOAT m_fUnk0`,
+  proved by APopperBehaviour's `lfs f1,0(r11)`; the constructor converts it
+  to the int it copies into m_iUnk17C/m_iUnk180 (that conversion is a further
+  difference in an already-differing function).
+- The owner block is reached with main's own AGhostRat pattern; `m_pUnk3B4` is
+  created with `new TUnk7F1E5D34(this, 2.5f)` and `FindComponent<APopperSchedule>()`
+  is used without a cast. The listener caller still needs a cast because main
+  declares `TGenericListener::m_pCaller` as `void *`.
+- Slot 133 follows main's `void(TINT)` declaration. `Unk7F080534` and
+  `Unk7F07C2F0` now have full bodies written from the asm (155/348 and
+  241/279 instructions); they remain NonMatching because of register
+  scheduling and the missing breakpoint argument.
+- `fn_7F024B3C` gets `pAnimE0+0x18` (a `TUnk7F0247A4` list root) in r3,
+  another list in r4 and the pooled-name pointer in r5; its own asm reads
+  `0x8(r3)` (7F024B78) and passes r4 to fn_7F025974 (7F024B6C), which is why
+  `TUnk7F0247A4::m_pUnk08` and the `void *` second argument are declared.
+  The constructor at 0x8006E67C uses 2.5f (bytes `40200000`).
+- The shared-header helpers are gone: the component block is reached with
+  `((TUnk7F074AC0 *)&m_pMotor)->Unk7F074AB4(...)`, as in main's AGhostRat.cpp;
+  slot 141 calls its parent with the delta time; and `fn_7F024B3C` is declared
+  only on `TUnk7F0247A4`. `AEnemy::m_pUnk3B4` and the effect-list members are
+  typed pointers, not void*.
+
+- Slot 115 (`Unk7F080494`) now returns `TFLOAT` (-1.0f, the bytes at
+  lbl_8006ED2C) in main's ANTCharEntity and every sibling override, and it
+  verifies again.
+- The listener caller is read through `m_pAnimD0` (the typed
+  `AAnimatableObject *` at entity+0xD0 the asm loads), not through a cast of
+  `TGenericListener::m_pCaller`.
+- Call lists checked against the asm: fn_7F10419C's 13 bl calls are all
+  present in the unit's body; fn_7F105150 has no bl calls, only six virtual
+  calls (slots 44, 25, 44, 26, 95, 25); fn_7F104E5C has six calls, of which
+  the shield creation and the schedule task reset are still represented by
+  different members. These three functions remain NonMatching.
+
+- Slot 138 follows main: `Unk7F080534(AAnimationBreakpoint *, void *)`; the
+  breakpoint's class is checked first, the event word selects the gun/effect,
+  and the symbol was renamed to its new mangled name. `check_slots.py` prints
+  0 new.
+
+- Slots 138 and 140 both take `(AAnimationBreakpoint *, void *)`; slot 140's
+  body casts the entry to `AAnimationBreakpointFrame` and passes both
+  arguments to AEnemy. Slot 114 takes the TINT argument: the branch on 1
+  calls the motor slot 44 and animation slot 25; the other branch adds the
+  motor slot 26 and pooled-name slot 95.
+- The invented `APopperStrings.h` is gone: the pooled names are `extern
+  TPString8` declarations in the .cpp. Main's `TUnk7F1E5D34.h` is used as-is.

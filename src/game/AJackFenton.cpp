@@ -311,10 +311,10 @@ void AJackFenton::Unk7F0797A4()
     pEntity->m_oComponents.Unk7F074AB4(pSchedule);
 }
 
-void AJackFenton::Unk7F0BCCC0()
+void AJackFenton::Unk7F0BCCC0(TINT a_iUnk)
 {
     ANTWorldEntity *pEntity = this;
-    AEnemy::Unk7F0BCCC0();
+    AEnemy::Unk7F0BCCC0(a_iUnk);
     AEnemySchedule *pSchedule = pEntity->FindComponent<AEnemySchedule>();
     pSchedule->Unk7F1C1548(1);
 }

@@ -6,6 +6,7 @@
 #include "toshi/TRefCounted.h"
 
 class TPString8Pool;
+class TUnk7F02496C;
 
 // A string kept once in a pool and shared by reference count (Toshi, as in
 // OpenBarnyard). The code is in toshi/TPString8.cpp.
@@ -90,6 +91,8 @@ public:
     // Pooled strings are equal when they are the same pooled string
     // (AAnimationBreakpointAnimation::Create).
     TBOOL operator==(const TPString8 &a_rOther) const { return m_pPtr == a_rOther.m_pPtr; }
+    // The pooled pointer itself, for comparisons against a pooled-name global.
+    TPooledString8 *GetPtr() const { return m_pPtr; }
 
     // Compares the pooled string pointers (the name is OpenBarnyard's guess).
     TINT Compare(const TPString8 &a_rOther) const;

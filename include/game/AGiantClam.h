@@ -38,7 +38,7 @@ public:
     virtual void Unk7F080534(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
     virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT Unk145(); // slot 145
-    virtual void Unk7F0BCCC0(); // slot 147
+    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
 
     // Non-virtual helpers.
     AStaticMotor *Unk7F0DFD04();

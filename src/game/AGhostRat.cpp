@@ -153,11 +153,11 @@ void AGhostRat::Unk7F0797A4()
     pChar->m_oComponents.Unk7F074AB4(pSchedule);
 }
 
-void AGhostRat::Unk7F0BCCC0()
+void AGhostRat::Unk7F0BCCC0(TINT a_iUnk)
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
 
-    AEnemy::Unk7F0BCCC0();
+    AEnemy::Unk7F0BCCC0(a_iUnk);
     Unk7F0C07D8();
 
     T2GenericSList::Node *pNode = m_oRoot.Next();

@@ -39,7 +39,7 @@ public:
     virtual void Unk7F0797A4(); // slot 136: fn_7F0DD090
     virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141: fn_7F0DDE5C
     virtual TINT Unk145(); // slot 145: fn_7F0DE240
-    virtual void Unk7F0BCCC0(); // slot 147: fn_7F0DD104
+    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147: fn_7F0DD104
     virtual void Unk7F0BE470(); // slot 166: fn_7F0DDBAC
     virtual void Unk7F0BEED0(); // slot 171: fn_7F0DDF6C
     virtual void Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 174: fn_7F0DD624

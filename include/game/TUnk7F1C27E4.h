@@ -57,6 +57,7 @@ struct TUnk7F1C2810 {
 
     // Updates the current task's time from the task-pair table.
     void Unk7F1C28E8() __asm__("fn_7F1C28E8");
+    void Unk7F1C2854() __asm__("fn_7F1C2854");
 };
 
 #endif

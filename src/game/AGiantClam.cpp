@@ -287,7 +287,7 @@ void AGiantClam::Unk7F07C2F0(TINT a_iUnk)
     AAnimatableObject *pAnim = (AAnimatableObject *)static_cast<ANTWorldEntityAnimated &>(*this).m_oListenerD4.m_pCaller;
     switch (a_iUnk) {
     case 0x3D:
-        pEnemy->Unk7F0BCCC0();
+        pEnemy->Unk7F0BCCC0(a_iUnk);
         if (pAnim->Unk7F020E64(lbl_80197060) == 0)
             pAnim->PlayAnimation(lbl_80197060);
         break;
@@ -309,7 +309,7 @@ void AGiantClam::Unk7F07C86C(TFLOAT a_fDeltaTime)
 {
     ANTCharEntity *pChar = &static_cast<ANTCharEntity &>(*this);
     if (pChar->Unk7F084614() == 0x3C) {
-        Unk7F0BCCC0();
+        Unk7F0BCCC0(0);
         if (((AAnimatableObject *)static_cast<ANTWorldEntityAnimated &>(*this).m_oListenerD4.m_pCaller)->Unk7F020E64(lbl_8019705C) == 0)
             ((AAnimatableObject *)static_cast<ANTWorldEntityAnimated &>(*this).m_oListenerD4.m_pCaller)->PlayAnimation(lbl_8019705C);
     } else {
@@ -317,11 +317,11 @@ void AGiantClam::Unk7F07C86C(TFLOAT a_fDeltaTime)
     }
 }
 
-void AGiantClam::Unk7F0BCCC0()
+void AGiantClam::Unk7F0BCCC0(TINT a_iUnk)
 {
     Unk7F0E088C(TNULL);
     m_vUnk420 = TVector4::VEC_ZERO;
-    AEnemy::Unk7F0BCCC0();
+    AEnemy::Unk7F0BCCC0(a_iUnk);
     AGiantClamSchedule *pSchedule = static_cast<ANTWorldEntity &>(*this).FindComponent<AGiantClamSchedule>();
     if (pSchedule != TNULL)
         pSchedule->Unk7F1C1548(1);

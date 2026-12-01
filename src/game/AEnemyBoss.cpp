@@ -77,9 +77,9 @@ void AEnemyBoss::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_fUnk400 -= a_fDeltaTime;
 }
 
-void AEnemyBoss::Unk7F0BCCC0()
+void AEnemyBoss::Unk7F0BCCC0(TINT a_iUnk)
 {
-    AEnemy::Unk7F0BCCC0();
+    AEnemy::Unk7F0BCCC0(a_iUnk);
 }
 
 void AEnemyBoss::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)

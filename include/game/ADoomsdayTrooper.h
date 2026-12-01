@@ -49,7 +49,7 @@ public:
     virtual void Unk7F080534(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
     virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual TINT Unk145(); // slot 145 (pure in AEnemy)
-    virtual void Unk7F0BCCC0(); // slot 147
+    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
     virtual void Unk7F0C0818(); // slot 149
     virtual TBOOL Unk7F0BDF80(); // slot 154
     virtual void Unk7F0C0834() __asm__("fn_7F0CEF6C"); // slot 155 - not written, see notes.md

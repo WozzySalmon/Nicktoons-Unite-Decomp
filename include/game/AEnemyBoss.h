@@ -28,7 +28,7 @@ public:
     virtual void Unk7F084718();                 // slot 59
     virtual void Unk7F07E24C();                 // slot 99
     virtual TINT Unk7F080484();                 // slot 111
-    virtual void Unk7F0BCCC0();                 // slot 147
+    virtual void Unk7F0BCCC0(TINT a_iUnk);                 // slot 147
     virtual TINT Unk7F0BE9C8();                 // slot 157
     virtual void Unk7F0BEBC0();                 // slot 159
     virtual void Unk7F0BFCB8();                 // slot 160

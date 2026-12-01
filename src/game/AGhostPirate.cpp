@@ -135,9 +135,9 @@ void AGhostPirate::Unk7F0797A4()
     pChar->m_oComponents.Unk7F074AB4(pSchedule);
 }
 
-void AGhostPirate::Unk7F0BCCC0()
+void AGhostPirate::Unk7F0BCCC0(TINT a_iUnk)
 {
-    AGhost::Unk7F0BCCC0();
+    AGhost::Unk7F0BCCC0(a_iUnk);
     Unk7F0DD9E4(0);
 }
 
