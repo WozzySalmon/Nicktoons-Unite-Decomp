@@ -3313,10 +3313,13 @@ game/Unk7F265318.cpp:
 	.ctors      start:0x7F3150DC end:0x7F3150E0
 	.dtors      start:0x7F315988 end:0x7F31598C
 
-game/Unk7F26546C.cpp:
+game/TGUIScreen.cpp:
 	.vmtext     start:0x7F26546C end:0x7F268718
 	.ctors      start:0x7F3150E0 end:0x7F3150E4
 	.dtors      start:0x7F31598C end:0x7F315990
+	.rodata     start:0x800AB150 end:0x800AB388
+	.bss        start:0x8012DFF4 end:0x8012E0F4
+	.sdata      start:0x80195F7C end:0x80195F84
 
 toshi/TGUISoundFactory.cpp:
 	.vmtext     start:0x7F268718 end:0x7F268898

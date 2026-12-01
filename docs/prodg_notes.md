@@ -11211,3 +11211,49 @@ Older notes above use names that are gone; read them as:
   fonts into lbl_801956C0..D0.
 - `fn_7F02F1DC`/`fn_7F02F1F0` are constructors of the command-array
   iterator (the second takes an end tag), not methods.
+- `game/TGUIScreen.cpp` (was `game/Unk7F26546C.cpp`) is linked as NonMatching:
+  38 of 67 functions verify, 4 are UNVERIFIED only because their targets are
+  statics/own-unit names, and 25 still differ. Both OK checks and
+  `tools/check_link.py` pass. The unit's `.rodata` needs three `bad_alloc`
+  blocks (the two property-specification files' vtables precede the screen
+  file's block), which one source file cannot produce, so it cannot be linked
+  byte-for-byte as Matching yet.
+
+- The unit holds three classes. `TGUIPropertySpec` and
+  `TGUIPropertySpecSimple` (OpenBarnyard's `TGUI/TGUIPropertySpec*.cpp`) are
+  the pooled-string property descriptions; their first constructors write the
+  type before the vtable pointer at +0x24, so the fields live in a data-only
+  base (`TUnk7F26546C`). `TGUIScreen` is OpenBarnyard's root GUI widget: it
+  owns three generic emitters, the input-manager stack, the focus grabs, the
+  pointer and the navigation focus. It derives from `TGUIWidget` (0x98 bytes)
+  and `TGUIInputManager`, whose vtable is the one at +0x98. `TGUIScreen.h`
+  replaces the earlier placeholder, and `TGUIInputManager.h` is the pure
+  interface from OpenBarnyard.
+
+- The stub's mapping of `fn_7F265D40` to `Clone` was wrong: it is the
+  eight-argument `TGUIPropertySpecSimple` constructor. `fn_7F265DB0` is its
+  enumerated constructor, `fn_7F265ECC` its `Clone`, `fn_7F265F10` its `set`
+  and `fn_7F266010` its `validate` (the vtable at `lbl_800AB0E0` settles the
+  order). The vtable of `TGUIScreen` also proves that the parent slots 18-21
+  and 25-28 of main's `TGUIWidget.h` had to be given the arguments their
+  original functions read: `AllowsFocus(widget)`, descendant-addition/
+  removal/removed and `OnButtonPress`/`Repeat`/`Release(event, actions)`.
+  `TGUIScreen`'s generating destructor matched only after removing the hand
+  written emitter/base destructor calls: ProDG emits them from the members.
+
+- OpenBarnyard's names were used for the screen's methods; `Unk7F...` names
+  are used where its decomp has no counterpart (`Unk7F266CE8`,
+  `Unk7F2672C0`, `Unk7F26734C`, `Unk7F267C1C`, `Unk7F267F1C`). `TGUIWidget`'s constructor and copy constructor are declared with their
+  original labels (`fn_7F26E594`, `fn_7F26E6A8`): the screen's constructor and
+  copy constructor call those functions, not an inlined base constructor.
+  `TGUIScreen::Clone` keeps its pool allocator as a single class
+  `operator new` with the original label; no second declaration of that
+  allocator is added here. The +0x1C property field is a plain `TINT` enum
+  count (no union): no unit reads a class pointer at that offset.
+
+  The focus path
+  is a 32-entry static stack (`s_oFocusPath`, a `TUnk8012DFF4` at
+  `0x8012DFF4`); its count is the first word. The property specification
+  field at +0x1C is an `TINT` enum count, not a union with a class pointer:
+  no other unit reads a base-class pointer there. `fn_7F265318` is the screen's `operator new` (a pooled
+  allocator), `fn_7F265368` its `operator delete`.

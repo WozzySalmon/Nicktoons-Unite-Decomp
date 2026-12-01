@@ -11,6 +11,7 @@
 #include "toshi/TScheduler.h"
 #include "toshi/TPString8Pool.h"
 #include "toshi/TStringManager.h"
+#include "toshi/TGUIScreen.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/AApplication.h"
 #include "game/AGoddardSaveState.h"
@@ -64,7 +65,6 @@ void Unk7F1CAAEC(void *a_pState, void *a_pEvent) __asm__("fn_7F1CAAEC");
 void Unk7F1C7134(TVector4 *a_pOut, TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C7134");
 void Unk7F218080(void *a_pUnk1, TUnk7F2AE5C0 *a_pUnk2) __asm__("fn_7F218080");
 void Unk7F23B15C(TUnk80195F00 *a_pUnk) __asm__("fn_7F23B15C");
-void Unk7F267BC0(void *a_pUnk, TINT a_iUnk) __asm__("fn_7F267BC0");
 void Unk7F2AF2A4(const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("fn_7F2AF2A4");
 void Unk7F2AE610(TUnk7F2AE5C0 *a_pObject) __asm__("fn_7F2AE610");
 TUnk7F071634 *Unk7F06FB78(void *a_pWorld) __asm__("fn_7F06FB78");
@@ -127,7 +127,7 @@ void ANickToonsWorldState::OnActivate()
         m_HUDParams.SetFlags(0);
         TUnk801956D8::ms_pSingleton->m_iUnkD0 = 2;
     }
-    Unk7F267BC0(TUnk801956D8::ms_pSingleton->m_pUnk4, 0);
+    ((TGUIScreen *)TUnk801956D8::ms_pSingleton->m_pUnk4)->SetPointerVisible(TFALSE);
     m_iUnk78 = 0;
     if (Unk7F006238(&TUnk801956B4::ms_pSingleton->m_oUnk04) == 1)
         TUnk801956B4::ms_pSingleton->Unk7F02EB94(0);

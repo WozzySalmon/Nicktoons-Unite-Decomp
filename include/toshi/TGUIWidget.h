@@ -3,6 +3,7 @@
 
 #include "toshi/TGUIDeserialisable.h"
 #include "toshi/TDList.h"
+#include "toshi/TInputInterface.h"
 
 // The base of GUI widgets, as in OpenBarnyard (TGUI/TGUIWidget.h). The slots
 // below are the ones the game's input context calls; they are listed here so
@@ -17,6 +18,14 @@ struct TGUIStateVarInfo {
 
 class TGUIWidget : public TGUIDeserialisable {
 public:
+    enum State {
+        State_Enabled = 1,
+        State_Focused = 2,
+        State_Visible = 4,
+        State_Rollover = 8,
+        State_Selected = 0x10
+    };
+
     enum NeighbourDirection {
         NeighbourDirection_North = 0,
         NeighbourDirection_East = 1,
@@ -29,6 +38,9 @@ public:
 
     static TClass ms_oClass;
 
+
+    TGUIWidget() __asm__("fn_7F26E594");
+    TGUIWidget(const TGUIWidget &a_rOther) __asm__("fn_7F26E6A8");
     virtual ~TGUIWidget();
     virtual TBOOL Deserialise(const PProperties *a_pProperties) __asm__("fn_7F271FD4");
     virtual TINT GetPropertyCount() const __asm__("fn_7F2737B4");
@@ -50,19 +62,26 @@ public:
     virtual TBOOL ManagesChildren() const __asm__("fn_7F27638C");
     virtual TBOOL AllowsChildren() const __asm__("fn_7F276394");
     virtual TBOOL AcceptsFocus() const __asm__("fn_7F27639C");
-    virtual void Unk7F273D34() __asm__("fn_7F273D34");
-    virtual void Unk7F273E64() __asm__("fn_7F273E64");
+    // The original's code reads the widget argument in all four slots
+    // (fn_7F273D34, fn_7F273E64, fn_7F273EA4 and fn_7F273EE4).
+    virtual TGUIWidget *AllowsFocus(TGUIWidget *a_pWidget) __asm__("fn_7F273D34");
+    virtual void NotifyDescendantAddition(TGUIWidget *a_pWidget) __asm__("fn_7F273E64");
     virtual void NotifyDescendantRemoval(TGUIWidget *a_pWidget) __asm__("fn_7F273EA4");
-    virtual void Unk7F273EE4() __asm__("fn_7F273EE4");
+    virtual void NotifyDescendantRemoved(TGUIWidget *a_pWidget, TGUIWidget *a_pOldParent)
+        __asm__("fn_7F273EE4");
     virtual void NotifyFocusLost(TGUIWidget *a_pNewFocus, TGUIWidget *a_pOldFocus) __asm__("fn_7F273F24");
     virtual void NotifyFocusGained(TGUIWidget *a_pNewFocus, TGUIWidget *a_pOldFocus) __asm__("fn_7F273F58");
     virtual void Unk7F27412C() __asm__("fn_7F27412C");
-    virtual void Unk7F274130() __asm__("fn_7F274130");
-    virtual void Unk7F274218() __asm__("fn_7F274218");
-    virtual void Unk7F27426C() __asm__("fn_7F27426C");
+    virtual TBOOL OnButtonPress(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
+        __asm__("fn_7F274130");
+    virtual TBOOL OnButtonRepeat(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
+        __asm__("fn_7F274218");
+    virtual TBOOL OnButtonRelease(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
+        __asm__("fn_7F27426C");
     virtual void Unk7F2742C0() __asm__("fn_7F2742C0");
-    virtual void Unk7F274314() __asm__("fn_7F274314");
-    virtual void Unk7F274368() __asm__("fn_7F274368");
+    virtual TBOOL OnAxisMove(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
+        __asm__("fn_7F274314");
+    virtual TBOOL OnPointerMove(TINT a_iX, TINT a_iY) __asm__("fn_7F274368");
     virtual void Unk7F274370() __asm__("fn_7F274370");
     virtual void Unk7F27439C() __asm__("fn_7F27439C");
     virtual void Unk7F274650() __asm__("fn_7F274650");
@@ -99,12 +118,22 @@ public:
     static PropertySet *ms_oPropertySet __asm__("lbl_80195F8C");
     static TGUIWidgetInfo ms_oWidgetInfo __asm__("lbl_8012E28C");
 
-    TUINT8 m_aUnk04[0x4C];   // 0x04..0x4F
+    TUINT8 m_aUnk04[0x38];   // 0x04..0x3B
+    TGUIWidget *m_pParent;   // 0x3C
+    TUINT8 m_aUnk40[0x10];   // 0x40..0x4F
     TDList<StateSlaveInfo> m_oStateSlaves; // 0x50
     TGUIWidgetAction *m_pActionListHead; // 0x58
     TUINT8 m_aUnk5C[0x4];    // 0x5C..0x5F
     TPString8 m_strName;     // 0x60
-    TUINT8 m_aUnk64[0x34];   // 0x64..0x97
+    TINT16 m_iUnk64;         // 0x64
+    TINT16 m_iUnk66;         // 0x66
+    TUINT8 m_aUnk68[0x4];    // 0x68..0x6B
+    TINT16 m_iWidth;         // 0x6C
+    TINT16 m_iHeight;        // 0x6E
+    TUINT8 m_aUnk70[0x1C];   // 0x70..0x8B
+    TBOOL m_bLayoutValid;    // 0x8C
+    TUINT8 m_aUnk90[0x4];    // 0x90..0x93
+    TUINT m_uiState;         // 0x94
 };
 
 // A widget's description, as in OpenBarnyard (TGUIWidgetInfo.h). The fields

@@ -1,18 +1,134 @@
 #ifndef TOSHI_TGUISCREEN_H
 #define TOSHI_TGUISCREEN_H
 
-#include "toshi/Defines.h"
+#define NU_TGUISCREEN_ALLOCATOR __asm__("fn_7F265318")
+
+#include "toshi/TGUIWidget.h"
+#include "toshi/TGUIInputManager.h"
+#include "toshi/TEvent.h"
+#include "toshi/TArray.h"
 #include "toshi/TClass.h"
 
-class TGUIWidget;
+#include "toshi/TUnk8012DFF4.h"
 
-// TGUIScreen's focused widget is at 0x100, as in OpenBarnyard's
-// Toshi/TGUI/TGUIScreen.h (m_pFocusedWidget).
-class TGUIScreen {
+class TGUIInputContext;
+class TGUIDisplayContext;
+class TGUIAudioContext;
+class TGUITextureSection;
+
+// The root widget of a GUI, as in OpenBarnyard's Toshi/TGUI/TGUIScreen.h:
+// it paints the widgets, keeps the focused widget (and the focus grabs),
+// moves the focus with the navigation actions and dispatches the input
+// events to the input managers, the first of which is the screen itself.
+// In this game it has no TNodeList base: the three words after the input
+// manager's vtable at +0x98 are its own list links.
+class TGUIScreen : public TGUIWidget, public TGUIInputManager {
+    TDECLARE_CLASS();
+
 public:
-    static TClass ms_oClass;
-    TUINT8 m_aUnk00[0x100]; // 0x0
-    TGUIWidget *m_pFocusedWidget; // 0x100
+    enum Action {
+        Action_North        = 0x200,
+        Action_East         = 0x400,
+        Action_South        = 0x800,
+        Action_West         = 0x1000,
+        Action_Navigate     = Action_North | Action_East | Action_South | Action_West,
+        Action_PointerMove  = 0x2000,
+        Action_PointerClick = 0x10000
+    };
+
+    enum { MAX_INPUT_MANAGERS = 8 };
+
+    TGUIScreen();
+    TGUIScreen(const TGUIScreen &a_rcOther);
+    virtual ~TGUIScreen();
+    // The pool allocator is fn_7F265318; the macro keeps this single
+    // declaration from being mistaken for another name of that function.
+    static void *operator new(TUINT a_uiSize) NU_TGUISCREEN_ALLOCATOR;
+    void operator delete(void *a_pThis) __asm__("fn_7F265368");
+
+    virtual TBOOL Deserialise(const PProperties *a_pProperties);
+    virtual TBOOL Serialise(PProperties *a_pProperties);
+    virtual PropertySet *GetPropertyInfoSet() const;
+    virtual PropertySet *GetPropertyInfoOrderedSet() const;
+    virtual void *GetWidgetInfo();
+    virtual TGUIWidget *Clone() const;
+
+    // TGUIScreen is also the first input manager of its own stack.
+    virtual TBOOL DoButtonPress(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions);
+    virtual TBOOL DoButtonRepeat(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions);
+    virtual TBOOL DoButtonRelease(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions);
+    virtual TBOOL DoAxisMove(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions);
+    virtual TBOOL DoPointerMove(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions);
+    virtual void DoRolloverUpdate();
+
+    virtual TGUIWidget *AllowsFocus(TGUIWidget *a_pWidget);
+    virtual void NotifyDescendantAddition(TGUIWidget *a_pWidget);
+    virtual void NotifyDescendantRemoval(TGUIWidget *a_pWidget);
+    virtual void NotifyDescendantRemoved(TGUIWidget *a_pWidget, TGUIWidget *a_pOldParent);
+    virtual TBOOL OnButtonPress(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions);
+    virtual TBOOL OnButtonRepeat(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions);
+    virtual TBOOL OnButtonRelease(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions);
+    virtual void Pack();
+    virtual void Layout();
+
+    // TGUIScreen's own functions (OpenBarnyard's names).
+    void Unk7F266CE8(TGUIWidget *a_pWidget);
+    void ChangeWidgetFocus(TGUIWidget *a_pWidget, TBOOL a_bExact);
+    TBOOL MoveFocus(TGUIWidget::NeighbourDirection a_eDirection);
+    void Unk7F2672C0(TGUIWidget *a_pWidget);
+    void Unk7F26734C(TGUIWidget *a_pWidget);
+    TBOOL NotifyInputEvent(TInputInterface::InputEvent *a_pEvent);
+    void SetInputContext(TGUIInputContext *a_pInputContext);
+    TBOOL SetPointerPosition(TINT a_iX, TINT a_iY);
+    TBOOL SetPointerVisible(TBOOL a_bVisible);
+    void Unk7F267C1C(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY);
+    void ApplyPointerAccel(TINT &a_rX, TINT &a_rY);
+    void Unk7F267F1C(TGUIWidget *a_pWidget);
+    TGUIWidget *Unk7F2746FC(TINT a_iX, TINT a_iY, TINT *a_pX, TINT *a_pY,
+                            TINT a_iMask1, TINT a_iMask2) __asm__("fn_7F2746FC");
+    void NotifyFocusGained();
+    TGUIInputManager *GetInputManager();
+    void PushInputManager(TGUIInputManager *a_pManager);
+    void PopInputManager(TGUIInputManager *a_pManager);
+
+    // The three words between the input manager's vtable and the first
+    // emitter are the screen's links in its owner's list.
+    void *m_pUnk9C;                          // 0x9C
+    TGUIScreen *m_pUnkA0;                    // 0xA0
+    TGUIScreen *m_pUnkA4;                    // 0xA4
+    TGenericEmitter m_oFocusChangeEmitter;   // 0xA8
+    TGenericEmitter m_oRolloverEmitter;      // 0xB4
+    TGenericEmitter m_oScreenPaintEmitter;   // 0xC0
+    TGUIDisplayContext *m_pDisplayContext;   // 0xCC
+    TGUIAudioContext *m_pAudioContext;       // 0xD0
+    TGUIInputContext *m_pInputContext;       // 0xD4
+    TINT m_iInputManagerTop;                 // 0xD8
+    TGUIInputManager *m_apInputManagers[MAX_INPUT_MANAGERS]; // 0xDC
+    TGUIWidget *m_pFocusedWindow;            // 0xFC
+    TGUIWidget *m_pFocusedWidget;            // 0x100
+    TGUIWidget *m_pPointerGrabWidget;        // 0x104
+    TArray<TGUIWidget *> m_aFocusGrabs;      // 0x108
+    TGUIWidget *m_pWidgetUnderPointer;       // 0x118
+    TBOOL m_bRolloverUpdated;                // 0x11C
+    TBOOL m_bAllowRolloverUpdate;            // 0x120
+    TINT m_iPointerX;                        // 0x124
+    TINT m_iPointerY;                        // 0x128
+    TFLOAT m_fPointerSpeed;                  // 0x12C
+    TINT16 m_iNavigateSound;                 // 0x130
+    TINT16 m_iNavigateFailSound;             // 0x132
+    TGUITextureSection *m_pPointerImage;     // 0x134
+    TINT m_iPointerHotSpotX;                 // 0x138
+    TINT m_iPointerHotSpotY;                 // 0x13C
+    TBOOL m_bPointerVisible;                 // 0x140
+    TGUIWidget *m_pPaintContinuation;        // 0x144
+    TINT m_iUnknown;                         // 0x148
+    TINT m_iPointerAccelThreshold1;          // 0x14C
+    TINT m_iPointerAccelThreshold2;          // 0x150
+    TINT m_iPointerAccelMode;                // 0x154
+
+    static PropertySet *ms_oPropertySet;
+    static PropertySet *ms_oPropertySetOrdered;
+    static TGUIWidgetInfo ms_pWidgetInfo;
 };
 
 #endif

@@ -11,6 +11,7 @@ class TGUIStyle;
 class TGUITextureFactory;
 class TGUITextureSection;
 class TGUIWidgetInfo;
+class TGUISoundFactory;
 
 // The parts of TGUIManager (a singleton, as in OpenBarnyard's
 // TGUI/TGUIManager.h) used by the style and dialog blocks. None of these
@@ -40,6 +41,8 @@ public:
         __asm__("fn_7F264D24");
     static TGUIManager *ms_pSingleton __asm__("lbl_80195F70");
 
+    TGUISoundFactory *GetSoundFactory() { return m_pSoundFactory; }
+
     void AddStyleInstance(TGUIStyle *a_pStyle) __asm__("fn_7F2643A0");
     TNodeList<TGUIStyle> *GetStyleInstanceList() __asm__("fn_7F26495C");
 
@@ -56,7 +59,9 @@ public:
     TNodeList<TGUITextureSection> *GetTextureSectionList() __asm__("fn_7F26496C");
     TGUITextureFactory *GetTextureFactory() __asm__("fn_7F26498C");
 
-    TUINT8 m_aUnk04[0x6C];       // 0x4
+    TUINT8 m_aUnk04[0x14];       // 0x4..0x17
+    TGUISoundFactory *m_pSoundFactory; // 0x18
+    TUINT8 m_aUnk1C[0x54];      // 0x1C..0x6F
     TGUIActionMap *m_pActionMap; // 0x70
 };
 
