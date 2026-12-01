@@ -32,7 +32,7 @@ public:
 };
 
 
-class TUnk7F0AFC6C;
+class APlayerBehaviour;
 class AAIMoveProbe;
 class AAINavigator;
 class AAISteer;
@@ -53,7 +53,7 @@ public:
     TBOOL Unk7F074B94(const TClass *a_pClass, TObject *a_pOwner, TObject *&a_rpOut);
 
     TUnk7F074AB4 *m_pMotor;       // 0x0 (entity 0x9C)
-    TUnk7F0AFC6C *m_pBehaviour;   // 0x4 (entity 0xA0): the AAIBehaviour
+    APlayerBehaviour *m_pBehaviour;   // 0x4 (entity 0xA0): the AAIBehaviour
     AAIMoveProbe *m_pMoveProbe;   // 0x8 (entity 0xA4)
     AAINavigator *m_pNavigator;   // 0xC (entity 0xA8)
     AAISteer *m_pSteer;           // 0x10 (entity 0xAC)

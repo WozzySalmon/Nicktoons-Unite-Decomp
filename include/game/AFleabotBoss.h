@@ -32,7 +32,7 @@ public:
     virtual void Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut); // slot 33
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
     virtual void Unk7F084690(); // slot 46
-    virtual void Unk7F07DD00(); // slot 98
+    virtual void Unk7F07DD00(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
     virtual void Unk7F07C2F0(TINT a_iUnk); // slot 133
     virtual void *Unk7F079730(); // slot 134
     virtual void Unk7F0797A4(); // slot 136

@@ -63,7 +63,10 @@ public:
     // ghost-rat schedule calls it with (return vector, delta) in f1.
     virtual TVector4 Unk7F1B7858(TFLOAT a_fDeltaTime); // slot 19
 
-    virtual void Unk7F1B79E8(); // slot 20
+    // Returns a point near a player in the hidden result (r3). Writes the
+    // player index and the distance through the two pointers when they
+    // are set (APlayerSchedule passes 0 or a float preset to 1.0f).
+    virtual TVector4 Unk7F1B79E8(TINT *a_piPlayer, TFLOAT *a_pfDistance); // slot 20
     // fn_7F1B9338 returns the pointer at 0xC4->0x8; APlanktonSchedule's
     // fn_7F10A914 passes it to the behaviour's slot 49.
     virtual void *Unk7F1B9338(); // slot 21

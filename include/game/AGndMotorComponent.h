@@ -2,6 +2,7 @@
 #define GAME_AGNDMOTORCOMPONENT_H
 
 #include "game/AMotorComponent.h"
+#include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 
 // The motor component at AActor::m_pMotor, and the component the owner's
@@ -15,7 +16,9 @@ public:
     // Slot 47 in AGndMotorComponent's real vtable (lbl_8005BEE8).
     virtual void Unk7F0BABB4() __asm__("fn_7F0BABB4");
 
-    TUINT8 m_aUnk18[0x16C - 0x18]; // 0x18..0x16B
+    TUINT8 m_aUnk18[0x8C - 0x18]; // 0x18..0x8B
+    TObject *m_pUnk8C;            // 0x8C: child checked by APlayerBehaviour
+    TUINT8 m_aUnk90[0x16C - 0x90]; // 0x90..0x16B
     TINT m_iUnk16C;               // 0x16C: read by AWeaponQuarterBackGear
     TVector4 m_vUnk170;           // 0x170: read by AWeaponQuarterBackGear
     TUINT8 m_aUnk180[0x190 - 0x180];

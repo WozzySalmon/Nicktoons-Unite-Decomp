@@ -14,7 +14,7 @@
 #include "game/ASandyBehaviourEscort.h"
 #include "game/ASanyEscortSchedule.h"
 #include "game/TUnk7F074AB4.h"
-#include "game/TUnk7F0AFC6C.h"
+#include "game/APlayerBehaviour.h"
 #include "game/TUnk7F069E78.h"
 #include "game/TUnk7F0154C0.h"
 #include "game/TUnk80195D14.h"

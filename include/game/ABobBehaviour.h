@@ -2,6 +2,7 @@
 #define GAME_ABOBBEHAVIOUR_H
 
 #include "game/APlayerBehaviour.h"
+#include "game/ANTCharEntity.h"
 
 // Bob's behaviour (0x1110 bytes). Its vtable is _vt.13ABobBehaviour;
 // tools/vtdiff.py against APlayerBehaviour (lbl_8005B150) gives the two

@@ -483,7 +483,7 @@ TFLOAT APopper::Unk7F080490(TINT a_iUnk)
 inline void APopper::Unk7F0BEBC0() {}
 inline TINT APopper::Unk145() { return 0x17; }
 inline TINT APopper::Unk7F08470C() { return Unk7F0C0840(); }
-inline void APopper::Unk7F07DD00() { Unk7F07E24C(); }
+inline void APopper::Unk7F07DD00(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/) { Unk7F07E24C(); }
 inline void APopper::Unk7F07F1A4() {}
 inline TFLOAT APopper::Unk7F080494() { return -1.0f; }
 inline TINT APopper::Unk7F080484() { return 1; }

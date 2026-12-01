@@ -32,7 +32,7 @@ public:
     virtual void Unk7F084690(); // slot 46
     virtual void Unk7F084708(); // slot 55
     virtual TBOOL Unk7F085EEC(void *a_pUnk); // slot 76
-    virtual void Unk7F07DD00(); // slot 98 (inline)
+    virtual void Unk7F07DD00(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98 (inline)
     virtual void Unk7F07C2F0(TINT a_iState); // slot 133
     virtual AWalkerBehaviour *Unk7F079730(); // slot 134
     virtual void Unk7F0797A4(); // slot 136
@@ -84,6 +84,6 @@ public:
 // The original's inline virtual functions, emitted after its static
 // initialiser in this order.
 inline TINT AWalker::Unk145() { return 0x12; }
-inline void AWalker::Unk7F07DD00() { static_cast<ANTCharEntity *>(this)->Unk7F07E24C(); }
+inline void AWalker::Unk7F07DD00(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/) { static_cast<ANTCharEntity *>(this)->Unk7F07E24C(); }
 
 #endif

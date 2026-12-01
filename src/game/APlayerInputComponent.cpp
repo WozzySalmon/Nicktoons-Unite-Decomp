@@ -80,7 +80,7 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
 
     APlayerEntity *pPlayer = (APlayerEntity *)m_pUnk0C;
     TINT iPlayerState = pPlayer->Unk7F084688();
-    pPlayer->Unk7F07EA70(); // main declares slot 106 without a result
+    pPlayer->Unk7F07EA70();
     if (iPlayerState != 0) {
         Unk7F0BBC78();
         return;

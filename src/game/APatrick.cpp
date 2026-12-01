@@ -4,7 +4,7 @@
 #include "game/APatrick.h"
 #include "game/AFlyThroughState.h"
 #include "game/APropInteractable.h"
-#include "game/TUnk7F0AFC6C.h"
+#include "game/APlayerBehaviour.h"
 #include "game/TUnk80195718.h"
 #include "game/ARandom.h"
 #include "game/AApplication.h"

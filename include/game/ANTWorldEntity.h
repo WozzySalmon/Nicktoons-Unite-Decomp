@@ -18,7 +18,7 @@ class AAIMoveProbe;
 class AAISteer;
 class AAINavigator;
 class AMotorComponent;
-class TUnk7F0AFC6C;
+class APlayerBehaviour;
 class ASSeq;
 
 // ANTWorldEntity's first base: 0x14 bytes of data, then its vtable pointer

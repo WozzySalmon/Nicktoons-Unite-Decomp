@@ -14,7 +14,7 @@
 #include "toshi/TMath.h"
 #include "game/AAnimatableObject.h"
 #include "game/ADoomsdayTrooper.h"
-#include "game/TUnk7F0AFC6C.h"
+#include "game/APlayerBehaviour.h"
 #include "game/ADoomsdayTrooperBehaviour.h"
 #include "game/ADoomsdayTrooperSchedule.h"
 #include "game/AAIPathFinder.h"

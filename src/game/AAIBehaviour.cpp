@@ -139,7 +139,7 @@ TVector4 AAIBehaviour::Unk7F1B7858(TFLOAT a_fDeltaTime)
     return vOut;
 }
 
-void AAIBehaviour::Unk7F1B79E8()
+TVector4 AAIBehaviour::Unk7F1B79E8(TINT *a_piPlayer, TFLOAT *a_pfDistance)
 {
     TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
     TINT iCandidate = lbl_801984F8[0];
@@ -168,9 +168,15 @@ void AAIBehaviour::Unk7F1B79E8()
         if (Unk7F095A74(&pPlayers->m_aiControllers[iFound], &vOut, iRange, m_pUnk0C, fRadius) != -1) {
             m_iUnkD4 = iFound;
             TINT iPlayer = (iFound <= 3) ? pPlayers->m_aiControllers[iFound] : 0;
+            if (a_piPlayer != TNULL)
+                *a_piPlayer = iPlayer;
             TMatrix44 oMatrix = ((ANTWorldEntity *)pPlayer)->Unk7F083F24();
             TVector4 vDir;
             TMatrix44::Unk7F293658(vDir, oMatrix, vDir);
+            // The original calls Normalise and stores the length its square
+            // root left in f1; NormaliseMag returns the same value.
+            if (a_pfDistance != TNULL)
+                *a_pfDistance = vDir.NormaliseMag();
             TVector4 vResult;
             {
                 TVector4 vOffset;
@@ -186,11 +192,13 @@ void AAIBehaviour::Unk7F1B79E8()
                 vDir.Multiply(vOffset);
                 vResult = ((ANTWorldEntity *)pPlayer)->m_vTranslation + vDir;
             }
-            return;
+            return vResult;
         }
     }
+    if (a_piPlayer != TNULL)
+        *a_piPlayer = 0;
     m_iUnkD4 = -1;
-    return;
+    return ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
 }
 
 void AAIBehaviour::Unk7F1B7DA0()

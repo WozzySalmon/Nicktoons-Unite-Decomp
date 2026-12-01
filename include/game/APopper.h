@@ -22,7 +22,7 @@ public:
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void Unk7F084690(); // slot 46
     virtual TINT Unk7F08470C(); // slot 56
-    virtual void Unk7F07DD00(); // slot 98
+    virtual void Unk7F07DD00(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
     virtual void Unk7F07F1A4(); // slot 103
     virtual TINT Unk7F080484(); // slot 111
     virtual void Unk7F08048C(); // slot 113

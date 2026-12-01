@@ -726,10 +726,13 @@ game/AJimmySchedule.cpp:
 	.rodata     start:0x8005AF30 end:0x8005AFE8
 	.bss        start:0x80127938 end:0x80127968
 
-game/Unk7F0AFAF8.cpp:
+game/APlayerBehaviour.cpp:
 	.vmtext     start:0x7F0AFAF8 end:0x7F0B2868
 	.ctors      start:0x7F314AD0 end:0x7F314AD4
 	.dtors      start:0x7F3153B4 end:0x7F3153B8
+	.rodata     start:0x8005B018 end:0x8005B318
+	.bss        start:0x80127968 end:0x801279A8
+	.sdata      start:0x80195A54 end:0x80195A90
 
 game/APlayerSchedule.cpp:
 	.vmtext     start:0x7F0B2868 end:0x7F0B48CC

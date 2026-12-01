@@ -73,7 +73,7 @@ public:
     virtual void Unk7F0803DC(TINT a_iState) __asm__("fn_7F0803DC"); // slot 95
     virtual void Unk7F07CB10() __asm__("fn_7F07CB10"); // slot 96
     virtual TINT Unk7F08045C() __asm__("fn_7F08045C"); // slot 97: APropBreakable subtracts its result
-    virtual void Unk7F07DD00() __asm__("fn_7F07DD00"); // slot 98
+    virtual void Unk7F07DD00(TINT a_iUnk, const TVector4 *a_pUnk) __asm__("fn_7F07DD00"); // slot 98
     virtual void Unk7F07E24C() __asm__("fn_7F07E24C"); // slot 99
     virtual void Unk7F07E374() __asm__("fn_7F07E374"); // slot 100
     virtual void Unk7F07E49C() __asm__("fn_7F07E49C"); // slot 101
@@ -81,7 +81,7 @@ public:
     virtual void Unk7F07F1A4() __asm__("fn_7F07F1A4"); // slot 103
     virtual TBOOL Unk7F080464() __asm__("fn_7F080464"); // slot 104
     virtual TBOOL Unk7F08046C() __asm__("fn_7F08046C"); // slot 105
-    virtual void Unk7F07EA70() __asm__("fn_7F07EA70"); // slot 106
+    virtual TBOOL Unk7F07EA70() __asm__("fn_7F07EA70"); // slot 106
     virtual TINT Unk7F080474() __asm__("fn_7F080474"); // slot 107: AGhost's fn_7F0D945C and AGhostGuard's override return r3
     virtual void Unk7F08047C() __asm__("fn_7F08047C"); // slot 108
     virtual void Unk7F07F678(TINT a_iUnk) __asm__("fn_7F07F678"); // slot 109: fn_7F07F678 reads r4
@@ -126,6 +126,7 @@ public:
     virtual void Unk7F07F5BC(TINT a_iUnk) __asm__("fn_7F07F5BC"); // slot 142
     virtual void Unk7F080548() __asm__("fn_7F080548"); // slot 143
     virtual void Unk7F07BFF8() __asm__("fn_7F07BFF8"); // slot 144
+    void Unk7F07FAF0() __asm__("fn_7F07FAF0");
 
     // Component setup helpers (their code is in game/Unk7F0768D4.cpp).
     void Unk7F079494() __asm__("fn_7F079494");

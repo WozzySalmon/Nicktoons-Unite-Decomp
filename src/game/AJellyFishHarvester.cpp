@@ -35,7 +35,7 @@
 #include "game/TUnk80195D14.h"
 #include "game/TUnk80195D40.h"
 #include "game/TUnk80195DB8.h"
-#include "game/TUnk7F0AFC6C.h"
+#include "game/APlayerBehaviour.h"
 #include "game/TUnk8019599C.h"
 #include "game/AShield.h"
 
@@ -338,7 +338,7 @@ void AJellyFishHarvester::Unk7F0E4AA8()
 {
     if (m_pModel550 == TNULL || m_pModel554 == TNULL || m_pModel558 == TNULL)
         return;
-    TUnk7F0AFC6C *pBehaviour = m_oComponents.m_pBehaviour;
+    APlayerBehaviour *pBehaviour = m_oComponents.m_pBehaviour;
     void *pTarget = pBehaviour->Unk7F1B9338();
     if (pTarget == TNULL) {
         AAIBehaviour *pAI = (AAIBehaviour *)pBehaviour;
@@ -827,5 +827,5 @@ TINT AJellyFishHarvester::Unk7F08466C() { return m_iUnk410 != 0; }
 TINT AJellyFishHarvester::Unk7F084674() { return m_iUnk410 == 2; }
 TINT AJellyFishHarvester::Unk7F0C0840() { return Unk7F084674(); }
 TINT AJellyFishHarvester::Unk7F08470C() { return 0; }
-void AJellyFishHarvester::Unk7F07DD00() { Unk7F07E24C(); }
+void AJellyFishHarvester::Unk7F07DD00(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/) { Unk7F07E24C(); }
 TINT AJellyFishHarvester::Unk7F084664() { return 1; }

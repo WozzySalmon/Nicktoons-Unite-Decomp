@@ -40,6 +40,10 @@ public:
     // Both clear the player's teleport/harvest state (fn_7F0A33DC,
     // fn_7F0A5E1C), called by APropPlayerTeleport.
     void Unk7F0A33DC() __asm__("fn_7F0A33DC");
+    void Unk7F0A69BC(ANTWorldEntity *a_pOwner) __asm__("fn_7F0A69BC");
+    TINT Unk7F0A69E0() __asm__("fn_7F0A69E0");
+    void Unk7F0A6998(ANTCharEntity *a_pTarget) __asm__("fn_7F0A6998");
+    void *Unk7F0A6A04(ANTCharEntity *a_pTarget) __asm__("fn_7F0A6A04");
     void Unk7F0A5E1C() __asm__("fn_7F0A5E1C");
 
     // Distance from this player's translation to the current camera.

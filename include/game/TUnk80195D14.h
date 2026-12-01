@@ -43,6 +43,8 @@ public:
     TINT Unk7F1C69C4(void *a_pController) __asm__("fn_7F1C69C4");
     void Unk7F1C6110(TINT a_iPlayer, TINT a_iValue) __asm__("fn_7F1C6110");
     static void Unk7F1C7134(TVector4 &a_rOut, TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C7134");
+    TBOOL Unk7F1C6644(const TVector4 &a_rPos, TINT a_iUnk) __asm__("fn_7F1C6644");
+    TINT Unk7F1C6A0C() __asm__("fn_7F1C6A0C");
     APlayerEntity *Unk7F1C67D4(const TVector4 &a_rPosition, TBOOL a_bCheck81,
                                TBOOL a_bCheck45, TFLOAT a_fMaxDistance) __asm__("fn_7F1C67D4");
     APlayerEntity *Unk7F1C6AEC(TINT a_iId) __asm__("fn_7F1C6AEC");

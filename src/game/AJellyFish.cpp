@@ -12,7 +12,7 @@
 #include "toshi/TRef.h"
 #include "game/AAnimatableObject.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F0AFC6C.h"
+#include "game/APlayerBehaviour.h"
 #include "game/AJellyFish.h"
 #include "game/TUnk7F129738.h"
 #include "game/AJellyFishBehaviour.h"

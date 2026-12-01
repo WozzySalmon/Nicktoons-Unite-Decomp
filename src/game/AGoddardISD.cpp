@@ -9,7 +9,7 @@
 #include "game/AGoddardISDSchedule.h"
 #include "game/AAIPathFinder.h"
 #include "game/AAnimationBreakpointFrame.h"
-#include "game/TUnk7F0AFC6C.h"
+#include "game/APlayerBehaviour.h"
 #include "game/TUnk80195B4C.h"
 #include "game/TUnk80195C20.h"
 #include "game/TUnk80195DB8.h"

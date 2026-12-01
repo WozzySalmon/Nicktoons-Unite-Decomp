@@ -31,6 +31,8 @@ public:
     TVector4 m_vecUnk40;    // 0x40
     TUINT8 m_aUnk50[0x48];  // 0x50..0x97
     TFLOAT m_fUnk98;        // 0x98
+    TUINT8 m_aUnk9C[0x14]; // 0x9C
+    TVector4 m_aBoxes[4]; // 0xB0: read by APlayerBehaviour
 };
 
 // 0x90 bytes, as in the game. The code is in

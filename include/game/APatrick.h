@@ -2,7 +2,7 @@
 #define GAME_APATRICK_H
 
 #include "game/ASandy.h"
-#include "game/TUnk7F0AFC6C.h"
+#include "game/APlayerBehaviour.h"
 
 // Patrick, one of the player characters (0x320 bytes). Its unit,
 // game/Unk7F09A928.cpp, registers the class with TClass; the functions and

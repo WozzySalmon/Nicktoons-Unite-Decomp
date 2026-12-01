@@ -11655,3 +11655,133 @@ Findings worth keeping:
     `s_oCameraDirection` (0x800E8A70) and `lbl_80196B64` at run time; plain
     constant initialisers are emitted into `.data` instead, so it still
     differs by 18 instructions.
+- `game/Unk7F0AFAF8.cpp` has its real source but stays NonMatching (rebased: schedule slot-14 call replaced with the slot-13 call the original makes): 15 of 51
+  functions match byte for byte (the class registration, slots 12/14/9,
+  `Unk7F0B05B4`, `Unk7F0B067C`, `Unk7F0B10DC`, `Unk7F0B1A94`, `Unk7F0B1C28`,
+  the search object's destructor and `Unk7F0B2194`, plus the static
+  initialiser's helpers). The other helpers have their logic and calls
+  recovered but differ in register allocation and data layout. The unit is
+  linked as NonMatching; the final `main.dol` and `vmtext.bin` checks pass.
+  - The class is the 0x1110-byte AI behaviour shared by the four players.
+    `APlayerBehaviour+0x130` holds a 0xFE0-byte target-search object whose
+    compiler-written destructor is fn_7F0B2034; it is a separate class here
+    (`TUnk7F0B2034`) so that the destructor is a real destructor.
+  - `fn_7F0B21B0` (222 of 302 instructions) and `fn_7F0B1334` are written from
+    their m2c drafts, including the component search, the candidate loop and
+    the collision query. Their remaining differences are the shared headers'
+    declarations and register allocation.
+  - Four shared declarations do not match this unit's code: slot 20
+    (`Unk7F1B79E8`) returns a `TVector4` by value (hidden pointer in r3), slot
+    13 of AAISchedule and slot 58 of AEnemy take/return values the headers do
+    not declare, and slot 40 of APlayerBehaviour takes an argument. Those
+    headers were left unchanged because the derived behaviour objects are
+    already linked and exact.
+  - The original initialises the search object with scalar zero stores, not
+    `TVector4::VEC_ZERO` or a vector constructor: assigning a `TVector4`
+    produces a stack temporary and 27 instructions instead of 15.
+  - Calling a base constructor explicitly inside a constructor body creates a
+    temporary (two base-constructor calls plus a cleanup); the implicit base
+    call is the only correct form.
+  - Exact float constants, read from `fncmp.original_bytes`:
+    `lbl_8005B0B4 = -1.0f`, `lbl_8005B0C4 = 2.5f`, `lbl_8005B0C8 = 25.0f`,
+    `lbl_8005B0CC = 6.0f`, `lbl_8005B0D0 = 0.0f`, `lbl_8005B0D4 = 0.5f`,
+    `lbl_8005B0D8 = 1.5f`, `lbl_8005B0DC = 0.15f`, `lbl_8005B0E4 = -0.3f`.
+    Using 5.0f/0.5f/0.75f from neighbouring slots fails fncmp's `$$` check.
+  - This unit's `.rodata` has "[ERROR] %s is too long, ..." (with "too"), not
+    TRenderName.h's "to long". `game/TUnk7F0AFAF8.h` declares the guard and a
+    TSTRIPPED stand-in for the exact string plus the two HAL names; changing
+    TRenderName.h would change every render unit's data.
+  - Inline members of a class with no emitted vtable are not written out just
+    because a TSTRIPPED function calls them (fn_7F0B2760). Defining it out of
+    line after the TClass object puts it after the static initialiser.
+  - `link_unit.py` cannot undo ranges or split labels: assigning `.rodata`
+    /`.bss` ranges to a NonMatching unit inserted extra data-object boundaries
+    and shifted main.dol by 0x60 bytes. The unit's original splits block and
+    the data labels the tool split were restored; `link.json` therefore keeps
+    the original file name, with the class function names already renamed in
+    `symbols.txt`.
+  - ProDG sometimes truncates its temporary assembly output (fncmp then raises
+    FileNotFoundError on `out_3.7.o`, or ngcas segfaults on a truncated final
+    label). Recompiling after a full source edit cleared it; a stale compiled
+    object can hide a missing include or a truncated compile.
+  - Byte-arithmetic casts were replaced with typed members:
+    `TUnk7F074AB4::m_pUnk8C`, `TUnk7F0AEBDCNode` now derives from
+    `T2DList<TUnk7F0AEBDCNode>::Node`, `TUnk80195960::m_pUnk164` points at a
+    `TUnk7F0AFDF0Boxes` with `m_aBoxes` at +0xB0, and `AAIBehaviour` has
+    `m_fUnkD0`/`m_iUnkD4` at 0xD0/0xD4. The only byte casts left are the two
+    accepted enemy owner adjustments in slot 42, each with a comment.
+  - Schedule calls follow the vtable offsets in the original: `+0x68` is
+    `Unk7F1C168C(TINT)` (slot 13) and `+0x60` is `Unk7F1C1548(TINT)` (slot 12).
+    This unit passes 0x73 and 4 in slot 35, 2 in slot 47, 0x72 in `fn_7F0B1AA0`
+    and the selected schedule id in `fn_7F0B1334`; there is no argument-less
+    call to either slot. Main's declarations are used unchanged.
+  - After the rebase, main's APlayerBehaviour.h slot declarations were used.
+    The functions this unit defines are declared without `__asm__` labels and
+    renamed in symbols.txt to their compiled names (as the checker requires);
+    the slot labels main had are therefore not kept on those definitions.
+    Slot 40 keeps main's no-argument declaration: fn_7F0B0CE4's r4 is only
+    available to the AMiniFleabotBehaviour change in another unit.
+  - External calls now use the classes that own them: the list at
+    lbl_80127998 is `TUnk7F0AEBDCList`, the collision query is
+    `TUnk801958E8::Unk7F062DA0`, the schedule probe is
+    `AAISchedule::Unk7F0B4634`, the steering nodes are
+    `TUnk80195C58::Unk7F1AE1A8`, and the event broadcaster is
+    `TUnk80195D48::Unk7F1D9870`. The node's entity pointer at +8 is
+    `TUnk80195B28Inner::m_pUnk08` (a union with m_fUnk8).
+  - Latest rebase: main declares slot 40 as
+    `Unk7F1B9C64(TUnk7F0AEBDCNode *)` and slot 41 as returning that node, so
+    slot 40 now performs the full deregister/register/store sequence and is
+    code-identical (UNVERIFIED only for the .bss global). Slot 1AA0 walks the
+    entity's components with `T2SList<ANTEntityComponent>::Iterator`.
+  - The target registry's class is main's `TUnk7F1C2928` (the duplicate
+    declarations in the added headers were removed); this unit's global is
+    `TUnk7F1C2928 s_aAPlayerBehaviourList` at its own address. The teleport
+    boxes are members of main's `TUnk7F01F518` in
+    ASBL1SandyEscortState.h (`m_aBoxes` at +0xB0), not a new class.
+  - `fncmp` now marks Init/Deinit/slot 40 UNVERIFIED only because the renamed
+    .bss label is our class-prefixed global; the instructions match exactly.
+  - Slot 20 returns `TVector4` (hidden return pointer in r3), slots 43/44/45
+    return `TFLOAT`; main's AAIBehaviour.h and APlayerBehaviour.h now use
+    those signatures and the unit returns the values it computes. The enemy
+    value table is `s_afAPlayerBehaviourValues[4]`, so slot 43 indexes a real
+    float array instead of byte arithmetic.
+  - The target registry's register/query functions take `ANTCharEntity *`
+    (main's TUnk7F1C2928.h); the +0x124 behaviour member is
+    `TUnk7F0AFC6C::m_iUnk124` and AAIBehaviour has `m_iUnkD4` at 0xD4. No
+    `(void)x;` discards remain.
+  - Final rebase: main's TUnk7F0AFC6C.h is untouched; `ANTWorldEntity::m_pUnkA0`
+    is now `APlayerBehaviour *` (the include at the end of ANTWorldEntity.h and
+    ANTCharEntity.h in the two derived behaviour headers keep all units
+    compiling). The motor's +0x8C child pointer is on `AGndMotorComponent`.
+    - The guard that hid TRenderName.h is gone: all four strings are emitted by
+      TSTRIPPED inline members of TUnk7F0AFAF8.h. The class table now has a real
+      union element type, the search array has TUnk7F0B2034Pair elements, and
+      the unit's constants are class-prefixed statics or literals.
+  - The enemy table is now a struct with three `TClass *` members and one
+    `const TFLOAT *`, not a union. Slot 49 takes the target as an argument and
+    returns TBOOL, as its asm shows; the compiler-written destructor now calls
+    the search object's destructor only once. Both functions match exactly.
+  - The search object has two distinct arrays: `m_aUnk04` (count at +0x0,
+    8-byte pairs at +0x4, cleared by fn_7F0B2668) and `m_iUnkFA4` /
+    `m_papNodesFA8` (fn_7F0B21B0's node array). Their members have real types;
+    no unions remain in the unit's headers.
+  - Latest pass: the remaining object-first helpers were made members of the
+    classes that own them (TUnk80195C58, TUnk80195D14, APlayerEntity,
+    TUnk7F0B2034, TUnk7F21D4E8). The old TUnk7F0AFC6C.h is now a one-line
+    compatibility include of APlayerBehaviour.h; no other source file was
+    changed, and fncmp on AJellyFish/APatrick/ASBL1BoulderChaseState/
+    ABikiniBottomRebelEntity/ADannyBehaviour keeps its verified functions.
+  - The four remaining own externs became class-prefixed statics; the target
+    list's `m_pUnk24` is a typed `TUnk7F0AEBDCNodeList`, and the search object's
+    +0x4 array is typed so no pointer casts are needed. ASBL1SandyEscortState.h's
+    TUnk7F01F518 grew to 0xF0 because fn_7F0AFDF0 loads four TVector4 teleport
+    boxes from lbl_80195960+0x164+0xB0; its other users' offsets are unchanged.
+  - TUnk7F01F518's size is proved by fn_7F0AFDF0: 7F0AFEEC loads
+    lbl_80195960+0x164, 7F0AFF00 adds 0xB0, and the four-iteration loop at
+    7F0AFF04..7F0AFF58 reads `lfs` at +0x0/+0x4 with a +0x10 stride, reaching
+    byte 0xEC of the object (rounded size 0xF0). Other users only read lower
+    offsets and still compile with the same VERIFIED functions.
+  - link.json lists .rodata/.data/.sdata/.bss for the unit; dtk rejects the
+    .data range with a cyclic link-order error (the unit has no .data symbols),
+    so only .rodata/.sdata/.bss are applied to splits.txt. The unit's own
+    .sdata values are class-prefixed statics in its compiled object.

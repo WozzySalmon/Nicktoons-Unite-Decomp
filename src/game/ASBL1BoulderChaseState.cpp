@@ -9,7 +9,7 @@
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
 #include "toshi/T2GlobalAllocator.h"
-#include "game/TUnk7F0AFC6C.h"
+#include "game/APlayerBehaviour.h"
 
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 extern const TCHAR *lbl_80195DC8 __asm__("lbl_80195DC8");

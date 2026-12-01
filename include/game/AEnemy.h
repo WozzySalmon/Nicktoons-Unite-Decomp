@@ -56,7 +56,7 @@ public:
     virtual void Unk7F084714(TINT a_iUnk) __asm__("fn_7F0BF770"); // slot 58
     virtual void Unk7F084718() __asm__("fn_7F0BF8DC"); // slot 59
     virtual TBOOL Unk7F080388() __asm__("fn_7F0C0824"); // slot 81
-    virtual void Unk7F07DD00() __asm__("fn_7F0C061C"); // slot 98
+    virtual void Unk7F07DD00(TINT a_iUnk, const TVector4 *a_pUnk) __asm__("fn_7F0C061C"); // slot 98
     virtual void Unk7F07E24C() __asm__("fn_7F0BEF34"); // slot 99
     virtual void Unk7F07E374() __asm__("fn_7F0BF040"); // slot 100
     virtual void Unk7F07E49C() __asm__("fn_7F0BF090"); // slot 101

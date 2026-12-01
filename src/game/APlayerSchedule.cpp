@@ -246,8 +246,7 @@ TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
         (static_cast<ANTCharEntity *>(m_pUnk0C))->m_fUnk160 = lbl_8012DC98;
         if (static_cast<APlayerBehaviour *>(m_pUnk20)->Unk7F0AFDF0() == 2)
             return 0;
-        TVector4 vec;
-        (static_cast<AAIBehaviour *>(m_pUnk20))->Unk7F1B79E8();
+        TVector4 vec = (static_cast<AAIBehaviour *>(m_pUnk20))->Unk7F1B79E8(TNULL, TNULL);
         if (!(TVector4::DistanceSq((static_cast<ANTWorldEntity *>(m_pUnk0C))->m_vTranslation, vec) > 0.0225f)) {
             Unk7F1C0C58(6, 1);
             return 1;
@@ -256,9 +255,9 @@ TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
         if ((static_cast<AAINavigator *>(m_pUnk24))->Unk7F1BD1FC(vec, 0, 0, 0.01f) == 0)
             bFound = 1;
         else {
-            TVector4 vec2;
-            (static_cast<AAIBehaviour *>(m_pUnk20))->Unk7F1B79E8();
-            bFound = (static_cast<AAINavigator *>(m_pUnk24))->Unk7F1BD1FC(vec2, 0, 0, 0.01f) == 0;
+            TFLOAT fDistance = 1.0f;
+            vec = (static_cast<AAIBehaviour *>(m_pUnk20))->Unk7F1B79E8(TNULL, &fDistance);
+            bFound = (static_cast<AAINavigator *>(m_pUnk24))->Unk7F1BD1FC(vec, 0, 0, 0.01f) == 0;
         }
         if (bFound == 0)
             return 0;

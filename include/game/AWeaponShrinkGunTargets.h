@@ -58,7 +58,7 @@ public:
     virtual TINT Unk7F08470C(); // slot 56
     virtual TFLOAT Unk7F07FAA4(); // slot 86
     virtual TFLOAT Unk7F07FAB0(); // slot 87
-    virtual void Unk7F07DD00(); // slot 98
+    virtual void Unk7F07DD00(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
     virtual void Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut); // slot 126
     virtual void Unk7F07A364(); // slot 132
     virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133

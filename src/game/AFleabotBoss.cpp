@@ -817,7 +817,7 @@ void AFleabotBoss::Unk7F0BCCC0(TINT a_iUnk)
 // The original emits these two virtual functions after the static
 // initialiser, so they are defined inline here.
 inline TINT AFleabotBoss::Unk145() { return 0x16; }
-inline void AFleabotBoss::Unk7F07DD00()
+inline void AFleabotBoss::Unk7F07DD00(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/)
 {
     // The original calls slot 99 of the character part (AEnemyBoss's
     // Unk7F07E24C), after stepping over AEnemy's 0x10-byte first base.

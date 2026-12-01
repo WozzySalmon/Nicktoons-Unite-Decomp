@@ -11,7 +11,7 @@
 #include "game/ARandom.h"
 #include "game/TUnk7F069E78.h"
 #include "game/TUnk7F074AB4.h"
-#include "game/TUnk7F0AFC6C.h"
+#include "game/APlayerBehaviour.h"
 #include "game/AAINavigator.h"
 #include "game/TUnk80196100.h"
 #include "game/TUnk80195D40.h"

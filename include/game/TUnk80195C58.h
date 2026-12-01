@@ -33,6 +33,10 @@ public:
     TUnk7F1B4744 *Unk7F1ADF0C() __asm__("fn_7F1ADF0C");
     void Unk7F1ADF74(TUnk7F1B4744 *a_pNode) __asm__("fn_7F1ADF74");
     TUnk7F1B4744 *Unk7F1AE040(const TVector4 &a_rcVec, TUnk7F1B4744 **a_apNodes, TINT a_iCount, TFLOAT a_fRange) __asm__("fn_7F1AE040");
+    void Unk7F07293C() __asm__("fn_7F07293C");
+    TINT Unk7F0729A4() __asm__("fn_7F0729A4");
+    TBOOL Unk7F1AEEC0(TUnk7F1B4744 *a_pA, TUnk7F1B4744 *a_pB, void *a_pVector, void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2, TFLOAT *a_pfOut) __asm__("fn_7F1AEEC0");
+    void Unk7F1AE1A8(TUnk7F1B4744 *a_pNode, void *a_pSearch, TINT a_iUnk, TINT a_iMax, TFLOAT a_fUnk) __asm__("fn_7F1AE1A8");
     void *Unk7F1AE578(TUnk7F1B4744 *a_pNode, void *a_pFound) __asm__("fn_7F1AE578");
     TUnk7F1AE13CResult *GetClosestNodes(const TVector4 &a_rvPosition, TINT a_iCount, TFLOAT a_fRadius, TUINT a_uiFlags) __asm__("fn_7F1AE13C");
     TINT FindPath(TUnk7F1B498C *a_pStart, TUnk7F1B498C *a_pEnd, ANTWorldEntity *a_pEntity, void *a_pPath, TINT a_iFlags, TINT a_iUnk) __asm__("fn_7F1AEEC0");

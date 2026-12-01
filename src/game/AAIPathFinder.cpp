@@ -3,7 +3,7 @@
 #include <new>
 
 #include "game/AAIPathFinder.h"
-#include "game/TUnk7F0AFC6C.h"
+#include "game/APlayerBehaviour.h"
 #include "game/TUnk80195C58.h"
 #include "game/ANTEntityManager.h"
 #include "game/AMotorComponent.h"
@@ -40,7 +40,7 @@ TBOOL AAIPathFinder::Unk7F1BE650(const TVector4 &a_rvStart, const TVector4 &a_rv
 
     // a_pObstruction is the entity's TObject part at +0x18, so the +0x88
     // read in the asm is the entity's m_pUnkA0 at +0xA0: its AAIBehaviour.
-    TUnk7F0AFC6C *pOther = EntityFromObject(*a_pObstruction)->m_oComponents.m_pBehaviour;
+    APlayerBehaviour *pOther = EntityFromObject(*a_pObstruction)->m_oComponents.m_pBehaviour;
     if (pOther == TNULL)
         return TFALSE;
 

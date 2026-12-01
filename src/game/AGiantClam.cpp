@@ -21,7 +21,7 @@
 #include "game/APropBomb.h"
 #include "game/AStaticMotor.h"
 #include "game/TUnk80195D14.h"
-#include "game/TUnk7F0AFC6C.h"
+#include "game/APlayerBehaviour.h"
 
 // Pooled strings built by another unit.
 extern TPString8 lbl_80197058 __asm__("lbl_80197058");
