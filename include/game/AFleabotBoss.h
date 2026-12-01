@@ -2,22 +2,83 @@
 #define GAME_AFLEABOTBOSS_H
 
 #include "game/AEnemyBoss.h"
+#include "game/TUnk7F1E3E68.h"
+#include "game/TUnk7F1E8F14.h"
+#include "toshi/TRef.h"
+#include "game/AModelInstance.h"
 
-// Placeholder for AFleabotBoss (0x5B0 bytes, parent AEnemyBoss) for the
-// schedule unit, which only reads the flag at 0x418. The rest of the class
-// is in game/Unk7F0FEC20.cpp (still a stub).
+class AFleabotBossBehaviour;
+class AFleabotBossSchedule;
+class AProjectileFleabotBossBomb;
+class TUnk7F1E5D34;
+class ANTWorldEntity;
+class TPString8;
+class TUnk7F0BF9E4;
+class TPString8Static;
+class TVector4;
+
+// The fleabot boss (0x5B0 bytes), whose unit is game/AFleabotBoss.cpp. Its
+// enemy part is at 0 (TObject at 0x28). From 0x410 it keeps the action and
+// animation phase, a pair of leg controllers at 0x450, the projectile it has
+// in flight, five waypoint entities and a particle helper at 0x530.
 class AFleabotBoss : public AEnemyBoss {
-public:
-    static TClass ms_oClass; // registered in the stub for AFleabotBoss
+    TDECLARE_CLASS();
 
 public:
-    AFleabotBoss(const TPString8 &a_rName) __asm__("fn_7F0FECB8");
+    AFleabotBoss();
+    virtual ~AFleabotBoss();
 
-    // The behaviour reads the boss's action at 0x410 (1, 2, 3, 4 or 6).
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut); // slot 33
+    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void Unk7F084690(); // slot 46
+    virtual void Unk7F07DD00(); // slot 98
+    virtual void Unk7F07C2F0(TINT a_iUnk); // slot 133
+    virtual void *Unk7F079730(); // slot 134
+    virtual void Unk7F0797A4(); // slot 136
+    virtual void Unk7F080534(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
+    virtual void Unk7F07BB8C(class AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
+    virtual TINT Unk145(); // slot 145
+    virtual void Unk7F0C07D8(); // slot 146
+    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
+    virtual void Unk7F0BE1E4(TINT a_iUnk, void *a_pUnk2, void *a_pUnk3); // slot 150
+
+    // Non-virtual helpers.
+    void Unk7F0FF608();
+    TVector4 Unk7F0FF730();
+    TVector4 Unk7F0FF8CC();
+    void Unk7F10036C(TFLOAT a_fDeltaTime);
+    void Unk7F100590(TINT a_iAction);
+    void Unk7F100744(TFLOAT a_fDeltaTime);
+    void Unk7F100E68();
+    void Unk7F101F50();
+
     TINT m_iUnk410;      // 0x410
-    TUINT8 m_aUnk414[4]; // 0x414..0x417
+    TINT m_iUnk414;      // 0x414
     TINT m_iUnk418;      // 0x418
-    TUINT8 m_aUnk41C[0x5B0 - 0x41C]; // 0x41C..0x5AF
+    TINT m_iUnk41C;      // 0x41C
+    TINT m_iUnk420;      // 0x420
+    TINT m_iUnk424;      // 0x424
+    TINT m_iUnk428;      // 0x428
+    TINT m_iUnk42C;      // 0x42C
+    TINT m_iUnk430;      // 0x430
+    TFLOAT m_fUnk434;    // 0x434
+    TFLOAT m_fUnk438;    // 0x438
+    TFLOAT m_fUnk43C;    // 0x43C
+    TFLOAT m_fUnk440;    // 0x440
+    TFLOAT m_fUnk444;    // 0x444
+    TFLOAT m_fUnk448;    // 0x448
+    TFLOAT m_fUnk44C;    // 0x44C
+    TUnk7F1E3E68 m_aLegs[2]; // 0x450, 0x4B0
+    AProjectileFleabotBossBomb *m_pUnk510; // 0x510
+    ANTWorldEntity *m_apWaypoints[5]; // 0x514..0x527
+    ANTWorldEntity *m_apUnk528[2];    // 0x528, 0x52C
+    TUnk7F1E8F14 m_oUnk530; // 0x530
+    TRef<AModelInstance> m_oUnk5A0; // 0x5A0
+    TRef<AModelInstance> m_oUnk5A4; // 0x5A4
+    TINT m_iUnk5A8;          // 0x5A8
+    TINT m_iUnk5AC;          // 0x5AC
 };
 
 #endif

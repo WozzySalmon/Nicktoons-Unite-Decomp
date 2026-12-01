@@ -5,6 +5,7 @@ class AAnimationBreakpoint;
 #include "game/ANTWorldEntityAnimated.h"
 
 class TPString8;
+class TUnk7F0BF9E4;
 class TVector4;
 
 // A character entity (0x2E0 bytes): the player entities, the enemies and

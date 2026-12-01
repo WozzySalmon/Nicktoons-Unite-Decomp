@@ -1,0 +1,825 @@
+// Unit 0x7F0FEC20-0x7F102344: AFleabotBoss (include/game/AFleabotBoss.h).
+
+#include <new>
+#include "game/AParticleEmitter.h"
+#include "game/AParticleSystemGeneric.h"
+// These headers supply strings in the original's .rodata that no function
+// here uses.
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
+#include "toshi/TPString8Static.h"
+#include "toshi/TVector4.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TMath.h"
+#include "game/AApplication.h"
+#include "game/AModelInstance.h"
+#include "game/AMotorComponent.h"
+#include "game/ANTWorldEntity.h"
+#include "game/ANTCharEntity.h"
+#include "game/AAnimatableObject.h"
+#include "game/AAnimationBreakpointParticles.h"
+#include "game/AAnimationBreakpointFrame.h"
+#include "game/AWeaponWaterSprayImpl.h"
+#include "game/AAISchedule.h"
+#include "game/AAISteer.h"
+#include "game/AEnemySchedule.h"
+#include "game/AFleabotBoss.h"
+#include "game/AFleabotBossBehaviour.h"
+#include "game/AFleabotBossSchedule.h"
+#include "game/TUnk7F1E5D34.h"
+#include "game/TUnk7F01B398.h"
+#include "game/TUnk80195AE0.h"
+#include "game/AProjectileFleabotBossBomb.h"
+#include "game/TUnk80195B1C.h"
+#include "game/TUnk7F05EF50.h"
+#include "game/TUnk80195C20.h"
+#include "game/TUnk80195D14.h"
+#include "game/APlayerEntity.h"
+#include "game/APlayerSchedule.h"
+#include "game/TUnk80195960.h"
+#include "game/ASBL1SandyEscortState.h"
+#include "game/ARandom.h"
+#include "toshi/TRandom.h"
+
+// Pooled strings held in other units.
+void Unk7F082C48(TVector4 *a_pOut, ANTWorldEntity *a_pEntity) __asm__("fn_7F082C48");
+void Unk7F0843B0(void *a_pOut, void *a_pUnk1, TPString8Static *a_pName, void *a_pOwner) __asm__("fn_7F0843B0");
+AParticle *Unk7F233D80() __asm__("fn_7F233D80");
+
+extern void *lbl_80126C60 __asm__("lbl_80126C60");
+
+extern TPString8 lbl_80196BE0 __asm__("lbl_80196BE0");
+extern TPString8 lbl_80196FD0 __asm__("lbl_80196FD0");
+extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern TPString8 lbl_80196FE0 __asm__("lbl_80196FE0");
+extern TPString8 lbl_80196FE4 __asm__("lbl_80196FE4");
+extern TPString8 lbl_80196FEC __asm__("lbl_80196FEC");
+extern const TPString8 lbl_801970A0 __asm__("lbl_801970A0");
+extern const TPString8 lbl_801970A8 __asm__("lbl_801970A8");
+extern TPString8 lbl_801970CC __asm__("lbl_801970CC");
+extern TPString8 lbl_801970D8 __asm__("lbl_801970D8");
+extern TPString8 lbl_801970E4 __asm__("lbl_801970E4");
+extern TPString8 lbl_801970EC __asm__("lbl_801970EC");
+extern TPString8 lbl_801971D8 __asm__("lbl_801971D8");
+extern TPString8 lbl_801971F8 __asm__("lbl_801971F8");
+extern TPString8 lbl_80197220 __asm__("lbl_80197220");
+extern TPString8 lbl_80197260 __asm__("lbl_80197260");
+extern TPString8 lbl_80197264 __asm__("lbl_80197264");
+extern TPString8 lbl_80197268 __asm__("lbl_80197268");
+extern TPString8 lbl_80197278 __asm__("lbl_80197278");
+extern TPString8 lbl_8019728C __asm__("lbl_8019728C");
+extern TPString8 lbl_80197290 __asm__("lbl_80197290");
+extern TPString8 lbl_80196FCC __asm__("lbl_80196FCC");
+
+extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
+
+static TPString8Static s_strFleaBotBoss = "FleaBotBoss";
+
+TClass *AFleabotBoss::GetClass() const { return &ms_oClass; }
+TObject *AFleabotBoss::CreateTObject() { return new AFleabotBoss(); }
+TObject *AFleabotBoss::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AFleabotBoss(); }
+
+TClass AFleabotBoss::ms_oClass("AFleabotBoss", &AEnemyBoss::ms_oClass,
+                               AFleabotBoss::CreateTObject, AFleabotBoss::CreateTObjectInPlace,
+                               AFleabotBoss::InitialiseClass, AFleabotBoss::DeinitialiseClass,
+                               0x10000, sizeof(AFleabotBoss), 16);
+
+void AFleabotBoss::InitialiseClass() {}
+void AFleabotBoss::DeinitialiseClass() {}
+
+AFleabotBoss::AFleabotBoss()
+    : AEnemyBoss(lbl_80196FD0)
+{
+    m_iUnk430 = 0;
+    m_fUnk43C = 0.0f;
+    m_fUnk44C = -1.0f;
+    m_iUnk418 = 0;
+    m_iUnk41C = 0;
+    m_iUnk428 = 0;
+    m_iUnk42C = 0;
+    m_fUnk434 = 0.0f;
+    m_fUnk438 = 0.0f;
+    m_fUnk440 = -1.0f;
+    m_fUnk444 = -1.0f;
+    m_fUnk448 = -1.0f;
+
+    new (&m_oUnk530) TUnk7F1E8F14();
+    ANTCharEntity *pCharacter = static_cast<AEnemy *>(this);
+    AEnemyBoss::Unk7F08461C(1);
+    pCharacter->Unk7F079494();
+    pCharacter->Unk7F079564();
+    pCharacter->Unk7F082720();
+    pCharacter->Unk7F07A5C4(0);
+    ANTCharEntity::Unk7F082B04(TVector4(0.6f, 1.2f, 0.6f, 1.0f));
+
+    pCharacter->m_fUnk15C = 2.0f;
+    pCharacter->m_fUnk158 = 2.0f;
+    pCharacter->m_iUnk17C = g_pUnk80195B1C->m_pUnkC->m_iUnk00;
+    pCharacter->m_iUnk180 = g_pUnk80195B1C->m_pUnkC->m_iUnk00;
+
+    ANTWorldEntity *pEntity = this;
+    AMotorComponent *pMotor = pEntity->FindComponent<AMotorComponent>();
+    pMotor->Unk13(0.6f);
+    m_uiUnk94 &= ~4;
+
+    m_oUnk530.Unk7F1E8F20(TVector4::VEC_ZERO, g_pUnk80195B1C->m_pUnkC->m_fUnk54, 0.0f);
+    m_oUnk530.Unk7F1E9388(1.0f);
+
+    AModelInstance *pModel = pCharacter->m_pAnimD0->GetModelInstance();
+    {
+        TRef<AModelInstance> oRef(pModel);
+        m_iUnk420 = oRef->Unk7F05C1C0(TString8("c_r_foot", 0));
+    }
+    pModel = pCharacter->m_pAnimD0->GetModelInstance();
+    {
+        TRef<AModelInstance> oRef(pModel);
+        m_iUnk424 = oRef->Unk7F05C1C0(TString8("ch_main_locator", 0));
+    }
+
+    m_oUnk5A0 = lbl_801958A0->Unk7F05F25C(TString8("fx_fleabossbodychargeup", 0));
+    m_oUnk5A0->Unk7F05C808();
+    m_oUnk5A0->Unk7F05C010(0);
+    m_oUnk5A0->Unk7F05CEC8(0, 0);
+    m_iUnk5A8 = m_oUnk5A0->Unk7F05C1C0(TString8("dummy01", 0));
+
+    pModel = pCharacter->m_pAnimD0->GetModelInstance();
+    {
+        TRef<AModelInstance> oRef(pModel);
+        m_iUnk5AC = oRef->Unk7F05C1C0(TString8("ch_origin", 0));
+    }
+
+    m_oUnk5A4 = lbl_801958A0->Unk7F05F25C(TString8("fx_fleabossgenimpact", 0));
+    m_oUnk5A4->Unk7F05C808();
+    m_oUnk5A4->Unk7F05C010(0);
+
+    void *pMem = TMalloc(0xB8, 0, 0, -1);
+    Unk7F0C3B14((TUnk7F01C4FC *)new (pMem) TUnk7F01B398(pEntity));
+    Unk7F0FF608();
+    m_pUnk510 = TNULL;
+    Unk7F100590(0);
+    m_iUnk414 = 0;
+    Unk7F0BCCC0(0);
+}
+
+AFleabotBoss::~AFleabotBoss()
+{
+    if (m_pUnk3B4 != TNULL)
+        m_pUnk3B4->Unk7F1E5FC0(3);
+
+    AModelInstance *pModel = m_oUnk5A0;
+    if (pModel != TNULL) {
+        m_oUnk5A0 = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
+    pModel = m_oUnk5A4;
+    if (pModel != TNULL) {
+        m_oUnk5A4 = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
+
+    TUnk7F1E3E68 *pLeg = &m_aLegs[2];
+    while (pLeg != m_aLegs) {
+        pLeg--;
+        pLeg->Unk7F1E4E2C();
+    }
+}
+
+void AFleabotBoss::Unk7F0FF608()
+{
+    TString8 oName((T2Allocator *)TNULL);
+    for (TINT i = 0; i <= 4; i++) {
+        oName.Format("waypoint0%d", i + 1);
+        TPString8 oPooled = TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL);
+        m_apWaypoints[i] = ANTWorldEntity::Unk7F0835F0(oPooled);
+    }
+    TPString8 oPooled = TPString8::Create(TUnk80196050::GetTPString8Pool(), "recharge", (TBOOL *)TNULL);
+    m_apUnk528[0] = ANTWorldEntity::Unk7F0835F0(oPooled);
+}
+TVector4 AFleabotBoss::Unk7F0FF730()
+{
+    ANTWorldEntity *pWaypoint;
+    if (this->m_iUnk410 == 3) {
+        pWaypoint = this->m_apUnk528[0];
+    } else if (this->m_iUnk410 == 4) {
+        pWaypoint = this->m_apUnk528[0];
+    } else if (this->m_iUnk410 == 1) {
+        pWaypoint = this->m_apWaypoints[0];
+    } else if (this->m_iUnk410 == 5) {
+        pWaypoint = this->m_apWaypoints[1];
+    } else if (this->m_iUnk410 == 2) {
+        TVector4 vBest = static_cast<ANTWorldEntity *>(this)->m_vTranslation;
+        TFLOAT fMin = 0.0f;
+        for (TINT i = 0; i <= 4; i++) {
+            TVector4 v = this->m_apWaypoints[i]->m_vTranslation;
+            if (this->Unk7F0C3818(v, 8.0f) <= fMin) {
+                fMin = this->Unk7F0C3818(v, 8.0f);
+                vBest = v;
+            }
+        }
+        return vBest;
+    } else {
+        pWaypoint = this->m_apWaypoints[this->m_iUnk430];
+    }
+    return pWaypoint->m_vTranslation;
+}
+TVector4 AFleabotBoss::Unk7F0FF8CC()
+{
+    ANTWorldEntity &oBoss = static_cast<AEnemy &>(*this);
+    switch (this->m_iUnk410) {
+    case 1:
+    case 2:
+    case 6:
+    case 5: {
+        ANTWorldEntity &oSteer = (ANTWorldEntity &)*((TUnk7F074AC0 *)&this->m_oComponents.m_pSteer)->m_pBehaviour;
+        if (oSteer.Unk7F083358() != 0) {
+            TVector4 v;
+            oSteer.Unk7F08462C();
+            v = v - oBoss.m_vTranslation;
+            v.NormaliseXZ();
+            return v;
+        }
+        return this->Unk7F084050();
+    }
+    case 3:
+    case 4: {
+        TString8 oName((T2Allocator *)TNULL);
+        oName.Format("FleabBossPropTrigger");
+        TPString8 oPooled = TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL);
+        ANTWorldEntity *pTrigger = ANTWorldEntity::Unk7F0835F0(oPooled);
+        TVector4 v = pTrigger->m_vTranslation - oBoss.m_vTranslation;
+        v.NormaliseXZ();
+        return v;
+    }
+    default:
+        return this->Unk7F084050();
+    }
+}
+void AFleabotBoss::Unk7F082B5C(TFLOAT a_fDeltaTime)
+{
+    if (m_oUnk530.m_iUnk00 != 0)
+        m_oUnk530.Unk7F1E907C(((ANTWorldEntity *)this)->m_vTranslation, a_fDeltaTime);
+
+    ANTWorldEntity *pWorld = this;
+    pWorld->Unk7F084610();
+    if (pWorld->Unk7F084624() != 0x83) {
+        pWorld->Unk7F084714(0);
+        if (m_pUnk3B4->m_iUnk18 != 0)
+            m_pUnk3B4->Unk7F1E6144();
+        AFleabotBossSchedule *pSchedule = ((ANTWorldEntity *)this)->FindComponent<AFleabotBossSchedule>();
+        pSchedule->Unk7F1C1548(0x10);
+    }
+
+    if (m_iUnk41C == 1) {
+        TMatrix44 oTransform;
+        m_oUnk5A0->Unk7F05C25C(m_iUnk5A8, oTransform);
+        m_oUnk5A4->Unk7F05BBDC(oTransform);
+    }
+
+    m_aLegs[0].Unk7F1E47F4(a_fDeltaTime);
+    m_aLegs[1].Unk7F1E47F4(a_fDeltaTime);
+    TUnk7F1E3E68::Unk7F1E4E6C(a_fDeltaTime);
+
+    if (m_pUnk510 != TNULL) {
+        m_fUnk438 += a_fDeltaTime;
+        if (!(m_fUnk438 <= 2.2f))
+            Unk7F101F50();
+
+        ANTWorldEntity &oSteer = (ANTWorldEntity &)*((TUnk7F074AC0 *)&m_oComponents.m_pSteer)->m_pBehaviour;
+        if (oSteer.Unk7F083358() != 0) {
+            TVector4 vTarget;
+            oSteer.Unk7F08462C();
+            vTarget = vTarget - ((ANTWorldEntity *)this)->m_vTranslation;
+            vTarget.NormaliseXZ();
+            TVector4 vFacing = Unk7F084050();
+            vFacing.NormaliseXZ();
+            if (vFacing.GetAngleBetweenVector(vTarget) > 8.0f) {
+                Unk7F101F50();
+                AFleabotBossSchedule *pSchedule = ((ANTWorldEntity *)this)->FindComponent<AFleabotBossSchedule>();
+                pSchedule->Unk7F1C1548(0x66);
+            }
+        }
+    }
+
+    if (m_iUnk41C == 4) {
+        m_fUnk448 -= a_fDeltaTime;
+        if (m_iUnk41C != 0)
+            m_fUnk434 -= a_fDeltaTime;
+    } else {
+        m_fUnk434 -= a_fDeltaTime;
+    }
+
+    ANTCharEntity *pEntity = this;
+    if (pWorld->m_iUnkC4 == 0x61) {
+        pEntity->Unk7F084810(0x62, -1.0f);
+        m_fUnk444 = g_pUnk80195B1C->m_pUnkC->m_fUnk50;
+    } else if (pWorld->m_iUnkC4 == 0x62) {
+        TVector4 v = ((ANTWorldEntity *)this)->m_vTranslation;
+        pWorld->Unk7F084790(&v, 0);
+    } else if (((ANTWorldEntity &)*pWorld->m_oComponents.m_pSteer).Unk7F084608() || pWorld->m_fUnk80 == 2.0f) {
+        m_iUnk428 = 0;
+        pEntity->Unk7F084810(0x63, -1.0f);
+        if (m_iUnk41C != 4 && m_iUnk41C != 3 && m_iUnk414 == 0) {
+            for (TINT i = 0; i <= 1; i++) {
+                if (!m_aLegs[i].Unk7F1E4E2C()) {
+                    (void)pWorld->Unk7F0847A8();
+                    break;
+                }
+            }
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FE0,
+                        ((ANTWorldEntity *)this)->m_vTranslation, TVector4::VEC_NEGY, 1);
+            TUnk80195960::ms_pSingleton->Unk7F071F60(2, 0.08f, 0.5f);
+        }
+    }
+
+    m_fUnk440 -= a_fDeltaTime;
+    m_fUnk444 -= a_fDeltaTime;
+
+    if (m_iUnk428 >= g_pUnk80195B1C->m_pUnkC->m_iUnk7C) {
+        AFleabotBossSchedule *pSchedule = ((ANTWorldEntity *)this)->FindComponent<AFleabotBossSchedule>();
+        if (pSchedule->Unk7F1C168C(0x68)) {
+            AFleabotBossSchedule *pOther = ((ANTWorldEntity *)this)->FindComponent<AFleabotBossSchedule>();
+            pOther->Unk7F1C1548(0x68);
+            return;
+        }
+    }
+    Unk7F10036C(a_fDeltaTime);
+    Unk7F100744(a_fDeltaTime);
+    AEnemyBoss::Unk7F082B5C(a_fDeltaTime);
+}
+void AFleabotBoss::Unk7F10036C(TFLOAT a_fDeltaTime)
+{
+    if (m_iUnk410 == 2 && ((ANTCharEntity *)this)->m_iUnk180 < ((ANTCharEntity *)this)->m_iUnk17C) {
+        TUnk7F0F5E48Object *pTuning = g_pUnk80195B1C->m_pUnkC;
+        if (!(m_fUnk434 <= 0.0f) || !(((ANTCharEntity *)this)->m_iUnk17C <= m_iUnk42C * pTuning->m_fUnk6C)) {
+            Unk7F100590(3);
+        }
+        return;
+    }
+    if (m_iUnk410 == 4) {
+        TUnk7F0F5E48Object *pTuning = g_pUnk80195B1C->m_pUnkC;
+        if (!(m_fUnk434 < 0.0f) && ((ANTCharEntity *)this)->m_iUnk180 >= ((ANTCharEntity *)this)->m_iUnk17C) {
+            if (!(((ANTCharEntity *)this)->m_iUnk180 <= m_iUnk42C * pTuning->m_fUnk68)) {
+                Unk7F100590(6);
+            } else {
+                Unk7F100590(1);
+            }
+            return;
+        }
+        if (!(m_fUnk448 >= (TFLOAT)((ANTCharEntity *)this)->m_iUnk180) && m_iUnk41C != 0) {
+            static_cast<ANTWorldEntity *>(this)->Unk7F084790(static_cast<ANTWorldEntity *>(this)->m_pUnkCC, 1);
+            m_fUnk448 = pTuning->m_fUnk70 / (pTuning->m_fUnk74 * (TFLOAT)((ANTCharEntity *)this)->m_iUnk17C);
+        }
+        return;
+    }
+    if (m_iUnk410 == 6 && m_iUnk430 > 4) {
+        m_iUnk430 = 0;
+        Unk7F100590(2);
+    }
+}
+void AFleabotBoss::Unk7F100590(TINT a_iAction)
+{
+    if (m_iUnk41C == a_iAction)
+        return;
+    m_iUnk41C = a_iAction;
+    switch (a_iAction) {
+    case 2: {
+        TUnk7F0F5E48Object *pTuning = g_pUnk80195B1C->m_pUnkC;
+        TFLOAT fLow = pTuning->m_fUnk58;
+        TFLOAT fHigh = pTuning->m_fUnk64;
+        if (m_iUnk414 != 0) {
+            fLow = pTuning->m_fUnk60;
+        }
+        TFLOAT fRandom = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fLow, fHigh);
+        m_fUnk434 = fRandom;
+        m_iUnk42C = 0;
+        return;
+    }
+    case 4:
+        m_iUnk41C = 0;
+        m_fUnk434 = g_pUnk80195B1C->m_pUnkC->m_fUnk70;
+        return;
+    case 6:
+        m_iUnk42C = 0;
+        m_iUnk430 = 0;
+        break;
+    }
+}
+void AFleabotBoss::Unk7F100744(TFLOAT a_fDeltaTime)
+{
+    if (!(m_fUnk440 >= 0.0f)) {
+    TUnk7F0F5E48Object *pTuning = g_pUnk80195B1C->m_pUnkC;
+    TFLOAT fTime = (m_fUnk44C - pTuning->m_fUnk8C) / pTuning->m_fUnk88;
+    TFLOAT fScale;
+    switch (m_iUnk414) {
+    case 1:
+        fScale = 0.0f;
+        if (!(m_fUnk44C < pTuning->m_fUnk84)) {
+            m_fUnk44C = 0.0f;
+            m_iUnk414 = 2;
+        }
+        break;
+    case 2:
+        if (!(m_fUnk44C > pTuning->m_fUnk84)) {
+            fScale = fTime * pTuning->m_fUnk98;
+        } else {
+            fScale = 0.0f;
+            m_fUnk44C = 0.0f;
+            m_iUnk414 = 3;
+        }
+        break;
+    case 3:
+        if (!(m_fUnk44C > pTuning->m_fUnk84)) {
+            fScale = pTuning->m_fUnk98;
+        } else {
+            fScale = (fTime * -pTuning->m_fUnk98) + pTuning->m_fUnk98;
+            if (!(m_fUnk44C > pTuning->m_fUnk84)) {
+                m_fUnk44C = 0.0f;
+                m_iUnk414 = 4;
+            }
+        }
+        break;
+    case 4:
+        if (!(m_fUnk44C > pTuning->m_fUnk84)) {
+            fScale = -pTuning->m_fUnk98;
+        } else {
+            fScale = (fTime * (pTuning->m_fUnk9C + pTuning->m_fUnk98) * 0.5f) - pTuning->m_fUnk98;
+            if (!(m_fUnk44C > pTuning->m_fUnk84)) {
+                m_fUnk44C = 0.0f;
+                m_iUnk414 = 5;
+            }
+        }
+        break;
+    case 5:
+        if (!(m_fUnk44C > pTuning->m_fUnk84)) {
+            fScale = pTuning->m_fUnk9C;
+        } else {
+            fScale = (fTime * -pTuning->m_fUnk9C) + pTuning->m_fUnk9C;
+            if (!(m_fUnk44C > pTuning->m_fUnk84)) {
+                m_iUnk414 = 6;
+                m_fUnk44C = 0.0f;
+                if (m_iUnk41C == 4) {
+                    Unk7F100590(5);
+                    m_oUnk5A0->Unk7F05C010(0);
+                    m_oUnk5A4->Unk7F05C010(0);
+                    m_iUnk41C = 0;
+                }
+                AFleabotBossSchedule *pSchedule = ((ANTWorldEntity *)this)->FindComponent<AFleabotBossSchedule>();
+                pSchedule->Unk7F1C1548(0x68);
+            }
+        }
+        break;
+    case 6:
+        if (!(m_fUnk44C > pTuning->m_fUnk84)) {
+            fScale = -pTuning->m_fUnk9C;
+        } else {
+            fScale = (fTime * (pTuning->m_fUnkA0 + pTuning->m_fUnk9C) * 0.5f) - pTuning->m_fUnk9C;
+            if (!(m_fUnk44C > pTuning->m_fUnk84)) {
+                m_fUnk44C = 0.0f;
+                m_iUnk414 = 7;
+            }
+        }
+        break;
+    case 7:
+        if (!(m_fUnk44C > pTuning->m_fUnk84)) {
+            fScale = pTuning->m_fUnkA0;
+        } else {
+            fScale = (fTime * -pTuning->m_fUnkA0) + pTuning->m_fUnkA0;
+            if (!(m_fUnk44C > pTuning->m_fUnk84)) {
+                m_iUnk414 = 0;
+                m_fUnk44C = 0.0f;
+                for (TINT i = 0; i <= 3; i++) {
+                    APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
+                    if (pPlayer != TNULL && pPlayer->Unk7F084608()) {
+                        pPlayer->Unk7F084810(0x0B, -1.0f);
+                    } else {
+                        APlayerSchedule *pSchedule = ((ANTWorldEntity *)pPlayer)->FindComponent<APlayerSchedule>();
+                        pSchedule->Unk7F1C0C58(6, 0);
+                    }
+                }
+            }
+        }
+        break;
+    default:
+        fScale = 0.0f;
+        break;
+    }
+    TMatrix44 m = TMatrix44::IDENTITY;
+    m.RotateX(-fabs(fScale) * pTuning->m_fUnk94);
+    m.RotateY(fScale * pTuning->m_fUnk90);
+    m.RotateZ(fScale);
+    TUnk80195960::ms_pSingleton->m_pUnk164->Unk7F01F8B4(m);
+    m_fUnk44C += a_fDeltaTime;
+    } else {
+        m_iUnk414 = 0;
+    }
+}
+void *AFleabotBoss::Unk7F079730()
+{
+    ANTWorldEntity *pOwner = static_cast<AEnemy *>(this);
+    AFleabotBossBehaviour *pBehaviour =
+        (AFleabotBossBehaviour *)AFleabotBossBehaviour::ms_oClass.CreateObject();
+    pBehaviour->Unk10(pOwner);
+    pBehaviour->m_pUnk0C = pOwner;
+    pBehaviour->InsertAfter(&m_oRoot);
+    pOwner->m_oComponents.Unk7F074AB4(pBehaviour);
+    return pBehaviour;
+}
+void AFleabotBoss::Unk7F0797A4()
+{
+    ANTWorldEntity *pOwner = static_cast<AEnemy *>(this);
+    AFleabotBossSchedule *pSchedule =
+        (AFleabotBossSchedule *)AFleabotBossSchedule::ms_oClass.CreateObject();
+    pSchedule->Unk10(pOwner);
+    pSchedule->m_pUnk0C = pOwner;
+    pSchedule->InsertAfter(&m_oRoot);
+    pOwner->m_oComponents.Unk7F074AB4(pSchedule);
+}
+void AFleabotBoss::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
+{
+    if (m_iUnk410 != 4 && m_iUnk418 == 0) {
+        switch (a_iState) {
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+            break;
+        default:
+            AEnemyBoss::Unk7F084650(a_pUnk, a_iState, a_pOut);
+            break;
+        }
+    }
+}
+void AFleabotBoss::Unk7F0BE1E4(TINT a_iUnk, void *a_pUnk2, void *a_pUnk3)
+{
+    m_iUnk428++;
+    m_iUnk42C -= a_iUnk;
+    AEnemy::Unk7F0BE1E4(a_iUnk, a_pUnk2, a_pUnk3);
+}
+void AFleabotBoss::Unk7F100E68()
+{
+    TINT iCount = ((ANTWorldEntity *)((ANTCharEntity *)this)->m_oComponents.m_pUnk14)->Unk7F084624();
+    if (iCount >= g_pUnk80195B1C->m_pUnkC->m_iUnk7C)
+        return;
+    TINT iBest = 0;
+    while (iCount < g_pUnk80195B1C->m_pUnkC->m_iUnk7C) {
+        TINT iBestThis = 0;
+        TFLOAT fBestThis = 0.0f;
+        for (TINT i = 0; i <= 4; i++) {
+            TVector4 v = m_apWaypoints[i]->m_vTranslation;
+            TFLOAT f = Unk7F0C3818(v, 8.0f);
+            if (!(f <= fBestThis)) {
+                fBestThis = f;
+                iBestThis = i;
+            }
+        }
+        iBest = iBestThis;
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4380(0x15, m_apWaypoints[iBest]->m_vTranslation,
+                                  lbl_8012EEC0, 1, 1, TNULL, 1, TNULL, 1);
+        iCount++;
+    }
+}
+void AFleabotBoss::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+{
+    AAnimationBreakpointFrame *a_pFrame = (AAnimationBreakpointFrame *)a_pUnk;
+    if (!a_pFrame || !a_pFrame->GetClass()->IsA(&AAnimationBreakpointFrame::ms_oClass))
+        return;
+    if (a_pFrame->m_strName == lbl_80197264) {
+        AEnemy::Unk7F084690();
+        return;
+    }
+    if (a_pFrame->m_strName == lbl_80197260) {
+        ANTWorldEntity *pWorld = this;
+        TMatrix44 m = pWorld->Unk7F083F24();
+        m_oUnk5A0->Unk7F05BBDC(m);
+        TMatrix44 oTransform;
+        AModelInstance *pModel = ((ANTCharEntity *)this)->m_pAnimD0->GetModelInstance();
+        TRef<AModelInstance> oRef(pModel);
+        oRef->Unk7F05C25C(m_iUnk5AC, oTransform);
+        m_oUnk5A0->Unk7F05BEC0(*(const TVector4 *)&oTransform);
+        m_oUnk5A0->Unk7F05C25C(m_iUnk5A8, oTransform);
+        m_oUnk5A4->Unk7F05BBDC(oTransform);
+        m_oUnk5A0->Unk7F05C010(1);
+        m_oUnk5A4->Unk7F05C010(1);
+        m_iUnk41C = 1;
+        return;
+    }
+    if (a_pFrame->m_strName == lbl_80197268) {
+        m_oUnk5A0->Unk7F05C010(0);
+        m_oUnk5A4->Unk7F05C010(0);
+        m_iUnk41C = 0;
+        return;
+    }
+    if (a_pFrame->m_strName == lbl_80197220) {
+        ANTCharEntity *pChar = this;
+        ANTWorldEntity *pTarget = (ANTWorldEntity *)((ANTWorldEntity *)((TUnk7F074AC0 *)pChar->m_oComponents.m_pSteer)->m_pMotor)->Unk7F083358();
+        if (!pTarget) {
+            Unk7F101F50();
+            return;
+        }
+        TMatrix44 oTransform;
+        TRef<AModelInstance> oRef(pChar->m_pAnimD0->GetModelInstance());
+        oRef->Unk7F05C25C(m_iUnk424, oTransform);
+        TVector4 vTarget = pTarget->m_vTranslation + ((ANTWorldEntity *)pTarget)->Unk7F084050();
+        TVector4 vDirection = vTarget - ((ANTWorldEntity *)this)->m_vTranslation;
+        TFLOAT fMagnitude = vDirection.Magnitude();
+        if (fMagnitude <= g_pUnk80195B1C->m_pUnkC->m_fUnkC)
+            fMagnitude = g_pUnk80195B1C->m_pUnkC->m_fUnkC;
+        vDirection.Normalise();
+        vDirection.Multiply(fMagnitude * 1.2f);
+        for (TINT i = 0; i <= 1; i++) {
+            TVector4 vRotated = vDirection;
+            vRotated.RotateY(g_pUnk80195B1C->m_pUnkC->m_fUnk80 * 0.01745329252f * (i == 0 ? 1.0f : -1.0f));
+            TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x19, ((ANTWorldEntity *)this)->m_vTranslation, vRotated);
+            if (pProjectile) {
+                pProjectile->m_pUnk40 = pChar;
+                pProjectile->m_iUnk50 = 1;
+                pProjectile->m_iUnk54 = m_iUnk424;
+                ((AProjectileFleabotBossBomb *)pProjectile)->Unk7F17247C(vRotated);
+            }
+        }
+        return;
+    }
+    if (a_pFrame->m_strName == lbl_80196BE0)
+        Unk7F100E68();
+}
+void AFleabotBoss::Unk7F07C2F0(TINT a_iUnk)
+{
+    Unk7F101F50();
+    ANTCharEntity *pChar = this;
+    AEnemy *pEnemy = this;
+    switch (a_iUnk) {
+    case 0x64: {
+        TVector4 vTarget = Unk7F0FF730();
+        TVector4 vFacing = pChar->Unk7F084050();
+        vFacing.NormaliseXZ();
+        vTarget.NormaliseXZ();
+        TFLOAT fAngle = vFacing.GetAngleBetweenVector(vTarget);
+        TVector4 vCross;
+        vCross.CrossProduct(vFacing, vTarget);
+        if (vCross.z >= 0.0f) {
+            if (!pEnemy->Unk7F0BFAB4(lbl_80197290)) {
+                pChar->m_pAnimD0->PlayAnimation(lbl_80197290);
+                return;
+            }
+        } else if (!pEnemy->Unk7F0BFAB4(lbl_8019728C)) {
+            pChar->m_pAnimD0->PlayAnimation(lbl_8019728C);
+            return;
+        }
+        break;
+    }
+    case 0x65:
+        if (!pEnemy->Unk7F0BFAB4(lbl_80196FCC))
+            pChar->m_pAnimD0->PlayAnimation(lbl_80196FCC);
+        break;
+    case 0x60:
+        if (!pEnemy->Unk7F0BFAB4(lbl_801970E4))
+            pChar->m_pAnimD0->PlayAnimation(lbl_801970E4);
+        m_iUnk418 = 1;
+        return;
+    case 0x61:
+        if (!pEnemy->Unk7F0BFAB4(lbl_801970EC))
+            pChar->m_pAnimD0->PlayAnimation(lbl_801970EC);
+        if (m_iUnk41C != 5)
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FE4, ((ANTWorldEntity *)this)->m_vTranslation, TVector4::VEC_NEGY, 1);
+        break;
+    case 0x62:
+        switch (m_iUnk41C) {
+        case 1: Unk7F100590(2); break;
+        case 3: Unk7F100590(4); break;
+        case 5: Unk7F100590(m_fUnk44C > 0.0f ? 6 : 2); break;
+        }
+        {
+            TVector4 v = Unk7F0FF730();
+            ((ANTWorldEntity *)pChar)->Unk7F084790((void *)&TVector4::VEC_ZERO, 0);
+            TVector4 vPos = ((ANTWorldEntity *)this)->m_vTranslation;
+            ((ANTWorldEntity *)pChar)->Unk7F084790((void *)&vPos, 0);
+        }
+        break;
+    case 0x63:
+        if (!pEnemy->Unk7F0BFAB4(lbl_801970D8))
+            pChar->m_pAnimD0->PlayAnimation(lbl_801970D8);
+        ((ANTWorldEntity *)pChar)->Unk7F084790((void *)&TVector4::VEC_ZERO, 0);
+        return;
+    case 0x66:
+        if (!pEnemy->Unk7F0BFAB4(lbl_80196FEC)) {
+            pChar->m_pAnimD0->PlayAnimation(lbl_80196FEC);
+            return;
+        }
+        break;
+    case 0x4E:
+        if (!pEnemy->Unk7F0BFAB4(lbl_80197278)) {
+            pChar->m_pAnimD0->PlayAnimation(lbl_80197278);
+            return;
+        }
+        break;
+    case 0x81:
+    case 0x03:
+    case 0x0B:
+        if (!pChar->m_pAnimD0->Unk7F020E64(lbl_801971D8)) {
+            pChar->m_pAnimD0->PlayAnimation(lbl_801971D8);
+            pChar->m_pAnimD0->Unk7F020F98(lbl_801971D8);
+            AEnemy::Unk7F084690();
+            return;
+        }
+        break;
+    default:
+        AEnemy::Unk7F07C2F0(a_iUnk);
+        break;
+    }
+}
+void AFleabotBoss::Unk7F07C86C(TFLOAT a_fDeltaTime)
+{
+    ANTCharEntity *pChar = this;
+    AEnemy *pEnemy = this;
+    if (pChar->Unk7F084608() == 2) {
+        m_fUnk43C -= a_fDeltaTime;
+        if (!(m_fUnk43C > 0.0f) && !pEnemy->Unk7F0BFAB4(lbl_801970A0)) {
+            pChar->m_pAnimD0->PlayAnimation(lbl_801970A0);
+            m_fUnk43C = 2.0f;
+        } else if (!pEnemy->Unk7F0BFAB4(lbl_801970A0) && !pEnemy->Unk7F0BFAB4(lbl_801970A8)) {
+            pChar->m_pAnimD0->PlayAnimation(lbl_801970A8);
+        }
+    }
+    ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
+}
+void AFleabotBoss::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+{
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
+    if (pFrame->m_strName == lbl_801970D8) {
+        m_iUnk418 = 0;
+        if (m_iUnk410 == 6)
+            m_iUnk430++;
+        return;
+    }
+    if (pFrame->m_strName == lbl_801970E4) {
+        Unk7F084810(0x61, -1.0f);
+        return;
+    }
+    AEnemy::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
+}
+void AFleabotBoss::Unk7F101F50()
+{
+    if (m_pUnk510 != TNULL) {
+        m_fUnk438 = 0.0f;
+        m_pUnk510->Unk06();
+        m_pUnk510 = TNULL;
+    }
+}
+void AFleabotBoss::Unk7F0C07D8()
+{
+    TUnk80195AE0::ms_pSingleton->Unk7F0C4630(this);
+}
+void AFleabotBoss::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+{
+    if (!(m_fUnk440 >= 0.0f)) {
+        TFLOAT fZero = 0.0f;
+        m_fUnk44C = fZero;
+        m_iUnk414 = 1;
+        m_fUnk440 = 6.0f;
+    }
+}
+
+void AFleabotBoss::Unk7F084690()
+{
+    TUnk7F1E8F14 *pEffect = &m_oUnk530;
+    TBOOL bActive = 1;
+    if (pEffect->m_iUnk00 == 0)
+        bActive = 0;
+    if (bActive != 0)
+        pEffect->Unk7F1E8FDC();
+}
+
+
+void AFleabotBoss::Unk7F0BCCC0(TINT a_iUnk)
+{
+    AEnemyBoss::Unk7F0BCCC0(a_iUnk);
+    if (a_iUnk != 0) {
+        if (ANTWorldEntity::Unk7F0835F0(s_strFleaBotBoss.m_oString) == TNULL) {
+            ANTWorldEntity *pEntity = this;
+            void *pOwner = pEntity;
+            Unk7F0843B0(&pOwner, &lbl_80126C60, &s_strFleaBotBoss, &pOwner);
+        }
+        Unk7F100590(2);
+        AFleabotBossSchedule *pSchedule = ((ANTWorldEntity *)this)->FindComponent<AFleabotBossSchedule>();
+        pSchedule->Unk7F1C1548(0x13);
+        if (m_oUnk530.m_iUnk00 == 0) {
+            AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                lbl_801971F8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+            AParticle *pParticle = pSystem->Unk7F22CE88(lbl_801971F8)->Unk7F233D80();
+            if (pParticle != TNULL) {
+                pParticle->m_fUnk5C = 5.0f;
+                m_oUnk530.Unk7F1E8F50(pParticle);
+            }
+        }
+    }
+}
+
+// The original emits these two virtual functions after the static
+// initialiser, so they are defined inline here.
+inline TINT AFleabotBoss::Unk145() { return 0x16; }
+inline void AFleabotBoss::Unk7F07DD00()
+{
+    // The original calls slot 99 of the character part (AEnemyBoss's
+    // Unk7F07E24C), after stepping over AEnemy's 0x10-byte first base.
+    Unk7F07E24C();
+}

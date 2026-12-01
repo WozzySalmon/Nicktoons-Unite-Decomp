@@ -1,6 +1,7 @@
 #ifndef GAME_ASBL1SANDYESCORTSTATE_H
 #define GAME_ASBL1SANDYESCORTSTATE_H
 
+#include "toshi/TMatrix44.h"
 #include "game/AMiniGameState.h"
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk80195958.h"
@@ -19,6 +20,7 @@ public:
     // ACrockerBehaviour's waypoint search calls this on the object at
     // TUnk80195960::m_pUnk164, passing a waypoint position.
     TBOOL Unk7F01F974(const TVector4 &a_rcPosition) __asm__("fn_7F01F974");
+    void Unk7F01F8B4(const TMatrix44 &a_rcTransform) __asm__("fn_7F01F8B4");
 
     TUINT8 m_aUnk00[0x10];  // 0x00..0x0F
     TVector3 m_vecUnk10;    // 0x10: camera direction

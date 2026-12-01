@@ -233,7 +233,8 @@ public:
     TUINT8 m_aUnkB9[0x3];           // 0xB9..0xBB
     TUnk7F0247A4 *m_pUnkBCList;     // 0xBC: second effect list
     TUnk7F0247A4 *m_pUnkC0List;     // 0xC0: third effect list
-    TUINT8 m_aUnkC4[0x8];           // 0xC4..0xCB
+    TINT m_iUnkC4;                  // 0xC4: the fleabot boss compares it with 0x61/0x62
+    TUINT8 m_aUnkC8[0x4];           // 0xC8..0xCB
     void *m_pUnkCC;                 // 0xCC: AEnemyBoss clears the pointer; the static mesh keeps a state word here
 };
 

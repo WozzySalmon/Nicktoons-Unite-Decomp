@@ -5,6 +5,7 @@
 #include "toshi/TClass.h"
 
 class TObject;
+class ANTWorldEntity;
 
 // The motor component constructed by fn_7F074AB4 and stored in world
 // entities at 0x9C. Its own unit is still the original's code; the word at

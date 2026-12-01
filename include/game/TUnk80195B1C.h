@@ -74,13 +74,27 @@ struct TUnk7F0F5E48Object {
     TFLOAT m_fUnk48;      // 0x48
     TFLOAT m_fUnk4C;      // 0x4C
     TFLOAT m_fUnk50;      // 0x50
-    TUINT8 m_aUnk54[0x10]; // 0x54..0x63
+    TFLOAT m_fUnk54;      // 0x54: the fleabot boss's particle colour
+    TFLOAT m_fUnk58;      // 0x58
+    TFLOAT m_fUnk5C;      // 0x5C
+    TFLOAT m_fUnk60;      // 0x60
     TFLOAT m_fUnk64;      // 0x64
     TFLOAT m_fUnk68;      // 0x68
     TFLOAT m_fUnk6C;      // 0x6C
-    TUINT8 m_aUnk70[0xC];  // 0x70..0x7B
+    TFLOAT m_fUnk70;      // 0x70
+    TFLOAT m_fUnk74;      // 0x74
+    TUINT8 m_aUnk78[0x4]; // 0x78..0x7B
     TINT m_iUnk7C;        // 0x7C
-    TUINT8 m_aUnk80[0x54]; // 0x80..0xD3
+    TFLOAT m_fUnk80;      // 0x80
+    TFLOAT m_fUnk84;      // 0x84
+    TFLOAT m_fUnk88;      // 0x88
+    TFLOAT m_fUnk8C;      // 0x8C
+    TFLOAT m_fUnk90;      // 0x90
+    TFLOAT m_fUnk94;      // 0x94
+    TFLOAT m_fUnk98;      // 0x98
+    TFLOAT m_fUnk9C;      // 0x9C
+    TFLOAT m_fUnkA0;      // 0xA0
+    TUINT8 m_aUnkA4[0x30]; // 0xA4..0xD3
     TFLOAT m_fUnkD4;      // 0xD4
     TFLOAT m_fUnkD8;      // 0xD8
     TFLOAT m_fUnkDC;      // 0xDC
