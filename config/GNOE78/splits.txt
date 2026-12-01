@@ -1347,6 +1347,7 @@ game/APropCrockerValve.cpp:
 
 game/Unk7F129738.cpp:
 	.vmtext     start:0x7F129738 end:0x7F12ADAC
+	.rodata     start:0x80075290 end:0x80075340
 
 game/APropEndLevel.cpp:
 	.vmtext     start:0x7F12ADAC end:0x7F12B05C

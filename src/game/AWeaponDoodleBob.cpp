@@ -6,7 +6,7 @@
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/TUnk80195C20.h"
 #include "game/TUnk8019599C.h"
-#include "game/TUnk80195B98.h"
+#include "game/TUnk7F12AB84.h"
 #include "game/AWeaponDoodleBob.h"
 #include "game/ARandom.h"
 #include "game/AAnimatableObject.h"
@@ -23,7 +23,7 @@ AWeaponDoodleBob::AWeaponDoodleBob()
     }
     m_pUnk04->Unk7F05C010(0);
     m_pUnk04->Unk7F05D0AC();
-    new TUnk80195B98();
+    new TUnk7F12AB84();
 }
 
 AWeaponDoodleBob::~AWeaponDoodleBob()
@@ -31,8 +31,8 @@ AWeaponDoodleBob::~AWeaponDoodleBob()
     AModelInstance *pModel = m_pUnk04;
     m_pUnk04 = TNULL;
     lbl_801958A0->Unk7F05F410(pModel);
-    if (TUnk80195B98::ms_pSingleton)
-        delete TUnk80195B98::ms_pSingleton;
+    if (TUnk7F12AB84::ms_pSingleton)
+        delete TUnk7F12AB84::ms_pSingleton;
 }
 
 void AWeaponDoodleBob::Unk7F18BA14(void *a_pEntity)

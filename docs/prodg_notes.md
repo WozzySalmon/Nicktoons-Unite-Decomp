@@ -10779,3 +10779,96 @@ First differing lines of `Unk7F083C50` (the same `TRef` pattern in the other fiv
 - Slot 114 now follows main's `TFLOAT Unk7F080490(TINT)` in this unit, with the compiled name mapped from `fn_7F0EA15C` in `link.json`. Slots 138 and 140 use main's `(AAnimationBreakpoint *, void *)` list; the frame is obtained with `static_cast<AAnimationBreakpointFrame *>(a_pEntry)`, as in AJackFenton. Slot 154 returns `TBOOL`: `fn_7F0BDF80` leaves r3 = 0/1 (`fn_7F0D0DB0` at 0x7F0D0E2C) and this unit's caller tests it.
 - Shared-header noise was reverted. No unions remain; the tuning word uses a named typed accessor. `ANTWorldEntity::m_pMotor` has its real type; `lbl_80196F14/18` are `TPString8` externs; slot 138 calls `fn_7F312390`, slot 33 tests slot 42, and the dead locals/self-argument call are gone.
 - Tool limitation: `link_unit.py` can add data ranges but not remove them, and a NonMatching unit added to `configure.py` with its real source makes dtk link the source's data alongside the original data (shifting later sections). The final config is therefore kept at the baseline stub entry; the real source is compared with `fncmp.py`.
+`game/Unk7F129738.cpp` (0x7F129738-0x7F12ADAC) has its real source but stays
+NonMatching: 15 of 27 functions verify, 12 differ. Both `OK`s and
+`check_link.py` pass with the original code linked for this unit.
+
+Main split APropEndLevel out of this unit (9a0e50c2) and landed that half as
+a Matching unit (e919e2227). This unit now holds only the DoodleBob state
+object (`TUnk7F129738`, 0x90 bytes), its list/cursor types
+(`TUnk7F12AA80`..`TUnk7F12AB08`) and the pool (`TUnk7F12AB84`, 0x70 bytes).
+The state builds the named animations on an `AAnimatableObject`, moves the
+model to the level's end, searches `AEntityHash` for nearby enemies and
+jellyfish and tells one of them to react; the pool keeps 24 spare states.
+
+The animation holder is main's `AAnimatableObject`, not the duplicate
+`TUnk7F021524` declarations: `TUnk80195678` is a typedef of
+`TUnk7F02132C`, whose creation helpers return `AAnimatableObject *` and whose
+`Unk7F0215AC` takes one. The named animation set at 0x28 is
+`m_oUnk18.m_pNamedAnimationSet` and the model at 0x3C is `GetModelRef()`.
+`AEntityHash::Unk7F075B94` and `ANTWorldEntity::Unk7F1B713C` replace the
+earlier free declarations. The AJellyFish slot 95 call passes `this` in r4
+as main's `Unk7F0D4E44(TINT)` requires; AEnemy slot 160 still has no declared
+argument although the original writes r4 (AEnemyBoss overrides it inline, so
+the shared declaration was not changed).
+
+All floats in 0x800752E8-0x80075324 are this unit's own constants now and are
+written as literals (0.0f, 1.0f, 0.2f, -0.5f, FLT_MAX, -1.0f), including
+`-0.0f` for 0x80075308. The two small vtables are emitted by the state and
+pool classes' virtual destructors. Comparing the compiled `.rodata` with the
+original 0x80075290-0x80075340 (this unit's range): the `bad_alloc`, TRenderName message, the
+`centreway` string (a TSTRIPPED inline stand-in) and the float words match,
+but the compiled file has four extra zero bytes between the message and
+`centreway`, so the float block starts four bytes early. The original has a
+second `bad_alloc` at 0x80075340 followed by the pool's vtable
+(0x80075350); the unit's `.rodata` range was ended there. The original range
+is probably two source files, the first ending around `fn_7F12AB08` and the
+second starting at the pool constructor `fn_7F12AB84`. Since the unit is NonMatching, the original data bytes are
+linked and none of this affects the binary checks.
+
+The differing functions are the ones that copy a counted
+`TRef<AModelInstance>` (the `TUnk7F129738` constructor, `Unk7F129A04`,
+`Unk7F129EBC`, `Unk7F12A0D4`, `Unk7F12A244`, `Unk7F12A46C`): the original
+keeps a dead null-pointer increment and a `subi` decrement after each
+release, which ProDG 3.7 folds away (the same unresolved issue as
+APropPickupLife and AWeaponWaterSpray). `Unk7F129C84` is down to nine
+differing instructions, all in one store-order/float-register block.
+`Unk7F12A84C`, `Unk7F12A908`, `Unk7F12AD8C`,
+the two helper constructors and `Unk7F12AC20` differ only in register choice
+or store order. No constant value was changed.
+
+Names: AEntityHash, AAnimatableObject, ANTWorldEntity and TClass::IsA come
+from main's headers; all helper classes, functions and fields use their
+addresses.
+
+This round: `Unk7F12A1E4` and `Unk7F12A84C` are members returning `TVector4`
+by value (ProDG puts the hidden return buffer in r3 and `this` in r4). Main's
+`AJellyFishSchedule.h` still declares the address as a free function taking a
+`TINT` entity pointer: the declaration was kept because AJellyFish.cpp passes
+its pointer stored in `m_iUnk260`, and only one declaration is used per call
+site. `AAnimatableObject::Unk7F021188` likewise keeps its `TINT` argument for
+the other (original-bytes) callers; this unit passes the flag it already has.
+AJellyFish slot 95 keeps `TINT` for the same reason: the original writes the
+state object's address into +0x260 through r4, and main's definition and
+other callers use an integer there.
+
+The growable result array in `Unk7F12A46C` is hand-written in the original:
+`fn_7F12A4F0` calls `TMalloc(0x48,...)`, `fn_7F12A528` and `fn_7F12A5AC` call
+`TFree`, and `fn_7F12A584`-`fn_7F12A594` copy the counted words one by one
+with `lwzx`/`stwx`. No `T2GenericDynamicVector` call appears in the function,
+so the small `TUnk7F12A46CList` in include/game/TUnk7F12A46C.h is not a
+replacement for a library container. `lbl_80196C24`, `lbl_80197124` and
+`lbl_80197298` are `.sbss` objects (symbols.txt), outside this unit's
+`.rodata` range, so they are extern declarations here, not definitions.
+
+Last round: AJellyFish's `m_iUnk260` is a `TUnk7F129738 *`, so slot 95 and
+`Unk7F0D505C` take that pointer, AJellyFish.cpp calls
+`m_pUnk260->Unk7F12A1E4()`, and the free `fn_7F12A1E4` declaration in
+AJellyFishSchedule.h is gone. These edits to AJellyFish.cpp, AJellyFish.h,
+AJellyFishSchedule.h and the two AJellyFish symbol renames were made because
+the human review asked for them; fncmp on AJellyFish.cpp went from 21 to 22
+VERIFIED with no function lost. `fn_7F12AD8C` is now
+`TUnk7F12AD64List::Unk7F12AD8C()` (renamed in symbols.txt), and the pointer at
+lbl_80195B98 is `TUnk7F12AB84::ms_pSingleton`; the extra singleton class is
+gone.
+
+Last round: main's duplicate placeholders `include/game/TUnk7F12ACFC.h` and
+`include/game/TUnk80195B98.h` were deleted. AProjectileDoodleBob now holds a
+`TUnk7F129738 *m_pUnk88` and calls that object's `Unk7F12A244`,
+`Unk7F129C84`, `Unk7F12AA50`, `Unk7F12A0D4` and `Unk7F129EBC`; the pool is
+`TUnk7F12AB84::ms_pSingleton` with `Unk7F12ACFC()` and `Unk7F12AD24()`.
+The state's word at 0 is now a single `AProjectileDoodleBob *m_pOwner` (the
+projectile writes its owner there); the constructor takes that pointer. fncmp before/after on the two changed
+units: AProjectileDoodleBob 12 -> 13 VERIFIED, AWeaponDoodleBob 11 -> 12
+VERIFIED; no function lost. These src-file edits were requested by the human
+review.

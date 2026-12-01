@@ -4,7 +4,7 @@
 #include "game/AProjectile.h"
 #include "game/AAnimatableObject.h"
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk7F12ACFC.h"
+#include "game/TUnk7F129738.h"
 #include "game/TUnk7F17BA28Vector.h"
 #include "toshi/T2DynamicVector.h"
 #include "game/TUnk8019599C.h"
@@ -52,7 +52,7 @@ public:
     TVector4 m_vUnk70;       // 0x70
     TFLOAT m_fUnk80;         // 0x80
     TINT m_iUnk84;           // 0x84
-    TUnk7F12ACFC *m_pUnk88;  // 0x88
+    TUnk7F129738 *m_pUnk88;  // 0x88
     TUINT8 m_aUnk8C[4];      // 0x8C
     TVector4 m_vUnk90;       // 0x90
     TVector4 m_vUnkA0;       // 0xA0

@@ -17,7 +17,7 @@
 #include "game/TUnk801958E8.h"
 #include "game/TUnk8019599C.h"
 #include "game/AEntityHash.h"
-#include "game/TUnk80195B98.h"
+#include "game/TUnk7F12AB84.h"
 #include "game/TUnk80195670.h"
 #include "game/TUnk7F17BA28Hit.h"
 #include "game/TUnk7F17BA28Vector.h"
@@ -76,7 +76,7 @@ AProjectileDoodleBob::~AProjectileDoodleBob()
         m_pAnim40 = TNULL;
     }
     if (m_pUnk88) {
-        TUnk80195B98::ms_pSingleton->Release(m_pUnk88);
+        TUnk7F12AB84::ms_pSingleton->Unk7F12AD24(m_pUnk88);
         m_pUnk88 = TNULL;
     }
 }
@@ -159,14 +159,14 @@ void AProjectileDoodleBob::Unk7F17CF94(TVector4 &a_rVelocity, TFLOAT a_fAccelera
 
 void AProjectileDoodleBob::Unk7F17CFA4()
 {
-    m_pUnk88 = TUnk80195B98::ms_pSingleton->Create();
+    m_pUnk88 = TUnk7F12AB84::ms_pSingleton->Unk7F12ACFC();
     m_pUnk88->m_pOwner = this;
-    m_pUnk88->SetPosition(m_vUnk90);
+    m_pUnk88->Unk7F12A244(m_vUnk90);
     m_pUnk88->Unk7F129C84();
     TBOOL bFlag = TTRUE;
     if (!(m_aiFlagsB4[0] & 0x20))
         bFlag = TFALSE;
-    m_pUnk88->SetFlag(bFlag);
+    m_pUnk88->Unk7F12AA50(bFlag);
 }
 
 void AProjectileDoodleBob::Unk7F17D00C(TVector4 &a_rVelocity, const TVector4 &a_rcTarget)
@@ -319,7 +319,7 @@ void AProjectileDoodleBob::Unk06()
         oModel->Unk7F05C010(0);
     }
     if (m_pUnk88)
-        TUnk80195B98::ms_pSingleton->Release(m_pUnk88);
+        TUnk7F12AB84::ms_pSingleton->Unk7F12AD24(m_pUnk88);
     m_pUnk88 = TNULL;
     AProjectile::Unk06();
 }

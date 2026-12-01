@@ -14,6 +14,7 @@
 #include "game/AModelInstance.h"
 #include "game/TUnk7F0AFC6C.h"
 #include "game/AJellyFish.h"
+#include "game/TUnk7F129738.h"
 #include "game/AJellyFishBehaviour.h"
 #include "game/AJellyFishSchedule.h"
 #include "game/AStaticMotor.h"
@@ -60,7 +61,7 @@ AJellyFish::AJellyFish()
     m_pTramp->Unk7F0823C4(0);
     m_pTramp->m_pUnk20->m_iUnk38 = lbl_80197CF8;
     m_pTramp->m_iUnk24 = lbl_80197CF8;
-    m_iUnk260 = 0;
+    m_pUnk260 = TNULL;
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 3.5f);
 }
 
@@ -120,8 +121,7 @@ void AJellyFish::Unk7F0D3D58()
 
 void AJellyFish::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    TINT iUnkCC = (TINT)(TUINT32)m_pUnkCC;
-    if (iUnkCC != 0)
+    if (m_pUnkCC != TNULL)
         return;
 
     AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
@@ -131,10 +131,10 @@ void AJellyFish::Unk7F082B5C(TFLOAT a_fDeltaTime)
         return;
     }
 
-    if (m_iUnk260 != 0) {
-        TVector4 vGoal = Unk7F12A1E4(m_iUnk260);
+    if (m_pUnk260 != TNULL) {
+        TVector4 vGoal = m_pUnk260->Unk7F12A1E4();
         if (TVector4::VEC_ZERO.IsEqual(vGoal) != 0) {
-            m_iUnk260 = iUnkCC;
+            m_pUnk260 = TNULL;
             Unk7F0D4D1C(1);
         }
     }
@@ -314,12 +314,12 @@ void AJellyFish::Unk7F0D4A50(TFLOAT a_fDeltaTime)
 
 TINT AJellyFish::Unk7F0D4B14()
 {
-    if (m_iUnk260 != 0) {
-        TVector4 vTarget = Unk7F12A1E4(m_iUnk260);
+    if (m_pUnk260 != TNULL) {
+        TVector4 vTarget = m_pUnk260->Unk7F12A1E4();
         TVector4 vDir = m_vTranslation - vTarget;
         vDir.Normalise();
         vDir.Multiply(m_fUnk80);
-        TVector4 vPos = Unk7F12A1E4(m_iUnk260);
+        TVector4 vPos = m_pUnk260->Unk7F12A1E4();
         TVector4 vResult = vPos + vDir;
         m_oUnk1C0 = vResult;
         m_iUnk268 = 2;
@@ -345,8 +345,8 @@ TINT AJellyFish::Unk7F0D4B14()
 void AJellyFish::Unk7F0D4D1C(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
-        if (m_iUnk260 != 0)
-            Unk7F0D505C(m_iUnk260);
+        if (m_pUnk260 != TNULL)
+            Unk7F0D505C(m_pUnk260);
         if (m_iUnk268 == 1) {
             m_iUnk194++;
             if (m_iUnk194 >= m_oEntries.Unk7F0D5074() - 1)
@@ -362,10 +362,10 @@ void AJellyFish::Unk7F0D4D1C(TINT a_iUnk)
     Unk7F084810(2, -1.0f);
 }
 
-void AJellyFish::Unk7F0D4E44(TINT a_iUnk)
+void AJellyFish::Unk7F0D4E44(TUnk7F129738 *a_pUnk)
 {
-    if (m_iUnk260 == 0) {
-        m_iUnk260 = a_iUnk;
+    if (m_pUnk260 == TNULL) {
+        m_pUnk260 = a_pUnk;
         m_iUnk1F0 = 0;
 
         ANTEntityComponent *pComponent = FindComponent<AJellyFishSchedule>();
@@ -373,24 +373,24 @@ void AJellyFish::Unk7F0D4E44(TINT a_iUnk)
         return;
     }
 
-    TVector4 vNew = Unk7F12A1E4(a_iUnk);
+    TVector4 vNew = a_pUnk->Unk7F12A1E4();
     TFLOAT fNew = TVector4::DistanceSq(vNew, m_vTranslation);
-    TVector4 vOld = Unk7F12A1E4(m_iUnk260);
+    TVector4 vOld = m_pUnk260->Unk7F12A1E4();
     TFLOAT fOld = TVector4::DistanceSq(vOld, m_vTranslation);
     if (fNew >= fOld)
         return;
 
-    m_iUnk260 = a_iUnk;
+    m_pUnk260 = a_pUnk;
     m_iUnk1F0 = 0;
 
     ANTEntityComponent *pComponent = FindComponent<AJellyFishSchedule>();
     ((AJellyFishSchedule *)pComponent)->Unk7F1C1548(0x2E);
 }
 
-void AJellyFish::Unk7F0D505C(TINT a_iUnk)
+void AJellyFish::Unk7F0D505C(TUnk7F129738 *a_pUnk)
 {
-    if (m_iUnk260 == a_iUnk)
-        m_iUnk260 = 0;
+    if (m_pUnk260 == a_pUnk)
+        m_pUnk260 = TNULL;
 }
 
 TINT TUnk7F0D5074::Unk7F0D5074()

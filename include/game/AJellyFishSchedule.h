@@ -34,7 +34,6 @@ extern TUnk7F1C27E4Table<6> g_oUnk801286BC;
 
 // The goal position attached to a schedule id; AJellyFish reads it in its
 // slot 11 and its movement helper (fn_7F12A1E4).
-TVector4 Unk7F12A1E4(TINT a_iUnk) __asm__("fn_7F12A1E4");
 
 inline const TCHAR *AJellyFishSchedule::UnkStripped() { return ""; }
 

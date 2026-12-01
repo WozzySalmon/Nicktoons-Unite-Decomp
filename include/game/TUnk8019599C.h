@@ -112,7 +112,8 @@ public:
     TFLOAT m_fUnk38;       // 0x38: its maximum switch angle
     TFLOAT m_fUnk3C;       // 0x3C: its switch search radius
     TFLOAT m_fUnk40;       // 0x40: its bounce impulse
-    TUINT8 m_aUnk44[0x8];  // 0x44..0x4B
+    TFLOAT m_fUnk44;       // 0x44: the scale APropEndLevel uses when the flag is set
+    TUINT8 m_aUnk48[0x4];  // 0x48..0x4B
     TFLOAT m_fUnk4C;       // 0x4C: the bomb's pickup timer
     TUINT8 m_aUnk50[0x8];  // 0x50..0x57
     TFLOAT m_fUnk58;       // 0x58: the bomb's search radius

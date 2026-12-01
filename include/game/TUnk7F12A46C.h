@@ -1,0 +1,20 @@
+#ifndef GAME_TUNK7F12A46C_H
+#define GAME_TUNK7F12A46C_H
+
+#include "toshi/Defines.h"
+
+class ANTWorldEntity;
+
+// The growable array of search results built on the stack by fn_7F12A46C:
+// a used count, a capacity and the items.
+class TUnk7F12A46CList {
+public:
+    TINT m_iUnk00;             // 0
+    TINT m_iUsed;              // 4
+    TINT m_iCapacity;          // 8
+    ANTWorldEntity **m_apItems; // 0xC
+
+    TUnk7F12A46CList() : m_iUsed(0), m_iCapacity(0), m_apItems(TNULL) {}
+};
+
+#endif
