@@ -285,14 +285,21 @@ public:
     TUnk7F0124B0 m_aTexts[4]; // 0xFC: the entries' texts
 };
 
+// The save screen (0x308 bytes, game/Unk7F00F7F0.cpp, title text 0xF6):
+// after asking (text 0x3D8 for an empty slot, 0x3D9 to overwrite), it
+// saves the game into the chosen slot and writes the save data through
+// TUnk7F00F70C.
 class TUnk7F00F7F0 : public TUnk7F00E674 {
 public:
-    TUnk7F00F7F0(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory) __asm__("fn_7F00F7F0");
-    virtual void Unk01() __asm__("fn_7F00FB30");
-    virtual void Unk06(TFLOAT a_fDeltaTime) __asm__("fn_7F00F870");
-    virtual void Unk12() __asm__("fn_7F00FB7C");
+    TUnk7F00F7F0(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory);
+    virtual ~TUnk7F00F7F0();
+    virtual void Unk06(TFLOAT a_fDeltaTime);
+    virtual void Unk01();
+    virtual void Unk12();
 
-    TUINT8 m_aUnk2FC[0x308 - 0x2FC];
+    TINT m_iAnswer;      // 0x2FC: the question's answer
+    TINT m_iSaveAnswer;  // 0x300: TUnk7F00F70C's result
+    TINT m_iSlotState;   // 0x304: the slot's state before saving
 };
 
 class TUnk7F00D59C : public TUnk7F00B270 {

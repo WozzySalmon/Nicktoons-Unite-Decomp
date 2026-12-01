@@ -150,6 +150,7 @@ game/Unk7F00F70C.cpp:
 
 game/Unk7F00F7F0.cpp:
 	.vmtext     start:0x7F00F7F0 end:0x7F00FBB4
+	.rodata     start:0x80045550 end:0x80045618
 
 game/Unk7F00FBB4.cpp:
 	.vmtext     start:0x7F00FBB4 end:0x7F00FCD0

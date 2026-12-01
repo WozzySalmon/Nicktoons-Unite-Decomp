@@ -2,7 +2,6 @@
 #define GAME_AAPPLICATION_H
 
 #include "toshi/TApplication.h"
-#include "game/TUnk7F20F8C4.h"
 #include "toshi/TEvent.h"
 #include "toshi/TString8.h"
 #include "toshi/TClass.h"
@@ -240,19 +239,34 @@ struct TUnk7F240314_C0 {
     TUINT8 Unk7F240914();
     TBOOL Unk7F240878();
 };
-class TUnk7F20F8C4Slot;
+class TUnk7F2402AC { // 0x38 bytes, at AApplication+0x6C; freed without a destructor
+public:
+    TUnk7F2402AC() { Init(); }
+    void Init();
+    void Unk7F24091C(TINT16 a_iValue);
+
+    // 0x00..0x07; in a save slot, [1] is shown with text 0x5D, [2] is the
+    // level (bit 15 set: none) and bit 0 of [3] hides the percentage.
+    TUINT16 m_aUnk00[4];
+    TUINT8 m_aUnk8[0x10];    // 0x08..0x17: weapon state bytes
+    TUINT16 m_aiUnk18[0x10]; // 0x18..0x37: weapon timers
+};
 
 // One save-slot record, 0x3C bytes. The state word is at 0x0 (0xC in
-// TUnk7F240314_C) and the 0x38-byte GUI data follows it.
+// TUnk7F240314_C) and the slot's save data follows it.
 class TUnk7F240314_CSlot {
 public:
-    TINT m_iState;            // 0x0
-    TUnk7F20F8C4Slot m_oData; // 0x4..0x3B
+    TINT m_iState;        // 0x0: 0 when empty
+    TUnk7F2402AC m_oData; // 0x4..0x3B
 };
 
 class TUnk7F240314_C {
 public:
     void Unk7F240400();
+    // The main menu's save screens reach the slots through this (an inline
+    // accessor: indexing m_aSlots directly folds the 0xC offset into the
+    // base, not the index).
+    TUnk7F240314_CSlot *GetSlot(TINT a_iIndex) { return &m_aSlots[a_iIndex]; }
 
     TINT m_iUnk0;                   // 0x0
     TUINT m_uiUnk4;                 // 0x4
@@ -276,16 +290,6 @@ public:
     TUINT m_uiAllocSize;        // 0x04
     TUINT8 *m_pData;            // 0x08
     TUnk7F240314_C *m_pUnkC;    // 0x0C
-};
-class TUnk7F2402AC { // 0x38 bytes, at AApplication+0x6C; freed without a destructor
-public:
-    TUnk7F2402AC() { Init(); }
-    void Init();
-    void Unk7F24091C(TINT16 a_iValue);
-
-    TUINT16 m_aUnk00[4];     // 0x00..0x07
-    TUINT8 m_aUnk8[0x10];    // 0x08..0x17: weapon state bytes
-    TUINT16 m_aiUnk18[0x10]; // 0x18..0x37: weapon timers
 };
 
 class TUnk7F055728 { // 0x60 bytes, at AApplication+0x24; vtable at 0x5C

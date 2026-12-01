@@ -55,7 +55,6 @@ void TUnk7F00E674::Unk01()
 {
     TUnk8019565C3C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk3C;
     TUnk7F1D7E78 oRecord;
-    TUnk7F20F8C4Slot oSlot;
 
     TUINT32 uiColour0 = (TINT)(pColours->m_fUnk34 * 255.0f) << 24 |
                         (TINT)(pColours->m_fUnk38 * 255.0f) << 16 |
@@ -75,10 +74,10 @@ void TUnk7F00E674::Unk01()
         m_aEntries[i].m_pScreen = this;
         m_aEntries[i].m_iIndex = i;
 
-        oSlot = m_pMemory->m_pUnkC->m_aSlots[i].m_oData;
-        if (oSlot.m_uUnk04 & 0x8000)
-            oSlot.m_uUnk04 = 0;
-        TINT16 iLevel = oSlot.m_uUnk04;
+        TUnk7F2402AC oSlot = m_pMemory->m_pUnkC->GetSlot(i)->m_oData;
+        if (oSlot.m_aUnk00[2] & 0x8000)
+            oSlot.m_aUnk00[2] = 0;
+        TINT16 iLevel = oSlot.m_aUnk00[2];
         if (iLevel > 13)
             iLevel = 12;
 
@@ -100,13 +99,13 @@ void TUnk7F00E674::Unk01()
         oRecord.m_wsz30 = m_aTexts[0].m_wszText;
         Unk7F012460(m_aTexts[1].m_wszText, 0x40, Unk7F00F0B8(iLevel));
         oRecord.m_wsz34 = m_aTexts[1].m_wszText;
-        Unk7F0124B0(m_aTexts[2].m_wszText, 0x40, 0x5D, PPropertyValue(oSlot.m_uUnk02));
+        Unk7F0124B0(m_aTexts[2].m_wszText, 0x40, 0x5D, PPropertyValue(oSlot.m_aUnk00[1]));
         oRecord.m_wsz38 = m_aTexts[2].m_wszText;
         oRecord.m_wsz3C = TS16_LITERAL("\000X\000");
 
         TFLOAT fPercent = (TFLOAT)Unk7F06D50C(iLevel) / (TFLOAT)Unk7F06D4DC() * 100.0f;
         TINT iPercent = (TINT)fPercent;
-        if (oSlot.m_uUnk06 & 1)
+        if (oSlot.m_aUnk00[3] & 1)
             iPercent = 100;
         Unk7F0124B0(m_aTexts[3].m_wszText, 0x40, 0x117, PPropertyValue(iPercent));
         oRecord.m_wsz40 = m_aTexts[3].m_wszText;
@@ -175,8 +174,7 @@ TBOOL TUnk7F00E674::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
 void TUnk7F00E674::Unk7F00EF78()
 {
     for (TINT i = 0; i <= 2; i++) {
-        TUnk7F240314_CSlot *pSlot = &m_pMemory->m_pUnkC->m_aSlots[i];
-        if (pSlot->m_iState == 0) {
+        if (m_pMemory->m_pUnkC->GetSlot(i)->m_iState == 0) {
             m_pMenu->Unk7F2101F0(i)->Unk7F212F4C(TUnk80196100::ms_pSingleton->GetString(0x95));
             m_pMenu->Unk7F2101F0(i)->Unk7F212FF4(0);
             if (m_bDisableEmpty)

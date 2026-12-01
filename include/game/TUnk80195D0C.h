@@ -9,6 +9,7 @@ public:
     virtual ~TUnk80195D0C();
 
     void Unk7F1C549C(TINT a_iValue) __asm__("fn_7F1C549C");
+    void Unk7F1C5508() __asm__("fn_7F1C5508");
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     static TUnk80195D0C *ms_pSingleton __asm__("lbl_80195D0C");
 

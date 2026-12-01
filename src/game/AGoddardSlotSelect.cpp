@@ -64,8 +64,7 @@ void AGoddardSlotSelect::Unk7F1D7B78(AGoddardSaveState *a_pState, TUnk7F240314 *
 
 void AGoddardSlotSelect::Unk7F1D8740()
 {
-    TUnk7F240314_CSlot *pSlot = &m_pUnk60->m_pUnkC->m_aSlots[m_iSlot64];
-    if (pSlot->m_iState)
+    if (m_pUnk60->m_pUnkC->GetSlot(m_iSlot64)->m_iState)
         m_iStep144 = 2;
     else
         m_iStep144 = 1;
@@ -120,12 +119,12 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
         break;
     case 1:
         m_pMenu148->Unk7F210220(0);
-        AddChildState(new TUnk7F0147DC(0x3D8, &m_iAnswer5C, 2, 1));
+        AddChildState(new TUnk7F0147DC(0x3D8, &m_iUnk58, 2, 1));
         m_iStep144 = 5;
         break;
     case 2:
         m_pMenu148->Unk7F210220(0);
-        AddChildState(new TUnk7F0147DC(0x3D9, &m_iAnswer5C, 2, 1));
+        AddChildState(new TUnk7F0147DC(0x3D9, &m_iUnk58, 2, 1));
         m_iStep144 = 5;
         break;
     case 3:
@@ -135,10 +134,13 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
             m_iUnk58 = 2;
         } else {
             m_iUnk58 = 2;
-            TUtil::MemCopy(&m_pUnk60->m_pUnkC->m_aSlots[m_iSlot64].m_oData, g_oTheApp.m_pUnk6C, 0x38);
-            m_iUnk350 = m_pUnk60->m_pUnkC->m_aSlots[m_iSlot64].m_iState;
-            m_pUnk60->m_pUnkC->m_aSlots[m_iSlot64].m_iState = 1;
+            TUtil::MemCopy(&m_pUnk60->m_pUnkC->GetSlot(m_iSlot64)->m_oData, g_oTheApp.m_pUnk6C, 0x38);
+            m_iUnk350 = m_pUnk60->m_pUnkC->GetSlot(m_iSlot64)->m_iState;
+            m_pUnk60->m_pUnkC->GetSlot(m_iSlot64)->m_iState = 1;
+            // Take the slots, but keep the options.
+            TUnk7F240314_C0 oOptions = g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0;
             g_oTheApp.m_pUnk68->Unk7F2405BC(m_pUnk60);
+            g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0 = oOptions;
             g_oTheApp.m_unk70 = m_iSlot64;
             TUnk7F00F70C *pMenu = new TUnk7F00F70C(&m_iAnswer5C, g_oTheApp.m_pUnk68);
             pMenu->Unk34();
@@ -150,19 +152,19 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
         switch (m_iAnswer5C) {
         case 0:
             m_pMenu148->Unk7F210220(1);
-            m_iStep144 = m_iAnswer5C;
-            m_pUnk60->m_pUnkC->m_aSlots[m_iSlot64].m_iState = m_iUnk350;
+            m_iStep144 = 0;
+            m_pUnk60->m_pUnkC->GetSlot(m_iSlot64)->m_iState = m_iUnk350;
             break;
         case 2:
             m_pState140->Unk7F1D7494();
             m_pState140->Unk7F1D7474(0);
             Unk7F0111E8();
-            break;
+            return TTRUE;
         default:
             m_pState140->Unk7F1D7494();
             m_pState140->Unk7F1D7474(4);
             Unk7F0111E8();
-            break;
+            return TTRUE;
         }
         break;
     }
@@ -176,7 +178,6 @@ void AGoddardSlotSelect::OnInsertion()
 
     TUnk8019565C3C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk3C;
     TUnk7F1D7E78 oRecord;
-    TUnk7F20F8C4Slot oSlot;
 
     // The same code as the main menu's save-slot screens' (TUnk7F00E674::Unk01).
     TUINT32 uiColour0 = (TINT)(pColours->m_fUnk34 * 255.0f) << 24 |
@@ -198,10 +199,10 @@ void AGoddardSlotSelect::OnInsertion()
         m_aCallback[i].m_pOwner = this;
         m_aCallback[i].m_iIndex = i;
 
-        oSlot = m_pUnk60->m_pUnkC->m_aSlots[i].m_oData;
-        if (oSlot.m_uUnk04 & 0x8000)
-            oSlot.m_uUnk04 = 0;
-        TINT16 iLevel = oSlot.m_uUnk04;
+        TUnk7F2402AC oSlot = m_pUnk60->m_pUnkC->GetSlot(i)->m_oData;
+        if (oSlot.m_aUnk00[2] & 0x8000)
+            oSlot.m_aUnk00[2] = 0;
+        TINT16 iLevel = oSlot.m_aUnk00[2];
         if (iLevel > 13)
             iLevel = 12;
 
@@ -223,13 +224,13 @@ void AGoddardSlotSelect::OnInsertion()
         oRecord.m_wsz30 = m_oProp150.m_wszText;
         Unk7F012460(m_oProp1D0.m_wszText, 0x40, Unk7F00F0B8(iLevel));
         oRecord.m_wsz34 = m_oProp1D0.m_wszText;
-        Unk7F0124B0(m_oProp250.m_wszText, 0x40, 0x5D, PPropertyValue(oSlot.m_uUnk02));
+        Unk7F0124B0(m_oProp250.m_wszText, 0x40, 0x5D, PPropertyValue(oSlot.m_aUnk00[1]));
         oRecord.m_wsz38 = m_oProp250.m_wszText;
         oRecord.m_wsz3C = TS16_LITERAL("\000X\000");
 
         TFLOAT fPercent = (TFLOAT)Unk7F06D50C(iLevel) / (TFLOAT)Unk7F06D4DC() * 100.0f;
         TINT iPercent = (TINT)fPercent;
-        if (oSlot.m_uUnk06 & 1)
+        if (oSlot.m_aUnk00[3] & 1)
             iPercent = 100;
         Unk7F0124B0(m_oProp2D0.m_wszText, 0x40, 0x117, PPropertyValue(iPercent));
         oRecord.m_wsz40 = m_oProp2D0.m_wszText;
@@ -268,9 +269,8 @@ void AGoddardSlotSelect::OnInsertion()
 
 void AGoddardSlotSelect::Unk7F1D8778()
 {
-    TUnk7F240314_CSlot *pSlot = m_pUnk60->m_pUnkC->m_aSlots;
-    for (TINT i = 0; i <= 2; i++, pSlot++) {
-        if (pSlot->m_iState == 0) {
+    for (TINT i = 0; i <= 2; i++) {
+        if (m_pUnk60->m_pUnkC->GetSlot(i)->m_iState == 0) {
             TUnk7F2101F0 *pEntry = m_pMenu148->Unk7F2101F0(i);
             pEntry->Unk7F212F4C(TUnk80196100::ms_pSingleton->GetString(0x95));
             m_pMenu148->Unk7F2101F0(i)->Unk7F212FF4(0);
