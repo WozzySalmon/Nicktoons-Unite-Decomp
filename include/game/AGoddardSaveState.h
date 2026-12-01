@@ -90,7 +90,7 @@ public:
     virtual void Unk32() __asm__("fn_7F241338");
     virtual void Unk33() __asm__("fn_7F241384");
     virtual void Unk34() __asm__("fn_7F24128C");
-    virtual void Unk35() __asm__("fn_7F240AA8");
+    virtual void Unk35() __asm__("Unk34__8SaveLoad"); // SaveLoad::Unk34, inherited
     virtual void Unk36() __asm__("fn_7F2413D0");
 };
 

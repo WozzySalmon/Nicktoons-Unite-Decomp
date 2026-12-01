@@ -240,10 +240,18 @@ public:
     TINT m_unk24[(0x180 - 0x24) / 4];
 };
 struct TUnk7F240314_C0 {
-    TFLOAT m_fUnk0;
-    TFLOAT m_fUnk4;
-    TINT m_iUnk8;
-    TINT Unk7F240914() __asm__("fn_7F240914"); // fn_7F240914
+    TFLOAT m_fUnk0;  // 0x00
+    TFLOAT m_fUnk4;  // 0x04
+    TUINT8 m_iUnk8;  // 0x08
+    TUINT8 m_bUnk9;  // 0x09
+
+    void Unk7F2405E8();
+    void Unk7F2408E0(TFLOAT a_fValue);
+    void Unk7F2408E8(TFLOAT a_fValue);
+    void Unk7F2408F0(TUINT8 a_iValue);
+    void Unk7F2408F8(TBOOL a_bValue);
+    TUINT8 Unk7F240914();
+    TBOOL Unk7F240878();
 };
 class TUnk7F20F8C4Slot;
 
@@ -257,24 +265,38 @@ public:
 
 class TUnk7F240314_C {
 public:
-    TINT m_aPad00[3];                // 0x0..0xB
-    TUnk7F240314_CSlot m_aSlots[3];  // 0xC..0xBF
+    void Unk7F240400();
+
+    TINT m_iUnk0;                   // 0x0
+    TUINT m_uiUnk4;                 // 0x4
+    TUINT m_uiUnk8;                 // 0x8
+    TUnk7F240314_CSlot m_aSlots[3]; // 0xC..0xBF
     TUnk7F240314_C0 m_oUnkC0;        // 0xC0
 };
 class TUnk7F240314 { // 0x10 bytes, at AApplication+0x68
 public:
-    TUnk7F240314(TINT a_iUnk, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4) __asm__("fn_7F240314");
-    ~TUnk7F240314(); // fn_7F2403BC
-    void Unk7F2405BC(TUnk7F240314 *a_pOther) __asm__("fn_7F2405BC");
-    TINT m_unk00[3];
-    TUnk7F240314_C *m_pUnkC;
+    TUnk7F240314(TUINT a_uiAlignment, TUINT a_uiSize, TUINT a_uiDataOffset, TUINT a_uiHeaderSize);
+    ~TUnk7F240314();
+    void Unk7F240424();
+    void Unk7F240448();
+    void Unk7F2404AC();
+    TBOOL Unk7F2404E0();
+    TUINT32 Unk7F240570();
+    void Unk7F2405BC(TUnk7F240314 *a_pOther);
+
+    TUINT m_uiSize;             // 0x00
+    TUINT m_uiAllocSize;        // 0x04
+    TUINT8 *m_pData;            // 0x08
+    TUnk7F240314_C *m_pUnkC;    // 0x0C
 };
 class TUnk7F2402AC { // 0x38 bytes, at AApplication+0x6C; freed without a destructor
 public:
     TUnk7F2402AC() { Init(); }
-    void Init() __asm__("fn_7F2402AC");
-    TUINT8 m_aUnk00[0x8];  // 0x0..0x7
-    TUINT8 m_aUnk8[0x10];  // 0x8..0x17: weapon state bytes written by fn_7F1966F4
+    void Init();
+    void Unk7F24091C(TINT16 a_iValue);
+
+    TUINT16 m_aUnk00[4];     // 0x00..0x07
+    TUINT8 m_aUnk8[0x10];    // 0x08..0x17: weapon state bytes
     TUINT16 m_aiUnk18[0x10]; // 0x18..0x37: weapon timers
 };
 

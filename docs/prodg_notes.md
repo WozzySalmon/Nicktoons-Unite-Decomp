@@ -11066,3 +11066,12 @@ Older notes above use names that are gone; read them as:
   owns the mangled names, so `TUnk7F17BA28Vector.h` binds them by address.
 - Still differing: the constructor and slot 11 (`Unk7F082B5C`) in register
   choice; `Unk7F139444` keeps a larger stack frame (592 vs 472 bytes).
+- `game/SaveLoad.cpp` (was `game/Unk7F23EF68.cpp`) is real source,
+  NonMatching (36 of 76 functions match). The save header and entries are
+  the structs `TUnk7F23FA60Header`/`TUnk7F23FA60Entry`; `Unk7F014708` is a
+  member of `T2GenericDynamicVector`. `AApplication.cpp` and
+  `Unk7F240B04.cpp` include `SaveLoad.h` instead of their own copies.
+- `TUnk80195F10` (the main-thread job queue, `ALoadingScreenState.h`) has a
+  word at 0 before its two job lists (0x4, 0xC); `TUnk7F23FA60Unk4`'s three
+  vectors are 0x18 apart (0x18, 0x30, 0x48), 4 bytes more than
+  `T2GenericDynamicVector`.

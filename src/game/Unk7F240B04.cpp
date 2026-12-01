@@ -6,11 +6,7 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
-
-class SaveLoad {
-public:
-    static TClass ms_oClass;
-};
+#include "game/SaveLoad.h"
 
 class SaveLoadSKU {
     TDECLARE_CLASS();

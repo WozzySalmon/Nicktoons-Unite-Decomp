@@ -2,6 +2,7 @@
 // Not all functions are decompiled yet; see config/GNOE78/symbols.txt.
 
 #include "game/AApplication.h"
+#include "game/SaveLoad.h"
 #include "game/TUnk80196104.h"
 #include "game/TUnk7F038FFC.h"
 #include "toshi/TDebug.h"
@@ -33,12 +34,6 @@ void fn_7F006748(TINT);
 }
 extern void *lbl_80196100;
 extern TBOOL (*lbl_801960F0)(TUnk7F2458BC *);
-
-// The class Shutdown checks for (its unit, game/Unk7F23EF68.cpp, is a stub).
-class SaveLoad {
-public:
-    static TClass ms_oClass;
-};
 
 class TUnk80195678 {
 public:
@@ -126,9 +121,9 @@ extern TUnk8019606C *lbl_8019606C __asm__("_t10TSingleton1Z16TKernelInterface.ms
 
 class TUnk80195F10 {
 public:
-    TUnk80195F10() __asm__("fn_7F23EF68"); // fn_7F23EF68, 0x418 bytes
+    TUnk80195F10(); // fn_7F23EF68, 0x418 bytes
     ~TUnk80195F10(); // fn_7F23EFE8
-    void Update() __asm__("fn_7F23F04C");   // fn_7F23F04C
+    void Update();   // fn_7F23F04C
     UNK_SINGLETON_STATICS(TUnk80195F10, "lbl_80195F10");
     TINT m_unk00[0x418 / 4];
 };
@@ -280,7 +275,7 @@ public:
     virtual void Unk32() __asm__("fn_7F241338");
     virtual void Unk33() __asm__("fn_7F241384");
     virtual void Unk34() __asm__("fn_7F24128C");
-    virtual void Unk35() __asm__("fn_7F240AA8");
+    virtual void Unk35();
     virtual void Unk36() __asm__("fn_7F2413D0");
 };
 class TUnk7F240BBC : public TUnk7F240BBCBase { // own vtable 0x800A88D0

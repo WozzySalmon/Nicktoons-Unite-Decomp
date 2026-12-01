@@ -16,6 +16,8 @@ class TClass;
 // template has a virtual destructor: its vtable pointer is at 0x14, after the
 // base class's data, so the object is 0x18 bytes (fn_7F01476C, the TString8
 // version's destructor, stores the vtable lbl_80045DC0 there).
+class TString8;
+
 class T2GenericDynamicVector {
     friend class TUnk7F1F6A24;
 
@@ -26,12 +28,16 @@ public:
 
     void Grow(TINT a_iNumElements, TINT a_iElementSize);
     void Reallocate(TINT a_iNewSize, TINT a_iElementSize);
+    void Unk7F014708(TString8 *a_pStr) __asm__("fn_7F014708");
     // Copies a_rOther's elements (reallocating when the sizes differ). The
     // name is unknown.
     void Copy(const T2GenericDynamicVector &a_rOther, TINT a_iElementSize) __asm__("fn_7F29A2E8");
     // Opens a gap of a_iCount elements at a_iIndex (growing if needed). The
     // name is unknown.
     void InsertGap(TINT a_iIndex, TINT a_iCount, TINT a_iElementSize) __asm__("fn_7F29A3B4");
+    // Pushes a 4-byte element (fn_7F240244): grows by 1, copies 4 bytes,
+    // increments count.
+    void Unk7F240244(void *a_pValue);
 
 protected:
     // For the game's vectors whose constructor isn't decompiled yet.

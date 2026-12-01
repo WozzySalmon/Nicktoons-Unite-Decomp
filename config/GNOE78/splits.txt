@@ -3210,10 +3210,12 @@ game/ASSeqState.cpp:
 	.rodata     start:0x800A7D38 end:0x800A83F0
 	.bss        start:0x8012DB38 end:0x8012DB68
 
-game/Unk7F23EF68.cpp:
+game/SaveLoad.cpp:
 	.vmtext     start:0x7F23EF68 end:0x7F240B04
 	.ctors      start:0x7F3150A8 end:0x7F3150AC
 	.dtors      start:0x7F315954 end:0x7F315958
+	.rodata     start:0x800A86D0 end:0x800A8820
+	.bss        start:0x8012DB68 end:0x8012DB98
 
 game/Unk7F240B04.cpp:
 	.vmtext     start:0x7F240B04 end:0x7F24187C

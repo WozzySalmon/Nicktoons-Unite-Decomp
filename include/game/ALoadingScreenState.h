@@ -7,6 +7,7 @@
 #include "game/TUnk80196100.h"
 #include "game/TUnkGUIElement.h"
 #include "toshi/TString8.h"
+#include "toshi/TFileStream.h"
 
 // Placeholders for the objects the loading screen uses. They are named
 // after their instance pointers or the functions that build them.
@@ -41,6 +42,7 @@ public:
     void Unk7F05A778(TINT a_iUnk) __asm__("fn_7F05A778");
     // Looks a name up in its tables (fn_7F05A510), used by AGUITextureFactory.
     TUnk7F05A510 *Unk7F05A510(const TCHAR *a_szName) __asm__("fn_7F05A510");
+    void *Unk7F05A644(TTRB *a_pTRB) __asm__("fn_7F05A644");
 
     static TUnk7F05A498 *ms_pSingleton __asm__("lbl_80195874");
 };
@@ -55,13 +57,29 @@ public:
 
 // The text table is TUnk80196100.h's TUnk80196100.
 
+class AMainThreadJob;
+
 // The object in lbl_80195F10 (AApplication.cpp's TUnk80195F10).
 class TUnk80195F10 {
 public:
-    TUINT8 m_aUnk00[0x414];
-    TINT m_iUnk414; // 0x414
+    TUnk80195F10();
+    ~TUnk80195F10();
+    void Unk7F23F04C();
+    TBOOL Unk7F23F120();
+    void Unk7F23F170(T2GenericDList::Node *a_pNode);
+    void Unk7F23F19C(T2GenericDList::Node *a_pNode);
+    static TBOOL Unk7F23F7A4(T2GenericDList *a_pList);
+    static T2GenericDList::Node *Unk7F23F7B8(T2GenericDList *a_pList);
+    static void Unk7F23F7EC(T2GenericDList *a_pList, T2GenericDList::Node *a_pNode);
+    static void Unk7F23F818(T2GenericDList *a_pList, T2GenericDList::Node *a_pNode);
 
-    TBOOL Unk7F23F120() __asm__("fn_7F23F120");
+    TUINT8 m_aUnk00[4]; // 0x00
+    T2DList<AMainThreadJob> m_ActiveJobs; // 0x04
+    T2DList<AMainThreadJob> m_PendingJobs; // 0x0C
+    AMainThreadJob *m_pCurrentJob; // 0x14
+    TFileStream m_FileStream; // 0x18
+    void *m_pUnk410;
+    TINT m_iUnk414;
 
     static TUnk80195F10 *ms_pSingleton __asm__("lbl_80195F10");
 };

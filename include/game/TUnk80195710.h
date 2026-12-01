@@ -13,6 +13,7 @@ public:
     void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F039E8C");
     void Unk7F03A324(TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F03A324");
     TINT Unk7F03A3F4() __asm__("fn_7F03A3F4");
+    void Unk7F03A078(TINT a_iUnk) __asm__("fn_7F03A078");
 
     static TUnk80195710 *ms_pSingleton __asm__("lbl_80195710");
 
