@@ -2,6 +2,7 @@
 // menu screens (include/game/TUnk7F00B270.h). The screens are the source
 // files around it, up to game/AGameLoader.cpp.
 #include <new>
+#include "toshi/TRenderName.h"
 #include "game/TUnk7F00B270.h"
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSaveState.h"
@@ -10,7 +11,6 @@
 #include "game/TUnk8019565C.h"
 #include "game/TUnk80195710.h"
 #include "game/TUnkGUIElement.h"
-#include "toshi/TRenderName.h"
 
 TUnk7F00B270::TUnk7F00B270(AFrontEndMainMenuState *a_pState, TINT a_iNumItems)
 {

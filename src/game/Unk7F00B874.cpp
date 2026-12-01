@@ -1,6 +1,7 @@
 // Unit 0x7F00B874-0x7F00BD3C: TUnk7F00B874, the main menu's first screen
 // (include/game/TUnk7F00B270.h), and the save/load menu object it opens.
 #include <new>
+#include "toshi/TRenderName.h"
 #include "game/TUnk7F00B270.h"
 #include "game/AApplication.h"
 #include "game/AFrontEndMainMenuState.h"
@@ -9,7 +10,6 @@
 #include "game/ASoundManager.h"
 #include "game/TUnk7F1C9FA4.h"
 #include "game/TUnk80196100.h"
-#include "toshi/TRenderName.h"
 
 // The save/load menu object the third step opens (0xB0 bytes, vtable
 // 0x80044700). Its code is inline: only its destructor and Unk17 are out

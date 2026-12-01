@@ -1,11 +1,11 @@
 // Unit 0x7F00ACE8-0x7F00AFB8: TUnk7F00ACE8, a two-entry screen of the main
 // menu (include/game/TUnk7F00B270.h).
 #include <new>
+#include "toshi/TRenderName.h"
 #include "game/TUnk7F00B270.h"
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSlotSelect.h"
 #include "game/TUnk80196100.h"
-#include "toshi/TRenderName.h"
 
 TUnk7F00ACE8::TUnk7F00ACE8(AFrontEndMainMenuState *a_pState)
     : TUnk7F00B270(a_pState, 2)

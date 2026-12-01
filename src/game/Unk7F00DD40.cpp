@@ -1,13 +1,13 @@
 // Unit 0x7F00DD40-0x7F00E174: TUnk7F00DD40, an on/off option screen of the
 // main menu (include/game/TUnk7F00B270.h).
 #include <new>
+#include "toshi/TRenderName.h"
 #include "game/TUnk7F00B270.h"
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSlotSelect.h"
 #include "game/TUnk801956C0.h"
 #include "game/TUnk8019565C.h"
 #include "game/TUnk80196100.h"
-#include "toshi/TRenderName.h"
 
 // The option's value: TTRUE when the toggle shows 0.
 extern TINT lbl_80195920 __asm__("lbl_80195920");

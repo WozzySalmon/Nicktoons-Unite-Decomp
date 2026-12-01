@@ -3,7 +3,6 @@
 // constructor isn't in the binary, and only its destructor uses the vtable.
 #include <new>
 #include "game/TUnk7F00B270.h"
-#include "toshi/TRenderName.h"
 
 class TUnk7F00B204 : public TUnk7F00B270 {
 public:

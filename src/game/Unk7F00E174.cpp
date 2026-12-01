@@ -5,7 +5,7 @@
 #include "game/TUnk7F00B270.h"
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSaveState.h"
-#include "game/AGoddardSlotSelect.h"
+#include "game/TUnk7F20EFA4.h"
 #include "game/TUnk7F2034D0.h"
 #include "game/TUnk801956D8.h"
 #include "game/TUnk8019565C.h"

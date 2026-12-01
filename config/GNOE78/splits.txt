@@ -98,12 +98,15 @@ game/Unk7F009F24.cpp:
 
 game/Unk7F00A4E0.cpp:
 	.vmtext     start:0x7F00A4E0 end:0x7F00A9AC
+	.rodata     start:0x80043E10 end:0x800442C8
 
 game/Unk7F00A9AC.cpp:
 	.vmtext     start:0x7F00A9AC end:0x7F00ACE8
+	.rodata     start:0x800442C8 end:0x800443A0
 
 game/Unk7F00ACE8.cpp:
 	.vmtext     start:0x7F00ACE8 end:0x7F00AFB8
+	.rodata     start:0x800443A0 end:0x80044470
 
 game/Unk7F00AFB8.cpp:
 	.vmtext     start:0x7F00AFB8 end:0x7F00B204
@@ -111,12 +114,15 @@ game/Unk7F00AFB8.cpp:
 
 game/Unk7F00B204.cpp:
 	.vmtext     start:0x7F00B204 end:0x7F00B270
+	.rodata     start:0x80044538 end:0x800445B8
 
 game/Unk7F00B270.cpp:
 	.vmtext     start:0x7F00B270 end:0x7F00B874
+	.rodata     start:0x800445B8 end:0x800446A0
 
 game/Unk7F00B874.cpp:
 	.vmtext     start:0x7F00B874 end:0x7F00BD3C
+	.rodata     start:0x800446A0 end:0x800448A0
 
 game/Unk7F00BD3C.cpp:
 	.vmtext     start:0x7F00BD3C end:0x7F00C614
@@ -129,12 +135,15 @@ game/Unk7F00D43C.cpp:
 
 game/Unk7F00DD40.cpp:
 	.vmtext     start:0x7F00DD40 end:0x7F00E174
+	.rodata     start:0x80044D18 end:0x80044E08
 
 game/Unk7F00E174.cpp:
 	.vmtext     start:0x7F00E174 end:0x7F00E458
+	.rodata     start:0x80044E08 end:0x80044E98
 
 game/Unk7F00E458.cpp:
 	.vmtext     start:0x7F00E458 end:0x7F00E674
+	.rodata     start:0x80044E98 end:0x80044F68
 
 game/Unk7F00E674.cpp:
 	.vmtext     start:0x7F00E674 end:0x7F00F128
