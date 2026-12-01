@@ -40,7 +40,7 @@ public:
                        const TGUIRectangle &a_rcRect, TGUIComponentCache *a_pCache) const;
     virtual void DestroyCache(void *a_pData) const;
 
-    TGUIFormattedText *BuildCache(PPropertyValue *a_pParameters, TGUIComponentCache *a_pCache) const;
+    TGUIFormattedText *BuildCache(PPropertyValue *a_pParameters, const TGUIRectangle &a_rcRect) const;
 
     static TGUITextComponentInfo ms_oComponentInfo;
 

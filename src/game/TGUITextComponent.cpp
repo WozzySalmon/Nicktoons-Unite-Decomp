@@ -96,7 +96,7 @@ void TGUITextComponent::Paint(TGUIDisplayContext *a_pDisplayContext, PPropertyVa
 
     TGUIFormattedText *pText = (TGUIFormattedText *)a_pCache->GetData(this);
     if (!pText) {
-        pText = BuildCache(a_pParameters, a_pCache);
+        pText = BuildCache(a_pParameters, a_pCache->GetBBox());
         a_pCache->SetData(this, pText);
     }
 
@@ -111,11 +111,11 @@ void TGUITextComponent::DestroyCache(void *a_pData) const
         ((TGUIFormattedText *)a_pData)->Unk7F280BB4(3);
 }
 
-TGUIFormattedText *TGUITextComponent::BuildCache(PPropertyValue *a_pParameters, TGUIComponentCache *a_pCache) const
+TGUIFormattedText *TGUITextComponent::BuildCache(PPropertyValue *a_pParameters, const TGUIRectangle &a_rcRect) const
 {
     TGUIFormattedText *pText = new TGUIFormattedText();
-    TINT iWidth = a_pCache->GetBBox().m_iWidth - m_iMarginLeft - m_iMarginRight;
-    TINT iHeight = a_pCache->GetBBox().m_iHeight - m_iMarginTop - m_iMarginBottom;
+    TINT iWidth = a_rcRect.m_iWidth - m_iMarginLeft - m_iMarginRight;
+    TINT iHeight = a_rcRect.m_iHeight - m_iMarginTop - m_iMarginBottom;
     m_aElements[Element_Text].FormatText(a_pParameters, iWidth, iHeight, iWidth, iHeight, pText);
     return pText;
 }
