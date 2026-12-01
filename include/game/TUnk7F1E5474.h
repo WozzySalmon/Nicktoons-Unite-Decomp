@@ -20,6 +20,7 @@ public:
     void Unk7F1E5AF8() __asm__("fn_7F1E5AF8");
     void Unk7F1E5BF8(TVector4 *a_pVec1, TVector4 *a_pVec2, const TVector4 &a_rVec, TFLOAT a_fUnk) __asm__("fn_7F1E5BF8");
     void Unk7F1E5CEC() __asm__("fn_7F1E5CEC");
+    void Unk7F1E5B74() __asm__("fn_7F1E5B74");
 
     TINT m_iUnk00; // 0x0
     TUINT8 m_aUnk04[0x9C];

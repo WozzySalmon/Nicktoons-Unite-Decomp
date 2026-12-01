@@ -56,8 +56,8 @@ public:
     virtual void Unk7F07DB44() __asm__("fn_7F07DB44"); // slot 83
     virtual TBOOL Unk7F07DB8C() __asm__("fn_7F07DB8C"); // slot 84: returns a tested value in AProjectileWaterBomb
     virtual void *Unk7F0803B8() __asm__("fn_7F0803B8"); // slot 85: AWeapon reads the result
-    virtual TBOOL Unk7F07FAA4() __asm__("fn_7F07FAA4"); // slot 86
-    virtual void Unk7F07FAB0() __asm__("fn_7F07FAB0"); // slot 87
+    virtual TFLOAT Unk7F07FAA4() __asm__("fn_7F07FAA4"); // slot 86: the original returns f1 (60.0f here)
+    virtual TFLOAT Unk7F07FAB0() __asm__("fn_7F07FAB0"); // slot 87: the original returns f1
     virtual void Unk7F07FABC() __asm__("fn_7F07FABC"); // slot 88
     // fn_7F07EB78 reads the two vectors in r4/r5 and returns a 0/1 result
     // (AAIPathFinder's extra jump precondition).

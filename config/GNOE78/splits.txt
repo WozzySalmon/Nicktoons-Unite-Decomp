@@ -1022,10 +1022,12 @@ game/AGiantClamSchedule.cpp:
 	.rodata     start:0x80067088 end:0x80067290
 	.bss        start:0x80128B8C end:0x80128C10
 
-game/Unk7F0E25F8.cpp:
+game/AJellyFishHarvester.cpp:
 	.vmtext     start:0x7F0E25F8 end:0x7F0E76A0
 	.ctors      start:0x7F314B88 end:0x7F314B8C
 	.dtors      start:0x7F31546C end:0x7F315470
+	.rodata     start:0x80067290 end:0x80067B10
+	.bss        start:0x80128C10 end:0x80128C4C
 
 game/AJellyFishHarvesterBehaviour.cpp:
 	.vmtext     start:0x7F0E76A0 end:0x7F0E7EE0

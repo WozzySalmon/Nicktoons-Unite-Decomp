@@ -15,7 +15,8 @@ public:
     // Calls the entity's slot 18 with 1 when a_iUnk is 1, 0 otherwise.
     void Unk7F0E804C(TINT a_iUnk);
 
-    TUINT8 m_aUnk150[0x10]; // 0x150..0x15F
+    ANTWorldEntity *m_pUnk150; // 0x150: the harvester owner (fn_7F0E2690)
+    TUINT8 m_aUnk154[0xC]; // 0x154..0x15F
 
     // Stand-in for an unused inline function: the original's .rodata holds an
     // empty string and padding before "jellyfishharvesterbase" (as in

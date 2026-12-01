@@ -61,11 +61,15 @@ struct TUnk7F0F5E48Object {
     TUINT8 m_aUnk10[0x8]; // 0x10..0x17
     TFLOAT m_fUnk18;      // 0x18
     TFLOAT m_fUnk1C;      // 0x1C
-    TUINT8 m_aUnk20[0x10]; // 0x20..0x2F
-    TFLOAT m_fUnk30;       // 0x30: AProjectileWaterCannon's search radius
-    TUINT8 m_aUnk34[0x4];  // 0x34..0x37
+    TFLOAT m_fUnk20;      // 0x20: AJellyFishHarvester's water-cannon limits
+    TFLOAT m_fUnk24;
+    TFLOAT m_fUnk28;
+    TFLOAT m_fUnk2C;
+    TFLOAT m_fUnk30;      // 0x30: AProjectileWaterCannon's search radius
+    TFLOAT m_fUnk34;      // 0x34: AJellyFishHarvester's suck acceleration
     TFLOAT m_fUnk38;      // 0x38
-    TUINT8 m_aUnk3C[0x8];  // 0x3C..0x43
+    TFLOAT m_fUnk3C;      // 0x3C: AJellyFishHarvester's grab limit
+    TFLOAT m_fUnk40;      // 0x40
     TFLOAT m_fUnk44;      // 0x44
     TFLOAT m_fUnk48;      // 0x48
     TFLOAT m_fUnk4C;      // 0x4C

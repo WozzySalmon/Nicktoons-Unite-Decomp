@@ -16,10 +16,12 @@ class TClass;
 // template has a virtual destructor: its vtable pointer is at 0x14, after the
 // base class's data, so the object is 0x18 bytes (fn_7F01476C, the TString8
 // version's destructor, stores the vtable lbl_80045DC0 there).
+class AJellyFishHarvester;
 class TString8;
 
 class T2GenericDynamicVector {
     friend class TUnk7F1F6A24;
+    friend class AJellyFishHarvester;
 
 public:
     // Out of line here (inline in OpenBarnyard), in src/toshi/T2DynamicVector.cpp.

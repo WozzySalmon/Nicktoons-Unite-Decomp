@@ -30,7 +30,7 @@ public:
     virtual void Unk7F084690() __asm__("fn_7F0D7568"); // slot 46
     virtual void Unk7F084708() = 0; // slot 55: pure here
     virtual TINT Unk7F08470C() __asm__("fn_7F0D93F4"); // slot 56
-    virtual void Unk7F07FAB0() __asm__("fn_7F0D9494"); // slot 87
+    virtual TFLOAT Unk7F07FAB0() __asm__("fn_7F0D9494"); // slot 87
     virtual void Unk7F0803DC(TINT a_iState) __asm__("fn_7F0D817C"); // slot 95: fn_7F0D817C reads r4
     virtual TINT Unk7F080474() __asm__("fn_7F0D945C"); // slot 107: fn_7F0D945C returns r3
     virtual TINT Unk7F080484() __asm__("fn_7F0D9478"); // slot 111

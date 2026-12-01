@@ -8,11 +8,11 @@
 #include "game/AJellyFishHarvesterBehaviour.h"
 #include "game/AJellyFishHarvesterSchedule.h"
 #include "game/ANTWorldEntity.h"
+#include "game/AWeaponShrinkGunTargets.h"
 
 // A free function in game/Unk7F0E25F8.cpp: it tests whether the harvester
 // (the entity at m_pUnk0C minus its 0x10-byte AEnemy list-node base) can be
 // harpooned.
-extern TBOOL Unk7F0E4A24(void *a_pEntity) __asm__("fn_7F0E4A24");
 
 // Written out instead of TDEFINE_CLASS: the original puts the constructor,
 // the destructor and the create functions before the initialise functions.
@@ -82,7 +82,7 @@ void AJellyFishHarvesterBehaviour::Unk7F1B7760()
                 iStateId = 0x42;
                 if (Unk7F0E7C6C())
                     iStateId = 0x41;
-            } else if (Unk7F0E4A24((void *)((TUINT8 *)m_pUnk0C - 0x10)) != 0) {
+            } else if (((AJellyFishHarvester *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0E4A24() != 0) {
                 Unk7F0E7DB8(3);
                 iStateId = 0x43;
             } else {
@@ -92,7 +92,7 @@ void AJellyFishHarvesterBehaviour::Unk7F1B7760()
             }
             break;
         case 3:
-            if (Unk7F0E4A24((void *)((TUINT8 *)m_pUnk0C - 0x10)) != 0) {
+            if (((AJellyFishHarvester *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0E4A24() != 0) {
                 iStateId = 0x43;
             } else {
                 Unk7F0E7DB8(2);
