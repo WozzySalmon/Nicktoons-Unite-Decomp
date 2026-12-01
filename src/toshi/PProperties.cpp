@@ -183,7 +183,7 @@ void PProperties::AddProperty(const TPString8 &a_rcName, const TPString8 &a_rcSu
 
 void PProperties::AddCommentedProperty(const PPropertyName &a_rcName,
                                        const PPropertyValue &a_rcValue,
-                                       const TPString8 &a_rcComment)
+                                       const TPString8 &a_rcComment, TINT a_iLine)
 {
     PProperty *pProperty = new PProperty(a_rcName, a_rcValue);
     TGenericDList::TNode *pRoot = &m_llProperties.m_oRoot;

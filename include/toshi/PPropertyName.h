@@ -16,6 +16,8 @@ public:
     ~PPropertyName();
     PPropertyName &operator=(const PPropertyName &a_rOther) __asm__("fn_7F286EC4");
     TBOOL operator==(const PPropertyName &a_rOther) const __asm__("fn_7F286F98");
+    // OpenBarnyard's GetString: "name[subname]" as a pooled string.
+    TPString8 GetString() const __asm__("fn_7F286DA8");
 
     // Orders by the pooled name, then by the sub name; an empty sub name
     // sorts before a non-empty one. This comparison is only inlined here.

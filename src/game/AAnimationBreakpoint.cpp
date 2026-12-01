@@ -373,7 +373,7 @@ void TUnk7F021D50::Unk7F021E68(TFile *a_pFile, const TCHAR *a_szName)
                 strSubPath.Format("%s%s", lbl_8019568C[0].GetString8().m_pBuffer, strSubName.GetString8().m_pBuffer);
                 PPropertyReader oReader;
                 PProperties oIncluded;
-                if (oReader.Unk7F287CBC(strSubPath, oIncluded, TNULL, 0) != TFALSE) {
+                if (oReader.Load(strSubPath, oIncluded, TFALSE) != TFALSE) {
                     void *pSubState = oIncluded.m_llProperties.Begin();
                     PProperties *pSet;
                     while ((pSet = oIncluded.Unk7F285CBC(g_strNamedAnimationSet, &pSubState)) != TNULL) {
@@ -381,7 +381,6 @@ void TUnk7F021D50::Unk7F021E68(TFile *a_pFile, const TCHAR *a_szName)
                         bFound = TTRUE;
                     }
                 }
-                oReader.Unk7F287240(2);
             }
             pState = oProps.m_llProperties.Begin();
             PProperties *pSet;

@@ -4,9 +4,14 @@
 #include "toshi/TObject.h"
 #include "toshi/TPString8.h"
 #include "toshi/TRefCounted.h"
+#include "toshi/TRef.h"
 #include "toshi/TArray.h"
 #include "toshi/TDList.h"
+#include "toshi/TFile.h"
 #include "toshi/TFileLexerUTF8.h"
+#include "toshi/TEvent.h"
+#include "toshi/TPString8Static.h"
+#include "toshi/PPropertyBlock.h"
 #include "toshi/PPropertyName.h"
 
 // The parts of the property parser's reader and property list that other
@@ -58,6 +63,10 @@ public:
     PPropertyValueArray *GetArray() const __asm__("fn_7F28BADC");
     // OpenBarnyard's constructor from an array and assignment.
     PPropertyValue(PPropertyValueArray *a_pArray) __asm__("fn_7F28AB74");
+    // The assignment wrappers used by the reader (OpenBarnyard's operator=).
+    PPropertyValue &operator=(const TWCHAR *a_wszValue) __asm__("fn_7F28B038");
+    PPropertyValue &operator=(TINT a_iValue) __asm__("fn_7F28B068");
+    PPropertyValue &operator=(PPropertyValueArray *a_pArray) __asm__("fn_7F28B0C8");
     PPropertyValue &operator=(const PPropertyValue &a_rOther) __asm__("fn_7F28B098");
     // The properties of a block value.
     PProperties *GetProperties() const __asm__("fn_7F28BAB4");
@@ -222,8 +231,9 @@ public:
     void AddProperty(const TPString8 &a_rcName, const PPropertyValue &a_rcValue);
     void AddProperty(const TPString8 &a_rcName, const TPString8 &a_rcSubName,
                      const PPropertyValue &a_rcValue);
+    // The reader passes its line number in r7; the original never reads it.
     void AddCommentedProperty(const PPropertyName &a_rcName, const PPropertyValue &a_rcValue,
-                              const TPString8 &a_rcComment);
+                              const TPString8 &a_rcComment, TINT a_iLine);
 
     const PProperty *FindProperty(const TPString8 &a_rcName,
                                   TDList<PProperty>::Iterator &a_rIt) const;
@@ -382,29 +392,87 @@ private:
     TArray<PPropertySortEntry> m_oEntries;
 };
 
-class PPropertyReader {
+// The event thrown by the reader's parse-error emitter (OpenBarnyard's
+// PPropertyReaderParseError). The two messages are put into it by
+// Error/Warning, the token by the lexer's parse-error callback.
+class PPropertyReaderParseError {
 public:
-    PPropertyReader() __asm__("fn_7F2871A0");
-    // The original's destroying destructor, called with flag 2 here.
-    void Unk7F287240(TINT a_iFlag) __asm__("fn_7F287240");
+    PPropertyReaderParseError() {}
+    ~PPropertyReaderParseError() {}
 
-    // Reads the properties of a block.
-    PProperties *LoadPropertyBlock() __asm__("fn_7F288658");
-    // Loads the named block into a_rOut from this reader.
-    TBOOL Unk7F287CBC(const TString8 &a_rcName, PProperties &a_rOut, PProperties *a_pParent, TINT a_iUnk) __asm__("fn_7F287CBC");
-    // OpenBarnyard's (fn_7F28A350), with a TString8 message.
-    void Warning(const TString8 &a_rcMessage) __asm__("fn_7F28A350");
-    // OpenBarnyard's, with the offending token first (fn_7F28A484).
-    void Error(const TFileLexerUTF8::Token &a_rcToken, const TString8 &a_rcMessage)
-        __asm__("fn_7F28A484");
-    // OpenBarnyard's Token2Value (fn_7F288560) and GetLexer.
-    PPropertyValue Token2Value(const TFileLexerUTF8::Token &a_rcToken) __asm__("fn_7F288560");
-    // OpenBarnyard's GetValue
-    TBOOL GetValue(PPropertyValue &a_rOut) const __asm__("fn_7F2896BC");
+    TFileLexerUTF8::Token m_oToken; // 0x0
+    const TCHAR *m_szFileName;      // 0xC
+    const TCHAR *m_szMessage;       // 0x10
+};
+
+// Reads properties files (.ini) and the .gui files' property blocks into
+// PProperties (the layout and the functions are OpenBarnyard's, minus the
+// definition-block loading, whose function strings are still in .rodata).
+class PPropertyReader : public TObject {
+    TDECLARE_CLASS();
+
+public:
+    // OpenBarnyard's DefinitionBlock: a pooled name, sorted by its pointer,
+    // and a counted block handler.
+    struct DefinitionBlock {
+        TPString8 strName;       // 0x0
+        TRef<PPropertyBlock> pBlock; // 0x4
+    };
+
+    typedef TGenericEmitter Emitter;
+
+    PPropertyReader();
+    virtual ~PPropertyReader();
+
+    virtual TBOOL Open(const TString8 &a_rcFileName, TINT a_iTokenLookahead);
+    virtual TBOOL Open(const TString8 &a_rcFileName, TFile *a_pFile, TINT a_iTokenLookahead);
+
+    void Close();
+    void AddDefinitionBlock(TRef<PPropertyBlock> a_pBlock);
+
+    TBOOL Load(const TString8 &a_rcFileName, PProperties &a_rProperties, TBOOL a_bLowerCase);
+    // The reported line of the last block's opening brace (m_aBlockLines).
+    TINT GetLastBlockLine() const { return m_aBlockLines.m_pData[m_aBlockLines.Size() - 1]; }
+
+    PProperties *LoadPropertyBlock();
+    TBOOL LoadPropertyBlock(PProperties &a_rProperties) TSTRIPPED;
+    TBOOL LoadProperty(PProperties *a_pProperties);
+    TBOOL LoadPropertyName(TPString8 &a_rName, TPString8 &a_rSubName);
+    TBOOL LoadBlockHeader(TPString8 &a_rName) TSTRIPPED;
+    TBOOL GetValue(PPropertyValue &a_rValue);
+
+    PPropertyValue Token2Value(const TFileLexerUTF8::Token &a_rcToken);
+
+    void Error(const TString8 &a_rcMessage);
+    void Error(const TFileLexerUTF8::Token &a_rcToken, const TString8 &a_rcMessage);
+    void Warning(const TString8 &a_rcMessage);
+    void Warning(const TFileLexerUTF8::Token &a_rcToken, const TString8 &a_rcMessage);
+
+    Emitter *GetParseErrorEmitter() { return &m_oEmitter; }
     TFileLexerUTF8 *GetLexer() const { return m_pLexer; }
 
-    TUINT8 m_aUnk[0x14]; // 0x0
-    TFileLexerUTF8 *m_pLexer; // 0x14
+private:
+    TBOOL ResolveIncludePath(const TString8 &a_rcIncludeName, TString8 &a_rOutPath);
+    TBOOL LoadInclude(const TString8 &a_rcPath, PProperties &a_rProperties);
+    TBOOL SkipBlock() TSTRIPPED;
+    static TBOOL OnLexerParseError(PPropertyReader *a_pReader, TFileLexerUTF8 *a_pLexer,
+                                   TFileLexerUTF8::ParseError *a_pError);
+    // OpenBarnyard's Token2Value's "true" and "false", built here because
+    // the strings are in this unit's static initialiser.
+    static TPString8Static ms_strTrue;
+    static TPString8Static ms_strFalse;
+
+public:
+    TString8 m_strFileName;                // 0x4
+    TFile *m_pFile;                        // 0x10
+    TFileLexerUTF8 *m_pLexer;              // 0x14
+    TArray<DefinitionBlock> m_aDefinitionBlocks; // 0x18
+    TBOOL m_bLoadComments;                 // 0x28
+    TBOOL m_bAssertOnError;                // 0x2C
+    TArray<TINT> m_aBlockLines;            // 0x30
+    TGenericEmitter m_oEmitter;            // 0x40
+    TGenericListener m_oLexerListener;     // 0x4C
+
 };
 
 #endif

@@ -12044,3 +12044,30 @@ Findings worth keeping:
     of them is kept outside the repo. Near misses: the constructor (the
     same 16 stores in another order), `Unk7F080490` (the original returns
     without loading f1 again) and `Unk7F08048C` (one register copy).
+- `toshi/PPropertyReader.cpp` (was `game/Unk7F287130.cpp`) has real source
+  for `PPropertyReader`, OpenBarnyard's properties-file reader, but stays
+  NonMatching: 9 of its 27 functions verify (the class registration, the
+  constructor, both `Open`s and `Close`). The vtable is
+  `_vt.15PPropertyReader`.
+  - The destructor, `Load`, `AddDefinitionBlock`, `LoadPropertyName`,
+    `LoadProperty` and `GetValue` are empty bodies with the original's size;
+    a swarm draft of them (from OpenBarnyard) is kept outside the repo.
+    `fn_7F28A854` (0xEC bytes, after the warnings) is not written.
+  - The four `Error`/`Warning` functions differ only where the lexer
+    token's inline destructor runs: the original stores "is a string type"
+    in a register first and then tests it. `TFileLexerUTF8::Token::~Token`
+    in the shared header tests the type directly; changing it would touch
+    every lexer user, so it is left for the lexer's own unit.
+  - The reader passes its line number to
+    `PProperties::AddCommentedProperty` in r7, so the function takes a
+    fourth `TINT` that it never reads (symbols.txt already had the name
+    with `i`).
+  - `PPropertyName::GetString` (`fn_7F286DA8`) returns the pooled
+    "name[subname]" string by value; the name/value case of `GetValue`
+    builds a `PPropertyName` on the stack and passes its address to
+    `PPropertyValue(PPropertyName *)` (`fn_7F28AC80`).
+  - AAnimationBreakpoint's local reader now uses `Load` and the real
+    destructor at the end of its scope (the original calls the
+    PProperties destructor first, then the reader's).
+  - `Load` sets the lexer's lowercase flag with an indexed load and store
+    (`lwzx`/`stwx` at 0xE8 with an index of 0), not a plain one.

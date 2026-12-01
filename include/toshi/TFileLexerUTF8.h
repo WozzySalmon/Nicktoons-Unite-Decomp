@@ -167,6 +167,8 @@ public:
     void SetInputStream(TFile *a_pInputStream);
 
     Emitter *GetParseErrorEmitter() TSTRIPPED;
+    // OpenBarnyard's; the property reader sets it from its own flag.
+    void SetOutputComments(TBOOL a_bOutputComments) { m_bOutputComments = a_bOutputComments; }
     TUINT32 GetFlags() const TSTRIPPED;
     void SetFlags(TUINT32 a_uiFlags) TSTRIPPED;
 
