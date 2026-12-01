@@ -3448,7 +3448,10 @@ toshi/PPropertyBlock.cpp:
 	.bss        start:0x8012EA98 end:0x8012EAC8
 
 game/Unk7F2869F8.cpp:
-	.vmtext     start:0x7F2869F8 end:0x7F28A998
+	.vmtext     start:0x7F2869F8 end:0x7F287130
+
+game/Unk7F287130.cpp:
+	.vmtext     start:0x7F287130 end:0x7F28A998
 	.ctors      start:0x7F315144 end:0x7F315148
 	.dtors      start:0x7F3159EC end:0x7F3159F0
 

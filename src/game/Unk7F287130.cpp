@@ -1,4 +1,5 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
+// Stub written by tools/gen_class_stubs.py (moved from game/Unk7F2869F8.cpp,
+// whose range held PPropertyName.cpp too): only the registration of
 // class PPropertyReader: the TClass object, GetClass, the functions
 // the TClass is built from (a non-empty initialise function stays
 // the original's code). The class layout is a placeholder of the
