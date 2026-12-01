@@ -2,7 +2,7 @@
 #define GAME_TUNK7F1E6E18_H
 
 // Placeholder for the small effect object whose constructor is fn_7F1E6E18
-// (in game/Unk7F1E69A4.cpp, still the original's code). It has a pooled name,
+// (in game/Unk7F1E6E18.cpp, still the original's code). It has a pooled name,
 // an integer, two floats and a vtable pointer at 0x50. Only the members and
 // functions the air-blast grenade's unit uses are declared here.
 #include "toshi/Defines.h"

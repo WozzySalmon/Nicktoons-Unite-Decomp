@@ -2725,7 +2725,13 @@ game/Unk7F1E4F50.cpp:
 	.ctors      start:0x7F314F8C end:0x7F314F90
 
 game/Unk7F1E69A4.cpp:
-	.vmtext     start:0x7F1E69A4 end:0x7F1E7DC8
+	.vmtext     start:0x7F1E69A4 end:0x7F1E6E18
+
+game/Unk7F1E6E18.cpp:
+	.vmtext     start:0x7F1E6E18 end:0x7F1E715C
+
+game/Unk7F1E715C.cpp:
+	.vmtext     start:0x7F1E715C end:0x7F1E7DC8
 	.ctors      start:0x7F314F90 end:0x7F314F94
 	.dtors      start:0x7F315848 end:0x7F31584C
 
