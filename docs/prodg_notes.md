@@ -11167,3 +11167,11 @@ Older notes above use names that are gone; read them as:
   `fn_8003DC70` reads only r3 and is declared with fixed arguments (a
   variadic declaration adds a `crclr`). `Unk8003C440`/`Unk8003C814` take a
   `GXTexObj *`.
+- `game/Unk7F11C6BC.cpp` (AAbilityPod) is real source, NonMatching (17 of 30
+  functions match). AAbilityPod is a 0x290-byte `AWorldPropAnimated` (align
+  0x10, vtable `lbl_80072F28`). Its constructor (`fn_7F11C754`, 2307
+  instructions) is not written yet. The 0x60-byte helper at 0x200 is the
+  0x58-byte `TUnk7F1E6E18` plus 8 bytes; its two `TPString8`s are at
+  0x260/0x264. `fn_7F11FFF4` binary-searches the hint table by `m_iUnk174`.
+- Slot 54 (`fn_7F0846CC`, `li r3, 0`) returns `TINT`. `fn_7F312518` is
+  `sinf`.

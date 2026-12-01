@@ -44,7 +44,7 @@ public:
     virtual void Unk7F084654() __asm__("fn_7F08565C");              // slot 35
     virtual void Unk7F084708() __asm__("fn_7F086504");              // slot 55
 
-    virtual void Unk7F086BE0() __asm__("fn_7F086BE0"); // slot 72
+    virtual void Unk7F086BE0(AAnimatableObject *a_pAnim = TNULL) __asm__("fn_7F086BE0"); // slot 72
     virtual void Unk7F085164(TVector4 *a_pOut) __asm__("fn_7F085164"); // slot 73: AEnemyBoss passes a direction vector
     virtual void Unk7F0860B8() __asm__("fn_7F0860B8"); // slot 74
     virtual void Unk7F086A10() __asm__("fn_7F086A10"); // slot 75
@@ -52,7 +52,7 @@ public:
     virtual void Unk7F086BE8() __asm__("fn_7F086BE8"); // slot 77
     virtual void Unk7F086538() __asm__("fn_7F086538"); // slot 78
     virtual void Unk7F0867E8() __asm__("fn_7F0867E8"); // slot 79
-    virtual void Unk7F086264() __asm__("fn_7F086264"); // slot 80
+    virtual TBOOL Unk7F086264() __asm__("fn_7F086264"); // slot 80
 
     // Split out of the 0xD0 pad for AActorPatrick: its slot 86 calls
     // fn_7F020D04 and fn_7F020E64 on the object at 0xD0.

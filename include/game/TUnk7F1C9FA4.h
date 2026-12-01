@@ -13,6 +13,7 @@ public:
     // The original takes the allocation in r3 and the menu type in r4
     // (AActorTokenMiniGame and ANickToonsWorldState both show this).
     static TUnk7F1C9FA4 *Create(void *a_pMem, TINT a_iType) __asm__("fn_7F1C9FA4");
+    void Unk7F1CAAEC(TINT a_iUnk) __asm__("fn_7F1CAAEC");
     TUINT8 m_aUnk00[0x5C];
     TUnk7F1CE928 *m_pUnk5C; // 0x5C
     TUINT8 m_aUnk60[0xA4 - 0x60]; // the rest of the 0xA4-byte state
@@ -22,6 +23,7 @@ class TUnk7F1CE928 {
 public:
     // Constructed in the storage at TUnk7F1C9FA4::m_pUnk5C.
     TUnk7F1CE928(const TWCHAR *a_pText, TINT a_iUnk) __asm__("fn_7F1CE928");
+    void Unk7F1CE6C4(const TWCHAR *a_pText, TINT a_iUnk) __asm__("fn_7F1CE6C4");
 };
 
 #endif

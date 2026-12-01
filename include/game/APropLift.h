@@ -20,7 +20,7 @@ public:
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F14ED44"); // slot 34
     virtual void Unk7F084654() __asm__("fn_7F150574"); // slot 35
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2) __asm__("fn_7F1504C0"); // slot 43
-    virtual void Unk7F0846CC() __asm__("fn_7F150914"); // slot 54
+    virtual TINT Unk7F0846CC() __asm__("fn_7F150914"); // slot 54
     virtual void Unk7F082B04(const TVector4 &a_rcColour) __asm__("fn_7F1503B4"); // slot 66
 
     virtual void Unk7F1505B0() __asm__("fn_7F1505B0"); // slot 84
