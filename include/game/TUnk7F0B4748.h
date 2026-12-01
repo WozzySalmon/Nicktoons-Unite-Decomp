@@ -9,7 +9,7 @@
 class TUnk7F0B4748 {
 public:
     TUnk7F0B4748() {}
-    TUnk7F0B4748(TUnk7F0B4748Vector *a_pVector) __asm__("fn_7F0B4748");
+    TUnk7F0B4748(TUnk7F0B4748Vector *a_pVector);
     TUnk7F0B4748(TUnk7F0B4748Vector *a_pVector, TINT a_iEnd);
 
     TBOOL operator!=(const TUnk7F0B4748 &a_rOther) const

@@ -10,6 +10,7 @@
 #include "game/TUnk80195D14.h"
 #include "game/TUnk7F0AEAF8.h"
 #include "game/TUnk80195960.h"
+#include "game/TUnk7F2913C4.h"
 #include "toshi/TRenderName.h"
 #include "toshi/TPString8.h"
 
@@ -34,7 +35,7 @@ T2Vector<TUnk7F132398Entry, 8>::Iterator APropPlayerTeleportList::GetIterator(TI
 template <>
 T2Vector<TUnk7F132398Entry, 8>::Iterator APropPlayerTeleportList::Erase(const Iterator &a_rIterator);
 
-TBOOL Unk7F2913C4(TVector4 *a_p1, TVector4 *a_p2, TVector4 *a_p3, TVector4 *a_p4, TINT a_iUnk) __asm__("fn_7F2913C4");
+
 
 TDEFINE_CLASS(APropPlayerTeleport, ANTWorldEntity, 0x0, 16);
 

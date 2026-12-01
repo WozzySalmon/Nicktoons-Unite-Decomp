@@ -293,7 +293,7 @@ void AEnemySchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
             Unk7F1C0C58(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0);
         break;
     }
-    Unk7F1C1A70();
+    Unk7F1C1A70(a_fDeltaTime);
 }
 
 void AEnemySchedule::Unk7F1C0B78(TINT a_iUnk)

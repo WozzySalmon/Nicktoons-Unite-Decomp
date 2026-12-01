@@ -24,8 +24,6 @@ public:
     // Inherited virtual slots 15 and 16 (main's declarations carry the
     // original fn_ names for other units' calls).
 
-    // Called by AJellyFishHarvesterSchedule's slot 17.
-    void Unk7F1C1A70() __asm__("fn_7F1C1A70");
     // Returns the AI behaviour at 0x20 (fn_7F0C59F8).
     AEnemyBehaviour *Unk7F0C59F8();
     AEnemy *GetEnemy() const;

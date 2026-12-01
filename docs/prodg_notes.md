@@ -11025,3 +11025,15 @@ Older notes above use names that are gone; read them as:
     a `TArray` iterator.
   - `TFileLexerUTF8::Token` keeps its original union (`m_iValue`/`m_fValue`/
     `m_pString`), untouched.
+- `game/APlayerSchedule.cpp` (was `game/Unk7F0B2868.cpp`) is real source,
+  NonMatching (10 of 24 functions match; slots 16/17 `Unk7F1C0EC0` and
+  `Unk7F1C0358` and the task helpers still differ). `APlayerSchedule`
+  registers six schedules at base id 0x70 in `InitialiseClass`; its table
+  `g_oAPlayerScheduleDefinitions` (0x7C bytes at 0x801279D8) gets its base id
+  in the static initialiser. The unit claims no `.bss` range: the table runs
+  into `_19ASanyEscortSchedule.ms_oClass` at 0x80127A84.
+- `AAISchedule::Unk7F1C1A70` takes the delta time (`TFLOAT`); the copies in
+  `AEnemySchedule.h`, `AGhostPirateSchedule.h` and `ADoomsdayTrooperSchedule.h`
+  are gone and their callers pass it. `AAIBehaviour::Unk7F1B97F0` takes a
+  `TVector4 *` out parameter. `fn_7F2913C4` is declared once, in
+  `TUnk7F2913C4.h`.

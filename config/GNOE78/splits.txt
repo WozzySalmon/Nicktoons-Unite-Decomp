@@ -722,10 +722,11 @@ game/Unk7F0AFAF8.cpp:
 	.ctors      start:0x7F314AD0 end:0x7F314AD4
 	.dtors      start:0x7F3153B4 end:0x7F3153B8
 
-game/Unk7F0B2868.cpp:
+game/APlayerSchedule.cpp:
 	.vmtext     start:0x7F0B2868 end:0x7F0B48CC
 	.ctors      start:0x7F314AD4 end:0x7F314AD8
 	.dtors      start:0x7F3153B8 end:0x7F3153BC
+	.rodata     start:0x8005B318 end:0x8005B5A8
 
 game/ASandyBehaviourEscort.cpp:
 	.vmtext     start:0x7F0B48CC end:0x7F0B56B0

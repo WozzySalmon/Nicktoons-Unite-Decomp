@@ -21,6 +21,7 @@
 #include "game/TUnk80195F00.h"
 #include "game/AWeaponGhostFist.h"
 #include "game/AWeaponShrinkGunTargets.h"
+#include "game/TUnk7F2913C4.h"
 #include "toshi/TStringManager.h"
 
 TDEFINE_CLASS(ADeathZone, ANTWorldEntity, 0x10000, 16);
@@ -30,8 +31,6 @@ TDeathZoneList s_aADeathZoneFreeList80197404;
 
 extern TINT lbl_80195C18 __asm__("lbl_80195C18");
 extern const TUINT32 lbl_80197CFC __asm__("lbl_80197CFC");
-TBOOL Unk7F2913C4(const TVector4 &a_rUnk0, const TVector4 *a_pUnk1, const TVector4 &a_rUnk2,
-                  const TVector4 *a_pUnk3, void *a_pUnk4) __asm__("fn_7F2913C4");
 
 
 ADeathZone::ADeathZone()
@@ -134,7 +133,7 @@ void ADeathZone::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2
         TVector4 oThisPos = Unk7F0847A8();
         TVector4 *pThisPos = Unk7F084640();
         TVector4 *pOtherPos = pChar->Unk7F084640();
-        if (Unk7F2913C4(oThisPos, pThisPos, oVector, pOtherPos, 0) == 0)
+        if (Unk7F2913C4(&oThisPos, pThisPos, &oVector, pOtherPos, 0) == 0)
             return;
 
         TDeathZoneNodeRef oIt = m_oList.Begin();

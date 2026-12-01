@@ -46,6 +46,8 @@ public:
     // derived schedules use it for the custom interrupts in their
     // constructor. The code is fn_7F1C17FC.
     void Unk7F1C17FC(TINT a_eSchedule, const TINT *a_pSchedules, TINT a_iNumSchedules) __asm__("fn_7F1C17FC");
+    void Unk7F1C1A70(TFLOAT a_fDeltaTime) __asm__("fn_7F1C1A70");
+    TINT Unk7F1C1D20() __asm__("fn_7F1C1D20");
 
     TUnk7F1C2810 *m_pUnk18; // 0x18: the schedule manager (fn_7F1C2810)
     TINT m_iUnk1C;          // 0x1C

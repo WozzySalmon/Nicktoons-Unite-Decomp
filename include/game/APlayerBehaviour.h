@@ -13,6 +13,8 @@ class APlayerBehaviour : public AAIBehaviour {
 
 public:
     APlayerBehaviour() __asm__("fn_7F0AFC6C");
+    TINT Unk7F0AFDF0() __asm__("fn_7F0AFDF0");
+    TBOOL Unk7F0B10E8(TINT a_iUnk) __asm__("fn_7F0B10E8");
     virtual ~APlayerBehaviour();
 
     virtual void SetUnk10(TINT a_iUnk) __asm__("fn_7F0B1FA8"); // slot 4
@@ -39,7 +41,9 @@ public:
     virtual void Unk7F0B0F9C() __asm__("fn_7F0B0F9C"); // slot 48
     virtual void Unk7F0B10DC() __asm__("fn_7F0B10DC"); // slot 49
 
-    TUINT8 m_aUnkE0[0x1110 - 0xE0]; // 0xE0..0x110F
+    TUINT8 m_aUnkE0[0x30];  // 0xE0..0x10F
+    TVector4 m_vUnk110;     // 0x110: queried by APlayerSchedule's slot 16
+    TUINT8 m_aUnk120[0xFF0]; // 0x120..0x110F
 };
 
 #endif

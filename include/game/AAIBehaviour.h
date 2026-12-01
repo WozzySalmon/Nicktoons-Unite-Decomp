@@ -49,7 +49,7 @@ public:
     // fn_7F0AEBDC returns the same node (ADannyBehaviour).
     virtual T2GenericDList::Node *Unk7F1B9280() __asm__("fn_7F1B9280"); // slot 22
     virtual void Unk7F1B7DA0() __asm__("fn_7F1B7DA0"); // slot 23
-    virtual void Unk7F1B97F0() __asm__("fn_7F1B97F0"); // slot 24
+    virtual void Unk7F1B97F0(TVector4 *a_pUnk) __asm__("fn_7F1B97F0"); // slot 24
     // ATimmyBehaviour's slot-25 override gives this slot's arguments and
     // return value; fn_7F1B7F64 itself stores through r4 and r5 and returns 1.
     virtual TBOOL Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2) __asm__("fn_7F1B7F64"); // slot 25

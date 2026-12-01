@@ -58,8 +58,6 @@ public:
     virtual TFLOAT Unk7F0C7648(); // slot 25
     virtual TFLOAT Unk7F0C7654(); // slot 26
 
-    void Unk7F1C1A70(TFLOAT a_fUnk) __asm__("fn_7F1C1A70");
-
     // Stand-in for an empty string whose user was removed by the linker.
     const TCHAR *UnkStripped() TSTRIPPED;
 

@@ -70,7 +70,7 @@ void AJellyFishHarvesterSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0x61:
-        Unk7F1C1A70();
+        Unk7F1C1A70(a_fDeltaTime);
         // fall through
     case 0x62:
     case 0x63: {

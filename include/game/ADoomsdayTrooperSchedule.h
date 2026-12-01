@@ -36,9 +36,7 @@ public:
     virtual TFLOAT Unk7F0C7600(); // slot 19
     virtual void Unk7F1C0358(TINT a_iUnk, TFLOAT a_fUnk); // slot 17
 
-    // The engine passes the delta time to fn_7F1C1A70; the shared
-    // AEnemySchedule declaration leaves it out.
-    void Unk7F1C1A70(TFLOAT a_fDeltaTime) __asm__("fn_7F1C1A70");
+
 
     // Stand-in for a removed inline member whose -1.0f is in this unit's
     // .rodata but is not used by any retained function.

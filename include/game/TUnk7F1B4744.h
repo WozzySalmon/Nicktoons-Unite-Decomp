@@ -3,11 +3,17 @@
 
 #include "toshi/TVector4.h"
 
-// An element of the nearby-object vector: a byte of flags at +0xC.
+class TUnk7F1B4744;
+
+// An element of the nearby-object vector: two node pointers and a byte of
+// flags at +0xC (APropAnemone's view of the record).
 class TUnk7F15A3D4 {
 public:
-    TUINT8 m_aUnk00[0xC]; // 0x0..0xB
-    TUINT8 m_uFlags0C;    // 0xC
+    TINT m_iUnk0;              // 0x0
+    TUnk7F1B4744 *m_pUnk4;     // 0x4
+    TUnk7F1B4744 *m_pUnk8;     // 0x8
+    TUINT8 m_uFlags0C;         // 0xC
+    TUINT8 m_aUnk0D[3];        // 0xD..0xF
 };
 
 // The vector of pointers held by a steering node at +0x20.
@@ -16,7 +22,7 @@ public:
     TUINT8 m_aUnk00[0x8];        // 0x0..0x7
     TINT m_iNumElements;         // 0x8
     TUINT8 m_aUnk0C[0x4];        // 0xC..0xF
-    TUnk7F15A3D4 **m_pElements;  // 0x10
+    TUnk7F15A3D4 **m_pElements;       // 0x10
 };
 
 // The 0x40-byte node fn_7F1B4744 builds for the network/steering manager.

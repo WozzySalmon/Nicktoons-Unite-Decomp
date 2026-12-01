@@ -107,7 +107,7 @@ void AGhostRatSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         TFLOAT fTime = m_fUnk5C - fDeltaTime;
         m_fUnk5C = fTime;
         if (fTime > 0.0f) {
-            AEnemySchedule::Unk7F1C1A70();
+            AEnemySchedule::Unk7F1C1A70(a_fDeltaTime);
             return;
         }
         TVector4 oVector = ((AAIBehaviour *)m_pUnk20)->Unk7F1B7858(g_pUnk80195B40->m_fUnk14);

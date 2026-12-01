@@ -124,7 +124,7 @@ void ASyndicateGruntSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
             Unk7F1C0C58(a_iUnk, 0);
         // Fall through: both tasks hand the delta time to the base class.
     case 0x37:
-        AEnemySchedule::Unk7F1C1A70();
+        AEnemySchedule::Unk7F1C1A70(a_fDeltaTime);
         return;
     case 0xF: {
         TFLOAT fTime = ((AEnemyBehaviour *)m_pUnk20)->Unk7F0C3568();
