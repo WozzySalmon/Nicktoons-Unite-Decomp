@@ -289,7 +289,7 @@ game/AGUIAudioContext.cpp:
 	.dtors      start:0x7F3152AC end:0x7F3152B0
 	.rodata     start:0x800487A0 end:0x800487F8
 	.data       start:0x800B6F98 end:0x800B7098
-	.bss        start:0x800E8CD4 end:0x800E8D34
+	.bss        start:0x800E8CD4 end:0x800E8D04
 	.sdata      start:0x801956BC end:0x801956C0
 
 game/Unk7F03014C.cpp:
