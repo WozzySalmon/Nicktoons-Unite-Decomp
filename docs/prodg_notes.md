@@ -11996,3 +11996,23 @@ Findings worth keeping:
     `fn_7F2BA830` returns (`TUnk7F2BA68C`'s word at 0), with four `TUINT16`
     pointers and the time, as a GUI element. AApplication deletes that
     object as a `TUnk7F038FFC`. Which class it is is still open.
+- `game/Unk7F1617F0.cpp` has real source for `APropInteractable` (an animated
+  world prop driven by a large property set) but stays NonMatching: 33 of its
+  75 functions verify. Its flags are five words at 0x1D0 (`TUnk7F161D0`);
+  the functions that test or change one by an index load it with `lwzx`,
+  which needs the index in a `TUnk7F16810C` local even when it is 0.
+  - 24 functions are not written; the ones this source calls are declared
+    with their `fn_` names. The constructor, the destructor, the property
+    reader (slot 34, 0xF5C bytes) and 8 more functions are empty bodies
+    with the original's size. A swarm draft of them is kept outside the
+    repo.
+  - Near misses: `Unk7F163144`, `Unk7F1657C0` and `Unk87`; the callback's
+    destructor differs only in its vtable's name (`lbl_800883E8`, outside
+    the unit's ranges, which are not set yet).
+  - `TUnk7F168248` is a hash-query callback (an `AEntityHashCallback`):
+    `fn_7F168248` is its `Unk1` and `fn_7F168320` its deleting destructor.
+    `include/game/TUnk7F168320.h` describes the same callback (vtable
+    `lbl_800883E8`) for APropPickupable, with `fn_7F168354` and
+    `fn_7F168398` in slots 7 and 5; the two classes should become one.
+  - `Unk7F166B04` reads the flags word at 0x1D4 (not the hit points at
+    0x1B4) and sets its "sound played" flag after each sound call.
