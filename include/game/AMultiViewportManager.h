@@ -1,0 +1,37 @@
+#ifndef GAME_AMULTIVIEWPORTMANAGER_H
+#define GAME_AMULTIVIEWPORTMANAGER_H
+
+#include "game/TUnk80195670.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TObject.h"
+#include "toshi/TCameraObject.h"
+#include "toshi/TSingleton.h"
+#include "toshi/TViewport.h"
+
+// The owner of the split-screen viewports and cameras (0x74 bytes), with
+// four viewport/camera pairs, as in OpenToshi's viewport managers.
+class AMultiViewportManager : public TObject, public TSingleton<AMultiViewportManager> {
+    TDECLARE_CLASS();
+
+public:
+    AMultiViewportManager();
+    virtual ~AMultiViewportManager();
+    // Stand-in for the stripped inline member whose "" follows bad_alloc.
+    const TCHAR *UnkStripped() TSTRIPPED;
+
+    void Unk7F0551C0();
+    void Unk7F055258();
+    TINT Unk7F055480() const;
+    void Unk7F055488(TCameraObject *a_pCamera, const TMatrix44 &a_rMatrix,
+                     const AFreeCamera &a_rInfo);
+    virtual void Unk03() { Unk7F0551C0(); }
+
+    TUINT8 m_aUnk08[0x40];       // 0x8..0x47
+    TViewport *m_apViewports[4]; // 0x48
+    TCameraObject *m_apCameras[4]; // 0x58
+    TINT m_iUnk68;               // 0x68
+    TUINT8 m_aUnk6C[4];          // 0x6C
+    TINT m_iUnk70;               // 0x70
+};
+
+#endif

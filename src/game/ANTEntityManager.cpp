@@ -25,8 +25,9 @@
 extern void *Unk7F0067F4(TTRB::AllocType, TUINT32, TINT16, TUINT32, void *) __asm__("fn_7F0067F4");
 extern void Unk7F006820(TTRB::AllocType, void *, TINT16, TUINT32, void *) __asm__("fn_7F006820");
 extern void Unk7F0538E4(void *a_pUnk, TBOOL a_bPoint, const TCHAR *a_szName, TUINT8 a_ucRed,
-                        TUINT8 a_ucGreen, TUINT8 a_ucBlue, TFLOAT a_fRadius) __asm__("fn_7F0538E4");
-extern void Unk7F05392C(void *a_pUnk) __asm__("fn_7F05392C");
+                        TUINT8 a_ucGreen, TUINT8 a_ucBlue, TFLOAT a_fRadius)
+    __asm__("Unk7F0538E4__12TUnk7F053798ifRC8TVector4UcUcUc");
+extern void Unk7F05392C(void *a_pUnk) __asm__("Unk7F05392C__12TUnk7F053798");
 extern void *Unk7F059AFC(void *a_pThis, const TCHAR *a_szName, const TMatrix44 &a_rTransform) __asm__("fn_7F059AFC");
 extern void Unk7F05D294(AModelInstance *a_pModel, TFLOAT a_fUnk) __asm__("fn_7F05D294");
 extern void Unk7F0C8A98(TINT a_iKey);

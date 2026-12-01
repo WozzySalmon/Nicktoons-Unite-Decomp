@@ -12128,3 +12128,10 @@ Findings worth keeping:
     (`fn_7F01AEE8` stores `fn_7F1C5104`'s result there).
   - `TUnk80195DE0` moved from AApplication.cpp to its own header: the
     counter HUD reaches the root GUI element through its 0x4.
+- NonMatching, linked from the original bytes. objdiff pairs 20 of 33 functions. The unit holds two classes: `AMultiViewportManager` (four viewport/camera pairs, singleton at `lbl_80195850`) and the 0x24-byte split-screen viewfinder `TUnk7F053798` (singleton at `lbl_80195844`, 0x20-byte camera records `TUnk7F053E80`).
+- Not decompiled yet (empty bodies with the original size; the swarm's drafts were far off): `fn_7F053968`, `fn_7F053CF8`, `fn_7F053E80` (the record's constructor), `fn_7F054054`, `fn_7F054400`, `fn_7F054764`, `fn_7F055258`. In `fn_7F054400` the original reads a group array at `this+0x0` indexed by `this+0x14`, which doesn't fit the viewfinder's layout: that function's `this` is probably another class.
+- The viewfinder's constructor uses `new TVector4[n]` and `new TUnk7F053E80[n]`: the empty loops after the `TMalloc` calls are the elements' empty inline constructors. The middle array (`n * 4` bytes, no loop) is an array of pointers or ints.
+- `fn_7F0543D8`/`fn_7F0543EC` return a two-word cursor (index, viewfinder) by value: the `mr r9, r3` is the return slot. They match only when the cursor is built by a constructor in the `return` (a local copied out goes through the stack).
+- `fn_7F053E48` matches with the record's `m_iUnk18` stored last in the source: the scheduler moves it first.
+- `TMatrixStack::Top`/`Pop` are defined here (`Top__12TMatrixStack`, `Pop__12TMatrixStack`); `Pop` returns the new top. `TRenderInterface` holds the stack at 0x190.
+- `ANTEntityManager.cpp` declares `fn_7F0538E4` with a name string as its third argument, but the function copies a `TVector4` from `r5`. One of the two is wrong; the declaration only got its new label here.

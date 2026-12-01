@@ -13,9 +13,14 @@ class TMatrixStack {
 public:
     TMatrixStack() : m_iTop(0) {}
 
-    TMatrix44 &Top() __asm__("fn_7F055534");
+    TMatrix44 &Top();
     void PushNull() __asm__("fn_7F2A79F4");
-    void Pop() __asm__("fn_7F0555D0");
+    // Pop returns the new top matrix.
+    TMatrix44 *Pop();
+    // The split-screen manager resets the stack and pushes a copy of a
+    // matrix; its own unit defines these (fn_7F055528, fn_7F055548).
+    void Unk7F055528();
+    void Unk7F055548(const TMatrix44 &a_rMatrix);
 
     // Top() indexes the matrices from 0x10 with 0x40-byte elements; TScene's
     // constructor runs their empty inline constructors 20 times.

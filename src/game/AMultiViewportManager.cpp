@@ -1,0 +1,205 @@
+// Unit 0x7F053798-0x7F055728: the split-screen viewfinder and
+// AMultiViewportManager.
+#include <new>
+#include "game/AMultiViewportManager.h"
+#include "game/ATerrainInterface.h"
+#include "game/TUnk7F053798.h"
+#include "game/TUnk7F054400.h"
+#include "game/AModelInstance.h"
+#include "game/TUnk7F2A7624.h"
+#include "game/TUnk7F054764.h"
+#include "game/TUnk80195864.h"
+#include "game/TUnk7F055258.h"
+#include "game/AApplication.h"
+#include "game/TUnk80195670.h"
+#include "toshi/TMath.h"
+#include "toshi/TRenderInterface.h"
+#include "toshi/TTransformObject.h"
+#include "toshi/TSkeleton.h"
+#include "toshi/TVector4.h"
+
+TDEFINE_CLASS(AMultiViewportManager, TObject, 0x10000, 4);
+
+inline const TCHAR *AMultiViewportManager::UnkStripped() { return ""; }
+
+// Other units' functions and data, kept under the original's names.
+extern TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern TFLOAT lbl_801984F0 __asm__("lbl_801984F0");
+extern TINT lbl_80197304 __asm__("lbl_80197304");
+extern TINT lbl_80197308 __asm__("lbl_80197308");
+extern TUnk80195864 *lbl_80195864 __asm__("lbl_80195864");
+extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern void *lbl_80195DF0 __asm__("lbl_80195DF0");
+extern TMatrix44 lbl_8010D990 __asm__("lbl_8010D990");
+extern TMatrix44 lbl_8010D9D0 __asm__("lbl_8010D9D0");
+extern TMatrix44 lbl_8012EE50 __asm__("lbl_8012EE50");
+extern TINT lbl_801958B4 __asm__("lbl_801958B4");
+static const TUnk7F055258Colour s_oAMultiViewportManagerColour = { 0.4f, 0.4f, 0.4f, 0.0f };
+
+void Unk7F05FF4C(void *, void (*)()) __asm__("fn_7F05FF4C");
+
+// The small cursor the viewfinder uses to walk its model list.
+TUnk7F0543D8 TUnk7F053798::Unk7F0543D8()
+{
+    return TUnk7F0543D8(this, m_iUnk08);
+}
+
+TUnk7F0543D8 TUnk7F053798::Unk7F0543EC()
+{
+    return TUnk7F0543D8(this, 0);
+}
+
+// The 0x20-byte camera descriptions.
+void TUnk7F053E80::Unk7F053E48(TINT a_iUnk18, TFLOAT a_fUnk10, const TVector4 &a_rVec,
+                                TUINT8 a_ucUnk14, TUINT8 a_ucUnk15, TUINT8 a_ucUnk16)
+{
+    m_vec00 = a_rVec;
+    m_fUnk10 = a_fUnk10;
+    m_aUnk14[0] = a_ucUnk14;
+    m_aUnk14[1] = a_ucUnk15;
+    m_aUnk14[2] = a_ucUnk16;
+    m_iUnk18 = a_iUnk18;
+}
+
+TUnk7F053E80::TUnk7F053E80(const TVector4 &a_rVec, TFLOAT a_fUnk, TUINT8 &a_ruc0,
+                               TUINT8 &a_ruc1, TUINT8 &a_ruc2)
+{
+    // Not decompiled yet: the original is 0x1D4 bytes.
+}
+
+void TUnk7F053E80::Unk7F054054(const TVector4 &a_rVec, TFLOAT a_fUnk, TUINT8 &a_ruc0,
+                                TUINT8 &a_ruc1, TUINT8 &a_ruc2, TVector4 &a_rOut)
+{
+    // Not decompiled yet: the original is 0x384 bytes.
+}
+
+// The viewfinder.
+TUnk7F053798::TUnk7F053798(TINT a_iUnk04, TINT a_iUnk08)
+{
+    m_iUnk08 = a_iUnk08;
+    m_iUnk04 = a_iUnk04;
+    m_iUnk0C = 0;
+    m_iUnk20 = 0;
+    m_fUnk18 = 1.0f;
+    m_pUnk10 = new TVector4[m_iUnk04];
+    m_pUnk14 = (TUnk7F054460 *)TMalloc(m_iUnk04 * 4);
+    m_pUnk1C = new TUnk7F053E80[m_iUnk08];
+}
+
+void TUnk7F053798::Unk7F053870(TINT a_iUnk)
+{
+    if (m_pUnk10)
+        TFree(m_pUnk10);
+    if (m_pUnk14)
+        TFree(m_pUnk14);
+    if (m_pUnk1C)
+        TFree(m_pUnk1C);
+    ms_pSingleton = TNULL;
+    if (a_iUnk & 1)
+        TFree(this);
+}
+
+void TUnk7F053798::Unk7F0538E4(TINT a_iUnk, TFLOAT a_fUnk, const TVector4 &a_rVec,
+                               TUINT8 a_ucUnk1, TUINT8 a_ucUnk2, TUINT8 a_ucUnk3)
+{
+    if (m_iUnk20 < m_iUnk08) {
+        TUnk7F053E80 *p = &m_pUnk1C[m_iUnk20];
+        m_iUnk20++;
+        p->Unk7F053E48(a_iUnk, a_fUnk, a_rVec, a_ucUnk1, a_ucUnk2, a_ucUnk3);
+    }
+}
+
+void TUnk7F053798::Unk7F05392C()
+{
+    m_iUnk0C = 0;
+    m_iUnk20 = 0;
+}
+
+void TUnk7F053798::Unk7F05393C()
+{
+    Unk7F05FF4C(lbl_801958A0, Unk7F053CF8);
+}
+
+void TUnk7F053798::Unk7F053968(AModelInstance *a_pObject)
+{
+    // Not decompiled yet: the original is 0x390 bytes.
+}
+
+void TUnk7F053798::Unk7F053CF8()
+{
+    // Not decompiled yet: the original is 0x150 bytes.
+}
+
+void TUnk7F053798::Unk7F054400(TUnk7F054400 *a_pObject)
+{
+    // Not decompiled yet: the original is 0x364 bytes.
+}
+
+void TUnk7F053798::Unk7F054764(TUnk7F054400 *a_pObject)
+{
+    // Not decompiled yet: the original is 0x980 bytes.
+}
+
+AMultiViewportManager::AMultiViewportManager()
+    : m_iUnk68(0), m_iUnk70(0)
+{
+    for (TINT i = 0; i < 4; i++) {
+        m_apViewports[i] = TNULL;
+        m_apCameras[i] = TNULL;
+    }
+}
+
+inline AMultiViewportManager::~AMultiViewportManager() {}
+
+void TMatrixStack::Unk7F055528()
+{
+    m_iTop = 0;
+}
+
+TMatrix44 &TMatrixStack::Top()
+{
+    return m_aMatrices[m_iTop];
+}
+
+void TMatrixStack::Unk7F055548(const TMatrix44 &a_rMatrix)
+{
+    m_iTop++;
+    if (m_iTop <= 0x13)
+        m_aMatrices[m_iTop] = a_rMatrix;
+}
+
+TMatrix44 *TMatrixStack::Pop()
+{
+    m_iTop--;
+    if (m_iTop < 0)
+        m_iTop = 0;
+    return &m_aMatrices[m_iTop];
+}
+
+void AMultiViewportManager::Unk7F0551C0()
+{
+    for (TINT i = 0; i < m_iUnk68; i++) {
+        delete m_apViewports[i];
+        delete m_apCameras[i];
+    }
+    m_iUnk68 = 0;
+    m_iUnk70 = 0;
+}
+
+void AMultiViewportManager::Unk7F055258()
+{
+    // Not decompiled yet: the original is 0x228 bytes.
+}
+
+TINT AMultiViewportManager::Unk7F055480() const { return m_iUnk70; }
+
+void AMultiViewportManager::Unk7F055488(TCameraObject *a_pCamera, const TMatrix44 &a_rMatrix,
+                                        const AFreeCamera &a_rInfo)
+{
+    a_pCamera->SetProjectionCentreX(a_rInfo.m_f9C);
+    a_pCamera->SetProjectionCentreY(a_rInfo.m_fA0);
+    a_pCamera->SetFOV(a_rInfo.m_f98);
+    a_pCamera->GetTransformObject().SetMatrix(a_rMatrix);
+    a_pCamera->SetFar(160.0f);
+    a_pCamera->SetNear(a_rInfo.m_f90);
+}

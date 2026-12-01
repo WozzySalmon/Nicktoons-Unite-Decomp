@@ -4,6 +4,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TRenderContext.h"
 #include "toshi/TMatrix44.h"
+#include "toshi/TTransformObject.h"
 #include "toshi/TVector2.h"
 #include "toshi/TKeyframeLibraryManager.h"
 
@@ -130,7 +131,8 @@ public:
     // The renderer's keyframe library manager is embedded here: TModel and
     // AKeyFrameLibraryManager take its address (`addi r3, rX, 0x160`).
     TKeyframeLibraryManager m_oKeyframeLibraryManager; // 0x160
-    TUINT8 m_aUnk16C[0x534]; // 0x16C..0x6A0
+    TUINT8 m_aUnk16C[0x24]; // 0x16C..0x18F
+    TMatrixStack m_oMatrixStack; // 0x190..0x69F
 
     static TRenderInterface *ms_pSingleton __asm__("lbl_80197BCC");
 };

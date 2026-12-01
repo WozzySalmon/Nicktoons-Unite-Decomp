@@ -45,7 +45,9 @@ public:
     // ACalamitousTurret clears this vector when its timer expires.
     TVector4 m_vUnk50;     // 0x50
     TVector4 m_vUnk60;     // 0x60: the model's aim position
-    TUINT8 m_aUnk70[0x48]; // 0x70..0xB7
+    TVector4 m_vUnk70;     // 0x70: AMultiViewportManager reads these two
+    TVector4 m_vUnk80;     // 0x80
+    TUINT8 m_aUnk90[0x28]; // 0x90..0xB7
     // 0xB8: the vtable pointer
 
     // Stores its float on the model and sets a bit in its flags (fn_7F05C5A0).
