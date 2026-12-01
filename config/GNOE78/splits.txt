@@ -949,10 +949,12 @@ game/Unk7F0D6434.cpp:
 	.ctors      start:0x7F314B5C end:0x7F314B60
 	.dtors      start:0x7F315440 end:0x7F315444
 
-game/Unk7F0D9524.cpp:
+game/AGhostBehaviour.cpp:
 	.vmtext     start:0x7F0D9524 end:0x7F0DADD4
 	.ctors      start:0x7F314B60 end:0x7F314B64
 	.dtors      start:0x7F315444 end:0x7F315448
+	.rodata     start:0x80064688 end:0x80064988
+	.bss        start:0x80128840 end:0x80128880
 
 game/AGhostSchedule.cpp:
 	.vmtext     start:0x7F0DADD4 end:0x7F0DC3B4

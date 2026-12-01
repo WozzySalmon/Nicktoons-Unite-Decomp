@@ -24,7 +24,6 @@
 #include "toshi/TRef.h"
 #include "toshi/TString8.h"
 
-extern void Unk7F0DA3AC(TVector4 &a_rOut, AGhostBehaviour *a_pBehaviour) __asm__("fn_7F0DA3AC");
 extern const TPString8 lbl_80197044 __asm__("lbl_80197044");
 
 // Task lists (unit's own data), written out as literals.
@@ -199,7 +198,7 @@ TBOOL AGhostSchedule::Unk7F1C0EC0(TINT a_iUnk)
     }
     case 0x54: {
         TVector4 vGoal;
-        Unk7F0DA3AC(vGoal, pBehaviour);
+        pBehaviour->Unk7F0DA3AC(vGoal);
         TVector4 vFacing = static_cast<ANTCharEntity *>(pEnemy)->Unk7F084050();
         return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(vGoal, TNULL, &vFacing, 0.01f);
     }

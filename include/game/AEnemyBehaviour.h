@@ -22,7 +22,7 @@ public:
     virtual ~AEnemyBehaviour() {}
 
     virtual void Unk9(TFLOAT a_fDeltaTime) __asm__("fn_7F0C0C78"); // slot 9
-    virtual void Unk7F1B9C00() __asm__("fn_7F0C1614"); // slot 11
+    virtual void Unk7F1B9C00(TINT a_iUnk) __asm__("fn_7F0C1614"); // slot 11
     virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F0C16A4"); // slot 12
     virtual void Unk7F1B7758() __asm__("fn_7F0C32E0"); // slot 13
     virtual TBOOL Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2) __asm__("fn_7F0C21E8"); // slot 25
@@ -35,9 +35,10 @@ public:
     virtual void Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget) __asm__("fn_7F0C3618"); // slot 40
     virtual TUnk7F0AEBDCNode *Unk7F1B9C6C() __asm__("fn_7F0C0F74"); // slot 41
     virtual TINT Unk7F1B91EC(ANTCharEntity *a_pEntity) __asm__("fn_7F0C0CBC"); // slot 42
-    virtual TBOOL Unk7F1B9C5C() __asm__("fn_7F0C3600"); // slot 46
+    virtual void *Unk7F1B9C5C() __asm__("fn_7F0C3600"); // slot 46
     virtual void Unk7F0C16F8() __asm__("fn_7F0C16F8"); // slot 47
-    virtual void Unk7F0C17FC() __asm__("fn_7F0C17FC"); // slot 48
+    // fn_7F0C17FC compares r4 with a task id and writes through r5.
+    virtual TINT Unk7F0C17FC(TINT a_iId, TINT *a_piOut) __asm__("fn_7F0C17FC"); // slot 48: fn_7F0DA5FC tests the result
     // fn_7F0C14B8 tests the target for null, then reads its translation at
     // 0x60 and calls a search on the behaviour's entity.
     virtual TBOOL Unk7F0C14B8(class ANTWorldEntity *a_pTarget, TINT a_iUnk) __asm__("fn_7F0C14B8"); // slot 49

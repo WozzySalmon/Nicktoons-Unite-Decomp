@@ -44,7 +44,7 @@ public:
 
     TUINT8 m_aUnk2E0[0x8];  // 0x2E0..0x2E7
     TFLOAT m_fUnk2E8;       // 0x2E8
-    TUINT8 m_aUnk2EC[0x4];  // 0x2EC..0x2EF
+    TFLOAT m_fUnk2EC;       // 0x2EC: the ghost tests this time
     TINT m_iUnk2F0;         // 0x2F0
     TINT m_iUnk2F4;         // 0x2F4
     TUINT8 m_aUnk2F8[0x30]; // 0x2F8..0x327

@@ -10,7 +10,12 @@ class TUnk7F0DE3C8 : public ANTCharEntity {
 public:
     TUnk7F0DE3C8();
 
-    TUINT8 m_aUnk2E0[0x420 - 0x2E0]; // 0x2E0..0x41F
+    TUINT8 m_aUnk2E0[0x128];         // 0x2E0..0x407
+    TFLOAT m_fUnk408;                // 0x408
+    TUINT8 m_aUnk40C[0x8];           // 0x40C..0x413
+    TINT m_iUnk414;                  // 0x414
+    TINT m_iUnk418;                  // 0x418
+    TUINT8 m_aUnk41C[0x4];           // 0x41C..0x41F
     TINT m_iUnk420;                  // 0x420
 };
 

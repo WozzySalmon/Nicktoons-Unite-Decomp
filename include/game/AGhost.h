@@ -68,7 +68,7 @@ public:
     // The ghost's weapon: AGhostGeneric has a mace, AGhostGuard a baton.
     AWeaponGhostPhaseable *m_pUnk400; // 0x400
     TINT m_iUnk404;            // 0x404: bone index of the mace locator
-    TINT m_iUnk408;            // 0x408
+    TFLOAT m_fUnk408;          // 0x408: read as a float by AGhostBehaviour
     TINT m_iUnk40C;            // 0x40C
     TINT m_iUnk410;            // 0x410
     TINT m_iUnk414;            // 0x414
@@ -77,7 +77,7 @@ public:
     TUINT m_uiUnk420;          // 0x420
     TFLOAT m_fUnk424;          // 0x424
     TINT m_iUnk428;           // 0x428
-    TUINT8 m_aUnk42C[0x4];     // 0x42C..0x42F
+    void *m_pUnk42C;           // 0x42C: the possessed target
     TINT m_iUnk430;            // 0x430
     TUINT8 m_aUnk434[0x1C];    // 0x434..0x44F
     TVector4 m_vUnk450;         // 0x450

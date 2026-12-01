@@ -18,7 +18,7 @@ public:
     virtual void SetUnk10(TINT a_iUnk) __asm__("fn_7F0B1FA8"); // slot 4
     virtual void Unk8() __asm__("fn_7F0B1F48"); // slot 8
     virtual void Unk9(TFLOAT a_fDeltaTime) __asm__("fn_7F0AFFE4"); // slot 9
-    virtual void Unk7F1B9C00() __asm__("fn_7F0AFDA0"); // slot 11
+    virtual void Unk7F1B9C00(TINT a_iUnk) __asm__("fn_7F0AFDA0"); // slot 11
     virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F0AFDBC"); // slot 12
     virtual void Unk7F1B7760() __asm__("fn_7F0AFFA8"); // slot 14
     virtual void Unk7F1B79E8() __asm__("fn_7F0B1D4C"); // slot 20
