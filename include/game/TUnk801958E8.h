@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk7F063110.h"
+#include "game/TUnk7F068444.h"
 
 // The object the flare keeps at +0x40: the collision query reads its 0x20.
 class TUnk7F0649ListData {
@@ -36,20 +36,20 @@ public:
                       TINT a_iMask, TINT a_iUnk) __asm__("fn_7F063110");
     // The ray cast: the first hit, or TNULL (fn_7F063540 returns r21, set
     // from a list entry's word at 0x20 or a found record).
-    struct TUnk7F063540Hit *Unk7F063540(const TVector4 &a_rStart, const TVector4 &a_rDirection, const TFLOAT &a_rDistance,
+    TUnk7F068444 *Unk7F063540(const TVector4 &a_rStart, const TVector4 &a_rDirection, const TFLOAT &a_rDistance,
                                         void *a_pHits, void *a_pFilter, void *a_pCallback, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5) __asm__("fn_7F063540");
     // The search APropTransporter::Unk7F13A280 uses before its slot-14 call.
     // AJellyFish reads the hit object's fields, so the result is a pointer.
-    TUnk7F063110Hit *Unk7F062DA0(const TVector4 &a_rcUnk, void *a_pUnk, void *a_pUnk2,
+    TUnk7F068444 *Unk7F062DA0(const TVector4 &a_rcUnk, void *a_pUnk, void *a_pUnk2,
                      void *a_pUnk3, TINT a_iUnk, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F062DA0");
     // The projectile trace: the entity hit, or TNULL. Its callers (AirBlast,
     // DoomsdayLaser, GhostWail) read its type at 0x3C and the TObject it
     // belongs to at 0x34, with no adjust on the returned pointer.
-    ANTWorldEntity *Unk7F064424(TVector4 *a_pQuery, TFLOAT *a_pfValue, void *a_pUnk,
+    TUnk7F068444 *Unk7F064424(TVector4 *a_pQuery, TFLOAT *a_pfValue, void *a_pUnk,
                                 void *a_pIgnored, void *a_pUnk2, TINT a_iUnk1, TINT a_iUnk2,
                                 TINT a_iUnk3) __asm__("fn_7F064424");
     // The shorter ray cast (fn_7F063D0C): the first hit, or TNULL.
-    struct TUnk7F063540Hit *Unk7F063D0C(const TVector4 &a_rStart, const TVector4 &a_rDirection,
+    TUnk7F068444 *Unk7F063D0C(const TVector4 &a_rStart, const TVector4 &a_rDirection,
                      TFLOAT &a_rDistance, void *a_pFilter, void *a_pCallback,
                      TINT a_iFlags, TINT a_iMask, TINT a_iUnk) __asm__("fn_7F063D0C");
     // AProjectileCleft's wider enemy search. It reads r4..r8 only; the
@@ -60,16 +60,6 @@ public:
     static TUnk801958E8 *ms_pSingleton __asm__("lbl_801958E8");
 };
 
-// The object fn_7F063540 (and fn_7F063D0C) returns for a hit; its type at
-// 0x3C is read by AProjectileFreezeRayCharged and AProjectileCleft.
-class ANTWorldEntity;
-
-struct TUnk7F063540Hit {
-    TUINT8 m_aUnk00[0x34]; // 0x0..0x33
-    TObject *m_pUnk34;     // 0x34: the hit entity's TObject (the fleabot bombs)
-    TUINT8 m_aUnk38[0x4];  // 0x38..0x3B
-    TUINT32 m_uiUnk3C;     // 0x3C
-};
 
 // The trace returns a list of 0x14-byte records. Each record has a four-word
 // header before the hit data; the list iterators below point at the headers.

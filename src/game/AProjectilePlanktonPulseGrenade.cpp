@@ -217,7 +217,7 @@ void AProjectilePlanktonPulseGrenade::Unk03(TFLOAT a_fDeltaTime)
 
         TINT iUnk8 = -0xB1;
         TINT iUnkC = lbl_80198068;
-        TUnk7F063540Hit *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+        TUnk7F068444 *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
             vStart, vDirection, fDistance, aHits, m_pUnk40->m_pUnk20, TNULL, 0, iUnk8, iUnkC);
         if (pRayHit) {
             TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)pRayHit;

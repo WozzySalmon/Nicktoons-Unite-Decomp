@@ -32,7 +32,7 @@ class AProjectileFreezeRay;
 // pointer at +4, so ProDG keeps that pointer at 0.
 class TUnk7F182EBC : public TUnk7F1808E0Base {
 public:
-    virtual TBOOL Unk5(TUnk7F063540Hit *a_pHit);
+    virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
     virtual TBOOL Unk7(ANTWorldEntity *a_pEntity) __asm__("fn_7F069940");
     virtual ~TUnk7F182EBC();
 

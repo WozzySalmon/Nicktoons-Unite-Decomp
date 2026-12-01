@@ -196,7 +196,7 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
         aHits[i].m_iUnk10 = 0;
     }
 
-    TUnk7F063540Hit *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+    TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
         vStart, vDirection, fDistance, (void *)&oList, m_pUnk48->m_pUnk20,
         TNULL, 0x28, 0xC1, lbl_80198068);
     if (pHit != 0) {
@@ -207,7 +207,7 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
         if (oBegin.m_iUnk0 != oEnd.m_iUnk0 || oBegin.m_pUnk4 != oEnd.m_pUnk4) {
             TVector4 vHit = vStart + vDirection * fDistance;
             TVector4 vNormal;
-            TUINT32 uiKind = pHit->m_uiUnk3C;
+            TUINT32 uiKind = pHit->m_iUnk3C;
             if (uiKind - 1 <= 1U) {
                 ANTWorldEntity *pEntity = Unk7F069704(pHit);
                 if (pEntity->Unk7F08470C() != 0)

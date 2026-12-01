@@ -200,7 +200,7 @@ void AProjectileAirBlast::Unk03(TFLOAT a_fDeltaTime)
     vPos.w = fRadius;
 
     TUINT8 aUnk10[0x10];
-    ANTWorldEntity *pEntity = TUnk801958E8::ms_pSingleton->Unk7F064424(
+    TUnk7F068444 *pEntity = TUnk801958E8::ms_pSingleton->Unk7F064424(
         &vPos, &fDist, aUnk10, m_pUnk4C->m_pUnk20, TNULL, 0x20, 0xC1, lbl_80198068);
     if (pEntity) {
         if ((TUINT)(pEntity->m_iUnk3C - 1) <= 1U) {

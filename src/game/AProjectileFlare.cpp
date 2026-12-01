@@ -294,7 +294,7 @@ TFLOAT AProjectileFlare::Unk08()
     return 1.5625f;
 }
 
-TBOOL TUnk7F1808E0::Unk5(TUnk7F063540Hit *a_pHit)
+TBOOL TUnk7F1808E0::Unk5(TUnk7F068444 *a_pHit)
 {
     TClass *pTriggerClass = &APropTrigger::ms_oClass;
     TObject *pObject = a_pHit->m_pUnk34;

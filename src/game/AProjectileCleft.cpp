@@ -52,10 +52,10 @@ void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
     TVector4 vHit;
     TVector4 vScaled;
 
-    TUnk7F063540Hit *pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(
+    TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(
         vStart, vDelta, fMag, m_pUnk40->m_pUnk20, TNULL, 0x20, 0xC1, lbl_80198068);
     if (pHit != TNULL) {
-        if (pHit->m_uiUnk3C - 1 <= 1U) {
+        if (pHit->m_iUnk3C - 1 <= 1U) {
             vScaled.Multiply(vDelta, fMag);
             vHit = vScaled + vStart;
             Unk7F069704(pHit)->Unk7F084650(

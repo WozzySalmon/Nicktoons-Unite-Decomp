@@ -109,7 +109,7 @@ void AProjectileDebris::Unk03(TFLOAT a_fDeltaTime)
     TVector4 oDirection = m_vUnk20;
     m_vUnk20.y += lbl_80195C28 * a_fDeltaTime;
     TFLOAT fDistance = m_vUnk20.Magnitude() * a_fDeltaTime;
-    TUnk7F063540Hit *pHit;
+    TUnk7F068444 *pHit;
     if (m_pUnk40 == TNULL)
         pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(m_vUnk10, oDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27);
     else

@@ -64,7 +64,7 @@ void AProjectileWaterCannon::Unk03(TFLOAT a_fDeltaTime)
             oHits.m_aNodes[i].m_oHit.m_fUnkC = -1.0f;
             oHits.m_aNodes[i].m_oHit.m_iUnk10 = 0;
         }
-        TUnk7F063540Hit *pResult = TUnk801958E8::ms_pSingleton->Unk7F063540(
+        TUnk7F068444 *pResult = TUnk801958E8::ms_pSingleton->Unk7F063540(
             vStart, vDirection, fDistance, &oHits, 0, 0, 0, 0x16C, 0x27);
         if (pResult) {
             TObject *pTarget = pResult->m_pUnk34;

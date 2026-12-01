@@ -166,7 +166,7 @@ void AProjectileWaterSpray::Unk7F18AB18(AParticle *a_pParticle, void *a_pEntity,
 }
 
 
-TBOOL TUnk8008C780Obj::Unk5(TUnk7F063540Hit *a_pHit)
+TBOOL TUnk8008C780Obj::Unk5(TUnk7F068444 *a_pHit)
 {
     TObject *pResultObject = a_pHit->m_pUnk34;
     TClass *pClass;

@@ -131,7 +131,7 @@ void AProjectileDoomsdayLaser::Unk7F17EFEC()
     }
 }
 
-ANTWorldEntity *AProjectileDoomsdayLaser::Unk7F17ECD4(TINT a_iUnk)
+TUnk7F068444 *AProjectileDoomsdayLaser::Unk7F17ECD4(TINT a_iUnk)
 {
     TFLOAT fUnk30 = 0.5f;
     TVector4 vPos = m_vUnk10;
@@ -318,7 +318,7 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
             }
 
             TINT iCollide = (m_iUnkC0 == 0) ? iType : -1;
-            ANTWorldEntity *pHit = Unk7F17ECD4(iCollide);
+            TUnk7F068444 *pHit = Unk7F17ECD4(iCollide);
             if (pHit) {
                 if ((TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
                     TVector4 vStep;

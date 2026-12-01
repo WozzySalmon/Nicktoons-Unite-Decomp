@@ -129,7 +129,7 @@ void AProjectileCrockerSeekerMissile::Unk03(TFLOAT a_fDeltaTime)
             pHit->m_iUnk10 = 0;
         }
 
-        TUnk7F063540Hit *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+        TUnk7F068444 *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
             oPrevious, oDirection, fDistance, aHits, m_pUnk50->m_pUnk20,
             TNULL, 0, -0x294, lbl_80198068);
         if (pRayHit) {

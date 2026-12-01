@@ -182,7 +182,7 @@ void AProjectileFleabotBomb::Unk03(TFLOAT a_fDeltaTime)
             aHits[i].m_iUnk10 = 0;
         }
 
-        TUnk7F063540Hit *pHit = (TUnk7F063540Hit *)TUnk801958E8::ms_pSingleton->Unk7F063540(
+        TUnk7F068444 *pHit = (TUnk7F068444 *)TUnk801958E8::ms_pSingleton->Unk7F063540(
             oStart, oDirection, fDistance, aHits, m_pOwner40->m_pUnk20,
             (void *)lbl_80198068, 0, -0x93, lbl_80198068);
         if (pHit) {

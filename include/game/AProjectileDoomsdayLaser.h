@@ -12,6 +12,7 @@
 class TUnk7F022F6C;
 class ANTCharEntity;
 class ANTWorldEntity;
+class TUnk7F068444;
 
 // A 0xE0-byte projectile named by the unit's "AProjectileDoomsdayLaser"
 // string. The code is in src/game/AProjectileDoomsdayLaser.cpp.
@@ -32,7 +33,7 @@ public:
     virtual TINT Unk11();
     virtual void Unk12(TINT a_iUnk);
 
-    ANTWorldEntity *Unk7F17ECD4(TINT a_iUnk);
+    TUnk7F068444 *Unk7F17ECD4(TINT a_iUnk);
     void Unk7F17EFEC();
 
     TRef<AModelInstance> m_pUnk40; // 0x40

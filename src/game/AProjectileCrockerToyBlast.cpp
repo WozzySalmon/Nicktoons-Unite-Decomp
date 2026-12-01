@@ -123,7 +123,7 @@ void AProjectileCrockerToyBlast::Unk03(TFLOAT a_fDeltaTime)
             pHit->m_iUnk10 = 0;
             pHit++;
         }
-        TUnk7F063540Hit *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+        TUnk7F068444 *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
             m_vUnk10, oDirection, fDistance, &oHits.m_iCount, (void *)m_pUnk44->m_iUnk30, TNULL, 0,
             -0x93, lbl_80198068);
         if ((pHelper->m_fUnk30 > pHelper->m_fUnk34) || (pRayHit != 0)) {
@@ -132,7 +132,7 @@ void AProjectileCrockerToyBlast::Unk03(TFLOAT a_fDeltaTime)
 
             TFLOAT fGroundDistance = 3.0f;
             oHits.m_iCount = 0;
-            TUnk7F063540Hit *pGroundHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+            TUnk7F068444 *pGroundHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
                 m_vUnk10, TVector4::VEC_POSY, fGroundDistance, &oHits.m_iCount,
                 (void *)m_pUnk44->m_iUnk30, TNULL, 1, -0xB1, 0x27);
             const TVector4 *pDirection;

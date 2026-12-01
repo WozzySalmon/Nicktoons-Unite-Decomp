@@ -11,7 +11,7 @@
 #include "game/TUnk7F069E78.h"
 #include "game/TUnk7F074AB4.h"
 #include "game/TUnk801958E8.h"
-#include "game/TUnk7F063110.h"
+#include "game/TUnk7F068444.h"
 
 extern T2GlobalAllocator lbl_80197624;
 
@@ -241,7 +241,7 @@ TBOOL APropTravelator::Unk7F1531BC(ANTWorldEntity *a_pEntity, const TVector4 &a_
         0.0f, 0, 0, -0xB1, 0x27);
     if (pResult == TNULL)
         return TTRUE;
-    return ((TUnk7F063110Hit *)pResult)->m_iUnk3C - 1 > 1U;
+    return ((TUnk7F068444 *)pResult)->m_iUnk3C - 1 > 1U;
 }
 
 TBOOL APropTravelator::Unk7F153320(TObject &a_rObject)

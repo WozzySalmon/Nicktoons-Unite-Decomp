@@ -356,7 +356,7 @@ TBOOL AAINavigator::Unk7F1BD1FC(const TVector4 &a_rvGoal, void *a_pUnk,
     TVector4 vStart = a_rvGoal;
     vStart.y -= 0.5f;
     // The ray query that puts the goal on the ground.
-    TUnk7F063540Hit *pGround = TUnk801958E8::ms_pSingleton->Unk7F063D0C(vStart,
+    TUnk7F068444 *pGround = TUnk801958E8::ms_pSingleton->Unk7F063D0C(vStart,
                                TVector4::VEC_POSY, fDistance,
                                static_cast<ANTWorldEntity *>(m_pUnk0C)->m_pUnk20,
                                TNULL, 0, 0x27, -0xB1);

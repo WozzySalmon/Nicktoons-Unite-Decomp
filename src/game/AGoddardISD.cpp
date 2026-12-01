@@ -301,10 +301,10 @@ void AGoddardISD::Unk7F0E9A24(const TVector4 &a_rFrom, const TVector4 &a_rDirect
     vDirection.Normalise();
     TFLOAT fDistance = g_pUnk80195B4C->m_pUnk4->m_afUnk0[0] + 3.0f;
     TVector4 vFrom = a_rFrom;
-    TUnk7F063540Hit *pHitData = TUnk801958E8::ms_pSingleton->Unk7F063D0C(
+    TUnk7F068444 *pHitData = TUnk801958E8::ms_pSingleton->Unk7F063D0C(
         a_rFrom, vDirection, fDistance, TNULL, TNULL, 0, -0xB1, 0);
     if (pHitData != TNULL) {
-        if ((TUINT32)(pHitData->m_uiUnk3C - 1) <= 1U) {
+        if ((TUINT32)(pHitData->m_iUnk3C - 1) <= 1U) {
             ANTWorldEntity &oEntity = static_cast<ANTWorldEntity &>(*pHitData->m_pUnk34);
             oEntity.Unk7F084650(this, 0x48, &vFrom);
         }

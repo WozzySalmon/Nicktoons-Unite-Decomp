@@ -18,7 +18,7 @@
 #include "game/AMotorComponent.h"
 #include "game/AEntityAnimUnitTest.h"
 #include "game/TUnk7F074AB4.h"
-#include "game/TUnk7F063110.h"
+#include "game/TUnk7F068444.h"
 #include "game/TUnk8019599C.h"
 #include "game/TUnk801958E8.h"
 #include "game/TUnk80195998.h"
@@ -129,7 +129,7 @@ void AEntityAnimUnitTest::Unk7F082B5C(TFLOAT a_fDeltaTime)
     TVector4 oOut18;
     TINT iOut4C;
     TFLOAT fDistance = fDelta;
-    TUnk7F063110Hit *pHit = (TUnk7F063110Hit *)TUnk801958E8::ms_pSingleton->Unk7F063110(
+    TUnk7F068444 *pHit = (TUnk7F068444 *)TUnk801958E8::ms_pSingleton->Unk7F063110(
         m_pUnk20->m_vUnk10, m_pUnk20->m_vUnk20, TVector4::VEC_NEGY,
         &fDistance, &oOut18, &iOut4C, m_pUnk20, 0.0f, 0, 0, -0xB1, 0x27);
 

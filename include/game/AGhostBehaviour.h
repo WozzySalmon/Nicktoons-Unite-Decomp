@@ -8,7 +8,6 @@
 class AEnemy;
 class AGhostSchedule;
 class TVector4;
-struct TUnk7F063540Hit;
 class AZombieBehaviour;
 class TUnk80195B28Inner;
 class TUnk7F0DB188Target;

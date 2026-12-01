@@ -157,7 +157,7 @@ void AJellyFish::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
 void AJellyFish::Unk7F0D3F80()
 {
-    TUnk7F063110Hit *pResult = TUnk801958E8::ms_pSingleton->Unk7F062DA0(m_vTranslation, Unk7F084640(), m_pUnk20, TNULL, 0, -0x93, 0x27);
+    TUnk7F068444 *pResult = TUnk801958E8::ms_pSingleton->Unk7F062DA0(m_vTranslation, Unk7F084640(), m_pUnk20, TNULL, 0, -0x93, 0x27);
     if (pResult == TNULL)
         return;
 

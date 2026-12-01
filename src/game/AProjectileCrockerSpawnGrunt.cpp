@@ -82,7 +82,7 @@ void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
         TINT iResult = 0;
         TINT iUnk8 = -0x93;
         TINT iUnkC = lbl_80198068;
-        TUnk7F063540Hit *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+        TUnk7F068444 *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
             pThis->m_vUnk10, vDirection, fDistance, (void *)&iResult,
             pThis->m_pUnk40->m_pUnk30, TNULL, 0, iUnk8, iUnkC);
         if (pRayHit) {

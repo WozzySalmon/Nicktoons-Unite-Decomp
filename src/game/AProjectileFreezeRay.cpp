@@ -44,14 +44,14 @@ void AProjectileFreezeRay::Unk03(TFLOAT a_fDeltaTime)
         TVector4 vNormal;
         TUnk7F182EBC oQuery;
         oQuery.m_pOwner = this;
-        TUnk7F063540Hit *pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(vOldPosition, vDirection, fDistance,
+        TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(vOldPosition, vDirection, fDistance,
                                  m_pUnk40->m_pUnk20, &oQuery, 0x20, 0xC1, lbl_80198068);
         if (pHit == TNULL) {
             if (m_iUnk474)
                 bRelease = TTRUE;
         } else {
-            TUnk7F063540Hit *pTrace = pHit;
-            if ((TUINT)(pTrace->m_uiUnk3C - 1) <= 1U) {
+            TUnk7F068444 *pTrace = pHit;
+            if ((TUINT)(pTrace->m_iUnk3C - 1) <= 1U) {
                 TObject &rObject = *pTrace->m_pUnk34;
                 ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
                 if (rEntity.Unk7F08470C())
@@ -170,10 +170,10 @@ TBOOL AProjectileFreezeRay::Unk7F182A04(const TVector4 &a_rUnk10, TVector4 &a_rO
     oQuery.m_pOwner = this;
     TFLOAT fDistance = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk9C;
     TFLOAT fDistance2;
-    TUnk7F063540Hit *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+    TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
                              a_rUnk10, TVector4::VEC_POSY, fDistance, &oHits,
                              m_pUnk40->m_pUnk20, &oQuery, 0xA, -0xB1, 0x27);
-    if (pHit != TNULL && (TUINT)(pHit->m_uiUnk3C - 1) <= 1U && !(fDistance < 0.0f)) {
+    if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && !(fDistance < 0.0f)) {
         if (Unk7F069704(pHit)->m_ucUnkB8 & 0x80) {
             TVector4 vOffset = TVector4::VEC_POSY * fDistance;
             a_rOut = a_rUnk10 + vOffset;
@@ -216,11 +216,11 @@ TBOOL AProjectileFreezeRay::Unk7F182A04(const TVector4 &a_rUnk10, TVector4 &a_rO
 
 TUnk7F182EBC::~TUnk7F182EBC() {}
 
-TBOOL TUnk7F182EBC::Unk5(TUnk7F063540Hit *a_pHit)
+TBOOL TUnk7F182EBC::Unk5(TUnk7F068444 *a_pHit)
 {
     TClass *pClass = &APropTrigger::ms_oClass;
     AProjectileFreezeRay *pOther = m_pOwner;
-    if ((TUINT)(a_pHit->m_uiUnk3C - 1) <= 1U) {
+    if ((TUINT)(a_pHit->m_iUnk3C - 1) <= 1U) {
         TObject *pObject = a_pHit->m_pUnk34;
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(*pObject);
         if (rEntity.GetClass()->IsA(pClass)) {
