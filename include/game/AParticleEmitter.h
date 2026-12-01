@@ -32,9 +32,9 @@ public:
     TFLOAT m_fUnk74;                // 0x74
     TUINT8 m_aUnk78[0x80 - 0x78];
     TFLOAT m_fUnk80;                // 0x80
-    TUINT8 m_aUnk84[0x88 - 0x84];
+    TINT m_iUnk84;                  // 0x84: AParticleSystemGeneric::Unk7F22CF78 sets it to 1
     TINT m_iUnk88;                  // 0x88: set to 1 by the projectiles that end their trail
-    TUINT8 m_aUnk8C[0x90 - 0x8C];
+    TINT m_iUnk8C;                  // 0x8C: AParticleSystemGeneric::Unk7F22CF48's first argument
     TVector4 m_vUnk90;              // 0x90: the emitter's velocity
 };
 
