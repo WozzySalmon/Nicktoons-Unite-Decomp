@@ -193,11 +193,11 @@ void AActorFlyingDutchmanShip::Unk5(TINT a_iUnk, void *a_pUnk)
     ANTWorldEntityAnimated::Unk5(a_iUnk, a_pUnk);
 }
 
-void AActorFlyingDutchmanShip::Unk6(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+void AActorFlyingDutchmanShip::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     m_pUnk16C->Unk7F021188(a_iUnk1);
     m_pUnk170->Unk7F021188(a_iUnk1);
-    ANTWorldEntityAnimated::Unk6(a_iUnk1, a_iUnk2, a_iUnk3);
+    ANTWorldEntityAnimated::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
 }
 
 TPString8Static s_strDutchmanShipRig = "dutchmanShip_rig";

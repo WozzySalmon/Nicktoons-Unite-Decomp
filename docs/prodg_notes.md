@@ -11513,3 +11513,98 @@ Findings worth keeping:
 - `game/AFleabotBoss.cpp` (was `game/Unk7F0FEC20.cpp`) has its real source but stays NonMatching: 16 of 33 functions verify byte-for-byte (the class registration, create functions, waypoint initialiser, component constructors, the damage/animation slots 33/46/140/141/150/98, projectile release and both globals emitted after the static initialiser). The constructor, destructor, waypoint/steering helpers and the large update and animation-callback functions still differ. The unit owns `.rodata` 0x8006D930-0x8006E120 and `.bss` 0x8012954C-0x80129588.
 
   The class is a 0x5B0-byte AEnemyBoss with two 0x60-byte leg helpers at 0x450, five waypoint entities at 0x514, two counted model effects at 0x5A0/0x5A4 and a particle helper at 0x530. It picks a waypoint from its AI action (0x410), moves the legs and the boss's model, and fires a spread of projectile bombs on an animation breakpoint. `Unk7F0FF730` and `Unk7F0FF8CC` are members returning a `TVector4` by value (hidden return buffer in r3, `this` in r4). Slots 138/140 keep main's `(AAnimationBreakpoint*, void*)` signatures; the entry is cast to `AAnimationBreakpointFrame` and its `m_strName` compared with `TPString8::operator==`. Slot 150 in `AEnemy.h` was widened to the three arguments `fn_7F0BE1E4` reads (r4 and r6); other units still build. `m_pUnk3B4` and `TUnk7F1E5D34`'s fields come from main's headers. Slot 147 (`fn_7F102050`) reads an action flag in r4 that main's declaration lacks; its source has the flag-set branch without the test. `TMatrix44::IDENTITY` supplies the identity matrix.
+`game/ASandy.cpp` (was `game/Unk7F0A87F4.cpp`) has its real source but stays
+NonMatching: 17/31 functions verify, 2 are UNVERIFIED (the `_GLOBAL_`
+stubs) and 12 still differ (the constructor, destructor, slots 35, 133, 140,
+slot 6 and the static initialiser). The unit is listed as NonMatching; both
+binary OK checks pass and `check_link.py` reports 0 missing names.
+
+ASandy is a 0x310-byte friend entity. Its code builds the escort behaviour
+and schedule components, the "LocationIcon" and speech objects, copies the
+huddata player colour into the message box, and overrides the movement and
+animation slots. `AFriendEntity`'s constructor/destructor/helpers and the
+object helpers at 0x80059460/0x80127A54 are called through address-named
+declarations.
+
+Findings worth keeping:
+- Remaining object-first helpers are members too: Unk7F1B9C04 on the escort
+  behaviour, Unk7F07D8B4 on AFriendEntity, Unk7F20DC08 on the inner HUD
+  message-box object, Unk7F1AE13C on the steering-node manager and
+  Unk7F0279E0 on the world-state singleton. The location icon is built with
+  its real constructor. Slot 6 takes the typed search record instead of an
+  int cast, and the node returned by Unk7F1AE13C has a GetCount getter
+  defined in this unit.
+- Helpers that take an object first are members/constructors now: the parent
+  slot 11 call, the speech and HUD message box constructors, their methods,
+  the location icon helper, the TUnk80195958 helper and the static player
+  search. TPString8Static names are used for 0x80127560/6C/78 with no alias
+  externs; the search constants are literals (10 and 6.0f) and the copied
+  table is a class-prefixed static in the unit. Slot 145's shared declaration
+  in AFriendEntity.h now returns TBOOL and takes the animation argument, as
+  fn_7F0765A8 does. TPString8::Release handles the string refcount. The HAL
+  strings come from TTextureFactory.h's real inline functions, not stand-ins.
+- All functions defined in this unit are now declared without `__asm__` labels
+  and their symbols in symbols.txt were renamed to the compiled mangled names.
+  That turned the two create functions, slot 150 and the two create-call
+  helpers into VERIFIED matches.
+- Slot 126 copies the four floats at 0x80059460 as a TVector4 literal; the
+  invented TUnk7F0A9518 header is gone. The missing 31st function is
+  TUnk7F1AE13CResult::Size (fn_7F0A983C), now defined in this unit. The
+  AProjectileFlare call is slot 85 (Unk7F0803B8), not slot 86; its source was
+  left as main has it because another unit's .cpp may not be changed.
+- TUnk7F01D9B8 has a single constructor (the one taking the owner in r4).
+- The duplicate fn_7F020D04 declaration was removed: the unit uses main's
+  AAnimatableObject::PlayAnimation/Unk7F020E64. The escort-next pointer is
+  read through static_cast via void from the shared m_pAnimD0 member; main's
+  header has no typed member at 0xD0.
+- After this rebase, main's AFriendEntity owns 0x2E0..0x2EF and slots 145-149;
+  ASandy's own members start at 0x2F0. The virtual overrides now use main's
+  signatures for slots 6, 11, 25, 34, 35, 43, 46, 86, 87, 126, 133, 140, 141
+  and 145. A minimal set of missing helpers was added to main's headers
+  (TUnk7F01D9B8's owner constructor and 0x20 block, AFriendEntity's
+  Unk7F07D8B4/Unk7F07673C/Unk7F076878, ANTWorldEntityAnimated's
+  GetEscortNext accessor).
+- After the rebase, main's AFriendEntity constructor, destructor and four
+  helpers are used directly; only Unk7F076680/Unk7F07673C had to be added.
+  Main's m_iUnk22C/m_iUnk294 replaced ours. Main's slot 141 already takes a
+  TFLOAT, so ASandy now overrides Unk7F07C86C(TFLOAT) instead of a local
+  address-named function. TUnk8019599C's pad was split only up to 0x1B, so
+  main's m_fUnk1C and later members keep their offsets. AAIBehaviour's slot
+  15 was left as main has it: AGiantClamBehaviour calls it with no arguments,
+  so ASandy uses an address-named helper for the entity argument.
+- `<new>` is included for placement new; no operator new overload is defined
+  in the unit.
+- The shared signatures of slots 86, 87, 126, 133 and 140 cannot be changed:
+  ADoomsdayTrooper (a Matching unit) still overrides 86/87/133/140 with the
+  old signatures, and changing ANTCharEntity.h changes its vtable and breaks
+  the binary. Those ASandy overrides therefore keep their address names.
+- `AMotorComponent::Unk12` is declared with no arguments even though slot 151
+  calls it with r4 = 1; changing the shared declaration would break
+  AStaticMotor, so the extra register is left unmatched.
+- The destructor of the icon at 0x2F0 is called with flag 3 in the original,
+  but a C++ virtual destructor call here emits flag 2. A temporary TPString8
+  member at 0x2F8 also makes GCC emit a second, implicit decrement in
+  ASandy's destructor.
+- ASandyBehaviourEscort.h cannot be used for a matching build: its TSTRIPPED
+  inline members put an "[ERROR]" string in this unit's .rodata that the
+  original does not have. Here it is included for its declarations only.
+- The original's first .rodata bytes are "Sandy", the two TTexture HAL names,
+  then "sandy"; including <new> adds an extra bad_alloc string, so data does
+  not match (the unit is NonMatching).
+- lbl_800599BC is 8.0f (0x41000000), not 9.0f; the value was checked against
+  the original's bytes. The message structs for slots 43/140/126 and the
+  four-word table at 0x80059460 have their own headers, so no byte casts are
+  needed in the source. `AMotorComponent::Unk12` is a no-argument slot in
+  the shared header even though slot 151's original passes 1; the call with
+  an argument is instead made on the HUD element at 0x2E0.
+- An `s_iIconColour` static with a constant initializer but an `__asm__`
+  label generates its own `_GLOBAL_.I/.D.lbl_801973A0`. Dropping the label
+  moves the static initialiser's name back to `_GLOBAL_.I.GetClass__C6ASandy`
+  at the cost of the runtime colour store.
+- Adding a `.rodata`/`.bss` range to splits.txt for this unit does not change
+  any bytes but dtk then pads .rodata by 0x40, failing the OK check. The unit
+  is therefore linked without data ranges until its data matches.
+- Tools: `link_unit.py` cannot remove ranges that a previous run added (an
+  empty "ranges" object leaves them in splits.txt), and `fncmp --all` pairs
+  functions by size/order, so a single wrong-sized function mispairs all
+  later ones; explicit `SYMBOL=TARGET` pairs are needed while iterating.

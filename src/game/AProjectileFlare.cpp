@@ -263,7 +263,7 @@ void AProjectileFlare::Unk7F180558(TFLOAT a_fUnk)
             AEnemy *pEnemy = &static_cast<AEnemy &>(*pEntity);
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(pEntity);
             if (pEnemy->Unk7F0C0840() != 0 || pChar->Unk7F084674() != 0 ||
-                pChar->Unk7F08466C() != 0 || pChar->Unk7F07FAA4() != 0) {
+                pChar->Unk7F08466C() != 0 || pChar->Unk7F0803B8() != 0) {
                 pEntity->Unk7F084650(static_cast<TObject *>(this), 6, &vPosition);
             }
         }

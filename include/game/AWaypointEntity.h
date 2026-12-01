@@ -18,7 +18,7 @@ public:
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34
     virtual void Unk7F084654(); // slot 35
 
-    ANTWorldEntity *m_pUnkD0; // 0xD0
+    AWaypointEntity *m_pUnkD0; // 0xD0
     TINT m_iUnkD4;            // 0xD4
     // The name read from the property, then the entity with that name.
     union {

@@ -16,6 +16,10 @@ public:
 
 class TUnk7F21B410 : public TUnk7F21B410Base {
 public:
+    TUnk7F21B410(ANTWorldEntity *a_pOwner, const TCHAR *a_szName) __asm__("fn_7F21B410");
+    virtual ~TUnk7F21B410();
+    void Unk7F21BED8(TINT a_iUnk) __asm__("fn_7F21BED8");
+
     TUINT8 m_aUnk4C[0x20]; // 0x4C..0x6B
     TINT m_iUnk6C;         // 0x6C
 };

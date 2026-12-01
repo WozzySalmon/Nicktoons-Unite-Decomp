@@ -3,13 +3,16 @@
 
 #include "toshi/Defines.h"
 
+class TUnk8019565C20;
+
 // The object in lbl_8019565C (the "Main" symbol of huddata.trb, built in
 // game/Unk7F015224.cpp). Only the members the decompiled units read.
 class TUnk8019565C {
 public:
     TUINT8 m_aUnk00[0x1C];
     void *m_pUnk1C; // 0x1C: read by fn_7F01C4FC
-    TUINT8 m_aUnk20[0xC];
+    TUnk8019565C20 *m_pUnk20; // 0x20: the player colour/position data
+    TUINT8 m_aUnk24[0x8];    // 0x24..0x2B
     void *m_pUnk2C; // 0x2C
     class TUnk8019565C30 *m_pUnk30; // 0x30: another block of huddata data
     TUINT8 m_aUnk34[0x8];
@@ -31,6 +34,17 @@ public:
     TFLOAT m_fUnk1DC;  // 0x1DC
 
     static TUnk8019565C *ms_pSingleton __asm__("lbl_8019565C");
+};
+
+// The huddata block at TUnk8019565C's 0x20. Only the fields ASandy's
+// constructor reads.
+class TUnk8019565C20 {
+public:
+    TUINT8 m_aUnk00[0x28]; // 0x00..0x27
+    TFLOAT m_fUnk28;       // 0x28: the icon's y offset
+    TFLOAT m_fUnk2C;       // 0x2C: the icon's red component
+    TFLOAT m_fUnk30;       // 0x30: green
+    TFLOAT m_fUnk34;       // 0x34: blue
 };
 
 // The huddata block at TUnk8019565C's 0x30. Only the members the decompiled

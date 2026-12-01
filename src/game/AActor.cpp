@@ -25,7 +25,7 @@ AActor::~AActor()
 {
 }
 
-void AActor::Unk6(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+void AActor::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     if (TStringManager::String8CompareNoCase(m_strUnk8.m_pBuffer, "harvester_SS") == 0 ||
         TStringManager::String8CompareNoCase(m_strUnk8.m_pBuffer, "harvester_SS_02") == 0) {
@@ -34,7 +34,7 @@ void AActor::Unk6(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
         else
             Unk7F19DCA8(0, -1);
     }
-    ANTWorldEntityAnimated::Unk6(a_iUnk1, a_iUnk2, a_iUnk3);
+    ANTWorldEntityAnimated::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
 }
 
 TBOOL AActor::Unk7F19D670(const TString8 &a_rString, TINT a_iId)

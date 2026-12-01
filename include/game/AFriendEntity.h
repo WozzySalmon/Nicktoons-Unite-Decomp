@@ -31,6 +31,10 @@ public:
     void Unk7F079564() __asm__("fn_7F079564");
     void Unk7F082720() __asm__("fn_7F082720");
     void Unk7F07A5C4(TINT a_iUnk) __asm__("fn_7F07A5C4");
+    void Unk7F07D8B4(TFLOAT a_fDeltaTime) __asm__("fn_7F07D8B4");
+    // Unk149's out-of-line copy: the original calls it directly, which a
+    // qualified call to the inline empty function would not.
+    void Unk7F076878() __asm__("Unk149__13AFriendEntity");
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F084690();                     // slot 46

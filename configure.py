@@ -763,6 +763,7 @@ config.libs = [
             Object(NonMatching, "game/ASyndicateGrunt.cpp"),
             Object(NonMatching, "game/APopper.cpp"),
             Object(NonMatching, "game/AFleabotBoss.cpp"),
+            Object(NonMatching, "game/ASandy.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

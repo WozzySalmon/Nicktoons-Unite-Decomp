@@ -19,6 +19,7 @@ class AAISteer;
 class AAINavigator;
 class AMotorComponent;
 class TUnk7F0AFC6C;
+class ASSeq;
 
 // ANTWorldEntity's first base: 0x14 bytes of data, then its vtable pointer
 // at 0x14 (GCC puts it after the data of the class that introduces virtual
@@ -36,7 +37,7 @@ public:
     // The original passes a mode and a properties pointer to slot 5, and
     // three words to slot 6 (fn_7F082CF4, fn_7F082F30 read them).
     virtual void Unk5(TINT a_iUnk, void *a_pUnk) = 0;
-    virtual void Unk6(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) = 0;
+    virtual void Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) = 0;
     // Slot 7 takes a mode in r4, a script instance in r5 and a float in f1
     // (fn_7F083184 tests r4, keeps r5 and f1; ASSeq's update calls it).
     virtual void Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk) = 0;
@@ -91,7 +92,7 @@ public:
 
     virtual void Unk4() __asm__("fn_7F0846D4"); // slot 4
     virtual void Unk5(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F082CF4"); // slot 5
-    virtual void Unk6(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F082F30"); // slot 6
+    virtual void Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) __asm__("fn_7F082F30"); // slot 6
     virtual void Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk) __asm__("fn_7F083184"); // slot 7
     virtual void Unk8() __asm__("fn_7F083348"); // slot 8
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F082B5C"); // slot 11: the overrides read f1

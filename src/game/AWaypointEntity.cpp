@@ -70,7 +70,7 @@ void AWaypointEntity::Unk7F084654()
 
     TStringManager::Unk80007FF0(acName + i, "%d", iNumber + 1);
 
-    m_pUnkD0 = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), acName, 0));
+    m_pUnkD0 = static_cast<AWaypointEntity *>(ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), acName, 0)));
     m_pUnkD8 = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_szUnkD8, 0));
 
     if (!m_pUnkD8) {

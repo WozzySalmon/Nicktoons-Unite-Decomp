@@ -3,6 +3,8 @@
 
 #include "toshi/Defines.h"
 #include "toshi/TVector4.h"
+
+class TUnk7F1AE13C;
 #include "game/TUnk7F1B4744.h"
 #include "game/AAIWaypoint.h"
 
@@ -17,7 +19,7 @@ struct TUnk7F1AE13CEntry {
 
 class TUnk7F1AE13CResult {
 public:
-    TINT Size() const __asm__("fn_7F0A983C");
+    TINT Size() const;
 
     TINT m_iSize;                     // 0x00
     TUnk7F1AE13CEntry m_aNodes[3];    // 0x04

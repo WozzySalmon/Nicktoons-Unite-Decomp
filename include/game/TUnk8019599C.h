@@ -104,7 +104,7 @@ public:
     TINT m_iUnk0C;         // 0xC: same function copies it to 0x198
     TINT m_iUnk10;         // 0x10: ADoomsdayTrooperUW starts its two counters at it
     void *m_pUnk14;        // 0x14: AJackFenton's constructor reads it
-    TUINT8 m_aUnk18[0x4];  // 0x18..0x1B
+    TINT m_iUnk18;         // 0x18: ASandy copies it to its 0x17C/0x180
     TFLOAT m_fUnk1C;       // 0x1C: AWeaponDoodleBob reads these three
     TFLOAT m_fUnk20;       // 0x20
     TFLOAT m_fUnk24;       // 0x24

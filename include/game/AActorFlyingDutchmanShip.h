@@ -16,7 +16,7 @@ public:
     virtual ~AActorFlyingDutchmanShip();
 
     virtual void Unk5(TINT a_iUnk, void *a_pUnk);
-    virtual void Unk6(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3);
+    virtual void Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3);
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F084654();                    // slot 35
     virtual void Unk7F084708();                    // slot 55

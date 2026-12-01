@@ -658,7 +658,7 @@ game/Unk7F0A8010.cpp:
 	.vmtext     start:0x7F0A8010 end:0x7F0A87F4
 	.ctors      start:0x7F314AA4 end:0x7F314AA8
 
-game/Unk7F0A87F4.cpp:
+game/ASandy.cpp:
 	.vmtext     start:0x7F0A87F4 end:0x7F0A9A08
 	.ctors      start:0x7F314AA8 end:0x7F314AAC
 	.dtors      start:0x7F31538C end:0x7F315390
