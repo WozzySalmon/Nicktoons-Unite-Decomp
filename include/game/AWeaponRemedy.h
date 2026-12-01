@@ -10,8 +10,8 @@
 class AAnimatableObject;
 class TPString8;
 class TUnk7F022F6C;
-class TUnk7F22CE88Obj;
-class TUnk7F22CF48Obj;
+class AParticleEmitter;
+class AParticleSystemGeneric;
 
 // AWeaponRemedy (0xD0 bytes). Its TClass is registered with TObject as
 // the parent, but it inherits AWeapon in C++ (the constructor calls
@@ -40,9 +40,9 @@ public:
     void Unk7F19A214();
 
     TUnk7F1E8F14 m_oUnk10;           // 0x10
-    TUnk7F22CF48Obj *m_pUnk80;       // 0x80
-    TUnk7F22CF48Obj *m_pUnk84;       // 0x84
-    TUnk7F22CE88Obj *m_pUnk88;       // 0x88
+    AParticleSystemGeneric *m_pUnk80;       // 0x80
+    AParticleSystemGeneric *m_pUnk84;       // 0x84
+    AParticleEmitter *m_pUnk88;       // 0x88
     TRef<AModelInstance> m_pUnk8C;   // 0x8C
     TUnk7F1E6C70 m_oUnk90;           // 0x90
     AAnimatableObject *m_pUnkA8;     // 0xA8

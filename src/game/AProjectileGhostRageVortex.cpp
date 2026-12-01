@@ -69,7 +69,7 @@ void AProjectileGhostRageVortex::Unk10(ANTWorldEntity *a_pEntity, TFLOAT a_f1, T
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196E40, m_vUnk10, TVector4::VEC_POSX, 1);
     if (pEffect)
-        m_pUnk48 = ((TUnk7F22CE88Obj *)pEffect)->Unk7F22CE88Ex(lbl_80196E40);
+        m_pUnk48 = ((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(lbl_80196E40);
 }
 void AProjectileGhostRageVortex::Unk06()
 {
@@ -78,7 +78,7 @@ void AProjectileGhostRageVortex::Unk06()
     m_aRefUnk40[0]->Unk7F05C010(0);
     m_aRefUnk40[1]->Unk7F05C010(0);
     if (m_pUnk48) {
-        m_pUnk48->m_pUnkC->m_pUnk0->Unk7F22CF48Ex(0, 1);
+        m_pUnk48->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
         m_pUnk48 = TNULL;
     }
 }
@@ -145,7 +145,7 @@ void AProjectileGhostRageVortex::Unk03(TFLOAT a_fDeltaTime)
         ppModel++;
     } while (--i);
     if (m_pUnk48) {
-        TUnk7F22CF48Holder *pHolder = m_pUnk48->m_pUnkC;
+        TUnk7F2346A0 *pHolder = m_pUnk48->m_pUnkC;
         pHolder->m_vUnk90 = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
         pHolder->m_pUnk0->m_vUnk20 = oPosition;
     }

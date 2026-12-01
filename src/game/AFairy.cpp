@@ -63,7 +63,7 @@ AFairy::~AFairy()
     }
 
     if (m_pUnk188) {
-        m_pUnk188->m_pUnkC->m_pUnk0->Unk7F22CF48Ex(0, 1);
+        m_pUnk188->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
         m_pUnk188 = TNULL;
     }
 
@@ -133,7 +133,7 @@ void AFairy::Unk7F082B5C(TFLOAT a_fDeltaTime)
         ASoundManager::ms_pSingleton->Unk7F03CE84(0xA8, oPosition.AsVector3(), 1.0f);
 
         if (m_pUnk188) {
-            m_pUnk188->m_pUnkC->m_pUnk0->Unk7F22CF48Ex(0, 1);
+            m_pUnk188->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
             m_pUnk188 = TNULL;
         }
     }
@@ -192,12 +192,12 @@ void AFairy::Unk7F082814(TBOOL a_bOn)
             void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                 lbl_80197258, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
             if (pEffect) {
-                m_pUnk188 = ((TUnk7F22CE88Obj *)pEffect)->Unk7F22CE88Ex(lbl_80197258);
+                m_pUnk188 = ((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(lbl_80197258);
             }
         }
     } else {
         if (m_pUnk188) {
-            m_pUnk188->m_pUnkC->m_pUnk0->Unk7F22CF48Ex(0, 1);
+            m_pUnk188->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
             m_pUnk188 = TNULL;
         }
     }

@@ -13,7 +13,7 @@ class AIceCube;
 class APlayerEntity;
 class ANTCharEntity;
 class TUnk7F0699C0;
-class TUnk7F22CF48Obj;
+class AParticleSystemGeneric;
 
 // The generator prop (0x260 bytes, 16-aligned). It holds four target entities
 // and four damage barriers at 0x170 and 0x190, the names they were created
@@ -62,8 +62,8 @@ public:
     ADamageBarrier *m_apBarriers190[4];    // 0x190
     TCHAR *m_apszBarriers1A0[4];           // 0x1A0: TMalloc'd copies
     TRef<AModelInstance> m_aModels1B0[10]; // 0x1B0..0x1D7
-    TUnk7F22CF48Obj *m_pEffect1D8;         // 0x1D8
-    TUnk7F22CF48Obj *m_pEffect1DC;         // 0x1DC
+    AParticleSystemGeneric *m_pEffect1D8;         // 0x1D8
+    AParticleSystemGeneric *m_pEffect1DC;         // 0x1DC
     TINT m_iState1E0;                      // 0x1E0
     TFLOAT m_fTimer1E4;                    // 0x1E4
     TFLOAT m_fTimer1E8;                    // 0x1E8

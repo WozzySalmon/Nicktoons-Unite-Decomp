@@ -81,7 +81,7 @@ void AAnimationBreakpointParticles::Execute(AAnimatableObject *a_pObject, TFLOAT
                 oModel2->Unk7F05C25C(iBone, oMatrix);
 
                 TVector4 vecPosition = *(const TVector4 *)&oMatrix.m_f41;
-                TUnk7F22CE90 *pEffect = (TUnk7F22CE90 *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                     m_strUnk18, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 m_pEffect = pEffect;
                 if (pEffect) {

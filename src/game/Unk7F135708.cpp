@@ -401,18 +401,18 @@ void APropShieldGenerator::Unk7F137270()
 
     if (m_iUnk174 == 2) {
         if (!m_apUnk1B8[0])
-            m_apUnk1B8[0] = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+            m_apUnk1B8[0] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                 ms_strUnk80196EB8, vPosition, TVector4::VEC_NEGY, TTRUE);
         if (!m_apUnk1B8[1])
-            m_apUnk1B8[1] = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+            m_apUnk1B8[1] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                 ms_strUnk80196EBC, vPosition, TVector4::VEC_POSY, TTRUE);
     } else if (m_iUnk174 > 3) {
         if (m_iUnk174 == 4) {
             if (!m_apUnk1B8[0])
-                m_apUnk1B8[0] = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                m_apUnk1B8[0] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                     ms_strUnk80196EB0, vPosition, TVector4::VEC_NEGY, TTRUE);
             if (!m_apUnk1B8[1])
-                m_apUnk1B8[1] = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                m_apUnk1B8[1] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                     ms_strUnk80196EB4, vPosition, TVector4::VEC_POSY, TTRUE);
         } else {
             m_apUnk1B8[0] = TNULL;
@@ -420,10 +420,10 @@ void APropShieldGenerator::Unk7F137270()
         }
     } else if (m_iUnk174 == 3) {
         if (!m_apUnk1B8[0])
-            m_apUnk1B8[0] = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+            m_apUnk1B8[0] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                 ms_strUnk80196EA8, vPosition, TVector4::VEC_NEGY, TTRUE);
         if (!m_apUnk1B8[1])
-            m_apUnk1B8[1] = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+            m_apUnk1B8[1] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                 ms_strUnk80196EAC, vOtherPosition, TVector4::VEC_POSY, TTRUE);
     } else {
         m_apUnk1B8[0] = TNULL;
@@ -435,7 +435,7 @@ void APropShieldGenerator::Unk7F137414()
 {
     for (TINT i = 0; i < 2; i++) {
         if (m_apUnk1B8[i]) {
-            m_apUnk1B8[i]->Unk7F22CF48Ex(0, 1);
+            m_apUnk1B8[i]->Unk7F22CF48(0, 1);
             m_apUnk1B8[i] = TNULL;
         }
     }

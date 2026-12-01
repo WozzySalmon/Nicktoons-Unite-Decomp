@@ -70,10 +70,10 @@ void APropTutorial::Unk7F082814(TBOOL a_bOn)
                 m_pUnk228->Unk7F1F84D8(0.15f);
 
             if (!ms_pUnk80195BB8) {
-                TUnk7F22CE88Obj *pEffect = (TUnk7F22CE88Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                     lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pEffect)
-                    ms_pUnk80195BB8 = pEffect->Unk7F22CE88Ex(lbl_80196F40);
+                    ms_pUnk80195BB8 = pEffect->Unk7F22CE88(lbl_80196F40);
             }
             if (ms_pUnk80195BB8) {
                 ms_iUnkBBC++;
@@ -232,5 +232,5 @@ TSTRIPPED TFLOAT APropTutorial::UnkStripped()
     return -1.0f;
 }
 
-TUnk7F22CE88Obj *APropTutorial::ms_pUnk80195BB8 = TNULL;
+AParticleEmitter *APropTutorial::ms_pUnk80195BB8 = TNULL;
 TINT APropTutorial::ms_iUnkBBC = 0;

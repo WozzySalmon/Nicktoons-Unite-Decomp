@@ -12,7 +12,9 @@ class TSkeletonInstance;
 // them. Only the members they use are known; the rest is padding.
 class AParticleEmitterType {
 public:
-    TUINT8 m_aUnk00[0x24];
+    TUINT8 m_aUnk00[0x10];
+    TVector4 m_vUnk10; // 0x10: AProjectileCleft reads its w
+    TUINT8 m_aUnk20[0x24 - 0x20];
     TFLOAT m_fUnk24;
     TFLOAT m_fUnk28;
     TFLOAT m_fUnk2C;   // 0x2C: default size range
@@ -31,7 +33,8 @@ public:
     TUINT8 m_aUnk6C[0x74 - 0x6C];
     TUINT32 m_uiUnk74; // 0x74: a colour (AParticleColour fades from it)
     TUINT32 m_uiUnk78; // 0x78: the colour it fades to
-    TUINT8 m_aUnk7C[0xAC - 0x7C];
+    TUINT8 m_aUnk7C[0xA8 - 0x7C];
+    TINT m_iUnkA8;     // 0xA8: a particle count (AShieldTimmy, AShieldJimmy, AShieldBob)
     void *m_pUnkAC;    // 0xAC: the emit strategy
     TUINT8 m_aUnkB0[0xC0 - 0xB0];
     TVector4 m_vUnkC0; // 0xC0: four floats copied into new particles

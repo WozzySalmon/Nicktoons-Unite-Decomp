@@ -66,7 +66,7 @@ public:
     TVector4 m_vUnk50;             // 0x50
     TFLOAT m_fUnk60;               // 0x60: time to the first trace
     TFLOAT m_fUnk64;               // 0x64: time to the next trail matrix
-    TUnk7F22CE88Obj *m_pUnk68;     // 0x68: the trail effect
+    AParticleEmitter *m_pUnk68;     // 0x68: the trail effect
     TINT m_iUnk6C;                 // 0x6C: toggled after every trail
     TMatrix44 m_aoUnk70[16];       // 0x70: the trail matrices
     TINT m_iUnk470;                // 0x470: the next matrix to write

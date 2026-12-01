@@ -60,7 +60,7 @@ public:
 
     void Unk7F1EF680();
 
-    TUnk7F22CE88Obj *m_pUnk180; // 0x180: the glow effect
+    AParticleEmitter *m_pUnk180; // 0x180: the glow effect
     TFLOAT m_fUnk184;           // 0x184: time until the next impact
     TUnk7F1EF680List m_oList;   // 0x188
 };

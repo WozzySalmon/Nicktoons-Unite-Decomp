@@ -7,7 +7,7 @@
 #include "toshi/TPString8.h"
 #include "toshi/TRef.h"
 
-class TUnk7F22CF48Obj;
+class AParticleSystemGeneric;
 
 // A breakable prop that can be set alight by a flare (0x2F0 bytes, as its
 // TClass says). It reads "IgniteType", "IgniteState", "IgniteTime",
@@ -56,8 +56,8 @@ public:
     TPString8 m_strUnk2B4;      // 0x2B4: "SmokeType"
     TPString8 m_strUnk2B8;      // 0x2B8: "SmokeOffType"
     TFLOAT m_fUnk2BC;          // 0x2BC: "GlowSize", default 0.3
-    TUnk7F22CF48Obj *m_pUnk2C0; // 0x2C0: the ignite flame effect
-    TUnk7F22CF48Obj *m_pUnk2C4; // 0x2C4: the smoke effect
+    AParticleSystemGeneric *m_pUnk2C0; // 0x2C0: the ignite flame effect
+    AParticleSystemGeneric *m_pUnk2C4; // 0x2C4: the smoke effect
     TRef<AModelInstance> m_pUnk2C8; // 0x2C8: "GlowModel", counted
     TINT m_iUnk2CC;            // 0x2CC: the "flame" bone of the animatable
     TPString8 m_strUnk2D0;      // 0x2D0: "AnimationOnIgnite"

@@ -15,7 +15,7 @@
 TDEFINE_CLASS_NORUNTIME(APickupSphere, APickup2, 0x10000, 1);
 
 // The effect and its users are shared by all the spheres in the game.
-extern TUnk7F22CE88Obj *lbl_80195BC8 __asm__("lbl_80195BC8");
+extern AParticleEmitter *lbl_80195BC8 __asm__("lbl_80195BC8");
 extern TINT lbl_80195BCC __asm__("lbl_80195BCC");
 extern TPString8 lbl_80196F40 __asm__("lbl_80196F40");
 
@@ -82,13 +82,13 @@ void APickupSphere::Unk7F142384()
         TBOOL bUnk = (m_oUnk1A0.m_iUnk00 != TNULL) ? TTRUE : TFALSE;
         if (bUnk == 0) {
             if (lbl_80195BC8 == TNULL) {
-                TUnk7F22CE88Obj *pEffect = (TUnk7F22CE88Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                     lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pEffect == TNULL) {
                     m_iUnk234 = 0;
                     return;
                 }
-                lbl_80195BC8 = pEffect->Unk7F22CE88Ex(lbl_80196F40);
+                lbl_80195BC8 = pEffect->Unk7F22CE88(lbl_80196F40);
             }
             lbl_80195BCC++;
             AParticle *pParticle = lbl_80195BC8->Unk7F233D80();
@@ -207,11 +207,11 @@ void APickupSphere::Unk7F082814(TBOOL a_bOn)
         TBOOL bUnk = (pObj->m_iUnk00 != TNULL) ? TTRUE : TFALSE;
         if (bUnk == 0) {
             if (lbl_80195BC8 == TNULL) {
-                TUnk7F22CE88Obj *pEffect = (TUnk7F22CE88Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                     lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pEffect == TNULL)
                     return;
-                lbl_80195BC8 = pEffect->Unk7F22CE88Ex(lbl_80196F40);
+                lbl_80195BC8 = pEffect->Unk7F22CE88(lbl_80196F40);
             }
             lbl_80195BCC++;
             AParticle *pParticle = lbl_80195BC8->Unk7F233D80();
@@ -270,11 +270,11 @@ void APickupSphere::Unk7F142E48(TINT a_iUnk)
         TBOOL bUnk2 = (pObj->m_iUnk00 != 0) ? TTRUE : TFALSE;
         if (bUnk2 == 0) {
             if (lbl_80195BC8 == TNULL) {
-                TUnk7F22CE88Obj *pEffect = (TUnk7F22CE88Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                     lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pEffect == TNULL)
                     return;
-                lbl_80195BC8 = pEffect->Unk7F22CE88Ex(lbl_80196F40);
+                lbl_80195BC8 = pEffect->Unk7F22CE88(lbl_80196F40);
             }
             lbl_80195BCC++;
             AParticle *pParticle = lbl_80195BC8->Unk7F233D80();

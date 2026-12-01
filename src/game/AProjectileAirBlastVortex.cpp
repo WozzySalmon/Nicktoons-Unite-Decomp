@@ -80,8 +80,8 @@ void AProjectileAirBlastVortex::Unk11(const TMatrix44 &a_rcTransform)
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196E40, m_vUnk10, a_rcTransform.AsBasisVector4(BASISVECTOR_RIGHT), 1);
     if (pEffect)
-        pEffect = ((TUnk7F22CE88Obj *)pEffect)->Unk7F22CE88Ex(lbl_80196E40);
-    m_pUnk160 = (TUnk7F22CE88Obj *)pEffect;
+        pEffect = ((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(lbl_80196E40);
+    m_pUnk160 = (AParticleEmitter *)pEffect;
 
     TINT iSound = m_iUnk164;
     if (iSound == -1)
@@ -99,7 +99,7 @@ void AProjectileAirBlastVortex::Unk06()
     m_aModels[0]->Unk7F05C010(0);
     m_aModels[1]->Unk7F05C010(0);
     if (m_pUnk160) {
-        m_pUnk160->m_pUnkC->m_pUnk0->Unk7F22CF48Ex(0, 1);
+        m_pUnk160->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
         m_pUnk160 = TNULL;
     }
 }

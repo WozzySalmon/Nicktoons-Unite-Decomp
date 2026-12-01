@@ -194,7 +194,7 @@ void AProjectileVlad::Unk7F1739E0(const TVector4 &a_rPosition)
         m_aModel50[1]->Unk7F05C010(0);
 
     if (m_pUnk74) {
-        m_pUnk74->Unk7F22CF48Ex(0, 1);
+        m_pUnk74->Unk7F22CF48(0, 1);
         m_pUnk74 = TNULL;
     }
 
@@ -263,7 +263,7 @@ void AProjectileVlad::Unk06()
         }
     }
     if (m_pUnk74) {
-        m_pUnk74->Unk7F22CF48Ex(0, 1);
+        m_pUnk74->Unk7F22CF48(0, 1);
         m_pUnk74 = TNULL;
     }
     AProjectile::Unk06();
@@ -287,7 +287,7 @@ void AProjectileVlad::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
     vDirection.Normalise();
     m_vUnk10 = a_rUnk10;
 
-    m_pUnk74 = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk74 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_801972BC, m_vUnk10, vDirection, TTRUE);
 
     void *pFound = TUnk80195678::ms_pSingleton->Unk7F021938(&lbl_8019702C);

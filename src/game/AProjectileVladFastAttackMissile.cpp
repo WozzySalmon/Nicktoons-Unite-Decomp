@@ -46,12 +46,12 @@ void AProjectileVladFastAttackMissile::Unk05(const TVector4 &a_rUnk10, const TVe
     m_iUnk40 = 0;
     m_fUnk140 = 1.6f;
 
-    m_pUnk4C = (TUnk7F22CE90 *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk4C = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (!m_pUnk4C)
         return;
 
-    m_pUnk48 = ((TUnk7F22CE88Obj *)m_pUnk4C)->Unk7F22CE88Ex(lbl_80196F94)->Unk7F233D80();
+    m_pUnk48 = ((AParticleSystemGeneric *)m_pUnk4C)->Unk7F22CE88(lbl_80196F94)->Unk7F233D80();
     if (!m_pUnk48) {
         m_pUnk4C->Unk7F22CF78();
         m_pUnk4C = TNULL;
@@ -68,7 +68,7 @@ void AProjectileVladFastAttackMissile::Unk05(const TVector4 &a_rUnk10, const TVe
 
     m_oUnk50.Unk7F1E1740();
 
-    m_pUnk78 = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk78 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_801972A4, m_vUnk10, TVector4::VEC_POSY, TTRUE);
 }
 
@@ -119,7 +119,7 @@ void AProjectileVladFastAttackMissile::Unk7F174F58()
     }
     m_oUnk50.Unk7F1E187C();
     if (m_pUnk78) {
-        m_pUnk78->Unk7F22CF48Ex(0, 1);
+        m_pUnk78->Unk7F22CF48(0, 1);
         m_pUnk78 = TNULL;
     }
     m_iUnk44 = 0;

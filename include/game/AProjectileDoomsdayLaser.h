@@ -39,7 +39,7 @@ public:
     TRef<AModelInstance> m_pUnk40; // 0x40
     AAnimatableObject *m_pUnk44;   // 0x44
     TUnk7F022F6C *m_pUnk48;        // 0x48
-    TUnk7F22CE88Obj *m_pUnk4C;     // 0x4C
+    AParticleEmitter *m_pUnk4C;     // 0x4C
     TFLOAT m_fUnk50;               // 0x50
     TFLOAT m_fUnk54;               // 0x54
     TFLOAT m_fUnk58;               // 0x58

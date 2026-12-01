@@ -23,7 +23,7 @@ public:
     virtual void Unk07() __asm__("fn_7F189478");
 
     TFLOAT m_fUnk40;            // 0x40: 1 at Unk05, counts down in Unk03
-    TUnk7F22CE90 *m_pUnk44;     // 0x44: the particle effect
+    AParticleSystemGeneric *m_pUnk44;     // 0x44: the particle effect
     TUINT8 m_aUnk48[4];         // 0x48
     AParticle *m_pUnk4C;        // 0x4C: the particle the effect emits
     TUINT8 m_aUnk50[0x10];      // 0x50: padding to 0x60

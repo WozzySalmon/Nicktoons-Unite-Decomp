@@ -569,11 +569,11 @@ void APropGeneratorMain::Unk7F12E6C4()
 
     if (pTarget == TNULL) {
         if (m_pEffect1D8) {
-            m_pEffect1D8->Unk7F22CF48Ex(0, 1);
+            m_pEffect1D8->Unk7F22CF48(0, 1);
             m_pEffect1D8 = TNULL;
         }
         if (m_pEffect1DC) {
-            m_pEffect1DC->Unk7F22CF48Ex(0, 1);
+            m_pEffect1DC->Unk7F22CF48(0, 1);
             m_pEffect1DC = TNULL;
         }
         return;
@@ -632,7 +632,7 @@ void APropGeneratorMain::Unk7F12E6C4()
         oFrom.w = 1.0f;
         TVector4 oTo = mLocal.AsBasisVector4(BASISVECTOR_RIGHT);
         oTo.w = 1.0f;
-        m_pEffect1D8 = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019703C, oTo, oFrom, 1);
+        m_pEffect1D8 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019703C, oTo, oFrom, 1);
     }
     TVector4 oNeg2;
     oNeg2.Multiply(mLocal.AsBasisVector4(BASISVECTOR_RIGHT), -1.0f);
@@ -657,7 +657,7 @@ void APropGeneratorMain::Unk7F12E6C4()
         oFrom2.w = 1.0f;
         TVector4 oTo2 = mLocal.AsBasisVector4(BASISVECTOR_RIGHT);
         oTo2.w = 1.0f;
-        m_pEffect1DC = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019703C, oFrom2, oTo2, 1);
+        m_pEffect1DC = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019703C, oFrom2, oTo2, 1);
     }
     m_fTimer1F0 = 0.0f;
     m_fTimer1EC = 0.0f;
@@ -712,11 +712,11 @@ void APropGeneratorMain::Unk7F12F3F4(TINT a_iUnk)
     if (m_aModels1B0[4]) m_aModels1B0[4]->Unk7F05C010(0);
     if (m_aModels1B0[9]) m_aModels1B0[9]->Unk7F05C010(0);
     if (m_pEffect1D8) {
-        m_pEffect1D8->Unk7F22CF48Ex(0, 1);
+        m_pEffect1D8->Unk7F22CF48(0, 1);
         m_pEffect1D8 = TNULL;
     }
     if (m_pEffect1DC) {
-        m_pEffect1DC->Unk7F22CF48Ex(0, 1);
+        m_pEffect1DC->Unk7F22CF48(0, 1);
         m_pEffect1DC = TNULL;
     }
     if (m_aModels1B0[6] != TNULL) {

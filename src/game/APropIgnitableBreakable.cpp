@@ -297,7 +297,7 @@ void APropIgnitableBreakable::Unk7F131388()
         m_pUnk2C8->Unk7F05BEC0(vPos);
         m_pUnk2C8->Unk7F05C010(1);
     }
-    m_pUnk2C0 = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strUnk2B0, vPos, TVector4::VEC_NEGY, 1);
+    m_pUnk2C0 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strUnk2B0, vPos, TVector4::VEC_NEGY, 1);
 }
 
 void APropIgnitableBreakable::Unk7F13159C()
@@ -325,7 +325,7 @@ void APropIgnitableBreakable::Unk7F13159C()
 void APropIgnitableBreakable::Unk7F1317B4()
 {
     if (m_pUnk2C0) {
-        m_pUnk2C0->Unk7F22CF48Ex(0, 1);
+        m_pUnk2C0->Unk7F22CF48(0, 1);
         m_pUnk2C0 = TNULL;
     }
     if (m_pUnk2C8)
@@ -355,16 +355,16 @@ void APropIgnitableBreakable::Unk7F131810(TBOOL a_bUnk)
     if (bIgnite) {
         if (m_iUnk2A8 == 1)
             vPos.w -= m_fUnk2BC;
-        m_pUnk2C4 = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strUnk2B4, vPos, TVector4::VEC_NEGY, 1);
+        m_pUnk2C4 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strUnk2B4, vPos, TVector4::VEC_NEGY, 1);
     } else {
-        m_pUnk2C4 = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strUnk2B8, vPos, TVector4::VEC_NEGY, 1);
+        m_pUnk2C4 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strUnk2B8, vPos, TVector4::VEC_NEGY, 1);
     }
 }
 
 void APropIgnitableBreakable::Unk7F131AFC()
 {
     if (m_pUnk2C4) {
-        m_pUnk2C4->Unk7F22CF48Ex(0, 1);
+        m_pUnk2C4->Unk7F22CF48(0, 1);
         m_pUnk2C4 = TNULL;
     }
 }

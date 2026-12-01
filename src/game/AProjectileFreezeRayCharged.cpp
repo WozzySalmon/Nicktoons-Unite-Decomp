@@ -141,7 +141,7 @@ void AProjectileFreezeRayCharged::Unk07()
     m_oRef40->Unk7F05C010(0);
     m_oRef44->Unk7F05C010(0);
     if (m_pUnkD0) {
-        m_pUnkD0->Unk7F22CF48Ex(0, 1);
+        m_pUnkD0->Unk7F22CF48(0, 1);
         m_pUnkD0 = TNULL;
     }
 }
@@ -151,7 +151,7 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
     if (lbl_8019806C == m_fUnk34) {
         m_oRef40->Unk7F05C010(1);
         m_oRef44->Unk7F05C010(1);
-        m_pUnkD0 = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+        m_pUnkD0 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
             lbl_80197068, m_vUnk10, TVector4::VEC_POSY, TTRUE);
     }
 
@@ -285,7 +285,7 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
     m_oRef44->Unk7F05C010(0);
     m_iUnk68 = 2;
     if (m_pUnkD0) {
-        m_pUnkD0->Unk7F22CF48Ex(0, 1);
+        m_pUnkD0->Unk7F22CF48(0, 1);
         m_pUnkD0 = TNULL;
     }
 }

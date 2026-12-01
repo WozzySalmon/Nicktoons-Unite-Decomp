@@ -42,7 +42,7 @@ public:
     TRef<AModelInstance> m_aModel5C[2]; // 0x5C
     TFLOAT m_afUnk64[2];              // 0x64
     TFLOAT m_afUnk6C[2];              // 0x6C
-    TUnk7F22CF48Obj *m_pUnk74;        // 0x74: the spawn effect
+    AParticleSystemGeneric *m_pUnk74;        // 0x74: the spawn effect
     TUnk7F1E16F0 m_oUnk78;            // 0x78
     TFLOAT m_fUnk88;                  // 0x88: the charge time
     TUINT8 m_aUnk8C[4];               // 0x8C

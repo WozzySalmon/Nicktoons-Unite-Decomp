@@ -32,7 +32,7 @@ public:
 
     TUnk7F149AF8 m_aUnk250[3]; // 0x250..0x3CF: three 0x80-byte helpers
     TMatrix44 m_mUnk3D0;           // 0x3D0 (translation row at 0x400)
-    TUnk7F22CF48Obj *m_pUnk410;   // 0x410
+    AParticleSystemGeneric *m_pUnk410;   // 0x410
     TUINT8 m_aUnk414[0xC];         // 0x414..0x41F
 };
 

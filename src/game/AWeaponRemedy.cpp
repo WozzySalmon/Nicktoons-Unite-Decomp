@@ -322,13 +322,13 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
             }
 
             if (m_pUnk88 == TNULL) {
-                TUnk7F22CF48Obj *pEff = static_cast<TUnk7F22CF48Obj *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971E4, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
+                AParticleSystemGeneric *pEff = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971E4, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
                 if (pEff != TNULL) {
-                    m_pUnk88 = pEff->Unk7F22CE88Ex(lbl_801971E4);
+                    m_pUnk88 = pEff->Unk7F22CE88(lbl_801971E4);
                 }
             }
             if (m_pUnk88 != TNULL) {
-                TUnk7F22CF48Obj *pObj = m_pUnk88->m_pUnkC->m_pUnk0;
+                AParticleSystemGeneric *pObj = m_pUnk88->m_pUnkC->m_pUnk0;
                 pObj->m_vUnk20 = vPos;
                 TVector4 vDir;
                 vDir.x = -oMat.m_f31;
@@ -340,7 +340,7 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 
             m_fUnkCC -= a_fDeltaTime;
             if (!(m_fUnkCC > 0.0f)) {
-                m_pUnk84 = static_cast<TUnk7F22CF48Obj *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971E0, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
+                m_pUnk84 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971E0, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
                 if (m_pUnk84 != TNULL) {
                     TVector4 vP = vPos;
                     vP.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk120;
@@ -374,11 +374,11 @@ void AWeaponRemedy::Unk7F19A038(TINT a_iUnk)
         m_pUnk80 = TNULL;
         m_pUnk8C->Unk7F05C010(0);
         if (m_pUnk88 != TNULL) {
-            m_pUnk88->m_pUnkC->m_pUnk0->Unk7F22CF48Ex(0, 1);
+            m_pUnk88->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
             m_pUnk88 = TNULL;
         }
         if (m_pUnk84 != TNULL) {
-            m_pUnk84->Unk7F22CF48Ex(0, 1);
+            m_pUnk84->Unk7F22CF48(0, 1);
             m_pUnk84 = TNULL;
         }
     }
@@ -389,9 +389,9 @@ void AWeaponRemedy::Unk7F19A128()
     m_pUnkA8->Unk7F020DF4(lbl_80196E58);
     m_pUnkA8->PlayAnimation(lbl_80196E74);
     m_iUnkB8 = 2;
-    m_pUnk80 = static_cast<TUnk7F22CF48Obj *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1));
+    m_pUnk80 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1));
     if (m_pUnk80 != TNULL) {
-        AParticle *pParticle = m_pUnk80->Unk7F22CE88Ex(lbl_80196F40)->Unk7F233D80();
+        AParticle *pParticle = m_pUnk80->Unk7F22CE88(lbl_80196F40)->Unk7F233D80();
         if (pParticle != TNULL) {
             m_oUnk10.Unk7F1E8F50(pParticle);
         }

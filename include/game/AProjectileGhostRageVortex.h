@@ -26,7 +26,7 @@ public:
     void Unk11(TINT a_iState);
 
     TRef<AModelInstance> m_aRefUnk40[2]; // 0x40: the two blower models
-    TUnk7F22CE88Obj *m_pUnk48;        // 0x48: the particle effect
+    AParticleEmitter *m_pUnk48;        // 0x48: the particle effect
     ANTWorldEntity *m_pUnk4C;         // 0x4C: the entity whose position it follows
     TFLOAT m_afUnk50[3];              // 0x50: the stages' durations
     TINT m_iUnk5C;                    // 0x5C: the stage, -1 when stopped

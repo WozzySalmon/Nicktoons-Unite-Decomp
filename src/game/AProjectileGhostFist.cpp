@@ -80,11 +80,11 @@ void AProjectileGhostFist::Unk7F1842F0(void *a_pEntity, TINT a_iUnk1, TINT a_iUn
         m_fUnkDC = m_fUnkA0;
     }
     if (a_iUnk2)
-        m_pUnkD4 = ((TUnk7F22CE88Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
-            lbl_80197054, m_vUnkC0, TVector4::VEC_NEGY, TTRUE))->Unk7F22CE88Ex(lbl_80197050);
+        m_pUnkD4 = (TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+            lbl_80197054, m_vUnkC0, TVector4::VEC_NEGY, TTRUE))->Unk7F22CE88(lbl_80197050);
     else
-        m_pUnkD4 = ((TUnk7F22CE88Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
-            lbl_80197050, m_vUnkC0, TVector4::VEC_NEGY, TTRUE))->Unk7F22CE88Ex(lbl_80197050);
+        m_pUnkD4 = (TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+            lbl_80197050, m_vUnkC0, TVector4::VEC_NEGY, TTRUE))->Unk7F22CE88(lbl_80197050);
 }
 
 void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
@@ -113,7 +113,7 @@ void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
 
     TVector4 oPosB0 = oPos + m_vUnkB0;
     m_pUnkD0->m_vUnk10 = oPosB0;
-    TUnk7F22CF48Holder *pHolder = m_pUnkD4->m_pUnkC;
+    TUnk7F2346A0 *pHolder = m_pUnkD4->m_pUnkC;
     ((AParticle *)pHolder->m_pUnk0)->m_vUnk20 = oPosB0;
 
     TFLOAT fStep = lbl_801984C8 * 0.025f;
@@ -133,7 +133,7 @@ void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
             TQuaternion::RotateVector(oRot, oQuat, m_mtx60.AsBasisVector4(BASISVECTOR_FORWARD));
             oRot.Multiply(1.0f);
             TVector4 oOut = oRot;
-            if (!(pHolder->m_pUnk4->m_uUnkDC & 0x10))
+            if (!(pHolder->m_pUnk4->m_uiUnkDC & 0x10))
                 oOut.Add(oPosB0);
             AParticle *pParticle = m_pUnkD4->Unk7F233D80();
             if (pParticle)

@@ -47,7 +47,7 @@ void AShieldTimmy::Unk7F1ECAC4()
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80197258, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect != TNULL)
-        m_pUnk180 = ((TUnk7F22CE88Obj *)pEffect)->Unk7F22CE88Ex(lbl_80197258);
+        m_pUnk180 = ((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(lbl_80197258);
 }
 
 void AShieldTimmy::Unk7F1EF680()
@@ -67,7 +67,7 @@ void AShieldTimmy::Unk7F1ECBF8()
         AShield::Unk7F1ECBF8();
         Unk7F1EF680();
         if (m_pUnk180 != TNULL) {
-            m_pUnk180->m_pUnkC->m_pUnk0->Unk7F22CF48Ex(0, 1);
+            m_pUnk180->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
             m_pUnk180 = TNULL;
         }
     }
@@ -144,7 +144,7 @@ void AShieldTimmy::Unk7F1ECD24(const TVector4 &a_rPosition, const TVector4 &a_rD
     AShield::Unk7F1ECD24(a_rPosition, a_rDirection);
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80197208, a_rPosition, a_rDirection, 1);
-    TUnk7F22CE88Obj *pObj = ((TUnk7F22CE88Obj *)pEffect)->Unk7F22CE88Ex(lbl_80197208);
+    AParticleEmitter *pObj = ((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(lbl_80197208);
     pObj->Unk7F233DBC(pObj->m_pUnkC->m_pUnk4->m_iUnkA8);
 }
 

@@ -84,7 +84,7 @@ void TUnk7F1FBFBC::Unk7F1FBC74(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2,
         void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
             lbl_80196ED0, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pEffect)
-            m_pUnk284 = static_cast<TUnk7F22CE88Obj *>(pEffect)->Unk7F22CE88Ex(lbl_80196ED0);
+            m_pUnk284 = static_cast<AParticleSystemGeneric *>(pEffect)->Unk7F22CE88(lbl_80196ED0);
     }
 
     if (m_pUnk284) {

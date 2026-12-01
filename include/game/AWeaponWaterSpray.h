@@ -31,7 +31,7 @@ public:
     void Unk7F19D1F0(TMatrix44 &a_rMatrix, TVector4 &a_rVector, TINT a_iValue,
                      const TVector4 &a_rDirection) __asm__("fn_7F19D1F0");
 
-    TUnk7F22CE88Obj *m_pUnk10;          // 0x10
+    AParticleEmitter *m_pUnk10;          // 0x10
     TRef<AModelInstance> m_pModel;   // 0x14: the spray's model
     TINT m_iState;                   // 0x18
     TFLOAT m_fTime;                  // 0x1C

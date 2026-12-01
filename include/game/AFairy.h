@@ -33,7 +33,7 @@ public:
     TINT m_iUnk17C;                    // 0x17C: the "c_spine" bone
     TFLOAT m_fUnk180;                  // 0x180: the fairy's animation time
     TFLOAT m_fUnk184;                  // 0x184: the glow's timer
-    TUnk7F22CE88Obj *m_pUnk188;        // 0x188: the glow effect
+    AParticleEmitter *m_pUnk188;        // 0x188: the glow effect
     TUINT8 m_aUnk18C[0x4];             // 0x18C..0x18F
 };
 

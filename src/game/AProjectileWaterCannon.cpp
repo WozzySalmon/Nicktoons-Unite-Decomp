@@ -105,7 +105,7 @@ void AProjectileWaterCannon::Unk7F189BE0(const TVector4 &a_rPosition)
     }
 
     if (m_pUnk44) {
-        m_pUnk44->Unk7F22CF48Ex(0, 1);
+        m_pUnk44->Unk7F22CF48(0, 1);
         m_pUnk44 = TNULL;
     }
 
@@ -151,7 +151,7 @@ void AProjectileWaterCannon::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_r
 {
     TVector4 vDirection(a_rUnk20);
     vDirection.Normalise();
-    m_pUnk44 = static_cast<TUnk7F22CF48Obj *>(
+    m_pUnk44 = static_cast<AParticleSystemGeneric *>(
         TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197080, m_vUnk10, vDirection, TTRUE));
 
     AModelInstance *pModel;
@@ -177,7 +177,7 @@ void AProjectileWaterCannon::Unk06()
         return;
 
     if (m_pUnk44) {
-        m_pUnk44->Unk7F22CF48Ex(0, 1);
+        m_pUnk44->Unk7F22CF48(0, 1);
         m_pUnk44 = TNULL;
     }
     AModelInstance *pModel = m_pUnk48;

@@ -36,10 +36,10 @@ void AProjectileFlareFalling::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_
     Unk7F16C540();
 
     m_fUnk58 = 4.0f;
-    m_pUnk48 = (TUnk7F22CE90 *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk48 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk48) {
-        TUnk7F22CE88Obj *pObj = ((TUnk7F22CE88Obj *)m_pUnk48)->Unk7F22CE88Ex(lbl_80196F94);
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk48)->Unk7F22CE88(lbl_80196F94);
         m_pUnk44 = (AParticle *)pObj->Unk7F233D80();
         if (m_pUnk44) {
             m_pUnk44->m_vUnk10 = a_rUnk10;

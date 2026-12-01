@@ -9,7 +9,7 @@
 // The world prop that builds and switches the character-specific Calamitous
 // shields (0x1E0 bytes, 16-aligned). Its code is in
 // src/game/Unk7F135708.cpp.
-class TUnk7F22CF48Obj;
+class AParticleSystemGeneric;
 
 class APropShieldGenerator : public AWorldPropAnimated {
     TDECLARE_CLASS();
@@ -42,7 +42,7 @@ public:
     TRef<AModelInstance> m_apUnk188[2]; // 0x188, 0x18C
     TUnk7F1F6E64 m_oUnk190; // 0x190
     TUnk7F1F6E64 m_oUnk1A4; // 0x1A4
-    TUnk7F22CF48Obj *m_apUnk1B8[2]; // 0x1B8, 0x1BC
+    AParticleSystemGeneric *m_apUnk1B8[2]; // 0x1B8, 0x1BC
     TFLOAT m_fUnk1C0; // 0x1C0
     TFLOAT m_fUnk1C4; // 0x1C4
     AShield *m_pUnk1C8; // 0x1C8

@@ -40,7 +40,7 @@ public:
     TINT m_iUnk50;              // 0x50: the target-tracking flag
     TINT m_iUnk54;              // 0x54
     TFLOAT m_fUnk58;            // 0x58
-    TUnk7F22CF48Obj *m_pUnk5C;  // 0x5C
+    AParticleSystemGeneric *m_pUnk5C;  // 0x5C
     TUnk7F1E16F0 m_oUnk60;      // 0x60
     TFLOAT m_fUnk70;            // 0x70
     TUINT8 m_aUnk74[0xC];       // 0x74..0x7F

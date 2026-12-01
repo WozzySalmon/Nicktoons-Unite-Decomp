@@ -28,7 +28,7 @@ public:
 
     TUINT8 m_aUnk74[0x34];      // 0x74..0xA7
     TPString8 m_strUnkA8;       // 0xA8
-    TUnk7F22CE90 *m_pEffectAC;  // 0xAC
+    AParticleSystemGeneric *m_pEffectAC;  // 0xAC
     // 0xB0..0xBF: an embedded object whose own vtable pointer is at 0xB0
     // (the base's vtable pointer is at 0x70). Not declared yet.
     TUINT8 m_aUnkB0[0x10];      // 0xB0..0xBF

@@ -24,7 +24,7 @@ public:
     TUINT8 m_aUnk194[0xC];                // 0x194
     TMatrix44 m_mtx1A0;                   // 0x1A0
     TINT m_iUnk1E0;                       // 0x1E0
-    TUnk7F22CE88Obj *m_pUnk1E4;           // 0x1E4
+    AParticleEmitter *m_pUnk1E4;           // 0x1E4
     TUINT8 m_aUnk1E8[0x8];                // 0x1E8
 };
 

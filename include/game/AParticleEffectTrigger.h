@@ -11,7 +11,7 @@
 // the named "Type" at its position. Slot 34 reads its six properties;
 // slot 11 counts a timer down and restarts the effect, slot 19 and slot 43
 // start or stop it from outside. The effect handle at 0xD0 is the object
-// TUnk7F22CF48Obj's stop function is called on.
+// AParticleSystemGeneric's stop function is called on.
 class AParticleEffectTrigger : public ANTWorldEntity {
     TDECLARE_CLASS();
 
@@ -29,7 +29,7 @@ public:
     virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
-    TUnk7F22CF48Obj *m_pUnkD0;      // 0xD0: the running effect
+    AParticleSystemGeneric *m_pUnkD0;      // 0xD0: the running effect
     TFLOAT m_fUnkD4;                // 0xD4: the countdown
     TFLOAT m_fMinTime;              // 0xD8, "MinTime"
     TFLOAT m_fMaxTime;              // 0xDC, "MaxTime"

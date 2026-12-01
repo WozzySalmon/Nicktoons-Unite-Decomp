@@ -39,9 +39,9 @@ void AProjectileWaterBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
     m_iUnk30 = 1;
     Unk7F16C540();
 
-    m_pUnk44 = (TUnk7F22CE90 *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197070, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+    m_pUnk44 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197070, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk44) {
-        TUnk7F22CE88Obj *pObj = ((TUnk7F22CE88Obj *)m_pUnk44)->Unk7F22CE88Ex(lbl_80197070);
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk44)->Unk7F22CE88(lbl_80197070);
         for (TINT i = 0; i < 2; i++) {
             m_pUnk48[i] = pObj->Unk7F233D80();
             if (!m_pUnk48[i])
@@ -78,7 +78,7 @@ void AProjectileWaterBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
         }
     }
     m_oUnk54.Unk7F1E1740();
-    m_pUnk50 = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197074, a_rUnk10, TVector4::VEC_NEGY, TTRUE);
+    m_pUnk50 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197074, a_rUnk10, TVector4::VEC_NEGY, TTRUE);
 }
 void AProjectileWaterBomb::Unk06()
 {
@@ -97,7 +97,7 @@ void AProjectileWaterBomb::Unk06()
         m_pUnk44 = TNULL;
     }
     if (m_pUnk50) {
-        m_pUnk50->Unk7F22CF48Ex(0, 1);
+        m_pUnk50->Unk7F22CF48(0, 1);
         m_pUnk50 = TNULL;
     }
     TUnk80195D60::ms_pSingleton->Unk7F1E1590(m_vUnk10, TVector4::VEC_NEGY, 0, 2.0f);

@@ -38,7 +38,7 @@ public:
     TINT m_iState;                 // 0x1C: 0 idle, 1 charging, 2 charged
     TINT m_iNozzle;                // 0x20
     TFLOAT m_fAngle;               // 0x24
-    TUnk7F22CF48Obj *m_pEffect;    // 0x28
+    AParticleSystemGeneric *m_pEffect;    // 0x28
     TFLOAT m_afCharge[3];          // 0x2C
     TUINT8 m_aUnk38[8];            // 0x38
     TUnk7F1E8F14 m_aEffects[3];    // 0x40, 0xB0, 0x120 (0x70 bytes each)

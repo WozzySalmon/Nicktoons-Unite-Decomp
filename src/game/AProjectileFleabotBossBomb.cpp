@@ -46,10 +46,10 @@ void AProjectileFleabotBossBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 
     Unk7F16C540();
 
     m_fUnk58 = 0.0f;
-    m_pUnk44 = (TUnk7F22CE90 *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk44 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196FD4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk44) {
-        TUnk7F22CE88Obj *pObj = ((TUnk7F22CE88Obj *)m_pUnk44)->Unk7F22CE88Ex(lbl_80196FD4);
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk44)->Unk7F22CE88(lbl_80196FD4);
         for (TINT i = 0; i <= 1; i++) {
             m_pUnk48[i] = pObj->Unk7F233D80();
             if (m_pUnk48[i] == TNULL)
@@ -102,11 +102,11 @@ void AProjectileFleabotBossBomb::Unk7F17247C(const TVector4 &a_rUnk20)
 {
     m_vUnk20 = a_rUnk20;
     m_iUnk50 = 0;
-    m_pUnk5C = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk5C = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196FDC, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
     m_fUnk58 = 1.0f;
     if (m_pUnk44)
-        m_fUnk58 = ((TUnk7F22CE88Obj *)m_pUnk44)->Unk7F22CE88Ex(lbl_80196FD4)->m_pUnkC->m_pUnk4->m_fUnk68;
+        m_fUnk58 = ((AParticleSystemGeneric *)m_pUnk44)->Unk7F22CE88(lbl_80196FD4)->m_pUnkC->m_pUnk4->m_fUnk68;
 
     for (TINT i = 0; i <= 1; i++) {
         if (m_pUnk48[i])
@@ -131,7 +131,7 @@ void AProjectileFleabotBossBomb::Unk06()
         m_pUnk44 = TNULL;
     }
     if (m_pUnk5C) {
-        m_pUnk5C->Unk7F22CF48Ex(0, 1);
+        m_pUnk5C->Unk7F22CF48(0, 1);
         m_pUnk5C = TNULL;
     }
     AProjectile::Unk06();
@@ -154,7 +154,7 @@ void AProjectileFleabotBossBomb::Unk03(TFLOAT a_fDeltaTime)
         TFLOAT fMax = 1.0f;
         m_fUnk58 = m_fUnk58 + a_fDeltaTime;
         if (m_pUnk44)
-            fMax = ((TUnk7F22CE88Obj *)m_pUnk44)->Unk7F22CE88Ex(lbl_80196FD4)->m_pUnkC->m_pUnk4->m_fUnk68;
+            fMax = ((AParticleSystemGeneric *)m_pUnk44)->Unk7F22CE88(lbl_80196FD4)->m_pUnkC->m_pUnk4->m_fUnk68;
         if (!(fMax >= m_fUnk58))
             m_fUnk58 = fMax;
 

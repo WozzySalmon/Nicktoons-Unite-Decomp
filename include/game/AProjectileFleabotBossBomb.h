@@ -30,12 +30,12 @@ public:
     void Unk7F17247C(const TVector4 &a_rUnk20);
 
     ANTWorldEntityAnimated *m_pUnk40;  // 0x40
-    TUnk7F22CE90 *m_pUnk44;            // 0x44
+    AParticleSystemGeneric *m_pUnk44;            // 0x44
     AParticle *m_pUnk48[2];            // 0x48, 0x4C
     TINT m_iUnk50;                     // 0x50
     TINT m_iUnk54;                     // 0x54
     TFLOAT m_fUnk58;                   // 0x58
-    TUnk7F22CF48Obj *m_pUnk5C;         // 0x5C
+    AParticleSystemGeneric *m_pUnk5C;         // 0x5C
     TUnk7F1E16F0 m_oUnk60;             // 0x60..0x6F
 };
 

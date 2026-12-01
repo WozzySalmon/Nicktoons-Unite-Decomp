@@ -44,7 +44,7 @@ public:
     TUINT8 m_aUnk6C[4];               // 0x6C
     TUnk7F1E6E18 m_oUnk70;            // 0x70: the charge effect's timer
     TUINT8 m_aUnkC8[8];               // 0xC8..0xCF
-    TUnk7F22CF48Obj *m_pUnkD0;        // 0xD0: the charge effect
+    AParticleSystemGeneric *m_pUnkD0;        // 0xD0: the charge effect
     TUINT8 m_aUnkD4[0xC];             // 0xD4..0xDF
 };
 

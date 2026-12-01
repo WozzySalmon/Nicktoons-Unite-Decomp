@@ -32,10 +32,10 @@ void AProjectileRemedy::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20
 
     TVector4 oDirection(a_rUnk20);
     oDirection.Normalise();
-    m_pUnk44 = (TUnk7F22CE90 *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk44 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_801971DC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk44) {
-        TUnk7F22CE88Obj *pObj = ((TUnk7F22CE88Obj *)m_pUnk44)->Unk7F22CE88Ex(lbl_801971DC);
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk44)->Unk7F22CE88(lbl_801971DC);
         m_pUnk4C = pObj->Unk7F233D80();
         if (m_pUnk4C) {
             m_pUnk4C->m_vUnk10 = a_rUnk10;

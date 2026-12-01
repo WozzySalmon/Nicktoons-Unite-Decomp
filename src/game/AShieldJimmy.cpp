@@ -94,8 +94,7 @@ void AShieldJimmy::Unk7F1ECD24(const TVector4 &a_rcPosition, const TVector4 &a_r
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197204, a_rcPosition,
                                                               a_rcDirection, TTRUE);
     if (pEffect) {
-        TUnk7F22CE88Obj *pObj = (TUnk7F22CE88Obj *)pEffect;
-        pObj = pObj->Unk7F22CE88Ex(lbl_80197204);
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(lbl_80197204);
         pObj->Unk7F233DBC(pObj->m_pUnkC->m_pUnk4->m_iUnkA8);
     }
 }

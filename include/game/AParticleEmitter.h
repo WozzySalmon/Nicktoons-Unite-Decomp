@@ -4,29 +4,22 @@
 #include "toshi/Defines.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "toshi/TNodeList.h"
+#include "game/AParticle.h"
 #include "game/AParticleEmitterType.h"
+#include "game/AParticleSystemGeneric.h"
 
 class AParticle;
 
 // The game's three memory blocks (the particle block is the first).
 extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
 
-// The object at 0x0 of the emitter type (the caller of
-// AParticleEmitStrategy::Unk5 at 0x7F234660 reads its vector at 0x20).
-class TUnk7F234660 {
-public:
-    TUINT8 m_aUnk00[0x20];
-    TVector4 m_vUnk20; // 0x20: the emitter's position
-    TVector4 m_vUnk30; // 0x30: the direction the quad emitter turns into Euler angles
-    TUINT8 m_aUnk40[0xF0 - 0x40];
-};
-
 // The object the particle system passes to AParticleEmitStrategy::Unk5 as
 // its first argument. Only the offsets the emit strategies and the mesh
 // emitter read are known.
 class TUnk7F2346A0 {
 public:
-    TUnk7F234660 *m_pUnk0;          // 0x0
+    AParticleSystemGeneric *m_pUnk0; // 0x0: the system the emitter belongs to
     AParticleEmitterType *m_pUnk4;  // 0x4
     TUINT8 m_aUnk08[0x14 - 0x8];
     TINT m_iUnk14;                  // 0x14: nonzero: emit inside a box
@@ -39,7 +32,9 @@ public:
     TFLOAT m_fUnk74;                // 0x74
     TUINT8 m_aUnk78[0x80 - 0x78];
     TFLOAT m_fUnk80;                // 0x80
-    TUINT8 m_aUnk84[0x90 - 0x84];
+    TUINT8 m_aUnk84[0x88 - 0x84];
+    TINT m_iUnk88;                  // 0x88: set to 1 by the projectiles that end their trail
+    TUINT8 m_aUnk8C[0x90 - 0x8C];
     TVector4 m_vUnk90;              // 0x90: the emitter's velocity
 };
 
@@ -70,6 +65,11 @@ public:
     // allocates and initialises a particle).
     TBOOL Unk7F233F84() __asm__("fn_7F233F84");
     AParticle *Unk7F233E44() __asm__("fn_7F233E44");
+    // The emitter's particle functions other units call.
+    AParticle *Unk7F233D80() __asm__("fn_7F233D80");
+    TBOOL Unk7F233E20() __asm__("fn_7F233E20");
+    void Unk7F233DBC(TINT a_iCount) __asm__("fn_7F233DBC");
+    void Unk7F233FCC() __asm__("fn_7F233FCC");
 
     static TClass ms_oClass;
 
@@ -78,7 +78,7 @@ public:
 
     TUINT8 m_aUnk04[0xC - 0x4];
     TUnk7F2346A0 *m_pUnkC; // 0xC
-    TUINT8 m_aUnk10[0x20 - 0x10]; // 0x10: the particle list
+    TNodeList<AParticle> m_oParticleList; // 0x10: the emitter's particles
 };
 
 #endif

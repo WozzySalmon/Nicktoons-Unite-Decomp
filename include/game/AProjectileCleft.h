@@ -31,7 +31,7 @@ public:
     TUINT8 m_aUnk4C[4];                // 0x4C
     TVector4 m_vUnk50;                 // 0x50
     TINT m_iUnk60;                     // 0x60
-    TUnk7F22CE88Obj *m_pUnk64;         // 0x64: the projectile's effect
+    AParticleEmitter *m_pUnk64;         // 0x64: the projectile's effect
     TFLOAT m_fUnk68;                   // 0x68
     TUINT8 m_aUnk6C[4];                // 0x6C
     TMatrix44 m_aMatrices[20];         // 0x70: one per emitted particle

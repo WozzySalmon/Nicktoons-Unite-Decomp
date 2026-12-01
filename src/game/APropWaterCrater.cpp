@@ -45,11 +45,11 @@ void APropWaterCrater::Unk7F082B5C(TFLOAT a_fDeltaTime)
         if (m_pEffect == TNULL) {
             TMatrix44 oMatrix;
             m_oUnkD0.m_pUnk2C->Unk7F05C25C(m_iUnk118, oMatrix);
-            m_pEffect = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+            m_pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                 lbl_8019707C, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
         }
     } else if (m_pEffect != TNULL) {
-        m_pEffect->Unk7F22CF48Ex(0, 1);
+        m_pEffect->Unk7F22CF48(0, 1);
         m_pEffect = TNULL;
     }
 }

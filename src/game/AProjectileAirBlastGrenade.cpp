@@ -156,7 +156,7 @@ void AProjectileAirBlastGrenade::Unk7F178AD0(TFLOAT a_fDeltaTime)
     m_oRef44->Unk7F05BEC0(m_vUnk10);
 
     if (m_pUnkC4) {
-        TUnk7F22CF48Obj *pEffect = (TUnk7F22CF48Obj *)m_pUnkC4;
+        AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)m_pUnkC4;
         pEffect->m_vUnk20 = m_vUnk10;
     }
 
@@ -230,7 +230,7 @@ void AProjectileAirBlastGrenade::Unk7F178AD0(TFLOAT a_fDeltaTime)
                     m_pUnkC0->Unk11(oDirection);
                 }
                 if (m_pUnkC4) {
-                    ((TUnk7F22CF48Obj *)m_pUnkC4)->Unk7F22CF48Ex(0, 1);
+                    ((AParticleSystemGeneric *)m_pUnkC4)->Unk7F22CF48(0, 1);
                     m_pUnkC4 = TNULL;
                 }
             } else {
@@ -309,7 +309,7 @@ void AProjectileAirBlastGrenade::Unk06()
     m_iUnk54 = 0;
     m_pUnkC0 = TNULL;
     if (m_pUnkC4) {
-        ((TUnk7F22CF48Obj *)m_pUnkC4)->Unk7F22CF48Ex(0, 1);
+        ((AParticleSystemGeneric *)m_pUnkC4)->Unk7F22CF48(0, 1);
         m_pUnkC4 = TNULL;
     }
 }

@@ -59,10 +59,10 @@ void AProjectileFlare::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
     m_vUnkA0 = a_rUnk20;
     m_fUnk80 = 0.5f;
 
-    m_pUnk48 = (TUnk7F22CE90 *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk48 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk48) {
-        m_pUnk44 = (AParticle *)((TUnk7F22CE88Obj *)m_pUnk48)->Unk7F22CE88Ex(lbl_80196F94)->Unk7F233D80();
+        m_pUnk44 = (AParticle *)((AParticleSystemGeneric *)m_pUnk48)->Unk7F22CE88(lbl_80196F94)->Unk7F233D80();
         if (m_pUnk44) {
             m_pUnk44->m_vUnk10 = a_rUnk10;
             m_pUnk44->m_fUnk5C = 1.5625f;
@@ -71,9 +71,9 @@ void AProjectileFlare::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 
     TVector4 vDirection(a_rUnk20);
     vDirection.Normalise();
-    m_pUnk4C = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk4C = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196FA4, m_vUnk10, vDirection, TTRUE);
-    m_pUnk50 = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk50 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196FA0, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
     m_oUnk88.Unk7F1E1740();
 }
@@ -221,11 +221,11 @@ void AProjectileFlare::Unk7F180450()
         m_pUnk48 = TNULL;
     }
     if (m_pUnk4C) {
-        m_pUnk4C->Unk7F22CF48Ex(0, 1);
+        m_pUnk4C->Unk7F22CF48(0, 1);
         m_pUnk4C = TNULL;
     }
     if (m_pUnk50) {
-        m_pUnk50->Unk7F22CF48Ex(0, 1);
+        m_pUnk50->Unk7F22CF48(0, 1);
         m_pUnk50 = TNULL;
     }
 }

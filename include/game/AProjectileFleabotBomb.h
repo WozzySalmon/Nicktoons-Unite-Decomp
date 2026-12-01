@@ -30,12 +30,12 @@ public:
     TFLOAT UnkStripped(TFLOAT a_fValue) TSTRIPPED;
 
     ANTWorldEntityAnimated *m_pOwner40; // 0x40
-    TUnk7F22CE90 *m_pUnk44;             // 0x44: the particle effect
+    AParticleSystemGeneric *m_pUnk44;             // 0x44: the particle effect
     AParticle *m_apUnk48[2];            // 0x48, 0x4C: the particles it emits
     void *m_pUnk50;                     // 0x50
     TINT m_iUnk54;                      // 0x54: the model's bone id
     TFLOAT m_fUnk58;                    // 0x58
-    TUnk7F22CF48Obj *m_pUnk5C;          // 0x5C: another particle effect
+    AParticleSystemGeneric *m_pUnk5C;          // 0x5C: another particle effect
     TUnk7F1E16F0 m_oUnk60;              // 0x60..0x6F
 };
 

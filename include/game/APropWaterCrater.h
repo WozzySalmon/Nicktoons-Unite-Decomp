@@ -33,7 +33,7 @@ public:
     APropWater *m_pUnk110;           // 0x110: the water prop this crater belongs to
     TFLOAT m_fUnk114;                // 0x114: the WaterOffset property
     TINT m_iUnk118;                  // 0x118: the nozzle bone
-    TUnk7F22CF48Obj *m_pEffect;      // 0x11C
+    AParticleSystemGeneric *m_pEffect;      // 0x11C
 };
 
 #endif

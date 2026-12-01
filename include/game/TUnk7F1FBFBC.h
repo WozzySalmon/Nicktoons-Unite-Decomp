@@ -7,7 +7,7 @@
 class ACrystalIce;
 class ACrystalFire;
 class ACrystalFireCrack;
-class TUnk7F22CE88Obj;
+class AParticleEmitter;
 
 // The data preceding the crystal manager's vtable (0x288 bytes).
 class TUnk7F1FBFBCData {
@@ -16,7 +16,7 @@ public:
     ACrystalIce *m_apUnk04[0x60];         // 0x04
     ACrystalFire *m_apUnk184[0x20];       // 0x184
     ACrystalFireCrack *m_apUnk204[0x20]; // 0x204
-    TUnk7F22CE88Obj *m_pUnk284;
+    AParticleEmitter *m_pUnk284;
 };
 
 // The crystal pools built by fn_7F1FBA84 (0x28C bytes), named after their

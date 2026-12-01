@@ -14,7 +14,7 @@ inline ANTWorldEntity *AsWorldEntity(TObject &a_rObject)
 {
     return &static_cast<ANTWorldEntity &>(a_rObject);
 }
-class TUnk7F22CE88Obj;
+class AParticleEmitter;
 
 // The question-mark prop (0x230 bytes, aligned to 16): it is the floating
 // "?" over the player when the game is showing a tutorial hint. Its code is
@@ -40,7 +40,7 @@ public:
 
     static TFLOAT UnkStripped() TSTRIPPED;
 
-    static TUnk7F22CE88Obj *ms_pUnk80195BB8;
+    static AParticleEmitter *ms_pUnk80195BB8;
     static TINT ms_iUnkBBC;
 
     TUINT8 m_aUnk170[4];            // 0x170..0x173

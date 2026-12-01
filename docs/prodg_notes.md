@@ -10883,3 +10883,22 @@ review.
 - `fn_7F0DA7B8` uses an entity-search callback whose vtable belongs to the earlier unit `game/Unk7F075134.cpp` (AEntityHash, `fn_7F076068`); that class and `fn_7F0DA7B8` belong in that earlier file, so a person splitting the units should move them there. Since the rebase the unit uses main's `TUnk7F076068` class from `include/game/AEntityHash.h` and main's `FindComponent<AGhostSchedule>()`, not a hand-written list walk.
 
 - Review fixes applied: TUnk7F0DE3C8.h gained `m_aUnk41C[4]` (0x41C..0x41F) so `m_iUnk420` stays at 0x420 (Main's AGhostPirateBehaviour.cpp:50 reads it). TUnk80195B28.h now lays out the inner float table as named floats at 0x00..0x20 and `m_aUnk24[8]` at 0x24..0x2B so `m_fUnk2C`/`m_fUnk30` stay at 0x2C/0x30 (fixing AGhostSchedule `Unk7F0C7600__14AGhostSchedule` back to VERIFIED; AGhostSchedule is 9 VERIFIED, 4 UNVERIFIED, 6 differ). `Unk7F0DA3AC` became a member of AGhostBehaviour (mangled `Unk7F0DA3AC__15AGhostBehaviourR8TVector4`) and the AGhostSchedule.cpp call site was updated to `pBehaviour->Unk7F0DA3AC(vGoal)`. AGhostBehaviour float-offset reads now use the named members. In `Unk7F0DA7B8` the Unk7F063D0C call now matches the asm's arg order (filter `pOwner->m_pUnk20`, callback `Unk7F1B9C5C()`), where `Unk7F1B9C5C` (slot 46) returns `void *` (fn_7F0C3600 returns the global at lbl_80197BE0, base fn_7F1B9C5C returns 0): no cast needed. Unk7F063D0C's 5th param is main's `void *a_pCallback`. All overrides of slots 11 and 48 in AAIBehaviour.h/AEnemyBehaviour.h/APlayerBehaviour.h/AGhostBehaviour.h carry the asm-proven argument lists; no other class in the behaviour hierarchy overrides those slots.
+
+## Placeholder classes merged (2026-11-30)
+
+Older notes above use names that are gone; read them as:
+
+- `TUnk7F074A90` and the six pointers at ANTWorldEntity+0x9C: one embedded
+  object, `ANTWorldEntity::m_oComponents` (`TUnk7F074AC0`). `m_pUnkA0` is
+  `m_oComponents.m_pBehaviour`, `m_pUnkA8` `m_pNavigator`, `m_pUnkAC`
+  `m_pSteer`, `m_pUnkB0` `m_pUnk14`; `m_pMotor` and `m_pMoveProbe` keep
+  their names inside it.
+- `TUnk7F063540Hit` and `TUnk7F063110Hit` (the ray casts' results): the
+  collision object `TUnk7F068444` (include/game/TUnk7F068444.h). Its 0x34
+  is the owner's TObject, its 0x3C the owner's kind.
+- `TUnk7F22CF48Obj`, `TUnk7F22CE90` and `TUnk7F234660` (the effect): the
+  particle system `AParticleSystemGeneric` (include/game/AParticleSystemGeneric.h).
+  `TUnk7F22CE88Obj` (what `fn_7F22CE88` returns): `AParticleEmitter`.
+  `TUnk7F22CF48Holder`: the emitter's data `TUnk7F2346A0`, whose 0x4 is the
+  `AParticleEmitterType`. `Unk7F22CE88Ex`/`Unk7F22CF48Ex` are
+  `Unk7F22CE88`/`Unk7F22CF48`.

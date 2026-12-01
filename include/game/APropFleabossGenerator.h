@@ -32,7 +32,7 @@ public:
     TRef<AModelInstance> m_aUnk118[3];   // 0x118
     TRef<AModelInstance> m_oUnk124;      // 0x124
     TRef<AModelInstance> m_oUnk128;      // 0x128
-    TUnk7F22CF48Obj *m_apUnk12C[3];      // 0x12C
+    AParticleSystemGeneric *m_apUnk12C[3];      // 0x12C
     TINT m_iUnk138;                   // 0x138: the "dummy05" bone
     TUnk7F1F6E64 m_oUnk13C;           // 0x13C
     TUnk7F1F6E64 m_oUnk150;           // 0x150

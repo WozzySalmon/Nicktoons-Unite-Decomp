@@ -101,11 +101,11 @@ void AFxTorch::Unk7F1233C8()
 void AFxTorch::Unk7F123498()
 {
     if (m_pFireEffect) {
-        ((TUnk7F22CF48Obj *)m_pFireEffect)->Unk7F22CF48Ex(0, 1);
+        ((AParticleSystemGeneric *)m_pFireEffect)->Unk7F22CF48(0, 1);
         m_pFireEffect = TNULL;
     }
     if (m_pSmokeEffect) {
-        ((TUnk7F22CF48Obj *)m_pSmokeEffect)->Unk7F22CF48Ex(0, 1);
+        ((AParticleSystemGeneric *)m_pSmokeEffect)->Unk7F22CF48(0, 1);
         m_pSmokeEffect = TNULL;
     }
 }

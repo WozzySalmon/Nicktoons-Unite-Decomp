@@ -21,7 +21,7 @@ TDEFINE_CLASS(ACrystalCentre, ACrystalIce, 0x10000, 16);
 
 // The two words are cleared together: the effect pointer is written first,
 // then the timer (as in the original constructor).
-static inline void ClearEffect(TINT &a_riTimer, TUnk7F22CE88Obj *&a_rpEffect)
+static inline void ClearEffect(TINT &a_riTimer, AParticleEmitter *&a_rpEffect)
 {
     a_riTimer = 0;
     a_rpEffect = TNULL;
@@ -42,10 +42,10 @@ void ACrystalCentre::Unk7F1FB784(const TVector4 &a_rUnk1, const TVector4 &a_rUnk
 {
     ACrystalIce::Unk7F1FB784(a_rUnk1, a_rUnk2);
 
-    TUnk7F22CE88Obj *pEffect = (TUnk7F22CE88Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196FFC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect != 0) {
-        m_pUnk1E4 = pEffect->Unk7F22CE88Ex(lbl_80196FFC);
+        m_pUnk1E4 = pEffect->Unk7F22CE88(lbl_80196FFC);
         AParticle *pObj = m_pUnk1E4->Unk7F233D80();
         if (pObj != 0) {
             TVector4 v = a_rUnk1;
@@ -89,7 +89,7 @@ void ACrystalCentre::Unk7F082B5C(TFLOAT a_fTime)
         m_iUnk188 = 0;
         m_iUnk1E0 = 0;
         if (m_pUnk1E4 != 0) {
-            m_pUnk1E4->m_pUnkC->m_pUnk0->Unk7F22CF48Ex(0, 1);
+            m_pUnk1E4->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
             m_pUnk1E4 = 0;
         }
         return;

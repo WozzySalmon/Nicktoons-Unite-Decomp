@@ -47,11 +47,11 @@ void AProjectileFleabotBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_r
     Unk7F16C540();
 
     m_fUnk58 = 0.0f;
-    m_pUnk44 = (TUnk7F22CE90 *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk44 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196FC4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     TFLOAT fZero = 0.0f;
     if (m_pUnk44) {
-        TUnk7F22CE88Obj *pObj = ((TUnk7F22CE88Obj *)m_pUnk44)->Unk7F22CE88Ex(lbl_80196FC4);
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk44)->Unk7F22CE88(lbl_80196FC4);
         for (TINT i = 0; i < 2; ++i) {
             m_apUnk48[i] = pObj->Unk7F233D80();
             if (m_apUnk48[i]) {
@@ -97,7 +97,7 @@ void AProjectileFleabotBomb::Unk7F181800(const TVector4 &a_rUnk20)
 {
     m_vUnk20 = a_rUnk20;
     m_pUnk50 = TNULL;
-    m_pUnk5C = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk5C = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196FC8, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
 
@@ -118,7 +118,7 @@ void AProjectileFleabotBomb::Unk06()
         m_pUnk44 = TNULL;
     }
     if (m_pUnk5C) {
-        m_pUnk5C->Unk7F22CF48Ex(0, 1);
+        m_pUnk5C->Unk7F22CF48(0, 1);
         m_pUnk5C = TNULL;
     }
     AProjectile::Unk06();

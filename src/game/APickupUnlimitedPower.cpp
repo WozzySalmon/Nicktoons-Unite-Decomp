@@ -137,7 +137,7 @@ void APickupUnlimitedPower::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_aHelpers[i].Unk7F149954(oMatrixCopy, a_fDeltaTime);
         }
         for (TINT i = 0; i < 2; i++) {
-            TUnk7F22CF48Obj *pEffect = m_apEffects[i];
+            AParticleSystemGeneric *pEffect = m_apEffects[i];
             if (pEffect != TNULL) {
                 pEffect->m_vUnk20 = m_vTranslation;
             }
@@ -158,7 +158,7 @@ void APickupUnlimitedPower::Unk7F084118(const TVector4 &a_rcPosition)
         m_aHelpers[i].Unk7F149A38(oMatrixCopy);
     }
     for (TINT i = 0; i < 2; i++) {
-        TUnk7F22CF48Obj *pEffect = m_apEffects[i];
+        AParticleSystemGeneric *pEffect = m_apEffects[i];
         if (pEffect != TNULL) {
             pEffect->m_vUnk20 = m_vTranslation;
         }
@@ -176,13 +176,13 @@ void APickupUnlimitedPower::Unk7F082814(TBOOL a_bOn)
                 if (i != 0)
                     pDirection = &TVector4::VEC_POSY;
                 void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(aNames[i], m_vTranslation, *pDirection, 1);
-                m_apEffects[i] = (TUnk7F22CF48Obj *)pEffect;
+                m_apEffects[i] = (AParticleSystemGeneric *)pEffect;
             }
         } else {
             for (TINT i = 0; i < 2; i++) {
-                TUnk7F22CF48Obj *pEffect = m_apEffects[i];
+                AParticleSystemGeneric *pEffect = m_apEffects[i];
                 if (pEffect != TNULL) {
-                    pEffect->Unk7F22CF48Ex(0, 1);
+                    pEffect->Unk7F22CF48(0, 1);
                     m_apEffects[i] = TNULL;
                 }
             }
@@ -216,7 +216,7 @@ void APickupUnlimitedPower::Unk7F142384()
                 if (i != 0)
                     pDirection = &TVector4::VEC_POSY;
             void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(aNames[i], m_vTranslation, *pDirection, 1);
-            m_apEffects[i] = (TUnk7F22CF48Obj *)pEffect;
+            m_apEffects[i] = (AParticleSystemGeneric *)pEffect;
         }
     }
 }
@@ -228,9 +228,9 @@ void APickupUnlimitedPower::Unk7F1423E4()
         m_aHelpers[i].Unk7F1498F4(0);
     if (m_iUnk158 == 0) {
         for (TINT i = 0; i < 2; i++) {
-            TUnk7F22CF48Obj *pEffect = m_apEffects[i];
+            AParticleSystemGeneric *pEffect = m_apEffects[i];
             if (pEffect != TNULL) {
-                pEffect->Unk7F22CF48Ex(0, 1);
+                pEffect->Unk7F22CF48(0, 1);
                 m_apEffects[i] = TNULL;
             }
         }
@@ -253,14 +253,14 @@ void APickupUnlimitedPower::Unk7F142E48(TINT a_iUnk)
                 if (i != 0)
                     pDirection = &TVector4::VEC_POSY;
                     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(aNames[i], m_vTranslation, *pDirection, 1);
-                    m_apEffects[i] = (TUnk7F22CF48Obj *)pEffect;
+                    m_apEffects[i] = (AParticleSystemGeneric *)pEffect;
                 }
             }
         } else if (m_ucUnkB8 & 0x10) {
             for (TINT i = 0; i < 2; i++) {
-                TUnk7F22CF48Obj *pEffect = m_apEffects[i];
+                AParticleSystemGeneric *pEffect = m_apEffects[i];
                 if (pEffect != TNULL) {
-                    pEffect->Unk7F22CF48Ex(0, 1);
+                    pEffect->Unk7F22CF48(0, 1);
                     m_apEffects[i] = TNULL;
                 }
             }

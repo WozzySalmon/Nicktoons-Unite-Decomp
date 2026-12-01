@@ -39,7 +39,7 @@ public:
     TRef<AModelInstance> m_oUnk14; // 0x14: the "fx_glowwhite" model
     AAnimatableObject *m_pUnk18;     // 0x18: the powerup data
     TINT m_iUnk1C;                   // 0x1C: the "nozzle" joint
-    TUnk7F22CF48Obj *m_pEffect20;    // 0x20: the active particle effect
+    AParticleSystemGeneric *m_pEffect20;    // 0x20: the active particle effect
     TINT m_iUnk24;                   // 0x24: 0 or 1
 };
 

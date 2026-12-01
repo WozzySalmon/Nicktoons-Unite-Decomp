@@ -86,18 +86,18 @@ void AWeaponWaterSpray::Unk7F19CAD4(TBOOL a_bUnk)
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801972EC, TVector4::VEC_ZERO,
                                                          TVector4::VEC_NEGY, 1);
     if (pEffect) {
-        TUnk7F22CE88Obj *pObject = (TUnk7F22CE88Obj *)pEffect;
-        m_pUnk10 = pObject->Unk7F22CE88Ex(lbl_801972EC);
+        AParticleSystemGeneric *pObject = (AParticleSystemGeneric *)pEffect;
+        m_pUnk10 = pObject->Unk7F22CE88(lbl_801972EC);
     }
 }
 
 void AWeaponWaterSpray::Unk7F19CB40()
 {
     if (m_iState) {
-        TUnk7F22CE88Obj *pEffect = m_pUnk10;
+        AParticleEmitter *pEffect = m_pUnk10;
         m_iState = 0;
         if (pEffect) {
-            pEffect->m_pUnkC->m_pUnk0->Unk7F22CF48Ex(0, 1);
+            pEffect->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
             m_pUnk10 = TNULL;
         }
     }

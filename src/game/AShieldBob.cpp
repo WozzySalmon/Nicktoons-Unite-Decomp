@@ -177,7 +177,7 @@ void AShieldBob::Unk7F1ECAC4()
     refModel->Unk7F05C5A0(0.2f);
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EA4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect != TNULL)
-        m_pUnk18C = ((TUnk7F22CE88Obj *)pEffect)->Unk7F22CE88Ex(lbl_80196EA4);
+        m_pUnk18C = ((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(lbl_80196EA4);
 }
 
 
@@ -188,7 +188,7 @@ void AShieldBob::Unk7F1ECBF8()
         for (TINT i = 0; i < 2; i++)
             m_aModel[i]->Unk7F05C010(0);
         if (m_pUnk18C != TNULL) {
-            m_pUnk18C->m_pUnkC->m_pUnk0->Unk7F22CF48Ex(0, 1);
+            m_pUnk18C->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
             m_pUnk18C = TNULL;
         }
     }
@@ -263,6 +263,6 @@ void AShieldBob::Unk7F1ECD24(const TVector4 &a_rcPosition, const TVector4 &a_rcD
     AShield::Unk7F1ECD24(a_rcPosition, a_rcDirection);
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971FC, a_rcPosition, a_rcDirection, 1);
     if (pEffect != TNULL)
-        Unk7F233DBC(((TUnk7F22CE88Obj *)pEffect)->Unk7F22CE88Ex(lbl_801971FC)->m_pUnkC->m_pUnk4->m_iUnkA8);
+        Unk7F233DBC(((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(lbl_801971FC)->m_pUnkC->m_pUnk4->m_iUnkA8);
 }
 

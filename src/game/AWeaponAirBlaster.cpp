@@ -100,10 +100,10 @@ void AWeaponAirBlaster::Unk7F18C154()
     m_fAngle = 6.2831855f * ARandom::ms_pSingleton->m_oRandom.GetFloat();
     m_pUnk10->Unk7F05C010(1);
     m_pUnk14->Unk7F05C010(1);
-    m_pEffect = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196E20, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (m_pEffect) {
-        TUnk7F22CE88Obj *pObjects = TUnk7F21D4E8::ms_pSingleton->Unk7F22CE88Ex(lbl_80196E20);
+        AParticleEmitter *pObjects = m_pEffect->Unk7F22CE88(lbl_80196E20);
         for (TINT i = 0; i < 3; i++) {
             AParticle *pParticle = pObjects->Unk7F233D80();
             if (pParticle) {

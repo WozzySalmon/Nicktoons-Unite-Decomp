@@ -38,12 +38,12 @@ public:
     TSTRIPPED TFLOAT StrippedNegOne();
 
     APlayerEntity *m_pUnk40;       // 0x40: the entity that fired the projectile
-    TUnk7F22CF48Obj *m_pUnk44;     // 0x44: the particle effect
+    AParticleSystemGeneric *m_pUnk44;     // 0x44: the particle effect
     AParticle *m_apUnk48[2];       // 0x48, 0x4C: its two particles
     TINT m_iUnk50;                 // 0x50: a second effect is active
     TINT m_iUnk54;                 // 0x54: the model joint
     TFLOAT m_fUnk58;               // 0x58: the effect's phase
-    TUnk7F22CF48Obj *m_pUnk5C;     // 0x5C: the impact effect
+    AParticleSystemGeneric *m_pUnk5C;     // 0x5C: the impact effect
     TUnk7F1E16F0 m_oUnk60;         // 0x60
     TINT m_iUnk70;                 // 0x70: the looping sound
     TINT m_iUnk74;                 // 0x74: whether it is playing

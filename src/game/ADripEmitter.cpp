@@ -77,7 +77,7 @@ void ADripEmitter::Unk7F082B5C(TFLOAT a_fDeltaTime)
         if (!(fRemaining > 0.0f))
             Unk7F1229B4();
     } else if (m_pEffect) {
-        ((TUnk7F22CE88Obj *)m_pEffect)->m_pUnkC->m_pUnk0->Unk7F22CF48Ex(0, 1);
+        ((AParticleEmitter *)m_pEffect)->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
         m_pEffect = TNULL;
     }
 }
@@ -106,12 +106,12 @@ void ADripEmitter::Unk7F1229B4()
         void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strType,
             TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
         if (pEffect)
-            m_pEffect = ((TUnk7F22CE88Obj *)pEffect)->Unk7F22CE88Ex(m_strType);
+            m_pEffect = ((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(m_strType);
         if (!m_pEffect)
             return;
     }
 
-    pObject = (TUnk7F16D7CC *)((TUnk7F22CE88Obj *)m_pEffect)->Unk7F233D80();
+    pObject = (TUnk7F16D7CC *)((AParticleEmitter *)m_pEffect)->Unk7F233D80();
     if (pObject) {
         TFLOAT fMinSize = m_fMinSize;
         TFLOAT fMaxSize = m_fMaxSize;

@@ -146,10 +146,10 @@ void AProjectileCleft::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
     m_vUnk50 = a_rUnk10;
     m_fUnk48 = 0.0f;
 
-    TUnk7F22CE90 *pEffect = (TUnk7F22CE90 *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196ED4, a_rUnk10, TVector4::VEC_NEGY, TTRUE);
     if (pEffect != TNULL) {
-        m_pUnk64 = ((TUnk7F22CE88Obj *)pEffect)->Unk7F22CE88Ex(lbl_80196ED4);
+        m_pUnk64 = ((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(lbl_80196ED4);
         m_fUnk68 = 0.0f;
         m_iUnk570 = 0;
         for (TINT i = 0; i <= 0x13; i++)

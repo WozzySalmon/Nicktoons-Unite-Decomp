@@ -116,7 +116,7 @@ void AProjectileFreezeRay::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
 
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FF8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (pEffect != TNULL) {
-        m_pUnk68 = ((TUnk7F22CE88Obj *)pEffect)->Unk7F22CE88Ex(lbl_80196FF8);
+        m_pUnk68 = ((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(lbl_80196FF8);
     }
     m_iUnk6C = 0;
     m_iUnk470 = 0;
@@ -140,9 +140,9 @@ void AProjectileFreezeRay::Unk06()
 
     AProjectile::Unk06();
     m_pUnk40 = TNULL;
-    TUnk7F22CE88Obj *pEffect = m_pUnk68;
+    AParticleEmitter *pEffect = m_pUnk68;
     if (pEffect != TNULL) {
-        pEffect->m_pUnkC->m_pUnk0->Unk7F22CF48Ex(0, 1);
+        pEffect->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
         m_pUnk68 = TNULL;
     }
 }

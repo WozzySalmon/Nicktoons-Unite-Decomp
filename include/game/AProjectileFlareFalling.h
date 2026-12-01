@@ -34,7 +34,7 @@ public:
 
     TINT m_iUnk40;              // 0x40: 0 until Unk05, cleared by Unk06
     AParticle *m_pUnk44;        // 0x44: the particle whose colour/size is set
-    TUnk7F22CE90 *m_pUnk48;     // 0x48: the effect the particle comes from
+    AParticleSystemGeneric *m_pUnk48;     // 0x48: the effect the particle comes from
     TUnk7F1F6318 m_oUnk4C;      // 0x4C
     TFLOAT m_fUnk58;            // 0x58: 4 at Unk05, counts down in Unk03
     TUnk7F1E16F0 m_oUnk5C;      // 0x5C

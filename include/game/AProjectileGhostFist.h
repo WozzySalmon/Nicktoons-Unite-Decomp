@@ -48,7 +48,7 @@ public:
     TVector4 m_vUnkB0;            // 0xB0
     TVector4 m_vUnkC0;            // 0xC0
     TUnk800A6170Effect *m_pUnkD0; // 0xD0: the ribbon effect
-    TUnk7F22CE88Obj *m_pUnkD4;    // 0xD4: the particle effect
+    AParticleEmitter *m_pUnkD4;    // 0xD4: the particle effect
     TINT m_iUnkD8;                // 0xD8
     TFLOAT m_fUnkDC;              // 0xDC
     TFLOAT m_fUnkE0;              // 0xE0

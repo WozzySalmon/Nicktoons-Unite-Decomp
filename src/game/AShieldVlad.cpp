@@ -55,8 +55,9 @@ void TUnk7F1F1AF4::Unk7F1ED9E0(const TVector4 &a_rPosition, TVector4 *a_pUnk, vo
     TVector4 vScaled;
     vScaled.Multiply(*pDir, lbl_80198388);
     TVector4 vPos = a_rPosition + vScaled;
-    if (TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019724C, vPos, vDir, 1) != TNULL) {
-        m_pUnk40 = TUnk7F21D4E8::ms_pSingleton->Unk7F22CE88Ex(lbl_8019724C);
+    AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019724C, vPos, vDir, 1);
+    if (pEffect != TNULL) {
+        m_pUnk40 = pEffect->Unk7F22CE88(lbl_8019724C);
         m_pUnk40->Unk7F233DBC(0xF);
         TNodeList<AParticle> *pList = &m_pUnk40->m_oParticleList;
         TNodeList<AParticle>::Iterator it = pList->Begin();
@@ -74,9 +75,9 @@ void TUnk7F1F1AF4::Unk7F1ED9E0(const TVector4 &a_rPosition, TVector4 *a_pUnk, vo
 void TUnk7F1F1AF4::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
 {
     TUnk7F1ED53C::Unk7F1EDCD8(a_fDeltaTime);
-    TUnk7F22CE88Obj *pEffectList = m_pUnk40;
+    AParticleEmitter *pEffectList = m_pUnk40;
     if (pEffectList != TNULL) {
-        TUnk7F22CF48Obj *pEffect = pEffectList->m_pUnkC->m_pUnk0;
+        AParticleSystemGeneric *pEffect = pEffectList->m_pUnkC->m_pUnk0;
         if (m_iUnk48 == 0 && pEffect->m_pUnk110->Unk7F233E20() == 0) {
             TNodeList<AParticle> *pList = &pEffectList->m_oParticleList;
             TNodeList<AParticle>::Iterator it = pList->Begin();

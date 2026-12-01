@@ -113,7 +113,7 @@ void AProjectilePlanktonPulseGrenade::Unk7F176360(const TVector4 &a_rUnk20)
         pVec->z = 1.0f;
         pVec->w = 1.0f;
     }
-    m_pUnk5C = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk5C = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_8019717C, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
 
@@ -136,7 +136,7 @@ void AProjectilePlanktonPulseGrenade::Unk06()
         m_pUnk44 = TNULL;
     }
     if (m_pUnk5C) {
-        m_pUnk5C->Unk7F22CF48Ex(0, 1);
+        m_pUnk5C->Unk7F22CF48(0, 1);
         m_pUnk5C = TNULL;
     }
     AProjectile::Unk06();

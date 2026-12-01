@@ -36,9 +36,9 @@ public:
 
     TUnk7F0649ListData *m_pUnk40;    // 0x40
     AParticle *m_pUnk44;             // 0x44: the flame's particle
-    TUnk7F22CE90 *m_pUnk48;          // 0x48: the flame effect
-    TUnk7F22CF48Obj *m_pUnk4C;        // 0x4C: a flame particle
-    TUnk7F22CF48Obj *m_pUnk50;        // 0x50
+    AParticleSystemGeneric *m_pUnk48;          // 0x48: the flame effect
+    AParticleSystemGeneric *m_pUnk4C;        // 0x4C: a flame particle
+    AParticleSystemGeneric *m_pUnk50;        // 0x50
     TFLOAT m_fUnk54;                  // 0x54
     TUINT8 m_aUnk58[8];               // 0x58..0x5F
     TVector4 m_vUnk60;                // 0x60

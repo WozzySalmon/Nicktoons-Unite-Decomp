@@ -62,12 +62,12 @@ void AProjectilePocketPoofer::Unk7F186EC4(TUnk7F16D5C4 *a_pOwner, TINT a_iType)
 
     TVector4 oDirection(m_vUnk20);
     oDirection.Normalise();
-    m_pUnk4C = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk4C = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80197254, m_vUnk10, oDirection, TTRUE);
-    m_pUnk48 = (TUnk7F22CE90 *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk48 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_801971B0, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk48) {
-        TUnk7F22CE88Obj *pObj = ((TUnk7F22CE88Obj *)m_pUnk48)->Unk7F22CE88Ex(lbl_801971B0);
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk48)->Unk7F22CE88(lbl_801971B0);
         TINT iType = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0xC), 0xC);
         AParticle *pParticle = (AParticle *)pObj->Unk7F233D80();
         if ((m_pUnk50 = pParticle) != TNULL) {
@@ -96,7 +96,7 @@ void AProjectilePocketPoofer::Unk06()
     TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_801971AC, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk4C) {
-        m_pUnk4C->Unk7F22CF48Ex(0, 1);
+        m_pUnk4C->Unk7F22CF48(0, 1);
         m_pUnk4C = TNULL;
     }
     if (m_pUnk50) {

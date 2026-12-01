@@ -30,7 +30,7 @@ public:
     void Unk7F18A24C(TFLOAT a_fDeltaTime);
 
     TINT m_iUnk40;          // 0x40: stored as an integer zero
-    TUnk7F22CF48Obj *m_pUnk44; // 0x44: the particle effect
+    AParticleSystemGeneric *m_pUnk44; // 0x44: the particle effect
     TRef<AModelInstance> m_pUnk48; // 0x48: the counted model instance
     TFLOAT m_fUnk4C;        // 0x4C: -1 at construction
     TFLOAT m_fUnk50;        // 0x50: lifetime, -1 at construction

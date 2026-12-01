@@ -61,7 +61,7 @@ void APickupDamageBoost::Unk7F142384()
     for (TINT i = 0; i < 3; i++)
         m_aUnk250[i].Unk7F14A1F0(1);
     if (m_ucUnkB8 & 0x10) {
-        m_pUnk410 = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+        m_pUnk410 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
             lbl_80197164, m_vTranslation, TVector4::VEC_NEGY, 1);
     }
 }
@@ -73,7 +73,7 @@ void APickupDamageBoost::Unk7F1423E4()
     for (i = 0; i < 3; i++)
         m_aUnk250[i].Unk7F14A1F0(0);
     if (m_pUnk410) {
-        m_pUnk410->Unk7F22CF48Ex(0, 1);
+        m_pUnk410->Unk7F22CF48(0, 1);
         m_pUnk410 = TNULL;
     }
 }
@@ -103,10 +103,10 @@ void APickupDamageBoost::Unk7F082814(TBOOL a_bOn)
     if (Unk7F084614()) {
         APickupSphere::Unk7F082814(a_bOn);
         if (a_bOn) {
-            m_pUnk410 = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+            m_pUnk410 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                 lbl_80197164, m_vTranslation, TVector4::VEC_NEGY, 1);
         } else if (m_pUnk410) {
-            m_pUnk410->Unk7F22CF48Ex(0, 1);
+            m_pUnk410->Unk7F22CF48(0, 1);
             m_pUnk410 = TNULL;
         }
     }
@@ -124,7 +124,7 @@ void APickupDamageBoost::Unk7F142E48(TINT a_iUnk)
                 for (TINT i = 0; i < 3; i++)
                     m_aUnk250[i].Unk7F14A1F0(0);
                 if (m_pUnk410) {
-                    m_pUnk410->Unk7F22CF48Ex(0, 1);
+                    m_pUnk410->Unk7F22CF48(0, 1);
                     m_pUnk410 = TNULL;
                 }
             }
@@ -132,7 +132,7 @@ void APickupDamageBoost::Unk7F142E48(TINT a_iUnk)
             for (TINT i = 0; i < 3; i++)
                 m_aUnk250[i].Unk7F14A1F0(1);
             if (!m_pUnk410) {
-                m_pUnk410 = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                m_pUnk410 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                     lbl_80197164, m_vTranslation, TVector4::VEC_NEGY, 1);
             }
         }

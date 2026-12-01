@@ -103,12 +103,12 @@ void AWeaponFreezeRay::Unk7F18B490(TBOOL a_bUnk)
         TMatrix44 oMatrix;
         TRef<AModelInstance> oRef = m_pUnk18->GetModelRef();
         ((AModelInstance *)oRef.Get())->Unk7F05C25C(m_iUnk1C, oMatrix);
-        m_pEffect20 = (TUnk7F22CF48Obj *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+        m_pEffect20 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
             lbl_80197068, *(const TVector4 *)&oMatrix.m_f41, TVector4::VEC_POSY, 1);
         return;
     }
     if (m_pEffect20) {
-        m_pEffect20->Unk7F22CF48Ex(0, 1);
+        m_pEffect20->Unk7F22CF48(0, 1);
         m_pEffect20 = TNULL;
     }
 }
