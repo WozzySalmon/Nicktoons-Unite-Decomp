@@ -49,6 +49,15 @@ public:
             m_uiFlags &= ~a_uiFlag;
     }
 
+    // A hook every visibility test asks first (TNULL: none), then flag 1.
+    TBOOL IsVisible()
+    {
+        if (ms_pfnIsVisible && !ms_pfnIsVisible(this))
+            return TFALSE;
+        return m_uiFlags & 1;
+    }
+    static TBOOL (*ms_pfnIsVisible)(TUnkGUIElement *a_pElement) __asm__("lbl_801960F0");
+
     TUINT8 m_aUnk00[0x8];
     TUnkGUIElement *m_pParent; // 0x8
     TFLOAT m_fUnk0C;   // 0x0C

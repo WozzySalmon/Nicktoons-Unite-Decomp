@@ -65,22 +65,56 @@ public:
     TUnk7F00B874 *m_pSelf;  // 0x1C: the entries' callbacks get its address
 };
 
+class TUnk7F202744;
+class TUnk801956C0;
+
+// Steps through the credits' line styles (game/Unk7F00A4E0.cpp's table).
+class TUnk7F00A4E0 {
+public:
+    enum { NUM_LINES = 251 };
+
+    TUnk7F00A4E0();
+    // The next line's style (0 to 2).
+    const TINT *Next();
+    TBOOL IsDone();
+
+    TINT m_iIndex; // 0x0
+
+    static const TINT ms_aiStyles[NUM_LINES];
+};
+
+// The credits (0x90 bytes, game/Unk7F00A4E0.cpp): 20 lines reused as they
+// scroll up, text 0x425 onwards. When they end (or on command 1 or 7) it
+// goes back to the first screen if a_bToFirst, else to TUnk7F00ACE8.
+class TUnk7F00A524 : public TUnk7F00B270 {
+public:
+    struct Style {
+        TUnk801956C0 *m_pFont;
+        TFLOAT m_fSpacing;
+    };
+
+    TUnk7F00A524(AFrontEndMainMenuState *a_pState, TBOOL a_bToFirst);
+    virtual ~TUnk7F00A524();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk08();
+    virtual void Unk07();
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+    // Leaves the credits.
+    void Unk7F00A7E0();
+    virtual void Unk06(TFLOAT a_fDeltaTime);
+
+    TUnk7F202744 *m_apLines[20]; // 0x18
+    TINT m_iLine;                // 0x68: the newest line
+    TUnk7F00A4E0 m_oStyles;      // 0x6C
+    Style m_aStyles[3];          // 0x70
+    TINT m_iText;                // 0x88: the newest line's text
+    TBOOL m_bToFirst;            // 0x8C
+};
+
 // The other screens, until their files are written: the constructor and
 // the overrides, named after the original functions (from their vtables),
 // so the classes can be created.
-class TUnk7F00A524 : public TUnk7F00B270 {
-public:
-    TUnk7F00A524(AFrontEndMainMenuState *a_pState, TINT a_iUnk) __asm__("fn_7F00A524");
-    virtual void Unk01() __asm__("fn_7F00A614");
-    virtual void Unk02() __asm__("fn_7F00A738");
-    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F00A7A8");
-    virtual void Unk06(TFLOAT a_fDeltaTime) __asm__("fn_7F00A870");
-    virtual void Unk07() __asm__("fn_7F00A7A4");
-    virtual void Unk08() __asm__("fn_7F00A7A0");
-
-    TUINT8 m_aUnk18[0x90 - 0x18];
-};
-
 class TUnk7F00ACE8 : public TUnk7F00B270 {
 public:
     TUnk7F00ACE8(AFrontEndMainMenuState *a_pState) __asm__("fn_7F00ACE8");

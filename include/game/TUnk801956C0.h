@@ -13,6 +13,9 @@ public:
     TFLOAT GetWidth(const TWCHAR *a_wszText, TFLOAT a_fScale) __asm__("fn_7F2AD250");
 
     static TUnk801956C0 *ms_pSingleton __asm__("lbl_801956C0");
+    // The game's two other fonts (the credits use all three).
+    static TUnk801956C0 *ms_pUnk801956C4 __asm__("lbl_801956C4");
+    static TUnk801956C0 *ms_pUnk801956CC __asm__("lbl_801956CC");
 };
 
 #endif
