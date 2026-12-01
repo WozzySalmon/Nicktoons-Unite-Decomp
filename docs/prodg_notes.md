@@ -12071,3 +12071,22 @@ Findings worth keeping:
     PProperties destructor first, then the reader's).
   - `Load` sets the lexer's lowercase flag with an indexed load and store
     (`lwzx`/`stwx` at 0xE8 with an index of 0), not a plain one.
+- `game/AMiniFleabot.cpp` (was `game/Unk7F0FAB60.cpp`) has real source for
+  `AMiniFleabot`, the small flying fleabot enemy, but stays NonMatching: 15
+  of its 31 functions verify. Its vtables are `_vt.12AMiniFleabot`,
+  `_vt.12AMiniFleabot.12TUnk7F13ED24` and `_vt.12AMiniFleabot.7TObject`.
+  - The class is 0x510 bytes: the members end with the shockwave effect
+    (`TUnk7F1E6E18`, 0x4B0..0x507) and 8 bytes of padding.
+  - The constructor (body), the destructor and 10 more functions are
+    empty bodies with the original's size; a swarm draft of them is kept
+    outside the repo. The destructor's draft wrote the shockwave effect's
+    destructor out by hand (its vtable store and name release);
+    `TUnk7F1E6E18` needs a real destructor first.
+  - `Unk7F0FBA10` releases the projectile at 0x478 through virtual slot 7
+    of a vtable at +8 of that object, as on an `AProjectile`. Main types
+    the projectile as `TUnk7F16D7CC`, whose fields at 0x20/0x40/0x50 don't
+    fit `AProjectile`'s; the two names probably describe one class.
+  - Slot 126 (`Unk7F07BE88`) copies a function-local static vector that is
+    zeroed with `memset` before its four floats are stored; a `static
+    TVector4` with a constructor gives the same stores without the
+    `memset`, so it is a near miss.

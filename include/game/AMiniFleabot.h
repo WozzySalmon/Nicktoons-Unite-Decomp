@@ -2,24 +2,77 @@
 #define GAME_AMINIFLEABOT_H
 
 #include "game/AEnemy.h"
+#include "game/TUnk7F1ACC00.h"
+#include "game/TUnk7F1E6E18.h"
+#include "game/TUnk7F1F6E64.h"
+#include "toshi/TRef.h"
+#include "toshi/TVector4.h"
 
-// Placeholder for the mini fleabot enemy (0x510 bytes, TClass parent AEnemy;
-// its unit, game/Unk7F0FAB60.cpp, is still the original's code). Only what
-// AMiniFleabotSchedule uses is declared; its functions keep their addresses'
-// names.
+class AMiniFleabotBehaviour;
+class AModelInstance;
+class TPString8;
+class TUnk7F16D7CC;
+
+// The mini fleabot enemy (0x510 bytes, align 16; TClass parent AEnemy), in
+// src/game/AMiniFleabot.cpp. Its main vtable is lbl_8006CED8, its
+// TUnk7F13ED24 base's lbl_8006CEB8 and its TObject base's lbl_8006D480.
+// The ANTEntityComponent owner pointer is the AEnemy part at +0x10. The
+// four floats at 0x470..0x48C are its attack timers, the two model refs at
+// 0x47C/0x480 are the shockwave and volume light, and the projectile it is
+// currently firing is at 0x478.
 class AMiniFleabot : public AEnemy {
+    TDECLARE_CLASS();
+
 public:
-    static TClass ms_oClass;
-
-    // Declared only, as in AGoddardISD.h (the schedule never constructs one).
     AMiniFleabot();
+    virtual ~AMiniFleabot(); // slot 1
 
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void Unk7F084690(); // slot 46
+    virtual TINT Unk7F08470C(); // slot 56
+    virtual void Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut); // slot 126
+    virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133
+    virtual AMiniFleabotBehaviour *Unk7F079730(); // slot 134
+    virtual void Unk7F0797A4(); // slot 136
+    virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 138
+    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
+    virtual TINT Unk145(); // slot 145
+    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
+    virtual TBOOL Unk7F080464(); // slot 104
+    virtual TBOOL Unk7F08046C(); // slot 105
+    virtual void Unk7F0FB6CC(); // slot 179 (new)
+
+    // Non-virtual helpers, all before the static initialiser.
     // Clears the word at 0x478 when it is set (AMiniFleabotSchedule's slot 14,
     // for id 0x63).
-    void Unk7F0FBA10() __asm__("fn_7F0FBA10");
+    void Unk7F0FBA10();
+    void Unk7F0FC574();
+    void Unk7F0FD15C();
+    void Unk7F0FD650(TFLOAT a_fDeltaTime);
+    void Unk7F0FDB98();
 
     TINT m_iUnk400; // 0x400
     TINT m_iUnk404; // 0x404: set to 1 by AMiniFleabotBehaviour's slot 57
+    TINT m_iUnk408; // 0x408
+    TINT m_iUnk40C; // 0x40C: the line-of-sight flag
+    TINT m_iUnk410; // 0x410: the "c_r_foot" locator
+    TINT m_iUnk414; // 0x414: the "ch_locator_gun" locator
+    TUINT8 m_aUnk418[0x8]; // 0x418..0x41F
+    TUnk7F1ACC00 m_oUnk420; // 0x420..0x45F: the flight planner
+    TVector4 m_vUnk460;     // 0x460..0x46F: where the jump started
+    TFLOAT m_fUnk470;       // 0x470: the attack timer
+    TFLOAT m_fUnk474;       // 0x474: how long the attack has been running
+    TUnk7F16D7CC *m_pUnk478; // 0x478: the projectile being fired
+    TRef<AModelInstance> m_oModelRefs[2]; // 0x47C: [0] shockwave, [1] volume light
+    TFLOAT m_fUnk484; // 0x484: the model's first scale
+    TFLOAT m_fUnk488; // 0x488: the model's second scale
+    TFLOAT m_fUnk48C; // 0x48C: the model's third scale
+    TUnk7F1F6E64 m_oUnk490; // 0x490..0x4A3: two animated values
+    TUINT8 m_aUnk4A4[0xC];  // 0x4A4..0x4AF
+    TUnk7F1E6E18 m_oUnk4B0; // 0x4B0..0x507: the shockwave effect
+    TUINT8 m_aUnk508[0x8];  // 0x508..0x50F
 };
 
 #endif

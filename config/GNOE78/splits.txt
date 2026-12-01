@@ -1188,10 +1188,12 @@ game/AJackFentonBehaviour.cpp:
 	.rodata     start:0x8006CA30 end:0x8006CCC0
 	.bss        start:0x80129440 end:0x80129470
 
-game/Unk7F0FAB60.cpp:
+game/AMiniFleabot.cpp:
 	.vmtext     start:0x7F0FAB60 end:0x7F0FDE58
 	.ctors      start:0x7F314BDC end:0x7F314BE0
 	.dtors      start:0x7F3154C0 end:0x7F3154C4
+	.rodata     start:0x8006CCC0 end:0x8006D4B8
+	.bss        start:0x80129480 end:0x801294B0
 
 game/AMiniFleabotBehaviour.cpp:
 	.vmtext     start:0x7F0FDE58 end:0x7F0FE490
