@@ -5,11 +5,6 @@
 // right size, not the real one. The rest of the unit is still the
 // original's code.
 #include <new>
-#include "toshi/TObject.h"
-
-class AGameLoader {
-    TDECLARE_CLASS();
-
-};
+#include "game/AGameLoader.h"
 
 TDEFINE_CLASS_NORUNTIME(AGameLoader, TObject, 0x10000, 1);

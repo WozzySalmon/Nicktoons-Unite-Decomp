@@ -20,7 +20,7 @@ public:
     TUnk8019565C20 *m_pUnk20; // 0x20: the player colour/position data
     TUnk8019565C00 *m_pUnk24; // 0x24
     TUnk8019565C00 *m_pUnk28; // 0x28
-    void *m_pUnk2C; // 0x2C
+    class TUnk8019565C2C *m_pUnk2C; // 0x2C: the front-end menu colours
     class TUnk8019565C30 *m_pUnk30; // 0x30: another block of huddata data
     TUINT8 m_aUnk34[0x8];
     class TUnk8019565C3C *m_pUnk3C; // 0x3C: colour arrays read by the save-slot state
@@ -43,6 +43,15 @@ public:
     static TUnk8019565C *ms_pSingleton __asm__("lbl_8019565C");
 };
 
+
+// The huddata block at TUnk8019565C+0x2C: the front-end menus' colours
+// (TUnk7F00B270::Unk01), red, green and blue from 0 to 1.
+class TUnk8019565C2C {
+public:
+    TUINT8 m_aUnk00[0x2C];
+    TFLOAT m_afUnk2C[3]; // 0x2C: the menu's title
+    TFLOAT m_afUnk38[3]; // 0x38: the menu's highlight bar
+};
 
 // The huddata block at TUnk8019565C+0, read by the boss HUD elements. Only
 // the members this unit reads are declared.

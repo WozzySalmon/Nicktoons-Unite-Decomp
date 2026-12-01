@@ -14,6 +14,11 @@ public:
     void Unk7F03A324(TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F03A324");
     TINT Unk7F03A3F4() __asm__("fn_7F03A3F4");
     void Unk7F03A078(TINT a_iUnk) __asm__("fn_7F03A078");
+    // TTRUE when the track a_iTrack is the one playing (the front-end
+    // screens test 0x2A, their music, before starting it).
+    TBOOL Unk7F03A6AC(TINT a_iTrack) __asm__("fn_7F03A6AC");
+    // Stops the music.
+    void Unk7F03A780() __asm__("fn_7F03A780");
 
     static TUnk80195710 *ms_pSingleton __asm__("lbl_80195710");
 

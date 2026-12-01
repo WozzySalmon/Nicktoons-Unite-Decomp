@@ -93,7 +93,67 @@ game/ALoadingScreenState.cpp:
 	.bss        start:0x800E8814 end:0x800E8844
 
 game/Unk7F009F24.cpp:
-	.vmtext     start:0x7F009F24 end:0x7F010164
+	.vmtext     start:0x7F009F24 end:0x7F00A4E0
+
+game/Unk7F00A4E0.cpp:
+	.vmtext     start:0x7F00A4E0 end:0x7F00A9AC
+
+game/Unk7F00A9AC.cpp:
+	.vmtext     start:0x7F00A9AC end:0x7F00ACE8
+
+game/Unk7F00ACE8.cpp:
+	.vmtext     start:0x7F00ACE8 end:0x7F00AFB8
+
+game/Unk7F00AFB8.cpp:
+	.vmtext     start:0x7F00AFB8 end:0x7F00B204
+
+game/Unk7F00B204.cpp:
+	.vmtext     start:0x7F00B204 end:0x7F00B270
+
+game/Unk7F00B270.cpp:
+	.vmtext     start:0x7F00B270 end:0x7F00B874
+
+game/Unk7F00B874.cpp:
+	.vmtext     start:0x7F00B874 end:0x7F00BD3C
+
+game/Unk7F00BD3C.cpp:
+	.vmtext     start:0x7F00BD3C end:0x7F00C614
+
+game/Unk7F00C614.cpp:
+	.vmtext     start:0x7F00C614 end:0x7F00D43C
+
+game/Unk7F00D43C.cpp:
+	.vmtext     start:0x7F00D43C end:0x7F00DD40
+
+game/Unk7F00DD40.cpp:
+	.vmtext     start:0x7F00DD40 end:0x7F00E174
+
+game/Unk7F00E174.cpp:
+	.vmtext     start:0x7F00E174 end:0x7F00E458
+
+game/Unk7F00E458.cpp:
+	.vmtext     start:0x7F00E458 end:0x7F00E674
+
+game/Unk7F00E674.cpp:
+	.vmtext     start:0x7F00E674 end:0x7F00F128
+
+game/Unk7F00F128.cpp:
+	.vmtext     start:0x7F00F128 end:0x7F00F598
+
+game/Unk7F00F598.cpp:
+	.vmtext     start:0x7F00F598 end:0x7F00F70C
+
+game/Unk7F00F70C.cpp:
+	.vmtext     start:0x7F00F70C end:0x7F00F7F0
+
+game/Unk7F00F7F0.cpp:
+	.vmtext     start:0x7F00F7F0 end:0x7F00FBB4
+
+game/Unk7F00FBB4.cpp:
+	.vmtext     start:0x7F00FBB4 end:0x7F00FCD0
+
+game/AGameLoader.cpp:
+	.vmtext     start:0x7F00FCD0 end:0x7F010164
 	.ctors      start:0x7F31494C end:0x7F314950
 	.dtors      start:0x7F315248 end:0x7F31524C
 

@@ -43,19 +43,32 @@ public:
 class TUnk7F038698;
 
 // The menu built at fn_7F20EFA4; the vtable pointer is at 0x70.
+class TUnk7F21B390;
 class TUnk7F210220 {
 public:
     TUINT8 m_aUnk00[0xC];
     TUnk7F038698 *m_pUnkC; // 0xC
-    TUINT8 m_aUnk10[0x60];
+    TUINT8 m_aUnk10[0x2C - 0x10];
+    TUnkGUIElement *m_pUnk2C; // 0x2C: its colour (0x3C) is the highlight bar's
+    TUINT8 m_aUnk30[0x38 - 0x30];
+    TUnk7F21B390 *m_pUnk38;   // 0x38: the title
+    TUINT8 m_aUnk3C[0x6C - 0x3C];
+    TINT m_iUnk6C;            // 0x6C
+};
+
+// The menu's title (TUnk7F210220+0x38).
+class TUnk7F21B390 {
+public:
+    void SetColour(TUINT32 a_uiColour) __asm__("fn_7F21B390");
 };
 
 class TUnk7F2101F0;
 
-// The 0x4C-byte record filled for fn_7F2103A4.
+// The 0x40-byte record filled by fn_7F2039CC for fn_7F2103A4 (both
+// callers copy 0x40 bytes).
 struct TUnk7F2103A4 {
     TINT m_iUnk00;
-    TUINT8 m_aUnk04[0x48];
+    TUINT8 m_aUnk04[0x3C];
 };
 
 class TUnk7F20EFA4 : public TUnk7F210220 {
@@ -65,6 +78,8 @@ public:
                  TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F20EFA4");
     virtual ~TUnk7F20EFA4();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F01049C");
+    // TTRUE while the menu is still moving (slot 2, fn_7F210048).
+    virtual TBOOL Unk2() __asm__("fn_7F210048");
 
     void Unk7F20F5D0(TFLOAT a_f0, TFLOAT a_f1) __asm__("fn_7F20F5D0");
     TINT Unk7F20FE48(TFLOAT a_fDeltaTime) __asm__("fn_7F20FE48");
