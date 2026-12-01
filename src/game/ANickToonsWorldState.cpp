@@ -13,6 +13,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TGUIScreen.h"
 #include "game/ANickToonsWorldState.h"
+#include "game/AGameLoader.h"
 #include "game/AApplication.h"
 #include "game/AGoddardSaveState.h"
 #include "game/ASoundManager.h"
@@ -60,7 +61,6 @@ void *Unk7F01A1A0(void) __asm__("__12TUnk801959B8");
 void *Unk7F01CC28(void) __asm__("__12TUnk7F01CC28");
 // TUnk7F01D5E0's constructor (game/ACamera.cpp).
 void *Unk7F01D5E0(TVector4 *a_pVec, TFLOAT a_f1, TFLOAT a_f2) __asm__("__12TUnk7F01D5E0P8TVector4ff");
-void Unk7F00FE58(TINT a_iCommand, TINT a_iUnk) __asm__("fn_7F00FE58");
 void Unk7F03A2AC(void *a_pUnk, const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("fn_7F03A2AC");
 void Unk7F03E060(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__("fn_7F03E060");
 void Unk7F1C7568(TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C7568");
@@ -266,7 +266,7 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
         if (!(m_fUnk9C > 0.0f)) {
             if (m_pUnk58->m_uiUnk08 == 0xC) {
                 g_oTheApp.SetUnk74(0);
-                Unk7F00FE58(0x12, 1);
+                AGameLoader::Unk7F00FE58(0x12, 1);
                 return TTRUE;
             }
             m_iUnk88 = 1;
@@ -292,20 +292,20 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
             m_iUnkA0 = 1;
         } else {
             g_oTheApp.SetUnk74(0);
-            Unk7F00FE58(iCmd, 0);
+            AGameLoader::Unk7F00FE58(iCmd, 0);
             m_iUnkA0 = 0;
         }
         return TTRUE;
     }
     if (m_iUnk8C != 0) {
         g_oTheApp.SetUnk74(0);
-        Unk7F00FE58(m_pUnk64->m_aUnk00[8], 0);
+        AGameLoader::Unk7F00FE58(m_pUnk64->m_aUnk00[8], 0);
         m_iUnkA0 = m_iUnk88;
         return TTRUE;
     }
     if (m_iUnk74 != 0) {
         g_oTheApp.SetUnk74(0);
-        Unk7F00FE58(0x12, 0);
+        AGameLoader::Unk7F00FE58(0x12, 0);
         return TTRUE;
     }
     if (m_iUnk68 != 0)
@@ -509,7 +509,7 @@ void ANickToonsWorldState::Unk7F06E96C(TFLOAT a_fDeltaTime)
 
 TBOOL ANickToonsWorldState::Unk7F06E9E4(TINT a_iUnused)
 {
-    if (TUnk80195958::ms_pSingleton->m_pUnk58->m_pUnk08 == (void *)0xC)
+    if (TUnk80195958::ms_pSingleton->m_pUnk58->m_uiUnk08 == 0xC)
         TUnk80195958::ms_pSingleton->m_fUnk9C = 0.001f;
     else
         TUnk80195958::ms_pSingleton->Unk7F06EFE8(1);

@@ -14,8 +14,11 @@ class TGUIDisplayContext;
 // it is included first; this header is used by units that call it
 // m_uiUnkD0. Only one definition is active in a translation unit.
 #ifndef GAME_ALETTERBOXHUDELEMENT_H
+class AGUITextureFactory;
+
 class TUnk801956D8 {
 public:
+    void Shutdown() __asm__("fn_7F0366D4");
     void ApplyHUDParams() __asm__("fn_7F03682C");
     TINT Unk7F0365DC(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F0365DC");
 
@@ -23,7 +26,9 @@ public:
 
     TUINT8 m_aUnk00[0x4];
     TUnk801956D8_4 *m_pUnk4; // 0x4: the screen dimensions at 0x6C/0x6E
-    TUINT8 m_aUnk08[0x64];
+    TUINT8 m_aUnk08[0x30];
+    AGUITextureFactory *m_pUnk38; // 0x38
+    TUINT8 m_aUnk3C[0x30];
     TINT16 m_iUnk6C;
     TINT16 m_iUnk6E;
     TUINT8 m_aUnk70[0x5C];

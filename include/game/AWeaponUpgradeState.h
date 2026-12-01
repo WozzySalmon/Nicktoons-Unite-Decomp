@@ -71,7 +71,6 @@ public:
 
 #include "game/TUnk7F1D4124.h"
 // Free helpers in other units, named after their addresses.
-void Unk7F00FE58(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F00FE58");
 void Unk7F0111E8() __asm__("fn_7F0111E8");
 void Unk7F28FBE8(TFLOAT *a_pfValue) __asm__("fn_7F28FBE8");
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");

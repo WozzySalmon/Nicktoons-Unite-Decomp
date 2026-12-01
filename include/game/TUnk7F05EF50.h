@@ -24,6 +24,8 @@ public:
 
     AModelInstance *Unk7F05F25C(const TString8 &a_rName) __asm__("fn_7F05F25C");
     void Unk7F05F410(AModelInstance *a_pModel) __asm__("fn_7F05F410");
+    // TTRUE while it still has work; AGameLoader calls it until it is done.
+    TBOOL Unk7F05F9DC() __asm__("fn_7F05F9DC");
     TBOOL Unk7F05F710(TFile *a_pFile, const TString8 &a_rName) __asm__("fn_7F05F710");
     AModelInstance *Unk7F060BF0(TTRB *a_pTRB, const TCHAR *a_szName) __asm__("fn_7F060BF0");
 

@@ -20,6 +20,10 @@ public:
     // Stops the music.
     void Unk7F03A780() __asm__("fn_7F03A780");
 
+    // TTRUE while the list at 0x24 holds something or 0x1C is set; the
+    // front end updates the manager until it is not.
+    TBOOL IsBusy() const { return m_pUnk24 != &m_pUnk24 || m_pUnk1C != TNULL; }
+
     static TUnk80195710 *ms_pSingleton __asm__("lbl_80195710");
 
     TUINT8 m_aUnk00[0xC];

@@ -14,7 +14,7 @@ class TUnk801959B8;
 class TUnk80195958Inner {
 public:
     TUINT8 m_aUnk00[0x8];
-    void *m_pUnk08;
+    TUINT m_uiUnk08; // 0x08: the level
     TUINT8 m_aUnk0C[0x54];
     TUnk80195958 *m_pUnk60; // 0x60: the object the callback is called on
     void (*m_pfUnk64)(void *, const TWCHAR *, TINT, TFLOAT); // 0x64

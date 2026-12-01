@@ -10,6 +10,7 @@
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
 #include "game/AFrontEndPreLevelMovieState.h"
+#include "game/AGameLoader.h"
 #include "game/ANTGameState.h"
 #include "game/TUnkGUIElement.h"
 
@@ -119,7 +120,6 @@ public:
 // Returns a level's 0x50-byte entry in a table (ANickToonsWorldState's unit).
 const void *Unk7F06D3C0(TINT a_iLevel) __asm__("fn_7F06D3C0");
 // Loads that level (AGameLoader's unit).
-void Unk7F00FD48(const void *a_pLevel) __asm__("fn_7F00FD48");
 
 const TINT AFrontEndPreLevelMovieState::ms_aiLevels[4] = { 14, 4, 17, 18 };
 
@@ -194,7 +194,7 @@ TBOOL AFrontEndPreLevelMovieState::OnUpdate(TFLOAT a_fDeltaTime)
                     TUnk7F0115C4::ms_pSingleton->Shutdown();
                     TUnk7F0115C4::ms_pSingleton->PushState(new AFrontEndMainMenuState(TTRUE));
                 } else {
-                    Unk7F00FD48(Unk7F06D3C0(ms_aiLevels[m_iLevel]));
+                    AGameLoader::Unk7F00FD48(Unk7F06D3C0(ms_aiLevels[m_iLevel]));
                 }
             }
         }

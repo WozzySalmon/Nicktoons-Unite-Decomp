@@ -4,6 +4,8 @@
 #include "game/TUnk7F194E2C.h"
 #include "toshi/Defines.h"
 
+class TUnk7F2402AC;
+
 // The weapon-state manager (0x520 bytes) whose pointer lives at lbl_80195C40.
 // Its vtable pointer is at 0x51C, after the two blocks of data. Its functions
 // keep their addresses' names; their code is in src/game/AWeaponPhaseShift.cpp.
@@ -40,7 +42,8 @@ public:
     TINT Unk7F196594(TINT a_iGroup, TINT a_iIndex);
     TINT Unk7F1965B0(TINT a_iWeapon, TINT a_iFlag);
     void Unk7F1966F4();
-    void Unk7F1967B8(const TUINT8 *a_pValues, const TUINT16 *a_pTimes);
+    // Loads the weapons' state bytes and timers from save data.
+    void Unk7F1967B8(const TUnk7F2402AC *a_pSave);
     void Unk7F19688C(TINT a_iWeapon, TINT a_iValue);
     void Unk7F1968F0(TINT a_iValue);
 

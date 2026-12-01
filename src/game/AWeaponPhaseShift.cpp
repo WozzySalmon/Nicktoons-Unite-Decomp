@@ -758,22 +758,22 @@ void TUnk80195C40::Unk7F1966F4()
     }
 }
 
-void TUnk80195C40::Unk7F1967B8(const TUINT8 *a_pValues, const TUINT16 *a_pTimes)
+void TUnk80195C40::Unk7F1967B8(const TUnk7F2402AC *a_pSave)
 {
     m_iUnk514 = 1;
     for (TINT i = 0; i <= 0xF; i++) {
         TUnk7F1948BC *p = Unk7F19501C(Unk7F196500(i));
         TINT iSlot = Unk7F19C7C0(i);
         TUINT8 value;
-        if (a_pValues[i] == 3) {
+        if (a_pSave->m_aUnk8[i] == 3) {
             p[iSlot].m_iUnk0 = 0;
             value = 0;
         } else {
             p[iSlot].m_iUnk0 = 1;
-            value = a_pValues[i];
+            value = a_pSave->m_aUnk8[i];
         }
         Unk7F19688C(i, value);
-        Unk7F1963E8(Unk7F196500(i), i, a_pTimes[i]);
+        Unk7F1963E8(Unk7F196500(i), i, a_pSave->m_aiUnk18[i]);
     }
     m_iUnk514 = 0;
 }

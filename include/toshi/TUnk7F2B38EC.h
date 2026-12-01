@@ -33,7 +33,7 @@ public:
     virtual ~TUnk7F2B38EC();
 
     void Unk7F2B3968(); // zeroes the current data buffer
-    void Unk7F2B3964();
+    static void Unk7F2B3964();
 };
 
 // The single buffer: 0x1C bytes.

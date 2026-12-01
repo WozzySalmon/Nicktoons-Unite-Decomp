@@ -2,6 +2,7 @@
 // Not all functions are decompiled yet; see config/GNOE78/symbols.txt.
 
 #include "game/AApplication.h"
+#include "game/AGameLoader.h"
 #include "game/TUnk801956B4.h"
 #include "game/TUnk80195D1C.h"
 #include "game/SaveLoad.h"
@@ -264,7 +265,6 @@ public:
     virtual void Unk17() __asm__("fn_7F2410CC");                            // fn_7F2410CC
     TINT m_unk04[(0xAC - 4) / 4];
 };
-extern "C" void fn_7F00FCFC(void);
 class AUnk80042AF0 : public TUnk7F240BBC { // 0xAC bytes
 public:
     AUnk80042AF0() : TUnk7F240BBC(g_oTheApp.m_pUnk68, 1) {}
@@ -272,7 +272,7 @@ public:
     virtual void Unk17()
     {
         TUnk7F240BBC::Unk17();
-        fn_7F00FCFC();
+        AGameLoader::Unk7F00FCFC();
     }
 };
 

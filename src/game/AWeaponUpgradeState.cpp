@@ -7,6 +7,7 @@
 // class header, then TTextureFactory.h's two HAL names.
 #include "toshi/TRenderName.h"
 #include "game/AWeaponUpgradeState.h"
+#include "game/AGameLoader.h"
 #include "game/AWeaponUpgradeInfoState.h"
 #include "toshi/TTextureFactory.h"
 
@@ -45,7 +46,7 @@ TBOOL AWeaponUpgradeState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk68 != 2) {
         if (m_iUnk68 == 1)
-            Unk7F00FE58(0x12, 0);
+            AGameLoader::Unk7F00FE58(0x12, 0);
         else {
             g_oTheApp.SetUnk74(1);
             Unk7F0111E8();

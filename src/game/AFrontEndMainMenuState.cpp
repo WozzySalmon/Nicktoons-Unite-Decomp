@@ -22,7 +22,6 @@
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
 const void *Unk7F06D3C0(TINT a_iLevel) __asm__("fn_7F06D3C0");
-void Unk7F00FD48(const void *a_pLevel) __asm__("fn_7F00FD48");
 
 // The picture-name table in this unit's .sdata: the first two words are
 // empty in the original. Three words are used so GCC puts each in .sdata.
@@ -104,7 +103,7 @@ void AFrontEndMainMenuState::OnRemoval()
 
 TBOOL AFrontEndMainMenuState::Unk7F006FE0(TINT a_iLevel)
 {
-    Unk7F00FD48(Unk7F06D3C0(a_iLevel));
+    AGameLoader::Unk7F00FD48(Unk7F06D3C0(a_iLevel));
     return TTRUE;
 }
 

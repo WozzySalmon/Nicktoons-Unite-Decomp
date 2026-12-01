@@ -4,13 +4,13 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "game/ASBL1SandyEscortState.h"
+#include "game/AGameLoader.h"
 inline void ASBL1SandyEscortState::UnkStripped() { UnkPrint("Sandy", 1.0f, 0.0f); }
 inline void ASBL1SandyEscortState::UnkPrint(const TCHAR *, TFLOAT, TFLOAT) {}
 #include "game/TUnk80195960.h"
 #include "toshi/TMath.h"
 
 // Unknown functions keep their addresses as names.
-void Unk7F00FE58(void *a_pUnk, TINT a_iUnk) __asm__("fn_7F00FE58");
 
 // The original subtracts only x, y and z here (the step's w is unused).
 static inline void SubtractStep(TVector4 &a_rPos, const TVector4 &a_rStep)
@@ -103,7 +103,7 @@ TBOOL ASBL1SandyEscortState::Unk27(TFLOAT a_fDeltaTime)
         ShowMessage(TUnk80196100::ms_pSingleton->GetString(0xBD), 1.0f, 400);
 
         if (m_fUnk68 >= 255.0f) {
-            Unk7F00FE58(TUnk80195958::ms_pSingleton->m_pUnk58->m_pUnk08, 0);
+            AGameLoader::Unk7F00FE58(TUnk80195958::ms_pSingleton->m_pUnk58->m_uiUnk08, 0);
             return TFALSE;
         }
         return TTRUE;

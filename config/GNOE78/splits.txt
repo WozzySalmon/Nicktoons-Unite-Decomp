@@ -170,6 +170,8 @@ game/AGameLoader.cpp:
 	.vmtext     start:0x7F00FCD0 end:0x7F010164
 	.ctors      start:0x7F31494C end:0x7F314950
 	.dtors      start:0x7F315248 end:0x7F31524C
+	.rodata     start:0x80045690 end:0x80045748
+	.bss        start:0x800E8844 end:0x800E8874
 
 game/AGameState.cpp:
 	.vmtext     start:0x7F010164 end:0x7F0115C4

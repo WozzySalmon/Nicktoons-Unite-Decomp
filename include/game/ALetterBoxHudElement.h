@@ -57,11 +57,17 @@ public:
 // TUnk801956D8.h declares the same object with TUINT32 m_uiUnkD0 when it is
 // included first; only one definition is active in a translation unit.
 #ifndef GAME_TUNK801956D8_H
+class AGUITextureFactory;
+
 class TUnk801956D8 {
 public:
+    void Shutdown() __asm__("fn_7F0366D4");
+
     TUINT8 m_aUnk00[0x4];
     TUnk801956D8_4 *m_pUnk4;
-    TUINT8 m_aUnk08[0x64];
+    TUINT8 m_aUnk08[0x30];
+    AGUITextureFactory *m_pUnk38; // 0x38
+    TUINT8 m_aUnk3C[0x30];
     TINT16 m_iUnk6C;
     TINT16 m_iUnk6E;
     TUINT8 m_aUnk70[0x5C];
