@@ -782,7 +782,7 @@ void AWalker::Unk7F0F53E4()
         }
         ANTWorldEntity *pGhost = ANTWorldEntity::Unk7F0835F0(sName);
         TUnk7F0C4380 *pSpawned = TUnk80195AE0::ms_pSingleton->Unk7F0C4380(
-            0xF, vTarget, lbl_8012EEC0, 1, 1, pGhost, 1);
+            0xF, vTarget, lbl_8012EEC0, 1, 1, pGhost, 1, 0, 1);
         Unk7F1B8318(pSpawned->m_pUnkB0);
     }
 }

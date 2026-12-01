@@ -822,10 +822,12 @@ game/AEnemySchedule.cpp:
 	.rodata     start:0x8005DF88 end:0x8005E2F0
 	.bss        start:0x80127DFC end:0x80127EDC
 
-game/Unk7F0C7748.cpp:
+game/AEnemyTrigger.cpp:
 	.vmtext     start:0x7F0C7748 end:0x7F0C877C
 	.ctors      start:0x7F314B14 end:0x7F314B18
 	.dtors      start:0x7F3153F8 end:0x7F3153FC
+	.rodata     start:0x8005E2F0 end:0x8005E348
+	.bss        start:0x80127EDC end:0x80127F20
 
 game/Unk7F0C877C.cpp:
 	.vmtext     start:0x7F0C877C end:0x7F0CB0C8

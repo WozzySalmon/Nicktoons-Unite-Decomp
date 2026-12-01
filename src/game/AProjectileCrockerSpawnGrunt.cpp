@@ -71,7 +71,7 @@ void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
         TINT iMode = 1;
         if (pThis->m_pUnk40 && pThis->m_pUnk40->m_iUnk410 == 0)
             iMode = 2;
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4380(iMode, vPredict, lbl_8012EEC0, 1, 1, 0, 1);
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4380(iMode, vPredict, lbl_8012EEC0, 1, 1, 0, 1, 0, 1);
     } else {
         TVector4 vDirection = vPredict - pThis->m_vUnk10;
         vDirection.Normalise();
@@ -92,7 +92,7 @@ void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
 
             TUnk7F063540Result *pResult = (TUnk7F063540Result *)pRayHit;
             if (!pResult->GetClass()->IsA(&ANTWorldEntity::ms_oClass))
-                TUnk80195AE0::ms_pSingleton->Unk7F0C4380(iMode, vPredict, lbl_8012EEC0, 1, 1, 0, 1);
+                TUnk80195AE0::ms_pSingleton->Unk7F0C4380(iMode, vPredict, lbl_8012EEC0, 1, 1, 0, 1, 0, 1);
 
             TVector4 vOffset;
             vOffset.Multiply(vDirection, fDistance);

@@ -195,8 +195,8 @@ void APropShakable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             }
             TUnk7F16B0DC *pRecord = &itStart.Value();
             m_apUnk19C[m_iUnk1AC] = TUnk80195AE0::ms_pSingleton->Unk7F0C4380(
-                pRecord->m_iUnk0, pRecord->m_vUnk10, pRecord->m_qUnk20, (TBOOL)(TINT8)pRecord->m_ucUnk30,
-                (TBOOL)(TINT8)pRecord->m_ucUnk31, pRecord->m_pUnk38, (TINT8)pRecord->m_ucUnk32);
+                pRecord->m_iUnk0, pRecord->m_vUnk10, pRecord->m_qUnk20, (TINT8)pRecord->m_ucUnk30,
+                (TINT8)pRecord->m_ucUnk31, TNULL, (TINT8)pRecord->m_ucUnk32, pRecord->m_pUnk38, 0);
             if (m_apUnk19C[m_iUnk1AC]) {
                 m_apUnk19C[m_iUnk1AC]->m_pUnk400 = this;
                 m_apUnk19C[m_iUnk1AC]->m_oUnk2F0.Unk7F13EFD0(Unk7F13F218());

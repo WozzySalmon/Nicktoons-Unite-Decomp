@@ -7,6 +7,7 @@ class AAnimationBreakpoint;
 #include "toshi/TDList.h"
 
 class TPString8;
+class AEnemyTrigger;
 class TVector4;
 
 class AAnimationBreakpointFrame;
@@ -128,7 +129,10 @@ public:
     TUINT m_uiUnk3D4;        // 0x3D4: bit 3 disables AGiantClamBehaviour's target checks
     TINT m_iUnk3D8;          // 0x3D8: cleared by AGhostRat's slot 46
     TINT m_iUnk3DC;          // 0x3DC: cleared by AGhostRat's slot 46
-    TUINT8 m_aUnk3E0[0x400 - 0x3E0]; // 0x3E0..0x3FF
+    TUINT8 m_aUnk3E0[0x10]; // 0x3E0..0x3EF
+    // The trigger that spawned this enemy (AEnemyTrigger's slot 11).
+    AEnemyTrigger *m_pUnk3F0; // 0x3F0: the trigger that spawned this enemy
+    TUINT8 m_aUnk3F4[0xC]; // 0x3F4..0x3FF
 };
 
 #endif

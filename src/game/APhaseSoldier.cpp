@@ -192,7 +192,7 @@ void APhaseSoldier::Unk7F0EC274()
     APhaseSoldierBehaviour *pBehaviour = Unk7F0EBE84();
     TVector4 vPosition = m_vTranslation + vDir;
     TUnk7F0C4380 *pSummoned = TUnk80195AE0::ms_pSingleton->Unk7F0C4380(
-        iTarget, vPosition, oQuat, 0, 0, TNULL, 2);
+        iTarget, vPosition, oQuat, 0, 0, TNULL, 2, 0, 1);
     pBehaviour->Unk7F0EDCCC(static_cast<APhaseSoldier *>(static_cast<void *>(pSummoned)));
 }
 
