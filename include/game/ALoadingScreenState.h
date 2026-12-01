@@ -94,6 +94,11 @@ public:
 class TUnk7F2AE5C0 : public TUnkGUIElement {
 public:
     TUnk7F2AE5C0() __asm__("fn_7F2AE5C0");
+    // The constructor returns the object it initialises (fn_7F2AE5C0).
+    TUnk7F2AE5C0 *Init() __asm__("fn_7F2AE5C0");
+    void Unk7F2AE64C(TINT a_iValue) __asm__("fn_7F2AE64C");
+    void Unk7F2AE748(void *a_p0, void *a_p1, void *a_p2, void *a_p3) __asm__("fn_7F2AE748");
+    void Unk7F2AE6CC(void *a_p0, void *a_p1, void *a_p2, void *a_p3) __asm__("fn_7F2AE6CC");
 
     TUINT8 m_aUnk4C[0x24]; // to 0x70 (the vtable pointer is at 0x48)
 };

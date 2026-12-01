@@ -25,7 +25,8 @@ public:
     TUnk80195958Inner *m_pUnk58; // 0x58
     TUINT8 m_aUnk5C[4];          // 0x5C..0x5F
     TUnk801959B8 *m_pUnk60;      // 0x60: ATriggerCounter's counter HUD
-    TUINT8 m_aUnk64[0x98 - 0x64]; // 0x64
+    TUINT8 m_aUnk64[0x94 - 0x64]; // 0x64
+    TINT m_iUnk94;               // 0x94
     // APropGoddard's state 4 decrements it and the animation's state 3
     // increments it before playing.
     TINT m_iUnk98;              // 0x98

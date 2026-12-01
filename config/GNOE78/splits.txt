@@ -123,10 +123,12 @@ game/ANTGameState.cpp:
 game/Unk7F012F1C.cpp:
 	.vmtext     start:0x7F012F1C end:0x7F0136F8
 
-game/Unk7F0136F8.cpp:
+game/AControllerRemovedState.cpp:
 	.vmtext     start:0x7F0136F8 end:0x7F014118
 	.ctors      start:0x7F31495C end:0x7F314960
 	.dtors      start:0x7F315258 end:0x7F31525C
+	.rodata     start:0x80045B80 end:0x80045CD0
+	.bss        start:0x800E88D4 end:0x800E8904
 
 game/Unk7F014118.cpp:
 	.vmtext     start:0x7F014118 end:0x7F015224

@@ -10976,3 +10976,18 @@ Older notes above use names that are gone; read them as:
   the end), and the effect name is a temporary `TString8`. What still
   differs: ours keeps the reference's address in a register, so the two
   stores of 0 in its destructor are not merged.
+- `game/AControllerRemovedState.cpp` (0x7F0136F8-0x7F014118) is real source,
+  NonMatching (21 of 30 functions match). `AControllerRemovedState` is an
+  `AGameState` (0x2F4 bytes) shown while a controller is missing: it builds
+  the LoadIcon GUI pair, records the controller's index at 0x64, keeps five
+  controller records (`m_aRecords[5]`, 8 bytes each, at 0x2CC) and polls the
+  controller list in `OnUpdate`. `AddController` (called by `AGameState`)
+  takes a `TInputDeviceController *`. Slot 26 is called through the real
+  `AInGameMainMenuState` class (`include/game/AInGameMainMenuState.h`).
+- `TUnk80196104` and `TUnk7F038FFC` moved unchanged from
+  `src/game/AApplication.cpp` into their own headers; `AGameState.cpp` uses
+  `ALetterBoxHudElement.h`'s `TUnk801956D8` instead of a local copy.
+- `OnRemoval` still differs: the original releases the pooled string with an
+  explicit refcount/Delete sequence that main's `TPString8` doesn't produce.
+- A matching link will need a solution for the vtable of the source file
+  before this one in `.rodata` (it sits before the first `bad_alloc`).

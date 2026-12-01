@@ -123,10 +123,13 @@ public:
 };
 
 // Kept in lbl_80196140 (as in AApplication.cpp): the root GUI element is at 0x4.
+class TUnk7F038FFC;
 class TUnk7F2BA68C {
 public:
     void *m_pUnk00;
     TUnkGUIElement *m_pRootElement; // 0x4
+    TUnk7F038FFC *GetUnk00() __asm__("fn_7F2BA830");
+    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F2BA838");
 };
 extern TUnk7F2BA68C *lbl_80196140;
 

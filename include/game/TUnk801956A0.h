@@ -75,6 +75,7 @@ public:
     void Unk7F027CD8(TInputDevice *a_pDevice, TINT a_iIndex);
     TINT Unk7F027D10(const TUnkCommand &a_rCommand);
     TUnk801956BC *Unk7F027D18(TInputDevice *a_pDevice);
+    void Unk7F2AC144(void *a_pUnk1, void *a_pUnk2) __asm__("fn_7F2AC144");
     static TINT Unk7F027DA0();
     TINT Unk7F027DA8(TInputDevice *a_pDevice);
     TInputDevice *Unk7F027E24(TBOOL a_bEnabled);

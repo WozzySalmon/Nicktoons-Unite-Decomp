@@ -3,6 +3,7 @@
 
 #include <new>
 #include "game/ANTGameState.h"
+#include "game/AInGameMainMenuState.h"
 #include "game/TUnk801956A0.h"
 
 // The classes ANTGameState uses, with only what it uses.
@@ -19,15 +20,6 @@ public:
 
 // The first function of game/Unk7F012F1C.cpp: a command 7 for any event.
 TUnkCommand Unk7F012F1C(void *a_pInputEvent) __asm__("fn_7F012F1C");
-
-// The in-game menu (game/Unk7F1C84DC.cpp).
-class AInGameMainMenuState : public ANTGameState {
-public:
-    AInGameMainMenuState(TINT a_iUnk, TUnkCommand a_oCommand) __asm__("fn_7F1CA0A4");
-    void SetInputEvent(void *a_pInputEvent) __asm__("fn_7F1CAAEC");
-
-    TUINT8 m_aUnk58[0xA4 - 0x58];
-};
 
 // The game state controller (as in src/game/AGameState.cpp).
 class TUnk7F0115C4 {

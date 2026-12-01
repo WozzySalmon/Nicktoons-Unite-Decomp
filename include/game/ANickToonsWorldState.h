@@ -41,6 +41,8 @@ public:
 // Singletons the world state's command handler uses, with only what it
 // calls (TUnk801956A0 is in its own header).
 
+class TPString8;
+
 class TUnk80195730 {
 public:
     // The vtable slots the front end calls. Declared pure so this unit's
@@ -53,6 +55,9 @@ public:
     virtual void Unk05() = 0;
 
     void Unk7F03CBE8(TINT a_iValue) __asm__("fn_7F03CBE8");
+    void Unk7F03E060(TPString8 *a_pName, TINT a_iUnk) __asm__("fn_7F03E060");
+    void Unk7F03E1AC(TINT a_iUnk) __asm__("fn_7F03E1AC");
+    TINT Unk7F03E3B8() __asm__("fn_7F03E3B8");
 
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     static TUnk80195730 *ms_pSingleton __asm__("lbl_80195730");

@@ -2,6 +2,8 @@
 // Not all functions are decompiled yet; see config/GNOE78/symbols.txt.
 
 #include "game/AApplication.h"
+#include "game/TUnk80196104.h"
+#include "game/TUnk7F038FFC.h"
 #include "toshi/TDebug.h"
 #include "game/Unk7F28E5DC.h"
 #include "toshi/TPString8.h"
@@ -53,13 +55,6 @@ public:
     ~TUnk80195F48();
     TINT m_unk00[0x18 / 4];
 };
-class TUnk80196104 { // 0xC bytes; its constructor (fn_7F2AF70C) sets lbl_80196104
-public:
-    TUnk80196104(void (*a_fnExit)()) __asm__("fn_7F2AF70C");
-    void Unk7F2AF7D0(TINT a_iUnk) __asm__("fn_7F2AF7D0"); // fn_7F2AF7D0
-    ~TUnk80196104();
-    TINT m_unk00[0xC / 4];
-};
 extern TUnk80195F48 *lbl_80195F48;
 extern TUnk80196104 *lbl_80196104;
 // In .bss, not .sbss: bigger than 8 bytes, so it is not reached through r13.
@@ -90,18 +85,6 @@ public:
 };
 
 
-// GCC 2.95 puts the vtable pointer after all of a class's own data, so a
-// vtable at 0x1C in a 0x30-byte object means a base class with 0x1C bytes.
-class TUnk7F038FFCBase { // vtable at 0x1C
-public:
-    TINT m_unk00[7];
-    virtual ~TUnk7F038FFCBase();
-};
-class TUnk7F038FFC : public TUnk7F038FFCBase { // 0x30 bytes
-public:
-    TUnk7F038FFC(TINT a_iUnk) __asm__("fn_7F038FFC");
-    TINT m_unk20[4];
-};
 class TUnk7F2AC354 {
 public:
     void Unk7F2AC354(TUnk7F2458BC *a_pUnk) __asm__("fn_7F2AC354"); // fn_7F2AC354

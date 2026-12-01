@@ -8,6 +8,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TColor.h"
 #include "game/AGameState.h"
+#include "game/AControllerRemovedState.h"
 #include "game/APlayerEntity.h"
 #include "game/TUnk80195D14.h"
 #include "game/TUnk7F0154C0.h"
@@ -29,13 +30,7 @@ public:
     TUINT8 m_aUnk98[0x30];
 };
 
-// The GUI system (TUnk7F034AE8::Apply uses it too).
-class TUnk801956D8 {
-public:
-    TUINT8 m_aUnk00[0xCC];
-    TUnkGUIElement *m_pUnkCC; // 0xCC
-    static TUnk801956D8 *ms_pSingleton __asm__("lbl_801956D8");
-};
+#include "game/ALetterBoxHudElement.h"
 
 // The message box (0x2F8 bytes).
 class TUnk7F215A70 : public TObject {
@@ -64,15 +59,6 @@ public:
     void PushState(AGameState *a_pState) __asm__("fn_7F011918");
     void Unk7F011B74() __asm__("fn_7F011B74");
     static TUnk7F0115C4 *ms_pSingleton __asm__("lbl_80195650");
-};
-
-// The state that asks for a missing controller (game/Unk7F012F1C.cpp).
-class AControllerRemovedState : public AGameState {
-public:
-    AControllerRemovedState(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F0137B0");
-    void AddController(TINT a_iController) __asm__("fn_7F013F4C");
-
-    TUINT8 m_aUnk58[0x2F4 - 0x58];
 };
 
 TDEFINE_CLASS(AGameState, TObject, 0x10000, 4);
@@ -192,7 +178,7 @@ TBOOL AGameState::OnUpdate(TFLOAT a_fDeltaTime)
 
         for (TINT i = 0; i < 4; i++) {
             if (pPlayers->m_apPlayers[i]->Unk7F080388())
-                pState->AddController(pPlayers->m_aiControllers[i]);
+                pState->AddController((TInputDeviceController *)pPlayers->m_aiControllers[i]);
         }
 
         TUnk7F0115C4::ms_pSingleton->PushState(pState);
@@ -278,7 +264,7 @@ void AGameState::OnInsertion()
     m_pRectangle->m_uiColour = 0;
     m_pRectangle->SetEnabled(TFALSE);
     m_pRectangle->m_uiFlags &= ~1;
-    TUnk801956D8::ms_pSingleton->m_pUnkCC->AddChildTail(m_pRectangle);
+    TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pRectangle);
 
     if (TUnk7F0154C0::IsSingletonCreated()) {
         m_pMessageBox = new TUnk7F215A70();
