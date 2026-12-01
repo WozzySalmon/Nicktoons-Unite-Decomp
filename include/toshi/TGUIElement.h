@@ -8,6 +8,7 @@
 
 class PProperties;
 class PPropertyValue;
+class TGUIFormattedText;
 class TGUIDisplayContext;
 class TGUIFont;
 class TGUIRectangle;
@@ -47,6 +48,12 @@ public:
 
     const TClass *GetType() const __asm__("fn_7F27AF84");
     void SetParameter(TINT a_iIndex) __asm__("fn_7F27AF4C");
+
+    // The original's callers leave the formatted text in the register after
+    // the five declared arguments (fn_7F27BBD0); the value is in r9.
+    void FormatText(PPropertyValue *a_pParameters, TINT &a_rWidth, TINT &a_rHeight,
+                    TINT a_iMaxWidth, TINT a_iMaxHeight, TGUIFormattedText *a_pText) const
+        __asm__("fn_7F27BBD0");
 
     void GetPreferredSize(PPropertyValue *a_pParameters, TINT &a_rWidth, TINT &a_rHeight) const __asm__("fn_7F27BA9C");
     void Paint(TGUIDisplayContext *a_pDisplayContext, PPropertyValue *a_pParameters, const TGUIRectangle *a_pRect) const __asm__("fn_7F27BCC4");

@@ -10902,3 +10902,42 @@ Older notes above use names that are gone; read them as:
   `TUnk7F22CF48Holder`: the emitter's data `TUnk7F2346A0`, whose 0x4 is the
   `AParticleEmitterType`. `Unk7F22CE88Ex`/`Unk7F22CF48Ex` are
   `Unk7F22CE88`/`Unk7F22CF48`.
+- `game/TGUITextComponent.cpp` (was `game/Unk7F2804F8.cpp`) is linked. Its
+  class and the "text"/"Multiline Text" registration come from OpenBarnyard's
+  `TGUI/TGUITextComponent.cpp`; the formatted-text destructor and the
+  component's functions match the original instruction for instruction.
+  - The compiled functions must be in the original's address order: dtk
+    resolves the vtable's relocations to this object's function offsets, so
+    moving `GetComponentInfo` or `InitialiseClass` changes vtable bytes even
+    though `fncmp` verifies every function. The two functions after the
+    static initialiser are inline (`TGUIFormattedText::Unk7F280BB4`, the
+    inline destructor, and `GetElements`), in that order.
+  - `TGUIFormattedText`'s destructor is a stripped-style stand-in member with
+    a flag argument: an inline destructor called through `delete` in a
+    stand-in folds the flag to a constant, while the original's
+    `fn_7F280BB4` tests `a_iFlag & 1`. `TNodeList::DeleteAll` and a segment
+    destructor that releases its `TPooledString16` produce the rest of the
+    function.
+  - The component-info static is 0x2C bytes, four more than
+    `TGUIComponentInfo`; a derived placeholder gives the object that size.
+    Otherwise the linker shifts every `.bss` label after it by four bytes
+    (visible as `-4` in the sibling components' `addi` immediates).
+  - `BuildCache` takes the `TGUIComponentCache`, not the rectangle: the width
+    and height come from the cache's +8/+C words. `FormatText` takes the
+    formatted text as its last (sixth) argument. The class follows main's
+    TGUI component model: `operator new(TUINT)` is `fn_7F265318`, placement
+    `operator new` is a TSTRIPPED inline after the class, and `operator
+    delete` is `fn_7F265368`; the shared `TGUIComponent` has no allocator
+    declaration added. `FormatText` was added to main's
+    `include/toshi/TGUIElement.h`; the constructor and destructor there are
+    main's and are unchanged. The symbol at 0x7F27ADE4 had to be renamed from
+    `_._10TGUIElement` to `_._11TGUIElement`: `TGUIElement` has 11 characters.
+  - This unit does not include `TPString16.h`: its inline `Create(TINT)` puts
+    a `L"%d"` literal in the `.rodata` of every unit that reads the header
+    (also when the inline is defined after the class), and this unit's
+    `.rodata` does not have it. `TPooledString16` is now in its own header,
+    `toshi/TPooledString16.h` (included by `TPString16.h`), so
+    `TGUIFormattedText.h` uses the real class (and its `Delete`) instead of
+    a layout-only copy. `TGUIVerticalTripletComponent` now declares
+    `operator new` with `fn_7F265318` directly, like the other TGUI
+    components, instead of an inline calling an `Unk7F265318` free function.

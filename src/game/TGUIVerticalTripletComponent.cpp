@@ -10,11 +10,6 @@
 #include "toshi/TMath.h"
 #include "toshi/TStringManager.h"
 
-inline void *TGUIVerticalTripletComponent::operator new(TUINT a_uiSize)
-{
-    return Unk7F265318(a_uiSize);
-}
-
 inline void *TGUIVerticalTripletComponent::operator new(TUINT, void *a_pPlace)
 {
     return a_pPlace;

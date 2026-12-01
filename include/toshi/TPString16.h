@@ -5,6 +5,7 @@
 #include "toshi/TString16.h"
 #include "toshi/T2Map.h"
 #include "toshi/TStringManager.h"
+#include "toshi/TPooledString16.h"
 
 class TPString16Pool;
 
@@ -13,22 +14,6 @@ class TPString16Pool;
 // byte before each character (big-endian), which also keeps them in the
 // order of the code, as literals.
 #define TS16_LITERAL(STR) ((const TWCHAR *)STR)
-
-// The 16-bit version of TPooledString8 (0x18 bytes). Unlike that one, it keeps
-// its allocator. The code is in src/toshi/TPString16.cpp.
-class TPooledString16 : public TRefCounted {
-    TDECLARE_FREELIST_ALLOCATOR(TPooledString16);
-
-public:
-    TPooledString16(const TWCHAR *a_wszString, TPString16Pool *a_pPool, T2Allocator *a_pAllocator);
-    ~TPooledString16();
-
-    void Delete();
-
-    T2Allocator *m_pAllocator; // 0x4
-    TString16 m_oString;       // 0x8
-    TPString16Pool *m_pPool;   // 0x14
-};
 
 // The 16-bit TPString8: a pointer to a pooled string, counted.
 class TPString16 {

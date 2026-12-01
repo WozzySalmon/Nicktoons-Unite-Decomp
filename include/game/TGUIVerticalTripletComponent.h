@@ -5,8 +5,6 @@
 #include "toshi/TGUIComponentInfo.h"
 #include "toshi/TGUIElement.h"
 
-void *Unk7F265318(TUINT a_uiSize) __asm__("fn_7F265318");
-
 // The "3x1 Vertical Stretch" component (OpenBarnyard's
 // TGUI/TGUIVerticalTripletComponent.h): three elements stacked vertically;
 // the top and the bottom keep their heights (shrinking proportionally when
@@ -23,9 +21,7 @@ public:
     };
 
     // The game allocates components from TGUI's own pile (fn_7F265318).
-    // Inline (defined in the unit); the original linker dropped the
-    // out-of-line copies as unused: TSTRIPPED.
-    static void *operator new(TUINT a_uiSize) TSTRIPPED;
+    static void *operator new(TUINT a_uiSize) __asm__("fn_7F265318");
     virtual ~TGUIVerticalTripletComponent();
 
     static void *operator new(TUINT a_uiSize, void *a_pPlace) TSTRIPPED;

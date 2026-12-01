@@ -5,34 +5,31 @@
 #include "toshi/TGUIColour.h"
 #include "toshi/Defines.h"
 #include "toshi/TNodeList.h"
+#include "toshi/TPooledString16.h"
 
 class TGUIFont;
 
-// Minimal views of Toshi's pooled wide string (toshi/TPString16.h). That
-// header defines an inline Create(TPString16Pool *, TINT) with a L"%d"
-// literal: including it puts the literal in every unit's .rodata, which this
-// unit's .rodata does not have (see AApplication.cpp's TPooledString16).
-struct TString16View {
-    TWCHAR *m_pBuffer; // 0x0
-    TUINT8 m_aUnk[0x8];
-};
-
-struct TPooledString16View {
-    TUINT8 m_aUnk[0x8];        // reference count and allocator
-    TString16View m_oString;   // 0x8
-};
-
-extern const TString16View g_sEmptyString16 __asm__("_10TPString16.ms_sEmpty");
+// TPString16::ms_sEmpty, declared here without toshi/TPString16.h.
+extern const TString16 g_sEmptyString16 __asm__("_10TPString16.ms_sEmpty");
 
 class TPooledString16Ptr {
 public:
     const TWCHAR *GetString() const
     {
-        const TString16View *pString = m_pPtr ? &m_pPtr->m_oString : &g_sEmptyString16;
+        const TString16 *pString = m_pPtr ? &m_pPtr->m_oString : &g_sEmptyString16;
         return pString->m_pBuffer;
     }
 
-    TPooledString16View *m_pPtr;
+    void Release()
+    {
+        if (m_pPtr) {
+            if (m_pPtr->DecRefCount() == 0)
+                m_pPtr->Delete();
+            m_pPtr = TNULL;
+        }
+    }
+
+    TPooledString16 *m_pPtr;
 };
 
 // A text broken into lines: one segment per line, with its size, colour,
@@ -46,11 +43,24 @@ public:
     const TGUIFont *m_pFont;    // 0x14
     TPooledString16Ptr m_strText; // 0x18
     TGUIAlignment m_eAlignment; // 0x1C
+
+    ~TGUIFormattedTextSegment() { m_strText.Release(); }
 };
 
 class TGUIFormattedText : public TNodeList<TGUIFormattedTextSegment> {
 public:
     typedef TGUIFormattedTextSegment Segment;
+
+    TGUIFormattedText(TBOOL a_bTemporaryString = TFALSE)
+        : m_bTemporaryString(a_bTemporaryString)
+    {
+    }
+
+    ~TGUIFormattedText() {}
+
+    TBOOL m_bTemporaryString; // 0x10
+
+    void Unk7F280BB4(TINT a_iFlag);
 };
 
 #endif

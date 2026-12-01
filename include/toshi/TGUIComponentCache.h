@@ -28,6 +28,9 @@ public:
 
     Data *FindData(const TGUIComponent *a_pComponent) const;
 
+    TINT GetUnk8() const { return m_uiUnk8; }
+    TINT GetUnkC() const { return m_uiUnkC; }
+
     static TINT ms_iNumCaches;
 
 private:

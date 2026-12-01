@@ -185,7 +185,7 @@ static inline void AddLineSegment(TGUIFormattedText *a_pText, TPString16Pool *a_
     pSegment->m_oColour = a_rcColour;
     pSegment->m_pFont = a_pFont;
     TRef<TPooledString16> oText(strText.m_pPtr);
-    pSegment->m_strText.m_pPtr = (TPooledString16View *)(TPooledString16 *)oText;
+    pSegment->m_strText.m_pPtr = (TPooledString16 *)oText;
     pSegment->m_pList = (TNodeList<TGUIFormattedText::Segment> *)a_pText;
     pSegment->m_eAlignment = a_eAlignment;
     a_pText->InsertTail(pSegment);

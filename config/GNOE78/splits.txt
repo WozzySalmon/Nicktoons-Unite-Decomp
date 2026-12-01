@@ -3378,10 +3378,12 @@ toshi/TGUIStretch5x1Component.cpp:
 	.rodata     start:0x800ACB10 end:0x800ACBF8
 	.bss        start:0x8012E7F4 end:0x8012E850
 
-game/Unk7F2804F8.cpp:
+game/TGUITextComponent.cpp:
 	.vmtext     start:0x7F2804F8 end:0x7F280CDC
 	.ctors      start:0x7F315118 end:0x7F31511C
 	.dtors      start:0x7F3159C4 end:0x7F3159C8
+	.rodata     start:0x800ACBF8 end:0x800ACCA0
+	.bss        start:0x8012E850 end:0x8012E8AC
 
 game/TGUIVerticalTripletComponent.cpp:
 	.vmtext     start:0x7F280CDC end:0x7F2817AC
