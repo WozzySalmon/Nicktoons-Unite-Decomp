@@ -48,7 +48,9 @@ public:
 // (TUnk7F00B270::Unk01), red, green and blue from 0 to 1.
 class TUnk8019565C2C {
 public:
-    TUINT8 m_aUnk00[0x2C];
+    TUINT8 m_aUnk00[0x1C];
+    TFLOAT m_fUnk1C;     // 0x1C: the concept-art caption's
+    TUINT8 m_aUnk20[0x2C - 0x20];
     TFLOAT m_afUnk2C[3]; // 0x2C: the menu's title
     TFLOAT m_afUnk38[3]; // 0x38: the menu's highlight bar
 };

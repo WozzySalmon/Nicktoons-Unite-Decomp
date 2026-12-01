@@ -154,6 +154,44 @@ public:
     Entry m_aEntries[3]; // 0x18
 };
 
+struct TUnk7F2103A4;
+class TUnk7F2034D0;
+
+// A picture gallery (abstract, game/Unk7F00E458.cpp): commands 1 and 6 step
+// through a_uiNumPictures pictures named "<prefix><number>_NTSC", shown
+// through the main menu's SetPicture; command 2 leaves.
+class TUnk7F00E458 : public TUnk7F00B270 {
+public:
+    TUnk7F00E458(AFrontEndMainMenuState *a_pState, TINT a_iText, TUINT a_uiNumPictures, const TCHAR *a_szPrefix);
+    virtual ~TUnk7F00E458();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk06(TFLOAT a_fDeltaTime) = 0;
+    virtual void Unk08();
+    virtual void Unk07();
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+    // Shows the current picture.
+    void Unk7F00E5F4();
+
+    TUINT m_uiPicture;       // 0x18: counts down from the last picture
+    TINT m_iText;            // 0x1C
+    TUINT m_uiNumPictures;   // 0x20
+    const TCHAR *m_szPrefix; // 0x24
+};
+
+// The concept-art gallery (0x2C bytes, game/Unk7F00E174.cpp): 50 pictures
+// and a caption (text record 5).
+class TUnk7F00E174 : public TUnk7F00E458 {
+public:
+    TUnk7F00E174(AFrontEndMainMenuState *a_pState);
+    virtual ~TUnk7F00E174();
+    virtual void Unk06(TFLOAT a_fDeltaTime);
+    // Makes the caption.
+    void Unk7F00E374(TUnk7F2103A4 a_oText);
+
+    TUnk7F2034D0 *m_pCaption; // 0x28
+};
+
 // The other screens, until their files are written: the constructor and
 // the overrides, named after the original functions (from their vtables),
 // so the classes can be created.
@@ -181,21 +219,6 @@ public:
     virtual void Unk08() __asm__("fn_7F00E124");
 
     TUINT8 m_aUnk18[0x30 - 0x18];
-};
-
-// Derives from an abstract screen (game/Unk7F00E458.cpp, vtable
-// 0x80044EF8) whose slots it inherits.
-class TUnk7F00E174 : public TUnk7F00B270 {
-public:
-    TUnk7F00E174(AFrontEndMainMenuState *a_pState) __asm__("fn_7F00E174");
-    virtual void Unk01() __asm__("fn_7F00E4C0");
-    virtual void Unk02() __asm__("fn_7F00E510");
-    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F00E53C");
-    virtual void Unk06(TFLOAT a_fDeltaTime) __asm__("fn_7F00E318");
-    virtual void Unk07() __asm__("fn_7F00E538");
-    virtual void Unk08() __asm__("fn_7F00E534");
-
-    TUINT8 m_aUnk18[0x2C - 0x18];
 };
 
 class TUnk7F00F128 : public TUnk7F00B270 {
