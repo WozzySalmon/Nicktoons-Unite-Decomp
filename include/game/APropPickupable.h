@@ -2,52 +2,75 @@
 #define GAME_APROPPICKUPABLE_H
 
 #include "game/AWorldPropAnimated.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TQuaternion.h"
 #include "toshi/TVector4.h"
 
-// The base of the pickupable props (0x24C bytes). Its unit is
-// game/Unk7F1684F4.cpp, which is still the original's code: the constructor
-// is fn_7F16877C and the destructor fn_7F168968. The main vtable is
-// lbl_80088D08; tools/vtdiff.py against AWorldPropAnimated's gives the
-// overrides below and the eight new slots, 84-91.
+// The base of the pickupable props. Its unit, game/Unk7F1684F4.cpp, is being
+// decompiled as game/APropPickupable.cpp; the constructor is fn_7F16877C and
+// the destructor fn_7F168968. The main vtable is lbl_80088D08;
+// tools/vtdiff.py against AWorldPropAnimated's gives the overrides below and
+// the eight new slots, 84-91.
 class APropPickupable : public AWorldPropAnimated {
     TDECLARE_CLASS();
 
 public:
-    APropPickupable(TINT a_i188, TINT a_i18C, TFLOAT a_f190, TFLOAT a_f1F8, TFLOAT a_f200) __asm__("fn_7F16877C");
-    // fn_7F16859C is the same constructor with its two float arguments fixed
-    // to the constants in that function; APropBreakable calls it.
-    APropPickupable(TINT a_i188, TINT a_i18C) __asm__("fn_7F16859C");
+    APropPickupable(TINT a_i188 = 0, TINT a_i18C = 0);
+    APropPickupable(TINT a_i188, TINT a_i18C, TFLOAT a_f190, TFLOAT a_f1F8, TFLOAT a_f200);
     virtual ~APropPickupable(); // slot 1
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F168BA8"); // slot 11
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F1692E8"); // slot 33
-    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F1689B0"); // slot 34 and TUnk7F13ED24 slot 2
-    virtual void Unk7F084654() __asm__("fn_7F169A2C"); // slot 35
-    virtual TBOOL Unk7F08469C() __asm__("fn_7F16A154"); // slot 48
-    virtual TBOOL Unk7F0846A4() __asm__("fn_7F16A11C"); // slot 49
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34 and TUnk7F13ED24 slot 2
+    virtual void Unk7F084654(); // slot 35
+    virtual TBOOL Unk7F08469C(); // slot 48
+    virtual TBOOL Unk7F0846A4(); // slot 49
 
-    virtual void Unk84() __asm__("fn_7F169844"); // slot 84
-    virtual void Unk85() __asm__("fn_7F16A18C"); // slot 85
-    virtual TBOOL Unk86() __asm__("fn_7F16A194"); // slot 86: APropBomb's slot 49 tests it
-    virtual void Unk87() __asm__("fn_7F16A1AC"); // slot 87
-    // fn_7F168AB8 reads two data blocks (0x40 and 0x10 bytes) through its
-    // first two arguments and two words through the last two.
-    virtual void Unk88(const void *a_pUnk0, const void *a_pUnk1, TINT a_iUnk2, TINT a_iUnk3, TFLOAT a_fUnk4, TFLOAT a_fUnk5) __asm__("fn_7F168AB8"); // slot 88
-    virtual void Unk89() __asm__("fn_7F16A19C"); // slot 89
-    virtual TBOOL Unk90() __asm__("fn_7F16A1A4"); // slot 90: APropBomb's override returns 1
-    virtual void Unk91() __asm__("fn_7F16A034"); // slot 91
+    virtual void Unk84(); // slot 84
+    virtual TINT Unk85(); // slot 85
+    virtual TBOOL Unk86(); // slot 86: APropBomb's slot 49 tests it
+    virtual void Unk87(); // slot 87
+    virtual void Unk88(TVector4 *a_pVectors, TVector4 *a_pVector, const TCHAR *a_szName, TINT a_iUnk18C, TINT a_iUnk1FC); // slot 88
+    virtual TINT Unk89(); // slot 89
+    virtual TBOOL Unk90(); // slot 90: APropBomb's override returns 1
+    virtual void Unk91(); // slot 91
+
+    void Unk7F169CE0(TObject &a_rObject);
+    void Unk7F169F20(TObject &a_rObject);
+    void Unk7F169F7C();
+    ANTWorldEntity *Unk7F169D44();
+    TBOOL Unk7F169EA4(TVector4 *a_pA, TVector4 *a_pB, TVector4 *a_pC);
 
     TVector4 m_vUnk170; // 0x170: zero in the parent's constructor
     TINT m_iUnk180;     // 0x180: APropBomb's helper searches only when it is set
-    TUINT8 m_aUnk184[0x10]; // 0x184..0x193
+    TFLOAT m_fUnk184;   // 0x184: "ObjectWeight"
+    TINT m_iUnk188;     // 0x188
+    TINT m_iUnk18C;     // 0x18C
+    TFLOAT m_fUnk190;   // 0x190
     ANTWorldEntity *m_pUnk194; // 0x194: the player that threw an APropBomb
     TINT m_iUnk198;     // 0x198: the bomb's pickup state
-    TUINT8 m_aUnk19C[8]; // 0x19C..0x1A3
+    TINT m_iUnk19C;     // 0x19C
+    TINT m_iUnk1A0;     // 0x1A0
     TINT m_iUnk1A4;     // 0x1A4: APropBomb's helper reports this count
-    TUINT8 m_aUnk1A8[0x204 - 0x1A8]; // 0x1A8..0x203
-    TINT m_iUnk204;     // 0x204
+    TINT m_iUnk1A8;     // 0x1A8: "RespawnOnBreak"
+    TUINT8 m_aUnk1AC[0x4]; // 0x1AC..0x1AF
+    TMatrix44 m_oMat1B0; // 0x1B0: the identity matrix
+    TINT m_iUnk1F0;      // 0x1F0
+    TFLOAT m_fUnk1F4;    // 0x1F4
+    TFLOAT m_fUnk1F8;    // 0x1F8
+    TINT m_iUnk1FC;      // 0x1FC: "CanBeThrown"
+    TFLOAT m_fUnk200;    // 0x200
+    TINT m_iUnk204;      // 0x204
     ANTWorldEntity *m_pUnk208; // 0x208: the entity the bomb hit
-    TUINT8 m_aUnk20C[0x250 - 0x20C]; // 0x20C..0x24F: TClass size 0x250
+    TINT m_iUnk20C;      // 0x20C: 1 while a target is being pulled in
+    ANTWorldEntity *m_pUnk210; // 0x210: the target entity
+    TUINT8 m_aUnk214[0xC]; // 0x214..0x21F
+    TQuaternion m_qUnk220; // 0x220: the identity quaternion
+    TQuaternion m_qUnk230; // 0x230: the identity quaternion
+    TFLOAT m_fUnk240;      // 0x240
+    TFLOAT m_fUnk244;      // 0x244
+    TINT m_iUnk248;        // 0x248
+    TUINT8 m_aUnk24C[0x4]; // 0x24C..0x24F
 };
 
 #endif

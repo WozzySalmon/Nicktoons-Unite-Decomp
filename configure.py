@@ -746,6 +746,7 @@ config.libs = [
             Object(NonMatching, "game/APhaseSoldierSummon.cpp"),
             Object(NonMatching, "game/AControllerRemovedState.cpp"),
             Object(NonMatching, "game/APlayerSchedule.cpp"),
+            Object(NonMatching, "game/APropPickupable.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

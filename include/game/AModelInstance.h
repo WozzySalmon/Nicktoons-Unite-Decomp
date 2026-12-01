@@ -65,6 +65,8 @@ public:
     // Marks its skin materials (fn_7F05D180 reads no arguments but this).
     void Unk7F05D180() __asm__("fn_7F05D180");
     void Unk7F05D870() __asm__("fn_7F05D870");
+    // Checks whether the model has a skin material (fn_7F05C628).
+    TBOOL Unk7F05C628() __asm__("fn_7F05C628");
     void Unk7F05C808() __asm__("fn_7F05C808");
     // Writes the transform from a direction vector (APickupLife's slot 14).
     void Unk7F05BD54(const TVector4 &a_rVec, const TVector4 &a_rDir) __asm__("fn_7F05BD54");

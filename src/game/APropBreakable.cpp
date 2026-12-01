@@ -83,7 +83,7 @@ void APropBreakable::Unk92(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec,
 {
     TMatrix44 oMatrix = a_rcMatrix;
     TVector4 oVec = a_rcVec;
-    APropPickupable::Unk88(&oMatrix, &oVec, 1, 1, a_rcVec.y, a_rcVec.w);
+    APropPickupable::Unk88(&oMatrix.AsBasisVector4(BASISVECTOR_RIGHT), &oVec, (const TCHAR *)a_iUnk1, 1, 1);
 
     Unk7F16C368("empty");
     Unk7F16C240();

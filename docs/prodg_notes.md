@@ -11037,3 +11037,21 @@ Older notes above use names that are gone; read them as:
   are gone and their callers pass it. `AAIBehaviour::Unk7F1B97F0` takes a
   `TVector4 *` out parameter. `fn_7F2913C4` is declared once, in
   `TUnk7F2913C4.h`.
+- `game/APropPickupable.cpp` (was `game/Unk7F1684F4.cpp`) is real source,
+  NonMatching (17 of 30 functions match). APropPickupable is the pickupable
+  prop base (0x250 bytes, 16-aligned): a rigid-body force at 0x170, the
+  `"ObjectWeight"`, `"BreakOnThrow"`, `"DamageEnemies"`, `"Respawn"`,
+  `"RespawnOnBreak"` and `"CanBeThrown"` properties, a collision trace that
+  pushes the prop and a search for a nearby respawn point. Its vtables are
+  `lbl_80088D08` (primary), `lbl_80088FF0` (TObject) and `lbl_80088CE8`
+  (TUnk7F13ED24).
+- Slots 85 (`fn_7F16A18C`) and 89 (`fn_7F16A19C`) return `TINT` (the asm
+  loads the word into r3, and APropBomb reads it). Slot 88 (`fn_7F168AB8`)
+  takes a matrix, a vector, a name and two ints and passes them on to slot 81.
+  The two-argument constructor is `fn_7F16859C`, the five-argument one
+  `fn_7F16877C`.
+- This unit holds two source files: `AEntityHash::Unk7F07596C`, the callback
+  `fn_7F168320`/`fn_7F168354`/`fn_7F168398` and the vtables `lbl_80058A38`
+  and `lbl_800883E8` belong to the earlier one (now in
+  `game/Unk7F1617F0.cpp`). The original destructor `fn_7F168968` stores that
+  file's vtables (`lbl_800887E8`, `lbl_800887C8`, `lbl_80088810`).
