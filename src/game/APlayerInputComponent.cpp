@@ -144,7 +144,7 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
         m_iUnk38 = 0;
     }
     if (m_iUnk54 != 0) {
-        pPlayer->Unk7F09C968();
+        pPlayer->Unk7F09C968(0);
         m_iUnk54 = 0;
     }
     if (m_iUnk58 != 0) {
@@ -152,7 +152,7 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
         m_iUnk58 = 0;
     }
     if (m_iUnk5C != 0) {
-        pPlayer->Unk7F09C968();
+        pPlayer->Unk7F09C968(1);
         m_iUnk5C = 0;
     }
     if (m_iUnk60 != 0) {

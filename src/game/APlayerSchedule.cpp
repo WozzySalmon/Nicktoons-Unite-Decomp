@@ -229,7 +229,7 @@ TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
             return 0;
         if ((static_cast<APlayerEntity *>(m_pUnk0C))->m_iUnk174 != 0) {
             (static_cast<APlayerEntity *>(m_pUnk0C))->Unk7F0803D4(0);
-            TUnk80195C40::ms_pSingleton->Unk7F19526C((static_cast<APlayerEntity *>(m_pUnk0C))->m_pUnk318, 0);
+            TUnk80195C40::ms_pSingleton->Unk7F19526C((static_cast<APlayerEntity *>(m_pUnk0C))->m_pUnk318);
         }
         (static_cast<APlayerEntity *>(m_pUnk0C))->Unk7F0A2D5C();
         return 1;

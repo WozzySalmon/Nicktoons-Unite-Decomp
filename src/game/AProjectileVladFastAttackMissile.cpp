@@ -22,7 +22,7 @@ AProjectileVladFastAttackMissile::AProjectileVladFastAttackMissile()
     : AProjectile(0x14), m_oUnk50(this, 0xFFD3FCFF, 5.0f),
       m_oUnk60(),
       m_oHelper80(0, 0x51, &lbl_8019721C, &lbl_80196F4C, -0x93,
-                  g_pUnk80195B1C->m_pUnk10, g_pUnk80195B1C->m_pUnk10->m_fUnk50)
+                  g_pUnk80195B1C->m_pUnk10->m_fUnk50)
 {
     m_pUnk78 = TNULL;
 

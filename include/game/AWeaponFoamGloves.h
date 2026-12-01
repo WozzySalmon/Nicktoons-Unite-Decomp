@@ -89,7 +89,8 @@ extern TVector4 s_oFoamGloveScale;
 extern const TFLOAT s_fFoamGloveAngle;
 extern TFLOAT s_fFoamGlovesAimCache;
 extern TINT s_iFoamGlovesAimInitialised;
-extern TUINT8 lbl_801970FC[] __asm__("lbl_801970FC");
-extern TUINT8 lbl_80196F48[] __asm__("lbl_80196F48");
+// 4-byte pooled names in .sbss (the code reaches them through r13).
+extern TPString8 lbl_801970FC __asm__("lbl_801970FC");
+extern TPString8 lbl_80196F48 __asm__("lbl_80196F48");
 
 #endif

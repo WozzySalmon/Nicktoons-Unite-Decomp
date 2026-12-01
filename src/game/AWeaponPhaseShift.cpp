@@ -76,7 +76,7 @@ void AWeaponPhaseShift::Unk7F18BA0C(TFLOAT a_fDeltaTime)
             if (pEntity->m_iUnk2E4 + pEntity->m_iUnk2F4 <= 0) {
                 m_fUnk18 = 0.0f;
                 pEntity->Unk7F0803D4(0);
-                pManager->Unk7F19526C(pEntity->m_pUnk318, 0);
+                pManager->Unk7F19526C(pEntity->m_pUnk318);
                 pEntity->Unk7F0A55FC();
                 TUnk80195958::ms_pSingleton->Unk7F06E690(5);
                 TUnk80195958::ms_pSingleton->Unk7F06E780();
@@ -605,7 +605,7 @@ void TUnk80195C40::Unk7F195204(TINT a_iPlayer)
     Unk7F1966F4();
 }
 
-void TUnk80195C40::Unk7F19526C(TINT a_iPlayer, TINT a_iValue)
+void TUnk80195C40::Unk7F19526C(TINT a_iPlayer)
 {
     TINT iValue = Unk7F196394(a_iPlayer, 0);
     TINT *pWeapon = &m_oUnk4.m_aiUnk278[1];

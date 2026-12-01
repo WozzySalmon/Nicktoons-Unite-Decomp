@@ -62,7 +62,9 @@ public:
     TPString8 m_strUnkEC;           // 0xEC: APropGeneratorMain passes it to PlayAnimation
     TUINT8 m_aUnkF0[0x118 - 0xF0];  // 0xF0..0x117
     TUINT8 m_ucUnk118;              // 0x118: APropShakable clears bit 6 on its spawned entity
-    TUINT8 m_aUnk119[0x148 - 0x119]; // 0x119..0x147
+    TUINT8 m_aUnk119[0x11C - 0x119]; // 0x119..0x11B
+    TINT m_iUnk11C;          // 0x11C: APropWater checks it before taking a player
+    TUINT8 m_aUnk120[0x148 - 0x120]; // 0x120..0x147
     TFLOAT m_fUnk148;               // 0x148 (0x158 in AEnemy)
     TFLOAT m_fUnk14C;               // 0x14C (0x15C in AEnemy)
 };

@@ -174,7 +174,7 @@ public:
     // Slot 66: ACrystalFireCrack passes TVector4(0.4f, 0.3f, 0.4f, 1.0f).
     virtual void Unk7F082B04(const TVector4 &a_rcColour) __asm__("fn_7F082B04"); // slot 66
     virtual void Unk7F084794() __asm__("fn_7F084794"); // slot 67
-    virtual void Unk7F084798() __asm__("fn_7F084798"); // slot 68
+    virtual void Unk7F084798(TINT, TINT, TINT) __asm__("fn_7F084798"); // slot 68: ABob's override reads r4-r6
     // The original returns a float from 0x80055068 (AActorCosmo returns
     // 0.8f from its own constant in this slot).
     virtual TFLOAT Unk7F08479C() __asm__("fn_7F08479C"); // slot 69

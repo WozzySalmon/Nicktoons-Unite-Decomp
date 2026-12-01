@@ -87,7 +87,8 @@ public:
     TFLOAT m_fUnk13C;      // 0x13C
     TUINT8 m_aUnk140[0x154 - 0x140]; // 0x140..0x153
     TFLOAT m_fUnk154;      // 0x154: the ghost fist's speed when flag 4 is set
-    TUINT8 m_aUnk158[0x180 - 0x158]; // 0x158..0x17F
+    TUINT8 m_aUnk158[0x17C - 0x158]; // 0x158..0x17B
+    TFLOAT m_fUnk17C;      // 0x17C: ABob's slot 158 reads it through the singleton
     TFLOAT m_fUnk180;      // 0x180: phase-soldier charge timing (read by APhaseSoldierSummon)
     TFLOAT m_fUnk184;      // 0x184
     TFLOAT m_fUnk188;      // 0x188
@@ -144,7 +145,7 @@ public:
     TUnk8019599CEntry *m_pUnk00; // 0x0
     TUINT8 m_aUnk04[0x4];        // 0x4
     TUnk8019599CEntry *m_pUnk08; // 0x8: AJimmyBehaviour's slot 25 reads it
-    TUnk8019599CInner *m_pUnk0C; // 0xC
+    TUnk8019599CInner *m_pUnk0C; // 0xC: ABob copies the pointer into its 0x17C
     TUINT8 m_aUnk10[0x10];       // 0x10..0x1F
     TUnk8019599CInner *m_pUnk20; // 0x20: AJellyFishSchedule's slot 17 reads its 0x94
     TUINT8 m_aUnk24[0x8];        // 0x24..0x2B

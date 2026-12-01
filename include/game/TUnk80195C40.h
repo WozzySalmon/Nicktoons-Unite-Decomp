@@ -21,7 +21,7 @@ public:
     TINT Unk7F195104(TINT a_iPlayer, TINT a_iGroup);
     void Unk7F19519C(TINT a_iPlayer);
     void Unk7F195204(TINT a_iPlayer);
-    void Unk7F19526C(TINT a_iPlayer, TINT a_iValue);
+    void Unk7F19526C(TINT a_iPlayer);
     void Unk7F1952B4();
     void Unk7F195E80();
     void Unk7F196138();

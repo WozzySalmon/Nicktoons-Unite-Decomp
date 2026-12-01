@@ -50,7 +50,7 @@ public:
     virtual void Unk7F084724(TVector4 &a_rOut) __asm__("fn_7F07F8D8"); // slot 61
     virtual void Unk7F082B04(const TVector4 &a_rcColour) __asm__("fn_7F07AEAC"); // slot 66
     virtual void Unk7F084794() __asm__("fn_7F07C818"); // slot 67
-    virtual void Unk7F084798() __asm__("fn_7F08053C"); // slot 68
+    virtual void Unk7F084798(TINT, TINT, TINT) __asm__("fn_7F08053C"); // slot 68
 
     virtual TBOOL Unk7F080388() __asm__("fn_7F080388"); // slot 81: AGameState tests it before adding a controller
     virtual void Unk7F0803B0() __asm__("fn_7F0803B0"); // slot 82
@@ -66,11 +66,11 @@ public:
     virtual void Unk7F07EBF0() __asm__("fn_7F07EBF0"); // slot 90
     virtual TFLOAT Unk7F0803C0() __asm__("fn_7F0803C0"); // slot 91: returns 1.5f
     virtual TINT Unk7F0803CC() __asm__("fn_7F0803CC"); // slot 92: fn_7F0803CC returns the word at 0x164
-    virtual TINT Unk7F07EB70() __asm__("fn_7F07EB70"); // slot 93: the ghost masks its bits
+    virtual TINT Unk7F07EB70(TINT) __asm__("fn_7F07EB70"); // slot 93: returns -1; ABob's maps 0x85/0x86 to 0x2B
     // AWeaponPhaseShift passes 0 in r4 to slot 94 (fn_7F196EB4).
     virtual TINT Unk7F0803D4(TINT a_iUnk) __asm__("fn_7F0803D4"); // slot 94
     // fn_7F0803DC stores r4 at 0x174.
-    virtual void Unk7F0803DC(TINT a_iState) __asm__("fn_7F0803DC"); // slot 95
+    virtual TBOOL Unk7F0803DC(TINT a_iState) __asm__("fn_7F0803DC"); // slot 95: returns 1
     virtual void Unk7F07CB10() __asm__("fn_7F07CB10"); // slot 96
     virtual TINT Unk7F08045C() __asm__("fn_7F08045C"); // slot 97: APropBreakable subtracts its result
     virtual void Unk7F07DD00(TINT a_iUnk, const TVector4 *a_pUnk) __asm__("fn_7F07DD00"); // slot 98
@@ -92,7 +92,7 @@ public:
     // fn_7F10AAC8 compares this slot's float result with the task's time.
     virtual TFLOAT Unk7F080490(TINT a_iUnk) __asm__("fn_7F080490"); // slot 114
     virtual TFLOAT Unk7F080494() __asm__("fn_7F080494"); // slot 115
-    virtual void Unk7F0804A0() __asm__("fn_7F0804A0"); // slot 116
+    virtual TBOOL Unk7F0804A0() __asm__("fn_7F0804A0"); // slot 116: returns 1
     virtual void Unk7F0804A8() __asm__("fn_7F0804A8"); // slot 117
     virtual void Unk7F0804B0() __asm__("fn_7F0804B0"); // slot 118
     virtual void Unk7F0804B8() __asm__("fn_7F0804B8"); // slot 119
@@ -108,7 +108,7 @@ public:
     virtual void Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut) __asm__("fn_7F07BE88"); // slot 126
     virtual void Unk7F0804F8() __asm__("fn_7F0804F8"); // slot 127
     virtual void Unk7F080504() __asm__("fn_7F080504"); // slot 128
-    virtual void Unk7F07B170() __asm__("fn_7F07B170"); // slot 129
+    virtual TBOOL Unk7F07B170() __asm__("fn_7F07B170"); // slot 129: 0 in states 0-2 and 15-16, else 1
     virtual void Unk7F079A08() __asm__("fn_7F079A08"); // slot 130
     virtual void Unk7F079990() __asm__("fn_7F079990"); // slot 131
     virtual void Unk7F07A364() __asm__("fn_7F07A364"); // slot 132
@@ -130,6 +130,7 @@ public:
 
     // Component setup helpers (their code is in game/Unk7F0768D4.cpp).
     void Unk7F079494() __asm__("fn_7F079494");
+    void Unk7F0794EC() __asm__("fn_7F0794EC");
     void Unk7F079564() __asm__("fn_7F079564");
     void Unk7F07A5C4(TINT a_iUnk) __asm__("fn_7F07A5C4");
     // Called by AGiantClam's constructor before its other components.

@@ -19,7 +19,13 @@ public:
     static void InitialiseClass();
     static void DeinitialiseClass();
     static TClass ms_oClass; // "TObject"
+
+    // Inline in OpenBarnyard. TSTRIPPED drops the copy GCC writes in
+    // toshi/TObject.cpp (the original linker removed it).
+    TBOOL IsExactly(const TClass *a_pClass) const TSTRIPPED;
 };
+
+inline TBOOL TObject::IsExactly(const TClass *a_pClass) const { return GetClass() == a_pClass; }
 
 // Declares a class's TClass object and the functions it is built from (as
 // OpenBarnyard's TDECLARE_CLASS). GetClass is const as in OpenBarnyard: the

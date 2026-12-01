@@ -126,8 +126,8 @@ void AWeaponFoamGloves::Unk7F18BA14(void *a_pEntity)
         TString8 oName("karateglove_l_locator", 0);
         m_iUnk14 = m_pUnk28->Unk7F05C1C0(oName);
     }
-    m_pUnk40 = new TUnk7F1E6BEC(a_pEntity, 0x26, &lbl_801970FC, &lbl_80196F48, -0xB1, TNULL, 1.0f);
-    m_pUnk44 = new TUnk7F1E6BEC(a_pEntity, 0x26, &lbl_801970FC, &lbl_80196F48, -0xB1, TNULL, 1.0f);
+    m_pUnk40 = new TUnk7F1E6BEC(a_pEntity, 0x26, &lbl_801970FC, &lbl_80196F48, -0xB1, 1.0f);
+    m_pUnk44 = new TUnk7F1E6BEC(a_pEntity, 0x26, &lbl_801970FC, &lbl_80196F48, -0xB1, 1.0f);
     m_pEntity = a_pEntity;
 }
 

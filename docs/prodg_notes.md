@@ -11785,3 +11785,37 @@ Findings worth keeping:
     .data range with a cyclic link-order error (the unit has no .data symbols),
     so only .rodata/.sdata/.bss are applied to splits.txt. The unit's own
     .sdata values are class-prefixed statics in its compiled object.
+- `game/ABob.cpp` (was `game/Unk7F08B5CC.cpp`) is linked as NonMatching. It is
+  Bob's 0x5C0-byte `APlayerEntity`, with the wand, water spray, foam gloves,
+  spatula and karate state, the soak timer/driplestones, and the 37 pooled
+  animation names in its static initialiser. What matches: the TClass
+  registration, the static initialiser's instruction stream, the component and
+  schedule factories, the small slot overrides (soak tests, weapon selection,
+  sound calls) and the destructor's weapon-release order.
+- The unit's vtable is `lbl_80056260` and the TObject-side one is
+  `lbl_800568A8`; both were renamed in `symbols.txt`. ABob's own data starts at
+  0x540; the fields at 0x158..0x4E0 live in `ANTCharEntity.h` and
+  `APlayerEntity.h`, so those headers gained the fields ABob reads.
+- The constructor's first call passes the player id 2 and one of the two
+  pooled locator names at `lbl_80196E84`/`lbl_80196E8C`, selected by
+  `lbl_80195920`. The first float pair at 0x590/0x59C comes from
+  `lbl_80056168`/`lbl_8005616C`, not a literal 0.0f; several other tuning
+  floats are likewise loaded from this unit's `.rodata`.
+- The `TPString8Static` objects must be constructed after the `TClass` in the
+  static initialiser; GCC emits static initialisers in source order, so the
+  `TDEFINE_CLASS` line precedes the string definitions.
+- Several large functions still differ: the constructor and destructor,
+  `fn_7F08BDF8`/`fn_7F08C208`/`fn_7F08C5E0` (the animation-breakpoint handler),
+  `fn_7F08D2C4` (the karate/weapon change), `fn_7F08E154`, `fn_7F08E3C8`,
+  `fn_7F08E640`, `fn_7F08F470` and `fn_7F08F924`. Their bodies are drafts
+  built from `build/context.md`, not matches.
+- Shared-slot signatures in the parent headers were left at main's values:
+  changing slot 138/140 to `(TINT, void *)` broke the matching units
+  `AGiantClam.cpp` and `APhaseSoldier.cpp`, and adding virtual declarations to
+  `APlayerEntity.h` shifted the vtable slot used by `AFlyThroughState.cpp`
+  (two bytes in `vmtext.bin`). The extra parent functions this unit calls are
+  declared as non-virtual members with their original `__asm__` names.
+- The remaining self-check findings are the ten long functions listed above
+  (their bodies are drafts or stubs) and the two `.rodata` constants at
+  `0x800561E4`/`0x80056AE0`, whose bytes belong to this unit but cannot be
+  placed correctly while those functions differ.

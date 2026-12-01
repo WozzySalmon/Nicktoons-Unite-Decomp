@@ -97,7 +97,7 @@ void AGhostBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
         ANTCharEntity *pEntity = (ANTCharEntity *)m_pUnk0C;
         ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk13(pEntity->m_fUnk15C * pEntity->m_fUnk160 + pEntity->m_fUnk15C);
         AEnemy *pEnemy = Unk7F0D9640();
-        TINT iFlags = static_cast<ANTCharEntity *>(pEnemy)->Unk7F07EB70();
+        TINT iFlags = static_cast<ANTCharEntity *>(pEnemy)->Unk7F0803CC();
         static_cast<ANTCharEntity *>(pEnemy)->m_iUnk164 = iFlags & ~4;
     } else {
         AAIBehaviour::Unk7F1B7740(a_iUnk, a_pUnk);

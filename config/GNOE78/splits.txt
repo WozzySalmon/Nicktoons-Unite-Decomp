@@ -629,10 +629,12 @@ game/Unk7F08ADB0.cpp:
 	.ctors      start:0x7F314A8C end:0x7F314A90
 	.dtors      start:0x7F315374 end:0x7F315378
 
-game/Unk7F08B5CC.cpp:
+game/ABob.cpp:
 	.vmtext     start:0x7F08B5CC end:0x7F090440
 	.ctors      start:0x7F314A90 end:0x7F314A94
 	.dtors      start:0x7F315378 end:0x7F31537C
+	.rodata     start:0x800560E0 end:0x80056AE8
+	.bss        start:0x80126D64 end:0x80126F50
 
 game/Unk7F090440.cpp:
 	.vmtext     start:0x7F090440 end:0x7F0958F0

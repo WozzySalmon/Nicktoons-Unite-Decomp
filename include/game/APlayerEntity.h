@@ -19,7 +19,50 @@ public:
     static TClass ms_oClass;
 
     // The first argument is stored at 0x318, the name goes to ANTCharEntity.
-    APlayerEntity(void *a_pUnk318, const TPString8 &a_rName) __asm__("fn_7F09B190");
+    APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName) __asm__("fn_7F09B190");
+    virtual ~APlayerEntity(); // slot 1 (symbols.txt: _._13APlayerEntity)
+
+    // APlayerEntity's overrides of ANTCharEntity's slots (the argument lists
+    // are the parent's). Its unit, game/Unk7F09B16C.cpp, is still the
+    // original's code; without these, a player class's vtable would hold
+    // the parent's functions in these slots.
+    virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F09F7A0"); // slot 14
+    virtual void Unk7F083414(void *a_pUnk, TINT a_iCount) __asm__("fn_7F0A5820"); // slot 20
+    virtual TINT Unk7F083358() __asm__("fn_7F0A5740"); // slot 21
+    virtual TVector4 *Unk7F084640() __asm__("fn_7F09F6FC"); // slot 28
+    virtual TVector4 Unk7F0847A8() __asm__("fn_7F09F718"); // slot 29
+    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F0A13D8"); // slot 33
+    virtual void Unk7F084654() __asm__("fn_7F09B544"); // slot 35
+    virtual TFLOAT Unk7F0846AC() __asm__("fn_7F0A76DC"); // slot 50
+    virtual void Unk7F0803B0() __asm__("fn_7F0A7658"); // slot 82
+    virtual void Unk7F07DB44() __asm__("fn_7F0A4EBC"); // slot 83
+    virtual TBOOL Unk7F07DB8C() __asm__("fn_7F0A7680"); // slot 84
+    virtual TINT Unk7F0803D4(TINT a_iUnk) __asm__("fn_7F0A7624"); // slot 94
+    virtual TINT Unk7F08045C() __asm__("fn_7F0A763C"); // slot 97
+    virtual void Unk7F07DD00(TINT a_iUnk, const TVector4 *a_pUnk) __asm__("fn_7F0A61F8"); // slot 98
+    virtual TBOOL Unk7F080464() __asm__("fn_7F0A7644"); // slot 104
+    virtual TBOOL Unk7F08046C() __asm__("fn_7F0A764C"); // slot 105
+    virtual void Unk7F07F678(TINT a_iUnk) __asm__("fn_7F0A4E68"); // slot 109
+    virtual void Unk7F07DA44(TINT a_iUnk) __asm__("fn_7F0A33AC"); // slot 122
+    virtual void Unk7F0804E0() __asm__("fn_7F0A3AEC"); // slot 124
+    virtual void Unk7F0804EC() __asm__("fn_7F0A3B64"); // slot 125
+    virtual void Unk7F079814() __asm__("fn_7F09B89C"); // slot 135
+
+    // Other functions in this unit, declared with their addresses so that
+    // the vtable keeps the original layout.
+    void Unk7F09F92C(TINT, TINT, TINT) __asm__("fn_7F09F92C");
+    void Unk7F09D9F8(TFLOAT) __asm__("fn_7F09D9F8");
+    void Unk7F09BD5C(TINT) __asm__("fn_7F09BD5C");
+    void Unk7F0A07C4(TINT, TFLOAT) __asm__("fn_7F0A07C4");
+    TBOOL Unk7F0A6934(TINT a_iState) __asm__("fn_7F0A6934");
+    void Unk7F09F0B0(TINT a_iUnk) __asm__("fn_7F09F0B0");
+    void Unk7F0A2C20() __asm__("fn_7F0A2C20");
+    void Unk7F09D9A8() __asm__("fn_7F09D9A8");
+    void Unk7F0A2564(TINT, TINT, TINT) __asm__("fn_7F0A2564");
+    void Unk7F0A6EC8(TINT) __asm__("fn_7F0A6EC8");
+    void Unk7F0A1BC4(TINT, void *) __asm__("fn_7F0A1BC4");
+    void Unk7F0A20B8(TINT, void *) __asm__("fn_7F0A20B8");
+    void Unk7F0A1DC0(TFLOAT) __asm__("fn_7F0A1DC0");
 
     void Unk7F0A0190(TINT a_iUnk) __asm__("fn_7F0A0190");
     // AWeaponPhaseShift reads the weapon state and clears the collision mask.
@@ -49,39 +92,39 @@ public:
     // Distance from this player's translation to the current camera.
     TFLOAT Unk7F07E8F8() __asm__("fn_7F07E8F8");
 
-    virtual void Unk7F09FC4C() __asm__("fn_7F09FC4C"); // slot 145
-    virtual void Unk7F0A2B08() __asm__("fn_7F0A2B08"); // slot 146
-    virtual void Unk7F09CFE4() __asm__("fn_7F09CFE4"); // slot 147
+    virtual void Unk7F09FC4C(TINT) __asm__("fn_7F09FC4C"); // slot 145: ABob's constructor passes 0
+    virtual TBOOL Unk7F0A2B08() __asm__("fn_7F0A2B08"); // slot 146
+    virtual TBOOL Unk7F09CFE4() __asm__("fn_7F09CFE4"); // slot 147
     virtual void Unk7F09B9C8() __asm__("fn_7F09B9C8"); // slot 148
-    virtual void Unk7F09C968() __asm__("fn_7F09C968"); // slot 149
+    virtual void Unk7F09C968(TINT) __asm__("fn_7F09C968"); // slot 149
     virtual void Unk7F09D14C() __asm__("fn_7F09D14C"); // slot 150
     virtual void Unk7F0A2D5C() __asm__("fn_7F0A2D5C"); // slot 151
     virtual void Unk7F0A2DE0() __asm__("fn_7F0A2DE0"); // slot 152
     virtual void Unk7F09C650() __asm__("fn_7F09C650"); // slot 153
     virtual void Unk7F0A3AE0() __asm__("fn_7F0A3AE0"); // slot 154
-    virtual void Unk7F0A3BDC() __asm__("fn_7F0A3BDC"); // slot 155
+    virtual TBOOL Unk7F0A3BDC() __asm__("fn_7F0A3BDC"); // slot 155
     virtual void Unk7F0A3CFC() __asm__("fn_7F0A3CFC"); // slot 156
     virtual void Unk7F0A3D8C() __asm__("fn_7F0A3D8C"); // slot 157
-    virtual void Unk158() = 0; // slot 158: pure
+    virtual TFLOAT Unk158() = 0; // slot 158: pure
     virtual void Unk7F0A7654() __asm__("fn_7F0A7654"); // slot 159
-    virtual void Unk7F0A56A8() __asm__("fn_7F0A56A8"); // slot 160
+    virtual TBOOL Unk7F0A56A8() __asm__("fn_7F0A56A8"); // slot 160
     virtual void Unk7F0A706C() __asm__("fn_7F0A706C"); // slot 161
-    virtual void Unk7F0A76E4() __asm__("fn_7F0A76E4"); // slot 162
-    virtual void Unk7F09C768() __asm__("fn_7F09C768"); // slot 163
+    virtual void Unk7F0A76E4(TINT) __asm__("fn_7F0A76E4"); // slot 162
+    virtual TBOOL Unk7F09C768(TINT) __asm__("fn_7F09C768"); // slot 163
     virtual void Unk7F09BDF0() __asm__("fn_7F09BDF0"); // slot 164
     virtual void Unk7F09D298() __asm__("fn_7F09D298"); // slot 165
     virtual void Unk7F0A2F74() __asm__("fn_7F0A2F74"); // slot 166
     virtual void Unk7F0A76E8() __asm__("fn_7F0A76E8"); // slot 167
-    virtual void Unk7F0A76EC() __asm__("fn_7F0A76EC"); // slot 168
+    virtual void Unk7F0A76EC(TINT) __asm__("fn_7F0A76EC"); // slot 168
     virtual void Unk7F09D7D0() __asm__("fn_7F09D7D0"); // slot 169
     virtual void Unk7F0A76F0() __asm__("fn_7F0A76F0"); // slot 170
     virtual void Unk7F0A76F8() __asm__("fn_7F0A76F8"); // slot 171
     virtual void Unk7F0A76FC() __asm__("fn_7F0A76FC"); // slot 172
     virtual void Unk7F09D4EC() __asm__("fn_7F09D4EC"); // slot 173
     virtual void Unk7F09C758() __asm__("fn_7F09C758"); // slot 174
-    virtual void Unk7F09C7FC() __asm__("fn_7F09C7FC"); // slot 175
+    virtual TBOOL Unk7F09C7FC() __asm__("fn_7F09C7FC"); // slot 175
     virtual void Unk7F0A3240() __asm__("fn_7F0A3240"); // slot 176: AFlyThroughState::OnInsertion calls it
-    virtual void Unk7F0A3260() __asm__("fn_7F0A3260"); // slot 177
+    virtual TBOOL Unk7F0A3260() __asm__("fn_7F0A3260"); // slot 177
     virtual void Unk7F0A3318() __asm__("fn_7F0A3318"); // slot 178
     virtual void Unk7F0A3E30() __asm__("fn_7F0A3E30"); // slot 179
     virtual void Unk7F0A3E70() __asm__("fn_7F0A3E70"); // slot 180
@@ -96,12 +139,12 @@ public:
     virtual void Unk7F0A4400() __asm__("fn_7F0A4400"); // slot 189
     virtual void Unk7F0A46B0() __asm__("fn_7F0A46B0"); // slot 190
     virtual void Unk7F0A4940() __asm__("fn_7F0A4940"); // slot 191
-    virtual void Unk7F0A7708() __asm__("fn_7F0A7708"); // slot 192
-    virtual void Unk7F0A7710() __asm__("fn_7F0A7710"); // slot 193
+    virtual TBOOL Unk7F0A7708() __asm__("fn_7F0A7708"); // slot 192
+    virtual void Unk7F0A7710(TINT) __asm__("fn_7F0A7710"); // slot 193
     virtual void Unk7F0A7714() __asm__("fn_7F0A7714"); // slot 194
-    virtual void Unk195() = 0; // slot 195: pure
-    virtual void Unk7F0A771C() __asm__("fn_7F0A771C"); // slot 196
-    virtual void Unk7F0A7724() __asm__("fn_7F0A7724"); // slot 197
+    virtual const TCHAR *Unk195() = 0; // slot 195: pure; returns the character's name ("Bob")
+    virtual TINT Unk7F0A771C() __asm__("fn_7F0A771C"); // slot 196
+    virtual TINT Unk7F0A7724(TINT) __asm__("fn_7F0A7724"); // slot 197
     virtual void Unk7F0A772C() __asm__("fn_7F0A772C"); // slot 198
 
     TUINT8 m_aUnk2E0[0x4];        // 0x2E0..0x2E3
@@ -114,17 +157,36 @@ public:
     TINT m_iUnk310;                // 0x310: read by APlayerInputComponent's camera-key handler
     TINT m_iUnk314;                // 0x314: player id copied by APickup2
     TINT m_pUnk318;                // 0x318: the player index used for respawns
-    TUINT8 m_aUnk31C[0x4];         // 0x31C..0x31F
+    TINT m_iUnk31C;                // 0x31C: animation state
     APropBomb *m_pUnk320;         // 0x320: the bomb a player is carrying
-    TUINT8 m_aUnk324[0x1C];          // 0x324..0x33F
+    TUINT8 m_aUnk324[0xC];           // 0x324..0x32F
+    TVector4 m_vUnk330;              // 0x330: carried prop transform
     TINT m_iUnk340;                  // 0x340: the player's held prop flag
-    TUINT8 m_aUnk344[0x44C - 0x344]; // 0x344..0x44B
+    TINT m_iUnk344;                  // 0x344
+    TUINT8 m_aUnk348[0x380 - 0x348]; // 0x348..0x37F
+    TINT m_iUnk380;                  // 0x380
+    TFLOAT m_fUnk384;                // 0x384
+    TUINT8 m_aUnk388[0x3A8 - 0x388]; // 0x388..0x3A7
+    void *m_pUnk3A8;                 // 0x3A8
+    TUINT8 m_aUnk3AC[0x4];           // 0x3AC..0x3AF
+    void *m_pUnk3B0;                 // 0x3B0
+    void *m_pUnk3B4;                 // 0x3B4
+    TUINT8 m_aUnk3B8[0x4];           // 0x3B8..0x3BB
+    TINT m_iUnk3BC;                  // 0x3BC
+    TUINT8 m_aUnk3C0[0x8];           // 0x3C0..0x3C7
+    TINT m_iUnk3C8;                  // 0x3C8
+    TINT m_iUnk3CC;                  // 0x3CC
+    TINT m_iUnk3D0;                  // 0x3D0
+    TUINT8 m_aUnk3D4[0x444 - 0x3D4]; // 0x3D4..0x443
+    TINT m_iUnk444;                  // 0x444
+    TUINT8 m_aUnk448[0x44C - 0x448]; // 0x448..0x44B
     TUnk7F0AEAF8 *m_pUnk44C;       // 0x44C: ADannyBehaviour's slot 25
     TUINT8 m_aUnk450[0x4DC - 0x450]; // 0x450..0x4DB
     TINT m_iUnk4DC;                // 0x4DC: ATriggerCounter's slot 43
     void *m_pUnk4E0;               // 0x4E0: the entity whose slot 24 APlayerInputComponent reads
-    TUINT8 m_aUnk4E4[0x528 - 0x4E4]; // 0x4E4..0x527
-    TUINT32 m_uiFlags528;          // 0x528: set by AHardDeathZone
+    TUINT8 m_aUnk4E4[0x524 - 0x4E4]; // 0x4E4..0x523
+    TINT m_iUnk524;                  // 0x524
+    TUINT32 m_uiFlags528;            // 0x528: set by AHardDeathZone
     TUINT8 m_aUnk52C[0x540 - 0x52C]; // 0x52C..0x53F (the TClass size is 0x540)
 };
 

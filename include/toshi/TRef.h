@@ -73,7 +73,6 @@ private:
         // test, then its virtual destructor through the vtable at 0xB8).
         if (m_pPtr && m_pPtr->DecRefCount() == 0)
             m_pPtr->Delete();
-        m_pPtr = TNULL;
     }
 
     T *m_pPtr;

@@ -1,12 +1,111 @@
 #ifndef GAME_ABOB_H
 #define GAME_ABOB_H
 
-#include "toshi/TObject.h"
+#include "game/APlayerEntity.h"
 
-// Placeholder: APropWater's slot 32 tests hit objects against this class
-// (its TClass is at _4ABob.ms_oClass in symbols.txt).
-class ABob : public TObject {
+// Bob, one of the four player characters (0x5C0 bytes, parent
+// APlayerEntity). Its unit, game/Unk7F08B5CC.cpp, registers the class with
+// TClass. No Toshi decomp has this class, so its own functions are named
+// after their vtable slots or their addresses. The overrides keep the
+// shared slot names and argument lists from the parent headers.
+class ABob : public APlayerEntity {
     TDECLARE_CLASS();
+
+public:
+    ABob();
+    virtual ~ABob(); // slot 1
+
+    // Overrides of shared slots, in vtable order. The parent function is
+    // named in the comment; the types are the parent's declarations.
+    virtual void Unk6(TINT, ASSeq *, TINT); // slot 6
+    virtual void Unk7F082B5C(TFLOAT); // slot 11
+    virtual TINT Unk7F084614(); // slot 17
+    virtual void Unk7F08461C(TINT); // slot 18
+    virtual void Unk7F084810(TINT, TFLOAT); // slot 25
+    virtual TFLOAT Unk7F082CE0(); // slot 36
+    virtual void Unk7F084690(); // slot 46
+    virtual void Unk7F084708(); // slot 55
+    virtual void Unk7F084798(TINT, TINT, TINT); // slot 68
+    // Inline: GCC writes it after the static initialiser, and its 0.4f
+    // after the static initialiser's constants.
+    virtual TFLOAT Unk7F08479C() // slot 69
+    {
+        TFLOAT f = 0.4f;
+        return f - f;
+    }
+    virtual TINT Unk7F07EB70(TINT); // slot 93
+    virtual TBOOL Unk7F0803DC(TINT); // slot 95
+    virtual TBOOL Unk7F0804A0(); // slot 116
+    virtual void Unk7F079990(); // slot 131
+    virtual void Unk7F07A364(); // slot 132
+    virtual void Unk7F07C2F0(TINT); // slot 133
+    virtual void *Unk7F079730(); // slot 134
+    virtual void Unk7F0797A4(); // slot 136
+    virtual void Unk7F080534(class AAnimationBreakpoint *, void *); // slot 138
+    virtual void Unk7F07BB8C(class AAnimationBreakpoint *, void *); // slot 140
+    virtual void Unk7F07C86C(TFLOAT); // slot 141
+    virtual TBOOL Unk7F0A2B08(); // slot 146
+    virtual TBOOL Unk7F09CFE4(); // slot 147
+    virtual void Unk7F09C968(TINT); // slot 149
+    virtual TBOOL Unk7F0A3BDC(); // slot 155
+    virtual TFLOAT Unk158(); // slot 158: pure in the parent
+    virtual void Unk7F0A7654(); // slot 159
+    virtual TBOOL Unk7F0A56A8(); // slot 160
+    virtual void Unk7F0A76E4(TINT); // slot 162
+    virtual TBOOL Unk7F09C768(TINT); // slot 163
+    virtual void Unk7F0A76E8(); // slot 167
+    virtual void Unk7F0A76EC(TINT); // slot 168
+    virtual void Unk7F0A76F8(); // slot 171
+    virtual TBOOL Unk7F09C7FC(); // slot 175
+    virtual void Unk7F0A3240(); // slot 176
+    virtual TBOOL Unk7F0A3260(); // slot 177
+    virtual void Unk7F0A7704(); // slot 188
+    virtual TBOOL Unk7F0A7708(); // slot 192
+    virtual void Unk7F0A7710(TINT); // slot 193
+    virtual const TCHAR *Unk195(); // slot 195: pure in the parent
+    virtual TINT Unk7F0A771C(); // slot 196
+    virtual TINT Unk7F0A7724(TINT); // slot 197
+    virtual void Unk7F08E640(TINT *); // slot 199: new in ABob
+
+    // Other members of this unit (address names).
+    void Unk7F08CED4();
+    void Unk7F08D040();
+    TBOOL Unk7F08D0C4(TINT);
+    void Unk7F08D1A0();
+    void Unk7F08DCC4();
+    void Unk7F08DEE0(TFLOAT);
+    void Unk7F08E034();
+    void Unk7F08E154();
+    TBOOL Unk7F08E9F0();
+    void Unk7F08F1C8(TINT);
+    TBOOL Unk7F08F2E0();
+    TBOOL Unk7F08FB54();
+
+    // ABob's own data starts at 0x540; the fields below 0x540 are in
+    // ANTCharEntity.h and APlayerEntity.h.
+    TINT m_iUnk540;    // 0x540: the head joint
+    TINT m_iUnk544;    // 0x544: the emitter joint
+    void *m_pUnk548;   // 0x548: the wand
+    void *m_pUnk54C;   // 0x54C: the water spray
+    void *m_pUnk550;   // 0x550: the foam gloves
+    void *m_pUnk554;   // 0x554: the spatula
+    class TUnk7F1F53C4 *m_pUnk558; // 0x558: the karate trail effect
+    TINT m_iUnk55C;    // 0x55C: 0 or 1 (soaked)
+    AAnimatableObject *m_pUnk560; // 0x560: the soaked model
+    TINT m_iUnk564;    // 0x564
+    TINT m_iUnk568;    // 0x568
+    TINT m_iUnk56C;    // 0x56C
+    TINT m_iUnk570[8]; // 0x570..0x58F: drip joint names
+    TFLOAT m_fUnk590;  // 0x590: the soak timer
+    TINT m_iUnk594;    // 0x594: the drip particle system (fn_7F233D80 looks it up)
+    TINT m_iUnk598;    // 0x598
+    TFLOAT m_fUnk59C;  // 0x59C: the soak level
+    TINT m_iUnk5A0;    // 0x5A0: the last random karate animation
+    TINT m_iUnk5A4;    // 0x5A4
+    TINT m_iUnk5A8;    // 0x5A8
+    TINT m_iUnk5AC;    // 0x5AC
+    TINT m_iUnk5B0;    // 0x5B0
+    TUINT8 m_aUnk5B4[0xC]; // 0x5B4..0x5BF (the TClass size is 0x5C0)
 };
 
 #endif
