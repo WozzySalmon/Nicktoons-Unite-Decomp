@@ -3443,10 +3443,12 @@ toshi/TGUITextureAnimation.cpp:
 	.rodata     start:0x800AD1B0 end:0x800AD228
 	.bss        start:0x8012EA38 end:0x8012EA68
 
-game/Unk7F284E8C.cpp:
+toshi/PProperties.cpp:
 	.vmtext     start:0x7F284E8C end:0x7F2867F0
 	.ctors      start:0x7F31513C end:0x7F315140
 	.dtors      start:0x7F3159E4 end:0x7F3159E8
+	.rodata     start:0x800AD238 end:0x800AD280
+	.bss        start:0x8012EA68 end:0x8012EA98
 
 toshi/PPropertyBlock.cpp:
 	.vmtext     start:0x7F2867F0 end:0x7F2869F8

@@ -757,6 +757,7 @@ config.libs = [
         "toshi",
         [
             Object(Matching, "toshi/TObject.cpp"),
+            Object(NonMatching, "toshi/PProperties.cpp"),
             Object(NonMatching, "toshi/TGUIStretch5x1Component.cpp"),
             Object(NonMatching, "toshi/TGUIInputContext.cpp"),
             Object(NonMatching, "toshi/TGUIDeserialisable.cpp"),

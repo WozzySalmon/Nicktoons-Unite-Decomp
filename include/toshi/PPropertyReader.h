@@ -18,6 +18,8 @@ class PPropertyValueArray;
 class PPropertyWriter;
 class TPString16;
 class TVector4;
+class TQuaternion;
+
 
 // A property's value (OpenBarnyard's PPropertyValue): its type is a TClass.
 class PPropertyValue {
@@ -88,7 +90,9 @@ public:
     // blocks' Load before reading token values.
     PPropertyValue() __asm__("fn_7F28A998");
     PPropertyValue(TINT a_iValue);
+    PPropertyValue(TUINT32 a_uiValue) __asm__("fn_7F28A9C4");
     PPropertyValue(TFLOAT a_fValue);
+    PPropertyValue(PPropertyName *a_pName) __asm__("fn_7F28AC80");
     PPropertyValue(const TPString8 &a_rString);
     PPropertyValue(PProperties *a_pProperties) __asm__("fn_7F28AAC4");
     PPropertyValue(unsigned char a_bValue) __asm__("fn_7F28A9EC");
@@ -99,8 +103,22 @@ public:
     PPropertyValue(const PPropertyValue &a_rOther) __asm__("fn_7F28AD38");
     ~PPropertyValue();
 
+    TBOOL GetBooleanValue(TBOOL &a_rOut) const __asm__("fn_7F28BC04");
+    TBOOL GetIntegerValue(TINT &a_rOut) const __asm__("fn_7F28BB14");
+    TBOOL GetValue(TUINT32 &a_rOut) const __asm__("fn_7F28BB64");
+    TBOOL GetValue(TFLOAT &a_rOut) const __asm__("fn_7F28BBB4");
+    TBOOL GetValue(TPString8 &a_rOut) const __asm__("fn_7F28BC54");
+    TBOOL GetTVector4(TVector4 &a_rOut) const __asm__("fn_7F28BCF8");
+    TBOOL Unk7F28BD48(TQuaternion &a_rOut) const __asm__("fn_7F28BD48");
+
     const TClass *m_pType; // 0x0
-    TUINT32 m_uValue;      // 0x4: OpenBarnyard's union of the values
+    union {
+        TINT m_iValue;
+        TUINT32 m_uiValue;
+        TFLOAT m_fValue;
+        TBOOL m_bValue;
+        void *m_pValue;
+    } m_uValue; // 0x4: raw value payload
 };
 
 // An array of values (OpenBarnyard's PPropertyValueArray, 0x14 bytes). As
@@ -110,7 +128,7 @@ class PPropertyValueArray : public TRefCounted, public TArray<PPropertyValue> {
 public:
     // OpenBarnyard's (not called by the code decompiled so far).
     PPropertyValueArray() : TArray<PPropertyValue>(0, 0) {}
-    PPropertyValueArray(TINT a_iSize);
+    PPropertyValueArray(TINT a_iSize) : TArray<PPropertyValue>(a_iSize, a_iSize) {}
 
     PPropertyValue *GetValue(TINT a_iIndex) { return &(*this)[a_iIndex]; }
     // OpenBarnyard's (fn_7F28C8FC): the array holds values of a_pType when
@@ -118,10 +136,68 @@ public:
     TBOOL CanBeTypeArray(const TClass *a_pType, TINT a_iSize) __asm__("fn_7F28C8FC");
 };
 
+// The raw forms read from a TTRB property symbol.
+struct TUnk7F284EE0 {
+    const TCHAR *m_szName;     // 0x0
+    const TCHAR *m_szSubName;  // 0x4
+};
+
+struct TUnk7F285290 {
+    TINT m_iUnk0;              // 0x0
+    const TCHAR *m_szString;   // 0x4
+};
+
+// Raw property value record (8 bytes) converted by TUnk7F284E8C::Unk7F2852D8.
+// m_iType is 0..7; the payload at +4 is read according to that tag.
+// The m_oString overlay covers the whole record (case 7 passes it to Unk7F285290).
+struct TUnk7F2852D8Value {
+    union {
+        struct {
+            TINT m_iType; // 0x0
+            union {
+                TINT m_iValue;
+                TUINT32 m_uiValue;
+                TFLOAT m_fValue;
+                void *m_pSymbol;
+                TUnk7F284EE0 *m_pName;
+                struct TUnk7F284FCC *m_pArray;
+                const TCHAR *m_szString;
+            } m_uValue; // 0x4
+        } m_sRaw;
+        TUnk7F285290 m_oString; // 0x0: case 7
+    };
+};
+
+struct TUnk7F284FCC {
+    TUnk7F2852D8Value *m_pValues; // 0x0
+    TINT m_iCount;                // 0x4
+};
+
+struct TUnk7F2854F0Entry {
+    const TUnk7F284EE0 *m_pName;       // 0x0
+    const TUnk7F2852D8Value *m_pValue; // 0x4
+};
+
+class TUnk7F284E8C {
+public:
+    static PProperties *Unk7F284E8C(void *a_pSymbol);
+    static PPropertyName *Unk7F284EE0(const TUnk7F284EE0 &a_rcName);
+    static PPropertyValueArray *Unk7F284FCC(const TUnk7F284FCC &a_rcValues);
+    static TPString8 Unk7F285290(const TUnk7F285290 &a_rcString);
+    static PPropertyValue *Unk7F2852D8(const TUnk7F2852D8Value &a_rcValue);
+
+    TINT m_iUnk0;                  // 0x0
+    TUnk7F2854F0Entry *m_pEntries; // 0x4
+    TINT m_iCount;                  // 0x8
+};
+
 // A named value in a PProperties list (OpenBarnyard's PProperty): the list
 // node, then the name and the value.
 class PProperty : public TDList<PProperty>::TNode {
 public:
+    PProperty(const PPropertyName &a_rcName, const PPropertyValue &a_rcValue);
+    ~PProperty() {}
+
     const PPropertyName &GetName() const { return m_oName; }
     const PPropertyValue &GetValue() const { return m_oValue; }
 
@@ -130,79 +206,180 @@ public:
 };
 
 class PProperties : public TObject, public TRefCounted {
+    TDECLARE_CLASS();
+
 public:
-    // The constructor and destructor are out of line here (OpenBarnyard's
-    // versions) and keep their addresses.
-    PProperties() __asm__("fn_7F285684");
-    PProperties(PProperties *a_pParent) __asm__("fn_7F2856DC");
+    PProperties();
+    PProperties(PProperties *a_pParent);
     virtual ~PProperties();
-    void Sort() __asm__("fn_7F285CF4");
 
-    // The named property's value if it has type a_pType, else TNULL. Two
-    // functions with the same code: by the getters' order below, the first
-    // (fn_7F285B58) is the optional one.
-    const PPropertyValue *GetOptionalProperty(const TPString8 &a_rcName, const TClass *a_pType) const
-        __asm__("fn_7F285B58");
-    const PPropertyValue *GetOptionalProperty(const TPString8 &a_rcName, const TPString8 &a_rcSubName, const TClass *a_pType) const
-        __asm__("fn_7F285BF8");
-    const PPropertyValue *GetRequiredProperty(const TPString8 &a_rcName, const TClass *a_pType) const
-        __asm__("fn_7F285BA8");
+    void Clear();
+    const PPropertyValue *GetProperty(const PPropertyName &a_rcName) const;
+    const PPropertyValue *GetProperty(const TPString8 &a_rcName) const;
+    const PPropertyValue *GetProperty(const TPString8 &a_rcName, const TPString8 &a_rcSubName) const;
 
-    // Getters as in OpenBarnyard: each reads the named property's value
-    // into a_rOut and returns whether it could. Here they are small
-    // functions that call a shared one with a flag (0 or 1) that nothing
-    // reads: OpenBarnyard's a_bRequired, whose check is compiled out. The
-    // Optional ones (0, 7 functions) come first, as in OpenBarnyard, and the
-    // callers agree: properties with a default (MaxAge, -1) use 0, those
-    // without (MinAge, Name, Type, Class) use 1.
-    // TBOOL is an int here, so the TBOOL getters can't be overloads of
-    // the TINT ones: they get their own name.
-    TBOOL GetOptionalPropertyBool(TBOOL &a_rOut, const TPString8 &a_rcName) const
-        __asm__("fn_7F286320");
-    TBOOL GetOptionalPropertyValue(TINT &a_rOut, const TPString8 &a_rcName) const
-        __asm__("fn_7F286344");
-    TBOOL GetOptionalPropertyValue(TFLOAT &a_rOut, const TPString8 &a_rcName) const
-        __asm__("fn_7F28638C");
-    TBOOL GetOptionalPropertyValue(TPString8 &a_rOut, const TPString8 &a_rcName) const
-        __asm__("fn_7F2863B0");
-    TBOOL GetRequiredPropertyValue(TINT &a_rOut, const TPString8 &a_rcName) const
-        __asm__("fn_7F286440");
-    TBOOL GetRequiredPropertyValue(TFLOAT &a_rOut, const TPString8 &a_rcName) const
-        __asm__("fn_7F286464");
-    TBOOL GetRequiredPropertyValue(TPString8 &a_rOut, const TPString8 &a_rcName) const
-        __asm__("fn_7F286488");
-    // The reader's vector getter writes the three components of a vector
-    // (AParticleAttractor::Create), leaving its fourth alone.
-    TBOOL GetRequiredPropertyValue(TVector4 &a_rOut, const TPString8 &a_rcName) const
-        __asm__("fn_7F2864AC");
+    void AddProperty(const PPropertyName &a_rcName, const PPropertyValue &a_rcValue);
+    void AddProperty(const TPString8 &a_rcName, const PPropertyValue &a_rcValue);
+    void AddProperty(const TPString8 &a_rcName, const TPString8 &a_rcSubName,
+                     const PPropertyValue &a_rcValue);
+    void AddCommentedProperty(const PPropertyName &a_rcName, const PPropertyValue &a_rcValue,
+                              const TPString8 &a_rcComment);
 
-    // OpenBarnyard's (fn_7F285A44).
-    // Advances the property iterator (a_iState is the word at this+0xC).
-    PProperties *Unk7F285CBC(const TPString8 &a_rcName, void **a_ppState) const __asm__("fn_7F285CBC");
+    const PProperty *FindProperty(const TPString8 &a_rcName,
+                                  TDList<PProperty>::Iterator &a_rIt) const;
+    PProperties *Unk7F285CBC(const TPString8 &a_rcName, void **a_ppState) const;
 
-    void AddProperty(const TPString8 &a_rcName, const PPropertyValue &a_rcValue)
-        __asm__("fn_7F285A44");
-    void AddProperty(const TPString8 &a_rcName, const TPString8 &a_rcSubName, const PPropertyValue &a_rcValue)
-        __asm__("fn_7F285A94");
+    const PPropertyValue *GetOptionalProperty(const TPString8 &a_rcName,
+                                               const TClass *a_pType) const;
+    const PPropertyValue *GetRequiredProperty(const TPString8 &a_rcName,
+                                               const TClass *a_pType) const;
+    const PPropertyValue *GetOptionalProperty(const TPString8 &a_rcName,
+                                               const TPString8 &a_rcSubName,
+                                               const TClass *a_pType) const;
+    PProperties *Unk7F2862CC(const TPString8 &a_rcName);
 
-    // Reads a property block out of a TTRB symbol (OpenBarnyard's
-    // PPropertyBlock's loader is not in this build).
-    static TBOOL Unk7F2854F0(void *a_pSymbol, PProperties &a_rOut) __asm__("fn_7F2854F0");
-    // Finds the named child of a property block, in its own pool.
-    PProperties *Unk7F2862CC(const TPString8 &a_rcName) __asm__("fn_7F2862CC");
+    TBOOL GetOptionalPropertyBool(TBOOL &a_rOut, const TPString8 &a_rcName) const;
+    TBOOL GetOptionalPropertyValue(TINT &a_rOut, const TPString8 &a_rcName) const;
+    TBOOL GetOptionalPropertyValue(TUINT32 &a_rOut, const TPString8 &a_rcName) const;
+    TBOOL GetOptionalPropertyValue(TFLOAT &a_rOut, const TPString8 &a_rcName) const;
+    TBOOL GetOptionalPropertyValue(TPString8 &a_rOut, const TPString8 &a_rcName) const;
+    TBOOL GetOptionalPropertyValue(TVector4 &a_rOut, const TPString8 &a_rcName) const;
+    TBOOL GetOptionalPropertyValue(TQuaternion &a_rOut, const TPString8 &a_rcName) const;
+    TBOOL GetRequiredPropertyBool(TBOOL &a_rOut, const TPString8 &a_rcName) const;
+    TBOOL GetRequiredPropertyValue(TINT &a_rOut, const TPString8 &a_rcName) const;
+    TBOOL GetRequiredPropertyValue(TFLOAT &a_rOut, const TPString8 &a_rcName) const;
+    TBOOL GetRequiredPropertyValue(TPString8 &a_rOut, const TPString8 &a_rcName) const;
+    TBOOL GetRequiredPropertyValue(TVector4 &a_rOut, const TPString8 &a_rcName) const;
 
-    // OpenBarnyard's GetProperty, by name and by property name. The first
-    // builds a PPropertyName and calls the second.
-    const PPropertyValue *GetProperty(const TPString8 &a_rcName) const __asm__("fn_7F2858A4");
-    const PPropertyValue *GetProperty(const PPropertyName &a_rcName) const __asm__("fn_7F285944");
+    void Sort();
 
-    // OpenBarnyard's layout: the parent, an intrusive list of properties and
-    // their count.
-    TDList<PProperty> &GetProperties() { return m_llProperties; }
+    TBOOL Unk7F2864D0(TBOOL &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const;
+    TBOOL Unk7F286520(TINT &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const;
+    TBOOL Unk7F286570(TUINT32 &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const;
+    TBOOL Unk7F2865C0(TFLOAT &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const;
+    TBOOL Unk7F286610(TPString8 &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const;
+    TBOOL Unk7F286660(TVector4 &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const;
+    TBOOL Unk7F2866B0(TQuaternion &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const;
+
+    // Reads a property block out of a TTRB symbol.
+    static TBOOL Unk7F2854F0(void *a_pSymbol, PProperties &a_rOut);
+
+    TDList<PProperty> &GetProperties() TSTRIPPED;
 
     PProperties *m_pParent;           // 0x8
     TDList<PProperty> m_llProperties; // 0xC
     TINT m_iNumProperties;            // 0x14
+};
+
+inline TDList<PProperty> &PProperties::GetProperties() { return m_llProperties; }
+
+// The temporary sorted array used only by Sort (OpenBarnyard's
+// PPropertySortedArray). Its TArray base has the original's four-word layout.
+struct PPropertySortEntry {
+    PPropertySortEntry() {}
+    ~PPropertySortEntry() {}
+    PPropertySortEntry &operator=(const PPropertySortEntry &a_rOther)
+    {
+        m_oName = a_rOther.m_oName;
+        pProperty = a_rOther.pProperty;
+        return *this;
+    }
+    PPropertyName m_oName; // 0x0
+    PProperty *pProperty;  // 0x8
+};
+
+class PPropertySortedArray {
+public:
+    PPropertySortedArray(TINT a_iGrowSize) : m_oEntries(a_iGrowSize, 0) {}
+    ~PPropertySortedArray() {}
+
+    TINT FindInsertIndex(const PPropertyName &a_rcName, TBOOL &a_rbFound) const
+    {
+        TINT iLow = 0;
+        TINT iHigh = m_oEntries.Size() - 1;
+        a_rbFound = TFALSE;
+        while (iLow <= iHigh) {
+            TINT iMiddle = (iLow + iHigh) / 2;
+            const PPropertyName &rcEntryName = m_oEntries[iMiddle].m_oName;
+            TINT iResult = rcEntryName.GetName().CompareStrings(a_rcName.GetName());
+            if (iResult == 0) {
+                if (rcEntryName.GetSubName().GetString8().Length() == 0)
+                    iResult = -1;
+                else if (a_rcName.GetSubName().GetString8().Length() == 0)
+                    iResult = 1;
+                else
+                    iResult = rcEntryName.GetSubName().CompareStrings(a_rcName.GetSubName());
+            }
+            if (iResult > 0) {
+                iHigh = iMiddle - 1;
+            } else if (iResult < 0) {
+                iLow = iMiddle + 1;
+            } else {
+                TINT iIndex = iMiddle + 1;
+                while (iIndex <= iHigh) {
+                    const PPropertyName &rcNextName = m_oEntries[iIndex].m_oName;
+                    TINT iNextResult = rcNextName.GetName().CompareStrings(a_rcName.GetName());
+                    if (iNextResult == 0) {
+                        if (rcNextName.GetSubName().GetString8().Length() == 0)
+                            iNextResult = -1;
+                        else if (a_rcName.GetSubName().GetString8().Length() == 0)
+                            iNextResult = 1;
+                        else
+                            iNextResult = rcNextName.GetSubName().CompareStrings(a_rcName.GetSubName());
+                    }
+                    if (iNextResult != 0)
+                        break;
+                    iIndex++;
+                }
+                a_rbFound = TTRUE;
+                return iIndex;
+            }
+        }
+        return iLow;
+    }
+
+    void InsertEmpty(TINT a_iIndex, TINT a_iCount)
+    {
+        if (m_oEntries.Size() + a_iCount <= m_oEntries.m_iNumAllocElements) {
+            for (TINT i = m_oEntries.Size() - 1; i >= a_iIndex; i--)
+                m_oEntries[i + a_iCount] = m_oEntries[i];
+            m_oEntries.m_iNumElements += a_iCount;
+            return;
+        }
+
+        TINT iNumAlloc = m_oEntries.m_iNumAllocElements +
+                         ((a_iCount < m_oEntries.m_iGrowSize) ? m_oEntries.m_iGrowSize : a_iCount);
+        PPropertySortEntry *pNewEntries = new PPropertySortEntry[iNumAlloc];
+        TINT iNumOld = m_oEntries.Size();
+        if (m_oEntries.m_pData) {
+            for (TINT i = 0; i < a_iIndex; i++)
+                pNewEntries[i] = m_oEntries[i];
+            for (TINT i = a_iIndex; i < iNumOld; i++)
+                pNewEntries[i + a_iCount] = m_oEntries[i];
+            delete[] m_oEntries.m_pData;
+        }
+        m_oEntries.m_iNumAllocElements = iNumAlloc;
+        m_oEntries.m_pData = pNewEntries;
+        m_oEntries.m_iNumElements += a_iCount;
+    }
+
+    void Insert(const PPropertyName &a_rcName, PProperty *a_pProperty)
+    {
+        PPropertyName oName(a_rcName);
+        TBOOL bFound;
+        TINT iIndex = FindInsertIndex(oName, bFound);
+        InsertEmpty(iIndex, 1);
+        m_oEntries[iIndex].m_oName = oName;
+        m_oEntries[iIndex].pProperty = a_pProperty;
+    }
+
+    TINT GetNumEntries() const { return m_oEntries.Size(); }
+    PProperty *GetProperty(TINT a_iIndex) const { return m_oEntries[a_iIndex].pProperty; }
+    TArray<PPropertySortEntry>::Iterator Begin() { return m_oEntries.Begin(); }
+    TArray<PPropertySortEntry>::Iterator End() { return m_oEntries.End(); }
+
+private:
+    TArray<PPropertySortEntry> m_oEntries;
 };
 
 class PPropertyReader {

@@ -12,8 +12,10 @@ public:
     PPropertyName() __asm__("fn_7F2869F8");
     PPropertyName(const TPString8 &a_rName) __asm__("fn_7F286A0C");
     PPropertyName(const TPString8 &a_rName, const TPString8 &a_rSubName) __asm__("fn_7F286A48");
+    PPropertyName(const PPropertyName &a_rOther) __asm__("fn_7F286AA4");
     ~PPropertyName();
     PPropertyName &operator=(const PPropertyName &a_rOther) __asm__("fn_7F286EC4");
+    TBOOL operator==(const PPropertyName &a_rOther) const __asm__("fn_7F286F98");
 
     // Orders by the pooled name, then by the sub name; an empty sub name
     // sorts before a non-empty one. This comparison is only inlined here.

@@ -10991,3 +10991,37 @@ Older notes above use names that are gone; read them as:
   explicit refcount/Delete sequence that main's `TPString8` doesn't produce.
 - A matching link will need a solution for the vtable of the source file
   before this one in `.rodata` (it sits before the first `bad_alloc`).
+- `toshi/PProperties.cpp` (was `game/Unk7F284E8C.cpp`) has its real source
+  but stays NonMatching: 35 of 52 functions are VERIFIED and the two static
+  wrappers are code-identical (UNVERIFIED until linking). It is OpenBarnyard's
+  property list: an intrusive list of named `PPropertyValue`s, parent blocks,
+  typed lookups/getters, and a sorted temporary array used by `Sort`.
+  - Main now declares the property list as `TDList<PProperty>` and the TTRB
+    loader as `PProperties::Unk7F2854F0(void *, PProperties &)`. The source
+    follows those declarations. The manual tail insertion in both AddProperty
+    cores and the TTRB loader matches; the list traversal/destructor functions
+    do not yet match with main's `TDList` iterator and teardown.
+  - The converter owner is `TUnk7F284E8C`, not `PPropertyReader`. Its raw
+    TTRB records are address-named structs: `TUnk7F284EE0` (name/subname
+    char* pair), `TUnk7F285290` (string record), `TUnk7F2852D8Value` (8-byte
+    raw value: `m_iType` 0..7 at 0, typed payload union at 4, with an
+    `m_oString` overlay for case 7), and `TUnk7F284FCC` (array of raw
+    values). `Unk7F2852D8` takes `const TUnk7F2852D8Value &` and reads typed
+    union members (no casts). Cases 4/6/7 use `new PPropertyValue(...)` and
+    the compiled alloc-before-arg order matches the original asm.
+  - `PPropertyValue` keeps `const TClass *m_pType;` at 0 (as in
+    OpenBarnyard; compared by class pointer by other units) and a value union
+    `m_uValue` at 4 (`m_iValue`/`m_uiValue`/`m_fValue`/`m_bValue`/`m_pValue`).
+    `PProperties::GetProperties()` is a TSTRIPPED inline (the original
+    linker dropped the extra out-of-line copy). `AddCommentedProperty` has no
+    unused `TINT` (r7 unread in the asm).
+  - `TArray::GrowBy` keeps its shared `m_iNumAllocElements <
+    m_iNumElements + a_iGrowBy` form.
+  - Main's `unsigned char` boolean constructor keeps the BOOL and INT
+    constructors distinct even though `TBOOL` and `TINT` are both int.
+  - Typed property filtering uses the original `GetType`/`IsType` calls, not
+    direct reads of `m_pType`. `Sort` compares alphabetically
+    (`CompareStrings`), not pooled-pointer order, and rebuilds the list through
+    a `TArray` iterator.
+  - `TFileLexerUTF8::Token` keeps its original union (`m_iValue`/`m_fValue`/
+    `m_pString`), untouched.
