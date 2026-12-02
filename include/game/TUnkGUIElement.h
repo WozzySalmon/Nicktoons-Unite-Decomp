@@ -31,6 +31,9 @@ public:
     // and are drawn below the others.
     void AddChildHead(TUnkGUIElement *a_pChild) __asm__("fn_7F2AC310");
     void AddChildTail(TUnkGUIElement *a_pChild) __asm__("fn_7F2AC354");
+    // The first child (TNULL: none) and the one after a_pChild.
+    TUnkGUIElement *GetFirstChild() __asm__("fn_7F2AC3E8");
+    TUnkGUIElement *GetNextChild(TUnkGUIElement *a_pChild) __asm__("fn_7F2AC408");
     void Unk7F2AC3C0(TUnkGUIElement *a_pChild1, TUnkGUIElement *a_pChild2) __asm__("fn_7F2AC3C0");
     void Unk7F2AC9D8(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F2AC9D8");
     void Unk7F2AE610(TINT a_iUnk) __asm__("fn_7F2AE610");

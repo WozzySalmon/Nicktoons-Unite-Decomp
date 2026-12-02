@@ -110,7 +110,6 @@ public:
     TUnk7F1D2778(TUnk7F1D08E0 *a_pOwner) __asm__("fn_7F1D2778");
     virtual ~TUnk7F1D2778();
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void Unk2() __asm__("fn_7F2AC498");
     virtual void Render();
 
     TBOOL Unk7F1D2A54() __asm__("fn_7F1D2A54");
