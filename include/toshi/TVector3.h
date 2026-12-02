@@ -20,6 +20,11 @@ public:
     TVector3(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) { Set(a_fX, a_fY, a_fZ); }
 
     TFLOAT MagnitudeSq() const { return x * x + y * y + z * z; }
+    // OpenBarnyard's.
+    static TFLOAT DotProduct(const TVector3 &a_rcVec1, const TVector3 &a_rcVec2)
+    {
+        return a_rcVec1.x * a_rcVec2.x + a_rcVec1.y * a_rcVec2.y + a_rcVec1.z * a_rcVec2.z;
+    }
 
     // OpenBarnyard's inline helpers.
     void Add(const TVector3 &a_rcVec)

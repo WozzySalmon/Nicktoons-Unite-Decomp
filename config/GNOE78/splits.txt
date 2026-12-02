@@ -3700,9 +3700,11 @@ game/Unk7F28F5D8.cpp:
 	.vmtext     start:0x7F28F5D8 end:0x7F292AE8
 	.ctors      start:0x7F315158 end:0x7F31515C
 
-game/Unk7F292AE8.cpp:
+toshi/TMatrix44.cpp:
 	.vmtext     start:0x7F292AE8 end:0x7F293CE8
 	.ctors      start:0x7F31515C end:0x7F315160
+	.rodata     start:0x800ADF30 end:0x800ADFB0
+	.bss        start:0x8012EE10 end:0x8012EE90
 
 toshi/Unk7F293CE8.cpp:
 	.vmtext     start:0x7F293CE8 end:0x7F293F68

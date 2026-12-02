@@ -100,7 +100,6 @@ void Unk80015744(void *a_pData, TUINT a_uiSize) __asm__("fn_80015744");
 void Unk8003E508(const TUnk30 *a_pData, TINT a_iUnk) __asm__("fn_8003E508");
 
 void Unk800156E8(void *a_pData, TUINT a_uiSize) __asm__("fn_800156E8");
-void Unk7F292C28(void *a_pContext, void *a_pUnk0, TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, void *a_pUnk1, void *a_pUnk2) __asm__("fn_7F292C28");
 void Unk8003C1F4(void *a_pTexture, void *a_pData, TUINT16 a_uiW, TUINT16 a_uiH, TUINT a_uiType, TUINT a_ui0, TUINT a_ui1, TUINT a_ui2) __asm__("fn_8003C1F4");
 void Unk8003C488(void *a_pTexture, TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4, TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2) __asm__("fn_8003C488");
 void Unk8003C7DC(void *a_pOut, void *a_pData, TUINT a_ui0, TUINT16 a_ui1) __asm__("fn_8003C7DC");

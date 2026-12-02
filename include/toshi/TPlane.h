@@ -2,6 +2,7 @@
 #define TOSHI_TPLANE_H
 
 #include "toshi/TVector3.h"
+#include "toshi/TVector4.h"
 
 // A plane: its normal and its distance from the origin (0x10 bytes), as in
 // OpenToshi. The code is in src/toshi/TPlane.cpp.
@@ -17,6 +18,10 @@ public:
     // OpenToshi has, and what the other is, can't be seen.
     void Unk7F2948EC(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3) __asm__("fn_7F2948EC");
     void Unk7F294944(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3) __asm__("fn_7F294944");
+
+    // The plane as a vector: the normal, then the distance (OpenToshi's).
+    TVector4 &AsVector4() { return *(TVector4 *)this; }
+    const TVector4 &AsVector4() const { return *(const TVector4 *)this; }
 
     TVector3 m_Normal;  // 0x0
     TFLOAT m_fDistance; // 0xC

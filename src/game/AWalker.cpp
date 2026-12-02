@@ -837,7 +837,7 @@ void AWalker::Unk7F084708()
     vFace.Multiply(vFace, 0.4f);
     vFace.y -= 0.5f;
     TVector4 vLookAt;
-    TMatrix44::Unk7F293550(vLookAt, mTransform, vFace);
+    TMatrix44::TransformVector(vLookAt, mTransform, vFace);
     TMatrix44 mBasis;
     mBasis.Unk7F2933F8(pChar->Unk7F084050(), TVector4::VEC_NEGY);
     m_oShield890.Unk7F083FF4(mBasis);

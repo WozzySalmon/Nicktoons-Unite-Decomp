@@ -734,7 +734,6 @@ TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 // a_rOut = a_rcVector rotated by a_rcMatrix, without the translation. The
 // code reads only these three arguments (TMatrix44.h declares it with the
 // skin shader's longer list).
-void Unk7F2935F4(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector) __asm__("fn_7F2935F4");
 
 // The entity the link builder probes the world with: a plain world entity
 // with a green colour (its constructor and destructor are inline).
@@ -934,7 +933,7 @@ void AAINetwork::Unk7F1B0888(TVector3 **a_ppVertices, const TMatrix44 &a_rcTrans
     TVector4 vNormal;
     vNormal.AsVector3() = oPlane.m_Normal;
     TVector4 vWorldNormal;
-    TMatrix44::Unk7F293658(vWorldNormal, a_rcTransform, vNormal);
+    TMatrix44::RotateVector(vWorldNormal, a_rcTransform, vNormal);
     if (vWorldNormal.y > -g_fProbeGroundCos)
         return;
 
@@ -975,7 +974,7 @@ void AAINetwork::Unk7F1B0888(TVector3 **a_ppVertices, const TMatrix44 &a_rcTrans
         TVector3 avWorld[3];
         TVector4 vMiddle(0.0f, 0.0f, 0.0f, 1.0f);
         for (TINT i = 0; i < 3; i++) {
-            Unk7F2935F4(avWorld[i], a_rcTransform, *a_ppVertices[i]);
+            TMatrix44::RotateVector(avWorld[i], a_rcTransform, *a_ppVertices[i]);
             vMiddle.AsVector3() += avWorld[i];
         }
         vMiddle.Multiply(0.33333334f);

@@ -44,7 +44,8 @@ public:
     void Unk7F294BB0(const TVector4 &a_rcAxis, TFLOAT a_fAngle) __asm__("fn_7F294BB0");
     void SetRotation(const TVector3 &a_rcAxis, TFLOAT a_fAngle);
     static void Slerp(TQuaternion &a_rOut, const TQuaternion &a_rStart, const TQuaternion &a_rEnd, TFLOAT a_fProgress);
-    // Reads a matrix and writes a quaternion (game/Unk7F292AE8.cpp).
+    // Reads a matrix and writes a quaternion (TMatrix44::Unk7F293890 in
+    // src/toshi/TMatrix44.cpp, OpenToshi's MatToQuat).
     void Unk7F293890(const TMatrix44 &a_rMatrix) __asm__("fn_7F293890");
     // q * v * conjugate(q). Neither matches yet: four registers of the
     // vector's loads differ.

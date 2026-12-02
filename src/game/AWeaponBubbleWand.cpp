@@ -54,7 +54,7 @@ void AWeaponBubbleWand::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     APropBomb *pEntity = m_pUnk1C;
     TVector4 *pVec = pEntity->Unk7F084640();
     TVector4 oOut(0.0f, pVec->y, pVec->z, pVec->w);
-    TMatrix44::Unk7F293550(oOut, oMatrix, oOut);
+    TMatrix44::TransformVector(oOut, oMatrix, oOut);
     pEntity->Unk7F084118(oOut);
 }
 

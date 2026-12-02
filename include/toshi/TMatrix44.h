@@ -16,71 +16,121 @@ enum BASISVECTOR {
     BASISVECTOR_TRANSLATION
 };
 
-// Toshi's 4x4 matrix (0x40 bytes), with only what the skeleton code uses.
-// The code is in game/Unk7F292AE8.cpp, not decompiled yet: the functions
-// keep their address names.
+// Toshi's 4x4 matrix (0x40 bytes), as in OpenToshi (de Blob). The code is
+// in src/toshi/TMatrix44.cpp, in the order of the declarations below; the
+// functions not verified yet keep their address names.
 class TMatrix44 {
 public:
-    // The identity matrix (OpenJPOG's IDENTITY), in .bss: the static
-    // initialiser of game/Unk7F292AE8.cpp (fn_7F293C00) writes it, and the
-    // zero matrix after it (lbl_8012EE50).
-    static TMatrix44 IDENTITY __asm__("lbl_8012EE10");
+    // Defined first: GCC 2.95 doesn't inline a member function into an
+    // inline function defined before it in the class.
+    void Set(TFLOAT a_f11, TFLOAT a_f12, TFLOAT a_f13, TFLOAT a_f14, TFLOAT a_f21, TFLOAT a_f22, TFLOAT a_f23,
+             TFLOAT a_f24, TFLOAT a_f31, TFLOAT a_f32, TFLOAT a_f33, TFLOAT a_f34, TFLOAT a_f41, TFLOAT a_f42,
+             TFLOAT a_f43, TFLOAT a_f44)
+    {
+        m_f11 = a_f11;
+        m_f12 = a_f12;
+        m_f13 = a_f13;
+        m_f14 = a_f14;
+        m_f21 = a_f21;
+        m_f22 = a_f22;
+        m_f23 = a_f23;
+        m_f24 = a_f24;
+        m_f31 = a_f31;
+        m_f32 = a_f32;
+        m_f33 = a_f33;
+        m_f34 = a_f34;
+        m_f41 = a_f41;
+        m_f42 = a_f42;
+        m_f43 = a_f43;
+        m_f44 = a_f44;
+    }
+
+    // The element in row a_iRow, column a_iCol.
+    TFLOAT &Get(TINT a_iRow, TINT a_iCol) { return (&m_f11)[a_iRow * 4 + a_iCol]; }
+    const TFLOAT &Get(TINT a_iRow, TINT a_iCol) const { return (&m_f11)[a_iRow * 4 + a_iCol]; }
 
     TMatrix44() {}
+    TMatrix44(TFLOAT a_f11, TFLOAT a_f12, TFLOAT a_f13, TFLOAT a_f14, TFLOAT a_f21, TFLOAT a_f22, TFLOAT a_f23,
+              TFLOAT a_f24, TFLOAT a_f31, TFLOAT a_f32, TFLOAT a_f33, TFLOAT a_f34, TFLOAT a_f41, TFLOAT a_f42,
+              TFLOAT a_f43, TFLOAT a_f44)
+    {
+        Set(a_f11, a_f12, a_f13, a_f14, a_f21, a_f22, a_f23, a_f24, a_f31, a_f32, a_f33, a_f34, a_f41, a_f42, a_f43,
+            a_f44);
+    }
 
-    void Identity() __asm__("fn_7F292AE8");
-    // this = a_rcLeft * a_rcRight (the order is a guess).
-    void Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_rcRight) __asm__("fn_7F292D00");
-    // Sets the rotation part from a quaternion.
-    void SetFromQuaternion(const TQuaternion &a_rcQuat) __asm__("fn_7F293AD0");
-    // Inverts a matrix without scale in place (TCameraObject::Render).
-    void InvertOrthogonal() __asm__("fn_7F292DCC");
+    // The identity matrix and the zero matrix, in .bss: the file's static
+    // initialiser (fn_7F293C00) writes them.
+    static TMatrix44 IDENTITY;
+    static TMatrix44 ZERO __asm__("lbl_8012EE50");
+
+    void Identity();
     // this = the inverse of a_rcMatrix, which has no scale.
-    void InvertOrthogonal(const TMatrix44 &a_rcMatrix) __asm__("fn_7F292B58");
-    // a_rOut = a_rcPlane transformed by a_rcMatrix (no scale).
-    static void TransformPlaneOrthogonal(TPlane &a_rOut, const TMatrix44 &a_rcMatrix, const TPlane &a_rcPlane)
-        __asm__("fn_7F293844");
-    // a_rOut = a_rcMatrix * a_rcVector (OpenBarnyard's).
-    static void TransformVector(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector)
-        __asm__("fn_7F2934D4");
-    // Sets the matrix's rotation from a direction and an up vector, which
-    // chooses the remaining axis (AParticleAttractor::Apply).
-    void Unk7F2933F8(const TVector4 &a_rcDirection, const TVector4 &a_rcUp) __asm__("fn_7F2933F8");
-    // Rotates the matrix by the sine and cosine fn_7F28FE58 returns for a_fUnk.
-    void Unk7F293218(TFLOAT a_fUnk) __asm__("fn_7F293218");
-    // Used by the world mesh's Render (the renderer's current matrix).
-    void Unk7F2B36E4() __asm__("fn_7F2B36E4");
-    // Rotates the matrix by fn_7F28FE58's sine and cosine of a_fUnk
-    // (ACrystalCentre's random spin).
-    void Unk7F293358(TFLOAT a_fUnk) __asm__("fn_7F293358");
-    // A rotation by an angle in radians (AActorComponent turns its owner).
+    void InvertOrthogonal(const TMatrix44 &a_rcMatrix);
+    void Transpose(const TMatrix44 &a_rcMatrix);
+    // this = a_rcMatrix1 + a_rcMatrix2 (the skin shader blends bone
+    // matrices with it).
+    void Unk7F292CC4(const TMatrix44 &a_rcMatrix1, const TMatrix44 &a_rcMatrix2) __asm__("fn_7F292CC4");
+    // this = a_rcLeft * a_rcRight.
+    void Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_rcRight) __asm__("fn_7F292D00");
+    // this = a_rcMatrix * a_fScalar.
+    void Unk7F292D94(const TMatrix44 &a_rcMatrix, TFLOAT a_fScalar) __asm__("fn_7F292D94");
+    // Inverts a matrix without scale in place (TCameraObject::Render).
+    void InvertOrthogonal();
+    // The game has no copy of the TSTRIPPED functions (see Defines.h): only
+    // their constants are in the file's .rodata, before Unk7F292E54's: 0.0f
+    // and 1.0f twice, 0.0f, then 0.0f and the double 1.0, then OpenToshi's
+    // IsOrthonormal's and IsOrthogonal's; and 0.0f, 1.0f after it. Invert
+    // and the two Is functions are OpenToshi's; the others are made up.
+    TBOOL Invert(const TMatrix44 &a_rcMatrix) TSTRIPPED;
+    TBOOL Invert2(const TMatrix44 &a_rcMatrix) TSTRIPPED;
+    TBOOL IsZero() const TSTRIPPED;
+    TFLOAT InverseDeterminant() const TSTRIPPED;
+    TBOOL IsOrthonormal() const TSTRIPPED;
+    TBOOL IsOrthogonal() const TSTRIPPED;
+    // TTRUE if the basis is left-handed (the right and up rows' cross
+    // product points away from the forward row).
+    TBOOL Unk7F292E54() const __asm__("fn_7F292E54");
+    void SetTranslationOnly(const TVector3 &a_rcTranslation) TSTRIPPED;
+    void Scale(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ);
+    void Scale(const TVector4 &a_rcScalars);
+    // Calls RotateX, RotateY and RotateZ in order (OpenToshi's Rotate).
+    void Rotate(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ);
+    // Rotations about one axis (OpenToshi's; TTransformObject's Euler mode
+    // calls them in its axis order).
+    void RotateX(TFLOAT a_fAngle);
+    void RotateY(TFLOAT a_fAngle);
+    void RotateZ(TFLOAT a_fAngle);
+    // Three more functions with the same code as RotateX, RotateY and
+    // RotateZ, in that order; the game's code calls these.
+    void Unk7F293218(TFLOAT a_fAngle) __asm__("fn_7F293218");
     void Unk7F2932B8(TFLOAT a_fAngle) __asm__("fn_7F2932B8");
-    // a_rOut = this * a_rcVector (a TVector4, with a translation column).
-    static void Unk7F293550(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector)
-        __asm__("fn_7F293550");
-    // a_rOut = a_rcMatrix * a_rcVector, including the translation row.
-    static void Unk7F293658(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector)
-        __asm__("fn_7F293658");
-
-    // Rotations about one axis and a scale (OpenBarnyard's; the names come
-    // from TTransformObject's Euler mode, which calls them in its axis order).
-    void RotateX(TFLOAT a_fAngle) __asm__("fn_7F293038");
-    void RotateY(TFLOAT a_fAngle) __asm__("fn_7F2930D8");
-    void RotateZ(TFLOAT a_fAngle) __asm__("fn_7F293178");
-    // Calls RotateX, RotateY and RotateZ in order (fn_7F292FDC).
-    void Unk7F292FDC(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("fn_7F292FDC");
-    void Scale(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("fn_7F292ED8");
+    void Unk7F293358(TFLOAT a_fAngle) __asm__("fn_7F293358");
+    // Sets the matrix's rotation from a direction and an up vector, which
+    // chooses the remaining axis (OpenToshi's LookAtDirection).
+    void Unk7F2933F8(const TVector4 &a_rcDirection, const TVector4 &a_rcUp) __asm__("fn_7F2933F8");
+    // a_rOut = a_rcMatrix * a_rcVector, with the translation (OpenToshi's).
+    static void TransformVector(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector);
+    static void TransformVector(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector);
+    // a_rOut = a_rcMatrix * a_rcVector, without the translation (OpenToshi's
+    // RotateVector; the TVector4 one keeps the vector's w).
+    static void RotateVector(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector);
+    static void RotateVector(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector);
+    // a_rOut = a_rcPlane transformed by a_rcMatrix (OpenToshi's TransformPlane).
+    static void TransformPlane(TPlane &a_rOut, const TMatrix44 &a_rcMatrix, const TPlane &a_rcPlane);
+    // a_rOut = a_rcPlane transformed by a_rcMatrix (no scale).
+    static void TransformPlaneOrthogonal(TPlane &a_rOut, const TMatrix44 &a_rcMatrix, const TPlane &a_rcPlane);
+    // The rotation of a_rcMatrix as a quaternion (OpenToshi's MatToQuat).
+    static void Unk7F293890(TQuaternion &a_rOut, const TMatrix44 &a_rcMatrix) __asm__("fn_7F293890");
+    // Sets the rotation part from a quaternion and clears the rest.
+    TMatrix44 &SetFromQuaternion(const TQuaternion &a_rcQuat) __asm__("fn_7F293AD0");
     // this = a_rcParent with the rotation a_rcQuat and the translation
-    // a_rcTranslation (OpenBarnyard's PushQuaternion).
-    void PushQuaternion(const TQuaternion &a_rcQuat, const TMatrix44 &a_rcParent, const TVector3 &a_rcTranslation)
-        __asm__("fn_7F293B98");
+    // a_rcTranslation (OpenToshi's PushQuaternion).
+    TMatrix44 &PushQuaternion(const TQuaternion &a_rcQuat, const TMatrix44 &a_rcParent,
+                              const TVector3 &a_rcTranslation);
 
-    // The skin shader's matrix helpers (their code is in this class's unit).
-    void Unk7F292CC4(TMatrix44 &a_rOut, const TMatrix44 &a_rcOther) __asm__("fn_7F292CC4");
-    static void Unk7F292D94(TMatrix44 &a_rOut, const void *a_pData, TFLOAT a_fScale) __asm__("fn_7F292D94");
-    static void Unk7F2935F4(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const void *a_pData,
-                            const TFLOAT *a_pScale, const void *a_pColour, TINT a_iUnk0,
-                            const void *a_pOther, TINT a_iUnk1) __asm__("fn_7F2935F4");
+    // Used by the world mesh's Render (the renderer's current matrix; not
+    // in this file).
+    void Unk7F2B36E4() __asm__("fn_7F2B36E4");
 
     // A row as a vector (OpenBarnyard's).
     TVector4 &AsBasisVector4(BASISVECTOR a_iIndex) { return *(TVector4 *)((TUINT8 *)this + a_iIndex * 0x10); }

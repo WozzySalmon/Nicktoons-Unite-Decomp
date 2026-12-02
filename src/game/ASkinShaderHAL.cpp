@@ -406,9 +406,10 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
     oOther[1] = 0.74f;
     oOther[2] = 0.47f;
 
-    TVector4 vDir;
-    TMatrix44::Unk7F2935F4(vDir, s_oSkinMatrix, pSkin, &s_fLerp,
-                           &oBlend, oBlend.r, oOther, oBlend.g);
+    // The packet's three floats at 0x70 are a direction here, rotated into
+    // view space.
+    TVector3 vDir;
+    TMatrix44::RotateVector(vDir, s_oSkinMatrix, *(const TVector3 *)&pOriginal->m_fUnk70);
     vDir.x *= 1000000.0f;
     vDir.y = -vDir.y * 1000000.0f;
     vDir.z = -vDir.z * 1000000.0f;
@@ -464,12 +465,10 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
                              pPacket->m_pBones[pEntry->m_auiBones[1]].m_oTransform);
         } else {
             TMatrix44 oWeighted;
-            TMatrix44::Unk7F292D94(oWeighted, &pPacket->m_pBones[pEntry->m_auiBones[1]].m_oTransform,
-                                   pEntry->m_afWeights[0]);
+            oWeighted.Unk7F292D94(pPacket->m_pBones[pEntry->m_auiBones[1]].m_oTransform, pEntry->m_afWeights[0]);
             for (TINT j = 1; j < pEntry->m_auiBones[0]; j++) {
                 TMatrix44 oTemp;
-                TMatrix44::Unk7F292D94(oTemp, &pPacket->m_pBones[pEntry->m_auiBones[1 + j]].m_oTransform,
-                                       pEntry->m_afWeights[1 + j]);
+                oTemp.Unk7F292D94(pPacket->m_pBones[pEntry->m_auiBones[1 + j]].m_oTransform, pEntry->m_afWeights[1 + j]);
                 oWeighted.Unk7F292CC4(oWeighted, oTemp);
             }
             oMatrix.Multiply(pPacket->m_oModelViewMatrix, oWeighted);

@@ -291,7 +291,7 @@ void AWeaponAirBlaster::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                 m_aEffects[i].Unk7F1E9388(fValue * 1.33333337f);
                 TVector4 v(s_aAirBlasterSphereDirections[i * 2], 0.0f,
                            s_aAirBlasterSphereDirections[i * 2 + 1], 1.0f);
-                TMatrix44::Unk7F293550(v, oMatrix, v);
+                TMatrix44::TransformVector(v, oMatrix, v);
                 m_aEffects[i].Unk7F1E907C(v, a_fDeltaTime);
             }
         }

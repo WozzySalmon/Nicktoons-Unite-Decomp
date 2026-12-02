@@ -162,7 +162,7 @@ void AWeaponWaterSpray::Unk7F18BA0C(TFLOAT a_fDeltaTime)
         TFLOAT fRandom = ARandom::GetSingleton()->m_oRandom.GetFloat();
         TVector4 vRandom;
         vRandom.Set(0.0f, 0.0f, fMin + (fMax - fMin) * fRandom, 0.0f);
-        TMatrix44::Unk7F293550(vRandom, oRotMatrix, vRandom);
+        TMatrix44::TransformVector(vRandom, oRotMatrix, vRandom);
         vOffset.Add(vRandom);
 
         TFLOAT fMinSpread = -0.0375f;

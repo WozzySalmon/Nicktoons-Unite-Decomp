@@ -172,7 +172,7 @@ TVector4 AAIBehaviour::Unk7F1B79E8(TINT *a_piPlayer, TFLOAT *a_pfDistance)
                 *a_piPlayer = iPlayer;
             TMatrix44 oMatrix = ((ANTWorldEntity *)pPlayer)->Unk7F083F24();
             TVector4 vDir;
-            TMatrix44::Unk7F293658(vDir, oMatrix, vDir);
+            TMatrix44::RotateVector(vDir, oMatrix, vDir);
             // The original calls Normalise and stores the length its square
             // root left in f1; NormaliseMag returns the same value.
             if (a_pfDistance != TNULL)

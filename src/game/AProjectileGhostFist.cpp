@@ -185,7 +185,7 @@ void AProjectileGhostFist::Unk7F184C70(const TVector4 &a_rVec)
 {
     m_vUnkB0 = a_rVec;
     m_vUnkB0.z = -m_vUnkB0.z;
-    TMatrix44::Unk7F293550(m_vUnkB0, m_mtx60, m_vUnkB0);
+    TMatrix44::TransformVector(m_vUnkB0, m_mtx60, m_vUnkB0);
 }
 
 void AProjectileGhostFist::Unk7F184CD4(TFLOAT a_fValue1, TFLOAT a_fValue2)

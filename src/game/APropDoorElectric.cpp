@@ -165,7 +165,7 @@ void APropDoorElectric::Unk7F083FF4(const TMatrix44 &a_rcTransform)
     }
 
     TVector4 v = ms_vUnk;
-    TMatrix44::Unk7F293658(v, a_rcTransform, v);
+    TMatrix44::RotateVector(v, a_rcTransform, v);
     v.x = TMath::Abs(v.x);
     v.y = TMath::Abs(v.y);
     v.z = TMath::Abs(v.z);

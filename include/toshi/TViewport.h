@@ -19,7 +19,9 @@ public:
     void Unk7F2B44B4();
 
     TUINT8 m_aUnk[0x8];    // 0x3C8
-    TUINT8 m_aUnk3D0[0x40]; // 0x3D0
+    // The projection matrix (transposed from the one the two projection
+    // functions build; passed to fn_8003E340 with 0 or 1).
+    TMatrix44 m_oUnk3D0; // 0x3D0
 };
 
 class TViewportBase {

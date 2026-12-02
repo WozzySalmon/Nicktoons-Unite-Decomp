@@ -129,7 +129,7 @@ void AProjectileAirBlastVortex::Unk03(TFLOAT a_fDeltaTime)
     TVector4 oPosition(m_oUnkD0.m_vUnk20);
     oPosition.y = 0.0f;
     TMatrix44 oMatrix;
-    TMatrix44::Unk7F293658(oPosition, m_matUnk120, oPosition);
+    TMatrix44::RotateVector(oPosition, m_matUnk120, oPosition);
     oPosition.Add(m_vUnk10);
 
     for (TINT i = 0; i < 2; i++) {

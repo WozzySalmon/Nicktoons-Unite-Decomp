@@ -276,9 +276,9 @@ void AWeaponFoamGloves::Unk7F190DB8()
     }
     TVector4 vTranslate(0.026f, 0.048f, 0.002f, 1.0f);
     TVector4 vTranslated;
-    TMatrix44::Unk7F293550(vTranslated, oBase, vTranslate);
+    TMatrix44::TransformVector(vTranslated, oBase, vTranslate);
     oBase.AsBasisVector4(BASISVECTOR_RIGHT) = vTranslated;
-    oBase.Unk7F292FDC(-0.0069f, -0.0151f, -3.1378f);
+    oBase.Rotate(-0.0069f, -0.0151f, -3.1378f);
     TMatrix44 oLocal;
     {
         TRef<AModelInstance> oRef(pEntity->m_pAnimD0->GetModelRef());

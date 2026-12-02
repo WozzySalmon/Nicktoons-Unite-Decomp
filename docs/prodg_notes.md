@@ -147,6 +147,21 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - **Unordered-aware float comparisons:** `cror un, eq, lt` (`so` in objdump)
   before a branch comes from `<=` (`if (!(a <= b))`), and `cror un, eq, gt`
   comes from `>=` (`if (!(a >= b))`). `a > b` / `a < b` compile differently.
+- **Sums of products:** In `a * b + c * d`, GCC computes the *second*
+  product first (`fmuls`) and folds the first into an `fmadds`. So the
+  original's first `fmuls` names the second term: `fmuls x, m21, y` then
+  `fmadds m11, x, ...` is written `m11 * x + m21 * y` (the natural order).
+- **Order of independent statements:** When several outputs read the same
+  inputs (matrix rotations, swaps), the order of the assignments decides the
+  register allocation even though the scheduler interleaves them. Try
+  alternating the statements of the two outputs (`m21 =`, `m31 =`, `m22 =`,
+  `m32 =` ...) and loading swap pairs together (`f12 = m_f12; f21 = m_f21;`).
+- **Results stored last:** When the original computes all of a vector
+  result before storing any of it (stores bunched at the end), compute into
+  locals first, then store: writing the members one by one makes GCC store
+  each as soon as it is ready (it can't rule out aliasing with the input).
+- **`mr r9, r3` at the start:** A function returning `*this` (`T &f()`)
+  copies `this` out of `r3` even if it never calls anything.
 - **Float constants across calls:** A float literal used on both sides of a call
   is reloaded from `.rodata` each time; storing it in a local (`TFLOAT fOne = 1.0f;`)
   keeps it in a saved FP register (`f31`) across the call.

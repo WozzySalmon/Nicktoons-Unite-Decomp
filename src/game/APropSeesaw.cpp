@@ -205,7 +205,7 @@ TVector4 APropSeesaw::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pM
         TMatrix44 oInverse;
         oInverse.InvertOrthogonal(oMatrix);
         TVector4 oVec = pEntity->m_vTranslation;
-        TMatrix44::Unk7F293550(oVec, oInverse, oVec);
+        TMatrix44::TransformVector(oVec, oInverse, oVec);
 
         TVector4 oOut;
         pComponent->Unk17(oOut);
@@ -241,7 +241,7 @@ void APropSeesaw::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk
                     TMatrix44 oInverse;
                     oInverse.InvertOrthogonal(oMatrix);
                     TVector4 oVec = *a_pUnk;
-                    TMatrix44::Unk7F293550(oVec, oInverse, oVec);
+                    TMatrix44::TransformVector(oVec, oInverse, oVec);
                     if (oVec.x < 0.0f || m_fUnk170 <= 0.0f)
                         m_fUnk170 = oVec.x * -0.25f;
                     else
@@ -267,7 +267,7 @@ void APropSeesaw::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk
                         TMatrix44 oInverse;
                         oInverse.InvertOrthogonal(oMatrix);
                         TVector4 oVec = *a_pUnk;
-                        TMatrix44::Unk7F293550(oVec, oInverse, oVec);
+                        TMatrix44::TransformVector(oVec, oInverse, oVec);
                         pNode->m_fUnk8 = oVec.x;
 
                         TUnk7F074AB4 *pMotor = ((ANTWorldEntity *)&a_rObject)->m_oComponents.m_pMotor;

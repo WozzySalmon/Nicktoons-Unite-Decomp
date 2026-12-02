@@ -312,7 +312,7 @@ void AAbilityPod::Unk7F11FD24(TINT a_iState)
                 TMatrix44 oMatrix = Unk7F083F24();
                 TVector4 v(0.0f, -2.0f, 0.0f, 1.0f);
                 TVector4 vOut;
-                TMatrix44::Unk7F293550(vOut, oMatrix, v);
+                TMatrix44::TransformVector(vOut, oMatrix, v);
                 oMatrix.Unk7F2933F8(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
                 TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                     m_pStr264, vOut, TVector4::VEC_POSY, 1);
@@ -484,7 +484,7 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
             TFLOAT fScale = -(((sinf(m_fUnk198) + 1.0f) * 0.1875f) + -0.1f);
             TVector4 vTmp(0.0f, 0.0f, 0.0f, 1.0f);
             TVector4 vOut;
-            TMatrix44::Unk7F293550(vOut, mBone, vTmp);
+            TMatrix44::TransformVector(vOut, mBone, vTmp);
             m_pModel1C8->Unk7F05BBDC(mBone);
             m_pModel1C8->Unk7F05C5A0(((sinf(m_fUnk198 * 3.0f) + 1.0f) * 0.25f) + 0.5f);
         }
@@ -514,7 +514,7 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 TMatrix44 oMatrix = Unk7F083F24();
                 TVector4 v(0.0f, -0.35f, 0.0f, 1.0f);
                 TVector4 vOut;
-                TMatrix44::Unk7F293550(vOut, oMatrix, v);
+                TMatrix44::TransformVector(vOut, oMatrix, v);
                 oMatrix.Unk7F2933F8(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
                 TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                     m_pStr260, vOut, TVector4::VEC_NEGY, 1);
@@ -581,7 +581,7 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 TMatrix44 oMatrix = Unk7F083F24();
                 TVector4 v(0.0f, -0.35f, 0.0f, 1.0f);
                 TVector4 vOut;
-                TMatrix44::Unk7F293550(vOut, oMatrix, v);
+                TMatrix44::TransformVector(vOut, oMatrix, v);
                 oMatrix.Unk7F2933F8(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
                 m_oUnk200.Unk7F1E6E70(oMatrix);
                 m_iUnk1B4 = 1;

@@ -304,7 +304,7 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                 vVec.y = 0.0f;
                 vVec.z = fRandZ;
                 vVec.w = 1.0f;
-                TMatrix44::Unk7F293550(vVec, oMat, vVec);
+                TMatrix44::TransformVector(vVec, oMat, vVec);
 
                 TVector4 vNegY;
                 vNegY = TVector4::VEC_NEGY;

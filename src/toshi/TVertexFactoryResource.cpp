@@ -254,9 +254,7 @@ void TUnk7F2B3F60::Unk7F2B4038()
     a[13] = 2.0f * m_ProjParams.m_Centre.y / fHeight - 1.0f;
     a[14] = 0.0f;
 
-    Unk7F292C28(m_aUnk3D0, a, fNear, m_ProjParams.m_Proj.y,
-                m_ProjParams.m_Proj.x, m_ProjParams.m_Centre.x,
-                &m_ProjParams, &oHeader);
+    m_oUnk3D0.Transpose(*(const TMatrix44 *)a);
 }
 
 void TUnk7F2B38EC::Unk7F2B3964() {}
@@ -327,9 +325,7 @@ void TUnk7F2B3F60::Unk7F2B42E4()
     a[15] = -1.0f / fDiff;
     a[16] = 1.0f - fNear / fDiff;
     a[17] = fNear - 1.0f;
-    Unk7F292C28(m_aUnk3D0, a, m_ProjParams.m_Proj.x,
-                m_ProjParams.m_Proj.y, m_ProjParams.m_Centre.x,
-                m_ProjParams.m_Centre.y, &m_ProjParams, a);
+    m_oUnk3D0.Transpose(*(const TMatrix44 *)a);
 }
 
 void TUnk7F2B3F60::Unk7F2B43C4()
@@ -358,9 +354,9 @@ void TUnk7F2B3F60::Unk7F2B43C4()
 void TUnk7F2B3F60::Unk7F2B44B4()
 {
     if (m_eCameraMode == 0)
-        Unk8003E340(m_aUnk3D0, 0);
+        Unk8003E340(&m_oUnk3D0, 0);
     else
-        Unk8003E340(m_aUnk3D0, 1);
+        Unk8003E340(&m_oUnk3D0, 1);
 }
 
 //

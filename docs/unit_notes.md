@@ -11259,3 +11259,30 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     - The button test (left shoulder button or the ` key held: input goes to the cheat-code reader) is written out in each of the three input functions; an inline helper adds a temporary.
     - `TUnk7F2402AC::GetLevel()` (new inline) loads word 2, clears it when bit 15 is set, stores it back unconditionally and returns it sign-extended.
     - Shared: the screens' slot 5 takes the input event (as slot 4); `TUnk7F2AE5C0::Unk7F2AE748`/`Unk7F2AE6CC` get/set four corner `TVector2`s; new header `game/TUnk7F20E260.h` (a picture element with a `TUnk7F2AE5C0` at 0xB4); `TUnk8019565C2C` gets the level picker's values (0x44-0x74); `TUnk7F038698` gets `Unk7F038B4C`, `Unk7F21B3A4/3D0` and `m_iUnkB0`; `ASoundManager` gets `Unk7F03CBE8`.
+- `toshi/TMatrix44.cpp` (was `game/Unk7F292AE8.cpp`, 0x7F292AE8-0x7F293CE8)
+  is OpenToshi's (de Blob) TMatrix44; NonMatching, 25 of 29 functions match.
+  The file owns its `.rodata` (0x800ADF30-0x800ADFB0, bytes match) and `.bss`
+  (IDENTITY and a zero matrix, 0x8012EE10-0x8012EE90).
+  - The code differs from OpenToshi in places: InvertOrthogonal transposes
+    and then rotates the negated translation (RotateVector), and RotateX/Y/Z
+    exist twice with the same code (the game calls the second set,
+    `Unk7F293218/2B8/358`; TTransformObject the first).
+  - `Unk7F292E54` (left-handed basis test) matched only through
+    OpenBarnyard's inline `TVector3::DotProduct` on a local cross product.
+  - Seven stripped functions left constants (see TMatrix44.h); Invert,
+    IsOrthonormal and IsOrthogonal are OpenToshi's, the others are made-up
+    stand-ins that give the same bytes.
+  - Still different: Multiply (fn_7F292D00) keeps `&right.m_f12/13/14` in
+    registers and indexes them by `i * 16`; neither `Get(i, j)` as a flat
+    or 2D array nor `(&m_f12)[i * 4]` gives that (Add and the scalar
+    multiply need the flat form). LookAtDirection (fn_7F2933F8) holds the
+    cross product's address in r29 (the original uses 0x18(r1)).
+    MatToQuat (fn_7F293890) has its z branch once, in the middle, reached
+    from both the y test and the x test; written with `!(a <= b)` tests it is
+    89 instructions off. SetFromQuaternion is 2 instructions off (one product
+    scheduled later); orders of statements and locals tried.
+  - Callers fixed on the way: ASkinShaderHAL's 8-argument `fn_7F2935F4` call
+    is RotateVector of the packet's floats at 0x70, and its `fn_7F292D94`
+    calls are member calls (this = weight * bone); TVertexFactoryResource's
+    8-argument `fn_7F292C28` is Transpose into the viewport's projection
+    matrix at 0x3D0 (now a TMatrix44).

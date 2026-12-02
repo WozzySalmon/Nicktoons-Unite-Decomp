@@ -72,7 +72,7 @@ void AParticleAttractor::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
     *(TVector4 *)&oMatrix.m_f41 = pEmitter->m_pHolder->m_vUnk20;
 
     TVector4 vTarget;
-    TMatrix44::Unk7F293550(vTarget, oMatrix, m_vPosition);
+    TMatrix44::TransformVector(vTarget, oMatrix, m_vPosition);
 
     TVector4 vPosition = a_pParticle->m_vUnk10;
 

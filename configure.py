@@ -822,6 +822,7 @@ config.libs = [
     GameLib(
         "toshi",
         [
+            Object(NonMatching, "toshi/TMatrix44.cpp"),
             Object(Matching, "toshi/TObject.cpp"),
             Object(NonMatching, "toshi/PPropertyReader.cpp"),
             Object(NonMatching, "toshi/TVertexFactoryResource.cpp"),

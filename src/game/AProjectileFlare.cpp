@@ -114,7 +114,7 @@ void AProjectileFlare::Unk03(TFLOAT a_fDeltaTime)
         TMatrix44 oMatrix;
         oMatrix.Unk7F2933F8(vDirection, vNegY);
         TVector4 vTransformed;
-        TMatrix44::Unk7F293550(vTransformed, oMatrix, vDirection);
+        TMatrix44::TransformVector(vTransformed, oMatrix, vDirection);
         TVector4 vScaled;
         vScaled.Multiply(vTransformed, 0.2f);
         m_vUnk60 = m_vUnk10 + vScaled;
