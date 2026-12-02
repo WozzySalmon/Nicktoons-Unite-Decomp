@@ -16,6 +16,7 @@
 #include "game/TUnk801956D8.h"
 #include "game/TUnk8019565C.h"
 #include "game/TUnk80195958.h"
+#include "game/TUnk80195698.h"
 #include "game/AGoddardSaveState.h"
 #include "game/AWeaponUpgradeInfoState.h"
 
@@ -395,4 +396,82 @@ TBOOL TUnk7F1CD46C::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
 TBOOL TUnk7F1CD46C::Unk12()
 {
     return TFALSE;
+}
+
+void TUnk7F1CD46C::Unk09()
+{
+    TUnk80195958 *pObject = TUnk80195958::ms_pSingleton;
+    m_iUnk1B8 = pObject->m_HUDParams.m_uiFlags;
+    pObject->m_HUDParams.SetFlags(0);
+    g_oTheApp.SetUnk78(1);
+}
+
+void TUnk7F1CD46C::Unk10()
+{
+    TUnk80195958::ms_pSingleton->m_HUDParams.SetFlags(m_iUnk1B8);
+}
+
+void TUnk7F1CD46C::Unk7F1CDE1C(TUnk7F1CBB30Entry *a_pEntry)
+{
+    a_pEntry->m_pScreen->m_iUnk08 = 0;
+}
+
+void TUnk7F1CD46C::Unk7F1CDE2C(TUnk7F1CBB30Entry *a_pEntry)
+{
+    a_pEntry->m_pScreen->m_iUnk08 = 1;
+}
+
+// --- TUnk7F1CDE44 ---
+
+TUnk7F1CDE44::TUnk7F1CDE44(AInGameMainMenuState *a_pState)
+    : TUnk7F1CAEC0(a_pState, 5), m_pUnk124(TNULL)
+{
+    m_iUnk08 = 3;
+    m_pSelf = this;
+}
+
+TUnk7F1CDE44::~TUnk7F1CDE44()
+{
+    TUnkGUIElement *pElement = m_pUnk124;
+    if (pElement) {
+        pElement->RemoveFromParent();
+        delete m_pUnk124;
+        m_pUnk124 = TNULL;
+    }
+}
+
+void TUnk7F1CDE44::Unk02()
+{
+}
+
+void TUnk7F1CDE44::Unk05(const TInputInterface::InputEvent *a_pEvent)
+{
+    if (a_pEvent->m_pSource->IsDown(0x1000D) == TTRUE || a_pEvent->m_pSource->IsDown(0x2002D)) {
+        if (a_pEvent->m_eEventType == 0)
+            TUnk80195698::ms_pSingleton->Unk7F026F08(*a_pEvent);
+    }
+}
+
+void TUnk7F1CDE44::Unk09()
+{
+    g_oTheApp.SetUnk78(1);
+}
+
+void TUnk7F1CDE44::Unk10()
+{
+}
+
+void TUnk7F1CDE44::Unk7F1CE474(TUnk7F1CBB30Entry *a_pEntry)
+{
+    a_pEntry->m_pScreen->m_iUnk08 = 0;
+}
+
+void TUnk7F1CDE44::Unk7F1CE484(TUnk7F1CBB30Entry *a_pEntry)
+{
+    a_pEntry->m_pScreen->m_iUnk08 = 1;
+}
+
+void TUnk7F1CDE44::Unk7F1CE494(TUnk7F1CBB30Entry *a_pEntry)
+{
+    a_pEntry->m_pScreen->m_iUnk08 = 2;
 }
