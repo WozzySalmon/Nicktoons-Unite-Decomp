@@ -844,7 +844,7 @@ config.libs = [
             Object(NonMatching, "toshi/TViewport.cpp"),
             Object(Matching, "toshi/TIndexFactoryResource.cpp"),
             Object(NonMatching, "toshi/TGUITextureSectionBlock.cpp"),
-            Object(NonMatching, "toshi/TGUIEffectManager.cpp"),
+            Object(Matching, "toshi/TGUIEffectManager.cpp"),
             Object(NonMatching, "toshi/TGUITextureAnimation.cpp"),
             Object(NonMatching, "toshi/TGUIDialogBlock.cpp"),
             Object(Matching, "toshi/TGUIStyleBlock.cpp"),

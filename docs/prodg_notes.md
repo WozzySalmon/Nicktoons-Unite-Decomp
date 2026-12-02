@@ -117,6 +117,20 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
     constants in `.rodata`, the class had no constructor of its own: wrap the
     zeroed members in a small helper struct with an inline constructor (no
     vtable, so nothing is emitted out of line).
+- **No orphan float constants from constructors:** an explicit constructor
+  that sets float defaults (even `TSTRIPPED`) leaves its constants in `.rodata`
+  and its code in the object. If the original's `.rodata` has none, give the
+  class no constructor of its own and put the defaults in small member structs
+  with inline constructors (no vtable): the implicit constructors are inlined
+  into the create and Clone functions and nothing is emitted out of line. A
+  member struct's constructor and copy constructor also fix the copy order.
+  Two members of one struct fold into plain `this+offset` accesses; a
+  base-class struct (multiple inheritance) or one struct holding all four does
+  not (it adds `addi rX,r30,4`).
+- **Inline function order:** members defined inside a class are emitted
+  together per class (destructor, then the others in declaration order) after
+  the static initialiser. Defining them `inline` after the class puts all the
+  destructors first.
 - **Inline evaluation order:** Inline functions evaluate their arguments before
   their body, so an argument expression can execute before calls inside the
   inlined body. Default arguments of an inline constructor are likewise

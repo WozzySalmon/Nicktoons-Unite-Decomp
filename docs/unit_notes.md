@@ -11526,3 +11526,17 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - AShieldDanny slot 83 is the same code as Jimmy's, with pooled name
     `lbl_80197200`. Functions in the source must follow the original address
     order (a different order moves the vtable targets in the linked image).
+
+- `toshi/TGUIEffectManager.cpp` (linked, Matching): all 42 functions verify.
+  - The original `.rodata` has no float constants from constructors, so
+    `TGUIFunction` has no constructor: `Timing` (frequency, phase) and `Range`
+    (scale, offset) are member structs (`m_oTiming`, `m_oRange`) with inline
+    constructors and a copy constructor in the original's copy order (phase,
+    frequency, offset, scale). Users in `TGUIFrameComponent.h` and
+    `TGUIVerticalTripletComponent.cpp` changed to the new member names.
+  - `TGUIFunction::Compute` is `TSTRIPPED` (it was emitted out of line).
+  - The three derived classes (only used here) moved from the header into the
+    .cpp with in-class `~X() {}`, `Clone` and `ComputeNormalised`, which gives
+    the original function order (dtor, Clone, ComputeNormalised per class).
+  - The earlier 97%/99% on the two ComputeNormalised functions was only the
+    `.rodata` layout (four orphan constant pairs from the stripped constructors).

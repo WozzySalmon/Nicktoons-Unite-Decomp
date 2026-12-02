@@ -141,14 +141,14 @@ void TGUIVerticalTripletComponent::Paint(TGUIDisplayContext *a_pDisplayContext, 
 
     if (m_apFunctions[Function_Alpha]) {
         TGUIFunction *pFunction = m_apFunctions[Function_Alpha];
-        TINT iAlpha = TINT((pFunction->ComputeNormalised(a_pDisplayContext->m_fTime * pFunction->m_fFrequency + pFunction->m_fPhase) * pFunction->m_fScale + pFunction->m_fOffset) * 255.0f);
+        TINT iAlpha = TINT((pFunction->ComputeNormalised(a_pDisplayContext->m_fTime * pFunction->m_oTiming.m_fFrequency + pFunction->m_oTiming.m_fPhase) * pFunction->m_oRange.m_fScale + pFunction->m_oRange.m_fOffset) * 255.0f);
         TMath::Clip(iAlpha, 0, 255);
         oColour = TGUIColour(0xFF, 0xFF, 0xFF, TUINT8(iAlpha));
     }
 
     if (m_apFunctions[Function_Size]) {
         TGUIFunction *pFunction = m_apFunctions[Function_Size];
-        TINT iSize = TINT(pFunction->ComputeNormalised(a_pDisplayContext->m_fTime * pFunction->m_fFrequency + pFunction->m_fPhase) * pFunction->m_fScale + pFunction->m_fOffset);
+        TINT iSize = TINT(pFunction->ComputeNormalised(a_pDisplayContext->m_fTime * pFunction->m_oTiming.m_fFrequency + pFunction->m_oTiming.m_fPhase) * pFunction->m_oRange.m_fScale + pFunction->m_oRange.m_fOffset);
         oOffset.Set(-iSize / 2, -iSize / 2, iSize, iSize);
     }
 

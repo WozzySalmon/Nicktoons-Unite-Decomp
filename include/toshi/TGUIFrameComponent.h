@@ -103,9 +103,9 @@ inline TINT TGUIFrameComponent::ComputeAlphaFunction(TFLOAT a_fTime) const
 
     if (m_apFunctions[Function_Alpha]) {
         TGUIFunction *pFunction = m_apFunctions[Function_Alpha];
-        TFLOAT fValue = pFunction->m_fOffset +
-                        pFunction->m_fScale *
-                            pFunction->ComputeNormalised(a_fTime * pFunction->m_fFrequency + pFunction->m_fPhase);
+        TFLOAT fValue = pFunction->m_oRange.m_fOffset +
+                        pFunction->m_oRange.m_fScale *
+                            pFunction->ComputeNormalised(a_fTime * pFunction->m_oTiming.m_fFrequency + pFunction->m_oTiming.m_fPhase);
         TINT iAlpha = (TINT)(fValue * 255.0f);
         TMath::Clip(iAlpha, 0, 255);
         oColour.m_uiAlpha = (TUINT8)iAlpha;
@@ -117,9 +117,9 @@ inline TINT TGUIFrameComponent::ComputeAlphaFunction(TFLOAT a_fTime) const
 inline void TGUIFrameComponent::ComputeSizeFunction(TFLOAT a_fTime, TGUIRectangle &a_rOffset) const
 {
     TGUIFunction *pFunction = m_apFunctions[Function_Size];
-    TINT iSize = (TINT)(pFunction->m_fOffset +
-                        pFunction->m_fScale *
-                            pFunction->ComputeNormalised(a_fTime * pFunction->m_fFrequency + pFunction->m_fPhase));
+    TINT iSize = (TINT)(pFunction->m_oRange.m_fOffset +
+                        pFunction->m_oRange.m_fScale *
+                            pFunction->ComputeNormalised(a_fTime * pFunction->m_oTiming.m_fFrequency + pFunction->m_oTiming.m_fPhase));
 
     a_rOffset.m_iX = -iSize / 2;
     a_rOffset.m_iY = -iSize / 2;
