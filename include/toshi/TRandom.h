@@ -37,6 +37,12 @@ public:
         return (TFLOAT)(TINT)(RandRaw() >> 1) * 4.6566129E-10f;
     }
 
+    // A random float in [-1, 1) (the game's particle code inlines it).
+    TFLOAT GetFloatSigned()
+    {
+        return (TFLOAT)(TINT)(RandRaw() >> 1) * 9.3132257E-10f - 1.0f;
+    }
+
     // OpenBarnyard's TRandom::GetFloatMinMax.
     TFLOAT GetFloatMinMax(TFLOAT a_fLower, TFLOAT a_fUpper)
     {

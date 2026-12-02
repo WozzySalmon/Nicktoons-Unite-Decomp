@@ -287,7 +287,7 @@ def describe(elf, sym, addend):
     if sym["type"] == 3 or not sym["name"]:  # SECTION symbol
         sec = elf.sections[sym["shndx"]]["name"] if sym["shndx"] < len(elf.sections) else "?"
         return f"{sec}+{addend:#x}", ("local", sym["shndx"], addend)
-    if sym["shndx"] == 0:
+    if sym["shndx"] == 0 or sym["shndx"] == 0xFFF2:  # undefined, or a common (its value is the alignment)
         return (sym["name"] + (f"+{addend:#x}" if addend else "")), ("ext", sym["name"], addend)
     return (sym["name"] + (f"+{addend:#x}" if addend else "")), ("local", sym["shndx"], sym["value"] + addend)
 

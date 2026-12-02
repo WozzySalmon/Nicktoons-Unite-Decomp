@@ -1,5 +1,6 @@
 #include <new>
 #include "game/TUnk7F226548.h"
+#include "game/ARandom.h"
 
 TUnk7F226548::TUnk7F226548() : m_oVelocities(4, 10)
 {
@@ -72,4 +73,42 @@ void TUnk7F226548::Unk12()
     m_fUnk94 = 11.43f;
     m_fUnk90 = 0.38f;
     m_fUnk98 = 1.88f;
+}
+
+void TUnk7F226548::Unk11()
+{
+    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+
+    m_fUnk68 = pRandom->GetFloatSigned() * m_fUnkD0 + m_fUnk68;
+    m_fUnk64 = pRandom->GetFloatSigned() * m_fUnkD4 + m_fUnk64;
+    Spawn(0, m_usCount);
+    m_fUnkE8 = 0.0f;
+    m_usUnkCC = m_usCount;
+    if (m_iUnkC4 == 0) {
+        m_usUnkCE = m_usCount;
+    } else {
+        m_usUnkCE = 0;
+        m_usCount = 0;
+    }
+}
+
+void TUnk7F226548::SetCapacity(TINT a_iCount)
+{
+    TUINT16 usOldCount = m_usCount;
+    TUnk7F2220F8::SetCapacity(a_iCount);
+    if (!m_oVelocities.SetCount(m_usCount))
+        m_usCount = m_oVelocities.GetCapacity();
+    if (m_usCount != a_iCount) {
+        if (!m_oPositions.SetCount(m_usCount))
+            m_usCount = m_oPositions.GetCapacity();
+        if (!m_oColours.SetCount(m_usCount))
+            m_usCount = m_oColours.GetCapacity();
+        if (!m_oAges.SetCount(m_usCount))
+            m_usCount = m_oAges.GetCapacity();
+    }
+    m_usUnkCC = m_usCount;
+    if (m_usUnk2 > m_usCount)
+        m_usUnk2 = m_usCount;
+    if (usOldCount < m_usCount)
+        Spawn(usOldCount, m_usCount);
 }

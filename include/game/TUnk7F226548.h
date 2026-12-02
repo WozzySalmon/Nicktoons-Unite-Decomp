@@ -40,7 +40,8 @@ public:
             Resize(Max(m_iNumAllocElements + m_iGrowSize, m_iNumElements + 1));
         TINT iIndex = m_iNumElements;
         m_iNumElements = iIndex + 1;
-        m_pData[iIndex] = a_rElement;
+        T *pSlot = &m_pData[iIndex];
+        *pSlot = a_rElement;
     }
 
     void Resize(TINT a_iNewSize)
@@ -65,18 +66,12 @@ public:
 
     static const TINT &Min(const TINT &a_rA, const TINT &a_rB)
     {
-        const TINT *p = &a_rA;
-        if (!(a_rA <= a_rB))
-            p = &a_rB;
-        return *p;
+        return a_rA <= a_rB ? a_rA : a_rB;
     }
 
     static const TINT &Max(const TINT &a_rA, const TINT &a_rB)
     {
-        const TINT *p = &a_rA;
-        if (!(a_rA >= a_rB))
-            p = &a_rB;
-        return *p;
+        return a_rA >= a_rB ? a_rA : a_rB;
     }
 
     TINT m_iGrowSize;         // 0x0
@@ -97,13 +92,11 @@ public:
     // TFALSE when it can't (more than 10 blocks, or the pool is empty).
     TBOOL SetBlockCount(TINT a_iBlocks)
     {
-        TINT iBlocks = m_oBlocks.m_iNumElements;
-        TBOOL bDone;
-        if (a_iBlocks == iBlocks) {
-            bDone = TTRUE;
-        } else if (a_iBlocks > 10) {
-            bDone = TFALSE;
-        } else if (a_iBlocks < iBlocks) {
+        if (a_iBlocks == m_oBlocks.m_iNumElements)
+            return TTRUE;
+        if (a_iBlocks > 10)
+            return TFALSE;
+        if (a_iBlocks < m_oBlocks.m_iNumElements) {
             while (a_iBlocks < m_oBlocks.m_iNumElements) {
                 TINT iLast = m_oBlocks.m_iNumElements - 1;
                 T **ppBlock = m_oBlocks.m_pData + iLast;
@@ -111,26 +104,20 @@ public:
                 if (m_oBlocks.m_iNumElements > 0)
                     m_oBlocks.m_iNumElements--;
             }
-            bDone = TTRUE;
-        } else {
-            bDone = TFALSE;
-            if (sm_oPool.m_iNumElements > 0) {
-                TINT i = iBlocks;
-                while (i < a_iBlocks) {
-                    if (sm_oPool.m_iNumElements <= 0)
-                        goto out;
-                    TINT iLast = sm_oPool.m_iNumElements - 1;
-                    T **ppBlock = sm_oPool.m_pData + iLast;
-                    m_oBlocks.Push(*ppBlock);
-                    if (sm_oPool.m_iNumElements > 0)
-                        sm_oPool.m_iNumElements--;
-                    i++;
-                }
-                bDone = TTRUE;
-            }
+            return TTRUE;
         }
-    out:
-        return bDone;
+        if (sm_oPool.m_iNumElements <= 0)
+            return TFALSE;
+        for (TINT i = m_oBlocks.m_iNumElements; i < a_iBlocks; i++) {
+            if (sm_oPool.m_iNumElements <= 0)
+                return TFALSE;
+            TINT iLast = sm_oPool.m_iNumElements - 1;
+            T **ppBlock = sm_oPool.m_pData + iLast;
+            m_oBlocks.Push(*ppBlock);
+            if (sm_oPool.m_iNumElements > 0)
+                sm_oPool.m_iNumElements--;
+        }
+        return TTRUE;
     }
 
     TUnkBlockArray<T *> m_oBlocks; // 0x0
@@ -148,21 +135,22 @@ public:
     TUnkVec4Pages(TINT a_iGrowSize, TINT a_iSize) : TUnkBlockTable<TVector4>(a_iGrowSize, a_iSize) {}
     ~TUnkVec4Pages() {}
 
+    // Makes the table long enough for a_uiCount elements; TFALSE when it
+    // can't (the table then holds as many blocks as it got).
+    TBOOL SetCount(TUINT a_uiCount)
+    {
+        TINT iBlocks = (TINT)a_uiCount >> sm_iShift;
+        if (a_uiCount & sm_iMask)
+            iBlocks++;
+        return SetBlockCount(iBlocks);
+    }
+    // The number of elements the blocks hold.
+    TUINT GetCapacity() { return m_oBlocks.m_iNumElements << sm_iShift; }
+
     TVector4 &At(TUINT a_uiIndex) { return m_oBlocks.m_pData[(TINT)a_uiIndex >> sm_iShift][a_uiIndex & sm_iMask]; }
 
     static TINT sm_iShift __asm__("lbl_80195E1C");
     static TINT sm_iMask __asm__("lbl_80195E20");
-};
-
-class TUnkFloatPages : public TUnkBlockTable<TFLOAT> {
-public:
-    TUnkFloatPages(TINT a_iGrowSize, TINT a_iSize) : TUnkBlockTable<TFLOAT>(a_iGrowSize, a_iSize) {}
-    ~TUnkFloatPages() {}
-
-    TFLOAT &At(TUINT a_uiIndex) { return m_oBlocks.m_pData[(TINT)a_uiIndex >> sm_iShift][a_uiIndex & sm_iMask]; }
-
-    static TINT sm_iShift __asm__("lbl_80195E0C");
-    static TINT sm_iMask __asm__("lbl_80195E10");
 };
 
 class TUnkColourPages : public TUnkBlockTable<TUINT32> {
@@ -170,10 +158,45 @@ public:
     TUnkColourPages(TINT a_iGrowSize, TINT a_iSize) : TUnkBlockTable<TUINT32>(a_iGrowSize, a_iSize) {}
     ~TUnkColourPages() {}
 
+    // Makes the table long enough for a_uiCount elements; TFALSE when it
+    // can't (the table then holds as many blocks as it got).
+    TBOOL SetCount(TUINT a_uiCount)
+    {
+        TINT iBlocks = (TINT)a_uiCount >> sm_iShift;
+        if (a_uiCount & sm_iMask)
+            iBlocks++;
+        return SetBlockCount(iBlocks);
+    }
+    // The number of elements the blocks hold.
+    TUINT GetCapacity() { return m_oBlocks.m_iNumElements << sm_iShift; }
+
     TUINT32 &At(TUINT a_uiIndex) { return m_oBlocks.m_pData[(TINT)a_uiIndex >> sm_iShift][a_uiIndex & sm_iMask]; }
 
     static TINT sm_iShift __asm__("lbl_80195E3C");
     static TINT sm_iMask __asm__("lbl_80195E40");
+};
+
+class TUnkFloatPages : public TUnkBlockTable<TFLOAT> {
+public:
+    TUnkFloatPages(TINT a_iGrowSize, TINT a_iSize) : TUnkBlockTable<TFLOAT>(a_iGrowSize, a_iSize) {}
+    ~TUnkFloatPages() {}
+
+    // Makes the table long enough for a_uiCount elements; TFALSE when it
+    // can't (the table then holds as many blocks as it got).
+    TBOOL SetCount(TUINT a_uiCount)
+    {
+        TINT iBlocks = (TINT)a_uiCount >> sm_iShift;
+        if (a_uiCount & sm_iMask)
+            iBlocks++;
+        return SetBlockCount(iBlocks);
+    }
+    // The number of elements the blocks hold.
+    TUINT GetCapacity() { return m_oBlocks.m_iNumElements << sm_iShift; }
+
+    TFLOAT &At(TUINT a_uiIndex) { return m_oBlocks.m_pData[(TINT)a_uiIndex >> sm_iShift][a_uiIndex & sm_iMask]; }
+
+    static TINT sm_iShift __asm__("lbl_80195E0C");
+    static TINT sm_iMask __asm__("lbl_80195E10");
 };
 
 // The base (constructor fn_7F221854, vtable lbl_800A5958, 20 slots; the
@@ -249,9 +272,9 @@ public:
 
     virtual void SetCapacity(TINT a_iCount);              // slot 5
     virtual TBOOL IsVisible();                            // slot 8
-    virtual void Unk11();                                 // slot 11
-    virtual void Unk12();                                 // slot 12
-    virtual void Unk13(TFLOAT a_fDelta);                  // slot 13
+    virtual void Unk11() __asm__("fn_7F226908");          // slot 11
+    virtual void Unk12() __asm__("fn_7F227158");          // slot 12
+    virtual void Unk13(TFLOAT a_fDelta) __asm__("fn_7F228200"); // slot 13
     virtual TBOOL IsType(const TString8 &a_rName);        // slot 15
     virtual TUnk7F221854 *Create();                       // slot 16
     virtual TINT GetType();                               // slot 17
