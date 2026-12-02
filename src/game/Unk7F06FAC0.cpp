@@ -42,6 +42,7 @@ TBOOL Unk7F085A78(TUnk80195960 *a_pThis, TINT a_iType, void *a_pData) __asm__("f
 extern T2GlobalAllocator lbl_80197624;
 
 extern TFLOAT lbl_80195984;
+extern const TFLOAT lbl_801984F0;
 
 // Float globals of other units.
 extern TFLOAT lbl_80195988;
@@ -205,7 +206,7 @@ TFLOAT TUnk80195960::Unk7F0736D4(const TPString8 &a_rName)
     return pAnim->Unk7F024674();
 }
 
-void TUnk80195960::Unk7F070878()
+void TUnk80195960::Unk7F070878(TFLOAT)
 {
     if (m_iUnk1B8 != 0) {
         ANTWorldEntity *pEntity = m_pUnk1BC;
@@ -501,4 +502,52 @@ TBOOL TUnk80195960::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         ((ACamera *)m_pUnk164)->m_f98 = s_fSavedFOV;
     }
     return bResult;
+}
+
+void TUnk80195960::Unk7F082B5C(TFLOAT a_fDeltaTime)
+{
+    switch (m_iUnk160) {
+    case 1:
+        Unk7F070A08(a_fDeltaTime);
+        break;
+    case 0:
+        Unk7F070878(a_fDeltaTime);
+        // fall through
+    case 2: {
+        TVector4 vOldPosition = m_vUnk1A0;
+        Unk7F070BCC(a_fDeltaTime);
+        if (m_iUnk160 == 2) {
+            TVector4 vMove = m_vUnk1A0 - vOldPosition;
+            if (!(vMove.MagnitudeSq() < lbl_801984F0)) {
+                for (TINT i = 0; i < m_iUnk470; i++) {
+                    TFLOAT fDot = vMove.Unk7F299154(m_aUnk3F0[i]);
+                    if (!(fDot > 0.0f)) {
+                        TVector4 vPush = m_aUnk3F0[i] * -fDot;
+                        m_vUnk1A0.Add(vPush);
+                    }
+                }
+            }
+        }
+        break;
+    }
+    case 3:
+        Unk7F070DB4(a_fDeltaTime);
+        break;
+    case 4:
+        Unk7F073538(a_fDeltaTime);
+        break;
+    }
+
+    for (TINT i = 0; i < m_iUnk3C0; i++) {
+        if (m_aUnk1E0[i].Unk7F06FB10(a_fDeltaTime) == 0) {
+            if (i < m_iUnk3C0 - 1) {
+                m_aUnk1E0[i] = m_aUnk1E0[m_iUnk3C0 - 1];
+                i--;
+            }
+            m_iUnk3C0--;
+        }
+    }
+    Unk7F071FC8();
+    Unk7F072400(a_fDeltaTime);
+    m_iUnk470 = 0;
 }

@@ -94,10 +94,15 @@ public:
     // Not called outside the unit.
     TUnk80195960(void *a_pWorld) __asm__("fn_7F06FB78");
     virtual ~TUnk80195960(); // slot 1: fn_7F070468
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F0705A8"); // slot 11: the per-frame update
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) __asm__("fn_7F07169C"); // slot 6: starts and ends the fly-through mode
     void Unk7F073538(TFLOAT a_fDeltaTime) __asm__("fn_7F073538");
     void Unk7F070DB4(TFLOAT a_fDeltaTime) __asm__("fn_7F070DB4");
-    void Unk7F070878() __asm__("fn_7F070878");
+    void Unk7F070878(TFLOAT a_fDeltaTime) __asm__("fn_7F070878");
+    void Unk7F070A08(TFLOAT a_fDeltaTime) __asm__("fn_7F070A08");
+    void Unk7F070BCC(TFLOAT a_fDeltaTime) __asm__("fn_7F070BCC");
+    void Unk7F071FC8() __asm__("fn_7F071FC8");
+    void Unk7F072400(TFLOAT a_fDeltaTime) __asm__("fn_7F072400");
     void Unk7F070F60(ACamera *a_pCamera) __asm__("fn_7F070F60");
     void Unk7F0710C4(TINT a_iUnk) __asm__("fn_7F0710C4");
     void Unk7F0710F4(TFLOAT a_fValue) __asm__("fn_7F0710F4");
