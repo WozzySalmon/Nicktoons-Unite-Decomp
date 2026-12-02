@@ -16,6 +16,8 @@ public:
     T &Pop();
     TBOOL IsEmpty() const;
     T &Top();
+    // True when the stack holds C - 2 items (the pools check it before Push).
+    TBOOL IsFull() const;
 
     TINT m_iTop;   // 0x0
     T m_aItems[C]; // 0x4

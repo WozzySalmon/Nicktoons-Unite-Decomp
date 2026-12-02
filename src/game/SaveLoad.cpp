@@ -17,6 +17,7 @@
 #include "game/ASoundManager.h"
 #include "game/ATimmyWeapon.h"
 #include "game/TUnk7F05EF50.h"
+#include "game/TUnk7F060BF0.h"
 #include "game/TUnk80195710.h"
 #include "game/TUnk8019599C.h"
 #include "game/ANickToonsWorldState.h"
@@ -231,7 +232,7 @@ void TUnk7F23F250::Process()
 // fn_7F23F294
 void TUnk7F23F294::Process()
 {
-    ((TUnk7F23F250 *)m_pUnk10)->m_unk50 = TUnk7F05EF50::ms_pUnk801958B8->Unk7F060BF0(((TTRBStreamJob *)m_pUnk10)->m_pTRB, ((TTRBStreamJob *)m_pUnk10)->m_szFileName);
+    ((TUnk7F23F250 *)m_pUnk10)->m_unk50 = TUnk7F060BF0::ms_pSingleton->Unk7F060BF0(((TTRBStreamJob *)m_pUnk10)->m_pTRB, ((TTRBStreamJob *)m_pUnk10)->m_szFileName);
 }
 
 // fn_7F23F2D8

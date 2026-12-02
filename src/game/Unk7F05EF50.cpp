@@ -24,6 +24,10 @@
 #include "game/AFXMesh.h"
 #include "game/AFXShaderHAL.h"
 #include "game/AGUITextureFactory.h"
+#include "game/TUnk7F060BF0.h"
+#include "game/TUnk7F062634.h"
+#include "toshi/TRenderGCInterface.h"
+#include "toshi/TUnk7F2B45F4.h"
 
 extern T2GlobalAllocator lbl_80197624;
 extern TUnk7F053798 *lbl_80195844 __asm__("lbl_80195844");
@@ -527,4 +531,404 @@ void AModelLoader::Unk7F060AB4(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TMod
             iOffset += 4;
         } while (iMesh < iNumMeshes);
     }
+}
+
+// --- The scene loader: the graphics files and their textures.
+
+TUnk7F060BF0 *TUnk7F060BF0::ms_pSingleton;
+TINT TUnk7F060BF0::ms_iUnk801958BC;
+
+template<> void T2DList<TUnk7F060FA4>::PushBack(TUnk7F060FA4 *a_pItem)
+{
+    T2DList<TUnk7F060FA4>::Node *pRoot = static_cast<T2DList<TUnk7F060FA4>::Node *>(&m_oRoot);
+    a_pItem->InsertBefore(pRoot);
+}
+
+template<> T2DList<TUnk7F060FA4>::Iterator T2DList<TUnk7F060FA4>::Begin() const
+{
+    return Iterator(m_oRoot.m_pNext);
+}
+
+template<> T2DList<TUnk7F060FA4>::Iterator T2DList<TUnk7F060FA4>::End() const
+{
+    return Iterator(const_cast<T2GenericDList::Node *>(&m_oRoot));
+}
+
+TUnk7F060FA4 *TUnk7F060BF0::Unk7F060BF0(TTRB *a_pTRB, const TCHAR *a_szName)
+{
+    TUnk7F060FA4 *pFile = new TUnk7F060FA4;
+    pFile->m_oName = a_szName;
+    if (pFile->Unk7F061130(a_pTRB) == TFALSE) {
+        delete pFile;
+        pFile = TNULL;
+    }
+    m_oFiles.PushBack(pFile);
+    return pFile;
+}
+
+TUnk7F060FA4Texture *TUnk7F060BF0::Unk7F060C84(const TCHAR *a_szName, TUnk7F060FA4 **a_ppFile, TINT *a_piIndex)
+{
+    T2DList<TUnk7F060FA4>::Iterator it = m_oFiles.Begin();
+    while (it != m_oFiles.End()) {
+        TINT iIndex = static_cast<TUnk7F060FA4 *>(it)->Unk7F061310(a_szName);
+        if (iIndex != -1) {
+            TUnk7F060FA4Texture *pTexture = static_cast<TUnk7F060FA4 *>(it)->Unk7F061300(iIndex);
+            if (a_ppFile != TNULL)
+                *a_ppFile = it;
+            if (a_piIndex != TNULL)
+                *a_piIndex = iIndex;
+            return pTexture;
+        }
+        it++;
+    }
+    return TNULL;
+}
+
+TUnk7F060D94::TUnk7F060D94()
+{
+    m_iUnk00 = 0;
+    m_pTexture = TNULL;
+}
+
+TUnk7F060D94::~TUnk7F060D94()
+{
+}
+
+void TUnk7F060D94::Unk7F060F64()
+{
+    if (m_pTexture != TNULL) {
+        m_pTexture->Unk7F2B4570();
+        m_pTexture = TNULL;
+    }
+}
+
+TBOOL TUnk7F060D94::Unk7F060DD0(void *a_pDescription)
+{
+    struct TDescription {
+        TINT m_iFormat;     // 0x0
+        TINT m_iUnk04;
+        TUINT m_uiWidth;    // 0x8
+        TUINT m_uiHeight;   // 0xC
+        TINT m_iUnk10;
+        void *m_pData;      // 0x14
+        TINT m_iUnk18;
+        void *m_pUnk1C;     // 0x1C
+        void *m_pUnk20;     // 0x20
+    };
+    TDescription *pDesc = static_cast<TDescription *>(a_pDescription);
+    Unk7F060F64();
+    TINT iFlags = 0;
+    TUINT uiFormat = 6;
+    TUINT uiType = 1;
+    switch (pDesc->m_iFormat) {
+    case 0x301: uiFormat = 0; break;
+    case 0x302: uiFormat = 2; break;
+    case 0x303: uiFormat = 1; break;
+    case 0x304: uiFormat = 3; break;
+    case 0x305: uiFormat = 4; break;
+    case 0x306: uiFormat = 5; break;
+    case 0x308: uiFormat = 0xE; break;
+    case 0x309: uiFormat = 0x11; break;
+    case 0x30A: uiFormat = 0x13; break;
+    case 0x30B: uiFormat = 0x16; break;
+    case 0x30C: uiFormat = 8; break;
+    case 0x30D: uiFormat = 8; uiType = 2; break;
+    case 0x30E: uiFormat = 9; break;
+    case 0x30F: uiFormat = 9; uiType = 2; break;
+    case 0x310: iFlags = 0x10; uiFormat = 9; uiType = 0; break;
+    }
+    m_pTexture = static_cast<TRenderGCInterface *>(TRenderInterface::ms_pSingleton)->m_p6B4->Unk7F2B57C0(uiFormat, uiType, pDesc->m_uiWidth, pDesc->m_uiHeight, iFlags | 4, 0, pDesc->m_pData, pDesc->m_pUnk1C);
+    return TTRUE;
+}
+
+TUnk7F060FA4::TUnk7F060FA4()
+    : m_oName(), m_pBlock(TNULL)
+{
+    m_oTextures.Init();
+}
+
+TUnk7F060FA4::~TUnk7F060FA4()
+{
+}
+
+void TUnk7F060FA4::Unk7F061054()
+{
+    TINT i = 0;
+    if (m_oTextures.m_iCount > 0) {
+        TINT iOffset = 0;
+        do {
+            i++;
+            (*reinterpret_cast<TUnk7F060FA4Texture *>(reinterpret_cast<TUINT8 *>(m_oTextures.m_pData) + iOffset)).Unk7F060F64();
+            TUnk7F060FA4Texture *pTexture = reinterpret_cast<TUnk7F060FA4Texture *>(reinterpret_cast<TUINT8 *>(m_oTextures.m_pData) + iOffset);
+            iOffset += 0x14;
+            pTexture->m_oName = "";
+        } while (i < m_oTextures.m_iCount);
+    }
+    TUnk7F060FA4Texture *pBlock = m_pBlock;
+    m_oTextures.m_iCount = 0;
+    m_oTextures.m_pData = TNULL;
+    if (pBlock != TNULL)
+        delete[] pBlock;
+}
+
+TBOOL TUnk7F060FA4::Unk7F061130(TTRB *a_pTRB)
+{
+    Unk7F061178(a_pTRB->GetSymbolAddress("TTL"));
+    return TTRUE;
+}
+
+TUnk7F060FA4Texture *TUnk7F060FA4::Unk7F061300(TINT a_iIndex)
+{
+    return m_oTextures.m_pData + a_iIndex;
+}
+
+TINT TUnk7F060FA4::Unk7F061310(const TCHAR *a_szName)
+{
+    TINT i = 0;
+    if (m_oTextures.Size() > 0) {
+        TINT iOffset = 0;
+        do {
+            const TCHAR *szName = *reinterpret_cast<TString8 *>(reinterpret_cast<TUINT8 *>(m_oTextures.m_pData) + iOffset + 8);
+            if (TStringManager::String8CompareNoCase(szName, a_szName, -1) == 0)
+                return i;
+            i++;
+            iOffset += 0x14;
+        } while (i < m_oTextures.Size());
+    }
+    return -1;
+}
+
+// --- The pool of 0x50-byte blocks and its owners.
+
+typedef TStack<TUnk7F062634Block *, 0x80> BlockStack;
+typedef TStack<TUnk7F062758 *, 5> OwnerStack;
+
+extern TUnk7F062634Pool lbl_80125800 __asm__("lbl_80125800");
+
+template<> void TUnk7F062634Pool::Push(TUnk7F062634Block *const &a_rItem)
+{
+    m_iTop++;
+    if (m_iTop <= 0x3FF)
+        m_aItems[m_iTop] = a_rItem;
+}
+
+template<> TUnk7F062634Block *&TUnk7F062634Pool::Pop()
+{
+    return m_aItems[m_iTop--];
+}
+
+template<> TBOOL TUnk7F062634Pool::IsEmpty() const
+{
+    return m_iTop < 0;
+}
+
+template<> TUnk7F062634Block *&TUnk7F062634Pool::Top()
+{
+    return m_aItems[m_iTop];
+}
+
+template<> TBOOL TUnk7F062634Pool::IsFull() const
+{
+    return m_iTop == 0x3FE;
+}
+
+template<> void BlockStack::Push(TUnk7F062634Block *const &a_rItem)
+{
+    m_iTop++;
+    if (m_iTop <= 0x7F)
+        m_aItems[m_iTop] = a_rItem;
+}
+
+template<> TUnk7F062634Block *&BlockStack::Pop()
+{
+    return m_aItems[m_iTop--];
+}
+
+template<> TBOOL BlockStack::IsEmpty() const
+{
+    return m_iTop < 0;
+}
+
+template<> TUnk7F062634Block *&BlockStack::Top()
+{
+    return m_aItems[m_iTop];
+}
+
+template<> TBOOL BlockStack::IsFull() const
+{
+    return m_iTop == 0x7E;
+}
+
+template<> void OwnerStack::Push(TUnk7F062758 *const &a_rItem)
+{
+    m_iTop++;
+    if (m_iTop <= 4)
+        m_aItems[m_iTop] = a_rItem;
+}
+
+template<> TUnk7F062758 *&OwnerStack::Pop()
+{
+    return m_aItems[m_iTop--];
+}
+
+template<> TBOOL OwnerStack::IsEmpty() const
+{
+    return m_iTop < 0;
+}
+
+template<> TUnk7F062758 *&OwnerStack::Top()
+{
+    return m_aItems[m_iTop];
+}
+
+template<> TBOOL OwnerStack::IsFull() const
+{
+    return m_iTop == 3;
+}
+
+void Unk7F062634()
+{
+    TINT i = 0x400;
+    do {
+        TINT *piBlock = static_cast<TINT *>(TMalloc(0x50, TNULL, TNULL, -1));
+        *piBlock = 2;
+        TUnk7F062634Block *pBlock = reinterpret_cast<TUnk7F062634Block *>(piBlock);
+        lbl_80125800.Push(pBlock);
+        i--;
+    } while (i != 0);
+}
+
+void Unk7F06269C()
+{
+    while (!lbl_80125800.IsEmpty()) {
+        TFree(lbl_80125800.Top());
+        lbl_80125800.Pop();
+    }
+}
+
+struct TUnk7F0626F4Entry {
+    const TCHAR *m_szName; // 0x0
+    TINT m_iValue;         // 0x4
+};
+extern TUnk7F0626F4Entry lbl_8004FAB4[] __asm__("lbl_8004FAB4");
+
+TINT Unk7F0626F4(const TCHAR *a_szName)
+{
+    TUnk7F0626F4Entry *pEntry = lbl_8004FAB4;
+    for (;;) {
+        if (TStringManager::String8CompareNoCase(a_szName, pEntry->m_szName, -1) == 0)
+            return pEntry->m_iValue;
+        pEntry++;
+        if (pEntry > lbl_8004FAB4 + 4)
+            return 0;
+    }
+}
+
+TUnk7F062758::TUnk7F062758(TINT a_iUnk00)
+{
+    m_iUnk00 = a_iUnk00;
+    m_oFree.m_iTop = -1;
+}
+
+TUnk7F062758::~TUnk7F062758()
+{
+    Unk7F062898();
+}
+
+TUnk7F062634Block *TUnk7F062758::Unk7F0627AC(TINT a_iValue)
+{
+    TUnk7F062634Block *pBlock;
+    if (lbl_80125800.IsEmpty() || m_oFree.IsFull())
+        return TNULL;
+    pBlock = lbl_80125800.Top();
+    lbl_80125800.Pop();
+    pBlock->m_iUnk00 = a_iValue;
+    m_oFree.Push(pBlock);
+    return pBlock;
+}
+
+BlockStack *TUnk7F062758::Unk7F06283C()
+{
+    BlockStack *pStack = &m_oFree;
+    while (!pStack->IsEmpty()) {
+        lbl_80125800.Push(pStack->Top());
+        pStack->Pop();
+    }
+    return pStack;
+}
+
+BlockStack *TUnk7F062758::Unk7F062898()
+{
+    BlockStack *pStack = &m_oFree;
+    while (!pStack->IsEmpty()) {
+        lbl_80125800.Push(pStack->Top());
+        pStack->Pop();
+    }
+    return pStack;
+}
+
+TUnk7F0628F4::TUnk7F0628F4()
+{
+    m_oInUse.m_iTop = -1;
+    m_oFree.m_iTop = -1;
+    TINT i = 5;
+    do {
+        TUnk7F062758 *pOwner = new TUnk7F062758(0);
+        m_oFree.Push(pOwner);
+        i--;
+    } while (i != 0);
+}
+
+TUnk7F0628F4::~TUnk7F0628F4()
+{
+    Unk7F062B1C();
+    while (!m_oInUse.IsEmpty()) {
+        if (m_oInUse.Top() != TNULL)
+            delete m_oInUse.Top();
+        m_oInUse.Pop();
+    }
+}
+
+TUnk7F062758 *TUnk7F0628F4::Unk7F0629E0(TINT a_iUnk)
+{
+    TUnk7F062758 *pOwner;
+    if (m_oInUse.IsEmpty() || m_oFree.IsFull())
+        return TNULL;
+    pOwner = m_oInUse.Top();
+    m_oInUse.Pop();
+    pOwner->m_iUnk00 = a_iUnk;
+    m_oFree.Push(pOwner);
+    return pOwner;
+}
+
+void TUnk7F0628F4::Unk7F062A68(TUnk7F062758 *a_pOwner)
+{
+    m_oInUse.Pop();
+    a_pOwner->Unk7F06283C();
+    m_oFree.Push(a_pOwner);
+}
+
+OwnerStack *TUnk7F0628F4::Unk7F062AB0()
+{
+    OwnerStack *pStack = &m_oInUse;
+    while (!pStack->IsEmpty()) {
+        TUnk7F062758 *pOwner = pStack->Top();
+        pStack->Pop();
+        pOwner->Unk7F06283C();
+        m_oFree.Push(pOwner);
+    }
+    return pStack;
+}
+
+OwnerStack *TUnk7F0628F4::Unk7F062B1C()
+{
+    OwnerStack *pStack = &m_oInUse;
+    while (!pStack->IsEmpty()) {
+        TUnk7F062758 *pOwner = pStack->Top();
+        pStack->Pop();
+        pOwner->Unk7F06283C();
+        pOwner->Unk7F062898();
+        m_oFree.Push(pOwner);
+    }
+    return pStack;
 }
