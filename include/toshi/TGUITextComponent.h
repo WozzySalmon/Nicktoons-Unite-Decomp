@@ -1,6 +1,7 @@
 #ifndef TOSHI_TGUITEXTCOMPONENT_H
 #define TOSHI_TGUITEXTCOMPONENT_H
 
+#include "toshi/TGUIMemory.h"
 #include "toshi/TGUIComponent.h"
 #include "toshi/TGUIComponentCache.h"
 #include "toshi/TGUIComponentInfo.h"
@@ -44,12 +45,24 @@ public:
 
     static TGUITextComponentInfo ms_oComponentInfo;
 
-    static void *operator new(TUINT a_uiSize) __asm__("fn_7F265318");
+    static TSTRIPPED void *operator new(TUINT a_uiSize);
     static TSTRIPPED void *operator new(TUINT a_uiSize, void *a_pPlace);
-    void operator delete(void *a_pThis) __asm__("fn_7F265368");
+    TSTRIPPED void operator delete(void *a_pThis);
 
     TGUIElement m_aElements[Element_NUMOF]; // 0x20
 };
+
+// The out-of-line copies GCC emits with the vtable were left out by the
+// original linker; the calls are inlined.
+inline void *TGUITextComponent::operator new(TUINT a_uiSize)
+{
+    return TGUINew(a_uiSize);
+}
+
+inline void TGUITextComponent::operator delete(void *a_pThis)
+{
+    TGUIDelete(a_pThis);
+}
 
 inline void *TGUITextComponent::operator new(TUINT, void *a_pPlace)
 {

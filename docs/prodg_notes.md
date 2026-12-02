@@ -85,6 +85,13 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   inline member function in a header makes ProDG emit an out-of-line
   `operator delete[]` (`__builtin_vec_delete`, 0x20 bytes) in every unit that
   uses it. The same code written in the calling function emits nothing extra.
+  The original linker would have dropped such an unused copy, so either form
+  can be the original's (`TOrderTable`'s destructor uses the second).
+- **Class `operator new`/`delete` that call a free function:** With the class's
+  vtable in the unit, `-fno-weak` emits out-of-line copies of inline
+  `operator new`/`delete` even though every call is inlined; the original
+  linker dropped them. Declare them `TSTRIPPED` in the class and define them
+  inline after it (the GUI classes and `TGUINew`/`TGUIDelete`).
 
 ## Inlines, `.rodata`, and `TSTRIPPED`
 

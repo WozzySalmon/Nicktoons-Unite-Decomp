@@ -3436,10 +3436,12 @@ game/Unk7F263650.cpp:
 	.ctors      start:0x7F3150D8 end:0x7F3150DC
 	.dtors      start:0x7F315984 end:0x7F315988
 
-game/Unk7F265318.cpp:
+toshi/TGUIMemory.cpp:
 	.vmtext     start:0x7F265318 end:0x7F26546C
 	.ctors      start:0x7F3150DC end:0x7F3150E0
 	.dtors      start:0x7F315988 end:0x7F31598C
+	.bss        start:0x8012DFC8 end:0x8012DFF4
+	.sdata      start:0x80195F78 end:0x80195F7C
 
 game/TGUIScreen.cpp:
 	.vmtext     start:0x7F26546C end:0x7F268718

@@ -1,6 +1,7 @@
 #ifndef TOSHI_TGUIFRAMECOMPONENT_H
 #define TOSHI_TGUIFRAMECOMPONENT_H
 
+#include "toshi/TGUIMemory.h"
 #include "toshi/TGUIComponent.h"
 #include "toshi/TGUIComponentInfo.h"
 #include "toshi/TGUIElement.h"
@@ -62,9 +63,9 @@ public:
     TSTRIPPED TINT ComputeAlphaFunction(TFLOAT a_fTime) const;
     TSTRIPPED void ComputeSizeFunction(TFLOAT a_fTime, TGUIRectangle &a_rOffset) const;
 
-    static void *operator new(TUINT a_uiSize) __asm__("fn_7F265318");
+    static TSTRIPPED void *operator new(TUINT a_uiSize);
     static TSTRIPPED void *operator new(TUINT a_uiSize, void *a_pPlace);
-    static void operator delete(void *a_pThis) __asm__("fn_7F265368");
+    static TSTRIPPED void operator delete(void *a_pThis);
 
     static TGUIComponentInfo ms_component_info;
 
@@ -74,6 +75,18 @@ protected:
 
     TGUIElement m_aElements[Element_NUMOF]; // 0x20
 };
+
+// The out-of-line copies GCC emits with the vtable were left out by the
+// original linker; the calls are inlined.
+inline void *TGUIFrameComponent::operator new(TUINT a_uiSize)
+{
+    return TGUINew(a_uiSize);
+}
+
+inline void TGUIFrameComponent::operator delete(void *a_pThis)
+{
+    TGUIDelete(a_pThis);
+}
 
 inline void *TGUIFrameComponent::operator new(TUINT, void *a_pPlace)
 {

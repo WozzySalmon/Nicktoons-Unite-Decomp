@@ -11385,3 +11385,11 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   0.0f, then 0.5f and 1.0f of stripped functions (0x800AD878-0x800AD890);
   the `"bad_alloc"` at 0x800AD890 belongs to another file (none of this
   range's code uses it).
+- `toshi/TGUIMemory.cpp` (was `game/Unk7F265318.cpp`, 0x7F265318-0x7F26546C)
+  is OpenJPOG's TGUIMemory.cpp without `TGUISetUseMemoryPile`; linked.
+  `TGUIMemory::ms_bAllocUsePile` is in `.sdata` (0x80195F78) and the pile
+  (`TPile(0x8000, 0x100000, 0)`) in `.bss` (0x8012DFC8); the file has no
+  `<new>` and no `.rodata`. The GUI classes (TGUIScreen, TGUIWindow,
+  TGUIStyle and the components) used to declare their `operator new` and
+  `delete` with the labels `fn_7F265318`/`fn_7F265368`; they now call
+  `TGUINew`/`TGUIDelete` from `TSTRIPPED` inline definitions after each class.

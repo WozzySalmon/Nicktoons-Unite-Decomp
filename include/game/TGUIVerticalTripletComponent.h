@@ -1,6 +1,7 @@
 #ifndef GAME_TGUIVERTICALTRIPLETCOMPONENT_H
 #define GAME_TGUIVERTICALTRIPLETCOMPONENT_H
 
+#include "toshi/TGUIMemory.h"
 #include "toshi/TGUIComponent.h"
 #include "toshi/TGUIComponentInfo.h"
 #include "toshi/TGUIElement.h"
@@ -20,12 +21,12 @@ public:
         Element_NUMOF
     };
 
-    // The game allocates components from TGUI's own pile (fn_7F265318).
-    static void *operator new(TUINT a_uiSize) __asm__("fn_7F265318");
+    // The game allocates components from TGUI's own pile (TGUINew).
+    static TSTRIPPED void *operator new(TUINT a_uiSize);
     virtual ~TGUIVerticalTripletComponent();
 
     static void *operator new(TUINT a_uiSize, void *a_pPlace) TSTRIPPED;
-    void operator delete(void *a_pThis) __asm__("fn_7F265368");
+    TSTRIPPED void operator delete(void *a_pThis);
 
     TGUIVerticalTripletComponent();
     TGUIVerticalTripletComponent(const TGUIVerticalTripletComponent &a_rcOther);
@@ -45,5 +46,17 @@ public:
 private:
     TGUIElement m_aElements[Element_NUMOF]; // 0x20
 };
+
+// The out-of-line copies GCC emits with the vtable were left out by the
+// original linker; the calls are inlined.
+inline void *TGUIVerticalTripletComponent::operator new(TUINT a_uiSize)
+{
+    return TGUINew(a_uiSize);
+}
+
+inline void TGUIVerticalTripletComponent::operator delete(void *a_pThis)
+{
+    TGUIDelete(a_pThis);
+}
 
 #endif

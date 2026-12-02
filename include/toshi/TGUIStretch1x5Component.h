@@ -1,6 +1,7 @@
 #ifndef TOSHI_TGUISTRETCH1X5COMPONENT_H
 #define TOSHI_TGUISTRETCH1X5COMPONENT_H
 
+#include "toshi/TGUIMemory.h"
 #include "toshi/TGUIComponent.h"
 #include "toshi/TGUIComponentInfo.h"
 #include "toshi/TGUIElement.h"
@@ -18,9 +19,9 @@ class TGUIStretch1x5Component : public TGUIComponent {
 
     // The components allocate from Toshi's pile and free through its
     // pile-aware function, as TGUIWindow's operator delete does.
-    static void *operator new(TUINT a_uiSize) __asm__("fn_7F265318");
+    static TSTRIPPED void *operator new(TUINT a_uiSize);
     static TSTRIPPED void *operator new(TUINT a_uiSize, void *a_pPlace);
-    void operator delete(void *a_pThis) __asm__("fn_7F265368");
+    TSTRIPPED void operator delete(void *a_pThis);
 
 public:
     enum Element {
@@ -56,6 +57,18 @@ public:
 
     TGUIElement m_aElements[Element_NUMOF]; // 0x20
 };
+
+// The out-of-line copies GCC emits with the vtable were left out by the
+// original linker; the calls are inlined.
+inline void *TGUIStretch1x5Component::operator new(TUINT a_uiSize)
+{
+    return TGUINew(a_uiSize);
+}
+
+inline void TGUIStretch1x5Component::operator delete(void *a_pThis)
+{
+    TGUIDelete(a_pThis);
+}
 
 inline void *TGUIStretch1x5Component::operator new(TUINT, void *a_pPlace)
 {

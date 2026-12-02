@@ -1,6 +1,7 @@
 #ifndef TOSHI_TGUIWINDOW_H
 #define TOSHI_TGUIWINDOW_H
 
+#include "toshi/TGUIMemory.h"
 #include "toshi/TGUIWidget.h"
 
 class TGUIPropertySpecSimple;
@@ -24,7 +25,7 @@ public:
     typedef PPropertyValue (TGUIWindow::*t_Getter)() const;
 
     virtual ~TGUIWindow();
-    void operator delete(void *a_pThis) __asm__("fn_7F265368");
+    TSTRIPPED void operator delete(void *a_pThis);
     virtual TBOOL Deserialise(const PProperties *a_pProperties);
     virtual TBOOL Serialise(PProperties *a_pProperties);
 
@@ -76,6 +77,13 @@ public:
     TGUIWidget *m_pLastFocus;    // 0x9C
     TArray<FocusNeighbour> m_aFocusMap; // 0xA0
 };
+
+// The out-of-line copies GCC emits with the vtable were left out by the
+// original linker; the calls are inlined.
+inline void TGUIWindow::operator delete(void *a_pThis)
+{
+    TGUIDelete(a_pThis);
+}
 
 // Its out-of-line copy was removed by the original linker.
 inline TINT TGUIWindow::FindFocusNeighbourEntry(const FocusNeighbour &a_rcKey) const

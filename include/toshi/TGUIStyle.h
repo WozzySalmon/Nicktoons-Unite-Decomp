@@ -1,6 +1,7 @@
 #ifndef TOSHI_TGUISTYLE_H
 #define TOSHI_TGUISTYLE_H
 
+#include "toshi/TGUIMemory.h"
 #include "toshi/TGUIDeserialisable.h"
 #include "toshi/TGUIComponent.h"
 #include "toshi/TGUIPropertySpec.h"
@@ -205,9 +206,9 @@ public:
     TGUIStyle();
     TGUIStyle(const TGUIStyle &a_rcOther);
     virtual ~TGUIStyle();
-    // The GUI allocates its objects from its own pool (fn_7F265318), as the
+    // The GUI allocates its objects from its own pile (TGUINew), as the
     // components do.
-    static void *operator new(TUINT a_uiSize) __asm__("fn_7F265318");
+    static TSTRIPPED void *operator new(TUINT a_uiSize);
     static TSTRIPPED void *operator new(TUINT a_uiSize, void *a_pPlace);
 
     virtual TBOOL Deserialise(const PProperties *a_pProperties);
@@ -328,6 +329,13 @@ TSTRIPPED     TINT GetMarginLeft() const { return m_iMarginLeft; }
     TINT16 m_iMarginLeft;                      // 0x3C: game's, not the one in
     TINT16 m_iMarginBottom;                    // 0x3E: OpenBarnyard's header
 };
+
+// The out-of-line copies GCC emits with the vtable were left out by the
+// original linker; the calls are inlined.
+inline void *TGUIStyle::operator new(TUINT a_uiSize)
+{
+    return TGUINew(a_uiSize);
+}
 
 inline void *TGUIStyle::operator new(TUINT, void *a_pPlace)
 {

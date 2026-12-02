@@ -1,6 +1,7 @@
 #ifndef GAME_TGUIHORIZONTALTRIPLETCOMPONENT_H
 #define GAME_TGUIHORIZONTALTRIPLETCOMPONENT_H
 
+#include "toshi/TGUIMemory.h"
 #include "toshi/TGUIComponent.h"
 #include "toshi/TGUIComponentInfo.h"
 #include "toshi/TGUIDisplayContext.h"
@@ -27,13 +28,12 @@ public:
     };
 
     // The GUI objects are allocated with TGUINew/TGUIDelete in
-    // OpenBarnyard's TGUIMemory; in this game those are fn_7F265318 and
-    // fn_7F265368.
-    static void *operator new(TUINT a_uiSize) __asm__("fn_7F265318");
+    // OpenBarnyard's TGUIMemory (toshi/TGUIMemory.h).
+    static TSTRIPPED void *operator new(TUINT a_uiSize);
     // Placement forms for CreateTObjectInPlace (the class operator new hides
     // the global one); the original linker dropped them as unused.
     static void *operator new(TUINT a_uiSize, void *a_pPlace) TSTRIPPED;
-    static void operator delete(void *a_pMem) __asm__("fn_7F265368");
+    static TSTRIPPED void operator delete(void *a_pMem);
 
     TGUIHorizontalTripletComponent();
     TGUIHorizontalTripletComponent(const TGUIHorizontalTripletComponent &a_rcOther);
@@ -68,6 +68,18 @@ private:
 
     TGUIElement m_aElements[Element_NUMOF]; // 0x20
 };
+
+// The out-of-line copies GCC emits with the vtable were left out by the
+// original linker; the calls are inlined.
+inline void *TGUIHorizontalTripletComponent::operator new(TUINT a_uiSize)
+{
+    return TGUINew(a_uiSize);
+}
+
+inline void TGUIHorizontalTripletComponent::operator delete(void *a_pMem)
+{
+    TGUIDelete(a_pMem);
+}
 
 inline void *TGUIHorizontalTripletComponent::operator new(TUINT, void *a_pPlace)
 {

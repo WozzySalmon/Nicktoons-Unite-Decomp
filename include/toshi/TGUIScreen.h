@@ -1,8 +1,7 @@
 #ifndef TOSHI_TGUISCREEN_H
 #define TOSHI_TGUISCREEN_H
 
-#define NU_TGUISCREEN_ALLOCATOR __asm__("fn_7F265318")
-
+#include "toshi/TGUIMemory.h"
 #include "toshi/TGUIWidget.h"
 #include "toshi/TGUIInputManager.h"
 #include "toshi/TEvent.h"
@@ -41,10 +40,9 @@ public:
     TGUIScreen();
     TGUIScreen(const TGUIScreen &a_rcOther);
     virtual ~TGUIScreen();
-    // The pool allocator is fn_7F265318; the macro keeps this single
-    // declaration from being mistaken for another name of that function.
-    static void *operator new(TUINT a_uiSize) NU_TGUISCREEN_ALLOCATOR;
-    void operator delete(void *a_pThis) __asm__("fn_7F265368");
+    // From TGUI's pile (toshi/TGUIMemory.h).
+    static TSTRIPPED void *operator new(TUINT a_uiSize);
+    TSTRIPPED void operator delete(void *a_pThis);
 
     virtual TBOOL Deserialise(const PProperties *a_pProperties);
     virtual TBOOL Serialise(PProperties *a_pProperties);
@@ -130,5 +128,17 @@ public:
     static PropertySet *ms_oPropertySetOrdered;
     static TGUIWidgetInfo ms_pWidgetInfo;
 };
+
+// The out-of-line copies GCC emits with the vtable were left out by the
+// original linker; the calls are inlined.
+inline void *TGUIScreen::operator new(TUINT a_uiSize)
+{
+    return TGUINew(a_uiSize);
+}
+
+inline void TGUIScreen::operator delete(void *a_pThis)
+{
+    TGUIDelete(a_pThis);
+}
 
 #endif
