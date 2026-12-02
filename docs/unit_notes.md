@@ -11661,8 +11661,10 @@ them, probably `Unk7F21863C`, not to this unit.
   - Not written yet: `fn_7F063540`, `fn_7F063950`, `fn_7F0650D0`, `fn_7F065414`, `fn_7F065644`, `fn_7F065CCC`, `fn_7F065F5C`, `fn_7F066200`, `fn_7F066A50`, `fn_7F0672DC`.
 
 - `game/Unk7F1D0750.cpp` (new, NonMatching): the weapon-upgrade menu's list
-  widgets and the save prompt. 31 of 42 functions VERIFY, 3 are UNVERIFIED
-  (their only unchecked target is the unnamed `_GLOBAL_.I`/data), 8 still differ.
+  widgets and the save prompt. 33 of 42 functions VERIFY, 1 is UNVERIFIED
+  (`_GLOBAL_.I`, whose callee has no name), 8 still differ (two of them,
+  the item constructor and destructor, only through the item vtable's
+  `Render` slot).
   - `TUnk7F1D0750` (0xA4 bytes, in `AWeaponUpgradeInfoState.h`): the prompt over
     the upgrade screen; it holds a copy of the save data (`TUnk7F2402AC` at
     0x58) and an `AGoddardSaveState` it pushes. Constructor, destructor, Tick,
@@ -11691,8 +11693,8 @@ them, probably `Unk7F21863C`, not to this unit.
     (59 of 234 differ: the tail colour stores), `Create` (`fn_7F1D2A68`, 0x62C:
     the original reloads `m_pUnk4C` between store groups), `Unk7F1D3094` (4
     instructions: the first `TMath::Min` pointer registers swapped),
-    `Unk7F1D3274` (the original keeps the two colour globals in registers for
-    the first loop and joins the two `Format` arms before the `GetString`),
+    `Unk7F1D3274` (24 instructions: the original stores the `GetString` result
+    straight from r3 before the next call, ours copies it to r0 first),
     and `Render` (`fn_7F1D366C`: one callee-saved register more than the
     original; the `const TINT &` pack helpers reproduce its `lbz 3(rX)` loads).
   - Names: TUnkGUIElement's destructor, Tick and Render (`fn_7F2AC2C0`,

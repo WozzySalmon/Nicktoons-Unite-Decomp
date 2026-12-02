@@ -857,8 +857,7 @@ TBOOL TUnk7F1D2778::Unk7F1D3094(TINT a_iAmount)
         TINT iWeapon = m_iUnk9C;
         TUnk80195C40 *pManager2 = TUnk80195C40::ms_pSingleton;
         TINT iHave = pManager2->Unk7F19624C(TUnk80195C40::Unk7F196500(iWeapon), iWeapon);
-        TINT iNeed = iTotal - iHave;
-        a_iAmount = TMath::Min(a_iAmount, iNeed);
+        a_iAmount = TMath::Min(a_iAmount, iTotal - iHave);
         TINT iAvailable = m_pUnkA4->Unk7F1D16D0();
         a_iAmount = TMath::Min(a_iAmount, iAvailable);
         if (a_iAmount > 0) {
@@ -886,7 +885,8 @@ TBOOL TUnk7F1D2778::Unk7F1D3094(TINT a_iAmount)
 
 void TUnk7F1D2778::Unk7F1D3274()
 {
-    TWCHAR *pText;
+    const TWCHAR *pText;
+    TINT iShown;
     if ((TUINT32)m_iUnkB8 <= 2) {
         TINT i = 0;
         for (i = 0; i < m_iUnkB8; i++) {
@@ -914,18 +914,22 @@ void TUnk7F1D2778::Unk7F1D3274()
             m_strUnk90.Format(TS16_LITERAL("\000%\000d\000"), iRemaining);
         else
             m_strUnk90.Format(TS16_LITERAL("\000?\000?\000?\000"));
-        pText = (TWCHAR *)m_strUnk90.GetString(0);
+        pText = m_strUnk90.GetString(0);
+        iShown = 1;
     } else {
         for (TINT i = 0; i <= 2; i++)
             m_apUnk5C[i]->SetDimensions(m_aUnk74[i].x, m_aUnk74[i].y);
         m_strUnk90.Format(TS16_LITERAL("\000\000"));
-        pText = (TWCHAR *)m_strUnk90.GetString(0);
+        pText = m_strUnk90.GetString(0);
+        iShown = 1;
     }
-    m_pUnk50->m_pUnk4C = pText;
-    m_pUnk50->m_iUnk5C = 1;
+    TUnk7F2AE940 *pLabel = m_pUnk50;
+    pLabel->m_pUnk4C = (void *)pText;
+    pLabel->m_iUnk5C = iShown;
     TFLOAT fWidth = TUnk801956C0::ms_pUnk801956C8->GetWidth(m_strUnk90.GetString(0), 0.75f);
-    m_pUnk50->m_iUnk5C = 1;
-    m_pUnk50->m_fUnk34 = fWidth;
+    pLabel = m_pUnk50;
+    pLabel->m_iUnk5C = iShown;
+    pLabel->m_fUnk34 = fWidth;
 }
 
 void TUnk7F1D2778::Unk7F1D3588(TBOOL a_bSelected, TUINT32 a_uiColour)
