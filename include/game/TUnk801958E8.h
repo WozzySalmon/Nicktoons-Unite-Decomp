@@ -3,6 +3,7 @@
 
 #include "toshi/Defines.h"
 #include "toshi/TVector4.h"
+#include "toshi/T2DList.h"
 #include "game/TUnk7F068444.h"
 
 // The object the flare keeps at +0x40: the collision query reads its 0x20.
@@ -21,9 +22,12 @@ class ANTWorldEntity;
 
 class TUnk801958E8 {
 public:
+    TUnk801958E8();
+    virtual ~TUnk801958E8();
+
     void Unk7F064710(TUnk7F068444 *a_pFilter) __asm__("fn_7F064710");
-    TUINT8 m_aUnk00[0x20];  // 0x00..0x1F
-    TUnk7F068444 *m_pUnk20; // 0x20: APickup2 passes it to Unk7F063110
+    TINT m_iUnk0;                     // 0x0
+    T2DList<TUnk7F068444> m_oList;    // 0x4: every collision object; the vptr is at 0xC
 
     // The collision search. r4 is the start, r5 the filter vector built by
     // the entity's slot 28 (AEntityAnimUnitTest passes its 0x10 vector), r6

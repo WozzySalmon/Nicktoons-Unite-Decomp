@@ -225,7 +225,8 @@ void APickup2::Unk7F142A1C(TFLOAT a_fDeltaTime)
     TVector4 vResult;
     TINT iOut;
     if (TUnk801958E8::ms_pSingleton->Unk7F063110(
-            vStart, *pBox, vScaled, &fMag, &vResult, &iOut, m_pUnk170->m_pUnk20,
+            vStart, *pBox, vScaled, &fMag, &vResult, &iOut, // The object at 0x170 is not the collision world: its 0x20 is the entity to ignore.
+            reinterpret_cast<TUnk7F063540Source *>(m_pUnk170)->m_pUnk20,
             0.0f, TNULL, 8, -0xB1, 0x27) != TNULL) {
         if (!(m_vUnk120.Magnitude() > 1.5f)) {
             m_vUnk120 = TVector4::VEC_ZERO;
