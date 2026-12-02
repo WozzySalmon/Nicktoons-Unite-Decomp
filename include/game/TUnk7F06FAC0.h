@@ -21,6 +21,7 @@ public:
     TINT m_iMode;        // 0x24
     TFLOAT m_fValue;     // 0x28
     TFLOAT m_fTime;      // 0x2C
+    TUnk7F06FAC0() {}
 };
 
 #endif

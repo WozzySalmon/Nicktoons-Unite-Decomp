@@ -5,7 +5,20 @@
 #include "game/TUnk80195960.h"
 #include "game/ACamera.h"
 #include "game/AAnimatableObject.h"
+#include "game/ANamedAnimationSet.h"
+#include "game/ATimmyWeapon.h"
+#include "toshi/TRef.h"
 #include "toshi/TPString8Static.h"
+#include "toshi/TStringManager.h"
+#include "toshi/TTransformObject.h"
+#include "game/AModelInstance.h"
+#include "game/TUnk7F2A7624.h"
+#include "toshi/TMemory.h"
+#include "toshi/TString8.h"
+#include "toshi/TSkeleton.h"
+#include "toshi/TVector3.h"
+#include "game/AApplication.h"
+#include "toshi/T2GlobalAllocator.h"
 #include "game/TUnk80195D14.h"
 #include "toshi/TGUIScreen.h"
 
@@ -20,6 +33,15 @@ public:
 extern TUnk801956D8Local *lbl_801956D8;
 extern TUnk80195D14 *lbl_80195D14;
 void Unk7F1C70C4(TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C70C4");
+
+extern TUnk80195858Local *lbl_80195858;
+
+// ANTWorldEntityAnimated's slot 5, which returns a value here.
+TBOOL Unk7F085A78(TUnk80195960 *a_pThis, TINT a_iType, void *a_pData) __asm__("fn_7F085A78");
+
+extern T2GlobalAllocator lbl_80197624;
+
+extern TFLOAT lbl_80195984;
 
 // Float globals of other units.
 extern TFLOAT lbl_80195988;
@@ -263,6 +285,220 @@ TVector4 TUnk80195960::Unk7F072AA4()
     return vPosition;
 }
 
-void TUnk80195960::Unk7F071974() {}
-void TUnk80195960::Unk7F07196C() {}
-void TUnk80195960::Unk7F071970() {}
+void TUnk80195960::Unk7F071974(void *, void *) {}
+void TUnk80195960::Unk7F07196C(void *, void *) {}
+void TUnk80195960::Unk7F071970(void *, void *) {}
+
+TBOOL TUnk80195960::Unk7F07186C(void *a_pCaller, void *a_pOwner, void *a_pData)
+{
+    return static_cast<TUnk80195960 *>(a_pCaller)->Unk7F07188C(a_pOwner, static_cast<TUnk7F19D954Data *>(a_pData));
+}
+
+TBOOL TUnk80195960::Unk7F07188C(void *a_pOwner, TUnk7F19D954Data *a_pData)
+{
+    TINT iCount = a_pData->GetCount();
+    TUnk7F19D954Entry *pEntry = &a_pData->m_aEntries[0];
+
+    for (TINT i = 0; i < iCount; i++, pEntry++) {
+        switch (pEntry->m_iType) {
+        case 0:
+            Unk7F07196C(a_pOwner, pEntry);
+            break;
+        case 1:
+            Unk7F071970(a_pOwner, pEntry);
+            break;
+        case 2:
+            Unk7F071974(a_pOwner, pEntry->m_pBreakpoint);
+            break;
+        }
+    }
+    return 1;
+}
+
+TBOOL TUnk80195960::Unk7F0729AC(TINT a_iType, TUnk7F0729ACCommand *a_pCommand)
+{
+    if (a_iType == 10) {
+        if (TStringManager::String8CompareNoCase(a_pCommand->m_szName, "changeFOV", -1) == 0) {
+            TFLOAT fAngle = TStringManager::String8ToFloat(a_pCommand->m_szValue1);
+            if (!(fAngle >= 180.0f) && !(fAngle <= 0.0f))
+                ((ACamera *)m_pUnk164)->m_f98 = fAngle * 0.017453294f;
+            return 1;
+        }
+        if (TStringManager::String8CompareNoCase(a_pCommand->m_szName, "clip", -1) == 0) {
+            TFLOAT fNear = TStringManager::String8ToFloat(a_pCommand->m_szValue1);
+            lbl_80195858->m_fUnk14 = TStringManager::String8ToFloat(a_pCommand->m_szValue2);
+            ((ACamera *)m_pUnk164)->m_f90 = fNear;
+        }
+    }
+    return Unk7F085A78(this, a_iType, a_pCommand);
+}
+
+TUnk80195960::~TUnk80195960()
+{
+    m_oUnk3DC.DeleteAll();
+    m_oUnk3C4.DeleteAll();
+    m_oUnk3CC.DeleteAll();
+    m_oUnk3D4.DeleteAll();
+    m_oListener1C0.Disconnect();
+    if (m_pUnk51C) {
+        {
+            TRef<ANamedAnimationSet> oSet;
+            oSet = m_pUnk51C->m_oUnk18.m_pNamedAnimationSet;
+            oSet->Unk7F023B6C(m_pUnk520);
+        }
+        TUnk80195678::ms_pSingleton->Unk7F0218E8(m_pUnk51C);
+    }
+    if (m_pUnk520)
+        delete m_pUnk520;
+}
+
+TUnk80195960::TUnk80195960(void *a_pWorld)
+    : m_iUnk160(0),
+      m_pUnk164(TNULL),
+      m_pUnk168(a_pWorld),
+      m_iUnk16C(0),
+      m_iUnk178(1),
+      m_fUnk17C(1.0f),
+      m_fUnk180(0.0f),
+      m_fUnk184(4.5f),
+      m_vUnk190(TVector4::VEC_ZERO),
+      m_vUnk1A0(TVector4::VEC_ZERO),
+      m_vUnk1B0(TVector2::VEC_ZERO),
+      m_iUnk1B8(0),
+      m_pUnk1BC(TNULL),
+      m_iUnk3C0(0),
+      m_iUnk470(0),
+      m_iUnk480(-1),
+      m_iUnk4B0(-1),
+      m_fUnk4E0(3.0f),
+      m_iUnk514(-1),
+      m_oConsoleVar540("time_90", 0.6f),
+      m_fUnk54C(0.0f)
+{
+    TPString8 oName;
+    if (g_oTheApp.m_unkBC == 1)
+        oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "ss_cam_pr", TNULL);
+    else
+        oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "ss_cam", TNULL);
+
+    TUnk80195678 *pTable = TUnk80195678::ms_pSingleton;
+    void *pFound = pTable->Unk7F021938(&oName);
+    if (pFound == TNULL) {
+        const TString8 *pString = oName.m_pPtr ? &oName.m_pPtr->m_oString : &TPString8::ms_sEmpty;
+        m_pAnimD0 = pTable->Unk7F021524(pString->m_pBuffer, (TINT)this, 0);
+        if (m_pAnimD0 != TNULL) {
+            TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
+            m_oListenerD4.Connect(&oModel->m_oEmitter8, this, Unk7F084F6C, 0);
+        }
+    } else {
+        m_pAnimD0 = pTable->Unk7F02149C(pFound, (TINT)this, 0);
+        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
+        m_oListenerD4.Connect(&oModel->m_oEmitter8, this, Unk7F084F6C, 0);
+    }
+    {
+        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
+        TVector3 vEuler(lbl_801984CC, 0.0f, 0.0f);
+        oModel->m_pUnk04->SetEuler(vEuler);
+    }
+    m_oListener1C0.Connect(&m_pAnimD0->m_oEmitter44, this, Unk7F07186C, 0);
+    for (TINT i = 20; i != 0; i--) {
+        TUnk7F06FAC0Node *pNode = new TUnk7F06FAC0Node();
+        m_oUnk3DC.PushBack(pNode);
+    }
+    {
+        TRef<AModelInstance> oModel;
+        oModel = m_pAnimD0->GetModelInstance();
+        TString8 oBone("ss_cam", TNULL);
+        m_iUnk174 = oModel->Unk7F05C1C0(oBone);
+    }
+
+    if (pTable->Unk7F021938(&s_strUnk80126A80.m_oString) == TNULL) {
+        const TString8 *pString = s_strUnk80126A80.m_oString.m_pPtr ? &s_strUnk80126A80.m_oString.m_pPtr->m_oString : &TPString8::ms_sEmpty;
+        m_pUnk51C = pTable->Unk7F021524((const TCHAR *)*pString, (TINT)this, 0);
+    } else {
+        m_pUnk51C = pTable->Unk7F02149C(this, TNULL, 0);
+    }
+    {
+        TRef<AModelInstance> oModel;
+        oModel = m_pUnk51C->GetModelInstance();
+        TString8 oBone("ss_cam", TNULL);
+        m_iUnk518 = oModel->Unk7F05C1C0(oBone);
+    }
+    m_pUnk51C->Unk7F021188(0);
+    TMatrix44 oMatrix;
+    {
+        TRef<AModelInstance> oModel;
+        oModel = m_pUnk51C->GetModelInstance();
+        oModel->Unk7F05BDBC(oMatrix);
+    }
+    oMatrix.Unk7F293218(-lbl_801984CC);
+    {
+        TRef<AModelInstance> oModel;
+        oModel = m_pUnk51C->GetModelInstance();
+        oModel->Unk7F05BBDC(oMatrix);
+    }
+    m_pUnk520 = new TUnk7F022F6C(&lbl_80197624);
+    m_fUnk524 = 0.0f;
+    m_iUnk528 = 0;
+    m_vUnk530.Set(TVector3::VEC_ZERO);
+    for (TINT i = 3; i >= 0; i--)
+        m_aiUnk550[i] = -1;
+}
+
+void TUnk80195960::Unk7F073538(TFLOAT a_fDeltaTime)
+{
+    m_fUnk524 = m_fUnk524 + a_fDeltaTime;
+    m_pUnk51C->Unk7F0206E8(a_fDeltaTime);
+    m_pUnk51C->GetModelRef()->Unk7F05BBC0()->UpdateState();
+    TMatrix44 oMatrix;
+    {
+        TRef<AModelInstance> oModel = m_pUnk51C->GetModelRef();
+        oModel->Unk7F05C25C(m_iUnk518, oMatrix);
+    }
+    ((ACamera *)m_pUnk164)->Unk7F01F848(*(TVector4 *)&oMatrix);
+}
+
+void TUnk80195960::Unk7F070DB4(TFLOAT a_fDeltaTime)
+{
+    ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
+    m_pAnimD0->GetModelRef()->Unk7F05BBC0()->UpdateState();
+    TBOOL bAnimating = m_pAnimD0->m_oUnk18.Unk7F024BC8() != TNULL ? 1 : 0;
+    if (bAnimating) {
+        TMatrix44 oMatrix;
+        {
+            TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+            oModel->Unk7F05C25C(m_iUnk174, oMatrix);
+        }
+        ((ACamera *)m_pUnk164)->Unk7F01F848(*(TVector4 *)&oMatrix);
+    }
+}
+
+static inline TFLOAT DegToRad(TFLOAT a_fDegrees)
+{
+    return a_fDegrees * 0.017453294f;
+}
+
+TBOOL TUnk80195960::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+{
+    static TFLOAT s_fSavedFOV = DegToRad(60.0f);
+    TBOOL bResult = ANTWorldEntityAnimated::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
+    if (a_iUnk1 != 0) {
+        Unk7F070FF4(3);
+        TMatrix44 oMatrix = TMatrix44::IDENTITY;
+        oMatrix.RotateY(DegToRad(180.0f));
+        Unk7F083FF4(oMatrix);
+        Unk7F08461C(0);
+        ACamera *pCamera = (ACamera *)m_pUnk164;
+        lbl_80195984 = lbl_80195858->m_fUnk14;
+        s_fSavedFOV = pCamera->m_f98;
+        pCamera->m_f98 = DegToRad(60.0f);
+    } else {
+        lbl_80195858->m_fUnk14 = lbl_80195984;
+        ((ACamera *)m_pUnk164)->m_f90 = 1.0f;
+        Unk7F070FF4(2);
+        m_iUnk178 = 1;
+        Unk7F08461C(0);
+        ((ACamera *)m_pUnk164)->m_f98 = s_fSavedFOV;
+    }
+    return bResult;
+}
