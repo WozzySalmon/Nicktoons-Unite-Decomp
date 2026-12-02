@@ -766,6 +766,7 @@ config.libs = [
             Object(NonMatching, "game/Unk7F11C6BC.cpp"),
             Object(NonMatching, "game/APropPlatform.cpp"),
             Object(NonMatching, "game/AModelLoader.cpp"),
+            Object(NonMatching, "game/Unk7F05EF50.cpp"),
             Object(NonMatching, "game/AGUIAudioContext.cpp"),
             Object(NonMatching, "game/TGUIScreen.cpp"),
             Object(NonMatching, "game/TGUIStyle.cpp"),

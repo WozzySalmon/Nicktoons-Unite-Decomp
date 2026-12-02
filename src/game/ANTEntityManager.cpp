@@ -217,8 +217,8 @@ void ANTEntityManager::Unk7F080B88(const TString8 &a_rName)
 
     for (TINT i = 0; i < lbl_801959E0; i++) {
         TString8 strName(lbl_801959D8[i]);
-        AModelInstance *pModel = lbl_801958A0->Unk7F05F15C(strName);
-        if (pModel) {
+        TBOOL bExists = lbl_801958A0->Unk7F05F15C(strName);
+        if (bExists) {
             TString8 strName2(lbl_801959D8[i]);
             AModelInstance *pInstance = lbl_801958A0->Unk7F05F25C(strName2);
             Unk7F05D294(pInstance, lbl_80197CF0[i]);
