@@ -914,3 +914,232 @@ void *TUnk801958E8::Unk7F063110(const TVector4 &a_rStart, const TVector4 &a_rvFi
     }
     return pResult;
 }
+
+TBOOL Unk7F068684(TUnk7F068444 *a_pObject, const TVector4 &a_rStart, const TVector4 &a_rDirection,
+                  TFLOAT *a_pfDistance, TINT a_iUnk) __asm__("fn_7F068684");
+
+TUnk7F068444 *TUnk801958E8::Unk7F063D0C(const TVector4 &a_rStart, const TVector4 &a_rDirection,
+                                        TFLOAT &a_rDistance, void *a_pFilter, void *a_pCallback,
+                                        TINT a_iFlags, TINT a_iMask, TINT a_iUnk)
+{
+    TUnk7F062DA0Filter *pFilter = (TUnk7F062DA0Filter *)a_pCallback;
+    TUnk7F068444 *pIgnored = (TUnk7F068444 *)a_pFilter;
+    TFLOAT fBest = a_rDistance;
+    if (!(fBest > 0.0f))
+        return TNULL;
+    TUnk7F068444 *pResult = TNULL;
+    TUINT32 uiCount;
+    if ((a_iFlags & 1) == 0) {
+        TFLOAT fHalf = fBest * 0.5f;
+        TVector4 vCentre = a_rStart + a_rDirection * fHalf;
+        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&vCentre, &uiCount, TNULL, 0, 0x1F4, 0, fHalf);
+        for (TUINT32 i = 0; i < uiCount; i++, pResults++) {
+            if (a_iFlags & 8) {
+                if (pResults->m_pEntity->Unk7F084680())
+                    continue;
+            }
+            if (a_iFlags & 0x20) {
+                if (pResults->m_pEntity->Unk7F0846AC())
+                    continue;
+            }
+            TUnk7F068444 *pObject = pResults->m_pEntity->m_pUnk20;
+            if (pIgnored == pObject || pObject == TNULL)
+                continue;
+            TBOOL bSkip = TFALSE;
+            if (pFilter)
+                bSkip = pFilter->Unk7(pObject) == 1;
+            if (bSkip)
+                continue;
+            a_rDistance = fBest;
+            if (Unk7F068684(pObject, a_rStart, a_rDirection, &a_rDistance, a_iUnk)) {
+                TBOOL bMask = (pObject->m_iUnk38 & a_iMask) != 0;
+                if (bMask) {
+                    if (a_rDistance >= fBest)
+                        continue;
+                    fBest = a_rDistance;
+                    pResult = pResults->m_pEntity->m_pUnk20;
+                    if (fBest > 0.0f)
+                        continue;
+                    a_rDistance = 0.0f;
+                    return pResult;
+                } else if (pFilter) {
+                    pFilter->Unk5(pObject);
+                }
+            }
+        }
+    }
+    if (!(a_iFlags & 2)) {
+        TUnk7F068444List::Iterator itNode = m_oList.Begin();
+        TUnk7F068444List::Iterator itEnd = m_oList.End();
+        for (; itNode != itEnd; itNode++) {
+            TUnk7F068444 *pObject = (TUnk7F068444 *)itNode.m_pNode;
+            a_rDistance = fBest;
+            if (pIgnored == pObject)
+                continue;
+            if (Unk7F068684(pObject, a_rStart, a_rDirection, &a_rDistance, a_iUnk)) {
+                TBOOL bMask = (pObject->m_iUnk38 & a_iMask) != 0;
+                if (bMask) {
+                    if (a_rDistance >= fBest)
+                        continue;
+                    fBest = a_rDistance;
+                    pResult = pObject;
+                    if (fBest > 0.0f)
+                        continue;
+                    a_rDistance = 0.0f;
+                    return pResult;
+                } else if (pFilter) {
+                    pFilter->Unk5(pObject);
+                }
+            }
+        }
+    }
+    return pResult;
+}
+
+TBOOL Unk7F069604(TUnk7F068444 *a_pObject, TVector4 *a_pQuery, TFLOAT *a_pfValue, void *a_pUnk, TINT a_iUnk3,
+                  TUnk7F062DA0Filter *a_pFilter) __asm__("fn_7F069604");
+
+TUnk7F068444 *TUnk801958E8::Unk7F064424(TVector4 *a_pQuery, TFLOAT *a_pfValue, void *a_pUnk,
+                                        void *a_pIgnored, void *a_pUnk2, TINT a_iUnk1, TINT a_iUnk2,
+                                        TINT a_iUnk3)
+{
+    TUnk7F062DA0Filter *pFilter = (TUnk7F062DA0Filter *)a_pUnk2;
+    TUnk7F068444 *pIgnored = (TUnk7F068444 *)a_pIgnored;
+    TFLOAT fValue = *a_pfValue;
+    if ((a_iUnk1 & 1) == 0) {
+        TUINT32 uiCount;
+        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(a_pQuery, &uiCount, TNULL, 0, 0x1F4, 0, a_pQuery->w);
+        for (TUINT32 i = 0; i < uiCount; i++, pResults++) {
+            if (a_iUnk1 & 8) {
+                if (pResults->m_pEntity->Unk7F084680())
+                    continue;
+            }
+            if (a_iUnk1 & 0x20) {
+                if (pResults->m_pEntity->Unk7F0846AC())
+                    continue;
+            }
+            TUnk7F068444 *pObject = pResults->m_pEntity->m_pUnk20;
+            if (pIgnored == pObject || pObject == TNULL)
+                continue;
+            TBOOL bSkip = TFALSE;
+            if (pFilter)
+                bSkip = pFilter->Unk7(pObject) == 1;
+            if (bSkip)
+                continue;
+            *a_pfValue = fValue;
+            if (Unk7F069604(pObject, a_pQuery, a_pfValue, a_pUnk, a_iUnk3, pFilter)) {
+                TBOOL bMask = (pObject->m_iUnk38 & a_iUnk2) != 0;
+                if (bMask)
+                    return pObject;
+                if (pFilter) {
+                    if (pFilter->Unk5(pObject))
+                        return pObject;
+                }
+            }
+        }
+    }
+    if (!(a_iUnk1 & 2)) {
+        TUnk7F068444List::Iterator itNode = m_oList.Begin();
+        TUnk7F068444List::Iterator itEnd = m_oList.End();
+        for (; itNode != itEnd; itNode++) {
+            TUnk7F068444 *pObject = (TUnk7F068444 *)itNode.m_pNode;
+            if (pIgnored == pObject)
+                continue;
+            TBOOL bSkip = TFALSE;
+            if (pFilter)
+                bSkip = pFilter->Unk7(pObject) == 1;
+            if (bSkip)
+                continue;
+            *a_pfValue = fValue;
+            if (Unk7F069604(pObject, a_pQuery, a_pfValue, a_pUnk, a_iUnk3, pFilter)) {
+                TBOOL bMask = (pObject->m_iUnk38 & a_iUnk2) != 0;
+                if (bMask)
+                    return pObject;
+                if (pFilter) {
+                    if (pFilter->Unk5(pObject))
+                        return pObject;
+                }
+            }
+        }
+    }
+    return TNULL;
+}
+
+TBOOL Unk7F069444(TUnk7F068444 *a_pObject, const TVector4 &a_rStart, TFLOAT a_fRadius, void *a_pUnk,
+                  TFLOAT *a_pfDistance, void *a_pUnk2, TFLOAT a_fExtra, void *a_pUnk3,
+                  TUnk7F062DA0Filter *a_pFilter, TINT a_iType) __asm__("fn_7F069444");
+
+TUnk7F068444 *TUnk801958E8::Unk7F0640D8(const TVector4 &a_rStart, TFLOAT a_fRadius, TFLOAT a_fExtra, void *a_pUnk,
+                                        TFLOAT *a_pfDistance, void *a_pUnk2, void *a_pUnk3, void *a_pFilter,
+                                        void *a_pIgnored, TINT a_iMask, TINT a_iFlags, TINT a_iType)
+{
+    TUnk7F062DA0Filter *pFilter = (TUnk7F062DA0Filter *)a_pFilter;
+    TUnk7F068444 *pIgnored = (TUnk7F068444 *)a_pIgnored;
+    TUnk7F068444 *pResult = TNULL;
+    TFLOAT fBest = *a_pfDistance;
+    TUINT32 uiCount;
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&a_rStart, &uiCount, TNULL, 0, 0x1F4, 0, fBest + (a_fRadius + a_fRadius));
+    if ((a_iFlags & 1) == 0) {
+        for (TUINT32 i = 0; i < uiCount; i++, pResults++) {
+            if (a_iFlags & 0x20) {
+                if (pResults->m_pEntity->Unk7F0846AC())
+                    continue;
+            }
+            TUnk7F068444 *pObject = pResults->m_pEntity->m_pUnk20;
+            if (pIgnored == pObject || pObject == TNULL)
+                continue;
+            TBOOL bSkip = TFALSE;
+            if (pFilter)
+                bSkip = pFilter->Unk7(pObject) == 1;
+            if (bSkip)
+                continue;
+            *a_pfDistance = fBest;
+            if (Unk7F069444(pObject, a_rStart, a_fRadius, a_pUnk, a_pfDistance, a_pUnk2, a_fExtra, a_pUnk3, pFilter, a_iType)) {
+                TBOOL bMask = (pObject->m_iUnk38 & a_iMask) != 0;
+                if (bMask) {
+                    if (*a_pfDistance >= fBest)
+                        continue;
+                    fBest = *a_pfDistance;
+                    pResult = pObject;
+                    if (fBest > 0.0f)
+                        continue;
+                    *a_pfDistance = 0.0f;
+                    return pResult;
+                } else if (pFilter) {
+                    pFilter->Unk5(pObject);
+                }
+            }
+        }
+    }
+    if (!(a_iFlags & 2)) {
+        TUnk7F068444List::Iterator itNode = m_oList.Begin();
+        TUnk7F068444List::Iterator itEnd = m_oList.End();
+        for (; itNode != itEnd; itNode++) {
+            TUnk7F068444 *pObject = (TUnk7F068444 *)itNode.m_pNode;
+            if (pIgnored == pObject)
+                continue;
+            TBOOL bSkip = TFALSE;
+            if (pFilter)
+                bSkip = pFilter->Unk7(pObject) == 1;
+            if (bSkip)
+                continue;
+            *a_pfDistance = fBest;
+            if (Unk7F069444(pObject, a_rStart, a_fRadius, a_pUnk, a_pfDistance, a_pUnk2, a_fExtra, a_pUnk3, pFilter, a_iType)) {
+                TBOOL bMask = (pObject->m_iUnk38 & a_iMask) != 0;
+                if (bMask) {
+                    if (*a_pfDistance >= fBest)
+                        continue;
+                    fBest = *a_pfDistance;
+                    pResult = pObject;
+                    if (fBest > 0.0f)
+                        continue;
+                    *a_pfDistance = 0.0f;
+                    return pResult;
+                } else if (pFilter) {
+                    pFilter->Unk5(pObject);
+                }
+            }
+        }
+    }
+    return pResult;
+}

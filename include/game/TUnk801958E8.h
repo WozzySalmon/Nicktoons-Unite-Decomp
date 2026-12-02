@@ -70,6 +70,11 @@ public:
     TUnk7F068444 *Unk7F064424(TVector4 *a_pQuery, TFLOAT *a_pfValue, void *a_pUnk,
                                 void *a_pIgnored, void *a_pUnk2, TINT a_iUnk1, TINT a_iUnk2,
                                 TINT a_iUnk3) __asm__("fn_7F064424");
+    // The swept sphere test (fn_7F0640D8): the first hit, or TNULL. Called by
+    // AProjectilePocketPoofer and the AI units.
+    TUnk7F068444 *Unk7F0640D8(const TVector4 &a_rStart, TFLOAT a_fRadius, TFLOAT a_fExtra, void *a_pUnk,
+                              TFLOAT *a_pfDistance, void *a_pUnk2, void *a_pUnk3, void *a_pFilter,
+                              void *a_pIgnored, TINT a_iMask, TINT a_iFlags, TINT a_iType) __asm__("fn_7F0640D8");
     // The shorter ray cast (fn_7F063D0C): the first hit, or TNULL.
     TUnk7F068444 *Unk7F063D0C(const TVector4 &a_rStart, const TVector4 &a_rDirection,
                      TFLOAT &a_rDistance, void *a_pFilter, void *a_pCallback,
