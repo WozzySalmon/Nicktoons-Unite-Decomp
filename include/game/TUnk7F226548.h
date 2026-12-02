@@ -86,7 +86,49 @@ template <class T>
 class TUnkBlockTable {
 public:
     TUnkBlockTable(TINT a_iGrowSize, TINT a_iSize) : m_oBlocks(a_iGrowSize, a_iSize) {}
-    ~TUnkBlockTable() { SetBlockCount(0); }
+    ~TUnkBlockTable() { Clear(); }
+
+    // Gives every block back to the pool: the destructor's and Reset's copy
+    // of the code, which has no limit of 10 blocks and no result.
+    void Clear() { MoveBlocks(0); }
+
+    void MoveBlocks(TINT a_iBlocks)
+    {
+        TINT iBlocks = m_oBlocks.m_iNumElements;
+        TBOOL bDone;
+        if (a_iBlocks == iBlocks) {
+            bDone = TTRUE;
+        } else if (a_iBlocks > 10) {
+            bDone = TFALSE;
+        } else if (a_iBlocks < iBlocks) {
+            while (a_iBlocks < m_oBlocks.m_iNumElements) {
+                TINT iLast = m_oBlocks.m_iNumElements - 1;
+                T **ppBlock = m_oBlocks.m_pData + iLast;
+                sm_oPool.Push(*ppBlock);
+                if (m_oBlocks.m_iNumElements > 0)
+                    m_oBlocks.m_iNumElements--;
+            }
+            bDone = TTRUE;
+        } else {
+            bDone = TFALSE;
+            if (sm_oPool.m_iNumElements > 0) {
+                TINT i = iBlocks;
+                while (i < a_iBlocks) {
+                    if (sm_oPool.m_iNumElements <= 0)
+                        goto out;
+                    TINT iLast = sm_oPool.m_iNumElements - 1;
+                    T **ppBlock = sm_oPool.m_pData + iLast;
+                    m_oBlocks.Push(*ppBlock);
+                    if (sm_oPool.m_iNumElements > 0)
+                        sm_oPool.m_iNumElements--;
+                    i++;
+                }
+                bDone = TTRUE;
+            }
+        }
+    out:
+        return;
+    }
 
     // Makes the table a_iBlocks long, moving blocks to or from the pool.
     // TFALSE when it can't (more than 10 blocks, or the pool is empty).

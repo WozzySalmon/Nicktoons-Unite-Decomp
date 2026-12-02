@@ -45,7 +45,7 @@ TUnk7F226548::~TUnk7F226548() {}
 void TUnk7F226548::Unk12()
 {
     TUnk7F2220F8::Unk12();
-    m_oVelocities.SetBlockCount(0);
+    m_oVelocities.Clear();
     m_usFlags = 0;
     m_vUnkF0 = TVector4::VEC_ZERO;
     m_vUnk100 = TVector4::VEC_NEGY;
@@ -87,8 +87,8 @@ void TUnk7F226548::Unk11()
     if (m_iUnkC4 == 0) {
         m_usUnkCE = m_usCount;
     } else {
-        m_usUnkCE = 0;
         m_usCount = 0;
+        m_usUnkCE = 0;
     }
 }
 

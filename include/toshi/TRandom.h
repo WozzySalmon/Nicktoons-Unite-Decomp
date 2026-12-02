@@ -26,7 +26,7 @@ public:
         if (--m_uiRndCnt == (TUINT32)-1) {
             Isaac();
             m_uiRndCnt = RANDSIZ - 1;
-            return m_pRandrsl[RANDSIZ - 1];
+            return m_pRandrsl[m_uiRndCnt];
         }
         return m_pRandrsl[m_uiRndCnt];
     }
