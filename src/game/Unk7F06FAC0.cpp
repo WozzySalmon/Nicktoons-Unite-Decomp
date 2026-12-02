@@ -639,7 +639,7 @@ void TUnk80195960::Unk7F070BCC(TFLOAT a_fDeltaTime)
         m_iUnk514 = iIndex;
         TINT iKind = Unk7F071978(&m_vUnk1A0, piFirst, &s_fUnk80197360);
         if (iKind == 2)
-            Unk7F074348(a_fDeltaTime, s_fUnk80197364, s_fUnk80197360, *piFirst, *piSecond, iResult, &s_fUnk8019735C);
+            Unk7F074348(a_fDeltaTime, s_fUnk80197364, *piFirst, *piSecond, iResult, &s_fUnk8019735C, s_fUnk80197360);
         else if (iKind == 1)
             Unk7F0740C4(a_fDeltaTime, s_fUnk80197364, *piFirst, iResult, &s_fUnk8019735C);
     }
@@ -919,7 +919,7 @@ static inline TBOOL IsLinked(TUnk7F06BDA4World *a_pWorld, TINT a_iIndex)
     return bLinked;
 }
 
-void TUnk80195960::Unk7F074348(TFLOAT a_fDeltaTime, TFLOAT a_fDistance, TFLOAT a_fBlend, TINT a_iA, TINT a_iB, TINT a_iOther, TFLOAT *a_pfOut)
+void TUnk80195960::Unk7F074348(TFLOAT a_fDeltaTime, TFLOAT a_fDistance, TINT a_iA, TINT a_iB, TINT a_iOther, TFLOAT *a_pfOut, TFLOAT a_fBlend)
 {
     TINT iDirection = 0;
     if ((IsLinked(m_pUnk168, a_iA) != 0 || IsLinked(m_pUnk168, a_iB) != 0) && a_iOther != 0)
