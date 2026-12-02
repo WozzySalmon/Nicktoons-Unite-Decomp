@@ -17,6 +17,9 @@ public:
 
     TVector2() {}
     TVector2(TFLOAT a_fX, TFLOAT a_fY) { Set(a_fX, a_fY); }
+    // As in OpenBarnyard. With it a TVector2 local gets its stack slot where
+    // it is declared (the AI network editor's PickGround needs that).
+    TVector2(const TVector2 &a_rcOther) { Set(a_rcOther.x, a_rcOther.y); }
 
     TFLOAT MagnitudeSq() const { return x * x + y * y; }
 

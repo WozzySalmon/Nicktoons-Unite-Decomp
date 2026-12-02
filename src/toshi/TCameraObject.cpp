@@ -126,7 +126,10 @@ void TCameraObject::Render()
     TRenderContext *pContext = TRenderInterface::GetSingleton()->GetCurrentContext();
 
     if (m_bEnabled) {
-        TRenderContext::PROJECTIONPARAMS oParams = pContext->GetProjectionParams();
+        // Assigned, not copy-constructed: the original copies the words
+        // (TVector2's copy constructor would copy the floats).
+        TRenderContext::PROJECTIONPARAMS oParams;
+        oParams = pContext->GetProjectionParams();
         const TRenderContext::VIEWPORTPARAMS &rViewport = pContext->GetViewportParams();
         oParams.m_Centre.x = rViewport.fWidth * GetProjectionCentreX();
         oParams.m_Centre.y = rViewport.fHeight * GetProjectionCentreY();

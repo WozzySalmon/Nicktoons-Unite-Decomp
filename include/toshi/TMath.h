@@ -55,6 +55,13 @@ void Unk7F28FE58(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("fn_
 // and 8); the game's math unit is Unk7F28F5D8.cpp.
 TFLOAT Unk7F28FEA4(const TVector4 &a_rcFirst, const TVector4 &a_rcSecond) __asm__("fn_7F28FEA4");
 
+// Casts the ray from a_rcStart along a_rcDirection against the box of half
+// size a_rcHalfSize around a_rcCentre: TTRUE if it hits it within
+// a_rfDistance (the AI network editor picks its nodes with it). The game's
+// math unit is Unk7F28F5D8.cpp.
+TBOOL Unk7F290258(const TVector4 &a_rcStart, const TVector4 &a_rcDirection, const TVector4 &a_rcCentre,
+                  const TVector4 &a_rcHalfSize, TFLOAT &a_rfDistance) __asm__("fn_7F290258");
+
 } // namespace TMath
 
 #endif

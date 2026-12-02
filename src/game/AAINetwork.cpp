@@ -380,7 +380,7 @@ TBOOL AAINetwork::Unk7F1AE83C(AAINode *a_pStart, AAINode *a_pGoal, TINT a_iSegme
 }
 
 TBOOL AAINetwork::FindPath(AAINode *a_pStart, AAINode *a_pGoal, T2DynamicVector<AAINode *> *a_pPath,
-                          ANTWorldEntity *a_pEntity, TUINT8 a_uiStaleFlags, TINT a_iUnk, TFLOAT *a_pCost)
+                          ANTWorldEntity *a_pEntity, TINT a_iStaleFlags, TINT a_iUnk, TFLOAT *a_pCost)
 {
     if (a_pStart->m_uiSegmentID != a_pGoal->m_uiSegmentID)
         return TFALSE;
@@ -421,7 +421,7 @@ TBOOL AAINetwork::FindPath(AAINode *a_pStart, AAINode *a_pGoal, T2DynamicVector<
             if (pCurNode->node == a_pGoal) {
                 if (a_pCost) {
                     *a_pCost = pCurNode->pParent->fTotal;
-                    *a_pCost += MoveCost(pCurNode->pParent->node, pCurNode->node, a_pEntity, a_uiStaleFlags);
+                    *a_pCost += MoveCost(pCurNode->pParent->node, pCurNode->node, a_pEntity, a_iStaleFlags);
                     *a_pCost += AStarHeuristic(pCurNode->pParent, pCurNode->node);
                 }
 
@@ -459,7 +459,7 @@ TBOOL AAINetwork::FindPath(AAINode *a_pStart, AAINode *a_pGoal, T2DynamicVector<
                 AAILink *pLink = it.Value();
                 AAINode *pOtherNode = (pCurNode->node == pLink->m_pNodeA) ? pLink->m_pNodeB : pLink->m_pNodeA;
 
-                TFLOAT fCost = pCurNode->fCost + MoveCost(pCurNode->node, pOtherNode, a_pEntity, a_uiStaleFlags);
+                TFLOAT fCost = pCurNode->fCost + MoveCost(pCurNode->node, pOtherNode, a_pEntity, a_iStaleFlags);
                 if (fCost > fMaxCost)
                     continue;
 

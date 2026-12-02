@@ -55,6 +55,7 @@ class AAINetworkCreationState : public AGameState {
 public:
     enum MODE {
         MODE_SELECT = 0,
+        MODE_DRAG = 1,
         MODE_NEW_LINK = 2,
         MODE_NEW_NODE = 3,
         MODE_FLOOD_CHECK = 5,
@@ -147,11 +148,15 @@ public:
 
     // Shows the labels of the selected link (TNULL: hides them).
     void SelectLink(AAILink *a_pLink);
-    void Unk7F1B372C(TVector4 *a_pOut, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F1B372C");
-    void OnPointerButtonDown(TINT a_iButton) __asm__("fn_7F1B39A4");
-    void OnPointerButtonHeld(TINT a_iButton) __asm__("fn_7F1B3C4C");
-    void OnPointerButtonUp(TINT a_iButton) __asm__("fn_7F1B3D80");
-    void Unk7F1B4050() __asm__("fn_7F1B4050");
+    // Where the pointer's ray hits the ground (TFALSE: nothing hit).
+    TBOOL PickGround(TVector4 &a_rOut, TVector4 *a_pRayStart, TVector4 *a_pRayDirection);
+    // Moves a_rPosition to the 4-unit grid, onto the ground below or above.
+    void SnapToGrid(TVector4 &a_rPosition);
+    void OnPointerButtonDown(TINT a_iButton);
+    void OnPointerButtonHeld(TINT a_iButton);
+    void OnPointerButtonUp(TINT a_iButton);
+    // Finds the node or link under the pointer.
+    void UpdateHover() __asm__("fn_7F1B4050");
 
     static TINT ms_iNumInstances __asm__("lbl_80195C88");
 

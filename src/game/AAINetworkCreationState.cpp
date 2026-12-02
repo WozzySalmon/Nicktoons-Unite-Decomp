@@ -10,17 +10,23 @@
 #include "game/ANTEntityManager.h"
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk801956C8.h"
+#include "game/TUnk801958E8.h"
 #include "game/TUnk801956D8.h"
 #include "game/TUnk80195C50.h"
 #include "toshi/TGUIScreen.h"
 #include "toshi/TInputDeviceKeyboard.h"
 #include "toshi/TInputDeviceMouse.h"
 #include "toshi/T2GlobalAllocator.h"
+#include "toshi/TKernelInterface.h"
 #include "toshi/TMath.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TQuaternion.h"
+#include "toshi/TScheduler.h"
 #include "toshi/TMemory.h"
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
+#include "toshi/TVector2.h"
 
 // The style of the buttons (in .rodata, with the GUI code).
 extern const TUINT32 lbl_800A3048[];
@@ -28,6 +34,15 @@ extern T2GlobalAllocator lbl_80197624;
 void *Unk7F0060D4(void *a_pUnk) __asm__("fn_7F0060D4");
 
 TDEFINE_CLASS(AAINetworkCreationState, AGameState, 0x10000, 16);
+
+TINT AAINetworkCreationState::ms_iNumInstances = 0;
+// The free camera's speed and turn speed.
+static TFLOAT s_fCameraSpeed = 6.0f;
+static TFLOAT s_fCameraTurnSpeed = 2.0f;
+// The pointer is on a node closer than this, else on the link it points
+// along (the cosine of the largest angle).
+static TFLOAT s_fNodePickDistance = 0.3f;
+static TFLOAT s_fLinkPickCos = 0.9f;
 
 AAINetworkCreationState::AAINetworkCreationState()
     : m_iMode(MODE_SELECT), m_pCamera(TNULL), m_vCameraForward(TVector4::VEC_POSZ), m_pHoverNode(TNULL),
@@ -55,11 +70,11 @@ TBOOL AAINetworkCreationState::OnUpdate(TFLOAT a_fDeltaTime)
         TUnk80195C50::ms_pSingleton->Unk7F1AC0D4(TUnk7F01FCE8::GetSingleton()->GetUnk4());
         if (m_iMode == MODE_SELECT || m_iMode == MODE_NEW_LINK) {
             if (!m_bFreeCamera)
-                Unk7F1B4050();
+                UpdateHover();
         }
         if (!m_bFreeCamera) {
             TVector4 vUnused;
-            Unk7F1B372C(&vUnused, 0, 0);
+            PickGround(vUnused, TNULL, TNULL);
         }
         AAINetwork::GetSingleton()->Unk7F1AFBB8(a_fDeltaTime);
 
@@ -261,6 +276,106 @@ TBOOL AAINetworkCreationState::ProcessInput(const TInputInterface::InputEvent *a
             return bHandled;
     }
     return AGameState::ProcessInput(a_pInputEvent);
+}
+
+// The identity quaternion (in .bss, set by the quaternion unit).
+extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
+
+// Unless the free camera has the input, the commands move the camera
+// (repeated while the key is held) and the selected node up and down.
+TBOOL AAINetworkCreationState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent)
+{
+    if (!m_bFreeCamera) {
+        TFLOAT fDeltaTime = g_pKernel->m_pScheduler->m_DeltaTime;
+        switch (a_iCommand) {
+        case 0x1A:
+            m_pCamera->SetTranslation(m_pCamera->GetMatrix().GetTranslation() + TVector4::VEC_NEGY * fDeltaTime * s_fCameraSpeed);
+            a_pInputEvent->StartRepeat();
+            break;
+        case 0x1B:
+            m_pCamera->SetTranslation(m_pCamera->GetMatrix().GetTranslation() + TVector4::VEC_POSY * fDeltaTime * s_fCameraSpeed);
+            a_pInputEvent->StartRepeat();
+            break;
+        case 0x14:
+            m_pCamera->SetTranslation(m_pCamera->GetMatrix().GetTranslation() + m_vCameraForward * fDeltaTime * s_fCameraSpeed);
+            a_pInputEvent->StartRepeat();
+            break;
+        case 0x16:
+            m_pCamera->SetTranslation(m_pCamera->GetMatrix().GetTranslation() - m_vCameraForward * fDeltaTime * s_fCameraSpeed);
+            a_pInputEvent->StartRepeat();
+            break;
+        case 0x12: {
+            TVector4 vSide;
+            vSide.CrossProduct(TVector4::VEC_POSY, m_vCameraForward);
+            TVector4 vNew;
+            TVector4 vPosition = m_pCamera->GetMatrix().GetTranslation() - vSide * fDeltaTime * s_fCameraSpeed;
+            vNew = vPosition;
+            m_pCamera->SetTranslation(vNew);
+            a_pInputEvent->StartRepeat();
+            break;
+        }
+        case 0x13: {
+            TVector4 vSide;
+            vSide.CrossProduct(TVector4::VEC_POSY, m_vCameraForward);
+            TVector4 vNew;
+            TVector4 vPosition = m_pCamera->GetMatrix().GetTranslation() + vSide * fDeltaTime * s_fCameraSpeed;
+            vNew = vPosition;
+            m_pCamera->SetTranslation(vNew);
+            a_pInputEvent->StartRepeat();
+            break;
+        }
+        case 0x1C: {
+            TQuaternion qRotation = lbl_8012EEC0;
+            qRotation.Unk7F294BB0(TVector4::VEC_POSY, -fDeltaTime * s_fCameraTurnSpeed);
+            TMatrix44 mCamera = m_pCamera->GetMatrix();
+            TVector4 vTranslation;
+            TMatrix44 mRotation;
+            mRotation.SetFromQuaternion(qRotation);
+            vTranslation = mCamera.GetTranslation();
+            mCamera.GetTranslation() = TVector4::VEC_ZERO;
+            TMatrix44 mTemp = mRotation;
+            mRotation.Multiply(mTemp, mCamera);
+            mRotation.GetTranslation() = vTranslation;
+            m_pCamera->Unk7F01F848(*(const TVector4 *)&mRotation);
+            m_vCameraForward = mRotation.AsBasisVector4(BASISVECTOR_FORWARD);
+            m_vCameraForward.NormaliseXZ();
+            a_pInputEvent->StartRepeat();
+            break;
+        }
+        case 0x1D: {
+            TQuaternion qRotation = lbl_8012EEC0;
+            qRotation.Unk7F294BB0(TVector4::VEC_POSY, fDeltaTime * s_fCameraTurnSpeed);
+            TMatrix44 mCamera = m_pCamera->GetMatrix();
+            TMatrix44 mRotation;
+            mRotation.SetFromQuaternion(qRotation);
+            TVector4 vTranslation = mCamera.GetTranslation();
+            mCamera.GetTranslation() = TVector4::VEC_ZERO;
+            TMatrix44 mTemp = mRotation;
+            mRotation.Multiply(mTemp, mCamera);
+            mRotation.GetTranslation() = vTranslation;
+            m_pCamera->Unk7F01F848(*(const TVector4 *)&mRotation);
+            m_vCameraForward = mRotation.AsBasisVector4(BASISVECTOR_FORWARD);
+            m_vCameraForward.NormaliseXZ();
+            a_pInputEvent->StartRepeat();
+            break;
+        }
+        case 0x32:
+            if (m_pSelectedNode) {
+                TVector4 vPosition = m_pSelectedNode->m_vPosition;
+                vPosition.y += 0.05f;
+                m_pSelectedNode->m_vPosition = vPosition;
+            }
+            break;
+        case 0x33:
+            if (m_pSelectedNode) {
+                TVector4 vPosition = m_pSelectedNode->m_vPosition;
+                vPosition.y -= 0.05f;
+                m_pSelectedNode->m_vPosition = vPosition;
+            }
+            break;
+        }
+    }
+    return AGameState::ProcessCommand(a_iCommand, a_pInputEvent);
 }
 
 void AAINetworkCreationState::SetMode(TINT a_iMode)
@@ -537,5 +652,248 @@ void AAINetworkCreationState::SelectLink(AAILink *a_pLink)
     } else {
         m_apButtons[BUTTON_WALKABLE_LINK]->m_uiFlags &= ~1;
         m_apButtons[BUTTON_AUTO_BUILT]->m_uiFlags &= ~1;
+    }
+}
+
+// Casts a ray from the pointer into the world; a_rOut is where it hits the
+// ground (on the grid when it snaps). The ray isn't made from the pointer
+// position: it stays at zero, so nothing is ever hit.
+TBOOL AAINetworkCreationState::PickGround(TVector4 &a_rOut, TVector4 *a_pRayStart, TVector4 *a_pRayDirection)
+{
+    TVector4 vStart = TVector4::VEC_ZERO;
+    TVector4 vDirection = TVector4::VEC_ZERO;
+    TGUIScreen *pScreen = (TGUIScreen *)TUnk801956D8::ms_pSingleton->m_pUnk4;
+    TVector2 vPointer(pScreen->m_iPointerX, pScreen->m_iPointerY);
+
+    if (a_pRayStart)
+        *a_pRayStart = vStart;
+    if (a_pRayDirection)
+        *a_pRayDirection = vDirection;
+
+    TFLOAT fDistance = 100.0f;
+    TUnk7F063540Hits oHits;
+    oHits.m_iCount = 0;
+    TUnk7F0649Hit *pRecord = oHits.m_aHits;
+    for (TINT i = 0x100; i != 0; i--, pRecord++) {
+        pRecord->m_iUnk0 = 0;
+        pRecord->m_iUnk4 = -1;
+        pRecord->m_iUnk8 = -1;
+        pRecord->m_fUnkC = -1.0f;
+        pRecord->m_iUnk10 = 0;
+    }
+    TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(vStart, vDirection, fDistance, &oHits, TNULL, TNULL, 1, 0x40, 0x2F);
+    if (pHit && pHit->m_iUnk3C == 0) {
+        a_rOut = vStart + vDirection * fDistance;
+        if (m_bSnapToGrid)
+            SnapToGrid(a_rOut);
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+void AAINetworkCreationState::OnPointerButtonDown(TINT a_iButton)
+{
+    if (a_iButton != 0)
+        return;
+
+    switch (m_iMode) {
+    case MODE_SELECT:
+    case MODE_NEW_LINK:
+        if (m_pHoverNode) {
+            m_pSelectedNode = m_pHoverNode;
+            SelectLink(TNULL);
+            if (m_iMode == MODE_SELECT) {
+                m_apButtons[BUTTON_DELETE_LINK]->SetVisible(TFALSE);
+                m_apButtons[BUTTON_DELETE_NODE]->SetVisible(TTRUE);
+                m_apButtons[BUTTON_FLOOD_CHECK]->SetVisible(TTRUE);
+                m_apButtons[BUTTON_TELEPORT_NODE]->SetVisible(TTRUE);
+                m_apButtons[BUTTON_TELEPORT_NODE]->SetText(m_pSelectedNode->IsFlagged(0x100) ? TS16_LITERAL("\000T\000e\000l\000e\000p\000o\000r\000t\000=\000f\000a\000l\000s\000e\000")
+                                                                                         : TS16_LITERAL("\000T\000e\000l\000e\000p\000o\000r\000t\000=\000t\000r\000u\000e\000"));
+            }
+        } else if (m_pHoverLink && m_iMode != MODE_NEW_LINK) {
+            m_pSelectedNode = TNULL;
+            SelectLink(m_pHoverLink);
+            if (m_iMode == MODE_SELECT) {
+                m_apButtons[BUTTON_DELETE_LINK]->SetVisible(TTRUE);
+                m_apButtons[BUTTON_DELETE_NODE]->SetVisible(TFALSE);
+                m_apButtons[BUTTON_FLOOD_CHECK]->SetVisible(TFALSE);
+            }
+        } else {
+            m_pSelectedNode = TNULL;
+            SelectLink(TNULL);
+            m_apButtons[BUTTON_DELETE_LINK]->SetVisible(TFALSE);
+            m_apButtons[BUTTON_DELETE_NODE]->SetVisible(TFALSE);
+            m_apButtons[BUTTON_FLOOD_CHECK]->SetVisible(TFALSE);
+            m_apButtons[BUTTON_TELEPORT_NODE]->SetVisible(TFALSE);
+        }
+        break;
+    case MODE_NEW_NODE: {
+        TVector4 vPosition;
+        if (PickGround(vPosition, TNULL, TNULL)) {
+            AAINode *pNode = AAINetwork::GetSingleton()->CreateNode();
+            pNode->m_vPosition = vPosition;
+            AAINodeHash::GetSingleton()->Hash(pNode);
+            m_bUnk104 = TTRUE;
+        }
+        break;
+    }
+    case MODE_FLOOD_CHECK: {
+        TVector4 vPosition;
+        if (PickGround(vPosition, TNULL, TNULL)) {
+            T2DynamicVector<AAINode *> oPath(&lbl_80197624, 0x40, 0x40);
+            AAINode *pGoal = AAINetwork::GetSingleton()->GetClosestNode(vPosition, 10.0f, TNULL, 0);
+            AAINetwork::GetSingleton()->FindPath(m_pSelectedNode, pGoal, &oPath, TNULL, -1, 1, TNULL);
+        }
+        break;
+    }
+    }
+}
+
+void AAINetworkCreationState::OnPointerButtonHeld(TINT a_iButton)
+{
+    if (a_iButton != 0)
+        return;
+
+    switch (m_iMode) {
+    case MODE_SELECT:
+        // Held long enough on the selected node: drag it.
+        if (m_pSelectedNode && !(m_aPointerButtons[a_iButton].m_fTime <= 0.2f))
+            SetMode(MODE_DRAG);
+        break;
+    case MODE_DRAG: {
+        TVector4 vPosition;
+        if (PickGround(vPosition, TNULL, TNULL)) {
+            m_pSelectedNode->m_vPosition = vPosition;
+            AAINodeHash::GetSingleton()->Release(m_pSelectedNode);
+            AAINodeHash::GetSingleton()->Hash(m_pSelectedNode);
+        }
+        break;
+    }
+    case MODE_NEW_LINK: {
+        TVector4 vPosition;
+        if (PickGround(vPosition, TNULL, TNULL) && m_pSelectedNode && m_pHoverNode && m_pHoverNode != m_pSelectedNode)
+            m_pSelectedNode->GetLinkTo(m_pHoverNode);
+        break;
+    }
+    }
+}
+
+void AAINetworkCreationState::OnPointerButtonUp(TINT a_iButton)
+{
+    switch (a_iButton) {
+    case 0:
+        switch (m_iMode) {
+        case MODE_DRAG:
+            SetMode(MODE_SELECT);
+            break;
+        case MODE_NEW_LINK: {
+            // Links the selected node to the node under the pointer.
+            TVector4 vPosition;
+            if (PickGround(vPosition, TNULL, TNULL) && m_pSelectedNode && m_pHoverNode &&
+                !m_pSelectedNode->GetLinkTo(m_pHoverNode) && m_pHoverNode != m_pSelectedNode) {
+                AAILink *pLink = AAINetwork::GetSingleton()->CreateLink(m_pSelectedNode, m_pHoverNode);
+                pLink->SetFlag(2);
+                m_bUnk104 = TTRUE;
+            }
+            break;
+        }
+        }
+        break;
+    case 1:
+        // The right button cancels the graph tools.
+        switch (m_iMode) {
+        case MODE_NEW_LINK:
+        case MODE_NEW_NODE:
+        case MODE_FLOOD_CHECK:
+            SetMode(MODE_SELECT);
+            break;
+        }
+        break;
+    }
+}
+
+// The grid size, 4.0f, a constant in .sdata2 that the code reads (the
+// division isn't folded); this compile can't place it there.
+extern const TFLOAT g_fNetworkGridSize __asm__("lbl_801981BC");
+
+void AAINetworkCreationState::SnapToGrid(TVector4 &a_rPosition)
+{
+    const TFLOAT fGridSize = g_fNetworkGridSize;
+    TFLOAT fZ = a_rPosition.z / fGridSize;
+    a_rPosition.x = TMath::Unk7F28FD48(a_rPosition.x / fGridSize) * fGridSize;
+    a_rPosition.z = TMath::Unk7F28FD48(fZ) * fGridSize;
+
+    // Onto the ground above, or else below.
+    TVector4 vDirection = TVector4::VEC_POSY;
+    TFLOAT fDistance = 5.0f;
+    if (!TUnk801958E8::ms_pSingleton->Unk7F063D0C(a_rPosition, vDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27)) {
+        vDirection = TVector4::VEC_NEGY;
+        if (!TUnk801958E8::ms_pSingleton->Unk7F063D0C(a_rPosition, vDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27))
+            return;
+    }
+    a_rPosition.Add(vDirection * fDistance);
+}
+
+// Finds what the pointer is on: a node its ray goes through (one of those
+// near the camera), else the node under it if it is close enough, else the
+// link of that node it points along.
+void AAINetworkCreationState::UpdateHover()
+{
+    m_pHoverNode = TNULL;
+    m_pHoverLink = TNULL;
+
+    TVector4 vRayStart, vPosition, vRayDirection;
+    TBOOL bOnGround = PickGround(vPosition, &vRayStart, &vRayDirection);
+
+    AFreeCamera *pCamera = m_pCamera;
+    AAINetwork::ClosestNodes oNodes;
+    AAINetwork::GetSingleton()->GetClosestNodes(pCamera->m_vUnk40 + vRayDirection * 10.0f, oNodes, 500, 20.0f, 0xFF);
+
+    AAINetwork::ClosestNodes::Iterator it;
+    AAINetwork::ClosestNodes::Iterator itEnd = oNodes.End();
+    for (it = oNodes.Begin(); it != itEnd; ++it) {
+        static TVector4 s_vNodeSize(0.12f, 0.12f, 0.12f, 1.0f);
+        TFLOAT fDistance = 100.0f;
+        if (TMath::Unk7F290258(vRayStart, vRayDirection, it.Value().pNode->m_vPosition, s_vNodeSize, fDistance)) {
+            m_pHoverNode = it.Value().pNode;
+            return;
+        }
+    }
+
+    if (!bOnGround)
+        return;
+
+    AAINetwork::ClosestNodes oNearNodes;
+    AAINode *pNode = AAINetwork::GetSingleton()->GetClosestNode(vPosition, 20.0f, TNULL, 0);
+    if (!pNode)
+        return;
+
+    TVector4 vToPointer = vPosition - pNode->m_vPosition;
+    AAILink *pLink = TNULL;
+    TBOOL bOnNode = TTRUE;
+    vToPointer.Normalise();
+    if (!(TVector4::Distance(vPosition, pNode->m_vPosition) < s_fNodePickDistance)) {
+        bOnNode = TFALSE;
+        for (TINT i = 0; i < pNode->m_oLinks.Size(); i++) {
+            AAILink *pCur = pNode->m_oLinks.At(i);
+            AAINode *pOther = (pNode == pCur->m_pNodeA) ? pCur->m_pNodeB : pCur->m_pNodeA;
+            TVector4 vLink = pOther->m_vPosition - pNode->m_vPosition;
+            vLink.Normalise();
+            if (vLink.Unk7F299154(vToPointer) > s_fLinkPickCos) {
+                pLink = pNode->m_oLinks.At(i);
+                break;
+            }
+        }
+    }
+
+    if (pLink) {
+        TVector4 vOffset = TVector4::VEC_NEGY * 0.05f;
+        TVector4 vStart = pNode->m_vPosition + vOffset;
+        AAINode *pOther = (pNode == pLink->m_pNodeA) ? pLink->m_pNodeB : pLink->m_pNodeA;
+        TVector4 vEnd = pOther->m_vPosition + vOffset;
+        m_pHoverLink = pLink;
+    } else if (bOnNode) {
+        m_pHoverNode = pNode;
+        TVector4 vNode = pNode->m_vPosition;
     }
 }

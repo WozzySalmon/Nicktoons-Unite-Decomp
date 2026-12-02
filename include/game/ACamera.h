@@ -48,6 +48,8 @@ public:
     // forward, translation): AParticleEmitter::Unk7F233FCC reads them
     // through it.
     TMatrix44 &GetMatrix() { return *(TMatrix44 *)&m_vUnk10; }
+    // The translation row (the AI network editor moves its camera with it).
+    void SetTranslation(const TVector4 &a_rcTranslation) { GetMatrix().GetTranslation() = a_rcTranslation; }
 
     TVector4 m_vUnk10;       // 0x10
     TVector4 m_vUnk20;       // 0x20

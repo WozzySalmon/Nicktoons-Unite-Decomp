@@ -81,12 +81,20 @@ public:
 
     TVector4 operator+(const TVector4 &a_rcOther) const
     {
-        TVector4 vResult(x + a_rcOther.x, y + a_rcOther.y, z + a_rcOther.z, w);
+        TVector4 vResult;
+        vResult.x = x + a_rcOther.x;
+        vResult.y = y + a_rcOther.y;
+        vResult.z = z + a_rcOther.z;
+        vResult.w = w;
         return vResult;
     }
     TVector4 operator-(const TVector4 &a_rcOther) const
     {
-        TVector4 vResult(x - a_rcOther.x, y - a_rcOther.y, z - a_rcOther.z, w);
+        TVector4 vResult;
+        vResult.x = x - a_rcOther.x;
+        vResult.y = y - a_rcOther.y;
+        vResult.z = z - a_rcOther.z;
+        vResult.w = w;
         return vResult;
     }
     // OpenBarnyard's Add: x, y and z only.

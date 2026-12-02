@@ -128,10 +128,10 @@ public:
     ClosestNodes &GetClosestNodes2(const TVector4 &a_rvPosition, TINT a_iMaxNodes, TFLOAT a_fRange, TUINT8 a_uiNodeMaskFlags);
 
     // The A* path from a_pStart to a_pGoal into a_pPath (the goal first);
-    // TFALSE when there is none. a_uiStaleFlags goes to MoveCost; a_iUnk is
+    // TFALSE when there is none. a_iStaleFlags goes to MoveCost; a_iUnk is
     // unused.
     TBOOL FindPath(AAINode *a_pStart, AAINode *a_pGoal, T2DynamicVector<AAINode *> *a_pPath, ANTWorldEntity *a_pEntity,
-                   TUINT8 a_uiStaleFlags, TINT a_iUnk, TFLOAT *a_pCost);
+                   TINT a_iStaleFlags, TINT a_iUnk, TFLOAT *a_pCost);
 
     AAILink *CreateLink(AAINode *a_pNodeA, AAINode *a_pNodeB);
     void DeleteLink(AAILink *a_pLink);
