@@ -4,6 +4,7 @@
 #include "game/TUnk7F059C10.h"
 #include "toshi/TString8.h"
 #include "toshi/T2SList.h"
+#include "toshi/TMatrix44.h"
 
 // The model manager whose pointer is lbl_80195870. Its function
 // fn_7F059F60 registers a mesh under a pooled name; both the class and the
@@ -30,10 +31,13 @@ public:
 // A node of the list at 0x328 (0x54 bytes or more; its key is at 0x50).
 class TUnk80195870Item : public T2GenericSList::Node {
 public:
+    TUnk80195870Item(const TMatrix44 &a_rMatrix) __asm__("fn_7F059AFC");
     ~TUnk80195870Item() {}
 
-    TUINT8 m_aUnk04[0x4C]; // 0x4
+    TUINT8 m_aUnk04[0xC];  // 0x4
+    TMatrix44 m_oMatrix;   // 0x10
     TINT m_iKey;           // 0x50
+    TINT m_iUnk54;         // 0x54
 };
 
 class TUnk80195870 : public TUnk80195870Singleton {
@@ -42,6 +46,7 @@ public:
     ~TUnk80195870();
     void Unk7F059E74() __asm__("fn_7F059E74");
     void Unk7F05A22C() __asm__("fn_7F05A22C");
+    TUnk80195870Entry *Unk7F05A23C(const TString8 &a_rName) __asm__("fn_7F05A23C");
     TUnk80195870Entry *Unk7F05A2F0(TINT a_iKey) __asm__("fn_7F05A2F0");
 
     T2GenericSList m_oList4;               // 0x4

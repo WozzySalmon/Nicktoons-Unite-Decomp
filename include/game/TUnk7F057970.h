@@ -35,7 +35,7 @@ class TUnk7F057970 {
 public:
     TUnk7F057970() __asm__("fn_7F057970");
     void Unk7F0593E4() __asm__("fn_7F0593E4");
-    void Unk7F0592D4(TFLOAT a_fDeltaTime) __asm__("fn_7F0592D4");
+    TBOOL Unk7F0592D4(TFLOAT a_fDeltaTime) __asm__("fn_7F0592D4");
     void Unk7F059A40() __asm__("fn_7F059A40");
     void Unk7F05949C() __asm__("fn_7F05949C");
     void Unk7F059058(TVector4 *a_pUnk1, TVector4 *a_pUnk2, TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F059058");
@@ -61,8 +61,8 @@ public:
     TINT m_aiUnk14C[4];
     TString8 m_astrSky[4]; // 0x15C
     TVector3 *m_pUnk18C; // 0x18C: the dome's vertices (rows * columns, 0xC bytes each)
-    TINT m_iUnk190;
-    TINT m_iUnk194;
+    TFLOAT m_fUnk190;
+    TFLOAT m_fUnk194;
     TINT m_iUnk198;
     TINT m_iUnk19C;
     TTRB *m_pUnk1A0;

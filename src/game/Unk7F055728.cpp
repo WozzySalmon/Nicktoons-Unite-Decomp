@@ -6,6 +6,7 @@
 #include "game/TUnk7F057970.h"
 #include "game/TUnk80195870.h"
 #include "game/ACamera.h"
+#include "game/ASysMesh.h"
 #include "game/ALoadingScreenState.h"
 #include "game/ASysMaterial.h"
 #include "toshi/TMath.h"
@@ -923,4 +924,57 @@ void TUnk7F057970::Init(const TCHAR *a_szPath)
         aColours[i].Divide(255.0f);
     }
     Unk7F059058(&aColours[0], &aColours[4], 0, 0.0f);
+}
+
+// Advances the sky's blend between two states; when it is done the
+// current state becomes the target.
+TBOOL TUnk7F057970::Unk7F0592D4(TFLOAT a_fDeltaTime)
+{
+    if (m_iUnk198 != 0) {
+        m_fUnk194 = m_fUnk194 + a_fDeltaTime;
+        if (!(m_fUnk194 < m_fUnk190)) {
+            m_iUnk198 = 0;
+            m_oUnk20 = m_oUnkA0;
+            m_oUnk60 = m_oUnkE0;
+        }
+    }
+    return TTRUE;
+}
+
+// Makes the dome's mesh (the first resource).
+void TUnk7F057970::Unk7F05949C()
+{
+    TUINT16 uiVertices = m_iUnk08 * m_iUnk0C;
+    TUINT16 uiIndices = m_iUnk08 * 4 + m_iUnk0C * ((m_iUnk08 - 1) * 2) - 4;
+    ASysMesh *pMesh = ASysShader::ms_pSingleton->CreateMesh(TNULL);
+    m_ppUnk120[0] = (TResource *)pMesh;
+    pMesh = (ASysMesh *)m_ppUnk120[0];
+    if (pMesh != TNULL)
+        pMesh->CreatePools((ASysMesh::FLAGS)0x52, uiVertices, uiIndices);
+}
+
+// Makes the second mesh, which uses the first material.
+void TUnk7F057970::Unk7F059A40()
+{
+    TUINT16 uiVertices = m_iUnk08 * m_iUnk0C;
+    TUINT16 uiIndices = m_iUnk08 * 4 + m_iUnk0C * ((m_iUnk08 - 1) * 2) - 4;
+    ASysMesh *pMesh = ASysShader::ms_pSingleton->CreateMesh(TNULL);
+    m_pUnk124 = (TResource *)pMesh;
+    if (pMesh != TNULL) {
+        if (pMesh->CreatePools((ASysMesh::FLAGS)0x64, uiVertices, uiIndices) == 1)
+            ((ASysMesh *)m_pUnk124)->m_pMaterial = m_apUnk12C[0];
+    }
+}
+
+// A model manager list item for a model with the given matrix.
+TUnk80195870Item::TUnk80195870Item(const TMatrix44 &a_rMatrix)
+{
+    m_oMatrix = a_rMatrix;
+    TUnk80195870 *pManager = TUnk80195870::ms_pSingleton;
+    m_iUnk54 = 0;
+    TString8 oName((const TCHAR *)TNULL, (T2Allocator *)TNULL);
+    TUnk80195870Entry *pEntry = pManager->Unk7F05A23C(oName);
+    pEntry->m_sUsers++;
+    pManager->m_oList328.PushBack(this);
+    m_iKey = pEntry->m_iKey;
 }
