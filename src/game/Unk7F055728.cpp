@@ -6,6 +6,8 @@
 #include "game/TUnk7F057970.h"
 #include "game/TUnk80195870.h"
 #include "game/ACamera.h"
+#include "toshi/TResource.h"
+#include "toshi/TShader.h"
 #include "toshi/TTRB.h"
 #include "game/ASSeqController.h"
 #include "game/ATerrainInterface.h"
@@ -703,4 +705,86 @@ void TUnk7F055728::Unk7F0578B0()
         delete lbl_80195860;
     lbl_80195860 = TNULL;
     lbl_80195864 = (TUnk80195864 *)lbl_800B7FA0;
+}
+
+// The sky's constructor: the four sky texture names and its default state.
+TUnk7F057970::TUnk7F057970() : m_iUnk00(0), m_iUnk04(0), m_ppUnk120(TNULL)
+{
+    m_iUnk19C = 1;
+    m_iUnk198 = 0;
+    m_fUnk10 = 0.0f;
+    m_iUnk18C = 0;
+    m_pUnk1A0 = TNULL;
+    m_iUnk1A4 = 0;
+    m_iUnk08 = 0;
+    m_iUnk0C = 0;
+    m_iUnk1C = 0;
+    m_iUnk18 = 0;
+    m_fUnk14 = 0.0f;
+    m_oUnk20.Set(1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f);
+    m_oUnk60 = m_oUnk20;
+    m_oUnkA0 = m_oUnk60;
+    m_oUnkE0 = m_oUnkA0;
+    for (TINT i = 0; i < 4; i++) {
+        m_apUnk13C[i] = TNULL;
+        m_aiUnk14C[i] = 0;
+        m_apUnk12C[i] = TNULL;
+    }
+    m_astrSky[0] = "data/sky/skysunny.ppm";
+    m_astrSky[1] = "data/sky/skylrain.ppm";
+    m_astrSky[2] = "data/sky/skyhrain.ppm";
+    m_astrSky[3] = "data/sky/skyheat.ppm";
+}
+
+class TUnk7F057970Ref {
+public:
+    TINT m_aUnk00[6];
+    TINT m_iRefCount; // 0x18
+};
+
+// Frees the sky's resources.
+TUnk7F057970::~TUnk7F057970()
+{
+    Unk7F0593E4();
+    TResource *pResource = m_pUnk124;
+    pResource->Validate();
+    pResource->OnDestroy();
+    delete pResource;
+    if (m_ppUnk120)
+        TFree(m_ppUnk120);
+    if (m_iUnk18C)
+        TFree((void *)m_iUnk18C);
+    TShader *pShader = m_pUnk128;
+    pShader->OnDestroy();
+    delete pShader;
+    for (TINT i = 0; i < 4; i++) {
+        if (m_apUnk13C[i] != TNULL) {
+            m_apUnk13C[i]->m_iRefCount--;
+            m_apUnk13C[i] = TNULL;
+        }
+    }
+    for (TINT i = 0; i < 4; i++) {
+        if (m_apUnk12C[i] != TNULL) {
+            m_apUnk12C[i]->OnDestroy();
+            delete m_apUnk12C[i];
+        }
+    }
+    if (m_pUnk1A0)
+        delete m_pUnk1A0;
+    m_iUnk1A4 = 0;
+    m_pUnk1A0 = TNULL;
+}
+
+// Frees the resources listed at 0x120.
+void TUnk7F057970::Unk7F0593E4()
+{
+    for (TUINT i = 0; i < (TUINT)m_iUnk00; i++) {
+        TResource *pResource = m_ppUnk120[i];
+        if (pResource != TNULL) {
+            pResource->Validate();
+            pResource->OnDestroy();
+            delete pResource;
+            m_ppUnk120[i] = TNULL;
+        }
+    }
 }
