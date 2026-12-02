@@ -250,11 +250,10 @@ void TUnk80195960::Unk7F0710F4(TFLOAT a_fValue)
 {
     ACamera *pCamera = (ACamera *)m_pUnk164;
     if (pCamera != TNULL) {
+        const TVector4 &rPosition = pCamera->m_vUnk40;
         TVector4 vDirection = pCamera->m_vPosition;
         vDirection.w = 1.0f;
-        TVector4 vStep = vDirection * lbl_8019596C;
-        TVector4 vMove = vStep * a_fValue;
-        TVector4 vResult = pCamera->m_vUnk40 - vMove;
+        TVector4 vResult = rPosition - (vDirection * lbl_8019596C) * a_fValue;
         ((ACamera *)m_pUnk164)->m_vUnk40 = vResult;
     }
 }
@@ -773,11 +772,10 @@ void TUnk80195960::Unk7F07123C(TFLOAT a_fValue)
 {
     ACamera *pCamera = (ACamera *)m_pUnk164;
     if (pCamera != TNULL) {
+        const TVector4 &rPosition = pCamera->m_vUnk40;
         TVector4 vDirection = pCamera->m_vPosition;
         vDirection.w = 1.0f;
-        TVector4 vStep = vDirection * lbl_8019596C;
-        TVector4 vMove = vStep * a_fValue;
-        TVector4 vResult = pCamera->m_vUnk40 + vMove;
+        TVector4 vResult = rPosition + (vDirection * lbl_8019596C) * a_fValue;
         ((ACamera *)m_pUnk164)->m_vUnk40 = vResult;
     }
 }
@@ -786,11 +784,10 @@ void TUnk80195960::Unk7F071384(TFLOAT a_fValue)
 {
     ACamera *pCamera = (ACamera *)m_pUnk164;
     if (pCamera != TNULL) {
+        const TVector4 &rPosition = pCamera->m_vUnk40;
         TVector4 vDirection = pCamera->m_vUnk10;
         vDirection.w = 1.0f;
-        TVector4 vStep = vDirection * lbl_8019596C;
-        TVector4 vMove = vStep * a_fValue;
-        TVector4 vResult = pCamera->m_vUnk40 - vMove;
+        TVector4 vResult = rPosition - (vDirection * lbl_8019596C) * a_fValue;
         ((ACamera *)m_pUnk164)->m_vUnk40 = vResult;
     }
 }
@@ -799,11 +796,10 @@ void TUnk80195960::Unk7F0714CC(TFLOAT a_fValue)
 {
     ACamera *pCamera = (ACamera *)m_pUnk164;
     if (pCamera != TNULL) {
+        const TVector4 &rPosition = pCamera->m_vUnk40;
         TVector4 vDirection = pCamera->m_vUnk10;
         vDirection.w = 1.0f;
-        TVector4 vStep = vDirection * lbl_8019596C;
-        TVector4 vMove = vStep * a_fValue;
-        TVector4 vResult = pCamera->m_vUnk40 + vMove;
+        TVector4 vResult = rPosition + (vDirection * lbl_8019596C) * a_fValue;
         ((ACamera *)m_pUnk164)->m_vUnk40 = vResult;
     }
 }
