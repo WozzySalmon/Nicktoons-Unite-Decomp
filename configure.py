@@ -701,6 +701,7 @@ config.libs = [
             Object(NonMatching, "game/AWalkerBehaviour.cpp"),
             Object(NonMatching, "game/ASSeq.cpp"),
             Object(NonMatching, "game/AGhostPirate.cpp"),
+            Object(NonMatching, "game/TGUIWidget.cpp"),
             Object(NonMatching, "game/TGUIWindow.cpp"),
             Object(NonMatching, "game/APropSprinkler.cpp"),
             Object(NonMatching, "game/AWeaponPhaseShift.cpp"),

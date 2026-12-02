@@ -319,6 +319,19 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   to small data and is reached with `li rX, sym@sda21`; a `TS16_LITERAL("\000-\000")`
   lands in `.rodata` (`lis`/`addi`), which is what the original has.
 
+- **Declaration order of iterators and call-argument order:** two `TNodeList`
+  iterators (`it` from `Begin()`, `itEnd` from `End()`) are placed on the stack
+  in the order they are declared; declare `Begin()` first when the original
+  keeps the current position below the end (`FindNamedChild`, `ResetParameters`).
+  In `a()->b()->c(x())` the receiver chain is evaluated before the arguments,
+  so a local that holds `x()` from an earlier line moves the call order.
+- **An explicit `= TNULL` / `= 0` on a static goes to `.sdata`:** a static
+  without an initialiser is `.sbss` (`TGUIWidget::ms_oPropertySet`).
+- **A static array of pointers filled with `&obj` constants** is emitted as
+  data, not code. When the original fills the array at start-up (a run of
+  `li`/`stwu` in the static initialiser), set the elements in the constructor
+  of a small file-scope object.
+
 ## Linker (`ngcld`), small data, and toolchain quirks
 
 - **Missing symbols in `ngcld`:** SN's linker can silently resolve a missing

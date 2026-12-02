@@ -1,4 +1,4 @@
-// Unit 0x7F26D928-0x7F276650: TGUIWidget and its widget description
+// Unit 0x7F26D928-0x7F276650 (was game/Unk7F26D928.cpp): TGUIWidget and its widget description
 // (TGUIWidgetInfo), as in OpenBarnyard (Toshi/Source/TGUI/TGUIWidget.cpp and
 // TGUIWidgetInfo.cpp). The class is abstract in this game (its create
 // functions return TNULL).
@@ -104,6 +104,41 @@ void TGUIWidgetInfo::AddStateVars(const TArray<TGUIStateVarInfo> &a_rStateVars)
     Iterator it = a_rStateVars.Begin();
     for (; it != itEnd; ++it)
         AddStateVar(*it);
+}
+
+const TGUIPropertySpec *TGUIWidgetInfo::GetPropertyInfo(const TPString8 &a_rName) const
+{
+    TGUIPropertySpecSimple oKey(a_rName);
+    PropertySet *pOrderedSet = m_pOrderedProperties;
+    TGUIPropertySpec::Comparator oComparator;
+
+    TINT iLow = 0;
+    TINT iHigh = pOrderedSet->Size() - 1;
+    TINT iIndex = -1;
+
+    while (iLow <= iHigh) {
+        TINT iMiddle = (iLow + iHigh) / 2;
+        TINT iCompare = oComparator((*pOrderedSet)[iMiddle], &oKey);
+
+        if (iCompare < 0) {
+            iHigh = iMiddle - 1;
+        } else if (iCompare > 0) {
+            iLow = iMiddle + 1;
+        } else {
+            iIndex = iMiddle - 1;
+            while (iIndex >= iLow && oComparator((*pOrderedSet)[iIndex], &oKey) == 0)
+                iIndex--;
+            iIndex++;
+            break;
+        }
+    }
+
+    PropertySet::Iterator it = PropertySet::Iterator(iIndex, pOrderedSet);
+    PropertySet::Iterator end = m_pProperties->End();
+    if (it != end)
+        return *it;
+
+    return TNULL;
 }
 
 void TGUIWidgetInfo::Clear()
@@ -1060,9 +1095,9 @@ TBOOL TGUIWidget::DeserialiseParameters(const PProperties *a_pProperties)
         }
 
         if (pValue->IsType(PPropertyValue::TYPE_TPSTRING8) && pParameter->m_pType == PPropertyValue::TYPE_STRING16) {
-            const TPString8 &rcString = pValue->GetTPString8();
-            TWCHAR *wszString = (TWCHAR *)TUnk80196050::GetTPString16Pool()->m_pAllocator->Malloc((rcString.GetString8().Length() + 1) * 2);
-            TStringManager::StringCharToUnicode(wszString, rcString.GetString(), -1);
+            TWCHAR *wszString = (TWCHAR *)TUnk80196050::GetTPString16Pool()->m_pAllocator->Malloc(
+                (pValue->GetTPString8().GetString8().Length() + 1) * 2);
+            TStringManager::StringCharToUnicode(wszString, pValue->GetTPString8().GetString(), -1);
 
             m_pParameters[i].SetString16A(wszString);
             continue;
@@ -1152,7 +1187,12 @@ TBOOL TGUIWidget::Serialise(PProperties *a_pProperties)
         m_pLayoutManager->Serialise(pLayoutProperties);
     }
 
-    return SerialiseParameters(a_pProperties) && SerialiseChildren(a_pProperties);
+    if (SerialiseParameters(a_pProperties)) {
+        if (SerialiseChildren(a_pProperties))
+            return TTRUE;
+    }
+
+    return TFALSE;
 }
 
 TBOOL TGUIWidget::SerialiseState(PProperties *a_pProperties)
@@ -1173,7 +1213,7 @@ TBOOL TGUIWidget::SerialiseParameters(PProperties *a_pProperties)
 
             if (!oValue.IsEmpty()) {
                 if (oValue.GetType() == &TGUITextureSection::ms_oClass)
-                    oValue = PPropertyValue(static_cast<TGUITextureSection *>(oValue.GetTObject())->GetName());
+                    oValue = PPropertyValue(static_cast<TGUITextureSection *>(oValue.Unk7F2612B4())->GetName());
 
                 a_pProperties->AddProperty(m_pStyle->GetParameterInfo(i)->m_strName, oValue);
             }
@@ -1188,9 +1228,10 @@ TBOOL TGUIWidget::SerialiseChildren(PProperties *a_pProperties)
     TNodeList<TGUIWidget>::Iterator it = m_oChildren.Begin();
     TNodeList<TGUIWidget>::Iterator itEnd = m_oChildren.End();
     for (; it != itEnd; it++) {
+        TGUIWidget *pChild = it;
         PProperties *pChildProperties = new PProperties();
         a_pProperties->AddProperty(s_strWidget, PPropertyValue(pChildProperties));
-        it->Serialise(pChildProperties);
+        pChild->Serialise(pChildProperties);
     }
 
     return TTRUE;

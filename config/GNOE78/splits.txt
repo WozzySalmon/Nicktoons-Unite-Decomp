@@ -3483,7 +3483,7 @@ toshi/TGUITextureSection.cpp:
 	.rodata     start:0x800AB768 end:0x800AB7D8
 	.bss        start:0x8012E214 end:0x8012E244
 
-game/Unk7F26D928.cpp:
+game/TGUIWidget.cpp:
 	.vmtext     start:0x7F26D928 end:0x7F276650
 	.ctors      start:0x7F3150F4 end:0x7F3150F8
 	.dtors      start:0x7F3159A0 end:0x7F3159A4
