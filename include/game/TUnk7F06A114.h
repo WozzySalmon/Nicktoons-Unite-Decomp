@@ -2,8 +2,11 @@
 #define GAME_TUNK7F06A114_H
 
 #include "toshi/T2DynamicVector.h"
+#include "toshi/PPropertyReader.h"
 #include "toshi/T2GlobalAllocator.h"
+#include "toshi/TMaterial.h"
 #include "toshi/TString8.h"
+#include "toshi/TTexture.h"
 #include "toshi/TTRB.h"
 #include "toshi/TVector4.h"
 
@@ -31,8 +34,8 @@ class TUnk7F06A114CameraBase {
 public:
     virtual ~TUnk7F06A114CameraBase() {}
 
-    TVector4 m_vEye;    // 0x00
-    TVector4 m_vTarget; // 0x10
+    TVector4 m_vTarget; // 0x00: the "target" property
+    TVector4 m_vEye;    // 0x10: the "eye" property
     TFLOAT m_fFov;      // 0x20
     TINT m_iType;       // 0x24
     TINT m_iId;         // 0x28
@@ -110,7 +113,11 @@ struct TUnk7F06A114Params {
 // One phase material slot (0x14 bytes): two texture objects and three
 // textures.
 struct TUnk7F06A114Phase {
-    TINT m_aUnk00[5];
+    TMaterial *m_pMaterialA; // 0x00
+    TMaterial *m_pMaterialB; // 0x04
+    TTexture *m_pTexture08;  // 0x08
+    TTexture *m_pTexture0C;  // 0x0C
+    TTexture *m_pTexture10;  // 0x10
 };
 
 // The time a loading step took and the memory it used.
@@ -135,6 +142,10 @@ public:
     void Unk7F06AE7C(const TUnk7F06A114Params *a_pParams, T2DynamicVector<TString8> *a_pNames) __asm__("fn_7F06AE7C");
     // Prints the time of each loading step (fn_7F06C644).
     void Unk7F06C644() __asm__("fn_7F06C644");
+    // Reads the cameras of levelnfo.trb's "cameras" block (fn_7F06B158).
+    void Unk7F06B158(const PProperties *a_pCameras) __asm__("fn_7F06B158");
+    // Frees the phase materials and lets go of their textures (fn_7F06CC6C).
+    void Unk7F06CC6C() __asm__("fn_7F06CC6C");
     // The phase material slot (fn_7F06CDA0).
     TUnk7F06A114Phase *Unk7F06CDA0(TINT a_iIndex) __asm__("fn_7F06CDA0");
     // The camera of an index: with a_iMode 1 the one it hands over to, if any

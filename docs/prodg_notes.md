@@ -332,6 +332,18 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   `li`/`stwu` in the static initialiser), set the elements in the constructor
   of a small file-scope object.
 
+- **Struct returned by value:** `Unk7F067D3C` (a `TVector4` result) matches only
+  as `TVector4 f(void *)`: the result is built in the hidden r3 slot. Returning
+  it through a pointer argument (`TVector4 *f(TVector4 *out, ...)`) reads it back
+  through a register that the original doesn't have. A call `vNormal = f(x)` into
+  an existing local passes `&vNormal` as the hidden argument directly.
+- **A float or `TBOOL` result with a constant in a `||` chain:** `li r3,1; beq L;
+  li r3,0` comes from `x == y ? 1 : 0` *inside* a condition (or `if (...)
+  r = 0 else r = 1`), not from `return x == y;` (that gives `xor; subfic; adde`).
+- **Parameter order with floats:** ProDG copies each incoming register to its saved
+  register in parameter order, so where a `TFLOAT` sits among the integer
+  parameters changes the order of the `mr`/`fmr` copies (`Unk7F068068`, `Unk7F068144`).
+
 ## Linker (`ngcld`), small data, and toolchain quirks
 
 - **Missing symbols in `ngcld`:** SN's linker can silently resolve a missing

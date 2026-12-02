@@ -27,6 +27,7 @@
 #include "toshi/TDebug.h"
 #include "toshi/TMemory.h"
 #include "toshi/TModel.h"
+#include "toshi/PPropertyReader.h"
 #include "toshi/TPlane.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TSkeleton.h"
@@ -62,6 +63,10 @@ extern const TFLOAT lbl_8004FE64[];
 extern const TFLOAT lbl_8004FE68[];
 extern const TFLOAT lbl_8004FE6C[];
 extern const TFLOAT lbl_8004FFA0[];
+extern const TFLOAT lbl_80050094[];
+extern const TFLOAT lbl_801984F0;
+extern const TFLOAT lbl_80050088[];
+extern const TFLOAT lbl_8005008C[];
 extern const TFLOAT lbl_80050420[];
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
@@ -726,4 +731,163 @@ void TUnk7F06A114::Unk7F06C644()
         fTotal += m_aSteps[i].m_fTime;
     TDebug_FinalPrintf("\tTotal time: %.2f\n", fTotal);
     PrintMemInfo("IG", TNULL);
+}
+
+void TUnk7F06A114::Unk7F06CC6C()
+{
+    for (TINT i = 0; i < 2; i++) {
+        TMaterial *pMaterialA = m_aPhases[i].m_pMaterialA;
+        if (pMaterialA != TNULL) {
+            pMaterialA->OnDestroy();
+            delete pMaterialA;
+            m_aPhases[i].m_pMaterialA = TNULL;
+        }
+        TMaterial *pMaterialB = m_aPhases[i].m_pMaterialB;
+        if (pMaterialB != TNULL) {
+            pMaterialB->OnDestroy();
+            delete pMaterialB;
+            m_aPhases[i].m_pMaterialB = TNULL;
+        }
+        TTexture *pTexture08 = m_aPhases[i].m_pTexture08;
+        if (pTexture08 != TNULL)
+            pTexture08->m_iRefCount--;
+        TTexture *pTexture0C = m_aPhases[i].m_pTexture0C;
+        if (pTexture0C != TNULL)
+            pTexture0C->m_iRefCount--;
+        TTexture *pTexture10 = m_aPhases[i].m_pTexture10;
+        if (pTexture10 != TNULL)
+            pTexture10->m_iRefCount--;
+        m_aPhases[i].m_pTexture08 = TNULL;
+        m_aPhases[i].m_pTexture0C = TNULL;
+        m_aPhases[i].m_pTexture10 = TNULL;
+    }
+}
+
+void TUnk7F06A114::Unk7F06B158(const PProperties *a_pCameras)
+{
+    TDList<PProperty>::Iterator it = a_pCameras->m_llProperties.IteratorBegin();
+    TDList<PProperty>::Iterator itEnd = (PProperty *)a_pCameras->m_llProperties.End();
+    TINT iOffset = 0;
+    for (; it != itEnd; ++it) {
+        const PProperties *pProperties = it->GetValue().GetProperties();
+        TVector4 vTarget;
+        TVector4 vEye;
+        TFLOAT fFov;
+        TPString8 strType;
+        TINT iId;
+        pProperties->GetOptionalPropertyValue(vTarget, s_strTarget.m_oString);
+        pProperties->GetOptionalPropertyValue(vEye, s_strEye.m_oString);
+        pProperties->GetOptionalPropertyValue(fFov, s_strFov.m_oString);
+        pProperties->GetOptionalPropertyValue(strType, s_strType.m_oString);
+        pProperties->GetOptionalPropertyValue(iId, s_strRegion.m_oString);
+        TUnk7F06A114Camera *pCamera = (TUnk7F06A114Camera *)((TUINT8 *)m_pCameras + iOffset);
+        pCamera->m_vTarget.Set(vTarget.x, vTarget.y, vTarget.z, lbl_80050088[0]);
+        pCamera->m_vEye.Set(vEye.x, vEye.y, vEye.z, lbl_80050088[0]);
+        pCamera->m_fFov = fFov * lbl_8005008C[0];
+        pCamera->m_iId = iId;
+        if (TStringManager::String8CompareNoCase(strType.GetString(), "fixed", -1) != 0) {
+            if (TStringManager::String8CompareNoCase(strType.GetString(), "freeni", -1) == 0)
+                pCamera->m_iType = 4;
+            else if (TStringManager::String8CompareNoCase(strType.GetString(), "free", -1) == 0)
+                pCamera->m_iType = 2;
+            else if (TStringManager::String8CompareNoCase(strType.GetString(), "staticni", -1) == 0)
+                pCamera->m_iType = 3;
+            else {
+                TINT iCompare = TStringManager::String8CompareNoCase(strType.GetString(), "static", -1);
+                if (iCompare == 0)
+                    pCamera->m_iType = 0;
+                else if (TStringManager::String8CompareNoCase(strType.GetString(), "ni", -1) == 0)
+                    pCamera->m_iType = 5;
+                else
+                    pCamera->m_iType = 1;
+            }
+        } else {
+            pCamera->m_iType = 1;
+        }
+        if (pProperties->GetProperty(s_strMulticam.m_oString) != TNULL) {
+            TUnk7F06A114CameraBase *pChild = new TUnk7F06A114CameraBase();
+            const PProperties *pChildProperties = pProperties->GetProperty(s_strMulticam.m_oString)->GetProperties();
+            pChildProperties->GetOptionalPropertyValue(*(TQuaternion *)&pChild->m_vTarget, s_strTarget.m_oString);
+            pChildProperties->GetOptionalPropertyValue(*(TQuaternion *)&pChild->m_vEye, s_strEye.m_oString);
+            pChildProperties->GetOptionalPropertyValue(fFov, s_strFov.m_oString);
+            pChildProperties->GetOptionalPropertyValue(pChild->m_iType, s_strType.m_oString);
+            pChild->m_fFov = fFov * lbl_8005008C[0];
+            pChild->m_iId = iId;
+            ((TUnk7F06A114Camera *)((TUINT8 *)m_pCameras + iOffset))->m_pChild = pChild;
+        }
+        iOffset += 0x40;
+    }
+}
+
+// The ptr list's size, which the world's destructor loops over (fn_7F06CDE4).
+template TINT T2DynamicVector<TUnk7F05A510 *>::Size() const;
+
+// The separating-axis test of two oriented boxes: the three axes of each
+// box, then the nine cross products of one axis of each. A pair of axes
+// that is nearly parallel makes the cross products useless, so the test
+// stops after the six face axes (the boxes then overlap).
+TBOOL TUnk7F06A114Region::Unk7F06B7FC(const TUnk7F06A114Region &a_rOther) const
+{
+    const TUnk7F06A114Region *pA = this;
+    const TUnk7F06A114Region *pB = &a_rOther;
+    TFLOAT afR[3][3];
+    TFLOAT afAbsR[3][3];
+    TFLOAT afT[3];
+    TVector4 vDelta = pA->m_vCenter - pB->m_vCenter;
+    TBOOL bParallel = TFALSE;
+    TFLOAT fLimit = lbl_80050094[0] - lbl_801984F0;
+    TINT i;
+    const TVector4 *pAxis;
+    for (i = 0, pAxis = pB->m_avAxes; pAxis <= &pB->m_avAxes[2]; pAxis++, i++) {
+        afR[0][i] = pA->m_avAxes[0].Unk7F299154(*pAxis);
+        afAbsR[0][i] = __builtin_fabsf(afR[0][i]);
+        if (!(afAbsR[0][i] <= fLimit))
+            bParallel = TTRUE;
+    }
+    afT[0] = pA->m_avAxes[0].Unk7F299154(vDelta);
+    if (__builtin_fabsf(afT[0]) > pA->m_afExtents[0] + (pB->m_afExtents[2] * afAbsR[0][2] + (pB->m_afExtents[0] * afAbsR[0][0] + pB->m_afExtents[1] * afAbsR[0][1])))
+        return TFALSE;
+    for (i = 0, pAxis = pB->m_avAxes; pAxis <= &pB->m_avAxes[2]; pAxis++, i++) {
+        afR[1][i] = pA->m_avAxes[1].Unk7F299154(*pAxis);
+        afAbsR[1][i] = __builtin_fabsf(afR[1][i]);
+        if (!(afAbsR[1][i] <= fLimit))
+            bParallel = TTRUE;
+    }
+    afT[1] = pA->m_avAxes[1].Unk7F299154(vDelta);
+    if (__builtin_fabsf(afT[1]) > pA->m_afExtents[1] + (pB->m_afExtents[2] * afAbsR[1][2] + (pB->m_afExtents[0] * afAbsR[1][0] + pB->m_afExtents[1] * afAbsR[1][1])))
+        return TFALSE;
+    for (i = 0, pAxis = pB->m_avAxes; pAxis <= &pB->m_avAxes[2]; pAxis++, i++) {
+        afR[2][i] = pA->m_avAxes[2].Unk7F299154(*pAxis);
+        afAbsR[2][i] = __builtin_fabsf(afR[2][i]);
+        if (!(afAbsR[2][i] <= fLimit))
+            bParallel = TTRUE;
+    }
+    afT[2] = pA->m_avAxes[2].Unk7F299154(vDelta);
+    if (__builtin_fabsf(afT[2]) > pA->m_afExtents[2] + (pB->m_afExtents[2] * afAbsR[2][2] + (pB->m_afExtents[0] * afAbsR[2][0] + pB->m_afExtents[1] * afAbsR[2][1])))
+        return TFALSE;
+    if (__builtin_fabsf(pB->m_avAxes[0].Unk7F299154(vDelta)) > (pA->m_afExtents[2] * afAbsR[2][0] + (pA->m_afExtents[0] * afAbsR[0][0] + pA->m_afExtents[1] * afAbsR[1][0]) + pB->m_afExtents[0]))
+        return TFALSE;
+    if (__builtin_fabsf(pB->m_avAxes[1].Unk7F299154(vDelta)) > (pA->m_afExtents[2] * afAbsR[2][1] + (pA->m_afExtents[0] * afAbsR[0][1] + pA->m_afExtents[1] * afAbsR[1][1]) + pB->m_afExtents[1]))
+        return TFALSE;
+    if (__builtin_fabsf(pB->m_avAxes[2].Unk7F299154(vDelta)) > (pA->m_afExtents[2] * afAbsR[2][2] + (pA->m_afExtents[0] * afAbsR[0][2] + pA->m_afExtents[1] * afAbsR[1][2]) + pB->m_afExtents[2]))
+        return TFALSE;
+    if (bParallel)
+        return TTRUE;
+    if (__builtin_fabsf(afT[2] * afR[1][0] - afT[1] * afR[2][0]) > (pA->m_afExtents[1] * afAbsR[2][0] + pA->m_afExtents[2] * afAbsR[1][0] + (pB->m_afExtents[1] * afAbsR[0][2] + pB->m_afExtents[2] * afAbsR[0][1])))
+        return TFALSE;
+    if (__builtin_fabsf(afT[2] * afR[1][1] - afT[1] * afR[2][1]) > (pA->m_afExtents[1] * afAbsR[2][1] + pA->m_afExtents[2] * afAbsR[1][1] + (pB->m_afExtents[0] * afAbsR[0][2] + pB->m_afExtents[2] * afAbsR[0][0])))
+        return TFALSE;
+    if (__builtin_fabsf(afT[2] * afR[1][2] - afT[1] * afR[2][2]) > (pA->m_afExtents[1] * afAbsR[2][2] + pA->m_afExtents[2] * afAbsR[1][2] + (pB->m_afExtents[0] * afAbsR[0][1] + pB->m_afExtents[1] * afAbsR[0][0])))
+        return TFALSE;
+    if (__builtin_fabsf(afT[0] * afR[2][0] - afT[2] * afR[0][0]) > (pA->m_afExtents[0] * afAbsR[2][0] + pA->m_afExtents[2] * afAbsR[0][0] + (pB->m_afExtents[1] * afAbsR[1][2] + pB->m_afExtents[2] * afAbsR[1][1])))
+        return TFALSE;
+    if (__builtin_fabsf(afT[0] * afR[2][1] - afT[2] * afR[0][1]) > (pA->m_afExtents[0] * afAbsR[2][1] + pA->m_afExtents[2] * afAbsR[0][1] + (pB->m_afExtents[0] * afAbsR[1][2] + pB->m_afExtents[2] * afAbsR[1][0])))
+        return TFALSE;
+    if (__builtin_fabsf(afT[0] * afR[2][2] - afT[2] * afR[0][2]) > (pA->m_afExtents[0] * afAbsR[2][2] + pA->m_afExtents[2] * afAbsR[0][2] + (pB->m_afExtents[0] * afAbsR[1][1] + pB->m_afExtents[1] * afAbsR[1][0])))
+        return TFALSE;
+    if (__builtin_fabsf(afT[1] * afR[0][0] - afT[0] * afR[1][0]) > (pA->m_afExtents[0] * afAbsR[1][0] + pA->m_afExtents[1] * afAbsR[0][0] + (pB->m_afExtents[1] * afAbsR[2][2] + pB->m_afExtents[2] * afAbsR[2][1])))
+        return TFALSE;
+    if (__builtin_fabsf(afT[1] * afR[0][1] - afT[0] * afR[1][1]) > (pA->m_afExtents[0] * afAbsR[1][1] + pA->m_afExtents[1] * afAbsR[0][1] + (pB->m_afExtents[0] * afAbsR[2][2] + pB->m_afExtents[2] * afAbsR[2][0])))
+        return TFALSE;
+    return __builtin_fabsf(afT[1] * afR[0][2] - afT[0] * afR[1][2]) <= (pA->m_afExtents[0] * afAbsR[1][2] + pA->m_afExtents[1] * afAbsR[0][2] + (pB->m_afExtents[0] * afAbsR[2][1] + pB->m_afExtents[1] * afAbsR[2][0]));
 }
