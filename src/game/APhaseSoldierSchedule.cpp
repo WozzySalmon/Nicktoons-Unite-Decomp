@@ -74,14 +74,15 @@ void APhaseSoldierSchedule::DeinitialiseClass() {}
 
 TBOOL APhaseSoldierSchedule::Unk7F1C0EC0(TINT a_iUnk)
 {
+    TINT iUnk = a_iUnk;
     m_pUnk18->m_fUnkC = 0.0f;
-    switch (a_iUnk) {
+    switch (iUnk) {
     case 0x68: {
         TVector4 vec;
         APhaseSoldierBehaviour::Unk7F0EDA38(&vec, Unk7F0EDF34());
         TVector4 *pVec = &vec;
         if (TVector4::VEC_ZERO.IsEqual(*pVec) != 1) {
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084118(*pVec);
+            Unk7F0EDF28()->Unk7F084118(*pVec);
             Unk7F0EDF34()->Unk7F0C15AC(0);
             ((AAINavigator *)m_pUnk24)->Unk7F1BCC7C(1);
             return 1;
@@ -89,12 +90,18 @@ TBOOL APhaseSoldierSchedule::Unk7F1C0EC0(TINT a_iUnk)
         return 0;
     }
     case 0x64:
-        if (Unk7F0EDF28()->m_iUnk408 != 3)
-            Unk7F0EDF28()->Unk7F0EC950(3);
+    {
+        APhaseSoldier *pSoldier = (APhaseSoldier *)((TUINT8 *)m_pUnk0C - 0x10);
+        if (pSoldier->m_iUnk408 != 3)
+            pSoldier->Unk7F0EC950(3);
+    }
         return 1;
     case 0x65:
-        if (Unk7F0EDF28()->m_iUnk408 != 0)
-            Unk7F0EDF28()->Unk7F0EC950(0);
+    {
+        APhaseSoldier *pSoldier = (APhaseSoldier *)((TUINT8 *)m_pUnk0C - 0x10);
+        if (pSoldier->m_iUnk408 != 0)
+            pSoldier->Unk7F0EC950(0);
+    }
         return 1;
     case 0x66:
     case 0x67:
@@ -103,7 +110,7 @@ TBOOL APhaseSoldierSchedule::Unk7F1C0EC0(TINT a_iUnk)
         ((TUnk7F0EDF34 *)m_pUnk20)->Unk33(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1);
         return 1;
     default:
-        return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
+        return AEnemySchedule::Unk7F1C0EC0(iUnk);
     }
 }
 
