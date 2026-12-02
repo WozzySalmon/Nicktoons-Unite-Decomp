@@ -9,6 +9,21 @@
 #include "game/TUnk7F053798.h"
 #include "game/TUnk80195870.h"
 #include "game/ALoadingScreenState.h"
+#include "toshi/TTRB.h"
+#include "toshi/TModel.h"
+#include "toshi/TStringManager.h"
+#include "toshi/TUtil.h"
+#include "game/AModelLoader.h"
+#include "game/ASkinShader.h"
+#include "game/ASkinMesh.h"
+#include "game/ASkinMaterialHAL.h"
+#include "game/AWorldShader.h"
+#include "game/AWorldMesh.h"
+#include "game/AWorldShaderHAL.h"
+#include "game/AFXShader.h"
+#include "game/AFXMesh.h"
+#include "game/AFXShaderHAL.h"
+#include "game/AGUITextureFactory.h"
 
 extern T2GlobalAllocator lbl_80197624;
 extern TUnk7F053798 *lbl_80195844 __asm__("lbl_80195844");
@@ -356,5 +371,160 @@ void TUnk7F05EF50::Unk7F05FF4C(void (*a_pFunc)(TUnk7F05ABDC *))
     while (it != oEnd) {
         a_pFunc(it->m_Second);
         ++it;
+    }
+}
+
+// The tables the model's "Materials" symbol is copied to.
+extern TUINT8 lbl_8010DBA0[] __asm__("lbl_8010DBA0");
+extern TUnk7F0605D0Materials lbl_8017FE10 __asm__("lbl_8017FE10");
+
+TBOOL AModelLoader::Unk7F0605D0(TTRB *a_pTRB, TModel *a_pModel)
+{
+    TUINT32 uiLOD = 0;
+    TUnk7F0605D0Header *pHeader = static_cast<TUnk7F0605D0Header *>(a_pTRB->GetSymbolAddress("Header"));
+    TUnk7F0605D0Materials *pMaterials = static_cast<TUnk7F0605D0Materials *>(a_pTRB->GetSymbolAddress("Materials"));
+    TUtil::MemCopy(lbl_8010DBA0, pMaterials + 1, pMaterials->m_uiSize);
+    lbl_8017FE10 = *pMaterials;
+    a_pModel->m_iNumLODs = pHeader->m_uiNumLODs;
+    a_pModel->m_fUnk0C = pHeader->m_fUnk04;
+    TModelLOD *pLOD = &a_pModel->m_LODs[0];
+    TUnk7F0605D0Lod *pInfo = pHeader->m_pLODs;
+    while (uiLOD < pHeader->m_uiNumLODs) {
+        pLOD->iNumMeshes = pInfo->m_uiNumMeshes;
+        pLOD->ppMeshes = static_cast<TMesh **>(TMalloc(pInfo->m_uiNumMeshes * 4, TNULL, TNULL, -1));
+        pLOD->m_aBoundingSphere[0] = pInfo->m_aSphere[0];
+        pLOD->m_aBoundingSphere[1] = pInfo->m_aSphere[1];
+        pLOD->m_aBoundingSphere[2] = pInfo->m_aSphere[2];
+        pLOD->m_aBoundingSphere[3] = pInfo->m_aSphere[3];
+        if (pInfo->m_uiType == 2) {
+            Unk7F060AB4(a_pTRB, a_pModel, uiLOD, pLOD, pInfo);
+        } else if (pInfo->m_uiType == 0) {
+            Unk7F06095C(a_pTRB, a_pModel, uiLOD, pLOD, pInfo);
+        } else {
+            if (pInfo->m_uiType != 7)
+                return TFALSE;
+            Unk7F060754(a_pTRB, a_pModel, uiLOD, pLOD, pInfo);
+        }
+        uiLOD++;
+        pLOD++;
+        pInfo++;
+    }
+    return TTRUE;
+}
+
+// The data a mesh is made from: the name of its material is at one offset in
+// each kind.
+struct TUnkSkinMeshData {
+    TUINT8 m_aUnk00[0x14];
+    const TCHAR *m_szMaterial; // 0x14
+};
+
+struct TUnkFXMeshData {
+    TUINT8 m_aUnk00[0x18];
+    const TCHAR *m_szMaterial; // 0x18
+};
+
+struct TUnkWorldMeshData {
+    TUINT8 m_aUnk00[0x28];
+    const TCHAR *m_szMaterial; // 0x28
+};
+
+void AModelLoader::Unk7F06095C(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo)
+{
+    TINT iMesh = 0;
+    TINT iNumMeshes = a_pInfo->m_uiNumMeshes + a_pInfo->m_uiNumMeshes2;
+    ASkinShader *pShader = ASkinShader::ms_pSingleton;
+    TUnk80196130 *pDefault = TUnk80196130::ms_pSingleton;
+    if (iMesh < iNumMeshes) {
+        TINT iOffset = 0;
+        do {
+            TCHAR szName[0x80];
+            TMaterial *apVariants[2];
+            TStringManager::String8Format(szName, 0x80, "LOD%d_Mesh_%d", a_iLOD, iMesh);
+            TUnkSkinMeshData *pData = static_cast<TUnkSkinMeshData *>(a_pTRB->GetSymbolAddress(szName));
+            ASkinMesh *pMesh = pShader->CreateMesh(0);
+            static_cast<ASkinMaterialHAL *>(reinterpret_cast<TMaterial *>(pMesh))->Unk7F04A264(reinterpret_cast<TTexture *>(pData));
+            TMaterial *pMaterial = Unk7F05DEEC(pShader, pData->m_szMaterial, apVariants);
+            if (pMaterial == TNULL) {
+                pMaterial = pShader->CreateMaterial(0);
+                static_cast<ASkinMaterial *>(pMaterial)->Create(0);
+                pMaterial->SetFlags(1, 0);
+                pMaterial->m_iNumTex = 1;
+                pMaterial->m_pTextures[0] = reinterpret_cast<TTexture *>(pDefault->m_iUnk8);
+            }
+            pMesh->m_apMaterials[0] = pMaterial;
+            TMaterial **ppMaterials = &pMesh->m_apMaterials[0];
+            pMesh->m_pMaterial = pMaterial;
+            iMesh++;
+            ppMaterials[1] = apVariants[0];
+            ppMaterials[2] = apVariants[1];
+            *reinterpret_cast<TMesh **>(iOffset + reinterpret_cast<TUINT>(a_pLOD->ppMeshes)) = pMesh;
+            iOffset += 4;
+        } while (iMesh < iNumMeshes);
+    }
+}
+
+void AModelLoader::Unk7F060754(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo)
+{
+    TINT iMesh = 0;
+    TINT iNumMeshes = a_pInfo->m_uiNumMeshes + a_pInfo->m_uiNumMeshes2;
+    AFXShader *pShader = AFXShader::ms_pSingleton;
+    TUnk80196130 *pDefault = TUnk80196130::ms_pSingleton;
+    if (iMesh < iNumMeshes) {
+        TINT iOffset = 0;
+        do {
+            TCHAR szName[0x80];
+            TMaterial *apVariants[2];
+            TStringManager::String8Format(szName, 0x80, "LOD%d_Mesh_%d", a_iLOD, iMesh);
+            TUnkFXMeshData *pData = static_cast<TUnkFXMeshData *>(a_pTRB->GetSymbolAddress(szName));
+            AFXMesh *pMesh = pShader->CreateMesh(0);
+            static_cast<AFXMeshHAL *>(pMesh)->Unk7F050EBC(pData);
+            TMaterial *pMaterial = Unk7F05DEEC(pShader, pData->m_szMaterial, apVariants);
+            if (pMaterial == TNULL) {
+                pMaterial = pShader->CreateMaterial(0);
+                static_cast<AFXMaterial *>(pMaterial)->Create(0);
+                pMaterial->SetFlags(1, 0);
+                pMaterial->m_iNumTex = 1;
+                pMaterial->m_pTextures[0] = reinterpret_cast<TTexture *>(pDefault->m_iUnk8);
+            }
+            pMesh->m_apMaterials[0] = pMaterial;
+            TMaterial **ppMaterials = &pMesh->m_apMaterials[0];
+            pMesh->m_pMaterial = pMaterial;
+            iMesh++;
+            ppMaterials[1] = apVariants[0];
+            ppMaterials[2] = apVariants[1];
+            *reinterpret_cast<TMesh **>(iOffset + reinterpret_cast<TUINT>(a_pLOD->ppMeshes)) = pMesh;
+            iOffset += 4;
+        } while (iMesh < iNumMeshes);
+    }
+}
+
+void AModelLoader::Unk7F060AB4(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo)
+{
+    TINT iMesh = 0;
+    AWorldShader *pShader = AWorldShader::ms_pSingleton;
+    TINT iNumMeshes = a_pInfo->m_uiNumMeshes + a_pInfo->m_uiNumMeshes2;
+    TUnk80196130 *pDefault = TUnk80196130::ms_pSingleton;
+    if (iMesh < iNumMeshes) {
+        TINT iOffset = 0;
+        do {
+            TCHAR szName[0x80];
+            TStringManager::String8Format(szName, 0x80, "W%dC%dM%d", 0, 0, iMesh);
+            TUnkWorldMeshData *pData = static_cast<TUnkWorldMeshData *>(a_pTRB->GetSymbolAddress(szName));
+            AWorldMesh *pMesh = pShader->CreateMesh(0);
+            static_cast<AWorldMeshHAL *>(pMesh)->Unk7F04E78C(reinterpret_cast<TUnk7F04E78C *>(pData));
+            TMaterial *pMaterial = Unk7F05DEEC(pShader, pData->m_szMaterial, TNULL);
+            if (pMaterial == TNULL) {
+                pMaterial = pShader->CreateMaterial(0);
+                static_cast<AWorldMaterial *>(pMaterial)->Create(0);
+                pMaterial->SetFlags(1, 0);
+                pMaterial->m_iNumTex = 1;
+                pMaterial->m_pTextures[0] = reinterpret_cast<TTexture *>(pDefault->m_iUnk8);
+            }
+            pMesh->m_pMaterial = pMaterial;
+            iMesh++;
+            *reinterpret_cast<TMesh **>(iOffset + reinterpret_cast<TUINT>(a_pLOD->ppMeshes)) = pMesh;
+            iOffset += 4;
+        } while (iMesh < iNumMeshes);
     }
 }

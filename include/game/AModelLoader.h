@@ -14,6 +14,34 @@ class ASpriteTexture;
 class TShader;
 class TUnk7F05A510;
 class TUnk7F05A498;
+class TTRB;
+class TModel;
+struct TModelLOD;
+
+// The "Header" symbol of a model's TRB: its levels of detail.
+struct TUnk7F0605D0Lod {
+    TUINT32 m_uiNumMeshes;   // 0x0: the meshes that are skinned (or all of them)
+    TUINT32 m_uiNumMeshes2;  // 0x4: the meshes added to the count
+    TUINT8 m_aUnk08[2];      // 0x8
+    TUINT16 m_uiType;        // 0xA: 0 skin, 2 world, 7 effect
+    TUINT8 m_aUnk0C[4];      // 0xC
+    TFLOAT m_aSphere[4];     // 0x10
+};
+
+struct TUnk7F0605D0Header {
+    TUINT32 m_uiNumLODs;     // 0x0
+    TFLOAT m_fUnk04;         // 0x4
+    TUnk7F0605D0Lod *m_pLODs; // 0x8
+};
+
+// The "Materials" symbol: a header of four words and then the material
+// table that is copied to lbl_8010DBA0.
+struct TUnk7F0605D0Materials {
+    TUINT32 m_uiUnk00;       // 0x0
+    TUINT32 m_uiUnk04;       // 0x4
+    TINT m_iNumEntries;      // 0x8
+    TUINT32 m_uiSize;        // 0xC
+};
 
 // The model loader (OpenToshi's and OpenBarnyard's AModelLoader): the
 // TModel TRB/TMD callbacks, the shader-prefixed materials the meshes ask
@@ -48,14 +76,19 @@ public:
     // The two callbacks TModel installs (OpenToshi's names). The TRB/TMD
     // readers take this loader in r3, so they are members, not statics.
     void AModelLoaderLoadTRBCallback2(void *a_p0, void *a_p1, void *a_p2);
-    void AModelLoaderLoadTRBCallback(void *a_p0, void *a_p1);
+    TBOOL AModelLoaderLoadTRBCallback(void *a_p0, void *a_p1);
     void Unk7F060420(void *, void *, void *) __asm__("fn_7F060420");
-    void Unk7F0605D0(void *, void *) __asm__("fn_7F0605D0");
+    TBOOL Unk7F0605D0(TTRB *a_pTRB, TModel *a_pModel) __asm__("fn_7F0605D0");
+    // The meshes of one level of detail: a skin, a world and an effect
+    // version (their model type is 0, 2 and 7).
+    static void Unk7F06095C(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo) __asm__("fn_7F06095C");
+    static void Unk7F060AB4(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo) __asm__("fn_7F060AB4");
+    static void Unk7F060754(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo) __asm__("fn_7F060754");
 
     // GetMaterial is OpenToshi's name; the outer function also asks for the
     // two named texture variants, so it keeps its address name.
-    TMaterial *Unk7F05DEEC(TShader *a_pShader, const TCHAR *a_szName, TMaterial **a_ppOut);
-    TMaterial *GetMaterial(TShader *a_pShader, const TCHAR *a_szName, const TCHAR *a_szSuffix, TINT a_iType);
+    static TMaterial *Unk7F05DEEC(TShader *a_pShader, const TCHAR *a_szName, TMaterial **a_ppOut);
+    static TMaterial *GetMaterial(TShader *a_pShader, const TCHAR *a_szName, const TCHAR *a_szSuffix, TINT a_iType);
 
     // OpenToshi's name: called by the meshes' OnDestroy.
     static void DestroyMaterial(TMaterial *a_pMaterial);

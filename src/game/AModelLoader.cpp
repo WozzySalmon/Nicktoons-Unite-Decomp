@@ -30,7 +30,7 @@ extern TINT lbl_8017FE18 __asm__("lbl_8017FE18");
 static TUnk8010DBA0 s_aMaterialEntries[100];
 extern TMutex *lbl_80197BF4 __asm__("lbl_80197BF4");
 extern void (AModelLoader::*lbl_801960D4)(void *, void *, void *) __asm__("lbl_801960D4");
-extern void (AModelLoader::*lbl_801960D8)(void *, void *) __asm__("lbl_801960D8");
+extern TBOOL (AModelLoader::*lbl_801960D8)(void *, void *) __asm__("lbl_801960D8");
 
 // This unit's statics.
 
@@ -71,9 +71,9 @@ void AModelLoader::AModelLoaderLoadTRBCallback2(void *a_p0, void *a_p1, void *a_
     AModelLoader::ms_pSingleton->Unk7F060420( a_p0, pTemp, a_p2);
 }
 
-void AModelLoader::AModelLoaderLoadTRBCallback(void *a_p0, void *a_p1)
+TBOOL AModelLoader::AModelLoaderLoadTRBCallback(void *a_p0, void *a_p1)
 {
-    AModelLoader::ms_pSingleton->Unk7F0605D0( a_p0, a_p1);
+    return AModelLoader::ms_pSingleton->Unk7F0605D0((TTRB *)a_p0, (TModel *)a_p1);
 }
 
 AModelLoader::AModelLoader()
