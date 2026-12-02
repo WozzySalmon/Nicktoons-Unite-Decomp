@@ -772,7 +772,7 @@ void TUnk7F01DBCC::Unk7F01E054(TFLOAT a_fDeltaTime)
     } else if (m_iUnk34 == 1) {
         fValue = (TFLOAT)(TUINT8)m_pElement44->m_iUnk94;
         fValue -= a_fDeltaTime * TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk2C;
-        TMath::Unk7F28FC74(fValue, 0.0f, 1.0f);
+        TMath::Clip(fValue, 0.0f, 1.0f);
         if (m_iUnk30 == 1)
             Unk7F209E5C(m_pElement28->m_pText, fValue);
         if (m_iUnk34 == 1)
@@ -984,7 +984,7 @@ void TUnk7F01DBCC::Update(TFLOAT a_fDeltaTime)
                 fX = TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk14 * fScale;
             TFLOAT fPlayer = Unk7F07E8F8(m_iUnk24);
             TUnk8019599CInner *pInner = (TUnk8019599CInner *)TUnk8019599C::ms_pSingleton->GetUnk0C();
-            TMath::Unk7F28FC74(fPlayer, pInner->m_fUnk08, pInner->m_fUnk0C);
+            TMath::Clip(fPlayer, pInner->m_fUnk08, pInner->m_fUnk0C);
             m_fUnk20 = ((pInner->m_fUnk1C - pInner->m_fUnk18) * (fPlayer / pInner->m_fUnk0C) + pInner->m_fUnk18 + fX) * 0.5f;
             if (m_iUnk30 == 1) {
                 Unk7F01E560(v0);

@@ -34,6 +34,41 @@ public:
         z += a_rcVec.z;
     }
     void operator+=(const TVector3 &a_rcVec) { Add(a_rcVec); }
+    TVector3 &operator-=(const TVector3 &a_rcVec)
+    {
+        x -= a_rcVec.x;
+        y -= a_rcVec.y;
+        z -= a_rcVec.z;
+        return *this;
+    }
+    void Multiply(TFLOAT a_fScalar)
+    {
+        x *= a_fScalar;
+        y *= a_fScalar;
+        z *= a_fScalar;
+    }
+    TVector3 operator+(const TVector3 &a_rcVec) const { return TVector3(x + a_rcVec.x, y + a_rcVec.y, z + a_rcVec.z); }
+    TVector3 operator-(const TVector3 &a_rcVec) const { return TVector3(x - a_rcVec.x, y - a_rcVec.y, z - a_rcVec.z); }
+    TVector3 operator*(TFLOAT a_fScalar) const { return TVector3(x * a_fScalar, y * a_fScalar, z * a_fScalar); }
+    void Multiply(const TVector3 &a_rcVec, TFLOAT a_fScalar)
+    {
+        x = a_rcVec.x * a_fScalar;
+        y = a_rcVec.y * a_fScalar;
+        z = a_rcVec.z * a_fScalar;
+    }
+    void CrossProduct(const TVector3 &a_rcVec1, const TVector3 &a_rcVec2)
+    {
+        TFLOAT fX = a_rcVec1.y * a_rcVec2.z - a_rcVec1.z * a_rcVec2.y;
+        TFLOAT fY = a_rcVec1.z * a_rcVec2.x - a_rcVec1.x * a_rcVec2.z;
+        TFLOAT fZ = a_rcVec1.x * a_rcVec2.y - a_rcVec1.y * a_rcVec2.x;
+        Set(fX, fY, fZ);
+    }
+    void Negate()
+    {
+        x = -x;
+        y = -y;
+        z = -z;
+    }
     // OpenBarnyard's is (a_rcVec2 - a_rcVec1).MagnitudeSq(); through a
     // temporary vector, GCC stores it to the stack.
     static TFLOAT DistanceSq(const TVector3 &a_rcVec1, const TVector3 &a_rcVec2)

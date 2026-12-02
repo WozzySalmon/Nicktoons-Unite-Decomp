@@ -378,7 +378,7 @@ void APropPickupable::Unk7F084650(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
             m_vUnk170.Divide(fScale);
             TFLOAT fMag = m_vUnk170.Magnitude();
             if (fMag > 0.5f) {
-                TMath::Unk7F28FC74(fMag, 0.5f, 5.0f);
+                TMath::Clip(fMag, 0.5f, 5.0f);
                 TVector4 oStep = oDiff;
                 oStep.Divide(TVector4::DistanceXZ(m_vTranslation, pEntity->m_vTranslation) / fMag);
                 m_vUnk170 = oStep;

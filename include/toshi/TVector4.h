@@ -2,8 +2,7 @@
 #define TOSHI_TVECTOR4_H
 
 #include "toshi/Defines.h"
-
-class TVector3;
+#include "toshi/TVector3.h"
 
 // Toshi's 4D vector. Most functions are out of line, as in OpenToshi's (de
 // Blob) TVector4; the code is in src/toshi/TVector4.cpp, in the order of the
@@ -23,6 +22,15 @@ public:
         y = a_fY;
         z = a_fZ;
         w = a_fW;
+    }
+
+    // OpenBarnyard's: the TVector3 with w 1.0f.
+    void Set(const TVector3 &a_rcVec)
+    {
+        x = a_rcVec.x;
+        y = a_rcVec.y;
+        z = a_rcVec.z;
+        w = 1.0f;
     }
 
     TVector4() {}
@@ -97,12 +105,38 @@ public:
         vResult.w = w;
         return vResult;
     }
+    // OpenToshi's Substract: x, y and z only.
+    void Substract(const TVector4 &a_rcVec)
+    {
+        x -= a_rcVec.x;
+        y -= a_rcVec.y;
+        z -= a_rcVec.z;
+    }
+    // OpenToshi's Negate3: x, y and z only.
+    void Negate3()
+    {
+        x = -x;
+        y = -y;
+        z = -z;
+    }
     // OpenBarnyard's Add: x, y and z only.
     void Add(const TVector4 &a_rcVec)
     {
         x += a_rcVec.x;
         y += a_rcVec.y;
         z += a_rcVec.z;
+    }
+    void Add(const TVector3 &a_rcVec)
+    {
+        x += a_rcVec.x;
+        y += a_rcVec.y;
+        z += a_rcVec.z;
+    }
+    TVector4 operator*(const TVector4 &a_rcOther) const
+    {
+        TVector4 vResult;
+        vResult.Multiply(*this, a_rcOther);
+        return vResult;
     }
     TVector4 operator*(TFLOAT a_fScalar) const
     {

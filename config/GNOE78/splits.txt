@@ -3696,7 +3696,7 @@ toshi/TManagedPtr.cpp:
 	.rodata     start:0x800ADA2C end:0x800ADA44
 	.bss        start:0x8012ED20 end:0x8012ED50
 
-game/Unk7F28F5D8.cpp:
+toshi/TMath.cpp:
 	.vmtext     start:0x7F28F5D8 end:0x7F292AE8
 	.ctors      start:0x7F315158 end:0x7F31515C
 

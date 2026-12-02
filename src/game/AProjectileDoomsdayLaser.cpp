@@ -284,7 +284,7 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
                     AParticle *pParticle = (AParticle *)m_pUnk4C->Unk7F233D80();
                     TFLOAT fSin;
                     TFLOAT fCos;
-                    TMath::Unk7F28FE58(m_fUnk50 + m_fUnk54, fSin, fCos);
+                    TMath::SinCos(m_fUnk50 + m_fUnk54, fSin, fCos);
                     if (pParticle) {
                         TVector4 vRight;
                         vRight.Multiply(m_mUnk60.AsBasisVector4(BASISVECTOR_RIGHT), fSin * fScale);

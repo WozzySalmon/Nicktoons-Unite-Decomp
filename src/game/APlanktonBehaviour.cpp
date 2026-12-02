@@ -80,10 +80,10 @@ TBOOL APlanktonBehaviour::Unk7F0C14B8(ANTWorldEntity *a_pTarget, TINT a_iUnk)
         v1.NormaliseXZ();
         v2.NormaliseXZ();
         v0.NormaliseXZ();
-        TFLOAT fA = TMath::Unk7F28FEA4(v0, v2);
-        TFLOAT fB = TMath::Unk7F28FEA4(v2, v1);
-        TFLOAT fC = TMath::Unk7F28FEA4(vDir, v2);
-        TFLOAT fD = TMath::Unk7F28FEA4(v2, vDir);
+        TFLOAT fA = TMath::AngleBetweenXZ(v0, v2);
+        TFLOAT fB = TMath::AngleBetweenXZ(v2, v1);
+        TFLOAT fC = TMath::AngleBetweenXZ(vDir, v2);
+        TFLOAT fD = TMath::AngleBetweenXZ(v2, vDir);
         if (v2.x * vDir.y - v2.y * vDir.x >= 0.0f) {
             if (fC < fA)
                 vDir = v0;

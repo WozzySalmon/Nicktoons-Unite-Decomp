@@ -119,7 +119,7 @@ void ACrystal::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_oUnkD0.m_fUnk28 = fValue;
             pUnk100->Unk7F1E504C(a_fDeltaTime);
             TFLOAT fNew = pUnk100->m_fUnk38;
-            TMath::Unk7F28FC74(fNew, 0.001f, 1.0f);
+            TMath::Clip(fNew, 0.001f, 1.0f);
             m_oUnkD0.m_vUnk10.Set(fNew, fNew, fNew, 1.0f);
         }
         ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);

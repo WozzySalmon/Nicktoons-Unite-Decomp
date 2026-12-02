@@ -56,7 +56,7 @@ inline void TGUIIconComponent::operator delete(void *, void *) {}
 inline TINT TGUIIconComponent::ComputeAlphaFunction(TFLOAT a_fTime) const
 {
     TINT iAlpha = (TUINT8)(TINT)(m_apFunctions[Function_Alpha]->Compute(a_fTime) * 255.0f);
-    TMath::Unk7F28FCA0(iAlpha, 0, 255);
+    TMath::Clip(iAlpha, 0, 255);
     return iAlpha;
 }
 

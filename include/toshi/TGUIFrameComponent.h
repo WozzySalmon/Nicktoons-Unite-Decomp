@@ -94,7 +94,7 @@ inline TINT TGUIFrameComponent::ComputeAlphaFunction(TFLOAT a_fTime) const
                         pFunction->m_fScale *
                             pFunction->ComputeNormalised(a_fTime * pFunction->m_fFrequency + pFunction->m_fPhase);
         TINT iAlpha = (TINT)(fValue * 255.0f);
-        TMath::Unk7F28FCA0(iAlpha, 0, 255);
+        TMath::Clip(iAlpha, 0, 255);
         oColour.m_uiAlpha = (TUINT8)iAlpha;
     }
 

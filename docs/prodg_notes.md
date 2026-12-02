@@ -162,6 +162,25 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   each as soon as it is ready (it can't rule out aliasing with the input).
 - **`mr r9, r3` at the start:** A function returning `*this` (`T &f()`)
   copies `this` out of `r3` even if it never calls anything.
+- **Float tests in `&&`/`||` chains:** a test that branches *to the body*
+  uses its own sense (`a < b` gives `blt`, `a >= b` gives `cror un, eq, gt;
+  bso`), but a test that branches *past the body* is the naive opposite
+  (`a < b` gives `bge`, `a >= b` gives `cror so, eq, gt; bns`). To get `blt`
+  (or `cror un, eq, gt; bso`) to the skip label, write the negation:
+  `if (!(fHit < -eps || fHit >= fMax)) { ... } else ...` (TMath's
+  `SweptSphereVsTriangle`). The block order of nested `if`/`else` follows
+  the source.
+- **`(a > b) * 2`:** `TBOOL b = a > c; i = b * 2;` gives `fcmpu cr7; mfcr;
+  rlwinm rX, rX, 31, 30, 30`; `?:` with constants gives branches.
+- **Constant tables of classes:** a `static const TVector4 t[] = {TVector4(...),
+  ...}` is built by the static initialiser (the class has constructors). A
+  table in `.rodata` is a float array (`static const TFLOAT t[8][4]`), cast to
+  `const TVector4 *` where used. Nested `{TVector4(...), TVector4(...)}` rows
+  in a 2D array of a class don't compile at all.
+- **Arrays of local addresses:** `const T *ap[3] = {&a[0], &a[1], &a[2]};`
+  is built in a temporary and copied; with static addresses it is loaded
+  from `.rodata`. If the original stores each pointer right after filling
+  its element, assign them one by one.
 - **Float constants across calls:** A float literal used on both sides of a call
   is reloaded from `.rodata` each time; storing it in a local (`TFLOAT fOne = 1.0f;`)
   keeps it in a saved FP register (`f31`) across the call.

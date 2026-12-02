@@ -820,8 +820,8 @@ void AAINetworkCreationState::SnapToGrid(TVector4 &a_rPosition)
 {
     const TFLOAT fGridSize = g_fNetworkGridSize;
     TFLOAT fZ = a_rPosition.z / fGridSize;
-    a_rPosition.x = TMath::Unk7F28FD48(a_rPosition.x / fGridSize) * fGridSize;
-    a_rPosition.z = TMath::Unk7F28FD48(fZ) * fGridSize;
+    a_rPosition.x = TMath::Round(a_rPosition.x / fGridSize) * fGridSize;
+    a_rPosition.z = TMath::Round(fZ) * fGridSize;
 
     // Onto the ground above, or else below.
     TVector4 vDirection = TVector4::VEC_POSY;
@@ -854,7 +854,7 @@ void AAINetworkCreationState::UpdateHover()
     for (it = oNodes.Begin(); it != itEnd; ++it) {
         static TVector4 s_vNodeSize(0.12f, 0.12f, 0.12f, 1.0f);
         TFLOAT fDistance = 100.0f;
-        if (TMath::Unk7F290258(vRayStart, vRayDirection, it.Value().pNode->m_vPosition, s_vNodeSize, fDistance)) {
+        if (TMath::RayVsAABB(vRayStart, vRayDirection, it.Value().pNode->m_vPosition, s_vNodeSize, fDistance)) {
             m_pHoverNode = it.Value().pNode;
             return;
         }

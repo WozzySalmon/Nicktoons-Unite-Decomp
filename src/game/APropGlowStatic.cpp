@@ -41,7 +41,7 @@ void APropGlowStatic::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     pGlow->Unk7F1E6CB4((fMax - fMin) * 0.5f, fChangeAcc, 30.0f);
 
     TFLOAT fGlow = m_fUnk128 + pGlow->m_fUnk8;
-    TMath::Unk7F28FC74(fGlow, 0.05f, 1.0f);
+    TMath::Clip(fGlow, 0.05f, 1.0f);
     m_oUnkD0.Unk7F059D54(fGlow);
 }
 
@@ -51,7 +51,7 @@ void APropGlowStatic::Unk7F082B5C(TFLOAT a_fDelta)
     pGlow->Unk7F1E6DA4(a_fDelta);
 
     TFLOAT fGlow = m_fUnk128 + pGlow->m_fUnk8;
-    TMath::Unk7F28FC74(fGlow, 0.05f, 1.0f);
+    TMath::Clip(fGlow, 0.05f, 1.0f);
     m_oUnkD0.Unk7F059D94(fGlow);
     AWorldPropStatic::Unk7F082B5C(a_fDelta);
 }

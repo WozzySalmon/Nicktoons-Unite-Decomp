@@ -202,7 +202,7 @@ void TMatrix44::Rotate(TFLOAT a_fAngleX, TFLOAT a_fAngleY, TFLOAT a_fAngleZ)
 void TMatrix44::RotateX(TFLOAT a_fAngle)
 {
     TFLOAT fSin, fCos;
-    TMath::Unk7F28FE58(a_fAngle, fSin, fCos);
+    TMath::SinCos(a_fAngle, fSin, fCos);
     TFLOAT f21 = m_f21, f22 = m_f22, f23 = m_f23;
     TFLOAT f31 = m_f31, f32 = m_f32, f33 = m_f33;
     m_f21 = f21 * fCos + f31 * fSin;
@@ -216,7 +216,7 @@ void TMatrix44::RotateX(TFLOAT a_fAngle)
 void TMatrix44::RotateY(TFLOAT a_fAngle)
 {
     TFLOAT fSin, fCos;
-    TMath::Unk7F28FE58(a_fAngle, fSin, fCos);
+    TMath::SinCos(a_fAngle, fSin, fCos);
     TFLOAT f11 = m_f11, f12 = m_f12, f13 = m_f13;
     TFLOAT f31 = m_f31, f32 = m_f32, f33 = m_f33;
     m_f11 = f11 * fCos + f31 * -fSin;
@@ -230,7 +230,7 @@ void TMatrix44::RotateY(TFLOAT a_fAngle)
 void TMatrix44::RotateZ(TFLOAT a_fAngle)
 {
     TFLOAT fSin, fCos;
-    TMath::Unk7F28FE58(a_fAngle, fSin, fCos);
+    TMath::SinCos(a_fAngle, fSin, fCos);
     TFLOAT f11 = m_f11, f12 = m_f12, f13 = m_f13;
     TFLOAT f21 = m_f21, f22 = m_f22, f23 = m_f23;
     m_f11 = f11 * fCos + f21 * fSin;
@@ -244,7 +244,7 @@ void TMatrix44::RotateZ(TFLOAT a_fAngle)
 void TMatrix44::Unk7F293218(TFLOAT a_fAngle)
 {
     TFLOAT fSin, fCos;
-    TMath::Unk7F28FE58(a_fAngle, fSin, fCos);
+    TMath::SinCos(a_fAngle, fSin, fCos);
     TFLOAT f21 = m_f21, f22 = m_f22, f23 = m_f23;
     TFLOAT f31 = m_f31, f32 = m_f32, f33 = m_f33;
     m_f21 = f21 * fCos + f31 * fSin;
@@ -258,7 +258,7 @@ void TMatrix44::Unk7F293218(TFLOAT a_fAngle)
 void TMatrix44::Unk7F2932B8(TFLOAT a_fAngle)
 {
     TFLOAT fSin, fCos;
-    TMath::Unk7F28FE58(a_fAngle, fSin, fCos);
+    TMath::SinCos(a_fAngle, fSin, fCos);
     TFLOAT f11 = m_f11, f12 = m_f12, f13 = m_f13;
     TFLOAT f31 = m_f31, f32 = m_f32, f33 = m_f33;
     m_f11 = f11 * fCos + f31 * -fSin;
@@ -272,7 +272,7 @@ void TMatrix44::Unk7F2932B8(TFLOAT a_fAngle)
 void TMatrix44::Unk7F293358(TFLOAT a_fAngle)
 {
     TFLOAT fSin, fCos;
-    TMath::Unk7F28FE58(a_fAngle, fSin, fCos);
+    TMath::SinCos(a_fAngle, fSin, fCos);
     TFLOAT f11 = m_f11, f12 = m_f12, f13 = m_f13;
     TFLOAT f21 = m_f21, f22 = m_f22, f23 = m_f23;
     m_f11 = f11 * fCos + f21 * fSin;

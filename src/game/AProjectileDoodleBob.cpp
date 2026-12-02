@@ -142,7 +142,7 @@ void AProjectileDoodleBob::Unk7F17CC1C(TVector4 &a_rVelocity, const TVector4 &a_
 void AProjectileDoodleBob::Unk7F17CCCC(TVector4 &a_rVelocity, TFLOAT a_fUnk1, TFLOAT a_fDeltaTime)
 {
     TFLOAT fAngle = a_fUnk1 + (ARandom::GetSingleton()->m_oRandom.GetFloat() * (0.1f - -0.1f) + -0.1f);
-    TMath::Unk7F28FC74(fAngle, 0.0f, fAngle);
+    TMath::Clip(fAngle, 0.0f, fAngle);
     TFLOAT fX = fAngle * ARandom::GetSingleton()->m_oRandom.GetFloat() * a_fDeltaTime;
     TFLOAT fY = fAngle * ARandom::GetSingleton()->m_oRandom.GetFloat() * a_fDeltaTime;
     TFLOAT fZ = fAngle * ARandom::GetSingleton()->m_oRandom.GetFloat() * a_fDeltaTime;
