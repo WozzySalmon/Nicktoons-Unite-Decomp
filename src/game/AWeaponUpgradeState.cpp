@@ -343,7 +343,7 @@ void AWeaponUpgradeState::Unk7F1D6B78(TINT a_iUnk)
 
 TBOOL AWeaponUpgradeState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
-    if (m_pUnk60 != TNULL && m_pUnk60->Unk11() != 0) {
+    if (m_pUnk60 != TNULL && m_pUnk60->Unk11(a_iCommand, a_pEvent) != 0) {
         Unk7F1D6B78(m_pUnk60->Unk13());
         return TTRUE;
     }

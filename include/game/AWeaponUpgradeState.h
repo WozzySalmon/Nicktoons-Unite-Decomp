@@ -14,6 +14,7 @@
 #include "game/TUnk80195D14.h"
 #include "toshi/T2Locale.h"
 #include "game/TUnkGUIElement.h"
+#include "game/TUnk7F1D0668.h"
 #include "toshi/TMath.h"
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
@@ -39,28 +40,56 @@ public:
     TINT m_iUnk5C;            // 0x5C
 };
 
-// The 0xEC-byte elements the state puts at 0x60. Base TUnkGUIElement's
-// virtuals are slots 1-11; TUnk7F1CEFE4 adds slots 12-14.
+// The 0xEC-byte elements the state puts at 0x60 (code in
+// game/Unk7F1CAEC0.cpp). Base TUnkGUIElement's virtuals are slots 1-11;
+// TUnk7F1CEFE4 adds slots 12-14, this class implements Unk11 and Unk13 and
+// adds a pure slot 15.
 class TUnk7F1CF054 : public TUnk7F1CEFE4 {
 public:
     TUnk7F1CF054(AWeaponUpgradeState *a_pState) __asm__("fn_7F1CF054");
+    virtual ~TUnk7F1CF054();
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F1CF350");
+    virtual TBOOL Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F1CF6AC");
+    virtual void Unk12() __asm__("fn_7F1CFD10");
+    virtual TINT Unk13() __asm__("fn_7F1D06DC");
+    virtual TINT Unk14(TINT a_iIndex);
 
+    TUnkGUIElement *m_pUnk50;   // 0x50
+    TUnkGUIElement **m_ppUnk54; // 0x54
+    TUnkGUIElement **m_ppUnk58; // 0x58
+    TINT m_iUnk5C;              // 0x5C: the entries' count
+    TINT m_iUnk60;              // 0x60
+    TINT m_iUnk64;              // 0x64: 13
+    TUnkGUIElement *m_pUnk68;   // 0x68
+    TUnkGUIElement *m_pUnk6C;   // 0x6C
+    TUnkGUIElement *m_pUnk70;   // 0x70
+    TUnkGUIElement *m_pUnk74;   // 0x74
+    TUINT8 m_aUnk78[0x88 - 0x78];
+    TINT m_iUnk88;              // 0x88
+    TUnkGUIElement *m_pUnk8C;   // 0x8C
+    TUnk7F1D0668 m_oStack;      // 0x90
+    TFLOAT m_fUnkE4;            // 0xE4
+    TFLOAT m_fUnkE8;            // 0xE8
+
+    void Unk7F1CF844() __asm__("fn_7F1CF844");
+    void Unk7F1CFB28() __asm__("fn_7F1CFB28");
+    void Unk7F1CFEBC() __asm__("fn_7F1CFEBC");
+    void Unk7F1CFF98(TFLOAT a_fAlpha) __asm__("fn_7F1CFF98");
 };
 
-// The two vtable variants selected for that element: the inline constructor
-// calls the external base constructor and then stores this class's vtable.
+// The two variants (vtables lbl_80099850 and lbl_800997C8).
 class TUnk7F1D06E4 : public TUnk7F1CF054 {
 public:
     TUnk7F1D06E4(AWeaponUpgradeState *a_pState) : TUnk7F1CF054(a_pState) {}
     virtual void Unk12() __asm__("fn_7F1D0050");
-    virtual TINT Unk13() __asm__("fn_7F1D06DC");
+    virtual TINT Unk14(TINT a_iIndex) __asm__("fn_7F1D0308");
 };
 
 class TUnk7F1D0704 : public TUnk7F1CF054 {
 public:
     TUnk7F1D0704(AWeaponUpgradeState *a_pState) : TUnk7F1CF054(a_pState) {}
     virtual void Unk12() __asm__("fn_7F1D035C");
-    virtual TINT Unk13() __asm__("fn_7F1D06DC");
+    virtual TINT Unk14(TINT a_iIndex) __asm__("fn_7F1D0614");
 };
 
 // The other element constructors, named after their addresses.

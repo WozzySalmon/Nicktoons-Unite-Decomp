@@ -72,7 +72,7 @@ void TUnk7F1D0750::Unk7F1D0874()
     TUnk7F0115C4::ms_pSingleton->Unk7F011918(m_pUnk9C);
 }
 
-TBOOL TUnk7F1D0750::Unk11()
+TBOOL TUnk7F1D0750::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     return TFALSE;
 }

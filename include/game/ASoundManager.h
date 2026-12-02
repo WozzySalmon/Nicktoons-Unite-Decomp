@@ -10,6 +10,16 @@
 // unknown, so they keep their addresses.
 class ASoundManager {
 public:
+    // The real class has a vtable; only slot 7 (the update) is used here.
+    virtual void Unk0();
+    virtual void Unk1();
+    virtual void Unk2();
+    virtual void Unk3();
+    virtual void Unk4();
+    virtual void Unk5();
+    virtual void Unk6();
+    virtual void Update(TFLOAT a_fDeltaTime);
+
     TINT Unk7F03CA00(const TPString8 &a_rName) __asm__("fn_7F03CA00");
     // Returns the sound handle, or -1 (AFxTorch stores the result).
     TINT Unk7F03CE84(TINT a_iSound, const TVector3 &a_rcPosition, TFLOAT a_fVolume) __asm__("fn_7F03CE84");

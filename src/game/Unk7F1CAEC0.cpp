@@ -17,8 +17,11 @@
 #include "game/TUnk8019565C.h"
 #include "game/TUnk80195958.h"
 #include "game/TUnk80195698.h"
+#include "toshi/TMath.h"
 #include "game/AGoddardSaveState.h"
+#include "game/AWeaponGhostFist.h"
 #include "game/AWeaponUpgradeInfoState.h"
+#include "game/AWeaponUpgradeState.h"
 
 TUnk7F1CAEC0::TUnk7F1CAEC0(AInGameMainMenuState *a_pState, TINT a_iNumItems)
 {
@@ -475,3 +478,139 @@ void TUnk7F1CDE44::Unk7F1CE494(TUnk7F1CBB30Entry *a_pEntry)
 {
     a_pEntry->m_pScreen->m_iUnk08 = 2;
 }
+
+// --- TUnk7F1CEFE4 and TUnk7F1CF054, the upgrade screen's info element ---
+
+TUnk7F1CEFE4::TUnk7F1CEFE4(void *a_pUnk)
+{
+    m_pUnk4C = (AWeaponUpgradeState *)a_pUnk;
+    m_uiUnk44 = 2;
+}
+
+TUnk7F1CF054::TUnk7F1CF054(AWeaponUpgradeState *a_pState)
+    : TUnk7F1CEFE4(a_pState), m_iUnk64(13), m_pUnk8C(TNULL), m_fUnkE8(0.0f), m_pUnk50(TNULL),
+      m_ppUnk54(TNULL), m_iUnk5C(0), m_iUnk60(0), m_pUnk68(TNULL), m_pUnk6C(TNULL), m_pUnk70(TNULL),
+      m_iUnk88(0), m_fUnkE4(0.0f)
+{
+    Unk7F1CF844();
+    Unk7F1CFB28();
+}
+
+TUnk7F1CF054::~TUnk7F1CF054()
+{
+    m_pUnk8C->RemoveFromParent();
+    delete m_pUnk8C;
+    m_pUnk6C->RemoveFromParent();
+    delete m_pUnk6C;
+    m_pUnk70->RemoveFromParent();
+    delete m_pUnk70;
+    m_pUnk68->RemoveFromParent();
+    delete m_pUnk68;
+    m_pUnk74->RemoveFromParent();
+    delete m_pUnk74;
+    for (TINT i = 0; i < m_iUnk5C; i++) {
+        m_ppUnk58[i]->RemoveFromParent();
+        m_ppUnk54[i]->RemoveFromParent();
+        delete m_ppUnk54[i];
+        delete m_ppUnk58[i];
+    }
+    delete[] m_ppUnk54;
+    delete[] m_ppUnk58;
+    m_pUnk50->RemoveFromParent();
+    delete m_pUnk50;
+}
+
+void TUnk7F1D0668::Push(TUnkGUIElement *const *a_ppElement)
+{
+    TINT iIndex = ++m_iLast;
+    if (iIndex > 19)
+        return;
+    m_apElements[iIndex] = *a_ppElement;
+}
+
+TINT TUnk7F1D0668::GetCount()
+{
+    return m_iLast + 1;
+}
+
+TUnkGUIElement **TUnk7F1D0668::At(TINT a_iIndex)
+{
+    return &m_apElements[a_iIndex];
+}
+
+TBOOL TUnk7F1CF054::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+{
+    const TFLOAT fDt = 0.01f;
+    if (a_pEvent->m_eEventType == 0 && m_iUnk88 == 2) {
+        switch (a_iCommand) {
+        case 0x10:
+        case 0x22: {
+            ASoundManager::ms_pSingleton->Unk7F03CBE8(7);
+            TINT iCount = 1;
+            do {
+                ASoundManager::ms_pSingleton->Update(fDt);
+            } while (--iCount);
+            m_iUnk60--;
+            if (m_iUnk60 < 0)
+                m_iUnk60 = m_iUnk5C - 1;
+            return TTRUE;
+        }
+        case 0x11:
+        case 0x23: {
+            ASoundManager::ms_pSingleton->Unk7F03CBE8(7);
+            TINT iCount = 1;
+            do {
+                ASoundManager::ms_pSingleton->Update(fDt);
+            } while (--iCount);
+            m_iUnk60++;
+            if (m_iUnk60 >= m_iUnk5C)
+                m_iUnk60 = iCount;
+            return TTRUE;
+        }
+        case 0xA: {
+            ASoundManager::ms_pSingleton->Unk7F03CBE8(5);
+            TINT iCount = 1;
+            m_iUnk64 = Unk14(m_iUnk60);
+            do {
+                ASoundManager::ms_pSingleton->Update(fDt);
+            } while (--iCount);
+            return TTRUE;
+        }
+        }
+    }
+    return TFALSE;
+}
+
+void TUnk7F1CF054::Unk7F1CFEBC()
+{
+    if (m_iUnk88 == 2) {
+        m_pUnk74->m_uiFlags |= 1;
+        TFLOAT fWidth, fHeight;
+        m_pUnk50->GetDimensions(fWidth, fHeight);
+        m_pUnk74->RemoveFromParent();
+        m_pUnk74->SetDimensions(fWidth * 0.8f, 40.0f);
+        m_ppUnk58[m_iUnk60]->AddChildHead(m_pUnk74);
+    } else {
+        m_pUnk74->m_uiFlags &= ~1;
+    }
+}
+
+void TUnk7F1CF054::Unk7F1CFF98(TFLOAT a_fAlpha)
+{
+    for (TINT i = 0; i < m_oStack.GetCount(); i++) {
+        TUINT32 uiColour = (*m_oStack.At(i))->m_iUnk3C;
+        TUINT32 uiR = uiColour >> 24;
+        TUINT32 uiG = (uiColour >> 16) & 0xFF;
+        TUINT32 uiB = (uiColour >> 8) & 0xFF;
+        TINT iAlpha = TMath::Round(a_fAlpha * 255.0f);
+        (*m_oStack.At(i))->m_iUnk3C = (uiR << 24) | (uiG << 16) | (uiB << 8) | iAlpha;
+    }
+}
+
+TINT TUnk7F1CF054::Unk13()
+{
+    return m_iUnk64;
+}
+
+// Built when the game starts (fn_7F1D06AC).
+TFLOAT g_fUnk80197494 __asm__("lbl_80197494") = lbl_801984C8 - 0.9f;

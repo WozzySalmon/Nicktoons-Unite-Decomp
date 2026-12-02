@@ -4,6 +4,7 @@
 #include "game/ALoadingScreenState.h"
 #include "game/AWeaponUpgradeInfoState.h"
 #include "game/TUnkGUIElement.h"
+#include "game/TUnk7F1D0668.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/TString16.h"
 #include "toshi/TString8.h"
@@ -15,21 +16,6 @@
 struct TUnk7F1D1780 {
     TUINT32 m_uiValue;
     void SetAlpha(TFLOAT a_fAlpha) __asm__("fn_7F1D1780");
-};
-
-// The fixed-size stack of GUI elements at 0x8 of the list (game/Unk7F1CAEC0.cpp
-// holds Push, GetCount and At; Clear is here): the index of the last
-// element, then room for 20 pointers.
-class TUnk7F1D0668 {
-public:
-    TUnk7F1D0668() : m_iLast(-1) {}
-    void Push(TUnkGUIElement *const *a_ppElement) __asm__("fn_7F1D0668");
-    TINT GetCount() __asm__("fn_7F1D0690");
-    TUnkGUIElement **At(TINT a_iIndex) __asm__("fn_7F1D069C");
-    void Clear() __asm__("fn_7F1D39FC");
-
-    TINT m_iLast;
-    TUnkGUIElement *m_apElements[20];
 };
 
 class TUnk7F1D2778;
