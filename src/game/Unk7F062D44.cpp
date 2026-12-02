@@ -1240,8 +1240,7 @@ TBOOL TUnk801958E8::Unk7F063950(const TFLOAT &a_rDistance, void *a_pFilter, TVec
             Unk7F0649F4(&itEnd, &oHits);
             if (itBegin.m_iUnk0 != itEnd.m_iUnk0 || itBegin.m_pUnk4 != itEnd.m_pUnk4) {
                 *a_pHit = *a_pStart + TVector4::VEC_POSY * *pfDistance;
-                TVector4 vNormal;
-                Unk7F067D3C(&vNormal, &((TUnk7F063540Hits *)itBegin.m_pUnk4)->m_aHits[itBegin.m_iUnk0]);
+                TVector4 vNormal = Unk7F067D3C(&((TUnk7F063540Hits *)itBegin.m_pUnk4)->m_aHits[itBegin.m_iUnk0]);
                 *a_pScaled = vNormal;
                 return TTRUE;
             }
