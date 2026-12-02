@@ -11,7 +11,7 @@
 #include "game/TUnk80195F28.h"
 #include "game/TUnk80195958.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 
 TDEFINE_CLASS(APropTriggerText, APropTrigger, 0x10000, 16);
 
@@ -43,7 +43,7 @@ void APropTriggerText::Unk7F1552E4()
     Unk7F13F230(this);
 
     TUnk80195958::ms_pSingleton->ShowMessage(
-        TUnk80196100::ms_pSingleton->GetString(m_iUnk100),
+        T2Locale::ms_pSingleton->GetString(m_iUnk100),
         TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk5C,
         2);
 }

@@ -5,7 +5,7 @@
 #include "game/TUnk7F00B270.h"
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSlotSelect.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 
 TUnk7F00ACE8::TUnk7F00ACE8(AFrontEndMainMenuState *a_pState)
     : TUnk7F00B270(a_pState, 2)
@@ -23,9 +23,9 @@ void TUnk7F00ACE8::Unk01()
     }
 
     TUnk7F038B90 *pEntry;
-    pEntry = m_pMenu->Unk7F20F5DC(TUnk80196100::ms_pSingleton->GetString(0x103), Unk7F00AFA4, &m_aEntries[1], 0, -1.0f, -1.0f);
+    pEntry = m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x103), Unk7F00AFA4, &m_aEntries[1], 0, -1.0f, -1.0f);
     pEntry->SetEnabled(TTRUE);
-    pEntry = m_pMenu->Unk7F20F5DC(TUnk80196100::ms_pSingleton->GetString(0x101), Unk7F00AFA4, &m_aEntries[2], 0, -1.0f, -1.0f);
+    pEntry = m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x101), Unk7F00AFA4, &m_aEntries[2], 0, -1.0f, -1.0f);
     pEntry->SetEnabled(TTRUE);
     m_pMenu->Unk7F20F970(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 

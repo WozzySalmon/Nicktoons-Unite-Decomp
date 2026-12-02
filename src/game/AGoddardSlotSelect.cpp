@@ -173,7 +173,7 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
 
 void AGoddardSlotSelect::OnInsertion()
 {
-    TUnk80196100 *pStrings = TUnk80196100::ms_pSingleton;
+    T2Locale *pStrings = T2Locale::ms_pSingleton;
     m_pMenu148->Unk7F2102EC(pStrings->GetString(0x151));
 
     TUnk8019565C3C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk3C;
@@ -272,7 +272,7 @@ void AGoddardSlotSelect::Unk7F1D8778()
     for (TINT i = 0; i <= 2; i++) {
         if (m_pUnk60->m_pUnkC->GetSlot(i)->m_iState == 0) {
             TUnk7F2101F0 *pEntry = m_pMenu148->Unk7F2101F0(i);
-            pEntry->Unk7F212F4C(TUnk80196100::ms_pSingleton->GetString(0x95));
+            pEntry->Unk7F212F4C(T2Locale::ms_pSingleton->GetString(0x95));
             m_pMenu148->Unk7F2101F0(i)->Unk7F212FF4(0);
         }
     }

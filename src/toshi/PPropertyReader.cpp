@@ -6,7 +6,7 @@
 #include "toshi/PPropertyReader.h"
 #include "toshi/TStringManager.h"
 
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 
 // ---------------------------------------------------------------------------
 // PPropertyReader

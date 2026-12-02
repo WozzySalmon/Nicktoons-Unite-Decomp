@@ -9,7 +9,7 @@
 #include "game/AGoddardSlotSelect.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk7F1C9FA4.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 
 // The save/load menu object the third step opens (0xB0 bytes, vtable
 // 0x80044700). Its code is inline: only its destructor and Unk17 are out
@@ -68,11 +68,11 @@ void TUnk7F00B874::Unk01()
 {
     ASoundManager::ms_pSingleton->Unk7F03DCB8(TFALSE);
 
-    m_pMenu->Unk7F20F5DC(TUnk80196100::ms_pSingleton->GetString(0x119), Unk7F00BC14, &m_pSelf, 0, -1.0f, -1.0f)
+    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x119), Unk7F00BC14, &m_pSelf, 0, -1.0f, -1.0f)
         ->SetEnabled(TTRUE);
-    m_pMenu->Unk7F20F5DC(TUnk80196100::ms_pSingleton->GetString(0xFA), Unk7F00BC24, &m_pSelf, 0, -1.0f, -1.0f);
-    m_pMenu->Unk7F20F5DC(TUnk80196100::ms_pSingleton->GetString(0x10F), Unk7F00BC34, &m_pSelf, 0, -1.0f, -1.0f);
-    m_pMenu->Unk7F2102EC(TUnk80196100::ms_pSingleton->GetString(0xF4));
+    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0xFA), Unk7F00BC24, &m_pSelf, 0, -1.0f, -1.0f);
+    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x10F), Unk7F00BC34, &m_pSelf, 0, -1.0f, -1.0f);
+    m_pMenu->Unk7F2102EC(T2Locale::ms_pSingleton->GetString(0xF4));
     m_pMenu->Unk7F20F970(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
     m_iUnk10 = 3;

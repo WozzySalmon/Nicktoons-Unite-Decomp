@@ -12,7 +12,7 @@
 #include "game/TUnk80195958.h"
 #include "game/TUnk80195C40.h"
 #include "game/TUnk80195D14.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnkGUIElement.h"
 #include "toshi/TMath.h"
 #include "toshi/TPString8.h"

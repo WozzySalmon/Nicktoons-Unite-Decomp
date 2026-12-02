@@ -160,7 +160,7 @@ void ALoadingScreenState::OnInsertion()
     m_pTextD0->m_iUnk3C = iColour;
 
     TFLOAT fScale = Unk7F2AD1B8(pFontCC);
-    void *pString = TUnk80196100::ms_pSingleton->GetString(0xF2);
+    void *pString = T2Locale::ms_pSingleton->GetString(0xF2);
     TUnk801956CC *pFontC0 = TUnk801956CC::ms_pSingleton;
     m_pTextD4 = new TUnk7F2AE940();
     Unk7F2AD250(pFontC0, pString, 1.0f);

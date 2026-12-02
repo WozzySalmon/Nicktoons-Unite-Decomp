@@ -6,7 +6,7 @@
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk80195958.h"
 #include "game/TUnk80195960.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TVector3.h"
 #include "toshi/TVector4.h"

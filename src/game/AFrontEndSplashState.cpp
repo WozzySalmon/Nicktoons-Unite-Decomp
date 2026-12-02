@@ -9,7 +9,7 @@
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
 #include "game/AFrontEndSplashState.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk801956C0.h"
 
 // The classes AFrontEndSplashState uses, named after their constructors or
@@ -132,7 +132,7 @@ void AFrontEndSplashState::OnInsertion()
     AFrontEndState::OnInsertion();
 
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
-    TUnk80196100::ms_pSingleton->GetString(m_wszText, 0x40, 0x40B);
+    T2Locale::ms_pSingleton->GetString(m_wszText, 0x40, 0x40B);
 
     m_pText = new TUnk7F214FF0();
     m_pText->SetText(pFont, m_wszText, pFont->GetWidth(m_wszText, 1.0f), 0.0f, 1.0f, 1.25f);

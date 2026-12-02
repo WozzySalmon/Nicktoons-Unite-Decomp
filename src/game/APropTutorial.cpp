@@ -17,7 +17,7 @@
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/TUnk80195F28.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk8019565C.h"
 #include "game/TUnk80195958.h"
 #include "game/TUnk7F069E78.h"
@@ -197,7 +197,7 @@ void APropTutorial::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 void APropTutorial::Unk7F13AD58()
 {
     TUnk80195958::ms_pSingleton->ShowMessage(
-        TUnk80196100::ms_pSingleton->GetString(m_iUnk174),
+        T2Locale::ms_pSingleton->GetString(m_iUnk174),
         TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk64, 0);
 
     TUnk80195730::ms_pSingleton->Unk7F03CBE8(5);

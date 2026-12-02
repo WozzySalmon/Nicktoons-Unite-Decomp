@@ -54,7 +54,7 @@ TUnk7F01CAE0::TUnk7F01CAE0(void *a_pUnk)
     oRecord.m_p14 = pUnk->m_pUnk10;
     oRecord.m_p18 = pUnk->m_pUnk14;
     oRecord.m_p08 = TUnk801956C4::ms_pValue;
-    oRecord.m_p00 = TUnk80196100::ms_pSingleton->GetString(0xEC);
+    oRecord.m_p00 = T2Locale::ms_pSingleton->GetString(0xEC);
     oRecord.m_p04 = "Plankton";
     m_p8C = pUnk->m_pUnk00;
     m_p90 = pUnk->m_pUnk04;
@@ -460,7 +460,7 @@ TUnk7F01D9B8::TUnk7F01D9B8(void *a_pUnk)
     oRecord.m_p14 = pUnk->m_pUnk10;
     oRecord.m_p18 = pUnk->m_pUnk14;
     oRecord.m_p08 = TUnk801956C4::ms_pValue;
-    oRecord.m_p00 = TUnk80196100::ms_pSingleton->GetString(0xE8);
+    oRecord.m_p00 = T2Locale::ms_pSingleton->GetString(0xE8);
     oRecord.m_p04 = "Sandy";
     Unk7F018998(oRecord);
     m_oUnkA8 = oRecord;
@@ -494,7 +494,7 @@ TUnk7F01F00C::TUnk7F01F00C(void *a_pUnk)
     oRecord.m_p14 = pUnk->m_pUnk10;
     oRecord.m_p18 = pUnk->m_pUnk14;
     oRecord.m_p08 = TUnk801956C4::ms_pValue;
-    oRecord.m_p00 = TUnk80196100::ms_pSingleton->GetString(0xEA);
+    oRecord.m_p00 = T2Locale::ms_pSingleton->GetString(0xEA);
     oRecord.m_p04 = "Vlad";
     m_p8C = pUnk->m_pUnk00;
     m_p90 = pUnk->m_pUnk04;
@@ -519,7 +519,7 @@ TUnk7F01F154::TUnk7F01F154(void *a_pUnk)
     oRecord.m_p14 = pUnk->m_pUnk10;
     oRecord.m_p18 = pUnk->m_pUnk14;
     oRecord.m_p08 = TUnk801956C4::ms_pValue;
-    oRecord.m_p00 = TUnk80196100::ms_pSingleton->GetString(0xE9);
+    oRecord.m_p00 = T2Locale::ms_pSingleton->GetString(0xE9);
     oRecord.m_p04 = "Walker";
     Unk7F018998(oRecord);
     m_oUnkA8 = oRecord;

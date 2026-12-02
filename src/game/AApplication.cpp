@@ -14,6 +14,7 @@
 #include "toshi/TStringManager.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TThread.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk80195C40.h"
 #include "game/AEntityHash.h"
 #include "game/TUnk80195DE0.h"
@@ -33,10 +34,8 @@ void fn_8003B4C8(TINT *, TINT);
 void fn_8003A67C(void);
 void fn_80041F0C(void);
 TINT fn_7F245788(void);
-void fn_7F2AF5D0(void *, TINT);
 void fn_7F006748(TINT);
 }
-extern void *lbl_80196100;
 extern TBOOL (*lbl_801960F0)(TUnk7F2458BC *);
 
 class TUnk80195678 {
@@ -816,7 +815,7 @@ TBOOL AApplication::CallbackAB4()
 TBOOL AApplication::CallbackABC()
 {
     if (fn_7F245788()) {
-        fn_7F2AF5D0(lbl_80196100, 0);
+        T2Locale::ms_pSingleton->SetLanguage(0);
         return TTRUE;
     }
     return TFALSE;

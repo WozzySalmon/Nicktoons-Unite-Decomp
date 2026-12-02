@@ -20,7 +20,7 @@
 #include "game/TUnk80195D40.h"
 #include "game/TUnk80195F00.h"
 #include "game/TUnk80195F28.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 #include "game/AApplication.h"
 
 // The two pooled animation names are this unit's own TPString8Statics at
@@ -267,7 +267,7 @@ void AActorTokenMiniGame::Unk7F1A2044(TINT a_iString, TINT a_iUnk)
     TUnk7F1C9FA4 *pState = new TUnk7F1C9FA4(8);
     TUnk7F0115C4::ms_pSingleton->Unk7F011918(pState);
     TUnk7F1CE928 *pUnk5C = pState->m_pUnk5C;
-    TWCHAR *pText = TUnk80196100::ms_pSingleton->GetString(a_iString);
+    TWCHAR *pText = T2Locale::ms_pSingleton->GetString(a_iString);
     TINT iUnk = a_iUnk == 1 ? Unk7F1A228C() : 0;
     new (pUnk5C) TUnk7F1CE928(pText, iUnk);
 }

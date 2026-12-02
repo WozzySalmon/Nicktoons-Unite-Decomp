@@ -6,7 +6,7 @@
 #include "game/TUnk7F01F154.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnkGUIElement.h"
 #include "game/TUnk8019599C.h"
 #include "toshi/TEvent.h"

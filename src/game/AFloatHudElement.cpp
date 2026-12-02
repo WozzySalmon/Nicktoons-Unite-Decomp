@@ -3,7 +3,7 @@
 #include <new>
 #include "game/AFloatHudElement.h"
 #include "game/ALoadingScreenState.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk7F015928.h"
 #include "game/TUnk80195958.h"
 #include "toshi/TMath.h"

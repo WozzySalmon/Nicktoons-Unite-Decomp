@@ -9,7 +9,7 @@
 #include "game/AApplication.h"
 #include "game/TUnk80195D0C.h"
 #include "game/TUnk80195D1C.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 
 TUnk7F00AFB8::TUnk7F00AFB8(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory)
     : TUnk7F00E674(a_pState, a_pMemory, TTRUE)
@@ -53,7 +53,7 @@ void TUnk7F00AFB8::Unk06(TFLOAT a_fDeltaTime)
 
 void TUnk7F00AFB8::Unk01()
 {
-    m_pMenu->Unk7F2102EC(TUnk80196100::ms_pSingleton->GetString(0x11C));
+    m_pMenu->Unk7F2102EC(T2Locale::ms_pSingleton->GetString(0x11C));
     TUnk7F00E674::Unk01();
 }
 

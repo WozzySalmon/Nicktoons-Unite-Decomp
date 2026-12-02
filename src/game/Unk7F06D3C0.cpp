@@ -5,7 +5,7 @@
 // empty name keep their labels.
 #include <new>
 #include "game/TLevelEntry.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 
 extern const TLevelEntry lbl_80051A48[];
 extern const TWCHAR lbl_8005089C[];
@@ -63,23 +63,23 @@ TINT Unk7F06D50C(TINT a_iCount)
 TWCHAR *Unk7F06D544(TINT a_iLevel)
 {
     switch (a_iLevel) {
-    case 0: return TUnk80196100::ms_pSingleton->GetString(0x9A);
-    case 1: return TUnk80196100::ms_pSingleton->GetString(0x9B);
-    case 2: return TUnk80196100::ms_pSingleton->GetString(0x9C);
-    case 3: return TUnk80196100::ms_pSingleton->GetString(0x9D);
-    case 4: return TUnk80196100::ms_pSingleton->GetString(0x99);
-    case 5: return TUnk80196100::ms_pSingleton->GetString(0xA2);
-    case 6: return TUnk80196100::ms_pSingleton->GetString(0xA3);
-    case 7: return TUnk80196100::ms_pSingleton->GetString(0xA4);
-    case 8: return TUnk80196100::ms_pSingleton->GetString(0x9E);
-    case 9: return TUnk80196100::ms_pSingleton->GetString(0x9F);
-    case 10: return TUnk80196100::ms_pSingleton->GetString(0xA1);
-    case 11: return TUnk80196100::ms_pSingleton->GetString(0xA5);
-    case 12: return TUnk80196100::ms_pSingleton->GetString(0xA8);
-    case 14: return TUnk80196100::ms_pSingleton->GetString(0x97);
-    case 15: return TUnk80196100::ms_pSingleton->GetString(0x97);
-    case 16: return TUnk80196100::ms_pSingleton->GetString(0x97);
-    case 17: return TUnk80196100::ms_pSingleton->GetString(0x97);
+    case 0: return T2Locale::ms_pSingleton->GetString(0x9A);
+    case 1: return T2Locale::ms_pSingleton->GetString(0x9B);
+    case 2: return T2Locale::ms_pSingleton->GetString(0x9C);
+    case 3: return T2Locale::ms_pSingleton->GetString(0x9D);
+    case 4: return T2Locale::ms_pSingleton->GetString(0x99);
+    case 5: return T2Locale::ms_pSingleton->GetString(0xA2);
+    case 6: return T2Locale::ms_pSingleton->GetString(0xA3);
+    case 7: return T2Locale::ms_pSingleton->GetString(0xA4);
+    case 8: return T2Locale::ms_pSingleton->GetString(0x9E);
+    case 9: return T2Locale::ms_pSingleton->GetString(0x9F);
+    case 10: return T2Locale::ms_pSingleton->GetString(0xA1);
+    case 11: return T2Locale::ms_pSingleton->GetString(0xA5);
+    case 12: return T2Locale::ms_pSingleton->GetString(0xA8);
+    case 14: return T2Locale::ms_pSingleton->GetString(0x97);
+    case 15: return T2Locale::ms_pSingleton->GetString(0x97);
+    case 16: return T2Locale::ms_pSingleton->GetString(0x97);
+    case 17: return T2Locale::ms_pSingleton->GetString(0x97);
     default: return (TWCHAR *)lbl_8005089C;
     }
 }

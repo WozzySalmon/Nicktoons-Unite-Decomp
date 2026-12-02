@@ -13,7 +13,7 @@
 #include "game/TUnk7F2AF1E8.h"
 #include "game/TUnk80195698.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 
 TUnk7F00C614::TUnk7F00C614(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMemory)
     : TUnk7F00B270(a_pState, 4)
@@ -142,7 +142,7 @@ void Unk7F00CCD4(void *a_pData);
 
 void TUnk7F00C614::Unk7F00CB30()
 {
-    m_pMenu->Unk7F2102EC(TUnk80196100::ms_pSingleton->GetString(0x11A));
+    m_pMenu->Unk7F2102EC(T2Locale::ms_pSingleton->GetString(0x11A));
 
     TUnk7F2402AC *pSave = g_oTheApp.m_pUnk6C;
     for (TINT i = 0; i <= 3; i++) {
@@ -155,7 +155,7 @@ void TUnk7F00C614::Unk7F00CB30()
 
         pEntry->m_iIndex = iLevel;
         pEntry->m_pScreen = this;
-        TUnk7F038B90 *pItem = m_pMenu->Unk7F20F5DC(TUnk80196100::ms_pSingleton->GetString(Unk7F00F0B8(iLevel)),
+        TUnk7F038B90 *pItem = m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(Unk7F00F0B8(iLevel)),
                                                    Unk7F00CCD4, pEntry, TUnk801956C0::ms_pUnk801956C4,
                                                    TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk68, -1.0f);
         if (pSave->GetLevel() >= pEntry->m_iIndex) {

@@ -11286,3 +11286,15 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     calls are member calls (this = weight * bone); TVertexFactoryResource's
     8-argument `fn_7F292C28` is Transpose into the viewport's projection
     matrix at 0x3D0 (now a TMatrix44).
+- `toshi/T2Locale.cpp` (0x7F2AF4A0-0x7F2AF70C, split off the old
+  `game/Unk7F2AF4A0.cpp`) is OpenToshi's T2Locale, linked. The rest of that
+  range is `game/Unk7F2AF70C.cpp` (the `TUnk80196104` singleton, no source
+  yet): its file has a `"bad_alloc"` of its own at 0x800B0BD0. Differences
+  from OpenToshi: the singleton pointer (`T2Locale::ms_pSingleton`,
+  lbl_80196100) is set in the constructor body and cleared in the
+  destructor body (not a TSingleton base: the vptr and TTRB member are set
+  up first); the constructor doesn't set the buffer position; GetString has
+  no game hooks; the TTRB is 0x1C0 bytes, so the vptr is at 0x1D4. The copy
+  GetString matched only with the found-string branch first
+  (`if (p != TNULL) { copy; return dst; }`). The placeholder
+  `TUnk80196100` was this class (its 41 users now use T2Locale).

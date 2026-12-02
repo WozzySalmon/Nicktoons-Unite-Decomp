@@ -4,7 +4,7 @@
 #include "game/AHudElement.h"
 #include "game/TUnkGUIElement.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 #include "toshi/TEvent.h"
 #include "toshi/TGUIDisplayContext.h"
 #include "toshi/TGUIColour.h"

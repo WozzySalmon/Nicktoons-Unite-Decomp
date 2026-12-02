@@ -10,7 +10,7 @@
 #include "game/AGoddardSlotSelect.h"
 #include "game/ALoadingScreenState.h"
 #include "game/TUnkGUIElement.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 #include "toshi/TTextureFactory.h"
 
 TUnk7F00BD3C::TUnk7F00BD3C(TINT a_iText, TINT *a_pAnswer, TINT a_iNumAnswers, TBOOL a_bNoFirst)
@@ -85,25 +85,25 @@ void TUnk7F00BD3C::OnInsertion()
 
     TFLOAT fMenuWidth, fMenuHeight;
     m_pMenu->m_pUnkC->GetDimensions(fMenuWidth, fMenuHeight);
-    m_strText.Copy(TUnk80196100::ms_pSingleton->GetString(m_iText));
+    m_strText.Copy(T2Locale::ms_pSingleton->GetString(m_iText));
     m_pMenu->Unk7F20F5DC(m_strText.GetString(), TNULL, &m_pSelf, TUnk801956C0::ms_pSingleton, -1.0f,
                          fMenuWidth * 0.6f);
     m_pMenu->Unk7F210164(0, -1, 1);
 
     if (m_iNumAnswers == 2) {
         if (m_bNoFirst) {
-            m_pMenu->Unk7F20F5DC(TUnk80196100::ms_pSingleton->GetString(0x157), Unk7F00C604, &m_pSelf, TNULL, -1.0f, -1.0f)
+            m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x157), Unk7F00C604, &m_pSelf, TNULL, -1.0f, -1.0f)
                 ->SetEnabled(TTRUE);
-            m_pMenu->Unk7F20F5DC(TUnk80196100::ms_pSingleton->GetString(0x156), Unk7F00C5F4, &m_pSelf, TNULL, -1.0f, -1.0f)
+            m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x156), Unk7F00C5F4, &m_pSelf, TNULL, -1.0f, -1.0f)
                 ->SetEnabled(TTRUE);
         } else {
-            m_pMenu->Unk7F20F5DC(TUnk80196100::ms_pSingleton->GetString(0x156), Unk7F00C5F4, &m_pSelf, TNULL, -1.0f, -1.0f)
+            m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x156), Unk7F00C5F4, &m_pSelf, TNULL, -1.0f, -1.0f)
                 ->SetEnabled(TTRUE);
-            m_pMenu->Unk7F20F5DC(TUnk80196100::ms_pSingleton->GetString(0x157), Unk7F00C604, &m_pSelf, TNULL, -1.0f, -1.0f)
+            m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x157), Unk7F00C604, &m_pSelf, TNULL, -1.0f, -1.0f)
                 ->SetEnabled(TTRUE);
         }
     } else {
-        m_pMenu->Unk7F20F5DC(TUnk80196100::ms_pSingleton->GetString(0), Unk7F00C5F4, &m_pSelf, TNULL, -1.0f, -1.0f)
+        m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0), Unk7F00C5F4, &m_pSelf, TNULL, -1.0f, -1.0f)
             ->SetEnabled(TTRUE);
     }
 

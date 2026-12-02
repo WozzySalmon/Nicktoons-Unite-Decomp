@@ -7,7 +7,7 @@
 #include "game/AGoddardSlotSelect.h"
 #include "game/TUnk801956C0.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 
 // The option's value: TTRUE when the toggle shows 0.
 extern TINT lbl_80195920 __asm__("lbl_80195920");
@@ -35,9 +35,9 @@ void TUnk7F00DD40::Unk01()
     oEntry.m_uiColour = (TINT)(pLook->m_afColour[0] * 255.0f) << 24 |
                         (TINT)(pLook->m_afColour[1] * 255.0f) << 16 |
                         (TINT)(pLook->m_afColour[2] * 255.0f) << 8 | 0xFF;
-    oEntry.m_wszTitle = TUnk80196100::ms_pSingleton->GetString(0x104);
-    oEntry.m_wszOn = TUnk80196100::ms_pSingleton->GetString(0x106);
-    oEntry.m_wszOff = TUnk80196100::ms_pSingleton->GetString(0x105);
+    oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(0x104);
+    oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(0x106);
+    oEntry.m_wszOff = T2Locale::ms_pSingleton->GetString(0x105);
     oEntry.m_fUnk20 = 450.0f;
     oEntry.m_fUnk24 = pLook->m_fUnk40;
     oEntry.m_fUnk28 = pLook->m_fUnk4C;
@@ -47,7 +47,7 @@ void TUnk7F00DD40::Unk01()
     Unk7F00DFCC();
 
     m_pSelf = this;
-    m_pMenu->Unk7F20F5DC(TUnk80196100::ms_pSingleton->GetString(0x167), Unk7F00E164, &m_pSelf, 0, -1.0f, -1.0f);
+    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x167), Unk7F00E164, &m_pSelf, 0, -1.0f, -1.0f);
     m_pMenu->Unk7F20F970(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
     TUnk7F00B270::Unk01();

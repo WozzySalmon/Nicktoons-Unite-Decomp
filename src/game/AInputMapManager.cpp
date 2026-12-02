@@ -5,7 +5,7 @@
 // the input-map vector's members, each map's Begin/End/DeleteNodes/Clear,
 // the inserts, the command array and the pushed-map stack.
 #include "game/AInputMapManager.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 #include "toshi/PPropertyReader.h"
 #include "toshi/TStringManager.h"
 
@@ -140,7 +140,7 @@ TBOOL AInputMapManager::ReadControlsData()
 void AInputMapManager::InitGamepadDoodads()
 {
     TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
-    TUnk80196100 *pStrings = TUnk80196100::ms_pSingleton;
+    T2Locale *pStrings = T2Locale::ms_pSingleton;
     BindDoodad(0x10001, TPString8::Create(pPool, "DPadUp"), (TINT)pStrings->GetString(0x39D));
     BindDoodad(0x10002, TPString8::Create(pPool, "DPadRight"), (TINT)pStrings->GetString(0x39E));
     BindDoodad(0x10003, TPString8::Create(pPool, "DPadDown"), (TINT)pStrings->GetString(0x39F));
@@ -173,7 +173,7 @@ void AInputMapManager::InitGamepadDoodads()
 void AInputMapManager::InitCommandMap()
 {
     TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
-    TUnk80196100 *pStrings = TUnk80196100::ms_pSingleton;
+    T2Locale *pStrings = T2Locale::ms_pSingleton;
     m_oCommandMap.Insert(-1, Command(TPString8::Create(pPool, "Unknown"), 0, 0x0));
     m_oCommandMap.Insert(0, Command(TPString8(TNULL), 0, 0x0));
     m_oCommandMap.Insert(1, Command(TPString8::Create(pPool, "OK"), (TINT)pStrings->GetString(0x0), 0x1D));

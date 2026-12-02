@@ -7,7 +7,7 @@
 #include "game/TUnk801956C0.h"
 #include "game/TUnk801956D8.h"
 #include "game/TUnk80195710.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnkGUIElement.h"
 #include "toshi/TRenderName.h"
 
@@ -79,7 +79,7 @@ void TUnk7F00A524::Unk01()
     }
 
     TINT iStyle = *m_oStyles.Next();
-    m_apLines[m_iLine]->SetText(TUnk80196100::ms_pSingleton->GetString(m_iText), m_aStyles[iStyle].m_pFont, m_aStyles[iStyle].m_fSpacing);
+    m_apLines[m_iLine]->SetText(T2Locale::ms_pSingleton->GetString(m_iText), m_aStyles[iStyle].m_pFont, m_aStyles[iStyle].m_fSpacing);
 
     TUnk80195710::ms_pSingleton->Unk7F03A780();
     TUnk80195710::ms_pSingleton->Unk7F03A21C(0x28, 1.0f, 1.0f);
@@ -138,6 +138,6 @@ void TUnk7F00A524::Unk06(TFLOAT a_fDeltaTime)
     } else if (m_apLines[m_iLine]->Unk7F2029B8()) {
         m_iLine = (m_iLine + 1) % 20;
         TINT iStyle = *m_oStyles.Next();
-        m_apLines[m_iLine]->SetText(TUnk80196100::ms_pSingleton->GetString(++m_iText), m_aStyles[iStyle].m_pFont, m_aStyles[iStyle].m_fSpacing);
+        m_apLines[m_iLine]->SetText(T2Locale::ms_pSingleton->GetString(++m_iText), m_aStyles[iStyle].m_pFont, m_aStyles[iStyle].m_fSpacing);
     }
 }

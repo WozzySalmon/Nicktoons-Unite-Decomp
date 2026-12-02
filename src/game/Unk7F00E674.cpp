@@ -10,7 +10,7 @@
 #include "game/AApplication.h"
 #include "game/TUnk801956C0.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 
 // A level: its name text, its number in the save data (-1: none) and its
 // icon material.
@@ -109,7 +109,7 @@ void TUnk7F00E674::Unk01()
             iPercent = 100;
         Unk7F0124B0(m_aTexts[3].m_wszText, 0x40, 0x117, PPropertyValue(iPercent));
         oRecord.m_wsz40 = m_aTexts[3].m_wszText;
-        oRecord.m_wsz44 = TUnk80196100::ms_pSingleton->GetString(0x11B);
+        oRecord.m_wsz44 = T2Locale::ms_pSingleton->GetString(0x11B);
 
         oRecord.m_f48 = pColours->m_fUnk40;
         oRecord.m_f4C = pColours->m_fUnk4C;
@@ -127,7 +127,7 @@ void TUnk7F00E674::Unk01()
     m_pMenu->m_pUnkC->Unk7F21A84C(0);
 
     TUnk8019565C2C *pTitle = TUnk8019565C::ms_pSingleton->m_pUnk2C;
-    m_pMenu->Unk7F2104F4(TUnk80196100::ms_pSingleton->GetString(0x118),
+    m_pMenu->Unk7F2104F4(T2Locale::ms_pSingleton->GetString(0x118),
                          (TINT)(pTitle->m_afUnk20[0] * 255.0f) << 24 |
                          (TINT)(pTitle->m_afUnk20[1] * 255.0f) << 16 |
                          (TINT)(pTitle->m_afUnk20[2] * 255.0f) << 8 | 0xFF);
@@ -175,7 +175,7 @@ void TUnk7F00E674::Unk7F00EF78()
 {
     for (TINT i = 0; i <= 2; i++) {
         if (m_pMemory->m_pUnkC->GetSlot(i)->m_iState == 0) {
-            m_pMenu->Unk7F2101F0(i)->Unk7F212F4C(TUnk80196100::ms_pSingleton->GetString(0x95));
+            m_pMenu->Unk7F2101F0(i)->Unk7F212F4C(T2Locale::ms_pSingleton->GetString(0x95));
             m_pMenu->Unk7F2101F0(i)->Unk7F212FF4(0);
             if (m_bDisableEmpty)
                 m_pMenu->Unk7F2101F0(i)->SetEnabled(TFALSE);

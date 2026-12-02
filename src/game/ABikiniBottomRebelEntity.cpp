@@ -13,7 +13,7 @@
 #include "game/TUnk7F074AB4.h"
 #include "game/APlayerBehaviour.h"
 #include "game/AAINavigator.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnk80195D40.h"
 #include "game/TUnk80195F28.h"
 #include "game/ANTEntityManager.h"
@@ -274,7 +274,7 @@ void ABikiniBottomRebelEntity::Unk7F1222C8()
     TUnk80195958 *pHolder = TUnk80195958::ms_pSingleton;
     TUnk80195958Inner *pInner = pHolder->m_pUnk58;
     TUnk80195958 *pTarget = pInner->m_pUnk60;
-    TWCHAR *pString = TUnk80196100::ms_pSingleton->GetString(iUnk);
+    TWCHAR *pString = T2Locale::ms_pSingleton->GetString(iUnk);
     pInner->m_pfUnk64(pTarget, pString, 0x190,
                      TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk58);
 }

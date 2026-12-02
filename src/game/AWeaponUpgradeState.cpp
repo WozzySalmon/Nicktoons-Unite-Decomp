@@ -206,7 +206,7 @@ void AWeaponUpgradeState::Unk7F1D66C0()
         delete m_pUnk60;
     }
 
-    TWCHAR *pString = TUnk80196100::ms_pSingleton->GetString(0x152);
+    TWCHAR *pString = T2Locale::ms_pSingleton->GetString(0x152);
     m_pUnk60 = new TUnk7F1D517C(this, pString, 2, 0xA);
 
     TFLOAT fWidth, fHeight;
@@ -225,7 +225,7 @@ void AWeaponUpgradeState::Unk7F1D67F8()
         delete m_pUnk60;
     }
 
-    TWCHAR *pString = TUnk80196100::ms_pSingleton->GetString(0x153);
+    TWCHAR *pString = T2Locale::ms_pSingleton->GetString(0x153);
     m_pUnk60 = new TUnk7F1D517C(this, pString, 2, 0xA);
 
     TFLOAT fWidth, fHeight;

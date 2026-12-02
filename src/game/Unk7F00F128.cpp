@@ -14,7 +14,7 @@
 #include "game/AMoviePlayer.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk7F2AF1E8.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 
 // The movies, by entry number (entry 0, "xsave", isn't on this screen).
 static const TCHAR *s_apszMovies[5] = { "xsave", "tak", "byard", "sb_lcp", "nickp1" };
@@ -39,7 +39,7 @@ void TUnk7F00F128::Unk01()
     for (TINT i = 1; i <= 4; i++) {
         m_aEntries[i].m_pScreen = this;
         m_aEntries[i].m_iIndex = i;
-        m_pMenu->Unk7F20F5DC(TUnk80196100::ms_pSingleton->GetString(0x110 + i), Unk7F00F57C, &m_aEntries[i], 0, -1.0f, -1.0f)
+        m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x110 + i), Unk7F00F57C, &m_aEntries[i], 0, -1.0f, -1.0f)
             ->SetEnabled(TTRUE);
     }
 

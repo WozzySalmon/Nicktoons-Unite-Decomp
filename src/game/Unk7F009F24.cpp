@@ -9,7 +9,7 @@
 #include "game/TUnk8019565C.h"
 #include "game/TUnk80195C40.h"
 #include "game/TUnk80195D0C.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 
 // The fourth option.
 extern TINT lbl_80195A14 __asm__("lbl_80195A14");
@@ -31,8 +31,8 @@ void TUnk7F009F24::Unk01()
     oEntry.m_uiColour = (TINT)(pLook->m_afColour[0] * 255.0f) << 24 |
                         (TINT)(pLook->m_afColour[1] * 255.0f) << 16 |
                         (TINT)(pLook->m_afColour[2] * 255.0f) << 8 | 0xFF;
-    oEntry.m_wszOn = TUnk80196100::ms_pSingleton->GetString(0x156);
-    oEntry.m_wszOff = TUnk80196100::ms_pSingleton->GetString(0x157);
+    oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(0x156);
+    oEntry.m_wszOff = T2Locale::ms_pSingleton->GetString(0x157);
     oEntry.m_fUnk20 = 450.0f;
     oEntry.m_fUnk24 = pLook->m_fUnk40;
     oEntry.m_fUnk28 = pLook->m_fUnk4C;
@@ -43,13 +43,13 @@ void TUnk7F009F24::Unk01()
     for (TINT i = 0; i <= 3; i++) {
         m_aEntries[i].m_pScreen = this;
         m_aEntries[i].m_iIndex = i;
-        oEntry.m_wszTitle = TUnk80196100::ms_pSingleton->GetString(aiTexts[i]);
+        oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(aiTexts[i]);
         m_apToggles[i] = m_pMenu->Unk7F20F818(oEntry, TNULL, &m_aEntries[i]);
     }
     Unk7F00A1EC();
 
     m_pSelf = this;
-    m_pMenu->Unk7F20F5DC(TUnk80196100::ms_pSingleton->GetString(0x167), Unk7F00A4D0, &m_pSelf, 0, -1.0f, -1.0f);
+    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x167), Unk7F00A4D0, &m_pSelf, 0, -1.0f, -1.0f);
     m_pMenu->Unk7F20F970(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
     TUnk7F00B270::Unk01();

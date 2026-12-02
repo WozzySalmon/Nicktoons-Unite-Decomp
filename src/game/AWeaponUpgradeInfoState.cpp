@@ -61,13 +61,13 @@ void TUnk7F1D517C::Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_iUnk1, TI
     TUnk801956AC::ms_pSingleton->Unk7F02D464(m_pUnk4C);
 
     if (m_iUnk50 == 1) {
-        const TWCHAR *pName = TUnk80196100::ms_pSingleton->GetString(0x156);
+        const TWCHAR *pName = T2Locale::ms_pSingleton->GetString(0x156);
         m_pUnk60 = (TUnk7F203B2C *)TMalloc(sizeof(TUnk7F203B2C));
         m_pUnk60->Create(iSecond, pName, 1.0f);
         m_pUnk60->Unk7F203D2C();
         m_pUnk58->m_pUnk9C->AddChildTail(m_pUnk60);
 
-        pName = TUnk80196100::ms_pSingleton->GetString(0x157);
+        pName = T2Locale::ms_pSingleton->GetString(0x157);
         m_pUnk64 = (TUnk7F203B2C *)TMalloc(sizeof(TUnk7F203B2C));
         m_pUnk64->Create(iFirst, pName, 1.0f);
         m_pUnk64->Unk7F203D2C();
@@ -200,8 +200,8 @@ void AWeaponUpgradeInfoState::OnInsertion()
         iId = ms_aUpgradeText[iIndex].m_iId1;
         iName = ms_aUpgradeText[iIndex].m_iName1;
     }
-    const TWCHAR *pText1 = TUnk80196100::ms_pSingleton->GetString(iId);
-    const TWCHAR *pText2 = TUnk80196100::ms_pSingleton->GetString(iName);
+    const TWCHAR *pText1 = T2Locale::ms_pSingleton->GetString(iId);
+    const TWCHAR *pText2 = T2Locale::ms_pSingleton->GetString(iName);
     TStringManager::String16Format(m_wszText, 0x12C, ms_wszFormat, pText1, pText2);
 
     Unk7F2AE9D0(m_pUnk5C, TUnk801956C0::ms_pSingleton, fWidth * 0.7f);

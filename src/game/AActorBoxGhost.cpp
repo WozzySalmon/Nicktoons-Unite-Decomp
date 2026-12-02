@@ -10,7 +10,7 @@
 #include "game/TUnk80195D40.h"
 #include "game/TUnk80195958.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TRef.h"
@@ -62,13 +62,13 @@ void AActorBoxGhost::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             m_iUnk174 = 1;
         } else {
             TUnk80195958::ms_pSingleton->ShowMessage(
-                TUnk80196100::ms_pSingleton->GetString(0xAE),
+                T2Locale::ms_pSingleton->GetString(0xAE),
                 TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk58, 0x190);
         }
     } else {
         m_pAnimD0->PlayAnimation(s_strTalkBL6BoxGhost.m_oString);
         TUnk80195958::ms_pSingleton->ShowMessage(
-            TUnk80196100::ms_pSingleton->GetString(0xB0),
+            T2Locale::ms_pSingleton->GetString(0xB0),
             TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk58, 0x190);
     }
 }

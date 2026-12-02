@@ -23,7 +23,7 @@
 #include "game/TUnk80195C40.h"
 #include "game/TUnk80195D14.h"
 #include "game/TUnk80195F28.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TPString8Static.h"
@@ -360,7 +360,7 @@ void AAbilityPod::Unk7F11FFF4()
     TUnk7F0115C4::ms_pSingleton->Unk7F011918(pState);
 
     TUnk7F1CE928 *pUnk5C = pState->m_pUnk5C;
-    const TWCHAR *pText = TUnk80196100::ms_pSingleton->GetString(m_iUnk1B8);
+    const TWCHAR *pText = T2Locale::ms_pSingleton->GetString(m_iUnk1B8);
 
     TINT iKey = m_iUnk174;
     TINT iFirst = 0;

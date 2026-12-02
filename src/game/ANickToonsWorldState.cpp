@@ -39,7 +39,7 @@
 #include "game/TUnk80195F00.h"
 #include "game/TUnk7F1C9FA4.h"
 #include "game/TUnk80195918.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 #include "game/TLevelEntry.h"
 
 

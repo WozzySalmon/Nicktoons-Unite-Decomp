@@ -6,7 +6,7 @@
 #include "game/AApplication.h"
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSlotSelect.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 
 TUnk7F00A9AC::TUnk7F00A9AC(AFrontEndMainMenuState *a_pState)
     : TUnk7F00B270(a_pState, 3)
@@ -32,7 +32,7 @@ void TUnk7F00A9AC::Unk01()
         m_aEntries[i].m_pScreen = this;
         m_aEntries[i].m_iIndex = i;
 
-        TUnk7F038B90 *pEntry = m_pMenu->Unk7F20F5DC(TUnk80196100::ms_pSingleton->GetString(aiTexts[i]), Unk7F00ACD4, &m_aEntries[i], 0, -1.0f, -1.0f);
+        TUnk7F038B90 *pEntry = m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(aiTexts[i]), Unk7F00ACD4, &m_aEntries[i], 0, -1.0f, -1.0f);
 
         if (i + 1 <= iNumEnabled)
             pEntry->SetEnabled(TTRUE);

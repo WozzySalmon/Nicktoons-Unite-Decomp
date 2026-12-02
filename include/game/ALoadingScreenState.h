@@ -4,7 +4,7 @@
 #include "game/ANTGameState.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/TUnk801956B4.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 #include "game/TUnkGUIElement.h"
 #include "toshi/TString8.h"
 #include "toshi/TVector2.h"
@@ -58,7 +58,7 @@ public:
     static TUnk801956CC *ms_pSingleton __asm__("lbl_801956CC");
 };
 
-// The text table is TUnk80196100.h's TUnk80196100.
+// The text table is T2Locale.h's T2Locale.
 
 class AMainThreadJob;
 

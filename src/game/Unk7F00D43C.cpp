@@ -12,7 +12,7 @@
 #include "game/ASoundManager.h"
 #include "game/TUnk80195D0C.h"
 #include "game/TUnk80195D1C.h"
-#include "game/TUnk80196100.h"
+#include "toshi/T2Locale.h"
 
 // The object the load entry opens (0xB4 bytes). When the base is done:
 // with result 1, the load screen if a slot holds a game (else the screen
@@ -77,10 +77,10 @@ void TUnk7F00D59C::Unk01()
 {
     ASoundManager::ms_pSingleton->Unk7F03DCB8(TFALSE);
 
-    m_pMenu->Unk7F20F5DC(TUnk80196100::ms_pSingleton->GetString(0xF6), Unk7F00DCF0, &m_pSelf, 0, -1.0f, -1.0f)
+    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0xF6), Unk7F00DCF0, &m_pSelf, 0, -1.0f, -1.0f)
         ->SetEnabled(TTRUE);
-    m_pMenu->Unk7F20F5DC(TUnk80196100::ms_pSingleton->GetString(0x11C), Unk7F00DD00, &m_pSelf, 0, -1.0f, -1.0f);
-    m_pMenu->Unk7F2102EC(TUnk80196100::ms_pSingleton->GetString(0xF5));
+    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x11C), Unk7F00DD00, &m_pSelf, 0, -1.0f, -1.0f);
+    m_pMenu->Unk7F2102EC(T2Locale::ms_pSingleton->GetString(0xF5));
     m_pMenu->Unk7F20F970(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
     m_iUnk10 = 3;
