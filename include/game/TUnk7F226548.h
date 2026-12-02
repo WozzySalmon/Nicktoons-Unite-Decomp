@@ -330,6 +330,7 @@ public:
     virtual void SetUnkC0(TFLOAT a_fUnk);                 // slot 27
 
     void Spawn(TUINT a_uiFrom, TUINT a_uiTo) __asm__("fn_7F226A8C");
+    TBOOL IsFlagSet(TUINT16 a_usFlag) { return (m_usFlags & a_usFlag) != 0; }
 
     TUnkVec4Pages m_oVelocities;  // 0x70
     TVector4 m_vDirection;        // 0x80
