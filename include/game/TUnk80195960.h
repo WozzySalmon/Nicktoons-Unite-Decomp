@@ -50,6 +50,36 @@ public:
 // is in game/Unk7F06FAC0.cpp. It follows the players with the game camera
 // (m_pUnk164) in one of five modes (m_iUnk160). Functions keep their
 // addresses' names.
+// The camera world (the constructor's argument, kept at 0x168): the scripted
+// camera nodes and the areas that choose between them.
+class TUnk7F06BDA4Node {
+public:
+    TVector4 m_vPosition; // 0x00
+    TVector4 m_vLookAt;   // 0x10
+    TFLOAT m_fFOV;        // 0x20
+    TINT m_iUnk24;        // 0x24
+    TINT m_iUnk28;        // 0x28
+    TUINT8 m_aUnk2C[0x4];
+};
+
+class TUnk7F06BDA4Area {
+public:
+    TINT m_iUnk00;
+    TINT m_iId; // 0x04
+    TUINT8 m_aUnk08[0x160 - 0x08];
+};
+
+class TUnk7F06BDA4World {
+public:
+    TUnk7F06BDA4Node *Unk7F06CDB0(TINT a_iIndex, TINT a_iUnk) __asm__("fn_7F06CDB0");
+
+    TUINT8 m_aUnk00[0x60];
+    TINT m_iNodeCount; // 0x60
+    TUINT8 m_aUnk64[0x4];
+    TUINT m_uiAreaCount; // 0x68
+    TUnk7F06BDA4Area *m_pAreas; // 0x6C
+};
+
 class TUnk80195960;
 
 // The empty second base of TUnk80195960, which stores the object in
@@ -92,15 +122,24 @@ public:
     TBOOL Unk7F0729AC(TINT a_iType, TUnk7F0729ACCommand *a_pCommand) __asm__("fn_7F0729AC");
 
     // Not called outside the unit.
-    TUnk80195960(void *a_pWorld) __asm__("fn_7F06FB78");
+    TUnk80195960(TUnk7F06BDA4World *a_pWorld) __asm__("fn_7F06FB78");
     virtual ~TUnk80195960(); // slot 1: fn_7F070468
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F0705A8"); // slot 11: the per-frame update
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) __asm__("fn_7F07169C"); // slot 6: starts and ends the fly-through mode
     void Unk7F073538(TFLOAT a_fDeltaTime) __asm__("fn_7F073538");
     void Unk7F070DB4(TFLOAT a_fDeltaTime) __asm__("fn_7F070DB4");
+    // Eases a_pPosition towards a_pTarget with a_pVelocity (a damped spring).
+    void Unk7F073730(TVector4 *a_pPosition, const TVector4 *a_pTarget, TVector4 *a_pVelocity, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F073730");
     void Unk7F070878(TFLOAT a_fDeltaTime) __asm__("fn_7F070878");
     void Unk7F070A08(TFLOAT a_fDeltaTime) __asm__("fn_7F070A08");
     void Unk7F070BCC(TFLOAT a_fDeltaTime) __asm__("fn_7F070BCC");
+    // The camera-follow helpers of Unk7F070BCC (names of their results are guesses).
+    TINT Unk7F073A44(TFLOAT a_fDeltaTime, TVector4 *a_pOut, TFLOAT *a_pfOut) __asm__("fn_7F073A44");
+    void Unk7F073F6C(TFLOAT a_fDeltaTime, TINT a_iIndex, TFLOAT *a_pfOut) __asm__("fn_7F073F6C");
+    TINT Unk7F071978(const TVector4 *a_pPosition, TINT *a_piOut, TFLOAT *a_pfOut) __asm__("fn_7F071978");
+    void Unk7F074348(TFLOAT a_fDeltaTime, TFLOAT a_f2, TFLOAT a_f3, TINT a_iA, TINT a_iB, TINT a_iC, TFLOAT *a_pfOut) __asm__("fn_7F074348");
+    void Unk7F0740C4(TFLOAT a_fDeltaTime, TFLOAT a_f2, TINT a_iA, TINT a_iB, TFLOAT *a_pfOut) __asm__("fn_7F0740C4");
+    void Unk7F073CFC(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TFLOAT *a_pfOut) __asm__("fn_7F073CFC");
     void Unk7F071FC8() __asm__("fn_7F071FC8");
     void Unk7F072400(TFLOAT a_fDeltaTime) __asm__("fn_7F072400");
     void Unk7F070F60(ACamera *a_pCamera) __asm__("fn_7F070F60");
@@ -120,7 +159,7 @@ public:
     TUINT8 m_aUnk154[0x160 - 0x154];
     TINT m_iUnk160; // 0x160: the mode (0 to 4)
     TUnk7F01F518 *m_pUnk164; // 0x164: the camera (ACamera)
-    void *m_pUnk168; // 0x168: the constructor's argument
+    TUnk7F06BDA4World *m_pUnk168; // 0x168: the constructor's argument
     TINT m_iUnk16C; // 0x16C
     TINT m_iUnk170; // 0x170
     TINT m_iUnk174; // 0x174: the bone "ss_cam" of the model at 0xD0
@@ -151,7 +190,12 @@ public:
     TINT m_iUnk4B0; // 0x4B0
     TUINT8 m_aUnk4B4[0x4E0 - 0x4B4];
     TFLOAT m_fUnk4E0; // 0x4E0
-    TUINT8 m_aUnk4E4[0x514 - 0x4E4];
+    TUINT8 m_aUnk4E4[0x4E8 - 0x4E4];
+    TFLOAT m_fUnk4E8; // 0x4E8
+    TUINT8 m_aUnk4EC[0x4F0 - 0x4EC];
+    TVector4 m_vUnk4F0; // 0x4F0
+    TVector4 m_vUnk500; // 0x500
+    TFLOAT m_fUnk510; // 0x510
     TINT m_iUnk514; // 0x514
     TINT m_iUnk518; // 0x518
     AAnimatableObject *m_pUnk51C; // 0x51C
