@@ -5,14 +5,18 @@
 #include "game/ANTEntityManager.h"
 #include "game/TUnk7F057970.h"
 #include "game/TUnk80195870.h"
+#include "game/ACamera.h"
+#include "toshi/TCameraObject.h"
 #include "toshi/TPlane.h"
+#include "toshi/TQuaternion.h"
+#include "toshi/TViewport.h"
 #include "toshi/TRenderContext.h"
 #include "toshi/TOrderTable.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TVector4.h"
 
 TUnk7F055728::TUnk7F055728()
-    : m_iUnk04(0), m_iUnk08(0), m_iUnk0C(0), m_iUnk10(0), m_fUnk14(1.0f), m_iUnk18(0), m_iUnk1C(0), m_iUnk20(0),
+    : m_iUnk04(0), m_pUnk8(TNULL), m_pUnkC(TNULL), m_iUnk10(0), m_fUnk14(1.0f), m_iUnk18(0), m_iUnk1C(0), m_iUnk20(0),
       m_iUnk24(0), m_iUnk30(0), m_oEmitter(this)
 {
     m_bUnk50 = TTRUE;
@@ -86,4 +90,131 @@ void TUnk7F055728::Unk7F055888()
         bModels = TFALSE;
     if (bModels)
         TUnk80195870::ms_pSingleton->Unk7F05A320(aPlanes, 6);
+}
+
+// The movie player's slots up to the one this unit calls.
+class AMoviePlayerSlots {
+public:
+    TUINT8 m_aUnk00[0x20];
+    virtual ~AMoviePlayerSlots();
+    virtual void Unk01() = 0;
+    virtual void Unk02() = 0;
+    virtual void Unk03() = 0;
+    virtual void Unk04() = 0;
+    virtual TBOOL Unk05() = 0;
+    virtual void Unk06() = 0;
+    virtual void Unk07() = 0;
+    virtual void Unk08() = 0;
+    virtual void Unk09() = 0;
+    virtual void Unk10() = 0;
+    static AMoviePlayerSlots *ms_pSingleton __asm__("lbl_80195830");
+};
+
+void TUnk7F055728::Unk7F0567A8(TFLOAT)
+{
+    AMoviePlayerSlots *pSingleton = AMoviePlayerSlots::ms_pSingleton;
+    TBOOL bPlayer = TTRUE;
+    if (pSingleton == TNULL)
+        bPlayer = TFALSE;
+    AMoviePlayerSlots *pPlayer = TNULL;
+    if (bPlayer)
+        pPlayer = pSingleton;
+    if (pPlayer != TNULL)
+        pPlayer->Unk10();
+}
+
+// Sets the camera object up from a camera's matrix and projection settings.
+void TUnk7F055728::Unk7F05680C(const TMatrix44 *a_pMatrix, ACamera *a_pCamera)
+{
+    m_pUnkC->SetProjectionCentreX(a_pCamera->m_f9C);
+    m_pUnkC->SetProjectionCentreY(a_pCamera->m_fA0);
+    m_pUnkC->SetFOV(a_pCamera->m_f98);
+    m_pUnkC->GetTransformObject().SetMatrix(*a_pMatrix);
+    m_pUnkC->SetFar(m_fUnk14);
+    m_pUnkC->SetNear(a_pCamera->m_f90);
+}
+
+// Projects a view-space point to the screen (x and y of the point are
+// replaced; both are 0 if it is in front of the near plane).
+void TUnk7F055728::Unk7F0568A8(TVector3 *a_pPoint)
+{
+    TRenderContext *pOld = TRenderInterface::ms_pSingleton->GetCurrentContext();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(m_pUnk8->m_pRenderCtx);
+    m_pUnkC->Render();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(pOld);
+    TRenderContext *pContext = m_pUnk8->m_pRenderCtx;
+    TVector3 vView;
+    const TRenderContext::PROJECTIONPARAMS &rProj = pContext->m_ProjParams;
+    TMatrix44::TransformVector(vView, pContext->m_oWorldViewMatrix, *a_pPoint);
+    if (!(vView.z >= rProj.m_fNearClip)) {
+        a_pPoint->y = 0.0f;
+        a_pPoint->x = 0.0f;
+    } else {
+        TFLOAT fInv = 1.0f / vView.z;
+        TFLOAT fY = vView.y * fInv;
+        TFLOAT fX = vView.x * fInv;
+        a_pPoint->x = rProj.m_Proj.x * fX + pContext->m_ProjParams.m_Centre.x;
+        a_pPoint->y = rProj.m_Proj.y * fY + rProj.m_Centre.y;
+    }
+}
+
+// The screen position of a world point, as seen from a camera; TFALSE if it
+// is behind the near plane.
+TBOOL TUnk7F055728::Unk7F056984(void *a_pCamera, TVector4 *a_pPoint, TVector4 *a_pOut)
+{
+    TRenderContext *pOld = TRenderInterface::ms_pSingleton->GetCurrentContext();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(m_pUnk8->m_pRenderCtx);
+    m_pUnkC->Render();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(pOld);
+    TRenderContext::PROJECTIONPARAMS *pProj = &m_pUnk8->m_pRenderCtx->m_ProjParams;
+    TMatrix44 mView = ((ACamera *)a_pCamera)->GetMatrix();
+    mView.InvertOrthogonal();
+    TVector3 vView;
+    TMatrix44::TransformVector(vView, mView, *(TVector3 *)a_pPoint);
+    TFLOAT fInv = 1.0f / vView.z;
+    a_pOut->x = pProj->m_Proj.x * (vView.x * fInv) + pProj->m_Centre.x;
+    a_pOut->y = pProj->m_Proj.y * (vView.y * fInv) + pProj->m_Centre.y;
+    if (vView.z >= pProj->m_fNearClip) {
+        if (vView.z <= pProj->m_fFarClip)
+            return TTRUE;
+    }
+    return TFALSE;
+}
+
+void TUnk7F055728::Unk7F056888(TFLOAT *a_pOut)
+{
+    TFLOAT *pParams = (TFLOAT *)&m_pUnk8->m_pRenderCtx->m_oParams;
+    a_pOut[0] = pParams[2];
+    a_pOut[1] = pParams[3];
+}
+
+// A ray from a camera through a screen position: the origin and the
+// direction in world space.
+void TUnk7F055728::Unk7F05708C(ACamera *a_pCamera, const TVector2 *a_pScreen, TVector3 *a_pOrigin, TVector3 *a_pDir)
+{
+    TQuaternion oRot;
+    TMatrix44::Unk7F293890(oRot, a_pCamera->GetMatrix());
+    Unk7F0570F4((const TVector3 *)&a_pCamera->m_vUnk40, &oRot, a_pScreen, a_pOrigin, a_pDir);
+}
+
+void TUnk7F055728::Unk7F0570F4(const TVector3 *a_pPos, const TQuaternion *a_pRot, const TVector2 *a_pScreen,
+                               TVector3 *a_pOrigin, TVector3 *a_pDir)
+{
+    TRenderContext *pOld = TRenderInterface::ms_pSingleton->GetCurrentContext();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(m_pUnk8->m_pRenderCtx);
+    m_pUnkC->Render();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(pOld);
+    TRenderContext::PROJECTIONPARAMS *pProj = &m_pUnk8->m_pRenderCtx->m_ProjParams;
+    TVector3 vRay;
+    vRay.x = (a_pScreen->x - pProj->m_Centre.x) / pProj->m_Proj.x;
+    vRay.z = 1.0f;
+    vRay.y = (a_pScreen->y - pProj->m_Centre.y) / pProj->m_Proj.y;
+    TMatrix44 mRot;
+    mRot.SetFromQuaternion(*a_pRot);
+    *(TVector3 *)&mRot.GetTranslation() = *a_pPos;
+    TMatrix44::TransformVector(*a_pDir, mRot, vRay);
+    *a_pOrigin = TVector3::VEC_ZERO;
+    TMatrix44::TransformVector(*a_pOrigin, mRot, *a_pOrigin);
+    *a_pDir -= *a_pOrigin;
+    a_pDir->Normalize();
 }

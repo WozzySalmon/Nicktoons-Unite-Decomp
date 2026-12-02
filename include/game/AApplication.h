@@ -306,6 +306,13 @@ public:
 
 class TUnk7F055728;
 class TUnk7F057970;
+class TViewport;
+class TCameraObject;
+class ACamera;
+class TMatrix44;
+class TVector3;
+class TVector2;
+class TQuaternion;
 
 // An empty base like TSingleton, whose static is lbl_80195858 (this unit's
 // singleton keeps its address name).
@@ -329,6 +336,13 @@ public:
     void Unk7F055F20(TINT a_iUnk) __asm__("fn_7F055F20");
     void Unk7F055F70() __asm__("fn_7F055F70");
     void Unk7F056314() __asm__("fn_7F056314");
+    void Unk7F0567A8(TFLOAT a_fDeltaTime) __asm__("fn_7F0567A8");
+    void Unk7F05680C(const TMatrix44 *a_pMatrix, ACamera *a_pCamera) __asm__("fn_7F05680C");
+    void Unk7F0568A8(TVector3 *a_pPoint) __asm__("fn_7F0568A8");
+    void Unk7F05708C(ACamera *a_pCamera, const TVector2 *a_pScreen, TVector3 *a_pOrigin, TVector3 *a_pDir)
+        __asm__("fn_7F05708C");
+    void Unk7F0570F4(const TVector3 *a_pPos, const TQuaternion *a_pRot, const TVector2 *a_pScreen,
+                     TVector3 *a_pOrigin, TVector3 *a_pDir) __asm__("fn_7F0570F4");
     void Unk7F056808(TFLOAT a_fDeltaTime) __asm__("fn_7F056808");
     void Unk7F056888(TFLOAT *a_pOut) __asm__("fn_7F056888");
     TBOOL Unk7F056AE4(TVector4 *a_pUnk1, TVector4 *a_pUnk2) __asm__("fn_7F056AE4");
@@ -336,8 +350,8 @@ public:
                       TFLOAT a_fUnk4) __asm__("fn_7F056B20");
     static TUnk7F055728 *ms_pSingleton __asm__("lbl_80195858");
     TINT m_iUnk04;
-    TINT m_iUnk08;
-    TINT m_iUnk0C;
+    TViewport *m_pUnk8;     // 0x08
+    TCameraObject *m_pUnkC; // 0x0C
     TINT m_iUnk10;
     TFLOAT m_fUnk14; // 0x14: the far fog distance (game/ASysShaderHAL.cpp)
     TINT m_iUnk18;

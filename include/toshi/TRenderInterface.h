@@ -49,6 +49,7 @@ public:
     virtual ~TRenderInterface();
 
     TRenderContext *GetCurrentContext() __asm__("fn_7F2B1440");
+    void SetCurrentContext(TRenderContext *a_pContext) __asm__("fn_7F2B1448");
     // The root of the renderer's resource tree (renderer+0x13C).
     TUnk7F046A64 *GetResourceRoot() __asm__("fn_7F2B0F04");
     // Takes the resource out of the renderer's tree and deletes it (the
