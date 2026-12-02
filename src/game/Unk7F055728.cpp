@@ -6,6 +6,13 @@
 #include "game/TUnk7F057970.h"
 #include "game/TUnk80195870.h"
 #include "game/ACamera.h"
+#include "game/AFXShaderHAL.h"
+#include "game/AKeyFrameLibraryManager.h"
+#include "game/AModelLoader.h"
+#include "game/ASkinShaderHAL.h"
+#include "game/ASpriteShaderHAL.h"
+#include "game/ASysShaderHAL.h"
+#include "game/AWorldShaderHAL.h"
 #include "game/AModelInstance.h"
 #include "game/TUnk7F059C10.h"
 #include "game/TUnk80195864.h"
@@ -281,4 +288,38 @@ TUnk7F059C10::TUnk7F059C10(void *a_pUnk4, void *a_pUnk8)
     m_iUnk20 = 0;
     m_iUnk24 = 0;
     m_pUnk2C = TNULL;
+}
+
+// Creates the shaders, the model loader and the keyframe library manager,
+// then sets the fog and the ambient colour from the lighting object.
+TBOOL TUnk7F055728::Unk55CD0()
+{
+    (new AWorldShaderHAL)->Create();
+    (new ASkinShaderHAL)->Create();
+    (new AFXShaderHAL)->Create();
+    (new ASysShaderHAL)->Create();
+    (new ASpriteShaderHAL)->Create();
+    Unk7F05724C();
+    (new AModelLoader)->Unk7F0603E0();
+    new AKeyFrameLibraryManager;
+    TUnk80195864 *pLight = lbl_80195864;
+    TINT iR = pLight->m_aucUnk18[0];
+    TINT iG = pLight->m_aucUnk18[1];
+    TINT iB = pLight->m_aucUnk18[2];
+    TRenderContext *pContext = m_pUnk8->m_pRenderCtx;
+    TVector4 &rFog = pContext->m_FogColor;
+    rFog.x = (TFLOAT)iR * (1.0f / 255.0f);
+    rFog.w = 0.0f;
+    rFog.y = (TFLOAT)iG * (1.0f / 255.0f);
+    rFog.z = (TFLOAT)iB * (1.0f / 255.0f);
+    pContext->SetFogDistance(m_fUnk14 * pLight->m_fUnk10, m_fUnk14 * pLight->m_fUnk14);
+    TBOOL bFog = TTRUE;
+    if (pLight->m_ucUnk30 == 0)
+        bFog = TFALSE;
+    if (bFog)
+        pContext->m_eFlags |= TRenderContext::FLAG_FOG;
+    else
+        pContext->m_eFlags &= ~TRenderContext::FLAG_FOG;
+    Unk7F057580();
+    return TTRUE;
 }

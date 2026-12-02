@@ -332,8 +332,9 @@ public:
     void Unk7F057484() __asm__("fn_7F057484");
     // Projects a world point from the given camera object to a screen point.
     TBOOL Unk7F056984(void *a_pCamera, TVector4 *a_pPoint, TVector4 *a_pDir) __asm__("fn_7F056984");
-    void Unk7F057580() __asm__("fn_7F057580");
-    void Unk7F057650() __asm__("fn_7F057650");
+    static void Unk7F057580() __asm__("fn_7F057580");
+    static void Unk7F057650() __asm__("fn_7F057650");
+    void Unk7F05724C() __asm__("fn_7F05724C");
     void Unk7F055888() __asm__("fn_7F055888");
     void Unk7F055F20(TINT a_iUnk) __asm__("fn_7F055F20");
     void Unk7F055F70() __asm__("fn_7F055F70");

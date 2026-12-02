@@ -9,7 +9,9 @@
 class TUnk80195864 {
 public:
     TVector4 m_vNormal;       // 0x0..0xF
-    TUINT8 m_aUnk10[0xC];     // 0x10..0x1B
+    TFLOAT m_fUnk10;          // 0x10: scaled by the render manager's fog distance
+    TFLOAT m_fUnk14;          // 0x14
+    TUINT8 m_aucUnk18[4];     // 0x18..0x1B: the fog colour
     union {
         TUINT32 m_uiSource0; // 0x1C..0x1F: first packed colour
         TUINT8 m_aucSource0[4];
@@ -18,6 +20,7 @@ public:
     TUINT32 m_uiDest0;        // 0x24..0x27: second packed colour
     TUINT32 m_uiDest1;        // 0x28..0x2B
     TUINT32 m_uiDest2;        // 0x2C..0x2F
+    TUINT8 m_ucUnk30;         // 0x30
 };
 
 #endif

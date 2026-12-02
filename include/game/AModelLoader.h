@@ -77,6 +77,7 @@ public:
     // readers take this loader in r3, so they are members, not statics.
     void AModelLoaderLoadTRBCallback2(void *a_p0, void *a_p1, void *a_p2);
     TBOOL AModelLoaderLoadTRBCallback(void *a_p0, void *a_p1);
+    void Unk7F0603E0() __asm__("fn_7F0603E0");
     void Unk7F060420(void *, void *, void *) __asm__("fn_7F060420");
     TBOOL Unk7F0605D0(TTRB *a_pTRB, TModel *a_pModel) __asm__("fn_7F0605D0");
     // The meshes of one level of detail: a skin, a world and an effect
