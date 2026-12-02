@@ -6,6 +6,7 @@
 #include "game/TUnk7F057970.h"
 #include "game/TUnk80195870.h"
 #include "game/ACamera.h"
+#include "game/TUnk80195864.h"
 #include "toshi/TCameraObject.h"
 #include "toshi/TPlane.h"
 #include "toshi/TQuaternion.h"
@@ -16,7 +17,7 @@
 #include "toshi/TVector4.h"
 
 TUnk7F055728::TUnk7F055728()
-    : m_iUnk04(0), m_pUnk8(TNULL), m_pUnkC(TNULL), m_iUnk10(0), m_fUnk14(1.0f), m_iUnk18(0), m_iUnk1C(0), m_iUnk20(0),
+    : m_iUnk04(0), m_pUnk8(TNULL), m_pUnkC(TNULL), m_pUnk10(TNULL), m_fUnk14(1.0f), m_iUnk18(0), m_iUnk1C(0), m_iUnk20(0),
       m_iUnk24(0), m_iUnk30(0), m_oEmitter(this)
 {
     m_bUnk50 = TTRUE;
@@ -147,14 +148,16 @@ void TUnk7F055728::Unk7F0568A8(TVector3 *a_pPoint)
     const TRenderContext::PROJECTIONPARAMS &rProj = pContext->m_ProjParams;
     TMatrix44::TransformVector(vView, pContext->m_oWorldViewMatrix, *a_pPoint);
     if (!(vView.z >= rProj.m_fNearClip)) {
-        a_pPoint->y = 0.0f;
-        a_pPoint->x = 0.0f;
+        a_pPoint->x = -100.0f;
+        a_pPoint->y = -100.0f;
     } else {
         TFLOAT fInv = 1.0f / vView.z;
-        TFLOAT fY = vView.y * fInv;
         TFLOAT fX = vView.x * fInv;
-        a_pPoint->x = rProj.m_Proj.x * fX + pContext->m_ProjParams.m_Centre.x;
-        a_pPoint->y = rProj.m_Proj.y * fY + rProj.m_Centre.y;
+        TFLOAT fY = vView.y * fInv;
+        TFLOAT fOutX = rProj.m_Proj.x * fX + pContext->m_ProjParams.m_Centre.x;
+        TFLOAT fOutY = rProj.m_Proj.y * fY + rProj.m_Centre.y;
+        a_pPoint->x = fOutX;
+        a_pPoint->y = fOutY;
     }
 }
 
@@ -217,4 +220,40 @@ void TUnk7F055728::Unk7F0570F4(const TVector3 *a_pPos, const TQuaternion *a_pRot
     TMatrix44::TransformVector(*a_pOrigin, mRot, *a_pOrigin);
     *a_pDir -= *a_pOrigin;
     a_pDir->Normalize();
+}
+
+void TUnk7F055728::Unk7F057484()
+{
+    m_pUnk10->Unk01();
+    m_pUnk8->Unk01();
+}
+
+extern TUnk80195864 *lbl_80195864 __asm__("lbl_80195864");
+
+// Sets the context's ambient colour from the first packed colour.
+void TUnk7F055728::Unk7F057580()
+{
+    Unk7F057650();
+    TINT iR = lbl_80195864->m_aucSource0[0];
+    TINT iG = lbl_80195864->m_aucSource0[1];
+    TINT iB = lbl_80195864->m_aucSource0[2];
+    TVector4 &rColour = ms_pSingleton->m_pUnk8->m_pRenderCtx->m_AmbientColor;
+    rColour.x = (TFLOAT)iR * (1.0f / 255.0f);
+    rColour.w = 0.0f;
+    rColour.y = (TFLOAT)iG * (1.0f / 255.0f);
+    rColour.z = (TFLOAT)iB * (1.0f / 255.0f);
+}
+
+// Interpolates two matrices row by row.
+void Unk7F0578F4(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT) __asm__("fn_7F0578F4");
+
+void Unk7F0578F4(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT)
+{
+    TVector4 *pOut = (TVector4 *)a_pOut;
+    const TVector4 *pStart = (const TVector4 *)a_pStart;
+    const TVector4 *pFinish = (const TVector4 *)a_pFinish;
+    pOut[0].Lerp4(pStart[0], pFinish[0], a_fT);
+    pOut[1].Lerp4(pStart[1], pFinish[1], a_fT);
+    pOut[2].Lerp4(pStart[2], pFinish[2], a_fT);
+    pOut[3].Lerp4(pStart[3], pFinish[3], a_fT);
 }

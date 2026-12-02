@@ -332,6 +332,8 @@ public:
     void Unk7F057484() __asm__("fn_7F057484");
     // Projects a world point from the given camera object to a screen point.
     TBOOL Unk7F056984(void *a_pCamera, TVector4 *a_pPoint, TVector4 *a_pDir) __asm__("fn_7F056984");
+    void Unk7F057580() __asm__("fn_7F057580");
+    void Unk7F057650() __asm__("fn_7F057650");
     void Unk7F055888() __asm__("fn_7F055888");
     void Unk7F055F20(TINT a_iUnk) __asm__("fn_7F055F20");
     void Unk7F055F70() __asm__("fn_7F055F70");
@@ -352,7 +354,7 @@ public:
     TINT m_iUnk04;
     TViewport *m_pUnk8;     // 0x08
     TCameraObject *m_pUnkC; // 0x0C
-    TINT m_iUnk10;
+    TViewport *m_pUnk10; // 0x10
     TFLOAT m_fUnk14; // 0x14: the far fog distance (game/ASysShaderHAL.cpp)
     TINT m_iUnk18;
     TINT m_iUnk1C;
