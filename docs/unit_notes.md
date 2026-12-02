@@ -11837,3 +11837,15 @@ them, probably `Unk7F21863C`, not to this unit.
     `fn_7F1CE898`, `fn_7F1CE928`, `fn_7F1CE6C4`, `fn_7F1CE5C4`).
 
 - `game/ADripEmitter.cpp` and `game/ACrystalIce.cpp` are linked (Matching). Their last functions started verifying from shared-header fixes in other units: ACrystalIce from the `TRandom::RandRaw` re-read (see the Unk7F226548 entry), ADripEmitter after the TUnk7F069E78 readers returned `TBOOL` (Unk7F067CF8). Their existing `.rodata`/`.bss` ranges were already right.
+
+## game/Unk7F055728.cpp (0x7F055728-0x7F05DBBC, in progress, NonMatching)
+
+- The unit is not sky or texture code first: it opens with the render manager `TUnk7F055728` (singleton `lbl_80195858`), then has the model manager `TUnk80195870` (0x7F059xxx-0x7F05Axxx, 100 eight-byte slots at 0x8, two `T2GenericSList` at 0x4 and 0x328), `TUnk7F05A498`, and `AModelInstance` (0x7F05B9F8 on). Only the first part is written.
+- `TUnk7F055728`: `m_pUnk8` is a `TViewport`, `m_pUnkC` a `TCameraObject`, `m_pUnk10` a second `TViewport`, `m_pUnk4C` a 0x1B0-byte `TUnk7F057970` (a double inside makes it 8-aligned, so `new` asks for 0x1B0 and the vptr stays at 0x1A8). The singleton store comes from an empty base class (`TUnk7F055728Singleton`, like `TSingleton`, but the static keeps its `lbl_80195858` name); that base takes the 4 bytes at 0.
+- Constructor: the mem-initialiser list holds every field that is zeroed before the emitter constructor; the last stores (0x50, 0x58, then 0x48, 0x4C, 0x54) come out of the body only when written in the order 0x48, 0x4C, 0x54, 0x58 after 0x50.
+- `Unk7F055888` (frustum planes negated, handed to the entity and model managers): `GetCurrentContext()` must be called before the `TPlane aPlanes[6]` declaration (the empty-constructor loop comes after it).
+- `Unk7F0568A8` (point to screen): the zero case is `-100.0f`, written x then y; the `cror un,eq,gt; bso` test is `if (!(z >= near))`; both outputs are computed into locals before they are stored.
+- `Unk7F057580`: the three colour bytes are read through a union member (`m_aucSource0`) so the loads use `0x1C(r9)` and not a pointer; w is `0.0f`.
+- Verified (18): constructor, destructor, Init (`fn_7F055C88`), `fn_7F055888`, `fn_7F055F20`, `fn_7F055F70`, `fn_7F056314`, `fn_7F056808`, `fn_7F0568A8`, `fn_7F056AE4`, `fn_7F05680C`, `fn_7F056888`, `fn_7F057484`, `fn_7F057580`, `fn_7F0578F4`, `fn_7F059C10`, `fn_7F059D54`, `fn_7F059D94` (the constructor shows one `$$` rodata difference until the unit owns its `.rodata`).
+- Written but not matching: `fn_7F0567A8` (register numbers only: r10/r0/r11 against r0/r9/r11 for the movie player null test), `fn_7F056984` (the far-plane test is a `setcc` in my output, branches in the original), `fn_7F05708C` and `fn_7F0570F4` (register order only; `fn_7F0570F4` writes the camera position into the matrix's translation row, which is why the original has a dead-looking copy at 0x48).
+- Not started: `fn_7F055958` (Update), `fn_7F055CD0` (second init, builds the shader HALs), `fn_7F055FC8` and everything from `fn_7F05724C` on, except the ones above.

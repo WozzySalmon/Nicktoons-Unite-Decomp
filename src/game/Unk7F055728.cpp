@@ -6,6 +6,8 @@
 #include "game/TUnk7F057970.h"
 #include "game/TUnk80195870.h"
 #include "game/ACamera.h"
+#include "game/AModelInstance.h"
+#include "game/TUnk7F059C10.h"
 #include "game/TUnk80195864.h"
 #include "toshi/TCameraObject.h"
 #include "toshi/TPlane.h"
@@ -256,4 +258,27 @@ void Unk7F0578F4(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *
     pOut[1].Lerp4(pStart[1], pFinish[1], a_fT);
     pOut[2].Lerp4(pStart[2], pFinish[2], a_fT);
     pOut[3].Lerp4(pStart[3], pFinish[3], a_fT);
+}
+
+void TUnk7F059C10::Unk7F059D54(TFLOAT a_fValue)
+{
+    m_pUnk2C->Unk7F05D414();
+    m_fUnk28 = a_fValue;
+}
+
+void TUnk7F059C10::Unk7F059D94(TFLOAT a_fValue)
+{
+    m_pUnk2C->Unk7F05D508(a_fValue);
+    m_fUnk28 = a_fValue;
+}
+
+TUnk7F059C10::TUnk7F059C10(void *a_pUnk4, void *a_pUnk8)
+    : m_pUnk4(a_pUnk4), m_pUnk8((TUnk7F086FF4 *)a_pUnk8)
+{
+    m_pUnk0 = this;
+    m_vUnk10.Set(1.0f, 1.0f, 1.0f, 1.0f);
+    m_fUnk28 = 1.0f;
+    m_iUnk20 = 0;
+    m_iUnk24 = 0;
+    m_pUnk2C = TNULL;
 }
