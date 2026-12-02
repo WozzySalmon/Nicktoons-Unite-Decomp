@@ -315,43 +315,38 @@ void TUnk7F1D08E0::Unk7F1D1D40(TINT a_iSelected)
         m_ppItems[i]->Unk7F1D3588(TFALSE, 0);
     }
 
-    TINT iStart = a_iSelected;
-    if (iStart >= m_iCount - 1)
-        iStart = m_iCount - 2;
-    TINT iFirst = iStart;
+    TINT iSelected = a_iSelected;
+    if (iSelected >= m_iCount - 1)
+        a_iSelected = m_iCount - 2;
     TFLOAT fWidth, fHeight;
     m_pUnk80->GetDimensions(fWidth, fHeight);
     fHeight = 0.0f;
     TFLOAT fY = -8.0f;
     TFLOAT fArrowWidth, fArrowHeight;
     m_pUnk98->GetDimensions(fArrowWidth, fArrowHeight);
-    TINT iLast = iStart + 1;
-    if (iStart <= iLast && iStart < m_iCount) {
-        TINT iNext = iStart;
-        do {
-            iNext++;
-            TUnk7F1D2778 *pItem = m_ppItems[iFirst];
-            ((TUnkGUIElement *)pItem)->m_iUnk30 = 0;
-            ((TUnkGUIElement *)pItem)->m_iUnk2C = 0;
-            ((TUnkGUIElement *)m_ppItems[iFirst])->SetDimensions(fWidth, 48.0f);
-            ((TUnkGUIElement *)m_ppItems[iFirst])->Unk7F2AC944(0.0f, fHeight, 0.0f);
-            m_pUnk80->AddChildTail((TUnkGUIElement *)m_ppItems[iFirst]);
-            m_apUnk90[iFirst - iStart]->Unk7F2AC944(0.0f, fY, 0.0f);
-            fHeight += 50.0f;
-            fY += fArrowHeight + 50.0f;
-            iFirst++;
-        } while (iNext <= iLast && iNext < m_iCount);
+    const TFLOAT fStep = 50.0f;
+    TINT k = 0;
+    for (TINT j = a_iSelected; j <= a_iSelected + 1 && j < m_iCount; j++, k++) {
+        TUnkGUIElement *pItem = (TUnkGUIElement *)m_ppItems[j];
+        pItem->m_iUnk30 = pItem->m_iUnk2C = 0;
+        ((TUnkGUIElement *)m_ppItems[j])->SetDimensions(fWidth, 48.0f);
+        ((TUnkGUIElement *)m_ppItems[j])->Unk7F2AC944(0.0f, fHeight, 0.0f);
+        m_pUnk80->AddChildTail((TUnkGUIElement *)m_ppItems[j]);
+        m_apUnk90[k]->Unk7F2AC944(0.0f, fY, 0.0f);
+        fHeight += fStep;
+        fY += fArrowHeight + fStep;
     }
-    fWidth = m_apUnk90[0]->m_fUnk1C;
-    fHeight = m_apUnk90[0]->m_fUnk20;
-    TFLOAT fBottom = m_apUnk90[1]->m_fUnk20;
-    m_pUnk98->Unk7F2AC944(0.0f, fBottom - (fHeight + fBottom) * 0.5f - fArrowHeight, 0.0f);
+    const TFLOAT *pfRect = &m_apUnk90[0]->m_fUnk0C;
+    fWidth = pfRect[4];
+    fHeight = pfRect[5];
+    fY = m_apUnk90[1]->m_fUnk20;
+    m_pUnk98->Unk7F2AC944(0.0f, fY - (fHeight + fY) * 0.5f - fArrowHeight, 0.0f);
     m_pUnk98->m_iUnk58 = 1;
 
-    static TUINT32 s_uiColourA = 0xFFFFFFFF;
-    static TUINT32 s_uiColourB = 0x3333337F;
+    static TUINT32 s_uiColourA = MakeColour(0xFF, 0xFF, 0xFF, 0xFF);
+    static TUINT32 s_uiColourB = MakeColour(0x33, 0x33, 0x33, 0x7F);
 
-    if (iStart == 0) {
+    if (a_iSelected == 0) {
         TBOOL bFound = TFALSE;
         for (TINT i = 1; i < m_iCount; i++) {
             if (m_ppItems[i]->Unk7F1D39B8()) {
@@ -360,11 +355,11 @@ void TUnk7F1D08E0::Unk7F1D1D40(TINT a_iSelected)
             }
         }
         TUINT32 uiColour = s_uiColourB;
-        m_apUnk90[0]->m_iUnk3C = uiColour;
+        m_apUnk90[0]->m_iUnk3C = s_uiColourB;
         if (bFound)
             uiColour = s_uiColourA;
         m_apUnk90[1]->m_iUnk3C = uiColour;
-    } else if (iStart == m_iCount - 1 || iStart == m_iCount - 2) {
+    } else if (a_iSelected == m_iCount - 1 || a_iSelected == m_iCount - 2) {
         TBOOL bFound = TFALSE;
         for (TINT i = m_iCount - 1; i >= 0; i--) {
             if (m_ppItems[i]->Unk7F1D39B8()) {
@@ -373,7 +368,7 @@ void TUnk7F1D08E0::Unk7F1D1D40(TINT a_iSelected)
             }
         }
         TUINT32 uiColour = s_uiColourB;
-        m_apUnk90[1]->m_iUnk3C = uiColour;
+        m_apUnk90[1]->m_iUnk3C = s_uiColourB;
         if (bFound)
             uiColour = s_uiColourA;
         m_apUnk90[0]->m_iUnk3C = uiColour;
@@ -382,7 +377,7 @@ void TUnk7F1D08E0::Unk7F1D1D40(TINT a_iSelected)
         m_apUnk90[0]->m_iUnk3C = s_uiColourA;
     }
     m_pUnk98->m_iUnk3C = -1;
-    Unk7F1D20F0(a_iSelected);
+    Unk7F1D20F0(iSelected);
 }
 
 void TUnk7F1D08E0::Unk7F1D20F0(TINT a_iIndex)
