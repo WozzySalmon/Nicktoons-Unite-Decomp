@@ -323,6 +323,20 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   - ProDG's `size_t` is `unsigned int` (using `unsigned long` changes codegen
     for `memchr`, `memcmp`, and `memset`).
 
+- **Verifying a unit's static initialiser:** under `-frepo` a template static
+  member (and the static-init function that builds it) is emitted only in the
+  unit that owns its `.bss` range. Before the unit is linked, compare it with
+  `tools/fncmp.py SRC __static_initialization_and_destruction_0=fn_X
+  _GLOBAL_.I.fn_Y=fn_I _GLOBAL_.D.fn_Y=fn_D -- -fno-repo`.
+- **A helper that must not be emitted:** a private inline member of a class whose
+  vtable is in the unit is emitted out of line (`-fno-weak`) even when every call
+  is inlined; declare it `TSTRIPPED` in the class and define it `inline` before
+  its first use in the `.cpp`.
+- **Indexed stores:** `p[i] = x` gives `stwx rX, idx, base` (index first);
+  `T **pSlot = p + i; *pSlot = x` gives `stwx rX, base, idx`.
+- **Float `> 0` with the zero case out of line:** `if (!(a <= 0.0f)) {compute}
+  else {zero}` gives `cror un,eq,lt ; bso zero` with the computation inline.
+
 ---
 
 *Per-unit decompilation findings live in [`unit_notes.md`](unit_notes.md).*

@@ -33,6 +33,7 @@ template <class T, class Pages>
 class TParticlePageArray {
 public:
     TParticlePageArray() : m_oPages(4, 10) {}
+    ~TParticlePageArray() { SetPageCount(0); }
 
     // The pages a_iCount elements need.
     static TINT PagesFor(TINT a_iCount)
@@ -46,8 +47,9 @@ public:
     static void PushPage(TArray<T *> &a_rArray, T *const &a_rPage)
     {
         a_rArray.GrowBy(1);
-        TINT iIndex = a_rArray.m_iNumElements++;
-        a_rArray.m_pData[iIndex] = a_rPage;
+        TINT iIndex = a_rArray.m_iNumElements;
+        a_rArray.m_iNumElements = iIndex + 1;
+        T **pSlot = a_rArray.m_pData + iIndex; *pSlot = a_rPage;
     }
 
     // Moves pages between the array and the pool until it has a_iPages.
@@ -64,6 +66,8 @@ public:
                     m_oPages.SetSize(m_oPages.Size() - 1);
             } while (a_iPages < m_oPages.Size());
         } else {
+            if (ms_oPool.Size() <= 0)
+                return TFALSE;
             for (TINT i = m_oPages.Size(); i < a_iPages; i++) {
                 if (ms_oPool.Size() <= 0)
                     return TFALSE;
@@ -86,12 +90,16 @@ public:
     TUnk7F2220F8() __asm__("fn_7F2220F8");
     virtual ~TUnk7F2220F8();
     virtual void SetCount(TINT a_iCount);   // slot 6
-    virtual void Unk7F22474C(TFLOAT a_fA, TFLOAT a_fB); // slot 8
-    virtual TBOOL Unk12();                  // slot 12: pure in the base
+    virtual void Unk7F2220E0(TFLOAT a_fA, TFLOAT a_fB); // slot 8
+    virtual void Unk12();                  // slot 12: pure in the base
     virtual void Reset();                   // slot 13
     virtual TBOOL Unk14();
     virtual void Unk15();
 
+private:
+    void AllocatePages() TSTRIPPED;
+
+public:
     TParticlePageArray<TVector4, TParticlePagesVec4> m_oPositions;  // 0x30
     TParticlePageArray<TFLOAT, TParticlePagesFloat> m_oAges;        // 0x40
     TParticlePageArray<TUINT, TParticlePagesColour> m_oColours;     // 0x50

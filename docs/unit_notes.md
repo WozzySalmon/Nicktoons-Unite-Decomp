@@ -11590,3 +11590,42 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - Array helpers copied for several element types (all VERIFIED): the 0x14-byte hit list's `Erase` (`fn_7F0675DC`; the removed slot is overwritten by a `TUnk7F0649HitEmpty` built by a derived struct with an inline constructor, and the result iterator needs an inline constructor taking (index, array), not the out-of-line fn_7F0675CC) and `InsertGap`/`Insert` for the 0x30-byte elements at 0x10 (fn_7F0676E4/fn_7F0677D8: block copy of a plain struct, MemMove when the flag is set; fn_7F0678B0/fn_7F0679B8: member-wise copy of an element with a TVector4 at 0x10). The returned iterator is copied through an explicit inline copy constructor (a plain struct return loads both words before storing).
   - `fn_7F064A40` is `void f(const TCHAR *, ...) {}`: a function declared with `...` saves the argument registers even without `va_start`.
   - Still differing: the ray/box query functions (fn_7F062DA0 about 210 vs 220 instructions with the right structure but another register/condition-register allocation; the others, fn_7F063110 to fn_7F064734, fn_7F0650D0, fn_7F065414 to fn_7F066A50 and fn_7F0672DC, are not written yet).
+
+### game/Unk7F221854.cpp (particle quad batch, NonMatching)
+
+Two classes, named from their constructors (nothing in the unit names them):
+`TUnk7F221854` (base, vptr at 0x2C, vtable `_vt.12TUnk7F221854` = old
+`lbl_800A5958`, slots 12 and 14-18 pure) and `TUnk7F2220F8` (vtable
+`lbl_800A5AD8`, its own slots 16-18 still pure; subclasses are in
+`Unk7F2247B0`/`Unk7F226548`). Headers: `include/game/TUnk7F221854.h`,
+`include/game/TUnk7F2220F8.h`. The derived class keeps per-particle data in
+three "paged arrays" (`TParticlePageArray<T, Pages>`: a `TArray<T *>` of up to 10
+pages, element `i` at `page[i >> shift][i & mask]`; shift/mask are `.sdata`
+words set at start-up, `lbl_80195E0C/10`, `1C/20`, `3C/40`). Pages are recycled
+through a pool, a template static `TArray<T *>(10, 0)` (`lbl_8017FE20/30/40`
+with guard words in `.sbss`), so the unit has a static initialiser. Verified (17
+of 30): the base class (all small slots, `IsVisible`, `Reset`, ctor/dtor code),
+`fn_7F221C08` (angle to quarter turn + fraction; `!(a >= 0)` / `!(a < b)` forms
+give the original's `cror ; bso` branches), derived `Reset`, slot 8, and the
+three static-init functions (check them with `fncmp ... -- -fno-repo`: without it
+`-frepo` doesn't emit the template statics here). Differing:
+- `fn_7F2221C4` (dtor, 542 vs 542 insns) and `fn_7F222A3C` / `fn_7F223528` (593 vs
+  596, 676 vs 679): structure matches (`SetPageCount` = equal -> true, > 10 ->
+  false, release loop with `Push` of the pool, acquire loop with an up-front
+  `pool.Size() <= 0` test; the arrays' own dtor calls `SetPageCount(0)` before the
+  `TArray` member dtor). Left: `TArray::Resize`'s min pointer pair gets r9/r0 and
+  r10/r11 swapped, and in the non-constant loop the original keeps the page count
+  in a separate register (`lwz r0; mr r11,r0`). Pushing with
+  `T **pSlot = data + n; *pSlot = el` gives the original's `stwx r0,data,idx`.
+- `fn_7F22338C` (slot 14): 4 instructions are scheduled differently (the colour
+  store; the `lis/ori` of `0x7F7FE57F` must come from a `TUINT` declared
+  inside the loop to be hoisted below the loop guard).
+- `fn_7F22190C` (sprite sheet UVs) and `fn_7F221E00` (corner cutting of four
+  `TVector2`s): right shape, but the original merges tails of the cases (and uses
+  word copies of the saved corners) and ours doesn't; 198 vs 191 and 118 vs 119.
+- `fn_7F22403C` (slot 15, writes the quads into the batch from `fn_7F21E884`):
+  362 vs 369; the original has 12 separate address induction variables
+  (`array[iVertex + k]` with `k` kept as separate counters helps) and spills a
+  lot to the stack.
+Not linked: `.rodata` isn't assigned (the floats come before the vtables in the
+original, and the `.sbss` guard words are interleaved with other units').
