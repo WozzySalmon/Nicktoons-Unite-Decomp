@@ -788,3 +788,54 @@ void TUnk7F057970::Unk7F0593E4()
         }
     }
 }
+
+void Unk7F05F410(TUnk7F05EF50 *a_pManager, TINT a_iKey) __asm__("fn_7F05F410");
+
+TUnk80195870::TUnk80195870() {}
+
+TUnk80195870::~TUnk80195870()
+{
+    Unk7F059E74();
+    Unk7F05A22C();
+    m_oList328.Clear();
+    m_oList4.Clear();
+}
+
+// Finds the slot with a key (or TNULL).
+TUnk80195870Entry *TUnk80195870::Unk7F05A2F0(TINT a_iKey)
+{
+    for (TINT i = 0; i < 100; i++) {
+        if (m_aEntries[i].m_iKey == a_iKey)
+            return &m_aEntries[i];
+    }
+    return TNULL;
+}
+
+// Lets go of every item's slot, then deletes the items.
+void TUnk80195870::Unk7F059E74()
+{
+    TUnk80195870 *pSingleton = ms_pSingleton;
+    T2GenericSList::Node *pNode = pSingleton->m_oList328.Begin();
+    while (pNode != pSingleton->m_oList328.End()) {
+        TUnk80195870Item *pItem = (TUnk80195870Item *)pNode;
+        TUnk80195870Entry *pEntry = pSingleton->Unk7F05A2F0(pItem->m_iKey);
+        if (--pEntry->m_sUsers == 0) {
+            Unk7F05F410(lbl_801958A0, pEntry->m_iKey);
+            pEntry->m_iKey = 0;
+        }
+        pItem->m_iKey = 0;
+        pNode = pNode->Next();
+    }
+    while (m_oList328.Begin() != m_oList328.End()) {
+        TUnk80195870Item *pItem = (TUnk80195870Item *)m_oList328.PopFront();
+        if (pItem)
+            delete pItem;
+    }
+}
+
+// The loop over the slots' (empty) destructors.
+void TUnk80195870::Unk7F05A22C()
+{
+    for (TINT i = 0; i < 100; i++)
+        m_aEntries[i].~TUnk80195870Entry();
+}

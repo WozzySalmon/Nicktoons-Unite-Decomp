@@ -3,13 +3,51 @@
 
 #include "game/TUnk7F059C10.h"
 #include "toshi/TString8.h"
+#include "toshi/T2SList.h"
 
 // The model manager whose pointer is lbl_80195870. Its function
 // fn_7F059F60 registers a mesh under a pooled name; both the class and the
 // function are named after the pointer/address, as there is no name for
 // either in a Toshi decompilation or in a string.
-class TUnk80195870 {
+class TUnk80195870;
+
+// An empty base like TSingleton, whose static keeps the name lbl_80195870.
+class TUnk80195870Singleton {
 public:
+    inline TUnk80195870Singleton();
+    inline ~TUnk80195870Singleton();
+};
+
+// One of the 100 slots at 0x8: a key and how many users it has.
+class TUnk80195870Entry {
+public:
+    TUnk80195870Entry() : m_iKey(0), m_sUsers(0) {}
+
+    TINT m_iKey;      // 0x0
+    TINT16 m_sUsers;  // 0x4
+};
+
+// A node of the list at 0x328 (0x54 bytes or more; its key is at 0x50).
+class TUnk80195870Item : public T2GenericSList::Node {
+public:
+    ~TUnk80195870Item() {}
+
+    TUINT8 m_aUnk04[0x4C]; // 0x4
+    TINT m_iKey;           // 0x50
+};
+
+class TUnk80195870 : public TUnk80195870Singleton {
+public:
+    TUnk80195870() __asm__("fn_7F059DD4");
+    ~TUnk80195870();
+    void Unk7F059E74() __asm__("fn_7F059E74");
+    void Unk7F05A22C() __asm__("fn_7F05A22C");
+    TUnk80195870Entry *Unk7F05A2F0(TINT a_iKey) __asm__("fn_7F05A2F0");
+
+    T2GenericSList m_oList4;               // 0x4
+    TUnk80195870Entry m_aEntries[100];     // 0x8
+    T2GenericSList m_oList328;             // 0x328
+
     static TUnk80195870 *ms_pSingleton __asm__("lbl_80195870");
 
     // Made by the model manager (fn_7F05EF50), which calls fn_7F059E14
@@ -24,6 +62,9 @@ public:
 
     TUINT8 m_aUnk00[0x32C];
 };
+
+inline TUnk80195870Singleton::TUnk80195870Singleton() { TUnk80195870::ms_pSingleton = static_cast<TUnk80195870 *>(this); }
+inline TUnk80195870Singleton::~TUnk80195870Singleton() { TUnk80195870::ms_pSingleton = TNULL; }
 
 // Square of the nearest-player search radius.
 extern TFLOAT lbl_80195BC0;
