@@ -22,7 +22,7 @@ PPropertyWriter::~PPropertyWriter()
 {
     if (m_pFile) {
         FlushWriteBuffer();
-        m_pFile->Destroy();
+        TFile::Destroy(m_pFile);
     }
 
     if (m_pWriteBuffer)
@@ -102,22 +102,30 @@ TBOOL PPropertyWriter::string_needs_quotes(const TCHAR *a_szString, TINT a_iLeng
         return TTRUE;
 
     const TCHAR *pcChar = a_szString;
+
     if (a_iLength == -1) {
-        while (TINT8(*pcChar) >= 0) {
+        for (; *pcChar != '\0'; pcChar++) {
+            if (TINT8(*pcChar) < 0)
+                return TTRUE;
+
             if (!(lbl_800B6591[(TINT8)*pcChar] & 7) && *pcChar != '_')
                 return TTRUE;
-            pcChar++;
-            if (*pcChar == '\0')
-                return TFALSE;
         }
-        return TTRUE;
+
+        return TFALSE;
     }
 
-    pcChar = a_szString;
-    for (TINT i = a_iLength; i > 0; i--) {
-        if (TINT8(*pcChar) < 0 || (!(lbl_800B6591[(TINT8)*pcChar] & 7) && *pcChar != '_'))
+    TINT iLength = a_iLength;
+
+    while (iLength > 0) {
+        if (TINT8(*pcChar) < 0)
             return TTRUE;
+
+        if (!(lbl_800B6591[(TINT8)*pcChar] & 7) && *pcChar != '_')
+            return TTRUE;
+
         pcChar++;
+        iLength--;
     }
 
     return TFALSE;
@@ -145,7 +153,7 @@ TBOOL PPropertyWriter::Put(const PPropertyValue &a_rcValue, TINT a_iIndent)
     if (pType == PPropertyValue::TYPE_TPSTRING16)
         return Put(a_rcValue.GetTPString16());
 
-    if (pType == PPropertyValue::TYPE_STRING16 || pType == PPropertyValue::TYPE_STRING16A)
+    if (pType == PPropertyValue::TYPE_STRING16)
         return Put(a_rcValue.GetString16());
 
     if (pType == PPropertyValue::TYPE_PROPNAME)
@@ -238,7 +246,8 @@ TBOOL PPropertyWriter::Put(const TString8 &a_rcString)
         BufferCChar('"');
 
     const TCHAR *pcChar = a_rcString;
-    for (TINT i = a_rcString.Length(); i > 0; i--) {
+    TINT iLength = a_rcString.Length();
+    for (TINT i = 0; i < iLength; i++) {
         TCHAR cChar = *pcChar++;
         if (cChar == '"' || cChar == '\\')
             BufferCChar('\\');
@@ -276,34 +285,87 @@ TBOOL PPropertyWriter::Put(TBOOL a_bValue)
 
 TBOOL PPropertyWriter::PutToken(TFileLexer::TOKEN a_eType)
 {
-    TCHAR cSemi, cColon, cComma, cDot, cAsterisk, cDollar, cOpenSqr, cCloseSqr;
-    TCHAR cOpenBrace, cCloseBrace, cOpenParen, cCloseParen, cLess, cGreater, cEqual, cExclam, cHyphen;
-    TCHAR *pcChar;
-
     switch (a_eType) {
-        case TFileLexer::TOKEN_SEMI: cSemi = ';'; pcChar = &cSemi; break;
-        case TFileLexer::TOKEN_COLON: cColon = ':'; pcChar = &cColon; break;
-        case TFileLexer::TOKEN_COMMA: cComma = ','; pcChar = &cComma; break;
-        case TFileLexer::TOKEN_DOT: cDot = '.'; pcChar = &cDot; break;
-        case TFileLexer::TOKEN_ASTERISK: cAsterisk = '*'; pcChar = &cAsterisk; break;
-        case TFileLexer::TOKEN_DOLLAR: cDollar = '$'; pcChar = &cDollar; break;
-        case TFileLexer::TOKEN_OPENSQR: cOpenSqr = '['; pcChar = &cOpenSqr; break;
-        case TFileLexer::TOKEN_CLOSESQR: cCloseSqr = ']'; pcChar = &cCloseSqr; break;
-        case TFileLexer::TOKEN_OPENBRACE: cOpenBrace = '{'; pcChar = &cOpenBrace; break;
-        case TFileLexer::TOKEN_CLOSEBRACE: cCloseBrace = '}'; pcChar = &cCloseBrace; break;
-        case TFileLexer::TOKEN_OPENPAREN: cOpenParen = '('; pcChar = &cOpenParen; break;
-        case TFileLexer::TOKEN_CLOSEPAREN: cCloseParen = ')'; pcChar = &cCloseParen; break;
-        case TFileLexer::TOKEN_LESSTHAN: cLess = '<'; pcChar = &cLess; break;
-        case TFileLexer::TOKEN_GREATERTHAN: cGreater = '>'; pcChar = &cGreater; break;
-        case TFileLexer::TOKEN_EQUAL: cEqual = '='; pcChar = &cEqual; break;
-        case TFileLexer::TOKEN_EXCLAMATION: cExclam = '!'; pcChar = &cExclam; break;
-        case TFileLexer::TOKEN_HYPHEN: cHyphen = '-'; pcChar = &cHyphen; break;
+        case TFileLexer::TOKEN_SEMI: {
+            TCHAR cChar = ';';
+            return BufferCChar(cChar) != -1;
+        }
+        case TFileLexer::TOKEN_COLON: {
+            TCHAR cChar = ':';
+            return BufferCChar(cChar) != -1;
+        }
+        case TFileLexer::TOKEN_DOT: {
+            TCHAR cChar = '.';
+            return BufferCChar(cChar) != -1;
+        }
+        case TFileLexer::TOKEN_ASTERISK: {
+            TCHAR cChar = '*';
+            return BufferCChar(cChar) != -1;
+        }
+        case TFileLexer::TOKEN_COMMA: {
+            TCHAR cChar = ',';
+            return BufferCChar(cChar) != -1;
+        }
+        case TFileLexer::TOKEN_DOLLAR: {
+            TCHAR cChar = '$';
+            return BufferCChar(cChar) != -1;
+        }
+        case TFileLexer::TOKEN_OPENSQR: {
+            TCHAR cChar = '[';
+            return BufferCChar(cChar) != -1;
+        }
+        case TFileLexer::TOKEN_CLOSESQR: {
+            TCHAR cChar = ']';
+            return BufferCChar(cChar) != -1;
+        }
+        case TFileLexer::TOKEN_OPENBRACE: {
+            TCHAR cChar = '{';
+            return BufferCChar(cChar) != -1;
+        }
+        case TFileLexer::TOKEN_CLOSEBRACE: {
+            TCHAR cChar = '}';
+            return BufferCChar(cChar) != -1;
+        }
+        case TFileLexer::TOKEN_OPENPAREN: {
+            TCHAR cChar = '(';
+            return BufferCChar(cChar) != -1;
+        }
+        case TFileLexer::TOKEN_CLOSEPAREN: {
+            TCHAR cChar = ')';
+            return BufferCChar(cChar) != -1;
+        }
+        case TFileLexer::TOKEN_LESSTHAN: {
+            TCHAR cChar = '<';
+            return BufferCChar(cChar) != -1;
+        }
+        case TFileLexer::TOKEN_GREATERTHAN: {
+            TCHAR cChar = '>';
+            return BufferCChar(cChar) != -1;
+        }
+        case TFileLexer::TOKEN_EQUAL: {
+            TCHAR cChar = '=';
+            return BufferCChar(cChar) != -1;
+        }
+        case TFileLexer::TOKEN_EXCLAMATION: {
+            TCHAR cChar = '!';
+            return BufferCChar(cChar) != -1;
+        }
+        case TFileLexer::TOKEN_HYPHEN: {
+            TCHAR cChar = '-';
+            return BufferCChar(cChar) != -1;
+        }
         case TFileLexer::TOKEN_EOF:
-        case TFileLexer::TOKEN_INCLUDE: return TFALSE;
-        default: return TFALSE;
+        case TFileLexer::TOKEN_IDENT:
+        case TFileLexer::TOKEN_STRING:
+        case TFileLexer::TOKEN_INTEGER:
+        case TFileLexer::TOKEN_UINTEGER:
+        case TFileLexer::TOKEN_FLOAT:
+        case TFileLexer::TOKEN_COMMENT:
+        case TFileLexer::TOKEN_INCLUDE:
+            return TFALSE;
+        default:
+            return TFALSE;
     }
-
-    return BufferCChar(*pcChar) != -1;
 }
 
 TINT PPropertyWriter::BufferCChar(const TCHAR &a_rcChar)

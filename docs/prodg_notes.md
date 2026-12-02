@@ -176,6 +176,11 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   each as soon as it is ready (it can't rule out aliasing with the input).
 - **`mr r9, r3` at the start:** A function returning `*this` (`T &f()`)
   copies `this` out of `r3` even if it never calls anything.
+- **Switch trees and explicit cases:** cases that only `return` the default's
+  value still count in GCC's balanced compare tree. A run of adjacent ones
+  (`case A: case B: ... return TFALSE;`) becomes one range node that counts
+  twice, which moves the split point; at a leaf whose lower bound is already
+  known it is tested with a single `cmpwi` (PPropertyWriter::PutToken).
 - **A member reloaded in a long `if` chain:** CSE follows a limited number of
   branches, so a chain of `if (m_pType == X) return ...;` tests reloads
   `m_pType` partway down. Writing a group as separate `if`s with the same
