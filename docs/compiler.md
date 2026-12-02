@@ -57,7 +57,7 @@ differs between versions would. `configure.py` uses 3.7 (`PRODG_VERSION`) until 
 
 The first matches (`InitVM` from `initvm.c`, 30 functions of `AApplication`, up
 to 636 instructions long, and 38 of `TString8`) matched with all five versions.
-Since then, the per-unit notes in `prodg_notes.md` that tried every version on a
+Since then, the per-unit notes in `unit_notes.md` that tried every version on a
 function that still differs found the same difference in all five, so the
 version is still open. Run new matches with `tools/fncmp.py ... -v all`.
 

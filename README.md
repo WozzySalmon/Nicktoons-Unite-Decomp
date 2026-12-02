@@ -100,8 +100,8 @@ frames. It needs `dolphin-emu-nogui` on `PATH`.
 
 - `build/GNOE78/asm/` has the disassembly of every object.
 - `config/GNOE78/splits.txt` assigns address ranges to source files, and
-  `config/GNOE78/symbols.txt` names symbols. `docs/splits.md` and
-  `docs/symbols.md` describe both formats.
+  `config/GNOE78/symbols.txt` names symbols. `docs/dtk/splits.md` and
+  `docs/dtk/symbols.md` describe both formats.
 - Add a file to `configure.py` as `Object(NonMatching, "path.cpp")` inside a
   `GameLib(...)`, and switch it to `Matching` once the whole object matches.
 - `objdiff.json` is generated for [objdiff](https://github.com/encounter/objdiff).
@@ -114,8 +114,9 @@ frames. It needs `dolphin-emu-nogui` on `PATH`.
   [GameCube Loader](https://github.com/Cuyler36/Ghidra-GameCube-Loader) and run
   `tools/ghidra/AddVmtext.java` to add `vmtext.bin`. `tools/ghidra/ExportDtkSymbols.java`
   exports Ghidra's functions in `symbols.txt` format.
-- See `docs/compiler.md` for what is known about the compiler, and
-  `docs/prodg_notes.md` for its code generation rules and per-unit findings.
+- See `docs/README.md` for the documentation index (`docs/compiler.md` for the
+  compiler, `docs/prodg_notes.md` for ProDG codegen rules, `docs/toshi_engine.md`
+  for Toshi conventions, and `docs/unit_notes.md` for per-unit findings).
 
 ## License
 

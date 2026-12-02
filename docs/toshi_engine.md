@@ -1,0 +1,149 @@
+# Toshi engine and Nicktoons Unite! conventions
+
+Durable engine-level patterns for Blue Tongue's Toshi engine (between Toshi 1.0
+and 2.0) in *Nicktoons Unite!* (`GNOE78`).
+
+See [`prodg_notes.md`](prodg_notes.md) for ProDG (GCC 2.95) compiler rules and
+[`unit_notes.md`](unit_notes.md) for per-unit notes.
+
+## Reference Toshi repositories
+
+Three PC (MSVC) decomps of other Toshi games provide class names, layouts, and
+logic (never exact GameCube/ProDG codegen):
+
+- **OpenBarnyard** (`/root/tools/OpenBarnyard`, *Barnyard* 2006, Toshi 2.0):
+  largest engine coverage (~1,900 functions) and matching `AApplication` /
+  `TApplication` / `T*` / `A*` naming.
+- **OpenJPOG** (`/root/tools/OpenJPOG`, *Jurassic Park: Operation Genesis* 2003,
+  Toshi 1.0): older engine, closer in several places (e.g. `TObject.cpp` has the
+  same `TClass` layout, packed version word, and `~TClass` store order).
+- **OpenToshi** (`/root/tools/OpenToshi`, *de Blob* 2008): newer engine; useful
+  for AI/pathfinding classes (`AAINetwork`, `AAISteer`, `AAIMoveSolver`) and
+  one Wii texture file.
+
+Because *Nicktoons Unite!* sits between Toshi 1.0 and 2.0, check classes against
+both OpenJPOG and OpenBarnyard.
+
+## Toshi RTTI / class registration (`TClass`)
+
+Units that register a Toshi class construct a static `TClass` object
+(`ms_oClass`, size `0x30`) in their static initialiser and start with:
+`GetClass`, the two create functions, and static `InitialiseClass` /
+`DeinitialiseClass`.
+
+- **Macros** (`include/toshi/TObject.h`):
+  - `TDECLARE_CLASS()` declares the registration boilerplate inside the class.
+  - `TDEFINE_CLASS_NORUNTIME` defines them with create functions returning `TNULL`.
+  - `TDEFINE_CLASS` defines them with `new` and placement `new`.
+- **Inspection:** `tools/class_units.py [--simple] [UNIT]` lists each unit's
+  class, parent, version argument, and vtable slots.
+- **Version word:** `TClass`'s version argument is `(major << 16) | minor`
+  (usually `0x10000`; also `0`, `0x10001`, and `0x20000` for `TObject`).
+- **`GetClass` constness:** `GetClass` is `const` (as in OpenBarnyard; the
+  assembly cannot show it, only the mangled name `GetClass__C...`).
+- **Pure virtuals:** Pure virtual vtable slots point to `__pure_virtual`
+  (`0x80012EBC`).
+- **`.rodata` layout:** For a registered class, the vtable appears first in
+  `.rodata` after `"bad_alloc"`, followed by the class name string. (Exception:
+  `toshi/TObject.cpp` has `"TObject"` before its vtable, reproduced with a
+  never-emitted inline function referencing `"TObject"`.)
+- Minimal examples: `game/ANavigatingComponent.cpp` and
+  `game/AParticleEmitStrategy.cpp` (registration only); `game/ARandom.cpp`
+  (adds constructor and destructor).
+
+## Generated class stubs (`tools/gen_class_stubs.py`)
+
+`tools/gen_class_stubs.py` generated `NonMatching` placeholder sources for
+Toshi-class units; remaining stubs are tracked in
+`config/GNOE78/class_stubs.txt`. Use `--regen` to regenerate existing stubs.
+
+What stubs generate:
+- Class registration with a placeholder class of the right size, and renamed
+  boilerplate symbols (`GetClass`, empty initialise/deinitialise, `_GLOBAL_.I/.D`,
+  and `NORUNTIME` create functions).
+- Trivial destructors (`~T() {}` with vptr at 0 that store their vtable and call
+  the parent destructor), deriving from the parent and naming the class vtable
+  and parent destructor. Destructors appearing after the static initialiser are
+  inline (`virtual ~T() {}`).
+- Runtime create functions (`new T()` / `new (p) T()`) calling a constructor
+  declared with `__asm__("fn_...")` (not renamed) and cast to `TObject *`.
+  - `li r4, 0` before the call indicates a default argument (`T(TINT = 0)`).
+  - `addi r0, r3, N` with a null check after the call means `TObject` sits at
+    offset `N` after a data-bearing base class (stub uses `TStubBase18` etc.;
+    common offsets are `0x18`, `0x8`, `0x28`, `0x4`).
+
+When replacing a stub with real source:
+1. Remove the unit's line from `config/GNOE78/class_stubs.txt`.
+2. Fix stub limitations before linking:
+   - Stub vtables only declare stubbed slots (destructor matching only checks
+     the vtable symbol name, not all slots).
+   - Stub `_GLOBAL_.I/.D` names assume `GetClass` is the unit's first global
+     symbol — wrong whenever another global function precedes `GetClass`.
+   - Static initialisers don't pass strict mode until the unit owns its
+     `.rodata` (for the class name string).
+   - Split any oversized `ms_oClass` label in `symbols.txt` to `size:0x30`
+     before linking:
+     ```sh
+     grep "ms_oClass = .bss" config/GNOE78/symbols.txt | grep -v size:0x30
+     ```
+
+## Singletons (`TSingleton<T>`)
+
+- `TSingleton<T>` (`include/toshi/TSingleton.h`) stores its instance pointer in
+  a template static member (`_t10TSingleton1Z7ARandom.ms_pSingleton`), explicitly
+  initialised to `0`, so it lives in `.sdata`.
+- Under `-frepo`, it is emitted in the first unit that uses it (normally the
+  class's own unit): give that unit its 4-byte `.sdata` range in `splits.txt`
+  and `tools/prodg_cc.py` emits it there.
+
+## `.rodata` boundaries and `"bad_alloc"`
+
+- Most ProDG units start `.rodata` with `"bad_alloc"` because GCC's `<new>`
+  defines an inline `bad_alloc::what()` whose string is emitted when the header
+  is parsed. Put `#include <new>` (`include/new`) first in the unit to match.
+- A source file's `.rodata` runs from its `"bad_alloc"` to just before the next
+  file's `"bad_alloc"` (8-byte aligned if the file has a vtable or `double`,
+  4-byte aligned otherwise; multi-file units contain multiple `"bad_alloc"`s).
+- `objdiff` cannot pair unnamed compiler strings against dtk's `lbl_` labels, so
+  a unit's reported data percentage stays low; the final `main.dol: OK` /
+  `vmtext.bin: OK` check proves exact bytes.
+
+## Counted models: `AModelInstance` and `TRef`
+
+`AModelInstance` (`include/game/AModelInstance.h`, unit `game/Unk7F055728.cpp`)
+is a plain class with one virtual function — its destructor (`fn_7F05BB40`,
+vtable `lbl_8004F450`). Because it introduces the virtual, GCC 2.95 puts its
+vptr after its data at `0xB8` (`delete pModel` reads `lwz r9, 0xB8(r11)`), and
+its refcount sits at offset `0`.
+
+Every counted model pointer is a `TRef<AModelInstance>` (`include/toshi/TRef.h`):
+- Its destructor assigns null (`*this = TNULL`): the original stores `0` and
+  then tests it for increment even when known to be `0`.
+- `Destroy()` calls `m_pPtr->Delete()`. `AModelInstance::Delete()` is inline
+  `delete this` (null check + virtual destructor at `0xB8`). `TObject`
+  subclasses use `TObject`'s virtual `Delete()` (vtable slot 1, no null check).
+- Copy assignment re-reads the source `TRef`'s pointer after releasing the old
+  one (`AWeaponWaterSpray`'s `fn_7F19C988`).
+- Declare counted model members as `TRef<AModelInstance> m_pX;` and assign
+  `m_pX = p;` / `m_pX = TNULL;` rather than manual refcounting.
+
+## Core Toshi types and idioms
+
+- **Allocations (`new` / `delete`):** Every `new` inlines Toshi's allocator
+  `TMalloc(size, 0, 0, -1)`, and `delete` of a class without a destructor calls
+  Toshi's free (`include/toshi/TMemory.h`). The size in `li r3, N` must match,
+  so unknown classes need padding to their exact size.
+- **`TBOOL` comparisons:** Toshi compares `TBOOL` values explicitly with
+  `== TTRUE` (`cmpwi rX, 1`), not plain `if (b)` (`cmpwi rX, 0`). GCC may hold
+  the result in a saved condition register across calls (`cmpwi cr4, ...` with
+  `mfcr`/`mtcrf` in prologue/epilogue).
+- **`T2DynamicVector<T>`:** Unlike OpenBarnyard's, *Nicktoons Unite!*'s
+  `T2DynamicVector<T>` has a virtual destructor: its vptr is at `0x14` and the
+  object size is `0x18`.
+- **Walking entity component lists (`ANTWorldEntity::m_oRoot`):** A component's
+  list node sits at offset `4`. Convert node to component with
+  `(T *)((TUINT8 *)pNode - 4)` — a reference cast or inline helper changes
+  register allocation and stack frames (likely a macro in the original).
+- **`TPString8` / `TPString16`:** `Create(...)` is a `static` member returning
+  by value (caller passes return-slot address in `r3`, pool in `r4`). See
+  `toshi/TPString8.cpp` in [`unit_notes.md`](unit_notes.md) for details.

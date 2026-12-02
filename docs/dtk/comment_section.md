@@ -2,7 +2,7 @@
 
 > From [dtk-template](https://github.com/encounter/dtk-template), unchanged apart from this note
 > and its links. It is written for games built with Metrowerks (`mwcc`/`mwld`). This game's own
-> code is built with SN ProDG (see `compiler.md`); only the Nintendo SDK in it is Metrowerks code.
+> code is built with SN ProDG (see `../compiler.md`); only the Nintendo SDK in it is Metrowerks code.
 
 Files built with `mwcc` contain a `.comment` section:
 
