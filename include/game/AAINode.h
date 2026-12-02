@@ -19,12 +19,12 @@ public:
         MOVETYPE_Jump,
     };
 
-    AAILink(AAINode *a_pNodeA, AAINode *a_pNodeB)
+    AAILink(AAINode *a_pNodeA, AAINode *a_pNodeB, MOVETYPE a_eMoveType = MOVETYPE_Walk)
     {
         m_pNodeA = a_pNodeA;
         m_pNodeB = a_pNodeB;
         m_uiFlags = 0;
-        m_uiMoveType = 0;
+        m_uiMoveType = a_eMoveType;
     }
 
     TBOOL IsFlagged(TUINT8 a_uiFlag) const { return (m_uiFlags & a_uiFlag) != 0; }
@@ -65,6 +65,10 @@ public:
     // The link to a_pNode (TNULL if they aren't linked).
     AAILink *GetLinkTo(AAINode *a_pNode) __asm__("fn_7F1B498C");
 
+    TBOOL IsFlagged(TUINT16 a_uiFlag) const { return (m_uiFlags & a_uiFlag) != 0; }
+    void SetFlag(TUINT16 a_uiFlag) { m_uiFlags |= a_uiFlag; }
+    void ClearFlag(TUINT16 a_uiFlag) { m_uiFlags &= ~a_uiFlag; }
+
     TUINT8 m_aUnk04[0xC];          // 0x04..0x0F
     TVector4 m_vPosition;          // 0x10
     TUnk7F0B4748Vector m_oLinks;   // 0x20..0x33
@@ -77,7 +81,7 @@ public:
 };
 
 // The 2D hash of the network's nodes (OpenToshi's AAINodeHash), in
-// game/AAISteer.cpp and not decompiled yet. Its pointer is lbl_80195CA0.
+// game/AAISteer.cpp and not decompiled yet (0x4FC0 bytes).
 class AAINodeHash : public TSingleton<AAINodeHash> {
 public:
     // A node found by VicinityHashCompare and its squared distance.
@@ -94,6 +98,9 @@ public:
     void Release(AAINode *a_pNode) __asm__("fn_7F1B50C8");
     NodeRef *VicinityHashCompare(const TVector4 &a_rvPosition, TFLOAT a_fRange, TUINT &a_ruiNumNodes, TUINT a_uiMaxNodes,
                                  TUINT8 a_uiNodeMaskFlags) __asm__("fn_7F1B5220");
+
+    // 0x0000 is TSingleton (an empty base takes a word here).
+    TUINT32 m_aUnk[0x4FBC / 4]; // 0x0004..0x4FBF: not known yet
 };
 
 #endif

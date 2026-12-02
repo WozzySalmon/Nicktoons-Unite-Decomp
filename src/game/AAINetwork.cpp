@@ -10,6 +10,9 @@
 #include "game/Unk7F28E5DC.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TMemory.h"
+#include "toshi/TString8.h"
+#include "toshi/TTRB.h"
+#include "toshi/TUtil.h"
 
 extern TUnk80196104 *lbl_80196104;
 
@@ -201,6 +204,17 @@ AStarNode *AAINetwork::FindNodeInList(AAINode *a_pNode, T2SList<AStarNode> &a_rL
     return TNULL;
 }
 
+T2SList<AStarNode>::Iterator AAINetwork::FindInList(AStarNode *a_pNode, T2SList<AStarNode> &a_rList)
+{
+    T2SList<AStarNode>::Iterator end = a_rList.End();
+    T2SList<AStarNode>::Iterator it = a_rList.Begin();
+    for (; it != end; it++) {
+        if (it == a_pNode)
+            return it;
+    }
+    return TNULL;
+}
+
 TFLOAT AAINetwork::AStarHeuristic(AStarNode *a_pNode, AAINode *a_pGoal)
 {
     return TVector4::Distance(a_pNode->node->m_vPosition, a_pGoal->m_vPosition);
@@ -222,4 +236,147 @@ TFLOAT AAINetwork::MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ANTWorldEntity *a_
         fCost += 10000.0f;
 
     return fCost;
+}
+
+TBOOL AAINetwork::Load(const TString8 &a_rFileName)
+{
+    TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
+    lbl_80196104->Unk7F2AF7D0(1);
+
+    Clear();
+
+    if (m_pNodeHash)
+        delete m_pNodeHash;
+    m_pNodeHash = TNULL;
+
+    TBOOL bLoaded = TTRUE;
+    TTRB oTRB;
+    TUINT32 uiVersion = 0;
+
+    if (oTRB.Load(a_rFileName, 0) == TTRB::ERROR_OK) {
+        Header *pHeader = (Header *)oTRB.GetSymbolAddress("Header");
+        uiVersion = pHeader->uiVersion;
+
+        AAINode **ppNodes = new AAINode *[MAX_FILE_NODES];
+        TUtil::MemClear(ppNodes, MAX_FILE_NODES * sizeof(AAINode *));
+
+        LoadNodes(pHeader->pNodes, pHeader->iNodeCount, ppNodes, MAX_FILE_NODES, uiVersion);
+        TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
+        lbl_80196104->Unk7F2AF7D0(1);
+
+        LoadLinks(pHeader->pLinks, pHeader->iLinkCount, ppNodes, MAX_FILE_NODES, uiVersion);
+        TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
+        lbl_80196104->Unk7F2AF7D0(1);
+
+        if (ppNodes)
+            delete[] ppNodes;
+    } else {
+        bLoaded = TFALSE;
+    }
+
+    TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
+    lbl_80196104->Unk7F2AF7D0(1);
+
+    if (bLoaded) {
+        TFLOAT fMin = -2000.0f;
+        TFLOAT fMax = 2000.0f;
+        m_pNodeHash = new AAINodeHash(fMin, fMin, fMax, fMax, 32, 32);
+
+        for (T2SList<AAINode>::Iterator it = m_pNodes->Begin(); it != T2SList<AAINode>::Iterator(m_pNodes->End()); it++) {
+            AAINode *pNode = it;
+            m_pNodeHash->Hash(pNode);
+
+            // Version 0 files have the meaning of flag 8 the other way round.
+            if (uiVersion == 0) {
+                if (!pNode->IsFlagged(8))
+                    pNode->SetFlag(8);
+                else
+                    pNode->ClearFlag(8);
+            }
+        }
+    }
+
+    return bLoaded;
+}
+
+void AAINetwork::LoadLinks(LinkData *a_pLinks, TINT a_iCount, AAINode **a_ppNodes, TINT a_iMaxNodes,
+                           TUINT32 a_uiVersion)
+{
+    for (TINT i = 0; i < a_iCount; i++) {
+        if (i == 5000) {
+            TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
+            lbl_80196104->Unk7F2AF7D0(1);
+        }
+
+        AAINode *pNodeA = a_ppNodes[a_pLinks[i].iNodeA];
+        AAINode *pNodeB = a_ppNodes[a_pLinks[i].iNodeB];
+        AAILink *pLink = new AAILink(pNodeA, pNodeB, a_pLinks[i].eMoveType);
+        pLink->m_uiFlags = a_pLinks[i].uiFlags;
+
+        pNodeA->AddLink(pLink);
+        pNodeB->AddLink(pLink);
+        m_pLinks->PushBack(pLink);
+    }
+}
+
+void AAINetwork::LoadNodes(NodeData *a_pNodes, TINT a_iCount, AAINode **a_ppNodes, TINT a_iMaxNodes,
+                           TUINT32 a_uiVersion)
+{
+    TUINT16 uiVersion = a_uiVersion >> 16;
+    TUINT8 uiFlags = a_uiVersion;
+
+    for (TINT i = 0; i < a_iCount; i++) {
+        TUINT32 uiNodeFlags = a_pNodes[i].uiFlags;
+        TUINT32 uiID = a_pNodes[i].uiID;
+        // Built from the components (the copy constructor gives other code).
+        const TVector4 &rvFilePosition = a_pNodes[i].vPosition;
+        TVector4 vPosition(rvFilePosition.x, rvFilePosition.y, rvFilePosition.z, rvFilePosition.w);
+        TUINT8 uiNumLinks = 16;
+
+        if ((uiVersion == 1 && uiFlags != 0) || uiVersion > 1)
+            uiNumLinks = a_pNodes[i].uiLinksCount;
+
+        AAINode *pNode = new AAINode(uiID, uiNumLinks);
+        pNode->m_uiFlags = uiNodeFlags;
+        pNode->ClearFlag(0x80);
+        pNode->m_vPosition = vPosition;
+        pNode->m_uiSegmentID = a_pNodes[i].uiSegmentID;
+        m_pNodes->PushBack(pNode);
+
+        if (uiID > m_uiNextNodeID)
+            m_uiNextNodeID = uiID + 1;
+
+        a_ppNodes[pNode->m_uiID] = pNode;
+    }
+}
+
+void AAINetwork::Unk7F1AFBB8()
+{
+}
+
+void AAINetwork::Unk7F1AFBBC()
+{
+    T2SList<AAINode>::Iterator it = m_pNodes->Begin();
+    T2SList<AAINode>::Iterator end = m_pNodes->End();
+    for (; it != end; it++)
+        Unk7F1B0608(it);
+}
+
+void AAINetwork::Unk7F1AFC2C()
+{
+    T2SList<AAINode>::Iterator it = m_pNodes->Begin();
+    while (it != T2SList<AAINode>::Iterator(m_pNodes->End())) {
+        AAINode *pNode = it;
+        it++;
+        if (pNode->IsFlagged(2))
+            DeleteNode(pNode);
+    }
+}
+
+void AAINetwork::Unk7F1AFCB4()
+{
+    T2SList<AAINode>::Iterator it = m_pNodes->Begin();
+    T2SList<AAINode>::Iterator end = m_pNodes->End();
+    for (; it != end; it++)
+        Unk7F1B059C(it);
 }

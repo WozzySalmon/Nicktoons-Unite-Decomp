@@ -33,6 +33,36 @@ public:
     typedef AAINodeHash::NodeRef SortedNodeRef;
     typedef T2Vector<SortedNodeRef, MAX_NODES> ClosestNodes;
 
+    // The most nodes a network file can hold (the size of Load's table from
+    // a node's id to the node).
+    enum { MAX_FILE_NODES = 32000 };
+
+    // A node of a network file (0x1C bytes).
+    struct NodeData {
+        TUINT32 uiID;         // 0x00
+        TUINT32 uiFlags;      // 0x04
+        TVector4 vPosition;   // 0x08
+        TUINT8 uiSegmentID;   // 0x18
+        TUINT8 uiLinksCount;  // 0x19: in version 1 with a flag, and later
+    };
+
+    // A link of a network file (0x10 bytes).
+    struct LinkData {
+        TINT iNodeA;          // 0x00
+        TINT iNodeB;          // 0x04
+        TUINT32 uiFlags;      // 0x08
+        AAILink::MOVETYPE eMoveType; // 0x0C
+    };
+
+    // The "Header" symbol of a network file.
+    struct Header {
+        TUINT32 uiVersion;    // 0x00: low byte flags, high word version
+        TINT iNodeCount;      // 0x04
+        TINT iLinkCount;      // 0x08
+        LinkData *pLinks;     // 0x0C
+        NodeData *pNodes;     // 0x10
+    };
+
     AAINetwork();
     ~AAINetwork();
 
@@ -64,11 +94,30 @@ public:
     AAILink *FindLink(AAINode *a_pNode);
 
     static AStarNode *FindNodeInList(AAINode *a_pNode, T2SList<AStarNode> &a_rList);
+    // The position of a_pNode in a_rList (TNULL if it isn't there).
+    static T2SList<AStarNode>::Iterator FindInList(AStarNode *a_pNode, T2SList<AStarNode> &a_rList);
 
     TFLOAT AStarHeuristic(AStarNode *a_pNode, AAINode *a_pGoal);
     TFLOAT MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ANTWorldEntity *a_pEntity, TUINT8 a_uiStaleFlags);
 
+    // Does nothing (the network editor and fn_7F06AE18 call it).
+    void Unk7F1AFBB8();
+    // Deletes the links flagged 1 of every node.
+    void Unk7F1AFBBC();
+    // Deletes the nodes flagged 2.
+    void Unk7F1AFC2C();
+    // Deletes every link.
+    void Unk7F1AFCB4();
+    // Deletes every link of a_pNode (not decompiled yet).
+    void Unk7F1B059C(AAINode *a_pNode) __asm__("fn_7F1B059C");
+    // Deletes the links flagged 1 of a_pNode (not decompiled yet).
+    void Unk7F1B0608(AAINode *a_pNode) __asm__("fn_7F1B0608");
+
+    // Replaces the network with the one in the file; TFALSE when the file
+    // can't be loaded.
     TBOOL Load(const TString8 &a_rFileName);
+    void LoadLinks(LinkData *a_pLinks, TINT a_iCount, AAINode **a_ppNodes, TINT a_iMaxNodes, TUINT32 a_uiVersion);
+    void LoadNodes(NodeData *a_pNodes, TINT a_iCount, AAINode **a_ppNodes, TINT a_iMaxNodes, TUINT32 a_uiVersion);
 
     T2SList<AAILink> *m_pLinks;                      // 0x0004
     T2SList<AAINode> *m_pNodes;                      // 0x0008
