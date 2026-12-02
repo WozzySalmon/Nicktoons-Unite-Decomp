@@ -276,7 +276,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     padding: 20px 16px 40px;
   }
   .page {
-    max-width: 1120px;
+    max-width: 1400px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -1006,11 +1006,23 @@ function openUnitDrill(uidx, focusFnIdx) {
   drillPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
+let lastCanvasAvail = 0;
+function relayoutCanvas(force) {
+  const avail = Math.max(320, canvas.parentElement.clientWidth - 22);
+  if (!force && avail === lastCanvasAvail) return;
+  lastCanvasAvail = avail;
+  layoutCanvas();
+  renderBaseCanvas();
+  presentCanvas();
+}
+
 refreshPalette();
-layoutCanvas();
-renderBaseCanvas();
-presentCanvas();
-window.addEventListener("resize", () => { layoutCanvas(); renderBaseCanvas(); presentCanvas(); });
+relayoutCanvas(true);
+window.addEventListener("resize", () => relayoutCanvas(false));
+if (typeof ResizeObserver !== "undefined") {
+  new ResizeObserver(() => relayoutCanvas(false)).observe(canvas.parentElement);
+}
+requestAnimationFrame(() => relayoutCanvas(false));
 </script>
 </body>
 </html>
