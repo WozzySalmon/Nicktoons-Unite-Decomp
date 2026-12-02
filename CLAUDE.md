@@ -81,7 +81,8 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
    `.data` and `.bss` ranges in `splits.txt` (split any `symbols.txt` label that
    crosses a range end), then `ninja` must still print both `OK`s, and
    `tools/check_link.py` must find no missing names (Bustin' Out's notes say SN's
-   linker resolves a missing symbol to 0 without an error). `tools/link_unit.py
+   linker resolves a missing symbol to 0 without an error; here it has also
+   stopped with exit code 99 and no message, see `docs/prodg_notes.md`). `tools/link_unit.py
    LINK.json` makes these edits (unit rename, ranges, label splits, symbol
    renames, configure.py) from a small JSON file and refuses ranges that
    overlap another unit's; its docstring has the format. Linked units are marked `Matching` in `configure.py`.
@@ -111,7 +112,8 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
      OpenBarnyard (the code can't show it; the mangled names carry it).
      A pure virtual slot holds `__pure_virtual` (`0x80012EBC`).
    - `tools/gen_class_stubs.py` gave 490 of those units a stub source
-     (listed in `config/GNOE78/class_stubs.txt`, NonMatching): only the class
+     (NonMatching; the 26 still left are listed in
+     `config/GNOE78/class_stubs.txt`): only the class
      registration, with a placeholder class of the right size, and the
      functions renamed in `symbols.txt`. Their `GetClass`, empty initialise
      functions, `_GLOBAL_.I/.D` and (NORUNTIME) create functions match. When
@@ -131,18 +133,20 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
      (`T() __asm__("fn_7F05DCF4");`, not renamed) and casts the result to
      `TObject *`. A `li r4, 0x0` before the call is a default argument
      (`T(TINT = 0)`). An `addi r0, r3, N` after it (with a null check)
-     means TObject sits at N, after a base class with data: the 193 such
-     classes derive from an N-byte placeholder base (`TStubBase18`...),
-     then TObject. N is 0x18 in 135 of them, then 0x8, 0x28 and 0x4. `--regen` rewrites the existing stubs. Skipped: the
+     means TObject sits at N, after a base class with data: such classes
+     derive from an N-byte placeholder base (`TStubBase18`...), then
+     TObject (N was 0x18 in most of them, else 0x8, 0x28 or 0x4). `--regen`
+     rewrites the existing stubs. Skipped: the
      two units whose create function is in another unit. The static
      initialiser doesn't pass strict mode in any stub: the class names are
      strings, which need the unit's `.rodata` (see above). Limits to fix
      when a stub becomes real source: its vtables have only the slots it
      declares (the destructor's match checks only the vtable's name); its
      `_GLOBAL_.I/.D` names assume `GetClass` is the file's first global
-     symbol, which is wrong in the 76 units where other functions come
-     first; and 13 `ms_oClass` labels in `symbols.txt` are longer than a
-     `TClass` (0x30 bytes) and must be split before the unit is linked.
+     symbol, which is wrong in units where other functions come first; and
+     some `ms_oClass` labels in `symbols.txt` are longer than a `TClass`
+     (0x30 bytes) and must be split before the unit is linked (6 left:
+     `grep "ms_oClass = .bss" config/GNOE78/symbols.txt | grep -v size:0x30`).
    - A singleton (`TSingleton<T>`, `include/toshi/TSingleton.h`) keeps its
      pointer in a template static member, `_t10TSingleton1Z7ARandom.ms_pSingleton`,
      explicitly set to 0, so in `.sdata`. With `-frepo` it is defined in the
@@ -155,7 +159,10 @@ byte for byte. See `README.md` for the setup and `docs/compiler.md` for the comp
      leaving their strings (and float constants, which come after the
      static initialiser's). Declare such functions `TSTRIPPED` in the class
      and define them `inline` after it (`game/ALoadTimeProfiler.cpp`, ten
-     strings; `game/ASSeqFlag.cpp`, an inline constructor).
+     strings; `game/ASSeqFlag.cpp`, an inline constructor). When other units
+     include the class's header, define them in the unit's `.cpp` instead:
+     inline definitions in a shared header put their strings into every unit
+     that includes it (`game/PPropertyWriter.cpp`).
      `toshi/TObject.cpp` has `"TObject"` before its vtable; a never-emitted
      inline function that uses the string gives that order (the real one is
      unknown).

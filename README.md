@@ -18,16 +18,17 @@ No game files are included. You need your own copy of the game.
 
 - The build splits the game into objects, relinks them with the original SN
   linker, and both `main.dol` and `vmtext.bin` come out byte-identical.
-- Most of the work so far is in the Toshi engine (`src/toshi/`): about 80% of
-  its code matches, and 42 of its 55 files are linked from source. The game
-  code (`src/game/`) is at about 5%, with 8 files linked.
+- At the last count (the end of a `ninja` build), the Toshi engine
+  (`src/toshi/`) had 67% of its code matching and 61 of its 91 files linked
+  from source; the game code (`src/game/`) had 25%, with 167 of 487 files
+  linked. In all, 8,766 of 17,953 functions match.
 - Units marked `Matching` in `configure.py` are linked from source, with their
   data; every other unit is still linked from the original bytes. Functions
   count as matching only in objdiff's strict mode (every call and data target
   checked).
-- About 480 game units register a Toshi class. Each has a generated stub
-  source with only that registration (`config/GNOE78/class_stubs.txt`,
-  `tools/gen_class_stubs.py`), replaced by real source when it is decompiled.
+- 496 units register a Toshi class. Each one got a generated stub source with
+  only that registration (`tools/gen_class_stubs.py`), replaced by real source
+  when it is decompiled; 26 stubs are left (`config/GNOE78/class_stubs.txt`).
 - `ninja` prints the current numbers at the end of every build, and
   `build/GNOE78/progress.html` shows them per function.
 - The disc has no symbol map. Function names come from Ghidra's analysis

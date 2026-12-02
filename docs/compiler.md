@@ -36,8 +36,8 @@ The build's compiler pack (`build/compilers/ProDG/`) has these versions:
 
 All five produce the same prologue/epilogue shape as the game
 (`stwu r1; mflr r0; stmw rN` and `lmw` to restore), so that doesn't separate
-them. The first matched functions with register-allocation or scheduling
-differences will. `configure.py` uses 3.7 (`PRODG_VERSION`) until then.
+them. A function whose register allocation or scheduling
+differs between versions would. `configure.py` uses 3.7 (`PRODG_VERSION`) until then.
 
 ## Flags
 
@@ -55,9 +55,11 @@ differences will. `configure.py` uses 3.7 (`PRODG_VERSION`) until then.
 - **RTTI:** off. That is ProDG's default, so it only shows that `-frtti` wasn't
   passed. Slot 0 of every vtable is empty.
 
-Every function matched so far (`InitVM` from `initvm.c`, 30 functions of
-`AApplication`, up to 636 instructions long, and 38 of `TString8`) matches with all
-five versions, so the version is still open. Run new matches with `tools/fncmp.py ... -v all`.
+The first matches (`InitVM` from `initvm.c`, 30 functions of `AApplication`, up
+to 636 instructions long, and 38 of `TString8`) matched with all five versions.
+Since then, the per-unit notes in `prodg_notes.md` that tried every version on a
+function that still differs found the same difference in all five, so the
+version is still open. Run new matches with `tools/fncmp.py ... -v all`.
 
 Still to test as functions get matched, based on the other ProDG GameCube decomps:
 
