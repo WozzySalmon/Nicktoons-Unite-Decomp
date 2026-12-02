@@ -8,6 +8,7 @@
 class TUnk7F057970 {
 public:
     TUnk7F057970() __asm__("fn_7F057970");
+    void Unk7F0592D4(TFLOAT a_fDeltaTime) __asm__("fn_7F0592D4");
     void Init(TINT a_iUnk) __asm__("fn_7F057E34");
 
     TUINT8 m_aUnk00[0x1A0];

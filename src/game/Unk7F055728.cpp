@@ -6,6 +6,9 @@
 #include "game/TUnk7F057970.h"
 #include "game/TUnk80195870.h"
 #include "game/ACamera.h"
+#include "game/ASSeqController.h"
+#include "game/ATerrainInterface.h"
+#include "game/TUnk80195C20.h"
 #include "game/AFXShader.h"
 #include "game/ASkinShader.h"
 #include "game/AStaticInstanceShader.h"
@@ -505,5 +508,109 @@ void TUnk7F055728::Unk7F0566D0(TINT a_iIndex, TFLOAT)
     Unk7F03540C(&oUnk, pViewport);
     pViewport->End();
     pRenderer->Unk7F2B145C();
+    pRenderer->SetCurrentContext(pOld);
+}
+
+void Unk7F16D528(TUnk80195C20 *a_pThis) __asm__("fn_7F16D528");
+void Unk7F1D8CD0(void *a_pThis) __asm__("fn_7F1D8CD0");
+void Unk7F05FE2C(TUnk7F05EF50 *a_pThis) __asm__("fn_7F05FE2C");
+void Unk7F21F6E0(void *a_pThis) __asm__("fn_7F21F6E0");
+void Unk7F05A07C(TUnk80195870 *a_pThis) __asm__("fn_7F05A07C");
+void Unk7F0587AC(TUnk7F057970 *a_pThis) __asm__("fn_7F0587AC");
+extern void *lbl_80195D30 __asm__("lbl_80195D30");
+extern void *lbl_80195DF0 __asm__("lbl_80195DF0");
+extern TINT lbl_8019585C __asm__("lbl_8019585C");
+
+// Renders the world through the camera object into the main viewport:
+// sets the camera and the fog up, then lets the managers draw.
+void TUnk7F055728::Unk7F05633C(TFLOAT a_fDeltaTime)
+{
+    Unk7F2B2580(m_pUnk8, 1);
+    if (g_oTheApp.m_unk78 == 0) {
+        TINT iData;
+        m_oEmitter.Throw(&iData);
+        Unk7F05FD70(lbl_801958A0, a_fDeltaTime);
+    }
+    TRenderInterface *pRenderer = TRenderInterface::ms_pSingleton;
+    TViewport *pViewport = m_pUnk8;
+    TCameraObject *pCamera = m_pUnkC;
+    TMatrixStack *pStack = &pRenderer->m_oMatrixStack;
+    TRenderContext *pOld = pRenderer->GetCurrentContext();
+    pRenderer->SetCurrentContext(pViewport->m_pRenderCtx);
+    pStack->Unk7F055528();
+    pStack->Top().Identity();
+    pViewport->Begin();
+    pCamera->Render();
+    pStack->Unk7F055548(pViewport->m_pRenderCtx->m_oWorldViewMatrix);
+    TCameraObject *pOldCamera = pViewport->m_pRenderCtx->m_pCamera;
+    pViewport->m_pRenderCtx->m_pCamera = pCamera;
+    TINT iUnk74 = g_oTheApp.m_unk74;
+    TRenderContext *pContext = TRenderInterface::ms_pSingleton->GetCurrentContext();
+    pContext->SetModelViewMatrix(pContext->m_oWorldViewMatrix);
+    TPlane aPlanes[6];
+    pContext->GetWorldPlanes(aPlanes, 6);
+    TUnk7F01FCE8::ms_pSingleton->GetUnk4()->Unk7F01F920((TVector4 *)aPlanes, 6);
+    if (iUnk74 != 0) {
+        TUnk80195864 *pLight = lbl_80195864;
+        TINT iR = pLight->m_aucUnk18[0];
+        TINT iG = pLight->m_aucUnk18[1];
+        TINT iB = pLight->m_aucUnk18[2];
+        TVector4 &rFog = pContext->m_FogColor;
+        rFog.x = (TFLOAT)iR * (1.0f / 255.0f);
+        rFog.w = 0.0f;
+        rFog.y = (TFLOAT)iG * (1.0f / 255.0f);
+        rFog.z = (TFLOAT)iB * (1.0f / 255.0f);
+        pContext->SetFogDistance(m_fUnk14 * pLight->m_fUnk10, m_fUnk14 * pLight->m_fUnk14);
+        TBOOL bFog = TTRUE;
+        if (pLight->m_ucUnk30 == 0)
+            bFog = TFALSE;
+        if (bFog)
+            pContext->m_eFlags |= TRenderContext::FLAG_FOG;
+        else
+            pContext->m_eFlags &= ~TRenderContext::FLAG_FOG;
+        TBOOL bSeq = TTRUE;
+        if (ASSeqController::ms_pSingleton == TNULL)
+            bSeq = TFALSE;
+        if (bSeq && ASSeqController::ms_pSingleton->m_iUnk7C != 0)
+            pContext->SetFogDistance(m_fUnk14 * ASSeqController::ms_pSingleton->m_fUnk80,
+                                     m_fUnk14 * ASSeqController::ms_pSingleton->m_fUnk84);
+        m_pUnk8->SetBackgroundColor(pLight->m_aucSource1[0], pLight->m_aucSource1[1], pLight->m_aucSource1[2], 0x80);
+        Unk7F055888();
+        TBOOL bUnk1 = TTRUE;
+        if (TUnk80195C20::ms_pSingleton == TNULL)
+            bUnk1 = TFALSE;
+        if (bUnk1)
+            Unk7F16D528(TUnk80195C20::ms_pSingleton);
+        TBOOL bUnk2 = TTRUE;
+        if (lbl_80195D30 == TNULL)
+            bUnk2 = TFALSE;
+        if (bUnk2)
+            Unk7F1D8CD0(lbl_80195D30);
+        Unk7F05FE2C(lbl_801958A0);
+        TBOOL bModels = TTRUE;
+        if (TUnk80195870::ms_pSingleton == TNULL)
+            bModels = TFALSE;
+        if (bModels)
+            Unk7F05A07C(TUnk80195870::ms_pSingleton);
+        ATerrainInterface::ms_pSingleton->Unk7F046804();
+        if (m_pUnk4C != TNULL && lbl_80195864->m_ucUnk31 != 0) {
+            m_pUnk4C->Unk7F0592D4(a_fDeltaTime);
+            Unk7F0587AC(m_pUnk4C);
+        }
+    }
+    if (lbl_8019585C == 0) {
+        TBOOL bTerrain = TTRUE;
+        if (ATerrainInterface::ms_pSingleton == TNULL)
+            bTerrain = TFALSE;
+        if (bTerrain == TTRUE)
+            ATerrainInterface::ms_pSingleton->Unk7F046804();
+    }
+    Unk7F21F6E0(lbl_80195DF0);
+    pViewport->m_pRenderCtx->m_pCamera = pOldCamera;
+    pStack->Pop();
+    pViewport->End();
+    pRenderer->Unk7F2B145C();
+    m_pUnk10->Begin();
+    m_pUnk10->End();
     pRenderer->SetCurrentContext(pOld);
 }
