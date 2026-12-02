@@ -133,7 +133,7 @@ TUnk7F05EF50::TUnk7F05EF50()
 TUnk7F05EF50::~TUnk7F05EF50()
 {
     if (TUnk80195870::ms_pSingleton)
-        TUnk80195870::ms_pSingleton->Unk7F059E14(3);
+        delete TUnk80195870::ms_pSingleton;
     if (lbl_80195844)
         lbl_80195844->Unk7F053870(3);
     Unk7F05F45C();
