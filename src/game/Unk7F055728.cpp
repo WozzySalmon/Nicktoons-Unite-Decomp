@@ -6,6 +6,10 @@
 #include "game/TUnk7F057970.h"
 #include "game/TUnk80195870.h"
 #include "game/ACamera.h"
+#include "game/ALetterBoxHudElement.h"
+#include "game/AMultiViewportManager.h"
+#include "game/TUnk7F05EF50.h"
+#include "game/TUnkGUIElement.h"
 #include "game/AFXShaderHAL.h"
 #include "game/AKeyFrameLibraryManager.h"
 #include "game/AModelLoader.h"
@@ -322,4 +326,99 @@ TBOOL TUnk7F055728::Unk55CD0()
         pContext->m_eFlags &= ~TRenderContext::FLAG_FOG;
     Unk7F057580();
     return TTRUE;
+}
+
+// The renderer's slots as the update uses them (slot 5 takes the frame time).
+class TRenderInterfaceSlots {
+public:
+    virtual void Unk00() = 0;
+    virtual void Unk01() = 0;
+    virtual void Unk02() = 0;
+    virtual void Unk03() = 0;
+    virtual void Unk04() = 0;
+    virtual void Unk05(TFLOAT a_fDeltaTime) = 0;
+    virtual void Unk06() = 0;
+    virtual void Unk07() = 0;
+};
+
+class TUnk7F2B38EC {
+public:
+    static void Unk7F2B3964() __asm__("Unk7F2B3964__12TUnk7F2B38EC");
+};
+
+void Unk7F292D00(TMatrix44 *a_pMatrix, const TMatrix44 *a_pOther) __asm__("fn_7F292D00");
+void Unk7F2B2580(TViewport *a_pViewport, TINT a_iUnk) __asm__("fn_7F2B2580");
+void Unk7F2BA864(TUnk7F2BA68C *a_pGUI) __asm__("fn_7F2BA864");
+void Unk7F05FD70(TUnk7F05EF50 *a_pManager, TFLOAT a_fDeltaTime) __asm__("fn_7F05FD70");
+// The viewport manager's update, which the original calls with the frame time in f1.
+void Unk7F055258(AMultiViewportManager *a_pManager, TFLOAT a_fDeltaTime) __asm__("Unk7F055258__21AMultiViewportManager");
+extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AMultiViewportManager *lbl_80195850 __asm__("lbl_80195850");
+
+// The per-frame update: renders the world through the camera (or the
+// split-screen viewports) and the GUI.
+void TUnk7F055728::Update(TFLOAT a_fDeltaTime)
+{
+    if (m_iUnk58 != 0) {
+        m_iUnk58 = 0;
+        return;
+    }
+    TINT iUnk74 = g_oTheApp.m_unk74;
+    TRenderInterfaceSlots *pRenderer = (TRenderInterfaceSlots *)TRenderInterface::ms_pSingleton;
+    AMoviePlayerSlots *pSingleton = AMoviePlayerSlots::ms_pSingleton;
+    TBOOL bPlayer = TTRUE;
+    if (pSingleton == TNULL)
+        bPlayer = TFALSE;
+    AMoviePlayerSlots *pPlayer = TNULL;
+    if (bPlayer)
+        pPlayer = pSingleton;
+    TINT iMovie = 0;
+    if (pPlayer != TNULL) {
+        if (pPlayer->Unk05() != 0)
+            iMovie = 1;
+    }
+    Unk7F056314();
+    TUnk7F2B38EC::Unk7F2B3964();
+    pRenderer->Unk05(a_fDeltaTime);
+    pRenderer->Unk06();
+    if (iMovie == 1)
+        Unk7F0567A8(a_fDeltaTime);
+    if (iUnk74 == 1 && iMovie == 0) {
+        TBOOL bMulti = TTRUE;
+        if (lbl_80195850 == TNULL)
+            bMulti = TFALSE;
+        if (bMulti && lbl_80195850->Unk7F055480() != 0) {
+            if (g_oTheApp.m_unk78 == 0) {
+                TINT iData;
+                m_oEmitter.Throw(&iData);
+                Unk7F05FD70(lbl_801958A0, a_fDeltaTime);
+            }
+            Unk7F055258(lbl_80195850, a_fDeltaTime);
+        } else {
+            AFreeCamera *pCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4();
+            TMatrix44 mView = ((ACamera *)pCamera)->GetMatrix();
+            TMatrix44 mCopy = mView;
+            Unk7F292D00(&mCopy, (const TMatrix44 *)&((ACamera *)pCamera)->m_vUnk50);
+            Unk7F05680C(&mView, (ACamera *)pCamera);
+            Unk7F2B2580(m_pUnk8, 0);
+            Unk7F05633C(a_fDeltaTime);
+        }
+    }
+    if (m_bUnk50 != 0) {
+        TBOOL bGUI = TTRUE;
+        if (TUnk801956D8::ms_pSingleton == TNULL)
+            bGUI = TFALSE;
+        if (bGUI) {
+            Unk7F0566D0(0, a_fDeltaTime);
+            if (iMovie == 0)
+                Unk7F056808(a_fDeltaTime);
+            TBOOL bUnk = TTRUE;
+            if (*(TINT *)((TUINT8 *)TUnk801956D8::ms_pSingleton->m_pUnk4 + 0x144) == 0)
+                bUnk = TFALSE;
+            if (bUnk)
+                Unk7F0566D0(1, a_fDeltaTime);
+        }
+        Unk7F2BA864(lbl_80196140);
+    }
+    pRenderer->Unk07();
 }

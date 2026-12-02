@@ -335,6 +335,8 @@ public:
     static void Unk7F057580() __asm__("fn_7F057580");
     static void Unk7F057650() __asm__("fn_7F057650");
     void Unk7F05724C() __asm__("fn_7F05724C");
+    void Unk7F05633C(TFLOAT a_fDeltaTime) __asm__("fn_7F05633C");
+    void Unk7F0566D0(TINT a_iUnk, TFLOAT a_fDeltaTime) __asm__("fn_7F0566D0");
     void Unk7F055888() __asm__("fn_7F055888");
     void Unk7F055F20(TINT a_iUnk) __asm__("fn_7F055F20");
     void Unk7F055F70() __asm__("fn_7F055F70");
