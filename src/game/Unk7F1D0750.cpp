@@ -401,6 +401,93 @@ TBOOL TUnk7F1D08E0::IsOwner(const TInputInterface::InputEvent *a_pEvent)
     return m_iUnkB0 == iSource;
 }
 
+TBOOL TUnk7F1D08E0::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+{
+    if (IsOwner(a_pEvent)) {
+        if (a_pEvent->m_eEventType == 0 || a_pEvent->m_eEventType == 2) {
+            if (m_iUnk9C == 1 && m_iUnkB8 == 5) {
+                switch (a_iCommand) {
+                case 0x11: {
+                    TBOOL bMoved = TFALSE;
+                    TINT iOld = m_iUnkC4;
+                    if (iOld < m_iCount - 1) {
+                        while (TTRUE) {
+                            m_iUnkC4++;
+                            if (m_iUnkC4 >= m_iCount) {
+                                m_iUnkC4 = iOld;
+                                break;
+                            }
+                            if (m_ppItems[m_iUnkC4]->Unk7F1D39B8()) {
+                                bMoved = TTRUE;
+                                break;
+                            }
+                        }
+                        Unk7F1D1D40(m_iUnkC4);
+                    }
+                    if (bMoved)
+                        ASoundManager::ms_pSingleton->Unk7F03CBE8(7);
+                    else
+                        ASoundManager::ms_pSingleton->Unk7F03CBE8(1);
+                    return TTRUE;
+                }
+                case 0x10: {
+                    TBOOL bMoved = TFALSE;
+                    TINT iOld = m_iUnkC4;
+                    if (iOld > 0) {
+                        while (TTRUE) {
+                            m_iUnkC4--;
+                            if (m_iUnkC4 < 0) {
+                                m_iUnkC4 = iOld;
+                                break;
+                            }
+                            if (m_ppItems[m_iUnkC4]->Unk7F1D39B8()) {
+                                bMoved = TTRUE;
+                                break;
+                            }
+                        }
+                        Unk7F1D1D40(m_iUnkC4);
+                    }
+                    if (bMoved)
+                        ASoundManager::ms_pSingleton->Unk7F03CBE8(7);
+                    else
+                        ASoundManager::ms_pSingleton->Unk7F03CBE8(1);
+                    return TTRUE;
+                }
+                case 0xA: {
+                    if (!m_ppItems[m_iUnkC4]->Unk7F1D3094(0xA)) {
+                        ASoundManager::ms_pSingleton->Unk7F03CBE8(1);
+                        return TTRUE;
+                    }
+                    TFLOAT fRepeat = 0.1f;
+                    a_pEvent->StartRepeat(0.5f, fRepeat);
+                    ASoundManager::ms_pSingleton->Unk7F03CBE8(5);
+                    for (TINT i = 0; i < m_iCount; i++)
+                        m_ppItems[i]->Unk7F1D3274();
+                    return TTRUE;
+                }
+                case 7:
+                    Unk7F1D243C();
+                    ASoundManager::ms_pSingleton->Unk7F03CBE8(5);
+                    return TTRUE;
+                case 0x3F: {
+                    TUnk7F1D2778 *pItem = m_ppItems[m_iUnkC4];
+                    TINT iWeapon = pItem->m_iUnk9C;
+                    TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
+                    if (pManager->Unk7F196290(TUnk80195C40::Unk7F196500(iWeapon), iWeapon) != 2) {
+                        AWeaponUpgradeInfoState *pInfo = new AWeaponUpgradeInfoState();
+                        pInfo->Unk7F1D5854(iWeapon, m_ppItems[m_iUnkC4]->m_strUnkA8.m_pBuffer);
+                        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pInfo);
+                        return TTRUE;
+                    }
+                    break;
+                }
+                }
+            }
+        }
+    }
+    return TFALSE;
+}
+
 void TUnk7F1D08E0::Unk7F1D243C()
 {
     m_pUnk74->SetColourA(g_uiUnk801974B8);
