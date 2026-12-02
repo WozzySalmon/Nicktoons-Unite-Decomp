@@ -3,6 +3,7 @@
 
 #include "toshi/TApplication.h"
 #include "toshi/TEvent.h"
+#include "toshi/TDList.h"
 #include "toshi/TString8.h"
 #include "toshi/TClass.h"
 #include "toshi/TSingleton.h"
@@ -303,7 +304,18 @@ public:
     TUnk7F240314_C *m_pUnkC;    // 0x0C
 };
 
-class TUnk7F055728 { // 0x60 bytes, at AApplication+0x24; vtable at 0x5C
+class TUnk7F055728;
+class TUnk7F057970;
+
+// An empty base like TSingleton, whose static is lbl_80195858 (this unit's
+// singleton keeps its address name).
+class TUnk7F055728Singleton {
+public:
+    inline TUnk7F055728Singleton();
+    inline ~TUnk7F055728Singleton();
+};
+
+class TUnk7F055728 : public TUnk7F055728Singleton { // 0x60 bytes, at AApplication+0x24; vtable at 0x5C
 public:
     TUnk7F055728() __asm__("fn_7F055728");
     void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F055958"); // fn_7F055958
@@ -313,15 +325,39 @@ public:
     void Unk7F057484() __asm__("fn_7F057484");
     // Projects a world point from the given camera object to a screen point.
     TBOOL Unk7F056984(void *a_pCamera, TVector4 *a_pPoint, TVector4 *a_pDir) __asm__("fn_7F056984");
+    void Unk7F055888() __asm__("fn_7F055888");
+    void Unk7F055F20(TINT a_iUnk) __asm__("fn_7F055F20");
+    void Unk7F055F70() __asm__("fn_7F055F70");
+    void Unk7F056314() __asm__("fn_7F056314");
+    void Unk7F056808(TFLOAT a_fDeltaTime) __asm__("fn_7F056808");
+    void Unk7F056888(TFLOAT *a_pOut) __asm__("fn_7F056888");
+    TBOOL Unk7F056AE4(TVector4 *a_pUnk1, TVector4 *a_pUnk2) __asm__("fn_7F056AE4");
+    TBOOL Unk7F056B20(TVector4 *a_pUnk1, TVector4 *a_pUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3,
+                      TFLOAT a_fUnk4) __asm__("fn_7F056B20");
     static TUnk7F055728 *ms_pSingleton __asm__("lbl_80195858");
-    TINT m_unk00[0x14 / 4];
+    TINT m_iUnk04;
+    TINT m_iUnk08;
+    TINT m_iUnk0C;
+    TINT m_iUnk10;
     TFLOAT m_fUnk14; // 0x14: the far fog distance (game/ASysShaderHAL.cpp)
-    TINT m_unk18[(0x50 - 0x18) / 4];
+    TINT m_iUnk18;
+    TINT m_iUnk1C;
+    TINT m_iUnk20;
+    TINT m_iUnk24;
+    TINT m_unk28[2];
+    TINT m_iUnk30;
+    TGenericEmitter m_oEmitter; // 0x34
+    TGenericDList m_oList;      // 0x40
+    TINT m_iUnk48;
+    TUnk7F057970 *m_pUnk4C; // 0x4C: the 0x1B0-byte object
     TBOOL m_bUnk50; // 0x50: TFALSE while a movie plays (the front end's movie states)
-    TINT m_unk54;
+    TINT m_iUnk54;
     TINT m_iUnk58; // 0x58: the front end's question dialog sets it to 1 when answered
     virtual ~TUnk7F055728();
 };
+
+inline TUnk7F055728Singleton::TUnk7F055728Singleton() { TUnk7F055728::ms_pSingleton = static_cast<TUnk7F055728 *>(this); }
+inline TUnk7F055728Singleton::~TUnk7F055728Singleton() { TUnk7F055728::ms_pSingleton = TNULL; }
 
 class TUnk7F035CA8 { // 0xDC bytes, at AApplication+0x5C; vtable at 0xD8
 public:

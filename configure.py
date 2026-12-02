@@ -791,6 +791,7 @@ config.libs = [
             Object(NonMatching, "game/AWeaponBubbleWand.cpp"),
             Object(NonMatching, "game/AFloatHudElement.cpp"),
             Object(NonMatching, "game/AMultiViewportManager.cpp"),
+            Object(NonMatching, "game/Unk7F055728.cpp"),
             Object(NonMatching, "game/APlankton.cpp"),
             Object(NonMatching, "game/ASSeqController.cpp"),
             Object(NonMatching, "game/AJimmy.cpp"),
