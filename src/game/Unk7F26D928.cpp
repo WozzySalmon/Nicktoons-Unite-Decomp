@@ -21,6 +21,12 @@
 
 // The pooled strings of the property names, in .sbss. They are registered in
 // the unit at 0x7F2847A4 (game/Unk7F2847A4.cpp) and have no names yet.
+extern TPString8 s_strEast __asm__("lbl_8019752C");
+extern TPString8 s_strNext __asm__("lbl_80197538");
+extern TPString8 s_strNorth __asm__("lbl_8019753C");
+extern TPString8 s_strPrevious __asm__("lbl_80197540");
+extern TPString8 s_strSouth __asm__("lbl_80197544");
+extern TPString8 s_strWest __asm__("lbl_8019754C");
 extern TPString8 s_strAlpha __asm__("lbl_80197550");
 extern TPString8 s_strAnimSync __asm__("lbl_80197554");
 extern TPString8 s_strHeight __asm__("lbl_8019755C");
@@ -39,6 +45,8 @@ TObject *TGUIWidget::CreateTObjectInPlace(void *a_pPtr) { return TNULL; }
 TClass TGUIWidget::ms_oClass("TGUIWidget", &TGUIDeserialisable::ms_oClass, TGUIWidget::CreateTObject, TGUIWidget::CreateTObjectInPlace,
                        TGUIWidget::InitialiseClass, TGUIWidget::DeinitialiseClass, 0x10000,
                        sizeof(TGUIWidget), 1);
+
+TFreeList TGUIWidgetAction::ms_oFreeList(0x24, 0, 8, "TGUIWidgetAction");
 
 //-----------------------------------------------------------------------------
 // TGUIWidgetInfo
@@ -131,7 +139,40 @@ TGUIDeserialisable::PropertySet *TGUIWidget::ms_oPropertySet = TNULL;
 TGUIDeserialisable::PropertySet *TGUIWidget::ms_oPropertySetOrdered = TNULL;
 TINT TGUIWidget::ms_iNumInstances = 0;
 TGUIWidgetInfo TGUIWidget::ms_oWidgetInfo;
+
+// The two stacks of ancestors (lbl_8012E2D8 and lbl_8012E35C): the same
+// stack as the screen's focus path, with the three accessors this unit
+// emitted.
+extern void Unk7F268580(TUnk8012DFF4 *a_pStack, TGUIWidget **a_ppWidget);
+extern TBOOL Unk7F2685A4(TUnk8012DFF4 *a_pStack);
+extern TGUIWidget **Unk7F2685B4(TUnk8012DFF4 *a_pStack);
+
+struct TAncestorStack : public TUnk8012DFF4 {
+    TAncestorStack() { m_iSize = 0; }
+
+    TINT GetSize() const __asm__("fn_7F276134");
+    TGUIWidget **At(TINT a_iIndex) __asm__("fn_7F27613C");
+    TGUIWidget **Top() __asm__("fn_7F276164");
+};
+
+static TAncestorStack s_oAncestors1 __asm__("lbl_8012E2D8");
+static TAncestorStack s_oAncestors2 __asm__("lbl_8012E35C");
+
 TPString8 *TGUIWidget::ms_apDirectionNames[NeighbourDirection_NUMOF];
+
+// The direction names are set when the program starts.
+struct TDirectionNamesInit {
+    TDirectionNamesInit()
+    {
+        TGUIWidget::ms_apDirectionNames[0] = &s_strNorth;
+        TGUIWidget::ms_apDirectionNames[1] = &s_strEast;
+        TGUIWidget::ms_apDirectionNames[2] = &s_strSouth;
+        TGUIWidget::ms_apDirectionNames[3] = &s_strWest;
+        TGUIWidget::ms_apDirectionNames[4] = &s_strPrevious;
+        TGUIWidget::ms_apDirectionNames[5] = &s_strNext;
+    }
+};
+static TDirectionNamesInit s_oDirectionNamesInit;
 
 void *TGUIWidget::GetWidgetInfo() { return &ms_oWidgetInfo; }
 
@@ -147,9 +188,8 @@ template <class T>
 static T *NewGUIArray(TUINT a_uiCount)
 {
     if (TGUIMemory::ms_bAllocUsePile) {
-        TINT *pMem = (TINT *)TGUINew(sizeof(T) * a_uiCount + 4);
-        T *pArray = (T *)(pMem + 1);
-        pMem[0] = a_uiCount;
+        T *pArray = (T *)((TINT *)TGUINew(sizeof(T) * a_uiCount + 4) + 1);
+        ((TINT *)pArray)[-1] = a_uiCount;
         for (TUINT i = 0; i < a_uiCount; i++)
             new (&pArray[i]) T();
         return pArray;
@@ -1216,24 +1256,6 @@ TBOOL TGUIWidget::ValidatePropertyInfo(const TGUIPropertySpec *a_pSpec) const
 // Tree walks
 //-----------------------------------------------------------------------------
 
-// The two stacks of ancestors (lbl_8012E2D8 and lbl_8012E35C): the same
-// stack as the screen's focus path, with the three accessors this unit
-// emitted.
-extern void Unk7F268580(TUnk8012DFF4 *a_pStack, TGUIWidget **a_ppWidget);
-extern TBOOL Unk7F2685A4(TUnk8012DFF4 *a_pStack);
-extern TGUIWidget **Unk7F2685B4(TUnk8012DFF4 *a_pStack);
-
-struct TAncestorStack : public TUnk8012DFF4 {
-    TAncestorStack() { m_iSize = 0; }
-
-    TINT GetSize() const __asm__("fn_7F276134");
-    TGUIWidget **At(TINT a_iIndex) __asm__("fn_7F27613C");
-    TGUIWidget **Top() __asm__("fn_7F276164");
-};
-
-static TAncestorStack s_oAncestors1 __asm__("lbl_8012E2D8");
-static TAncestorStack s_oAncestors2 __asm__("lbl_8012E35C");
-
 TINT TAncestorStack::GetSize() const { return m_iSize; }
 
 TGUIWidget **TAncestorStack::At(TINT a_iIndex)
@@ -1474,4 +1496,115 @@ TGUIWidget::NeighbourDirection TGUIWidget::GetDirectionEnum(const TPString8 &a_r
             return (NeighbourDirection)i;
     }
     return NeighbourDirection_NUMOF;
+}
+
+//-----------------------------------------------------------------------------
+// The class
+//-----------------------------------------------------------------------------
+
+static const TCHAR *const s_apszSizeModeNames[3] = {"fixed", "preferred", "free"};
+static const TCHAR *const s_apszPlaceModeNames[2] = {"fixed", "managed"};
+
+void TGUIWidget::InitialiseClass()
+{
+    typedef TGUIPropertySpecSimple::t_Setter t_Setter;
+    typedef TGUIPropertySpecSimple::t_Getter t_Getter;
+
+    TINT iSortHint = 0;
+    TPString8 strCategory;
+
+    ms_oPropertySet = new PropertySet(4, 0);
+    ms_oPropertySetOrdered = new PropertySet(4, 0);
+
+    strCategory = TPString8::Create(TUnk80196050::GetTPString8Pool(), "Design");
+
+    TGUIPropertySpecSimple *pSpec0 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "name"),
+                                               (t_Setter)&TGUIWidget::Set_name_property,
+                                               (t_Getter)&TGUIWidget::Get_name_property, PPropertyValue::TYPE_TPSTRING8,
+                                               strCategory, TFALSE, &ms_oClass, iSortHint++);
+    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec0);
+
+    strCategory = TPString8::Create(TUnk80196050::GetTPString8Pool(), "Layout");
+
+    TGUIPropertySpecSimple *pSpec1 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "sizemode_horiz"),
+                                               (t_Setter)&TGUIWidget::Set_sizemode_horiz_property,
+                                               (t_Getter)&TGUIWidget::Get_sizemode_horiz_property,
+                                               PPropertyValue::TYPE_INT, strCategory, TTRUE, &ms_oClass, iSortHint++,
+                                               3, s_apszSizeModeNames);
+    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec1);
+    TGUIPropertySpecSimple *pSpec2 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "sizemode_vert"),
+                                               (t_Setter)&TGUIWidget::Set_sizemode_vert_property,
+                                               (t_Getter)&TGUIWidget::Get_sizemode_vert_property,
+                                               PPropertyValue::TYPE_INT, strCategory, TTRUE, &ms_oClass, iSortHint++,
+                                               3, s_apszSizeModeNames);
+    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec2);
+    TGUIPropertySpecSimple *pSpec3 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "placemode"),
+                                               (t_Setter)&TGUIWidget::Set_placemode_property,
+                                               (t_Getter)&TGUIWidget::Get_placemode_property, PPropertyValue::TYPE_INT,
+                                               strCategory, TTRUE, &ms_oClass, iSortHint++, 2, s_apszPlaceModeNames);
+    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec3);
+    TGUIPropertySpecSimple *pSpec4 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "xpos"),
+                                               (t_Setter)&TGUIWidget::Set_xpos_property,
+                                               (t_Getter)&TGUIWidget::Get_xpos_property, PPropertyValue::TYPE_INT,
+                                               strCategory, TFALSE, &ms_oClass, iSortHint++);
+    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec4);
+    TGUIPropertySpecSimple *pSpec5 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "ypos"),
+                                               (t_Setter)&TGUIWidget::Set_ypos_property,
+                                               (t_Getter)&TGUIWidget::Get_ypos_property, PPropertyValue::TYPE_INT,
+                                               strCategory, TFALSE, &ms_oClass, iSortHint++);
+    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec5);
+    TGUIPropertySpecSimple *pSpec6 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "width"),
+                                               (t_Setter)&TGUIWidget::Set_width_property,
+                                               (t_Getter)&TGUIWidget::Get_width_property, PPropertyValue::TYPE_INT,
+                                               strCategory, TFALSE, &ms_oClass, iSortHint++);
+    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec6);
+    TGUIPropertySpecSimple *pSpec7 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "height"),
+                                               (t_Setter)&TGUIWidget::Set_height_property,
+                                               (t_Getter)&TGUIWidget::Get_height_property, PPropertyValue::TYPE_INT,
+                                               strCategory, TFALSE, &ms_oClass, iSortHint++);
+    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec7);
+
+    strCategory = TPString8::Create(TUnk80196050::GetTPString8Pool(), "Appearance");
+
+    TGUIPropertySpecSimple *pSpec8 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "animsync"),
+                                               (t_Setter)&TGUIWidget::Set_animsync_property,
+                                               (t_Getter)&TGUIWidget::Get_animsync_property,
+                                               PPropertyValue::TYPE_FLOAT, strCategory, TFALSE, &ms_oClass,
+                                               iSortHint++);
+    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec8);
+    TGUIPropertySpecSimple *pSpec9 = new TGUIPropertySpecSimple(TPString8::Create(TUnk80196050::GetTPString8Pool(), "alpha"),
+                                               (t_Setter)&TGUIWidget::Set_alpha_property,
+                                               (t_Getter)&TGUIWidget::Get_alpha_property, PPropertyValue::TYPE_FLOAT,
+                                               strCategory, TFALSE, &ms_oClass, iSortHint++);
+    AddPropertySpec(ms_oPropertySet, ms_oPropertySetOrdered, pSpec9);
+
+    strCategory = TPString8::Create(TUnk80196050::GetTPString8Pool(), "State");
+
+    DeclareStateVar(&ms_oClass, "Enabled", State_Enabled, strCategory, iSortHint, &ms_oWidgetInfo, ms_oPropertySet,
+                    ms_oPropertySetOrdered);
+    DeclareStateVar(&ms_oClass, "Visible", State_Visible, strCategory, iSortHint, &ms_oWidgetInfo, ms_oPropertySet,
+                    ms_oPropertySetOrdered);
+    DeclareStateVar(&ms_oClass, "Focused", State_Focused, strCategory, iSortHint, &ms_oWidgetInfo, ms_oPropertySet,
+                    ms_oPropertySetOrdered);
+    DeclareStateVar(&ms_oClass, "Rollover", State_Rollover, strCategory, iSortHint, &ms_oWidgetInfo, ms_oPropertySet,
+                    ms_oPropertySetOrdered);
+    DeclareStateVar(&ms_oClass, "Selected", State_Selected, strCategory, iSortHint, &ms_oWidgetInfo, ms_oPropertySet,
+                    ms_oPropertySetOrdered);
+
+    ms_oWidgetInfo.SetWidgetName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "TGUIWidget"));
+    ms_oWidgetInfo.SetWidgetLabel(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Widget"));
+    ms_oWidgetInfo.SetProperties(ms_oPropertySet, ms_oPropertySetOrdered);
+    ms_oWidgetInfo.SetConcrete(TFALSE);
+
+    // The component names array gives back its unused capacity.
+    ms_oWidgetInfo.m_aComponentNames.Resize(ms_oWidgetInfo.m_aComponentNames.Size());
+
+    TGUIManager::AddWidgetClass(&ms_oWidgetInfo);
+}
+
+void TGUIWidget::DeinitialiseClass()
+{
+    ms_oWidgetInfo.Clear();
+    DestroyPropertySets(ms_oPropertySet, ms_oPropertySetOrdered);
+    TGUIMemory::ms_oMemoryPile.Free();
 }

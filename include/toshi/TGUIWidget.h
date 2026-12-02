@@ -255,13 +255,13 @@ public:
     static NeighbourDirection GetDirectionEnum(const TPString8 &a_rName) __asm__("fn_7F2754B4");
     static TPString8 *GetDirectionName(NeighbourDirection a_eDirection) __asm__("fn_7F2754A0");
 
-    const TPString8 &GetName() const { return m_strName; }
     // Inline in the original; its linker dropped the copies.
-    TBOOL IsState(TUINT a_uiMask) const { return (m_uiState & a_uiMask) != 0; }
-    TBOOL IsEnabled() const { return IsState(State_Enabled); }
-    TBOOL IsVisible() const { return IsState(State_Visible); }
-    TDList<StateSlaveInfo> &GetStateSlaveList() { return m_oStateSlaves; }
-    const TDList<StateSlaveInfo> &GetStateSlaveList() const { return m_oStateSlaves; }
+    const TPString8 &GetName() const TSTRIPPED;
+    TBOOL IsState(TUINT a_uiMask) const TSTRIPPED;
+    TBOOL IsEnabled() const TSTRIPPED;
+    TBOOL IsVisible() const TSTRIPPED;
+    TDList<StateSlaveInfo> &GetStateSlaveList() TSTRIPPED;
+    const TDList<StateSlaveInfo> &GetStateSlaveList() const TSTRIPPED;
 
     static PropertySet *ms_oPropertySet __asm__("lbl_80195F8C");
     static PropertySet *ms_oPropertySetOrdered __asm__("lbl_80195F90");
@@ -336,6 +336,13 @@ struct TGUIWidgetInfo : public TNodeList<TGUIWidgetInfo>::TNode {
     TUINT m_uiActions;                      // 0x40
     TBOOL m_bConcrete;                      // 0x44
 };
+
+inline const TPString8 &TGUIWidget::GetName() const { return m_strName; }
+inline TBOOL TGUIWidget::IsState(TUINT a_uiMask) const { return (m_uiState & a_uiMask) != 0; }
+inline TBOOL TGUIWidget::IsEnabled() const { return IsState(State_Enabled); }
+inline TBOOL TGUIWidget::IsVisible() const { return IsState(State_Visible); }
+inline TDList<TGUIWidget::StateSlaveInfo> &TGUIWidget::GetStateSlaveList() { return m_oStateSlaves; }
+inline const TDList<TGUIWidget::StateSlaveInfo> &TGUIWidget::GetStateSlaveList() const { return m_oStateSlaves; }
 
 // The property spec of a state variable of a widget class (OpenBarnyard's
 // TGUIStateVarSpec): the widget reads and writes the variable's bit with
