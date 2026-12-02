@@ -6,6 +6,9 @@
 #include "game/TUnk7F057970.h"
 #include "game/TUnk80195870.h"
 #include "game/ACamera.h"
+#include "toshi/TDebug.h"
+#include "toshi/T2DList.h"
+#include "toshi/T2GlobalAllocator.h"
 #include "toshi/TStringManager.h"
 #include "game/ACameraCollisionEdge.h"
 #include "toshi/Unk7F2A40E0.h"
@@ -1229,6 +1232,11 @@ void TUnk80195870::Unk7F05A07C()
 // A texture record of TUnk7F05A498's lists (0x20 bytes).
 class TUnk7F05A510Node : public TGenericDList::TNode {
 public:
+    // Sets the record up from a library entry (fn_7F05AB00).
+    void Unk7F05AB00(const void *a_pEntry) __asm__("fn_7F05AB00");
+    // Lets the texture go and clears the name (fn_7F05AB6C).
+    void Unk7F05AB6C() __asm__("fn_7F05AB6C");
+
     void *m_pUnk08;      // 0x8: the texture library's entry
     TString8 m_oName;    // 0xC
     TINT m_iUnk18;       // 0x18: the number of users
@@ -1295,3 +1303,179 @@ TINT TUnk7F05A498::Unk7F05A5E4(const TCHAR *a_szName)
     pTRB->Load(a_szName, 0);
     return (TINT)Unk7F05A644(pTRB);
 }
+
+// The wrapper a texture record owns at 0x8 (8 bytes).
+class TUnk7F060D94 {
+public:
+    TUnk7F060D94() __asm__("fn_7F060D94");
+    ~TUnk7F060D94();
+    void Init(const void *a_pEntry) __asm__("fn_7F060DD0");
+    void Destroy() __asm__("fn_7F060F64");
+
+    TINT m_iUnk0;
+    TINT m_iUnk4;
+};
+
+// A block stack of pointers (game/Unk7F299EC0.cpp's class, 0x24 bytes here
+// with its vector); the texture library keeps its records in one.
+class TUnk7F05A510Node;
+class TTextureStack {
+public:
+    TTextureStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize) __asm__("fn_7F299EC0");
+    void Push() __asm__("fn_7F299F38");
+
+    void **Unk7F05A9BC() __asm__("fn_7F05A9BC");
+    void Unk7F05A9F0(TUnk7F05A510Node *const *a_ppNode) __asm__("fn_7F05A9F0");
+    TINT Unk7F05AA38() __asm__("fn_7F05AA38");
+    void **Unk7F05AA40(TINT a_iIndex) __asm__("fn_7F05AA40");
+
+    TINT m_iUnk00;
+    TINT m_iItemSize;         // 0x4
+    TINT m_iBlockItems;       // 0x8
+    TINT m_iCount;            // 0xC
+    TUINT8 m_aUnk10[0x8];     // 0x10: the block vector's head
+    T2Allocator *m_pAllocator;
+    void **m_ppBlocks;        // 0x20
+};
+
+// The last item's address.
+void **TTextureStack::Unk7F05A9BC()
+{
+    return (void **)((TUINT8 *)m_ppBlocks[(m_iCount - 1) / m_iBlockItems] + ((m_iCount - 1) % m_iBlockItems) * m_iItemSize);
+}
+
+// Pushes an item.
+void TTextureStack::Unk7F05A9F0(TUnk7F05A510Node *const *a_ppNode)
+{
+    Push();
+    void **ppSlot = Unk7F05A9BC();
+    if (ppSlot != TNULL)
+        *ppSlot = *a_ppNode;
+}
+
+TINT TTextureStack::Unk7F05AA38() { return m_iCount; }
+
+void **TTextureStack::Unk7F05AA40(TINT a_iIndex)
+{
+    return (void **)((TUINT8 *)m_ppBlocks[a_iIndex / m_iBlockItems] + (a_iIndex % m_iBlockItems) * m_iItemSize);
+}
+
+// One entry of a texture library's "TTL" table (0x34 bytes).
+class TTextureEntry {
+public:
+    TINT m_iUnk00;
+    const TCHAR *m_szName; // 0x4
+    TUINT8 m_aUnk08[0x2C];
+};
+
+class TTextureTable {
+public:
+    TINT m_iCount;          // 0x0
+    TTextureEntry *m_pEntries; // 0x4
+};
+
+// A loaded texture library: a list node, the stack of its records and the
+// file (0x30 bytes).
+class TTextureLibrary : public TGenericDList::TNode {
+public:
+    TUINT8 m_oRecords[0x24]; // 0x8: a TTextureStack
+    TTRB *m_pTRB;            // 0x2C
+};
+
+// Registers every texture of a loaded library as a record.
+void *TUnk7F05A498::Unk7F05A644(TTRB *a_pTRB)
+{
+    TTextureTable *pTable = (TTextureTable *)a_pTRB->GetSymbolAddress("TTL");
+    TTextureLibrary *pLibrary = (TTextureLibrary *)TMalloc(0x30, TNULL, TNULL, -1);
+    new (pLibrary) TGenericDList::TNode;
+    new (pLibrary->m_oRecords) TTextureStack(&lbl_80197624, 0x40, 4);
+    pLibrary->m_pTRB = a_pTRB;
+    m_oLibraries.InsertTail(pLibrary);
+    for (TINT i = 0; i < pTable->m_iCount; i++) {
+        TTextureEntry *pEntry = &pTable->m_pEntries[i];
+        if (Unk7F05A510(pEntry->m_szName) == TNULL) {
+            if (m_oFree.IsEmpty())
+                TDebug_FinalPrintf("out of ATextureLibraryManager::AT2TextureNodes\n");
+            TUnk7F05A510Node *pNode = (TUnk7F05A510Node *)m_oFree.Tail();
+            pNode->Remove();
+            pNode->Unk7F05AB00(pEntry);
+            m_oActive.InsertTail(pNode);
+            ((TTextureStack *)pLibrary->m_oRecords)->Unk7F05A9F0(&pNode);
+            pNode->m_iUnk18++;
+        }
+    }
+    return pLibrary;
+}
+
+void TUnk7F05A510Node::Unk7F05AB00(const void *a_pEntry)
+{
+    TUnk7F060D94 *pWrapper = new TUnk7F060D94;
+    m_pUnk08 = pWrapper;
+    pWrapper->Init(a_pEntry);
+    m_oName = ((const TTextureEntry *)a_pEntry)->m_szName;
+    m_iUnk1C = ((TUnk7F060D94 *)m_pUnk08)->m_iUnk4;
+}
+
+void TUnk7F05A510Node::Unk7F05AB6C()
+{
+    m_iUnk1C = 0;
+    ((TUnk7F060D94 *)m_pUnk08)->Destroy();
+    if (m_pUnk08)
+        delete (TUnk7F060D94 *)m_pUnk08;
+    m_pUnk08 = TNULL;
+    m_oName.Remove(0, m_oName.Length());
+}
+
+// The out-of-line list helpers the texture manager's code uses (the lists
+// are T2GenericDList's: their node functions are out of line).
+typedef T2GenericDList::Node TListNode;
+void Unk7F05A904(TListNode **a_ppOut, TListNode *const *a_ppIn) __asm__("fn_7F05A904");
+void Unk7F05A914(TListNode **a_ppOut, TListNode *a_pNode) __asm__("fn_7F05A914");
+void Unk7F05A91C(T2GenericDList *a_pList, TListNode *a_pNode) __asm__("fn_7F05A91C");
+TBOOL Unk7F05A948(T2GenericDList *a_pList) __asm__("fn_7F05A948");
+TListNode *Unk7F05A95C(T2GenericDList *a_pList) __asm__("fn_7F05A95C");
+void Unk7F05A990(T2GenericDList *a_pList, TListNode *a_pNode) __asm__("fn_7F05A990");
+TListNode *Unk7F05AA6C(TListNode **a_ppNode) __asm__("fn_7F05AA6C");
+T2GenericDList *Unk7F05AAA0(T2GenericDList *a_pList) __asm__("fn_7F05AAA0");
+const TCHAR *Unk7F05ABD4(const TTextureEntry *a_pEntry) __asm__("fn_7F05ABD4");
+
+void Unk7F05A904(TListNode **a_ppOut, TListNode *const *a_ppIn) { *a_ppOut = *a_ppIn; }
+
+void Unk7F05A914(TListNode **a_ppOut, TListNode *a_pNode) { *a_ppOut = a_pNode; }
+
+void Unk7F05A91C(T2GenericDList *a_pList, TListNode *a_pNode) { a_pNode->InsertBefore(&a_pList->m_oRoot); }
+
+TBOOL Unk7F05A948(T2GenericDList *a_pList) { return a_pList->m_oRoot.m_pNext == &a_pList->m_oRoot; }
+
+// Takes the last node out of the list.
+TListNode *Unk7F05A95C(T2GenericDList *a_pList)
+{
+    TListNode *pNode = a_pList->m_oRoot.m_pPrev;
+    pNode->Remove();
+    return pNode;
+}
+
+void Unk7F05A990(T2GenericDList *a_pList, TListNode *a_pNode) { a_pNode->InsertBefore(&a_pList->m_oRoot); }
+
+// Takes the node out of its list and returns it.
+TListNode *Unk7F05AA6C(TListNode **a_ppNode)
+{
+    TListNode *pNode = *a_ppNode;
+    pNode->Remove();
+    return pNode;
+}
+
+// Deletes every record of a list.
+T2GenericDList *Unk7F05AAA0(T2GenericDList *a_pList)
+{
+    while (!Unk7F05A948(a_pList)) {
+        TUnk7F05A510Node *pNode = (TUnk7F05A510Node *)Unk7F05AA6C(&a_pList->m_oRoot.m_pNext);
+        if (pNode) {
+            pNode->m_oName.~TString8();
+            TFree(pNode);
+        }
+    }
+    return a_pList;
+}
+
+const TCHAR *Unk7F05ABD4(const TTextureEntry *a_pEntry) { return a_pEntry->m_szName; }
