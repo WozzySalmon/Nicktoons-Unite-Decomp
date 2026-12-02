@@ -7,6 +7,7 @@
 #include "game/ANTCharEntity.h"
 #include "game/APropPlatform.h"
 #include "game/ATerrainInterface.h"
+#include "game/TUnk7F06A114.h"
 #include "game/TUnk7F068444.h"
 #include "game/TUnk7F069A64.h"
 #include "game/TUnk7F069E78.h"
@@ -15,12 +16,35 @@
 #include "toshi/TMath.h"
 #include "toshi/TModel.h"
 #include "toshi/TPlane.h"
+#include "toshi/TPString8Static.h"
 #include "toshi/TSkeleton.h"
 #include "toshi/TStringManager.h"
 
 // The mesh a_i of the list's set, with the offset first in the address
 // as the original has it.
 #define MESH(a_i) (*(TUnk7F06741C **)((a_i) * 4 + (TUINT)m_pSet->GetMeshes()))
+
+// The property names of the camera and region file (levelnfo.trb).
+static TPString8Static s_strCameraControlPoints("cameracontrolpoints");
+static TPString8Static s_strCameraCount("cameracount");
+static TPString8Static s_strCameras("cameras");
+static TPString8Static s_strCamera("camera");
+static TPString8Static s_strRegionCount("regioncount");
+static TPString8Static s_strRegions("regions");
+static TPString8Static s_strRegion("region");
+static TPString8Static s_strEye("eye");
+static TPString8Static s_strTarget("target");
+static TPString8Static s_strFov("fov");
+static TPString8Static s_strId("id");
+static TPString8Static s_strType("type");
+static TPString8Static s_strCenter("center");
+static TPString8Static s_strAxis0("axis0");
+static TPString8Static s_strAxis1("axis1");
+static TPString8Static s_strAxis2("axis2");
+static TPString8Static s_strExtent0("extent0");
+static TPString8Static s_strExtent1("extent1");
+static TPString8Static s_strExtent2("extent2");
+static TPString8Static s_strMulticam("multicam");
 
 extern const TFLOAT lbl_8004FE64[];
 extern const TFLOAT lbl_8004FE68[];
@@ -549,4 +573,64 @@ TBOOL TUnk7F069E78::Unk7F069F8C(TPString8 &a_rString, const char *a_pName) const
 TBOOL TUnk7F069E78::Unk7F06A0D4(TPString8 &a_rValue, const TCHAR *a_pName) const
 {
     return Unk7F069F8C(a_rValue, a_pName);
+}
+
+void TUnk7F06A114Neighbours::Add(const TINT &a_rIndex)
+{
+    m_aIndices[m_iCount] = a_rIndex;
+    m_iCount++;
+}
+
+TBOOL TUnk7F06A114Region::Unk7F06BDA4(const TVector4 &a_rPoint) const
+{
+    TVector4 vDelta = a_rPoint - m_vCenter;
+    TINT i = 0;
+    TVector4 *pDelta = &vDelta;
+    for (; i <= 2; i++) {
+        if (!(__builtin_fabsf(pDelta->Unk7F299154(m_avAxes[i])) <= m_afExtents[i]))
+            return TFALSE;
+    }
+    return TTRUE;
+}
+
+TUINT TUnk7F06A114::Unk7F06BE74(const TVector4 &a_rPoint)
+{
+    TUINT i = 0;
+    for (; i < m_uiNumRegions; i++) {
+        if (m_pRegions[i].m_iCamera != -1 && m_pRegions[i].Unk7F06BDA4(a_rPoint) == TTRUE)
+            return i;
+    }
+    return -1;
+}
+
+void TUnk7F06A114::Unk7F06BEF8()
+{
+    for (TUINT i = 0; i < m_uiNumRegions; i++) {
+        for (TUINT j = 0; j < m_uiNumRegions; j++) {
+            if (i != j && m_pRegions[i].Unk7F06B7FC(m_pRegions[j])) {
+                TINT iIndex = j;
+                m_pRegions[i].m_oNeighbours.Add(iIndex);
+            }
+        }
+    }
+}
+
+TUnk7F06A114Lists::~TUnk7F06A114Lists() {}
+
+TUnk7F06A114Phase *TUnk7F06A114::Unk7F06CDA0(TINT a_iIndex)
+{
+    return &m_aPhases[a_iIndex];
+}
+
+TUnk7F06A114CameraBase *TUnk7F06A114::Unk7F06CDB0(TINT a_iIndex, TINT a_iMode)
+{
+    if (a_iMode == 1 && m_pCameras[a_iIndex].m_pChild != TNULL)
+        return m_pCameras[a_iIndex].m_pChild;
+    return &m_pCameras[a_iIndex];
+}
+
+TUnk7F06A114Camera::~TUnk7F06A114Camera()
+{
+    delete m_pChild;
+    m_pChild = TNULL;
 }
