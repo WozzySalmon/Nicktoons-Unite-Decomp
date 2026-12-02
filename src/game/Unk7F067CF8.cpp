@@ -228,8 +228,8 @@ TUnk7F068444::~TUnk7F068444() {}
 // (APickup2's call); the box test reads the 2nd as the half size and the 5th
 // as the normal output.
 TINT TUnk7F068444::Unk7F068608(const TVector4 &a_rEnd, void *a_pUnk, const TVector4 &a_rDirection,
-                               const TFLOAT *a_pDistance, const TVector4 &a_rVelocity, TVector4 *a_pOut,
-                               TINT a_iUnk, TINT a_iStack, TFLOAT a_fUnk)
+                               const TFLOAT *a_pDistance, const TVector4 &a_rVelocity, TFLOAT a_fUnk,
+                               TVector4 *a_pOut, TINT a_iUnk, TINT a_iStack)
 {
     TINT iResult;
     if (m_pList == TNULL) {
