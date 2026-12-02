@@ -68,31 +68,34 @@ void TGUIWidgetInfo::SetProperties(PropertySet *a_pSet, PropertySet *a_pOrderedS
 
 void TGUIWidgetInfo::SetConcrete(TBOOL a_bConcrete) { m_bConcrete = a_bConcrete; }
 
+inline void TGUIWidgetInfo::AddStateVar(const TGUIStateVarInfo &a_rVar)
+{
+    TINT iLow = 0;
+    TINT iHigh = m_aStateVars.Size() - 1;
+    while (iLow <= iHigh) {
+        TINT iMiddle = (iLow + iHigh) / 2;
+        TINT iCompare = a_rVar.m_uiMask - m_aStateVars[iMiddle].m_uiMask;
+        if (iCompare < 0) {
+            iHigh = iMiddle - 1;
+        } else if (iCompare > 0) {
+            iLow = iMiddle + 1;
+        } else {
+            iLow = iMiddle + 1;
+            while (iLow <= iHigh && m_aStateVars[iLow].m_uiMask == a_rVar.m_uiMask)
+                iLow++;
+            break;
+        }
+    }
+    m_aStateVars.InsertBefore(TArray<TGUIStateVarInfo>::Iterator(iLow, &m_aStateVars), a_rVar);
+}
+
 void TGUIWidgetInfo::AddStateVars(const TArray<TGUIStateVarInfo> &a_rStateVars)
 {
     typedef TArray<TGUIStateVarInfo>::Iterator Iterator;
     Iterator itEnd = a_rStateVars.End();
     Iterator it = a_rStateVars.Begin();
-    for (; it != itEnd; ++it) {
-        const TGUIStateVarInfo &rVar = *it;
-        TINT iLow = 0;
-        TINT iHigh = m_aStateVars.Size() - 1;
-        while (iLow <= iHigh) {
-            TINT iMiddle = (iLow + iHigh) / 2;
-            TINT iCompare = rVar.m_uiMask - m_aStateVars[iMiddle].m_uiMask;
-            if (iCompare < 0) {
-                iHigh = iMiddle - 1;
-            } else if (iCompare > 0) {
-                iLow = iMiddle + 1;
-            } else {
-                iLow = iMiddle + 1;
-                while (iLow <= iHigh && m_aStateVars[iLow].m_uiMask == rVar.m_uiMask)
-                    iLow++;
-                break;
-            }
-        }
-        m_aStateVars.InsertBefore(Iterator(iLow, &m_aStateVars), rVar);
-    }
+    for (; it != itEnd; ++it)
+        AddStateVar(*it);
 }
 
 void TGUIWidgetInfo::Clear()
@@ -128,6 +131,7 @@ TGUIDeserialisable::PropertySet *TGUIWidget::ms_oPropertySet = TNULL;
 TGUIDeserialisable::PropertySet *TGUIWidget::ms_oPropertySetOrdered = TNULL;
 TINT TGUIWidget::ms_iNumInstances = 0;
 TGUIWidgetInfo TGUIWidget::ms_oWidgetInfo;
+TPString8 *TGUIWidget::ms_apDirectionNames[NeighbourDirection_NUMOF];
 
 void *TGUIWidget::GetWidgetInfo() { return &ms_oWidgetInfo; }
 
@@ -1444,4 +1448,30 @@ TGUIWidget *TGUIWidget::Paint(TGUIDisplayContext *a_pDisplayContext, TGUIWidget 
         if (bStop)
             return pWidget;
     }
+}
+
+void TGUIWidget::DeclareStateVar(const TClass *a_pClass, const TCHAR *a_szName, TUINT a_uiMask,
+                                 const TPString8 &a_rcCategory, TINT &a_rSortHint, TGUIWidgetInfo *a_pWidgetInfo,
+                                 PropertySet *a_pPropertySet, PropertySet *a_pOrderedSet)
+{
+    TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName);
+    a_pWidgetInfo->AddStateVar(TGUIStateVarInfo(strName, a_uiMask));
+
+    TGUIStateVarSpec *pSpec = new TGUIStateVarSpec(
+        strName, PPropertyValue::TYPE_BOOL, a_rcCategory, TTRUE, a_pClass, a_rSortHint++,
+        (TGUIStateVarSpec::t_Setter)&TGUIWidget::Set_state_property,
+        (TGUIStateVarSpec::t_Getter)&TGUIWidget::Get_state_property, a_uiMask);
+
+    AddPropertySpec(a_pPropertySet, a_pOrderedSet, pSpec);
+}
+
+TPString8 *TGUIWidget::GetDirectionName(NeighbourDirection a_eDirection) { return ms_apDirectionNames[a_eDirection]; }
+
+TGUIWidget::NeighbourDirection TGUIWidget::GetDirectionEnum(const TPString8 &a_rName)
+{
+    for (TINT i = 0; i < NeighbourDirection_NUMOF; i++) {
+        if (*ms_apDirectionNames[i] == a_rName)
+            return (NeighbourDirection)i;
+    }
+    return NeighbourDirection_NUMOF;
 }

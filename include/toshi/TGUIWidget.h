@@ -29,6 +29,8 @@ struct TGUIStateVarInfo {
     TPString8 m_strName; // 0x0
     TUINT m_uiMask;      // 0x4
 
+    TGUIStateVarInfo() {}
+    TGUIStateVarInfo(const TPString8 &a_rName, TUINT a_uiMask) : m_strName(a_rName), m_uiMask(a_uiMask) {}
     ~TGUIStateVarInfo() {}
 };
 
@@ -265,6 +267,7 @@ public:
     static PropertySet *ms_oPropertySetOrdered __asm__("lbl_80195F90");
     static TGUIWidgetInfo ms_oWidgetInfo __asm__("lbl_8012E28C");
     static TINT ms_iNumInstances __asm__("lbl_80195FAC");
+    static TPString8 *ms_apDirectionNames[NeighbourDirection_NUMOF] __asm__("lbl_8012E3E0");
 
     TEmitter<TGUIWidget, TGUIWidgetInputEvent> m_oInputEmitter; // 0x10
     TEmitter<TGUIWidget, TGUIWidgetPaintEvent> m_oPaintEmitter; // 0x1C
@@ -309,6 +312,9 @@ struct TGUIWidgetInfo : public TNodeList<TGUIWidgetInfo>::TNode {
     void SetProperties(PropertySet *a_pSet, PropertySet *a_pOrderedSet) __asm__("fn_7F26DEE0");
     void SetConcrete(TBOOL a_bConcrete) __asm__("fn_7F26E014");
     void AddStateVars(const TArray<TGUIStateVarInfo> &a_rStateVars) __asm__("fn_7F26D9B8");
+    // Inlined into AddStateVars and TGUIWidget::DeclareStateVar: inserts the
+    // variable after the ones with the same bit.
+    void AddStateVar(const TGUIStateVarInfo &a_rVar);
     const TGUIStateVarInfo *GetStateVarInfo(const TPString8 &a_rName) const __asm__("fn_7F26E3AC");
 
     void AddComponentName(const TPString8 &a_rName) { m_aComponentNames.Push(a_rName); }
@@ -329,6 +335,50 @@ struct TGUIWidgetInfo : public TNodeList<TGUIWidgetInfo>::TNode {
     PropertySet *m_pOrderedProperties;      // 0x3C
     TUINT m_uiActions;                      // 0x40
     TBOOL m_bConcrete;                      // 0x44
+};
+
+// The property spec of a state variable of a widget class (OpenBarnyard's
+// TGUIStateVarSpec): the widget reads and writes the variable's bit with
+// member functions that take its mask. Its virtual functions are inline in
+// the header; the linker kept the ones of this unit (the vtable is at
+// lbl_800ABB88).
+class TGUIStateVarSpec : public TGUIPropertySpec {
+public:
+    typedef void (TGUIDeserialisable::*t_Setter)(const PPropertyValue &a_rcValue, TUINT a_uiMask);
+    typedef PPropertyValue (TGUIDeserialisable::*t_Getter)(TUINT a_uiMask) const;
+    typedef TBOOL (TGUIDeserialisable::*t_Validator)(const PPropertyValue &a_rcValue, TUINT a_uiMask);
+
+    TGUIStateVarSpec(const TPString8 &a_rName, const TClass *a_pType, const TPString8 &a_rcCategory,
+                     TBOOL a_bAutoInstall, const TClass *a_pSourceClass, TINT a_iSortHint, t_Setter a_fnSet,
+                     t_Getter a_fnGet, TUINT a_uiMask)
+        : TGUIPropertySpec(a_rName, a_pType, a_rcCategory, a_bAutoInstall, a_pSourceClass, a_iSortHint),
+          m_fnSet(a_fnSet), m_fnGet(a_fnGet), m_uiMask(a_uiMask)
+    {
+    }
+    TGUIStateVarSpec(const TGUIStateVarSpec &a_rcOther)
+        : TGUIPropertySpec(a_rcOther), m_fnSet(a_rcOther.m_fnSet), m_fnGet(a_rcOther.m_fnGet),
+          m_fnValidate(a_rcOther.m_fnValidate), m_uiMask(a_rcOther.m_uiMask)
+    {
+    }
+    virtual ~TGUIStateVarSpec() {}
+    virtual TGUIPropertySpec *Clone() const { return new TGUIStateVarSpec(*this); }
+    virtual void set(TGUIDeserialisable *a_pObject, const PPropertyValue &a_rcValue) const
+    {
+        (a_pObject->*m_fnSet)(a_rcValue, m_uiMask);
+    }
+    virtual PPropertyValue get(const TGUIDeserialisable *a_pObject) const
+    {
+        return (const_cast<TGUIDeserialisable *>(a_pObject)->*m_fnGet)(m_uiMask);
+    }
+    virtual TBOOL validate(const TGUIDeserialisable *a_pObject, const PPropertyValue &a_rcValue) const
+    {
+        return (const_cast<TGUIDeserialisable *>(a_pObject)->*m_fnValidate)(a_rcValue, m_uiMask);
+    }
+
+    t_Setter m_fnSet;       // 0x28
+    t_Getter m_fnGet;       // 0x30
+    t_Validator m_fnValidate; // 0x38: never set
+    TUINT m_uiMask;         // 0x40
 };
 
 #endif
