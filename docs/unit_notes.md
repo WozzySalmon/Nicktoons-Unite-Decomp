@@ -11629,3 +11629,17 @@ three static-init functions (check them with `fncmp ... -- -fno-repo`: without i
   lot to the stack.
 Not linked: `.rodata` isn't assigned (the floats come before the vtables in the
 original, and the `.sbss` guard words are interleaved with other units').
+
+Follow-up (same unit): `SetCount` (`fn_7F222A3C`) and slot 12 (`fn_7F223528`) now
+have the original's instruction counts (596, 679), the destructor 542. What fixed
+the page-count carry: `SetPageCount` loads `iSize = Size()`, copies it into
+`iCurrent` (the release loop's index, reloaded after the decrement), and the
+acquire loop starts from `iSize`; the destructor needs the plain form
+(`SetPageCountShrink`) because the original keeps no copy there. Still differing
+in all three: the `TArray::Resize` minimum has its two registers swapped
+(r9/r0, r10/r11); clones of `Resize` with other forms of the minimum didn't change
+it. Data ownership: the guard words `lbl_80197BF8/BFC/C04` and pools
+`lbl_8017FE20/30/40` are touched by `Unk7F21863C`, `Unk7F21FFD0`, `Unk7F226548`,
+`Unk7F229810`, `Unk7F2247B0` too (each unit has its own init code with the
+guard test), so they belong to the first unit in link order that instantiates
+them, probably `Unk7F21863C`, not to this unit.

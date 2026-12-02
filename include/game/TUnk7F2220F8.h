@@ -33,7 +33,7 @@ template <class T, class Pages>
 class TParticlePageArray {
 public:
     TParticlePageArray() : m_oPages(4, 10) {}
-    ~TParticlePageArray() { SetPageCount(0); }
+    ~TParticlePageArray() { SetPageCountShrink(0); }
 
     // The pages a_iCount elements need.
     static TINT PagesFor(TINT a_iCount)
@@ -54,6 +54,37 @@ public:
 
     // Moves pages between the array and the pool until it has a_iPages.
     TBOOL SetPageCount(TINT a_iPages)
+    {
+        TINT iSize = m_oPages.Size();
+        TINT iCurrent = iSize;
+        if (a_iPages == iSize)
+            return TTRUE;
+        if (a_iPages > 10)
+            return TFALSE;
+        if (a_iPages < iSize) {
+            do {
+                PushPage(ms_oPool, m_oPages[iCurrent - 1]);
+                if (m_oPages.Size() > 0)
+                    m_oPages.SetSize(m_oPages.Size() - 1);
+                iCurrent = m_oPages.Size();
+            } while (a_iPages < m_oPages.Size());
+        } else {
+            if (ms_oPool.Size() <= 0)
+                return TFALSE;
+            for (TINT i = iSize; i < a_iPages; i++) {
+                if (ms_oPool.Size() <= 0)
+                    return TFALSE;
+                PushPage(m_oPages, ms_oPool[ms_oPool.Size() - 1]);
+                if (ms_oPool.Size() > 0)
+                    ms_oPool.SetSize(ms_oPool.Size() - 1);
+            }
+        }
+        return TTRUE;
+    }
+
+    // The same as SetPageCount, as the destructor has it (the original keeps
+    // the page count in a register there only in SetPageCount).
+    TBOOL SetPageCountShrink(TINT a_iPages)
     {
         if (a_iPages == m_oPages.Size())
             return TTRUE;
