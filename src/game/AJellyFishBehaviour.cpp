@@ -18,7 +18,11 @@
 // A free function in game/Unk7F0768D4.cpp (r3 is an int).
 TINT Unk7F0776EC(TINT a_iUnk) __asm__("fn_7F0776EC");
 
-TDEFINE_CLASS(AJellyFishBehaviour, AAIBehaviour, 0x10000, 16);
+// Written out instead of TDEFINE_CLASS: the original puts the constructor and
+// the destructor before the initialise functions.
+TClass *AJellyFishBehaviour::GetClass() const { return &ms_oClass; }
+TObject *AJellyFishBehaviour::CreateTObject() { return new AJellyFishBehaviour(); }
+TObject *AJellyFishBehaviour::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) AJellyFishBehaviour(); }
 
 // Stand-in for a stripped inline function whose string is in this unit's
 // .rodata before the constructor's float constants.
@@ -32,14 +36,19 @@ AJellyFishBehaviour::AJellyFishBehaviour()
 
 AJellyFishBehaviour::~AJellyFishBehaviour() {}
 
+void AJellyFishBehaviour::InitialiseClass() {}
+void AJellyFishBehaviour::DeinitialiseClass() {}
+
+TClass AJellyFishBehaviour::ms_oClass("AJellyFishBehaviour", &AAIBehaviour::ms_oClass,
+                                      AJellyFishBehaviour::CreateTObject,
+                                      AJellyFishBehaviour::CreateTObjectInPlace,
+                                      AJellyFishBehaviour::InitialiseClass,
+                                      AJellyFishBehaviour::DeinitialiseClass, 0x10000,
+                                      sizeof(AJellyFishBehaviour), 16);
+
 void AJellyFishBehaviour::Unk9(TFLOAT a_fDeltaTime)
 {
     AAIBehaviour::Unk9(a_fDeltaTime);
-}
-
-void AJellyFishBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
-{
-    AAIBehaviour::Unk7F1B7740(a_iUnk, a_pUnk);
 }
 
 void AJellyFishBehaviour::Unk7F1B7760()
@@ -53,18 +62,23 @@ void AJellyFishBehaviour::Unk7F1B7760()
         ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AJellyFishSchedule>()->Unk7F1C1548(1);
 }
 
+void AJellyFishBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
+{
+    AAIBehaviour::Unk7F1B7740(a_iUnk, a_pUnk);
+}
+
 TINT AJellyFishBehaviour::Unk7F1B833C(ANTCharEntity *a_pEntity)
 {
-    TClass *pClass = &APlayerEntity::ms_oClass;
-    if (a_pEntity->GetClass()->IsA(pClass))
+    TClass *pPlayer = &APlayerEntity::ms_oClass;
+    if (a_pEntity->GetClass()->IsA(pPlayer))
         return 1;
-    pClass = &AFriendEntity::ms_oClass;
-    if (a_pEntity->GetClass()->IsA(pClass))
+    TClass *pFriend = &AFriendEntity::ms_oClass;
+    if (a_pEntity->GetClass()->IsA(pFriend))
         return 1;
-    pClass = &AEnemy::ms_oClass;
-    if (a_pEntity->GetClass()->IsA(pClass)) {
-        pClass = &APlankton::ms_oClass;
-        if (a_pEntity->GetClass()->IsA(pClass))
+    TClass *pEnemy = &AEnemy::ms_oClass;
+    if (a_pEntity->GetClass()->IsA(pEnemy)) {
+        TClass *pPlankton = &APlankton::ms_oClass;
+        if (a_pEntity->GetClass()->IsA(pPlankton))
             return 1;
         return static_cast<AEnemy *>(a_pEntity)->m_iUnk2B4;
     }
