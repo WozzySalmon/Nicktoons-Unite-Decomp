@@ -26,7 +26,9 @@ public:
 
     TUINT8 m_aUnk4C[0x50];
     TUnkGUIElement *m_pUnk9C; // 0x9C: this picture's children
-    TUINT8 m_aUnkA0[0x14];
+    TUINT8 m_aUnkA0[8];
+    TFLOAT m_fUnkA8;           // 0xA8
+    TUINT8 m_aUnkAC[8];
 };
 
 // A GUI element with a label (0x74 bytes: new fn_7F203B2C).

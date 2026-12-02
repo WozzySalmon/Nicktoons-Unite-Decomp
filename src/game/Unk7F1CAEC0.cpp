@@ -9,6 +9,8 @@
 #include "toshi/TPString8.h"
 #include "game/TUnk7F1CAEC0.h"
 #include "game/TUnk7F1CBB30.h"
+#include "game/TUnk7F1CEA3C.h"
+#include "game/TUnk7F1D08E0.h"
 #include "game/AApplication.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk80195710.h"
@@ -22,6 +24,8 @@
 #include "game/AWeaponGhostFist.h"
 #include "game/AWeaponUpgradeInfoState.h"
 #include "game/AWeaponUpgradeState.h"
+
+extern TCHAR lbl_800A5004[];
 
 TUnk7F1CAEC0::TUnk7F1CAEC0(AInGameMainMenuState *a_pState, TINT a_iNumItems)
 {
@@ -477,6 +481,150 @@ void TUnk7F1CDE44::Unk7F1CE484(TUnk7F1CBB30Entry *a_pEntry)
 void TUnk7F1CDE44::Unk7F1CE494(TUnk7F1CBB30Entry *a_pEntry)
 {
     a_pEntry->m_pScreen->m_iUnk08 = 2;
+}
+
+// --- The start-up screens TUnk7F1CE4A4 and TUnk7F1CEA3C ---
+
+TUnk7F1CE4A4::TUnk7F1CE4A4(AInGameMainMenuState *a_pState)
+    : TUnk7F1CEA3C(a_pState)
+{
+    m_pUnk138 = TNULL;
+    m_pUnk13C = TNULL;
+    m_pUnk140 = TNULL;
+    m_iUnk120 = 0;
+    TUnk7F214FF0 *pBack = new TUnk7F214FF0();
+    m_pUnk138 = pBack;
+    pBack->m_iUnk30 = pBack->m_iUnk2C = 4;
+    m_pUnk12C->AddChildTail(m_pUnk138);
+    TUnk7F21A4EC_NoScale *pPicture = (TUnk7F21A4EC_NoScale *)TMalloc(sizeof(TUnk7F21A4EC));
+    pPicture->Create(-1, 0xFF, 1, 0, lbl_800A5004);
+    m_pUnk13C = pPicture;
+    m_pUnk13C->m_fUnkA8 = 0.1f;
+    m_pUnk140 = new TUnk7F2AE5C0();
+    m_pUnk140->m_uiFlags |= 1;
+    m_pUnk140->m_iUnk3C = 0;
+    m_pUnk140->m_iUnk30 = 7;
+    m_pUnk140->m_iUnk2C = 1;
+    m_pUnk140->AddChildTail(m_pUnk138);
+    m_pUnk12C->AddChildTail(m_pUnk140);
+}
+
+TUnk7F1CE4A4::~TUnk7F1CE4A4()
+{
+    TUnkGUIElement *pElement = m_pUnk138;
+    pElement->RemoveFromParent();
+    TUnkGUIElement *pElement2 = m_pUnk140;
+    pElement2->RemoveFromParent();
+    TUnkGUIElement *pElement3 = m_pUnk13C;
+    pElement3->RemoveFromParent();
+    if (m_pUnk138)
+        delete m_pUnk138;
+    m_pUnk138 = TNULL;
+    if (m_pUnk140)
+        delete m_pUnk140;
+    m_pUnk140 = TNULL;
+    if (m_pUnk13C)
+        delete m_pUnk13C;
+    m_pUnk13C = TNULL;
+}
+
+TUnk7F1CEA3C::TUnk7F1CEA3C(AInGameMainMenuState *a_pState)
+    : TUnk7F1CAEC0(a_pState, 0)
+{
+    m_iUnk120 = -1;
+    m_fUnk130 = 0.0f;
+    m_iUnk134 = 0;
+    m_pUnk124 = TNULL;
+    m_iUnk128 = 0;
+    m_pUnk12C = TNULL;
+    Unk7F1CEB78();
+    Unk7F1CEC30();
+}
+
+TUnk7F1CEA3C::~TUnk7F1CEA3C()
+{
+    Unk10();
+    m_pUnk12C->RemoveFromParent();
+    m_pUnk124->RemoveFromParent();
+    if (m_pUnk12C)
+        delete m_pUnk12C;
+    m_pUnk12C = TNULL;
+    if (m_pUnk124)
+        delete m_pUnk124;
+    m_pUnk124 = TNULL;
+}
+
+void TUnk7F1CEA3C::Unk7F1CEB78()
+{
+    TFLOAT fWidth, fHeight;
+    lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
+    m_pUnk124 = new TUnk7F2AE5C0();
+    m_pUnk124->Unk7F2AE640(fWidth, fHeight);
+    m_pUnk124->m_iUnk30 = m_pUnk124->m_iUnk2C = 4;
+    m_pUnk124->m_iUnk3C = 0x3F;
+    m_pUnk124->m_uiFlags |= 1;
+    TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk124);
+}
+
+void TUnk7F1CEA3C::Unk7F1CEC30()
+{
+    m_pUnk12C = new TUnk7F21863C();
+    m_pUnk12C->m_iUnk30 = m_pUnk12C->m_iUnk2C = 4;
+    m_pUnk12C->m_uiFlags |= 1;
+    m_pUnk124->AddChildTail(m_pUnk12C);
+}
+
+void TUnk7F1CEA3C::Unk09()
+{
+    if (m_iUnk128 != 0) {
+        Unk7F1CEF7C(1);
+        m_pUnk124->m_uiFlags |= 1;
+    }
+    if (g_oTheApp.m_unk78 == 0)
+        g_oTheApp.SetUnk78(1);
+}
+
+void TUnk7F1CEA3C::Unk10()
+{
+    Unk7F1CEF7C(0);
+    g_oTheApp.SetUnk78(0);
+}
+
+TBOOL TUnk7F1CEA3C::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+{
+    if (a_iCommand == 1 && m_iUnk134 == 1) {
+        m_iUnk128 = 0;
+        m_pState->Unk7F1CAAAC();
+        SwitchTo(TNULL);
+    }
+    return TTRUE;
+}
+
+void TUnk7F1CEA3C::Unk08(TFLOAT a_fDeltaTime)
+{
+    if (m_iUnk134 == 0) {
+        m_fUnk130 += a_fDeltaTime;
+        if (!(m_fUnk130 <= 1.0f)) {
+            m_iUnk134 = 1;
+            m_pUnk12C->Unk7F218BB4(1);
+        }
+    }
+}
+
+void TUnk7F1CEA3C::Unk7F1CEF7C(TINT a_bShow)
+{
+    if (m_pUnk12C)
+        m_pUnk12C->SetFlag(1, a_bShow == 1);
+    if (m_pUnk124)
+        m_pUnk124->SetFlag(1, a_bShow == 1);
+}
+
+void TUnk7F1CEA3C::Unk01()
+{
+}
+
+void TUnk7F1CEA3C::Unk02()
+{
 }
 
 // --- TUnk7F1CEFE4 and TUnk7F1CF054, the upgrade screen's info element ---
