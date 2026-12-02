@@ -1,6 +1,7 @@
 #ifndef GAME_ALOADINGSCREENSTATE_H
 #define GAME_ALOADINGSCREENSTATE_H
 
+#include "toshi/TDList.h"
 #include "game/ANTGameState.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/TUnk801956B4.h"
@@ -36,6 +37,10 @@ public:
 class TUnk7F05A510;
 class TUnk7F05A498 {
 public:
+    TUnk7F05A498() __asm__("fn_7F05A498");
+    ~TUnk7F05A498();
+    void Init() __asm__("fn_7F05A864");
+    void Unk7F05A8E0() __asm__("fn_7F05A8E0");
     TINT Unk7F05A5E4(const TCHAR *a_szName) __asm__("fn_7F05A5E4");
     void Unk7F05A778(TINT a_iUnk) __asm__("fn_7F05A778");
     // Looks a name up in its tables (fn_7F05A510), used by AGUITextureFactory.
@@ -43,6 +48,13 @@ public:
     void *Unk7F05A644(TTRB *a_pTRB) __asm__("fn_7F05A644");
 
     static TUnk7F05A498 *ms_pSingleton __asm__("lbl_80195874");
+
+    // The base is an empty singleton (like TSingleton) at 0x0; the three
+    // lists are circular two-pointer lists of 0x20-byte nodes.
+    TINT m_iUnk00;
+    TGenericDList m_oActive;    // 0x4: the texture records in use
+    TGenericDList m_oFree;      // 0xC: unused records (0x400 are made by Init)
+    TGenericDList m_oLibraries; // 0x14: the loaded texture libraries
 };
 
 // The font used for the loading messages.

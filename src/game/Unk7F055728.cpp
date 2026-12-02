@@ -6,6 +6,7 @@
 #include "game/TUnk7F057970.h"
 #include "game/TUnk80195870.h"
 #include "game/ACamera.h"
+#include "toshi/TStringManager.h"
 #include "game/ACameraCollisionEdge.h"
 #include "toshi/Unk7F2A40E0.h"
 #include "toshi/TQuaternion.h"
@@ -1223,4 +1224,74 @@ void TUnk80195870::Unk7F05A07C()
         pModel->Unk7F05C010(0);
         pNode = pNode->Next();
     }
+}
+
+// A texture record of TUnk7F05A498's lists (0x20 bytes).
+class TUnk7F05A510Node : public TGenericDList::TNode {
+public:
+    void *m_pUnk08;      // 0x8: the texture library's entry
+    TString8 m_oName;    // 0xC
+    TINT m_iUnk18;       // 0x18: the number of users
+    TINT m_iUnk1C;       // 0x1C
+};
+
+TUnk7F05A498::TUnk7F05A498()
+{
+    ms_pSingleton = this;
+}
+
+TUnk7F05A498::~TUnk7F05A498()
+{
+    Unk7F05A8E0();
+    ms_pSingleton = TNULL;
+}
+
+// Deletes the unused records.
+void TUnk7F05A498::Unk7F05A8E0()
+{
+    while (!m_oFree.IsEmpty()) {
+        TUnk7F05A510Node *pNode = (TUnk7F05A510Node *)m_oFree.Begin();
+        pNode->Remove();
+        if (pNode) {
+            pNode->m_oName.~TString8();
+            TFree(pNode);
+        }
+    }
+}
+
+// Makes the 0x400 unused texture records.
+void TUnk7F05A498::Init()
+{
+    for (TINT i = 0x400; i != 0; i--) {
+        TUnk7F05A510Node *pNode = (TUnk7F05A510Node *)TMalloc(sizeof(TUnk7F05A510Node), TNULL, TNULL, -1);
+        pNode->m_pNext = pNode;
+        pNode->m_pPrev = pNode;
+        pNode->m_pUnk08 = TNULL;
+        new (&pNode->m_oName) TString8((T2Allocator *)TNULL);
+        pNode->m_iUnk18 = 0;
+        pNode->m_iUnk1C = 0;
+        m_oFree.InsertTail(pNode);
+    }
+}
+
+// Finds the record of the texture with a name (TNULL if there is none).
+TUnk7F05A510 *TUnk7F05A498::Unk7F05A510(const TCHAR *a_szName)
+{
+    if (TStringManager::String8Length(a_szName) > 0) {
+        TGenericDList::TNode *pNode = m_oActive.Begin();
+        while (pNode != m_oActive.End()) {
+            if (TStringManager::String8CompareNoCase(((TUnk7F05A510Node *)pNode)->m_oName, a_szName, -1) == 0)
+                return (TUnk7F05A510 *)pNode;
+            pNode = pNode->Next();
+        }
+    }
+    return TNULL;
+}
+
+// Loads a texture library file and registers its textures.
+TINT TUnk7F05A498::Unk7F05A5E4(const TCHAR *a_szName)
+{
+    TTRB *pTRB = new TTRB;
+    pTRB->Load(a_szName, 0);
+    return (TINT)Unk7F05A644(pTRB);
 }
