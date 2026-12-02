@@ -138,10 +138,10 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     out-of-line copy. Rotate and Abs matched only with separate
     statements in the original's order (`fNewX = ...; y = ...; x = fNewX;`).
 - `toshi/TVector4.cpp` (0x7F298D20-0x7F29999C, was `game/Unk7F298D20.cpp`)
-  is OpenToshi's (de Blob) out-of-line TVector4. 33 of 34 functions match,
-  so it isn't linked: `fn_7F299680` (returns a vector rotated around an
-  axis, built with the inline `operator+`/`operator*`) has one more 16-byte
-  stack slot that also gets the result (0x18), which no form tried gives.
+  is OpenToshi's (de Blob) out-of-line TVector4; linked. `fn_7F299680`
+  (returns a vector rotated around an axis, built with the inline
+  `operator+`/`operator*`) once had one more 16-byte stack slot; it matched
+  after TVector4 got its copy constructor (a74d3075a).
   Found there: NormaliseXZ/Normalise/NormaliseMag matched only as
   `if`/`else` with one exit (the original merges the last store of both
   branches), and IsEqual only as `if (...) return TTRUE; return TFALSE;`.
@@ -987,14 +987,10 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     notes for the retail game (`PPropertyValueArray`, PPropertyReader.h).
   - Vtable slot 5 (AParticleAffector's `Unk5`, empty) takes a colour word:
     Colour's tints C0's red, green and blue with it.
-- `game/AParticleDrag.cpp` (was `game/Unk7F22E53C.cpp`) has its real
-  source but stays NonMatching: `Apply` (fn_7F22E634) schedules its two
-  vector copies differently. The original loads and stores the particle's
-  velocity in order (0, 4, 8, 0xC) with its address in r30; here they come
-  out as 0, 8, 0xC, 4 with the address in r29. The RTL has the loads in
-  order; the scheduler moves them. Tried: copy constructors, assignments,
-  a reference or pointer to the velocity, the target copied from the
-  particle, the target declared first, the Min call inline.
+- `game/AParticleDrag.cpp` (was `game/Unk7F22E53C.cpp`) is linked.
+  `Apply` (fn_7F22E634) once scheduled its two vector copies differently
+  (velocity words stored 0, 8, 0xC, 4 instead of in order); it matched
+  after TVector4 got its copy constructor (a74d3075a), with no change here.
   - `TMath::Min` (include/toshi/TMath.h) matches the compare and branches
     only as `if (!(a <= b)) return b; return a;`: OpenBarnyard's
     `(b < a) ? b : a` and the other forms tried give another compare
