@@ -11298,3 +11298,14 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   GetString matched only with the found-string branch first
   (`if (p != TNULL) { copy; return dst; }`). The placeholder
   `TUnk80196100` was this class (its 41 users now use T2Locale).
+- `game/Unk7F2AF70C.cpp` (TUnk80196104, include/game/TUnk80196104.h) and
+  `game/Unk7F2AF838.cpp` (TUnk7F2AF838, include/game/TUnk7F2AF838.h) are
+  linked: the reset watcher and its thread. TUnk80196104 is
+  `TSingleton<TUnk80196104>` (the empty base takes the first 4 bytes; its
+  pointer `_t10TSingleton1Z12TUnk80196104.ms_pSingleton` is in this unit's
+  `.sdata`), with the exit function at 4 and the thread at 8. The thread's
+  Main polls `fn_8001954C` (the SDK's reset button state) every 20 ms until
+  the button was pressed and released; it matched only as a `while
+  (!m_bReset)` loop that sets m_bReset and `break`s (`continue` gives the
+  loop test twice). IsReset is out of line (the watcher calls it).
+  Callers (AApplication, AAINetwork, ATerrainInterface) use the singleton.

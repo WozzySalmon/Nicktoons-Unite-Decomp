@@ -2,6 +2,7 @@
 // (include/game/ATerrainInterface.h). ATerrainInterface is the terrain
 // manager singleton; ATerrainSection is the 0x2960-byte model node it keeps.
 #include <new>
+#include "game/TUnk80196104.h"
 #include "toshi/TTextureFactory.h"
 #include "game/ATerrainInterface.h"
 #include "game/ASkinShader.h"
@@ -13,7 +14,6 @@
 
 static TBOOL Unk7F29C820() __asm__("fn_7F29C820");
 static void Unk7F064D1C() __asm__("fn_7F064D1C");
-static void Unk7F2AF7D0(TINT a_iUnk) __asm__("fn_7F2AF7D0");
 static void Unk7F05B9B0() __asm__("fn_7F05B9B0");
 
 extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
@@ -171,7 +171,7 @@ void ATerrainInterface::Unk7F046124(TUnk7F04616C *a_pArg)
         ATerrainSection *pSection = Unk7F046684(pEntity, sName);
         pSection->m_pNode2950 = pNode;
         TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
-        Unk7F2AF7D0(1);
+        TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
         TUnk7F0674F8 *pOther = pEntity->m_pSkeleton04->m_pUnk04;
         if (pOther->m_pUnk00 != TNULL) {
             TUnk7F067434 *pSet = new TUnk7F067434();

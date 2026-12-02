@@ -25,7 +25,6 @@
 #include "toshi/TUtil.h"
 #include "toshi/TVector3.h"
 
-extern TUnk80196104 *lbl_80196104;
 
 // The global allocator (OpenToshi's GetGlobalAllocator()).
 extern T2GlobalAllocator lbl_80197624;
@@ -79,7 +78,7 @@ void AAINetwork::Clear()
     if (m_iUnk0C == 0) {
         while (m_pLinks->Begin() != m_pLinks->End()) {
             TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
-            lbl_80196104->Unk7F2AF7D0(1);
+            TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
             AAILink *pLink = (AAILink *)m_pLinks->PopBack();
             if (pLink)
                 delete pLink;
@@ -579,7 +578,7 @@ TFLOAT AAINetwork::MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ANTWorldEntity *a_
 TBOOL AAINetwork::Load(const TString8 &a_rFileName)
 {
     TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
-    lbl_80196104->Unk7F2AF7D0(1);
+    TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
 
     Clear();
 
@@ -600,11 +599,11 @@ TBOOL AAINetwork::Load(const TString8 &a_rFileName)
 
         LoadNodes(pHeader->pNodes, pHeader->iNodeCount, ppNodes, MAX_FILE_NODES, uiVersion);
         TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
-        lbl_80196104->Unk7F2AF7D0(1);
+        TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
 
         LoadLinks(pHeader->pLinks, pHeader->iLinkCount, ppNodes, MAX_FILE_NODES, uiVersion);
         TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
-        lbl_80196104->Unk7F2AF7D0(1);
+        TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
 
         if (ppNodes)
             delete[] ppNodes;
@@ -613,7 +612,7 @@ TBOOL AAINetwork::Load(const TString8 &a_rFileName)
     }
 
     TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
-    lbl_80196104->Unk7F2AF7D0(1);
+    TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
 
     if (bLoaded) {
         TFLOAT fMin = -400.0f;
@@ -646,7 +645,7 @@ void AAINetwork::LoadLinks(LinkData *a_pLinks, TINT a_iCount, AAINode **a_ppNode
     for (TINT i = 0; i < a_iCount; i++) {
         if (i == 5000) {
             TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
-            lbl_80196104->Unk7F2AF7D0(1);
+            TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
         }
 
         AAINode *pNodeA = a_ppNodes[a_pLinks[i].iNodeA];

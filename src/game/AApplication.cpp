@@ -54,7 +54,6 @@ public:
     TINT m_unk00[0x18 / 4];
 };
 extern TUnk80195F48 *lbl_80195F48;
-extern TUnk80196104 *lbl_80196104;
 // In .bss, not .sbss: bigger than 8 bytes, so it is not reached through r13.
 // Declared incomplete so the compiler doesn't use small-data addressing.
 class TUnk800E86DC;
@@ -327,7 +326,7 @@ TUnk800E86DC *GetUnk800E86DC()
 AApplication::~AApplication()
 {
     delete lbl_80195F48;
-    delete lbl_80196104;
+    delete TUnk80196104::ms_pSingleton;
 }
 
 // fn_7F0041A4
@@ -528,7 +527,7 @@ void AApplication::InitApp()
     TUnk7F0115C4::ms_pSingleton->Unk7F011918(pUnk);
     m_pUnk20->Update(0.0f);
     TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
-    lbl_80196104->Unk7F2AF7D0(1);
+    TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
     PrintMemInfo("END AApplication::InitApp", TNULL);
 }
 
@@ -564,7 +563,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
     if (!(a_fDeltaTime <= m_unk80))
         a_fDeltaTime = m_unk80;
     TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
-    lbl_80196104->Unk7F2AF7D0(1);
+    TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
     m_fUnk84 = lbl_8019606C->m_pUnk10->m_TotalTime;
 
     if (TApplication::OnUpdate(a_fDeltaTime)) {

@@ -4053,9 +4053,12 @@ toshi/T2Locale.cpp:
 
 game/Unk7F2AF70C.cpp:
 	.vmtext     start:0x7F2AF70C end:0x7F2AF838
+	.rodata     start:0x800B0BD0 end:0x800B0BE0
+	.sdata      start:0x80196104 end:0x80196108
 
 game/Unk7F2AF838.cpp:
 	.vmtext     start:0x7F2AF838 end:0x7F2AF938
+	.rodata     start:0x800B0BE0 end:0x800B0C10
 
 game/Unk7F2AF938.cpp:
 	.vmtext     start:0x7F2AF938 end:0x7F2B0324
