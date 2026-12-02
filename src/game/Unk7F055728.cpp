@@ -6,6 +6,9 @@
 #include "game/TUnk7F057970.h"
 #include "game/TUnk80195870.h"
 #include "game/ACamera.h"
+#include "game/ALoadingScreenState.h"
+#include "game/ASysMaterial.h"
+#include "toshi/TMath.h"
 #include "toshi/TResource.h"
 #include "toshi/TShader.h"
 #include "toshi/TTRB.h"
@@ -68,10 +71,10 @@ TBOOL TUnk7F055728::Init()
     return Unk7F062284(this) == 1;
 }
 
-void TUnk7F055728::Unk7F055F20(TINT a_iUnk)
+void TUnk7F055728::Unk7F055F20(const TCHAR *a_szUnk)
 {
     m_pUnk4C = new TUnk7F057970;
-    m_pUnk4C->Init(a_iUnk);
+    m_pUnk4C->Init(a_szUnk);
 }
 
 void TUnk7F055728::Unk7F055F70()
@@ -713,9 +716,9 @@ TUnk7F057970::TUnk7F057970() : m_iUnk00(0), m_iUnk04(0), m_ppUnk120(TNULL)
     m_iUnk19C = 1;
     m_iUnk198 = 0;
     m_fUnk10 = 0.0f;
-    m_iUnk18C = 0;
+    m_pUnk18C = TNULL;
     m_pUnk1A0 = TNULL;
-    m_iUnk1A4 = 0;
+    m_pUnk1A4 = TNULL;
     m_iUnk08 = 0;
     m_iUnk0C = 0;
     m_iUnk1C = 0;
@@ -736,11 +739,6 @@ TUnk7F057970::TUnk7F057970() : m_iUnk00(0), m_iUnk04(0), m_ppUnk120(TNULL)
     m_astrSky[3] = "data/sky/skyheat.ppm";
 }
 
-class TUnk7F057970Ref {
-public:
-    TINT m_aUnk00[6];
-    TINT m_iRefCount; // 0x18
-};
 
 // Frees the sky's resources.
 TUnk7F057970::~TUnk7F057970()
@@ -752,14 +750,14 @@ TUnk7F057970::~TUnk7F057970()
     delete pResource;
     if (m_ppUnk120)
         TFree(m_ppUnk120);
-    if (m_iUnk18C)
-        TFree((void *)m_iUnk18C);
-    TShader *pShader = m_pUnk128;
+    if (m_pUnk18C)
+        TFree(m_pUnk18C);
+    ASysMaterial *pShader = m_pUnk128;
     pShader->OnDestroy();
     delete pShader;
     for (TINT i = 0; i < 4; i++) {
         if (m_apUnk13C[i] != TNULL) {
-            m_apUnk13C[i]->m_iRefCount--;
+            m_apUnk13C[i]->m_iUnk18--;
             m_apUnk13C[i] = TNULL;
         }
     }
@@ -771,7 +769,7 @@ TUnk7F057970::~TUnk7F057970()
     }
     if (m_pUnk1A0)
         delete m_pUnk1A0;
-    m_iUnk1A4 = 0;
+    m_pUnk1A4 = TNULL;
     m_pUnk1A0 = TNULL;
 }
 
@@ -838,4 +836,91 @@ void TUnk80195870::Unk7F05A22C()
 {
     for (TINT i = 0; i < 100; i++)
         m_aEntries[i].~TUnk80195870Entry();
+}
+
+TFLOAT Unk7F312390(TFLOAT a_fAngle) __asm__("fn_7F312390");
+TFLOAT Unk7F312518(TFLOAT a_fAngle) __asm__("fn_7F312518");
+extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+
+// Loads the sky file, builds the dome's vertices, makes the materials and
+// looks up the two sky textures.
+void TUnk7F057970::Init(const TCHAR *a_szPath)
+{
+    m_pUnk1A0 = new TTRB;
+    if (m_pUnk1A0->Load(a_szPath, 0) != 0) {
+        if (m_pUnk1A0)
+            delete m_pUnk1A0;
+        m_pUnk1A0 = TNULL;
+        return;
+    }
+    m_pUnk1A4 = (TUnk7F057970File *)m_pUnk1A0->GetSymbolAddress("Main");
+    TUINT8 ucRows = m_pUnk1A4->m_ucUnk11;
+    m_iUnk08 = ucRows;
+    m_iUnk0C = m_pUnk1A4->m_ucUnk10;
+    TINT iCount = ucRows * m_pUnk1A4->m_ucUnk10;
+    m_fUnk10 = m_pUnk1A4->m_fUnk0C;
+    m_fUnk14 = m_pUnk1A4->m_fUnk08;
+    m_pUnk18C = new TVector3[iCount];
+    TINT iVertex = 0;
+    TFLOAT fStep = lbl_801984D0 / (TFLOAT)m_iUnk0C;
+    for (TINT iRow = 0; iRow < m_iUnk08; iRow++) {
+        TFLOAT fRow = (TFLOAT)(iRow - 1) / (TFLOAT)(m_iUnk08 - 2);
+        TFLOAT fHeight = fRow * m_fUnk10;
+        if (iRow == 0)
+            fHeight = -35.0f;
+        TFLOAT fRadius = Unk7F312390(fRow * lbl_801984CC) * m_fUnk14;
+        TFLOAT fAngle = 0.0f;
+        for (TINT iColumn = 0; iColumn < m_iUnk0C; iColumn++) {
+            TFLOAT fThis = fAngle;
+            m_pUnk18C[iVertex].x = Unk7F312518(fAngle) * fRadius;
+            fAngle += fStep;
+            m_pUnk18C[iVertex].y = Unk7F312390(fThis) * fRadius;
+            m_pUnk18C[iVertex].z = fHeight;
+            iVertex++;
+        }
+    }
+    ASysShader *pShader = ASysShader::ms_pSingleton;
+    m_pUnk128 = pShader->CreateMaterial(TNULL);
+    m_pUnk128->SetBlendMode(6);
+    m_pUnk128->SetFlags(1, 1);
+    m_pUnk128->m_iNumTex = 0;
+    m_iUnk04 = 1;
+    m_iUnk00 = 1;
+    m_ppUnk120 = (TResource **)TMalloc(4, TNULL, TNULL, -1);
+    for (TUINT i = 0; i < (TUINT)m_iUnk00; i++)
+        m_ppUnk120[i] = TNULL;
+    for (TINT i = 0; i < 4; i++) {
+        m_apUnk12C[i] = pShader->CreateMaterial(TNULL);
+        m_apUnk12C[i]->SetBlendMode(5);
+        m_apUnk12C[i]->SetFlags(1, 1);
+        m_apUnk12C[i]->m_iNumTex = 0;
+    }
+    for (TINT i = 0; i < m_iUnk00; i++)
+        m_ppUnk120[i] = TNULL;
+    Unk7F059A40();
+    Unk7F05949C();
+    m_iUnk1C = 0;
+    m_iUnk18 = 2;
+    TUnk7F05A498 *pTextures = TUnk7F05A498::ms_pSingleton;
+    TString8 oName(m_pUnk1A4->m_szName0, TNULL);
+    oName.Concat(".tga", -1);
+    m_apUnk13C[2] = pTextures->Unk7F05A510(oName);
+    m_apUnk13C[2]->m_iUnk18++;
+    m_aiUnk14C[2] = (TINT)m_apUnk13C[2]->m_pTexture;
+    TString8 oName2(m_pUnk1A4->m_szName1, TNULL);
+    oName2.Concat(".tga", -1);
+    m_apUnk13C[0] = pTextures->Unk7F05A510(oName2);
+    m_apUnk13C[0]->m_iUnk18++;
+    m_aiUnk14C[0] = (TINT)m_apUnk13C[2]->m_pTexture;
+    m_apUnk12C[1]->m_pTextures[0] = (TTexture *)m_aiUnk14C[2];
+    m_apUnk12C[0]->m_pTextures[0] = (TTexture *)m_aiUnk14C[0];
+    m_apUnk12C[1]->m_iNumTex = 1;
+    m_apUnk12C[0]->m_iNumTex = 1;
+    TVector4 aColours[8];
+    for (TINT i = 0; i < 8; i++) {
+        aColours[i].Set((TFLOAT)m_pUnk1A4->m_aucColours[i][0], (TFLOAT)m_pUnk1A4->m_aucColours[i][1],
+                        (TFLOAT)m_pUnk1A4->m_aucColours[i][2], (TFLOAT)m_pUnk1A4->m_aucColours[i][3]);
+        aColours[i].Divide(255.0f);
+    }
+    Unk7F059058(&aColours[0], &aColours[4], 0, 0.0f);
 }
