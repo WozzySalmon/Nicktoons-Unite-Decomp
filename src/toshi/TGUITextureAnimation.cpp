@@ -35,13 +35,6 @@ TGUITextureAnimation::TGUITextureAnimation(const TGUITextureAnimation &a_rcOther
     , m_fFrequency(a_rcOther.m_fFrequency)
     , m_aFrames(a_rcOther.m_aFrames)
 {
-    TArray<Frame> &rFrames = m_aFrames;
-    const TArray<Frame> &rOther = a_rcOther.m_aFrames;
-    Frame *pDst = rFrames.m_pData;
-    const Frame *pSrc = rOther.m_pData;
-    for (TINT i = 0; i < rFrames.Size(); i++) {
-        pDst[i] = pSrc[i];
-    }
 }
 
 TGUITextureAnimation::~TGUITextureAnimation()

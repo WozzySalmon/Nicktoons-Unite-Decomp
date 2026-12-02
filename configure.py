@@ -845,7 +845,7 @@ config.libs = [
             Object(Matching, "toshi/TIndexFactoryResource.cpp"),
             Object(NonMatching, "toshi/TGUITextureSectionBlock.cpp"),
             Object(Matching, "toshi/TGUIEffectManager.cpp"),
-            Object(NonMatching, "toshi/TGUITextureAnimation.cpp"),
+            Object(Matching, "toshi/TGUITextureAnimation.cpp"),
             Object(NonMatching, "toshi/TGUIDialogBlock.cpp"),
             Object(Matching, "toshi/TGUIStyleBlock.cpp"),
             Object(Matching, "toshi/TVertexPoolResource.cpp"),

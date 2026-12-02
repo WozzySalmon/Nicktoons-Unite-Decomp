@@ -56,6 +56,8 @@ public:
         m_iGrowSize = a_rOther.GetGrowSize();
         m_iNumAllocElements = a_rOther.Size();
         m_pData = new T[m_iNumAllocElements];
+        for (TINT i = 0; i < m_iNumElements; i++)
+            *(T *)(i * sizeof(T) + (TUINT)m_pData) = *(const T *)(i * sizeof(T) + (TUINT)a_rOther.m_pData);
     }
 
     // delete[]: for an element type with a destructor GCC destroys the
