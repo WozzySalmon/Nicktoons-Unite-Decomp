@@ -38,6 +38,11 @@ public:
     // "Music" by the weapon-upgrade state).
     void Unk7F03E060(const TPString8 &a_rName, TINT a_iUnk) __asm__("fn_7F03E060");
 
+    // Plays front-end sound a_iSound with a volume and a pitch (fn_7F03CCBC).
+    void Unk7F03CCBC(TINT a_iSound, TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TFLOAT a_fVolume, TFLOAT a_fPitch) __asm__("fn_7F03CCBC");
+    // Sets the music mode (fn_7F03FD24).
+    void Unk7F03FD24(TINT a_iMode) __asm__("fn_7F03FD24");
+
     // sdata2 constant used by the sequence sound restart; another unit owns it.
     static const TFLOAT ms_fVolume3 __asm__("lbl_80197C6C");
     static ASoundManager *ms_pSingleton __asm__("lbl_80195730");

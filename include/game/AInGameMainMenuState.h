@@ -26,7 +26,9 @@ public:
     // ANTGameState slot 26, overridden by fn_7F1CAA40.
     virtual TBOOL Unk25(TInputDevice *a_pDevice) __asm__("fn_7F1CAA40");
 
-    TUINT8 m_aUnk58[0xA4 - 0x58];
+    class TUnkGUIElement *m_pUnk58; // 0x58
+    class TUnk7F1CAEC0 *m_pMenu;    // 0x5C: the screen showing
+    TUINT8 m_aUnk60[0xA4 - 0x60];
 };
 
 #endif

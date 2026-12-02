@@ -104,6 +104,13 @@ public:
     TINT m_iValue; // 0x7C
 };
 
+// A slider entry (fn_7F20F76C): the value is at 0xA4.
+class TUnk7F20F76C {
+public:
+    TUINT8 m_aUnk00[0xA4];
+    TFLOAT m_fValue; // 0xA4
+};
+
 class TUnk7F20EFA4 : public TUnk7F210220 {
 public:
     TUnk7F20EFA4(TINT a_iUnk0, TUnkGUIElement *a_pElement, TINT a_iUnk2, TINT a_iUnk3,
@@ -148,7 +155,8 @@ public:
 
     TUINT8 m_aUnk4C[0xB0 - 0x4C];
     TINT m_iUnkB0; // 0xB0
-    TUINT8 m_aUnkB4[0xBC - 0xB4];
+    TUINT8 m_aUnkB4[4];
+    void *m_pUnkB8; // 0xB8: the selected entry
     TINT m_iUnkBC; // 0xBC
 };
 

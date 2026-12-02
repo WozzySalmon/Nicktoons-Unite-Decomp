@@ -8,6 +8,7 @@
 #include "toshi/TInputGCDeviceController.h"
 #include "toshi/TPString8.h"
 #include "game/TUnk7F1CAEC0.h"
+#include "game/TUnk7F1CBB30.h"
 #include "game/AApplication.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk80195710.h"
@@ -206,4 +207,116 @@ TBOOL TUnk7F1CAEC0::Unk07()
 TBOOL TUnk7F1CAEC0::Unk12()
 {
     return TTRUE;
+}
+
+// --- TUnk7F1CBA30 and the options screen TUnk7F1CBB30 ---
+
+TUnk7F1CBA30::TUnk7F1CBA30(TUnk7F1CBB30 *a_pScreen)
+    : TUnk7F240BBCGoddard(g_oTheApp.m_pUnk68, 1)
+{
+    m_pScreen = a_pScreen;
+}
+
+void TUnk7F1CBA30::Unk17()
+{
+    m_pScreen->Unk7F1CBAC8(m_aUnk[0x74 / 4 - 1] == 1);
+    TUnk7F240BBCGoddard::Unk17();
+}
+
+void TUnk7F1CBB30::Unk7F1CBAC8(TINT a_iFlag)
+{
+    Unk7F1CD124(1);
+    if (a_iFlag == 1) {
+        m_iUnk08 = 3;
+    } else {
+        if (m_pState->m_pUnk58)
+            m_pState->m_pUnk58->m_uiFlags |= 1;
+        m_iUnk08 = 5;
+    }
+}
+
+TUnk7F1CBB30::TUnk7F1CBB30(AInGameMainMenuState *a_pState, TINT a_iFlag)
+    : TUnk7F1CAEC0(a_pState, 5), m_pSelf(this), m_pUnk124(TNULL), m_pUnk128(TNULL), m_pUnk12C(TNULL),
+      m_pUnk130(TNULL), m_fUnk134(0.0f), m_fUnk138(0.0f), m_fUnk13C(0.0f), m_iUnk140(1), m_iUnk144(a_iFlag),
+      m_iUnk148(0), m_iUnk14C(0)
+{
+    m_iUnk08 = 5;
+    if (a_iFlag == 0)
+        Unk7F1CB8A8(4);
+}
+
+TUnk7F1CBB30::~TUnk7F1CBB30()
+{
+}
+
+void TUnk7F1CBB30::Unk02()
+{
+}
+
+void TUnk7F1CBB30::Unk09()
+{
+}
+
+void TUnk7F1CBB30::Unk10()
+{
+}
+
+void TUnk7F1CBB30::Unk7F1CCFDC(TUnk7F1CBB30Entry *a_pEntry)
+{
+    a_pEntry->m_pScreen->m_iUnk08 = 2;
+}
+
+TFLOAT TUnk7F1CBB30::Unk7F1CCFEC()
+{
+    return m_pUnk124->m_fValue;
+}
+
+TFLOAT TUnk7F1CBB30::Unk7F1CCFF8()
+{
+    return m_pUnk128->m_fValue;
+}
+
+TBOOL TUnk7F1CBB30::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+{
+    TBOOL bResult = TFALSE;
+    TInputDevice *pSource = a_pEvent->m_pSource;
+    if (m_pDevice == pSource || m_iUnk144 == 0) {
+        bResult = m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
+        if (a_pEvent->m_eEventType == 0 || a_pEvent->m_eEventType == 2) {
+            switch (a_iCommand) {
+            case 0x12:
+            case 0x13:
+                Unk7F1CD004();
+                break;
+            }
+        }
+    }
+    return bResult;
+}
+
+TBOOL TUnk7F1CBB30::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
+{
+    TInputDevice *pSource = a_pEvent->m_pSource;
+    if (m_pDevice == pSource || m_iUnk144 == 0) {
+        if (a_pEvent->m_eEventType == 2) {
+            switch (a_pEvent->m_iDoodad) {
+            case 0x10002:
+            case 0x10004:
+            case 0x10012:
+            case 0x10014:
+                Unk7F1CD004();
+                break;
+            }
+        }
+        return TUnk7F1CAEC0::ProcessInput(a_pEvent);
+    }
+    return TFALSE;
+}
+
+void TUnk7F1CBB30::Unk7F1CD004()
+{
+    TUnk7F20F76C *pSelected = (TUnk7F20F76C *)m_pMenu->m_pUnkC->m_pUnkB8;
+    if (pSelected == m_pUnk124) {
+        ASoundManager::ms_pSingleton->Unk7F03CCBC(7, 0, -1, -2, -1, pSelected->m_fValue, 0.0f);
+    }
 }
