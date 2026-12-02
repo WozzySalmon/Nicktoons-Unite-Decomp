@@ -11393,3 +11393,12 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   TGUIStyle and the components) used to declare their `operator new` and
   `delete` with the labels `fn_7F265318`/`fn_7F265368`; they now call
   `TGUINew`/`TGUIDelete` from `TSTRIPPED` inline definitions after each class.
+- `toshi/TMinterm.cpp` (was `toshi/Unk7F293CE8.cpp`, 0x7F293CE8-0x7F293F68) is
+  OpenBarnyard's TMinterm::MakeFunctionString and both
+  TSumOfMinterms::MakeFunctionString overloads, in one file (one
+  `"bad_alloc"`); linked. The op-name arrays are `const TCHAR *` (not
+  `const TCHAR *const`), so they are in `.data`; with the second `const` they
+  go to `.rodata` after the strings. The bit tests matched written
+  `uiBit & m_uiMask` (the original's `and.` has the bit first), and the
+  separator flag is tested `== TTRUE` (`cmpwi r9, 1`). TMinterm's fields are
+  now OpenBarnyard's `m_uiMask` and `m_uiValue`.

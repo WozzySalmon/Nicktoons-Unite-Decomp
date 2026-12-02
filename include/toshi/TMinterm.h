@@ -5,19 +5,38 @@
 #include "toshi/TPString8.h"
 #include "toshi/TArray.h"
 
+class TString8;
+
 // One product term of the boolean function of a dialog's SKU condition, as in
-// OpenBarnyard (Toshi/TMinterm.h). Not decompiled yet: the operator names
-// array keeps its address.
+// OpenBarnyard (Toshi/TMinterm.h): the variables in m_uiMask must have the
+// values in m_uiValue. The code is in src/toshi/TMinterm.cpp.
 class TMinterm {
 public:
+    enum OpName {
+        OpName_True,
+        OpName_False,
+        OpName_And,
+        OpName_Or,
+        OpName_Not,
+        OpName_Open,
+        OpName_Close,
+        OpName_NUMOF
+    };
+
     // OpenBarnyard's constructor initialises both words (the game's new[]
     // zeroing loop in TGUIDialogBlock::Load confirms it).
-    TMinterm() : m_uiUnk0(0), m_uiUnk4(0) {}
+    TMinterm() : m_uiMask(0), m_uiValue(0) {}
 
-    static const TCHAR *const ms_aEnglishOpNames[] __asm__("lbl_800B8648");
+    // Appends the term as text ("true", or the variables joined by "and").
+    void MakeFunctionString(TString8 &a_rOutString, const TCHAR *const *a_ppOpNames,
+                            const TArray<TPString8> &a_rcVarNames) const;
 
-    TUINT m_uiUnk0; // 0x0
-    TUINT m_uiUnk4; // 0x4
+    // Not const: the arrays are in .data.
+    static const TCHAR *ms_aEnglishOpNames[OpName_NUMOF];
+    static const TCHAR *ms_aMathOpNames[OpName_NUMOF];
+
+    TUINT m_uiMask;  // 0x0
+    TUINT m_uiValue; // 0x4
 };
 
 #endif

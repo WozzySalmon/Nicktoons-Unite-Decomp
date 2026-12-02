@@ -3708,8 +3708,10 @@ toshi/TMatrix44.cpp:
 	.rodata     start:0x800ADF30 end:0x800ADFB0
 	.bss        start:0x8012EE10 end:0x8012EE90
 
-toshi/Unk7F293CE8.cpp:
+toshi/TMinterm.cpp:
 	.vmtext     start:0x7F293CE8 end:0x7F293F68
+	.rodata     start:0x800ADFB0 end:0x800AE000
+	.data       start:0x800B8648 end:0x800B8680
 
 toshi/TObject.cpp:
 	.vmtext     start:0x7F293F68 end:0x7F29463C

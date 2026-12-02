@@ -1,6 +1,6 @@
 // Unit 0x7F293F68-0x7F29463C: Toshi's TObject.cpp, with the TClass code in it
-// (as in OpenJPOG). The three functions before it (0x7F293CE8-0x7F293F68, unit
-// toshi/Unk7F293CE8.cpp) turn bit flags into text and are from another file.
+// (as in OpenJPOG). The three functions before it (0x7F293CE8-0x7F293F68) are
+// toshi/TMinterm.cpp.
 
 #include <new>
 #include "toshi/TObject.h"

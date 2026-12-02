@@ -825,6 +825,7 @@ config.libs = [
         "toshi",
         [
             Object(NonMatching, "toshi/TMatrix44.cpp"),
+            Object(Matching, "toshi/TMinterm.cpp"),
             Object(Matching, "toshi/T2Locale.cpp"),
             Object(Matching, "toshi/TOrderTable.cpp"),
             Object(Matching, "toshi/TObject.cpp"),
