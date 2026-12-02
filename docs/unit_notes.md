@@ -392,6 +392,18 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     it ngcld exits with 99 and prints nothing).
   - GCC copies a loop's exit test to the top only when the test has no
     inline call in it.
+  - Still open (about 30 variants tried, none changed the output):
+    MakeUpper/MakeLower load `m_pBuffer` into r0 and copy it with `mr r3, r0`
+    in the branch, and `operator[]` copies `this` to r9 and loads into r0.
+    None of these changed it: a local pointer, assigning strupr's result,
+    other `strupr` prototypes, an in-class or `inline` conversion operator,
+    inline helpers (one or two levels), `GetStringUnsafe`-style `p + i`.
+    FindThread's original peels the first iteration (test and body copied
+    before the loop, `mr r11, r9` after the next-pointer load). `for`,
+    `while`, `do`/`while` under an `if`, `goto` out, a flag and an inline
+    search function all gave the jump-to-test form or 30 instructions
+    against 35. `-v all` can't be used here (other ProDG versions fail to
+    assemble this unit's `.l_f*` labels).
   - An inline helper evaluates its argument once, before its body:
     TString16's "free with the allocator or TFree" is written out at each
     use (`TSTRING16_FREE`), because the original loads the pointer in
