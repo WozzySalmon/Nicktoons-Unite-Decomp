@@ -227,7 +227,7 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
                 if (oBegin.m_iUnk0 == oEnd.m_iUnk0 && oBegin.m_pUnk4 == oEnd.m_pUnk4)
                     vNormal = TVector4::VEC_NEGY;
                 else
-                    Unk7F067D3C(&vNormal, &((TUnk7F0649Node *)oEnd.m_pUnk4)[oEnd.m_iUnk0].m_oHit);
+                    vNormal = Unk7F067D3C(&((TUnk7F0649Node *)oEnd.m_pUnk4)[oEnd.m_iUnk0].m_oHit);
             }
 
             if (vNormal.Unk7F299154(TVector4::VEC_NEGY) >= fHalf) {

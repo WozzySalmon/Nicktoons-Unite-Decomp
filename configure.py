@@ -759,6 +759,7 @@ config.libs = [
             Object(NonMatching, "game/AJellyFishHarvester.cpp"),
             Object(NonMatching, "game/AWeaponUpgradeState.cpp"),
             Object(NonMatching, "game/Unk7F062D44.cpp"),
+            Object(NonMatching, "game/Unk7F067CF8.cpp"),
             Object(Matching, "game/Unk7F06D3C0.cpp"),
             Object(NonMatching, "game/ANickToonsWorldState.cpp"),
             Object(NonMatching, "game/Unk7F11C6BC.cpp"),

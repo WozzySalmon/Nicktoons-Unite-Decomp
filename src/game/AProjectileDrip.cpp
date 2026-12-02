@@ -108,7 +108,7 @@ void AProjectileDrip::Unk03(TFLOAT a_fDeltaTime)
             TUnk7F0649Node *pNode = &((TUnk7F0649Node *)oCur.m_pUnk4)[oCur.m_iUnk0];
             TVector4 vNormal;
             if (pNode->m_oHit.m_iUnk10 != 0 ||
-                (Unk7F067D3C(&vNormal, &pNode->m_oHit),
+                ((vNormal = Unk7F067D3C(&pNode->m_oHit)),
                  fabs(vNormal.Unk7F299154(TVector4::VEC_NEGY)) >= 0.75f)) {
                 TVector4 vScaled;
                 vScaled.Multiply(vDirection, fDistance);

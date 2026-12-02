@@ -97,7 +97,7 @@ void AProjectileWaterSpray::Unk03(TFLOAT a_fDeltaTime)
                 Unk7F0649F4(&oIter, &oList);
                 if (oIter.m_iUnk0 != oPrevious.m_iUnk0 || oIter.m_pUnk4 != oPrevious.m_pUnk4) {
                     if (aRecords[oIter.m_iUnk0 + 1].m_iUnk0 == 0) {
-                        Unk7F067D3C(&oFound, &oList);
+                        oFound = Unk7F067D3C(&oList);
                         if (!(__builtin_fabsf(oFound.Unk7F299154(TVector4::VEC_NEGY)) >= 0.5f)) {
                             bFound = TTRUE;
                             break;

@@ -208,7 +208,7 @@ void AProjectileAirBlastGrenade::Unk7F178AD0(TFLOAT a_fDeltaTime)
                     itBegin.m_pUnk4 == itHit.m_pUnk4)
                     vNormal = TVector4::VEC_NEGY;
                 else
-                    Unk7F067D3C(&vNormal, &oNormalHit);
+                    vNormal = Unk7F067D3C(&oNormalHit);
             }
 
             if (vNormal.Unk7F299154(TVector4::VEC_NEGY) >= 0.5f || m_iUnkC8 == 100) {

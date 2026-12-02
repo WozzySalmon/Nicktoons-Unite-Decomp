@@ -203,7 +203,7 @@ TBOOL AProjectileFreezeRay::Unk7F182A04(const TVector4 &a_rUnk10, TVector4 &a_rO
         if (oCur.m_iUnk0 != oEnd.m_iUnk0 || oCur.m_pUnk4 != oEnd.m_pUnk4) {
             TUnk7F0649Hit *pHitData = &((TUnk7F0649Node *)oCur.m_pUnk4)[oCur.m_iUnk0].m_oHit;
             TVector4 vNormal;
-            Unk7F067D3C(&vNormal, pHitData);
+            vNormal = Unk7F067D3C(pHitData);
             TVector4 vOffset = TVector4::VEC_POSY * fDistance2;
             a_rOut = a_rUnk10 + vOffset;
             a_rNormal = vNormal;

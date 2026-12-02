@@ -55,10 +55,20 @@ public:
 };
 
 // An entry of the collision set: one collision mesh of a model.
+class TUnk7F067DE0;
 class TUnk7F06741C {
 public:
     // The model's collision mesh (fn_7F06741C).
     TModelCollisionData *Unk7F06741C() __asm__("fn_7F06741C");
+    // The searches of one mesh (OPCODE unit): the list is the one being
+    // searched, then the caller's arguments.
+    TBOOL Unk7F0650D0(TUnk7F067DE0 *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F0650D0");
+    TBOOL Unk7F065414(TUnk7F067DE0 *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F065414");
+    TBOOL Unk7F065644(TUnk7F067DE0 *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F065644");
+    TBOOL Unk7F066200(TUnk7F067DE0 *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TINT a_i6, TINT a_i7, TINT a_i8) __asm__("fn_7F066200");
+    TBOOL Unk7F066A50(TUnk7F067DE0 *a_pList, TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TINT a_i4, TFLOAT a_f2, TINT a_i5, TINT a_i6, TINT a_i7) __asm__("fn_7F066A50");
+    TBOOL Unk7F065F5C(TUnk7F067DE0 *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F065F5C");
+    void Unk7F065CCC(TUnk7F067DE0 *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F065CCC");
 };
 
 // The 0x94-byte collision set built by fn_7F067434; its virtual slot at
@@ -67,16 +77,21 @@ class TUnk7F067434 {
 public:
     TUnk7F067434() __asm__("fn_7F067434");
     void Unk7F0674F8(void *a_pObject) __asm__("fn_7F0674F8");
-    void Unk7F00FCC8() __asm__("fn_7F00FCC8");
+    TINT Unk7F00FCC8() __asm__("fn_7F00FCC8");
     virtual void Unk7F06745C(TINT a_iMode) __asm__("fn_7F06745C");
+    // The mesh array's address, as an inline (the searches add the offset of
+    // the mesh to it).
+    TUnk7F06741C **GetMeshes() { return m_apMeshes04; }
     TUINT8 m_aUnk00[0x4];              // 0x0
     TUnk7F06741C *m_apMeshes04[0x21]; // 0x4
     TINT m_iNumMeshes88;               // 0x88
-    TUINT8 m_aUnk8C[0x4];              // 0x8C
+    TINT m_iFirstMesh8C;               // 0x8C
 };
 
-// The 0x10-byte list built by fn_7F067DE0.
-class TUnk7F067DE0 {
+// The 0x10-byte list built by fn_7F067DE0. Its set's meshes are searched by
+// the functions below, which add up their meshes' answers (fn_7F0650D0 and
+// the others are the meshes' own searches, in the OPCODE unit).
+class TUnk7F067DE0 : public T2GenericDList::Node {
 public:
     TUnk7F067DE0() __asm__("fn_7F067DE0");
     void Unk7F067E24(TUnk7F067434 *a_pSet, TUnk7F0674F8 *a_pEntity) __asm__("fn_7F067E24");
@@ -85,7 +100,14 @@ public:
     TModelCollisionData *Unk7F067E30(TINT a_iIndex) __asm__("fn_7F067E30");
     // The world matrix of bone a_iBone of the entity (-1: the entity's own).
     void Unk7F068230(TINT a_iBone, TMatrix44 *a_pOut) __asm__("fn_7F068230");
-    TUINT8 m_aUnk00[0x8];       // 0x0
+    // The searches over the set's meshes.
+    TBOOL Unk7F067E60(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F067E60");
+    TBOOL Unk7F067F1C(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F067F1C");
+    TBOOL Unk7F067FB4(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F067FB4");
+    TBOOL Unk7F068068(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TINT a_i6, TINT a_i7, TINT a_i8) __asm__("fn_7F068068");
+    TBOOL Unk7F068144(TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TINT a_i4, TFLOAT a_f2, TINT a_i5, TINT a_i6, TINT a_i7) __asm__("fn_7F068144");
+    TBOOL Unk7F068318(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F068318");
+    void Unk7F0683C4(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F0683C4");
     TUnk7F067434 *m_pSet;       // 0x8: set by Unk7F067E24
     TUnk7F0674F8 *m_pEntity;    // 0xC: set by Unk7F067E24
 };
