@@ -26,6 +26,10 @@ public:
     }
 
     TVector4() {}
+    // User-declared, as in the original: with it, functions in AAIBehaviour,
+    // AParticleDrag, APlayerBehaviour, AWeaponBubbleWand, Unk7F1522BC and
+    // TVector4.cpp match (GCC no longer merges two copies of one vector).
+    TVector4(const TVector4 &a_rcOther) { *this = a_rcOther; }
     TVector4(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ, TFLOAT a_fW = 1.0f) { Set(a_fX, a_fY, a_fZ, a_fW); }
 
     // Copies a_rcVec (Set or operator=).

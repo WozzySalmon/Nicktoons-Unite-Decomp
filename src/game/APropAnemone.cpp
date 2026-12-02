@@ -181,38 +181,38 @@ void APropAnemone::Unk03()
 {
     TFLOAT fTolerance = 0.2f;
     TVector4 oPoint = m_vTranslation + TVector4(0.0f, -1.0f, 0.0f, 1.0f);
-    m_pFound = TUnk80195C58::ms_pSingleton->Unk7F1AE040(oPoint, TNULL, 0, fTolerance);
+    m_pFound = AAINetwork::GetSingleton()->GetClosestNode(oPoint, fTolerance, TNULL, 0);
     Unk7F15A3D4(m_iUnk1AC);
 }
 
 void APropAnemone::Unk7F15A3D4(TINT a_iState)
 {
-    TUnk7F1B4744 *pFound = m_pFound;
+    AAINode *pFound = m_pFound;
     if (pFound == TNULL)
         return;
 
-    TUnk7F0B4748Vector *pVector = &pFound->m_oVector20;
+    TUnk7F0B4748Vector *pVector = &pFound->m_oLinks;
     TUnk7F0B4748 oBegin(pVector);
     TUnk7F0B4748 oEnd(pVector, 1);
 
     while (oBegin != oEnd) {
-        TUnk7F15A3D4 *pElement = oBegin.m_pVector->m_pElements[oBegin.m_iIndex];
+        AAILink *pElement = oBegin.m_pVector->m_pElements[oBegin.m_iIndex];
         if (a_iState == 1) {
-            pElement->m_uFlags0C |= 0x10;
+            pElement->m_uiFlags |= 0x10;
         } else {
-            TINT iFlags = pElement->m_uFlags0C;
+            TINT iFlags = pElement->m_uiFlags;
             iFlags &= ~0x10;
-            pElement->m_uFlags0C = (TUINT8)iFlags;
+            pElement->m_uiFlags = (TUINT8)iFlags;
         }
         oBegin.m_iIndex++;
     }
 
     if (m_iUnk1AC != 0)
-        m_pFound->m_uFlags3C |= 8;
+        m_pFound->m_uiFlags |= 8;
     else {
-        TINT iFlags = m_pFound->m_uFlags3C;
+        TINT iFlags = m_pFound->m_uiFlags;
         iFlags &= ~8;
-        m_pFound->m_uFlags3C = (TUINT16)iFlags;
+        m_pFound->m_uiFlags = (TUINT16)iFlags;
     }
 }
 

@@ -20,7 +20,7 @@
 #include "game/TUnk80195D14.h"
 #include "game/TUnk80195D40.h"
 #include "game/TUnk80195958.h"
-#include "game/TUnk80195C58.h"
+#include "game/AAINetwork.h"
 #include "game/ANTWorldEntityAnimated.h"
 #include "game/TUnk8019599C.h"
 #include "game/TUnk8019565C.h"
@@ -34,6 +34,10 @@
 
 #include "toshi/TTextureFactory.h"
 #include <new>
+
+// The closest-node vector's Size() is copied out of line here.
+template <>
+TINT T2Vector<AAINodeHash::NodeRef, AAINetwork::MAX_NODES>::Size() const;
 
 
 // Pooled strings (TPString8Static objects fill them in) and the icon colour.
@@ -257,8 +261,8 @@ TBOOL ASandy::Unk7F0A946C()
     AWaypointEntity *pEntity = static_cast<AWaypointEntity *>(m_oComponents.m_pBehaviour->Unk7F1B9C0C());
     while (pEntity != TNULL) {
         TVector4 vec = pEntity->m_vTranslation;
-        TUnk7F1AE13CResult *pResult = TUnk80195C58::ms_pSingleton->GetClosestNodes(vec, 10, 6.0f, 0x80);
-        if (pResult->Size() > 0)
+        AAINetwork::ClosestNodes &rNodes = AAINetwork::GetSingleton()->GetClosestNodes2(vec, 10, 6.0f, 0x80);
+        if (rNodes.Size() > 0)
             return 0;
         pEntity = pEntity->m_pUnkD0;
     }
@@ -341,8 +345,9 @@ void ASandy::Unk7F0A9800()
     m_pHudElement->Unk7F017438(1);
 }
 
-TINT TUnk7F1AE13CResult::Size() const
+template <>
+TINT T2Vector<AAINodeHash::NodeRef, AAINetwork::MAX_NODES>::Size() const
 {
-    return m_iSize;
+    return m_iNumElements;
 }
 

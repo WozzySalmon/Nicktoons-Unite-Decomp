@@ -88,8 +88,8 @@ TBOOL AAIPath::LookAheadOptimiseRecursive(AAIWaypoint *a_pWaypoint, const TVecto
 
         if (a_pWaypoint->m_pNode != TNULL && pNext->m_pNode != TNULL)
         {
-            TUnk7F1B498C *pLink = TUnk7F1B498C::Unk7F1B498C(a_pWaypoint->m_pNode, pNext->m_pNode);
-            if (pLink != TNULL && pLink->m_ucUnk0D == 1)
+            AAILink *pLink = a_pWaypoint->m_pNode->GetLinkTo(pNext->m_pNode);
+            if (pLink != TNULL && pLink->m_uiMoveType == 1)
                 return TFALSE;
         }
 

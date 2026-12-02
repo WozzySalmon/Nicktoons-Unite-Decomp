@@ -9,8 +9,7 @@
 #include "game/ATimmyWeapon.h"
 #include "toshi/TModel.h"
 #include "game/ANTEntityManager.h"
-#include "game/TUnk80195C58.h"
-#include "game/TUnk80195CA0.h"
+#include "game/AAINetwork.h"
 #include "toshi/TRef.h"
 #include "toshi/TString8.h"
 #include "toshi/TMatrix44.h"
@@ -47,7 +46,7 @@ APropSeesaw::APropSeesaw()
     m_fUnk180 = 0.0f;
     m_pUnk184 = TNULL;
     m_pUnk188 = TNULL;
-    m_pUnk18C = (TUnk7F1B4744 *)m_pUnk184;
+    m_pUnk18C = (AAINode *)m_pUnk184;
     for (TINT i = 0; i < 8; i++) {
         SNode *pNode = (SNode *)TMalloc(sizeof(SNode));
         pNode->m_pNext = pNode;
@@ -84,11 +83,11 @@ APropSeesaw::~APropSeesaw()
 void APropSeesaw::Unk7F084658()
 {
     if (m_pUnk18C) {
-        TUnk80195C58::ms_pSingleton->Unk7F1ADF74(m_pUnk18C);
+        AAINetwork::GetSingleton()->DeleteNode(m_pUnk18C);
         m_pUnk18C = TNULL;
     }
     if (m_pUnk190) {
-        TUnk80195C58::ms_pSingleton->Unk7F1ADF74(m_pUnk190);
+        AAINetwork::GetSingleton()->DeleteNode(m_pUnk190);
         m_pUnk190 = TNULL;
     }
 }
@@ -127,17 +126,17 @@ void APropSeesaw::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
         TMatrix44 oMatrix;
         oModel->Unk7F05C25C(m_iUnk194, oMatrix);
-        m_pUnk18C->m_vUnk10 = oMatrix.GetTranslation();
+        m_pUnk18C->m_vPosition = oMatrix.GetTranslation();
     } else {
-        m_pUnk18C->m_vUnk10 = m_vTranslation;
+        m_pUnk18C->m_vPosition = m_vTranslation;
     }
     if (m_iUnk198 >= 0) {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
         TMatrix44 oMatrix;
         oModel->Unk7F05C25C(m_iUnk198, oMatrix);
-        m_pUnk190->m_vUnk10 = oMatrix.GetTranslation();
+        m_pUnk190->m_vPosition = oMatrix.GetTranslation();
     } else {
-        m_pUnk190->m_vUnk10 = m_vTranslation;
+        m_pUnk190->m_vPosition = m_vTranslation;
     }
 
     TFLOAT fTotal = 0.0f;
@@ -311,11 +310,11 @@ void APropSeesaw::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
 void APropSeesaw::Unk7F084654()
 {
-    TUnk80195C58 *pMgr = TUnk80195C58::ms_pSingleton;
-    m_pUnk18C = pMgr->Unk7F1ADF0C();
-    m_pUnk190 = pMgr->Unk7F1ADF0C();
-    m_pUnk18C->m_uFlags38 |= 4;
-    m_pUnk190->m_uFlags38 |= 4;
+    AAINetwork *pNetwork = AAINetwork::GetSingleton();
+    m_pUnk18C = pNetwork->CreateNode();
+    m_pUnk190 = pNetwork->CreateNode();
+    m_pUnk18C->m_uiFlags |= 4;
+    m_pUnk190->m_uiFlags |= 4;
 
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
@@ -333,38 +332,38 @@ void APropSeesaw::Unk7F084654()
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
             TMatrix44 oMatrix;
             oModel->Unk7F05C25C(m_iUnk194, oMatrix);
-            m_pUnk18C->m_vUnk10 = oMatrix.GetTranslation();
+            m_pUnk18C->m_vPosition = oMatrix.GetTranslation();
         }
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
             TMatrix44 oMatrix;
             oModel->Unk7F05C25C(m_iUnk198, oMatrix);
-            m_pUnk190->m_vUnk10 = oMatrix.GetTranslation();
+            m_pUnk190->m_vPosition = oMatrix.GetTranslation();
         }
-        TUnk80195CA0::ms_pSingleton->Unk7F1B4F58(m_pUnk18C->m_vUnk10);
-        TUnk80195CA0::ms_pSingleton->Unk7F1B4F58(m_pUnk190->m_vUnk10);
+        AAINodeHash::GetSingleton()->Hash(m_pUnk18C);
+        AAINodeHash::GetSingleton()->Hash(m_pUnk190);
 
-        TUnk7F1B4744 *aNodes[2];
+        AAINode *aNodes[2];
         aNodes[0] = m_pUnk18C;
         aNodes[1] = m_pUnk190;
-        TUnk7F1B4744 *pFound = pMgr->Unk7F1AE040(m_pUnk18C->m_vUnk10, aNodes, 2, 10.0f);
+        AAINode *pFound = pNetwork->GetClosestNode(m_pUnk18C->m_vPosition, 10.0f, aNodes, 2);
         if (pFound) {
-            void *pLink = pMgr->Unk7F1AE578(m_pUnk18C, pFound);
-            ((TUINT8 *)pLink)[0x0D] = 1;
-            ((TUINT8 *)pLink)[0x0C] |= 8;
-            m_pUnk18C->m_uc3A = ((TUINT8 *)pFound)[0x3A];
+            AAILink *pLink = pNetwork->CreateLink(m_pUnk18C, pFound);
+            pLink->m_uiMoveType = AAILink::MOVETYPE_Jump;
+            pLink->m_uiFlags |= 8;
+            m_pUnk18C->m_uiSegmentID = pFound->m_uiSegmentID;
         }
-        pFound = pMgr->Unk7F1AE040(m_pUnk190->m_vUnk10, aNodes, 2, 10.0f);
+        pFound = pNetwork->GetClosestNode(m_pUnk190->m_vPosition, 10.0f, aNodes, 2);
         if (pFound) {
-            void *pLink = pMgr->Unk7F1AE578(m_pUnk190, pFound);
-            ((TUINT8 *)pLink)[0x0D] = 1;
-            ((TUINT8 *)pLink)[0x0C] |= 8;
-            m_pUnk190->m_uc3A = ((TUINT8 *)pFound)[0x3A];
+            AAILink *pLink = pNetwork->CreateLink(m_pUnk190, pFound);
+            pLink->m_uiMoveType = AAILink::MOVETYPE_Jump;
+            pLink->m_uiFlags |= 8;
+            m_pUnk190->m_uiSegmentID = pFound->m_uiSegmentID;
         }
-        m_pUnk190->m_uFlags3C |= 0x10;
-        m_pUnk18C->m_uFlags3C |= 0x10;
-        m_pUnk190->m_uFlags3C &= ~0x8;
-        m_pUnk18C->m_uFlags3C &= ~0x8;
+        m_pUnk190->m_uiFlags |= 0x10;
+        m_pUnk18C->m_uiFlags |= 0x10;
+        m_pUnk190->m_uiFlags &= ~0x8;
+        m_pUnk18C->m_uiFlags &= ~0x8;
     }
     AWorldPropAnimated::Unk7F084654();
 }
@@ -388,7 +387,7 @@ void APropSeesaw::Unk7F15BD04()
         pSet->Unk7F023B34(m_pUnk184);
 }
 
-void APropSeesaw::Unk7F15BEA0(TUnk7F1B4744 **a_ppA, TUnk7F1B4744 **a_ppB)
+void APropSeesaw::Unk7F15BEA0(AAINode **a_ppA, AAINode **a_ppB)
 {
     *a_ppA = m_pUnk18C;
     *a_ppB = m_pUnk190;

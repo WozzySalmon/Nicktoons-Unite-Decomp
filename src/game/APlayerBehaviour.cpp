@@ -36,9 +36,9 @@
 #include "game/TUnk801958E8.h"
 #include "game/TUnk80195960.h"
 #include "game/ASBL1SandyEscortState.h"
-#include "game/TUnk80195C58.h"
+#include "game/AAINetwork.h"
 #include "game/TUnk80195D48.h"
-#include "game/TUnk7F1B4744.h"
+#include "game/AAINode.h"
 #include "game/TUnk7F1F6A24.h"
 #include "toshi/T2DList.h"
 #include "toshi/T2DynamicVector.h"
@@ -92,7 +92,9 @@ TFLOAT Unk7F299154(const TVector4 &a_rVec1, const TVector4 &a_rVec2) __asm__("fn
 // Globals read by this unit (sdata).
 extern TINT *lbl_80195A54 __asm__("lbl_80195A54");
 extern TClass *lbl_80195A68[1];
-extern TUnk7F1B4744 *lbl_80195A70[3];
+// The most candidate nodes of the target search (100; two floats, 0.5f and
+// 1.0f, follow it).
+extern TINT lbl_80195A70;
 extern TUnk7F0B2034 *lbl_80195A7C __asm__("lbl_80195A7C");
 
 
@@ -153,15 +155,9 @@ void APlayerBehaviour::DeinitialiseClass()
 }
 
 APlayerBehaviour::APlayerBehaviour()
+    : m_iUnkF0(0), m_vUnk100(TVector4::VEC_ZERO), m_vUnk110(TVector4::VEC_ZERO), m_fUnk120(0.0f), m_iUnk124(0),
+      m_pUnk128(TNULL), m_pUnk12C(TNULL)
 {
-    m_iUnkF0 = 0;
-    m_vUnk100 = TVector4::VEC_ZERO;
-    m_vUnk110 = TVector4::VEC_ZERO;
-    m_fUnk120 = 0.0f;
-    m_iUnk124 = 0;
-    m_pUnk128 = TNULL;
-    m_pUnk12C = TNULL;
-    m_oUnk130.Unk7F0B1FF8();
     m_fUnkCC = 2.0f;
     TFLOAT fSpeed = m_fUnkCC;
     m_fUnkD0 = Unk7F1B9C14() + fSpeed;
@@ -466,9 +462,9 @@ void APlayerBehaviour::Unk7F0B0F9C()
 {
     if (m_iUnkF0 != 0)
         return;
-    TUnk7F1B4744 *pA = TNULL, *pB = TNULL;
+    AAINode *pA = TNULL, *pB = TNULL;
     TVector4 vPos = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
-    TUnk7F1B4744 *pNode = pA;
+    AAINode *pNode = pA;
     AAISchedule *pSchedule = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>();
     static_cast<APlayerSchedule *>(pSchedule)->Unk7F0B4634(pNode);
 }
@@ -645,13 +641,14 @@ void APlayerBehaviour::Unk7F0B1C28()
 
 TINT APlayerBehaviour::Unk7F0B1CB0()
 {
-    if (m_iUnkF0 != 0 || TUnk80195C58::ms_pSingleton == TNULL)
+    if (m_iUnkF0 != 0 || !AAINetwork::IsSingletonCreated())
         return 0;
     m_fUnk120 = s_fAPlayerBehaviourSpeed;
-    if (m_pUnk128 != TNULL) {
-        TINT iNodes = TUnk80195C58::ms_pSingleton->Unk7F0729A4();
-        TUnk80195C58::ms_pSingleton->Unk7F07293C();
-        m_oUnk130.Unk7F0B2070((TUnk7F01FCE8 *)iNodes, lbl_80195A70[0], (ANTWorldEntity *)m_pUnk128, m_pUnk0C, 0.0f);
+    ANTWorldEntity *pTarget = (ANTWorldEntity *)m_pUnk128;
+    if (pTarget != TNULL) {
+        const TVector4 *pPosition = TUnk80195960::ms_pSingleton->Unk7F0729A4();
+        TFLOAT fRange = TUnk80195960::ms_pSingleton->Unk7F07293C();
+        m_oUnk130.Unk7F0B2070(pPosition, lbl_80195A70, pTarget, m_pUnk0C, fRange);
     }
     return 0;
 }
@@ -720,13 +717,10 @@ void APlayerBehaviour::Unk8()
     AAIBehaviour::Unk8();
 }
 
-void TUnk7F0B2034::Unk7F0B1FF8()
+TUnk7F0B2034::TUnk7F0B2034()
 {
-    m_iUnk00 = 0;
-    m_iUnkFA4 = 0;
-    m_fUnkFD4 = s_fAPlayerBehaviourMaxDistance;
-    m_papNodesFA8 = TNULL;
     m_pUnkFD0 = TNULL;
+    m_fUnkFD4 = s_fAPlayerBehaviourMaxDistance;
     m_pUnkFAC = TNULL;
     m_pUnkFB0 = TNULL;
     m_pUnkFB4 = TNULL;
@@ -740,13 +734,13 @@ TUnk7F0B2034::~TUnk7F0B2034()
         lbl_80195A7C = TNULL;
 }
 
-void TUnk7F0B2034::Unk7F0B2070(TUnk7F01FCE8 *a_pUnk, TUnk7F1B4744 *a_pNode, ANTWorldEntity *a_pOwner, void *a_pBehaviour, TFLOAT a_fUnk)
+void TUnk7F0B2034::Unk7F0B2070(const TVector4 *a_pPosition, TINT a_iMaxNodes, ANTWorldEntity *a_pOwner, void *a_pBehaviour, TFLOAT a_fRange)
 {
-    Unk7F0B2668();
-    TUnk80195C58::ms_pSingleton->Unk7F1AE1A8(a_pNode, this, a_pOwner->m_iUnk84, 0x80, a_fUnk);
-    m_pUnkFAC = TUnk80195C58::ms_pSingleton->Unk7F1AE040(a_pOwner->m_vTranslation, TNULL, 0, s_fAPlayerBehaviourSearchRange);
+    m_oNodes.Clear();
+    AAINetwork::GetSingleton()->GetClosestNodes(*a_pPosition, m_oNodes, a_iMaxNodes, a_fRange, 0x80);
+    m_pUnkFAC = AAINetwork::GetSingleton()->GetClosestNode(a_pOwner->m_vTranslation, s_fAPlayerBehaviourSearchRange, TNULL, 0);
     if (m_pUnkFAC != TNULL) {
-        if (a_pUnk != TNULL && ((TUnk7F01F518 *)m_pUnkFAC)->Unk7F01F974(((TUnk7F1B4744 *)m_pUnkFAC)->m_vUnk10) == TNULL)
+        if (a_pPosition != TNULL && ((TUnk7F01F518 *)m_pUnkFAC)->Unk7F01F974(((AAINode *)m_pUnkFAC)->m_vPosition) == TNULL)
             m_pUnkFAC = TNULL;
     }
     m_pUnkFB4 = a_pBehaviour;
@@ -757,7 +751,7 @@ void TUnk7F0B2034::Unk7F0B2070(TUnk7F01FCE8 *a_pUnk, TUnk7F1B4744 *a_pNode, ANTW
     m_pUnkFD0 = TNULL;
     TUnk7F0A720CNode oNode;
     this->Unk7F0A720C(&oNode.m_oNode);
-    if (&m_aUnk04[0] != (TUnk7F0B2034Pair *)&oNode.m_oNode)
+    if ((void *)m_oNodes.m_aItems != (void *)&oNode.m_oNode)
         m_vUnkFC0 = oNode.m_vData;
 }
 
@@ -798,34 +792,34 @@ TBOOL TUnk7F0B2034::Unk7F0B21B0()
     vDir.NormaliseXZ();
     TINT iCount = 0;
     for (;;) {
-        if (m_iUnkFA4 == 0 && m_papNodesFA8 == TNULL)
+        if (m_itCandidate.m_iIndex == 0 && m_itCandidate.m_pVector == TNULL)
             break;
         if (iCount >= s_iAPlayerBehaviourMaxNodes) {
             oVector.Reallocate(0, 4);
             return 1;
         }
-        TUnk7F1B4744 *pCandidate = m_papNodesFA8[m_iUnkFA4];
+        AAINode *pCandidate = m_itCandidate.m_pVector->m_aItems[m_itCandidate.m_iIndex].pNode;
         TBOOL bFound = TFALSE;
-        if (pCandidate->m_uc3A == ((TUnk7F1B4744 *)m_pUnkFAC)->m_uc3A &&
-            (pCandidate->m_uFlags3C & 0x100) != 0) {
+        if (pCandidate->m_uiSegmentID == ((AAINode *)m_pUnkFAC)->m_uiSegmentID &&
+            (pCandidate->m_uiFlags & 0x100) != 0) {
             bFound = TTRUE;
         } else {
             TVector4 vDelta = pTarget->m_vTranslation;
-            vDelta.x -= pCandidate->m_vUnk10.x;
-            vDelta.y -= pCandidate->m_vUnk10.y;
-            vDelta.z -= pCandidate->m_vUnk10.z;
+            vDelta.x -= pCandidate->m_vPosition.x;
+            vDelta.y -= pCandidate->m_vPosition.y;
+            vDelta.z -= pCandidate->m_vPosition.z;
             vDelta.NormaliseXZ();
             if (vDelta.Unk7F299154(vDir) >= -0.3f &&
-                ((TUnk7F01F518 *)m_pUnkFAC)->Unk7F01F974(((TUnk7F1B4744 *)m_pUnkFAC)->m_vUnk10) != TNULL) {
+                ((TUnk7F01F518 *)m_pUnkFAC)->Unk7F01F974(((AAINode *)m_pUnkFAC)->m_vPosition) != TNULL) {
                 bFound = TTRUE;
             }
         }
         if (bFound != TFALSE) {
             TFLOAT fOut = 0.0f;
-            if (TUnk80195C58::ms_pSingleton->Unk7F1AEEC0(pCandidate,
-                            (TUnk7F1B4744 *)m_pUnkFAC, &oVector, pOwner, iMode, 0, &fOut) != 0) {
+            if (AAINetwork::GetSingleton()->FindPath(pCandidate, (AAINode *)m_pUnkFAC, &oVector, pOwner, iMode, 0,
+                                                     &fOut) != TFALSE) {
                 void *pFilter = TNULL;
-                TUnk801958E8::ms_pSingleton->Unk7F062DA0(pCandidate->m_vUnk10,
+                TUnk801958E8::ms_pSingleton->Unk7F062DA0(pCandidate->m_vPosition,
                             TNULL, (void *)pOwner,
                             &pFilter, 2, -177, 0x27);
                 bFound = TFALSE;
@@ -836,33 +830,20 @@ TBOOL TUnk7F0B2034::Unk7F0B21B0()
             }
         }
         if (m_pUnkFD0 != TNULL) {
-            m_vUnkFC0 = m_pUnkFD0->m_vUnk10;
+            m_vUnkFC0 = m_pUnkFD0->m_vPosition;
             m_bUnkFBC = 1;
             break;
         }
         if (m_pUnkFB0 != TNULL) {
             TVector4 vPos = ((ANTWorldEntity *)m_pUnkFB0)->m_vTranslation;
-            TUnk80195C58::ms_pSingleton->Unk7F1AE040(vPos, TNULL, 0, s_fAPlayerBehaviourSearchRange);
+            AAINetwork::GetSingleton()->GetClosestNode(vPos, s_fAPlayerBehaviourSearchRange, TNULL, 0);
         }
         iCount++;
-        m_iUnkFA4++;
+        m_itCandidate.m_iIndex++;
     }
     Unk7F0B2194();
     oVector.Reallocate(0, 4);
     return TFALSE;
-}
-
-void TUnk7F0B2034::Unk7F0B2668()
-{
-    if (m_iUnk00 > 0) {
-        TINT i = 0;
-        do {
-            m_aUnk04[i].m_iFirst = 0;
-            m_aUnk04[i].m_pNode = TNULL;
-            i++;
-        } while (i < m_iUnk00);
-    }
-    m_iUnk00 = 0;
 }
 
 TClass APlayerBehaviour::ms_oClass("APlayerBehaviour", &AAIBehaviour::ms_oClass, APlayerBehaviour::CreateTObject, APlayerBehaviour::CreateTObjectInPlace,

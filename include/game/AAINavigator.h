@@ -41,10 +41,10 @@ public:
     TBOOL IsNearEndGoal(TFLOAT a_fDistance);
     TBOOL FaceDirection(const TVector4 &a_rvFacing);
     TBOOL DestinationValid(const TVector4 &a_rvGoal, TVector4 *a_pOutNodePosition);
-    TBOOL BuildPathLocal(BuildPathState &a_rState, TUnk7F1B498C *a_pGoalNode,
+    TBOOL BuildPathLocal(BuildPathState &a_rState, AAINode *a_pGoalNode,
                          void *a_pUnk, const TVector4 *a_pFacing, TFLOAT a_fRadius);
-    TBOOL BuildPathNetwork(BuildPathState &a_rState, TUnk7F1B498C *a_pStartNode,
-                           TUnk7F1B498C *a_pGoalNode, const TVector4 *a_pFacing);
+    TBOOL BuildPathNetwork(BuildPathState &a_rState, AAINode *a_pStartNode,
+                           AAINode *a_pGoalNode, const TVector4 *a_pFacing);
     TBOOL Unk7F1BD1FC(const TVector4 &a_rvGoal, void *a_pUnk,
                       const TVector4 *a_pFacing, TFLOAT a_fDeltaTime);
 
@@ -65,7 +65,7 @@ private:
 
     STATE m_eState;                    // 0x18
     AAIWaypoint *m_pCurrentWaypoint;    // 0x1C
-    TUnk7F1B498C *m_pCurrentLink;       // 0x20
+    AAILink *m_pCurrentLink;       // 0x20
     TUINT8 m_aUnk24[0xC];               // 0x24..0x2F
     AIMoveGoal_t m_CurrentGoal;         // 0x30
     AIMoveGoal_t m_SteerGoal;           // 0x60

@@ -3,7 +3,7 @@
 
 #include "game/APropTramp.h"
 #include "game/ATimmyWeapon.h"
-#include "game/TUnk80195C58.h"
+#include "game/AAINetwork.h"
 #include "game/TUnk7F0B4748.h"
 
 // An anemone prop (0x1B0 bytes), as decompiled in src/game/APropAnemone.cpp.
@@ -41,7 +41,7 @@ public:
 
     TUnk7F022F6C *m_pAnimation1; // 0x1A0
     TUnk7F022F6C *m_pAnimation2; // 0x1A4
-    TUnk7F1B4744 *m_pFound;      // 0x1A8
+    AAINode *m_pFound;      // 0x1A8
     TINT m_iUnk1AC;              // 0x1AC
 };
 

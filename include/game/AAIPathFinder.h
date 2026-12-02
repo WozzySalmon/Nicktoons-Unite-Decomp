@@ -15,7 +15,7 @@
 // the functions below are in game/AAIPathFinder.cpp. The names of the path
 // entry points are the ones main's header already gives (OpenToshi's).
 struct TUnk7F1BF6C0 {
-    TUnk7F1B498C *m_apNodes[3]; // 0x00
+    AAINode *m_apNodes[3]; // 0x00
     TUINT8 m_aUnk0C[4];         // 0x0C..0x0F
     TVector4 m_vPosition;       // 0x10
     TINT m_iFilledSize;         // 0x20
@@ -33,11 +33,11 @@ public:
     TBOOL Unk7F1BE650(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TObject *a_pObstruction);
     TINT PathFindLocal(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, AAIPath *a_pPath, TFLOAT a_fRadius);
     TINT PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, AAIPath *a_pPath, TFLOAT a_fRadius, TINT a_eMoveKind);
-    TINT PathFindNetwork(const TVector4 &a_rvStart, TUnk7F1B498C *a_pGoalNode, AAIPath *a_pPath);
-    TINT PathFindNetwork(TUnk7F1B498C *a_pStartNode, TUnk7F1B498C *a_pGoalNode, AAIPath *a_pPath);
+    TINT PathFindNetwork(const TVector4 &a_rvStart, AAINode *a_pGoalNode, AAIPath *a_pPath);
+    TINT PathFindNetwork(AAINode *a_pStartNode, AAINode *a_pGoalNode, AAIPath *a_pPath);
     TINT PathFindNetwork(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, AAIPath *a_pPath);
     TBOOL DestinationValid(const TVector4 &a_rvGoal, TVector4 *a_pOutNodePosition);
-    TUnk7F1B498C *GetClosestReachableNode(const TVector4 &a_rvPosition, TUnk7F1BF6C0 &a_rCache,
+    AAINode *GetClosestReachableNode(const TVector4 &a_rvPosition, TUnk7F1BF6C0 &a_rCache,
                                          TINT &a_rMoveKind, TBOOL a_bFromNode, TUINT a_uiProbeFlags);
     TBOOL Unk7F1BFBC0(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TVector4 &a_rvOutApex, TFLOAT a_fDistance, TINT a_eMoveKind);
     TBOOL IsBlocked(TINT a_eProbeResult);
@@ -46,7 +46,7 @@ public:
     TINT m_iUnk1C;                        // 0x1C: 0xFF at construction
     TUnk7F1BF6C0 m_oStartCache;           // 0x20
     TUnk7F1BF6C0 m_oEndCache;             // 0x50
-    T2DynamicVector<TUnk7F1B498C *> m_oNodes; // 0x80
+    T2DynamicVector<AAINode *> m_oNodes; // 0x80
 } __attribute__((aligned(16))); // 0xA0 bytes: the original's TVector4 is 16-aligned
 
 #endif

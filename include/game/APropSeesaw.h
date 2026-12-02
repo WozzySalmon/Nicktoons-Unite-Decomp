@@ -4,7 +4,7 @@
 #include "game/AWorldPropAnimated.h"
 #include "game/AMotorComponent.h"
 #include "game/AAvoidanceBarrier.h"
-#include "game/TUnk7F1B4744.h"
+#include "game/AAINode.h"
 #include "toshi/T2SList.h"
 #include "toshi/TVector4.h"
 
@@ -51,7 +51,7 @@ public:
     };
 
     void Unk7F15BD04();
-    void Unk7F15BEA0(TUnk7F1B4744 **a_ppA, TUnk7F1B4744 **a_ppB);
+    void Unk7F15BEA0(AAINode **a_ppA, AAINode **a_ppB);
 
     TFLOAT m_fUnk170;             // 0x170
     TFLOAT m_fUnk174;             // 0x174
@@ -60,8 +60,8 @@ public:
     TFLOAT m_fUnk180;             // 0x180
     TUnk7F022F6C *m_pUnk184;      // 0x184
     AAvoidanceBarrier *m_pUnk188; // 0x188
-    TUnk7F1B4744 *m_pUnk18C;      // 0x18C
-    TUnk7F1B4744 *m_pUnk190;      // 0x190
+    AAINode *m_pUnk18C;      // 0x18C
+    AAINode *m_pUnk190;      // 0x190
     TINT m_iUnk194;               // 0x194
     TINT m_iUnk198;               // 0x198
     SListStorage m_oList19C;      // 0x19C

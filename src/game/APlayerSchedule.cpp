@@ -276,12 +276,12 @@ TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
         return bFound;
     }
     case 0xBC: {
-        TUnk7F0B4748 oBegin(&m_pUnk40->m_oVector20);
-        TUnk7F15A3D4 *pRecord = oBegin.m_pVector->m_pElements[oBegin.m_iIndex];
-        TUnk7F1B4744 *pWanted = pRecord->m_pUnk4;
+        TUnk7F0B4748 oBegin(&m_pUnk40->m_oLinks);
+        AAILink *pRecord = oBegin.m_pVector->m_pElements[oBegin.m_iIndex];
+        AAINode *pWanted = pRecord->m_pNodeA;
         if (m_pUnk40 == pWanted)
-            pWanted = pRecord->m_pUnk8;
-        if ((static_cast<AAINavigator *>(m_pUnk24))->BuildPathNetwork(*(AAINavigator::BuildPathState *)m_pUnk40, (TUnk7F1B498C *)pWanted, TNULL, TNULL) != 0) {
+            pWanted = pRecord->m_pNodeB;
+        if ((static_cast<AAINavigator *>(m_pUnk24))->BuildPathNetwork(*(AAINavigator::BuildPathState *)m_pUnk40, (AAINode *)pWanted, TNULL, TNULL) != 0) {
             m_pUnk40 = TNULL;
             return 0;
         }
@@ -435,7 +435,7 @@ TBOOL APlayerSchedule::Unk7F0B4350(TVector4 *a_pOut, ANTWorldEntity **a_ppTarget
     return 0;
 }
 
-TBOOL APlayerSchedule::Unk7F0B4634(TUnk7F1B4744 *a_pUnk)
+TBOOL APlayerSchedule::Unk7F0B4634(AAINode *a_pUnk)
 {
     const TINT iSchedule = 0x71;
     TBOOL bResult = 0;

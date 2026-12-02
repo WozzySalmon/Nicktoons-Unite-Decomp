@@ -1,5 +1,5 @@
-#ifndef TOSHI_T2OBJECTPOOL_H
-#define TOSHI_T2OBJECTPOOL_H
+#ifndef TOSHI_TUNK7F1B9D9C_H
+#define TOSHI_TUNK7F1B9D9C_H
 
 #include "toshi/Defines.h"
 

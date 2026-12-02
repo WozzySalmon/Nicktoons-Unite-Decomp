@@ -28,7 +28,7 @@
 #include "game/TUnk7F1F6E64.h"
 #include "game/TUnk80195B58.h"
 #include "game/TUnk80195C20.h"
-#include "game/TUnk80195C58.h"
+#include "game/AAINetwork.h"
 #include "game/TUnk80195D40.h"
 #include "game/TUnk80195DB8.h"
 #include "game/TUnk801958E8.h"

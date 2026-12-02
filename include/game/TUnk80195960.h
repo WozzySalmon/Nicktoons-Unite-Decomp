@@ -20,6 +20,9 @@ public:
     void Unk7F071F60(TINT a_iValue, TFLOAT a_f1, TFLOAT a_f2) __asm__("fn_7F071F60");
     void Unk7F071614(const class TVector2 &a_rAxes) __asm__("fn_7F071614");
     void Unk7F2AC424(TFLOAT a_fDeltaTime) __asm__("fn_7F2AC424");
+    // The address of m_vUnk1A0.
+    const TVector4 *Unk7F0729A4() __asm__("fn_7F0729A4");
+    TFLOAT Unk7F07293C() __asm__("fn_7F07293C");
 
     TUINT8 m_aUnk150[0x164 - 0x150];
     TUnk7F01F518 *m_pUnk164; // 0x164

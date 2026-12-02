@@ -32,8 +32,8 @@ AAINetwork::AAINetwork()
     for (TINT i = 256; i != 0; i--)
         m_oAStarPool.PushBack(new AStarNode);
 
-    m_pLinks = new T2SList<TUnk7F15A3D4>;
-    m_pNodes = new T2SList<TUnk7F1B4744>;
+    m_pLinks = new T2SList<AAILink>;
+    m_pNodes = new T2SList<AAINode>;
     m_iUnk0C = 0;
 }
 
@@ -60,13 +60,13 @@ void AAINetwork::Clear()
         while (m_pLinks->Begin() != m_pLinks->End()) {
             TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
             lbl_80196104->Unk7F2AF7D0(1);
-            TUnk7F15A3D4 *pLink = (TUnk7F15A3D4 *)m_pLinks->PopBack();
+            AAILink *pLink = (AAILink *)m_pLinks->PopBack();
             if (pLink)
                 delete pLink;
         }
 
         while (m_pNodes->Begin() != m_pNodes->End()) {
-            TUnk7F1B4744 *pNode = (TUnk7F1B4744 *)m_pNodes->PopBack();
+            AAINode *pNode = (AAINode *)m_pNodes->PopBack();
             if (pNode)
                 delete pNode;
         }
@@ -75,17 +75,17 @@ void AAINetwork::Clear()
     m_uiNextNodeID = 0;
 }
 
-TUnk7F1B4744 *AAINetwork::CreateNode()
+AAINode *AAINetwork::CreateNode()
 {
-    TUnk7F1B4744 *pNode = new TUnk7F1B4744(++m_uiNextNodeID, 4);
+    AAINode *pNode = new AAINode(++m_uiNextNodeID, 4);
     m_pNodes->PushBack(pNode);
     return pNode;
 }
 
-void AAINetwork::DeleteNode(TUnk7F1B4744 *a_pNode)
+void AAINetwork::DeleteNode(AAINode *a_pNode)
 {
-    T2SList<TUnk7F1B4744>::Iterator it = m_pNodes->Begin();
-    T2SList<TUnk7F1B4744>::Iterator end = m_pNodes->End();
+    T2SList<AAINode>::Iterator it = m_pNodes->Begin();
+    T2SList<AAINode>::Iterator end = m_pNodes->End();
     for (; it != end; it++) {
         if (it == a_pNode) {
             m_pNodes->Erase(it);
@@ -93,7 +93,7 @@ void AAINetwork::DeleteNode(TUnk7F1B4744 *a_pNode)
         }
     }
 
-    TUnk7F15A3D4 *pLink;
+    AAILink *pLink;
     while ((pLink = FindLink(a_pNode)) != TNULL)
         DeleteLink(pLink);
 
@@ -101,10 +101,10 @@ void AAINetwork::DeleteNode(TUnk7F1B4744 *a_pNode)
         delete a_pNode;
 }
 
-TUnk7F1B4744 *AAINetwork::GetClosestNode(const TVector4 &a_rvPosition, TFLOAT a_fRange, TUnk7F1B4744 **a_ppIgnore,
+AAINode *AAINetwork::GetClosestNode(const TVector4 &a_rvPosition, TFLOAT a_fRange, AAINode **a_ppIgnore,
                                          TINT a_iNumIgnore)
 {
-    TUnk7F1B4744 *pClosest = TNULL;
+    AAINode *pClosest = TNULL;
     TFLOAT fClosestSq = a_fRange * a_fRange;
     TUINT uiNumNodes = 0;
     SortedNodeRef *pRefs = m_pNodeHash->VicinityHashCompare(a_rvPosition, a_fRange, uiNumNodes, MAX_NODES, 0xFF);
@@ -138,27 +138,27 @@ AAINetwork::ClosestNodes &AAINetwork::GetClosestNodes2(const TVector4 &a_rvPosit
     return m_oClosestNodes;
 }
 
-TUnk7F15A3D4 *AAINetwork::CreateLink(TUnk7F1B4744 *a_pNodeA, TUnk7F1B4744 *a_pNodeB)
+AAILink *AAINetwork::CreateLink(AAINode *a_pNodeA, AAINode *a_pNodeB)
 {
-    TUnk7F15A3D4 *pLink = FindLink(a_pNodeA, a_pNodeB);
+    AAILink *pLink = FindLink(a_pNodeA, a_pNodeB);
     if (pLink)
         return pLink;
 
-    pLink = new TUnk7F15A3D4(a_pNodeA, a_pNodeB);
+    pLink = new AAILink(a_pNodeA, a_pNodeB);
     m_pLinks->PushBack(pLink);
     a_pNodeA->AddLink(pLink);
     a_pNodeB->AddLink(pLink);
     return pLink;
 }
 
-void AAINetwork::DeleteLink(TUnk7F15A3D4 *a_pLink)
+void AAINetwork::DeleteLink(AAILink *a_pLink)
 {
-    T2SList<TUnk7F15A3D4>::Iterator it = m_pLinks->Begin();
-    T2SList<TUnk7F15A3D4>::Iterator end = m_pLinks->End();
+    T2SList<AAILink>::Iterator it = m_pLinks->Begin();
+    T2SList<AAILink>::Iterator end = m_pLinks->End();
     for (; it != end; it++) {
         if (it == a_pLink) {
-            a_pLink->m_pUnk4->RemoveLink(a_pLink);
-            a_pLink->m_pUnk8->RemoveLink(a_pLink);
+            a_pLink->m_pNodeA->RemoveLink(a_pLink);
+            a_pLink->m_pNodeB->RemoveLink(a_pLink);
             m_pLinks->Erase(it);
             break;
         }
@@ -168,29 +168,29 @@ void AAINetwork::DeleteLink(TUnk7F15A3D4 *a_pLink)
         delete a_pLink;
 }
 
-TUnk7F15A3D4 *AAINetwork::FindLink(TUnk7F1B4744 *a_pNodeA, TUnk7F1B4744 *a_pNodeB)
+AAILink *AAINetwork::FindLink(AAINode *a_pNodeA, AAINode *a_pNodeB)
 {
-    T2SList<TUnk7F15A3D4>::Iterator it = m_pLinks->Begin();
-    T2SList<TUnk7F15A3D4>::Iterator end = m_pLinks->End();
+    T2SList<AAILink>::Iterator it = m_pLinks->Begin();
+    T2SList<AAILink>::Iterator end = m_pLinks->End();
     for (; it != end; it++) {
-        if ((it->m_pUnk4 == a_pNodeA && it->m_pUnk8 == a_pNodeB) || (it->m_pUnk4 == a_pNodeB && it->m_pUnk8 == a_pNodeA))
+        if ((it->m_pNodeA == a_pNodeA && it->m_pNodeB == a_pNodeB) || (it->m_pNodeA == a_pNodeB && it->m_pNodeB == a_pNodeA))
             return it;
     }
     return TNULL;
 }
 
-TUnk7F15A3D4 *AAINetwork::FindLink(TUnk7F1B4744 *a_pNode)
+AAILink *AAINetwork::FindLink(AAINode *a_pNode)
 {
-    T2SList<TUnk7F15A3D4>::Iterator it = m_pLinks->Begin();
-    T2SList<TUnk7F15A3D4>::Iterator end = m_pLinks->End();
+    T2SList<AAILink>::Iterator it = m_pLinks->Begin();
+    T2SList<AAILink>::Iterator end = m_pLinks->End();
     for (; it != end; it++) {
-        if (it->m_pUnk4 == a_pNode || it->m_pUnk8 == a_pNode)
+        if (it->m_pNodeA == a_pNode || it->m_pNodeB == a_pNode)
             return it;
     }
     return TNULL;
 }
 
-AStarNode *AAINetwork::FindNodeInList(TUnk7F1B4744 *a_pNode, T2SList<AStarNode> &a_rList)
+AStarNode *AAINetwork::FindNodeInList(AAINode *a_pNode, T2SList<AStarNode> &a_rList)
 {
     T2SList<AStarNode>::Iterator end = a_rList.End();
     T2SList<AStarNode>::Iterator it = a_rList.Begin();
@@ -201,15 +201,15 @@ AStarNode *AAINetwork::FindNodeInList(TUnk7F1B4744 *a_pNode, T2SList<AStarNode> 
     return TNULL;
 }
 
-TFLOAT AAINetwork::AStarHeuristic(AStarNode *a_pNode, TUnk7F1B4744 *a_pGoal)
+TFLOAT AAINetwork::AStarHeuristic(AStarNode *a_pNode, AAINode *a_pGoal)
 {
-    return TVector4::Distance(a_pNode->node->m_vUnk10, a_pGoal->m_vUnk10);
+    return TVector4::Distance(a_pNode->node->m_vPosition, a_pGoal->m_vPosition);
 }
 
-TFLOAT AAINetwork::MoveCost(TUnk7F1B4744 *a_pFrom, TUnk7F1B4744 *a_pTo, ANTWorldEntity *a_pEntity, TUINT8 a_uiStaleFlags)
+TFLOAT AAINetwork::MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ANTWorldEntity *a_pEntity, TUINT8 a_uiStaleFlags)
 {
-    TFLOAT fCost = TVector4::Distance(a_pFrom->m_vUnk10, a_pTo->m_vUnk10);
-    TUnk7F15A3D4 *pLink = a_pFrom->GetLinkTo(a_pTo);
+    TFLOAT fCost = TVector4::Distance(a_pFrom->m_vPosition, a_pTo->m_vPosition);
+    AAILink *pLink = a_pFrom->GetLinkTo(a_pTo);
 
     if (a_pEntity && pLink->m_uiMoveType == 1) {
         if (!HasPathFlag(a_pEntity, 4))
@@ -218,7 +218,7 @@ TFLOAT AAINetwork::MoveCost(TUnk7F1B4744 *a_pFrom, TUnk7F1B4744 *a_pTo, ANTWorld
             fCost *= s_fJumpCostFactor;
     }
 
-    if (pLink->IsFlagged(0x10) || !(pLink->m_uFlags0C & a_uiStaleFlags) || pLink->IsStaleImp())
+    if (pLink->IsFlagged(0x10) || !(pLink->m_uiFlags & a_uiStaleFlags) || pLink->IsStaleImp())
         fCost += 10000.0f;
 
     return fCost;

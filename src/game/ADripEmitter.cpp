@@ -95,7 +95,8 @@ void ADripEmitter::Unk7F1229B4()
 
     m_fUnkD4 = fMin + (fMax - fMin) * fRandom;
 
-    TVector4 oPosition = m_vTranslation;
+    TVector4 oPosition;
+    oPosition = m_vTranslation;
     oPosition.y -= 2.0f * ((TVector4 *)Unk7F084640())->y;
     pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(3, oPosition,
         TVector4::VEC_POSY * m_fInitSpeed);

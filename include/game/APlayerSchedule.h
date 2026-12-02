@@ -2,7 +2,7 @@
 #define GAME_APLAYERSCHEDULE_H
 
 #include "game/AAISchedule.h"
-#include "game/TUnk7F1B4744.h"
+#include "game/AAINode.h"
 
 class ANTWorldEntity;
 
@@ -27,9 +27,9 @@ public:
     TBOOL Unk7F0B3E24(const TVector4 &a_rDirection, TFLOAT *a_pfRadius, TFLOAT a_fLimit);
     TBOOL Unk7F0B4024(const TVector4 &a_rFrom, ANTWorldEntity *a_pTarget, TVector4 *a_pOut);
     TBOOL Unk7F0B4350(TVector4 *a_pOut, ANTWorldEntity **a_ppTarget);
-    TBOOL Unk7F0B4634(TUnk7F1B4744 *a_pUnk);
+    TBOOL Unk7F0B4634(AAINode *a_pUnk);
 
-    TUnk7F1B4744 *m_pUnk40; // 0x40: steering node used by the see-saw task
+    AAINode *m_pUnk40; // 0x40: steering node used by the see-saw task
     TUINT8 m_aUnk44[0xC];  // 0x44..0x4F
     TFLOAT m_fUnk50;       // 0x50: saved owner position
     TUINT8 m_aUnk54[0x4];  // 0x54..0x57

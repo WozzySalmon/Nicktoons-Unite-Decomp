@@ -4,7 +4,7 @@
 
 #include "game/AAIPathFinder.h"
 #include "game/APlayerBehaviour.h"
-#include "game/TUnk80195C58.h"
+#include "game/AAINetwork.h"
 #include "game/ANTEntityManager.h"
 #include "game/AMotorComponent.h"
 #include "game/ANTWorldEntity.h"
@@ -224,15 +224,15 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
     return -1;
 }
 
-TINT AAIPathFinder::PathFindNetwork(const TVector4 &a_rvStart, TUnk7F1B498C *a_pEndNode, AAIPath *a_pPath)
+TINT AAIPathFinder::PathFindNetwork(const TVector4 &a_rvStart, AAINode *a_pEndNode, AAIPath *a_pPath)
 {
     TINT iMoveKind;
-    TUnk7F1B498C *pStartNode = GetClosestReachableNode(a_rvStart, m_oStartCache, iMoveKind, 0, 1);
+    AAINode *pStartNode = GetClosestReachableNode(a_rvStart, m_oStartCache, iMoveKind, 0, 1);
     if (pStartNode == TNULL)
         return -1;
     if (PathFindLocal(a_rvStart, pStartNode->m_vPosition, a_pPath, 0.01f) <= 0)
         return -1;
-    if (a_pEndNode == TNULL || a_pEndNode->m_ucUnk3A != pStartNode->m_ucUnk3A)
+    if (a_pEndNode == TNULL || a_pEndNode->m_uiSegmentID != pStartNode->m_uiSegmentID)
         return -1;
     if (PathFindNetwork(pStartNode, a_pEndNode, a_pPath) > 0) {
         if (iMoveKind == 1)
@@ -244,29 +244,29 @@ TINT AAIPathFinder::PathFindNetwork(const TVector4 &a_rvStart, TUnk7F1B498C *a_p
     return -1;
 }
 
-TINT AAIPathFinder::PathFindNetwork(TUnk7F1B498C *a_pStartNode, TUnk7F1B498C *a_pEndNode, AAIPath *a_pPath)
+TINT AAIPathFinder::PathFindNetwork(AAINode *a_pStartNode, AAINode *a_pEndNode, AAIPath *a_pPath)
 {
     ANTCharEntity *pEntity = (ANTCharEntity *)m_pUnk0C;
     m_oNodes.Clear();
-    if (TUnk80195C58::ms_pSingleton->FindPath(a_pStartNode, a_pEndNode, pEntity, &m_oNodes, m_iUnk1C, 0) == 0)
+    if (!AAINetwork::GetSingleton()->FindPath(a_pStartNode, a_pEndNode, &m_oNodes, pEntity, m_iUnk1C, 0, TNULL))
         return -1;
 
     a_pPath->ClearPath();
-    T2DynamicVector<TUnk7F1B498C *>::Iterator it = m_oNodes.End();
-    T2DynamicVector<TUnk7F1B498C *>::Iterator begin = m_oNodes.Begin();
+    T2DynamicVector<AAINode *>::Iterator it = m_oNodes.End();
+    T2DynamicVector<AAINode *>::Iterator begin = m_oNodes.Begin();
     AAIWaypoint *pPrevious = TNULL;
     do {
         --it;
-        TUnk7F1B498C *pNode = it.Value();
+        AAINode *pNode = it.Value();
         AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
         pWaypoint->m_vPosition = pNode->m_vPosition;
         pWaypoint->m_fRadius = 0.01f;
-        pWaypoint->m_pNode = (TUnk7F1B498C *)pNode;
+        pWaypoint->m_pNode = (AAINode *)pNode;
         pWaypoint->ClearFlags();
         a_pPath->m_Path.PushBack(pWaypoint);
         if (pPrevious != TNULL) {
-            TUnk7F1B498C *pLink = TUnk7F1B498C::Unk7F1B498C(pPrevious->m_pNode, (TUnk7F1B498C *)pNode);
-            if (pLink != TNULL && pLink->m_ucUnk0D == 1) {
+            AAILink *pLink = pPrevious->m_pNode->GetLinkTo((AAINode *)pNode);
+            if (pLink != TNULL && pLink->m_uiMoveType == 1) {
                 pPrevious->m_fRadius = 0.05f;
                 pWaypoint->m_fRadius = 0.05f;
             }
@@ -279,14 +279,14 @@ TINT AAIPathFinder::PathFindNetwork(TUnk7F1B498C *a_pStartNode, TUnk7F1B498C *a_
 TINT AAIPathFinder::PathFindNetwork(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, AAIPath *a_pPath)
 {
     TINT iStartMoveKind;
-    TUnk7F1B498C *pStartNode = GetClosestReachableNode(a_rvStart, m_oStartCache, iStartMoveKind, 0, 1);
+    AAINode *pStartNode = GetClosestReachableNode(a_rvStart, m_oStartCache, iStartMoveKind, 0, 1);
     if (pStartNode == TNULL)
         return -1;
     if (PathFindLocal(a_rvStart, pStartNode->m_vPosition, a_pPath, 0.01f) <= 0)
         return -1;
     TINT iEndMoveKind;
-    TUnk7F1B498C *pEndNode = GetClosestReachableNode(a_rvGoal, m_oEndCache, iEndMoveKind, 1, 1);
-    if (pEndNode == TNULL || pEndNode->m_ucUnk3A != pStartNode->m_ucUnk3A)
+    AAINode *pEndNode = GetClosestReachableNode(a_rvGoal, m_oEndCache, iEndMoveKind, 1, 1);
+    if (pEndNode == TNULL || pEndNode->m_uiSegmentID != pStartNode->m_uiSegmentID)
         return -1;
     if (PathFindLocal(pEndNode->m_vPosition, a_rvGoal, a_pPath, 0.01f) <= 0)
         return -1;
@@ -313,7 +313,7 @@ TINT AAIPathFinder::PathFindNetwork(const TVector4 &a_rvStart, const TVector4 &a
 TBOOL AAIPathFinder::DestinationValid(const TVector4 &a_rvGoal, TVector4 *a_pOutPosition)
 {
     TINT iMoveKind;
-    TUnk7F1B498C *pNode = GetClosestReachableNode(a_rvGoal, m_oEndCache, iMoveKind, 1, 2);
+    AAINode *pNode = GetClosestReachableNode(a_rvGoal, m_oEndCache, iMoveKind, 1, 2);
     if (pNode != TNULL) {
         if (a_pOutPosition != TNULL)
             *a_pOutPosition = pNode->m_vPosition;
@@ -322,15 +322,15 @@ TBOOL AAIPathFinder::DestinationValid(const TVector4 &a_rvGoal, TVector4 *a_pOut
     return TFALSE;
 }
 
-TUnk7F1B498C *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, TUnk7F1BF6C0 &a_rCache,
+AAINode *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, TUnk7F1BF6C0 &a_rCache,
                                                 TINT &a_rMoveKind, TBOOL a_bFromNode, TUINT a_uiProbeFlags)
 {
     if (a_rCache.m_iFilledSize == 0 ||
         !(TVector4::DistanceSq(a_rCache.m_vPosition, a_rvPosition) <= 0.04f * 1.0000001f)) {
-        TUnk7F1AE13CResult *pNodes = TUnk80195C58::ms_pSingleton->GetClosestNodes(a_rvPosition, 4, 4.0f, 0xFF);
-        for (TINT i = 0; i < pNodes->Size(); i++)
-            a_rCache.m_apNodes[i] = pNodes->m_aNodes[i].m_pNode;
-        a_rCache.m_iFilledSize = pNodes->Size();
+        AAINetwork::ClosestNodes &rNodes = AAINetwork::GetSingleton()->GetClosestNodes2(a_rvPosition, 4, 4.0f, 0xFF);
+        for (TINT i = 0; i < rNodes.Size(); i++)
+            a_rCache.m_apNodes[i] = rNodes.At(i).pNode;
+        a_rCache.m_iFilledSize = rNodes.Size();
         a_rCache.m_vPosition = a_rvPosition;
     }
 
@@ -349,8 +349,8 @@ TUnk7F1B498C *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPositio
 
     if ((uiFlags & 0x10) != 0) {
         for (TINT i = 0; i < iNumNodes; i++) {
-            TUnk7F1B498C *pNode = a_rCache.m_apNodes[i];
-            if ((pNode->m_uiUnk3C & 8) == 0)
+            AAINode *pNode = a_rCache.m_apNodes[i];
+            if ((pNode->m_uiFlags & 8) == 0)
                 continue;
             TVector4 vNode = pNode->m_vPosition;
             if (a_bFromNode)
@@ -367,8 +367,8 @@ TUnk7F1B498C *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPositio
         vStart = a_rvPosition;
         vEnd = a_rvPosition;
         for (TINT i = 0; i < iNumNodes; i++) {
-            TUnk7F1B498C *pNode = a_rCache.m_apNodes[i];
-            if ((pNode->m_uiUnk3C & 8) == 0)
+            AAINode *pNode = a_rCache.m_apNodes[i];
+            if ((pNode->m_uiFlags & 8) == 0)
                 continue;
             if (a_bFromNode)
                 vStart = pNode->m_vPosition;
@@ -385,8 +385,8 @@ TUnk7F1B498C *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPositio
         vStart = a_rvPosition;
         vEnd = a_rvPosition;
         for (TINT i = 0; i < iNumNodes; i++) {
-            TUnk7F1B498C *pNode = a_rCache.m_apNodes[i];
-            if ((pNode->m_uiUnk3C & 8) == 0)
+            AAINode *pNode = a_rCache.m_apNodes[i];
+            if ((pNode->m_uiFlags & 8) == 0)
                 continue;
             if (a_bFromNode)
                 vStart = pNode->m_vPosition;

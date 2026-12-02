@@ -1,7 +1,7 @@
 #ifndef GAME_TUNK7F0B4748_H
 #define GAME_TUNK7F0B4748_H
 
-#include "game/TUnk7F1B4744.h"
+#include "game/AAINode.h"
 
 // The two-word iterator over a node's pointer vector: the element index and
 // the vector. fn_7F0B4748 builds the beginning, fn_7F15A7E0 the end (both

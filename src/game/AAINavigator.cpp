@@ -186,7 +186,7 @@ void AAINavigator::Unk9(TFLOAT a_fDeltaTime)
 
             if (bFailed) {
                 if (m_pCurrentLink != TNULL)
-                    m_pCurrentLink->Unk7F1B4A4C(4.0f);
+                    m_pCurrentLink->SetStale(4.0f);
                 m_eResult = RESULT_Failed;
                 m_eState = STATE_Finished;
                 m_pMotor->Unk26();
@@ -230,9 +230,8 @@ void AAINavigator::SetGoalWaypoint(AAIWaypoint *a_pWaypoint, const TVector4 *a_p
         if (pCurrent->m_pNode != TNULL && pCurrent->m_pNext != TNULL) {
             AAIWaypoint *pNext = static_cast<AAIWaypoint *>(pCurrent->m_pNext);
             if (pNext->m_pNode != TNULL) {
-                TUnk7F1B498C *pLink = TUnk7F1B498C::Unk7F1B498C(
-                    pCurrent->m_pNode, pNext->m_pNode);
-                if (pLink != TNULL && pLink->m_ucUnk0D == 1)
+                AAILink *pLink = pCurrent->m_pNode->GetLinkTo(pNext->m_pNode);
+                if (pLink != TNULL && pLink->m_uiMoveType == 1)
                     bCanOptimise = TFALSE;
             }
         }
@@ -248,10 +247,9 @@ void AAINavigator::SetGoalWaypoint(AAIWaypoint *a_pWaypoint, const TVector4 *a_p
         if (m_pCurrentWaypoint != oBegin) {
             AAIWaypoint *pPrevious = static_cast<AAIWaypoint *>(m_pCurrentWaypoint->m_pPrev);
             if (pPrevious->m_pNode != TNULL) {
-                TUnk7F1B498C *pLink = TUnk7F1B498C::Unk7F1B498C(
-                    m_pCurrentWaypoint->m_pNode, pPrevious->m_pNode);
+                AAILink *pLink = m_pCurrentWaypoint->m_pNode->GetLinkTo(pPrevious->m_pNode);
                 if (pLink != TNULL) {
-                    m_CurrentGoal.m_eMoveType = static_cast<TINT8>(pLink->m_ucUnk0D);
+                    m_CurrentGoal.m_eMoveType = static_cast<TINT8>(pLink->m_uiMoveType);
                     m_pCurrentLink = pLink;
                     bLinkMoveType = TTRUE;
                 }
@@ -279,8 +277,8 @@ void AAINavigator::SetGoalWaypoint(AAIWaypoint *a_pWaypoint, const TVector4 *a_p
 }
 
 TBOOL AAINavigator::BuildPathNetwork(BuildPathState &a_rState,
-                                     TUnk7F1B498C *a_pStartNode,
-                                     TUnk7F1B498C *a_pGoalNode,
+                                     AAINode *a_pStartNode,
+                                     AAINode *a_pGoalNode,
                                      const TVector4 *a_pFacing)
 {
     if (m_fUnkE4 < 0.1f)
@@ -302,7 +300,7 @@ TBOOL AAINavigator::BuildPathNetwork(BuildPathState &a_rState,
 }
 
 TBOOL AAINavigator::BuildPathLocal(BuildPathState &a_rState,
-                                   TUnk7F1B498C *a_pGoalNode, void *a_pUnk,
+                                   AAINode *a_pGoalNode, void *a_pUnk,
                                    const TVector4 *a_pFacing, TFLOAT a_fRadius)
 {
     if (m_fUnkE4 < 0.1f)
