@@ -690,6 +690,7 @@ config.libs = [
             Object(NonMatching, "game/ASSeqState.cpp"),
             Object(NonMatching, "game/TGUIComponent.cpp"),
             Object(Matching, "game/AGoddardISDBehaviour.cpp"),
+            Object(NonMatching, "game/Unk7F1D0750.cpp"),
             Object(NonMatching, "game/AWeaponUpgradeInfoState.cpp"),
             Object(NonMatching, "game/AProjectileVlad.cpp"),
             Object(NonMatching, "game/AProjectileDoodleBob.cpp"),

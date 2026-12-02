@@ -8,6 +8,8 @@ public:
     TUnk80195D1C() __asm__("fn_7F1C76B4"); // fn_7F1C76B4
     virtual ~TUnk80195D1C();
 
+    TINT Unk7F1C77F8(TINT a_iIndex) __asm__("fn_7F1C77F8");
+    void Unk7F1C779C(TINT a_iIndex, TINT a_iAmount) __asm__("fn_7F1C779C");
     void Unk7F1C7740(TINT a_iIndex, TINT a_iDelta) __asm__("fn_7F1C7740");
     void Unk7F1C7934() __asm__("fn_7F1C7934");
     void Unk7F1C796C() __asm__("fn_7F1C796C");

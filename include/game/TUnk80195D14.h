@@ -37,6 +37,10 @@ public:
     APlayerEntity *Unk7F1C73CC() __asm__("fn_7F1C73CC");
     void Unk7F1C5D64(TObject *a_pObject, TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2,
                      void *a_pEntry, TINT a_iUnk3, TINT a_iIndex) __asm__("fn_7F1C5D64");
+    // The character (APlayerEntity's 0x314) of the player on a controller, or 4.
+    TINT Unk7F1C6990(TINT a_iController) __asm__("fn_7F1C6990");
+    // The colour of a character (the table at 0x30C).
+    TINT Unk7F1C7440(TINT a_iCharacter) __asm__("fn_7F1C7440");
     // Searches the four players for a position.
     TFLOAT Unk7F1C6710(const TVector4 &a_rcPos, TINT a_iUnk) __asm__("fn_7F1C6710");
     // Returns the index of the controller in m_aiControllers (5 if absent).

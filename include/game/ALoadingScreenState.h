@@ -131,7 +131,8 @@ public:
     TUnk7F2AE940() __asm__("fn_7F2AE940");
 
     void *m_pUnk4C;  // 0x4C (the vtable pointer is at 0x48)
-    TUINT8 m_aUnk50[0x8];
+    TINT m_iUnk50;   // 0x50
+    TFLOAT m_fUnk54; // 0x54
     TINT m_iUnk58;   // 0x58
     TINT m_iUnk5C;   // 0x5C
     TUINT8 m_aUnk60[0x4];

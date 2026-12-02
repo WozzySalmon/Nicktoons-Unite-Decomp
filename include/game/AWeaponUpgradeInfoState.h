@@ -18,6 +18,9 @@
 class TUnk7F21A4EC : public TUnkGUIElement {
 public:
     void Create(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, void *a_pUnk, TFLOAT a_fScale) __asm__("fn_7F21A4EC");
+    // Set the picture's two colours (0xRRGGBBAA).
+    void SetColourA(TUINT32 a_uiColour) __asm__("fn_7F21B368");
+    void SetColourB(TUINT32 a_uiColour) __asm__("fn_7F21B390");
     void Unk7F21AF44(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight) __asm__("fn_7F21AF44");
     void Unk7F21B3FC() __asm__("fn_7F21B3FC");
 
@@ -51,10 +54,28 @@ public:
     AWeaponUpgradeState *m_pUnk4C; // 0x4C
 };
 
+// The save-or-load prompt over the weapon upgrade screen (0xA4 bytes; code in
+// game/Unk7F1D0750.cpp). It holds a copy of the save slot's data.
 class TUnk7F1D0750 : public TUnk7F1CEFE4 {
 public:
     TUnk7F1D0750(AWeaponUpgradeState *a_pState, TINT a_iUnk) __asm__("fn_7F1D0750");
+    virtual ~TUnk7F1D0750();
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual TBOOL Unk11();
+    virtual void Unk12() __asm__("fn_7F1CF050");
+    virtual TINT Unk13();
+
     void Unk7F1D07F8(TINT a_iUnk) __asm__("fn_7F1D07F8");
+    void Unk7F1D0874() __asm__("fn_7F1D0874");
+
+    TINT m_iUnk50;           // 0x50: 13
+    TINT m_iUnk54;           // 0x54
+    TUnk7F2402AC m_oUnk58;   // 0x58..0x8F
+    TINT m_iUnk90;           // 0x90: g_oTheApp's word at 0x70
+    TINT m_iUnk94;           // 0x94
+    TINT m_iUnk98;           // 0x98: the constructor's second argument
+    AGoddardSaveState *m_pUnk9C; // 0x9C
+    TINT m_iUnkA0;           // 0xA0: 1 or 2, set by Unk7F1D07F8
 };
 
 class TUnk7F1D517C : public TUnk7F1CEFE4 {

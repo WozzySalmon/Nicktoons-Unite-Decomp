@@ -15,6 +15,7 @@ public:
     static TUnk801956C0 *ms_pSingleton __asm__("lbl_801956C0");
     // The game's two other fonts (the credits use all three).
     static TUnk801956C0 *ms_pUnk801956C4 __asm__("lbl_801956C4");
+    static TUnk801956C0 *ms_pUnk801956C8 __asm__("lbl_801956C8");
     static TUnk801956C0 *ms_pUnk801956CC __asm__("lbl_801956CC");
 };
 
