@@ -10095,6 +10095,23 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     a `TArray` iterator.
   - `TFileLexerUTF8::Token` keeps its original union (`m_iValue`/`m_fValue`/
     `m_pString`), untouched.
+  - Later pass (after PPropertyValue was linked): the seven `Unk7F2864D0`..
+    `Unk7F2866B0` getters match as `if (pValue && pValue->GetX(a_rOut))
+    return TTRUE; return TFALSE;`; `Unk7F284EE0` returns `new
+    PPropertyName(TPString8::Create(...), TPString8::Create(...))` (the
+    temporaries are released after the constructor); `Unk7F284FCC` matches
+    once `TArray::GrowBy` tests `m_iNumElements + a_iGrowBy >
+    m_iNumAllocElements` (no linked unit changed). `Unk7F2852D8`'s symbol now
+    has the source's argument type (`TUnk7F2852D8Value`).
+  - The list loops (`GetProperty`, `FindProperty`, `Clear`) keep both
+    iterators on the stack and test them with a plain pointer compare at the
+    bottom: OpenBarnyard's `T2Iterator` has a copy constructor and compares
+    through `operator K*()`. Giving our `TDList::Iterator` both took
+    `GetProperty` to 8 differing instructions (only the stack slots: the copy
+    constructor makes the type BLKmode, 8-aligned, where the original's
+    slots are 4 apart), but it would move every TDList iterator in the game
+    to the stack, so it was not kept. The destructor inlines the list's
+    `RemoveAll` loop, which other units call out of line.
 - `game/APlayerSchedule.cpp` (was `game/Unk7F0B2868.cpp`) is real source,
   NonMatching (10 of 24 functions match; slots 16/17 `Unk7F1C0EC0` and
   `Unk7F1C0358` and the task helpers still differ). `APlayerSchedule`

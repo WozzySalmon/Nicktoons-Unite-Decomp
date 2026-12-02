@@ -52,11 +52,8 @@ PProperties *TUnk7F284E8C::Unk7F284E8C(void *a_pSymbol)
 
 PPropertyName *TUnk7F284E8C::Unk7F284EE0(const TUnk7F284EE0 &a_rcName)
 {
-    PPropertyName *pName = (PPropertyName *)TMalloc(sizeof(PPropertyName), TNULL, TNULL, -1);
-    TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_rcName.m_szName);
-    TPString8 strSubName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_rcName.m_szSubName);
-    new (pName) PPropertyName(strName, strSubName);
-    return pName;
+    return new PPropertyName(TPString8::Create(TUnk80196050::GetTPString8Pool(), a_rcName.m_szName),
+                             TPString8::Create(TUnk80196050::GetTPString8Pool(), a_rcName.m_szSubName));
 }
 
 PPropertyValueArray *TUnk7F284E8C::Unk7F284FCC(const TUnk7F284FCC &a_rcValues)
@@ -334,55 +331,55 @@ void PProperties::Sort()
 TBOOL PProperties::Unk7F2864D0(TBOOL &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
 {
     const PPropertyValue *pValue = GetProperty(a_rcName);
-    if (pValue == TNULL)
-        return TFALSE;
-    return pValue->GetBooleanValue(a_rOut);
+    if (pValue && pValue->GetBooleanValue(a_rOut))
+        return TTRUE;
+    return TFALSE;
 }
 
 TBOOL PProperties::Unk7F286520(TINT &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
 {
     const PPropertyValue *pValue = GetProperty(a_rcName);
-    if (pValue == TNULL)
-        return TFALSE;
-    return pValue->GetValue(a_rOut);
+    if (pValue && pValue->GetValue(a_rOut))
+        return TTRUE;
+    return TFALSE;
 }
 
 TBOOL PProperties::Unk7F286570(TUINT32 &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
 {
     const PPropertyValue *pValue = GetProperty(a_rcName);
-    if (pValue == TNULL)
-        return TFALSE;
-    return pValue->GetValue(a_rOut);
+    if (pValue && pValue->GetValue(a_rOut))
+        return TTRUE;
+    return TFALSE;
 }
 
 TBOOL PProperties::Unk7F2865C0(TFLOAT &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
 {
     const PPropertyValue *pValue = GetProperty(a_rcName);
-    if (pValue == TNULL)
-        return TFALSE;
-    return pValue->GetValue(a_rOut);
+    if (pValue && pValue->GetValue(a_rOut))
+        return TTRUE;
+    return TFALSE;
 }
 
 TBOOL PProperties::Unk7F286610(TPString8 &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
 {
     const PPropertyValue *pValue = GetProperty(a_rcName);
-    if (pValue == TNULL)
-        return TFALSE;
-    return pValue->GetValue(a_rOut);
+    if (pValue && pValue->GetValue(a_rOut))
+        return TTRUE;
+    return TFALSE;
 }
 
 TBOOL PProperties::Unk7F286660(TVector4 &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
 {
     const PPropertyValue *pValue = GetProperty(a_rcName);
-    if (pValue == TNULL)
-        return TFALSE;
-    return pValue->GetTVector3(a_rOut);
+    if (pValue && pValue->GetTVector3(a_rOut))
+        return TTRUE;
+    return TFALSE;
 }
 
 TBOOL PProperties::Unk7F2866B0(TQuaternion &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
 {
     const PPropertyValue *pValue = GetProperty(a_rcName);
-    if (pValue == TNULL)
-        return TFALSE;
-    return pValue->GetTQuaternion(a_rOut);
+    if (pValue && pValue->GetTQuaternion(a_rOut))
+        return TTRUE;
+    return TFALSE;
 }

@@ -157,7 +157,7 @@ public:
 
     void GrowBy(TINT a_iGrowBy)
     {
-        if (m_iNumAllocElements < m_iNumElements + a_iGrowBy) {
+        if (m_iNumElements + a_iGrowBy > m_iNumAllocElements) {
             Resize(TArrayMax(m_iNumAllocElements + m_iGrowSize, m_iNumElements + a_iGrowBy));
         }
     }
