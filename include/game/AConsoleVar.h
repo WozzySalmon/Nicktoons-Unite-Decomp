@@ -12,6 +12,8 @@ public:
     ~AConsoleVar();
 
     TBOOL GetBool() const { return m_bValue; }
+    TINT GetInt() const { return m_iValue; }
+    void SetInt(TINT a_iValue) { m_iValue = a_iValue; }
 
     TINT m_eType; // 0x00
     union {

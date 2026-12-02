@@ -231,7 +231,7 @@ void AAINavigator::SetGoalWaypoint(AAIWaypoint *a_pWaypoint, const TVector4 *a_p
             AAIWaypoint *pNext = static_cast<AAIWaypoint *>(pCurrent->m_pNext);
             if (pNext->m_pNode != TNULL) {
                 AAILink *pLink = pCurrent->m_pNode->GetLinkTo(pNext->m_pNode);
-                if (pLink != TNULL && pLink->m_uiMoveType == 1)
+                if (pLink != TNULL && pLink->m_iMoveType == 1)
                     bCanOptimise = TFALSE;
             }
         }
@@ -249,7 +249,7 @@ void AAINavigator::SetGoalWaypoint(AAIWaypoint *a_pWaypoint, const TVector4 *a_p
             if (pPrevious->m_pNode != TNULL) {
                 AAILink *pLink = m_pCurrentWaypoint->m_pNode->GetLinkTo(pPrevious->m_pNode);
                 if (pLink != TNULL) {
-                    m_CurrentGoal.m_eMoveType = static_cast<TINT8>(pLink->m_uiMoveType);
+                    m_CurrentGoal.m_eMoveType = static_cast<TINT8>(pLink->m_iMoveType);
                     m_pCurrentLink = pLink;
                     bLinkMoveType = TTRUE;
                 }

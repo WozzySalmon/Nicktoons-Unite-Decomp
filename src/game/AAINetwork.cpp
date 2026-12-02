@@ -554,7 +554,7 @@ TFLOAT AAINetwork::MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ANTWorldEntity *a_
     TFLOAT fCost = TVector4::Distance(a_pFrom->m_vPosition, a_pTo->m_vPosition);
     AAILink *pLink = a_pFrom->GetLinkTo(a_pTo);
 
-    if (a_pEntity && pLink->m_uiMoveType == 1) {
+    if (a_pEntity && pLink->m_iMoveType == 1) {
         if (!HasPathFlag(a_pEntity, 4))
             fCost += 10000.0f;
         else
@@ -679,7 +679,7 @@ void AAINetwork::LoadNodes(NodeData *a_pNodes, TINT a_iCount, AAINode **a_ppNode
     }
 }
 
-void AAINetwork::Unk7F1AFBB8()
+void AAINetwork::Unk7F1AFBB8(TFLOAT a_fDeltaTime)
 {
 }
 
@@ -733,7 +733,7 @@ void AAINetwork::Unk7F1B0608(AAINode *a_pNode)
         T2DynamicVector<AAILink *>::Iterator itEnd;
 
         for (TINT i = 0; i < rLinks.Size(); i++) {
-            AAILink *pLink = rLinks[i];
+            AAILink *pLink = rLinks.At(i);
             if (pLink->IsFlagged(1)) {
                 DeleteLink(pLink);
                 i--;
@@ -813,7 +813,7 @@ void AAINetwork::Unk7F1B0ED0(AAINode *a_pNode, NodeArray *a_pNearby, ANTWorldEnt
         } else if (pProbe->CheckJumpMove(a_pNode->m_vPosition, pOther->m_vPosition, 2) == 5 &&
                    pProbe->CheckJumpMove(pOther->m_vPosition, a_pNode->m_vPosition, 2) == 5) {
             AAILink *pLink = CreateLink(a_pNode, pOther);
-            pLink->m_uiMoveType = AAILink::MOVETYPE_Jump;
+            pLink->m_iMoveType = AAILink::MOVETYPE_Jump;
             pLink->SetFlag(7);
         }
     }

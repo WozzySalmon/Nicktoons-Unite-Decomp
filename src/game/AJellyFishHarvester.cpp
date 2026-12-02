@@ -581,7 +581,7 @@ void AJellyFishHarvester::Unk7F0E5774()
 TBOOL AJellyFishHarvester::Unk7F0E5EA0(ANTWorldEntity *a_pEntity)
 {
     for (TINT i = 0; i < m_vec480.Size(); i++)
-        if (m_vec480[i] == a_pEntity)
+        if (m_vec480.At(i) == a_pEntity)
             return TTRUE;
     return TFALSE;
 }

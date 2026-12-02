@@ -14,7 +14,7 @@ class AAINode;
 // decompiled yet.
 class AAILink : public T2SList<AAILink>::Node {
 public:
-    // m_uiMoveType
+    // m_iMoveType
     enum MOVETYPE {
         MOVETYPE_Walk,
         MOVETYPE_Jump,
@@ -25,12 +25,13 @@ public:
         m_pNodeA = a_pNodeA;
         m_pNodeB = a_pNodeB;
         m_uiFlags = 0;
-        m_uiMoveType = a_eMoveType;
+        m_iMoveType = a_eMoveType;
     }
 
     TBOOL IsFlagged(TUINT8 a_uiFlag) const { return (m_uiFlags & a_uiFlag) != 0; }
     void SetFlag(TUINT8 a_uiFlag) { m_uiFlags |= a_uiFlag; }
     void ClearFlag(TUINT8 a_uiFlag) { m_uiFlags &= ~a_uiFlag; }
+    void SetMoveType(MOVETYPE a_eMoveType) { m_iMoveType = a_eMoveType; }
 
     // Stale for a_fTime seconds (the path finder avoids it meanwhile).
     void SetStale(TFLOAT a_fTime) __asm__("fn_7F1B4A4C");
@@ -40,7 +41,7 @@ public:
     AAINode *m_pNodeA;   // 0x4
     AAINode *m_pNodeB;   // 0x8
     TUINT8 m_uiFlags;    // 0xC
-    TUINT8 m_uiMoveType; // 0xD: MOVETYPE
+    TINT8 m_iMoveType;   // 0xD: MOVETYPE (signed: the editor sign-extends it)
     TUINT8 m_aUnk0E[2];  // 0xE..0xF
     TFLOAT m_fUnk10;     // 0x10
 };

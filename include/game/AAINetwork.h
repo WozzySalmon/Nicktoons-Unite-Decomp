@@ -145,10 +145,14 @@ public:
     TFLOAT AStarHeuristic(AStarNode *a_pNode, AAINode *a_pGoal);
     TFLOAT MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ANTWorldEntity *a_pEntity, TUINT8 a_uiStaleFlags);
 
-    // Does nothing (the network editor and fn_7F06AE18 call it).
-    void Unk7F1AFBB8();
+    // Does nothing (the network editor and fn_7F06ADE0 call it every frame
+    // with the frame time).
+    void Unk7F1AFBB8(TFLOAT a_fDeltaTime);
     // Deletes the links flagged 1 of every node.
     void Unk7F1AFBBC();
+    // The editor's Auto Build and Auto Place Nodes buttons.
+    void Unk7F1AFD24() __asm__("fn_7F1AFD24");
+    void Unk7F1B0C34() __asm__("fn_7F1B0C34");
     // Deletes the nodes flagged 2.
     void Unk7F1AFC2C();
     // Deletes every link.

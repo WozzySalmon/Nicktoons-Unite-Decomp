@@ -266,7 +266,7 @@ TINT AAIPathFinder::PathFindNetwork(AAINode *a_pStartNode, AAINode *a_pEndNode, 
         a_pPath->m_Path.PushBack(pWaypoint);
         if (pPrevious != TNULL) {
             AAILink *pLink = pPrevious->m_pNode->GetLinkTo((AAINode *)pNode);
-            if (pLink != TNULL && pLink->m_uiMoveType == 1) {
+            if (pLink != TNULL && pLink->m_iMoveType == 1) {
                 pPrevious->m_fRadius = 0.05f;
                 pWaypoint->m_fRadius = 0.05f;
             }

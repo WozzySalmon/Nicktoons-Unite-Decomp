@@ -131,7 +131,10 @@ public:
     Iterator Erase(const Iterator &a_rIterator);
     TINT Unk7F076214(T a_rFirst, T a_rSecond) const;
 
+    // The two element accesses: the original's code adds the element
+    // pointer and the offset in the order of each.
     T &operator[](TINT a_iIndex) { return ((T *)m_poElements)[a_iIndex]; }
+    T &At(TINT a_iIndex) { return *(T *)(a_iIndex * sizeof(T) + (TUINT)m_poElements); }
 };
 
 template <class T>

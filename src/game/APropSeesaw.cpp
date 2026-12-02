@@ -349,14 +349,14 @@ void APropSeesaw::Unk7F084654()
         AAINode *pFound = pNetwork->GetClosestNode(m_pUnk18C->m_vPosition, 10.0f, aNodes, 2);
         if (pFound) {
             AAILink *pLink = pNetwork->CreateLink(m_pUnk18C, pFound);
-            pLink->m_uiMoveType = AAILink::MOVETYPE_Jump;
+            pLink->m_iMoveType = AAILink::MOVETYPE_Jump;
             pLink->m_uiFlags |= 8;
             m_pUnk18C->m_uiSegmentID = pFound->m_uiSegmentID;
         }
         pFound = pNetwork->GetClosestNode(m_pUnk190->m_vPosition, 10.0f, aNodes, 2);
         if (pFound) {
             AAILink *pLink = pNetwork->CreateLink(m_pUnk190, pFound);
-            pLink->m_uiMoveType = AAILink::MOVETYPE_Jump;
+            pLink->m_iMoveType = AAILink::MOVETYPE_Jump;
             pLink->m_uiFlags |= 8;
             m_pUnk190->m_uiSegmentID = pFound->m_uiSegmentID;
         }

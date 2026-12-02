@@ -116,7 +116,7 @@ void APropAnemone::Unk7F084658()
     m_pFound = TNULL;
 }
 
-void APropAnemone::Unk7F08465C()
+void APropAnemone::Unk7F08465C(TFLOAT a_fDeltaTime)
 {
 }
 

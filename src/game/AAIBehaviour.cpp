@@ -94,7 +94,7 @@ void AAIBehaviour::Unk9(TFLOAT a_fDeltaTime)
     TFLOAT fNew = m_fUnkCC + a_fDeltaTime;
     m_fUnkCC = fNew;
     if (!(fNew < 0.5f)) {
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F08465C();
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F08465C(fNew);
         m_fUnkCC = 0.0f;
     }
     if ((m_uiUnk20 & 4) != 0) {
