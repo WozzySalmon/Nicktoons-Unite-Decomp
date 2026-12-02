@@ -6,6 +6,11 @@
 #include "game/TUnk7F057970.h"
 #include "game/TUnk80195870.h"
 #include "game/ACamera.h"
+#include "game/AFXShader.h"
+#include "game/ASkinShader.h"
+#include "game/AStaticInstanceShader.h"
+#include "game/ASysShader.h"
+#include "game/AWorldShader.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/AMultiViewportManager.h"
 #include "game/TUnk7F05EF50.h"
@@ -34,7 +39,7 @@ TUnk7F055728::TUnk7F055728()
       m_iUnk24(0), m_iUnk30(0), m_oEmitter(this)
 {
     m_bUnk50 = TTRUE;
-    m_iUnk48 = 0;
+    m_pUnk48 = TNULL;
     m_pUnk4C = TNULL;
     m_iUnk54 = 0;
     m_iUnk58 = 0;
@@ -421,4 +426,42 @@ void TUnk7F055728::Update(TFLOAT a_fDeltaTime)
         Unk7F2BA864(lbl_80196140);
     }
     pRenderer->Unk07();
+}
+
+extern TObject *lbl_80195888 __asm__("lbl_80195888");
+void Unk7F060400() __asm__("fn_7F060400");
+
+template <class T>
+static inline void DestroyShader(T *a_pShader)
+{
+    a_pShader->Invalidate();
+    a_pShader->OnDestroy();
+    delete a_pShader;
+}
+
+// Frees everything the render manager owns: the viewports, the camera
+// object, the model loader, the keyframe library manager and the shaders.
+void TUnk7F055728::Shutdown()
+{
+    TFree(m_pUnk48);
+    if (m_pUnk4C)
+        delete m_pUnk4C;
+    m_pUnk4C = TNULL;
+    if (m_pUnk8)
+        delete m_pUnk8;
+    if (m_pUnkC)
+        delete m_pUnkC;
+    if (m_pUnk10)
+        delete m_pUnk10;
+    Unk7F060400();
+    if (lbl_80195888)
+        delete lbl_80195888;
+    if (AKeyFrameLibraryManager::ms_pSingleton)
+        delete AKeyFrameLibraryManager::ms_pSingleton;
+    DestroyShader(AWorldShader::ms_pSingleton);
+    DestroyShader(ASkinShader::ms_pSingleton);
+    DestroyShader(AFXShader::ms_pSingleton);
+    DestroyShader(AStaticInstanceShader::ms_pSingleton);
+    DestroyShader(ASysShader::ms_pSingleton);
+    DestroyShader(ASpriteShader::ms_pSingleton);
 }

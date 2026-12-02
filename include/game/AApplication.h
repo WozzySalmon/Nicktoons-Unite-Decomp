@@ -367,7 +367,7 @@ public:
     TINT m_iUnk30;
     TGenericEmitter m_oEmitter; // 0x34
     TGenericDList m_oList;      // 0x40
-    TINT m_iUnk48;
+    void *m_pUnk48; // 0x48: a block freed at shutdown
     TUnk7F057970 *m_pUnk4C; // 0x4C: the 0x1B0-byte object
     TBOOL m_bUnk50; // 0x50: TFALSE while a movie plays (the front end's movie states)
     TINT m_iUnk54;
