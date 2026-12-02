@@ -614,3 +614,46 @@ void TUnk7F055728::Unk7F05633C(TFLOAT a_fDeltaTime)
     m_pUnk10->End();
     pRenderer->SetCurrentContext(pOld);
 }
+
+// The second viewport (the GUI's): the 0x540-byte object made by fn_7F0613D4.
+class TUnk7F0613D4 : public TViewport {
+public:
+    TUnk7F0613D4() __asm__("fn_7F0613D4");
+    TUINT8 m_aUnk440[0x100];
+};
+
+extern TFLOAT lbl_80197CAC __asm__("lbl_80197CAC");
+extern TFLOAT lbl_80197CB0 __asm__("lbl_80197CB0");
+
+// Makes the two viewports and the camera object.
+void TUnk7F055728::Unk7F05724C()
+{
+    TRenderDisplayMode *pMode = TRenderInterface::ms_pSingleton->Unk09();
+    m_pUnk8 = new TViewport(TTRUE);
+    m_pUnk8->SetX(0.0f);
+    m_pUnk8->SetY(0.0f);
+    m_pUnk8->SetWidth((TFLOAT)((TINT *)pMode)[0]);
+    m_pUnk8->SetHeight((TFLOAT)((TINT *)pMode)[1]);
+    TFLOAT fMinZ = lbl_80197CB0;
+    m_pUnk8->SetMinZ(fMinZ);
+    TFLOAT fMaxZ = lbl_80197CAC;
+    m_pUnk8->SetMaxZ(fMaxZ);
+    m_pUnk8->AllowBackgroundClear(TTRUE);
+    m_pUnk8->AllowDepthClear(TTRUE);
+    m_pUnk8->SetBackgroundColor(lbl_80195864->m_aucSource1[0], lbl_80195864->m_aucSource1[1],
+                                lbl_80195864->m_aucSource1[2], lbl_80195864->m_aucSource1[3]);
+    m_pUnk8->m_aUnk18 = TTRUE;
+    m_pUnk8->EnableDefaultBeginRender(TTRUE);
+    m_pUnkC = new TCameraObject;
+    m_pUnk10 = new TUnk7F0613D4;
+    m_pUnk10->SetX(0.0f);
+    m_pUnk10->SetY(0.0f);
+    m_pUnk10->SetWidth((TFLOAT)((TINT *)pMode)[0]);
+    m_pUnk10->SetHeight((TFLOAT)((TINT *)pMode)[1]);
+    m_pUnk10->SetMinZ(fMinZ);
+    m_pUnk10->SetMaxZ(fMaxZ);
+    m_pUnk10->AllowBackgroundClear(TFALSE);
+    m_pUnk10->AllowDepthClear(TFALSE);
+    m_pUnk10->m_aUnk18 = TTRUE;
+    m_pUnk10->EnableDefaultBeginRender(TTRUE);
+}
