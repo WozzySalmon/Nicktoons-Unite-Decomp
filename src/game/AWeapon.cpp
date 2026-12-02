@@ -89,55 +89,44 @@ TINT AWeapon::Unk7F18B524(TBOOL a_bUnk1, TBOOL a_bUnk2)
     return 0;
 }
 
-TINT AWeapon::Unk7F18B644(const TVector4 &a_rVec, TINT a_iUnk, TFLOAT a_fDotLimit, TFLOAT a_fMaxDist)
+TINT AWeapon::Unk7F18B644(const TVector4 &a_rVec, TINT a_iUnk, TFLOAT a_fMaxDist, TFLOAT a_fDotLimit)
 {
-    const TVector4 *pVec = &a_rVec;
-    TINT iParam = a_iUnk;
     TUnk8008C9E8 oSearch((ANTWorldEntity *)m_pEntity);
 
     TUINT32 uiCount;
-    void *pResults = AEntityHash::ms_pSingleton->Unk7F075B94((TUINT8 *)m_pEntity + 0x60,
-                                                                &uiCount, &oSearch, 0, 0x1F4, 0, a_fDotLimit);
-    TUINT32 iByte = 0; // the running count of targets actually handled
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
+        (TUINT8 *)m_pEntity + 0x60, &uiCount, &oSearch, 0, 0x1F4, 0, a_fMaxDist);
+    TINT iHandled = 0;
     TUINT32 i = 0;
-    TUINT32 iFound = 0; // byte offset into the results
-    for (;;) {
-        if (iByte >= uiCount)
-            break;
-        APlayerEntity *pTarget = *(APlayerEntity **)((TUINT8 *)pResults + iFound);
-        void *pTargetFlags = *(void **)((TUINT8 *)pTarget + 0x20);
-        if (pTargetFlags) {
-            void *pFlags = ((APlayerEntity *)m_pEntity)->Unk7F0803B8();
+    TUINT32 uiOffset = 0;
+    for (; i < uiCount; i++, uiOffset += sizeof(AEntityHashResult)) {
+        ANTWorldEntity *pTarget = *(ANTWorldEntity **)((TUINT8 *)pResults + uiOffset);
+        if (*(void **)((TUINT8 *)pTarget + 0x20)) {
+            void *pSelfFlags = ((APlayerEntity *)m_pEntity)->Unk7F0803B8();
+            TUINT8 *pFlags = *(TUINT8 **)((TUINT8 *)pTarget + 0x20);
             TINT iMask = 0xC1;
-            if (pFlags)
+            if (pSelfFlags)
                 iMask = 0x10;
-            if ((*(TINT *)((TUINT8 *)pTargetFlags + 0x38) & iMask) != 0) {
-                TFLOAT fRadius = *(TFLOAT *)((TUINT8 *)pTarget + 0x80);
+            TBOOL bUsable = (*(TINT *)(pFlags + 0x38) & iMask) != 0;
+            if (bUsable) {
                 TFLOAT fDist = TVector4::Distance(((ANTWorldEntity *)m_pEntity)->m_vTranslation,
-                                                  ((ANTWorldEntity *)pTarget)->m_vTranslation);
-                if (fDist - fRadius >= a_fMaxDist)
+                                                  pTarget->m_vTranslation);
+                if (fDist - *(TFLOAT *)((TUINT8 *)pTarget + 0x80) >= a_fMaxDist)
                     continue;
-                TVector4 oDir = ((ANTWorldEntity *)pTarget)->m_vTranslation -
+                TVector4 oDir = pTarget->m_vTranslation -
                                 ((ANTWorldEntity *)m_pEntity)->m_vTranslation;
                 oDir.Normalise();
-                TFLOAT fDot = ((TVector4 *)pVec)->Unk7F299154(oDir);
+                TFLOAT fDot = a_rVec.Unk7F299154(oDir);
                 if (fDot <= a_fDotLimit)
                     continue;
-                TVector4 oPos = ((ANTWorldEntity *)pTarget)->Unk7F0847A8();
-                TVector4 oScaled;
-                oScaled.Multiply(oDir, fRadius);
-                TVector4 oDelta = oPos - oScaled;
-                ((ANTWorldEntity *)pTarget)->Unk7F084650(
-                    m_pEntity ? (void *)((TUINT8 *)m_pEntity + 0x18) : TNULL, iParam, &oDelta);
-                ++iByte;
+                TVector4 oDelta = pTarget->Unk7F0847A8() - oDir * *(TFLOAT *)((TUINT8 *)pTarget + 0x80);
+                pTarget->Unk7F084650(
+                    m_pEntity ? (void *)((TUINT8 *)m_pEntity + 0x18) : TNULL, a_iUnk, &oDelta);
+                ++iHandled;
             }
         }
-        ++i;
-        iFound += 8;
-        if (i >= uiCount)
-            break;
     }
-    return iByte;
+    return iHandled;
 }
 
 void AWeapon::Unk7F18B8E0(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)

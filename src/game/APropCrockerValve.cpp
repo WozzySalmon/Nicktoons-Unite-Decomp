@@ -66,39 +66,44 @@ void APropCrockerValve::Unk7F082B5C(TFLOAT a_fDeltaTime)
     m_pUnk170->Unk7F082B5C(a_fDeltaTime);
     if (Unk7F08470C() != 0 && m_iUnk180 == 0) {
         TBOOL bNear = TFALSE;
-        TVector4 *pTranslation = &m_vTranslation;
         for (TINT i = 0; i < 4; i++) {
             APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
             if (pPlayer != TNULL && pPlayer->Unk7F080388() == 1) {
-                TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk34;
-                TFLOAT fX = pTranslation->x - pPlayer->m_vTranslation.x;
+                TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk20;
+                TVector4 *pTranslation = &m_vTranslation;
+                TFLOAT fX = m_vTranslation.x - pPlayer->m_vTranslation.x;
                 TFLOAT fZ = pTranslation->z - pPlayer->m_vTranslation.z;
-                if (pInner->m_fUnkA8 >= fX * fX + fZ * fZ)
+                if (pInner->m_fUnkA8 >= fX * fX + fZ * fZ) {
                     bNear = TTRUE;
+                    break;
+                }
             }
         }
 
-        TFLOAT fValue;
-        if (bNear) {
+        if (bNear == TTRUE) {
             m_fUnk184 += a_fDeltaTime;
-            fValue = (1.0f - Unk7F312390(m_fUnk184 * lbl_801984D0)) * 0.5f;
+            TFLOAT fValue = (1.0f - Unk7F312390(m_fUnk184 * lbl_801984D0)) * 0.5f;
+            TVector4 v = lbl_8012A6D0 * fValue;
+            TRef<AModelInstance> oModel;
+            oModel = m_pAnimD0->GetModelInstance();
+            oModel->m_vUnk50 = v;
         } else {
             if (m_fUnk184 == 0.0f)
                 return;
             m_fUnk184 += a_fDeltaTime;
-            fValue = (1.0f - Unk7F312390(m_fUnk184 * lbl_801984D0)) * 0.5f;
+            TFLOAT fValue = (1.0f - Unk7F312390(m_fUnk184 * lbl_801984D0)) * 0.5f;
             if (!(fValue > 0.1f)) {
                 m_fUnk184 = 0.0f;
                 return;
             }
-        }
-        TVector4 v = lbl_8012A6D0 * fValue;
-        {
-            TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
+            TVector4 v = lbl_8012A6D0 * fValue;
+            TRef<AModelInstance> oModel;
+            oModel = m_pAnimD0->GetModelInstance();
             oModel->m_vUnk50 = v;
         }
     } else {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
+        TRef<AModelInstance> oModel;
+            oModel = m_pAnimD0->GetModelInstance();
         oModel->m_vUnk50 = TVector4::VEC_ZERO;
     }
 }
