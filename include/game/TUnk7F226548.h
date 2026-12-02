@@ -260,7 +260,7 @@ public:
     virtual TINT Unk10() __asm__("fn_7F2220E4");                     // slot 10: 0
     virtual void Unk11() = 0;                                        // slot 11
     virtual void Unk12() __asm__("fn_7F221FDC");                     // slot 12
-    virtual void Unk13(TFLOAT a_fDelta) = 0;                         // slot 13
+    virtual TBOOL Unk13(TFLOAT a_fDelta) = 0;                       // slot 13
     virtual void Unk14() = 0;                                        // slot 14
     virtual TBOOL IsType(const TString8 &a_rName) = 0;               // slot 15
     virtual TUnk7F221854 *Create() = 0;                              // slot 16
@@ -293,7 +293,7 @@ public:
     virtual void Unk7(TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F22474C"); // slot 7
     virtual void Unk11() __asm__("fn_7F223528");                           // slot 11
     virtual void Unk12() __asm__("fn_7F223FC4");                           // slot 12
-    virtual void Unk13(TFLOAT a_fDelta) __asm__("fn_7F22338C");           // slot 13
+    virtual TBOOL Unk13(TFLOAT a_fDelta) __asm__("fn_7F22338C");         // slot 13
     virtual void Unk14() __asm__("fn_7F22403C");                           // slot 14
 
     TUnkVec4Pages m_oPositions;   // 0x30
@@ -316,7 +316,7 @@ public:
     virtual TBOOL IsVisible();                            // slot 8
     virtual void Unk11() __asm__("fn_7F226908");          // slot 11
     virtual void Unk12() __asm__("fn_7F227158");          // slot 12
-    virtual void Unk13(TFLOAT a_fDelta) __asm__("fn_7F228200"); // slot 13
+    virtual TBOOL Unk13(TFLOAT a_fDelta) __asm__("fn_7F228200"); // slot 13
     virtual TBOOL IsType(const TString8 &a_rName);        // slot 15
     virtual TUnk7F221854 *Create();                       // slot 16
     virtual TINT GetType();                               // slot 17

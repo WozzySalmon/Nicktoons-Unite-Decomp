@@ -154,3 +154,174 @@ void TUnk7F226548::Spawn(TUINT a_uiFrom, TUINT a_uiTo)
                            | ((TINT)(vColour.z * 255.0f) << 8) | (TINT)(vColour.w * 255.0f);
     }
 }
+
+// Slot 13: the per-frame update. Returns TFALSE once every particle is gone.
+TBOOL TUnk7F226548::Unk13(TFLOAT a_fDelta)
+{
+    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+    TBOOL bFinished = TTRUE;
+
+    m_fUnkE8 = m_fUnkE8 + a_fDelta;
+    TFLOAT fStep = a_fDelta * m_fUnk60;
+    if (m_fUnkE8 > m_fUnkC8) {
+        m_usCount = m_usUnkCC;
+    } else {
+        TUINT16 usMax = m_usUnkCC;
+        if (usMax == 0) {
+            m_usCount = usMax;
+        } else {
+        switch (m_iUnkC4) {
+        case 0:
+            m_usCount = usMax;
+            break;
+        case 1: {
+            TFLOAT fT = m_fUnkE8 / m_fUnkC8;
+            m_usCount = (TINT)(fT * (TFLOAT)(usMax - 1)) + 1;
+            break;
+        }
+        case 2: {
+            TFLOAT fT = m_fUnkE8 / m_fUnkC8;
+            m_usCount = (TINT)(fT * fT * (TFLOAT)(usMax - 1)) + 1;
+            break;
+        }
+        case 3: {
+            TFLOAT fT = m_fUnkE8 / m_fUnkC8;
+            TFLOAT fU = 1.0f - fT;
+            m_usCount = (TINT)((1.0f - fU * fU) * (TFLOAT)(usMax - 1)) + 1;
+            break;
+        }
+        case 4: {
+            TFLOAT fT = m_fUnkE8 / m_fUnkC8;
+            m_usCount = (TINT)(fT * (fT * fT) * (TFLOAT)(usMax - 1)) + 1;
+            break;
+        }
+        case 5: {
+            TFLOAT fT = m_fUnkE8 / m_fUnkC8;
+            TFLOAT fU = 1.0f - fT;
+            m_usCount = (TINT)((1.0f - fU * (fU * fU)) * (TFLOAT)(usMax - 1)) + 1;
+            break;
+        }
+        }
+        }
+    }
+    SetFlag(1, TTRUE);
+    SetFlag(2, TTRUE);
+
+    if (m_usUnkCE < m_usCount) {
+        TBOOL bFlat = IsFlagSet(4);
+        TBOOL bNormalise = IsFlagSet(0x80);
+        for (TUINT i = m_usUnkCE; i < m_usCount; i++) {
+            TVector4 &rPosition = m_oPositions.At(i);
+            TVector4 &rVelocity = m_oVelocities.At(i);
+            rPosition = m_vPosition;
+            rPosition.x = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.x;
+            if (!bFlat)
+                rPosition.y = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.y;
+            rPosition.z = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.z;
+            rVelocity = m_vDirection;
+            rVelocity.x = pRandom->GetFloatSigned() * m_fUnkDC + rVelocity.x;
+            rVelocity.y = pRandom->GetFloatSigned() * m_fUnkDC + rVelocity.y;
+            rVelocity.z = pRandom->GetFloatSigned() * m_fUnkDC + rVelocity.z;
+            if (bNormalise == TTRUE)
+                rVelocity.Normalise();
+            rVelocity.Multiply(m_fUnkE0 * pRandom->GetFloatSigned() + m_fUnk94);
+        }
+        m_usUnkCE = m_usCount;
+    }
+
+    TFLOAT fFade = 1.0f;
+    TFLOAT fFadeTime = 1.0f / m_fUnk60 * 0.1f;
+    if (m_fUnkE8 < fFadeTime)
+        fFade = m_fUnkE8 / fFadeTime;
+    TBOOL bRespawn = IsFlagSet(0x20);
+    TBOOL bFadeColour = IsFlagSet(8);
+    TINT iStart0 = (TINT)(m_vColourStart.x * 255.0f);
+    TINT iStart1 = (TINT)(m_vColourStart.y * 255.0f);
+    TINT iStart2 = (TINT)(m_vColourStart.z * 255.0f);
+    TINT iStart3 = (TINT)(m_vColourStart.w * (fFade * 255.0f));
+    TINT iEnd0 = (TINT)(m_vColourEnd.x * 255.0f);
+    TINT iEnd1 = (TINT)(m_vColourEnd.y * 255.0f);
+    TINT iEnd2 = (TINT)(m_vColourEnd.z * 255.0f);
+    TINT iEnd3 = (TINT)(m_vColourEnd.w * (fFade * 255.0f));
+    TUnkVec4Pages *pPositions = &m_oPositions;
+    TUnkFloatPages *pAges = &m_oAges;
+    TUnkColourPages *pColours = &m_oColours;
+    for (TUINT i = 0; i < m_usCount; i++) {
+        TVector4 &rPosition = pPositions->At(i);
+        TVector4 &rVelocity = m_oVelocities.At(i);
+        TFLOAT *pAge = &pAges->At(i);
+        TFLOAT fAge = *pAge - fStep;
+        *pAge = fAge;
+        TBOOL bMove = TTRUE;
+        if (!(fAge > 0.0f)) {
+            if (!bRespawn) {
+                *pAge = 0.0f;
+                pColours->At(i) = 0;
+                bMove = TFALSE;
+            } else {
+                rPosition = m_vPosition;
+                rPosition.x = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.x;
+                rPosition.y = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.y;
+                rPosition.z = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.z;
+                *pAge = 1.0f - pRandom->GetFloat() * m_fUnkD8;
+                rVelocity = m_vDirection;
+                rVelocity.x = pRandom->GetFloatSigned() * m_fUnkDC + rVelocity.x;
+                rVelocity.y = pRandom->GetFloatSigned() * m_fUnkDC + rVelocity.y;
+                rVelocity.z = pRandom->GetFloatSigned() * m_fUnkDC + rVelocity.z;
+                rVelocity.Multiply(m_fUnkE0 * pRandom->GetFloatSigned() + m_fUnk94);
+            }
+        }
+        if (bMove) {
+            bFinished = TFALSE;
+            TVector4 vStep;
+            vStep.Multiply(rVelocity, a_fDelta);
+            rVelocity.y = m_fUnk98 * a_fDelta * 9.8f + rVelocity.y;
+            rPosition.x = rPosition.x + vStep.x;
+            rPosition.y = rPosition.y + vStep.y;
+            rPosition.z = rPosition.z + vStep.z;
+            if (bFadeColour == TTRUE) {
+                TINT iAge = (TINT)(*pAge * 255.0f);
+                pColours->At(i) = ((iEnd0 + (((iStart0 - iEnd0) * iAge) >> 8)) << 24)
+                                  | ((iEnd1 + (((iStart1 - iEnd1) * iAge) >> 8)) << 16)
+                                  | ((iEnd2 + (((iStart2 - iEnd2) * iAge) >> 8)) << 8)
+                                  | (iEnd3 + (((iStart3 - iEnd3) * iAge) >> 8));
+            } else {
+                pColours->At(i) = ((TINT)(m_vColourStart.x * 255.0f) << 24) | ((TINT)(m_vColourStart.y * 255.0f) << 16)
+                                  | ((TINT)(m_vColourStart.z * 255.0f) << 8)
+                                  | (TINT)(m_vColourStart.w * fFade * 255.0f);
+            }
+        }
+    }
+
+    m_fUnkE8 = m_fUnkE8 + a_fDelta;
+    if (bFinished == TTRUE) {
+        TBOOL bRespawnFlag = IsFlagSet(0x20);
+        if (bRespawnFlag == TTRUE)
+            bFinished = TFALSE;
+        if (IsFlagSet(0x10) == TTRUE && !bRespawnFlag) {
+            if (m_fUnkE8 > m_fUnkC0) {
+                m_fUnkE8 = 0.0f;
+                for (TUINT i = 0; i < m_usCount; i++) {
+                    TVector4 &rPosition = m_oPositions.At(i);
+                    TVector4 &rVelocity = m_oVelocities.At(i);
+                    rPosition = m_vPosition;
+                    rPosition.x = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.x;
+                    rPosition.y = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.y;
+                    rPosition.z = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.z;
+                    m_oAges.At(i) = 1.0f - pRandom->GetFloat() * m_fUnkD8;
+                    TVector4 vVelocity = m_vDirection * (m_fUnkE0 * pRandom->GetFloatSigned() + m_fUnk94);
+                    rVelocity = vVelocity;
+                    if (IsFlagSet(0x80) == TTRUE)
+                        rVelocity.Normalise();
+                    rVelocity.x = pRandom->GetFloatSigned() * m_fUnkDC + rVelocity.x;
+                    rVelocity.y = pRandom->GetFloatSigned() * m_fUnkDC + rVelocity.y;
+                    rVelocity.z = pRandom->GetFloatSigned() * m_fUnkDC + rVelocity.z;
+                }
+            }
+            bFinished = TFALSE;
+        }
+    }
+    if (m_usCount == m_usUnkCC)
+        return !bFinished;
+    return TTRUE;
+}
