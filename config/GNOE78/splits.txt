@@ -3822,6 +3822,7 @@ toshi/T2DynamicVector.cpp:
 
 game/Unk7F29A52C.cpp:
 	.vmtext     start:0x7F29A52C end:0x7F29A5A8
+	.rodata     start:0x800AE678 end:0x800AE684
 
 toshi/T2RedBlackTree.cpp:
 	.vmtext     start:0x7F29A5A8 end:0x7F29ACF0

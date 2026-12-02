@@ -1,10 +1,12 @@
 // Unit 0x7F29A52C-0x7F29A5A8: a singly linked free list of fixed-size
-// items. All four functions match, but the unit isn't linked: the .rodata
-// after toshi/T2DynamicVector.cpp's (0x800AE610-0x800AE684) holds two
-// "bad_alloc"s and, between them, a vtable of 9 pure virtual functions
-// (0x800AE620) that nothing uses; which source file and class that is isn't
-// known. Not in the other Toshi games: the names are unknown.
+// items. Not in the other Toshi games: the names are unknown.
+// Its .rodata is only the "bad_alloc" at 0x800AE678. The block before it
+// (0x800AE610-0x800AE678) is another "bad_alloc" and a vtable of 9 pure
+// virtual functions that nothing uses: a source file with no code of its
+// own, whose class isn't known. A free list has no virtual functions, so
+// the vtable is taken to be that other file's.
 
+#include <new>
 #include "toshi/Defines.h"
 
 // Init links a_iCount items of a_iStride bytes; Pop and Push take and give

@@ -154,9 +154,12 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   T2GenericDList), `game/Unk7F299EC0.cpp` (a stack that allocates in
   blocks, with its vector template copies), `toshi/T2DynamicVector.cpp`
   (T2GenericDynamicVector's constructors, Grow and Reallocate out of line),
-  all linked, and `game/Unk7F29A52C.cpp` (a free list), whose `.rodata`
-  (0x800AE610-0x800AE684) holds two `"bad_alloc"`s and a vtable of 9 pure
-  virtual functions of an unknown class (0x800AE620), so it isn't linked.
+  all linked, and `game/Unk7F29A52C.cpp` (a free list), linked with only
+  the `"bad_alloc"` at 0x800AE678 as its `.rodata`. The block before it
+  (0x800AE610-0x800AE678: a `"bad_alloc"` and a vtable of 9 pure virtual
+  functions of an unknown class at 0x800AE620) is taken to be a source file
+  with no code; a free list has no virtual functions. Its source lacked
+  `#include <new>` at first, which shifted all of `.data` by 8 bytes.
   Found there:
   - Any inline constructor before a function in the file (even of a class
     nothing uses) changed how GCC laid out `TApplication::Execute`'s loop.
