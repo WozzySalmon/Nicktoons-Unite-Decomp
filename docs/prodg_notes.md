@@ -136,6 +136,17 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   inlined body. Default arguments of an inline constructor are likewise
   evaluated at the call site before the inlined body (their constants load
   before a base constructor call and stay in `f30`/`f31` across it).
+- **Order of data and strings in a unit:** functions and namespace-scope
+  globals with external linkage (non-`const`, or `extern const`) are written as
+  they are parsed, each one's strings just before it. `static` and plain
+  namespace-scope `const` objects (internal linkage) wait until the end of the
+  unit. There GCC writes first the ones compiled code refers to, in declaration
+  order, then on a second pass the ones only those objects point to, again in
+  declaration order. So a `static const` table that functions use comes before
+  the smaller tables it points to, even though they are declared above it.
+  Literals are shared within a unit: a string already written is not written
+  again. Internal-linkage objects of 8 bytes or less go to `.sdata2`
+  (`game/Unk7F06D3C0.cpp`, the level table).
 - **`stdarg.h`:** `include/stdarg.h` implements `va_start` as a struct copy,
   which ProDG inlines; GCC's bundled header uses `__builtin_memcpy`, which
   ProDG turns into a `memcpy` call.

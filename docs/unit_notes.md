@@ -11542,3 +11542,23 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     `.rodata` layout (four orphan constant pairs from the stripped constructors).
 
 - Retry round (swarm b4), no unit changed: `AWeaponFlareGun` slot `fn_7F18F8D0` still 36/116 differing. Also tried a copy-constructed `vDirection`, normalising before the matrix fetch, and moving `vDirection` or `oDirectionMatrix` in the local declaration order (all 39-110 differing, the stack layout must stay vPosition 8, oMatrix 0x18, vDirection 0x58, oDirectionMatrix 0x68). `AParticleAlpha::Create` still 1 differing (`lbz 3(r4)` vs `lbz 0xb(r1)`); also tried storing through a `TUINT8 *` to the member and a separate `iInit` local (the latter changes the instruction count). `APropSwitchTarget` slot 35: in the original the first (scoped) `TRef` is reached directly from r1 and only the second gets a late `addi r26,r1,8`; ours shares one hoisted address (r25) for both, so the colours of r25/r26 swap.
+
+- `game/Unk7F06D3C0.cpp` (the level table) is linked (5 of 5 functions, all data
+  owned): `.rodata` 0x800505F0-0x80052740, `.data` 0x800B7FF8-0x800B80B0,
+  `.sdata` 0x80195928-0x80195958.
+  - Written in emission order: the 14 name lists (non-`const` globals, written
+    as parsed: `.data` when larger than 8 bytes, `.sdata` for the pairs), then
+    the functions, then the `static const` tables. The level table comes first
+    among those because a function uses it. The asset-file tables and the
+    three 32-count tables follow in declaration order, because only the table
+    points to them.
+  - Two `TSTRIPPED` stand-ins write the strings no surviving code uses: the
+    `""` right after `"bad_alloc"` (it must come before the lists), and the 19
+    `"NickToonWorld_*"` names plus `"unknown"` (after `"doomsday"`, before the
+    `L""` of `Unk7F06D544`).
+  - Not claimed: `lbl_80195920`/`0x80195924` (two zero words before the
+    demo-level pair; `lbl_80195920` is the model toggle read by ADanny, ATimmy
+    and ABob, and written by `Unk7F00DD40`), and the unreferenced 0x20 bytes at
+    0x800B80B0 (`{0.0, 0}, {0.15, 1}, {0.3, 0}, {0.45, 2}` as float/int
+    pairs). Either could belong to this unit or a neighbour.
+

@@ -605,6 +605,9 @@ game/Unk7F067CF8.cpp:
 
 game/Unk7F06D3C0.cpp:
 	.vmtext     start:0x7F06D3C0 end:0x7F06D6E0
+	.rodata     start:0x800505F0 end:0x80052740
+	.data       start:0x800B7FF8 end:0x800B80B0
+	.sdata      start:0x80195928 end:0x80195958
 
 game/ANickToonsWorldState.cpp:
 	.vmtext     start:0x7F06D6E0 end:0x7F06F144
