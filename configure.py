@@ -633,7 +633,7 @@ config.libs = [
             Object(NonMatching, "game/APickupUnlimitedPower.cpp"),
             Object(NonMatching, "game/APatrick.cpp"),
             Object(NonMatching, "game/AProjectileCrockerToyBlast.cpp"),
-            Object(NonMatching, "game/AWorldPropStatic.cpp"),
+            Object(Matching, "game/AWorldPropStatic.cpp"),
             Object(NonMatching, "game/AWalkerShockwave.cpp"),
             Object(NonMatching, "game/AWeaponQuarterBackGear.cpp"),
             Object(NonMatching, "game/APropSmallBubblePlatform.cpp"),

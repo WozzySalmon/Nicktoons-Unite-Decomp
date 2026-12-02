@@ -1,7 +1,5 @@
 // Unit 0x7F13E6EC-0x7F13ED24 (was game/Unk7F13E6EC.cpp): AWorldPropStatic
-// (include/game/AWorldPropStatic.h). Every function matches except slot 34:
-// main declares Unk7F069D88 as void, and ProDG then schedules mr r3 before
-// the string's @l add; see notes.md.
+// (include/game/AWorldPropStatic.h). Linked as Matching.
 
 #include <new>
 #include "toshi/TRenderName.h"
@@ -16,16 +14,16 @@ TDEFINE_CLASS(AWorldPropStatic, ANTWorldEntityStaticMesh, 0x10000, 16);
 
 // Shared by the slot-12 and slot-14 overrides (its code starts at
 // 0x7F13EAA4). The out-of-line copy is stripped, as in the original.
-TSTRIPPED inline void AWorldPropStatic::Unk7F13EAA4(const TVector4 &a_rOld, const TVector4 &a_rTrans)
+static inline void AWorldPropStatic_Moved(AWorldPropStatic *a_pThis, const TVector4 &a_rOld, const TVector4 &a_rTrans)
 {
-    TVector4 oVec = Unk7F0847A8();
-    m_pUnk20->m_vUnk10 = oVec;
-    if ((m_ucUnkB8 & 4) != 0) {
+    TVector4 oVec = a_pThis->Unk7F0847A8();
+    a_pThis->m_pUnk20->m_vUnk10 = oVec;
+    if ((a_pThis->m_ucUnkB8 & 4) != 0) {
         TFLOAT fDistSq = (a_rTrans.x - a_rOld.x) * (a_rTrans.x - a_rOld.x) +
                          (a_rTrans.z - a_rOld.z) * (a_rTrans.z - a_rOld.z);
         if (fDistSq <= 0.0f)
             return;
-        AEntityHash::ms_pSingleton->Unk7F075594(this, 0);
+        AEntityHash::ms_pSingleton->Unk7F075594(a_pThis, 0);
     }
 }
 
@@ -83,13 +81,16 @@ void AWorldPropStatic::Unk7F083FF4(const TMatrix44 &a_rcTransform)
 {
     TVector4 oOld = m_vTranslation;
     ANTWorldEntityStaticMesh::Unk7F083FF4(a_rcTransform);
-    Unk7F13EAA4(oOld, m_vTranslation);
+    AWorldPropStatic_Moved(this, oOld, m_vTranslation);
 }
 
 void AWorldPropStatic::Unk7F084118(const TVector4 &a_rcPosition)
 {
     TVector4 oOld = m_vTranslation;
     ANTWorldEntityStaticMesh::Unk7F084118(a_rcPosition);
-    Unk7F13EAA4(oOld, m_vTranslation);
+    AWorldPropStatic_Moved(this, oOld, m_vTranslation);
 }
 
+// The original's linker removed a function that used -1.0f; its constant stays
+// in .rodata after the two 0.0f of the shared check above.
+static TSTRIPPED TFLOAT AWorldPropStatic_StrippedConstant() { return -1.0f; }

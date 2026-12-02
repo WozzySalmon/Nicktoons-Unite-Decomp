@@ -22,10 +22,6 @@ public:
     virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34
 
-    // Shared by the slot-12 and slot-14 overrides: stores the vector from
-    // slot 29 and checks the move threshold (the code starts at 0x7F13EAA4).
-    inline void Unk7F13EAA4(const TVector4 &a_rOld, const TVector4 &a_rTrans) TSTRIPPED;
-
     TUINT8 m_aUnk108[0x110 - 0x108]; // 0x108..0x10F
 };
 
