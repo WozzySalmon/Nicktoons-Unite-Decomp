@@ -38,6 +38,8 @@ public:
     TUINT8 m_aUnkA0[0xC];        // 0xA0..0xAB
     void *m_pUnkAC;              // 0xAC
     void *m_pUnkB0;              // 0xB0
+    TUINT8 m_aUnkB4[0x124 - 0xB4];
+    TINT m_iUnk124;              // 0x124
 
     void Unk7F06EFE8(TINT a_iUnk) __asm__("fn_7F06EFE8");
     TBOOL Unk7F06E42C(class TInputDevice *a_pDevice) __asm__("fn_7F06E42C");

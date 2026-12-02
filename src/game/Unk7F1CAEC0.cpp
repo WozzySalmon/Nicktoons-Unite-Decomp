@@ -15,6 +15,7 @@
 #include "game/TUnk80195D14.h"
 #include "game/TUnk801956D8.h"
 #include "game/TUnk8019565C.h"
+#include "game/TUnk80195958.h"
 #include "game/AGoddardSaveState.h"
 #include "game/AWeaponUpgradeInfoState.h"
 
@@ -236,11 +237,12 @@ void TUnk7F1CBB30::Unk7F1CBAC8(TINT a_iFlag)
 }
 
 TUnk7F1CBB30::TUnk7F1CBB30(AInGameMainMenuState *a_pState, TINT a_iFlag)
-    : TUnk7F1CAEC0(a_pState, 5), m_pSelf(this), m_pUnk124(TNULL), m_pUnk128(TNULL), m_pUnk12C(TNULL),
+    : TUnk7F1CAEC0(a_pState, 5), m_pUnk124(TNULL), m_pUnk128(TNULL), m_pUnk12C(TNULL),
       m_pUnk130(TNULL), m_fUnk134(0.0f), m_fUnk138(0.0f), m_fUnk13C(0.0f), m_iUnk140(1), m_iUnk144(a_iFlag),
       m_iUnk148(0), m_iUnk14C(0)
 {
     m_iUnk08 = 5;
+    m_pSelf = this;
     if (a_iFlag == 0)
         Unk7F1CB8A8(4);
 }
@@ -353,4 +355,44 @@ void TUnk7F1CBB30::Unk7F1CD124(TINT a_bShow)
 
 TUnk7F1CBA30::~TUnk7F1CBA30()
 {
+}
+
+// --- TUnk7F1CD46C ---
+
+TUnk7F1CD46C::TUnk7F1CD46C(AInGameMainMenuState *a_pState, TINT a_iFlag)
+    : TUnk7F1CAEC0(a_pState, 0), m_iUnk124(0), m_pUnk128(TNULL), m_fUnk12C(0.0f),
+      m_iUnk130(a_iFlag)
+{
+    m_iUnk1B4 = 5;
+    m_iUnk1B8 = 0;
+    m_iUnk08 = 2;
+    m_pSelf = this;
+    if (TUnk80195958::IsSingletonCreated() == TTRUE)
+        m_iUnk1B4 = TUnk80195958::ms_pSingleton->m_iUnk124;
+}
+
+TUnk7F1CD46C::~TUnk7F1CD46C()
+{
+    TUnkGUIElement *pElement = m_pUnk128;
+    if (pElement) {
+        pElement->RemoveFromParent();
+        delete m_pUnk128;
+        m_pUnk128 = TNULL;
+    }
+}
+
+void TUnk7F1CD46C::Unk02()
+{
+}
+
+TBOOL TUnk7F1CD46C::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+{
+    if (m_iUnk124 != 4 || m_fUnk12C <= 1.0f || a_iCommand == 2)
+        return TTRUE;
+    return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
+}
+
+TBOOL TUnk7F1CD46C::Unk12()
+{
+    return TFALSE;
 }
