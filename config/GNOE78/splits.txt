@@ -3615,8 +3615,9 @@ toshi/PPropertyBlock.cpp:
 	.rodata     start:0x800AD280 end:0x800AD2D8
 	.bss        start:0x8012EA98 end:0x8012EAC8
 
-game/Unk7F2869F8.cpp:
+toshi/PPropertyName.cpp:
 	.vmtext     start:0x7F2869F8 end:0x7F287130
+	.rodata     start:0x800AD2D8 end:0x800AD2F0
 
 toshi/PPropertyReader.cpp:
 	.vmtext     start:0x7F287130 end:0x7F28A998

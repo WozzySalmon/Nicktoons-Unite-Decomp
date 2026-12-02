@@ -4,20 +4,22 @@
 #include "toshi/TPString8.h"
 
 // A name with an optional sub name ("name[subname]"), as in OpenBarnyard
-// (Plugins/PPropertyParser/PPropertyName.h). The empty constructor and the
-// assignment are the original's code at their addresses; the destructor is
-// the compiler-written one at 0x7F0288D4 (renamed _._13PPropertyName).
+// (Plugins/PPropertyParser/PPropertyName.h). The code is in
+// src/toshi/PPropertyName.cpp, but for the destructor: it is the
+// compiler-written one at 0x7F0288D4 (renamed _._13PPropertyName).
 class PPropertyName {
 public:
-    PPropertyName() __asm__("fn_7F2869F8");
-    PPropertyName(const TPString8 &a_rName) __asm__("fn_7F286A0C");
-    PPropertyName(const TPString8 &a_rName, const TPString8 &a_rSubName) __asm__("fn_7F286A48");
-    PPropertyName(const PPropertyName &a_rOther) __asm__("fn_7F286AA4");
+    PPropertyName();
+    PPropertyName(const TPString8 &a_rName);
+    PPropertyName(const TPString8 &a_rName, const TPString8 &a_rSubName);
+    PPropertyName(const PPropertyName &a_rOther);
     ~PPropertyName();
-    PPropertyName &operator=(const PPropertyName &a_rOther) __asm__("fn_7F286EC4");
-    TBOOL operator==(const PPropertyName &a_rOther) const __asm__("fn_7F286F98");
+    // Splits "name[subname]" into the two names.
+    void Split(const TPString8 &a_rString);
+    PPropertyName &operator=(const PPropertyName &a_rOther);
+    TBOOL operator==(const PPropertyName &a_rOther) const;
     // OpenBarnyard's GetString: "name[subname]" as a pooled string.
-    TPString8 GetString() const __asm__("fn_7F286DA8");
+    TPString8 GetString() const;
 
     // Orders by the pooled name, then by the sub name; an empty sub name
     // sorts before a non-empty one. This comparison is only inlined here.
@@ -42,7 +44,7 @@ public:
     TPString8 m_strSubName; // 0x4
 };
 
-// The text of a property name, as OpenBarnyard's operator+ (0x7F286FEC).
-TString8 operator+(const TString8 &a_rString, const PPropertyName &a_rName) __asm__("fn_7F286FEC");
+// The text of a property name, as OpenBarnyard's operator+.
+TString8 operator+(const TString8 &a_rString, const PPropertyName &a_rName);
 
 #endif

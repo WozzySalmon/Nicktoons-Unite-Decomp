@@ -11402,3 +11402,11 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   `uiBit & m_uiMask` (the original's `and.` has the bit first), and the
   separator flag is tested `== TTRUE` (`cmpwi r9, 1`). TMinterm's fields are
   now OpenBarnyard's `m_uiMask` and `m_uiValue`.
+- `toshi/PPropertyName.cpp` (was `game/Unk7F2869F8.cpp`, 0x7F2869F8-0x7F287130)
+  is OpenBarnyard's PPropertyName.cpp without the `!=`, `<` and `>`
+  operators; linked, all 9 functions match. Split creates the pooled names
+  from `Mid`'s TString8 (`TPString8::Create(pool, TString8)`), and GetString
+  appends `TString8("[") + m_strSubName + "]"` in one expression (the
+  temporaries are destroyed after the `+=`); operator+ does the same with the
+  sub name's C string. The destructor stays the compiler-written one at
+  0x7F0288D4.
