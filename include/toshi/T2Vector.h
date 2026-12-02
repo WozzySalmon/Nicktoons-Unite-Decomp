@@ -2,6 +2,7 @@
 #define TOSHI_T2VECTOR_H
 
 #include "toshi/Defines.h"
+#include "toshi/TUtil.h"
 
 // The fixed-capacity vector of OpenBarnyard (Toshi 2.0), with only the
 // members this game's units use. T is stored inline, so the object is a
@@ -16,6 +17,8 @@ public:
             : m_iIndex(a_iIndex), m_pVector(a_pVector)
         {
         }
+        // Out of line (T2SortedVector::FindInsertionPoint calls it).
+        Iterator(T2Vector *a_pVector, TINT a_iIndex);
         Iterator(const Iterator &a_rOther) : m_iIndex(a_rOther.m_iIndex), m_pVector(a_rOther.m_pVector) {}
 
         Iterator &operator=(const Iterator &a_rOther)
@@ -30,14 +33,18 @@ public:
         {
             return m_iIndex != a_rOther.m_iIndex || m_pVector != a_rOther.m_pVector;
         }
+        TBOOL operator==(const Iterator &a_rOther) const
+        {
+            return m_iIndex == a_rOther.m_iIndex && m_pVector == a_rOther.m_pVector;
+        }
         Iterator &operator++()
         {
             m_iIndex++;
             return *this;
         }
 
-        T &Value() { return m_pVector->At(m_iIndex); }
-        T *Get() { return &m_pVector->At(m_iIndex); }
+        T &Value() { return m_pVector->m_aItems[m_iIndex]; }
+        T *Get() { return &m_pVector->m_aItems[m_iIndex]; }
         TINT Index() const { return m_iIndex; }
 
         TINT m_iIndex;   // 0x0
@@ -56,9 +63,19 @@ public:
     void PopBack();
     Iterator Begin();
     Iterator End();
-    T &At(TINT a_iIndex) { return m_aItems[a_iIndex]; }
+    // Through a pointer to the items: GetClosestNodes' binary search keeps
+    // that pointer in a register.
+    T &At(TINT a_iIndex)
+    {
+        T *pItems = m_aItems;
+        return pItems[a_iIndex];
+    }
     Iterator GetIterator(TINT a_iIndex);
     Iterator Erase(const Iterator &a_rIterator);
+    // Puts a_rItem at a_itInsertBefore, moving the items from there on up.
+    Iterator InsertBefore(Iterator a_itInsertBefore, const T &a_rItem, TBOOL a_bUseMemMove = TFALSE);
+    // Moves the items from a_iGapAt on up by a_iGapSize.
+    void InsertGap(TINT a_iGapAt, TINT a_iGapSize, TBOOL a_bUseMemMove);
 
     TINT m_iNumElements; // 0x0
     T m_aItems[MaxSize]; // 0x4
@@ -68,6 +85,12 @@ public:
 // unit that uses a given T2Vector (they have their own addresses there).
 // These have a generic body (AParticleEmitterType's affectors); the other
 // users write their copies as explicit specialisations.
+template <class T, TINT MaxSize>
+T2Vector<T, MaxSize>::Iterator::Iterator(T2Vector *a_pVector, TINT a_iIndex)
+    : m_iIndex(a_iIndex), m_pVector(a_pVector)
+{
+}
+
 template <class T, TINT MaxSize>
 TBOOL T2Vector<T, MaxSize>::IsEmpty() const
 {
@@ -101,6 +124,30 @@ void T2Vector<T, MaxSize>::PushBack(const T &a_rItem)
 {
     m_aItems[m_iNumElements] = a_rItem;
     m_iNumElements++;
+}
+
+template <class T, TINT MaxSize>
+typename T2Vector<T, MaxSize>::Iterator T2Vector<T, MaxSize>::InsertBefore(Iterator a_itInsertBefore, const T &a_rItem,
+                                                                            TBOOL a_bUseMemMove)
+{
+    InsertGap(a_itInsertBefore.Index(), 1, a_bUseMemMove);
+    m_aItems[a_itInsertBefore.Index()] = a_rItem;
+    return a_itInsertBefore;
+}
+
+template <class T, TINT MaxSize>
+void T2Vector<T, MaxSize>::InsertGap(TINT a_iGapAt, TINT a_iGapSize, TBOOL a_bUseMemMove)
+{
+    if (a_iGapAt < m_iNumElements) {
+        if (a_bUseMemMove) {
+            TUtil::MemMove(&m_aItems[a_iGapAt + a_iGapSize], &m_aItems[a_iGapAt], (m_iNumElements - a_iGapAt) * sizeof(T));
+        } else {
+            for (TINT i = m_iNumElements - 1; i >= a_iGapAt; i--)
+                m_aItems[i + a_iGapSize] = m_aItems[i];
+        }
+    }
+
+    m_iNumElements += a_iGapSize;
 }
 
 #endif

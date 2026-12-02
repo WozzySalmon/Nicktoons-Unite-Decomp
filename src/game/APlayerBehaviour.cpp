@@ -772,8 +772,7 @@ TBOOL TUnk7F0B2034::Unk7F0B21B0()
         Unk7F0B2194();
         return TFALSE;
     }
-    T2GenericDList::Node oBegin;
-    this->Unk7F0A71D8(&oBegin);
+    AAINetwork::ClosestNodes::Iterator itEnd = m_oNodes.End();
     T2GenericDynamicVector oVector(&lbl_80197624, 0x20, 0x20, 4);
     AAIPathFinder *pPath = TNULL;
     ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnkFB4;

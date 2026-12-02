@@ -4,6 +4,7 @@
 #include "toshi/TSingleton.h"
 #include "toshi/T2SList.h"
 #include "toshi/T2Vector.h"
+#include "toshi/T2SortedVector.h"
 #include "toshi/T2ObjectPool.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TVector4.h"
@@ -31,7 +32,16 @@ public:
     enum { MAX_NODES = 500 };
 
     typedef AAINodeHash::NodeRef SortedNodeRef;
-    typedef T2Vector<SortedNodeRef, MAX_NODES> ClosestNodes;
+
+    // Sorts the closest nodes by distance, nearest first.
+    struct SortNodeByDist {
+        TINT operator()(const SortedNodeRef &a_rcVal1, const SortedNodeRef &a_rcVal2) const
+        {
+            return Unk7F28FD20(a_rcVal1.fDistSq - a_rcVal2.fDistSq);
+        }
+    };
+
+    typedef T2SortedVector<SortedNodeRef, T2Vector<SortedNodeRef, MAX_NODES>, SortNodeByDist> ClosestNodes;
 
     // The most nodes a network file can hold (the size of Load's table from
     // a node's id to the node).
@@ -76,8 +86,8 @@ public:
     // register differs: it keeps its address's name.)
     AAINode *GetClosestNode(const TVector4 &a_rvPosition, TFLOAT a_fRange, AAINode **a_ppIgnore, TINT a_iNumIgnore)
         __asm__("fn_7F1AE040");
-    // Adds the nodes within a_fRange to a_rNodes, sorted by distance (not
-    // decompiled yet).
+    // Adds the nodes within a_fRange to a_rNodes, sorted by distance (at
+    // most a_iMaxNodes: then a nearer node replaces the farthest).
     void GetClosestNodes(const TVector4 &a_rvPosition, ClosestNodes &a_rNodes, TINT a_iMaxNodes, TFLOAT a_fRange,
                          TUINT8 a_uiNodeMaskFlags) __asm__("fn_7F1AE1A8");
     // GetClosestNodes into m_oClosestNodes (cleared first).

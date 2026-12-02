@@ -133,6 +133,34 @@ AAINode *AAINetwork::GetClosestNode(const TVector4 &a_rvPosition, TFLOAT a_fRang
     return pClosest;
 }
 
+void AAINetwork::GetClosestNodes(const TVector4 &a_rvPosition, ClosestNodes &a_rNodes, TINT a_iMaxNodes, TFLOAT a_fRange,
+                                 TUINT8 a_uiNodeMaskFlags)
+{
+    TUINT uiNumNodes = 0;
+    TFLOAT fRangeSq = a_fRange * a_fRange;
+    SortedNodeRef *pNodes = m_pNodeHash->VicinityHashCompare(a_rvPosition, a_fRange, uiNumNodes, MAX_NODES, a_uiNodeMaskFlags);
+
+    for (TUINT i = 0; i < uiNumNodes; i++) {
+        SortedNodeRef oRef;
+        oRef.pNode = pNodes[i].pNode;
+        oRef.fDistSq = pNodes[i].fDistSq;
+
+        if (oRef.fDistSq > fRangeSq)
+            continue;
+
+        if (a_rNodes.Size() == a_iMaxNodes) {
+            // Full: the farthest node goes if this one is nearer.
+            TBOOL bNotUnique;
+            if (a_rNodes.FindInsertionPoint(oRef, bNotUnique) != a_rNodes.End()) {
+                a_rNodes.PopBack();
+                a_rNodes.Push(oRef);
+            }
+        } else {
+            a_rNodes.Push(oRef);
+        }
+    }
+}
+
 AAINetwork::ClosestNodes &AAINetwork::GetClosestNodes2(const TVector4 &a_rvPosition, TINT a_iMaxNodes, TFLOAT a_fRange,
                                                        TUINT8 a_uiNodeMaskFlags)
 {

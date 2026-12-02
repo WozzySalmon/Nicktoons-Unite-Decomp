@@ -30,7 +30,6 @@ public:
     void Unk7F0B2070(const TVector4 *a_pPosition, TINT a_iMaxNodes, ANTWorldEntity *a_pOwner, void *a_pBehaviour, TFLOAT a_fRange);
     void Unk7F0B2194();
     void Unk7F0A720C(T2GenericDList::Node *a_pOut) __asm__("fn_7F0A720C");
-    void Unk7F0A71D8(T2GenericDList::Node *a_pOut) __asm__("fn_7F0A71D8");
     TBOOL Unk7F0A71EC() __asm__("fn_7F0A71EC");
     TBOOL Unk7F0B21B0();
 
