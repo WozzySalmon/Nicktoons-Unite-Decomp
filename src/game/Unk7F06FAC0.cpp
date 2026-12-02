@@ -78,6 +78,8 @@ public:
     const TUINT8 *const *m_ppNames; // 0x3C
 };
 
+extern const TFLOAT lbl_801984EC;
+
 // Float globals of other units.
 extern TFLOAT lbl_80195988;
 extern TFLOAT lbl_80195980;
@@ -973,4 +975,109 @@ void TUnk80195960::Unk7F074348(TFLOAT a_fDeltaTime, TFLOAT a_fDistance, TINT a_i
     m_vUnk190.Lerp3(vFirst, vSecond, fRest);
     *a_pfOut = TMath::Lerp(fFirstFOV, fSecondFOV, fRest);
     Unk7F072B04(-1, -1);
+}
+
+static inline TFLOAT DistanceSq3(const TVector4 &a_rcA, const TVector4 &a_rcB)
+{
+    TFLOAT fDY = a_rcA.y - a_rcB.y;
+    TFLOAT fDX = a_rcA.x - a_rcB.x;
+    TFLOAT fDZ = a_rcA.z - a_rcB.z;
+    return fDZ * fDZ + (fDX * fDX + fDY * fDY);
+}
+
+TINT TUnk80195960::Unk7F071978(const TVector4 *a_pPosition, TINT *a_piOut, TFLOAT *a_pfOut)
+{
+    TFLOAT fBest0 = lbl_801984EC;
+    TINT iResult = 0;
+    TFLOAT fBest1 = lbl_801984EC;
+    TUINT uiArea = 0;
+    TUINT uiAreas = m_pUnk168->m_uiAreaCount;
+    while (uiArea < uiAreas) {
+        if (m_pUnk168->m_pAreas[uiArea].Unk7F06BDA4(a_pPosition) != 0)
+            break;
+        uiArea++;
+    }
+    TINT iNodes;
+    if (uiArea < uiAreas) {
+        TUnk7F06BDA4Area *pArea = &m_pUnk168->m_pAreas[uiArea];
+        TINT iNeighbours = pArea->m_iUnk08;
+        iNodes = m_pUnk168->m_iNodeCount;
+        TINT j;
+        for (j = 0; j < iNodes; j++) {
+            if (m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk28 == pArea->m_iUnk00) {
+                TFLOAT fD = DistanceSq3(*a_pPosition, m_pUnk168->Unk7F06CDB0(j, 0)->m_vPosition);
+                if (!(fD >= fBest0)) {
+                    a_piOut[0] = j;
+                    iResult = 1;
+                    fBest0 = fD;
+                }
+            }
+        }
+        for (TINT n = 0; n < iNeighbours; n++) {
+            TUnk7F06BDA4Area *pOther = &m_pUnk168->m_pAreas[pArea->m_aiNeighbours[n]];
+            for (j = 0; j < iNodes; j++) {
+                if (m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk24 != 3 && m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk28 == pOther->m_iUnk00) {
+                    TFLOAT fD = DistanceSq3(*a_pPosition, m_pUnk168->Unk7F06CDB0(j, 0)->m_vPosition);
+                    if (!(fD >= fBest0)) {
+                        a_piOut[0] = j;
+                        iResult = 1;
+                        fBest0 = fD;
+                    }
+                }
+            }
+        }
+        for (j = 0; j < iNodes; j++) {
+            if (j != a_piOut[0] && m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk24 != 3 && m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk28 == pArea->m_iUnk00) {
+                TFLOAT fD = DistanceSq3(*a_pPosition, m_pUnk168->Unk7F06CDB0(j, 0)->m_vPosition);
+                if (!(fD >= fBest1)) {
+                    a_piOut[1] = j;
+                    iResult = 2;
+                    fBest1 = fD;
+                }
+            }
+        }
+        for (TINT n = 0; n < iNeighbours; n++) {
+            TUnk7F06BDA4Area *pOther = &m_pUnk168->m_pAreas[pArea->m_aiNeighbours[n]];
+            for (j = 0; j < iNodes; j++) {
+                if (j != a_piOut[0] && m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk24 != 3 && m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk28 == pOther->m_iUnk00) {
+                    TFLOAT fD = DistanceSq3(*a_pPosition, m_pUnk168->Unk7F06CDB0(j, 0)->m_vPosition);
+                    if (!(fD >= fBest1)) {
+                        a_piOut[1] = j;
+                        iResult = 2;
+                        fBest1 = fD;
+                    }
+                }
+            }
+        }
+    } else {
+        iNodes = m_pUnk168->m_iNodeCount;
+        TINT j;
+        for (j = 0; j < iNodes; j++) {
+            if (m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk24 != 3
+                && ((m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk24 != 4 && m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk24 != 5)
+                    || m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk28 == 0)) {
+                TFLOAT fD = DistanceSq3(*a_pPosition, m_pUnk168->Unk7F06CDB0(j, 0)->m_vPosition);
+                if (!(fD >= fBest0)) {
+                    a_piOut[0] = j;
+                    iResult = 1;
+                    fBest0 = fD;
+                }
+            }
+        }
+        for (j = 0; j < iNodes; j++) {
+            if (j != a_piOut[0] && m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk24 != 3
+                && ((m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk24 != 4 && m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk24 != 5)
+                    || m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk28 == 0)) {
+                TFLOAT fD = DistanceSq3(*a_pPosition, m_pUnk168->Unk7F06CDB0(j, 0)->m_vPosition);
+                if (!(fD >= fBest1)) {
+                    a_piOut[1] = j;
+                    iResult = 2;
+                    fBest1 = fD;
+                }
+            }
+        }
+    }
+    if (iResult == 2)
+        *a_pfOut = 1.0f - fBest0 / (fBest0 + fBest1);
+    return iResult;
 }

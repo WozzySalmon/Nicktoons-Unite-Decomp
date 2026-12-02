@@ -64,9 +64,12 @@ public:
 
 class TUnk7F06BDA4Area {
 public:
-    TINT m_iUnk00;
+    TBOOL Unk7F06BDA4(const TVector4 *a_pPosition) __asm__("fn_7F06BDA4");
+
+    TINT m_iUnk00; // 0x00: matched against the nodes' 0x28
     TINT m_iId; // 0x04
-    TUINT8 m_aUnk08[0x160 - 0x08];
+    TINT m_iUnk08; // 0x08: the number of neighbours
+    TINT m_aiNeighbours[(0x160 - 0x0C) / 4]; // 0x0C
 };
 
 class TUnk7F06BDA4Link {
