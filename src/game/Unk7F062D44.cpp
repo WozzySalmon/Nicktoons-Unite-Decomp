@@ -2,6 +2,8 @@
 // collision objects and its ray casts) and the collision material manager.
 #include <new>
 #include "game/TUnk801958E8.h"
+#include "game/AEntityHash.h"
+#include "game/ANTWorldEntity.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TUtil.h"
 
@@ -648,4 +650,88 @@ TUnk7F0678B0Iterator TUnk7F0678B0Array::Unk7F0679B8(const TUnk7F0678B0Iterator &
     Unk7F0678B0(a_rIterator.m_iIndex, 1, a_bMove);
     m_aElements[a_rIterator.m_iIndex] = a_rElement;
     return a_rIterator;
+}
+
+// The object that tells a collision query which collision objects to skip
+// (slot 7 returning 1) and which to accept without the flag test (slot 5).
+class TUnk7F062DA0Filter {
+public:
+    virtual ~TUnk7F062DA0Filter();
+    virtual void Unk2();
+    virtual void Unk3();
+    virtual void Unk4();
+    virtual TBOOL Unk5(TUnk7F068444 *a_pObject);
+    virtual void Unk6();
+    virtual TBOOL Unk7(TUnk7F068444 *a_pObject);
+};
+
+class TUnk7F067DE0;
+TBOOL Unk7F068318(TUnk7F067DE0 *a_pList, const TVector4 &a_rStart, TVector4 *a_pBox, TINT a_iType,
+                  TUnk7F062DA0Filter *a_pFilter) __asm__("fn_7F068318");
+TBOOL Unk7F2913C4(const TVector4 &a_rStart, TVector4 *a_pBox, TVector4 *a_pMin, TVector4 *a_pMax,
+                  TINT a_iUnk) __asm__("fn_7F2913C4");
+
+TUnk7F068444 *TUnk801958E8::Unk7F062DA0(const TVector4 &a_rcUnk, void *a_pUnk, void *a_pUnk2,
+                                        void *a_pUnk3, TINT a_iUnk, TINT a_iUnk2, TINT a_iUnk3)
+{
+    TVector4 *pBox = (TVector4 *)a_pUnk;
+    TUnk7F068444 *pIgnore = (TUnk7F068444 *)a_pUnk2;
+    TUnk7F062DA0Filter *pFilter = (TUnk7F062DA0Filter *)a_pUnk3;
+    if (!(a_iUnk & 2)) {
+        TUnk7F068444List::Iterator itNode = m_oList.Begin();
+        TUnk7F068444List::Iterator itEnd = m_oList.End();
+        while (itNode.m_pNode != itEnd.m_pNode) {
+            TUnk7F068444 *pNode = (TUnk7F068444 *)itNode.m_pNode;
+            if (pIgnore != pNode && !(pFilter && pFilter->Unk7(pNode) == 1)) {
+                TBOOL bHit;
+                if (pNode->m_pList)
+                    bHit = Unk7F068318((TUnk7F067DE0 *)pNode->m_pList, a_rcUnk, pBox, a_iUnk3, pFilter);
+                else
+                    bHit = Unk7F2913C4(a_rcUnk, pBox, &pNode->m_vUnk10, &pNode->m_vUnk20, 0);
+                if (bHit) {
+                    TBOOL bMatch = (pNode->m_iUnk38 & a_iUnk2) != 0;
+                    if (bMatch || (pFilter && pFilter->Unk5(pNode)))
+                        return pNode;
+                }
+            }
+            itNode.m_pNode = itNode.m_pNode->m_pNext;
+        }
+    }
+    if (!(a_iUnk & 1)) {
+        TFLOAT *pfMax = &pBox->y;
+        if (!(pBox->y >= pBox->z))
+            pfMax = &pBox->z;
+        TFLOAT *pfRadius = &pBox->x;
+        if (!(pBox->x >= *pfMax))
+            pfRadius = pfMax;
+        TUINT32 uiCount;
+        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&a_rcUnk, &uiCount, TNULL, 0, 0x1F4, 0, *pfRadius);
+        for (TUINT32 i = 0; i < uiCount; i++) {
+            ANTWorldEntity *pEntity = pResults[i].m_pEntity;
+            if (a_iUnk & 8) {
+                if (pEntity->Unk7F084680())
+                    continue;
+            }
+            if (a_iUnk & 0x20) {
+                if (pEntity->Unk7F0846AC())
+                    continue;
+            }
+            TUnk7F068444 *pObject = pEntity->m_pUnk20;
+            if (pIgnore == pObject || pObject == TNULL)
+                continue;
+            if (pFilter && pFilter->Unk7(pObject) == 1)
+                continue;
+            TBOOL bHit;
+            if (pObject->m_pList)
+                bHit = Unk7F068318((TUnk7F067DE0 *)pObject->m_pList, a_rcUnk, pBox, a_iUnk3, pFilter);
+            else
+                bHit = Unk7F2913C4(a_rcUnk, pBox, &pObject->m_vUnk10, &pObject->m_vUnk20, 0);
+            if (bHit) {
+                TBOOL bMatch = (pObject->m_iUnk38 & a_iUnk2) != 0;
+                if (bMatch || (pFilter && pFilter->Unk5(pObject)))
+                    return pObject;
+            }
+        }
+    }
+    return TNULL;
 }
