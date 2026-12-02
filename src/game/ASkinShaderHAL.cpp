@@ -12,9 +12,22 @@
 #include "game/ASkinMeshHAL.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TRenderContext.h"
+#include "game/TUnk7F049C5C.h"
 
 extern TUnk30 s_aSkinMatrices[] __asm__("lbl_800E9260");
 extern TUnk30 s_aSkinEndMatrices[] __asm__("lbl_800EC230");
+
+// What Render reads past TRenderPacket's 0x80 bytes, as the decompiled
+// code has it so far.
+struct ASkinRenderPacket : public TRenderPacket {
+    TRegMaterial *m_pRegMaterial; // 0x80
+    TINT32 m_aiUnk84[0xA];        // 0x84..0xAB
+    TUINT8 m_aUnkAC[0x2];         // 0xAC..0xAD
+    TUINT8 m_aUnkAE[0x2];         // 0xAE..0xAF
+    ASkinMeshHAL *m_pSkinMesh;    // 0xB0
+    TUnk7F049C5CBone *m_pBones;   // 0xB4
+    TUnk7F049C5CTex *m_pSkin;     // 0xB8
+};
 
 TMatrix44 s_oSkinMatrix = TMatrix44::IDENTITY;
 static const TFLOAT s_fLerp = 0.74f;
@@ -25,20 +38,10 @@ TDEFINE_CLASS(ASkinMeshHAL, ASkinMesh, 0x10000, 4);
 
 ASkinShaderHAL::ASkinShaderHAL()
 {
-    m_oTable0.Unk7F2B2E24();
-    m_oTable1.Unk7F2B2E24();
-    m_oTable2.Unk7F2B2E24();
-    m_oTable3.Unk7F2B2E24();
-    m_oTable4.Unk7F2B2E24();
 }
 
 ASkinShaderHAL::~ASkinShaderHAL()
 {
-    m_oTable4.Unk7F2B2E44(2);
-    m_oTable3.Unk7F2B2E44(2);
-    m_oTable2.Unk7F2B2E44(2);
-    m_oTable1.Unk7F2B2E44(2);
-    m_oTable0.Unk7F2B2E44(2);
 }
 
 void ASkinShaderHAL::OnDestroy()
@@ -371,12 +374,12 @@ void ASkinMeshHAL::OnDestroy()
 
 void ASkinShaderHAL::Render(void *a_pRenderPacket)
 {
-    TRenderPacket *pOriginal = (TRenderPacket *)a_pRenderPacket;
+    ASkinRenderPacket *pOriginal = (ASkinRenderPacket *)a_pRenderPacket;
     ASkinMaterialHAL *pMaterial = static_cast<ASkinMaterialHAL *>(pOriginal->m_pUnk54);
     ASkinMeshHAL *pMesh = pOriginal->m_pSkinMesh;
     TUnk7F049C5CTex *pSkin = pOriginal->m_pSkin;
     TRegMaterial *pReg = (TRegMaterial *)pMaterial->m_pRegMaterial;
-    TRenderPacket *pPacket = pReg->AddRenderPacket(pMesh);
+    ASkinRenderPacket *pPacket = (ASkinRenderPacket *)pReg->AddRenderPacket(pMesh);
     pPacket->SetModelViewMatrix(TRenderInterface::GetSingleton()->GetCurrentContext()->m_oModelViewMatrix);
 
     Unk8003A2EC();

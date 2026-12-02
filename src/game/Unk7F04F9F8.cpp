@@ -42,16 +42,10 @@ TDEFINE_CLASS(AFXMeshHAL, AFXMesh, 0x10000, 4);
 
 AFXShaderHAL::AFXShaderHAL()
 {
-    m_oUnk34.Unk7F2B2E24();
-    m_oUnk48.Unk7F2B2E24();
-    m_oUnk5C.Unk7F2B2E24();
 }
 
 AFXShaderHAL::~AFXShaderHAL()
 {
-    m_oUnk5C.Unk7F2B2E44(2);
-    m_oUnk48.Unk7F2B2E44(2);
-    m_oUnk34.Unk7F2B2E44(2);
 }
 
 TBOOL AFXShaderHAL::Create()

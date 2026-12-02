@@ -3,6 +3,7 @@
 
 #include "toshi/TRenderInterface.h"
 #include "toshi/TDList.h"
+#include "toshi/TOrderTable.h"
 #include "toshi/TEvent.h"
 #include "toshi/TUnk7F2BA158.h"
 #include "toshi/TUnk7F2BA1AC.h"
@@ -108,11 +109,12 @@ public:
 
     void Unk8003A67C() __asm__("fn_8003A67C");
     void Unk7F2BA138() __asm__("fn_7F2BA138");
+    // Flushes every order table (OpenBarnyard's FlushOrderTables).
     void Unk7F2BA554() __asm__("fn_7F2BA554");
 
     TRenderGCMode m_oMode6A0;    // 0x6A0
     TUnk7F2B5658 *m_p6B4;        // 0x6B4
-    TGenericDList m_oList6B8;     // 0x6B8
+    TPriList<TOrderTable> m_oOrderTables; // 0x6B8
 };
 
 #endif

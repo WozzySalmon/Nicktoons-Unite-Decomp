@@ -33,7 +33,12 @@ public:
 
     // One table per blend mode: default, untextured, Z biased, and two sky
     // modes (the priorities are in Create).
-    TOrderTable m_aOrderTables[4]; // 0x10
+    // Four members, not an array: the original constructor calls the
+    // TOrderTable constructor four times (an array is built in a loop).
+    TOrderTable m_oOrderTable0; // 0x10
+    TOrderTable m_oOrderTable1; // 0x24
+    TOrderTable m_oOrderTable2; // 0x38
+    TOrderTable m_oOrderTable3; // 0x4C
 
     static TUINT32 ms_uiState __asm__("lbl_801957A8");
 };

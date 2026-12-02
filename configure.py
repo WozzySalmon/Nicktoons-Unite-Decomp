@@ -826,6 +826,7 @@ config.libs = [
         [
             Object(NonMatching, "toshi/TMatrix44.cpp"),
             Object(Matching, "toshi/T2Locale.cpp"),
+            Object(Matching, "toshi/TOrderTable.cpp"),
             Object(Matching, "toshi/TObject.cpp"),
             Object(NonMatching, "toshi/PPropertyReader.cpp"),
             Object(NonMatching, "toshi/TVertexFactoryResource.cpp"),

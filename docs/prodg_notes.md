@@ -78,6 +78,13 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   destructor. On a non-virtual destructor ProDG silently drops destructor calls
   (`delete p` only frees, locals aren't destroyed); on a virtual destructor,
   derived classes and classes holding it as a member fail to compile.
+- **Member arrays of a class with a constructor:** `T m_a[4];` is built and
+  destroyed in a counted loop. Four calls in a row in the original (one per
+  table at fixed offsets) mean four separate members.
+- **`delete[]` in an inline function:** A `delete[]` of a class array inside an
+  inline member function in a header makes ProDG emit an out-of-line
+  `operator delete[]` (`__builtin_vec_delete`, 0x20 bytes) in every unit that
+  uses it. The same code written in the calling function emits nothing extra.
 
 ## Inlines, `.rodata`, and `TSTRIPPED`
 
@@ -194,6 +201,10 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - **Address arithmetic shape:** `(TUINT)p + size + 0xC` emits `add; addi`,
   whereas an inline returning `(void *)((TUINT)this + 0xC)` followed by `+ size`
   emits `addi; add` on the same register.
+- **`add rD, rOffset, rBase`:** In `TOrderTable::Unk7F2B30A4`, `&p[i]`,
+  `p + i`, `i + p`, `(TUINT8 *)p + i * size` and `(TUINT)p + i * size` all
+  gave `add rD, rBase, rOffset`. Only `(void *)(i * sizeof(T) + (TUINT)p)`
+  (integers, offset written first) gave the original's offset-first `add`.
 - **Parameter types affect setup order:** Nintendo SDK calls matched only with
   the SDK's `u32` parameter types, not pointer types.
 - **Offset-base pointer vs reference casts:** Casting a pointer to a class whose
@@ -222,6 +233,13 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   its temporary assembly output (`FileNotFoundError` on `out_3.7.o` in `fncmp`,
   or `ngcas` crashing on a truncated label). Recompiling clears it; watch out
   for stale `.o` files hiding a missing include or truncated compile.
+- **Compile errors with no message:** Some compile errors make ProDG stop
+  writing its output partway through the file, with no message and exit code
+  0, so `ninja` reports success. Using a member a header no longer declares
+  (in `game/ASkinShaderHAL.cpp`) did it: the object ended inside an earlier
+  function, whose symbol had size 0. After changing a shared header, check the
+  units that use it with `fncmp` (a function compiled as 0 instructions is the
+  sign).
 
 ## Naming discipline and C library (`newlib`)
 

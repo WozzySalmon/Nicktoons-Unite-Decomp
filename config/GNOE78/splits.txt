@@ -4107,10 +4107,13 @@ toshi/TIndexPoolResource.cpp:
 	.rodata     start:0x800B1380 end:0x800B1450
 	.bss        start:0x80133980 end:0x801339B0
 
-game/Unk7F2B2E24.cpp:
+toshi/TOrderTable.cpp:
 	.vmtext     start:0x7F2B2E24 end:0x7F2B38EC
 	.ctors      start:0x7F3151F0 end:0x7F3151F4
 	.dtors      start:0x7F315A78 end:0x7F315A7C
+	.rodata     start:0x800B149C end:0x800B1500
+	.bss        start:0x801339B0 end:0x801339D0
+	.sdata      start:0x80196110 end:0x80196130
 
 toshi/TVertexFactoryResource.cpp:
 	.vmtext     start:0x7F2B38EC end:0x7F2B5AB4

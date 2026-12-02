@@ -54,18 +54,10 @@ void AWorldShaderHAL::DeinitialiseClass()
 
 AWorldShaderHAL::AWorldShaderHAL()
 {
-    m_oUnk20.Unk7F2B2E24();
-    m_oUnk34.Unk7F2B2E24();
-    m_oUnk48.Unk7F2B2E24();
-    m_oUnk5C.Unk7F2B2E24();
 }
 
 AWorldShaderHAL::~AWorldShaderHAL()
 {
-    m_oUnk5C.Unk7F2B2E44(2);
-    m_oUnk48.Unk7F2B2E44(2);
-    m_oUnk34.Unk7F2B2E44(2);
-    m_oUnk20.Unk7F2B2E44(2);
 }
 
 TBOOL AWorldShaderHAL::Create()
@@ -359,7 +351,7 @@ TBOOL AWorldMeshHAL::Render()
 
     TRegMaterial *pReg = m_pMaterial->m_pRegMaterial;
     TRenderPacket *pPacket = pReg->AddRenderPacket(this);
-    pMatrix->Unk7F2B36E4();
+    pPacket->SetModelViewMatrix(*pMatrix);
 
     pPacket->m_uiUnk50 = pContext->m_eFlags;
     pPacket->m_oUnk58.Set(pContext->m_AmbientColor.x, pContext->m_AmbientColor.y, pContext->m_AmbientColor.z);
@@ -380,7 +372,7 @@ TBOOL AWorldMeshHAL::Render()
 
 void AWorldShaderHAL::Unk7F04E5AC()
 {
-    Unk8003E2D0(m_oUnk20.m_iUnk00, m_oUnk20.m_iUnk04);
+    Unk8003E2D0((TINT)m_oUnk20.m_pNext, (TINT)m_oUnk20.m_pPrev);
 }
 
 void AWorldShaderHAL::Render(void *a_pRenderPacket)

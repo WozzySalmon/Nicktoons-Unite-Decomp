@@ -21,26 +21,18 @@ TDEFINE_CLASS(ASysMeshHAL, ASysMesh, 0x10000, 4);
 
 ASysShaderHAL::ASysShaderHAL()
 {
-    m_aOrderTables[0].Unk7F2B2E24();
-    m_aOrderTables[1].Unk7F2B2E24();
-    m_aOrderTables[2].Unk7F2B2E24();
-    m_aOrderTables[3].Unk7F2B2E24();
 }
 
 ASysShaderHAL::~ASysShaderHAL()
 {
-    m_aOrderTables[3].Unk7F2B2E44(2);
-    m_aOrderTables[2].Unk7F2B2E44(2);
-    m_aOrderTables[1].Unk7F2B2E44(2);
-    m_aOrderTables[0].Unk7F2B2E44(2);
 }
 
 TBOOL ASysShaderHAL::Create()
 {
-    m_aOrderTables[0].Create(this, -1000);
-    m_aOrderTables[1].Create(this, 2000);
-    m_aOrderTables[2].Create(this, -6000);
-    m_aOrderTables[3].Create(this, -5999);
+    m_oOrderTable0.Create(this, -1000);
+    m_oOrderTable1.Create(this, 2000);
+    m_oOrderTable2.Create(this, -6000);
+    m_oOrderTable3.Create(this, -5999);
     return TShader::Create();
 }
 
@@ -115,9 +107,9 @@ void ASysShaderHAL::Render(void *a_pRenderPacket)
 void ASysShaderHAL::Flush()
 {
     TRenderInterface::GetSingleton()->GetCurrentContext();
-    m_aOrderTables[2].Render();
-    m_aOrderTables[0].Render();
-    m_aOrderTables[1].Render();
+    m_oOrderTable2.Render();
+    m_oOrderTable0.Render();
+    m_oOrderTable1.Render();
     Unk8003E0B0(1);
 }
 
@@ -181,16 +173,16 @@ void ASysMaterialHAL::SetBlendMode(BLENDMODE a_eBlendMode)
 {
     switch (a_eBlendMode) {
     case 6:
-        SetOrderTable(&((ASysShaderHAL *)m_pShader)->m_aOrderTables[2]);
+        SetOrderTable(&((ASysShaderHAL *)m_pShader)->m_oOrderTable2);
         break;
     case 0:
-        SetOrderTable(&((ASysShaderHAL *)m_pShader)->m_aOrderTables[0]);
+        SetOrderTable(&((ASysShaderHAL *)m_pShader)->m_oOrderTable0);
         break;
     case 5:
-        SetOrderTable(&((ASysShaderHAL *)m_pShader)->m_aOrderTables[3]);
+        SetOrderTable(&((ASysShaderHAL *)m_pShader)->m_oOrderTable3);
         break;
     default:
-        SetOrderTable(&((ASysShaderHAL *)m_pShader)->m_aOrderTables[1]);
+        SetOrderTable(&((ASysShaderHAL *)m_pShader)->m_oOrderTable1);
         break;
     }
     ASysMaterial::SetBlendMode(a_eBlendMode);

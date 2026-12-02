@@ -11312,6 +11312,37 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - `toshi/TMath.cpp` (was `game/Unk7F28F5D8.cpp`, 0x7F28F5D8-0x7F292AE8): OpenToshi's TMath.cpp, all 35 functions written, NonMatching. 18 VERIFIED; `HermitePosition` (fn_7F28FEE8), the `TVector3` `SweptSphereVsTriangle` wrapper (fn_7F291E64) and the static initialiser (fn_7F292A20) have 0 differences but stay UNVERIFIED (`s_mHermite` `lbl_8012EDD0`, the wrapper's `s_aVertices` `lbl_8012ED50` and guard `lbl_801975D0` are unnamed). Declarations are in `include/toshi/TMath.h` with their `fn_` labels; no `symbols.txt` renames yet.
     - The game's versions differ from OpenToshi's: `RayVsTriangle`, `GetSweptSegmentTriangleEdgeDirs`, `TriangleUnscaledNormalCounterClockwise`, `SweptSegmentVsTriangle` and `SweptAABBVsTriangle` take `const TVector3 *const *` vertices; `SweptAABBVsTriangle` first tests the triangle's box with `SweptAABBVsAABB` (box grown by 0.01), tests the vertices with `RayVsAABB`, writes the hitting vertex to an optional `TVector4 *`, and keeps OpenToshi's never-read `s_fOneOverSqrt8` (`lbl_801975C8`, guard `lbl_801975CC`); `SweptSphereVsTriangle` has no "already touching" restore and only pushes back by `s_fPushBack` (`lbl_801975D4`, guard `lbl_801975D8`, built from the `.sdata` float 0.001f at `lbl_80196014`, a non-const file static).
     - The box tables (`lbl_800ADD30` corners, `lbl_800ADDB0` edges) are float arrays cast to `TVector4 *`: as `TVector4` arrays the static initialiser builds them.
-    - Forms that matched: float tests as `!(a <= b)` / `!(a >= b)` where the original has `cror`; `TBOOL b = a > c; i = b * 2;` for the `mfcr` axis pick; locals declared at the top of `RayVsTriangle` for the stack order; `HermitePosition`'s powers as direct member stores and `s_mHermite * vPowers` through a file-local `operator*(const TMatrix44 &, const TVector4 &)` around `TMatrix44::Unk7F293550`; the wrapper's vertices through a new `TVector4::Set(const TVector3 &)` (w = 1.0f), each pointer stored right after its vertex.
+    - Forms that matched: float tests as `!(a <= b)` / `!(a >= b)` where the original has `cror`; `TBOOL b = a > c; i = b * 2;` for the `mfcr` axis pick; locals declared at the top of `RayVsTriangle` for the stack order; `HermitePosition`'s powers as direct member stores and `s_mHermite * vPowers` through a file-local `operator*(const TMatrix44 &, const TVector4 &)` around `TMatrix44::TransformVector`; the wrapper's vertices through a new `TVector4::Set(const TVector3 &)` (w = 1.0f), each pointer stored right after its vertex.
     - Still differing: `LineVsLine2D` (14, registers only), `DistancePointToLineSq(TVector3)` (27, the line copy goes through a pointer), `DistanceAlongSegment` (+3), `IsPointInTriangle` (+2), `DistancePointToLineSq(TVector4)` (-1) and `SweptSegmentVsTriangle` (+1: everything else lines up) all keep a vector's address in a saved register that the original recomputes with `addi` each time; `GetSweptSegmentTriangleEdgeDirs` (22), `TriangleNormalCounterClockwise` (40), `TriangleUnscaledNormalCounterClockwise` (41, the original stores each component through a pointer and reloads), `SweptAABBVsAABB` (50, `iAxis * 4` CSE'd and r30/r31 swapped), `SphereVsLine` (106 vs 115: the original squares the components before the dot call and keeps them in f25-f31), and the drafts `SweptAABBVsTriangle` (517 vs 553) and `SweptSphereVsTriangle` (685 vs 696: branches line up, the temporaries' stack slots don't).
     - Not linked: besides the differing functions, `.rodata` (0x800ADA50-0x800ADF30) holds stripped functions' constants between the tables, and `.sdata` 0x80196014 is one label with seven unreferenced words after it.
+- `toshi/TOrderTable.cpp` (was `game/Unk7F2B2E24.cpp`, 0x7F2B2E24-0x7F2B38EC,
+  had no source) is OpenBarnyard's TOrderTable, TRegMaterial and the
+  out-of-line TRenderPacket functions; linked. Differences from OpenBarnyard:
+  - The setters (`TRegMaterial::SetOrderTable`/`SetFlags`/`SetMaterial`/
+    `SetNextRegMat`, `TRenderPacket::SetNextPacket`/`SetMesh`/
+    `SetModelViewMatrix`) are out of line, defined in the file in that order;
+    `SetNextPacket` returns the old next packet.
+  - `DeregisterMaterial`, `DeregisterAllMaterials` and `AllocRenderPacket`
+    are members (callers pass an order table in r3). `Render` tracks the
+    maximum packet count; `Flush` prints a "PEAK RENDER PACKETS" line when
+    its own peak grows (`s_uiPeakRenderPackets`).
+  - The destructor has DestroyStaticData's body written out (inline, its
+    `delete[]` emits an extra `operator delete[]`). The packet buffer comes
+    from `TMemalign(32, n * 0x80)` but is freed with `delete[]`, so
+    TRenderPacket has an empty out-of-line destructor and is 0x80 bytes. The
+    skin shader's Render reads fields past 0x80 (`ASkinRenderPacket` in
+    `game/ASkinShaderHAL.cpp`, as decompiled so far).
+  - CreateStaticData puts the free materials in with InsertHead and returns
+    TTRUE; it sets `s_pRenderPackets` and `s_pRegMaterials` to TNULL before
+    allocating each. `s_uiOrigMaxRenderPackets` has no initialiser: it is a
+    common symbol in `.sbss` (0x80197BD4). `.sdata` ends with a word nothing
+    reads (`s_uiUnk8019612C`). The file has no `<new>`, so no `"bad_alloc"`.
+  - Two extra functions: `Unk7F2B30A4(size)` takes `size` bytes' worth of
+    packets off the end of the buffer and passes them to `fn_800156E8`
+    (loading screen, game/Unk7F05EF50); `Unk7F2B30F8` restores the count.
+  - Callers changed: the shaders (ASysShaderHAL, AWorldShaderHAL,
+    ASkinShaderHAL, AFXShaderHAL in game/Unk7F04F9F8.cpp) now get the
+    TOrderTable constructor and destructor from their members (ASysShaderHAL
+    has four members instead of an array, see prodg_notes); the renderer's
+    list at 0x6B8 is `TPriList<TOrderTable> m_oOrderTables`, flushed with
+    `TOrderTable::Flush`.

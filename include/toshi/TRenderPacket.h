@@ -5,21 +5,28 @@
 #include "toshi/TVector3.h"
 #include "toshi/TVector4.h"
 #include "dolphin/gx.h"
-#include "game/TUnk7F049C5C.h"
 
-// OpenBarnyard's TRenderPacket: the mesh is at 0x8 and the model-view matrix
-// at 0x10, with a four-byte pad at 0xC (as AWorldShaderHAL's layout shows).
+// OpenBarnyard's TRenderPacket (0x80 bytes: TOrderTable allocates them in an
+// array). The mesh is at 0x8 and the model-view matrix at 0x10, with a
+// four-byte pad at 0xC (as AWorldShaderHAL's layout shows).
 class TMesh;
 class AWorldMeshHAL;
 class TMaterial;
-class TRegMaterial;
-class ASkinMeshHAL;
 
 class TRenderPacket {
 public:
-    void SetModelViewMatrix(const TMatrix44 &a_rMatrix) __asm__("fn_7F2B36E4");
+    // Out of line, in src/toshi/TOrderTable.cpp, with these setters.
+    ~TRenderPacket();
+    // Returns the previous next packet.
+    TRenderPacket *SetNextPacket(TRenderPacket *a_pNextPacket);
+    void SetMesh(TMesh *a_pMesh);
+    void SetModelViewMatrix(const TMatrix44 &a_rMatrix);
 
-    TUINT8 m_aUnk00[0x8]; // 0x0
+    TRenderPacket *GetNextPacket() const { return m_pNextPacket; }
+    TMesh *GetMesh() const { return m_pMesh; }
+
+    TRenderPacket *m_pNextPacket; // 0x0
+    TUINT8 m_aUnk04[0x4]; // 0x4
     TMesh *m_pMesh;       // 0x8
     TUINT8 m_aUnk0C[0x4]; // 0xC..0xF
     TMatrix44 m_oModelViewMatrix; // 0x10
@@ -31,13 +38,6 @@ public:
     TFLOAT m_fUnk74;      // 0x74
     TFLOAT m_fUnk78;      // 0x78
     TUINT8 m_auiUnk7C;    // 0x7C: a single alpha byte (stb/lbz in both users)
-    TRegMaterial *m_pRegMaterial; // 0x80
-    TINT32 m_aiUnk84[0xA]; // 0x84..0xAB
-    TUINT8 m_aUnkAC[0x2]; // 0xAC..0xAD
-    TUINT8 m_aUnkAE[0x2]; // 0xAE..0xAF
-    ASkinMeshHAL *m_pSkinMesh; // 0xB0
-    TUnk7F049C5CBone *m_pBones; // 0xB4
-    TUnk7F049C5CTex *m_pSkin;   // 0xB8
 };
 
 #endif

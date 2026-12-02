@@ -13,7 +13,6 @@
 
 // Helpers in other units, called directly by the renderer's code. Their
 // names are addresses because no Toshi decompilation gives them one.
-extern void Unk7F2B3458(void *) __asm__("fn_7F2B3458");
 extern void Unk80041DFC(void) __asm__("fn_80041DFC");
 extern void Unk80041F0C(void) __asm__("fn_80041F0C");
 extern TINT lbl_80196138 __asm__("lbl_80196138");
@@ -178,12 +177,12 @@ void Unk7F2BA4B0(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix)
 }
 void TRenderGCInterface::Unk7F2BA554()
 {
-    TGenericDList::TNode *pNode = m_oList6B8.Begin();
-    TGenericDList::TNode *pEnd = m_oList6B8.End();
+    TGenericDList::TNode *pNode = m_oOrderTables.Begin();
+    TGenericDList::TNode *pEnd = m_oOrderTables.End();
 
     if (pNode != pEnd) {
         do {
-            Unk7F2B3458(pNode);
+            static_cast<TOrderTable *>(pNode)->Flush();
             pNode = pNode->m_pNext;
         } while (pNode != pEnd);
     }

@@ -1,40 +1,87 @@
 #ifndef TOSHI_TORDERTABLE_H
 #define TOSHI_TORDERTABLE_H
 
-// OpenBarnyard's TOrderTable (0x14 bytes): a node in the renderer's priority
-// list, with the registered materials of one shader. Its functions here are
-// in the renderer's unit, which is not decompiled: their address names stay.
-// The constructor initialises the node and the material list.
+#include "toshi/TDList.h"
+#include "toshi/TNodeList.h"
+#include "toshi/TRenderPacket.h"
+
+// OpenBarnyard's TOrderTable and TRegMaterial. The code is in
+// src/toshi/TOrderTable.cpp. Here the small setters are out of line, and
+// DeregisterMaterial, DeregisterAllMaterials and AllocRenderPacket are
+// members (their callers pass an order table in r3).
 class TShader;
 class TMaterial;
 class TMesh;
-class TRenderPacket;
+class TOrderTable;
 
-// OpenBarnyard's TRegMaterial: a material registered with an order table.
-class TRegMaterial {
+// A material registered with an order table (0x20 bytes).
+class TRegMaterial : public TNodeList<TRegMaterial>::TNode {
 public:
-    TRenderPacket *AddRenderPacket(TMesh *a_pMesh) __asm__("fn_7F2B3578");
+    enum {
+        State_Registered = 1,
+        State_Used = 2,
+    };
+
+    TRegMaterial();
+    ~TRegMaterial();
+
+    void SetOrderTable(TOrderTable *a_pOrderTable);
+    void SetFlags(TUINT32 a_eFlags);
+    void SetMaterial(TMaterial *a_pMaterial);
+    // Allocates a render packet for the mesh and links it to this material.
+    TRenderPacket *AddRenderPacket(TMesh *a_pMesh);
+    void SetNextRegMat(TRegMaterial *a_pRegMat);
+    // Renders the packets added since the last call.
+    void Render();
+
+    TUINT32 GetFlags() const { return m_State; }
+    TMaterial *GetMaterial() const { return m_pMaterial; }
+    TRegMaterial *GetNextRegMat() const { return m_pNextRegMat; }
+
+    TUINT32 m_State;                  // 0xC
+    TOrderTable *m_pOrderTable;       // 0x10
+    TMaterial *m_pMaterial;           // 0x14
+    TRenderPacket *m_pLastRenderPacket; // 0x18
+    TRegMaterial *m_pNextRegMat;      // 0x1C
 };
 
-class TOrderTable {
+// The registered materials of one shader, in the renderer's priority list
+// (0x14 bytes).
+class TOrderTable : public TGenericPriList::TNode {
 public:
-    // The original ASysShaderHAL calls these two on each table explicitly:
-    // its constructor sets up the node, the second one takes ProDG's flag 2
-    // (destroy without freeing the table).
-    void Unk7F2B2E24() __asm__("fn_7F2B2E24");
-    void Unk7F2B2E44(TINT a_iFlags) __asm__("fn_7F2B2E44");
+    TOrderTable();
+    ~TOrderTable();
 
-    TBOOL Create(TShader *a_pShader, TINT a_iPriority) __asm__("fn_7F2B3104");
-    void Render() __asm__("fn_7F2B33F0");
+    static TBOOL CreateStaticData(TUINT a_uiMaxMaterials, TUINT a_uiMaxRenderPackets);
+    // Takes the memory of a_uiSize bytes' worth of render packets from the
+    // end of the packet buffer (the loading screen uses it).
+    static void *Unk7F2B30A4(TUINT a_uiSize) __asm__("fn_7F2B30A4");
+    // Gives the packets taken by Unk7F2B30A4 back.
+    static void Unk7F2B30F8() __asm__("fn_7F2B30F8");
 
-    void *RegisterMaterial(TMaterial *a_pMaterial) __asm__("fn_7F2B3148");
-    // OpenBarnyard's is static; here the callers pass the order table in r3
-    // (ASysMaterialHAL::SetOrderTable), and the function reads only r4.
-    void DeregisterMaterial(void *a_pRegMaterial) __asm__("fn_7F2B3224");
+    TBOOL Create(TShader *a_pShader, TINT a_iPriority);
+    TRegMaterial *RegisterMaterial(TMaterial *a_pMat);
+    void DeregisterMaterial(TRegMaterial *a_pRegMat);
+    void DeregisterAllMaterials();
+    TRenderPacket *AllocRenderPacket();
+    void UseMaterial(TRegMaterial *a_pRegMat);
+    void Render();
+    void Flush();
 
-    TINT m_iUnk00;         // 0x0: the priority-list node's next pointer
-    TINT m_iUnk04;         // 0x4: its previous pointer
-    TUINT8 m_aUnk08[0xC];  // 0x8: priority and the material list
+    static TUINT s_uiMaxRenderPackets;
+    static TUINT s_uiNumRenderPackets;
+    static TRenderPacket *s_pRenderPackets;
+    static TUINT s_uiMaxMaterials;
+    static TRegMaterial *s_pRegMaterials;
+    static TUINT s_uiMaxNumRenderPackets;
+    static TUINT s_uiPeakRenderPackets;
+    static TUINT s_uiUnk8019612C;
+    static TUINT s_uiOrigMaxRenderPackets;
+    static TNodeList<TRegMaterial> s_llRegMatRegisteredList;
+    static TNodeList<TRegMaterial> s_llRegMatFreeList;
+
+    TShader *m_pShader;         // 0xC
+    TRegMaterial *m_pLastRegMat; // 0x10
 };
 
 #endif

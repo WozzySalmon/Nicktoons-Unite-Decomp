@@ -128,10 +128,6 @@ public:
     TMatrix44 &PushQuaternion(const TQuaternion &a_rcQuat, const TMatrix44 &a_rcParent,
                               const TVector3 &a_rcTranslation);
 
-    // Used by the world mesh's Render (the renderer's current matrix; not
-    // in this file).
-    void Unk7F2B36E4() __asm__("fn_7F2B36E4");
-
     // A row as a vector (OpenBarnyard's).
     TVector4 &AsBasisVector4(BASISVECTOR a_iIndex) { return *(TVector4 *)((TUINT8 *)this + a_iIndex * 0x10); }
     const TVector4 &AsBasisVector4(BASISVECTOR a_iIndex) const
