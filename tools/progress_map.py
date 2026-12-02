@@ -380,7 +380,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     border: 1px solid var(--border);
     border-radius: 6px;
     padding: 10px;
-    overflow-x: auto;
+    max-height: 62vh;
+    overflow: auto;
   }
   canvas#fnCanvas {
     display: block;
@@ -567,6 +568,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <button class="ctrl" data-filter="active" type="button">Matched &amp; Partial</button>
         <button class="ctrl" data-filter="linked" type="button">Linked Only</button>
       </div>
+      <div class="pill-group" id="sizePills" title="Square size">
+        <button class="ctrl" data-size="5" type="button">S</button>
+        <button class="ctrl active" data-size="8" type="button">M</button>
+        <button class="ctrl" data-size="11" type="button">L</button>
+        <button class="ctrl" data-size="14" type="button">XL</button>
+      </div>
       <span class="search-count" id="matchCount"></span>
     </div>
     <div class="canvas-box">
@@ -702,8 +709,13 @@ const matchCountEl = document.getElementById("matchCount");
 let activeFilter = "all";
 let queryText = "";
 let hoverIdx = -1;
-let cellSize = 5;
-let cellGap = 1;
+let selectedCellSize = 8;
+try {
+  const savedSize = parseInt(localStorage.getItem("nu_progress_cell_size") || "", 10);
+  if ([5, 8, 11, 14].includes(savedSize)) selectedCellSize = savedSize;
+} catch (_) {}
+let cellSize = selectedCellSize;
+let cellGap = 2;
 let cols = 160;
 let rows = 100;
 let canvasDpr = 1;
@@ -746,14 +758,15 @@ function recomputeFilter() {
 function layoutCanvas() {
   const box = canvas.parentElement;
   const avail = Math.max(320, box.clientWidth - 22);
-  cellSize = avail >= 900 ? 5 : 4;
-  cellGap = 1;
+  cellSize = selectedCellSize;
+  cellGap = cellSize >= 8 ? 2 : 1;
   const step = cellSize + cellGap;
-  cols = Math.max(40, Math.floor((avail + cellGap) / step));
+  cols = Math.max(16, Math.floor((avail + cellGap) / step));
   rows = Math.ceil(DATA.fns.length / cols);
   const w = cols * step - cellGap;
   const h = rows * step - cellGap;
   canvasDpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (h * canvasDpr > 15000) canvasDpr = 1;
   canvas.style.width = w + "px";
   canvas.style.height = h + "px";
   canvas.width = Math.round(w * canvasDpr);
@@ -877,6 +890,18 @@ document.querySelectorAll("#filterPills button").forEach((btn) => {
     recomputeFilter();
     renderBaseCanvas();
     presentCanvas();
+  });
+});
+
+document.querySelectorAll("#sizePills button").forEach((btn) => {
+  const sz = parseInt(btn.dataset.size, 10);
+  btn.classList.toggle("active", sz === selectedCellSize);
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#sizePills button").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    selectedCellSize = sz;
+    try { localStorage.setItem("nu_progress_cell_size", String(sz)); } catch (_) {}
+    relayoutCanvas(true);
   });
 });
 
