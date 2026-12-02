@@ -11835,3 +11835,5 @@ them, probably `Unk7F21863C`, not to this unit.
     `fn_7F1CF844`, `fn_7F1CFB28`, `fn_7F1D0050`, `fn_7F1D035C`, and the
     second start-up screen family (`lbl_800994C0`: `fn_7F1CE810`,
     `fn_7F1CE898`, `fn_7F1CE928`, `fn_7F1CE6C4`, `fn_7F1CE5C4`).
+
+- `game/ADripEmitter.cpp` and `game/ACrystalIce.cpp` are linked (Matching). Their last functions started verifying from shared-header fixes in other units: ACrystalIce from the `TRandom::RandRaw` re-read (see the Unk7F226548 entry), ADripEmitter after the TUnk7F069E78 readers returned `TBOOL` (Unk7F067CF8). Their existing `.rodata`/`.bss` ranges were already right.
