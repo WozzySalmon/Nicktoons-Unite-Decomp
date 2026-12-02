@@ -54,6 +54,11 @@ public:
             if (m_pPtr)
                 m_pPtr = m_pPtr->Next();
         }
+        void operator--(TINT)
+        {
+            if (m_pPtr)
+                m_pPtr = m_pPtr->Prev();
+        }
 
         T *m_pPtr;
     };

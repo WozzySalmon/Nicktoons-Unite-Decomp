@@ -119,7 +119,7 @@ public:
     // fn_7F276674, a no-argument getter (lbl_80195FB4), so that signature
     // belongs to another class. TGUIWindow's vtable proves this one.
     virtual PropertySet *GetPropertyInfoOrderedSet() const __asm__("fn_7F26D94C");
-    virtual void *GetWidgetInfo() = 0;                 // slot 12
+    virtual void *GetWidgetInfo() __asm__("fn_7F276380"); // slot 12
 
     // Slots 13-43, from OpenBarnyard's TGUIWidget.h; the ones this game does
     // not name keep their addresses.

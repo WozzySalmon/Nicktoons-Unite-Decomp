@@ -47,6 +47,7 @@ public:
     // inline getter here would be emitted out of line in every unit that
     // includes this header (ProDG -fno-weak).
     friend class TGUIIconComponent;
+    friend class TGUIWidget;
 
     virtual void PushClip(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight) __asm__("fn_7F2614D8");
     virtual void PopClip() __asm__("fn_7F261560");
