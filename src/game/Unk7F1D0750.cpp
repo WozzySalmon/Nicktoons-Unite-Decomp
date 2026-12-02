@@ -6,6 +6,7 @@
 #include "game/TUnk7F1D08E0.h"
 #include "game/AWeaponUpgradeState.h"
 #include "game/TUnk80195C40.h"
+#include "game/APlayerEntity.h"
 #include "game/TUnk80195D14.h"
 #include "game/TUnk80195D1C.h"
 #include "game/AWeaponGhostFist.h"
@@ -149,6 +150,144 @@ TUnk7F1D08E0::~TUnk7F1D08E0()
 }
 
 
+extern TWCHAR lbl_80198208[];
+
+void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
+{
+    TINT iColourA = m_iUnk5C;
+    TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
+    TINT iCharacter = pPlayers->GetPlayer(GetPlayerIndex())->m_iUnk314;
+    TINT iColourB;
+    if (iCharacter == 4) {
+        iColourA = g_uiUnk801974B8;
+        iColourB = g_uiUnk801974BC;
+        m_iUnkB0 = 0;
+        m_iUnk9C = 0;
+    } else {
+        pPlayers = TUnk80195D14::ms_pSingleton;
+        m_iUnkB0 = pPlayers->m_aiControllers[GetPlayerIndex()];
+        iColourB = pPlayers->Unk7F1C7440(iCharacter);
+        m_iUnk9C = 1;
+        m_iUnkB4 = 1;
+    }
+
+    m_pUnk78 = new TUnkGUIElement();
+    a_pParent->AddChildTail(m_pUnk78);
+    m_pUnk78->SetDimensions(m_fWidth, m_fHeight);
+    m_pUnk78->m_iUnk30 = m_iUnk70;
+    m_pUnk78->m_iUnk2C = m_iUnk6C;
+
+    TUnk7F21A4EC_NoScale *pPicture = (TUnk7F21A4EC_NoScale *)TMalloc(sizeof(TUnk7F21A4EC));
+    pPicture->Create(iColourA, iColourB, 0, 1, lbl_800A5004);
+    m_pUnk74 = pPicture;
+    m_pUnk78->AddChildTail(m_pUnk74);
+
+    TUnk7F2AECAC *pEntry = Unk7F2AECAC(GetPictureName());
+    m_pUnk84 = new TUnk7F2AE5C0();
+    m_pUnk84->Unk7F2AE640((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    Unk7F2AE710(m_pUnk84, pEntry);
+    m_pUnk84->m_iUnk30 = m_pUnk84->m_iUnk2C = 0;
+    m_pUnk84->Unk7F2AC944(0.0f, -(TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C) * 0.25f, 0.0f);
+    m_pUnk78->AddChildTail(m_pUnk84);
+
+    m_pUnk7C = new TUnkGUIElement();
+    m_pUnk7C->SetDimensions(m_fWidth - (TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08) - 20.0f, 80.0f);
+    m_pUnk7C->m_iUnk30 = m_pUnk7C->m_iUnk2C = 2;
+    m_pUnk7C->Unk7F2AC944(-13.0f, -7.0f, 0.0f);
+    m_pUnk78->AddChildTail(m_pUnk7C);
+    TFLOAT fWidth, fHeight;
+    m_pUnk7C->GetDimensions(fWidth, fHeight);
+    TFLOAT fListWidth = m_fWidth * 0.9f;
+
+    m_pUnk80 = new TUnkGUIElement();
+    m_pUnk80->SetDimensions(fListWidth, m_fHeight - fHeight);
+    m_pUnk80->m_iUnk30 = m_pUnk80->m_iUnk2C = 1;
+    TFLOAT fOffset = 15.0f;
+    m_pUnk80->Unk7F2AC944(0.0f, fHeight - fOffset, 0.0f);
+    m_pUnk78->AddChildTail(m_pUnk80);
+
+    static const TWCHAR *s_wszUnk65 = T2Locale::ms_pSingleton->GetString(0x65);
+
+    m_pUnk88 = new TUnk7F2AE940();
+    Unk7F2AE9D0(m_pUnk88, TUnk801956C0::ms_pUnk801956C8, 10.0f);
+    m_pUnk88->m_iUnk5C = 1;
+    m_pUnk88->m_fUnk54 = 0.6f;
+    m_pUnk88->m_iUnk30 = m_pUnk88->m_iUnk2C = 0;
+    m_pUnk88->Unk7F2AC944(0.0f, fOffset, 0.0f);
+    m_pUnk7C->AddChildTail(m_pUnk88);
+    m_oStack.Push((TUnkGUIElement *const *)&m_pUnk88);
+
+    static const TWCHAR *s_wszUnk174 = T2Locale::ms_pSingleton->GetString(0x174);
+
+    m_pUnk8C = new TUnk7F2AE940();
+    Unk7F2AE9D0(m_pUnk8C, TUnk801956C0::ms_pUnk801956C8, 10.0f);
+    m_pUnk8C->m_iUnk5C = 1;
+    m_pUnk8C->m_fUnk54 = 0.6f;
+    m_pUnk8C->m_iUnk30 = m_pUnk8C->m_iUnk2C = 6;
+    m_pUnk8C->Unk7F2AC944(0.0f, -10.0f, 0.0f);
+    m_pUnk8C->m_iUnk3C = MakeColour(0xFF, 0xFF, 0x00, 0xFF);
+    m_pUnk7C->AddChildTail(m_pUnk8C);
+    m_oStack.Push((TUnkGUIElement *const *)&m_pUnk8C);
+
+    m_strUnkA4.Format(TS16_LITERAL("\000%\000d\000"), 200);
+
+    m_pUnkA0 = new TUnk7F2AE940();
+    Unk7F2AE9D0(m_pUnkA0, TUnk801956C0::ms_pUnk801956C8, 10.0f);
+    m_pUnkA0->m_iUnk5C = 1;
+    m_pUnkA0->m_fUnk54 = 0.6f;
+    m_pUnkA0->m_iUnk30 = m_pUnkA0->m_iUnk2C = 8;
+    m_pUnkA0->Unk7F2AC944(0.0f, -10.0f, 0.0f);
+    m_pUnkA0->m_iUnk3C = MakeColour(0xFF, 0xFF, 0x00, 0xFF);
+    m_pUnk7C->AddChildTail(m_pUnkA0);
+    m_oStack.Push((TUnkGUIElement *const *)&m_pUnkA0);
+
+    TINT iAnchorA, iAnchorB;
+    if (a_bUnk) {
+        iAnchorA = 3;
+        iAnchorB = 5;
+    } else {
+        iAnchorA = 5;
+        iAnchorB = 3;
+    }
+    TUnk7F2AECAC *pIcon = Unk7F2AECAC("LocationIcon");
+    TVector2 vUV0, vUV1, vUV2, vUV3;
+
+    m_apUnk90[0] = new TUnk7F2AE5C0();
+    m_apUnk90[0]->Unk7F2AE640((TFLOAT)(pIcon->m_iUnk10 - pIcon->m_iUnk08), (TFLOAT)(pIcon->m_iUnk14 - pIcon->m_iUnk0C));
+    Unk7F2AE710(m_apUnk90[0], pIcon);
+    m_apUnk90[0]->m_iUnk30 = iAnchorB;
+    m_apUnk90[0]->m_iUnk2C = iAnchorA;
+    m_pUnk78->AddChildTail(m_apUnk90[0]);
+    m_oStack.Push((TUnkGUIElement *const *)&m_apUnk90[0]);
+    m_apUnk90[0]->Unk7F2AE748(&vUV0, &vUV1, &vUV2, &vUV3);
+    m_apUnk90[0]->Unk7F2AE6CC(&vUV2, &vUV3, &vUV0, &vUV1);
+
+    m_apUnk90[1] = new TUnk7F2AE5C0();
+    m_apUnk90[1]->Unk7F2AE640((TFLOAT)(pIcon->m_iUnk10 - pIcon->m_iUnk08), (TFLOAT)(pIcon->m_iUnk14 - pIcon->m_iUnk0C));
+    Unk7F2AE710(m_apUnk90[1], pIcon);
+    m_apUnk90[1]->m_iUnk30 = iAnchorB;
+    m_apUnk90[1]->m_iUnk2C = iAnchorA;
+    m_pUnk78->AddChildTail(m_apUnk90[1]);
+    m_oStack.Push((TUnkGUIElement *const *)&m_apUnk90[1]);
+
+    m_pUnk98 = new TUnk7F2AE940();
+    TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C4;
+    Unk7F2AE9D0(m_pUnk98, pFont, pFont->GetWidth(lbl_80198208, 1.0f));
+    m_pUnk98->m_iUnk5C = 1;
+    m_pUnk98->m_pUnk4C = lbl_80198208;
+    m_pUnk98->m_iUnk30 = iAnchorB;
+    m_pUnk98->m_iUnk2C = iAnchorA;
+    m_pUnk78->AddChildTail(m_pUnk98);
+    m_oStack.Push((TUnkGUIElement *const *)&m_pUnk98);
+
+    Unk5();
+    Unk7F1D1D40(m_iUnkC4);
+    Unk7F1D1C88(0.0f);
+    SetTitle(GetTitle());
+    SetHint(Unk7F1D2688());
+    SetCaption(m_strUnkA4.GetString(0));
+}
+
 void TUnk7F1D08E0::SetTitle(const TWCHAR *a_wszText)
 {
     TUnk7F2AE940 *pText = m_pUnk88;
@@ -256,6 +395,28 @@ void TUnk7F1D08E0::Tick(TFLOAT a_fDeltaTime)
             m_pUnk78->SetDimensions(m_fWidth + fOffset, m_fHeight + fOffset);
         }
         break;
+    case 2:
+        m_fUnkC0 += a_fDeltaTime * 4.0f;
+        if (!(m_fUnkC0 <= Unk7F1D2754())) {
+            m_fUnkC0 = Unk7F1D2754();
+            m_iUnkB8 = 5;
+            m_fUnkBC = 0.0f;
+        }
+        Unk7F1D1C88(m_fUnkC0);
+        break;
+    case 5:
+        m_fUnkC0 = Unk7F1D2754();
+        Unk7F1D1C88(m_fUnkC0);
+        break;
+    case 3:
+        m_fUnkC0 -= a_fDeltaTime * 4.0f;
+        if (!(m_fUnkC0 >= 0.0f)) {
+            m_fUnkC0 = 0.0f;
+            m_iUnkB8 = 1;
+            m_fUnkBC = g_fUnk801974C0;
+        }
+        Unk7F1D1C88(m_fUnkC0);
+        break;
     case 1:
         m_fUnkBC -= a_fDeltaTime * 8.0f;
         if (!(m_fUnkBC >= 0.0f)) {
@@ -268,27 +429,7 @@ void TUnk7F1D08E0::Tick(TFLOAT a_fDeltaTime)
             m_pUnk78->SetDimensions(m_fWidth + fOffset, m_fHeight + fOffset);
         }
         break;
-    case 2:
-        m_fUnkC0 += a_fDeltaTime * 4.0f;
-        if (!(m_fUnkC0 <= Unk7F1D2754())) {
-            m_fUnkC0 = Unk7F1D2754();
-            m_iUnkB8 = 5;
-            m_fUnkBC = 0.0f;
-        }
-        Unk7F1D1C88(m_fUnkC0);
-        break;
-    case 3:
-        m_fUnkC0 -= a_fDeltaTime * 4.0f;
-        if (!(m_fUnkC0 >= 0.0f)) {
-            m_fUnkC0 = 0.0f;
-            m_iUnkB8 = 1;
-            m_fUnkBC = g_fUnk801974C0;
-        }
-        Unk7F1D1C88(m_fUnkC0);
-        break;
-    case 5:
-        m_fUnkC0 = Unk7F1D2754();
-        Unk7F1D1C88(m_fUnkC0);
+    case 4:
         break;
     }
     for (TINT i = 0; i < m_iCount; i++)
