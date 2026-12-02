@@ -26,6 +26,8 @@ class ANTWorldEntity;
 class TUnk7F068444List : public T2GenericDList {
 public:
     struct Iterator {
+        TBOOL operator!=(const Iterator &a_rOther) const { return m_pNode != a_rOther.m_pNode; }
+        void operator++(int) { m_pNode = m_pNode->m_pNext; }
         T2GenericDList::Node *m_pNode;
     };
     Iterator Begin() const __asm__("fn_7F0649C8");
@@ -39,6 +41,9 @@ public:
     virtual ~TUnk801958E8();
 
     void Unk7F064710(TUnk7F068444 *a_pFilter) __asm__("fn_7F064710");
+    // Collects the collision objects a query box touches (the query record's
+    // layout is in game/Unk7F062D44.cpp).
+    void Unk7F064734(void *a_pCache, void *a_pQuery, TINT a_iUnk) __asm__("fn_7F064734");
     TINT m_iUnk0;                     // 0x0
     TUnk7F068444List m_oList;         // 0x4: every collision object; the vptr is at 0xC
 

@@ -155,7 +155,7 @@ public:
     virtual TBOOL Unk7F08469C() __asm__("fn_7F08469C"); // slot 48: fn_7F19E364 returns 1
     virtual TBOOL Unk7F0846A4() __asm__("fn_7F0846A4"); // slot 49
     // fn_7F10AAC8 compares this slot's float result with the task's time.
-    virtual TFLOAT Unk7F0846AC() __asm__("fn_7F0846AC"); // slot 50
+    virtual TINT Unk7F0846AC() __asm__("fn_7F0846AC"); // slot 50: every override returns a word in r3 (the collision queries test it)
     virtual TINT Unk7F0846B4() __asm__("fn_7F0846B4"); // slot 51
     virtual TBOOL Unk7F0846BC() __asm__("fn_7F0846BC"); // slot 52
     virtual TINT Unk7F0846C4() __asm__("fn_7F0846C4"); // slot 53: APropBreakable compares the result with 1
