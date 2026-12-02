@@ -30,11 +30,11 @@ void AVladBehaviour::Unk7F1B7760()
         ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AVladSchedule>()->Unk7F1C1548(1);
         return;
     }
-    if (m_fUnk18 > 0.2f)
+    if (m_fUnk18 > 0.0f)
         return;
     if (((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk15() == 0
         && ((AVlad *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk498 != 6) {
-        m_fUnk18 = -1.0f;
+        m_fUnk18 = 0.2f;
         return;
     }
     if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() != 0x83) {
@@ -100,3 +100,7 @@ TClass AVladBehaviour::ms_oClass("AVladBehaviour", &AEnemyBehaviour::ms_oClass,
                                  AVladBehaviour::InitialiseClass,
                                  AVladBehaviour::DeinitialiseClass, 0x10000,
                                  sizeof(AVladBehaviour), 16);
+
+// Dead-stripped in the retail binary; only its -1.0f constant survives, after
+// the 0.0f and 0.2f of Unk7F1B7760.
+TSTRIPPED static TFLOAT AVladBehaviour_StrippedMinusOne() { return -1.0f; }

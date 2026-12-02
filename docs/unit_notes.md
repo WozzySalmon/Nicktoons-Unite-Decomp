@@ -11470,3 +11470,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - `GetTVector3`/`GetTQuaternion` keep the callers' TVector4/TQuaternion
     arguments (PProperties' names): 3 numbers fill x, y, z (the quaternion's
     w is then 1), 4 numbers all four.
+
+- `game/AVladSchedule.cpp` and `game/AVladBehaviour.cpp` are now linked (Matching), all functions VERIFIED.
+  - AVladSchedule slot 17 (`Unk7F1C0358`): no initial `fDelta = 0.0f` (the 0.0 constant is only loaded in the ternary's else arm); the compare is `if (!(fTime <= fDelta * x))` (the `cror un,eq,lt`); case 0x7A falls through into the shared `if (Unk7F0C7660()) C58(a_iUnk, 0)` of cases 0x10/0x77-0x79/0x7B/0x7C; case 9 does `if ((flags & 1) || Unk7F0C7660()) C58(9, 0);` and falls through into `default:` (the base-class call).
+  - AVladBehaviour slot 14: the float tests are `m_fUnk18 > 0.0f` and `m_fUnk18 = 0.2f` (not 0.2 / -1.0). The `.rodata` is `0.0, 0.2, -1.0`: the -1.0f comes from a dead-stripped function (`TSTRIPPED static AVladBehaviour_StrippedMinusOne`). The vtable at 0x80053D10 (in AEntityHash.cpp's range) was renamed `_vt.12TUnk7F076068`, so slot 67 and the `_GLOBAL_` functions verify.

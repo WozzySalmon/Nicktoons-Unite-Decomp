@@ -142,28 +142,16 @@ TBOOL AVladSchedule::Unk7F1C0EC0(TINT a_iUnk)
 
 void AVladSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
-    TFLOAT fDelta = 0.0f;
     switch (a_iUnk) {
     case 0x7A: {
         TUnk7F1C2810 *pManager = m_pUnk18;
         TFLOAT fTime = pManager->m_fUnkC;
-        fDelta = pManager->m_pUnk4 != TNULL
+        TFLOAT fDelta = pManager->m_pUnk4 != TNULL
             ? (*pManager->m_pUnk4)[pManager->m_iUnk0].m_fUnk4 : 0.0f;
-        if (fTime > fDelta * ((AVlad *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0F12F0())
+        if (!(fTime <= fDelta * ((AVlad *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0F12F0()))
             Unk7F1C0C58(a_iUnk, 0);
-        if (Unk7F0C7660() != 0)
-            Unk7F1C0C58(a_iUnk, 0);
-        break;
     }
-    case 9:
-        if (((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 & 1) {
-            Unk7F1C0C58(9, 0);
-        } else if (Unk7F0C7660() != 0) {
-            Unk7F1C0C58(9, 0);
-        } else {
-            AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
-        }
-        break;
+    // fall through
     case 0x10:
     case 0x77:
     case 0x78:
@@ -172,6 +160,13 @@ void AVladSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x7C:
         if (Unk7F0C7660() != 0)
             Unk7F1C0C58(a_iUnk, 0);
+        break;
+    case 9:
+        if ((((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 & 1) || Unk7F0C7660() != 0)
+            Unk7F1C0C58(9, 0);
+        // fall through
+    default:
+        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
         break;
     }
 }
