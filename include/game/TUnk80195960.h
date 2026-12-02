@@ -69,13 +69,20 @@ public:
     TUINT8 m_aUnk08[0x160 - 0x08];
 };
 
+class TUnk7F06BDA4Link {
+public:
+    TUINT8 m_aUnk00[0x30];
+    TINT m_iUnk30; // 0x30
+    TUINT8 m_aUnk34[0x40 - 0x34];
+};
+
 class TUnk7F06BDA4World {
 public:
     TUnk7F06BDA4Node *Unk7F06CDB0(TINT a_iIndex, TINT a_iUnk) __asm__("fn_7F06CDB0");
 
     TUINT8 m_aUnk00[0x60];
     TINT m_iNodeCount; // 0x60
-    TUINT8 m_aUnk64[0x4];
+    TUnk7F06BDA4Link *m_pLinks; // 0x64: 0x40-byte records
     TUINT m_uiAreaCount; // 0x68
     TUnk7F06BDA4Area *m_pAreas; // 0x6C
 };
@@ -130,6 +137,7 @@ public:
     void Unk7F070DB4(TFLOAT a_fDeltaTime) __asm__("fn_7F070DB4");
     // Eases a_pPosition towards a_pTarget with a_pVelocity (a damped spring).
     void Unk7F073730(TVector4 *a_pPosition, const TVector4 *a_pTarget, TVector4 *a_pVelocity, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F073730");
+    void Unk7F072B04(TINT a_iA, TINT a_iB) __asm__("fn_7F072B04");
     void Unk7F070878(TFLOAT a_fDeltaTime) __asm__("fn_7F070878");
     void Unk7F070A08(TFLOAT a_fDeltaTime) __asm__("fn_7F070A08");
     void Unk7F070BCC(TFLOAT a_fDeltaTime) __asm__("fn_7F070BCC");
@@ -138,7 +146,7 @@ public:
     void Unk7F073F6C(TFLOAT a_fDeltaTime, TINT a_iIndex, TFLOAT *a_pfOut) __asm__("fn_7F073F6C");
     TINT Unk7F071978(const TVector4 *a_pPosition, TINT *a_piOut, TFLOAT *a_pfOut) __asm__("fn_7F071978");
     void Unk7F074348(TFLOAT a_fDeltaTime, TFLOAT a_f2, TFLOAT a_f3, TINT a_iA, TINT a_iB, TINT a_iC, TFLOAT *a_pfOut) __asm__("fn_7F074348");
-    void Unk7F0740C4(TFLOAT a_fDeltaTime, TFLOAT a_f2, TINT a_iA, TINT a_iB, TFLOAT *a_pfOut) __asm__("fn_7F0740C4");
+    void Unk7F0740C4(TFLOAT a_fDeltaTime, TFLOAT a_fDistance, TINT a_iNode, TINT a_iOther, TFLOAT *a_pfOut) __asm__("fn_7F0740C4");
     void Unk7F073CFC(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TFLOAT *a_pfOut) __asm__("fn_7F073CFC");
     void Unk7F071FC8() __asm__("fn_7F071FC8");
     void Unk7F072400(TFLOAT a_fDeltaTime) __asm__("fn_7F072400");
@@ -188,7 +196,11 @@ public:
     TINT m_iUnk480; // 0x480
     TUINT8 m_aUnk484[0x4B0 - 0x484];
     TINT m_iUnk4B0; // 0x4B0
-    TUINT8 m_aUnk4B4[0x4E0 - 0x4B4];
+    TUINT8 m_aUnk4B4[0x4C0 - 0x4B4];
+    TVector4 m_vUnk4C0; // 0x4C0
+    TUINT8 m_aUnk4D0[0x4D4 - 0x4D0];
+    TFLOAT m_fUnk4D4; // 0x4D4
+    TUINT8 m_aUnk4D8[0x4E0 - 0x4D8];
     TFLOAT m_fUnk4E0; // 0x4E0
     TUINT8 m_aUnk4E4[0x4E8 - 0x4E4];
     TFLOAT m_fUnk4E8; // 0x4E8

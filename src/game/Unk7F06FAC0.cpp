@@ -65,6 +65,9 @@ public:
 extern TUnk80195C50Local *lbl_80195C50;
 TINT Unk7F06BE74(TUnk7F06BDA4World *a_pWorld, TVector4 *a_pPosition) __asm__("fn_7F06BE74");
 
+extern TVector4 s_vUnk80126A70 __asm__("lbl_80126A70");
+extern TINT s_iGuard8019737C __asm__("lbl_8019737C");
+
 // Float globals of other units.
 extern TFLOAT lbl_80195988;
 extern TFLOAT lbl_80195980;
@@ -682,4 +685,125 @@ void TUnk80195960::Unk7F073F6C(TFLOAT a_fDeltaTime, TINT a_iIndex, TFLOAT *a_pfO
     m_vUnk190.Lerp3(m_pUnk168->Unk7F06CDB0(m_iUnk514, 0)->m_vLookAt, m_vUnk4F0, m_fUnk4E8);
     m_vUnk1A0.Lerp3(m_pUnk168->Unk7F06CDB0(m_iUnk514, 0)->m_vPosition, m_vUnk500, m_fUnk4E8);
     *a_pfOut = TMath::Lerp(m_pUnk168->Unk7F06CDB0(m_iUnk514, 0)->m_fFOV, m_fUnk510, m_fUnk4E8);
+}
+
+void TUnk80195960::Unk7F073CFC(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TFLOAT *a_pfFOV)
+{
+    if (s_iGuard8019737C == 0)
+        s_iGuard8019737C = 1;
+    TVector4 vTemp = m_vUnk190 - *a_pPosition;
+    s_vUnk80126A70.x = vTemp.x;
+    s_vUnk80126A70.y = vTemp.y;
+    s_vUnk80126A70.z = vTemp.z;
+    s_vUnk80126A70.w = 1.0f;
+    TFLOAT fLength = s_vUnk80126A70.Magnitude();
+    if (!(fLength <= m_fUnk4E0 * a_fDeltaTime))
+        m_fUnk4E0 = a_fDeltaTime * 0.75f + m_fUnk4E0;
+    else if (!(fLength >= m_fUnk4E0 * a_fDeltaTime))
+        m_fUnk4E0 = m_fUnk4E0 - 2.0f * a_fDeltaTime;
+    if (m_fUnk4E0 > 7.0f)
+        m_fUnk4E0 = 7.0f;
+    else if (!(m_fUnk4E0 >= 3.0f))
+        m_fUnk4E0 = 3.0f;
+    s_vUnk80126A70.ClampLength(m_fUnk4E0 * a_fDeltaTime);
+    vTemp = *a_pPosition + s_vUnk80126A70;
+    m_vUnk190 = vTemp;
+    *a_pPosition = m_vUnk190;
+    TFLOAT fFOV = ((ACamera *)m_pUnk164)->m_f98;
+    TFLOAT fDiff = *a_pfFOV - fFOV;
+    if (!(fDiff >= 0.0f)) {
+        TFLOAT fLimit = -(a_fDeltaTime * (15.0f * 0.017453294f));
+        if (!(fDiff >= fLimit))
+            fDiff = fLimit;
+    } else {
+        TFLOAT fLimit = a_fDeltaTime * (15.0f * 0.017453294f);
+        if (!(fDiff <= fLimit))
+            fDiff = fLimit;
+    }
+    *a_pfFOV = fFOV + fDiff;
+}
+
+void TUnk80195960::Unk7F0740C4(TFLOAT a_fDeltaTime, TFLOAT a_fDistance, TINT a_iNode, TINT a_iOther, TFLOAT *a_pfOut)
+{
+    TINT iDirection = 0;
+    TBOOL bLinked = 1;
+    if (m_pUnk168->m_pLinks[a_iNode].m_iUnk30 == 0)
+        bLinked = 0;
+    if (bLinked != 0 && a_iOther != 0)
+        iDirection = 1;
+    Unk7F073968(iDirection, a_fDeltaTime, a_fDistance);
+    if (m_pUnk168->Unk7F06CDB0(a_iNode, 0)->m_iUnk24 == 2 || m_pUnk168->Unk7F06CDB0(a_iNode, 0)->m_iUnk24 == 4) {
+        TVector4 *pDirection = &m_vUnk190;
+        Unk7F072B04(a_iNode, -1);
+        const TVector4 *pSource = &m_vUnk4C0;
+        m_vUnk190.x = m_vUnk4C0.x;
+        pDirection->y = pSource->y;
+        pDirection->z = pSource->z;
+        pDirection->w = 1.0f;
+        pDirection->Normalise();
+        m_vUnk190.x = -m_vUnk190.x;
+        pDirection->y = -pDirection->y;
+        pDirection->z = -pDirection->z;
+        pDirection->Multiply(m_fUnk4D4);
+        const TVector4 *pEye = &m_vUnk1A0;
+        m_vUnk190.x = m_vUnk190.x + m_vUnk1A0.x;
+        pDirection->y = pDirection->y + pEye->y;
+        pDirection->z = pDirection->z + pEye->z;
+        *a_pfOut = m_pUnk168->Unk7F06CDB0(a_iNode, a_iOther)->m_fFOV;
+        return;
+    }
+    TBOOL bLinked2 = 1;
+    if (m_pUnk168->m_pLinks[a_iNode].m_iUnk30 == 0)
+        bLinked2 = 0;
+    if (bLinked2 != 0 && a_iOther != 0) {
+        TVector4 *pFrom = &m_pUnk168->Unk7F06CDB0(a_iNode, 0)->m_vLookAt;
+        m_vUnk190.Lerp3(*pFrom, m_pUnk168->Unk7F06CDB0(a_iNode, a_iOther)->m_vLookAt, m_fUnk54C);
+        TFLOAT fFrom = m_pUnk168->Unk7F06CDB0(a_iNode, 0)->m_fFOV;
+        *a_pfOut = TMath::Lerp(fFrom, m_pUnk168->Unk7F06CDB0(a_iNode, a_iOther)->m_fFOV, m_fUnk54C);
+    } else {
+        TUnk7F06BDA4Node *pNode = m_pUnk168->Unk7F06CDB0(a_iNode, 0);
+        m_vUnk190 = pNode->m_vLookAt;
+        *a_pfOut = m_pUnk168->Unk7F06CDB0(a_iNode, 0)->m_fFOV;
+    }
+    Unk7F072B04(-1, -1);
+}
+
+// The four camera pans: move the camera along its direction (0x30 or 0x10) by a_fValue.
+void TUnk80195960::Unk7F07123C(TFLOAT a_fValue)
+{
+    ACamera *pCamera = (ACamera *)m_pUnk164;
+    if (pCamera != TNULL) {
+        TVector4 vDirection = pCamera->m_vPosition;
+        vDirection.w = 1.0f;
+        TVector4 vStep = vDirection * lbl_8019596C;
+        TVector4 vMove = vStep * a_fValue;
+        TVector4 vResult = pCamera->m_vUnk40 + vMove;
+        ((ACamera *)m_pUnk164)->m_vUnk40 = vResult;
+    }
+}
+
+void TUnk80195960::Unk7F071384(TFLOAT a_fValue)
+{
+    ACamera *pCamera = (ACamera *)m_pUnk164;
+    if (pCamera != TNULL) {
+        TVector4 vDirection = pCamera->m_vUnk10;
+        vDirection.w = 1.0f;
+        TVector4 vStep = vDirection * lbl_8019596C;
+        TVector4 vMove = vStep * a_fValue;
+        TVector4 vResult = pCamera->m_vUnk40 - vMove;
+        ((ACamera *)m_pUnk164)->m_vUnk40 = vResult;
+    }
+}
+
+void TUnk80195960::Unk7F0714CC(TFLOAT a_fValue)
+{
+    ACamera *pCamera = (ACamera *)m_pUnk164;
+    if (pCamera != TNULL) {
+        TVector4 vDirection = pCamera->m_vUnk10;
+        vDirection.w = 1.0f;
+        TVector4 vStep = vDirection * lbl_8019596C;
+        TVector4 vMove = vStep * a_fValue;
+        TVector4 vResult = pCamera->m_vUnk40 + vMove;
+        ((ACamera *)m_pUnk164)->m_vUnk40 = vResult;
+    }
 }
