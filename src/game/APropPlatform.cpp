@@ -321,8 +321,8 @@ void APropPlatform::Unk7F14F90C(TUnk7F15000C a_oPos1, TUnk7F15000C a_oPos2,
     Unk7F084608();
     TINT iHitCount = 0;
     TUnk7F068444 *pHit = (TUnk7F068444 *)TUnk801958E8::ms_pSingleton->Unk7F063110(
-        vDirection, m_oUnk1C0, vNormal, &fMagnitude, &vDirection, &iHitCount,
-        m_pUnk20, 0.0f, 0, 0, 0x27, 0);
+        vDirection, m_oUnk1C0, vNormal, &fMagnitude, &vDirection, 0.0f, &iHitCount,
+        m_pUnk20, 0, 0, 0x27, 0);
     if (pHit != TNULL) {
         TObject &rObject = *pHit->m_pUnk34;
         TClass *pClass = rObject.GetClass();

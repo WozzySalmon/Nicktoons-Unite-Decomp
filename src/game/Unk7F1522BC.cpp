@@ -237,8 +237,8 @@ TBOOL APropTravelator::Unk7F1531BC(ANTWorldEntity *a_pEntity, const TVector4 &a_
     TVector4 *pUnk = a_pEntity->Unk7F084640();
     TINT iOut2;
     void *pResult = TUnk801958E8::ms_pSingleton->Unk7F063110(
-        oDirection, *pUnk, oStart, &fMagnitude, &oOut1, &iOut2, m_pUnk20,
-        0.0f, 0, 0, -0xB1, 0x27);
+        oDirection, *pUnk, oStart, &fMagnitude, &oOut1, 0.0f, &iOut2, m_pUnk20,
+        0, 0, -0xB1, 0x27);
     if (pResult == TNULL)
         return TTRUE;
     return ((TUnk7F068444 *)pResult)->m_iUnk3C - 1 > 1U;

@@ -54,8 +54,8 @@ public:
     // The four words after the float are the owner, flags, mask and 0x27.
     void *Unk7F063110(const TVector4 &a_rStart, const TVector4 &a_rvFilter,
                       const TVector4 &a_rvDirection, TFLOAT *a_pfDelta,
-                      TVector4 *a_pvOut, TINT *a_piOut, void *a_pIgnored,
-                      TFLOAT a_fDistance, void *a_pOwner, TINT a_iFlags,
+                      TVector4 *a_pvOut, TFLOAT a_fDistance, TINT *a_piOut,
+                      void *a_pIgnored, void *a_pOwner, TINT a_iFlags,
                       TINT a_iMask, TINT a_iUnk) __asm__("fn_7F063110");
     // The ray cast: the first hit, or TNULL (fn_7F063540 returns r21, set
     // from a list entry's word at 0x20 or a found record).

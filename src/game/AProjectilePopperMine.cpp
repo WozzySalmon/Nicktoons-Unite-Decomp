@@ -121,8 +121,8 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
         TINT iUnk = 0x27;
         TUnk7F063540WaterBombResult *pHit = static_cast<TUnk7F063540WaterBombResult *>(
             TUnk801958E8::ms_pSingleton->Unk7F063110(
-                vOld, vBox, vDirection, &fDistance, &oMatrix.AsBasisVector4(BASISVECTOR_RIGHT), (TINT *)aHits,
-                (TUnk7F068444 *)m_pUnk7C->m_pUnk20, 0.0f, 0, 0,
+                vOld, vBox, vDirection, &fDistance, &oMatrix.AsBasisVector4(BASISVECTOR_RIGHT), 0.0f, (TINT *)aHits,
+                (TUnk7F068444 *)m_pUnk7C->m_pUnk20, 0, 0,
                 (TINT)iFlag, (TINT)iUnk));
         if (pHit) {
             TObject *pObject = pHit->m_pUnk34;

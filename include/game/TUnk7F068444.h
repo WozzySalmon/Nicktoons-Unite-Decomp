@@ -38,8 +38,8 @@ public:
     // filter built by the entity's slot 28.
     TINT Unk7F068608(const TVector4 &a_rEnd, void *a_pUnk,
                      const TVector4 &a_rDirection, const TFLOAT *a_pDistance,
-                     const TVector4 &a_rVelocity, TVector4 *a_pOut,
-                     TINT a_iUnk, TINT a_iStack, TFLOAT a_fUnk) __asm__("fn_7F068608");
+                     const TVector4 &a_rVelocity, TFLOAT a_fUnk,
+                     TVector4 *a_pOut, TINT a_iUnk, TINT a_iStack) __asm__("fn_7F068608");
 }; // 0x44
 
 #endif

@@ -338,8 +338,8 @@ void AGhostBehaviour::Unk7F0DA3AC(TVector4 &a_rOut)
         TFLOAT fDist = 0.0f;
         TUnk7F068444 *pFilter = (TUnk7F068444 *)((ANTWorldEntity *)m_pUnk0C)->m_pUnk20;
         TUnk801958E8::ms_pSingleton->Unk7F063110(vStart,
-            *static_cast<ANTCharEntity *>(pEnemy)->Unk7F084640(), vNormalised, &fDist, &vHit, &iOut,
-            pFilter, 0.0f, 0, 0, -0x93, 0x27);
+            *static_cast<ANTCharEntity *>(pEnemy)->Unk7F084640(), vNormalised, &fDist, &vHit, 0.0f, &iOut,
+            pFilter, 0, 0, -0x93, 0x27);
         if (iOut == 0) {
             a_rOut = static_cast<ANTWorldEntity *>(pEnemy)->m_vTranslation + vStep;
             return;

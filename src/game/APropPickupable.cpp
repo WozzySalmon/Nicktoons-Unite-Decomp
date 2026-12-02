@@ -206,7 +206,7 @@ void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
     TFLOAT fDelta = fMag;
     TINT iOut = 0;
     TUnk7F068444 *pHit = static_cast<TUnk7F068444 *>(TUnk801958E8::ms_pSingleton->Unk7F063110(
-        oStart, oEnd, oDir, &fDelta, &oHitPos, &iOut, m_pUnk20, 0.0f, 0, 0, 0, 0));
+        oStart, oEnd, oDir, &fDelta, &oHitPos, 0.0f, &iOut, m_pUnk20, 0, 0, 0, 0));
     if (m_iUnk19C == 1 && oCallback.m_iUnkC == 0)
         m_iUnk19C = oCallback.m_iUnkC;
 

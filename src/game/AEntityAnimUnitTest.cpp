@@ -131,7 +131,7 @@ void AEntityAnimUnitTest::Unk7F082B5C(TFLOAT a_fDeltaTime)
     TFLOAT fDistance = fDelta;
     TUnk7F068444 *pHit = (TUnk7F068444 *)TUnk801958E8::ms_pSingleton->Unk7F063110(
         m_pUnk20->m_vUnk10, m_pUnk20->m_vUnk20, TVector4::VEC_NEGY,
-        &fDistance, &oOut18, &iOut4C, m_pUnk20, 0.0f, 0, 0, -0xB1, 0x27);
+        &fDistance, &oOut18, 0.0f, &iOut4C, m_pUnk20, 0, 0, -0xB1, 0x27);
 
     if (pHit && pHit->m_iUnk3C == 2) {
         // m_pUnk34 is the entity's TObject part at +0x18. GCC knows the
