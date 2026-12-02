@@ -277,6 +277,47 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   (`&static_cast<ANTWorldEntity &>(rObj)`) or `static_cast<T *>(&rObj)` emits a
   bare `subi` with no null check; copying `&rObj` into a local pointer brings
   the check back.
+- **A colour built by an inline function (`or rX, rX, rY`):** `x | 0xE5333300`
+  with a literal compiles to `oris` + `ori` (and `| -256` to `oris` + `ori`
+  too). The original's `lis r0, 0xe533; ori r0, r0, 0x3300; ...; or r9, r9, r0`
+  (constant loaded early, register `or`) comes from an inline
+  `MakeColour(r, g, b, a) { return (r << 24) | (g << 16) | (b << 8) | a; }`
+  called with constants and a variable alpha (`game/Unk7F1D0750.cpp`). The
+  same inline makes a file-scope colour (`TUINT32 g = MakeColour(...)`) a
+  dynamic initialiser (`__static_initialization_and_destruction_0`, verified)
+  and a function-local `static TUINT32 s = MakeColour(...)` a guarded
+  initialiser (a `.sbss` value plus guard word); a plain literal initialiser
+  gives neither.
+- **`const` file-scope globals hoist out of loops:** a global made `const` (it
+  can still have a dynamic initialiser) has its loads hoisted into the loop
+  preheader (`lwz r26, lbl_..` before the loop); a non-const one is reloaded
+  each iteration.
+- **Ints read back a byte at a time (`lbz rX, 3(rY)`):** passing `r`, `g`, `b`
+  to an inline function taking `const TINT &` and converting with
+  `(TUINT8)` keeps the locals in memory; the pointers are hoisted into
+  registers and each channel is read with `lbz 3(addr)` (big-endian low byte).
+  `TMath::Min(const T &, const T &)` on two such ints returns a pointer
+  (`cmpw; ble; mr rA, rB`), read with `lbz 3(rA)` for the `(TUINT8)` use.
+- **`switch` shape follows the case set and the source order:** the compare
+  tree is balanced over the case values, so a trailing `case 4:` that only
+  falls into `default` changes the tree (`Unk7F1D2688`: values 0..3 plus 4
+  compile to `cmpwi 2; beq; bgt; cmpwi 0; cmpwi 1`, not a tree rooted at 1).
+  The case bodies are emitted in source order, so reorder them to match the
+  original's address order (`TUnk7F1D08E0::Tick`: 0, 2, 5, 3, 1, then `case 4:
+  break;`).
+- **`return x > 2` through `cr7`:** `cmpwi cr7, r0, 2; mfcr r3; extrwi r3, r3,
+  1, 29` is a plain `x > 2` (bit 29 is cr7's GT); `x == 2` is `xori; subfic;
+  adde`.
+- **Loops:** `for (j = a; j <= a + 1 && j < n; j++)` gets the original's
+  rotated loop (test before the loop, constants hoisted into callee-saved
+  registers); a `do { } while` with the same test does not.
+- **Same `__asm__` label, two prototypes:** declaring two overloads of one
+  member with the same `__asm__` name in one class is rejected ("has already
+  been declared"). Declare the second overload in a derived class
+  (`TUnk7F21A4EC_NoScale::Create` omits the float argument).
+- **Short wide strings:** `static const TWCHAR a[] = { '-', 0 }` (4 bytes) goes
+  to small data and is reached with `li rX, sym@sda21`; a `TS16_LITERAL("\000-\000")`
+  lands in `.rodata` (`lis`/`addi`), which is what the original has.
 
 ## Linker (`ngcld`), small data, and toolchain quirks
 

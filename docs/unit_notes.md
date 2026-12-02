@@ -11659,3 +11659,45 @@ them, probably `Unk7F21863C`, not to this unit.
   - Shapes that matched the original in these queries: `if ((flags & 1) == 0)` (`!(flags & 1)` becomes `xori; andi.`), a `TBOOL bSkip = TFALSE; if (pFilter) bSkip = pFilter->Unk7(p) == 1;` for the filter's "skip" slot (the original materialises `== 1` with `xori/subfic/adde`), `TBOOL bMask = (p->m_iUnk38 & mask) != 0;` before the `if`, the entity loop walking `pResults++` and reading `pResults->m_pEntity` at each use (no local), and the list loop as `for (; itNode != itEnd; itNode++)` with an inline `operator!=` (which materialises the `li 1/li 0` compare). `TVector4::Add(vBox * f)` gives the original's `Multiply` plus component adds exactly.
   - `ANTWorldEntity` slot 50 (`Unk7F0846AC`) returns a word, not a float: its base and both overrides are `li r3,N; blr` and every query tests it with `cmpwi r3,0`. It is now `TINT` in `ANTWorldEntity.h`, `ANTCharEntity.h` and `APlayerEntity.h`; the float uses in `AAIBehaviour.cpp` and `APlanktonSchedule.cpp` (both NonMatching) probably belong to another slot.
   - Not written yet: `fn_7F063540`, `fn_7F063950`, `fn_7F0650D0`, `fn_7F065414`, `fn_7F065644`, `fn_7F065CCC`, `fn_7F065F5C`, `fn_7F066200`, `fn_7F066A50`, `fn_7F0672DC`.
+
+- `game/Unk7F1D0750.cpp` (new, NonMatching): the weapon-upgrade menu's list
+  widgets and the save prompt. 31 of 42 functions VERIFY, 3 are UNVERIFIED
+  (their only unchecked target is the unnamed `_GLOBAL_.I`/data), 8 still differ.
+  - `TUnk7F1D0750` (0xA4 bytes, in `AWeaponUpgradeInfoState.h`): the prompt over
+    the upgrade screen; it holds a copy of the save data (`TUnk7F2402AC` at
+    0x58) and an `AGoddardSaveState` it pushes. Constructor, destructor, Tick,
+    `Unk7F1D07F8`, `Unk7F1D0874`, Unk11 and Unk13 verify. The members must be
+    initialised in the initialiser list (declaration order).
+  - `TUnk7F1D08E0` (include/game/TUnk7F1D08E0.h, 0xCC bytes, vtable
+    `lbl_80099BC8`, key function the destructor): the abstract list base, with
+    four pure virtuals (player index, slot 5, picture name, title). It owns an
+    array of `TUnk7F1D2778` items (0x0/0x4), a fixed stack of 20 GUI elements
+    at 0x8 (`TUnk7F1D0668`: Push/GetCount/At are in game/Unk7F1CAEC0's range,
+    `Clear` is `fn_7F1D39FC` here) and the picture, title and arrows. The
+    constructor needs *every* field in the initialiser list (the original
+    stores args before the `TString16` call); the `m_apUnk90` loop is the
+    only body statement. Verified: constructor, destructor, Tick (switch order
+    0, 2, 5, 3, 1 and `case 4`), ProcessCommand, IsOwner and most helpers
+    (`SetTitle`/`SetHint`/`SetCaption` use two locals for the element pointer,
+    `Unk7F1D2654` is `if (x != 0) return ...; return 4;`).
+  - `TUnk7F1D2778` (0xBC bytes, vtable `lbl_80099C18`): one list entry (name,
+    picture, three progress segments, highlight bar). Constructor, destructor,
+    Tick, `Unk7F1D3588`, `Unk7F1D39B8` verify.
+  - Colours: the five globals `lbl_801974B8`..`lbl_801974C8` and the two
+    function-local statics of `Unk7F1D1D40` come from `MakeColour(...)`
+    (see prodg_notes.md); `fn_7F1D3A08` (static init) VERIFIES.
+  - Still differing (each is a register-allocation or scheduling difference,
+    structure matches): `Unk7F1D0D3C` (builds the GUI, 0x88C), `Unk7F1D1D40`
+    (59 of 234 differ: the tail colour stores), `Create` (`fn_7F1D2A68`, 0x62C:
+    the original reloads `m_pUnk4C` between store groups), `Unk7F1D3094` (4
+    instructions: the first `TMath::Min` pointer registers swapped),
+    `Unk7F1D3274` (the original keeps the two colour globals in registers for
+    the first loop and joins the two `Format` arms before the `GetString`),
+    and `Render` (`fn_7F1D366C`: one callee-saved register more than the
+    original; the `const TINT &` pack helpers reproduce its `lbz 3(rX)` loads).
+  - Names: TUnkGUIElement's destructor, Tick and Render (`fn_7F2AC2C0`,
+    `fn_7F2AC424`, `fn_7F2AC85C`) are now `_._14TUnkGUIElement`,
+    `Tick__14TUnkGUIElementf` and `Render__14TUnkGUIElement`; the verified
+    virtuals of the three classes are named after their classes, and the
+    vtables of `TUnk7F1D0750` and `TUnk7F1D08E0` are `_vt.12...` (the item
+    class's vtable keeps its label until `Render` matches).

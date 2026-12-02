@@ -88,7 +88,7 @@ public:
     TUINT32 m_uiUnk44;         // 0x44
 
     virtual ~TUnkGUIElement();
-    // Ticks the children (fn_7F2AC424).
+    // Ticks the children (Tick__14TUnkGUIElementf, formerly fn_7F2AC424).
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void Unk2();
     // Draws the element and its children when shown (fn_7F2AC85C).
