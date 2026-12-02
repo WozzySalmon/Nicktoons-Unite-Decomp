@@ -50,6 +50,12 @@ public:
 // in game/AAISteer.cpp and not decompiled yet.
 class AAINode : public T2SList<AAINode>::Node {
 public:
+    // m_uiFlags (the path searches' list marks)
+    enum {
+        FLAG_InClosedList = 0x20,
+        FLAG_InOpenList = 0x40,
+    };
+
     AAINode(TUINT16 a_uiID, TUINT8 a_uiNumLinks) __asm__("fn_7F1B4744");
     ~AAINode();
 

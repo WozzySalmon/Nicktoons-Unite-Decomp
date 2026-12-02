@@ -2,9 +2,11 @@
 #define GAME_AAINETWORK_H
 
 #include "toshi/TSingleton.h"
+#include "toshi/TMemory.h"
 #include "toshi/T2SList.h"
 #include "toshi/T2Vector.h"
 #include "toshi/T2SortedVector.h"
+#include "toshi/T2SortedList.h"
 #include "toshi/T2ObjectPool.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TVector4.h"
@@ -27,6 +29,20 @@ struct AStarNode : public T2SList<AStarNode>::Node {
 // The level's AI network (OpenToshi's AAINetwork, 0x1008 bytes): lists of
 // nodes and links loaded from a file or built by the network editor
 // (AAINetworkCreationState), a hash of the nodes, and the A* path search.
+// Sorts the open list of the path searches by the total cost (a new entry
+// goes before the first one with a higher total).
+struct AStarNodeSortResults {
+    TINT operator()(const AStarNode &a_rcVal1, const AStarNode &a_rcVal2) const
+    {
+        TINT iResult = -1;
+        if (!(a_rcVal1.fTotal < a_rcVal2.fTotal))
+            iResult = a_rcVal1.fTotal > a_rcVal2.fTotal;
+        return iResult;
+    }
+};
+
+typedef T2SortedList<AStarNode, T2SList<AStarNode>, AStarNodeSortResults> AStarSortedList;
+
 class AAINetwork : public TSingleton<AAINetwork> {
 public:
     enum { MAX_NODES = 500 };
@@ -83,6 +99,17 @@ public:
     AAINetwork();
     ~AAINetwork();
 
+    // Adds 256 entries to the A* pool.
+    void FillAStarPool()
+    {
+        for (TINT i = 256; i != 0; i--)
+            m_oAStarPool.PushBack(new AStarNode);
+    }
+
+    // Searches from a_pStart for a_pGoal; TTRUE if it is found or a node of
+    // segment a_iSegment is linked on the way.
+    TBOOL Unk7F1AE83C(AAINode *a_pStart, AAINode *a_pGoal, TINT a_iSegment);
+
     // Deletes every node and link.
     void Clear();
 
@@ -101,9 +128,10 @@ public:
     ClosestNodes &GetClosestNodes2(const TVector4 &a_rvPosition, TINT a_iMaxNodes, TFLOAT a_fRange, TUINT8 a_uiNodeMaskFlags);
 
     // The A* path from a_pStart to a_pGoal into a_pPath (the goal first);
-    // TFALSE when there is none. Not decompiled yet; a_iUnk is unused.
-    TBOOL FindPath(AAINode *a_pStart, AAINode *a_pGoal, T2GenericDynamicVector *a_pPath, ANTWorldEntity *a_pEntity,
-                   TINT a_iFlags, TINT a_iUnk, TFLOAT *a_pCost) __asm__("fn_7F1AEEC0");
+    // TFALSE when there is none. a_uiStaleFlags goes to MoveCost; a_iUnk is
+    // unused.
+    TBOOL FindPath(AAINode *a_pStart, AAINode *a_pGoal, T2DynamicVector<AAINode *> *a_pPath, ANTWorldEntity *a_pEntity,
+                   TUINT8 a_uiStaleFlags, TINT a_iUnk, TFLOAT *a_pCost);
 
     AAILink *CreateLink(AAINode *a_pNodeA, AAINode *a_pNodeB);
     void DeleteLink(AAILink *a_pLink);

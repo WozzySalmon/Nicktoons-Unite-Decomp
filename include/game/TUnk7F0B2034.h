@@ -10,13 +10,6 @@ class ANTWorldEntity;
 class TUnk7F01FCE8;
 class AAINode;
 
-// The out-parameter of fn_7F0A720C: a list node followed by the position
-// copied into the search object's +0xFC0 slot.
-struct TUnk7F0A720CNode {
-    T2GenericDList::Node m_oNode; // 0x0
-    TVector4 m_vData; // 0x8
-};
-
 // The 0xFE0-byte object at APlayerBehaviour+0x130: the target search state.
 // It has no vtable of its own. Its name comes from its compiler-written
 // destructor, fn_7F0B2034; the functions are named after their addresses.
@@ -29,8 +22,6 @@ public:
     // a_iMaxNodes within a_fRange) are the candidates.
     void Unk7F0B2070(const TVector4 *a_pPosition, TINT a_iMaxNodes, ANTWorldEntity *a_pOwner, void *a_pBehaviour, TFLOAT a_fRange);
     void Unk7F0B2194();
-    void Unk7F0A720C(T2GenericDList::Node *a_pOut) __asm__("fn_7F0A720C");
-    TBOOL Unk7F0A71EC() __asm__("fn_7F0A71EC");
     TBOOL Unk7F0B21B0();
 
     AAINetwork::ClosestNodes m_oNodes; // 0x0: the candidates

@@ -23,6 +23,7 @@ public:
 
     Node *Begin() const { return m_oRoot.m_pNext; }
     Node *End() const { return &m_oRoot; }
+    TBOOL IsEmpty() const { return Begin() == End(); }
 
     Node *FindNodeBefore(Node *a_pNode);
     void PushBack(Node *a_pNode);

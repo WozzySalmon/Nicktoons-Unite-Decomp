@@ -749,10 +749,7 @@ void TUnk7F0B2034::Unk7F0B2070(const TVector4 *a_pPosition, TINT a_iMaxNodes, AN
     m_fUnkFD4 = s_fAPlayerBehaviourMaxDistance;
     m_bUnkFBC = 0;
     m_pUnkFD0 = TNULL;
-    TUnk7F0A720CNode oNode;
-    this->Unk7F0A720C(&oNode.m_oNode);
-    if ((void *)m_oNodes.m_aItems != (void *)&oNode.m_oNode)
-        m_vUnkFC0 = oNode.m_vData;
+    m_itCandidate = m_oNodes.Begin();
 }
 
 void TUnk7F0B2034::Unk7F0B2194()
@@ -773,7 +770,7 @@ TBOOL TUnk7F0B2034::Unk7F0B21B0()
         return TFALSE;
     }
     AAINetwork::ClosestNodes::Iterator itEnd = m_oNodes.End();
-    T2GenericDynamicVector oVector(&lbl_80197624, 0x20, 0x20, 4);
+    T2DynamicVector<AAINode *> oVector(&lbl_80197624, 0x20, 0x20);
     AAIPathFinder *pPath = TNULL;
     ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnkFB4;
     T2SList<ANTEntityComponent>::Iterator end = &pOwner->m_oRoot;
@@ -794,7 +791,6 @@ TBOOL TUnk7F0B2034::Unk7F0B21B0()
         if (m_itCandidate.m_iIndex == 0 && m_itCandidate.m_pVector == TNULL)
             break;
         if (iCount >= s_iAPlayerBehaviourMaxNodes) {
-            oVector.Reallocate(0, 4);
             return 1;
         }
         AAINode *pCandidate = m_itCandidate.m_pVector->m_aItems[m_itCandidate.m_iIndex].pNode;
@@ -841,7 +837,6 @@ TBOOL TUnk7F0B2034::Unk7F0B21B0()
         m_itCandidate.m_iIndex++;
     }
     Unk7F0B2194();
-    oVector.Reallocate(0, 4);
     return TFALSE;
 }
 
