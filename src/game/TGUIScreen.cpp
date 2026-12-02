@@ -605,9 +605,9 @@ void TGUIScreen::Unk7F267C1C(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY)
     if (m_pPointerGrabWidget) {
         if (pWidget != m_pWidgetUnderPointer) {
             if (pWidget == m_pPointerGrabWidget)
-                pWidget->Unk7F27439C();
+                pWidget->OnPointerExit();
             else if (m_pWidgetUnderPointer == m_pPointerGrabWidget)
-                m_pWidgetUnderPointer->Unk7F274650();
+                m_pWidgetUnderPointer->OnPaint(m_pDisplayContext);
             TGUIWidget *pOld = m_pWidgetUnderPointer;
             m_pWidgetUnderPointer = pWidget;
             TGUIWidget *aEvent[2] = { pOld, pWidget };
@@ -629,8 +629,8 @@ void TGUIScreen::Unk7F267C1C(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY)
     for (TGUIWidget *pTarget = m_pWidgetUnderPointer; pTarget; pTarget = pTarget->m_pParent) {
         if (pTarget->OnPointerMove(a_iX, a_iY) == 1)
             return;
-        a_iX += pTarget->m_iUnk64;
-        a_iY += pTarget->m_iUnk66;
+        a_iX += pTarget->m_iXPos;
+        a_iY += pTarget->m_iYPos;
     }
 }
 
@@ -687,7 +687,7 @@ void TGUIScreen::NotifyDescendantAddition(TGUIWidget *a_pWidget)
 {
     if (!m_pPointerGrabWidget)
         CanFocus__7TGUIWidget(a_pWidget);
-    a_pWidget->Unk7F271FAC();
+    a_pWidget->Unknown_0x40();
     TGUIWidget::NotifyDescendantAddition(a_pWidget);
 }
 void TGUIScreen::NotifyDescendantRemoval(TGUIWidget *a_pWidget)
@@ -715,8 +715,8 @@ void TGUIScreen::NotifyDescendantRemoved(TGUIWidget *a_pWidget, TGUIWidget *a_pO
     TGUIWidget::NotifyDescendantRemoved(a_pWidget, a_pOldParent);
 }
 
-void Unk7F267EB4(TGUIWidget *a_pWidget) { a_pWidget->Unk7F27439C(); }
-void Unk7F267EE8(TGUIWidget *a_pWidget) { a_pWidget->Unk7F274370(); }
+void Unk7F267EB4(TGUIWidget *a_pWidget) { a_pWidget->OnPointerExit(); }
+void Unk7F267EE8(TGUIWidget *a_pWidget) { a_pWidget->OnPointerEnter(); }
 void TGUIScreen::NotifyFocusGained() {}
 void TGUIScreen::Unk7F267F1C(TGUIWidget *a_pWidget)
 {

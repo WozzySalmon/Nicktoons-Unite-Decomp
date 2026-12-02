@@ -263,17 +263,17 @@ TBOOL TGUIWindow::SerialiseFocusMap(PProperties *a_pProperties)
     return TTRUE;
 }
 
-TBOOL TGUIWidget::serialise_stateslaves_callback(void *a_pUserData)
+TBOOL TGUIWidget::serialise_stateslaves_callback(TGUIWidget *a_pWidget, void *a_pUserData)
 {
     TGUIWindow::SerialiseStateSlavesData *pData = (TGUIWindow::SerialiseStateSlavesData *)a_pUserData;
-    if (this->GetName().GetString8().Length() == 0) {
-        if (!this->GetStateSlaveList().IsEmpty())
+    if (a_pWidget->GetName().GetString8().Length() == 0) {
+        if (!a_pWidget->GetStateSlaveList().IsEmpty())
             TGUIManager::Error(TString8("TGUIWindow: Can't store slave states of widget without a name!"));
         return TTRUE;
     }
 
-    for (TDList<TGUIWidget::StateSlaveInfo>::Iterator it = (TGUIWidget::StateSlaveInfo *)this->GetStateSlaveList().Begin();
-         it != (TGUIWidget::StateSlaveInfo *)this->GetStateSlaveList().End(); ++it) {
+    for (TDList<TGUIWidget::StateSlaveInfo>::Iterator it = (TGUIWidget::StateSlaveInfo *)a_pWidget->GetStateSlaveList().Begin();
+         it != (TGUIWidget::StateSlaveInfo *)a_pWidget->GetStateSlaveList().End(); ++it) {
         TGUIWidget *pSlave = it->m_pSlave;
         if (pSlave->GetName().GetString8().Length() == 0) {
             TGUIManager::Error(TString8("TGUIWindow: Can't store slave widget withou a name!"));
@@ -287,7 +287,7 @@ TBOOL TGUIWidget::serialise_stateslaves_callback(void *a_pUserData)
             if (pStateVar->m_uiMask & it->m_uiMask)
                 pStates->Push(PPropertyValue(pStateVar->m_strName));
         }
-        pData->pProperties->AddProperty(this->GetName(), pSlave->GetName(), PPropertyValue(pStates));
+        pData->pProperties->AddProperty(a_pWidget->GetName(), pSlave->GetName(), PPropertyValue(pStates));
     }
 
     return TTRUE;

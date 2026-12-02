@@ -85,6 +85,8 @@ public:
     TGUIWidget *Unk7F2746FC(TINT a_iX, TINT a_iY, TINT *a_pX, TINT *a_pY,
                             TINT a_iMask1, TINT a_iMask2) __asm__("fn_7F2746FC");
     void NotifyFocusGained();
+    // The same function (a four-byte one) called with the widget.
+    void NotifyDescendantCanFocus(TGUIWidget *a_pWidget) __asm__("NotifyFocusGained__10TGUIScreen");
     TGUIInputManager *GetInputManager();
     void PushInputManager(TGUIInputManager *a_pManager);
     void PopInputManager(TGUIInputManager *a_pManager);

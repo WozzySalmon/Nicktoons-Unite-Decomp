@@ -89,8 +89,8 @@ void TGUIInputContext::UpdateStatusDisplay()
             SetContextCommand(*pCommand, 0, wszLabel);
         }
 
-        TGUIWidgetAction *pAction = pWidget->m_pActionListHead;
-        while ((void *)pAction != (void *)&pWidget->m_pActionListHead) {
+        TGUIWidgetAction *pAction = (TGUIWidgetAction *)pWidget->m_oActions.Begin();
+        while ((void *)pAction != (void *)pWidget->m_oActions.End()) {
             if (pAction->m_iDoodad == pCommand->m_iCommand && pAction->m_bEnabled) {
                 SetContextCommand(*pCommand, pAction->m_iCommand, pAction->m_pLabel);
                 break;
