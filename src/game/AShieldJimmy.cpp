@@ -44,12 +44,7 @@ AShieldJimmy::~AShieldJimmy()
         TUnk7F1ED53C *p = *pp++;
         if (p)
             delete p;
-    } while (i--);
-
-    TUnk7F1EE708 *pGhost = m_aUnk180 + 3;
-    while (pGhost != m_aUnk180)
-        (--pGhost)->Unk7F1EE5F0(0);
-
+    } while (--i);
 }
 
 void AShieldJimmy::Unk7F1ECAC4()

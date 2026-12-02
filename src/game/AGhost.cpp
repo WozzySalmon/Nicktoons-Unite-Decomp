@@ -293,9 +293,9 @@ TBOOL AGhost::Unk7F0803DC(TINT a_iState)
     return TTRUE;
 }
 
-TINT AGhost::Unk7F0BE9C8()
+TINT AGhost::Unk7F0BE9C8(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4)
 {
-    if (AEnemy::Unk7F0BE9C8() == 0)
+    if (AEnemy::Unk7F0BE9C8(a_iUnk1, a_iUnk2, a_iUnk3, a_iUnk4) == 0)
         return 0;
     Unk7F0D7B20(1);
     return 1;

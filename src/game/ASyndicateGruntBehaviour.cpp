@@ -162,7 +162,7 @@ void ASyndicateGruntBehaviour::Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iU
 {
     ASyndicateGrunt *pGrunt = static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pUnk0C - 0x10));
     pGrunt->Unk7F0C9E34();
-    static_cast<AEnemy *>(pGrunt)->Unk7F0BE9C8();
+    static_cast<AEnemy *>(pGrunt)->Unk7F0BE9C8(a_iUnk1, a_iUnk2, a_iUnk3, 0);
 }
 
 TINT ASyndicateGruntBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2)

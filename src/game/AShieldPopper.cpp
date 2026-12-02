@@ -3,6 +3,7 @@
 #include "game/ACameraCollisionEdge.h"
 #include "game/AAnimatableObject.h"
 #include "game/AModelInstance.h"
+#include "game/AEnemy.h"
 #include "toshi/TString8.h"
 #include "toshi/TRef.h"
 
@@ -37,7 +38,7 @@ void AShieldPopper::Unk7F1ECAC4()
 {
     AShield::Unk7F1ECAC4();
     m_iUnk15C = 1;
-    ((APlayerEntity *)m_pUnk160)->Unk7F084614();
+    Unk7F08461C(1);
     m_pUnk20->m_iUnk38 = 0x80;
 
     {
@@ -63,17 +64,17 @@ void AShieldPopper::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     if (m_iUnk15C == 0)
         return;
 
-    TUnk7F0A7658 *pOwner = (TUnk7F0A7658 *)((char *)m_pUnk160 - 0x10);
-    // Slot 157 (0x4E8). r4 still holds a_pUnk at the call, so it is passed
-    // through; the original also tests the result, which this doesn't model.
-    pOwner->Unk7F0A3D8C((TINT)a_pUnk);
+    AEnemy *pOwner = (AEnemy *)((char *)m_pUnk160 - 0x10);
+    if (pOwner->Unk7F0BE9C8((TINT)a_pUnk, a_iUnk, (TINT)a_pOut, 0) != 0) {
+        Unk7F1ECBF8();
+        return;
+    }
     if (Unk7F1ED224(a_pUnk) != 0)
         return;
     TUnk7F1ED53C *pEffect = Unk7F1ED1F8();
     if (pEffect) {
-        TVector4 oVec;
-        ((APlayerEntity *)m_pUnk160)->Unk7F0840F0(oVec);
-        oVec.w += lbl_80198384 * 0.35f;
+        TVector4 oVec = m_vTranslation;
+        oVec.y += lbl_80198384 * 1.4f;
         pEffect->Unk7F1ED9E0(oVec, a_pOut, a_pUnk);
     }
 }

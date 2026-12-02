@@ -6,6 +6,7 @@
 #include "game/AAnimatableObject.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AShieldDoomsday.h"
+#include "game/APlayerEntity.h"
 
 TDEFINE_CLASS_NORUNTIME(AShieldDoomsday, AShield, 0x10000, 1);
 
@@ -41,12 +42,12 @@ void AShieldDoomsday::Unk7F1ECAC4()
     m_pUnk20->m_iUnk38 = 0;
 
     {
-        TRef<AModelInstance> refModel(m_pAnimD0->GetModelInstance());
+        TRef<AModelInstance> refModel(m_pAnimD0->GetModelRef());
         refModel->Unk7F05C5A0(lbl_80198398);
     }
 
     TVector4 vec;
-    Unk7F0840F0(vec);
+    ((APlayerEntity *)m_pUnk160)->Unk7F0840F0(vec);
     Unk7F084118(vec);
     m_pModel168->Unk7F05C010(1);
     Unk7F0823C4(1);

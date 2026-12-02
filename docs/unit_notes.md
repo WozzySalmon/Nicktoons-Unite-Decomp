@@ -11503,3 +11503,26 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   float read directly (CSEs), store order permutations. The `-1.0f` is defined
   at the end of the file (`const TFLOAT lbl_800B126C[] = { -1.0f };`) so the
   `.rodata` size (0x98) matches; link is blocked only on that constructor.
+
+- Shield units linked as `Matching` (AShieldPopper, AShieldJimmy,
+  AShieldDoomsday, AShieldDanny); every function verifies and `ninja` is green.
+  - AShieldPopper `Unk7F084650`: the owner behind `m_pUnk160 - 0x10` is an
+    `AEnemy`, and slot 157 (`fn_7F0BE9C8`) takes four values (r4-r7; r7 is
+    tested inside it). The shield passes its own three arguments and a 0.
+    `AEnemy`, `AGhost` and `AEnemyBoss` now declare it with four `TINT`s; the
+    mangled names of the two overrides changed, so `symbols.txt` renames them
+    to `Unk7F0BE9C8__6AGhostiiii` / `Unk7F0BE9C8__10AEnemyBossiiii`. The
+    callers in ASyndicateGruntBehaviour and ADoomsdayTrooperBehaviour (not
+    matching yet) pass their own three arguments and a 0, as the original
+    does. The effect position is `m_vTranslation` with `y += lbl_80198384 * 1.4f`
+    (the constant is 1.4, not 0.35).
+  - Popper and Doomsday slot 81: `Unk7F08461C(1)` (slot 18) is a call on this;
+    the model reference comes from `m_pAnimD0->GetModelRef()`, and the player
+    vector from `((APlayerEntity *)m_pUnk160)->Unk7F0840F0`.
+  - AShieldJimmy: the destructor's loop over `m_aUnk180[3]` is the compiler's
+    member-array destruction, so `TUnk7F1EE708` now has a real
+    `~TUnk7F1EE708()` (symbol `fn_7F1EE5F0` renamed `_._12TUnk7F1EE708`). The
+    `m_apUnk150` delete loop ends on `--i`, not `i--`.
+  - AShieldDanny slot 83 is the same code as Jimmy's, with pooled name
+    `lbl_80197200`. Functions in the source must follow the original address
+    order (a different order moves the vtable targets in the linked image).

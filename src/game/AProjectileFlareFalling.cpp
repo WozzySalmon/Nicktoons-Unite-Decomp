@@ -72,7 +72,7 @@ void AProjectileFlareFalling::Unk7F18105C(TFLOAT a_fUnk)
             // the null check a pointer downcast would add here.
             AEnemy *pEnemy = &static_cast<AEnemy &>(*pEntity);
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(pEntity);
-            if (pEnemy->Unk7F0BE9C8() != 0 || pChar->Unk7F08466C() != 0 ||
+            if (pEnemy->Unk7F0BE9C8(0, 0, 0, 0) != 0 || pChar->Unk7F08466C() != 0 ||
                 pChar->Unk7F084664() != 0 || pChar->Unk7F0803B8() != TNULL) {
                 pEntity->Unk7F084650(static_cast<TObject *>(this), 7, &oBox);
             }

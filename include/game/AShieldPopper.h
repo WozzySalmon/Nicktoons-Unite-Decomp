@@ -22,7 +22,7 @@ public:
     virtual void Unk7F1ECBF8(); // slot 82
 
     // Stand-in for a function the original linker removed: only its -1.0f
-    // constant remains in .rodata, after slot 33's 0.35f constant.
+    // constant remains in .rodata, after slot 33's 1.4f constant.
     TSTRIPPED TFLOAT UnkStrippedNegativeOne();
     // Stand-in for the empty string the original keeps just after
     // "bad_alloc" (four zero bytes before the "[ERROR]" message).

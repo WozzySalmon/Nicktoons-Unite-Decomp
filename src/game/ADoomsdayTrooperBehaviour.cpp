@@ -64,7 +64,7 @@ void ADoomsdayTrooperBehaviour::Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_i
     ADoomsdayTrooper *pEnemy = static_cast<ADoomsdayTrooper *>(pEnemyBase);
     pEnemy->m_iUnk440++;
     pEnemy->m_fUnk43C = 1.5f;
-    pEnemyBase->Unk7F0BE9C8();
+    pEnemyBase->Unk7F0BE9C8(a_iUnk1, a_iUnk2, a_iUnk3, 0);
 }
 
 TINT ADoomsdayTrooperBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2)

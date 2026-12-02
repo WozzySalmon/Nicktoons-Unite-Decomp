@@ -157,7 +157,7 @@ inline void AEnemyBoss::Unk7F0C08A4() {}
 inline void AEnemyBoss::Unk7F0BFD10() {}
 inline TFLOAT AEnemyBoss::Unk7F0C3D00() { return 0.0f; }
 inline TINT AEnemyBoss::Unk7F080484() { return 0; }
-inline TINT AEnemyBoss::Unk7F0BE9C8() { return 0; }
+inline TINT AEnemyBoss::Unk7F0BE9C8(TINT, TINT, TINT, TINT) { return 0; }
 inline void AEnemyBoss::Unk7F084718() {}
 inline void AEnemyBoss::Unk7F0BF248() {}
 inline void AEnemyBoss::Unk7F0BF42C() {}

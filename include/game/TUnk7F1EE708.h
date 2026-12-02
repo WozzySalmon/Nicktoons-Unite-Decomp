@@ -15,7 +15,7 @@ public:
     void Unk7F1EE708(const TVector4 &a_rcVec) __asm__("fn_7F1EE708");
     void Unk7F1EE794() __asm__("fn_7F1EE794");
     void Unk7F1EE938(const TVector4 &a_rcVec) __asm__("fn_7F1EE938");
-    void Unk7F1EE5F0(TINT a_iUnk) __asm__("fn_7F1EE5F0");
+    ~TUnk7F1EE708(); // fn_7F1EE5F0
     void Unk7F1EE700(TINT a_iUnk) __asm__("fn_7F1EE700");
     void Unk7F1EE7BC(TFLOAT a_fUnk) __asm__("fn_7F1EE7BC");
 
