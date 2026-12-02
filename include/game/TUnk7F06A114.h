@@ -113,6 +113,12 @@ struct TUnk7F06A114Phase {
     TINT m_aUnk00[5];
 };
 
+// The time a loading step took and the memory it used.
+struct TUnk7F06A114Step {
+    TFLOAT m_fTime; // 0x0
+    TUINT m_uiMem;  // 0x4
+};
+
 // The world a level is loaded into (0x568 bytes, the object in lbl_80195918).
 // Its loader runs one step per call (Unk7F06BFA4) and times each step.
 class TUnk7F06A114 {
@@ -124,6 +130,11 @@ public:
     TUINT Unk7F06BE74(const TVector4 &a_rPoint) __asm__("fn_7F06BE74");
     // Lists the regions every region overlaps (fn_7F06BEF8).
     void Unk7F06BEF8() __asm__("fn_7F06BEF8");
+    // Rebuilds the terrain from the names in the parameters (fn_7F06AE7C);
+    // a_pNames is the second list, or TNULL.
+    void Unk7F06AE7C(const TUnk7F06A114Params *a_pParams, T2DynamicVector<TString8> *a_pNames) __asm__("fn_7F06AE7C");
+    // Prints the time of each loading step (fn_7F06C644).
+    void Unk7F06C644() __asm__("fn_7F06C644");
     // The phase material slot (fn_7F06CDA0).
     TUnk7F06A114Phase *Unk7F06CDA0(TINT a_iIndex) __asm__("fn_7F06CDA0");
     // The camera of an index: with a_iMode 1 the one it hands over to, if any
@@ -142,7 +153,7 @@ public:
     TUINT8 m_aUnk70[4];                // 0x70
     TUnk7F06A114Lists m_oLists;        // 0x74
     TINT m_iUnkD4;                     // 0xD4: the step the loader is at
-    TUINT8 m_aSteps[0x108];            // 0xD8: each step's time and memory
+    TUnk7F06A114Step m_aSteps[33];     // 0xD8: each step's time and memory
     TINT m_iUnk1E0;                    // 0x1E0
     TUnk7F06A114Phase m_aPhases[2];    // 0x1E4
     TINT m_iUnk20C;                    // 0x20C

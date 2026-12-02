@@ -27,6 +27,8 @@ class TUnk80195D14 {
 public:
     TBOOL Unk7F1C5B08(TInputDevice *a_pDevice) __asm__("fn_7F1C5B08");
     void Unk7F1C7358() __asm__("fn_7F1C7358");
+    // The per-frame update (Unk7F06ADE0 calls it).
+    void Unk7F1C63F8(TFLOAT a_fDeltaTime) __asm__("fn_7F1C63F8");
     TBOOL Unk7F1C653C(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F1C653C");
     void Unk7F1C7568() __asm__("fn_7F1C7568");
     // Called with a controller when a device changes (game/AControllerRemovedState.cpp).

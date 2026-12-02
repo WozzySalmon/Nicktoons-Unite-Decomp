@@ -4,6 +4,7 @@
 #include "game/ANTGameState.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/TUnk801956B4.h"
+#include "game/TUnk7F06A114.h"
 #include "toshi/T2Locale.h"
 #include "game/TUnkGUIElement.h"
 #include "toshi/TString8.h"
@@ -19,12 +20,7 @@ struct TUnk5C {
     TUINT32 m_aWords[0x14];
 };
 
-// The 0x568-byte world built by fn_7F06A114 (see AApplication.cpp).
-class TUnk7F06A114 {
-public:
-    TUINT8 m_aUnk00[0xD4];
-    TINT m_iUnkD4; // 0xD4
-};
+// The 0x568-byte world built by fn_7F06A114 is game/TUnk7F06A114.h's.
 
 // The state created from the class at ALoadingScreenState+0xB0: its
 // constructor leaves +0x58 clear, and OnUpdate puts the old world there.

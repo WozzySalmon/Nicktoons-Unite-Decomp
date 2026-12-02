@@ -14,6 +14,8 @@ class TClass;
 class TUnk80195AE0 {
 public:
     void Unk7F0C47C0(TINT a_iValue) __asm__("fn_7F0C47C0");
+    // The per-frame update (Unk7F06ADE0 calls it).
+    void Unk7F0C4028(TFLOAT a_fDeltaTime) __asm__("fn_7F0C4028");
     void Unk7F0C404C(TINT a_iKey, TINT a_iCount) __asm__("fn_7F0C404C");
     // Called once for each controller in OnUpdate.
     void Unk7F0C4894(TINT a_iIndex) __asm__("fn_7F0C4894");

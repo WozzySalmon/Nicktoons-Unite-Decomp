@@ -3,10 +3,20 @@
 // property-list readers (TUnk7F069E78) and the world that loads a level
 // (TUnk7F06A114, the object in lbl_80195918).
 #include <new>
+#include "game/AAINetwork.h"
 #include "game/ACameraCollisionEdge.h"
+#include "game/AApplication.h"
+#include "game/ANTEntityManager.h"
+#include "game/ASSeqController.h"
+#include "game/TUnk80195AE0.h"
+#include "game/TUnk80195C20.h"
+#include "game/TUnk80195C50.h"
+#include "game/TUnk80195D14.h"
+#include "game/TUnk80195D30.h"
 #include "game/ANTCharEntity.h"
 #include "game/APropPlatform.h"
 #include "game/ATerrainInterface.h"
+#include "toshi/TRenderInterface.h"
 #include "game/TUnk7F06A114.h"
 #include "game/TUnk7F068444.h"
 #include "game/TUnk7F069A64.h"
@@ -14,6 +24,8 @@
 #include "game/TUnk7F1808E0Base.h"
 #include "game/TUnk801958E8.h"
 #include "toshi/TMath.h"
+#include "toshi/TDebug.h"
+#include "toshi/TMemory.h"
 #include "toshi/TModel.h"
 #include "toshi/TPlane.h"
 #include "toshi/TPString8Static.h"
@@ -50,6 +62,8 @@ extern const TFLOAT lbl_8004FE64[];
 extern const TFLOAT lbl_8004FE68[];
 extern const TFLOAT lbl_8004FE6C[];
 extern const TFLOAT lbl_8004FFA0[];
+extern const TFLOAT lbl_80050420[];
+void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
 // The three vertices of the triangle a hit record names: the list's mesh
 // at word 1 and the triangle at word 2 (fn_7F067CF8).
@@ -633,4 +647,83 @@ TUnk7F06A114Camera::~TUnk7F06A114Camera()
 {
     delete m_pChild;
     m_pChild = TNULL;
+}
+
+// The per-frame update of the world's systems.
+void Unk7F06ADE0(TFLOAT a_fDeltaTime) __asm__("fn_7F06ADE0");
+void Unk7F06ADE0(TFLOAT a_fDeltaTime)
+{
+    TUnk80195C50 *pUnk80195C50 = TUnk80195C50::ms_pSingleton;
+    pUnk80195C50->Unk7F1AC0D4(TUnk7F01FCE8::ms_pSingleton->GetUnk4());
+    AAINetwork::ms_pSingleton->Unk7F1AFBB8(a_fDeltaTime);
+    ANTEntityManager::ms_pSingleton->Unk7F0809E4(a_fDeltaTime);
+    TUnk80195D14::ms_pSingleton->Unk7F1C63F8(a_fDeltaTime);
+    TUnk80195C20::ms_pSingleton->Unk7F16D41C(a_fDeltaTime);
+    TUnk80195AE0::ms_pSingleton->Unk7F0C4028(a_fDeltaTime);
+    TUnk80195D30::ms_pSingleton->Unk7F1D8C40(a_fDeltaTime);
+    ASSeqController::ms_pSingleton->Unk7F23A4AC(a_fDeltaTime);
+}
+
+void TUnk7F06A114::Unk7F06AE7C(const TUnk7F06A114Params *a_pParams, T2DynamicVector<TString8> *a_pNames)
+{
+    if (m_pTerrain != TNULL) {
+        m_pTerrain->DestroyResource();
+        m_pTerrain = TNULL;
+    }
+    TRenderInterface::GetSingleton()->FlushDyingResources();
+    TUnk7F04616C oNames;
+    oNames.m_apszNames00 = (const TCHAR **)a_pParams->m_iUnk14;
+    oNames.m_iNumNames04 = a_pParams->m_iUnk18;
+    oNames.m_pNameVector08 = a_pNames;
+    TResource &rResource = *TRenderInterface::GetSingleton()->CreateResource(&ATerrainInterface::ms_oClass, TNULL, TNULL);
+    m_pTerrain = &static_cast<ATerrainInterface &>(rResource);
+    m_pTerrain->Unk7F046124(&oNames);
+}
+
+// The loading steps' times (the table at 0xD8 holds a time and the memory
+// used for each step).
+#define PRINT_STEP(a_i, a_szName) \
+    TDebug_FinalPrintf("\t[%s] - time: %.2f, used mem: %d kbytes\n", a_szName, m_aSteps[a_i].m_fTime, \
+                       m_aSteps[a_i].m_uiMem >> 10)
+
+void TUnk7F06A114::Unk7F06C644()
+{
+    PRINT_STEP(0, "LOADINGSTATE_Collision");
+    PRINT_STEP(1, "LOADINGSTATE_NTARead1a");
+    PRINT_STEP(2, "LOADINGSTATE_NTARead1b");
+    PRINT_STEP(3, "LOADINGSTATE_NTARead1c");
+    PRINT_STEP(4, "LOADINGSTATE_NTARead1d");
+    PRINT_STEP(5, "LOADINGSTATE_NTARead1e");
+    PRINT_STEP(6, "LOADINGSTATE_NTARead1f");
+    PRINT_STEP(7, "LOADINGSTATE_NTARead1g");
+    PRINT_STEP(8, "LOADINGSTATE_NTARead1h");
+    PRINT_STEP(9, "LOADINGSTATE_NTARead1i");
+    PRINT_STEP(10, "LOADINGSTATE_NTARead2");
+    PRINT_STEP(11, "LOADINGSTATE_NTARead3a");
+    PRINT_STEP(12, "LOADINGSTATE_NTARead3b");
+    PRINT_STEP(13, "LOADINGSTATE_NTARead3c");
+    PRINT_STEP(14, "LOADINGSTATE_NTARead3d");
+    PRINT_STEP(15, "LOADINGSTATE_NTARead3e");
+    PRINT_STEP(16, "LOADINGSTATE_NTARead3f");
+    PRINT_STEP(17, "LOADINGSTATE_NTARead3g");
+    PRINT_STEP(18, "LOADINGSTATE_NTARead3h");
+    PRINT_STEP(19, "LOADINGSTATE_NTARead3i");
+    PRINT_STEP(20, "LOADINGSTATE_LoadPhaseMats");
+    PRINT_STEP(21, "LOADINGSTATE_LoadWorld");
+    PRINT_STEP(22, "LOADINGSTATE_LoadCameras");
+    PRINT_STEP(23, "LOADINGSTATE_Particles");
+    PRINT_STEP(24, "LOADINGSTATE_CommonSound");
+    PRINT_STEP(25, "LOADINGSTATE_LevelSound");
+    PRINT_STEP(26, "LOADINGSTATE_EntityManager");
+    PRINT_STEP(31, "LOADINGSTATE_SS");
+    PRINT_STEP(27, "LOADINGSTATE_PathFinding");
+    PRINT_STEP(28, "LOADINGSTATE_Projectile");
+    PRINT_STEP(29, "LOADINGSTATE_EnemyFactory");
+    PRINT_STEP(30, "LOADINGSTATE_CreateEntities");
+    PRINT_STEP(32, "LOADINGSTATE_Misc");
+    TFLOAT fTotal = lbl_80050420[0];
+    for (TINT i = 0; i < 33; i++)
+        fTotal += m_aSteps[i].m_fTime;
+    TDebug_FinalPrintf("\tTotal time: %.2f\n", fTotal);
+    PrintMemInfo("IG", TNULL);
 }
