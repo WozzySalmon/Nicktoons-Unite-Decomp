@@ -465,3 +465,45 @@ void TUnk7F055728::Shutdown()
     DestroyShader(ASysShader::ms_pSingleton);
     DestroyShader(ASpriteShader::ms_pSingleton);
 }
+
+// What the GUI manager's render objects expose here (AGUIRenderObject.h
+// itself can't be included: ProDG stops silently on it in this unit).
+class AGUIRenderObject {
+public:
+    TViewport *Unk7F0351C4() __asm__("fn_7F0351C4");
+};
+
+class TUnk7F03534C {
+public:
+    void Unk7F03534C(AGUIRenderObject *a_pUnk4) __asm__("fn_7F03534C");
+    TUINT8 m_aUnk00[8];
+};
+
+void Unk7F03535C(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("fn_7F03535C");
+void Unk7F0353A8(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("fn_7F0353A8");
+void Unk7F03540C(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("fn_7F03540C");
+
+// Draws one of the GUI manager's render objects (a_iIndex picks it).
+void TUnk7F055728::Unk7F0566D0(TINT a_iIndex, TFLOAT)
+{
+    AGUIRenderObject **ppObjects = (AGUIRenderObject **)((TUINT8 *)TUnk801956D8::ms_pSingleton + 0xC4);
+    AGUIRenderObject *pObject = ppObjects[a_iIndex];
+    TViewport *pViewport = pObject->Unk7F0351C4();
+    TRenderInterface *pRenderer = TRenderInterface::ms_pSingleton;
+    TRenderContext *pOld = pRenderer->GetCurrentContext();
+    pRenderer->SetCurrentContext(pViewport->m_pRenderCtx);
+    TVector4 &rAmbient = pViewport->m_pRenderCtx->m_AmbientColor;
+    rAmbient.x = 1.0f;
+    rAmbient.w = 0.0f;
+    rAmbient.z = 1.0f;
+    rAmbient.y = 1.0f;
+    pViewport->Begin();
+    TUnk7F03534C oUnk;
+    oUnk.Unk7F03534C(pObject);
+    Unk7F03535C(&oUnk, pViewport);
+    Unk7F0353A8(&oUnk, pViewport);
+    Unk7F03540C(&oUnk, pViewport);
+    pViewport->End();
+    pRenderer->Unk7F2B145C();
+    pRenderer->SetCurrentContext(pOld);
+}
