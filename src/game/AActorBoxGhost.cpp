@@ -2,8 +2,8 @@
 // (include/game/AActorBoxGhost.h).
 
 #include <new>
-#include "toshi/TSkeleton.h"
 #include "toshi/TRenderName.h"
+#include "toshi/TSkeleton.h"
 #include "game/AActorBoxGhost.h"
 #include "game/ATimmyWeapon.h"
 #include "game/ADPL1RatCatchingState.h"
@@ -18,10 +18,11 @@
 TDEFINE_CLASS(AActorBoxGhost, AWorldPropAnimated, 0x10000, 16);
 
 // The animation set is counted while its animation is stopped.
-static inline void StopAnimation(ANamedAnimationSet *a_pSet, TUnk7F022F6C *a_pAnimation)
+static inline void StopAnimation(AActorBoxGhost *a_pThis)
 {
-    TRef<ANamedAnimationSet> oSet(a_pSet);
-    oSet->Unk7F023B6C(a_pAnimation);
+    TRef<ANamedAnimationSet> oSet;
+    oSet = a_pThis->m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
+    oSet->Unk7F023B6C(a_pThis->m_pUnk178);
 }
 
 // Declared before use and defined at the end of the file, as in
@@ -48,7 +49,7 @@ AActorBoxGhost::AActorBoxGhost()
 AActorBoxGhost::~AActorBoxGhost()
 {
     if (m_pAnimD0 && m_pUnk178) {
-        StopAnimation(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet, m_pUnk178);
+        StopAnimation(this);
 
         delete m_pUnk178;
     }

@@ -514,7 +514,7 @@ config.libs = [
             Object(Matching, "game/ADannyBehaviour.cpp"),
             Object(NonMatching, "game/AAIPath.cpp"),
             Object(NonMatching, "game/AActorHarvesterSuck.cpp"),
-            Object(NonMatching, "game/AActorBoxGhost.cpp"),
+            Object(Matching, "game/AActorBoxGhost.cpp"),
             Object(Matching, "game/APropFlyThroughTrigger.cpp"),
             Object(Matching, "game/AFlyThroughState.cpp"),
             Object(NonMatching, "game/ABoxGhost.cpp"),
