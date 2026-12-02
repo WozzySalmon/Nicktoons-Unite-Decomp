@@ -8,6 +8,7 @@
 
 class TUnk7F01F518;
 class ACamera;
+class AAnimatableObject;
 
 // The camera controller whose pointer is at lbl_80195960 (ASBL1SandyEscortState
 // calls it the state controller). It is an animated world entity: its
@@ -29,6 +30,7 @@ public:
     TFLOAT Unk7F07293C() __asm__("fn_7F07293C");
 
     // Not called outside the unit.
+    void Unk7F070878() __asm__("fn_7F070878");
     void Unk7F070F60(ACamera *a_pCamera) __asm__("fn_7F070F60");
     void Unk7F0710C4(TINT a_iUnk) __asm__("fn_7F0710C4");
     void Unk7F0710F4(TFLOAT a_fValue) __asm__("fn_7F0710F4");
@@ -40,9 +42,16 @@ public:
     TFLOAT Unk7F07300C() __asm__("fn_7F07300C");
     TFLOAT Unk7F073074() __asm__("fn_7F073074");
     const TVector4 *Unk7F073004() __asm__("fn_7F073004");
-    void Unk7F072AA4(TVector4 *a_pOut) __asm__("fn_7F072AA4");
+    // Slot 129 of the vtable: the camera's position with w 1.
+    TVector4 Unk7F072AA4() __asm__("fn_7F072AA4");
+    // Empty slots 130..132 of the vtable.
+    void Unk7F071974() __asm__("fn_7F071974");
+    void Unk7F07196C() __asm__("fn_7F07196C");
+    void Unk7F071970() __asm__("fn_7F071970");
+    static TBOOL Unk7F07186C(void *a_pOwner, void *a_pSender, void *a_pData) __asm__("fn_7F07186C");
+    TBOOL Unk7F07188C(void *a_pSender, void *a_pData) __asm__("fn_7F07188C");
     void Unk7F0730D4(const TVector4 &a_rcVec) __asm__("fn_7F0730D4");
-    void Unk7F073968(TINT a_iDirection, TFLOAT a_fDeltaTime) __asm__("fn_7F073968");
+    void Unk7F073968(TINT a_iDirection, TFLOAT a_fDeltaTime, TFLOAT a_fDistance) __asm__("fn_7F073968");
 
     TUINT8 m_aUnk150[0x160 - 0x150];
     TINT m_iUnk160; // 0x160: the mode (0 to 4)
@@ -56,7 +65,9 @@ public:
     TVector4 m_vUnk190; // 0x190
     TVector4 m_vUnk1A0; // 0x1A0: the position ADeathZone measures respawn points from (fn_7F15EED4)
     TVector2 m_vUnk1B0; // 0x1B0
-    TUINT8 m_aUnk1B8[0x1E0 - 0x1B8];
+    TINT m_iUnk1B8; // 0x1B8
+    ANTWorldEntity *m_pUnk1BC; // 0x1BC
+    TUINT8 m_aUnk1C0[0x1E0 - 0x1C0];
     TUnk7F06FAC0 m_aUnk1E0[10]; // 0x1E0: shakes
     TINT m_iUnk3C0; // 0x3C0: how many of m_aUnk1E0 are in use
     TUINT8 m_aUnk3C4[0x3F0 - 0x3C4];
@@ -65,7 +76,7 @@ public:
     TUINT8 m_aUnk474[0x514 - 0x474];
     TINT m_iUnk514; // 0x514
     TINT m_iUnk518; // 0x518
-    TINT m_iUnk51C; // 0x51C
+    AAnimatableObject *m_pUnk51C; // 0x51C
     TINT m_iUnk520; // 0x520
     TFLOAT m_fUnk524; // 0x524
     TUINT8 m_aUnk528[0x54C - 0x528];
