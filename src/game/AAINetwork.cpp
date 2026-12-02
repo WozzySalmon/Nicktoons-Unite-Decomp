@@ -5,16 +5,25 @@
 // links itself by probing the world between nearby nodes.
 #include <new>
 #include "game/AAINetwork.h"
+#include "game/ACameraCollisionEdge.h"
+#include "game/AConsoleVar.h"
+#include "game/ATerrainInterface.h"
 #include "game/AAIMoveProbe.h"
 #include "game/ANTWorldEntity.h"
+#include "game/TUnk7F1808E0Base.h"
+#include "game/TUnk801958E8.h"
 #include "game/TUnk80196104.h"
 #include "game/Unk7F28E5DC.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TMath.h"
+#include "toshi/TMatrix44.h"
 #include "toshi/TMemory.h"
+#include "toshi/TModel.h"
+#include "toshi/TPlane.h"
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
 #include "toshi/TUtil.h"
+#include "toshi/TVector3.h"
 
 extern TUnk80196104 *lbl_80196104;
 
@@ -607,11 +616,14 @@ TBOOL AAINetwork::Load(const TString8 &a_rFileName)
     lbl_80196104->Unk7F2AF7D0(1);
 
     if (bLoaded) {
-        TFLOAT fMin = -2000.0f;
-        TFLOAT fMax = 2000.0f;
+        TFLOAT fMin = -400.0f;
+        TFLOAT fMax = 400.0f;
         m_pNodeHash = new AAINodeHash(fMin, fMin, fMax, fMax, 32, 32);
 
-        for (T2SList<AAINode>::Iterator it = m_pNodes->Begin(); it != T2SList<AAINode>::Iterator(m_pNodes->End()); it++) {
+        T2SList<AAINode>::Iterator it = m_pNodes->Begin();
+        // The original sets a second iterator to TNULL and doesn't use it.
+        T2SList<AAINode>::Iterator itEnd = TNULL;
+        for (; it != T2SList<AAINode>::Iterator(m_pNodes->End()); it++) {
             AAINode *pNode = it;
             m_pNodeHash->Hash(pNode);
 
@@ -708,6 +720,328 @@ void AAINetwork::Unk7F1AFCB4()
     T2SList<AAINode>::Iterator end = m_pNodes->End();
     for (; it != end; it++)
         Unk7F1B059C(it);
+}
+
+// The console variables network_build_segment (-1: every terrain section)
+// and network_clear_isolated_nodes (1: the link builder deletes the dead
+// ends, Unk7F1B0780), in game/Unk7F24547C.cpp.
+extern AConsoleVar lbl_8012DC1C;
+extern AConsoleVar lbl_8012DC28;
+
+// sqrtf.
+TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
+
+// a_rOut = a_rcVector rotated by a_rcMatrix, without the translation. The
+// code reads only these three arguments (TMatrix44.h declares it with the
+// skin shader's longer list).
+void Unk7F2935F4(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector) __asm__("fn_7F2935F4");
+
+// The entity the link builder probes the world with: a plain world entity
+// with a green colour (its constructor and destructor are inline).
+class AAINetworkProbeEntity : public ANTWorldEntity {
+public:
+    AAINetworkProbeEntity() { Unk7F082B04(TVector4(0.15f, 0.6f, 0.15f, 1.0f)); }
+    virtual ~AAINetworkProbeEntity() {}
+};
+
+// cos(50 degrees), read from .sdata2 and negated at run time.
+extern const TFLOAT g_fProbeGroundCos __asm__("lbl_801981D0");
+
+// The link builder's ground search: only floors flatter than 50 degrees.
+// The original's vtable (lbl_80096588) has a null destructor slot.
+class AAINetworkGroundFilter : public TUnk8004FF50 {
+public:
+    virtual TBOOL Unk4(const TVector4 &a_rcNormal) { return a_rcNormal.y < -g_fProbeGroundCos; }
+};
+
+void AAINetwork::Unk7F1AFD24()
+{
+    if (m_pNodes->IsEmpty())
+        return;
+
+    AAINetworkProbeEntity *pEntity = new AAINetworkProbeEntity;
+    AAIMoveProbe *pProbe = (AAIMoveProbe *)AAIMoveProbe::ms_oClass.CreateObject();
+    pProbe->Unk10(pEntity);
+    pProbe->m_pUnk0C = pEntity;
+    pProbe->InsertAfter(&pEntity->m_oRoot);
+    pEntity->m_oComponents.Unk7F074AB4(pProbe);
+    pEntity->m_iUnk24 = 0x41;
+
+    {
+        T2SList<AAINode>::Iterator it = m_pNodes->Begin();
+        T2SList<AAINode>::Iterator end = m_pNodes->End();
+        for (; it != end; it++)
+            Unk7F1B0608(it);
+    }
+
+    TINT iCount = 0;
+    TINT iNumNodes = m_pNodes->Size();
+    NodeArray oNearby;
+    oNearby.iMaxNodes = m_pNodes->Size();
+    oNearby.ppNodes = new AAINode *[oNearby.iMaxNodes];
+
+    AAINetworkGroundFilter oFilter;
+    TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
+
+    T2SList<AAINode>::Iterator itNode = m_pNodes->Begin();
+    T2SList<AAINode>::Iterator itEnd = m_pNodes->End();
+    for (; itNode != itEnd; itNode++) {
+        AAINode *pNode = itNode;
+        oNearby.iNumNodes = 0;
+
+        if (pNode->IsFlagged(0x10))
+            continue;
+
+        // Only the nodes the probe entity can stand at.
+        TVector4 vPosition = pNode->m_vPosition;
+        vPosition.y -= pEntity->Unk7F084640()->y;
+        if (pWorld->Unk7F062DA0(vPosition, pEntity->Unk7F084640(), pEntity->m_pUnk20, &oFilter, 8,
+                                pEntity->m_iUnk24, 0x27) != TNULL)
+            continue;
+
+        iCount++;
+        Unk7F1B06A8(pNode, &oNearby);
+        Unk7F1B0ED0(pNode, &oNearby, pEntity);
+        if (iCount > 40)
+            iCount = 0;
+    }
+
+    if (lbl_8012DC28.m_iValue)
+        Unk7F1B0780();
+
+    if (pEntity)
+        delete pEntity;
+    if (oNearby.ppNodes)
+        delete[] oNearby.ppNodes;
+
+    Unk7F1B002C();
+}
+
+// Unk7F1B002C looks for nodes around a node at most this many...
+static TINT s_iSegmentMaxNodes = 200;
+// ...this far around each of 17 points (the node, then two rings of 8).
+static TFLOAT s_fSegmentRange = 30.0f;
+
+void AAINetwork::Unk7F1B002C()
+{
+    if ((TINT)m_pNodes->Size() <= 0)
+        return;
+
+    T2DList<SegmentEntry> oOpen;
+    T2DList<SegmentEntry> oClosed;
+    SegmentEntry *pEntry;
+
+    T2SList<AAINode>::Iterator it = m_pNodes->Begin();
+    T2SList<AAINode>::Iterator end = m_pNodes->End();
+    for (; it != end; it++) {
+        pEntry = new SegmentEntry;
+        AAINode *pNode = it;
+        pEntry->m_pNode = pNode;
+        pNode->SetSegmentID(0xFE);
+        oOpen.PushBack(pEntry);
+    }
+
+    // The first node starts segment 0.
+    pEntry = oOpen.PopBack();
+    TUINT8 uiNextSegment = 1;
+    pEntry->m_pNode->SetSegmentID(0);
+    oClosed.PushBack(pEntry);
+
+    T2DList<SegmentEntry>::Iterator itClosed;
+    T2DList<SegmentEntry>::Iterator itClosedEnd;
+    T2DynamicVector<AAINode *> oUnused(&lbl_80197624, 0x40, 0x40);
+    TINT iNumNodes = m_pNodes->Size();
+    ClosestNodes oNearNodes;
+    TINT iCount = 0;
+
+    while (!oOpen.IsEmpty()) {
+        pEntry = oOpen.PopBack();
+        TBOOL bFound = TFALSE;
+
+        // The node, then 8 points at twice the range around it, then 8 at
+        // four times.
+        static TVector4 s_aOffsets[17] = {
+            TVector4(0.0f, 0.0f, 0.0f, 1.0f),   TVector4(1.0f, 0.0f, 0.0f, 1.0f),
+            TVector4(-1.0f, 0.0f, 0.0f, 1.0f),  TVector4(0.0f, 0.0f, 1.0f, 1.0f),
+            TVector4(0.0f, 0.0f, -1.0f, 1.0f),  TVector4(1.0f, 0.0f, 1.0f, 1.0f),
+            TVector4(-1.0f, 0.0f, 1.0f, 1.0f),  TVector4(1.0f, 0.0f, -1.0f, 1.0f),
+            TVector4(-1.0f, 0.0f, -1.0f, 1.0f), TVector4(2.0f, 0.0f, 0.0f, 1.0f),
+            TVector4(-2.0f, 0.0f, 0.0f, 1.0f),  TVector4(0.0f, 0.0f, 2.0f, 1.0f),
+            TVector4(0.0f, 0.0f, -2.0f, 1.0f),  TVector4(2.0f, 0.0f, 2.0f, 1.0f),
+            TVector4(-2.0f, 0.0f, 2.0f, 1.0f),  TVector4(2.0f, 0.0f, -2.0f, 1.0f),
+            TVector4(-2.0f, 0.0f, -2.0f, 1.0f),
+        };
+
+        // Joins the segment of a nearby node it can reach...
+        for (TINT i = 0; i <= 16; i++) {
+            oNearNodes.Clear();
+            AAINode *pNode = pEntry->m_pNode;
+            const TVector4 &rPosition = pNode->m_vPosition;
+            TVector4 vSearch = rPosition + s_aOffsets[i] * s_fSegmentRange * 2.0f;
+            GetClosestNodes(vSearch, oNearNodes, s_iSegmentMaxNodes, s_fSegmentRange, 0xFF);
+
+            for (TINT j = 0; j < oNearNodes.Size(); j++) {
+                AAINode *pOther = oNearNodes.At(j).pNode;
+                if (pOther->m_uiSegmentID != 0xFE &&
+                    Unk7F1AE83C(pEntry->m_pNode, pOther, pOther->m_uiSegmentID)) {
+                    pEntry->m_pNode->SetSegmentID(pOther->m_uiSegmentID);
+                    bFound = TTRUE;
+                    break;
+                }
+            }
+            if (bFound)
+                break;
+        }
+
+        // ...or of any node done so far, or else starts a new one.
+        if (!bFound) {
+            itClosed = oClosed.Begin();
+            itClosedEnd = oClosed.End();
+            for (; itClosed != itClosedEnd; itClosed++) {
+                AAINode *pOther = itClosed->m_pNode;
+                if (Unk7F1AE83C(pEntry->m_pNode, pOther, pOther->m_uiSegmentID)) {
+                    pEntry->m_pNode->SetSegmentID(pOther->m_uiSegmentID);
+                    bFound = TTRUE;
+                    break;
+                }
+            }
+            if (!bFound)
+                pEntry->m_pNode->SetSegmentID(uiNextSegment++);
+        }
+
+        oClosed.PushBack(pEntry);
+        if (++iCount > 40)
+            iCount = 0;
+    }
+
+    oClosed.DeleteAll();
+    oOpen.DeleteAll();
+}
+
+// Unk7F1B0888's limits: the shortest edge (squared) and the biggest area.
+static TFLOAT s_fMinEdgeSq = 0.25f;
+static TFLOAT s_fMaxArea = 4.0f;
+
+// The distance within which a node stops Unk7F1B0888 placing another (read
+// from .sdata2).
+extern const TFLOAT g_fPlaceNodeRange __asm__("lbl_801981CC");
+
+void AAINetwork::Unk7F1B0888(TVector3 **a_ppVertices, const TMatrix44 &a_rcTransform, TBOOL a_bSplit)
+{
+    // Only floors.
+    TPlane oPlane;
+    oPlane.Unk7F2948EC(*a_ppVertices[0], *a_ppVertices[1], *a_ppVertices[2]);
+    TVector4 vNormal;
+    vNormal.AsVector3() = oPlane.m_Normal;
+    TVector4 vWorldNormal;
+    TMatrix44::Unk7F293658(vWorldNormal, a_rcTransform, vNormal);
+    if (vWorldNormal.y > -g_fProbeGroundCos)
+        return;
+
+    if (TVector3::DistanceSq(*a_ppVertices[0], *a_ppVertices[1]) <= s_fMinEdgeSq)
+        return;
+    if (TVector3::DistanceSq(*a_ppVertices[1], *a_ppVertices[2]) <= s_fMinEdgeSq)
+        return;
+    if (TVector3::DistanceSq(*a_ppVertices[2], *a_ppVertices[0]) <= s_fMinEdgeSq)
+        return;
+
+    // Heron's formula.
+    TFLOAT fA = TVector3::Distance(*a_ppVertices[0], *a_ppVertices[1]);
+    TFLOAT fB = TVector3::Distance(*a_ppVertices[1], *a_ppVertices[2]);
+    TFLOAT fC = TVector3::Distance(*a_ppVertices[2], *a_ppVertices[0]);
+    TFLOAT fS = (fA + fB + fC) * 0.5f;
+    TFLOAT fArea = Unk7F312088(fS * (fS - fA) * (fS - fB) * (fS - fC));
+
+    if (!(fArea <= s_fMaxArea)) {
+        TVector3 vMiddle(0.0f, 0.0f, 0.0f);
+        for (TINT i = 0; i < 3; i++)
+            vMiddle += *a_ppVertices[i];
+        vMiddle.x *= 0.33333334f;
+        vMiddle.y *= 0.33333334f;
+        vMiddle.z *= 0.33333334f;
+
+        TVector3 *apPart[3];
+        apPart[2] = &vMiddle;
+        apPart[0] = a_ppVertices[0];
+        apPart[1] = a_ppVertices[1];
+        Unk7F1B0888(apPart, a_rcTransform, TTRUE);
+        apPart[0] = a_ppVertices[1];
+        apPart[1] = a_ppVertices[2];
+        Unk7F1B0888(apPart, a_rcTransform, TTRUE);
+        apPart[0] = a_ppVertices[2];
+        apPart[1] = a_ppVertices[0];
+        Unk7F1B0888(apPart, a_rcTransform, TTRUE);
+    } else {
+        TVector3 avWorld[3];
+        TVector4 vMiddle(0.0f, 0.0f, 0.0f, 1.0f);
+        for (TINT i = 0; i < 3; i++) {
+            Unk7F2935F4(avWorld[i], a_rcTransform, *a_ppVertices[i]);
+            vMiddle.AsVector3() += avWorld[i];
+        }
+        vMiddle.Multiply(0.33333334f);
+
+        if (GetClosestNode(vMiddle, g_fPlaceNodeRange, TNULL, 0) == TNULL) {
+            AAINode *pNode = CreateNode();
+            pNode->m_vPosition = vMiddle;
+            pNode->SetFlag(2);
+            AAINodeHash::GetSingleton()->Hash(pNode);
+        }
+    }
+}
+
+void AAINetwork::Unk7F1B0C34()
+{
+    // The nodes placed before.
+    T2SList<AAINode>::Iterator it = m_pNodes->Begin();
+    T2SList<AAINode>::Iterator itNode = TNULL;
+    while (it != T2SList<AAINode>::Iterator(m_pNodes->End())) {
+        itNode = it;
+        AAINode *pNode = it;
+        it++;
+
+        if (pNode->IsFlagged(2)) {
+            m_pNodes->Erase(itNode);
+            if (pNode)
+                delete pNode;
+        }
+    }
+
+    // Not used.
+    static TVector4 s_vDown(0.0f, -1.0f, 0.0f, 1.0f);
+
+    T2SList<ATerrainSection>::Iterator itSection = ATerrainInterface::GetSingleton()->m_llSections3C.Begin();
+    T2SList<ATerrainSection>::Iterator itEnd = ATerrainInterface::GetSingleton()->m_llSections3C.End();
+    TINT iSection = 0;
+    for (; itSection != itEnd; itSection++, iSection++) {
+        if (lbl_8012DC1C.m_iValue != -1 && iSection != lbl_8012DC1C.m_iValue)
+            continue;
+
+        TUnk7F067DE0 *pList = &itSection->m_oList28E4;
+        if (pList->m_pSet == TNULL)
+            continue;
+
+        TINT iNumMeshes = pList->m_pSet->m_iNumMeshes88;
+        TVector4 avUnused[3];
+        avUnused[0].Set(0.0f, 0.0f, 0.0f, 1.0f);
+        avUnused[1].Set(0.0f, 0.0f, 0.0f, 1.0f);
+        avUnused[2].Set(0.0f, 0.0f, 0.0f, 1.0f);
+
+        for (TINT i = 0; i < iNumMeshes; i++) {
+            TModelCollisionData *pMesh = pList->Unk7F067E30(i);
+            TINT iNumTriangles = (TINT)pMesh->m_uiNumIndices / 3;
+            TMatrix44 mTransform;
+            pList->Unk7F068230(pMesh->m_iBoneID, &mTransform);
+
+            for (TINT j = 0; j < iNumTriangles; j++) {
+                TINT iGroup = pMesh->Unk7F2A4EE0(j);
+                if (pMesh->m_vecCollGroups[iGroup].uiUnk3 & 9) {
+                    TVector3 *apVertices[3];
+                    pMesh->Unk7F2A4F5C(j, (void **)apVertices);
+                    Unk7F1B0888(apVertices, mTransform, TFALSE);
+                }
+            }
+        }
+    }
 }
 
 void AAINetwork::Unk7F1B059C(AAINode *a_pNode)

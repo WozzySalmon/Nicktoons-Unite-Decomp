@@ -50,6 +50,11 @@ public:
     // The typed node (OpenToshi's T2DList<T>::Node): no data of its own.
     class Node : public T2GenericDList::Node {};
 
+    // Empty, as in OpenBarnyard (it only asserts that the list is empty):
+    // a local list then takes its stack slot where it is declared
+    // (AAINetwork::Unk7F1B002C).
+    ~T2DList() {}
+
     class Iterator {
     public:
         Iterator() : m_pNode(TNULL) {}

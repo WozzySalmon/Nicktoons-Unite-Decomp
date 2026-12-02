@@ -18,6 +18,8 @@ class ACameraCollisionEdge;
 class TUnk7F2A2D4C;
 class TResource;
 class TUnk7F0674F8;
+class TModelCollisionData;
+class TMatrix44;
 
 class TUnk7F05F25C {
 public:
@@ -52,6 +54,13 @@ public:
     static TUnk801958A0 *ms_pSingleton __asm__("lbl_801958A0");
 };
 
+// An entry of the collision set: one collision mesh of a model.
+class TUnk7F06741C {
+public:
+    // The model's collision mesh (fn_7F06741C).
+    TModelCollisionData *Unk7F06741C() __asm__("fn_7F06741C");
+};
+
 // The 0x94-byte collision set built by fn_7F067434; its virtual slot at
 // +0x90 is fn_7F06745C.
 class TUnk7F067434 {
@@ -60,7 +69,10 @@ public:
     void Unk7F0674F8(void *a_pObject) __asm__("fn_7F0674F8");
     void Unk7F00FCC8() __asm__("fn_7F00FCC8");
     virtual void Unk7F06745C(TINT a_iMode) __asm__("fn_7F06745C");
-    TUINT8 m_aUnk00[0x90];
+    TUINT8 m_aUnk00[0x4];              // 0x0
+    TUnk7F06741C *m_apMeshes04[0x21]; // 0x4
+    TINT m_iNumMeshes88;               // 0x88
+    TUINT8 m_aUnk8C[0x4];              // 0x8C
 };
 
 // The 0x10-byte list built by fn_7F067DE0.
@@ -69,7 +81,13 @@ public:
     TUnk7F067DE0() __asm__("fn_7F067DE0");
     void Unk7F067E24(TUnk7F067434 *a_pSet, TUnk7F0674F8 *a_pEntity) __asm__("fn_7F067E24");
     void Unk7F067DFC(TINT a_iMode) __asm__("fn_7F067DFC");
-    TUINT8 m_aUnk00[0x10];
+    // The set's collision mesh a_iIndex.
+    TModelCollisionData *Unk7F067E30(TINT a_iIndex) __asm__("fn_7F067E30");
+    // The world matrix of bone a_iBone of the entity (-1: the entity's own).
+    void Unk7F068230(TINT a_iBone, TMatrix44 *a_pOut) __asm__("fn_7F068230");
+    TUINT8 m_aUnk00[0x8];       // 0x0
+    TUnk7F067434 *m_pSet;       // 0x8: set by Unk7F067E24
+    TUnk7F0674F8 *m_pEntity;    // 0xC: set by Unk7F067E24
 };
 
 

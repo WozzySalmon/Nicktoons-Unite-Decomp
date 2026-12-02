@@ -4,6 +4,7 @@
 #include "toshi/TSingleton.h"
 #include "toshi/TMemory.h"
 #include "toshi/T2SList.h"
+#include "toshi/T2DList.h"
 #include "toshi/T2Vector.h"
 #include "toshi/T2SortedVector.h"
 #include "toshi/T2SortedList.h"
@@ -12,6 +13,9 @@
 #include "toshi/TVector4.h"
 #include "game/AConsoleVar.h"
 #include "game/AAINode.h"
+
+class TVector3;
+class TMatrix44;
 
 class ANTWorldEntity;
 class TString8;
@@ -60,6 +64,14 @@ public:
     typedef T2SortedVector<SortedNodeRef, T2Vector<SortedNodeRef, MAX_NODES>, SortNodeByDist> ClosestNodes;
 
     // The link builder's list of candidate nodes.
+    // An entry of Unk7F1B002C's two node lists. The empty destructor makes
+    // the list's DeleteAll test each entry for TNULL before freeing it, as
+    // the original's copy does.
+    struct SegmentEntry : public T2DList<SegmentEntry>::Node {
+        ~SegmentEntry() {}
+        AAINode *m_pNode; // 0x8
+    };
+
     struct NodeArray {
         AAINode **ppNodes;  // 0x0
         TINT iNumNodes;     // 0x4
@@ -150,9 +162,21 @@ public:
     void Unk7F1AFBB8(TFLOAT a_fDeltaTime);
     // Deletes the links flagged 1 of every node.
     void Unk7F1AFBBC();
-    // The editor's Auto Build and Auto Place Nodes buttons.
-    void Unk7F1AFD24() __asm__("fn_7F1AFD24");
+    // The editor's Auto Build button: links every node to the nearby nodes
+    // that a probe entity can move to, then calls Unk7F1B002C.
+    void Unk7F1AFD24();
+    // Gives every node a segment: nodes that can reach each other share one.
+    void Unk7F1B002C() __asm__("fn_7F1B002C");
+    // The editor's Auto Place Nodes button: deletes the nodes it placed
+    // before (flag 2), then places nodes on the floors of the terrain's
+    // collision meshes (only section network_build_segment, unless -1).
     void Unk7F1B0C34() __asm__("fn_7F1B0C34");
+    // Places a node at the middle of a floor triangle (one that faces up
+    // enough, with no edge of 0.5 units or less) if no node is within 1.25
+    // units; a triangle bigger than 4 square units is split in three at its
+    // middle first. a_bSplit (unused) is set for the parts.
+    void Unk7F1B0888(TVector3 **a_ppVertices, const TMatrix44 &a_rcTransform, TBOOL a_bSplit)
+        __asm__("fn_7F1B0888");
     // Deletes the nodes flagged 2.
     void Unk7F1AFC2C();
     // Deletes every link.

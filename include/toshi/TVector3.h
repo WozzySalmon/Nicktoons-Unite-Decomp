@@ -21,6 +21,24 @@ public:
 
     TFLOAT MagnitudeSq() const { return x * x + y * y + z * z; }
 
+    // OpenBarnyard's inline helpers.
+    void Add(const TVector3 &a_rcVec)
+    {
+        x += a_rcVec.x;
+        y += a_rcVec.y;
+        z += a_rcVec.z;
+    }
+    void operator+=(const TVector3 &a_rcVec) { Add(a_rcVec); }
+    // OpenBarnyard's is (a_rcVec2 - a_rcVec1).MagnitudeSq(); through a
+    // temporary vector, GCC stores it to the stack.
+    static TFLOAT DistanceSq(const TVector3 &a_rcVec1, const TVector3 &a_rcVec2)
+    {
+        TFLOAT fX = a_rcVec2.x - a_rcVec1.x;
+        TFLOAT fY = a_rcVec2.y - a_rcVec1.y;
+        TFLOAT fZ = a_rcVec2.z - a_rcVec1.z;
+        return fX * fX + fY * fY + fZ * fZ;
+    }
+
     // The game has no copy of the TSTRIPPED functions (see Defines.h): only
     // their constants are in the file's .rodata (1.0f before Normalize's
     // constants; 0.0f, 1.0f, then 1.0f between them and
