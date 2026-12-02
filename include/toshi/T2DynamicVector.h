@@ -62,7 +62,7 @@ class T2DynamicVector : public T2GenericDynamicVector {
 public:
     class Iterator {
     public:
-        Iterator() {}
+        Iterator() : m_iIndex(0), m_pVector(TNULL) {}
         Iterator(const Iterator &a_rOther)
             : m_iIndex(a_rOther.m_iIndex), m_pVector(a_rOther.m_pVector)
         {
@@ -122,6 +122,8 @@ public:
     // Instantiated out of line by the unit that uses it (AInputMapManager).
     TINT Capacity() const;
     TBOOL IsEmpty() const;
+    T &Back();
+    void PopBack();
     Iterator Begin();
     Iterator End();
     Iterator Insert(const Iterator &a_rIt, const T &a_rItem);
@@ -197,6 +199,18 @@ template <class T>
 TBOOL T2DynamicVector<T>::IsEmpty() const
 {
     return m_iNumElements == 0;
+}
+
+template <class T>
+T &T2DynamicVector<T>::Back()
+{
+    return *((T *)m_poElements + (m_iNumElements - 1));
+}
+
+template <class T>
+void T2DynamicVector<T>::PopBack()
+{
+    m_iNumElements--;
 }
 
 template <class T>

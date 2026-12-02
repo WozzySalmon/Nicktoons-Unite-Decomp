@@ -43,6 +43,13 @@ public:
 
     typedef T2SortedVector<SortedNodeRef, T2Vector<SortedNodeRef, MAX_NODES>, SortNodeByDist> ClosestNodes;
 
+    // The link builder's list of candidate nodes.
+    struct NodeArray {
+        AAINode **ppNodes;  // 0x0
+        TINT iNumNodes;     // 0x4
+        TINT iMaxNodes;     // 0x8
+    };
+
     // The most nodes a network file can hold (the size of Load's table from
     // a node's id to the node).
     enum { MAX_FILE_NODES = 32000 };
@@ -118,10 +125,16 @@ public:
     void Unk7F1AFC2C();
     // Deletes every link.
     void Unk7F1AFCB4();
-    // Deletes every link of a_pNode (not decompiled yet).
-    void Unk7F1B059C(AAINode *a_pNode) __asm__("fn_7F1B059C");
-    // Deletes the links flagged 1 of a_pNode (not decompiled yet).
-    void Unk7F1B0608(AAINode *a_pNode) __asm__("fn_7F1B0608");
+    // Deletes every link of a_pNode.
+    void Unk7F1B059C(AAINode *a_pNode);
+    // Deletes the links flagged 1 of a_pNode.
+    void Unk7F1B0608(AAINode *a_pNode);
+    // Deletes the nodes without links, and the nodes whose only link goes
+    // to a node with only that link.
+    void Unk7F1B0780();
+    // Adds to a_pNearby the nodes within 4 units of a_pNode that aren't
+    // linked to it (and aren't flagged 0x10).
+    void Unk7F1B06A8(AAINode *a_pNode, NodeArray *a_pNearby);
 
     // Replaces the network with the one in the file; TFALSE when the file
     // can't be loaded.

@@ -13,7 +13,6 @@
 #include "game/ARandom.h"
 #include "game/TUnk80195C40.h"
 #include "game/TUnk80195D14.h"
-#include "game/TUnk7F0B4748.h"
 #include "game/TUnk7F0B475CList.h"
 #include "game/TUnk7F0AEAF8.h"
 #include "game/TUnk7F2913C4.h"
@@ -107,11 +106,6 @@ void APlayerSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
     AAISchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
 }
 
-TUnk7F0B4748::TUnk7F0B4748(TUnk7F0B4748Vector *a_pVector)
-{
-    m_iIndex = 0;
-    m_pVector = a_pVector;
-}
 void TUnk7F0B475CList::AddImpl(ANTWorldEntity **a_ppEntity)
 {
     TINT iCount = ++m_iCount;
@@ -276,8 +270,8 @@ TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
         return bFound;
     }
     case 0xBC: {
-        TUnk7F0B4748 oBegin(&m_pUnk40->m_oLinks);
-        AAILink *pRecord = oBegin.m_pVector->m_pElements[oBegin.m_iIndex];
+        T2DynamicVector<AAILink *>::Iterator oBegin = m_pUnk40->m_oLinks.Begin();
+        AAILink *pRecord = oBegin.Value();
         AAINode *pWanted = pRecord->m_pNodeA;
         if (m_pUnk40 == pWanted)
             pWanted = pRecord->m_pNodeB;

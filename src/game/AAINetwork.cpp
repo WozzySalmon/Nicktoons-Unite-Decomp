@@ -408,3 +408,80 @@ void AAINetwork::Unk7F1AFCB4()
     for (; it != end; it++)
         Unk7F1B059C(it);
 }
+
+void AAINetwork::Unk7F1B059C(AAINode *a_pNode)
+{
+    T2DynamicVector<AAILink *> &rLinks = a_pNode->m_oLinks;
+    // The original builds this iterator and doesn't use it.
+    T2DynamicVector<AAILink *>::Iterator it = rLinks.Begin();
+
+    while (!rLinks.IsEmpty()) {
+        AAILink *pLink = rLinks.Back();
+        rLinks.PopBack();
+        DeleteLink(pLink);
+    }
+}
+
+void AAINetwork::Unk7F1B0608(AAINode *a_pNode)
+{
+    T2DynamicVector<AAILink *> &rLinks = a_pNode->m_oLinks;
+
+    if (!rLinks.IsEmpty()) {
+        // The original builds these two iterators and doesn't use them.
+        T2DynamicVector<AAILink *>::Iterator it = rLinks.Begin();
+        T2DynamicVector<AAILink *>::Iterator itEnd;
+
+        for (TINT i = 0; i < rLinks.Size(); i++) {
+            AAILink *pLink = rLinks[i];
+            if (pLink->IsFlagged(1)) {
+                DeleteLink(pLink);
+                i--;
+            }
+        }
+    }
+}
+
+void AAINetwork::Unk7F1B06A8(AAINode *a_pNode, NodeArray *a_pNearby)
+{
+    T2SList<AAINode>::Iterator it = m_pNodes->Begin();
+    T2SList<AAINode>::Iterator end = m_pNodes->End();
+    for (; it != end; it++) {
+        AAINode *pNode = it;
+
+        if (pNode == a_pNode || pNode->IsFlagged(0x10))
+            continue;
+        // The original reads 16.0f from .sdata2 (lbl_801981C0); this
+        // compile puts the literal in .rodata, the only difference.
+        if (TVector4::DistanceSq(pNode->m_vPosition, a_pNode->m_vPosition) > 16.0f)
+            continue;
+        if (a_pNode->GetLinkTo(pNode) != TNULL)
+            continue;
+
+        a_pNearby->ppNodes[a_pNearby->iNumNodes++] = pNode;
+    }
+}
+
+void AAINetwork::Unk7F1B0780()
+{
+    T2SList<AAINode>::Iterator it = m_pNodes->Begin();
+    T2SList<AAINode>::Iterator itNode = TNULL;
+
+    while (it != T2SList<AAINode>::Iterator(m_pNodes->End())) {
+        itNode = it;
+        AAINode *pNode = it;
+        it++;
+
+        if (pNode->m_oLinks.IsEmpty()) {
+            m_pNodes->Erase(itNode);
+            if (pNode)
+                delete pNode;
+        }
+
+        if (pNode->m_oLinks.Size() == 1) {
+            AAILink *pLink = pNode->m_oLinks.Begin().Value();
+            AAINode *pOther = (pNode == pLink->m_pNodeA) ? pLink->m_pNodeB : pLink->m_pNodeA;
+            if (pOther->m_oLinks.Size() == 1)
+                DeleteNode(pNode);
+        }
+    }
+}

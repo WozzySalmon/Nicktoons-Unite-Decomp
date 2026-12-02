@@ -191,36 +191,26 @@ void APropAnemone::Unk7F15A3D4(TINT a_iState)
     if (pFound == TNULL)
         return;
 
-    TUnk7F0B4748Vector *pVector = &pFound->m_oLinks;
-    TUnk7F0B4748 oBegin(pVector);
-    TUnk7F0B4748 oEnd(pVector, 1);
+    T2DynamicVector<AAILink *> *pVector = &pFound->m_oLinks;
+    T2DynamicVector<AAILink *>::Iterator oBegin = pVector->Begin();
+    T2DynamicVector<AAILink *>::Iterator oEnd = pVector->End();
 
     while (oBegin != oEnd) {
-        AAILink *pElement = oBegin.m_pVector->m_pElements[oBegin.m_iIndex];
-        if (a_iState == 1) {
-            pElement->m_uiFlags |= 0x10;
-        } else {
-            TINT iFlags = pElement->m_uiFlags;
-            iFlags &= ~0x10;
-            pElement->m_uiFlags = (TUINT8)iFlags;
-        }
-        oBegin.m_iIndex++;
+        AAILink *pElement = oBegin.Value();
+        if (a_iState != 1)
+            pElement->SetFlag(0x10);
+        else
+            pElement->ClearFlag(0x10);
+        ++oBegin;
     }
 
+    AAINode *pNode = m_pFound;
     if (m_iUnk1AC != 0)
-        m_pFound->m_uiFlags |= 8;
-    else {
-        TINT iFlags = m_pFound->m_uiFlags;
-        iFlags &= ~8;
-        m_pFound->m_uiFlags = (TUINT16)iFlags;
-    }
+        pNode->SetFlag(8);
+    else
+        pNode->ClearFlag(8);
 }
 
-TUnk7F0B4748::TUnk7F0B4748(TUnk7F0B4748Vector *a_pVector, TINT a_iEnd)
-{
-    m_iIndex = a_pVector->m_iNumElements;
-    m_pVector = a_pVector;
-}
 
 // Inline: the original emits these after the static initialiser, in this
 // order (slot 48, then slot 47, then slot 85).

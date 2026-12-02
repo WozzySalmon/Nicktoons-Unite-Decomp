@@ -4,6 +4,7 @@
 #include "toshi/TVector4.h"
 #include "toshi/T2SList.h"
 #include "toshi/TSingleton.h"
+#include "toshi/T2DynamicVector.h"
 
 class AAINode;
 
@@ -28,6 +29,8 @@ public:
     }
 
     TBOOL IsFlagged(TUINT8 a_uiFlag) const { return (m_uiFlags & a_uiFlag) != 0; }
+    void SetFlag(TUINT8 a_uiFlag) { m_uiFlags |= a_uiFlag; }
+    void ClearFlag(TUINT8 a_uiFlag) { m_uiFlags &= ~a_uiFlag; }
 
     // Stale for a_fTime seconds (the path finder avoids it meanwhile).
     void SetStale(TFLOAT a_fTime) __asm__("fn_7F1B4A4C");
@@ -40,16 +43,6 @@ public:
     TUINT8 m_uiMoveType; // 0xD: MOVETYPE
     TUINT8 m_aUnk0E[2];  // 0xE..0xF
     TFLOAT m_fUnk10;     // 0x10
-};
-
-// The node's link vector at +0x20 (a T2DynamicVector<AAILink *>; the
-// units that read it still use this view of it).
-class TUnk7F0B4748Vector {
-public:
-    TUINT8 m_aUnk00[0x8];   // 0x0..0x7
-    TINT m_iNumElements;    // 0x8
-    TUINT8 m_aUnk0C[0x4];   // 0xC..0xF
-    AAILink **m_pElements;  // 0x10
 };
 
 // A node of the AI network (OpenToshi's AAINode), 0x40 bytes: an element
@@ -71,8 +64,7 @@ public:
 
     TUINT8 m_aUnk04[0xC];          // 0x04..0x0F
     TVector4 m_vPosition;          // 0x10
-    TUnk7F0B4748Vector m_oLinks;   // 0x20..0x33
-    TUINT8 m_aUnk34[0x4];          // 0x34..0x37
+    T2DynamicVector<AAILink *> m_oLinks; // 0x20..0x37
     TUINT16 m_uiID;                // 0x38
     TUINT8 m_uiSegmentID;          // 0x3A: nodes of different segments aren't connected
     TUINT8 m_aUnk3B;               // 0x3B

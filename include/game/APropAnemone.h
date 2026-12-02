@@ -4,7 +4,7 @@
 #include "game/APropTramp.h"
 #include "game/ATimmyWeapon.h"
 #include "game/AAINetwork.h"
-#include "game/TUnk7F0B4748.h"
+#include "game/AAINode.h"
 
 // An anemone prop (0x1B0 bytes), as decompiled in src/game/APropAnemone.cpp.
 // It plays one of two named animations according to whether a property is
