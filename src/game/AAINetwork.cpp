@@ -5,10 +5,12 @@
 // links itself by probing the world between nearby nodes.
 #include <new>
 #include "game/AAINetwork.h"
+#include "game/AAIMoveProbe.h"
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk80196104.h"
 #include "game/Unk7F28E5DC.h"
 #include "toshi/T2GlobalAllocator.h"
+#include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 #include "toshi/TString8.h"
 #include "toshi/TTRB.h"
@@ -781,6 +783,38 @@ void AAINetwork::Unk7F1B0780()
             AAINode *pOther = (pNode == pLink->m_pNodeA) ? pLink->m_pNodeB : pLink->m_pNodeA;
             if (pOther->m_oLinks.Size() == 1)
                 DeleteNode(pNode);
+        }
+    }
+}
+
+void AAINetwork::Unk7F1B0ED0(AAINode *a_pNode, NodeArray *a_pNearby, ANTWorldEntity *a_pProbeEntity)
+{
+    a_pProbeEntity->m_iUnk24 = 0x41;
+    AAIMoveProbe *pProbe = a_pProbeEntity->m_oComponents.m_pMoveProbe;
+    TVector4 vToOther;
+    TVector4 vToNode;
+
+    for (TINT i = 0; i < a_pNearby->iNumNodes; i++) {
+        AAINode *pOther = a_pNearby->ppNodes[i];
+        vToOther = pOther->m_vPosition;
+        vToNode = a_pNode->m_vPosition;
+        if (pProbe->CheckGroundMove(a_pNode->m_vPosition, vToOther, 2) == 5 &&
+            pProbe->CheckGroundMove(pOther->m_vPosition, vToNode, 2) == 5) {
+            TFLOAT fRise1 = vToOther.y - pOther->m_vPosition.y;
+            TFLOAT fRise2 = vToNode.y - pOther->m_vPosition.y;
+
+            if (TMath::Abs(fRise1) > a_pProbeEntity->Unk7F084640()->y * 2.0f)
+                continue;
+            if (TMath::Abs(fRise2) > a_pProbeEntity->Unk7F084640()->y * 2.0f)
+                continue;
+
+            AAILink *pLink = CreateLink(a_pNode, pOther);
+            pLink->SetFlag(7);
+        } else if (pProbe->CheckJumpMove(a_pNode->m_vPosition, pOther->m_vPosition, 2) == 5 &&
+                   pProbe->CheckJumpMove(pOther->m_vPosition, a_pNode->m_vPosition, 2) == 5) {
+            AAILink *pLink = CreateLink(a_pNode, pOther);
+            pLink->m_uiMoveType = AAILink::MOVETYPE_Jump;
+            pLink->SetFlag(7);
         }
     }
 }

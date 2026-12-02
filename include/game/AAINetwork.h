@@ -163,6 +163,9 @@ public:
     // Adds to a_pNearby the nodes within 4 units of a_pNode that aren't
     // linked to it (and aren't flagged 0x10).
     void Unk7F1B06A8(AAINode *a_pNode, NodeArray *a_pNearby);
+    // Links a_pNode to each node of a_pNearby that a_pProbeEntity's move
+    // probe can walk to and back (within twice its height), or else jump.
+    void Unk7F1B0ED0(AAINode *a_pNode, NodeArray *a_pNearby, ANTWorldEntity *a_pProbeEntity);
 
     // Replaces the network with the one in the file; TFALSE when the file
     // can't be loaded.
