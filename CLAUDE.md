@@ -118,6 +118,11 @@ Middleware at the end of `.vmtext` (rough ranges, out of scope):
   code proves what it is — never from caller guesses alone. Name C library
   functions only from a byte-for-byte newlib 1.8.2 match (`tools/libc_match.py`)
   or written proof from its disassembly.
+- **No codegen hacks:** never use `volatile` locals (non-MMIO), register pins
+  (`register ... asm("rN")`), `noinline`, `#pragma optimize`, inline-asm
+  barriers, or per-file/per-method compiler flag overrides to force a match.
+  Write clean, natural C++; if a function is still off by a few instructions,
+  leave it `NonMatching` with a note instead of faking a match.
 - **Keep docs separated:** keep `CLAUDE.md` to durable repo-wide facts and
   rules. Put general ProDG compiler/linker rules in `docs/prodg_notes.md`,
   engine-wide Toshi conventions in `docs/toshi_engine.md`, and per-unit
