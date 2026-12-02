@@ -11474,3 +11474,20 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
 - `game/AVladSchedule.cpp` and `game/AVladBehaviour.cpp` are now linked (Matching), all functions VERIFIED.
   - AVladSchedule slot 17 (`Unk7F1C0358`): no initial `fDelta = 0.0f` (the 0.0 constant is only loaded in the ternary's else arm); the compare is `if (!(fTime <= fDelta * x))` (the `cror un,eq,lt`); case 0x7A falls through into the shared `if (Unk7F0C7660()) C58(a_iUnk, 0)` of cases 0x10/0x77-0x79/0x7B/0x7C; case 9 does `if ((flags & 1) || Unk7F0C7660()) C58(9, 0);` and falls through into `default:` (the base-class call).
   - AVladBehaviour slot 14: the float tests are `m_fUnk18 > 0.0f` and `m_fUnk18 = 0.2f` (not 0.2 / -1.0). The `.rodata` is `0.0, 0.2, -1.0`: the -1.0f comes from a dead-stripped function (`TSTRIPPED static AVladBehaviour_StrippedMinusOne`). The vtable at 0x80053D10 (in AEntityHash.cpp's range) was renamed `_vt.12TUnk7F076068`, so slot 67 and the `_GLOBAL_` functions verify.
+
+- `toshi/TCameraObject.cpp` is linked (15 of 15 match). The centre setters
+  needed `CamMin`/`CamMax` written as `if (!(a >= b)) return b; return a;`
+  (early return of the second argument, not a preset pointer): the clamp then
+  keeps its pointer in r11 and copies it to r10 for the second clamp, as the
+  original does. SetFOV still verifies with it. No data other than `.rodata`.
+- `toshi/TViewport.cpp` constructor `fn_7F2B1F6C`: 2 instructions differ now
+  (was 10). `TViewportBase` holds only the first word, the render-context
+  pointer and the colour bytes (colour stores in order 0..3); the four BOOL
+  words at 0xC-0x1C moved into `TViewport` and are set in its initialiser
+  list. That fixed the register choice and the vtable-store position. What
+  still differs: the original loads `-1.0f` (`lfs`) before `mr r3,r31` on the
+  first `SetWidth` call, ours after. Variants tried without effect: locals,
+  explicit `TViewport::`, a literal (CSEs into f31), a non-const extern, the
+  float read directly (CSEs), store order permutations. The `-1.0f` is defined
+  at the end of the file (`const TFLOAT lbl_800B126C[] = { -1.0f };`) so the
+  `.rodata` size (0x98) matches; link is blocked only on that constructor.

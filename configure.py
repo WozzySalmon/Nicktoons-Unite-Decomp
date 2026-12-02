@@ -858,7 +858,7 @@ config.libs = [
             Object(NonMatching, "toshi/TUnk7F28DF4C.cpp"),
             Object(Matching, "toshi/TApplication.cpp"),
             Object(Matching, "toshi/TBitArray.cpp"),
-            Object(NonMatching, "toshi/TCameraObject.cpp"),
+            Object(Matching, "toshi/TCameraObject.cpp"),
             Object(Matching, "toshi/TDebug.cpp"),
             Object(Matching, "toshi/TDList.cpp"),
             Object(Matching, "toshi/TEvent.cpp"),

@@ -28,27 +28,16 @@ class TViewportBase {
 public:
     TViewportBase()
     {
-        m_bInViewport = TFALSE;
         m_pUnk00 = TNULL;
         m_pRenderCtx = TNULL;
-        m_bAllowBackgroundClear = TTRUE;
-        m_aUnk10 = TTRUE;
-        m_aUnk14 = TTRUE;
-        m_aUnk18 = TTRUE;
+        m_aColour[0] = 0;
         m_aColour[1] = 0;
         m_aColour[2] = 0;
         m_aColour[3] = 0;
-        m_aColour[0] = 0;
     }
-
-    void *m_pUnk00;             // 0x0
-    TRenderContext *m_pRenderCtx; // 0x4
-    TUINT8 m_aColour[4];        // 0x8
-    TBOOL m_bAllowBackgroundClear; // 0xC
-    TBOOL m_aUnk10;             // 0x10
-    TBOOL m_aUnk14;             // 0x14
-    TBOOL m_aUnk18;             // 0x18
-    TBOOL m_bInViewport;        // 0x1C
+    void *m_pUnk00;
+    TRenderContext *m_pRenderCtx;
+    TUINT8 m_aColour[4];
 };
 
 // The GameCube TViewport (OpenBarnyard's TViewport: the same members at
@@ -110,6 +99,11 @@ public:
     TFLOAT Unk7F2B251C() __asm__("fn_7F2B251C");
     TFLOAT Unk7F2B2528() __asm__("fn_7F2B2528");
 
+    TBOOL m_bAllowBackgroundClear; // 0xC
+    TBOOL m_aUnk10;             // 0x10
+    TBOOL m_aUnk14;             // 0x14
+    TBOOL m_aUnk18;             // 0x18
+    TBOOL m_bInViewport;        // 0x1C
     TUnk7F2B3F60 m_oRenderContext; // 0x20
 };
 

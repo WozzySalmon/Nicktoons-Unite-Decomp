@@ -15,7 +15,9 @@ inline TFLOAT GetMinusOne() { return lbl_800B126C[0]; }
 
 
 
-TViewport::TViewport(TBOOL a_bFlag) : m_oRenderContext(TRenderInterface::GetSingleton())
+TViewport::TViewport(TBOOL a_bFlag)
+    : m_bAllowBackgroundClear(TTRUE), m_aUnk10(TTRUE), m_aUnk14(TTRUE), m_aUnk18(TTRUE), m_bInViewport(TFALSE),
+      m_oRenderContext(TRenderInterface::GetSingleton())
 {
 
 
@@ -159,3 +161,5 @@ void TViewport::End()
     EndSKU();
     m_bInViewport = TFALSE;
 }
+
+const TFLOAT lbl_800B126C[] = { -1.0f };

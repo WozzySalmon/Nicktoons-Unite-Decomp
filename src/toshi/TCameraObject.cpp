@@ -1,8 +1,6 @@
 // Unit 0x7F2A3C18-0x7F2A40E0 (was the start of game/Unk7F2A3C18.cpp):
-// TCameraObject (include/toshi/TCameraObject.h), as in OpenBarnyard. 13 of
-// 15 functions match: in SetProjectionCentreX/Y the original keeps the
-// first clamp's pointer in r11 and copies it to r10 for the second; every
-// Min/Max form tried here builds it in r0/r9 (6 instructions differ).
+// TCameraObject (include/toshi/TCameraObject.h), as in OpenBarnyard. All 15
+// functions match and the unit is linked.
 
 #include <new>
 #include "toshi/TCameraObject.h"
@@ -16,19 +14,15 @@ extern "C" TFLOAT fn_7F3125F4(TFLOAT a_fValue);
 template <class T>
 static inline const T &CamMax(const T &a_rA, const T &a_rB)
 {
-    const T *p = &a_rA;
-    if (!(a_rA >= a_rB))
-        p = &a_rB;
-    return *p;
+    if (!(a_rA >= a_rB)) return a_rB;
+    return a_rA;
 }
 
 template <class T>
 static inline const T &CamMin(const T &a_rA, const T &a_rB)
 {
-    const T *p = &a_rA;
-    if (!(a_rA <= a_rB))
-        p = &a_rB;
-    return *p;
+    if (!(a_rA <= a_rB)) return a_rB;
+    return a_rA;
 }
 
 static inline TFLOAT DegToRad(TFLOAT a_fDeg)
