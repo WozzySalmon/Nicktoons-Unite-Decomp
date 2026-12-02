@@ -15,6 +15,8 @@
 #include "game/AModelInstance.h"
 #include "game/TUnk7F2A7624.h"
 #include "toshi/TMemory.h"
+#include "game/ARandom.h"
+#include "game/TUnk801956B8.h"
 #include "toshi/TMath.h"
 #include "toshi/TString8.h"
 #include "toshi/TSkeleton.h"
@@ -79,6 +81,10 @@ public:
 };
 
 extern const TFLOAT lbl_801984EC;
+
+extern "C" TFLOAT fn_7F312088(TFLOAT a_fValue);
+// TUnk801956B8::Unk7F02F6F4, which returns the rumble handle.
+TINT Unk7F02F6F4Handle(TUnk801956B8 *a_pThis, TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("Unk7F02F6F4__12TUnk801956B8iiiii");
 
 // Float globals of other units.
 extern TFLOAT lbl_80195988;
@@ -1080,4 +1086,46 @@ TINT TUnk80195960::Unk7F071978(const TVector4 *a_pPosition, TINT *a_piOut, TFLOA
     if (iResult == 2)
         *a_pfOut = 1.0f - fBest0 / (fBest0 + fBest1);
     return iResult;
+}
+
+void TUnk80195960::Unk7F071FC8()
+{
+    if (m_iUnk3C0 > 0) {
+        TFLOAT fTotal = 0.0f;
+        TVector4 vCamera = ((ACamera *)m_pUnk164)->m_vUnk40;
+        TINT i;
+        for (i = 0; i < m_iUnk3C0; i++) {
+            TVector4 vDelta = m_aUnk1E0[i].m_vUnk00;
+            vDelta.x = vDelta.x - vCamera.x;
+            vDelta.y = vDelta.y - vCamera.y;
+            vDelta.z = vDelta.z - vCamera.z;
+            if (!(vDelta.MagnitudeSq() >= m_aUnk1E0[i].m_fUnk1C)) {
+                TFLOAT fDistance = fn_7F312088(vDelta.MagnitudeSq());
+                if (!(fDistance >= m_aUnk1E0[i].m_fUnk14))
+                    fTotal += m_aUnk1E0[i].m_fValue;
+                else
+                    fTotal += m_aUnk1E0[i].m_fValue * fn_7F312088(1.0f - (fDistance - m_aUnk1E0[i].m_fUnk14) / (m_aUnk1E0[i].m_fUnk18 - m_aUnk1E0[i].m_fUnk14));
+            }
+        }
+        TRandom &rRandom = TSingleton<ARandom>::ms_pSingleton->m_oRandom;
+        TFLOAT fZ = rRandom.GetFloatMinMax(-1.0f, 1.0f) * fTotal * 0.2f;
+        TFLOAT fX = rRandom.GetFloatMinMax(-1.0f, 1.0f) * fTotal * 0.2f;
+        TFLOAT fY = rRandom.GetFloatMinMax(-1.0f, 1.0f) * fTotal * 0.2f;
+        TMatrix44 oMatrix = TMatrix44::IDENTITY;
+        oMatrix.Unk7F293218(fX);
+        oMatrix.Unk7F293358(fY);
+        oMatrix.Unk7F2932B8(-fZ);
+        ((ACamera *)m_pUnk164)->Unk7F01F8B4(*(TVector4 *)&oMatrix);
+        for (i = 0; i <= 3; i++) {
+            if (m_aiUnk550[i] == -1)
+                m_aiUnk550[i] = Unk7F02F6F4Handle(TUnk801956B8::ms_pSingleton, i, 2, 2, 1, 1);
+        }
+        return;
+    }
+    for (TINT i = 0; i < 4; i++) {
+        if (m_aiUnk550[i] != -1) {
+            TUnk801956B8::ms_pSingleton->Unk7F02F6A8(m_aiUnk550[i]);
+            m_aiUnk550[i] = -1;
+        }
+    }
 }
