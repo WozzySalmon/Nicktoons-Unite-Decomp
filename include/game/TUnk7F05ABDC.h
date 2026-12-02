@@ -1,0 +1,41 @@
+#ifndef GAME_TUNK7F05ABDC_H
+#define GAME_TUNK7F05ABDC_H
+
+#include "toshi/Defines.h"
+#include "toshi/T2DynamicVector.h"
+#include "toshi/TString8.h"
+#include "toshi/TVector3.h"
+
+class TManagedModel;
+class TUnk7F0674F8;
+
+// A loaded model with its list of AModelInstance references (0x58 bytes,
+// vtable at 0x54), made from a model file name. Its code is in
+// game/Unk7F055728.cpp (fn_7F05ABDC, the constructor with the first
+// argument, and fn_7F05AD30, the one without). The name is from the
+// address; nothing in the game names it.
+class TUnk7F05ABDC {
+public:
+    TUnk7F05ABDC(TINT a_iFromFile, const TCHAR *a_szFile, const TString8 &a_rName) __asm__("fn_7F05ABDC");
+    virtual ~TUnk7F05ABDC();
+
+    // Makes the short (at most 8 characters) model name out of a path.
+    static void Unk7F05B3CC(const TString8 &a_rPath, TString8 &a_rOut) __asm__("fn_7F05B3CC");
+    TManagedModel *Unk7F05AFAC(TINT a_iUnk, const TString8 &a_rPath) __asm__("fn_7F05AFAC");
+    TManagedModel *Unk7F05B034(const TString8 &a_rPath) __asm__("fn_7F05B034");
+    void Unk7F05AF0C() __asm__("fn_7F05AF0C");
+    void Unk7F05AF44() __asm__("fn_7F05AF44");
+
+    TINT m_iUnk00;                     // 0x0: a running number
+    TManagedModel *m_pModel;           // 0x4
+    TString8 m_oName;                  // 0x8
+    T2GenericDynamicVector m_oRefs;    // 0x14
+    TVector3 m_vUnk2C;                 // 0x2C
+    TVector3 m_vUnk38;                 // 0x38
+    TINT m_iUnk44;                     // 0x44: a 0x94-byte collision entity
+    TINT m_iUnk48;                     // 0x48
+    TINT m_iUnk4C;                     // 0x4C
+    TINT m_iUnk50;                     // 0x50
+};
+
+#endif

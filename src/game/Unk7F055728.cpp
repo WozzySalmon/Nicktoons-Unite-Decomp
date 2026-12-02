@@ -6,6 +6,8 @@
 #include "game/TUnk7F057970.h"
 #include "game/TUnk80195870.h"
 #include "game/ACamera.h"
+#include "game/TUnk7F05ABDC.h"
+#include "toshi/TManagedModel.h"
 #include "toshi/TDebug.h"
 #include "toshi/T2DList.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -1479,3 +1481,101 @@ T2GenericDList *Unk7F05AAA0(T2GenericDList *a_pList)
 }
 
 const TCHAR *Unk7F05ABD4(const TTextureEntry *a_pEntry) { return a_pEntry->m_szName; }
+
+// The game's running number for these models.
+extern TINT lbl_80195878 __asm__("lbl_80195878");
+
+// Makes the model's short name from a path: the part after the last slash,
+// up to the first underscore, at most 8 characters.
+void TUnk7F05ABDC::Unk7F05B3CC(const TString8 &a_rPath, TString8 &a_rOut)
+{
+    TString8 oPath(a_rPath, TNULL);
+    if (oPath.Length() > 8) {
+        TINT iFound = 0;
+        TINT iSlash;
+        do {
+            iSlash = iFound;
+            iFound = oPath.Find("\\", iSlash + 1);
+        } while (iFound >= 0);
+        TINT iStart = iSlash;
+        do {
+            iSlash = iStart;
+            iStart = oPath.Find('/', iSlash + 1);
+        } while (iStart >= 0);
+        if (iSlash < 0 || iSlash >= oPath.Length() - 1)
+            iSlash = 0;
+        TINT iFirst = iSlash + 1;
+        TINT iEnd = oPath.Find('_', iFirst);
+        if (iEnd < 0)
+            iEnd = oPath.Length() - 1;
+        TINT iCount = iEnd - iFirst;
+        if (iCount <= 0) {
+            iCount = 8;
+            iFirst = 0;
+        } else if (iCount > 8) {
+            iCount = 8;
+        }
+        a_rOut.Copy(oPath.m_pBuffer + iFirst, iCount);
+    } else {
+        a_rOut = oPath;
+    }
+}
+
+// Loads the model for a path (the one with a number).
+TManagedModel *TUnk7F05ABDC::Unk7F05AFAC(TINT a_iUnk, const TString8 &a_rPath)
+{
+    TString8 oShort((T2Allocator *)TNULL);
+    Unk7F05B3CC(a_rPath, oShort);
+    TManagedModel *pModel = new TManagedModel;
+    if (pModel != TNULL)
+        pModel->Create2((void *)a_iUnk);
+    return pModel;
+}
+
+// Loads the model for a path (a lower-case name ending in ".trb").
+TManagedModel *TUnk7F05ABDC::Unk7F05B034(const TString8 &a_rPath)
+{
+    TString8 oShort((T2Allocator *)TNULL);
+    Unk7F05B3CC(a_rPath, oShort);
+    TManagedModel *pModel = new TManagedModel;
+    if (pModel != TNULL) {
+        TString8 oFile(a_rPath, TNULL);
+        oFile.MakeLower();
+        if (oFile.Find(".trb", 0) < 0)
+            oFile.Concat(".trb", -1);
+        pModel->Create(oFile);
+    }
+    return pModel;
+}
+
+// The vtable-less base of the reference vector (0x14 + 0x14 is its vptr).
+TUnk7F05ABDC::TUnk7F05ABDC(TINT a_iFromFile, const TCHAR *a_szFile, const TString8 &a_rName)
+    : m_oName(a_rName, TNULL), m_oRefs(&lbl_80197624, 0x20, 0x20, 4)
+{
+    m_iUnk00 = lbl_80195878;
+    m_iUnk4C = a_iFromFile;
+    m_iUnk50 = a_iFromFile;
+    m_vUnk2C = TVector3::VEC_ZERO;
+    m_vUnk38 = TVector3::VEC_ZERO;
+    m_iUnk44 = 0;
+    m_iUnk48 = 0;
+    if (a_iFromFile == 0) {
+        m_pModel = Unk7F05B034(a_rName);
+    } else {
+        TString8 oShort((T2Allocator *)TNULL);
+        Unk7F05B3CC(a_rName, oShort);
+        m_pModel = new TManagedModel;
+    }
+    lbl_80195878++;
+    if (a_iFromFile == 0)
+        Unk7F05AF44();
+}
+
+// Lets go of the collision entity (and makes it again if it was asked for).
+void TUnk7F05ABDC::Unk7F05AF0C()
+{
+    if (m_iUnk4C != 0) {
+        m_iUnk4C = 0;
+        Unk7F05AF44();
+    }
+}
