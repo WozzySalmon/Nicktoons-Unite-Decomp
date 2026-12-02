@@ -11804,3 +11804,34 @@ them, probably `Unk7F21863C`, not to this unit.
   - `TRandom::RandRaw` now returns `m_pRandrsl[m_uiRndCnt]` after the counter store: ProDG then keeps `&m_pRandrsl` in a register across draws exactly as the original (the long-standing "r29" difference in the particle emitters, shields, ACrystalIce). `GetFloatSigned()` ([-1, 1) with the 2^-30 constant) added to TRandom.h.
   - `Unk12` (slot 12, defaults reset): loops match, the 28 default stores differ in order/registers (a hill-climb over statement order got 67 -> 60 differing). `Spawn` (fn_7F226A8C): 435/435 instructions, 89 differ; the original's frame has 0x40 more bytes of stack below the vector temporaries. `Unk13` (slot 13, `fn_7F228200`, returns TBOOL: the update with a 6-way easing switch for the live count, a respawn loop, the age/colour/physics loop and a restart loop) is written (1209 of 1209 instructions, about 1000 differ: the original keeps `bFinished` in r14 and `bFadeColour` on the stack, ours the reverse, and the frame is 0x18 smaller, so everything after the prologue shifts). `Spawn`'s extra 0x40 bytes of frame were not explained (an `operator*` by-value step vector only added copies).
 
+- `game/Unk7F1CAEC0.cpp` (new, NonMatching): the in-game (pause) menu's screens
+  and the weapon upgrade screen's info element. 44 of 102 functions VERIFY,
+  7 more match but are UNVERIFIED (unnamed callees or vtable data), 51 not
+  done or differing.
+  - `TUnk7F1CAEC0` (include/game/TUnk7F1CAEC0.h, vtable `lbl_80098F10`): the
+    base of the in-game menu screens, the pause-menu twin of the front end's
+    `TUnk7F00B270` (data first, so the vtable pointer is at 0x11C; two 0x40-char
+    text buffers at 0x18 and 0x98). Constructor, destructor, Unk01 (colours),
+    SwitchTo, SetDevice, ProcessInput, music/sound-group helpers,
+    Unk7F1CB7D0, Rebuild and the small virtuals verify. `Unk7F1CB8A8` needs
+    `const TFLOAT fScale = 1.0f` declared after the element delete.
+  - Screens (include/game/TUnk7F1CBB30.h, TUnk7F1CEA3C.h): options screen
+    `TUnk7F1CBB30` (with its save object `TUnk7F1CBA30`), `TUnk7F1CD46C`,
+    `TUnk7F1CDE44`, and the start-up screens `TUnk7F1CEA3C`/`TUnk7F1CE4A4`.
+    Their constructors want `m_pSelf = this` stored last in the body; callbacks
+    taking the screen as the entry data are static functions taking a struct
+    whose first word is the screen.
+  - `TUnk7F1CF054` (the 0xEC-byte info element, AWeaponUpgradeState.h):
+    constructor, destructor, Unk11 (6 instructions differ: `lis`/`li` order),
+    Unk13, `Unk7F1CFEBC`, `Unk7F1CFF98`. `TUnk7F1D0668`'s Push, GetCount and At
+    verify (the stack is now in include/game/TUnk7F1D0668.h).
+    `TUnk7F1CEFE4::Unk11` takes (command, event); `TUnk7F1CF054::Unk14` is
+    slot 14 (takes the index, returns int).
+  - `ASoundManager` now declares eight placeholder virtuals (its vtable is
+    real; slot 7 is the per-frame update the info element calls) and
+    `GetMusicMode()` (0xAAF24 into the object).
+  - Not started: the big functions `fn_7F1CBC00` (options screen build, 513
+    instructions), `fn_7F1CC56C` (666), `fn_7F1CD594` (364), `fn_7F1CF350`,
+    `fn_7F1CF844`, `fn_7F1CFB28`, `fn_7F1D0050`, `fn_7F1D035C`, and the
+    second start-up screen family (`lbl_800994C0`: `fn_7F1CE810`,
+    `fn_7F1CE898`, `fn_7F1CE928`, `fn_7F1CE6C4`, `fn_7F1CE5C4`).
