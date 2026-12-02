@@ -58,6 +58,8 @@ public:
     // One of the renderer's system resources (OpenBarnyard's
     // GetSystemResource; 0x1B is the texture factory).
     TResource *GetSystemResource(TINT a_eResource) __asm__("fn_7F2B1430");
+    // Stores a resource as one of the system resources (the same numbering).
+    void SetSystemResource(TResource *a_pResource, TINT a_eResource) __asm__("fn_7F2B0DCC");
     // Makes a resource of a class, gives it a name and attaches it to a
     // parent (OpenBarnyard's CreateResource).
     TResource *CreateResource(const TClass *a_pClass, const TCHAR *a_szName, TResource *a_pParent)

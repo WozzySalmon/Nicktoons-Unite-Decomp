@@ -26,6 +26,11 @@
 #include "game/AGUITextureFactory.h"
 #include "game/TUnk7F060BF0.h"
 #include "game/TUnk7F062634.h"
+#include "game/TUnk7F0613D4.h"
+#include "toshi/TVertexFactoryResourceInterface.h"
+#include "toshi/TIndexFactoryResourceInterface.h"
+#include "toshi/TScene.h"
+#include "dolphin/gx.h"
 #include "toshi/TRenderGCInterface.h"
 #include "toshi/TUnk7F2B45F4.h"
 
@@ -132,8 +137,7 @@ TUnk7F05EF50::TUnk7F05EF50()
 
 TUnk7F05EF50::~TUnk7F05EF50()
 {
-    if (TUnk80195870::ms_pSingleton)
-        delete TUnk80195870::ms_pSingleton;
+    delete TUnk80195870::ms_pSingleton;
     if (lbl_80195844)
         lbl_80195844->Unk7F053870(3);
     Unk7F05F45C();
@@ -931,4 +935,236 @@ OwnerStack *TUnk7F0628F4::Unk7F062B1C()
         m_oFree.Push(pOwner);
     }
     return pStack;
+}
+
+// --- The copy-out viewport (the loading screen's) and the renderer's resources.
+
+// More of Nintendo's GX library; no names are known.
+void Unk8003C9A0(TUINT8 *a_pRegion, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4) __asm__("fn_8003C9A0");
+void Unk8003E728(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4, TFLOAT a_f5, TFLOAT a_f6) __asm__("fn_8003E728");
+void Unk8001FBC0(void *a_pMatrix, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4, TFLOAT a_f5, TFLOAT a_f6) __asm__("fn_8001FBC0");
+void Unk8003E340(void *a_pMatrix, TINT a_iType) __asm__("fn_8003E340");
+void Unk8001FA40(void *a_pMatrix) __asm__("fn_8001FA40");
+void Unk8003E508(void *a_pMatrix, TINT a_iUnk) __asm__("fn_8003E508");
+void Unk8003D93C(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_8003D93C");
+void Unk8003A6FC() __asm__("fn_8003A6FC");
+void Unk8003A720() __asm__("fn_8003A720");
+void Unk8003AF68(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_8003AF68");
+void Unk8003B018(TUINT16 a_i0, TUINT16 a_i1, TINT a_i2, TINT a_i3) __asm__("fn_8003B018");
+void Unk8003B8C4(TINT a_i0, TINT a_i1) __asm__("fn_8003B8C4");
+void Unk8003C1F4(void *a_p0, TINT a_i1, TUINT16 a_i2, TUINT16 a_i3, TINT a_i4, TINT a_i5, TINT a_i6, TINT a_i7) __asm__("fn_8003C1F4");
+void Unk8003C488(void *a_p0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3) __asm__("fn_8003C488");
+void Unk8003C788(void *a_p0, TINT a_i1) __asm__("fn_8003C788");
+void Unk8003DFD0(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3);
+void GXInitTexCacheRegion(TUINT8 *a_pRegion, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5);
+
+extern TUINT8 lbl_80125780[] __asm__("lbl_80125780");
+extern TUINT8 lbl_801257E0[] __asm__("lbl_801257E0");
+extern TUINT8 lbl_801257F0[] __asm__("lbl_801257F0");
+
+TUnk7F0613D4::TUnk7F0613D4()
+    : TViewport(TTRUE)
+{
+    TINT iOffset = 0;
+    TINT iSize = 0x80000;
+    TUINT8 *pRegion = lbl_80125780;
+    do {
+        GXInitTexCacheRegion(pRegion, 0, iOffset, 0, iSize, 0);
+        pRegion += 0x10;
+        iSize += 0x8000;
+        iOffset += 0x8000;
+    } while (pRegion <= lbl_80125780 + 0x50);
+    m_iWidth = 0x280;
+    m_iHeight = 0x1C0;
+    Unk8003C9A0(lbl_801257E0, 0x4B800, 0x1A400, 0xCB800, 0x1A400);
+    Unk8003C9A0(lbl_801257F0, 0x65C00, 0x1A400, 0xE5C00, 0x1A400);
+    TINT iWidth = m_iWidth;
+    TINT iHeight = m_iHeight;
+    TINT iHalfWidth = static_cast<TINT>(static_cast<TFLOAT>(iWidth) * 0.5f);
+    m_aiWidth[1] = iHalfWidth;
+    m_aiWidth[0] = iHalfWidth;
+    m_aiX[0] = 0;
+    m_aiX[1] = 0;
+    m_aiY[0] = 0;
+    m_aiWidth[4] = iWidth;
+    m_aiHeight[0] = iHeight;
+    m_aiX[1] = 0;
+    TINT iHalfHeight = static_cast<TINT>(static_cast<TFLOAT>(iHeight) * 0.5f);
+    m_aiY[1] = 0;
+    m_aiHeight[1] = iHalfHeight;
+    TINT iQuarterWidth = static_cast<TINT>(static_cast<TFLOAT>(iHalfWidth) * 0.5f);
+    m_aiWidth[2] = iQuarterWidth;
+    TINT iQuarterHeight = static_cast<TINT>(static_cast<TFLOAT>(iHalfHeight) * 0.5f);
+    m_aiHeight[2] = iQuarterHeight;
+    m_aiHeight[3] = iQuarterHeight;
+    m_aiHeight[4] = iQuarterHeight;
+    TINT iEighthWidth = static_cast<TINT>(static_cast<TFLOAT>(iQuarterWidth) * 0.5f);
+    m_aiX[2] = iHalfWidth + iEighthWidth;
+    m_aiY[3] = iEighthWidth;
+    TINT iEighthHeight = static_cast<TINT>(static_cast<TFLOAT>(iQuarterHeight) * 0.5f);
+    m_aiX[3] = iEighthHeight;
+    m_aiY[4] = static_cast<TINT>(static_cast<TFLOAT>(iEighthWidth) * 0.5f);
+    m_aiHeight[4] = static_cast<TINT>(static_cast<TFLOAT>(iEighthHeight) * 0.5f);
+}
+
+TUnk7F0613D4::~TUnk7F0613D4()
+{
+}
+
+void TUnk7F0613D4::BeginSKU()
+{
+}
+
+void TUnk7F0613D4::ChangeSKU(ChangeEvent *a_pEvent)
+{
+}
+
+void TUnk7F0613D4::Unk05()
+{
+}
+
+void TUnk7F0613D4::Unk06()
+{
+}
+
+void TUnk7F0613D4::Unk7F061CC8()
+{
+    Unk8003AD0C(0);
+    Unk8003DA04(7, 0x80, 1, 0, 0);
+    Unk8003D93C(0, 0, 0);
+    Unk8003D93C(1, 0, 0);
+    TINT iHeight = m_iHeight;
+    Unk8003BEBC(0, 0, 0, 1, 1, 0, 2);
+    Unk8003BEBC(2, 0, 1, 1, 0, 0, 2);
+    TFLOAT fWidth = 640.0f;
+    TFLOAT fHeight = static_cast<TFLOAT>(iHeight);
+    Unk8003E728(1.0f, 1.0f, fWidth, fHeight, 0.0f, 1.0f);
+    TUINT8 aProjection[0x30];
+    TUINT8 aIdentity[0x30];
+    Unk8001FBC0(aProjection, 0.0f, fHeight, 0.0f, fWidth, 0.0f, -16777215.0f);
+    Unk8003E340(aProjection, 1);
+    Unk8001FA40(aIdentity);
+    Unk8003E508(aIdentity, 0);
+    Unk8003E4B8(reinterpret_cast<TUnk30 *>(aIdentity), 0);
+    Unk80039764(1, 9, 1, 3, 0);
+    Unk80039764(1, 0xD, 1, 4, 0);
+    Unk80039764(1, 0xB, 1, 5, 0);
+    Unk8003A21C(1);
+    Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);
+    Unk8003BE80(1);
+    Unk8003DC70(1);
+    Unk8003D640(0, 0);
+    Unk8003DAD4(0, 0, 0, 4);
+    Unk8003DFD0(1, 4, 5, 0xF);
+    Unk8003972C();
+    Unk80038EA4(9, 1);
+    Unk80038EA4(0xB, 1);
+    Unk80038EA4(0xD, 1);
+}
+
+void TUnk7F0613D4::Unk7F061F18(TINT a_iIndex, TUINT8 a_ucAlpha)
+{
+    Unk7F061F68(m_aiX[a_iIndex], m_aiY[a_iIndex], m_aiWidth[a_iIndex], m_aiHeight[a_iIndex], a_ucAlpha, 0.0f, 0.0f);
+}
+
+void TUnk7F0613D4::Unk7F061F68(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TUINT8 a_ucAlpha, TFLOAT a_fU, TFLOAT a_fV)
+{
+    TFLOAT fU2 = a_fU + 1.0f;
+    TINT iRight = a_iX + a_iWidth - 1;
+    TINT iBottom = a_iY + a_iHeight - 1;
+    TINT iLeft = a_iX - 1;
+    TINT iTop = a_iY - 1;
+    TFLOAT fV2 = a_fV + 1.0f;
+    Unk8003A6FC();
+    Unk8003A720();
+    Unk8003AAEC(0x80, 1, 4);
+    GXFIFO *pFIFO = reinterpret_cast<GXFIFO *>(0xCC000000);
+    TUINT32 uiAlpha = a_ucAlpha;
+    TINT aiX[4] = { iLeft, iRight, iRight, iLeft };
+    TINT aiY[4] = { iTop, iTop, iBottom, iBottom };
+    TFLOAT afU[4] = { a_fU, fU2, fU2, a_fU };
+    TFLOAT afV[4] = { a_fV, a_fV, fV2, fV2 };
+    for (TINT i = 0; i < 4; i++) {
+        *reinterpret_cast<volatile TUINT16 *>(&pFIFO->m_oData) = aiX[i];
+        *reinterpret_cast<volatile TUINT16 *>(&pFIFO->m_oData) = aiY[i];
+        *reinterpret_cast<volatile TUINT16 *>(&pFIFO->m_oData) = 0;
+        *reinterpret_cast<volatile TUINT8 *>(&pFIFO->m_oData) = 0xFF;
+        *reinterpret_cast<volatile TUINT8 *>(&pFIFO->m_oData) = 0xFF;
+        *reinterpret_cast<volatile TUINT8 *>(&pFIFO->m_oData) = 0xFF;
+        *reinterpret_cast<volatile TUINT8 *>(&pFIFO->m_oData) = uiAlpha;
+        pFIFO->m_oData.m_fValue = afU[i];
+        pFIFO->m_oData.m_fValue = afV[i];
+    }
+}
+
+void TUnk7F0613D4::Unk7F0620B0(TINT a_iIndex, TINT a_iObject, TINT a_iMode, TINT a_iUnk)
+{
+    TINT iFormat = 5;
+    TINT iWidth;
+    TINT iHeight;
+    TINT iFlag;
+    if (a_iIndex != 0)
+        iFormat = 4;
+    if (a_iMode == 1) {
+        iFlag = 1;
+        iWidth = static_cast<TINT>(static_cast<TFLOAT>(m_aiWidth[a_iIndex]) * 0.5f);
+        iHeight = static_cast<TINT>(static_cast<TFLOAT>(m_aiHeight[a_iIndex]) * 0.5f);
+    } else {
+        iWidth = m_aiWidth[a_iIndex];
+        iHeight = m_aiHeight[a_iIndex];
+        iFlag = 0;
+    }
+    Unk8003AF68(m_aiX[a_iIndex], m_aiY[a_iIndex], m_aiWidth[a_iIndex], m_aiHeight[a_iIndex], a_iUnk);
+    Unk8003B018(iWidth, iHeight, iFormat, iFlag);
+    Unk8003B8C4(m_iUnk530, 0);
+    Unk8003A6FC();
+    TUINT8 *pObject = &m_aObjects[a_iObject][0];
+    Unk8003C1F4(pObject, m_iUnk530, iWidth, iHeight, iFormat, 0, 0, 0);
+    Unk8003C488(pObject, 1, 1, 0, 0, 0, 0.0f, 0.0f, 0.0f);
+    Unk8003C788(pObject, 0);
+}
+
+TBOOL TUnk7F062284::Unk7F062284()
+{
+    TRenderGCInterface *pRender = new TRenderGCInterface;
+    *reinterpret_cast<TINT *>(&pRender->m_aUnk04[4]) = 0;
+    pRender->Unk10();
+    pRender->Unk03();
+    Unk7F062310();
+    return TTRUE;
+}
+
+TBOOL TUnk7F062284::Unk7F062310()
+{
+    TRenderInterface *pRender = TRenderInterface::ms_pSingleton;
+    pRender->SetSystemResource(pRender->CreateResource(&TNullResource::ms_oClass, "VFactories", TNULL), 0);
+    TVertexFactoryFormat oFormat;
+    const TClass *pVertexClass = TClass::Find("TVertexFactoryResource", TNULL);
+    TResource *pVertexFactory = pRender->CreateResource(pVertexClass, "VFSYSVNDUV1", pRender->GetSystemResource(0));
+    pRender->SetSystemResource(pVertexFactory, 1);
+    oFormat.m_uiNumStreams = 3;
+    oFormat.m_aStreamFormats[0].m_uiVertexSize = 0xC;
+    oFormat.m_aStreamFormats[0].m_Unk = 0;
+    oFormat.m_aStreamFormats[1].m_uiVertexSize = 4;
+    oFormat.m_aStreamFormats[1].m_Unk = 0;
+    oFormat.m_aStreamFormats[2].m_uiVertexSize = 8;
+    oFormat.m_aStreamFormats[2].m_Unk = 0;
+    static_cast<TVertexFactoryResourceInterface *>(pVertexFactory)->Create(&oFormat, 10000, 0);
+    pRender->SetSystemResource(pRender->CreateResource(&TNullResource::ms_oClass, "Shaders", TNULL), 0xB);
+    pRender->SetSystemResource(pRender->CreateResource(&TNullResource::ms_oClass, "IFactories", TNULL), 9);
+    const TClass *pIndexClass = TClass::Find("TIndexFactoryResource", TNULL);
+    pRender->SetSystemResource(pRender->CreateResource(pIndexClass, "IFSYS", pRender->GetSystemResource(9)), 0xA);
+    TIndexFactoryFormat oIndexFormat;
+    oIndexFormat.m_uiIndexSize = 6;
+    static_cast<TIndexFactoryResourceInterface *>(pRender->GetSystemResource(0xA))->Create(&oIndexFormat, 10000, 0);
+    TResource *pStorage = pRender->CreateResource(&TNullResource::ms_oClass, "Storage", TNULL);
+    pRender->SetSystemResource(pStorage, 0x15);
+    pRender->SetSystemResource(pRender->CreateResource(&TNullResource::ms_oClass, "Meshes", pStorage), 0x16);
+    pRender->SetSystemResource(pRender->CreateResource(&TNullResource::ms_oClass, "Textures", pStorage), 0x17);
+    pRender->SetSystemResource(pRender->CreateResource(&TNullResource::ms_oClass, "Sounds", pStorage), 0x18);
+    pRender->SetSystemResource(pRender->CreateResource(&TNullResource::ms_oClass, "GFXFiles", pStorage), 0x19);
+    TResource *pScene = pRender->CreateResource(&TScene::ms_oClass, "Scene", TNULL);
+    pRender->SetSystemResource(pScene, 0x1A);
+    pScene->Create();
+    return TTRUE;
 }

@@ -1,0 +1,56 @@
+#ifndef GAME_TUNK7F0613D4_H
+#define GAME_TUNK7F0613D4_H
+
+#include "toshi/TViewport.h"
+
+// A GameCube texture cache region (0x10 bytes, Nintendo's GXTexRegion).
+struct TUnk7F0613D4Region {
+    TUINT8 m_aUnk00[0x10];
+};
+
+// The copy-out viewport of the loading screen: a TViewport whose vtable is
+// lbl_8004F8D8. Its five pieces of the screen (x, width, y, height, 5 each)
+// and the 0x20-byte GX texture objects they are drawn with come after the
+// base class's data at 0x434. The code is in src/game/Unk7F05EF50.cpp.
+class TUnk7F0613D4 : public TViewport {
+public:
+    TUnk7F0613D4() __asm__("fn_7F0613D4");
+    virtual ~TUnk7F0613D4();
+
+    // Slot 2 (BeginSKU), 4, 5 and 6 are empty; slot 3 does the copy.
+    virtual void BeginSKU();
+    virtual void EndSKU() __asm__("fn_7F0616E8");
+    virtual void ChangeSKU(ChangeEvent *a_pEvent);
+    virtual void Unk05();
+    virtual void Unk06();
+
+    // Sets the GX state for the piece drawing.
+    void Unk7F061CC8() __asm__("fn_7F061CC8");
+    // Draws piece a_iIndex with a colour.
+    void Unk7F061F18(TINT a_iIndex, TUINT8 a_ucAlpha) __asm__("fn_7F061F18");
+    // Draws one rectangle as a quad.
+    void Unk7F061F68(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TUINT8 a_ucAlpha, TFLOAT a_fU, TFLOAT a_fV)
+        __asm__("fn_7F061F68");
+    // Sets up the copy of piece a_iIndex into texture object a_iObject.
+    void Unk7F0620B0(TINT a_iIndex, TINT a_iObject, TINT a_iMode, TINT a_iUnk) __asm__("fn_7F0620B0");
+
+    TUINT8 m_aUnk434[0xC];     // 0x434
+    TINT m_aiX[5];             // 0x440
+    TINT m_aiWidth[5];         // 0x454
+    TINT m_aiY[5];             // 0x468
+    TINT m_aiHeight[5];        // 0x47C
+    TUINT8 m_aObjects[5][0x20]; // 0x490
+    TINT m_iUnk530;            // 0x530
+    TINT m_iWidth;             // 0x534
+    TINT m_iHeight;            // 0x538
+};
+
+// Creates the renderer and its system resources (the two functions at the
+// end of the unit, called when the application starts).
+class TUnk7F062284 {
+public:
+    TBOOL Unk7F062284() __asm__("fn_7F062284");
+    TBOOL Unk7F062310() __asm__("fn_7F062310");
+};
+
+#endif
