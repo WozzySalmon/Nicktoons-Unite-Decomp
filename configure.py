@@ -421,6 +421,7 @@ config.libs = [
             Object(Matching, "game/ALineShaderHAL.cpp"),
             Object(Matching, "game/AGUIEffectManager.cpp"),
             Object(Matching, "game/ACameraCollisionEdge.cpp"),
+            Object(NonMatching, "game/Unk7F06FAC0.cpp"),
             Object(NonMatching, "game/AParticleEmitLine.cpp"),
             Object(NonMatching, "game/AWeaponFlareGun.cpp"),
             Object(NonMatching, "game/AParticleEmitCone.cpp"),
