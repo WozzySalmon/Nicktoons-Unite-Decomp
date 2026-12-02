@@ -337,6 +337,8 @@ public:
     void Unk7F05724C() __asm__("fn_7F05724C");
     void Unk7F05633C(TFLOAT a_fDeltaTime) __asm__("fn_7F05633C");
     void Unk7F0566D0(TINT a_iUnk, TFLOAT a_fDeltaTime) __asm__("fn_7F0566D0");
+    static void Unk7F0574E4(const TCHAR *a_szPath) __asm__("fn_7F0574E4");
+    static void Unk7F0578B0() __asm__("fn_7F0578B0");
     void Unk7F055888() __asm__("fn_7F055888");
     void Unk7F055F20(TINT a_iUnk) __asm__("fn_7F055F20");
     void Unk7F055F70() __asm__("fn_7F055F70");

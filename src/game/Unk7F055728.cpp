@@ -6,6 +6,7 @@
 #include "game/TUnk7F057970.h"
 #include "game/TUnk80195870.h"
 #include "game/ACamera.h"
+#include "toshi/TTRB.h"
 #include "game/ASSeqController.h"
 #include "game/ATerrainInterface.h"
 #include "game/TUnk80195C20.h"
@@ -250,6 +251,7 @@ void TUnk7F055728::Unk7F057484()
 }
 
 extern TUnk80195864 *lbl_80195864 __asm__("lbl_80195864");
+extern TUINT8 lbl_800B7FA0[] __asm__("lbl_800B7FA0");
 
 // Sets the context's ambient colour from the first packed colour.
 void TUnk7F055728::Unk7F057580()
@@ -673,4 +675,32 @@ void TUnk7F055728::Unk7F057650()
                      (TFLOAT)(TINT)lbl_80195864->m_aucDest0[2] * (1.0f / 255.0f), 0.0f);
     mColour.AsBasisVector4(BASISVECTOR_RIGHT) = vColour;
     pRenderer->SetLightColourMatrix(mColour);
+}
+
+extern TTRB *lbl_80195860 __asm__("lbl_80195860");
+
+// Loads the level's lighting file (its "Main" symbol is the lighting
+// object) and applies it; if the load fails the file is dropped again.
+void TUnk7F055728::Unk7F0574E4(const TCHAR *a_szPath)
+{
+    Unk7F0578B0();
+    lbl_80195860 = new TTRB;
+    if (lbl_80195860->Load(a_szPath, 0) != 0) {
+        if (lbl_80195860)
+            delete lbl_80195860;
+        lbl_80195860 = TNULL;
+        Unk7F057580();
+        return;
+    }
+    lbl_80195864 = (TUnk80195864 *)lbl_80195860->GetSymbolAddress("Main");
+    Unk7F057580();
+}
+
+// Drops the lighting file and points the lighting object at the defaults.
+void TUnk7F055728::Unk7F0578B0()
+{
+    if (lbl_80195860)
+        delete lbl_80195860;
+    lbl_80195860 = TNULL;
+    lbl_80195864 = (TUnk80195864 *)lbl_800B7FA0;
 }
