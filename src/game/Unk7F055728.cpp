@@ -657,3 +657,20 @@ void TUnk7F055728::Unk7F05724C()
     m_pUnk10->m_aUnk18 = TTRUE;
     m_pUnk10->EnableDefaultBeginRender(TTRUE);
 }
+
+// Hands the lighting object's sun direction and colour to the renderer.
+void TUnk7F055728::Unk7F057650()
+{
+    TMatrix44 mDirection = TMatrix44::ZERO;
+    TMatrix44 mColour = TMatrix44::ZERO;
+    TRenderInterface *pRenderer = TRenderInterface::ms_pSingleton;
+    TVector4 vDirection(lbl_80195864->m_vNormal.x, lbl_80195864->m_vNormal.y, lbl_80195864->m_vNormal.z, 0.0f);
+    vDirection.Normalise();
+    mDirection.AsBasisVector4(BASISVECTOR_RIGHT) = vDirection;
+    pRenderer->SetLightDirectionMatrix(mDirection);
+    TVector4 vColour((TFLOAT)(TINT)lbl_80195864->m_aucDest0[0] * (1.0f / 255.0f),
+                     (TFLOAT)(TINT)lbl_80195864->m_aucDest0[1] * (1.0f / 255.0f),
+                     (TFLOAT)(TINT)lbl_80195864->m_aucDest0[2] * (1.0f / 255.0f), 0.0f);
+    mColour.AsBasisVector4(BASISVECTOR_RIGHT) = vColour;
+    pRenderer->SetLightColourMatrix(mColour);
+}

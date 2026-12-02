@@ -20,7 +20,10 @@ public:
         TUINT32 m_uiSource1; // 0x20..0x23
         TUINT8 m_aucSource1[4]; // 0x20..0x22: the background colour
     };
-    TUINT32 m_uiDest0;        // 0x24..0x27: second packed colour
+    union {
+        TUINT32 m_uiDest0; // 0x24..0x27: second packed colour
+        TUINT8 m_aucDest0[4]; // 0x24..0x26: the sun colour
+    };
     TUINT32 m_uiDest1;        // 0x28..0x2B
     TUINT32 m_uiDest2;        // 0x2C..0x2F
     TUINT8 m_ucUnk30;         // 0x30
