@@ -4,9 +4,8 @@
 #include "toshi/T2DynamicVector.h"
 #include "toshi/PPropertyReader.h"
 #include "toshi/T2GlobalAllocator.h"
-#include "toshi/TMaterial.h"
+#include "game/ASkinMaterialHAL.h"
 #include "toshi/TString8.h"
-#include "toshi/TTexture.h"
 #include "toshi/TTRB.h"
 #include "toshi/TVector4.h"
 
@@ -44,6 +43,7 @@ public:
 // The camera with the one it hands over to (0x40 bytes).
 class TUnk7F06A114Camera : public TUnk7F06A114CameraBase {
 public:
+    TUnk7F06A114Camera() { m_pChild = TNULL; }
     virtual ~TUnk7F06A114Camera();
 
     TUnk7F06A114CameraBase *m_pChild; // 0x30
@@ -54,6 +54,12 @@ public:
 // camera that views it is m_iCamera, -1 until the cameras are read.
 class TUnk7F06A114Region {
 public:
+    TUnk7F06A114Region()
+    {
+        m_iCamera = -1;
+        m_oNeighbours.m_iCount = 0;
+    }
+
     // TTRUE if the two boxes overlap (fn_7F06B7FC).
     TBOOL Unk7F06B7FC(const TUnk7F06A114Region &a_rOther) const __asm__("fn_7F06B7FC");
     // TTRUE if the point is inside the box.
@@ -113,11 +119,11 @@ struct TUnk7F06A114Params {
 // One phase material slot (0x14 bytes): two texture objects and three
 // textures.
 struct TUnk7F06A114Phase {
-    TMaterial *m_pMaterialA; // 0x00
-    TMaterial *m_pMaterialB; // 0x04
-    TTexture *m_pTexture08;  // 0x08
-    TTexture *m_pTexture0C;  // 0x0C
-    TTexture *m_pTexture10;  // 0x10
+    ASkinMaterialHAL *m_pMaterialA; // 0x00
+    ASkinMaterialHAL *m_pMaterialB; // 0x04
+    TUnk7F05A510 *m_pTexture08;     // 0x08
+    TUnk7F05A510 *m_pTexture0C;     // 0x0C
+    TUnk7F05A510 *m_pTexture10;     // 0x10
 };
 
 // The time a loading step took and the memory it used.
@@ -144,6 +150,12 @@ public:
     void Unk7F06C644() __asm__("fn_7F06C644");
     // Reads the cameras of levelnfo.trb's "cameras" block (fn_7F06B158).
     void Unk7F06B158(const PProperties *a_pCameras) __asm__("fn_7F06B158");
+    // Makes the two phase materials of both slots (fn_7F06CAD4).
+    void Unk7F06CAD4() __asm__("fn_7F06CAD4");
+    // Reads the regions of levelnfo.trb's "regions" block (fn_7F06B528).
+    void Unk7F06B528(const PProperties *a_pRegions) __asm__("fn_7F06B528");
+    // Reads the cameras and regions of the level (fn_7F06AF1C).
+    TBOOL Unk7F06AF1C(const TString8 &a_rcFileName) __asm__("fn_7F06AF1C");
     // Frees the phase materials and lets go of their textures (fn_7F06CC6C).
     void Unk7F06CC6C() __asm__("fn_7F06CC6C");
     // The phase material slot (fn_7F06CDA0).
@@ -157,9 +169,9 @@ public:
     TUnk7F06A114Params m_oParams;      // 0x8
     void *m_pUnk58;                    // 0x58: the "Main" symbol of levelnfo.trb
     TTRB *m_pTRB;                      // 0x5C
-    TUINT m_uiNumCameras;              // 0x60
+    TUINT32 m_uiNumCameras;            // 0x60
     TUnk7F06A114Camera *m_pCameras;    // 0x64
-    TUINT m_uiNumRegions;              // 0x68
+    TUINT32 m_uiNumRegions;            // 0x68
     TUnk7F06A114Region *m_pRegions;    // 0x6C
     TUINT8 m_aUnk70[4];                // 0x70
     TUnk7F06A114Lists m_oLists;        // 0x74

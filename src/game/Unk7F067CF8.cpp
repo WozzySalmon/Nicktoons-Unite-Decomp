@@ -6,6 +6,9 @@
 #include "game/AAINetwork.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AApplication.h"
+#include "game/AGUITextureFactory.h"
+#include "game/ALoadingScreenState.h"
+#include "game/ASkinShader.h"
 #include "game/ANTEntityManager.h"
 #include "game/ASSeqController.h"
 #include "game/TUnk80195AE0.h"
@@ -64,6 +67,7 @@ extern const TFLOAT lbl_8004FE68[];
 extern const TFLOAT lbl_8004FE6C[];
 extern const TFLOAT lbl_8004FFA0[];
 extern const TFLOAT lbl_80050094[];
+extern const TFLOAT lbl_80050090[];
 extern const TFLOAT lbl_801984F0;
 extern const TFLOAT lbl_80050088[];
 extern const TFLOAT lbl_8005008C[];
@@ -748,15 +752,15 @@ void TUnk7F06A114::Unk7F06CC6C()
             delete pMaterialB;
             m_aPhases[i].m_pMaterialB = TNULL;
         }
-        TTexture *pTexture08 = m_aPhases[i].m_pTexture08;
+        TUnk7F05A510 *pTexture08 = m_aPhases[i].m_pTexture08;
         if (pTexture08 != TNULL)
-            pTexture08->m_iRefCount--;
-        TTexture *pTexture0C = m_aPhases[i].m_pTexture0C;
+            pTexture08->m_iUnk18--;
+        TUnk7F05A510 *pTexture0C = m_aPhases[i].m_pTexture0C;
         if (pTexture0C != TNULL)
-            pTexture0C->m_iRefCount--;
-        TTexture *pTexture10 = m_aPhases[i].m_pTexture10;
+            pTexture0C->m_iUnk18--;
+        TUnk7F05A510 *pTexture10 = m_aPhases[i].m_pTexture10;
         if (pTexture10 != TNULL)
-            pTexture10->m_iRefCount--;
+            pTexture10->m_iUnk18--;
         m_aPhases[i].m_pTexture08 = TNULL;
         m_aPhases[i].m_pTexture0C = TNULL;
         m_aPhases[i].m_pTexture10 = TNULL;
@@ -890,4 +894,123 @@ TBOOL TUnk7F06A114Region::Unk7F06B7FC(const TUnk7F06A114Region &a_rOther) const
     if (__builtin_fabsf(afT[1] * afR[0][1] - afT[0] * afR[1][1]) > (pA->m_afExtents[0] * afAbsR[1][1] + pA->m_afExtents[1] * afAbsR[0][1] + (pB->m_afExtents[0] * afAbsR[2][2] + pB->m_afExtents[2] * afAbsR[2][0])))
         return TFALSE;
     return __builtin_fabsf(afT[1] * afR[0][2] - afT[0] * afR[1][2]) <= (pA->m_afExtents[0] * afAbsR[1][2] + pA->m_afExtents[1] * afAbsR[0][2] + (pB->m_afExtents[0] * afAbsR[2][1] + pB->m_afExtents[1] * afAbsR[2][0]));
+}
+
+// The skin textures of the two phase materials: the names of three textures
+// for each slot.
+struct TUnk7F06A114PhaseNames {
+    const TCHAR *m_szSkin;
+    const TCHAR *m_szTable;
+    const TCHAR *m_szMask;
+};
+extern TUnk7F06A114PhaseNames lbl_800504A0[] __asm__("lbl_800504A0");
+
+void TUnk7F06A114::Unk7F06CAD4()
+{
+    TUnk7F06A114Phase *pPhase = m_aPhases;
+    TUnk7F06A114PhaseNames *pNames = lbl_800504A0;
+    TINT i = 0;
+    do {
+        pPhase->m_pTexture08 = TUnk7F05A498::ms_pSingleton->Unk7F05A510(pNames->m_szSkin);
+        pPhase->m_pTexture0C = TUnk7F05A498::ms_pSingleton->Unk7F05A510(lbl_800504A0[i].m_szTable);
+        i++;
+        pPhase->m_pTexture10 = TUnk7F05A498::ms_pSingleton->Unk7F05A510(pNames->m_szMask);
+        pNames++;
+        TUnk7F05A510 *pTable = pPhase->m_pTexture0C;
+        ASpriteTexture *pMaskTexture = pPhase->m_pTexture10->m_pTexture;
+        ASpriteTexture *pTableTexture = pTable->m_pTexture;
+        pPhase->m_pTexture08->m_iUnk18++;
+        ASkinShader *pShader = ASkinShader::GetSingleton();
+        ASpriteTexture *pSkinTexture = pPhase->m_pTexture08->m_pTexture;
+        pPhase->m_pTexture0C->m_iUnk18++;
+        pPhase->m_pTexture10->m_iUnk18++;
+        pPhase->m_pMaterialA = (ASkinMaterialHAL *)pShader->CreateMaterial(TNULL);
+        pPhase->m_pMaterialA->Create(7);
+        pPhase->m_pMaterialA->m_iNumTex = 3;
+        pPhase->m_pMaterialA->m_pTextures[0] = (TTexture *)pSkinTexture;
+        pPhase->m_pMaterialA->m_pTextures[1] = TNULL;
+        pPhase->m_pMaterialA->m_pTextures[2] = (TTexture *)pTableTexture;
+        pPhase->m_pMaterialA->SetFlags(8, 1);
+        pPhase->m_pMaterialA->m_iUnk60 = 1;
+        pPhase->m_pMaterialB = (ASkinMaterialHAL *)pShader->CreateMaterial(TNULL);
+        pPhase->m_pMaterialB->Create(8);
+        pPhase->m_pMaterialB->m_iNumTex = 1;
+        pPhase->m_pMaterialB->m_pTextures[0] = (TTexture *)pMaskTexture;
+        pPhase++;
+    } while (pNames <= &lbl_800504A0[1]);
+}
+
+void TUnk7F06A114::Unk7F06B528(const PProperties *a_pRegions)
+{
+    TDList<PProperty>::Iterator it = a_pRegions->m_llProperties.IteratorBegin();
+    TDList<PProperty>::Iterator itEnd = (PProperty *)a_pRegions->m_llProperties.End();
+    TINT iOffset = 0;
+    TFLOAT fOne = lbl_80050090[0];
+    for (; it != itEnd; ++it) {
+        const PProperties *pProperties = it->GetValue().GetProperties();
+        TINT iId;
+        TVector4 vCenter;
+        TVector4 vAxis0;
+        TVector4 vAxis1;
+        TVector4 vAxis2;
+        TFLOAT fExtent0;
+        TFLOAT fExtent1;
+        TFLOAT fExtent2;
+        pProperties->GetOptionalPropertyValue(iId, s_strId.m_oString);
+        pProperties->GetOptionalPropertyValue(vCenter, s_strCenter.m_oString);
+        pProperties->GetOptionalPropertyValue(vAxis0, s_strAxis0.m_oString);
+        pProperties->GetOptionalPropertyValue(vAxis1, s_strAxis1.m_oString);
+        pProperties->GetOptionalPropertyValue(vAxis2, s_strAxis2.m_oString);
+        pProperties->GetOptionalPropertyValue(fExtent0, s_strExtent0.m_oString);
+        pProperties->GetOptionalPropertyValue(fExtent1, s_strExtent1.m_oString);
+        pProperties->GetOptionalPropertyValue(fExtent2, s_strExtent2.m_oString);
+        TUnk7F06A114Region *pRegion = (TUnk7F06A114Region *)((TUINT8 *)m_pRegions + iOffset);
+        pRegion->m_vCenter.Set(vCenter.x, vCenter.y, vCenter.z, fOne);
+        pRegion = (TUnk7F06A114Region *)((TUINT8 *)m_pRegions + iOffset);
+        pRegion->m_avAxes[0].Set(vAxis0.x, vAxis0.y, vAxis0.z, fOne);
+        pRegion = (TUnk7F06A114Region *)((TUINT8 *)m_pRegions + iOffset);
+        pRegion->m_avAxes[1].Set(vAxis1.x, vAxis1.y, vAxis1.z, fOne);
+        pRegion = (TUnk7F06A114Region *)((TUINT8 *)m_pRegions + iOffset);
+        pRegion->m_avAxes[2].Set(vAxis2.x, vAxis2.y, vAxis2.z, fOne);
+        ((TUnk7F06A114Region *)((TUINT8 *)m_pRegions + iOffset))->m_avAxes[0].Normalise();
+        ((TUnk7F06A114Region *)((TUINT8 *)m_pRegions + iOffset))->m_avAxes[1].Normalise();
+        ((TUnk7F06A114Region *)((TUINT8 *)m_pRegions + iOffset))->m_avAxes[2].Normalise();
+        ((TUnk7F06A114Region *)((TUINT8 *)m_pRegions + iOffset))->m_afExtents[0] = fExtent0;
+        ((TUnk7F06A114Region *)((TUINT8 *)m_pRegions + iOffset))->m_afExtents[1] = fExtent1;
+        ((TUnk7F06A114Region *)((TUINT8 *)m_pRegions + iOffset))->m_afExtents[2] = fExtent2;
+        ((TUnk7F06A114Region *)((TUINT8 *)m_pRegions + iOffset))->m_iId = iId;
+        iOffset += sizeof(TUnk7F06A114Region);
+    }
+    for (TUINT i = 0; i < m_uiNumCameras; i++) {
+        if (m_pCameras[i].m_iType == 0 || m_pCameras[i].m_iType == 3) {
+            for (TUINT j = 0; j < m_uiNumRegions; j++) {
+                if (m_pRegions[j].m_iId == m_pCameras[i].m_iId) {
+                    m_pRegions[j].m_iCamera = i;
+                    break;
+                }
+            }
+        }
+    }
+}
+
+TBOOL TUnk7F06A114::Unk7F06AF1C(const TString8 &a_rcFileName)
+{
+    PPropertyReader *pReader = new PPropertyReader();
+    PProperties oProperties;
+    if (!pReader->Load(a_rcFileName, oProperties, TFALSE)) {
+        if (pReader != TNULL)
+            delete pReader;
+        return TFALSE;
+    }
+    PProperties *pControlPoints = oProperties.Unk7F2862CC(s_strCameraControlPoints.m_oString);
+    pControlPoints->GetOptionalPropertyValue(m_uiNumCameras, s_strCameraCount.m_oString);
+    m_pCameras = new TUnk7F06A114Camera[m_uiNumCameras];
+    Unk7F06B158(pControlPoints->GetProperty(s_strCameras.m_oString)->GetProperties());
+    pControlPoints->GetOptionalPropertyValue(m_uiNumRegions, s_strRegionCount.m_oString);
+    m_pRegions = new TUnk7F06A114Region[m_uiNumRegions];
+    Unk7F06B528(pControlPoints->GetProperty(s_strRegions.m_oString)->GetProperties());
+    if (pReader != TNULL)
+        delete pReader;
+    Unk7F06BEF8();
+    return TTRUE;
 }

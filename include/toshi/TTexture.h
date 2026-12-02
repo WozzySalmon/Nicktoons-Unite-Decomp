@@ -23,9 +23,7 @@ public:
     TUINT8 m_aUnk00[0xC];        // 0x0..0xB
     TUnk7F049A14Entry *m_pUnk0C;      // 0xC
     TINT m_iUnk10;               // 0x10
-    TUINT8 m_aUnk14[4];          // 0x14..0x17
-    TINT m_iRefCount;            // 0x18: the loading world counts the uses of its textures
-    TUINT8 m_aUnk1C[0x54];       // 0x1C..0x6F
+    TUINT8 m_aUnk14[0x5C];       // 0x14..0x6F
     TINT m_iUnk70;         // 0x70
     TINT m_iUnk74;         // 0x74
 };
