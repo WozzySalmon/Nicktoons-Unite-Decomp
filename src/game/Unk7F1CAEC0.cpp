@@ -320,3 +320,37 @@ void TUnk7F1CBB30::Unk7F1CD004()
         ASoundManager::ms_pSingleton->Unk7F03CCBC(7, 0, -1, -2, -1, pSelected->m_fValue, 0.0f);
     }
 }
+
+void TUnk7F1CBB30::Unk7F1CD060(TINT a_iMode)
+{
+    if (a_iMode == 0) {
+        if (ASoundManager::ms_pSingleton->GetMusicMode() != 4)
+            ASoundManager::ms_pSingleton->Unk7F03FD24(4);
+    } else if (a_iMode == 1) {
+        if (ASoundManager::ms_pSingleton->GetMusicMode() != 2)
+            ASoundManager::ms_pSingleton->Unk7F03FD24(2);
+    }
+}
+
+void TUnk7F1CBB30::Unk7F1CD0C8()
+{
+    TINT iMode = ASoundManager::ms_pSingleton->GetMusicMode();
+    if (iMode == 4)
+        m_pUnk12C->Unk7F21130C(0, 0);
+    else if (iMode == 2)
+        m_pUnk12C->Unk7F21130C(1, 0);
+}
+
+void TUnk7F1CBB30::Unk7F1CD124(TINT a_bShow)
+{
+    m_pMenu->Unk7F210220(a_bShow);
+    m_pUnk124->SetFlag(1, a_bShow);
+    m_pUnk128->SetFlag(1, a_bShow);
+    m_pUnk12C->SetFlag(1, a_bShow);
+    if (m_iUnk144 == 1)
+        m_pUnk130->SetFlag(1, a_bShow);
+}
+
+TUnk7F1CBA30::~TUnk7F1CBA30()
+{
+}

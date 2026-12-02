@@ -43,6 +43,9 @@ public:
     // Sets the music mode (fn_7F03FD24).
     void Unk7F03FD24(TINT a_iMode) __asm__("fn_7F03FD24");
 
+    // The music mode (4: menu music?, 2: ...), 0xAAF24 into the manager.
+    TINT GetMusicMode() { return *(TINT *)((TUINT8 *)this + 0xAAF24); }
+
     // sdata2 constant used by the sequence sound restart; another unit owns it.
     static const TFLOAT ms_fVolume3 __asm__("lbl_80197C6C");
     static ASoundManager *ms_pSingleton __asm__("lbl_80195730");

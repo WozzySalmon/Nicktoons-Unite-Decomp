@@ -95,19 +95,19 @@ struct TUnk7F20F818 {
 };
 
 // A menu's on/off entry (0x84 bytes, constructor fn_7F2107E0).
-class TUnk7F2107E0 {
+class TUnk7F2107E0 : public TUnkGUIElement {
 public:
     // Sets the value (0 or 1).
     void Unk7F21130C(TINT a_iValue, TINT a_iUnk) __asm__("fn_7F21130C");
 
-    TUINT8 m_aUnk00[0x7C];
+    TUINT8 m_aUnk4C[0x7C - 0x4C];
     TINT m_iValue; // 0x7C
 };
 
 // A slider entry (fn_7F20F76C): the value is at 0xA4.
-class TUnk7F20F76C {
+class TUnk7F20F76C : public TUnkGUIElement {
 public:
-    TUINT8 m_aUnk00[0xA4];
+    TUINT8 m_aUnk4C[0xA4 - 0x4C];
     TFLOAT m_fValue; // 0xA4
 };
 
