@@ -11540,3 +11540,5 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     the original function order (dtor, Clone, ComputeNormalised per class).
   - The earlier 97%/99% on the two ComputeNormalised functions was only the
     `.rodata` layout (four orphan constant pairs from the stripped constructors).
+
+- Retry round (swarm b4), no unit changed: `AWeaponFlareGun` slot `fn_7F18F8D0` still 36/116 differing. Also tried a copy-constructed `vDirection`, normalising before the matrix fetch, and moving `vDirection` or `oDirectionMatrix` in the local declaration order (all 39-110 differing, the stack layout must stay vPosition 8, oMatrix 0x18, vDirection 0x58, oDirectionMatrix 0x68). `AParticleAlpha::Create` still 1 differing (`lbz 3(r4)` vs `lbz 0xb(r1)`); also tried storing through a `TUINT8 *` to the member and a separate `iInit` local (the latter changes the instruction count). `APropSwitchTarget` slot 35: in the original the first (scoped) `TRef` is reached directly from r1 and only the second gets a late `addi r26,r1,8`; ours shares one hoisted address (r25) for both, so the colours of r25/r26 swap.
