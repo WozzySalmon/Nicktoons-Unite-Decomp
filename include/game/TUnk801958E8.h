@@ -129,6 +129,8 @@ struct TUnk7F063540Hits {
     TINT Unk7F00FCA4() __asm__("fn_7F00FCA4");
     TUnk7F0649Hit *Unk7F00FCAC() __asm__("fn_7F00FCAC");
     TUnk7F063540HitsIterator Unk7F0675DC(const TUnk7F063540HitsIterator &a_rIterator) __asm__("fn_7F0675DC");
+    // The record added last (fn_7F069710).
+    TUnk7F0649Hit *Unk7F069710() __asm__("fn_7F069710");
     TINT m_iCount;
     TUnk7F0649Hit m_aHits[0x100];
 };

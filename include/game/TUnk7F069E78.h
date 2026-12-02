@@ -29,7 +29,7 @@ public:
     TBOOL Unk7F06A0F4(const char *&a_rValue, const char *a_pName) const __asm__("fn_7F06A0F4");
     // Fills a vector from four named floats (fn_7F069D88).
     TBOOL Unk7F069D88(TVector4 &a_rValue, const char *a_pName) const __asm__("fn_7F069D88");
-    void Unk7F069EB8(TVector4 &a_rValue, const char *a_pName) const __asm__("fn_7F069EB8");
+    TBOOL Unk7F069EB8(TVector4 &a_rValue, const char *a_pName) const __asm__("fn_7F069EB8");
     // Copies the vector of a four-float property (AParticleEffectTrigger's
     // "AABBDimensions") into a_rValue; returns whether it was found.
     // Finds a property by name; entries are 0x14 bytes each.

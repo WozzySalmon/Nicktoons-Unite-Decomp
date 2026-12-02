@@ -40,6 +40,21 @@ public:
                      const TVector4 &a_rDirection, const TFLOAT *a_pDistance,
                      const TVector4 &a_rVelocity, TFLOAT a_fUnk,
                      TVector4 *a_pOut, TINT a_iUnk, TINT a_iStack) __asm__("fn_7F068608");
+    // The ray against the box (or the list's meshes): the first three are
+    // the ray and its distance; r7 and r8 of the list's search pass through.
+    TBOOL Unk7F068684(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance,
+                      TINT a_iUnk) __asm__("fn_7F068684");
+    TBOOL Unk7F0686D8(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance,
+                      void *a_pHits, TINT a_iUnk) __asm__("fn_7F0686D8");
+    // The box swept against the world (a_rUnk1/a_rUnk2 are the box, the
+    // distance and the normal come back through the pointers).
+    TBOOL Unk7F069444(const TVector4 &a_rCenter, const TVector4 &a_rHalf, TFLOAT *a_pDistance, TVector4 *a_pOut,
+                      TINT a_iUnk5, TINT a_iUnk6, TINT a_iUnk7, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F069444");
+    // The sphere of a_rSphere (radius in w) against this box: TTRUE if they touch.
+    static TBOOL Unk7F0694D4(const TVector4 &a_rSphere, const TVector4 &a_rCenter, const TVector4 &a_rHalf) __asm__("fn_7F0694D4");
+    // The last four arguments are only passed on to the list's search.
+    TBOOL Unk7F069604(const TVector4 &a_rSphere, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F069604");
+    void Unk7F069648(const TVector4 &a_rCenter, const TVector4 &a_rHalf, void *a_pHits, TINT a_iUnk) __asm__("fn_7F069648");
 }; // 0x44
 
 #endif

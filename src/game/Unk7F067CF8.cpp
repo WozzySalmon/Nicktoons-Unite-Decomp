@@ -5,22 +5,27 @@
 #include <new>
 #include "game/ACameraCollisionEdge.h"
 #include "game/ANTCharEntity.h"
+#include "game/APropPlatform.h"
 #include "game/ATerrainInterface.h"
 #include "game/TUnk7F068444.h"
+#include "game/TUnk7F069A64.h"
+#include "game/TUnk7F069E78.h"
 #include "game/TUnk7F1808E0Base.h"
 #include "game/TUnk801958E8.h"
 #include "toshi/TMath.h"
 #include "toshi/TModel.h"
 #include "toshi/TPlane.h"
 #include "toshi/TSkeleton.h"
+#include "toshi/TStringManager.h"
 
 // The mesh a_i of the list's set, with the offset first in the address
 // as the original has it.
 #define MESH(a_i) (*(TUnk7F06741C **)((a_i) * 4 + (TUINT)m_pSet->GetMeshes()))
 
-extern const TFLOAT lbl_8004FE64;
-extern const TFLOAT lbl_8004FE68;
-extern const TFLOAT lbl_8004FE6C;
+extern const TFLOAT lbl_8004FE64[];
+extern const TFLOAT lbl_8004FE68[];
+extern const TFLOAT lbl_8004FE6C[];
+extern const TFLOAT lbl_8004FFA0[];
 
 // The three vertices of the triangle a hit record names: the list's mesh
 // at word 1 and the triangle at word 2 (fn_7F067CF8).
@@ -147,4 +152,401 @@ void TUnk7F067DE0::Unk7F0683C4(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
     TINT iCount = m_pSet->m_iNumMeshes88;
     for (TINT i = 0; i < iCount; i++)
         MESH(i)->Unk7F065CCC(this, a_i1, a_i2, a_i3, a_i4);
+}
+
+TUnk7F068444::TUnk7F068444(TObject *a_pOwner, TINT a_iUnk)
+{
+    m_vUnk10 = TVector4::VEC_ZERO;
+    m_vUnk20 = TVector4::VEC_ZERO;
+    m_iUnk38 = a_iUnk;
+    m_pUnk34 = a_pOwner;
+    m_pList = TNULL;
+    if (a_pOwner->IsA(&ATerrainSection::ms_oClass) || m_pUnk34->IsA(&ACameraCollisionEdge::ms_oClass)) {
+        m_iUnk3C = 0;
+    } else if (m_pUnk34->IsA(&ANTCharEntity::ms_oClass)) {
+        m_iUnk3C = 2;
+    } else {
+        TBOOL bWorld = m_pUnk34->IsA(&ANTWorldEntity::ms_oClass);
+        if (bWorld)
+            m_iUnk3C = 1;
+        else
+            m_iUnk3C = bWorld;
+    }
+}
+
+TUnk7F068444::~TUnk7F068444() {}
+
+// The box swept against the world: a plain box test, or the list's meshes
+// when the entity has a list. The argument names are those of the header
+// (APickup2's call); the box test reads the 2nd as the half size and the 5th
+// as the normal output.
+TINT TUnk7F068444::Unk7F068608(const TVector4 &a_rEnd, void *a_pUnk, const TVector4 &a_rDirection,
+                               const TFLOAT *a_pDistance, const TVector4 &a_rVelocity, TVector4 *a_pOut,
+                               TINT a_iUnk, TINT a_iStack, TFLOAT a_fUnk)
+{
+    TINT iResult;
+    if (m_pList == TNULL) {
+        iResult = TMath::SweptAABBVsAABB(a_rEnd, *(const TVector4 *)a_pUnk, a_rDirection, m_vUnk10, m_vUnk20,
+                                         *(TFLOAT *)a_pDistance, lbl_8004FE64[0], (TVector4 *)&a_rVelocity);
+    } else {
+        iResult = m_pList->Unk7F068068((TINT)&a_rEnd, (TINT)a_pUnk, (TINT)&a_rDirection, (TINT)a_pDistance,
+                                       (TINT)&a_rVelocity, a_fUnk, (TINT)a_pOut, a_iUnk, a_iStack);
+    }
+    return iResult;
+}
+
+TBOOL TUnk7F068444::Unk7F068684(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance, TINT a_iUnk)
+{
+    TBOOL bResult;
+    if (m_pList == TNULL)
+        bResult = TMath::RayVsAABB(a_rOrigin, a_rDirection, m_vUnk10, m_vUnk20, a_rDistance);
+    else
+        bResult = m_pList->Unk7F067F1C((TINT)&a_rOrigin, (TINT)&a_rDirection, (TINT)&a_rDistance, a_iUnk);
+    return bResult;
+}
+
+TUnk7F0649Hit *TUnk7F063540Hits::Unk7F069710()
+{
+    return &m_aHits[m_iCount - 1];
+}
+
+TBOOL TUnk7F068444::Unk7F0686D8(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance,
+                                void *a_pHits, TINT a_iUnk)
+{
+    TBOOL bResult;
+    if (m_pList != TNULL) {
+        bResult = m_pList->Unk7F067E60((TINT)&a_rOrigin, (TINT)&a_rDirection, (TINT)&a_rDistance, (TINT)a_pHits, a_iUnk);
+        if (bResult && (TUINT)(m_iUnk3C - 1) <= 1)
+            ((TUnk7F063540Hits *)a_pHits)->Unk7F069710()->m_iUnk10 = (TINT)(ANTWorldEntity *)m_pUnk34;
+    } else {
+        bResult = TMath::RayVsAABB(a_rOrigin, a_rDirection, m_vUnk10, m_vUnk20, a_rDistance);
+        if (bResult && (TUINT)(m_iUnk3C - 1) <= 1)
+            ((TUnk7F063540Hits *)a_pHits)->Unk7F00FCAC()->m_iUnk10 = (TINT)(ANTWorldEntity *)m_pUnk34;
+    }
+    return bResult;
+}
+
+// The swept box against the six faces' quads of this box (the big search).
+TBOOL Unk7F06878C(const TVector4 &a_rCenter, const TVector4 &a_rHalf, TFLOAT *a_pDistance, TVector4 *a_pOut,
+                  const TVector4 &a_rBoxCenter, const TVector4 &a_rBoxHalf, TFLOAT a_fUnk) __asm__("fn_7F06878C");
+
+TBOOL TUnk7F068444::Unk7F069444(const TVector4 &a_rCenter, const TVector4 &a_rHalf, TFLOAT *a_pDistance,
+                                TVector4 *a_pOut, TINT a_iUnk5, TINT a_iUnk6, TINT a_iUnk7, TFLOAT a_fUnk1,
+                                TFLOAT a_fUnk2)
+{
+    TBOOL bResult;
+    if (m_pList == TNULL) {
+        TVector4 vHalf = m_vUnk20;
+        bResult = Unk7F06878C(a_rCenter, a_rHalf, a_pDistance, a_pOut, m_vUnk10, vHalf, a_fUnk1);
+    } else
+        bResult = m_pList->Unk7F068144((TINT)&a_rCenter, a_fUnk1, (TINT)&a_rHalf, (TINT)a_pDistance,
+                                       (TINT)a_pOut, a_fUnk2, a_iUnk5, a_iUnk7, a_iUnk6);
+    return bResult;
+}
+
+TBOOL TUnk7F068444::Unk7F0694D4(const TVector4 &a_rSphere, const TVector4 &a_rCenter, const TVector4 &a_rHalf)
+{
+    TVector4 vDelta = a_rSphere - a_rCenter;
+    TFLOAT fX = __builtin_fabsf(vDelta.x);
+    TFLOAT fY = __builtin_fabsf(vDelta.y);
+    TFLOAT fZ = __builtin_fabsf(vDelta.z);
+    TFLOAT fDX = fX - a_rHalf.x;
+    TFLOAT fDY = fY - a_rHalf.y;
+    TFLOAT fDZ = fZ - a_rHalf.z;
+    TFLOAT fRadius = a_rSphere.w;
+    if (!(fX > a_rHalf.x)) {
+        if (!(fY > a_rHalf.y)) {
+            if (!(fZ > a_rHalf.z))
+                return TTRUE;
+            return fDZ <= fRadius;
+        } else {
+            if (!(fZ > a_rHalf.z))
+                return fDY <= fRadius;
+            return fDY * fDY + fDZ * fDZ <= fRadius * fRadius;
+        }
+    } else {
+        if (!(fY > a_rHalf.y)) {
+            if (!(fZ > a_rHalf.z))
+                return fDX <= fRadius;
+            return fDX * fDX + fDZ * fDZ <= fRadius * fRadius;
+        } else {
+            if (fZ <= a_rHalf.z)
+                return fDX * fDX + fDY * fDY <= fRadius * fRadius;
+            return fDX * fDX + fDY * fDY + fDZ * fDZ <= fRadius * fRadius;
+        }
+    }
+}
+
+TBOOL TUnk7F068444::Unk7F069604(const TVector4 &a_rSphere, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
+{
+    TBOOL bResult;
+    if (m_pList == TNULL)
+        bResult = Unk7F0694D4(a_rSphere, m_vUnk10, m_vUnk20);
+    else
+        bResult = m_pList->Unk7F067FB4((TINT)&a_rSphere, a_i2, a_i3, a_i4, a_i5);
+    return bResult;
+}
+
+// The record the box test adds to a hit list: a box centre and half size at
+// 0x10 and 0x20.
+struct TUnk7F0627ACRecord {
+    TUINT8 m_aUnk00[0x10];
+    TVector4 m_avBox[2]; // the centre, then the half size
+};
+TUnk7F0627ACRecord *Unk7F0627AC(void *a_pHits, TINT a_iUnk) __asm__("fn_7F0627AC");
+
+void TUnk7F068444::Unk7F069648(const TVector4 &a_rCenter, const TVector4 &a_rHalf, void *a_pHits, TINT a_iUnk)
+{
+    if (m_pList != TNULL) {
+        m_pList->Unk7F0683C4((TINT)&a_rCenter, (TINT)&a_rHalf, (TINT)a_pHits, a_iUnk);
+        return;
+    }
+    if (TMath::AABBVsAABB(a_rCenter, a_rHalf, m_vUnk10, m_vUnk20, TNULL)) {
+        TUnk7F0627ACRecord *pRecord = Unk7F0627AC(a_pHits, 1);
+        TVector4 *pCenter = &pRecord->m_avBox[0];
+        *pCenter = m_vUnk10;
+        TVector4 *pHalf = pCenter + 1;
+        *pHalf = m_vUnk20;
+    }
+}
+
+ANTWorldEntity *Unk7F069704(void *a_pResult)
+{
+    TObject &rObject = *((TUnk7F068444 *)a_pResult)->m_pUnk34;
+    return &static_cast<ANTWorldEntity &>(rObject);
+}
+
+// The search callbacks. The base's trivial slots are defined here; the
+// 8-byte filter below keeps the team to accept (vtable lbl_8004FEF0), and the
+// ground search (vtable lbl_8004FF50) is TUnk8004FF50 in the header.
+TINT TUnk7F1808E0Base::Unk1() { return 0; }
+TINT TUnk7F1808E0Base::Unk2() { return 0; }
+TINT TUnk7F1808E0Base::Unk3() { return 0; }
+TBOOL TUnk7F1808E0Base::Unk4(const TVector4 &) { return TFALSE; }
+void TUnk7F1808E0Base::Unk6() {}
+
+// Accepts the collision objects of the characters of one team (fn_7F069724
+// builds it, fn_7F069904 deletes it).
+class TUnk7F069724Filter : public TUnk7F1808E0Base {
+public:
+    TUnk7F069724Filter() __asm__("fn_7F069724");
+    virtual TBOOL Unk5(TUnk7F068444 *a_pHit) __asm__("fn_7F06984C");
+    virtual TBOOL Unk7(ANTWorldEntity *a_pEntity) __asm__("fn_7F069740");
+    virtual ~TUnk7F069724Filter();
+
+    void *m_pTeam; // 0x4
+};
+
+TUnk7F069724Filter::TUnk7F069724Filter()
+{
+    m_pTeam = TNULL;
+}
+
+TUnk7F069724Filter::~TUnk7F069724Filter() {}
+
+static inline void *GetCharTeam(TObject &a_rObject)
+{
+    return static_cast<ANTCharEntity &>(a_rObject).Unk7F0803B8();
+}
+
+TBOOL TUnk7F069724Filter::Unk5(TUnk7F068444 *a_pHit)
+{
+    TBOOL bResult;
+    TObject *pObject;
+    if (a_pHit == TNULL || (pObject = a_pHit->m_pUnk34, !pObject->IsA(&ANTCharEntity::ms_oClass)) ||
+        GetCharTeam(*pObject) != m_pTeam)
+        bResult = TFALSE;
+    else
+        bResult = TTRUE;
+    return bResult;
+}
+
+// Takes the collision object (TUnk7F068444) where the base's declaration has
+// the entity: it reads the owner at 0x34.
+TBOOL TUnk7F069724Filter::Unk7(ANTWorldEntity *a_pEntity)
+{
+    TObject &rObject = *((TUnk7F068444 *)a_pEntity)->m_pUnk34;
+    if (rObject.IsA(&ANTWorldEntity::ms_oClass)) {
+        ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
+        if (!rEntity.Unk7F084614() || rObject.IsA(&APropPlatform::ms_oClass))
+            return TTRUE;
+        if (rObject.IsA(&ANTCharEntity::ms_oClass) && rEntity.Unk7F084688())
+            return TTRUE;
+    }
+    return TFALSE;
+}
+
+TBOOL TUnk8004FF50::Unk4(const TVector4 &a_rcNormal)
+{
+    return a_rcNormal.Unk7F299154(TVector4::VEC_NEGY) >= lbl_8004FFA0[0];
+}
+TBOOL TUnk8004FF50::Unk5(TUnk7F068444 *) { return TFALSE; }
+TBOOL TUnk8004FF50::Unk7(ANTWorldEntity *) { return TFALSE; }
+
+class TUnk8004FF50Deleter : public TUnk8004FF50 {
+public:
+    virtual ~TUnk8004FF50Deleter();
+};
+TUnk8004FF50Deleter::~TUnk8004FF50Deleter() {}
+
+// The property list's entries: 0x14 bytes each, the name and its length at
+// the start, the type at 8 and the value at 0x10 (a byte at 0x13).
+struct TUnk7F069E78Entry {
+    const TCHAR *m_szName; // 0x0: TNULL for an empty entry
+    TINT m_iLength;        // 0x4
+    TINT m_iType;          // 0x8
+    TINT m_iUnk0C;         // 0xC
+    union {
+        TINT m_iValue;
+        TFLOAT m_fValue;
+        const TCHAR *m_szValue;
+        const TVector4 *m_pVector;
+        TUnk7F069A64List *m_pList;
+        TUINT8 m_ucValue13[4]; // the byte at 0x13 is the last
+    };
+};
+
+// Entry a_i of the list, with the offset first in the address as the
+// original has it.
+#define ENTRY(a_i) (*(TUnk7F069E78Entry *)((a_i) * sizeof(TUnk7F069E78Entry) + (TUINT)m_pUnk8))
+
+// Each reader below searches the list for the property with the name (the
+// same length and the same letters, ignoring the case) and reads its value.
+#define MATCHES(a_i) \
+    (ENTRY(a_i).m_szName != TNULL && iLength == ENTRY(a_i).m_iLength && \
+     TStringManager::String8CompareNoCase(ENTRY(a_i).m_szName, a_pName, iLength) == 0)
+
+TUnk7F0699C0 *TUnk7F069E78::Unk7F0699C0(const char *a_pName) const
+{
+    TINT iLength = TStringManager::String8Length(a_pName);
+    for (TINT i = 0; i < m_iUnk4; i++) {
+        if (MATCHES(i))
+            return (TUnk7F0699C0 *)&((TUnk7F069E78Entry *)m_pUnk8)[i];
+    }
+    return TNULL;
+}
+
+TUnk7F069A64List *TUnk7F069E78::Unk7F069A64() const
+{
+    for (TINT i = 0; i < m_iUnk4; i++) {
+        if (ENTRY(i).m_iType == 8)
+            return ENTRY(i).m_pList;
+    }
+    return TNULL;
+}
+
+TBOOL TUnk7F069E78::Unk7F069AA8(TINT &a_rValue, const char *a_pName) const
+{
+    TINT iLength = TStringManager::String8Length(a_pName);
+    for (TINT i = 0; i < m_iUnk4; i++) {
+        if (MATCHES(i)) {
+            a_rValue = ENTRY(i).m_iValue;
+            return TTRUE;
+        }
+    }
+    return TFALSE;
+}
+
+// Reads the byte at 0x13 of the entry. The callers pass a TBOOL; only its
+// low byte is written.
+TBOOL TUnk7F069E78::Unk7F069B5C(TBOOL &a_rValue, const char *a_pName) const
+{
+    TINT iLength = TStringManager::String8Length(a_pName);
+    for (TINT i = 0; i < m_iUnk4; i++) {
+        if (MATCHES(i)) {
+            *(TUINT8 *)&a_rValue = ENTRY(i).m_ucValue13[3];
+            return TTRUE;
+        }
+    }
+    return TFALSE;
+}
+
+TBOOL TUnk7F069E78::Unk7F069C10(TFLOAT &a_rValue, const char *a_pName) const
+{
+    TINT iLength = TStringManager::String8Length(a_pName);
+    for (TINT i = 0; i < m_iUnk4; i++) {
+        if (MATCHES(i)) {
+            a_rValue = ENTRY(i).m_fValue;
+            return TTRUE;
+        }
+    }
+    return TFALSE;
+}
+
+TBOOL TUnk7F069E78::Unk7F069CC4(TBOOL &a_rValue, const char *a_pName) const
+{
+    TINT iLength = TStringManager::String8Length(a_pName);
+    for (TINT i = 0; i < m_iUnk4; i++) {
+        if (MATCHES(i)) {
+            a_rValue = ENTRY(i).m_iValue != 0;
+            return TTRUE;
+        }
+    }
+    return TFALSE;
+}
+
+TBOOL TUnk7F069E78::Unk7F069D88(TVector4 &a_rValue, const char *a_pName) const
+{
+    TINT iLength = TStringManager::String8Length(a_pName);
+    for (TINT i = 0; i < m_iUnk4; i++) {
+        if (MATCHES(i)) {
+            a_rValue = *ENTRY(i).m_pVector;
+            return TTRUE;
+        }
+    }
+    return TFALSE;
+}
+
+TBOOL TUnk7F069E78::Unk7F069E58(TINT &a_rValue, const char *a_pName) const
+{
+    return Unk7F069AA8(a_rValue, a_pName);
+}
+
+TBOOL TUnk7F069E78::Unk7F069E78(TFLOAT &a_rValue, const char *a_pName) const
+{
+    return Unk7F069C10(a_rValue, a_pName);
+}
+
+TBOOL TUnk7F069E78::Unk7F069E98(TINT &a_rValue, const char *a_pName) const
+{
+    return Unk7F069CC4((TBOOL &)a_rValue, a_pName);
+}
+
+TBOOL TUnk7F069E78::Unk7F069EB8(TVector4 &a_rValue, const char *a_pName) const
+{
+    return Unk7F069D88(a_rValue, a_pName);
+}
+
+TBOOL TUnk7F069E78::Unk7F069ED8(const char *&a_rValue, const char *a_pName) const
+{
+    TINT iLength = TStringManager::String8Length(a_pName);
+    for (TINT i = 0; i < m_iUnk4; i++) {
+        if (MATCHES(i)) {
+            a_rValue = ENTRY(i).m_szValue;
+            return TTRUE;
+        }
+    }
+    return TFALSE;
+}
+
+TBOOL TUnk7F069E78::Unk7F06A0F4(const char *&a_rValue, const char *a_pName) const
+{
+    return Unk7F069ED8(a_rValue, a_pName);
+}
+
+TBOOL TUnk7F069E78::Unk7F069F8C(TPString8 &a_rString, const char *a_pName) const
+{
+    TINT iLength = TStringManager::String8Length(a_pName);
+    for (TINT i = 0; i < m_iUnk4; i++) {
+        if (MATCHES(i)) {
+            a_rString = TPString8::Create(TUnk80196050::GetTPString8Pool(), ENTRY(i).m_szValue, TNULL);
+            return TTRUE;
+        }
+    }
+    return TFALSE;
+}
+
+TBOOL TUnk7F069E78::Unk7F06A0D4(TPString8 &a_rValue, const TCHAR *a_pName) const
+{
+    return Unk7F069F8C(a_rValue, a_pName);
 }
