@@ -44,6 +44,7 @@ class TUnk80195870 : public TUnk80195870Singleton {
 public:
     TUnk80195870() __asm__("fn_7F059DD4");
     ~TUnk80195870();
+    void Unk7F05A07C() __asm__("fn_7F05A07C");
     void Unk7F059E74() __asm__("fn_7F059E74");
     void Unk7F05A22C() __asm__("fn_7F05A22C");
     TUnk80195870Entry *Unk7F05A23C(const TString8 &a_rName) __asm__("fn_7F05A23C");

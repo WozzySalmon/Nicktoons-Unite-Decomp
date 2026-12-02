@@ -6,6 +6,9 @@
 #include "game/TUnk7F057970.h"
 #include "game/TUnk80195870.h"
 #include "game/ACamera.h"
+#include "game/ACameraCollisionEdge.h"
+#include "toshi/Unk7F2A40E0.h"
+#include "toshi/TQuaternion.h"
 #include "toshi/TVector2.h"
 #include "game/ASysMesh.h"
 #include "game/ALoadingScreenState.h"
@@ -439,6 +442,7 @@ void TUnk7F055728::Update(TFLOAT a_fDeltaTime)
     pRenderer->Unk07();
 }
 
+extern TFLOAT lbl_8004F1B0 __asm__("lbl_8004F1B0");
 extern TObject *lbl_80195888 __asm__("lbl_80195888");
 void Unk7F060400() __asm__("fn_7F060400");
 
@@ -1139,4 +1143,84 @@ void TUnk7F057970::Unk7F0587AC()
         pContext->m_eFlags |= TRenderContext::FLAG_FOG;
     else
         pContext->m_eFlags &= ~TRenderContext::FLAG_FOG;
+}
+
+// Finds the slot of the model with the given name, or takes a free slot and
+// loads the model into it.
+TUnk80195870Entry *TUnk80195870::Unk7F05A23C(const TString8 &a_rName)
+{
+    TINT iFree = -1;
+    for (TINT i = 0; i < 100; i++) {
+        if (m_aEntries[i].m_iKey != 0) {
+            AModelInstance *pModel = (AModelInstance *)m_aEntries[i].m_iKey;
+            if (pModel->Unk7F05BBD0()->CompareNoCase(a_rName, -1) == 0)
+                return &m_aEntries[i];
+        } else if (iFree == -1) {
+            iFree = i;
+        }
+    }
+    m_aEntries[iFree].m_iKey = (TINT)TUnk801958A0::ms_pSingleton->Unk7F05F25C(a_rName);
+    return &m_aEntries[iFree];
+}
+
+// Registers a mesh under the model of the given name.
+TBOOL TUnk80195870::Unk7F059F60(const TString8 *a_pName, TUnk7F059C10 *a_pNode)
+{
+    TUnk80195870Entry *pEntry = Unk7F05A23C(*a_pName);
+    pEntry->m_sUsers++;
+    m_oList4.PushBack((T2GenericSList::Node *)a_pNode);
+    a_pNode->m_pUnk2C = (AModelInstance *)pEntry->m_iKey;
+    return TTRUE;
+}
+
+// Takes a mesh out of the list and lets go of its model.
+void TUnk80195870::Unk7F059FB8(TUnk7F059C10 *a_pNode)
+{
+    T2GenericSList::Node *pNode = m_oList4.Begin();
+    while (pNode != m_oList4.End()) {
+        if (pNode == (T2GenericSList::Node *)a_pNode) {
+            TUnk80195870Entry *pEntry = Unk7F05A2F0((TINT)a_pNode->m_pUnk2C);
+            if (--pEntry->m_sUsers == 0) {
+                TUnk801958A0::ms_pSingleton->Unk7F05F410((TUnk7F05F25C *)pEntry->m_iKey);
+                pEntry->m_iKey = 0;
+            }
+            a_pNode->m_pUnk2C = TNULL;
+            m_oList4.Erase(pNode, pNode->Next());
+            return;
+        }
+        pNode = pNode->Next();
+    }
+}
+
+// Updates the models of the listed meshes (and draws the loose ones).
+void TUnk80195870::Unk7F05A07C()
+{
+    T2GenericSList::Node *pNode = m_oList4.Begin();
+    while (pNode != m_oList4.End()) {
+        TUnk7F059C10 *pMesh = (TUnk7F059C10 *)pNode;
+        if (pMesh->m_iUnk20 != 0 && pMesh->m_iUnk24 != 0) {
+            TMatrix44 mTransform;
+            mTransform.SetFromQuaternion(*(TQuaternion *)pMesh->m_pUnk4);
+            mTransform.GetTranslation() = pMesh->m_pUnk8->m_vUnk00;
+            pMesh->m_pUnk2C->Unk7F05BBDC(mTransform);
+            pMesh->m_pUnk2C->Unk7F05C010(1);
+            pMesh->m_pUnk2C->m_vUnk20 = pMesh->m_vUnk10;
+            pMesh->m_pUnk2C->Unk7F05C5A0(pMesh->m_fUnk28);
+            pMesh->m_pUnk2C->Unk7F05D8B4();
+            ((TUnk7F2A40E0 *)pMesh->m_pUnk2C->m_pUnk04)->RenderIfVisible();
+            pMesh->m_pUnk2C->Unk7F05C010(0);
+        }
+        pNode = pNode->Next();
+    }
+    pNode = m_oList328.Begin();
+    while (pNode != m_oList328.End()) {
+        AModelInstance *pModel = (AModelInstance *)((TUnk80195870Item *)pNode)->m_iKey;
+        pModel->Unk7F05BBDC(TMatrix44::ZERO);
+        pModel->Unk7F05C010(1);
+        pModel->Unk7F05C5A0(lbl_8004F1B0);
+        pModel->Unk7F05D8B4();
+        ((TUnk7F2A40E0 *)pModel->m_pUnk04)->RenderIfVisible();
+        pModel->Unk7F05C010(0);
+        pNode = pNode->Next();
+    }
 }
