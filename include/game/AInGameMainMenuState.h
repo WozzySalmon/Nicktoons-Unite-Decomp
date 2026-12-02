@@ -17,6 +17,11 @@ public:
     typedef TUnkCommand TUnk7F1CA0A4Command;
     AInGameMainMenuState(TINT a_iUnk, TUnk7F1CA0A4Command a_oCommand) __asm__("fn_7F1CA0A4");
     void SetInputEvent(void *a_pInputEvent) __asm__("fn_7F1CAAEC");
+    // Starts a_pMenu (its slot 1) and keeps it at 0x5C (fn_7F1CAA60).
+    void SetMenu(class TUnk7F1CAEC0 *a_pMenu) __asm__("fn_7F1CAA60");
+    // Set the flags at 0x64 and 0x6C.
+    void Unk7F1CAAAC() __asm__("fn_7F1CAAAC");
+    void Unk7F1CAAB8() __asm__("fn_7F1CAAB8");
 
     // ANTGameState slot 26, overridden by fn_7F1CAA40.
     virtual TBOOL Unk25(TInputDevice *a_pDevice) __asm__("fn_7F1CAA40");
