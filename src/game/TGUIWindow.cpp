@@ -109,10 +109,10 @@ TBOOL TGUIWindow::DeserialiseFocusMap(const PProperties *a_pProperties)
             continue;
         }
 
-        TGUIWidget *pNeighbour = FindNamedChild(*rcValue.Unk7F28B944());
+        TGUIWidget *pNeighbour = FindNamedChild(rcValue.GetTPString8());
         if (!pNeighbour) {
             TGUIManager::Error(TString8("TGUIWindow '") + m_strName + "': Child widget '" + strWidget +
-                               "' has unkown neighbour '" + *rcValue.Unk7F28B944() + "' in direction '" +
+                               "' has unkown neighbour '" + rcValue.GetTPString8() + "' in direction '" +
                                strDirection + "' in focusmap!");
             continue;
         }
@@ -177,7 +177,7 @@ TBOOL TGUIWindow::DeserialiseStateSlaves(const PProperties *a_pProperties)
         const PPropertyValue &rcValue = it->GetValue();
         TUINT uiMask = 0;
         if (rcValue.GetType() == PPropertyValue::TYPE_TPSTRING8) {
-            const TGUIStateVarInfo *pStateVar = ((TGUIWidgetInfo *)pMaster->GetWidgetInfo())->GetStateVarInfo(*rcValue.Unk7F28B944());
+            const TGUIStateVarInfo *pStateVar = ((TGUIWidgetInfo *)pMaster->GetWidgetInfo())->GetStateVarInfo(rcValue.GetTPString8());
             if (!pStateVar) {
                 TGUIManager::Error(TString8("TGUIWidget: Unknown state '") + rcSlaveName + "' for state slave");
                 continue;
@@ -190,7 +190,7 @@ TBOOL TGUIWindow::DeserialiseStateSlaves(const PProperties *a_pProperties)
                 const PPropertyValue *pState = pArray->GetValue(i);
                 if (pState->GetType() != PPropertyValue::TYPE_TPSTRING8)
                     continue;
-                const TGUIStateVarInfo *pStateVar = ((TGUIWidgetInfo *)pMaster->GetWidgetInfo())->GetStateVarInfo(*pState->Unk7F28B944());
+                const TGUIStateVarInfo *pStateVar = ((TGUIWidgetInfo *)pMaster->GetWidgetInfo())->GetStateVarInfo(pState->GetTPString8());
                 if (pStateVar)
                     uiMask |= pStateVar->m_uiMask;
                 else
@@ -401,7 +401,7 @@ TGUIWidget *TGUIWindow::FindFocusNeighbour(TGUIWidget *a_pWidget, NeighbourDirec
 
 void TGUIWindow::Set_default_focus_property(const PPropertyValue &a_rcValue)
 {
-    m_pDefaultFocus = FindNamedChild(*a_rcValue.Unk7F28B944());
+    m_pDefaultFocus = FindNamedChild(a_rcValue.GetTPString8());
 }
 
 PPropertyValue TGUIWindow::Get_default_focus_property() const

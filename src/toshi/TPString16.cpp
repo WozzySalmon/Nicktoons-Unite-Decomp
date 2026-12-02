@@ -6,6 +6,15 @@
 #include "toshi/TMemory.h"
 #include "toshi/TPString16.h"
 
+// Not emitted in the game, but GCC emits the string of an inline function
+// even when it is never called: its L"%d" is the first string of this unit's
+// .rodata, and no other unit has it, so it is defined here.
+inline TPString16 TPString16::Create(TPString16Pool *a_pPool, TINT a_iNumber)
+{
+    TString16 strNumber;
+    return Create(a_pPool, strNumber.Format(TS16_LITERAL("\000%\000d\000"), a_iNumber));
+}
+
 TFreeList TPooledString16::ms_oFreeList(sizeof(TPooledString16), 0, 64, "TPooledString16");
 const TString16 TPString16::ms_sEmpty;
 

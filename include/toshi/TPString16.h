@@ -18,6 +18,16 @@ public:
             m_pPtr->m_iRefCount++;
     }
 
+    // As TPString8's (PPropertyValue releases a TPString16 value with it).
+    void Decrement()
+    {
+        if (m_pPtr) {
+            if (--m_pPtr->m_iRefCount == 0)
+                m_pPtr->Delete();
+            m_pPtr = TNULL;
+        }
+    }
+
     TPString16() { m_pPtr = TNULL; }
     explicit TPString16(TPooledString16 *a_pPooled)
     {
@@ -34,12 +44,30 @@ public:
     // result's address in r3, the pool in r4).
     static TPString16 Create(TPString16Pool *a_pPool, const TWCHAR *a_wszString);
     static TPString16 Create(TPString16Pool *a_pPool, const TString16 &a_rString);
-    // Not emitted in the game; its L"%d" is the first string of
-    // TPString16.cpp's .rodata (the 8-bit one is out of line).
-    static TPString16 Create(TPString16Pool *a_pPool, TINT a_iNumber)
+    // Inline in TPString16.cpp (the 8-bit one is out of line).
+    static TPString16 Create(TPString16Pool *a_pPool, TINT a_iNumber);
+
+    // PPropertyValue's local static empty strings are destroyed at exit.
+    ~TPString16() { Decrement(); }
+
+    // As TPString8's (PPropertyValue::Assign).
+    TPString16 &operator=(const TPString16 &a_rOther)
     {
-        TString16 strNumber;
-        return Create(a_pPool, strNumber.Format(TS16_LITERAL("\000%\000d\000"), a_iNumber));
+        TPooledString16 *pOther = a_rOther.m_pPtr;
+        if (m_pPtr != pOther) {
+            if (m_pPtr && --m_pPtr->m_iRefCount == 0)
+                m_pPtr->Delete();
+            m_pPtr = a_rOther.m_pPtr;
+            Increment();
+        }
+        return *this;
+    }
+
+    const TString16 &GetString16() const
+    {
+        if (!m_pPtr)
+            return ms_sEmpty;
+        return m_pPtr->m_oString;
     }
 
     static const TString16 ms_sEmpty;

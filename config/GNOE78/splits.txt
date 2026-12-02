@@ -3626,10 +3626,14 @@ toshi/PPropertyReader.cpp:
 	.rodata     start:0x800AD2F0 end:0x800AD6B8
 	.bss        start:0x8012EAC8 end:0x8012EB10
 
-game/Unk7F28A998.cpp:
+toshi/PPropertyValue.cpp:
 	.vmtext     start:0x7F28A998 end:0x7F28CCCC
 	.ctors      start:0x7F315148 end:0x7F31514C
 	.dtors      start:0x7F3159F0 end:0x7F3159F4
+	.rodata     start:0x800AD6B8 end:0x800AD7D0
+	.bss        start:0x8012EB10 end:0x8012ECF0
+	.sdata      start:0x80195FC4 end:0x80195FF8
+	.sbss       start:0x80197588 end:0x801975A8
 
 game/PPropertyWriter.cpp:
 	.vmtext     start:0x7F28CCCC end:0x7F28DF4C

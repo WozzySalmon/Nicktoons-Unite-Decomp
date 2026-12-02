@@ -155,7 +155,7 @@ TBOOL TGUIComponent::Deserialise(const PProperties *a_pProperties, TGUIStyle *a_
             if (pElements[i].GetParameter(pElementProps)) {
                 const PPropertyValue *pParam = pElementProps->GetRequiredProperty(str_param.m_oString, PPropertyValue::TYPE_TPSTRING8);
                 if (pParam) {
-                    TPString8 *pParamName = pParam->Unk7F28B944();
+                    const TPString8 *pParamName = &pParam->GetTPString8();
                     if (a_pStyle->FindParameter(*pParamName) == -1) {
                         a_pStyle->DeclareParameter(*pParamName, *pParam, 0);
                     }
@@ -174,7 +174,7 @@ TBOOL TGUIComponent::Deserialise(const PProperties *a_pProperties, TGUIStyle *a_
                 return TFALSE;
             }
 
-            TPString8 *pTypeName = pType->Unk7F28B944();
+            const TPString8 *pTypeName = &pType->GetTPString8();
             const TClass *pClass = TClass::Find(pTypeName->GetString8().GetString(), &TGUIFunction::ms_oClass);
             if (!pClass) {
                 TString8 str;

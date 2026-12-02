@@ -176,6 +176,21 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   each as soon as it is ready (it can't rule out aliasing with the input).
 - **`mr r9, r3` at the start:** A function returning `*this` (`T &f()`)
   copies `this` out of `r3` even if it never calls anything.
+- **A member reloaded in a long `if` chain:** CSE follows a limited number of
+  branches, so a chain of `if (m_pType == X) return ...;` tests reloads
+  `m_pType` partway down. Writing a group as separate `if`s with the same
+  return (`if (a) return TFALSE; if (b) return TFALSE;`, merged into one
+  block later) instead of `if (a || b) return TFALSE;` gives the same code
+  but a longer path, so the reload moves earlier (PPropertyValue::IsEmpty).
+- **A constant 0 passed to an inline function:** the argument's zero is set up
+  at the start of the inlined body (`li rN, 0`) and CSE then uses that
+  register for every later `= 0` store in the caller (`stw rN` instead of
+  `li r0, 0; stw r0`). If the original has the plain form, the shared code
+  doesn't take a 0 argument (PPropertyValue's destructor and ChangeType).
+- **Function-local statics:** `static T s;` with a destructor gives a guard
+  word after the object in `.sbss` (`_.tmp_N.NNN`), and the first call
+  registers the destructor with `atexit` through a local `__tcf_N` placed
+  just before the function. Both data names keep the compiler's numbers.
 - **Float tests in `&&`/`||` chains:** a test that branches *to the body*
   uses its own sense (`a < b` gives `blt`, `a >= b` gives `cror un, eq, gt;
   bso`), but a test that branches *past the body* is the naive opposite

@@ -11410,3 +11410,32 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   temporaries are destroyed after the `+=`); operator+ does the same with the
   sub name's C string. The destructor stays the compiler-written one at
   0x7F0288D4.
+- `toshi/PPropertyValue.cpp` (was `game/Unk7F28A998.cpp`, 0x7F28A998-0x7F28CCCC)
+  is OpenBarnyard's PPropertyValue.cpp plus PPropertyValueArray's
+  `GetTVector3`, `GetTQuaternion` and `CanBeTypeArray`; linked, all 65
+  functions match. The types are this engine's: `TPString16` values sit where
+  OpenBarnyard has locale IDs, so the `.sdata` table is UNDEF (0), INT,
+  UINT32, FLOAT, BOOL, TPString8, TPString16, String16, String16A,
+  PProperties, PPropertyName, PPropertyValueArray, TManagedPtr (the old
+  header had three string types one slot off, and the `operator=(TINT)` and
+  `operator=(const TWCHAR *)` labels swapped). The ten plain types' TClass
+  objects are `PPropertyValue::ms_oClass*` (our names; version 1.0, size and
+  alignment 4 except PPropertyName 8 and the array 0x14). `.sdata` 0x80195FF8
+  (the word 2) is not this unit's.
+  - The four accessors of pooled strings return a function-local `static`
+    empty string; GCC registers its destructor with `atexit`
+    (`fn_800092B8`, named from the newlib match) through `__tcf_0`..`__tcf_3`,
+    so `TPString16` now has a destructor.
+  - The destructor and `ChangeType` share `ReleaseReference` (the counted
+    types), but each writes its own test of the plain types: an inline
+    `ReleaseValue(TBOOL)` with a constant 0 argument gave its zero register to
+    every `= TNULL` in ChangeType.
+  - The value holders: `TPString8`/`TPString16` released with `Decrement`,
+    PProperties with `TRef::Release` (new: no increment test), the array with
+    `TRef = TNULL` (its `delete this` inlines the TArray's `delete[]`).
+    Constructors build them with placement `new` (`cmpwi rX, -4`).
+  - `PPropertyValue::ToString()` is dead-stripped; its strings ("%i" ..
+    "(%s)%x") sit between GetBoolean's `0.0f` and "TNULL".
+  - `GetTVector3`/`GetTQuaternion` keep the callers' TVector4/TQuaternion
+    arguments (PProperties' names): 3 numbers fill x, y, z (the quaternion's
+    w is then 1), 4 numbers all four.

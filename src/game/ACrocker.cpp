@@ -42,7 +42,6 @@ class TUnk7F01C4FC;
 void Unk7F1C79A4() __asm__("fn_7F1C79A4");
 TINT Unk7F1C7A24() __asm__("fn_7F1C7A24");
 TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
-void Unk800092B8(void (*a_pFn)()) __asm__("fn_800092B8");
 
 // The pooled animation and locator names, in the order of the static
 // initialiser (all are TPString8Statics in .bss).

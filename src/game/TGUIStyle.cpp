@@ -212,7 +212,7 @@ TBOOL TGUIStyle::Deserialise(const PProperties *a_pProperties)
     if (!pWidget)
         return TFALSE;
 
-    TPString8 *pWidgetName = pWidget->Unk7F28B944();
+    const TPString8 *pWidgetName = &pWidget->GetTPString8();
     if (!pManager->FindWidgetClass(*pWidgetName)) {
         {
             TString8 strClass(GetClass()->GetName());
@@ -227,7 +227,7 @@ TBOOL TGUIStyle::Deserialise(const PProperties *a_pProperties)
     if (!pName)
         return TFALSE;
 
-    TPString8 strName = *pName->Unk7F28B944();
+    TPString8 strName = pName->GetTPString8();
     if (pManager->FindStyleInstance(strName)) {
         TString8 strError;
         strError.Format("Duplicate style '%s' defined; ignoring", strName.GetString());
@@ -246,7 +246,7 @@ TBOOL TGUIStyle::Deserialise(const PProperties *a_pProperties)
         for (TINT i = 0; i < pArray->Size(); i++) {
             const PPropertyValue *pParam = pArray->GetValue(i);
             if (pParam->IsType(PPropertyValue::TYPE_TPSTRING8))
-                DeclareParameter(*pParam->Unk7F28B944(), PPropertyValue::TYPE_UNDEF);
+                DeclareParameter(pParam->GetTPString8(), PPropertyValue::TYPE_UNDEF);
             else {
                 TString8 strError;
                 strError.Format("Style '%s' has item in param list of wrong type", strName.GetString());
@@ -349,9 +349,9 @@ TBOOL TGUIStyle::DeserialiseComponents(const PProperties *a_pProperties, TNodeLi
             return TFALSE;
         }
 
-        const TClass *pClass = TClass::Find(pType->Unk7F28B944()->GetString(), TNULL);
+        const TClass *pClass = TClass::Find(pType->GetTPString8().GetString(), TNULL);
         if (!pClass) {
-            TString8 strError = TString8("TGUIStyle: Unknown component class '") + *pType->Unk7F28B944();
+            TString8 strError = TString8("TGUIStyle: Unknown component class '") + pType->GetTPString8();
             strError = strError + "'";
             TGUIManager::Error(strError);
             return TFALSE;
@@ -380,7 +380,7 @@ TBOOL TGUIStyle::DeserialiseWidgetProps(const PProperties *a_pProperties)
         if (pSpec->IsEnumerated()) {
             const PPropertyValue *pValue = pProperties->GetOptionalProperty(pSpec->GetName(), PPropertyValue::TYPE_TPSTRING8);
             if (pValue)
-                SetFixedWidgetProperty(pSpec->GetName(), PPropertyValue(pSpec->GetEnumValue(*pValue->Unk7F28B944())));
+                SetFixedWidgetProperty(pSpec->GetName(), PPropertyValue(pSpec->GetEnumValue(pValue->GetTPString8())));
         }
         else {
             const PPropertyValue *pValue = pProperties->GetOptionalProperty(pSpec->GetName(), pSpec->GetType());
@@ -479,7 +479,7 @@ TBOOL TGUIStyle::SerialiseWidgetProps(PProperties *a_pProperties)
          it != m_oFixedWidgetProperties.End(); it++) {
         const TGUIPropertySpec *pSpec = m_pWidgetInfo->GetPropertyInfo(it->m_oKey);
         if (pSpec->IsEnumerated())
-            pWidgetProperties->AddProperty(it->m_oKey, PPropertyValue(pSpec->GetEnumName(pSpec->GetEnumValue(*it->m_oValue.Unk7F28B944()))));
+            pWidgetProperties->AddProperty(it->m_oKey, PPropertyValue(pSpec->GetEnumName(pSpec->GetEnumValue(it->m_oValue.GetTPString8()))));
         else
             pWidgetProperties->AddProperty(it->m_oKey, it->m_oValue);
     }
@@ -654,7 +654,7 @@ void TGUIStyle::UpdateDependentWidgets()
     delete pList;
 }
 
-void TGUIStyle::Set_name_property(const PPropertyValue &a_rcValue) { m_strName = *a_rcValue.Unk7F28B944(); }
+void TGUIStyle::Set_name_property(const PPropertyValue &a_rcValue) { m_strName = a_rcValue.GetTPString8(); }
 PPropertyValue TGUIStyle::Get_name_property() const { return PPropertyValue(m_strName); }
 void TGUIStyle::Set_margintop_property(const PPropertyValue &a_rcValue) { m_iMarginTop = TINT16(a_rcValue.GetInteger()); }
 PPropertyValue TGUIStyle::Get_margintop_property() const { return PPropertyValue(TINT(m_iMarginTop)); }

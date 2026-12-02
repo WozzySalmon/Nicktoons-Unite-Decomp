@@ -140,13 +140,13 @@ TBOOL PPropertyWriter::Put(const PPropertyValue &a_rcValue, TINT a_iIndent)
         return Put(a_rcValue.GetBoolean());
 
     if (pType == PPropertyValue::TYPE_TPSTRING8)
-        return Put(*a_rcValue.Unk7F28B944());
+        return Put(a_rcValue.GetTPString8());
 
-    if (pType == PPropertyValue::TYPE_STRING16)
-        return Put(*a_rcValue.GetString16Value());
+    if (pType == PPropertyValue::TYPE_TPSTRING16)
+        return Put(a_rcValue.GetTPString16());
 
-    if (pType == PPropertyValue::TYPE_STRING16A || pType == PPropertyValue::TYPE_LOCALEID)
-        return Put(a_rcValue.GetString16A());
+    if (pType == PPropertyValue::TYPE_STRING16 || pType == PPropertyValue::TYPE_STRING16A)
+        return Put(a_rcValue.GetString16());
 
     if (pType == PPropertyValue::TYPE_PROPNAME)
         return Put(*a_rcValue.GetPropertyName());

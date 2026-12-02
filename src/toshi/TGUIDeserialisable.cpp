@@ -102,10 +102,10 @@ TBOOL TGUIDeserialisable::Deserialise(const PProperties *a_pProperties)
                 return TFALSE;
             }
 
-            TINT iValue = pSpec->GetEnumValue(*pValue->Unk7F28B944());
+            TINT iValue = pSpec->GetEnumValue(pValue->GetTPString8());
             if (iValue < 0) {
                 TGUIManager::Error(TString8("InstallProperties: Property '") + pSpec->GetName().GetString8() +
-                                   "' has unknown enumeration value " + pValue->Unk7F28B944()->GetString8());
+                                   "' has unknown enumeration value " + pValue->GetTPString8().GetString8());
                 return TFALSE;
             }
 
@@ -173,7 +173,7 @@ TGUIDeserialisable *TGUIDeserialisable::Create(const PProperties *a_pProperties)
         return TNULL;
     }
 
-    TPString8 strType = *pType->Unk7F28B944();
+    TPString8 strType = pType->GetTPString8();
     const TClass *pClass = TClass::Find(strType.GetString(), TNULL);
     if (!pClass) {
         TGUIManager::Error(TString8("Deserialise: Object has unknown type ") + strType.GetString8());

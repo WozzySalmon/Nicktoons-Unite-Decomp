@@ -52,6 +52,17 @@ public:
         return *this;
     }
 
+    // Drops the reference and empties the pointer, with no assignment's
+    // increment test (PPropertyValue's release of a PProperties value).
+    void Release()
+    {
+        if (m_pPtr) {
+            if (m_pPtr->DecRefCount() == 0)
+                m_pPtr->Delete();
+            m_pPtr = TNULL;
+        }
+    }
+
 private:
     void Create(T *a_pPtr)
     {

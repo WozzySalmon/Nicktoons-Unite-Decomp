@@ -26,100 +26,125 @@ class TVector4;
 class TQuaternion;
 
 
-// A property's value (OpenBarnyard's PPropertyValue): its type is a TClass.
+// A property's value (OpenBarnyard's PPropertyValue, src/toshi/PPropertyValue.cpp):
+// its type is a TClass, and the value is a word that the type says how to read.
 class PPropertyValue {
 public:
-    // The value as an int: an INT or UINT32 as it is, a FLOAT converted,
-    // anything else 0.
-    TINT GetInteger() const __asm__("fn_7F28B560");
-    TBOOL GetBoolean() const __asm__("fn_7F28B6C0");
-    // OpenBarnyard's IsType, CanBeType, IsDefined, IsEmpty and GetTObject.
-    TBOOL IsType(const TClass *a_pType) const __asm__("fn_7F28B320");
-    const TClass *GetType() const __asm__("fn_7F28B558");
-    // As an int: an INT or UINT32 as it is, a FLOAT converted. TUINT keeps
-    // PPropertyWriter::Put(TUINT) unambiguous (TBOOL and TINT are both int).
-    TUINT GetUINT32() const __asm__("fn_7F28B5B4");
-    TBOOL CanBeType(const TClass *a_pType) const __asm__("fn_7F28B334");
-    TBOOL IsDefined() const __asm__("fn_7F28B0F8");
-    TBOOL IsEmpty() const __asm__("fn_7F28B114");
-    TObject *GetTObject() const __asm__("fn_7F28BAE4");
-    // Returns the pooled string (or the empty one), OpenBarnyard's
-    // GetTPString8 with a pointer return in this engine.
-    TPString8 *Unk7F28B944() const __asm__("fn_7F28B944");
-    // The other value accessors used by PPropertyWriter::Put; the first two
-    // return pooled strings.
-    const TPString16 *GetString16Value() const __asm__("fn_7F28BA0C");
-    const TWCHAR *GetString16A() const __asm__("fn_7F28BA88");
-    const PPropertyName *GetPropertyName() const __asm__("fn_7F28BAD4");
-    // OpenBarnyard's ToString: the type's name, or "TNULL".
-    static const TCHAR *ToString(const TClass *a_pType) __asm__("fn_7F28C748");
-    // Two no-op casts of GetTObject() used by Serialise. Their names are the
-    // addresses: no Toshi decomp has them. Defined in this unit.
-    TObject *Unk7F2612B4() const;
-    TObject *Unk7F2612D4() const;
-    // OpenBarnyard's accessor of the pooled string held in the value.
-    TPString8 &GetTPString8() __asm__("fn_7F28B788");
-    // The array of an array value.
-    PPropertyValueArray *GetArray() const __asm__("fn_7F28BADC");
-    // OpenBarnyard's constructor from an array and assignment.
-    PPropertyValue(PPropertyValueArray *a_pArray) __asm__("fn_7F28AB74");
-    // The assignment wrappers used by the reader (OpenBarnyard's operator=).
-    PPropertyValue &operator=(const TWCHAR *a_wszValue) __asm__("fn_7F28B038");
-    PPropertyValue &operator=(TINT a_iValue) __asm__("fn_7F28B068");
-    PPropertyValue &operator=(PPropertyValueArray *a_pArray) __asm__("fn_7F28B0C8");
-    PPropertyValue &operator=(const PPropertyValue &a_rOther) __asm__("fn_7F28B098");
-    // The properties of a block value.
-    PProperties *GetProperties() const __asm__("fn_7F28BAB4");
-    // The value as a float: an INT or FLOAT converted, anything else 0
-    // (OpenBarnyard's GetFloat).
-    TFLOAT GetFloat() const __asm__("fn_7F28B638");
+    // The types. This engine has TPString16 values where OpenBarnyard has
+    // locale IDs. The TClass objects for the plain types are defined with
+    // the values; TYPE_UNDEF is TNULL.
+    static const TClass *TYPE_UNDEF;
+    static const TClass *TYPE_INT;
+    static const TClass *TYPE_UINT32;
+    static const TClass *TYPE_FLOAT;
+    static const TClass *TYPE_BOOL;
+    static const TClass *TYPE_TPSTRING8;
+    static const TClass *TYPE_TPSTRING16;
+    static const TClass *TYPE_STRING16;
+    // A 16-bit string the value owns (it frees it).
+    static const TClass *TYPE_STRING16A;
+    static const TClass *TYPE_PROPS;
+    static const TClass *TYPE_PROPNAME;
+    static const TClass *TYPE_ARRAY;
+    // A type that is a TManagedPtr holds a pointer to a counted block.
+    static const TClass *TYPE_MANAGEDPTR;
 
-    // The type of a block (the types are a table of TClass pointers in
-    // .sdata in OpenBarnyard's order, INT at lbl_80195FC8).
-    static const TClass *TYPE_UNDEF __asm__("lbl_80195FC4");
-    static const TClass *TYPE_INT __asm__("lbl_80195FC8");
-    static const TClass *TYPE_UINT32 __asm__("lbl_80195FCC");
-    static const TClass *TYPE_FLOAT __asm__("lbl_80195FD0");
-    static const TClass *TYPE_BOOL __asm__("lbl_80195FD4");
-    static const TClass *TYPE_TPSTRING8 __asm__("lbl_80195FD8");
-    static const TClass *TYPE_STRING16 __asm__("lbl_80195FDC");
-    static const TClass *TYPE_STRING16A __asm__("lbl_80195FE0");
-    static const TClass *TYPE_LOCALEID __asm__("lbl_80195FE4");
-    static const TClass *TYPE_PROPS __asm__("lbl_80195FE8");
-    static const TClass *TYPE_PROPNAME __asm__("lbl_80195FEC");
-    // The type of an array (after PROPNAME, as in OpenBarnyard).
-    static const TClass *TYPE_ARRAY __asm__("lbl_80195FF0");
+    static TClass ms_oClassINT;
+    static TClass ms_oClassUINT32;
+    static TClass ms_oClassFLOAT;
+    static TClass ms_oClassBOOL;
+    static TClass ms_oClassTPString8;
+    static TClass ms_oClassTPString16;
+    static TClass ms_oClassString16;
+    static TClass ms_oClassString16A;
+    static TClass ms_oClassPPropertyName;
+    static TClass ms_oClassPPropertyValueArray;
 
-    // OpenBarnyard's constructors from an integer (fn_7F28A9B0 stores the
-    // INT type and the value), from a float (fn_7F28A9D8, the FLOAT type)
-    // and from a pooled string, and its destructor (fn_7F28AD70, which frees
-    // the value by type). They are out of line in the unit that is not
-    // decompiled yet.
-    // The undefined-value constructor (fn_7F28A998) is used by the texture
-    // blocks' Load before reading token values.
-    PPropertyValue() __asm__("fn_7F28A998");
+    PPropertyValue();
     PPropertyValue(TINT a_iValue);
-    PPropertyValue(TUINT32 a_uiValue) __asm__("fn_7F28A9C4");
+    PPropertyValue(TUINT32 a_uiValue);
     PPropertyValue(TFLOAT a_fValue);
-    PPropertyValue(PPropertyName *a_pName) __asm__("fn_7F28AC80");
-    PPropertyValue(const TPString8 &a_rString);
-    PPropertyValue(PProperties *a_pProperties) __asm__("fn_7F28AAC4");
-    PPropertyValue(unsigned char a_bValue) __asm__("fn_7F28A9EC");
-    // The copy constructor (fn_7F28AD38): stores the undefined type, then
-    // assigns the other value (fn_7F28C404, which counts pooled strings and
-    // arrays). Declaring it also keeps calls returning a PPropertyValue by
-    // value from getting a crclr.
-    PPropertyValue(const PPropertyValue &a_rOther) __asm__("fn_7F28AD38");
+    PPropertyValue(unsigned char a_bValue);
+    PPropertyValue(const TPString8 &a_rcValue);
+    PPropertyValue(TWCHAR *a_wszValue, TBOOL a_bOwned);
+    PPropertyValue(PProperties *a_pProperties);
+    PPropertyValue(PPropertyValueArray *a_pArray);
+    PPropertyValue(const PPropertyName &a_rcName);
+    PPropertyValue(TObject *a_pObject);
+    // Declaring it also keeps calls returning a PPropertyValue by value from
+    // getting a crclr.
+    PPropertyValue(const PPropertyValue &a_rcOther);
     ~PPropertyValue();
 
-    TBOOL GetBooleanValue(TBOOL &a_rOut) const __asm__("fn_7F28BC04");
-    TBOOL GetIntegerValue(TINT &a_rOut) const __asm__("fn_7F28BB14");
-    TBOOL GetValue(TUINT32 &a_rOut) const __asm__("fn_7F28BB64");
-    TBOOL GetValue(TFLOAT &a_rOut) const __asm__("fn_7F28BBB4");
-    TBOOL GetValue(TPString8 &a_rOut) const __asm__("fn_7F28BC54");
-    TBOOL GetTVector4(TVector4 &a_rOut) const __asm__("fn_7F28BCF8");
-    TBOOL Unk7F28BD48(TQuaternion &a_rOut) const __asm__("fn_7F28BD48");
+    PPropertyValue &operator=(TINT a_iValue);
+    PPropertyValue &operator=(const TWCHAR *a_wszValue);
+    PPropertyValue &operator=(const PPropertyValue &a_rcOther);
+    PPropertyValue &operator=(PPropertyValueArray *a_pArray);
 
+    TBOOL IsDefined() const;
+    TBOOL IsEmpty() const;
+    TBOOL IsType(const TClass *a_pType) const;
+    TBOOL CanBeType(const TClass *a_pType) const;
+    const TClass *GetType() const;
+
+    TINT GetInteger() const;
+    // TUINT keeps PPropertyWriter::Put(TUINT) unambiguous (TBOOL and TINT
+    // are both int).
+    TUINT GetUINT32() const;
+    TFLOAT GetFloat() const;
+    TBOOL GetBoolean() const;
+
+    TPString8 &GetTPString8();
+    TPString16 &GetTPString16();
+    TWCHAR *GetString16();
+    // The empty pooled string for another type.
+    const TPString8 &GetTPString8() const;
+    const TPString16 &GetTPString16() const;
+    // The string of a String16 or String16A value, or TNULL.
+    const TWCHAR *GetString16() const;
+    PProperties *GetProperties() const;
+    const PPropertyName *GetPropertyName() const;
+    PPropertyValueArray *GetArray() const;
+    TObject *GetTObject() const;
+    // The value word as the counted pointer it holds.
+    TRef<PProperties> &GetPropertiesMP();
+    TRef<PPropertyValueArray> &GetPropArrayMP();
+
+    TBOOL GetValue(TINT &a_rOut) const;
+    TBOOL GetValue(TUINT32 &a_rOut) const;
+    TBOOL GetValue(TFLOAT &a_rOut) const;
+    TBOOL GetBooleanValue(TBOOL &a_rOut) const;
+    TBOOL GetValue(TPString8 &a_rOut) const;
+    // An array of 3 or 4 numbers: the first three (the callers pass a
+    // TVector4, whose w is left alone).
+    TBOOL GetTVector3(TVector4 &a_rOut) const;
+    // An array of 3 numbers (w is then 1) or 4.
+    TBOOL GetTQuaternion(TQuaternion &a_rOut) const;
+
+    void SetUndef();
+    void SetInteger(TINT a_iValue);
+    void SetTPString8(const TPString8 &a_rcValue);
+    void SetString16(TWCHAR *a_wszValue);
+    void SetString16A(TWCHAR *a_wszValue);
+    void SetArray(PPropertyValueArray *a_pArray);
+    void SetTObject(TObject *a_pObject);
+
+    // The value as text (dead-stripped).
+    TString8 ToString() const TSTRIPPED;
+    // The type's name, or "TNULL".
+    static const TCHAR *ToString(const TClass *a_pType);
+
+    // Two no-op casts of GetTObject() used by Serialise. Their names are the
+    // addresses: no Toshi decomp has them. Defined in TGUIDeserialisable.cpp.
+    TObject *Unk7F2612B4() const;
+    TObject *Unk7F2612D4() const;
+
+private:
+    void ReleaseReference();
+    TBOOL ChangeType(const TClass *a_pType);
+    void Assign(const PPropertyValue &a_rcOther);
+
+public:
     const TClass *m_pType; // 0x0
     union {
         TINT m_iValue;
@@ -127,6 +152,9 @@ public:
         TFLOAT m_fValue;
         TBOOL m_bValue;
         void *m_pValue;
+        TWCHAR *m_wszValue;
+        PPropertyName *m_pName;
+        TRefCounted *m_pManaged;
     } m_uValue; // 0x4: raw value payload
 };
 
@@ -142,7 +170,12 @@ public:
     PPropertyValue *GetValue(TINT a_iIndex) { return &(*this)[a_iIndex]; }
     // OpenBarnyard's (fn_7F28C8FC): the array holds values of a_pType when
     // a_iSize is -1, or exactly a_iSize of them otherwise.
-    TBOOL CanBeTypeArray(const TClass *a_pType, TINT a_iSize) __asm__("fn_7F28C8FC");
+    TBOOL CanBeTypeArray(const TClass *a_pType, TINT a_iSize) const;
+    TBOOL GetTVector3(TVector4 &a_rOut) const;
+    TBOOL GetTQuaternion(TQuaternion &a_rOut) const;
+
+    // TRef's release.
+    void Delete() { delete this; }
 };
 
 // The raw forms read from a TTRB property symbol.

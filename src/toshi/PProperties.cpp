@@ -95,7 +95,7 @@ PPropertyValue *TUnk7F284E8C::Unk7F2852D8(const TUnk7F2852D8Value &a_rcValue)
         return new PPropertyValue(Unk7F284E8C(a_rcValue.m_sRaw.m_uValue.m_pSymbol));
     case 5: {
         PPropertyName *pName = Unk7F284EE0(*a_rcValue.m_sRaw.m_uValue.m_pName);
-        pResult = new PPropertyValue(pName);
+        pResult = new PPropertyValue(*pName);
         if (pName != TNULL)
             delete pName;
         return pResult;
@@ -344,7 +344,7 @@ TBOOL PProperties::Unk7F286520(TINT &a_rOut, const TPString8 &a_rcName, TBOOL a_
     const PPropertyValue *pValue = GetProperty(a_rcName);
     if (pValue == TNULL)
         return TFALSE;
-    return pValue->GetIntegerValue(a_rOut);
+    return pValue->GetValue(a_rOut);
 }
 
 TBOOL PProperties::Unk7F286570(TUINT32 &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
@@ -376,7 +376,7 @@ TBOOL PProperties::Unk7F286660(TVector4 &a_rOut, const TPString8 &a_rcName, TBOO
     const PPropertyValue *pValue = GetProperty(a_rcName);
     if (pValue == TNULL)
         return TFALSE;
-    return pValue->GetTVector4(a_rOut);
+    return pValue->GetTVector3(a_rOut);
 }
 
 TBOOL PProperties::Unk7F2866B0(TQuaternion &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
@@ -384,5 +384,5 @@ TBOOL PProperties::Unk7F2866B0(TQuaternion &a_rOut, const TPString8 &a_rcName, T
     const PPropertyValue *pValue = GetProperty(a_rcName);
     if (pValue == TNULL)
         return TFALSE;
-    return pValue->Unk7F28BD48(a_rOut);
+    return pValue->GetTQuaternion(a_rOut);
 }

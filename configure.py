@@ -830,6 +830,7 @@ config.libs = [
             Object(Matching, "toshi/TOrderTable.cpp"),
             Object(Matching, "toshi/TObject.cpp"),
             Object(Matching, "toshi/PPropertyName.cpp"),
+            Object(Matching, "toshi/PPropertyValue.cpp"),
             Object(NonMatching, "toshi/PPropertyReader.cpp"),
             Object(NonMatching, "toshi/TVertexFactoryResource.cpp"),
             Object(NonMatching, "toshi/PProperties.cpp"),
