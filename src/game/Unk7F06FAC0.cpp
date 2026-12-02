@@ -744,11 +744,7 @@ void TUnk80195960::Unk7F0740C4(TFLOAT a_fDeltaTime, TFLOAT a_fDistance, TINT a_i
     if (m_pUnk168->Unk7F06CDB0(a_iNode, 0)->m_iUnk24 == 2 || m_pUnk168->Unk7F06CDB0(a_iNode, 0)->m_iUnk24 == 4) {
         TVector4 *pDirection = &m_vUnk190;
         Unk7F072B04(a_iNode, -1);
-        const TVector4 *pSource = &m_vUnk4C0;
-        m_vUnk190.x = m_vUnk4C0.x;
-        pDirection->y = pSource->y;
-        pDirection->z = pSource->z;
-        pDirection->w = 1.0f;
+        pDirection->Set(m_vUnk4C0.AsVector3());
         pDirection->Normalise();
         m_vUnk190.x = -m_vUnk190.x;
         pDirection->y = -pDirection->y;
@@ -913,4 +909,68 @@ void TUnk80195960::Unk7F072B04(TINT a_iA, TINT a_iB)
             m_fUnk4A0 = m_pUnk168->Unk7F06CDB0(a_iB, 0)->m_fFOV;
         }
     }
+}
+
+static inline TBOOL IsLinked(TUnk7F06BDA4World *a_pWorld, TINT a_iIndex)
+{
+    TBOOL bLinked = 1;
+    if (a_pWorld->m_pLinks[a_iIndex].m_iUnk30 == 0)
+        bLinked = 0;
+    return bLinked;
+}
+
+void TUnk80195960::Unk7F074348(TFLOAT a_fDeltaTime, TFLOAT a_fDistance, TFLOAT a_fBlend, TINT a_iA, TINT a_iB, TINT a_iOther, TFLOAT *a_pfOut)
+{
+    TINT iDirection = 0;
+    if ((IsLinked(m_pUnk168, a_iA) != 0 || IsLinked(m_pUnk168, a_iB) != 0) && a_iOther != 0)
+        iDirection = 1;
+    Unk7F073968(iDirection, a_fDeltaTime, a_fDistance);
+    if ((m_pUnk168->Unk7F06CDB0(a_iA, a_iOther)->m_iUnk24 == 2 || m_pUnk168->Unk7F06CDB0(a_iA, a_iOther)->m_iUnk24 == 4)
+        && (m_pUnk168->Unk7F06CDB0(a_iB, a_iOther)->m_iUnk24 == 2 || m_pUnk168->Unk7F06CDB0(a_iB, a_iOther)->m_iUnk24 == 4)) {
+        TVector4 *pDirection = &m_vUnk190;
+        Unk7F072B04(a_iA, a_iB);
+        *a_pfOut = TMath::Lerp(m_fUnk4A0, m_fUnk4D0, a_fBlend);
+        TFLOAT fDistanceBlend = TMath::Lerp(m_fUnk4A4, m_fUnk4D4, a_fBlend);
+        TVector4 vBlend;
+        vBlend.Lerp3(m_vUnk490, m_vUnk4C0, a_fBlend);
+        vBlend.Normalise();
+        pDirection->Set(vBlend.AsVector3());
+        m_vUnk190.x = -m_vUnk190.x;
+        pDirection->y = -pDirection->y;
+        pDirection->z = -pDirection->z;
+        pDirection->Multiply(fDistanceBlend);
+        const TVector4 *pEye = &m_vUnk1A0;
+        m_vUnk190.x = m_vUnk190.x + m_vUnk1A0.x;
+        pDirection->y = pDirection->y + pEye->y;
+        pDirection->z = pDirection->z + pEye->z;
+        return;
+    }
+    TFLOAT fRest = 1.0f - a_fBlend;
+    TVector4 vFirst;
+    TFLOAT fFirstFOV;
+    if (IsLinked(m_pUnk168, a_iA) != 0 && a_iOther != 0) {
+        TVector4 *pFrom = &m_pUnk168->Unk7F06CDB0(a_iA, 0)->m_vLookAt;
+        vFirst.Lerp3(*pFrom, m_pUnk168->Unk7F06CDB0(a_iA, a_iOther)->m_vLookAt, m_fUnk54C);
+        TFLOAT fFrom = m_pUnk168->Unk7F06CDB0(a_iA, 0)->m_fFOV;
+        fFirstFOV = TMath::Lerp(fFrom, m_pUnk168->Unk7F06CDB0(a_iA, a_iOther)->m_fFOV, m_fUnk54C);
+    } else {
+        TUnk7F06BDA4Node *pNode = m_pUnk168->Unk7F06CDB0(a_iA, 0);
+        vFirst = pNode->m_vLookAt;
+        fFirstFOV = m_pUnk168->Unk7F06CDB0(a_iA, 0)->m_fFOV;
+    }
+    TVector4 vSecond;
+    TFLOAT fSecondFOV;
+    if (IsLinked(m_pUnk168, a_iB) != 0 && a_iOther != 0) {
+        TVector4 *pFrom = &m_pUnk168->Unk7F06CDB0(a_iB, 0)->m_vLookAt;
+        vSecond.Lerp3(*pFrom, m_pUnk168->Unk7F06CDB0(a_iB, a_iOther)->m_vLookAt, m_fUnk54C);
+        TFLOAT fFrom = m_pUnk168->Unk7F06CDB0(a_iB, 0)->m_fFOV;
+        fSecondFOV = TMath::Lerp(fFrom, m_pUnk168->Unk7F06CDB0(a_iB, a_iOther)->m_fFOV, m_fUnk54C);
+    } else {
+        TUnk7F06BDA4Node *pNode = m_pUnk168->Unk7F06CDB0(a_iB, 0);
+        vSecond = pNode->m_vLookAt;
+        fSecondFOV = m_pUnk168->Unk7F06CDB0(a_iB, 0)->m_fFOV;
+    }
+    m_vUnk190.Lerp3(vFirst, vSecond, fRest);
+    *a_pfOut = TMath::Lerp(fFirstFOV, fSecondFOV, fRest);
+    Unk7F072B04(-1, -1);
 }

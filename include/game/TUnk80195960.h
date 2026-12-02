@@ -145,7 +145,7 @@ public:
     TINT Unk7F073A44(TFLOAT a_fDeltaTime, TVector4 *a_pOut, TFLOAT *a_pfOut) __asm__("fn_7F073A44");
     void Unk7F073F6C(TFLOAT a_fDeltaTime, TINT a_iIndex, TFLOAT *a_pfOut) __asm__("fn_7F073F6C");
     TINT Unk7F071978(const TVector4 *a_pPosition, TINT *a_piOut, TFLOAT *a_pfOut) __asm__("fn_7F071978");
-    void Unk7F074348(TFLOAT a_fDeltaTime, TFLOAT a_f2, TFLOAT a_f3, TINT a_iA, TINT a_iB, TINT a_iC, TFLOAT *a_pfOut) __asm__("fn_7F074348");
+    void Unk7F074348(TFLOAT a_fDeltaTime, TFLOAT a_fDistance, TFLOAT a_fBlend, TINT a_iA, TINT a_iB, TINT a_iOther, TFLOAT *a_pfOut) __asm__("fn_7F074348");
     void Unk7F0740C4(TFLOAT a_fDeltaTime, TFLOAT a_fDistance, TINT a_iNode, TINT a_iOther, TFLOAT *a_pfOut) __asm__("fn_7F0740C4");
     void Unk7F073CFC(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TFLOAT *a_pfOut) __asm__("fn_7F073CFC");
     void Unk7F071FC8() __asm__("fn_7F071FC8");
