@@ -751,6 +751,7 @@ config.libs = [
             Object(NonMatching, "game/SaveLoad.cpp"),
             Object(NonMatching, "game/AJellyFishHarvester.cpp"),
             Object(NonMatching, "game/AWeaponUpgradeState.cpp"),
+            Object(NonMatching, "game/Unk7F06D3C0.cpp"),
             Object(NonMatching, "game/ANickToonsWorldState.cpp"),
             Object(NonMatching, "game/Unk7F11C6BC.cpp"),
             Object(NonMatching, "game/APropPlatform.cpp"),

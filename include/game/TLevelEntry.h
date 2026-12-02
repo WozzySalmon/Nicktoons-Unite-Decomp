@@ -29,41 +29,19 @@ struct TLevelEntry {
     TINT m_iUnk4C;              // 0x4C
 };
 
-extern const void *lbl_800B7FF8 __asm__("lbl_800B7FF8");
-extern const void *lbl_800B800C __asm__("lbl_800B800C");
-extern const void *lbl_800B8020 __asm__("lbl_800B8020");
-extern const void *lbl_800B8030 __asm__("lbl_800B8030");
-extern const void *lbl_800B803C __asm__("lbl_800B803C");
-extern const void *lbl_800B8054 __asm__("lbl_800B8054");
-extern const void *lbl_800B8068 __asm__("lbl_800B8068");
-extern const void *lbl_800B8078 __asm__("lbl_800B8078");
-extern const void *lbl_800B808C __asm__("lbl_800B808C");
-extern const void *lbl_800B80A0 __asm__("lbl_800B80A0");
-extern const void *lbl_80195930 __asm__("lbl_80195930");
-extern const void *lbl_80195938 __asm__("lbl_80195938");
-extern const void *lbl_80195940 __asm__("lbl_80195940");
-extern const void *lbl_80195948 __asm__("lbl_80195948");
-extern const void *lbl_80195950 __asm__("lbl_80195950");
-extern const void *const lbl_800505FC[] __asm__("lbl_800505FC");
-extern const void *const lbl_80052074[] __asm__("lbl_80052074");
-extern const void *const lbl_800520D0[] __asm__("lbl_800520D0");
-extern const void *const lbl_8005212C[] __asm__("lbl_8005212C");
-extern const void *const lbl_80052188[] __asm__("lbl_80052188");
-extern const void *const lbl_800521EC[] __asm__("lbl_800521EC");
-extern const void *const lbl_80052250[] __asm__("lbl_80052250");
-extern const void *const lbl_800522B4[] __asm__("lbl_800522B4");
-extern const void *const lbl_80052318[] __asm__("lbl_80052318");
-extern const void *const lbl_80052378[] __asm__("lbl_80052378");
-extern const void *const lbl_800523D8[] __asm__("lbl_800523D8");
-extern const void *const lbl_80052438[] __asm__("lbl_80052438");
-extern const void *const lbl_800524A0[] __asm__("lbl_800524A0");
-extern const void *const lbl_80052504[] __asm__("lbl_80052504");
-extern const void *const lbl_80052560[] __asm__("lbl_80052560");
-extern const void *const lbl_800525B0[] __asm__("lbl_800525B0");
-extern const void *const lbl_800525C0[] __asm__("lbl_800525C0");
-extern const void *const lbl_80052640[] __asm__("lbl_80052640");
-extern const void *const lbl_800526C0[] __asm__("lbl_800526C0");
+// The level-table functions (game/Unk7F06D3C0.cpp, the file before
+// ANickToonsWorldState's). Their names are their addresses.
 
-
+// The table entry of a level (the table is the 18 entries at 0x80051A48).
+const TLevelEntry *Unk7F06D3C0(TINT a_iLevel);
+// Maps a level id to its place in the level order (14, 0, 1, 2, 3, 15, 4,
+// ... become 0, 1, 2, ...); other ids are returned unchanged.
+TINT Unk7F06D3D4(TINT a_iLevel);
+// The number of levels in the 0x1FFF mask of the first 18.
+TINT Unk7F06D4DC();
+// The number of levels in the 0x1FFF mask among the first a_iCount.
+TINT Unk7F06D50C(TINT a_iCount);
+// The name of a level (an empty string for ids without one).
+TWCHAR *Unk7F06D544(TINT a_iLevel);
 
 #endif

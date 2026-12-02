@@ -40,13 +40,8 @@
 #include "game/TUnk7F1C9FA4.h"
 #include "game/TUnk80195918.h"
 #include "game/TUnk80196100.h"
+#include "game/TLevelEntry.h"
 
-// The level-table functions of the file before this one (game/Unk7F06D3C0.cpp).
-const void *Unk7F06D3C0(TINT a_iLevel) __asm__("fn_7F06D3C0");
-TINT Unk7F06D3D4(TINT a_iValue) __asm__("fn_7F06D3D4");
-TINT Unk7F06D4DC() __asm__("fn_7F06D4DC");
-TINT Unk7F06D50C(TINT a_iCount) __asm__("fn_7F06D50C");
-void *Unk7F06D544(TINT a_iIndex) __asm__("fn_7F06D544");
 
 // Other units' functions, with their addresses as names.
 extern TPString8 s_strUnk80196B8C __asm__("lbl_80196B8C");

@@ -13,6 +13,7 @@
 #include "game/AGameLoader.h"
 #include "game/ANTGameState.h"
 #include "game/TUnkGUIElement.h"
+#include "game/TLevelEntry.h"
 
 // The classes AFrontEndPreLevelMovieState uses, named after their
 // constructors or their instance pointers, with only what it uses.
@@ -118,7 +119,6 @@ public:
 };
 
 // Returns a level's 0x50-byte entry in a table (ANickToonsWorldState's unit).
-const void *Unk7F06D3C0(TINT a_iLevel) __asm__("fn_7F06D3C0");
 // Loads that level (AGameLoader's unit).
 
 const TINT AFrontEndPreLevelMovieState::ms_aiLevels[4] = { 14, 4, 17, 18 };

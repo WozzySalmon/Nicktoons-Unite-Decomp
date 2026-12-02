@@ -18,10 +18,10 @@
 #include "game/TUnk801956B4.h"
 #include "game/TUnk80195710.h"
 #include "game/ANickToonsWorldState.h"
+#include "game/TLevelEntry.h"
 
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
-const void *Unk7F06D3C0(TINT a_iLevel) __asm__("fn_7F06D3C0");
 
 // The picture-name table in this unit's .sdata: the first two words are
 // empty in the original. Three words are used so GCC puts each in .sdata.

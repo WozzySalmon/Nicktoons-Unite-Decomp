@@ -11103,16 +11103,18 @@ Older notes above use names that are gone; read them as:
   UNVERIFIED, and 12 still differ (the constructor/destructor, OnDeactivate,
   OnInsertion, OnRemoval, OnResume, OnUpdate, Unk7F06E690, Unk7F06E820,
   Unk7F06EA30, Unk7F06EB10 and Unk7F06EE14). The preceding file
-  `game/Unk7F06D3C0.cpp` (NonMatching) holds the five level-table functions;
-  4 of them verify and `Unk7F06D3C0`'s target is UNVERIFIED because its
-  original still uses the `fn_` name.
-- The level-table file defines the 18-entry, 0x50-byte `s_aNickToonsLevels`
-  (`TLevelEntry`, include/game/TLevelEntry.h) from the original bytes at
-  0x80051A48: level id, directory,
-  WorldCommon file, asset-table pointer, five TRB names, script/render names
-  and the remaining loader words. Paths and TRB names are string literals,
-  and the pointers to tables outside this unit use their existing labels.
-  `Unk7F06D3C0` returns `const TLevelEntry *`; `Unk7F06D544` returns `TWCHAR *`.
+  `game/Unk7F06D3C0.cpp` (NonMatching, added later: the world-state job's
+  notes described it, but the file was never committed) holds the five
+  level-table functions, declared in `include/game/TLevelEntry.h`; all five
+  VERIFY and keep their address names (`Unk7F06D3C0__Fi` ...). The callers
+  (ANickToonsWorldState, SaveLoad, AGameLoader, the front-end screens, the
+  loading screen, `TUnk7F20EFA4.h`) include that header instead of their own
+  `fn_` declarations.
+- The level table itself (18 entries of 0x50 bytes at 0x80051A48,
+  `TLevelEntry`) and the empty level name (`lbl_8005089C`) are still
+  referenced by label: the unit doesn't own its `.rodata` (0x800505F0, the
+  level paths) yet. `Unk7F06D3C0` returns `const TLevelEntry *`;
+  `Unk7F06D544` returns `TWCHAR *`.
 - `TUnk80195958` is the same object as the `ANickToonsWorldState` singleton:
   its `m_iUnk88/90/98`, `m_fUnk9C`, `m_pUnkAC/B0` and the command handlers
   `Unk7F06E42C/E690/E780/EFE8` are really the world state's. Until the two

@@ -4,6 +4,7 @@
 #include "toshi/TInputInterface.h"
 #include "game/TUnkGUIElement.h"
 #include "game/TUnk801956C0.h"
+#include "game/TLevelEntry.h"
 
 // The front end's menu (TUnk7F20EFA4), its entries and the records they are
 // built from, with the functions that fill them. Split from
@@ -204,8 +205,6 @@ void Unk7F012460(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText) __asm__("fn_7F012
 // A level's name text and icon material name (game/Unk7F00E674.cpp).
 TINT Unk7F00F0B8(TINT a_iLevel);
 const TCHAR *Unk7F00F0F0(TINT a_iLevel);
-TINT Unk7F06D4DC() __asm__("fn_7F06D4DC");
-TINT Unk7F06D50C(TINT a_iIndex) __asm__("fn_7F06D50C");
 TUnk7F2AECAC *Unk7F2AECAC(const TCHAR *a_szName) __asm__("fn_7F2AECAC");
 
 #endif

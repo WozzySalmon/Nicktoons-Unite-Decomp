@@ -27,10 +27,10 @@
 #include "toshi/TTRB.h"
 #include "toshi/TSkeleton.h"
 #include "toshi/TModel.h"
+#include "game/TLevelEntry.h"
 
 extern const TCHAR *lbl_80195F18 __asm__("lbl_80195F18");
 
-TINT16 Unk7F06D3D4(TINT16) __asm__("fn_7F06D3D4");
 
 TDEFINE_CLASS_NORUNTIME(SaveLoad, ANTGameState, 0x10000, 1);
 
