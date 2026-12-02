@@ -396,7 +396,7 @@ void ACalamitous::Unk7F11A130(TVector4 &a_rOut, const TVector4 &a_rDir, TFLOAT a
         fDiff = fNeg;
     else if (!(fDiff <= a_fAngle))
         fDiff = a_fAngle;
-    TMath::Unk7F28FE58(fAngleDir + fDiff, a_rOut.z, a_rOut.x);
+    TMath::SinCos(fAngleDir + fDiff, a_rOut.z, a_rOut.x);
     a_rOut.Normalise();
 }
 

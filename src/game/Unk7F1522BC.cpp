@@ -199,7 +199,7 @@ void APropTravelator::Unk7F152DD4(TFLOAT a_fDeltaTime)
                     oSum.Multiply(rEntry.m_afUnk20[2]);
                 }
                 TFLOAT fSpeed = TMath::Abs(oSum.Magnitude());
-                TMath::Unk7F28FC74(fSpeed, 0.0f, rEntry.m_afUnk20[2]);
+                TMath::Clip(fSpeed, 0.0f, rEntry.m_afUnk20[2]);
                 pMotor->Unk13(fSpeed);
                 pChar->m_fUnk15C = fSpeed;
                 pChar->m_fUnk158 = fSpeed * 0.66f;

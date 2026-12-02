@@ -193,7 +193,7 @@ void ABarHudElement::Unk7F016258()
         f = f + 0.2f;
     else
         f = f - 0.2f;
-    TMath::Unk7F28FC74(f, 0.0f, fLow);
+    TMath::Clip(f, 0.0f, fLow);
     Unk7F016118(f1, f2, f3, f);
 }
 
@@ -210,8 +210,8 @@ void ABarHudElement::Unk7F0163E8()
     if (m_fUnkA4 < m_fUnkA0) {
         f = f - 0.02f;
         fLow = fLow - 0.02f;
-        TMath::Unk7F28FC74(f, 0.0f, 1.0f);
-        TMath::Unk7F28FC74(fLow, 0.0f, 1.0f);
+        TMath::Clip(f, 0.0f, 1.0f);
+        TMath::Clip(fLow, 0.0f, 1.0f);
         if (!(fLow > 1.0f)) {
             f = 1.0f;
             fLow = 1.0f;
@@ -350,12 +350,12 @@ TFLOAT ABarHudElement::Unk7F016B0C()
 void ABarHudElement::Unk7F016C44()
 {
     TFLOAT f = m_pUnkAC->Unk7F07E8F8();
-    TMath::Unk7F28FC74(f, 1.0f, 10.0f);
+    TMath::Clip(f, 1.0f, 10.0f);
     if (f < 1.5f)
         return;
     m_fUnkB0 = 5.0f / f;
     TFLOAT f2 = (TFLOAT)m_pUnkAC->m_iUnk180 / (TFLOAT)m_pUnkAC->m_iUnk17C;
-    TMath::Unk7F28FC74(f2, 0.0f, 10.0f);
+    TMath::Clip(f2, 0.0f, 10.0f);
     Unk7F016084(m_fUnkB0);
     Unk7F01608C(m_fUnkB0 * f2);
     Unk7F016094(m_fUnkB0);

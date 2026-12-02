@@ -32,7 +32,7 @@ void AParticleEmitRing::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
     const TFLOAT fTwoPi = g_fTwoPi;
 
     TFLOAT fSin, fCos;
-    TMath::Unk7F28FE58(fTwoPi * pRandom->GetFloat(), fSin, fCos);
+    TMath::SinCos(fTwoPi * pRandom->GetFloat(), fSin, fCos);
 
     TVector4 vDirection = a_pEmitter->m_pUnkC->m_vUnk90;
     TMatrix44 oMatrix;

@@ -106,7 +106,7 @@ void ACrystalCentre::Unk7F082B5C(TFLOAT a_fTime)
         TUnk7F1E4F50 *pObj100 = &m_oUnk100;
         pObj100->Unk7F1E504C(a_fTime);
         TFLOAT fScaled = pObj100->m_fUnk38;
-        TMath::Unk7F28FC74(fScaled, lbl_80198460, 1.0f);
+        TMath::Clip(fScaled, lbl_80198460, 1.0f);
         fScaled *= m_fUnk190;
         TVector4 *pDest = &m_oUnkD0.m_vUnk10;
         pDest->y = fScaled;

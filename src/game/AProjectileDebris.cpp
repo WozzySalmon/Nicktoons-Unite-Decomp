@@ -155,7 +155,7 @@ void AProjectileDebris::Unk03(TFLOAT a_fDeltaTime)
         m_fUnk68 += a_fDeltaTime * 0.3f;
 
     m_fUnk6C -= a_fDeltaTime * 0.5f;
-    TMath::Unk7F28FC74(m_fUnk6C, 0.0f, 1.0f);
+    TMath::Clip(m_fUnk6C, 0.0f, 1.0f);
     m_pUnk44->Unk7F05C5A0(m_fUnk6C);
 
 }

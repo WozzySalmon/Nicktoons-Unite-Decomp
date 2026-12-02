@@ -318,7 +318,7 @@ void AIceCube::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TUnk7F1E4F50 *pUnk = &m_oUnk100;
         pUnk->Unk7F1E504C(a_fDeltaTime);
         TFLOAT fGrow = pUnk->m_fUnk38;
-        TMath::Unk7F28FC74(fGrow, 0.001f, 1.0f);
+        TMath::Clip(fGrow, 0.001f, 1.0f);
         m_oUnkD0.m_vUnk10 = m_vUnk220 * fGrow;
         m_oUnkD0.m_fUnk28 = 1.0f;
         if (!(fGrow < 1.0f) && pUnk->m_uiUnk3C > 1) {
@@ -346,7 +346,7 @@ void AIceCube::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TUnk7F1E4F50 *pUnk188 = &m_oUnk188;
         pUnk100->Unk7F1E504C(a_fDeltaTime);
         TFLOAT fGrow = pUnk100->m_fUnk38;
-        TMath::Unk7F28FC74(fGrow, 0.001f, 1.0f);
+        TMath::Clip(fGrow, 0.001f, 1.0f);
         // The original keeps this scaled temporary although the colour below
         // is rebuilt from m_vUnk220 with only y scaled.
         TVector4 oScaled = m_vUnk220 * fGrow;
@@ -363,7 +363,7 @@ void AIceCube::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
         pUnk188->Unk7F1E504C(a_fDeltaTime);
         TFLOAT fFade = pUnk188->m_fUnk38;
-        TMath::Unk7F28FC74(fFade, 0.001f, 1.0f);
+        TMath::Clip(fFade, 0.001f, 1.0f);
         m_pUnk238->m_vUnk20 = m_vUnk220 * fFade;
         if (fFade > 0.7f) {
             m_oUnk144.Unk7F1E504C(a_fDeltaTime);

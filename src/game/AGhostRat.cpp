@@ -114,7 +114,7 @@ void AGhostRat::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     if (Unk7F084624() == 1) {
         oTarget = pThis->Unk7F083F24().GetTranslation();
-        TFLOAT fAngle = TMath::Unk7F28FEA4(oTarget, *pDir);
+        TFLOAT fAngle = TMath::AngleBetweenXZ(oTarget, *pDir);
         if (!(fAngle <= 0.05f))
             Unk7F0BFAB4(s_strAGhostRatTurnRight.m_oString);
         else if (!(fAngle >= -0.05f))

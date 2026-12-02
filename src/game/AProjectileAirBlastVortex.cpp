@@ -119,7 +119,7 @@ void AProjectileAirBlastVortex::Unk03(TFLOAT a_fDeltaTime)
     }
     if (!(fValue < 1.0f))
         m_iUnkC0 = 1;
-    TMath::Unk7F28FC74(fValue, 0.0f, 1.0f);
+    TMath::Clip(fValue, 0.0f, 1.0f);
     if (m_iUnkC0)
         m_oUnk8C.Unk7F1E51C4(a_fDeltaTime);
 

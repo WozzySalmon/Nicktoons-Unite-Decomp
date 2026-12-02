@@ -42,7 +42,7 @@ void AProjectileGhostWail::Unk03(TFLOAT a_fDeltaTime)
     TUnk7F1E4F50 *pUnk = &m_oUnk48;
     pUnk->Unk7F1E504C(a_fDeltaTime);
     TFLOAT fValue = pUnk->m_fUnk38;
-    TMath::Unk7F28FC74(fValue, 0.0f, 1.0f);
+    TMath::Clip(fValue, 0.0f, 1.0f);
     if (!(fValue > 0.0f)) {
         Unk06();
         return;
@@ -53,7 +53,7 @@ void AProjectileGhostWail::Unk03(TFLOAT a_fDeltaTime)
     m_pUnk40->Unk7F05BEC0(m_vUnk10);
 
     m_fUnk8C += m_fUnk90 * a_fDeltaTime;
-    TMath::Unk7F28FC74(m_fUnk8C, 0.15f, 2.0f);
+    TMath::Clip(m_fUnk8C, 0.15f, 2.0f);
     m_pUnk40->m_vUnk20.x = m_fUnk8C;
     m_pUnk40->m_vUnk20.y = m_fUnk8C;
     m_pUnk40->m_vUnk20.z = m_fUnk8C;

@@ -149,7 +149,7 @@ void APickupLife::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_fUnk248 -= a_fDeltaTime * 0.5f;
         else
             m_fUnk248 += a_fDeltaTime * 0.5f;
-        TMath::Unk7F28FC74(m_fUnk248, 1.0f, 1.5f);
+        TMath::Clip(m_fUnk248, 1.0f, 1.5f);
         (*(AModelInstance **)&m_aUnk180)->m_vUnk20.Set(m_fUnk248, m_fUnk248, m_fUnk248, 1.0f);
         APickupSphere::Unk7F082B5C(a_fDeltaTime);
     }

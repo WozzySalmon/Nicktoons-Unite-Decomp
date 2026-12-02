@@ -145,7 +145,7 @@ void TGUIStretch5x1Component::Paint(TGUIDisplayContext *a_pDisplayContext, PProp
     TGUIColour oColour;
     if (m_apFunctions[Function_Alpha]) {
         TINT iAlpha = TUINT8(TINT(m_apFunctions[Function_Alpha]->Compute(a_pDisplayContext->m_fTime) * 255.0f));
-        TMath::Unk7F28FCA0(iAlpha, 0, 255);
+        TMath::Clip(iAlpha, 0, 255);
         oColour.m_uiAlpha = TUINT8(iAlpha);
     }
 

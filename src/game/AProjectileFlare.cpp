@@ -103,7 +103,7 @@ void AProjectileFlare::Unk03(TFLOAT a_fDeltaTime)
             m_fUnk54 -= lbl_801984D0;
 
         TFLOAT fSin, fCos;
-        TMath::Unk7F28FE58(m_fUnk54, fSin, fCos);
+        TMath::SinCos(m_fUnk54, fSin, fCos);
         TVector4 vDirection(m_vUnk20.x, m_vUnk20.y, m_vUnk20.z, 0.0f);
         vDirection.z = 1.0f;
         vDirection.Normalise();

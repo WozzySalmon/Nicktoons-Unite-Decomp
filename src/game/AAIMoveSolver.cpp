@@ -162,7 +162,7 @@ void AAIMoveSolver::NormaliseContraints(ConstraintList &a_rConstraints)
 
 TINT AAIMoveSolver::DirectionToYaw(const TVector4 &a_rcDirection)
 {
-    TINT iYaw = TMath::Unk7F28FD48(TMath::Unk7F28FEA4(TVector4::VEC_POSZ, a_rcDirection) * 57.295776f);
+    TINT iYaw = TMath::Round(TMath::AngleBetweenXZ(TVector4::VEC_POSZ, a_rcDirection) * 57.295776f);
     WrapYaw(iYaw);
     return iYaw;
 }

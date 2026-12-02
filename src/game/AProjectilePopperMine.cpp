@@ -226,7 +226,7 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
             TFLOAT f31 = f13 * 0.33333334f;
             TFLOAT fAngle = lbl_801984D0 * ((f31 * 3.0f) + 3.0f) * f13;
             TFLOAT fSin, fCos;
-            TMath::Unk7F28FE58(fAngle, fSin, fCos);
+            TMath::SinCos(fAngle, fSin, fCos);
             TFLOAT f10 = (fSin + 1.0f) * 0.5f;
             TFLOAT f12 = f31 * 0.3f + 0.2f;
             TFLOAT f1 = f31 * 0.39999998f + 0.6f;

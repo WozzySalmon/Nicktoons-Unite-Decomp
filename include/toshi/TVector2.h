@@ -22,6 +22,12 @@ public:
     TVector2(const TVector2 &a_rcOther) { Set(a_rcOther.x, a_rcOther.y); }
 
     TFLOAT MagnitudeSq() const { return x * x + y * y; }
+    TVector2 &operator-=(const TVector2 &a_rcVec)
+    {
+        x -= a_rcVec.x;
+        y -= a_rcVec.y;
+        return *this;
+    }
 
     // The game has no copy of the TSTRIPPED functions (see Defines.h): only
     // their constants are in the file's .rodata (1.0f before Normalize's

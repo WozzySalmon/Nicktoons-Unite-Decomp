@@ -91,7 +91,7 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
         }
 
         TFLOAT fSin, fCos;
-        TMath::Unk7F28FE58(m_fUnk88 * 1.5f * (1.0f / 3.0f), fSin, fCos);
+        TMath::SinCos(m_fUnk88 * 1.5f * (1.0f / 3.0f), fSin, fCos);
         TFLOAT fSpread = m_fUnk88 * 1.5f * 0.2f;
         if (m_aModel50[0]) {
             m_aModel50[0]->Unk7F05BEC0(m_vUnk10);
