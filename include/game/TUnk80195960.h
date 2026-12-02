@@ -194,11 +194,15 @@ public:
     TINT m_iUnk470; // 0x470: how many of m_aUnk3F0 are in use
     TUINT8 m_aUnk474[0x480 - 0x474];
     TINT m_iUnk480; // 0x480
-    TUINT8 m_aUnk484[0x4B0 - 0x484];
+    TUINT8 m_aUnk484[0x490 - 0x484];
+    TVector4 m_vUnk490; // 0x490
+    TFLOAT m_fUnk4A0; // 0x4A0
+    TFLOAT m_fUnk4A4; // 0x4A4
+    TUINT8 m_aUnk4A8[0x4B0 - 0x4A8];
     TINT m_iUnk4B0; // 0x4B0
     TUINT8 m_aUnk4B4[0x4C0 - 0x4B4];
     TVector4 m_vUnk4C0; // 0x4C0
-    TUINT8 m_aUnk4D0[0x4D4 - 0x4D0];
+    TFLOAT m_fUnk4D0; // 0x4D0
     TFLOAT m_fUnk4D4; // 0x4D4
     TUINT8 m_aUnk4D8[0x4E0 - 0x4D8];
     TFLOAT m_fUnk4E0; // 0x4E0
