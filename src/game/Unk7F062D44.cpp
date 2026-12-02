@@ -6,6 +6,9 @@
 #include "game/ANTWorldEntity.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TUtil.h"
+#include "toshi/TModel.h"
+#include "toshi/TMath.h"
+#include "toshi/TMatrix44.h"
 
 // The collision material names (bit names of the collision flags).
 TPString8Static s_strCollisionChar("collision_char");
@@ -173,42 +176,6 @@ struct TUnk7F251D94 {
 void Unk7F251F1C(void *a_pThis, TINT a_iFlags) __asm__("fn_7F251F1C");
 void Unk7F251DB0(void *a_pThis, TINT a_iFlags) __asm__("fn_7F251DB0");
 
-// One material of a collision group: the name is a pooled string and the
-// flags at 0x20 say how the group's triangles collide.
-struct TUnk7F064D8CMaterial {
-    TPString8 m_oName;          // 0x0
-    TUINT8 m_aUnk04[0x1C];
-    TUINT32 m_uiFlags;          // 0x20
-};
-
-// The materials of a group: a dynamic array (0x14 bytes, no vtable).
-struct TUnk7F064D8CMaterials {
-    TINT Unk7F0061FC() __asm__("fn_7F0061FC");
-    TINT m_iUnk0;
-    TINT m_iUnk4;
-    TINT m_iCount;                     // 0x8
-    TINT m_iUnkC;
-    TUnk7F064D8CMaterial *m_pElements; // 0x10
-};
-
-// A group of triangles (0x28 bytes).
-struct TUnk7F064D8CGroup {
-    TINT m_iUnk0;
-    TINT m_iUnk4;
-    TINT m_iUnk8;
-    TINT m_iUnkC;
-    TINT m_iUnk10;
-    TUnk7F064D8CMaterials m_oMaterials; // 0x14
-};
-
-// The collision data a section is built from: the count of groups at 0xD0
-// and their array at 0xD4.
-struct TUnk7F064D8CSource {
-    TUINT8 m_aUnk00[0xD0];
-    TINT m_iUnkD0;                   // 0xD0
-    TUnk7F064D8CGroup *m_pUnkD4;     // 0xD4
-};
-
 // The settings object the collision library's build takes (0x1C bytes).
 struct TUnk7F24C23C {
     TUnk7F24C23C() __asm__("fn_7F24C23C");
@@ -227,16 +194,17 @@ public:
     TUnk7F064C68();
     virtual ~TUnk7F064C68();
     void Unk7F0650C4() __asm__("fn_7F0650C4");
-    TBOOL Unk7F064D8C(TINT a_iIndex, TUnk7F064D8CSource *a_pSource) __asm__("fn_7F064D8C");
+    TBOOL Unk7F064D8C(TINT a_iIndex, TModel *a_pSource) __asm__("fn_7F064D8C");
     TUnk7F251EE0 *Unk7F067414() __asm__("fn_7F067414");
-    TUnk7F064D8CGroup *Unk7F06741C() __asm__("fn_7F06741C");
+    TBOOL Unk7F065414(class TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TVector4 *a_pDirection, TFLOAT *a_pfDistance,
+                      TINT a_iMask) __asm__("fn_7F065414");
+    TBOOL Unk7F0650D0(class TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TVector4 *a_pDirection, TFLOAT *a_pfDistance,
+                      struct TUnk7F063540Hits *a_pHits, TINT a_iMask) __asm__("fn_7F0650D0");
+    TModelCollisionData *Unk7F06741C() __asm__("fn_7F06741C");
 
-    TFLOAT m_fUnk00;
-    TFLOAT m_fUnk04;
-    TFLOAT m_fUnk08;
-    TFLOAT m_fUnk0C;
-    TFLOAT m_fUnk10;
-    TUnk7F064D8CSource *m_pUnk14; // 0x14
+    TVector4 m_vUnk00;       // the bounding sphere's centre
+    TFLOAT m_fUnk10;         // and its radius
+    TModel *m_pUnk14; // 0x14
     TINT m_iUnk18;
     TUnk7F251EE0 m_oUnk1C;   // 0x1C
     TUnk7F251D94 m_oUnk30;   // 0x30
@@ -268,11 +236,11 @@ public:
     TUnk7F064C68 **Unk7F067888(TINT a_iIndex) __asm__("fn_7F067888");
     void Unk7F067A7C() __asm__("fn_7F067A7C");
     void Unk7F067AB8(TUnk7F064C68 **a_ppItem) __asm__("fn_7F067AB8");
-    TBOOL Unk7F0674F8(TUnk7F064D8CSource *a_pSource) __asm__("fn_7F0674F8");
+    TBOOL Unk7F0674F8(TModel *a_pSource) __asm__("fn_7F0674F8");
 
     TINT m_iCount;                  // 0x0
     TUnk7F064C68 *m_apUnk04[0x20];  // 0x4
-    TUnk7F064D8CSource *m_pUnk84;   // 0x84
+    TModel *m_pUnk84;   // 0x84
     TINT m_iUnk88;                  // 0x88
     TINT m_iUnk8C;                  // 0x8C
 };
@@ -350,11 +318,11 @@ void Unk7F064D54()
     lbl_80195910 = TNULL;
 }
 
-TBOOL TUnk7F067434::Unk7F0674F8(TUnk7F064D8CSource *a_pSource)
+TBOOL TUnk7F067434::Unk7F0674F8(TModel *a_pSource)
 {
     m_pUnk84 = a_pSource;
     TBOOL bResult = TTRUE;
-    TINT iCount = a_pSource->m_iUnkD0;
+    TINT iCount = a_pSource->m_iNumCollisionMeshes;
     for (TINT i = 0; i < iCount; i++) {
         TUnk7F064C68 *pSection = new TUnk7F064C68();
         TBOOL bLoaded = pSection->Unk7F064D8C(i, a_pSource);
@@ -371,25 +339,25 @@ TBOOL TUnk7F067434::Unk7F0674F8(TUnk7F064D8CSource *a_pSource)
     return bResult;
 }
 
-TBOOL TUnk7F064C68::Unk7F064D8C(TINT a_iIndex, TUnk7F064D8CSource *a_pSource)
+TBOOL TUnk7F064C68::Unk7F064D8C(TINT a_iIndex, TModel *a_pModel)
 {
-    m_pUnk14 = a_pSource;
+    m_pUnk14 = a_pModel;
     TBOOL bValid = TFALSE;
     m_iUnk18 = a_iIndex;
-    TUnk7F064D8CGroup *pGroup = &a_pSource->m_pUnkD4[a_iIndex];
-    if (pGroup->m_iUnk8 > 0 && pGroup->m_iUnk10 > 0)
+    TModelCollisionData *pCollision = &a_pModel->m_pCollisionMeshes[a_iIndex];
+    if (pCollision->m_uiNumVertices > 0 && pCollision->m_uiNumIndices > 0)
         bValid = TTRUE;
     if (!bValid)
         return TFALSE;
 
-    m_fUnk08 = 0.0f;
-    m_fUnk0C = 1.0f;
+    m_vUnk00.z = 0.0f;
+    m_vUnk00.w = 1.0f;
     m_fUnk10 = 3.4028235e38f;
-    m_fUnk00 = 0.0f;
-    m_fUnk04 = 0.0f;
-    m_oUnk30.m_iUnk0 = pGroup->m_iUnk10 / 3;
-    m_oUnk30.m_iUnk4 = pGroup->m_iUnk8;
-    m_oUnk30.Unk7F251EB4(pGroup->m_iUnkC, pGroup->m_iUnk4);
+    m_vUnk00.x = 0.0f;
+    m_vUnk00.y = 0.0f;
+    m_oUnk30.m_iUnk0 = pCollision->m_uiNumIndices / 3;
+    m_oUnk30.m_iUnk4 = pCollision->m_uiNumVertices;
+    m_oUnk30.Unk7F251EB4((TINT)pCollision->m_pIndices, (TINT)pCollision->m_pVertices);
     TUnk7F24C23C oSettings;
     oSettings.m_pUnk0 = &m_oUnk30;
     oSettings.m_iUnk10 = 0x22;
@@ -397,39 +365,39 @@ TBOOL TUnk7F064C68::Unk7F064D8C(TINT a_iIndex, TUnk7F064D8CSource *a_pSource)
     if (!bBuilt)
         return bBuilt;
 
-    TUnk7F064D8CMaterials *pMaterials = &pGroup->m_oMaterials;
-    for (TINT i = 0; i < pMaterials->Unk7F0061FC(); i++) {
-        TUnk7F064D8CMaterial *pMaterial = &pMaterials->m_pElements[i];
-        pMaterial->m_uiFlags |= 0x27;
-        if (pMaterials->m_pElements[i].m_oName == s_strCollisionChar.m_oString) {
-            pMaterials->m_pElements[i].m_uiFlags &= ~2;
-        } else if (pMaterials->m_pElements[i].m_oName == s_strCollisionWater.m_oString
-                   || pMaterials->m_pElements[i].m_oName == s_strCollisionGoo.m_oString) {
-            pMaterials->m_pElements[i].m_uiFlags &= ~1;
-            pMaterials->m_pElements[i].m_uiFlags &= ~4;
-        } else if (pMaterials->m_pElements[i].m_oName == s_strCollisionPhase.m_oString) {
-            pMaterials->m_pElements[i].m_uiFlags &= ~1;
-            pMaterials->m_pElements[i].m_uiFlags &= ~2;
-            pMaterials->m_pElements[i].m_uiFlags &= ~4;
-        } else if (pMaterials->m_pElements[i].m_oName == s_strCollisionDamage.m_oString
-                   || pMaterials->m_pElements[i].m_oName == s_strCollisionKback.m_oString
-                   || pMaterials->m_pElements[i].m_oName == s_strCollisionKbackdam.m_oString) {
-            pMaterials->m_pElements[i].m_uiFlags &= ~1;
-            pMaterials->m_pElements[i].m_uiFlags &= ~4;
-        } else if (pMaterials->m_pElements[i].m_oName == s_strCollisionNopathfind.m_oString) {
-            pMaterials->m_pElements[i].m_uiFlags &= ~1;
-        } else if (pMaterials->m_pElements[i].m_oName == s_strCollisionPathonly.m_oString) {
-            pMaterials->m_pElements[i].m_uiFlags &= ~1;
-            pMaterials->m_pElements[i].m_uiFlags |= 8;
-            pMaterials->m_pElements[i].m_uiFlags &= ~4;
-            pMaterials->m_pElements[i].m_uiFlags &= ~2;
-        } else if (pMaterials->m_pElements[i].m_oName == s_strCollisionCameraonly.m_oString) {
-            pMaterials->m_pElements[i].m_uiFlags &= ~4;
-            pMaterials->m_pElements[i].m_uiFlags &= ~1;
-            pMaterials->m_pElements[i].m_uiFlags &= ~2;
-            pMaterials->m_pElements[i].m_uiFlags |= 0x10;
-        } else if (pMaterial->m_oName == s_strCollisionNoocclude.m_oString) {
-            pMaterials->m_pElements[i].m_uiFlags &= ~0x20;
+    TModelCollisionData::CollGroupVector *pGroups = &pCollision->m_vecCollGroups;
+    for (TINT i = 0; i < pGroups->Size(); i++) {
+        TModelCollisionData::CollGroup *pGroup = &(*pGroups)[i];
+        pGroup->uiUnk3 |= 0x27;
+        if ((*pGroups)[i].strName == s_strCollisionChar.m_oString) {
+            (*pGroups)[i].uiUnk3 &= ~2;
+        } else if ((*pGroups)[i].strName == s_strCollisionWater.m_oString
+                   || (*pGroups)[i].strName == s_strCollisionGoo.m_oString) {
+            (*pGroups)[i].uiUnk3 &= ~1;
+            (*pGroups)[i].uiUnk3 &= ~4;
+        } else if ((*pGroups)[i].strName == s_strCollisionPhase.m_oString) {
+            (*pGroups)[i].uiUnk3 &= ~1;
+            (*pGroups)[i].uiUnk3 &= ~2;
+            (*pGroups)[i].uiUnk3 &= ~4;
+        } else if ((*pGroups)[i].strName == s_strCollisionDamage.m_oString
+                   || (*pGroups)[i].strName == s_strCollisionKback.m_oString
+                   || (*pGroups)[i].strName == s_strCollisionKbackdam.m_oString) {
+            (*pGroups)[i].uiUnk3 &= ~1;
+            (*pGroups)[i].uiUnk3 &= ~4;
+        } else if ((*pGroups)[i].strName == s_strCollisionNopathfind.m_oString) {
+            (*pGroups)[i].uiUnk3 &= ~1;
+        } else if ((*pGroups)[i].strName == s_strCollisionPathonly.m_oString) {
+            (*pGroups)[i].uiUnk3 &= ~1;
+            (*pGroups)[i].uiUnk3 |= 8;
+            (*pGroups)[i].uiUnk3 &= ~4;
+            (*pGroups)[i].uiUnk3 &= ~2;
+        } else if ((*pGroups)[i].strName == s_strCollisionCameraonly.m_oString) {
+            (*pGroups)[i].uiUnk3 &= ~4;
+            (*pGroups)[i].uiUnk3 &= ~1;
+            (*pGroups)[i].uiUnk3 &= ~2;
+            (*pGroups)[i].uiUnk3 |= 0x10;
+        } else if (pGroup->strName == s_strCollisionNoocclude.m_oString) {
+            (*pGroups)[i].uiUnk3 &= ~0x20;
         }
     }
     return bBuilt;
@@ -440,9 +408,9 @@ TUnk7F251EE0 *TUnk7F064C68::Unk7F067414()
     return &m_oUnk1C;
 }
 
-TUnk7F064D8CGroup *TUnk7F064C68::Unk7F06741C()
+TModelCollisionData *TUnk7F064C68::Unk7F06741C()
 {
-    return &m_pUnk14->m_pUnkD4[m_iUnk18];
+    return &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
 }
 
 // A reference count whose reader adds one (called by the section loops).
@@ -659,7 +627,7 @@ public:
     virtual ~TUnk7F062DA0Filter();
     virtual void Unk2();
     virtual void Unk3();
-    virtual void Unk4();
+    virtual TBOOL Unk4(void *a_pUnk);
     virtual TBOOL Unk5(TUnk7F068444 *a_pObject);
     virtual void Unk6();
     virtual TBOOL Unk7(TUnk7F068444 *a_pObject);
@@ -1142,4 +1110,352 @@ TUnk7F068444 *TUnk801958E8::Unk7F0640D8(const TVector4 &a_rStart, TFLOAT a_fRadi
         }
     }
     return pResult;
+}
+
+TBOOL Unk7F0686D8(TUnk7F068444 *a_pObject, const TVector4 &a_rStart, const TVector4 &a_rDirection,
+                  TFLOAT *a_pfDistance, void *a_pHits, TINT a_iType) __asm__("fn_7F0686D8");
+
+TUnk7F068444 *TUnk801958E8::Unk7F063540(const TVector4 &a_rStart, const TVector4 &a_rDirection,
+                                        const TFLOAT &a_rDistance, void *a_pHits, void *a_pFilter,
+                                        void *a_pCallback, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5)
+{
+    TUnk7F062DA0Filter *pFilter = (TUnk7F062DA0Filter *)a_pCallback;
+    TUnk7F068444 *pIgnored = (TUnk7F068444 *)a_pFilter;
+    TFLOAT *pfDistance = (TFLOAT *)&a_rDistance;
+    TFLOAT fInitial = *pfDistance;
+    TFLOAT fBest = fInitial;
+    TUnk7F068444 *pResult = TNULL;
+    TUINT32 uiCount;
+    if ((a_iUnk3 & 1) == 0) {
+        TFLOAT fHalf = fInitial * 0.5f;
+        TVector4 vCentre = a_rStart + a_rDirection * fHalf;
+        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&vCentre, &uiCount, TNULL, 0, 0x1F4, 0, fHalf);
+        for (TUINT32 i = 0; i < uiCount; i++) {
+            if (a_iUnk3 & 8) {
+                if (pResults[i].m_pEntity->Unk7F084680())
+                    continue;
+            }
+            if (a_iUnk3 & 0x20) {
+                if (pResults[i].m_pEntity->Unk7F0846AC())
+                    continue;
+            }
+            TUnk7F068444 *pObject = pResults[i].m_pEntity->m_pUnk20;
+            if (pIgnored == pObject || pObject == TNULL)
+                continue;
+            TBOOL bSkip = TFALSE;
+            if (pFilter)
+                bSkip = pFilter->Unk7(pObject) == 1;
+            if (bSkip)
+                continue;
+            *pfDistance = fInitial;
+            if (Unk7F0686D8(pObject, a_rStart, a_rDirection, pfDistance, a_pHits, a_iUnk5)) {
+                TBOOL bMask = (pObject->m_iUnk38 & a_iUnk4) != 0;
+                TBOOL bAccept = bMask;
+                if (!bMask && pFilter)
+                    bAccept = pFilter->Unk5(pObject) != 0;
+                if (bAccept) {
+                    if (a_pHits == TNULL)
+                        return pResults[i].m_pEntity->m_pUnk20;
+                    if (*pfDistance >= fBest)
+                        continue;
+                    fBest = *pfDistance;
+                    pResult = pResults[i].m_pEntity->m_pUnk20;
+                    if (fBest > 0.0f)
+                        continue;
+                    *pfDistance = 0.0f;
+                    return pResult;
+                }
+            }
+        }
+    }
+    if (!(a_iUnk3 & 2)) {
+        TUnk7F068444List::Iterator itNode = m_oList.Begin();
+        TUnk7F068444List::Iterator itEnd = m_oList.End();
+        for (; itNode != itEnd; itNode++) {
+            TUnk7F068444 *pObject = (TUnk7F068444 *)itNode.m_pNode;
+            *pfDistance = fInitial;
+            if (pIgnored == pObject)
+                continue;
+            if (Unk7F0686D8(pObject, a_rStart, a_rDirection, pfDistance, a_pHits, a_iUnk5)) {
+                TBOOL bMask = (pObject->m_iUnk38 & a_iUnk4) != 0;
+                TBOOL bAccept = bMask;
+                if (!bMask && pFilter)
+                    bAccept = pFilter->Unk5(pObject) != 0;
+                if (bAccept) {
+                    if (a_pHits == TNULL)
+                        return pObject;
+                    if (*pfDistance >= fBest)
+                        continue;
+                    fBest = *pfDistance;
+                    pResult = pObject;
+                    if (fBest <= 0.0f) {
+                        *pfDistance = 0.0f;
+                        return pResult;
+                    }
+                }
+            }
+        }
+    }
+    if (pResult)
+        *pfDistance = fBest;
+    return pResult;
+}
+
+// The hit list the ground tests build on the stack: a count followed by
+// 0x100 empty records (each built by the record's constructor).
+struct TUnk7F063950Hits {
+    TUnk7F063950Hits() : m_iCount(0) {}
+    TINT m_iCount;
+    TUnk7F0649HitEmpty m_aHits[0x100];
+};
+
+TBOOL TUnk801958E8::Unk7F063950(const TFLOAT &a_rDistance, void *a_pFilter, TVector4 *a_pStart,
+                                TVector4 *a_pHit, TVector4 *a_pScaled)
+{
+    TFLOAT *pfDistance = (TFLOAT *)&a_rDistance;
+    TFLOAT fInitial = *pfDistance;
+    if (fInitial <= 0.0f)
+        return TFALSE;
+    {
+        TUnk7F063950Hits oHits;
+        TUnk7F068444 *pHit = ms_pSingleton->Unk7F063540(*a_pStart, TVector4::VEC_POSY, a_rDistance, &oHits, a_pFilter, TNULL,
+                                         10, -0xB1, 0x27);
+        if (pHit && (TUINT32)(pHit->m_iUnk3C - 1) <= 1U && *pfDistance >= 0.0f) {
+            ANTWorldEntity *pEntity = Unk7F069704(pHit);
+            TBOOL bGround = pEntity->m_ucUnkB8 & 0x80;
+            if (bGround) {
+                *a_pHit = *a_pStart + TVector4::VEC_POSY * *pfDistance;
+                *a_pScaled = TVector4::VEC_NEGY;
+                return TTRUE;
+            }
+        }
+    }
+    *pfDistance = fInitial;
+    {
+        TUnk7F063950Hits oHits;
+        TUnk7F068444 *pHit = ms_pSingleton->Unk7F063540(*a_pStart, TVector4::VEC_POSY, a_rDistance, &oHits, a_pFilter, TNULL,
+                                         1, -0xB1, 0x27);
+        if (pHit) {
+            TUnk7F0649Iterator itBegin;
+            TUnk7F0649Iterator itEnd;
+            Unk7F0649E0(&itBegin, &oHits);
+            Unk7F0649F4(&itEnd, &oHits);
+            if (itBegin.m_iUnk0 != itEnd.m_iUnk0 || itBegin.m_pUnk4 != itEnd.m_pUnk4) {
+                *a_pHit = *a_pStart + TVector4::VEC_POSY * *pfDistance;
+                TVector4 vNormal;
+                Unk7F067D3C(&vNormal, &((TUnk7F063540Hits *)itBegin.m_pUnk4)->m_aHits[itBegin.m_iUnk0]);
+                *a_pScaled = vNormal;
+                return TTRUE;
+            }
+        }
+    }
+    *pfDistance = fInitial;
+    return TFALSE;
+}
+
+// How fn_7F0650D0 sees the collision query object in lbl_80195910: the ray
+// it fills in, the result flags and the list of triangle hits.
+struct TUnk80195910Hit {
+    TINT m_iUnk0;       // the triangle
+    TFLOAT m_fUnk4;     // where along the ray
+    TINT m_aUnk8[2];
+};
+
+struct TUnk80195910Query {
+    TINT m_iUnk0;            // bit 2: something was hit
+    TUINT8 m_aUnk04[0x58];
+    void *m_pUnk5C;          // 0x5C
+    TUINT8 m_aUnk60[0x24];
+    TFLOAT m_fUnk84;         // 0x84: the longest distance
+    TINT m_iUnk88;
+    TINT m_iUnk8C;
+    TUINT8 m_aUnk90[4];
+    TINT m_iUnk94;           // 0x94: bytes of hits
+    TUnk80195910Hit *m_pUnk98;
+};
+
+void Unk7F067DE0Bone(class TUnk7F067DE0 *a_pList, TINT a_iBone, TMatrix44 *a_pOut) __asm__("fn_7F068230");
+void Unk7F2546E8(void *a_pQuery, TFLOAT *a_pRay, TUnk7F251EE0 *a_pMesh, TMatrix44 *a_pMatrix, TINT *a_pOut) __asm__("fn_7F2546E8");
+
+TBOOL TUnk7F064C68::Unk7F0650D0(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TVector4 *a_pDirection,
+                                TFLOAT *a_pfDistance, TUnk7F063540Hits *a_pHits, TINT a_iMask)
+{
+    TMatrix44 oMatrix;
+    TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
+    Unk7F067DE0Bone(a_pList, pCollision->m_iBoneID, &oMatrix);
+    TVector4 vCentre = m_vUnk00;
+    TMatrix44::TransformVector(vCentre, oMatrix, vCentre);
+    TFLOAT fNear;
+    TFLOAT fFar;
+    if (!TMath::RayVsCircle3D(*(TVector3 *)a_pStart, *(TVector3 *)a_pDirection, *(TVector3 *)&vCentre, m_fUnk10, fNear, fFar))
+        return TFALSE;
+    if (!(fNear <= *a_pfDistance))
+        return TFALSE;
+
+    TBOOL bFound = TTRUE;
+    TFLOAT aRay[6] = {a_pStart->x, a_pStart->y, a_pStart->z, a_pDirection->x, a_pDirection->y, a_pDirection->z};
+    TUnk80195910Query *pQuery = (TUnk80195910Query *)lbl_80195910;
+    pQuery->m_iUnk8C = 0;
+    pQuery->m_iUnk88 = 0;
+    pQuery->m_pUnk5C = (TUINT8 *)pQuery + 0x90;
+    pQuery->m_fUnk84 = *a_pfDistance;
+    Unk7F2546E8(lbl_80195910, aRay, Unk7F067414(), &oMatrix, (TINT *)((TUINT8 *)lbl_80195910 + 0xA0));
+    if (!(pQuery->m_iUnk0 & 4))
+        bFound = TFALSE;
+    if (bFound) {
+        TModelCollisionData *pGroupData = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
+        TINT iHits = pQuery->m_iUnk94 >> 2;
+        TFLOAT fBest = *a_pfDistance;
+        TINT iBest = -1;
+        TBOOL bHasHits = a_pHits != TNULL;
+        for (TINT k = 0; k < iHits; k++) {
+            TFLOAT fHit = pQuery->m_pUnk98[k].m_fUnk4;
+            TINT iFace = pQuery->m_pUnk98[k].m_iUnk0;
+            if (!(fHit >= fBest)) {
+                TINT iGroup = pGroupData->Unk7F2A4EE0(iFace);
+                TBOOL bMatch = (pGroupData->m_vecCollGroups[iGroup].uiUnk3 & a_iMask) != 0;
+                if (bMatch) {
+                    fBest = fHit;
+                    iBest = iFace;
+                }
+            }
+        }
+        if (iBest != -1) {
+            if (bHasHits) {
+                for (TINT i = 0; i < a_pHits->Unk7F00FCA4(); i++) {
+                    if (!(a_pHits->m_aHits[i].m_fUnkC <= fBest)) {
+                        TUnk7F063540HitsIterator itHit(a_pHits, i);
+                        a_pHits->Unk7F0675DC(itHit);
+                    }
+                }
+            }
+        } else {
+            bFound = TFALSE;
+        }
+        if (bHasHits) {
+            for (TINT k = 0; k < iHits; k++) {
+                TFLOAT fHit = pQuery->m_pUnk98[k].m_fUnk4;
+                TINT iGroup = pGroupData->Unk7F2A4EE0(pQuery->m_pUnk98[k].m_iUnk0);
+                if (pGroupData->m_vecCollGroups[iGroup].uiUnk3 & a_iMask) {
+                    TUnk7F0649Hit *pRecord = a_pHits->Unk7F00FCAC();
+                    pRecord->m_iUnk0 = (TINT)a_pList;
+                    pRecord->m_iUnk4 = m_iUnk18;
+                    pRecord->m_fUnkC = fHit;
+                    pRecord->m_iUnk8 = pQuery->m_pUnk98[k].m_iUnk0;
+                }
+            }
+            if (bFound) {
+                TUnk7F0649Hit *pRecord = a_pHits->Unk7F00FCAC();
+                pRecord->m_iUnk0 = (TINT)a_pList;
+                pRecord->m_iUnk8 = iBest;
+                pRecord->m_iUnk4 = m_iUnk18;
+                pRecord->m_fUnkC = fBest;
+            }
+        }
+        if (bFound)
+            *a_pfDistance = fBest;
+    }
+    return bFound;
+}
+
+TBOOL TUnk7F064C68::Unk7F065414(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TVector4 *a_pDirection,
+                                TFLOAT *a_pfDistance, TINT a_iMask)
+{
+    TMatrix44 oMatrix;
+    Unk7F067DE0Bone(a_pList, m_pUnk14->m_pCollisionMeshes[m_iUnk18].m_iBoneID, &oMatrix);
+    TVector4 vCentre = m_vUnk00;
+    TMatrix44::TransformVector(vCentre, oMatrix, vCentre);
+    TFLOAT fNear;
+    TFLOAT fFar;
+    if (!TMath::RayVsCircle3D(*(TVector3 *)a_pStart, *(TVector3 *)a_pDirection, *(TVector3 *)&vCentre, m_fUnk10, fNear, fFar))
+        return TFALSE;
+    if (!(fNear <= *a_pfDistance))
+        return TFALSE;
+
+    TBOOL bFound = TTRUE;
+    TFLOAT aRay[6] = {a_pStart->x, a_pStart->y, a_pStart->z, a_pDirection->x, a_pDirection->y, a_pDirection->z};
+    TUnk80195910Query *pQuery = (TUnk80195910Query *)lbl_80195910;
+    pQuery->m_iUnk88 = 1;
+    pQuery->m_iUnk8C = 0;
+    pQuery->m_pUnk5C = (TUINT8 *)pQuery + 0x90;
+    pQuery->m_fUnk84 = *a_pfDistance;
+    Unk7F2546E8(lbl_80195910, aRay, Unk7F067414(), &oMatrix, (TINT *)((TUINT8 *)lbl_80195910 + 0xA0));
+    if (!(((TUnk80195910Query *)lbl_80195910)->m_iUnk0 & 4))
+        bFound = TFALSE;
+    if (bFound) {
+        TModelCollisionData *pGroupData = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
+        TINT iHits = ((TUnk80195910Query *)lbl_80195910)->m_iUnk94 >> 2;
+        TFLOAT fBest = *a_pfDistance;
+        TINT iBest = -1;
+        for (TINT k = 0; k < iHits; k++) {
+            TFLOAT fHit = ((TUnk80195910Query *)lbl_80195910)->m_pUnk98[k].m_fUnk4;
+            if (!(fHit >= fBest)) {
+                TINT iFace = ((TUnk80195910Query *)lbl_80195910)->m_pUnk98[k].m_iUnk0;
+                TINT iGroup = pGroupData->Unk7F2A4EE0(iFace);
+                TBOOL bMatch = (pGroupData->m_vecCollGroups[iGroup].uiUnk3 & a_iMask) != 0;
+                if (bMatch) {
+                    fBest = fHit;
+                    iBest = iFace;
+                }
+            }
+        }
+        if (iBest == -1)
+            bFound = TFALSE;
+        if (bFound)
+            *a_pfDistance = fBest;
+    }
+    return bFound;
+}
+
+// A triangle of a collision mesh as the ray test sees it: three vertices
+// at 0x10, 0x1C and 0x28 and an object with a vtable at 0x40.
+struct TUnk7F0672DCTriangle {
+    TINT m_iUnk0;
+    TUINT8 m_aUnk04[0xC];
+    TFLOAT m_aVertices[3][3];   // 0x10
+    TUINT8 m_aUnk34[0xC];
+    TINT m_iUnk40;
+};
+
+// The array the triangles are kept in (count first, then the pointers).
+struct TUnk7F0672DCArray {
+    TINT Unk7F064A34() __asm__("fn_7F064A34");
+    TUnk7F0672DCTriangle **Unk7F067888(TINT a_iIndex) __asm__("fn_7F067888");
+};
+
+struct TUnk7F0672DCSet {
+    TINT m_iUnk0;
+    TUnk7F0672DCArray m_oArray; // 0x4
+};
+
+TBOOL Unk7F2903A0(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT **a_ppVertices,
+                  TFLOAT *a_pfOut) __asm__("fn_7F2903A0");
+
+// The ray against a set of triangles: the nearest hit distance is stored.
+TBOOL Unk7F0672DC(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT *a_pfDistance,
+                  TUnk7F0672DCSet *a_pSet, TUnk7F062DA0Filter *a_pFilter) __asm__("fn_7F0672DC");
+
+TBOOL Unk7F0672DC(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT *a_pfDistance,
+                  TUnk7F0672DCSet *a_pSet, TUnk7F062DA0Filter *a_pFilter)
+{
+    TINT iHits = 0;
+    for (TINT i = 0; i < a_pSet->m_oArray.Unk7F064A34(); i++) {
+        if ((*a_pSet->m_oArray.Unk7F067888(i))->m_iUnk0 == 0) {
+            TUnk7F0672DCTriangle *pTriangle = *a_pSet->m_oArray.Unk7F067888(i);
+            TFLOAT *apVertices[3];
+            apVertices[0] = pTriangle->m_aVertices[0];
+            apVertices[1] = pTriangle->m_aVertices[1];
+            apVertices[2] = pTriangle->m_aVertices[2];
+            if (a_pFilter && a_pFilter->Unk4(&pTriangle->m_iUnk40))
+                continue;
+            TFLOAT fHit;
+            if (Unk7F2903A0(a_rOrigin, a_rDirection, apVertices, &fHit)) {
+                if (!(fHit < 0.0f) && !(fHit >= *a_pfDistance)) {
+                    *a_pfDistance = fHit;
+                    iHits++;
+                }
+            }
+        }
+    }
+    return iHits > 0;
 }

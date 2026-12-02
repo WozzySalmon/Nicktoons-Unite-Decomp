@@ -26,6 +26,7 @@ class ANTWorldEntity;
 class TUnk7F068444List : public T2GenericDList {
 public:
     struct Iterator {
+        ~Iterator() {}
         TBOOL operator!=(const Iterator &a_rOther) const { return m_pNode != a_rOther.m_pNode; }
         void operator++(int) { m_pNode = m_pNode->m_pNext; }
         T2GenericDList::Node *m_pNode;
@@ -125,6 +126,8 @@ struct TUnk7F063540HitsIterator {
 struct TUnk7F063540Hits {
     // Removes the record at the iterator and returns an iterator at the
     // record that followed it.
+    TINT Unk7F00FCA4() __asm__("fn_7F00FCA4");
+    TUnk7F0649Hit *Unk7F00FCAC() __asm__("fn_7F00FCAC");
     TUnk7F063540HitsIterator Unk7F0675DC(const TUnk7F063540HitsIterator &a_rIterator) __asm__("fn_7F0675DC");
     TINT m_iCount;
     TUnk7F0649Hit m_aHits[0x100];
