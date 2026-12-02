@@ -3,6 +3,20 @@
 #include <new>
 #include "game/TUnk801958E8.h"
 #include "toshi/TPString8Static.h"
+#include "toshi/TUtil.h"
+
+// The collision material names (bit names of the collision flags).
+TPString8Static s_strCollisionChar("collision_char");
+TPString8Static s_strCollisionWater("collision_water");
+TPString8Static s_strCollisionGoo("collision_goo");
+TPString8Static s_strCollisionPhase("collision_phase");
+TPString8Static s_strCollisionDamage("collision_damage");
+TPString8Static s_strCollisionKback("collision_kback");
+TPString8Static s_strCollisionKbackdam("collision_kbackdam");
+TPString8Static s_strCollisionNopathfind("collision_nopathfind");
+TPString8Static s_strCollisionPathonly("collision_pathonly");
+TPString8Static s_strCollisionCameraonly("collision_cameraonly");
+TPString8Static s_strCollisionNoocclude("collision_noocclude");
 
 TUnk801958E8::TUnk801958E8()
     : m_oList()
@@ -13,6 +27,30 @@ TUnk801958E8::TUnk801958E8()
 TUnk801958E8::~TUnk801958E8()
 {
     ms_pSingleton = TNULL;
+}
+
+TUnk7F068444List::Iterator TUnk7F068444List::Begin() const
+{
+    Iterator oIterator;
+    oIterator.m_pNode = m_oRoot.m_pNext;
+    return oIterator;
+}
+
+TUnk7F068444List::Iterator TUnk7F068444List::End() const
+{
+    Iterator oIterator;
+    oIterator.m_pNode = const_cast<T2GenericDList::Node *>(&m_oRoot);
+    return oIterator;
+}
+
+void TUnk7F068444List::PushBack(TUnk7F068444 *a_pItem)
+{
+    a_pItem->m_oNode.InsertBefore(&m_oRoot);
+}
+
+void TUnk801958E8::Unk7F064710(TUnk7F068444 *a_pFilter)
+{
+    m_oList.PushBack(a_pFilter);
 }
 
 // The collision query object the game keeps in lbl_80195910 (0x24c bytes).
@@ -116,16 +154,70 @@ public:
 
 // A collision mesh section: its two members are classes of the collision
 // library (still the original's code).
+struct TUnk7F24C23C;
 struct TUnk7F251EE0 {
     TUnk7F251EE0() __asm__("fn_7F251EE0");
+    TBOOL Unk7F251F84(TUnk7F24C23C *a_pSettings) __asm__("fn_7F251F84");
     TUINT8 m_aUnk00[0x14];
 };
 struct TUnk7F251D94 {
     TUnk7F251D94() __asm__("fn_7F251D94");
-    TUINT8 m_aUnk00[0x10];
+    TBOOL Unk7F251EB4(TINT a_iUnk, TINT a_iUnk2) __asm__("fn_7F251EB4");
+    TINT m_iUnk0;
+    TINT m_iUnk4;
+    TINT m_iUnk8;
+    TINT m_iUnkC;
 };
 void Unk7F251F1C(void *a_pThis, TINT a_iFlags) __asm__("fn_7F251F1C");
 void Unk7F251DB0(void *a_pThis, TINT a_iFlags) __asm__("fn_7F251DB0");
+
+// One material of a collision group: the name is a pooled string and the
+// flags at 0x20 say how the group's triangles collide.
+struct TUnk7F064D8CMaterial {
+    TPString8 m_oName;          // 0x0
+    TUINT8 m_aUnk04[0x1C];
+    TUINT32 m_uiFlags;          // 0x20
+};
+
+// The materials of a group: a dynamic array (0x14 bytes, no vtable).
+struct TUnk7F064D8CMaterials {
+    TINT Unk7F0061FC() __asm__("fn_7F0061FC");
+    TINT m_iUnk0;
+    TINT m_iUnk4;
+    TINT m_iCount;                     // 0x8
+    TINT m_iUnkC;
+    TUnk7F064D8CMaterial *m_pElements; // 0x10
+};
+
+// A group of triangles (0x28 bytes).
+struct TUnk7F064D8CGroup {
+    TINT m_iUnk0;
+    TINT m_iUnk4;
+    TINT m_iUnk8;
+    TINT m_iUnkC;
+    TINT m_iUnk10;
+    TUnk7F064D8CMaterials m_oMaterials; // 0x14
+};
+
+// The collision data a section is built from: the count of groups at 0xD0
+// and their array at 0xD4.
+struct TUnk7F064D8CSource {
+    TUINT8 m_aUnk00[0xD0];
+    TINT m_iUnkD0;                   // 0xD0
+    TUnk7F064D8CGroup *m_pUnkD4;     // 0xD4
+};
+
+// The settings object the collision library's build takes (0x1C bytes).
+struct TUnk7F24C23C {
+    TUnk7F24C23C() __asm__("fn_7F24C23C");
+    void *m_pUnk0;
+    TINT m_iUnk4;
+    TINT m_iUnk8;
+    TINT m_iUnkC;
+    TINT m_iUnk10;
+    TINT m_iUnk14;
+    TINT m_iUnk18;
+};
 
 class TUnk7F064C68 {
 public:
@@ -133,15 +225,22 @@ public:
     TUnk7F064C68();
     virtual ~TUnk7F064C68();
     void Unk7F0650C4() __asm__("fn_7F0650C4");
+    TBOOL Unk7F064D8C(TINT a_iIndex, TUnk7F064D8CSource *a_pSource) __asm__("fn_7F064D8C");
+    TUnk7F251EE0 *Unk7F067414() __asm__("fn_7F067414");
+    TUnk7F064D8CGroup *Unk7F06741C() __asm__("fn_7F06741C");
 
-    TUINT8 m_aUnk00[0x14];
-    TINT m_iUnk14;           // 0x14
-    TUINT8 m_aUnk18[0x4];
+    TFLOAT m_fUnk00;
+    TFLOAT m_fUnk04;
+    TFLOAT m_fUnk08;
+    TFLOAT m_fUnk0C;
+    TFLOAT m_fUnk10;
+    TUnk7F064D8CSource *m_pUnk14; // 0x14
+    TINT m_iUnk18;
     TUnk7F251EE0 m_oUnk1C;   // 0x1C
     TUnk7F251D94 m_oUnk30;   // 0x30
 };
 
-TUnk7F064C68::TUnk7F064C68() : m_iUnk14(0)
+TUnk7F064C68::TUnk7F064C68() : m_pUnk14(TNULL)
 {
 }
 
@@ -154,23 +253,24 @@ TUnk7F064C68::~TUnk7F064C68()
 
 void TUnk7F064C68::Unk7F0650C4()
 {
-    m_iUnk14 = 0;
+    m_pUnk14 = TNULL;
 }
 
 // A fixed array of 0x20 collision mesh sections (vtable lbl_8004FC60).
 class TUnk7F067434 {
 public:
-    TUnk7F067434();
+    TUnk7F067434() __asm__("fn_7F067434");
     virtual ~TUnk7F067434();
     TINT Unk7F067898() __asm__("fn_7F067898");
     TINT Unk7F00FCC8() __asm__("fn_7F00FCC8");
     TUnk7F064C68 **Unk7F067888(TINT a_iIndex) __asm__("fn_7F067888");
     void Unk7F067A7C() __asm__("fn_7F067A7C");
     void Unk7F067AB8(TUnk7F064C68 **a_ppItem) __asm__("fn_7F067AB8");
+    TBOOL Unk7F0674F8(TUnk7F064D8CSource *a_pSource) __asm__("fn_7F0674F8");
 
     TINT m_iCount;                  // 0x0
     TUnk7F064C68 *m_apUnk04[0x20];  // 0x4
-    void *m_pUnk84;                 // 0x84
+    TUnk7F064D8CSource *m_pUnk84;   // 0x84
     TINT m_iUnk88;                  // 0x88
     TINT m_iUnk8C;                  // 0x8C
 };
@@ -248,15 +348,304 @@ void Unk7F064D54()
     lbl_80195910 = TNULL;
 }
 
-// The collision material names (bit names of the collision flags).
-TPString8Static s_strCollisionChar("collision_char");
-TPString8Static s_strCollisionWater("collision_water");
-TPString8Static s_strCollisionGoo("collision_goo");
-TPString8Static s_strCollisionPhase("collision_phase");
-TPString8Static s_strCollisionDamage("collision_damage");
-TPString8Static s_strCollisionKback("collision_kback");
-TPString8Static s_strCollisionKbackdam("collision_kbackdam");
-TPString8Static s_strCollisionNopathfind("collision_nopathfind");
-TPString8Static s_strCollisionPathonly("collision_pathonly");
-TPString8Static s_strCollisionCameraonly("collision_cameraonly");
-TPString8Static s_strCollisionNoocclude("collision_noocclude");
+TBOOL TUnk7F067434::Unk7F0674F8(TUnk7F064D8CSource *a_pSource)
+{
+    m_pUnk84 = a_pSource;
+    TBOOL bResult = TTRUE;
+    TINT iCount = a_pSource->m_iUnkD0;
+    for (TINT i = 0; i < iCount; i++) {
+        TUnk7F064C68 *pSection = new TUnk7F064C68();
+        TBOOL bLoaded = pSection->Unk7F064D8C(i, a_pSource);
+        bResult = (bResult != 0) & (bLoaded != 0);
+        Unk7F067AB8(&pSection);
+    }
+    if (iCount > 1) {
+        m_iUnk88 = iCount;
+        m_iUnk8C = 0;
+    } else {
+        m_iUnk88 = 1;
+        m_iUnk8C = 0;
+    }
+    return bResult;
+}
+
+TBOOL TUnk7F064C68::Unk7F064D8C(TINT a_iIndex, TUnk7F064D8CSource *a_pSource)
+{
+    m_pUnk14 = a_pSource;
+    TBOOL bValid = TFALSE;
+    m_iUnk18 = a_iIndex;
+    TUnk7F064D8CGroup *pGroup = &a_pSource->m_pUnkD4[a_iIndex];
+    if (pGroup->m_iUnk8 > 0 && pGroup->m_iUnk10 > 0)
+        bValid = TTRUE;
+    if (!bValid)
+        return TFALSE;
+
+    m_fUnk08 = 0.0f;
+    m_fUnk0C = 1.0f;
+    m_fUnk10 = 3.4028235e38f;
+    m_fUnk00 = 0.0f;
+    m_fUnk04 = 0.0f;
+    m_oUnk30.m_iUnk0 = pGroup->m_iUnk10 / 3;
+    m_oUnk30.m_iUnk4 = pGroup->m_iUnk8;
+    m_oUnk30.Unk7F251EB4(pGroup->m_iUnkC, pGroup->m_iUnk4);
+    TUnk7F24C23C oSettings;
+    oSettings.m_pUnk0 = &m_oUnk30;
+    oSettings.m_iUnk10 = 0x22;
+    TBOOL bBuilt = m_oUnk1C.Unk7F251F84(&oSettings);
+    if (!bBuilt)
+        return bBuilt;
+
+    TUnk7F064D8CMaterials *pMaterials = &pGroup->m_oMaterials;
+    for (TINT i = 0; i < pMaterials->Unk7F0061FC(); i++) {
+        TUnk7F064D8CMaterial *pMaterial = &pMaterials->m_pElements[i];
+        pMaterial->m_uiFlags |= 0x27;
+        if (pMaterials->m_pElements[i].m_oName == s_strCollisionChar.m_oString) {
+            pMaterials->m_pElements[i].m_uiFlags &= ~2;
+        } else if (pMaterials->m_pElements[i].m_oName == s_strCollisionWater.m_oString
+                   || pMaterials->m_pElements[i].m_oName == s_strCollisionGoo.m_oString) {
+            pMaterials->m_pElements[i].m_uiFlags &= ~1;
+            pMaterials->m_pElements[i].m_uiFlags &= ~4;
+        } else if (pMaterials->m_pElements[i].m_oName == s_strCollisionPhase.m_oString) {
+            pMaterials->m_pElements[i].m_uiFlags &= ~1;
+            pMaterials->m_pElements[i].m_uiFlags &= ~2;
+            pMaterials->m_pElements[i].m_uiFlags &= ~4;
+        } else if (pMaterials->m_pElements[i].m_oName == s_strCollisionDamage.m_oString
+                   || pMaterials->m_pElements[i].m_oName == s_strCollisionKback.m_oString
+                   || pMaterials->m_pElements[i].m_oName == s_strCollisionKbackdam.m_oString) {
+            pMaterials->m_pElements[i].m_uiFlags &= ~1;
+            pMaterials->m_pElements[i].m_uiFlags &= ~4;
+        } else if (pMaterials->m_pElements[i].m_oName == s_strCollisionNopathfind.m_oString) {
+            pMaterials->m_pElements[i].m_uiFlags &= ~1;
+        } else if (pMaterials->m_pElements[i].m_oName == s_strCollisionPathonly.m_oString) {
+            pMaterials->m_pElements[i].m_uiFlags &= ~1;
+            pMaterials->m_pElements[i].m_uiFlags |= 8;
+            pMaterials->m_pElements[i].m_uiFlags &= ~4;
+            pMaterials->m_pElements[i].m_uiFlags &= ~2;
+        } else if (pMaterials->m_pElements[i].m_oName == s_strCollisionCameraonly.m_oString) {
+            pMaterials->m_pElements[i].m_uiFlags &= ~4;
+            pMaterials->m_pElements[i].m_uiFlags &= ~1;
+            pMaterials->m_pElements[i].m_uiFlags &= ~2;
+            pMaterials->m_pElements[i].m_uiFlags |= 0x10;
+        } else if (pMaterial->m_oName == s_strCollisionNoocclude.m_oString) {
+            pMaterials->m_pElements[i].m_uiFlags &= ~0x20;
+        }
+    }
+    return bBuilt;
+}
+
+TUnk7F251EE0 *TUnk7F064C68::Unk7F067414()
+{
+    return &m_oUnk1C;
+}
+
+TUnk7F064D8CGroup *TUnk7F064C68::Unk7F06741C()
+{
+    return &m_pUnk14->m_pUnkD4[m_iUnk18];
+}
+
+// A reference count whose reader adds one (called by the section loops).
+struct TUnk7F064A34 {
+    TINT Unk7F064A34() __asm__("fn_7F064A34");
+    TINT m_iUnk0;
+};
+
+TINT TUnk7F064A34::Unk7F064A34()
+{
+    return m_iUnk0 + 1;
+}
+
+// A logging stub: it does nothing, but a function with `...` still saves the
+// argument registers.
+void Unk7F064A40(const TCHAR *a_szFormat, ...) __asm__("fn_7F064A40");
+
+void Unk7F064A40(const TCHAR *a_szFormat, ...)
+{
+}
+
+TUnk7F063540HitsIterator::TUnk7F063540HitsIterator(TUnk7F063540Hits *a_pHits, TINT a_iIndex)
+    : m_iIndex(a_iIndex), m_pHits(a_pHits)
+{
+}
+
+// An empty record, as the list leaves behind the one it removed.
+struct TUnk7F0649HitEmpty : public TUnk7F0649Hit {
+    TUnk7F0649HitEmpty()
+    {
+        m_iUnk0 = 0;
+        m_iUnk4 = -1;
+        m_iUnk8 = -1;
+        m_fUnkC = -1.0f;
+        m_iUnk10 = 0;
+    }
+};
+
+TUnk7F063540HitsIterator TUnk7F063540Hits::Unk7F0675DC(const TUnk7F063540HitsIterator &a_rIterator)
+{
+    for (TINT i = a_rIterator.m_iIndex; i < m_iCount - 1; i++)
+        m_aHits[i] = m_aHits[i + 1];
+    TUnk7F0649HitEmpty oEmpty;
+    m_aHits[m_iCount - 1] = oEmpty;
+    m_iCount--;
+    return TUnk7F063540HitsIterator(a_rIterator.m_iIndex, this);
+}
+
+// Iterators and counters of the other arrays the unit uses (template copies
+// for other element types; each keeps an index and the array).
+struct TUnk7F0676D4Iterator {
+    TUnk7F0676D4Iterator(void *a_pArray, TINT a_iIndex) __asm__("fn_7F0676D4");
+    TINT m_iIndex;
+    void *m_pArray;
+};
+
+TUnk7F0676D4Iterator::TUnk7F0676D4Iterator(void *a_pArray, TINT a_iIndex)
+    : m_iIndex(a_iIndex), m_pArray(a_pArray)
+{
+}
+
+struct TUnk7F0678A0Iterator {
+    TUnk7F0678A0Iterator(void *a_pArray, TINT a_iIndex) __asm__("fn_7F0678A0");
+    TINT m_iIndex;
+    void *m_pArray;
+};
+
+TUnk7F0678A0Iterator::TUnk7F0678A0Iterator(void *a_pArray, TINT a_iIndex)
+    : m_iIndex(a_iIndex), m_pArray(a_pArray)
+{
+}
+
+struct TUnk7F0676CC {
+    TINT Unk7F0676CC() __asm__("fn_7F0676CC");
+    TINT m_iCount;
+};
+
+TINT TUnk7F0676CC::Unk7F0676CC()
+{
+    return m_iCount;
+}
+
+// The iterators over the hit list the ray casts return (see
+// TUnk7F0649Iterator in TUnk801958E8.h).
+struct TUnk7F0649E0Iterator {
+    TUnk7F0649E0Iterator(TUnk7F0649Node *a_pList) __asm__("fn_7F0649E0");
+    TINT m_iUnk0;
+    TUnk7F0649Node *m_pUnk4;
+};
+
+TUnk7F0649E0Iterator::TUnk7F0649E0Iterator(TUnk7F0649Node *a_pList)
+    : m_iUnk0(0), m_pUnk4(a_pList)
+{
+}
+
+struct TUnk7F0649F4Iterator {
+    TUnk7F0649F4Iterator(TUnk7F0649Node *a_pList) __asm__("fn_7F0649F4");
+    TINT m_iUnk0;
+    TUnk7F0649Node *m_pUnk4;
+};
+
+TUnk7F0649F4Iterator::TUnk7F0649F4Iterator(TUnk7F0649Node *a_pList)
+    : m_iUnk0(a_pList->m_iUnk0), m_pUnk4(a_pList)
+{
+}
+
+// Two fixed arrays with 0x30-byte elements from 0x10 (template copies; the
+// first element type is copied as a block, the second member by member).
+struct TUnk7F0676E4Element {
+    TUINT8 m_aUnk00[0x30];
+};
+
+struct TUnk7F0676E4Array;
+struct TUnk7F0676E4Iterator {
+    TUnk7F0676E4Iterator(const TUnk7F0676E4Iterator &a_rOther)
+        : m_iIndex(a_rOther.m_iIndex), m_pArray(a_rOther.m_pArray)
+    {
+    }
+    TINT m_iIndex;
+    TUnk7F0676E4Array *m_pArray;
+};
+
+struct TUnk7F0676E4Array {
+    void Unk7F0676E4(TINT a_iIndex, TINT a_iCount, TBOOL a_bMove) __asm__("fn_7F0676E4");
+    TUnk7F0676E4Iterator Unk7F0677D8(const TUnk7F0676E4Iterator &a_rIterator, const TUnk7F0676E4Element &a_rElement,
+                                     TBOOL a_bMove) __asm__("fn_7F0677D8");
+    TINT m_iCount;
+    TINT m_aUnk04[3];
+    TUnk7F0676E4Element m_aElements[1]; // 0x10
+};
+
+void TUnk7F0676E4Array::Unk7F0676E4(TINT a_iIndex, TINT a_iCount, TBOOL a_bMove)
+{
+    if (a_iIndex < m_iCount) {
+        if (a_bMove) {
+            TUtil::MemMove(&m_aElements[a_iIndex + a_iCount], &m_aElements[a_iIndex], (m_iCount - a_iIndex) * sizeof(TUnk7F0676E4Element));
+        } else {
+            for (TINT i = m_iCount - 1; i >= a_iIndex; i--)
+                m_aElements[i + a_iCount] = m_aElements[i];
+        }
+    }
+    m_iCount += a_iCount;
+}
+
+TUnk7F0676E4Iterator TUnk7F0676E4Array::Unk7F0677D8(const TUnk7F0676E4Iterator &a_rIterator, const TUnk7F0676E4Element &a_rElement,
+                                                   TBOOL a_bMove)
+{
+    Unk7F0676E4(a_rIterator.m_iIndex, 1, a_bMove);
+    m_aElements[a_rIterator.m_iIndex] = a_rElement;
+    return a_rIterator;
+}
+
+struct TUnk7F0678B0Element {
+    TUnk7F0678B0Element &operator=(const TUnk7F0678B0Element &a_rOther)
+    {
+        m_iUnk0 = a_rOther.m_iUnk0;
+        m_vUnk10 = a_rOther.m_vUnk10;
+        m_fUnk20 = a_rOther.m_fUnk20;
+        for (TINT i = 0; i < 3; i++)
+            m_aUnk24[i] = a_rOther.m_aUnk24[i];
+        return *this;
+    }
+    TINT m_iUnk0;
+    TINT m_aUnk04[3];
+    TVector4 m_vUnk10;
+    TFLOAT m_fUnk20;
+    TINT m_aUnk24[3];
+};
+
+struct TUnk7F0678B0Array;
+struct TUnk7F0678B0Iterator {
+    TUnk7F0678B0Iterator(const TUnk7F0678B0Iterator &a_rOther)
+        : m_iIndex(a_rOther.m_iIndex), m_pArray(a_rOther.m_pArray)
+    {
+    }
+    TINT m_iIndex;
+    TUnk7F0678B0Array *m_pArray;
+};
+
+struct TUnk7F0678B0Array {
+    void Unk7F0678B0(TINT a_iIndex, TINT a_iCount, TBOOL a_bMove) __asm__("fn_7F0678B0");
+    TUnk7F0678B0Iterator Unk7F0679B8(const TUnk7F0678B0Iterator &a_rIterator, const TUnk7F0678B0Element &a_rElement,
+                                     TBOOL a_bMove) __asm__("fn_7F0679B8");
+    TINT m_iCount;
+    TINT m_aUnk04[3];
+    TUnk7F0678B0Element m_aElements[1]; // 0x10
+};
+
+void TUnk7F0678B0Array::Unk7F0678B0(TINT a_iIndex, TINT a_iCount, TBOOL a_bMove)
+{
+    if (a_iIndex < m_iCount) {
+        if (a_bMove) {
+            TUtil::MemMove(&m_aElements[a_iIndex + a_iCount], &m_aElements[a_iIndex], (m_iCount - a_iIndex) * sizeof(TUnk7F0678B0Element));
+        } else {
+            for (TINT i = m_iCount - 1; i >= a_iIndex; i--)
+                m_aElements[i + a_iCount] = m_aElements[i];
+        }
+    }
+    m_iCount += a_iCount;
+}
+
+TUnk7F0678B0Iterator TUnk7F0678B0Array::Unk7F0679B8(const TUnk7F0678B0Iterator &a_rIterator, const TUnk7F0678B0Element &a_rElement,
+                                                   TBOOL a_bMove)
+{
+    Unk7F0678B0(a_rIterator.m_iIndex, 1, a_bMove);
+    m_aElements[a_rIterator.m_iIndex] = a_rElement;
+    return a_rIterator;
+}

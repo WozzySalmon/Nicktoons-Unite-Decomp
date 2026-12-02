@@ -20,6 +20,19 @@ class TUnk7F068444;
 class TObject;
 class ANTWorldEntity;
 
+// The list of every collision object. The three functions are the template
+// copies the collision unit emits out of line (the iterator is a plain
+// 4-byte struct, returned through a hidden pointer).
+class TUnk7F068444List : public T2GenericDList {
+public:
+    struct Iterator {
+        T2GenericDList::Node *m_pNode;
+    };
+    Iterator Begin() const __asm__("fn_7F0649C8");
+    Iterator End() const __asm__("fn_7F0649D8");
+    void PushBack(TUnk7F068444 *a_pItem) __asm__("fn_7F064A08");
+};
+
 class TUnk801958E8 {
 public:
     TUnk801958E8();
@@ -27,7 +40,7 @@ public:
 
     void Unk7F064710(TUnk7F068444 *a_pFilter) __asm__("fn_7F064710");
     TINT m_iUnk0;                     // 0x0
-    T2DList<TUnk7F068444> m_oList;    // 0x4: every collision object; the vptr is at 0xC
+    TUnk7F068444List m_oList;         // 0x4: every collision object; the vptr is at 0xC
 
     // The collision search. r4 is the start, r5 the filter vector built by
     // the entity's slot 28 (AEntityAnimUnitTest passes its 0x10 vector), r6
@@ -91,7 +104,18 @@ struct TUnk7F0649List {
 
 // The count followed by 0x100 records passed to fn_7F063540 by the crocker
 // projectiles (main's TUnk7F0649HitArray is the flare's different layout).
+struct TUnk7F063540Hits;
+struct TUnk7F063540HitsIterator {
+    TUnk7F063540HitsIterator(TINT a_iIndex, TUnk7F063540Hits *a_pHits) : m_iIndex(a_iIndex), m_pHits(a_pHits) {}
+    TUnk7F063540HitsIterator(TUnk7F063540Hits *a_pHits, TINT a_iIndex) __asm__("fn_7F0675CC");
+    TINT m_iIndex;
+    TUnk7F063540Hits *m_pHits;
+};
+
 struct TUnk7F063540Hits {
+    // Removes the record at the iterator and returns an iterator at the
+    // record that followed it.
+    TUnk7F063540HitsIterator Unk7F0675DC(const TUnk7F063540HitsIterator &a_rIterator) __asm__("fn_7F0675DC");
     TINT m_iCount;
     TUnk7F0649Hit m_aHits[0x100];
 };
