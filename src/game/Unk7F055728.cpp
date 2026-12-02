@@ -923,7 +923,7 @@ void TUnk7F057970::Init(const TCHAR *a_szPath)
                         (TFLOAT)m_pUnk1A4->m_aucColours[i][2], (TFLOAT)m_pUnk1A4->m_aucColours[i][3]);
         aColours[i].Divide(255.0f);
     }
-    Unk7F059058(&aColours[0], &aColours[4], 0, 0.0f);
+    Unk7F059058((const TMatrix44 *)&aColours[0], (const TMatrix44 *)&aColours[4], 0, 0.0f);
 }
 
 // Advances the sky's blend between two states; when it is done the
@@ -977,4 +977,29 @@ TUnk80195870Item::TUnk80195870Item(const TMatrix44 &a_rMatrix)
     pEntry->m_sUsers++;
     pManager->m_oList328.PushBack(this);
     m_iKey = pEntry->m_iKey;
+}
+
+void Unk7F0578F4(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT) __asm__("fn_7F0578F4");
+
+// Starts a blend to two new colour matrices over a_fTime seconds.
+void TUnk7F057970::Unk7F059058(const TMatrix44 *a_pTarget0, const TMatrix44 *a_pTarget1, TINT a_iState, TFLOAT a_fTime)
+{
+    if (m_iUnk198 != 0) {
+        TFLOAT fT = m_fUnk194 / m_fUnk190;
+        Unk7F0578F4(&m_oUnk20, &m_oUnk20, &m_oUnkA0, fT);
+        Unk7F0578F4(&m_oUnk60, &m_oUnk60, &m_oUnkE0, fT);
+    }
+    m_fUnk190 = a_fTime;
+    m_fUnk194 = 0.0f;
+    m_oUnkA0 = *a_pTarget0;
+    m_oUnkE0 = *a_pTarget1;
+    m_iUnk19C = 1;
+    m_iUnk18 = m_iUnk1C;
+    m_iUnk1C = a_iState;
+    m_iUnk198 = 1;
+    if (!(m_fUnk194 < m_fUnk190)) {
+        m_iUnk198 = 0;
+        m_oUnk20 = m_oUnkA0;
+        m_oUnk60 = m_oUnkE0;
+    }
 }

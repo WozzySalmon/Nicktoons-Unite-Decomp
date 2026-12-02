@@ -38,7 +38,7 @@ public:
     TBOOL Unk7F0592D4(TFLOAT a_fDeltaTime) __asm__("fn_7F0592D4");
     void Unk7F059A40() __asm__("fn_7F059A40");
     void Unk7F05949C() __asm__("fn_7F05949C");
-    void Unk7F059058(TVector4 *a_pUnk1, TVector4 *a_pUnk2, TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F059058");
+    void Unk7F059058(const TMatrix44 *a_pTarget0, const TMatrix44 *a_pTarget1, TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F059058");
     void Init(const TCHAR *a_szPath) __asm__("fn_7F057E34");
 
     TINT m_iUnk00; // the number of resources in m_ppUnk120
