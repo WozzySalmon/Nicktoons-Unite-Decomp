@@ -6,15 +6,7 @@
 #include <new>
 #include "toshi/TMemory.h"
 #include "toshi/TFile.h"
-
-// The disc's file system (0x28 bytes), in game/Unk7F2AF938.cpp: only its
-// constructor is used here.
-class TNativeFileSystem {
-public:
-    TNativeFileSystem(const TCHAR *a_szName) __asm__("fn_7F2AFA14");
-
-    TUINT8 m_aUnk00[0x28];
-};
+#include "toshi/TNativeFile.h"
 
 TBOOL TFileManager::Create()
 {

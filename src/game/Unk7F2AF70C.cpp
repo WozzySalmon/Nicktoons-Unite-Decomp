@@ -25,7 +25,7 @@ void TUnk80196104::Unk7F2AF7D0(TINT a_iUnk)
         m_fnExit();
 }
 
-TBOOL TUnk80196104::Unk7F2AF814()
+TBOOL TUnk80196104::Unk7F2AF814(TINT a_iUnk)
 {
     return m_pThread->IsReset();
 }

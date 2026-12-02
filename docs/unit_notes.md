@@ -11346,3 +11346,42 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     has four members instead of an array, see prodg_notes); the renderer's
     list at 0x6B8 is `TPriList<TOrderTable> m_oOrderTables`, flushed with
     `TOrderTable::Flush`.
+- `toshi/TNativeFile_GC.cpp` (was `game/Unk7F2AF938.cpp`, 0x7F2AF938-0x7F2B0324)
+  is the GameCube's TNativeFileSystem and TNativeFile (include/toshi/TNativeFile.h),
+  linked; all 27 functions match. The file name is ours.
+  - TNativeFileSystem (0x28 bytes) adds a flags word at 0x24 (bit 0 set when
+    the prefix is `"cdrom0:"`); its constructor mounts it and its destructor
+    unmounts it. MakeInternalPath and TNativeFile::Open turn a path into the
+    disc's form with `MakeDVDPath` (a `"dvd:"` device is dropped, any other
+    device fails; then `"/%s"` with '/' separators).
+  - TNativeFile (0x80 bytes): the SDK's `DVDFileInfo` at 0x8 with the read's
+    result after it (0x44, set by the DVD callback), the size at 0x48, the
+    position at 0x4C, and a buffered reader at 0x50 (`TUnk7F2BB44C`, code in
+    lib/vmtext_libs: it reads through TNativeFile's read and seek callbacks).
+    Reads wait for the drive in a loop: on the main thread (not a TThread) it
+    runs `TUnk7F28E5DC`'s callback and the reset watcher; on a TThread it
+    exits the thread on a reset and sleeps 1 ms. Reads end in 32-byte blocks:
+    a partial last block goes through a 32-byte static buffer (`.bss`
+    0x80133840, aligned 32), which GetCChar/GetWChar also use. Writing does
+    nothing (Write returns 0, Open fails for `TFILEMODE_CREATENEW`).
+  - `TFile::GetCChar`/`GetWChar` return `TINT` here (-1 at the end, no sign
+    or zero extension of the byte); LexerT's calls are unchanged by that.
+  - `TUnk80196104::Unk7F2AF814` takes an unused `TINT` (both callers pass 1).
+  - `fn_7F2BB4BC` is the reader's destructor (`_._12TUnk7F2BB44C`): it frees
+    the buffer, then the object on flag 1.
+  - `toshi/TFileManager_GC.cpp` now uses the real TNativeFileSystem.
+- `toshi/TUnk7F28DF4C.cpp` (was `game/Unk7F28DF4C.cpp`, 0x7F28DF4C-0x7F28E1AC)
+  is an axis-aligned box (centre at 0, half extents at 0xC) that the
+  reference decomps don't have; NonMatching. The empty constructor,
+  ClassifyPlane (-1 behind, 1 in front, 0 crossing) and ContainsPoint
+  match. ContainsPoint matched only with the first five tests written
+  `!(p < min)` / `!(p > max)` (plain `blt`/`bgt` to the false exit) and the
+  last one stored as a value (`bInside = p.z <= max.z`, the `mfcr` form)
+  inside an `if`. IntersectsSphere differs (30 of 62) only in the loop's
+  induction variables: the original indexes the sphere and the box's min
+  with one index register (`&vMin` kept in r5) and reaches the max through
+  the offset vector's pointer (`-0x10(r7)`); every form tried keeps min,
+  max and offset on one pointer. The file's `.rodata` is `"bad_alloc"`,
+  0.0f, then 0.5f and 1.0f of stripped functions (0x800AD878-0x800AD890);
+  the `"bad_alloc"` at 0x800AD890 belongs to another file (none of this
+  range's code uses it).

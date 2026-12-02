@@ -3635,7 +3635,7 @@ game/PPropertyWriter.cpp:
 	.rodata     start:0x800AD7D0 end:0x800AD878
 	.bss        start:0x8012ECF0 end:0x8012ED20
 
-game/Unk7F28DF4C.cpp:
+toshi/TUnk7F28DF4C.cpp:
 	.vmtext     start:0x7F28DF4C end:0x7F28E1AC
 
 toshi/TApplication.cpp:
@@ -4060,8 +4060,10 @@ game/Unk7F2AF838.cpp:
 	.vmtext     start:0x7F2AF838 end:0x7F2AF938
 	.rodata     start:0x800B0BE0 end:0x800B0C10
 
-game/Unk7F2AF938.cpp:
+toshi/TNativeFile_GC.cpp:
 	.vmtext     start:0x7F2AF938 end:0x7F2B0324
+	.rodata     start:0x800B0C10 end:0x800B0D08
+	.bss        start:0x80133840 end:0x80133860
 
 game/TLightingNode.cpp:
 	.vmtext     start:0x7F2B0324 end:0x7F2B086C

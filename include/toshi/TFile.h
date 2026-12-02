@@ -69,8 +69,8 @@ public:
     virtual void FlushBuffers();                                           // vtable 0x28
     virtual TINT GetSize() = 0;                                            // vtable 0x30
     virtual TUINT32 GetDate();                                             // vtable 0x38
-    virtual TCHAR GetCChar() = 0;                                          // vtable 0x40
-    virtual TWCHAR GetWChar() = 0;                                         // vtable 0x48
+    virtual TINT GetCChar() = 0;                                           // vtable 0x40
+    virtual TINT GetWChar() = 0;                                           // vtable 0x48
     virtual TINT PutCChar(TCHAR a_cChar) = 0;                              // vtable 0x50
     virtual TINT PutWChar(TWCHAR a_wcChar) = 0;                            // vtable 0x58
     virtual TINT VCPrintf(const TCHAR *a_szFormat, va_list a_vArgs) = 0;   // vtable 0x60

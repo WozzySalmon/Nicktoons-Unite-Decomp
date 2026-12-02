@@ -15,7 +15,8 @@ public:
     ~TUnk80196104();
     // Calls the exit function if a reset was seen; the argument is unused.
     void Unk7F2AF7D0(TINT a_iUnk);
-    TBOOL Unk7F2AF814();
+    // Whether a reset was seen. Its callers pass 1, which it doesn't use.
+    TBOOL Unk7F2AF814(TINT a_iUnk);
 
     void (*m_fnExit)();       // 0x4
     TUnk7F2AF838 *m_pThread;  // 0x8

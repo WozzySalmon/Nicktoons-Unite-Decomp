@@ -201,6 +201,17 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - **Address arithmetic shape:** `(TUINT)p + size + 0xC` emits `add; addi`,
   whereas an inline returning `(void *)((TUINT)this + 0xC)` followed by `+ size`
   emits `addi; add` on the same register.
+- **Two-case `switch` vs a balanced tree:** `switch (x) { case 0: ...; case 1:
+  ...; }` compiles to `mr.; beq; cmpwi 1; beq`. The original's
+  `cmpwi 1; beq; bgt; cmpwi 0; bne` came from a third, empty case
+  (`case TSEEK_END: break;`, `toshi/TNativeFile_GC.cpp`).
+- **Saved condition register (`mfcr` / `mtcrf 128`):** A pointer compared with
+  0 once and tested again in a loop (`TThread *p = ...; while (...) { if (p ==
+  TNULL) ... }`) keeps the comparison in a saved CR; a `TBOOL` local becomes
+  `li 1` / `li 0` instead (`TNativeFile::ReadAligned`).
+- **One local for two results:** When the original keeps two calls' results in
+  the same saved register, declare one local at the top and assign it in both
+  blocks (`TNativeFile::ReadFile`).
 - **`add rD, rOffset, rBase`:** In `TOrderTable::Unk7F2B30A4`, `&p[i]`,
   `p + i`, `i + p`, `(TUINT8 *)p + i * size` and `(TUINT)p + i * size` all
   gave `add rD, rBase, rOffset`. Only `(void *)(i * sizeof(T) + (TUINT)p)`
