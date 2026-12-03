@@ -72,7 +72,7 @@ public:
     TUnk7F1F6E64 m_oUnk490; // 0x490..0x4A3: two animated values
     TUINT8 m_aUnk4A4[0xC];  // 0x4A4..0x4AF
     TUnk7F1E6E18 m_oUnk4B0; // 0x4B0..0x507: the shockwave effect
-    TUINT8 m_aUnk508[0x8];  // 0x508..0x50F
+    TUINT8 m_aUnk504[0xC];  // 0x504..0x50F
 };
 
 #endif

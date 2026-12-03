@@ -32,7 +32,6 @@ extern TPString8 lbl_80196E2C __asm__("lbl_80196E2C");
 extern const TFLOAT lbl_8019806C __asm__("lbl_8019806C");
 extern TINT lbl_80198068 __asm__("lbl_80198068");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
-extern TUnk7F1E6E18VTable lbl_8009C0A8 __asm__("lbl_8009C0A8");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 
 TDEFINE_CLASS(AProjectileFreezeRayCharged, AProjectile, 0x10000, 16);
@@ -83,14 +82,6 @@ AProjectileFreezeRayCharged::~AProjectileFreezeRayCharged()
     if (pSnow) {
         m_oRef40 = TNULL;
         lbl_801958A0->Unk7F05F410(pSnow);
-    }
-    // The inline body of ~TUnk7F1E6E18 (fn_7F1E70E4, in the other unit).
-    m_oUnk70.m_pUnk50 = &lbl_8009C0A8;
-    TPooledString8 *pName = m_oUnk70.m_pUnk00;
-    if (pName) {
-        if (pName->DecRefCount() == 0)
-            pName->Delete();
-        m_oUnk70.m_pUnk00 = TNULL;
     }
 }
 

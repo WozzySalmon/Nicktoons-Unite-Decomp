@@ -43,7 +43,7 @@ public:
     TINT m_iUnk68;                    // 0x68: 0 idle, 1 charging, 2 finished
     TUINT8 m_aUnk6C[4];               // 0x6C
     TUnk7F1E6E18 m_oUnk70;            // 0x70: the charge effect's timer
-    TUINT8 m_aUnkC8[8];               // 0xC8..0xCF
+    TUINT8 m_aUnkC4[0xC];             // 0xC4..0xCF
     AParticleSystemGeneric *m_pUnkD0;        // 0xD0: the charge effect
     TUINT8 m_aUnkD4[0xC];             // 0xD4..0xDF
 };

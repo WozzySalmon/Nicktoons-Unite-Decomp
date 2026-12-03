@@ -45,8 +45,6 @@
 extern TPString8 lbl_80197138;
 extern TPString8 lbl_80196F48;
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
-extern TUnk7F1E6E18VTable lbl_8009C0A8 __asm__("lbl_8009C0A8");
-extern TUnk7F1E6E18VTable lbl_800A06E0 __asm__("lbl_800A06E0");
 extern TPooledString8 *lbl_80197220 __asm__("lbl_80197220");
 extern TPooledString8 *lbl_80197244 __asm__("lbl_80197244");
 extern const TFLOAT lbl_801984C8;

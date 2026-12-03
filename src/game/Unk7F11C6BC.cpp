@@ -106,10 +106,10 @@ AAbilityPod::~AAbilityPod()
     m_oUnk27C.TUnk7F1F69B8::~TUnk7F1F69B8();
     m_pStr264.Release(TNULL);
     m_pStr260.Release(TNULL);
-    if (m_oUnk200.m_pUnk00) {
-        if (m_oUnk200.m_pUnk00->DecRefCount() == 0)
-            m_oUnk200.m_pUnk00->Delete();
-        m_oUnk200.m_pUnk00 = TNULL;
+    if (m_oUnk200.m_strUnk00.m_pPtr) {
+        if (m_oUnk200.m_strUnk00.m_pPtr->DecRefCount() == 0)
+            m_oUnk200.m_strUnk00.m_pPtr->Delete();
+        m_oUnk200.m_strUnk00.m_pPtr = TNULL;
     }
     m_oUnk1D0.Unk7F1E1EE8(2);
     if (m_pPairs184) {
@@ -138,13 +138,13 @@ void AAbilityPod::Unk7F11EE58()
         m_pAnim1BC = Unk7F11FC60(&s_strRing.m_oString);
 {
             TPooledString8 *pNew = s_strAbilityPodChargeTT.m_pPtr;
-            if (m_oUnk200.m_pUnk00 != pNew) {
-                if (m_oUnk200.m_pUnk00 && --m_oUnk200.m_pUnk00->m_iRefCount == 0) {
-                    m_oUnk200.m_pUnk00->Delete();
+            if (m_oUnk200.m_strUnk00.m_pPtr != pNew) {
+                if (m_oUnk200.m_strUnk00.m_pPtr && --m_oUnk200.m_strUnk00.m_pPtr->m_iRefCount == 0) {
+                    m_oUnk200.m_strUnk00.m_pPtr->Delete();
                 }
-                m_oUnk200.m_pUnk00 = pNew;
-                if (m_oUnk200.m_pUnk00) {
-                    ++m_oUnk200.m_pUnk00->m_iRefCount;
+                m_oUnk200.m_strUnk00.m_pPtr = pNew;
+                if (m_oUnk200.m_strUnk00.m_pPtr) {
+                    ++m_oUnk200.m_strUnk00.m_pPtr->m_iRefCount;
                 }
             }
         }
@@ -159,13 +159,13 @@ void AAbilityPod::Unk7F11EE58()
         m_pAnim1BC = Unk7F11FC60(&s_strRingSB.m_oString);
 {
             TPooledString8 *pNew = s_strAbilityPodGasCloseJN.m_pPtr;
-            if (m_oUnk200.m_pUnk00 != pNew) {
-                if (m_oUnk200.m_pUnk00 && --m_oUnk200.m_pUnk00->m_iRefCount == 0) {
-                    m_oUnk200.m_pUnk00->Delete();
+            if (m_oUnk200.m_strUnk00.m_pPtr != pNew) {
+                if (m_oUnk200.m_strUnk00.m_pPtr && --m_oUnk200.m_strUnk00.m_pPtr->m_iRefCount == 0) {
+                    m_oUnk200.m_strUnk00.m_pPtr->Delete();
                 }
-                m_oUnk200.m_pUnk00 = pNew;
-                if (m_oUnk200.m_pUnk00) {
-                    ++m_oUnk200.m_pUnk00->m_iRefCount;
+                m_oUnk200.m_strUnk00.m_pPtr = pNew;
+                if (m_oUnk200.m_strUnk00.m_pPtr) {
+                    ++m_oUnk200.m_strUnk00.m_pPtr->m_iRefCount;
                 }
             }
         }
@@ -180,13 +180,13 @@ void AAbilityPod::Unk7F11EE58()
         m_pAnim1BC = Unk7F11FC60(&s_strRingJN.m_oString);
 {
             TPooledString8 *pNew = s_strAbilityPodGasCloseDP.m_pPtr;
-            if (m_oUnk200.m_pUnk00 != pNew) {
-                if (m_oUnk200.m_pUnk00 && --m_oUnk200.m_pUnk00->m_iRefCount == 0) {
-                    m_oUnk200.m_pUnk00->Delete();
+            if (m_oUnk200.m_strUnk00.m_pPtr != pNew) {
+                if (m_oUnk200.m_strUnk00.m_pPtr && --m_oUnk200.m_strUnk00.m_pPtr->m_iRefCount == 0) {
+                    m_oUnk200.m_strUnk00.m_pPtr->Delete();
                 }
-                m_oUnk200.m_pUnk00 = pNew;
-                if (m_oUnk200.m_pUnk00) {
-                    ++m_oUnk200.m_pUnk00->m_iRefCount;
+                m_oUnk200.m_strUnk00.m_pPtr = pNew;
+                if (m_oUnk200.m_strUnk00.m_pPtr) {
+                    ++m_oUnk200.m_strUnk00.m_pPtr->m_iRefCount;
                 }
             }
         }
@@ -201,13 +201,13 @@ void AAbilityPod::Unk7F11EE58()
         m_pAnim1BC = Unk7F11FC60(&s_strRingTT.m_oString);
 {
             TPooledString8 *pNew = s_strAbilityPodGasCloseSB.m_pPtr;
-            if (m_oUnk200.m_pUnk00 != pNew) {
-                if (m_oUnk200.m_pUnk00 && --m_oUnk200.m_pUnk00->m_iRefCount == 0) {
-                    m_oUnk200.m_pUnk00->Delete();
+            if (m_oUnk200.m_strUnk00.m_pPtr != pNew) {
+                if (m_oUnk200.m_strUnk00.m_pPtr && --m_oUnk200.m_strUnk00.m_pPtr->m_iRefCount == 0) {
+                    m_oUnk200.m_strUnk00.m_pPtr->Delete();
                 }
-                m_oUnk200.m_pUnk00 = pNew;
-                if (m_oUnk200.m_pUnk00) {
-                    ++m_oUnk200.m_pUnk00->m_iRefCount;
+                m_oUnk200.m_strUnk00.m_pPtr = pNew;
+                if (m_oUnk200.m_strUnk00.m_pPtr) {
+                    ++m_oUnk200.m_strUnk00.m_pPtr->m_iRefCount;
                 }
             }
         }

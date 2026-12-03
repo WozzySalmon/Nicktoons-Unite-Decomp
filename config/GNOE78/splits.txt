@@ -2894,6 +2894,7 @@ game/Unk7F1E69A4.cpp:
 
 game/Unk7F1E6E18.cpp:
 	.vmtext     start:0x7F1E6E18 end:0x7F1E715C
+	.rodata     start:0x8009C010 end:0x8009C0C0
 
 game/APhaseSoldierSummon.cpp:
 	.vmtext     start:0x7F1E715C end:0x7F1E7DC8

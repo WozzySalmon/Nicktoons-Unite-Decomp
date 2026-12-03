@@ -27,7 +27,6 @@ extern TFLOAT lbl_8019806C;
 extern const TFLOAT lbl_801984CC;
 extern const TFLOAT lbl_801984D0;
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
-extern TUnk7F1E6E18VTable lbl_8009C0A8 __asm__("lbl_8009C0A8");
 
 // The vortex's model matrix, returned by value (the other unit declares the
 // same function with no result, but the caller here supplies r4).
@@ -66,14 +65,6 @@ AProjectileAirBlastGrenade::~AProjectileAirBlastGrenade()
     if (pSphere) {
         m_oRef40 = TNULL;
         lbl_801958A0->Unk7F05F410(pSphere);
-    }
-    // The inline body of ~TUnk7F1E6E18 (fn_7F1E70E4, in the other unit).
-    m_oEffect.m_pUnk50 = &lbl_8009C0A8;
-    TPooledString8 *pName = m_oEffect.m_pUnk00;
-    if (pName) {
-        if (pName->DecRefCount() == 0)
-            pName->Delete();
-        m_oEffect.m_pUnk00 = TNULL;
     }
 }
 
