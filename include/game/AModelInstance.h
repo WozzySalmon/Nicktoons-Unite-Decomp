@@ -74,6 +74,10 @@ public:
     void Unk7F05D414() __asm__("fn_7F05D414");
     void Unk7F05D508(TFLOAT a_fUnk) __asm__("fn_7F05D508");
     void Unk7F05D870() __asm__("fn_7F05D870");
+    void Unk7F05C68C() __asm__("fn_7F05C68C");
+    void Unk7F05D294(TFLOAT a_fScale) __asm__("fn_7F05D294");
+    void Unk7F05D374() __asm__("fn_7F05D374");
+    void Unk7F05D5AC() __asm__("fn_7F05D5AC");
     void Unk7F05D82C() __asm__("fn_7F05D82C");
     void Unk7F05D900(TFLOAT a_fDeltaTime) __asm__("fn_7F05D900");
     // Checks whether the model has a skin material (fn_7F05C628).

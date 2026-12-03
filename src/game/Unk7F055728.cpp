@@ -6,6 +6,14 @@
 #include "game/TUnk7F057970.h"
 #include "game/TUnk80195870.h"
 #include "game/ACamera.h"
+#include "game/AFXMaterial.h"
+#include "game/AFXMesh.h"
+#include "game/AFXShaderHAL.h"
+#include "game/ANTWorldMaterial.h"
+#include "game/ASkinMaterial.h"
+#include "game/ASkinMaterialHAL.h"
+#include "game/AWorldMaterial.h"
+#include "toshi/TModel.h"
 #include "toshi/TSkeleton.h"
 #include "game/TUnk7F054400.h"
 #include "game/TUnk7F2A7624.h"
@@ -2064,4 +2072,294 @@ void AModelInstance::Unk7F05D900(TFLOAT a_fDeltaTime)
             m_fUnkB4 = 0.0f;
         }
     }
+}
+
+// The model behind an instance (instance -> scene object -> model instance
+// -> model).
+static inline TModel *ModelOf(AModelInstance *a_pInstance)
+{
+    return ((TUnk7F2A40E0 *)a_pInstance->m_pUnk04)->m_pModelInstance->m_pModel;
+}
+
+TBOOL AModelInstance::Unk7F05C628()
+{
+    TMaterial *pMaterial = ModelOf(this)->m_LODs[0].ppMeshes[0]->m_pMaterial;
+    return pMaterial->GetClass()->IsA(&ASkinMaterial::ms_oClass);
+}
+
+TINT AModelInstance::Unk7F05C5C4()
+{
+    TMaterial *pMaterial = ModelOf(this)->m_LODs[0].ppMeshes[0]->m_pMaterial;
+    return pMaterial->GetClass()->IsA(&AFXMaterial::ms_oClass);
+}
+
+// Sets the blend mode of every material of the model (0 for the lit ones
+// and the FX ones).
+void AModelInstance::Unk7F05C68C()
+{
+    TModel *pModel = ModelOf(this);
+    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+        for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
+            TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
+            if (pMaterial->GetClass()->IsA(&ASkinMaterial::ms_oClass) ||
+                pMaterial->GetClass()->IsA(&AWorldMaterial::ms_oClass) ||
+                pMaterial->GetClass()->IsA(&ANTWorldMaterial::ms_oClass)) {
+                ((AWorldMaterial *)pMaterial)->SetBlendMode(0);
+            } else if (pMaterial->GetClass()->IsA(&AFXMaterial::ms_oClass)) {
+                ((AFXMaterial *)pMaterial)->SetBlendMode(0);
+            }
+        }
+    }
+}
+
+void AModelInstance::Unk7F05C808()
+{
+    TModel *pModel = ModelOf(this);
+    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+        for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
+            TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
+            TINT iMode;
+            if (pMaterial->GetClass()->IsA(&ASkinMaterial::ms_oClass)) {
+                iMode = 1;
+            } else if (pMaterial->GetClass()->IsA(&AWorldMaterial::ms_oClass)) {
+                iMode = 2;
+            } else if (pMaterial->GetClass()->IsA(&ANTWorldMaterial::ms_oClass)) {
+                iMode = 1;
+            } else {
+                if (pMaterial->GetClass()->IsA(&AFXMaterial::ms_oClass))
+                    ((AFXMaterial *)pMaterial)->SetBlendMode(1);
+                continue;
+            }
+            ((AWorldMaterial *)pMaterial)->SetBlendMode(iMode);
+        }
+    }
+}
+
+// Sets every material to blend mode 2 if the model's are FX ones.
+void AModelInstance::Unk7F05C990()
+{
+    if (Unk7F05C5C4() == 1) {
+        TModel *pModel = ModelOf(this);
+        for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+            TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+            for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++)
+                ((AFXMaterial *)pLOD->ppMeshes[iMesh]->m_pMaterial)->SetBlendMode(2);
+        }
+    } else {
+        Unk7F05C808();
+    }
+}
+
+// Calls Unk7F050240(1) on every FX mesh's materials (CA5C) or (0) (CB24).
+void AModelInstance::Unk7F05CA5C()
+{
+    if (Unk7F05C5C4() == 1) {
+        TModel *pModel = ModelOf(this);
+        for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+            TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+            for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
+                TMaterial **ppMaterials = ((AFXMesh *)pLOD->ppMeshes[iMesh])->m_apMaterials;
+                for (TINT i = 0; i < 3; i++) {
+                    if (ppMaterials[i] != TNULL)
+                        ((AFXMaterialHAL *)ppMaterials[i])->Unk7F050240(1);
+                }
+            }
+        }
+    }
+}
+
+void AModelInstance::Unk7F05CB24()
+{
+    if (Unk7F05C5C4() == 1) {
+        TModel *pModel = ModelOf(this);
+        for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+            TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+            for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
+                TMaterial **ppMaterials = ((AFXMesh *)pLOD->ppMeshes[iMesh])->m_apMaterials;
+                for (TINT i = 0; i < 3; i++) {
+                    if (ppMaterials[i] != TNULL)
+                        ((AFXMaterialHAL *)ppMaterials[i])->Unk7F050240(0);
+                }
+            }
+        }
+    }
+}
+
+// Blend modes by class: skin 5, world 4, NT world 3, FX 4.
+void AModelInstance::Unk7F05CBEC()
+{
+    TModel *pModel = ModelOf(this);
+    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+        for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
+            TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
+            TINT iMode;
+            if (pMaterial->GetClass()->IsA(&ASkinMaterial::ms_oClass)) {
+                iMode = 5;
+            } else if (pMaterial->GetClass()->IsA(&AWorldMaterial::ms_oClass)) {
+                iMode = 4;
+            } else if (pMaterial->GetClass()->IsA(&ANTWorldMaterial::ms_oClass)) {
+                iMode = 3;
+            } else {
+                if (pMaterial->GetClass()->IsA(&AFXMaterial::ms_oClass))
+                    ((AFXMaterial *)pMaterial)->SetBlendMode(4);
+                continue;
+            }
+            ((AWorldMaterial *)pMaterial)->SetBlendMode(iMode);
+        }
+    }
+}
+
+// Stores a value in every FX material (the other classes' checks do nothing).
+void AModelInstance::Unk7F05CD80(TINT a_iUnk)
+{
+    TModel *pModel = ModelOf(this);
+    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+        for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
+            TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
+            if (pMaterial->GetClass()->IsA(&AFXMaterial::ms_oClass)) {
+                ((AFXMaterial *)pMaterial)->m_iUnk4C = a_iUnk;
+            } else if (!pMaterial->GetClass()->IsA(&ASkinMaterial::ms_oClass)) {
+                if (!pMaterial->GetClass()->IsA(&AWorldMaterial::ms_oClass))
+                    pMaterial->GetClass()->IsA(&ANTWorldMaterial::ms_oClass);
+            }
+        }
+    }
+}
+
+// Calls Unk7F050260 / Unk7F050248 on the FX materials of the meshes.
+void AModelInstance::Unk7F05CEC8(TINT a_iUnk1, TINT a_iUnk2)
+{
+    TModel *pModel = ModelOf(this);
+    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+        for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
+            TMesh *pMesh = pLOD->ppMeshes[iMesh];
+            if (pMesh->GetClass()->IsA(&AFXMesh::ms_oClass) && ((AFXMesh *)pMesh)->m_apMaterials[a_iUnk2] != TNULL)
+                ((AFXMaterialHAL *)a_iUnk1)->Unk7F050260(1, 0);
+        }
+    }
+}
+
+void AModelInstance::Unk7F05CFAC(TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+{
+    TModel *pModel = ModelOf(this);
+    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+        for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
+            TMesh *pMesh = pLOD->ppMeshes[iMesh];
+            if (pMesh->GetClass()->IsA(&AFXMesh::ms_oClass) && ((AFXMesh *)pMesh)->m_apMaterials[a_iUnk2] != TNULL)
+                ((AFXMaterialHAL *)a_iUnk1)->Unk7F050248(0, a_fUnk1, a_fUnk2);
+        }
+    }
+}
+
+// Sets (D0AC) or clears (D180) the flag at 0x60 of every skin material's
+// HAL copy, and bit 6 of the model's flags.
+void AModelInstance::Unk7F05D0AC()
+{
+    m_uiUnk14 |= 0x40;
+    TModel *pModel = ModelOf(this);
+    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+        for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
+            TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
+            if (pMaterial->GetClass()->IsA(&ASkinMaterialHAL::ms_oClass))
+                ((ASkinMaterialHAL *)pMaterial)->m_iUnk60 = 0;
+        }
+    }
+}
+
+void AModelInstance::Unk7F05D180()
+{
+    m_uiUnk14 &= 0xBF;
+    TModel *pModel = ModelOf(this);
+    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+        for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
+            TMaterial *pMaterial = pLOD->ppMeshes[iMesh]->m_pMaterial;
+            if (pMaterial->GetClass()->IsA(&ASkinMaterialHAL::ms_oClass))
+                ((ASkinMaterialHAL *)pMaterial)->m_iUnk60 = 1;
+        }
+    }
+}
+
+// Scales every LOD's bounding radius (once per mesh, as the original does).
+void AModelInstance::Unk7F05D294(TFLOAT a_fScale)
+{
+    TModel *pModel = ModelOf(this);
+    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+        if (pLOD->iNumMeshes > 0) {
+            TFLOAT fRadius = pLOD->m_aBoundingSphere[3];
+            for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++)
+                fRadius *= a_fScale;
+            pLOD->m_aBoundingSphere[3] = fRadius;
+        }
+    }
+}
+
+// Sets every LOD's bounding sphere centre and, if it is larger, its radius.
+void AModelInstance::Unk7F05D2F0(const TVector4 &a_rVec)
+{
+    TModel *pModel = ModelOf(this);
+    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+        for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
+            pLOD->m_aBoundingSphere[0] = a_rVec.x;
+            pLOD->m_aBoundingSphere[1] = a_rVec.y;
+            pLOD->m_aBoundingSphere[2] = a_rVec.z;
+            if (!(pLOD->m_aBoundingSphere[3] > a_rVec.w))
+                pLOD->m_aBoundingSphere[3] = a_rVec.w;
+        }
+    }
+}
+
+// Sets flag 8 on every material.
+void AModelInstance::Unk7F05D374()
+{
+    TModel *pModel = ModelOf(this);
+    for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
+        TModelLOD *pLOD = &pModel->m_LODs[iLOD];
+        for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++)
+            pLOD->ppMeshes[iMesh]->m_pMaterial->SetFlags(8, 1);
+    }
+}
+
+// The same plus the texture stages and alphas, and an opacity (the header's
+// member has no argument: its callers leave f1 alone).
+void Unk7F05D414(AModelInstance *a_pThis, TFLOAT a_fOpacity) __asm__("fn_7F05D414");
+
+void Unk7F05D414(AModelInstance *a_pThis, TFLOAT a_fOpacity)
+{
+    a_pThis->Unk7F05D374();
+    TUnk7F2A40E0 *pObject = (TUnk7F2A40E0 *)a_pThis->m_pUnk04;
+    pObject->SetTextureStages(0, -1, -1, -1);
+    pObject->SetTextureAlphas(0x80, 0, 0, 0);
+    TUINT8 *pBytes = (TUINT8 *)a_pThis->m_pUnk04;
+    *(TFLOAT *)(pBytes + 0x88) = a_fOpacity;
+    *(TUINT32 *)(pBytes + 0x70) |= 4;
+}
+
+// Hands the model's transform to the next function (fn_7F05D254 is empty).
+void Unk7F05D254(AModelInstance *a_pThis, TMatrix44 &a_rMatrix) __asm__("fn_7F05D254");
+void Unk7F05D254(AModelInstance *, TMatrix44 &) {}
+void Unk7F05D258(AModelInstance *a_pThis) __asm__("fn_7F05D258");
+void Unk7F05D258(AModelInstance *a_pThis)
+{
+    TMatrix44 mTransform;
+    a_pThis->Unk7F05BDBC(mTransform);
+    Unk7F05D254(a_pThis, mTransform);
+}
+
+// Turns the model to face the camera.
+void AModelInstance::Unk7F05D8B4()
+{
+    if (m_uiUnk14 & 0x10)
+        Unk7F05D5AC();
+    if (m_uiUnk14 & 0x20)
+        ::Unk7F05D258(this);
 }
