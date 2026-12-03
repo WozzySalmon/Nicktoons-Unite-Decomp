@@ -8,22 +8,26 @@
 #include "toshi/TVector4.h"
 
 // The 0x74-byte "invulnerabilityripples" effect at
-// APickupInvulnerability+0x280. Its constructor is fn_7F1E8A5C and its
-// virtual destructor is fn_7F1E8BE4 (both in another unit); the other
-// functions below keep their addresses' names. Its vtable pointer is at 0x70.
+// APickupInvulnerability+0x280: one model whose alpha and scale follow two
+// keyframed values. The code is game/Unk7F1E8A5C.cpp. Its vtable pointer
+// is at 0x70 (GCC 2.95 puts it after the members).
 class TUnk7F1E8A5C {
 public:
-    TUnk7F1E8A5C() __asm__("fn_7F1E8A5C");
+    TUnk7F1E8A5C();
     virtual ~TUnk7F1E8A5C();
 
-    void Unk7F1E8D10(const TVector4 &a_rPosition) __asm__("fn_7F1E8D10");
-    void Unk7F1E8DC0(TFLOAT a_fDeltaTime) __asm__("fn_7F1E8DC0");
-    void Unk7F1E8EA8() __asm__("fn_7F1E8EA8");
+    // Shows the model at a_rPosition and restarts both values.
+    void Unk7F1E8D10(const TVector4 &a_rPosition);
+    // Advances the values (while shown): the first is the model's alpha
+    // (hidden once it reaches 0), the second its scale.
+    void Unk7F1E8DC0(TFLOAT a_fDeltaTime);
+    // Hides the model.
+    void Unk7F1E8EA8();
 
     TRef<AModelInstance> m_oModel; // 0x00
-    TUnk7F1E50DC m_oValue1;         // 0x04..0x37: first interp value
-    TUnk7F1E50DC m_oValue2;         // 0x38..0x6B: second interp value
-    TINT m_iUnk6C;                 // 0x6C; the vtable pointer follows at 0x70
+    TUnk7F1E50DC m_oAlpha;         // 0x04..0x37
+    TUnk7F1E50DC m_oScale;         // 0x38..0x6B
+    TINT m_iUnk6C;                 // 0x6C: 1 while shown
 }; // 0x74
 
 #endif
