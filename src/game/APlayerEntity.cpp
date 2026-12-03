@@ -169,7 +169,6 @@ public:
 };
 
 extern TINT lbl_80195A04 __asm__("lbl_80195A04");
-void Unk7F1EB01C(void *a_pUnk) __asm__("fn_7F1EB01C");
 extern TFLOAT lbl_80195A38 __asm__("lbl_80195A38");
 // The original's callers leave the argument of these virtuals in r4; their
 // code reads it, so they are written as functions that take it.
@@ -381,7 +380,7 @@ void APlayerEntity::Unk7F09C758()
 
 void APlayerEntity::Unk7F09C8C8()
 {
-    Unk7F1EB01C(m_pUnk4E0);
+    static_cast<TUnk7F1EA950 *>(m_pUnk4E0)->Unk7F1EB01C();
     if (m_pUnk4E0 != TNULL) {
         if (Unk7F084624() != 0x11) {
             if (Unk7F084624() != 3) {

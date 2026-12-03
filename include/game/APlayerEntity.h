@@ -112,7 +112,8 @@ public:
     ANTWorldEntity *Unk7F0A0CE8(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F0A0CE8");
     // Helpers of this unit that its slot 33 (fn_7F0A13D8) calls.
     TBOOL Unk7F0A2758(ANTWorldEntity *a_pSender) __asm__("fn_7F0A2758");
-    void Unk7F0A26D0(TINT a_iUnk) __asm__("fn_7F0A26D0");
+    // Holds the walker's chains that caught this player (TNULL: freed).
+    void Unk7F0A26D0(class TUnk7F1EA950 *a_pChains) __asm__("fn_7F0A26D0");
     void Unk7F0A6334() __asm__("fn_7F0A6334");
     void Unk7F0A6F44(TINT a_iUnk) __asm__("fn_7F0A6F44");
     // Both take the player only (fn_7F0A52D4 also a direction).

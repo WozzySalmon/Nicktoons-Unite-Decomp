@@ -187,7 +187,7 @@ void AWalker::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     if (m_iUnkA50 == 1) {
         if (pAttack->m_iUnkF4 == 0 && m_iUnkA90 != 0)
-            pAttack->Unk7F1EA9E4();
+            pAttack->Unk7F1EA9E4((APlayerEntity *)m_iUnkA90);
         Unk7F0F363C(0, 0);
     }
     pAttack->Unk7F1EAA50(a_fDeltaTime);
