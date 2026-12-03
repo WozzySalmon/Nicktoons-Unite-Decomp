@@ -95,7 +95,9 @@ public:
     void *m_pUnk24;      // 0x24
     void *m_pUnk28;      // 0x28
     void *m_pUnk2C;      // 0x2C
-    TUINT8 m_aUnk30[0x158]; // 0x30..0x187
+    TUINT8 m_aUnk30[0xE4]; // 0x30..0x113
+    TFLOAT m_fUnk114;    // 0x114
+    TUINT8 m_aUnk118[0x70]; // 0x118..0x187
     TFLOAT m_fUnk188;    // 0x188
     TUINT8 m_aUnk18C[0xC];
     TFLOAT m_fUnk198;    // 0x198

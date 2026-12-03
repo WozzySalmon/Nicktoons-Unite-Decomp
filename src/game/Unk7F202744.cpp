@@ -13,6 +13,11 @@
 #include "game/TUnk7F203F38.h"
 #include "game/TUnk7F204B5C.h"
 #include "game/TUnk7F204C60.h"
+#include "game/TUnk7F20A894.h"
+#include "game/TUnk7F20B2E8.h"
+#include "game/TUnk7F20C4B8.h"
+#include "game/TUnk7F20B0CC.h"
+#include "game/TUnk8019565C.h"
 #include "game/TUnk7F2AE338.h"
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
@@ -719,5 +724,217 @@ TUnk7F204C60::TUnk7F204C60(ANTCharEntity *a_pOwner, const TCHAR *a_szName, TINT 
 }
 
 TUnk7F204C60::~TUnk7F204C60()
+{
+}
+
+// ---- TUnk7F20A894: a HUD counter ----
+
+TUnk7F20A894::~TUnk7F20A894()
+{
+    if (m_pUnkB8) {
+        m_pUnkB8->RemoveFromParent();
+        if (m_pUnkB8)
+            delete m_pUnkB8;
+        m_pUnkB8 = TNULL;
+    }
+    if (m_pUnkC0) {
+        m_pUnkC0->RemoveFromParent();
+        if (m_pUnkC0)
+            delete m_pUnkC0;
+        m_pUnkC0 = TNULL;
+    }
+    if (m_pUnkBC) {
+        m_pUnkBC->RemoveFromParent();
+        if (m_pUnkBC)
+            delete m_pUnkBC;
+        m_pUnkBC = TNULL;
+    }
+}
+
+void TUnk7F20A894::Unk7F20AE74(TINT a_iRunning)
+{
+    m_pUnkBC->Unk14(a_iRunning, 0, 1);
+    m_pUnkB8->Unk14(a_iRunning, 0, 1);
+}
+
+void TUnk7F20A894::Unk7F20AEEC()
+{
+    m_pUnkBC->Unk7F20DE58();
+    m_pUnkB8->Unk7F20DE58();
+}
+
+void TUnk7F20A894::Unk7F20AF24(TFLOAT a_fUnk)
+{
+    m_pUnkBC->m_fUnk74 = a_fUnk;
+    m_pUnkB8->m_fUnk74 = a_fUnk;
+}
+
+void TUnk7F20A894::Unk7F20AF38(TUINT32 a_uiColour)
+{
+    m_uiUnk10C = a_uiColour;
+    m_pUnkB8->m_oText.m_iUnk3C = a_uiColour;
+    m_pUnkB8->m_uiUnk60 = a_uiColour;
+}
+
+void TUnk7F20A894::Render()
+{
+    TUnkGUIElement::Render();
+}
+
+void TUnk7F20A894::Unk13()
+{
+    if (m_pUnkB8) {
+        m_pUnkB8->Unk15(m_pUnkBC->Unk16());
+        m_pUnkB8->m_oText.m_iUnk3C = m_uiUnk10C;
+    }
+}
+
+// ---- TUnk7F20B2E8: a character's HUD icon ----
+
+TUnk7F20B2E8::~TUnk7F20B2E8()
+{
+    if (m_pUnkD0) {
+        m_pUnkD0->RemoveFromParent();
+        if (m_pUnkD0)
+            delete m_pUnkD0;
+        m_pUnkD0 = TNULL;
+    }
+    if (m_pUnkC4) {
+        m_pUnkC4->RemoveFromParent();
+        if (m_pUnkC4)
+            delete m_pUnkC4;
+        m_pUnkC4 = TNULL;
+    }
+    if (m_pUnkBC) {
+        m_pUnkBC->RemoveFromParent();
+        if (m_pUnkBC)
+            delete m_pUnkBC;
+        m_pUnkBC = TNULL;
+    }
+    if (m_pUnkC0) {
+        m_pUnkC0->RemoveFromParent();
+        if (m_pUnkC0)
+            delete m_pUnkC0;
+        m_pUnkC0 = TNULL;
+    }
+    if (m_pUnkC8) {
+        m_pUnkC8->RemoveFromParent();
+        if (m_pUnkC8)
+            delete m_pUnkC8;
+        m_pUnkC8 = TNULL;
+    }
+    if (m_pUnkCC) {
+        m_pUnkCC->RemoveFromParent();
+        if (m_pUnkCC)
+            delete m_pUnkCC;
+        m_pUnkCC = TNULL;
+    }
+}
+
+void TUnk7F20B2E8::Unk7F20BBA8(TUINT32 a_uiColour)
+{
+    if (m_pUnkBC)
+        m_pUnkBC->m_oPicture.m_iUnk3C = a_uiColour;
+}
+
+void TUnk7F20B2E8::Unk7F20BDA0()
+{
+    if (m_pUnkB4->m_iUnk314 != 4)
+        m_pUnkBC->Unk7F20DE58();
+    else
+        m_pUnkBC->Unk15(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk114);
+    m_pUnkD0->Unk7F20DE58();
+    m_pUnkC4->Unk7F20DE58();
+    m_pUnkC8->Unk7F20DE58();
+}
+
+void TUnk7F20B2E8::Unk7F20BE24(TINT a_iRunning)
+{
+    m_pUnkBC->Unk14(a_iRunning, 0, 1);
+    m_pUnkD0->Unk14(a_iRunning, 0, 1);
+    m_pUnkC4->Unk14(a_iRunning, 0, 1);
+    m_pUnkC8->Unk14(a_iRunning, 0, 1);
+}
+
+void TUnk7F20B2E8::Unk7F20BEEC(TFLOAT a_fUnk)
+{
+    m_pUnkBC->m_fUnk74 = a_fUnk;
+}
+
+void TUnk7F20B2E8::Unk7F20BEF8(TFLOAT a_fUnk)
+{
+    m_pUnkC4->m_fUnk74 = a_fUnk;
+}
+
+void TUnk7F20B2E8::Unk7F20BF04(TFLOAT a_fUnk)
+{
+    m_pUnkC8->m_fUnk74 = a_fUnk;
+}
+
+void TUnk7F20B2E8::Unk7F20BF10(TFLOAT a_fUnk)
+{
+    m_pUnkD0->m_fUnk74 = a_fUnk;
+}
+
+void TUnk7F20B2E8::Unk13()
+{
+    if (m_pUnkC4) {
+        m_pUnkC4->m_oPicture.m_iUnk3C = m_uiUnkD4;
+        m_pUnkC4->Unk15(m_pUnkBC->Unk16());
+    }
+}
+
+// ---- TUnk7F20C4B8: a HUD icon with five children ----
+
+TUnk7F20C4B8::~TUnk7F20C4B8()
+{
+    if (m_pUnkC0) {
+        m_pUnkC0->RemoveFromParent();
+        if (m_pUnkC0)
+            delete m_pUnkC0;
+        m_pUnkC0 = TNULL;
+    }
+    if (m_pUnkBC) {
+        m_pUnkBC->RemoveFromParent();
+        if (m_pUnkBC)
+            delete m_pUnkBC;
+        m_pUnkBC = TNULL;
+    }
+    if (m_pUnkC4) {
+        m_pUnkC4->RemoveFromParent();
+        if (m_pUnkC4)
+            delete m_pUnkC4;
+        m_pUnkC4 = TNULL;
+    }
+    if (m_pUnkC8) {
+        m_pUnkC8->RemoveFromParent();
+        if (m_pUnkC8)
+            delete m_pUnkC8;
+        m_pUnkC8 = TNULL;
+    }
+    if (m_pUnkB8) {
+        m_pUnkB8->RemoveFromParent();
+        if (m_pUnkB8)
+            delete m_pUnkB8;
+        m_pUnkB8 = TNULL;
+    }
+}
+
+void TUnk7F20C4B8::Unk7F20CD88(TUINT32 a_uiColour)
+{
+    if (m_pUnkC4)
+        m_pUnkC4->m_oPicture.m_iUnk3C = a_uiColour;
+}
+
+// ---- TUnk7F20B0CC: another character's icon ----
+
+TUnk7F20B0CC::TUnk7F20B0CC(ANTCharEntity *a_pOwner, const TCHAR *a_szName, TINT a_iIndex)
+    : TUnk7F203F38((TINT)a_pOwner, a_szName)
+{
+    m_pOwner = a_pOwner;
+    m_iIndex = a_iIndex;
+}
+
+TUnk7F20B0CC::~TUnk7F20B0CC()
 {
 }
