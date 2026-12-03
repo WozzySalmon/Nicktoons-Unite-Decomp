@@ -1851,3 +1851,21 @@ void AModelInstance::Unk7F05D9BC(TINT a_iState, TFLOAT a_fTime)
     m_fUnkB0 = 1.0f;
     m_aiUnk98[4] = a_iState;
 }
+
+extern TINT lbl_80197338 __asm__("lbl_80197338");
+extern TMatrix44 lbl_8010DA40 __asm__("lbl_8010DA40");
+extern TMatrix44 lbl_8010DAF0 __asm__("lbl_8010DAF0");
+
+// Sets the model's transform from a matrix: the matrix turned by a
+// constant one, with the translation kept.
+void AModelInstance::Unk7F05BBDC(const TMatrix44 &a_rcTransform)
+{
+    if (lbl_80197338 == 0)
+        lbl_80197338 = 1;
+    TMatrix44 mResult;
+    mResult.Multiply(a_rcTransform, lbl_8010DAF0);
+    TMatrix44 mTurned = mResult;
+    lbl_8010DA40 = mTurned;
+    lbl_8010DA40.GetTranslation() = a_rcTransform.GetTranslation();
+    ((TTransformObject *)((TUINT8 *)m_pUnk04 + 0x10))->SetMatrix(lbl_8010DA40);
+}
