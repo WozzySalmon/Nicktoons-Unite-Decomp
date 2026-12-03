@@ -866,6 +866,7 @@ config.libs = [
             Object(NonMatching, "game/ACalamitous.cpp"),
             Object(NonMatching, "game/ACrocker.cpp"),
             Object(Matching, "game/Unk7F1FD52C.cpp"),
+            Object(NonMatching, "game/Unk7F1FD720.cpp"),
             Object(NonMatching, "game/ADPL1RatCatchingState.cpp"),
             Object(NonMatching, "game/Unk7F04F9F8.cpp"),
             Object(NonMatching, "game/AGUIDisplayContext.cpp"),
