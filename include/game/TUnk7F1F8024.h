@@ -11,7 +11,7 @@ class AModelInstance;
 // addresses' names here.
 class TUnk7F1F8024 {
 public:
-    void Initialise() __asm__("fn_7F1F8024");
+    TUnk7F1F8024 *Initialise() __asm__("fn_7F1F8024");
     void Unk7F1F8128(TINT a_iUnk) __asm__("fn_7F1F8128");
     void Set(TINT a_iIndex, TFLOAT a_fValue) __asm__("fn_7F1F8238");
     void Unk7F1F8244(TINT a_iUnk) __asm__("fn_7F1F8244");

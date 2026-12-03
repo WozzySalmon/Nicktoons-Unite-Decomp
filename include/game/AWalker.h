@@ -77,8 +77,8 @@ public:
     TINT m_aFlagsAB8[4];                     // 0xAB8: one flag per point
     TINT m_iStateAC8;                        // 0xAC8
     TUINT8 m_aUnkACC[0x4];                   // 0xACC..0xACF
-    TUnk7F1E37D8 m_oUnkAD0;                  // 0xAD0: the effect block
-    TUINT8 m_aUnkB10[0x10];                  // 0xB10..0xB1F
+    TUnk7F1E37D8 m_oUnkAD0;                  // 0xAD0..0xB13: the effect block
+    TUINT8 m_aUnkB14[0xC];                   // 0xB14..0xB1F
 };
 
 // The original's inline virtual functions, emitted after its static

@@ -28,7 +28,10 @@ struct TUnk80195B1CObject {
     TFLOAT m_fUnk48;       // 0x48
     TFLOAT m_fUnk4C;       // 0x4C
     TFLOAT m_fUnk50;       // 0x50
-    TUINT8 m_aUnk54[0x10]; // 0x54..0x63
+    TFLOAT m_fUnk54;       // 0x54: the fleabot boss's shockwave speed (mode 0)
+    TFLOAT m_fUnk58;       // 0x58
+    TFLOAT m_fUnk5C;       // 0x5C
+    TFLOAT m_fUnk60;       // 0x60
     TFLOAT m_fUnk64;       // 0x64: the pulse grenade reads these three
     TFLOAT m_fUnk68;       // 0x68
     TFLOAT m_fUnk6C;       // 0x6C
