@@ -5,6 +5,7 @@
 #include "toshi/T2DynamicVector.h"
 
 class TUnk7F0AEAF8;
+#include "game/TUnk7F0124B0.h"
 class TUnk7F1E6BEC;
 class AShield;
 class TUnk7F1E5D34;
@@ -109,6 +110,14 @@ public:
     // The shield in this player's 0x3A8 slot (fn_7F0A5660).
     AShield *Unk7F0A5660() __asm__("fn_7F0A5660");
     ANTWorldEntity *Unk7F0A0CE8(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F0A0CE8");
+    // Helpers of this unit that its slot 33 (fn_7F0A13D8) calls.
+    TBOOL Unk7F0A2758(ANTWorldEntity *a_pSender) __asm__("fn_7F0A2758");
+    void Unk7F0A26D0(TINT a_iUnk) __asm__("fn_7F0A26D0");
+    void Unk7F0A6334() __asm__("fn_7F0A6334");
+    void Unk7F0A6F44(TINT a_iUnk) __asm__("fn_7F0A6F44");
+    // Both take the player only (fn_7F0A52D4 also a direction).
+    TINT Unk7F0A52D4(TVector4 *a_pDirection) __asm__("fn_7F0A52D4");
+    void Unk7F0A63B8() __asm__("fn_7F0A63B8");
     // True when the player has at least a_iCost of m_iUnk2E4 and isn't busy.
     TBOOL Unk7F0A0C94(TINT a_iCost) __asm__("fn_7F0A0C94");
     // Both clear the player's teleport/harvest state (fn_7F0A33DC,
@@ -203,7 +212,8 @@ public:
     TVector4 m_vUnk330;              // 0x330: carried prop transform
     TINT m_iUnk340;                  // 0x340: the player's held prop flag
     TINT m_iUnk344;                  // 0x344
-    TUINT8 m_aUnk348[0x360 - 0x348]; // 0x348..0x35F
+    TUINT8 m_aUnk348[0x350 - 0x348]; // 0x348..0x34F
+    TVector4 m_vUnk350;              // 0x350
     TVector4 m_vUnk360;              // 0x360
     TVector4 m_vUnk370;              // 0x370
     TINT m_iUnk380;                  // 0x380
@@ -245,14 +255,14 @@ public:
     TINT m_iUnk434;                  // 0x434
     TUINT8 m_aUnk438[0x43C - 0x438]; // 0x438..0x43B
     TFLOAT m_fUnk43C;                // 0x43C
-    TINT m_iUnk440;                  // 0x440
+    TINT m_iUnk440;                  // 0x440: the effect slot (a TUnk7F1F8870 *)
     AWeapon *m_pUnk444;              // 0x444: the weapon in use (Danny stores his ghost fist)
     TINT m_iUnk448;                  // 0x448
     TUnk7F0AEAF8 *m_pUnk44C;       // 0x44C: ADannyBehaviour's slot 25
     TFLOAT m_fUnk450;                // 0x450: Danny's damage scale
     TINT m_iUnk454;                  // 0x454
     TUnk7F01DBCC *m_pUnk458;         // 0x458: the HUD element built by fn_7F09F8C8
-    TUINT8 m_aUnk45C[0x4DC - 0x45C]; // 0x45C..0x4DB
+    TUnk7F0124B0 m_oUnk45C;          // 0x45C..0x4DB: the HUD message's property block
     TINT m_iUnk4DC;                // 0x4DC: ATriggerCounter's slot 43
     void *m_pUnk4E0;               // 0x4E0: the entity whose slot 24 APlayerInputComponent reads
     TINT m_iUnk4E4;                  // 0x4E4
@@ -265,7 +275,7 @@ public:
     TINT m_iUnk500;                  // 0x500
     TFLOAT m_fUnk504;                // 0x504
     TINT m_iUnk508;                  // 0x508
-    TUINT8 m_aUnk50C[0x510 - 0x50C]; // 0x50C..0x50F
+    TINT m_iUnk50C;                  // 0x50C
     T2DynamicVector<TUnk7F08861C *> *m_pUnk510; // 0x510: the five target-finding components
     TUINT8 m_aUnk514[0x518 - 0x514]; // 0x514..0x517
     TFLOAT m_fUnk518;                // 0x518

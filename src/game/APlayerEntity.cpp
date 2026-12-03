@@ -47,6 +47,17 @@
 #include "game/TUnk80197CFC.h"
 #include "game/TUnk7F1F8870.h"
 #include "game/TUnk7F1E6BEC.h"
+#include "game/TUnk80195D0C.h"
+#include "game/TUnk80195D1C.h"
+#include "game/TUnk80195D48.h"
+#include "game/TUnk80195DB8.h"
+#include "game/TUnk80195958.h"
+#include "game/TUnk7F1F9CB0.h"
+#include "game/TUnk7F1EA950.h"
+#include "game/APickup2.h"
+#include "toshi/PPropertyReader.h"
+#include "game/TUnk801958E8.h"
+#include "game/AWorldPropAnimated.h"
 #include "toshi/T2Allocator.h"
 #include "toshi/TPString8Static.h"
 
@@ -1330,4 +1341,388 @@ TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
     }
     a_pTarget->Unk7F084650(static_cast<TObject *>(this), 0x8E, TNULL);
     return 0;
+}
+
+// Slot 83. The original calls slot 150 with (1, 1), which the declaration
+// can't pass yet.
+// BLOCKED(header): Unk7F09D14C takes no arguments; with (TINT, TINT) and
+// Unk7F09D14C(1, 1) this verifies (60 of 60). Queued in header_queue.jsonl.
+TBOOL APlayerEntity::Unk7F07DB44(TINT a_iUnk)
+{
+    if (a_iUnk == 1 && m_iUnk22C == 0) {
+        Unk7F09D14C();
+        m_pUnk3AC->Unk7F1ECAC4();
+    } else if (a_iUnk == 0 && m_pUnk3AC != TNULL) {
+        if (m_pUnk3AC->Unk7F1ED4DC() != 0) {
+            m_pUnk3AC->Unk7F1ECBF8();
+            if (m_iUnk440 != 0) {
+                ((TUnk7F1F8870 *)m_iUnk440)->Unk7F1F9684();
+                m_iUnk440 = a_iUnk;
+            }
+        }
+    }
+    return ANTCharEntity::Unk7F07DB44(a_iUnk);
+}
+
+// Slot 149: called every frame with 1 while the player is holding the
+// action button and with 0 otherwise.
+void APlayerEntity::Unk7F09C968(TINT a_iPressed)
+{
+    if (m_pUnk44C != TNULL) {
+        Unk7F0A63B8();
+        return;
+    }
+    if (Unk7F084674() != 0) {
+        if (a_iPressed == 0) {
+            TINT iReady = 0;
+            if (m_iUnk52C != 0 && Unk7F07CC04() != 0) {
+                iReady = 1;
+            }
+            if (iReady == 0) {
+                return;
+            }
+            Unk7F07CB10(1.0f);
+        }
+    }
+    if (a_iPressed != 0) {
+        if (m_iUnk50C != 0) {
+            if (m_iUnk380 == 1) {
+                Unk7F0A3240();
+            }
+            return;
+        }
+        if (m_iUnk380 != 0) {
+            m_iUnk380 = m_iUnk50C;
+            if (Unk7F084688() == 0 && m_iUnk390 == 1) {
+                Unk7F09D298(m_fUnk384 > 1.2f);
+            }
+        }
+        if (m_iUnk390 == 0) {
+            m_iUnk390 = 1;
+        }
+        m_iUnk3B8 = 0;
+        m_fUnk384 = 0.0f;
+        return;
+    }
+    m_iUnk50C = a_iPressed;
+    if (m_fUnk38C < 0.1f || m_iUnk3A4 == 1) {
+        m_iUnk50C = 1;
+        return;
+    }
+    TINT iBusy = Unk7F084688();
+    if (iBusy != 0) {
+        m_iUnk50C = 1;
+        return;
+    }
+    if ((m_oComponents.m_pMotor->Unk15() == 0 && m_oComponents.m_pMotor->Unk14(0.5f, TNULL) == 0)
+        || Unk7F084624() == 0x8E) {
+        if (Unk7F0A3260() == 1) {
+            Unk7F0A3318();
+            return;
+        }
+        if (Unk7F09C7FC() != 0) {
+            m_iUnk380 = 1;
+            m_fUnk384 = 0.0f;
+            return;
+        }
+        m_iUnk50C = 1;
+        return;
+    }
+    TFLOAT fZero = 0.0f;
+    m_fUnk38C = fZero;
+    if (m_iUnk340 == 1) {
+        TFLOAT fReach = TMath::Max(m_vUnk330.x, m_vUnk330.z);
+        TINT iOut;
+        TVector4 vHit;
+        TVector4 vForward = Unk7F084050();
+        vForward.NormaliseXZ();
+        TVector4 vBomb = m_pUnk320->Unk7F0847A8();
+        vBomb.y = m_pUnk320->Unk7F084640()->y;
+        TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
+        if (pWorld->Unk7F063110(
+                m_pUnk320->Unk7F0847A8(), *m_pUnk320->Unk7F084640(), vForward, &fReach, &vHit, fZero, &iOut,
+                m_pUnk20, TNULL, 0, m_pUnk320->m_iUnk24, 0x27) != TNULL) {
+            return;
+        }
+        if (Unk7F084624() == 8) {
+            return;
+        }
+        TClass *pAnimated = &AWorldPropAnimated::ms_oClass;
+        if (m_pUnk320->GetClass()->IsA(pAnimated) != 1) {
+            return;
+        }
+        if (m_pUnk320->Unk85() == 1) {
+            Unk7F084810(10, -1.0f);
+            return;
+        }
+        ANTWorldEntity *pFound = Unk7F0A0CE8(9, 1);
+        TVector4 vFace;
+        if (pFound != TNULL) {
+            {
+                TVector4 vToFound = pFound->m_vTranslation - m_vTranslation;
+                vFace = vToFound;
+            }
+            vFace.NormaliseXZ();
+            TVector4 vAhead = Unk7F084050();
+            if (!(vFace.x * vAhead.x + vFace.z * vAhead.z >= fZero)) {
+                vFace = Unk7F084050();
+            }
+        } else {
+            vFace = Unk7F084050();
+        }
+        if (Unk7F0A52D4(&vFace) == 1) {
+            Unk7F084810(9, -1.0f);
+        }
+        return;
+    }
+    if (m_iUnk31C == 1 || Unk7F084624() == 0x84) {
+        if (Unk7F09C7FC() != 0) {
+            m_fUnk384 = fZero;
+            m_iUnk380 = 1;
+            return;
+        }
+    } else {
+        if (Unk7F09C7FC() != 0) {
+            m_fUnk384 = fZero;
+            m_iUnk380 = 1;
+            return;
+        }
+        Unk7F09D298(0);
+    }
+    m_iUnk50C = 1;
+}
+
+// Recomputes the box (centre at 0x370, half sizes at 0x360, offset at 0x350)
+// that the player's collision object takes while it carries a_pUnk320. The
+// box covers the player and the carried object.
+void APlayerEntity::Unk7F09F0B0(TINT a_iUnk)
+{
+    TVector4 vBase = m_vTranslation - TVector4(0.0f, m_vUnk330.y, 0.0f, 1.0f);
+    TVector4 vOffset = m_pUnk320->Unk7F0847A8();
+    TVector4 vBox = *m_pUnk320->Unk7F084640();
+    if (m_pAnimD0->Unk7F020E64(s_strPickupEnd.m_oString)) {
+        vBox.Add(TVector4(0.1f, 0.1f, 0.1f, 1.0f));
+        vOffset = TVector4(0.0f, 0.0f, 0.35f, 1.0f);
+        vOffset.z += vBox.z;
+        TVector4 vForward = Unk7F084050();
+        TMatrix44 oMatrix;
+        oMatrix.Unk7F2933F8(vForward, TVector4::VEC_NEGY);
+        oMatrix.GetTranslation() = m_vTranslation;
+        TMatrix44::TransformVector(vOffset, oMatrix, vOffset);
+        vOffset.y -= vBox.y;
+    }
+    TVector4 vMax;
+    TVector4 vMin;
+    vMax.y = TMath::Min(vBase.y - m_vUnk330.y, vOffset.y - vBox.y);
+    vMin.y = TMath::Max(vBase.y + m_vUnk330.y, vOffset.y + vBox.y);
+    vMax.z = TMath::Max(vBase.z + m_vUnk330.z, vOffset.z + vBox.z);
+    vMin.z = TMath::Min(vBase.z - m_vUnk330.z, vOffset.z - vBox.z);
+    vMax.x = TMath::Max(vBase.x + m_vUnk330.x, vOffset.x + vBox.x);
+    vMin.x = TMath::Min(vBase.x - m_vUnk330.x, vOffset.x - vBox.x);
+    TVector4 vSize = vMax - vMin;
+    TVector4 vHalf = vSize / 2.0f;
+    TVector4 vCenter = vMin + vHalf;
+    vHalf.Abs4();
+    vHalf.w = 1.0f;
+    vCenter.w = 1.0f;
+    if (a_iUnk != 1
+        && TUnk801958E8::ms_pSingleton->Unk7F062DA0(vCenter, &vHalf, m_pUnk20, TNULL, 0, m_iUnk24, 0x27) != TNULL) {
+        TVector4 vSum = vBase + m_vUnk350;
+        m_vUnk370 = vSum;
+    } else {
+        m_vUnk360 = vHalf;
+        m_vUnk370 = vCenter;
+        TVector4 vDelta = m_vUnk370 - vBase;
+        m_vUnk350 = vDelta;
+    }
+    Unk7F0827A0();
+    m_pUnk20->m_vUnk20 = m_vUnk360;
+    m_pUnk20->m_vUnk10 = m_vUnk370;
+}
+
+// The entity-state tests (the original's small functions in ANTCharEntity's
+// unit).
+TBOOL Unk7F077700Event(TINT a_iEvent) __asm__("fn_7F077700");
+TBOOL Unk7F077714Event(TINT a_iEvent) __asm__("fn_7F077714");
+TBOOL Unk7F0777D0Event(TINT a_iEvent) __asm__("fn_7F0777D0");
+// TUnk80195DB8::Unk7F1FF90C returns the effect it made; the header's version
+// has no result.
+TUnk7F1FE5D0 *Unk7F1FF90CEffect(TUnk80195DB8 *a_pThis, const TVector4 &a_rcPosition, const TPString8 &a_rUnk2,
+                                const TPString8 &a_rUnk3, const TString8 &a_rUnk4, const TString8 &a_rUnk5,
+                                TINT a_iUnk6, const TVector4 &a_rcUnk7, TINT a_iUnk8, TFLOAT a_fUnk9)
+    __asm__("Unk7F1FF90C__12TUnk80195DB8RC8TVector4RC9TPString8T2RC8TString8T4iT1if");
+
+// Slot 33: an entity (a pickup, an enemy...) tells the player what it did
+// to it. a_pUnk is the other entity's TObject part.
+void APlayerEntity::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+{
+    if (m_oComponents.m_pUnk14->m_iUnk10 == 1) {
+        return;
+    }
+    TObject &rObject = *static_cast<TObject *>(a_pUnk);
+    switch (a_iUnk) {
+    case 4:
+    case 0x6F:
+        return;
+    case 0x68:
+        if (m_iUnk340 == 1) {
+            APropBomb *pBomb = m_pUnk320;
+            Unk7F0A5498(0);
+            Unk7F0A76EC(1);
+            pBomb->Unk7F084650(a_pUnk, 0x68, a_pOut);
+            Unk7F07C2F0(2);
+        }
+        break;
+    case 5:
+        Unk7F0A6F44(1);
+        return;
+    case 0x65:
+        Unk7F0A6F44(0);
+        return;
+    case 0x84:
+        Unk7F0A2758(&static_cast<ANTWorldEntity &>(rObject));
+        break;
+    case 0x79: {
+        APickup2 *pPickup = static_cast<APickup2 *>(&static_cast<ANTWorldEntity &>(rObject));
+        Unk7F07DA44(pPickup->Unk73());
+        for (TINT i = 0; i <= 3; i++) {
+            if (i != m_pUnk318) {
+                APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
+                if (pPlayer->Unk7F084688() == 0) {
+                    pPlayer->Unk7F07DA44(5);
+                }
+            }
+        }
+        TUnk7F1F9CB0::ms_pSingleton->Unk7F1F9D14(4, this);
+        break;
+    }
+    case 0x77: {
+        APickup2 *pPickup = static_cast<APickup2 *>(&static_cast<ANTWorldEntity &>(rObject));
+        Unk7F07DA44(pPickup->Unk73());
+        for (TINT i = 0; i <= 3; i++) {
+            if (i != m_pUnk318) {
+                APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
+                if (pPlayer->Unk7F084688() == 0) {
+                    pPlayer->Unk7F07DA44(0x19);
+                }
+            }
+        }
+        TUnk7F1F9CB0::ms_pSingleton->Unk7F1F9D14(0xA, this);
+        break;
+    }
+    case 0x7A: {
+        APickup2 *pPickup = static_cast<APickup2 *>(&static_cast<ANTWorldEntity &>(rObject));
+        Unk7F0A0190(pPickup->Unk73());
+        for (TINT i = 0; i <= 3; i++) {
+            if (i != m_pUnk318) {
+                TUnk80195D14::ms_pSingleton->GetPlayer(i)->Unk7F0A0190(5);
+            }
+        }
+        TUnk7F1F9CB0::ms_pSingleton->Unk7F1F9D14(6, this);
+        break;
+    }
+    case 0x78: {
+        APickup2 *pPickup = static_cast<APickup2 *>(&static_cast<ANTWorldEntity &>(rObject));
+        Unk7F0A0190(pPickup->Unk73());
+        for (TINT i = 0; i <= 3; i++) {
+            if (i != m_pUnk318) {
+                TUnk80195D14::ms_pSingleton->GetPlayer(i)->Unk7F0A0190(0x19);
+            }
+        }
+        TUnk7F1F9CB0::ms_pSingleton->Unk7F1F9D14(0xB, this);
+        break;
+    }
+    case 0x7C:
+    case 0x7D:
+    case 0x7E: {
+        APickup2 *pPickup = static_cast<APickup2 *>(&static_cast<ANTWorldEntity &>(rObject));
+        TUnk80195D1C *pCounters = TUnk80195D1C::ms_pSingleton;
+        TUnk7F0124B0 *pText = &m_oUnk45C;
+        TINT iPlayer = m_iUnk314;
+        pCounters->Unk7F1C7740(iPlayer, pPickup->Unk73());
+        {
+            PPropertyValue oValue(TUnk80195D1C::ms_pSingleton->Unk7F1C77F8(m_iUnk314));
+            pText->Unk7F0124B0(0x40, 0x5D, oValue);
+        }
+        m_pUnk458->Unk7F01E2D4((TINT)pText);
+        m_pUnk458->Unk7F01E788();
+        break;
+    }
+    case 0x82: {
+        APickup2 *pPickup = static_cast<APickup2 *>(&static_cast<ANTWorldEntity &>(rObject));
+        TUnk80195D0C *pLives = TUnk80195D0C::ms_pSingleton;
+        pLives->Unk7F1C549C(pPickup->Unk73());
+        TUnk7F1FE5D0 *pEffect;
+        {
+            TUnk80195DB8 *pEffects = TUnk80195DB8::ms_pSingleton;
+            TVector4 vPosition = Unk7F0847A8();
+            TString8 strEmpty("");
+            TString8 strEffect("fx_lifepickupeffect");
+            TVector4 vColour(0.52f, 0.96f, 0.0f, 1.0f);
+            pEffect = Unk7F1FF90CEffect(pEffects, vPosition, *(const TPString8 *)TNULL, *(const TPString8 *)TNULL,
+                                        strEmpty, strEffect, -1, vColour, 0, 0.6f);
+        }
+        if (pEffect != TNULL) {
+            pEffect->Unk7F1FF110(this);
+        }
+        break;
+    }
+    case 0x80:
+        Unk7F07DB44(1);
+        TUnk7F1F9CB0::ms_pSingleton->Unk7F1F9D14(8, this);
+        if (m_iUnk440 != 0) {
+            ((TUnk7F1F8870 *)m_iUnk440)->Unk7F1F9684();
+            m_iUnk440 = 0;
+        }
+        m_iUnk440 = (TINT)TUnk7F1F9CB0::ms_pSingleton->Unk7F1F9D14(3, this);
+        TUnk80195D48::ms_pSingleton->Unk7F1D9898(this, 3, 0);
+        break;
+    case 0x7F:
+        Unk7F0A0334(1);
+        Unk7F0A0190(0x64);
+        TUnk7F1F9CB0::ms_pSingleton->Unk7F1F9D14(9, this);
+        if (m_iUnk440 != 0) {
+            ((TUnk7F1F8870 *)m_iUnk440)->Unk7F1F9684();
+            m_iUnk440 = 0;
+        }
+        m_iUnk440 = (TINT)TUnk7F1F9CB0::ms_pSingleton->Unk7F1F9D14(2, this);
+        TUnk80195D48::ms_pSingleton->Unk7F1D9898(this, 3, 0);
+        break;
+    case 0x81:
+        Unk7F0A0374(1);
+        TUnk7F1F9CB0::ms_pSingleton->Unk7F1F9D14(7, this);
+        if (m_iUnk440 != 0) {
+            ((TUnk7F1F8870 *)m_iUnk440)->Unk7F1F9684();
+            m_iUnk440 = 0;
+        }
+        m_iUnk440 = (TINT)TUnk7F1F9CB0::ms_pSingleton->Unk7F1F9D14(1, this);
+        TUnk80195D48::ms_pSingleton->Unk7F1D9898(this, 3, 0);
+        break;
+    case 0x5D:
+        if (m_iUnk340 == 0 || m_pUnk320 != TNULL) {
+            Unk7F0A6334();
+        }
+        break;
+    }
+    if (Unk7F0777D0Event(a_iUnk) != 0) {
+        TUnk80195958::ms_pSingleton->Unk7F06E690(5);
+        TUnk80195958::ms_pSingleton->Unk7F06E780();
+    }
+    if (Unk7F077700Event(a_iUnk) != 0) {
+        if (m_pUnk4E0 != TNULL) {
+            TUnk7F1EA950 *pWalker = static_cast<TUnk7F1EA950 *>(m_pUnk4E0);
+            TBOOL bActive = pWalker->m_iUnkF4 != 0;
+            if (bActive) {
+                pWalker->Unk7F1EAA00();
+            }
+            Unk7F0A26D0(0);
+        }
+    }
+    if (m_iUnk40C == 0 && m_iUnk430 == 0) {
+        if (Unk7F084624() != 6
+            && (m_iUnk22C == 0 || Unk7F07DB8C() == 0
+                || (Unk7F077700Event(a_iUnk) == 0 && Unk7F077714Event(a_iUnk) == 0))) {
+            ANTCharEntity::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
+        }
+    }
 }

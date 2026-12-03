@@ -9,6 +9,7 @@ public:
     void Unk7F1D9818(void *a_pOwner) __asm__("fn_7F1D9818");
     void Unk7F1D9870(void *a_pOwner) __asm__("fn_7F1D9870");
 
+    void Unk7F1D9898(void *a_pOwner, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F1D9898");
     static TUnk80195D48 *ms_pSingleton __asm__("lbl_80195D48");
 };
 

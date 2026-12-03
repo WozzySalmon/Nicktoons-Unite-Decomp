@@ -132,6 +132,12 @@ public:
         y += a_rcVec.y;
         z += a_rcVec.z;
     }
+    TVector4 operator/(TFLOAT a_fScalar) const
+    {
+        TVector4 vResult;
+        vResult.Divide(*this, a_fScalar);
+        return vResult;
+    }
     TVector4 operator*(const TVector4 &a_rcOther) const
     {
         TVector4 vResult;
