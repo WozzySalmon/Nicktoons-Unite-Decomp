@@ -11,4 +11,12 @@ public:
     TUnkSingletonBase() { T::ms_pSingleton = static_cast<T *>(this); }
 };
 
+// The same with a destructor that clears the pointer after the members'
+// destructors have run.
+template <class T>
+class TUnkSingletonBaseD : public TUnkSingletonBase<T> {
+public:
+    ~TUnkSingletonBaseD() { T::ms_pSingleton = TNULL; }
+};
+
 #endif

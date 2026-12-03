@@ -14,6 +14,14 @@
 // Four words the sound functions pass by value (fn_7F03CC28, fn_7F03CC8C):
 // the first is unused, the other three go to the sound's extra fields.
 struct TSoundExtra {
+    TSoundExtra()
+    {
+        m_i0 = 0;
+        m_i3 = -1;
+        m_i1 = -1;
+        m_i2 = -2;
+    }
+
     TINT m_i0;
     TINT m_i1;
     TINT m_i2;
@@ -135,6 +143,10 @@ public:
     TFLOAT Unk7F03D8EC(TINT a_iId) __asm__("fn_7F03D8EC");
     void Unk7F03DA64(TINT a_iSound, TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2) __asm__("fn_7F03DA64");
     TINT Unk7F040FB4(TINT a_iSound) __asm__("fn_7F040FB4");
+    // Play music (the three differ in the extra words they pass to fn_7F03CC28).
+    TINT Unk7F040F30(TINT a_iSound) __asm__("fn_7F040F30");
+    TINT Unk7F041038(TINT a_iSound, TINT a_i1, TINT a_i2) __asm__("fn_7F041038");
+    void Unk7F040F0C(TINT a_iUnk) __asm__("fn_7F040F0C");
     // Stores a_bOn; when it is 0, sets every one of the 128 sounds' volume
     // (the main menu's first screen calls it with 0).
     void Unk7F03DCB8(TBOOL a_bOn) __asm__("fn_7F03DCB8");

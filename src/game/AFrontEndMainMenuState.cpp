@@ -91,7 +91,7 @@ void AFrontEndMainMenuState::OnRemoval()
 
     TUnk80195710::ms_pSingleton->Unk7F03A2AC(0.0f);
     for (;;) {
-        TBOOL bLoop = (TUnk80195710::ms_pSingleton->m_pUnk24 != &TUnk80195710::ms_pSingleton->m_pUnk24) ||
+        TBOOL bLoop = (TUnk80195710::ms_pSingleton->m_oUnk24.m_oRoot.m_pNext != &TUnk80195710::ms_pSingleton->m_oUnk24.m_oRoot) ||
                       (TUnk80195710::ms_pSingleton->m_pUnk1C != TNULL);
         if (bLoop == TFALSE)
             break;

@@ -7,6 +7,9 @@
 #include "game/ASoundManager.h"
 #include "game/AApplication.h"
 #include "toshi/TKernelInterface.h"
+#include "toshi/TStringManager.h"
+#include "game/TUnk80195710.h"
+#include "game/ARandom.h"
 
 // FMOD and the OS, which this unit calls (their names are unknown).
 extern "C" {
@@ -198,4 +201,472 @@ TBOOL ASoundManager::OnCreate()
     }
     m_oListener.Connect(&g_pKernel->m_oEmitter, this, Unk7F03B770, 0);
     return TTRUE;
+}
+
+extern "C" void fn_7F2D6DE4(TINT);
+
+void ASoundManager::Unk7F040F0C(TINT a_iUnk)
+{
+    fn_7F2D6DE4(a_iUnk);
+}
+
+TINT ASoundManager::Unk7F040F30(TINT a_iSound)
+{
+    if (a_iSound == -1)
+        return -1;
+    TSoundExtra oExtra;
+    oExtra.m_i0 = 1;
+    oExtra.m_i3 = 0xB;
+    return Unk7F03CC28(a_iSound, oExtra);
+}
+
+TINT ASoundManager::Unk7F040FB4(TINT a_iSound)
+{
+    if (a_iSound == -1)
+        return -1;
+    TSoundExtra oExtra;
+    oExtra.m_i0 = 1;
+    oExtra.m_i3 = 0xA;
+    return Unk7F03CC28(a_iSound, oExtra);
+}
+
+TINT ASoundManager::Unk7F041038(TINT a_iSound, TINT a_i1, TINT a_i2)
+{
+    if (a_iSound == -1)
+        return -1;
+    TSoundExtra oExtra;
+    oExtra.m_i0 = 1;
+    oExtra.m_i1 = a_i1;
+    oExtra.m_i2 = a_i2;
+    return Unk7F03CC28(a_iSound, oExtra);
+}
+
+// The sound manager's memory blocks (the sound block is the second).
+extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
+
+// The music commands (their create functions are the manager's
+// Unk7F03A21C, Unk7F03A2AC and Unk7F03A324, the constructors inline).
+
+// Type 0: starts a track and fades it in over m_fDuration.
+class TUnk80195710Play : public TUnk80195710Command {
+public:
+    TUnk80195710Play(TUnk80195710 *a_pManager, TINT a_iTrack, TFLOAT a_fDuration)
+    {
+        m_pManager = a_pManager;
+        m_iTrack = a_iTrack;
+        m_fElapsed = 0.0f;
+        m_fDuration = a_fDuration;
+    }
+    virtual ~TUnk80195710Play() {}
+    virtual void Start();
+    virtual TBOOL Update(TFLOAT a_fDeltaTime);
+    virtual TINT GetType() { return 0; }
+    virtual TINT GetTrack() { return m_iTrack; }
+
+    TINT m_iTrack;      // 0xC
+    TFLOAT m_fElapsed;  // 0x10
+    TFLOAT m_fDuration; // 0x14
+};
+
+// Type 1: fades the music out and stops it.
+class TUnk80195710FadeOut : public TUnk80195710Command {
+public:
+    TUnk80195710FadeOut(TUnk80195710 *a_pManager, TFLOAT a_fDuration)
+    {
+        m_pManager = a_pManager;
+        m_fDuration = a_fDuration;
+        m_fTimeLeft = a_fDuration;
+    }
+    virtual ~TUnk80195710FadeOut() {}
+    virtual void Start() {}
+    virtual TBOOL Update(TFLOAT a_fDeltaTime);
+    virtual TINT GetType() { return 1; }
+
+    TFLOAT m_fTimeLeft; // 0xC
+    TFLOAT m_fDuration; // 0x10
+};
+
+// Type 2: fades the music out and pauses it.
+class TUnk80195710Pause : public TUnk80195710Command {
+public:
+    TUnk80195710Pause(TUnk80195710 *a_pManager, TFLOAT a_fDuration)
+    {
+        m_pManager = a_pManager;
+        m_fTimeLeft = a_fDuration;
+        m_fDuration = a_fDuration;
+    }
+    virtual ~TUnk80195710Pause() {}
+    virtual void Start() {}
+    virtual TBOOL Update(TFLOAT a_fDeltaTime);
+    virtual TINT GetType() { return 2; }
+
+    TFLOAT m_fTimeLeft; // 0xC
+    TFLOAT m_fDuration; // 0x10
+};
+
+// Type 3: resumes the music with a fade in.
+class TUnk80195710Resume : public TUnk80195710Command {
+public:
+    TUnk80195710Resume(TUnk80195710 *a_pManager, TFLOAT a_fDuration)
+    {
+        m_pManager = a_pManager;
+        m_fElapsed = 0.0f;
+        m_fDuration = a_fDuration;
+    }
+    virtual ~TUnk80195710Resume() {}
+    virtual void Start();
+    virtual TBOOL Update(TFLOAT a_fDeltaTime);
+    virtual TINT GetType() { return 3; }
+
+    TFLOAT m_fElapsed;  // 0xC
+    TFLOAT m_fDuration; // 0x10
+};
+
+// Type 4: starts a streamed track (a track and two values for the
+// sound manager) and fades it in over m_fDuration. Not created here.
+class TUnk80195710Stream : public TUnk80195710Command {
+public:
+    virtual ~TUnk80195710Stream() {}
+    virtual void Start();
+    virtual TBOOL Update(TFLOAT a_fDeltaTime);
+    virtual TINT GetType() { return 4; }
+    virtual TINT GetTrack() { return m_iTrack; }
+
+    TINT m_iTrack;      // 0xC
+    TINT m_iUnk10;      // 0x10
+    TFLOAT m_fElapsed;  // 0x14
+    TFLOAT m_fDuration; // 0x18
+    TINT m_iUnk1C;      // 0x1C
+};
+
+void TUnk80195710::Unk7F03A21C(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+{
+    m_fUnk14 = a_fUnk2;
+    m_iUnk8 = a_iUnk;
+    Unk7F03A0F8(new (g_pUnk800E86D0[0]) TUnk80195710Play(this, a_iUnk, a_fUnk1));
+}
+
+void TUnk80195710::Unk7F03A2AC(TFLOAT a_fUnk)
+{
+    Unk7F03A0F8(new (g_pUnk800E86D0[0]) TUnk80195710FadeOut(this, a_fUnk));
+}
+
+void TUnk80195710::Unk7F03A324(TINT a_iUnk, TFLOAT a_fUnk)
+{
+    if (a_iUnk != 0)
+        Unk7F03A0F8(new (g_pUnk800E86D0[0]) TUnk80195710Pause(this, a_fUnk));
+    else
+        Unk7F03A0F8(new (g_pUnk800E86D0[0]) TUnk80195710Resume(this, a_fUnk));
+}
+
+void TUnk80195710::Unk7F03A0F8(TUnk80195710Command *a_pCommand)
+{
+    if (m_iUnk20 != 0)
+        m_oUnk28.PushBack(a_pCommand);
+    else
+        m_oUnk24.PushBack(a_pCommand);
+}
+
+TINT TUnk80195710::Unk7F03A3F4()
+{
+    TINT iResult = 0;
+    if (m_iUnk18 == 3 || ASoundManager::ms_pSingleton->Unk7F03E370(m_iUnk4) != 0)
+        iResult = 1;
+    return iResult;
+}
+
+void TUnk80195710::Unk7F03A444()
+{
+    if (m_iUnk4 != -1) {
+        ASoundManager::ms_pSingleton->Unk7F03D078(m_iUnk4);
+        m_iUnk4 = -1;
+        m_iUnk18 = 0;
+    }
+}
+
+void TUnk80195710::Unk7F03A490(TINT a_iTrack)
+{
+    TINT iSound = ASoundManager::ms_pSingleton->Unk7F040F30(a_iTrack);
+    m_iUnk4 = iSound;
+    TINT iState = 0;
+    if (iSound != -1)
+        iState = 1;
+    m_iUnk18 = iState;
+}
+
+void TUnk80195710::Unk7F03A65C(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2)
+{
+    m_iUnk8 = a_iTrack;
+    TINT iSound = ASoundManager::ms_pSingleton->Unk7F041038(a_iTrack, a_iUnk1, a_iUnk2);
+    m_iUnk4 = iSound;
+    TINT iState = 0;
+    if (iSound != -1)
+        iState = 1;
+    m_iUnk18 = iState;
+}
+
+TBOOL TUnk80195710::Unk7F03A5E8()
+{
+    return m_iUnk4 != -1;
+}
+
+void TUnk80195710::Unk7F03A5C8()
+{
+    Unk7F03A5E8();
+}
+
+void TUnk80195710::Unk7F03A568(TFLOAT a_fVolume)
+{
+    if (Unk7F03A5E8() != 0) {
+        ASoundManager *pSound = ASoundManager::ms_pSingleton;
+        pSound->Unk7F03D2F4(m_iUnk4, a_fVolume * Unk7F03A4D8());
+    }
+}
+
+TFLOAT TUnk80195710::Unk7F03A4D8()
+{
+    ASoundManager *pSound = ASoundManager::ms_pSingleton;
+    return pSound->Unk7F03D688(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"));
+}
+
+void TUnk80195710Play::Start()
+{
+    m_pManager->Unk7F03A444();
+    m_pManager->Unk7F03A490(m_iTrack);
+    if (!(m_fDuration > 0.0f)) {
+        m_pManager->Unk7F03A568(1.0f);
+        return;
+    }
+    m_pManager->Unk7F03A568(0.0f);
+}
+
+TBOOL TUnk80195710Play::Update(TFLOAT a_fDeltaTime)
+{
+    TBOOL bDone = TTRUE;
+    if (m_fDuration <= 0.0f)
+        return bDone;
+    if (m_pManager->Unk7F03A5E8() == 0)
+        return bDone;
+    m_fElapsed += a_fDeltaTime;
+    if (m_fElapsed < m_fDuration) {
+        m_pManager->Unk7F03A568(m_fElapsed / m_fDuration);
+        bDone = TFALSE;
+        return bDone;
+    }
+    m_pManager->Unk7F03A568(1.0f);
+    return bDone;
+}
+
+TBOOL TUnk80195710FadeOut::Update(TFLOAT a_fDeltaTime)
+{
+    if (m_fDuration <= 0.0f) {
+        m_pManager->Unk7F03A444();
+        return TTRUE;
+    }
+    if (m_pManager->Unk7F03A5E8() == 0)
+        return TTRUE;
+    m_fTimeLeft -= a_fDeltaTime;
+    if (m_fTimeLeft > 0.0f) {
+        m_pManager->Unk7F03A568(m_fTimeLeft / m_fDuration);
+        return TFALSE;
+    }
+    m_pManager->Unk7F03A444();
+    return TTRUE;
+}
+
+TBOOL TUnk80195710Pause::Update(TFLOAT a_fDeltaTime)
+{
+    if (m_pManager->Unk7F03A5E8() == 0)
+        return TTRUE;
+    if (m_pManager->Unk7F03A3F4() == 1)
+        return TTRUE;
+    if (m_fDuration <= 0.0f) {
+        m_pManager->Unk7F03A600(1);
+        return TTRUE;
+    }
+    if (m_pManager->Unk7F03A5E8() == 0)
+        return TTRUE;
+    m_fTimeLeft -= a_fDeltaTime;
+    if (m_fTimeLeft > 0.0f) {
+        m_pManager->Unk7F03A568(m_fTimeLeft / m_fDuration);
+        return TFALSE;
+    }
+    m_pManager->Unk7F03A600(1);
+    return TTRUE;
+}
+
+void TUnk80195710Resume::Start()
+{
+    if (m_pManager->Unk7F03A5E8() != 0) {
+        m_pManager->Unk7F03A600(0);
+        if (!(m_fDuration > 0.0f)) {
+            m_pManager->Unk7F03A568(1.0f);
+            return;
+        }
+        m_pManager->Unk7F03A568(0.0f);
+    }
+}
+
+TBOOL TUnk80195710Resume::Update(TFLOAT a_fDeltaTime)
+{
+    TBOOL bDone = TTRUE;
+    if (m_pManager->Unk7F03A5E8() == 0)
+        return bDone;
+    if (m_fDuration <= 0.0f)
+        return bDone;
+    if (m_pManager->Unk7F03A5E8() == 0)
+        return bDone;
+    m_fElapsed += a_fDeltaTime;
+    if (m_fElapsed < m_fDuration) {
+        m_pManager->Unk7F03A568(m_fElapsed / m_fDuration);
+        bDone = TFALSE;
+        return bDone;
+    }
+    m_pManager->Unk7F03A568(1.0f);
+    return bDone;
+}
+
+void TUnk80195710Stream::Start()
+{
+    m_pManager->Unk7F03A444();
+    m_pManager->Unk7F03A65C(m_iTrack, m_iUnk1C, m_iUnk10);
+    if (!(m_fDuration > 0.0f)) {
+        m_pManager->Unk7F03A568(1.0f);
+        return;
+    }
+    m_pManager->Unk7F03A568(0.0f);
+}
+
+TBOOL TUnk80195710Stream::Update(TFLOAT a_fDeltaTime)
+{
+    TBOOL bDone = TTRUE;
+    if (m_fDuration <= 0.0f)
+        return bDone;
+    if (m_pManager->Unk7F03A5E8() == 0)
+        return bDone;
+    m_fElapsed += a_fDeltaTime;
+    if (m_fElapsed < m_fDuration) {
+        m_pManager->Unk7F03A568(m_fElapsed / m_fDuration);
+        bDone = TFALSE;
+        return bDone;
+    }
+    m_pManager->Unk7F03A568(1.0f);
+    return bDone;
+}
+
+void TUnk80195710::Unk7F03A078(TINT a_iHold)
+{
+    if (a_iHold != 0) {
+        m_iUnk20 = 1;
+        return;
+    }
+    if (m_iUnk20 != 0) {
+        m_iUnk20 = a_iHold;
+        while (!m_oUnk28.IsEmpty())
+            m_oUnk24.PushBack(m_oUnk28.PopFront());
+    }
+}
+
+void TUnk80195710::Unk7F03A134()
+{
+    T2SList<TUnk80195710Command> *pList = &m_oUnk24;
+    while (!pList->IsEmpty()) {
+        TUnk80195710Command *pCommand = static_cast<TUnk80195710Command *>(pList->PopFront());
+        delete pCommand;
+    }
+    pList = &m_oUnk28;
+    while (!pList->IsEmpty()) {
+        TUnk80195710Command *pCommand = static_cast<TUnk80195710Command *>(pList->PopFront());
+        delete pCommand;
+    }
+    delete m_pUnk1C;
+    m_pUnk1C = TNULL;
+}
+
+TBOOL TUnk80195710::Unk7F03A6AC(TINT a_iTrack)
+{
+    TBOOL bPlaying = TFALSE;
+    if (m_iUnk4 != -1)
+        bPlaying = m_iUnk8 == a_iTrack;
+    T2SList<TUnk80195710Command>::Iterator it(m_oUnk24.Begin());
+    T2SList<TUnk80195710Command>::Iterator itEnd(m_oUnk24.End());
+    while (it != itEnd) {
+        if (it->GetType() == 0 && it->GetTrack() == a_iTrack)
+            bPlaying = TTRUE;
+        it++;
+    }
+    return bPlaying;
+}
+
+void TUnk80195710::Unk7F03A780()
+{
+    Unk7F03A134();
+    Unk7F03A444();
+    ASoundManager::ms_pSingleton->Reset();
+}
+
+TUnk80195710::TUnk80195710()
+{
+    m_fUnk14 = 0.0f;
+    m_iUnk20 = 0;
+    m_iUnk4 = -1;
+    m_iUnk8 = -1;
+    m_iUnkC = -1;
+    m_fUnk10 = 0.0f;
+    m_iUnk18 = 0;
+    m_pUnk1C = TNULL;
+    m_oUnk2C.m_iUnk0 = -1;
+    m_oUnk2C.m_iUnk8 = -2;
+    m_oUnk2C.m_iUnk10 = -1;
+    m_oUnk2C.m_iUnk14 = 1;
+    m_oUnk2C.m_iUnk4 = -1;
+    m_oUnk2C.m_iUnkC = -1;
+    m_iUnk44 = 1;
+}
+
+TUnk80195710::~TUnk80195710()
+{
+}
+
+// Runs the current command, takes the next one from the queue, and
+// restarts the track after a random pause when it has ended.
+void TUnk80195710::Update(TFLOAT a_fDeltaTime)
+{
+    if (m_pUnk1C != TNULL) {
+        if (m_pUnk1C->Update(a_fDeltaTime) != 0) {
+            delete m_pUnk1C;
+            m_pUnk1C = TNULL;
+        }
+        if (m_pUnk1C == TNULL)
+            goto NextCommand;
+    } else {
+    NextCommand:
+        if (!m_oUnk24.IsEmpty()) {
+            m_pUnk1C = static_cast<TUnk80195710Command *>(m_oUnk24.PopFront());
+            m_pUnk1C->Start();
+        }
+    }
+    switch (m_iUnk18) {
+    case 1: {
+        TINT iPlaying = ASoundManager::ms_pSingleton->Unk7F03E3D0(m_iUnk4);
+        if (iPlaying == 0 && m_iUnk44 == 1) {
+            TFLOAT fGap = m_fUnk14;
+            if (!(fGap < 0.0f)) {
+                TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
+                m_fUnk10 = fGap * pRandom->GetFloat();
+                m_iUnk18 = 2;
+                return;
+            }
+            m_iUnk18 = iPlaying;
+            m_iUnk4 = -1;
+            return;
+        }
+        return;
+    }
+    case 2:
+        m_fUnk10 -= a_fDeltaTime;
+        if (!(m_fUnk10 > 0.0f))
+            Unk7F03A21C(m_iUnk8, 1.0f, 30.0f);
+        break;
+    }
 }
