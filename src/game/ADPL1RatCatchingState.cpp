@@ -168,7 +168,7 @@ TUnk80195DB8::~TUnk80195DB8()
     // Not decompiled yet: the original is 0x80 bytes.
 }
 
-void TUnk80195DB8::Unk7F1FF90C(const TVector4 &a_rUnk1, const TPString8 &a_rUnk2,
+TUnk7F1FE5D0 *TUnk80195DB8::Unk7F1FF90C(const TVector4 &a_rUnk1, const TPString8 &a_rUnk2,
                                const TPString8 &a_rUnk3, const TString8 &a_rUnk4,
                                const TString8 &a_rUnk5, TINT a_iUnk6,
                                const TVector4 &a_rUnk7, TINT a_iUnk8,
@@ -177,6 +177,7 @@ void TUnk80195DB8::Unk7F1FF90C(const TVector4 &a_rUnk1, const TPString8 &a_rUnk2
     // Not decompiled yet: the original is 0x110 bytes. Its arguments are
     // the ones APropCrockerValve and AProjectilePopperMine pass; the swarm
     // job's draft read them differently.
+    return TNULL;
 }
 
 void TUnk80195DB8::Unk7F1FFA1C(TFLOAT a_fDeltaTime)

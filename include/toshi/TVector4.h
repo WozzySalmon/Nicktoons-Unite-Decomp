@@ -151,13 +151,6 @@ public:
         return vResult;
     }
 
-    TVector4 operator/(TFLOAT a_fScalar) const
-    {
-        TVector4 vResult;
-        vResult.Divide(*this, a_fScalar);
-        return vResult;
-    }
-
     static const TVector4 VEC_ZERO;
     static const TVector4 VEC_POSX;
     static const TVector4 VEC_POSY;

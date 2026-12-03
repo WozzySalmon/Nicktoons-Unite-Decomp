@@ -15,7 +15,8 @@ class TUnk80195DB8 {
 public:
     TUnk80195DB8();
     virtual ~TUnk80195DB8();
-    void Unk7F1FF90C(const TVector4 &a_rUnk1, const TPString8 &a_rUnk2,
+    // Starts an effect and returns it (APlayerEntity uses the result).
+    TUnk7F1FE5D0 *Unk7F1FF90C(const TVector4 &a_rUnk1, const TPString8 &a_rUnk2,
                      const TPString8 &a_rUnk3, const TString8 &a_rUnk4,
                      const TString8 &a_rUnk5, TINT a_iUnk6,
                      const TVector4 &a_rUnk7, TINT a_iUnk8,

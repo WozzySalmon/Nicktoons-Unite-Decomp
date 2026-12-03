@@ -1596,12 +1596,6 @@ void APlayerEntity::Unk7F09F0B0(TINT a_iUnk)
 TBOOL Unk7F077700Event(TINT a_iEvent) __asm__("fn_7F077700");
 TBOOL Unk7F077714Event(TINT a_iEvent) __asm__("fn_7F077714");
 TBOOL Unk7F0777D0Event(TINT a_iEvent) __asm__("fn_7F0777D0");
-// TUnk80195DB8::Unk7F1FF90C returns the effect it made; the header's version
-// has no result.
-TUnk7F1FE5D0 *Unk7F1FF90CEffect(TUnk80195DB8 *a_pThis, const TVector4 &a_rcPosition, const TPString8 &a_rUnk2,
-                                const TPString8 &a_rUnk3, const TString8 &a_rUnk4, const TString8 &a_rUnk5,
-                                TINT a_iUnk6, const TVector4 &a_rcUnk7, TINT a_iUnk8, TFLOAT a_fUnk9)
-    __asm__("Unk7F1FF90C__12TUnk80195DB8RC8TVector4RC9TPString8T2RC8TString8T4iT1if");
 
 // Slot 33: an entity (a pickup, an enemy...) tells the player what it did
 // to it. a_pUnk is the other entity's TObject part.
@@ -1710,8 +1704,8 @@ void APlayerEntity::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             TString8 strEmpty("");
             TString8 strEffect("fx_lifepickupeffect");
             TVector4 vColour(0.52f, 0.96f, 0.0f, 1.0f);
-            pEffect = Unk7F1FF90CEffect(pEffects, vPosition, *(const TPString8 *)TNULL, *(const TPString8 *)TNULL,
-                                        strEmpty, strEffect, -1, vColour, 0, 0.6f);
+            pEffect = pEffects->Unk7F1FF90C(vPosition, *(const TPString8 *)TNULL, *(const TPString8 *)TNULL,
+                                            strEmpty, strEffect, -1, vColour, 0, 0.6f);
         }
         if (pEffect != TNULL) {
             pEffect->Unk7F1FF110(this);
