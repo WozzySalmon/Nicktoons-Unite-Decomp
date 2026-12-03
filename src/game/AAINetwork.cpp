@@ -723,9 +723,7 @@ void AAINetwork::Unk7F1AFCB4()
 
 // The console variables network_build_segment (-1: every terrain section)
 // and network_clear_isolated_nodes (1: the link builder deletes the dead
-// ends, Unk7F1B0780), in game/Unk7F24547C.cpp.
-extern AConsoleVar lbl_8012DC1C;
-extern AConsoleVar lbl_8012DC28;
+// ends, Unk7F1B0780) are in game/Unk7F245D70.cpp.
 
 // sqrtf.
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
@@ -804,7 +802,7 @@ void AAINetwork::Unk7F1AFD24()
             iCount = 0;
     }
 
-    if (lbl_8012DC28.m_iValue)
+    if (g_cvNetworkClearIsolatedNodes.m_iValue)
         Unk7F1B0780();
 
     if (pEntity)
@@ -1011,7 +1009,7 @@ void AAINetwork::Unk7F1B0C34()
     T2SList<ATerrainSection>::Iterator itEnd = ATerrainInterface::GetSingleton()->m_llSections3C.End();
     TINT iSection = 0;
     for (; itSection != itEnd; itSection++, iSection++) {
-        if (lbl_8012DC1C.m_iValue != -1 && iSection != lbl_8012DC1C.m_iValue)
+        if (g_cvNetworkBuildSegment.m_iValue != -1 && iSection != g_cvNetworkBuildSegment.m_iValue)
             continue;
 
         TUnk7F067DE0 *pList = &itSection->m_oList28E4;

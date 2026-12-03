@@ -17,9 +17,9 @@
 #include "game/TUnk7F0AEAF8.h"
 #include "game/TUnk7F2913C4.h"
 #include "game/ANTCharEntity.h"
+#include "game/AConsoleVar.h"
 
 extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
-extern const TFLOAT lbl_8012DC98 __asm__("lbl_8012DC98");
 
 
 // The game's square-in-a-box intersection test (game/Unk7F28F5D8.cpp).
@@ -237,7 +237,7 @@ TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
         (static_cast<ANTWorldEntity *>(m_pUnk0C))->Unk7F084810(0x83, -1.0f);
         return 1;
     case 6: {
-        (static_cast<ANTCharEntity *>(m_pUnk0C))->m_fUnk160 = lbl_8012DC98;
+        (static_cast<ANTCharEntity *>(m_pUnk0C))->m_fUnk160 = g_cvAIFollowspeedBoost.m_fValue;
         if (static_cast<APlayerBehaviour *>(m_pUnk20)->Unk7F0AFDF0() == 2)
             return 0;
         TVector4 vec = (static_cast<AAIBehaviour *>(m_pUnk20))->Unk7F1B79E8(TNULL, TNULL);
@@ -544,12 +544,12 @@ void APlayerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
                     return;
                 }
             } else {
-                TFLOAT fSpeed = ((static_cast<ANTCharEntity *>(m_pUnk0C))->m_ucUnkB8 & 0x10) ? lbl_8012DC98 : 1.0f;
+                TFLOAT fSpeed = ((static_cast<ANTCharEntity *>(m_pUnk0C))->m_ucUnkB8 & 0x10) ? g_cvAIFollowspeedBoost.m_fValue : 1.0f;
                 (static_cast<ANTCharEntity *>(m_pUnk0C))->m_fUnk160 = fSpeed;
                 Unk7F1C1A70(a_fDeltaTime);
                 return;
             }
-            TFLOAT fSpeed = ((static_cast<ANTCharEntity *>(m_pUnk0C))->m_ucUnkB8 & 0x10) ? lbl_8012DC98 : 1.0f;
+            TFLOAT fSpeed = ((static_cast<ANTCharEntity *>(m_pUnk0C))->m_ucUnkB8 & 0x10) ? g_cvAIFollowspeedBoost.m_fValue : 1.0f;
             (static_cast<ANTCharEntity *>(m_pUnk0C))->m_fUnk160 = fSpeed;
             Unk7F1C1A70(a_fDeltaTime);
             return;

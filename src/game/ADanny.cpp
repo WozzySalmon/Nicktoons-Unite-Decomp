@@ -25,6 +25,7 @@
 #include "game/TUnk7F074AB4.h"
 #include "toshi/T2SList.h"
 #include "game/TUnk80195718.h"
+#include "game/AConsoleVar.h"
 
 extern TBOOL Unk7F074A60(TINT);
 
@@ -42,7 +43,6 @@ extern TFLOAT lbl_801959F8 __asm__("lbl_801959F8");
 extern TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 // A .bss object whose first float Unk7F09B9C8 reads. ProDG reaches it with
 // lis/addi, not through r13, so it is bigger than 8 bytes; a vector is a guess.
-extern TVector4 lbl_8012DC08 __asm__("lbl_8012DC08");
 
 static TPString8Static s_strGhostFistCharging = "ghostfist_CHARGING";
 static TPString8Static s_strGhostFistChargingO = "ghostfist_CHARGINGo";
@@ -359,7 +359,7 @@ void ADanny::Unk7F09B9C8(TINT a_iUnk)
     if (m_pUnk44C != TNULL && a_iUnk == 0) {
     TVector4 vPos = m_pUnk44C->m_vTranslation;
     TVector4 *pOther = m_pUnk44C->Unk7F084640();
-    vPos.y -= pOther->y + pOther->y + Unk7F084640()->y + lbl_8012DC08.x;
+    vPos.y -= pOther->y + pOther->y + Unk7F084640()->y + g_cvCollisionVerticalPushback.m_fValue;
     if (TUnk801958E8::ms_pSingleton->Unk7F062DA0(vPos, Unk7F084640(), m_pUnk20, TNULL, 0, -0xB1, 0x27) == TNULL) {
         if (m_pUnk44C == TNULL || m_iUnk454 == 0)
             Unk7F0A5E1C();

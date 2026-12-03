@@ -32,4 +32,25 @@ public:
     const TCHAR *m_szName; // 0x08
 };
 
+// The game's console variables (game/Unk7F245D70.cpp), in definition order.
+extern AConsoleVar g_cvCollisionPushback;
+extern AConsoleVar g_cvCollisionVerticalPushback;
+extern AConsoleVar g_cvCollisionOscillateDot;
+extern AConsoleVar g_cvNetworkBuildSegment;
+extern AConsoleVar g_cvNetworkClearIsolatedNodes;
+extern AConsoleVar g_cvNetworkShowVisitedNodes;
+extern AConsoleVar g_cvAIPauseEnemies;
+extern AConsoleVar g_cvAIPausePlayers;
+extern AConsoleVar g_cvEntityShowClassname;
+extern AConsoleVar g_cvEntityShowName;
+extern AConsoleVar g_cvEntityShowPosition;
+extern AConsoleVar g_cvEntityShowCollisionObj;
+extern AConsoleVar g_cvGodMode;
+extern AConsoleVar g_cvAIFollowspeedBoost;
+extern AConsoleVar g_cvAIFollowmouseClick;
+extern AConsoleVar g_cvSoundShowBreakpoints;
+extern AConsoleVar g_cvShaderLineZtest;
+extern AConsoleVar g_cvEntityRenderPtr;
+extern AConsoleVar g_cvWorldShowVolumes;
+
 #endif

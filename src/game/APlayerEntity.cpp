@@ -63,6 +63,7 @@
 #include "game/AWorldPropAnimated.h"
 #include "toshi/T2Allocator.h"
 #include "toshi/TPString8Static.h"
+#include "game/AConsoleVar.h"
 
 TDEFINE_CLASS_NORUNTIME(APlayerEntity, ANTCharEntity, 0x10000, 1);
 
@@ -168,7 +169,6 @@ public:
 };
 
 extern TINT lbl_80195A04 __asm__("lbl_80195A04");
-extern TINT lbl_8012DC8C[] __asm__("lbl_8012DC8C");
 void Unk7F1EB01C(void *a_pUnk) __asm__("fn_7F1EB01C");
 extern TFLOAT lbl_80195A38 __asm__("lbl_80195A38");
 // The original's callers leave the argument of these virtuals in r4; their
@@ -507,7 +507,7 @@ TFLOAT APlayerEntity::Unk7F0804EC()
 // Slot 122.
 void APlayerEntity::Unk7F07DA44(TINT a_iUnk)
 {
-    if (lbl_8012DC8C[0] == 0) {
+    if (!g_cvGodMode.GetBool()) {
         ANTCharEntity::Unk7F07DA44(a_iUnk);
     }
 }
