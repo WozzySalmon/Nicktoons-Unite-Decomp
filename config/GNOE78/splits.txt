@@ -2930,6 +2930,7 @@ game/Unk7F1ED53C.cpp:
 
 game/Unk7F1EDF54.cpp:
 	.vmtext     start:0x7F1EDF54 end:0x7F1EDFF8
+	.rodata     start:0x8009D0C8 end:0x8009D118
 
 game/AShieldJimmy.cpp:
 	.vmtext     start:0x7F1EDFF8 end:0x7F1EE4F8
