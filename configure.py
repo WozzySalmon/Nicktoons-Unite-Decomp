@@ -693,6 +693,7 @@ config.libs = [
             Object(Matching, "game/AGoddardISDBehaviour.cpp"),
             Object(NonMatching, "game/Unk7F1CAEC0.cpp"),
             Object(NonMatching, "game/Unk7F1D0750.cpp"),
+            Object(NonMatching, "game/Unk7F1D9410.cpp"),
             Object(NonMatching, "game/AWeaponUpgradeInfoState.cpp"),
             Object(NonMatching, "game/AProjectileVlad.cpp"),
             Object(NonMatching, "game/AProjectileDoodleBob.cpp"),
