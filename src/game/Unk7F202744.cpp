@@ -17,6 +17,8 @@
 #include "game/TUnk7F20B2E8.h"
 #include "game/TUnk7F20C4B8.h"
 #include "game/TUnk7F20B0CC.h"
+#include "game/TUnk7F20CD9C.h"
+#include "game/TUnk7F204E20.h"
 #include "game/TUnk8019565C.h"
 #include "game/TUnk7F2AE338.h"
 #include "game/AAINetworkCreationState.h"
@@ -937,4 +939,169 @@ TUnk7F20B0CC::TUnk7F20B0CC(ANTCharEntity *a_pOwner, const TCHAR *a_szName, TINT 
 
 TUnk7F20B0CC::~TUnk7F20B0CC()
 {
+}
+
+// ---- TUnk7F20CD9C: a HUD icon of two animated pictures ----
+
+TUnk7F20CD9C::~TUnk7F20CD9C()
+{
+    if (m_pUnkB4) {
+        m_pUnkB4->RemoveFromParent();
+        if (m_pUnkB4)
+            delete m_pUnkB4;
+        m_pUnkB4 = TNULL;
+    }
+    if (m_pUnkB8) {
+        m_pUnkB8->RemoveFromParent();
+        if (m_pUnkB8)
+            delete m_pUnkB8;
+        m_pUnkB8 = TNULL;
+    }
+}
+
+void TUnk7F20CD9C::Unk7F20D374()
+{
+    if (!(m_fUnkC4 < TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkAC)) {
+        Unk7F20D4DC(1);
+        Unk7F20D508(0);
+    }
+}
+
+void TUnk7F20CD9C::Unk7F20D3C8()
+{
+    Unk7F20D4DC(1);
+    Unk7F20D508(0);
+    m_iUnkC8 = 0;
+}
+
+void TUnk7F20CD9C::Unk7F20D49C()
+{
+    Unk7F20D40C();
+    m_iUnkC8 = 1;
+}
+
+void TUnk7F20CD9C::Unk7F20D4D0()
+{
+    m_iUnkC8 = 0;
+}
+
+void TUnk7F20CD9C::Unk7F20D4DC(TINT a_iShown)
+{
+    TUnk7F20E260 *pPicture = m_pUnkB4;
+    if (a_iShown == 1) {
+        pPicture->m_uiFlags |= 1;
+        return;
+    }
+    pPicture->m_uiFlags &= ~1;
+}
+
+void TUnk7F20CD9C::Unk7F20D508(TINT a_iShown)
+{
+    TUnk7F20E260 *pPicture = m_pUnkB8;
+    if (a_iShown == 1) {
+        pPicture->m_uiFlags |= 1;
+        return;
+    }
+    pPicture->m_uiFlags &= ~1;
+}
+
+void TUnk7F20CD9C::Unk7F20D534()
+{
+    m_pUnkB4->Unk7F20DE58();
+    m_pUnkB8->Unk7F20DE58();
+}
+
+void TUnk7F20CD9C::Unk7F20D56C(TINT a_iRunning)
+{
+    m_pUnkB4->Unk14(a_iRunning, 0, 1);
+    m_pUnkB8->Unk14(a_iRunning, 0, 1);
+}
+
+void TUnk7F20CD9C::Unk7F20D6CC(TINT a_iAnchor, TINT a_iPivot)
+{
+    TUnk7F20E260 *pPicture = m_pUnkB4;
+    pPicture->m_iUnk2C = a_iAnchor;
+    pPicture->m_iUnk30 = a_iPivot;
+}
+
+void TUnk7F20CD9C::Unk7F20D758(TFLOAT a_fUnk)
+{
+    m_pUnkB4->m_fUnk74 = a_fUnk;
+    m_pUnkB8->m_fUnk74 = a_fUnk;
+}
+
+void TUnk7F20CD9C::Unk13()
+{
+    m_pUnkB4->Unk15(m_pUnkB8->Unk16());
+}
+
+// ---- TUnk7F204E20: the HUD of a character ----
+
+TUnk7F204E20::~TUnk7F204E20()
+{
+}
+
+void TUnk7F204E20::Tick(TFLOAT a_fDeltaTime)
+{
+    TUnkGUIElement::Tick(a_fDeltaTime);
+}
+
+void TUnk7F204E20::Unk7F2056E4()
+{
+    m_pUnk64->Unk7F20D40C();
+}
+
+void TUnk7F204E20::Unk7F205708()
+{
+    m_pUnk64->Unk7F20D49C();
+}
+
+void TUnk7F204E20::Unk7F20572C()
+{
+    m_pUnk64->Unk7F20D4D0();
+}
+
+void TUnk7F204E20::Unk7F205750()
+{
+    m_pUnk64->Unk7F20D3C8();
+}
+
+void TUnk7F204E20::Unk7F205774()
+{
+    m_pUnk54->Unk7F20BDA0();
+    m_pUnk58->Unk7F204A78();
+    m_pUnk5C->Unk7F204A78();
+    m_pUnk64->Unk7F20D534();
+}
+
+void TUnk7F204E20::Unk7F2057BC(TINT a_iRunning)
+{
+    m_pUnk54->Unk7F20BE24(a_iRunning);
+    m_pUnk58->Unk7F2049D8(a_iRunning);
+    m_pUnk5C->Unk7F2049D8(a_iRunning);
+    m_pUnk64->Unk7F20D56C(a_iRunning);
+}
+
+void TUnk7F204E20::Unk7F205814(TFLOAT a_fUnk)
+{
+    TUnk8019565C00 *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk00;
+    m_pUnk54->Unk7F20BEEC(pBlock->m_fUnk118);
+    m_pUnk54->Unk7F20BEF8(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk11C);
+    m_pUnk54->Unk7F20BF04(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk120);
+    m_pUnk54->Unk7F20BF10(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk168);
+    m_pUnk58->Unk7F204A50(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkB8);
+    m_pUnk58->Unk7F204A64(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkBC);
+    m_pUnk5C->Unk7F204A50(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkB8);
+    m_pUnk5C->Unk7F204A64(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkBC);
+    m_pUnk64->Unk7F20D758(a_fUnk);
+}
+
+void TUnk7F204E20::Unk7F2058F4(TINT a_iAnchor, TINT a_iPivot)
+{
+    m_pUnk64->Unk7F20D6CC(a_iAnchor, a_iPivot);
+}
+
+void TUnk7F204E20::Unk7F205918(TFLOAT a_fScale)
+{
+    m_pUnk64->Unk7F20D5E4(a_fScale);
 }

@@ -95,9 +95,19 @@ public:
     void *m_pUnk24;      // 0x24
     void *m_pUnk28;      // 0x28
     void *m_pUnk2C;      // 0x2C
-    TUINT8 m_aUnk30[0xE4]; // 0x30..0x113
+    TUINT8 m_aUnk30[0x7C]; // 0x30..0xAB
+    TFLOAT m_fUnkAC;     // 0xAC
+    TUINT8 m_aUnkB0[8];  // 0xB0..0xB7
+    TFLOAT m_fUnkB8;     // 0xB8
+    TFLOAT m_fUnkBC;     // 0xBC
+    TUINT8 m_aUnkC0[0x54]; // 0xC0..0x113
     TFLOAT m_fUnk114;    // 0x114
-    TUINT8 m_aUnk118[0x70]; // 0x118..0x187
+    TFLOAT m_fUnk118;    // 0x118
+    TFLOAT m_fUnk11C;    // 0x11C
+    TFLOAT m_fUnk120;    // 0x120
+    TUINT8 m_aUnk124[0x44]; // 0x124..0x167
+    TFLOAT m_fUnk168;    // 0x168
+    TUINT8 m_aUnk16C[0x1C]; // 0x16C..0x187
     TFLOAT m_fUnk188;    // 0x188
     TUINT8 m_aUnk18C[0xC];
     TFLOAT m_fUnk198;    // 0x198
