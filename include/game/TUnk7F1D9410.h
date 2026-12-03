@@ -29,9 +29,9 @@ public:
     TUnk7F1D8D04 *m_pUnk0; // 0x0
     TUnk7F1D8D04 *m_pUnk4; // 0x4: points to the element itself
     TUnk7F1D8D04 *m_pUnk8; // 0x8: points to the element itself
-    void *m_pOwner;        // 0xC
-    TINT m_iUnk10;         // 0x10
-    TFLOAT m_fUnk14;       // 0x14
+    void *m_pOwner;        // 0xC: the entity the marker follows
+    AParticle *m_pParticle; // 0x10: the marker's particle, while there is one
+    TFLOAT m_fUnk14;       // 0x14: the particle's size
     TVector4 m_vUnk20 __attribute__((aligned(16))); // 0x20
 };
 

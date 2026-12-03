@@ -2900,6 +2900,8 @@ game/AGoddardSlotSelect.cpp:
 game/Unk7F1D8960.cpp:
 	.vmtext     start:0x7F1D8960 end:0x7F1D9410
 	.ctors      start:0x7F314F74 end:0x7F314F78
+	.rodata     start:0x8009AA40 end:0x8009AAF0
+	.sbss       start:0x801974CC end:0x801974D0
 
 game/Unk7F1D9410.cpp:
 	.vmtext     start:0x7F1D9410 end:0x7F1DFF10
