@@ -13,6 +13,9 @@
 #include "toshi/TRef.h"
 #include "game/TUnk7F1F6E64.h"
 
+class ANTWorldEntity;
+class TString8;
+
 // One 0x30-byte element of the list the singleton at lbl_80195D40 keeps. Its
 // constructor is fn_7F1D8D04 (unit game/Unk7F1D8960.cpp, still original code),
 // which links the list head to itself and loads the shared model.
@@ -119,7 +122,7 @@ class TUnk7F1DAB10 {
 public:
     TUnk7F1DAB10();
     TUnk7F1DAB10(TFLOAT a_fMin, TFLOAT a_fMax, const TPString8 &a_rName);
-    virtual ~TUnk7F1DAB10();
+    virtual ~TUnk7F1DAB10() {}
     virtual void Init(const TVector4 &a_rPosition, const TVector4 &a_rDirection, TINT a_iMode);
     virtual void Update(TFLOAT a_fDeltaTime);
 
@@ -143,8 +146,9 @@ public:
 class TUnk7F1DB0E0 : public TUnk7F1DAB10 {
 public:
     TUnk7F1DB0E0(TFLOAT a_fMin, TFLOAT a_fMax, const TPString8 &a_rName, TFLOAT a_fPeriod);
-    virtual ~TUnk7F1DB0E0();
-    virtual void Init(const TVector4 &a_rPosition, const TVector4 &a_rDirection, TINT a_iMode);
+    virtual ~TUnk7F1DB0E0() {}
+    // Not a virtual: the vtable lbl_8009AFB8 keeps the base's Init (fn_7F1DAD54).
+    void Init(const TVector4 &a_rPosition, const TVector4 &a_rDirection);
     virtual void Update(TFLOAT a_fDeltaTime);
 
     TFLOAT m_fPeriod; // 0x24
@@ -158,6 +162,11 @@ public:
 class TUnk7F1DC898Beam {
 public:
     TUnk7F1DC898Beam();
+    ~TUnk7F1DC898Beam();
+    void Unk7F1DC960(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3);
+    void Unk7F1DCDE4(const TVector4 &a_rStart, const TVector4 &a_rEnd);
+    void Unk7F1DD090(const TVector4 &a_rStart, TFLOAT a_fDeltaTime);
+    void Unk7F1DD554(const TVector4 &a_rStart, TFLOAT a_fDeltaTime);
     void Unk7F1DD880();
     void Unk7F1DD8F0();
     void Unk7F1DD960();
@@ -175,7 +184,8 @@ public:
     TFLOAT m_fUnk7C;                     // 0x7C
     TFLOAT m_fUnk80;                     // 0x80
     TFLOAT m_fUnk84;                     // 0x84
-    TUINT8 m_aUnk88[0x18];               // 0x88..0x9F
+    TUINT8 m_aUnk88[8];                  // 0x88..0x8F
+    TVector4 m_vUnk90;                   // 0x90
     TVector4 m_vUnkA0;                   // 0xA0
     TINT m_iUnkB0;                       // 0xB0
     TUINT8 m_aUnkB4[0xC];                // 0xB4..0xBF
@@ -196,12 +206,14 @@ public:
     TUnk7F1DF694();
     virtual ~TUnk7F1DF694();
     void Unk7F1DF6DC(AParticle *a_pParticle, TINT a_iCharacter);
+    void Unk7F1DF754(TINT a_iSlot, ANTWorldEntity *a_pEntity, TINT a_iCharacter);
+    void Unk7F1DF8B0();
     void Unk7F1DF864(TINT a_iSlot);
     void Unk7F1DFD80(TINT a_iOn);
     void Unk7F1DFDFC(TINT a_iId, TINT a_iOn);
 
     TUnk7F1DF694Slot m_aSlots[4]; // 0x0
-    TINT m_iUnk20;                // 0x20
+    AParticleEmitter *m_pEmitter; // 0x20: the "Unk7F1DF754" emitter, made on first use
     TINT m_iOn;                   // 0x24
 };
 
@@ -211,15 +223,25 @@ public:
 class TUnk7F1DDAA8Aim {
 public:
     TUnk7F1DDAA8Aim();
+    ~TUnk7F1DDAA8Aim();
+    void Unk7F1DDB58(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
+                     TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3);
+    void Unk7F1DDF50(const TVector4 &a_rPos, ANTWorldEntity *a_pTarget);
+    void Unk7F1DE254(const TVector4 &a_rPos, TFLOAT a_fDeltaTime);
+    void Unk7F1DE668(const TVector4 &a_rPos, TFLOAT a_fDeltaTime);
     void Unk7F1DE964();
 
     TRef<AModelInstance> m_aoModels[3][2]; // 0x0
     TUnk7F1F6E64 m_aoValues[2];            // 0x18
-    void *m_pTarget;                       // 0x40
+    ANTWorldEntity *m_pTarget;             // 0x40
     TUnk7F1DAB10 m_oEffect;                // 0x44
     TINT m_iCount;                         // 0x68
     TINT m_iUnk6C;                         // 0x6C
     TFLOAT m_fUnk70;                       // 0x70
+    TUINT8 m_aUnk74[4];                    // 0x74
+    TFLOAT m_fUnk78;                       // 0x78
+    TINT m_iUnk7C;                         // 0x7C
+    TVector4 m_vUnk80;                     // 0x80
 };
 
 // The effect of the same shape with its particle effect at 0x50 (constructor
@@ -227,14 +249,25 @@ public:
 class TUnk7F1DE9D0 {
 public:
     TUnk7F1DE9D0();
+    ~TUnk7F1DE9D0();
+    void Unk7F1DEA7C(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
+                     TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3);
+    void Unk7F1DEE74(const TVector4 &a_rStart, const TVector4 &a_rEnd);
+    void Unk7F1DEEFC();
+    void Unk7F1DF154(const TVector4 &a_rStart, TFLOAT a_fDeltaTime);
+    void Unk7F1DF410(const TVector4 &a_rStart, TFLOAT a_fDeltaTime);
 
     TRef<AModelInstance> m_aoModels[3][2]; // 0x0
     TUnk7F1F6E64 m_aoValues[2];            // 0x18
-    TUINT8 m_aUnk40[0x10];                 // 0x40..0x4F
+    TVector4 m_vUnk40;                     // 0x40
     TUnk7F1DAB10 m_oEffect;                // 0x50
     TINT m_iCount;                         // 0x74
     TINT m_iUnk78;                         // 0x78
     TFLOAT m_fUnk7C;                       // 0x7C
+    TUINT8 m_aUnk80[4];                    // 0x80
+    TFLOAT m_fUnk84;                       // 0x84
+    TUINT8 m_aUnk88[8];                    // 0x88
+    TVector4 m_vUnk90;                     // 0x90
 };
 
 #endif

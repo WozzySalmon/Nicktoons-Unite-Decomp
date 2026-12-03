@@ -2,25 +2,47 @@
 #define GAME_TUNK7F1DB3D8_H
 
 #include "toshi/Defines.h"
+#include "toshi/TString8.h"
+#include "toshi/TPString8.h"
+#include "toshi/TRef.h"
+#include "toshi/TVector4.h"
+#include "game/AModelInstance.h"
+#include "game/TUnk7F1F6E64.h"
+#include "game/TUnk7F1D9410.h"
 
-class TString8;
-class TPString8Pool;
-class TVector4;
+class ANTWorldEntity;
+class ANTCharEntity;
 
-// The 0x90-byte block the walker builds at +0x6F0. Its constructor takes
-// two bone names, the pooled-string pool and three tuning floats; the
-// destructor is fn_7F1DB770. fn_7F1DBDFC advances its state with a
-// direction and a delta time. Only what the walker's code reads is here.
+// The 0x90-byte "glow green" block the walker builds at +0x6F0: two models
+// that follow a line, a third that marks the end of it and a pulsing particle
+// effect. Constructor fn_7F1DB3D8, destructor fn_7F1DB770, the other
+// functions are named after their addresses; the walker still calls the
+// originals.
 class TUnk7F1DB3D8 {
 public:
-    TUnk7F1DB3D8(const TString8 &a_rName1, const TString8 &a_rName2, TPString8Pool *a_pPool,
+    TUnk7F1DB3D8(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
                  TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3) __asm__("fn_7F1DB3D8");
     ~TUnk7F1DB3D8();
+    void Unk7F1DBA54(const TVector4 &a_rStart, ANTCharEntity *a_pOwner) __asm__("fn_7F1DBA54");
     void Unk7F1DBDFC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime) __asm__("fn_7F1DBDFC");
+    // Looks for the characters on the line to a_vTarget (three rays: the
+    // middle and two to its sides) and tells the walker what it hit.
+    void Unk7F1DC20C(TVector4 a_vTarget) __asm__("fn_7F1DC20C");
+    // Stretches the line models between the start and a_rTarget.
+    void Unk7F1DC66C(const TVector4 &a_rTarget, TFLOAT a_fDeltaTime) __asm__("fn_7F1DC66C");
+    void Unk7F1DC84C() __asm__("fn_7F1DC84C");
 
-    TUINT8 m_aUnk00[0x7C]; // 0x00..0x7B
-    TINT m_iUnk7C; // 0x7C
-    TUINT8 m_aUnk80[0x10]; // 0x80..0x8F
+    TRef<AModelInstance> m_aoModels[2];  // 0x0
+    TUnk7F1F6E64 m_aoValues[2];          // 0x8
+    ANTWorldEntity *m_pOwner;            // 0x30
+    TUINT8 m_aUnk34[0xC];                // 0x34..0x3F
+    TVector4 m_vUnk40;                   // 0x40
+    TUnk7F1DB0E0 m_oEffect;              // 0x50
+    TINT m_iUnk7C;                       // 0x7C
+    TFLOAT m_fUnk80;                     // 0x80
+    TINT m_iUnk84;                       // 0x84
+    TFLOAT m_fUnk88;                     // 0x88
+    TRef<AModelInstance> m_oEnd;         // 0x8C
 };
 
 #endif

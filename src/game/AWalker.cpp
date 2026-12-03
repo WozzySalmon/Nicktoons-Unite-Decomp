@@ -53,7 +53,7 @@ extern TPString8 lbl_80196C04 __asm__("lbl_80196C04");
 extern TPString8 lbl_80196C78 __asm__("lbl_80196C78");
 extern TPString8 lbl_80196D60 __asm__("lbl_80196D60");
 extern TPString8 lbl_80196D9C __asm__("lbl_80196D9C");
-extern TPString8Pool lbl_80197040 __asm__("lbl_80197040");
+extern TPString8 lbl_80197040 __asm__("lbl_80197040");
 extern TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 extern const TINT lbl_80197CFC __asm__("lbl_80197CFC");
 extern const TINT lbl_80197CF8 __asm__("lbl_80197CF8");
@@ -61,7 +61,6 @@ extern const TINT lbl_80197CF8 __asm__("lbl_80197CF8");
 static void Unk7F5A44(void *a_pArg);
 
 TBOOL Unk7F0776EC(TINT a_iState) __asm__("fn_7F0776EC");
-void Unk7F1DC84C() __asm__("fn_7F1DC84C");
 
 TDEFINE_CLASS(AWalker, AEnemyBoss, 0x10000, 16);
 
@@ -80,7 +79,7 @@ static inline TRef<AModelInstance> GetModel(ANTCharEntity *a_pChar)
 
 AWalker::AWalker()
     : AEnemyBoss(lbl_801972C8)
-    , m_oUnk6F0(TString8("fx_walkerfastattack"), TString8("fx_walkerfastattackadd"), &lbl_80197040, 1.5f, 2.5f, 0.57f)
+    , m_oUnk6F0(TString8("fx_walkerfastattack"), TString8("fx_walkerfastattackadd"), lbl_80197040, 1.5f, 2.5f, 0.57f)
     , m_oUnkAD0(lbl_801972DC, g_pUnk80195B1C->m_pUnk10->m_fUnk04)
 {
     m_iUnkA74 = 0;
@@ -816,7 +815,7 @@ void AWalker::Unk7F083414(void *a_pUnk, TINT a_iCount)
     if (pStates->m_iUnk7C == 0)
         iUnk = 0;
     if (iUnk != 0)
-        Unk7F1DC84C();
+        pStates->Unk7F1DC84C();
 }
 
 void AWalker::Unk7F084708()
