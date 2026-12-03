@@ -21,6 +21,7 @@
 #include "game/TUnk7F204E20.h"
 #include "game/TUnk7F20E668.h"
 #include "game/TUnk7F203B2C.h"
+#include "game/TUnk7F20EFA4.h"
 #include "game/TUnk80195C40.h"
 #include "game/AInputMapManager.h"
 #include "game/AApplication.h"
@@ -1307,4 +1308,152 @@ TUnk7F20CD9C::TUnk7F20CD9C(void *a_pOwner, TFLOAT a_fUnk)
     Unk7F2AC9D8(fW, fH);
     Unk7F2AF2A4(&m_fUnk0C, a_fUnk);
     m_pUnkB4->m_pUnkB0 = this;
+}
+
+// ---- TUnk7F211480: a menu entry with a picture ----
+
+TUnk7F211480::TUnk7F211480()
+{
+    m_pPicture = TNULL;
+    m_iUnk5C = 0;
+    m_fUnk60 = 1.0f;
+}
+
+TUnk7F211480::~TUnk7F211480()
+{
+    if (m_pPicture) {
+        m_pPicture->RemoveFromParent();
+        if (m_pPicture)
+            delete m_pPicture;
+        m_pPicture = TNULL;
+    }
+}
+
+void TUnk7F211480::Unk7F211560(const TUnk7F211560Record *a_pRecord)
+{
+    m_fUnk60 = a_pRecord->m_fUnkC;
+    m_pPicture = new TUnk7F2AE5C0();
+    m_pPicture->Unk7F2AE640(a_pRecord->m_fWidth, a_pRecord->m_fHeight);
+    Unk7F2AE710(m_pPicture, a_pRecord->m_pMaterial);
+    m_pPicture->m_iUnk3C = a_pRecord->m_uiColour;
+    m_pPicture->m_iUnk30 = m_pPicture->m_iUnk2C = 4;
+    m_pPicture->m_uiFlags |= 1;
+}
+
+void TUnk7F211480::Unk11()
+{
+    TUnk7F2AE5C0 *pPicture = m_pPicture;
+    pPicture->RemoveFromParent();
+    AddChildTail(m_pPicture);
+    m_iUnk5C = 1;
+}
+
+void TUnk7F211480::Unk12()
+{
+    TUnk7F2AE5C0 *pPicture = m_pPicture;
+    pPicture->RemoveFromParent();
+    m_iUnk5C = 0;
+}
+
+void TUnk7F211480::SetEnabled(TBOOL a_bEnabled)
+{
+    m_bEnabled = a_bEnabled;
+}
+
+void TUnk7F211480::Render()
+{
+    TUnkGUIElement::Render();
+}
+
+TFLOAT TUnk7F211480::Unk17()
+{
+    return m_fUnk60;
+}
+
+TFLOAT TUnk7F211480::Unk18()
+{
+    return m_fUnk60;
+}
+
+void TUnk7F211480::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+{
+    m_pPicture->GetDimensions(a_rfWidth, a_rfHeight);
+}
+
+void TUnk7F211480::Unk13(TFLOAT a_fUnk)
+{
+    TUnk7F038B90::Unk13(a_fUnk);
+}
+
+TINT TUnk7F211480::Unk16()
+{
+    return 0;
+}
+
+// ---- TUnk7F2107E0: an on/off menu entry ----
+
+TUnk7F2107E0::TUnk7F2107E0()
+{
+    m_pUnk64 = TNULL;
+    m_pUnk68 = TNULL;
+    m_pUnk6C = TNULL;
+    m_pUnk70 = TNULL;
+    m_pUnk74 = TNULL;
+    m_fUnk78 = 1.0f;
+    m_iValue = 0;
+    m_iUnk80 = 0;
+}
+
+TUnk7F2107E0::~TUnk7F2107E0()
+{
+    if (m_pUnk6C) {
+        m_pUnk6C->RemoveFromParent();
+        if (m_pUnk6C)
+            delete m_pUnk6C;
+        m_pUnk6C = TNULL;
+    }
+    if (m_pUnk70) {
+        m_pUnk70->RemoveFromParent();
+        if (m_pUnk70)
+            delete m_pUnk70;
+        m_pUnk70 = TNULL;
+    }
+    if (m_pUnk74) {
+        m_pUnk74->RemoveFromParent();
+        if (m_pUnk74)
+            delete m_pUnk74;
+        m_pUnk74 = TNULL;
+    }
+    if (m_pUnk68) {
+        m_pUnk68->RemoveFromParent();
+        if (m_pUnk68)
+            delete m_pUnk68;
+        m_pUnk68 = TNULL;
+    }
+    if (m_pUnk64) {
+        m_pUnk64->RemoveFromParent();
+        if (m_pUnk64)
+            delete m_pUnk64;
+        m_pUnk64 = TNULL;
+    }
+}
+
+void TUnk7F2107E0::Render()
+{
+    TUnk7F211480::Render();
+}
+
+void TUnk7F2107E0::Unk13(TFLOAT a_fUnk)
+{
+    TUnk7F211480::Unk13(a_fUnk);
+}
+
+TFLOAT TUnk7F2107E0::Unk17()
+{
+    return m_fUnk78;
+}
+
+TFLOAT TUnk7F2107E0::Unk18()
+{
+    return m_fUnk78;
 }

@@ -3,6 +3,7 @@
 
 #include "toshi/TInputInterface.h"
 #include "game/TUnkGUIElement.h"
+#include "game/TUnk7F211480.h"
 #include "game/TUnk801956C0.h"
 #include "game/TLevelEntry.h"
 
@@ -94,14 +95,29 @@ struct TUnk7F20F818 {
     TINT m_iUnk2C;             // 0x2C
 };
 
-// A menu's on/off entry (0x84 bytes, constructor fn_7F2107E0).
-class TUnk7F2107E0 : public TUnkGUIElement {
+// A menu's on/off entry (0x84 bytes, constructor fn_7F2107E0, code in
+// game/Unk7F202744.cpp; vtable lbl_800A4368): a picture entry
+// (TUnk7F211480) with five more elements.
+class TUnk7F2107E0 : public TUnk7F211480 {
 public:
+    TUnk7F2107E0() __asm__("fn_7F2107E0");
+    virtual ~TUnk7F2107E0();
+    virtual void Render() __asm__("fn_7F2111D8");
+    virtual void Unk13(TFLOAT a_fUnk) __asm__("fn_7F211240");
+    virtual TFLOAT Unk17() __asm__("fn_7F2111F8");
+    virtual TFLOAT Unk18() __asm__("fn_7F211200");
+
     // Sets the value (0 or 1).
     void Unk7F21130C(TINT a_iValue, TINT a_iUnk) __asm__("fn_7F21130C");
 
-    TUINT8 m_aUnk4C[0x7C - 0x4C];
-    TINT m_iValue; // 0x7C
+    TUnkGUIElement *m_pUnk64;  // 0x64
+    TUnkGUIElement *m_pUnk68;  // 0x68
+    TUnkGUIElement *m_pUnk6C;  // 0x6C
+    TUnkGUIElement *m_pUnk70;  // 0x70
+    TUnkGUIElement *m_pUnk74;  // 0x74
+    TFLOAT m_fUnk78;           // 0x78
+    TINT m_iValue;             // 0x7C
+    TINT m_iUnk80;             // 0x80
 };
 
 // A slider entry (fn_7F20F76C): the value is at 0xA4.

@@ -137,13 +137,17 @@ public:
     virtual void Unk12();
     // The text box's takes a time (fn_7F215A10).
     virtual void Unk13(TFLOAT a_fUnk);
-    virtual void Unk14();
+    // Tells what a_puiFlags holds: 2 if bit 0x20 is set, 1 for 0x10, else 0
+    // (fn_7F038C18).
+    virtual TINT Unk14(const TUINT32 *a_puiFlags) __asm__("fn_7F038C18");
     // Stores a_bEnabled at 0x54 (fn_7F038C5C); the text box also switches
     // its colour between 0x00FF00FF and the dimmer 0x007F00FF.
     virtual void SetEnabled(TBOOL a_bEnabled);
-    virtual void Unk16();
-    virtual void Unk17();
-    virtual void Unk18();
+    // Return 0 and two constants of .rodata (lbl_800494C8, lbl_800494CC);
+    // the menu entries return their size or margins.
+    virtual TINT Unk16() __asm__("fn_7F038C64");
+    virtual TFLOAT Unk17() __asm__("fn_7F038C6C");
+    virtual TFLOAT Unk18() __asm__("fn_7F038C78");
     virtual void Unk19();
 
     void *m_pUnk4C;    // 0x4C: the element itself at first
