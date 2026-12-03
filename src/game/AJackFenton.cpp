@@ -386,14 +386,13 @@ void AJackFenton::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntr
     static_cast<ANTWorldEntity *>(this)->Unk7F084810(iState, -1.0f);
 }
 
-void AJackFenton::Unk7F0BFB04()
+void AJackFenton::Unk7F0BFB04(TINT a_iUnk)
 {
-    TINT iArg = m_iUnk400;
-    AEnemy::Unk7F0BFB04();
+    AEnemy::Unk7F0BFB04(a_iUnk);
     TUnk7F1E5D34 *pEffect = m_pUnk3B4;
     if (pEffect->m_iUnk18 != 0)
         pEffect->Unk7F1E6144();
-    static_cast<ANTWorldEntity *>(this)->Unk7F08461C(iArg ^ 1);
+    static_cast<ANTWorldEntity *>(this)->Unk7F08461C(a_iUnk ^ 1);
 }
 
 // The rest are the original's inline virtual functions: GCC writes them

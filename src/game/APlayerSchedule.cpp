@@ -99,7 +99,7 @@ void APlayerSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
     } else {
         if (a_iUnk > 0x15) {
             if (a_iUnk == 0x17)
-                (static_cast<APlayerEntity *>(m_pUnk0C))->Unk7F09D14C();
+                (static_cast<APlayerEntity *>(m_pUnk0C))->Unk7F09D14C(1, 0);
         } else
             (static_cast<ANTWorldEntity *>(m_pUnk0C))->Unk7F084810(2, -1.0f);
     }
@@ -321,7 +321,7 @@ TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
     }
     case 0x17:
         static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk26();
-        (static_cast<APlayerEntity *>(m_pUnk0C))->Unk7F09D14C();
+        (static_cast<APlayerEntity *>(m_pUnk0C))->Unk7F09D14C(0, 0);
         return 1;
     default:
         return AAISchedule::Unk7F1C0EC0(a_iUnk);

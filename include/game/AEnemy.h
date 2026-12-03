@@ -85,7 +85,7 @@ public:
     virtual void Unk7F0BFE78() __asm__("fn_7F0BFE78"); // slot 153
     virtual TBOOL Unk7F0BDF80() __asm__("fn_7F0BDF80"); // slot 154
     virtual void Unk7F0C0834(ANTWorldEntity *a_pEntity) __asm__("fn_7F0C0834"); // slot 155: AGhost reads an entity in r4
-    virtual void Unk7F0BFB04() __asm__("fn_7F0BFB04"); // slot 156
+    virtual void Unk7F0BFB04(TINT a_iUnk) __asm__("fn_7F0BFB04"); // slot 156
     // Slot 157 takes four values in r4-r7 (r5, r6 and r7 are read; AShieldPopper passes the
     // arguments of its slot 33 and a 0): the original returns 0 or 1.
     virtual TINT Unk7F0BE9C8(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4) __asm__("fn_7F0BE9C8"); // slot 157

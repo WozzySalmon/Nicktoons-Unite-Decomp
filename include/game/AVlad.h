@@ -37,7 +37,7 @@ public:
     virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT Unk145(); // slot 145
     virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
-    virtual void Unk7F0BFB04(); // slot 156
+    virtual void Unk7F0BFB04(TINT a_iUnk); // slot 156
     virtual TINT Unk7F0C0840(); // slot 158
     virtual TFLOAT Unk7F0C3D00(); // slot 179
     virtual void Unk7F0EEAF0(); // slot 180

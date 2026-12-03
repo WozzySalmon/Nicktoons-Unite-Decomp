@@ -878,9 +878,9 @@ TBOOL AWalker::Unk7F085EEC(void *a_pUnk)
     return TFALSE;
 }
 
-void AWalker::Unk7F0BFB04()
+void AWalker::Unk7F0BFB04(TINT a_iUnk)
 {
     AEnemyBoss *pBoss = static_cast<AEnemyBoss *>(this);
-    pBoss->Unk7F08461C(1);
-    AEnemy::Unk7F0BFB04();
+    pBoss->Unk7F08461C(a_iUnk ^ 1);
+    AEnemy::Unk7F0BFB04(a_iUnk);
 }

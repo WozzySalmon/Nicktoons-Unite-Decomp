@@ -325,10 +325,10 @@ TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEv
 
         case 0x3B:
             if (a_pEvent->m_eEventType == 0) {
-                pPlayer->Unk7F09D14C();
+                pPlayer->Unk7F09D14C(0, 1);
                 m_iUnk48 = 1;
             } else if (a_pEvent->m_eEventType == 1) {
-                pPlayer->Unk7F09D14C();
+                pPlayer->Unk7F09D14C(1, 1);
                 m_iUnk48 = 0;
             }
             break;
@@ -430,7 +430,7 @@ void APlayerInputComponent::Unk7F0BC4B0()
         m_iUnk50 = 0;
     }
     if (m_iUnk48 == 1) {
-        ((APlayerEntity *)m_pUnk0C)->Unk7F09D14C();
+        ((APlayerEntity *)m_pUnk0C)->Unk7F09D14C(1, 1);
         m_iUnk48 = 0;
     }
     if (m_iUnk3C == 1) {

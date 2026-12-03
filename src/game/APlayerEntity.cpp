@@ -391,7 +391,7 @@ void APlayerEntity::Unk7F09C8C8()
     }
 }
 
-// Slot 150: the original reads r4 and r5, which its callers don't set.
+// Slot 150.
 TINT Unk7F09D14CImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry)
 {
     if (a_iOn == 1) {
@@ -1394,14 +1394,11 @@ TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
     return 0;
 }
 
-// Slot 83. The original calls slot 150 with (1, 1), which the declaration
-// can't pass yet.
-// BLOCKED(header): Unk7F09D14C takes no arguments; with (TINT, TINT) and
-// Unk7F09D14C(1, 1) this verifies (60 of 60). Queued in header_queue.jsonl.
+// Slot 83.
 TBOOL APlayerEntity::Unk7F07DB44(TINT a_iUnk)
 {
     if (a_iUnk == 1 && m_iUnk22C == 0) {
-        Unk7F09D14C();
+        Unk7F09D14C(1, 1);
         m_pUnk3AC->Unk7F1ECAC4();
     } else if (a_iUnk == 0 && m_pUnk3AC != TNULL) {
         if (m_pUnk3AC->Unk7F1ED4DC() != 0) {

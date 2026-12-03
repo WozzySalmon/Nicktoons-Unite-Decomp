@@ -163,7 +163,7 @@ TUnk7F0C4380 *TUnk80195AE0::Unk7F0C4380(TINT a_iType, const TVector4 &a_rVec, co
         pEnemy->Unk7F0BCCC0(1);
         pEntity->Unk7F0823C4(1);
         pEntity->Unk7F084708();
-        pEnemy->Unk7F0BFB04(); // BLOCKED(header): the original passes m_iUnk1B4 in r4
+        pEnemy->Unk7F0BFB04(m_iUnk1B4);
         pEntity->m_ucUnkB8 |= 0x40;
         if (a_iUnk == 1)
             TUnk7F1FE320::ms_pSingleton->Unk7F1FE384(pEntity);
@@ -313,7 +313,7 @@ void TUnk80195AE0::Unk7F0C47C0(TINT a_iValue)
         for (TINT i = 0; i <= 26; i++) {
             T2DList<TUnk7F0C4D4C>::Iterator it;
             for (it = ms_pSingleton->m_aoUnkDC[i].Begin(); it != ms_pSingleton->m_aoUnkDC[i].End(); it++)
-                it->m_pUnk08->Unk7F0BFB04();
+                it->m_pUnk08->Unk7F0BFB04(a_iValue);
         }
         m_iUnk1B4 = a_iValue;
     }

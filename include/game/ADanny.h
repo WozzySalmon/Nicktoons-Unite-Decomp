@@ -75,7 +75,7 @@ public:
     virtual void Unk7F09FC4C(TINT a_iUnk = 0); // slot 145: fn_7F095090
     virtual void Unk7F09B9C8(TINT a_iUnk); // slot 148: fn_7F093828
     virtual void Unk7F09C968(TINT); // slot 149: fn_7F0939C0
-    virtual TINT Unk7F09D14C(); // slot 150: fn_7F093988
+    virtual TINT Unk7F09D14C(TINT a_iOn, TINT a_iRetry); // slot 150: fn_7F093988
     virtual void Unk7F0A2D5C(); // slot 151: fn_7F09395C
     virtual TBOOL Unk7F0A3BDC(); // slot 155: fn_7F0944A0
     virtual void Unk7F0A3CFC(); // slot 156: fn_7F094514

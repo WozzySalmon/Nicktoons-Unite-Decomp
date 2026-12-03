@@ -375,11 +375,11 @@ void ADanny::Unk7F0A2D5C()
         APlayerEntity::Unk7F0A2D5C();
 }
 
-TINT ADanny::Unk7F09D14C()
+TINT ADanny::Unk7F09D14C(TINT a_iOn, TINT a_iRetry)
 {
     if (m_pUnk44C)
         return 0;
-    return APlayerEntity::Unk7F09D14C();
+    return APlayerEntity::Unk7F09D14C(a_iOn, a_iRetry);
 }
 
 void ADanny::Unk7F09C968(TINT a_iUnk)

@@ -184,9 +184,15 @@ TBOOL AVlad::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     return ANTCharEntity::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
 }
 
-void AVlad::Unk7F0BFB04()
+void AVlad::Unk7F0BFB04(TINT a_iUnk)
 {
-    // Not decompiled yet: the original is 0xAC bytes.
+    static_cast<ANTWorldEntity *>(this)->Unk7F08461C(a_iUnk ^ 1);
+    if (m_pShield410->Unk7F1ED4DC() != 0)
+        m_pShield410->Unk7F1ECBF8();
+    TUnk7F1E5D34 *pEffect = m_pUnk4AC;
+    if (pEffect->m_iUnk18 != 0)
+        pEffect->Unk7F1E6144();
+    AEnemy::Unk7F0BFB04(a_iUnk);
 }
 
 void AVlad::Unk7F0BCCC0(TINT a_iUnk)

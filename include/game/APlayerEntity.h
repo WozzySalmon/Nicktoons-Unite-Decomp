@@ -141,7 +141,7 @@ public:
     virtual TBOOL Unk7F09CFE4() __asm__("fn_7F09CFE4"); // slot 147
     virtual void Unk7F09B9C8(TINT a_iUnk) __asm__("fn_7F09B9C8"); // slot 148
     virtual void Unk7F09C968(TINT) __asm__("fn_7F09C968"); // slot 149
-    virtual TINT Unk7F09D14C() __asm__("fn_7F09D14C"); // slot 150 (returns an int; the code reads r4 and r5, which no caller sets)
+    virtual TINT Unk7F09D14C(TINT a_iOn, TINT a_iRetry) __asm__("fn_7F09D14C"); // slot 150: a_iOn 1 = on, else off (a_iRetry: remember the request when the player can't do it yet)
     virtual void Unk7F0A2D5C() __asm__("fn_7F0A2D5C"); // slot 151
     virtual void Unk7F0A2DE0() __asm__("fn_7F0A2DE0"); // slot 152
     virtual TBOOL Unk7F09C650(TINT a_iUnk, ANTWorldEntity *a_pOther) __asm__("fn_7F09C650"); // slot 153

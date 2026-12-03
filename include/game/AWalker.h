@@ -42,7 +42,7 @@ public:
     virtual TINT Unk145(); // slot 145 (inline)
     virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
     virtual void Unk7F0BE1E4(TINT a_iUnk, void *a_pUnk2, void *a_pUnk3); // slot 150
-    virtual void Unk7F0BFB04(); // slot 156
+    virtual void Unk7F0BFB04(TINT a_iUnk); // slot 156
 
     // Helpers, all before the unit's static initialiser.
     void Unk7F0F363C(TINT a_iUnk1, TINT a_iUnk2);
