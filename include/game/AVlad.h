@@ -61,18 +61,15 @@ public:
     TINT m_iUnk420;                     // 0x420: locator index of "c_r_hand"
     TINT m_iUnk424;                     // 0x424: locator index of "c_l_hand"
     TINT m_iUnk428;                     // 0x428: attack sequence, 1..5
-    TINT m_iUnk42C;                     // 0x42C: number of live summons
+    TINT m_iUnk42C;                     // 0x42C: the damage taken in state 2 (at TUnk7F0F5E48Object::m_iUnkCC Vlad is stunned)
     TINT m_iUnk430;                     // 0x430: next summon's index
     TFLOAT m_fUnk434;                   // 0x434
     TFLOAT m_fUnk438;                   // 0x438
     TFLOAT m_fUnk43C;                   // 0x43C
     TVector4 m_vUnk440;                 // 0x440: the teleport destination
     TVector4 m_vUnk450;                 // 0x450
-    ANTWorldEntity *m_apUnk460[4];      // 0x460: the summoned minions
-    ANTWorldEntity *m_pUnk470;          // 0x470
-    ANTWorldEntity *m_pUnk474;          // 0x474
-    ANTWorldEntity *m_pUnk478;          // 0x478
-    ANTWorldEntity *m_pUnk47C;          // 0x47C
+    ANTWorldEntity *m_apUnk460[4];      // 0x460: the teleport points "Vlad_00" to "Vlad_03"
+    ANTWorldEntity *m_apSummonPoints[4]; // 0x470: "Summon_00", "_01", "_03" and "_04"
     T2DynamicVector<ANTWorldEntity *> m_oVec480; // 0x480: nearby characters
     TINT m_iUnk498;                     // 0x498: current attack state
     TUnk7F1E52B8 m_oUnk49C;             // 0x49C

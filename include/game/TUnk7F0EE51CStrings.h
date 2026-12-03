@@ -4,30 +4,27 @@
 #include "toshi/Defines.h"
 #include "toshi/TPString8.h"
 
-// Pooled strings defined by other units' static initialisers and read by
-// Vlad's constructor, slot 133 and slot 140. Grouping them here keeps the
-// unit's source free of address-named externs.
+// Pooled strings defined by game/Unk7F045B60.cpp's static initialiser and
+// read by Vlad's code (animation names and breakpoint frame names). Grouping
+// them here keeps the unit's source free of address-named externs.
 class TUnk7F0EE51CStrings {
 public:
-    static TPString8 ms_strName __asm__("lbl_8019729C");       // 0x8019729C
-    static TPString8 ms_strFirstHand __asm__("lbl_801972AC");  // 0x801972AC
-    static TPString8 ms_strSecondHand __asm__("lbl_801972A8"); // 0x801972A8
-    static TPString8 ms_strTeleport __asm__("lbl_801972A0");   // 0x801972A0
-    static TPString8 ms_strMove __asm__("lbl_80197278");       // 0x80197278
-    static TPString8 ms_strStunned __asm__("lbl_801972B0");    // 0x801972B0
-    static TPString8 ms_strCluster __asm__("lbl_801972C0");    // 0x801972C0
-    static TPString8 ms_strSummon __asm__("lbl_8019726C");     // 0x8019726C
-    static TPString8 ms_strFastMissileFire __asm__("lbl_801971D8");  // 0x801971D8
-    static TPString8 ms_strShieldBreak __asm__("lbl_8019715C");      // 0x8019715C
-    static TPString8 ms_strShieldUp __asm__("lbl_80197160");         // 0x80197160
-    static TPString8 ms_strScared __asm__("lbl_80197270");           // 0x80197270
-};
-
-class TUnk7F0F05C8FrameIds {
-public:
-    static TINT ms_iStart __asm__("lbl_80196BE0");    // 0x80196BE0
-    static TINT ms_iLoop __asm__("lbl_80196CF0");     // 0x80196CF0
-    static TINT ms_iSuicide __asm__("lbl_80197220");  // 0x80197220
+    static TPString8 ms_strVlad __asm__("lbl_8019729C");             // "vlad"
+    static TPString8 ms_strVladFistFire __asm__("lbl_801972AC");     // "vlad_fist_fire"
+    static TPString8 ms_strVladFistChargeup __asm__("lbl_801972A8"); // "vlad_fist_chargeup"
+    static TPString8 ms_strVladCluster __asm__("lbl_801972A0");      // "vlad_cluster"
+    static TPString8 ms_strSummon __asm__("lbl_80197278");           // "summon"
+    static TPString8 ms_strVladMissile __asm__("lbl_801972B0");      // "vlad_missile"
+    static TPString8 ms_strVladShield __asm__("lbl_801972C0");       // "vlad_shield"
+    static TPString8 ms_strStunnedFlinch __asm__("lbl_8019726C");    // "stunned_flinch"
+    static TPString8 ms_strRecoil __asm__("lbl_801971D8");           // "recoil"
+    static TPString8 ms_strPhaseIn __asm__("lbl_8019715C");          // "phasein"
+    static TPString8 ms_strPhaseOut __asm__("lbl_80197160");         // "phaseout"
+    static TPString8 ms_strStunnedLp __asm__("lbl_80197270");        // "stunned_lp"
+    // Breakpoint frame names.
+    static TPString8 ms_strBreakpoint __asm__("lbl_80196BE0");       // "Breakpoint"
+    static TPString8 ms_strMode __asm__("lbl_80196CF0");             // "Mode"
+    static TPString8 ms_strShoot __asm__("lbl_80197220");            // "shoot"
 };
 
 #endif

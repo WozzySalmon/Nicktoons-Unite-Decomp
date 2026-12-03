@@ -115,8 +115,8 @@ struct TUnk7F0F5E48Object {
     TFLOAT m_fUnkC0;      // 0xC0
     TFLOAT m_fUnkC4;      // 0xC4
     TFLOAT m_fUnkC8;      // 0xC8
-    TINT m_iUnkCC;        // 0xCC: the maximum number of Vlad's summons
-    TFLOAT m_fUnkD0;      // 0xD0: the summon timer after one dies
+    TINT m_iUnkCC;        // 0xCC: the damage that stuns Vlad (AVlad::m_iUnk42C)
+    TFLOAT m_fUnkD0;      // 0xD0: how often Vlad's stun damage (AVlad::m_iUnk42C) goes down by one
     TFLOAT m_fUnkD4;      // 0xD4
     TFLOAT m_fUnkD8;      // 0xD8
     TFLOAT m_fUnkDC;      // 0xDC
@@ -137,7 +137,7 @@ struct TUnk7F0F5E48Object {
 struct TUnk80195B1C {
     static TUnk80195B1C *ms_pUnk80195B1C __asm__("lbl_80195B1C");
 
-    TUINT8 m_aUnk0[0x4];       // 0x00..0x03
+    TINT *m_piUnk0;            // 0x00: AVlad's constructor reads its health from here
     // AFleabotBossBehaviour's slot 29 reads this object's float at +0x8;
     // AJellyFishHarvesterBehaviour's slots 67, 68 and 29 read floats from
     // the objects behind m_pUnk4 and m_pUnk8; AVladBehaviour's slot 29
