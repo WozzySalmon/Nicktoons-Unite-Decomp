@@ -442,7 +442,7 @@ void AApplication::InitApp()
     m_pUnk20->Update(0.0f);
     m_pUnkD0 = new TUnk7F2458BC;
     ((TUnk7F2AC354 *)lbl_80196140->m_pRootElement)->Unk7F2AC354(m_pUnkD0);
-    m_pUnkD0->SetUnk2C30(8, 8);
+    m_pUnkD0->SetAttachment(8, 8);
     m_pUnkD0->m_uiFlags &= ~1;
     m_pUnk3C = new TUnk7F028A38;
     m_pUnk54 = new TUnk7F0154C0;

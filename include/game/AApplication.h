@@ -22,27 +22,7 @@ class AGameState;
 // "vtable at 0xNN" means GCC 2.95 puts the vtable pointer there, after the data.
 
 
-class TUnk7F2458BCBase { // vtable at 0x48
-public:
-    TINT m_unk00[11];
-    TINT m_unk2C;
-    TINT m_unk30;
-    TINT m_unk34[3];
-    TUINT m_uiFlags; // 0x40
-    TINT m_unk44;
-    virtual ~TUnk7F2458BCBase();
-
-    void SetUnk2C30(TINT a_iUnk2C, TINT a_iUnk30)
-    {
-        m_unk2C = a_iUnk2C;
-        m_unk30 = a_iUnk30;
-    }
-};
-class TUnk7F2458BC : public TUnk7F2458BCBase { // 0x460 bytes, at AApplication+0xD0
-public:
-    TUnk7F2458BC() __asm__("fn_7F2458BC");
-    TINT m_unk4C[(0x460 - 0x4C) / 4];
-};
+#include "game/TUnk7F2458BC.h" // at AApplication+0xD0
 
 class TPString8;
 class TUnk7F03AE80Base { // vtable at 0, so the data is in the derived class

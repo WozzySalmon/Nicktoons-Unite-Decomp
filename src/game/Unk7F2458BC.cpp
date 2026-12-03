@@ -1,0 +1,92 @@
+// Unit 0x7F2458BC-0x7F245D70: the frame rate and memory display
+// (include/game/TUnk7F2458BC.h).
+
+#include <new>
+#include "toshi/TMemory.h"
+#include "toshi/TMath.h"
+#include "toshi/TStringManager.h"
+#include "game/TUnk7F2458BC.h"
+#include "game/TUnk7F2AE940.h"
+#include "game/TUnk801956C0.h"
+
+// The font code (game/Unk7F2ABEBC.cpp): the height of the text in the width.
+TFLOAT Unk7F2AD2C0(void *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth, TFLOAT a_fScale) __asm__("fn_7F2AD2C0");
+
+// The longest texts the two lines show: the display is made this big.
+static const TWCHAR *s_wszFPSSize = TS16_LITERAL("\0009\0009\0009\0009\000.\0009\0009\000 \000f\000p\000s\000");
+static const TWCHAR *s_wszMemSize = TS16_LITERAL("\0009\0009\0009\0009\0009\0009\0009\0009\0009\000 \000/\000 \0009\0009\0009\0009\0009\0009\0009\0009\0009\000 \000b\000y\000t\000e\000s\000,\000 \0009\0009\0009\0009\000|\0009\0009\0009\0009\0009\0009\0009\0009\0009\000|\0009\0009\0009\0009\0009\0009\0009\0009\0009\000");
+
+TUnk7F2458BC::TUnk7F2458BC() : m_pFPSText(TNULL), m_pMemText(TNULL), m_iFrames(0), m_fFPSTime(1.0f), m_fMemTime(0.5f)
+{
+    TFLOAT fWidth = 0.0f;
+    TFLOAT fHeight = 0.0f;
+
+    m_pFPSText = new TUnk7F2AE940();
+    m_pFPSText->SetFont(TUnk801956C0::ms_pSingleton, 0.0f);
+    m_pFPSText->SetScale(1.0f);
+    m_pFPSText->SetText(s_wszFPSSize);
+    m_pFPSText->SetAttachment(0, 0);
+    AddChildTail(m_pFPSText);
+    TFLOAT fFPSWidth = TUnk801956C0::ms_pSingleton->GetWidth(s_wszFPSSize, 1.0f);
+    m_pFPSText->SetLayoutWidth(fFPSWidth);
+    fWidth = TMath::Max(fWidth, fFPSWidth);
+    fHeight = Unk7F2AD2C0(TUnk801956C0::ms_pSingleton, s_wszFPSSize, fFPSWidth, 1.0f);
+
+    m_pMemText = new TUnk7F2AE940();
+    m_pMemText->SetFont(TUnk801956C0::ms_pSingleton, 0.0f);
+    m_pMemText->SetScale(1.0f);
+    m_pMemText->SetText(s_wszMemSize);
+    m_pMemText->SetAttachment(6, 6);
+    AddChildTail(m_pMemText);
+    TFLOAT fMemWidth = TUnk801956C0::ms_pSingleton->GetWidth(s_wszMemSize, 1.0f);
+    m_pMemText->SetLayoutWidth(fMemWidth);
+    fWidth = TMath::Max(fWidth, fMemWidth);
+    fHeight += Unk7F2AD2C0(TUnk801956C0::ms_pSingleton, s_wszMemSize, fMemWidth, 1.0f);
+
+    TUnkGUIElement::SetDimensions(fWidth, fHeight);
+}
+
+TUnk7F2458BC::~TUnk7F2458BC()
+{
+    m_pFPSText->RemoveFromParent();
+    delete m_pFPSText;
+    m_pMemText->RemoveFromParent();
+    delete m_pMemText;
+}
+
+void TUnk7F2458BC::Tick(TFLOAT a_fDeltaTime)
+{
+    UpdateFPS(a_fDeltaTime);
+    UpdateMemInfo(a_fDeltaTime);
+}
+
+void TUnk7F2458BC::UpdateFPS(TFLOAT a_fDeltaTime)
+{
+    m_iFrames++;
+    m_fFPSTime -= a_fDeltaTime;
+    if (m_fFPSTime > 0.0f)
+        return;
+
+    TStringManager::String16Format(m_wszFPS, 256, TS16_LITERAL("\000%\000.\0002\000f\000 \000f\000p\000s\000"), (TFLOAT)m_iFrames);
+    TFLOAT fWidth = TUnk801956C0::ms_pSingleton->GetWidth(m_wszFPS, 1.0f);
+    m_pFPSText->SetLayoutWidth(fWidth);
+    m_pFPSText->SetText(m_wszFPS);
+    m_iFrames = 0;
+    m_fFPSTime = 1.0f;
+}
+
+void TUnk7F2458BC::UpdateMemInfo(TFLOAT a_fDeltaTime)
+{
+    m_fMemTime -= a_fDeltaTime;
+    if (m_fMemTime > 0.0f)
+        return;
+
+    m_fMemTime = 0.5f;
+    TMemory::MemInfo oInfo;
+    TMemory::GetMemInfo(oInfo, TMemory::GetSingleton()->GetGlobalBlock());
+    TStringManager::String16Format(m_wszMem, 256, TS16_LITERAL("\000%\000i\000 \000f\000r\000e\000e\000,\000 \000%\000i\000|\000%\000i\000|\000%\000i\000"), oInfo.m_uiLogicTotalFree, oInfo.m_iNumHoles,
+                                   oInfo.m_uiSmallestHole, oInfo.m_uiLargestHole);
+    TFLOAT fWidth = TUnk801956C0::ms_pSingleton->GetWidth(m_wszMem, 1.0f);
+    m_pMemText->SetLayoutWidth(fWidth);
+    m_pMemText->SetText(m_wszMem);
+}

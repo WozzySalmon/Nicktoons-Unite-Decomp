@@ -22,6 +22,11 @@ public:
     void SetFixedSize(TINT a_iFixed, TFLOAT a_fWidth, TFLOAT a_fHeight);
     // Draws the text (a_pUnk is passed on to the font code).
     void Unk7F2AEAB8(void *a_pUnk);
+    // Inline setters (OpenBarnyard's AGUI2TextBox SetTextNoResize and the
+    // like): each marks the height to be worked out again.
+    void SetText(const TWCHAR *a_wszText) TSTRIPPED;
+    void SetScale(TFLOAT a_fScale) TSTRIPPED;
+    void SetLayoutWidth(TFLOAT a_fWidth) TSTRIPPED;
 
     void *m_pUnk4C;  // 0x4C: the text (wide characters; the vtable pointer is at 0x48)
     TINT m_iUnk50;   // 0x50: the font
@@ -30,5 +35,23 @@ public:
     TINT m_iUnk5C;   // 0x5C: 1 if the height has to be worked out again
     TINT m_iUnk60;   // 0x60: 1 if the size is the given one
 };
+
+inline void TUnk7F2AE940::SetText(const TWCHAR *a_wszText)
+{
+    m_pUnk4C = (void *)a_wszText;
+    m_iUnk5C = 1;
+}
+
+inline void TUnk7F2AE940::SetScale(TFLOAT a_fScale)
+{
+    m_fUnk54 = a_fScale;
+    m_iUnk5C = 1;
+}
+
+inline void TUnk7F2AE940::SetLayoutWidth(TFLOAT a_fWidth)
+{
+    m_fUnk34 = a_fWidth;
+    m_iUnk5C = 1;
+}
 
 #endif

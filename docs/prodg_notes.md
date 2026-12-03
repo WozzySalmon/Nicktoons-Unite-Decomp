@@ -582,3 +582,8 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 
 - `toshi/TMemory.h` defines the game's global `operator delete` inline (it calls `TFree`). A unit whose destructors free the object (`andi. r0, flag, 1; bl TFree`) must include it: without it the call goes to `__builtin_delete`, which nothing defines (ngcld resolves it to 0; `tools/check_link.py` reports it).
 - Include `toshi/TMemory.h` **before** any header whose inline code deletes something. If GCC sees a use of `operator delete` first, it later emits the inline definition as a local out-of-line function `__builtin_delete` at the end of `.text`: the object grows by one function, every later address shifts, and the build fails the `OK` check (game/Unk7F245558.cpp, the locale name table).
+
+## Addends written into data words
+
+- ProDG's assembler writes `RELA` relocations and *also* stores the addend in the relocated word of a data section: a static pointer to a string at `.rodata+0xC` holds `0x0000000C` in the object. ngcld uses only the `RELA` addend (the game links the same either way), but dtk's objects of the original hold 0 there, so objdiff counted the bytes as different and code that loads such a pointer (`lwz r0, s_wsz@sda21`) failed the strict report. `tools/prodg_cc.py` now zeroes those words after compiling (`clear_data_addends`, only `R_PPC_ADDR32` in non-code sections, only when the word equals the addend). A full rebuild with it still gives both `OK`s.
+- Wide string literals: `L"..."` makes 4-byte characters here. Write them with `TS16_LITERAL("\000a\000b\000")` (the last `\000` and the implicit terminator make the 16-bit null).

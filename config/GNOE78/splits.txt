@@ -3569,6 +3569,8 @@ game/AConsoleVar.cpp:
 
 game/Unk7F2458BC.cpp:
 	.vmtext     start:0x7F2458BC end:0x7F245D70
+	.rodata     start:0x800A9800 end:0x800A9960
+	.sdata      start:0x80195F3C end:0x80195F44
 
 game/Unk7F245D70.cpp:
 	.vmtext     start:0x7F245D70 end:0x7F246108

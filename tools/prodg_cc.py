@@ -118,6 +118,42 @@ def unit_symbols(unit):
     return names
 
 
+def clear_data_addends(obj):
+    """Zero the words under R_PPC_ADDR32 relocations in non-code sections when
+    they repeat the relocation's addend.
+
+    ProDG's assembler writes RELA relocations and also stores the addend in the
+    relocated word of data sections (a pointer to a string at .rodata+0xC holds
+    0xC). ngcld uses only the RELA addend, so the bytes make no difference to
+    the linked game, but dtk's objects of the original hold 0 there and objdiff
+    counts the difference: code that loads such a pointer then fails the strict
+    report (game/Unk7F2458BC.cpp, a static pointer to a wide string)."""
+    import struct
+    data = bytearray(obj.read_bytes())
+    if data[:4] != b"\x7fELF" or data[4] != 1 or data[5] != 2:
+        return
+    shoff, = struct.unpack_from(">I", data, 0x20)
+    shentsize, shnum = struct.unpack_from(">HH", data, 0x2E)
+    sections = [struct.unpack_from(">10I", data, shoff + i * shentsize) for i in range(shnum)]
+    changed = False
+    for sh in sections:
+        if sh[1] != 4:  # SHT_RELA
+            continue
+        target = sections[sh[7]]
+        if target[2] & 4 or target[1] != 1:  # code (SHF_EXECINSTR), or not SHT_PROGBITS
+            continue
+        for off in range(sh[4], sh[4] + sh[5], 12):
+            r_offset, r_info, r_addend = struct.unpack_from(">IIi", data, off)
+            if r_info & 0xFF != 1:  # R_PPC_ADDR32
+                continue
+            pos = target[4] + r_offset
+            if struct.unpack_from(">i", data, pos)[0] == r_addend and r_addend != 0:
+                struct.pack_into(">i", data, pos, 0)
+                changed = True
+    if changed:
+        obj.write_bytes(bytes(data))
+
+
 def main():
     args = sys.argv[1:]
     only, also, unit = None, set(), None
@@ -167,6 +203,7 @@ def main():
                 rpo.write_text("\n".join(lines) + "\n")
             else:
                 sys.exit("template repository did not settle after 20 compiles")
+            clear_data_addends(obj)
             # ProDG can exit 0 and write an object with no code at all, with no
             # message (seen when a class is defined twice in one file, e.g. a
             # local stand-in for a class a header also defines). Fail instead.
