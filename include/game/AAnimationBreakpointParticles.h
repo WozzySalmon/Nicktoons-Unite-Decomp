@@ -54,6 +54,17 @@ public:
     TUnkFxNodeB *Unk7F21D1F4(TINT a_iIndex) __asm__("fn_7F21D1F4");
     // The object of the entry with this name in the list at 0x68, as a number.
     TINT Unk7F21D230(const TCHAR *a_szName) __asm__("fn_7F21D230");
+    // Makes the material of a texture "NAME.tga" and returns the texture's
+    // record (fn_7F21D2C8; it doesn't use the manager).
+    class TUnk7F05A510 *Unk7F21D2C8(class ASysMaterial **a_ppMaterial, const TCHAR *a_szName) __asm__("fn_7F21D2C8");
+    // Adds a_fDelta to the time at 0x150 and returns 1 (fn_7F21F4C8).
+    TINT Unk7F21F4C8(TFLOAT a_fDelta) __asm__("fn_7F21F4C8");
+    // Sets the four tuning words after the manager's singleton (fn_7F21F6BC).
+    void Unk7F21F6BC(TINT a_iUnk) __asm__("fn_7F21F6BC");
+    // Loads an effect file and the library inside it (fn_7F21DF2C); the
+    // second reads the library from the properties (fn_7F21E01C).
+    TINT Unk7F21DF2C(const TCHAR *a_szFile) __asm__("fn_7F21DF2C");
+    TINT Unk7F21E01C(class PProperties &a_rProperties, TINT a_iUnk) __asm__("fn_7F21E01C");
     void Unk7F21DC90() __asm__("fn_7F21DC90");
     void Unk7F21E78C() __asm__("fn_7F21E78C");
     void Unk7F21FB20() __asm__("fn_7F21FB20");

@@ -28,7 +28,10 @@ public:
     void Unk7F22CF48(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F22CF48");
     // Sets the emitter data's 0x84 to 1 (stops the effect).
     void Unk7F22CF78() __asm__("fn_7F22CF78");
-    void Unk7F22CB78() __asm__("fn_7F22CB78"); // AWeaponBubbleWand calls it before moving the effect
+    void Unk7F22CB78() __asm__("fn_7F22CB78");
+    // Sets the system up from a record of the position, direction and flag
+    // (fn_7F22CDBC; the record is AParticleSystemCreateData).
+    void Unk7F22CDBC(class AParticleSystemCreateData &a_rData) __asm__("fn_7F22CDBC"); // AWeaponBubbleWand calls it before moving the effect
 
     TUINT8 m_aUnk0[0x10]; // 0x0..0xF
     TVector4 m_vUnk10;    // 0x10: AProjectilePocketPoofer copies a vector here

@@ -24,6 +24,10 @@ public:
     // Sets the colour of the frame (fn_7F21BED8).
     void Unk7F21BED8(TINT a_iUnk) __asm__("fn_7F21BED8");
     void Unk7F21B710(TFLOAT a_fAngle) __asm__("fn_7F21B710");
+    // Shows both pictures and places the icon at the screen's edge (fn_7F21B964).
+    void Unk7F21BBC0(TFLOAT a_fDeltaTime) __asm__("fn_7F21BBC0");
+    void Unk7F21B964(TFLOAT a_fDeltaTime) __asm__("fn_7F21B964");
+    void Unk7F21BC04(TFLOAT a_fDeltaTime) __asm__("fn_7F21BC04");
 
     TUnk7F2AE338 *m_pFrame;   // 0x4C
     TUnk7F2AE5C0 *m_pIcon;    // 0x50

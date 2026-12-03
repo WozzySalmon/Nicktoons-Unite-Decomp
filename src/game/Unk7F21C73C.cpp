@@ -2,8 +2,17 @@
 
 
 #include <new>
+#include "game/ASysShader.h"
+#include "game/ASysMaterial.h"
+#include "game/AGUITextureFactory.h"
+#include "game/ALoadingScreenState.h"
+#include "toshi/TTRB.h"
+#include "game/AParticleSystemGeneric.h"
+#include "toshi/PPropertyReader.h"
 #include "toshi/TMemory.h"
 #include "game/ALoadingScreenState.h"
+#include "toshi/TTRB.h"
+#include "toshi/PPropertyReader.h"
 #include "game/AWeaponUpgradeState.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/TUnk7F21B410.h"
@@ -199,6 +208,85 @@ TUnk7F21D4E8::~TUnk7F21D4E8()
     Unk7F21E78C();
     Unk7F21FB20();
     Shutdown();
+}
+
+TUnk7F05A510 *TUnk7F21D4E8::Unk7F21D2C8(ASysMaterial **a_ppMaterial, const TCHAR *a_szName)
+{
+    *a_ppMaterial = ASysShader::ms_pSingleton->CreateMaterial(TNULL);
+    (*a_ppMaterial)->Create(0);
+    TString8 oName;
+    oName.Format("%s.tga", a_szName);
+    TUnk7F05A510 *pTexture = TUnk7F05A498::ms_pSingleton->Unk7F05A510(oName);
+    TINT iTexture = (TINT)pTexture->m_pTexture;
+    if (iTexture == 0)
+        iTexture = TUnk80196130::ms_pSingleton->m_iUnk8;
+    (*a_ppMaterial)->m_iNumTex = 1;
+    (*a_ppMaterial)->m_pTextures[0] = (TTexture *)iTexture;
+    if (pTexture)
+        pTexture->m_iUnk18++;
+    return pTexture;
+}
+
+extern TINT lbl_80195DF4 __asm__("lbl_80195DF4");
+extern TFLOAT lbl_80195DF8 __asm__("lbl_80195DF8");
+extern TINT lbl_80195DFC __asm__("lbl_80195DFC");
+extern TINT lbl_80195E00 __asm__("lbl_80195E00");
+
+void TUnk7F21D4E8::Unk7F21F6BC(TINT a_iUnk)
+{
+    lbl_80195DF4 = a_iUnk;
+    lbl_80195E00 = m_oListD68.Count();
+    lbl_80195DF8 = 0.7f;
+    lbl_80195DFC = 2000;
+}
+
+extern void *Unk7F0067F4(TTRB::AllocType, TUINT32, TINT16, TUINT32, void *) __asm__("fn_7F0067F4");
+extern void Unk7F006820(TTRB::AllocType, void *, TINT16, TUINT32, void *) __asm__("fn_7F006820");
+
+// Loads an effect file: its "Main" symbol is the table of properties.
+TINT TUnk7F21D4E8::Unk7F21DF2C(const TCHAR *a_szFile)
+{
+    TTRB trb;
+    trb.SetMemoryFunctions(Unk7F0067F4, Unk7F006820, TNULL);
+    if (trb.Load(a_szFile, 0) == 0) {
+        void *pSymbol = trb.GetSymbolAddress("Main");
+        if (pSymbol) {
+            PProperties oProperties;
+            if (PProperties::Unk7F2854F0(pSymbol, oProperties))
+                return Unk7F21E01C(oProperties, 1);
+        }
+    }
+    return 0;
+}
+
+// The record that sets an effect up (its class is in game/Unk7F22C4AC.cpp,
+// 0x3C bytes).
+class AParticleSystemCreateData : public TObject {
+public:
+    AParticleSystemCreateData(const TVector4 &a_rcPosition, const TVector4 &a_rcDirection, TINT a_iUnk)
+        __asm__("fn_7F22C5B0");
+    virtual ~AParticleSystemCreateData();
+
+    TUINT8 m_aUnk[0x3C - sizeof(TObject)];
+};
+
+AParticleSystemGeneric *TUnk7F21D4E8::Unk7F21D4E8(const TPString8 &a_rName, const TVector4 &a_rcPosition,
+                                                  const TVector4 &a_rcDirection, TBOOL a_bUnk)
+{
+    const TCHAR *szType = "ParticleSystemType";
+    TUnkFxObjC *pObj = Unk7F21D3C0(szType, (const TCHAR *)*(const TString8 *)a_rName);
+    if (pObj == TNULL)
+        return TNULL;
+    AParticleSystemCreateData oData(a_rcPosition, a_rcDirection, a_bUnk);
+    AParticleSystemGeneric *pSystem = (AParticleSystemGeneric *)((TUINT8 *)pObj + 0x30);
+    pSystem->Unk7F22CDBC(oData);
+    return pSystem;
+}
+
+TINT TUnk7F21D4E8::Unk7F21F4C8(TFLOAT a_fDelta)
+{
+    m_fUnk150 += a_fDelta;
+    return 1;
 }
 
 TUnkFxNodeE *TUnkFxNodeB::FindE(const TCHAR *a_szName)

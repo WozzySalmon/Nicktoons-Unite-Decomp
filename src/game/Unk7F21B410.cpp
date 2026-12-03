@@ -2,6 +2,12 @@
 
 
 #include <new>
+#include "toshi/TMath.h"
+#include "toshi/TVector2.h"
+#include "game/APlayerEntity.h"
+#include "game/AApplication.h"
+#include "toshi/TRenderInterface.h"
+#include "game/ALetterBoxHudElement.h"
 #include "toshi/TMemory.h"
 #include "game/ALoadingScreenState.h"
 #include "game/AWeaponUpgradeState.h"
@@ -71,6 +77,101 @@ TUnk7F21B410::~TUnk7F21B410()
     m_pIcon->RemoveFromParent();
     delete m_pIcon;
     RemoveFromParent();
+}
+
+void TUnk7F21B410::Unk7F21B710(TFLOAT a_fAngle)
+{
+    TVector2 *pCorners = (TVector2 *)m_pFrame->m_pFloats54;
+    pCorners[0].Set(m_fUnk64 * -7.5f, m_fUnk64 * 10.0f);
+    pCorners[1].Set(m_fUnk64 * 7.5f, m_fUnk64 * 10.0f);
+    pCorners[2].Set(m_fUnk64 * -7.5f, m_fUnk64 * 15.0f + m_fUnk64 * 10.0f);
+    pCorners[3].Set(m_fUnk64 * 7.5f, m_fUnk64 * 15.0f + m_fUnk64 * 10.0f);
+    for (TINT i = 0; i < 4; i++)
+        pCorners[i].Rotate(a_fAngle);
+    m_fUnk60 = TMath::Max(m_fUnk64 * 15.0f * 2.0f, (m_fUnk64 * 15.0f + m_fUnk64 * 10.0f) * 2.0f);
+    SetDimensions(m_fUnk60, m_fUnk60);
+    m_pIcon->SetDimensions(m_fUnk54 * m_fUnk64, m_fUnk58 * m_fUnk64);
+}
+
+void TUnk7F21B410::Tick(TFLOAT a_fDeltaTime)
+{
+    // BLOCKED(header): the original passes no argument to slot 49 (no li r4).
+    if (m_pOwner->Unk7F0846A4(TNULL) && ((APlayerEntity *)m_pOwner)->m_uiFlags528) {
+        m_uiFlags &= ~1u;
+    } else {
+        if (m_iUnk6C == 1)
+            m_uiFlags |= 1;
+        else
+            m_uiFlags &= ~1u;
+        if (!(m_pOwner->m_ucUnkB8 & 0x10)) {
+            m_fUnk64 = 1.0f;
+            Unk7F21BBC0(a_fDeltaTime);
+        } else {
+            m_fUnk64 = 0.8f;
+            Unk7F21BC04(a_fDeltaTime);
+        }
+    }
+}
+
+void TUnk7F21B410::Unk7F21BBC0(TFLOAT a_fDeltaTime)
+{
+    m_pFrame->m_uiFlags |= 1;
+    m_pIcon->m_uiFlags |= 1;
+    Unk7F21B964(a_fDeltaTime);
+}
+
+void Unk7F082C48(TVector4 *a_pOut, ANTWorldEntity *a_pEntity) __asm__("fn_7F082C48");
+extern const TFLOAT lbl_801984C8;
+extern const TFLOAT lbl_801984CC;
+
+void TUnk7F21B410::Unk7F21B964(TFLOAT)
+{
+    TVector2 vScreen;
+    TVector4 vPos;
+    Unk7F082C48(&vPos, m_pOwner);
+    vPos.y -= 0.5f;
+    TINT iRegion = TUnk7F055728::ms_pSingleton->Unk7F056B20(&vPos, (TVector4 *)&vScreen, m_fUnk60 * 0.5f,
+                                                           m_fUnk60 * 0.5f, m_fUnk60 * 0.5f, m_fUnk60 * 0.5f);
+    static TFLOAT s_fUnk = lbl_801984CC * 0.5f;
+    switch (iRegion) {
+    case 0:
+    case 4:
+        Unk7F21B710(0.0f);
+        break;
+    case 1:
+        Unk7F21B710(-lbl_801984CC);
+        break;
+    case 2:
+        Unk7F21B710(lbl_801984CC);
+        break;
+    case 3:
+        Unk7F21B710(-lbl_801984C8);
+        break;
+    case 5:
+        Unk7F21B710(-lbl_801984CC - s_fUnk);
+        break;
+    case 6:
+        Unk7F21B710(lbl_801984CC + s_fUnk);
+        break;
+    case 7:
+        Unk7F21B710(-s_fUnk);
+        break;
+    case 8:
+        Unk7F21B710(s_fUnk);
+        break;
+    default:
+        m_pIcon->m_uiFlags &= ~1u;
+        m_pFrame->m_uiFlags &= ~1u;
+        break;
+    }
+    TRenderDisplayMode *pMode = TRenderInterface::ms_pSingleton->Unk09();
+    TFLOAT fWidth, fHeight;
+    TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    TFLOAT fScaleX = fWidth / (TFLOAT)((TINT *)pMode)[0];
+    TFLOAT fScaleY = fHeight / (TFLOAT)((TINT *)pMode)[1];
+    vScreen.x *= fScaleX;
+    vScreen.y *= fScaleY;
+    Unk7F2AC944(vScreen.x, vScreen.y, 0.0f);
 }
 
 void TUnk7F21B410::Render()

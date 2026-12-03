@@ -20,6 +20,11 @@ public:
     void SetColourA(TUINT32 a_uiColour) __asm__("fn_7F21B368");
     void SetColourB(TUINT32 a_uiColour) __asm__("fn_7F21B390");
     void Unk7F21AF44(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight) __asm__("fn_7F21AF44");
+    // Place icon a_iIcon: a side piece (fn_7F21A918 horizontal, fn_7F21AAD4
+    // vertical) between the pieces a_iIconB and a_iIconC.
+    void Unk7F21A918(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk, TFLOAT a_fPos) __asm__("fn_7F21A918");
+    void Unk7F21AAD4(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk, TFLOAT a_fPos) __asm__("fn_7F21AAD4");
+    void Unk7F21ACAC(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT a_iUnk4, TINT a_iUnk5, TFLOAT a_fUnk) __asm__("fn_7F21ACAC");
     void Unk7F21B3FC() __asm__("fn_7F21B3FC");
     void Unk7F21B3A4() __asm__("fn_7F21B3A4");
     void Unk7F21B3D0() __asm__("fn_7F21B3D0");

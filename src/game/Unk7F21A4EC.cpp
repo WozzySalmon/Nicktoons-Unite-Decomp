@@ -2,6 +2,7 @@
 
 
 #include <new>
+#include "game/TUnk7F2AECAC.h"
 #include "toshi/TMemory.h"
 #include "game/ALoadingScreenState.h"
 #include "game/AWeaponUpgradeState.h"
@@ -75,6 +76,49 @@ TUnk7F21A4EC::TUnk7F21A4EC(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98
 
     m_pUnk9C = new TUnkGUIElement();
     AddChildTail(m_pUnk9C);
+}
+
+void TUnk7F21A4EC::Unk7F21A918(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk,
+                               TFLOAT a_fPos)
+{
+    TUnk7F2AECAC *pEntry = m_apEntry[a_iIcon];
+    TUnk7F2AECAC *pEntryB = m_apEntry[a_iIconB];
+    TUnk7F2AECAC *pEntryC = m_apEntry[a_iIconC];
+    TFLOAT fHeight = (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C);
+    TFLOAT fWidthB = (TFLOAT)(pEntryB->m_iUnk10 - pEntryB->m_iUnk08);
+    TFLOAT fWidthC = (TFLOAT)(pEntryC->m_iUnk10 - pEntryC->m_iUnk08);
+    TFLOAT fPos = a_fPos * 0.5f;
+    TFLOAT fY0 = 0.0f;
+    TFLOAT fY1 = 0.0f;
+    if (a_iUnk != 0)
+        fPos -= m_fUnkA8 * 10.0f;
+    if (a_iFlip != 0)
+        fY0 = fHeight;
+    else
+        fY1 = -fHeight;
+    if (a_iFlip != 0) {
+        fY0 += *(TFLOAT *)((TUINT8 *)m_ppUnkA4 + 0x44);
+        fY1 += *(TFLOAT *)((TUINT8 *)m_ppUnkA4 + 0x44);
+    } else {
+        fY0 -= *(TFLOAT *)((TUINT8 *)m_ppUnkA4 + 0x44);
+        fY1 -= *(TFLOAT *)((TUINT8 *)m_ppUnkA4 + 0x44);
+    }
+    TFLOAT *pXY = m_apIcon[a_iIcon]->m_pFloats54;
+    TFLOAT fRight = fPos - fWidthC;
+    TFLOAT fLeft = fWidthB - fPos;
+    pXY[7] = fY0;
+    pXY[3] = fY1;
+    pXY[4] = fLeft;
+    pXY[6] = fRight;
+    pXY[0] = fLeft;
+    pXY[1] = fY1;
+    pXY[2] = fRight;
+    pXY[5] = fY0;
+    TFLOAT *pUV = m_apIcon[a_iIcon]->m_pFloats58;
+    ((TVector2 *)&pUV[0])->Set(((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk1C)->x, ((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk1C)->y);
+    ((TVector2 *)&pUV[2])->Set(((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk24)->x, ((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk24)->y);
+    ((TVector2 *)&pUV[4])->Set(((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk34)->x, ((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk34)->y);
+    ((TVector2 *)&pUV[6])->Set(((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk2C)->x, ((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk2C)->y);
 }
 
 void TUnk7F21A4EC::SetColourA(TUINT32 a_uiColour)
