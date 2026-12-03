@@ -78,7 +78,7 @@ ASSeqState::~ASSeqState()
     m_oUnk318.Unk7F2AE610(2);
     for (TINT i = 3; i >= 0; i--)
         (&m_aUnk158[i])->~TUnk7F2AE5C0();
-    m_oUnkD0.Unk7F218CDC(2);
+    m_oUnkD0.~TUnk7F218C84();
     m_oLetterBox.~ALetterBoxHudElement();
     m_oUnk5C.~TString8();
     ms_pSingleton = TNULL;

@@ -24,6 +24,8 @@ class TUnk7F1D2778;
 // original leaves f1 alone), so they call it through this other prototype.
 class TUnk7F21A4EC_NoScale : public TUnk7F21A4EC {
 public:
+    // Never run: the picture is made with TMalloc and Create.
+    TUnk7F21A4EC_NoScale() : TUnk7F21A4EC(0, 0, 0, 0, TNULL) {}
     void Create(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, void *a_pUnk) __asm__("fn_7F21A4EC");
 };
 
