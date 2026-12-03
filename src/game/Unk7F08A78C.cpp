@@ -2,15 +2,26 @@
 // TUnk7F08861C (include/game/TUnk7F08861C.h).
 
 #include <new>
+#include "toshi/Defines.h"
+
+// The original's .rodata has an empty string between "bad_alloc" and the
+// "[ERROR]..." text: a function the linker removed.
+const char *Unk7F08A78CStripped() TSTRIPPED;
+const char *Unk7F08A78CStripped() { return ""; }
+
 #include "game/TUnk7F08A78C.h"
 #include "game/ANTWorldEntity.h"
-#include "game/ADanny.h"
 #include "game/AEnemy.h"
 #include "game/AJellyFishHarvester.h"
 #include "game/TUnk80195C40.h"
 #include "game/TUnk80195D14.h"
 #include "game/TUnk8019599C.h"
 #include "toshi/TMemory.h"
+
+// ADanny::ms_oClass. Not through game/ADanny.h: its headers leave the
+// TUnk800A6170 effect names in this unit's .rodata, which the original's
+// doesn't have.
+extern TClass g_oDannyClass __asm__("_6ADanny.ms_oClass");
 
 // The 0x50-byte object slot 4 allocates (constructor fn_7F089CDC, in the
 // next unit).
@@ -45,10 +56,6 @@ void *TUnk7F08A78C::Unk4()
     return new TUnk7F089CDC;
 }
 
-TINT TUnk7F08A78C::Unk3() { return 1; }
-
-TINT TUnk7F08A78C::Unk8() { return 5; }
-
 TINT TUnk7F08A78C::Unk5()
 {
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
@@ -62,24 +69,21 @@ TINT TUnk7F08A78C::Unk5()
 
 TINT TUnk7F08A78C::Unk10(ANTWorldEntity &a_rTarget)
 {
-    TINT iResult;
-    if (a_rTarget.IsA(&ADanny::ms_oClass)) {
-        iResult = 0;
-    } else if (a_rTarget.IsA(&AEnemy::ms_oClass)) {
+    if (a_rTarget.IsA(&g_oDannyClass))
+        return 0;
+    if (a_rTarget.IsA(&AEnemy::ms_oClass)) {
         AEnemy &rEnemy = (AEnemy &)a_rTarget;
-        if (a_rTarget.IsA(&AJellyFishHarvester::ms_oClass) && !rEnemy.Unk7F084688()) {
-            iResult = a_rTarget.Unk7F08466C() == 0 ? 2 : 0;
-        } else if (!rEnemy.Unk7F0C0840()) {
-            iResult = 0;
-        } else if (rEnemy.Unk7F084688()) {
-            iResult = 0;
-        } else if (rEnemy.Unk7F084674()) {
-            iResult = 0;
-        } else {
-            iResult = rEnemy.Unk7F084664() ? 2 : 0;
+        if (a_rTarget.IsA(&AJellyFishHarvester::ms_oClass) && !rEnemy.Unk7F084688())
+            return a_rTarget.Unk7F08466C() == 0 ? 2 : 0;
+        if (rEnemy.Unk7F0C0840()) {
+            if (!rEnemy.Unk7F084688())
+                return !rEnemy.Unk7F084674() && rEnemy.Unk7F084664() ? 2 : 0;
         }
-    } else {
-        iResult = a_rTarget.Unk7F084664() ? 2 : 0;
+        return 0;
     }
-    return iResult;
+    return a_rTarget.Unk7F084664() ? 2 : 0;
 }
+
+TINT TUnk7F08A78C::Unk8() { return 5; }
+
+TINT TUnk7F08A78C::Unk3() { return 1; }
