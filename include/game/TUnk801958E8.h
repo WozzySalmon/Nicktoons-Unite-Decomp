@@ -31,6 +31,7 @@ public:
         ~Iterator() {}
         TBOOL operator!=(const Iterator &a_rOther) const { return m_pNode != a_rOther.m_pNode; }
         void operator++(int) { m_pNode = m_pNode->m_pNext; }
+        TUnk7F068444 *operator*() const { return (TUnk7F068444 *)m_pNode; }
         T2GenericDList::Node *m_pNode;
     };
     Iterator Begin() const __asm__("fn_7F0649C8");

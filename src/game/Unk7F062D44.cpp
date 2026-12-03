@@ -429,11 +429,13 @@ TUnk7F068444 *TUnk801958E8::Unk7F062DA0(const TVector4 &a_rcUnk, void *a_pUnk, v
         }
     }
     if ((a_iUnk & 1) == 0) {
-        TFLOAT *pfMax = &pBox->y;
-        if (!(pBox->y >= pBox->z))
-            pfMax = &pBox->z;
+        TFLOAT *pfY = &pBox->y;
+        TFLOAT *pfZ = &pBox->z;
+        TFLOAT *pfMax = pfY;
+        if (!(*pfY >= *pfZ))
+            pfMax = pfZ;
         TFLOAT *pfRadius = &pBox->x;
-        if (!(pBox->x >= *pfMax))
+        if (!(*pfRadius >= *pfMax))
             pfRadius = pfMax;
         TUINT32 uiCount;
         AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&a_rcUnk, &uiCount, TNULL, 0, 0x1F4, 0, *pfRadius);
@@ -507,7 +509,7 @@ void TUnk801958E8::Unk7F064734(void *a_pCache, void *a_pQuery, TINT a_iUnk)
         TUnk7F068444List::Iterator itNode = m_oList.Begin();
         TUnk7F068444List::Iterator itEnd = m_oList.End();
         for (; itNode != itEnd; itNode++) {
-            TUnk7F068444 *pNode = (TUnk7F068444 *)itNode.m_pNode;
+            TUnk7F068444 *pNode = *itNode;
             if (pQuery->m_pUnk3C != pNode) {
                 TBOOL bMask = (pNode->m_iUnk38 & pQuery->m_iUnk34) != 0;
                 if (bMask) {
@@ -523,10 +525,11 @@ void TUnk801958E8::Unk7F064734(void *a_pCache, void *a_pQuery, TINT a_iUnk)
     }
     if ((pQuery->m_iUnk30 & 1) == 0) {
         TFLOAT *pfMax = &pExtents->y;
-        if (!(pExtents->y >= pExtents->z))
-            pfMax = &pExtents->z;
+        TFLOAT *pfZ = &pExtents->z;
+        if (!(*pfMax >= *pfZ))
+            pfMax = pfZ;
         TFLOAT *pfRadius = &pExtents->x;
-        if (!(pExtents->x >= *pfMax))
+        if (!(*pfRadius >= *pfMax))
             pfRadius = pfMax;
         TUINT32 uiCount;
         AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(pCentre, &uiCount, pQuery->m_pUnk40, 0, 0x1F4, 0, *pfRadius * 1.414f);
