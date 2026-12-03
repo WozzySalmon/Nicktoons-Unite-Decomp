@@ -4,21 +4,67 @@
 #include "game/TUnkGUIElement.h"
 
 // The front-end element class that the vtable lbl_800A4F00 belongs to (its
-// code is at the start of game/Unk7F21863C.cpp). Its base (constructor
-// fn_7F20DA24, destructor fn_7F20DAE8, Tick fn_7F20DB18) is still the
-// original's code and adds slots 11 to 17.
+// code is at the start of game/Unk7F21863C.cpp). Its base TUnk7F20DA24
+// (code in game/Unk7F202744.cpp) is a colour and alpha animation: it fades
+// the colour from m_uiColourCurrent towards what Unk12 returns, and the
+// alpha up or down by a speed. It adds slots 11 to 17.
 class TUnk7F20DA24 : public TUnkGUIElement {
 public:
+    TUnk7F20DA24() __asm__("fn_7F20DA24");
     virtual ~TUnk7F20DA24();
-    virtual void Unk11() __asm__("fn_7F20DDE4");
-    virtual void Unk12() __asm__("fn_7F20E22C");
+    // Slot 1 (fn_7F20DB18): steps the colour and alpha animations.
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F20DB18");
+    // Sets the colour (0xRRGGBBAA).
+    virtual void Unk11(TUINT32 a_uiColour) __asm__("fn_7F20DDE4");
+    // The colour to fade to; this one calls itself.
+    virtual TUINT32 Unk12() __asm__("fn_7F20E22C");
+    // Tells the owner (m_pOwner) that the colour animation ended.
     virtual void Unk13() __asm__("fn_7F20DDEC");
-    virtual void Unk14() __asm__("fn_7F20DE2C");
-    virtual void Unk15() __asm__("fn_7F20DFE8");
-    virtual void Unk16() __asm__("fn_7F20E008");
-    virtual void Unk17() __asm__("fn_7F20DE94");
+    // Sets the alpha animation: running, instant start, direction.
+    virtual void Unk14(TINT a_iRunning, TINT a_iInstant, TINT a_iDown) __asm__("fn_7F20DE2C");
+    virtual void Unk15(TFLOAT a_fAlpha) __asm__("fn_7F20DFE8");
+    virtual TFLOAT Unk16() __asm__("fn_7F20E008");
+    // Steps the alpha animation.
+    virtual void Unk17(TFLOAT a_fDeltaTime) __asm__("fn_7F20DE94");
 
-    TUINT8 m_aUnk4C[0x68]; // 0x4C..0xB3
+    // Starts (a_iActive) or stops the colour animation from the base colour.
+    void Unk7F20DC08(TINT a_iActive, TINT a_iLoop) __asm__("fn_7F20DC08");
+    // The same from a given colour.
+    void Unk7F20DC74(TINT a_iActive, TUINT32 a_uiColour, TINT a_iLoop) __asm__("fn_7F20DC74");
+    void Unk7F20DCDC(TFLOAT a_fDeltaTime) __asm__("fn_7F20DCDC");
+    void Unk7F20DE58() __asm__("fn_7F20DE58");
+    void Unk7F20E028(TFLOAT a_fDeltaTime) __asm__("fn_7F20E028");
+    void Unk7F20E10C() __asm__("fn_7F20E10C");
+    void Unk7F20E14C(TFLOAT a_fScale) __asm__("fn_7F20E14C");
+    void Unk7F20E1F0(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fC) __asm__("fn_7F20E1F0");
+    void Unk7F20E200(TINT a_iUnk) __asm__("fn_7F20E200");
+
+    TINT m_iUnk4C;             // 0x4C: the colour animation is running
+    TINT m_iUnk50;             // 0x50: it loops
+    TFLOAT m_fUnk54;           // 0x54: its speed
+    TUINT32 m_uiUnk58;         // 0x58: the colour now
+    TUINT32 m_uiUnk5C;         // 0x5C: the base colour
+    TUINT32 m_uiUnk60;         // 0x60
+    TFLOAT m_fUnk64;           // 0x64
+    TFLOAT m_fUnk68;           // 0x68
+    TINT m_iUnk6C;             // 0x6C
+    TINT m_iUnk70;             // 0x70: 1 when the alpha is faded as well
+    TFLOAT m_fUnk74;           // 0x74
+    TINT m_iUnk78;             // 0x78: the alpha animation is running
+    TFLOAT m_fUnk7C;           // 0x7C
+    TFLOAT m_fUnk80;           // 0x80: its speed
+    TFLOAT m_fUnk84;           // 0x84
+    TINT m_iUnk88;             // 0x88: 1 fades down
+    TFLOAT m_fUnk8C;           // 0x8C
+    TINT m_iUnk90;             // 0x90
+    TINT m_iUnk94;             // 0x94: the second animation is running
+    TINT m_iUnk98;             // 0x98
+    TFLOAT m_fUnk9C;           // 0x9C
+    TFLOAT m_fUnkA0;           // 0xA0
+    TFLOAT m_fUnkA4;           // 0xA4
+    TFLOAT m_fUnkA8;           // 0xA8
+    TFLOAT m_fUnkAC;           // 0xAC
+    TUnk7F20DA24 *m_pUnkB0;    // 0xB0: the owner
 };
 
 class TUnk7F219FDC : public TUnk7F20DA24 {

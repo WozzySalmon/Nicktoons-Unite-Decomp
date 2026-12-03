@@ -124,9 +124,12 @@ public:
 class TUnk7F2AE5C0 : public TUnkGUIElement {
 public:
     TUnk7F2AE5C0() __asm__("fn_7F2AE5C0");
+    // fn_7F2AE610, renamed so that classes with a picture member call it.
+    virtual ~TUnk7F2AE5C0();
     // The constructor returns the object it initialises (fn_7F2AE5C0).
     TUnk7F2AE5C0 *Init() __asm__("fn_7F2AE5C0");
     void Unk7F2AE64C(TINT a_iValue) __asm__("fn_7F2AE64C");
+    void Unk7F2AE78C() __asm__("fn_7F2AE78C");
     // Gets and sets the picture's four corners' texture coordinates.
     void Unk7F2AE748(TVector2 *a_pUV0, TVector2 *a_pUV1, TVector2 *a_pUV2, TVector2 *a_pUV3) __asm__("fn_7F2AE748");
     void Unk7F2AE6CC(const TVector2 *a_pUV0, const TVector2 *a_pUV1, const TVector2 *a_pUV2,

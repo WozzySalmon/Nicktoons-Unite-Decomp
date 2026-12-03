@@ -63,7 +63,7 @@ void Unk7F1CAAEC(void *a_pState, void *a_pEvent) __asm__("fn_7F1CAAEC");
 void Unk7F1C7134(TVector4 *a_pOut, TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C7134");
 void Unk7F218080(void *a_pUnk1, TUnk7F2AE5C0 *a_pUnk2) __asm__("fn_7F218080");
 void Unk7F2AF2A4(const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("fn_7F2AF2A4");
-void Unk7F2AE610(TUnk7F2AE5C0 *a_pObject) __asm__("fn_7F2AE610");
+void Unk7F2AE610(TUnk7F2AE5C0 *a_pObject) __asm__("_._12TUnk7F2AE5C0");
 TUnk7F071634 *Unk7F06FB78(void *a_pWorld) __asm__("fn_7F06FB78");
 void Unk7F070F60(TUnk7F071634 *a_pObject, AFreeCamera *a_pCamera) __asm__("fn_7F070F60");
 void Unk7F0710C4(TUnk7F071634 *a_pObject, APlayerEntity **a_pPlayers) __asm__("fn_7F0710C4");

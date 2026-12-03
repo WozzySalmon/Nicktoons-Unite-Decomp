@@ -7,6 +7,9 @@
 #include "game/ALoadingScreenState.h"
 #include "game/TUnk7F202744.h"
 #include "game/TUnk7F2029D8.h"
+#include "game/TUnk7F219FDC.h"
+#include "game/TUnk7F20E260.h"
+#include "game/TUnk7F20E4B0.h"
 #include "game/TUnk7F2AE338.h"
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
@@ -272,4 +275,319 @@ void TUnk7F203068::SetVisible(TBOOL a_bVisible)
         return;
     }
     m_pText->m_iUnk3C = 0x7F7F7FFF;
+}
+
+// ---- TUnk7F20DA24: the base of the animated front-end elements ----
+
+// Steps a colour towards a target by a_fStep (alpha too when a_iAlpha is 1);
+// TTRUE when it is there. Compares two colours.
+TINT Unk7F20A09C(TUINT32 a_uiTarget, TUINT32 a_uiColour, TUINT32 *a_puiOut, TINT a_iAlpha, TFLOAT a_fStep) __asm__("fn_7F20A09C");
+TINT Unk7F20A424(TUINT32 a_uiColour1, TUINT32 a_uiColour2, TINT a_iAlpha) __asm__("fn_7F20A424");
+
+TUnk7F20DA24::TUnk7F20DA24()
+{
+    m_iUnk4C = 0;
+    m_iUnk50 = 0;
+    m_fUnk54 = 1.0f;
+    m_uiUnk58 = 0xFF;
+    m_uiUnk5C = 0xFF;
+    m_uiUnk60 = -1;
+    m_fUnk64 = 0.0f;
+    m_fUnk68 = 0.0f;
+    m_iUnk6C = 0;
+    m_iUnk70 = 0;
+    m_fUnk74 = 0.0f;
+    m_iUnk78 = 0;
+    m_fUnk7C = 0.0f;
+    m_fUnk80 = 1.0f;
+    m_fUnk84 = 0.0f;
+    m_iUnk88 = 1;
+    m_fUnk8C = 1.0f;
+    m_iUnk90 = 1;
+    m_iUnk94 = 0;
+    m_iUnk98 = 0;
+    m_fUnk9C = 1.0f;
+    m_fUnkA0 = 1.0f;
+    m_fUnkA4 = 1.0f;
+    m_fUnkA8 = 0.0f;
+    m_fUnkAC = 1.0f;
+    m_pUnkB0 = TNULL;
+}
+
+TUnk7F20DA24::~TUnk7F20DA24()
+{
+}
+
+void TUnk7F20DA24::Tick(TFLOAT a_fDeltaTime)
+{
+    TUnkGUIElement::Tick(a_fDeltaTime);
+    if (m_iUnk4C == 1) {
+        if (m_iUnk6C == 1) {
+            if (!(m_fUnk64 >= m_fUnk68))
+                m_fUnk64 += a_fDeltaTime;
+            else
+                m_iUnk6C = 0;
+        } else {
+            Unk7F20DCDC(a_fDeltaTime);
+        }
+    }
+    if (m_fUnk7C < 0.0f || (m_fUnk7C -= a_fDeltaTime, !(m_fUnk7C >= 0.0f))) {
+        if (m_iUnk78 == 1)
+            Unk17(a_fDeltaTime);
+    }
+    if (m_iUnk94 == 1)
+        Unk7F20E028(a_fDeltaTime);
+}
+
+void TUnk7F20DA24::Unk7F20DC08(TINT a_iActive, TINT a_iLoop)
+{
+    TINT iLoop = 0;
+    m_iUnk4C = a_iActive;
+    m_uiUnk58 = m_uiUnk5C;
+    if (a_iLoop != 0 && a_iActive != 0)
+        iLoop = 1;
+    m_iUnk50 = iLoop;
+    if (a_iActive == 0) {
+        m_iUnk6C = a_iActive;
+        Unk13();
+    }
+}
+
+void TUnk7F20DA24::Unk7F20DC74(TINT a_iActive, TUINT32 a_uiColour, TINT a_iLoop)
+{
+    m_uiUnk58 = a_uiColour;
+    TINT iLoop = 0;
+    m_iUnk4C = a_iActive;
+    if (a_iLoop != 0 && a_iActive != 0)
+        iLoop = 1;
+    m_iUnk50 = iLoop;
+    if (a_iActive == 0) {
+        m_iUnk6C = a_iActive;
+        Unk13();
+    }
+}
+
+void TUnk7F20DA24::Unk7F20DCDC(TFLOAT a_fDeltaTime)
+{
+    TUINT32 uiColour;
+    TINT iDone = Unk7F20A09C(Unk12(), m_uiUnk58, &uiColour, m_iUnk70, a_fDeltaTime * m_fUnk54);
+    Unk11(uiColour);
+    if (iDone == 1) {
+        if (Unk7F20A424(m_uiUnk60, m_uiUnk58, m_iUnk70) != 1) {
+            TINT iSame = Unk7F20A424(uiColour, m_uiUnk58, m_iUnk70);
+            if (iSame == 1) {
+                m_iUnk6C = iSame;
+                m_uiUnk58 = m_uiUnk60;
+                m_fUnk64 = 0.0f;
+                return;
+            }
+        }
+        if (m_iUnk50 == 0) {
+            m_iUnk4C = m_iUnk50;
+            Unk13();
+        }
+        m_uiUnk58 = m_uiUnk5C;
+    }
+}
+
+void TUnk7F20DA24::Unk11(TUINT32 a_uiColour)
+{
+    m_iUnk3C = a_uiColour;
+}
+
+TUINT32 TUnk7F20DA24::Unk12()
+{
+    return Unk12();
+}
+
+void TUnk7F20DA24::Unk13()
+{
+    if (m_pUnkB0)
+        m_pUnkB0->Unk13();
+}
+
+void TUnk7F20DA24::Unk14(TINT a_iRunning, TINT a_iInstant, TINT a_iDown)
+{
+    m_iUnk78 = a_iRunning;
+    m_iUnk88 = a_iDown;
+    if (a_iInstant == 0) {
+        m_fUnk7C = m_fUnk84;
+        return;
+    }
+    m_fUnk7C = 0.0f;
+}
+
+void TUnk7F20DA24::Unk7F20DE58()
+{
+    Unk15(1.0f);
+}
+
+void TUnk7F20DA24::Unk17(TFLOAT a_fDeltaTime)
+{
+    TINT iRunning = 0;
+    TFLOAT fAlpha = 0.0f;
+    if (m_iUnk88 == 1)
+        fAlpha = Unk16() - a_fDeltaTime * m_fUnk80;
+    else
+        fAlpha = a_fDeltaTime * m_fUnk80 + Unk16();
+    TMath::Clip(fAlpha, 0.0f, 1.0f);
+    if (m_iUnk88 == 1) {
+        if (!(fAlpha < m_fUnk74)) {
+            Unk15(fAlpha);
+            if (!(fAlpha < m_fUnk74) && fAlpha != 0.0f)
+                iRunning = 1;
+        }
+    } else if (!(fAlpha > m_fUnk74)) {
+        Unk15(fAlpha);
+        if (!(fAlpha > m_fUnk74) && fAlpha != 1.0f)
+            iRunning = 1;
+    }
+    m_iUnk78 = iRunning;
+}
+
+void TUnk7F20DA24::Unk15(TFLOAT a_fAlpha)
+{
+    SetAlpha(a_fAlpha);
+}
+
+TFLOAT TUnk7F20DA24::Unk16()
+{
+    return GetAlpha();
+}
+
+void TUnk7F20DA24::Unk7F20E028(TFLOAT a_fDeltaTime)
+{
+    if (m_iUnk90 == 1)
+        m_fUnk8C = a_fDeltaTime * m_fUnkA0 + m_fUnk8C;
+    else
+        m_fUnk8C = m_fUnk8C - a_fDeltaTime * m_fUnkA0;
+    if (m_iUnk98 == 1 && m_iUnk90 == 0 && !(m_fUnk8C > m_fUnk9C)) {
+        Unk7F20E10C();
+        return;
+    }
+    if (!(m_fUnk8C <= m_fUnkA4))
+        m_iUnk90 = 0;
+    if (!(m_fUnk8C >= m_fUnkA8))
+        m_iUnk90 = 1;
+    TMath::Clip(m_fUnk8C, m_fUnkA8, m_fUnkA4);
+    Unk7F20E14C(m_fUnk8C);
+}
+
+void TUnk7F20DA24::Unk7F20E1F0(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fC)
+{
+    m_fUnk9C = a_fA;
+    m_fUnkA8 = a_fB;
+    m_fUnkA4 = a_fC;
+}
+
+void TUnk7F20DA24::Unk7F20E200(TINT a_iUnk)
+{
+    m_iUnk94 = a_iUnk;
+    if (a_iUnk == 0)
+        Unk7F20E10C();
+}
+
+// ---- TUnk7F20E260: an animated picture ----
+
+TUnk7F20E260::TUnk7F20E260()
+{
+}
+
+TUnk7F20E260::~TUnk7F20E260()
+{
+}
+
+void TUnk7F20E260::Tick(TFLOAT a_fDeltaTime)
+{
+    TUnk7F20DA24::Tick(a_fDeltaTime);
+    m_oPicture.TUnkGUIElement::Tick(a_fDeltaTime);
+}
+
+void TUnk7F20E260::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+{
+    m_oPicture.Unk7F2AC9C4(a_rfWidth, a_rfHeight);
+}
+
+void TUnk7F20E260::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
+{
+    m_oPicture.Unk7F2AC9D8(a_fWidth, a_fHeight);
+    Unk7F2AC9D8(a_fWidth, a_fHeight);
+}
+
+void TUnk7F20E260::Render()
+{
+    m_oPicture.Unk7F2AE78C();
+    TUnkGUIElement::Render();
+}
+
+void TUnk7F20E260::Unk11(TUINT32 a_uiColour)
+{
+    m_oPicture.m_iUnk3C = a_uiColour;
+    TUnk7F20DA24::Unk11(a_uiColour);
+}
+
+TUINT32 TUnk7F20E260::Unk12()
+{
+    return m_oPicture.m_iUnk3C;
+}
+
+void TUnk7F20E260::Unk15(TFLOAT a_fAlpha)
+{
+    m_oPicture.SetAlpha(a_fAlpha);
+}
+
+TFLOAT TUnk7F20E260::Unk16()
+{
+    return m_oPicture.GetAlpha();
+}
+
+// ---- TUnk7F20E4B0: an animated text ----
+
+TUnk7F20E4B0::TUnk7F20E4B0()
+{
+}
+
+TUnk7F20E4B0::~TUnk7F20E4B0()
+{
+}
+
+void TUnk7F20E4B0::Unk7F20E544(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_fScale)
+{
+    TUnk7F2AE940 *pText = &m_oText;
+    m_iFont = a_iFont;
+    Unk7F2AE9D0(pText, (void *)a_iFont, a_fScale);
+    pText->m_pUnk4C = (void *)a_wszText;
+    pText->m_iUnk5C = 1;
+}
+
+void TUnk7F20E4B0::Render()
+{
+    m_oText.Unk7F2AEAB8(0);
+    TUnkGUIElement::Render();
+}
+
+void TUnk7F20E4B0::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+{
+    m_oText.TUnk7F2AE940::GetDimensions(a_rfWidth, a_rfHeight);
+}
+
+void TUnk7F20E4B0::Unk11(TUINT32 a_uiColour)
+{
+    m_oText.m_iUnk3C = a_uiColour;
+    TUnk7F20DA24::Unk11(a_uiColour);
+}
+
+TUINT32 TUnk7F20E4B0::Unk12()
+{
+    return m_oText.m_iUnk3C;
+}
+
+void TUnk7F20E4B0::Unk15(TFLOAT a_fAlpha)
+{
+    m_oText.SetAlpha(a_fAlpha);
+}
+
+TFLOAT TUnk7F20E4B0::Unk16()
+{
+    return m_oText.GetAlpha();
 }

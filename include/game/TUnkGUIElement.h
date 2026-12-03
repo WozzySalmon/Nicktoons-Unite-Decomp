@@ -36,7 +36,10 @@ public:
     TUnkGUIElement *GetNextChild(TUnkGUIElement *a_pChild) __asm__("fn_7F2AC408");
     void Unk7F2AC3C0(TUnkGUIElement *a_pChild1, TUnkGUIElement *a_pChild2) __asm__("fn_7F2AC3C0");
     void Unk7F2AC9D8(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F2AC9D8");
-    void Unk7F2AE610(TINT a_iUnk) __asm__("fn_7F2AE610");
+    // The base class's GetDimensions (fn_7F2AC9C4), slot 5; Unk7F2AC9D8 is
+    // its SetDimensions. Calls on a member object go straight to them.
+    void Unk7F2AC9C4(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight) __asm__("fn_7F2AC9C4");
+    void Unk7F2AE610(TINT a_iUnk) __asm__("_._12TUnk7F2AE5C0");
     void Unk7F2AE640(TFLOAT a_f0, TFLOAT a_f1) __asm__("fn_7F2AE640");
     void Unk7F2AE684(void *a_pUnk, const TFLOAT *a_pf0, const TFLOAT *a_pf1,
                      const TFLOAT *a_pf2, const TFLOAT *a_pf3) __asm__("fn_7F2AE684");
