@@ -3,6 +3,7 @@
 
 #include "game/AApplication.h"
 #include "game/AGameLoader.h"
+#include "game/T2GUIFontManager.h"
 #include "game/TUnk801956B4.h"
 #include "game/TUnk80195D1C.h"
 #include "game/SaveLoad.h"
@@ -166,7 +167,6 @@ public:
 };
 extern "C" {
 void Unk7F02FEF4();
-void fn_7F2ADD08(const TCHAR *a_szFile);
 void fn_7F2ADC38(void);
 void fn_7F2BA7F0(void);
 void fn_7F263FA4(void);
@@ -203,7 +203,6 @@ extern TINT lbl_80195B20;
 extern "C" {
 void fn_7F006B28(TINT *, TINT *, TINT);
 void fn_7F015224(void);
-void fn_7F2ADC3C(const TCHAR *a_szFile);
 void Unk7F02FE88();
 }
 
@@ -445,7 +444,7 @@ void AApplication::InitApp()
     m_unkCC = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4("data/matlibs/gui_hud.ttl");
     PrintMemInfo("15", TNULL);
     m_pUnk20->Update(0.0f);
-    fn_7F2ADC3C("data/gui/fonts.trb");
+    T2GUIFontManager::Open("data/gui/fonts.trb");
     T2GUITextureSectionManager::Open("data/gui/texsec.trb");
     Unk7F02FE88();
     PrintMemInfo("16", TNULL);
@@ -648,7 +647,7 @@ TBOOL AApplication::OnDestroy()
         m_pUnkD0 = TNULL;
         T2GUITextureSectionManager::Close();
         Unk7F02FEF4();
-        fn_7F2ADD08("data/gui/fonts.trb");
+        T2GUIFontManager::Close("data/gui/fonts.trb");
         fn_7F2ADC38();
         TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_unkC4);
         TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_unkC8);

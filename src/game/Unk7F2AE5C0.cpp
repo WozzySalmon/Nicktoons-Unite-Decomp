@@ -68,6 +68,20 @@ void TUnk7F2AE5C0::Unk7F2AE748(TVector2 *a_pUV0, TVector2 *a_pUV1, TVector2 *a_p
     *a_pUV3 = m_aUV[3];
 }
 
+// The vector helpers the rectangle is worked out with (as inline functions
+// their loads of the size come before the stores of the rectangle).
+static inline void AddVector(TVector2 &a_rDst, const TVector2 &a_rSrc)
+{
+    a_rDst.x += a_rSrc.x;
+    a_rDst.y += a_rSrc.y;
+}
+
+static inline void MultiplyVector(TVector2 &a_rDst, TFLOAT a_fScale)
+{
+    a_rDst.x *= a_fScale;
+    a_rDst.y *= a_fScale;
+}
+
 void TUnk7F2AE5C0::Render()
 {
     TUnk7F2AE894 *pRenderer = (TUnk7F2AE894 *)lbl_80196140->GetUnk00();
@@ -76,12 +90,10 @@ void TUnk7F2AE5C0::Render()
     TVector2 *pSize = (TVector2 *)&m_fUnk34;
     TVector2 vecMin;
     vecMin = *pSize;
-    vecMin.x *= -0.5f;
-    vecMin.y *= -0.5f;
+    MultiplyVector(vecMin, -0.5f);
     TVector2 vecMax;
     vecMax = vecMin;
-    vecMax.x += pSize->x;
-    vecMax.y += pSize->y;
+    AddVector(vecMax, *pSize);
     pRenderer->RenderRectangle(vecMin, vecMax, m_aUV[0], m_aUV[2]);
     TUnkGUIElement::Render();
 }

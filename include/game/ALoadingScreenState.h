@@ -63,7 +63,7 @@ public:
 // The font used for the loading messages.
 class TUnk801956CC {
 public:
-    TFLOAT GetWidth(const void *a_pString, TFLOAT a_fScale) __asm__("fn_7F2AD250");
+    TFLOAT GetWidth(const void *a_pString, TFLOAT a_fScale) __asm__("GetTextWidth__9T2GUIFontPCUsf");
     void Unk7F20E544(const void *a_pUnk, TFLOAT a_fUnk) __asm__("fn_7F20E544");
 
     static TUnk801956CC *ms_pSingleton __asm__("lbl_801956CC");
@@ -115,10 +115,10 @@ void Unk7F2AE640(void *a_pElement, TFLOAT a_f0, TFLOAT a_f1) __asm__("Unk7F2AE64
 void Unk7F2AE710(void *a_pElement, void *a_pEntry) __asm__("Unk7F2AE710__12TUnk7F2AE5C0PC12TUnk7F2AECAC");
 void Unk7F2AE6CC(void *a_pElement, void *a_p0, void *a_p1, void *a_p2, void *a_p3) __asm__("Unk7F2AE6CC__12TUnk7F2AE5C0PC8TVector2N31");
 void Unk7F2AE9D0(void *a_pElement, void *a_pFont, TFLOAT a_fScale) __asm__("SetFont__12TUnk7F2AE940Pvf");
-TFLOAT Unk7F2AD250(void *a_pFont, const void *a_pString, TFLOAT a_fScale) __asm__("fn_7F2AD250");
+TFLOAT Unk7F2AD250(void *a_pFont, const void *a_pString, TFLOAT a_fScale) __asm__("GetTextWidth__9T2GUIFontPCUsf");
 TUnk7F2AECAC *Unk7F2AECAC(const TCHAR *a_szName) __asm__("GetTextureSection__26T2GUITextureSectionManagerPCc");
 void Unk7F2AEFB4() __asm__("UpdateMaterials__26T2GUITextureSectionManager");
-TFLOAT Unk7F2AD1B8(void *a_pFont) __asm__("fn_7F2AD1B8");
+TFLOAT Unk7F2AD1B8(void *a_pFont) __asm__("GetLineHeight__9T2GUIFont");
 
 // The loading screen (0xE0 bytes). The new functions keep their addresses'
 // names except for the overrides, which take their names from AGameState.

@@ -15,7 +15,7 @@ public:
     // Makes the material of a texture (and drops it again), looks a texture
     // up by name and tells the size of a material.
     virtual void *CreateMaterial(void *a_pTexture) = 0;
-    virtual void Unk2() = 0;
+    virtual void *CreateMaterialFromName(const TCHAR *a_szName) = 0;
     virtual void DestroyMaterial(void *a_pMaterial) = 0;
     virtual void *GetTexture(const TCHAR *a_szName) = 0;
     virtual TINT GetWidth(void *a_pMaterial) = 0;

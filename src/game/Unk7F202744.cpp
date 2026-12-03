@@ -2037,7 +2037,7 @@ void TUnk7F2107E0::Unk7F21130C(TINT a_iValue, TINT a_iUnk)
 // ---- TUnk7F21171C: a menu entry with a text ----
 
 void Unk7F211C00() __asm__("fn_7F211C00");
-TFLOAT Unk7F2AD200(void *a_pFont) __asm__("fn_7F2AD200");
+TFLOAT Unk7F2AD200(void *a_pFont) __asm__("GetLinesMargin__9T2GUIFont");
 
 TUnk7F21171C::TUnk7F21171C()
 {

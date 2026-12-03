@@ -19,8 +19,8 @@
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/TUnk7F218C84.h"
 
-void *Unk7F2ADD64(const TCHAR *a_szName) __asm__("fn_7F2ADD64");
-void Unk7F2ADDA4(void *a_pFont) __asm__("fn_7F2ADDA4");
+void *Unk7F2ADD64(const TCHAR *a_szName) __asm__("FindFont__16T2GUIFontManagerPCc");
+void Unk7F2ADDA4(void *a_pFont) __asm__("ReleaseFont__16T2GUIFontManagerP9T2GUIFont");
 
 // ---- TUnk7F218C84: the chapter title of ASSeqState ----
 
