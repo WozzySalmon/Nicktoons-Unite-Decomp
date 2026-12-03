@@ -35,7 +35,7 @@ public:
     virtual TINT Unk7F080484(); // slot 111
     virtual void Unk7F07FC00(TINT a_iUnk); // slot 112
     virtual void Unk7F08048C(); // slot 113
-    virtual TFLOAT Unk7F080490(TINT a_iUnk); // slot 114
+    virtual void Unk7F080490(TINT a_iUnk); // slot 114
     virtual TFLOAT Unk7F080494(); // slot 115
     virtual void Unk7F0804C0(); // slot 120
     virtual void Unk7F0804C4(); // slot 121

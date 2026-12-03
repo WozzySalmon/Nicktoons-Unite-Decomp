@@ -91,7 +91,7 @@ public:
     virtual void Unk7F07FC00(TINT a_iUnk) __asm__("fn_7F07FC00"); // slot 112: AGhost reads r4
     virtual void Unk7F08048C() __asm__("fn_7F08048C"); // slot 113
     // fn_7F10AAC8 compares this slot's float result with the task's time.
-    virtual TFLOAT Unk7F080490(TINT a_iUnk) __asm__("fn_7F080490"); // slot 114
+    virtual void Unk7F080490(TINT a_iUnk) __asm__("fn_7F080490"); // slot 114: returns nothing (the overrides leave f1 alone)
     virtual TFLOAT Unk7F080494() __asm__("fn_7F080494"); // slot 115
     virtual TBOOL Unk7F0804A0() __asm__("fn_7F0804A0"); // slot 116: returns 1
     virtual TINT Unk7F0804A8() __asm__("fn_7F0804A8"); // slot 117

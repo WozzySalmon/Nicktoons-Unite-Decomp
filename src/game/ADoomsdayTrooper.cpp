@@ -597,20 +597,19 @@ void ADoomsdayTrooper::Unk7F08048C()
     AEnemy::Unk7F084810(0x23, -1.0f);
 }
 
-TFLOAT ADoomsdayTrooper::Unk7F080490(TINT a_iUnk)
+void ADoomsdayTrooper::Unk7F080490(TINT a_iUnk)
 {
     if (Unk7F0D0ADC() != 0) {
         static_cast<ANTCharEntity *>(this)->Unk7F0803CC();
         AEnemy::Unk7F084810(0x27, -1.0f);
-        return -1.0f;
+        return;
     }
     if (Unk7F084624() == 0x28) {
         AEnemy::Unk7F084810(0x29, -1.0f);
-        return -1.0f;
+        return;
     }
     static_cast<ANTCharEntity *>(this)->Unk7F0803DC(0);
     AEnemy::Unk7F084810(0x23, -1.0f);
-    return -1.0f;
 }
 
 void ADoomsdayTrooper::Unk7F0D0548() {}

@@ -465,7 +465,7 @@ void APopper::Unk7F08048C()
     pOwner->Unk7F084810(0x67, -1.0f);
 }
 
-TFLOAT APopper::Unk7F080490(TINT a_iUnk)
+void APopper::Unk7F080490(TINT a_iUnk)
 {
     ANTWorldEntity *pOwner = this;
     if (a_iUnk == 1) {
@@ -477,7 +477,6 @@ TFLOAT APopper::Unk7F080490(TINT a_iUnk)
         Unk7F0803DC(0x1B);
         pOwner->Unk7F084810(0x68, -1.0f);
     }
-    return -1.0f;
 }
 
 inline void APopper::Unk7F0BEBC0() {}

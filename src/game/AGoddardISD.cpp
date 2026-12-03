@@ -408,7 +408,7 @@ void AGoddardISD::Unk7F08048C()
     Unk7F084810(0x4B, -1.0f);
 }
 
-TFLOAT AGoddardISD::Unk7F080490(TINT a_iUnk)
+void AGoddardISD::Unk7F080490(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
         ANTCharEntity *pEntity = this;
@@ -417,7 +417,6 @@ TFLOAT AGoddardISD::Unk7F080490(TINT a_iUnk)
     } else {
         Unk7F084810(0x49, -1.0f);
     }
-    return 0.0f;
 }
 
 void AGoddardISD::Unk7F07C2F0(TINT a_iState)

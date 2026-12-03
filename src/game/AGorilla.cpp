@@ -27,8 +27,6 @@ TBOOL Unk7F0777D0(TINT a_iType) __asm__("fn_7F0777D0");
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 
 // Set by AWeaponGhostFist's cached-angle code in .sbss.
-extern TFLOAT lbl_80197460;
-extern TINT lbl_80197464;
 extern TFLOAT lbl_80195C4C;
 
 // The TClass is built first, then the pooled animation and breakpoint
@@ -56,9 +54,9 @@ AGorilla::AGorilla()
     Unk7F082720();
     Unk7F08461C(1);
     Unk7F07A5C4(0);
-    Unk7F082B04(TVector4(1.0f, 1.0f, 2.0f, 1.0f));
-    m_fUnk158 = 4.5f;
-    m_fUnk15C = 0.7f;
+    Unk7F082B04(TVector4(0.6f, 0.6f, 0.6f, 1.0f));
+    m_fUnk158 = 2.0f;
+    m_fUnk15C = 4.5f;
     m_oUnk84.Set(2, TFALSE);
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
@@ -68,7 +66,7 @@ AGorilla::AGorilla()
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         m_iUnk2F8 = oModel->Unk7F05C1C0(TString8("c_r_hand"));
     }
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 2.0f);
+    TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 1.0f);
 }
 
 AGorilla::~AGorilla() {}
@@ -76,19 +74,18 @@ AGorilla::~AGorilla() {}
 void AGorilla::Unk7F084650(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
 {
     if (Unk7F0777D0(a_iId) && m_iUnk2B4 != 0)
-        static_cast<ANTCharEntity *>(m_pUnk2B8)->Unk7F084650(a_pUnk, a_iId, a_pOut);
+        reinterpret_cast<ANTCharEntity *>(m_pUnk2B8)->Unk7F084650(a_pUnk, a_iId, a_pOut);
     ANTCharEntity::Unk7F084650(a_pUnk, a_iId, a_pOut);
     Unk7F07DA44(m_iUnk17C);
 }
 
+static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
+
 void AGorilla::Unk7F1A84E4()
 {
-    if (lbl_80197464 == 0) {
-        lbl_80197460 = Unk7F312390(45.0f * 0.01745329424738884f);
-        lbl_80197464 = 1;
-    }
-    TVector4 vDirection = Unk7F084050();
-    Unk7F1A857C(vDirection, 0x36, 3.5f, lbl_80197460);
+    // The value and its guard are the unit's two words at 0x80197460.
+    static TFLOAT s_fSin = Unk7F312390(DegreesToRadians(45.0f));
+    Unk7F1A857C(Unk7F084050(), 0x36, 3.5f, s_fSin);
 }
 
 TINT AGorilla::Unk7F1A857C(const TVector4 &a_rcDirection, TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2)
@@ -180,26 +177,25 @@ void AGorilla::Unk7F08048C()
     Unk7F084810(0x6F, -1.0f);
 }
 
-TFLOAT AGorilla::Unk7F080490(TINT a_iUnk)
+void AGorilla::Unk7F080490(TINT a_iUnk)
 {
     if (a_iUnk == 0) {
         Unk7F0803DC(0x16);
         Unk7F084810(0x6F, -1.0f);
     }
-    return -1.0f;
 }
 
 void AGorilla::Unk7F07C2F0(TINT a_iState)
 {
     switch (a_iState) {
-    case 3:
-        Unk146(s_strAGorillaRecoil.m_oString);
+    case 0x6F:
+        Unk146(s_strAGorillaSmash.m_oString);
         break;
     case 0x70:
         Unk146(s_strAGorillaSmash.m_oString);
         break;
-    case 0x6F:
-        Unk146(s_strAGorillaSmash.m_oString);
+    case 3:
+        Unk146(s_strAGorillaRecoil.m_oString);
         break;
     default:
         ANTCharEntity::Unk7F07C2F0(a_iState);
@@ -224,7 +220,8 @@ void AGorilla::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 void AGorilla::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
-    if (pFrame->GetClass() == &AAnimationBreakpointFrame::ms_oClass) {
+    TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
+    if (pFrame->GetClass() == pClass) {
         if (pFrame->m_strName == s_strAGorillaShakeCamera.m_oString) {
             if (m_ucUnkB8 & 0x10)
                 TUnk80195960::ms_pSingleton->Unk7F071F60(2, 0.1f, 0.4f);

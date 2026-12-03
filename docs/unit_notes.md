@@ -9649,8 +9649,21 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     and `TUnk7F1F9CB0::ms_pSingleton->Unk7F1F9D14(5, pPlayer)`, each with an asm
     label on the declaration.
 - `game/AGorilla.cpp` (was `game/Unk7F1A8090.cpp`) has its real source but stays
-  NonMatching: 12/24 functions VERIFIED, 4 UNVERIFIED (code-identical; their
-  targets are local statics or vtable slots), 8 differ.
+  NonMatching: 15/24 functions VERIFIED, 5 UNVERIFIED (code-identical; their
+  targets are local statics or vtable slots), 4 differ (`Unk7F1A84E4`: one
+  `li`/`lfs` pair in the other order; `Unk7F1A857C`, `Unk7F07C86C`,
+  `Unk7F080534`).
+  - The constructor's colour vector is (0.6, 0.6, 0.6, 1), `m_fUnk158` 2.0,
+    `m_fUnk15C` 4.5 and the radius 1.0 (the earlier values were the
+    neighbouring `.rodata` constants). Its flag clear is `m_oUnk84.Set(2,
+    TFALSE)` (`ANTWorldEntity`'s 0x84 word is a `TBitField<32>`).
+  - Slot 33 calls through `m_pUnk2B8` with `reinterpret_cast` (no null check
+    in the original), like `ANTCharEntity::Unk7F07DB8C`.
+  - Slot 114 (`Unk7F080490`) returns `void` in every class: the base is a
+    bare `blr` and the overrides never load f1.
+  - `Unk7F1A84E4`'s angle is a function-local static (guard at 0x80197464)
+    built from an inline degrees-to-radians helper (the multiply is done at
+    run time).
 
   AGorilla (0x300, TClass parent AFriendEntity) is a friend character: it builds
   a `TRef<AModelInstance>` pair of hand transforms at the "smashImpact" breakpoint
@@ -9661,10 +9674,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   Shared-header changes:
   - Main's AFriendEntity now owns slots 145-149 as Unk145..Unk149; AGorilla's
     inline Unk145 returns `TBOOL TTRUE` (`li r3,1` in fn_7F1A932C).
-  - `m_pUnk2B8` keeps main's `TObject *` type (AGiantClam.cpp reads it as one);
-    the slot-33 call converts locally with `static_cast<ANTCharEntity *>`. ProDG's
-    downcast code adds a null check, so that function is now one of the differing
-    ones.
+  - `m_pUnk2B8` keeps main's `TObject *` type (AGiantClam.cpp reads it as one).
   - Slot 138 uses main's `Unk7F080534(AAnimationBreakpoint *, void *)`: the name
     strings are read through the second argument (r5), as fn_7F1A8D84 does. No
     derived enum/prop header was changed for that slot.

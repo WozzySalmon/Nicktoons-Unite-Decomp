@@ -21,7 +21,7 @@ public:
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual TINT Unk7F080484(); // slot 111, inline after the static initialiser
     virtual void Unk7F08048C(); // slot 113
-    virtual TFLOAT Unk7F080490(TINT a_iUnk); // slot 114
+    virtual void Unk7F080490(TINT a_iUnk); // slot 114
     virtual void Unk7F07C2F0(TINT a_iState); // slot 133
     virtual void *Unk7F079730(); // slot 134
     virtual void Unk7F0797A4(); // slot 136

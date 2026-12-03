@@ -531,7 +531,7 @@ void ASyndicateGrunt::Unk7F08048C()
     Unk7F084810(0x21, -1.0f);
 }
 
-TFLOAT ASyndicateGrunt::Unk7F080490(TINT /* a_iUnk */)
+void ASyndicateGrunt::Unk7F080490(TINT /* a_iUnk */)
 {
     Unk7F0803DC(6);
     Unk7F084810(0x22, -1.0f);

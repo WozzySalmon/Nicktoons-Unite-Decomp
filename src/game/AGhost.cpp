@@ -353,14 +353,12 @@ void AGhost::Unk7F08048C()
     pChar->Unk7F07B1D0();
 }
 
-TFLOAT AGhost::Unk7F080490(TINT a_iUnk)
+void AGhost::Unk7F080490(TINT a_iUnk)
 {
     if (m_iUnk430 != 3)
         Unk7F0D7B20(3);
     Unk7F0803DC(0xC);
     Unk7F084810(0x33, -1.0f);
-    // The original returns without loading f1 again.
-    return -1.0f;
 }
 
 void AGhost::Unk7F07FC00(TINT a_iUnk)

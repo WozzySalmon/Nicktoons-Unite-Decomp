@@ -31,7 +31,7 @@ public:
     virtual TBOOL Unk7F080464(); // slot 104
     virtual TBOOL Unk7F08046C(); // slot 105
     virtual void Unk7F08048C(); // slot 113
-    virtual TFLOAT Unk7F080490(TINT a_iUnk); // slot 114
+    virtual void Unk7F080490(TINT a_iUnk); // slot 114
     virtual TFLOAT Unk7F080494(); // slot 115
     virtual void Unk7F0804C4(); // slot 121
     virtual void Unk7F07C2F0(TINT a_iUnk); // slot 133
