@@ -27,7 +27,10 @@ class TUnk7F21D4E8;
 // An int that starts at 0 when its owner is made.
 struct TUnkFxZero {
     TUnkFxZero() { m_iValue = 0; }
-    TINT m_iValue;
+    union {
+        TINT m_iValue;
+        void *m_pValue;
+    };
 };
 
 // An empty first base: its constructor stores the object's address in the

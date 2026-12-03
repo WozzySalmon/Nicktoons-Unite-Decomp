@@ -2,6 +2,11 @@
 
 
 #include <new>
+#include "toshi/TMath.h"
+#include "game/TUnk7F038DD8.h"
+#include "game/TUnk8019565C.h"
+#include "game/ALetterBoxHudElement.h"
+#include "game/TUnk7F2AE940.h"
 #include "toshi/TMemory.h"
 #include "game/ALoadingScreenState.h"
 #include "game/AWeaponUpgradeState.h"
@@ -21,6 +26,27 @@
 
 // ---- TUnk7F21863C: the button prompt ----
 
+extern const TCHAR *lbl_800A5004[] __asm__("lbl_800A5004");
+
+TUnk7F21863C::TUnk7F21863C()
+    : TUnk7F21A4EC(-1, 0xBF, 1, 0, lbl_800A5004), m_iUnkBC(0), m_iEnabled(0), m_fTime(0.0f), m_iUnkD8(0)
+{
+    m_pFont = TUnk801956C0::ms_pSingleton;
+    TFLOAT fWidth, fHeight;
+    TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
+    TFLOAT fScale = fWidth * TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk28;
+    m_pUnkB8 = new TUnk7F038DD8();
+    m_pUnkB8->Unk7F038E74(m_pFont, (const TWCHAR *)L"", fScale);
+    m_pUnkB8->SetEnabled(1);
+    m_pUnkB8->m_iUnk30 = m_pUnkB8->m_iUnk2C = 4;
+    m_pUnk9C->AddChildTail(m_pUnkB8);
+    m_pText = new TUnk7F2AE940();
+    m_pText->m_iUnk30 = 2;
+    m_pText->m_iUnk2C = 8;
+    m_pText->m_iUnk58 = 2;
+    m_pUnkB8->AddChildTail(m_pText);
+}
+
 TUnk7F21863C::~TUnk7F21863C()
 {
     if (m_pText) {
@@ -31,6 +57,31 @@ TUnk7F21863C::~TUnk7F21863C()
         m_pUnkB8->RemoveFromParent();
         delete m_pUnkB8;
     }
+}
+
+void TUnk7F21863C::Unk7F218894(const TWCHAR *a_wszText, TINT a_iBlink)
+{
+    TUnk7F2AE940 *pBoxText = &m_pUnkB8->m_oText;
+    pBoxText->m_pUnk4C = (void *)a_wszText;
+    pBoxText->m_iUnk5C = 1;
+    TFLOAT fBoxWidth, fBoxHeight;
+    m_pUnkB8->GetDimensions(fBoxWidth, fBoxHeight);
+    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    TFLOAT fTextWidth, fTextHeight;
+    m_iUnkBC = a_iBlink;
+    fTextWidth = 0.0f;
+    fTextHeight = 0.0f;
+    if (a_iBlink != 0) {
+        Unk7F218A1C();
+        m_pText->GetDimensions(fTextWidth, fTextHeight);
+        fTextHeight += 20.0f;
+        TFLOAT *pPos = (TFLOAT *)((TUINT8 *)m_pText + 0xC);
+        pPos[4] += -10.0f;
+        pPos[5] += 3.0f;
+    }
+    TFLOAT fRootWidth, fRootHeight;
+    pRoot->GetDimensions(fRootWidth, fRootHeight);
+    SetDimensions(fRootWidth * 0.8f, TMath::Max(fBoxHeight + 50.0f + fTextHeight, 100.0f));
 }
 
 void TUnk7F21863C::Unk7F218BB4(TINT a_iEnabled)
@@ -68,13 +119,7 @@ void TUnk7F21863C::Tick(TFLOAT a_fDeltaTime)
 void TUnk7F21863C::Unk7F218A1C()
 {
     m_pText->RemoveFromParent();
-    TUnk7F2AE940 *pText = m_pText;
-    pText->m_oTransform.m_aVectors[2].y = 0.0f;
-    pText->m_oTransform.m_aVectors[1].y = 1.0f;
-    pText->m_oTransform.m_aVectors[0].x = 1.0f;
-    pText->m_oTransform.m_aVectors[0].y = 0.0f;
-    pText->m_oTransform.m_aVectors[1].x = 0.0f;
-    pText->m_oTransform.m_aVectors[2].x = 0.0f;
+    m_pText->m_oTransform.SetIdentity();
     m_pUnkB8->AddChildTail(m_pText);
 
     AInputMap *pMap = AInputMapManager::ms_pSingleton->FindMap(
@@ -85,9 +130,11 @@ void TUnk7F21863C::Unk7F218A1C()
     TINT iAction;
     TString16 *pString;
     if (!AInputMapManager::ms_pSingleton->Unk7F02CD4C((AInputMapManager::Doodad)iDoodad, iAction)) {
-        pString = &(m_strUnkC8 = "[*not found*]");
+        pString = &m_strUnkC8;
+        *pString = "[*not found*]";
     } else {
-        pString = &(m_strUnkC8 = (const TWCHAR *)L"");
+        pString = &m_strUnkC8;
+        *pString = (const TWCHAR *)L"";
         *pString += (const TWCHAR *)iAction;
     }
     TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C4;

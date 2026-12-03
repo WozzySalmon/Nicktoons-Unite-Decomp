@@ -10,6 +10,7 @@
 // text next to it. The text is the first key the front-end input map has
 // for a command.
 class TUnk7F2AE940;
+class TUnk7F038DD8;
 class TUnk7F21863C : public TUnk7F21A4EC {
 public:
     TUnk7F21863C() __asm__("fn_7F21863C");
@@ -24,7 +25,7 @@ public:
     void Unk7F218A1C() __asm__("fn_7F218A1C");
 
     void *m_pFont;               // 0xB4
-    TUnkGUIElement *m_pUnkB8;    // 0xB8
+    TUnk7F038DD8 *m_pUnkB8;      // 0xB8: the text box
     TINT m_iUnkBC;               // 0xBC
     TINT m_iEnabled;             // 0xC0
     TFLOAT m_fTime;              // 0xC4

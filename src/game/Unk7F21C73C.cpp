@@ -379,6 +379,36 @@ void TUnk7F21D4E8::Unk7F21E78C()
     m_oListB24.DeleteAll();
 }
 
+// Takes every running effect back, empties the lists of the library and
+// the lists of the definitions.
+void TUnk7F21D4E8::Unk7F21DC90()
+{
+    TNodeList<TUnkFxNodeC>::Iterator it;
+    TNodeList<TUnkFxNodeC>::Iterator next;
+    for (it = m_oListC34.Begin(); it != m_oListC34.End(); it = next) {
+        next = it;
+        next++;
+        TUnkFxNodeC *pNode = it;
+        m_oListC34.Remove(pNode);
+        Unk7F21D598(pNode);
+    }
+    for (it = m_oListC44.Begin(); it != m_oListC44.End(); it = next) {
+        next = it;
+        next++;
+        TUnkFxNodeC *pNode = it;
+        m_oListC44.Remove(pNode);
+        Unk7F21D598(pNode);
+    }
+    if (m_oUnk78.m_pValue) {
+        for (TINT i = 0; i < m_oListB24.Count(); i++)
+            Unk7F21D1F4(i)->m_oListC.RemoveAll();
+        if (m_oUnk78.m_pValue)
+            delete[] (TUnkFxNodeC *)m_oUnk78.m_pValue;
+        m_oUnk78.m_pValue = TNULL;
+    }
+    m_oListA14.DeleteAll();
+}
+
 // Takes every running effect back into its home list.
 void TUnk7F21D4E8::Unk7F21FB20()
 {
