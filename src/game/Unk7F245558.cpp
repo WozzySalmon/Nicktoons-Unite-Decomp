@@ -1,0 +1,38 @@
+// Unit 0x7F245558-0x7F2456BC: the table of the locale's string names
+// (include/game/TUnk80195F28.h).
+
+#include <new>
+#include "toshi/TMemory.h"
+#include "game/TUnk80195F28.h"
+#include "string.h"
+
+// The memory functions the game gives its TRB files (game/Unk7F00668C.cpp).
+void *Unk7F006844(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData)
+    __asm__("fn_7F006844");
+void Unk7F006870(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData)
+    __asm__("fn_7F006870");
+
+TUnk80195F28 *TUnk80195F28::ms_pSingleton = TNULL;
+
+TUnk80195F28::TUnk80195F28(const TCHAR *a_szFile)
+{
+    m_oTRB.SetMemoryFunctions(Unk7F006844, Unk7F006870, TNULL);
+    m_oTRB.Load(a_szFile, 0);
+    m_pNames = (Names *)m_oTRB.GetSymbolAddress("LocaleStrings");
+}
+
+TUnk80195F28::~TUnk80195F28()
+{
+    m_oTRB.Close();
+}
+
+TINT TUnk80195F28::Unk7F245634(const char *a_pName)
+{
+    if (a_pName == TNULL)
+        return -1;
+    for (TINT i = 0; i < m_pNames->m_iCount; i++) {
+        if (strcmp(m_pNames->m_ppNames[i], a_pName) == 0)
+            return i;
+    }
+    return -1;
+}

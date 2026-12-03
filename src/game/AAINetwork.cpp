@@ -47,7 +47,7 @@ static TFLOAT s_fJumpCostFactor = 1.414f;
 
 AAINetwork::AAINetwork()
     : m_uiNextNodeID(0), m_pNodeHash(TNULL), m_oNodePool(&lbl_80197624, 1), m_oLinkPool(&lbl_80197624, 1),
-      m_oShow("network_show", 0), m_oShowNodeSegment("network_show_node_segment", 1)
+      m_oShow("network_show", false), m_oShowNodeSegment("network_show_node_segment", true)
 {
     FillAStarPool();
 

@@ -3,12 +3,20 @@
 
 #include "toshi/Defines.h"
 
-// OpenToshi's AConsoleVar. This build's object is 0x0C bytes: type, value
-// and name. Its constructor and destructor are fn_7F24587C/fn_7F245894.
+// OpenToshi's AConsoleVar: a named setting. This build's object is 0x0C
+// bytes: type (0 whole number, 1 float, 2 flag), value and name. The three
+// constructors and the destructor are in game/AConsoleVar.cpp.
 class AConsoleVar {
 public:
-    AConsoleVar(const TCHAR *a_szName, TINT a_iValue) __asm__("fn_7F24587C");
-    AConsoleVar(const TCHAR *a_szName, TFLOAT a_fValue) __asm__("fn_7F24584C");
+    enum {
+        TYPE_INT,
+        TYPE_FLOAT,
+        TYPE_BOOL,
+    };
+
+    AConsoleVar(const TCHAR *a_szName, TINT a_iValue);
+    AConsoleVar(const TCHAR *a_szName, TFLOAT a_fValue);
+    AConsoleVar(const TCHAR *a_szName, bool a_bValue);
     ~AConsoleVar();
 
     TBOOL GetBool() const { return m_bValue; }

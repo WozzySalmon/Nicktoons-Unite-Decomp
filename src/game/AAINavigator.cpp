@@ -15,10 +15,10 @@ extern TFLOAT lbl_80195CE8 __asm__("lbl_80195CE8");
 
 TDEFINE_CLASS(AAINavigator, ANavigatingComponent, 0x10000, 16);
 
-AConsoleVar AAINavigator::cvShowWaypoints("ai_show_waypoints", TFALSE);
-AConsoleVar AAINavigator::cvShowSteering("ai_show_steering", TFALSE);
-AConsoleVar AAINavigator::cvOptimisePath("ai_optimise_path", TTRUE);
-AConsoleVar AAINavigator::cvShowGoal("ai_show_goal", TFALSE);
+AConsoleVar AAINavigator::cvShowWaypoints("ai_show_waypoints", false);
+AConsoleVar AAINavigator::cvShowSteering("ai_show_steering", false);
+AConsoleVar AAINavigator::cvOptimisePath("ai_optimise_path", true);
+AConsoleVar AAINavigator::cvShowGoal("ai_show_goal", false);
 
 AAINavigator::AAINavigator()
 {

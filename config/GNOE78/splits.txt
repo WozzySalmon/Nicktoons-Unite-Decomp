@@ -3550,7 +3550,28 @@ game/Unk7F24187C.cpp:
 	.dtors      start:0x7F31595C end:0x7F315960
 
 game/Unk7F24547C.cpp:
-	.vmtext     start:0x7F24547C end:0x7F246108
+	.vmtext     start:0x7F24547C end:0x7F245558
+	.rodata     start:0x800A9668 end:0x800A9674
+
+game/Unk7F245558.cpp:
+	.vmtext     start:0x7F245558 end:0x7F2456BC
+	.rodata     start:0x800A9674 end:0x800A9690
+	.sdata      start:0x80195F28 end:0x80195F2C
+
+game/ALocaleManager.cpp:
+	.vmtext     start:0x7F2456BC end:0x7F24584C
+	.rodata     start:0x800A9690 end:0x800A9780
+	.data       start:0x800B83D8 end:0x800B83F4
+
+game/AConsoleVar.cpp:
+	.vmtext     start:0x7F24584C end:0x7F2458BC
+	.rodata     start:0x800A9780 end:0x800A978C
+
+game/Unk7F2458BC.cpp:
+	.vmtext     start:0x7F2458BC end:0x7F245D70
+
+game/Unk7F245D70.cpp:
+	.vmtext     start:0x7F245D70 end:0x7F246108
 	.ctors      start:0x7F3150B4 end:0x7F3150B8
 	.dtors      start:0x7F315960 end:0x7F315964
 
