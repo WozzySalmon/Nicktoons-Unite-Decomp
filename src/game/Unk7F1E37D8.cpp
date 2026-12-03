@@ -87,11 +87,7 @@ void TUnk7F1E37D8::Unk7F1E39DC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
         Unk7F1E3D3C(vPosition, m_fUnk30 - fTime);
 
         if (iSteps == i) {
-            TVector4 vDelta = vPosition - m_vUnk10;
-            TVector4 vVelocity;
-            vVelocity.Divide(vDelta, fTime);
-            TVector4 vNew = vVelocity;
-            m_vUnk20 = vNew;
+            m_vUnk20 = (vPosition - m_vUnk10) / fTime;
             m_vUnk10 = vPosition;
         }
     }

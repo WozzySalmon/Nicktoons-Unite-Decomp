@@ -122,7 +122,9 @@ struct TUnk7F0F5E48Object {
     TFLOAT m_fUnkF0;       // 0xF0
     TFLOAT m_fUnkF4;       // 0xF4
     TFLOAT m_fUnkF8;      // 0xF8
-    TUINT8 m_aUnkFC[0x28]; // 0xFC..0x123
+    TUINT8 m_aUnkFC[0x20]; // 0xFC..0x11B
+    TFLOAT m_fUnk11C;      // 0x11C: the shrink ray's first time (TUnk7F1E28BC)
+    TFLOAT m_fUnk120;      // 0x120: the shrink ray's time between two searches
     TFLOAT m_fUnk124;     // 0x124
     TFLOAT m_fUnk128;     // 0x128
 };
