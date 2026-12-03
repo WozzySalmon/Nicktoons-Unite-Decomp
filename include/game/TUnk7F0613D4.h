@@ -29,7 +29,7 @@ public:
     // Sets the GX state for the piece drawing.
     void Unk7F061CC8() __asm__("fn_7F061CC8");
     // Draws piece a_iIndex with a colour.
-    void Unk7F061F18(TINT a_iIndex, TUINT8 a_ucAlpha) __asm__("fn_7F061F18");
+    void Unk7F061F18(TINT a_iIndex, TUINT8 a_ucAlpha, TFLOAT a_fU, TFLOAT a_fV) __asm__("fn_7F061F18");
     // Draws one rectangle as a quad.
     void Unk7F061F68(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TUINT8 a_ucAlpha, TFLOAT a_fU, TFLOAT a_fV)
         __asm__("fn_7F061F68");

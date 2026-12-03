@@ -1064,39 +1064,39 @@ void TUnk7F0613D4::Unk7F061CC8()
     Unk80038EA4(0xD, 1);
 }
 
-void TUnk7F0613D4::Unk7F061F18(TINT a_iIndex, TUINT8 a_ucAlpha)
+void TUnk7F0613D4::Unk7F061F18(TINT a_iIndex, TUINT8 a_ucAlpha, TFLOAT a_fU, TFLOAT a_fV)
 {
-    Unk7F061F68(m_aiX[a_iIndex], m_aiY[a_iIndex], m_aiWidth[a_iIndex], m_aiHeight[a_iIndex], a_ucAlpha, 0.0f, 0.0f);
+    Unk7F061F68(m_aiX[a_iIndex], m_aiY[a_iIndex], m_aiWidth[a_iIndex], m_aiHeight[a_iIndex], a_ucAlpha, a_fU, a_fV);
 }
 
 void TUnk7F0613D4::Unk7F061F68(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TUINT8 a_ucAlpha, TFLOAT a_fU, TFLOAT a_fV)
 {
     TFLOAT fU2 = a_fU + 1.0f;
-    TINT iRight = a_iX + a_iWidth - 1;
-    TINT iBottom = a_iY + a_iHeight - 1;
-    TINT iLeft = a_iX - 1;
-    TINT iTop = a_iY - 1;
+    TINT16 iRight = (a_iX + a_iWidth) - 1;
+    TINT16 iBottom = (a_iY + a_iHeight) - 1;
+    TINT16 iLeft = a_iX - 1;
+    TINT16 iTop = a_iY - 1;
     TFLOAT fV2 = a_fV + 1.0f;
+    TUINT uiAlpha = a_ucAlpha;
     Unk8003A6FC();
     Unk8003A720();
     Unk8003AAEC(0x80, 1, 4);
     GXFIFO *pFIFO = reinterpret_cast<GXFIFO *>(0xCC000000);
-    TUINT32 uiAlpha = a_ucAlpha;
-    TINT aiX[4] = { iLeft, iRight, iRight, iLeft };
-    TINT aiY[4] = { iTop, iTop, iBottom, iBottom };
-    TFLOAT afU[4] = { a_fU, fU2, fU2, a_fU };
-    TFLOAT afV[4] = { a_fV, a_fV, fV2, fV2 };
-    for (TINT i = 0; i < 4; i++) {
-        *reinterpret_cast<volatile TUINT16 *>(&pFIFO->m_oData) = aiX[i];
-        *reinterpret_cast<volatile TUINT16 *>(&pFIFO->m_oData) = aiY[i];
-        *reinterpret_cast<volatile TUINT16 *>(&pFIFO->m_oData) = 0;
-        *reinterpret_cast<volatile TUINT8 *>(&pFIFO->m_oData) = 0xFF;
-        *reinterpret_cast<volatile TUINT8 *>(&pFIFO->m_oData) = 0xFF;
-        *reinterpret_cast<volatile TUINT8 *>(&pFIFO->m_oData) = 0xFF;
-        *reinterpret_cast<volatile TUINT8 *>(&pFIFO->m_oData) = uiAlpha;
-        pFIFO->m_oData.m_fValue = afU[i];
-        pFIFO->m_oData.m_fValue = afV[i];
-    }
+#define GX_VERTEX(X, Y, U, V) \
+    *reinterpret_cast<volatile TINT16 *>(&pFIFO->m_oData) = X; \
+    *reinterpret_cast<volatile TINT16 *>(&pFIFO->m_oData) = Y; \
+    *reinterpret_cast<volatile TINT16 *>(&pFIFO->m_oData) = 0; \
+    *reinterpret_cast<volatile signed char *>(&pFIFO->m_oData) = -1; \
+    *reinterpret_cast<volatile signed char *>(&pFIFO->m_oData) = -1; \
+    *reinterpret_cast<volatile signed char *>(&pFIFO->m_oData) = -1; \
+    *reinterpret_cast<volatile TUINT8 *>(&pFIFO->m_oData) = uiAlpha; \
+    pFIFO->m_oData.m_fValue = U; \
+    pFIFO->m_oData.m_fValue = V;
+    GX_VERTEX(iLeft, iTop, a_fU, a_fV)
+    GX_VERTEX(iRight, iTop, fU2, a_fV)
+    GX_VERTEX(iRight, iBottom, fU2, fV2)
+    GX_VERTEX(iLeft, iBottom, a_fU, fV2)
+#undef GX_VERTEX
 }
 
 void TUnk7F0613D4::Unk7F0620B0(TINT a_iIndex, TINT a_iObject, TINT a_iMode, TINT a_iUnk)
