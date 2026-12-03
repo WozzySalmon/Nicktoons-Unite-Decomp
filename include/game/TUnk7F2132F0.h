@@ -4,6 +4,7 @@
 #include "game/TUnk7F211480.h"
 #include "game/TUnk7F2AE940.h"
 #include "game/TUnk801956C0.h"
+#include "game/TUnk7F21171C.h"
 
 class TUnk7F2AE5C0;
 
@@ -53,17 +54,54 @@ public:
     TUINT8 m_aUnk94[0xBC - 0x94];
 };
 
-// vtable lbl_800A48F8 (constructor fn_7F213EE8); a picture entry.
+// The slider entry (0x138 bytes, vtable lbl_800A48F8, destructor
+// fn_7F213EE8, constructor fn_7F213E64; TUnk7F20F76C in TUnk7F20EFA4.h is the
+// same object): a label, a knob on a track, and the value as a percentage.
 class TUnk7F213EE8 : public TUnk7F211480 {
 public:
+    TUnk7F213EE8() __asm__("fn_7F213E64");
+    virtual ~TUnk7F213EE8();
     virtual void Render() __asm__("fn_7F214CB0");
+    virtual void Unk11() __asm__("fn_7F214B64");
+    virtual void Unk12() __asm__("fn_7F214C08");
+    virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight) __asm__("fn_7F214CE0");
     virtual void Unk13(TFLOAT a_fUnk) __asm__("fn_7F214D18");
+    virtual TINT Unk14(const TUINT32 *a_puiFlags) __asm__("fn_7F214D38");
     virtual void SetEnabled(TBOOL a_bEnabled) __asm__("fn_7F214C90");
     virtual TFLOAT Unk17() __asm__("fn_7F214CD0");
     virtual TFLOAT Unk18() __asm__("fn_7F214CD8");
 
-    TUINT8 m_aUnk64[0x8C - 0x64];
+    // Moves the value one step down (0) or up (1).
+    void Unk7F214DA4(TINT a_iDirection) __asm__("fn_7F214DA4");
+    // Puts the knob where a_fValue (0 to 1) is.
+    void Unk7F214E84(TFLOAT a_fValue) __asm__("fn_7F214E84");
+    // Sets the value (0 to 1).
+    void Unk7F214EC4(TFLOAT a_fValue) __asm__("fn_7F214EC4");
+    // Writes the value as a percentage into the value text.
+    void Unk7F214F24() __asm__("fn_7F214F24");
+
+    TUnkGUIElement *m_pUnk64;  // 0x64
+    TUnkGUIElement *m_pUnk68;  // 0x68
+    TUnkGUIElement *m_pUnk6C;  // 0x6C
+    TUnk7F21171C *m_pUnk70;    // 0x70: the label
+    TUnk7F21171C *m_pUnk74;    // 0x74: the value text
+    TUnkGUIElement *m_pUnk78;  // 0x78
+    TUnk7F204B5CData *m_pUnk7C; // 0x7C: the knob
+    TUnkGUIElement *m_pUnk80;  // 0x80
+    TUnkGUIElement *m_pUnk84;  // 0x84
+    TUnkGUIElement *m_pUnk88;  // 0x88
     TFLOAT m_fUnk8C; // 0x8C
+    TINT m_iUnk90;             // 0x90: selected
+    TFLOAT m_fUnk94;           // 0x94: the track's length
+    TFLOAT m_fUnk98;           // 0x98
+    TFLOAT m_fUnk9C;           // 0x9C: the knob's left end
+    TFLOAT m_fUnkA0;           // 0xA0: its right end
+    TFLOAT m_fValue;           // 0xA4
+    TUnk801956C0 *m_pFont;     // 0xA8
+    TINT m_iUnkAC;             // 0xAC: the knob's colour when selected
+    TINT m_iUnkB0;             // 0xB0: and when not
+    void *m_pUnkB4;            // 0xB4
+    TWCHAR m_wszValue[0x40];   // 0xB8
 };
 
 // The menu's text box (0xEC bytes, constructor fn_7F214FF0, destructor
