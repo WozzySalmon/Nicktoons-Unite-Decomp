@@ -23,6 +23,7 @@
 #include "game/TUnk7F203B2C.h"
 #include "game/TUnk7F20EFA4.h"
 #include "game/TUnk7F21171C.h"
+#include "game/TUnk7F2132F0.h"
 #include "toshi/TStringManager.h"
 #include "game/TUnk80195C40.h"
 #include "game/AInputMapManager.h"
@@ -1577,4 +1578,41 @@ void TUnk7F21171C::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 void TUnk7F21171C::Unk13(TFLOAT a_fUnk)
 {
     TUnk7F038B90::Unk13(a_fUnk);
+}
+
+// ---- three more menu entries: the small functions ----
+
+void TUnk7F2132F0::Render() { TUnkGUIElement::Render(); }
+TINT TUnk7F2132F0::Unk14(const TUINT32 *a_puiFlags) { return TUnk7F038B90::Unk14(a_puiFlags); }
+TFLOAT TUnk7F2132F0::Unk17() { return m_fUnk6C; }
+TFLOAT TUnk7F2132F0::Unk18() { return m_fUnk6C; }
+
+void TUnk7F211DF8::Render() { TUnk7F211480::Render(); }
+TINT TUnk7F211DF8::Unk14(const TUINT32 *a_puiFlags) { return TUnk7F038B90::Unk14(a_puiFlags); }
+TFLOAT TUnk7F211DF8::Unk17() { return m_fUnk8C; }
+TFLOAT TUnk7F211DF8::Unk18() { return m_fUnk90; }
+
+void TUnk7F213EE8::Render() { TUnk7F211480::Render(); }
+void TUnk7F213EE8::Unk13(TFLOAT a_fUnk) { TUnk7F211480::Unk13(a_fUnk); }
+void TUnk7F213EE8::SetEnabled(TBOOL a_bEnabled) { TUnk7F211480::SetEnabled(a_bEnabled); }
+TFLOAT TUnk7F213EE8::Unk17() { return m_fUnk8C; }
+TFLOAT TUnk7F213EE8::Unk18() { return m_fUnk8C; }
+
+void TUnk7F215070::SetEnabled(TBOOL a_bEnabled)
+{
+    m_bEnabled = a_bEnabled;
+    if (m_iUnkD8 == 0)
+        m_uiUnkA0 = (a_bEnabled != 0 ? 0xFF0000 : 0x7F0000) | 0xFF;
+}
+
+void TUnk7F215070::Unk7F215634(TUINT32 a_uiColour, TINT a_iFixed)
+{
+    m_uiUnkA0 = a_uiColour;
+    m_iUnkD8 = a_iFixed;
+    m_bEnabled = a_iFixed ^ 1;
+}
+
+TINT TUnk7F215070::Unk16()
+{
+    return 1;
 }
