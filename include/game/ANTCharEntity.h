@@ -60,7 +60,7 @@ public:
     virtual void *Unk7F0803B8() __asm__("fn_7F0803B8"); // slot 85: AWeapon reads the result
     virtual TFLOAT Unk7F07FAA4() __asm__("fn_7F07FAA4"); // slot 86: the original returns f1 (60.0f here)
     virtual TFLOAT Unk7F07FAB0() __asm__("fn_7F07FAB0"); // slot 87: the original returns f1
-    virtual void Unk7F07FABC() __asm__("fn_7F07FABC"); // slot 88
+    virtual TBOOL Unk7F07FABC() __asm__("fn_7F07FABC"); // slot 88
     // fn_7F07EB78 reads the two vectors in r4/r5 and returns a 0/1 result
     // (AAIPathFinder's extra jump precondition).
     virtual TBOOL Unk7F07EB78(const TVector4 &a_rcStart, const TVector4 &a_rcGoal) __asm__("fn_7F07EB78"); // slot 89
@@ -132,6 +132,7 @@ public:
     void Unk7F07DBD4(TINT a_iState, TINT a_iSet, const TVector4 *a_pTarget) __asm__("fn_7F07DBD4");
     TFLOAT Unk7F07E8F8() __asm__("fn_7F07E8F8");
     TVector4 Unk7F07E9D4() __asm__("fn_7F07E9D4");
+    void Unk7F07F95C(TVector4 &a_rOut) __asm__("fn_7F07F95C");
     void Unk7F079918(TINT a_iForce) __asm__("fn_7F079918");
     // The animation listener at 0x210 calls this (fn_7F07F624 connects it).
     static TBOOL Unk7F07B314(void *a_pCaller, void *a_pOwner, void *a_pData) __asm__("fn_7F07B314");
@@ -147,7 +148,8 @@ public:
     void Unk7F07B1D0() __asm__("fn_7F07B1D0");
     void Unk7F07F624() __asm__("fn_7F07F624");
 
-    TUINT8 m_aUnk150[0x8];   // 0x150..0x157
+    TFLOAT m_fUnk150;        // 0x150
+    TFLOAT m_fUnk154;        // 0x154
     TFLOAT m_fUnk158;        // 0x158: copied from the rat's tuning data
     TFLOAT m_fUnk15C;        // 0x15C: movement speed
     TFLOAT m_fUnk160;        // 0x160 (read by the player behaviours)
@@ -156,14 +158,16 @@ public:
     void Unk7F099414() __asm__("fn_7F099414");
 
     TINT m_iUnk164;                // 0x164
-    TUINT8 m_aUnk168[4];           // 0x168..0x16B
+    TFLOAT m_fUnk168;              // 0x168
     ANTWorldEntity *m_pUnk16C;     // 0x16C
     void *m_pUnk170;               // 0x170: the Doomsday trooper's behaviour
     TINT m_iUnk174;          // 0x174: a state ATimmyBehaviour switches on
     TFLOAT m_fUnk178;        // 0x178: the escort's event cooldown
     TINT m_iUnk17C;          // 0x17C (AEnemy's 0x18C)
     TINT m_iUnk180;          // 0x180 (AEnemy's 0x190)
-    TUINT8 m_aUnk184[0xC];   // 0x184..0x18F
+    class AHudElement *m_pUnk184; // 0x184: a message box on the HUD
+    TINT m_iUnk188;          // 0x188
+    TUINT8 m_aUnk18C[4];     // 0x18C..0x18F
     TINT m_iUnk190;          // 0x190: set by AGiantClam
     TUINT8 m_aUnk194[0x18];  // 0x194..0x1AB
     TINT m_iUnk1AC;          // 0x1AC: decremented by AGhostRat's helper
@@ -173,7 +177,7 @@ public:
     TFLOAT m_fUnk228;        // 0x228
     TINT m_iUnk22C;          // 0x22C: set to 1 on a character in a death zone
     TFLOAT m_fUnk230;        // 0x230: counted down by slot 132
-    TUINT8 m_aUnk234[4];     // 0x234..0x237
+    TFLOAT m_fUnk234;        // 0x234
     TFLOAT m_fUnk238;        // 0x238: the scale slot 132 starts from
     TFLOAT m_fUnk23C;        // 0x23C: the scale it moves to
     TFLOAT m_fUnk240;        // 0x240 (0x250 in AEnemy's 0x10-based entities): the current scale
@@ -184,11 +188,13 @@ public:
     TVector4 m_vUnk270;      // 0x270..0x27F: the offset to the target
     TINT m_iUnk280;          // 0x280: Jack clears it in slot 140
     TINT m_iUnk284;          // 0x284
-    TUINT8 m_aUnk288[0x294 - 0x288]; // 0x288..0x293
+    TINT m_iUnk288;          // 0x288
+    TINT m_iUnk28C;          // 0x28C
+    TFLOAT m_fUnk290;        // 0x290
     TINT m_iUnk294;          // 0x294: ACalamitousBehaviour tests it with m_iUnk180; ACrockerBehaviour's slot 14 reads it
-    TUINT8 m_aUnk298[0x29C - 0x298]; // 0x298..0x29B
+    TUINT8 m_aUnk298[0x29C - 0x298]; // 0x298..0x29B (the constructor clears 0x298..0x29F as two pointers)
     TINT m_iUnk29C;          // 0x29C: APropPlayerTeleport tests it for Danny
-    TUINT8 m_aUnk2A0[8];     // 0x2A0..0x2A7
+    TUINT8 m_aUnk2A0[8];     // 0x2A0..0x2A7: cleared by the constructor
     TFLOAT m_fUnk2A8;        // 0x2A8
     TFLOAT m_fUnk2AC;        // 0x2AC
     TINT m_iUnk2B0;          // 0x2B0
@@ -196,10 +202,10 @@ public:
     // The entity whose component list AGiantClam walks (its TObject
     // subobject is at +0x18); main's padding covered 0x2B8..0x2CF.
     TObject *m_pUnk2B8;      // 0x2B8
-    TUINT8 m_aUnk2BC[0x4];   // 0x2BC..0x2BF
+    TINT m_iUnk2BC;          // 0x2BC
     TINT m_iUnk2C0;          // 0x2C0: Goddard copies a bone index here
     TINT m_iUnk2C4;          // 0x2C4
-    TUINT8 m_aUnk2C8[0x4];   // 0x2C8..0x2CB
+    TFLOAT m_fUnk2C8;        // 0x2C8
     TINT m_iUnk2CC;          // 0x2CC: set with m_iUnk22C by ADeathZone
     TVector4 m_vUnk2D0;      // 0x2D0: APropPlayerTeleport's new position
 };
