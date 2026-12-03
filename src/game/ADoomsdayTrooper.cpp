@@ -160,7 +160,7 @@ ADoomsdayTrooper::ADoomsdayTrooper(TINT a_iUnk)
     sBone = "c_r_forearm";
     m_iUnk438 = oModel->Unk7F05C1C0(sBone);
 
-    pChar->m_iUnk84 &= ~4;
+    pChar->m_oUnk84.Set(2, TFALSE);
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 1.0f);
     m_oUnk400.m_pUnk24 = new TUnk7F1E5D34(static_cast<ANTWorldEntity *>(this), -0.4f);
 }
@@ -568,7 +568,7 @@ void ADoomsdayTrooper::Unk7F0D0260(TINT a_iUnk)
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     if (a_iUnk != 0) {
         pChar->m_iUnk164 = 0xF;
-        pChar->m_iUnk84 &= ~1;
+        pChar->m_oUnk84.Set(0, TFALSE);
         pChar->m_pUnk20->m_iUnk38 = 2;
         pChar->m_iUnk24 = 0x240;
         pChar->m_oComponents.m_pMotor->Unk7F0BB150(2);
@@ -576,7 +576,7 @@ void ADoomsdayTrooper::Unk7F0D0260(TINT a_iUnk)
         return;
     }
     pChar->m_iUnk164 = 1;
-    pChar->m_iUnk84 |= 1;
+    pChar->m_oUnk84.Set(0, TTRUE);
     pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8;
     pChar->m_iUnk24 = lbl_80197CFC | 8;
     pChar->m_oComponents.m_pMotor->Unk13(pChar->m_fUnk15C + pChar->m_fUnk158 * pChar->m_fUnk160);

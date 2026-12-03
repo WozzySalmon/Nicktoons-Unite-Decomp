@@ -69,7 +69,7 @@ APopper::APopper()
     AMotorComponent *pMotor = FindComponent<AMotorComponent>();
     AIMoveGoal_t goal;
     pMotor->Unk27(goal, 0.6f, 0);
-    m_iUnk84 &= ~4;
+    m_oUnk84.Set(2, TFALSE);
     m_pUnk3B4 = new TUnk7F1E5D34(this, 2.5f);
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 2.5f);
     Unk7F103634();

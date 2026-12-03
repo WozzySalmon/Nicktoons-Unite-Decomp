@@ -25,9 +25,10 @@ APatrick::APatrick()
     Unk7F08461C(0);
     m_fUnk15C = 3.0f;
     m_fUnk158 = 2.5f;
-    m_oComponents.m_pBehaviour->m_iUnkF0 = 1;
-    m_iUnk84 &= ~4;
-    m_oComponents.m_pBehaviour->m_iUnkF4 = 0;
+    m_oUnk84.Set(2, TFALSE);
+    APlayerBehaviour *pBehaviour = m_oComponents.m_pBehaviour;
+    pBehaviour->m_iUnkF0 = 1;
+    pBehaviour->m_iUnkF4 = 0;
     Unk7F085164(&m_oComponents.m_pMotor->Unk24());
     Unk7F076560();
     Unk7F07678C(0x289);

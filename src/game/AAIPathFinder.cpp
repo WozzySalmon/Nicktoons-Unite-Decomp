@@ -73,7 +73,7 @@ TINT AAIPathFinder::PathFindLocal(const TVector4 &a_rvStart, const TVector4 &a_r
     if (!(TVector4::DistanceSq(a_rvStart, a_rvGoal) >= a_fRadius * a_fRadius))
         return 2;
 
-    TUINT uiFlags = ((ANTCharEntity *)m_pUnk0C)->m_iUnk84;
+    TUINT uiFlags = ((ANTCharEntity *)m_pUnk0C)->m_oUnk84.m_Values[0];
     TBOOL bWalk = 1;
     if ((uiFlags & 0x10) == 0)
         bWalk = 0;
@@ -191,7 +191,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
         }
     if (iResult == 5)
         return 1;
-    if ((pEntity->m_iUnk84 & 0x1) != 0) {
+    if (pEntity->m_oUnk84.IsSet(0)) {
         TVector4 vDelta(a_rvGoal.x - a_rvStart.x, a_rvGoal.y - a_rvStart.y,
                         a_rvGoal.z - a_rvStart.z, a_rvGoal.w);
         TVector4 vMagnitude = vDelta;
@@ -339,7 +339,7 @@ AAINode *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, TU
     TINT iNumNodes = a_rCache.m_iFilledSize;
     TVector4 vStart = a_rvPosition;
     TVector4 vEnd = a_rvPosition;
-    TUINT uiFlags = pEntity->m_iUnk84;
+    TUINT uiFlags = pEntity->m_oUnk84.m_Values[0];
     TBOOL bJump = 1;
     if ((uiFlags & 0x4) == 0)
         bJump = 0;

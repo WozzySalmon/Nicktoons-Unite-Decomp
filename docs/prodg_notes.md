@@ -380,8 +380,9 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   chosen by `a_iBit / 32` in an inline function keeps the index in a register
   even for a constant bit. This is Toshi's `TBitField<N>::Set`
   (`include/toshi/TBitField.h`): the lexer flags (`TFileLexerUTF8::m_oFlags`,
-  `PPropertyReader::Load`) and probably the 0x84 flag words of `APatrick`'s
-  and `AVlad`'s constructors.
+  `PPropertyReader::Load`) and `ANTWorldEntity::m_oUnk84` (APatrick, AVlad,
+  AGorilla, ...). Several `Set(bit, TTRUE)` calls in a row merge into one
+  `ori` (`ANTCharEntity`'s `0x17`).
 - **A bool kept in a register before a test (`li r11,0 ... li r11,1;
   cmpwi r11,0`):** an inline function returning `a == X || a == Y`, called
   from another inline function (`~Token` calls `IsStringType`). The same

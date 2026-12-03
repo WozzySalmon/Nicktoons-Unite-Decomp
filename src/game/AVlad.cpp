@@ -99,7 +99,7 @@ AVlad::AVlad()
     m_iUnk180 = iHealth;
     m_pShield410 = new AShieldVlad((TINT)pChar, 2.0f);
     m_iUnk498 = 0;
-    pChar->m_iUnk84 &= ~4;
+    pChar->m_oUnk84.Set(2, TFALSE);
     GetModel(pChar)->Unk7F05D870();
     pChar->Unk7F07F678(0);
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 1.5f);

@@ -726,7 +726,10 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
     }
     m_fUnk80 = 0.4f;
     ANTCharEntity::Unk7F082B04(TVector4(0.1f, 0.4f, 0.1f, 1.0f));
-    m_iUnk84 |= 0x17;
+    m_oUnk84.Set(0, TTRUE);
+    m_oUnk84.Set(1, TTRUE);
+    m_oUnk84.Set(2, TTRUE);
+    m_oUnk84.Set(4, TTRUE);
     m_oListener210.Connect(&m_pAnimD0->m_oEmitter44, this, Unk7F07B314, 0);
     ANTCharEntity::Unk7F07C2F0(m_iUnk88);
     m_iUnk24 = TUnk80197CFC::ms_iFlags | 8;

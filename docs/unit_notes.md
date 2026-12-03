@@ -6966,10 +6966,14 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
 - Slot 79 was fixed upstream: APickup2.h/APickupSphere.h/APickupMega.h now declare `Unk7F142E48(TINT)` because every override reads r4; this unit uses that declaration instead of its earlier local no-argument workaround.
 - The three vtable labels were renamed to GCC's `_vt.21APickupUnlimitedPower{,.7TObject,.12TUnk7F13ED24}`; the file's static constructor is named after the first global function, `TUnk7F14A874`'s constructor, not after GetClass.
 - Main's `include/game/APickupSubquestToken.h`, `TUnk7F14934C.h`, `ANTEntityManager.h` and `AWeaponWaterSprayImpl.h` were kept and are used unchanged. Main's versions already declare `Unk7F080774`, the helper class and its methods, and `TUnk7F22CF48Obj::m_vUnk20` at 0x20; no member needed adding. Only `APickupMega.h` changed: its 0x240 byte array is now a real `AAnimatableObject m_oUnk240` (0x40 bytes) followed by the remaining padding, so the model ref is reached as `m_oUnk240.GetModelRef()`. The shared two-pi constant uses main's `g_fTwoPi` declaration.
-- `game/APatrick.cpp` (was `game/Unk7F09A928.cpp`) has its real source but stays
-  NonMatching: the constructor `__8APatrick` still has 8 instruction differences
-  (GCC schedules `li r10,1`/the component stores where the original has
-  `addi r10,r31,0x84`, `li r8,1` and the flag's `lwzx`/`rlwinm`/`stwx`).
+- `game/APatrick.cpp` (was `game/Unk7F09A928.cpp`) is Matching. The last
+  constructor differences were the flag word at 0x84, a `TBitField<32>`
+  (`m_oUnk84.Set(2, TFALSE)` before the behaviour's two stores, which share
+  one load through a local), and the vtable: ASandy's escort-schedule
+  function (`Unk7F0797A4__6ASandy`, was named `Unk7F079888__6ASandy`)
+  overrides slot 136, not 137. `ASandy::Unk7F0A99A4` ("Sandy") is defined in
+  `ASandy.cpp`, not the header, so APatrick's own "" comes before "Sandy"
+  in its `.rodata`. `lbl_800586B8` is `_vt.8APatrick.7TObject`.
   APatrick is a 0x320-byte character deriving from ASandy: it clears a flag,
   sets two floats, reads a motor and an animation component, and checks named
   "patpoint" fly-through points. `Unk7F082B5C` first tests `m_fUnk310` against

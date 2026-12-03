@@ -712,7 +712,7 @@ config.libs = [
             Object(NonMatching, "game/AProjectileFreezeRayCharged.cpp"),
             Object(NonMatching, "game/AProjectileCleft.cpp"),
             Object(NonMatching, "game/APickupUnlimitedPower.cpp"),
-            Object(NonMatching, "game/APatrick.cpp"),
+            Object(Matching, "game/APatrick.cpp"),
             Object(NonMatching, "game/AProjectileCrockerToyBlast.cpp"),
             Object(Matching, "game/AWorldPropStatic.cpp"),
             Object(NonMatching, "game/AWalkerShockwave.cpp"),

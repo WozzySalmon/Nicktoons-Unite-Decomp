@@ -10,6 +10,7 @@
 #include "toshi/TVector3.h"
 #include "toshi/TVector4.h"
 #include "toshi/TMatrix44.h"
+#include "toshi/TBitField.h"
 
 class AAIBehaviour;
 class TUnk7F0247A4;
@@ -228,7 +229,10 @@ public:
     TVector4 m_vTranslation;       // 0x60
     TVector4 m_vUnk70;             // 0x70..0x7F: APropShakable reads a spawned entity's position here
     TFLOAT m_fUnk80;               // 0x80: scaled by APickupSolid's fn_7F148100
-    TINT m_iUnk84;                 // 0x84: pathfinding flags (0x10 walk, 0x2 network)
+    // 0x84: flags, a TBitField (Set gives the zero-index lwzx/stwx). Bit 0
+    // (path finder: fly?), 1 network, 2 jump (cleared by Vlad, Patrick,
+    // Popper, Gorilla, the Doomsday trooper), 4 walk.
+    TBitField<32> m_oUnk84;
     TINT m_iUnk88;                 // 0x88: AJellyFish's animation state
     TFLOAT m_fUnk8C;               // 0x8C
     TFLOAT m_fUnk90;               // 0x90

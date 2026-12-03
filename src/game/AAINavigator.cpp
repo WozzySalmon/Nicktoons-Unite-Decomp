@@ -268,7 +268,7 @@ void AAINavigator::SetGoalWaypoint(AAIWaypoint *a_pWaypoint, const TVector4 *a_p
     }
 
     if (m_CurrentGoal.m_eMoveType == 0 &&
-        !(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_iUnk84 & 0x10))
+        !static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oUnk84.IsSet(4))
         m_CurrentGoal.m_eMoveType = 2;
 
     m_CurrentGoal.m_fRadius = m_pCurrentWaypoint->m_fRadius;
@@ -287,7 +287,7 @@ TBOOL AAINavigator::BuildPathNetwork(BuildPathState &a_rState,
     m_fUnkE4 = 0.0f;
     Unk7F1BCC7C(TFALSE);
     ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_pUnk0C);
-    if (pEntity->m_iUnk84 & 2) {
+    if (pEntity->m_oUnk84.IsSet(1)) {
         pEntity->m_oComponents.m_pMotor->Unk18(a_pStartNode->m_vPosition);
         if (m_pPathFinder->PathFindNetwork(a_pStartNode, a_pGoalNode, m_pPath) == 1) {
             SetGoalWaypoint(m_pPath->m_Path.Begin(), a_pFacing);
@@ -327,7 +327,7 @@ TBOOL AAINavigator::BuildPathLocal(BuildPathState &a_rState,
             return TFALSE;
         }
     }
-    if (pEntity->m_iUnk84 & 2) {
+    if (pEntity->m_oUnk84.IsSet(1)) {
         eResult = m_pPathFinder->PathFindNetwork(a_rState.m_vStart, a_pGoalNode, m_pPath);
         if (eResult == 1) {
             SetGoalWaypoint(m_pPath->m_Path.Begin(), a_pFacing);
@@ -387,7 +387,7 @@ TBOOL AAINavigator::Unk7F1BD1FC(const TVector4 &a_rvGoal, void *a_pUnk,
             return TFALSE;
         }
     }
-    if (static_cast<ANTWorldEntity *>(m_pUnk0C)->m_iUnk84 & 2) {
+    if (static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oUnk84.IsSet(1)) {
         static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F0840F0(oState.m_vStart);
         eResult = m_pPathFinder->PathFindNetwork(oState.m_vStart,
                                                  oState.m_vGoal, m_pPath);

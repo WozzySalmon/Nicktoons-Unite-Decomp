@@ -133,7 +133,7 @@ void *ASandy::Unk7F079730()
     return pBehaviour;
 }
 
-void *ASandy::Unk7F079888()
+void ASandy::Unk7F0797A4()
 {
     ASanyEscortSchedule *pSchedule =
         static_cast<ASanyEscortSchedule *>(ASanyEscortSchedule::ms_oClass.CreateObject());
@@ -351,3 +351,6 @@ TINT T2Vector<AAINodeHash::NodeRef, AAINetwork::MAX_NODES>::Size() const
     return m_iNumElements;
 }
 
+// Defined here, not in the header: APatrick's unit has its own "" before
+// "Sandy" in .rodata.
+inline const TCHAR *ASandy::Unk7F0A99A4() { return "Sandy"; }

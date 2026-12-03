@@ -59,7 +59,7 @@ AGorilla::AGorilla()
     Unk7F082B04(TVector4(1.0f, 1.0f, 2.0f, 1.0f));
     m_fUnk158 = 4.5f;
     m_fUnk15C = 0.7f;
-    m_iUnk84 &= ~0x4;
+    m_oUnk84.Set(2, TFALSE);
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         m_iUnk2F4 = oModel->Unk7F05C1C0(TString8("c_l_hand"));

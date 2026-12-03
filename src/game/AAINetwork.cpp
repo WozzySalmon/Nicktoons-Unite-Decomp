@@ -29,10 +29,10 @@
 // The global allocator (OpenToshi's GetGlobalAllocator()).
 extern T2GlobalAllocator lbl_80197624;
 
-// Tests the entity's path finding flags (4: it can jump).
-static inline TBOOL HasPathFlag(ANTWorldEntity *a_pEntity, TINT a_iFlag)
+// Tests one of the entity's flags (bit 2: it can jump).
+static inline TBOOL HasPathFlag(ANTWorldEntity *a_pEntity, TINT a_iBit)
 {
-    return (a_pEntity->m_iUnk84 & a_iFlag) != 0;
+    return a_pEntity->m_oUnk84.IsSet(a_iBit);
 }
 
 // The highest cost Unk7F1AE83C goes on from.
@@ -563,7 +563,7 @@ TFLOAT AAINetwork::MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ANTWorldEntity *a_
     AAILink *pLink = a_pFrom->GetLinkTo(a_pTo);
 
     if (a_pEntity && pLink->m_iMoveType == 1) {
-        if (!HasPathFlag(a_pEntity, 4))
+        if (!HasPathFlag(a_pEntity, 2))
             fCost += 10000.0f;
         else
             fCost *= s_fJumpCostFactor;
