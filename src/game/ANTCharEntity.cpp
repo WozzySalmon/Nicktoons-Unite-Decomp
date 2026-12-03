@@ -12,6 +12,8 @@
 #include "game/TUnk80195D48.h"
 #include "game/TUnk80195D88.h"
 #include "game/AHudElement.h"
+#include "toshi/TKernelInterface.h"
+#include "toshi/TScheduler.h"
 #include "game/TUnk7F02496C.h"
 #include "toshi/TSkeleton.h"
 #include "game/AAnimationBreakpointParticles.h"
@@ -790,6 +792,7 @@ public:
     TUINT8 m_aUnk04[0xC];
     TVector4 m_vUnk10;
     TFLOAT m_fUnk20;
+    TUINT8 m_aUnk24[0xC];
 };
 
 ANTCharEntity::~ANTCharEntity()
@@ -1518,5 +1521,86 @@ void ANTCharEntity::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEn
             m_oComponents.m_pMotor->Unk43(1);
             Unk7F079918(1);
         }
+    }
+}
+
+void ANTCharEntity::Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk)
+{
+    TINT iValue;
+    switch (m_iUnk30) {
+    case 1:
+        iValue = *(TINT *)((TUINT8 *)m_oComponents.m_pUnk14 + 0x44);
+        if (iValue == 0)
+            m_iUnk30 = iValue;
+        return;
+    case 2:
+        iValue = *(TINT *)((TUINT8 *)m_oComponents.m_pUnk14 + 0x18);
+        if (iValue == 0)
+            m_iUnk30 = iValue;
+        return;
+    default:
+        ANTWorldEntityAnimated::Unk7(a_iMode, a_pInstance, a_fUnk);
+        return;
+    }
+}
+
+void ANTCharEntity::Unk7F07D8B4(TFLOAT a_fDeltaTime)
+{
+    TFLOAT fTimer = m_fUnk290;
+    if (fTimer < 0.0f || (m_fUnk290 = fTimer - a_fDeltaTime, !(m_fUnk290 >= 0.0f))) {
+        m_fUnk290 = m_fUnk290 + 0.01f;
+        TINT iPending = m_iUnk294;
+        if (iPending > 0) {
+            TINT iCurrent = m_iUnk294;
+            if (iCurrent >= (TINT)Unk7F0804D0()) {
+                m_iUnk180 = m_iUnk180 + (TINT)Unk7F0804D0();
+                m_iUnk294 = m_iUnk294 - (TINT)Unk7F0804D0();
+            } else {
+                m_iUnk294 = 0;
+                m_iUnk180 = m_iUnk180 + iCurrent;
+            }
+        } else if (iPending < 0) {
+            TINT iCurrent = m_iUnk294;
+            if (iCurrent > -(TINT)Unk7F0804D0()) {
+                m_iUnk294 = 0;
+                m_iUnk180 = m_iUnk180 + iCurrent;
+            } else {
+                m_iUnk180 = m_iUnk180 - (TINT)Unk7F0804D0();
+                m_iUnk294 = m_iUnk294 + (TINT)Unk7F0804D0();
+            }
+        }
+    }
+    if (m_iUnk180 < 0)
+        m_iUnk180 = 0;
+    if (m_iUnk180 > m_iUnk17C)
+        m_iUnk180 = m_iUnk17C;
+}
+
+void ANTCharEntity::Unk7F07F010(TINT a_iIndex, TINT a_iOn)
+{
+    T2SList<TUnkTrailNode> **ppLists = reinterpret_cast<T2SList<TUnkTrailNode> **>(m_aUnk2A0);
+    void **ppStates = reinterpret_cast<void **>(m_aUnk298);
+    if (ppStates[a_iIndex] == TNULL && a_iOn != 0) {
+        TUINT8 *pState = new TUINT8[0x30];
+        TUtil::MemClear(pState, 0x30);
+        ppStates[a_iIndex] = pState;
+        ppLists[a_iIndex] = new T2SList<TUnkTrailNode>;
+        for (TINT i = 0x14; i != 0; i--) {
+            TUnkTrailNode *pNode = new TUnkTrailNode;
+            pNode->m_vUnk10 = m_vTranslation;
+            pNode->m_fUnk20 = TKernelInterface::ms_pSingleton->m_pScheduler->m_TotalTime;
+            ppLists[a_iIndex]->PushBack(pNode);
+        }
+        *(TINT *)ppStates[a_iIndex] = 1;
+        return;
+    }
+    if (ppStates[a_iIndex] != TNULL && *(TINT *)ppStates[a_iIndex] != 0 && a_iOn == 0) {
+        T2SList<TUnkTrailNode> *pList = ppLists[a_iIndex];
+        pList->DeleteAll();
+        if (ppLists[a_iIndex] != TNULL)
+            delete ppLists[a_iIndex];
+        ppLists[a_iIndex] = TNULL;
+        delete (TUINT8 *)ppStates[a_iIndex];
+        ppStates[a_iIndex] = TNULL;
     }
 }

@@ -133,6 +133,8 @@ public:
     TFLOAT Unk7F07E8F8() __asm__("fn_7F07E8F8");
     TVector4 Unk7F07E9D4() __asm__("fn_7F07E9D4");
     void Unk7F07F95C(TVector4 &a_rOut) __asm__("fn_7F07F95C");
+    void Unk7F07D8B4(TFLOAT a_fDeltaTime) __asm__("fn_7F07D8B4");
+    void Unk7F07F010(TINT a_iIndex, TINT a_iOn) __asm__("fn_7F07F010");
     void Unk7F079918(TINT a_iForce) __asm__("fn_7F079918");
     // The animation listener at 0x210 calls this (fn_7F07F624 connects it).
     static TBOOL Unk7F07B314(void *a_pCaller, void *a_pOwner, void *a_pData) __asm__("fn_7F07B314");
