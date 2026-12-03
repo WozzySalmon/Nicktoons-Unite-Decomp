@@ -364,6 +364,14 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   register in parameter order, so where a `TFLOAT` sits among the integer
   parameters changes the order of the `mr`/`fmr` copies (`Unk7F068068`, `Unk7F068144`).
 
+## GUI classes (units 0x7F2ABEBC-0x7F2AF4A0)
+
+- **A unit's `.rodata` starts with its `"bad_alloc"`, but dtk's labels put it at the end of the previous label:** for a unit with a vtable and floats the chunk is `["bad_alloc" + pad][floats][vtable + 8 zero bytes]`. The vtable symbol (and the one before it) then ends with `0, 0, "bad_alloc\0"`. To find a unit's range, look for the string, not at the vtable's start; link ranges that start in the middle of a `lbl_` label are split by `tools/link_unit.py` (a range change after the first link is done by hand in `splits.txt` and `symbols.txt`).
+- **`new (&member) T` always tests for null** (the `<new>` placement operator is `throw()`), and an explicit `p->~T()` passes flag 2, as a member's destructor does. To get a plain constructor call at an offset, make the sub-object a real member (the GUI element's transform and child list).
+- **`!(a <= b)` and `!(a >= b)` give `cror un,eq,lt` / `cror un,eq,gt` and `bso`**; `a > b` and `a < b` give a plain `ble`/`bge`. A min/max loop whose results are unused still compiles in the original.
+- **Argument order of an external function** decides the order in which the compiler loads its arguments: a call with the float scale before the ints needed that order in the declaration to reproduce the original's set-up (`TUnk7F2AE940::Unk7F2AEAB8`).
+- **Out-of-line inline members of a class with a vtable:** every in-class function of the element base (even a one-line setter) is emitted in its unit; declaring them `TSTRIPPED` and defining them `inline` after the class (as above) keeps the unit's functions exactly the original's.
+
 ## Linker (`ngcld`), small data, and toolchain quirks
 
 - **Missing symbols in `ngcld`:** SN's linker can silently resolve a missing
