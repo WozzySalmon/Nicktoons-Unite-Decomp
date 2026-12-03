@@ -48,6 +48,8 @@ public:
     TFLOAT Unk7F1C6710(const TVector4 &a_rcPos, TINT a_iUnk) __asm__("fn_7F1C6710");
     // Returns the index of the controller in m_aiControllers (5 if absent).
     TINT Unk7F1C69C4(void *a_pController) __asm__("fn_7F1C69C4");
+    // Sets the controller of slot a_iIndex (and its two input words from the device).
+    void Unk7F1C6060(TINT a_iIndex, TInputDevice *a_pDevice) __asm__("fn_7F1C6060");
     void Unk7F1C6110(TINT a_iPlayer, TINT a_iValue) __asm__("fn_7F1C6110");
     static void Unk7F1C7134(TVector4 &a_rOut, TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C7134");
     TBOOL Unk7F1C6644(const TVector4 &a_rPos, TINT a_iUnk) __asm__("fn_7F1C6644");

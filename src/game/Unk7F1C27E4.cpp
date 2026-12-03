@@ -8,6 +8,8 @@
 #include "toshi/TObject.h"
 #include "toshi/TArray.h"
 #include "game/AFadeTransitionState.h"
+#include "game/TUnk80195918.h"
+#include "game/TUnk80195960.h"
 #include "game/AApplication.h"
 
 TDEFINE_CLASS_NORUNTIME(AFadeTransitionState, ANTGameState, 0x10000, 1);
@@ -54,6 +56,61 @@ void AFadeTransitionState::OnActivate()
 void AFadeTransitionState::OnDeactivate()
 {
     AGameState::OnDeactivate();
+}
+
+// The world in lbl_80195918 (TUnk7F06A114): its vptr is at 0x560.
+class TUnk80195918World {
+public:
+    virtual ~TUnk80195918World();
+    virtual void Unk2(TFLOAT a_fDeltaTime);
+
+    TUINT8 m_aUnk00[0x560];
+};
+
+TBOOL AFadeTransitionState::OnUpdate(TFLOAT a_fDeltaTime)
+{
+    TBOOL bDone = TFALSE;
+    m_fUnk5C = m_fUnk5C + a_fDeltaTime;
+    switch (m_iUnk58) {
+    case 0:
+        m_iUnk60 = 0;
+        break;
+    case 1:
+        m_iUnk60 = 0;
+        Unk7F1C7D10(m_fUnk5C * 1.4285715f);
+        if (!(m_fUnk5C < 0.7f)) {
+            Unk28();
+            m_iUnk58 = 2;
+            m_fUnk5C = 0.0f;
+            g_oTheApp.SetUnk78(0);
+        }
+        break;
+    case 2:
+        m_iUnk60 = 0;
+        m_fUnk5C = 0.0f;
+        g_oTheApp.SetUnk78(1);
+        ((TUnk80195918World *)TUnk80195918::ms_pSingleton)->Unk2(a_fDeltaTime);
+        TUnk80195960::ms_pSingleton->Unk7F082B5C(a_fDeltaTime);
+        m_iUnk58 = 3;
+        break;
+    case 3:
+        if (m_iUnk60 == 0) {
+            Unk29();
+            m_iUnk60 = 1;
+        }
+        Unk7F1C7D10(1.0f - m_fUnk5C * 1.4285715f);
+        if (!(m_fUnk5C < 0.7f)) {
+            m_iUnk58 = 0;
+            m_fUnk5C = 0.0f;
+            bDone = TTRUE;
+        }
+        break;
+    }
+    if (bDone) {
+        Unk7F0111E8();
+        return TTRUE;
+    }
+    return AGameState::OnUpdate(a_fDeltaTime);
 }
 
 void AFadeTransitionState::Unk28()
@@ -567,4 +624,45 @@ void TUnk80195D14::Unk7F1C7650()
         if (pPlayer != TNULL)
             pPlayer->Unk7F082B5C(0.1f);
     }
+}
+
+#include "game/TUnk801956A0.h"
+
+void TUnk80195D14::Unk7F1C6060(TINT a_iIndex, TInputDevice *a_pDevice)
+{
+    if (a_iIndex != 5) {
+        if (a_pDevice != TNULL) {
+            TINT *piWords = (TINT *)((TUINT8 *)this + 0x24);
+            piWords[a_iIndex * 2 + 1] = TUnk801956A0::ms_pSingleton->Unk7F027DA0Dev(a_pDevice);
+            piWords[a_iIndex * 2] = TUnk801956A0::ms_pSingleton->Unk7F027DA8(a_pDevice);
+        } else {
+            TINT *piWords = (TINT *)((TUINT8 *)this + 0x24);
+            piWords[a_iIndex * 2 + 1] = -1;
+            piWords[a_iIndex * 2] = -1;
+        }
+        m_aiControllers[a_iIndex] = (TINT)a_pDevice;
+    }
+}
+
+#include "toshi/TMath.h"
+
+void TUnk80195D1C::Unk7F1C7808(TINT a_iIndex)
+{
+    TINT iTotal = m_aiOld[a_iIndex];
+    TINT iPlayers = TUnk80195D14::ms_pSingleton->Unk7F1C6A0C();
+    TBOOL bGaveRest = TFALSE;
+    TINT iShare = TMath::FloorToInt((TFLOAT)iTotal / (TFLOAT)iPlayers);
+    TINT iRest = iTotal - iShare * iPlayers;
+    for (TINT i = 0; i < 4; i++) {
+        APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->Unk7F1C6AEC(i);
+        if (pPlayer != TNULL && pPlayer->Unk7F080388()) {
+            m_aiOld[i] += iShare;
+            if (!bGaveRest) {
+                m_aiOld[i] += iRest;
+                bGaveRest = TTRUE;
+            }
+            TMath::Clip(m_aiOld[a_iIndex], 0, 999);
+        }
+    }
+    m_aiOld[a_iIndex] = 0;
 }

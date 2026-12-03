@@ -77,6 +77,8 @@ public:
     TUnk801956BC *Unk7F027D18(TInputDevice *a_pDevice);
     void Unk7F2AC144(void *a_pUnk1, void *a_pUnk2) __asm__("fn_7F2AC144");
     static TINT Unk7F027DA0();
+    // The same function called as a member with the device (TUnk80195D14::Unk7F1C6060 does).
+    TINT Unk7F027DA0Dev(TInputDevice *a_pDevice) __asm__("Unk7F027DA0__12TUnk801956A0");
     TINT Unk7F027DA8(TInputDevice *a_pDevice);
     TInputDevice *Unk7F027E24(TBOOL a_bEnabled);
     TBOOL Unk7F027F20(TUINT a_uiIndex) const;
