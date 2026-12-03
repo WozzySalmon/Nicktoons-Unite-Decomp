@@ -2,6 +2,8 @@
 #define GAME_ALETTERBOXHUDELEMENT_H
 
 #include "game/AHudElement.h"
+#include "game/TUnk24.h"
+#include "game/TUnk7F018898.h"
 #include "game/TUnkGUIElement.h"
 #include "game/TUnk8019565C.h"
 #include "toshi/T2Locale.h"
@@ -86,45 +88,45 @@ public:
     static void *ms_pValue __asm__("lbl_801956C4");
 };
 
-// A 0x24-byte record passed to fn_7F018998 by value.
-struct TUnk24 {
-    void *m_p00;
-    const TCHAR *m_p04;
-    void *m_p08;
-    void *m_p0C;
-    void *m_p10;
-    void *m_p14;
-    void *m_p18;
-    void *m_p1C;
-    void *m_p20;
-};
-
-// The walk-bar's parent (game/Unk7F016E88.cpp, not decompiled): an
-// AHudElement-derived class whose constructor is fn_7F017890 (it calls
-// fn_7F018898, its own parent's) and whose destructor is fn_7F01792C. Only
-// what the walk-bar and AEnemyBoss use.
-class TUnk7F017890 : public AHudElement {
+// The walk-bar's parent (game/Unk7F016E88.cpp): a TUnk7F018898-derived
+// class (0xC4 bytes) whose constructor is fn_7F017890 and whose destructor
+// is fn_7F01792C. Its vtable (lbl_80046618) overrides slots 6-10 and 12 of
+// TUnk7F018898's. It shows a background ("WalkerBackground") and a bar
+// ("WalkerBar") as four pictures.
+class TUnk7F038C88;
+class TUnk7F017890 : public TUnk7F018898 {
 public:
     TUnk7F017890(void *a_pUnk) __asm__("fn_7F017890");
     virtual ~TUnk7F017890();
 
-    // Its vtable (lbl_80046618) overrides AHudElement's slots 6-10 and
-    // adds 12 and 13; the walk-bar's is the same but for its destructor.
     virtual TBOOL OnAttach() __asm__("fn_7F01795C");                  // slot 6
     virtual void OnDetach() __asm__("fn_7F018020");                   // slot 7
     virtual TBOOL Show() __asm__("fn_7F018170");                      // slot 8
     virtual void Hide() __asm__("fn_7F018190");                       // slot 9
     virtual void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F018458");  // slot 10
-    virtual void Unk7F0181B0(TINT a_iUnk) __asm__("fn_7F0181B0"); // slot 12
-    // Returns the word at 0x18.
-    virtual void *Unk7F019BCC() __asm__("fn_7F019BCC"); // slot 13
+    virtual void Unk7F0181B0(TINT a_iUnk) __asm__("fn_7F0181B0");     // slot 12
 
-    void Unk7F018998(TUnk24 a_oRecord) __asm__("fn_7F018998");
+    // Scale the background's and the bar's pictures to a_fFraction.
+    void Unk7F018558(TFLOAT a_fFraction) __asm__("fn_7F018558");
+    void Unk7F0186C4(TFLOAT a_fFraction) __asm__("fn_7F0186C4");
 
-    TUINT8 m_aUnk18[0x8C - 0x18]; // 0x18
+    TINT m_iUnk7C;                // 0x7C
+    TFLOAT m_fUnk80;              // 0x80
+    TINT m_iUnk84;                // 0x84: not set here
+    ANTCharEntity *m_pUnk88;      // 0x88
     void *m_p8C;                  // 0x8C
     void *m_p90;                  // 0x90
-    TUINT8 m_aUnk94[0x30];        // 0x94
+    TUnk7F038C88 *m_pUnk94;       // 0x94
+    TUnk7F038C88 *m_pUnk98;       // 0x98
+    TINT m_iUnk9C;                // 0x9C: not set here
+    TUnk7F038C88 *m_pUnkA0;       // 0xA0
+    TUnk7F038C88 *m_pUnkA4;       // 0xA4
+    TVector2 m_vUnkA8;            // 0xA8
+    TFLOAT m_fUnkB0;              // 0xB0
+    TFLOAT m_fUnkB4;              // 0xB4
+    TFLOAT m_fUnkB8;              // 0xB8
+    TFLOAT m_fUnkBC;              // 0xBC
+    TFLOAT m_fUnkC0;              // 0xC0
 };
 
 // A second class in this file: the JellyFishHarvester's walk-bar (vtable

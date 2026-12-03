@@ -62,6 +62,8 @@ public:
     // list is at 0x48 in this game, m_pTextureFactory at 0x14.
     TINT16 FindTexture(const TPString8 &a_rcName) __asm__("fn_7F2642D0");
     TGUITextureSection *FindTextureSection(const TPString8 &a_rcName) __asm__("fn_7F264308");
+    // OpenBarnyard's FindFont (the [font] blocks' fonts).
+    class TGUIFont *FindFont(const TPString8 &a_rcName) __asm__("fn_7F264360");
     void AddTextureSection(TGUITextureSection *a_pSection) __asm__("fn_7F264568");
     TNodeList<TGUITextureSection> *GetTextureSectionList() __asm__("fn_7F26496C");
     TGUITextureFactory *GetTextureFactory() __asm__("fn_7F26498C");

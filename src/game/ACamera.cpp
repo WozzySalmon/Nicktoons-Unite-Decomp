@@ -463,11 +463,10 @@ TUnk7F01D9B8::TUnk7F01D9B8(void *a_pUnk)
     oRecord.m_p00 = T2Locale::ms_pSingleton->GetString(0xE8);
     oRecord.m_p04 = "Sandy";
     Unk7F018998(oRecord);
-    m_oUnkA8 = oRecord;
-    m_oUnkA8.m_p00 = pUnk->m_pUnk00;
-    m_oUnkA8.m_p04 = (const TCHAR *)pUnk->m_pUnk04;
-    m_oUnkA8.m_p08 = pUnk->m_pUnk18;
-    m_oUnkA8.m_p0C = pUnk->m_pUnk14;
+    m_oRectA8.m_iX = (TINT)pUnk->m_pUnk00;
+    m_oRectA8.m_iY = (TINT)pUnk->m_pUnk04;
+    m_oRectA8.m_iWidth = (TINT)pUnk->m_pUnk18;
+    m_oRectA8.m_iHeight = (TINT)pUnk->m_pUnk14;
 }
 
 TUnk7F01D9B8::~TUnk7F01D9B8()
@@ -522,11 +521,10 @@ TUnk7F01F154::TUnk7F01F154(void *a_pUnk)
     oRecord.m_p00 = T2Locale::ms_pSingleton->GetString(0xE9);
     oRecord.m_p04 = "Walker";
     Unk7F018998(oRecord);
-    m_oUnkA8 = oRecord;
-    m_oUnkA8.m_p00 = pUnk->m_pUnk00;
-    m_oUnkA8.m_p04 = (const TCHAR *)pUnk->m_pUnk04;
-    m_oUnkA8.m_p08 = pUnk->m_pUnk18;
-    m_oUnkA8.m_p0C = pUnk->m_pUnk14;
+    m_oRectA8.m_iX = (TINT)pUnk->m_pUnk00;
+    m_oRectA8.m_iY = (TINT)pUnk->m_pUnk04;
+    m_oRectA8.m_iWidth = (TINT)pUnk->m_pUnk18;
+    m_oRectA8.m_iHeight = (TINT)pUnk->m_pUnk14;
 }
 
 TUnk7F01F154::~TUnk7F01F154()

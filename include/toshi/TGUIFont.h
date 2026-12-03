@@ -41,8 +41,14 @@ struct TGUIFontData {
 // (GetStringDimensions, GetCharacterDimensions, GetGlyph, BreakString), with
 // their addresses here. GetLineSpacing is the signed byte at 0x9 of the data,
 // which TGUIDisplayContext::DrawFormattedText adds to each line's height.
+class TPString8;
+
 class TGUIFont {
 public:
+    // The pooled name at 0xC. The function is the one in
+    // toshi/TGUIInputContext.cpp (a TGUIInputContext member at that
+    // address returns the same offset), so it has that label.
+    const TPString8 &GetName() const __asm__("Unk7F26252C__16TGUIInputContext");
     TUINT8 GetFontHeight() const;
     TINT GetSpacing() const;
     TINT GetLineSpacing() const;

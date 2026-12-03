@@ -19,6 +19,50 @@ public:
     {
     }
 
+    // The tag of a packed colour's order (OpenBarnyard's TGUIColour.h).
+    enum FormatARGB {
+        ARGB
+    };
+
+    // OpenBarnyard's: the bytes are copied red, green, blue, then alpha.
+    TGUIColour(const TGUIColour &a_rcOther)
+        : m_uiAlpha(a_rcOther.m_uiAlpha), m_uiRed(a_rcOther.m_uiRed), m_uiGreen(a_rcOther.m_uiGreen), m_uiBlue(a_rcOther.m_uiBlue)
+    {
+    }
+    TGUIColour &operator=(const TGUIColour &a_rcOther)
+    {
+        m_uiRed = a_rcOther.m_uiRed;
+        m_uiGreen = a_rcOther.m_uiGreen;
+        m_uiBlue = a_rcOther.m_uiBlue;
+        m_uiAlpha = a_rcOther.m_uiAlpha;
+        return *this;
+    }
+    // Modulates by a_rcOther (OpenBarnyard's; the game has no copy of it).
+    TGUIColour &operator*=(const TGUIColour &a_rcOther)
+    {
+        m_uiAlpha = TUINT8((m_uiAlpha * a_rcOther.m_uiAlpha) >> 8);
+        m_uiRed = TUINT8((m_uiRed * a_rcOther.m_uiRed) >> 8);
+        m_uiGreen = TUINT8((m_uiGreen * a_rcOther.m_uiGreen) >> 8);
+        m_uiBlue = TUINT8((m_uiBlue * a_rcOther.m_uiBlue) >> 8);
+        return *this;
+    }
+    // A colour packed as 0xAARRGGBB.
+    TGUIColour(TUINT a_uiColour, FormatARGB)
+        : m_uiAlpha(a_uiColour >> 24), m_uiRed(a_uiColour >> 16), m_uiGreen(a_uiColour >> 8), m_uiBlue(a_uiColour)
+    {
+    }
+
+    // The 4 bytes as they are in memory (OpenBarnyard's GetPacked).
+    TUINT32 GetPacked() const { return *reinterpret_cast<const TUINT32 *>(this); }
+    TBOOL operator==(const TGUIColour &a_rcOther) const { return GetPacked() == a_rcOther.GetPacked(); }
+    TBOOL operator!=(const TGUIColour &a_rcOther) const { return GetPacked() != a_rcOther.GetPacked(); }
+
+    TUINT GetARGB() const { return (m_uiAlpha << 24) | (m_uiRed << 16) | (m_uiGreen << 8) | m_uiBlue; }
+    TUINT8 GetAlpha() const { return m_uiAlpha; }
+    TUINT8 GetRed() const { return m_uiRed; }
+    TUINT8 GetGreen() const { return m_uiGreen; }
+    TUINT8 GetBlue() const { return m_uiBlue; }
+
     TUINT8 m_uiAlpha; // 0x0
     TUINT8 m_uiRed;   // 0x1
     TUINT8 m_uiGreen; // 0x2

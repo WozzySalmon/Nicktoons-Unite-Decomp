@@ -21,7 +21,9 @@ public:
 
     TUINT8 m_aUnk00[0x4];            // 0x0
     TUnkGUIElement *m_pUnk4;         // 0x4
-    TUINT8 m_aUnk08[0x38];           // 0x8..0x3F
+    TUINT8 m_aUnk08[0x20];           // 0x8..0x27
+    TUnkGUIElement *m_pUnk28;        // 0x28
+    TUINT8 m_aUnk2C[0x14];           // 0x2C..0x3F
 
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     static TUnk80195DE0 *GetSingleton() { return ms_pSingleton; }
