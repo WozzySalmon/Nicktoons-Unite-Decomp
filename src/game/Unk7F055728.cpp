@@ -1869,3 +1869,80 @@ void AModelInstance::Unk7F05BBDC(const TMatrix44 &a_rcTransform)
     lbl_8010DA40.GetTranslation() = a_rcTransform.GetTranslation();
     ((TTransformObject *)((TUINT8 *)m_pUnk04 + 0x10))->SetMatrix(lbl_8010DA40);
 }
+
+extern TMatrix44 lbl_8010DB30 __asm__("lbl_8010DB30");
+
+// Writes the model's world matrix (the transform turned by a constant
+// matrix, translation kept).
+void AModelInstance::Unk7F05BDBC(TMatrix44 &a_rMatrix)
+{
+    ((TTransformObject *)((TUINT8 *)m_pUnk04 + 0x10))->GetLocalMatrixImp(a_rMatrix);
+    TVector4 vTranslation = a_rMatrix.GetTranslation();
+    TMatrix44 mCopy = a_rMatrix;
+    a_rMatrix.Multiply(mCopy, lbl_8010DB30);
+    a_rMatrix.GetTranslation() = vTranslation;
+}
+
+// Builds a matrix that looks along a direction (fn_7F05C334).
+void Unk7F05C334(TMatrix44 *a_pOut, const TVector4 *a_pDir) __asm__("fn_7F05C334");
+
+// Places the model at a position looking along a direction.
+void AModelInstance::Unk7F05BD54(const TVector4 &a_rVec, const TVector4 &a_rDir)
+{
+    TMatrix44 mTransform;
+    Unk7F05C334(&mTransform, &a_rDir);
+    mTransform.GetTranslation() = a_rVec;
+    Unk7F05BBDC(mTransform);
+}
+
+// Moves the model, keeping its direction.
+void AModelInstance::Unk7F05BEC0(const TVector4 &a_rVec)
+{
+    TMatrix44 mTransform;
+    Unk7F05BDBC(mTransform);
+    mTransform.GetTranslation() = a_rVec;
+    Unk7F05BBDC(mTransform);
+}
+
+// The model's translation (the member in the header has no argument: three
+// callers leave r4 alone, so this is the same function with its argument).
+void Unk7F05BF24(AModelInstance *a_pThis, TVector4 &a_rOut) __asm__("fn_7F05BF24");
+
+void Unk7F05BF24(AModelInstance *a_pThis, TVector4 &a_rOut)
+{
+    TMatrix44 mTransform;
+    a_pThis->Unk7F05BDBC(mTransform);
+    a_rOut = mTransform.GetTranslation();
+}
+
+// The model's second matrix row (its direction).
+void AModelInstance::Unk7F05BFBC(TVector4 &a_rOut)
+{
+    TMatrix44 mTransform;
+    Unk7F05BDBC(mTransform);
+    a_rOut = mTransform.AsBasisVector4(BASISVECTOR_UP);
+}
+
+// Looks the model along a direction from where it is.
+void AModelInstance::Unk7F05BF78(const TVector4 &a_rVec)
+{
+    TVector4 vPosition;
+    ::Unk7F05BF24(this, vPosition);
+    Unk7F05BD54(vPosition, a_rVec);
+}
+
+// Sets bit 1 of the flags and tells the listeners (event 1 or 0).
+void AModelInstance::Unk7F05C0D0(TINT a_iUnk)
+{
+    if (a_iUnk == 1 && !((m_uiUnk14 >> 1) & 1)) {
+        TINT iEvent = 0;
+        m_oEmitter8.Throw(&iEvent);
+    } else if (a_iUnk == 0 && ((m_uiUnk14 >> 1) & 1)) {
+        TINT iEvent = 1;
+        m_oEmitter8.Throw(&iEvent);
+    }
+    if (a_iUnk == 1)
+        m_uiUnk14 |= 2;
+    else
+        m_uiUnk14 &= 0xFD;
+}

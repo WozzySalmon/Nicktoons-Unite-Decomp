@@ -64,6 +64,7 @@ public:
     // Writes the model's transform into the argument; the vortex's helper
     // calls it with just the model, leaving the caller's r4 in place.
     void Unk7F05BF24() __asm__("fn_7F05BF24");
+    // (fn_7F05BF24 writes the translation row into r4; the callers above leave r4 alone.)
     void Unk7F05BFBC(TVector4 &a_rOut) __asm__("fn_7F05BFBC");
     // Sets the model's transform from a matrix (AProjectileGhostRageVortex).
     // Finds a bone by name (its index, or -1).
@@ -95,6 +96,7 @@ public:
     // Registers a callback and its argument on the model.
     void Unk7F05D948(void (*a_pCallback)(void *), void *a_pArg) __asm__("fn_7F05D948");
     // fn_7F05D9BC(a_iState, a_fTime) writes four fields at 0xA8..0xB4.
+    void Unk7F05C0D0(TINT a_iUnk) __asm__("fn_7F05C0D0");
     void Unk7F05D988() __asm__("fn_7F05D988");
     void Unk7F05D9BC(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F05D9BC");
     void Unk7F05CA5C() __asm__("fn_7F05CA5C");
