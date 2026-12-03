@@ -11082,17 +11082,29 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     without loading f1 again) and `Unk7F08048C` (one register copy).
 - `toshi/PPropertyReader.cpp` (was `game/Unk7F287130.cpp`) has real source
   for `PPropertyReader`, OpenBarnyard's properties-file reader, but stays
-  NonMatching: 9 of its 27 functions verify (the class registration, the
-  constructor, both `Open`s and `Close`). The vtable is
+  NonMatching: 18 of its 24 compared functions verify. The vtable is
   `_vt.15PPropertyReader`.
-  - The destructor, `Load`, `AddDefinitionBlock`, `LoadPropertyName`,
-    `LoadProperty` and `GetValue` are empty bodies with the original's size.
-    `fn_7F28A854` (0xEC bytes, after the warnings) is not written.
-  - The four `Error`/`Warning` functions differ only where the lexer
-    token's inline destructor runs: the original stores "is a string type"
-    in a register first and then tests it. `TFileLexerUTF8::Token::~Token`
-    in the shared header tests the type directly; changing it would touch
-    every lexer user, so it is left for the lexer's own unit.
+  - Not written yet: `AddDefinitionBlock` (0x750), `LoadProperty` (0xD14)
+    and `GetValue` (0xB64) are empty bodies.
+  - The destructor (written) calls `fn_7F28A854` (0xEC bytes, the
+    `TArray<DefinitionBlock>` destructor, emitted after the static
+    initialiser) out of line, while the `TArray<TINT>` destructor is inlined
+    (`TFree` at 0x3C). Ours inlines both; an empty user destructor on
+    `DefinitionBlock` or a `TArray` destructor without the `if` change nothing.
+  - `Load` differs only in a loop over the loaded properties with an empty
+    body before the "Unexpected data" warning: the original keeps both
+    iterators on the stack (0x28, 0x2C) and compares without a bool.
+  - `ResolveIncludePath` has 9 differences (the `this`/separator registers
+    are swapped). `TMath::Max` (references, both slashes stored on the stack)
+    and `+=` are the original's.
+  - The lexer token's destructor calls `IsStringType` (the bool is kept in a
+    register), and the emitter is a `TEmitter<PPropertyReader,
+    PPropertyReaderParseError>` whose `Throw` takes a reference: with these,
+    `Error`/`Warning`/`OnLexerParseError` verify. `Token::GetType()` keeps
+    the original's two compares in `LoadPropertyName`.
+  - The lexer's flags are a `TBitField<32>` (`FLAG_LOWERCASE` is bit 3):
+    `Load` sets it with the indexed `lwzx`/`stwx`. `game/LexerT.cpp` now uses
+    the same field (its constructors' zeroing loop and `SetInputStream`).
   - The reader passes its line number to
     `PProperties::AddCommentedProperty` in r7, so the function takes a
     fourth `TINT` that it never reads (symbols.txt already had the name
@@ -11104,8 +11116,6 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - AAnimationBreakpoint's local reader now uses `Load` and the real
     destructor at the end of its scope (the original calls the
     PProperties destructor first, then the reader's).
-  - `Load` sets the lexer's lowercase flag with an indexed load and store
-    (`lwzx`/`stwx` at 0xE8 with an index of 0), not a plain one.
 - `game/AMiniFleabot.cpp` (was `game/Unk7F0FAB60.cpp`) has real source for
   `AMiniFleabot`, the small flying fleabot enemy, but stays NonMatching: 15
   of its 31 functions verify. Its vtables are `_vt.12AMiniFleabot`,

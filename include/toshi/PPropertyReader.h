@@ -452,7 +452,7 @@ public:
         TRef<PPropertyBlock> pBlock; // 0x4
     };
 
-    typedef TGenericEmitter Emitter;
+    typedef TEmitter<PPropertyReader, PPropertyReaderParseError> Emitter;
 
     PPropertyReader();
     virtual ~PPropertyReader();
@@ -503,7 +503,7 @@ public:
     TBOOL m_bLoadComments;                 // 0x28
     TBOOL m_bAssertOnError;                // 0x2C
     TArray<TINT> m_aBlockLines;            // 0x30
-    TGenericEmitter m_oEmitter;            // 0x40
+    Emitter m_oEmitter;                    // 0x40
     TGenericListener m_oLexerListener;     // 0x4C
 
 };

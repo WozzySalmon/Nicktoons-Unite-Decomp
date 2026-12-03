@@ -5,6 +5,7 @@
 #include <new>
 #include "toshi/PPropertyReader.h"
 #include "toshi/TStringManager.h"
+#include "toshi/TMath.h"
 
 #include "toshi/T2Locale.h"
 
@@ -32,7 +33,11 @@ PPropertyReader::PPropertyReader()
 
 PPropertyReader::~PPropertyReader()
 {
-    // Not decompiled yet: the original is 0xBC bytes.
+    if (m_pFile)
+        TFile::Destroy(m_pFile);
+
+    if (m_pLexer)
+        delete m_pLexer;
 }
 
 TBOOL PPropertyReader::Open(const TString8 &a_rcFileName, TINT a_iTokenLookahead)
@@ -103,23 +108,84 @@ void PPropertyReader::AddDefinitionBlock(TRef<PPropertyBlock> a_pBlock)
 
 TBOOL PPropertyReader::Load(const TString8 &a_rcFileName, PProperties &a_rProperties, TBOOL a_bLowerCase)
 {
-    // Not decompiled yet: the original is 0x28C bytes.
+    if (!Open(a_rcFileName, 2))
+        return TFALSE;
+
+    if (a_bLowerCase)
+        m_pLexer->SetFlag(TFileLexerUTF8::FLAG_LOWERCASE, TTRUE);
+
+    TFileLexerUTF8::Token oToken = m_pLexer->PeekNextToken(0);
+
+    if (oToken.m_eType != TFileLexer::TOKEN_EOF) {
+        m_aBlockLines.FreeData();
+
+        if (LoadProperty(&a_rProperties)) {
+            TFileLexerUTF8::Token oNextToken = m_pLexer->PeekNextToken(0);
+
+            // NOTE: the file isn't closed when it succeeds
+            if (oNextToken.m_eType != TFileLexer::TOKEN_EOF) {
+                // A walk over the loaded properties whose body is compiled out
+                // (the original keeps both iterators on the stack).
+                TDList<PProperty>::Iterator it = a_rProperties.m_llProperties.IteratorBegin();
+                TDList<PProperty>::Iterator end = a_rProperties.m_llProperties.IteratorEnd();
+                while (it != end)
+                    ++it;
+
+                Warning("Unexpected data at end of file!");
+            } else {
+                return TTRUE;
+            }
+        }
+    }
+
+    Close();
+    return TFALSE;
 }
 
 TBOOL PPropertyReader::LoadPropertyName(TPString8 &a_rName, TPString8 &a_rSubName)
 {
-    // Not decompiled yet: the original is 0x618 bytes.
+    TFileLexerUTF8::Token oCloseToken;
+    TFileLexerUTF8::Token oToken = m_pLexer->GetNextToken();
+    TFileLexerUTF8::Token oNextToken = m_pLexer->PeekNextToken(0);
+
+    if (oToken.GetType() != TFileLexer::TOKEN_IDENT && oToken.GetType() != TFileLexer::TOKEN_STRING) {
+        Error(oToken, "Expecting property name to be identifer");
+        return TFALSE;
+    }
+
+    a_rName = oToken.GetString();
+
+    if (oNextToken.GetType() == TFileLexer::TOKEN_OPENSQR) {
+        m_pLexer->GetNextToken();
+        TFileLexerUTF8::Token oSubNameToken = m_pLexer->GetNextToken();
+
+        if (m_pLexer->Expect(TFileLexer::TOKEN_CLOSESQR, oCloseToken) != TTRUE) {
+            Error(oCloseToken, "Expected close bracket after property sub-name");
+            return TFALSE;
+        }
+
+        if (oSubNameToken.GetType() == TFileLexer::TOKEN_IDENT || oSubNameToken.GetType() == TFileLexer::TOKEN_STRING) {
+            a_rSubName = oSubNameToken.GetString();
+        } else if (oSubNameToken.GetType() == TFileLexer::TOKEN_INTEGER) {
+            a_rSubName = TPString8::Create(TUnk80196050::GetTPString8Pool(), oSubNameToken.GetInteger());
+        } else {
+            Error(oSubNameToken, "Expecting property subname to be identifier or integer");
+            return TFALSE;
+        }
+    }
+
+    return TTRUE;
 }
 
 PPropertyValue PPropertyReader::Token2Value(const TFileLexerUTF8::Token &a_rcToken)
 {
     switch (a_rcToken.GetType()) {
         case TFileLexer::TOKEN_INTEGER:
-            return PPropertyValue(a_rcToken.m_uValue.iValue);
+            return PPropertyValue(a_rcToken.GetInteger());
         case TFileLexer::TOKEN_UINTEGER:
-            return PPropertyValue(a_rcToken.m_uValue.iValue);
+            return PPropertyValue(a_rcToken.GetUInteger());
         case TFileLexer::TOKEN_FLOAT:
-            return PPropertyValue(a_rcToken.m_uValue.fValue);
+            return PPropertyValue(a_rcToken.GetFloat());
         case TFileLexer::TOKEN_STRING:
             return PPropertyValue(a_rcToken.GetString());
         case TFileLexer::TOKEN_IDENT: {
@@ -158,18 +224,16 @@ TSTRIPPED TBOOL PPropertyReader::LoadBlockHeader(TPString8 &a_rName)
 
 PProperties *PPropertyReader::LoadPropertyBlock()
 {
-    PProperties *pProperties = TNULL;
-    {
-        TFileLexerUTF8::Token oToken = m_pLexer->PeekNextToken(0);
-        if ((TUINT)(oToken.m_eType - TFileLexer::TOKEN_IDENT) <= 1 ||
-            oToken.m_eType == TFileLexer::TOKEN_COMMENT || oToken.m_eType == TFileLexer::TOKEN_INCLUDE) {
-            pProperties = new PProperties();
-            m_aBlockLines.FreeData();
+    if (m_pLexer->PeekNextToken(0).GetType() == TFileLexer::TOKEN_EOF)
+        return TNULL;
 
-            if (!LoadProperty(pProperties))
-                pProperties = TNULL;
-        }
-    }
+    PProperties *pProperties = new PProperties();
+    m_aBlockLines.FreeData();
+
+    // NOTE: the properties leak if it fails
+    if (!LoadProperty(pProperties))
+        return TNULL;
+
     return pProperties;
 }
 
@@ -181,17 +245,17 @@ TBOOL PPropertyReader::LoadProperty(PProperties *a_pProperties)
 TBOOL PPropertyReader::ResolveIncludePath(const TString8 &a_rcIncludeName, TString8 &a_rOutPath)
 {
     TINT iLength = a_rcIncludeName.Length();
+    TBOOL bNoExtension = TFALSE;
 
     if (iLength <= 0)
         return TFALSE;
 
-    TBOOL bShort = iLength < 5;
-    TBOOL bNoExtension = bShort || a_rcIncludeName[iLength - 4] != '.';
-    TBOOL bAbsolute = !bShort && a_rcIncludeName[1] == ':';
-
+    if (iLength < 5 || a_rcIncludeName[iLength - 4] != '.')
+        bNoExtension = TTRUE;
+    TBOOL bAbsolute = iLength >= 5 && a_rcIncludeName[1] == ':';
     TINT iSlash = m_strFileName.FindReverse('/', -1);
     TINT iBackSlash = m_strFileName.FindReverse('\\', -1);
-    TINT iSeparator = (iSlash >= iBackSlash) ? iSlash : iBackSlash;
+    TINT iSeparator = TMath::Max(iSlash, iBackSlash);
 
     if (iSeparator == -1 || bAbsolute) {
         a_rOutPath = a_rcIncludeName;
@@ -200,37 +264,34 @@ TBOOL PPropertyReader::ResolveIncludePath(const TString8 &a_rcIncludeName, TStri
 
     a_rOutPath = m_strFileName;
     a_rOutPath.Truncate(iSeparator + 1);
-    a_rOutPath.Concat(a_rcIncludeName);
+    a_rOutPath += a_rcIncludeName;
 
     if (bNoExtension)
-        a_rOutPath.Concat(".ini");
+        a_rOutPath += ".ini";
 
     return TTRUE;
 }
 
 TBOOL PPropertyReader::LoadInclude(const TString8 &a_rcPath, PProperties &a_rProperties)
 {
-    TBOOL bResult;
-
     if (a_rcPath == m_strFileName) {
         TString8 strWarning;
         strWarning.Format("Trying to nested include file '%s' inside itself", a_rcPath.m_pBuffer);
         Warning(strWarning);
-        bResult = TFALSE;
-    } else {
-        PPropertyReader oReader;
 
-        if (oReader.Load(a_rcPath, a_rProperties, TFALSE))
-            bResult = TTRUE;
-        else {
-            TString8 strWarning;
-            strWarning.Format("Failed to parse nested include file '%s'", a_rcPath.m_pBuffer);
-            Warning(strWarning);
-            bResult = TFALSE;
-        }
+        return TFALSE;
     }
 
-    return bResult;
+    PPropertyReader oReader;
+
+    if (oReader.Load(a_rcPath, a_rProperties, TFALSE))
+        return TTRUE;
+
+    TString8 strWarning;
+    strWarning.Format("Failed to parse nested include file '%s'", a_rcPath.m_pBuffer);
+    Warning(strWarning);
+
+    return TFALSE;
 }
 
 TBOOL PPropertyReader::GetValue(PPropertyValue &a_rValue)
@@ -245,7 +306,7 @@ TBOOL PPropertyReader::OnLexerParseError(PPropertyReader *a_pReader, TFileLexerU
     oError.m_oToken = TFileLexerUTF8::Token(TFileLexer::TOKEN_EOF, a_pError->m_iLine);
     oError.m_szMessage = a_pError->m_szError;
 
-    a_pReader->m_oEmitter.Throw(&oError);
+    a_pReader->m_oEmitter.Throw(oError);
     return TTRUE;
 }
 
@@ -256,18 +317,17 @@ void PPropertyReader::Error(const TString8 &a_rcMessage)
     oError.m_szMessage = a_rcMessage.m_pBuffer;
     oError.m_szFileName = m_strFileName.m_pBuffer;
 
-    m_oEmitter.Throw(&oError);
+    m_oEmitter.Throw(oError);
 }
 
 void PPropertyReader::Warning(const TString8 &a_rcMessage)
 {
-    const TString8 &msg = a_rcMessage;
     PPropertyReaderParseError oError;
     oError.m_oToken = TFileLexerUTF8::Token();
-    oError.m_szMessage = msg.m_pBuffer;
+    oError.m_szMessage = a_rcMessage.m_pBuffer;
     oError.m_szFileName = m_strFileName.m_pBuffer;
 
-    m_oEmitter.Throw(&oError);
+    m_oEmitter.Throw(oError);
 }
 
 void PPropertyReader::Error(const TFileLexerUTF8::Token &a_rcToken, const TString8 &a_rcMessage)
@@ -276,7 +336,7 @@ void PPropertyReader::Error(const TFileLexerUTF8::Token &a_rcToken, const TStrin
     oError.m_oToken = a_rcToken;
     oError.m_szMessage = a_rcMessage.m_pBuffer;
 
-    m_oEmitter.Throw(&oError);
+    m_oEmitter.Throw(oError);
 
     if (m_bAssertOnError == TTRUE) {
         TString8 strError;
@@ -290,6 +350,6 @@ void PPropertyReader::Warning(const TFileLexerUTF8::Token &a_rcToken, const TStr
     oError.m_oToken = a_rcToken;
     oError.m_szMessage = a_rcMessage.m_pBuffer;
 
-    m_oEmitter.Throw(&oError);
+    m_oEmitter.Throw(oError);
 }
 

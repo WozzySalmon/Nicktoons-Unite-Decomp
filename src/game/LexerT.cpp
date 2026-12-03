@@ -60,7 +60,7 @@ TFileLexerUTF8::TFileLexerUTF8()
     m_oPreprocessorStack.m_iTop = 0;
     new (&m_aDefines) TArray<TPString8>(10, 0);
     new (&m_oEmitter) TGenericEmitter(this);
-    m_uiFlags = FLAGS_ALLOWPREPROCESSOR;
+    m_oFlags.Set(FLAG_ALLOWPREPROCESSOR, TTRUE);
 
     DefinePlatformSymbols();
 }
@@ -84,11 +84,10 @@ TFileLexerUTF8::TFileLexerUTF8(TFile *a_pInputStream, TINT a_iTokenLookaheadSize
     m_oPreprocessorStack.m_iTop = 0;
     new (&m_aDefines) TArray<TPString8>(10, 0);
     new (&m_oEmitter) TGenericEmitter(this);
-    m_uiFlags = FLAGS_NONE;
 
     m_iTokenLookaheadSize = LexerRoundUpToPowerOfTwo(a_iTokenLookaheadSize);
     m_iTokenLookaheadMask = m_iTokenLookaheadSize - 1;
-    m_uiFlags |= FLAGS_ALLOWPREPROCESSOR;
+    m_oFlags.Set(FLAG_ALLOWPREPROCESSOR, TTRUE);
     m_pLookaheadTokens = new Token[m_iTokenLookaheadSize];
 
     SetInputStream(m_pFile);
@@ -165,13 +164,7 @@ void TFileLexerUTF8::SetInputStream(TFile *a_pInputStream)
     m_oPreprocessorStack.Clear();
     *m_oPreprocessorStack.Top() = TTRUE;
 
-    TINT iState = ComputePreprocessorAllow();
-    TINT *pFlags = (TINT *)&m_uiFlags;
-    if (iState) {
-        *pFlags |= FLAGS_ALLOWPREPROCESSOR;
-    } else {
-        pFlags[iState] &= ~FLAGS_ALLOWPREPROCESSOR;
-    }
+    m_oFlags.Set(FLAG_ALLOWPREPROCESSOR, ComputePreprocessorAllow());
 
     SetCharacterLookaheadSize(3);
 }
@@ -235,7 +228,7 @@ extern TCHAR CharToLower(TINT) __asm__("fn_7F2961C4");
 
 TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
 {
-    if (m_uiFlags & FLAGS_EOF)
+    if (m_oFlags.IsSet(FLAG_EOF))
         return Token(TFileLexer::TOKEN_EOF, m_iLine);
 
     TBOOL bInclude = TFALSE;
@@ -251,7 +244,7 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
         return Token(TFileLexer::TOKEN_EOF, 0);
     }
 
-    if (m_uiFlags & FLAGS_COMMENTS) {
+    if (m_oFlags.IsSet(FLAG_COMMENTS)) {
         TINT iLength = 0;
 
         if (peek(0) == '/') {
@@ -300,7 +293,7 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
     }
 
     if (IsAlpha(iChar) || iChar == '_') {
-        TBOOL bLowerCase = (m_uiFlags & FLAGS_LOWERCASE) != 0;
+        TBOOL bLowerCase = m_oFlags.IsSet(FLAG_LOWERCASE);
         TINT iLength = 1;
 
         s_acTFileLexerUTF8WordBuffer[0] = bLowerCase ? CharToLower(iChar) : TCHAR(iChar);
@@ -524,7 +517,7 @@ void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
         }
 
         TBOOL bDirective;
-        if (!(m_uiFlags & FLAGS_ALLOWPREPROCESSOR)) {
+        if (!m_oFlags.IsSet(FLAG_ALLOWPREPROCESSOR)) {
             iChar = peek();
             while (iChar != '#' || !bNewLine) {
                 advance();
@@ -621,11 +614,11 @@ void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
                     m_oPreprocessorStack.Pop();
                     break;
                 case DIRECTIVE_STOP:
-                    if (m_uiFlags & FLAGS_ALLOWPREPROCESSOR) {
+                    if (m_oFlags.IsSet(FLAG_ALLOWPREPROCESSOR)) {
                         for (TINT i = 0; i < m_iTokenLookaheadSize; i++)
                             m_pLookaheadTokens[i] = Token(TFileLexer::TOKEN_EOF, m_iLine);
                         m_piCharLookahead[m_iCharLookaheadBack] = -1;
-                        m_uiFlags |= FLAGS_EOF;
+                        m_oFlags.Set(FLAG_EOF, TTRUE);
                         return;
                     }
                     break;
@@ -639,9 +632,9 @@ void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
 
             if (eDirective != DIRECTIVE_STOP) {
                 if (ComputePreprocessorAllow())
-                    m_uiFlags |= FLAGS_ALLOWPREPROCESSOR;
+                    m_oFlags.Set(FLAG_ALLOWPREPROCESSOR, TTRUE);
                 else
-                    m_uiFlags &= ~FLAGS_ALLOWPREPROCESSOR;
+                    m_oFlags.Set(FLAG_ALLOWPREPROCESSOR, TFALSE);
             }
 
             iChar = peek();
@@ -652,7 +645,7 @@ void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
             continue;
         }
 
-        if (m_uiFlags & FLAGS_COMMENTS)
+        if (m_oFlags.IsSet(FLAG_COMMENTS))
             return;
         if (peek(0) != '/')
             return;

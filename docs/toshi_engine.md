@@ -147,3 +147,12 @@ Every counted model pointer is a `TRef<AModelInstance>` (`include/toshi/TRef.h`)
 - **`TPString8` / `TPString16`:** `Create(...)` is a `static` member returning
   by value (caller passes return-slot address in `r3`, pool in `r4`). See
   `toshi/TPString8.cpp` in [`unit_notes.md`](unit_notes.md) for details.
+
+## `TBitField<N>`
+
+OpenBarnyard's `Toshi/TBitField.h` (`include/toshi/TBitField.h`): an array of
+`TUINT32` words, zeroed by the constructor in a counted loop. `Set(bit, bSet)`
+compiles to `li rN,0; lwzx; ori|rlwinm; stwx` even for a constant bit, which
+identifies it in the original. `TFileLexerUTF8`'s flags at 0xE8 are a
+`TBitField<32>` (bit numbers `FLAG_COMMENTS` 0 to `FLAG_LOWERCASE` 3).
+

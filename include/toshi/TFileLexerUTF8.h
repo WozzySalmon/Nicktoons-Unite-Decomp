@@ -7,6 +7,7 @@
 #include "toshi/TFile.h"
 #include "toshi/TArray.h"
 #include "toshi/TEvent.h"
+#include "toshi/TBitField.h"
 
 // The token types of Toshi's text lexers, with the values and names from
 // OpenBarnyard (File/TFileLexer.h). This game's token type 0x12 is IDENT and
@@ -75,12 +76,19 @@ public:
             m_uValue.fValue = a_fValue;
         }
         Token(const Token &a_rOther) : m_eType(TFileLexer::TOKEN_EOF) { assign(a_rOther); }
+        // OpenBarnyard's: the types whose value is a pooled string.
+        static TBOOL IsStringType(TokenType a_eType)
+        {
+            return a_eType == TFileLexer::TOKEN_IDENT || a_eType == TFileLexer::TOKEN_STRING ||
+                   a_eType == TFileLexer::TOKEN_COMMENT || a_eType == TFileLexer::TOKEN_INCLUDE;
+        }
+        // Defined before ~Token: GCC inlines only the inline functions it has
+        // already compiled.
+
         ~Token()
         {
-            if (m_eType == TFileLexer::TOKEN_IDENT || m_eType == TFileLexer::TOKEN_STRING ||
-                m_eType == TFileLexer::TOKEN_COMMENT || m_eType == TFileLexer::TOKEN_INCLUDE) {
+            if (IsStringType(m_eType))
                 ((TPString8 *)&m_uValue.pString)->~TPString8();
-            }
         }
         Token &operator=(const Token &a_rOther)
         {
@@ -99,7 +107,6 @@ public:
         const TPString8 &GetString() const { return *(const TPString8 *)&m_uValue.pString; }
         TPString8 &GetString() TSTRIPPED;
 
-        static TBOOL IsStringType(TokenType a_eType) TSTRIPPED;
 
 
     public:
@@ -139,12 +146,12 @@ public:
 
     typedef TEmitter<TFileLexerUTF8, ParseError> Emitter;
 
-    enum FLAGS_ {
-        FLAGS_NONE = 0,
-        FLAGS_COMMENTS = 1,
-        FLAGS_ALLOWPREPROCESSOR = 2,
-        FLAGS_EOF = 4,
-        FLAGS_LOWERCASE = 8,
+    // The bit numbers in m_oFlags (OpenBarnyard's FLAGS_ masks are 1 << these).
+    enum FLAG {
+        FLAG_COMMENTS = 0,
+        FLAG_ALLOWPREPROCESSOR = 1,
+        FLAG_EOF = 2,
+        FLAG_LOWERCASE = 3,
     };
 
     TFileLexerUTF8();
@@ -169,8 +176,8 @@ public:
     Emitter *GetParseErrorEmitter() TSTRIPPED;
     // OpenBarnyard's; the property reader sets it from its own flag.
     void SetOutputComments(TBOOL a_bOutputComments) { m_bOutputComments = a_bOutputComments; }
-    TUINT32 GetFlags() const TSTRIPPED;
-    void SetFlags(TUINT32 a_uiFlags) TSTRIPPED;
+    // PPropertyReader::Load sets FLAG_LOWERCASE through the bit field.
+    void SetFlag(FLAG a_eFlag, TBOOL a_bSet) { m_oFlags.Set(a_eFlag, a_bSet); }
 
     static const TCHAR *tostring(TokenType a_eType) TSTRIPPED;
 
@@ -209,7 +216,10 @@ private:
     PreprocessorStack m_oPreprocessorStack; // 0x4C
     TINT m_aUnknown[2];               // 0xD0
     TArray<TPString8> m_aDefines;     // 0xD8
-    TUINT32 m_uiFlags;                // 0xE8
+    // A TBitField: its constructor's zeroing loop and Set's indexed
+    // lwzx/stwx are in the constructors, SetInputStream and
+    // PPropertyReader::Load.
+    TBitField<32> m_oFlags;           // 0xE8
     Emitter m_oEmitter;               // 0xEC
 
 
@@ -233,8 +243,6 @@ inline TFileLexerUTF8::ParseError &TFileLexerUTF8::ParseError::operator=(const P
 }
 inline TFileLexerUTF8::Token TFileLexerUTF8::GetLastToken() { return Token(m_oToken); }
 inline TFileLexerUTF8::Emitter *TFileLexerUTF8::GetParseErrorEmitter() { return &m_oEmitter; }
-inline TUINT32 TFileLexerUTF8::GetFlags() const { return m_uiFlags; }
-inline void TFileLexerUTF8::SetFlags(TUINT32 a_uiFlags) { m_uiFlags = a_uiFlags; }
 inline void TFileLexerUTF8::ThrowError(const TCHAR *a_szError)
 {
     ParseError oError;

@@ -157,6 +157,12 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   which ProDG inlines; GCC's bundled header uses `__builtin_memcpy`, which
   ProDG turns into a `memcpy` call.
 
+- **An inline function is inlined only into code compiled after it.** In-class
+  inline bodies are compiled in the order they are defined: an inline member
+  that calls one defined later in the class gets a real `bl` (and an
+  out-of-line copy). `TFileLexerUTF8::Token::IsStringType` is defined before
+  `~Token` for this reason.
+
 ## Templates (`-frepo`)
 
 - Under `-frepo`, each template function exists once in the binary, as a global
@@ -369,6 +375,21 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - **Parameter order with floats:** ProDG copies each incoming register to its saved
   register in parameter order, so where a `TFLOAT` sits among the integer
   parameters changes the order of the `mr`/`fmr` copies (`Unk7F068068`, `Unk7F068144`).
+
+- **Zero index in a register (`li rN,0; lwzx; ori|rlwinm; stwx`):** a word
+  chosen by `a_iBit / 32` in an inline function keeps the index in a register
+  even for a constant bit. This is Toshi's `TBitField<N>::Set`
+  (`include/toshi/TBitField.h`): the lexer flags (`TFileLexerUTF8::m_oFlags`,
+  `PPropertyReader::Load`) and probably the 0x84 flag words of `APatrick`'s
+  and `AVlad`'s constructors.
+- **A bool kept in a register before a test (`li r11,0 ... li r11,1;
+  cmpwi r11,0`):** an inline function returning `a == X || a == Y`, called
+  from another inline function (`~Token` calls `IsStringType`). The same
+  `||` written in the caller gives only branches.
+- **`!= 18 && != 19` as two compares:** written on the member
+  (`t.m_eType != ...`), GCC folds the adjacent constants into `subi; cmplwi 1`;
+  through the inline getter (`t.GetType() != ...`) it keeps two `cmpwi`/`beq`
+  (`PPropertyReader::LoadPropertyName`).
 
 ## GUI classes (units 0x7F2ABEBC-0x7F2AF4A0)
 
