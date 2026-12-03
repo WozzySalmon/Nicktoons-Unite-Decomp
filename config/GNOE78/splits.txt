@@ -2952,6 +2952,8 @@ game/Unk7F1E34B0.cpp:
 	.vmtext     start:0x7F1E34B0 end:0x7F1E37D8
 	.ctors      start:0x7F314F84 end:0x7F314F88
 	.rodata     start:0x8009BAA8 end:0x8009BB30
+	.sbss       start:0x801974E4 end:0x801974EC
+	.sdata2     start:0x801982FC end:0x80198304
 
 game/Unk7F1E37D8.cpp:
 	.vmtext     start:0x7F1E37D8 end:0x7F1E3E68
