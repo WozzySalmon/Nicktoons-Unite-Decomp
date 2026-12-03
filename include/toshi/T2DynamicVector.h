@@ -118,6 +118,8 @@ public:
     void Clear();
     T *PushBack();
     void PushBack(const T &a_rItem);
+    // Builds the copy in place (placement new).
+    void Append(const T &a_rItem);
     TINT Size() const;
     // Instantiated out of line by the unit that uses it (AInputMapManager).
     TINT Capacity() const;
@@ -189,6 +191,14 @@ void T2DynamicVector<T>::PushBack(const T &a_rItem)
     T *pElement = (T *)(m_iNumElements * sizeof(T) + (TUINT)m_poElements);
     if (pElement != TNULL)
         *pElement = a_rItem;
+    m_iNumElements++;
+}
+
+template <class T>
+void T2DynamicVector<T>::Append(const T &a_rItem)
+{
+    Grow(1, sizeof(T));
+    new ((T *)(m_iNumElements * sizeof(T) + (TUINT)m_poElements)) T(a_rItem);
     m_iNumElements++;
 }
 

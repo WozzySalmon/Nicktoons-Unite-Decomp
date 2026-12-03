@@ -852,6 +852,9 @@ config.libs = [
             Object(Matching, "game/AGameLoader.cpp"),
             Object(NonMatching, "game/ANTCharEntity.cpp"),
             Object(NonMatching, "game/Unk7F037D6C.cpp"),
+            Object(NonMatching, "game/Unk7F042AD0.cpp"),
+            Object(NonMatching, "game/Unk7F044684.cpp"),
+            Object(Matching, "game/Unk7F045B60.cpp"),
             Object(NonMatching, "game/APlayerEntity.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[

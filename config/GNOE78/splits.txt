@@ -436,8 +436,14 @@ game/Unk7F042AD0.cpp:
 	.dtors      start:0x7F3152D4 end:0x7F3152D8
 
 game/Unk7F044684.cpp:
-	.vmtext     start:0x7F044684 end:0x7F045BDC
+	.vmtext     start:0x7F044684 end:0x7F045B60
+
+game/Unk7F045B60.cpp:
+	.vmtext     start:0x7F045B60 end:0x7F045BDC
 	.ctors      start:0x7F3149E4 end:0x7F3149E8
+	.rodata     start:0x8004A460 end:0x8004C160
+	.data       start:0x800B7098 end:0x800B7F78
+	.bss        start:0x800E8F54 end:0x800E8F70
 
 game/ATerrainInterface.cpp:
 	.vmtext     start:0x7F045BDC end:0x7F046C78
