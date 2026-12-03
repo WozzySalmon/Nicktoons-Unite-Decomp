@@ -58,7 +58,7 @@ public:
 
 inline TFLOAT TGUIFunction::Compute(TFLOAT a_fX)
 {
-    return ComputeNormalised(a_fX * m_oTiming.m_fFrequency + m_oTiming.m_fPhase) * m_oRange.m_fScale + m_oRange.m_fOffset;
+    return m_oRange.m_fScale * ComputeNormalised(a_fX * m_oTiming.m_fFrequency + m_oTiming.m_fPhase) + m_oRange.m_fOffset;
 }
 
 #endif
