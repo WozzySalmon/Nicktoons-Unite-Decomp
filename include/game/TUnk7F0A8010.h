@@ -2,6 +2,7 @@
 #define GAME_TUNK7F0A8010_H
 
 #include "toshi/Defines.h"
+#include "toshi/TVector4.h"
 
 class ANTCharEntity;
 class ANTWorldEntity;
@@ -12,6 +13,27 @@ class APlayerEntity;
 // to look at. Its constructor and functions are in game/Unk7F0A8010.cpp,
 // which is still the original's code; only Unk7F0A7104 is in the player's
 // unit (an inline function that GCC wrote there).
+// One of the four slots at 0x10: the target at 0x0 and the position it was
+// given at 0x10 (0x20 bytes; the constructor, fn_7F0A87BC, clears the target).
+struct TUnk7F0A8010Entry {
+    TUnk7F0A8010Entry();
+
+    ANTCharEntity *m_pTarget;  // 0x0
+    TUINT8 m_aUnk04[0xC];      // 0x4..0xF
+    TVector4 m_vPosition;      // 0x10
+};
+
+class TUnk7F0A8010;
+
+// An index into the entries (fn_7F0A8634 makes one).
+struct TUnk7F0A8010Iterator {
+    TUnk7F0A8010Iterator() {}
+    TUnk7F0A8010Iterator(TUnk7F0A8010 *a_pList, TINT a_iIndex);
+
+    TINT m_iIndex;          // 0x0
+    TUnk7F0A8010 *m_pList;  // 0x4
+};
+
 class TUnk7F0A8010 {
 public:
     TUnk7F0A8010(APlayerEntity *a_pPlayer) __asm__("fn_7F0A8010");
@@ -27,8 +49,20 @@ public:
     // The number of entries.
     TINT Unk7F0A7104() __asm__("fn_7F0A7104");
 
-    TINT m_iUnk00;          // 0x0
-    TUINT8 m_aUnk04[0x9C];  // 0x04..0x9F
+    // The rest of the unit: the entry made for a target and the slots'
+    // positions (fn_7F0A81DC puts them in a fan around the player).
+    void Unk7F0A81DC() __asm__("fn_7F0A81DC");
+    TUnk7F0A8010Entry *Unk7F0A8614() __asm__("fn_7F0A8614");
+    // Takes an entry out and moves the later ones down (fn_7F0A8644).
+    // (The result goes through a pointer, not a hidden return slot.)
+    static void Unk7F0A8644(TUnk7F0A8010Iterator *a_pOut, TUnk7F0A8010 *a_pList,
+                            const TUnk7F0A8010Iterator *a_pIterator) __asm__("fn_7F0A8644");
+
+    TINT m_iUnk00;                 // 0x0: the number of entries
+    TUINT8 m_aUnk04[0xC];          // 0x4..0xF
+    TUnk7F0A8010Entry m_aEntries[4]; // 0x10
+    APlayerEntity *m_pPlayer;      // 0x90
+    TUINT8 m_aUnk94[0xC];          // 0x94..0x9F
 };
 
 #endif

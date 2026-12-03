@@ -789,6 +789,7 @@ game/APlayerEntity.cpp:
 game/Unk7F0A8010.cpp:
 	.vmtext     start:0x7F0A8010 end:0x7F0A87F4
 	.ctors      start:0x7F314AA4 end:0x7F314AA8
+	.rodata     start:0x80059354 end:0x80059370
 
 game/ASandy.cpp:
 	.vmtext     start:0x7F0A87F4 end:0x7F0A9A08
