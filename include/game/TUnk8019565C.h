@@ -12,10 +12,11 @@ class TUnk8019565C {
 public:
     TUnk8019565C00 *m_pUnk00; // 0x0: the walk-bar record block
     TUnk8019565C00 *m_pUnk04; // 0x4
-    TUnk8019565C00 *m_pUnk08; // 0x8
+    TUnk8019565C00 *m_pUnk08; // 0x8: Vlad's HUD block
     TUnk8019565C00 *m_pUnk0C; // 0xC
-    TUnk8019565C00 *m_pUnk10; // 0x10
-    TUINT8 m_aUnk14[0x8];     // 0x14..0x1B
+    TUnk8019565C00 *m_pUnk10; // 0x10: Plankton's HUD block
+    TUnk8019565C00 *m_pUnk14; // 0x14: Crocker's HUD block
+    TUnk8019565C00 *m_pUnk18; // 0x18: Calamitous's HUD block
     void *m_pUnk1C; // 0x1C: read by fn_7F01C4FC
     TUnk8019565C20 *m_pUnk20; // 0x20: the player colour/position data
     TUnk8019565C00 *m_pUnk24; // 0x24

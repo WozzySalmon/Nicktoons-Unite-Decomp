@@ -31,6 +31,7 @@
 #include "toshi/TPString8Static.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TMemory.h"
+#include "game/TUnk7F20E260.h"
 
 #include "toshi/TTextureFactory.h"
 #include <new>
@@ -102,9 +103,9 @@ ASandy::ASandy(const TCHAR *a_szName)
     TUINT32 uiColour = ((TUINT32)(TINT)(pData->m_fUnk2C * 255.0f) << 24) |
                        ((TUINT32)(TINT)(pData->m_fUnk30 * 255.0f) << 16) |
                        ((TUINT32)(TINT)(pData->m_fUnk34 * 255.0f) << 8) | 0xFF;
-    ((TUnk7F20DA24 *)m_pHudElement->m_pUnk20)->m_iUnk5C = uiColour;
-    ((TUnk7F20DA24 *)m_pHudElement->m_pUnk20)->m_iUnk58 = uiColour;
-    ((TUnk7F20DA24 *)m_pHudElement->m_pUnk20)->m_fUnk54 = pData->m_fUnk28;
+    m_pHudElement->m_pUnk20->m_uiUnk5C = uiColour;
+    m_pHudElement->m_pUnk20->m_uiUnk58 = uiColour;
+    m_pHudElement->m_pUnk20->m_fUnk54 = pData->m_fUnk28;
 
     m_pUnk300 = new (TMalloc(0xE0)) TUnk7F1E5D34(this, -0.6f);
     m_strUnk8 = "sandy";
@@ -178,7 +179,7 @@ void ASandy::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     if (m_iUnk294 != 0) {
         if (m_pHudElement != TNULL)
-            ((TUnk7F20DA24 *)m_pHudElement->m_pUnk20)->m_pUnk20->Unk7F20DC08(1, 0);
+            m_pHudElement->m_pUnk20->Unk7F20DC08(1, 0);
         Unk7F07D8B4(a_fDeltaTime);
     }
     m_pUnk300->Unk7F1E621C(a_fDeltaTime);

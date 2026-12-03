@@ -3,7 +3,6 @@
 
 #include "game/ALetterBoxHudElement.h"
 #include "game/TUnk7F018898.h"
-#include "game/TUnk7F20DA24.h"
 #include "toshi/Defines.h"
 #include "toshi/TGUIRectangle.h"
 #include "toshi/TVector2.h"

@@ -11175,13 +11175,44 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - `TUnk8019599C`'s record at `m_pUnk08` has the bubble speed at 0x50
     and a float at 0x54 whose address the ray cast receives.
 - `game/AFloatHudElement.cpp` (was `game/Unk7F018898.cpp`) has real source
-  for the HUD elements in 0x7F018898-0x7F01C4FC but stays NonMatching: 24
+  for the HUD elements in 0x7F018898-0x7F01C4FC but stays NonMatching: 36
   of its 60 functions verify. The unit holds `TUnk7F018898` (score labels,
-  vtable `lbl_80046700`), `TUnk7F019BD4` (the boss score popup,
-  `lbl_80046810`), `TUnk801959B8` (the counter HUD, `lbl_80046928`), the
-  two boss bars `TUnk7F01B184`/`TUnk7F01B398` and the registered
-  `AFloatHudElement` (`lbl_80046C20`).
-  - 34 functions are empty bodies with the original's size.
+  vtable `lbl_80046700`), `TUnk7F019BD4` (Calamitous's popup with the four
+  villains' pictures and names, `lbl_80046810`), `TUnk801959B8` (the
+  counter HUD, `lbl_80046928`), the two boss bars
+  `TUnk7F01B184`/`TUnk7F01B398` and the registered `AFloatHudElement`
+  (`lbl_80046C20`).
+  - 21 functions are empty bodies with the original's size (most of
+    `TUnk801959B8`, both bars' constructors and `AFloatHudElement`'s own).
+  - `TUnk7F018898` (all verify except `OnDetach`): its two arrays at 0x24
+    and 0x38 are `TArray`s (grow size 10; the destructor body is empty, the
+    members free their data). 0x24 holds the pictures (`TUnk7F20E260 *`,
+    made by `Unk7F0192B0`), 0x38 holds `TextPair`s (a text box and its
+    shadow, made by `Unk7F019610`, whose second parameter is a
+    `T2GUIFont *`: symbol renamed to `...PCUsP9T2GUIFontiiii`). 0x20 points
+    at the picture shown and 0x34 at the pair shown; 0x74/0x78 are their
+    indices. The record at 0x4C (`Record`) is what `fn_7F018998` copies in.
+  - `TArray::Push` stores through `operator[]` after the count has grown
+    (`TINT iIndex = m_iNumElements; m_iNumElements++; (*this)[iIndex] = ...`);
+    the old `m_pData[m_iNumElements++] = ...` put the element load first.
+    `TArray::Iterator::operator->` returns TNULL past the end (index -1), as
+    `OnDetach`'s second loop shows.
+  - `OnDetach` (NonMatching, 241 vs 254 instructions): the original builds
+    the `Begin()` iterator in a temporary and copies it, and copies each
+    `End()` before comparing; ours constructs in place.
+  - `TUnk7F019BD4::Unk7F019ED0` (1 instruction): the original tests
+    `== -1`, then `< -1` on the same compare, then `> 3`; ours gives `ble`
+    for the middle test, and `&&` forms fold into an unsigned compare.
+  - `TUnk7F019BD4`'s constructor passes its `TUnk24` record to
+    `fn_7F018998` while it is still all zero and only fills it in after
+    (dead stores), so `OnAttach` makes nothing and the two loops make the
+    four pictures and texts. Its zero stores come out last-first: the
+    source order gives the original's store order. Each loop needs its own
+    counter. In `Update`, Calamitous's character 1 and 3 swap places.
+  - The placeholder `include/game/TUnk7F20DA24.h` (an unused byte layout
+    that clashed with the real class in `TUnk7F219FDC.h`) was removed;
+    `ASandy.cpp` now reaches the popup picture's colour through the real
+    `TUnk7F20E260` members (one load, as in the original).
   - `fn_7F018998` and `fn_7F019BCC` (slot 13, which returns the word at
     0x18) are also called on `TUnk7F017890` and `TUnk7F016E88` objects,
     whose headers declare them with those labels, so they keep the labels

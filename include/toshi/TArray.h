@@ -15,7 +15,8 @@ public:
         Iterator() : m_iIndex(0), m_poArray(TNULL) {}
         Iterator(TINT a_iIndex, TArray *a_poArray) : m_iIndex(a_iIndex), m_poArray(a_poArray) {}
 
-        T *operator->() const { return &m_poArray->m_pData[m_iIndex]; }
+        // TNULL once the iteration has ended (index -1).
+        T *operator->() const { return (m_iIndex < 0) ? TNULL : &m_poArray->m_pData[m_iIndex]; }
         T &operator*() const { return m_poArray->m_pData[m_iIndex]; }
 
         TBOOL operator!=(const Iterator &a_rIt) const { return m_iIndex != a_rIt.m_iIndex; }
@@ -113,10 +114,14 @@ public:
 
     T &Pop() { return m_pData[--m_iNumElements]; }
 
+    // The element is stored through operator[] after the count has grown
+    // (TUnk7F018898::Unk7F0192B0).
     void Push(const T &a_rElement)
     {
         GrowBy(1);
-        m_pData[m_iNumElements++] = a_rElement;
+        TINT iIndex = m_iNumElements;
+        m_iNumElements++;
+        (*this)[iIndex] = a_rElement;
     }
 
     void InsertBefore(Iterator a_itInsertBefore, const T &a_rElement)

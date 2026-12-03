@@ -120,10 +120,10 @@ public:
     TUINT8 m_aUnk1C[0x8];                 // 0x1C
     TUINT8 m_aFloats[0x5F4];               // 0x24: 64 floats of 0x18
     TUINT8 m_aUnk618[0x4];                 // 0x618
-    TUnk7F018898Vector m_oVector61C;      // 0x61C
+    TArray<void *> m_oVector61C;          // 0x61C: grows by 10
     TINT m_iUnk62C;                       // 0x62C
     TUINT8 m_aUnk630[0x20];               // 0x630
-    TUnk7F018898Vector m_oVector650;      // 0x650
+    TArray<void *> m_oVector650;          // 0x650: grows by 10
     TINT m_iUnk660;                       // 0x660
     TGenericListener m_oListener;         // 0x664
 };
