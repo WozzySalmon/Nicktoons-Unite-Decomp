@@ -23,6 +23,7 @@
 #include "game/TUnk7F203B2C.h"
 #include "game/TUnk7F20EFA4.h"
 #include "game/TUnk7F2034D0.h"
+#include "game/ARandom.h"
 #include "game/TUnk7F21171C.h"
 #include "game/TUnk7F2132F0.h"
 #include "toshi/TStringManager.h"
@@ -1400,16 +1401,6 @@ extern TCHAR lbl_800A5004[];
 extern void *lbl_80195DE4;
 extern TFLOAT lbl_80195DE8;
 
-// The menu's text box (0xEC bytes).
-class TUnk7F214FF0 : public TUnk7F215070 {
-public:
-    TUnk7F214FF0() __asm__("fn_7F214FF0");
-    void SetText(TUnk801956C0 *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth, TFLOAT a_fHeight,
-                 TFLOAT a_fUnk2, TFLOAT a_fUnk3) __asm__("fn_7F21515C");
-    TUINT8 m_aUnkDC[0xE8 - 0xDC];
-    TINT m_iUnkE8;
-};
-
 TUnk7F20EFA4::TUnk7F20EFA4(TINT a_iCapacity, TUnkGUIElement *a_pParent, TINT a_iUnk2, TINT a_iUnk3,
                            TUINT32 a_uiColour, TINT a_iUnk5, TFLOAT a_fUnk6, TFLOAT a_fWidth,
                            TFLOAT a_fHeight)
@@ -1595,7 +1586,7 @@ void TUnk7F20EFA4::Unk7F210164(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2)
     if (a_iUnk0 >= 0 && a_iUnk0 < m_iCapacity) {
         TUnk7F038B90 *pEntry = m_pSlots[a_iUnk0].m_pEntry;
         if (pEntry->Unk16())
-            ((TUnk7F215070 *)m_pSlots[a_iUnk0].m_pEntry)->Unk7F215634(a_iUnk1, a_iUnk2);
+            ((TUnk7F214FF0 *)m_pSlots[a_iUnk0].m_pEntry)->Unk7F215634(a_iUnk1, a_iUnk2);
     }
 }
 
@@ -2153,21 +2144,199 @@ void TUnk7F213EE8::SetEnabled(TBOOL a_bEnabled) { TUnk7F211480::SetEnabled(a_bEn
 TFLOAT TUnk7F213EE8::Unk17() { return m_fUnk8C; }
 TFLOAT TUnk7F213EE8::Unk18() { return m_fUnk8C; }
 
-void TUnk7F215070::SetEnabled(TBOOL a_bEnabled)
+// ---- TUnk7F214FF0: the menu's text box ----
+
+TUnk7F214FF0::TUnk7F214FF0()
+    : m_pFont(TNULL)
+{
+    m_fUnkD0 = 0.0f;
+    m_fUnkE0 = 0.5f;
+    m_fUnkE4 = 0.75f;
+    m_iUnkCC = 0;
+    m_pwszCopy = TNULL;
+    m_iUnkD8 = 0;
+    m_iUnkE8 = 0;
+}
+
+TUnk7F214FF0::~TUnk7F214FF0()
+{
+    m_pFrame->RemoveFromParent();
+    if (m_pFrame)
+        delete m_pFrame;
+    for (TINT i = 0; i < 2; i++) {
+        m_apKnob[i]->RemoveFromParent();
+        if (m_apKnob[i])
+            delete m_apKnob[i];
+    }
+    TFree(m_pwszCopy);
+}
+
+void TUnk7F214FF0::SetEnabled(TBOOL a_bEnabled)
 {
     m_bEnabled = a_bEnabled;
     if (m_iUnkD8 == 0)
-        m_uiUnkA0 = (a_bEnabled != 0 ? 0xFF0000 : 0x7F0000) | 0xFF;
+        m_oText.m_iUnk3C = (a_bEnabled != 0 ? 0xFF0000 : 0x7F0000) | 0xFF;
 }
 
-void TUnk7F215070::Unk7F215634(TUINT32 a_uiColour, TINT a_iFixed)
+void TUnk7F214FF0::Unk7F215634(TUINT32 a_uiColour, TINT a_iFixed)
 {
-    m_uiUnkA0 = a_uiColour;
+    m_oText.m_iUnk3C = a_uiColour;
     m_iUnkD8 = a_iFixed;
     m_bEnabled = a_iFixed ^ 1;
 }
 
-TINT TUnk7F215070::Unk16()
+TINT TUnk7F214FF0::Unk16()
 {
     return 1;
+}
+
+void Unk7F2156A0(TFLOAT *a_pfX, TFLOAT *a_pfY) __asm__("fn_7F2156A0");
+
+void Unk7F2156A0(TFLOAT *a_pfX, TFLOAT *a_pfY)
+{
+    TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
+    *a_pfX = pRandom->GetFloat() * 2.0f + -1.0f;
+    pRandom = &ARandom::ms_pSingleton->m_oRandom;
+    *a_pfY = pRandom->GetFloat() * 2.0f + -1.0f;
+}
+
+void TUnk7F214FF0::SetText(TUnk801956C0 *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth, TFLOAT a_fMargin,
+                           TFLOAT a_fScale, TFLOAT a_fScaleSelected)
+{
+    m_fUnkE0 = a_fScale;
+    m_fUnkE4 = a_fScaleSelected;
+    m_fUnkD0 = a_fMargin;
+    m_fUnkDC = a_fWidth;
+    m_pFont = a_pFont;
+    TUnk7F2AE940 *pText = &m_oText;
+    Unk7F2AE9D0(pText, a_pFont, a_fWidth);
+    pText->m_iUnk5C = 1;
+    pText->m_iUnk3C = 0xFF00FF;
+    pText->m_pUnk4C = (void *)a_wszText;
+    pText->m_fUnk54 = m_fUnkE0;
+    TFLOAT fZero = 0.0f;
+    m_pFrame = new TUnk7F037D6C(3, 0.05f);
+    TUnk7F2AECAC *pEntry = Unk7F2AECAC("zap1");
+    m_pFrame->Unk7F037E50((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    TFLOAT *pfTransform = &m_pFrame->m_fUnk0C;
+    TFLOAT fOne = 1.0f;
+    TFLOAT fScale = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk194;
+    TFLOAT afMatrix[6];
+    Unk7F2AF1E8(afMatrix);
+    afMatrix[0] = fOne;
+    afMatrix[1] = fZero;
+    afMatrix[2] = fZero;
+    afMatrix[3] = fScale;
+    afMatrix[4] = fZero;
+    afMatrix[5] = fZero;
+    Unk7F2AF228(pfTransform, afMatrix);
+    m_pFrame->Unk7F037E74(0, pEntry);
+    m_pFrame->Unk7F037E74(1, Unk7F2AECAC("zap2"));
+    m_pFrame->Unk7F037E74(2, Unk7F2AECAC("zap3"));
+    for (TINT i = 0; i < 2; i++) {
+        pEntry = Unk7F2AECAC("MenuKnob");
+        m_apKnob[i] = new TUnk7F2AE5C0();
+        m_apKnob[i]->Unk7F2AE640((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+        Unk7F2AE710(m_apKnob[i], pEntry);
+    }
+    TVector2 vUV0, vUV1, vUV2, vUV3;
+    m_apKnob[1]->Unk7F2AE748(&vUV0, &vUV1, &vUV2, &vUV3);
+    m_apKnob[1]->Unk7F2AE6CC(&vUV1, &vUV0, &vUV3, &vUV2);
+    TFree(m_pwszCopy);
+    m_pwszCopy = TStringManager::String16Duplicate(a_wszText, -1);
+    TFLOAT fWidth, fHeight;
+    GetDimensions(fWidth, fHeight);
+    m_pFrame->SetDimensions(m_fUnkDC, fHeight);
+}
+
+void TUnk7F214FF0::Unk11()
+{
+    TUnk7F2AE940 *pText = &m_oText;
+    pText->m_fUnk54 = m_fUnkE4;
+    pText->m_iUnk5C = 1;
+    if (m_iUnkD8 == 0)
+        pText->m_iUnk3C = -1;
+    pText->m_fUnk34 = m_fUnkDC * m_fUnkE4;
+    pText->m_iUnk5C = 1;
+    m_pFrame->RemoveFromParent();
+    TUnk7F037D6C *pFrame = m_pFrame;
+    pFrame->m_iUnk30 = pFrame->m_iUnk2C = 4;
+    AddChildTail(m_pFrame);
+    m_apKnob[0]->RemoveFromParent();
+    TUnk7F2AE5C0 *pKnob0 = m_apKnob[0];
+    pKnob0->m_iUnk2C = 3;
+    pKnob0->m_iUnk30 = 4;
+    AddChildTail(m_apKnob[0]);
+    m_apKnob[1]->RemoveFromParent();
+    TUnk7F2AE5C0 *pKnob1 = m_apKnob[1];
+    pKnob1->m_iUnk2C = 5;
+    pKnob1->m_iUnk30 = 4;
+    AddChildTail(m_apKnob[1]);
+    m_iUnkCC = 1;
+}
+
+void TUnk7F214FF0::Unk12()
+{
+    m_pFrame->RemoveFromParent();
+    for (TINT i = 0; i < 2; i++)
+        m_apKnob[i]->RemoveFromParent();
+    TUnk7F2AE940 *pText = &m_oText;
+    pText->m_fUnk54 = m_fUnkE0;
+    pText->m_iUnk5C = 1;
+    pText->m_fUnk34 = m_fUnkDC;
+    if (m_iUnkD8 == 0) {
+        TINT iColour;
+        if (m_bEnabled != 0)
+            iColour = 0xFF0000;
+        else
+            iColour = 0x7F0000;
+        pText->m_iUnk3C = iColour | 0xFF;
+    }
+    m_iUnkCC = 0;
+}
+
+void TUnk7F214FF0::Render()
+{
+    TUnkGUIElement::Render();
+    if (m_iUnkCC != 0)
+        m_oText.Unk7F2AEAB8((void *)Unk7F2156A0);
+    else
+        m_oText.Unk7F2AEAB8(TNULL);
+}
+
+void TUnk7F214FF0::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+{
+    m_oText.TUnk7F2AE940::GetDimensions(a_rfWidth, a_rfHeight);
+    a_rfWidth *= m_fUnkE4;
+    TFLOAT fFrameWidth, fFrameHeight;
+    m_pFrame->GetDimensions(fFrameWidth, fFrameHeight);
+    TFLOAT fKnobWidth, fKnobHeight;
+    m_apKnob[0]->GetDimensions(fKnobWidth, fKnobHeight);
+    TFLOAT fMinWidth = fKnobWidth * 0.5f + fFrameWidth;
+    a_rfWidth = TMath::Max(a_rfWidth, fMinWidth);
+}
+
+TFLOAT TUnk7F214FF0::Unk17()
+{
+    return m_iUnkE8 != 0 ? m_fUnkD0 : Unk7F2AD200(m_pFont) + m_fUnkD0;
+}
+
+TFLOAT TUnk7F214FF0::Unk18()
+{
+    return m_iUnkE8 != 0 ? m_fUnkD0 : Unk7F2AD200(m_pFont) + m_fUnkD0;
+}
+
+void TUnk7F214FF0::Unk19(TFLOAT a_fWidth)
+{
+    TFLOAT fWidth, fHeight;
+    m_pFrame->GetDimensions(fWidth, fHeight);
+    m_pFrame->SetDimensions(a_fWidth, fHeight);
+    GetDimensions(fWidth, fHeight);
+    SetDimensions(a_fWidth, fHeight);
+}
+
+void TUnk7F214FF0::Unk13(TFLOAT a_fUnk)
+{
+    TUnk7F038B90::Unk13(a_fUnk);
+    m_pFrame->Unk13(a_fUnk);
 }

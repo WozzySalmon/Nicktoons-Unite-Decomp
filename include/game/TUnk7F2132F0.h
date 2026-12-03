@@ -2,6 +2,24 @@
 #define GAME_TUNK7F2132F0_H
 
 #include "game/TUnk7F211480.h"
+#include "game/TUnk7F2AE940.h"
+#include "game/TUnk801956C0.h"
+
+class TUnk7F2AE5C0;
+
+// A frame of three pieces (0xDC bytes, constructor fn_7F037D6C).
+class TUnk7F037D6C : public TUnkGUIElement {
+public:
+    TUnk7F037D6C(TINT a_iPieces, TFLOAT a_fUnk) __asm__("fn_7F037D6C");
+    void Unk7F037E50(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F037E50");
+    // Sets piece a_iIndex from a material.
+    void Unk7F037E74(TINT a_iIndex, void *a_pEntry) __asm__("fn_7F037E74");
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13(TFLOAT a_fUnk);
+
+    TUINT8 m_aUnk4C[0xDC - 0x4C];
+};
 
 // Three menu entries whose small functions are written (code in
 // game/Unk7F202744.cpp); only the members those functions use are declared.
@@ -48,19 +66,42 @@ public:
     TFLOAT m_fUnk8C; // 0x8C
 };
 
-// vtable lbl_800A4A50 (constructor fn_7F215070): the text box.
-class TUnk7F215070 : public TUnk7F038B90 {
+// The menu's text box (0xEC bytes, constructor fn_7F214FF0, destructor
+// fn_7F215070; vtable lbl_800A4A50): a text over a frame of three pieces and
+// two knob pictures.
+class TUnk7F214FF0 : public TUnk7F038B90 {
 public:
+    TUnk7F214FF0() __asm__("fn_7F214FF0");
+    virtual ~TUnk7F214FF0();
+    virtual void Render() __asm__("fn_7F215648");
+    virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight) __asm__("fn_7F215884");
+    virtual void Unk11() __asm__("fn_7F215464");
+    virtual void Unk12() __asm__("fn_7F215554");
+    virtual void Unk13(TFLOAT a_fUnk) __asm__("fn_7F215A10");
     virtual void SetEnabled(TBOOL a_bEnabled) __asm__("fn_7F215604");
     virtual TINT Unk16() __asm__("fn_7F215A68");
+    virtual TFLOAT Unk17() __asm__("fn_7F2157EC");
+    virtual TFLOAT Unk18() __asm__("fn_7F215838");
+    virtual void Unk19(TFLOAT a_fWidth) __asm__("fn_7F21594C");
 
+    // Sets the font and the text, and builds the frame and knobs.
+    void SetText(TUnk801956C0 *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth, TFLOAT a_fMargin,
+                 TFLOAT a_fScale, TFLOAT a_fScaleSelected) __asm__("fn_7F21515C");
     // Sets the colour and whether it is fixed (then it is not dimmed).
     void Unk7F215634(TUINT32 a_uiColour, TINT a_iFixed) __asm__("fn_7F215634");
 
-    TUINT8 m_aUnk58[0xA0 - 0x58];
-    TUINT32 m_uiUnkA0; // 0xA0
-    TUINT8 m_aUnkA4[0xD8 - 0xA4];
-    TINT m_iUnkD8;     // 0xD8
+    TUnk801956C0 *m_pFont;            // 0x58
+    TUnk7F2AE5C0 *m_apKnob[2];        // 0x5C
+    TUnk7F2AE940 m_oText;             // 0x64
+    TUnk7F037D6C *m_pFrame;           // 0xC8
+    TINT m_iUnkCC;                    // 0xCC: selected
+    TFLOAT m_fUnkD0;                  // 0xD0
+    TWCHAR *m_pwszCopy;               // 0xD4
+    TINT m_iUnkD8;                    // 0xD8: the colour is fixed
+    TFLOAT m_fUnkDC;                  // 0xDC
+    TFLOAT m_fUnkE0;                  // 0xE0
+    TFLOAT m_fUnkE4;                  // 0xE4
+    TINT m_iUnkE8;                    // 0xE8
 };
 
 #endif

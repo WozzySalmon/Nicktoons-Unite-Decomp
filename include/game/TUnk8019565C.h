@@ -81,6 +81,8 @@ public:
     TFLOAT m_fUnk74;     // 0x74
     TUINT8 m_aUnk78[0x14C - 0x78];
     TFLOAT m_fUnk14C;    // 0x14C: the menu subtitle's height scale
+    TUINT8 m_aUnk150[0x194 - 0x150];
+    TFLOAT m_fUnk194;    // 0x194: the text box frame's height scale
 };
 
 // The huddata block at TUnk8019565C+0, read by the boss HUD elements. Only

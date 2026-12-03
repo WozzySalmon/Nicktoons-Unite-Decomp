@@ -723,7 +723,7 @@ void TUnk7F038B90::SetEnabled(TBOOL a_bEnabled)
 {
     m_bEnabled = a_bEnabled;
 }
-void TUnk7F038B90::Unk19() {}
+void TUnk7F038B90::Unk19(TFLOAT a_fWidth) {}
 
 // ---- TUnk8019570C: the sound loader ----
 
