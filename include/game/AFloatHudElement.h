@@ -177,7 +177,6 @@ public:
 };
 
 extern void *lbl_801956C4;
-extern void *lbl_80195D08;
 extern void *lbl_80046700[];
 extern void *lbl_80046810[];
 extern void *lbl_80046928[];

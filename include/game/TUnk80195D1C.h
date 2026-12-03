@@ -2,8 +2,9 @@
 #define GAME_TUNK80195D1C_H
 
 #include "toshi/Defines.h"
+#include "game/TUnkSingletonBase.h"
 
-class TUnk80195D1C { // 0x28 bytes, vtable at 0x24
+class TUnk80195D1C : public TUnkSingletonBase<TUnk80195D1C> { // 0x28 bytes, vtable at 0x24
 public:
     TUnk80195D1C() __asm__("fn_7F1C76B4"); // fn_7F1C76B4
     virtual ~TUnk80195D1C();
@@ -16,7 +17,6 @@ public:
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     static TUnk80195D1C *ms_pSingleton __asm__("lbl_80195D1C");
 
-    TUINT8 m_aUnk00[0x4]; // 0x0
     TINT m_aiOld[4];      // 0x4..0x13: copied to 0x14 by fn_7F1D6084
     TINT m_aiNew[4];      // 0x14..0x23: the current four controller words
 };

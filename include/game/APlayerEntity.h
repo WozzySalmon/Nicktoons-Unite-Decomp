@@ -181,7 +181,9 @@ public:
     TUINT8 m_aUnk348[0x380 - 0x348]; // 0x348..0x37F
     TINT m_iUnk380;                  // 0x380
     TFLOAT m_fUnk384;                // 0x384
-    TUINT8 m_aUnk388[0x3A8 - 0x388]; // 0x388..0x3A7
+    TUINT8 m_aUnk388[0x3A0 - 0x388]; // 0x388..0x39F
+    TINT m_iUnk3A0;                  // 0x3A0: compared with a controller slot (TUnk80195D14::Unk7F1C708C)
+    TUINT8 m_aUnk3A4[0x3A8 - 0x3A4]; // 0x3A4..0x3A7
     AShield *m_pUnk3A8;              // 0x3A8: the player's shield
     TUINT8 m_aUnk3AC[0x4];           // 0x3AC..0x3AF
     TUnk7F1E6BEC *m_pUnk3B0;         // 0x3B0: a ribbon effect

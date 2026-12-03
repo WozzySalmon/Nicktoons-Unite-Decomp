@@ -26,7 +26,8 @@ public:
 class TUnk80195D14 {
 public:
     TBOOL Unk7F1C5B08(TInputDevice *a_pDevice) __asm__("fn_7F1C5B08");
-    void Unk7F1C7358() __asm__("fn_7F1C7358");
+    // Returns TTRUE when a player was told (fn_7F0A2758).
+    TBOOL Unk7F1C7358() __asm__("fn_7F1C7358");
     // The per-frame update (Unk7F06ADE0 calls it).
     void Unk7F1C63F8(TFLOAT a_fDeltaTime) __asm__("fn_7F1C63F8");
     TBOOL Unk7F1C653C(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F1C653C");
@@ -54,6 +55,17 @@ public:
     APlayerEntity *Unk7F1C67D4(const TVector4 &a_rPosition, TBOOL a_bCheck81,
                                TBOOL a_bCheck45, TFLOAT a_fMaxDistance) __asm__("fn_7F1C67D4");
     APlayerEntity *Unk7F1C6AEC(TINT a_iId) __asm__("fn_7F1C6AEC");
+    // True when the player of controller a_iController has a_iUnk3A0 at 0x3A0 (5 means none).
+    TBOOL Unk7F1C708C(TINT a_iController, TINT a_iUnk3A0) __asm__("fn_7F1C708C");
+    void Unk7F1C70C4() __asm__("fn_7F1C70C4");
+    void Unk7F1C7650() __asm__("fn_7F1C7650");
+    // Sets the players that are not null (slots 0 to 3).
+    void Unk7F1C5AD4(APlayerEntity *a_pUnk0, APlayerEntity *a_pUnk1, APlayerEntity *a_pUnk2,
+                     APlayerEntity *a_pUnk3) __asm__("fn_7F1C5AD4");
+    void Unk7F1C5EB0(TINT a_iIndex) __asm__("fn_7F1C5EB0");
+    // Gives out the first free slot of m_aiUnk2A0 (4 when there is none).
+    TINT Unk7F1C6A7C() __asm__("fn_7F1C6A7C");
+    void Unk7F1C6AD0(TINT a_iSlot) __asm__("fn_7F1C6AD0");
 
     // The player in slot a_iIndex, or TNULL past the last one (inline: its
     // index test is in AFlyThroughState::OnInsertion).
@@ -62,10 +74,13 @@ public:
     TUINT32 m_uiUnk00;
     APlayerEntity *m_apPlayers[4]; // 0x4
     TINT m_aiControllers[4];       // 0x14
-    TUINT8 m_aUnk24[0x2B0 - 0x24];
+    TUINT8 m_aUnk24[0x2A0 - 0x24];
+    TINT m_aiUnk2A0[4];            // 0x2A0: which of the four slots Unk7F1C6A7C has given out
     TUnk80195D142B0 m_Unk2B0;      // 0x2B0
     TUINT8 m_aUnk2D8[0x2F0 - 0x2D8];
     TVector4 m_vecUnk2F0;          // 0x2F0: APropSectionRespawnPoint's slot 43 copies its spawn position here
+    TUINT8 m_aUnk300[0xC];         // 0x300..0x30B
+    TINT *m_piUnk30C;              // 0x30C: the characters' colours (Unk7F1C7440)
 
     static TUnk80195D14 *ms_pSingleton __asm__("lbl_80195D14");
 };

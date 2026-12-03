@@ -6,25 +6,72 @@
 // original's code.
 #include <new>
 #include "toshi/TObject.h"
-
-class ANTGameState : public TObject {
-public:
-    virtual ~ANTGameState();
-    static TClass ms_oClass;
-};
-
-class AFadeTransitionState : public ANTGameState {
-    TDECLARE_CLASS();
-
-public:
-    virtual ~AFadeTransitionState();
-
-    TUINT8 m_aUnk[0x60];
-};
+#include "toshi/TArray.h"
+#include "game/AFadeTransitionState.h"
+#include "game/AApplication.h"
 
 TDEFINE_CLASS_NORUNTIME(AFadeTransitionState, ANTGameState, 0x10000, 1);
 
+AFadeTransitionState::AFadeTransitionState()
+{
+    m_iUnk58 = 0;
+    m_fUnk5C = 0.0f;
+}
+
 AFadeTransitionState::~AFadeTransitionState() {}
+
+TBOOL AFadeTransitionState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent)
+{
+    return TFALSE;
+}
+
+TBOOL AFadeTransitionState::Unk13()
+{
+    return TTRUE;
+}
+
+void AFadeTransitionState::OnInsertion()
+{
+    m_iUnk58 = 1;
+    m_fUnk5C = 0.0f;
+    g_oTheApp.SetUnk78(1);
+    AGameState::OnInsertion();
+    TUnk7F0115C4::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
+}
+
+void AFadeTransitionState::OnRemoval()
+{
+    TUnk7F0115C4::ms_pSingleton->GetCurrentState()->SetColourIndex(0);
+    g_oTheApp.SetUnk78(0);
+    AGameState::OnRemoval();
+}
+
+void AFadeTransitionState::OnActivate()
+{
+    AGameState::OnActivate();
+}
+
+void AFadeTransitionState::OnDeactivate()
+{
+    AGameState::OnDeactivate();
+}
+
+void AFadeTransitionState::Unk28()
+{
+}
+
+void AFadeTransitionState::Unk29()
+{
+}
+
+void AFadeTransitionState::Unk7F1C7D10(TFLOAT a_fAlpha)
+{
+    if (!(a_fAlpha >= 0.0f))
+        a_fAlpha = 0.0f;
+    if (!(a_fAlpha < 1.0f))
+        a_fAlpha = 1.0f;
+    AGameState::SetColour(1, (TINT)(a_fAlpha * 255.0f));
+}
 
 #include "game/TUnk7F1C27E4.h"
 
@@ -189,5 +236,335 @@ void TUnk7F1C2928::Unk7F1C2D34(ANTCharEntity *a_pEntity)
             }
             return;
         }
+    }
+}
+
+#include "game/TUnk80195D08.h"
+
+TUnk80195D08::TUnk80195D08() : m_oUnk4(10, 0), m_iUnk14(11)
+{
+    Unk7F1C305C();
+}
+
+TUnk80195D08::~TUnk80195D08()
+{
+}
+
+#include "game/APlayerEntity.h"
+#include "game/APlayerBehaviour.h"
+#include "game/TUnk80195D14.h"
+
+TINT Unk7F1C5084() __asm__("fn_7F1C5084");
+
+// The sub-quest tokens the four players hold.
+TINT Unk7F1C5084()
+{
+    TINT iTotal = 0;
+    for (TINT i = 0; i < 4; i++)
+        iTotal += TUnk80195D14::ms_pSingleton->GetPlayer(i)->m_iUnk4DC;
+    return iTotal;
+}
+
+void TUnk80195D08::Unk7F1C50C4()
+{
+    for (TINT i = 0; i < 4; i++)
+        TUnk80195D14::ms_pSingleton->GetPlayer(i)->m_iUnk4DC = 0;
+}
+
+TUnk7F2AECAC *TUnk80195D08::Unk7F1C5104()
+{
+    if (m_iUnk14 == 11)
+        return TNULL;
+    TUnk80195D08Entry oKey;
+    oKey.m_iUnk0 = m_iUnk14;
+    Iterator it = m_oUnk4.Find(oKey);
+    return Unk7F2AECAC(Get(it)->m_oUnk4.m_pUnk0);
+}
+
+TINT TUnk80195D08::Unk7F1C5268()
+{
+    if (m_iUnk14 == 11)
+        return 0;
+    TUnk80195D08Entry oKey;
+    oKey.m_iUnk0 = m_iUnk14;
+    Iterator it = m_oUnk4.Find(oKey);
+    return Get(it)->m_oUnk4.m_uiUnk4;
+}
+
+#include "game/TUnk80195D0C.h"
+#include "game/TUnk8019599C.h"
+
+TUnk80195D0C::TUnk80195D0C()
+{
+    Unk7F1C5508();
+}
+
+TUnk80195D0C::~TUnk80195D0C()
+{
+    ms_pSingleton = TNULL;
+}
+
+void TUnk80195D0C::Unk7F1C549C(TINT a_iValue)
+{
+    m_iUnk4 += a_iValue;
+    Unk7F1C5580();
+}
+
+void TUnk80195D0C::Unk7F1C54CC(TINT a_iValue)
+{
+    if (ms_bUnk80195D10 == 0) {
+        m_iUnk4 -= a_iValue;
+        Unk7F1C5580();
+    }
+}
+
+void TUnk80195D0C::Unk7F1C5508()
+{
+    m_iUnk4 = g_oTheApp.m_pUnk6C->m_aUnk00[1];
+}
+
+void TUnk80195D0C::Unk7F1C551C()
+{
+    m_iUnk4 = TUnk8019599C::ms_pSingleton->m_pUnk20->m_iUnk64;
+    Unk7F1C5580();
+}
+
+TBOOL TUnk80195D0C::Unk7F1C5550()
+{
+    return m_iUnk4 < 0;
+}
+
+TINT TUnk80195D0C::Unk7F1C555C()
+{
+    return ms_bUnk80195D10 != 0 ? 99 : m_iUnk4;
+}
+
+void TUnk80195D0C::Unk7F1C5578(TBOOL a_bValue)
+{
+    ms_bUnk80195D10 = a_bValue;
+}
+
+void TUnk80195D0C::Unk7F1C5580()
+{
+    TUnk7F2402AC *pData = g_oTheApp.m_pUnk6C;
+    pData->m_aUnk00[1] = TArray<TINT>::TArrayMax(0, m_iUnk4);
+}
+
+#include "toshi/TStringManager.h"
+
+// The ten names of the sub-quest tokens ("GHOSTRAT", "ZOMBIE", ...).
+extern const TCHAR *lbl_800B8280[10];
+
+TINT Unk7F1C53B8(const TCHAR *a_szName) __asm__("fn_7F1C53B8");
+
+// The number of the item named a_szName, or 11 for none.
+TINT Unk7F1C53B8(const TCHAR *a_szName)
+{
+    for (TINT i = 0; i < 10; i++) {
+        if (TStringManager::String8CompareNoCase(lbl_800B8280[i], a_szName, -1) == 0)
+            return i;
+    }
+    return 11;
+}
+
+void TUnk80195D14::Unk7F1C5AD4(APlayerEntity *a_pUnk0, APlayerEntity *a_pUnk1, APlayerEntity *a_pUnk2,
+                               APlayerEntity *a_pUnk3)
+{
+    if (a_pUnk0 != TNULL)
+        m_apPlayers[0] = a_pUnk0;
+    if (a_pUnk1 != TNULL)
+        m_apPlayers[1] = a_pUnk1;
+    if (a_pUnk2 != TNULL)
+        m_apPlayers[2] = a_pUnk2;
+    if (a_pUnk3 != TNULL)
+        m_apPlayers[3] = a_pUnk3;
+}
+
+void TUnk80195D14::Unk7F1C5E64(TInputDeviceController *a_pController)
+{
+    TINT i = 0;
+    do {
+        if (m_aiControllers[i] == (TINT)a_pController) {
+            Unk7F1C5EB0(i);
+            break;
+        }
+        i++;
+    } while (i <= 3);
+}
+
+void TUnk80195D14::Unk7F1C60F4(TINT a_iValue)
+{
+    if (a_iValue != 5) {
+        TINT *pControllers = m_aiControllers;
+        pControllers[a_iValue] = 0;
+    }
+}
+
+TINT TUnk80195D14::Unk7F1C6990(TINT a_iController)
+{
+    for (TINT i = 0; i < 4; i++) {
+        if (m_aiControllers[i] == a_iController)
+            return m_apPlayers[i]->m_iUnk314;
+    }
+    return 4;
+}
+
+TINT TUnk80195D14::Unk7F1C69C4(void *a_pController)
+{
+    if (a_pController != TNULL) {
+        for (TINT i = 0; i < 4; i++) {
+            if (m_aiControllers[i] == (TINT)a_pController)
+                return m_apPlayers[i]->m_pUnk318;
+        }
+    }
+    return 5;
+}
+
+TINT TUnk80195D14::Unk7F1C6A0C()
+{
+    TINT iCount = 0;
+    for (TINT i = 0; i < 4; i++) {
+        APlayerEntity *pPlayer = m_apPlayers[i];
+        if (pPlayer != TNULL && pPlayer->Unk7F080388())
+            iCount++;
+    }
+    return iCount;
+}
+
+TINT TUnk80195D14::Unk7F1C6A7C()
+{
+    TINT iSlot = 0;
+    if (m_aiUnk2A0[0] != 0) {
+        do {
+            iSlot++;
+            if (iSlot > 3)
+                break;
+        } while (m_aiUnk2A0[iSlot] != 0);
+    }
+    if (iSlot == 4)
+        return 4;
+    m_aiUnk2A0[iSlot] = 1;
+    return iSlot;
+}
+
+void TUnk80195D14::Unk7F1C6AD0(TINT a_iSlot)
+{
+    if (a_iSlot != 4) {
+        TINT *pSlots = m_aiUnk2A0;
+        pSlots[a_iSlot] = 0;
+    }
+}
+
+APlayerEntity *TUnk80195D14::Unk7F1C6AEC(TINT a_iId)
+{
+    for (TINT i = 0; i < 4; i++) {
+        if (a_iId == m_apPlayers[i]->m_iUnk314)
+            return m_apPlayers[i];
+    }
+    return TNULL;
+}
+
+#include "game/TUnk80195D1C.h"
+#include "toshi/TUtil.h"
+
+TUnk80195D1C::TUnk80195D1C()
+{
+    TUtil::MemClear(&m_aiOld[0], sizeof(m_aiOld));
+    Unk7F1C796C();
+}
+
+TUnk80195D1C::~TUnk80195D1C()
+{
+    ms_pSingleton = TNULL;
+}
+
+void TUnk80195D1C::Unk7F1C7740(TINT a_iIndex, TINT a_iDelta)
+{
+    TINT *pCounts = m_aiOld;
+    pCounts[a_iIndex] += a_iDelta;
+    pCounts[a_iIndex] = TArray<TINT>::TArrayMin(999, pCounts[a_iIndex]);
+    Unk7F1C7934();
+}
+
+void TUnk80195D1C::Unk7F1C779C(TINT a_iIndex, TINT a_iAmount)
+{
+    TINT *pCounts = m_aiOld;
+    pCounts[a_iIndex] -= a_iAmount;
+    pCounts[a_iIndex] = TArray<TINT>::TArrayMax(0, pCounts[a_iIndex]);
+    Unk7F1C7934();
+}
+
+TINT TUnk80195D1C::Unk7F1C77F8(TINT a_iIndex)
+{
+    TINT *pCounts = m_aiOld;
+    return pCounts[a_iIndex];
+}
+
+void TUnk80195D1C::Unk7F1C7934()
+{
+    TUnk7F2402AC *pData = g_oTheApp.m_pUnk6C;
+    TINT16 iTotal = 0;
+    for (TINT i = 0; i < 4; i++)
+        iTotal += m_aiOld[i] & 0xFFFF;
+    pData->m_aUnk00[0] = iTotal;
+}
+
+void TUnk80195D1C::Unk7F1C796C()
+{
+    m_aiOld[0] = g_oTheApp.m_pUnk6C->m_aUnk00[0];
+}
+
+void Unk7F0A2758(APlayerEntity *a_pPlayer, TINT a_iUnk) __asm__("fn_7F0A2758");
+
+TBOOL TUnk80195D14::Unk7F1C708C(TINT a_iController, TINT a_iUnk3A0)
+{
+    if (a_iController == 5 || a_iUnk3A0 == 5)
+        return TFALSE;
+    APlayerEntity **ppPlayers = m_apPlayers;
+    return ppPlayers[a_iController]->m_iUnk3A0 == a_iUnk3A0;
+}
+
+void TUnk80195D14::Unk7F1C70C4()
+{
+    for (TINT i = 0; i < 4; i++) {
+        APlayerEntity *pPlayer = m_apPlayers[i];
+        if (pPlayer != TNULL && !pPlayer->Unk7F080388())
+            m_apPlayers[i]->m_oComponents.m_pBehaviour->Unk7F0B1CB0();
+    }
+}
+
+TBOOL TUnk80195D14::Unk7F1C7358()
+{
+    TBOOL bAny = TFALSE;
+    for (TINT i = 0; i < 4; i++) {
+        if (m_apPlayers[i]->Unk7F084688()) {
+            Unk7F0A2758(m_apPlayers[i], 0);
+            bAny = TTRUE;
+        }
+    }
+    return bAny;
+}
+
+APlayerEntity *TUnk80195D14::Unk7F1C73CC()
+{
+    for (TINT i = 0; i < 4; i++) {
+        APlayerEntity *pPlayer = m_apPlayers[i];
+        if (pPlayer != TNULL && pPlayer->Unk7F080388())
+            return m_apPlayers[i];
+    }
+    return TNULL;
+}
+
+TINT TUnk80195D14::Unk7F1C7440(TINT a_iCharacter)
+{
+    return m_piUnk30C[a_iCharacter];
+}
+
+void TUnk80195D14::Unk7F1C7650()
+{
+    for (TINT i = 0; i < 4; i++) {
+        APlayerEntity *pPlayer = m_apPlayers[i];
+        if (pPlayer != TNULL)
+            pPlayer->Unk7F082B5C(0.1f);
     }
 }

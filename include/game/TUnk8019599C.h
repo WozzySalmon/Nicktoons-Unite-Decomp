@@ -32,7 +32,10 @@ public:
     TFLOAT m_afUnk54[2];   // 0x54: the vortex models' rotation speeds
     TFLOAT m_fUnk5C;       // 0x5C: bounds the vortex's first keyframed value
     TFLOAT m_fUnk60;       // 0x60
-    TFLOAT m_fUnk64;       // 0x64: subtracted from the vortex effect's y
+    union {                // 0x64: subtracted from the vortex effect's y;
+        TFLOAT m_fUnk64;   // TUnk80195D0C reads it as an int (the lives)
+        TINT m_iUnk64;
+    };
     TFLOAT m_fUnk68;       // 0x68
     TFLOAT m_fUnk6C;       // 0x6C: AWeaponStarFlinger's projectile speed
     TFLOAT m_fUnk70;       // 0x70: its second projectile's spin
