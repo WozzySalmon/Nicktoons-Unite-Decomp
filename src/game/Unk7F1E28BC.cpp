@@ -132,7 +132,7 @@ TBOOL TUnk7F1E28BC::Unk7F1E2B98(TINT a_iMax)
                 TFLOAT fDistanceSq = vDelta.MagnitudeSq();
                 TFLOAT fRadius = g_pUnk80195B1C->m_pUnk8->m_fUnk30;
                 if (!(fDistanceSq > fRadius * fRadius)) {
-                    iPlayers &= ~iBit;
+                    iPlayers &= ~(1 << k);
                     TUnk7F1E30B4 *pBeam = &m_aoBeams[m_iCount];
                     pBeam->m_iUnkA0 = aoCandidates[e].m_iIndex;
                     pBeam = &m_aoBeams[m_iCount];
