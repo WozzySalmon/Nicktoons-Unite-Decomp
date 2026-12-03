@@ -1,0 +1,81 @@
+// game/Unk7F013380.cpp (0x7F013380-0x7F0136F8): the loading icon
+// (TUnk7F013380 in include/game/AApplication.h). The input helpers before it
+// are in game/Unk7F012F1C.cpp.
+
+#include <new>
+// Nothing here uses it, but the original's .rodata has its strings after
+// "bad_alloc" (TRenderName.h's "" and "[ERROR]" message, then the two HAL
+// names), so the file includes it or a header that does.
+#include "toshi/TTextureFactory.h"
+#include "toshi/TMemory.h"
+#include "game/AApplication.h"
+#include "game/ALoadingScreenState.h"
+#include "game/TUnk7F2AE5C0.h"
+#include "game/TUnk7F2AE894.h"
+#include "game/TUnk7F038FFC.h"
+#include "game/TUnk80196104.h"
+#include "game/Unk7F28E5DC.h"
+#include "game/TUnkGUIElement.h"
+
+TUnk7F013380::TUnk7F013380()
+{
+    m_iFrame = 0;
+    TUnkGUIElement *pRoot = lbl_80196140->m_pRootElement;
+    m_iUnk0C = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4("data/common/LoadIcon.ttl");
+    m_pMaterial = ((TUnk7F2AE894 *)lbl_80196140->GetUnk00())->CreateMaterialFromName("LoadIcon.tga");
+
+    m_pBackground = new TUnk7F2AE5C0();
+    TFLOAT fWidth, fHeight;
+    pRoot->GetDimensions(fWidth, fHeight);
+    m_pBackground->SetDimensions(fWidth, fHeight);
+    m_pBackground->m_iUnk3C = 0xFF;
+    m_pBackground->m_uiFlags |= 1;
+    pRoot->AddChildHead(m_pBackground);
+
+    m_pIcon = new TUnk7F2AE5C0();
+    m_pIcon->SetDimensions(50.0f, 50.0f);
+    m_pIcon->m_iUnk3C = -1;
+    m_pIcon->m_uiFlags |= 1;
+    m_pIcon->Unk7F2AE64C((TINT)m_pMaterial);
+    m_pIcon->m_iUnk30 = m_pIcon->m_iUnk2C = 8;
+    m_pIcon->Unk7F2AC944(-24.0f, -24.0f, 0.0f);
+    pRoot->AddChildTail(m_pIcon);
+}
+
+TUnk7F013380::~TUnk7F013380()
+{
+    m_pIcon->RemoveFromParent();
+    if (m_pIcon)
+        delete m_pIcon;
+    m_pBackground->RemoveFromParent();
+    if (m_pBackground)
+        delete m_pBackground;
+    ((TUnk7F2AE894 *)lbl_80196140->GetUnk00())->DestroyMaterial(m_pMaterial);
+    TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_iUnk0C);
+}
+
+TBOOL TUnk7F013380::Update(TFLOAT a_fDeltaTime)
+{
+    TUnk7F055728 *pApp = g_oTheApp.m_pUnk24;
+    TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
+    TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
+    m_iFrame++;
+    if (m_iFrame == 5) {
+        pApp->Update(a_fDeltaTime);
+        return TFALSE;
+    }
+    if (m_iFrame > 5) {
+        TVector2 vecUV0;
+        TVector2 vecUV1;
+        TVector2 vecUV2;
+        TVector2 vecUV3;
+        m_pIcon->Unk7F2AE748(&vecUV0, &vecUV1, &vecUV2, &vecUV3);
+        m_pIcon->Unk7F2AE6CC(&vecUV3, &vecUV0, &vecUV1, &vecUV2);
+        if (lbl_80196140 != TNULL)
+            lbl_80196140->Update(a_fDeltaTime);
+        pApp->Update(a_fDeltaTime);
+        return TFALSE;
+    }
+    pApp->Update(a_fDeltaTime);
+    return TTRUE;
+}

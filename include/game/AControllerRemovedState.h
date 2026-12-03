@@ -100,10 +100,10 @@ inline TBOOL AControllerRemovedState::ProcessCommand(TINT a_iCommand, const TInp
 inline TBOOL AControllerRemovedState::Unk13() { return TTRUE; }
 
 // Helpers in this source file, named after their first address.
-TUnkCommand Unk7F012F1C(void *a_pInputEvent);
+TUnkCommand Unk7F012F1C(void *a_pInputEvent) __asm__("fn_7F012F1C");
 TBOOL Unk7F012F60(TObject *a_pDevice);
-TBOOL Unk7F013040(TInputDeviceController *a_pDevice, AInGameMainMenuState *a_pState);
-TUnkCommand *Unk7F013154(TUnkCommand *a_pCommand, TInputDevice *a_pDevice);
+TBOOL Unk7F013040(TObject *a_pDevice, AInGameMainMenuState *a_pState);
+TUnkCommand Unk7F013154(TInputDevice *a_pDevice);
 void Unk7F013228();
 void Unk7F0132AC(TINT a_iController);
 void Unk7F0132FC(TObject *a_pDevice);

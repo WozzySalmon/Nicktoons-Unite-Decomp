@@ -199,7 +199,12 @@ game/ANTGameState.cpp:
 	.bss        start:0x800E88A4 end:0x800E88D4
 
 game/Unk7F012F1C.cpp:
-	.vmtext     start:0x7F012F1C end:0x7F0136F8
+	.vmtext     start:0x7F012F1C end:0x7F013380
+	.rodata     start:0x80045AA8 end:0x80045AB8
+
+game/Unk7F013380.cpp:
+	.vmtext     start:0x7F013380 end:0x7F0136F8
+	.rodata     start:0x80045AB8 end:0x80045B80
 
 game/AControllerRemovedState.cpp:
 	.vmtext     start:0x7F0136F8 end:0x7F014118

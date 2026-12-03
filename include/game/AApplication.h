@@ -393,11 +393,18 @@ public:
     virtual ~TUnk7F035CA8();
 };
 
+// The loading icon (code in game/Unk7F013380.cpp): a black picture over the
+// whole screen and a spinning "LoadIcon.tga" picture in the corner.
+class TUnk7F2AE5C0;
 class TUnk7F013380 { // 0x18 bytes, at AApplication+0x20 until InitApp has run; vtable at 0x14
 public:
     TUnk7F013380() __asm__("fn_7F013380");
     TBOOL Update(TFLOAT a_fDeltaTime) __asm__("fn_7F01361C"); // fn_7F01361C
-    TINT m_unk00[5];
+    TUnk7F2AE5C0 *m_pBackground; // 0x0
+    TUnk7F2AE5C0 *m_pIcon;       // 0x4
+    TINT m_iFrame;               // 0x8: Update's frame count
+    TINT m_iUnk0C;               // 0xC: the "LoadIcon.ttl" texture library
+    void *m_pMaterial;           // 0x10: the "LoadIcon.tga" material
     virtual ~TUnk7F013380();
 };
 
