@@ -115,7 +115,7 @@ void APropBall::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     APropPickupable::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
 }
 
-inline TBOOL APropBall::Unk7F0846A4()
+inline TBOOL APropBall::Unk7F0846A4(ANTWorldEntity *)
 {
     return TFALSE;
 }

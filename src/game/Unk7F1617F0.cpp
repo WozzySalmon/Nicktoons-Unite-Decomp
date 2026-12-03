@@ -176,7 +176,7 @@ void APropInteractable::Unk7F163144()
     TUnk7F16810C i = TUnk7F16810C_0;
     m_iUnk1A0 = 0;
     m_oFlags1D0.WordAt(i) &= 0xDFFFFFFF;
-    Unk84();
+    Unk84(0);
     m_iUnk1B6 = m_iUnk1B4;
 }
 

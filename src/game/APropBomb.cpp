@@ -547,15 +547,16 @@ void APropBomb::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
 }
 
-TBOOL APropBomb::Unk7F0846A4()
+TBOOL APropBomb::Unk7F0846A4(ANTWorldEntity *)
 {
-    if (m_iUnk254 == 1)
+    switch (m_iUnk254) {
+    case 1:
+    case 4:
+    case 5:
         return Unk86() ^ 1;
-    if (m_iUnk254 > 5)
+    default:
         return TFALSE;
-    if (m_iUnk254 < 4)
-        return TFALSE;
-    return Unk86() ^ 1;
+    }
 }
 
 TBOOL APropBomb::Unk7F127424() const
@@ -602,7 +603,7 @@ void APropBomb::Unk7F1274CC()
 
 inline TBOOL APropBomb::Unk90() { return TTRUE; }
 
-inline void APropBomb::Unk84() { }
+inline void APropBomb::Unk84(TINT) { }
 
 inline TBOOL TUnk7F127678::Unk1(ANTWorldEntity *a_pEntity)
 {

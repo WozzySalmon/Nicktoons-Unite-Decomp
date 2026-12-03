@@ -63,7 +63,7 @@ public:
     virtual TINT Unk7F084688(); // slot 45
     virtual TBOOL Unk7F084694(); // slot 47
     virtual TBOOL Unk7F08469C(); // slot 48
-    virtual TBOOL Unk7F0846A4(); // slot 49
+    virtual TBOOL Unk7F0846A4(ANTWorldEntity *a_pOther); // slot 49
     virtual TINT Unk7F08470C(); // slot 56
     virtual void Unk7F083758(TVector4 &a_rOut); // slot 57
     virtual void Unk7F084714(TINT a_iUnk); // slot 58
@@ -71,7 +71,7 @@ public:
     virtual void Unk7F082B04(const TVector4 &a_rcColour); // slot 66
     virtual TFLOAT Unk7F08479C(); // slot 69
 
-    virtual void Unk84(); // slot 84
+    virtual void Unk84(TINT a_iUnk); // slot 84
     virtual TBOOL Unk85() const; // slot 85, inline
     virtual TBOOL Unk86() const; // slot 86, inline
     virtual void Unk87(); // slot 87

@@ -492,6 +492,54 @@ void APlayerEntity::Unk7F0A3240()
     m_iUnk3B8 = 0;
 }
 
+// Slot 68: stops the player's motor and drops the carried prop.
+void APlayerEntity::Unk7F084798(TINT, TINT, TINT)
+{
+    m_fUnk228 = 0.0f;
+    m_oComponents.m_pMotor->Unk42(1.0f);
+    m_oComponents.m_pMotor->Unk37(0);
+    m_oComponents.m_pMotor->Unk39(0);
+    m_oComponents.m_pMotor->Unk41(0);
+    Unk7F0A3240();
+    if (m_pUnk320 != TNULL && m_iUnk340 == 0) {
+        TBOOL bPickup = m_pAnimD0->Unk7F020E64(s_strPickupStart.m_oString);
+        if (!bPickup) {
+            m_pUnk320->Unk87();
+            m_pUnk320->Unk84(0);
+            m_pUnk320->m_pUnk20->m_iUnk38 = TUnk80197CFC::ms_iFlags;
+            m_pUnk320 = TNULL;
+            Unk7F0A76EC(1);
+        }
+    }
+}
+
+void APlayerEntity::Unk7F0A5498(TINT a_iUnk)
+{
+    m_iUnk340 = 0;
+    if (a_iUnk == 1) {
+        m_pUnk320->Unk84(0);
+        m_pUnk320->Unk7F084650(static_cast<TObject *>(this), 0x8A, TNULL);
+    } else {
+        m_pUnk320->Unk84(0);
+        m_pUnk320->Unk7F084650(static_cast<TObject *>(this), 0x89, TNULL);
+    }
+    m_pUnk320->m_pUnk20->m_iUnk38 = TUnk80197CFC::ms_iFlags;
+    Unk7F082B04(m_vUnk330);
+    Unk7F0827A0();
+    m_pUnk20->m_vUnk20 = m_vUnk330;
+    m_pUnk20->m_vUnk10 = m_vTranslation;
+    m_iUnk344 = 0;
+    m_pUnk320 = TNULL;
+}
+
+void APlayerEntity::Unk7F0A55FC()
+{
+    if (m_iUnk340 == 1) {
+        m_pUnk320->Unk84(0);
+        m_pUnk320->m_pUnk20->m_iUnk38 = 0;
+    }
+}
+
 void APlayerEntity::Unk7F0A5668(TINT a_iUnk)
 {
     m_iUnk3A4 = a_iUnk;
@@ -1173,8 +1221,10 @@ extern TFLOAT lbl_80195A20 __asm__("lbl_80195A20");
 extern const TFLOAT lbl_801984D0;
 
 // Slot 164: the player tries to use a_pTarget (a lever, a door, a pod ...).
-// The original passes the player in r4 to slot 49 and 1 in r4 to
-// APropBomb's slot 84; their declarations take no argument.
+// NonMatching: the instructions are the same but ProDG gives `this` r31 and
+// the target's position pointer r29 (the original: r29 and r31), so most
+// lines differ. Declaring the pointer once at the top, as a reference, or
+// reading the position directly did not change it.
 TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
 {
     ANTWorldEntity *a_pTarget = static_cast<ANTWorldEntity *>(a_pTargetVoid);
@@ -1209,7 +1259,8 @@ TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
         return 1;
     }
     TClass *pRebel = &ABikiniBottomRebelEntity::ms_oClass;
-    if (a_pTarget->GetClass()->IsA(pRebel) || a_pTarget->GetClass()->IsA(&AActorTokenMiniGame::ms_oClass)) {
+    TClass *pToken;
+    if (a_pTarget->GetClass()->IsA(pRebel) || (pToken = &AActorTokenMiniGame::ms_oClass, a_pTarget->GetClass()->IsA(pToken))) {
         a_pTarget->Unk7F084650(static_cast<TObject *>(this), 0x8D, TNULL);
         return 1;
     }
@@ -1246,7 +1297,7 @@ TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
         a_pTarget->Unk7F084650(static_cast<TObject *>(this), 0x84, TNULL);
         return 1;
     }
-    if (a_pTarget->Unk7F0846A4() != 0 && m_pUnk320 == TNULL && m_pUnk44C == TNULL) {
+    if (a_pTarget->Unk7F0846A4(this) != 0 && m_pUnk320 == TNULL && m_pUnk44C == TNULL) {
         TVector4 vTargetPos = a_pTarget->m_vTranslation;
         TFLOAT fDistance = TVector4::Distance(vTargetPos, m_vTranslation);
         TFLOAT fHeight = TMath::Abs(vTargetPos.y - m_vTranslation.y);
@@ -1259,7 +1310,7 @@ TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
         m_vUnk330 = *Unk7F084640();
         m_pUnk320 = static_cast<APropBomb *>(a_pTarget);
         if (Unk7F0803B8() == (void *)1) {
-            m_pUnk320->Unk84();
+            m_pUnk320->Unk84(1);
         }
         m_pUnk320->m_pUnk20->m_iUnk38 = 0;
         Unk7F084810(8, -1.0f);

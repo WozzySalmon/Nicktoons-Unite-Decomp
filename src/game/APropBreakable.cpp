@@ -96,7 +96,7 @@ void APropBreakable::Unk92(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec,
     m_bUnk294 = TTRUE;
 }
 
-TBOOL APropBreakable::Unk7F0846A4()
+TBOOL APropBreakable::Unk7F0846A4(ANTWorldEntity *)
 {
     TBOOL bResult = TFALSE;
     if (m_bUnk294 && Unk86() != 1)

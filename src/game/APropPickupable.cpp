@@ -430,23 +430,31 @@ void APropPickupable::Unk7F084650(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
     m_iUnk19C = 1;
 }
 
-void APropPickupable::Unk84()
+void APropPickupable::Unk84(TINT a_iUnk)
 {
-    TINT iFlag = m_iUnk1A0;
+    m_iUnk1A0 = a_iUnk;
+    TINT iFlag = a_iUnk;
     if (iFlag != 0) {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        TBOOL bPlain = !oModel->Unk7F05C628();
+        TBOOL bPlain;
+        {
+            TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+            bPlain = oModel->Unk7F05C628() ^ 1;
+        }
         if (bPlain)
             iFlag = 0;
     }
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+        AModelInstance *pModel = oModel;
         if (iFlag)
-            oModel->m_uiUnk14 |= 8;
-        else
-            oModel->m_uiUnk14 &= ~8;
+            pModel->m_uiUnk14 |= 8;
+        else {
+            TINT iBits = pModel->m_uiUnk14;
+            iBits &= ~8;
+            pModel->m_uiUnk14 = (TUINT8)iBits;
+        }
     }
-    if (m_iUnk1A0 == 1) {
+    if (a_iUnk == 1) {
         m_pUnk20->m_iUnk38 = 0x10;
         m_iUnk24 = 0x50;
     } else {
@@ -482,14 +490,14 @@ void APropPickupable::Unk91()
     m_iUnk20C = 0;
 }
 
-inline TBOOL APropPickupable::Unk7F0846A4()
+inline TBOOL APropPickupable::Unk7F0846A4(ANTWorldEntity *)
 {
     return Unk86() ^ 1;
 }
 
 inline TBOOL APropPickupable::Unk7F08469C()
 {
-    return Unk7F0846A4();
+    return Unk7F0846A4(TNULL);
 }
 
 inline TINT APropPickupable::Unk85()

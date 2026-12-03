@@ -250,7 +250,7 @@ void AAIBehaviour::Unk7F1B8028()
         if (!((fDx * fDx + fDz * fDz) > fSight)) {
             pEntity->Unk4();
             if (pEntity->GetClass()->IsA(&AEnemyBoss::ms_oClass)) {
-                if (pEntity->Unk7F0846A4() == 0) {
+                if (pEntity->Unk7F084688() == 0) {
                     m_uiUnk20 |= 0x10;
                     m_fUnkDC = 5.0f;
                 }
@@ -439,8 +439,8 @@ void AAIBehaviour::Unk7F1B8A80()
 
 TINT AAIBehaviour::Unk7F1B91EC(ANTCharEntity *a_pEntity)
 {
-    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
-    if (pOwner->Unk7F0846A4() == 1 && ((ANTWorldEntity *)a_pEntity)->Unk7F0846A4() == 0) {
+    ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
+    if (a_pEntity->Unk7F0803B8() == (void *)1 && pOwner->Unk7F0803B8() == 0) {
         if ((m_uiUnk1C & 0x10) != 0)
             return 1;
     }

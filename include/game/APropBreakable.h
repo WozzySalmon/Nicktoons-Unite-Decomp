@@ -52,7 +52,7 @@ public:
     virtual void Unk7F084654(); // slot 35
     virtual TINT Unk7F084688(); // slot 45
     virtual TBOOL Unk7F084694(); // slot 47
-    virtual TBOOL Unk7F0846A4(); // slot 49
+    virtual TBOOL Unk7F0846A4(ANTWorldEntity *a_pOther); // slot 49
     virtual void Unk91(); // slot 91
     virtual void Unk92(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4); // slot 92
     virtual TUnk7F1610D0 *Unk93(); // slot 93

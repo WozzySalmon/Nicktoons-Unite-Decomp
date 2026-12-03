@@ -24,9 +24,9 @@ public:
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34 and TUnk7F13ED24 slot 2
     virtual void Unk7F084654(); // slot 35
     virtual TBOOL Unk7F08469C(); // slot 48
-    virtual TBOOL Unk7F0846A4(); // slot 49
+    virtual TBOOL Unk7F0846A4(ANTWorldEntity *a_pOther); // slot 49
 
-    virtual void Unk84(); // slot 84
+    virtual void Unk84(TINT a_iUnk); // slot 84: the carrier passes 1 on pickup, 0 on release; APropPickupable stores it at 0x1A0
     virtual TINT Unk85(); // slot 85
     virtual TBOOL Unk86(); // slot 86: APropBomb's slot 49 tests it
     virtual void Unk87(); // slot 87

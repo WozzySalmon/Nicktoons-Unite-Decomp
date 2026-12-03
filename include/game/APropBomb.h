@@ -31,8 +31,8 @@ public:
     virtual void Unk7F083C50(); // slot 22
     virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual TBOOL Unk7F0846A4(); // slot 49
-    virtual void Unk84(); // slot 84
+    virtual TBOOL Unk7F0846A4(ANTWorldEntity *a_pOther); // slot 49
+    virtual void Unk84(TINT a_iUnk); // slot 84
     virtual TBOOL Unk90(); // slot 90
     virtual void Unk92(); // slot 92: called by APropCalamitousBarrier's unit
     virtual void Unk93(); // slot 93: called by the bomb manager
