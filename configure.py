@@ -370,6 +370,7 @@ config.libs = [
             Object(Matching, "game/AParticleTest.cpp"),
             Object(NonMatching, "game/AParticleAgeFractionTest.cpp"),
             Object(Matching, "game/AParticleFractionTest.cpp"),
+            Object(NonMatching, "game/Unk7F202744.cpp"),
             Object(NonMatching, "game/Unk7F21863C.cpp"),
             Object(NonMatching, "game/Unk7F221854.cpp"),
             Object(NonMatching, "game/Unk7F226548.cpp", cflags=cflags_game_norepo),

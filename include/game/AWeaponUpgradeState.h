@@ -14,6 +14,7 @@
 #include "game/TUnk80195D14.h"
 #include "toshi/T2Locale.h"
 #include "game/TUnkGUIElement.h"
+#include "game/TUnk7F2AE338.h"
 #include "game/TUnk7F1D0668.h"
 #include "toshi/TMath.h"
 #include "toshi/TPString8.h"
@@ -23,22 +24,7 @@
 
 class AWeaponUpgradeState;
 
-// The GUI element made by fn_7F2AE338 (0x60 bytes). fn_7F2AE338 calls
-// TUnkGUIElement's constructor (fn_7F2AC23C) and overwrites the vptr at 0x48,
-// so this derives from TUnkGUIElement.
-class TUnk7F2AE338 : public TUnkGUIElement {
-public:
-    TUnk7F2AE338() __asm__("fn_7F2AE338");
-    void Unk7F2AE3F0(TINT a_iUnk) __asm__("fn_7F2AE3F0");
-    void Unk7F1D6DC8();
-    void Unk7F1D6ED8(TFLOAT *a_pfValue);
-
-    TUnkGUIElement *m_pUnk4C; // 0x4C
-    void *m_pUnk50;           // 0x50
-    TFLOAT *m_pFloats54;      // 0x54
-    TFLOAT *m_pFloats58;      // 0x58
-    TINT m_iUnk5C;            // 0x5C
-};
+// TUnk7F2AE338 is in game/TUnk7F2AE338.h.
 
 // The 0xEC-byte elements the state puts at 0x60 (code in
 // game/Unk7F1CAEC0.cpp). Base TUnkGUIElement's virtuals are slots 1-11;

@@ -8,6 +8,7 @@
 #include "game/TUnk7F06A114.h"
 #include "toshi/T2Locale.h"
 #include "game/TUnkGUIElement.h"
+#include "game/TUnk7F2AE940.h"
 #include "toshi/TString8.h"
 #include "toshi/TVector2.h"
 #include "toshi/TFileStream.h"
@@ -134,17 +135,7 @@ public:
     TUINT8 m_aUnk4C[0x24]; // to 0x70 (the vtable pointer is at 0x48)
 };
 
-class TUnk7F2AE940 : public TUnkGUIElement {
-public:
-    TUnk7F2AE940() __asm__("fn_7F2AE940");
-
-    void *m_pUnk4C;  // 0x4C (the vtable pointer is at 0x48)
-    TINT m_iUnk50;   // 0x50
-    TFLOAT m_fUnk54; // 0x54
-    TINT m_iUnk58;   // 0x58
-    TINT m_iUnk5C;   // 0x5C
-    TUINT8 m_aUnk60[0x4];
-};
+// TUnk7F2AE940 is in game/TUnk7F2AE940.h.
 
 void *Unk7F06A114(void *a_pWorld, void *a_pSource, TINT a_iUnk) __asm__("fn_7F06A114");
 TBOOL Unk7F06BFA4(void *a_pWorld, TFLOAT a_fUnk) __asm__("fn_7F06BFA4");

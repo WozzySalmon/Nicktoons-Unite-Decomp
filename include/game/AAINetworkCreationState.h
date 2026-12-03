@@ -3,10 +3,12 @@
 
 #include "game/AGameState.h"
 #include "game/TUnkGUIElement.h"
+#include "game/TUnk7F21A4EC.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TString16.h"
 #include "toshi/TVector4.h"
 
+class TUnk7F2AE940;
 class AFreeCamera;
 class AAINode;
 class AAILink;
@@ -16,12 +18,15 @@ class ANTWorldEntity;
 // game/Unk7F202744.cpp, which isn't decompiled yet): a GUI element with a
 // label and a callback that it calls when it is clicked. Only the editor
 // uses it.
-class TUnk7F203068 : public TUnkGUIElement {
+class TUnk7F203068 : public TUnk7F21A4EC {
 public:
     typedef void (*t_Callback)(TUnk7F203068 *a_pButton, void *a_pUserData);
 
     // a_pStyle is a table in .rodata (lbl_800A3048), a_pFont the debug font.
     TUnk7F203068(const void *a_pStyle, void *a_pFont) __asm__("fn_7F203068");
+    virtual ~TUnk7F203068();
+    // Slot 1 (fn_7F2032E4): follows the mouse and calls the callback.
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F2032E4");
 
     void SetText(const TWCHAR *a_wszText) __asm__("fn_7F2031C8");
     void SetVisible(TBOOL a_bVisible) __asm__("fn_7F2032B4");
@@ -31,8 +36,7 @@ public:
         m_pfnCallback = a_pfnCallback;
     }
 
-    TUINT8 m_aUnk4C[0x68];      // 0x4C
-    TUnkGUIElement *m_pText;    // 0xB4
+    TUnk7F2AE940 *m_pText;      // 0xB4
     t_Callback m_pfnCallback;   // 0xB8
     void *m_pUserData;          // 0xBC
     void *m_pFont;              // 0xC0

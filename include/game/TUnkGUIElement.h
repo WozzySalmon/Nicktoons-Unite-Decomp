@@ -60,6 +60,13 @@ public:
     }
     void Show() { m_uiFlags |= 1; }
 
+    // The colour at 0x3C as 0 to 1 floats, and the same with one part
+    // replaced (game/Unk7F202744.cpp).
+    void GetColour(TFLOAT *a_pfR, TFLOAT *a_pfG, TFLOAT *a_pfB, TFLOAT *a_pfA) __asm__("fn_7F209D7C");
+    void SetAlpha(TFLOAT a_fAlpha) __asm__("fn_7F209E5C");
+    TFLOAT GetAlpha() __asm__("fn_7F209F18");
+    void SetRGB(TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB) __asm__("fn_7F209F4C");
+
     // A hook every visibility test asks first (TNULL: none), then flag 1.
     TBOOL IsVisible()
     {
