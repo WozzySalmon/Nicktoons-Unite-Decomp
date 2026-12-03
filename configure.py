@@ -481,6 +481,8 @@ config.libs = [
             Object(NonMatching, "game/Unk7F1E37D8.cpp"),
             Object(Matching, "game/Unk7F1F8024.cpp"),
             Object(Matching, "game/Unk7F1F8380.cpp"),
+            Object(NonMatching, "game/Unk7F1F8550.cpp"),
+            Object(NonMatching, "game/Unk7F1F8870.cpp"),
             Object(NonMatching, "game/Unk7F1E3E68.cpp"),
             Object(NonMatching, "game/Unk7F1F4810.cpp"),
             Object(Matching, "game/AShieldCrockerValve.cpp"),
