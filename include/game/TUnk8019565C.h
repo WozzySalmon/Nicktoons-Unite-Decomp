@@ -79,7 +79,9 @@ public:
     TFLOAT m_fUnk6C;     // 0x6C: the arrows' height scale
     TFLOAT m_fUnk70;     // 0x70
     TFLOAT m_fUnk74;     // 0x74
-    TUINT8 m_aUnk78[0x124 - 0x78];
+    TUINT8 m_aUnk78[0x100 - 0x78];
+    TFLOAT m_afUnk100[4]; // 0x100: the player column's values for players 0, 1, 3 and 2
+    TUINT8 m_aUnk110[0x124 - 0x110];
     TINT m_iUnk124;      // 0x124: how fast the front-end counter counts
     TUINT8 m_aUnk128[0x14C - 0x128];
     TFLOAT m_fUnk14C;    // 0x14C: the menu subtitle's height scale
