@@ -2,17 +2,45 @@
 #define GAME_TUNK80195AE0_H
 
 #include "toshi/Defines.h"
+#include "toshi/T2DList.h"
+#include "toshi/TSingleton.h"
 #include "toshi/TQuaternion.h"
 #include "toshi/TVector4.h"
+#include "toshi/TPString8.h"
 
 class TUnk7F0C4380;
 class AEnemy;
+class ANTWorldEntity;
 class TClass;
+class TString8;
 
-// Placeholder for the object whose pointer is at lbl_80195AE0; its own unit is
-// still the original's code. AFlyThroughState sets it to 1 on insertion and 0 on removal.
-class TUnk80195AE0 {
+// An enemy in one of the manager's lists (0x10 bytes, vtable at the end; its
+// destructor is fn_7F0C4D4C).
+class TUnk7F0C4D4C : public T2DList<TUnk7F0C4D4C>::Node {
 public:
+    virtual ~TUnk7F0C4D4C();
+
+    AEnemy *m_pUnk08; // 0x8
+};
+
+// The enemy pool (0x1BC bytes; the object whose pointer is at lbl_80195AE0;
+// code in game/Unk7F0C3DA8.cpp): it keeps for each of the 27 enemy types a
+// list of enemies that are made and waiting (0x4) and a list of those out in
+// the level (0xDC), and reuses the oldest of the second when the first runs
+// dry. AFlyThroughState sets m_iUnk1B4 to 1 on insertion and 0 on removal.
+class TUnk80195AE0 : public TSingleton<TUnk80195AE0> {
+public:
+    TUnk80195AE0() __asm__("fn_7F0C3DA8");
+    virtual ~TUnk80195AE0();
+
+    // Loads the 9 TRB files the enemies' animations come from (fn_7F0C48FC), and frees them.
+    void Unk7F0C48FC(TINT a_iUnk) __asm__("fn_7F0C48FC");
+    void Unk7F0C49A8(TINT a_iUnk) __asm__("fn_7F0C49A8");
+    // Finds the waiting enemy whose word at 4 is a_pKey (its vtable pointer),
+    // or the one named a_rName.
+    ANTWorldEntity *Unk7F0C4A30(const void *a_pKey) __asm__("fn_7F0C4A30");
+    ANTWorldEntity *Unk7F0C4AF8(const TString8 &a_rName) __asm__("fn_7F0C4AF8");
+
     void Unk7F0C47C0(TINT a_iValue) __asm__("fn_7F0C47C0");
     // The per-frame update (Unk7F06ADE0 calls it).
     void Unk7F0C4028(TFLOAT a_fDeltaTime) __asm__("fn_7F0C4028");
@@ -21,15 +49,19 @@ public:
     void Unk7F0C4894(TINT a_iIndex) __asm__("fn_7F0C4894");
     // fn_7F0C4380 reads r3-r10 and two stack arguments (10 total). APropShakable,
     // AProjectileCrockerSpawnGrunt, APhaseSoldier and AEnemyTrigger all call it.
+    // The three small values are words in the original (stored with stw).
     TUnk7F0C4380 *Unk7F0C4380(TINT a_iType, const TVector4 &a_rVec, const TQuaternion &a_rQuat,
-                             TINT8 a_iUnk30, TINT8 a_iUnk31, void *a_pUnk40, TINT8 a_iUnk32,
+                             TINT a_iUnk30, TINT a_iUnk31, void *a_pUnk40, TINT a_iUnk32,
                              void *a_pUnk38, TINT a_iUnk) __asm__("fn_7F0C4380");
 
     TINT Unk7F0C4794(TINT a_iId) __asm__("fn_7F0C4794");
     void Unk7F0C4630(AEnemy *a_pEnemy) __asm__("fn_7F0C4630");
     TINT Unk7F0C4768(TINT a_iId) __asm__("fn_7F0C4768");
 
-    static TUnk80195AE0 *ms_pSingleton __asm__("lbl_80195AE0");
+
+    T2DList<TUnk7F0C4D4C> m_aoUnk04[27]; // 0x04: enemies waiting, for each type
+    T2DList<TUnk7F0C4D4C> m_aoUnkDC[27]; // 0xDC: enemies out in the level
+    TINT m_iUnk1B4;                      // 0x1B4
 };
 
 // The enemy type number of a class (defined in game/ASyndicateGrunt.cpp).

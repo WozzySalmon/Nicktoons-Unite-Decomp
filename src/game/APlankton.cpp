@@ -70,7 +70,6 @@ static TPString8Static s_strL8CS2 = "L8_CS2";
 
 TDEFINE_CLASS(APlankton, AEnemyBoss, 0x10000, 16);
 
-extern TUnk80195AE0 *lbl_80195AE0 __asm__("lbl_80195AE0");
 extern TUnk7F0115C4 *lbl_80195650 __asm__("lbl_80195650");
 extern const TFLOAT lbl_801984CC __asm__("lbl_801984CC");
 extern TPString8 lbl_80196FE0 __asm__("lbl_80196FE0");
@@ -291,7 +290,7 @@ void APlankton::Unk7F0797A4()
 
 TINT APlankton::Unk7F109538()
 {
-    return lbl_80195AE0->Unk7F0C4768(5) + lbl_80195AE0->Unk7F0C4768(4);
+    return TUnk80195AE0::ms_pSingleton->Unk7F0C4768(5) + TUnk80195AE0::ms_pSingleton->Unk7F0C4768(4);
 }
 
 TBOOL APlankton::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)

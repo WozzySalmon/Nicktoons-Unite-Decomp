@@ -74,7 +74,6 @@ TPString8Static s_strCrockerStrafebegincharge = "strafe_begin_charge";
 extern TINT lbl_801973F4 __asm__("lbl_801973F4");
 extern TFLOAT lbl_801973F8 __asm__("lbl_801973F8");
 extern TFLOAT lbl_801973FC __asm__("lbl_801973FC");
-extern TUnk80195AE0 *lbl_80195AE0 __asm__("lbl_80195AE0");
 extern TPString8 lbl_800E86DC __asm__("lbl_800E86DC");
 TString8 s_strRechargeName;
 extern TPString8 lbl_80196EFC __asm__("lbl_80196EFC");
