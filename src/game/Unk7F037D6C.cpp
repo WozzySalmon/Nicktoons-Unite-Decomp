@@ -10,6 +10,12 @@
 #include "toshi/TStringManager.h"
 #include "game/TUnk80195710.h"
 #include "game/ARandom.h"
+#include "game/TUnkGUIElement.h"
+#include "game/TUnk7F038FFC.h"
+#include "game/ALoadingScreenState.h"
+#include "toshi/TUtil.h"
+#include "toshi/T2GlobalAllocator.h"
+#include "game/TUnk8019570C.h"
 
 // FMOD and the OS, which this unit calls (their names are unknown).
 extern "C" {
@@ -669,4 +675,82 @@ void TUnk80195710::Update(TFLOAT a_fDeltaTime)
             Unk7F03A21C(m_iUnk8, 1.0f, 30.0f);
         break;
     }
+}
+
+// ---- TUnk7F03800C: a picture ----
+
+TUnk7F03800C::TUnk7F03800C() : m_uiUnk4C(0)
+{
+    TUtil::MemClear(m_aUnk50, 0x18);
+}
+
+TUnk7F03800C::~TUnk7F03800C()
+{
+    Unk7F038488();
+}
+
+void TUnk7F03800C::Unk7F038488()
+{
+    for (TINT i = 0; i < 6; i++) {
+        if (m_apUnk50[i] != TNULL) {
+            lbl_80196140->GetUnk00()->Unk03((const TCHAR *)m_apUnk50[i]->m_pUnk4C);
+            m_apUnk50[i]->RemoveFromParent();
+            delete m_apUnk50[i];
+            m_apUnk50[i] = TNULL;
+        }
+    }
+    if (m_uiUnk4C != 0) {
+        TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_uiUnk4C);
+        m_uiUnk4C = 0;
+    }
+}
+
+// ---- TUnk7F038B90: the base of the menu elements ----
+
+TUnk7F038B90::TUnk7F038B90()
+{
+    m_bEnabled = TTRUE;
+    m_pUnk4C = this;
+    m_pUnk50 = this;
+}
+
+TUnk7F038B90::~TUnk7F038B90() {}
+
+void TUnk7F038B90::Unk11() {}
+void TUnk7F038B90::Unk12() {}
+void TUnk7F038B90::Unk13(TFLOAT a_fUnk) {}
+void TUnk7F038B90::SetEnabled(TBOOL a_bEnabled)
+{
+    m_bEnabled = a_bEnabled;
+}
+void TUnk7F038B90::Unk19() {}
+
+// ---- TUnk8019570C: the sound loader ----
+
+extern T2GlobalAllocator lbl_80197624;
+
+TUnk8019570C::TUnk8019570C() : m_oUnk4(&lbl_80197624, 10, 10), m_oUnk1C(&lbl_80197624, 10, 10)
+{
+}
+
+TUnk8019570C::~TUnk8019570C()
+{
+}
+
+void TUnk8019570C::Unk7F039960(void *a_pBank, TINT a_iFlag)
+{
+    TUnk8019570CEntry oEntry(a_pBank, a_iFlag);
+    Vector::Iterator itEnd = m_oUnk4.End();
+    Vector::Iterator it = m_oUnk4.Find(oEntry);
+    if (itEnd == it)
+        m_oUnk4.PushBack(oEntry);
+}
+
+void TUnk8019570C::Unk7F0399F0(void *a_pBank)
+{
+    TUnk8019570CEntry oEntry(a_pBank, 0);
+    Vector::Iterator itEnd = m_oUnk1C.End();
+    Vector::Iterator it = m_oUnk1C.Find(oEntry);
+    if (itEnd == it)
+        m_oUnk1C.PushBack(oEntry);
 }

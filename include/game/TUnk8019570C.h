@@ -1,0 +1,41 @@
+#ifndef GAME_TUNK8019570C_H
+#define GAME_TUNK8019570C_H
+
+#include "toshi/T2DynamicVector.h"
+#include "game/TUnkSingletonBase.h"
+
+class TUnk80196050;
+
+// A sound the preloader keeps: the sound bank (as the sound manager
+// returns it) and 1 when it is a wave bank, 0 when it is a sound bank.
+struct TUnk8019570CEntry {
+    TUnk8019570CEntry() {}
+    TUnk8019570CEntry(void *a_pBank, TINT a_iFlag) : m_pBank(a_pBank), m_iFlag(a_iFlag) {}
+    // Two entries are equal when they hold the same bank.
+    TBOOL operator==(const TUnk8019570CEntry &a_rOther) const { return m_pBank == a_rOther.m_pBank; }
+
+    void *m_pBank; // 0x0
+    TINT m_iFlag;  // 0x4
+};
+
+// The sound loader at lbl_8019570C (0x38 bytes): it loads the sound banks
+// a level asks for and remembers them, so that they can be freed together.
+// The code is in game/Unk7F037D6C.cpp.
+class TUnk8019570C : public TUnkSingletonBaseD<TUnk8019570C> {
+public:
+    typedef T2DynamicVector<TUnk8019570CEntry> Vector;
+
+    TUnk8019570C() __asm__("fn_7F039648");
+    virtual ~TUnk8019570C();
+
+    static TUnk8019570C *ms_pSingleton __asm__("lbl_8019570C");
+
+    // Remembers a bank (once).
+    void Unk7F039960(void *a_pBank, TINT a_iFlag) __asm__("fn_7F039960");
+    void Unk7F0399F0(void *a_pBank) __asm__("fn_7F0399F0");
+
+    Vector m_oUnk4;  // 0x4: loaded for a level
+    Vector m_oUnk1C; // 0x1C
+};
+
+#endif

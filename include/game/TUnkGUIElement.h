@@ -121,6 +121,7 @@ public:
 class TUnk7F038B90 : public TUnkGUIElement {
 public:
     TUnk7F038B90() __asm__("fn_7F038B90");
+    virtual ~TUnk7F038B90();
 
     virtual void Unk11();
     virtual void Unk12();
@@ -143,6 +144,12 @@ public:
 // A picture (0x68 bytes, code in game/Unk7F037D6C.cpp). Its destructor is
 // renamed _._12TUnk7F03800C: AFrontEndSplashState has one as a member, and
 // GCC can't destroy a member whose destructor has an __asm__ name.
+// A child picture of TUnk7F03800C (its texture is at 0x4C).
+class TUnk7F03800CTexture : public TUnkGUIElement {
+public:
+    void *m_pUnk4C;
+};
+
 class TUnk7F03800C : public TUnkGUIElement {
 public:
     TUnk7F03800C() __asm__("fn_7F03800C");
@@ -153,7 +160,10 @@ public:
     void SetTexture(const TCHAR *a_szName) __asm__("fn_7F0380A4");
 
     TUINT32 m_uiUnk4C;         // 0x4C
-    TUINT8 m_aUnk50[0x18];
+    union {
+        TUINT8 m_aUnk50[0x18];
+        TUnk7F03800CTexture *m_apUnk50[6]; // 0x50
+    };
 };
 
 // Kept in lbl_80196140 (as in AApplication.cpp): the root GUI element is at 0x4.
