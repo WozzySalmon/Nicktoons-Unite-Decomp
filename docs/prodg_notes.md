@@ -377,6 +377,14 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 
 ## Linker (`ngcld`), small data, and toolchain quirks
 
+- **Empty objects with exit 0:** a class defined twice in one compile (a local
+  stand-in in a `.cpp` for a class an included header also defines, or two
+  headers defining the same class) can make `ngccc` write an object with no
+  code at all and exit 0, with no message. `AApplication.cpp` and
+  `Unk7F055728.cpp` sat like that unnoticed (NonMatching units can't "get
+  worse" from nothing). `tools/prodg_cc.py` now fails when a unit with a code
+  range compiles to an empty `.text`. To find the duplicate, preprocess with
+  `ngccc -E` and count the `class NAME {` definitions.
 - **Missing symbols in `ngcld`:** SN's linker can silently resolve a missing
   symbol to `0` or exit with code `99` and no error message after reading all
   objects (e.g. when a symbol is renamed in `symbols.txt` while a `Matching`
