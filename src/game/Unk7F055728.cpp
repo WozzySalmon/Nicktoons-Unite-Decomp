@@ -1487,7 +1487,6 @@ const TCHAR *Unk7F05ABD4(const TTextureEntry *a_pEntry) { return a_pEntry->m_szN
 
 // The game's running number for these models.
 extern TINT lbl_80195878 __asm__("lbl_80195878");
-void Unk7F05D900(AModelInstance *a_pInstance, TFLOAT a_fDeltaTime) __asm__("fn_7F05D900");
 void Unk7F2BA138(TRenderInterface *a_pRenderer) __asm__("fn_7F2BA138");
 
 // Makes the model's short name from a path: the part after the last slash,
@@ -1625,7 +1624,7 @@ void TUnk7F05ABDC::Unk7F05B5C0(TFLOAT a_fDeltaTime)
     for (TINT i = 0; i < m_oRefs.m_iNumElements; i++) {
         AModelInstance *pInstance = m_oRefs[i];
         ((TUnk7F2A40E0 *)pInstance->m_pUnk04)->Update(a_fDeltaTime);
-        Unk7F05D900(pInstance, a_fDeltaTime);
+        pInstance->Unk7F05D900(a_fDeltaTime);
     }
 }
 
@@ -2004,4 +2003,65 @@ void AModelInstance::Unk7F05C25C(TINT a_iBone, TMatrix44 &a_rMatrix)
     ((TTransformObject *)((TUINT8 *)m_pUnk04 + 0x10))->GetLocalMatrixImp(a_rMatrix);
     TMatrix44 mModel = a_rMatrix;
     a_rMatrix.Multiply(mModel, mBone);
+}
+
+// Keeps the angle at 0x30 in [0, 2 pi] after adding a turn.
+void AModelInstance::Unk7F05D520(TFLOAT a_fUnk)
+{
+    TFLOAT fAngle = m_fUnk30 + a_fUnk;
+    m_fUnk30 = fAngle;
+    if (!(fAngle <= lbl_801984D0)) {
+        do {
+            fAngle -= lbl_801984D0;
+        } while (lbl_801984D0 < fAngle);
+        m_fUnk30 = fAngle;
+    }
+    TFLOAT fAngle2 = m_fUnk30;
+    if (fAngle2 < 0.0f) {
+        do {
+            fAngle2 += lbl_801984D0;
+        } while (fAngle2 < 0.0f);
+        m_fUnk30 = fAngle2;
+    }
+}
+
+void AModelInstance::Unk7F05D584(const TVector4 &a_rVec)
+{
+    m_vUnk40 = a_rVec;
+}
+
+// Sets the two words at 0x98 from the entry the manager at lbl_80195918 gives.
+class TUnk80195918 {
+public:
+    TINT *Unk7F06CDA0(TINT a_iIndex) __asm__("fn_7F06CDA0");
+    static TUnk80195918 *ms_pSingleton __asm__("lbl_80195918");
+};
+
+void AModelInstance::Unk7F05D82C()
+{
+    TINT *pEntry = TUnk80195918::ms_pSingleton->Unk7F06CDA0(0);
+    m_aiUnk98[0] = pEntry[0];
+    m_aiUnk98[1] = pEntry[1];
+}
+
+void AModelInstance::Unk7F05D870()
+{
+    TINT *pEntry = TUnk80195918::ms_pSingleton->Unk7F06CDA0(1);
+    m_aiUnk98[0] = pEntry[0];
+    m_aiUnk98[1] = pEntry[1];
+}
+
+// Moves the blend of the state at 0xA8 towards the one at 0xAC.
+void AModelInstance::Unk7F05D900(TFLOAT a_fDeltaTime)
+{
+    TINT iTarget = m_aiUnk98[5];
+    if (m_aiUnk98[4] != iTarget) {
+        TFLOAT fBlend = m_fUnkB4 * a_fDeltaTime + m_fUnkB0;
+        m_fUnkB0 = fBlend;
+        if (!(fBlend < 1.0f)) {
+            m_fUnkB0 = 1.0f;
+            m_aiUnk98[4] = iTarget;
+            m_fUnkB4 = 0.0f;
+        }
+    }
 }
