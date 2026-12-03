@@ -1,0 +1,59 @@
+// Unit 0x7F0899C0-0x7F089CDC: a player component derived from TUnk7F08861C
+// (include/game/TUnk7F08861C.h).
+
+#include <new>
+#include "toshi/TRenderName.h"
+#include "game/TUnk7F0899C0.h"
+#include "game/ANTWorldEntity.h"
+#include "game/AEnemy.h"
+#include "game/AFriendEntity.h"
+#include "game/AZombieBase.h"
+#include "game/TUnk80195C40.h"
+#include "toshi/TMemory.h"
+#include "toshi/TPString8.h"
+
+// The 0x40-byte object slot 4 allocates (constructor fn_7F087768, in
+// game/Unk7F0873E0.cpp).
+class TUnk7F087768 {
+public:
+    TUnk7F087768(TINT a_iUnk, TFLOAT a_fUnk, TPString8 a_oName) __asm__("fn_7F087768");
+    TUINT8 m_aUnk00[0x40];
+};
+
+extern TPString8 g_strUnk80196D14 __asm__("lbl_80196D14");
+
+TUnk7F0899C0::TUnk7F0899C0(ANTWorldEntity *a_pOwner)
+    : TUnk7F08861C(a_pOwner)
+{
+}
+
+TUnk7F0899C0::~TUnk7F0899C0() {}
+
+void *TUnk7F0899C0::Unk4()
+{
+    return new TUnk7F087768(0, 0.87f, g_strUnk80196D14);
+}
+
+TINT TUnk7F0899C0::Unk5()
+{
+    TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
+    if (pManager->Unk7F19620C(TUnk80195C40::Unk7F196500(1), 1))
+        return GetOwner() == Unk7F0892F0() ? 2 : 1;
+    return 0;
+}
+
+TINT TUnk7F0899C0::Unk10(ANTWorldEntity &a_rTarget)
+{
+    if (a_rTarget.IsA(&AEnemy::ms_oClass)) {
+        AEnemy *pEnemy = (AEnemy *)((TUINT8 *)&a_rTarget - 0x10);
+        if (pEnemy->Unk7F0C0840() && pEnemy->Unk7F080484())
+            return 2;
+    } else if (a_rTarget.IsA(&AFriendEntity::ms_oClass)) {
+        if (((AFriendEntity &)a_rTarget).Unk7F080484() && ((AFriendEntity &)a_rTarget).m_iUnk2B4 == 0)
+            return 2;
+    } else if (a_rTarget.IsA(&AZombieBase::ms_oClass)) {
+        if (((AZombieBase &)a_rTarget).Unk7F080484())
+            return 2;
+    }
+    return 0;
+}

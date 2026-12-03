@@ -29,13 +29,13 @@ AConsoleVar TUnk7F0882E4::cvIconMaxRange("icon_maxrange", 20.0f);
 AConsoleVar TUnk7F0882E4::cvIconMinScale("icon_minscale", 0.7f);
 AConsoleVar TUnk7F0882E4::cvIconMinRange("icon_minrange", 5.0f);
 
-TUnk7F0882E4::TUnk7F0882E4(ANTCharEntity *a_pEntity)
+TUnk7F0882E4::TUnk7F0882E4(TINT a_iKind)
 {
     m_vPos.Set(0.0f, 0.0f, 0.0f, 1.0f);
     m_fUnk10 = 1.0f;
     m_iUnk14 = 0;
     m_iUnk18 = 0;
-    m_pUnk20 = a_pEntity;
+    m_iUnk20 = a_iKind;
 }
 
 TUnk7F0882E4::~TUnk7F0882E4() {}

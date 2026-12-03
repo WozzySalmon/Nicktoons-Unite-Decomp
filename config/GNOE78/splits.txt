@@ -708,7 +708,11 @@ game/Unk7F0895D8.cpp:
 	.dtors      start:0x7F315368 end:0x7F31536C
 
 game/Unk7F0899C0.cpp:
-	.vmtext     start:0x7F0899C0 end:0x7F08A78C
+	.vmtext     start:0x7F0899C0 end:0x7F089CDC
+	.rodata     start:0x80055BF0 end:0x80055CA8
+
+game/Unk7F089CDC.cpp:
+	.vmtext     start:0x7F089CDC end:0x7F08A78C
 	.ctors      start:0x7F314A84 end:0x7F314A88
 	.dtors      start:0x7F31536C end:0x7F315370
 
