@@ -540,6 +540,7 @@ config.libs = [
             Object(Matching, "game/APickupSolid.cpp"),
             Object(Matching, "game/AGoddardISDSchedule.cpp"),
             Object(Matching, "game/ADannyBehaviour.cpp"),
+            Object(NonMatching, "game/Unk7F1B6EEC.cpp"),
             Object(NonMatching, "game/AAIPath.cpp"),
             Object(NonMatching, "game/AActorHarvesterSuck.cpp"),
             Object(Matching, "game/AActorBoxGhost.cpp"),

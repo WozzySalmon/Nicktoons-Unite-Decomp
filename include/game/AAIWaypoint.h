@@ -8,29 +8,39 @@
 // The game's AAIWaypoint (OpenToshi's class of the same name), 0x30 bytes.
 // The list node is first here; the TObject part of the object is at 0x2c
 // (fn_7F1B721C stores lbl_80097660 there, fn_7F1B7290 reads it).
+// The global free list. Its (empty) destructor is why the unit has a static
+// destructor entry, as T2DList's does.
+class AAIWaypointFreeList : public T2GenericDList {
+public:
+    ~AAIWaypointFreeList() {}
+};
+
 class AAIWaypoint : public T2DList<AAIWaypoint>::Node {
 public:
     TUINT8 m_aUnk08[8];             // 0x08
     TVector4 m_vPosition;           // 0x10
     TFLOAT m_fRadius;               // 0x20: 0.01f
     AAINode *m_pNode;          // 0x24
-    TUINT8 m_uiFlags;               // 0x28: 2 = jump
+    TUINT8 m_uiFlags;               // 0x28: 2 = jump (the constructor clears it in a loop of one)
     TUINT8 m_aUnk29[3];             // 0x29
-    // The zeroing sequence used by every waypoint maker in AAIPathFinder
-    // and AAIPath: one byte at 0x28 and the three bytes after it.
-    // The four bytes at 0x28..0x2B are the waypoint's flags.
-    void ClearFlags()
-    {
-        m_uiFlags = 0;
-        m_aUnk29[0] = 0;
-        m_aUnk29[1] = 0;
-        m_aUnk29[2] = 0;
-    }
-    void *m_pUnk2C;                 // 0x2C: vtable pointer
+    AAIWaypoint();
+    virtual ~AAIWaypoint();         // the vtable pointer is at 0x2C
 
     static AAIWaypoint *GetFreeWaypoint() __asm__("fn_7F1B72C4");
     // OpenToshi's global free list of waypoints.
-    static T2GenericDList sm_FreeList __asm__("lbl_80197484");
+    static AAIWaypointFreeList sm_FreeList __asm__("lbl_80197484");
 };
+
+// The zeroing sequence used by every waypoint maker in AAIPathFinder and
+// AAIPath: the flags byte at 0x28 and the three bytes after it. A free
+// function: an inline member would be written out in game/Unk7F1B6EEC.cpp,
+// the unit that holds the class's vtable (the original has no copy).
+inline void AAIWaypointClearFlags(AAIWaypoint *a_pWaypoint)
+{
+    a_pWaypoint->m_uiFlags = 0;
+    a_pWaypoint->m_aUnk29[0] = 0;
+    a_pWaypoint->m_aUnk29[1] = 0;
+    a_pWaypoint->m_aUnk29[2] = 0;
+}
 
 #endif

@@ -121,7 +121,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
             pWaypoint->m_vPosition = vGoal;
             pWaypoint->m_fRadius = a_fRadius;
             pWaypoint->m_pNode = TNULL;
-            pWaypoint->ClearFlags();
+            AAIWaypointClearFlags(pWaypoint);
             a_pPath->m_Path.PushBack(pWaypoint);
             return 1;
         }
@@ -133,7 +133,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
             pWaypoint->m_vPosition = vGoal;
             pWaypoint->m_fRadius = a_fRadius;
             pWaypoint->m_pNode = TNULL;
-            pWaypoint->ClearFlags();
+            AAIWaypointClearFlags(pWaypoint);
             pWaypoint->m_uiFlags |= 2;
             a_pPath->m_Path.PushBack(pWaypoint);
             return 1;
@@ -146,7 +146,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
             pWaypoint->m_vPosition = a_rvGoal;
             pWaypoint->m_fRadius = a_fRadius;
             pWaypoint->m_pNode = TNULL;
-            pWaypoint->ClearFlags();
+            AAIWaypointClearFlags(pWaypoint);
             pWaypoint->m_uiFlags |= 4;
             a_pPath->m_Path.PushBack(pWaypoint);
             return 1;
@@ -182,7 +182,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
                         pWaypoint->m_vPosition = vGoalCopy;
                         pWaypoint->m_fRadius = a_fRadius;
                         pWaypoint->m_pNode = TNULL;
-                        pWaypoint->ClearFlags();
+                        AAIWaypointClearFlags(pWaypoint);
                         a_pPath->m_Path.PushBack(pWaypoint);
                         return 1;
                     }
@@ -203,11 +203,11 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
             pGoal->m_fRadius = 0.01f;
             pGoal->m_vPosition = a_rvGoal;
             pGoal->m_pNode = TNULL;
-            pGoal->ClearFlags();
+            AAIWaypointClearFlags(pGoal);
             pApex->m_fRadius = 0.01f;
             pApex->m_vPosition = vApex;
             pApex->m_pNode = TNULL;
-            pApex->ClearFlags();
+            AAIWaypointClearFlags(pApex);
             a_pPath->m_Path.PushBack(pApex);
             a_pPath->m_Path.PushBack(pGoal);
             return 1;
@@ -262,7 +262,7 @@ TINT AAIPathFinder::PathFindNetwork(AAINode *a_pStartNode, AAINode *a_pEndNode, 
         pWaypoint->m_vPosition = pNode->m_vPosition;
         pWaypoint->m_fRadius = 0.01f;
         pWaypoint->m_pNode = (AAINode *)pNode;
-        pWaypoint->ClearFlags();
+        AAIWaypointClearFlags(pWaypoint);
         a_pPath->m_Path.PushBack(pWaypoint);
         if (pPrevious != TNULL) {
             AAILink *pLink = pPrevious->m_pNode->GetLinkTo((AAINode *)pNode);
@@ -297,7 +297,7 @@ TINT AAIPathFinder::PathFindNetwork(const TVector4 &a_rvStart, const TVector4 &a
     pWaypoint->m_vPosition = a_rvGoal;
     pWaypoint->m_fRadius = 0.01f;
     pWaypoint->m_pNode = TNULL;
-    pWaypoint->ClearFlags();
+    AAIWaypointClearFlags(pWaypoint);
     a_pPath->m_Path.PushBack(pWaypoint);
     if (iEndMoveKind == 1)
         pWaypoint->m_uiFlags |= 2;

@@ -29,7 +29,7 @@ public:
     TBOOL IsEmpty() const __asm__("fn_7F00FBE0");
     void PushBack(Node *a_pNode) __asm__("fn_7F00FBB4");
     Node *PopFront() __asm__("fn_7F00FBF4");
-    Node *PopBack() __asm__("fn_7F1B7330");
+    Node *PopBack();
 
     // Unlinks every node.
     void Clear() __asm__("fn_7F299E5C");
