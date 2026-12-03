@@ -86,7 +86,7 @@ public:
     void Unk7F082720() __asm__("fn_7F082720");
     // AJellyFish's slot 97 passes a normalised direction, a float written
     // through r5, the frame time and five tuning floats (fn_7F082520).
-    void Unk7F082520(const TVector4 &a_rcDirection, TFLOAT &a_rfOut, TFLOAT a_fDeltaTime,
+    TINT Unk7F082520(const TVector4 &a_rcDirection, TFLOAT &a_rfOut, TFLOAT a_fDeltaTime,
                      TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4, TFLOAT a_f5) __asm__("fn_7F082520");
     virtual ~ANTWorldEntity(); // slot 1: fn_7F0821E4
 

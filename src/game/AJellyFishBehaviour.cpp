@@ -15,7 +15,7 @@
 #include "game/APlayerEntity.h"
 #include "game/AEnemy.h"
 
-// A free function in game/Unk7F0768D4.cpp (r3 is an int).
+// A free function in game/ANTCharEntity.cpp (r3 is an int).
 TINT Unk7F0776EC(TINT a_iUnk) __asm__("fn_7F0776EC");
 
 // Written out instead of TDEFINE_CLASS: the original puts the constructor and

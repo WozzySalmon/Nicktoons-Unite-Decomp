@@ -10,9 +10,9 @@ class TVector4;
 class TUnk7F069E78;
 
 // A character entity (0x2E0 bytes): the player entities, the enemies and
-// the other characters derive from it. Its unit, game/Unk7F0768D4.cpp, is
-// not decompiled yet; its constructor is fn_7F078DE0 and its destructor
-// fn_7F079338. Its main vtable is lbl_800545E8: the first slots below are
+// the other characters derive from it. Its unit, game/ANTCharEntity.cpp, is
+// partly decompiled; its constructor is fn_7F078DE0 and its destructor
+// _._13ANTCharEntity (0x7F079338). Its main vtable is lbl_800545E8: the first slots below are
 // the ones whose function differs from ANTWorldEntityAnimated's (slot
 // numbers as in ANTWorldEntity.h; tools/vtdiff.py lists them), then its new
 // slots, 81-144, each under the name of its function. The types are guesses
@@ -138,7 +138,7 @@ public:
     static TBOOL Unk7F07B314(void *a_pCaller, void *a_pOwner, void *a_pData) __asm__("fn_7F07B314");
     TBOOL Unk7F07B334(AAnimationBreakpoint *a_pBreakpoint, class TUnk7F19D954Data *a_pList) __asm__("fn_7F07B334");
 
-    // Component setup helpers (their code is in game/Unk7F0768D4.cpp).
+    // Component setup helpers (their code is in game/ANTCharEntity.cpp).
     void Unk7F079494() __asm__("fn_7F079494");
     void Unk7F0794EC() __asm__("fn_7F0794EC");
     void Unk7F079564() __asm__("fn_7F079564");

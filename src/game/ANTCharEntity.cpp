@@ -12,6 +12,9 @@
 #include "game/TUnk80195D48.h"
 #include "game/TUnk80195D88.h"
 #include "game/AHudElement.h"
+#include "game/TUnk7F02496C.h"
+#include "toshi/TSkeleton.h"
+#include "game/AAnimationBreakpointParticles.h"
 #include "game/TUnk7F0154C0.h"
 #include "game/TUnk7F14BA28.h"
 #include "game/TUnk80197CFC.h"
@@ -42,6 +45,26 @@ TDEFINE_CLASS_NORUNTIME(ANTCharEntity, ANTWorldEntityAnimated, 0x10000, 1);
 
 extern const TINT lbl_80197CF8;
 extern TFLOAT lbl_801984EC;
+extern const TFLOAT lbl_801984C8;
+extern const TFLOAT lbl_801984D0;
+void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize);
+extern TPString8 lbl_80196FF0 __asm__("lbl_80196FF0");
+extern TPString8 lbl_801970A8 __asm__("lbl_801970A8");
+extern TPString8 lbl_801971EC __asm__("lbl_801971EC");
+extern TPString8 lbl_801972C4 __asm__("lbl_801972C4");
+extern TPString8 lbl_801970D8 __asm__("lbl_801970D8");
+extern TPString8 lbl_801970DC __asm__("lbl_801970DC");
+extern TPString8 lbl_801970E0 __asm__("lbl_801970E0");
+extern TPString8 lbl_801970EC __asm__("lbl_801970EC");
+extern TPString8 lbl_801970F0 __asm__("lbl_801970F0");
+extern TPString8 lbl_801970F4 __asm__("lbl_801970F4");
+extern TPString8 lbl_80197104 __asm__("lbl_80197104");
+extern TPString8 lbl_801971D8 __asm__("lbl_801971D8");
+extern TPString8 lbl_80126BA4 __asm__("lbl_80126BA4");
+extern TPString8 lbl_80126BB0 __asm__("lbl_80126BB0");
+extern TFLOAT lbl_801959C4 __asm__("lbl_801959C4");
+extern TFLOAT lbl_801959C8 __asm__("lbl_801959C8");
+extern TPString8 lbl_80196F44 __asm__("lbl_80196F44");
 
 ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
     : ANTWorldEntityAnimated(a_rName)
@@ -688,4 +711,215 @@ void ANTCharEntity::Unk7F07F95C(TVector4 &a_rOut)
         oModel->Unk7F05C25C(m_iUnk2C0, oMatrix);
     }
     a_rOut = oMatrix.GetTranslation();
+}
+
+void ANTCharEntity::Unk7F082B04(const TVector4 &a_rcColour)
+{
+    m_pUnk20->m_vUnk20 = a_rcColour;
+    ANTWorldEntity::Unk7F082B04(a_rcColour);
+    Unk7F0827A0();
+    m_vUnk250 = a_rcColour;
+}
+
+void ANTCharEntity::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
+{
+    if (a_iState != Unk7F084624()) {
+        m_fUnk90 = a_fTime;
+        m_fUnk8C = 0.0f;
+        m_iUnk88 = a_iState;
+        m_ucUnkB8 &= 0xFE;
+        TUnk7F074AB4 *pMotor = m_oComponents.m_pMotor;
+        switch (a_iState) {
+        case 0x14:
+            m_iUnk2B0 = 0;
+            break;
+        case 0:
+            pMotor->Unk13(m_fUnk158 * m_fUnk160 + m_fUnk158);
+            break;
+        case 1:
+        case 2:
+        case 3:
+        case 0xB:
+        case 0xE:
+        case 0x16:
+        case 0x81:
+            pMotor->Unk13(m_fUnk15C * m_fUnk160 + m_fUnk15C);
+            break;
+        case 0xC:
+        case 0xD:
+            pMotor->Unk13(m_fUnk15C * m_fUnk160 + m_fUnk15C);
+            Unk7F07F1A4();
+            break;
+        case 0x17:
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F44, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
+            break;
+        case 5:
+        case 6:
+        case 0x7A:
+        case 0x7C:
+        case 0x7D:
+        case 0x7F:
+        case 0x80:
+        case 0x82:
+        case 0x83:
+        case 0xAB:
+            pMotor->Unk26();
+            pMotor->Unk13(0.0f);
+            break;
+        }
+        Unk7F07C2F0(a_iState);
+    }
+}
+
+void ANTCharEntity::Unk7F07BFF8(TFLOAT a_fDeltaTime)
+{
+    TVector4 vDirection = m_oComponents.m_pMotor->Unk24();
+    vDirection.NormaliseXZ();
+    TVector4 vUnk;
+    Unk7F07BE88(Unk7F084624(), vUnk);
+    if (Unk7F082520(vDirection, m_fUnk234, a_fDeltaTime, Unk7F0804F8(), vUnk.x, vUnk.y, vUnk.z, vUnk.w) == 1)
+        m_fUnk234 = 1.0f;
+    TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+    oModel->Unk7F05BD54(m_vTranslation, Unk7F084050());
+}
+
+void ANTCharEntity::Unk7F07C86C(TFLOAT)
+{
+    TUnk7F074AB4 *pMotor = m_oComponents.m_pMotor;
+    switch (Unk7F084624()) {
+    case 1:
+    case 14: {
+        TPString8 strAnim;
+        if (Unk7F084624() == 1)
+            strAnim = lbl_801971EC;
+        else
+            strAnim = lbl_80196FF0;
+        if (m_pAnimD0->Unk7F020E64(strAnim) != 0) {
+            TFLOAT fRatio = pMotor->Unk11() / pMotor->Unk12();
+            m_pAnimD0->Unk7F021050(strAnim, TMath::Max(fRatio, lbl_801959C4));
+        } else {
+            m_pAnimD0->PlayAnimation(strAnim);
+        }
+        return;
+    }
+    case 0:
+        if (m_pAnimD0->Unk7F020E64(lbl_801972C4) != 0) {
+            TFLOAT fRatio = pMotor->Unk11() / pMotor->Unk12();
+            m_pAnimD0->Unk7F021050(lbl_801972C4, TMath::Max(fRatio, lbl_801959C8));
+            return;
+        }
+        m_pAnimD0->PlayAnimation(lbl_801972C4);
+        return;
+    case 2:
+        TBOOL bPlaying = 1;
+        if (m_pAnimD0->m_oUnk18.Unk7F024BC8() == TNULL)
+            bPlaying = 0;
+        if (bPlaying == 0)
+            m_pAnimD0->PlayAnimation(lbl_801970A8);
+        break;
+    }
+}
+
+void ANTCharEntity::Unk7F07BE88(TINT a_iState, TVector4 &a_rOut)
+{
+    static TINT s_iScaleReady;
+    static TFLOAT s_fScale;
+    static TINT s_iTableReady;
+    static TVector4 s_aColours[3];
+    if (s_iScaleReady == 0) {
+        s_iScaleReady = 1;
+        s_fScale = lbl_801984C8 * 4.0f;
+    }
+    if (s_iTableReady == 0) {
+        memset(&s_aColours[0], 0, 0x10);
+        TFLOAT fY = 0.1f;
+        TFLOAT fZ = 18.0f;
+        s_aColours[0].y = fY;
+        s_aColours[0].x = lbl_801984D0;
+        s_aColours[0].z = fZ;
+        s_aColours[0].w = fZ;
+        memset(&s_aColours[1], 0, 0x10);
+        s_aColours[1].w = fZ;
+        s_aColours[1].x = s_fScale;
+        s_aColours[1].y = fY;
+        s_aColours[1].z = fZ;
+        memset(&s_aColours[2], 0, 0x10);
+        s_aColours[2].w = 19.0f;
+        s_aColours[2].x = lbl_801984C8;
+        s_aColours[2].y = fY;
+        s_aColours[2].z = 21.0f;
+        s_iTableReady = 1;
+    }
+    const TVector4 *pColour;
+    if (a_iState != 0x10) {
+        if (a_iState == 0x84)
+            pColour = &s_aColours[1];
+        else
+            pColour = &s_aColours[0];
+    } else {
+        pColour = &s_aColours[2];
+    }
+    a_rOut = *pColour;
+}
+
+// An animation event record: its name is the pooled string at 0x8.
+struct TUnkBreakpointEvent {
+    TUINT8 m_aUnk00[8];
+    TPString8 m_strName;
+};
+
+void ANTCharEntity::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+{
+    TINT iState = Unk7F084624();
+    if (iState != 0x14) {
+        if (iState == 0x17) {
+            TBOOL bStop = 1;
+            TPooledString8 *pName = static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName.GetPtr();
+            if (pName == lbl_801970E0.GetPtr() || pName == lbl_801970DC.GetPtr()) {
+                Unk7F079918(1);
+            } else if (pName == lbl_801970D8.GetPtr()) {
+                Unk7F084810(1, -1.0f);
+            } else {
+                Unk7F084810(2, -1.0f);
+                bStop = 0;
+            }
+            if (bStop) {
+                TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.Unk7F024BC8();
+                if (pAnim != TNULL) {
+                    pAnim->Unk7F024750(1.0f);
+                    pAnim->m_pSkeleton->UpdateState();
+                }
+            }
+        }
+    } else {
+        TPooledString8 *pName = static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName.GetPtr();
+        if (lbl_801970EC.GetPtr() == pName || lbl_801970F4.GetPtr() == pName || lbl_801970F0.GetPtr() == pName)
+            Unk7F084810(0x16, -1.0f);
+    }
+    TPooledString8 *pName = static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName.GetPtr();
+    if (pName == lbl_80126BB0.GetPtr()) {
+        reinterpret_cast<AAnimatableObject *>(a_pBreakpoint)->PlayAnimation(lbl_80126BA4);
+        return;
+    }
+    if (pName == lbl_80126BA4.GetPtr()) {
+        if (m_oComponents.m_pUnk14->m_iUnk10 == 0) {
+            m_oComponents.m_pMotor->Unk43(1);
+            m_oComponents.m_pMotor->Unk7F0BB174(1);
+            m_oComponents.m_pMotor->Unk26();
+            Unk7F084810(2, -1.0f);
+            Unk7F07A5C4(Unk7F080388());
+        }
+    } else {
+        if (pName == lbl_80197104.GetPtr()) {
+            m_oComponents.m_pMotor->Unk43(1);
+            m_oComponents.m_pMotor->Unk7F0BB174(1);
+            Unk7F079918(1);
+            return;
+        }
+        if (pName == lbl_801971D8.GetPtr()) {
+            m_oComponents.m_pMotor->Unk7F0BB174(1);
+            m_oComponents.m_pMotor->Unk43(1);
+            Unk7F079918(1);
+        }
+    }
 }

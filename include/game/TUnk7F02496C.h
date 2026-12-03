@@ -13,6 +13,8 @@ class TUnk7F02496C {
 public:
     TUINT8 m_aUnk00[0x8]; // 0x00..0x07
     TPooledString8 *m_pPooled8; // 0x8: the pooled animation name
+    TUINT8 m_aUnk0C[0x18]; // 0xC..0x23
+    class TSkeletonInstance *m_pSkeleton; // 0x24
     TFLOAT Unk7F024674() __asm__("fn_7F024674");
     // APropDoor uses the animation's current time for the open speed.
     TFLOAT Unk7F02470C() __asm__("fn_7F02470C");

@@ -40,7 +40,7 @@ TDEFINE_CLASS(AGhostRat, AEnemy, 0x10000, 16);
 // Sets a component slot on the character: the list at 0xAC holds the motor,
 // behaviour, move probe and navigator in that order.
 
-// The character-state tests in game/Unk7F0768D4.cpp.
+// The character-state tests in game/ANTCharEntity.cpp.
 TBOOL Unk7F0776EC(TINT a_iUnk) __asm__("fn_7F0776EC");
 TBOOL Unk7F077714(TINT a_iUnk) __asm__("fn_7F077714");
 

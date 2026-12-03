@@ -8,7 +8,7 @@
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk80195D48.h"
 
-// A free helper in game/Unk7F0768D4.cpp: true for ids in [0x3b, 0x64].
+// A free helper in game/ANTCharEntity.cpp: true for ids in [0x3b, 0x64].
 TBOOL Unk7F077700(TINT a_iType) __asm__("fn_7F077700");
 
 TDEFINE_CLASS(AGorillaBehaviour, AAIBehaviour, 0x10000, 16);
