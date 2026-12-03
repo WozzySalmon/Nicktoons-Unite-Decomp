@@ -199,23 +199,22 @@ void ADanny::Unk7F0A76E8()
     switch (m_iUnk174) {
     case 0:
     case 1: {
-        // Near miss (3 instructions longer): the original's model references
-        // sit after both vectors in the frame, and it copies the translations
-        // straight to the stack instead of through a register.
         TMatrix44 oMatrix;
+        TVector4 vRight;
+        TVector4 vLeft;
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
             oModel->Unk7F05C25C(m_iUnk544, oMatrix);
         }
-        TVector4 vRight = oMatrix.GetTranslation();
+        oMatrix.GetTranslation(vRight);
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
             oModel->Unk7F05C25C(m_iUnk548, oMatrix);
         }
-        TVector4 vLeft = oMatrix.GetTranslation();
+        oMatrix.GetTranslation(vLeft);
         m_pUnk554->Unk7F1934CC(vRight, vLeft);
-        m_iUnk56C = 1;
         m_iUnk31C = 2;
+        m_iUnk56C = 1;
         if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) <= 1) {
             if (Unk7F084624() == 2)
                 m_pAnimD0->PlayAnimation(s_strGhostFistCharging.m_oString);

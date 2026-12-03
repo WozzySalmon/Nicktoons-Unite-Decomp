@@ -10903,10 +10903,12 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - Not decompiled yet (empty, marked): the constructor past its first calls,
     slots 6, 11, 25, 138, 140, 141 and 162.
   - Near misses: the destructor (TUnk7F1E6BEC's vtable pointer is at 0xB0 in
-    the original, 0x70 here, as in ABob); `Unk7F0A76E8` (3 instructions:
-    the model references' frame slot); `Unk7F0A76F8` (ProDG folds
+    the original, 0x70 here, as in ABob); `Unk7F0A76F8` (ProDG folds
     `x == 0 || x == 1` into one unsigned compare, the original compares
     twice; a switch gives a range check instead).
+  - `Unk7F0A76E8` now verifies: both vectors are declared before the model
+    blocks and filled with `oMatrix.GetTranslation(vRight)` (see AVlad's
+    note), and `m_iUnk31C = 2` is written before `m_iUnk56C = 1`.
   - `s_strAmusing01/02` keep their `lbl_801270E8/F4` names: another unit has
     statics with the same names, and two global symbols with one name made
     the linker send this unit's references to the other unit's objects
@@ -12477,7 +12479,8 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
 - `TUnk7F0EE51CStrings`' names were wrong: each is now named after its string in game/Unk7F045B60.cpp's table (`ms_strVladCluster` is "vlad_cluster", `ms_strSummon` "summon", `ms_strStunnedLp` "stunned_lp", and so on). `TUnk7F0F05C8FrameIds` (three `TINT`s, unused) became the `TPString8`s `ms_strBreakpoint`/`ms_strMode`/`ms_strShoot`, the breakpoint frame names.
 - `TUnk80195B1C::m_aUnk0` became `TINT *m_piUnk0` (Vlad's health); `TUnk80195718` gained `m_pUnk14` (Vlad's `Unk7F0C3C08` values) and its inner 0xC is a union (Vlad reads an int there).
 - Idioms: a vector function's condition result stored in a local first (`TFLOAT fTurn = v.GetAngleBetweenVector(Unk7F084050()); if (!(fTurn <= ...))`) frees the condition's temporaries, so the branch's temporaries reuse their slot (in an `if` condition they stay allocated through the branch); this took `Unk7F0EFA14` from 220 to 66 differences. Locals assigned later (`TVector4 vHand; ...; vHand = oHand.GetTranslation();`) get their slots in declaration order before the matrix, and a temporary `TRef` (`pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(...)`) frees its slot for later temporaries. `TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;` before `GetClass()` keeps the class in a saved register.
-- Left: the constructor (299 vs 298: the `m_iUnk84 &= ~4` indexed-zero idiom of APatrick's note, and register naming), `Unk7F07C2F0` and `Unk7F0EF8E8` (the original has the hand vector at 0x48 and the model `TRef` at 0x58; every form tried gives the reverse or other changes), `Unk7F0F0EF8` (the original keeps both constant stack arguments of `fn_7F0C4380` in registers), `Unk7F082B5C` (state 7's vector copy goes through a pointer register in the original) and `Unk7F0EFA14` (66 differences, scheduling around the target vector).
+- Now 28 verify. The constructor verifies: the first steps (up to the first model call) go through an `ANTCharEntity *pChar` in its own block, and the rest convert `this` again (`ANTCharEntity::Unk7F07F678(0)` called non-virtually, `GetModel(this)`, `static_cast<ANTCharEntity *>(this)` for the arguments); each bone index is one full expression, `m_iUnk420 = GetModel(this)->Unk7F05C1C0(TString8("c_r_hand"))`, so the member is stored before the string's destructor. (The indexed-zero `m_iUnk84` idiom of APatrick's note does come out here.) `Unk7F07C2F0` and `Unk7F0EF8E8` verify with the vector declared before the model block and filled by OpenBarnyard's `TMatrix44::GetTranslation(TVector4 &)` (now in `TMatrix44.h`): `TMatrix44 oHand; TVector4 vHand; { TRef<AModelInstance> oModel(...); oModel->Unk7F05C25C(m_iUnk420, oHand); } oHand.GetTranslation(vHand);`. A plain `vHand = oHand.GetTranslation()` keeps the vector's address in a register; the inline's copy stores through r1. `Unk7F0EF8E8` reads the animation through `pChar` but calls `Unk7F084624()` on `this`.
+- Left: `Unk7F0F0EF8` (the original keeps both constant stack arguments of `fn_7F0C4380` in registers), `Unk7F082B5C` (state 7's vector copy goes through a pointer register in the original) and `Unk7F0EFA14` (66 differences, scheduling around the target vector).
 
 ## AJimmy destructor, AWeaponBubbleWand's bubble
 

@@ -126,6 +126,14 @@ Every counted model pointer is a `TRef<AModelInstance>` (`include/toshi/TRef.h`)
   one (`AWeaponWaterSpray`'s `fn_7F19C988`).
 - Declare counted model members as `TRef<AModelInstance> m_pX;` and assign
   `m_pX = p;` / `m_pX = TNULL;` rather than manual refcounting.
+- Bone positions: when the original's frame has the bone matrix, then the
+  vector, then the model `TRef` (for example matrix at 0x8, vector at 0x48,
+  `TRef` at 0x58), declare the vector before the model block and copy with
+  `TMatrix44::GetTranslation(TVector4 &)`:
+  `TMatrix44 m; TVector4 v; { TRef<AModelInstance> r(...); r->Unk7F05C25C(i, m); } m.GetTranslation(v);`.
+  `TVector4 v = m.GetTranslation();` after the block puts the `TRef` first,
+  and `v = m.GetTranslation();` keeps the vector's address in a register
+  (AVlad, ADanny).
 
 ## Core Toshi types and idioms
 

@@ -55,13 +55,6 @@ TBOOL Unk7F0776EC(TINT a_iType) __asm__("fn_7F0776EC");
 
 TDEFINE_CLASS(AVlad, AEnemyBoss, 0x10000, 16);
 
-// A wrapper with the bone name as a literal; the model call is fn_7F05C1C0.
-static inline TINT GetBoneIndex(AModelInstance *a_pModel, const TCHAR *a_szName)
-{
-    TString8 sName(a_szName);
-    return a_pModel->Unk7F05C1C0(sName);
-}
-
 // Adds the reference while the model is used, as TRef does.
 static inline TRef<AModelInstance> GetModel(ANTCharEntity *a_pChar)
 {
@@ -85,28 +78,32 @@ AVlad::AVlad()
     , m_oUnk49C(&TUnk7F0EE51CStrings::ms_strVladFistFire, &TUnk7F0EE51CStrings::ms_strVladFistChargeup)
     , m_oUnk4B0(static_cast<ANTCharEntity *>(this))
 {
+    // The first steps go through a pointer to the ANTCharEntity base; the
+    // later ones convert this again (the original computes this + 0x10 a
+    // second time after the model call).
+    {
+        ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+        pChar->ANTWorldEntityAnimated::Unk7F08461C(1);
+        pChar->Unk7F079494();
+        pChar->Unk7F079564();
+        pChar->Unk7F082720();
+        pChar->Unk7F07A5C4(0);
+        pChar->ANTCharEntity::Unk7F082B04(TVector4(0.5f, 1.2f, 0.5f, 1.0f));
 
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    pChar->ANTWorldEntityAnimated::Unk7F08461C(1);
-    pChar->Unk7F079494();
-    pChar->Unk7F079564();
-    pChar->Unk7F082720();
-    pChar->Unk7F07A5C4(0);
-    pChar->ANTCharEntity::Unk7F082B04(TVector4(0.5f, 1.2f, 0.5f, 1.0f));
-
-    TINT iHealth = *g_pUnk80195B1C->m_piUnk0;
-    pChar->m_iUnk17C = iHealth;
-    m_iUnk180 = iHealth;
-    m_pShield410 = new AShieldVlad((TINT)pChar, 2.0f);
-    m_iUnk498 = 0;
-    pChar->m_oUnk84.Set(2, TFALSE);
-    GetModel(pChar)->Unk7F05D870();
-    pChar->Unk7F07F678(0);
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 1.5f);
-    m_iUnk420 = GetBoneIndex(GetModel(pChar).Get(), "c_r_hand");
-    m_iUnk424 = GetBoneIndex(GetModel(pChar).Get(), "c_l_hand");
-    m_pUnk4AC = new TUnk7F1E5D34(pChar, -1.2f);
-    Unk7F0C3B14((TUnk7F01C4FC *)new TUnk7F01F00C(pChar));
+        TINT iHealth = *g_pUnk80195B1C->m_piUnk0;
+        pChar->m_iUnk17C = iHealth;
+        m_iUnk180 = iHealth;
+        m_pShield410 = new AShieldVlad((TINT)pChar, 2.0f);
+        m_iUnk498 = 0;
+        pChar->m_oUnk84.Set(2, TFALSE);
+        GetModel(pChar)->Unk7F05D870();
+    }
+    ANTCharEntity::Unk7F07F678(0);
+    TUnk80195D40::ms_pSingleton->Unk7F1D947C(static_cast<ANTCharEntity *>(this), 1.5f);
+    m_iUnk420 = GetModel(this)->Unk7F05C1C0(TString8("c_r_hand"));
+    m_iUnk424 = GetModel(this)->Unk7F05C1C0(TString8("c_l_hand"));
+    m_pUnk4AC = new TUnk7F1E5D34(this, -1.2f);
+    Unk7F0C3B14((TUnk7F01C4FC *)new TUnk7F01F00C(static_cast<ANTCharEntity *>(this)));
     Unk7F0EEAF0();
     if (TUnk80195AE0::ms_pSingleton->Unk7F0C4794(0xF) <= 3)
         TUnk80195AE0::ms_pSingleton->Unk7F0C404C(0xF, 4);
@@ -218,13 +215,15 @@ void AVlad::Unk7F0EF1FC()
 
 void AVlad::Unk7F0EF8E8(TFLOAT a_fDeltaTime)
 {
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     if (Unk7F084624() == 0x4F) {
         TMatrix44 oHand;
+        TVector4 vHand;
         {
-            TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
             oModel->Unk7F05C25C(m_iUnk420, oHand);
         }
-        TVector4 vHand = oHand.GetTranslation();
+        oHand.GetTranslation(vHand);
         m_oUnk49C.Unk7F1E5410(vHand);
     } else {
         m_oUnk49C.Unk7F1E53A8();
@@ -446,11 +445,12 @@ void AVlad::Unk7F07C2F0(TINT a_iState)
         if (m_pAnimD0->Unk7F020E64(TUnk7F0EE51CStrings::ms_strVladMissile) == 0)
             m_pAnimD0->PlayAnimation(TUnk7F0EE51CStrings::ms_strVladMissile);
         TMatrix44 oHand;
+        TVector4 vHand;
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
             oModel->Unk7F05C25C(m_iUnk420, oHand);
         }
-        TVector4 vHand = oHand.GetTranslation();
+        oHand.GetTranslation(vHand);
         m_oUnk49C.Unk7F1E5320(vHand);
         break;
     }

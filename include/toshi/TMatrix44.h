@@ -2,11 +2,10 @@
 #define TOSHI_TMATRIX44_H
 
 #include "toshi/Defines.h"
+#include "toshi/TVector4.h"
 
 class TPlane;
 class TQuaternion;
-class TVector3;
-class TVector4;
 
 // The rows of a TMatrix44 (OpenBarnyard's BASISVECTOR).
 enum BASISVECTOR {
@@ -136,6 +135,10 @@ public:
     }
     TVector4 &GetTranslation() { return AsBasisVector4(BASISVECTOR_TRANSLATION); }
     const TVector4 &GetTranslation() const { return AsBasisVector4(BASISVECTOR_TRANSLATION); }
+    // OpenBarnyard's copy into a vector the caller declared earlier: with it
+    // the vector's stack slot comes before a model reference taken in a
+    // block between the declaration and the copy (AVlad).
+    void GetTranslation(TVector4 &a_rOut) const { a_rOut = AsBasisVector4(BASISVECTOR_TRANSLATION); }
     // OpenBarnyard's TMatrix44 has these too; the first three floats of a
     // row are a TVector3.
     TVector3 &AsBasisVector3(BASISVECTOR a_iIndex) { return *(TVector3 *)((TUINT8 *)this + a_iIndex * 0x10); }
