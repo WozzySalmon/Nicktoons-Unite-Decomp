@@ -1986,3 +1986,22 @@ TINT AModelInstance::Unk7F05C1C0(const TString8 &a_rName)
         (*(TSkeleton **)(*(TUINT8 **)(*(TUINT8 **)((TUINT8 *)m_pUnk04 + 4) + 4) + 8))->Unk7F2A247C(0);
     return iBone;
 }
+
+// A bone's transform with the model's scale applied to its translation.
+void AModelInstance::Unk7F05C214(TINT a_iBone, TMatrix44 &a_rMatrix)
+{
+    Unk7F05BBC0()->GetBoneTransformCurrent(a_iBone, a_rMatrix);
+    a_rMatrix.GetTranslation().Multiply(m_vUnk20);
+}
+
+// The bone's transform in the world: the model's own matrix times the
+// bone's.
+void AModelInstance::Unk7F05C25C(TINT a_iBone, TMatrix44 &a_rMatrix)
+{
+    TMatrix44 mBone;
+    Unk7F05BBC0()->GetBoneTransformCurrent(a_iBone, mBone);
+    mBone.GetTranslation().Multiply(m_vUnk20);
+    ((TTransformObject *)((TUINT8 *)m_pUnk04 + 0x10))->GetLocalMatrixImp(a_rMatrix);
+    TMatrix44 mModel = a_rMatrix;
+    a_rMatrix.Multiply(mModel, mBone);
+}
