@@ -546,3 +546,13 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **A base class that must not emit its own vtable**: don't define its virtuals as `Base::Fn` (that makes the base's vtable appear in `.rodata`). Declare the slots in the derived class (same asm labels) and define them `inline` after it: they are emitted with the derived vtable, in declaration order.
 - **A first base class with an inline constructor for the singleton store**: `ms_pSingleton = this` before the vtable pointer store means an empty base (`TUnk801958E8Singleton`).
 - **Min of three floats through pointer variables** (`pfY = &v.y; pfZ = &v.z; pfMax = pfY; if (!(*pfY >= *pfZ)) pfMax = pfZ; pfR = &v.x; if (!(*pfR >= *pfMax)) pfR = pfMax;`) gives the original's loads-then-addresses order; the `&v.y`-then-`v.y >= v.z` form makes an `lfsu`.
+
+
+## Findings from the camera controller unit (Unk7F06FAC0)
+
+- A switch tree with the original's `cmpwi 4; beq; blt` shape (the case below 4 reached without its own compare) came out only after adding an empty `case 5: break;`: the extra node makes 4 the pivot of the upper half. The jump to the end is merged, so the case costs no code.
+- A local that must live on the stack (floats the original stores and reloads around calls) is best declared as a `TVector3` and assigned member by member; plain `TFLOAT` locals stay in callee-saved registers. Stack slot order follows declaration order, so declare scratch vectors (`vDelta`) before the ones copied from the camera.
+- `TMath::Max(1.0f, 1.0f)` (or a literal bound to a `const T &`) makes ProDG copy the literal through a memory temporary with `lwz`/`stw` (integer registers), as the original does for such temporaries; a plain `1.0f` is kept in a float register.
+- Loops over a `T2DList` with the original's `bl Begin; bl End` shape need `Iterator it; Iterator end;` declared first (their default constructor zero-stores both) and `it = list.Begin(); end = list.End();` (each result is built in a temporary, then copied).
+- `T2DList::Begin()` and `End()` are out-of-line copies (the two-word and four-word functions at the end of a unit's list copies); `Iterator(const T2DList *)` and `Iterator(Node *)` are not what the original calls there.
+- `if (a) {A} else {B}` puts B first in the object when the test is written the other way round; when the original's else-branch directly follows the loop, write the condition as the negation (`if (uiArea >= uiAreas) {B} else {A}`).

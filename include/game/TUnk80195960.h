@@ -11,6 +11,7 @@
 #include "game/AConsoleVar.h"
 
 class TUnk7F01F518;
+class ANTWorldEntity;
 class ACamera;
 class TUnk7F022F6C;
 
@@ -19,11 +20,11 @@ class TUnk7F022F6C;
 // cleared while the controller scans the lists.
 class TUnk7F06FAC0Node : public T2DList<TUnk7F06FAC0Node>::Node {
 public:
-    TUnk7F06FAC0Node() : m_iUnk08(0) {}
+    TUnk7F06FAC0Node() : m_pEntity(TNULL) {}
     ~TUnk7F06FAC0Node() {}
-    TINT m_iUnk08; // 0x08
-    TINT m_iUnk0C; // 0x0C
-    TINT m_iUnk10; // 0x10
+    ANTWorldEntity *m_pEntity; // 0x08: the entity (a pointer to this node is at its 0xBC)
+    TFLOAT m_fValue; // 0x0C: the entity's slot 23 gets it
+    TINT m_iUnk10; // 0x10: set while the entity is touched
 };
 class AAnimatableObject;
 
@@ -62,14 +63,31 @@ public:
     TUINT8 m_aUnk2C[0x4];
 };
 
+// The list of neighbouring areas inside an area: a count and the indices.
+// Its functions are defined outside the class, so they are template copies
+// (fn_7F07484C is GetCount's).
+template <int N>
+class TUnk7F06BDA4Neighbours {
+public:
+    TINT GetCount() const;
+
+    TINT m_iCount; // 0x00
+    TINT m_aiItems[N]; // 0x04
+};
+
+template <int N>
+TINT TUnk7F06BDA4Neighbours<N>::GetCount() const
+{
+    return m_iCount;
+}
+
 class TUnk7F06BDA4Area {
 public:
     TBOOL Unk7F06BDA4(const TVector4 *a_pPosition) __asm__("fn_7F06BDA4");
 
     TINT m_iUnk00; // 0x00: matched against the nodes' 0x28
     TINT m_iId; // 0x04
-    TINT m_iUnk08; // 0x08: the number of neighbours
-    TINT m_aiNeighbours[(0x160 - 0x0C) / 4]; // 0x0C
+    TUnk7F06BDA4Neighbours<(0x160 - 0x0C) / 4> m_oNeighbours; // 0x08
 };
 
 class TUnk7F06BDA4Link {
