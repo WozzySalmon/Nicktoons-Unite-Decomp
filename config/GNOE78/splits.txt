@@ -424,10 +424,14 @@ game/AGUISoundFactory.cpp:
 	.rodata     start:0x80048E50 end:0x80048EB8
 	.bss        start:0x800E8DF4 end:0x800E8E30
 
-game/Unk7F035CA8.cpp:
+game/AGUISystem.cpp:
 	.vmtext     start:0x7F035CA8 end:0x7F036A68
 	.ctors      start:0x7F3149D4 end:0x7F3149D8
 	.dtors      start:0x7F3152C8 end:0x7F3152CC
+	.rodata     start:0x80048EB8 end:0x80048FE8
+	.bss        start:0x800E8E30 end:0x800E8EB0
+	.sdata      start:0x801956D8 end:0x801956FC
+	.sbss       start:0x80196B70 end:0x80196B80
 
 game/AGUITextureFactory.cpp:
 	.vmtext     start:0x7F036A68 end:0x7F037D6C

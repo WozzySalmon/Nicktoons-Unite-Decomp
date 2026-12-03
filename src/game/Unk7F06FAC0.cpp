@@ -29,13 +29,13 @@
 
 extern "C" TFLOAT fn_7F3125F4(TFLOAT a_fValue);
 
-// The GUI manager (the object in lbl_801956D8); its 0x4 is the screen.
+// The GUI system (AGUISystem, the object in lbl_801956D8); its 0x4 is the screen.
 class TUnk801956D8Local {
 public:
     TUINT8 m_aUnk00[4];
     TGUIScreen *m_pScreen; // 0x4
 };
-extern TUnk801956D8Local *lbl_801956D8;
+extern TUnk801956D8Local *lbl_801956D8 __asm__("_t10TSingleton1Z10AGUISystem.ms_pSingleton");
 
 void Unk7F1C70C4(TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C70C4");
 

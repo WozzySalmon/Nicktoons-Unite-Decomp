@@ -48,6 +48,7 @@ public:
     // includes this header (ProDG -fno-weak).
     friend class TGUIIconComponent;
     friend class TGUIWidget;
+    friend class AGUISystem; // sets m_fCurrentTime each frame
 
     virtual void PushClip(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight) __asm__("fn_7F2614D8");
     virtual void PopClip() __asm__("fn_7F261560");

@@ -22,7 +22,7 @@ public:
     void ApplyHUDParams() __asm__("fn_7F03682C");
     TINT Unk7F0365DC(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F0365DC");
 
-    static TUnk801956D8 *ms_pSingleton __asm__("lbl_801956D8");
+    static TUnk801956D8 *ms_pSingleton __asm__("_t10TSingleton1Z10AGUISystem.ms_pSingleton");
 
     TUINT8 m_aUnk00[0x4];
     TUnk801956D8_4 *m_pUnk4; // 0x4: the screen dimensions at 0x6C/0x6E

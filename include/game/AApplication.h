@@ -23,6 +23,7 @@ class AGameState;
 
 
 #include "game/TUnk7F2458BC.h" // at AApplication+0xD0
+#include "game/AGUISystem.h"   // at AApplication+0x5C
 
 class TPString8;
 class TUnk7F03AE80Base { // vtable at 0, so the data is in the derived class
@@ -360,18 +361,6 @@ public:
 inline TUnk7F055728Singleton::TUnk7F055728Singleton() { TUnk7F055728::ms_pSingleton = static_cast<TUnk7F055728 *>(this); }
 inline TUnk7F055728Singleton::~TUnk7F055728Singleton() { TUnk7F055728::ms_pSingleton = TNULL; }
 
-class TUnk7F035CA8 { // 0xDC bytes, at AApplication+0x5C; vtable at 0xD8
-public:
-    TUnk7F035CA8() __asm__("fn_7F035CA8");
-    TBOOL Init() __asm__("fn_7F035F98");                     // fn_7F035F98
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F03658C"); // fn_7F03658C
-    void Unk7F0363EC() __asm__("fn_7F0363EC");               // fn_7F0363EC
-    void Shutdown() __asm__("fn_7F0366D4");                  // fn_7F0366D4
-    TINT m_unk00[13];
-    TINT m_unk34;
-    TINT m_unk38[(0xD8 - 0x38) / 4];
-    virtual ~TUnk7F035CA8();
-};
 
 // The loading icon (code in game/Unk7F013380.cpp): a black picture over the
 // whole screen and a spinning "LoadIcon.tga" picture in the corner.
@@ -432,7 +421,7 @@ public:
     TUnk7F02132C *m_pUnk50;
     TUnk7F0154C0 *m_pUnk54;
     TUnk7F0115C4 *m_pUnk58;
-    TUnk7F035CA8 *m_pUnk5C;
+    AGUISystem *m_pUnk5C;
     TUnk801956A0 *m_pUnk60;
     TUnk7F0516D4 *m_pUnk64;
     TUnk7F240314 *m_pUnk68;

@@ -30,7 +30,7 @@ public:
     TUINT8 m_aUnk00[0xCC];
     TUnkGUIElement *m_pUnkCC; // 0xCC
 
-    static TUnk801956D8 *ms_pSingleton __asm__("lbl_801956D8");
+    static TUnk801956D8 *ms_pSingleton __asm__("_t10TSingleton1Z10AGUISystem.ms_pSingleton");
 };
 
 // The movie player (see src/game/AFrontEndMovieState.cpp).

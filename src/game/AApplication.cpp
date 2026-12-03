@@ -353,11 +353,11 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
         return TFALSE;
     PrintMemInfo("7", TNULL);
 
-    m_pUnk5C = new TUnk7F035CA8;
+    m_pUnk5C = new AGUISystem;
     if (!m_pUnk5C->Init())
         return TFALSE;
     PrintMemInfo("8", TNULL);
-    lbl_80196140->SetUnk00(new TUnk7F038FFC(m_pUnk5C->m_unk34));
+    lbl_80196140->SetUnk00(new TUnk7F038FFC((TINT)m_pUnk5C->m_pDisplayContext));
     new TUnk7F05A498;
     TUnk7F05A498::ms_pSingleton->Init();
     PrintMemInfo("9", TNULL);
@@ -653,7 +653,7 @@ TBOOL AApplication::OnDestroy()
         delete TUnk80195DE0::ms_pSingleton;
         if (m_pUnk5C) {
             m_pUnk5C->Shutdown();
-            m_pUnk5C->Unk7F0363EC();
+            m_pUnk5C->Destroy();
             delete m_pUnk5C;
             m_pUnk5C = TNULL;
         }

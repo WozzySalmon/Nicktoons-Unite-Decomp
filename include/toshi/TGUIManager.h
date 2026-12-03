@@ -12,6 +12,7 @@ class TGUITextureFactory;
 class TGUITextureSection;
 class TGUIWidgetInfo;
 class TGUISoundFactory;
+class TGUIScreen;
 
 // The parts of TGUIManager (a singleton, as in OpenBarnyard's
 // TGUI/TGUIManager.h) used by the style and dialog blocks. None of these
@@ -67,6 +68,11 @@ public:
     void AddTextureSection(TGUITextureSection *a_pSection) __asm__("fn_7F264568");
     TNodeList<TGUITextureSection> *GetTextureSectionList() __asm__("fn_7F26496C");
     TGUITextureFactory *GetTextureFactory() __asm__("fn_7F26498C");
+    // Setters of the factories at 0x14 and 0x18 (game/AGUISystem.cpp).
+    void SetTextureFactory(TGUITextureFactory *a_pFactory) __asm__("fn_7F26497C");
+    void SetSoundFactory(TGUISoundFactory *a_pFactory) __asm__("fn_7F264984");
+    // Shows a screen and links it in the manager's list of screens at 0x38.
+    void AddScreen(TGUIScreen *a_pScreen) __asm__("fn_7F264500");
 
     TUINT8 m_aUnk04[0x14];       // 0x4..0x17
     TGUISoundFactory *m_pSoundFactory; // 0x18

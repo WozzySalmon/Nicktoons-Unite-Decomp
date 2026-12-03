@@ -79,7 +79,7 @@ public:
     TUnkGUIElement *GetRootElement() const { return (TUnkGUIElement *)m_pUnkCC; }
     TINT m_iUnkD0;                 // 0xD0
 
-    static TUnk801956D8 *ms_pSingleton __asm__("lbl_801956D8");
+    static TUnk801956D8 *ms_pSingleton __asm__("_t10TSingleton1Z10AGUISystem.ms_pSingleton");
 };
 #endif
 

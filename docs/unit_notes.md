@@ -12303,3 +12303,13 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
 ## Unk7F2204E4 ("milk_particles")
 
 - `game/Unk7F2204E4.cpp` (NonMatching, 2 of 15): an early draft by a worker agent that stopped at the usage limit. `fncmp --all` pairs the last functions wrongly (the inline `IsType`/`Create`/`GetType` slots); check them one by one.
+
+## AGUISystem (0x7F035CA8-0x7F036A68, was Unk7F035CA8)
+
+- `game/AGUISystem.cpp` (linked, `-fno-repo`): the game's GUI system, OpenJPOG's and OpenBarnyard's `AGUISystem`. The constructor keeps the pooled "ParkManager" and "Start" (as in OpenBarnyard) and makes the texture factory; `Init` (fn_7F035F98) makes the display, sound, audio and input contexts, the TGUI screen, two viewports and two "ScreenSet1" `AGUIRenderObject`s, and the HUD's root element (the screen less the margins `lbl_801956DC`-`E8`, 16 each). It derives from `TSingleton<AGUISystem>` (the empty base at 0; the singleton was `lbl_801956D8`, still seen by other units as `TUnk801956D8`).
+- `Init` calls `TGUIManager::SetSoundFactory` (fn_7F264984) once before the sound factory exists and once after: the first call passes whatever is at 0x40.
+- The paint callback (fn_7F036780) calls the game state manager's slot 1 (fn_7F011778) for both event 0 and event 1.
+- fn_7F0365DC calls `TGUIScreen::OnButtonPress` without its actions argument (r5 is not set): declared in the unit as a two-argument function with that symbol.
+- Stripped code left strings: "data/gui/main.gui" (between `Init` and `Update`; OpenJPOG's `OnCreate` ends with `LoadMain()`), "WIN_" and 2.0f (after the message callback). The static initialiser copies the margins to `lbl_80196B70`-`7C`, builds two unused `TMatrix44`s (light directions 0.47, -0.74, 0.47 and colours 1, 1, 1: `lbl_800E8E30`/`E70`) and `TGlobalEmitter<AGUIGameHudChange>`'s listener list (a stripped function uses it).
+- `game/AGUITextureFactory.h` can't be included: through `TTextureResource.h` it adds `TTextureFactory.h`'s two "...HAL" strings, which this unit doesn't have. The unit declares the class itself with the members it uses.
+- `TViewport` is now 0x440 bytes (16-byte aligned projection matrix); `TUnk7F0613D4` lost its 0xC-byte padding member. This should fix the 0x434-for-0x440 `new` size noted for `TUnk7F055728::Unk7F05724C`.

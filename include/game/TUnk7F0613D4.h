@@ -11,7 +11,7 @@ struct TUnk7F0613D4Region {
 // The copy-out viewport of the loading screen: a TViewport whose vtable is
 // lbl_8004F8D8. Its five pieces of the screen (x, width, y, height, 5 each)
 // and the 0x20-byte GX texture objects they are drawn with come after the
-// base class's data at 0x434. The code is in src/game/Unk7F05EF50.cpp.
+// base class (0x440 bytes). The code is in src/game/Unk7F05EF50.cpp.
 class TUnk7F0613D4 : public TViewport {
 public:
     TUnk7F0613D4() __asm__("fn_7F0613D4");
@@ -36,7 +36,6 @@ public:
     // Sets up the copy of piece a_iIndex into texture object a_iObject.
     void Unk7F0620B0(TINT a_iIndex, TINT a_iObject, TINT a_iMode, TINT a_iUnk) __asm__("fn_7F0620B0");
 
-    TUINT8 m_aUnk434[0xC];     // 0x434
     TINT m_aiX[5];             // 0x440
     TINT m_aiWidth[5];         // 0x454
     TINT m_aiY[5];             // 0x468
