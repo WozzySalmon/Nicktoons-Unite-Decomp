@@ -17,6 +17,19 @@ public:
         m_aVectors[2].Set(0.0f, 0.0f);
     }
 
+    // OpenBarnyard's: the counter HUD reaches its frame's position through
+    // these (the transform's address is kept in a register).
+    void SetTranslation(TFLOAT a_fX, TFLOAT a_fY)
+    {
+        m_aVectors[2].x = a_fX;
+        m_aVectors[2].y = a_fY;
+    }
+    void GetTranslation(TVector2 &a_rOut) const
+    {
+        a_rOut.x = m_aVectors[2].x;
+        a_rOut.y = m_aVectors[2].y;
+    }
+
     void PreMultiply(const T2GUITransform &a_rTransform);
     void Rotate(TFLOAT a_fAngle);
     void Transform(TVector2 &a_rOutVec, const TVector2 &a_rVec) const;

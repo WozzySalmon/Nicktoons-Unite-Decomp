@@ -11175,15 +11175,39 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - `TUnk8019599C`'s record at `m_pUnk08` has the bubble speed at 0x50
     and a float at 0x54 whose address the ray cast receives.
 - `game/AFloatHudElement.cpp` (was `game/Unk7F018898.cpp`) has real source
-  for the HUD elements in 0x7F018898-0x7F01C4FC but stays NonMatching: 36
+  for the HUD elements in 0x7F018898-0x7F01C4FC but stays NonMatching: 46
   of its 60 functions verify. The unit holds `TUnk7F018898` (score labels,
   vtable `lbl_80046700`), `TUnk7F019BD4` (Calamitous's popup with the four
   villains' pictures and names, `lbl_80046810`), `TUnk801959B8` (the
   counter HUD, `lbl_80046928`), the two boss bars
   `TUnk7F01B184`/`TUnk7F01B398` and the registered `AFloatHudElement`
   (`lbl_80046C20`).
-  - 21 functions are empty bodies with the original's size (most of
-    `TUnk801959B8`, both bars' constructors and `AFloatHudElement`'s own).
+  - 8 functions are empty bodies with the original's size:
+    `TUnk801959B8::Unk7F01AB70` (the colour fade), both bars' constructors
+    and `AFloatHudElement`'s own (its constructor needs the 64 float records
+    at 0x24 and the two record lists at 0x630/0x640, whose heads point 0x18
+    before themselves like `TUnk7F01B880Float`'s nodes).
+  - The bars' constructors copy their `TUnk24` record twice before
+    `fn_7F018998` and their rectangle once before storing it at 0xA8: the
+    original inlines `TUnk7F016E88`'s slots 14 and 17 there, so those were
+    inline in the original's header.
+  - `TUnk801959B8` (the counter HUD, made of a frame `m_pUnk1C`, a
+    background `m_pUnk20`, the "TickBit" icon `m_pUnk24` and the count text
+    and its shadow `m_pUnk28`/`m_pUnk2C`): the 0x28-byte look at 0x30 is a
+    struct with an inline constructor (`TextStyle`; the original stores its
+    members through `this + 0x30`), the count's text buffer is the 0x40
+    `TWCHAR`s at 0x64 (`fn_7F0124B0` takes a `const PPropertyValue &`, so the
+    temporary is built in place), 0xE8 is a `TVector2`. `Unk7F01AD98` takes
+    the text (symbol renamed to `...PCUs`). The huddata block at
+    `TUnk8019565C+0x24` is the counter's (`TUnk8019565C24`), and 0x14/0x18
+    are Crocker's and Calamitous's blocks.
+  - `T2GUITransform` got OpenBarnyard's `SetTranslation(x, y)` and a
+    `GetTranslation(TVector2 &)` out-parameter form: both keep the
+    transform's address in a register, as the counter HUD's code does (a
+    returned reference is folded away).
+  - Near misses: `TUnk801959B8`'s constructor (store scheduling), `Update`
+    (5: load order in one branch) and `Unk7F01AEE8` (5: the singleton test's
+    registers).
   - `TUnk7F018898` (all verify except `OnDetach`): its two arrays at 0x24
     and 0x38 are `TArray`s (grow size 10; the destructor body is empty, the
     members free their data). 0x24 holds the pictures (`TUnk7F20E260 *`,

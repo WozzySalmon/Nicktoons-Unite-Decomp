@@ -8,6 +8,15 @@
 class TUnk8019565C00;
 class TUnk8019565C20;
 
+// The counter HUD's huddata block (TUnk8019565C+0x24, read by
+// game/AFloatHudElement.cpp's TUnk801959B8).
+class TUnk8019565C24 {
+public:
+    TFLOAT m_fUnk00; // 0x0: the icon's fade speeds and the timer's start
+    TFLOAT m_fUnk04; // 0x4
+    TFLOAT m_fUnk08; // 0x8: the frame's extra height
+};
+
 class TUnk8019565C {
 public:
     TUnk8019565C00 *m_pUnk00; // 0x0: the walk-bar record block
@@ -19,7 +28,7 @@ public:
     TUnk8019565C00 *m_pUnk18; // 0x18: Calamitous's HUD block
     void *m_pUnk1C; // 0x1C: read by fn_7F01C4FC
     TUnk8019565C20 *m_pUnk20; // 0x20: the player colour/position data
-    TUnk8019565C00 *m_pUnk24; // 0x24
+    TUnk8019565C24 *m_pUnk24; // 0x24: the counter HUD's block
     TUnk8019565C00 *m_pUnk28; // 0x28
     class TUnk8019565C2C *m_pUnk2C; // 0x2C: the front-end menu colours
     class TUnk8019565C30 *m_pUnk30; // 0x30: another block of huddata data

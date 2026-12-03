@@ -3,11 +3,14 @@
 
 #include "game/AHudElement.h"
 #include "game/TUnkGUIElement.h"
+#include "toshi/TVector2.h"
 #include "toshi/PPropertyReader.h"
 
 class TUnk7F2AECAC;
 class TUnk7F2AE5C0;
 class TUnk7F20E260;
+class TUnk7F2AE940;
+class T2GUIFont;
 
 // The counter-HUD object that the pointer at 0x801959B8 (0x60 of the state
 // in lbl_80195958) points to. Its functions
@@ -28,31 +31,44 @@ public:
     void Unk7F01A8DC(TINT a_iValue);
     void Unk7F01AB14(TINT a_iValue);
     void Unk7F01AB70(TFLOAT a_fDeltaTime);
-    void Unk7F01AD98(void *a_pText);
+    void Unk7F01AD98(const TWCHAR *a_wszText);
     void Unk7F01B090();
     void Unk7F01B0E8(TFLOAT &a_rfX, TFLOAT &a_rfY);
 
     TINT m_iUnk18;                     // 0x18
-    TUnk7F2AE5C0 *m_pUnk1C;           // 0x1C
-    TUnk7F2AE5C0 *m_pUnk20;           // 0x20
-    TUnk7F20E260 *m_pUnk24;           // 0x24
-    TUnkGUIElement *m_pUnk28;          // 0x28
-    TUnkGUIElement *m_pUnk2C;          // 0x2C
-    TUINT8 m_aUnk30[0x4];              // 0x30
-    TINT m_iUnk34;                     // 0x34
-    TUnk7F2AECAC *m_pUnk38;            // 0x38
-    TUINT8 m_aUnk3C[0x8];              // 0x3C
-    TFLOAT m_fUnk44;                   // 0x44
-    TFLOAT m_fUnk48;                   // 0x48
-    TUINT8 m_aUnk4C[0x8];              // 0x4C
-    TINT m_iUnk54;                     // 0x54
+    TUnk7F2AE5C0 *m_pUnk1C;           // 0x1C: the frame, parent of the others
+    TUnk7F2AE5C0 *m_pUnk20;           // 0x20: the background
+    TUnk7F20E260 *m_pUnk24;           // 0x24: the icon
+    TUnk7F2AE940 *m_pUnk28;            // 0x28: the count
+    TUnk7F2AE940 *m_pUnk2C;            // 0x2C: its shadow (colour 0xFF)
+    // 0x30: the count's look (0x28 bytes). Its inline constructor sets the
+    // members through its own pointer.
+    struct TextStyle {
+        TextStyle()
+        {
+            m_iUnk00 = 0;
+            m_pUnk08 = TNULL;
+            m_iX = 2;
+            m_uiColour = 0x00FF00FF;
+            m_iY = 2;
+            m_pFont = TNULL;
+        }
+
+        TINT m_iUnk00;            // 0x0 (0x30)
+        T2GUIFont *m_pFont;       // 0x4 (0x34)
+        TUnk7F2AECAC *m_pUnk08;   // 0x8 (0x38): set by Unk7F01AEE8
+        TUINT8 m_aUnk0C[0x8];     // 0xC (0x3C)
+        TINT m_iX;                // 0x14 (0x44): the count's position in the frame
+        TINT m_iY;                // 0x18 (0x48)
+        TUINT8 m_aUnk1C[0x8];     // 0x1C (0x4C)
+        TUINT32 m_uiColour;       // 0x24 (0x54)
+    } m_oStyle;
     TUINT8 m_aUnk58[0x4];              // 0x58
     TINT m_iUnk5C;                     // 0x5C
-    TFLOAT m_fUnk60;                   // 0x60
-    TUINT8 m_aUnk64[0x80];             // 0x64
+    TFLOAT m_fUnk60;                   // 0x60: a timer
+    TWCHAR m_wszText[0x40];            // 0x64: the count's text
     TINT m_iUnkE4;                     // 0xE4
-    TFLOAT m_fUnkE8;                   // 0xE8
-    TFLOAT m_fUnkEC;                   // 0xEC
+    TVector2 m_vUnkE8;                 // 0xE8: the frame's position (OnAttach)
     TINT m_iUnkF0;                     // 0xF0
 };
 
