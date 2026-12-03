@@ -22,6 +22,8 @@
 #include "game/TUnk7F20E668.h"
 #include "game/TUnk7F203B2C.h"
 #include "game/TUnk7F20EFA4.h"
+#include "game/TUnk7F21171C.h"
+#include "toshi/TStringManager.h"
 #include "game/TUnk80195C40.h"
 #include "game/AInputMapManager.h"
 #include "game/AApplication.h"
@@ -580,7 +582,7 @@ void TUnk7F20E4B0::Unk7F20E544(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_f
 
 void TUnk7F20E4B0::Render()
 {
-    m_oText.Unk7F2AEAB8(0);
+    m_oText.Unk7F2AEAB8(TNULL);
     TUnkGUIElement::Render();
 }
 
@@ -1456,4 +1458,123 @@ TFLOAT TUnk7F2107E0::Unk17()
 TFLOAT TUnk7F2107E0::Unk18()
 {
     return m_fUnk78;
+}
+
+// ---- TUnk7F21171C: a menu entry with a text ----
+
+void Unk7F211C00() __asm__("fn_7F211C00");
+TFLOAT Unk7F2AD200(void *a_pFont) __asm__("fn_7F2AD200");
+
+TUnk7F21171C::TUnk7F21171C()
+{
+    m_iUnkBC = 0;
+    m_iUnkC0 = 0;
+    m_pFont = TNULL;
+    m_pwszCopy = TNULL;
+    m_fUnkCC = 0.0f;
+    m_fUnkD0 = 0.0f;
+    m_fUnkD4 = 1.0f;
+    m_uiUnkD8 = 0xFF00FF;
+    m_uiUnkDC = 0xFFFF;
+    m_uiUnkE0 = 0x7F1900FF;
+    m_uiUnkE4 = -1;
+    m_fUnkE8 = 0.0f;
+    m_iUnkEC = 0;
+}
+
+TUnk7F21171C::~TUnk7F21171C()
+{
+    TFree(m_pwszCopy);
+}
+
+void TUnk7F21171C::SetText(const TWCHAR *a_wszText)
+{
+    TUnk7F2AE940 *pText = &m_oText;
+    pText->m_iUnk5C = 1;
+    pText->m_pUnk4C = (void *)a_wszText;
+    TFree(m_pwszCopy);
+    m_pwszCopy = TStringManager::String16Duplicate(a_wszText, -1);
+}
+
+void TUnk7F21171C::Unk11()
+{
+    if (m_bEnabled != 0) {
+        TUnk7F2AE940 *pText = &m_oText;
+        pText->m_fUnk54 = m_fUnkD4;
+        pText->m_iUnk5C = 1;
+        pText->m_iUnk3C = m_iUnkC0 == 1 ? m_uiUnkE4 : m_uiUnkD8;
+        pText->m_fUnk34 = m_fUnkE8 * m_fUnkD4;
+        pText->m_iUnk5C = 1;
+        m_iUnkBC = 1;
+    }
+}
+
+void TUnk7F21171C::Unk12()
+{
+    TUnk7F2AE940 *pText = &m_oText;
+    pText->m_iUnk5C = 1;
+    pText->m_fUnk54 = m_fUnkD0;
+    pText->m_fUnk34 = m_fUnkE8;
+    pText->m_iUnk3C = m_bEnabled == 1 ? m_uiUnkDC : m_uiUnkE0;
+    m_iUnkBC = 0;
+    m_iUnkC0 = 0;
+}
+
+void TUnk7F21171C::SetEnabled(TBOOL a_bEnabled)
+{
+    m_bEnabled = a_bEnabled;
+    if (a_bEnabled == 1) {
+        m_oText.m_iUnk3C = m_uiUnkDC;
+        return;
+    }
+    m_oText.m_iUnk3C = m_uiUnkE0;
+}
+
+void TUnk7F21171C::Unk7F211A80(TINT a_iUnk)
+{
+    m_iUnkC0 = a_iUnk;
+    m_oText.m_iUnk3C = m_uiUnkE4;
+}
+
+void TUnk7F21171C::Render()
+{
+    TUnkGUIElement::Render();
+    if (m_iUnkBC != 0 && m_iUnkEC == 0) {
+        m_oText.Unk7F2AEAB8((void *)Unk7F211C00);
+        return;
+    }
+    m_oText.Unk7F2AEAB8(TNULL);
+}
+
+TFLOAT TUnk7F21171C::Unk17()
+{
+    return Unk7F2AD200(m_pFont) + m_fUnkCC;
+}
+
+TFLOAT TUnk7F21171C::Unk18()
+{
+    return Unk7F2AD200(m_pFont) + m_fUnkCC;
+}
+
+TINT TUnk7F21171C::Unk16()
+{
+    return 1;
+}
+
+void TUnk7F21171C::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+{
+    m_oText.GetDimensions(a_rfWidth, a_rfHeight);
+    a_rfWidth *= m_fUnkD4;
+}
+
+void TUnk7F21171C::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
+{
+    m_oText.m_iUnk5C = 1;
+    m_oText.m_fUnk34 = a_fWidth * m_fUnkD4;
+    m_oText.TUnkGUIElement::Unk7F2AC9D8(a_fWidth, a_fHeight);
+}
+
+void TUnk7F21171C::Unk13(TFLOAT a_fUnk)
+{
+    TUnk7F038B90::Unk13(a_fUnk);
 }

@@ -13,7 +13,7 @@ public:
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight) __asm__("fn_7F2AEA1C");
     virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F2AEBC0");
 
-    void Unk7F2AEAB8(TINT a_iUnk) __asm__("fn_7F2AEAB8");
+    void Unk7F2AEAB8(void *a_pCallback) __asm__("fn_7F2AEAB8");
 
     void *m_pUnk4C;  // 0x4C (the vtable pointer is at 0x48)
     TINT m_iUnk50;   // 0x50
