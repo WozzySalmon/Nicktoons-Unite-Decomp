@@ -225,11 +225,10 @@ void APropShakable::Unk7F16AE70()
 
     m_pUnk170 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
-    oVec.Initialise();
     TBOOL bResult;
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        bResult = m_pUnk170->Unk7F02322C(&m_pUnk170->m_oName, oModel->Unk7F05BBAC(), oVec);
+        bResult = m_pUnk170->Unk7F02322C(&m_pUnk170->m_oExportedName, oModel->Unk7F05BBAC(), oVec);
     }
     if (bResult == 1) {
         m_pAnimD0->m_oUnk18.m_pNamedAnimationSet->Unk7F023B34(m_pUnk170);

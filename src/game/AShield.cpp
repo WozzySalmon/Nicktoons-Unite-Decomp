@@ -127,7 +127,6 @@ void AShield::Unk7F1EC8E0()
     }
     m_pAnimation = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
-    oVec.Initialise();
     oVec.m_iUnk10 = 1;
     TUnk7F022F6C *pAnimation = m_pAnimation;
     {

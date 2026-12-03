@@ -73,7 +73,6 @@ void ACalamitousTurret::Unk7F11C214()
 
     m_pUnk150 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
-    oVec.Initialise();
     oVec.m_iUnk10 = 0;
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());

@@ -123,7 +123,6 @@ void APropSwitchPressure::Unk7F084654()
     m_pUnk194 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
-    oVec.Initialise();
 
     TUnk7F022F6C *pFirstAnim = m_pUnk190;
     TUnk7F022F6C *pSecondAnim = m_pUnk194;

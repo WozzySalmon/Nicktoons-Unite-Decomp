@@ -130,7 +130,6 @@ void APropTrampPlatform::Unk7F1515E0()
     m_pUnk274 = pAnimation;
 
     TUnk7F023748 oVec;
-    oVec.Initialise();
 
     TBOOL bAdded;
     {

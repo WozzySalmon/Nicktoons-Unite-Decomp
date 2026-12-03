@@ -121,24 +121,24 @@ void APropGoddard::Unk7F130000(TINT a_iState)
 {
     switch (a_iState) {
     case 0:
-        m_pAnimD0->PlayAnimation(m_apAnimation170[0]->m_oExportedName);
+        m_pAnimD0->PlayAnimation(m_apAnimation170[0]->m_oName);
         m_fTimer18C = 0.2f;
         break;
     case 1:
-        m_pAnimD0->PlayAnimation(m_apAnimation170[1]->m_oExportedName);
+        m_pAnimD0->PlayAnimation(m_apAnimation170[1]->m_oName);
         m_fTimer18C = m_apAnimation170[1]->m_fUnk28;
         break;
     case 2:
-        m_pAnimD0->PlayAnimation(m_apAnimation170[2]->m_oExportedName);
+        m_pAnimD0->PlayAnimation(m_apAnimation170[2]->m_oName);
         m_fTimer18C = 0.2f;
         break;
     case 3:
         TUnk80195958::ms_pSingleton->m_iUnk98++;
-        m_pAnimD0->PlayAnimation(m_apAnimation170[3]->m_oExportedName);
+        m_pAnimD0->PlayAnimation(m_apAnimation170[3]->m_oName);
         m_fTimer18C = m_apAnimation170[3]->m_fUnk28;
         break;
     case 5:
-        m_pAnimD0->PlayAnimation(m_apAnimation170[4]->m_oExportedName);
+        m_pAnimD0->PlayAnimation(m_apAnimation170[4]->m_oName);
         m_fTimer18C = m_apAnimation170[4]->m_fUnk28;
         break;
     case 4:
@@ -146,7 +146,7 @@ void APropGoddard::Unk7F130000(TINT a_iState)
         TUnk7F0115C4::ms_pSingleton->Unk7F011918(new AWeaponUpgradeState());
         break;
     case 6:
-        m_pAnimD0->PlayAnimation(m_apAnimation170[5]->m_oExportedName);
+        m_pAnimD0->PlayAnimation(m_apAnimation170[5]->m_oName);
         m_fTimer18C = m_apAnimation170[5]->m_fUnk28;
         break;
     }
@@ -163,7 +163,6 @@ void APropGoddard::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 void APropGoddard::Unk7F084654()
 {
     TUnk7F023748 oVec;
-    oVec.Initialise();
 
     TUnk7F022F6C **ppAnim = m_apAnimation170;
     for (TINT i = 0; i < 6; i++, ppAnim++) {
@@ -188,7 +187,7 @@ void APropGoddard::Unk7F084654()
         }
     }
 
-    m_pAnimD0->PlayAnimation(m_apAnimation170[0]->m_oExportedName);
+    m_pAnimD0->PlayAnimation(m_apAnimation170[0]->m_oName);
     AWorldPropAnimated::Unk7F084654();
 }
 

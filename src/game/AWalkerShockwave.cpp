@@ -74,7 +74,6 @@ void AWalkerShockwave::Unk7F1EB470()
     m_pAnim = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
-    oVec.Initialise();
     oVec.m_oVec.x = 0.0f;
     oVec.m_oVec.y = 0.0f;
 

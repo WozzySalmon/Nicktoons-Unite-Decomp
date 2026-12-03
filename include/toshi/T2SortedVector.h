@@ -2,6 +2,7 @@
 #define TOSHI_T2SORTEDVECTOR_H
 
 #include "toshi/Defines.h"
+#include "toshi/T2Allocator.h"
 
 // A vector kept sorted (OpenToshi's T2SortedVector): Container is the
 // vector (T2Vector), SortResults compares two items. Its result: below 0,
@@ -12,6 +13,13 @@ template <class T, class Container, class SortResults>
 class T2SortedVector : public Container {
 public:
     typedef typename Container::Iterator Iterator;
+
+    T2SortedVector() {}
+    // For the dynamic containers (ANamedAnimation's breakpoint list).
+    T2SortedVector(T2Allocator *a_pAllocator, TINT a_iInitialSize, TINT a_iGrowSize)
+        : Container(a_pAllocator, a_iInitialSize, a_iGrowSize)
+    {
+    }
 
     // The place a_rcValue goes, by binary search; a_rbNotUnique tells if
     // an equal item is there.

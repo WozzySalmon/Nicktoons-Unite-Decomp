@@ -70,7 +70,6 @@ void ATimmyWeapon::Unk7F18AFF0(AAnimatableObject *a_pData, TPString8 *a_pName, T
     TUnk7F022F6C *pObj = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
-    oVec.Initialise();
     oVec.m_oVec.w = 1.0f;
     oVec.m_iUnk10 = a_bFlag;
 

@@ -73,7 +73,6 @@ void APhaseSoldierSummon::Unk7F1E75A8()
     }
     m_pUnk160 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
-    oVec.Initialise();
     oVec.m_iUnk10 = 1;
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());

@@ -734,6 +734,8 @@ config.libs = [
             Object(NonMatching, "game/ATriggerCounter.cpp"),
             Object(NonMatching, "game/APropValve.cpp"),
             Object(NonMatching, "game/AAnimationBreakpoint.cpp"),
+            Object(Matching, "game/Unk7F022DFC.cpp"),
+            Object(Matching, "game/ANamedAnimation.cpp"),
             Object(NonMatching, "game/ABikiniBottomRebelEntity.cpp"),
             Object(Matching, "game/AGhostRatBehaviour.cpp"),
             Object(NonMatching, "game/ADeathZone.cpp"),

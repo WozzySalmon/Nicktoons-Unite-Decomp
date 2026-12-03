@@ -379,7 +379,6 @@ void AProjectileVlad::Unk7F174824()
     oSet = TNULL;
     m_pUnk4C = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
-    oVec.Initialise();
     {
         TRef<AModelInstance> oModel(m_pUnk48->GetModelRef());
         m_pUnk4C->Unk7F02322C(&lbl_80196E60, oModel->Unk7F05BBAC(), oVec);

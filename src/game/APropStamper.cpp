@@ -174,7 +174,6 @@ void APropStamper::Unk7F138FF8()
     m_pUnk184 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oUnk;
-    oUnk.Initialise();
 
     {
         TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());

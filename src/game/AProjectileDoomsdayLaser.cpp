@@ -117,7 +117,6 @@ void AProjectileDoomsdayLaser::Unk7F17EFEC()
 {
     m_pUnk48 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
-    oVec.Initialise();
     oVec.m_iUnk10 = 1;
     {
         TRef<AModelInstance> oRef;

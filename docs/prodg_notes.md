@@ -547,7 +547,6 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **A first base class with an inline constructor for the singleton store**: `ms_pSingleton = this` before the vtable pointer store means an empty base (`TUnk801958E8Singleton`).
 - **Min of three floats through pointer variables** (`pfY = &v.y; pfZ = &v.z; pfMax = pfY; if (!(*pfY >= *pfZ)) pfMax = pfZ; pfR = &v.x; if (!(*pfR >= *pfMax)) pfR = pfMax;`) gives the original's loads-then-addresses order; the `&v.y`-then-`v.y >= v.z` form makes an `lfsu`.
 
-
 ## Findings from the camera controller unit (Unk7F06FAC0)
 
 - A switch tree with the original's `cmpwi 4; beq; blt` shape (the case below 4 reached without its own compare) came out only after adding an empty `case 5: break;`: the extra node makes 4 the pivot of the upper half. The jump to the end is merged, so the case costs no code.
@@ -571,3 +570,10 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - A local `TVector2 v = *p;` (the user-declared copy constructor, float loads and stores through the stack slot) keeps the local's address out of a register; `TVector2 v; v = *p;` (implicit `operator=`, word copies) makes GCC hoist `&v` into a register used by every later call. Which one the original used shows in whether the second store goes to `4(rN)` or to `0x14(r1)`.
 - `TArray<T *>::Resize` takes the minimum through `TArrayMin` (the `if` form: `mr; lwz; lwzu; cmpw` with the operands swapped against the original in the page arrays). The ternary form `a <= b ? a : b` in a private array class gives the original's registers (`TParticleBlockArray`, `TUnkBlockArray`).
 - A run of independent member stores in a reset function (28 default values in `TUnk7F226548::Unk12`) has one source order that gives the original's schedule, and the original's `addi rN, r31, off` pointer registers show an inline `TVector4::Set(...)` of a member vector. Find the order by script: compile each swap of two statements with `tools/fncmp.py FILE SYM TARGET -q -- -fno-repo`, keep the swap if the differing count drops, repeat until it stops (about 2 rounds of 400 compiles, each 0.6 s).
+
+## Findings from the named animation unit (Unk7F022DFC / ANamedAnimation)
+
+- **`extsh r3,r3; mr r11,r3; sth r3,N(rX); cmpwi r11,-1`** after a call whose result is a short sequence number comes from an *inline function that returns `TINT16`* (`static inline TINT16 Id(...) { return p->GetId(...); } m_s = Id(...); if (m_s == -1)`). A `TINT16` local, an `(TINT16)` cast or a short return type on the callee itself give `extsh r3,r3; sth; cmpwi r3,-1` (no copy) or `extsh r11,r3`.
+- A **dynamic vector without a virtual destructor** (the word after its five data words is an ordinary member) is a `T2DynamicVectorData` subclass with its member functions defined outside the class (`T2DataVector`): the instances are then the original's out-of-line `Clear`/`Reserve`/`Grow`/`Capacity`/`Iterator`/`InsertBefore` copies, in the order the unit first needed them.
+- A **stripped function's `printf` text** sits after the float constants of the functions written before it; keep a `TSTRIPPED` member at the end of the unit and don't include headers with `TSTRIPPED` inline members that add strings (`AAnimationBreakpointSound.h`: an empty string).
+- A constructor that is called out of line by other units (`fn_7F023748`) and builds a global in the same unit is a normal non-inline constructor (the global's `__static_initialization_and_destruction_0` calls it); callers that wrote `Initialise()` after the declaration get the same call from the constructor.

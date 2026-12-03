@@ -306,8 +306,14 @@ game/AAnimationBreakpoint.cpp:
 	.sdata      start:0x8019567C end:0x80195680
 
 game/Unk7F022DFC.cpp:
-	.vmtext     start:0x7F022DFC end:0x7F0238EC
+	.vmtext     start:0x7F022DFC end:0x7F022F6C
+	.rodata     start:0x80047A58 end:0x80047A68
+
+game/ANamedAnimation.cpp:
+	.vmtext     start:0x7F022F6C end:0x7F0238EC
 	.ctors      start:0x7F314990 end:0x7F314994
+	.rodata     start:0x80047A68 end:0x80047AF8
+	.bss        start:0x800E8B40 end:0x800E8B54
 
 game/ANamedAnimationSet.cpp:
 	.vmtext     start:0x7F0238EC end:0x7F024610

@@ -3,6 +3,7 @@
 
 #include "game/AWeapon.h"
 #include "game/AApplication.h"
+#include "game/TUnk7F022F6C.h"
 #include "toshi/T2Allocator.h"
 #include "toshi/TRef.h"
 #include "toshi/TRefCounted.h"
@@ -19,60 +20,6 @@ class AAnimationBreakpointSound;
 // lbl_80195678. The four methods below are the string-table calls made by
 // the powerup helpers.
 typedef TUnk7F02132C TUnk80195678;
-
-// The object fn_7F05BBAC reads through (its result has a table at 0x3C).
-class TUnk7F05BBAC {
-public:
-    TINT m_aUnk[0x40 / 4];
-};
-
-// The 0x14-byte structure fn_7F023748 fills: four floats and a word after
-// them. The powerup maker sets the fourth float and the trailing word.
-class TUnk7F023748 {
-public:
-    void Initialise() __asm__("fn_7F023748");
-    TVector4 m_oVec; // 0x0
-    TINT m_iUnk10;   // 0x10
-};
-
-// The 0x48-byte named animation built by fn_7F022F6C (its constructor takes
-// an allocator) and filled by fn_7F02322C. ANamedAnimationSet uses its two
-// pooled names at 0 and 4, its flag at 0xC and its flag at 0x44; the other
-// words are still opaque. The declarations of the other functions come from
-// ANamedAnimationSet's code (the anchor names are their addresses).
-class TUnk7F022F6C {
-public:
-    TUnk7F022F6C(T2Allocator *a_pAllocator) __asm__("fn_7F022F6C");
-    // fn_7F022FFC, renamed: a destructor can't carry an __asm__ name.
-    ~TUnk7F022F6C();
-    TBOOL Unk7F02322C(TPString8 *a_pString, TUnk7F05BBAC *a_pObj, const TUnk7F023748 &a_rVec) __asm__("fn_7F02322C"); // returns 1 on success
-    // AWalkerShockwave passes its animation to this function when it is placed.
-    void Unk7F0246C8(TFLOAT a_fUnk) __asm__("fn_7F0246C8");
-    void Unk7F02312C() __asm__("fn_7F02312C");
-    TBOOL Unk7F02338C(const PProperties *a_pProperties, TSkeleton *a_pSkeleton) __asm__("fn_7F02338C");
-    // Adds the breakpoint to this named animation.
-    void Unk7F0235F4(AAnimationBreakpoint *a_pBreakpoint, TString8 *a_pName) __asm__("fn_7F0235F4");
-    TFLOAT Unk7F024674() __asm__("fn_7F024674");
-    TFLOAT Unk7F02470C() __asm__("fn_7F02470C");
-
-    TPString8 m_oName;               // 0x0
-    TPString8 m_oExportedName;       // 0x4
-    TINT16 m_iUnk8;                  // 0x8
-    TINT m_iUnkC;                    // 0xC
-    TINT m_aUnk10[(0x28 - 0x10) / 4];     // 0x10
-    TFLOAT m_fUnk28;                     // 0x28: the animation's duration, read by APropGoddard's timer
-    TINT m_aUnk2C[(0x30 - 0x2C) / 4];    // 0x2C
-    // The named animations' breakpoint vector (count at +8, data at +0x10).
-    struct BreakpointList {
-        TINT m_aUnk00[2];
-        TINT m_iCount;
-        TINT m_aUnk0C;
-        AAnimationBreakpointSound **m_ppBreakpoints;
-    };
-    BreakpointList m_oBreakpoints; // 0x30
-
-    TINT m_iUnk44;                   // 0x44
-};
 
 // Timmy's weapon (0x10 bytes, no data of its own): the base of the other
 // Timmy weapons, such as AWeaponFreezeRay. Its unit also holds the loading

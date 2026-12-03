@@ -1,0 +1,152 @@
+// Unit 0x7F022F6C-0x7F0238EC: the named animation (include/game/TUnk7F022F6C.h),
+// OpenBarnyard's ANamedAnimation: names, play settings and the breakpoints
+// sorted by time.
+
+#include <new>
+#include "game/TUnk7F022F6C.h"
+#include "toshi/PPropertyReader.h"
+#include "toshi/TSkeleton.h"
+#include "toshi/TMemory.h"
+#include "toshi/TUtil.h"
+
+// The pooled property names, filled in by TPString8Initialiser tables.
+extern TPString8 g_strName __asm__("lbl_80196CFC");
+extern TPString8 g_strExportedName __asm__("lbl_80196C4C");
+extern TPString8 g_strLoop __asm__("lbl_80196CC0");
+extern TPString8 g_strDefaultBlendInTime __asm__("lbl_80196C08");
+extern TPString8 g_strDefaultBlendOutTime __asm__("lbl_80196C0C");
+extern TPString8 g_strDefaultWeight __asm__("lbl_80196C18");
+extern TPString8 g_strDefaultSpeed __asm__("lbl_80196C14");
+extern TPString8 g_strSpeed __asm__("lbl_80196D74");
+extern TPString8 g_strStatic __asm__("lbl_80196D88");
+extern TPString8 g_strDefaultFinishType __asm__("lbl_80196C10");
+extern TPString8 g_strBreakpoint __asm__("lbl_80196BE0");
+extern TPString8 g_strNull __asm__("lbl_80197140");
+
+// The skeleton's number for a sequence name: a short, as the sequence number
+// is stored.
+static inline TINT16 GetSequenceId(TSkeleton *a_pSkeleton, const TCHAR *a_szName)
+{
+    return a_pSkeleton->GetSequenceID(a_szName, 0);
+}
+
+TUnk7F022F6C::TUnk7F022F6C(T2Allocator *a_pAllocator)
+    : m_iUnk8(-1), m_iUnkC(0), m_iUnk10(0), m_iUnk14(1), m_fUnk18(0.3f), m_fUnk1C(0.3f), m_fUnk20(1.0f),
+      m_fUnk24(1.0f), m_pUnk2C(a_pAllocator), m_oBreakpoints(a_pAllocator, 2, 2)
+{
+    m_iUnk44 = 0;
+}
+
+TUnk7F022F6C::~TUnk7F022F6C()
+{
+    TINT iCount = m_oBreakpoints.Size();
+    for (TINT i = 0; i < iCount; i++)
+        delete m_oBreakpoints.At(i);
+    m_oBreakpoints.Clear();
+}
+
+TBOOL TUnk7F022F6C::Unk7F02312C()
+{
+    m_oName = g_strNull;
+    m_oExportedName = g_strNull;
+    m_iUnk14 = 0;
+    m_iUnk8 = -1;
+    m_fUnk1C = 0.3f;
+    m_fUnk18 = 0.3f;
+    m_fUnk20 = 1.0f;
+    m_fUnk24 = 1.0f;
+    return TTRUE;
+}
+
+TBOOL TUnk7F022F6C::Unk7F02322C(TPString8 *a_pString, TUnk7F05BBAC *a_pObj, const TUnk7F023748 &a_rVec)
+{
+    TSkeleton *pSkeleton = (TSkeleton *)a_pObj;
+    m_oName = *a_pString;
+    m_oExportedName = *a_pString;
+    m_iUnk14 = a_rVec.m_iUnk10;
+    m_fUnk1C = a_rVec.m_oVec.x;
+    m_fUnk18 = a_rVec.m_oVec.y;
+    m_fUnk20 = a_rVec.m_oVec.z;
+    m_fUnk24 = a_rVec.m_oVec.w;
+    m_iUnk8 = GetSequenceId(pSkeleton, m_oExportedName.GetString());
+    if (m_iUnk8 == -1)
+        return TFALSE;
+    m_fUnk28 = pSkeleton->m_ppSequences[m_iUnk8]->m_fDuration;
+    return TTRUE;
+}
+
+TBOOL TUnk7F022F6C::Unk7F02338C(const PProperties *a_pProperties, TSkeleton *a_pSkeleton)
+{
+    a_pProperties->GetRequiredPropertyValue(m_oName, g_strName);
+    a_pProperties->GetRequiredPropertyValue(m_oExportedName, g_strExportedName);
+    m_iUnk14 = 0;
+    a_pProperties->GetOptionalPropertyBool(m_iUnk14, g_strLoop);
+    m_iUnk8 = GetSequenceId(a_pSkeleton, m_oExportedName.GetString());
+    if (m_iUnk8 == -1)
+        return TFALSE;
+
+    m_iUnkC = a_pSkeleton->m_ppSequences[m_iUnk8]->IsOverlay();
+    m_fUnk28 = a_pSkeleton->m_ppSequences[m_iUnk8]->m_fDuration;
+    m_fUnk1C = 0.3f;
+    m_fUnk18 = 0.3f;
+    m_fUnk20 = 1.0f;
+    a_pProperties->GetOptionalPropertyValue(m_fUnk1C, g_strDefaultBlendInTime);
+    a_pProperties->GetOptionalPropertyValue(m_fUnk18, g_strDefaultBlendOutTime);
+    a_pProperties->GetOptionalPropertyValue(m_fUnk20, g_strDefaultWeight);
+    a_pProperties->GetOptionalPropertyValue(m_fUnk24, g_strDefaultSpeed);
+    a_pProperties->GetOptionalPropertyValue(m_fUnk24, g_strSpeed);
+    a_pProperties->GetOptionalPropertyBool(m_iUnk10, g_strStatic);
+
+    TPString8 strFinishType;
+    a_pProperties->GetOptionalPropertyValue(strFinishType, g_strDefaultFinishType);
+
+    void *pIt = *(void **)((const TUINT8 *)a_pProperties + 0xC);
+    TINT iCount = 0;
+    while (a_pProperties->Unk7F285CBC(g_strBreakpoint, &pIt))
+        iCount++;
+    Unk7F0235A8(iCount);
+
+    pIt = *(void **)((const TUINT8 *)a_pProperties + 0xC);
+    PProperties *pBreakpoint;
+    while ((pBreakpoint = a_pProperties->Unk7F285CBC(g_strBreakpoint, &pIt)) != TNULL)
+        Unk7F0235F4(AAnimationBreakpoint::Unk7F022B1C(pBreakpoint, TTRUE), a_pSkeleton);
+    return TTRUE;
+}
+
+void TUnk7F022F6C::Unk7F0235A8(TINT a_iCount)
+{
+    m_oBreakpoints.Reserve(a_iCount);
+}
+
+void TUnk7F022F6C::Unk7F0235CC()
+{
+    m_oBreakpoints.Grow(2);
+}
+
+void TUnk7F022F6C::Unk7F0235F4(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnused)
+{
+    if (m_oBreakpoints.Size() == m_oBreakpoints.Capacity())
+        Unk7F0235CC();
+    m_oBreakpoints.Push(a_pBreakpoint);
+}
+
+TUnk7F023748::TUnk7F023748()
+{
+    m_oVec.x = 0.3f;
+    m_oVec.y = 0.3f;
+    m_oVec.z = 1.0f;
+    m_oVec.w = 1.0f;
+    m_iUnk10 = 0;
+}
+
+void TUnk7F022F6C::ListBreakpoints()
+{
+    for (TINT i = 0; i < m_oBreakpoints.Size(); i++) {
+        // The sound breakpoint's sound number is at 0x8.
+        AAnimationBreakpoint *pBreakpoint = m_oBreakpoints.At(i);
+        TUtil::Log("\tanim=[%s] snd=[%d] time=[%.2f]\n", m_oExportedName.GetString(),
+                   *(TINT *)((TUINT8 *)pBreakpoint + 8), pBreakpoint->m_fTime);
+    }
+}
+
+TUnk7F023748 lbl_800E8B40;

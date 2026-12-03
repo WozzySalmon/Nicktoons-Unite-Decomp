@@ -138,7 +138,6 @@ void APropAnemone::Unk7F07DB8C()
     m_pAnimation2 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
-    oVec.Initialise();
 
     TBOOL bAdded1;
     {

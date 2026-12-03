@@ -103,7 +103,6 @@ void APickupMega::Unk7F145D10()
     m_pUnk244 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
-    oVec.Initialise();
     oVec.m_oVec.w = 1.0f;
     oVec.m_iUnk10 = 1;
     {

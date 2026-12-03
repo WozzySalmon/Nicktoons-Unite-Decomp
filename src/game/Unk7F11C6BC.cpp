@@ -259,7 +259,6 @@ void AAbilityPod::Unk7F11FAC4(TPString8 *a_pName, AAnimatableObject *a_pAnim, TI
     TUnk7F022F6C *pAnimation = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
-    oVec.Initialise();
     oVec.m_oVec.w = 1.0f;
     oVec.m_iUnk10 = a_iUnk;
 

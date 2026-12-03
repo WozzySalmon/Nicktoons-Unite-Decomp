@@ -271,7 +271,6 @@ void APropBreakable::Unk7F084654()
     }
     m_pUnk288 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
-    oVec.Initialise();
     TBOOL bSuccess;
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();

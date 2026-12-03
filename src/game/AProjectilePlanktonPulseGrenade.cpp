@@ -293,7 +293,6 @@ void AProjectilePlanktonPulseGrenade::Unk7F176EFC()
     TUnk7F022F6C *pAnim = new TUnk7F022F6C(&lbl_80197624);
     m_pUnk4C = pAnim;
     TUnk7F023748 oVec;
-    oVec.Initialise();
     oVec.m_iUnk10 = 1;
     {
         TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());

@@ -70,7 +70,6 @@ void APropSwitchTarget::Unk7F084654()
     m_pUnk190 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
-    oVec.Initialise();
     TUnk7F022F6C *pAnim = m_pUnk190;
 
     TBOOL bResult;

@@ -119,7 +119,6 @@ void APickupLife::Unk7F145064()
 
     m_pUnk244 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
-    oVec.Initialise();
     oVec.m_iUnk10 = 1;
     {
         TRef<AModelInstance> oModel(m_pUnk240->GetModelInstance());

@@ -64,7 +64,6 @@ void APropSwitchSlam::Unk7F084654()
     m_pUnk190 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
-    oVec.Initialise();
 
     TBOOL bResult;
     {

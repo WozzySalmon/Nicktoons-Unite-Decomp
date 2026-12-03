@@ -822,7 +822,7 @@ TINT TUnk80195960::Unk7F073118(const TPString8 &a_rName)
     TBOOL bHasAnimation = 0;
     TINT iCount = pSet->Unk7F024040();
     for (TINT i = 0; i < iCount; i++) {
-        if (pSet->Unk7F0240C8(i)->m_oExportedName.m_pPtr == a_rName.m_pPtr)
+        if (pSet->Unk7F0240C8(i)->m_oName.m_pPtr == a_rName.m_pPtr)
             bHasAnimation = 1;
     }
     if (bHasAnimation == 0) {

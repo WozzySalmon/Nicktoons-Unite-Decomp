@@ -61,7 +61,6 @@ void APropSwitchQuarterBackSmash::Unk7F084654()
     m_pUnk190 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
-    oVec.Initialise();
 
     TBOOL bResult = m_pUnk190->Unk7F02322C(&lbl_80196C88, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
 

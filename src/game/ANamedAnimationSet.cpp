@@ -56,7 +56,7 @@ ANamedAnimationSet::~ANamedAnimationSet()
 void ANamedAnimationSet::Unk7F023B34(TUnk7F022F6C *a_pAnimation)
 {
     TUnk7F022F6C *pAnimation = a_pAnimation;
-    m_oMap.Insert(pAnimation->m_oExportedName, pAnimation);
+    m_oMap.Insert(pAnimation->m_oName, pAnimation);
 }
 
 void ANamedAnimationSet::Unk7F023B6C(TUnk7F022F6C *a_pAnimation)
@@ -65,7 +65,7 @@ void ANamedAnimationSet::Unk7F023B6C(TUnk7F022F6C *a_pAnimation)
     Map::Node *pFound = reinterpret_cast<Map::Node *>(&m_oMap.m_oRoot);
     if (pNode != &T2GenericRedBlackTree::ms_oNil) {
         for (;;) {
-            TINT iCmp = pNode->m_Value.m_First.Compare(a_pAnimation->m_oExportedName);
+            TINT iCmp = pNode->m_Value.m_First.Compare(a_pAnimation->m_oName);
             if (iCmp == 0) {
                 pFound = pNode;
                 break;
@@ -159,7 +159,7 @@ TUnk7F022F6C *ANamedAnimationSet::Unk7F023F90(const TCHAR *a_szName)
         if (!bValid)
             break;
         TUnk7F022F6C *pAnimation = it->m_Second;
-        const TString8 *pString = pAnimation->m_oName.m_pPtr ? &pAnimation->m_oName.m_pPtr->m_oString : &TPString8::ms_sEmpty;
+        const TString8 *pString = pAnimation->m_oExportedName.m_pPtr ? &pAnimation->m_oExportedName.m_pPtr->m_oString : &TPString8::ms_sEmpty;
         if (pString->CompareNoCase(a_szName, -1) == 0)
             return pAnimation;
         ++it;

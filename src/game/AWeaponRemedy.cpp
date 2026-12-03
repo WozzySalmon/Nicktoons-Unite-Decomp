@@ -418,7 +418,6 @@ void AWeaponRemedy::Unk7F19A214()
 
     m_pUnkB4 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oUnk;
-    oUnk.Initialise();
     {
         TRef<AModelInstance> pModel;
         AModelInstance *pM = m_pUnkA8->GetModelInstance();

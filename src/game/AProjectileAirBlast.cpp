@@ -89,7 +89,6 @@ void AProjectileAirBlast::Unk7F1781D8()
     m_pUnk44 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
-    oVec.Initialise();
     oVec.m_iUnk10 = 0;
     {
         TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());

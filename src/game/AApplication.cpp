@@ -2,6 +2,7 @@
 // Not all functions are decompiled yet; see config/GNOE78/symbols.txt.
 
 #include "game/AApplication.h"
+#include "toshi/T2DataVector.h"
 #include "game/AGameLoader.h"
 #include "game/T2GUIFontManager.h"
 #include "game/TUnk801956B4.h"
@@ -945,4 +946,11 @@ void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock)
 inline void OfferTemplateInstances(T2DynamicVector<TString8> &a_rStrings)
 {
     a_rStrings.Clear(); // fn_7F0060E8
+}
+
+// The size of the breakpoint list of a named animation (game/ANamedAnimation.cpp calls it).
+class AAnimationBreakpoint;
+inline void OfferTemplateInstances(T2DataVector<AAnimationBreakpoint *> &a_rBreakpoints)
+{
+    a_rBreakpoints.Size(); // fn_7F006204
 }

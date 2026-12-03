@@ -88,7 +88,6 @@ void TUnk7F129738::Unk7F129A04()
     }
     m_pUnk0C = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
-    oVec.Initialise();
 
     {
         TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();

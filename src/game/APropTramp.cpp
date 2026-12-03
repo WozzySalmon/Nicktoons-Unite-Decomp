@@ -221,7 +221,6 @@ void APropTramp::Unk7F07DB8C()
 
     m_pUnk194 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 vec;
-    vec.Initialise();
     TBOOL bAdded;
     {
         TRef<AModelInstance> oModel;
