@@ -148,7 +148,7 @@ public:
     virtual TINT Unk16() __asm__("fn_7F038C64");
     virtual TFLOAT Unk17() __asm__("fn_7F038C6C");
     virtual TFLOAT Unk18() __asm__("fn_7F038C78");
-    virtual void Unk19();
+    virtual void Unk19(TFLOAT a_fWidth);
 
     void *m_pUnk4C;    // 0x4C: the element itself at first
     void *m_pUnk50;    // 0x50: the element itself at first

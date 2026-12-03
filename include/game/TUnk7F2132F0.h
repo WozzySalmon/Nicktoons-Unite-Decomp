@@ -21,6 +21,9 @@ public:
 // vtable lbl_800A47B0 (constructor fn_7F211DF8); a picture entry.
 class TUnk7F211DF8 : public TUnk7F211480 {
 public:
+    TUnk7F211DF8() __asm__("fn_7F211D54");
+    // Sets the entry up from a save slot's record.
+    void Unk7F2121AC(const struct TUnk7F1D7E78 *a_pRecord) __asm__("fn_7F2121AC");
     virtual void Render() __asm__("fn_7F212DEC");
     virtual TINT Unk14(const TUINT32 *a_puiFlags) __asm__("fn_7F212F2C");
     virtual TFLOAT Unk17() __asm__("fn_7F212E0C");
@@ -29,6 +32,7 @@ public:
     TUINT8 m_aUnk64[0x8C - 0x64];
     TFLOAT m_fUnk8C; // 0x8C
     TFLOAT m_fUnk90; // 0x90
+    TUINT8 m_aUnk94[0xBC - 0x94];
 };
 
 // vtable lbl_800A48F8 (constructor fn_7F213EE8); a picture entry.

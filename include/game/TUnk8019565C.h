@@ -79,6 +79,8 @@ public:
     TFLOAT m_fUnk6C;     // 0x6C: the arrows' height scale
     TFLOAT m_fUnk70;     // 0x70
     TFLOAT m_fUnk74;     // 0x74
+    TUINT8 m_aUnk78[0x14C - 0x78];
+    TFLOAT m_fUnk14C;    // 0x14C: the menu subtitle's height scale
 };
 
 // The huddata block at TUnk8019565C+0, read by the boss HUD elements. Only

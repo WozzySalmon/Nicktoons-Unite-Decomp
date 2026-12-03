@@ -4,6 +4,7 @@
 #include "toshi/TInputInterface.h"
 #include "game/TUnkGUIElement.h"
 #include "game/TUnk7F211480.h"
+#include "game/TUnk7F21171C.h"
 #include "game/TUnk801956C0.h"
 #include "game/TLevelEntry.h"
 #include "game/TUnk7F2AE940.h"
@@ -130,6 +131,9 @@ public:
     TUnk7F2107E0() __asm__("fn_7F2107E0");
     virtual ~TUnk7F2107E0();
     virtual void Render() __asm__("fn_7F2111D8");
+    virtual void Unk11() __asm__("fn_7F210F44");
+    virtual void Unk12() __asm__("fn_7F211054");
+    virtual void SetEnabled(TBOOL a_bEnabled) __asm__("fn_7F2110DC");
     virtual void Unk13(TFLOAT a_fUnk) __asm__("fn_7F211240");
     virtual TFLOAT Unk17() __asm__("fn_7F2111F8");
     virtual TFLOAT Unk18() __asm__("fn_7F211200");
@@ -141,9 +145,9 @@ public:
 
     TUnkGUIElement *m_pUnk64;  // 0x64
     TUnkGUIElement *m_pUnk68;  // 0x68
-    TUnkGUIElement *m_pUnk6C;  // 0x6C
-    TUnkGUIElement *m_pUnk70;  // 0x70
-    TUnkGUIElement *m_pUnk74;  // 0x74
+    TUnk7F21171C *m_pUnk6C;    // 0x6C: the title text
+    TUnk7F21171C *m_pUnk70;    // 0x70: the text of the 0 value
+    TUnk7F21171C *m_pUnk74;    // 0x74: the text of the 1 value
     TFLOAT m_fUnk78;           // 0x78
     TINT m_iValue;             // 0x7C
     TINT m_iUnk80;             // 0x80
@@ -191,15 +195,17 @@ public:
     TUnk7F2101F0 *Unk7F2101F0(TINT a_iIndex) __asm__("fn_7F2101F0");
     void Unk7F2102EC(const TWCHAR *a_wszText) __asm__("fn_7F2102EC");
     void Unk7F2103A4(const TUnk7F2103A4 *a_pData) __asm__("fn_7F2103A4");
+    // Shows a subtitle (a text on a picture) below the title.
+    void Unk7F210674(const TWCHAR *a_wszText, TUINT32 a_uiColour, TFLOAT a_fScale) __asm__("fn_7F210674");
     void Unk7F2104F4(const TWCHAR *a_wszText, TUINT32 a_uiColour) __asm__("fn_7F2104F4");
     void Unk7F20F970(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F20F970");
     // Adds a save slot's entry; choosing it calls a_pCallback(a_pData).
-    void Unk7F20F8C4(const struct TUnk7F1D7E78 *a_pRecord, void (*a_pCallback)(void *), void *a_pData) __asm__("fn_7F20F8C4");
+    class TUnk7F211DF8 *Unk7F20F8C4(const struct TUnk7F1D7E78 *a_pRecord, void (*a_pCallback)(void *), void *a_pData) __asm__("fn_7F20F8C4");
 };
 
 // The menu's highlight-bar object (fn_7F038698), a GUI element: the
 // movies screen scales it through its transform at 0xC.
-class TUnk7F038698 : public TUnkGUIElement {
+class TUnk7F038698 : public TUnk7F21A4EC {
 public:
     TUnk7F038698(TUINT32 a_uiColour, TINT a_iUnk) __asm__("fn_7F038698");
     // Gives the bar the buttons pressed (0x14 bits); returns the command the
@@ -207,14 +213,16 @@ public:
     TINT Unk7F0388EC(TFLOAT a_fDeltaTime, TINT *a_piButtons) __asm__("fn_7F0388EC");
     // Adds an entry.
     void Unk7F038730(TUnk7F038B90 *a_pEntry) __asm__("fn_7F038730");
-    void Unk7F21A84C(TINT a_bOn) __asm__("fn_7F21A84C");
+    // Sets the bar's size and the position of the entries (fn_7F038784).
+    void Unk7F038784(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3) __asm__("fn_7F038784");
+    // Selects an entry.
+    void Unk7F038AAC(TUnk7F038B90 *a_pEntry) __asm__("fn_7F038AAC");
     // The selected entry's number.
     TINT Unk7F038B4C() __asm__("fn_7F038B4C");
+    void Unk7F21A84C(TINT a_bOn) __asm__("fn_7F21A84C");
     void Unk7F21B3A4(TFLOAT a_fUnk) __asm__("fn_7F21B3A4");
     void Unk7F21B3D0(TFLOAT a_fUnk) __asm__("fn_7F21B3D0");
 
-    TUINT8 m_aUnk4C[0xB0 - 0x4C];
-    TINT m_iUnkB0; // 0xB0
     TUINT8 m_aUnkB4[4];
     void *m_pUnkB8; // 0xB8: the selected entry
     TINT m_iUnkBC; // 0xBC
