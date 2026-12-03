@@ -39,8 +39,6 @@
 #include "toshi/TVector2.h"
 #include "game/TUnk801956C0.h"
 
-void Unk7F2AF1E8(TFLOAT *a_pfMatrix) __asm__("fn_7F2AF1E8");
-void Unk7F2AF228(TFLOAT *a_pfDest, TFLOAT *a_pfMatrix) __asm__("fn_7F2AF228");
 
 // ---- TUnk7F202744: a line of the credits ----
 
@@ -523,26 +521,25 @@ void TUnk7F20DA24::Unk7F20E10C()
 
 void TUnk7F20DA24::Unk7F20E14C(TFLOAT a_fScale)
 {
-    TFLOAT *pfTransform = &m_fUnk0C;
+    TFLOAT *pfTransform = &m_oTransform.m_aVectors[0].x;
     TFLOAT fX = pfTransform[4];
     TFLOAT fY = pfTransform[5];
-    m_fUnk0C = 1.0f;
+    m_oTransform.m_aVectors[0].x = 1.0f;
     pfTransform[1] = 0.0f;
-    m_fUnk18 = 1.0f;
-    m_fUnk14 = 0.0f;
-    m_fUnk1C = 0.0f;
-    m_fUnk20 = 0.0f;
+    m_oTransform.m_aVectors[1].y = 1.0f;
+    m_oTransform.m_aVectors[1].x = 0.0f;
+    m_oTransform.m_aVectors[2].x = 0.0f;
+    m_oTransform.m_aVectors[2].y = 0.0f;
     pfTransform[4] = fX;
     pfTransform[5] = fY;
-    TFLOAT afMatrix[6];
-    Unk7F2AF1E8(afMatrix);
-    afMatrix[0] = a_fScale;
-    afMatrix[1] = 0.0f;
-    afMatrix[2] = 0.0f;
-    afMatrix[3] = a_fScale;
-    afMatrix[4] = 0.0f;
-    afMatrix[5] = 0.0f;
-    Unk7F2AF228(pfTransform, afMatrix);
+    T2GUITransform oScale;
+    oScale.m_aVectors[0].x = a_fScale;
+    oScale.m_aVectors[0].y = 0.0f;
+    oScale.m_aVectors[1].x = 0.0f;
+    oScale.m_aVectors[1].y = a_fScale;
+    oScale.m_aVectors[2].x = 0.0f;
+    oScale.m_aVectors[2].y = 0.0f;
+    ((T2GUITransform *)pfTransform)->PreMultiply(oScale);
 }
 
 // ---- TUnk7F20E260: an animated picture ----
@@ -1740,10 +1737,10 @@ void TUnk7F20EFA4::Unk7F2103A4(const TUnk7F2103A4 *a_pData)
     m_pUnkC->AddChildTail(m_pUnk68);
     TFLOAT fHeight, fWidth;
     m_pUnkC->GetDimensions(fWidth, fHeight);
-    TFLOAT *pfPos = &m_pUnkC->m_fUnk0C;
+    TFLOAT *pfPos = &m_pUnkC->m_oTransform.m_aVectors[0].x;
     TFLOAT fY = fHeight * 0.1f + pfPos[5] + TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk14 +
                 TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk18;
-    TFLOAT *pfDest = &m_pUnk68->m_fUnk0C;
+    TFLOAT *pfDest = &m_pUnk68->m_oTransform.m_aVectors[0].x;
     pfDest[5] = fY;
     pfDest[4] = pfPos[4];
 }
@@ -1771,12 +1768,12 @@ void TUnk7F20EFA4::Unk7F2104F4(const TWCHAR *a_wszText, TUINT32 a_uiColour)
     pPicture->m_iUnk30 = 1;
     m_pUnk58->m_uiFlags |= 1;
     m_pUnk38->AddChildTail(m_pUnk58);
-    TFLOAT *pfPos = &m_pUnkC->m_fUnk0C;
+    TFLOAT *pfPos = &m_pUnkC->m_oTransform.m_aVectors[0].x;
     TFLOAT fX = pfPos[4];
     TFLOAT fY = pfPos[5];
     TFLOAT fPicWidth, fPicHeight;
     m_pUnk58->GetDimensions(fPicWidth, fPicHeight);
-    TFLOAT *pfPos2 = &m_pUnkC->m_fUnk0C;
+    TFLOAT *pfPos2 = &m_pUnkC->m_oTransform.m_aVectors[0].x;
     fY += fPicHeight;
     pfPos2[4] = fX;
     pfPos2[5] = fY;
@@ -1795,16 +1792,15 @@ void TUnk7F20EFA4::Unk7F210674(const TWCHAR *a_wszText, TUINT32 a_uiColour, TFLO
     pText2->m_iUnk5C = 1;
     m_pUnk30->m_iUnk30 = m_pUnk30->m_iUnk2C = 4;
     m_pUnk30->m_iUnk3C = a_uiColour;
-    TFLOAT *pfTransform = &m_pUnk30->m_fUnk0C;
-    TFLOAT afMatrix[6];
-    Unk7F2AF1E8(afMatrix);
-    afMatrix[0] = a_fScale;
-    afMatrix[1] = 0.0f;
-    afMatrix[2] = 0.0f;
-    afMatrix[3] = a_fScale;
-    afMatrix[4] = 0.0f;
-    afMatrix[5] = 0.0f;
-    Unk7F2AF228(pfTransform, afMatrix);
+    TFLOAT *pfTransform = &m_pUnk30->m_oTransform.m_aVectors[0].x;
+    T2GUITransform oScale;
+    oScale.m_aVectors[0].x = a_fScale;
+    oScale.m_aVectors[0].y = 0.0f;
+    oScale.m_aVectors[1].x = 0.0f;
+    oScale.m_aVectors[1].y = a_fScale;
+    oScale.m_aVectors[2].x = 0.0f;
+    oScale.m_aVectors[2].y = 0.0f;
+    ((T2GUITransform *)pfTransform)->PreMultiply(oScale);
     TFLOAT fWidth, fHeight;
     m_pUnk30->GetDimensions(fWidth, fHeight);
     m_pUnk34->Unk7F2AE640(fWidth, fHeight * TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk14C);
@@ -1899,7 +1895,7 @@ void TUnk7F20EFA4::Unk7F2102B8(TINT a_bOn)
 
 void TUnk7F20EFA4::Unk7F21038C(TFLOAT a_fUnk)
 {
-    TFLOAT *pfUnk = &m_pUnk2C->m_fUnk0C;
+    TFLOAT *pfUnk = &m_pUnk2C->m_oTransform.m_aVectors[0].x;
     pfUnk[5] += a_fUnk;
 }
 
@@ -2303,7 +2299,7 @@ TINT TUnk7F213EE8::Unk14(const TUINT32 *a_puiFlags)
 void TUnk7F213EE8::Unk7F214DA4(TINT a_iDirection)
 {
     if (m_pUnk7C) {
-        TFLOAT *pfPos = &m_pUnk7C->m_fUnk0C;
+        TFLOAT *pfPos = &m_pUnk7C->m_oTransform.m_aVectors[0].x;
         TFLOAT fStep = 0.05f;
         TFLOAT fX = pfPos[4];
         TFLOAT fY = pfPos[5];
@@ -2327,7 +2323,7 @@ void TUnk7F213EE8::Unk7F214DA4(TINT a_iDirection)
 
 void TUnk7F213EE8::Unk7F214E84(TFLOAT a_fValue)
 {
-    m_pUnk7C->Unk7F2AC944(a_fValue * m_fUnk94 + m_fUnk9C, m_pUnk7C->m_fUnk20, 0.0f);
+    m_pUnk7C->Unk7F2AC944(a_fValue * m_fUnk94 + m_fUnk9C, m_pUnk7C->m_oTransform.m_aVectors[2].y, 0.0f);
 }
 
 void TUnk7F213EE8::Unk7F214EC4(TFLOAT a_fValue)
@@ -2421,18 +2417,17 @@ void TUnk7F214FF0::SetText(TUnk801956C0 *a_pFont, const TWCHAR *a_wszText, TFLOA
     m_pFrame = new TUnk7F037D6C(3, 0.05f);
     TUnk7F2AECAC *pEntry = Unk7F2AECAC("zap1");
     m_pFrame->Unk7F037E50((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
-    TFLOAT *pfTransform = &m_pFrame->m_fUnk0C;
+    TFLOAT *pfTransform = &m_pFrame->m_oTransform.m_aVectors[0].x;
     TFLOAT fOne = 1.0f;
     TFLOAT fScale = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk194;
-    TFLOAT afMatrix[6];
-    Unk7F2AF1E8(afMatrix);
-    afMatrix[0] = fOne;
-    afMatrix[1] = fZero;
-    afMatrix[2] = fZero;
-    afMatrix[3] = fScale;
-    afMatrix[4] = fZero;
-    afMatrix[5] = fZero;
-    Unk7F2AF228(pfTransform, afMatrix);
+    T2GUITransform oScale;
+    oScale.m_aVectors[0].x = fOne;
+    oScale.m_aVectors[0].y = fZero;
+    oScale.m_aVectors[1].x = fZero;
+    oScale.m_aVectors[1].y = fScale;
+    oScale.m_aVectors[2].x = fZero;
+    oScale.m_aVectors[2].y = fZero;
+    ((T2GUITransform *)pfTransform)->PreMultiply(oScale);
     m_pFrame->Unk7F037E74(0, pEntry);
     m_pFrame->Unk7F037E74(1, Unk7F2AECAC("zap2"));
     m_pFrame->Unk7F037E74(2, Unk7F2AECAC("zap3"));
