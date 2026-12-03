@@ -3,6 +3,8 @@
 
 #include "game/TUnkGUIElement.h"
 
+class TUnk7F2AECAC;
+
 // The object in lbl_80195DE0 (0x44 bytes, vtable at 0x40). AApplication
 // declares it locally; the front-end HUD code reaches the root GUI element
 // through its 0x4.
@@ -11,6 +13,11 @@ public:
     TUnk80195DE0() __asm__("fn_7F205A24");
     void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F20A58C");
     virtual ~TUnk80195DE0();
+    // Texture sections of the HUD's three icon tables (sorted by key; the
+    // first returns the name at 0x4's table, the others at 0x14's).
+    TUnk7F2AECAC *Unk7F20992C(TINT a_iKey) __asm__("fn_7F20992C");
+    TUnk7F2AECAC *Unk7F209A9C(TINT a_iKey) __asm__("fn_7F209A9C");
+    TUnk7F2AECAC *Unk7F209C0C(TINT a_iKey) __asm__("fn_7F209C0C");
 
     TUINT8 m_aUnk00[0x4];            // 0x0
     TUnkGUIElement *m_pUnk4;         // 0x4

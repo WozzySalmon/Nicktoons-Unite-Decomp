@@ -485,3 +485,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - **A negated vector with `w` copied through** (`lfs f11,0xc(r9) ... stfs f11,0xc(r9)`) is `v.Set(-v.x, -v.y, -v.z, v.w)`; `Negate3()` leaves `w` alone and gives different code.
 - **Float static initialisers that must stay run-time:** `static TFLOAT s = 50.0f * 0.0174532942f;` is folded. `static inline TFLOAT DegreesToRadians(TFLOAT d) { return d * 0.0174532942f; }` and `static TFLOAT s = DegreesToRadians(50.0f);` gives the original's `lfs; lfs; fmuls; stfs` in the `__static_initialization_and_destruction_0`.
 - **A member destructor inlined into another** (`~TUnk7F1DB0E0` into `~TUnk7F1DB3D8`): define the base and derived destructors in the class body (`virtual ~X() {}`). Out of line they become calls. The class keeps its vtable store (the base's), which is the first store in the inlined body.
+
+## A float constant used several times in a constructor
+
+When the original keeps 255.0f (or 0.0f) in a float register for a whole constructor (`lfs f30, lbl_...` before the first call), writing the constant as a literal in each expression makes GCC load it just before its first use and changes the whole register allocation. Declaring `TFLOAT fScale = 255.0f;` at the top of the function and using `fScale` everywhere reproduces the hoisted load (`TUnk7F203F38`'s constructor went from 83 to 11 differing instructions). The same holds for `0.0f`. A local `1.0f` does the opposite: it hoists the `lfs` as well, while the original only hoists the `lis`.

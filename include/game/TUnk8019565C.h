@@ -81,7 +81,15 @@ public:
     TFLOAT m_fUnk74;     // 0x74
     TUINT8 m_aUnk78[0x14C - 0x78];
     TFLOAT m_fUnk14C;    // 0x14C: the menu subtitle's height scale
-    TUINT8 m_aUnk150[0x194 - 0x150];
+    TUINT8 m_aUnk150[0x174 - 0x150];
+    TFLOAT m_fUnk174;    // 0x174
+    TFLOAT m_fUnk178;    // 0x178
+    TFLOAT m_fUnk17C;    // 0x17C
+    TFLOAT m_fUnk180;    // 0x180
+    TFLOAT m_fUnk184;    // 0x184
+    TUINT8 m_aUnk188[4]; // 0x188
+    TFLOAT m_fUnk18C;    // 0x18C
+    TUINT8 m_aUnk190[4]; // 0x190
     TFLOAT m_fUnk194;    // 0x194: the text box frame's height scale
 };
 
@@ -101,12 +109,19 @@ public:
     void *m_pUnk24;      // 0x24
     void *m_pUnk28;      // 0x28
     void *m_pUnk2C;      // 0x2C
-    TUINT8 m_aUnk30[0x7C]; // 0x30..0xAB
+    TUINT8 m_aUnk30[0x44]; // 0x30..0x73
+    TFLOAT m_fUnk74;     // 0x74
+    TUINT8 m_aUnk78[0x34]; // 0x78..0xAB
     TFLOAT m_fUnkAC;     // 0xAC
-    TUINT8 m_aUnkB0[8];  // 0xB0..0xB7
+    TFLOAT m_fUnkB0;     // 0xB0
+    TFLOAT m_fUnkB4;     // 0xB4
     TFLOAT m_fUnkB8;     // 0xB8
     TFLOAT m_fUnkBC;     // 0xBC
-    TUINT8 m_aUnkC0[0x14]; // 0xC0..0xD3
+    TFLOAT m_fUnkC0;     // 0xC0
+    TFLOAT m_fUnkC4;     // 0xC4
+    TFLOAT m_fUnkC8;     // 0xC8
+    TFLOAT m_fUnkCC;     // 0xCC
+    TFLOAT m_fUnkD0;     // 0xD0
     TFLOAT m_fUnkD4;     // 0xD4
     TFLOAT m_fUnkD8;     // 0xD8
     TUINT8 m_aUnkDC[0x1C]; // 0xDC..0xF7
@@ -118,13 +133,25 @@ public:
     TFLOAT m_fUnk120;    // 0x120
     TUINT8 m_aUnk124[0x44]; // 0x124..0x167
     TFLOAT m_fUnk168;    // 0x168
-    TUINT8 m_aUnk16C[0x1C]; // 0x16C..0x187
+    TFLOAT m_fUnk16C;    // 0x16C
+    TUINT8 m_aUnk170[4]; // 0x170
+    TFLOAT m_fUnk174;    // 0x174
+    TUINT8 m_aUnk178[0x10]; // 0x178..0x187
     TFLOAT m_fUnk188;    // 0x188
-    TUINT8 m_aUnk18C[0xC];
+    TFLOAT m_fUnk18C;    // 0x18C
+    TUINT8 m_aUnk190[4]; // 0x190
+    TFLOAT m_fUnk194;    // 0x194
     TFLOAT m_fUnk198;    // 0x198
     TFLOAT m_fUnk19C;    // 0x19C
     TFLOAT m_fUnk1A0;    // 0x1A0
-    TUINT8 m_aUnk1A4[0x20]; // 0x1A4..0x1C3
+    TFLOAT m_fUnk1A4;    // 0x1A4
+    TFLOAT m_fUnk1A8;    // 0x1A8
+    TFLOAT m_fUnk1AC;    // 0x1AC
+    TFLOAT m_fUnk1B0;    // 0x1B0
+    TFLOAT m_fUnk1B4;    // 0x1B4
+    TFLOAT m_fUnk1B8;    // 0x1B8
+    TFLOAT m_fUnk1BC;    // 0x1BC
+    TFLOAT m_fUnk1C0;    // 0x1C0
     TFLOAT m_fUnk1C4;    // 0x1C4
     TFLOAT m_fUnk1C8;    // 0x1C8
     TFLOAT m_fUnk1CC;    // 0x1CC
