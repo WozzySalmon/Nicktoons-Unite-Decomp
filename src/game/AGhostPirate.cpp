@@ -241,7 +241,7 @@ void AGhostPirate::Unk7F0DD3C4()
 
             vScaled.Multiply(vDelta, TUnk80195B34::ms_pSingleton->m_fUnk18);
             pMotor->Unk7F0BB154(vScaled, 0.5f, -15.0f);
-            pMotor->Unk7F0BB14C(TVector2(0.2f, 0.2f));
+            pMotor->Unk7F0BB14C(TVector2(0.2f, 0.2f), 0.7f);
             pMotor->m_fUnk64 = pMotor->m_vUnk30.MagnitudeXZ();
         }
     }

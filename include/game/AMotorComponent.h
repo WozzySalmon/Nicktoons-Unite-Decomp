@@ -41,7 +41,8 @@ public:
     virtual void Unk26() = 0;
     // AGndMotorComponent's reads only the second and third arguments.
     virtual TINT Unk27(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType) = 0;
-    virtual void Unk7F0BB14C(const TVector2 &a_rVec) __asm__("fn_7F0BB14C");
+    // Every caller passes its delta time in f1 (ADanny passes 0.0f, AGhostPirate 0.7f).
+    virtual void Unk7F0BB14C(const TVector2 &a_rVec, TFLOAT a_fDeltaTime) __asm__("fn_7F0BB14C");
     virtual void Unk7F0BB150(TINT a_iUnk) __asm__("fn_7F0BB150");
     virtual void Unk7F0BB154(const TVector4 &a_rVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F0BB154");
     virtual TFLOAT Unk31() = 0;
@@ -63,7 +64,7 @@ public:
 };
 
 // Inline, emitted after AMotorComponent.cpp's static initialiser.
-inline void AMotorComponent::Unk7F0BB14C(const TVector2 &a_rVec) {}
+inline void AMotorComponent::Unk7F0BB14C(const TVector2 &a_rVec, TFLOAT a_fDeltaTime) {}
 inline void AMotorComponent::Unk7F0BB150(TINT a_iUnk) {}
 inline void AMotorComponent::Unk7F0BB154(const TVector4 &a_rVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2) {}
 inline TINT AMotorComponent::Unk7F0BB158() { return 0; }

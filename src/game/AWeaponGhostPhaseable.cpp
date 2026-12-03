@@ -29,11 +29,7 @@ AWeaponGhostPhaseable::AWeaponGhostPhaseable(const TPString8 &a_rModelName)
         m_pUnk04 = pManager->Unk7F05F25C(oName);
     }
     m_pUnk04->Unk7F05D870();
-    {
-        TINT iFlags = m_pUnk04->m_uiUnk14;
-        iFlags &= ~8;
-        m_pUnk04->m_uiUnk14 = (TUINT8)iFlags;
-    }
+    m_pUnk04->m_uiUnk14 &= ~8;
     m_pUnk04->Unk7F05C808();
     m_pUnk04->Unk7F05C010(1);
     m_pUnk18 = new TUnk7F069724();
@@ -58,9 +54,7 @@ void AWeaponGhostPhaseable::Unk7F1940D4(TBOOL a_bUnk)
     if (m_bUnk10 == TFALSE) {
         TINT iUnk14 = 0x41;
         AModelInstance *pModel = m_pUnk04;
-        TINT iFlags = pModel->m_uiUnk14;
-        iFlags &= ~8;
-        pModel->m_uiUnk14 = (TUINT8)iFlags;
+        pModel->m_uiUnk14 &= ~8;
         ((TUnk7F069724 *)m_pUnk18)->m_iUnk04 = a_bUnk;
         m_iUnk14 = iUnk14;
     }
@@ -68,9 +62,7 @@ void AWeaponGhostPhaseable::Unk7F1940D4(TBOOL a_bUnk)
         TINT iValue = 1;
         TINT iUnk14 = 0x10;
         AModelInstance *pModel = m_pUnk04;
-        TINT iFlags = pModel->m_uiUnk14;
-        iFlags |= 8;
-        pModel->m_uiUnk14 = (TUINT8)iFlags;
+        pModel->m_uiUnk14 |= 8;
         ((TUnk7F069724 *)m_pUnk18)->m_iUnk04 = iValue;
         m_iUnk14 = iUnk14;
     }

@@ -71,7 +71,7 @@ void AWeaponBubbleWand::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     m_pUnk04->Unk7F05C25C(m_iUnk10, oMatrix);
     TVector4 vTranslation = oMatrix.GetTranslation();
     oMatrix = static_cast<ANTWorldEntity *>(m_pEntity)->Unk7F083F24();
-    oMatrix.GetTranslation() = vTranslation;
+    oMatrix.SetTranslation(vTranslation);
     TVector4 vOffset = *m_pUnk1C->Unk7F084640();
     vOffset.x = 0.0f;
     TVector4 vPosition = vOffset;

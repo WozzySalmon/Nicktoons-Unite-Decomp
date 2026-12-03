@@ -448,11 +448,8 @@ void APropPickupable::Unk84(TINT a_iUnk)
         AModelInstance *pModel = oModel;
         if (iFlag)
             pModel->m_uiUnk14 |= 8;
-        else {
-            TINT iBits = pModel->m_uiUnk14;
-            iBits &= ~8;
-            pModel->m_uiUnk14 = (TUINT8)iBits;
-        }
+        else
+            pModel->m_uiUnk14 &= ~8;
     }
     if (a_iUnk == 1) {
         m_pUnk20->m_iUnk38 = 0x10;

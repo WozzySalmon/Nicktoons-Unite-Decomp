@@ -242,7 +242,9 @@ public:
     // APropDoorTrigger's slot 43 copies this pooled string and compares it
     // with the door's "PermanentTrigger" property.
     TPString8 m_strUnkB4;          // 0xB4
-    TUINT8 m_ucUnkB8;               // 0xB8: bit 6 is set/cleared by AGiantClamSchedule
+    // 0xB8: flag bits (bit 6 is set/cleared by AGiantClamSchedule). A signed
+    // byte: clearing a bit (`&= ~0x20`) then gives the original's `rlwinm`.
+    TINT8 m_ucUnkB8;
     TUINT8 m_aUnkB9[0x3];           // 0xB9..0xBB
     TUnk7F0247A4 *m_pUnkBCList;     // 0xBC: second effect list
     TUnk7F0247A4 *m_pUnkC0List;     // 0xC0: third effect list

@@ -33,7 +33,9 @@ public:
     TINT m_iRefCount;       // 0x0
     TUnk7F2A7624 *m_pUnk04; // 0x4: the transform object a bone matrix is read from
     TGenericEmitter m_oEmitter8; // 0x8..0x13: AActor listens to this
-    TUINT8 m_uiUnk14;      // 0x14
+    // 0x14: flag bits. A signed byte: clearing a bit (`&= ~8`) then gives the
+    // original's `rlwinm` (an unsigned byte gives `andi.`).
+    TINT8 m_uiUnk14;
     TUINT8 m_aUnk15[0x3];  // 0x15..0x17
     TUnk7F022F6C *m_pUnk18; // 0x18
     TUINT8 m_aUnk1C[0x4];   // 0x1C..0x1F

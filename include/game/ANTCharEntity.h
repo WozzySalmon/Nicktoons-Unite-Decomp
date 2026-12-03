@@ -149,6 +149,11 @@ public:
     void Unk7F082720() __asm__("fn_7F082720");
     void Unk7F07B1D0() __asm__("fn_7F07B1D0");
     void Unk7F07F624() __asm__("fn_7F07F624");
+    // The state at 0x174 (the player characters' weapon). Read through the
+    // getter, `GetUnk174() == 0 || GetUnk174() == 1` keeps two compares as
+    // in ADanny's breakpoint handler (written on the member, GCC folds it
+    // into one unsigned compare).
+    TINT GetUnk174() const { return m_iUnk174; }
 
     TFLOAT m_fUnk150;        // 0x150
     TFLOAT m_fUnk154;        // 0x154

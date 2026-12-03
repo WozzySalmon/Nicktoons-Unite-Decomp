@@ -55,12 +55,7 @@ TBOOL AGiantClamSchedule::Unk7F1C0EC0(TINT a_iUnk)
         ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x3D, -1.0f);
         return TTRUE;
     case 0x5D:
-        // ProDG clears the bit in a 32-bit temporary, then stores the byte.
-        {
-            TINT iFlags = ((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8;
-            iFlags &= ~0x40;
-            ((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 = (TUINT8)iFlags;
-        }
+        ((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 &= ~0x40;
         ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x3E, -1.0f);
         return TTRUE;
     default:

@@ -14,6 +14,7 @@ public:
     TINT m_iUnk20;         // 0x20: the ghost-wail state
     TUINT8 m_aUnk24[0x4];  // 0x24..0x27
 
+    void Unk7F19431C() __asm__("fn_7F19431C");
     void Unk7F194364() __asm__("fn_7F194364");
     void Unk7F194370() __asm__("fn_7F194370");
     void Unk7F1947B4(TINT a_iUnk) __asm__("fn_7F1947B4");

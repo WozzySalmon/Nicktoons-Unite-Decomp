@@ -10900,12 +10900,41 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   secondary vtable). The source is in the original's function order;
   `Unk7F09C7FC`/`Unk7F0A772C` and the enemy-search callback
   (`TUnk7F095728::Unk1`) are inline, after the static initialiser.
-  - Not decompiled yet (empty, marked): the constructor past its first calls,
-    slots 6, 11, 25, 138, 140, 141 and 162.
-  - Near misses: the destructor (TUnk7F1E6BEC's vtable pointer is at 0xB0 in
-    the original, 0x70 here, as in ABob); `Unk7F0A76F8` (ProDG folds
-    `x == 0 || x == 1` into one unsigned compare, the original compares
-    twice; a switch gives a range check instead).
+  - Every function is now written. The constructor, slots 6, 11, 25 and 138
+    and `Unk7F0A76F8` verify. Left: slot 140 (`Unk7F07BB8C`, 559
+    instructions), slot 141 (`Unk7F07C86C`) and `Unk7F0A76E4` differ only
+    where the original loads the high half of a float constant (`lis rN`
+    into a saved register) before the motor's `Unk11()` call and the `lfs`
+    after it; a constant in the condition, a local float and an inline
+    helper taking the constant all give other code. `Unk7F0A7724` is the
+    `s_strAmusing` naming below.
+  - What made them match: `x == 0 || x == 1` on `m_iUnk174` compares twice
+    when written with the new inline getter (`GetUnk174() == 0 ||
+    GetUnk174() == 1`); `m_oComponents.GetBehaviour()` (new) keeps
+    `this + 0x9C` in a saved register; slot 6 reads the possessed entity
+    through a local (`TUnk7F0AEAF8 *pPossessed = m_pUnk44C;` and a
+    `const TVector4 &` to its translation) and casts to the enemy with a
+    local `AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk44C - 0x10)` (the
+    same cast written inline loads the vtable before subtracting); the
+    constructor's `&lbl_801970F8`/`&lbl_80196F48` need `TPString8`
+    declarations (r13-relative) instead of arrays; the two hand vectors are
+    declared before the model blocks (AVlad's `GetTranslation(TVector4 &)`);
+    the constant 0.15f written twice (not a local) is loaded once after the
+    call into f31.
+  - Store order: with independent stores the scheduler moves the first
+    source store to the end (`m_iUnk31C = 0; m_iUnk56C = 0; m_iUnk570 = 1;
+    m_fUnk574 = 0.25f;` comes out as 0x56C, 0x570, 0x574, 0x31C).
+  - Shared changes: `AMotorComponent::Unk7F0BB14C` (slot 28) takes the delta
+    time as a second argument (every caller passes f1: AActorComponent and
+    APlayerInputComponent their delta time, AGhostPirate 0.7f);
+    `AGndMotorComponent` gained slot 48 (`fn_7F0BAC48`, stores `!a_iUnk` at
+    0x140); `TUnk7F19428C::Unk7F19431C`; `TVector2::operator*(TFLOAT)`;
+    `AModelInstance::m_uiUnk14` and `ANTWorldEntity::m_ucUnkB8` are signed
+    bytes (`TINT8`): clearing a bit then gives the original's `rlwinm`, so
+    the 32-bit temporaries in AWeaponGhostPhaseable, AGiantClamSchedule and
+    APropPickupable became plain `&= ~8`.
+  - Near miss: the destructor (TUnk7F1E6BEC's vtable pointer is at 0xB0 in
+    the original, 0x70 here, as in ABob).
   - `Unk7F0A76E8` now verifies: both vectors are declared before the model
     blocks and filled with `oMatrix.GetTranslation(vRight)` (see AVlad's
     note), and `m_iUnk31C = 2` is written before `m_iUnk56C = 1`.
@@ -12485,4 +12514,4 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
 ## AJimmy destructor, AWeaponBubbleWand's bubble
 
 - `AJimmy::~AJimmy` is written (code matches; the `$$` on its vtable loads is the vtable's contents: the original `_vt.6AJimmy` has about 15 overrides (slots 162-199, fn_7F0989xx-fn_7F09A1xx) the source does not declare yet). It deletes the shield, the stars, the ribbon and the four weapons at 0x548, 0x550, 0x54C and 0x554 (`AJimmy.h` now names 0x548-0x550 as `AWeapon *`). `lbl_80057720`/`lbl_80057D68` are renamed `_vt.6AJimmy`/`_vt.6AJimmy.7TObject` (the destructor stores them).
-- `AWeaponBubbleWand::Unk7F18D078` (slot 13) is written and verifies: it puts a bubble bomb (`TUnk7F1277E8::Unk7F12792C`) in front of the nozzle unless `Unk7F18D4F8` finds ground. It passes its state to the bomb's slot 92, so `APropBomb::Unk92` now takes a `TINT` (unused; renamed `Unk92__9APropBombi`). `Unk7F18D47C` takes the wand's matrix (ABob passes it in r4; renamed `...RC9TMatrix44`) and verifies. `Unk7F18BA0C` is 103 vs 102: the final `oMatrix.GetTranslation() = vTranslation` copy reads the source through a pointer register where the original uses r1 offsets.
+- `AWeaponBubbleWand::Unk7F18D078` (slot 13) is written and verifies: it puts a bubble bomb (`TUnk7F1277E8::Unk7F12792C`) in front of the nozzle unless `Unk7F18D4F8` finds ground. It passes its state to the bomb's slot 92, so `APropBomb::Unk92` now takes a `TINT` (unused; renamed `Unk92__9APropBombi`). `Unk7F18D47C` takes the wand's matrix (ABob passes it in r4; renamed `...RC9TMatrix44`) and verifies. `Unk7F18BA0C` is 102 vs 102 with 3 differences: the translation copy is OpenBarnyard's `oMatrix.SetTranslation(vTranslation)` (now in `TMatrix44.h`; the plain `GetTranslation() = v` read the source through a pointer register), and what is left is that the original computes `&vPosition` again for `TransformVector` where ours reuses a saved register.

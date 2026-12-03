@@ -99,7 +99,7 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
             fScale = 10.0f;
         if (iState != 0xB && iState != 0x81) {
             TVector2 oMove(m_vUnk1C.x * fScale, m_vUnk1C.y * fScale);
-            ((AMotorComponent *)m_pUnk18)->Unk7F0BB14C(oMove);
+            ((AMotorComponent *)m_pUnk18)->Unk7F0BB14C(oMove, a_fDeltaTime);
         }
 
         switch (iState) {

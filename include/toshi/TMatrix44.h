@@ -139,6 +139,7 @@ public:
     // the vector's stack slot comes before a model reference taken in a
     // block between the declaration and the copy (AVlad).
     void GetTranslation(TVector4 &a_rOut) const { a_rOut = AsBasisVector4(BASISVECTOR_TRANSLATION); }
+    void SetTranslation(const TVector4 &a_rTranslation) { AsBasisVector4(BASISVECTOR_TRANSLATION) = a_rTranslation; }
     // OpenBarnyard's TMatrix44 has these too; the first three floats of a
     // row are a TVector3.
     TVector3 &AsBasisVector3(BASISVECTOR a_iIndex) { return *(TVector3 *)((TUINT8 *)this + a_iIndex * 0x10); }

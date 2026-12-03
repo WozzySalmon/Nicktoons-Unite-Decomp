@@ -391,6 +391,23 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   (`t.m_eType != ...`), GCC folds the adjacent constants into `subi; cmplwi 1`;
   through the inline getter (`t.GetType() != ...`) it keeps two `cmpwi`/`beq`
   (`PPropertyReader::LoadPropertyName`).
+- **Clearing a bit in a byte (`lbz; rlwinm rD,rS,0,29,27; stb`):** `b &= ~8`
+  on a `signed char` member keeps the 32-bit mask (`rlwinm`); on an
+  `unsigned char` GCC narrows it to `andi. 0xF7`. Setting (`ori`) and testing
+  (`andi.`, `clrlwi`) are the same for both. `AModelInstance::m_uiUnk14` and
+  `ANTWorldEntity::m_ucUnkB8` are `TINT8` for this.
+- **Store order of independent member stores:** the scheduler tends to move
+  the first source store to the end: `a = 0; b = 0; c = 1;` comes out as
+  `b, c, a`. Write the original's last store first (ADanny).
+- **A downcast pointer through a local:** `AEnemy *p = (AEnemy *)((TUINT8 *)q
+  - 0x10); p->Virtual();` gives `subi r3,r3,0x10; lwz r9,0x24(r3)`; the same
+  cast inline in the call loads the vtable from `q` first (`lwz r9,0x14(r3);
+  addi r3,r3,-16`).
+- **Unsolved: the high half of a float constant hoisted before a call**
+  (`lis rN,K@ha` into a saved register before a virtual call, `lfs f0,K@l(rN)`
+  after it, the constant compared with the call's result). Seen in ADanny
+  (three functions) and a HUD constructor. A local float or an inline helper
+  taking the constant gets a saved FPR and loads the whole constant early.
 
 ## GUI classes (units 0x7F2ABEBC-0x7F2AF4A0)
 

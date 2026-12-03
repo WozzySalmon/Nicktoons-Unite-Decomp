@@ -64,7 +64,7 @@ void AActorComponent::Unk9(TFLOAT a_fDeltaTime)
                 break;
             pNode = pNode->Next();
         }
-        pFound->Unk7F0BB14C(oDelta);
+        pFound->Unk7F0BB14C(oDelta, a_fDeltaTime);
     }
 }
 
