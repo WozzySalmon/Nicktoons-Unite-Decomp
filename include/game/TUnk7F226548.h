@@ -5,6 +5,8 @@
 #include "toshi/TArray.h"
 #include "toshi/TVector4.h"
 #include "toshi/TString8.h"
+#include "toshi/TVector2.h"
+#include "game/TUnk7F221854Batch.h"
 
 // A family of particle-system classes in .vmtext 0x7F221854-0x7F22C128: no
 // TClass, no RTTI strings, a vtable pointer after the data (0x2C bytes in the
@@ -265,12 +267,16 @@ public:
     virtual TBOOL IsType(const TString8 &a_rName) = 0;               // slot 15
     virtual TUnk7F221854 *Create() = 0;                              // slot 16
     virtual TINT GetType() = 0;                                      // slot 17
-    virtual TINT Unk18() __asm__("fn_7F2220EC");                     // slot 18: 0
-    virtual void Unk19() __asm__("fn_7F2220F4");                     // slot 19
+    virtual void *Unk18() __asm__("fn_7F2220EC");                    // slot 18: 0 (the effect classes return a list node)
+    virtual void Unk19(void *a_pNode) __asm__("fn_7F2220F4");          // slot 19: ignores its argument (the effect classes take the list node)
 
     // Tests the sphere of radius a_fRadius round a_pvPosition against the
     // camera's frustum planes.
     TBOOL Unk7F222040(TFLOAT a_fRadius, const TVector4 *a_pvPosition) __asm__("fn_7F222040");
+
+    // Texture coordinates of frame a_uiFrame of a sprite sheet laid out as
+    // a_iLayout, into four corners (TUnk7F221854.h declares it too).
+    void GetFrameUVs(TVector2 *a_pUV0, TVector2 *a_pUV1, TVector2 *a_pUV2, TVector2 *a_pUV3, TUINT a_uiFrame, TINT a_iLayout) __asm__("fn_7F22190C");
 
     TUINT16 m_usCount;     // 0x0
     TUINT16 m_usUnk2;      // 0x2

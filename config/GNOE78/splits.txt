@@ -3301,7 +3301,11 @@ game/Unk7F21C73C.cpp:
 	.dtors      start:0x7F3158CC end:0x7F3158D0
 
 game/Unk7F21FFD0.cpp:
-	.vmtext     start:0x7F21FFD0 end:0x7F221854
+	.vmtext     start:0x7F21FFD0 end:0x7F2204E4
+	.rodata     start:0x800A5558 end:0x800A56E0
+
+game/Unk7F2204E4.cpp:
+	.vmtext     start:0x7F2204E4 end:0x7F221854
 	.ctors      start:0x7F315024 end:0x7F315028
 	.dtors      start:0x7F3158D0 end:0x7F3158D4
 
