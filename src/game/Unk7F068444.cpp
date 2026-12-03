@@ -1,0 +1,119 @@
+// Unit 0x7F068444-0x7F069444: the collision object (TUnk7F068444).
+#include <new>
+#include "game/AAINetwork.h"
+#include "game/ACameraCollisionEdge.h"
+#include "game/AApplication.h"
+#include "game/AGUITextureFactory.h"
+#include "game/ALoadingScreenState.h"
+#include "game/ASkinShader.h"
+#include "game/ANTEntityManager.h"
+#include "game/ASSeqController.h"
+#include "game/TUnk80195AE0.h"
+#include "game/TUnk80195C20.h"
+#include "game/TUnk80195C50.h"
+#include "game/TUnk80195D14.h"
+#include "game/TUnk80195D30.h"
+#include "game/ANTCharEntity.h"
+#include "game/APropPlatform.h"
+#include "game/ATerrainInterface.h"
+#include "toshi/TRenderInterface.h"
+#include "game/TUnk7F06A114.h"
+#include "game/TUnk7F068444.h"
+#include "game/TUnk7F069A64.h"
+#include "game/TUnk7F069E78.h"
+#include "game/TUnk7F1808E0Base.h"
+#include "game/TUnk801958E8.h"
+#include "toshi/TMath.h"
+#include "toshi/TDebug.h"
+#include "toshi/TMemory.h"
+#include "toshi/TModel.h"
+#include "toshi/PPropertyReader.h"
+#include "toshi/TPlane.h"
+#include "toshi/TPString8Static.h"
+#include "toshi/TSkeleton.h"
+#include "toshi/TStringManager.h"
+
+// The mesh a_i of the list's set, with the offset first in the address
+// as the original has it.
+#define MESH(a_i) (*(TUnk7F06741C **)((a_i) * 4 + (TUINT)m_pSet->GetMeshes()))
+
+
+extern const TFLOAT lbl_8004FE64[];
+extern const TFLOAT lbl_8004FE68[];
+extern const TFLOAT lbl_8004FE6C[];
+extern const TFLOAT lbl_8004FFA0[];
+extern const TFLOAT lbl_80050094[];
+extern const TFLOAT lbl_80050090[];
+extern const TFLOAT lbl_801984F0;
+extern const TFLOAT lbl_80050088[];
+extern const TFLOAT lbl_8005008C[];
+extern const TFLOAT lbl_80050420[];
+void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
+
+TUnk7F068444::TUnk7F068444(TObject *a_pOwner, TINT a_iUnk)
+{
+    m_vUnk10 = TVector4::VEC_ZERO;
+    m_vUnk20 = TVector4::VEC_ZERO;
+    m_iUnk38 = a_iUnk;
+    m_pUnk34 = a_pOwner;
+    m_pList = TNULL;
+    if (a_pOwner->IsA(&ATerrainSection::ms_oClass) || m_pUnk34->IsA(&ACameraCollisionEdge::ms_oClass)) {
+        m_iUnk3C = 0;
+    } else if (m_pUnk34->IsA(&ANTCharEntity::ms_oClass)) {
+        m_iUnk3C = 2;
+    } else {
+        TBOOL bWorld = m_pUnk34->IsA(&ANTWorldEntity::ms_oClass);
+        if (bWorld)
+            m_iUnk3C = 1;
+        else
+            m_iUnk3C = bWorld;
+    }
+}
+
+TUnk7F068444::~TUnk7F068444() {}
+
+// The box swept against the world: a plain box test, or the list's meshes
+// when the entity has a list. The argument names are those of the header
+// (APickup2's call); the box test reads the 2nd as the half size and the 5th
+// as the normal output.
+TINT TUnk7F068444::Unk7F068608(const TVector4 &a_rEnd, void *a_pUnk, const TVector4 &a_rDirection,
+                               const TFLOAT *a_pDistance, const TVector4 &a_rVelocity, TFLOAT a_fUnk,
+                               TVector4 *a_pOut, TINT a_iUnk, TINT a_iStack)
+{
+    TINT iResult;
+    if (m_pList == TNULL) {
+        iResult = TMath::SweptAABBVsAABB(a_rEnd, *(const TVector4 *)a_pUnk, a_rDirection, m_vUnk10, m_vUnk20,
+                                         *(TFLOAT *)a_pDistance, lbl_8004FE64[0], (TVector4 *)&a_rVelocity);
+    } else {
+        iResult = m_pList->Unk7F068068((TINT)&a_rEnd, (TINT)a_pUnk, (TINT)&a_rDirection, (TINT)a_pDistance,
+                                       (TINT)&a_rVelocity, a_fUnk, (TINT)a_pOut, a_iUnk, a_iStack);
+    }
+    return iResult;
+}
+
+TBOOL TUnk7F068444::Unk7F068684(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance, TINT a_iUnk)
+{
+    TBOOL bResult;
+    if (m_pList == TNULL)
+        bResult = TMath::RayVsAABB(a_rOrigin, a_rDirection, m_vUnk10, m_vUnk20, a_rDistance);
+    else
+        bResult = m_pList->Unk7F067F1C((TINT)&a_rOrigin, (TINT)&a_rDirection, (TINT)&a_rDistance, a_iUnk);
+    return bResult;
+}
+
+
+TBOOL TUnk7F068444::Unk7F0686D8(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance,
+                                void *a_pHits, TINT a_iUnk)
+{
+    TBOOL bResult;
+    if (m_pList != TNULL) {
+        bResult = m_pList->Unk7F067E60((TINT)&a_rOrigin, (TINT)&a_rDirection, (TINT)&a_rDistance, (TINT)a_pHits, a_iUnk);
+        if (bResult && (TUINT)(m_iUnk3C - 1) <= 1)
+            ((TUnk7F063540Hits *)a_pHits)->Unk7F069710()->m_iUnk10 = (TINT)(ANTWorldEntity *)m_pUnk34;
+    } else {
+        bResult = TMath::RayVsAABB(a_rOrigin, a_rDirection, m_vUnk10, m_vUnk20, a_rDistance);
+        if (bResult && (TUINT)(m_iUnk3C - 1) <= 1)
+            ((TUnk7F063540Hits *)a_pHits)->Unk7F00FCAC()->m_iUnk10 = (TINT)(ANTWorldEntity *)m_pUnk34;
+    }
+    return bResult;
+}

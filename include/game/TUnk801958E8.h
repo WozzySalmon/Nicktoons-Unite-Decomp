@@ -26,6 +26,8 @@ class ANTWorldEntity;
 class TUnk7F068444List : public T2GenericDList {
 public:
     struct Iterator {
+        Iterator() {}
+        Iterator(T2GenericDList::Node *a_pNode) : m_pNode(a_pNode) {}
         ~Iterator() {}
         TBOOL operator!=(const Iterator &a_rOther) const { return m_pNode != a_rOther.m_pNode; }
         void operator++(int) { m_pNode = m_pNode->m_pNext; }
@@ -36,7 +38,16 @@ public:
     void PushBack(TUnk7F068444 *a_pItem) __asm__("fn_7F064A08");
 };
 
-class TUnk801958E8 {
+class TUnk801958E8;
+
+// The empty base that stores the object in lbl_801958E8 before the vtable
+// pointer is set (the address-named static can't be TSingleton's own).
+class TUnk801958E8Singleton {
+public:
+    TUnk801958E8Singleton();
+};
+
+class TUnk801958E8 : public TUnk801958E8Singleton {
 public:
     TUnk801958E8();
     virtual ~TUnk801958E8();
@@ -45,7 +56,6 @@ public:
     // Collects the collision objects a query box touches (the query record's
     // layout is in game/Unk7F062D44.cpp).
     void Unk7F064734(void *a_pCache, void *a_pQuery, TINT a_iUnk) __asm__("fn_7F064734");
-    TINT m_iUnk0;                     // 0x0
     TUnk7F068444List m_oList;         // 0x4: every collision object; the vptr is at 0xC
 
     // The collision search. r4 is the start, r5 the filter vector built by
@@ -87,6 +97,12 @@ public:
 
     static TUnk801958E8 *ms_pSingleton __asm__("lbl_801958E8");
 };
+
+inline TUnk801958E8Singleton::TUnk801958E8Singleton()
+{
+    TUnk801958E8::ms_pSingleton = static_cast<TUnk801958E8 *>(this);
+}
+
 
 
 // The trace returns a list of 0x14-byte records. Each record has a four-word
