@@ -554,9 +554,10 @@ void T2GUIFont::DrawTextSingleLine(const TWCHAR *a_wszText, TINT a_iTextLength, 
     pRenderer->Unk11(a_iColour);
     TFLOAT fXToUV = 1.0f / pRenderer->GetWidth(m_pMaterial);
     TFLOAT fYToUV = 1.0f / pRenderer->GetHeight(m_pMaterial);
-    for (TINT i = 0; i < a_iTextLength; i++, a_wszText++) {
+    const TWCHAR *pChar = a_wszText;
+    for (TINT i = 0; i < a_iTextLength; i++, pChar++) {
         T2GUIFontDef *pDef = m_pFontDef;
-        TUINT uiChar = *a_wszText;
+        TUINT uiChar = *pChar;
         if (uiChar >= pDef->m_uiMinCharacter && uiChar <= pDef->m_uiMaxCharacter) {
             TINT iIndex = pDef->m_pCharactersMap[uiChar - pDef->m_uiMinCharacter];
             if (iIndex >= 0) {
