@@ -15,15 +15,56 @@ class AParticle;
 
 extern TPString8 lbl_80197168 __asm__("lbl_80197168");
 
-// The manager of particle effects (its unit is still the original's code).
-// Only the function that creates an effect is known here; its name and the
-// other arguments are unknown, so they keep their address names.
-class TUnk7F21D4E8 {
+// The node types of the manager's lists (defined in game/Unk7F21863C.cpp).
+class TUnkFxNodeA;
+class TUnkFxNodeB;
+class TUnkFxNodeC;
+class TUnkFxNodeD;
+class TUnkFxObjD;
+class TUnkFxObjC;
+class TUnk7F21D4E8;
+
+// An int that starts at 0 when its owner is made.
+struct TUnkFxZero {
+    TUnkFxZero() { m_iValue = 0; }
+    TINT m_iValue;
+};
+
+// An empty first base: its constructor stores the object's address in the
+// singleton before the lists are built, and the destructor clears it after
+// they are gone.
+class TUnk7F21D4E8Singleton {
 public:
+    inline TUnk7F21D4E8Singleton(TUnk7F21D4E8 *a_pManager);
+    inline ~TUnk7F21D4E8Singleton();
+};
+
+// The manager of particle effects (0x160 bytes; AApplication.h's
+// TUnk7F21C7A0 is the same object). Most of its unit is in
+// game/Unk7F21863C.cpp; the other functions keep their address names.
+class TUnk7F21D4E8 : public TUnk7F21D4E8Singleton {
+public:
+    TUnk7F21D4E8() __asm__("fn_7F21C7A0");
+    ~TUnk7F21D4E8();
+    // Look a list's entry up by name (TNULL: none).
+    TUnkFxNodeB *Unk7F21D160(const TCHAR *a_szName) __asm__("fn_7F21D160");
+    // The object of the a_iIndex-th entry of the list at 0x68.
+    TUnkFxObjD *Unk7F21D120(TINT a_iIndex) __asm__("fn_7F21D120");
+    // The a_iIndex-th entry of the list at 0x24.
+    TUnkFxNodeB *Unk7F21D1F4(TINT a_iIndex) __asm__("fn_7F21D1F4");
+    // The object of the entry with this name in the list at 0x68, as a number.
+    TINT Unk7F21D230(const TCHAR *a_szName) __asm__("fn_7F21D230");
+    void Unk7F21DC90() __asm__("fn_7F21DC90");
+    void Unk7F21E78C() __asm__("fn_7F21E78C");
+    void Unk7F21FB20() __asm__("fn_7F21FB20");
+    void Shutdown() __asm__("fn_7F21F254");
     AParticleSystemGeneric *Unk7F21D4E8(const TPString8 &a_rName, const TVector4 &a_rcPosition, const TVector4 &a_rcDirection, TBOOL a_bUnk) __asm__("fn_7F21D4E8");
     // APickupSolid looks up an effect by name and then a bone inside it.
-    void *Unk7F21D3C0(const TCHAR *a_szName, TBOOL a_bUnk) __asm__("fn_7F21D3C0");
-    TINT Unk7F21D230(const TCHAR *a_szName) __asm__("fn_7F21D230");
+    TUnkFxObjC *Unk7F21D3C0(const TCHAR *a_szName, const TCHAR *a_szPart) __asm__("fn_7F21D3C0");
+    // The entry of the list at 0x68 that holds this object.
+    TUnkFxNodeD *Unk7F21EA54(TUnkFxObjD *a_pObj) __asm__("fn_7F21EA54");
+    // Puts a finished effect back in its home list.
+    void Unk7F21D598(TUnkFxNodeC *a_pNode) __asm__("fn_7F21D598");
     // Takes back a particle (AParticleEmitter's destructor passes each of
     // its particles to it).
     // Hands out a free particle, or TNULL (AParticleEmitter::Unk7F233E44).
@@ -32,16 +73,38 @@ public:
     // Which kind of effect a type name is (0 to 4, 1 when unknown).
     TINT Unk7F21C73C(const TPString8 &a_rName) __asm__("fn_7F21C73C");
 
-    TUINT8 m_aUnk00[0x58];
+    TNodeList<TUnkFxNodeA> m_oListA4;      // 0x04
+    TNodeList<TUnkFxNodeA> m_oListA14;     // 0x14
+    TNodeList<TUnkFxNodeB> m_oListB24;     // 0x24
+    TNodeList<TUnkFxNodeC> m_oListC34;     // 0x34
+    TNodeList<TUnkFxNodeC> m_oListC44;     // 0x44
+    TUnkFxZero m_oUnk54;                   // 0x54
     TNodeList<AParticle> m_oFreeParticles; // 0x58
-    TUINT8 m_aUnk68[0xF0 - 0x68];
+    TNodeList<TUnkFxNodeD> m_oListD68;     // 0x68
+    TUnkFxZero m_oUnk78;                   // 0x78
+    TUINT8 m_aUnk7C[4];
+    TVector4 m_avUnk80[6];                 // 0x80: the six axis directions
+    TUINT8 m_aUnkE0[0x10];
     TVector4 m_vUnkF0;   // 0xF0: the four corners of a flat particle
     TVector4 m_vUnk100;  // 0x100
     TVector4 m_vUnk110;  // 0x110
     TVector4 m_vUnk120;  // 0x120
+    TUINT8 m_aUnk130[0x20];
+    TFLOAT m_fUnk150;    // 0x150
+    TUINT8 m_aUnk154[0xC];
 
     static TUnk7F21D4E8 *ms_pSingleton __asm__("lbl_80195DF0");
 };
+
+inline TUnk7F21D4E8Singleton::TUnk7F21D4E8Singleton(TUnk7F21D4E8 *a_pManager)
+{
+    TUnk7F21D4E8::ms_pSingleton = a_pManager;
+}
+
+inline TUnk7F21D4E8Singleton::~TUnk7F21D4E8Singleton()
+{
+    TUnk7F21D4E8::ms_pSingleton = TNULL;
+}
 
 // The object at AAnimationBreakpointParticles+0x8. Its three functions only
 // need that address, so their names are their addresses.
