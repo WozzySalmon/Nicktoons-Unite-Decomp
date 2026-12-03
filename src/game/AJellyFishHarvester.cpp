@@ -818,7 +818,7 @@ TClass AJellyFishHarvester::ms_oClass("AJellyFishHarvester", &AEnemyBoss::ms_oCl
                                       AJellyFishHarvester::DeinitialiseClass, 0x10000,
                                       sizeof(AJellyFishHarvester), 16);
 
-void AJellyFishHarvester::Unk7F07A364() {}
+void AJellyFishHarvester::Unk7F07A364(TFLOAT a_fDeltaTime) {}
 TINT AJellyFishHarvester::Unk145() { return 0xC; }
 TFLOAT AJellyFishHarvester::Unk7F0C3D00() { return m_fUnk430; }
 TFLOAT AJellyFishHarvester::Unk7F07FAA4() { return s_fUnk80067B08; }

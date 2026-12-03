@@ -221,9 +221,9 @@ void ABob::Unk7F079990()
 {
     ANTCharEntity::Unk7F079990();
 }
-void ABob::Unk7F07A364()
+void ABob::Unk7F07A364(TFLOAT a_fDeltaTime)
 {
-    ANTCharEntity::Unk7F07A364();
+    ANTCharEntity::Unk7F07A364(a_fDeltaTime);
     ((AWeapon *)m_pUnk548)->Unk7F18B468()->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
     TFLOAT fScale = m_fUnk240; ((AWeaponFoamGloves *)m_pUnk550)->Unk7F190778(fScale);
     ((AWeapon *)m_pUnk554)->Unk7F18B468()->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);

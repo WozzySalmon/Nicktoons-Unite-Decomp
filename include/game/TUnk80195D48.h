@@ -6,6 +6,7 @@
 // its owner) to fn_7F1D9898 with 2 and 0.
 class TUnk80195D48 {
 public:
+    void Unk7F1D9818(void *a_pOwner) __asm__("fn_7F1D9818");
     void Unk7F1D9870(void *a_pOwner) __asm__("fn_7F1D9870");
 
     static TUnk80195D48 *ms_pSingleton __asm__("lbl_80195D48");

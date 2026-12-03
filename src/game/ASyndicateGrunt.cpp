@@ -619,7 +619,7 @@ void ASyndicateGrunt::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_p
         m_oComponents.m_pMotor->Unk7F0B94C8();
         if (Unk7F084688() == 0) {
             if (pEntity->m_iUnk2B4 != 1)
-                Unk7F079918(pEntity, 1);
+                ::Unk7F079918(pEntity, 1);
             else
                 Unk7F084810(2, -1.0f);
         }
@@ -630,7 +630,7 @@ void ASyndicateGrunt::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_p
                 if (pEntity->m_iUnk2B4 != 0)
                     Unk7F084810(2, -1.0f);
                 else
-                    Unk7F079918(pEntity, 1);
+                    ::Unk7F079918(pEntity, 1);
             }
         }
     }

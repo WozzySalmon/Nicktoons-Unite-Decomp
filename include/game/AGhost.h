@@ -39,7 +39,7 @@ public:
     virtual TFLOAT Unk7F080494(); // slot 115
     virtual void Unk7F0804C0(); // slot 120
     virtual void Unk7F0804C4(); // slot 121
-    virtual void Unk7F07A364(); // slot 132
+    virtual void Unk7F07A364(TFLOAT a_fDeltaTime); // slot 132
     virtual void Unk7F07C2F0(TINT a_iUnk); // slot 133
     virtual void *Unk7F079730(); // slot 134
     virtual void Unk7F0797A4(); // slot 136

@@ -254,9 +254,9 @@ TBOOL AGhost::Unk7F0D7F5C()
     return TFALSE;
 }
 
-void AGhost::Unk7F07A364()
+void AGhost::Unk7F07A364(TFLOAT a_fDeltaTime)
 {
-    GHOST_CHAR->ANTCharEntity::Unk7F07A364();
+    GHOST_CHAR->ANTCharEntity::Unk7F07A364(a_fDeltaTime);
     AModelInstance *pModel = m_pUnk400->Unk7F18B468();
     TFLOAT fScale = GHOST_CHAR->m_fUnk240;
     pModel->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);

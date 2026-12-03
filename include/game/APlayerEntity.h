@@ -40,7 +40,7 @@ public:
     virtual void Unk7F084654() __asm__("fn_7F09B544"); // slot 35
     virtual TINT Unk7F0846AC() __asm__("fn_7F0A76DC"); // slot 50
     virtual TINT Unk7F0803B0() __asm__("fn_7F0A7658"); // slot 82
-    virtual void Unk7F07DB44() __asm__("fn_7F0A4EBC"); // slot 83
+    virtual TBOOL Unk7F07DB44(TINT a_iUnk) __asm__("fn_7F0A4EBC"); // slot 83
     virtual TBOOL Unk7F07DB8C() __asm__("fn_7F0A7680"); // slot 84
     virtual TINT Unk7F0803D4() __asm__("fn_7F0A7624"); // slot 94
     virtual TINT Unk7F08045C() __asm__("fn_7F0A763C"); // slot 97

@@ -55,7 +55,7 @@ public:
 
     virtual TBOOL Unk7F080388() __asm__("fn_7F080388"); // slot 81: AGameState tests it before adding a controller
     virtual TINT Unk7F0803B0() __asm__("fn_7F0803B0"); // slot 82
-    virtual void Unk7F07DB44() __asm__("fn_7F07DB44"); // slot 83
+    virtual TBOOL Unk7F07DB44(TINT a_iUnk) __asm__("fn_7F07DB44"); // slot 83
     virtual TBOOL Unk7F07DB8C() __asm__("fn_7F07DB8C"); // slot 84: returns a tested value in AProjectileWaterBomb
     virtual void *Unk7F0803B8() __asm__("fn_7F0803B8"); // slot 85: AWeapon reads the result
     virtual TFLOAT Unk7F07FAA4() __asm__("fn_7F07FAA4"); // slot 86: the original returns f1 (60.0f here)
@@ -64,7 +64,7 @@ public:
     // fn_7F07EB78 reads the two vectors in r4/r5 and returns a 0/1 result
     // (AAIPathFinder's extra jump precondition).
     virtual TBOOL Unk7F07EB78(const TVector4 &a_rcStart, const TVector4 &a_rcGoal) __asm__("fn_7F07EB78"); // slot 89
-    virtual void Unk7F07EBF0() __asm__("fn_7F07EBF0"); // slot 90
+    virtual TBOOL Unk7F07EBF0(TObject *a_pOther) __asm__("fn_7F07EBF0"); // slot 90
     virtual TFLOAT Unk7F0803C0() __asm__("fn_7F0803C0"); // slot 91: returns 1.5f
     virtual TINT Unk7F0803CC() __asm__("fn_7F0803CC"); // slot 92: fn_7F0803CC returns the word at 0x164
     virtual TINT Unk7F07EB70(TINT) __asm__("fn_7F07EB70"); // slot 93: returns -1; ABob's maps 0x85/0x86 to 0x2B
@@ -72,13 +72,13 @@ public:
     virtual TINT Unk7F0803D4() __asm__("fn_7F0803D4"); // slot 94: no caller sets r4
     // fn_7F0803DC stores r4 at 0x174.
     virtual TBOOL Unk7F0803DC(TINT a_iState) __asm__("fn_7F0803DC"); // slot 95: returns 1
-    virtual void Unk7F07CB10() __asm__("fn_7F07CB10"); // slot 96
+    virtual void Unk7F07CB10(TFLOAT a_fScale) __asm__("fn_7F07CB10"); // slot 96
     virtual TINT Unk7F08045C() __asm__("fn_7F08045C"); // slot 97: APropBreakable subtracts its result
     virtual void Unk7F07DD00(TINT a_iUnk, const TVector4 *a_pUnk) __asm__("fn_7F07DD00"); // slot 98
     virtual void Unk7F07E24C() __asm__("fn_7F07E24C"); // slot 99
     virtual void Unk7F07E374() __asm__("fn_7F07E374"); // slot 100
     virtual void Unk7F07E49C() __asm__("fn_7F07E49C"); // slot 101
-    virtual void Unk7F07E5C4() __asm__("fn_7F07E5C4"); // slot 102
+    virtual void Unk7F07E5C4(TINT a_iState, const TVector4 &a_rcTarget) __asm__("fn_7F07E5C4"); // slot 102
     virtual void Unk7F07F1A4() __asm__("fn_7F07F1A4"); // slot 103
     virtual TBOOL Unk7F080464() __asm__("fn_7F080464"); // slot 104
     virtual TBOOL Unk7F08046C() __asm__("fn_7F08046C"); // slot 105
@@ -112,14 +112,14 @@ public:
     virtual TBOOL Unk7F07B170() __asm__("fn_7F07B170"); // slot 129: 0 in states 0-2 and 15-16, else 1
     virtual void Unk7F079A08() __asm__("fn_7F079A08"); // slot 130
     virtual void Unk7F079990() __asm__("fn_7F079990"); // slot 131
-    virtual void Unk7F07A364() __asm__("fn_7F07A364"); // slot 132
+    virtual void Unk7F07A364(TFLOAT a_fDeltaTime) __asm__("fn_7F07A364"); // slot 132
     virtual void Unk7F07C2F0(TINT a_iUnk = 0) __asm__("fn_7F07C2F0"); // slot 133 (fn_7F07C2F0 reads r4)
     virtual void *Unk7F079730() __asm__("fn_7F079730"); // slot 134: fn_7F0F7988 returns the new behaviour
     virtual void *Unk7F079814() __asm__("fn_7F079814"); // slot 135
     virtual void Unk7F0797A4() __asm__("fn_7F0797A4"); // slot 136
     virtual void *Unk7F079888() __asm__("fn_7F079888"); // slot 137
     virtual void Unk7F080534(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk) __asm__("fn_7F080534"); // slot 138: fn_7F07B334 passes the breakpoint (r4) and an entry's word at 0xC (r5); APhaseSoldier reads r4, the enemies r5
-    virtual void Unk7F080538() __asm__("fn_7F080538"); // slot 139
+    virtual void Unk7F080538(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry) __asm__("fn_7F080538"); // slot 139
     virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry) __asm__("fn_7F07BB8C"); // slot 140
     virtual void Unk7F07C86C(TFLOAT a_fDeltaTime) __asm__("fn_7F07C86C"); // slot 141
     // AGhostRat's override fn_7F0F7D64 tests r4, and its schedule passes 0
@@ -128,6 +128,14 @@ public:
     virtual TINT Unk7F080548() __asm__("fn_7F080548"); // slot 143
     virtual void Unk7F07BFF8(TFLOAT a_fDeltaTime) __asm__("fn_7F07BFF8"); // slot 144: reads f1
     void Unk7F07FAF0() __asm__("fn_7F07FAF0");
+    TINT Unk7F07CC04() __asm__("fn_7F07CC04");
+    void Unk7F07DBD4(TINT a_iState, TINT a_iSet, const TVector4 *a_pTarget) __asm__("fn_7F07DBD4");
+    TFLOAT Unk7F07E8F8() __asm__("fn_7F07E8F8");
+    TVector4 Unk7F07E9D4() __asm__("fn_7F07E9D4");
+    void Unk7F079918(TINT a_iForce) __asm__("fn_7F079918");
+    // The animation listener at 0x210 calls this (fn_7F07F624 connects it).
+    static TBOOL Unk7F07B314(void *a_pCaller, void *a_pOwner, void *a_pData) __asm__("fn_7F07B314");
+    TBOOL Unk7F07B334(AAnimationBreakpoint *a_pBreakpoint, class TUnk7F19D954Data *a_pList) __asm__("fn_7F07B334");
 
     // Component setup helpers (their code is in game/Unk7F0768D4.cpp).
     void Unk7F079494() __asm__("fn_7F079494");
@@ -159,21 +167,31 @@ public:
     TINT m_iUnk190;          // 0x190: set by AGiantClam
     TUINT8 m_aUnk194[0x18];  // 0x194..0x1AB
     TINT m_iUnk1AC;          // 0x1AC: decremented by AGhostRat's helper
-    TUINT8 m_aUnk1B0[0x74];  // 0x1B0..0x223
+    TUINT8 m_aUnk1B0[0x60];  // 0x1B0..0x20F
+    TGenericListener m_oListener210; // 0x210..0x223: the model's event listener
     void *m_pUnk224;          // 0x224
     TFLOAT m_fUnk228;        // 0x228
     TINT m_iUnk22C;          // 0x22C: set to 1 on a character in a death zone
-    TUINT8 m_aUnk230[0xC];   // 0x230..0x23B
-    TFLOAT m_fUnk23C;        // 0x23C
-    TFLOAT m_fUnk240;        // 0x240 (0x250 in AEnemy's 0x10-based entities)
-    TUINT8 m_aUnk244[0x280 - 0x244]; // 0x244..0x27F
+    TFLOAT m_fUnk230;        // 0x230: counted down by slot 132
+    TUINT8 m_aUnk234[4];     // 0x234..0x237
+    TFLOAT m_fUnk238;        // 0x238: the scale slot 132 starts from
+    TFLOAT m_fUnk23C;        // 0x23C: the scale it moves to
+    TFLOAT m_fUnk240;        // 0x240 (0x250 in AEnemy's 0x10-based entities): the current scale
+    TUINT8 m_aUnk244[0xC];   // 0x244..0x24F
+    TVector4 m_vUnk250;      // 0x250: the model's full-size scale
+    TFLOAT m_fUnk260;        // 0x260: the time spent scaling
+    TUINT8 m_aUnk264[0x270 - 0x264]; // 0x264..0x26F
+    TVector4 m_vUnk270;      // 0x270..0x27F: the offset to the target
     TINT m_iUnk280;          // 0x280: Jack clears it in slot 140
     TINT m_iUnk284;          // 0x284
     TUINT8 m_aUnk288[0x294 - 0x288]; // 0x288..0x293
     TINT m_iUnk294;          // 0x294: ACalamitousBehaviour tests it with m_iUnk180; ACrockerBehaviour's slot 14 reads it
     TUINT8 m_aUnk298[0x29C - 0x298]; // 0x298..0x29B
     TINT m_iUnk29C;          // 0x29C: APropPlayerTeleport tests it for Danny
-    TUINT8 m_aUnk2A0[0x14];  // 0x2A0..0x2B3
+    TUINT8 m_aUnk2A0[8];     // 0x2A0..0x2A7
+    TFLOAT m_fUnk2A8;        // 0x2A8
+    TFLOAT m_fUnk2AC;        // 0x2AC
+    TINT m_iUnk2B0;          // 0x2B0
     TINT m_iUnk2B4;          // 0x2B4: blocks AGhostRat's interrupt
     // The entity whose component list AGiantClam walks (its TObject
     // subobject is at +0x18); main's padding covered 0x2B8..0x2CF.

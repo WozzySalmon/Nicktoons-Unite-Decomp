@@ -463,9 +463,9 @@ TFLOAT ATimmy::Unk158()
     return TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk174;
 }
 
-void ATimmy::Unk7F07A364()
+void ATimmy::Unk7F07A364(TFLOAT a_fDeltaTime)
 {
-    ANTCharEntity::Unk7F07A364();
+    ANTCharEntity::Unk7F07A364(a_fDeltaTime);
     m_pWeapon554->Unk7F19BAB0(m_fUnk240);
     {
         TRef<AModelInstance> oModel(((AAnimatableObject *)m_pWeapon558->Unk6C())->GetModelRef());

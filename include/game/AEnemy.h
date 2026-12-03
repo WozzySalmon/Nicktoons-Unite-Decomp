@@ -60,7 +60,7 @@ public:
     virtual void Unk7F07E24C() __asm__("fn_7F0BEF34"); // slot 99
     virtual void Unk7F07E374() __asm__("fn_7F0BF040"); // slot 100
     virtual void Unk7F07E49C() __asm__("fn_7F0BF090"); // slot 101
-    virtual void Unk7F07E5C4() __asm__("fn_7F0BF0E0"); // slot 102
+    virtual void Unk7F07E5C4(TINT a_iState, const TVector4 &a_rcTarget) __asm__("fn_7F0BF0E0"); // slot 102
     virtual TBOOL Unk7F080464() __asm__("fn_7F0C08D0"); // slot 104
     virtual TBOOL Unk7F08046C() __asm__("fn_7F0C08D8"); // slot 105
     virtual TINT Unk7F080484() __asm__("fn_7F0C081C"); // slot 111: the original returns 1

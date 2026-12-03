@@ -22,7 +22,7 @@ public:
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F08461C(TINT a_iUnk); // slot 18
     virtual void Unk7F083C50(); // slot 22
-    virtual void Unk7F07A364(); // slot 132
+    virtual void Unk7F07A364(TFLOAT a_fDeltaTime); // slot 132
     virtual TINT Unk145(); // slot 145: returns 3
     virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
     virtual void Unk7F0C091C(); // slot 175

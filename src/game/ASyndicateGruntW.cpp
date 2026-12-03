@@ -84,9 +84,9 @@ void ASyndicateGruntW::Unk7F0BCCC0(TINT a_iUnk)
     ANTWorldEntityAnimated::Unk7F08461C(0);
 }
 
-void ASyndicateGruntW::Unk7F07A364()
+void ASyndicateGruntW::Unk7F07A364(TFLOAT a_fDeltaTime)
 {
-    ANTCharEntity::Unk7F07A364();
+    ANTCharEntity::Unk7F07A364(a_fDeltaTime);
     TFLOAT fUnk = m_fUnk240;
     AModelInstance *pModel = m_pModel430;
     pModel->m_vUnk20.Set(fUnk, fUnk, fUnk, 1.0f);
