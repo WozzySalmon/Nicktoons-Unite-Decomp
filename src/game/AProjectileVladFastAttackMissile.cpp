@@ -88,15 +88,15 @@ void AProjectileVladFastAttackMissile::Unk03(TFLOAT a_fDeltaTime)
     if (m_iUnk30 == 0)
         return;
     if (m_iUnk40)
-        Unk7F174EEC();
+        Unk7F174EEC(a_fDeltaTime);
     else
         Unk7F175024(a_fDeltaTime);
 }
 
-void AProjectileVladFastAttackMissile::Unk7F174EEC()
+void AProjectileVladFastAttackMissile::Unk7F174EEC(TFLOAT a_fDeltaTime)
 {
     TUnk7F1E6BEC *pHelper80 = &m_oHelper80;
-    pHelper80->Unk7F1E6BA4();
+    pHelper80->Unk7F1E6BA4(a_fDeltaTime);
 
     TINT iFlag = 1;
     if (pHelper80->m_pEffectAC == TNULL)

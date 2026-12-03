@@ -1,16 +1,49 @@
 #ifndef GAME_TUNK80195D60_H
 #define GAME_TUNK80195D60_H
 
-#include "toshi/Defines.h"
+#include "toshi/TSingleton.h"
 #include "toshi/TVector4.h"
+#include "toshi/TRef.h"
 
-// The water-effect manager in lbl_80195D60 (game/Unk7F1E0AA8.cpp), still the
-// original's code. Only the splash called by the projectiles is declared.
-class TUnk80195D60 {
+class AModelInstance;
+
+// A water splash (0x10 bytes): an "fx_watersplash" model (or the toxic one)
+// that grows and fades for 0.6 seconds. Its destructor takes the flag that
+// frees it. The code is in src/game/Unk7F1E0E88.cpp.
+class TUnk7F1E0E88 {
 public:
-    void Unk7F1E1590(const TVector4 &a_rPosition, const TVector4 &a_rNormal, TINT a_iUnk, TFLOAT a_fScale) __asm__("fn_7F1E1590");
+    enum { KIND_WATER = 0, KIND_TOXIC = 1 };
 
-    static TUnk80195D60 *ms_pSingleton __asm__("lbl_80195D60");
+    TUnk7F1E0E88() __asm__("fn_7F1E0E88");
+    ~TUnk7F1E0E88();
+
+    void Init(TINT a_iKind) __asm__("fn_7F1E0FB8");
+    // Puts the splash at a_rPosition, facing a_rNormal, at a random turn.
+    void Start(const TVector4 &a_rPosition, const TVector4 &a_rNormal, TFLOAT a_fScale) __asm__("fn_7F1E1158");
+    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F1E12E8");
+
+    TRef<AModelInstance> m_oModel; // 0x0
+    TFLOAT m_fScale;               // 0x4
+    TFLOAT m_fTimer;               // 0x8: 0.6 at the start, counts down
+    TINT m_iKind;                  // 0xC
+};
+
+// The water splashes (0x208 bytes, in lbl_80195D60): 16 plain ones, then 16
+// toxic ones when the level has toxic water. Its vtable pointer is last.
+// The code is in src/game/Unk7F1E14E0.cpp.
+class TUnk80195D60 : public TSingleton<TUnk80195D60> {
+public:
+    enum { NUM_PER_KIND = 16, NUM_SPLASHES = 32 };
+
+    TUnk80195D60() __asm__("fn_7F1E14E0");
+    virtual ~TUnk80195D60();
+
+    // Starts a splash of kind a_iKind (0 water, 1 toxic) when one is free.
+    void Unk7F1E1590(const TVector4 &a_rPosition, const TVector4 &a_rNormal, TINT a_iKind, TFLOAT a_fScale) __asm__("fn_7F1E1590");
+    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F1E15E8");
+    TUnk7F1E0E88 *GetFreeSplash(TINT a_iKind) __asm__("fn_7F1E1638");
+
+    TUnk7F1E0E88 m_aSplashes[NUM_SPLASHES]; // 0x4
 };
 
 #endif

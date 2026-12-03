@@ -241,8 +241,8 @@ void AWeaponFoamGloves::Unk7F18BA0C(TFLOAT a_fDeltaTime)
         m_pUnk2C->m_vUnk20 = vResultCopy13;
         }
     }
-    m_pUnk40->Unk7F1E6BA4();
-    m_pUnk44->Unk7F1E6BA4();
+    m_pUnk40->Unk7F1E6BA4(a_fDeltaTime);
+    m_pUnk44->Unk7F1E6BA4(a_fDeltaTime);
     Unk7F1914BC(a_fDeltaTime);
     if (m_pUnk48) {
         TUnk7F2346A0 *pHolder = m_pUnk48->m_pUnkC;

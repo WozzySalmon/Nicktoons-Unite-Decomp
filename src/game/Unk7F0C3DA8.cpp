@@ -111,8 +111,8 @@ TUnk80195AE0::~TUnk80195AE0()
     }
 
     Unk7F0C49A8(-1);
-    if (lbl_80195D50)
-        delete lbl_80195D50;
+    if (TUnk80195D50::ms_pSingleton)
+        delete TUnk80195D50::ms_pSingleton;
     if (lbl_80195AEC)
         delete lbl_80195AEC;
     ms_pSingleton = TNULL;
@@ -200,7 +200,7 @@ void TUnk80195AE0::Unk7F0C4630(AEnemy *a_pEnemy)
 
 void TUnk80195AE0::Unk7F0C4028(TFLOAT a_fDeltaTime)
 {
-    lbl_80195D50->Unk7F1E0D34();
+    TUnk80195D50::ms_pSingleton->Update(a_fDeltaTime);
 }
 
 // Makes a_iCount enemies of a_iKey's type and lines them up waiting.

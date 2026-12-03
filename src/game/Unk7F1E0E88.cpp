@@ -1,0 +1,107 @@
+// Unit 0x7F1E0E88-0x7F1E14E0: a water splash, TUnk7F1E0E88
+// (include/game/TUnk80195D60.h), and the drip name lookup.
+
+#include <new>
+// The original's .rodata has TRenderName.h's message and TTextureFactory.h's
+// two HAL names after "bad_alloc".
+#include "toshi/TTextureFactory.h"
+#include "toshi/TMemory.h"
+#include "toshi/TString8.h"
+#include "toshi/TStringManager.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TMath.h"
+#include "game/TUnk80195D60.h"
+#include "game/TUnk7F1E147C.h"
+#include "game/AModelInstance.h"
+#include "game/TUnk7F05EF50.h"
+#include "game/ARandom.h"
+
+// The model manager at AApplication+0x40.
+extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern const TFLOAT lbl_801984CC;
+extern const TFLOAT lbl_801984D0;
+
+TUnk7F1E0E88::TUnk7F1E0E88()
+{
+    m_fScale = -1.0f;
+    m_fTimer = -1.0f;
+}
+
+TUnk7F1E0E88::~TUnk7F1E0E88()
+{
+    AModelInstance *pModel = m_oModel;
+    if (pModel) {
+        m_oModel = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
+}
+
+void TUnk7F1E0E88::Init(TINT a_iKind)
+{
+    m_iKind = a_iKind;
+    switch (a_iKind) {
+    case KIND_WATER:
+        m_oModel = lbl_801958A0->Unk7F05F25C(TString8("fx_watersplash"));
+        break;
+    case KIND_TOXIC:
+        m_oModel = lbl_801958A0->Unk7F05F25C(TString8("fx_watersplashtoxic"));
+        break;
+    default:
+        m_oModel = lbl_801958A0->Unk7F05F25C(TString8("fx_watersplash"));
+        break;
+    }
+    m_oModel->Unk7F05C010(0);
+    m_oModel->Unk7F05C808();
+}
+
+void TUnk7F1E0E88::Start(const TVector4 &a_rPosition, const TVector4 &a_rNormal, TFLOAT a_fScale)
+{
+    m_fScale = a_fScale;
+    m_fTimer = 0.6f;
+    TMatrix44 oMatrix = TMatrix44::IDENTITY;
+    oMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION) = a_rPosition;
+    oMatrix.Unk7F2933F8(a_rNormal, TVector4::VEC_POSX);
+    oMatrix.Unk7F293218(-lbl_801984CC);
+    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+    TFLOAT fTwoPi = lbl_801984D0;
+    oMatrix.Unk7F2932B8(fTwoPi * pRandom->GetFloat());
+    m_oModel->Unk7F05BBDC(oMatrix);
+}
+
+void TUnk7F1E0E88::Update(TFLOAT a_fDeltaTime)
+{
+    if (m_fTimer <= 0.0f)
+        return;
+    if (m_fTimer == 0.6f)
+        m_oModel->Unk7F05C010(1);
+    m_fTimer -= a_fDeltaTime;
+    if (!(m_fTimer > 0.0f)) {
+        m_oModel->Unk7F05C010(0);
+        return;
+    }
+    TFLOAT fTime = m_fTimer * 1.6666666f;
+    m_oModel->Unk7F05C5A0(fTime);
+    TFLOAT fGrow = 1.0f - fTime;
+    TVector4 vScale;
+    vScale.x = vScale.y = fGrow;
+    if (m_iKind == KIND_WATER) {
+        TFLOAT f = fGrow + fGrow - 1.0f;
+        vScale.z = TMath::Max(0.0001f, 1.0f - f * f);
+    } else {
+        TFLOAT f = fGrow * 1.4f - 0.7f;
+        vScale.z = TMath::Max(0.0001f, 0.49f - f * f);
+    }
+    vScale.w = 1.0f;
+    vScale.Multiply(m_fScale);
+    m_oModel->m_vUnk20 = vScale;
+}
+
+TINT Unk7F1E147C(const char *a_szName)
+{
+    static const TCHAR *s_aszNames[2] = { "drip_water", "drip_greensludge" };
+    for (TINT i = 0; i < 2; i++) {
+        if (TStringManager::String8CompareNoCase(s_aszNames[i], a_szName, -1) == 0)
+            return i;
+    }
+    return 0;
+}

@@ -9,6 +9,8 @@ class TUnk80195918 {
 public:
     TUINT8 m_aUnk00[8];
     TINT m_iUnk08; // 0x8
+    TUINT8 m_aUnk0C[0x48];
+    TINT m_iUnk54; // 0x54: the water splashes make toxic ones when set
 
     static TUnk80195918 *ms_pSingleton __asm__("lbl_80195918");
 };

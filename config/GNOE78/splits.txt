@@ -2959,7 +2959,18 @@ game/Unk7F1DFF10.cpp:
 	.sbss       start:0x801974DC end:0x801974E0
 
 game/Unk7F1E0AA8.cpp:
-	.vmtext     start:0x7F1E0AA8 end:0x7F1E1E94
+	.vmtext     start:0x7F1E0AA8 end:0x7F1E0E88
+
+game/Unk7F1E0E88.cpp:
+	.vmtext     start:0x7F1E0E88 end:0x7F1E14E0
+	.rodata     start:0x8009B6C0 end:0x8009B7B0
+	.sdata      start:0x80195D58 end:0x80195D60
+
+game/Unk7F1E14E0.cpp:
+	.vmtext     start:0x7F1E14E0 end:0x7F1E16F0
+
+game/Unk7F1E16F0.cpp:
+	.vmtext     start:0x7F1E16F0 end:0x7F1E1E94
 	.ctors      start:0x7F314F80 end:0x7F314F84
 
 game/Unk7F1E1E94.cpp:

@@ -17,8 +17,10 @@ class AParticle;
 class TUnk7F1DFF10 {
 public:
     // r4 is the mask stored at 0x1C, r5 the effect's pooled name and f1 the
-    // value stored at 0x84.
-    TUnk7F1DFF10(TINT a_iMask, const TPString8 &a_rName, TFLOAT a_fUnk) __asm__("fn_7F1DFF10");
+    // value stored at 0x84. The shockwave pool's array of shots
+    // (TUnk80195D50) is built with the default arguments: "dust_ring".
+    TUnk7F1DFF10(TINT a_iMask = -0x93, const TPString8 &a_rName = ms_strDustRing, TFLOAT a_fUnk = 1.0f)
+        __asm__("fn_7F1DFF10");
     ~TUnk7F1DFF10();
     // Starts the shot (a ray cast down from the position lays the effect on
     // the floor); the derived helper calls it with its owner and the
@@ -26,7 +28,10 @@ public:
     void Unk7F1E0024(void *a_pEntity, AParticle *a_pParticle, TINT a_iUnk1, const TVector4 &a_rPosition,
                      TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TFLOAT a_fUnk4) __asm__("fn_7F1E0024");
     // Advances the shot; TFALSE when it has ended (fn_7F1E03A8).
-    TBOOL Unk7F1E03A8() __asm__("fn_7F1E03A8");
+    TBOOL Unk7F1E03A8(TFLOAT a_fDeltaTime) __asm__("fn_7F1E03A8");
+
+    // The pooled "dust_ring" (game/Unk7F045B60.cpp).
+    static TPString8 ms_strDustRing __asm__("lbl_80196F48");
 
     void *m_pUnk00;          // 0x00: the owner
     TINT m_iUnk04;           // 0x04

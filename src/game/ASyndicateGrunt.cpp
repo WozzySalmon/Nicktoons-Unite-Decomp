@@ -480,7 +480,7 @@ void ASyndicateGrunt::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_p
         TINT iId = 0x3D;
         if (pEntity->m_iUnk2B4 != 0)
             iId = 0x2E;
-        lbl_80195D50->Unk7F1E0B30(pEntity, iId, &oTransform.AsBasisVector4(BASISVECTOR_RIGHT), 0,
+        TUnk80195D50::ms_pSingleton->Unk7F1E0B30(pEntity, iId, &oTransform.AsBasisVector4(BASISVECTOR_RIGHT), 0,
             1.0f, 16.0f, -90.0f, 0.35f);
         return;
     }

@@ -50,9 +50,9 @@ void TUnk7F1E6BEC::Unk7F1E6AEC(const TVector4 &a_rVec, TINT a_iUnk1, TINT a_iUnk
     }
 }
 
-void TUnk7F1E6BEC::Unk7F1E6BA4()
+void TUnk7F1E6BEC::Unk7F1E6BA4(TFLOAT a_fDeltaTime)
 {
-    TBOOL bActive = m_oUnk00.Unk7F1E03A8();
+    TBOOL bActive = m_oUnk00.Unk7F1E03A8(a_fDeltaTime);
     if (!bActive && m_pEffectAC) {
         m_pEffectAC->Unk7F22CF78();
         m_pEffectAC = (AParticleSystemGeneric *)bActive;

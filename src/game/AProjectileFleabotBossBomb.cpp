@@ -240,7 +240,7 @@ void AProjectileFleabotBossBomb::Unk03(TFLOAT a_fDeltaTime)
 
             ANTWorldEntity *pHitEntity = (ANTWorldEntity *)(TINT)aHits[oCur.m_iUnk0].m_iUnk10;
             if (pHitEntity == TNULL || pHitEntity->GetClass()->IsA(&APropPlatform::ms_oClass)) {
-                lbl_80195D50->Unk7F1E0B30(static_cast<ANTCharEntity *>(m_pUnk40), 0x56, &vSound, 2, 2.0f,
+                TUnk80195D50::ms_pSingleton->Unk7F1E0B30(static_cast<ANTCharEntity *>(m_pUnk40), 0x56, &vSound, 2, 2.0f,
                                           g_pUnk80195B1C->m_pUnk10->m_fUnk64,
                                           g_pUnk80195B1C->m_pUnk10->m_fUnk68,
                                           g_pUnk80195B1C->m_pUnk10->m_fUnk6C);

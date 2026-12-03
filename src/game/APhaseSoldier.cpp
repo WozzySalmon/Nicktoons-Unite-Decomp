@@ -286,7 +286,7 @@ void APhaseSoldier::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUn
             return;
         }
         if (a_pFrame->m_strName == s_strShockwave.m_oString) {
-            lbl_80195D50->Unk7F1E0B30(pChar, 0x4E, &this->m_vTranslation, 1,
+            TUnk80195D50::ms_pSingleton->Unk7F1E0B30(pChar, 0x4E, &this->m_vTranslation, 1,
                                       1.0f, 16.0f, -90.0f, 0.35f);
             return;
         }

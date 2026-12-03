@@ -240,9 +240,9 @@ void AGorilla::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
             }
             TVector4 vLeft = oLeft.GetTranslation();
             TVector4 vRight = oRight.GetTranslation();
-            lbl_80195D50->Unk7F1E0B30(this, 0x37, &vLeft, 0, 1.0f,
+            TUnk80195D50::ms_pSingleton->Unk7F1E0B30(this, 0x37, &vLeft, 0, 1.0f,
                                       2.0f, 16.0f, -90.0f);
-            lbl_80195D50->Unk7F1E0B30(this, 0x37, &vRight, 0, 1.0f,
+            TUnk80195D50::ms_pSingleton->Unk7F1E0B30(this, 0x37, &vRight, 0, 1.0f,
                                       2.0f, 16.0f, -90.0f);
         } else if (pFrame->m_strName == s_strAGorillaSmashImpact.m_oString) {
             Unk7F1A84E4();

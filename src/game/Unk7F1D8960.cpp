@@ -72,7 +72,7 @@ public:
 
 extern TUnkFxMgr14 *lbl_80195DA0 __asm__("lbl_80195DA0");
 extern TUnkFxMgr288 *lbl_7F1FBFBC __asm__("_12TUnk7F1FBFBC.ms_pSingleton");
-extern TUnkFxMgr204 *lbl_80195D60 __asm__("lbl_80195D60");
+extern TUnkFxMgr204 *lbl_80195D60 __asm__("_t10TSingleton1Z12TUnk80195D60.ms_pSingleton");
 extern TUnkFxMgr48 *lbl_80195D88 __asm__("lbl_80195D88");
 extern TUnkFxMgr1170 *lbl_80195D48 __asm__("lbl_80195D48");
 extern TUnkFxMgr1C *lbl_80195D40 __asm__("lbl_80195D40");

@@ -30,7 +30,7 @@ public:
     virtual TFLOAT Unk08();
 
     void Unk7F174E4C(TINT a_iUnk44, TINT a_iUnk144);
-    void Unk7F174EEC();
+    void Unk7F174EEC(TFLOAT a_fDeltaTime);
     void Unk7F174F58();
     void Unk7F175024(TFLOAT a_fDeltaTime);
 

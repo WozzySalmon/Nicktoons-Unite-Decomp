@@ -25,7 +25,7 @@ public:
     void Unk7F1E6A30(TINT a_iFlags);
     void Unk7F1E6A38(const TVector4 &a_rPos, TINT a_iUnk, TFLOAT a_fUnk);
     // Advances the shot and lets the effect go when it has ended.
-    void Unk7F1E6BA4();
+    void Unk7F1E6BA4(TFLOAT a_fDeltaTime);
     // The foam gloves start a ribbon effect on this helper (fn_7F1E6AEC).
     void Unk7F1E6AEC(const TVector4 &a_rVec, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk);
     // The -1.0f in the original's .rodata before the vtable: an inline

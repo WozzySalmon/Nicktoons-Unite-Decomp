@@ -13,6 +13,7 @@
 #include "game/AModelInstance.h"
 #include "game/AJellyFishHarvesterBottom.h"
 #include "game/TUnk7F1E5474.h"
+#include "game/TUnk80195D50.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TRef.h"
 
@@ -21,25 +22,8 @@
 // +0x14 (slot 28 gives the aiming radius, slot 33 the target notification,
 // slot 41 the boolean test) and TObject's vptr is at +0x18 for GetClass.
 
-// No header for this global yet; address-named placeholder.
-class TUnk80195D50 {
-public:
-    // The pool is 0xA20 bytes with its vtable pointer last (the enemy pool
-    // of game/Unk7F0C3DA8.cpp makes and deletes it).
-    TUnk80195D50() __asm__("fn_7F1E0AA8");
-    virtual ~TUnk80195D50();
-    // Called once per frame (fn_7F1E0D34).
-    void Unk7F1E0D34() __asm__("fn_7F1E0D34");
-    // fn_7F1E0B30 reads only r4-r7 and f1-f4; r8/r9 at its call sites are
-    // leftovers (a constant address and a zero), not arguments.
-    void Unk7F1E0B30(ANTCharEntity *a_pEntity, TINT a_iUnk, TVector4 *a_pPos, TINT a_iUnk2,
-        TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F1E0B30");
-
-    TUINT8 m_aUnk00[0xA1C]; // 0x0..0xA1B
-};
 
 // Static data of the aiming code.
-extern TUnk80195D50 *lbl_80195D50 __asm__("lbl_80195D50");
 extern TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 extern TUINT8 lbl_8019711C __asm__("lbl_8019711C");
 

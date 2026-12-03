@@ -220,7 +220,7 @@ void AProjectileFleabotBomb::Unk03(TFLOAT a_fDeltaTime)
                 TUnk7F0649Node *pNode = &((TUnk7F0649Node *)oCurrent.m_pUnk4)[oCurrent.m_iUnk0];
                 if (pNode->m_oHit.m_iUnk10 == 0 ||
                     static_cast<ANTWorldEntity &>(*(TObject *)pNode->m_oHit.m_iUnk10).GetClass()->IsA(&APropPlatform::ms_oClass)) {
-                    lbl_80195D50->Unk7F1E0B30(
+                    TUnk80195D50::ms_pSingleton->Unk7F1E0B30(
                         static_cast<ANTCharEntity *>(m_pOwner40), 0x54, &oImpact, 2,
                         1.0f, 16.0f, -90.0f, 0.35f);
                     break;
