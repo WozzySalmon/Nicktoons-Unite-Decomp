@@ -2363,3 +2363,82 @@ void AModelInstance::Unk7F05D8B4()
     if (m_uiUnk14 & 0x20)
         ::Unk7F05D258(this);
 }
+
+// Builds a matrix that looks along a direction, with the up axis +Y (the
+// first row is up x direction).
+void Unk7F05C334(TMatrix44 *a_pOut, const TVector4 *a_pDir)
+{
+    TVector3 vDir(a_pDir->x, a_pDir->y, a_pDir->z);
+    TVector4 &rRight = a_pOut->AsBasisVector4(BASISVECTOR_RIGHT);
+    TVector4 &rUp = a_pOut->AsBasisVector4(BASISVECTOR_UP);
+    TVector4 &rForward = a_pOut->AsBasisVector4(BASISVECTOR_FORWARD);
+    rUp.x = TVector3::VEC_POSY.x;
+    rUp.y = TVector3::VEC_POSY.y;
+    rUp.z = TVector3::VEC_POSY.z;
+    rForward.x = a_pDir->x;
+    rForward.y = a_pDir->y;
+    rForward.z = a_pDir->z;
+    a_pOut->GetTranslation() = TVector4::VEC_ZERO;
+    rRight.x = TVector3::VEC_POSY.y * vDir.z - TVector3::VEC_POSY.z * vDir.y;
+    rRight.z = TVector3::VEC_POSY.x * vDir.y - TVector3::VEC_POSY.y * vDir.x;
+    rRight.y = TVector3::VEC_POSY.z * vDir.x - TVector3::VEC_POSY.x * vDir.z;
+    rRight.w = 0.0f;
+    rUp.w = 0.0f;
+    rForward.w = 0.0f;
+}
+
+// Turns the model to face the camera: its up vector at 0x40 is kept unless
+// it is (nearly) along the view direction.
+void AModelInstance::Unk7F05D5AC()
+{
+    ACamera *pCamera = (ACamera *)TUnk7F01FCE8::ms_pSingleton->GetUnk4();
+    TVector4 vCamera = pCamera->m_vUnk40;
+    TVector4 vDirection(vCamera.x, vCamera.y, vCamera.z, vCamera.w);
+    TVector4 vPosition;
+    ::Unk7F05BF24(this, vPosition);
+    vDirection.x -= vPosition.x;
+    vDirection.y -= vPosition.y;
+    vDirection.z -= vPosition.z;
+    vDirection.Normalise();
+    TMatrix44 mTurn = TMatrix44::IDENTITY;
+    if (m_vUnk40.MagnitudeSq() < 0.01f || !(vDirection.Unk7F299154(m_vUnk40) > 0.99f)) {
+        TVector4 vForward(-pCamera->m_vUnk20.x, -pCamera->m_vUnk20.y, -pCamera->m_vUnk20.z, 1.0f);
+        mTurn.Unk7F2933F8(vDirection, vForward);
+    } else {
+        mTurn.Unk7F2933F8(m_vUnk40, vDirection);
+        TVector4 &rRight = mTurn.AsBasisVector4(BASISVECTOR_RIGHT);
+        rRight.x = -rRight.x;
+        rRight.y = -rRight.y;
+        rRight.z = -rRight.z;
+        TVector4 &rForward = mTurn.AsBasisVector4(BASISVECTOR_FORWARD);
+        rForward.x = -rForward.x;
+        rForward.y = -rForward.y;
+        rForward.z = -rForward.z;
+    }
+    if (m_fUnk30 != 0.0f)
+        mTurn.Unk7F293358(m_fUnk30);
+    ::Unk7F05BF24(this, mTurn.GetTranslation());
+    Unk7F05BBDC(mTurn);
+}
+
+// Builds the matrix with the given up vector that looks along a direction
+// (the direction is made square to the up vector first). OpenToshi's
+// LookAtDirection does the same (TMatrix44::Unk7F2933F8).
+void Unk7F05C418(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir) __asm__("fn_7F05C418");
+
+void Unk7F05C418(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir)
+{
+    TFLOAT fDot = a_pUp->Unk7F299154(*a_pDir);
+    TVector4 vAlong;
+    vAlong.Multiply(*a_pUp, fDot);
+    TVector4 vForward(a_pDir->x - vAlong.x, a_pDir->y - vAlong.y, a_pDir->z - vAlong.z, a_pDir->w);
+    vForward.Normalise();
+    TVector4 vRight;
+    vRight.CrossProduct(vForward, *a_pUp);
+    vRight.Normalise();
+    TVector4 vDown(-a_pUp->x, -a_pUp->y, -a_pUp->z, a_pUp->w);
+    a_pOut->Identity();
+    a_pOut->AsBasisVector4(BASISVECTOR_RIGHT) = vRight;
+    a_pOut->AsBasisVector4(BASISVECTOR_UP) = vDown;
+    a_pOut->AsBasisVector4(BASISVECTOR_FORWARD) = vForward;
+}
