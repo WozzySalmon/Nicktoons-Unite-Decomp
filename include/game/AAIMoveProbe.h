@@ -20,6 +20,9 @@ public:
     // OpenToshi's AAIMoveProbe::CheckJumpMove and CheckFlyMove.
     TINT CheckJumpMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TUINT a_uiFlags) __asm__("fn_7F1BBC4C");
     TINT CheckFlyMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TUINT a_uiFlags) __asm__("fn_7F1BC054");
+    // OpenToshi's AAIMoveProbe::IsStandablePosition (the arguments match:
+    // ABob's karate lunge passes the target, a distance, 2 and 1.0f).
+    TBOOL IsStandablePosition(const TVector4 &a_rvPosition, TFLOAT a_fProbeDist, TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F1BBA34");
 
     TUINT8 m_aUnk18[0x8];    // 0x18..0x1F
     // 0x20: the collision object of the last obstruction; its owner (0x34)

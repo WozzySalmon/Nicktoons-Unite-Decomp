@@ -33,6 +33,12 @@
 #include "toshi/TRandom.h"
 #include "toshi/TEvent.h"
 #include "toshi/TPString8.h"
+#include "game/ASSeqController.h"
+#include "game/TUnk7F2A7624.h"
+#include "game/AAIMoveProbe.h"
+#include "game/TUnk7F068444.h"
+#include "game/TUnk80195960.h"
+#include "game/AAnimationBreakpointFrame.h"
 
 // The pooled names of the two Bob models (normal and costume).
 extern TPString8 lbl_80196E84 __asm__("lbl_80196E84");
@@ -41,6 +47,18 @@ extern TPString8 lbl_80196E8C __asm__("lbl_80196E8C");
 extern TPString8 lbl_801970F8 __asm__("lbl_801970F8");
 extern TINT lbl_80195920;
 extern TINT lbl_801959E8;
+extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
+extern const TFLOAT g_fPi __asm__("lbl_801984C8");
+// The pooled "drip_water" (game/Unk7F045B60.cpp).
+extern TPString8 lbl_80196F3C;
+// The pooled "FireBubbles" (game/Unk7F045B60.cpp).
+extern TPString8 lbl_80196C58;
+// The motor speed below which Bob's karate idles and turns play.
+extern TFLOAT lbl_801959EC;
+// The pooled names of the shared turn and step animations.
+extern TPString8 lbl_801970D0 __asm__("lbl_801970D0");
+extern TPString8 lbl_801970DC __asm__("lbl_801970DC");
+extern TPString8 lbl_801970F0 __asm__("lbl_801970F0");
 
 
 
@@ -91,11 +109,85 @@ static TPString8Static s_strDoodlebobfire = "DoodleBobFire";
 
 TBOOL ABob::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
-    // Not decompiled yet: the original is 0x174 bytes.
+    if (APlayerEntity::Unk6(a_iUnk1, a_pUnk2, a_iUnk3) == TTRUE) {
+        if (a_iUnk1 != 0) {
+            if (m_iUnk55C == 1) {
+                m_iUnk568 = 0;
+                m_iUnk564 = 0;
+                m_iUnk56C = 0;
+                ((AWeaponWaterSpray *)m_pUnk54C)->Unk7F19CB40();
+                Unk7F08E640(0);
+                m_fUnk15C = 3.0f;
+                if (m_iUnk5B0 != -1) {
+                    TUnk801956B8::ms_pSingleton->Unk7F02F6A8(m_iUnk5B0);
+                    m_iUnk5B0 = -1;
+                }
+            }
+            switch (m_iUnk174) {
+            case 0:
+                ((AWeapon *)m_pUnk550)->Unk7F18B490(TFALSE);
+                break;
+            case 1:
+                ((AWeapon *)m_pUnk548)->Unk7F18B490(TFALSE);
+                break;
+            case 3:
+                ((AWeapon *)m_pUnk554)->Unk7F18B490(TFALSE);
+                break;
+            }
+        } else {
+            switch (m_iUnk174) {
+            case 0:
+                ((AWeapon *)m_pUnk550)->Unk7F18B490(TTRUE);
+                break;
+            case 1:
+                ((AWeapon *)m_pUnk548)->Unk7F18B490(TTRUE);
+                break;
+            case 3:
+                ((AWeapon *)m_pUnk554)->Unk7F18B490(TTRUE);
+                break;
+            }
+        }
+        return TTRUE;
+    }
+    return TFALSE;
 }
 void ABob::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    // Not decompiled yet: the original is 0x3F0 bytes.
+    if (m_iUnk564 == 1)
+        m_oComponents.m_pMotor->Unk37(1);
+    if (Unk7F0803D4() != 0)
+        Unk7F07B1D0();
+    APlayerEntity::Unk7F082B5C(a_fDeltaTime);
+
+    if (!(m_fUnk59C <= 0.25f) && m_iUnk55C == 1)
+        Unk7F084810(0x90, -1.0f);
+
+    if (Unk7F084624() != 0x85 && Unk7F084624() != 0x86 && Unk7F084624() != 0x90 &&
+        Unk7F084624() != 0x91 && m_iUnk564 == 0 && m_iUnk568 == 0 &&
+        m_oComponents.m_pMotor->Unk15() == 0)
+        m_fUnk59C += a_fDeltaTime;
+    else
+        m_fUnk59C = 0.0f;
+
+    if (Unk7F084624() == 0x90 && m_oComponents.m_pMotor->Unk15() == 1)
+        Unk7F084810(0x91, -1.0f);
+
+    ((AWeapon *)m_pUnk548)->Unk7F18BA0C(a_fDeltaTime);
+    ((AWeapon *)m_pUnk54C)->Unk7F18BA0C(a_fDeltaTime);
+    ((AWeapon *)m_pUnk550)->Unk7F18BA0C(a_fDeltaTime);
+    m_pUnk558->Unk7F1F59A4(a_fDeltaTime);
+    ((AWeapon *)m_pUnk554)->Unk7F18BA0C(a_fDeltaTime);
+
+    TMatrix44 oTransform;
+    {
+        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        oModel->Unk7F05BDBC(oTransform);
+    }
+    {
+        TRef<AModelInstance> oModel(m_pUnk560->GetModelRef());
+        oModel->Unk7F05BBDC(oTransform);
+    }
+    m_pUnk560->Unk7F0206E8(a_fDeltaTime);
 }
 TINT ABob::Unk7F084614()
 {
@@ -138,7 +230,7 @@ TFLOAT ABob::Unk7F082CE0() { return 0.5f; }
 void ABob::Unk7F084690()
 {
     if (m_iUnk55C == 1) {
-        Unk7F08E640(TNULL);
+        Unk7F08E640(0);
         m_fUnk384 = 0.0f;
         m_iUnk568 = 0;
         m_iUnk564 = 0;
@@ -156,9 +248,49 @@ void ABob::Unk7F084690()
     }
     APlayerEntity::Unk7F084690();
 }
+static inline TMatrix44 Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_rcRight)
+{
+    TMatrix44 oResult;
+    oResult.Multiply(a_rcLeft, a_rcRight);
+    return oResult;
+}
+
 void ABob::Unk7F084708()
 {
-    // Not decompiled yet: the original is 0x4B4 bytes.
+    TMatrix44 oHead;
+    TMatrix44 oMatrix1;
+    TMatrix44 oMatrix2;
+    switch (m_iUnk174) {
+    case 1:
+        {
+            TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+            oModel->Unk7F05C214(m_iUnk540, oHead);
+        }
+        {
+            TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+            oModel->m_pUnk04->GetLocalMatrixImp(oMatrix1);
+        }
+        oMatrix2 = Multiply(oMatrix1, oHead);
+        ((AWeaponBubbleWand *)m_pUnk548)->Unk7F18D47C(oMatrix2);
+        break;
+    case 3: {
+        {
+            TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+            oModel->Unk7F05C25C(m_iUnk540, oHead);
+        }
+        TINT iLocator = ((AWeapon *)m_pUnk554)->Unk7F18B468()->Unk7F05C1C0(TString8("c_locator01"));
+        ((AWeapon *)m_pUnk554)->Unk7F18B468()->Unk7F05C214(iLocator, oMatrix2);
+        oHead.Unk7F293218(g_fHalfPi);
+        oHead.Unk7F293358(g_fPi);
+        oMatrix1 = Multiply(oHead, oMatrix2);
+        ((AWeapon *)m_pUnk554)->Unk7F18B468()->Unk7F05BBDC(oMatrix1);
+        break;
+    }
+    case 0:
+        ((AWeaponFoamGloves *)m_pUnk550)->Unk7F190DB8();
+        break;
+    }
+    APlayerEntity::Unk7F084708();
 }
 void ABob::Unk7F084798(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
@@ -172,7 +304,7 @@ void ABob::Unk7F084798(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
         m_iUnk564 = 0;
         m_iUnk56C = 0;
         ((AWeaponWaterSpray *)m_pUnk54C)->Unk7F19CB40();
-        Unk7F08E640(TNULL);
+        Unk7F08E640(0);
         m_fUnk15C = 3.0f;
         if (m_iUnk5B0 != -1) {
             TUnk801956B8::ms_pSingleton->Unk7F02F6A8(m_iUnk5B0);
@@ -210,7 +342,43 @@ TINT ABob::Unk7F07EB70(TINT a_iMode)
 }
 TBOOL ABob::Unk7F0803DC(TINT a_iUnk)
 {
-    // Not decompiled yet: the original is 0x2B0 bytes.
+    Unk7F0A43A4();
+    if (m_pUnk44C != TNULL)
+        Unk7F0A5E1C();
+
+    switch (a_iUnk) {
+    case 1:
+        ((AWeapon *)m_pUnk550)->Unk7F18B490(TFALSE);
+        ((AWeapon *)m_pUnk548)->Unk7F18B490(TTRUE);
+        ((AWeapon *)m_pUnk554)->Unk7F18B490(TFALSE);
+        m_pUnk444 = (AWeapon *)m_pUnk548;
+        Unk7F0A433C(0x88, TUnk80195718::ms_pSingleton->m_pUnk0->m_fUnk1C);
+        break;
+    case 3:
+        ((AWeapon *)m_pUnk550)->Unk7F18B490(TFALSE);
+        ((AWeapon *)m_pUnk548)->Unk7F18B490(TFALSE);
+        ((AWeapon *)m_pUnk554)->Unk7F18B490(TTRUE);
+        m_pUnk444 = (AWeapon *)m_pUnk554;
+        break;
+    case 2:
+        ((AWeapon *)m_pUnk550)->Unk7F18B490(TFALSE);
+        ((AWeapon *)m_pUnk548)->Unk7F18B490(TFALSE);
+        ((AWeapon *)m_pUnk554)->Unk7F18B490(TFALSE);
+        m_pUnk444 = (AWeapon *)m_pUnk54C;
+        break;
+    case 0:
+        if (m_iUnk55C == 1)
+            Unk7F08E640(0);
+        ((AWeapon *)m_pUnk550)->Unk7F18B490(TTRUE);
+        ((AWeapon *)m_pUnk548)->Unk7F18B490(TFALSE);
+        ((AWeapon *)m_pUnk554)->Unk7F18B490(TFALSE);
+        m_pUnk444 = (AWeapon *)m_pUnk550;
+        break;
+    }
+
+    APlayerEntity::Unk7F0803DC(a_iUnk);
+    if (Unk7F084624() == 2)
+        Unk7F07C2F0(2);
     return TTRUE;
 }
 TBOOL ABob::Unk7F0804A0()
@@ -230,7 +398,52 @@ void ABob::Unk7F07A364(TFLOAT a_fDeltaTime)
 }
 void ABob::Unk7F07C2F0(TINT a_iUnk)
 {
-    // Not decompiled yet: the original is 0x278 bytes.
+    if (m_iUnk55C == 1) {
+        if (m_iUnk568 != 0 || m_iUnk564 != 0)
+            return;
+        switch (a_iUnk) {
+        case 2:
+            m_pUnk560->PlayAnimation(s_strIdleSoaked.m_oString);
+            break;
+        case 0:
+        case 1:
+            m_pUnk560->PlayAnimation(s_strWalkSoaked.m_oString);
+            break;
+        case 0x84:
+            if (m_iUnk174 != 1)
+                m_pAnimD0->Unk7F0210AC();
+            break;
+        case 0x90:
+            m_iUnk598 = 0;
+            if (!m_pUnk560->Unk7F020E64(s_strFall.m_oString))
+                m_pUnk560->PlayAnimation(s_strFall.m_oString);
+            break;
+        case 0x91:
+            if (!m_pUnk560->Unk7F020E64(s_strWaterbomb.m_oString))
+                m_pUnk560->PlayAnimation(s_strWaterbomb.m_oString);
+            break;
+        }
+    } else if (m_iUnk174 == 0) {
+        TBOOL bMoving = m_oComponents.m_pMotor->Unk11() >= lbl_801959EC;
+        if (a_iUnk == 2 && ASSeqController::IsSingletonCreated() == TTRUE &&
+            !ASSeqController::ms_pSingleton->Unk7F23AC40() && m_pUnk320 == TNULL) {
+            if (!m_pAnimD0->Unk7F020E64(s_strIdleKarate.m_oString))
+                m_pAnimD0->PlayAnimation(s_strIdleKarate.m_oString);
+        } else if (a_iUnk == 0x14 && !bMoving) {
+            if (!m_pAnimD0->Unk7F020E64(lbl_801970F0))
+                m_pAnimD0->PlayAnimation(lbl_801970F0);
+        } else if (a_iUnk == 0x16 && !bMoving) {
+            if (!m_pAnimD0->Unk7F020E64(lbl_801970D0))
+                m_pAnimD0->PlayAnimation(lbl_801970D0);
+        } else if (a_iUnk == 0x17 && !bMoving) {
+            if (!m_pAnimD0->Unk7F020E64(lbl_801970DC))
+                m_pAnimD0->PlayAnimation(lbl_801970DC);
+        } else {
+            APlayerEntity::Unk7F07C2F0(a_iUnk);
+        }
+    } else {
+        APlayerEntity::Unk7F07C2F0(a_iUnk);
+    }
 }
 void *ABob::Unk7F079730()
 {
@@ -251,7 +464,67 @@ void ABob::Unk7F0797A4()
 }
 void ABob::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
-    // Not decompiled yet: the original is 0x3D8 bytes.
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
+    TBOOL bHandled = TFALSE;
+
+    if (pFrame->GetClass() == pClass) {
+        if (pFrame->m_strName == lbl_80196C58) {
+            if (IsEmpty() == TTRUE)
+                return;
+            ((AWeaponBubbleWand *)m_pUnk548)->Unk7F18D078(0);
+            bHandled = TTRUE;
+        } else if (pFrame->m_strName == s_strBombstop.m_oString) {
+            m_oComponents.m_pMotor->Unk37(1);
+            bHandled = TTRUE;
+        } else if (pFrame->m_strName == s_strBombhit.m_oString) {
+            TUnk80195960::ms_pSingleton->Unk7F071F60(2, 0.15f, 0.4f);
+            TMatrix44 oEmitter;
+            {
+                TRef<AModelInstance> oModel(m_pUnk560->GetModelRef());
+                oModel->Unk7F05C25C(m_iUnk544, oEmitter);
+            }
+            TVector4 vPosition = oEmitter.GetTranslation();
+            vPosition.y = m_vTranslation.y;
+            TFLOAT fScale = 3.0f;
+            if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(5), 5) == 2)
+                fScale = 5.0f;
+            bHandled = TTRUE;
+            m_pUnk558->Unk7F1F56F4(vPosition, fScale);
+            ((AWeapon *)m_pUnk54C)->Unk7F18B524(TTRUE, TTRUE);
+        } else if (pFrame->m_strName == s_strKaratebothtrailstart.m_oString) {
+            if (m_iUnk5A8 != 0)
+                ((AWeaponFoamGloves *)m_pUnk550)->Unk7F1913E0(TTRUE, TTRUE, 20.0f);
+            else
+                ((AWeaponFoamGloves *)m_pUnk550)->Unk7F1913E0(TTRUE, TTRUE, 40.0f);
+            bHandled = TTRUE;
+        } else if (pFrame->m_strName == s_strKaraterighttrailstart.m_oString) {
+            ((AWeaponFoamGloves *)m_pUnk550)->Unk7F1913E0(TFALSE, TTRUE, 20.0f);
+            bHandled = TTRUE;
+        } else if (pFrame->m_strName == s_strKarateend.m_oString) {
+            m_fUnk15C = 3.0f;
+            bHandled = TTRUE;
+            TVector4 vDirection = Unk7F084050();
+            vDirection.w = 1.0f;
+            vDirection.NormaliseXZ();
+            ((AWeapon *)m_pUnk550)->Unk7F18BA10(vDirection, TFALSE);
+            m_iUnk5A4 = bHandled;
+        } else if (pFrame->m_strName == s_strDoodlebobfire.m_oString) {
+            TVector4 vDirection = Unk7F084050();
+            ((AWeapon *)m_pUnk554)->Unk7F18BA10(vDirection, m_iUnk5A8);
+            m_iUnk5A8 = bHandled;
+            bHandled = TTRUE;
+        } else if (pFrame->m_strName == s_strAllowbomb.m_oString) {
+            m_iUnk598 = 1;
+            bHandled = TTRUE;
+        } else if (pFrame->m_strName == s_strStopbomb.m_oString) {
+            m_iUnk598 = bHandled;
+            bHandled = TTRUE;
+        }
+    }
+
+    if (!bHandled)
+        APlayerEntity::Unk7F080534(a_pBreakpoint, a_pUnk);
 }
 void ABob::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
@@ -340,9 +613,92 @@ TBOOL ABob::Unk7F0A56A8()
 }
 void ABob::Unk7F0A76E4(TINT a_iUnk)
 {
-    // Not decompiled yet: the original is 0x584 bytes (it starts by
-    // storing a_iUnk at 0x5A8).
     m_iUnk5A8 = a_iUnk;
+    if (m_iUnk55C == 0) {
+        if (m_iUnk31C == 1)
+            return;
+        switch (m_iUnk174) {
+        case 1:
+            if (a_iUnk == 1) {
+                TBOOL bCharged = ((AWeaponBubbleWand *)m_pUnk548)->m_pUnk1C != TNULL;
+                if (bCharged) {
+                    ((AWeaponBubbleWand *)m_pUnk548)->Unk7F18D39C();
+                    m_pUnk320 = TNULL;
+                    m_iUnk344 = 0;
+                    Unk7F082B04(m_vUnk330);
+                    Unk7F0827A0();
+                    m_pUnk20->m_vUnk20 = m_vUnk330;
+                    m_pUnk20->m_vUnk10 = m_vTranslation;
+                }
+            }
+            m_pAnimD0->Unk7F020DF4(s_strWandCharging.m_oString);
+            m_pAnimD0->Unk7F020DF4(s_strWandCharged.m_oString);
+            if (!Unk7F080388() || a_iUnk == 0) {
+                m_iUnk31C = 1;
+                m_pAnimD0->PlayAnimation(s_strWandFire01.m_oString);
+            }
+            break;
+        case 3:
+            m_pAnimD0->Unk7F020DF4(s_strSpatulaCharging.m_oString);
+            m_pAnimD0->Unk7F020DF4(s_strSpatulaCharged.m_oString);
+            if (!Unk7F080388() || a_iUnk == 0) {
+                m_iUnk31C = 1;
+                m_pAnimD0->Unk7F0210AC();
+                m_pAnimD0->PlayAnimation(s_strSpatulaFire.m_oString);
+            }
+            Unk7F084810(0x8F, -1.0f);
+            Unk7F0804B0(0);
+            break;
+        case 0: {
+            TBOOL bCharged = TFALSE;
+            if (a_iUnk != 0 && m_pAnimD0->Unk7F020E64(s_strKarateCharged.m_oString))
+                bCharged = TTRUE;
+            m_pAnimD0->Unk7F020DF4(s_strKarateCharging.m_oString);
+            m_pAnimD0->Unk7F020DF4(s_strKarateCharged.m_oString);
+            if (Unk7F080388() && bCharged)
+                break;
+
+            TINT iAnim = ARandom::ms_pSingleton->m_oRandom.GetInt(3);
+            while (iAnim == m_iUnk5A0)
+                iAnim = ARandom::ms_pSingleton->m_oRandom.GetInt(3);
+            m_iUnk31C = 1;
+            Unk7F084810(0x84, -1.0f);
+            m_pAnimD0->Unk7F0210AC();
+            switch (iAnim) {
+            case 0:
+                m_pAnimD0->PlayAnimation(s_strKarateFire01.m_oString);
+                break;
+            case 1:
+                m_pAnimD0->PlayAnimation(s_strKarateFire02.m_oString);
+                break;
+            case 2:
+                m_pAnimD0->PlayAnimation(s_strKarateFire03.m_oString);
+                break;
+            }
+
+            TVector4 vDirection;
+            Unk7F0A58D0(vDirection, this, m_vTranslation);
+            vDirection.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk40);
+            TFLOAT fDistance = 0.15f;
+            TVector4 vTarget = Unk7F0847A8() + vDirection * fDistance;
+            if (m_oComponents.GetMoveProbe()->IsStandablePosition(vTarget, Unk7F084634(), 2, 1.0f) == TTRUE) {
+                m_fUnk15C = TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk40;
+                m_oComponents.m_pMotor->Unk7F0BB154(vDirection, fDistance, -15.0f);
+            }
+            m_iUnk5A0 = iAnim;
+            break;
+        }
+        }
+    } else if (m_iUnk55C == 1) {
+        if (m_iUnk568 != 0)
+            return;
+        m_pUnk560->PlayAnimation(s_strSquirt.m_oString);
+        ((AWeaponWaterSpray *)m_pUnk54C)->Unk7F19CAD4(TFALSE);
+        m_oComponents.m_pMotor->Unk26();
+        m_oComponents.m_pMotor->Unk37(1);
+        m_iUnk568 = 1;
+        Unk7F084810(0x84, -1.0f);
+    }
 }
 TBOOL ABob::Unk7F09C768(TINT a_iUnk)
 {
@@ -532,9 +888,46 @@ TINT ABob::Unk7F0A7724(TINT a_iUnk)
     }
     return 0;
 }
-void ABob::Unk7F08E640(TINT *a_piUnk)
+void ABob::Unk7F08E640(TINT a_iSoaked)
 {
-    // Not decompiled yet: the original is 0x354 bytes.
+    m_iUnk55C = a_iSoaked;
+    if (a_iSoaked == 0) {
+        m_oListenerD4.Disconnect();
+        {
+            TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+            m_oListenerD4.Connect(&oModel->m_oEmitter8, this, Unk7F084F6C, 0);
+        }
+        m_oListener210.Disconnect();
+        m_oListener210.Connect(&m_pAnimD0->m_oEmitter44, this, Unk7F07B314, 0);
+        m_pAnimD0->Unk7F0210AC();
+        m_pUnk560->Unk7F0210AC();
+        m_pAnimD0->Unk7F021188(1);
+        m_pUnk560->Unk7F021188(0);
+        if (m_pUnk594 != TNULL) {
+            m_pUnk594->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
+            m_pUnk594 = TNULL;
+        }
+        Unk7F0803DC(m_iUnk5AC);
+        Unk7F084810(2, -1.0f);
+    } else if (a_iSoaked == 1) {
+        m_oListenerD4.Disconnect();
+        {
+            TRef<AModelInstance> oModel(m_pUnk560->GetModelRef());
+            m_oListenerD4.Connect(&oModel->m_oEmitter8, this, Unk7F084F6C, 0);
+        }
+        m_oListener210.Disconnect();
+        m_oListener210.Connect(&m_pUnk560->m_oEmitter44, this, Unk7F07B314, 0);
+        m_pAnimD0->Unk7F0210AC();
+        m_pAnimD0->Unk7F021188(0);
+        m_pUnk560->Unk7F021188(1);
+        m_iUnk5AC = m_iUnk174;
+        Unk7F0803DC(2);
+        AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+            lbl_80196F3C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        m_pUnk594 = pSystem ? pSystem->Unk7F22CE88(lbl_80196F3C) : TNULL;
+        Unk7F08DCC4();
+    }
+    Unk7F084810(2, -1.0f);
 }
 void ABob::Unk7F08CED4()
 {

@@ -67,7 +67,7 @@ public:
     virtual const TCHAR *Unk195(); // slot 195: pure in the parent
     virtual TINT Unk7F0A771C(); // slot 196
     virtual TINT Unk7F0A7724(TINT); // slot 197
-    virtual void Unk7F08E640(TINT *); // slot 199: new in ABob
+    virtual void Unk7F08E640(TINT a_iSoaked); // slot 199: new in ABob; sets m_iUnk55C
 
     // Other members of this unit (address names).
     void Unk7F08CED4();

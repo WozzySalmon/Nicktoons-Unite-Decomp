@@ -21,7 +21,7 @@ public:
     TUINT8 m_aUnk20[0x18]; // 0x20..0x37
     TFLOAT m_fUnk38;       // 0x38: AWeaponFoamGloves' aiming angle
     TFLOAT m_fUnk3C;       // 0x3C
-    TUINT8 m_aUnk40[0x4];  // 0x40..0x43
+    TFLOAT m_fUnk40;       // 0x40: ABob's karate lunge speed (also m_fUnk15C)
     TFLOAT m_fUnk44;       // 0x44: AWeaponStarFlinger's dot limit
     TFLOAT m_fUnk48;       // 0x48: its aim angle in degrees
     TFLOAT m_fUnk4C;       // 0x4C

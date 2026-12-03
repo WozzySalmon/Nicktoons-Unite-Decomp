@@ -119,6 +119,9 @@ public:
     // Both take the player only (fn_7F0A52D4 also a direction).
     TINT Unk7F0A52D4(TVector4 *a_pDirection) __asm__("fn_7F0A52D4");
     void Unk7F0A63B8() __asm__("fn_7F0A63B8");
+    // True when m_iUnk2E4 and m_iUnk2F4 add up to nothing left (ABob's
+    // "FireBubbles" then does nothing).
+    TBOOL IsEmpty() const { return m_iUnk2E4 + m_iUnk2F4 <= 0; }
     // True when the player has at least a_iCost of m_iUnk2E4 and isn't busy.
     TBOOL Unk7F0A0C94(TINT a_iCost) __asm__("fn_7F0A0C94");
     // Both clear the player's teleport/harvest state (fn_7F0A33DC,

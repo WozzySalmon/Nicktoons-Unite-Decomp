@@ -19,6 +19,7 @@ public:
     TINT m_iUnk10;                  // 0x10
     TINT m_iUnk14;                  // 0x14
     TINT m_iUnk18;                  // 0x18
+    TFLOAT m_fUnk1C;                // 0x1C: ABob passes it with 0x88 to slot 187
 };
 
 class TUnk80195718 {

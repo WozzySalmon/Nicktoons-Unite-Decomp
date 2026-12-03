@@ -10850,7 +10850,8 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     range is rejected by dtk with a cyclic link-order error (the unit has no
     `.data` symbols). The unit's own `.sdata` values are class-prefixed statics
     in its compiled object.
-- `game/ABob.cpp` (was `game/Unk7F08B5CC.cpp`) is linked as NonMatching. It is
+- `game/ABob.cpp` (was `game/Unk7F08B5CC.cpp`) is linked as NonMatching (54 of 58
+  functions VERIFIED). It is
   Bob's 0x5C0-byte `APlayerEntity`, with the wand, water spray, foam gloves,
   spatula and karate state, the soak timer/driplestones, and the 37 pooled
   animation names in its static initialiser. What matches: the TClass
@@ -10869,11 +10870,22 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
 - The `TPString8Static` objects must be constructed after the `TClass` in the
   static initialiser; GCC emits static initialisers in source order, so the
   `TDEFINE_CLASS` line precedes the string definitions.
-- Several large functions still differ: the constructor and destructor,
-  `fn_7F08BDF8`/`fn_7F08C208`/`fn_7F08C5E0` (the animation-breakpoint handler),
-  `fn_7F08D2C4` (the karate/weapon change), `fn_7F08E154`, `fn_7F08E3C8`,
-  `fn_7F08E640`, `fn_7F08F470` and `fn_7F08F924`. Their bodies are drafts
-  built from `build/context.md`, not matches.
+- Still differing: the constructor (163 instructions), `Unk7F08E154`, and
+  `Unk7F07BB8C` (slot 140, the 0x8AC-byte animation-breakpoint handler, still
+  an empty stub). Slot 6, `Unk7F0803DC`, `Unk7F07C2F0`, `Unk7F08E640` (it
+  takes a TINT "soaked" flag, not a pointer), `Unk7F082B5C`, `Unk7F084708` and
+  `Unk7F080534` verify.
+- `Unk7F0A76E4` (the weapon fire, 12 of 353 instructions differ): only the
+  0.15f constant's `lis` is scheduled differently (the original keeps its high
+  half in r30 across the `fn_7F0A58D0` call). What made the rest match:
+  - `m_oComponents.GetMoveProbe()` (an inline getter) instead of the member:
+    the original hoists `this + 0x9C` into a saved register.
+  - `TVector4 vTarget = Unk7F0847A8() + vDirection * fDistance;` as one
+    expression, with `TFLOAT fDistance = 0.15f;` declared just before it.
+  - The karate animation is picked with
+    `iAnim = GetInt(3); while (iAnim == m_iUnk5A0) iAnim = GetInt(3);`.
+  - In the wand case, `m_pUnk320 = TNULL;` comes before `m_iUnk344 = 0;` in
+    the source; the original stores them in the other order.
 - Shared-slot signatures in the parent headers were left at main's values:
   changing slot 138/140 to `(TINT, void *)` broke the matching units
   `AGiantClam.cpp` and `APhaseSoldier.cpp`, and adding virtual declarations to
