@@ -3057,7 +3057,11 @@ game/AShieldJimmy.cpp:
 	.bss        start:0x8012D094 end:0x8012D0C4
 
 game/Unk7F1EE4F8.cpp:
-	.vmtext     start:0x7F1EE4F8 end:0x7F1EF3F8
+	.vmtext     start:0x7F1EE4F8 end:0x7F1EE95C
+	.rodata     start:0x8009D498 end:0x8009D540
+
+game/Unk7F1EE95C.cpp:
+	.vmtext     start:0x7F1EE95C end:0x7F1EF3F8
 	.ctors      start:0x7F314FA8 end:0x7F314FAC
 	.dtors      start:0x7F31585C end:0x7F315860
 

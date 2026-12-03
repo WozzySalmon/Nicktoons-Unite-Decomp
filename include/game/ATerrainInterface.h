@@ -111,7 +111,7 @@ public:
     static TSTRIPPED const TCHAR *UnkStripped1();
     static TSTRIPPED const TCHAR *UnkStripped2();
 
-    void Unk7F045F84(const TCHAR *a_szName);
+    ATerrainSection *Unk7F045F84(const TCHAR *a_szName);
     void Unk7F046080(T2GenericSList::Node *a_pNode);
     void Unk7F046124(TUnk7F04616C *a_pArg);
     void Unk7F0465F0(T2GenericSList::Node *a_pNode);

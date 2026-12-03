@@ -56,6 +56,8 @@ public:
         T *operator->() const { return static_cast<T *>(m_pNode); }
         operator T *() const { return static_cast<T *>(m_pNode); }
         TBOOL operator!=(const Iterator &a_rOther) const { return m_pNode != a_rOther.m_pNode; }
+        // Against a node pointer (the list's End(), kept in a register).
+        TBOOL operator!=(const T2GenericSList::Node *a_pNode) const { return m_pNode != a_pNode; }
         void operator++(int) { m_pNode = m_pNode->Next(); }
 
         T2GenericSList::Node *m_pNode; // 0x0

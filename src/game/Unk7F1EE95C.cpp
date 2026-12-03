@@ -1,0 +1,142 @@
+// Unit 0x7F1EE95C-0x7F1EF3F8: the glow effect Timmy's shield makes three of
+// (TUnk7F1EE95C), and the pool of spark entries it takes from.
+
+#include <new>
+#include "toshi/TTextureFactory.h" // its inline functions write this unit's first strings
+#include "game/AAnimationBreakpointParticles.h"
+#include "game/ARandom.h"
+#include "game/AShieldTimmy.h"
+
+extern TPString8 lbl_8019725C __asm__("lbl_8019725C");
+extern void Unk7F05BF24(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
+extern TUnk7F21D4E8 *lbl_80195DF0 __asm__("lbl_80195DF0");
+extern const TFLOAT lbl_80198388 __asm__("lbl_80198388");
+
+// The entries the sparks use (lbl_801974F0): all sixteen made at the level's start.
+static T2DList<TUnk7F1EFFE8> s_oSparkPool;
+
+TUnk7F1EE95C::TUnk7F1EE95C()
+    : TUnk7F1ED53C(TString8("fx_ttshieldimpact", TNULL), 1.0f), m_fUnk40(0.0f), m_pUnk44(TNULL)
+{
+    m_iUnkC = 0x3E;
+}
+
+TUnk7F1EE95C::~TUnk7F1EE95C()
+{
+    Unk7F1EEB88();
+}
+
+void TUnk7F1EE95C::Unk7F1ED9E0(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)
+{
+    TUnk7F1ED53C::Unk7F1ED9E0(a_rcPosition, a_pUnk, a_pUnk2);
+    m_fUnk40 = 3.0f;
+    m_vUnk50 = *a_pUnk - a_rcPosition;
+    m_vUnk50.Normalise();
+    m_vUnk50.w = 1.0f;
+    m_fUnk60 = 0.0f;
+    void *pEffect = lbl_80195DF0->Unk7F21D4E8(lbl_8019725C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+    if (pEffect)
+        m_pUnk44 = ((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(lbl_8019725C);
+}
+
+void TUnk7F1EE95C::Unk7F1EDC80()
+{
+    TUnk7F1ED53C::Unk7F1EDC80();
+    m_fUnk40 = 0.0f;
+    Unk7F1EEB88();
+}
+
+void TUnk7F1EE95C::Unk7F1EEB88()
+{
+    if (m_pUnk44) {
+        m_pUnk44->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
+        m_pUnk44 = TNULL;
+    }
+    while (!m_oSparks.IsEmpty()) {
+        T2DList<TUnk7F1EFFE8>::Iterator it = m_oSparks.Begin();
+        T2GenericDList::Node *pNode = it.m_pNode;
+        T2DList<TUnk7F1EFFE8>::Iterator itCopy(pNode);
+        T2DList<TUnk7F1EFFE8>::Iterator itNext = m_oSparks.Erase(itCopy);
+        s_oSparkPool.PushBack((TUnk7F1EFFE8 *)pNode);
+    }
+}
+
+void TUnk7F1EE95C::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
+{
+    if (m_iUnk8 == 0)
+        return;
+    TUnk7F1ED53C::Unk7F1EDCD8(a_fDeltaTime);
+    m_fUnk40 -= a_fDeltaTime;
+    m_iUnk8 = m_fUnk40 > 0.0f;
+    if (m_iUnk8 == 0) {
+        m_fUnk40 = 0.0f;
+        Unk7F1EEB88();
+        return;
+    }
+    TFLOAT fInterval = 1.0f / (m_fUnk40 * 3.3333335f);
+    m_fUnk60 += a_fDeltaTime;
+    if (fInterval > m_fUnk60)
+        return;
+    do {
+        m_fUnk60 -= fInterval;
+        if (s_oSparkPool.IsEmpty() == 0 && m_pUnk44) {
+            AParticle *pParticle = m_pUnk44->Unk7F233D80();
+            if (pParticle) {
+                TVector4 vBase;
+                Unk7F05BF24(m_refModel0, vBase);
+                TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+                TFLOAT fMinusX = -0.5f;
+                TFLOAT fX = fMinusX + pRandom->GetFloat();
+                TFLOAT fMinusY = -0.5f;
+                TFLOAT fY = fMinusY + pRandom->GetFloat();
+                TFLOAT fMinusZ = -0.5f;
+                TFLOAT fZ = fMinusZ + pRandom->GetFloat();
+                TVector4 vDirection(fX, fY, fZ, 1.0f);
+                vDirection.Add(m_vUnk50);
+                vDirection.Normalise();
+                TVector4 vOffset = vDirection * lbl_80198388;
+                pParticle->m_vUnk10 = vBase + vOffset;
+                TUnk7F1EFFE8 *pEntry = s_oSparkPool.PopBack();
+                pEntry->m_pUnk8 = pParticle;
+                pEntry->m_vUnk10 = vOffset;
+                m_oSparks.PushBack(pEntry);
+            }
+        }
+    } while (fInterval <= m_fUnk60);
+}
+
+void TUnk7F1EE95C::Unk7F1ED944(const TVector4 &a_rcPosition)
+{
+    TUnk7F1ED53C::Unk7F1ED944(a_rcPosition);
+    TVector4 vBase;
+    Unk7F05BF24(m_refModel0, vBase);
+    T2DList<TUnk7F1EFFE8>::Iterator it = m_oSparks.Begin();
+    while (it != m_oSparks.End()) {
+        AParticle *pParticle = it->m_pUnk8;
+        TINT iExpired = pParticle->m_fLifeTime != -1.0f
+            ? (TINT)(pParticle->m_fAge >= pParticle->m_fLifeTime) : 0;
+        if (iExpired != 0 || pParticle->m_pUnk50 != m_pUnk44) {
+            T2GenericDList::Node *pNode = it.m_pNode;
+            T2DList<TUnk7F1EFFE8>::Iterator itCopy(pNode);
+            it = m_oSparks.Erase(itCopy);
+            s_oSparkPool.PushBack((TUnk7F1EFFE8 *)pNode);
+        } else {
+            pParticle->m_vUnk10 = vBase + it->m_vUnk10;
+            it++;
+        }
+    }
+}
+
+// Makes the sixteen entries.
+void Unk7F1EF144()
+{
+    for (TINT i = 16; i != 0; i--) {
+        TUnk7F1EFFE8 *p = new TUnk7F1EFFE8;
+        s_oSparkPool.PushBack(p);
+    }
+}
+
+void Unk7F1EF1AC()
+{
+    s_oSparkPool.DeleteAll();
+}

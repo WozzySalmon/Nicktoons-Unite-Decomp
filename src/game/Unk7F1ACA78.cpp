@@ -41,7 +41,7 @@ TUnk7F1ACBStack *TUnk7F1ACA78::GetNames()
 
 void *TUnk7F1ACBStack::Back()
 {
-    return (TUINT8 *)m_ppBlocks[(m_iCount - 1) / m_iBlockItems] + ((m_iCount - 1) % m_iBlockItems) * m_iItemSize;
+    return (TUINT8 *)Blocks()[(m_iCount - 1) / m_iBlockItems] + ((m_iCount - 1) % m_iBlockItems) * m_iItemSize;
 }
 
 void TUnk7F1ACBStack::PushBack(const TString8 &a_rString)

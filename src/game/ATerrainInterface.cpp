@@ -92,7 +92,7 @@ void ATerrainInterface::DestroyResource()
     TResource::DestroyResource();
 }
 
-void ATerrainInterface::Unk7F045F84(const TCHAR *a_szName)
+ATerrainSection *ATerrainInterface::Unk7F045F84(const TCHAR *a_szName)
 {
     TUnk7F045FB4 *pNode = (TUnk7F045FB4 *)TMalloc(8, g_pUnk800E86D0[0], 0, -1);
     pNode->m_pNext = pNode;
@@ -114,7 +114,9 @@ void ATerrainInterface::Unk7F045F84(const TCHAR *a_szName)
         pOther->m_pUnk10 = TNULL;
         pEntity->m_pSkeleton04->m_pfnUnk08 = TNULL;
     }
-    Unk7F046684(pEntity, 0)->m_pNode2950 = pNode;
+    ATerrainSection *pSection = Unk7F046684(pEntity, 0);
+    pSection->m_pNode2950 = pNode;
+    return pSection;
 }
 
 void ATerrainInterface::Unk7F046080(T2GenericSList::Node *a_pNode)
