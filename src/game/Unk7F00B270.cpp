@@ -79,7 +79,7 @@ void TUnk7F00B270::Unk01()
 {
     if (m_pMenu->m_pUnk38 != TNULL) {
         TUnk8019565C2C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk2C;
-        m_pMenu->m_pUnk38->SetColour((TINT)(pColours->m_afUnk2C[0] * 255.0f) << 24 |
+        m_pMenu->m_pUnk38->SetColourB((TINT)(pColours->m_afUnk2C[0] * 255.0f) << 24 |
                                      (TINT)(pColours->m_afUnk2C[1] * 255.0f) << 16 |
                                      (TINT)(pColours->m_afUnk2C[2] * 255.0f) << 8 | 0xFF);
     }

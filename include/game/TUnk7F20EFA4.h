@@ -6,6 +6,9 @@
 #include "game/TUnk7F211480.h"
 #include "game/TUnk801956C0.h"
 #include "game/TLevelEntry.h"
+#include "game/TUnk7F2AE940.h"
+#include "game/TUnk7F21A4EC.h"
+#include "toshi/TString16.h"
 
 // The front end's menu (TUnk7F20EFA4), its entries and the records they are
 // built from, with the functions that fill them. Split from
@@ -39,25 +42,49 @@ public:
 };
 
 class TUnk7F038698;
+class TUnk7F038B90;
 
-// The menu built at fn_7F20EFA4; the vtable pointer is at 0x70.
-class TUnk7F21B390;
-class TUnk7F210220 {
-public:
-    TUINT8 m_aUnk00[0xC];
-    TUnk7F038698 *m_pUnkC; // 0xC
-    TUINT8 m_aUnk10[0x2C - 0x10];
-    TUnkGUIElement *m_pUnk2C; // 0x2C: its colour (0x3C) is the highlight bar's
-    TUINT8 m_aUnk30[0x38 - 0x30];
-    TUnk7F21B390 *m_pUnk38;   // 0x38: the title
-    TUINT8 m_aUnk3C[0x6C - 0x3C];
-    TINT m_iUnk6C;            // 0x6C
+// One slot of the menu's entry array (12 bytes).
+struct TUnk7F20EFA4Slot {
+    TUnk7F20EFA4Slot() { m_pEntry = TNULL; }
+
+    void (*m_pCallback)(void *); // 0x0
+    void *m_pData;               // 0x4
+    TUnk7F038B90 *m_pEntry;      // 0x8
 };
 
-// The menu's title (TUnk7F210220+0x38).
-class TUnk7F21B390 {
+// The menu built at fn_7F20EFA4 (0x74 bytes); the vtable pointer is at 0x70.
+class TUnk7F2AE5C0;
+class TUnk7F210220 {
 public:
-    void SetColour(TUINT32 a_uiColour) __asm__("fn_7F21B390");
+    TUnk7F210220(TINT a_iCapacity, TFLOAT a_fUnk20)
+        : m_iCount(0), m_iCapacity(a_iCapacity), m_iUnk14(0), m_fUnk18(0.0f), m_fUnk1C(0.0f), m_fUnk20(a_fUnk20),
+          m_fUnk24(0.9f), m_fUnk28(1.0f), m_pUnk30(TNULL), m_pUnk38(TNULL)
+    {
+    }
+
+    TUnk7F20EFA4Slot *m_pSlots; // 0x0
+    TINT m_iCount;              // 0x4: the entries added
+    TINT m_iCapacity;           // 0x8
+    TUnk7F038698 *m_pUnkC;      // 0xC: the highlight bar
+    TUnk801956C0 *m_pFont;      // 0x10
+    TINT m_iUnk14;              // 0x14
+    TFLOAT m_fUnk18;            // 0x18
+    TFLOAT m_fUnk1C;            // 0x1C
+    TFLOAT m_fUnk20;            // 0x20
+    TFLOAT m_fUnk24;            // 0x24
+    TFLOAT m_fUnk28;            // 0x28
+    TUnk7F2AE940 *m_pUnk2C;     // 0x2C
+    TUnk7F2AE940 *m_pUnk30;     // 0x30
+    TUnk7F2AE5C0 *m_pUnk34;     // 0x34
+    TUnk7F21A4EC *m_pUnk38;     // 0x38: the title
+    TString16 m_oUnk3C;         // 0x3C
+    TString16 m_oUnk48;         // 0x48
+    TUnk7F2AE940 *m_pUnk54;     // 0x54
+    TUnk7F2AE5C0 *m_pUnk58;     // 0x58
+    TString16 m_oUnk5C;         // 0x5C
+    TUnkGUIElement *m_pUnk68;   // 0x68: the text record (TUnk7F2034D0)
+    TINT m_iUnk6C;              // 0x6C
 };
 
 class TUnk7F2101F0;
@@ -107,6 +134,8 @@ public:
     virtual TFLOAT Unk17() __asm__("fn_7F2111F8");
     virtual TFLOAT Unk18() __asm__("fn_7F211200");
 
+    // Sets the entry up from a record.
+    void Unk7F2109F4(const struct TUnk7F20F818 &a_rEntry) __asm__("fn_7F2109F4");
     // Sets the value (0 or 1).
     void Unk7F21130C(TINT a_iValue, TINT a_iUnk) __asm__("fn_7F21130C");
 
@@ -121,16 +150,21 @@ public:
 };
 
 // A slider entry (fn_7F20F76C): the value is at 0xA4.
-class TUnk7F20F76C : public TUnkGUIElement {
+class TUnk7F20F76C : public TUnk7F038B90 {
 public:
-    TUINT8 m_aUnk4C[0xA4 - 0x4C];
+    TUnk7F20F76C() __asm__("fn_7F213E64");
+    // Sets it up from a record (0x138 bytes in all).
+    void Init(const void *a_pRecord) __asm__("fn_7F214204");
+
+    TUINT8 m_aUnk58[0xA4 - 0x58];
     TFLOAT m_fValue; // 0xA4
+    TUINT8 m_aUnkA8[0x138 - 0xA8];
 };
 
 class TUnk7F20EFA4 : public TUnk7F210220 {
 public:
     TUnk7F20EFA4(TINT a_iUnk0, TUnkGUIElement *a_pElement, TINT a_iUnk2, TINT a_iUnk3,
-                 TUINT8 a_uiUnk4, TINT a_iUnk5, TFLOAT a_fUnk6,
+                 TUINT32 a_uiColour, TINT a_iUnk5, TFLOAT a_fUnk6,
                  TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F20EFA4");
     virtual ~TUnk7F20EFA4();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F20FEFC");
@@ -138,6 +172,10 @@ public:
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F210048");
 
     void Unk7F20F5D0(TFLOAT a_f0, TFLOAT a_f1) __asm__("fn_7F20F5D0");
+    // Adds a slider entry; choosing it calls a_pCallback(a_pData).
+    TUnk7F20F76C *Unk7F20F76C(const void *a_pRecord, void (*a_pCallback)(void *), void *a_pData) __asm__("fn_7F20F76C");
+    void Unk7F2102B8(TINT a_bOn) __asm__("fn_7F2102B8");
+    void Unk7F21038C(TFLOAT a_fUnk) __asm__("fn_7F21038C");
     // The command a button event stands for.
     static TINT Unk7F2100B8(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F2100B8");
     // Adds an on/off entry; choosing it calls a_pCallback(a_pData).
@@ -163,6 +201,12 @@ public:
 // movies screen scales it through its transform at 0xC.
 class TUnk7F038698 : public TUnkGUIElement {
 public:
+    TUnk7F038698(TUINT32 a_uiColour, TINT a_iUnk) __asm__("fn_7F038698");
+    // Gives the bar the buttons pressed (0x14 bits); returns the command the
+    // menu handled.
+    TINT Unk7F0388EC(TFLOAT a_fDeltaTime, TINT *a_piButtons) __asm__("fn_7F0388EC");
+    // Adds an entry.
+    void Unk7F038730(TUnk7F038B90 *a_pEntry) __asm__("fn_7F038730");
     void Unk7F21A84C(TINT a_bOn) __asm__("fn_7F21A84C");
     // The selected entry's number.
     TINT Unk7F038B4C() __asm__("fn_7F038B4C");

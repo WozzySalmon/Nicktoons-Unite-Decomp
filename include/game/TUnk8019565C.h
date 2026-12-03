@@ -61,7 +61,9 @@ public:
 
 class TUnk8019565C2C {
 public:
-    TUINT8 m_aUnk00[0x1C];
+    TUINT8 m_aUnk00[0x14];
+    TFLOAT m_fUnk14;     // 0x14: the concept-art caption's offsets
+    TFLOAT m_fUnk18;     // 0x18
     TFLOAT m_fUnk1C;     // 0x1C: the concept-art caption's
     TFLOAT m_afUnk20[3]; // 0x20: the save-slot screens' title
     TFLOAT m_afUnk2C[3]; // 0x2C: the menu's title
