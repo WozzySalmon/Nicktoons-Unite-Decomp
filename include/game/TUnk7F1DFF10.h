@@ -3,20 +3,34 @@
 
 #include "toshi/Defines.h"
 #include "toshi/TPString8.h"
+#include "toshi/TVector4.h"
+#include "game/TUnk7F1E6E18.h"
 
-// The base of the missile's 0xC0-byte helper at +0x80. Its constructor is
-// fn_7F1DFF10; its virtual destructor is fn_7F1DFFAC, which stores the vtable
-// lbl_8009C0A8 at +0x70, releases the pooled string at +0x20 and frees the
-// object when bit 0 of the destructor flag is set. ProDG puts its vptr after
-// its data. The destructor's code in game/Unk7F1DFF10.cpp shows what it is;
-// the symbol is renamed to its mangled name in symbols.txt.
+class AParticle;
+
+// The base of the missile's 0xC0-byte helper at +0x80 (TUnk7F1E6BEC): a burst
+// effect (the TUnk7F1E6E18 at 0x20, whose vtable pointer is at 0x70) and the
+// values of the shot it lays out. It has no virtual functions: its
+// destructor (fn_7F1DFFAC, renamed in symbols.txt) stores the effect's
+// vtable at 0x70, releases its pooled name and frees the object when bit 0
+// of the flag is set. The code is in game/Unk7F1DFF10.cpp.
 class TUnk7F1DFF10 {
 public:
-    TUINT8 m_aUnk00[0x20];  // 0x00..0x1F
-    TPString8 m_strUnk20;   // 0x20
-    TUINT8 m_aUnk24[0x4C];  // 0x24..0x6F
+    // r4 is the mask stored at 0x1C, r5 the effect's pooled name and f1 the
+    // value stored at 0x84.
+    TUnk7F1DFF10(TINT a_iMask, const TPString8 &a_rName, TFLOAT a_fUnk) __asm__("fn_7F1DFF10");
+    ~TUnk7F1DFF10();
+    // Starts the shot (a ray cast down from the position lays the effect on
+    // the floor); the derived helper calls it with its owner and the
+    // particle it made.
+    void Unk7F1E0024(void *a_pEntity, AParticle *a_pParticle, TINT a_iUnk1, const TVector4 &a_rPosition,
+                     TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TFLOAT a_fUnk4) __asm__("fn_7F1E0024");
+    // Advances the shot; TFALSE when it has ended (fn_7F1E03A8).
+    TBOOL Unk7F1E03A8() __asm__("fn_7F1E03A8");
 
-    virtual ~TUnk7F1DFF10();
+    TUINT8 m_aUnk00[0x20];   // 0x00..0x1F
+    TUnk7F1E6E18 m_oUnk20;   // 0x20..0x73
+    TUINT8 m_aUnk74[0x2C];   // 0x74..0x9F
 };
 
 #endif

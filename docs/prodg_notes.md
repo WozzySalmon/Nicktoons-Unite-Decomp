@@ -55,6 +55,12 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - **Destructor in-charge flag:** Destructors take a hidden flag (`2` = destroy
   only, `3` = destroy and free). `delete p;` on a class with a destructor
   compiles to `if (p) p->~T(3)`.
+- **Member object vs base class (destructor and constructor shape):** a class
+  whose destructor calls another class's destructor with the constant `2`, then
+  frees itself (`andi. r0, flag, 1; TFree`), and whose constructor stores its
+  own vtable pointer *before* calling the other class's constructor, holds
+  that class as a *member*; with a *base* class GCC passes the in-charge flag
+  on and stores the vtable after the base constructor.
 - **Inline vs implicit destructors:** `virtual ~T() {}` stores its own vtable
   pointer and calls the base destructor with the in-charge flag; an implicit
   destructor does not store its own vtable pointer (though an inlined base

@@ -2932,7 +2932,12 @@ game/Unk7F1E4F50.cpp:
 	.ctors      start:0x7F314F8C end:0x7F314F90
 
 game/Unk7F1E69A4.cpp:
-	.vmtext     start:0x7F1E69A4 end:0x7F1E6E18
+	.vmtext     start:0x7F1E69A4 end:0x7F1E6C70
+	.rodata     start:0x8009BF48 end:0x8009BFF0
+
+game/Unk7F1E6C70.cpp:
+	.vmtext     start:0x7F1E6C70 end:0x7F1E6E18
+	.rodata     start:0x8009BFF0 end:0x8009C010
 
 game/Unk7F1E6E18.cpp:
 	.vmtext     start:0x7F1E6E18 end:0x7F1E715C
