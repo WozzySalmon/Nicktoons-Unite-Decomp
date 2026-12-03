@@ -20,17 +20,11 @@ APropSprinkler::APropSprinkler()
     m_iUnk188 = 1;
     m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), 0);
 
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
-        pSet = (TUnk7F067434 *)(TUINT)oModel->m_pUnk18->m_iUnk44;
-    }
+    pSet = (TUnk7F067434 *)(TUINT)m_pAnimD0->GetModelRef()->m_pUnk18->m_iUnk44;
     pList = TNULL;
     if (pSet) {
         pList = new TUnk7F067DE0();
-        {
-            TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
-            pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)oModel->m_pUnk04);
-        }
+        pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
         m_pUnk20->m_pList = pList;
     }
 
@@ -38,10 +32,7 @@ APropSprinkler::APropSprinkler()
     Unk7F082720();
     m_oListener.Connect(&m_pAnimD0->m_oEmitter44, this, Unk7F13839C, 0);
     m_pWeapon = new AWeaponWaterSpray();
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
-        m_pWeapon->Unk7F19C988(oModel, -1);
-    }
+    m_pWeapon->Unk7F19C988(m_pAnimD0->GetModelRef(), -1);
 }
 
 APropSprinkler::~APropSprinkler()

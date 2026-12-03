@@ -39,6 +39,7 @@
 #include "game/TUnk7F068444.h"
 #include "game/TUnk80195960.h"
 #include "game/AAnimationBreakpointFrame.h"
+#include "game/APlayerInputComponent.h"
 
 // The pooled names of the two Bob models (normal and costume).
 extern TPString8 lbl_80196E84 __asm__("lbl_80196E84");
@@ -528,7 +529,148 @@ void ABob::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 }
 void ABob::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
-    // Not decompiled yet: the original is 0x8AC bytes.
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
+    TBOOL bHandled = TFALSE;
+
+    if (m_iUnk55C == 0) {
+        if (s_strWandCharging.m_oString == pFrame->m_strName) {
+            if (m_iUnk380 == 0) {
+                Unk7F084810(0x84, -1.0f);
+                m_iUnk31C = 1;
+            } else {
+                Unk7F08CED4();
+            }
+            bHandled = TTRUE;
+        } else if (s_strWandFire01.m_oString == pFrame->m_strName || s_strWandCharged.m_oString == pFrame->m_strName) {
+            m_iUnk31C = 0;
+            m_fUnk15C = 3.0f;
+            bHandled = TTRUE;
+            Unk7F084810(2, -1.0f);
+            Unk7F079918(1);
+            Unk7F09C758();
+        } else if (s_strSwappose.m_oString == pFrame->m_strName) {
+            Unk7F08E640(1);
+            m_iUnk564 = 1;
+            m_pUnk560->PlayAnimation(s_strSoak.m_oString);
+            bHandled = TTRUE;
+            if (m_iUnk5B0 == -1)
+                m_iUnk5B0 = TUnk801956B8::ms_pSingleton->Unk7F02F6F4(m_pUnk318, 1, 2, 2, 1);
+        } else if (s_strSpatulaCharging.m_oString == pFrame->m_strName) {
+            if (m_iUnk380 == 0) {
+                Unk7F084810(0x84, -1.0f);
+                m_iUnk31C = 1;
+                m_pAnimD0->Unk7F0210AC();
+                m_pAnimD0->PlayAnimation(s_strSpatulaFire.m_oString);
+            } else {
+                Unk7F08CED4();
+            }
+            bHandled = TTRUE;
+        } else if (s_strSpatulaCharged.m_oString == pFrame->m_strName) {
+            if (m_iUnk31C == 2) {
+                Unk7F084810(0x84, -1.0f);
+                m_iUnk31C = 1;
+                m_pAnimD0->PlayAnimation(s_strSpatulaFire.m_oString);
+            }
+            bHandled = TTRUE;
+        } else if (s_strSpatulaFire.m_oString == pFrame->m_strName) {
+            m_iUnk31C = 0;
+            bHandled = TTRUE;
+            Unk7F084810(2, -1.0f);
+            Unk7F079918(1);
+            Unk7F09C758();
+        } else if (s_strKarateFire01.m_oString == pFrame->m_strName || s_strKarateFire02.m_oString == pFrame->m_strName ||
+                   s_strKarateFire03.m_oString == pFrame->m_strName || s_strKarateKick.m_oString == pFrame->m_strName) {
+            if (m_iUnk5A4 == 0) {
+                m_fUnk15C = 3.0f;
+                TVector4 vDirection = Unk7F084050();
+                vDirection.w = 1.0f;
+                vDirection.NormaliseXZ();
+                ((AWeapon *)m_pUnk550)->Unk7F18BA10(vDirection, TFALSE);
+            }
+            m_iUnk31C = 0;
+            Unk7F084810(2, -1.0f);
+            Unk7F079918(1);
+            m_iUnk5A4 = 0;
+            if (s_strKarateKick.m_oString == pFrame->m_strName)
+                ((AWeaponFoamGloves *)m_pUnk550)->m_iUnk24 = 0;
+            bHandled = TTRUE;
+            Unk7F09C758();
+        } else if (s_strWaterbombSwappose.m_oString == pFrame->m_strName) {
+            Unk7F08F1C8(1);
+            bHandled = TTRUE;
+            m_pAnimD0->PlayAnimation(s_strWaterbombGetup.m_oString);
+        } else if (s_strWaterbombGetup.m_oString == pFrame->m_strName) {
+            m_iUnk56C = 0;
+            bHandled = TTRUE;
+            m_oComponents.m_pMotor->Unk37(0);
+            m_oComponents.m_pMotor->Unk41(TFALSE);
+            Unk7F084810(2, -1.0f);
+        } else if (s_strKarateCharging.m_oString == pFrame->m_strName) {
+            if (m_iUnk380 == 0)
+                ((AWeaponFoamGloves *)m_pUnk550)->m_iUnk24 = 0;
+            else
+                Unk7F08CED4();
+            bHandled = TTRUE;
+        } else if (s_strKarateCharged.m_oString == pFrame->m_strName) {
+            if (m_iUnk31C == 2) {
+                Unk7F084810(0x84, -1.0f);
+                m_iUnk31C = 1;
+                m_pAnimD0->PlayAnimation(s_strKarateKick.m_oString);
+            } else {
+                ((AWeaponFoamGloves *)m_pUnk550)->m_iUnk24 = 0;
+            }
+            bHandled = TTRUE;
+        } else if (s_strKarate01.m_oString == pFrame->m_strName) {
+            m_iUnk524 = 0;
+            bHandled = TTRUE;
+            m_pAnimD0->PlayAnimation(s_strIdleKarate.m_oString);
+        } else if (s_strAmusing01.m_oString == pFrame->m_strName || s_strAmusing02.m_oString == pFrame->m_strName) {
+            bHandled = TTRUE;
+            Unk7F0A76EC(1);
+            m_iUnk524 = 0;
+        }
+    } else if (m_iUnk55C == 1) {
+        if (s_strSquirt.m_oString == pFrame->m_strName) {
+            m_pUnk560->PlayAnimation(s_strSwappose.m_oString);
+            m_iUnk568 = 0;
+            bHandled = TTRUE;
+            ((AWeaponWaterSpray *)m_pUnk54C)->Unk7F19CB40();
+            Unk7F084810(2, -1.0f);
+            if (FindComponent<APlayerInputComponent>()->m_iUnk50 == 0)
+                m_oComponents.m_pMotor->Unk37(0);
+        } else if (s_strSwappose.m_oString == pFrame->m_strName) {
+            m_fUnk15C = 3.0f;
+            bHandled = TTRUE;
+            Unk7F08E640(0);
+            m_pAnimD0->PlayAnimation(s_strMouthwipe.m_oString);
+        } else if (s_strSoak.m_oString == pFrame->m_strName) {
+            m_iUnk564 = 0;
+            bHandled = TTRUE;
+            m_oComponents.m_pMotor->Unk37(0);
+            m_fUnk15C = 2.1f;
+            Unk7F084810(2, -1.0f);
+            if (m_iUnk5B0 != -1) {
+                TUnk801956B8::ms_pSingleton->Unk7F02F6A8(m_iUnk5B0);
+                m_iUnk5B0 = -1;
+            }
+        } else if (s_strWaterbomb.m_oString == pFrame->m_strName) {
+            m_fUnk15C = 3.0f;
+            m_oComponents.m_pMotor->Unk39(TFALSE);
+            m_pAnimD0->Unk7F0210AC();
+            TUnk7F02496C *pAnim = m_pAnimD0->PlayAnimation(s_strWaterbombSwappose.m_oString);
+            if (pAnim)
+                pAnim->Unk7F024750(1.0f);
+            bHandled = TTRUE;
+            Unk7F08E640(0);
+        } else if (s_strJumpSoaked.m_oString == pFrame->m_strName) {
+            if (Unk7F084624() != 0x90 && Unk7F084624() != 0x91)
+                Unk7F084810(2, -1.0f);
+            bHandled = TTRUE;
+        }
+    }
+
+    if (!bHandled)
+        APlayerEntity::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
 }
 void ABob::Unk7F07C86C(TFLOAT a_fDeltaTime)
 {
@@ -1100,10 +1242,7 @@ ABob::ABob()
     ((AWeapon *)m_pUnk548)->Unk7F18BA14(this);
     m_pUnk54C = new AWeaponWaterSpray;
     ((AWeapon *)m_pUnk54C)->Unk7F18BA14(this);
-    {
-        TRef<AModelInstance> oModel(m_pUnk560->GetModelRef());
-        ((AWeaponWaterSpray *)m_pUnk54C)->Unk7F19C988(oModel, -1);
-    }
+    ((AWeaponWaterSpray *)m_pUnk54C)->Unk7F19C988(m_pUnk560->GetModelRef(), -1);
     m_pUnk554 = new AWeaponDoodleBob;
     ((AWeapon *)m_pUnk554)->Unk7F18BA14(this);
     m_pUnk550 = new AWeaponFoamGloves;

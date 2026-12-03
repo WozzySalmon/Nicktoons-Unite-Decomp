@@ -26,7 +26,7 @@ public:
     virtual void Unk7F19CAD4(TBOOL a_bUnk) __asm__("fn_7F19CAD4");
 
     // Takes the model by reference: the original moves it into m_oModel.
-    void Unk7F19C988(TRef<AModelInstance> &a_rModel, TINT a_iJoint) __asm__("fn_7F19C988");
+    void Unk7F19C988(TRef<AModelInstance> a_refModel, TINT a_iJoint) __asm__("fn_7F19C988");
     void Unk7F19CB40() __asm__("fn_7F19CB40");
     void Unk7F19D1F0(TMatrix44 &a_rMatrix, TVector4 &a_rVector, TINT a_iValue,
                      const TVector4 &a_rDirection) __asm__("fn_7F19D1F0");

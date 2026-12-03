@@ -1989,7 +1989,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   all 10 functions and the whole `.rodata` (bad_alloc, primary vtable,
   secondary vtable, class name) byte for byte; both vtable `lbl_` names became
   ProDG's `_vt.13ARespawnPoint` and `_vt.13ARespawnPoint.7TObject`.
-- `game/AWeaponWaterSpray.cpp` (was `game/Unk7F19C7C0.cpp`) has its real source but stays NonMatching: `Unk7F19CBA0` (the update/fire virtual), `Unk7F19C988` and the inline destructor keep ProDG's registers a slot different from the original, and the destructor's dead `TRef` increment isn't reproduced. The rest, including both free helpers, the class's create functions, `Unk7F19CAD4`, `Unk7F19CB40`, `Unk7F19D1F0`, the two tiny inline virtuals and the static initialiser, is VERIFIED; the two `_GLOBAL_.I`/`_GLOBAL_.D` stubs now pair with the originals as well (UNVERIFIED only for the local static-init call).
+- `game/AWeaponWaterSpray.cpp` (was `game/Unk7F19C7C0.cpp`) has its real source but stays NonMatching: `Unk7F19CBA0` (the update/fire virtual) and the inline destructor keep ProDG's registers a slot different from the original, and the destructor's dead `TRef` increment isn't reproduced. `Unk7F19C988` verifies with its `TRef<AModelInstance>` parameter taken by value (ProDG's callee destroys it; the old by-reference form cleared it by hand). The rest, including both free helpers, the class's create functions, `Unk7F19CAD4`, `Unk7F19CB40`, `Unk7F19D1F0`, the two tiny inline virtuals and the static initialiser, is VERIFIED; the two `_GLOBAL_.I`/`_GLOBAL_.D` stubs now pair with the originals as well (UNVERIFIED only for the local static-init call).
   - It is Jimmy's water spray (0x60 bytes, TClass parent TObject, C++ base AWeapon). The two free helpers map a weapon id to `id % 4` and a name to one of the 16 weapon names in `lbl_800B8230`. The update emits a spray of projectiles along a time-interpolated position/rotation, with four random offsets per step; the fourth float `lbl_80198124` (3.92f) lives in `.sdata2`, while the other constants are local to this unit's `.rodata`.
   - `fn_7F22CE88` looks at 0x110 of the effect returned by `fn_7F21D4E8`. The original call site reloads `lbl_801972EC` into r4 before it, so the placeholder method takes that string argument even though the callee ignores it.
   - `Unk7F19C934` has one `$$` difference on the `addi` that forms the vtable address: the vtable's size, bytes and relocation offsets are right, but fncmp still reports a data mismatch. Its 21 instructions otherwise match. The two inline virtuals are VERIFIED and are renamed in `symbols.txt` (`fn_7F19D410` -> `Unk7F18BA04__17AWeaponWaterSpray`, `fn_7F19D418` -> `Unk7F18B4BC__17AWeaponWaterSpray`), as is the vtable label (`lbl_8008E5B8` -> `_vt.17AWeaponWaterSpray`). GCC names the static initialiser after the file's first global function, which here is `fn_7F19C7C0`, so the original `_GLOBAL_.I`/`_GLOBAL_.D.GetClass__C17AWeaponWaterSpray` labels are renamed to `_GLOBAL_.I`/`_GLOBAL_.D.fn_7F19C7C0` in `symbols.txt`.
@@ -8592,7 +8592,9 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   0x50..0x57. `fn_7F2794F4` was renamed to `GetWidgetInfo__10TGUIWindow` for the
   new signature.
 - `game/APropSprinkler.cpp` (was `game/Unk7F137CA0.cpp`) has its real source but
-  stays NonMatching: the constructor, slots 12/14/34, the breakpoint-record
+  stays NonMatching (the constructor verifies since the model `TRef`s are
+  temporaries from `GetModelRef()` and the water spray takes its `TRef` by
+  value): slots 12/14/34, the breakpoint-record
   walker and the breakpoint-frame callback still differ. 17 of 25 functions
   verify; the two `_GLOBAL_.I/.D` wrappers are UNVERIFIED only because the
   static initialiser is local in symbols.txt. The class is an animated world
@@ -10850,7 +10852,8 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     range is rejected by dtk with a cyclic link-order error (the unit has no
     `.data` symbols). The unit's own `.sdata` values are class-prefixed statics
     in its compiled object.
-- `game/ABob.cpp` (was `game/Unk7F08B5CC.cpp`) is linked as NonMatching (54 of 58
+- `game/ABob.cpp` (was `game/Unk7F08B5CC.cpp`) is linked as NonMatching (every
+  function written; 56 of 58
   functions VERIFIED). It is
   Bob's 0x5C0-byte `APlayerEntity`, with the wand, water spray, foam gloves,
   spatula and karate state, the soak timer/driplestones, and the 37 pooled
@@ -10870,9 +10873,15 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
 - The `TPString8Static` objects must be constructed after the `TClass` in the
   static initialiser; GCC emits static initialisers in source order, so the
   `TDEFINE_CLASS` line precedes the string definitions.
-- Still differing: the constructor (163 instructions), `Unk7F08E154`, and
-  `Unk7F07BB8C` (slot 140, the 0x8AC-byte animation-breakpoint handler, still
-  an empty stub). Slot 6, `Unk7F0803DC`, `Unk7F07C2F0`, `Unk7F08E640` (it
+- Still differing: `Unk7F08E154` (151 vs 157 instructions: the original
+  assigns the pooled name through registers holding the source and
+  destination addresses; if/else assignment, `?:`, copy construction and an
+  inline helper all failed) and `Unk7F0A76E4` (below). The constructor
+  verifies since `AWeaponWaterSpray::Unk7F19C988` takes its `TRef` by value
+  (the callee destroys it). Slot 140 (`Unk7F07BB8C`) verifies: the frame
+  names are compared global first, and in the `Swappose` case `bHandled` is
+  set after `m_iUnk564 = 1` (set before, the store reuses its register).
+  Slot 6, `Unk7F0803DC`, `Unk7F07C2F0`, `Unk7F08E640` (it
   takes a TINT "soaked" flag, not a pointer), `Unk7F082B5C`, `Unk7F084708` and
   `Unk7F080534` verify.
 - `Unk7F0A76E4` (the weapon fire, 12 of 353 instructions differ): only the

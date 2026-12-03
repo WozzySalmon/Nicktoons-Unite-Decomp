@@ -67,16 +67,13 @@ AWeaponWaterSpray::AWeaponWaterSpray() : m_pUnk10(TNULL)
     m_iNozzle = -1;
 }
 
-void AWeaponWaterSpray::Unk7F19C988(TRef<AModelInstance> &a_rModel, TINT a_iJoint)
+void AWeaponWaterSpray::Unk7F19C988(TRef<AModelInstance> a_refModel, TINT a_iJoint)
 {
-    m_pModel = a_rModel;
+    m_pModel = a_refModel;
     if (a_iJoint > -1)
         m_iNozzle = a_iJoint;
-    else {
-        TString8 oName("nozzle", 0);
-        m_iNozzle = a_rModel.Get()->Unk7F05C1C0(oName);
-    }
-    a_rModel = TNULL;
+    else
+        m_iNozzle = a_refModel->Unk7F05C1C0(TString8("nozzle"));
 }
 
 void AWeaponWaterSpray::Unk7F19CAD4(TBOOL a_bUnk)
