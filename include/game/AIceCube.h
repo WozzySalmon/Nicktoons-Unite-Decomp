@@ -31,6 +31,7 @@ public:
     void Unk7F1FCF6C();
     void Unk7F1FD024();
     void Unk7F1FD130();
+    TBOOL IsInUse() TSTRIPPED;
 
     TUnk7F1E4F50 m_oUnk100; // 0x100
     TUnk7F1E4F50 m_oUnk144; // 0x144
@@ -45,5 +46,10 @@ public:
     TUINT8 m_aUnk23C[0x4];    // 0x23C
     TVector4 m_vUnk240;       // 0x240
 };
+
+inline TBOOL AIceCube::IsInUse()
+{
+    return m_iUnk230 != -1;
+}
 
 #endif

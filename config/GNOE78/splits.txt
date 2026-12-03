@@ -3239,7 +3239,11 @@ game/AIceCube.cpp:
 	.sdata      start:0x80195D98 end:0x80195D9C
 
 game/Unk7F1FD52C.cpp:
-	.vmtext     start:0x7F1FD52C end:0x7F1FE320
+	.vmtext     start:0x7F1FD52C end:0x7F1FD720
+	.rodata     start:0x800A2278 end:0x800A22A0
+
+game/Unk7F1FD720.cpp:
+	.vmtext     start:0x7F1FD720 end:0x7F1FE320
 	.ctors      start:0x7F315004 end:0x7F315008
 	.dtors      start:0x7F3158B4 end:0x7F3158B8
 
