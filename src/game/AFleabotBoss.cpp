@@ -163,7 +163,7 @@ AFleabotBoss::AFleabotBoss()
 AFleabotBoss::~AFleabotBoss()
 {
     if (m_pUnk3B4 != TNULL)
-        m_pUnk3B4->Unk7F1E5FC0(3);
+        delete m_pUnk3B4;
 
     AModelInstance *pModel = m_oUnk5A0;
     if (pModel != TNULL) {

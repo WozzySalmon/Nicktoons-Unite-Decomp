@@ -3,23 +3,44 @@
 
 #include "game/ANTWorldEntity.h"
 #include "toshi/Defines.h"
+#include "toshi/TMatrix44.h"
 
-// The 0xE0-byte effect constructed by fn_7F1E5D34 for Jack's hands. Its
-// unit (game/Unk7F1E4F50.cpp) is still the original's code; the functions
-// here are the ones Jack calls, and keep their addresses' names.
+class AParticle;
+
+// The dizzy stars over a character's head (0xE0 bytes): five "head_stars"
+// particles in two rings and two "head_stars_orbit" particles, each ring
+// swinging and spinning around the head bone ("ch_main_locator", or
+// "c_head" turned by pi/2 when there is none). The two particle emitters
+// are shared by every instance. The code is game/Unk7F1E5D34.cpp.
 class TUnk7F1E5D34 {
 public:
-    TUnk7F1E5D34(ANTWorldEntity *a_pEntity, TFLOAT a_fUnk) __asm__("fn_7F1E5D34");
+    TUnk7F1E5D34(ANTWorldEntity *a_pOwner, TFLOAT a_fHeight);
+    ~TUnk7F1E5D34();
 
-    void Unk7F1E5FC0(TINT a_iUnk) __asm__("fn_7F1E5FC0");
-    void Unk7F1E5FF8() __asm__("fn_7F1E5FF8");
-    void Unk7F1E6144() __asm__("fn_7F1E6144");
-    void Unk7F1E621C(TFLOAT a_fDelta) __asm__("fn_7F1E621C");
+    // Takes the particles (making the shared emitters first if needed).
+    void Unk7F1E5FF8();
+    // Gives the particles back (and the emitters, by the last user).
+    void Unk7F1E6144();
+    // Moves the stars.
+    void Unk7F1E621C(TFLOAT a_fDeltaTime);
 
-    TINT m_iUnk00;        // 0x0: the owner
-    TUINT8 m_aUnk04[0x14]; // 0x04..0x17
-    TINT m_iUnk18;        // 0x18: active when non-zero
-    TUINT8 m_aUnk1C[0xC4]; // 0x1C..0xDF
+    // The stars' positions in their rings, before scaling.
+    static const TFLOAT ms_afStarDirections[5 * 4];
+
+    ANTWorldEntity *m_pOwner;     // 0x00
+    AParticle *m_apStars[5];      // 0x04: rings of 3 and 2
+    TINT m_iUnk18;                // 0x18: 1 while showing
+    TUINT8 m_aUnk1C[0x4];         // 0x1C
+    TMatrix44 m_aRings[2];        // 0x20: the orbit particles' transforms
+    TINT m_iHeadBone;             // 0xA0: "c_head"
+    TINT m_iLocatorBone;          // 0xA4: "ch_main_locator", -1 if none
+    TFLOAT m_fHeight;             // 0xA8: the stars' height without a locator
+    AParticle *m_apOrbits[2];     // 0xAC
+    TFLOAT m_afSwing[2];          // 0xB4
+    TFLOAT m_afSpin[2];           // 0xBC
+    TFLOAT m_afTwist[2];          // 0xC4
+    TFLOAT m_afSwingDir[2];       // 0xCC
+    TUINT8 m_aUnkD4[0xC];         // 0xD4
 };
 
 #endif

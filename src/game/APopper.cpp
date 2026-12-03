@@ -78,7 +78,7 @@ APopper::APopper()
 APopper::~APopper()
 {
     if (m_pUnk3B4 != TNULL)
-        m_pUnk3B4->Unk7F1E5FC0(3);
+        delete m_pUnk3B4;
     if (m_pUnk41C != TNULL) {
         if (m_pUnk41C->Unk7F1ED4DC() != 0)
             m_pUnk41C->Unk7F1ECBF8();

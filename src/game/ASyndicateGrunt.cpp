@@ -276,7 +276,7 @@ ASyndicateGrunt::ASyndicateGrunt(TINT a_iUnk0, TINT a_iUnk4)
 ASyndicateGrunt::~ASyndicateGrunt()
 {
     if (m_pUnk3B4 != TNULL)
-        m_pUnk3B4->Unk7F1E5FC0(3);
+        delete m_pUnk3B4;
 }
 
 void *ASyndicateGrunt::Unk7F079730()

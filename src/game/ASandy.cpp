@@ -114,7 +114,7 @@ ASandy::ASandy(const TCHAR *a_szName)
 ASandy::~ASandy()
 {
     if (m_pUnk300 != TNULL)
-        m_pUnk300->Unk7F1E5FC0(3);
+        delete m_pUnk300;
 
     if (m_pUnk2F0 != TNULL)
         m_pUnk2F0->~TUnk7F21B410();

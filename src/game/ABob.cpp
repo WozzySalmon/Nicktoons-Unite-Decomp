@@ -737,7 +737,7 @@ ABob::~ABob()
 {
     delete m_pUnk3A8;
     if (m_pUnk3B4 != TNULL)
-        m_pUnk3B4->Unk7F1E5FC0(3);
+        delete m_pUnk3B4;
     delete m_pUnk3B0;
     if (m_pUnk558 != TNULL)
         m_pUnk558->Unk7F1F561C(3);

@@ -106,7 +106,7 @@ ATimmy::~ATimmy()
     m_pAnimD0 = (AAnimatableObject *)m_pWeapon554->Unk6C();
     delete m_pUnk3A8;
     if (m_pUnk3B4 != TNULL)
-        m_pUnk3B4->Unk7F1E5FC0(3);
+        delete m_pUnk3B4;
     delete m_pUnk3B0; // near miss: the original's vtable pointer is at 0xB0 (see ABob)
     delete m_pWeapon554;
     delete m_pWeapon558;

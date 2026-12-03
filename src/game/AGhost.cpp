@@ -93,7 +93,7 @@ AGhost::AGhost(const TPString8 &a_rName)
 AGhost::~AGhost()
 {
     if (m_pUnk3B4 != TNULL)
-        m_pUnk3B4->Unk7F1E5FC0(3);
+        delete m_pUnk3B4;
 }
 
 void AGhost::Unk7F0D6570()

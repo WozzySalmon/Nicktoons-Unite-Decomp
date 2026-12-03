@@ -110,7 +110,7 @@ AJackFenton::~AJackFenton()
         lbl_801958A0->Unk7F05F410(pRight);
     }
     if (m_pUnk3B4 != TNULL)
-        m_pUnk3B4->Unk7F1E5FC0(3);
+        delete m_pUnk3B4;
 }
 
 void AJackFenton::Unk7F082B5C(TFLOAT a_fDeltaTime)

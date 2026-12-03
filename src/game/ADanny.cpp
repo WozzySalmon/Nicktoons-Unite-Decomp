@@ -121,7 +121,7 @@ ADanny::~ADanny()
     if (m_pUnk3A8)
         delete m_pUnk3A8;
     if (m_pUnk3B4)
-        m_pUnk3B4->Unk7F1E5FC0(3);
+        delete m_pUnk3B4;
     if (m_pUnk3B0)
         delete m_pUnk3B0;
     if (m_pUnk584)
