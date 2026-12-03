@@ -37,6 +37,10 @@ struct TUnk7F1C2378Pair {
 // bytes: it has a vtable pointer at 0x10). Its task override is the pair at
 // m_iUnk0 in m_pUnk4, and m_fUnkC is the current task's time.
 struct TUnk7F1C2810 {
+    TUnk7F1C2810();
+    // Slot 0 of its vtable (lbl_80098388): adds to the current task's time.
+    virtual void Unk7F1C2844(TFLOAT a_fDelta);
+
     TINT m_iUnk0;                  // 0x0
     const TUnk7F1C2378Pair **m_pUnk4; // 0x4: points to the task table
     TINT m_iUnk8;                  // 0x8
@@ -58,6 +62,15 @@ struct TUnk7F1C2810 {
     // Updates the current task's time from the task-pair table.
     void Unk7F1C28E8() __asm__("fn_7F1C28E8");
     void Unk7F1C2854() __asm__("fn_7F1C2854");
+    // The current task pair is the table's last.
+    TBOOL IsLastTask() const
+    {
+        return m_pUnk4 != TNULL ? m_iUnk0 == ((const TINT *)m_pUnk4)[1] - 1 : TFALSE;
+    }
+    // Moves on to the next task pair (unless the last is current).
+    void Unk7F1C286C() __asm__("fn_7F1C286C");
+    // Sets the task table and its index, then resets the time.
+    void Unk7F1C28BC(const TUnk7F1C2378Pair **a_ppUnk4, TINT a_iUnk8) __asm__("fn_7F1C28BC");
 };
 
 #endif
