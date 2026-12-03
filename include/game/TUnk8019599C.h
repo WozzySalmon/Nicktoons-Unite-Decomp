@@ -113,9 +113,15 @@ public:
         TFLOAT m_fUnk04;   // ADanny's constructor copies it as an int
         TINT m_iUnk04;
     };
-    TFLOAT m_fUnk08;       // 0x8: APickupSolid's fn_7F147E90 copies it
+    union {                // 0x8: APickupSolid's fn_7F147E90 copies it;
+        TFLOAT m_fUnk08;   // ATimmy's constructor copies it as an int
+        TINT m_iUnk08;
+    };
     TINT m_iUnk0C;         // 0xC: same function copies it to 0x198
-    TINT m_iUnk10;         // 0x10: ADoomsdayTrooperUW starts its two counters at it
+    union {                // 0x10: ADoomsdayTrooperUW starts its two counters at it;
+        TINT m_iUnk10;     // ATimmy's combo window reads it as a float
+        TFLOAT m_fUnk10;
+    };
     void *m_pUnk14;        // 0x14: AJackFenton's constructor reads it
     TINT m_iUnk18;         // 0x18: ASandy copies it to its 0x17C/0x180
     TFLOAT m_fUnk1C;       // 0x1C: AWeaponDoodleBob reads these three

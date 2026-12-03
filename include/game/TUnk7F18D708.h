@@ -12,6 +12,8 @@ public:
 
     void Unk7F18E018(TINT a_iUnk) __asm__("fn_7F18E018");
     void Unk7F18E538() __asm__("fn_7F18E538");
+
+    TUINT8 m_aUnk10[0x48 - 0x10]; // 0x10..0x47: not mapped yet
 };
 
 #endif

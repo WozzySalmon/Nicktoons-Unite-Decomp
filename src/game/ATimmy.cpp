@@ -24,6 +24,7 @@
 #include "game/TUnk7F1E6BEC.h"
 #include "game/TUnk7F074AB4.h"
 #include "game/AActorComponent.h"
+#include "game/ACamera.h"
 
 extern TINT lbl_80195920 __asm__("lbl_80195920");
 extern TPString8 lbl_80197280 __asm__("lbl_80197280");
@@ -31,6 +32,12 @@ extern TPString8 lbl_80197288 __asm__("lbl_80197288");
 extern const TFLOAT lbl_801984C8; // pi
 extern const TFLOAT lbl_801984CC; // pi / 2
 extern TPString8 lbl_80196DD0 __asm__("lbl_80196DD0");
+extern TPString8 lbl_80196F48 __asm__("lbl_80196F48");
+extern TPString8 lbl_801970F8 __asm__("lbl_801970F8");
+extern TPString8 lbl_80196C90 __asm__("lbl_80196C90");
+extern TPString8 lbl_80196C60 __asm__("lbl_80196C60");
+extern TPString8 lbl_80196C5C __asm__("lbl_80196C5C");
+extern TPString8 lbl_801971EC __asm__("lbl_801971EC");
 
 void Unk7F09BD5C() __asm__("fn_7F09BD5C");
 TBOOL Unk7F074A30(TINT a_iIndex);
@@ -86,19 +93,58 @@ extern TPString8Static g_strRunSS;
 
 TDEFINE_CLASS(ATimmy, APlayerEntity, 0x10000, 16);
 
-static const char *s_szChRLocator = "ch_r_locator";
-static const char *s_szCForearm = "c_r_forearm";
-static const char *s_szTimmy = "Timmy";
-static const char *s_szBalloon = "Timmy_Balloon";
-static const char *s_szComic = "Timmy_Comic";
-
 ATimmy::ATimmy()
     : APlayerEntity(1, lbl_80195920 ? lbl_80197288 : lbl_80197280)
+    , m_iUnk540(0)
+    , m_iUnk544(-1)
+    , m_iUnk548(-1)
+    , m_iUnk550(0)
+    , m_pRemedy560(TNULL)
+    , m_iUnk568(0)
+    , m_iUnk56C(0)
+    , m_fUnk570(0.0f)
+    , m_fUnk574(-1.0f)
+    , m_iUnk594(0)
 {
-    // Not decompiled yet past the base constructor: the original is 0x784
-    // bytes. It sets up the fields, creates the star flinger, the chin-trail
-    // weapon, the freeze ray, the remedy box and the shield, and looks up the
-    // locator bones (the swarm job's draft is in nu-swarm/tmp/drafts).
+    m_iUnk17C = TUnk8019599C::ms_pSingleton->m_pUnk00->m_iUnk08;
+    m_iUnk180 = m_iUnk17C;
+    Unk7F079494();
+    Unk7F0794EC();
+    Unk7F079564();
+    Unk7F082720();
+    ATimmy::Unk7F09FC4C(0);
+    m_oComponents.m_pMotor->Unk13(2.0f);
+    {
+        TVector4 vColour(0.15f, 0.6f, 0.15f, 1.0f);
+        ANTCharEntity::Unk7F082B04(vColour);
+    }
+    m_iUnk544 = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_r_locator"));
+    m_iUnk548 = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("c_r_forearm"));
+    m_pWeapon554 = new AWeaponStarFlinger;
+    m_pWeapon554->Unk64(this);
+    m_pActiveWeapon = m_pWeapon554;
+    m_pWeapon558 = new TUnk7F18D708;
+    m_pWeapon558->Unk64(this);
+    m_pWeapon55C = new AWeaponFreezeRay;
+    m_pWeapon55C->Unk64(this);
+    m_pRemedy560 = new AWeaponRemedy(&lbl_80196DD0);
+    m_pRemedy560->Unk7F18BA14(this);
+    m_pUnk3B0 = new TUnk7F1E6BEC(this, 0x29, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
+    m_pUnk3B4 = new TUnk7F1E5D34(this, -0.6f);
+    m_pUnk3A8 = new AShieldTimmy(this);
+    ATimmy::Unk7F0803DC(0);
+    TUnk80195C40::ms_pSingleton->Unk7F19526C(1);
+    ATimmy::Unk7F08461C(1);
+    m_pAnimD0->GetModelRef()->Unk7F05D948(ANTWorldEntity::Unk7F083E9C, this);
+    m_strUnk8 = "timmy";
+    TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.85f);
+    m_aModel598[0] = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("Timmy_Balloon"));
+    m_aModel598[0]->Unk7F05C010(0);
+    m_aModel598[1] = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("Timmy_Comic"));
+    m_aModel598[1]->Unk7F05C010(0);
+    m_iBone590 = ((AAnimatableObject *)m_pWeapon558->Unk6C())->GetModelRef()->Unk7F05BBC0()->GetBoneID("ch_r_locator");
+    m_iUnk3CC = 0x84;
+    m_iUnk3D0 = 0x8D;
 }
 
 ATimmy::~ATimmy()
@@ -198,7 +244,70 @@ void ATimmy::Unk7F079990()
 
 void ATimmy::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
-    // Not decompiled yet: the original is 0x394 bytes.
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
+    TBOOL bHandled = TFALSE;
+
+    if (pFrame->GetClass() == pClass) {
+        if (pFrame->m_strName == lbl_80196C90) {
+            TVector4 vDirection = Unk7F084050();
+            bHandled = TTRUE;
+            vDirection.w = 1.0f;
+            vDirection.NormaliseXZ();
+            m_pActiveWeapon->Unk7F18BA10(vDirection, TFALSE);
+        } else if (pFrame->m_strName == lbl_80196C60 || pFrame->m_strName == lbl_80196C5C) {
+            TVector4 vDirection;
+            TVector4 vTarget = m_pActiveWeapon->Unk74();
+            Unk7F0A58D0(vDirection, this, vTarget);
+            m_pActiveWeapon->Unk7F18BA10(vDirection, m_iUnk550);
+            m_iUnk550 = bHandled;
+            bHandled = TTRUE;
+        } else if (pFrame->m_strName == g_strEndToyZap.m_oString ||
+                   pFrame->m_strName == g_strEndFreezeRay.m_oString ||
+                   pFrame->m_strName == g_strEndFire.m_oString) {
+            m_iUnk31C = 0;
+            m_iUnk568 = 0;
+            bHandled = TTRUE;
+            if (Unk7F0ACE90() == 1)
+                Unk7F084810(1, -1.0f);
+            else
+                Unk7F084810(2, -1.0f);
+            m_oComponents.m_pMotor->Unk13(m_fUnk15C * m_fUnk160 + m_fUnk15C);
+            Unk7F09C758();
+        } else if (pFrame->m_strName == g_strCanCombo2.m_oString) {
+            m_iUnk31C = bHandled;
+            m_iUnk568 = bHandled;
+            m_iUnk56C = 1;
+            bHandled = TTRUE;
+            m_fUnk570 = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk10;
+        } else if (pFrame->m_strName == g_strComboEnd.m_oString) {
+            bHandled = TTRUE;
+        } else if (pFrame->m_strName == g_strSlamFireAnim.m_oString) {
+            m_pWeapon558->Unk7F18E538();
+            m_iUnk550 = bHandled;
+            bHandled = TTRUE;
+        } else if (g_strOpenRemedyBox.m_oString == pFrame->m_strName) {
+            bHandled = TTRUE;
+            m_pRemedy560->Unk7F19A128();
+        } else if (g_strShowRemedyBox.m_oString == pFrame->m_strName) {
+            m_pRemedy560->Unk7F19A1C8(1);
+            bHandled = TTRUE;
+        } else if (g_strStartCleftTrail.m_oString == pFrame->m_strName ||
+                   g_strEndCleftTrail.m_oString == pFrame->m_strName) {
+            bHandled = TTRUE;
+        } else if (g_strTouchValve.m_oString == pFrame->m_strName) {
+            bHandled = TTRUE;
+            ((ANTWorldEntity *)m_pUnk57C)->Unk7F084650(static_cast<TObject *>(this), 0x71, TNULL);
+            m_pUnk57C = TNULL;
+        } else if (g_strShowProp.m_oString == pFrame->m_strName) {
+            m_aModel598[m_iUnk594]->Unk7F05C010(1);
+        } else if (g_strHideProp.m_oString == pFrame->m_strName) {
+            m_aModel598[m_iUnk594]->Unk7F05C010(0);
+        }
+    }
+
+    if (!bHandled)
+        APlayerEntity::Unk7F080534(a_pBreakpoint, a_pUnk);
 }
 
 void ATimmy::Unk7F084690()
@@ -248,7 +357,92 @@ void ATimmy::Unk7F084708()
 
 void ATimmy::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
-    // Not decompiled yet: the original is 0x604 bytes.
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
+
+    if (g_strToyZapFire.m_oString == pFrame->m_strName || g_strFreezeFire.m_oString == pFrame->m_strName) {
+        if (Unk7F084624() == 0x84) {
+            m_iUnk31C = 0;
+            m_iUnk568 = 0;
+            if (Unk7F0ACE90())
+                Unk7F084810(1, -1.0f);
+            else
+                Unk7F084810(2, -1.0f);
+            Unk7F09C758();
+        }
+    } else if (g_strFreezeCharging.m_oString == pFrame->m_strName || g_strFreezeChargingO.m_oString == pFrame->m_strName) {
+        if (m_iUnk380 == 0) {
+            Unk7F084810(0x84, -1.0f);
+            m_iUnk31C = 1;
+            m_pAnimD0->PlayAnimation(g_strFreezeFire.m_oString);
+        } else {
+            Unk7F0AB20C();
+        }
+    } else if (g_strFreezeCharged.m_oString == pFrame->m_strName || g_strFreezeChargedO.m_oString == pFrame->m_strName) {
+        if (m_iUnk31C == 1) {
+            Unk7F084810(0x84, -1.0f);
+            m_pAnimD0->PlayAnimation(g_strFreezeFire.m_oString);
+        }
+    } else if (g_strSlamCharging.m_oString == pFrame->m_strName) {
+        if (m_iUnk380 == 0) {
+            Unk7F084810(0x84, -1.0f);
+            m_iUnk31C = 1;
+            m_pAnimD0->PlayAnimation(g_strAttackCombo1.m_oString);
+            m_iUnk56C = 3;
+        } else {
+            Unk7F0AB20C();
+        }
+    } else if (g_strSlamChargingO.m_oString == pFrame->m_strName) {
+        if (m_iUnk380 == 0) {
+            if (Unk7F084624() == 2)
+                m_pAnimD0->PlayAnimation(g_strAttackCombo1.m_oString);
+            else
+                m_pAnimD0->PlayAnimation(g_strAttackCombo1O.m_oString);
+            Unk7F084810(0x84, -1.0f);
+            m_iUnk31C = 1;
+            m_iUnk56C = 3;
+        } else {
+            Unk7F0AB20C();
+        }
+    } else if (g_strSlamFire.m_oString == pFrame->m_strName || g_strSlamFireO.m_oString == pFrame->m_strName) {
+    } else if (g_strSlamCharged.m_oString == pFrame->m_strName || g_strSlamChargedO.m_oString == pFrame->m_strName) {
+        if (m_iUnk31C == 1) {
+            Unk7F084810(0x84, -1.0f);
+            m_pAnimD0->PlayAnimation(g_strSlamFire.m_oString);
+            m_pWeapon558->Unk7F18B524(TTRUE, TTRUE);
+            m_iUnk56C = 3;
+        }
+    } else if (g_strAttackCombo1.m_oString == pFrame->m_strName || g_strAttackCombo1O.m_oString == pFrame->m_strName) {
+        if (m_iUnk56C != 3 && Unk7F084624() == 0x84)
+            Unk7F084810(2, -1.0f);
+    } else if (g_strAttackCombo2.m_oString == pFrame->m_strName || g_strAttackCombo2O.m_oString == pFrame->m_strName) {
+        if (Unk7F084624() == 0x84)
+            Unk7F084810(2, -1.0f);
+    } else if (g_strRemedyStart.m_oString == pFrame->m_strName) {
+        if (m_pRemedy560->m_iUnkC0 == 1) {
+            m_oComponents.m_pMotor->Unk37(1);
+            m_oComponents.m_pMotor->Unk43(0);
+            m_pAnimD0->PlayAnimation(g_strRemedyLoop.m_oString);
+        }
+    } else if (g_strRemedyLoop.m_oString == pFrame->m_strName) {
+        if (m_pRemedy560->m_iUnkC0 == 1)
+            m_pAnimD0->PlayAnimation(g_strRemedyEnd.m_oString);
+    } else if (g_strRemedyEnd.m_oString == pFrame->m_strName) {
+        m_pRemedy560->Unk7F19A038(0);
+        Unk7F0A76EC(1);
+        m_oComponents.m_pMotor->Unk37(0);
+        m_oComponents.m_pMotor->Unk43(1);
+        Unk7F084810(2, -1.0f);
+    } else if (g_strOpenValve.m_oString == pFrame->m_strName) {
+        m_pUnk57C = TNULL;
+        m_iUnk578 = 0;
+        Unk7F084810(2, -1.0f);
+    } else if (g_strAmusing01.m_oString == pFrame->m_strName || g_strAmusing02.m_oString == pFrame->m_strName) {
+        if (m_aModel598[m_iUnk594]->m_uiUnk14 & 1)
+            m_aModel598[m_iUnk594]->Unk7F05C010(0);
+        m_iUnk524 = 0;
+    } else {
+        APlayerEntity::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
+    }
 }
 
 void ATimmy::Unk7F0AB20C()
@@ -377,9 +571,126 @@ void ATimmy::Unk7F084798(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
     }
 }
 
+static inline TUnk7F02496C *FindAnim(AAnimatableObject *a_pAnim, const TPString8 &a_rName)
+{
+    return a_pAnim->m_oUnk18.Unk7F024B3C(a_pAnim->m_oUnk18.m_llAnimRefs, a_rName);
+}
+
+static inline TUnk7F02496C *FindOverlayAnim(AAnimatableObject *a_pAnim, const TPString8 &a_rName)
+{
+    return a_pAnim->m_oUnk18.Unk7F024B3C(a_pAnim->m_oUnk18.m_llOverlayAnimRefs, a_rName);
+}
+
 void ATimmy::Unk7F07C86C(TFLOAT a_fDeltaTime)
 {
-    // Not decompiled yet: the original is 0x4A4 bytes.
+    TBOOL bHandled = TFALSE;
+    if (m_iUnk3B8 == 1) {
+        if (Unk7F084624() == 2) {
+            if (m_iUnk568 == 1) {
+                switch (m_iUnk174) {
+                case 3:
+                    if (!FindAnim(m_pAnimD0, g_strFreezeCharging.m_oString)) {
+                        m_pAnimD0->PlayAnimation(g_strFreezeCharging.m_oString);
+                        m_pAnimD0->Unk7F020DF4(g_strFreezeChargingO.m_oString);
+                    }
+                    break;
+                case 2:
+                    if (!FindAnim(m_pAnimD0, g_strSlamCharging.m_oString)) {
+                        m_pAnimD0->PlayAnimation(g_strSlamCharging.m_oString);
+                        m_pAnimD0->Unk7F020DF4(g_strSlamChargingO.m_oString);
+                    }
+                    break;
+                }
+            } else if (m_iUnk568 == 2) {
+                switch (m_iUnk174) {
+                case 3:
+                    if (!FindAnim(m_pAnimD0, g_strFreezeCharged.m_oString)) {
+                        m_pAnimD0->PlayAnimation(g_strFreezeCharged.m_oString);
+                        m_pAnimD0->Unk7F020DF4(g_strFreezeChargedO.m_oString);
+                    }
+                    break;
+                case 2:
+                    if (!FindAnim(m_pAnimD0, g_strSlamCharged.m_oString)) {
+                        m_pAnimD0->PlayAnimation(g_strSlamCharged.m_oString);
+                        m_pAnimD0->Unk7F020DF4(g_strSlamChargedO.m_oString);
+                    }
+                    break;
+                }
+            }
+            bHandled = TTRUE;
+        } else {
+            if (m_iUnk568 == 1) {
+                switch (m_iUnk174) {
+                case 3:
+                    if (!FindOverlayAnim(m_pAnimD0, g_strFreezeChargingO.m_oString)) {
+                        m_pAnimD0->PlayAnimation(g_strFreezeChargingO.m_oString);
+                        m_pAnimD0->Unk7F020DF4(g_strFreezeCharging.m_oString);
+                    }
+                    break;
+                case 2:
+                    if (!FindOverlayAnim(m_pAnimD0, g_strSlamChargingO.m_oString)) {
+                        m_pAnimD0->PlayAnimation(g_strSlamChargingO.m_oString);
+                        m_pAnimD0->Unk7F020DF4(g_strSlamCharging.m_oString);
+                    }
+                    break;
+                }
+            } else if (m_iUnk568 == 2) {
+                switch (m_iUnk174) {
+                case 3:
+                    if (!FindOverlayAnim(m_pAnimD0, g_strFreezeChargedO.m_oString)) {
+                        m_pAnimD0->PlayAnimation(g_strFreezeChargedO.m_oString);
+                        m_pAnimD0->Unk7F020DF4(g_strFreezeCharged.m_oString);
+                    }
+                    break;
+                case 2:
+                    if (!FindOverlayAnim(m_pAnimD0, g_strSlamChargedO.m_oString)) {
+                        m_pAnimD0->PlayAnimation(g_strSlamChargedO.m_oString);
+                        m_pAnimD0->Unk7F020DF4(g_strSlamCharged.m_oString);
+                    }
+                    break;
+                }
+            }
+        }
+    }
+
+    if (Unk7F084624() == 2) {
+        if (!m_pAnimD0->Unk7F020E64(g_strAttackCombo1O.m_oString) &&
+            !m_pAnimD0->Unk7F020E64(g_strAttackCombo2O.m_oString) &&
+            !m_pAnimD0->Unk7F020E64(g_strAttackCombo3O.m_oString) &&
+            m_pAnimD0->Unk7F020E64(lbl_801971EC))
+            m_pAnimD0->Unk7F020DF4(lbl_801971EC);
+        if (m_oComponents.GetUnk14()->m_iUnk10 == 1 && !m_pAnimD0->Unk7F020E64(g_strIdleSS.m_oString)) {
+            bHandled = TTRUE;
+            m_pAnimD0->Unk7F0210AC();
+            m_pAnimD0->PlayAnimation(g_strIdleSS.m_oString);
+        }
+    }
+
+    if (m_oComponents.GetUnk14()->m_iUnk10 == 1) {
+        switch (Unk7F084624()) {
+        case 2:
+            if (!m_pAnimD0->Unk7F020E64(g_strIdleSS.m_oString))
+                m_pAnimD0->PlayAnimation(g_strIdleSS.m_oString);
+            bHandled = TTRUE;
+            break;
+        case 0:
+            if (!m_pAnimD0->Unk7F020E64(g_strWalkSS.m_oString))
+                m_pAnimD0->PlayAnimation(g_strWalkSS.m_oString);
+            bHandled = TTRUE;
+            break;
+        case 1:
+            if (!m_pAnimD0->Unk7F020E64(g_strRunSS.m_oString))
+                m_pAnimD0->PlayAnimation(g_strRunSS.m_oString);
+            bHandled = TTRUE;
+            break;
+        default:
+            bHandled = TFALSE;
+            break;
+        }
+    }
+
+    if (!bHandled)
+        APlayerEntity::Unk7F07C86C(a_fDeltaTime);
 }
 
 void ATimmy::Unk7F0A76F8()
@@ -429,7 +740,61 @@ TINT ATimmy::Unk7F07EB70(TINT a_iState)
 
 TBOOL ATimmy::Unk7F0803DC(TINT a_iState)
 {
-    // Not decompiled yet: the original is 0x4A0 bytes.
+    TBOOL bOne = a_iState == 1;
+    Unk7F0A43A4();
+    if (m_iUnk174 == a_iState) {
+        if (m_iUnk310)
+            ((TUnk7F01D234 *)m_iUnk310)->Unk7F01D43C();
+        return TFALSE;
+    }
+
+    m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
+    if (m_pUnk44C)
+        Unk7F0A5E1C();
+
+    if (m_pActiveWeapon && !bOne) {
+        Unk7F0A3240();
+        m_pAnimD0->Unk7F0210AC();
+        m_pAnimD0->Unk7F021188(0);
+        m_pActiveWeapon->Unk68(0);
+        if (m_pActiveWeapon->Unk7F18B470())
+            m_pActiveWeapon->Unk7F18B490(TFALSE);
+    }
+
+    switch (a_iState) {
+    case -1:
+        m_pActiveWeapon = TNULL;
+        break;
+    case 0:
+        m_pActiveWeapon = m_pWeapon554;
+        break;
+    case 2:
+        m_pActiveWeapon = m_pWeapon558;
+        Unk7F0A433C(0x8A, TUnk80195718::ms_pSingleton->m_pUnk0->m_fUnk18);
+        break;
+    case 3:
+        m_pActiveWeapon = m_pWeapon55C;
+        break;
+    case 1:
+        Unk7F0A433C(0x89, TUnk80195718::ms_pSingleton->m_pUnk0->m_fUnk14);
+        break;
+    }
+
+    if (m_pActiveWeapon && !bOne) {
+        Unk7F086BE0((AAnimatableObject *)m_pActiveWeapon->Unk6C());
+        Unk7F07F624();
+        m_oComponents.m_pMotor->Unk7F0BB174(1);
+        m_oComponents.m_pMotor->Unk43(1);
+        m_oComponents.m_pMotor->Unk41(TFALSE);
+        m_oComponents.m_pMotor->Unk37(0);
+        m_iUnk524 = 0;
+        m_pAnimD0->Unk7F021188(1);
+        m_pAnimD0->GetModelRef()->Unk7F05BBDC(Unk7F083F24());
+        m_pActiveWeapon->Unk68(1);
+        m_pActiveWeapon->Unk7F18B490(TTRUE);
+        Unk7F084810(2, -1.0f);
+    }
+    return APlayerEntity::Unk7F0803DC(a_iState);
 }
 
 TBOOL ATimmy::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)

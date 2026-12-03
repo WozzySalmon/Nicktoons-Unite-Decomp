@@ -634,3 +634,10 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **A run of zero stores in a constructor body came out rotated:** with `a = 0; b = 0; ...; z = 0;` the compiler emitted `z` first and then `a`.. in order. To get the original's order, the store that must come first was written last (`AGUISystem::AGUISystem`, the stores at 0xB0-0xD4).
 - **A 16-byte aligned member rounds the class size up.** The original allocates `TViewport` with 0x440 bytes and its subclass's data starts at 0x440, while its vtable pointer is at 0x430: the projection matrix in its render context is `__attribute__((aligned(16)))`, which pads the class from 0x434 to 0x440.
 - A template's static member that should be a plain defined object in a `-fno-repo` unit (here `TSingleton<AGUISystem>::ms_pSingleton` in `.sdata`) needs an explicit specialisation: `template <> AGUISystem *TSingleton<AGUISystem>::ms_pSingleton = TNULL;`. Without it nothing is emitted.
+
+## Findings from ATimmy
+
+- **A global's full address in a saved register (`lis r9; addi r30, r9, X@l`, then `mr r5, r30` and later `mr r4, r30`)** comes from passing the global by reference to an inline function that uses it twice or passes it on. Written directly at both calls, GCC shares only the `lis` and repeats the `addi` at each use. ATimmy slot 141: `static inline TUnk7F02496C *FindAnim(AAnimatableObject *a_pAnim, const TPString8 &a_rName)`.
+- **Global first in `==` gives `cmpw r0, r11`:** `g_strX.m_oString == pFrame->m_strName` loads the global into r0 and compares it first; the other order gives `cmpw r11, r0`.
+- **A known zero reused for a store:** after `cmpwi r28, 0; bne` the compiler stores `r28` for a later `= 0` on that path (`stw r28, 0x524(r31)`); the source has a plain `= 0`.
+- **`new T` with the wrong `li r3, N`** means the class's declared size is wrong: pad the header class to the original's size.

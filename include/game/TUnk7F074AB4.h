@@ -54,6 +54,7 @@ public:
 
     AAIMoveProbe *GetMoveProbe() const { return m_pMoveProbe; }
     APlayerBehaviour *GetBehaviour() const { return m_pBehaviour; }
+    AAIBehaviour *GetUnk14() const { return m_pUnk14; }
 
     TUnk7F074AB4 *m_pMotor;       // 0x0 (entity 0x9C)
     APlayerBehaviour *m_pBehaviour;   // 0x4 (entity 0xA0): the AAIBehaviour
