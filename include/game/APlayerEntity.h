@@ -77,6 +77,9 @@ public:
 
     void Unk7F0A0190(TINT a_iUnk) __asm__("fn_7F0A0190");
     void Unk7F0A43BC() __asm__("fn_7F0A43BC");
+    void Unk7F0A4FAC() __asm__("fn_7F0A4FAC");
+    void Unk7F0A62F0(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F0A62F0");
+    static void Unk7F0A43C8(void *a_pUnk, TINT a_iSound, void *a_pPlayer) __asm__("fn_7F0A43C8");
     void Unk7F0A31BC() __asm__("fn_7F0A31BC");
     void Unk7F0A2E8C() __asm__("fn_7F0A2E8C");
     void Unk7F09EE1C(TINT a_iOn) __asm__("fn_7F09EE1C");
@@ -150,12 +153,12 @@ public:
     virtual void Unk7F0A3240() __asm__("fn_7F0A3240"); // slot 176: AFlyThroughState::OnInsertion calls it
     virtual TBOOL Unk7F0A3260() __asm__("fn_7F0A3260"); // slot 177
     virtual void Unk7F0A3318() __asm__("fn_7F0A3318"); // slot 178
-    virtual void Unk7F0A3E30() __asm__("fn_7F0A3E30"); // slot 179
-    virtual void Unk7F0A3E70() __asm__("fn_7F0A3E70"); // slot 180
+    virtual TBOOL Unk7F0A3E30() __asm__("fn_7F0A3E30"); // slot 179
+    virtual TFLOAT Unk7F0A3E70() __asm__("fn_7F0A3E70"); // slot 180
     virtual void Unk7F0A3F30() __asm__("fn_7F0A3F30"); // slot 181
-    virtual void Unk7F0A3F80() __asm__("fn_7F0A3F80"); // slot 182
-    virtual void Unk7F0A4044() __asm__("fn_7F0A4044"); // slot 183
-    virtual void Unk7F0A4120() __asm__("fn_7F0A4120"); // slot 184
+    virtual TBOOL Unk7F0A3F80() __asm__("fn_7F0A3F80"); // slot 182
+    virtual TBOOL Unk7F0A4044() __asm__("fn_7F0A4044"); // slot 183
+    virtual TBOOL Unk7F0A4120() __asm__("fn_7F0A4120"); // slot 184
     virtual void Unk7F0A41E4() __asm__("fn_7F0A41E4"); // slot 185
     virtual void Unk7F0A428C() __asm__("fn_7F0A428C"); // slot 186
     virtual void Unk7F0A433C(TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F0A433C"); // slot 187: reads r4 and f1

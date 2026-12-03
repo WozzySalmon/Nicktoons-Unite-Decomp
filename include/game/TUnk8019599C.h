@@ -148,6 +148,15 @@ public:
     TFLOAT m_fUnkA0;       // 0xA0: AWeaponShrinkGun's aiming code reads it
 };
 
+// The object at TUnk8019599C::m_pUnk38: a count and the range of a random
+// float, read by APlayerEntity's slots 179 and 180.
+class TUnk8019599CObject38 {
+public:
+    TINT m_iUnk00;   // 0x0
+    TFLOAT m_fUnk04; // 0x4: the lowest value
+    TFLOAT m_fUnk08; // 0x8: the highest value
+};
+
 // Placeholder for the object whose pointer is at lbl_8019599C (the TRB
 // symbol lbl_80053078 is resolved into it at start-up; its own unit is
 // still the original's code). Only the members other units read so far.
@@ -164,7 +173,8 @@ public:
     TUnk8019599CEntry *m_pUnk2C; // 0x2C
     TUnk8019599CInner *m_pUnk30; // 0x30: AWeaponQuarterBackGear reads its float at 4
     TUnk8019599CInner *m_pUnk34; // 0x34
-    TUINT8 m_aUnk38[0x8];        // 0x38..0x3F
+    TUnk8019599CObject38 *m_pUnk38; // 0x38
+    TUINT8 m_aUnk3C[0x4];        // 0x3C..0x3F
     TUnk8019599CInner *m_pUnk40; // 0x40: AGiantClamBehaviour's slot 29 reads its 0x4
     TUnk8019599CInner *m_pUnk44; // 0x44: AGiantClamBehaviour's slot 14 reads its 0x4
     TUnk8019599CInner *m_pUnk48; // 0x48

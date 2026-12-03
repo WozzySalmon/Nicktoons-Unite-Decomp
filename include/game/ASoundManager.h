@@ -43,6 +43,9 @@ public:
     TFLOAT Unk7F03D688(const TPString8 &a_rName) __asm__("fn_7F03D688");
     TFLOAT Unk7F03CAC4(TINT a_iSound) __asm__("fn_7F03CAC4");
     TINT Unk7F03E3D0(TINT a_iSound) __asm__("fn_7F03E3D0");
+    // Sets the function that is called with a playing sound's handle and a_pData
+    // when the sound ends.
+    void Unk7F03CFA8(TINT a_iSound, TINT a_iFlag, void (*a_pCallback)(void *, TINT, void *), void *a_pData) __asm__("fn_7F03CFA8");
     TINT Unk7F03E370(TINT a_iSound) __asm__("fn_7F03E370");
     // Adds/removes a named sound category (called with "InGame" and
     // "Music" by the weapon-upgrade state).

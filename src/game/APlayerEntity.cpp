@@ -19,8 +19,68 @@
 #include "game/AAbilityPod.h"
 #include "game/APlayerInputComponent.h"
 #include "game/APlayerBehaviour.h"
+#include "game/ARandom.h"
+#include "game/ASoundManager.h"
+#include "game/TUnk80195718.h"
+#include "game/AEntityHash.h"
+#include "game/APropWater.h"
+#include "game/APropInteractable.h"
+#include "game/APropDoor.h"
+#include "game/APropSnapTo.h"
 
 TDEFINE_CLASS_NORUNTIME(APlayerEntity, ANTCharEntity, 0x10000, 1);
+
+// The entity-search callbacks that fn_7F0A0CE8 passes to the hash (the
+// target finder for each kind of target). Each holds the searching player
+// at 4, and answers whether an entity is a valid target. GCC writes their
+// inline functions after the static initialiser.
+class TUnk7F0A77A4 : public AEntityHashCallback {
+public:
+    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    APlayerEntity *m_pPlayer; // 0x4
+};
+
+class TUnk7F0A7864 : public AEntityHashCallback {
+public:
+    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    APlayerEntity *m_pPlayer; // 0x4
+};
+
+class TUnk7F0A78AC : public AEntityHashCallback {
+public:
+    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    APlayerEntity *m_pPlayer; // 0x4
+};
+
+class TUnk7F0A7938 : public AEntityHashCallback {
+public:
+    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    APlayerEntity *m_pPlayer; // 0x4
+};
+
+class TUnk7F0A7A64 : public AEntityHashCallback {
+public:
+    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    APlayerEntity *m_pPlayer; // 0x4
+};
+
+class TUnk7F0A7B3C : public AEntityHashCallback {
+public:
+    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    APlayerEntity *m_pPlayer; // 0x4
+};
+
+class TUnk7F0A7BC0 : public AEntityHashCallback {
+public:
+    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    APlayerEntity *m_pPlayer; // 0x4
+};
+
+class TUnk7F0A7C68 : public AEntityHashCallback {
+public:
+    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    APlayerEntity *m_pPlayer; // 0x4
+};
 
 extern TINT lbl_80195A04 __asm__("lbl_80195A04");
 extern TINT lbl_8012DC8C[] __asm__("lbl_8012DC8C");
@@ -492,4 +552,292 @@ void APlayerEntity::Unk7F0A31BC()
             pPlayer->m_oComponents.m_pBehaviour->Unk7F0B0E4C();
         }
     }
+}
+
+// Slot 181.
+void APlayerEntity::Unk7F0A3F30()
+{
+    if (m_iUnk3BC != -1) {
+        TBOOL bCreated = 1;
+        if (ASoundManager::ms_pSingleton == TNULL) {
+            bCreated = 0;
+        }
+        if (bCreated == 1) {
+            ASoundManager::ms_pSingleton->Unk7F03E3D0(m_iUnk3C8);
+        }
+    }
+}
+
+// Slot 179.
+TBOOL APlayerEntity::Unk7F0A3E30()
+{
+    return ARandom::ms_pSingleton->m_oRandom.GetInt(TUnk8019599C::ms_pSingleton->m_pUnk38->m_iUnk00) == 1;
+}
+
+// Slot 180.
+TFLOAT APlayerEntity::Unk7F0A3E70()
+{
+    TUnk8019599CObject38 *pRange = TUnk8019599C::ms_pSingleton->m_pUnk38;
+    return ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(pRange->m_fUnk04, pRange->m_fUnk08);
+}
+
+// Slot 182.
+TBOOL APlayerEntity::Unk7F0A3F80()
+{
+    TFLOAT fChance = *(TFLOAT *)TUnk80195718::ms_pSingleton->m_pUnk0;
+    return fChance * ARandom::ms_pSingleton->m_oRandom.GetFloat() < 1.0f;
+}
+
+// Slot 183.
+TBOOL APlayerEntity::Unk7F0A4044()
+{
+    TFLOAT fChance = TUnk80195718::ms_pSingleton->m_pUnk0->m_fUnk04;
+    TFLOAT fValue = fChance * ARandom::ms_pSingleton->m_oRandom.GetFloat();
+    if (!(fValue < 1.0f) || m_iUnk3DC == 0) {
+        return 0;
+    }
+    return 1;
+}
+
+// Slot 184.
+TBOOL APlayerEntity::Unk7F0A4120()
+{
+    TFLOAT fChance = TUnk80195718::ms_pSingleton->m_pUnk0->m_fUnk08;
+    return fChance * ARandom::ms_pSingleton->m_oRandom.GetFloat() < 1.0f;
+}
+
+void APlayerEntity::Unk7F0A43C8(void *, TINT a_iSound, void *a_pPlayer)
+{
+    if (((APlayerEntity *)a_pPlayer)->m_iUnk3C8 == a_iSound && a_pPlayer != TNULL) {
+        ((APlayerEntity *)a_pPlayer)->Unk7F0A43BC();
+    }
+}
+
+// Slot 185.
+void APlayerEntity::Unk7F0A41E4()
+{
+    if (Unk7F0A3F80() == 1 && m_iUnk3CC != -1) {
+        ASoundManager *pSounds = ASoundManager::ms_pSingleton;
+        if (pSounds->Unk7F03E3D0(m_iUnk3C8) == 0) {
+            m_iUnk3C8 = ASoundManager::ms_pSingleton->Unk7F03CE84(m_iUnk3CC, m_vTranslation.AsVector3(), -1.0f);
+            pSounds->Unk7F03CFA8(m_iUnk3C8, 1, Unk7F0A43C8, this);
+        }
+    }
+}
+
+// Slot 186.
+void APlayerEntity::Unk7F0A428C()
+{
+    if (Unk7F0A4044() == 1 && m_iUnk3D0 != -1) {
+        ASoundManager *pSounds = ASoundManager::ms_pSingleton;
+        if (pSounds->Unk7F03E3D0(m_iUnk3C8) == 0) {
+            m_iUnk3C8 = pSounds->Unk7F03CE84(m_iUnk3D0, m_vTranslation.AsVector3(), -1.0f);
+            pSounds->Unk7F03CFA8(m_iUnk3C8, 1, Unk7F0A43C8, this);
+        }
+        m_iUnk3DC = 0;
+    }
+}
+
+// Slot 187.
+void APlayerEntity::Unk7F0A433C(TINT a_iUnk, TFLOAT a_fUnk)
+{
+    if (Unk7F0A4120() == 1 && a_iUnk != -1) {
+        m_iUnk3D4 = a_iUnk;
+        m_fUnk3D8 = a_fUnk;
+    }
+}
+
+// Slot 156.
+void APlayerEntity::Unk7F0A3CFC()
+{
+    m_iUnk4E4 = 0;
+    TBOOL bResult = Unk7F0A2B08();
+    if (bResult == 1) {
+        m_iUnk4E4 = bResult;
+        m_fUnk530 = 0.0f;
+        m_oComponents.m_pMotor->Unk7F0BB150(0);
+    } else {
+        m_fUnk530 = 0.25f;
+    }
+}
+
+// Slot 109.
+void APlayerEntity::Unk7F07F678(TINT a_iUnk)
+{
+    ANTCharEntity::Unk7F07F678(a_iUnk);
+    Unk7F0A5660()->Unk7F1ED4CC(a_iUnk);
+}
+
+void APlayerEntity::Unk7F0A4FAC()
+{
+    m_iUnk340 = 0;
+    m_iUnk344 = 0;
+    m_pUnk320 = TNULL;
+    Unk7F0A76EC(1);
+}
+
+// Slot 160.
+TBOOL APlayerEntity::Unk7F0A56A8()
+{
+    if (m_iUnk40C != 0 || m_iUnk430 != 0 || Unk7F084624() == 6 || Unk7F084624() == 0x92 || m_pUnk320 != TNULL) {
+        return 0;
+    }
+    return 1;
+}
+
+// Slot 20.
+void APlayerEntity::Unk7F083414(void *a_pUnk, TINT a_iCount)
+{
+    ANTWorldEntity::Unk7F083414(a_pUnk, a_iCount);
+    if (m_pUnk3A8 != TNULL) {
+        if (m_pUnk3A8->Unk7F1ED4DC() != 0) {
+            m_pUnk3A8->Unk7F083C50();
+        }
+    }
+    if (Unk7F07DB8C() != 0) {
+        m_pUnk3AC->Unk7F083C50();
+    }
+}
+
+void APlayerEntity::Unk7F0A62F0(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+{
+    TUnk801956B8::ms_pSingleton->Unk7F02F6F4(m_pUnk318, a_iUnk1, a_iUnk2, a_iUnk3, 0);
+}
+
+// Slot 161.
+void APlayerEntity::Unk7F0A706C()
+{
+    APropBomb *pBomb = m_pUnk320;
+    m_iUnk340 = 0;
+    m_iUnk344 = 0;
+    if (pBomb != TNULL) {
+        pBomb->Unk7F084650(static_cast<TObject *>(this), 0x89, TNULL);
+        Unk7F084810(2, -1.0f);
+    }
+    m_pUnk320 = TNULL;
+    m_fUnk534 = 5.0f;
+}
+
+// The inline callback functions.
+inline TBOOL TUnk7F0A77A4::Unk1(ANTWorldEntity *a_pEntity)
+{
+    if (m_pPlayer == a_pEntity) {
+        return 0;
+    }
+    TClass *pClass = &AAbilityPod::ms_oClass;
+    if (a_pEntity->GetClass()->IsA(pClass)) {
+        TBOOL bResult = 0;
+        AAbilityPod *pPod = static_cast<AAbilityPod *>(a_pEntity);
+        if (pPod->Unk7F121038() == 1 || m_pPlayer->m_pUnk318 == pPod->m_iUnk190) {
+            bResult = 1;
+        }
+        return bResult;
+    }
+    return a_pEntity->Unk7F08469C();
+}
+
+inline TBOOL TUnk7F0A7864::Unk1(ANTWorldEntity *a_pEntity)
+{
+    TBOOL bResult;
+    if (m_pPlayer == a_pEntity) {
+        bResult = 0;
+    } else {
+        bResult = a_pEntity->Unk7F0846AC();
+    }
+    return bResult;
+}
+
+inline TBOOL TUnk7F0A78AC::Unk1(ANTWorldEntity *a_pEntity)
+{
+    TBOOL bResult;
+    if (m_pPlayer != a_pEntity) {
+        TClass *pClass = &APropWater::ms_oClass;
+        if (a_pEntity->GetClass()->IsA(pClass)) {
+            APropWater *pWater = static_cast<APropWater *>(a_pEntity);
+            bResult = 0;
+            if (pWater->m_iUnk11C != 0) {
+                bResult = pWater->m_iUnk160 == 0;
+            }
+        } else {
+            bResult = 0;
+        }
+    } else {
+        bResult = 0;
+    }
+    return bResult;
+}
+
+inline TBOOL TUnk7F0A7938::Unk1(ANTWorldEntity *a_pEntity)
+{
+    TBOOL bResult;
+    if (m_pPlayer != a_pEntity) {
+        bResult = 0;
+        TClass *pInteractable = &APropInteractable::ms_oClass;
+        TClass *pDoor = &APropDoor::ms_oClass;
+        if (a_pEntity->Unk7F08469C() != 0 || a_pEntity->GetClass()->IsA(pInteractable) || a_pEntity->Unk7F0846AC() != 0 ||
+            a_pEntity->Unk7F0846BC() != 0 || a_pEntity->Unk7F0846B4() != 0 || a_pEntity->GetClass()->IsA(pDoor)) {
+            bResult = 1;
+        }
+    } else {
+        bResult = 0;
+    }
+    return bResult;
+}
+
+inline TBOOL TUnk7F0A7A64::Unk1(ANTWorldEntity *a_pEntity)
+{
+    TBOOL bResult;
+    TClass *pPlayer = &APlayerEntity::ms_oClass;
+    if (m_pPlayer->GetClass()->IsA(pPlayer) && m_pPlayer->m_pUnk44C == a_pEntity) {
+        return 0;
+    }
+    if (m_pPlayer != a_pEntity) {
+        bResult = 0;
+        if (a_pEntity->Unk7F0846BC() != 0) {
+            bResult = a_pEntity->Unk7F084688() == 0;
+        }
+    } else {
+        bResult = 0;
+    }
+    return bResult;
+}
+
+inline TBOOL TUnk7F0A7B3C::Unk1(ANTWorldEntity *a_pEntity)
+{
+    TBOOL bResult;
+    if (m_pPlayer != a_pEntity) {
+        bResult = 0;
+        if (a_pEntity->Unk7F084694() != 0) {
+            bResult = a_pEntity->Unk7F084688() == 0;
+        }
+    } else {
+        bResult = 0;
+    }
+    return bResult;
+}
+
+inline TBOOL TUnk7F0A7BC0::Unk1(ANTWorldEntity *a_pEntity)
+{
+    TBOOL bResult;
+    if (m_pPlayer != a_pEntity) {
+        bResult = 0;
+        if (a_pEntity->Unk7F0846BC() != 0 || a_pEntity->Unk7F084694() != 0 || a_pEntity->Unk7F08469C() != 0) {
+            bResult = 1;
+        }
+    } else {
+        bResult = 0;
+    }
+    return bResult;
+}
+
+inline TBOOL TUnk7F0A7C68::Unk1(ANTWorldEntity *a_pEntity)
+{
+    TBOOL bResult;
+    if (a_pEntity == m_pPlayer) {
+        bResult = 0;
+    } else {
+        TClass *pClass = &APropSnapTo::ms_oClass;
+        bResult = a_pEntity->GetClass()->IsA(pClass);
+    }
+    return bResult;
 }
