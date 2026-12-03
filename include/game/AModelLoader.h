@@ -15,6 +15,7 @@ class TShader;
 class TUnk7F05A510;
 class TUnk7F05A498;
 class TTRB;
+class TFile;
 class TModel;
 struct TModelLOD;
 
@@ -77,8 +78,11 @@ public:
     // readers take this loader in r3, so they are members, not statics.
     void AModelLoaderLoadTRBCallback2(void *a_p0, void *a_p1, void *a_p2);
     TBOOL AModelLoaderLoadTRBCallback(void *a_p0, void *a_p1);
-    void Unk7F0603E0() __asm__("fn_7F0603E0");
-    void Unk7F060420(void *, void *, void *) __asm__("fn_7F060420");
+    TBOOL Unk7F060420(TFile *a_pFile, TModel *a_pModel, void *a_pUser) __asm__("fn_7F060420");
+    static void Unk7F060958(TFile *a_pFile, TModel *a_pModel, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo, void *a_pUser) __asm__("fn_7F060958");
+    static void Unk7F0603E0() __asm__("fn_7F0603E0");
+    static void Unk7F0608AC() __asm__("fn_7F0608AC");
+    static void Unk7F060908() __asm__("fn_7F060908");
     TBOOL Unk7F0605D0(TTRB *a_pTRB, TModel *a_pModel) __asm__("fn_7F0605D0");
     // The meshes of one level of detail: a skin, a world and an effect
     // version (their model type is 0, 2 and 7).

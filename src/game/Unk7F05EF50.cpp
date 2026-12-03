@@ -31,6 +31,8 @@
 #include "toshi/TIndexFactoryResourceInterface.h"
 #include "toshi/TScene.h"
 #include "dolphin/gx.h"
+#include "toshi/TFile.h"
+#include "game/ASkinMaterial.h"
 #include "toshi/TRenderGCInterface.h"
 #include "toshi/TUnk7F2B45F4.h"
 
@@ -707,7 +709,7 @@ TINT TUnk7F060FA4::Unk7F061310(const TCHAR *a_szName)
 typedef TStack<TUnk7F062634Block *, 0x80> BlockStack;
 typedef TStack<TUnk7F062758 *, 5> OwnerStack;
 
-extern TUnk7F062634Pool lbl_80125800 __asm__("lbl_80125800");
+TUnk7F062634Pool lbl_80125800(-1);
 
 template<> void TUnk7F062634Pool::Push(TUnk7F062634Block *const &a_rItem)
 {
@@ -1167,4 +1169,152 @@ TBOOL TUnk7F062284::Unk7F062310()
     pRender->SetSystemResource(pScene, 0x1A);
     pScene->Create();
     return TTRUE;
+}
+
+// --- The model loader's file reader and its default material.
+
+TBOOL AModelLoader::Unk7F060420(TFile *a_pFile, TModel *a_pModel, void *a_pUser)
+{
+    TUINT uiLOD = 0;
+    TUINT uiPosition = a_pFile->Tell();
+    a_pFile->Read(&lbl_8017FE10, 0x10);
+    a_pFile->Read(lbl_8010DBA0, lbl_8017FE10.m_uiSize);
+    struct TUnkHeader {
+        TUINT32 m_uiNumLODs;
+        TFLOAT m_fUnk04;
+    } oHeader;
+    a_pFile->Read(&oHeader, 8);
+    a_pModel->m_iNumLODs = oHeader.m_uiNumLODs;
+    a_pModel->m_fUnk0C = oHeader.m_fUnk04;
+    if (uiLOD < oHeader.m_uiNumLODs) {
+        TModelLOD *pLOD = &a_pModel->m_LODs[0];
+        TUnk7F0605D0Lod oInfo;
+        while (uiLOD < oHeader.m_uiNumLODs) {
+            a_pFile->Read(&oInfo, 0x20);
+            TINT iNumMeshes = oInfo.m_uiNumMeshes + oInfo.m_uiNumMeshes2;
+            pLOD->iNumMeshes = iNumMeshes;
+            pLOD->ppMeshes = static_cast<TMesh **>(TMalloc(iNumMeshes * 4, TNULL, TNULL, -1));
+            pLOD->m_aBoundingSphere[0] = oInfo.m_aSphere[0];
+            pLOD->m_aBoundingSphere[1] = oInfo.m_aSphere[1];
+            pLOD->m_aBoundingSphere[2] = oInfo.m_aSphere[2];
+            pLOD->m_aBoundingSphere[3] = oInfo.m_aSphere[3];
+            if (oInfo.m_uiType != 0) {
+                a_pFile->Seek(uiPosition, TSEEK_SET);
+                return TFALSE;
+            }
+            uiLOD++;
+            Unk7F060958(a_pFile, a_pModel, pLOD, &oInfo, a_pUser);
+            pLOD++;
+        }
+    }
+    return TTRUE;
+}
+
+void AModelLoader::Unk7F060958(TFile *a_pFile, TModel *a_pModel, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo, void *a_pUser)
+{
+}
+
+void AModelLoader::Unk7F0603E0()
+{
+    Unk7F0608AC();
+}
+
+extern ASkinMaterial *lbl_801958B4 __asm__("lbl_801958B4");
+extern TUnk7F2B45F4 *lbl_801958A8 __asm__("lbl_801958A8");
+extern TUnk7F2B45F4 *lbl_801958AC __asm__("lbl_801958AC");
+
+void AModelLoader::Unk7F0608AC()
+{
+    lbl_801958B4 = ASkinShader::ms_pSingleton->CreateMaterial(0);
+    lbl_801958B4->Create(9);
+}
+
+void TUnk7F05EF50::Unk7F060400()
+{
+    AModelLoader::Unk7F060908();
+}
+
+void AModelLoader::Unk7F060908()
+{
+    lbl_801958A8->Unk7F2B4570();
+    lbl_801958A8 = TNULL;
+    lbl_801958AC->Unk7F2B4570();
+    lbl_801958AC = TNULL;
+}
+
+ASpriteTexture *AModelLoader::Unk7F060948()
+{
+    return TNULL;
+}
+
+ASpriteTexture *AModelLoader::Unk7F060950()
+{
+    return TNULL;
+}
+
+// The "TTL" symbol of a graphics file: how many textures, then their 0x34-byte
+// descriptions (the name is at 4).
+struct TUnk7F061178Description {
+    TINT m_iFormat;          // 0x0
+    const TCHAR *m_szName;   // 0x4
+    TUINT8 m_aUnk08[0x2C];
+};
+
+struct TUnk7F061178Textures {
+    TINT m_iNum;                       // 0x0
+    TUnk7F061178Description *m_pItems; // 0x4
+};
+
+TBOOL TUnk7F060FA4::Unk7F061178(void *a_pTextures)
+{
+    TUnk7F061178Textures *pTextures = static_cast<TUnk7F061178Textures *>(a_pTextures);
+    TINT iCount = 0;
+    Unk7F061054();
+    TUnk7F060FA4Textures *pArray;
+    if (TUnk7F060BF0::ms_iUnk801958BC == 1) {
+        TINT i = 0;
+        TUnk7F060BF0 *pLoader = TUnk7F060BF0::ms_pSingleton;
+        pArray = &m_oTextures;
+        if (i < pTextures->m_iNum) {
+            TINT iOffset = 0;
+            do {
+                if (pLoader->Unk7F060C84(pTextures->m_pItems[iOffset / 0x34].m_szName, TNULL, TNULL) == TNULL)
+                    iCount++;
+                i++;
+                iOffset += 0x34;
+            } while (i < pTextures->m_iNum);
+        }
+    } else {
+        iCount = pTextures->m_iNum;
+        pArray = &m_oTextures;
+    }
+    TUnk7F060FA4Texture *pBlock = new TUnk7F060FA4Texture[iCount];
+    m_pBlock = pBlock;
+    TINT j = 0;
+    m_oTextures.m_pData = pBlock;
+    pArray->m_iCount = iCount;
+    if (j < pTextures->m_iNum) {
+        TINT iOffset = 0;
+        TINT iElement = -0x14;
+        do {
+            TUnk7F061178Description *pDesc = &pTextures->m_pItems[iOffset / 0x34];
+            if (TUnk7F060BF0::ms_iUnk801958BC == 0 || TUnk7F060BF0::ms_pSingleton->Unk7F060C84(pDesc->m_szName, TNULL, TNULL) == TNULL) {
+                iElement += 0x14;
+                TUnk7F060FA4Texture *pTexture = reinterpret_cast<TUnk7F060FA4Texture *>(reinterpret_cast<TUINT8 *>(m_oTextures.m_pData) + iElement);
+                pTexture->m_oName = pDesc->m_szName;
+                pTexture->Unk7F060DD0(pDesc);
+            }
+            j++;
+            iOffset += 0x34;
+        } while (j < pTextures->m_iNum);
+    }
+    return TTRUE;
+}
+
+void Unk8003CA5C(TUINT8 *a_pRegion) __asm__("fn_8003CA5C");
+
+TUINT8 *TUnk7F0613D4::Unk7F06139C()
+{
+    Unk8003CA5C(lbl_80125780);
+    return lbl_80125780;
 }

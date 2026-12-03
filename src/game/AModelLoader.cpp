@@ -68,7 +68,7 @@ void AModelLoader::DeinitialiseClass()
 void AModelLoader::AModelLoaderLoadTRBCallback2(void *a_p0, void *a_p1, void *a_p2)
 {
     void *pTemp = a_p1;
-    AModelLoader::ms_pSingleton->Unk7F060420( a_p0, pTemp, a_p2);
+    AModelLoader::ms_pSingleton->Unk7F060420((TFile *)a_p0, (TModel *)pTemp, a_p2);
 }
 
 TBOOL AModelLoader::AModelLoaderLoadTRBCallback(void *a_p0, void *a_p1)
