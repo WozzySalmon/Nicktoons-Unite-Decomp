@@ -3,6 +3,7 @@
 // are driven by a state machine in slot 11.
 
 #include "game/AWalker.h"
+#include "game/TUnk7F022F6C.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AAINavigator.h"
 #include "game/AAIBehaviour.h"
@@ -682,9 +683,9 @@ void AWalker::Unk7F07C86C(TFLOAT a_fDeltaTime)
     if (pMotor->Unk7F0BB178() != 0) {
         TVector4 vFace = pChar->Unk7F084050();
         TUnk7F0247A4 *pSet = &pAnim->m_oUnk18;
-        TUnk7F02496C *pAnim2 = pSet->Unk7F024B3C(pSet, &lbl_80196F7C);
+        TUnk7F02496C *pAnim2 = pSet->Unk7F024B3C(pSet->m_llAnimRefs, lbl_80196F7C);
         if (pAnim2 == TNULL)
-            pAnim2 = pSet->Unk7F024B3C(&pSet->m_oList08, &lbl_80196F7C);
+            pAnim2 = pSet->Unk7F024B3C(pSet->m_llOverlayAnimRefs, lbl_80196F7C);
         TVector4 vTarget;
         pMotor->Unk7F0BB168();
         vTarget = vTarget - pChar->m_vUnk70;
@@ -858,9 +859,9 @@ TBOOL AWalker::Unk7F085EEC(void *a_pUnk)
         return TFALSE;
 
     TUnk7F0247A4 *pSet = &pAnim->m_oUnk18;
-    TUnk7F02496C *pPlaying = pSet->Unk7F024B3C(pSet, &sName);
+    TUnk7F02496C *pPlaying = pSet->Unk7F024B3C(pSet->m_llAnimRefs, sName);
     if (pPlaying == TNULL)
-        pPlaying = pSet->Unk7F024B3C(&pSet->m_oList08, &sName);
+        pPlaying = pSet->Unk7F024B3C(pSet->m_llOverlayAnimRefs, sName);
     TFLOAT fRemaining = pPlaying->Unk7F024674() - pPlaying->Unk7F02470C();
     if (fRemaining <= 0.10000000149011612f) {
         if (m_iUnkA50 > 0) {
@@ -869,8 +870,7 @@ TBOOL AWalker::Unk7F085EEC(void *a_pUnk)
                 return TTRUE;
             }
         } else if (m_iUnkA54 == 0) {
-            TPString8 oName(pPlaying->m_pPooled8);
-            pAnim->Unk7F020DF4(oName);
+            pAnim->Unk7F020DF4(pPlaying->m_pNamedAnimation->m_oName);
         }
         return TTRUE;
     }

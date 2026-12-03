@@ -244,9 +244,9 @@ TBOOL TUnk80195960::Unk7F073500(const TPString8 &a_rName)
 TFLOAT TUnk80195960::Unk7F0736D4(const TPString8 &a_rName)
 {
     TUnk7F0247A4 *pSet = &m_pUnk51C->m_oUnk18;
-    TUnk7F02496C *pAnim = pSet->Unk7F024B3C(pSet, &a_rName);
+    TUnk7F02496C *pAnim = pSet->Unk7F024B3C(pSet->m_llAnimRefs, a_rName);
     if (pAnim == TNULL)
-        pAnim = pSet->Unk7F024B3C(&pSet->m_oList08, &a_rName);
+        pAnim = pSet->Unk7F024B3C(pSet->m_llOverlayAnimRefs, a_rName);
     return pAnim->Unk7F024674();
 }
 

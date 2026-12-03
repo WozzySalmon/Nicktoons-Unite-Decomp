@@ -476,6 +476,7 @@ config.libs = [
             Object(NonMatching, "game/ALoadingScreenState.cpp"),
             Object(NonMatching, "game/AParticleEmitterMesh.cpp"),
             Object(NonMatching, "game/ANamedAnimationSet.cpp"),
+            Object(NonMatching, "game/Unk7F024610.cpp"),
             Object(NonMatching, "game/AWeaponGhostFist.cpp"),
             Object(Matching, "game/Unk7F1F31EC.cpp"),
             Object(Matching, "game/Unk7F1EDF54.cpp"),

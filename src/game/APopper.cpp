@@ -171,9 +171,9 @@ void APopper::Unk7F103D30()
     vCross.CrossProduct(vDelta, vFacing);
     if (pAnimE0->Unk7F020E64(lbl_80196F7C) == 0)
         pAnimE0->PlayAnimation(lbl_80196F7C);
-    TUnk7F02496C *pNode = pAnimE0->m_oUnk18.Unk7F024B3C(&pAnimE0->m_oUnk18, &lbl_80196F7C);
+    TUnk7F02496C *pNode = pAnimE0->m_oUnk18.Unk7F024B3C(pAnimE0->m_oUnk18.m_llAnimRefs, lbl_80196F7C);
     if (pNode == TNULL)
-        pNode = pAnimE0->m_oUnk18.Unk7F024B3C(&pAnimE0->m_oUnk18.m_oList08, &lbl_80196F7C);
+        pNode = pAnimE0->m_oUnk18.Unk7F024B3C(pAnimE0->m_oUnk18.m_llOverlayAnimRefs, lbl_80196F7C);
     if (vCross.y <= 0.0f) {
         TFLOAT fHalfPi = 0.5f * lbl_801984CC;
         if (m_fUnk400 > fHalfPi) {
@@ -393,9 +393,9 @@ void APopper::Unk7F07C2F0(TINT a_iUnk)
     } else if (m_pAnimD0->Unk7F020E64(lbl_8019726C) == 0)
         m_pAnimD0->PlayAnimation(lbl_8019726C);
     if (pAnimE0->Unk7F020E64(lbl_80196F7C) == 1) {
-        TUnk7F02496C *pEffect = pAnimE0->m_oUnk18.Unk7F024B3C(&pAnimE0->m_oUnk18, &lbl_80196F7C);
+        TUnk7F02496C *pEffect = pAnimE0->m_oUnk18.Unk7F024B3C(pAnimE0->m_oUnk18.m_llAnimRefs, lbl_80196F7C);
         if (pEffect == TNULL)
-            pEffect = pAnimE0->m_oUnk18.Unk7F024B3C(&pAnimE0->m_oUnk18.m_oList08, &lbl_80196F7C);
+            pEffect = pAnimE0->m_oUnk18.Unk7F024B3C(pAnimE0->m_oUnk18.m_llOverlayAnimRefs, lbl_80196F7C);
         if (pEffect != TNULL) {
             if (a_iUnk == 0x68)
                 pEffect->Unk7F024750(0.0f);
