@@ -2442,3 +2442,12 @@ void Unk7F05C418(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDi
     a_pOut->AsBasisVector4(BASISVECTOR_UP) = vDown;
     a_pOut->AsBasisVector4(BASISVECTOR_FORWARD) = vForward;
 }
+
+// Stores an opacity on the scene object and flags it (the same as
+// fn_7F05C5A0, a second copy).
+void AModelInstance::Unk7F05D508(TFLOAT a_fUnk)
+{
+    TUINT8 *pObject = (TUINT8 *)m_pUnk04;
+    *(TFLOAT *)(pObject + 0x88) = a_fUnk;
+    *(TUINT32 *)(pObject + 0x70) |= 4;
+}
