@@ -8,7 +8,8 @@
 // vtable lbl_800A3D18).
 class TUnk7F20CD9C : public TUnk7F20DA24 {
 public:
-    TUnk7F20CD9C() __asm__("fn_7F20CD9C");
+    // a_pOwner has the weapon at 0x174 and the character at 0x318.
+    TUnk7F20CD9C(void *a_pOwner, TFLOAT a_fUnk) __asm__("fn_7F20CD9C");
     virtual ~TUnk7F20CD9C();
     virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F20D1C4");
     virtual void Unk13() __asm__("fn_7F20D76C");
@@ -34,6 +35,7 @@ public:
     TFLOAT m_fUnkC4;        // 0xC4
     TINT m_iUnkC8;          // 0xC8
     TINT m_iUnkCC;          // 0xCC
+    TUINT32 m_uiUnkD0;      // 0xD0
 };
 
 #endif

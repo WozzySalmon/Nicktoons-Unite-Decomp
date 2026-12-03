@@ -20,6 +20,11 @@
 #include "game/TUnk7F20CD9C.h"
 #include "game/TUnk7F204E20.h"
 #include "game/TUnk7F20E668.h"
+#include "game/TUnk7F203B2C.h"
+#include "game/TUnk80195C40.h"
+#include "game/AInputMapManager.h"
+#include "game/AApplication.h"
+#include "game/AGameState.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk8019565C.h"
 #include "game/TUnk7F2AE338.h"
@@ -1164,4 +1169,142 @@ void TUnk7F20E668::Unk7F20EF38(TINT a_iOn)
         ASoundManager::ms_pSingleton->Unk7F03D078(m_iUnk118);
         m_iUnk118 = -1;
     }
+}
+
+// ---- TUnk7F203B2C: a menu line with a key or a text ----
+
+TUnk7F203B2C::TUnk7F203B2C(TINT a_iCommand, const TWCHAR *a_wszLabel, TFLOAT a_fScale)
+    : m_fScale(a_fScale), m_strLabel(a_wszLabel), m_strText()
+{
+    m_iCommand = a_iCommand;
+    m_pText = TNULL;
+    m_iFixed = 0;
+}
+
+TUnk7F203B2C::TUnk7F203B2C(const TWCHAR *a_wszText, const TWCHAR *a_wszLabel, TFLOAT a_fScale)
+    : m_fScale(a_fScale), m_strLabel(a_wszLabel), m_strText(a_wszText)
+{
+    m_iCommand = 0;
+    m_pText = TNULL;
+    m_iFixed = 1;
+}
+
+TUnk7F203B2C::~TUnk7F203B2C()
+{
+    if (m_pText) {
+        m_pText->RemoveFromParent();
+        if (m_pText)
+            delete m_pText;
+    }
+}
+
+void TUnk7F203B2C::Tick(TFLOAT a_fDeltaTime)
+{
+    TUnkGUIElement::Tick(a_fDeltaTime);
+    TUnk7F2AE940 *pText = m_pText;
+    pText->m_iUnk3C = m_iUnk3C;
+}
+
+void TUnk7F203B2C::Unk7F203D2C()
+{
+    AInputMapManager *pManager = AInputMapManager::ms_pSingleton;
+    TINT iPushed = 0;
+    if (pManager->m_pActiveInputMap == TNULL) {
+        iPushed = 1;
+        pManager->PushInputMap((AInputMap *)TUnk7F0115C4::ms_pSingleton->GetCurrentState()->m_pInputMap);
+    }
+    TINT iDoodad = AInputMapManager::ms_pSingleton->Unk7F02D18C(m_iCommand);
+    if (iPushed != 0)
+        AInputMapManager::ms_pSingleton->PopInputMap();
+    TString16 *pString;
+    TINT iAction;
+    if (m_iFixed == 0) {
+        if (!AInputMapManager::ms_pSingleton->Unk7F02CD4C((AInputMapManager::Doodad)iDoodad, iAction)) {
+            pString = &(m_strLabel += TString16("[*not found*]"));
+        } else {
+            m_strLabel += (const TWCHAR *)L" ";
+            m_strLabel += (const TWCHAR *)iAction;
+            pString = &m_strLabel;
+        }
+    } else {
+        m_strLabel += (const TWCHAR *)L" ";
+        m_strLabel += m_strText;
+        pString = &m_strLabel;
+    }
+    TFLOAT fWidth = TUnk801956C0::ms_pUnk801956C4->GetWidth(pString->GetString(0), m_fScale);
+    m_pText = new TUnk7F2AE940();
+    Unk7F2AE9D0(m_pText, TUnk801956C0::ms_pUnk801956C4, fWidth);
+    TUnk7F2AE940 *pText = m_pText;
+    pText->m_iUnk30 = pText->m_iUnk2C = 0;
+    pText = m_pText;
+    pText->m_pUnk4C = (void *)pString->GetString(0);
+    pText->m_iUnk5C = 1;
+    m_pText->m_iUnk5C = 1;
+    m_pText->m_fUnk54 = m_fScale;
+    m_pText->m_iUnk58 = 0;
+    AddChildTail(m_pText);
+    TFLOAT fW, fH;
+    m_pText->GetDimensions(fW, fH);
+    SetDimensions(fW, fH);
+}
+
+// ---- TUnk7F20CD9C: the constructor ----
+
+extern void *lbl_80195DE0;
+void Unk7F2AF2A4(void *a_pUnk, TFLOAT a_fUnk) __asm__("fn_7F2AF2A4");
+TUnk7F2AECAC *Unk7F209A9C(void *a_pManager, TINT a_iKey) __asm__("fn_7F209A9C");
+TUnk7F2AECAC *Unk7F20992C(void *a_pManager, TINT a_iKey) __asm__("fn_7F20992C");
+
+class TUnk7F20CD9COwner {
+public:
+    TUINT8 m_aUnk00[0x174];
+    TINT m_iUnk174;
+    TUINT8 m_aUnk178[0x318 - 0x178];
+    TINT m_iUnk318;
+};
+
+TUnk7F20CD9C::TUnk7F20CD9C(void *a_pOwner, TFLOAT a_fUnk)
+{
+    m_fUnkC4 = 0.0f;
+    m_iUnkC0 = -1;
+    m_iUnkCC = 0;
+    m_pUnkB4 = TNULL;
+    m_pUnkB8 = TNULL;
+    m_iUnkC8 = 0;
+    m_pUnkBC = a_pOwner;
+    m_uiUnkD0 = 0xFF;
+    TUnk8019565C00 *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk00;
+    TUnk7F20CD9COwner *pOwner = (TUnk7F20CD9COwner *)m_pUnkBC;
+
+    m_pUnkB4 = new TUnk7F20E260();
+    TUnk7F2AECAC *pEntry = Unk7F209A9C(lbl_80195DE0, pOwner->m_iUnk318);
+    m_pUnkB4->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pUnkB4->m_iUnk30 = m_pUnkB4->m_iUnk2C = 4;
+    m_pUnkB4->Unk7F20E35C(pEntry);
+    m_pUnkB4->m_uiFlags |= 1;
+    TUINT32 uiColour = (TINT)(pBlock->m_fUnk1C4 * 255.0f) << 24 | (TINT)(pBlock->m_fUnk1C8 * 255.0f) << 16 | (TINT)(pBlock->m_fUnk1CC * 255.0f) << 8 | 0xFF;
+    m_uiUnkD0 = uiColour;
+    m_pUnkB4->m_uiUnk5C = uiColour;
+    m_pUnkB4->m_uiUnk58 = m_uiUnkD0;
+    m_pUnkB4->m_fUnk54 = pBlock->m_fUnkF8;
+    m_pUnkB4->m_fUnk68 = pBlock->m_fUnk1D0;
+    m_pUnkB4->m_fUnk80 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkD8;
+    m_pUnkB4->m_fUnk84 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkD4;
+
+    m_pUnkB8 = new TUnk7F20E260();
+    pEntry = Unk7F20992C(lbl_80195DE0, TUnk80195C40::ms_pSingleton->Unk7F196324(pOwner->m_iUnk174, 0));
+    m_pUnkB8->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pUnkB8->m_iUnk30 = m_pUnkB8->m_iUnk2C = 4;
+    m_pUnkB8->Unk7F20E35C(pEntry);
+    m_pUnkB8->m_uiFlags &= ~1;
+    m_pUnkB8->m_fUnk80 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkD8;
+    m_pUnkB8->m_fUnk84 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkD4;
+    AddChildTail(m_pUnkB4);
+    AddChildTail(m_pUnkB8);
+    m_uiFlags |= 1;
+    TFLOAT fW, fH;
+    m_pUnkB8->GetDimensions(fW, fH);
+    Unk7F2AC9D8(fW, fH);
+    Unk7F2AF2A4(&m_fUnk0C, a_fUnk);
+    m_pUnkB4->m_pUnkB0 = this;
 }
