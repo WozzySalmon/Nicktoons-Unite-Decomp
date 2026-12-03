@@ -2919,8 +2919,29 @@ game/Unk7F1E0AA8.cpp:
 	.ctors      start:0x7F314F80 end:0x7F314F84
 
 game/Unk7F1E1E94.cpp:
-	.vmtext     start:0x7F1E1E94 end:0x7F1E37D8
+	.vmtext     start:0x7F1E1E94 end:0x7F1E20F8
+	.rodata     start:0x8009B904 end:0x8009B910
+
+game/Unk7F1E20F8.cpp:
+	.vmtext     start:0x7F1E20F8 end:0x7F1E2298
+	.rodata     start:0x8009B910 end:0x8009B930
+
+game/Unk7F1E2298.cpp:
+	.vmtext     start:0x7F1E2298 end:0x7F1E28BC
+	.rodata     start:0x8009B930 end:0x8009B958
+
+game/Unk7F1E28BC.cpp:
+	.vmtext     start:0x7F1E28BC end:0x7F1E3154
+	.rodata     start:0x8009B958 end:0x8009B9C8
+
+game/Unk7F1E3154.cpp:
+	.vmtext     start:0x7F1E3154 end:0x7F1E34B0
+	.rodata     start:0x8009B9C8 end:0x8009BAA8
+
+game/Unk7F1E34B0.cpp:
+	.vmtext     start:0x7F1E34B0 end:0x7F1E37D8
 	.ctors      start:0x7F314F84 end:0x7F314F88
+	.rodata     start:0x8009BAA8 end:0x8009BB30
 
 game/Unk7F1E37D8.cpp:
 	.vmtext     start:0x7F1E37D8 end:0x7F1E3E68
@@ -3110,9 +3131,22 @@ game/AWalkerShield.cpp:
 	.bss        start:0x8012D310 end:0x8012D340
 
 game/Unk7F1F8024.cpp:
-	.vmtext     start:0x7F1F8024 end:0x7F1F9CB0
+	.vmtext     start:0x7F1F8024 end:0x7F1F8380
+	.rodata     start:0x800A0B78 end:0x800A0C20
+
+game/Unk7F1F8380.cpp:
+	.vmtext     start:0x7F1F8380 end:0x7F1F8550
+	.rodata     start:0x800A0C20 end:0x800A0C90
+
+game/Unk7F1F8550.cpp:
+	.vmtext     start:0x7F1F8550 end:0x7F1F8870
+	.rodata     start:0x800A0C90 end:0x800A0D20
+
+game/Unk7F1F8870.cpp:
+	.vmtext     start:0x7F1F8870 end:0x7F1F9CB0
 	.ctors      start:0x7F314FE8 end:0x7F314FEC
 	.dtors      start:0x7F315898 end:0x7F31589C
+	.rodata     start:0x800A0D20 end:0x800A0E90
 
 game/ACrystal.cpp:
 	.vmtext     start:0x7F1F9CB0 end:0x7F1FA3A8

@@ -1,11 +1,8 @@
-// Unit 0x7F1F8024-0x7F1F9CB0: the walker shield's flame model
-// (TUnk7F1F8024, include/game/TUnk7F1F8024.h), the effect objects that follow
-// the shield and the orbit effects (not written yet). The original's .rodata
-// for this range is several source files; the functions are compared one by
-// one and none is linked.
+// Unit 0x7F1F8024-0x7F1F8380: the walker shield's flame model (TUnk7F1F8024,
+// include/game/TUnk7F1F8024.h).
 #include <new>
+#include "toshi/TTextureFactory.h"
 #include "game/TUnk7F1F8024.h"
-#include "game/TUnk7F1F8380.h"
 #include "game/AModelInstance.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AParticle.h"
@@ -87,47 +84,4 @@ void TUnk7F1F8024::Unk7F1F82B0(TFLOAT a_fFirst, TFLOAT a_fSecond)
     else
         fAlpha = 1.0f - (fTime - 0.33f) * 5.8823533058f;
     m_pModel->Unk7F05C5A0(a_fSecond * fAlpha);
-}
-
-TUnk7F1F8380::TUnk7F1F8380()
-{
-    m_pEntity = TNULL;
-    m_pParticle = TNULL;
-}
-
-void TUnk7F1F8380::Unk7F1F8394(ANTWorldEntity *a_pEntity, AParticle *a_pParticle)
-{
-    m_pParticle = a_pParticle;
-    m_pEntity = a_pEntity;
-    TVector4 vPosition;
-    a_pEntity->Unk7F084724(vPosition);
-    m_pParticle->m_vUnk10 = vPosition;
-}
-
-void TUnk7F1F8380::Unk7F1F8410()
-{
-    m_pEntity = TNULL;
-    m_pParticle->Reset();
-    m_pParticle = TNULL;
-}
-
-void TUnk7F1F8380::Unk7F1F844C()
-{
-    if (IsActive()) {
-        TVector4 vPosition;
-        m_pEntity->Unk7F084724(vPosition);
-        m_pParticle->m_vUnk10 = vPosition;
-    }
-}
-
-void TUnk7F1F8380::Unk7F1F84D8(TFLOAT a_fAlpha)
-{
-    if (IsActive() && m_pParticle)
-        m_pParticle->SetAlpha(a_fAlpha);
-}
-
-void TUnk7F1F8380::Unk7F1F8520(TFLOAT a_fSize)
-{
-    if (IsActive() && m_pParticle)
-        m_pParticle->m_fUnk5C = a_fSize;
 }

@@ -1,0 +1,61 @@
+// Unit 0x7F1E3154-0x7F1E34B0: TUnk7F1E3154 (include/game/TUnk7F1E3154.h), the
+// Vlad attack effect. Only its destructor was left by the linker.
+#include <new>
+#include "toshi/TRenderName.h"
+#include "game/TUnk7F1E3154.h"
+#include "game/TUnk7F05EF50.h"
+#include "toshi/TMemory.h"
+#include "toshi/TString8.h"
+#include "toshi/TRandom.h"
+
+extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+
+TUnk7F1E3154::~TUnk7F1E3154()
+{
+    if (m_oGlowAdd != TNULL) {
+        AModelInstance *pModel = m_oGlowAdd;
+        m_oGlowAdd = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
+    if (m_oGlow != TNULL) {
+        AModelInstance *pModel = m_oGlow;
+        m_oGlow = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
+    for (TINT i = 0; i < 2; i++) {
+        AModelInstance *pModel = m_aoModels[i];
+        if (pModel != TNULL) {
+            m_aoModels[i] = TNULL;
+            lbl_801958A0->Unk7F05F410(pModel);
+        }
+    }
+}
+
+// The functions below were left out by the linker (the effect's other
+// methods): only their strings and float constants remain in .rodata, the
+// four model names first, then the floats of four functions.
+TSTRIPPED static TFLOAT Unk7F1E3154_StrippedA(TFLOAT a_fValue)
+{
+    TString8 oName1("fx_vladfattack", 0);
+    TString8 oName2("fx_vladfattackadd", 0);
+    TString8 oName3("fx_vladfattackglow", 0);
+    TString8 oName4("fx_vladfattackglowadd", 0);
+    return a_fValue > 0.0f ? 1.0f : a_fValue;
+}
+
+TSTRIPPED static TFLOAT Unk7F1E3154_StrippedB(TFLOAT a_fValue)
+{
+    return a_fValue > 0.0f ? a_fValue : 0.0f;
+}
+
+TSTRIPPED static TFLOAT Unk7F1E3154_StrippedC(TFLOAT a_fValue)
+{
+    return a_fValue > 0.0f ? 0.5f : a_fValue > 1.0f ? a_fValue : 1.0f;
+}
+
+TSTRIPPED static TFLOAT Unk7F1E3154_StrippedD(TRandom *a_pRandom, TFLOAT a_fValue)
+{
+    if (a_fValue > 0.0f)
+        return a_pRandom->GetFloat();
+    return a_fValue;
+}
