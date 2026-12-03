@@ -39,6 +39,9 @@
 #include "toshi/TVector2.h"
 #include "game/TUnk801956C0.h"
 
+void Unk7F2AF1E8(TFLOAT *a_pfMatrix) __asm__("fn_7F2AF1E8");
+void Unk7F2AF228(TFLOAT *a_pfDest, TFLOAT *a_pfMatrix) __asm__("fn_7F2AF228");
+
 // ---- TUnk7F202744: a line of the credits ----
 
 TUnk7F202744::TUnk7F202744(TFLOAT a_fWidth, TFLOAT a_fHeight)
@@ -508,6 +511,38 @@ void TUnk7F20DA24::Unk7F20E200(TINT a_iUnk)
     m_iUnk94 = a_iUnk;
     if (a_iUnk == 0)
         Unk7F20E10C();
+}
+
+void TUnk7F20DA24::Unk7F20E10C()
+{
+    m_iUnk94 = 0;
+    m_iUnk90 = 1;
+    m_fUnk8C = m_fUnkAC;
+    Unk7F20E14C(m_fUnkAC);
+}
+
+void TUnk7F20DA24::Unk7F20E14C(TFLOAT a_fScale)
+{
+    TFLOAT *pfTransform = &m_fUnk0C;
+    TFLOAT fX = pfTransform[4];
+    TFLOAT fY = pfTransform[5];
+    m_fUnk0C = 1.0f;
+    pfTransform[1] = 0.0f;
+    m_fUnk18 = 1.0f;
+    m_fUnk14 = 0.0f;
+    m_fUnk1C = 0.0f;
+    m_fUnk20 = 0.0f;
+    pfTransform[4] = fX;
+    pfTransform[5] = fY;
+    TFLOAT afMatrix[6];
+    Unk7F2AF1E8(afMatrix);
+    afMatrix[0] = a_fScale;
+    afMatrix[1] = 0.0f;
+    afMatrix[2] = 0.0f;
+    afMatrix[3] = a_fScale;
+    afMatrix[4] = 0.0f;
+    afMatrix[5] = 0.0f;
+    Unk7F2AF228(pfTransform, afMatrix);
 }
 
 // ---- TUnk7F20E260: an animated picture ----
@@ -1747,9 +1782,6 @@ void TUnk7F20EFA4::Unk7F2104F4(const TWCHAR *a_wszText, TUINT32 a_uiColour)
     pfPos2[4] = fX;
     pfPos2[5] = fY;
 }
-
-void Unk7F2AF1E8(TFLOAT *a_pfMatrix) __asm__("fn_7F2AF1E8");
-void Unk7F2AF228(TFLOAT *a_pfDest, TFLOAT *a_pfMatrix) __asm__("fn_7F2AF228");
 
 void TUnk7F20EFA4::Unk7F210674(const TWCHAR *a_wszText, TUINT32 a_uiColour, TFLOAT a_fScale)
 {

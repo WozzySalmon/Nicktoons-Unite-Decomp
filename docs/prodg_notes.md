@@ -174,6 +174,26 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   order doesn't always match emitted order (try permuting adjacent stores). A
   store overwritten later in the function is scheduled first — preserve
   "redundant" stores seen in the original.
+- **One load for a group of member stores:** two stores through a pointer
+  member (`m_pText->a = x; m_pText->b = y;`) reload the member between them
+  (ProDG assumes an int or pointer store may change `this->m_pText`). When the
+  original shares one `lwz` for the stores, write `T *p = m_pText; p->a = x;
+  p->b = y;`. A later group after a call uses a *new* local (`pText2`): reusing
+  the first one changes the register numbers, because the original reloads
+  after the call. Menu code: `TUnk7F20EFA4::Unk7F2102EC`.
+- **A loop index in its own variable:** `for (TINT i = 0; ...)` per loop, not
+  one `TINT i` shared by all loops, gives the original's register numbers for
+  the index and the byte-offset induction variable (`r28`/`r29`).
+- **`switch` over `if`/`else if` on small constants:** `cmpwi; beq; cmpwi; beq;
+  b` is a `switch` (also when the cases leave a variable unassigned); `if`
+  chains lay the blocks out differently (`TUnk7F213EE8::Unk7F214DA4`).
+- **Inline base-class constructor for member init order:** a non-polymorphic
+  base with an inline constructor that has an init list makes its field stores
+  come before the `TString16` members' constructors (`TUnk7F210220`).
+- **Brute-force store order:** when a block of 4 to 6 independent stores differs
+  only in order, try every permutation with `tools/fncmp.py -q` (24 to 720
+  compiles). The match is often the natural order (`TUnk7F20EFA4::Unk7F210674`
+  and `TUnk7F20DA24::Unk7F20E14C`: matrix stores in index order).
 - **Cross-jumping (tail merging):** Identical exits are merged *after*
   scheduling, which schedules differently from a single shared exit. If the
   original jumps into the middle of a `delete p; return 0;` tail with odd
