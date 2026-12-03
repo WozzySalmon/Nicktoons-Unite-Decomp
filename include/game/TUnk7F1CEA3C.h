@@ -36,7 +36,7 @@ public:
     void Unk7F1CEF7C(TINT a_bShow) __asm__("fn_7F1CEF7C");
 
     TINT m_iUnk120;                // 0x120
-    TUnkGUIElement *m_pUnk124;     // 0x124: the backdrop
+    TUnk7F2AE5C0 *m_pUnk124;       // 0x124: the backdrop picture
     TINT m_iUnk128;                // 0x128
     TUnk7F21863C *m_pUnk12C;       // 0x12C
     TFLOAT m_fUnk130;              // 0x130
