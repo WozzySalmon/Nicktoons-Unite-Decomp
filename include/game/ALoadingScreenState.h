@@ -8,6 +8,8 @@
 #include "game/TUnk7F06A114.h"
 #include "toshi/T2Locale.h"
 #include "game/TUnkGUIElement.h"
+#include "game/TUnk7F2AE5C0.h"
+#include "game/TUnk7F2AECAC.h"
 #include "game/TUnk7F2AE940.h"
 #include "toshi/TString8.h"
 #include "toshi/TVector2.h"
@@ -100,43 +102,8 @@ public:
 
 // The state controller is AApplication.h's TUnk7F0115C4.
 
-// The objects returned by fn_7F2AECAC (a record of the string table).
-class TUnk7F2AECAC {
-public:
-    TUINT8 m_aUnk00[0x8];
-    TINT m_iUnk08;
-    TINT m_iUnk0C;
-    TINT m_iUnk10;
-    TINT m_iUnk14;
-    TUnkGUIElement *m_pUnk18; // 0x18: GUI element with its vtable at 0
-    TFLOAT m_fUnk1C;
-    TFLOAT m_fUnk20;
-    TFLOAT m_fUnk24;
-    TFLOAT m_fUnk28;
-    TFLOAT m_fUnk2C;
-    TFLOAT m_fUnk30;
-    TFLOAT m_fUnk34;
-    TFLOAT m_fUnk38;
-};
-
-// The text/icon elements made by the GUI functions (the picture is
-// TUnkGUIElement.h's TUnk7F03800C).
-class TUnk7F2AE5C0 : public TUnkGUIElement {
-public:
-    TUnk7F2AE5C0() __asm__("fn_7F2AE5C0");
-    // fn_7F2AE610, renamed so that classes with a picture member call it.
-    virtual ~TUnk7F2AE5C0();
-    // The constructor returns the object it initialises (fn_7F2AE5C0).
-    TUnk7F2AE5C0 *Init() __asm__("fn_7F2AE5C0");
-    void Unk7F2AE64C(TINT a_iValue) __asm__("fn_7F2AE64C");
-    void Unk7F2AE78C() __asm__("fn_7F2AE78C");
-    // Gets and sets the picture's four corners' texture coordinates.
-    void Unk7F2AE748(TVector2 *a_pUV0, TVector2 *a_pUV1, TVector2 *a_pUV2, TVector2 *a_pUV3) __asm__("fn_7F2AE748");
-    void Unk7F2AE6CC(const TVector2 *a_pUV0, const TVector2 *a_pUV1, const TVector2 *a_pUV2,
-                     const TVector2 *a_pUV3) __asm__("fn_7F2AE6CC");
-
-    TUINT8 m_aUnk4C[0x24]; // to 0x70 (the vtable pointer is at 0x48)
-};
+// TUnk7F2AECAC (the record of the texture table) is in game/TUnk7F2AECAC.h
+// and the picture TUnk7F2AE5C0 in game/TUnk7F2AE5C0.h.
 
 // TUnk7F2AE940 is in game/TUnk7F2AE940.h.
 
@@ -144,10 +111,10 @@ void *Unk7F06A114(void *a_pWorld, void *a_pSource, TINT a_iUnk) __asm__("fn_7F06
 TBOOL Unk7F06BFA4(void *a_pWorld, TFLOAT a_fUnk) __asm__("fn_7F06BFA4");
 void Unk7F06C644(void *a_pWorld) __asm__("fn_7F06C644");
 void Unk7F28FC74(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("fn_7F28FC74");
-void Unk7F2AE640(void *a_pElement, TFLOAT a_f0, TFLOAT a_f1) __asm__("fn_7F2AE640");
-void Unk7F2AE710(void *a_pElement, void *a_pEntry) __asm__("fn_7F2AE710");
-void Unk7F2AE6CC(void *a_pElement, void *a_p0, void *a_p1, void *a_p2, void *a_p3) __asm__("fn_7F2AE6CC");
-void Unk7F2AE9D0(void *a_pElement, void *a_pFont, TFLOAT a_fScale) __asm__("fn_7F2AE9D0");
+void Unk7F2AE640(void *a_pElement, TFLOAT a_f0, TFLOAT a_f1) __asm__("Unk7F2AE640__12TUnk7F2AE5C0ff");
+void Unk7F2AE710(void *a_pElement, void *a_pEntry) __asm__("Unk7F2AE710__12TUnk7F2AE5C0PC12TUnk7F2AECAC");
+void Unk7F2AE6CC(void *a_pElement, void *a_p0, void *a_p1, void *a_p2, void *a_p3) __asm__("Unk7F2AE6CC__12TUnk7F2AE5C0PC8TVector2N31");
+void Unk7F2AE9D0(void *a_pElement, void *a_pFont, TFLOAT a_fScale) __asm__("SetFont__12TUnk7F2AE940Pvf");
 TFLOAT Unk7F2AD250(void *a_pFont, const void *a_pString, TFLOAT a_fScale) __asm__("fn_7F2AD250");
 TUnk7F2AECAC *Unk7F2AECAC(const TCHAR *a_szName) __asm__("fn_7F2AECAC");
 void Unk7F2AEFB4() __asm__("fn_7F2AEFB4");

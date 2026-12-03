@@ -134,8 +134,8 @@ void Unk7F209E5C(void *a_pElement, TFLOAT a_fValue) __asm__("fn_7F209E5C");
 TINT Unk7F1C5084() __asm__("fn_7F1C5084");
 void *Unk7F1C5104(void *a_pUnk) __asm__("fn_7F1C5104");
 TINT Unk7F1C5268(void *a_pUnk) __asm__("fn_7F1C5268");
-void Unk7F2AF1E8(TFLOAT *a_pf) __asm__("fn_7F2AF1E8");
-void Unk7F2AF228(void *a_pDst, TFLOAT *a_pf) __asm__("fn_7F2AF228");
+void Unk7F2AF1E8(TFLOAT *a_pf) __asm__("__14T2GUITransform");
+void Unk7F2AF228(void *a_pDst, TFLOAT *a_pf) __asm__("PreMultiply__14T2GUITransformRC14T2GUITransform");
 
 // Crocker's and FleeBot's walk bars (fn_7F01B184 and fn_7F01B398). They
 // only override the destructor of TUnk7F016E88.

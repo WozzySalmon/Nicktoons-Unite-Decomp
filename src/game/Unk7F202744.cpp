@@ -574,7 +574,7 @@ void TUnk7F20E260::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 
 void TUnk7F20E260::Render()
 {
-    m_oPicture.Unk7F2AE78C();
+    m_oPicture.Render();
     TUnkGUIElement::Render();
 }
 
@@ -1291,7 +1291,7 @@ void TUnk7F203B2C::Unk7F203D2C()
 // ---- TUnk7F20CD9C: the constructor ----
 
 extern void *lbl_80195DE0;
-void Unk7F2AF2A4(void *a_pUnk, TFLOAT a_fUnk) __asm__("fn_7F2AF2A4");
+void Unk7F2AF2A4(void *a_pUnk, TFLOAT a_fUnk) __asm__("Rotate__14T2GUITransformf");
 TUnk7F2AECAC *Unk7F209A9C(void *a_pManager, TINT a_iKey) __asm__("fn_7F209A9C");
 TUnk7F2AECAC *Unk7F20992C(void *a_pManager, TINT a_iKey) __asm__("fn_7F20992C");
 

@@ -40,9 +40,6 @@ public:
     // its SetDimensions. Calls on a member object go straight to them.
     void Unk7F2AC9C4(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight) __asm__("fn_7F2AC9C4");
     void Unk7F2AE610(TINT a_iUnk) __asm__("_._12TUnk7F2AE5C0");
-    void Unk7F2AE640(TFLOAT a_f0, TFLOAT a_f1) __asm__("fn_7F2AE640");
-    void Unk7F2AE684(void *a_pUnk, const TFLOAT *a_pf0, const TFLOAT *a_pf1,
-                     const TFLOAT *a_pf2, const TFLOAT *a_pf3) __asm__("fn_7F2AE684");
     // Offsets of the element inside its parent (fourth argument unused here).
     void Unk7F2AC944(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("fn_7F2AC944");
     // Inline: AGameState::SetColourIndex loads the element once and shares
@@ -92,7 +89,10 @@ public:
     TINT m_iUnk2C;             // 0x2C
     TINT m_iUnk30;             // 0x30
     TFLOAT m_fUnk34;           // 0x34
-    TINT m_iUnk38;             // 0x38
+    union {
+        TFLOAT m_fUnk38; // 0x38
+        TINT m_iUnk38;
+    };
     TINT m_iUnk3C;             // 0x3C: colour index of the loading screen's text
     TUINT32 m_uiFlags;         // 0x40: 1 shown (Render tests it)
     TUINT32 m_uiUnk44;         // 0x44
@@ -100,16 +100,17 @@ public:
     virtual ~TUnkGUIElement();
     // Ticks the children (Tick__14TUnkGUIElementf, formerly fn_7F2AC424).
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual void Unk2();
+    virtual void Unk2() __asm__("fn_7F2AC498");
     // Draws the element and its children when shown (fn_7F2AC85C).
     virtual void Render();
-    virtual void Unk4();
-    virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
-    virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
-    virtual void Unk7(TINT a_iUnk); // fn_7F2AC9E4: the upgrade state passes 6
-    virtual void Unk8();
-    virtual void Unk9();
-    virtual void Unk10();
+    virtual void Unk4() __asm__("fn_7F2AC920");
+    virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight) __asm__("fn_7F2AC9C4");
+    virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F2AC9D8");
+    virtual void Unk7(TINT a_iUnk) __asm__("fn_7F2AC9E4"); // the upgrade state passes 6
+    virtual void Unk8() __asm__("fn_7F2ACA50");
+    virtual void Unk9() __asm__("fn_7F2AD088");
+    // IsPointInside (fn_7F2ACFD4): tells if the point (two floats) is inside.
+    virtual TBOOL Unk10(const TFLOAT *a_pfPoint) __asm__("fn_7F2ACFD4");
 };
 
 // The GUI elements with data after the vptr: the compiler puts the vptr at

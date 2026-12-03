@@ -21,6 +21,12 @@ public:
     // it is declared (the AI network editor's PickGround needs that).
     TVector2(const TVector2 &a_rcOther) { Set(a_rcOther.x, a_rcOther.y); }
 
+    void Negate()
+    {
+        x = -x;
+        y = -y;
+    }
+
     TFLOAT MagnitudeSq() const { return x * x + y * y; }
     TVector2 &operator-=(const TVector2 &a_rcVec)
     {

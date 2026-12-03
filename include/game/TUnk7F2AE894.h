@@ -1,0 +1,38 @@
+#ifndef GAME_TUNK7F2AE894_H
+#define GAME_TUNK7F2AE894_H
+
+#include "toshi/Defines.h"
+#include "toshi/T2GUITransform.h"
+
+// The abstract base of the GUI renderer (0x20 bytes; the vtable lbl_800B0A38
+// has 14 slots, most of them pure virtual). It holds the renderer's current
+// transform and one value after it. Code in game/Unk7F2AE894.cpp.
+class TUnk7F2AE894 {
+public:
+    TUnk7F2AE894();
+    virtual ~TUnk7F2AE894();
+
+    virtual void Unk1() = 0;
+    virtual void Unk2() = 0;
+    virtual void Unk3() = 0;
+    virtual void Unk4() = 0;
+    virtual void Unk5() = 0;
+    virtual void Unk6() = 0;
+    virtual void Unk7() = 0;
+    virtual void Unk8() = 0;
+    virtual void Unk9(void *a_pUnk) = 0;
+    // Copies the transform into the renderer (fn_7F2AE904).
+    virtual void SetTransform(const T2GUITransform &a_rTransform);
+    // Stores the value at 0x18 (fn_7F2AE938).
+    virtual void Unk11(TINT a_iUnk);
+    // Draws the rectangle between two corners with the texture coordinates of
+    // two opposite corners.
+    virtual void Unk12(const TVector2 &a_rMin, const TVector2 &a_rMax, const TVector2 &a_rUV0,
+                       const TVector2 &a_rUV1) = 0;
+    virtual void Unk13(TVector2 *a_pVertices, TVector2 *a_pUVs, TUINT32 a_uiCount) = 0;
+
+    T2GUITransform m_oTransform; // 0x0
+    TINT m_iUnk18;               // 0x18
+};
+
+#endif
