@@ -110,9 +110,10 @@ void AVlad::Unk7F0797A4()
     pChar->m_oComponents.Unk7F074AB4(pSchedule);
 }
 
-void AVlad::Unk7F0F04B0()
+ANTCharEntity *AVlad::Unk7F0F04B0()
 {
     // Not decompiled yet: the original is 0x7C bytes.
+    return TNULL;
 }
 
 void AVlad::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)

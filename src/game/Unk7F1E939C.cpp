@@ -1,0 +1,263 @@
+// Unit 0x7F1E939C-0x7F1EA950: Vlad's fast fist attack, TUnk7F1E939C
+// (include/game/TUnk7F1E939C.h).
+
+#include <new>
+// The original's .rodata has TRenderName.h's message after "bad_alloc".
+#include "toshi/TRenderName.h"
+#include "toshi/TMemory.h"
+#include "toshi/TString8.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TRandom.h"
+#include "game/TUnk7F1E939C.h"
+#include "game/AModelInstance.h"
+#include "game/TUnk7F05EF50.h"
+#include "game/TUnk80195B1C.h"
+#include "game/ANTCharEntity.h"
+#include "game/AAnimatableObject.h"
+#include "game/AVlad.h"
+#include "game/ACalamitous.h"
+#include "game/ARandom.h"
+#include "game/APlayerBehaviour.h"
+#include "game/AMotorComponent.h"
+#include "game/TUnk7F074AB4.h"
+#include "game/TUnk80195960.h"
+#include "game/TUnk80195C20.h"
+#include "game/AProjectileVladFastAttackMissile.h"
+#include "game/ASoundManager.h"
+
+// The model manager (AApplication+0x40).
+extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+
+TUnk7F1E939C::TUnk7F1E939C(ANTCharEntity *a_pOwner)
+    : m_pOwner(a_pOwner)
+    , m_iUnk3C(0)
+    , m_fUnk48(-1.0f)
+{
+    {
+        TUnk7F05EF50 *pManager = lbl_801958A0;
+        TString8 oName("fx_vladfattack", 0);
+        m_aFists[0] = pManager->Unk7F05F25C(oName);
+    }
+    {
+        TUnk7F05EF50 *pManager = lbl_801958A0;
+        TString8 oName("fx_vladfattackadd", 0);
+        m_aFists[1] = pManager->Unk7F05F25C(oName);
+    }
+    for (TINT i = 0; i < 2; i++) {
+        m_aFists[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_aFists[i]->Unk7F05CBEC();
+        m_aFists[i]->Unk7F05CD80(1);
+        m_aFists[i]->Unk7F05CEC8(0, 0);
+        m_aScales[i].Set(TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_afUnk10[i], 0.0f);
+    }
+    {
+        TUnk7F05EF50 *pManager = lbl_801958A0;
+        TString8 oName("fx_vladfattackglow", 0);
+        m_oGlow = pManager->Unk7F05F25C(oName);
+    }
+    m_oGlow->Unk7F05BBDC(TMatrix44::IDENTITY);
+    m_oGlow->Unk7F05C808();
+    m_oGlow->Unk7F05CD80(1);
+    m_oGlow->m_uiUnk14 |= 0x10;
+    {
+        TUnk7F05EF50 *pManager = lbl_801958A0;
+        TString8 oName("fx_vladfattackglowadd", 0);
+        m_oGlowAdd = pManager->Unk7F05F25C(oName);
+    }
+    m_oGlowAdd->Unk7F05BBDC(TMatrix44::IDENTITY);
+    m_oGlowAdd->Unk7F05C808();
+    m_oGlowAdd->Unk7F05CD80(1);
+    m_oGlowAdd->m_uiUnk14 |= 0x10;
+    m_oGlowAdd->Unk7F05D584(TVector4::VEC_NEGY);
+    Unk7F1EA8EC(0);
+
+    if (m_pOwner->IsA(&AVlad::ms_oClass)) {
+        TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(a_pOwner)->m_pAnimD0->GetModelRef());
+        m_iRightHand = oModel->Unk7F05C1C0(TString8("c_r_hand", TNULL));
+        m_iLeftHand = oModel->Unk7F05C1C0(TString8("c_l_hand", TNULL));
+    }
+}
+
+TUnk7F1E939C::~TUnk7F1E939C()
+{
+    {
+        AModelInstance *pModel = m_oGlowAdd;
+        if (pModel) {
+            m_oGlowAdd = (AModelInstance *)TNULL;
+            lbl_801958A0->Unk7F05F410(pModel);
+        }
+    }
+    {
+        AModelInstance *pModel = m_oGlow;
+        if (pModel) {
+            m_oGlow = (AModelInstance *)TNULL;
+            lbl_801958A0->Unk7F05F410(pModel);
+        }
+    }
+    for (TINT i = 0; i < 2; i++) {
+        AModelInstance *pModel = m_aFists[i];
+        if (pModel) {
+            m_aFists[i] = (AModelInstance *)TNULL;
+            lbl_801958A0->Unk7F05F410(pModel);
+        }
+    }
+}
+
+void TUnk7F1E939C::Unk7F1E9C44()
+{
+    m_iUnk3C = 1;
+    TVector4 vPosition;
+    if (m_pOwner->IsA(&AVlad::ms_oClass)) {
+        TMatrix44 oHand;
+        TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(m_pOwner)->m_pAnimD0->GetModelRef());
+        oModel->Unk7F05C25C(m_iRightHand, oHand);
+        vPosition = oHand.GetTranslation();
+        oModel->Unk7F05C25C(m_iLeftHand, oHand);
+        vPosition.Add(oHand.GetTranslation());
+        vPosition.Multiply(0.5f);
+    } else if (m_pOwner->IsA(&ACalamitous::ms_oClass)) {
+        ANTCharEntity &rOwner = *m_pOwner;
+        TMatrix44 oMatrix = static_cast<ACalamitous &>(rOwner).Unk7F117F5C();
+        vPosition = oMatrix.GetTranslation();
+    } else {
+        m_pOwner->Unk7F0840F0(vPosition);
+    }
+    Unk7F1EA888(vPosition);
+    Unk7F1EA8EC(1);
+    TFLOAT fScale = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk18;
+    m_oGlow->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
+    m_fGlowTime = 0.0f;
+    m_fMissileTime = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk24;
+}
+
+void TUnk7F1E939C::Unk7F1E9EB0()
+{
+    Unk7F1E9EE8();
+    m_fUnk48 = -1.0f;
+}
+
+void TUnk7F1E939C::Unk7F1E9EE8()
+{
+    if (m_iUnk3C == 1) {
+        m_iUnk3C = 0;
+        m_fUnk48 = TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkA4;
+        Unk7F1EA8EC(0);
+    }
+}
+
+void TUnk7F1E939C::Unk7F1E9F34(TFLOAT a_fDeltaTime)
+{
+    if (m_iUnk3C == 0 && m_fUnk48 == -1.0f)
+        return;
+
+    m_fUnk48 = !(m_fUnk48 <= 0.0f) ? m_fUnk48 - a_fDeltaTime : -1.0f;
+
+    for (TINT i = 0; i < 2; i++) {
+        m_aScales[i].Unk7F1F6ED4(a_fDeltaTime);
+        m_aFists[i]->Unk7F05CFAC(0, 0, (m_aScales + i)->m_fUnk0, 0.0f);
+    }
+    // The glow grows and shrinks once per period.
+    m_fGlowTime += a_fDeltaTime;
+    TFLOAT fPeriod = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk20;
+    if (!(fPeriod > m_fGlowTime)) {
+        do
+            m_fGlowTime -= fPeriod;
+        while (fPeriod <= m_fGlowTime);
+    }
+    TFLOAT fHalf = fPeriod * 0.5f;
+    TFLOAT fLow = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk18;
+    TFLOAT fHigh = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk1C;
+    TFLOAT fScale;
+    if (!(fHalf < m_fGlowTime))
+        fScale = (fHigh - fLow) * (m_fGlowTime / fHalf) + fLow;
+    else
+        fScale = (fHigh - fLow) * (1.0f - (m_fGlowTime / fHalf - 1.0f)) + fLow;
+    m_oGlow->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
+
+    m_fMissileTime -= a_fDeltaTime;
+    if (m_fMissileTime > 0.0f)
+        return;
+
+    TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
+    m_fMissileTime = pRandom->GetFloatMinMax(TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk28,
+                                             TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk2C);
+
+    TVector4 vPosition = m_pOwner->m_vTranslation;
+    TVector4 vOffset;
+    ANTCharEntity *pTarget = TNULL;
+    if (m_pOwner->IsA(&AVlad::ms_oClass)) {
+        ANTCharEntity &rOwner = *m_pOwner;
+        pTarget = static_cast<AVlad &>(rOwner).Unk7F0F04B0();
+    } else if (m_pOwner->m_oComponents.m_pBehaviour->Unk7F1B9338() &&
+               static_cast<ANTWorldEntity *>(m_pOwner->m_oComponents.m_pBehaviour->Unk7F1B9338())
+                   ->IsA(&ANTCharEntity::ms_oClass)) {
+        pTarget = static_cast<ANTCharEntity *>(m_pOwner->m_oComponents.m_pBehaviour->Unk7F1B9338());
+    }
+
+    if (pTarget) {
+        // Around the target, ahead of it.
+        TFLOAT fX = pRandom->GetFloatMinMax(-2.0f, 2.0f);
+        TUnk80195B1CObject *pValues = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10;
+        TFLOAT fZ = pRandom->GetFloatMinMax(-2.0f, 2.0f);
+        vOffset.Set(fX, pValues->m_fUnk38, fZ, 1.0f);
+        vPosition = vOffset;
+        vPosition.Add(pTarget->m_vTranslation);
+        pTarget->m_oComponents.m_pMotor->Unk17(vOffset);
+        vPosition.Add(vOffset);
+    } else if (m_pOwner->IsA(&ACalamitous::ms_oClass)) {
+        // Around the camera's point.
+        TFLOAT fX = pRandom->GetFloatMinMax(-2.0f, 2.0f);
+        TUnk80195B1CObject *pValues = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10;
+        TFLOAT fZ = pRandom->GetFloatMinMax(-2.0f, 2.0f);
+        vOffset.Set(fX, pValues->m_fUnk38, fZ, 1.0f);
+        vPosition = vOffset;
+        vOffset = TUnk80195960::ms_pSingleton->m_vUnk1A0;
+        vPosition.Add(vOffset);
+    } else {
+        // In front of the owner.
+        TFLOAT fRangeX = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk30;
+        TFLOAT fX = pRandom->GetFloatMinMax(-fRangeX, fRangeX);
+        TUnk80195B1CObject *pValues = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10;
+        TFLOAT fRangeZ = pValues->m_fUnk34;
+        TFLOAT fZ = pRandom->GetFloatMinMax(-fRangeZ, fRangeZ) + TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk3C;
+        vOffset.Set(fX, pValues->m_fUnk38, fZ, 1.0f);
+        vPosition = vOffset;
+        TMatrix44::TransformVector(vPosition, m_pOwner->Unk7F083F24(), vPosition);
+    }
+
+    {
+        TVector4 vVelocity;
+        vVelocity.Multiply(TVector4::VEC_POSY, TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk40);
+        vOffset = vVelocity;
+    }
+    AProjectileVladFastAttackMissile *pMissile =
+        (AProjectileVladFastAttackMissile *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x14, vPosition, vOffset);
+    if (pMissile) {
+        pMissile->Unk7F174E4C((TINT)m_pOwner, 0x26F);
+        ASoundManager::ms_pSingleton->Unk7F03CE84(0x251, vPosition.AsVector3(), -1.0f);
+    }
+}
+
+void TUnk7F1E939C::Unk7F1EA844()
+{
+    if (m_oGlow->m_uiUnk14 & 1) {
+        m_oGlow->Unk7F05D8B4();
+        m_oGlowAdd->Unk7F05D8B4();
+    }
+}
+
+void TUnk7F1E939C::Unk7F1EA888(const TVector4 &a_rcPosition)
+{
+    for (TINT i = 0; i < 2; i++)
+        m_aFists[i]->Unk7F05BEC0(a_rcPosition);
+    m_oGlow->Unk7F05BEC0(a_rcPosition);
+    m_oGlowAdd->Unk7F05BEC0(a_rcPosition);
+}
+
+void TUnk7F1E939C::Unk7F1EA8EC(TINT a_iVisible)
+{
+    for (TINT i = 0; i < 2; i++)
+        m_aFists[i]->Unk7F05C010(a_iVisible);
+    m_oGlow->Unk7F05C010(a_iVisible);
+    m_oGlowAdd->Unk7F05C010(a_iVisible);
+}

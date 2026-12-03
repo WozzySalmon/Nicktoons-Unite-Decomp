@@ -158,7 +158,7 @@ TINT ACalamitous::Unk7F0C0840()
     return m_fUnk858 == 0.0f;
 }
 
-void Unk7F1EA844(void *a_pOut) __asm__("fn_7F1EA844");
+void Unk7F1EA844(void *a_pOut) __asm__("Unk7F1EA844__12TUnk7F1E939C");
 // The sign of a_fValue (-1, 0 or 1).
 TFLOAT Unk7F28FCE8(TFLOAT a_fValue) __asm__("fn_7F28FCE8");
 void *Unk7F0835F0(TPooledString8 **a_ppString) __asm__("fn_7F0835F0");

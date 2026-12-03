@@ -15,15 +15,18 @@ struct TUnk80195B1CObject {
     TFLOAT m_fUnk8;        // 0x08
     // AFleabotBossBehaviour's slot 14 scales its search radius with this.
     TFLOAT m_fUnkC;        // 0x0C: also AJellyFishHarvesterBehaviour's slot 29
-    TUINT8 m_aUnk10[0x4];  // 0x10..0x13
-    TFLOAT m_fUnk14;       // 0x14: AJellyFishHarvesterBehaviour's slots 67/68
-    TFLOAT m_fUnk18;       // 0x18: AWalkerSchedule's slot 15 copies this
-    TFLOAT m_fUnk1C;       // 0x1C: AWalkerSchedule's slot 15 copies this
-    TUINT8 m_aUnk20[0x10]; // 0x20..0x2F
+    TFLOAT m_afUnk10[2];   // 0x10: Vlad's fist models' scale speeds (TUnk7F1E939C); AJellyFishHarvesterBehaviour's slots 67/68 read 0x14
+    TFLOAT m_fUnk18;       // 0x18: AWalkerSchedule's slot 15 copies this; the fist glow's low scale
+    TFLOAT m_fUnk1C;       // 0x1C: AWalkerSchedule's slot 15 copies this; the fist glow's high scale
+    TFLOAT m_fUnk20;       // 0x20: the fist glow's pulse time
+    TFLOAT m_fUnk24;       // 0x24: the first missile's delay
+    TFLOAT m_fUnk28;       // 0x28: the shortest and longest delays between missiles
+    TFLOAT m_fUnk2C;       // 0x2C
     TFLOAT m_fUnk30;       // 0x30: AProjectileWaterCannon's search radius
-    TUINT8 m_aUnk34[0x4];  // 0x34..0x37
+    TFLOAT m_fUnk34;       // 0x34
     TFLOAT m_fUnk38;       // 0x38: read by the Vlad fast-attack missile
-    TUINT8 m_aUnk3C[0x8];  // 0x3C..0x43
+    TFLOAT m_fUnk3C;       // 0x3C
+    TFLOAT m_fUnk40;       // 0x40: the fist missiles' speed
     TFLOAT m_fUnk44;       // 0x44
     TFLOAT m_fUnk48;       // 0x48
     TFLOAT m_fUnk4C;       // 0x4C
@@ -102,7 +105,7 @@ struct TUnk7F0F5E48Object {
     TFLOAT m_fUnk98;      // 0x98
     TFLOAT m_fUnk9C;      // 0x9C
     TFLOAT m_fUnkA0;      // 0xA0
-    TUINT8 m_aUnkA4[0x4]; // 0xA4..0xA7
+    TFLOAT m_fUnkA4;      // 0xA4: the delay after Vlad's fist attack
     TFLOAT m_fUnkA8;      // 0xA8: AVlad's health-bar interpolation
     TFLOAT m_fUnkAC;      // 0xAC
     TFLOAT m_fUnkB0;      // 0xB0

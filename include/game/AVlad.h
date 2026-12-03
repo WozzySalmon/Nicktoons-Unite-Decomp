@@ -46,7 +46,8 @@ public:
     void Unk7F0EF4A4(TINT a_iState);
     void Unk7F0EF8E8(TFLOAT a_fDeltaTime);
     void Unk7F0EFA14();
-    void Unk7F0F04B0();
+    // The current target (from the list at 0x480 or the behaviour's slot 21).
+    ANTCharEntity *Unk7F0F04B0();
     void Unk7F0F0EF8();
     void Unk7F0F10B4();
     void Unk7F0F12C0();
@@ -77,6 +78,7 @@ public:
     TUnk7F1E52B8 m_oUnk49C;             // 0x49C
     TUnk7F1E5D34 *m_pUnk4AC;            // 0x4AC
     TUnk7F1E939C m_oUnk4B0;             // 0x4B0
+    TUINT8 m_aUnk508[0x8];              // 0x508..0x50F: no code seen using it (ACalamitous also leaves 8 bytes after its copy)
 };
 
 

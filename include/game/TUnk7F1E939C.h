@@ -2,26 +2,48 @@
 #define GAME_TUNK7F1E939C_H
 
 #include "toshi/Defines.h"
+#include "toshi/TRef.h"
+#include "toshi/TVector4.h"
+#include "game/TUnk7F1F6E64.h"
 
 class ANTCharEntity;
+class AModelInstance;
 
-// The 0x60-byte helper Vlad builds at +0x4B0. Its unit (part of
-// game/Unk7F1E8A5C.cpp) is still the original's code, so the names are the
-// addresses of its functions.
+// Vlad's fast fist attack (0x58 bytes, AVlad+0x4B0; also used by
+// Calamitous): two fist models ("fx_vladfattack" and its additive copy)
+// scaled by two animated values, a pulsing glow ("fx_vladfattackglow" and
+// its additive copy), and a missile fired at the target every few seconds
+// while the attack runs. The code is game/Unk7F1E939C.cpp. GCC 2.95 puts
+// the vtable pointer after the members, at 0x54.
 class TUnk7F1E939C {
 public:
-    TUnk7F1E939C(ANTCharEntity *a_pOwner) __asm__("fn_7F1E939C");
-    ~TUnk7F1E939C(); // fn_7F1E98E8
+    TUnk7F1E939C(ANTCharEntity *a_pOwner);
+    virtual ~TUnk7F1E939C();
 
-    void Unk7F1E9F34(TFLOAT a_fDeltaTime) __asm__("fn_7F1E9F34");
-    void Unk7F1E9C44() __asm__("fn_7F1E9C44");
-    void Unk7F1E9EE8() __asm__("fn_7F1E9EE8");
-    void Unk7F1E9EB0() __asm__("fn_7F1E9EB0");
-    void Unk7F1EA844() __asm__("fn_7F1EA844");
+    // Starts the attack between the owner's hands.
+    void Unk7F1E9C44();
+    // Stops it and clears the delay.
+    void Unk7F1E9EB0();
+    // Stops it (the delay starts).
+    void Unk7F1E9EE8();
+    void Unk7F1E9F34(TFLOAT a_fDeltaTime);
+    void Unk7F1EA844();
+    // Moves all four models.
+    void Unk7F1EA888(const TVector4 &a_rcPosition);
+    // Shows or hides all four models.
+    void Unk7F1EA8EC(TINT a_iVisible);
 
-    TUINT8 m_aUnk00[0x3C]; // 0x00..0x3B
-    TINT m_iUnk3C;         // 0x3C
-    TUINT8 m_aUnk40[0x20]; // 0x40..0x5F
-};
+    TRef<AModelInstance> m_aFists[2]; // 0x00
+    TRef<AModelInstance> m_oGlow;     // 0x08
+    TRef<AModelInstance> m_oGlowAdd;  // 0x0C
+    TUnk7F1F6E64 m_aScales[2];        // 0x10: the fists' scales
+    ANTCharEntity *m_pOwner;          // 0x38
+    TINT m_iUnk3C;                    // 0x3C: 1 while running
+    TINT m_iRightHand;                // 0x40: bones
+    TINT m_iLeftHand;                 // 0x44
+    TFLOAT m_fUnk48;                  // 0x48: the delay after stopping (-1: none)
+    TFLOAT m_fGlowTime;               // 0x4C
+    TFLOAT m_fMissileTime;            // 0x50: until the next missile
+}; // 0x58
 
 #endif

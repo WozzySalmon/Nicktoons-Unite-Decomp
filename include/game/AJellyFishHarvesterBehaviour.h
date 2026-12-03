@@ -40,12 +40,12 @@ public:
 
 inline TFLOAT AJellyFishHarvesterBehaviour::Unk7F0E7E58()
 {
-    return TUnk80195B1C::ms_pUnk80195B1C->m_pUnk8->m_fUnk14;
+    return TUnk80195B1C::ms_pUnk80195B1C->m_pUnk8->m_afUnk10[1];
 }
 
 inline TFLOAT AJellyFishHarvesterBehaviour::Unk7F0E7E68()
 {
-    return TUnk80195B1C::ms_pUnk80195B1C->m_pUnk8->m_fUnk14;
+    return TUnk80195B1C::ms_pUnk80195B1C->m_pUnk8->m_afUnk10[1];
 }
 
 inline TFLOAT AJellyFishHarvesterBehaviour::Unk7F1B9C14()
