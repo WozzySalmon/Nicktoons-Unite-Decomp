@@ -10,6 +10,7 @@ class TUnk7F1E5D34;
 class TUnk7F1E6BEC;
 class APropBomb;
 class AAnimationBreakpoint;
+class TUnk7F01DBCC;
 
 // A player entity (0x540 bytes; its unit is game/Unk7F09B16C.cpp, its
 // constructor fn_7F09B190). Its own virtual functions, after
@@ -20,8 +21,9 @@ class AAnimationBreakpoint;
 // them: fix a slot's type here when your code calls it.
 class AWeapon;
 class APlayerEntity : public ANTCharEntity {
+    TDECLARE_CLASS();
+
 public:
-    static TClass ms_oClass;
 
     // The first argument is stored at 0x318, the name goes to ANTCharEntity.
     APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName) __asm__("fn_7F09B190");
@@ -67,13 +69,20 @@ public:
     virtual void Unk7F07C86C(TFLOAT a_fDeltaTime) __asm__("fn_7F0A1DC0"); // slot 141
 
     // Other functions of this unit that subclasses call.
-    TBOOL Unk7F0A6934(TINT a_iState) __asm__("fn_7F0A6934");
+    TBOOL Unk7F0A6934(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F0A6934");
     void Unk7F09F0B0(TINT a_iUnk) __asm__("fn_7F09F0B0");
     void Unk7F0A43A4() __asm__("fn_7F0A43A4");
     TINT Unk7F0A5ACC(void *a_pUnk) __asm__("fn_7F0A5ACC");
     TINT Unk7F0A6908() __asm__("fn_7F0A6908");
 
     void Unk7F0A0190(TINT a_iUnk) __asm__("fn_7F0A0190");
+    void Unk7F0A43BC() __asm__("fn_7F0A43BC");
+    void Unk7F0A31BC() __asm__("fn_7F0A31BC");
+    void Unk7F0A2E8C() __asm__("fn_7F0A2E8C");
+    void Unk7F09EE1C(TINT a_iOn) __asm__("fn_7F09EE1C");
+    void Unk7F09F8C8() __asm__("fn_7F09F8C8");
+    void Unk7F0A01F4(TFLOAT a_fDeltaTime) __asm__("fn_7F0A01F4");
+    void Unk7F09EE98() __asm__("fn_7F09EE98");
     void Unk7F09D9F8(TFLOAT a_fDeltaTime) __asm__("fn_7F09D9F8");
     TINT Unk7F09F92C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F09F92C");
     // AWeaponPhaseShift reads the weapon state and clears the collision mask.
@@ -112,11 +121,11 @@ public:
     virtual TBOOL Unk7F09CFE4() __asm__("fn_7F09CFE4"); // slot 147
     virtual void Unk7F09B9C8(TINT a_iUnk) __asm__("fn_7F09B9C8"); // slot 148
     virtual void Unk7F09C968(TINT) __asm__("fn_7F09C968"); // slot 149
-    virtual TINT Unk7F09D14C() __asm__("fn_7F09D14C"); // slot 150 (returns an int)
+    virtual TINT Unk7F09D14C() __asm__("fn_7F09D14C"); // slot 150 (returns an int; the code reads r4 and r5, which no caller sets)
     virtual void Unk7F0A2D5C() __asm__("fn_7F0A2D5C"); // slot 151
     virtual void Unk7F0A2DE0() __asm__("fn_7F0A2DE0"); // slot 152
-    virtual void Unk7F09C650() __asm__("fn_7F09C650"); // slot 153
-    virtual void Unk7F0A3AE0() __asm__("fn_7F0A3AE0"); // slot 154
+    virtual TBOOL Unk7F09C650(TINT a_iUnk, ANTWorldEntity *a_pOther) __asm__("fn_7F09C650"); // slot 153
+    virtual TINT Unk7F0A3AE0() __asm__("fn_7F0A3AE0"); // slot 154
     virtual TBOOL Unk7F0A3BDC() __asm__("fn_7F0A3BDC"); // slot 155
     virtual void Unk7F0A3CFC() __asm__("fn_7F0A3CFC"); // slot 156
     virtual void Unk7F0A3D8C(TINT a_iUnk) __asm__("fn_7F0A3D8C"); // slot 157
@@ -132,9 +141,9 @@ public:
     virtual void Unk7F0A76E8() __asm__("fn_7F0A76E8"); // slot 167
     virtual void Unk7F0A76EC(TINT) __asm__("fn_7F0A76EC"); // slot 168
     virtual void Unk7F09D7D0() __asm__("fn_7F09D7D0"); // slot 169
-    virtual void Unk7F0A76F0() __asm__("fn_7F0A76F0"); // slot 170
+    virtual TINT Unk7F0A76F0() __asm__("fn_7F0A76F0"); // slot 170
     virtual void Unk7F0A76F8() __asm__("fn_7F0A76F8"); // slot 171
-    virtual void Unk7F0A76FC() __asm__("fn_7F0A76FC"); // slot 172
+    virtual TINT Unk7F0A76FC() __asm__("fn_7F0A76FC"); // slot 172
     virtual void Unk7F09D4EC() __asm__("fn_7F09D4EC"); // slot 173
     virtual void Unk7F09C758() __asm__("fn_7F09C758"); // slot 174
     virtual TBOOL Unk7F09C7FC() __asm__("fn_7F09C7FC"); // slot 175
@@ -162,13 +171,18 @@ public:
     virtual TINT Unk7F0A7724(TINT) __asm__("fn_7F0A7724"); // slot 197
     virtual TINT Unk7F0A772C() __asm__("fn_7F0A772C"); // slot 198 (returns an int)
 
-    TUINT8 m_aUnk2E0[0x4];        // 0x2E0..0x2E3
+    TINT m_iUnk2E0;                // 0x2E0: starts at 100
     TINT m_iUnk2E4;               // 0x2E4: AWeaponQuarterBackGear's state test
     TINT m_iUnk2E8;                // 0x2E8
-    TUINT8 m_aUnk2EC[0x8];         // 0x2EC..0x2F3
+    TFLOAT m_fUnk2EC;              // 0x2EC
+    TFLOAT m_fUnk2F0;              // 0x2F0
     TINT m_iUnk2F4;               // 0x2F4: AWeaponQuarterBackGear's state test
     TINT m_iUnk2F8;                // 0x2F8
-    TUINT8 m_aUnk2FC[0x14];        // 0x2FC..0x30F
+    TFLOAT m_fUnk2FC;              // 0x2FC
+    TFLOAT m_fUnk300;              // 0x300
+    TINT m_iUnk304;                // 0x304
+    TFLOAT m_fUnk308;              // 0x308
+    TFLOAT m_fUnk30C;              // 0x30C
     TINT m_iUnk310;                // 0x310: read by APlayerInputComponent's camera-key handler
     TINT m_iUnk314;                // 0x314: player id copied by APickup2
     TINT m_pUnk318;                // 0x318: the player index used for respawns
@@ -178,43 +192,79 @@ public:
     TVector4 m_vUnk330;              // 0x330: carried prop transform
     TINT m_iUnk340;                  // 0x340: the player's held prop flag
     TINT m_iUnk344;                  // 0x344
-    TUINT8 m_aUnk348[0x380 - 0x348]; // 0x348..0x37F
+    TUINT8 m_aUnk348[0x360 - 0x348]; // 0x348..0x35F
+    TVector4 m_vUnk360;              // 0x360
+    TVector4 m_vUnk370;              // 0x370
     TINT m_iUnk380;                  // 0x380
     TFLOAT m_fUnk384;                // 0x384
-    TUINT8 m_aUnk388[0x3A0 - 0x388]; // 0x388..0x39F
+    TINT m_iUnk388;                  // 0x388
+    TFLOAT m_fUnk38C;                // 0x38C
+    TINT m_iUnk390;                  // 0x390
+    TINT m_iUnk394;                  // 0x394
+    TFLOAT m_fUnk398;                // 0x398
+    TINT m_iUnk39C;                  // 0x39C
     TINT m_iUnk3A0;                  // 0x3A0: compared with a controller slot (TUnk80195D14::Unk7F1C708C)
-    TUINT8 m_aUnk3A4[0x3A8 - 0x3A4]; // 0x3A4..0x3A7
+    TINT m_iUnk3A4;                  // 0x3A4
     AShield *m_pUnk3A8;              // 0x3A8: the player's shield
-    TUINT8 m_aUnk3AC[0x4];           // 0x3AC..0x3AF
+    AShield *m_pUnk3AC;              // 0x3AC: the invulnerability shield
     TUnk7F1E6BEC *m_pUnk3B0;         // 0x3B0: a ribbon effect
     TUnk7F1E5D34 *m_pUnk3B4;         // 0x3B4: the hand effect
     TINT m_iUnk3B8;                  // 0x3B8
     TINT m_iUnk3BC;                  // 0x3BC
-    TUINT8 m_aUnk3C0[0x8];           // 0x3C0..0x3C7
+    TUINT8 m_aUnk3C0[0x4];           // 0x3C0..0x3C3
+    TFLOAT m_fUnk3C4;                // 0x3C4
     TINT m_iUnk3C8;                  // 0x3C8: sound handle (AJimmy's slot 159 stops it)
     TINT m_iUnk3CC;                  // 0x3CC
     TINT m_iUnk3D0;                  // 0x3D0
-    TUINT8 m_aUnk3D4[0x400 - 0x3D4]; // 0x3D4..0x3FF
+    TINT m_iUnk3D4;                  // 0x3D4
+    TFLOAT m_fUnk3D8;                // 0x3D8
+    TINT m_iUnk3DC;                  // 0x3DC
+    TFLOAT m_fUnk3E0;                // 0x3E0
+    TINT m_iUnk3E4;                  // 0x3E4
+    TFLOAT m_fUnk3E8;                // 0x3E8
+    TUINT8 m_aUnk3EC[0x400 - 0x3EC]; // 0x3EC..0x3FF
     TINT m_iUnk400;                  // 0x400
     TINT m_iUnk404;                  // 0x404
-    TUINT8 m_aUnk408[4];             // 0x408..0x40B
+    TFLOAT m_fUnk408;                // 0x408
     TINT m_iUnk40C;                  // 0x40C
-    TUINT8 m_aUnk410[0x430 - 0x410]; // 0x410..0x42F
+    TINT m_iUnk410;                  // 0x410: the ability pod picked up in state 4
+    TUINT8 m_aUnk414[0x430 - 0x414]; // 0x414..0x42F
     TINT m_iUnk430;                  // 0x430
-    TUINT8 m_aUnk434[0x444 - 0x434]; // 0x434..0x443
+    TINT m_iUnk434;                  // 0x434
+    TUINT8 m_aUnk438[0x43C - 0x438]; // 0x438..0x43B
+    TFLOAT m_fUnk43C;                // 0x43C
+    TINT m_iUnk440;                  // 0x440
     AWeapon *m_pUnk444;              // 0x444: the weapon in use (Danny stores his ghost fist)
-    TUINT8 m_aUnk448[0x44C - 0x448]; // 0x448..0x44B
+    TINT m_iUnk448;                  // 0x448
     TUnk7F0AEAF8 *m_pUnk44C;       // 0x44C: ADannyBehaviour's slot 25
     TFLOAT m_fUnk450;                // 0x450: Danny's damage scale
     TINT m_iUnk454;                  // 0x454
-    void *m_pUnk458;                 // 0x458
+    TUnk7F01DBCC *m_pUnk458;         // 0x458: the HUD element built by fn_7F09F8C8
     TUINT8 m_aUnk45C[0x4DC - 0x45C]; // 0x45C..0x4DB
     TINT m_iUnk4DC;                // 0x4DC: ATriggerCounter's slot 43
     void *m_pUnk4E0;               // 0x4E0: the entity whose slot 24 APlayerInputComponent reads
-    TUINT8 m_aUnk4E4[0x524 - 0x4E4]; // 0x4E4..0x523
+    TINT m_iUnk4E4;                  // 0x4E4
+    TUINT8 m_aUnk4E8[0x4EC - 0x4E8]; // 0x4E8..0x4EB
+    TINT m_iUnk4EC;                  // 0x4EC
+    TINT m_iUnk4F0;                  // 0x4F0
+    TFLOAT m_fUnk4F4;                // 0x4F4
+    TINT m_iUnk4F8;                  // 0x4F8
+    void *m_pUnk4FC;                 // 0x4FC
+    TINT m_iUnk500;                  // 0x500
+    TFLOAT m_fUnk504;                // 0x504
+    TINT m_iUnk508;                  // 0x508
+    TUINT8 m_aUnk50C[0x510 - 0x50C]; // 0x50C..0x50F
+    void *m_pUnk510;                 // 0x510
+    TUINT8 m_aUnk514[0x518 - 0x514]; // 0x514..0x517
+    TFLOAT m_fUnk518;                // 0x518
+    void *m_pUnk51C;                 // 0x51C
+    TFLOAT m_fUnk520;                // 0x520
     TINT m_iUnk524;                  // 0x524
     TUINT32 m_uiFlags528;            // 0x528: set by AHardDeathZone
-    TUINT8 m_aUnk52C[0x540 - 0x52C]; // 0x52C..0x53F (the TClass size is 0x540)
+    TINT m_iUnk52C;                  // 0x52C
+    TFLOAT m_fUnk530;                // 0x530
+    TFLOAT m_fUnk534;                // 0x534
+    TUINT8 m_aUnk538[0x540 - 0x538]; // 0x538..0x53F (the TClass size is 0x540)
 };
 
 #endif

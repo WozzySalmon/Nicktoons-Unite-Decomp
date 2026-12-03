@@ -32,7 +32,6 @@ extern const TFLOAT lbl_801984C8; // pi
 extern const TFLOAT lbl_801984CC; // pi / 2
 extern TPString8 lbl_80196DD0 __asm__("lbl_80196DD0");
 
-TINT Unk7F0A6934() __asm__("fn_7F0A6934");
 void Unk7F09BD5C() __asm__("fn_7F09BD5C");
 TBOOL Unk7F074A30(TINT a_iIndex);
 TBOOL Unk7F074A60(TINT a_iIndex);
@@ -718,7 +717,7 @@ void ATimmy::Unk7F09C968(TINT a_iUnk)
 
 void ATimmy::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
 {
-    if (Unk7F0A6934(a_iState) == 0) {
+    if (Unk7F0A6934(a_iState, a_fTime) == 0) {
         if (a_iState == 0x92)
             Unk7F0A76EC(0);
         else if (Unk7F084624() == 0x92)

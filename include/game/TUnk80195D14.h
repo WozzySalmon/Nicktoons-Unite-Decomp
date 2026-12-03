@@ -57,6 +57,8 @@ public:
     APlayerEntity *Unk7F1C6AEC(TINT a_iId) __asm__("fn_7F1C6AEC");
     // True when the player of controller a_iController has a_iUnk3A0 at 0x3A0 (5 means none).
     TBOOL Unk7F1C708C(TINT a_iController, TINT a_iUnk3A0) __asm__("fn_7F1C708C");
+    // Tells controller a_iController that player a_iUnk3A0 is its choice.
+    void Unk7F1C6ED8(TINT a_iController, TINT a_iUnk3A0) __asm__("fn_7F1C6ED8");
     void Unk7F1C70C4() __asm__("fn_7F1C70C4");
     void Unk7F1C7650() __asm__("fn_7F1C7650");
     // Sets the players that are not null (slots 0 to 3).

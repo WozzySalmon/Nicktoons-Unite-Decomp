@@ -483,12 +483,12 @@ void TUnk801956B8::Unk7F02F6A8(TINT a_iIndex)
     p->m_i1C = 0;
 }
 
-void TUnk801956B8::Unk7F02F6F4(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
+TINT TUnk801956B8::Unk7F02F6F4(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
 {
-    Unk7F02F74C(a_i0, Unk7F02F90C(a_i1, a_i2), a_i3, a_i4);
+    return Unk7F02F74C(a_i0, Unk7F02F90C(a_i1, a_i2), a_i3, a_i4);
 }
 
-void TUnk801956B8::Unk7F02F74C(TINT a_i0, TINT a_iSound, TINT a_i2, TINT a_i3)
+TINT TUnk801956B8::Unk7F02F74C(TINT a_i0, TINT a_iSound, TINT a_i2, TINT a_i3)
 {
     TUnk7F02F74CEntry entry;
     entry.m_i00 = 5;
@@ -508,7 +508,7 @@ void TUnk801956B8::Unk7F02F74C(TINT a_i0, TINT a_iSound, TINT a_i2, TINT a_i3)
     entry.m_i10 = a_i3;
     entry.m_f04 = f;
     entry.m_f08 = f;
-    Unk7F02F81C(entry);
+    return Unk7F02F81C(entry);
 }
 
 TBOOL TUnk801956B8::Unk7F02F7FC(TINT a_i0, TINT a_i1)

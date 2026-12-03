@@ -112,7 +112,7 @@ void ABob::Unk7F08461C(TINT a_iUnk)
 }
 void ABob::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
 {
-    if (Unk7F0A6934(a_iState))
+    if (Unk7F0A6934(a_iState, a_fTime))
         return;
     if (m_iUnk56C != 0 && a_iState != 0x84)
         return;

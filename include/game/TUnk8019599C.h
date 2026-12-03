@@ -159,7 +159,8 @@ public:
     TUnk8019599CInner *m_pUnk0C; // 0xC: ABob copies the pointer into its 0x17C
     TUINT8 m_aUnk10[0x10];       // 0x10..0x1F
     TUnk8019599CInner *m_pUnk20; // 0x20: AJellyFishSchedule's slot 17 reads its 0x94
-    TUINT8 m_aUnk24[0x8];        // 0x24..0x2B
+    TUINT8 m_aUnk24[0x4];        // 0x24..0x27
+    TUnk8019599CInner *m_pUnk28; // 0x28: the per-player tuning floats (APlayerEntity slots 124/125)
     TUnk8019599CEntry *m_pUnk2C; // 0x2C
     TUnk8019599CInner *m_pUnk30; // 0x30: AWeaponQuarterBackGear reads its float at 4
     TUnk8019599CInner *m_pUnk34; // 0x34

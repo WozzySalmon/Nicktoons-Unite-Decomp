@@ -11,7 +11,7 @@ class TUnk801956B8 {
 public:
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
 
-    void Unk7F02F6F4(TINT a_iUnk, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4);
+    TINT Unk7F02F6F4(TINT a_iUnk, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4);
 
     TUnk801956B8();
     virtual ~TUnk801956B8();
@@ -19,7 +19,7 @@ public:
     void Unk7F02F408(TFLOAT a_fDeltaTime);
     void Unk7F02F654();
     void Unk7F02F6A8(TINT a_iIndex);
-    void Unk7F02F74C(TINT a_i0, TINT a_iSound, TINT a_i2, TINT a_i3);
+    TINT Unk7F02F74C(TINT a_i0, TINT a_iSound, TINT a_i2, TINT a_i3);
     TBOOL Unk7F02F7FC(TINT a_i0, TINT a_i1);
     TINT Unk7F02F81C(const TUnk7F02F74CEntry &a_rEntry);
     TINT Unk7F02F8A8();
