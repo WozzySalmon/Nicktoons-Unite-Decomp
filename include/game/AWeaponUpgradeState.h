@@ -78,10 +78,30 @@ public:
     virtual TINT Unk14(TINT a_iIndex) __asm__("fn_7F1D0614");
 };
 
-// The other element constructors, named after their addresses.
-class TUnk7F1D41B4 : public TUnk7F1CF054 {
+class TUnk7F1D08E0;
+class TUnk7F203B2C;
+class TUnk7F1D4F50;
+
+// The weapon upgrade screen's character selection (0x80 bytes, code in
+// game/Unk7F1D3A94.cpp; vtable lbl_80099FB0): a list of upgrades for each of
+// the four characters, a row of key prompts, and a hint. Its base is
+// TUnk7F1CEFE4 (not TUnk7F1CF054), as the constructor shows.
+class TUnk7F1D41B4 : public TUnk7F1CEFE4 {
 public:
     TUnk7F1D41B4(AWeaponUpgradeState *a_pState) __asm__("fn_7F1D41B4");
+    virtual ~TUnk7F1D41B4();
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual TBOOL Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+    virtual TINT Unk13();
+
+    TBOOL Unk7F1D4E3C(TINT a_iDirection, TINT a_iList) __asm__("fn_7F1D4E3C");
+
+    TUnk7F1D08E0 *m_apUnk50[4];   // 0x50: the lists (Danny, Bob, Timmy, Jimmy)
+    TUnk7F203B2C *m_apUnk60[4];   // 0x60: the prompts
+    TUnk7F1D4F50 *m_pUnk70;       // 0x70: the hint
+    TUnkGUIElement *m_pUnk74;     // 0x74: the row the prompts are in
+    TINT m_iUnk78;                // 0x78: 13, or the result 0 or 1
+    TINT m_iUnk7C;                // 0x7C: 1 once the screen is being left
 };
 
 #include "game/TUnk7F1D4124.h"
