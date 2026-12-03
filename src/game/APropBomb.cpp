@@ -329,7 +329,7 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
     Unk7F126DE0();
 }
 
-void APropBomb::Unk92()
+void APropBomb::Unk92(TINT a_iUnk)
 {
     m_iUnk278 = 1;
     m_fUnk258 = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk4C;

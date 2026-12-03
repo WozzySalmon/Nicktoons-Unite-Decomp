@@ -34,7 +34,8 @@ public:
     virtual TBOOL Unk7F0846A4(ANTWorldEntity *a_pOther); // slot 49
     virtual void Unk84(TINT a_iUnk); // slot 84
     virtual TBOOL Unk90(); // slot 90
-    virtual void Unk92(); // slot 92: called by APropCalamitousBarrier's unit
+    // AWeaponBubbleWand passes its state (unused here).
+    virtual void Unk92(TINT a_iUnk); // slot 92
     virtual void Unk93(); // slot 93: called by the bomb manager
 
     void Unk7F1253F8();

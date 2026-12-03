@@ -43,7 +43,8 @@ public:
     virtual void Unk7F18D078(TINT a_iUnk); // slot 13: ABob passes 0
 
     void Unk7F18D39C();
-    void Unk7F18D47C();
+    // Places the wand (ABob passes a matrix) and its effect at the nozzle.
+    void Unk7F18D47C(const TMatrix44 &a_rcTransform);
     TBOOL Unk7F18D4F8(TVector4 &a_rVec);
 
     TINT m_iUnk10;    // 0x10: the "nozzle" bone index returned by Unk7F05C16C

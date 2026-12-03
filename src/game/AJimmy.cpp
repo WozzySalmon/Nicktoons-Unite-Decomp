@@ -13,6 +13,10 @@
 #include "game/ASoundManager.h"
 #include "game/TUnk8019599C.h"
 #include "game/AWeaponQuarterBackGear.h"
+#include "game/AWeapon.h"
+#include "game/AShield.h"
+#include "game/TUnk7F1E5D34.h"
+#include "game/TUnk7F1E6BEC.h"
 #include "toshi/TPString8Static.h"
 
 // ---------------------------------------------------------------------------
@@ -162,7 +166,20 @@ static TPString8Static s_strSkid = "skid";
 
 AJimmy::~AJimmy()
 {
-    // Not decompiled yet: the original is 0x154 bytes.
+    if (m_pUnk3A8)
+        delete m_pUnk3A8;
+    if (m_pUnk3B4)
+        delete m_pUnk3B4;
+    if (m_pUnk3B0)
+        delete m_pUnk3B0;
+    if (m_pUnk548)
+        delete m_pUnk548;
+    if (m_pUnk550)
+        delete m_pUnk550;
+    if (m_pUnk54C)
+        delete m_pUnk54C;
+    if (m_pUnk554)
+        delete m_pUnk554;
 }
 
 void AJimmy::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)

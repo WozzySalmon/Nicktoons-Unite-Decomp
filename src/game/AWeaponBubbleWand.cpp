@@ -35,27 +35,48 @@ AWeaponBubbleWand::AWeaponBubbleWand()
 
 void AWeaponBubbleWand::Unk7F18D078(TINT a_iUnk)
 {
-    // Not decompiled yet: the original is 0x18C bytes.
+    // Blows a bubble bomb in front of the wand, unless the ground is too
+    // close below it.
+    TMatrix44 oMatrix;
+    m_pUnk04->Unk7F05C25C(m_iUnk10, oMatrix);
+    TVector4 vForward = static_cast<ANTWorldEntity *>(m_pEntity)->Unk7F084050();
+    vForward.Normalise();
+    vForward.w = 1.0f;
+    vForward.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk50);
+    TVector4 vPosition = oMatrix.GetTranslation() + vForward;
+    vPosition.w = 1.0f;
+    TVector4 vGround = vPosition;
+    if (Unk7F18D4F8(vGround) == TFALSE) {
+        APropBomb *pBomb = TUnk7F1277E8::ms_pSingleton->Unk7F12792C();
+        if (pBomb) {
+            pBomb->m_iUnk25C = (TINT)m_pEntity;
+            pBomb->Unk7F127234(0);
+            pBomb->Unk7F084118(vPosition);
+            pBomb->Unk92(m_iUnk14);
+            if (m_iUnk14 == 1)
+                m_pUnk1C = pBomb;
+            else
+                Unk7F18B524(0, 1);
+        }
+    }
+    m_iUnk14 = 0;
 }
 
 void AWeaponBubbleWand::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 {
     if (!m_pUnk1C)
         return;
+    // The bomb follows the nozzle, turned with the holder.
     TMatrix44 oMatrix;
     m_pUnk04->Unk7F05C25C(m_iUnk10, oMatrix);
-    TVector4 oTranslation(oMatrix.m_f41, oMatrix.m_f42,
-                          oMatrix.m_f43, oMatrix.m_f44);
+    TVector4 vTranslation = oMatrix.GetTranslation();
     oMatrix = static_cast<ANTWorldEntity *>(m_pEntity)->Unk7F083F24();
-    oMatrix.m_f41 = oTranslation.x;
-    oMatrix.m_f42 = oTranslation.y;
-    oMatrix.m_f43 = oTranslation.z;
-    oMatrix.m_f44 = oTranslation.w;
-    APropBomb *pEntity = m_pUnk1C;
-    TVector4 *pVec = pEntity->Unk7F084640();
-    TVector4 oOut(0.0f, pVec->y, pVec->z, pVec->w);
-    TMatrix44::TransformVector(oOut, oMatrix, oOut);
-    pEntity->Unk7F084118(oOut);
+    oMatrix.GetTranslation() = vTranslation;
+    TVector4 vOffset = *m_pUnk1C->Unk7F084640();
+    vOffset.x = 0.0f;
+    TVector4 vPosition = vOffset;
+    TMatrix44::TransformVector(vPosition, oMatrix, vPosition);
+    m_pUnk1C->Unk7F084118(vPosition);
 }
 
 void AWeaponBubbleWand::Unk7F18D39C()
@@ -79,16 +100,14 @@ void AWeaponBubbleWand::Unk7F18B490(TBOOL a_bUnk)
     }
 }
 
-void AWeaponBubbleWand::Unk7F18D47C()
+void AWeaponBubbleWand::Unk7F18D47C(const TMatrix44 &a_rcTransform)
 {
-    m_pUnk04->Unk7F05BBDC(TMatrix44::IDENTITY);
+    m_pUnk04->Unk7F05BBDC(a_rcTransform);
     if (m_pUnk18) {
         m_pUnk18->Unk7F22CB78();
         TMatrix44 oMatrix;
         m_pUnk04->Unk7F05C25C(m_iUnk10, oMatrix);
-        AParticleSystemGeneric *pEffect = m_pUnk18;
-        pEffect->m_vUnk20 = TVector4(oMatrix.m_f41, oMatrix.m_f42,
-                                     oMatrix.m_f43, oMatrix.m_f44);
+        m_pUnk18->m_vUnk20 = oMatrix.GetTranslation();
     }
 }
 
