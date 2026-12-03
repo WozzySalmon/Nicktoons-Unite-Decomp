@@ -11,6 +11,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TMath.h"
 #include "game/ARandom.h"
+#include "game/TUnk80195D14.h"
 #include "game/TUnk7F1D9410.h"
 
 extern T2GlobalAllocator lbl_80197624;
@@ -614,4 +615,81 @@ void TUnk7F1DC898Beam::Unk7F1DDA30()
     }
     m_oEffect.Stop();
     Unk7F1DD8F0();
+}
+
+TUnk7F1DF694::TUnk7F1DF694()
+{
+    m_iOn = 1;
+    m_iUnk20 = 0;
+    TUnk7F1DF694Slot *pSlot = m_aSlots;
+    for (TINT i = 0; i < 4; i++, pSlot++) {
+        pSlot->m_iId = 0;
+        pSlot->m_pParticle = TNULL;
+    }
+}
+
+TUnk7F1DF694::~TUnk7F1DF694() {}
+
+void TUnk7F1DF694::Unk7F1DF6DC(AParticle *a_pParticle, TINT a_iCharacter)
+{
+    if (a_iCharacter == 0) {
+        a_pParticle->m_uiColour = 0xFFFFFF00;
+        return;
+    }
+    a_pParticle->m_uiColour = TUnk80195D14::ms_pSingleton->Unk7F1C7440(a_iCharacter - 1);
+    a_pParticle->SetAlpha(m_iOn != 0 ? 1.0f : 0.0f);
+}
+
+void TUnk7F1DF694::Unk7F1DF864(TINT a_iSlot)
+{
+    TUnk7F1DF694Slot *pSlot = &m_aSlots[a_iSlot];
+    if (pSlot->m_iId != 0) {
+        pSlot->m_iId = 0;
+        if (pSlot->m_pParticle != TNULL)
+            Unk7F1DF6DC(pSlot->m_pParticle, 0);
+    }
+}
+
+void TUnk7F1DF694::Unk7F1DFD80(TINT a_iOn)
+{
+    if (a_iOn != m_iOn) {
+        m_iOn = a_iOn;
+        for (TINT i = 0; i < 4; i++) {
+            if (m_aSlots[i].m_iId != 0) {
+                TFLOAT fAlpha = 1.0f;
+                if (m_iOn == 0)
+                    fAlpha = 0.0f;
+                m_aSlots[i].m_pParticle->SetAlpha(fAlpha);
+            }
+        }
+    }
+}
+
+void TUnk7F1DF694::Unk7F1DFDFC(TINT a_iId, TINT a_iOn)
+{
+    for (TINT i = 0; i < 4; i++) {
+        if (m_aSlots[i].m_iId != 0 && m_aSlots[i].m_iId == a_iId)
+            m_aSlots[i].m_pParticle->SetAlpha(a_iOn != 0 ? 1.0f : 0.0f);
+    }
+}
+
+TUnk7F1DDAA8Aim::TUnk7F1DDAA8Aim()
+    : m_pTarget(TNULL)
+{
+    m_iUnk6C = 0;
+    m_fUnk70 = -1.0f;
+}
+
+TUnk7F1DE9D0::TUnk7F1DE9D0()
+{
+    m_iUnk78 = 0;
+    m_fUnk7C = -1.0f;
+}
+
+void TUnk7F1DDAA8Aim::Unk7F1DE964()
+{
+    for (TINT i = 0; i < m_iCount; i++) {
+        for (TINT j = 0; j < 2; j++)
+            m_aoModels[i][j]->Unk7F05D8B4();
+    }
 }

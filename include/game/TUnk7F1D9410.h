@@ -181,4 +181,60 @@ public:
     TUINT8 m_aUnkB4[0xC];                // 0xB4..0xBF
 };
 
+// One of the four slots of TUnk7F1DF694: an id (0 when free) and the particle.
+struct TUnk7F1DF694Slot {
+    TINT m_iId;           // 0x0
+    AParticle *m_pParticle; // 0x4
+
+    TUnk7F1DF694Slot() {}
+};
+
+// Four coloured particles that can be switched on and off by id (vtable
+// lbl_8009B488, inline destructor fn_7F1DFEB0).
+class TUnk7F1DF694 {
+public:
+    TUnk7F1DF694();
+    virtual ~TUnk7F1DF694();
+    void Unk7F1DF6DC(AParticle *a_pParticle, TINT a_iCharacter);
+    void Unk7F1DF864(TINT a_iSlot);
+    void Unk7F1DFD80(TINT a_iOn);
+    void Unk7F1DFDFC(TINT a_iId, TINT a_iOn);
+
+    TUnk7F1DF694Slot m_aSlots[4]; // 0x0
+    TINT m_iUnk20;                // 0x20
+    TINT m_iOn;                   // 0x24
+};
+
+// The aiming effect AWeaponShrinkGun keeps five of (include/game/TUnk7F1DDAA8.h
+// describes it by offsets): three rows of two models, two animated values, a
+// target at 0x40 and a particle effect at 0x44.
+class TUnk7F1DDAA8Aim {
+public:
+    TUnk7F1DDAA8Aim();
+    void Unk7F1DE964();
+
+    TRef<AModelInstance> m_aoModels[3][2]; // 0x0
+    TUnk7F1F6E64 m_aoValues[2];            // 0x18
+    void *m_pTarget;                       // 0x40
+    TUnk7F1DAB10 m_oEffect;                // 0x44
+    TINT m_iCount;                         // 0x68
+    TINT m_iUnk6C;                         // 0x6C
+    TFLOAT m_fUnk70;                       // 0x70
+};
+
+// The effect of the same shape with its particle effect at 0x50 (constructor
+// fn_7F1DE9D0).
+class TUnk7F1DE9D0 {
+public:
+    TUnk7F1DE9D0();
+
+    TRef<AModelInstance> m_aoModels[3][2]; // 0x0
+    TUnk7F1F6E64 m_aoValues[2];            // 0x18
+    TUINT8 m_aUnk40[0x10];                 // 0x40..0x4F
+    TUnk7F1DAB10 m_oEffect;                // 0x50
+    TINT m_iCount;                         // 0x74
+    TINT m_iUnk78;                         // 0x78
+    TFLOAT m_fUnk7C;                       // 0x7C
+};
+
 #endif
