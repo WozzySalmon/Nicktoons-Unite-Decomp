@@ -628,11 +628,13 @@ TUnk7F1DB3D8::~TUnk7F1DB3D8()
 void TUnk7F1DB3D8::Unk7F1DBA54(const TVector4 &a_rStart, ANTCharEntity *a_pOwner)
 {
     m_pOwner = a_pOwner;
-    TVector4 vDirection = a_pOwner->m_pUnk16C->Unk7F0847A8();
-    m_vUnk40 = vDirection;
+    {
+        TVector4 vTarget = a_pOwner->m_pUnk16C->Unk7F0847A8();
+        m_vUnk40 = vTarget;
+    }
     m_iUnk7C = 1;
     m_fUnk80 = 0.25f;
-    vDirection = m_vUnk40 - a_rStart;
+    TVector4 vDirection = m_vUnk40 - a_rStart;
     TFLOAT fLength = vDirection.Magnitude() + 0.075f;
     vDirection.Normalise();
 
@@ -988,6 +990,9 @@ void TUnk7F1DC898Beam::Unk7F1DD090(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
         return;
     vDirection.Multiply(1.0f / fLength);
 
+    void *pFilter = TNULL;
+    if (m_pOwner != TNULL)
+        pFilter = ((ANTWorldEntity *)m_pOwner)->m_pUnk20;
     TUnk7F063540Hits oHits;
     oHits.m_iCount = 0;
     for (TINT i = 0; i < 0x100; i++) {
@@ -998,9 +1003,6 @@ void TUnk7F1DC898Beam::Unk7F1DD090(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
         pHit->m_fUnkC = -1.0f;
         pHit->m_iUnk10 = 0;
     }
-    void *pFilter = TNULL;
-    if (m_pOwner != TNULL)
-        pFilter = ((ANTWorldEntity *)m_pOwner)->m_pUnk20;
     TUnk7F063540WaterBombResult *pHit = (TUnk7F063540WaterBombResult *)TUnk801958E8::ms_pSingleton->Unk7F063540(
         a_rStart, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
     if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
