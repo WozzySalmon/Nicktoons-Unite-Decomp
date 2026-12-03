@@ -85,16 +85,14 @@ void TUnk7F1E8F14::Unk7F1E90B8(const TVector4 &a_rcPosition)
     TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
         a_rcPosition, TVector4::VEC_POSY, fDistance, &oHits, TNULL, TNULL, 1, -0xB1, 0x27);
     if (pHit != TNULL) {
-        TUnk7F0649Iterator oCur;
-        TUnk7F0649Iterator oEnd;
-        Unk7F0649E0(&oCur, &oHits);
-        Unk7F0649F4(&oEnd, &oHits);
-        TBOOL bHit = oCur.m_iUnk0 != oEnd.m_iUnk0 || oCur.m_pUnk4 != oEnd.m_pUnk4;
+        TUnk7F063540HitsIterator oCur = oHits.Begin();
+        TUnk7F063540HitsIterator oEnd = oHits.End();
+        TBOOL bHit = oCur.m_iIndex != oEnd.m_iIndex || oCur.m_pHits != oEnd.m_pHits;
         if (bHit) {
             TVector4 vGround = a_rcPosition + TVector4::VEC_POSY * fDistance;
             vGround.y += -0.04f;
             m_pParticle->m_vUnk10 = vGround;
-            TUnk7F0649Hit *pHitData = &((TUnk7F063540Hits *)oCur.m_pUnk4)->m_aHits[oCur.m_iUnk0];
+            TUnk7F0649Hit *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
             TVector4 vNormal = Unk7F067D3C(pHitData);
             if (TMath::Abs(vNormal.Unk7F299154(TVector4::VEC_POSZ)) < 0.9f) {
                 m_oMatrix.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
