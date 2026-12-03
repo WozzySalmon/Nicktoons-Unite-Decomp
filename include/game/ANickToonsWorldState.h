@@ -74,6 +74,7 @@ public:
 // calls (TUnk801956A0 is in its own header).
 
 class TPString8;
+class TUnk7F043640;
 
 class TUnk80195730 {
 public:
@@ -90,8 +91,12 @@ public:
     void Unk7F03E060(TPString8 *a_pName, TINT a_iUnk) __asm__("fn_7F03E060");
     void Unk7F03E1AC(TINT a_iUnk) __asm__("fn_7F03E1AC");
     TINT Unk7F03E3B8() __asm__("fn_7F03E3B8");
+    // Used by AApplication.
+    void Load(const TCHAR *a_szFile) __asm__("fn_7F03C948");
+    void Unk7F03E3F4(TUnk7F043640 *a_pUnk) __asm__("fn_7F03E3F4");
 
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
+    static TUnk80195730 *GetSingleton() { return ms_pSingleton; }
     static TUnk80195730 *ms_pSingleton __asm__("lbl_80195730");
 };
 

@@ -7,6 +7,7 @@
 #include "toshi/TRef.h"
 #include "toshi/TString8.h"
 #include "toshi/TVector3.h"
+#include "toshi/TFile.h"
 
 class TManagedModel;
 class TUnk7F0674F8;
@@ -23,14 +24,14 @@ public:
 
     // Makes the short (at most 8 characters) model name out of a path.
     static void Unk7F05B3CC(const TString8 &a_rPath, TString8 &a_rOut) __asm__("fn_7F05B3CC");
-    TUnk7F05ABDC(TINT a_iUnk, const TString8 &a_rPath) __asm__("fn_7F05AD30");
+    TUnk7F05ABDC(TFile *a_pFile, const TString8 &a_rPath) __asm__("fn_7F05AD30");
     // Makes a new model instance of the model and keeps a reference.
     TRef<AModelInstance> Unk7F05B10C() __asm__("fn_7F05B10C");
     void Unk7F05B290(AModelInstance *a_pInstance) __asm__("fn_7F05B290");
     void Unk7F05B5C0(TFLOAT a_fDeltaTime) __asm__("fn_7F05B5C0");
     void Unk7F05B68C() __asm__("fn_7F05B68C");
     static TString8 *Unk7F05B4E8(TString8 *a_pOut, const TString8 &a_rPath) __asm__("fn_7F05B4E8");
-    TManagedModel *Unk7F05AFAC(TINT a_iUnk, const TString8 &a_rPath) __asm__("fn_7F05AFAC");
+    TManagedModel *Unk7F05AFAC(TFile *a_pFile, const TString8 &a_rPath) __asm__("fn_7F05AFAC");
     TManagedModel *Unk7F05B034(const TString8 &a_rPath) __asm__("fn_7F05B034");
     void Unk7F05AF0C() __asm__("fn_7F05AF0C");
     void Unk7F05AF44() __asm__("fn_7F05AF44");
@@ -46,5 +47,9 @@ public:
     TINT m_iUnk4C;                     // 0x4C
     TINT m_iUnk50;                     // 0x50
 };
+
+// The reference vector's Size() is the template instance AApplication.o
+// offers (fn_7F00625C); the entry's users call it out of line.
+template <> TINT T2DynamicVector<TRef<AModelInstance> >::Size() const __asm__("fn_7F00625C");
 
 #endif

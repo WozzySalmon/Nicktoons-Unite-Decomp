@@ -88,15 +88,9 @@ class TUnk7F2AC354 {
 public:
     void Unk7F2AC354(TUnk7F2458BC *a_pUnk) __asm__("AddChildTail__14TUnkGUIElementP14TUnkGUIElement");
 };
-class TUnk7F2BA68C { // made by fn_7F2BA7A4, kept in lbl_80196140
-public:
-    TUnk7F038FFC *m_pUnk00;
-    TUnk7F2AC354 *m_pUnk04;
-    void SetUnk00(TUnk7F038FFC *a_pUnk) __asm__("fn_7F2BA828"); // fn_7F2BA828
-    TUnk7F038FFC *GetUnk00() __asm__("fn_7F2BA830");            // fn_7F2BA830
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F2BA838");    // fn_7F2BA838
-};
-extern TUnk7F2BA68C *lbl_80196140;
+// TUnk7F2BA68C (made by fn_7F2BA7A4, kept in lbl_80196140) is declared in
+// game/TUnkGUIElement.h: a second definition here made ProDG write an empty
+// object.
 
 // Used by AApplication::OnUpdate. Singletons are named after their instance pointer.
 // The scheduler (include/toshi/TScheduler.h), declared here with only what
@@ -184,12 +178,8 @@ public:
     TINT m_unk00[0x30 / 4];
     virtual TBOOL Unk1();
 };
-class TUnk80195730 { // the sound manager?
-public:
-    void Load(const TCHAR *a_szFile) __asm__("fn_7F03C948");     // fn_7F03C948
-    void Unk7F03E3F4(TUnk7F043640 *a_pUnk) __asm__("fn_7F03E3F4"); // fn_7F03E3F4
-    UNK_SINGLETON_STATICS(TUnk80195730, "lbl_80195730");
-};
+// TUnk80195730 (the sound manager's singleton) is declared in
+// game/ANickToonsWorldState.h, for the same reason.
 class TUnk801956AC {
 public:
     void Unk7F028C7C() __asm__("ReadControlsData__16AInputMapManager"); // fn_7F028C7C
@@ -450,7 +440,7 @@ void AApplication::InitApp()
     PrintMemInfo("16", TNULL);
     m_pUnk20->Update(0.0f);
     m_pUnkD0 = new TUnk7F2458BC;
-    lbl_80196140->m_pUnk04->Unk7F2AC354(m_pUnkD0);
+    ((TUnk7F2AC354 *)lbl_80196140->m_pRootElement)->Unk7F2AC354(m_pUnkD0);
     m_pUnkD0->SetUnk2C30(8, 8);
     m_pUnkD0->m_uiFlags &= ~1;
     m_pUnk3C = new TUnk7F028A38;

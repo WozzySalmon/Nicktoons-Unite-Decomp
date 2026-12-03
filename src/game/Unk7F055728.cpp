@@ -1534,13 +1534,13 @@ void TUnk7F05ABDC::Unk7F05B3CC(const TString8 &a_rPath, TString8 &a_rOut)
 }
 
 // Loads the model for a path (the one with a number).
-TManagedModel *TUnk7F05ABDC::Unk7F05AFAC(TINT a_iUnk, const TString8 &a_rPath)
+TManagedModel *TUnk7F05ABDC::Unk7F05AFAC(TFile *a_pFile, const TString8 &a_rPath)
 {
     TString8 oShort((T2Allocator *)TNULL);
     Unk7F05B3CC(a_rPath, oShort);
     TManagedModel *pModel = new TManagedModel;
     if (pModel != TNULL)
-        pModel->Create2((void *)a_iUnk);
+        pModel->Create2(a_pFile);
     return pModel;
 }
 
@@ -1594,7 +1594,7 @@ void TUnk7F05ABDC::Unk7F05AF0C()
 
 // Another constructor: the name is the path and the model comes from
 // fn_7F05AFAC.
-TUnk7F05ABDC::TUnk7F05ABDC(TINT a_iUnk, const TString8 &a_rPath)
+TUnk7F05ABDC::TUnk7F05ABDC(TFile *a_pFile, const TString8 &a_rPath)
     : m_oName(a_rPath, TNULL), m_oRefs(&lbl_80197624, 0x20, 0x20)
 {
     m_iUnk00 = lbl_80195878;
@@ -1604,7 +1604,7 @@ TUnk7F05ABDC::TUnk7F05ABDC(TINT a_iUnk, const TString8 &a_rPath)
     m_iUnk44 = 0;
     m_iUnk48 = 0;
     m_iUnk4C = 0;
-    m_pModel = Unk7F05AFAC(a_iUnk, a_rPath);
+    m_pModel = Unk7F05AFAC(a_pFile, a_rPath);
     lbl_80195878++;
     Unk7F05AF44();
 }

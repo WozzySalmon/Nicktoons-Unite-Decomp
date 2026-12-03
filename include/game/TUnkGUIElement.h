@@ -235,6 +235,7 @@ class TUnk7F2BA68C {
 public:
     void *m_pUnk00;
     TUnkGUIElement *m_pRootElement; // 0x4
+    void SetUnk00(TUnk7F038FFC *a_pUnk) __asm__("fn_7F2BA828");
     TUnk7F038FFC *GetUnk00() __asm__("fn_7F2BA830");
     // Push and pop the element's transform (fn_7F2BA8DC, fn_7F2BAA34): the
     // second and third are where the element sits in its parent and its own

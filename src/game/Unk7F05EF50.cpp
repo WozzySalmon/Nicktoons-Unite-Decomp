@@ -313,7 +313,7 @@ TUnk7F05ABDC *TUnk7F05EF50::Unk7F05FAA0(const TString8 &a_rName, const TString8 
     TTRB *pTRB = new TTRB;
     if (a_fnAlloc != TNULL)
         pTRB->SetMemoryFunctions(a_fnAlloc, a_fnDealloc, TNULL);
-    pNode->m_oJob.InitJob(pEntry->m_pUnk04, pTRB, a_rName.m_pBuffer);
+    pNode->m_oJob.InitJob(pEntry->m_pModel, pTRB, a_rName.m_pBuffer);
     TUnk80195F10::ms_pSingleton->Unk7F23F19C(&pNode->m_oJob);
     pNode->m_pEntry = pEntry;
     m_oActive.PushBack(pNode);
@@ -330,7 +330,7 @@ void TUnk7F05EF50::Unk7F05FC38(const TString8 &a_rName)
     ModelMap::Iterator oEnd = m_oModels.End();
     if (it != oEnd) {
         TUnk7F05ABDC *pEntry = it->m_Second;
-        if (pEntry->m_oUnk14.Unk7F00625C() == 0) {
+        if (pEntry->m_oRefs.Size() == 0) {
             while (pEntry->m_iUnk4C != 0)
                 ;
             Unk7F05F640(pEntry);

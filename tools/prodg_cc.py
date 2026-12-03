@@ -37,6 +37,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NM = ROOT / "build/binutils/powerpc-eabi-nm"
+OBJDUMP = ROOT / "build/binutils/powerpc-eabi-objdump"
 CONFIG = ROOT / "config/GNOE78"
 COMPILE_TIMEOUT = int(os.environ.get("PRODG_CC_TIMEOUT", "90"))
 COMPILE_RETRIES = int(os.environ.get("PRODG_CC_RETRIES", "3"))
@@ -87,6 +88,23 @@ def unit_ranges(unit):
     return ranges
 
 
+def unit_has_code(unit):
+    """True if splits.txt gives `unit` a code range (.vmtext, .text or .init)."""
+    current = None
+    for line in open(CONFIG / "splits.txt"):
+        if line.strip() and not line[0].isspace():
+            current = line.strip().rstrip(":")
+        elif current == unit and line.split()[:1] in ([".vmtext"], [".text"], [".init"]):
+            return True
+    return False
+
+
+def code_size(obj):
+    """Bytes of code (.text) in a compiled object."""
+    out = subprocess.run([OBJDUMP, "-h", obj], capture_output=True, text=True, check=True, timeout=30).stdout
+    return sum(int(p[2], 16) for p in (l.split() for l in out.splitlines()) if len(p) > 2 and p[1] == ".text")
+
+
 def unit_symbols(unit):
     """Names of all symbols inside the address ranges splits.txt gives to `unit`."""
     ranges = unit_ranges(unit)
@@ -102,10 +120,11 @@ def unit_symbols(unit):
 
 def main():
     args = sys.argv[1:]
-    only, also = None, set()
+    only, also, unit = None, set(), None
     while args and args[0] in ("--unit", "--also"):
         if args[0] == "--unit":
-            only = unit_symbols(args[1])
+            unit = args[1]
+            only = unit_symbols(unit)
         else:
             also.add(args[1])
         args = args[2:]
@@ -148,6 +167,14 @@ def main():
                 rpo.write_text("\n".join(lines) + "\n")
             else:
                 sys.exit("template repository did not settle after 20 compiles")
+            # ProDG can exit 0 and write an object with no code at all, with no
+            # message (seen when a class is defined twice in one file, e.g. a
+            # local stand-in for a class a header also defines). Fail instead.
+            if unit is not None and unit_has_code(unit) and code_size(obj) == 0:
+                obj.unlink()
+                sys.exit(f"prodg_cc: {src} compiled to an object with no code although the unit has a code range; "
+                         "ProDG does this silently when a class is defined twice (check for a local class "
+                         "that a header also defines)")
             # Keep the repository beside the object, out of the project root. A
             # move, not a rename: the object may be on another filesystem (/tmp).
             if rpo.exists():
