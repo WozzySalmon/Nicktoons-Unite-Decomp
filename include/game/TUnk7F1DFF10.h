@@ -28,9 +28,23 @@ public:
     // Advances the shot; TFALSE when it has ended (fn_7F1E03A8).
     TBOOL Unk7F1E03A8() __asm__("fn_7F1E03A8");
 
-    TUINT8 m_aUnk00[0x20];   // 0x00..0x1F
+    void *m_pUnk00;          // 0x00: the owner
+    TINT m_iUnk04;           // 0x04
+    AParticle *m_pParticle;  // 0x08: the shot's particle
+    TFLOAT m_fUnk0C;         // 0x0C
+    TFLOAT m_fUnk10;         // 0x10
+    TFLOAT m_fUnk14;         // 0x14
+    TINT m_iUnk18;           // 0x18
+    TINT m_iMask1C;          // 0x1C: the collision mask
     TUnk7F1E6E18 m_oUnk20;   // 0x20..0x73
-    TUINT8 m_aUnk74[0x2C];   // 0x74..0x9F
+    TUINT8 m_aUnk74[0xC];    // 0x74..0x7F
+    TINT m_iUnk80;           // 0x80
+    TFLOAT m_fUnk84;         // 0x84
+    TFLOAT m_fUnk88;         // 0x88
+    TFLOAT m_fUnk8C;         // 0x8C
+    TFLOAT m_fUnk90;         // 0x90
+    TFLOAT m_fUnk94;         // 0x94
+    TUINT8 m_aUnk98[0x8];    // 0x98..0x9F
 };
 
 #endif
