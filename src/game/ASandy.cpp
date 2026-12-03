@@ -133,7 +133,7 @@ void *ASandy::Unk7F079730()
     return pBehaviour;
 }
 
-void ASandy::Unk7F079888()
+void *ASandy::Unk7F079888()
 {
     ASanyEscortSchedule *pSchedule =
         static_cast<ASanyEscortSchedule *>(ASanyEscortSchedule::ms_oClass.CreateObject());

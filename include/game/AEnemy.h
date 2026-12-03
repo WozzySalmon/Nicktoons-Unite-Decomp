@@ -65,8 +65,8 @@ public:
     virtual TBOOL Unk7F08046C() __asm__("fn_7F0C08D8"); // slot 105
     virtual TINT Unk7F080484() __asm__("fn_7F0C081C"); // slot 111: the original returns 1
     virtual void Unk7F07FC00(TINT a_iUnk) __asm__("fn_7F0BF60C"); // slot 112: AGhost reads r4 and passes it on
-    virtual void Unk7F0804D0() __asm__("fn_7F0C090C"); // slot 123
-    virtual void Unk7F080504() __asm__("fn_7F0C08E0"); // slot 128
+    virtual void *Unk7F0804D0() __asm__("fn_7F0C090C"); // slot 123
+    virtual TVector4 Unk7F080504() __asm__("fn_7F0C08E0"); // slot 128
     virtual void Unk7F07C2F0(TINT a_iUnk = 0) __asm__("fn_7F0BF954"); // slot 133
     virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry) __asm__("fn_7F0BF9E4"); // slot 140
 

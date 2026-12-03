@@ -33,7 +33,7 @@ public:
     virtual void Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut); // slot 126
     virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133
     virtual void *Unk7F079730(); // slot 134: returns the new behaviour
-    virtual void Unk7F079814(); // slot 135
+    virtual void *Unk7F079814(); // slot 135
     virtual void Unk7F0797A4(); // slot 136
     virtual void Unk7F080534(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
     virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141

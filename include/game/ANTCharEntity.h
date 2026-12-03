@@ -54,7 +54,7 @@ public:
     virtual void Unk7F084798(TINT, TINT, TINT) __asm__("fn_7F08053C"); // slot 68
 
     virtual TBOOL Unk7F080388() __asm__("fn_7F080388"); // slot 81: AGameState tests it before adding a controller
-    virtual void Unk7F0803B0() __asm__("fn_7F0803B0"); // slot 82
+    virtual TINT Unk7F0803B0() __asm__("fn_7F0803B0"); // slot 82
     virtual void Unk7F07DB44() __asm__("fn_7F07DB44"); // slot 83
     virtual TBOOL Unk7F07DB8C() __asm__("fn_7F07DB8C"); // slot 84: returns a tested value in AProjectileWaterBomb
     virtual void *Unk7F0803B8() __asm__("fn_7F0803B8"); // slot 85: AWeapon reads the result
@@ -84,7 +84,7 @@ public:
     virtual TBOOL Unk7F08046C() __asm__("fn_7F08046C"); // slot 105
     virtual TBOOL Unk7F07EA70() __asm__("fn_7F07EA70"); // slot 106
     virtual TINT Unk7F080474() __asm__("fn_7F080474"); // slot 107: AGhost's fn_7F0D945C and AGhostGuard's override return r3
-    virtual void Unk7F08047C() __asm__("fn_7F08047C"); // slot 108
+    virtual void Unk7F08047C(TFLOAT a_fUnk) __asm__("fn_7F08047C"); // slot 108
     virtual void Unk7F07F678(TINT a_iUnk) __asm__("fn_7F07F678"); // slot 109: fn_7F07F678 reads r4
     virtual TFLOAT Unk7F07FA60() __asm__("fn_7F07FA60"); // slot 110
     virtual TINT Unk7F080484() __asm__("fn_7F080484"); // slot 111: the original returns 1
@@ -94,30 +94,30 @@ public:
     virtual TFLOAT Unk7F080490(TINT a_iUnk) __asm__("fn_7F080490"); // slot 114
     virtual TFLOAT Unk7F080494() __asm__("fn_7F080494"); // slot 115
     virtual TBOOL Unk7F0804A0() __asm__("fn_7F0804A0"); // slot 116: returns 1
-    virtual void Unk7F0804A8() __asm__("fn_7F0804A8"); // slot 117
-    virtual void Unk7F0804B0() __asm__("fn_7F0804B0"); // slot 118
+    virtual TINT Unk7F0804A8() __asm__("fn_7F0804A8"); // slot 117
+    virtual void Unk7F0804B0(TINT a_iUnk) __asm__("fn_7F0804B0"); // slot 118
     virtual TINT Unk7F0804B8() __asm__("fn_7F0804B8"); // slot 119
     virtual void Unk7F0804C0() __asm__("fn_7F0804C0"); // slot 120
     virtual void Unk7F0804C4() __asm__("fn_7F0804C4"); // slot 121
     virtual void Unk7F07DA44(TINT a_iUnk) __asm__("fn_7F07DA44"); // slot 122
-    virtual void Unk7F0804D0() __asm__("fn_7F0804D0"); // slot 123
-    virtual void Unk7F0804E0() __asm__("fn_7F0804E0"); // slot 124
-    virtual void Unk7F0804EC() __asm__("fn_7F0804EC"); // slot 125
+    virtual void *Unk7F0804D0() __asm__("fn_7F0804D0"); // slot 123
+    virtual TFLOAT Unk7F0804E0() __asm__("fn_7F0804E0"); // slot 124
+    virtual TFLOAT Unk7F0804EC() __asm__("fn_7F0804EC"); // slot 125
     // fn_7F07BE88 writes a four-float vector through r5 (the state in r4
     // selects which of two colour tables to copy); AGhostPirate's slot-126
     // override reads both.
     virtual void Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut) __asm__("fn_7F07BE88"); // slot 126
-    virtual void Unk7F0804F8() __asm__("fn_7F0804F8"); // slot 127
-    virtual void Unk7F080504() __asm__("fn_7F080504"); // slot 128
+    virtual TFLOAT Unk7F0804F8() __asm__("fn_7F0804F8"); // slot 127
+    virtual TVector4 Unk7F080504() __asm__("fn_7F080504"); // slot 128
     virtual TBOOL Unk7F07B170() __asm__("fn_7F07B170"); // slot 129: 0 in states 0-2 and 15-16, else 1
     virtual void Unk7F079A08() __asm__("fn_7F079A08"); // slot 130
     virtual void Unk7F079990() __asm__("fn_7F079990"); // slot 131
     virtual void Unk7F07A364() __asm__("fn_7F07A364"); // slot 132
     virtual void Unk7F07C2F0(TINT a_iUnk = 0) __asm__("fn_7F07C2F0"); // slot 133 (fn_7F07C2F0 reads r4)
     virtual void *Unk7F079730() __asm__("fn_7F079730"); // slot 134: fn_7F0F7988 returns the new behaviour
-    virtual void Unk7F079814() __asm__("fn_7F079814"); // slot 135
+    virtual void *Unk7F079814() __asm__("fn_7F079814"); // slot 135
     virtual void Unk7F0797A4() __asm__("fn_7F0797A4"); // slot 136
-    virtual void Unk7F079888() __asm__("fn_7F079888"); // slot 137
+    virtual void *Unk7F079888() __asm__("fn_7F079888"); // slot 137
     virtual void Unk7F080534(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk) __asm__("fn_7F080534"); // slot 138: fn_7F07B334 passes the breakpoint (r4) and an entry's word at 0xC (r5); APhaseSoldier reads r4, the enemies r5
     virtual void Unk7F080538() __asm__("fn_7F080538"); // slot 139
     virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry) __asm__("fn_7F07BB8C"); // slot 140
@@ -125,7 +125,7 @@ public:
     // AGhostRat's override fn_7F0F7D64 tests r4, and its schedule passes 0
     // or 1; the base declaration must have that argument.
     virtual void Unk7F07F5BC(TINT a_iUnk) __asm__("fn_7F07F5BC"); // slot 142
-    virtual void Unk7F080548() __asm__("fn_7F080548"); // slot 143
+    virtual TINT Unk7F080548() __asm__("fn_7F080548"); // slot 143
     virtual void Unk7F07BFF8(TFLOAT a_fDeltaTime) __asm__("fn_7F07BFF8"); // slot 144: reads f1
     void Unk7F07FAF0() __asm__("fn_7F07FAF0");
 
@@ -161,13 +161,15 @@ public:
     TINT m_iUnk1AC;          // 0x1AC: decremented by AGhostRat's helper
     TUINT8 m_aUnk1B0[0x74];  // 0x1B0..0x223
     void *m_pUnk224;          // 0x224
-    TUINT8 m_aUnk228[4];     // 0x228..0x22B
+    TFLOAT m_fUnk228;        // 0x228
     TINT m_iUnk22C;          // 0x22C: set to 1 on a character in a death zone
-    TUINT8 m_aUnk230[0x10];  // 0x230..0x23F
+    TUINT8 m_aUnk230[0xC];   // 0x230..0x23B
+    TFLOAT m_fUnk23C;        // 0x23C
     TFLOAT m_fUnk240;        // 0x240 (0x250 in AEnemy's 0x10-based entities)
     TUINT8 m_aUnk244[0x280 - 0x244]; // 0x244..0x27F
     TINT m_iUnk280;          // 0x280: Jack clears it in slot 140
-    TUINT8 m_aUnk284[0x294 - 0x284]; // 0x284..0x293
+    TINT m_iUnk284;          // 0x284
+    TUINT8 m_aUnk288[0x294 - 0x288]; // 0x288..0x293
     TINT m_iUnk294;          // 0x294: ACalamitousBehaviour tests it with m_iUnk180; ACrockerBehaviour's slot 14 reads it
     TUINT8 m_aUnk298[0x29C - 0x298]; // 0x298..0x29B
     TINT m_iUnk29C;          // 0x29C: APropPlayerTeleport tests it for Danny

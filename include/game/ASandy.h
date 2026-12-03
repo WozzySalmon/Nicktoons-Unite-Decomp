@@ -23,7 +23,7 @@ public:
     virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
     virtual void Unk7F084654(); // slot 35
     void *Unk7F079730();
-    void Unk7F079888();
+    void *Unk7F079888(); // the original returns no value; the base slot returns the component
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
     virtual void Unk7F084690(); // slot 46
     virtual TFLOAT Unk7F07FAA4(); // slot 86
