@@ -9,6 +9,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TGUIManager.h"
+#include "toshi/TGUIScreen.h"
 #include "toshi/TScheduler.h"
 #include "game/ASSeqState.h"
 
@@ -353,7 +354,6 @@ TUnk7F019BD4::TUnk7F019BD4(void *a_pUnk)
 
 TUnk7F019BD4::~TUnk7F019BD4()
 {
-    // Not decompiled yet: the original is 0x30 bytes.
 }
 
 void TUnk7F019BD4::Unk7F019ED0(TINT a_iIndex)
@@ -709,10 +709,39 @@ void TUnk801959B8::OnDetach()
     }
 }
 
+// The record and the rectangle go through by-value copies, as if passed to
+// inline setters.
+static inline void SetRecord(TUnk7F016E88 *a_pBar, TUnk24 a_oRecord)
+{
+    a_pBar->Unk7F018998(a_oRecord);
+}
+
+static inline void SetRect(TUnk7F016E88 *a_pBar, TUnk7F016E88Rect a_oRect)
+{
+    a_pBar->m_oRectA8 = a_oRect;
+}
+
 TUnk7F01B184::TUnk7F01B184(ANTWorldEntity *a_pOwner)
     : TUnk7F016E88(a_pOwner)
 {
-    // Not decompiled yet: the original is 0x1E4 bytes.
+    TUnk24 oRecord;
+    TUnk8019565C00 *pUnk = TUnk8019565C::ms_pSingleton->m_pUnk14;
+    oRecord.m_p1C = pUnk->m_pUnk20;
+    oRecord.m_p20 = pUnk->m_pUnk24;
+    oRecord.m_p0C = pUnk->m_pUnk08;
+    oRecord.m_p10 = pUnk->m_pUnk0C;
+    oRecord.m_p14 = pUnk->m_pUnk10;
+    oRecord.m_p18 = pUnk->m_pUnk14;
+    oRecord.m_p08 = TUnk801956C4::ms_pValue;
+    oRecord.m_p00 = T2Locale::ms_pSingleton->GetString(0xED);
+    oRecord.m_p04 = "Crocker";
+    SetRecord(this, oRecord);
+    TUnk7F016E88Rect oRect;
+    oRect.m_iX = (TINT)pUnk->m_pUnk00;
+    oRect.m_iY = (TINT)pUnk->m_pUnk04;
+    oRect.m_iWidth = (TINT)pUnk->m_pUnk18;
+    oRect.m_iHeight = (TINT)pUnk->m_pUnk14;
+    SetRect(this, oRect);
 }
 
 TUnk7F01B184::~TUnk7F01B184()
@@ -722,7 +751,24 @@ TUnk7F01B184::~TUnk7F01B184()
 TUnk7F01B398::TUnk7F01B398(ANTWorldEntity *a_pOwner)
     : TUnk7F016E88(a_pOwner)
 {
-    // Not decompiled yet: the original is 0x1E4 bytes.
+    TUnk24 oRecord;
+    TUnk8019565C00 *pUnk = TUnk8019565C::ms_pSingleton->m_pUnk0C;
+    oRecord.m_p1C = pUnk->m_pUnk20;
+    oRecord.m_p20 = pUnk->m_pUnk24;
+    oRecord.m_p0C = pUnk->m_pUnk08;
+    oRecord.m_p10 = pUnk->m_pUnk0C;
+    oRecord.m_p14 = pUnk->m_pUnk10;
+    oRecord.m_p18 = pUnk->m_pUnk14;
+    oRecord.m_p08 = TUnk801956C4::ms_pValue;
+    oRecord.m_p00 = T2Locale::ms_pSingleton->GetString(0xEE);
+    oRecord.m_p04 = "FleeBot";
+    SetRecord(this, oRecord);
+    TUnk7F016E88Rect oRect;
+    oRect.m_iX = (TINT)pUnk->m_pUnk00;
+    oRect.m_iY = (TINT)pUnk->m_pUnk04;
+    oRect.m_iWidth = (TINT)pUnk->m_pUnk18;
+    oRect.m_iHeight = (TINT)pUnk->m_pUnk14;
+    SetRect(this, oRect);
 }
 
 TUnk7F01B398::~TUnk7F01B398()
@@ -731,18 +777,28 @@ TUnk7F01B398::~TUnk7F01B398()
 
 AFloatHudElement::AFloatHudElement()
     : AHudElement(0x10)
+    , m_pFont(TNULL)
+    , m_oVector61C(10, 0)
+    , m_iUnk62C(0)
+    , m_oVector650(10, 0)
+    , m_iUnk660(0)
 {
-    // Not decompiled yet: the original is 0xE0 bytes.
 }
 
 AFloatHudElement::~AFloatHudElement()
 {
-    // Not decompiled yet: the original is 0x184 bytes.
+    m_oListener.Disconnect();
 }
 
 TBOOL AFloatHudElement::OnAttach()
 {
-    // Not decompiled yet: the original is 0x228 bytes.
+    m_oVector61C.SetNumElements(64);
+    m_oVector650.SetNumElements(64);
+    for (TINT i = 0; i < 64; i++)
+        m_oFree.InsertHead(new AFloatHudEntry);
+    TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
+    m_pFont = TGUIManager::ms_pSingleton->FindFont(TPString8::Create(pPool, "Speechfont_10pt"));
+    return TTRUE;
 }
 
 void AFloatHudElement::OnDetach() {}
@@ -773,12 +829,50 @@ TBOOL AFloatHudElement::Unk7F01BC78(void *a_pCaller, void *a_pOwner, void *a_pDa
 
 void AFloatHudElement::Unk7F01BB5C()
 {
-    // Not decompiled yet: the original is 0x11C bytes.
+    if (m_oShown.IsEmpty())
+        return;
+    while (!m_oShown.IsEmpty())
+        m_oFree.InsertTail(m_oShown.RemoveHead());
+    m_oVector61C.SetSize(0);
+    m_iUnk62C = 0;
 }
 
+// Near miss (93 vs 94 instructions): the original copies `this` back into r3
+// for the Unk7F01BE10 call (`mr r3, r29`); ProDG reuses the incoming r3 here.
 TBOOL AFloatHudElement::Unk7F01BC98(void *a_pOwner, void *a_pData)
 {
-    // Not decompiled yet: the original is 0x178 bytes.
+    if (*(TINT *)a_pData == 0 && m_bForceHide != TTRUE) {
+        Unk7F01BE10();
+        // Draws the numbers of both sorted lists, the farthest first.
+        TINT i = m_iUnk62C - 1;
+        TINT j = m_iUnk660 - 1;
+        while (i >= 0 || j >= 0) {
+            AFloatHudItem *pItem;
+            if (i < 0) {
+                pItem = m_oVector650[j];
+                j--;
+            } else if (j < 0) {
+                pItem = m_oVector61C[i];
+                i--;
+            } else {
+                AFloatHudItem *pFirst = m_oVector61C[i];
+                AFloatHudItem *pSecond = m_oVector650[j];
+                if (!(pFirst->m_fDistanceSq <= pSecond->m_fDistanceSq)) {
+                    pItem = pFirst;
+                    i--;
+                } else {
+                    pItem = pSecond;
+                    j--;
+                }
+            }
+            TGUIRectangle oRect(pItem->m_iX, pItem->m_iY, 0, 0);
+            ((TGUIScreen *)a_pOwner)->m_pDisplayContext->DrawLabel(&oRect, m_pFont, pItem->m_oColour,
+                                                                   (const TWCHAR *)pItem->m_pUnkC);
+        }
+        m_oVector61C.Clear();
+        m_iUnk62C = 0;
+    }
+    return TTRUE;
 }
 
 void AFloatHudElement::Unk7F01BE10()

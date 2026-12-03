@@ -11232,22 +11232,40 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - `TUnk8019599C`'s record at `m_pUnk08` has the bubble speed at 0x50
     and a float at 0x54 whose address the ray cast receives.
 - `game/AFloatHudElement.cpp` (was `game/Unk7F018898.cpp`) has real source
-  for the HUD elements in 0x7F018898-0x7F01C4FC but stays NonMatching: 46
+  for the HUD elements in 0x7F018898-0x7F01C4FC but stays NonMatching: 54
   of its 60 functions verify. The unit holds `TUnk7F018898` (score labels,
   vtable `lbl_80046700`), `TUnk7F019BD4` (Calamitous's popup with the four
   villains' pictures and names, `lbl_80046810`), `TUnk801959B8` (the
   counter HUD, `lbl_80046928`), the two boss bars
   `TUnk7F01B184`/`TUnk7F01B398` and the registered `AFloatHudElement`
   (`lbl_80046C20`).
-  - 8 functions are empty bodies with the original's size:
-    `TUnk801959B8::Unk7F01AB70` (the colour fade), both bars' constructors
-    and `AFloatHudElement`'s own (its constructor needs the 64 float records
-    at 0x24 and the two record lists at 0x630/0x640, whose heads point 0x18
-    before themselves like `TUnk7F01B880Float`'s nodes).
-  - The bars' constructors copy their `TUnk24` record twice before
-    `fn_7F018998` and their rectangle once before storing it at 0xA8: the
-    original inlines `TUnk7F016E88`'s slots 14 and 17 there, so those were
-    inline in the original's header.
+  - 2 functions are empty bodies with the original's size:
+    `TUnk801959B8::Unk7F01AB70` (the colour fade; the original copies
+    uninitialised registers around) and `AFloatHudElement::Unk7F01BE10`
+    (0x5FC bytes: moves the shown numbers up, frees the expired ones and
+    inserts the visible ones into the array at 0x650 by a binary search on
+    the distance).
+  - `AFloatHudElement` layout: the font at 0x18 ("Speechfont_10pt"), 64
+    `AFloatHudItem`s at 0x1C (0x18 bytes: a `TGUIColour` at 8, the text at
+    0xC, the screen position as two shorts at 0x10, the squared distance at
+    0x14), two `TArray<AFloatHudItem *>` at 0x61C/0x650 with their own
+    counts at 0x62C/0x660, and two `TNodeList<AFloatHudEntry>`s at 0x630
+    (shown) and 0x640 (free). An `AFloatHudEntry` (0x38 bytes) is an item
+    with its list node at 0x18, a position at 0x24 and two floats.
+    `OnAttach` needs `TArray::SetNumElements(64)` (new, made-up name: grow
+    to exactly the size, then set the count) and `InsertHead`; the font's
+    pool is read into a local before the `FindFont` expression (else the
+    singleton loads first). `Unk7F01BB5C` moves every shown entry to the
+    free list with `RemoveHead`/`InsertTail`.
+  - Near miss: `AFloatHudElement::Unk7F01BC98` (93 vs 94: the original
+    copies `this` back into r3 for the `Unk7F01BE10` call; a cast data
+    pointer, an inline getter, a reference to the array and early returns
+    all failed). The merge loop needs the two candidates in locals.
+  - The bars' constructors verify with file-local inline setters taking the
+    `TUnk24` record and the rectangle by value (`SetRecord`, `SetRect`):
+    the original copies the record twice before `fn_7F018998` and the
+    rectangle once before storing it at 0xA8 (it inlined `TUnk7F016E88`'s
+    slots 14 and 17 there).
   - `TUnk801959B8` (the counter HUD, made of a frame `m_pUnk1C`, a
     background `m_pUnk20`, the "TickBit" icon `m_pUnk24` and the count text
     and its shadow `m_pUnk28`/`m_pUnk2C`): the 0x28-byte look at 0x30 is a

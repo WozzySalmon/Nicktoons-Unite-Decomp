@@ -162,6 +162,16 @@ public:
         m_iNumElements = iZero;
     }
 
+    // Makes the array a_iCount elements long, growing the buffer to exactly
+    // that size when it is too small (AFloatHudElement::OnAttach). The name is
+    // made up: the Toshi decomps have no such function.
+    void SetNumElements(TINT a_iCount)
+    {
+        if (a_iCount > m_iNumAllocElements)
+            Resize(a_iCount);
+        m_iNumElements = a_iCount;
+    }
+
     void GrowBy(TINT a_iGrowBy)
     {
         if (m_iNumElements + a_iGrowBy > m_iNumAllocElements) {

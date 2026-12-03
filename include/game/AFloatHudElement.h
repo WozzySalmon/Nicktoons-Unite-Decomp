@@ -98,6 +98,28 @@ public:
     virtual ~TUnk7F01B184();
 };
 
+// One floating number as drawn (0x18 bytes): its colour, the text handed to
+// the renderer, the screen position and the squared distance it is sorted by
+// (AFloatHudElement::Unk7F01BC98 draws the far ones first).
+class AFloatHudItem {
+public:
+    TUINT8 m_aUnk00[0x8];  // 0x0
+    TGUIColour m_oColour;  // 0x8: opaque white at first
+    void *m_pUnkC;         // 0xC: passed to the renderer's slot 21
+    TINT16 m_iX;           // 0x10
+    TINT16 m_iY;           // 0x12
+    TFLOAT m_fDistanceSq;  // 0x14
+};
+
+// A floating number in the world (0x38 bytes): AFloatHudElement keeps 64 of
+// them, in its list of free ones (0x640) or of shown ones (0x630).
+class AFloatHudEntry : public AFloatHudItem, public TNodeList<AFloatHudEntry>::TNode {
+public:
+    TFLOAT m_aPosition[3]; // 0x24
+    TFLOAT m_fUnk30;       // 0x30: the time left
+    TFLOAT m_fUnk34;       // 0x34: the rise speed
+};
+
 // The floating numbers HUD element (0x678 bytes, vtable lbl_80046C20).
 class AFloatHudElement : public AHudElement {
     TDECLARE_CLASS();
@@ -117,16 +139,15 @@ public:
     void Unk7F01BB5C();
     void Unk7F01BE10();
 
-    TINT m_iUnk18;                        // 0x18
-    TUINT8 m_aUnk1C[0x8];                 // 0x1C
-    TUINT8 m_aFloats[0x5F4];               // 0x24: 64 floats of 0x18
-    TUINT8 m_aUnk618[0x4];                 // 0x618
-    TArray<void *> m_oVector61C;          // 0x61C: grows by 10
-    TINT m_iUnk62C;                       // 0x62C
-    TUINT8 m_aUnk630[0x20];               // 0x630
-    TArray<void *> m_oVector650;          // 0x650: grows by 10
-    TINT m_iUnk660;                       // 0x660
-    TGenericListener m_oListener;         // 0x664
+    TGUIFont *m_pFont;                      // 0x18: "Speechfont_10pt"
+    AFloatHudItem m_aItems[64];             // 0x1C
+    TArray<AFloatHudItem *> m_oVector61C;   // 0x61C: grows by 10
+    TINT m_iUnk62C;                         // 0x62C
+    TNodeList<AFloatHudEntry> m_oShown;     // 0x630
+    TNodeList<AFloatHudEntry> m_oFree;      // 0x640
+    TArray<AFloatHudItem *> m_oVector650;   // 0x650: grows by 10
+    TINT m_iUnk660;                         // 0x660
+    TGenericListener m_oListener;           // 0x664
 };
 
 extern void *lbl_801956C4;
