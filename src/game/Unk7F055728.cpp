@@ -6,6 +6,7 @@
 #include "game/TUnk7F057970.h"
 #include "game/TUnk80195870.h"
 #include "game/ACamera.h"
+#include "toshi/TSkeleton.h"
 #include "game/TUnk7F054400.h"
 #include "game/TUnk7F2A7624.h"
 #include "game/TUnk7F05ABDC.h"
@@ -1945,4 +1946,43 @@ void AModelInstance::Unk7F05C0D0(TINT a_iUnk)
         m_uiUnk14 |= 2;
     else
         m_uiUnk14 &= 0xFD;
+}
+
+// The unit's static matrices (the code of fn_7F05DA2C, the static
+// initialiser): three vectors and three matrices.
+extern TVector4 lbl_8010DA80 __asm__("lbl_8010DA80");
+extern TVector4 lbl_8010DA90 __asm__("lbl_8010DA90");
+extern TVector4 lbl_8010DAA0 __asm__("lbl_8010DAA0");
+extern TMatrix44 lbl_8010DAB0 __asm__("lbl_8010DAB0");
+
+class TUnk7F055728Statics {
+public:
+    TUnk7F055728Statics()
+    {
+        lbl_8010DA80.Set(0.0f, -1.0f, 0.0f, 1.0f);
+        lbl_8010DA90.Set(0.0f, -1.0f, 0.0f, 1.0f);
+        lbl_8010DAA0.Set(0.0f, 0.0f, 1.0f, 1.0f);
+        lbl_8010DAB0.Set(0.0f, 1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+        lbl_8010DAF0.Set(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+        lbl_8010DB30.Set(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
+    }
+};
+
+static TUnk7F055728Statics s_oStatics;
+
+// Looks a bone up by name in the skeleton.
+TINT AModelInstance::Unk7F05C16C(const TString8 &a_rName)
+{
+    TUINT8 *pTransform = (TUINT8 *)m_pUnk04;
+    TUINT8 *pSecond = *(TUINT8 **)(pTransform + 4);
+    TSkeleton *pSkeleton = *(TSkeleton **)(*(TUINT8 **)(pSecond + 4) + 8);
+    return pSkeleton->GetBoneID(a_rName, a_rName.Length());
+}
+
+TINT AModelInstance::Unk7F05C1C0(const TString8 &a_rName)
+{
+    TINT iBone = Unk7F05C16C(a_rName);
+    if (iBone == -1)
+        (*(TSkeleton **)(*(TUINT8 **)(*(TUINT8 **)((TUINT8 *)m_pUnk04 + 4) + 4) + 8))->Unk7F2A247C(0);
+    return iBone;
 }
