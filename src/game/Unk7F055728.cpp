@@ -6,6 +6,8 @@
 #include "game/TUnk7F057970.h"
 #include "game/TUnk80195870.h"
 #include "game/ACamera.h"
+#include "game/TUnk7F054400.h"
+#include "game/TUnk7F2A7624.h"
 #include "game/TUnk7F05ABDC.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TDebug.h"
@@ -1693,4 +1695,69 @@ TUnk7F05ABDC::~TUnk7F05ABDC()
     Unk7F2BA138(TRenderInterface::ms_pSingleton);
     if (m_pModel)
         delete m_pModel;
+}
+
+void Unk7F05B9B0(TUnk7F053798 *a_pViewfinder, TUnk7F054400 *a_pObject) __asm__("fn_7F05B9B0");
+
+// The callback the transform object calls: which of the viewfinder's two
+// functions takes the object depends on a flag of the object's model.
+void Unk7F05B9B0(TUnk7F053798 *a_pViewfinder, TUnk7F054400 *a_pObject)
+{
+    TBOOL bFlag = TTRUE;
+    if (!(a_pObject->m_pModel->m_uiUnk14 & 8))
+        bFlag = TFALSE;
+    if (bFlag)
+        a_pViewfinder->Unk7F054400(a_pObject);
+    else
+        a_pViewfinder->Unk7F054764(a_pObject);
+}
+
+// The model instance's constructor: the defaults of its transform state and
+// the hook it leaves in the transform object.
+AModelInstance::AModelInstance(TUnk7F022F6C *a_pUnk18, TUnk7F2A7624 *a_pTransform, TINT a_iUnk) : m_oEmitter8(this)
+{
+    m_iRefCount = 0;
+    m_pUnk04 = a_pTransform;
+    m_vUnk20.x = 1.0f;
+    m_pUnk18 = a_pUnk18;
+    m_uiUnk14 = 0;
+    m_vUnk20.y = 1.0f;
+    m_vUnk20.z = 1.0f;
+    m_vUnk20.w = 1.0f;
+    m_fUnk30 = 0.0f;
+    m_vUnk40.x = 0.0f;
+    m_vUnk40.w = 0.0f;
+    m_vUnk40.y = 0.0f;
+    m_vUnk40.z = 0.0f;
+    m_vUnk50.x = 0.0f;
+    m_vUnk50.w = 1.0f;
+    m_vUnk50.y = 0.0f;
+    m_vUnk50.z = 0.0f;
+    m_vUnk60.x = 0.0f;
+    m_vUnk60.w = 1.0f;
+    m_vUnk60.y = 0.0f;
+    m_vUnk60.z = 0.0f;
+    m_vUnk70.x = 0.0f;
+    m_vUnk70.w = 1.0f;
+    m_vUnk70.y = 0.0f;
+    m_vUnk70.z = 0.0f;
+    m_vUnk80.x = 0.0f;
+    m_vUnk80.w = 1.0f;
+    m_vUnk80.y = 0.0f;
+    m_vUnk80.z = 0.0f;
+    m_aiUnk98[0] = 0;
+    m_aiUnk98[1] = 0;
+    m_aiUnk98[2] = 0;
+    m_aiUnk98[3] = 0;
+    m_aiUnk98[4] = 0;
+    m_aiUnk98[5] = 0;
+    m_fUnkB0 = 1.0f;
+    m_uiUnk14 |= 1;
+    m_fUnkB4 = 0.0f;
+    Unk7F05C010(a_iUnk);
+    m_pUnk90 = &m_vUnk20;
+    m_pUnk94 = this;
+    TUINT8 *pHook = (TUINT8 *)m_pUnk04->m_pUnk04;
+    *(TVector4 ***)(pHook + 0x10) = (TVector4 **)&m_pUnk90;
+    *(void **)(pHook + 0xC) = (void *)Unk7F05B9B0;
 }
