@@ -19,6 +19,8 @@
 #include "game/TUnk7F20B0CC.h"
 #include "game/TUnk7F20CD9C.h"
 #include "game/TUnk7F204E20.h"
+#include "game/TUnk7F20E668.h"
+#include "game/ASoundManager.h"
 #include "game/TUnk8019565C.h"
 #include "game/TUnk7F2AE338.h"
 #include "game/AAINetworkCreationState.h"
@@ -1104,4 +1106,62 @@ void TUnk7F204E20::Unk7F2058F4(TINT a_iAnchor, TINT a_iPivot)
 void TUnk7F204E20::Unk7F205918(TFLOAT a_fScale)
 {
     m_pUnk64->Unk7F20D5E4(a_fScale);
+}
+
+// ---- TUnk7F20E668: a HUD icon with six children ----
+
+TUnk7F20E668::~TUnk7F20E668()
+{
+    if (m_pUnkB4) {
+        m_pUnkB4->RemoveFromParent();
+        if (m_pUnkB4)
+            delete m_pUnkB4;
+        m_pUnkB4 = TNULL;
+    }
+    if (m_pUnkB8) {
+        m_pUnkB8->RemoveFromParent();
+        if (m_pUnkB8)
+            delete m_pUnkB8;
+        m_pUnkB8 = TNULL;
+    }
+    if (m_pUnkBC) {
+        m_pUnkBC->RemoveFromParent();
+        if (m_pUnkBC)
+            delete m_pUnkBC;
+        m_pUnkBC = TNULL;
+    }
+    if (m_pUnkC0) {
+        m_pUnkC0->RemoveFromParent();
+        if (m_pUnkC0)
+            delete m_pUnkC0;
+        m_pUnkC0 = TNULL;
+    }
+    if (m_pUnkC4) {
+        m_pUnkC4->RemoveFromParent();
+        if (m_pUnkC4)
+            delete m_pUnkC4;
+        m_pUnkC4 = TNULL;
+    }
+    if (m_pUnkC8) {
+        m_pUnkC8->RemoveFromParent();
+        if (m_pUnkC8)
+            delete m_pUnkC8;
+        m_pUnkC8 = TNULL;
+    }
+}
+
+void TUnk7F20E668::Render()
+{
+    TUnkGUIElement::Render();
+}
+
+void TUnk7F20E668::Unk7F20EF38(TINT a_iOn)
+{
+    if (a_iOn == 1) {
+        if (m_iUnk118 == -1)
+            m_iUnk118 = ASoundManager::ms_pSingleton->Unk7F03CBE8(0xC);
+    } else if (m_iUnk118 != -1) {
+        ASoundManager::ms_pSingleton->Unk7F03D078(m_iUnk118);
+        m_iUnk118 = -1;
+    }
 }

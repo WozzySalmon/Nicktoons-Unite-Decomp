@@ -419,6 +419,21 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - **Float `> 0` with the zero case out of line:** `if (!(a <= 0.0f)) {compute}
   else {zero}` gives `cror un,eq,lt ; bso zero` with the computation inline.
 
+- **Store order of a constructor follows the members' offsets:** the original
+  source assigns members in declaration order (offset order). Writing the
+  stores in any other order makes GCC's scheduler emit a different, hard to
+  predict order (`TUnk7F20DA24`'s 26 stores, `Unk7F20E1F0`'s three: only the
+  offset order matched; try it first before permuting).
+- **A member object of a class with a renamed destructor:** `fn_7F2AE610` is
+  the destructor of the picture `TUnk7F2AE5C0`. Calling it by hand in a derived
+  class's destructor adds a second call for the member; renaming the symbol
+  to `_._12TUnk7F2AE5C0` and declaring `virtual ~TUnk7F2AE5C0();` makes the
+  compiler emit the one call (`bl _._12TUnk7F2AE5C0` with r4 = 2).
+- **Calls on a member object are direct:** `m_oPicture.GetDimensions(...)`
+  compiles to a direct call of the base function (not a vtable call) when the
+  member's class does not override it, so the original's `bl fn_7F2AC9C4` on
+  `this + 0xB4` comes from a member, not a pointer.
+
 ---
 
 *Per-unit decompilation findings live in [`unit_notes.md`](unit_notes.md).*
