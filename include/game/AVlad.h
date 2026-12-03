@@ -60,21 +60,21 @@ public:
     TINT m_iUnk41C;                     // 0x41C
     TINT m_iUnk420;                     // 0x420: locator index of "c_r_hand"
     TINT m_iUnk424;                     // 0x424: locator index of "c_l_hand"
-    TINT m_iUnk428;                     // 0x428: attack sequence, 1..5
+    TINT m_iUnk428;                     // 0x428: the next shot of a volley, 1..5
     TINT m_iUnk42C;                     // 0x42C: the damage taken in state 2 (at TUnk7F0F5E48Object::m_iUnkCC Vlad is stunned)
-    TINT m_iUnk430;                     // 0x430: next summon's index
+    TINT m_iUnk430;                     // 0x430: the next target's index in m_oVec480
     TFLOAT m_fUnk434;                   // 0x434
     TFLOAT m_fUnk438;                   // 0x438
     TFLOAT m_fUnk43C;                   // 0x43C
-    TVector4 m_vUnk440;                 // 0x440: the teleport destination
-    TVector4 m_vUnk450;                 // 0x450
+    TVector4 m_vUnk440;                 // 0x440: the point a volley aims at
+    TVector4 m_vUnk450;                 // 0x450: the starting position (Vlad teleports back to it)
     ANTWorldEntity *m_apUnk460[4];      // 0x460: the teleport points "Vlad_00" to "Vlad_03"
     ANTWorldEntity *m_apSummonPoints[4]; // 0x470: "Summon_00", "_01", "_03" and "_04"
-    T2DynamicVector<ANTWorldEntity *> m_oVec480; // 0x480: nearby characters
+    T2DynamicVector<ANTWorldEntity *> m_oVec480; // 0x480: the players (the targets)
     TINT m_iUnk498;                     // 0x498: current attack state
-    TUnk7F1E52B8 m_oUnk49C;             // 0x49C
-    TUnk7F1E5D34 *m_pUnk4AC;            // 0x4AC
-    TUnk7F1E939C m_oUnk4B0;             // 0x4B0
+    TUnk7F1E52B8 m_oUnk49C;             // 0x49C: the fist effects at the right hand
+    TUnk7F1E5D34 *m_pUnk4AC;            // 0x4AC: the dizzy stars (stunned)
+    TUnk7F1E939C m_oUnk4B0;             // 0x4B0: the fast fist attack
     TUINT8 m_aUnk508[0x8];              // 0x508..0x50F: no code seen using it (ACalamitous also leaves 8 bytes after its copy)
 };
 
