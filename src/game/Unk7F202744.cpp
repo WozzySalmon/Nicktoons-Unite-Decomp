@@ -10,6 +10,9 @@
 #include "game/TUnk7F219FDC.h"
 #include "game/TUnk7F20E260.h"
 #include "game/TUnk7F20E4B0.h"
+#include "game/TUnk7F203F38.h"
+#include "game/TUnk7F204B5C.h"
+#include "game/TUnk7F204C60.h"
 #include "game/TUnk7F2AE338.h"
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TMath.h"
@@ -590,4 +593,131 @@ void TUnk7F20E4B0::Unk15(TFLOAT a_fAlpha)
 TFLOAT TUnk7F20E4B0::Unk16()
 {
     return m_oText.GetAlpha();
+}
+
+// ---- TUnk7F203F38: a HUD icon made of two animated pictures ----
+
+TUnk7F203F38::~TUnk7F203F38()
+{
+    if (m_pUnkB8) {
+        m_pUnkB8->RemoveFromParent();
+        if (m_pUnkB8)
+            delete m_pUnkB8;
+        m_pUnkB8 = TNULL;
+    }
+    if (m_pUnkC4) {
+        m_pUnkC4->RemoveFromParent();
+        if (m_pUnkC4)
+            delete m_pUnkC4;
+        m_pUnkC4 = TNULL;
+    }
+    if (m_pUnkBC) {
+        m_pUnkBC->RemoveFromParent();
+        if (m_pUnkBC)
+            delete m_pUnkBC;
+        m_pUnkBC = TNULL;
+    }
+    if (m_pUnkC8) {
+        m_pUnkC8->RemoveFromParent();
+        if (m_pUnkC8)
+            delete m_pUnkC8;
+        m_pUnkC8 = TNULL;
+    }
+}
+
+void TUnk7F203F38::Unk7F204528(TUINT32 a_uiColour)
+{
+    if (m_pUnkB8) {
+        m_uiUnkC0 = a_uiColour;
+        m_pUnkB8->m_oPicture.m_iUnk3C = a_uiColour;
+        m_pUnkB8->m_uiUnk60 = a_uiColour;
+    }
+}
+
+void TUnk7F203F38::Unk7F204548(TUINT32 a_uiColour)
+{
+    if (m_pUnkBC) {
+        m_pUnkBC->m_oPicture.m_iUnk3C = a_uiColour;
+        m_pUnkBC->m_uiUnk60 = a_uiColour;
+    }
+}
+
+void TUnk7F203F38::Unk7F2049D8(TINT a_iRunning)
+{
+    m_pUnkB8->Unk14(a_iRunning, 0, 1);
+    m_pUnkBC->Unk14(a_iRunning, 0, 1);
+}
+
+void TUnk7F203F38::Unk7F204A50(TFLOAT a_fUnk)
+{
+    if (m_pUnkB8)
+        m_pUnkB8->m_fUnk74 = a_fUnk;
+}
+
+void TUnk7F203F38::Unk7F204A64(TFLOAT a_fUnk)
+{
+    if (m_pUnkBC)
+        m_pUnkBC->m_fUnk74 = a_fUnk;
+}
+
+void TUnk7F203F38::Unk7F204A78()
+{
+    if (m_pUnkB8 && m_pUnkBC) {
+        m_pUnkB8->Unk7F20DE58();
+        m_pUnkBC->Unk7F20DE58();
+    }
+}
+
+void TUnk7F203F38::Tick(TFLOAT a_fDeltaTime)
+{
+    TUnk7F20DA24::Tick(a_fDeltaTime);
+}
+
+void TUnk7F203F38::Unk13()
+{
+    if (m_pUnkB8) {
+        m_pUnkB8->m_oPicture.m_iUnk3C = m_uiUnkC0;
+        m_pUnkB8->Unk15(m_pUnkBC->Unk16());
+    }
+}
+
+void TUnk7F203F38::Unk18(TINT a_iActive)
+{
+    if (m_pUnkB8->m_iUnk4C == 0)
+        m_pUnkB8->Unk7F20DC08(a_iActive, 1);
+    if (m_pUnkBC->m_iUnk4C == 0)
+        m_pUnkBC->Unk7F20DC08(a_iActive, 1);
+    if (a_iActive == 0) {
+        m_pUnkB8->Unk7F20DC08(0, 0);
+        m_pUnkBC->Unk7F20DC08(0, 0);
+    }
+}
+
+// ---- TUnk7F204B5C: an animated picture from a material ----
+
+TUnk7F204B5C::TUnk7F204B5C(const TCHAR *a_szName)
+{
+    TUnk7F2AECAC *pEntry = Unk7F2AECAC(a_szName);
+    Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_iUnk2C = 0;
+    m_iUnk30 = 4;
+    Unk7F20E35C(pEntry);
+    m_uiFlags &= ~1;
+}
+
+TUnk7F204B5C::~TUnk7F204B5C()
+{
+}
+
+// ---- TUnk7F204C60: a character's health icon ----
+
+TUnk7F204C60::TUnk7F204C60(ANTCharEntity *a_pOwner, const TCHAR *a_szName, TINT a_iIndex)
+    : TUnk7F203F38((TINT)a_pOwner, a_szName)
+{
+    m_pOwner = a_pOwner;
+    m_iIndex = a_iIndex;
+}
+
+TUnk7F204C60::~TUnk7F204C60()
+{
 }
