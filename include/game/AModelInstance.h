@@ -22,7 +22,7 @@ class TSkeletonInstance;
 // there with no offset (fn_7F05B9F8, the constructor, stores it at 0xB8).
 class AModelInstance {
 public:
-    AModelInstance() __asm__("fn_7F05B9F8");
+    AModelInstance(TUnk7F022F6C *a_pUnk18, TUnk7F2A7624 *a_pTransform, TINT a_iUnk) __asm__("fn_7F05B9F8");
     virtual ~AModelInstance();
 
     TINT IncRefCount() { return m_iRefCount++; }
@@ -47,7 +47,11 @@ public:
     TVector4 m_vUnk60;     // 0x60: the model's aim position
     TVector4 m_vUnk70;     // 0x70: AMultiViewportManager reads these two
     TVector4 m_vUnk80;     // 0x80
-    TUINT8 m_aUnk90[0x28]; // 0x90..0xB7
+    TVector4 *m_pUnk90;    // 0x90: set to 0x20 (the transform object's hook)
+    AModelInstance *m_pUnk94; // 0x94
+    TINT m_aiUnk98[6];     // 0x98..0xAF
+    TFLOAT m_fUnkB0;       // 0xB0
+    TFLOAT m_fUnkB4;       // 0xB4
     // 0xB8: the vtable pointer
 
     // Stores its float on the model and sets a bit in its flags (fn_7F05C5A0).

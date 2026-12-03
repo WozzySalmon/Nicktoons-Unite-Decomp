@@ -2,7 +2,9 @@
 #define GAME_TUNK7F05ABDC_H
 
 #include "toshi/Defines.h"
+#include "game/AModelInstance.h"
 #include "toshi/T2DynamicVector.h"
+#include "toshi/TRef.h"
 #include "toshi/TString8.h"
 #include "toshi/TVector3.h"
 
@@ -16,11 +18,18 @@ class TUnk7F0674F8;
 // address; nothing in the game names it.
 class TUnk7F05ABDC {
 public:
-    TUnk7F05ABDC(TINT a_iFromFile, const TCHAR *a_szFile, const TString8 &a_rName) __asm__("fn_7F05ABDC");
+    TUnk7F05ABDC(TINT a_iFromFile, const TString8 &a_rPath, const TString8 &a_rName) __asm__("fn_7F05ABDC");
     virtual ~TUnk7F05ABDC();
 
     // Makes the short (at most 8 characters) model name out of a path.
     static void Unk7F05B3CC(const TString8 &a_rPath, TString8 &a_rOut) __asm__("fn_7F05B3CC");
+    TUnk7F05ABDC(TINT a_iUnk, const TString8 &a_rPath) __asm__("fn_7F05AD30");
+    // Makes a new model instance of the model and keeps a reference.
+    TRef<AModelInstance> Unk7F05B10C() __asm__("fn_7F05B10C");
+    void Unk7F05B290(AModelInstance *a_pInstance) __asm__("fn_7F05B290");
+    void Unk7F05B5C0(TFLOAT a_fDeltaTime) __asm__("fn_7F05B5C0");
+    void Unk7F05B68C() __asm__("fn_7F05B68C");
+    static TString8 *Unk7F05B4E8(TString8 *a_pOut, const TString8 &a_rPath) __asm__("fn_7F05B4E8");
     TManagedModel *Unk7F05AFAC(TINT a_iUnk, const TString8 &a_rPath) __asm__("fn_7F05AFAC");
     TManagedModel *Unk7F05B034(const TString8 &a_rPath) __asm__("fn_7F05B034");
     void Unk7F05AF0C() __asm__("fn_7F05AF0C");
@@ -29,7 +38,7 @@ public:
     TINT m_iUnk00;                     // 0x0: a running number
     TManagedModel *m_pModel;           // 0x4
     TString8 m_oName;                  // 0x8
-    T2GenericDynamicVector m_oRefs;    // 0x14
+    T2DynamicVector<TRef<AModelInstance> > m_oRefs; // 0x14: vptr at 0x28
     TVector3 m_vUnk2C;                 // 0x2C
     TVector3 m_vUnk38;                 // 0x38
     TINT m_iUnk44;                     // 0x44: a 0x94-byte collision entity
