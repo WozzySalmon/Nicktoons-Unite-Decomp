@@ -87,7 +87,7 @@ void APropTutorial::Unk7F082814(TBOOL a_bOn)
             }
         } else {
             TUnk80195D88::ms_pSingleton->Unk7F1F8718(this);
-            m_pUnk228 = (TUnk7F1F8410 *)a_bOn;
+            m_pUnk228 = (TUnk7F1F8380 *)a_bOn;
 
             if (ms_pUnk80195BB8) {
                 TUnk7F1E8F14 *pObj = &m_oUnk180;

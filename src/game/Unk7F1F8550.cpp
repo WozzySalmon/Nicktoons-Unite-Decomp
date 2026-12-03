@@ -20,7 +20,7 @@ TUnk80195D88::~TUnk80195D88()
 {
 }
 
-TUnk7F1F8410 *TUnk80195D88::Unk7F1F85B4(ANTWorldEntity *a_pEntity, TFLOAT a_fValue)
+TUnk7F1F8380 *TUnk80195D88::Unk7F1F85B4(ANTWorldEntity *a_pEntity, TFLOAT a_fValue)
 {
     TUnk7F1F8380 *pFollower = Unk7F1F8804(a_pEntity);
     if (pFollower == TNULL) {
@@ -51,7 +51,7 @@ TUnk7F1F8410 *TUnk80195D88::Unk7F1F85B4(ANTWorldEntity *a_pEntity, TFLOAT a_fVal
             }
         }
     }
-    return reinterpret_cast<TUnk7F1F8410 *>(pFollower);
+    return pFollower;
 }
 
 void TUnk80195D88::Unk7F1F86D8()

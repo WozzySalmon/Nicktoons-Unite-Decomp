@@ -13,17 +13,6 @@ class ANTWorldEntity;
 class AParticleEmitter;
 class TUnk80195D88;
 
-// A registration created by Unk7F1F85B4: the entity at 0, its effect at 4,
-// and eight flags at 8. APropTutorial keeps the pointer in its 0x228 slot
-// and passes it to the two functions named after their addresses.
-class TUnk7F1F8410 {
-public:
-    void Unk7F1F84D8(TFLOAT a_fValue) __asm__("fn_7F1F84D8");
-    void Unk7F1F8520(TFLOAT a_fValue) __asm__("fn_7F1F8520");
-
-    TUINT8 m_aUnk00[0x30];
-};
-
 // An empty first base: its constructor stores the object in the singleton
 // before anything else and the destructor clears it.
 class TUnk80195D88Singleton {
@@ -43,7 +32,9 @@ public:
     // Gives a_pEntity a follower (or finds the one it has) and starts the
     // effect if needed. Returns the follower (really a TUnk7F1F8380), or 0 if
     // all eight are taken.
-    TUnk7F1F8410 *Unk7F1F85B4(ANTWorldEntity *a_pEntity, TFLOAT a_fValue) __asm__("fn_7F1F85B4");
+    // Gives the entity a follower particle (its own if it has one) and
+    // returns the follower.
+    TUnk7F1F8380 *Unk7F1F85B4(ANTWorldEntity *a_pEntity, TFLOAT a_fValue) __asm__("fn_7F1F85B4");
     // Moves every follower's particle to its entity.
     void Unk7F1F86D8() __asm__("fn_7F1F86D8");
     // Takes a_pEntity's follower away and stops the effect when none is left.

@@ -52,7 +52,7 @@ public:
     TVector4 m_vUnk210;             // 0x210
     TFLOAT m_fUnk220;               // 0x220
     ANTWorldEntity *m_pUnk224;      // 0x224: the entity under the question mark
-    TUnk7F1F8410 *m_pUnk228;        // 0x228: its registration with TUnk80195D88
+    TUnk7F1F8380 *m_pUnk228;        // 0x228: its follower particle from TUnk80195D88
     TUINT8 m_aUnk22C[4];            // 0x22C..0x22F
 };
 
