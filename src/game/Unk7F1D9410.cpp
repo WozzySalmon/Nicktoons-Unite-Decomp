@@ -3,9 +3,31 @@
 
 #include <new>
 #include "toshi/T2GlobalAllocator.h"
+#include "toshi/TPString8.h"
+#include "game/AParticle.h"
+#include "game/AAnimationBreakpointParticles.h"
+#include "game/TUnk8019599C.h"
+#include "game/TUnk7F05EF50.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TMath.h"
 #include "game/TUnk7F1D9410.h"
 
 extern T2GlobalAllocator lbl_80197624;
+extern TPString8 lbl_80196FAC __asm__("lbl_80196FAC");
+extern TPString8 lbl_80196FB0 __asm__("lbl_80196FB0");
+extern TPString8 lbl_80196FB4 __asm__("lbl_80196FB4");
+extern TPString8 lbl_80196FB8 __asm__("lbl_80196FB8");
+extern TPString8 lbl_80196FBC __asm__("lbl_80196FBC");
+extern TUnk8019599C *lbl_8019599C __asm__("lbl_8019599C");
+extern const TFLOAT lbl_8009AC5C;
+extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+void Unk7F05D374(AModelInstance *a_pModel) __asm__("fn_7F05D374");
+extern const TFLOAT lbl_801984D0;
+
+static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
+{
+    return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
+}
 
 // fn_7F08FDEC is the original's Clear for this list.
 template <>
@@ -81,7 +103,7 @@ void TUnk7F1D9754::Unk7F1D9C68()
         m_aGlows[i].Unk7F1DA56C();
     for (TINT i = 0; i < 4; i++) {
         for (TINT j = 0; j < 4; j++)
-            m_aRows[i].m_aRings[j].Unk7F1DAA84();
+            m_aRings[i][j].Unk7F1DAA84();
     }
 }
 
@@ -98,8 +120,8 @@ TUnk7F1D9EBC *TUnk7F1D9754::Unk7F1D9CE4()
 TUnk7F1DA5E4 *TUnk7F1D9754::Unk7F1D9D18(TINT a_iRow)
 {
     for (TINT i = 0; i < 4; i++) {
-        if (m_aRows[a_iRow].m_aRings[i].m_fTimer <= 0.0f)
-            return &m_aRows[a_iRow].m_aRings[i];
+        if (m_aRings[a_iRow][i].m_fTimer <= 0.0f)
+            return &m_aRings[a_iRow][i];
     }
     return TNULL;
 }
@@ -117,8 +139,8 @@ TUnk7F1D9EBC *TUnk7F1D9754::Unk7F1D9D60(TINT a_iKey)
 TUnk7F1DA5E4 *TUnk7F1D9754::Unk7F1D9DA0(TINT a_iKey, TINT a_iRow)
 {
     for (TINT i = 0; i < 4; i++) {
-        if (!(m_aRows[a_iRow].m_aRings[i].m_fTimer <= 0.0f) && a_iKey == m_aRows[a_iRow].m_aRings[i].m_iKey)
-            return &m_aRows[a_iRow].m_aRings[i];
+        if (!(m_aRings[a_iRow][i].m_fTimer <= 0.0f) && a_iKey == m_aRings[a_iRow][i].m_iKey)
+            return &m_aRings[a_iRow][i];
     }
     return TNULL;
 }
@@ -130,7 +152,7 @@ void TUnk7F1D9754::Unk7F1D9B38(TFLOAT a_fDeltaTime)
     for (TINT i = 0; i < 4; i++) {
         TBOOL bActive = TFALSE;
         for (TINT j = 0; j < 4; j++) {
-            if (m_aRows[i].m_aRings[j].Unk7F1DA820(a_fDeltaTime))
+            if (m_aRings[i][j].Unk7F1DA820(a_fDeltaTime))
                 bActive = TTRUE;
         }
         if (!bActive && m_apUnk04[i] != TNULL) {
@@ -149,6 +171,258 @@ void TUnk7F1D9754::Unk7F1D9B38(TFLOAT a_fDeltaTime)
         if (!bInUse) {
             m_pUnk14->m_pUnkC->m_pUnk0->Unk7F22CF78();
             m_pUnk14 = TNULL;
+        }
+    }
+}
+
+void TUnk7F1D9754::Unk7F1D9898(TINT a_iKey, TINT a_iRow, TINT a_bUnk)
+{
+    TUnk7F1DA5E4 *pRing = Unk7F1D9DA0(a_iKey, a_iRow);
+    if (pRing == TNULL) {
+        pRing = Unk7F1D9D18(a_iRow);
+        if (pRing != TNULL) {
+            if (m_apUnk04[a_iRow] == TNULL) {
+                TPString8 aNames[4] = {lbl_80196FB8, lbl_80196FB0, lbl_80196FBC, lbl_80196FB4};
+                AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                    aNames[a_iRow], TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+                if (pSystem != TNULL)
+                    m_apUnk04[a_iRow] = pSystem->Unk7F22CE88(aNames[a_iRow]);
+            }
+            if (m_pUnk14 == TNULL) {
+                AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                    lbl_80196FAC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+                if (pSystem != TNULL)
+                    m_pUnk14 = pSystem->Unk7F22CE88(lbl_80196FAC);
+            }
+            if (m_apUnk04[a_iRow] != TNULL && m_pUnk14 != TNULL) {
+                AParticle *pUnk1;
+                AParticle *pUnk2;
+                AParticle *pUnk3;
+                pUnk1 = m_pUnk14->Unk7F233D80();
+                pUnk2 = m_apUnk04[a_iRow]->Unk7F233D80();
+                pUnk3 = m_apUnk04[a_iRow]->Unk7F233D80();
+                if (pUnk1 != TNULL) {
+                    if (pUnk2 == TNULL || pUnk3 == TNULL) {
+                        pUnk1->Reset();
+                    } else {
+                        TFLOAT fUnk = a_bUnk != 0 ? lbl_8019599C->m_pUnk34->m_fUnk0C : lbl_8009AC5C;
+                        pRing->Unk7F1DA6C0(a_iKey, pUnk1, pUnk2, pUnk3, fUnk);
+                        return;
+                    }
+                }
+                if (pUnk2 != TNULL)
+                    pUnk2->Reset();
+                if (pUnk3 != TNULL)
+                    pUnk3->Reset();
+            }
+        }
+    } else {
+        pRing->Unk7F1DA7D0();
+    }
+}
+
+// Spins a particle about z, unless its flags say it has its own orientation.
+static inline void SetRotation(AParticle *a_pParticle, TFLOAT a_fAngle)
+{
+    TUINT32 uiFlags = a_pParticle->m_uiUnk68;
+    if (uiFlags & 0x1) {
+        a_pParticle->m_vUnk40.z = a_fAngle;
+    } else if (!(uiFlags & 0x4)) {
+        a_pParticle->m_vUnk40.z = a_fAngle;
+        a_pParticle->m_vUnk40.y = 0.0f;
+        a_pParticle->m_vUnk40.x = 0.0f;
+    }
+}
+
+TUnk7F1DA5E4::TUnk7F1DA5E4()
+    : m_fTimer(0.0f)
+    , m_oUnk1C(0.0f)
+    , m_oUnk60(0.0f)
+{
+    for (TINT i = 2; i >= 0; i--)
+        m_apUnk04[i] = TNULL;
+    m_fUnk10 = 0.0f;
+    m_oUnk1C.Unk7F1E4F90(8.0f, 1.0f);
+    m_oUnk1C.Unk7F1E4F90(-40.0f, 0.0f);
+    m_oUnk60.Unk7F1E4F90(10.0f, 1.0f);
+    m_oUnk60.Unk7F1E4F90(-20.0f, 0.0f);
+}
+
+void TUnk7F1DA5E4::Unk7F1DA7D0()
+{
+    m_fTimer = 0.175f;
+    m_fUnk18 = 2.3f;
+    m_oUnk1C.Unk7F1E5038();
+    m_oUnk60.Unk7F1E5038();
+}
+
+void TUnk7F1DA5E4::Unk7F1DA6C0(TINT a_iKey, AParticle *a_pUnk1, AParticle *a_pUnk2, AParticle *a_pUnk3, TFLOAT a_fUnk)
+{
+    m_apUnk04[1] = a_pUnk2;
+    m_apUnk04[2] = a_pUnk3;
+    m_fTimer = 0.175f;
+    m_fUnk18 = 2.3f;
+    m_iKey = a_iKey;
+    m_apUnk04[0] = a_pUnk1;
+    m_fUnkA4 = a_fUnk;
+    a_pUnk1->m_fUnk5C = a_fUnk * 2.3f;
+    m_apUnk04[1]->m_fUnk5C = m_fUnk18 * a_fUnk;
+    m_apUnk04[2]->m_fUnk5C = a_fUnk * 1.6f;
+    TVector4 vColour;
+    Unk7F07F95C(a_iKey, &vColour);
+    static TUINT32 s_uiColour = MakeColour(0xFF, 0xFF, 0xFF, 0x00);
+    for (TINT i = 0; i < 3; i++) {
+        m_apUnk04[i]->m_vUnk10 = vColour;
+        m_apUnk04[i]->m_uiColour = s_uiColour;
+    }
+    m_oUnk1C.Unk7F1E5038();
+    m_oUnk60.Unk7F1E5038();
+}
+
+void TUnk7F1DA5E4::Unk7F1DAA84()
+{
+    if (!(m_fTimer <= 0.0f)) {
+        TVector4 vColour;
+        Unk7F07F95C(m_iKey, &vColour);
+        for (TINT i = 0; i < 3; i++)
+            m_apUnk04[i]->m_vUnk10 = vColour;
+    }
+}
+
+TINT TUnk7F1DA5E4::Unk7F1DA820(TFLOAT a_fDeltaTime)
+{
+    if (m_fTimer <= 0.0f)
+        return 0;
+    m_fTimer -= a_fDeltaTime;
+    if (!(m_fTimer > 0.0f)) {
+        for (TINT i = 0; i < 3; i++) {
+            m_apUnk04[i]->Reset();
+            m_apUnk04[i] = TNULL;
+        }
+        return 0;
+    }
+    m_fUnk18 = a_fDeltaTime * -4.2f + m_fUnk18;
+    m_apUnk04[0]->m_fUnk5C = m_fUnk18 * m_fUnkA4;
+    TUnk7F1E4F50 *pFirst = &m_oUnk1C;
+    TUnk7F1E4F50 *pSecond = &m_oUnk60;
+    m_apUnk04[1]->m_fUnk5C = m_fUnk18 * m_fUnkA4;
+    pFirst->Unk7F1E504C(a_fDeltaTime);
+    TFLOAT fValue = pFirst->m_fUnk38;
+    TMath::Clip(fValue, 0.0f, 1.0f);
+    TFLOAT fScale = 255.0f;
+    TINT iMask = 0xFFFFFF00;
+    TINT iColour = (TINT)(fValue * fScale) | iMask;
+    m_apUnk04[0]->m_uiColour = iColour;
+    m_apUnk04[1]->m_uiColour = iColour;
+    pSecond->Unk7F1E504C(a_fDeltaTime);
+    fValue = pSecond->m_fUnk38;
+    TMath::Clip(fValue, 0.0f, 1.0f);
+    m_apUnk04[2]->m_uiColour = (TINT)(fValue * fScale) | iMask;
+    TFLOAT fAngle = a_fDeltaTime * 0.5f + m_fUnk10;
+    m_fUnk10 = fAngle;
+    if (!(lbl_801984D0 > fAngle)) {
+        do {
+            fAngle -= lbl_801984D0;
+        } while (lbl_801984D0 <= fAngle);
+        m_fUnk10 = fAngle;
+    }
+    SetRotation(m_apUnk04[0], m_fUnk10);
+    SetRotation(m_apUnk04[1], m_fUnk10);
+    SetRotation(m_apUnk04[2], -m_fUnk10);
+    return 1;
+}
+
+TUnk7F1D9EBC::TUnk7F1D9EBC()
+    : m_iKey(0)
+    , m_fTimer(0.0f)
+    , m_oUnk08(0.5f)
+    , m_oUnk4C(0.0f)
+    , m_oUnk90(1.0f)
+    , m_oUnkD4(0.0f)
+{
+    {
+        TUnk7F05EF50 *pManager = lbl_801958A0;
+        TString8 oName("fx_phaseglow", 0);
+        m_apModels[0] = pManager->Unk7F05F25C(oName);
+    }
+    {
+        TUnk7F05EF50 *pManager = lbl_801958A0;
+        TString8 oName("fx_phaseglowadd", 0);
+        m_apModels[1] = pManager->Unk7F05F25C(oName);
+    }
+    for (TINT i = 0; i < 2; i++) {
+        m_apModels[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_apModels[i]->m_uiUnk14 |= 0x10;
+        m_apModels[i]->Unk7F05C808();
+        m_apModels[i]->Unk7F05CD80(1);
+        m_apModels[i]->Unk7F05C010(0);
+        Unk7F05D374(m_apModels[i]);
+    }
+    m_oUnk08.Unk7F1E4F90(30.3f, 2.5f);
+    m_oUnk08.Unk7F1E4F90(-7.58f, 0.5f);
+    m_oUnk08.Unk7F1E4F90(-2.94f, 0.0f);
+    m_oUnk4C.Unk7F1E4F90(1.52f, 0.1f);
+    m_oUnk4C.Unk7F1E4F90(7.2f, 2.0f);
+    m_oUnk4C.Unk7F1E4F90(5.88f, 3.0f);
+    m_oUnk90.Unk7F1E4F90(2.72f, 1.5f);
+    m_oUnk90.Unk7F1E4F90(-4.0f, 0.5f);
+    m_oUnkD4.Unk7F1E4F90(5.38f, 0.99f);
+    m_oUnkD4.Unk7F1E4F90(0.125f, 1.0f);
+    m_oUnkD4.Unk7F1E4F90(-5.88f, 0.0f);
+}
+
+void TUnk7F1D9EBC::Unk7F1DA2C8()
+{
+    m_fTimer = 0.5f;
+    m_oUnk08.Unk7F1E5038();
+    m_oUnk4C.Unk7F1E5038();
+    m_oUnk90.Unk7F1E5038();
+    m_oUnkD4.Unk7F1E5038();
+    m_apModels[1]->Unk7F05C010(0);
+}
+
+TUnk7F1D9EBC::~TUnk7F1D9EBC()
+{
+    for (TINT i = 0; i < 2; i++) {
+        lbl_801958A0->Unk7F05F410(m_apModels[i]);
+        m_apModels[i] = TNULL;
+    }
+}
+
+TUnk7F1D9754::~TUnk7F1D9754() {}
+
+void TUnk7F1D9EBC::Unk7F1DA1A4(TINT a_iKey)
+{
+    TUnk7F1E4F50 *pFirst = &m_oUnk08;
+    m_iKey = a_iKey;
+    m_fTimer = 0.5f;
+    pFirst->Unk7F1E5038();
+    TUnk7F1E4F50 *pSecond = &m_oUnk4C;
+    pSecond->Unk7F1E5038();
+    m_oUnk90.Unk7F1E5038();
+    m_oUnkD4.Unk7F1E5038();
+    TVector4 vColour;
+    Unk7F07F95C(a_iKey, &vColour);
+    m_apModels[0]->Unk7F05BEC0(vColour);
+    m_apModels[0]->Unk7F05C5A0(1.0f);
+    TFLOAT fFirst = pFirst->m_fUnk38;
+    TMath::Clip(fFirst, 0.001f, 3.0f);
+    TFLOAT fSecond = pSecond->m_fUnk38;
+    TMath::Clip(fSecond, 0.001f, 3.0f);
+    TVector4 vScale(fFirst, 1.0f, fSecond, 1.0f);
+    m_apModels[0]->m_vUnk20 = vScale;
+    m_apModels[0]->Unk7F05C010(1);
+    m_apModels[1]->Unk7F05C010(0);
+}
+
+void TUnk7F1D9EBC::Unk7F1DA56C()
+{
+    if (!(m_fTimer <= 0.0f)) {
+        TVector4 vColour;
+        Unk7F07F95C(m_iKey, &vColour);
+        for (TINT i = 0; i < 2; i++) {
+            m_apModels[i]->Unk7F05BEC0(vColour);
+            m_apModels[i]->Unk7F05D8B4();
         }
     }
 }
