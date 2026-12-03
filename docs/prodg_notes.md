@@ -403,6 +403,19 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   its first use in the `.cpp`.
 - **Indexed stores:** `p[i] = x` gives `stwx rX, idx, base` (index first);
   `T **pSlot = p + i; *pSlot = x` gives `stwx rX, base, idx`.
+- **`subfic r0,rX,0 ; adde rY,r0,rX`** is `rX == 0` (m2c prints it as
+  `(0 - x) + x + carry`); `xori r3,r3,1` after a call is `== 0` of a 0/1 value.
+- **State range tests:** "state in 0-2 or 15-16" written as `a >= 0 && (a <= 2 ||
+  (a <= 0x10 && a >= 0xF))` is merged into an unsigned range compare; a
+  `switch (state) { case 0: case 1: case 2: case 15: case 16: return 1; }` gives
+  the original's separate compares.
+- **Stores of constants** to different fields come out in an order unrelated to
+  the source (the scheduler reorders them); search the permutations of the
+  statements (4 statements: 24 compiles) before giving up on a store-order
+  difference.
+- **Virtuals read r4/r5 that the callers never set:** write the function as a
+  free function with the `__asm__` label and parameters, and keep the member
+  declaration without them.
 - **Float `> 0` with the zero case out of line:** `if (!(a <= 0.0f)) {compute}
   else {zero}` gives `cror un,eq,lt ; bso zero` with the computation inline.
 

@@ -19,10 +19,12 @@
 #include "game/AAbilityPod.h"
 #include "game/APlayerInputComponent.h"
 #include "game/APlayerBehaviour.h"
+#include "game/AGndMotorComponent.h"
 #include "game/ARandom.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk80195718.h"
 #include "game/AEntityHash.h"
+#include "game/TUnk7F0A8010.h"
 #include "game/APropWater.h"
 #include "game/APropInteractable.h"
 #include "game/APropDoor.h"
@@ -88,6 +90,8 @@ void Unk7F1EB01C(void *a_pUnk) __asm__("fn_7F1EB01C");
 extern TFLOAT lbl_80195A38 __asm__("lbl_80195A38");
 // The original's callers leave the argument of these virtuals in r4; their
 // code reads it, so they are written as functions that take it.
+TINT Unk7F0A5740Impl(APlayerEntity *a_pPlayer, TVector4 *a_pPlanes, TINT a_iCount) __asm__("fn_7F0A5740");
+TINT Unk7F28DF50(TVector4 *a_pPoint, TVector4 *a_pPlane) __asm__("fn_7F28DF50");
 void Unk7F0A2D5CImpl(APlayerEntity *a_pPlayer, TINT a_iUnk) __asm__("fn_7F0A2D5C");
 void Unk7F0A2DE0Impl(APlayerEntity *a_pPlayer, TINT a_iPlayer) __asm__("fn_7F0A2DE0");
 TINT Unk7F09D14CImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry) __asm__("fn_7F09D14C");
@@ -718,6 +722,109 @@ void APlayerEntity::Unk7F0A706C()
     m_fUnk534 = 5.0f;
 }
 
+void APlayerEntity::Unk7F0A0190(TINT a_iUnk)
+{
+    TINT bBusy = 0;
+    if (m_iUnk2F8 != 0 || m_iUnk2E8 != 0 || lbl_80195A0C != 0) {
+        bBusy = 1;
+    }
+    if (bBusy != 1 || a_iUnk >= 0) {
+        m_iUnk2F4 += a_iUnk;
+        if (a_iUnk <= 0 && m_iUnk500 == 1) {
+            m_iUnk500 = 0;
+        }
+    }
+}
+
+TBOOL APlayerEntity::Unk7F0A0334(TINT a_iOn)
+{
+    if (a_iOn != 1) {
+        m_fUnk300 = 0.0f;
+        if (m_iUnk2F8 == 1) {
+            m_iUnk2F8 = a_iOn;
+            return 1;
+        }
+    } else {
+        m_fUnk300 = m_fUnk2FC;
+    }
+    m_iUnk2F8 = a_iOn;
+    return 0;
+}
+
+TBOOL APlayerEntity::Unk7F0A0374(TINT a_iOn)
+{
+    TFLOAT fValue;
+    if (a_iOn == 1) {
+        fValue = m_fUnk308;
+    } else {
+        fValue = 0.0f;
+    }
+    m_fUnk30C = fValue;
+    if (m_iUnk304 == 1 && a_iOn == 0) {
+        m_iUnk304 = a_iOn;
+        return 1;
+    }
+    m_iUnk304 = a_iOn;
+    return 0;
+}
+
+void APlayerEntity::Unk7F0A6998(ANTCharEntity *a_pTarget)
+{
+    m_pUnk51C->Unk7F0A8094(a_pTarget);
+}
+
+void APlayerEntity::Unk7F0A69BC(ANTWorldEntity *a_pOwner)
+{
+    m_pUnk51C->Unk7F0A8144(a_pOwner);
+}
+
+TINT APlayerEntity::Unk7F0A69E0()
+{
+    return m_pUnk51C->Unk7F0A7104();
+}
+
+void *APlayerEntity::Unk7F0A6A04(ANTCharEntity *a_pTarget)
+{
+    return m_pUnk51C->Unk7F0A80D0(a_pTarget);
+}
+
+TINT TUnk7F0A8010::Unk7F0A7104()
+{
+    return m_iUnk00;
+}
+
+// Slot 135.
+void *APlayerEntity::Unk7F079814()
+{
+    AGndMotorComponent *pMotor = (AGndMotorComponent *)AGndMotorComponent::ms_oClass.CreateObject();
+    pMotor->Unk10(this);
+    pMotor->m_pUnk0C = this;
+    pMotor->InsertAfter(&m_oRoot);
+    m_oComponents.Unk7F074AB4(pMotor);
+    m_oComponents.m_pMotor->Unk19(7.0f);
+    return FindComponent<AMotorComponent>();
+}
+
+TINT APlayerEntity::Unk7F0A6F0C()
+{
+    return Unk7F0A5660()->Unk7F1ED4DC();
+}
+
+// Slot 21: tests the player's position against a_iCount planes (the original
+// reads r4 and r5, which its callers don't set).
+TINT Unk7F0A5740Impl(APlayerEntity *a_pPlayer, TVector4 *a_pPlanes, TINT a_iCount)
+{
+    TINT i = 0;
+    TVector4 vPosition = a_pPlayer->Unk7F0847A8();
+    TVector4 vExtent = *a_pPlayer->Unk7F084640();
+    for (; i < a_iCount; i++) {
+        if (Unk7F28DF50(&vPosition, a_pPlanes + i) == -1) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
 // The inline callback functions.
 inline TBOOL TUnk7F0A77A4::Unk1(ANTWorldEntity *a_pEntity)
 {
@@ -840,4 +947,18 @@ inline TBOOL TUnk7F0A7C68::Unk1(ANTWorldEntity *a_pEntity)
         bResult = a_pEntity->GetClass()->IsA(pClass);
     }
     return bResult;
+}
+
+// Slot 14.
+void APlayerEntity::Unk7F084118(const TVector4 &a_rcPosition)
+{
+    if (m_iUnk344 == 1) {
+        TVector4 vOffset = m_vUnk370 - m_vTranslation;
+        vOffset.y += m_vUnk360.y;
+        TVector4 vNew = a_rcPosition - vOffset;
+        ANTWorldEntityAnimated::Unk7F084118(vNew);
+        Unk7F09F0B0(0);
+    } else {
+        ANTWorldEntityAnimated::Unk7F084118(a_rcPosition);
+    }
 }

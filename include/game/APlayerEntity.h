@@ -11,6 +11,7 @@ class TUnk7F1E6BEC;
 class APropBomb;
 class AAnimationBreakpoint;
 class TUnk7F01DBCC;
+class TUnk7F0A8010;
 
 // A player entity (0x540 bytes; its unit is game/Unk7F09B16C.cpp, its
 // constructor fn_7F09B190). Its own virtual functions, after
@@ -77,6 +78,8 @@ public:
 
     void Unk7F0A0190(TINT a_iUnk) __asm__("fn_7F0A0190");
     void Unk7F0A43BC() __asm__("fn_7F0A43BC");
+    TBOOL Unk7F0A0334(TINT a_iOn) __asm__("fn_7F0A0334");
+    TBOOL Unk7F0A0374(TINT a_iOn) __asm__("fn_7F0A0374");
     void Unk7F0A4FAC() __asm__("fn_7F0A4FAC");
     void Unk7F0A62F0(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F0A62F0");
     static void Unk7F0A43C8(void *a_pUnk, TINT a_iSound, void *a_pPlayer) __asm__("fn_7F0A43C8");
@@ -260,7 +263,7 @@ public:
     void *m_pUnk510;                 // 0x510
     TUINT8 m_aUnk514[0x518 - 0x514]; // 0x514..0x517
     TFLOAT m_fUnk518;                // 0x518
-    void *m_pUnk51C;                 // 0x51C
+    TUnk7F0A8010 *m_pUnk51C;         // 0x51C
     TFLOAT m_fUnk520;                // 0x520
     TINT m_iUnk524;                  // 0x524
     TUINT32 m_uiFlags528;            // 0x528: set by AHardDeathZone
