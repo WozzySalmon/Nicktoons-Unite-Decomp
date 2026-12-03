@@ -196,12 +196,10 @@ TBOOL AProjectileFreezeRay::Unk7F182A04(const TVector4 &a_rUnk10, TVector4 &a_rO
     oQuery.m_pOwner = this;
     if (TUnk801958E8::ms_pSingleton->Unk7F063540(a_rUnk10, TVector4::VEC_POSY, fDistance2,
                     &oHits, m_pUnk40->m_pUnk20, &oQuery, 1, -0xB1, 0x27) != 0) {
-        TUnk7F0649Iterator oCur;
-        TUnk7F0649Iterator oEnd;
-        Unk7F0649E0(&oCur, &oHits);
-        Unk7F0649F4(&oEnd, &oHits);
-        if (oCur.m_iUnk0 != oEnd.m_iUnk0 || oCur.m_pUnk4 != oEnd.m_pUnk4) {
-            TUnk7F0649Hit *pHitData = &((TUnk7F0649Node *)oCur.m_pUnk4)[oCur.m_iUnk0].m_oHit;
+        TUnk7F063540HitsIterator oCur = oHits.Begin();
+        TUnk7F063540HitsIterator oEnd = oHits.End();
+        if (oCur.m_iIndex != oEnd.m_iIndex || oCur.m_pHits != oEnd.m_pHits) {
+            TUnk7F0649Hit *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
             TVector4 vNormal;
             vNormal = Unk7F067D3C(pHitData);
             TVector4 vOffset = TVector4::VEC_POSY * fDistance2;
