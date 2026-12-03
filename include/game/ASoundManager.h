@@ -1,24 +1,125 @@
 #ifndef GAME_ASOUNDMANAGER_H
 #define GAME_ASOUNDMANAGER_H
 
+#include "toshi/TTask.h"
+#include "toshi/T2DList.h"
+#include "toshi/THPTimer.h"
+#include "toshi/TEvent.h"
 #include "toshi/TPString8.h"
+#include "toshi/T2Map.h"
+#include "toshi/TBitArray.h"
 #include "toshi/TVector3.h"
 #include "toshi/TVector4.h"
 
-// The sound manager (game/Unk7F037D6C.cpp), which is still the original's
-// code. Only the functions this unit needs are declared; their names are
-// unknown, so they keep their addresses.
-class ASoundManager {
+// Four words the sound functions pass by value (fn_7F03CC28, fn_7F03CC8C):
+// the first is unused, the other three go to the sound's extra fields.
+struct TSoundExtra {
+    TINT m_i0;
+    TINT m_i1;
+    TINT m_i2;
+    TINT m_i3;
+};
+
+// Twelve ints and how many are used (0x34 bytes).
+struct TSoundIntArray {
+    TINT m_iCount;       // 0x0
+    TINT m_aItems[12];   // 0x4
+};
+
+// A sound's tracks: up to twelve, each an int and its own int array.
+struct TSoundTrackArray {
+    struct Track {
+        TINT m_iUnk0;
+        TSoundIntArray m_oUnk4;
+    };
+
+    TINT m_iCount;       // 0x0
+    Track m_aTracks[12]; // 0x4
+};
+
+// A sound definition (0x348 bytes, 0x2B3 of them in the manager): its node
+// links it into the list of the group it belongs to.
+struct ASoundDef {
+    T2GenericDList::Node m_oNode;   // 0x0
+    TUINT32 m_uiFlags;              // 0x8 (4: positional, 8: has a length, 0x10: ...)
+    TPString8 m_strName;            // 0xC
+    TINT m_iGroup;                  // 0x10, the index of its group (0x1C bytes each)
+    TINT m_iUnk14;                  // 0x14
+    TFLOAT m_fUnk18;                // 0x18
+    TUINT8 m_aUnk1C[0x14];          // 0x1C, a T2DynamicVector of 0x30-byte items
+    TSoundIntArray m_oUnk30;        // 0x30
+    TSoundTrackArray m_oTracks;     // 0x64
+    TBitArray m_oUnk308;            // 0x308
+    TUINT8 m_aUnk314[0x348 - 0x314];
+};
+
+// A list of sound indices (a node holds an int: 0xC bytes), whose nodes come
+// from the pool behind it. Its functions are template copies in this unit.
+struct TSoundIndexList {
+    void Push(const TINT &a_riIndex) __asm__("fn_7F0417F4");
+    // Gives every node back to a_pPool.
+    void Clear() __asm__("fn_7F041524");
+
+    T2GenericDList::Node m_oRoot; // 0x0
+    T2Allocator *m_pAllocator;    // 0x8
+};
+
+// A group of sounds (the volume of "InGame" or "Music"): 0x1C bytes.
+struct ASoundGroup {
+    TINT m_iUnk0;                   // 0x0
+    TINT m_iUnk4;                   // 0x4
+    TINT m_iUnk8;                   // 0x8
+    TFLOAT m_fVolume;               // 0xC
+    TFLOAT m_fUnk10;                // 0x10
+    T2GenericDList::Node m_oVoices; // 0x14, its playing voices
+};
+
+// A playing voice (0x360 bytes, 128 of them in the manager).
+struct ASoundVoice {
+    T2GenericDList::Node m_oNode; // 0x0
+    TINT m_iUnk8;                 // 0x8, 1 while the voice is in use
+    TINT m_iUnkC;                 // 0xC
+    TINT m_iUnk10;                // 0x10
+    TFLOAT m_fUnk14;              // 0x14, the start time
+    ASoundDef *m_pSound;          // 0x18
+    TFLOAT m_fUnk1C;              // 0x1C
+    TINT m_iUnk20;                // 0x20
+    TUINT8 m_aUnk24[0xC];         // 0x24
+    TVector4 m_vPosition;         // 0x30
+    TFLOAT m_fVolume;             // 0x40
+    TFLOAT m_fPitch;              // 0x44
+    TINT m_iUnk48;                // 0x48
+    T2GenericDList::Node m_oUnk4C; // 0x4C, the sounds it plays
+    TUINT8 m_aUnk54[0x360 - 0x54];
+};
+
+// The sound manager (game/Unk7F037D6C.cpp), a task of 0xAAF5C bytes. Its
+// layout is only partly known: the 0x2B3 sound definitions (0x348 bytes
+// each) start at 0xB4, the 128 playing voices (0x360 bytes each) at
+// 0x8DC50. Functions this unit doesn't write yet are the original's code;
+// their names are unknown, so they keep their addresses.
+class ASoundManager : public TTask {
+    TDECLARE_CLASS();
+
 public:
-    // The real class has a vtable; only slot 7 (the update) is used here.
-    virtual void Unk0();
-    virtual void Unk1();
-    virtual void Unk2();
-    virtual void Unk3();
-    virtual void Unk4();
-    virtual void Unk5();
-    virtual void Unk6();
-    virtual void Update(TFLOAT a_fDeltaTime);
+    typedef T2Map<TPString8, TINT, TPString8::Comparator> NameMap;
+
+    virtual ~ASoundManager();
+    virtual TBOOL Reset();
+    virtual TBOOL OnCreate();
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnDestroy();
+    virtual void OnChildDied(TClass *a_pClass, TTask *a_pDeletedTask);
+    virtual void OnDeactivate();
+    // Slot 15, after TTask's: calls Unk7F03E1AC with the opposite.
+    virtual void Unk15(TBOOL a_bUnk);
+
+    // The listener's callback (TKernelInterface's event).
+    static TBOOL Unk7F03B770(void *a_pCaller, void *a_pOwner, void *a_pData) __asm__("fn_7F03B770");
+    void Unk7F03E1AC(TINT a_iUnk) __asm__("fn_7F03E1AC");
+
+    // The update, as the pause screens call it.
+    void Update(TFLOAT a_fDeltaTime) { OnUpdate(a_fDeltaTime); }
 
     TINT Unk7F03CA00(const TPString8 &a_rName) __asm__("fn_7F03CA00");
     // Returns the sound handle, or -1 (AFxTorch stores the result).
@@ -52,16 +153,59 @@ public:
     void Unk7F03E060(const TPString8 &a_rName, TINT a_iUnk) __asm__("fn_7F03E060");
 
     // Plays front-end sound a_iSound with a volume and a pitch (fn_7F03CCBC).
-    void Unk7F03CCBC(TINT a_iSound, TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TFLOAT a_fVolume, TFLOAT a_fPitch) __asm__("fn_7F03CCBC");
+    TINT Unk7F03CCBC(TINT a_iSound, TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TFLOAT a_fVolume, TFLOAT a_fPitch) __asm__("fn_7F03CCBC");
     // Sets the music mode (fn_7F03FD24).
     void Unk7F03FD24(TINT a_iMode) __asm__("fn_7F03FD24");
+    void Unk7F03FD90() __asm__("fn_7F03FD90");
+    TBOOL Unk7F03FC54() __asm__("fn_7F03FC54");
 
     // The music mode (4: menu music?, 2: ...), 0xAAF24 into the manager.
-    TINT GetMusicMode() { return *(TINT *)((TUINT8 *)this + 0xAAF24); }
+    TINT GetMusicMode() { return m_iMusicMode; }
+
+    TINT Unk7F03CC28(TINT a_iSound, TSoundExtra a_oExtra) __asm__("fn_7F03CC28");
+    TINT Unk7F03CC8C(TINT a_iSound, TINT a_i0, TSoundExtra a_oExtra, TFLOAT a_fVolume, TFLOAT a_fPitch) __asm__("fn_7F03CC8C");
+    TBOOL Unk7F03E3B8() __asm__("fn_7F03E3B8");
+    void Unk7F03D31C(TINT a_iSound, TFLOAT a_fVolume, TFLOAT a_fTime) __asm__("fn_7F03D31C");
+    void Unk7F03D790(TINT a_iSound, TFLOAT a_fPitch, TFLOAT a_fTime) __asm__("fn_7F03D790");
+    void Unk7F03D0A0(TINT a_iSound, TFLOAT a_fTime) __asm__("fn_7F03D0A0");
 
     // sdata2 constant used by the sequence sound restart; another unit owns it.
     static const TFLOAT ms_fVolume3 __asm__("lbl_80197C6C");
     static ASoundManager *ms_pSingleton __asm__("lbl_80195730");
+    static TINT ms_iUnk80195738 __asm__("lbl_80195738");
+
+    TUINT32 m_uiUnk20;                  // 0x20, the singleton base's slot
+    TUINT8 m_aPools[0x60];              // 0x24, four object pools of 0x18 bytes
+    NameMap m_oNameMap;                 // 0x84, sound name to sound index
+    NameMap m_oGroupMap;                // 0x9C, group name to group index
+    ASoundDef m_aSounds[0x2B3];         // 0xB4
+    TUINT32 m_uiUnk8DC0C;
+    TVector4 m_vUnk8DC10[4] __attribute__((aligned(16))); // 0x8DC10: the original's TVector4 is 16-aligned
+    ASoundVoice m_aVoices[128];         // 0x8DC50
+    T2GenericDList::Node m_oUnkA8C50;   // 0xA8C50
+    ASoundGroup m_aGroups[16];          // 0xA8C58
+    TSoundIndexList m_oUnkA8E18;        // 0xA8E18
+    TUINT8 m_aUnkA8E24[0xAAEB0 - 0xA8E24];
+    TINT m_iUnkAAEB0;                   // 0xAAEB0, the voice last handed out
+    T2GenericDList::Node m_oUnkAAEB4;   // 0xAAEB4
+    THPTimer m_oTimer;                  // 0xAAEBC
+    TFLOAT m_fTime;                     // 0xAAECC, seconds since the last Reset
+    TUINT8 m_aUnkAAED0[0xAAF10 - 0xAAED0];
+    TINT m_iUnkAAF10;                   // 0xAAF10, what Unk7F03DCB8 stores
+    TINT m_iUnkAAF14;
+    TINT m_iUnkAAF18;
+    TINT m_iUnkAAF1C;
+    TINT m_iUnkAAF20;
+    TINT m_iMusicMode;                  // 0xAAF24
+    TINT m_iUnkAAF28;
+    TINT m_iUnkAAF2C;
+    TINT m_iUnkAAF30;
+    TINT m_iUnkAAF34;
+    TGenericListener m_oListener;       // 0xAAF38
+    TINT m_iUnkAAF4C;
+    TINT m_iUnkAAF50;
+    TINT m_iUnkAAF54;
+    void *m_pUnkAAF58;                  // 0xAAF58, the sound buffer
 };
 
 #endif
