@@ -75,7 +75,7 @@ public:
     virtual TBOOL Unk85() const; // slot 85, inline
     virtual TBOOL Unk86() const; // slot 86, inline
     virtual void Unk87(); // slot 87
-    virtual void Unk88(TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2); // slot 88
+    virtual TINT Unk88(); // slot 88 (fn_7F166824; TUnk7F0895D8 tests the result)
     virtual TBOOL Unk89(TINT a_iAttack); // slot 89
     virtual TBOOL Unk90(); // slot 90, inline
     virtual void Unk91(TUnk7F16810C a_eUnk); // slot 91, inline

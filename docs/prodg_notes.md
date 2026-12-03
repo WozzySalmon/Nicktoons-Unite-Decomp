@@ -457,3 +457,6 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 ---
 
 *Per-unit decompilation findings live in [`unit_notes.md`](unit_notes.md).*
+- **Inline virtuals of a base class that derived units also include:** a function with an `__asm__("fn_...")` label cannot have a body inside the class (parse error). Name the function by its mangled name in `symbols.txt` instead, and put the in-class bodies under an `#ifdef` that only the owning unit defines; the other units see plain declarations (otherwise each derived unit emits a copy). The owning unit then emits them after its template instances and before the destructor of a template member's class, as the original does (defining them `inline` in the `.cpp` after the class puts a template class's destructor before them).
+- **Iterators passed by value:** the original's `T2DynamicVector<T>` `Erase`/`Insert` take the iterator by value (the caller passes a stack copy). Write `Iterator itCopy(it); vec.Erase(itCopy);`. A discarded `Erase` result shares the stack temporary with the loop condition's `End()`.
+

@@ -156,7 +156,7 @@ typename T2DynamicVector<T>::Iterator T2DynamicVector<T>::Insert(const Iterator 
     T *pElement = (T *)(a_rIt.m_iIndex * sizeof(T) + (TUINT)m_poElements);
     if (pElement != TNULL)
         *pElement = a_rItem;
-    return Iterator(this, a_rIt.m_iIndex);
+    return a_rIt;
 }
 
 // Defined outside the class, so -frepo emits the chosen instances before the

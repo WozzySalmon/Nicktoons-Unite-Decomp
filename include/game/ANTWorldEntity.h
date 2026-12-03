@@ -20,6 +20,7 @@ class AAINavigator;
 class AMotorComponent;
 class APlayerBehaviour;
 class ASSeq;
+class TUnk7F0882E4;
 
 // ANTWorldEntity's first base: 0x14 bytes of data, then its vtable pointer
 // at 0x14 (GCC puts it after the data of the class that introduces virtual
@@ -169,9 +170,14 @@ public:
     virtual TINT Unk7F08471C() __asm__("fn_7F08471C"); // slot 60: the original returns 1
     // Writes a position to a_rOut (r4): the base copies slot 29's vector there.
     virtual void Unk7F084724(TVector4 &a_rOut) __asm__("fn_7F084724"); // slot 61
-    virtual void Unk7F083804() __asm__("fn_7F083804"); // slot 62
-    virtual void Unk7F08390C() __asm__("fn_7F08390C"); // slot 63
-    virtual void Unk7F08394C() __asm__("fn_7F08394C"); // slot 64
+    // Slots 62 to 64 manage the entity's two marker objects (at 0x3C and
+    // 0x40; the object's kind, at its 0x20, is the argument of the other
+    // two). Slot 62 takes a marker and returns 1 when it kept it, slot 63
+    // tells whether the entity has a marker of that kind and slot 64 hands
+    // it back.
+    virtual TINT Unk7F083804(TUnk7F0882E4 *a_pMarker) __asm__("fn_7F083804"); // slot 62
+    virtual TBOOL Unk7F08390C(TINT a_iKind) __asm__("fn_7F08390C"); // slot 63
+    virtual TUnk7F0882E4 *Unk7F08394C(TINT a_iKind) __asm__("fn_7F08394C"); // slot 64
     virtual void Unk7F084790(void *a_pUnk, TINT a_iUnk) __asm__("fn_7F084790"); // slot 65: AEnemyBoss passes the 0xCC member and 0
     // Slot 66: ACrystalFireCrack passes TVector4(0.4f, 0.3f, 0.4f, 1.0f).
     virtual void Unk7F082B04(const TVector4 &a_rcColour) __asm__("fn_7F082B04"); // slot 66
