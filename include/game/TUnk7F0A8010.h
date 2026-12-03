@@ -16,6 +16,9 @@ class TUnk7F0A8010 {
 public:
     TUnk7F0A8010(APlayerEntity *a_pPlayer) __asm__("fn_7F0A8010");
 
+    // fn_7F0A806C: the destructor with its in-charge flag (3 deletes the
+    // object); the player calls it directly.
+    void Unk7F0A806C(TINT a_iFlags) __asm__("fn_7F0A806C");
     // Adds a_pTarget (fn_7F0A8094).
     void Unk7F0A8094(ANTCharEntity *a_pTarget) __asm__("fn_7F0A8094");
     // Looks for a_pTarget (fn_7F0A80D0); returns its entry.

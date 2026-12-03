@@ -29,8 +29,62 @@
 #include "game/APropInteractable.h"
 #include "game/APropDoor.h"
 #include "game/APropSnapTo.h"
+#include "game/APropSwitch.h"
+#include "game/APropLever.h"
+#include "game/APropGoddard.h"
+#include "game/APropTutorial.h"
+#include "game/ABikiniBottomRebelEntity.h"
+#include "game/AActorTokenMiniGame.h"
+#include "game/AFairy.h"
+#include "game/TUnk7F0895D8.h"
+#include "game/TUnk7F087F70.h"
+#include "game/TUnk7F08A78C.h"
+#include "game/TUnk7F0899C0.h"
+#include "game/TUnk7F08B260.h"
+#include "game/TUnk7F21B410.h"
+#include "game/TUnk7F14BA28.h"
+#include "game/TUnk7F068444.h"
+#include "game/TUnk80197CFC.h"
+#include "game/TUnk7F1F8870.h"
+#include "game/TUnk7F1E6BEC.h"
+#include "toshi/T2Allocator.h"
+#include "toshi/TPString8Static.h"
 
 TDEFINE_CLASS_NORUNTIME(APlayerEntity, ANTCharEntity, 0x10000, 1);
+
+static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
+{
+    return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
+}
+
+// The animation and event names the player looks up (the static table at
+// 0x80127410).
+static TPString8Static s_strRestart = "restart";
+static TPString8Static s_strKnockdown = "knockdown";
+static TPString8Static s_strDeathStart = "death_start";
+static TPString8Static s_strDeathIdle = "death_idle";
+static TPString8Static s_strDefendLp = "defend_lp";
+static TPString8Static s_strDefendLeft = "defend_left";
+static TPString8Static s_strDefendRight = "defend_right";
+static TPString8Static s_strPlayerJumpAttackApex = "jumpAttack_Apex";
+static TPString8Static s_strPlayerJumpAttackEnd = "jumpAttack_End";
+static TPString8Static s_strPickupStart = "pickup_start";
+static TPString8Static s_strPickupIdle = "pickup_idle";
+static TPString8Static s_strPickupRun = "pickup_run";
+static TPString8Static s_strPickupEnd = "pickup_end";
+static TPString8Static s_strPickupThrow = "pickup_throw";
+static TPString8Static s_strTouchObject = "touchObject";
+static TPString8Static s_strReleaseObject = "releaseObject";
+static TPString8Static s_strSkid = "skid";
+static TPString8Static s_strSkidTurn = "skidTurn";
+static TPString8Static s_strAllowRotation = "allowRotation";
+static TPString8Static s_strLeverPull = "lever_pull";
+static TPString8Static s_strActivateLever = "activateLever";
+static TPString8Static s_strJumpButtonTest = "JumpButtonTest";
+static TPString8Static s_strShakeCamera = "ShakeCamera";
+static TPString8Static s_strEndJumpAttack = "EndJumpAttack";
+// The colour of the "LocationIcon" frame (0xFFC4007F), set by the static initialiser.
+static TINT s_iIconColour = MakeColour(0xFF, 0xC4, 0x00, 0x7F);
 
 // The entity-search callbacks that fn_7F0A0CE8 passes to the hash (the
 // target finder for each kind of target). Each holds the searching player
@@ -961,4 +1015,268 @@ void APlayerEntity::Unk7F084118(const TVector4 &a_rcPosition)
     } else {
         ANTWorldEntityAnimated::Unk7F084118(a_rcPosition);
     }
+}
+
+extern T2GlobalAllocator lbl_80197624;
+
+APlayerEntity::APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName)
+    : ANTCharEntity(a_rName)
+    , m_iUnk2E0(100)
+    , m_iUnk2E4(100)
+    , m_iUnk2E8(0)
+    , m_fUnk2EC(0.0f)
+    , m_fUnk2F0(0.01f)
+    , m_iUnk2F4(0)
+    , m_iUnk2F8(0)
+    , m_fUnk2FC(10.0f)
+    , m_fUnk300(0.0f)
+    , m_iUnk304(0)
+    , m_fUnk308(10.0f)
+    , m_fUnk30C(0.0f)
+    , m_iUnk310(0)
+    , m_iUnk314(4)
+    , m_pUnk318(a_iPlayer)
+    , m_iUnk31C(0)
+    , m_pUnk320(TNULL)
+    , m_vUnk330(TVector4::VEC_ZERO)
+    , m_iUnk340(0)
+    , m_iUnk344(0)
+    , m_iUnk380(0)
+    , m_fUnk384(0.0f)
+    , m_iUnk388(0)
+    , m_fUnk38C(0.0f)
+    , m_iUnk390(1)
+    , m_iUnk394(0)
+    , m_fUnk398(0.0f)
+    , m_iUnk39C(0)
+    , m_iUnk3A0(5)
+    , m_iUnk3A4(0)
+    , m_pUnk3A8(TNULL)
+    , m_pUnk3AC(TNULL)
+    , m_pUnk3B0(TNULL)
+    , m_iUnk3B8(0)
+    , m_iUnk3BC(-1)
+    , m_iUnk3C8(-1)
+    , m_iUnk3CC(-1)
+    , m_iUnk3D0(-1)
+    , m_iUnk3D4(-1)
+    , m_fUnk3D8(0.0f)
+    , m_iUnk3DC(1)
+    , m_fUnk3E0(0.0f)
+    , m_iUnk3E4(-1)
+    , m_fUnk3E8(0.0f)
+    , m_iUnk400(1)
+    , m_iUnk404(0)
+    , m_fUnk408(0.0f)
+    , m_iUnk40C(0)
+    , m_iUnk410(0)
+    , m_iUnk430(0)
+    , m_iUnk434(0)
+    , m_fUnk43C(0.0f)
+    , m_iUnk440(0)
+    , m_pUnk444(TNULL)
+    , m_iUnk448(0)
+    , m_pUnk44C(TNULL)
+    , m_iUnk454(0)
+    , m_pUnk458(TNULL)
+    , m_iUnk4DC(0)
+    , m_pUnk4E0(TNULL)
+    , m_iUnk4E4(0)
+    , m_iUnk4EC(0)
+    , m_iUnk4F0(0)
+    , m_fUnk4F4(0.0f)
+    , m_iUnk4F8(2)
+    , m_pUnk4FC(TNULL)
+    , m_fUnk504(0.0f)
+    , m_iUnk508(0)
+    , m_fUnk518(0.0f)
+    , m_pUnk51C(TNULL)
+    , m_fUnk520(0.0f)
+    , m_iUnk524(0)
+    , m_uiFlags528(0)
+    , m_fUnk530(0.0f)
+    , m_fUnk534(0.0f)
+{
+    m_ucUnkB8 |= 0x40;
+    Unk7F07F010(0, 1);
+    TBOOL bTuning = TUnk7F14BA28::ms_pSingleton != TNULL;
+    if (bTuning == 1) {
+        m_fUnk2FC = TUnk7F14BA28::ms_pSingleton->Unk7F14BEE8(7);
+        m_fUnk308 = TUnk7F14BA28::ms_pSingleton->Unk7F14BEE8(8);
+    }
+    m_fUnk3C4 = Unk7F0A3E70();
+    m_iUnk164 = 1;
+    m_pUnk510 = new T2DynamicVector<TUnk7F08861C *>(&lbl_80197624, 4, 1);
+    TUnk7F08861C *pComponent;
+    pComponent = new TUnk7F0895D8(this);
+    pComponent->Unk7F08875C();
+    AddComponent(pComponent);
+    pComponent = new TUnk7F087F70(this);
+    pComponent->Unk7F08875C();
+    AddComponent(pComponent);
+    pComponent = new TUnk7F08A78C(this);
+    pComponent->Unk7F08875C();
+    AddComponent(pComponent);
+    pComponent = new TUnk7F0899C0(this);
+    pComponent->Unk7F08875C();
+    AddComponent(pComponent);
+    pComponent = new TUnk7F08B260(this);
+    pComponent->Unk7F08875C();
+    AddComponent(pComponent);
+    m_pUnk20->m_iUnk38 = (lbl_80197CF8 & ~0x10) | 0x100;
+    m_iUnk24 = TUnk80197CFC::ms_iFlags | 0x108;
+    m_pUnk51C = new TUnk7F0A8010(this);
+    Unk7F0803DC(0);
+}
+
+APlayerEntity::~APlayerEntity()
+{
+    if (m_pUnk4FC)
+        delete m_pUnk4FC;
+    if (m_pUnk3AC)
+        delete m_pUnk3AC;
+    if (m_pUnk51C)
+        m_pUnk51C->Unk7F0A806C(3);
+    if (m_iUnk310) {
+        TUnk7F0154C0::ms_pSingleton->RemoveMessageBox((AHudElement *)m_iUnk310);
+        if (m_iUnk310)
+            delete (AHudElement *)m_iUnk310;
+    }
+    if (m_pUnk458) {
+        TUnk7F0154C0::ms_pSingleton->RemoveMessageBox(m_pUnk458);
+        if (m_pUnk458)
+            delete m_pUnk458;
+    }
+    if (m_iUnk440) {
+        ((TUnk7F1F8870 *)m_iUnk440)->Unk7F1F9684();
+        m_iUnk440 = 0;
+    }
+    T2DynamicVector<TUnk7F08861C *>::Iterator oIt = m_pUnk510->Begin();
+    while (oIt != m_pUnk510->End()) {
+        TUnk7F08861C *pComponent = oIt.Value();
+        if (pComponent)
+            delete pComponent;
+        ++oIt;
+    }
+    m_pUnk510->Clear();
+    if (m_pUnk510)
+        delete m_pUnk510;
+}
+
+void APlayerEntity::AddComponent(TUnk7F08861C *a_pComponent)
+{
+    m_pUnk510->PushBack(a_pComponent);
+}
+
+extern TINT lbl_80195A1C __asm__("lbl_80195A1C");
+extern TFLOAT lbl_80195A20 __asm__("lbl_80195A20");
+extern const TFLOAT lbl_801984D0;
+
+// Slot 164: the player tries to use a_pTarget (a lever, a door, a pod ...).
+// The original passes the player in r4 to slot 49 and 1 in r4 to
+// APropBomb's slot 84; their declarations take no argument.
+TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
+{
+    ANTWorldEntity *a_pTarget = static_cast<ANTWorldEntity *>(a_pTargetVoid);
+    TClass *pSwitch = &APropSwitch::ms_oClass;
+    TClass *pLever;
+    if (a_pTarget->GetClass()->IsA(pSwitch) || (pLever = &APropLever::ms_oClass, a_pTarget->GetClass()->IsA(pLever))) {
+        TVector4 *pTargetPos = &a_pTarget->m_vTranslation;
+        if (TVector4::Distance(*pTargetPos, m_vTranslation) > m_fUnk80 + a_pTarget->m_fUnk80) {
+            return 0;
+        }
+        TClass *pLever2 = &APropLever::ms_oClass;
+        if (a_pTarget->GetClass()->IsA(pLever2)) {
+            TVector4 vDirection = a_pTarget->Unk7F084050();
+            vDirection.Normalise();
+            TVector4 vPosition = *pTargetPos;
+            TVector4 vOffset = vDirection * 0.655f;
+            vPosition.Substract(vOffset);
+            Unk7F0A4400(&vPosition, &vDirection);
+            m_iUnk434 = (TINT)a_pTarget;
+            m_iUnk430 = 1;
+        }
+        return 1;
+    }
+    TClass *pGoddard = &APropGoddard::ms_oClass;
+    if (a_pTarget->GetClass()->IsA(pGoddard)) {
+        a_pTarget->Unk7F084650(static_cast<TObject *>(this), 0x72, TNULL);
+        return 1;
+    }
+    TClass *pTutorial = &APropTutorial::ms_oClass;
+    if (a_pTarget->GetClass()->IsA(pTutorial)) {
+        a_pTarget->Unk7F084650(static_cast<TObject *>(this), 0x73, TNULL);
+        return 1;
+    }
+    TClass *pRebel = &ABikiniBottomRebelEntity::ms_oClass;
+    if (a_pTarget->GetClass()->IsA(pRebel) || a_pTarget->GetClass()->IsA(&AActorTokenMiniGame::ms_oClass)) {
+        a_pTarget->Unk7F084650(static_cast<TObject *>(this), 0x8D, TNULL);
+        return 1;
+    }
+    TClass *pPod = &AAbilityPod::ms_oClass;
+    if (a_pTarget->GetClass()->IsA(pPod)) {
+        AAbilityPod *pAbilityPod = static_cast<AAbilityPod *>(a_pTarget);
+        if (pAbilityPod->Unk7F121038() == 1) {
+            a_pTarget->Unk7F084650(static_cast<TObject *>(this), 0x75, TNULL);
+            return 1;
+        }
+        TVector4 *pTargetPos = &a_pTarget->m_vTranslation;
+        TINT i = 0;
+        TVector4 vStep = m_vTranslation - *pTargetPos;
+        vStep.NormaliseXZ();
+        while (m_iUnk400 == 1 && i < lbl_80195A1C) {
+            i++;
+            TVector4 vScaled = vStep * (a_pTarget->m_fUnk80 + lbl_80195A20);
+            m_vUnk420 = *pTargetPos + vScaled;
+            TVector4 vFace = *pTargetPos - m_vUnk420;
+            vFace.NormaliseXZ();
+            Unk7F0A4400(&m_vUnk420, &vFace);
+            vStep.RotateY(lbl_801984D0 / (TFLOAT)lbl_80195A1C);
+        }
+        if (i == lbl_80195A1C && m_iUnk400 == 1) {
+            m_iUnk40C = 0;
+            m_iUnk410 = 0;
+        } else {
+            m_iUnk40C = 1;
+            m_iUnk410 = (TINT)a_pTarget;
+        }
+        return 1;
+    }
+    if (a_pTarget->Unk7F0846AC() != 0 && a_pTarget->Unk7F084688() != 0) {
+        a_pTarget->Unk7F084650(static_cast<TObject *>(this), 0x84, TNULL);
+        return 1;
+    }
+    if (a_pTarget->Unk7F0846A4() != 0 && m_pUnk320 == TNULL && m_pUnk44C == TNULL) {
+        TVector4 vTargetPos = a_pTarget->m_vTranslation;
+        TFLOAT fDistance = TVector4::Distance(vTargetPos, m_vTranslation);
+        TFLOAT fHeight = TMath::Abs(vTargetPos.y - m_vTranslation.y);
+        if (fDistance > m_fUnk80 + a_pTarget->m_fUnk80 || fHeight > 0.3f) {
+            return 0;
+        }
+        TVector4 vDirection = vTargetPos - m_vTranslation;
+        vDirection.NormaliseXZ();
+        m_oComponents.m_pMotor->Unk25(vDirection);
+        m_vUnk330 = *Unk7F084640();
+        m_pUnk320 = static_cast<APropBomb *>(a_pTarget);
+        if (Unk7F0803B8() == (void *)1) {
+            m_pUnk320->Unk84();
+        }
+        m_pUnk320->m_pUnk20->m_iUnk38 = 0;
+        Unk7F084810(8, -1.0f);
+        Unk7F0A76EC(0);
+        m_pUnk320->Unk7F084650(static_cast<TObject *>(this), 0x88, TNULL);
+        return 1;
+    }
+    TClass *pFairy = &AFairy::ms_oClass;
+    if (a_pTarget->GetClass()->IsA(pFairy)) {
+        TFLOAT fDz = m_vTranslation.z - a_pTarget->m_vTranslation.z;
+        TFLOAT fDx = m_vTranslation.x - a_pTarget->m_vTranslation.x;
+        if (fDx * fDx + fDz * fDz >= 0.5625f) {
+            return 0;
+        }
+        a_pTarget->Unk7F084650(static_cast<TObject *>(this), 0x8E, TNULL);
+        return 1;
+    }
+    a_pTarget->Unk7F084650(static_cast<TObject *>(this), 0x8E, TNULL);
+    return 0;
 }

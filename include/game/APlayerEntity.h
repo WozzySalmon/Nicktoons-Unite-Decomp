@@ -2,6 +2,7 @@
 #define GAME_APLAYERENTITY_H
 
 #include "game/ANTCharEntity.h"
+#include "toshi/T2DynamicVector.h"
 
 class TUnk7F0AEAF8;
 class TUnk7F1E6BEC;
@@ -12,6 +13,8 @@ class APropBomb;
 class AAnimationBreakpoint;
 class TUnk7F01DBCC;
 class TUnk7F0A8010;
+class TUnk7F08861C;
+class TUnk7F21B410;
 
 // A player entity (0x540 bytes; its unit is game/Unk7F09B16C.cpp, its
 // constructor fn_7F09B190). Its own virtual functions, after
@@ -119,6 +122,8 @@ public:
 
     // Distance from this player's translation to the current camera.
     TFLOAT Unk7F07E8F8() __asm__("fn_7F07E8F8");
+    // fn_7F09B870: adds a component to the list at 0x510.
+    void AddComponent(TUnk7F08861C *a_pComponent) __asm__("fn_7F09B870");
 
     static void Unk7F0A58D0(TVector4 &a_rOut, APlayerEntity *a_pPlayer, const TVector4 &a_rVec) __asm__("fn_7F0A58D0");
 
@@ -141,7 +146,7 @@ public:
     virtual void Unk7F0A706C() __asm__("fn_7F0A706C"); // slot 161
     virtual void Unk7F0A76E4(TINT) __asm__("fn_7F0A76E4"); // slot 162
     virtual TBOOL Unk7F09C768(TINT) __asm__("fn_7F09C768"); // slot 163
-    virtual TINT Unk7F09BDF0(void *a_pUnk) __asm__("fn_7F09BDF0"); // slot 164: reads r4, returns 0 or a value
+    virtual TINT Unk7F09BDF0(void *a_pTarget) __asm__("fn_7F09BDF0"); // slot 164: the player tries to use a_pTarget (1 when it did)
     virtual void Unk7F09D298(TINT a_iUnk) __asm__("fn_7F09D298"); // slot 165
     virtual void Unk7F0A2F74() __asm__("fn_7F0A2F74"); // slot 166
     virtual void Unk7F0A76E8() __asm__("fn_7F0A76E8"); // slot 167
@@ -234,7 +239,8 @@ public:
     TFLOAT m_fUnk408;                // 0x408
     TINT m_iUnk40C;                  // 0x40C
     TINT m_iUnk410;                  // 0x410: the ability pod picked up in state 4
-    TUINT8 m_aUnk414[0x430 - 0x414]; // 0x414..0x42F
+    TUINT8 m_aUnk414[0x420 - 0x414]; // 0x414..0x41F
+    TVector4 m_vUnk420;              // 0x420: where the player stands to use a pod
     TINT m_iUnk430;                  // 0x430
     TINT m_iUnk434;                  // 0x434
     TUINT8 m_aUnk438[0x43C - 0x438]; // 0x438..0x43B
@@ -255,12 +261,12 @@ public:
     TINT m_iUnk4F0;                  // 0x4F0
     TFLOAT m_fUnk4F4;                // 0x4F4
     TINT m_iUnk4F8;                  // 0x4F8
-    void *m_pUnk4FC;                 // 0x4FC
+    TUnk7F21B410 *m_pUnk4FC;         // 0x4FC: the "LocationIcon" picture
     TINT m_iUnk500;                  // 0x500
     TFLOAT m_fUnk504;                // 0x504
     TINT m_iUnk508;                  // 0x508
     TUINT8 m_aUnk50C[0x510 - 0x50C]; // 0x50C..0x50F
-    void *m_pUnk510;                 // 0x510
+    T2DynamicVector<TUnk7F08861C *> *m_pUnk510; // 0x510: the five target-finding components
     TUINT8 m_aUnk514[0x518 - 0x514]; // 0x514..0x517
     TFLOAT m_fUnk518;                // 0x518
     TUnk7F0A8010 *m_pUnk51C;         // 0x51C
