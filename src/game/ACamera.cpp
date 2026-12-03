@@ -76,20 +76,20 @@ TUnk7F01CC28::TUnk7F01CC28()
     }
     m_pElement = new TUnk7F204B5C("WireBit");
     TUnk8019565C00 *pUnk = TUnk8019565C::ms_pSingleton->m_pUnk00;
-    m_apElements[0]->m_fUnk10 = pUnk->m_fUnk1E0;
-    m_apElements[0]->m_fUnk14 = pUnk->m_fUnk1E4;
-    m_apElements[1]->m_fUnk10 = pUnk->m_fUnk1E8;
-    m_apElements[1]->m_fUnk14 = pUnk->m_fUnk1EC;
-    m_apElements[2]->m_fUnk10 = pUnk->m_fUnk1F0;
-    m_apElements[2]->m_fUnk14 = pUnk->m_fUnk1F4;
-    m_apElements[3]->m_fUnk10 = pUnk->m_fUnk1F8;
-    m_apElements[3]->m_fUnk14 = pUnk->m_fUnk1FC;
-    m_apElements[4]->m_fUnk10 = pUnk->m_fUnk200;
-    m_apElements[4]->m_fUnk14 = pUnk->m_fUnk204;
-    m_apElements[5]->m_fUnk10 = pUnk->m_fUnk208;
-    m_apElements[5]->m_fUnk14 = pUnk->m_fUnk20C;
-    m_pElement->m_fUnk10 = pUnk->m_fUnk210;
-    m_pElement->m_fUnk14 = pUnk->m_fUnk214;
+    m_apElements[0]->m_oTransform.m_aVectors[0].y = pUnk->m_fUnk1E0;
+    m_apElements[0]->m_oTransform.m_aVectors[1].x = pUnk->m_fUnk1E4;
+    m_apElements[1]->m_oTransform.m_aVectors[0].y = pUnk->m_fUnk1E8;
+    m_apElements[1]->m_oTransform.m_aVectors[1].x = pUnk->m_fUnk1EC;
+    m_apElements[2]->m_oTransform.m_aVectors[0].y = pUnk->m_fUnk1F0;
+    m_apElements[2]->m_oTransform.m_aVectors[1].x = pUnk->m_fUnk1F4;
+    m_apElements[3]->m_oTransform.m_aVectors[0].y = pUnk->m_fUnk1F8;
+    m_apElements[3]->m_oTransform.m_aVectors[1].x = pUnk->m_fUnk1FC;
+    m_apElements[4]->m_oTransform.m_aVectors[0].y = pUnk->m_fUnk200;
+    m_apElements[4]->m_oTransform.m_aVectors[1].x = pUnk->m_fUnk204;
+    m_apElements[5]->m_oTransform.m_aVectors[0].y = pUnk->m_fUnk208;
+    m_apElements[5]->m_oTransform.m_aVectors[1].x = pUnk->m_fUnk20C;
+    m_pElement->m_oTransform.m_aVectors[0].y = pUnk->m_fUnk210;
+    m_pElement->m_oTransform.m_aVectors[1].x = pUnk->m_fUnk214;
     Unk7F01CF48();
     Unk7F01CFA8();
 }
@@ -244,8 +244,8 @@ TUnk7F01D234::TUnk7F01D234(TINT a_i0, const TUnk24 &a_roRecord, const TVector4 &
     m_pElement->m_iUnk2C = 0;
     m_pElement->AddChildTail(pRoot);
     m_pElement->m_uiFlags &= ~1;
-    m_pElement->m_fUnk10 = a_rcPos.x;
-    m_pElement->m_fUnk14 = a_rcPos.y;
+    m_pElement->m_oTransform.m_aVectors[0].y = a_rcPos.x;
+    m_pElement->m_oTransform.m_aVectors[1].x = a_rcPos.y;
 }
 
 TUnk7F01D234::~TUnk7F01D234()
@@ -370,13 +370,13 @@ TUnk7F01D5E0::TUnk7F01D5E0(TVector4 *a_p0, TFLOAT a_f0, TFLOAT a_f1)
     af[2] = 0.0f;
     af[3] = 0.0f;
     af[5] = 0.0f;
-    Unk7F2AF228(&m_pElement->m_fUnk0C, af);
+    Unk7F2AF228(&m_pElement->m_oTransform, af);
     TUINT32 uiColour = ((TUINT32)(TINT)(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk198 * 255.0f) << 24) |
                        ((TUINT32)(TINT)(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk19C * 255.0f) << 16) |
                        ((TUINT32)(TINT)(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk1A0 * 255.0f) << 8) | 0xFF;
     m_pElement->Unk7F20AF38(uiColour);
-    m_pElement->m_fUnk1C = a_p0->x;
-    m_pElement->m_fUnk20 = a_p0->y;
+    m_pElement->m_oTransform.m_aVectors[2].x = a_p0->x;
+    m_pElement->m_oTransform.m_aVectors[2].y = a_p0->y;
 }
 
 TUnk7F01D5E0::~TUnk7F01D5E0()
@@ -792,7 +792,7 @@ void TUnk7F01DBCC::Unk7F01E18C(TINT a_iUnk)
     p->GetDimensions(fX, fY);
     TINT iValue = a_iUnk;
     Unk7F01EE08(&iValue, (TINT)fX);
-    *(int *)&m_pElement28->m_fUnk1C = iValue ^ 0x80000000;
+    *(int *)&m_pElement28->m_oTransform.m_aVectors[2].x = iValue ^ 0x80000000;
 }
 
 void TUnk7F01DBCC::Unk7F01E22C(TINT a_iUnk)
@@ -802,7 +802,7 @@ void TUnk7F01DBCC::Unk7F01E22C(TINT a_iUnk)
     p->GetDimensions(fX, fY);
     TINT iValue = a_iUnk;
     Unk7F01EF0C(&iValue, (TINT)fY);
-    *(int *)&m_pElement28->m_fUnk20 = iValue ^ 0x80000000;
+    *(int *)&m_pElement28->m_oTransform.m_aVectors[2].y = iValue ^ 0x80000000;
 }
 
 TINT TUnk7F01DBCC::Unk7F01E2CC()
@@ -824,7 +824,7 @@ void TUnk7F01DBCC::Unk7F01E2D4(TINT a_iUnk)
 void TUnk7F01DBCC::Unk7F01E560(TVector4 &a_rOut)
 {
     TUnkGUIElement *p = m_pElement28->m_pUnk60;
-    TVector4 vPos(p->m_fUnk0C, p->m_fUnk10, p->m_fUnk14, p->m_fUnk18);
+    TVector4 vPos(p->m_oTransform.m_aVectors[0].x, p->m_oTransform.m_aVectors[0].y, p->m_oTransform.m_aVectors[1].x, p->m_oTransform.m_aVectors[1].y);
     TVector4 vAxis;
     vAxis.Multiply(TVector4::VEC_NEGY, vPos.w);
     TVector4 vSum = vPos + vAxis;

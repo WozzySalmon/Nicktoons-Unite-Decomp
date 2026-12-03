@@ -37,7 +37,7 @@ void fn_80041F0C(void);
 TINT fn_7F245788(void);
 void fn_7F006748(TINT);
 }
-extern TBOOL (*lbl_801960F0)(TUnk7F2458BC *);
+extern TBOOL (*g_pfnIsVisible)(TUnk7F2458BC *) __asm__("_14TUnkGUIElement.ms_pfnIsVisible");
 
 class TUnk80195678 {
 public:
@@ -85,7 +85,7 @@ public:
 
 class TUnk7F2AC354 {
 public:
-    void Unk7F2AC354(TUnk7F2458BC *a_pUnk) __asm__("fn_7F2AC354"); // fn_7F2AC354
+    void Unk7F2AC354(TUnk7F2458BC *a_pUnk) __asm__("AddChildTail__14TUnkGUIElementP14TUnkGUIElement");
 };
 class TUnk7F2BA68C { // made by fn_7F2BA7A4, kept in lbl_80196140
 public:
@@ -933,7 +933,7 @@ void AApplication::SetUnkD0Flag(TINT a_iEnable)
 TBOOL AApplication::GetUnkD0Flag()
 {
     TUnk7F2458BC *pUnk = m_pUnkD0;
-    return (pUnk && (!lbl_801960F0 || lbl_801960F0(pUnk))) ? (pUnk->m_uiFlags & 1) : TFALSE;
+    return (pUnk && (!g_pfnIsVisible || g_pfnIsVisible(pUnk))) ? (pUnk->m_uiFlags & 1) : TFALSE;
 }
 
 // fn_7F00606C: prints the memory statistics of a memory block (the global block if TNULL).

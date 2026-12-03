@@ -204,7 +204,7 @@ void ANickToonsWorldState::OnInsertion()
     Unk7F06EF64();
     m_oUnkB4.m_iUnk2C = 3;
     m_oUnkB4.m_iUnk30 = 6;
-    Unk7F2AF2A4(&m_oUnkB4.m_fUnk0C, 90.0f * 0.01745329424738884f);
+    Unk7F2AF2A4((const TFLOAT *)&m_oUnkB4.m_oTransform, 90.0f * 0.01745329424738884f);
     Unk7F218080(g_oTheApp.m_pRandom, &m_oUnkB4);
     m_oUnkB4.m_uiFlags &= ~1U;
     if (TUnk80195C40::ms_pSingleton->m_iUnk518 == 1)

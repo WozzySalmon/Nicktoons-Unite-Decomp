@@ -14,7 +14,7 @@ class TPString8;
 class TUnk7F2AECAC;
 
 extern TPString8 lbl_80196C1C __asm__("lbl_80196C1C");
-extern TBOOL (*lbl_801960F0)(void *);
+extern TBOOL (*g_pfnIsVisible)(void *) __asm__("_14TUnkGUIElement.ms_pfnIsVisible");
 
 // The scripted-sequence state (0x3AC bytes). Its constructor takes the
 // sequence's name and a flag; the code is in src/game/ASSeqState.cpp (was

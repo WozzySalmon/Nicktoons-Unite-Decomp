@@ -477,10 +477,10 @@ void TUnk7F1D08E0::Unk7F1D1D40(TINT a_iSelected)
         fHeight += fStep;
         fY += fArrowHeight + fStep;
     }
-    const TFLOAT *pfRect = &m_apUnk90[0]->m_fUnk0C;
+    const TFLOAT *pfRect = (const TFLOAT *)&m_apUnk90[0]->m_oTransform;
     fWidth = pfRect[4];
     fHeight = pfRect[5];
-    fY = m_apUnk90[1]->m_fUnk20;
+    fY = m_apUnk90[1]->m_oTransform.m_aVectors[2].y;
     m_pUnk98->Unk7F2AC944(0.0f, fY - (fHeight + fY) * 0.5f - fArrowHeight, 0.0f);
     m_pUnk98->m_iUnk58 = 1;
 

@@ -128,7 +128,7 @@ public:
 };
 
 void *Unk7F264360(void *a_pManager, const TPString8 &a_rString) __asm__("fn_7F264360");
-void Unk7F2AC944(void *a_pElement, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("fn_7F2AC944");
+void Unk7F2AC944(void *a_pElement, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("Unk7F2AC944__14TUnkGUIElementfff");
 void Unk7F0124B0(void *a_pDst, TINT a_i0, TINT a_i1, PPropertyValue *a_pValue) __asm__("fn_7F0124B0");
 void Unk7F209E5C(void *a_pElement, TFLOAT a_fValue) __asm__("fn_7F209E5C");
 TINT Unk7F1C5084() __asm__("fn_7F1C5084");

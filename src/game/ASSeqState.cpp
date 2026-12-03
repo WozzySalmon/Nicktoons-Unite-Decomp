@@ -105,12 +105,12 @@ void ASSeqState::Unk7F23D43C()
             pIcon->Unk7F2AC218();
             pIcon->m_pParent = TNULL;
             pIcon->m_uiFlags &= ~1u;
-            pIcon->m_fUnk0C = fOne;
-            pIcon->m_fUnk10 = fZero;
-            pIcon->m_fUnk14 = fZero;
-            pIcon->m_fUnk18 = fOne;
-            pIcon->m_fUnk1C = fZero;
-            pIcon->m_fUnk20 = fZero;
+            pIcon->m_oTransform.m_aVectors[0].x = fOne;
+            pIcon->m_oTransform.m_aVectors[0].y = fZero;
+            pIcon->m_oTransform.m_aVectors[1].x = fZero;
+            pIcon->m_oTransform.m_aVectors[1].y = fOne;
+            pIcon->m_oTransform.m_aVectors[2].x = fZero;
+            pIcon->m_oTransform.m_aVectors[2].y = fZero;
             if (pState->m_aiUnk138[i]) {
                 TUnk7F05A498::ms_pSingleton->Unk7F05A778(pState->m_aiUnk138[i]);
                 pState->m_aiUnk138[i] = 0;
@@ -118,12 +118,12 @@ void ASSeqState::Unk7F23D43C()
         }
         TUnk7F2AE5C0 *pName = &pState->m_oUnk318;
         pName->m_uiFlags &= ~1u;
-        pName->m_fUnk0C = fOne;
-        pName->m_fUnk10 = fZero;
-        pName->m_fUnk14 = fZero;
-        pName->m_fUnk18 = fOne;
-        pName->m_fUnk1C = fZero;
-        pName->m_fUnk20 = fZero;
+        pName->m_oTransform.m_aVectors[0].x = fOne;
+        pName->m_oTransform.m_aVectors[0].y = fZero;
+        pName->m_oTransform.m_aVectors[1].x = fZero;
+        pName->m_oTransform.m_aVectors[1].y = fOne;
+        pName->m_oTransform.m_aVectors[2].x = fZero;
+        pName->m_oTransform.m_aVectors[2].y = fZero;
         Unk7F2AEFB4();
     }
 }
@@ -172,8 +172,8 @@ void ASSeqState::OnInsertion()
     m_pUnk38C = pOverlay2;
     (TUnk801956D8::ms_pSingleton->GetRootElement())->AddChildTail(pOverlay2);
     pOverlay2->m_uiFlags &= ~1u;
-    pOverlay2->m_fUnk14 = 64.0f;
-    pOverlay2->m_fUnk10 = 0.0f;
+    pOverlay2->m_oTransform.m_aVectors[1].x = 64.0f;
+    pOverlay2->m_oTransform.m_aVectors[0].y = 0.0f;
     TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFD80(0);
 
     TPString8 sName;
@@ -346,12 +346,12 @@ void ASSeqState::HideMessage()
                 pIcon->Unk7F2AC218();
                 pIcon->m_pParent = TNULL;
                 pIcon->m_uiFlags &= ~1u;
-                pIcon->m_fUnk0C = 1.0f;
-                pIcon->m_fUnk10 = 0.0f;
-                pIcon->m_fUnk14 = 0.0f;
-                pIcon->m_fUnk18 = 1.0f;
-                pIcon->m_fUnk1C = 0.0f;
-                pIcon->m_fUnk20 = 0.0f;
+                pIcon->m_oTransform.m_aVectors[0].x = 1.0f;
+                pIcon->m_oTransform.m_aVectors[0].y = 0.0f;
+                pIcon->m_oTransform.m_aVectors[1].x = 0.0f;
+                pIcon->m_oTransform.m_aVectors[1].y = 1.0f;
+                pIcon->m_oTransform.m_aVectors[2].x = 0.0f;
+                pIcon->m_oTransform.m_aVectors[2].y = 0.0f;
                 if (pState->m_aiUnk138[i]) {
                     TUnk7F05A498::ms_pSingleton->Unk7F05A778(pState->m_aiUnk138[i]);
                     pState->m_aiUnk138[i] = 0;
@@ -359,14 +359,14 @@ void ASSeqState::HideMessage()
             }
             TUnk7F2AE5C0 *pName = &m_oUnk318;
             pName->m_uiFlags &= ~1u;
-            pName->m_fUnk0C = 1.0f;
-            pName->m_fUnk10 = 0.0f;
-            pName->m_fUnk14 = 0.0f;
-            pName->m_fUnk18 = 1.0f;
-            pName->m_fUnk1C = 0.0f;
-            pName->m_fUnk20 = 0.0f;
+            pName->m_oTransform.m_aVectors[0].x = 1.0f;
+            pName->m_oTransform.m_aVectors[0].y = 0.0f;
+            pName->m_oTransform.m_aVectors[1].x = 0.0f;
+            pName->m_oTransform.m_aVectors[1].y = 1.0f;
+            pName->m_oTransform.m_aVectors[2].x = 0.0f;
+            pName->m_oTransform.m_aVectors[2].y = 0.0f;
             Unk7F2AEFB4();
-        } else if (!lbl_801960F0 || lbl_801960F0(m_pUnk38C)) {
+        } else if (!g_pfnIsVisible || g_pfnIsVisible(m_pUnk38C)) {
             TINT iFlags = m_oUnkD0.m_uiFlags;
             if (iFlags & 1) {
                 pState->m_iUnk394 = 1;
@@ -382,7 +382,7 @@ TBOOL ASSeqState::IsMessageShown()
         return m_oUnkD0.m_fUnk50 > 0.0f;
     if (m_oUnkD0.m_iUnk5C == 1) {
         TUnk7F21863C *pOverlay = m_pUnk38C;
-        if (!lbl_801960F0 || lbl_801960F0(pOverlay)) {
+        if (!g_pfnIsVisible || g_pfnIsVisible(pOverlay)) {
             TINT iFlags = pOverlay->m_uiFlags;
             return iFlags & 1;
         }
@@ -434,8 +434,8 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
         } else {
             pIcon->m_iUnk2C = 5;
             pIcon->m_iUnk30 = 3;
-            pIcon->m_fUnk10 = -25.0f;
-            pIcon->m_fUnk14 = 0.0f;
+            pIcon->m_oTransform.m_aVectors[0].y = -25.0f;
+            pIcon->m_oTransform.m_aVectors[1].x = 0.0f;
             m_oUnkD0.m_pUnk60->AddChildTail(pIcon);
         }
         m_oUnkD0.m_pUnk60 = pIcon;
@@ -453,8 +453,8 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
         } else {
             pIcon->m_iUnk2C = 3;
             pIcon->m_iUnk30 = 5;
-            pIcon->m_fUnk10 = 25.0f;
-            pIcon->m_fUnk14 = 0.0f;
+            pIcon->m_oTransform.m_aVectors[0].y = 25.0f;
+            pIcon->m_oTransform.m_aVectors[1].x = 0.0f;
             m_oUnkD0.m_pUnk64->AddChildTail(pIcon);
         }
         m_oUnkD0.m_pUnk64 = pIcon;
@@ -470,11 +470,11 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
         pName->m_iUnk30 = 7;
         pName->m_uiFlags |= 1u;
         if (a_iUnk == 0) {
-            m_oUnk318.m_fUnk1C = 9.0f;
-            m_oUnk318.m_fUnk20 = 1.0f;
+            m_oUnk318.m_oTransform.m_aVectors[2].x = 9.0f;
+            m_oUnk318.m_oTransform.m_aVectors[2].y = 1.0f;
         } else {
-            m_oUnk318.m_fUnk1C = -9.0f;
-            m_oUnk318.m_fUnk20 = 1.0f;
+            m_oUnk318.m_oTransform.m_aVectors[2].x = -9.0f;
+            m_oUnk318.m_oTransform.m_aVectors[2].y = 1.0f;
         }
         pIcon->AddChildTail(pName);
     }

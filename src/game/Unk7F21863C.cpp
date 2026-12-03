@@ -602,12 +602,12 @@ void TUnk7F21863C::Unk7F218A1C()
 {
     m_pText->RemoveFromParent();
     TUnk7F2AE940 *pText = m_pText;
-    pText->m_fUnk20 = 0.0f;
-    pText->m_fUnk18 = 1.0f;
-    pText->m_fUnk0C = 1.0f;
-    pText->m_fUnk10 = 0.0f;
-    pText->m_fUnk14 = 0.0f;
-    pText->m_fUnk1C = 0.0f;
+    pText->m_oTransform.m_aVectors[2].y = 0.0f;
+    pText->m_oTransform.m_aVectors[1].y = 1.0f;
+    pText->m_oTransform.m_aVectors[0].x = 1.0f;
+    pText->m_oTransform.m_aVectors[0].y = 0.0f;
+    pText->m_oTransform.m_aVectors[1].x = 0.0f;
+    pText->m_oTransform.m_aVectors[2].x = 0.0f;
     m_pUnkB8->AddChildTail(m_pText);
 
     AInputMap *pMap = AInputMapManager::ms_pSingleton->FindMap(

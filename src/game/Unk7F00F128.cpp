@@ -46,7 +46,7 @@ void TUnk7F00F128::Unk01()
     m_pMenu->Unk7F20F970(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
     TFLOAT fScale = 0.82f;
-    TFLOAT *pTransform = &m_pMenu->m_pUnkC->m_fUnk0C;
+    TFLOAT *pTransform = (TFLOAT *)&m_pMenu->m_pUnkC->m_oTransform;
     Unk7F2AF1E8((TVector4 *)af);
     af[0] = fScale;
     af[1] = 0.0f;

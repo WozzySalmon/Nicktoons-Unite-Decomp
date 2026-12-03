@@ -60,7 +60,7 @@ void TUnk7F2AE940::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 void TUnk7F2AE940::Unk7F2AEAB8(void *a_pUnk)
 {
     if (m_iUnk50 && m_pUnk4C) {
-        T2GUITransform *pTransform = (T2GUITransform *)&m_fUnk0C;
+        T2GUITransform *pTransform = &m_oTransform;
         TVector2 vecPos;
         vecPos.y = pTransform->m_aVectors[2].y;
         vecPos.x = pTransform->m_aVectors[2].x;

@@ -15,7 +15,7 @@
 
 extern TUnk7F013380 *lbl_80195FFC;
 
-void Unk7F2AC944(void *, TFLOAT, TFLOAT, TFLOAT) __asm__("fn_7F2AC944");
+void Unk7F2AC944(void *, TFLOAT, TFLOAT, TFLOAT) __asm__("Unk7F2AC944__14TUnkGUIElementfff");
 void Unk7F012460(void *, TINT, TINT) __asm__("fn_7F012460");
 void Unk7F0124B0(void *, TINT, TINT, PPropertyValue *) __asm__("fn_7F0124B0");
 void Unk7F1CAAEC(void *, TINT) __asm__("fn_7F1CAAEC");

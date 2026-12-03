@@ -121,7 +121,7 @@ void TUnk7F2029D8::Init(const TCHAR *a_szGradient, const TCHAR *a_szCloud, const
     m_apPicture[0]->Unk7F2AE3F0(4);
     m_apPicture[0]->m_iUnk30 = m_apPicture[0]->m_iUnk2C = 0;
     m_apPicture[0]->m_iUnk3C = 0x911CBCFF;
-    TUnkGUIElement *pElement = Unk7F2AECAC(a_szGradient)->m_pUnk18;
+    T2GUIMaterial *pElement = Unk7F2AECAC(a_szGradient)->m_pUnk18;
     pElement->Unk7(0);
     m_apPicture[0]->m_pUnk4C = pElement;
     AddChildTail(m_apPicture[0]);
@@ -1345,7 +1345,7 @@ TUnk7F20CD9C::TUnk7F20CD9C(void *a_pOwner, TFLOAT a_fUnk)
     TFLOAT fW, fH;
     m_pUnkB8->GetDimensions(fW, fH);
     Unk7F2AC9D8(fW, fH);
-    Unk7F2AF2A4(&m_fUnk0C, a_fUnk);
+    Unk7F2AF2A4(&m_oTransform, a_fUnk);
     m_pUnkB4->m_pUnkB0 = this;
 }
 

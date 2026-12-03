@@ -76,8 +76,8 @@ static TUnk800B7048Entry s_aUnk7F02FAC8Table[10] = {
     { s_aUnk7F02FAC8Glyphs8, 2 },
     { s_aUnk7F02FAC8Glyphs9, 2 },
 };
-void Unk7F2AC144(TINT a_i0, TINT a_i1) __asm__("fn_7F2AC144");
-TBOOL Unk7F2ABF10() __asm__("fn_7F2ABF10");
+void Unk7F2AC144(TINT a_i0, TINT a_i1) __asm__("Unk7F2AC144__17TUnk7F2ABEBCEntryPQ224TInputGCDeviceController12MotorCommandi");
+TBOOL Unk7F2ABF10() __asm__("Unk7F2ABF10__17TUnk7F2ABEBCEntryP24TInputGCDeviceController");
 void *Unk7F2ADD64(const char *a_szName) __asm__("fn_7F2ADD64");
 void Unk7F2ADDA4(void *a_pFont) __asm__("fn_7F2ADDA4");
 
@@ -612,8 +612,6 @@ TUnk7F02FA7C::~TUnk7F02FA7C()
 TBOOL TUnk7F02FA7C::Unk7F02FAC8()
 {
     TUnk7F2ABEBCEntry *p = new TUnk7F2ABEBCEntry[4];
-    for (TINT i = 3; i >= 0; i--)
-        p[i].Unk7F2ABEBC();
     m_iCount = 4;
     m_pEntries = p;
     m_iFlags = 1;
@@ -633,11 +631,6 @@ void TUnk7F02FA7C::Unk7F02FB6C(TFLOAT a_fValue)
 void TUnk7F02FA7C::Unk7F02FBFC()
 {
     if (m_pEntries != TNULL) {
-        TUnk7F2ABEBCEntry *pEnd = m_pEntries + m_iCount;
-        while (m_pEntries != pEnd) {
-            pEnd--;
-            pEnd->Unk7F2ABEE8(0);
-        }
         delete[] m_pEntries;
     }
     m_pEntries = TNULL;
@@ -655,7 +648,7 @@ void TUnk7F02FA7C::Unk7F02FCFC(TINT a_iValue)
 {
     g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.Unk7F2408F8(a_iValue);
     for (TINT i = 0; i < m_iCount; i++) {
-        if (m_pEntries[i].m_i04 != 0)
+        if (m_pEntries[i].m_pController != TNULL)
             m_pEntries[i].Unk7F2ABFA4(a_iValue);
     }
     m_iFlags = (a_iValue != 0) ? (m_iFlags | 1) : (m_iFlags & ~1);
@@ -665,7 +658,7 @@ void *TUnk7F02FA7C::Unk7F02FDA0()
 {
     for (TINT i = 0; i < m_iCount; i++) {
         TUnk7F2ABEBCEntry *p = &m_pEntries[i];
-        if (p->m_i04 == 0) {
+        if (p->m_pController == TNULL) {
             if (Unk7F2ABF10() != 0) {
                 p->Unk7F2ABFA4(m_iFlags & 1);
                 return p;

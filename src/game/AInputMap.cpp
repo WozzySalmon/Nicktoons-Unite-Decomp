@@ -18,7 +18,7 @@
 // The cheat that opens every level (game/Unk7F00C614.cpp).
 void Unk7F00D3BC();
 void Unk7F0A0CD4(TINT a_iValue) __asm__("fn_7F0A0CD4");
-void Unk7F2ABFA4(void *a_pCommand) __asm__("fn_7F2ABFA4");
+void Unk7F2ABFA4(void *a_pCommand) __asm__("Unk7F2ABFA4__17TUnk7F2ABEBCEntryi");
 
 void Unk7F027188();
 void Unk7F0271FC();

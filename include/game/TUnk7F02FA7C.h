@@ -3,27 +3,38 @@
 
 #include "toshi/Defines.h"
 #include "game/TUnk800B7048.h"
+#include "toshi/TInputGCDeviceController.h"
 
 // The singleton at lbl_801956BC: the controller button glyphs. It owns an
 // array of four 0x18-byte entries allocated with TMalloc.
 
+// One pad's rumble: a list of steps (a time and a motor command each) played
+// in turn on the pad's motor (0x18 bytes, code in game/Unk7F2ABEBC.cpp).
 class TUnk7F2ABEBCEntry {
 public:
-    void Unk7F2ABEBC() __asm__("fn_7F2ABEBC");
-    void Unk7F2ABEE8(TINT a_iUnk) __asm__("fn_7F2ABEE8");
-    void Unk7F2ABFF0(TFLOAT a_fValue) __asm__("fn_7F2ABFF0");
-    void Unk7F2AC0E0(TINT a_iValue) __asm__("fn_7F2AC0E0");
-    void Unk7F2ABFA4(TINT a_iValue) __asm__("fn_7F2ABFA4");
-    void Unk7F2ABF2C() __asm__("fn_7F2ABF2C");
+    TUnk7F2ABEBCEntry();
+    // Stops the motor and lets go of the pad.
+    void Unk7F2ABF2C();
+    // Gives the entry its pad and turns it on; returns TTRUE.
+    TBOOL Unk7F2ABF10(TInputGCDeviceController *a_pController);
+    // Turns it on (and off, which stops the motor).
+    void Unk7F2ABFA4(TINT a_iEnable);
+    // Plays the steps that are due.
+    void Unk7F2ABFF0(TFLOAT a_fDeltaTime);
+    // Pauses it (stopping the motor) or goes on.
+    void Unk7F2AC0E0(TINT a_iPause);
+    void Unk7F2ABF64();
+    // Starts a_iNumSteps steps if it has a pad and has finished the last ones.
+    TBOOL Unk7F2AC144(TInputGCDeviceController::MotorCommand *a_pSteps, TINT a_iNumSteps);
 
-    ~TUnk7F2ABEBCEntry() {}
+    ~TUnk7F2ABEBCEntry();
 
-    TINT m_i00;  // 0x0
-    TINT m_i04;  // 0x4: nonzero when the button is bound
-    TINT m_i08;  // 0x8
-    TINT m_i0C;  // 0xC
-    TINT m_i10;  // 0x10
-    TINT m_i14;  // 0x14
+    TUINT32 m_uiFlags;                        // 0x0: 1 on, 2 paused
+    TInputGCDeviceController *m_pController;  // 0x4
+    TInputGCDeviceController::MotorCommand *m_pSteps; // 0x8
+    TINT m_iNumSteps;                         // 0xC
+    TINT m_iStep;                             // 0x10
+    TFLOAT m_fTime;                           // 0x14
 };
 
 class TUnk7F02FA7C {

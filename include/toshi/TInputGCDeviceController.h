@@ -23,7 +23,10 @@ public:
             COMMAND_STOP_HARD
         };
 
-        TINT m_iUnk0;       // 0x0
+        union {
+            TINT m_iUnk0;   // 0x0
+            TFLOAT m_fTime; // the time of a step of the GUI's rumble (game/Unk7F2ABEBC.cpp)
+        };
         TUINT m_uiCommand;  // 0x4 (unsigned: the switch tests 0 as `< 1`)
     };
 

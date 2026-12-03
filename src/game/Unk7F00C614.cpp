@@ -301,7 +301,7 @@ void TUnk7F00C614::Unk7F00CF20()
     m_apArrows[1]->Unk7F2AC944(0.0f, fHeight * TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk5C, 0.0f);
 
     // Both arrows scaled in height.
-    TFLOAT *pTransform = &m_apArrows[0]->m_fUnk0C;
+    TFLOAT *pTransform = (TFLOAT *)&m_apArrows[0]->m_oTransform;
     TFLOAT fScale = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk6C;
     Unk7F2AF1E8((TVector4 *)afTransform);
     afTransform[0] = fWidthScale;
@@ -312,7 +312,7 @@ void TUnk7F00C614::Unk7F00CF20()
     afTransform[5] = 0.0f;
     Unk7F2AF228(pTransform, afTransform);
 
-    pTransform = &m_apArrows[1]->m_fUnk0C;
+    pTransform = (TFLOAT *)&m_apArrows[1]->m_oTransform;
     fScale = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk6C;
     Unk7F2AF1E8((TVector4 *)afTransform);
     afTransform[0] = fWidthScale;

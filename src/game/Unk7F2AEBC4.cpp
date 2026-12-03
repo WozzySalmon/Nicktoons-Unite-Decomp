@@ -60,7 +60,7 @@ void T2GUITextureSectionManager::CreateMaterials()
             void *pTexture = pRenderer->GetTexture(pSection->m_szTextureFile);
             if (pTexture) {
                 void *pMaterial = pRenderer->CreateMaterial(pTexture);
-                pSection->m_pUnk18 = (TUnkGUIElement *)pMaterial;
+                pSection->m_pUnk18 = (T2GUIMaterial *)pMaterial;
                 TFLOAT fInvWidth = 1.0f / (TFLOAT)pRenderer->GetWidth(pMaterial);
                 TFLOAT fInvHeight = 1.0f / (TFLOAT)pRenderer->GetHeight(pSection->m_pUnk18);
                 pSection->m_fUnk1C = (TFLOAT)pSection->m_iUnk08 * fInvWidth;
@@ -104,7 +104,7 @@ void T2GUITextureSectionManager::UpdateMaterials()
                 }
             } else if (pTexture) {
                 void *pMaterial = pRenderer->CreateMaterial(pTexture);
-                pSection->m_pUnk18 = (TUnkGUIElement *)pMaterial;
+                pSection->m_pUnk18 = (T2GUIMaterial *)pMaterial;
                 TFLOAT fInvWidth = 1.0f / (TFLOAT)pRenderer->GetWidth(pMaterial);
                 TFLOAT fInvHeight = 1.0f / (TFLOAT)pRenderer->GetHeight(pSection->m_pUnk18);
                 pSection->m_fUnk1C = (TFLOAT)pSection->m_iUnk08 * fInvWidth;
