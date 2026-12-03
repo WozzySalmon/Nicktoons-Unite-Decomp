@@ -9,7 +9,10 @@
 class TUnk8019599CInner {
 public:
     TFLOAT m_fUnk00;       // 0x0: AJimmyBehaviour's slot 25 reads these three
-    TFLOAT m_fUnk04;       // 0x4
+    union {                // 0x4: TUnk7F1E5474 passes it as a particle count
+        TFLOAT m_fUnk04;
+        TINT m_iUnk04;
+    };
     TFLOAT m_fUnk08;       // 0x8
     TFLOAT m_fUnk0C;       // 0xC: the escort distance threshold
     TFLOAT m_fUnk10;       // 0x10

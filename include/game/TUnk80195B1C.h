@@ -35,7 +35,9 @@ struct TUnk80195B1CObject {
     TFLOAT m_fUnk64;       // 0x64: the pulse grenade reads these three
     TFLOAT m_fUnk68;       // 0x68
     TFLOAT m_fUnk6C;       // 0x6C
-    TUINT8 m_aUnk70[0xC]; // 0x70..0x7B
+    TFLOAT m_fUnk70;      // 0x70: TUnk7F1E5474's two scale speeds
+    TFLOAT m_fUnk74;      // 0x74
+    TUINT8 m_aUnk78[0x4]; // 0x78..0x7B
     // AFleabotBossBehaviour's slot-4 case compares the slot-27 result with
     // this word.
     TINT m_iUnk7C;        // 0x7C
