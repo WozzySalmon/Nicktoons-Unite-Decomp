@@ -8,6 +8,10 @@
 #include "game/TUnk7F1E4F50.h"
 #include "game/AParticleEmitter.h"
 #include "game/AModelInstance.h"
+#include "game/AParticleSystemGeneric.h"
+#include "toshi/TPString8.h"
+#include "toshi/TRef.h"
+#include "game/TUnk7F1F6E64.h"
 
 // One 0x30-byte element of the list the singleton at lbl_80195D40 keeps. Its
 // constructor is fn_7F1D8D04 (unit game/Unk7F1D8960.cpp, still original code),
@@ -105,6 +109,76 @@ public:
     AParticleEmitter *m_pUnk14;   // 0x14
     TUnk7F1D9EBC m_aGlows[6];     // 0x18
     TUnk7F1DA5E4 m_aRings[4][4];  // 0x6F0
+};
+
+// The base of the 0x24-byte particle effects (an emitter system and a second
+// system made from two pooled names). The vtable has the destructor, Init
+// (fn_7F1DAD54) and Update (fn_7F1DAF50, which re-randomises the particle's
+// size between the two limits at 0x0 and 0x4).
+class TUnk7F1DAB10 {
+public:
+    TUnk7F1DAB10();
+    TUnk7F1DAB10(TFLOAT a_fMin, TFLOAT a_fMax, const TPString8 &a_rName);
+    virtual ~TUnk7F1DAB10();
+    virtual void Init(const TVector4 &a_rPosition, const TVector4 &a_rDirection, TINT a_iMode);
+    virtual void Update(TFLOAT a_fDeltaTime);
+
+    void Set(const TPString8 &a_rName1, const TPString8 &a_rName2, TFLOAT a_fMin, TFLOAT a_fMax);
+    void Set(const TPString8 &a_rName1, TFLOAT a_fMin, TFLOAT a_fMax);
+    void SetPosition(const TVector4 &a_rPosition);
+    void SetDirection(const TVector4 &a_rDirection);
+    void Stop();
+
+    TFLOAT m_fMin;                   // 0x0
+    TFLOAT m_fMax;                   // 0x4
+    AParticle *m_pParticle;          // 0x8
+    AParticleSystemGeneric *m_pSystem;  // 0xC
+    AParticleSystemGeneric *m_pSystem2; // 0x10
+    TINT m_iFlip;                    // 0x14
+    TPString8 m_oName1;              // 0x18
+    TPString8 m_oName2;              // 0x1C
+};
+
+// A pulsing version (vtable lbl_8009AFB8): its size swings over a period.
+class TUnk7F1DB0E0 : public TUnk7F1DAB10 {
+public:
+    TUnk7F1DB0E0(TFLOAT a_fMin, TFLOAT a_fMax, const TPString8 &a_rName, TFLOAT a_fPeriod);
+    virtual ~TUnk7F1DB0E0();
+    virtual void Init(const TVector4 &a_rPosition, const TVector4 &a_rDirection, TINT a_iMode);
+    virtual void Update(TFLOAT a_fDeltaTime);
+
+    TFLOAT m_fPeriod; // 0x24
+    TFLOAT m_fPhase;  // 0x28
+};
+
+// The 0xC0-byte beam effect (AGoddardISD embeds one at 0x430 and APlankton two;
+// include/game/TUnk80195D40.h and TUnk7F1DC898.h describe the same object
+// under other names). Three rows of two models, two animated values, a
+// particle effect at 0x44 and two particle systems at 0x74 and 0x78.
+class TUnk7F1DC898Beam {
+public:
+    TUnk7F1DC898Beam();
+    void Unk7F1DD880();
+    void Unk7F1DD8F0();
+    void Unk7F1DD960();
+    void Unk7F1DDA30();
+
+    void *m_pOwner;                      // 0x0
+    TRef<AModelInstance> m_aoModels[3][2]; // 0x4
+    TUnk7F1F6E64 m_aoValues[2];          // 0x1C
+    TUnk7F1DAB10 m_oEffect;              // 0x44
+    TINT m_iCount;                       // 0x68: the rows in use
+    TINT m_iUnk6C;                       // 0x6C
+    TFLOAT m_fUnk70;                     // 0x70
+    AParticleSystemGeneric *m_pSystem74; // 0x74
+    AParticleSystemGeneric *m_pSystem78; // 0x78
+    TFLOAT m_fUnk7C;                     // 0x7C
+    TFLOAT m_fUnk80;                     // 0x80
+    TFLOAT m_fUnk84;                     // 0x84
+    TUINT8 m_aUnk88[0x18];               // 0x88..0x9F
+    TVector4 m_vUnkA0;                   // 0xA0
+    TINT m_iUnkB0;                       // 0xB0
+    TUINT8 m_aUnkB4[0xC];                // 0xB4..0xBF
 };
 
 #endif

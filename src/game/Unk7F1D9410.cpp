@@ -10,6 +10,7 @@
 #include "game/TUnk7F05EF50.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TMath.h"
+#include "game/ARandom.h"
 #include "game/TUnk7F1D9410.h"
 
 extern T2GlobalAllocator lbl_80197624;
@@ -20,6 +21,7 @@ extern TPString8 lbl_80196FB8 __asm__("lbl_80196FB8");
 extern TPString8 lbl_80196FBC __asm__("lbl_80196FBC");
 extern TUnk8019599C *lbl_8019599C __asm__("lbl_8019599C");
 extern const TFLOAT lbl_8009AC5C;
+extern TPString8 lbl_80197118 __asm__("lbl_80197118");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 void Unk7F05D374(AModelInstance *a_pModel) __asm__("fn_7F05D374");
 extern const TFLOAT lbl_801984D0;
@@ -425,4 +427,191 @@ void TUnk7F1D9EBC::Unk7F1DA56C()
             m_apModels[i]->Unk7F05D8B4();
         }
     }
+}
+
+TUnk7F1DAB10::TUnk7F1DAB10()
+    : m_pParticle(TNULL)
+    , m_pSystem(TNULL)
+    , m_pSystem2(TNULL)
+{
+}
+
+TUnk7F1DAB10::TUnk7F1DAB10(TFLOAT a_fMin, TFLOAT a_fMax, const TPString8 &a_rName)
+    : m_fMin(a_fMin)
+    , m_fMax(a_fMax)
+    , m_pParticle(TNULL)
+    , m_pSystem(TNULL)
+    , m_pSystem2(TNULL)
+    , m_oName1(a_rName)
+    , m_oName2(lbl_80197118)
+{
+}
+
+void TUnk7F1DAB10::Set(const TPString8 &a_rName1, const TPString8 &a_rName2, TFLOAT a_fMin, TFLOAT a_fMax)
+{
+    m_fMin = a_fMin;
+    m_fMax = a_fMax;
+    m_oName1 = a_rName1;
+    m_oName2 = a_rName2;
+}
+
+void TUnk7F1DAB10::Set(const TPString8 &a_rName1, TFLOAT a_fMin, TFLOAT a_fMax)
+{
+    Set(a_rName1, lbl_80197118, a_fMin, a_fMax);
+}
+
+void TUnk7F1DAB10::SetPosition(const TVector4 &a_rPosition)
+{
+    if (m_pParticle != TNULL)
+        m_pParticle->m_vUnk10 = a_rPosition;
+    if (m_pSystem2 != TNULL)
+        m_pSystem2->m_vUnk20 = a_rPosition;
+}
+
+void TUnk7F1DAB10::SetDirection(const TVector4 &a_rDirection)
+{
+    if (m_pSystem2 != TNULL)
+        m_pSystem2->m_vUnk30 = a_rDirection;
+}
+
+void TUnk7F1DAB10::Init(const TVector4 &a_rPosition, const TVector4 &a_rDirection, TINT a_iMode)
+{
+    m_pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_oName1, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+    if (m_pSystem != TNULL) {
+        AParticleEmitter *pEmitter = m_pSystem->Unk7F22CE88(m_oName1);
+        if (a_iMode == 1) {
+            AParticleEmitterType *pType = pEmitter->m_pUnkC->m_pUnk4;
+            m_fMin = pType->m_fUnk64;
+            m_fMax = pType->m_fUnk68;
+        }
+        m_pParticle = pEmitter->Unk7F233D80();
+        if (m_pParticle != TNULL) {
+            m_pParticle->m_vUnk10 = a_rPosition;
+            TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
+            TFLOAT fMin = m_fMin;
+            TFLOAT fMax = m_fMax;
+            m_pParticle->m_fUnk5C = pRandom->GetFloatMinMax(fMin, fMax);
+        }
+    }
+    m_pSystem2 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_oName2, a_rPosition, a_rDirection, TTRUE);
+    m_iFlip = 0;
+}
+
+void TUnk7F1DAB10::Stop()
+{
+    if (m_pSystem != TNULL) {
+        if (m_pParticle != TNULL) {
+            m_pParticle->Reset();
+            m_pParticle = TNULL;
+        }
+        m_pSystem->Unk7F22CF78();
+        m_pSystem = TNULL;
+    }
+    if (m_pSystem2 != TNULL) {
+        m_pSystem2->Unk7F22CF48(0, 1);
+        m_pSystem2 = TNULL;
+    }
+}
+
+void TUnk7F1DAB10::Update(TFLOAT a_fDeltaTime)
+{
+    if (m_iFlip != 0 && m_pParticle != TNULL) {
+        TFLOAT fMin = m_fMin;
+        TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
+        TFLOAT fMax = m_fMax;
+        m_pParticle->m_fUnk5C = pRandom->GetFloatMinMax(fMin, fMax);
+    }
+    m_iFlip ^= 1;
+}
+
+TUnk7F1DAB10::~TUnk7F1DAB10() {}
+
+TUnk7F1DB0E0::TUnk7F1DB0E0(TFLOAT a_fMin, TFLOAT a_fMax, const TPString8 &a_rName, TFLOAT a_fPeriod)
+    : TUnk7F1DAB10(a_fMin, a_fMax, a_rName)
+{
+    m_fPeriod = a_fPeriod * 0.5f;
+    m_fPhase = a_fPeriod * 0.25f;
+}
+
+void TUnk7F1DB0E0::Init(const TVector4 &a_rPosition, const TVector4 &a_rDirection, TINT a_iMode)
+{
+    TUnk7F1DAB10::Init(a_rPosition, a_rDirection, 0);
+    m_fPhase = m_fPeriod * 0.5f;
+}
+
+void TUnk7F1DB0E0::Update(TFLOAT a_fDeltaTime)
+{
+    TFLOAT fPeriod = m_fPeriod;
+    TFLOAT fPhase = m_fPhase + a_fDeltaTime;
+    m_fPhase = fPhase;
+    if (!(2.0f * fPeriod > fPhase)) {
+        TFLOAT fWrapped = fPhase;
+        do {
+            fWrapped -= 2.0f * fPeriod;
+        } while (2.0f * fPeriod <= fWrapped);
+        m_fPhase = fWrapped;
+    }
+    TFLOAT fScale;
+    if (!(m_fPeriod < m_fPhase))
+        fScale = (m_fMax - m_fMin) * (m_fPhase / m_fPeriod) + m_fMin;
+    else
+        fScale = (m_fMax - m_fMin) * (1.0f - (m_fPhase / m_fPeriod - 1.0f)) + m_fMin;
+    m_pParticle->m_fUnk5C = fScale;
+}
+
+TUnk7F1DB0E0::~TUnk7F1DB0E0() {}
+
+TUnk7F1DC898Beam::TUnk7F1DC898Beam()
+    : m_pOwner(TNULL)
+{
+    m_pSystem78 = TNULL;
+    m_fUnk70 = -1.0f;
+    m_iUnkB0 = 1;
+    m_iUnk6C = 0;
+    m_pSystem74 = TNULL;
+}
+
+void TUnk7F1DC898Beam::Unk7F1DD880()
+{
+    for (TINT i = 0; i < m_iCount; i++) {
+        for (TINT j = 0; j < 2; j++)
+            m_aoModels[i][j]->Unk7F05D8B4();
+    }
+}
+
+void TUnk7F1DC898Beam::Unk7F1DD8F0()
+{
+    m_oEffect.Stop();
+    if (m_pSystem74 != TNULL) {
+        m_pSystem74->Unk7F22CF48(0, 1);
+        m_pSystem74 = TNULL;
+    }
+    if (m_pSystem78 != TNULL) {
+        m_pSystem78->Unk7F22CF48(0, 1);
+        m_pSystem78 = TNULL;
+    }
+}
+
+void TUnk7F1DC898Beam::Unk7F1DD960()
+{
+    m_oEffect.SetPosition(m_vUnkA0);
+    TVector4 vPosition = m_vUnkA0;
+    AParticleSystemGeneric *pSystem74 = m_pSystem74;
+    vPosition.w += -0.02f;
+    if (pSystem74 != TNULL)
+        pSystem74->m_vUnk20 = vPosition;
+    if (m_pSystem78 != TNULL)
+        m_pSystem78->m_vUnk20 = vPosition;
+}
+
+void TUnk7F1DC898Beam::Unk7F1DDA30()
+{
+    m_iUnk6C = 0;
+    m_fUnk70 = 0.0f;
+    for (TINT i = 0; i < 3; i++) {
+        m_aoModels[i][0]->Unk7F05C010(0);
+        m_aoModels[i][1]->Unk7F05C010(0);
+    }
+    m_oEffect.Stop();
+    Unk7F1DD8F0();
 }
