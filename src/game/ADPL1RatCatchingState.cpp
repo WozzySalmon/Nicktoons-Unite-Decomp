@@ -136,7 +136,7 @@ void TUnk7F1FE5D0::Unk7F1FF488()
 
 void TUnk7F1FE5D0::Unk7F1FF628(TFLOAT a_fDeltaTime)
 {
-    TFLOAT f = m_oUnk30.m_fUnk6C;
+    TFLOAT f = m_oUnk30.m_vColour.w;
     if (f == 0.0f)
         return;
     if (m_pUnkB0 != TNULL) {

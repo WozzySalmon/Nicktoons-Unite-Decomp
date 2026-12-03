@@ -91,7 +91,7 @@ void APropTutorial::Unk7F082814(TBOOL a_bOn)
 
             if (ms_pUnk80195BB8) {
                 TUnk7F1E8F14 *pObj = &m_oUnk180;
-                TBOOL bUnk = (pObj->m_iUnk00 != 0) ? TTRUE : TFALSE;
+                TBOOL bUnk = (pObj->m_pParticle != 0) ? TTRUE : TFALSE;
                 if (bUnk)
                     pObj->Unk7F1E8FDC();
 
@@ -110,7 +110,7 @@ void APropTutorial::Unk7F082B5C(TFLOAT a_fDeltaTime)
     AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
 
     TUnk7F1E8F14 *pObj = &m_oUnk180;
-    TBOOL bUnk = (pObj->m_iUnk00 != 0) ? TTRUE : TFALSE;
+    TBOOL bUnk = (pObj->m_pParticle != 0) ? TTRUE : TFALSE;
     if (bUnk) {
         TUnk7F1E6C70 *pGlow = &m_oUnk1F0;
         pGlow->Unk7F1E6DA4(a_fDeltaTime);

@@ -2,35 +2,45 @@
 #define GAME_TUNK7F1E8F14_H
 
 #include "toshi/Defines.h"
+#include "toshi/TVector4.h"
+#include "toshi/TMatrix44.h"
 
-class TVector4;
 class AParticle;
 
-// The 0x70-byte object the question-mark prop holds at +0x180. Its unit,
-// game/Unk7F1E8A5C.cpp, is still the original's code; the functions keep
-// their addresses' names. Its first word is a pointer released by
-// Unk7F1E8FDC; Unk7F1E8F20 and Unk7F1E9388 write its colour and size.
+// A particle laid flat on the ground under a point (0x70 bytes): the
+// question-mark prop's at +0x180, the pickup spheres', the fleabot boss's.
+// It casts a ray down from the point; the particle sits where it hits,
+// turned to the ground's normal and spun by an angle, and fades out with
+// the distance. The code is game/Unk7F1E8EDC.cpp.
 class TUnk7F1E8F14 {
 public:
-    TUnk7F1E8F14() __asm__("fn_7F1E8F14");
-    // Zeroes the first word, then Unk7F1E8F20 with the same arguments.
-    TUnk7F1E8F14(const TVector4 &a_rcVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F1E8EDC");
-    void Unk7F1E8EDC(const TVector4 &a_rcVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F1E8EDC");
-    void Unk7F1E8F20(const TVector4 &a_rcVector, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F1E8F20");
-    void Unk7F1E8F50(AParticle *a_pParticle) __asm__("fn_7F1E8F50");
-    void Unk7F1E8FDC() __asm__("fn_7F1E8FDC");
-    void Unk7F1E9014(TFLOAT a_fUnk) __asm__("fn_7F1E9014");
-    void Unk7F1E907C(const TVector4 &a_rcPosition, TFLOAT a_fUnk) __asm__("fn_7F1E907C");
-    void Unk7F1E90B8(const TVector4 &a_rVec) __asm__("fn_7F1E90B8");
-    void Unk7F1E9388(TFLOAT a_fUnk) __asm__("fn_7F1E9388");
-    // Returns the vector at this+0x10, whose first word is at this+0.
-    TVector4 *Unk7F1E9390() __asm__("fn_7F1E9390");
+    TUnk7F1E8F14();
+    TUnk7F1E8F14(const TVector4 &a_rcColour, TFLOAT a_fRange, TFLOAT a_fSpinSpeed);
 
-    TINT m_iUnk00;         // 0x0: a registered effect or particle
-    TUINT8 m_aUnk04[0x50]; // 0x4..0x53
-    TFLOAT m_fUnk54;       // 0x54: the colour's first component
-    TUINT8 m_aUnk58[0x14]; // 0x58..0x6B
-    TFLOAT m_fUnk6C;       // 0x6C: rat's timer (TUnk7F1FE5D0)
+    // Sets the colour, the ray's length and the spin speed (radians per
+    // second).
+    void Unk7F1E8F20(const TVector4 &a_rcColour, TFLOAT a_fRange, TFLOAT a_fSpinSpeed);
+    // Takes the particle: it follows m_oMatrix.
+    void Unk7F1E8F50(AParticle *a_pParticle);
+    // Gives the particle back.
+    void Unk7F1E8FDC();
+    // Spins (the angle stays in [0, 2pi)).
+    void Unk7F1E9014(TFLOAT a_fDeltaTime);
+    void Unk7F1E907C(const TVector4 &a_rcPosition, TFLOAT a_fDeltaTime);
+    // Moves the particle under a_rcPosition.
+    void Unk7F1E90B8(const TVector4 &a_rcPosition);
+    void Unk7F1E9388(TFLOAT a_fAlpha);
+    // Returns the particle's position.
+    TVector4 *Unk7F1E9390();
+
+    AParticle *m_pParticle; // 0x00
+    TUINT8 m_aUnk04[0xC];   // 0x04..0x0F
+    TMatrix44 m_oMatrix;    // 0x10
+    TFLOAT m_fAngle;        // 0x50
+    TFLOAT m_fRange;        // 0x54
+    TFLOAT m_fSpinSpeed;    // 0x58
+    TUINT8 m_aUnk5C[0x4];   // 0x5C
+    TVector4 m_vColour;     // 0x60: the alpha (0x6C) is also scaled by the distance
 };
 
 #endif

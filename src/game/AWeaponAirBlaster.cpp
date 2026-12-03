@@ -152,7 +152,7 @@ void AWeaponAirBlaster::Unk7F18BA1C()
     TINT iCount = 3;
     do {
         TBOOL bActive = TTRUE;
-        if (pEffect->m_iUnk00 == 0)
+        if (pEffect->m_pParticle == 0)
             bActive = TFALSE;
         if (bActive)
             pEffect->Unk7F1E8FDC();
@@ -175,7 +175,7 @@ void AWeaponAirBlaster::Unk7F18C500(const TVector4 *a_pVec)
         TINT iCount = 3;
         do {
             TBOOL bActive = TTRUE;
-            if (pEffect->m_iUnk00 == 0)
+            if (pEffect->m_pParticle == 0)
                 bActive = TFALSE;
             if (bActive)
                 pEffect->Unk7F1E8FDC();
@@ -281,7 +281,7 @@ void AWeaponAirBlaster::Unk7F18BA0C(TFLOAT a_fDeltaTime)
         }
     }
     for (TINT i = 0; i < 3; i++) {
-        if (m_aEffects[i].m_iUnk00 != 0) {
+        if (m_aEffects[i].m_pParticle != 0) {
             TFLOAT fValue = m_afCharge[i];
             if (!(fValue > 0.75f)) {
                 fValue += a_fDeltaTime;

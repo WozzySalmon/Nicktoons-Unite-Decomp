@@ -256,7 +256,7 @@ TVector4 AFleabotBoss::Unk7F0FF8CC()
 }
 void AFleabotBoss::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    if (m_oUnk530.m_iUnk00 != 0)
+    if (m_oUnk530.m_pParticle != 0)
         m_oUnk530.Unk7F1E907C(((ANTWorldEntity *)this)->m_vTranslation, a_fDeltaTime);
 
     ANTWorldEntity *pWorld = this;
@@ -783,7 +783,7 @@ void AFleabotBoss::Unk7F084690()
 {
     TUnk7F1E8F14 *pEffect = &m_oUnk530;
     TBOOL bActive = 1;
-    if (pEffect->m_iUnk00 == 0)
+    if (pEffect->m_pParticle == 0)
         bActive = 0;
     if (bActive != 0)
         pEffect->Unk7F1E8FDC();
@@ -802,7 +802,7 @@ void AFleabotBoss::Unk7F0BCCC0(TINT a_iUnk)
         Unk7F100590(2);
         AFleabotBossSchedule *pSchedule = ((ANTWorldEntity *)this)->FindComponent<AFleabotBossSchedule>();
         pSchedule->Unk7F1C1548(0x13);
-        if (m_oUnk530.m_iUnk00 == 0) {
+        if (m_oUnk530.m_pParticle == 0) {
             AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                 lbl_801971F8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
             AParticle *pParticle = pSystem->Unk7F22CE88(lbl_801971F8)->Unk7F233D80();

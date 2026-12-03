@@ -46,19 +46,12 @@ void AWeaponRemedy::InitialiseClass() {}
 void AWeaponRemedy::DeinitialiseClass() {}
 
 AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
-    : m_oUnk90(
+    : m_oUnk10(TVector4(0.812f, 0.996f, 0.004f, 1.0f), TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk114, 0.0f)
+    , m_oUnk90(
           TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk130,
           TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk134,
           30.0f)
 {
-    TVector4 vUnk;
-    vUnk.x = 0.812f;
-    vUnk.y = 0.996f;
-    vUnk.z = 0.004f;
-    vUnk.w = 1.0f;
-
-    m_oUnk10.Unk7F1E8EDC(vUnk, TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk114, 0.0f);
-
     m_pUnk80 = TNULL;
     m_pUnk84 = TNULL;
     m_pUnk88 = TNULL;
@@ -224,7 +217,7 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
         }
 
         TVector4 vPos;
-        TBOOL bUnk = (m_oUnk10.m_iUnk00 != 0) ? TTRUE : TFALSE;
+        TBOOL bUnk = (m_oUnk10.m_pParticle != 0) ? TTRUE : TFALSE;
         if (bUnk) {
             m_oUnk10.Unk7F1E907C(vPos, a_fDeltaTime);
         }
@@ -366,7 +359,7 @@ void AWeaponRemedy::Unk7F19A038(TINT a_iUnk)
     Unk7F19A1C8(0);
     if (m_pUnk80 != TNULL) {
         TUnk7F1E8F14 *pUnk10 = &m_oUnk10;
-        TBOOL bUnk = (pUnk10->m_iUnk00 != 0) ? TTRUE : TFALSE;
+        TBOOL bUnk = (pUnk10->m_pParticle != 0) ? TTRUE : TFALSE;
         if (bUnk == TTRUE) {
             pUnk10->Unk7F1E8FDC();
         }

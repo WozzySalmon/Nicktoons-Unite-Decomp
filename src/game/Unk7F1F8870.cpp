@@ -218,12 +218,12 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
                 fSize = 2.5f - (m_fTime - 0.33f);
             }
         }
-        TBOOL bEffect0 = (pEffect0->m_iUnk00 != 0) ? TTRUE : TFALSE;
+        TBOOL bEffect0 = (pEffect0->m_pParticle != 0) ? TTRUE : TFALSE;
         if (bEffect0) {
             pEffect0->Unk7F1E907C(m_pOwner->m_vTranslation, a_fDeltaTime);
             pEffect0->Unk7F1E9388(fAlpha);
         }
-        TBOOL bEffect1 = (pEffect1->m_iUnk00 != 0) ? TTRUE : TFALSE;
+        TBOOL bEffect1 = (pEffect1->m_pParticle != 0) ? TTRUE : TFALSE;
         if (bEffect1) {
             pEffect1->Unk7F1E907C(m_pOwner->m_vTranslation, a_fDeltaTime);
             pEffect1->Unk7F1E9388(fAlpha);
@@ -255,7 +255,7 @@ void TUnk7F1F8870::Unk7F1F9684()
     }
     TUnk7F1E8F14 *pEffect = &m_aoEffects[0];
     for (TINT i = 0; i < 2; i++, pEffect++) {
-        TBOOL bEffect = (pEffect->m_iUnk00 != 0) ? TTRUE : TFALSE;
+        TBOOL bEffect = (pEffect->m_pParticle != 0) ? TTRUE : TFALSE;
         if (bEffect == 1)
             pEffect->Unk7F1E8FDC();
     }
