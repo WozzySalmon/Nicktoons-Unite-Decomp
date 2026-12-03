@@ -3994,17 +3994,14 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   five instructions longer in the original at the end.
   All of this unit's own functions are declared by their C++ names; the
   originals renamed for them are in `symbols.txt`.
-- `game/ACrystalFire.cpp` (was `game/Unk7F1FA970.cpp`) has its real source but
-  stays NonMatching: the constructor, slot 72, the inline destructor and the
-  static initialiser are VERIFIED, but `Unk7F1FAB30` (154 vs 155 instructions,
-  56 differ) and slot 11 `Unk7F082B5C` (124 vs 126, 91 differ) are not. Moving
-  `m_oUnkD0.m_fUnk28 = fValue` ahead of the particle-pointer load fixed
-  those two instructions' order in slot 11. In both
-  the code and data of those functions are right; the remaining differences are
-  ProDG's register allocation of the pointer and float temporaries (for example
-  the original keeps the particle pointer in r28 and the `-0.02f` address in
-  r27, while the compiled code uses r26/r28 the other way round, and the colour
-  byte extraction uses `extrwi` copies in the original). The verified slot-72
+- `game/ACrystalFire.cpp` (was `game/Unk7F1FA970.cpp`) is linked (all
+  functions verify). Slot 11 `Unk7F082B5C` matched once the particle colour
+  was written as three float locals (`byte * (1/255)`) packed by one
+  expression (`* 255`), and the second keyframed value advanced is the one at
+  0x100 (the old source advanced 0x144 twice), with the particle loaded again
+  from `m_pUnk1D0` for the final store. `Unk7F1FAB30` matched once
+  `m_pUnk1D0->m_pUnk6C` was stored through the member (not the argument) and
+  the random float was read without a `TRandom *` local. The verified slot-72
   override is renamed in symbols.txt from `fn_7F1FAABC` to its mangled name
   `Unk7F1FA050__12ACrystalFire`; the other renames are the constructor, the
   inline destructor and the two vtables. The `.rodata` range is

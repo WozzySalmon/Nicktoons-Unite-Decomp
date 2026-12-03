@@ -592,7 +592,7 @@ config.libs = [
             Object(NonMatching, "game/ABoxGhost.cpp"),
             Object(Matching, "game/ACrystalIce.cpp"),
             Object(NonMatching, "game/ACrystalCentre.cpp"),
-            Object(NonMatching, "game/ACrystalFire.cpp"),
+            Object(Matching, "game/ACrystalFire.cpp"),
             Object(Matching, "game/ADoodleBobSchedule.cpp"),
             Object(NonMatching, "game/AGhostGeneric.cpp"),
             Object(Matching, "game/AShieldDoomsday.cpp"),

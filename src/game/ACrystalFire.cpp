@@ -51,10 +51,9 @@ void ACrystalFire::Unk7F1FAB30(const TVector4 &a_rcVec, const TVector4 &a_rcDire
     a_pParticle->m_vUnk10 = vPosition;
     m_oUnk190.Unk7F2933F8(a_rcDirection, TVector4::VEC_POSX);
     const TFLOAT fTwoPi = g_fTwoPi;
-    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
-    m_oUnk190.Unk7F293358(fTwoPi * pRandom->GetFloat());
+    m_oUnk190.Unk7F293358(fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
     m_oUnk190.GetTranslation() = vPosition;
-    a_pParticle->m_pUnk6C = &m_oUnk190;
+    m_pUnk1D0->m_pUnk6C = &m_oUnk190;
 
     TUnk8019599CInner *pUnk34 = TUnk8019599C::ms_pSingleton->m_pUnk34;
     TFLOAT fMin = pUnk34->m_fUnkEC;
@@ -80,21 +79,19 @@ void ACrystalFire::Unk7F082B5C(TFLOAT a_fDeltaTime)
             AParticle *pParticle = m_pUnk1D0;
 
             TUINT32 uiColour = pParticle->m_uiColour;
-            TINT iR = (TUINT8)(uiColour >> 24);
-            TINT iG = (TUINT8)(uiColour >> 16);
-            TINT iB = (TUINT8)(uiColour >> 8);
+            TFLOAT fR = (TFLOAT)(TINT)(uiColour >> 24) * (1.0f / 255.0f);
+            TFLOAT fG = (TFLOAT)(TINT)((uiColour >> 16) & 0xFF) * (1.0f / 255.0f);
+            TFLOAT fB = (TFLOAT)(TINT)((uiColour >> 8) & 0xFF) * (1.0f / 255.0f);
+            pParticle->m_uiColour = ((TINT)(fR * 255.0f) << 24) | ((TINT)(fG * 255.0f) << 16) |
+                                    ((TINT)(fB * 255.0f) << 8) | (TINT)(fValue * 255.0f);
 
-            pParticle->m_uiColour = (TUINT32)TINT(TFLOAT(iR) * (1.0f / 255.0f) * 255.0f) << 24 |
-                                    (TUINT32)TINT(TFLOAT(iG) * (1.0f / 255.0f) * 255.0f) << 16 |
-                                    (TUINT32)TINT(TFLOAT(iB) * (1.0f / 255.0f) * 255.0f) << 8 |
-                                    (TUINT32)TINT(fValue * 255.0f);
-
-            pUnk144->Unk7F1E504C(a_fDeltaTime);
-            TFLOAT fColour = pUnk144->m_fUnk38 * m_fUnk1D4;
+            TUnk7F1E4F50 *pUnk100 = &m_oUnk100;
+            pUnk100->Unk7F1E504C(a_fDeltaTime);
+            TFLOAT fColour = pUnk100->m_fUnk38 * m_fUnk1D4;
             if (!(g_fUnk0 <= fColour))
                 fColour = g_fUnk0;
             m_oUnkD0.m_vUnk10.Set(fColour, fColour, fColour, 1.0f);
-            pParticle->m_fUnk5C = fColour;
+            m_pUnk1D0->m_fUnk5C = fColour;
         }
         ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
     }
