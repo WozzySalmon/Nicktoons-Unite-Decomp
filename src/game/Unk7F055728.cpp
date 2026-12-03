@@ -1761,3 +1761,93 @@ AModelInstance::AModelInstance(TUnk7F022F6C *a_pUnk18, TUnk7F2A7624 *a_pTransfor
     *(TVector4 ***)(pHook + 0x10) = (TVector4 **)&m_pUnk90;
     *(void **)(pHook + 0xC) = (void *)Unk7F05B9B0;
 }
+
+// The destructor: deletes the transform object. (The original's count is
+// set to -1 after the emitter is gone, as TRefCounted's destructor does.)
+AModelInstance::~AModelInstance()
+{
+    ((TUnk7F2A40E0 *)m_pUnk04)->Delete();
+    m_pUnk04 = TNULL;
+    m_iRefCount = -1;
+}
+
+// The transform object's skeleton data, two and three pointers deep.
+TUnk7F05BBAC *AModelInstance::Unk7F05BBAC()
+{
+    return *(TUnk7F05BBAC **)(*(TINT *)(*(TINT *)((TUINT8 *)m_pUnk04 + 4) + 4) + 8);
+}
+
+TSkeletonInstance *AModelInstance::Unk7F05BBC0()
+{
+    return (TSkeletonInstance *)*(TINT *)(*(TINT *)((TUINT8 *)m_pUnk04 + 4) + 4);
+}
+
+TString8 *AModelInstance::Unk7F05BBD0()
+{
+    return (TString8 *)((TUINT8 *)m_pUnk18 + 8);
+}
+
+// Shows or hides the model and tells the listeners (events 2 and 3).
+void AModelInstance::Unk7F05C010(TINT a_iUnk)
+{
+    if (a_iUnk == 1 && !(m_uiUnk14 & 1)) {
+        TUnk7F2A40E0 *pObject = (TUnk7F2A40E0 *)m_pUnk04;
+        pObject->m_eFlags |= 1;
+        TINT iEvent = 2;
+        m_oEmitter8.Throw(&iEvent);
+    } else if (a_iUnk == 0 && (m_uiUnk14 & 1)) {
+        TUnk7F2A40E0 *pObject = (TUnk7F2A40E0 *)m_pUnk04;
+        pObject->m_eFlags &= ~1;
+        TINT iEvent = 3;
+        m_oEmitter8.Throw(&iEvent);
+    }
+    if (a_iUnk == 1)
+        m_uiUnk14 |= 1;
+    else
+        m_uiUnk14 &= 0xFE;
+}
+
+void AModelInstance::Unk7F05C5A0(TFLOAT a_fUnk)
+{
+    TUINT8 *pObject = (TUINT8 *)m_pUnk04;
+    *(TFLOAT *)(pObject + 0x88) = a_fUnk;
+    *(TUINT32 *)(pObject + 0x70) |= 4;
+}
+
+TFLOAT AModelInstance::Unk7F05C5B8()
+{
+    return *(TFLOAT *)((TUINT8 *)m_pUnk04 + 0x88);
+}
+
+void Unk7F05DA1C(TUnk7F022F6C *a_pThis) __asm__("fn_7F05DA1C");
+
+// Registers a callback and its argument.
+void AModelInstance::Unk7F05D948(void (*a_pCallback)(void *), void *a_pArg)
+{
+    if (a_pCallback != TNULL)
+        Unk7F05DA1C(m_pUnk18);
+    m_aiUnk98[3] = (TINT)a_pArg;
+    m_aiUnk98[2] = (TINT)a_pCallback;
+}
+
+void AModelInstance::Unk7F05D988()
+{
+    void (*pCallback)(void *) = (void (*)(void *))m_aiUnk98[2];
+    if (pCallback != TNULL)
+        pCallback((void *)m_aiUnk98[3]);
+}
+
+// Starts a blend to a state over a time (m_aiUnk98[4] is the current state).
+void AModelInstance::Unk7F05D9BC(TINT a_iState, TFLOAT a_fTime)
+{
+    if (!(a_fTime <= 0.0f) && a_iState != m_aiUnk98[4]) {
+        m_fUnkB0 = 0.0f;
+        m_aiUnk98[5] = a_iState;
+        m_fUnkB4 = 1.0f / a_fTime;
+        return;
+    }
+    m_aiUnk98[5] = a_iState;
+    m_fUnkB4 = 0.0f;
+    m_fUnkB0 = 1.0f;
+    m_aiUnk98[4] = a_iState;
+}
