@@ -8,48 +8,12 @@
 #include "toshi/T2Locale.h"
 #include "game/TUnk8009A1E8.h"
 #include "game/TUnkGUIElement.h"
+#include "game/TUnk7F21A4EC.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
 
 // TUnk7F2AE940, TUnk7F2AE5C0 and their GUI functions are declared in
 // include/game/ALoadingScreenState.h.
-
-// A picture GUI element (0xB4 bytes: new fn_7F21A4EC). A glow made of two
-// pictures (0x90 and 0x94) and eight icons (0x50), with a child element
-// (0x9C) that holds the position. The code is in game/Unk7F21863C.cpp.
-class TUnk7F2AE338;
-class TUnk7F2AECAC;
-class TUnk7F21A4EC : public TUnkGUIElement {
-public:
-    TUnk7F21A4EC(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT a_iUnkA0,
-                 const TCHAR **a_ppNames) __asm__("fn_7F21A4EC");
-    virtual ~TUnk7F21A4EC();
-    virtual void Render() __asm__("fn_7F21AFE0");
-
-    void Create(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, void *a_pUnk, TFLOAT a_fScale) __asm__("fn_7F21A4EC");
-    // Set the picture's two colours (0xRRGGBBAA).
-    void SetColourA(TUINT32 a_uiColour) __asm__("fn_7F21B368");
-    void SetColourB(TUINT32 a_uiColour) __asm__("fn_7F21B390");
-    void Unk7F21AF44(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight) __asm__("fn_7F21AF44");
-    void Unk7F21B3FC() __asm__("fn_7F21B3FC");
-    void Unk7F21B3A4() __asm__("fn_7F21B3A4");
-    void Unk7F21B3D0() __asm__("fn_7F21B3D0");
-    // Shows or hides every part of the picture.
-    void SetShown(TINT a_iShown) __asm__("fn_7F21A84C");
-
-    TUINT8 m_aUnk4C[0x4];
-    TUnk7F2AE338 *m_apIcon[8];   // 0x50
-    TUnk7F2AECAC *m_apEntry[8];  // 0x70
-    TUnk7F2AE338 *m_pUnk90;      // 0x90: the glow
-    TUnk7F2AE338 *m_pUnk94;      // 0x94
-    TINT m_iUnk98;               // 0x98
-    TUnkGUIElement *m_pUnk9C; // 0x9C: this picture's children
-    TINT m_iUnkA0;
-    const TCHAR **m_ppUnkA4;     // 0xA4
-    TFLOAT m_fUnkA8;           // 0xA8
-    TINT m_iUnkAC;
-    TINT m_iUnkB0;
-};
 
 // A GUI element with a label (0x74 bytes: new fn_7F203B2C).
 class TUnk7F203B2C : public TUnkGUIElement {

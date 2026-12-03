@@ -5,6 +5,7 @@
 #include "game/AModelInstance.h"
 #include "toshi/TPString8.h"
 #include "toshi/TRef.h"
+#include "toshi/TNodeList.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
 #include "game/AParticleSystemGeneric.h"
@@ -28,8 +29,12 @@ public:
     // Hands out a free particle, or TNULL (AParticleEmitter::Unk7F233E44).
     AParticle *Unk7F21FC34() __asm__("fn_7F21FC34");
     void Unk7F21FCEC(AParticle *a_pParticle) __asm__("fn_7F21FCEC");
+    // Which kind of effect a type name is (0 to 4, 1 when unknown).
+    TINT Unk7F21C73C(const TPString8 &a_rName) __asm__("fn_7F21C73C");
 
-    TUINT8 m_aUnk00[0xF0];
+    TUINT8 m_aUnk00[0x58];
+    TNodeList<AParticle> m_oFreeParticles; // 0x58
+    TUINT8 m_aUnk68[0xF0 - 0x68];
     TVector4 m_vUnkF0;   // 0xF0: the four corners of a flat particle
     TVector4 m_vUnk100;  // 0x100
     TVector4 m_vUnk110;  // 0x110
