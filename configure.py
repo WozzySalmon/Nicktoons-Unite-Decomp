@@ -553,6 +553,7 @@ config.libs = [
             Object(NonMatching, "game/Unk7F1D8960.cpp"),
             Object(Matching, "game/Unk7F1E69A4.cpp"),
             Object(NonMatching, "game/Unk7F1DFF10.cpp"),
+            Object(NonMatching, "game/Unk7F1ED53C.cpp"),
             Object(NonMatching, "game/Unk7F1E6C70.cpp"),
             Object(NonMatching, "game/AAIPath.cpp"),
             Object(NonMatching, "game/AActorHarvesterSuck.cpp"),

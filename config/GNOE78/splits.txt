@@ -2979,6 +2979,7 @@ game/AShield.cpp:
 
 game/Unk7F1ED53C.cpp:
 	.vmtext     start:0x7F1ED53C end:0x7F1EDF54
+	.rodata     start:0x8009D004 end:0x8009D0C8
 
 game/Unk7F1EDF54.cpp:
 	.vmtext     start:0x7F1EDF54 end:0x7F1EDFF8
