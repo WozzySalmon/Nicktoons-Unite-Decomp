@@ -456,6 +456,8 @@ config.libs = [
             Object(NonMatching, "game/AWeaponGhostFist.cpp"),
             Object(Matching, "game/Unk7F1F31EC.cpp"),
             Object(Matching, "game/Unk7F1EDF54.cpp"),
+            Object(Matching, "game/Unk7F1F4734.cpp"),
+            Object(NonMatching, "game/Unk7F1F4810.cpp"),
             Object(Matching, "game/AShieldCrockerValve.cpp"),
             Object(Matching, "game/AActorCarl.cpp"),
             Object(Matching, "game/APropDoorTriggerOnce.cpp"),

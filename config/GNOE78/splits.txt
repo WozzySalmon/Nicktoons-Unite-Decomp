@@ -3029,7 +3029,11 @@ game/AShieldCalamitousVlad.cpp:
 	.bss        start:0x8012D2A4 end:0x8012D2D4
 
 game/Unk7F1F4734.cpp:
-	.vmtext     start:0x7F1F4734 end:0x7F1F4EA0
+	.vmtext     start:0x7F1F4734 end:0x7F1F4810
+	.rodata     start:0x8009FF70 end:0x8009FFD0
+
+game/Unk7F1F4810.cpp:
+	.vmtext     start:0x7F1F4810 end:0x7F1F4EA0
 	.ctors      start:0x7F314FD8 end:0x7F314FDC
 	.dtors      start:0x7F31588C end:0x7F315890
 

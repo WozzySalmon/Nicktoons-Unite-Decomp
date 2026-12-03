@@ -5,12 +5,16 @@
 
 // One of the three small shield effects allocated by
 // AShieldCalamitousCrocker's constructor: 0x40 bytes from TMalloc, vtable
-// lbl_8009FF98 at 0x34. Its constructor is in game/Unk7F1F4734.cpp.
+// lbl_8009FF98 at 0x34. Its code is in game/Unk7F1F4734.cpp ("fx_ttshieldimpact").
 // The eight bytes after the 0x38-byte base make sizeof(this) the size the
 // original allocates, so the ordinary operator new emits TMalloc(0x40,...).
+// Its two overrides only call the base.
 class TUnk7F1F4734 : public TUnk7F1ED53C {
 public:
-    TUnk7F1F4734() __asm__("fn_7F1F4734");
+    TUnk7F1F4734();
+    virtual ~TUnk7F1F4734();
+    virtual void Unk7F1ED9E0(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2); // slot 1
+    virtual void Unk7F1EDCD8(TFLOAT a_fDeltaTime); // slot 3
 
     TUINT8 m_aUnk38[0x8]; // 0x38..0x3F
 };
