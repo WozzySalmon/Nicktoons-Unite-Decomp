@@ -144,7 +144,7 @@ public:
     TFLOAT m_fUnk90;       // 0x90: AWeaponShrinkGun's aiming code reads it
     TUINT8 m_aUnk94[4];    // 0x94..0x97
     TFLOAT m_fUnk98;       // 0x98: AJimmyBehaviour's slot 25 reads it
-    TUINT8 m_aUnk9C[4];    // 0x9C..0x9F
+    TFLOAT m_fUnk9C;       // 0x9C: with 0x98, the enemy search radius of APlayerEntity (kind 7)
     TFLOAT m_fUnkA0;       // 0xA0: AWeaponShrinkGun's aiming code reads it
 };
 

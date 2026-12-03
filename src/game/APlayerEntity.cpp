@@ -10,6 +10,8 @@
 #include "game/TUnk7F0154C0.h"
 #include "game/TUnk801956B8.h"
 #include "game/AEnemy.h"
+#include "game/AEnemyBoss.h"
+#include "game/AJellyFishHarvester.h"
 #include "game/AWeapon.h"
 #include "game/AMotorComponent.h"
 #include "game/TUnk7F074AB4.h"
@@ -44,6 +46,7 @@
 #include "game/TUnk7F21B410.h"
 #include "game/TUnk7F14BA28.h"
 #include "game/TUnk7F068444.h"
+#include "game/TUnk7F076240Elem.h"
 #include "game/TUnk80197CFC.h"
 #include "game/TUnk7F1F8870.h"
 #include "game/TUnk7F1E6BEC.h"
@@ -103,48 +106,63 @@ static TINT s_iIconColour = MakeColour(0xFF, 0xC4, 0x00, 0x7F);
 // inline functions after the static initialiser.
 class TUnk7F0A77A4 : public AEntityHashCallback {
 public:
+    TUnk7F0A77A4(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
     virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
     APlayerEntity *m_pPlayer; // 0x4
 };
 
 class TUnk7F0A7864 : public AEntityHashCallback {
 public:
+    TUnk7F0A7864(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
     virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
     APlayerEntity *m_pPlayer; // 0x4
 };
 
 class TUnk7F0A78AC : public AEntityHashCallback {
 public:
+    TUnk7F0A78AC(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
     virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
     APlayerEntity *m_pPlayer; // 0x4
 };
 
 class TUnk7F0A7938 : public AEntityHashCallback {
 public:
+    TUnk7F0A7938(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
     virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
     APlayerEntity *m_pPlayer; // 0x4
 };
 
 class TUnk7F0A7A64 : public AEntityHashCallback {
 public:
+    TUnk7F0A7A64(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
     virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
     APlayerEntity *m_pPlayer; // 0x4
 };
 
 class TUnk7F0A7B3C : public AEntityHashCallback {
 public:
+    TUnk7F0A7B3C(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
     virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
     APlayerEntity *m_pPlayer; // 0x4
 };
 
 class TUnk7F0A7BC0 : public AEntityHashCallback {
 public:
+    TUnk7F0A7BC0(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
     virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
     APlayerEntity *m_pPlayer; // 0x4
 };
 
 class TUnk7F0A7C68 : public AEntityHashCallback {
 public:
+    TUnk7F0A7C68(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
+    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    APlayerEntity *m_pPlayer; // 0x4
+};
+
+class TUnk7F0A7CCC : public AEntityHashCallback {
+public:
+    TUnk7F0A7CCC(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
     virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
     APlayerEntity *m_pPlayer; // 0x4
 };
@@ -1062,6 +1080,39 @@ inline TBOOL TUnk7F0A7C68::Unk1(ANTWorldEntity *a_pEntity)
     return bResult;
 }
 
+TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
+
+// The enemies the player's search ability may pick (kind 7 of the target
+// finder): in range, alive and not a boss, or a jellyfish harvester that
+// is open.
+inline TBOOL TUnk7F0A7CCC::Unk1(ANTWorldEntity *a_pEntity)
+{
+    TFLOAT fZ = m_pPlayer->m_vTranslation.z - a_pEntity->m_vTranslation.z;
+    TFLOAT fX = m_pPlayer->m_vTranslation.x - a_pEntity->m_vTranslation.x;
+    TFLOAT fDistance = Unk7F312088(fX * fX + fZ * fZ) - a_pEntity->m_fUnk80;
+    if (TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk98 < fDistance || m_pPlayer == a_pEntity) {
+        return 0;
+    }
+    TClass *pEnemy = &AEnemy::ms_oClass;
+    if (a_pEntity->GetClass()->IsA(pEnemy)) {
+        ANTWorldEntity &rEntity = *a_pEntity;
+        AEnemy *pAsEnemy = static_cast<AEnemy *>(&rEntity);
+        if (a_pEntity->Unk7F084688() != 0) {
+            return 0;
+        }
+        TClass *pBoss = &AEnemyBoss::ms_oClass;
+        if (a_pEntity->GetClass()->IsA(pBoss)) {
+            TClass *pHarvester = &AJellyFishHarvester::ms_oClass;
+            if (a_pEntity->GetClass()->IsA(pHarvester)) {
+                return a_pEntity->Unk7F08466C() == 0;
+            }
+            return 0;
+        }
+        return pAsEnemy->Unk7F0C0840() != 0;
+    }
+    return a_pEntity->Unk7F084664();
+}
+
 // Slot 14.
 void APlayerEntity::Unk7F084118(const TVector4 &a_rcPosition)
 {
@@ -1725,4 +1776,155 @@ void APlayerEntity::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             ANTCharEntity::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
         }
     }
+}
+
+// The query record slot 173 fills in: the best target so far (0x8) is
+// the result of the finder.
+struct TUnk7F09D4ECQuery {
+    TFLOAT m_fUnk0;
+    TFLOAT m_fRadius;
+    ANTWorldEntity *m_pBest;
+    TINT m_iUnkC;
+};
+
+// The sorted list of search results (a T2DynamicVector of result pointers).
+class TUnk7F0A0CE8Results : public T2DynamicVector<TUnk7F076240Elem *> {
+public:
+    TUnk7F0A0CE8Results(T2Allocator *a_pAllocator, TINT a_iInitialSize)
+        : T2DynamicVector<TUnk7F076240Elem *>(a_pAllocator, a_iInitialSize, 0)
+    {
+    }
+    virtual ~TUnk7F0A0CE8Results() {}
+};
+
+void Unk7F076240(TUnk7F076240Elem *a_pElems, TINT a_iCount, T2DynamicVector<TUnk7F076240Elem *> *a_pVector);
+void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
+
+// The target finder: kind 0 is the nearest object to use, 6 the nearest
+// grabbable one, 3 anything the player can touch, 5 and 10 a pickup (5
+// prefers the one the player faces), 1 a switch, 7 an enemy, 8 water, 9
+// a snap point. a_iMode goes on to slot 173, which scores each candidate.
+ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
+{
+    TFLOAT fRadius = 2.0f;
+    TINT iFlag = 0;
+    if (Unk7F084674() != 0) {
+        TINT iReady = 0;
+        if (m_iUnk52C != 0 && Unk7F07CC04() != 0) {
+            iReady = 1;
+        }
+        if (iReady != 0) {
+            Unk7F07CB10(1.0f);
+        }
+    }
+    TUINT32 uiCount = 0;
+    AEntityHashResult *pFound = TNULL;
+    if (a_iKind == 0) {
+        TUnk7F0A77A4 oCallback(this);
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, &oCallback, 0, 0x1F4, 0, fRadius);
+    }
+    if (a_iKind == 6) {
+        TUnk7F0A7864 oCallback(this);
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, &oCallback, 0, 0x1F4, 0, fRadius);
+    }
+    if (a_iKind == 3) {
+        TUnk7F0A7938 oCallback(this);
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, &oCallback, 0, 0x1F4, 0, fRadius);
+    }
+    if (a_iKind == 5) {
+        TVector4 *pPosition = &m_vTranslation;
+        TUINT32 *puiCount = &uiCount;
+        TFLOAT fUnused = 0.0f;
+        TFLOAT fReach = 0.0f;
+        m_oComponents.m_pBehaviour->Unk7F1B7F64(&fUnused, &fReach);
+        fRadius = fReach;
+        TUnk7F0A7A64 oFirst(this);
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, &oFirst, 0, 0x1F4, 0, fRadius);
+        if (uiCount != 0) {
+            TUnk7F09D4ECQuery oQuery;
+            memset(&oQuery, 0, 0x10);
+            TUINT32 i = 0;
+            oQuery.m_fUnk0 = 0.5f;
+            oQuery.m_fRadius = fRadius;
+            for (; i < uiCount; i++) {
+                Unk7F09D4EC(pFound[i].m_pEntity, &oQuery, a_iMode, 0);
+            }
+            if (oQuery.m_pBest != TNULL) {
+                return oQuery.m_pBest;
+            }
+        }
+        if (m_iUnk174 == 0 && m_pUnk318 == 1) {
+            fRadius = TUnk8019599C::ms_pSingleton->m_pUnk48->m_fUnk0C;
+        }
+        TUnk7F0A7B3C oSecond(this);
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(pPosition, puiCount, &oSecond, 0, 0x1F4, 0, fRadius);
+    }
+    if (a_iKind == 10) {
+        TVector4 *pPosition = &m_vTranslation;
+        TUINT32 *puiCount = &uiCount;
+        TFLOAT fUnused = 0.0f;
+        TFLOAT fReach = 0.0f;
+        m_oComponents.m_pBehaviour->Unk7F1B7F64(&fUnused, &fReach);
+        fRadius = fReach;
+        TUnk7F0A7B3C oFirst(this);
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, &oFirst, 0, 0x1F4, 0, fRadius);
+        if (uiCount != 0) {
+            TUnk7F09D4ECQuery oQuery;
+            memset(&oQuery, 0, 0x10);
+            TUINT32 i = 0;
+            oQuery.m_fUnk0 = 0.5f;
+            oQuery.m_fRadius = fRadius;
+            for (; i < uiCount; i++) {
+                Unk7F09D4EC(pFound[i].m_pEntity, &oQuery, a_iMode, 0);
+            }
+            if (oQuery.m_pBest != TNULL) {
+                return oQuery.m_pBest;
+            }
+        }
+        TUnk7F0A7A64 oSecond(this);
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(pPosition, puiCount, &oSecond, 0, 0x1F4, 0, fRadius);
+    }
+    if (a_iKind == 1) {
+        TUnk7F0A7BC0 oCallback(this);
+        TFLOAT fUnused = 0.0f;
+        TFLOAT fReach = 0.0f;
+        m_oComponents.m_pBehaviour->Unk7F1B7F64(&fUnused, &fReach);
+        fRadius = fReach;
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, &oCallback, 0, 0x1F4, 0, fRadius);
+    }
+    if (a_iKind == 7) {
+        TUnk7F0A7CCC oCallback(this);
+        TUnk8019599CEntry *pTuning = TUnk8019599C::ms_pSingleton->m_pUnk08;
+        iFlag = 1;
+        fRadius = pTuning->m_fUnk98 + pTuning->m_fUnk9C;
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, &oCallback, 0, 0x1F4, 0, fRadius);
+    }
+    if (a_iKind == 8) {
+        TUnk7F0A78AC oCallback(this);
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, &oCallback, 0, 0x1F4, 0, fRadius);
+    }
+    if (a_iKind == 9) {
+        TUnk7F0A7C68 oCallback(this);
+        fRadius = 20.0f;
+        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, &oCallback, 0, 0x1F4, 0, fRadius);
+    }
+    if (uiCount == 0) {
+        return TNULL;
+    }
+    TUnk7F09D4ECQuery oQuery;
+    memset(&oQuery, 0, 0x10);
+    oQuery.m_fUnk0 = 0.5f;
+    oQuery.m_fRadius = fRadius;
+    if (uiCount > 1) {
+        TUnk7F0A0CE8Results oResults(&lbl_80197624, uiCount);
+        Unk7F076240((TUnk7F076240Elem *)pFound, uiCount, &oResults);
+        TINT i = 0;
+        while (i < oResults.Size()) {
+            Unk7F09D4EC((ANTWorldEntity *)oResults[i]->m_pUnk0, &oQuery, a_iMode, iFlag);
+            i++;
+        }
+    } else {
+        Unk7F09D4EC(pFound[0].m_pEntity, &oQuery, a_iMode, iFlag);
+    }
+    return oQuery.m_pBest;
 }

@@ -164,7 +164,10 @@ public:
     virtual TINT Unk7F0A76F0() __asm__("fn_7F0A76F0"); // slot 170
     virtual void Unk7F0A76F8() __asm__("fn_7F0A76F8"); // slot 171
     virtual TINT Unk7F0A76FC() __asm__("fn_7F0A76FC"); // slot 172
-    virtual void Unk7F09D4EC() __asm__("fn_7F09D4EC"); // slot 173
+    // slot 173: scores a_pEntity against the target-finder query (the 16-byte
+    // record in game/APlayerEntity.cpp); fn_7F0A0CE8 passes the entity, the
+    // query, its mode and a flag. No other unit overrides or calls it.
+    virtual void Unk7F09D4EC(ANTWorldEntity *a_pEntity, void *a_pQuery, TINT a_iMode, TINT a_iFlag) __asm__("fn_7F09D4EC"); // slot 173
     virtual void Unk7F09C758() __asm__("fn_7F09C758"); // slot 174
     virtual TBOOL Unk7F09C7FC() __asm__("fn_7F09C7FC"); // slot 175
     virtual void Unk7F0A3240() __asm__("fn_7F0A3240"); // slot 176: AFlyThroughState::OnInsertion calls it
