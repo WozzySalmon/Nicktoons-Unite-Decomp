@@ -3055,7 +3055,16 @@ game/Unk7F1E7DC8.cpp:
 	.bss        start:0x8012D014 end:0x8012D028
 
 game/Unk7F1E8A5C.cpp:
-	.vmtext     start:0x7F1E8A5C end:0x7F1EB0BC
+	.vmtext     start:0x7F1E8A5C end:0x7F1E8EDC
+
+game/Unk7F1E8EDC.cpp:
+	.vmtext     start:0x7F1E8EDC end:0x7F1E939C
+
+game/Unk7F1E939C.cpp:
+	.vmtext     start:0x7F1E939C end:0x7F1EA950
+
+game/Unk7F1EA950.cpp:
+	.vmtext     start:0x7F1EA950 end:0x7F1EB0BC
 	.ctors      start:0x7F314F98 end:0x7F314F9C
 
 game/AWalkerShockwave.cpp:
