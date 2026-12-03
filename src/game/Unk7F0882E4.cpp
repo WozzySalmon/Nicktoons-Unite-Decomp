@@ -1,13 +1,18 @@
 // Unit 0x7F0882E4-0x7F08861C: a small position/scale object and its icon
 // scale console variables (include/game/TUnk7F0882E4.h).
 
+#include <new>
+// The original's .rodata (0x80055920) is "bad_alloc", "[ERROR] %s is to
+// long...", "", then TTextureFactory.h's two HAL names: TSkeleton.h's
+// SetName (the error string alone) is parsed before TRenderName.h's ("" and
+// the error string), which TTextureFactory.h includes.
+#include "toshi/TSkeleton.h"
+#include "toshi/TTextureFactory.h"
 #include "toshi/TMemory.h"
 #include "game/TUnk7F0882E4.h"
 #include "toshi/TSingleton.h"
 
-// This unit doesn't include <new> (its .rodata has no "bad_alloc"), which the
-// real AApplication.h and camera headers pull in, so it declares only what
-// it uses: the camera manager's current camera, whose world position is the
+// The unit declares only what it uses of the camera manager: the camera manager's current camera, whose world position is the
 // vector at 0x40 (AFreeCamera's matrix translation).
 struct TUnk7F0882E4Camera {
     TUINT8 m_aUnk00[0x40];
