@@ -25,6 +25,71 @@ struct TParticlePagesColour {
     static TINT Mask() { return g_iPageMaskColour; }
 };
 
+// The array of page pointers (0x10 bytes, laid out like TArray). Its Resize
+// takes the minimum as `a <= b ? a : b` (TArray's pointer form swaps two
+// registers) and Push stores the new count before it reads the element.
+template <class T>
+class TParticleBlockArray {
+public:
+    TParticleBlockArray(TINT a_iGrowSize, TINT a_iSize)
+    {
+        m_iNumElements = 0;
+        m_iGrowSize = a_iGrowSize;
+        m_iNumAllocElements = a_iSize;
+        if (m_iNumAllocElements > 0)
+            m_pData = new T[m_iNumAllocElements];
+        else
+            m_pData = TNULL;
+    }
+    ~TParticleBlockArray()
+    {
+        if (m_pData)
+            delete[] m_pData;
+    }
+
+    TINT Size() const { return m_iNumElements; }
+    void SetSize(TINT a_iSize) { m_iNumElements = a_iSize; }
+    T &operator[](TINT a_iIndex) { return m_pData[a_iIndex]; }
+
+    void Push(const T &a_rElement)
+    {
+        if (m_iNumElements + 1 > m_iNumAllocElements)
+            Resize(Max(m_iNumAllocElements + m_iGrowSize, m_iNumElements + 1));
+        TINT iIndex = m_iNumElements;
+        m_iNumElements = iIndex + 1;
+        T *pSlot = &m_pData[iIndex];
+        *pSlot = a_rElement;
+    }
+
+    void Resize(TINT a_iNewSize)
+    {
+        if (a_iNewSize == 0) {
+            if (m_pData)
+                delete[] m_pData;
+            m_pData = TNULL;
+            m_iNumAllocElements = 0;
+            m_iNumElements = 0;
+        } else {
+            T *pNewBuffer = new T[a_iNewSize];
+            TINT iCopySize = Min(m_iNumElements, a_iNewSize);
+            for (TINT i = 0; i < iCopySize; i++)
+                pNewBuffer[i] = m_pData[i];
+            m_iNumAllocElements = a_iNewSize;
+            if (m_pData)
+                delete[] m_pData;
+            m_pData = pNewBuffer;
+        }
+    }
+
+    static const TINT &Min(const TINT &a_rA, const TINT &a_rB) { return a_rA <= a_rB ? a_rA : a_rB; }
+    static const TINT &Max(const TINT &a_rA, const TINT &a_rB) { return a_rA >= a_rB ? a_rA : a_rB; }
+
+    TINT m_iGrowSize;         // 0x0
+    TINT m_iNumElements;      // 0x4
+    TINT m_iNumAllocElements; // 0x8
+    T *m_pData;               // 0xC
+};
+
 // An array of up to ten pages of T, indexed as page[i >> shift][i & mask].
 // The pages themselves are recycled through a pool shared by every array of
 // the same kind (the template's static member; its construction is counted
@@ -44,12 +109,9 @@ public:
         return iPages;
     }
 
-    static void PushPage(TArray<T *> &a_rArray, T *const &a_rPage)
+    static void PushPage(TParticleBlockArray<T *> &a_rArray, T *const &a_rPage)
     {
-        a_rArray.GrowBy(1);
-        TINT iIndex = a_rArray.m_iNumElements;
-        a_rArray.m_iNumElements = iIndex + 1;
-        T **pSlot = a_rArray.m_pData + iIndex; *pSlot = a_rPage;
+        a_rArray.Push(a_rPage);
     }
 
     // Moves pages between the array and the pool until it has a_iPages.
@@ -112,8 +174,8 @@ public:
 
     T &operator[](TINT a_iIndex) { return m_oPages[a_iIndex >> Pages::Shift()][a_iIndex & Pages::Mask()]; }
 
-    TArray<T *> m_oPages; // 0x0
-    static TArray<T *> ms_oPool;
+    TParticleBlockArray<T *> m_oPages; // 0x0
+    static TParticleBlockArray<T *> ms_oPool;
 };
 
 class TUnk7F2220F8 : public TUnk7F221854 {

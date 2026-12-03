@@ -49,30 +49,24 @@ void TUnk7F226548::Unk12()
     m_usFlags = 0;
     m_vUnkF0 = TVector4::VEC_ZERO;
     m_vUnk100 = TVector4::VEC_NEGY;
-    m_fUnkC8 = 0.0f;
-    m_vColourEnd.y = 1.0f;
-    m_fUnkD4 = 0.0f;
-    m_fUnkDC = 0.0f;
-    m_iUnk28 = 0;
-    m_usUnkCC = 0;
-    m_fUnk98 = 1.88f;
-    m_vColourStart.y = 1.0f;
-    m_fUnkC0 = 0.0f;
-    m_fUnkD8 = 0.0f;
-    m_fUnk90 = 0.38f;
-    m_vColourStart.x = 1.0f;
-    m_fUnkE4 = 0.0f;
-    m_vColourEnd.x = 1.0f;
     m_fUnkD0 = 0.0f;
-    m_vColourEnd.z = 1.0f;
-    m_fUnk110 = 7.0f;
-    m_fUnkE0 = 0.0f;
-    m_vColourStart.z = 1.0f;
     m_fUnk60 = 0.4f;
-    m_fUnk94 = 11.43f;
+    m_fUnkD4 = 0.0f;
+    m_fUnkD8 = 0.0f;
+    m_fUnkDC = 0.0f;
+    m_fUnkE0 = 0.0f;
+    m_fUnkE4 = 0.0f;
+    m_fUnkC0 = 0.0f;
+    m_fUnkC8 = 0.0f;
+    m_iUnk28 = 0;
     m_iUnkC4 = 0;
-    m_vColourEnd.w = 1.0f;
-    m_vColourStart.w = 1.0f;
+    m_usUnkCC = 0;
+    m_vColourStart.Set(1.0f, 1.0f, 1.0f, 1.0f);
+    m_vColourEnd.Set(1.0f, 1.0f, 1.0f, 1.0f);
+    m_fUnk94 = 11.43f;
+    m_fUnk90 = 0.38f;
+    m_fUnk98 = 1.88f;
+    m_fUnk110 = 7.0f;
 }
 
 void TUnk7F226548::Unk11()
