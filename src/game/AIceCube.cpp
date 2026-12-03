@@ -321,7 +321,7 @@ void AIceCube::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TMath::Clip(fGrow, 0.001f, 1.0f);
         m_oUnkD0.m_vUnk10 = m_vUnk220 * fGrow;
         m_oUnkD0.m_fUnk28 = 1.0f;
-        if (!(fGrow < 1.0f) && pUnk->m_uiUnk3C > 1) {
+        if (!(fGrow < 1.0f) && pUnk->m_iCurrent > 1) {
             m_iUnk230 = 1;
             m_fUnk234 = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk14;
         }
@@ -331,7 +331,7 @@ void AIceCube::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TUnk7F1E4F50 *pUnk = &m_oUnk100;
         m_fUnk234 -= a_fDeltaTime;
         if (!(m_fUnk234 > 0.0f)) {
-            pUnk->m_fUnk34 = 1.0f;
+            pUnk->m_fStart = 1.0f;
             pUnk->Unk7F1E5010();
             pUnk->Unk7F1E4F90(0.1f, 1.0f);
             pUnk->Unk7F1E4F90(-0.05f, 0.7f);
@@ -403,7 +403,7 @@ void AIceCube::Unk7F1FCF6C()
     Unk7F1FCF00();
     Unk7F08461C(0);
     m_iUnk230 = -1;
-    pUnk->m_fUnk34 = 0.0f;
+    pUnk->m_fStart = 0.0f;
     pUnk->Unk7F1E5010();
     pUnk->Unk7F1E4F90(4.0f, 1.0f);
     pUnk->Unk7F1E4F90(-2.5f, 0.8f);

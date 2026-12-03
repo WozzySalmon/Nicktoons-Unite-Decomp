@@ -5,29 +5,47 @@
 
 #include "toshi/Defines.h"
 
-// The 0x44-byte keyframed value used by ACrystal (two of them, at 0x100 and
-// 0x144). Its code is in game/Unk7F1E4F50.cpp, which is not decompiled yet:
-// the entries are 0xC-byte records of (value, time, comparison flag), the
-// count is at 0x30, the minimum at 0x34, the current value at 0x38 and the
-// cursor at 0x3C. The vtable pointer at 0x40 is that of the class's inline
-// destructor (lbl_8009BD18, one slot). The names are the functions' addresses.
-// The vtable and the out-of-line destructor (fn_7F1E50A8) are in that unit,
-// while ACrystalFireCrack inlines the destructor: #pragma interface gives
-// both (that unit will need `#pragma implementation`).
+// A value that moves through up to four keyframes (0x44 bytes; ACrystal has
+// two of them, at 0x100 and 0x144). Each keyframe moves the value at its
+// rate until it passes the keyframe's target, then the next one starts.
+// Its code is game/Unk7F1E4F50.cpp. The vtable pointer at 0x40 is that of
+// the class's inline destructor (one slot). The vtable and the out-of-line
+// destructor are in that unit, while ACrystalFireCrack inlines the
+// destructor: #pragma interface here and #pragma implementation in that unit
+// give both.
 class TUnk7F1E4F50 {
 public:
-    TUnk7F1E4F50(TFLOAT a_fMinimum) __asm__("fn_7F1E4F50");
+    struct Key {
+        TFLOAT m_fRate;   // 0x0: change per second
+        TFLOAT m_fTarget; // 0x4
+        TBOOL m_bRising;  // 0x8: the target is not below the one before
+    };
+
+    TUnk7F1E4F50(TFLOAT a_fStart);
     virtual ~TUnk7F1E4F50() {}
 
-    void Unk7F1E4F90(TFLOAT a_fValue, TFLOAT a_fTime) __asm__("fn_7F1E4F90");
-    void Unk7F1E5010() __asm__("fn_7F1E5010");
-    void Unk7F1E5038() __asm__("fn_7F1E5038");
-    void Unk7F1E504C(TFLOAT a_fDelta) __asm__("fn_7F1E504C");
+    // Adds a keyframe.
+    void Unk7F1E4F90(TFLOAT a_fRate, TFLOAT a_fTarget);
+    // Removes the keyframes and restarts.
+    void Unk7F1E5010();
+    // Goes back to the start value and the first keyframe.
+    void Unk7F1E5038();
+    // Advances the value by a_fDelta seconds.
+    void Unk7F1E504C(TFLOAT a_fDelta);
+    // Always inlined; the out-of-line copy the vtable's unit emits was left
+    // out by the original linker.
+    TSTRIPPED Key *GetKey(TINT a_iIndex);
 
-    TUINT8 m_aUnk00[0x34];   // 0x00: the keyframe records and the count
-    TFLOAT m_fUnk34;         // 0x34
-    TFLOAT m_fUnk38;         // 0x38: the current value
-    TUINT32 m_uiUnk3C;       // 0x3C: the cursor
+    Key m_aKeys[4];  // 0x00
+    TINT m_iNumKeys; // 0x30
+    TFLOAT m_fStart; // 0x34
+    TFLOAT m_fUnk38; // 0x38: the current value
+    TINT m_iCurrent; // 0x3C: the current keyframe
 };
+
+inline TUnk7F1E4F50::Key *TUnk7F1E4F50::GetKey(TINT a_iIndex)
+{
+    return &m_aKeys[a_iIndex];
+}
 
 #endif

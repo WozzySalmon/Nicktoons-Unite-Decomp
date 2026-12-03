@@ -13,8 +13,6 @@
 
 // Pooled names, filled in by another unit's TPString8Initialiser table.
 extern TPString8 lbl_80196E40 __asm__("lbl_80196E40");
-// The default keyframe table TUnk7F1E50DC's 0x30 field points back to.
-extern TUINT8 lbl_8009BD48[] __asm__("lbl_8009BD48");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 
 TDEFINE_CLASS(AProjectileAirBlastVortex, AProjectile, 0x10000, 16);
@@ -58,7 +56,6 @@ AProjectileAirBlastVortex::~AProjectileAirBlastVortex()
         m_aModels[i] = TNULL;
         lbl_801958A0->Unk7F05F410(pModel);
     }
-    m_oUnk8C.m_pUnk30 = lbl_8009BD48;
 }
 
 void AProjectileAirBlastVortex::Unk11(const TMatrix44 &a_rcTransform)

@@ -3009,7 +3009,22 @@ game/Unk7F1E3E68.cpp:
 	.dtors      start:0x7F315844 end:0x7F315848
 
 game/Unk7F1E4F50.cpp:
-	.vmtext     start:0x7F1E4F50 end:0x7F1E69A4
+	.vmtext     start:0x7F1E4F50 end:0x7F1E50DC
+	.rodata     start:0x8009BD08 end:0x8009BD30
+
+game/Unk7F1E50DC.cpp:
+	.vmtext     start:0x7F1E50DC end:0x7F1E52B8
+	.rodata     start:0x8009BD30 end:0x8009BD60
+
+game/Unk7F1E52B8.cpp:
+	.vmtext     start:0x7F1E52B8 end:0x7F1E5474
+	.rodata     start:0x8009BD60 end:0x8009BDD4
+
+game/Unk7F1E5474.cpp:
+	.vmtext     start:0x7F1E5474 end:0x7F1E5D34
+
+game/Unk7F1E5D34.cpp:
+	.vmtext     start:0x7F1E5D34 end:0x7F1E69A4
 	.ctors      start:0x7F314F8C end:0x7F314F90
 
 game/Unk7F1E69A4.cpp:

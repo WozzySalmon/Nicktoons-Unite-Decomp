@@ -1,25 +1,49 @@
 #ifndef GAME_TUNK7F1E50DC_H
 #define GAME_TUNK7F1E50DC_H
 
+#pragma interface
+
 #include "toshi/Defines.h"
 
-// fn_7F1E50DC writes only 0x18..0x34 of its object (the keyframe table,
-// count and current value); its two copies in fn_7F1E8A5C are 0x34 apart.
+// A value with a speed, driven through up to two keyframes (0x34 bytes):
+// each keyframe accelerates the value until it passes the keyframe's target
+// (within 0.01); when the direction changes the speed is cleared. The code
+// is game/Unk7F1E50DC.cpp. As with TUnk7F1E4F50, the destructor is inline:
+// #pragma interface here and #pragma implementation in that unit give its
+// vtable (lbl_8009BD48) and out-of-line copy.
 class TUnk7F1E50DC {
 public:
-    TUnk7F1E50DC(TFLOAT a_fUnk0, TFLOAT a_fUnk4) __asm__("fn_7F1E50DC");
-    void Unk7F1E5128(TFLOAT a_fUnk0, TFLOAT a_fUnk4) __asm__("fn_7F1E5128");
-    void Unk7F1E51A8() __asm__("fn_7F1E51A8");
-    void Unk7F1E51C4(TFLOAT a_fDelta) __asm__("fn_7F1E51C4");
+    struct Key {
+        TFLOAT m_fAccel;  // 0x0: change of the speed per second
+        TFLOAT m_fTarget; // 0x4
+        TBOOL m_bRising;  // 0x8: the target is not below the one before
+    };
 
-    TUINT8 m_aUnk00[0x18];  // 0x00..0x17
-    TINT m_iUnk18;          // 0x18: keyframe count (fn_7F1E51C4)
-    TFLOAT m_fUnk1C;        // 0x1C
-    TFLOAT m_fUnk20;        // 0x20
-    TFLOAT m_fUnk24;        // 0x24: the colour's first two components
-    TFLOAT m_fUnk28;        // 0x28
-    TINT m_iUnk2C;          // 0x2C: current keyframe (fn_7F1E51C4)
-    void *m_pUnk30;         // 0x30: a table reset to lbl_8009BD48
-}; // 0x34
+    TUnk7F1E50DC(TFLOAT a_fStart, TFLOAT a_fStartSpeed);
+    virtual ~TUnk7F1E50DC() {}
+
+    // Adds a keyframe.
+    void Unk7F1E5128(TFLOAT a_fAccel, TFLOAT a_fTarget);
+    // Goes back to the start value and speed and the first keyframe.
+    void Unk7F1E51A8();
+    // Advances the value by a_fDelta seconds.
+    void Unk7F1E51C4(TFLOAT a_fDelta);
+    // Always inlined; the out-of-line copy the vtable's unit emits was left
+    // out by the original linker.
+    TSTRIPPED Key *GetKey(TINT a_iIndex);
+
+    Key m_aKeys[2];       // 0x00
+    TINT m_iNumKeys;      // 0x18
+    TFLOAT m_fStart;      // 0x1C
+    TFLOAT m_fStartSpeed; // 0x20
+    TFLOAT m_fUnk24;      // 0x24: the current value
+    TFLOAT m_fSpeed;      // 0x28
+    TINT m_iCurrent;      // 0x2C: the current keyframe
+};
+
+inline TUnk7F1E50DC::Key *TUnk7F1E50DC::GetKey(TINT a_iIndex)
+{
+    return &m_aKeys[a_iIndex];
+}
 
 #endif
