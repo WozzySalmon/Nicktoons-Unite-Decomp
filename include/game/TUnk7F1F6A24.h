@@ -9,14 +9,15 @@ extern T2GlobalAllocator lbl_80197624;
 
 // A pair in the animated value's vector. Its T2DynamicVector copy is
 // compiled in another unit; the template copies this unit needs are
-// Clear (fn_7F088208) and the vtable lbl_80056008.
+// Clear (fn_7F088208) and the vtable lbl_80056008 (game/Unk7F08ADB0.cpp
+// emits the vtable; Clear is in game/Unk7F0873E0.cpp).
 struct TUnk7F1F6A94 {
     TFLOAT m_fFirst;
     TFLOAT m_fSecond;
 };
 
-// The template's Clear copy lives in another unit (fn_7F088208).
-template <> void T2DynamicVector<TUnk7F1F6A94>::Clear() __asm__("fn_7F088208");
+// The template's Clear copy lives in another unit (game/Unk7F0873E0.cpp).
+template <> void T2DynamicVector<TUnk7F1F6A94>::Clear();
 
 // A 0x30-byte animated value: a vector of pairs, a cycle duration, the
 // elapsed time and the current index. Its vtable is lbl_800A0720.

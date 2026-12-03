@@ -37,7 +37,7 @@ extern TPString8 lbl_80197270 __asm__("lbl_80197270");
 extern TPString8 lbl_80197274 __asm__("lbl_80197274");
 extern TFLOAT lbl_801973D8 __asm__("lbl_801973D8");
 extern TINT lbl_801973DC __asm__("lbl_801973DC");
-extern void *lbl_800A06E0 __asm__("lbl_800A06E0");
+extern void *lbl_800A06E0 __asm__("_vt.12TUnk7F1F69B8");
 
 TDEFINE_CLASS(AJackFenton, AEnemy, 0x10000, 16);
 

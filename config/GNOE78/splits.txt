@@ -727,7 +727,11 @@ game/Unk7F08AB2C.cpp:
 	.bss        start:0x80126D4C end:0x80126D58
 
 game/Unk7F08ADB0.cpp:
-	.vmtext     start:0x7F08ADB0 end:0x7F08B5CC
+	.vmtext     start:0x7F08ADB0 end:0x7F08B260
+	.rodata     start:0x80055F48 end:0x80056020
+
+game/Unk7F08B260.cpp:
+	.vmtext     start:0x7F08B260 end:0x7F08B5CC
 	.ctors      start:0x7F314A8C end:0x7F314A90
 	.dtors      start:0x7F315374 end:0x7F315378
 
