@@ -443,7 +443,7 @@ config.libs = [
             Object(Matching, "game/ANTWorldGameState.cpp"),
             Object(Matching, "game/AWeaponGhostPhaseable.cpp"),
             Object(Matching, "game/ASSeqFade.cpp"),
-            Object(NonMatching, "game/AParticleEmitSphere.cpp"),
+            Object(Matching, "game/AParticleEmitSphere.cpp"),
             Object(Matching, "game/Unk7F0154C0.cpp"),
             Object(Matching, "game/Unk7F015928.cpp"),
             Object(Matching, "game/AVideoHudElement.cpp"),

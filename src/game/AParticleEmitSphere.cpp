@@ -38,18 +38,18 @@ void AParticleEmitSphere::Unk4(const PProperties *a_pProperties)
         m_bUnk8 |= 2;
 }
 
+// Tests one bit of the emitter's flags (inlined, so the test is a TBOOL value).
+static inline TBOOL IsFlagSet(TUINT8 a_uiFlags, TUINT8 a_uiFlag) { return (a_uiFlags & a_uiFlag) != 0; }
+
 void AParticleEmitSphere::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
 {
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
 
-    TFLOAT fMinusOne = -1.0f;
-    TFLOAT fOne = 1.0f;
-
     TVector4 vDirection;
-    vDirection.x = 2.0f * pRandom->GetFloat() + fMinusOne;
-    vDirection.y = 2.0f * pRandom->GetFloat() + fMinusOne;
-    vDirection.z = 2.0f * pRandom->GetFloat() + fMinusOne;
-    vDirection.w = fOne;
+    vDirection.x = pRandom->GetFloatMinMax(-1.0f, 1.0f);
+    vDirection.y = pRandom->GetFloatMinMax(-1.0f, 1.0f);
+    vDirection.z = pRandom->GetFloatMinMax(-1.0f, 1.0f);
+    vDirection.w = 1.0f;
     vDirection.Normalise();
 
     TVector4 vOffset = vDirection;
@@ -57,14 +57,11 @@ void AParticleEmitSphere::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirect
 
     *a_pPosition = a_pEmitter->m_pUnkC->m_pUnk0->m_vUnk20 + vOffset;
 
-    TBOOL bInheritDir = (m_bUnk8 & 2) != 0;
-
-    if (bInheritDir) {
+    if (IsFlagSet(m_bUnk8, 2) == TTRUE) {
         *a_pDirection = a_pEmitter->m_pUnkC->m_vUnk90;
     } else {
-        TBOOL bInwardVelocity = (m_bUnk8 & 1) != 0;
-        if (bInwardVelocity) {
-            a_pDirection->Set(-vDirection.x, -vDirection.y, -vDirection.z, vDirection.w);
+        if (IsFlagSet(m_bUnk8, 1) == TTRUE) {
+            a_pDirection->Negate3(vDirection);
         } else {
             *a_pDirection = vDirection;
         }

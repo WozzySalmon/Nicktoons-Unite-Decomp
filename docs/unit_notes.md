@@ -1265,15 +1265,17 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - `TUnk7F0115C4::GetCurrentState()` (fn_7F011E50) was added to
     `include/game/AApplication.h`: callers of that address use the returned
     object with `AGameState::SetColourIndex`.
-- `game/AParticleEmitSphere.cpp` (was `game/Unk7F230D0C.cpp`) has its real
-  source but stays NonMatching: only `Unk5` (fn_7F230E64) differs, with the
-  same random-direction/position logic in another register allocation. The
-  original keeps -1.0 in f30 (and reloads it into f31/f30 in the second and
-  third samples); ours loads -1.0 into f31 and 1.0 into f30 at the start and
-  has 196 instructions to the original's 208. Its two flag tests also use
-  fewer instructions than the original's `li r6,1; andi; bne; li r6,0; cmpwi`
-  pattern. The other 7 functions, the `.rodata` (0x800A6F38-0x800A7018, byte
-  for byte) and the `.bss` match.
+- `game/AParticleEmitSphere.cpp` (was `game/Unk7F230D0C.cpp`) is linked (all
+  functions verify). `Unk5` (fn_7F230E64) matched with three changes: each
+  random component is `GetFloatMinMax(-1.0f, 1.0f)` (the inline's lower bound
+  is loaded into a saved float register at the start of each call, which is
+  why the original loads -1.0 three times into f30/f31), the two flag tests
+  are a file-local inline `IsFlagSet(flags, bit) == TTRUE` (the
+  `li 1; andi.; bne; li 0; cmpwi 1` form), and the inward direction is
+  OpenBarnyard's `TVector4::Negate3(const TVector4 &)` (added to
+  `toshi/TVector4.h`). An inline member in the class header does not work:
+  the unit holds the class's vtable, so ProDG emits an out-of-line copy and
+  the link breaks.
   - The class (0xC bytes, parent AParticleEmitStrategy) is a random point on a
     sphere: "Radius" (0x4, default 0) scales a random unit direction and is
     added to the emitter's position (the vector at +0x20 of the object its
