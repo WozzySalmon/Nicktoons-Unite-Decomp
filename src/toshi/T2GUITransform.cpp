@@ -1,6 +1,7 @@
 // Unit 0x7F2AF1E8-0x7F2AF4A0: T2GUITransform (include/toshi/T2GUITransform.h),
 // as in OpenBarnyard's T2GUITransform.
 
+#include <new>
 #include "toshi/T2GUITransform.h"
 #include "toshi/TMath.h"
 

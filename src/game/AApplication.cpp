@@ -18,6 +18,7 @@
 #include "game/TUnk80195C40.h"
 #include "game/AEntityHash.h"
 #include "game/TUnk80195DE0.h"
+#include "game/T2GUITextureSectionManager.h"
 
 // Functions from other files, not identified yet. C names, so they link to the
 // original code's symbols.
@@ -164,7 +165,6 @@ public:
     virtual ~TUnk80195D0C();
 };
 extern "C" {
-void fn_7F2AEC4C(void);
 void Unk7F02FEF4();
 void fn_7F2ADD08(const TCHAR *a_szFile);
 void fn_7F2ADC38(void);
@@ -204,7 +204,6 @@ extern "C" {
 void fn_7F006B28(TINT *, TINT *, TINT);
 void fn_7F015224(void);
 void fn_7F2ADC3C(const TCHAR *a_szFile);
-void fn_7F2AEBC4(const TCHAR *a_szFile);
 void Unk7F02FE88();
 }
 
@@ -447,7 +446,7 @@ void AApplication::InitApp()
     PrintMemInfo("15", TNULL);
     m_pUnk20->Update(0.0f);
     fn_7F2ADC3C("data/gui/fonts.trb");
-    fn_7F2AEBC4("data/gui/texsec.trb");
+    T2GUITextureSectionManager::Open("data/gui/texsec.trb");
     Unk7F02FE88();
     PrintMemInfo("16", TNULL);
     m_pUnk20->Update(0.0f);
@@ -647,7 +646,7 @@ TBOOL AApplication::OnDestroy()
             TUnk80197BCC::ms_pSingleton->Unk7F2B114C();
         delete m_pUnkD0;
         m_pUnkD0 = TNULL;
-        fn_7F2AEC4C();
+        T2GUITextureSectionManager::Close();
         Unk7F02FEF4();
         fn_7F2ADD08("data/gui/fonts.trb");
         fn_7F2ADC38();

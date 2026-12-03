@@ -53,7 +53,7 @@ public:
 };
 
 class TUnk7F2AECAC;
-TUnk7F2AECAC *Unk7F2AECAC(const TCHAR *a_szName) __asm__("fn_7F2AECAC");
+TUnk7F2AECAC *Unk7F2AECAC(const TCHAR *a_szName) __asm__("GetTextureSection__26T2GUITextureSectionManagerPCc");
 
 // The object in lbl_80195D08 (0x1C bytes): the table of the ten items
 // (the names "GhostRat", "zombie", ... that fn_7F1C305C adds) and the

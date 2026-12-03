@@ -71,8 +71,8 @@ void TUnk7F2AE338::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 void TUnk7F2AE338::Render()
 {
     TUnk7F2AE894 *pRenderer = (TUnk7F2AE894 *)lbl_80196140->GetUnk00();
-    pRenderer->Unk9(m_pUnk4C);
+    pRenderer->SetMaterial(m_pUnk4C);
     pRenderer->Unk11(m_iUnk3C);
-    pRenderer->Unk13((TVector2 *)m_pFloats54, (TVector2 *)m_pFloats58, m_iUnk50);
+    pRenderer->RenderTriStrip((TVector2 *)m_pFloats54, (TVector2 *)m_pFloats58, m_iUnk50);
     TUnkGUIElement::Render();
 }

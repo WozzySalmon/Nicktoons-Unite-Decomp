@@ -281,6 +281,6 @@ void Unk7F012460(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText) __asm__("fn_7F012
 // A level's name text and icon material name (game/Unk7F00E674.cpp).
 TINT Unk7F00F0B8(TINT a_iLevel);
 const TCHAR *Unk7F00F0F0(TINT a_iLevel);
-TUnk7F2AECAC *Unk7F2AECAC(const TCHAR *a_szName) __asm__("fn_7F2AECAC");
+TUnk7F2AECAC *Unk7F2AECAC(const TCHAR *a_szName) __asm__("GetTextureSection__26T2GUITextureSectionManagerPCc");
 
 #endif

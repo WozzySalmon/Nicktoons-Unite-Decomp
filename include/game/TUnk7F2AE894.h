@@ -12,24 +12,26 @@ public:
     TUnk7F2AE894();
     virtual ~TUnk7F2AE894();
 
-    virtual void Unk1() = 0;
+    // Makes the material of a texture (and drops it again), looks a texture
+    // up by name and tells the size of a material.
+    virtual void *CreateMaterial(void *a_pTexture) = 0;
     virtual void Unk2() = 0;
-    virtual void Unk3() = 0;
-    virtual void Unk4() = 0;
-    virtual void Unk5() = 0;
-    virtual void Unk6() = 0;
+    virtual void DestroyMaterial(void *a_pMaterial) = 0;
+    virtual void *GetTexture(const TCHAR *a_szName) = 0;
+    virtual TINT GetWidth(void *a_pMaterial) = 0;
+    virtual TINT GetHeight(void *a_pMaterial) = 0;
     virtual void Unk7() = 0;
     virtual void Unk8() = 0;
-    virtual void Unk9(void *a_pUnk) = 0;
+    virtual void SetMaterial(void *a_pMaterial) = 0;
     // Copies the transform into the renderer (fn_7F2AE904).
     virtual void SetTransform(const T2GUITransform &a_rTransform);
     // Stores the value at 0x18 (fn_7F2AE938).
     virtual void Unk11(TINT a_iUnk);
     // Draws the rectangle between two corners with the texture coordinates of
     // two opposite corners.
-    virtual void Unk12(const TVector2 &a_rMin, const TVector2 &a_rMax, const TVector2 &a_rUV0,
-                       const TVector2 &a_rUV1) = 0;
-    virtual void Unk13(TVector2 *a_pVertices, TVector2 *a_pUVs, TUINT32 a_uiCount) = 0;
+    virtual void RenderRectangle(const TVector2 &a_rMin, const TVector2 &a_rMax, const TVector2 &a_rUV0,
+                                 const TVector2 &a_rUV1) = 0;
+    virtual void RenderTriStrip(TVector2 *a_pVertices, TVector2 *a_pUVs, TUINT32 a_uiCount) = 0;
 
     T2GUITransform m_oTransform; // 0x0
     TINT m_iUnk18;               // 0x18

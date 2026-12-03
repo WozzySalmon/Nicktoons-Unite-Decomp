@@ -71,7 +71,7 @@ void TUnk7F2AE5C0::Unk7F2AE748(TVector2 *a_pUV0, TVector2 *a_pUV1, TVector2 *a_p
 void TUnk7F2AE5C0::Render()
 {
     TUnk7F2AE894 *pRenderer = (TUnk7F2AE894 *)lbl_80196140->GetUnk00();
-    pRenderer->Unk9(m_pUnk4C);
+    pRenderer->SetMaterial(m_pUnk4C);
     pRenderer->Unk11(m_iUnk3C);
     TVector2 *pSize = (TVector2 *)&m_fUnk34;
     TVector2 vecMin;
@@ -82,6 +82,6 @@ void TUnk7F2AE5C0::Render()
     vecMax = vecMin;
     vecMax.x += pSize->x;
     vecMax.y += pSize->y;
-    pRenderer->Unk12(vecMin, vecMax, m_aUV[0], m_aUV[2]);
+    pRenderer->RenderRectangle(vecMin, vecMax, m_aUV[0], m_aUV[2]);
     TUnkGUIElement::Render();
 }

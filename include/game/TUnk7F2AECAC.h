@@ -4,10 +4,13 @@
 #include "toshi/Defines.h"
 #include "game/TUnkGUIElement.h"
 
-// The objects returned by fn_7F2AECAC (a record of the string table).
+// A record of the texture table (OpenBarnyard's T2GUITextureSection, 0x3C
+// bytes): the objects returned by T2GUITextureSectionManager::GetTextureSection
+// (Unk7F2AECAC). The four corners' texture coordinates are at 0x1C.
 class TUnk7F2AECAC {
 public:
-    TUINT8 m_aUnk00[0x8];
+    const TCHAR *m_szName;        // 0x0
+    const TCHAR *m_szTextureFile; // 0x4
     TINT m_iUnk08;
     TINT m_iUnk0C;
     TINT m_iUnk10;
