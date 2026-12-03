@@ -79,7 +79,9 @@ public:
     TFLOAT m_fUnk6C;     // 0x6C: the arrows' height scale
     TFLOAT m_fUnk70;     // 0x70
     TFLOAT m_fUnk74;     // 0x74
-    TUINT8 m_aUnk78[0x14C - 0x78];
+    TUINT8 m_aUnk78[0x124 - 0x78];
+    TINT m_iUnk124;      // 0x124: how fast the front-end counter counts
+    TUINT8 m_aUnk128[0x14C - 0x128];
     TFLOAT m_fUnk14C;    // 0x14C: the menu subtitle's height scale
     TUINT8 m_aUnk150[0x174 - 0x150];
     TFLOAT m_fUnk174;    // 0x174

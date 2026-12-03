@@ -121,6 +121,61 @@ void TUnk7F21A4EC::Unk7F21A918(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT 
     ((TVector2 *)&pUV[6])->Set(((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk2C)->x, ((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk2C)->y);
 }
 
+void TUnk7F21A4EC::Unk7F21AAD4(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk,
+                               TFLOAT a_fPos)
+{
+    TUnk7F2AECAC *pEntry = m_apEntry[a_iIcon];
+    TUnk7F2AECAC *pEntryB = m_apEntry[a_iIconB];
+    TUnk7F2AECAC *pEntryC = m_apEntry[a_iIconC];
+    TFLOAT fHeight = (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C);
+    TFLOAT fPos = a_fPos * 0.5f;
+    TFLOAT fX0 = 0.0f;
+    TFLOAT fX1 = 0.0f;
+    if (a_iFlip != 0)
+        fX0 = fHeight;
+    else
+        fX1 = -fHeight;
+    if (a_iFlip != 0) {
+        fX0 += *(TFLOAT *)((TUINT8 *)m_ppUnkA4 + 0x40);
+        fX1 += *(TFLOAT *)((TUINT8 *)m_ppUnkA4 + 0x40);
+    } else {
+        fX0 -= *(TFLOAT *)((TUINT8 *)m_ppUnkA4 + 0x40);
+        fX1 -= *(TFLOAT *)((TUINT8 *)m_ppUnkA4 + 0x40);
+    }
+    TFLOAT fShift;
+    if (a_iUnk != 0) {
+        fShift = m_fUnkA8 * 10.0f;
+        if (a_iFlip == 0)
+            fShift = -fShift;
+    } else {
+        fShift = 0.0f;
+    }
+    TFLOAT *pXY = m_apIcon[a_iIcon]->m_pFloats54;
+    TFLOAT fTop = fPos - (TFLOAT)(pEntryC->m_iUnk14 - pEntryC->m_iUnk0C);
+    TFLOAT fBottom = (TFLOAT)(pEntryB->m_iUnk14 - pEntryB->m_iUnk0C) - fPos;
+    pXY[7] = fTop;
+    pXY[3] = fBottom;
+    pXY[4] = fX1 + fShift;
+    pXY[6] = fX0 + fShift;
+    pXY[0] = fX1;
+    pXY[1] = fBottom;
+    pXY[2] = fX0;
+    pXY[5] = fTop;
+    TFLOAT *pUV = m_apIcon[a_iIcon]->m_pFloats58;
+    ((TVector2 *)&pUV[0])->Set(((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk34)->x, ((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk34)->y);
+    ((TVector2 *)&pUV[2])->Set(((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk1C)->x, ((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk1C)->y);
+    ((TVector2 *)&pUV[4])->Set(((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk2C)->x, ((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk2C)->y);
+    ((TVector2 *)&pUV[6])->Set(((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk24)->x, ((TVector2 *)&m_apEntry[a_iIcon]->m_fUnk24)->y);
+}
+
+void TUnk7F21A4EC::Unk7F21AF44(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+{
+    a_rfHeight = 2.0f * (TFLOAT)(m_apEntry[0]->m_iUnk14 - m_apEntry[0]->m_iUnk0C);
+    a_rfWidth = 2.0f * (TFLOAT)(m_apEntry[0]->m_iUnk14 - m_apEntry[0]->m_iUnk0C);
+    if (m_iUnk98 != 0)
+        a_rfWidth = m_fUnkA8 * 10.0f + a_rfWidth;
+}
+
 void TUnk7F21A4EC::SetColourA(TUINT32 a_uiColour)
 {
     for (TINT i = 0; i < 8; i++)

@@ -556,3 +556,12 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - Loops over a `T2DList` with the original's `bl Begin; bl End` shape need `Iterator it; Iterator end;` declared first (their default constructor zero-stores both) and `it = list.Begin(); end = list.End();` (each result is built in a temporary, then copied).
 - `T2DList::Begin()` and `End()` are out-of-line copies (the two-word and four-word functions at the end of a unit's list copies); `Iterator(const T2DList *)` and `Iterator(Node *)` are not what the original calls there.
 - `if (a) {A} else {B}` puts B first in the object when the test is written the other way round; when the original's else-branch directly follows the loop, write the condition as the negation (`if (uiArea >= uiAreas) {B} else {A}`).
+
+## Idioms found in the Unk7F21863C pieces
+- A loop `for (i = 0; i < 4; i++) v[i].Rotate(a)` is strength-reduced to a pointer that is compared with the end pointer using a signed `cmpw ... ble` (Unk7F21B410's corners); a pointer loop written with `<=` gives `cmplw`.
+- A float local initialised from a constant in a constructor's mem-initialiser list (`m_fTime(0.0f)`) is loaded into a callee-saved float register before the base constructor call; the same constant assigned in the body is loaded after it.
+- `if (!(a <= b))` is what gives `fcmpu; cror un,eq,lt; bso` (skip when the compare is not strictly greater); `a > b` gives a plain `ble`.
+- A virtual call through `((T *)((TUINT8 *)base + 0xB8))->F()` folds the offset into the vtable load (`lwz r9,0x100(r3)`); the original's `addi r3,r3,0xB8; lwz r9,0x48(r3)` needs a named local pointer first.
+- Two floats copied from one object to another are `dst->Set(src->x, src->y)`; a plain struct copy of an 8-byte class becomes two `lwz`/`stw`.
+- Functions that return a pointer or `0` can differ in where the `li r3,0` goes (before the `beq` or in a block after the success path); it was not reproduced by early return, an extra result variable or an else branch (TUnk7F21D4E8's `Unk7F21D3C0` and `Unk7F21D4E8`).
+- `TString8 oName;` calls the one-argument constructor with a null allocator (`__8TString8P11T2Allocator`); `TString8 oName(TNULL)` picks the `(TINT, T2Allocator *)` one.

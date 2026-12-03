@@ -90,8 +90,8 @@ public:
     TINT m_iUnkD8;             // 0xD8
     TFLOAT m_fUnkDC;           // 0xDC
     TFLOAT m_fUnkE0;           // 0xE0
-    TUINT8 m_aUnkE4[0x40];     // 0xE4..0x123
-    void *m_pUnk124;           // 0x124
+    TWCHAR m_awszUnkE4[0x20];  // 0xE4..0x123: the counter text
+    class T2GUIFont *m_pUnk124; // 0x124: the font
     TINT m_iSound;             // 0x128: the sound's handle, -1 when none
     TINT m_iUnk12C;            // 0x12C
 };
