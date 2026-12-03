@@ -2760,8 +2760,14 @@ game/Unk7F1ABBCC.cpp:
 	.dtors      start:0x7F3157FC end:0x7F315800
 
 game/Unk7F1ACA78.cpp:
-	.vmtext     start:0x7F1ACA78 end:0x7F1AD1B8
+	.vmtext     start:0x7F1ACA78 end:0x7F1AD0C0
+	.rodata     start:0x80096338 end:0x800963C8
+
+game/Unk7F1AD0C0.cpp:
+	.vmtext     start:0x7F1AD0C0 end:0x7F1AD1B8
 	.ctors      start:0x7F314F20 end:0x7F314F24
+	.rodata     start:0x800963C8 end:0x800963E0
+	.bss        start:0x8012C9D0 end:0x8012C9E0
 
 game/AAIMoveSolver.cpp:
 	.vmtext     start:0x7F1AD1B8 end:0x7F1ADB7C
