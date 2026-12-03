@@ -24,6 +24,10 @@ public:
     void Unk7F22BE9C(TFLOAT a_fValue) __asm__("fn_7F22BE9C");
     void Unk7F229B7C(TFLOAT a_fValue) __asm__("fn_7F229B7C");
     void Unk7F22B778(TINT a_iFlag, TBOOL a_bSet) __asm__("fn_7F22B778");
+    // AGhost attaches the ribbon to a bone of its weapon's model and sets two
+    // flags (fn_7F2298EC, fn_7F229B84).
+    void Unk7F2298EC(class AModelInstance *a_pModel, TINT a_iBone) __asm__("fn_7F2298EC");
+    void Unk7F229B84(TBOOL a_bUnk1, TBOOL a_bUnk2) __asm__("fn_7F229B84");
     // The ribbon's ring of sampled points, as called by AProjectileGhostFist.
     TINT Unk7F22B5E0(const TVector4 &a_rVec1, const TVector4 &a_rVec2) __asm__("fn_7F22B5E0");
     void Unk7F22BEB0(TINT a_iIndex, const TVector4 &a_rVec) __asm__("fn_7F22BEB0");

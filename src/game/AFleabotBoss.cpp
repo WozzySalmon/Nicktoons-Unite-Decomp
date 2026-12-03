@@ -260,8 +260,7 @@ void AFleabotBoss::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_oUnk530.Unk7F1E907C(((ANTWorldEntity *)this)->m_vTranslation, a_fDeltaTime);
 
     ANTWorldEntity *pWorld = this;
-    pWorld->Unk7F084610();
-    if (pWorld->Unk7F084624() != 0x83) {
+    if (pWorld->Unk7F084688() != 0 && pWorld->Unk7F084624() != 0x83) {
         pWorld->Unk7F084714(0);
         if (m_pUnk3B4->m_iUnk18 != 0)
             m_pUnk3B4->Unk7F1E6144();

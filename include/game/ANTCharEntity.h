@@ -153,6 +153,8 @@ public:
     // getter, `GetUnk174() == 0 || GetUnk174() == 1` keeps two compares as
     // in ADanny's breakpoint handler (written on the member, GCC folds it
     // into one unsigned compare).
+    // Read through a getter by AGhost (the call keeps `this` in a register).
+    TINT GetUnk2B4() const { return m_iUnk2B4; }
     TINT GetUnk174() const { return m_iUnk174; }
 
     TFLOAT m_fUnk150;        // 0x150

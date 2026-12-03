@@ -131,10 +131,7 @@ void APhaseSoldier::Unk7F082B5C(TFLOAT a_fDeltaTime)
     ANTCharEntity *pChar = this;
     AEnemy *pEnemy = this;
     if (pEnemy->Unk7F084624() == 0x41) {
-        TVector4 vZero = TVector4::VEC_ZERO;
-        TVector4 vDir = Unk7F084050();
-        TUnk80195B64A *pFloats = g_pUnk80195B64->m_pUnk0;
-        pEnemy->Unk7F0C00D4(static_cast<ANTWorldEntity *>(this), 0x4C, 1, vZero, pFloats->m_fUnkC, Unk7F311134(pFloats->m_fUnk8));
+        pEnemy->Unk7F0C00D4(Unk7F084050(), g_pUnk80195B64->m_pUnk8->m_fUnk0, Unk7F311134(g_pUnk80195B64->m_pUnk8->m_fUnk4), 0x4C, 1, TVector4::VEC_ZERO);
     }
     APhaseSoldierSummon *pSummon = &m_oSummon;
     TBOOL bActive = pSummon->m_iUnk150 != 0;

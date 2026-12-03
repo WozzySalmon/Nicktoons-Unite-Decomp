@@ -74,7 +74,9 @@ static TPString8Static s_strIdle __asm__("lbl_801283BC") = "idle_lp";
 void Unk7F0BD794() __asm__("fn_7F0BD794");
 void Unk7F05F410(void *a_pUnk, void *a_pModel) __asm__("fn_7F05F410");
 void *Unk7F05F25C(void *a_pUnk, const TString8 &a_rName) __asm__("fn_7F05F25C");
-TFLOAT Unk7F312390(TFLOAT *a_pf, TFLOAT a_fUnk) __asm__("fn_7F312390");
+TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
+
+static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
 TFLOAT Unk7F311380() __asm__("fn_7F311380");
 TFLOAT Unk7F312088(TFLOAT a_fUnk) __asm__("fn_7F312088");
 ANTWorldEntity *Unk7F0C13B8(void *a_pUnk, TINT a_iUnk) __asm__("fn_7F0C13B8");
@@ -336,26 +338,21 @@ void ADoomsdayTrooper::Unk7F0CF304(TINT a_iUnk)
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     TINT iBone = pChar->m_iUnk2B4 != 0 ? 0x2F : 0x3E;
     if (lbl_801973B8 == 0) {
-        TFLOAT fDegrees = 90.0f;
-        lbl_801973B4 = Unk7F312390(&fDegrees, fDegrees * 0.017453294f);
+        lbl_801973B4 = Unk7F312390(DegreesToRadians(90.0f));
         lbl_801973B8 = 1;
     }
-    TVector4 vDir = pChar->Unk7F084050();
-    if (a_iUnk != 1)
-        vDir.Multiply(-1.0f);
-    TVector4 vZero = TVector4::VEC_ZERO;
-    Unk7F0C00D4(static_cast<ANTWorldEntity *>(this), iBone, 1, vZero, 1.7f, lbl_801973B4);
+    TVector4 vDir = (a_iUnk == 1) ? pChar->Unk7F084050() : pChar->Unk7F084050() * -1.0f;
+    Unk7F0C00D4(vDir, 1.7f, lbl_801973B4, iBone, 1, TVector4::VEC_ZERO);
 }
 
 void ADoomsdayTrooper::Unk7F0CF434()
 {
     if (lbl_801973C0 == 0) {
-        TFLOAT fDegrees = 45.0f;
-        lbl_801973BC = Unk7F312390(&fDegrees, fDegrees * 0.017453294f);
+        lbl_801973BC = Unk7F312390(DegreesToRadians(45.0f));
         lbl_801973C0 = 1;
     }
-    TVector4 vDir = static_cast<ANTCharEntity *>(this)->Unk7F084050();
-    Unk7F0C00D4(static_cast<ANTWorldEntity *>(this), 0x40, 1, TVector4::VEC_ZERO, 1.7f, lbl_801973BC);
+    // Near miss: the original loads the first float argument before r7.
+    Unk7F0C00D4(static_cast<ANTCharEntity *>(this)->Unk7F084050(), 1.7f, lbl_801973BC, 0x40, 1, TVector4::VEC_ZERO);
 }
 
 void ADoomsdayTrooper::Unk7F0CF504()

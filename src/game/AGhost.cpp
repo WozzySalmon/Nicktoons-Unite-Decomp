@@ -43,6 +43,9 @@
 #include "game/APlayerEntity.h"
 #include "game/TUnk80195C20.h"
 #include "game/AAISchedule.h"
+#include "game/AGhostPirateSchedule.h"
+#include "game/TUnk80197CFC.h"
+#include "game/TUnk7F068444.h"
 
 // The pooled strings are this unit's TPString8Statics at 0x80128738 through
 // 0x80128804, in this order.
@@ -70,6 +73,24 @@ TDEFINE_CLASS_NORUNTIME(AGhost, AEnemy, 0x10000, 1);
 // Functions of still-undecompiled units; their names are their addresses.
 void Unk7F07B1D0(ANTCharEntity *a_pEntity) __asm__("fn_7F07B1D0");
 extern TFLOAT lbl_801981D4 __asm__("lbl_801981D4");
+
+TBOOL Unk7F0777D0(TINT a_iState) __asm__("fn_7F0777D0");
+TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
+
+// The flag word at 0x3D4 is reached through a reference (`lwzu`), and the
+// test after the toggle is materialised as a boolean.
+static inline void ToggleFlag(TUINT *a_pFlags, TUINT a_uiBit)
+{
+    if (*a_pFlags & a_uiBit)
+        *a_pFlags &= ~a_uiBit;
+    else
+        *a_pFlags |= a_uiBit;
+}
+
+static inline TBOOL IsFlagSet(const TUINT *a_pFlags, TUINT a_uiBit)
+{
+    return (*a_pFlags & a_uiBit) != 0;
+}
 
 #define GHOST_CHAR (static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this)))
 
@@ -105,9 +126,33 @@ void AGhost::Unk7F0D6570()
     pChar->Unk7F082720();
 }
 
+// Near miss by registers only: the original gives the second character
+// pointer r30 (and its copy r29) where this uses r29 and r28.
 void AGhost::Unk7F0D65B0()
 {
-    // Not decompiled yet: the original is 0x378 bytes.
+    ANTCharEntity *pChar = GHOST_CHAR;
+    GHOST_CHAR->Unk7F08461C(1);
+    pChar->Unk7F07A5C4(0);
+    Unk7F0D7B20(0);
+    pChar->m_fUnk158 = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk4;
+    pChar->m_fUnk15C = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk8;
+    GHOST_CHAR->Unk7F082B04(TVector4(0.35f, 0.85f, 0.35f, 1.0f));
+    m_fUnk418 = 0.3f;
+    GHOST_CHAR->FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
+
+    ANTCharEntity *pOwner = GHOST_CHAR;
+    m_pUnk3B4 = new TUnk7F1E5D34(pOwner, -0.4f);
+    TINT iUnk = TUnk80195B28::ms_pSingleton->m_pUnk0->m_iUnk0;
+    pOwner->m_iUnk17C = iUnk;
+    GHOST_CHAR->m_iUnk180 = iUnk;
+    m_vUnk450 = TVector4::VEC_ZERO;
+    {
+        TRef<AModelInstance> oModel(pOwner->m_pAnimD0->GetModelRef());
+        oModel->Unk7F05D870();
+    }
+    GHOST_CHAR->Unk7F07F678(1);
+    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pOwner, 0.85f);
+    GHOST_CHAR->FindComponent<AGndMotorComponent>()->Unk19(1.0f);
 }
 
 void *AGhost::Unk7F079730()
@@ -156,12 +201,91 @@ void AGhost::Unk7F0BCCC0(TINT a_iUnk)
 
 void AGhost::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    // Not decompiled yet: the original is 0x1E0 bytes.
+    AEnemy::Unk7F082B5C(a_fDeltaTime);
+    ANTCharEntity *pChar = GHOST_CHAR;
+    if (pChar->m_iUnk2B4 != 0 && m_iUnk430 == 3 && GHOST_CHAR->Unk7F084624() != 0x32 && !(m_fUnk43C <= 0.0f)) {
+        m_fUnk43C -= a_fDeltaTime;
+        if (!(m_fUnk43C > 0.0f))
+            Unk7F0D7B20(0);
+    }
+    if (!(m_fUnk444 <= 0.0f)) {
+        m_fUnk444 -= a_fDeltaTime;
+        if (!(m_fUnk444 > 0.0f)) {
+            m_iUnk440 = 0;
+            static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour))->Unk7F0C16F8();
+        }
+    }
+    switch (m_iUnk430) {
+    case 5:
+    case 6:
+        GHOST_CHAR->Unk7F084118(((ANTWorldEntity *)static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour))->m_pUnk124)->m_vTranslation);
+        return;
+    case 2:
+        if (m_iUnk428 == 1) {
+            Unk7F0D77A8(a_fDeltaTime);
+        } else if (m_iUnk428 == 2) {
+            m_fUnk464 -= m_fUnk468 * a_fDeltaTime;
+            if (!(m_fUnk464 >= 0.0f))
+                m_fUnk464 = 0.0f;
+            Unk7F0D77A8(a_fDeltaTime);
+        }
+        break;
+    }
+    switch (GHOST_CHAR->Unk7F084624()) {
+    case 0x81:
+    case 0x82:
+        Unk7F0C0818();
+        break;
+    }
 }
 
+// Near miss: the original computes the other character's address
+// (`subi r3, r28, 0x18`) before its vtable load, keeps the flag word's
+// address from a `lwzu`, and loads slot 85's vtable through `this`.
 void AGhost::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
 {
-    // Not decompiled yet: the original is 0x1EC bytes.
+    TObject &rObject = *static_cast<TObject *>(a_pUnk);
+    ANTCharEntity *pChar = GHOST_CHAR;
+    if (GHOST_CHAR->Unk7F084624() == 0x83 || m_iUnk430 == 5 || m_iUnk430 == 6)
+        return;
+
+    switch (a_iState) {
+    case 0x68:
+    case 0x8C:
+        AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
+        return;
+    case 6:
+    case 7:
+        if (pChar->Unk7F0803B8() && pChar->GetUnk2B4() == 0)
+            Unk7F0D7B20(3);
+        break;
+    }
+
+    switch (m_iUnk430) {
+    case 2:
+    case 4:
+    case 5:
+    case 6:
+        return;
+    case 0: {
+        TClass *pClass = &ADanny::ms_oClass;
+        if ((rObject.GetClass()->IsA(pClass)
+                && static_cast<ANTCharEntity *>(&rObject)->Unk7F0803B8())
+            || Unk7F0777D0(a_iState) == 1)
+            AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
+        return;
+    }
+    default:
+        AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
+        TUINT *pFlags = &m_uiUnk3D4;
+        ToggleFlag(pFlags, 1);
+        if (!IsFlagSet(pFlags, 1)) {
+            Unk7F0D9034();
+            m_iUnk440++;
+            m_fUnk444 = 2.5f;
+        }
+        return;
+    }
 }
 
 TINT AGhost::Unk7F0BD6E0()
@@ -174,9 +298,20 @@ TINT AGhost::Unk7F0BD6E0()
     return iResult;
 }
 
+// Near miss: the original computes all three differences of each vector
+// subtraction before storing any of them.
 void AGhost::Unk7F0C0834(ANTWorldEntity *a_pEntity)
 {
-    // Not decompiled yet: the original is 0x22C bytes.
+    if (GHOST_CHAR->Unk7F084624() == 3 && m_iUnk430 != 1) {
+        TVector4 vFacing = a_pEntity->Unk7F084050();
+        TVector4 vToGhost = GHOST_CHAR->m_vTranslation - a_pEntity->m_vTranslation;
+        if (!(TMath::Abs(vFacing.GetAngleBetweenVector(vToGhost)) >= 0.25f)) {
+            TVector4 vAway = a_pEntity->m_vTranslation - GHOST_CHAR->m_vTranslation;
+            vAway.NormaliseXZ();
+            GHOST_CHAR->m_oComponents.m_pMotor->Unk25(vAway);
+            GHOST_CHAR->FindComponent<AGhostSchedule>()->Unk7F1C1548(0x32);
+        }
+    }
 }
 
 void AGhost::Unk7F0BE57C(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
@@ -188,9 +323,50 @@ void AGhost::Unk7F0BE57C(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
     }
 }
 
+// Near miss: the original computes the character pointer into r9 and then
+// copies it to r25 (one more instruction), and swaps r22/r23 for the two
+// integer arguments; the subtractions compute all three differences first.
 void AGhost::Unk7F0D71A4(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector)
 {
-    // Not decompiled yet: the original is 0x3C4 bytes.
+    if (GetUnk430() == 5 || GetUnk430() == 6) {
+        ANTCharEntity *pChar = GHOST_CHAR;
+        {
+            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+            oModel->Unk7F05C5A0(1.0f);
+        }
+        if (m_pUnk400 != TNULL) {
+            m_pUnk400->Unk7F18B490(1);
+            m_pUnk400->Unk7F18B468()->Unk7F05C5A0(1.0f);
+        }
+        Unk7F0D7B20(3);
+        TUnk7F074AC0 &rComponents = GHOST_CHAR->m_oComponents;
+        pChar->Unk7F08461C(1);
+        for (TUINT i = 0; i <= 3; i++)
+            TUnk80195D14::ms_pSingleton->GetPlayer(i)->m_oComponents.m_pBehaviour->Unk8();
+
+        AGhostBehaviour *pBehaviour =
+            static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(rComponents.m_pBehaviour));
+        pBehaviour->SetUnk10(1);
+        m_vUnk450 = TVector4::VEC_ZERO;
+
+        if (a_pVector != TNULL) {
+            TVector4 vDirection = *a_pVector - GHOST_CHAR->m_vTranslation;
+            vDirection.NormaliseXZ();
+            GHOST_CHAR->m_oComponents.m_pMotor->Unk25(vDirection);
+            m_vUnk450 = GHOST_CHAR->m_vTranslation - *a_pVector;
+            m_vUnk450.y = 0.0f;
+            m_vUnk450.NormaliseXZ();
+        }
+
+        TVector4 vSize = *((ANTWorldEntity *)pBehaviour->m_pUnk124)->Unk7F084640();
+        TFLOAT fScale = vSize.z;
+        if (!(fScale >= vSize.x))
+            fScale = vSize.x;
+        if (!(fScale >= 1.6f))
+            fScale = 1.6f;
+        m_vUnk450.Multiply(fScale);
+        pBehaviour->Unk7F0DA0C4(a_iUnk1, a_iUnk2, a_pVector);
+    }
 }
 
 void AGhost::Unk7F084690()
@@ -203,27 +379,92 @@ void AGhost::Unk7F084690()
 
 void AGhost::Unk7F0BE470()
 {
-    // Not decompiled yet: the original is 0xDC bytes.
+    GHOST_CHAR->FindComponent<AGhostSchedule>()->Unk7F1C1548(0x38);
 }
 
+// Near miss: the original keeps a second copy of the character pointer
+// (`mr r7, r11`) for the flag word and the speed.
 void AGhost::Unk7F0D76A4(TINT a_iUnk)
 {
-    // Not decompiled yet: the original is 0x104 bytes.
+    if (a_iUnk) {
+        m_iUnk428 = 0;
+        GHOST_CHAR->m_oComponents.m_pMotor->Unk26();
+    } else {
+        m_iUnk428 = -1;
+        ANTCharEntity *pChar = GHOST_CHAR;
+        pChar->m_iUnk164 = 1;
+        GHOST_CHAR->m_oUnk84.Set(0, TTRUE);
+        pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8;
+        TINT iFlags;
+        if (pChar->m_iUnk2B4 != 0)
+            iFlags = TUnk80197CFC::ms_iFlags | 0x108;
+        else
+            iFlags = TUnk80197CFC::ms_iFlags | 0xA;
+        pChar->m_iUnk24 = iFlags;
+        GHOST_CHAR->m_oComponents.m_pMotor->Unk13(pChar->m_fUnk15C * pChar->m_fUnk160 + pChar->m_fUnk15C);
+        GHOST_CHAR->m_oComponents.m_pMotor->Unk26();
+        TUnk7F0DB188Motor *pMotor = (TUnk7F0DB188Motor *)GHOST_CHAR->m_oComponents.m_pMotor;
+        pMotor->m_fUnk64 = pMotor->m_vUnk30.MagnitudeXZ();
+    }
 }
 
 void AGhost::Unk7F0D77A8(TFLOAT a_fDeltaTime)
 {
-    // Not decompiled yet: the original is 0x98 bytes.
+    const TVector4 &rDirection = GHOST_CHAR->Unk7F084050();
+    TVector4 vVelocity;
+    GHOST_CHAR->m_oComponents.m_pMotor->Unk17(vVelocity);
+    vVelocity.x = rDirection.x * m_fUnk464;
+    vVelocity.z = rDirection.z * m_fUnk464;
+    GHOST_CHAR->m_oComponents.m_pMotor->Unk18(vVelocity);
 }
 
+// Near miss (34 of 93): the original gives the target vector the stack slot
+// below the offset; the code is otherwise the same.
 TFLOAT AGhost::Unk7F0D7840()
 {
-    // Not decompiled yet: the original is 0x174 bytes.
+    TFLOAT fDistance = 0.0f;
+    TVector4 vDirection = GHOST_CHAR->Unk7F084050();
+    vDirection.NormaliseXZ();
+    TUnk80195B28Inner *pTable = TUnk80195B28::ms_pSingleton->m_pUnk4;
+    TINT iCount = pTable->m_iUnk1C;
+    TFLOAT fStart = pTable->m_fUnk24;
+    TFLOAT fStep = pTable->m_fUnk20;
+    for (TINT i = 0; i < iCount; i++) {
+        AAINavigator *pNavigator = GHOST_CHAR->m_oComponents.GetNavigator();
+        fDistance = fStart - (TFLOAT)i * fStep;
+        TVector4 vOffset = vDirection * fDistance;
+        TVector4 vTarget = GHOST_CHAR->m_vTranslation + vOffset;
+        if (pNavigator->DestinationValid(vTarget, TNULL))
+            break;
+    }
+    return fDistance - 0.5f;
 }
 
 void AGhost::Unk7F0D79B4(TINT a_iUnk)
 {
-    // Not decompiled yet: the original is 0x150 bytes.
+    GHOST_CHAR->m_oUnk84.Set(0, TTRUE);
+    ANTCharEntity *pChar = GHOST_CHAR;
+    if (a_iUnk) {
+        if (m_pUnk400) {
+            m_pUnk400->Unk7F18B490(TTRUE);
+            m_pUnk400->Unk7F1940D4(TTRUE);
+        }
+        GHOST_CHAR->Unk7F07F5BC(1);
+        pChar->m_pUnk20->m_iUnk38 = 0x10;
+        pChar->m_iUnk24 = 0x50;
+    } else {
+        if (m_pUnk400) {
+            m_pUnk400->Unk7F18B490(TTRUE);
+            m_pUnk400->Unk7F1940D4(TFALSE);
+        }
+        GHOST_CHAR->Unk7F07F5BC(0);
+        GHOST_CHAR->Unk7F07F678(0);
+        pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
+        if (pChar->m_iUnk2B4 != 0)
+            pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0x108;
+        else
+            pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0xA;
+    }
 }
 
 void AGhost::Unk7F0804C0()
@@ -234,9 +475,89 @@ void AGhost::Unk7F0804C0()
         m_pUnk20->m_iUnk38 = 0x10;
 }
 
+// Near miss in case 6 only: the original keeps the character pointer in one
+// register (r31) where this keeps a second copy (r27) for the virtual calls.
 void AGhost::Unk7F0D7B20(TINT a_iUnk)
 {
-    // Not decompiled yet: the original is 0x43C bytes.
+    if (a_iUnk == m_iUnk430)
+        return;
+
+    m_iUnk430 = a_iUnk;
+    switch (a_iUnk) {
+    case 0: {
+        ANTCharEntity *pChar = GHOST_CHAR;
+        pChar->m_iUnk164 = 7;
+        GHOST_CHAR->Unk7F07F678(1);
+        Unk7F0D79B4(1);
+        break;
+    }
+    case 1: {
+        ANTCharEntity *pChar = GHOST_CHAR;
+        GHOST_CHAR->Unk7F07F678(0);
+        pChar->m_iUnk164 = 1;
+        Unk7F0D79B4(0);
+        break;
+    }
+    case 3: {
+        ANTCharEntity *pChar = GHOST_CHAR;
+        GHOST_CHAR->Unk7F07F678(0);
+        pChar->m_iUnk164 = 1;
+        Unk7F0D79B4(0);
+        break;
+    }
+    case 2: {
+        Unk7F0D79B4(0);
+        ANTCharEntity *pChar = GHOST_CHAR;
+        pChar->m_oUnk84.Set(0, TFALSE);
+        pChar->m_iUnk164 = 0xF;
+        pChar->m_pUnk20->m_iUnk38 = 0x10;
+        pChar->m_iUnk24 = 0x50;
+        break;
+    }
+    case 5: {
+        ANTCharEntity *pChar = GHOST_CHAR;
+        ANTWorldEntity *pTarget = (ANTWorldEntity *)static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour))->m_pUnk124;
+        TUnk7F074AC0 &rComponents = pTarget->m_oComponents;
+        rComponents.m_pMotor->Unk37(0);
+        TClass *pClass = &AZombieBase::ms_oClass;
+        if (pTarget->GetClass()->IsA(pClass)) {
+            Unk7F1A54C0(pTarget, pChar);
+            pTarget->Unk7F084810(2, -1.0f);
+            rComponents.m_pBehaviour->Unk7F1B7760();
+        }
+    }
+    case 4:
+        m_iUnk430 = 5;
+    case 6: {
+        ANTCharEntity *pChar = GHOST_CHAR;
+        {
+            TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
+            oModel->Unk7F05C5A0(1.0f);
+        }
+        GHOST_CHAR->Unk7F07F678(0);
+        GHOST_CHAR->m_oUnk84.Set(0, TTRUE);
+        Unk7F0D79B4(1);
+        pChar->m_iUnk164 = 0xF;
+        static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour)->SetUnk10(0);
+        pChar->m_pAnimD0->Unk7F0210AC();
+        GHOST_CHAR->Unk7F08461C(0);
+        if (m_pUnk400 != TNULL)
+            m_pUnk400->Unk7F18B490(0);
+        for (TUINT i = 0; i <= 3; i++)
+            TUnk80195D14::ms_pSingleton->GetPlayer(i)->m_oComponents.m_pBehaviour->Unk8();
+        break;
+    }
+    case 7: {
+        ANTCharEntity *pChar = GHOST_CHAR;
+        GHOST_CHAR->Unk7F07F5BC(0);
+        GHOST_CHAR->Unk7F07F678(0);
+        if (m_pUnk400 != TNULL) {
+            m_pUnk400->Unk7F18B490(1);
+            m_pUnk400->Unk7F1940D4(0);
+        }
+        break;
+    }
+    }
 }
 
 TBOOL AGhost::Unk7F0D7F5C()
@@ -276,11 +597,11 @@ void AGhost::Unk7F0BF42C()
     AEnemy::Unk7F0BF42C();
 }
 
-void AGhost::Unk7F0D8158()
+// The caller (Unk7F1A43FC.cpp) passes an entity in r4, which goes straight
+// on to the behaviour.
+void AGhost::Unk7F0D8158(void *a_pEntity)
 {
-    // The original calls AGhostBehaviour::Unk7F0DAB34 on the behaviour
-    // without setting its argument (r4 passes through).
-    // Not decompiled yet: the original is 0x24 bytes.
+    static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour))->Unk7F0DAB34(a_pEntity);
 }
 
 TBOOL AGhost::Unk7F0803DC(TINT a_iState)
@@ -309,27 +630,163 @@ void AGhost::Unk7F0BEED0()
 
 void AGhost::Unk7F07C2F0(TINT a_iUnk)
 {
-    // Not decompiled yet: the original is 0x140 bytes.
+    switch (a_iUnk) {
+    case 0x32:
+        Unk7F0BFAB4(s_strAGhostSwing.m_oString);
+        break;
+    case 0x33:
+        Unk7F0BFAB4(s_strAGhostCharge.m_oString);
+        break;
+    case 0x34:
+        Unk7F0BFAB4(s_strAGhostPossess.m_oString);
+        break;
+    case 0x35:
+        Unk7F0BFAB4(s_strAGhostUnpossess.m_oString);
+        break;
+    case 0x20:
+        Unk7F0BFAB4(s_strAGhostStunnedAwaken.m_oString);
+        break;
+    case 0x1F:
+        Unk7F0BFAB4(s_strAGhostStunned.m_oString);
+        break;
+    case 0x1E:
+        Unk7F0BFAB4(s_strAGhostStunnedFlinch.m_oString);
+        break;
+    case 2:
+    case 0x1B:
+        Unk7F0BFAB4(s_strAGhostIdle.m_oString);
+        break;
+    case 3:
+    case 0x37:
+    case 0x80:
+    case 0x81:
+    case 0x82:
+        Unk7F0BFAB4(s_strAGhostRecoil.m_oString);
+        break;
+    default:
+        AEnemy::Unk7F07C2F0(a_iUnk);
+        break;
+    }
 }
 
 void AGhost::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
-    // Not decompiled yet: the original is 0x148 bytes.
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
+
+    if (pFrame->m_strName == s_strAGhostSwing.m_oString && GHOST_CHAR->GetUnk2B4() == 1) {
+        m_fUnk43C = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk14;
+        GHOST_CHAR->m_oComponents.m_pMotor->Unk37(0);
+        GHOST_CHAR->Unk7F084810(2, -1.0f);
+    } else if (pFrame->m_strName == s_strAGhostCharge.m_oString && GHOST_CHAR->GetUnk2B4() == 1) {
+        GHOST_CHAR->m_oComponents.m_pMotor->Unk7F0BB174(1);
+        ANTCharEntity *pChar = GHOST_CHAR;
+        if (pChar->m_pAnimD0->m_oUnk18.Unk7F024BC8() == TNULL) {
+            m_fUnk43C = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk14;
+            GHOST_CHAR->Unk7F084810(2, -1.0f);
+        }
+    }
+    AEnemy::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
 }
 
+// Near miss in the ImpactStart branch only: the original's subtraction
+// takes the ghost's position into r9 and the target's into r11, and loads
+// the ghost's y and z first.
 void AGhost::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
-    // Not decompiled yet: the original is 0x420 bytes.
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
+    if (pFrame->GetClass() != pClass)
+        return;
+
+    if (pFrame->m_strName == s_strAGhostImpactStart.m_oString) {
+        ANTCharEntity *pChar = GHOST_CHAR;
+        if (pChar->m_iUnk174 != 0xC || pChar->m_iUnk2B4 == 0)
+            return;
+
+        TVector4 vDirection;
+        ANTWorldEntity *pTarget = reinterpret_cast<APlayerEntity *>(pChar->m_pUnk2B8)->Unk7F0A0CE8(5, 0);
+        if (pTarget == TNULL) {
+            vDirection = pChar->Unk7F084050();
+        } else {
+            TVector4 vToTarget = pTarget->m_vTranslation - GHOST_CHAR->m_vTranslation;
+            vToTarget.NormaliseXZ();
+            vDirection = vToTarget;
+            GHOST_CHAR->m_oComponents.m_pMotor->Unk25(vDirection);
+        }
+        GHOST_CHAR->m_oComponents.m_pMotor->Unk7F0BB154(vDirection * 4.0f, 0.85f, -15.0f);
+        GHOST_CHAR->m_oComponents.m_pMotor->Unk7F0BB174(0);
+    } else if (pFrame->m_strName == s_strAGhostImpactEnd.m_oString) {
+    } else if (pFrame->m_strName == s_strAGhostChargeStart.m_oString) {
+        Unk7F0D7B20(2);
+        m_iUnk428 = 1;
+        TFLOAT fSpeed = Unk7F0D7840();
+        TUnk7F0DB188Motor *pMotor = (TUnk7F0DB188Motor *)GHOST_CHAR->m_oComponents.m_pMotor;
+        pMotor->m_fUnk64 = pMotor->m_vUnk30.MagnitudeXZ();
+        ((TUnk7F0DB188Motor *)GHOST_CHAR->m_oComponents.m_pMotor)->m_iUnk180 = 1;
+        fSpeed *= 1.1764705f;
+        TFLOAT fMax = TUnk80195B28::ms_pSingleton->m_pUnk4->m_fUnk28;
+        TFLOAT fCharge = !(fSpeed >= fMax) ? fSpeed : fMax;
+        m_fUnk464 = fCharge;
+        Unk7F0D8904();
+    } else if (pFrame->m_strName == s_strAGhostChargeEnd.m_oString) {
+        m_iUnk428 = 2;
+        TVector4 vDirection = GHOST_CHAR->Unk7F084050();
+        vDirection.NormaliseXZ();
+        ((TUnk7F0DB188Motor *)GHOST_CHAR->m_oComponents.m_pMotor)->m_iUnk180 = 0;
+        m_fUnk468 = GHOST_CHAR->m_oComponents.m_pMotor->Unk11() * 5.0f;
+    } else if (pFrame->m_strName == s_strAGhostTrailStart.m_oString) {
+        Unk7F0D8EE0();
+    } else if (pFrame->m_strName == s_strAGhostTrailEnd.m_oString) {
+        Unk7F0D9034();
+    } else if (pFrame->m_strName == s_strAGhostTrigger.m_oString) {
+        ANTCharEntity *pChar = GHOST_CHAR;
+        if (pChar->m_iUnk174 == 0xD) {
+            TINT iBone = 0x43;
+            if (pChar->m_iUnk2B4 != 0)
+                iBone = 0x31;
+            Unk7F0C00D4(pChar->Unk7F084050(), TUnk80195B28::ms_pSingleton->m_pUnk4->m_fUnk4,
+                        Unk7F312390(TUnk80195B28::ms_pSingleton->m_pUnk4->m_fUnk0), iBone, 1, TVector4::VEC_ZERO);
+        } else {
+            Unk7F0D8904();
+        }
+    }
 }
 
 void AGhost::Unk7F0D8904()
 {
-    // Not decompiled yet: the original is 0x268 bytes.
+    TINT iBone = 0x44;
+    ANTCharEntity *pChar = GHOST_CHAR;
+    if (pChar->m_iUnk2B4 != 0)
+        iBone = 0x32;
+
+    Unk7F0C00D4(pChar->Unk7F084050(), TUnk80195B28::ms_pSingleton->m_pUnk4->m_fUnkC, Unk7F312390(TUnk80195B28::ms_pSingleton->m_pUnk4->m_fUnk8), iBone, 1, TVector4::VEC_ZERO);
+
+    if (pChar->m_iUnk2B4 == 0) {
+        TFLOAT fDistance = 1.5f;
+        TUnk801958E8 *pCollision = TUnk801958E8::ms_pSingleton;
+        TUnk7F068444 *pHit = pCollision->Unk7F063D0C(
+            GHOST_CHAR->Unk7F0847A8(), pChar->Unk7F084050(), fDistance, pChar->m_pUnk20, TNULL, 0x28, -0xB1, 0x27);
+        if (pHit == TNULL) {
+            TVector4 vEnd = GHOST_CHAR->Unk7F0847A8() + pChar->Unk7F084050() * fDistance;
+            TFLOAT fHeight = 2.0f * (GHOST_CHAR->Unk7F084640()->y + lbl_801981D4);
+            if (TUnk801958E8::ms_pSingleton->Unk7F063D0C(vEnd, TVector4::VEC_POSY, fHeight, pChar->m_pUnk20,
+                                                         TNULL, 0, -0xB1, 0x27) != TNULL)
+                return;
+        }
+        m_fUnk464 = 0.0f;
+    }
 }
 
 void AGhost::Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 {
-    // Not decompiled yet: the original is 0x168 bytes.
+    if (GHOST_CHAR->m_iUnk2B4 == 0 && a_pEntity != TNULL) {
+        TClass *pClass = &APlayerEntity::ms_oClass;
+        if (!a_pEntity->GetClass()->IsA(pClass) || a_iUnk != 0x44)
+            return;
+        APlayerEntity *pPlayer = static_cast<APlayerEntity *>(a_pEntity);
+        if (pPlayer->Unk7F0A6F0C() || pPlayer->Unk7F07DB8C())
+            GHOST_CHAR->FindComponent<AAISchedule>()->Unk7F1C1548(0x36);
+    }
 }
 
 void AGhost::Unk7F08048C()
@@ -373,9 +830,27 @@ void AGhost::Unk7F07FC00(TINT a_iUnk)
     Unk7F0D7B20(0);
 }
 
+// Near miss (4 of 85): the original loads the effect name before the
+// manager, and 1.0 before 0.5.
 void AGhost::Unk7F0D8EE0()
 {
-    // Not decompiled yet: the original is 0x154 bytes.
+    if (m_pUnk460 == TNULL) {
+        TUnk800A6170Effect *pEffect = (TUnk800A6170Effect *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D3C0("bone_ribbon_particles", TNULL);
+        pEffect->Unk7F2218E0(TUnk7F21D4E8::ms_pSingleton->Unk7F21D230("ghost_guard_batton"));
+        m_pUnk460 = pEffect;
+        pEffect->Unk7F22A928(0x64);
+        m_pUnk460->Unk7F22B778(1, TTRUE);
+        m_pUnk460->Unk7F22B778(4, TTRUE);
+        TFLOAT fHalf = 0.5f;
+        m_pUnk460->m_fUnk60 = 1.0f / fHalf;
+        m_pUnk460->Unk7F2298EC(m_pUnk400->Unk7F18B468(), m_iUnk41C);
+        m_pUnk460->m_fUnk64 = m_fUnk424 * fHalf;
+        m_pUnk460->Unk7F229B7C(1.0f / 60.0f);
+        m_pUnk460->Unk7F229B84(TTRUE, TTRUE);
+        m_pUnk460->m_uUnk74 = 7;
+        m_pUnk460->m_uUnk76 = 5;
+        m_pUnk460->m_uUnk7C = m_uiUnk420;
+    }
 }
 
 void AGhost::Unk7F0D9034()
@@ -386,11 +861,11 @@ void AGhost::Unk7F0D9034()
     }
 }
 
-void AGhost::Unk7F084610()
+void AGhost::Unk7F084610(TUnk7F068444 *a_pUnk)
 {
-    // The original reads a record in r4 (its words at 0x38 and 0x3C), so
-    // slot 16 takes an argument that ANTWorldEntity.h doesn't declare yet.
-    // Not decompiled yet: the original is 0x4C bytes.
+    // The original flips bit 0x10 and tests it (`xori` then `andi.`).
+    if (m_iUnk430 != 0 && a_pUnk->m_iUnk3C != 0 && ((a_pUnk->m_iUnk38 ^ 0x10) & 0x10))
+        Unk7F0D7B20(0);
 }
 
 // Inline in the original: emitted after the static initialiser.

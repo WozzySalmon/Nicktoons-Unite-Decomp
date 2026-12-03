@@ -478,7 +478,7 @@ TBOOL APlayerBehaviour::Unk7F0B10DC(TINT a_iUnk, void *a_pEntity)
 TINT APlayerBehaviour::Unk7F0B10E8(TBOOL a_bUnk)
 {
     if (a_bUnk != 0)
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084610();
+        Unk7F1B8028();
     TBOOL bUnk = TTRUE;
     if (!(m_uiUnk1C & 0x10))
         bUnk = TFALSE;

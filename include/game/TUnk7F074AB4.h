@@ -53,6 +53,7 @@ public:
     TBOOL Unk7F074B94(const TClass *a_pClass, TObject *a_pOwner, TObject *&a_rpOut);
 
     AAIMoveProbe *GetMoveProbe() const { return m_pMoveProbe; }
+    AAINavigator *GetNavigator() const { return m_pNavigator; }
     APlayerBehaviour *GetBehaviour() const { return m_pBehaviour; }
     AAIBehaviour *GetUnk14() const { return m_pUnk14; }
 

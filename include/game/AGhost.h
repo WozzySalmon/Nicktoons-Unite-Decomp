@@ -24,7 +24,7 @@ public:
     virtual ~AGhost();
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F084610(); // slot 16
+    virtual void Unk7F084610(class TUnk7F068444 *a_pUnk); // slot 16
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void Unk7F084690(); // slot 46
     virtual void Unk7F084708() = 0; // slot 55: pure here
@@ -66,10 +66,14 @@ public:
     void Unk7F0D79B4(TINT a_iUnk);
     void Unk7F0D7B20(TINT a_iUnk);
     TBOOL Unk7F0D7F5C();
-    void Unk7F0D8158();
+    void Unk7F0D8158(void *a_pEntity);
     void Unk7F0D8904();
     void Unk7F0D8EE0();
     void Unk7F0D9034();
+
+    // Inline: slot 179 tests the state twice through it (two `cmpwi`s
+    // instead of GCC's folded range check).
+    TINT GetUnk430() const { return m_iUnk430; }
 
     // The ghost's weapon: AGhostGeneric has a mace, AGhostGuard a baton.
     AWeaponGhostPhaseable *m_pUnk400; // 0x400
@@ -94,7 +98,7 @@ public:
     TFLOAT m_fUnk444;          // 0x444
     TUINT8 m_aUnk448[0x8];     // 0x448..0x44F
     TVector4 m_vUnk450;        // 0x450
-    class TUnk800A6170 *m_pUnk460; // 0x460: the ribbon effect
+    class TUnk800A6170Effect *m_pUnk460; // 0x460: the ribbon effect
     TFLOAT m_fUnk464;          // 0x464
     TFLOAT m_fUnk468;          // 0x468
     TUINT8 m_aUnk46C[0x4];     // 0x46C..0x46F

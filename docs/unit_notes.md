@@ -10402,6 +10402,13 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   vtables into the including units.
 - `game/ADoomsdayTrooper.cpp` (was `game/Unk7F0CDF68.cpp`) has its real source but stays
   NonMatching.
+- `Unk7F0CF304` verifies: the direction is `(a_iUnk == 1) ? Unk7F084050() :
+  Unk7F084050() * -1.0f` (one temporary on the second path), the angle is
+  `Unk7F312390(DegreesToRadians(90.0f))` through a file-local inline (a
+  written-out product is folded to one constant), and AEnemy's slot 173
+  takes the direction, two floats, two ids and a by-value vector (see the
+  AGhost entry). `Unk7F0CF434` is three instructions off (the first float
+  is loaded later than in the original).
 - The class is a 0x610-byte AEnemy (TClass parent AEnemy, 0x10000, align 16, runtime).
   It embeds a 0x28-byte `TUnk7F1E34B0` helper at +0x400, a `TRef<AModelInstance>` at
   +0x428, bone ids at +0x430/+0x434/+0x438/+0x5FC, an `AShieldDoomsday m_oShield` member
@@ -10602,7 +10609,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   motor slot 26 and pooled-name slot 95.
 - The invented `APopperStrings.h` is gone: the pooled names are `extern
   TPString8` declarations in the .cpp. Main's `TUnk7F1E5D34.h` is used as-is.
-- `game/AFleabotBoss.cpp` (was `game/Unk7F0FEC20.cpp`) has its real source but stays NonMatching: 16 of 33 functions verify byte-for-byte (the class registration, create functions, waypoint initialiser, component constructors, the damage/animation slots 33/46/140/141/150/98, projectile release and both globals emitted after the static initialiser). The constructor, destructor, waypoint/steering helpers and the large update and animation-callback functions still differ. The unit owns `.rodata` 0x8006D930-0x8006E120 and `.bss` 0x8012954C-0x80129588.
+- `game/AFleabotBoss.cpp` (was `game/Unk7F0FEC20.cpp`) has its real source but stays NonMatching: 16 of 33 functions verify byte-for-byte (the class registration, create functions, waypoint initialiser, component constructors, the damage/animation slots 33/46/140/141/150/98, projectile release and both globals emitted after the static initialiser). The constructor, destructor, waypoint/steering helpers and the large update and animation-callback functions still differ. Slot 11's first test is `Unk7F084688() != 0` (vtable offset 0x168, slot 45) and-ed with the state test, not a call to slot 16. The unit owns `.rodata` 0x8006D930-0x8006E120 and `.bss` 0x8012954C-0x80129588.
 
   The class is a 0x5B0-byte AEnemyBoss with two 0x60-byte leg helpers at 0x450, five waypoint entities at 0x514, two counted model effects at 0x5A0/0x5A4 and a particle helper at 0x530. It picks a waypoint from its AI action (0x410), moves the legs and the boss's model, and fires a spread of projectile bombs on an animation breakpoint. `Unk7F0FF730` and `Unk7F0FF8CC` are members returning a `TVector4` by value (hidden return buffer in r3, `this` in r4). Slots 138/140 keep main's `(AAnimationBreakpoint*, void*)` signatures; the entry is cast to `AAnimationBreakpointFrame` and its `m_strName` compared with `TPString8::operator==`. Slot 150 in `AEnemy.h` was widened to the three arguments `fn_7F0BE1E4` reads (r4 and r6); other units still build. `m_pUnk3B4` and `TUnk7F1E5D34`'s fields come from main's headers. Slot 147 (`fn_7F102050`) reads an action flag in r4 that main's declaration lacks; its source has the flag-set branch without the test. `TMatrix44::IDENTITY` supplies the identity matrix.
 - `game/ASandy.cpp` (was `game/Unk7F0A87F4.cpp`) has its real source but stays
@@ -10745,7 +10752,9 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   but stays NonMatching: 15 of 51 functions match byte for byte (the class
   registration, slots 12/14/9, `Unk7F0B05B4`, `Unk7F0B067C`, `Unk7F0B10DC`,
   `Unk7F0B1A94`, `Unk7F0B1C28`, the search object's destructor and
-  `Unk7F0B2194`, plus the static initialiser's helpers). The other helpers
+  `Unk7F0B2194`, plus the static initialiser's helpers). `Unk7F0B10E8`'s
+  first call is the behaviour's own slot 36 (`Unk7F1B8028`, vtable 0x120 at
+  0 of `this`), not the entity's slot 16. The other helpers
   have their logic and calls recovered but differ in register allocation and
   data layout. The schedule slot-13 call is the one the original makes.
   - The class is the 0x1110-byte AI behaviour shared by the four players.
@@ -11137,7 +11146,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - `Unk7F166B04` reads the flags word at 0x1D4 (not the hit points at
     0x1B4) and sets its "sound played" flag after each sound call.
 - `game/AGhost.cpp` (was `game/Unk7F0D6434.cpp`) has real source for
-  `AGhost`, the shared base of the ghost enemies, but stays NonMatching: 30
+  `AGhost`, the shared base of the ghost enemies, but stays NonMatching: 42
   of its 55 functions verify. Its vtables are `_vt.6AGhost` (stored at 0x24),
   `_vt.6AGhost.7TObject` (0x28) and `_vt.6AGhost.12TUnk7F13ED24` (0x2F4).
   - `include/game/AGhost.h` now declares the members from 0x400 to 0x46F
@@ -11148,21 +11157,44 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - Shared slots changed from AGhost's code: slot 112 (`Unk7F07FC00`) takes
     a `TINT` (AGhost reads r4 and passes it to AEnemy's), slot 155
     (`Unk7F0C0834`) an `ANTWorldEntity *`, and slot 176 (`Unk7F0BD6E0`)
-    returns a `TINT`. Slot 16 (`Unk7F084610`) also reads a record in r4
-    (its words at 0x38 and 0x3C); AAIPathFinder's call is followed by a
-    read of `m_pProbe->m_pUnk20->m_iUnk3C`, so that record is probably the
-    argument. The declaration is unchanged and AGhost's override is empty.
+    returns a `TINT`.
   - Most of the overrides call the slots on `this`, not on the
     `ANTCharEntity` base: the vtable is loaded from 0x24 of the ghost and
     the this-adjustment starts from `this + 0x10`. A stored member of the
     base (`m_iUnk174`, `m_pUnk16C`) is written through `this` too.
   - `TUnk80195B28`'s two records are not one class: AGhost copies the
     word at 0 of `m_pUnk0` as an integer, and AGhostBehaviour reads the
-    words at 0x10-0x1C of `m_pUnk4` both as floats and as integers. The
-    functions that need them (`Unk7F0D65B0`, `Unk7F0D7840`) are empty bodies.
-  - 21 functions are empty bodies with the original's size. Near misses: the constructor (the
-    same 16 stores in another order), `Unk7F080490` (the original returns
-    without loading f1 again) and `Unk7F08048C` (one register copy).
+    words at 0x10-0x1C of `m_pUnk4` both as floats and as integers (unions
+    in `TUnk80195B28Inner`).
+  - Every function is now written. Slot 16 (`Unk7F084610`) takes the
+    `TUnk7F068444 *` that AAIPathFinder passes (`m_pProbe->m_pUnk20`); its
+    bit test is `(m_iUnk38 ^ 0x10) & 0x10` (`xori` then `andi.`).
+    `Unk7F0D8158` takes the entity its caller passes in r4 and hands it to
+    `AGhostBehaviour::Unk7F0DAB34`. AGhostBehaviour's slot 67
+    (`Unk7F0DA0C4`) takes AGhost slot 179's three arguments and ignores them.
+  - AEnemy's slot 173 (`Unk7F0C00D4`) is
+    `(const TVector4 &a_rDirection, TFLOAT, TFLOAT, TINT, TINT, TVector4)`:
+    every caller passes Unk7F084050's result first (never an entity), and
+    the vector last is a by-value copy (the caller copies `VEC_ZERO` to the
+    stack). Of the 30 orders of the five later parameters, only this one
+    schedules all four checked callers like the original. With it,
+    ADoomsdayTrooper's `Unk7F0CF304` and APhaseSoldier's slot 11 match.
+  - The temporaries of a condition live until the end of the `if`, so a
+    call whose temporary arguments' stack slots are reused afterwards was a
+    separate statement (`pHit = ...; if (pHit == TNULL)`), as in
+    `Unk7F0D8904` and AGhostPirate's `Unk7F0DD3C4`.
+  - `Unk7F0D7B20`'s cases each take their own `ANTCharEntity *` local
+    (fields through it, virtual calls through `GHOST_CHAR`).
+  - Near misses: `Unk7F0C0834` and `Unk7F0D71A4` (the original computes all
+    three differences of a vector subtraction before storing any; see the
+    prodg_notes.md, "Findings from AGhost"), `Unk7F084650` (`lwzu` on the flag
+    word, the other character's `subi` before its vtable load),
+    `Unk7F0D7B20` (one register copy in case 6), `Unk7F0D65B0` (registers), `Unk7F080534` (the subtraction's
+    pointer registers), `Unk7F0D71A4` (one register copy; its two state
+    tests stay separate only through the inline `GetUnk430()`).
+  - Older near misses: the constructor (the same 16 stores in another
+    order), `Unk7F080490` (the original returns without loading f1 again)
+    and `Unk7F08048C` (one register copy).
 - `toshi/PPropertyReader.cpp` (was `game/Unk7F287130.cpp`) has real source
   for `PPropertyReader`, OpenBarnyard's properties-file reader, but stays
   NonMatching: 18 of its 24 compared functions verify. The vtable is

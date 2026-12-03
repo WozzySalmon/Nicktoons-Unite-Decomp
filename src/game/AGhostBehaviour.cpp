@@ -221,7 +221,7 @@ void AGhostBehaviour::Unk7F0C1E6C()
     pEnemy->Unk7F0BE470();
 }
 
-void AGhostBehaviour::Unk7F0DA0C4() { Unk7F0DAAB0(); }
+void AGhostBehaviour::Unk7F0DA0C4(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector) { Unk7F0DAAB0(); }
 
 void AGhostBehaviour::Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget)
 {

@@ -105,7 +105,7 @@ public:
     // Sets the position (copies a_rcPosition to 0x60).
     virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F084118"); // slot 14
     virtual TBOOL Unk7F084608() __asm__("fn_7F084608"); // slot 15: fn_7F084608 returns 0
-    virtual void Unk7F084610() __asm__("fn_7F084610"); // slot 16
+    virtual void Unk7F084610(class TUnk7F068444 *a_pUnk) __asm__("fn_7F084610"); // slot 16: AAIPathFinder passes its probe's collision object
     virtual TINT Unk7F084614() __asm__("fn_7F084614"); // slot 17: APropSnapTo's override returns 1
     virtual void Unk7F08461C(TINT a_iUnk) __asm__("fn_7F08461C"); // slot 18: AActorCarl passes 1
     // Called by APropSeesaw's slot 34 after it has set up the animation.

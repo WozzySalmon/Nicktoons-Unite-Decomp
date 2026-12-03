@@ -43,6 +43,8 @@ static TFLOAT s_aAGhostPirateColourNormal[4];
 static TFLOAT s_aAGhostPirateColourStunned[4];
 
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
+
+static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
 extern TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 extern TINT lbl_801973C4 __asm__("lbl_801973C4");
 extern const TINT lbl_80197CFC;
@@ -212,36 +214,25 @@ void AGhostPirate::Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut)
 
 void AGhostPirate::Unk7F0DD3C4()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
-    TUnk7F0DB188Motor *pMotor = (TUnk7F0DB188Motor *)pChar->m_oComponents.m_pMotor;
-    TVector4 vZero = TVector4::VEC_ZERO;
-    TVector4 vDirection;
-
     m_fUnk480 = lbl_801984EC;
     m_vUnk490 = TVector4::VEC_ZERO;
     m_iUnk4A0 = 0;
 
-    vDirection = pChar->Unk7F084050();
-    if (Unk7F0C00D4(pChar, 0x45, 1, vZero,
-                    TUnk80195B34::ms_pSingleton->m_fUnk18,
-                    Unk7F312390(180.0f * 0.017453294f)) != 0) {
+    TBOOL bHit = Unk7F0C00D4(static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->Unk7F084050(),
+                             TUnk80195B34::ms_pSingleton->m_fUnk08, Unk7F312390(DegreesToRadians(180.0f)),
+                             0x45, 1, TVector4::VEC_ZERO);
+    if (bHit) {
         if (m_iUnk4A0 != 0)
-            ((AGhostPirateBehaviour *)pChar->m_oComponents.m_pBehaviour)->Unk7F0DE7F8();
+            ((AGhostPirateBehaviour *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pBehaviour)->Unk7F0DE7F8();
 
-        if (!m_vUnk490.IsEqual(TVector4::VEC_ZERO)) {
-            TVector4 vDelta;
-            TVector4 vScaled;
-
-            pMotor->Unk18(TVector4::VEC_ZERO);
-            vDelta.x = pChar->m_vTranslation.x - m_vUnk490.x;
-            vDelta.y = pChar->m_vTranslation.y - m_vUnk490.y;
-            vDelta.z = pChar->m_vTranslation.z - m_vUnk490.z;
-            vDelta.w = pChar->m_vTranslation.w - m_vUnk490.w;
+        if (m_vUnk490.IsEqual(TVector4::VEC_ZERO) != TTRUE) {
+            ((TUnk7F0DB188Motor *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)->Unk18(TVector4::VEC_ZERO);
+            TVector4 vDelta = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_vTranslation - m_vUnk490;
             vDelta.NormaliseXZ();
-
-            vScaled.Multiply(vDelta, TUnk80195B34::ms_pSingleton->m_fUnk18);
-            pMotor->Unk7F0BB154(vScaled, 0.5f, -15.0f);
-            pMotor->Unk7F0BB14C(TVector2(0.2f, 0.2f), 0.7f);
+            ((TUnk7F0DB188Motor *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)
+                ->Unk7F0BB154(vDelta * TUnk80195B34::ms_pSingleton->m_fUnk18, 0.5f, -15.0f);
+            ((TUnk7F0DB188Motor *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)->Unk7F0BB14C(TVector2(0.2f, 0.2f), 0.7f);
+            TUnk7F0DB188Motor *pMotor = (TUnk7F0DB188Motor *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor;
             pMotor->m_fUnk64 = pMotor->m_vUnk30.MagnitudeXZ();
         }
     }

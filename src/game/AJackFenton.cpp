@@ -345,9 +345,8 @@ void AJackFenton::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
                 lbl_801973D8 = Unk7F312390(35.0f * 0.01745329424738884f);
                 lbl_801973DC = 1;
             }
-            TVector4 vDir = pEntity->Unk7F084050();
             static_cast<AEnemy *>(this)->Unk7F0C00D4(
-                pEntity, iType, 1, vDir, 2.0f, lbl_801973D8);
+                pEntity->Unk7F084050(), 2.0f, lbl_801973D8, iType, 1, TVector4::VEC_ZERO);
         } else if (pEvent->m_strName == lbl_80196C8C) {
             static_cast<AEnemy *>(this)->m_oComponents.m_pMotor->Unk41(1);
             return;

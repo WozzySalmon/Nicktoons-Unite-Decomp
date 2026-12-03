@@ -16,8 +16,8 @@ struct TUnk80195B64A {
 };
 
 struct TUnk80195B64B {
-    TFLOAT m_fUnk0;  // 0x0
-    TUINT8 m_aUnk4[4]; // 0x4..0x7
+    TFLOAT m_fUnk0;  // 0x0: APhaseSoldier's slot 11 passes it to AEnemy's slot 173
+    TFLOAT m_fUnk4;  // 0x4: an angle (APhaseSoldier's slot 11)
     TINT m_iUnk8;    // 0x8
     TINT m_iUnkC;    // 0xC
     TFLOAT m_fUnk10; // 0x10

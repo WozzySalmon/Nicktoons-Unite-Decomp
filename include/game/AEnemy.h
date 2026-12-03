@@ -105,10 +105,13 @@ public:
     virtual void Unk7F0BEED0() __asm__("fn_7F0BEED0"); // slot 171
     // fn_7F0BE268 tests r4; AGhostPirate's fn_7F0DDEF0 passes a flag.
     virtual void Unk7F0BE268(TINT a_iUnk) __asm__("fn_7F0BE268"); // slot 172
-    // fn_7F0C00D4 reads r4-r7 and f1-f2 (an entity, two ids, a vector and
-    // two floats); AGhostPirate's fn_7F0DD3C4 passes them.
-    virtual TBOOL Unk7F0C00D4(ANTWorldEntity *a_pEntity, TINT a_iUnk1, TINT a_iUnk2,
-                             const TVector4 &a_rVector, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+    // fn_7F0C00D4 reads r4-r7 and f1-f2: every caller passes the facing
+    // direction (Unk7F084050's result) in r4 and a copy of a vector in r7.
+    // The parameter order is the one that schedules all five callers'
+    // argument set-up like the original (ADoomsdayTrooper, APhaseSoldier,
+    // AGhost).
+    virtual TBOOL Unk7F0C00D4(const TVector4 &a_rDirection, TFLOAT a_fUnk1, TFLOAT a_fUnk2,
+                             TINT a_iUnk1, TINT a_iUnk2, TVector4 a_vVector)
         __asm__("fn_7F0C00D4"); // slot 173
     // fn_7F0D8B6C reads r4 and r5; ADoomsdayTrooper compares r5 with 0x40.
     virtual void Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk)

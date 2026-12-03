@@ -214,7 +214,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
         }
     }
     if (m_pProbe->m_pUnk20 != TNULL) {
-        pEntity->Unk7F084610();
+        pEntity->Unk7F084610(m_pProbe->m_pUnk20);
         TUINT uiType = m_pProbe->m_pUnk20->m_iUnk3C;
         if ((uiType - 1) <= 1)
             return -2;

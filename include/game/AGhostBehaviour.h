@@ -38,7 +38,8 @@ public:
     virtual void Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 63
     virtual TINT Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2); // slot 65
     virtual void Unk7F0C1E6C();                     // slot 66
-    virtual void Unk7F0DA0C4();                     // slot 67
+    // Slot 67: AGhost's slot 179 passes its own arguments on; this ignores them.
+    virtual void Unk7F0DA0C4(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector); // slot 67
 
     AEnemy *Unk7F0D9640();
     void Unk7F0D9A58();
