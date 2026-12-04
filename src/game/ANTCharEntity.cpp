@@ -75,8 +75,9 @@ extern TPString8 lbl_801970F4 __asm__("lbl_801970F4");
 extern TPString8 lbl_80197104 __asm__("lbl_80197104");
 extern TPString8 lbl_801971D8 __asm__("lbl_801971D8");
 // Two global pooled strings with their text (another unit builds them).
-extern TPString8Static lbl_80126BA4 __asm__("lbl_80126BA4");
-extern TPString8Static lbl_80126BB0 __asm__("lbl_80126BB0");
+// The animation names the knock-down handling plays (slot 140, fn_7F07C2F0).
+TPString8Static s_strRestart("restart");
+TPString8Static s_strKnockDown("knockDown");
 extern TPString8 lbl_801970CC __asm__("lbl_801970CC");
 extern TPString8 lbl_80197108 __asm__("lbl_80197108");
 extern TPString8 lbl_801970D4 __asm__("lbl_801970D4");
@@ -2201,8 +2202,8 @@ void ANTCharEntity::Unk7F07C2F0(TINT a_iState)
             m_pAnimD0->PlayAnimation(lbl_801972C4);
         break;
     case 11:
-        if (!m_pAnimD0->Unk7F020E64(lbl_80126BB0.m_oString) && m_pAnimD0->Unk7F020C54(lbl_80126BB0.m_oString) == TTRUE)
-            m_pAnimD0->PlayAnimation(lbl_80126BB0.m_oString);
+        if (!m_pAnimD0->Unk7F020E64(s_strKnockDown.m_oString) && m_pAnimD0->Unk7F020C54(s_strKnockDown.m_oString) == TTRUE)
+            m_pAnimD0->PlayAnimation(s_strKnockDown.m_oString);
         break;
     case 12:
     case 0x81:
@@ -2310,35 +2311,37 @@ void ANTCharEntity::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEn
     TINT iState = Unk7F084624();
     if (iState != 0x14) {
         if (iState == 0x17) {
-            TBOOL bStop = 1;
-            TPooledString8 *pName = static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName.GetPtr();
-            if (pName == lbl_801970E0.GetPtr() || pName == lbl_801970DC.GetPtr()) {
+            const TPString8 &rName = static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName;
+            if (rName == lbl_801970E0 || rName == lbl_801970DC) {
                 Unk7F079918(1);
-            } else if (pName == lbl_801970D8.GetPtr()) {
-                Unk7F084810(1, -1.0f);
-            } else {
-                Unk7F084810(2, -1.0f);
-                bStop = 0;
-            }
-            if (bStop) {
                 TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.Unk7F024BC8();
                 if (pAnim != TNULL) {
                     pAnim->Unk7F024750(1.0f);
                     pAnim->m_pSkeleton->UpdateState();
                 }
+            } else if (rName == lbl_801970D8) {
+                Unk7F084810(1, -1.0f);
+                TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.Unk7F024BC8();
+                if (pAnim != TNULL) {
+                    pAnim->Unk7F024750(1.0f);
+                    pAnim->m_pSkeleton->UpdateState();
+                }
+            } else {
+                Unk7F084810(2, -1.0f);
             }
         }
     } else {
-        TPooledString8 *pName = static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName.GetPtr();
-        if (lbl_801970EC.GetPtr() == pName || lbl_801970F4.GetPtr() == pName || lbl_801970F0.GetPtr() == pName)
+        if (lbl_801970EC == static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName ||
+            lbl_801970F4 == static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName ||
+            lbl_801970F0 == static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName)
             Unk7F084810(0x16, -1.0f);
     }
     TPooledString8 *pName = static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName.GetPtr();
-    if (pName == lbl_80126BB0.m_oString.GetPtr()) {
-        reinterpret_cast<AAnimatableObject *>(a_pBreakpoint)->PlayAnimation(lbl_80126BA4.m_oString);
+    if (pName == s_strKnockDown.m_oString.GetPtr()) {
+        reinterpret_cast<AAnimatableObject *>(a_pBreakpoint)->PlayAnimation(s_strRestart.m_oString);
         return;
     }
-    if (pName == lbl_80126BA4.m_oString.GetPtr()) {
+    if (pName == s_strRestart.m_oString.GetPtr()) {
         if (m_oComponents.m_pUnk14->m_iUnk10 == 0) {
             m_oComponents.m_pMotor->Unk43(1);
             m_oComponents.m_pMotor->Unk7F0BB174(1);
