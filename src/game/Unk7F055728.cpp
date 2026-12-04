@@ -157,7 +157,7 @@ public:
     virtual void Unk08() = 0;
     virtual void Unk09() = 0;
     virtual void Unk10() = 0;
-    static AMoviePlayerSlots *ms_pSingleton __asm__("lbl_80195830");
+    static AMoviePlayerSlots *ms_pSingleton __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
 };
 
 void TUnk7F055728::Unk7F0567A8(TFLOAT)

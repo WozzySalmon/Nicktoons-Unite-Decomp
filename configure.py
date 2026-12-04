@@ -409,6 +409,7 @@ config.libs = [
             Object(Matching, "game/AStaticInstanceShader.cpp"),
             Object(Matching, "game/AGrassShader.cpp"),
             Object(Matching, "game/ANTWorldShader.cpp"),
+            Object(Matching, "game/AMoviePlayer.cpp"),
             Object(Matching, "game/ALineShader.cpp"),
             Object(NonMatching, "game/AFXShader.cpp"),
             Object(Matching, "game/AWorldShader.cpp"),

@@ -15,7 +15,7 @@
 // The classes AFrontEndMovieState uses, named after their constructors or
 // their instance pointers, with only what it uses.
 
-// The movie player (game/Unk7F051598.cpp, which has "Data/Movies/%s.bik"):
+// The movie player (game/Unk7F0516D4.cpp, which has "Data/Movies/%s.bik"):
 // its slots are OpenBarnyard's AMoviePlayer's, but it isn't a TTask. Its
 // vtable pointer comes after its first 0x20 bytes (a TGenericEmitter at 0x4).
 class AMoviePlayer {
@@ -29,7 +29,7 @@ public:
     virtual void Mute(TBOOL a_bMute);
     virtual TBOOL IsMoviePlaying() = 0;
 
-    static AMoviePlayer *ms_pSingleton __asm__("lbl_80195830");
+    static AMoviePlayer *ms_pSingleton __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
 };
 
 // The sound manager (game/Unk7F037D6C.cpp).

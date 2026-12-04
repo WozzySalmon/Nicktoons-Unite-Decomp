@@ -598,8 +598,13 @@ game/ANTWorldShader.cpp:
 	.bss        start:0x8010D8D0 end:0x8010D960
 	.sdata      start:0x80195828 end:0x8019582C align:4
 
-game/Unk7F051598.cpp:
-	.vmtext     start:0x7F051598 end:0x7F052BAC
+game/AMoviePlayer.cpp:
+	.vmtext     start:0x7F051598 end:0x7F0516D4
+	.rodata     start:0x8004E638 end:0x8004E728
+	.sdata      start:0x80195830 end:0x80195834 align:4
+
+game/Unk7F0516D4.cpp:
+	.vmtext     start:0x7F0516D4 end:0x7F052BAC
 
 game/AKeyFrameLibraryManager.cpp:
 	.vmtext     start:0x7F052BAC end:0x7F053798
