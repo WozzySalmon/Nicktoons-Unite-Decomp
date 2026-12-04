@@ -12,6 +12,7 @@ class ASSeq;
 class ACalamitousBehaviour;
 class ACalamitousSchedule;
 class APropDoor;
+class APropDoorManual;
 class TUnk7F01C4FC;
 class ACalamitousTurret;
 class AShield;
@@ -66,8 +67,11 @@ public:
     void Unk7F117C28();
     void Unk7F117F2C();
     TMatrix44 Unk7F117F5C();
-    void Unk7F118144();
-    void Unk7F1185B4();
+    // The generators' callbacks (the constructor gives them to the four
+    // generator props, with the boss as their last argument): destroyed, and
+    // switched on or off.
+    static void Unk7F118144(ANTWorldEntity *a_pGenerator, ACalamitous *a_pBoss);
+    static void Unk7F1185B4(ANTWorldEntity *a_pGenerator, TINT a_iOn, ACalamitous *a_pBoss);
     void Unk7F118A78(TFLOAT a_fDeltaTime);
     TBOOL Unk7F118E68();
     TVector4 Unk7F118D58();
@@ -99,8 +103,11 @@ public:
     TFLOAT m_afUnk46C[4]; // 0x46C..0x47B: per-shield time before it can come back
     TINT m_aiUnk47C[4]; // 0x47C..0x48B
     TFLOAT m_afUnk48C[4]; // 0x48C..0x49B: turret activation timers
-    TFLOAT m_afUnk49C[4]; // 0x49C..0x4AB: turret attack timers
-    TINT m_iUnk4AC;
+    TFLOAT m_fUnk49C; // 0x49C: the time to the next enemy spawn
+    TFLOAT m_fUnk4A0; // 0x4A0: the time in the current move state
+    TFLOAT m_fUnk4A4; // 0x4A4: the delay before the move back
+    TINT m_iUnk4A8;   // 0x4A8: the row of the spawn table
+    TINT m_iUnk4AC;   // 0x4AC: the next entry of that row
     TVector4 m_vecUnk4B0; // 0x4B0..0x4BF: the boss's old position
     TVector4 m_vecUnk4C0; // 0x4C0..0x4CF: the player's position
     ACalamitousTurret *m_apTurret[4]; // 0x4D0..0x4DF
@@ -110,7 +117,7 @@ public:
     TUINT8 m_aUnk560[0x2E0]; // 0x560..0x83F: the other effect helper
     ANTCharEntity *m_pChar840; // 0x840
     TUINT8 m_aUnk844[0xC]; // 0x844..0x84F
-    APropDoor *m_pUnk850; // 0x850
+    APropDoorManual *m_pUnk850; // 0x850: the arena door
     ACalamitousCollisionEntity *m_pCollision854; // 0x854
     TFLOAT m_fUnk858; // 0x858
     TFLOAT m_fUnk85C; // 0x85C

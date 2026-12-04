@@ -132,13 +132,14 @@ struct TUnk7F0F5E48Object {
     TINT m_iUnk104;        // 0x104: ... and its number of shots
     TFLOAT m_fUnk108;      // 0x108: ACalamitous's Vlad gun: the spread of a burst, in degrees
     TINT m_iUnk10C;        // 0x10C: ... and its number of shots
-    TUINT8 m_aUnk110[0x4]; // 0x110..0x113
+    TFLOAT m_fUnk110;      // 0x110: ACalamitous's time to the first shrink ray
     TFLOAT m_fUnk114;      // 0x114: ACalamitous's shortest time between two shrink rays
     TFLOAT m_fUnk118;      // 0x118: ACalamitous's longest time between two shrink rays
     TFLOAT m_fUnk11C;      // 0x11C: the shrink ray's first time (TUnk7F1E28BC)
     TFLOAT m_fUnk120;      // 0x120: the shrink ray's time between two searches
     TFLOAT m_fUnk124;     // 0x124
     TFLOAT m_fUnk128;     // 0x128
+    TFLOAT m_fUnk12C;     // 0x12C: ACalamitous's delay before it moves back
 };
 
 struct TUnk80195B1C {

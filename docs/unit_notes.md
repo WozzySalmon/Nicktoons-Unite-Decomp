@@ -11009,19 +11009,17 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - `Unk7F084708` reads pi and pi/2 from `.sdata2` (`lbl_801984C8`,
     `lbl_801984CC`).
 - `game/ACalamitous.cpp` (was `game/Unk7F11399C.cpp`) has its real source but stays
-  NonMatching: 44 of 60 functions verify, with the class registration, the
+  NonMatching: 46 of 60 functions verify, with the class registration, the
   destructor and the static initialiser (fourteen pooled strings).
   ACalamitous is the final boss (0x890 bytes), an `AEnemyBoss` with four
   turrets (0x4D0), four shields (0x4E0) and the current character index at
   0x41C.
   - Not decompiled yet (empty bodies with the original's size): the
-    constructor past its base call (0xD94 bytes), `Unk6`, `Unk7F084654`,
-    `Unk7F084810`, `Unk7F118144`, `Unk7F1185B4` and `Unk7F118A78`.
+    constructor past its base call (0xD94 bytes), `Unk6` and `Unk7F084654`.
   - Near misses: `Unk7F07C2F0` (the original tests 0xA5 with `bgt`, 0xA3
     with `bge` and 0xA1 with `blt`; ProDG rewrites the constants),
     `Unk7F084708` (the original indexes its two arrays with two counters),
-    `Unk7F115194` (two instructions swapped) and `Unk7F118E68` (the same
-    instructions in a different order). Also:
+    `Unk7F115194` (two instructions swapped). Also:
     - `Unk7F116F24` (11 instructions): in its first loop the original keeps
       the matrix row pointer and the constant 1 in swapped registers, and it
       orders the last `GetPlayer` differently.
@@ -11032,11 +11030,30 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     - `Unk7F119A98`: the original keeps `&vDirection` in a register across
       the join of its two branches, though the no-target branch never
       touches it.
-    - `Unk7F07BFF8`: the camera point copy and the subtraction are scheduled
-      differently (the original computes all three differences, then stores
-      them).
     - `Unk7F082B5C` and `Unk7F07BB8C`: register choices only (`this` and
       the ANTCharEntity copy; a 0 the original keeps in r29 across a call).
+    - `Unk7F118A78` (two instructions): the original loads `m_iUnk4AC` into
+      r0 and copies it before the `addi`.
+    - `Unk7F084810` (5 instructions) and `Unk7F1176B0`: the inlined
+      `TRandom::RandRaw` keeps the decremented count in r9 in the original
+      and in r0 here.
+    - `Unk7F118144` and `Unk7F1185B4` (one instruction per generator): the
+      original reads the behaviour's mask as `lwzx` with a register that
+      holds 0 (`addi r9,r9,0x124; lwzx r0,r9,rN`), here a plain `lwz`.
+  - `Unk7F118144(generator, boss)` and `Unk7F1185B4(generator, on, boss)`
+    are static callbacks (renamed with their parameters): the constructor
+    stores them with the boss in each "generator_0N" prop (0x1CC..0x1D8).
+    The generator's name is compared through a `TPString8` copy and its
+    `const TString8 *` conversion (the test jumps to the empty string).
+  - `m_vecUnk880` (the boss's position, set by `Unk7F119DD8`) is read
+    through a `const TVector4 &` in `Unk7F084810`, `Unk7F07BFF8` and
+    `Unk7F118E68`: with the member read directly, ProDG interleaves the loads
+    and stores of a subtraction; through the reference it loads x, y and z
+    first, as the original does. `Unk7F118E68` compares with `0.1f * 0.1f`
+    (0.010000001 in `.rodata`, not 0.01f). `Unk7F07BFF8` reads the camera
+    point through `TUnk80195960::GetUnk1A0()`, a by-value copy.
+  - `Unk7F084810`'s cases are in the order 0xAA, 0xA2, 0xA1, 0xA3, 0xA4,
+    0xA5, 0xA6, 0xA7, 0xA9, 0xA8.
   - The player picker `Unk7F116F24(angle, min range, max range)` keeps the
     last pick at 0x468 and avoids it unless it is the only choice. The
     shrink-ray attack's helpers are at 0x500 (`TUnk7F1E939C`, Vlad's fist

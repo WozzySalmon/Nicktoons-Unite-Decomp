@@ -628,14 +628,14 @@ void AMiniFleabot::Unk7F0FD650(TFLOAT a_fDeltaTime)
     AEntityHashResult *apFound =
         AEntityHash::ms_pSingleton->Unk7F075B94(&vSphere, &uiCount, TNULL, 0, 500, 0, fRadius);
     for (TUINT32 i = 0; i < uiCount; i++) {
-        if (apFound[i].m_pEntity->GetClass()->IsA(&ANTCharEntity::ms_oClass)) {
+        if (apFound[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(apFound[i].m_pEntity);
             if (pChar->Unk7F0803B8() == m_pUnk224) {
                 AMotorComponent *pMotor = (AMotorComponent *)pChar->m_oComponents.m_pMotor;
-                if (pMotor->GetClass()->IsA(&AGndMotorComponent::ms_oClass) && pMotor->Unk15())
+                if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->Unk15())
                     pChar->Unk7F084650(static_cast<TObject *>(this), 0x55, &m_vTranslation);
             }
-        } else if (apFound[i].m_pEntity->GetClass()->IsA(&AShield::ms_oClass)) {
+        } else if (apFound[i].m_pEntity->IsA(&AShield::ms_oClass)) {
             AShield *pShield = static_cast<AShield *>(apFound[i].m_pEntity);
             if ((void *)pShield->Unk7F1ED4D4() == m_pUnk224) {
                 TVector4 vDirection = pShield->m_vTranslation;
@@ -647,9 +647,9 @@ void AMiniFleabot::Unk7F0FD650(TFLOAT a_fDeltaTime)
                 TVector4 vHit = m_vTranslation + vDirection * fRadius;
                 pShield->Unk7F084650(static_cast<TObject *>(this), 0x55, &vHit);
             }
-        } else if (apFound[i].m_pEntity->GetClass()->IsA(&APropInteractable::ms_oClass)) {
+        } else if (apFound[i].m_pEntity->IsA(&APropInteractable::ms_oClass)) {
             apFound[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x55, &m_vTranslation);
-        } else if (apFound[i].m_pEntity->GetClass()->IsA(&AIceCube::ms_oClass)) {
+        } else if (apFound[i].m_pEntity->IsA(&AIceCube::ms_oClass)) {
             apFound[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x55, &m_vTranslation);
         }
     }
