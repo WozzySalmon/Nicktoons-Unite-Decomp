@@ -2048,10 +2048,12 @@ game/APropTriggerTogether.cpp:
 	.rodata     start:0x800836B0 end:0x800839D8
 	.bss        start:0x8012AED0 end:0x8012AF00
 
-game/Unk7F155894.cpp:
+game/APropTriggerWaypoint.cpp:
 	.vmtext     start:0x7F155894 end:0x7F155BD0
 	.ctors      start:0x7F314D54 end:0x7F314D58
 	.dtors      start:0x7F315638 end:0x7F31563C
+	.rodata     start:0x800839D8 end:0x80083CE0
+	.bss        start:0x8012AF00 end:0x8012AF30
 
 game/ATriggerCounter.cpp:
 	.vmtext     start:0x7F155BD0 end:0x7F15648C

@@ -572,6 +572,7 @@ config.libs = [
             Object(Matching, "game/AJimmyBehaviour.cpp"),
             Object(Matching, "game/APropDoorTrigger.cpp"),
             Object(Matching, "game/APropTriggerTogether.cpp"),
+            Object(Matching, "game/APropTriggerWaypoint.cpp"),
             Object(Matching, "game/APropMiniGameTrigger.cpp"),
             Object(NonMatching, "game/AFxGlow.cpp"),
             Object(Matching, "game/Unk7F1F34B4.cpp"),
