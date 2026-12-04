@@ -8,22 +8,13 @@
 #include "toshi/TViewport.h"
 #include "toshi/TMemory.h"
 
-// The float is in this source file's .rodata in the original.
-extern const TFLOAT lbl_800B126C[];
-
-inline TFLOAT GetMinusOne() { return lbl_800B126C[0]; }
-
-
-
 TViewport::TViewport(TBOOL a_bFlag)
     : m_bAllowBackgroundClear(TTRUE), m_aUnk10(TTRUE), m_aUnk14(TTRUE), m_aUnk18(TTRUE), m_bInViewport(TFALSE),
       m_oRenderContext(TRenderInterface::GetSingleton())
 {
-
-
     m_pRenderCtx = (TRenderContext *)TRenderInterface::GetSingleton()->CreateRenderContext();
-    SetWidth(GetMinusOne());
-    SetHeight(GetMinusOne());
+    SetWidth(-1.0f);
+    SetHeight(-1.0f);
     TViewport::Unk05();
     if (a_bFlag == 1)
         TRenderInterface::GetSingleton()->ConnectDefaultViewportHandlers(this);
@@ -161,5 +152,3 @@ void TViewport::End()
     EndSKU();
     m_bInViewport = TFALSE;
 }
-
-const TFLOAT lbl_800B126C[] = { -1.0f };
