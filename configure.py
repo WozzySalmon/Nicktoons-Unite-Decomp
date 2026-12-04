@@ -693,6 +693,7 @@ config.libs = [
             Object(NonMatching, "game/APropPortal.cpp"),
             Object(NonMatching, "game/ADoomsdayTrooperSchedule.cpp"),
             Object(NonMatching, "game/Unk7F1AA84C.cpp"),
+            Object(Matching, "game/ATeleportBlocker.cpp"),
             Object(NonMatching, "game/AZombieBehaviour.cpp"),
             Object(NonMatching, "game/AWeaponFreezeRay.cpp"),
             Object(Matching, "game/AJellyFishBehaviour.cpp"),

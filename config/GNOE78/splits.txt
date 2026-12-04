@@ -2796,9 +2796,15 @@ game/AMusicTrigger.cpp:
 	.bss        start:0x8012C8FC end:0x8012C938
 
 game/Unk7F1AA84C.cpp:
-	.vmtext     start:0x7F1AA84C end:0x7F1AB218
+	.vmtext     start:0x7F1AA84C end:0x7F1AAE5C
+	.rodata     start:0x80095A08 end:0x80095A38
+
+game/ATeleportBlocker.cpp:
+	.vmtext     start:0x7F1AAE5C end:0x7F1AB218
 	.ctors      start:0x7F314F10 end:0x7F314F14
 	.dtors      start:0x7F3157F0 end:0x7F3157F4
+	.rodata     start:0x80095A38 end:0x80095D18
+	.bss        start:0x8012C938 end:0x8012C968
 
 game/ATeleporterHelper.cpp:
 	.vmtext     start:0x7F1AB218 end:0x7F1AB5C4

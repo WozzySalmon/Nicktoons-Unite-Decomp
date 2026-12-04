@@ -1,0 +1,56 @@
+// Unit 0x7F1AAE5C-0x7F1AB218: ATeleportBlocker
+// (include/game/ATeleportBlocker.h). Its .rodata starts with the
+// "bad_alloc" at 0x80095A38.
+
+#include <new>
+#include "game/ATeleportBlocker.h"
+#include "game/ACameraCollisionEdge.h"
+#include "game/TUnk7F069E78.h"
+
+TDEFINE_CLASS(ATeleportBlocker, ANTWorldEntity, 0, 16);
+
+ATeleportBlocker::ATeleportBlocker()
+    : m_iUnkD0(1)
+    , m_iUnkD4(0)
+{
+}
+
+ATeleportBlocker::~ATeleportBlocker()
+{
+    delete m_pUnk20;
+}
+
+// Stand-in, not code: the 0.0f follows this file's "bad_alloc" in the
+// original's .rodata, before slot 34's strings.
+TFLOAT ATeleportBlocker::UnkStrippedZero()
+{
+    return 0.0f;
+}
+
+void ATeleportBlocker::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+{
+    ANTWorldEntity::Unk7F0828CC(a_pProperties);
+
+    TVector4 oVec;
+    a_pProperties->Unk7F069D88(oVec, "AABBDimensions");
+    Unk7F082B04(oVec);
+    Unk7F0827A0();
+
+    m_pUnk20 = new TUnk7F068444(this, 0);
+    a_pProperties->Unk7F069E98(m_iUnkD0, "PreventTeleportIntoArea");
+    a_pProperties->Unk7F069E98(m_iUnkD4, "PreventTeleportOutOfArea");
+}
+
+// Stand-in, not code: the -1.0f follows this function's strings in the
+// original's .rodata, before the class's vtables.
+TFLOAT ATeleportBlocker::UnkStrippedNegOne()
+{
+    return -1.0f;
+}
+
+void ATeleportBlocker::Unk7F084654()
+{
+    TVector4 oVec = Unk7F0847A8();
+    m_pUnk20->m_vUnk10 = oVec;
+    m_pUnk20->m_vUnk20 = *Unk7F084640();
+}
