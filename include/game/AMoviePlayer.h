@@ -5,7 +5,7 @@
 #include "toshi/TEvent.h"
 
 // OpenBarnyard's AMoviePlayer, the base of the Bink movie player
-// (game/Unk7F0516D4.cpp, which has "Data/Movies/%s.bik"). Here it isn't a
+// (include/game/ABINKMoviePlayer.h). Here it isn't a
 // TTask: the task-like functions (OnUpdate, OnCreate, OnDestroy and two
 // empty ones) are its own virtual functions after Render, and PlayMovie takes a
 // volume. The vtable pointer is after the data (0x20). The code is in

@@ -610,8 +610,8 @@ void TUnk7F2B45F4::Unk7F2B55F4()
 TUnk7F2B5658::TUnk7F2B5658()
 {
     lbl_80196130 = this;
-    m_pUnk04 = Unk7F2B57C0(4, 1, 8, 8, 0, 0, TNULL, TNULL);
-    m_pUnk08 = Unk7F2B57C0(4, 1, 8, 8, 0, 0, TNULL, TNULL);
+    m_pUnk04 = Unk7F2B57C0(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
+    m_pUnk08 = Unk7F2B57C0(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
     TUINT16 *p0 = (TUINT16 *)m_pUnk04->Unk7F2B54BC();
     TUINT16 *p1 = (TUINT16 *)m_pUnk08->Unk7F2B54BC();
     for (TUINT i = 0; i < 8; i++) {
@@ -637,10 +637,9 @@ void TUnk7F2B5658::Unk7F2B5790(TINT a_iFlag)
 }
 
 TUnk7F2B45F4 *TUnk7F2B5658::Unk7F2B57C0(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4,
-                                          TUINT a_ui5, void *a_p6, void *a_p7)
+                                          TUINT a_ui5, void *a_p6, void *a_p7, void *a_p8)
 {
-    TUnk7F2B45F4 *p = (TUnk7F2B45F4 *)TMalloc(0xA4, TNULL, TNULL, -1);
-    return new (p) TUnk7F2B45F4(a_ui0, a_ui1, a_ui2, a_ui3, a_ui4, a_ui5, a_p6, a_p7, TNULL);
+    return new TUnk7F2B45F4(a_ui0, a_ui1, a_ui2, a_ui3, a_ui4, a_ui5, a_p6, a_p7, a_p8);
 }
 
 void TUnk7F2B45F4::Unk7F2B4DB8()

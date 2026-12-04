@@ -603,8 +603,11 @@ game/AMoviePlayer.cpp:
 	.rodata     start:0x8004E638 end:0x8004E728
 	.sdata      start:0x80195830 end:0x80195834 align:4
 
-game/Unk7F0516D4.cpp:
-	.vmtext     start:0x7F0516D4 end:0x7F052BAC
+game/ABINKMoviePlayer.cpp:
+	.vmtext     start:0x7F0516D4 end:0x7F052674
+
+game/Unk7F052674.cpp:
+	.vmtext     start:0x7F052674 end:0x7F052BAC
 
 game/AKeyFrameLibraryManager.cpp:
 	.vmtext     start:0x7F052BAC end:0x7F053798

@@ -204,7 +204,7 @@ public:
 };
 class TUnk7F0516D4 : public TUnk7F051598 { // 0x180 bytes, at AApplication+0x64
 public:
-    static TUnk7F0516D4 *Create() __asm__("fn_7F0516D4"); // fn_7F0516D4: new TUnk7F0516D4 (constructor fn_7F051708)
+    static TUnk7F0516D4 *Create() __asm__("fn_7F0516D4"); // fn_7F0516D4: new ABINKMoviePlayer (include/game/ABINKMoviePlayer.h)
     TINT m_unk24[(0x180 - 0x24) / 4];
 };
 struct TUnk7F240314_C0 {
