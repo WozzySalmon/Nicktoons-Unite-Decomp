@@ -876,6 +876,7 @@ config.libs = [
             Object(NonMatching, "game/AModelLoader.cpp"),
             Object(NonMatching, "game/Unk7F05EF50.cpp"),
             Object(NonMatching, "game/Unk7F02E34C.cpp"),
+            Object(Matching, "game/Unk7F02FE88.cpp"),
             Object(Matching, "game/AGUIAudioContext.cpp"),
             Object(NonMatching, "game/TGUIScreen.cpp"),
             Object(NonMatching, "game/TGUIStyle.cpp"),

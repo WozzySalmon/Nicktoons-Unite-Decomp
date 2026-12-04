@@ -684,26 +684,3 @@ TBOOL TUnk7F02FA7C::Unk7F02FE44(TUINT a_iIndex, const TUnk800B7048Float **a_ppSo
     *a_pCount = 0;
     return TFALSE;
 }
-
-void Unk7F02FE88()
-{
-    TUnk801956C0::ms_pSingleton = static_cast<TUnk801956C0 *>(Unk7F2ADD64("Rekord_16"));
-    TUnk801956C4::ms_pValue = Unk7F2ADD64("CCThatsAllFolks_18");
-    TUnk801956C8::ms_pSingleton = Unk7F2ADD64("Elektron");
-    TUnk801956CC::ms_pSingleton = static_cast<TUnk801956CC *>(Unk7F2ADD64("CCThatsAllFolks_28"));
-    TUnk801956D0::ms_pSingleton = Unk7F2ADD64("DebugFont");
-}
-
-void Unk7F02FEF4()
-{
-    Unk7F2ADDA4(TUnk801956C0::ms_pSingleton);
-    TUnk801956C0::ms_pSingleton = TNULL;
-    Unk7F2ADDA4(TUnk801956C4::ms_pValue);
-    TUnk801956C4::ms_pValue = TNULL;
-    Unk7F2ADDA4(TUnk801956C8::ms_pSingleton);
-    TUnk801956C8::ms_pSingleton = TNULL;
-    Unk7F2ADDA4(TUnk801956CC::ms_pSingleton);
-    TUnk801956CC::ms_pSingleton = TNULL;
-    Unk7F2ADDA4(TUnk801956D0::ms_pSingleton);
-    TUnk801956D0::ms_pSingleton = TNULL;
-}
