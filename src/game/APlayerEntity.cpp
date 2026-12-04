@@ -679,7 +679,7 @@ void APlayerEntity::Unk7F0A2E8C()
 
 void APlayerEntity::Unk7F0A31BC()
 {
-    APlayerEntity **ppPlayer = TUnk80195D14::ms_pSingleton->m_apPlayers;
+    APlayerEntity **ppPlayer = TUnk80195D14::ms_pSingleton->m_apPlayers.GetArray();
     for (TINT i = 4; i != 0; i--) {
         APlayerEntity *pPlayer = *ppPlayer++;
         if (pPlayer->Unk7F080388() == 0) {

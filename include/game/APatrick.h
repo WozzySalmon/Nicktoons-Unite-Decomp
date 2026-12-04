@@ -34,7 +34,6 @@ public:
     const TCHAR *UnkStrippedSandy() TSTRIPPED;
     const TCHAR *UnkStrippedPatrickFace() TSTRIPPED;
     const TCHAR *UnkStrippedError() TSTRIPPED;
-    const TCHAR *UnkStrippedPatrick() TSTRIPPED;
 
     TFLOAT m_fUnk310; // 0x310
     TFLOAT m_fUnk314; // 0x314
@@ -46,7 +45,6 @@ inline const TCHAR *APatrick::UnkStrippedEmpty() { return ""; }
 inline const TCHAR *APatrick::UnkStrippedSandy() { return "Sandy"; }
 inline const TCHAR *APatrick::UnkStrippedPatrickFace() { return "PatrickFace"; }
 inline const TCHAR *APatrick::UnkStrippedError() { return "[ERROR] %s is to long, needs to be less then %d characters\n"; }
-inline const TCHAR *APatrick::UnkStrippedPatrick() { return "patrick"; }
 
 
 #endif

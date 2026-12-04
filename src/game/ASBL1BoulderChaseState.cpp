@@ -86,7 +86,7 @@ void ASBL1BoulderChaseState::OnInsertion()
     Unk7F200D44("BoulderCamTarget0", &m_vecTargets);
     TUnk80195960::ms_pSingleton->Unk7F070FF4(5);
 
-    APlayerEntity **ppPlayer = TUnk80195D14::ms_pSingleton->m_apPlayers;
+    APlayerEntity **ppPlayer = TUnk80195D14::ms_pSingleton->m_apPlayers.GetArray();
     TString8 strStart, strTarget;
 
     for (TINT i = 0; i <= 3; i++) {
@@ -117,7 +117,7 @@ void ASBL1BoulderChaseState::OnRemoval()
     if (bUnk)
         TUnk80195960::ms_pSingleton->Unk7F070FF4(2);
 
-    APlayerEntity **ppPlayer = TUnk80195D14::ms_pSingleton->m_apPlayers;
+    APlayerEntity **ppPlayer = TUnk80195D14::ms_pSingleton->m_apPlayers.GetArray();
     for (TUINT iCount = 4; iCount != 0; iCount--) {
         APlayerEntity *pPlayer = *ppPlayer++;
         if (pPlayer != TNULL)

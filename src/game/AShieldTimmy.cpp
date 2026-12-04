@@ -131,7 +131,7 @@ void AShieldTimmy::Unk7F084118(const TVector4 &a_rcPosition)
             TVector4 vNew = vPosition + pEntry->m_vUnk10;
             pParticle->m_vUnk10 = vNew;
             pEntry->m_vUnk10 = vNew;
-            it++;
+            ++it;
         }
         TUnk7F1EF680List::Iterator end = m_oList.End();
         if (it.m_pNode == end.m_pNode)

@@ -1037,6 +1037,8 @@ game/AEnemyBehaviour.cpp:
 	.vmtext     start:0x7F0C0B18 end:0x7F0C3678
 	.ctors      start:0x7F314B04 end:0x7F314B08
 	.dtors      start:0x7F3153E8 end:0x7F3153EC
+	.rodata     start:0x8005CED8 end:0x8005D250
+	.bss        start:0x80127CC4 end:0x80127CF4
 
 game/AEnemyBoss.cpp:
 	.vmtext     start:0x7F0C3678 end:0x7F0C3DA8

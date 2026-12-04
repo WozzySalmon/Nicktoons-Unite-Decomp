@@ -196,14 +196,14 @@ TBOOL AGhostBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
 
 TBOOL AGhostBehaviour::Unk7F1B9C28(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFailed) { return TFALSE; }
 
-void AGhostBehaviour::Unk7F0C1E2C(TINT a_iArg1, TINT a_iArg2, TINT a_iArg3)
+TINT AGhostBehaviour::Unk7F0C1E2C(TINT a_iArg1, TINT a_iArg2, TINT a_iArg3)
 {
     if ((TUINT)((AGhost *)Unk7F0D9640())->m_iUnk430 > 1 && a_iArg2 != 0x11)
         static_cast<AGhost *>(Unk7F0D9640())->Unk7F0D7B20(0);
-    AEnemyBehaviour::Unk7F0C1E2C(a_iArg1, a_iArg2, a_iArg3);
+    return AEnemyBehaviour::Unk7F0C1E2C(a_iArg1, a_iArg2, a_iArg3);
 }
 
-TINT AGhostBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2)
+TINT AGhostBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
     (void)a_iUnk1;
     AGhostBehaviour *pThis = this;
@@ -215,10 +215,11 @@ TINT AGhostBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2)
     return TFALSE;
 }
 
-void AGhostBehaviour::Unk7F0C1E6C()
+TBOOL AGhostBehaviour::Unk7F0C1E6C(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pUnk3)
 {
     AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10); // the enemy owner starts 0x10 before its behaviour component
     pEnemy->Unk7F0BE470();
+    return TTRUE;
 }
 
 void AGhostBehaviour::Unk7F0DA0C4(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector) { Unk7F0DAAB0(); }

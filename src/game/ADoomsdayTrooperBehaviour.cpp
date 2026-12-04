@@ -56,7 +56,7 @@ void ADoomsdayTrooperBehaviour::Unk7F1B7760()
     pSchedule->Unk7F1C1548(iSchedule);
 }
 
-void ADoomsdayTrooperBehaviour::Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+TINT ADoomsdayTrooperBehaviour::Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
     // AEnemy's ANTCharEntity base is at +0x10: the component owner is
     // that base, so adjust back to AEnemy before the downcast.
@@ -65,16 +65,17 @@ void ADoomsdayTrooperBehaviour::Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_i
     pEnemy->m_iUnk440++;
     pEnemy->m_fUnk43C = 1.5f;
     pEnemyBase->Unk7F0BE9C8(a_iUnk1, a_iUnk2, a_iUnk3, 0);
+    return 0;
 }
 
-TINT ADoomsdayTrooperBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2)
+TINT ADoomsdayTrooperBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
     void *pFound = Unk7F0C1308(0);
     if (pFound != TNULL)
         Unk7F1B9C64((TUnk7F0AEBDCNode *)pFound);
 }
 
-void ADoomsdayTrooperBehaviour::Unk7F0C1E6C() {}
+TBOOL ADoomsdayTrooperBehaviour::Unk7F0C1E6C(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pUnk3) { return TTRUE; }
 
 void ADoomsdayTrooperBehaviour::Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget)
 {
@@ -105,7 +106,7 @@ TUnk7F0AEBDCNode *ADoomsdayTrooperBehaviour::Unk7F1B9C6C()
             pBest = pNode;
             fBest = fDist;
         }
-        it++;
+        ++it;
     } while (it != end);
     if (pBest == TNULL)
         return AEnemyBehaviour::Unk7F1B9C6C();

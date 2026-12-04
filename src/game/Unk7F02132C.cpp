@@ -163,7 +163,7 @@ void *TUnk7F02132C::Unk7F021938(const TPString8 *a_pName)
         TUnk7F021D50 *pEntry = it;
         if (pEntry->m_strName == *a_pName)
             return pEntry;
-        it++;
+        ++it;
     }
     return TNULL;
 }
@@ -192,7 +192,7 @@ void TUnk7F02132C::Update(TFLOAT a_fDeltaTime)
     while (it != end) {
         AAnimatableObject *pObject = it;
         pObject->Update(a_fDeltaTime);
-        it++;
+        ++it;
     }
 }
 

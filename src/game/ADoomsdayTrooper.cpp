@@ -78,7 +78,7 @@ TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
 TFLOAT Unk7F311380() __asm__("fn_7F311380");
 TFLOAT Unk7F312088(TFLOAT a_fUnk) __asm__("fn_7F312088");
-ANTWorldEntity *Unk7F0C13B8(void *a_pUnk, TINT a_iUnk) __asm__("fn_7F0C13B8");
+ANTWorldEntity *Unk7F0C13B8(void *a_pUnk, TINT a_iUnk) __asm__("Unk7F0C13B8__15AEnemyBehaviouri"); // AEnemyBehaviour::Unk7F0C13B8
 
 extern void *lbl_801958A0 __asm__("lbl_801958A0");
 extern TPString8 lbl_80196F14 __asm__("lbl_80196F14");

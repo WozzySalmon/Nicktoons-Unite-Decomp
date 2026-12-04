@@ -102,9 +102,9 @@ TBOOL ADoomsdayTrooperSchedule::Unk7F1C0EC0(TINT a_iUnk)
         void *pTarget = (static_cast<AEnemyBehaviour *>(m_pUnk20))->Unk7F1B9338();
         if (pTarget != TNULL) {
             TFLOAT fTime = (static_cast<ANTWorldEntity *>(m_pUnk0C))->m_fUnk80 + (static_cast<ANTWorldEntity *>(pTarget))->m_fUnk80;
-            TINT iUnused[4];
+            TVector4 vPoint;
             AEnemyBehaviour *pBehaviour = static_cast<AEnemyBehaviour *>(Unk7F0C59F8());
-            if (pBehaviour->Unk7F0C2374(iUnused, -1, 0, 1, 1, 1, fTime))
+            if (pBehaviour->Unk7F0C2374(&vPoint, -1, 0, 1, 1, 1, fTime))
                 return (static_cast<AEnemyBehaviour *>(m_pUnk20))->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x34);
         }
         return TFALSE;

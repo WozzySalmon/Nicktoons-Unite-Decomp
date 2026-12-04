@@ -125,7 +125,7 @@ void AGhostPirateBehaviour::Unk7F0DE7F8()
                 fBest = fDistance;
             }
         }
-        it++;
+        ++it;
     }
 
     if (pBest)

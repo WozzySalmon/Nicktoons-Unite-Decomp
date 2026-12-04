@@ -27,7 +27,7 @@
 
 // Functions of units that are still the original's code.
 TINT Unk7F0777D0(TINT a_iState) __asm__("fn_7F0777D0");
-void *Unk7F0C13B8(TINT a_iGroup, TINT a_iState) __asm__("fn_7F0C13B8");
+void *Unk7F0C13B8(TINT a_iGroup, TINT a_iState) __asm__("Unk7F0C13B8__15AEnemyBehaviouri"); // AEnemyBehaviour::Unk7F0C13B8
 
 extern TPString8 lbl_80196F14 __asm__("lbl_80196F14");
 extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");

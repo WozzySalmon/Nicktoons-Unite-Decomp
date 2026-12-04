@@ -125,7 +125,7 @@ TUnk7F0AEBDCNode *APlanktonBehaviour::Unk7F1B9C6C()
                 }
             }
         }
-        it++;
+        ++it;
     }
 
     if (pBest != TNULL)

@@ -95,7 +95,7 @@ TBOOL TUnk7F1C2928::Unk7F1C2A14(ANTCharEntity *a_pEntity)
 {
     T2DList<TUnk7F1C2928Node>::Iterator it = m_oUsed.Begin();
     T2DList<TUnk7F1C2928Node>::Iterator itEnd = m_oUsed.End();
-    for (; it != itEnd; it++) {
+    for (; it != itEnd; ++it) {
         if (it->m_pUnk8 == a_pEntity)
             return TTRUE;
     }
@@ -106,7 +106,7 @@ TINT TUnk7F1C2928::Unk7F1C2AA4(ANTCharEntity *a_pEntity)
 {
     T2DList<TUnk7F1C2928Node>::Iterator it = m_oUsed.Begin();
     T2DList<TUnk7F1C2928Node>::Iterator itEnd = m_oUsed.End();
-    for (; it != itEnd; it++) {
+    for (; it != itEnd; ++it) {
         if (it->m_pUnk8 == a_pEntity)
             return it->m_iUnkC;
     }
@@ -117,7 +117,7 @@ TINT TUnk7F1C2928::Unk7F1C2B34(ANTCharEntity *a_pEntity)
 {
     T2DList<TUnk7F1C2928Node>::Iterator it = m_oUsed.Begin();
     T2DList<TUnk7F1C2928Node>::Iterator itEnd = m_oUsed.End();
-    for (; it != itEnd; it++) {
+    for (; it != itEnd; ++it) {
         if (it->m_pUnk8 == a_pEntity)
             return it->m_iUnk10;
     }
@@ -128,7 +128,7 @@ void TUnk7F1C2928::Unk7F1C2BC4(ANTCharEntity *a_pEntity, TINT a_iState)
 {
     T2DList<TUnk7F1C2928Node>::Iterator it = m_oUsed.Begin();
     T2DList<TUnk7F1C2928Node>::Iterator itEnd = m_oUsed.End();
-    for (; it != itEnd; it++) {
+    for (; it != itEnd; ++it) {
         if (it->m_pUnk8 == a_pEntity) {
             it->m_iUnk10 = a_iState;
             return;
@@ -148,7 +148,7 @@ void TUnk7F1C2928::Unk7F1C2C54(ANTCharEntity *a_pEntity)
     } else {
         T2DList<TUnk7F1C2928Node>::Iterator it = m_oUsed.Begin();
         T2DList<TUnk7F1C2928Node>::Iterator itEnd = m_oUsed.End();
-        for (; it != itEnd; it++) {
+        for (; it != itEnd; ++it) {
             if (it->m_pUnk8 == a_pEntity)
                 it->m_iUnkC++;
         }
@@ -159,7 +159,7 @@ void TUnk7F1C2928::Unk7F1C2D34(ANTCharEntity *a_pEntity)
 {
     T2DList<TUnk7F1C2928Node>::Iterator it = m_oUsed.Begin();
     T2DList<TUnk7F1C2928Node>::Iterator itEnd = m_oUsed.End();
-    for (; it != itEnd; it++) {
+    for (; it != itEnd; ++it) {
         if (it->m_pUnk8 == a_pEntity) {
             it->m_iUnkC--;
             if (it->m_iUnkC <= 0) {
@@ -455,7 +455,7 @@ TBOOL TUnk80195D14::Unk7F1C708C(TINT a_iController, TINT a_iUnk3A0)
 {
     if (a_iController == 5 || a_iUnk3A0 == 5)
         return TFALSE;
-    APlayerEntity **ppPlayers = m_apPlayers;
+    APlayerEntity **ppPlayers = m_apPlayers.GetArray();
     return ppPlayers[a_iController]->m_iUnk3A0 == a_iUnk3A0;
 }
 

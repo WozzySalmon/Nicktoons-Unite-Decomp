@@ -893,7 +893,7 @@ void AAINetwork::Unk7F1B002C()
         if (!bFound) {
             itClosed = oClosed.Begin();
             itClosedEnd = oClosed.End();
-            for (; itClosed != itClosedEnd; itClosed++) {
+            for (; itClosed != itClosedEnd; ++itClosed) {
                 AAINode *pOther = itClosed->m_pNode;
                 if (Unk7F1AE83C(pEntry->m_pNode, pOther, pOther->m_uiSegmentID)) {
                     pEntry->m_pNode->SetSegmentID(pOther->m_uiSegmentID);

@@ -47,7 +47,7 @@ TBOOL ASBL1SandyEscortState::Unk27(TFLOAT a_fDeltaTime)
             // Every other mini-game state of the owner stops.
             T2DList<AGameState> &rStates = m_pOwnerState->m_ChildStates;
             T2DList<AGameState>::Iterator it, itEnd;
-            for (it = rStates.Begin(), itEnd = rStates.End(); it != itEnd; it++) {
+            for (it = rStates.Begin(), itEnd = rStates.End(); it != itEnd; ++it) {
                 if (((AGameState *)it)->GetClass()->IsA(&AMiniGameState::ms_oClass)) {
                     AGameState *pState = it;
                     if (pState != this)

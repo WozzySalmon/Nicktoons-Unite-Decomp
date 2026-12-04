@@ -158,14 +158,15 @@ TBOOL ASyndicateGruntBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
     return 1;
 }
 
-void ASyndicateGruntBehaviour::Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+TINT ASyndicateGruntBehaviour::Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
     ASyndicateGrunt *pGrunt = static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pUnk0C - 0x10));
     pGrunt->Unk7F0C9E34();
     static_cast<AEnemy *>(pGrunt)->Unk7F0BE9C8(a_iUnk1, a_iUnk2, a_iUnk3, 0);
+    return 0;
 }
 
-TINT ASyndicateGruntBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2)
+TINT ASyndicateGruntBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
     TUnk7F0AEBDCNode *pNode = (TUnk7F0AEBDCNode *)Unk7F0C1308(a_iUnk2);
     if (pNode != TNULL) {
@@ -223,7 +224,7 @@ TUnk7F0AEBDCNode *ASyndicateGruntBehaviour::Unk7F1B9C6C()
                     return pNode;
             }
         }
-        it++;
+        ++it;
     }
     return AEnemyBehaviour::Unk7F1B9C6C();
 }

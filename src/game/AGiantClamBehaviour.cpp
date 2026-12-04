@@ -162,7 +162,7 @@ T2GenericDList::Node *AGiantClamBehaviour::Unk7F1B9280()
                 fBest = fDistance;
             }
         }
-        it++;
+        ++it;
     }
     return (T2GenericDList::Node *)pBest;
 }

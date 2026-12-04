@@ -275,7 +275,7 @@ TBOOL TUnk801956A0::Unk7F02783C(TInputDevice *a_pDevice) const
     while (it != end) {
         if (a_pDevice == it->m_pDevice)
             return TTRUE;
-        it++;
+        ++it;
     }
     return TFALSE;
 }
@@ -307,7 +307,7 @@ void TUnk801956A0::Unk7F027944(TInputDevice *a_pDevice)
             m_oFreeNodes.Unk7F028064(pNode);
             break;
         }
-        it++;
+        ++it;
     }
 }
 
@@ -416,7 +416,7 @@ TInputDevice *TUnk801956A0::Unk7F027E24(TBOOL a_bEnabled)
         if (pDevice->GetClass()->IsA(&TInputGCDeviceController::ms_oClass) == 1 &&
             static_cast<TInputGCDeviceController *>(pDevice)->Unknown2() == a_bEnabled)
             return pDevice;
-        it++;
+        ++it;
     }
     return TNULL;
 }

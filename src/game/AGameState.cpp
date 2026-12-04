@@ -93,7 +93,7 @@ TBOOL AGameState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
 {
     T2DList<AGameState>::Iterator it;
 
-    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); it++) {
+    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it) {
         if (it->ProcessInput(a_pInputEvent) == TTRUE)
             return TTRUE;
     }
@@ -105,7 +105,7 @@ TBOOL AGameState::Unk5(const TInputInterface::InputEvent *a_pInputEvent)
 {
     T2DList<AGameState>::Iterator it;
 
-    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); it++) {
+    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it) {
         if (it->Unk5(a_pInputEvent) == TTRUE)
             return TTRUE;
     }
@@ -117,7 +117,7 @@ TBOOL AGameState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEv
 {
     T2DList<AGameState>::Iterator it;
 
-    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); it++) {
+    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it) {
         TUnk801956AC::ms_pSingleton->PushInputMap(it->m_pInputMap);
         TBOOL bResult = it->ProcessCommand(a_iCommand, a_pInputEvent);
         TUnk801956AC::ms_pSingleton->PopInputMap();
@@ -133,7 +133,7 @@ TBOOL AGameState::Unk7(void *a_pUnk)
 {
     T2DList<AGameState>::Iterator it;
 
-    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); it++) {
+    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it) {
         if (it->Unk7(a_pUnk) == TTRUE)
             return TTRUE;
     }
@@ -145,7 +145,7 @@ TBOOL AGameState::Unk8(void *a_pUnk)
 {
     T2DList<AGameState>::Iterator it;
 
-    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); it++) {
+    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it) {
         if (it->Unk8(a_pUnk) == TTRUE)
             return TTRUE;
     }
@@ -157,7 +157,7 @@ TBOOL AGameState::Unk9(void *a_pUnk1, void *a_pUnk2)
 {
     T2DList<AGameState>::Iterator it;
 
-    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); it++) {
+    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it) {
         if (it->Unk9(a_pUnk1, a_pUnk2) == TTRUE)
             return TTRUE;
     }
@@ -185,7 +185,7 @@ TBOOL AGameState::OnUpdate(TFLOAT a_fDeltaTime)
     } else {
         for (T2DList<AGameState>::Iterator it = m_ChildStates.Begin(); it != m_ChildStates.End();) {
             AGameState *pState = it;
-            it++;
+            ++it;
             pState->OnUpdate(a_fDeltaTime);
         }
 
@@ -234,13 +234,13 @@ void AGameState::HideMessage()
 
 void AGameState::Unk21()
 {
-    for (T2DList<AGameState>::Iterator it = m_ChildStates.Begin(), itEnd = m_ChildStates.End(); it != itEnd; it++)
+    for (T2DList<AGameState>::Iterator it = m_ChildStates.Begin(), itEnd = m_ChildStates.End(); it != itEnd; ++it)
         it->Unk21();
 }
 
 void AGameState::Unk22()
 {
-    for (T2DList<AGameState>::Iterator it = m_ChildStates.Begin(), itEnd = m_ChildStates.End(); it != itEnd; it++)
+    for (T2DList<AGameState>::Iterator it = m_ChildStates.Begin(), itEnd = m_ChildStates.End(); it != itEnd; ++it)
         it->Unk22();
 }
 
@@ -248,7 +248,7 @@ void AGameState::OnInsertion()
 {
     T2DList<AGameState>::Iterator it;
 
-    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); it++)
+    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it)
         it->OnInsertion();
 
     m_HUDParams.Apply();
@@ -279,7 +279,7 @@ void AGameState::OnRemoval()
 {
     T2DList<AGameState>::Iterator it;
 
-    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); it++)
+    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it)
         it->OnRemoval();
 
     m_ChildStates.DeleteAll();
@@ -298,7 +298,7 @@ void AGameState::OnResume(AGameState *a_pPreviousState)
 {
     T2DList<AGameState>::Iterator it;
 
-    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); it++)
+    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it)
         it->OnResume(a_pPreviousState);
 
     m_HUDParams.Apply();
@@ -308,7 +308,7 @@ void AGameState::OnSuspend()
 {
     T2DList<AGameState>::Iterator it;
 
-    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); it++)
+    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it)
         it->OnDeactivate();
 
     m_HUDParams.Remove();
@@ -350,7 +350,7 @@ void AGameState::OnActivate()
 {
     T2DList<AGameState>::Iterator it;
 
-    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); it++)
+    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it)
         it->OnActivate();
 }
 
@@ -358,6 +358,6 @@ void AGameState::OnDeactivate()
 {
     T2DList<AGameState>::Iterator it;
 
-    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); it++)
+    for (it = m_ChildStates.Begin(); it != m_ChildStates.End(); ++it)
         it->OnDeactivate();
 }

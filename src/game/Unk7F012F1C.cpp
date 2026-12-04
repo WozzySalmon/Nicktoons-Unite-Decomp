@@ -33,7 +33,7 @@ TBOOL Unk7F012F60(TObject *a_pDevice)
         TINT iPlayer = pPlayers->Unk7F1C69C4(pDevice);
         APlayerEntity *pPlayer = TNULL;
         if (iPlayer <= 3) {
-            APlayerEntity **ppPlayers = pPlayers->m_apPlayers;
+            APlayerEntity **ppPlayers = pPlayers->m_apPlayers.GetArray();
             pPlayer = ppPlayers[iPlayer];
         }
         if (pPlayer != TNULL) {
@@ -87,7 +87,7 @@ void Unk7F013228()
     TUnk801956A0::DeviceList::Iterator end = pList->Unk7F013378();
     while (it != end) {
         Unk7F0132FC(it->m_pDevice);
-        it++;
+        ++it;
     }
 }
 

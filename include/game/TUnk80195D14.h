@@ -3,6 +3,7 @@
 
 #include "toshi/TInputDeviceController.h"
 #include "toshi/TVector4.h"
+#include "toshi/T2Array.h"
 
 class APlayerEntity;
 class ANTWorldEntity;
@@ -77,7 +78,9 @@ public:
     APlayerEntity *GetPlayer(TINT a_iIndex) const { return (a_iIndex <= 3) ? m_apPlayers[a_iIndex] : TNULL; }
 
     TUINT32 m_uiUnk00;
-    APlayerEntity *m_apPlayers[4]; // 0x4
+    // A T2Array: indexing it with a variable computes the array's address
+    // before the index (lwzx base, index), unlike a plain array.
+    T2Array<APlayerEntity *, 4> m_apPlayers; // 0x4
     TINT m_aiControllers[4];       // 0x14
     TUINT8 m_aUnk24[0x2A0 - 0x24];
     TINT m_aiUnk2A0[4];            // 0x2A0: which of the four slots Unk7F1C6A7C has given out

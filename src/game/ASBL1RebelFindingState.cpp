@@ -127,7 +127,7 @@ void ASBL1RebelFindingState::Unk7F201CE0()
     T2DList<AGameState> &rStates = m_pOwnerState->m_ChildStates;
     T2DList<AGameState>::Iterator it, itEnd;
     if (!rStates.IsEmpty()) {
-        for (it = rStates.Begin(), itEnd = rStates.End(); it != itEnd; it++) {
+        for (it = rStates.Begin(), itEnd = rStates.End(); it != itEnd; ++it) {
             if (((AGameState *)it)->GetClass()->IsA(&AMiniGameState::ms_oClass)) {
                 AGameState *pState = it;
                 if (pState != this)

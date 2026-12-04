@@ -585,7 +585,7 @@ TUnk7F060FA4Texture *TUnk7F060BF0::Unk7F060C84(const TCHAR *a_szName, TUnk7F060F
                 *a_piIndex = iIndex;
             return pTexture;
         }
-        it++;
+        ++it;
     }
     return TNULL;
 }

@@ -70,7 +70,21 @@ public:
         T *operator->() const { return static_cast<T *>(m_pNode); }
         operator T *() const { return static_cast<T *>(m_pNode); }
         TBOOL operator!=(const Iterator &a_rOther) const { return m_pNode != a_rOther.m_pNode; }
-        void operator++(int) { m_pNode = m_pNode->m_pNext; }
+        // Both increments, as in OpenToshi's T2Iterator. The postfix one
+        // returns the old position: unused, it still leaves a store of the
+        // old node to a stack temporary (AEnemyBehaviour's slot 41 has it;
+        // the other loops use ++it).
+        Iterator &operator++()
+        {
+            m_pNode = m_pNode->m_pNext;
+            return *this;
+        }
+        Iterator operator++(int)
+        {
+            Iterator itOld = *this;
+            m_pNode = m_pNode->m_pNext;
+            return itOld;
+        }
 
         T2GenericDList::Node *m_pNode; // 0x0
     };
@@ -149,7 +163,7 @@ template <class T>
 typename T2DList<T>::Iterator T2DList<T>::Erase(Iterator &a_rIterator)
 {
     Iterator itNext(a_rIterator.m_pNode);
-    itNext++;
+    ++itNext;
     a_rIterator.m_pNode->Remove();
     return itNext;
 }

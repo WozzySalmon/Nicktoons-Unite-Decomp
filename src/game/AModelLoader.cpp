@@ -176,7 +176,7 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
             itRef->m_pMaterial->AddUse();
             return pResult;
         }
-        itRef++;
+        ++itRef;
     }
 
     TUnk8010DBA0 *pEntry = TNULL;
@@ -343,12 +343,12 @@ void AModelLoader::DestroyMaterial(TMaterial *a_pMaterial)
                         itRef->m_pMaterial = TNULL;
                         break;
                     }
-                    itRef++;
+                    ++itRef;
                 }
             }
             return;
         }
-        it++;
+        ++it;
     }
 }
 

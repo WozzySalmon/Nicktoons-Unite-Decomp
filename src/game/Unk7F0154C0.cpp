@@ -20,7 +20,7 @@ TBOOL TUnk7F0154C0::Init()
 void TUnk7F0154C0::Shutdown()
 {
     T2DList<AHudElement>::Iterator it;
-    for (it = Begin(&m_List); it != End(&m_List); it++)
+    for (it = Begin(&m_List); it != End(&m_List); ++it)
         it->OnDetach();
 }
 
@@ -28,7 +28,7 @@ void TUnk7F0154C0::Update(TFLOAT a_fDeltaTime)
 {
     TUINT32 *pHudMask = &TUnk7F0115C4::ms_pSingleton->GetCurrentState()->m_HUDParams.m_uiFlags;
     T2DList<AHudElement>::Iterator it;
-    for (it = Begin(&m_List); it != End(&m_List); it++) {
+    for (it = Begin(&m_List); it != End(&m_List); ++it) {
         AHudElement *pElement = it;
         TBOOL bMask = (pElement->m_eMask & *pHudMask) != 0;
         if (pElement->m_bForceHide == TTRUE && pElement->m_bCurrentlyVisible == TTRUE) {
@@ -46,7 +46,7 @@ void TUnk7F0154C0::Update(TFLOAT a_fDeltaTime)
 bool TUnk7F0154C0::IsReady()
 {
     T2DList<AHudElement>::Iterator it;
-    for (it = Begin(&m_List); it != End(&m_List); it++)
+    for (it = Begin(&m_List); it != End(&m_List); ++it)
         it->Reset();
     return true;
 }

@@ -146,7 +146,7 @@ TUnk7F02496C *TUnk7F0247A4::PlayAnim(const TPString8 &a_rName, TFLOAT a_fWeight)
     if (pAnimation->m_iUnkC == 0) {
         TBOOL bPlaying = Unk7F024BC8() != TNULL;
         if (bPlaying) {
-            for (RefList::Iterator it = m_llAnimRefs.Begin(), itEnd = m_llAnimRefs.End(); it != itEnd; it++) {
+            for (RefList::Iterator it = m_llAnimRefs.Begin(), itEnd = m_llAnimRefs.End(); it != itEnd; ++it) {
                 TUnk7F02496C *pPlaying = it;
                 if (pPlaying->m_iEnded == 0) {
                     pPlaying->m_pNextAnimation = pAnimation;
@@ -164,7 +164,7 @@ TUnk7F02496C *TUnk7F0247A4::PlayAnim(const TPString8 &a_rName, TFLOAT a_fWeight)
 
 TUnk7F02496C *TUnk7F0247A4::Unk7F024B3C(RefList &a_rList, const TPString8 &a_rName)
 {
-    for (RefList::Iterator it = a_rList.Begin(), itEnd = a_rList.End(); it != itEnd; it++) {
+    for (RefList::Iterator it = a_rList.Begin(), itEnd = a_rList.End(); it != itEnd; ++it) {
         if (it->m_pNamedAnimation->m_oName == a_rName)
             return it;
     }
@@ -248,11 +248,11 @@ void TUnk7F0247A4::UpdateAnimations(RefList &a_rList, TFLOAT a_fDeltaTime, TUnk7
                 a_rList.PushBack(pNew);
             }
             pRef->m_pSkeleton->UpdateState();
-            it++;
+            ++it;
             pRef->Remove();
             lbl_80196B68.PushBack(pRef);
         } else {
-            it++;
+            ++it;
         }
     }
 }
@@ -387,13 +387,13 @@ void TUnk7F0247A4::KillAllAnimations(TUnk7F022DFCList &a_rEvents)
 {
     RefList::Iterator it, itEnd;
 
-    for (it = m_llAnimRefs.Begin(), itEnd = m_llAnimRefs.End(); it != itEnd; it++) {
+    for (it = m_llAnimRefs.Begin(), itEnd = m_llAnimRefs.End(); it != itEnd; ++it) {
         it->m_pSkeleton->UpdateState();
         it->Unk7F02470C();
         it->Unk7F024674();
         a_rEvents.Push().Unk7F022E28(1, 0, it->m_pNamedAnimation->m_oName, 0.0f);
     }
-    for (it = m_llOverlayAnimRefs.Begin(), itEnd = m_llOverlayAnimRefs.End(); it != itEnd; it++) {
+    for (it = m_llOverlayAnimRefs.Begin(), itEnd = m_llOverlayAnimRefs.End(); it != itEnd; ++it) {
         it->m_pSkeleton->UpdateState();
         it->Unk7F02470C();
         it->Unk7F024674();
@@ -411,11 +411,11 @@ void TUnk7F0247A4::KillAllAnimations(TUnk7F022DFCList &a_rEvents)
 TBOOL TUnk7F0247A4::IsAllStatic()
 {
     RefList::Iterator it = m_llAnimRefs.Begin(), itEnd = m_llAnimRefs.End();
-    for (; it != itEnd; it++) {
+    for (; it != itEnd; ++it) {
         if (it->HasNamedAnimation() && it->m_pNamedAnimation->m_iUnk10 == 0)
             return TFALSE;
     }
-    for (it = m_llOverlayAnimRefs.Begin(), itEnd = m_llOverlayAnimRefs.End(); it != itEnd; it++) {
+    for (it = m_llOverlayAnimRefs.Begin(), itEnd = m_llOverlayAnimRefs.End(); it != itEnd; ++it) {
         if (it->HasNamedAnimation() && it->m_pNamedAnimation->m_iUnk10 == 0)
             return TFALSE;
     }
@@ -434,7 +434,7 @@ TUnk7F02496C *TUnk7F0247A4::Unk7F0256D4(const TPString8 &a_rName)
 {
     RefList *apLists[2] = { &m_llAnimRefs, &m_llOverlayAnimRefs };
     for (TINT i = 0; i <= 1; i++) {
-        for (RefList::Iterator it = apLists[i]->Begin(), itEnd = apLists[i]->End(); it != itEnd; it++) {
+        for (RefList::Iterator it = apLists[i]->Begin(), itEnd = apLists[i]->End(); it != itEnd; ++it) {
             if (it->HasNamedAnimation()) {
                 if (TPString8() == a_rName)
                     return it;
@@ -447,7 +447,7 @@ TUnk7F02496C *TUnk7F0247A4::Unk7F0256D4(const TPString8 &a_rName)
 void TUnk7F0247A4::Unk7F0257F0()
 {
     RefList::Iterator it;
-    for (it = m_llAnimRefs.Begin(); it != m_llAnimRefs.End(); it++) {
+    for (it = m_llAnimRefs.Begin(); it != m_llAnimRefs.End(); ++it) {
     }
 }
 

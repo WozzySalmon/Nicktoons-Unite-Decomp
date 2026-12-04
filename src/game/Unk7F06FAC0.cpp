@@ -1183,11 +1183,11 @@ void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
     TFadeList::Iterator itEnd;
     itNode = m_oUnk3C4.Begin();
     itEnd = m_oUnk3C4.End();
-    for (; itNode != itEnd; itNode++)
+    for (; itNode != itEnd; ++itNode)
         itNode->m_iUnk10 = 0;
     itNode = m_oUnk3CC.Begin();
     itEnd = m_oUnk3CC.End();
-    for (; itNode != itEnd; itNode++)
+    for (; itNode != itEnd; ++itNode)
         itNode->m_iUnk10 = 0;
 
     TUnk7F063540Hits oHits;
@@ -1230,7 +1230,7 @@ void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
     itNode = m_oUnk3C4.Begin();
     while (itNode != m_oUnk3C4.End()) {
         TUnk7F06FAC0Node *pNode = itNode;
-        itNode++;
+        ++itNode;
         if (pNode->m_iUnk10 == 0) {
             pNode->Remove();
             m_oUnk3D4.PushBack(pNode);
@@ -1248,7 +1248,7 @@ void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
     itNode = m_oUnk3CC.Begin();
     while (itNode != m_oUnk3CC.End()) {
         TUnk7F06FAC0Node *pNode = itNode;
-        itNode++;
+        ++itNode;
         if (pNode->m_iUnk10 == 0) {
             pNode->Remove();
             m_oUnk3D4.PushBack(pNode);
@@ -1259,7 +1259,7 @@ void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
     itNode = m_oUnk3D4.Begin();
     while (itNode != m_oUnk3D4.End()) {
         TUnk7F06FAC0Node *pNode = itNode;
-        itNode++;
+        ++itNode;
         pNode->m_fValue = pNode->m_fValue + a_fDeltaTime;
         if (!(pNode->m_fValue < 1.0f)) {
             pNode->m_pEntity->Unk7F084620(1.0f);

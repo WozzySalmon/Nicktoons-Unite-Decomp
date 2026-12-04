@@ -29,8 +29,8 @@ public:
     virtual TUnk7F0AEBDCNode *Unk7F1B9C6C(); // slot 41
     virtual TBOOL Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
     virtual TFLOAT Unk7F0C35F4(); // slot 62
-    virtual void Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 63
-    virtual TINT Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2); // slot 65
+    virtual TINT Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 63
+    virtual TINT Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 65
     virtual TBOOL Unk67(TVector4 *a_pOut, TINT a_iUnk); // slot 67
 
     // The helpers below keep their addresses: no Toshi decomp has them.

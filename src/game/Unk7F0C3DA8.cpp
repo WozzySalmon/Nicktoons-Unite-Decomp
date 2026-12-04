@@ -103,7 +103,7 @@ TUnk80195AE0::~TUnk80195AE0()
     for (TINT i = 0; i <= 26; i++) {
         T2DList<TUnk7F0C4D4C>::Iterator it = m_aoUnk04[i].Begin();
         T2DList<TUnk7F0C4D4C>::Iterator itEnd = m_aoUnk04[i].End();
-        for (; it != itEnd; it++) {
+        for (; it != itEnd; ++it) {
             if (it->m_pUnk08)
                 delete static_cast<ANTWorldEntity *>(it->m_pUnk08);
         }
@@ -134,7 +134,7 @@ TUnk7F0C4380 *TUnk80195AE0::Unk7F0C4380(TINT a_iType, const TVector4 &a_rVec, co
 
     if (pEnemy == TNULL) {
         T2DList<TUnk7F0C4D4C>::Iterator it;
-        for (it = m_aoUnkDC[a_iType].Begin(); it != m_aoUnkDC[a_iType].End(); it++) {
+        for (it = m_aoUnkDC[a_iType].Begin(); it != m_aoUnkDC[a_iType].End(); ++it) {
             AEnemy *pOut = it->m_pUnk08;
             if ((pOut->m_oUnk3D4.m_Values[0] & 0x40) != 0 && pOut->m_pUnk3F0 != TNULL) {
                 pOut->m_pUnk3F0->Unk7F0C7E1C(pOut);
@@ -177,7 +177,7 @@ void TUnk80195AE0::Unk7F0C4630(AEnemy *a_pEnemy)
     TUnk7F0C4D4C *pFound = TNULL;
     for (TINT i = 0; i <= 26; i++) {
         T2DList<TUnk7F0C4D4C>::Iterator it;
-        for (it = m_aoUnkDC[i].Begin(); it != m_aoUnkDC[i].End(); it++) {
+        for (it = m_aoUnkDC[i].Begin(); it != m_aoUnkDC[i].End(); ++it) {
             if (it->m_pUnk08 == a_pEnemy) {
                 pFound = it;
                 break;
@@ -312,7 +312,7 @@ void TUnk80195AE0::Unk7F0C47C0(TINT a_iValue)
     if (m_iUnk1B4 != a_iValue) {
         for (TINT i = 0; i <= 26; i++) {
             T2DList<TUnk7F0C4D4C>::Iterator it;
-            for (it = ms_pSingleton->m_aoUnkDC[i].Begin(); it != ms_pSingleton->m_aoUnkDC[i].End(); it++)
+            for (it = ms_pSingleton->m_aoUnkDC[i].Begin(); it != ms_pSingleton->m_aoUnkDC[i].End(); ++it)
                 it->m_pUnk08->Unk7F0BFB04(a_iValue);
         }
         m_iUnk1B4 = a_iValue;
@@ -368,7 +368,7 @@ ANTWorldEntity *TUnk80195AE0::Unk7F0C4A30(TINT a_iId)
     ANTWorldEntity *pFound = TNULL;
     for (TINT i = 0; i <= 26; i++) {
         T2DList<TUnk7F0C4D4C>::Iterator it;
-        for (it = m_aoUnk04[i].Begin(); it != m_aoUnk04[i].End(); it++) {
+        for (it = m_aoUnk04[i].Begin(); it != m_aoUnk04[i].End(); ++it) {
             ANTWorldEntity *pEntity = it->m_pUnk08;
             if (pEntity->m_iUnk04 == a_iId) {
                 pFound = it->m_pUnk08 ? pEntity : TNULL;
@@ -386,7 +386,7 @@ ANTWorldEntity *TUnk80195AE0::Unk7F0C4AF8(const TString8 &a_rName)
     ANTWorldEntity *pFound = TNULL;
     for (TINT i = 0; i <= 26; i++) {
         T2DList<TUnk7F0C4D4C>::Iterator it;
-        for (it = m_aoUnk04[i].Begin(); it != m_aoUnk04[i].End(); it++) {
+        for (it = m_aoUnk04[i].Begin(); it != m_aoUnk04[i].End(); ++it) {
             ANTWorldEntity *pEntity = it->m_pUnk08;
             if (pEntity->Unk7F23A12C()->CompareNoCase(a_rName, -1) == 0) {
                 pFound = it->m_pUnk08 ? pEntity : TNULL;

@@ -749,6 +749,62 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `(a_fUpper - a_fLower) * GetFloat()` called with `(0.0f, 100.0f)` keeps the
   `fsubs` of two loaded constants (`TRandom::GetFloatRange`).
 
+## Findings from AEnemyBehaviour
+
+- **Inline constants aren't canonicalised:** `i < m_aTasks.GetCapacity()`
+  (an inline returning 5) keeps `cmpwi 5; bge`; a literal `4 >= i` style
+  compare gives `cmpwi 4; bgt`. GCC 2.95 inlines at the RTL level, after the
+  tree folding that would rewrite the constant.
+- **`T2Array::operator[]`** (a member array behind an inline accessor)
+  computes the array's address first (`addi rB,this,off; slwi; lwzx rD,rB,rI`)
+  and doesn't fold `[n - 1]` into the displacement (`subi; slwi; lwzx`). A
+  plain member array gives `slwi; add; lwz off(r)`. `TUnk80195D14`'s player
+  array is one (`GetPlayer`'s base/index register order).
+- **A struct element with a constructor** makes the containing class's
+  constructor build the array with a counted (`mtctr`/`bdnz`) pointer loop.
+- **`TBitField::IsSet(n)` with a constant bit** compiles to
+  `addi r9,this,0x1c; lwzx r0,r9,rZ`, where rZ is any register already known
+  to be 0 (an `IsA` result after its `beq`, or a loop flag).
+- **`bool b = expr;`** gives `li 1; test; bne; li 0`, and `!b` for a `bool`
+  gives `xori r3,r3,1`. `bool` is 4 bytes with this compiler, so a field
+  read with `lwz` then `xori 1` is a `bool`.
+- **`p->IsA(&X::ms_oClass)`** (TObject's inline) loads the class address into
+  a saved register before the `GetClass` call; `p->GetClass()->IsA(...)`
+  loads it after. `IsExactly` is `GetClass() == &X::ms_oClass`.
+- **An unused postfix `it++`** that returns a copy still stores the old node
+  to a stack temporary; `++it` doesn't. Give iterators both and use the one
+  the original's code shows.
+- **Return order:** `if (p == NULL) return -1; return F(p);` lays out the
+  `F` path first; write the test the other way round for the other order.
+- **A singleton held in a local** before a call whose result indexes it
+  (`TUnk80195D14 *p = ms_pSingleton; p->GetPlayer(F(x))`) is loaded before
+  the call into a saved register; written inline, it is loaded after.
+- **A flag computed in an inline helper** (`return a || helper();` where the
+  helper has its own `TBOOL` local) gets a different register from the same
+  flag as a local of the caller: the two flags' registers swap.
+- **Pointer parameters:** a parameter declared `TINT` and cast to
+  `const TVector4 *` gives a different float register order from a real
+  `const TVector4 *` parameter (the `(TINT)&v` call sites become `&v`).
+- **`v.Negate3(v)`** (Barnyard's two-argument form on the same vector)
+  schedules the preceding copy differently from the one-argument `Negate3()`.
+- **`T *p = a ? a : F();`** into a new local, then `if (p == NULL) return`,
+  keeps one null test that later code can reuse: a base-class conversion of
+  `p` in a loop (`p != q` with `q` of a base type at offset 0x18) reads the
+  saved test from `cr4` (`mfcr`/`mtcrf` in the prologue/epilogue). Writing
+  `if (!a) a = F(); if (!a) return` on the parameter lets GCC thread the
+  first test into the second (`mr.` twice), and the loop tests again.
+- **Stack slots of locals follow declaration order, and a local declared
+  after a statement reuses that statement's freed temporary slot** (same
+  type). Where a local is declared decides the frame layout: in slot 51,
+  `TVector4 vDir = a - b;` right after `*a_pOut = F();` reuses `F`'s return
+  slot, and `vTry`, `vPoint` and `vHit` declared together after `vDir` give
+  the original's 0x100 frame. `x = a + b` into an existing variable takes
+  two copies (temporary, then a copy for `operator=`); `T x = a + b` takes
+  one.
+- **Loop exits:** `if (ok) { ...; return TTRUE; } Mark(); /* next */` puts the
+  success blocks out of line as the original does; `if (!ok) { Mark();
+  continue; }` before the success code moves the failing block instead.
+
 ## Findings from ACalamitous
 
 - **Reading a member vector through a `const T &` local** makes an inlined

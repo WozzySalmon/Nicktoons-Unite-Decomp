@@ -83,7 +83,7 @@ T2GenericDList::Node *ADannyBehaviour::Unk7F1B9280()
                 fMin = fDist;
             }
         }
-        it++;
+        ++it;
     }
     return (T2GenericDList::Node *)pBest;
 }

@@ -568,7 +568,7 @@ void APlayerBehaviour::Unk7F0B1334()
 TBOOL APlayerBehaviour::Unk7F0B192C()
 {
     TINT i = 0;
-    APlayerEntity **ppPlayer = TUnk80195D14::ms_pSingleton->m_apPlayers;
+    APlayerEntity **ppPlayer = TUnk80195D14::ms_pSingleton->m_apPlayers.GetArray();
     do {
         APlayerEntity *pPlayer = *ppPlayer++;
         if (pPlayer != TNULL && (APlayerEntity *)m_pUnk0C != pPlayer) {

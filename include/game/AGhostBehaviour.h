@@ -35,9 +35,9 @@ public:
     virtual TBOOL Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
     virtual TINT Unk7F0C35EC();                     // slot 61
     virtual TFLOAT Unk7F0C35F4();                  // slot 62
-    virtual void Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 63
-    virtual TINT Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2); // slot 65
-    virtual void Unk7F0C1E6C();                     // slot 66
+    virtual TINT Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 63
+    virtual TINT Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 65
+    virtual TBOOL Unk7F0C1E6C(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pUnk3); // slot 66
     // Slot 67: AGhost's slot 179 passes its own arguments on; this ignores them.
     virtual void Unk7F0DA0C4(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector); // slot 67
 
@@ -62,9 +62,5 @@ public:
 inline AGhostBehaviour::~AGhostBehaviour() {}
 inline TFLOAT AGhostBehaviour::Unk7F1B9C14() { return TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnkC; }
 inline TFLOAT AGhostBehaviour::Unk7F0C35F4() { return 1.3f; }
-
-// Functions of other units, called by this one (their names are their
-// addresses until their own code is decompiled).
-void *Unk7F0C1308(TINT a_iUnk) __asm__("fn_7F0C1308");
 
 #endif

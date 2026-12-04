@@ -47,3 +47,8 @@ add_relocations:
 - source: .vmtext:0x7F147734
   type: ha
   target: lbl_8007EB80
+# AEnemy fn_7F0BE5E0: both branches of an if load lbl_8005C71C's @ha into
+# r23 and the shared @l comes after the join, so dtk misses the first one.
+- source: .vmtext:0x7F0BE670
+  type: ha
+  target: lbl_8005C71C

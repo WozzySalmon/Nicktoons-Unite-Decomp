@@ -13423,13 +13423,20 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
 - `ASSeq.h` gained `AnimationInstruction` (type, flags, name at 0x10, loops
   at 0x14), read by slot 76.
 
-## game/AEnemy.cpp (was Unk7F0BC9B8, NonMatching: 73 of 78 match)
+## game/AEnemy.cpp (was Unk7F0BC9B8, NonMatching: 74 of 78 match)
 
 - AEnemy (0x400 bytes, ANTCharEntity at 0x10): the base of every enemy.
   `include/game/AEnemy.h` was rewritten from the code (fields 0x2F8-0x3FC,
   slots 146-178). Its `.rodata` (0x8005C638-0x8005CE40) and `.bss`
   (0x80127C4C-0x80127CC4, six `TPString8Static`s renamed
   `s_strEnemy*`) match byte for byte.
+- Later fixes (with AEnemyBehaviour): `TUnk80195D14::m_apPlayers` became a
+  `T2Array`, which fixed `GetPlayer`'s register order. `Unk7F0BE5E0__6AEnemy`
+  (was fn_7F0BE5E0) then verified once `config.yml` got an `add_relocations`
+  `ha` entry for 0x7F0BE670 (both branches load the same `@ha`; the `@l` is
+  after the join). fn_7F0BE034 is down to 2 instructions: the players
+  singleton load is scheduled before `cmpwi r30,3` instead of after it, with
+  every form tried (the scale read into a `TINT iScale` first fixed the rest).
 - Not matching (they keep their labels): fn_7F0BD818 (slot 33, 349 vs 348:
   the `ref->m_vUnk50 = Unk7F080504()` temporary keeps its address in a
   register, see the TVector4-temporary note in prodg_notes), fn_7F0BE034 and
@@ -13467,3 +13474,44 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   this unit plus AEnemyBehaviour (now `game/AEnemyBehaviour.cpp`, from
   0x7F0C0B18). Two stripped stand-ins supply the two 0.0f words before the
   vtable.
+
+## game/AEnemyBehaviour.cpp (was a class stub, NonMatching: 52 of 54 match)
+
+- AEnemyBehaviour (0x120 bytes, an AAIBehaviour): the parent of the enemy
+  behaviours. `include/game/AEnemyBehaviour.h` was rewritten from the code:
+  slots 47-66, the task history `T2Array<AEnemyBehaviourTask, 5>` at 0xE4
+  (its element has a constructor, so the class constructor builds it with a
+  counted loop), and the line-of-sight collision callback `TUnk8005D1E8`
+  (vtable 0x8005D1E8, created in InitialiseClass into `s_pLOSCallback`).
+- Data: `.rodata` 0x8005CED8-0x8005D250 and `.bss` (ms_oClass) are the
+  unit's and match. `s_pLOSCallback` (0x80197BE0) stays in the original
+  `.sbss`: a range there breaks dtk's link order (the neighbouring `.sbss`
+  words belong to later units). The strings after "bad_alloc" are
+  `""`, "Sandy", "PatrickFace", the `[ERROR]` message, then
+  "TTextureFactoryHAL"/"TTextureResourceHAL": `APatrick.h` is included before
+  `TTextureFactory.h`. APatrick's stand-in for "patrick" was removed (the
+  APatrick constructor's own "patrick" puts it in place there).
+- Not matching: `Unk7F1B91EC` (slot 42, fn_7F0C0CBC, 187 vs 174): the
+  original has one copy of `return a_pEntity->Unk7F084688()` that three paths
+  reach, and the AEnemyBoss test on the `Unk7F080388()` path leaves a
+  `cmpwi r3,0` whose branch was removed late (both outcomes reach the same
+  return). Every natural form gives separate copies or drops the compare.
+  `Unk7F0C2374` (slot 51, 9 of 339 differ): only the saved registers of
+  `a_bUnk2`/`a_bUnk3` and the hoisted `ANTWorldEntity::ms_oClass` address
+  differ.
+- Forms that matched (see prodg_notes "Findings from AEnemyBehaviour"):
+  slot 39 (`Unk7F1B9CA0`) needs its second test in an inline helper
+  (`NeedsNewTarget`); slot 66 takes a real `const TVector4 *`; the copy in
+  `Unk7F0C2D58` is `vBack.Negate3(vBack)`; slot 51 picks the target with
+  `?:` into a new local and declares `vTry`, `vPoint` and `vHit` together
+  after `vDir`.
+- Changes in other units: slots 63/65/66 of the derived behaviours
+  (ASyndicateGrunt, AGhost, ADoomsdayTrooper) now have the base's
+  signatures and return values (slot 63 `TINT`, slot 65 three ints, slot 66
+  `TBOOL (TINT, TINT, const TVector4 *)`); AGoddardISD and ADoomsdayTrooper
+  call `Unk7F0C13B8` through its new mangled name. `TUnk80195D14::m_apPlayers`
+  is a `T2Array<APlayerEntity *, 4>` (callers use `GetArray()` where they
+  took the address). `T2DList::Iterator` has both increments, and the loops
+  use `++it` (the unused postfix copy leaves a stack store that only
+  AEnemyBehaviour's slot 41 has). AGhostPirateSchedule and
+  ADoomsdayTrooperSchedule pass a `TVector4` to slot 51.

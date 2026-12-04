@@ -6,6 +6,7 @@
 #include "toshi/T2DList.h"
 #include "game/TUnk7F0AEBDCNode.h"
 #include "toshi/TVector4.h"
+#include "toshi/TBitField.h"
 
 class ANTWorldEntity;
 class ANTCharEntity;
@@ -119,6 +120,11 @@ public:
     virtual TFLOAT Unk7F1B9C50(); // slot 45
     virtual void *Unk7F1B9C5C(); // slot 46: returns 0
 
+    // Tests bit a_iBit of m_uiUnk1C the way TBitField<32>::IsSet does: the
+    // enemy behaviours read the word through an index register (lwzx with a
+    // register known to hold 0), which a plain mask test doesn't give.
+    TBOOL IsUnk1CSet(TINT a_iBit) const TSTRIPPED;
+
     void Unk7F1B75E4(TFLOAT a_fTime);
     void Unk7F1B8318();
     TBOOL Unk7F1B8344(ANTWorldEntity *a_pEntity);
@@ -143,5 +149,10 @@ public:
     TFLOAT m_fAttackedTimer; // 0xD8
     TFLOAT m_fUnkDC;         // 0xDC
 };
+
+inline TBOOL AAIBehaviour::IsUnk1CSet(TINT a_iBit) const
+{
+    return ((const TBitField<32> *)&m_uiUnk1C)->IsSet(a_iBit);
+}
 
 #endif

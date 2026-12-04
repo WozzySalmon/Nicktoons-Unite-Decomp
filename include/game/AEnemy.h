@@ -128,7 +128,7 @@ public:
 
     void Unk7F0BDD88(void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition);
     void Unk7F0BE034(void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition) __asm__("fn_7F0BE034");
-    void Unk7F0BE5E0() __asm__("fn_7F0BE5E0");
+    void Unk7F0BE5E0();
 
     TUINT8 m_aUnk2F8[8];      // 0x2F8..0x2FF
     // 0x300: bit 0 "Persistant" (slot 148), bits 1 and 2 select the stun

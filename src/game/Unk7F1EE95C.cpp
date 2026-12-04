@@ -122,7 +122,7 @@ void TUnk7F1EE95C::Unk7F1ED944(const TVector4 &a_rcPosition)
             s_oSparkPool.PushBack((TUnk7F1EFFE8 *)pNode);
         } else {
             pParticle->m_vUnk10 = vBase + it->m_vUnk10;
-            it++;
+            ++it;
         }
     }
 }
