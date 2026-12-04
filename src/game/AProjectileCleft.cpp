@@ -149,6 +149,12 @@ void AProjectileCleft::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
     }
 }
 
+void AProjectileCleft::Unk7F17AD10(TFLOAT a_fUnk44, void *a_pUnk40)
+{
+    m_pUnk40 = (ANTWorldEntity *)a_pUnk40;
+    m_fUnk44 = a_fUnk44;
+}
+
 void AProjectileCleft::Unk06()
 {
     if (m_iUnk30 == 0)
@@ -165,12 +171,6 @@ void AProjectileCleft::Unk06()
 void AProjectileCleft::Unk07()
 {
     Unk06();
-}
-
-void AProjectileCleft::Unk7F17AD10(TFLOAT a_fUnk44, void *a_pUnk40)
-{
-    m_pUnk40 = (ANTWorldEntity *)a_pUnk40;
-    m_fUnk44 = a_fUnk44;
 }
 
 TFLOAT AProjectileCleft::UnkStripped() { return -1.0f; }

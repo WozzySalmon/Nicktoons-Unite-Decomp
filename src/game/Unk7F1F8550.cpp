@@ -16,10 +16,6 @@ TUnk80195D88::TUnk80195D88()
 {
 }
 
-TUnk80195D88::~TUnk80195D88()
-{
-}
-
 TUnk7F1F8380 *TUnk80195D88::Unk7F1F85B4(ANTWorldEntity *a_pEntity, TFLOAT a_fValue)
 {
     TUnk7F1F8380 *pFollower = Unk7F1F8804(a_pEntity);
@@ -103,4 +99,8 @@ TUnk7F1F8380 *TUnk80195D88::Unk7F1F8804(ANTWorldEntity *a_pEntity)
             return &m_aoFollowers[i];
     }
     return TNULL;
+}
+
+TUnk80195D88::~TUnk80195D88()
+{
 }

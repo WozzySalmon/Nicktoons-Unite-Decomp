@@ -52,12 +52,6 @@ void AWeaponFlareGun::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 {
 }
 
-void AWeaponFlareGun::Unk7F18B490(TBOOL a_bUnk)
-{
-    m_pUnk18->Unk7F05C010(a_bUnk);
-    AWeapon::Unk7F18B490(a_bUnk);
-}
-
 void AWeaponFlareGun::Unk7F18F8D0(const TVector4 &a_rDirection, const TVector4 *a_pOffset)
 {
     TVector4 vPosition;
@@ -89,4 +83,10 @@ void AWeaponFlareGun::Unk7F18F8D0(const TVector4 &a_rDirection, const TVector4 *
     }
     Unk7F18B524(m_iUnk10, 1);
     Unk7F18B8E0(1, 2, 4);
+}
+
+void AWeaponFlareGun::Unk7F18B490(TBOOL a_bUnk)
+{
+    m_pUnk18->Unk7F05C010(a_bUnk);
+    AWeapon::Unk7F18B490(a_bUnk);
 }

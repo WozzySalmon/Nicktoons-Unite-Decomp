@@ -88,15 +88,15 @@ void AMiniFleabotBehaviour::Unk7F1B7760()
     ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AMiniFleabotSchedule>()->Unk7F1C1548(iSchedule);
 }
 
-TFLOAT AMiniFleabotBehaviour::Unk7F1B9C14()
-{
-    return g_pUnk80195B58->m_pUnk4->m_fUnk0;
-}
-
 void AMiniFleabotBehaviour::Unk7F0C2F40()
 {
     AEnemyBehaviour::Unk7F0C2F40();
     ((AMiniFleabot *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk404 = 1;
+}
+
+TFLOAT AMiniFleabotBehaviour::Unk7F1B9C14()
+{
+    return g_pUnk80195B58->m_pUnk4->m_fUnk0;
 }
 
 TFLOAT AMiniFleabotBehaviour::StrippedNegOne() { return -1.0f; }

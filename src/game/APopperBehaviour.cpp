@@ -14,6 +14,8 @@
 TClass *APopperBehaviour::GetClass() const { return &ms_oClass; }
 TObject *APopperBehaviour::CreateTObject() { return new APopperBehaviour(); }
 TObject *APopperBehaviour::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APopperBehaviour(); }
+void APopperBehaviour::InitialiseClass() {}
+void APopperBehaviour::DeinitialiseClass() {}
 
 APopperBehaviour::APopperBehaviour()
 {
@@ -111,9 +113,6 @@ TBOOL APopperBehaviour::Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3,
 }
 
 TFLOAT APopperBehaviour::UnkStripped() { return -1.0f; }
-
-void APopperBehaviour::InitialiseClass() {}
-void APopperBehaviour::DeinitialiseClass() {}
 
 TClass APopperBehaviour::ms_oClass("APopperBehaviour", &AEnemyBehaviour::ms_oClass,
                                    APopperBehaviour::CreateTObject, APopperBehaviour::CreateTObjectInPlace,
