@@ -80,6 +80,7 @@ public:
     TINT GetCount() __asm__("fn_7F0788A4");
     TINT GetCapacity() __asm__("fn_7F0788AC");
     void Add(const TVector4 &a_rcVector) __asm__("fn_7F0788B4");
+    TVector4 &operator[](TINT a_iIndex) { TVector4 *pVectors = m_aVectors; return pVectors[a_iIndex]; }
 
     TINT m_iCount;                                       // 0x0
     TVector4 m_aVectors[10] __attribute__((aligned(16))); // 0x10
@@ -763,6 +764,64 @@ void Unk7F07802C(TVector4 &a_rvMove, TVector4 a_vNormal, TFLOAT a_fScale)
 extern const TFLOAT g_fUnk801981D4 __asm__("lbl_801981D4");
 extern const TFLOAT g_fUnk801984E0 __asm__("lbl_801984E0");
 extern TFLOAT g_fUnk801959A8 __asm__("lbl_801959A8");
+
+TBOOL ANTCharEntity::Unk7F078188(const TVector4 &a_rcStart, TVector4 &a_rvMove, TUnkRecordArray *a_pHits)
+{
+    TVector4 vOriginal = a_rvMove;
+    TUnk80054338 oFilter(a_pHits);
+    TFLOAT fDist;
+    TVector4 vDir;
+    TVector4 vNormal;
+    TINT iUnk;
+    for (TINT i = 0; i <= 3; i++) {
+        TFLOAT fLength = a_rvMove.Magnitude();
+        if (fLength <= 0.0f)
+            return TFALSE;
+        vDir = a_rvMove;
+        fDist = fLength;
+        vDir.Divide(fLength);
+        oFilter.m_oNormals.Clear();
+        TUnk7F068444 *pHit = (TUnk7F068444 *)TUnk801958E8::GetSingleton()->Unk7F063110(
+            a_rcStart, *Unk7F084640(), vDir, &fDist, &vNormal, 0.0f, &iUnk, m_pUnk20, &oFilter, 0, m_iUnk24, 4);
+        if (pHit == TNULL)
+            return TTRUE;
+        if (oFilter.m_oNormals.GetCount() > 0) {
+            TVector4 vMoveDir = a_rvMove;
+            TBOOL bAllUp = TTRUE;
+            vMoveDir.Normalise();
+            for (TINT j = 0; j < oFilter.m_oNormals.GetCount(); j++) {
+                TVector4 &rNormal = oFilter.m_oNormals[j];
+                if (!(-rNormal.y >= g_fUnk801981D0) && rNormal.Unk7F299154(vMoveDir) < 0.0f) {
+                    bAllUp = TFALSE;
+                    break;
+                }
+            }
+            if (bAllUp == TTRUE) {
+                Unk7F07802C(a_rvMove, TVector4::VEC_NEGY, fLength - fDist);
+            } else {
+                for (TINT k = 0; k < oFilter.m_oNormals.GetCount(); k++) {
+                    TVector4 &rNormal = oFilter.m_oNormals[k];
+                    if (!(-rNormal.y > g_fUnk801981D0) && !(rNormal.Unk7F299154(vMoveDir) >= 0.0f))
+                        Unk7F07802C(a_rvMove, rNormal, fLength - fDist);
+                }
+            }
+        } else {
+            Unk7F07802C(a_rvMove, vNormal, fLength - fDist);
+        }
+        if (!(a_rvMove.Unk7F299154(vOriginal) > g_cvCollisionOscillateDot.m_fValue))
+            return TFALSE;
+        if (a_pHits)
+            a_pHits->Unk7F077F10(pHit, vNormal, oFilter.m_strGroup);
+    }
+    TFLOAT fLength = a_rvMove.Magnitude();
+    if (!(fLength > 0.0f))
+        return TFALSE;
+    vDir = a_rvMove;
+    fDist = fLength;
+    vDir.Divide(fLength);
+    return TUnk801958E8::GetSingleton()->Unk7F063110(a_rcStart, *Unk7F084640(), vDir, &fDist, &vNormal, 0.0f, &iUnk,
+                                                     m_pUnk20, &oFilter, 0, m_iUnk24, 4) == TNULL;
+}
 
 TVector4 ANTCharEntity::Unk7F0777E4(TVector4 a_vMove, TVector4 &a_rvPosition, TUnkRecordArray *a_pHits)
 {
