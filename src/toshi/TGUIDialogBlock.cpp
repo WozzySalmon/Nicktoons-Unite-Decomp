@@ -57,9 +57,9 @@ TBOOL TGUIDialogBlock::Save(PPropertyWriter *a_pWriter)
             return TFALSE;
 
         PProperties oProperties;
-        if (it->m_oUnk10.Size() != 0) {
+        if (it->m_oSkuFunction.Size() != 0) {
             oProperties.AddProperty(s_strSkuFunction.m_oString,
-                                    PPropertyValue(it->m_oUnk10.MakeFunctionString(
+                                    PPropertyValue(it->m_oSkuFunction.MakeFunctionString(
                                         TMinterm::ms_aEnglishOpNames, pManager->GetSkuArray())));
         }
         it->m_pWidget->Serialise(&oProperties);

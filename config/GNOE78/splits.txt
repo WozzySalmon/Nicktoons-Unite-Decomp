@@ -3773,10 +3773,13 @@ toshi/TGUILayoutManager.cpp:
 	.bss        start:0x8012DF38 end:0x8012DF68
 	.sdata      start:0x80195F68 end:0x80195F70
 
-game/Unk7F263650.cpp:
+game/TGUIManager.cpp:
 	.vmtext     start:0x7F263650 end:0x7F265318
 	.ctors      start:0x7F3150D8 end:0x7F3150DC
 	.dtors      start:0x7F315984 end:0x7F315988
+	.rodata     start:0x800AAF68 end:0x800AB0C0
+	.bss        start:0x8012DF68 end:0x8012DFC8
+	.sdata      start:0x80195F70 end:0x80195F78
 
 toshi/TGUIMemory.cpp:
 	.vmtext     start:0x7F265318 end:0x7F26546C

@@ -27,6 +27,15 @@ public:
     // zeroing loop in TGUIDialogBlock::Load confirms it).
     TMinterm() : m_uiMask(0), m_uiValue(0) {}
 
+    // Copies one word after the other (the copies of TSumOfMinterms in
+    // TGUIManager load and store each word in turn).
+    TMinterm &operator=(const TMinterm &a_rOther)
+    {
+        m_uiMask = a_rOther.m_uiMask;
+        m_uiValue = a_rOther.m_uiValue;
+        return *this;
+    }
+
     // Appends the term as text ("true", or the variables joined by "and").
     void MakeFunctionString(TString8 &a_rOutString, const TCHAR *const *a_ppOpNames,
                             const TArray<TPString8> &a_rcVarNames) const;

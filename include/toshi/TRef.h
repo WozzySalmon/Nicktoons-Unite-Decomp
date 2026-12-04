@@ -10,10 +10,12 @@ template <class T>
 class TRef {
 public:
     TRef() { m_pPtr = TNULL; }
+    // Stores the pointer and counts it, with no compare (TGUIManager's
+    // constructor; the copy constructor compares, as in ATimmyWeapon).
     explicit TRef(T *a_pPtr)
     {
-        m_pPtr = TNULL;
-        Create(a_pPtr);
+        m_pPtr = a_pPtr;
+        Increment();
     }
     TRef(const TRef &a_rOther)
     {

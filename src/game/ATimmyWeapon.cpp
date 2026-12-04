@@ -36,11 +36,6 @@ void ATimmyWeapon::Unk7F18AFC4(void *a_pObj)
         s_pUnk->Unk7F0218E8(a_pObj);
 }
 
-static inline TRef<AModelInstance> MakeModelRef(AModelInstance *a_pModel)
-{
-    return TRef<AModelInstance>(a_pModel);
-}
-
 void ATimmyWeapon::Unk7F18AFF0(AAnimatableObject *a_pData, TPString8 *a_pName, TBOOL a_bFlag)
 {
     ANamedAnimationSet *pSet = a_pData->m_oUnk18.GetNamedAnimationSet();
@@ -50,7 +45,7 @@ void ATimmyWeapon::Unk7F18AFF0(AAnimatableObject *a_pData, TPString8 *a_pName, T
     TUnk7F023748 oVec;
     oVec.m_oVec.w = 1.0f;
     oVec.m_iUnk10 = a_bFlag;
-    pObj->Unk7F02322C(a_pName, MakeModelRef(a_pData->GetModelInstance())->Unk7F05BBAC(), oVec);
+    pObj->Unk7F02322C(a_pName, a_pData->GetModelRef()->Unk7F05BBAC(), oVec);
 
     pSet->Unk7F023B34(pObj);
 }

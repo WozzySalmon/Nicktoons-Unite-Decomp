@@ -128,7 +128,7 @@ TBOOL AGUISystem::Init()
     m_oFocusChangeListener.Connect(&m_pScreen->m_oFocusChangeEmitter, this, OnFocusChange, 0);
     m_oScreenPaintListener.Connect(&m_pScreen->m_oScreenPaintEmitter, this, OnScreenPaint, -0x8000);
     m_pInputContext->SetScreen(m_pScreen);
-    pManager->AddScreen(m_pScreen);
+    pManager->AddScreenInstance(m_pScreen);
 
     for (TINT i = 0; i < 2; i++) {
         TViewport *pViewport = new TViewport(TTRUE);

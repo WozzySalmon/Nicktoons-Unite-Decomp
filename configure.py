@@ -897,6 +897,7 @@ config.libs = [
             Object(Matching, "game/Unk7F02FE88.cpp"),
             Object(Matching, "game/AGUIAudioContext.cpp"),
             Object(NonMatching, "game/TGUIScreen.cpp"),
+            Object(Matching, "game/TGUIManager.cpp"),
             Object(NonMatching, "game/TGUIStyle.cpp"),
             Object(NonMatching, "game/AAIBehaviour.cpp"),
             Object(NonMatching, "game/ADoomsdayTrooper.cpp"),

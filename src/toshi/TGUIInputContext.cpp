@@ -75,7 +75,7 @@ void TGUIInputContext::UpdateStatusDisplay()
     if (!pWidget)
         return;
 
-    TGUIActionMap *pActionMap = TGUIManager::GetSingleton()->m_pActionMap;
+    TGUIActionMap *pActionMap = &TGUIManager::GetSingleton()->m_oActionMap;
     TGUIWidgetInfo *pInfo = (TGUIWidgetInfo *)pWidget->GetWidgetInfo();
     TUINT uiActions = pInfo->m_uiActions;
 

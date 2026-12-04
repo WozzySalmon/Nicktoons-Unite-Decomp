@@ -95,6 +95,14 @@ When replacing a stub with real source:
 - Under `-frepo`, it is emitted in the first unit that uses it (normally the
   class's own unit): give that unit its 4-byte `.sdata` range in `splits.txt`
   and `tools/prodg_cc.py` emits it there.
+- The `-frepo` instance comes after the file's own data. When the original's
+  `.sdata` has the pointer first (TGUIManager: the pointer, then the file's
+  `static TBOOL` init flag), define it with an explicit specialisation above
+  the file's statics: `template <> TGUIManager *TSingleton<TGUIManager>::ms_pSingleton = TNULL;`.
+- A class with `TObject`, `TRefCounted` and `TSingleton` bases (TGUIManager)
+  has the count at 0x4 and the empty singleton base at 0x8: the constructor
+  stores 0 at 0x4 and the singleton pointer before the vtable; the destructor
+  clears the pointer and then stores -1 at 0x4.
 
 ## `.rodata` boundaries and `"bad_alloc"`
 
@@ -124,6 +132,11 @@ Every counted model pointer is a `TRef<AModelInstance>` (`include/toshi/TRef.h`)
   subclasses use `TObject`'s virtual `Delete()` (vtable slot 1, no null check).
 - Copy assignment re-reads the source `TRef`'s pointer after releasing the old
   one (`AWeaponWaterSpray`'s `fn_7F19C988`).
+- `TRef(T *)` stores the pointer and counts it with no compare (the
+  `TRef<PPropertyBlock>(new TGUITextureBlock())` arguments of TGUIManager's
+  constructor); the copy constructor sets null and then compares, as the
+  assignment does (ATimmyWeapon copies the model `TRef` with `GetModelRef()`).
+  A `TRef` passed by value is destroyed by the called function.
 - Declare counted model members as `TRef<AModelInstance> m_pX;` and assign
   `m_pX = p;` / `m_pX = TNULL;` rather than manual refcounting.
 - Bone positions: when the original's frame has the bone matrix, then the

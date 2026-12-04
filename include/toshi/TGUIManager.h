@@ -1,83 +1,140 @@
 #ifndef TOSHI_TGUIMANAGER_H
 #define TOSHI_TGUIMANAGER_H
 
+#include "toshi/TArray.h"
+#include "toshi/TEvent.h"
 #include "toshi/TGUIActionMap.h"
 #include "toshi/TGUIWidget.h"
 #include "toshi/TNodeList.h"
+#include "toshi/TPString8.h"
+#include "toshi/TRef.h"
+#include "toshi/TRefCounted.h"
+#include "toshi/TSingleton.h"
+#include "toshi/TString16.h"
 #include "toshi/TSumOfMinterms.h"
 
+class PPropertyBlock;
+class PPropertyReader;
+class PPropertyReaderParseError;
+class PPropertyWriter;
 class TGUIComponentInfo;
+class TGUIFont;
+class TGUILayoutInfo;
+class TGUIScreen;
+class TGUISoundFactory;
 class TGUIStyle;
 class TGUITextureFactory;
 class TGUITextureSection;
-class TGUIWidgetInfo;
-class TGUISoundFactory;
-class TGUIScreen;
+struct TGUIWidgetInfo;
 
-// The parts of TGUIManager (a singleton, as in OpenBarnyard's
-// TGUI/TGUIManager.h) used by the style and dialog blocks. None of these
-// functions is decompiled yet, so they keep their addresses. The two lists are at the same
-// offsets as in OpenBarnyard (0x2C and 0x5C).
-class TGUIManager : public TObject {
+// The owner of the GUI definitions (OpenBarnyard's TGUI/TGUIManager.h, a
+// singleton): its property reader loads the .gui files with the definition
+// blocks it registers, and it keeps the styles, top-level widgets, screens
+// and texture sections those files declare. The widget, component and layout
+// classes register themselves in its static class lists. The code is in
+// src/game/TGUIManager.cpp. The fonts are T2GUIFontManager's (this game has
+// no font block or font list), and the definition-file loaders were stripped
+// (their messages are still in the unit's .rodata).
+class TGUIManager : public TObject, public TRefCounted, public TSingleton<TGUIManager> {
+    TDECLARE_CLASS();
+
 public:
-    struct TopLevelInfo : public TNodeList<TopLevelInfo>::TNode {
-        TGUIWidget *m_pWidget;          // 0xC
-        TSumOfMinterms m_oUnk10;        // 0x10
+    // A runtime error, thrown by the error emitter (OpenBarnyard's
+    // RuntimeError).
+    struct RuntimeError {
+        RuntimeError(const TString16 &a_rcTitle, const TString16 &a_rcMessage)
+            : m_strTitle(a_rcTitle), m_strMessage(a_rcMessage)
+        {
+        }
+
+        TString16 m_strTitle;   // 0x0
+        TString16 m_strMessage; // 0xC
     };
 
-    static TGUIManager *GetSingleton() { return ms_pSingleton; }
+    // A top-level widget of a [dialog] block and the block's SKU condition
+    // ("skufunction").
+    struct TopLevelInfo : public TNodeList<TopLevelInfo>::TNode {
+        TopLevelInfo(TGUIWidget *a_pWidget, const TSumOfMinterms &a_rcSkuFunction)
+            : m_pWidget(a_pWidget), m_oSkuFunction(a_rcSkuFunction)
+        {
+        }
 
-    // The widget classes and the named styles (fn_7F26421C and fn_7F264278
-    // return the found object, TNULL when there is none).
-    TGUIWidgetInfo *FindWidgetClass(const TPString8 &a_rName) __asm__("fn_7F26421C");
-    TGUIStyle *FindStyleInstance(const TPString8 &a_rName) __asm__("fn_7F264278");
-    // The widgets using a style (fn_7F264AE0).
-    TNodeList<TopLevelInfo> *FindStyleReferences(const TGUIStyle *a_pStyle) __asm__("fn_7F264AE0");
+        TGUIWidget *m_pWidget;         // 0xC
+        TSumOfMinterms m_oSkuFunction; // 0x10
+    };
 
-    // Registers a widget class's description (the widget classes' static
-    // initialisers call it; the code is in another unit).
-    static void AddWidgetClass(TGUIWidgetInfo *a_pInfo) __asm__("fn_7F264CC4");
+    TGUIManager();
+    virtual ~TGUIManager();
 
-    // Registers a component class's description (OpenBarnyard's
-    // TGUIManager::AddComponentClass; the code is in another unit).
-    static void AddComponentClass(TGUIComponentInfo *a_pInfo) __asm__("fn_7F264CF4");
+    void AddDefinitionBlock(TRef<PPropertyBlock> a_pBlock);
 
-    // OpenBarnyard's error reports: one message, or a class name and a
-    // message. Both are in another unit and keep their addresses.
-    static void Error(const TString8 &a_rcMessage) __asm__("fn_7F264E5C");
-    static void Error(const TString8 &a_rcClass, const TString8 &a_rcMessage)
-        __asm__("fn_7F264D24");
-    static TGUIManager *ms_pSingleton __asm__("lbl_80195F70");
+    // The texture factory's ID of a texture.
+    TINT16 FindTexture(const TPString8 &a_rcName);
+    TGUITextureSection *FindTextureSection(const TPString8 &a_rcName);
+    // The font T2GUIFontManager has with that name.
+    TGUIFont *FindFont(const TPString8 &a_rcName);
+    TGUIStyle *FindStyleInstance(const TPString8 &a_rName);
+    void AddStyleInstance(TGUIStyle *a_pStyle);
+    void AddTopLevelInstance(TGUIWidget *a_pWidget, TSumOfMinterms &a_rSkuFunction);
+    // Shows a screen and adds it to the screens.
+    void AddScreenInstance(TGUIScreen *a_pScreen);
+    TGUITextureSection *AddTextureSection(TGUITextureSection *a_pSection);
 
-    TGUISoundFactory *GetSoundFactory() { return m_pSoundFactory; }
+    // Deletes the screens, the top-level widgets, the styles, the texture
+    // sections and the fonts.
+    void DeleteAllInstances();
+    void DeleteAllStyleInstances();
+    // Deletes the widgets, then the top-level entries.
+    void DeleteAllTopLevelInstances();
+    void DeleteAllScreenInstances();
+    void DeleteAllTextureSections();
+    void DeleteAllFonts();
 
-    void AddStyleInstance(TGUIStyle *a_pStyle) __asm__("fn_7F2643A0");
-    TNodeList<TGUIStyle> *GetStyleInstanceList() __asm__("fn_7F26495C");
+    TNodeList<TGUIStyle> *GetStyleInstanceList();
+    TNodeList<TopLevelInfo> &GetTopLevelInstanceList();
+    TNodeList<TGUITextureSection> *GetTextureSectionList();
+    TArray<TPString8> &GetSkuArray();
+    void SetTextureFactory(TGUITextureFactory *a_pFactory);
+    void SetSoundFactory(TGUISoundFactory *a_pFactory);
+    TGUITextureFactory *GetTextureFactory();
+    TGUISoundFactory *GetSoundFactory();
 
-    TNodeList<TopLevelInfo> &GetTopLevelInstanceList() __asm__("fn_7F264964");
-    TArray<TPString8> &GetSkuArray() __asm__("fn_7F264974");
-    void AddTopLevelInstance(TGUIWidget *a_pWidget, TSumOfMinterms &a_rSkuFunction)
-        __asm__("fn_7F2643D0");
+    // The widgets (with their top-level entry's SKU condition) using a
+    // style: a new list that the caller deletes.
+    TNodeList<TopLevelInfo> *FindStyleReferences(const TGUIStyle *a_pStyle);
 
-    // The texture-section parts, as in OpenBarnyard (TGUIManager.h). The
-    // list is at 0x48 in this game, m_pTextureFactory at 0x14.
-    TINT16 FindTexture(const TPString8 &a_rcName) __asm__("fn_7F2642D0");
-    TGUITextureSection *FindTextureSection(const TPString8 &a_rcName) __asm__("fn_7F264308");
-    // OpenBarnyard's FindFont (the [font] blocks' fonts).
-    class TGUIFont *FindFont(const TPString8 &a_rcName) __asm__("fn_7F264360");
-    void AddTextureSection(TGUITextureSection *a_pSection) __asm__("fn_7F264568");
-    TNodeList<TGUITextureSection> *GetTextureSectionList() __asm__("fn_7F26496C");
-    TGUITextureFactory *GetTextureFactory() __asm__("fn_7F26498C");
-    // Setters of the factories at 0x14 and 0x18 (game/AGUISystem.cpp).
-    void SetTextureFactory(TGUITextureFactory *a_pFactory) __asm__("fn_7F26497C");
-    void SetSoundFactory(TGUISoundFactory *a_pFactory) __asm__("fn_7F264984");
-    // Shows a screen and links it in the manager's list of screens at 0x38.
-    void AddScreen(TGUIScreen *a_pScreen) __asm__("fn_7F264500");
+    static void AddWidgetClass(TGUIWidgetInfo *a_pInfo);
+    // (Static in OpenBarnyard.)
+    TGUIWidgetInfo *FindWidgetClass(const TPString8 &a_rName);
+    static void AddComponentClass(TGUIComponentInfo *a_pInfo);
 
-    TUINT8 m_aUnk04[0x14];       // 0x4..0x17
-    TGUISoundFactory *m_pSoundFactory; // 0x18
-    TUINT8 m_aUnk1C[0x54];      // 0x1C..0x6F
-    TGUIActionMap *m_pActionMap; // 0x70
+    // Report a runtime error: print it and throw it with the error emitter.
+    static void Error(const TString8 &a_rcMessage);
+    static void Error(const TString8 &a_rcTitle, const TString8 &a_rcMessage);
+
+private:
+    // The reader's parse errors.
+    static TBOOL OnReaderError(TGUIManager *a_pManager, PPropertyReader *a_pReader,
+                               PPropertyReaderParseError *a_pError);
+
+public:
+    PPropertyReader *m_pReader;                       // 0xC
+    PPropertyWriter *m_pWriter;                       // 0x10: never created
+    TGUITextureFactory *m_pTextureFactory;            // 0x14
+    TGUISoundFactory *m_pSoundFactory;                // 0x18
+    TNodeList<TGUIStyle> m_oStyles;                   // 0x1C
+    TNodeList<TopLevelInfo> m_oTopLevelInstances;     // 0x2C
+    TNodeList<TGUIWidget> m_oScreens;                 // 0x3C
+    TNodeList<TGUITextureSection> m_oTextureSections; // 0x4C
+    TArray<TPString8> m_aSkus;                        // 0x5C
+    TGUIScreen *m_pUnk6C;                             // 0x6C: JPOG's default screen?
+    TGUIActionMap m_oActionMap;                       // 0x70
+    TGenericListener m_oReaderListener;               // 0x104
+    TGenericEmitter m_oErrorEmitter;                  // 0x118
+
+    static TNodeList<TGUIWidgetInfo> ms_oWidgetClassList;
+    static TNodeList<TGUILayoutInfo> ms_oLayoutClassList;
+    static TNodeList<TGUIComponentInfo> ms_oComponentClassList;
 };
 
 #endif

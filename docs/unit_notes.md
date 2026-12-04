@@ -13159,3 +13159,25 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
 - TUnk8019599C fields: Object4C 0x20-0x34 (the three attacks' reach and aim
   angle), Inner 0xE8/0xF4/0xF8/0xFC (shot speed, height, ground search,
   height above ground), Entry 0x14/0x18 as floats (the shot range).
+
+## game/TGUIManager.cpp (was Unk7F263650, Matching)
+
+- OpenBarnyard's TGUIManager (TObject, TRefCounted, TSingleton; 0x124): the
+  reader and its parse-error listener, five definition blocks (no font
+  block), styles 0x1C, top-level dialogs 0x2C, screens 0x3C, texture
+  sections 0x4C, SKUs 0x5C, an unknown pointer 0x6C, the action map
+  embedded at 0x70 (TGUIScreen and TGUIInputContext now use `m_oActionMap`),
+  listener 0x104, error emitter 0x118. FindFont and DeleteAllFonts go to
+  T2GUIFontManager. LoadDefinitionFile is stripped (TSTRIPPED stand-in for
+  its two messages). Error(message)'s title is a narrow `""`.
+- fn_7F263F70 / fn_7F263FA4 (create and delete the manager, called by
+  AApplication) keep their labels; so do the three file-static callbacks
+  (AApplication has callbacks with the same names).
+- Matching shapes: loops declare the iterator before the end iterator;
+  FindStyleReferences takes `TopLevelInfo *pInfo = it;` (the original keeps
+  it in a register across the copy); the SKU copies need `TArray::operator=`
+  (free, then copy like the copy constructor), an explicit
+  `TSumOfMinterms::operator=` (the implicit one isn't inlined) and a
+  member-by-member `TMinterm::operator=`; FindFont reads the name through
+  `TPString8`'s `const TString8 *` conversion; FindWidgetClass is a member
+  (the name is in r4), unlike OpenBarnyard's static one.

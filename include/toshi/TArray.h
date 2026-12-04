@@ -61,6 +61,21 @@ public:
             *(T *)(i * sizeof(T) + (TUINT)m_pData) = *(const T *)(i * sizeof(T) + (TUINT)a_rOther.m_pData);
     }
 
+    // Frees the data and copies the other array as the copy constructor does
+    // (TGUIManager::FindStyleReferences's TSumOfMinterms).
+    TArray &operator=(const TArray &a_rOther)
+    {
+        if (m_pData)
+            delete[] m_pData;
+        m_iNumElements = a_rOther.Size();
+        m_iGrowSize = a_rOther.GetGrowSize();
+        m_iNumAllocElements = a_rOther.Size();
+        m_pData = new T[m_iNumAllocElements];
+        for (TINT i = 0; i < m_iNumElements; i++)
+            *(T *)(i * sizeof(T) + (TUINT)m_pData) = *(const T *)(i * sizeof(T) + (TUINT)a_rOther.m_pData);
+        return *this;
+    }
+
     // delete[]: for an element type with a destructor GCC destroys the
     // elements and frees the block from its count in front
     // (ALoadTimeProfiler's TArray<TString8>); for the others it is TFree.

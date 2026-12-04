@@ -529,7 +529,7 @@ void TGUIScreen::DoRolloverUpdate()
 
 TBOOL TGUIScreen::NotifyInputEvent(TInputInterface::InputEvent *a_pEvent)
 {
-    TUINT uiActions = TGUIManager::GetSingleton()->m_pActionMap->FindMapping(a_pEvent->m_iDoodad);
+    TUINT uiActions = TGUIManager::GetSingleton()->m_oActionMap.FindMapping(a_pEvent->m_iDoodad);
     TGUIInputManager *pManager = *(TGUIInputManager **)Unk7F0060D4(&m_iInputManagerTop);
     if (uiActions & Action_PointerMove) {
         TBOOL bResult = pManager->DoPointerMove(a_pEvent, uiActions);
