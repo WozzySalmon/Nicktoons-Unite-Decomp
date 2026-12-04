@@ -44,12 +44,14 @@ public:
 
     virtual void Unk7F1505B0(); // slot 84
     virtual void Unk7F150928() {} // slot 85
+    // Not verified yet: the original's symbol names (APropTrampPlatform's
+    // linked vtable refers to them).
     virtual void Unk7F14F90C(TUnk7F15000C a_oPos1, TUnk7F15000C a_oPos2,
-                             TFLOAT a_fDeltaTime); // slot 86
+                             TFLOAT a_fDeltaTime) __asm__("Unk7F14F90C__13APropPlatformG8TVector4T1f"); // slot 86
     virtual TBOOL Unk7F15000C(TUnk7F15000C a_oPos1, TUnk7F15000C a_oPos2,
                               TVector4 *a_pVector, TFLOAT a_fUnk); // slot 87
     virtual void Unk7F14FEEC(const TVector4 &a_rVec1, const TVector4 &a_rVec2,
-                             TVector4 *a_pOut, TFLOAT a_fStep); // slot 88
+                             TVector4 *a_pOut, TFLOAT a_fStep) __asm__("Unk7F14FEEC__13APropPlatform"); // slot 88
     // fn_7F0D43AC reads the other entity in r4.
     virtual void Unk7F15092C(ANTWorldEntity *a_pEntity) {} // slot 89
 
