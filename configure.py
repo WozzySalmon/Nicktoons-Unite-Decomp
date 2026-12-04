@@ -602,7 +602,7 @@ config.libs = [
             Object(Matching, "game/AFlyThroughState.cpp"),
             Object(NonMatching, "game/ABoxGhost.cpp"),
             Object(Matching, "game/ACrystalIce.cpp"),
-            Object(NonMatching, "game/ACrystalCentre.cpp"),
+            Object(Matching, "game/ACrystalCentre.cpp"),
             Object(Matching, "game/ACrystalFire.cpp"),
             Object(Matching, "game/ADoodleBobSchedule.cpp"),
             Object(NonMatching, "game/AGhostGeneric.cpp"),

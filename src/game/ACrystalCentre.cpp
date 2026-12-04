@@ -49,18 +49,13 @@ void ACrystalCentre::Unk7F1FB784(const TVector4 &a_rUnk1, const TVector4 &a_rUnk
         AParticle *pObj = m_pUnk1E4->Unk7F233D80();
         if (pObj != 0) {
             TVector4 v = a_rUnk1;
-            v.w += -0.02f;
-            TVector4 *pV = &v;
-            pObj->m_vUnk10 = *pV;
+            v.y += -0.02f;
+            pObj->m_vUnk10 = v;
 
             m_mtx1A0.Unk7F2933F8(a_rUnk2, TVector4::VEC_POSX);
             TFLOAT fScale = lbl_801984D0;
             m_mtx1A0.Unk7F293358(fScale * ARandom::GetSingleton()->m_oRandom.GetFloat());
-
-            m_mtx1A0.m_f41 = pV->x;
-            m_mtx1A0.m_f44 = pV->w;
-            m_mtx1A0.m_f43 = pV->z;
-            m_mtx1A0.m_f42 = pV->y;
+            m_mtx1A0.SetTranslation(v);
             pObj->m_pUnk6C = &m_mtx1A0;
         }
     }
@@ -108,11 +103,7 @@ void ACrystalCentre::Unk7F082B5C(TFLOAT a_fTime)
         TFLOAT fScaled = pObj100->m_fUnk38;
         TMath::Clip(fScaled, lbl_80198460, 1.0f);
         fScaled *= m_fUnk190;
-        TVector4 *pDest = &m_oUnkD0.m_vUnk10;
-        pDest->y = fScaled;
-        pDest->x = fScaled;
-        pDest->z = fScaled;
-        pDest->w = 1.0f;
+        m_oUnkD0.m_vUnk10.Set(fScaled, fScaled, fScaled, 1.0f);
     }
     ANTWorldEntity::Unk7F082B5C(a_fTime);
 }
