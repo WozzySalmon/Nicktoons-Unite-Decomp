@@ -18,12 +18,6 @@ class AProjectileFleabotBomb : public AProjectile {
 
 public:
     AProjectileFleabotBomb();
-    // Makes the bomb follow one of its owner's bones (AMiniFleabot::Unk7F07C2F0).
-    void FollowBone(TINT a_iBone)
-    {
-        m_iUnk50 = 1;
-        m_iUnk54 = a_iBone;
-    }
     virtual ~AProjectileFleabotBomb();
 
     virtual void Unk03(TFLOAT a_fDeltaTime);
@@ -33,7 +27,9 @@ public:
     virtual TFLOAT Unk08();
 
     void Unk7F181800(const TVector4 &a_rUnk20);
-    TFLOAT UnkStripped(TFLOAT a_fValue) TSTRIPPED;
+    // Stand-in for a function the original's linker removed. Its -1.0
+    // constant stays in .rodata before the vtable.
+    TSTRIPPED TFLOAT StrippedNegOne();
 
     ANTWorldEntityAnimated *m_pOwner40; // 0x40
     AParticleSystemGeneric *m_pUnk44;             // 0x44: the particle effect

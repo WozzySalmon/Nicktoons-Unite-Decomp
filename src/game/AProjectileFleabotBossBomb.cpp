@@ -189,6 +189,9 @@ void AProjectileFleabotBossBomb::Unk03(TFLOAT a_fDeltaTime)
             m_pUnk5C->m_vUnk20 = m_vUnk10;
 
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
+        // A variable in the original, as in AProjectileGruntBomb (where the
+        // mask depends on the owner): a literal loads in a different order.
+        TINT iMask = -0x93;
         TUnk7F063540Hits oHits;
         oHits.m_iCount = 0;
         TUnk7F0649Hit *pHit = oHits.m_aHits;
@@ -202,7 +205,7 @@ void AProjectileFleabotBossBomb::Unk03(TFLOAT a_fDeltaTime)
         }
 
         TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)TUnk801958E8::ms_pSingleton->Unk7F063540(
-            vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk20, TNULL, 0, -0x93, lbl_80198068);
+            vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk20, TNULL, 0, iMask, lbl_80198068);
         if (pResult) {
             TVector4 vSound = vStart + vDirection * fDistance;
             ASoundManager::ms_pSingleton->Unk7F03CE84(0x10A, *(const TVector3 *)&vSound, -1.0f);
@@ -244,3 +247,4 @@ void AProjectileFleabotBossBomb::Unk03(TFLOAT a_fDeltaTime)
         m_oUnk60.Unk7F1E18F0();
 }
 
+TFLOAT AProjectileFleabotBossBomb::StrippedNegOne() { return -1.0f; }

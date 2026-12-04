@@ -179,6 +179,9 @@ void AProjectileFleabotBomb::Unk03(TFLOAT a_fDeltaTime)
             m_pUnk5C->m_vUnk20 = m_vUnk10;
 
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
+        // A variable in the original, as in AProjectileGruntBomb (where the
+        // mask depends on the owner): a literal loads in a different order.
+        TINT iMask = -0x93;
         TUnk7F063540Hits oHits;
         oHits.m_iCount = 0;
         TUnk7F0649Hit *pHit = oHits.m_aHits;
@@ -192,7 +195,7 @@ void AProjectileFleabotBomb::Unk03(TFLOAT a_fDeltaTime)
         }
 
         TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)TUnk801958E8::ms_pSingleton->Unk7F063540(
-            vStart, vDirection, fDistance, &oHits, m_pOwner40->m_pUnk20, TNULL, 0, -0x93, lbl_80198068);
+            vStart, vDirection, fDistance, &oHits, m_pOwner40->m_pUnk20, TNULL, 0, iMask, lbl_80198068);
         if (pResult) {
             TVector4 vSound = vStart + vDirection * fDistance;
             ASoundManager::ms_pSingleton->Unk7F03CE84(0x10A, *(const TVector3 *)&vSound, -1.0f);
@@ -209,7 +212,7 @@ void AProjectileFleabotBomb::Unk03(TFLOAT a_fDeltaTime)
             }
 
             TVector4 vBack = vDirection;
-            vBack.Negate3();
+            vBack.Set(-vBack.x, -vBack.y, -vBack.z, vBack.w);
             TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F70, vSound, vBack, TTRUE);
 
             TUnk7F063540HitsIterator oIt(0, (TUnk7F063540Hits *)TNULL);
@@ -235,9 +238,4 @@ void AProjectileFleabotBomb::Unk03(TFLOAT a_fDeltaTime)
 
 // The original has a function here that nothing calls, so the linker left it
 // out: its constants, -1.0f and 0.0f, stayed in .rodata before the vtable.
-TSTRIPPED TFLOAT AProjectileFleabotBomb::UnkStripped(TFLOAT a_fValue)
-{
-    if (a_fValue > 0.0f)
-        return -1.0f;
-    return 0.0f;
-}
+TFLOAT AProjectileFleabotBomb::StrippedNegOne() { return -1.0f; }

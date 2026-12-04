@@ -22,7 +22,7 @@
 extern TPString8 lbl_80196F68;
 extern TPString8 lbl_80197070;
 extern TPString8 lbl_80197074;
-extern TINT lbl_80198068;
+extern const TUINT32 lbl_80198068;
 extern const TFLOAT lbl_801984C8;
 
 TDEFINE_CLASS(AProjectileGruntBomb, AProjectile, 0x10000, 16);
@@ -143,6 +143,12 @@ void AProjectileGruntBomb::Unk06()
     m_iUnk50 = 0;
 }
 
+// The shadow is showing (it holds a particle).
+static inline TBOOL HasParticle(const TUnk7F1E16F0 &a_rShadow)
+{
+    return a_rShadow.m_pUnk8 != TNULL;
+}
+
 void AProjectileGruntBomb::Unk03(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk30 == 0)
@@ -154,24 +160,20 @@ void AProjectileGruntBomb::Unk03(TFLOAT a_fDeltaTime)
             m_fUnk58 = 1.0f;
 
         TMatrix44 oMatrix;
-        {
-            TRef<AModelInstance> oModel(m_pUnk40->m_pAnimD0->GetModelInstance());
-            oModel->Unk7F05C25C(m_iUnk54, oMatrix);
-        }
-        m_vUnk10 = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
-
-        for (TINT i = 0; i < 2; ++i) {
-            AParticle *pParticle = m_apUnk48[i];
-            if (pParticle) {
-                pParticle->m_vUnk10 = m_vUnk10;
-                pParticle->m_fUnk5C = m_fUnk58;
+        m_pUnk40->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk54, oMatrix);
+        m_vUnk10 = oMatrix.GetTranslation();
+        for (TINT i = 0; i <= 1; i++) {
+            if (m_apUnk48[i]) {
+                m_apUnk48[i]->m_vUnk10 = m_vUnk10;
+                m_apUnk48[i]->m_fUnk5C = m_fUnk58;
             }
         }
         Unk7F186B90(a_fDeltaTime);
         Unk7F16C540();
     } else {
         m_vUnk20.y += a_fDeltaTime * 13.0f;
-        TVector4 vDirection(m_vUnk20);
+        TVector4 vStart = m_vUnk10;
+        TVector4 vDirection = m_vUnk20;
         vDirection.Normalise();
         AProjectile::Unk03(a_fDeltaTime);
 
@@ -182,85 +184,68 @@ void AProjectileGruntBomb::Unk03(TFLOAT a_fDeltaTime)
         if (m_pUnk5C)
             m_pUnk5C->m_vUnk20 = m_vUnk10;
 
-        TFLOAT fDistance = TVector4::Distance(m_vUnk10, vDirection);
-
-        TINT iHitType;
-        TINT iEffectType;
+        TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
+        TINT iMask;
+        TINT iCode;
         if (m_pUnk40->m_iUnk2B4 != 0) {
-            iHitType = 0xC1;
-            iEffectType = 0x2C;
+            iMask = 0xC1;
+            iCode = 0x2C;
         } else {
-            iHitType = -0x93;
-            iEffectType = 0x3B;
+            iMask = -0x93;
+            iCode = 0x3B;
         }
 
-        TUnk7F0649List oList;
-        TUnk7F0649Hit aHits[256];
-        oList.m_pUnk0 = TNULL;
-        for (TINT i = 0; i < 256; ++i) {
-            aHits[i].m_iUnk0 = 0;
-            aHits[i].m_iUnk4 = -1;
-            aHits[i].m_iUnk8 = -1;
-            aHits[i].m_fUnkC = -1.0f;
-            aHits[i].m_iUnk10 = 0;
+        TUnk7F063540Hits oHits;
+        oHits.m_iCount = 0;
+        TUnk7F0649Hit *pHit = oHits.m_aHits;
+        for (TINT i = 0; i < 0x100; i++) {
+            pHit->m_iUnk0 = 0;
+            pHit->m_iUnk4 = -1;
+            pHit->m_iUnk8 = -1;
+            pHit->m_fUnkC = -1.0f;
+            pHit->m_iUnk10 = 0;
+            pHit++;
         }
 
-        // As in AProjectileCrockerSpawnGrunt and AProjectileWaterBomb, the
-        // trace hands back a result pointer through a TINT handle.
-        TUnk7F068444 *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
-            m_vUnk10, vDirection, fDistance, aHits, m_pUnk40->m_pUnk20, TNULL, 0, iHitType,
-            lbl_80198068);
-        TUnk7F063540Result *pResult = (TUnk7F063540Result *)pRayHit;
-        if (pResult != TNULL) {
-            TVector4 vScaled;
-            vScaled.Multiply(vDirection, fDistance);
-            TVector4 vImpact = m_vUnk10 + vScaled;
-            ASoundManager::ms_pSingleton->Unk7F03CE84(0x10A, vImpact.AsVector3(), -1.0f);
+        TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)TUnk801958E8::ms_pSingleton->Unk7F063540(
+            vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk20, TNULL, 0, iMask, lbl_80198068);
+        if (pResult) {
+            TVector4 vSound = vStart + vDirection * fDistance;
+            ASoundManager::ms_pSingleton->Unk7F03CE84(0x10A, *(const TVector3 *)&vSound, -1.0f);
 
-            TObject *pVictim = static_cast<TObject *>(pResult);
-            if (pVictim->GetClass()->IsA(&ANTCharEntity::ms_oClass)) {
-                ANTCharEntity &oVictimEntity = static_cast<ANTCharEntity &>(*pVictim);
-                if (oVictimEntity.Unk7F0803B8() == TNULL) {
-                    oVictimEntity.Unk7F084650(static_cast<TObject *>(m_pUnk40), 0x3B,
-                                              &vImpact);
-                }
-            } else if (pVictim->GetClass()->IsA(&AShield::ms_oClass)) {
-                ANTWorldEntity &oVictimEntity = static_cast<ANTWorldEntity &>(*pVictim);
-                oVictimEntity.Unk7F084650(static_cast<TObject *>(m_pUnk40), 0x3B, &vImpact);
+            if (pResult->m_pUnk34->IsA(&ANTCharEntity::ms_oClass)) {
+                TObject &rObject = *pResult->m_pUnk34;
+                ANTCharEntity &rEntity = static_cast<ANTCharEntity &>(rObject);
+                if (rEntity.Unk7F0803B8() == TNULL)
+                    rEntity.Unk7F084650(m_pUnk40 ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x3B, &vSound);
+            } else if (pResult->m_pUnk34->IsA(&AShield::ms_oClass)) {
+                TObject &rObject = *pResult->m_pUnk34;
+                ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
+                rEntity.Unk7F084650(m_pUnk40 ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x3B, &vSound);
             }
 
-            TVector4 vAway;
-            vAway.Set(-vDirection.x, -vDirection.y, -vDirection.z, vDirection.w);
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F68, vImpact, vAway, TTRUE);
+            TVector4 vBack = vDirection;
+            vBack.Set(-vBack.x, -vBack.y, -vBack.z, vBack.w);
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F68, vSound, vBack, TTRUE);
 
-            TUnk7F0649Iterator oCur;
-            TUnk7F0649Iterator oEnd;
-            oCur.m_iUnk0 = 0;
-            oCur.m_pUnk4 = TNULL;
-            Unk7F0649E0(&oCur, &oList);
-            oEnd = oCur;
-
-            for (;;) {
-                Unk7F0649F4(&oCur, &oList);
-                if (oEnd.m_iUnk0 == oCur.m_iUnk0 && oEnd.m_pUnk4 == oCur.m_pUnk4)
-                    break;
-
-                TUnk7F0649Hit *pHits = &oCur.m_pUnk4->m_oHit;
-                TUnk7F0649Hit *pHit = &pHits[oCur.m_iUnk0];
-                TObject *pOther = (TObject *)pHit->m_iUnk10;
-                if (pOther == TNULL ||
-                    pOther->GetClass()->IsA(&APropPlatform::ms_oClass)) {
-                    TUnk80195D50::ms_pSingleton->Unk7F1E0B30(m_pUnk40, iEffectType, &vImpact, 0,
-                                              1.0f, 16.0f, -90.0f, 0.35f);
+            TUnk7F063540HitsIterator oIt(0, (TUnk7F063540Hits *)TNULL);
+            oIt = oHits.Begin();
+            while (oIt != oHits.End()) {
+                TUnk7F0649Hit &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];
+                ANTWorldEntity *pEntity = (ANTWorldEntity *)rHit.m_iUnk10;
+                if (pEntity == TNULL || pEntity->IsA(&APropPlatform::ms_oClass)) {
+                    TUnk80195D50::ms_pSingleton->Unk7F1E0B30(m_pUnk40, iCode, &vSound, 0,
+                                                             1.0f, 16.0f, -90.0f, 0.35f);
                     break;
                 }
-                ++oEnd.m_iUnk0;
+                ++oIt;
             }
-            Unk07();
+            Unk06();
+            return;
         }
     }
 
-    if (m_oUnk60.m_pUnk8 != TNULL)
+    if (HasParticle(m_oUnk60) == TTRUE)
         m_oUnk60.Unk7F1E18F0();
 }
 

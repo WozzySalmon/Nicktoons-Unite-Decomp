@@ -29,6 +29,10 @@ public:
     // Sets the second vector and the second effect (fn_7F17247C).
     void Unk7F17247C(const TVector4 &a_rUnk20);
 
+    // Stand-in for a function the original's linker removed. Its -1.0
+    // constant stays in .rodata before the vtable.
+    TSTRIPPED TFLOAT StrippedNegOne();
+
     ANTWorldEntityAnimated *m_pUnk40;  // 0x40
     AParticleSystemGeneric *m_pUnk44;            // 0x44
     AParticle *m_pUnk48[2];            // 0x48, 0x4C
