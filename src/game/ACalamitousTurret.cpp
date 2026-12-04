@@ -43,14 +43,18 @@ ACalamitousTurret::~ACalamitousTurret()
         delete m_pUnk20;
 }
 
+// Copies through a by-value parameter (the original reads the words
+// straight from the stack).
+static inline void CopyVector(TVector4 &a_rOut, TVector4 a_vValue)
+{
+    a_rOut = a_vValue;
+}
+
 void ACalamitousTurret::Unk7F11C0A0()
 {
     if (m_iUnk15C == 0) {
         m_pAnimD0->PlayAnimation(lbl_80196C68);
-        {
-            TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            oModel->m_vUnk50 = TVector4(1.0f, -1.0f, -1.0f, 1.0f);
-        }
+        CopyVector(m_pAnimD0->GetModelRef()->m_vUnk50, TVector4(1.0f, -1.0f, -1.0f, 1.0f));
         m_fUnk158 = 0.2f;
     }
 }
@@ -65,29 +69,19 @@ void ACalamitousTurret::Unk7F11C1CC()
 
 void ACalamitousTurret::Unk7F11C214()
 {
-    ANamedAnimationSet *pSet;
-    {
-        TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
-        pSet = oSet.Get();
-    }
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
     m_pUnk150 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 0;
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        m_pUnk150->Unk7F02322C(&lbl_80196C68, oModel->Unk7F05BBAC(), oVec);
-    }
+    m_pUnk150->Unk7F02322C(&lbl_80196C68, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
     pSet->Unk7F023B34(m_pUnk150);
 
     TUnk7F022F6C *pSecond = new TUnk7F022F6C(&lbl_80197624);
     oVec.m_iUnk10 = 1;
     m_pUnk154 = pSecond;
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        pSecond->Unk7F02322C(&lbl_80196D78, oModel->Unk7F05BBAC(), oVec);
-    }
-    pSet->Unk7F023B34(pSecond);
+    pSecond->Unk7F02322C(&lbl_80196D78, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
+    pSet->Unk7F023B34(m_pUnk154);
 }
 
 void ACalamitousTurret::Unk7F082B5C(TFLOAT a_fDeltaTime)
@@ -102,3 +96,5 @@ void ACalamitousTurret::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
     ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
 }
+
+TFLOAT ACalamitousTurret::StrippedNegOne() { return -1.0f; }

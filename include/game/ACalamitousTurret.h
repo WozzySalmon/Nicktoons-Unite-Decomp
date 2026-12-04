@@ -27,6 +27,9 @@ public:
     // Stand-in for the empty string the original keeps in the four zero
     // bytes after "bad_alloc" (an inline function removed by the linker).
     const TCHAR *UnkStripped() TSTRIPPED;
+    // Stand-in for a function the original's linker removed. Its -1.0
+    // constant stays in .rodata before the vtable.
+    TSTRIPPED TFLOAT StrippedNegOne();
 
     TUnk7F022F6C *m_pUnk150; // 0x150
     TUnk7F022F6C *m_pUnk154; // 0x154
