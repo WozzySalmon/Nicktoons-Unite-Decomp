@@ -759,6 +759,80 @@ void Unk7F07802C(TVector4 &a_rvMove, TVector4 a_vNormal, TFLOAT a_fScale)
     a_rvMove.Add(a_vNormal * fPush * a_fScale);
 }
 
+// The collision's skin and step constants.
+extern const TFLOAT g_fUnk801981D4 __asm__("lbl_801981D4");
+extern const TFLOAT g_fUnk801984E0 __asm__("lbl_801984E0");
+extern TFLOAT g_fUnk801959A8 __asm__("lbl_801959A8");
+
+TVector4 ANTCharEntity::Unk7F0777E4(TVector4 a_vMove, TVector4 &a_rvPosition, TUnkRecordArray *a_pHits)
+{
+    TVector4 vMove = a_vMove;
+    TVector4 vStart = Unk7F0847A8();
+    TVector4 vEnd;
+    TVector4 vDir;
+    TVector4 vNormal;
+    vEnd = vStart + a_vMove;
+    vDir = vEnd - vStart;
+    TFLOAT fLength = vDir.Magnitude();
+    TFLOAT fSlope = 0.0f;
+    if (!(fLength > fSlope)) {
+        Unk7F078B88(vStart, a_rvPosition);
+        return a_vMove;
+    }
+    TFLOAT fDist = fLength;
+    vDir.Divide(fLength);
+    TINT iUnk;
+    TFLOAT fRadius = Unk7F084634();
+    TUnk80054388 oHitFilter(a_pHits);
+    TUnk7F068444 *pHit = (TUnk7F068444 *)TUnk801958E8::GetSingleton()->Unk7F063110(
+        vStart, *Unk7F084640(), vDir, &fDist, &vNormal, fRadius, &iUnk, m_pUnk20, &oHitFilter, 0, m_iUnk24, 4);
+    if (pHit == TNULL) {
+        Unk7F078B88(vEnd, a_rvPosition);
+        return a_vMove;
+    }
+    TVector4 vSavedStart = vStart;
+    TVector4 vSavedEnd = vEnd;
+    if (!(vNormal.y > -g_fUnk801981D0)) {
+        TFLOAT fUp = -vNormal.y;
+        if (!(fUp >= 1.0f))
+            fSlope = (1.0f - fUp) / (1.0f - g_fUnk801981D0);
+        fRadius = Unk7F084634() + fSlope * g_fUnk801984E0;
+    } else {
+        fRadius = Unk7F084634();
+    }
+    fRadius += g_fUnk801981D4;
+    vStart.y -= fRadius;
+    vEnd.y -= fRadius;
+    fDist = fLength;
+    pHit = (TUnk7F068444 *)TUnk801958E8::GetSingleton()->Unk7F063110(
+        vStart, *Unk7F084640(), vDir, &fDist, &vNormal, 0.0f, &iUnk, m_pUnk20, TNULL, 0, m_iUnk24, 4);
+    if (pHit == TNULL) {
+        TUnk800543D8 oGroundFilter(a_pHits);
+        fRadius += g_fUnk801959A8;
+        pHit = (TUnk7F068444 *)TUnk801958E8::GetSingleton()->Unk7F063110(
+            vEnd, *Unk7F084640(), TVector4::VEC_POSY, &fRadius, &vNormal, 0.0f, &iUnk, m_pUnk20, &oGroundFilter, 0,
+            m_iUnk24, 4);
+        if (pHit != TNULL) {
+            vEnd.y += fRadius - g_cvCollisionVerticalPushback.m_fValue;
+            Unk7F07802C(vMove, vNormal, g_cvCollisionVerticalPushback.m_fValue);
+            Unk7F078B88(vEnd, a_rvPosition);
+            if (a_pHits)
+                a_pHits->Unk7F077F10(pHit, vNormal, oGroundFilter.m_strGroup);
+            return vMove;
+        }
+    }
+    vStart = vSavedStart;
+    vEnd = vSavedEnd;
+    if (Unk7F078188(vStart, vMove, a_pHits)) {
+        Unk7F078B88(vStart + vMove, a_rvPosition);
+        return vMove;
+    }
+    Unk7F078B88(Unk7F0847A8(), a_rvPosition);
+    if (a_pHits)
+        a_pHits->Clear();
+    return TVector4::VEC_ZERO;
+}
+
 ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
     : ANTWorldEntityAnimated(a_rName)
     , m_fUnk150(0.6f)

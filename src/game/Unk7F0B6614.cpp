@@ -489,14 +489,14 @@ void AGndMotorComponent::Unk7F0B7290(TFLOAT a_fDeltaTime)
         vMove.ClampLengthXZ(m_fUnk60);
     TFLOAT fDistance = -1.0f;
     static AGndMotorEntityFilter s_oFilter;
-    TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F062DA0(
+    TUnk7F068444 *pHit = TUnk801958E8::GetSingleton()->Unk7F062DA0(
         GetOwner()->Unk7F0847A8(), (void *)GetOwner()->Unk7F084640(), GetOwner()->m_pUnk20, &s_oFilter, 2, -0xB1, 0x27);
     if (pHit == TNULL && !(vMove.MagnitudeSqXZ() <= 0.0f)) {
         TVector4 vDirection = vMove;
         TVector4 vNormal;
         fDistance = (vDirection.NormaliseMag() + g_fUnk80195AB0) * a_fDeltaTime;
         TINT iUnk;
-        pHit = (TUnk7F068444 *)TUnk801958E8::ms_pSingleton->Unk7F063110(
+        pHit = (TUnk7F068444 *)TUnk801958E8::GetSingleton()->Unk7F063110(
             GetOwner()->Unk7F0847A8(), *GetOwner()->Unk7F084640(), vDirection, &fDistance, &vNormal, 0.0f, &iUnk,
             GetOwner()->m_pUnk20, pHit, 2, -0xB1, 0x27);
     }
