@@ -12863,3 +12863,58 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   timer, the trail step is `0.8f * 0.8f`. Left: the register choice of the
   `vHit`/`vDelta` addresses and the trail matrix address order (see
   prodg_notes).
+
+- `game/Unk7F14746C.cpp` (Matching) and `game/APickupSmall.cpp` (Matching,
+  0x7F14777C-0x7F147AEC, `.rodata` 0x8007EBA0-0x8007EF10, `.sdata2`
+  0x80197FBC-0x80197FC4): the model helper is its own file. Its `lis` of
+  `lbl_8007EB80` (0x7F147734) is shared across a joined `@l`, which dtk left
+  as a raw `lis 0x8008`; `config.yml` `add_relocations` gives it the `ha`
+  relocation.
+- `game/ATeleportBlocker.cpp` (Matching, 0x7F1AAE5C-0x7F1AB218): split from
+  Unk7F1AA84C, which keeps the two helpers (`.rodata` 0x80095A08-0x80095A38);
+  the stripped zero stand-in after the destructor is needed (4 bytes after
+  "bad_alloc").
+- `game/APickupSubquestToken.cpp` (Matching, 0x7F14A544-0x7F14A7A4) with
+  TRenderName.h; its helpers are `game/Unk7F14934C.cpp` (NonMatching).
+- `game/AGUIAudioContext.cpp` (Matching, 0x7F02FF58-0x7F03014C, `.rodata`
+  0x80048860-0x800488B8): the destructor is out of line. The rest of the old
+  range is `game/Unk7F02E34C.cpp`. The `.rodata` first assigned to the old
+  unit belonged to the earlier file, not to AGUIAudioContext: check whose
+  code references a block before assigning it.
+- `game/Unk7F02FE88.cpp` (Matching): the GUI font loader, which defines the
+  five font pointers in `.sdata` 0x801956C0-0x801956D4.
+
+## Near-miss pass: more linked units and paired names
+
+- `game/Unk7F1E6C70.cpp` (Matching): the spring step `fn_7F1E6DA4` keeps the
+  pull (`m_fUnk4`) and the step (`m_fUnk10`) in locals declared first, and
+  writes back position, speed, then time.
+- `toshi/TViewport.cpp` (Matching): the constructor passes `-1.0f` as a
+  literal (the old `lbl_800B126C[0]` read scheduled one load late).
+- `game/Unk7F067CF8.cpp` (Matching, `.rodata` 0x8004FD60-0x8004FDF0):
+  `fn_7F068230` multiplies through a one-argument Multiply helper. The
+  `.rodata` is the render-name strings plus the constants of two stripped
+  functions (1.0, 0.01, 0.0, 0.1, 0.004, then 1.0, -1.0). It includes
+  `game/ACameraCollisionEdge.h` and the new `game/TUnk7F2A2D4C.h` (the
+  classes moved out of `ATerrainInterface.h`), not ATerrainInterface.h.
+  The gap 0x8004F588-0x8004FD60 still holds 12 "bad_alloc" blocks for the
+  three units before it (Unk7F05EF50, Unk7F062D44, Unk7F064A8C).
+- `game/Unk7F044684.cpp` (sound banks): functions now in the original order;
+  15 of 17 verify. Left: `LoadSounds` of File (21 differ, string temps in
+  swapped registers) and Dir (93 differ).
+- 36 written functions that already matched but kept `fn_` names were
+  renamed to their compiled names (sound banks, Unk7F05EF50's map and
+  stacks, Unk7F062D44, Unk7F064A8C, Unk7F06A114). The pairing script takes a
+  compiled function that isn't in `symbols.txt` and an `fn_` with the same
+  instruction count, and keeps only pairs where fncmp verifies exactly one
+  candidate both ways; identical template copies (TStack Push/Pop/Top for
+  different sizes) stay unnamed. `TUnk7F067434`'s deleting destructor
+  (`fn_7F06745C`) keeps its name because ACameraCollisionEdge.h declares it
+  as a virtual with that label.
+- Also named: `LoadTRB__6TModel` (`fn_7F2A5308`),
+  `TInputDeviceController::ProcessVirtualButtons` (`fn_7F2A8E48`, 2
+  instructions differ: the loop's `ori` of the first doodad comes after the
+  event address), and the destructors `_._12TUnk80195D50` / `_._12TUnk80195D88`.
+- Unk7F1E0AA8's `.rodata` gap 0x8009B610-0x8009B6C0 is a whole file whose
+  code is stripped (only "bad_alloc", the render strings and 14 floats are
+  left), between Unk7F1E0AA8 and Unk7F1E0E88.

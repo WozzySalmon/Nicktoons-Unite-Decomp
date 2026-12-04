@@ -1005,3 +1005,44 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `add rX,rX,this; addi rX,rX,offset` (AProjectileCleft and
   AProjectileFreezeRay trail matrices) is not reproduced by references,
   casts, accessors or `+ i` forms; only an explicit integer sum gives it.
+
+## Findings from the near-miss pass (TViewport, Unk7F067CF8, sound banks)
+
+- **A constant read through a named array (`extern const TFLOAT lbl[]`,
+  `lbl[0]`) schedules differently from a literal:** TViewport's constructor
+  loaded `-1.0f` one instruction late until `SetWidth(-1.0f)` used a literal.
+  When the constant is in the unit's own `.rodata`, write the literal.
+- **OpenBarnyard's one-argument `TMatrix44::Multiply(rhs)`** (`TMatrix44 temp
+  = *this; Multiply(temp, rhs);`) copies through the `this` pseudo: the
+  64-byte copy loop uses `r9` for the source and `r11` for the destination,
+  and the call recomputes `addi r4,r1,temp`. A plain `TMatrix44 tmp = *p;
+  p->Multiply(tmp, x)` swaps the two registers. Unk7F067CF8 has it as a
+  file-local static inline helper.
+- **Adding an inline function to a widely included header renumbers
+  function-local statics** (`s_aColours.837` became `.840` in AGhostPirate):
+  the `NAME.N` suffix counts declarations in the translation unit. The
+  linked binary doesn't change, but `symbols.txt` names stop pairing. Put a
+  helper that only one file needs into that file.
+- **`TSTRIPPED inline` functions in a header put their strings in every
+  file that includes it** (ATerrainInterface.h's "Database" and
+  "POOL_ATerrainInterface"). A file that only needs a class from such a
+  header needs the class moved to its own header.
+- **Constants of stripped functions:** GCC folds `x * 1.0f`, so a stripped
+  stand-in that must leave `1.0f` in `.rodata` should add it (`x + 1.0f`).
+  Constants are pooled per function in order of first use.
+- **Inline destructors defined in the class are emitted after everything
+  else;** the sound banks (Unk7F044684) define each one out of line right
+  after its constructor, as the original's order shows. An unused inline
+  constructor in the same header was emitted too, so it is now only
+  declared.
+- **Float loop tests:** `while (a < b)` gives `bge` (exit) at the top and
+  `blt` at the bottom; `while (!(a >= b))` gives `cror eq,gt` + `bso` at the
+  top and `cror` + `bns` at the bottom. The rotated `while` lets the body
+  reuse the test's load of `b` (one register across the back edge); a
+  `do { } while` after an `if` reloads it. Unk7F1E2370 has `cror` at the top,
+  `blt` at the bottom and the reuse, which none of these forms gives.
+- **A member array destroyed in a singleton destructor:** the original has
+  two shapes. ACrystal (static `ms_pSingleton`) computes the array start in
+  `r0` and copies it (`addic. r0,this,off` ... `mr r29,r0`); TUnk80195D50 and
+  TUnk80195D60 (`TSingleton<T>`) use `addic. r30,r29,off` directly. ProDG
+  3.5-3.8.1 give only the first shape for both.
