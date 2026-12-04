@@ -55,14 +55,8 @@ void APickupLife::Unk7F142384()
     m_fUnk248 = 1.0f;
     m_pUnk240->Unk7F021188(1);
     m_pUnk240->PlayAnimation(g_strUnk80196E60);
-    {
-        TRef<AModelInstance> oModel(m_pUnk240->GetModelInstance());
-        oModel->Unk7F05C808();
-    }
-    {
-        TRef<AModelInstance> oModel(m_pUnk240->GetModelInstance());
-        oModel->m_uiUnk14 = (TUINT8)(oModel->m_uiUnk14 | 0x10);
-    }
+    m_pUnk240->GetModelRef()->Unk7F05C808();
+    m_pUnk240->GetModelRef()->m_uiUnk14 |= 0x10;
 }
 
 void APickupLife::Unk7F1423E4()
@@ -82,60 +76,41 @@ void APickupLife::Unk7F142E48(TINT a_iUnk)
 
 void APickupLife::Unk7F144D98(const TString8 &a_rName)
 {
+    TUnk80195678 *pManager = TUnk80195678::ms_pSingleton;
     void *pFound;
     {
         TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_rName.m_pBuffer, 0);
-        pFound = TUnk80195678::ms_pSingleton->Unk7F021938(&strName);
+        pFound = pManager->Unk7F021938(&strName);
     }
     if (pFound == TNULL)
-        m_pUnk240 = (AAnimatableObject *)TUnk80195678::ms_pSingleton->Unk7F021524(a_rName.m_pBuffer, 0, 0);
+        m_pUnk240 = (AAnimatableObject *)pManager->Unk7F021524(a_rName.m_pBuffer, 0, 0);
     else
-        m_pUnk240 = (AAnimatableObject *)TUnk80195678::ms_pSingleton->Unk7F02149C(pFound, 0, 0);
+        m_pUnk240 = (AAnimatableObject *)pManager->Unk7F02149C(pFound, 0, 0);
 
-    {
-        TRef<AModelInstance> oModel(m_pUnk240->GetModelInstance());
-        oModel->Unk7F05C808();
-    }
-    {
-        TRef<AModelInstance> oModel(m_pUnk240->GetModelInstance());
-        oModel->m_uiUnk14 = (TUINT8)(oModel->m_uiUnk14 | 0x10);
-    }
+    m_pUnk240->GetModelRef()->Unk7F05C808();
+    m_pUnk240->GetModelRef()->m_uiUnk14 |= 0x10;
     Unk7F145064();
     m_pUnk240->Unk7F021188(0);
     m_pUnk240->PlayAnimation(g_strUnk80196E60);
-    {
-        TRef<AModelInstance> oModel(m_pUnk240->GetModelInstance());
-        oModel->m_uiUnk14 = (TUINT8)(oModel->m_uiUnk14 | 0x10);
-    }
+    m_pUnk240->GetModelRef()->m_uiUnk14 |= 0x10;
 }
 
 void APickupLife::Unk7F145064()
 {
-    ANamedAnimationSet *pAnim;
-    {
-        TRef<ANamedAnimationSet> oSet(m_pUnk240->m_oUnk18.m_pNamedAnimationSet);
-        pAnim = oSet.Get();
-    }
-
+    ANamedAnimationSet *pAnim = m_pUnk240->m_oUnk18.GetNamedAnimationSet();
     m_pUnk244 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    {
-        TRef<AModelInstance> oModel(m_pUnk240->GetModelInstance());
-        m_pUnk244->Unk7F02322C(&g_strUnk80196E60, oModel->Unk7F05BBAC(), oVec);
-    }
+    m_pUnk244->Unk7F02322C(&g_strUnk80196E60, m_pUnk240->GetModelRef()->Unk7F05BBAC(), oVec);
     pAnim->Unk7F023B34(m_pUnk244);
 }
 
 void APickupLife::Unk7F084118(const TVector4 &a_rcPosition)
 {
     APickupSphere::Unk7F084118(a_rcPosition);
-    TVector4 vPos(m_vTranslation.x, m_vTranslation.y, m_vTranslation.z, m_vTranslation.w);
+    TVector4 vPos = m_vTranslation;
     m_pUnk240->Unk7F021188(1);
-    {
-        TRef<AModelInstance> oModel(m_pUnk240->GetModelInstance());
-        oModel->Unk7F05BD54(vPos, TVector4::VEC_POSX);
-    }
+    m_pUnk240->GetModelRef()->Unk7F05BD54(vPos, TVector4::VEC_POSX);
 }
 
 void APickupLife::Unk7F082B5C(TFLOAT a_fDeltaTime)
@@ -165,10 +140,8 @@ void APickupLife::Unk7F1428AC()
 
 void APickupLife::Unk7F083C50()
 {
-    if (m_pUnk240 != TNULL) {
-        TRef<AModelInstance> oModel(m_pUnk240->GetModelInstance());
-        oModel->Unk7F05D8B4();
-    }
+    if (m_pUnk240 != TNULL)
+        m_pUnk240->GetModelRef()->Unk7F05D8B4();
     APickupSphere::Unk7F083C50();
 }
 
