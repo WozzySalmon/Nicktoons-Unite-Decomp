@@ -15029,7 +15029,7 @@ fn_7F2A516C = .vmtext:0x7F2A516C; // type:function size:0x78
 LoadTRB__6TModelPCc = .vmtext:0x7F2A51E4; // type:function size:0x80
 LoadTRB__6TModelP5TFile = .vmtext:0x7F2A5264; // type:function size:0x80
 LoadTRB__6TModelP4TTRB = .vmtext:0x7F2A52E4; // type:function size:0x24
-fn_7F2A5308 = .vmtext:0x7F2A5308; // type:function size:0x364
+LoadTRB__6TModel = .vmtext:0x7F2A5308; // type:function size:0x364
 CreateInstance__6TModel = .vmtext:0x7F2A566C; // type:function size:0x90
 __14TModelInstanceP6TModel = .vmtext:0x7F2A56FC; // type:function size:0x24
 _._14TModelInstance = .vmtext:0x7F2A5720; // type:function size:0x28
@@ -15213,7 +15213,7 @@ GetDoodadProperties__C22TInputDeviceControlleriRQ212TInputDevice16DoodadProperti
 IsDown__C22TInputDeviceControlleri = .vmtext:0x7F2A8890; // type:function size:0xDC
 WasDown__C22TInputDeviceControlleri = .vmtext:0x7F2A896C; // type:function size:0xDC
 UpdateVirtualButtons__22TInputDeviceController = .vmtext:0x7F2A8A48; // type:function size:0x400
-fn_7F2A8E48 = .vmtext:0x7F2A8E48; // type:function size:0xCC
+ProcessVirtualButtons__22TInputDeviceControllerRt8TEmitter2Z15TInputInterfaceZQ215TInputInterface10InputEventf = .vmtext:0x7F2A8E48; // type:function size:0xCC
 GetButtonFromDoodad__C22TInputDeviceControlleri = .vmtext:0x7F2A8F14; // type:function size:0x2DC
 __static_initialization_and_destruction_0 = .vmtext:0x7F2A91F0; // type:function size:0x98 scope:local
 fn_7F2A9288 = .vmtext:0x7F2A9288; // type:function size:0x4
