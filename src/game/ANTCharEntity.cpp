@@ -47,6 +47,8 @@
 #include "game/AParticleSystemGeneric.h"
 #include "game/ABarHudElement.h"
 #include "game/TUnk80195960.h"
+#include "game/APlayerEntity.h"
+#include "game/APlayerBehaviour.h"
 
 // The shared 0.0f in .sdata2, reached through r13.
 extern TFLOAT lbl_80197CDC;
@@ -58,6 +60,7 @@ extern TFLOAT lbl_801984EC;
 extern const TFLOAT lbl_801984C8;
 extern const TFLOAT lbl_801984D0;
 extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
+extern TPString8 lbl_80196FC0 __asm__("lbl_80196FC0");
 extern TPString8 lbl_80196FF0 __asm__("lbl_80196FF0");
 extern TPString8 lbl_801970A8 __asm__("lbl_801970A8");
 extern TPString8 lbl_801971EC __asm__("lbl_801971EC");
@@ -1357,6 +1360,94 @@ TBOOL ANTCharEntity::Unk7F07B334(AAnimationBreakpoint *a_pBreakpoint, TUnk7F19D9
         }
     }
     return 1;
+}
+
+// The entity whose TObject (at 0x18) a_pUnk points to.
+static inline ANTWorldEntity *SenderEntity(void *a_pUnk) { return (ANTWorldEntity *)((TUINT8 *)a_pUnk - 0x18); }
+
+// Slot 33: a hit of kind a_iId from a_pUnk (the sender's TObject, 0x18 into
+// its entity) at *a_pOut. 0x8B hands the character to the sender and 0x8C
+// gives it back; otherwise a character that slot 81 says is not under AI
+// passes the hit to its behaviour, and the others flinch, take the
+// knockback (slot 98) and lose health.
+void ANTCharEntity::Unk7F084650(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
+{
+    switch (a_iId) {
+    case 0x8B:
+        if (Unk7F080484()) {
+            m_pAnimD0->KillAllAnimations();
+            m_oComponents.GetMotor()->Unk37(0);
+            Unk7F07FC00(1, reinterpret_cast<TObject *>(SenderEntity(a_pUnk)));
+            Unk7F084810(2, -1.0f);
+            return;
+        }
+        break;
+    case 0x8C:
+        Unk7F07FC00(0, TNULL);
+        return;
+    }
+    if (!Unk7F080388()) {
+        m_oComponents.m_pBehaviour->Unk7F1B88AC((TObject *)a_pUnk, a_iId, *a_pOut);
+        return;
+    }
+    if (Unk7F07EA70() == 1)
+        return;
+    if (!(m_fUnk178 > 0.0f) && (Unk7F077700(a_iId) == 1 || Unk7F077714(a_iId) == 1) && !Unk7F084688() &&
+        Unk7F084624() != 0x85 && Unk7F084624() != 0x86 && (!Unk7F08045C() || Unk7F077728(a_iId) == 0)) {
+        Unk7F07FAF0();
+        TVector4 vDir = *a_pOut - GetTranslation();
+        vDir.NormaliseXZ();
+        TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FC0, Unk7F0847A8(), vDir, TTRUE);
+        TUnk80195D48::ms_pSingleton->Unk7F1D9870(this);
+        if (a_pOut != TNULL) {
+            if (a_iId == 0x69) {
+                if (SenderEntity(a_pUnk)->m_iUnkC4 != 0)
+                    Unk7F07DD00(SenderEntity(a_pUnk)->m_iUnkC4, &(GetTranslation() - *a_pOut));
+            } else {
+                Unk7F07DD00(Unk7F077050(a_iId), &(GetTranslation() - *a_pOut));
+            }
+        } else if (SenderEntity(a_pUnk) != TNULL) {
+            if (a_iId == 0x69) {
+                if (SenderEntity(a_pUnk)->m_iUnkC4 != 0)
+                    Unk7F07DD00(SenderEntity(a_pUnk)->m_iUnkC4, &(GetTranslation() - SenderEntity(a_pUnk)->GetTranslation()));
+            } else {
+                Unk7F07DD00(Unk7F077050(a_iId), &(GetTranslation() - SenderEntity(a_pUnk)->GetTranslation()));
+            }
+        }
+        Unk7F084798((TINT)a_pUnk, a_iId, (TINT)a_pOut);
+        TINT iDamage = 0;
+        if (!Unk7F0803B0()) {
+            if (a_iId == 0x69) {
+                if (SenderEntity(a_pUnk)->m_iUnkC8 > 0)
+                    iDamage = -SenderEntity(a_pUnk)->m_iUnkC8;
+            } else {
+                iDamage = -Unk7F0768D4(a_iId);
+            }
+        }
+        switch (Unk7F077784(a_iId)) {
+        case 1:
+            Unk7F07DA44(iDamage);
+            break;
+        case 2:
+            if (IsA(&APlayerEntity::ms_oClass))
+                static_cast<APlayerEntity *>(this)->Unk7F0A0190(iDamage);
+            break;
+        case 0:
+            break;
+        }
+    } else if (Unk7F08045C() == 1 && (Unk7F077700(a_iId) == 1 || Unk7F077714(a_iId) == 1) &&
+               IsA(&APlayerEntity::ms_oClass)) {
+        APlayerEntity *pPlayer = static_cast<APlayerEntity *>(this);
+        if (!pPlayer->HasUnk2F4()) {
+            TINT iDamage = a_iId == 0x69 ? -SenderEntity(a_pUnk)->m_iUnkC8 : -Unk7F0768D4(a_iId);
+            pPlayer->Unk7F0A0190((TINT)(TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk88 * (TFLOAT)iDamage));
+        }
+    }
+    if (Unk7F084624() == 0x85 && a_iId == 0x68) {
+        Unk7F084810(0x86, -1.0f);
+        Unk7F084810(2, -1.0f);
+        Unk7F07DA44(-Unk7F0768D4(0x68));
+    }
 }
 
 void ANTCharEntity::Unk7F07F624()
