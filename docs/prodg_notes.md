@@ -934,3 +934,35 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   stand-in (`TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }`) fills
   it; the word after it is the vtable's 8-byte alignment padding, so do not
   add a second constant for a trailing `0`.
+
+## Findings from the projectile, pickup and weapon units (second round)
+
+- **A TRef getter's result kept as a raw pointer:** `ANamedAnimationSet
+  *pSet = x.m_oUnk18.GetNamedAnimationSet();` builds the TRef temporary,
+  copies its pointer to a saved register and releases the temporary at the
+  end of the statement; later calls use the register (`mr r3,r28`). A named
+  `TRef` block with `pSet = oSet.Get();` inside gives a different order.
+- **A `const` float defined after its use is loaded, not folded.** A
+  namespace-scope `static const TFLOAT` defined above the function is folded
+  into a `.rodata` literal; `extern const TFLOAT lbl_X;` above and
+  `const TFLOAT lbl_X = 2.0f;` at the end of the file gives the original's
+  `lfs fN, lbl_X@sda21(r0)` from `.sdata2` (APickupMega). The unit then owns
+  that `.sdata2` word in `splits.txt`.
+- **Float tests and their branches:** for a jump past an `if` body,
+  `x > c` gives `ble`, while `!(x <= c)` gives `cror un,eq,lt; bso`
+  (likewise `x < c` gives `bge`, `!(x >= c)` gives `cror un,eq,gt; bso`).
+  Two tests that share one `Unk06(); return;` body with the first branching
+  *into* it are one `if (A || !(B))` (AProjectilePocketPoofer).
+- **A temporary argument is built after the object pointer is loaded;** a
+  block-scoped named object (`{ TString8 s(p, 0); i = q->m_p->F(s); }`) is
+  built first and the pointer loaded after (APickupMega's locator loop).
+- **Returning a named local** (`TVector4 v = m.GetTranslation(); return v;`)
+  stores the words to the return slot and to the local; `return
+  m.GetTranslation();` stores only to the return slot (AWeaponStarFlinger).
+- **A by-value inline parameter is copied into its own slot;** a named
+  block-scoped vector initialised from an expression and passed by `const &`
+  is read through a saved address register (AProjectileDrip's drag step:
+  `{ TVector4 vStep = v * -k * dt; m_vUnk20.Add(vStep); }`).
+- **Function order is not checked by `fncmp`.** A unit whose functions all
+  verify can still fail the checksum because two definitions are swapped;
+  compare the `.o` symbol order with `symbols.txt` before linking.

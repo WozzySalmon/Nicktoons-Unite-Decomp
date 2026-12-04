@@ -12796,3 +12796,29 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
 - FleabotBomb and FleabotBossBomb each have one stripped `-1.0f` stand-in
   (`StrippedNegOne`) after `Unk03`.
 - `AProjectileFleabotBomb::FollowBone` is a local inline in AMiniFleabot.cpp.
+
+## Second round: projectiles, pickups and weapons linked
+
+- Linked: APropTutorial, AActorFlyingDutchmanShip, ACalamitousTurret,
+  AProjectilePlanktonPulseGrenade, AProjectileDrip, AWeaponStarFlinger,
+  APickupLife, APickupMega. Each Fleabot-style unit with a lone `-1.0`
+  before its vtable has a `StrippedNegOne` stand-in.
+- AGhostRat (18 of 19): the constructor is one `mr` short, like
+  AGhostPirate's (the original copies `this + 0x10` into a second saved
+  register after the path-finder lookup).
+- AProjectilePocketPoofer `Unk03` (226 vs 225): GCC keeps the first
+  `iType == 2` test in `cr4` across the calls and reuses it in the hit-code
+  chain; the original compares again into `cr7`. Tried: ternary and `&&`
+  forms, a switch, a helper inline for the mask and for the hit code.
+- AWeaponStarFlinger: `TUnk8019599C::m_pUnk34->m_fUnk6C` is the shot speed;
+  the two side shots fire for (flag && state 1) || (!flag && state 2).
+  Locators "ch_r_locator", "ch_flinger" and "c_spine" are on the holder at
+  0x14; "nozzle" on the wand at 0x1C. Its function-local `s_fSin` and
+  guard are `s_fSin.1182` / `_.tmp_0.1183`.
+- `TUnk7F14746C::Unk7F1476B8(TINT)` passes its argument to the model's
+  `fn_7F05C010` (APickupMega shows and hides the seven orbiters with it).
+- APickupMega owns `.sdata2` `0x80197FA8` (the 2.0 orbit period,
+  `lbl_80197FA8`); `lbl_80197FAC` (0x10 bytes) is still unowned.
+- APickupSmall (14 of 15 verify; the 15th differs only in an unlabelled
+  `lis`): not linkable yet, its `.rodata` split is 0xA0 bytes but the unit
+  has 0x3C0 (the vtables), and `TDEFINE_CLASS` must move below the helper.
