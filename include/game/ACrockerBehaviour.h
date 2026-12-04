@@ -24,7 +24,7 @@ public:
     void Unk7F111BB4(TVector4 *a_pUnk);
     void Unk7F111CBC(TVector4 *a_pUnk);
     void Unk7F111D2C(TVector4 &a_rOut);
-    void Unk7F111DEC();
+    void Unk7F111DEC(TINT a_iStage);
     TBOOL Unk7F111EDC();
     void Unk7F111F98();
     TFLOAT Unk7F111FF0(TINT a_iStage);

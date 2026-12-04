@@ -1172,9 +1172,21 @@ void ACrocker::Unk7F084654()
     ANTWorldEntityAnimated::Unk7F084654();
 }
 
+// Slot 144: while the boss is busy, it turns to face the arena's centre.
+// Near miss (14 of 43 differ): the original negates m_vTranslation.x
+// (fneg) where this subtracts it from 0, and orders the stores differently.
 void ACrocker::Unk7F07BFF8(TFLOAT a_fDeltaTime)
 {
-    // Not decompiled yet: the original is 0xAC bytes.
+    if (m_bUnk668) {
+        TVector4 vDirection;
+        Unk7F0840F0(vDirection);
+        vDirection.x = 0.0f;
+        vDirection.z = 0.0f;
+        vDirection -= m_vTranslation;
+        vDirection.y = 0.0f;
+        vDirection.NormaliseXZ();
+        Unk7F085164(vDirection);
+    }
 }
 
 void ACrocker::Unk7F10D084(void *a_pArg)
@@ -1228,14 +1240,78 @@ void ACrocker::Unk7F0797A4()
     m_oComponents.Unk7F074AB4(pSchedule);
 }
 
-void ACrocker::Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fDeltaTime)
+// Slot 7: a script's move instruction (mode 2) walks the boss towards the
+// instruction's point at up to 3 units a second; it is done once the boss is
+// within 0.1 of it on the ground plane.
+TBOOL ACrocker::Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fDeltaTime)
 {
-    // Not decompiled yet: the original is 0x150 bytes.
+    if (a_iMode == 2) {
+        const TFLOAT *pfData = (const TFLOAT *)a_pInstance;
+        TVector4 vMove(pfData[3], pfData[4], pfData[5], 1.0f);
+        ANTWorldEntity *pEntity = this;
+        vMove.Multiply(-1.0f);
+        vMove.x = -vMove.x;
+        const TVector4 &rcPosition = pEntity->m_vTranslation;
+        vMove -= rcPosition;
+        if (!(vMove.MagnitudeSqXZ() >= 0.010000001f)) {
+            m_iUnk30 = 0;
+            return TTRUE;
+        }
+        vMove.ClampLength(a_fDeltaTime * 3.0f);
+        vMove.Add(rcPosition);
+        Unk7F084118(vMove);
+        return TFALSE;
+    }
+    return ANTCharEntity::Unk7(a_iMode, a_pInstance, a_fDeltaTime);
 }
 
+// The end of a stage's cut scene: clears the players' teleports, resets the
+// three spawners, moves the four players to the next stage's spawn points
+// and moves the boss on to that stage.
+// Near miss (register allocation): the original works out iStage + 2 once for
+// the first spawn point and again, kept, for the other three.
 static void Unk7F11051C(ACrocker *a_pBoss)
 {
-    // Not decompiled yet: the original is 0x37C bytes.
+    TString8 sName;
+    TINT iOldStage = a_pBoss->m_iUnk410;
+    if (TUnk80195D14::ms_pSingleton->m_apPlayers[2]->m_pUnk44C)
+        TUnk80195D14::ms_pSingleton->m_apPlayers[2]->Unk7F0A5E1C();
+    if (TUnk80195D14::ms_pSingleton->m_apPlayers[3]->m_pUnk44C)
+        TUnk80195D14::ms_pSingleton->m_apPlayers[3]->Unk7F0A5E1C();
+    if (TUnk80195D14::ms_pSingleton->m_apPlayers[0]->m_pUnk44C)
+        TUnk80195D14::ms_pSingleton->m_apPlayers[0]->Unk7F0A5E1C();
+    if (TUnk80195D14::ms_pSingleton->m_apPlayers[1]->m_pUnk44C)
+        TUnk80195D14::ms_pSingleton->m_apPlayers[1]->Unk7F0A5E1C();
+    TUnk80195AE0::ms_pSingleton->Unk7F0C4894(0);
+    TUnk80195AE0::ms_pSingleton->Unk7F0C4894(2);
+    TUnk80195AE0::ms_pSingleton->Unk7F0C4894(1);
+    lbl_80195960->m_iUnk178 = 1;
+    TINT iStage = a_pBoss->m_iUnk410;
+    switch (iStage) {
+    case 0:
+    case 1: {
+        ANTWorldEntity *pSpawn;
+        sName.Format("Stage%dbobspawn", iStage + 2);
+        pSpawn = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), sName, TNULL));
+        TUnk80195D14::ms_pSingleton->m_apPlayers[2]->Unk7F084118(pSpawn->m_vTranslation);
+        sName.Format("Stage%ddannyspawn", iStage + 2);
+        pSpawn = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), sName, TNULL));
+        TUnk80195D14::ms_pSingleton->m_apPlayers[3]->Unk7F084118(pSpawn->m_vTranslation);
+        sName.Format("Stage%djimmyspawn", iStage + 2);
+        pSpawn = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), sName, TNULL));
+        TUnk80195D14::ms_pSingleton->m_apPlayers[0]->Unk7F084118(pSpawn->m_vTranslation);
+        sName.Format("Stage%dtimmyspawn", iStage + 2);
+        pSpawn = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), sName, TNULL));
+        TUnk80195D14::ms_pSingleton->m_apPlayers[1]->Unk7F084118(pSpawn->m_vTranslation);
+        ((ACrockerBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->Unk7F111DEC(iStage + 1);
+        a_pBoss->Unk7F10FD78();
+        a_pBoss->Unk7F10EA24();
+        a_pBoss->m_iUnk410 = iStage + 1;
+        break;
+    }
+    }
+    if (a_pBoss->m_iUnk410 != iOldStage)
+        Unk7F110B14(a_pBoss->m_pUnk67C, &a_pBoss->m_pUnk678[a_pBoss->m_iUnk410]);
 }
 
 TUnk7F110C64::TUnk7F110C64(const TVector4 &a_r1, const TVector4 &a_r2, const TVector4 &a_r3)

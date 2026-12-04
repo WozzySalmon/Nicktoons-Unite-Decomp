@@ -160,11 +160,13 @@ void ACrockerBehaviour::Unk7F111D2C(TVector4 &a_rOut)
     a_rOut = vResult;
 }
 
-void ACrockerBehaviour::Unk7F111DEC()
+// Moves to stage a_iStage: forgets the current attack and waypoint and
+// restarts the schedule.
+void ACrockerBehaviour::Unk7F111DEC(TINT a_iStage)
 {
     m_iUnk120 = -1;
     m_iUnk124 = 0;
-    m_pUnk128->Unk7F11231C(0);
+    m_pUnk128->Unk7F11231C(a_iStage);
     m_pUnk128->Unk7F112484(0);
     ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACrockerSchedule>()->Unk7F113820();
 }

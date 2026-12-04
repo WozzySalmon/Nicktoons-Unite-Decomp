@@ -1527,24 +1527,28 @@ void ANTCharEntity::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEn
     }
 }
 
-void ANTCharEntity::Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk)
+TBOOL ANTCharEntity::Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk)
 {
     TINT iValue;
     switch (m_iUnk30) {
     case 1:
         iValue = *(TINT *)((TUINT8 *)m_oComponents.m_pUnk14 + 0x44);
-        if (iValue == 0)
+        if (iValue == 0) {
             m_iUnk30 = iValue;
-        return;
+            return TTRUE;
+        }
+        break;
     case 2:
         iValue = *(TINT *)((TUINT8 *)m_oComponents.m_pUnk14 + 0x18);
-        if (iValue == 0)
+        if (iValue == 0) {
             m_iUnk30 = iValue;
-        return;
+            return TTRUE;
+        }
+        break;
     default:
-        ANTWorldEntityAnimated::Unk7(a_iMode, a_pInstance, a_fUnk);
-        return;
+        return ANTWorldEntityAnimated::Unk7(a_iMode, a_pInstance, a_fUnk);
     }
+    return TFALSE;
 }
 
 void ANTCharEntity::Unk7F07D8B4(TFLOAT a_fDeltaTime)

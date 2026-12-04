@@ -32,7 +32,7 @@ public:
     virtual ~ACrocker(); // slot 1
 
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
-    virtual void Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fDeltaTime); // slot 7
+    virtual TBOOL Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fDeltaTime); // slot 7
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F082814(TBOOL a_bOn); // slot 19
     virtual void Unk7F083C50(); // slot 22
