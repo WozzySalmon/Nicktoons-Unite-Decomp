@@ -26,10 +26,13 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
 
 ## Decompiling a function
 
-1. **Research:** `tools/strrefs.py build/GNOE78/asm/game/UNIT.s` lists strings
-   each function uses; `rg "UNIT_OR_CLASS" docs/unit_notes.md` checks prior
-   notes. Cross-check Toshi classes against both OpenJPOG (Toshi 1.0) and
-   OpenBarnyard (Toshi 2.0), plus OpenToshi for AI/pathfinding (see
+1. **Research:** Start with `python3 tools/unit_dossier.py UNIT` for a one-shot
+   summary (`splits.txt`, per-function `report.json` match %, strings, `TClass`,
+   external callees/globals annotated with existing `include/` headers, Toshi
+   reference repo matches, and `docs/unit_notes.md` line hits) instead of dozens
+   of serial greps. (`tools/strrefs.py` and `rg` still work for targeted lookups.)
+   Cross-check Toshi classes against both OpenJPOG (Toshi 1.0) and OpenBarnyard
+   (Toshi 2.0), plus OpenToshi for AI/pathfinding (see
    [`docs/toshi_engine.md`](docs/toshi_engine.md)).
 2. **Draft:** `tools/m2c.sh fn_7FXXXXXX`.
 3. **Implement:** Write source in `src/game/UNIT.cpp` (or `src/toshi/UNIT.cpp`)
