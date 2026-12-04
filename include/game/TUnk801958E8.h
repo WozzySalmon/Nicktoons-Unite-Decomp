@@ -138,6 +138,23 @@ struct TUnk7F063540HitsIterator {
     TUnk7F063540HitsIterator(TINT a_iIndex, TUnk7F063540Hits *a_pHits) : m_iIndex(a_iIndex), m_pHits(a_pHits) {}
     TUnk7F063540HitsIterator(TUnk7F063540Hits *a_pHits, TINT a_iIndex) __asm__("fn_7F0675CC");
     TUnk7F063540HitsIterator(const TUnk7F063540HitsIterator &a_rOther) : m_iIndex(a_rOther.m_iIndex), m_pHits(a_rOther.m_pHits) {}
+    TUnk7F063540HitsIterator &operator=(const TUnk7F063540HitsIterator &a_rOther)
+    {
+        if (this != &a_rOther) {
+            m_pHits = a_rOther.m_pHits;
+            m_iIndex = a_rOther.m_iIndex;
+        }
+        return *this;
+    }
+    TBOOL operator!=(const TUnk7F063540HitsIterator &a_rOther) const
+    {
+        return m_iIndex != a_rOther.m_iIndex || m_pHits != a_rOther.m_pHits;
+    }
+    TUnk7F063540HitsIterator &operator++()
+    {
+        m_iIndex++;
+        return *this;
+    }
     TINT m_iIndex;
     TUnk7F063540Hits *m_pHits;
 };
