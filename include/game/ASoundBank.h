@@ -78,7 +78,7 @@ public:
 // in game/Unk7F044684.cpp).
 class ASoundBankDir : public ASoundBank {
 public:
-    virtual ~ASoundBankDir() {}
+    virtual ~ASoundBankDir();
     ASoundBankDir(const TPString8 &a_rName, const TPString8 &a_rPath) __asm__("fn_7F045620");
     virtual TINT LoadSounds();
     virtual TINT UnloadSounds();
@@ -87,7 +87,7 @@ public:
 // Opens a bank's sounds from a stream file.
 class ASoundBankFile : public ASoundBank {
 public:
-    virtual ~ASoundBankFile() {}
+    virtual ~ASoundBankFile();
     ASoundBankFile(const TPString8 &a_rName, const TPString8 &a_rPath) __asm__("fn_7F044684");
     virtual TINT LoadSounds();
     virtual TINT UnloadSounds();
@@ -95,18 +95,18 @@ public:
 
 class ASoundBankStream : public ASoundBank {
 public:
-    virtual ~ASoundBankStream() {}
+    virtual ~ASoundBankStream();
     ASoundBankStream(const TPString8 &a_rName, const TPString8 &a_rPath) __asm__("fn_7F044CE0");
     virtual TINT LoadSounds();
     virtual TINT UnloadSounds();
 };
 
 // Opens each sound from its file when it is first used. Nothing creates it:
-// the constructor isn't in the binary.
+// the constructor isn't in the binary, so it is only declared.
 class ASoundBankSamples : public ASoundBank {
 public:
-    ASoundBankSamples(const TPString8 &a_rName, const TPString8 &a_rPath) : ASoundBank(a_rName, a_rPath, 0) {}
-    virtual ~ASoundBankSamples() {}
+    ASoundBankSamples(const TPString8 &a_rName, const TPString8 &a_rPath);
+    virtual ~ASoundBankSamples();
     virtual TINT LoadSounds();
     virtual TINT UnloadSounds();
     virtual TINT GetHandle(TINT a_iIndex, TINT a_iUnk);

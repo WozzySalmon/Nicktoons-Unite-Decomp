@@ -69,78 +69,8 @@ ASoundBankFile::ASoundBankFile(const TPString8 &a_rName, const TPString8 &a_rPat
 {
 }
 
-ASoundBankStream::ASoundBankStream(const TPString8 &a_rName, const TPString8 &a_rPath)
-    : ASoundBank(a_rName, a_rPath, 1)
+ASoundBankFile::~ASoundBankFile()
 {
-}
-
-ASoundBankDir::ASoundBankDir(const TPString8 &a_rName, const TPString8 &a_rPath)
-    : ASoundBank(a_rName, a_rPath, 0)
-{
-}
-
-TINT ASoundBankFile::UnloadSounds()
-{
-    for (TINT i = 0; i < m_oNames.GetNumElements(); i++) {
-        ASoundBankEntry &rEntry = GetEntry(i);
-        rEntry.m_iHandle = 0;
-        rEntry.m_iIndex = -1;
-        rEntry.m_uiFlags &= ~0xC;
-    }
-    TINT iFSB = m_iFSB;
-    if (fn_7F2D6C28(iFSB) == -2) {
-        while (fn_7F2D6C28(iFSB) == -2)
-            SOUNDBANK_WAIT();
-    }
-    fn_7F2D6398(iFSB);
-    m_iFSB = 0;
-    return 0;
-}
-
-TINT ASoundBankStream::UnloadSounds()
-{
-    for (TINT i = 0; i < m_oNames.GetNumElements(); i++) {
-        ASoundBankEntry &rEntry = GetEntry(i);
-        rEntry.m_iHandle = 0;
-        rEntry.m_iIndex = -1;
-        rEntry.m_uiFlags &= ~0xC;
-    }
-    TINT iFSB = m_iFSB;
-    if (iFSB) {
-        if (fn_7F2E0AE0(iFSB) == -2) {
-            while (fn_7F2E0AE0(iFSB) == -2)
-                SOUNDBANK_WAIT();
-        }
-        fn_7F2DFDB4(iFSB);
-        fn_7F2DF70C(iFSB);
-        m_iFSB = 0;
-    }
-    return 0;
-}
-
-TINT ASoundBankStream::LoadSounds()
-{
-    TINT iResult = 0;
-    TFileManager *pFileManager = TFileManager::ms_pSingleton;
-    TString8 strFile(*(const TString8 *)m_strPath, TNULL);
-    strFile.Concat(".");
-    strFile.Concat("fsb");
-    ASoundFileInfo oInfo;
-    pFileManager->GetFileInfo(strFile, oInfo);
-    TUINT uiMode = (GetEntry(0).m_uiFlags & 2) ? 0x1001130 : 0x1080130;
-    TINT iFSB = fn_7F2DF59C(oInfo.InternalPath.m_pBuffer, uiMode, oInfo.Offset, oInfo.Length);
-    if (iFSB) {
-        m_iFSB = iFSB;
-        for (TINT i = 0; i < m_oNames.GetNumElements(); i++) {
-            ASoundBankEntry &rEntry = GetEntry(i);
-            rEntry.m_iIndex = i;
-            rEntry.m_uiFlags |= 0xC;
-            rEntry.m_iHandle = iFSB;
-        }
-    } else {
-        iResult = -1;
-    }
-    return iResult;
 }
 
 TINT ASoundBankFile::LoadSounds()
@@ -210,6 +140,83 @@ TINT ASoundBankFile::LoadSounds()
         iResult = -1;
     }
     return iResult;
+}
+
+TINT ASoundBankFile::UnloadSounds()
+{
+    for (TINT i = 0; i < m_oNames.GetNumElements(); i++) {
+        ASoundBankEntry &rEntry = GetEntry(i);
+        rEntry.m_iHandle = 0;
+        rEntry.m_iIndex = -1;
+        rEntry.m_uiFlags &= ~0xC;
+    }
+    TINT iFSB = m_iFSB;
+    if (fn_7F2D6C28(iFSB) == -2) {
+        while (fn_7F2D6C28(iFSB) == -2)
+            SOUNDBANK_WAIT();
+    }
+    fn_7F2D6398(iFSB);
+    m_iFSB = 0;
+    return 0;
+}
+
+ASoundBankStream::ASoundBankStream(const TPString8 &a_rName, const TPString8 &a_rPath)
+    : ASoundBank(a_rName, a_rPath, 1)
+{
+}
+
+ASoundBankStream::~ASoundBankStream()
+{
+}
+
+TINT ASoundBankStream::LoadSounds()
+{
+    TINT iResult = 0;
+    TFileManager *pFileManager = TFileManager::ms_pSingleton;
+    TString8 strFile(*(const TString8 *)m_strPath, TNULL);
+    strFile.Concat(".");
+    strFile.Concat("fsb");
+    ASoundFileInfo oInfo;
+    pFileManager->GetFileInfo(strFile, oInfo);
+    TUINT uiMode = (GetEntry(0).m_uiFlags & 2) ? 0x1001130 : 0x1080130;
+    TINT iFSB = fn_7F2DF59C(oInfo.InternalPath.m_pBuffer, uiMode, oInfo.Offset, oInfo.Length);
+    if (iFSB) {
+        m_iFSB = iFSB;
+        for (TINT i = 0; i < m_oNames.GetNumElements(); i++) {
+            ASoundBankEntry &rEntry = GetEntry(i);
+            rEntry.m_iIndex = i;
+            rEntry.m_uiFlags |= 0xC;
+            rEntry.m_iHandle = iFSB;
+        }
+    } else {
+        iResult = -1;
+    }
+    return iResult;
+}
+
+TINT ASoundBankStream::UnloadSounds()
+{
+    for (TINT i = 0; i < m_oNames.GetNumElements(); i++) {
+        ASoundBankEntry &rEntry = GetEntry(i);
+        rEntry.m_iHandle = 0;
+        rEntry.m_iIndex = -1;
+        rEntry.m_uiFlags &= ~0xC;
+    }
+    TINT iFSB = m_iFSB;
+    if (iFSB) {
+        if (fn_7F2E0AE0(iFSB) == -2) {
+            while (fn_7F2E0AE0(iFSB) == -2)
+                SOUNDBANK_WAIT();
+        }
+        fn_7F2DFDB4(iFSB);
+        fn_7F2DF70C(iFSB);
+        m_iFSB = 0;
+    }
+    return 0;
+}
+
+ASoundBankSamples::~ASoundBankSamples()
+{
 }
 
 TINT ASoundBankSamples::LoadSounds()
@@ -315,6 +322,15 @@ void ASoundBankSamples::Release(TINT a_iIndex)
         rEntry.m_iHandle = 0;
         rEntry.m_uiFlags &= ~8;
     }
+}
+
+ASoundBankDir::ASoundBankDir(const TPString8 &a_rName, const TPString8 &a_rPath)
+    : ASoundBank(a_rName, a_rPath, 0)
+{
+}
+
+ASoundBankDir::~ASoundBankDir()
+{
 }
 
 TINT ASoundBankDir::LoadSounds()
