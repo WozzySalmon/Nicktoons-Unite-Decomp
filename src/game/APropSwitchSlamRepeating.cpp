@@ -41,15 +41,6 @@ APropSwitchSlamRepeating::~APropSwitchSlamRepeating()
     }
 }
 
-void APropSwitchSlamRepeating::Unk7F082B5C(TFLOAT a_fDeltaTime)
-{
-    if (m_iUnk194 == 1 && !Unk7F158D78()) {
-        m_pAnimD0->PlayAnimation(lbl_80196C88);
-        m_pAnimD0->Unk7F021050(lbl_80196C88, 0.0f);
-        m_iUnk194 = 0;
-    }
-}
-
 void APropSwitchSlamRepeating::Unk7F084650(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
 {
     if (m_iUnk170 != 0 && m_iUnk174 != 0)
@@ -91,6 +82,15 @@ void APropSwitchSlamRepeating::Unk7F084654()
     ANTWorldEntityAnimated::Unk7F084654();
 }
 
+void APropSwitchSlamRepeating::Unk7F082B5C(TFLOAT a_fDeltaTime)
+{
+    if (m_iUnk194 == 1 && !Unk7F158D78()) {
+        m_pAnimD0->PlayAnimation(lbl_80196C88);
+        m_pAnimD0->Unk7F021050(lbl_80196C88, 0.0f);
+        m_iUnk194 = 0;
+    }
+}
+
 TBOOL APropSwitchSlamRepeating::Unk7F158D78()
 {
     TUINT32 uiCount;
@@ -100,8 +100,8 @@ TBOOL APropSwitchSlamRepeating::Unk7F158D78()
         1.0f);
 
     while (uiIndex < uiCount) {
-        TVector4 oDelta = pResults[uiIndex].m_pEntity->m_vTranslation
-            - m_vTranslation;
+        const TVector4 &rcPosition = m_vTranslation;
+        TVector4 oDelta = pResults[uiIndex].m_pEntity->m_vTranslation - rcPosition;
         if (!(oDelta.MagnitudeSq() > 1.0f)) {
             if (pResults[uiIndex].m_pEntity->GetClass()->IsA(&APlayerEntity::ms_oClass))
                 return TTRUE;

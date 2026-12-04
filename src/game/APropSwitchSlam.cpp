@@ -28,8 +28,11 @@ APropSwitchSlam::APropSwitchSlam()
 APropSwitchSlam::~APropSwitchSlam()
 {
     if (m_pAnimD0 && m_pUnk190) {
-        TRef<ANamedAnimationSet> oRef(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
-        oRef->Unk7F023B6C(m_pUnk190);
+        {
+            TRef<ANamedAnimationSet> oRef;
+            oRef = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
+            oRef->Unk7F023B6C(m_pUnk190);
+        }
         if (m_pUnk190)
             delete m_pUnk190;
     }

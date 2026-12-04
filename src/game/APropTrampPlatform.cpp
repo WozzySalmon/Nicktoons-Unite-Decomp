@@ -21,10 +21,8 @@ extern T2GlobalAllocator lbl_80197624;
 
 TDEFINE_CLASS(APropTrampPlatform, APropLift, 0x10000, 16);
 
-APropTrampPlatform::APropTrampPlatform() : m_fUnk278(3.5f), m_iUnk27C(1)
+APropTrampPlatform::APropTrampPlatform() : m_pUnk270(TNULL), m_pUnk274(TNULL), m_fUnk278(3.5f), m_iUnk27C(1)
 {
-    m_pUnk270 = TNULL;
-    m_pUnk274 = TNULL;
     Unk7F08461C(0);
 }
 
@@ -73,12 +71,8 @@ void APropTrampPlatform::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
     APropLift::Unk7F0828CC(a_pProperties);
 
-    TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        TPString8 strName = TPString8::Create(pPool, *oModel->Unk7F05BBD0(), TNULL);
-        m_pUnk270 = new APropTramp(strName, this);
-    }
+    m_pUnk270 = new APropTramp(
+        TPString8::Create(TUnk80196050::GetTPString8Pool(), *m_pAnimD0->GetModelRef()->Unk7F05BBD0(), TNULL), this);
 
     Unk7F1515E0();
 
