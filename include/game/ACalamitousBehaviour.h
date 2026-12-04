@@ -2,6 +2,7 @@
 #define GAME_ACALAMITOUSBEHAVIOUR_H
 
 #include "game/AEnemyBehaviour.h"
+#include "toshi/TBitField.h"
 
 // Calamitous' enemy behaviour (0x130 bytes, 16-aligned). Its code is in
 // src/game/ACalamitousBehaviour.cpp. The three words at 0x120..0x128 are
@@ -17,7 +18,7 @@ public:
     virtual void Unk7F1B7760(); // slot 14
     virtual void Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
 
-    TBOOL IsAttackUsed(TINT a_iAttack) const { return (m_uiUnk124 & (1 << a_iAttack)) ? TTRUE : TFALSE; }
+    TBOOL IsAttackUsed(TINT a_iAttack) const { return (m_oUnk124.m_Values[0] & (1 << a_iAttack)) ? TTRUE : TFALSE; }
 
     TINT Unk7F11AECC();
     TINT Unk7F11B004();
@@ -27,7 +28,7 @@ public:
     TFLOAT UnkStripped() TSTRIPPED;
 
     TINT m_iUnk120;           // 0x120
-    TUINT m_uiUnk124;         // 0x124: bit mask of used attacks
+    TBitField<32> m_oUnk124;  // 0x124: bit per used attack
     TINT m_iUnk128;           // 0x128
     TUINT8 m_aUnk12C[0x4];    // 0x12C..0x12F
 };

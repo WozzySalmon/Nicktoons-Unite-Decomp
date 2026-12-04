@@ -20,15 +20,8 @@ TObject *ACalamitousBehaviour::CreateTObject() { return new ACalamitousBehaviour
 TObject *ACalamitousBehaviour::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ACalamitousBehaviour(); }
 
 ACalamitousBehaviour::ACalamitousBehaviour()
+    : m_iUnk120(0)
 {
-    m_iUnk120 = 0;
-    TINT i = 0;
-    TUINT uiZero = 0;
-    TUINT *pUnk124 = &m_uiUnk124;
-    do {
-        *pUnk124 = uiZero;
-        pUnk124--;
-    } while (--i >= 0);
     m_iUnk128 = 0;
 }
 
@@ -44,7 +37,7 @@ void ACalamitousBehaviour::Unk7F1B7760()
     if (pEntity->m_fUnk858 == 0.0f) {
         TINT iMask = 1 << pEntity->m_iUnk41C;
         TBOOL bUsed = TTRUE;
-        if (!(m_uiUnk124 & iMask))
+        if (!(m_oUnk124.m_Values[0] & iMask))
             bUsed = TFALSE;
         if (bUsed == TFALSE) {
             ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACalamitousSchedule>()->Unk7F1C1548(0xA5);
@@ -95,11 +88,11 @@ void ACalamitousBehaviour::Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVe
 
     TINT iMask = 1 << pEntity->m_iUnk41C;
     TBOOL bUsed = TTRUE;
-    if (!(m_uiUnk124 & iMask))
+    if (!(m_oUnk124.m_Values[0] & iMask))
         bUsed = TFALSE;
     if (bUsed)
         return;
-    m_uiUnk124 |= iMask;
+    m_oUnk124.m_Values[0] |= iMask;
     TINT iIndex = -1;
     switch (pEntity->m_iUnk41C) {
     case 0:
@@ -160,7 +153,7 @@ TINT ACalamitousBehaviour::Unk7F11AECC()
     TUnk7F11BAB0 *pEntity = (TUnk7F11BAB0 *)((TUINT8 *)m_pUnk0C - 0x10);
     TINT iTries = 0;
     TINT iCandidate = pEntity->m_iUnk41C;
-    TUINT *pMask = &m_uiUnk124;
+    TUINT32 *pMask = m_oUnk124.m_Values;
     while (iTries <= 9) {
         if (iCandidate != pEntity->m_iUnk41C) {
             TINT iMask = 1 << iCandidate;
@@ -210,7 +203,7 @@ TINT ACalamitousBehaviour::Unk7F11B004()
     for (i = 0, iUnused = 0; i < 4; i++) {
         TINT iMask = 1 << i;
         TBOOL bUsed = TTRUE;
-        if (!(m_uiUnk124 & iMask))
+        if (!(m_oUnk124.m_Values[0] & iMask))
             bUsed = TFALSE;
         if (bUsed == TFALSE)
             iUnused++;

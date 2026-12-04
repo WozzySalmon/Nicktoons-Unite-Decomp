@@ -77,6 +77,10 @@ public:
     TVector4 Unk7F118D58();
     void Unk7F1196E8(TFLOAT a_fDeltaTime);
     void Unk7F119750(TFLOAT a_fMinRange, TFLOAT a_fMaxRange);
+
+    // The boss's schedule component (inline in ACalamitous.cpp; no null
+    // check, because the base conversion is of this).
+    inline ACalamitousSchedule *GetSchedule();
     void Unk7F119960(TFLOAT a_fDeltaTime);
     void Unk7F119A98();
     void Unk7F119DD8(TVector4 &a_rPosition);

@@ -43,6 +43,7 @@
 #include "game/TUnk7F1E939C.h"
 #include "game/TUnk7F1E28BC.h"
 #include "game/TUnk80195960.h"
+#include "toshi/TBitField.h"
 #include "game/TUnk7F0958F0.h"
 #include "game/TUnk7F068444.h"
 #include "game/AApplication.h"
@@ -105,6 +106,11 @@ static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity
 static inline ACalamitousBehaviour *GetBehaviour(ANTCharEntity *a_pEntity)
 {
     return (ACalamitousBehaviour *)a_pEntity->m_oComponents.GetBehaviour();
+}
+
+inline ACalamitousSchedule *ACalamitous::GetSchedule()
+{
+    return FindComponent<ACalamitousSchedule>();
 }
 
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
@@ -311,31 +317,31 @@ void ACalamitous::Unk7F118144(ANTWorldEntity *a_pGenerator, ACalamitous *a_pBoss
         pAttack->Unk7F1E9EE8();
 
     if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer, "generator_01") == 0) {
-        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->IsAttackUsed(1) == TTRUE)
+        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(1) == TTRUE)
             return;
         a_pBoss->m_afUnk46C[1] = g_pUnk80195B1C->m_pUnkC->m_fUnk124;
         a_pBoss->m_iUnk41C = 1;
     } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer, "generator_02") ==
                0) {
-        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->IsAttackUsed(2) == TTRUE)
+        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(2) == TTRUE)
             return;
         a_pBoss->m_afUnk46C[2] = g_pUnk80195B1C->m_pUnkC->m_fUnk124;
         a_pBoss->m_iUnk41C = 2;
     } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer, "generator_03") ==
                0) {
-        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->IsAttackUsed(0) == TTRUE)
+        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(0) == TTRUE)
             return;
         a_pBoss->m_afUnk46C[0] = g_pUnk80195B1C->m_pUnkC->m_fUnk124;
         a_pBoss->m_iUnk41C = 0;
     } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer, "generator_04") ==
                0) {
-        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->IsAttackUsed(3) == TTRUE)
+        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(3) == TTRUE)
             return;
         a_pBoss->m_afUnk46C[3] = g_pUnk80195B1C->m_pUnkC->m_fUnk124;
         a_pBoss->m_iUnk41C = 3;
     }
     a_pBoss->m_fUnk858 = 0.0f;
-    ((ANTWorldEntity *)a_pBoss)->FindComponent<ACalamitousSchedule>()->Unk7F1C1548(0xA5);
+    a_pBoss->GetSchedule()->Unk7F1C1548(0xA5);
 }
 
 // A generator was switched on or off: the shield of its character (unless
@@ -346,22 +352,22 @@ void ACalamitous::Unk7F1185B4(ANTWorldEntity *a_pGenerator, TINT a_iOn, ACalamit
     TINT iCharacter = -1;
     if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer,
                                              "generator_01") == 0) {
-        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->IsAttackUsed(1) == TTRUE)
+        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(1) == TTRUE)
             return;
         iCharacter = 1;
     } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer,
                                                     "generator_02") == 0) {
-        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->IsAttackUsed(2) == TTRUE)
+        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(2) == TTRUE)
             return;
         iCharacter = 2;
     } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer,
                                                     "generator_03") == 0) {
-        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->IsAttackUsed(0) == TTRUE)
+        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(0) == TTRUE)
             return;
         iCharacter = 0;
     } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer,
                                                     "generator_04") == 0) {
-        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->IsAttackUsed(3) == TTRUE)
+        if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(3) == TTRUE)
             return;
         iCharacter = 3;
     }
