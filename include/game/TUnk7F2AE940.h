@@ -27,6 +27,7 @@ public:
     void SetText(const TWCHAR *a_wszText) TSTRIPPED;
     void SetScale(TFLOAT a_fScale) TSTRIPPED;
     void SetLayoutWidth(TFLOAT a_fWidth) TSTRIPPED;
+    void SetUnk58(TINT a_iUnk) TSTRIPPED;
 
     void *m_pUnk4C;  // 0x4C: the text (wide characters; the vtable pointer is at 0x48)
     TINT m_iUnk50;   // 0x50: the font
@@ -35,6 +36,11 @@ public:
     TINT m_iUnk5C;   // 0x5C: 1 if the height has to be worked out again
     TINT m_iUnk60;   // 0x60: 1 if the size is the given one
 };
+
+inline void TUnk7F2AE940::SetUnk58(TINT a_iUnk)
+{
+    m_iUnk58 = a_iUnk;
+}
 
 inline void TUnk7F2AE940::SetText(const TWCHAR *a_wszText)
 {

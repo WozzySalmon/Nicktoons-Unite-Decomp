@@ -89,13 +89,22 @@ public:
     TFLOAT m_fUnk6C;     // 0x6C: the arrows' height scale
     TFLOAT m_fUnk70;     // 0x70
     TFLOAT m_fUnk74;     // 0x74
-    TUINT8 m_aUnk78[0x100 - 0x78];
+    TUINT8 m_aUnk78[0xE8 - 0x78];
+    TFLOAT m_afUnkE8[3];  // 0xE8: the end-of-level rows' name colour (0 to 1)
+    TFLOAT m_afUnkF4[3];  // 0xF4: their counter's colour
     TFLOAT m_afUnk100[4]; // 0x100: the player column's values for players 0, 1, 3 and 2
-    TUINT8 m_aUnk110[0x124 - 0x110];
+    TFLOAT m_fUnk110;    // 0x110: the rows' name scale
+    TFLOAT m_fUnk114;    // 0x114: their gap before the token picture
+    TFLOAT m_fUnk118;    // 0x118: the token picture's scale
+    TFLOAT m_fUnk11C;    // 0x11C: the star picture's scale
+    TUINT8 m_aUnk120[4];
     TINT m_iUnk124;      // 0x124: how fast the front-end counter counts
     TUINT8 m_aUnk128[0x14C - 0x128];
     TFLOAT m_fUnk14C;    // 0x14C: the menu subtitle's height scale
-    TUINT8 m_aUnk150[0x174 - 0x150];
+    TUINT8 m_aUnk150[0x168 - 0x150];
+    TFLOAT m_fUnk168;    // 0x168: the rows' gap before the star picture
+    TUINT8 m_aUnk16C[4];
+    TFLOAT m_fUnk170;    // 0x170: their gap before the counter
     TFLOAT m_fUnk174;    // 0x174
     TFLOAT m_fUnk178;    // 0x178
     TFLOAT m_fUnk17C;    // 0x17C
@@ -105,6 +114,7 @@ public:
     TFLOAT m_fUnk18C;    // 0x18C
     TUINT8 m_aUnk190[4]; // 0x190
     TFLOAT m_fUnk194;    // 0x194: the text box frame's height scale
+    TFLOAT m_fUnk198;    // 0x198: the end-of-level rows' height
 };
 
 // The huddata block at TUnk8019565C+0, read by the boss HUD elements. Only

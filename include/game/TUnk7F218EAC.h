@@ -2,19 +2,10 @@
 #define GAME_TUNK7F218EAC_H
 
 #include "game/TUnkGUIElement.h"
+#include "game/TUnk7F219FDC.h"
 #include "toshi/T2Vector.h"
 
 class APlayerEntity;
-
-// The 0x130-byte element TUnk7F218EAC makes for each player (its code,
-// from the constructor fn_7F219740, is in game/Unk7F219740.cpp; not
-// decompiled yet). Only its constructor is declared.
-class TUnk7F219740 : public TUnkGUIElement {
-public:
-    TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fUnk, TINT a_iUnk) __asm__("fn_7F219740");
-
-    TUINT8 m_aUnk4C[0x130 - 0x4C]; // 0x4C
-};
 
 // A column of one TUnk7F219740 per player (0x94 bytes, vtable
 // lbl_800A4E08, only the destructor overridden), the players with the

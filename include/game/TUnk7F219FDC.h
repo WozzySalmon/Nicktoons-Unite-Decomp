@@ -3,6 +3,11 @@
 
 #include "game/TUnkGUIElement.h"
 
+class APlayerEntity;
+class TUnk7F20E4B0;
+class TUnk7F20E260;
+class TUnk7F2AE5C0;
+
 // The front-end element class that the vtable lbl_800A4F00 belongs to (its
 // code is at the start of game/Unk7F21863C.cpp). Its base TUnk7F20DA24
 // (code in game/Unk7F202744.cpp) is a colour and alpha animation: it fades
@@ -67,9 +72,13 @@ public:
     TUnk7F20DA24 *m_pUnkB0;    // 0xB0: the owner
 };
 
-class TUnk7F219FDC : public TUnk7F20DA24 {
+// A player's row in the end-of-level column (0x130 bytes, vtable
+// lbl_800A4F00): the player's name and character picture, and a counter
+// with token and star pictures. The code is in game/Unk7F219740.cpp.
+class TUnk7F219740 : public TUnk7F20DA24 {
 public:
-    virtual ~TUnk7F219FDC();
+    TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCount);
+    virtual ~TUnk7F219740();
     // Slot 1 (fn_7F21A2A8).
     virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F21A2A8");
     // Slot 3 (fn_7F21A4CC): draws the children.
@@ -78,16 +87,16 @@ public:
     // Starts (1) or stops the front-end sound this element plays.
     void SetSound(TINT a_iOn) __asm__("fn_7F21A460");
 
-    TUnkGUIElement *m_pUnkB4;  // 0xB4
-    TUnkGUIElement *m_pUnkB8;  // 0xB8
-    TUnkGUIElement *m_pUnkBC;  // 0xBC
-    TUnkGUIElement *m_pUnkC0;  // 0xC0
-    TUnkGUIElement *m_pUnkC4;  // 0xC4
-    TUnkGUIElement *m_pUnkC8;  // 0xC8
-    TUnkGUIElement *m_pUnkCC;  // 0xCC
-    TUnkGUIElement *m_pUnkD0;  // 0xD0
-    TUnkGUIElement *m_pUnkD4;  // 0xD4
-    TINT m_iUnkD8;             // 0xD8
+    TUnk7F20E4B0 *m_pUnkB4; // 0xB4: the name
+    TUnk7F2AE5C0 *m_pUnkB8; // 0xB8: a frame around the name and the rest
+    TUnk7F20E260 *m_pUnkBC; // 0xBC: the character picture
+    TUnk7F2AE5C0 *m_pUnkC0; // 0xC0: a frame after the picture
+    TUnk7F2AE5C0 *m_pUnkC4; // 0xC4: a frame after the counter
+    TUnk7F20E4B0 *m_pUnkC8; // 0xC8: the counter
+    TUnk7F20E260 *m_pUnkCC; // 0xCC: the token picture
+    TUnk7F20E260 *m_pUnkD0; // 0xD0: the star picture
+    TUnk7F2AE5C0 *m_pUnkD4; // 0xD4: a frame after the star
+    APlayerEntity *m_pPlayer;  // 0xD8
     TFLOAT m_fUnkDC;           // 0xDC
     TFLOAT m_fUnkE0;           // 0xE0
     TWCHAR m_awszUnkE4[0x20];  // 0xE4..0x123: the counter text
