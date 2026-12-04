@@ -71,10 +71,12 @@ public:
     TUINT8 m_aUnkDC[4];    // 0xDC
     TFLOAT m_fUnkE0;       // 0xE0: the bounds of its random projectile lifetime
     TFLOAT m_fUnkE4;       // 0xE4
-    TUINT8 m_aUnkE8[4];    // 0xE8
+    TFLOAT m_fUnkE8;       // 0xE8: AWeaponCleftBoyWonder's shot speed
     TFLOAT m_fUnkEC;       // 0xEC: ACrystalFire reads these two bounds
     TFLOAT m_fUnkF0;       // 0xF0
-    TUINT8 m_aUnkF4[0xC];  // 0xF4..0xFF
+    TFLOAT m_fUnkF4;       // 0xF4: AWeaponCleftBoyWonder's shot height
+    TFLOAT m_fUnkF8;       // 0xF8: its ground search distance
+    TFLOAT m_fUnkFC;       // 0xFC: the shot's height above the ground
     TFLOAT m_fUnk100;      // 0x100
     TFLOAT m_fUnk104;      // 0x104
     TFLOAT m_fUnk108;      // 0x108
@@ -125,8 +127,14 @@ public:
         TINT m_iUnk10;     // ATimmy's combo window reads it as a float
         TFLOAT m_fUnk10;
     };
-    void *m_pUnk14;        // 0x14: AJackFenton's constructor reads it
-    TINT m_iUnk18;         // 0x18: ASandy copies it to its 0x17C/0x180
+    union {                // 0x14: AJackFenton's constructor reads it;
+        void *m_pUnk14;    // AWeaponCleftBoyWonder's shot range (upgraded)
+        TFLOAT m_fUnk14;
+    };
+    union {                // 0x18: ASandy copies it to its 0x17C/0x180;
+        TINT m_iUnk18;     // AWeaponCleftBoyWonder's shot range
+        TFLOAT m_fUnk18;
+    };
     TFLOAT m_fUnk1C;       // 0x1C: AWeaponDoodleBob reads these three
     TFLOAT m_fUnk20;       // 0x20
     TFLOAT m_fUnk24;       // 0x24

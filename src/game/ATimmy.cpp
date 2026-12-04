@@ -123,7 +123,7 @@ ATimmy::ATimmy()
     m_pWeapon554 = new AWeaponStarFlinger;
     m_pWeapon554->Unk64(this);
     m_pActiveWeapon = m_pWeapon554;
-    m_pWeapon558 = new TUnk7F18D708;
+    m_pWeapon558 = new AWeaponCleftBoyWonder;
     m_pWeapon558->Unk64(this);
     m_pWeapon55C = new AWeaponFreezeRay;
     m_pWeapon55C->Unk64(this);
@@ -1088,7 +1088,7 @@ void ATimmy::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
         else if (Unk7F084624() == 0x92)
             Unk7F0A76EC(1);
         else if (Unk7F084624() == 0x85 && m_pActiveWeapon == m_pWeapon558)
-            static_cast<TUnk7F18D708 *>(m_pActiveWeapon)->Unk7F18E018(2);
+            static_cast<AWeaponCleftBoyWonder *>(m_pActiveWeapon)->Unk7F18E018(2);
         APlayerEntity::Unk7F084810(a_iState, a_fTime);
     }
 }

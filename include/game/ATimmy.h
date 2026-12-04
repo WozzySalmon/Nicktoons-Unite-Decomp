@@ -8,7 +8,7 @@
 #include "game/AShield.h"
 #include "game/ANTWorldEntityAnimated.h"
 #include "game/AWeaponRemedy.h"
-#include "game/TUnk7F18D708.h"
+#include "game/AWeaponCleftBoyWonder.h"
 #include "game/TUnk7F1E6BEC.h"
 #include "toshi/TPString8.h"
 #include "toshi/TRef.h"
@@ -83,7 +83,7 @@ public:
     TINT m_iUnk54C;                 // 0x54C
     TINT m_iUnk550;                 // 0x550
     AWeaponStarFlinger *m_pWeapon554; // 0x554
-    TUnk7F18D708 *m_pWeapon558;     // 0x558: the chin-trail weapon
+    AWeaponCleftBoyWonder *m_pWeapon558; // 0x558
     AWeaponFreezeRay *m_pWeapon55C; // 0x55C
     AWeaponRemedy *m_pRemedy560;    // 0x560
     ATimmyWeapon *m_pActiveWeapon;       // 0x564

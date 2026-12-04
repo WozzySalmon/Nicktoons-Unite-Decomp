@@ -1,0 +1,334 @@
+// Unit 0x7F18D698-0x7F18ED84 (was game/Unk7F18D698.cpp): AWeaponCleftBoyWonder
+// (include/game/AWeaponCleftBoyWonder.h).
+
+#include <new>
+// The original's .rodata has TRenderName.h's message, TTextureFactory.h's
+// names and the ribbon effect's three names (from the shot helper's
+// headers) before this unit's strings, as in AWeaponFoamGloves.
+#include "toshi/TRenderName.h"
+#include "toshi/TPString8Static.h"
+#include "game/AWeaponCleftBoyWonder.h"
+#include "game/AAnimatableObject.h"
+#include "game/AModelInstance.h"
+#include "game/AProjectileCleft.h"
+#include "game/ANTCharEntity.h"
+#include "game/ANTWorldEntity.h"
+#include "game/AWeaponGhostPhaseableImpl.h"
+#include "game/TUnk7F1E6BEC.h"
+#include "game/TUnk801958E8.h"
+#include "game/TUnk8019599C.h"
+#include "game/TUnk8019599CObject4C.h"
+#include "game/TUnk80195C20.h"
+#include "game/TUnk80195C40.h"
+#include "game/TUnk7F068444.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TString8.h"
+
+TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
+extern const TFLOAT lbl_801984C8;
+
+// Pooled names (AApplication's table in game/Unk7F045B60.cpp).
+extern TPString8 lbl_80197284 __asm__("lbl_80197284"); // "timmychin"
+extern TPString8 lbl_80197100 __asm__("lbl_80197100"); // "jump_slam_cleft"
+extern TPString8 lbl_80196F48 __asm__("lbl_80196F48");
+
+TDEFINE_CLASS(AWeaponCleftBoyWonder, ATimmyWeapon, 0x10000, 4);
+
+// Timmy's attack animations, in the order the static initialiser builds them.
+static TPString8Static s_strSlamFire = "slam_FIRE";
+static TPString8Static s_strSlamFireO = "slam_FIRE_o";
+static TPString8Static s_strCombo1 = "attack_combo1";
+static TPString8Static s_strCombo2 = "attack_combo2";
+static TPString8Static s_strCombo3 = "attack_combo3";
+static TPString8Static s_strCombo1O = "attack_combo1_o";
+static TPString8Static s_strCombo2O = "attack_combo2_o";
+static TPString8Static s_strCombo3O = "attack_combo3_o";
+
+AWeaponCleftBoyWonder::AWeaponCleftBoyWonder()
+    : m_bOut(0), m_pChin(TNULL), m_pShot(TNULL)
+{
+    m_pUnk18 = TUnk8019599C::ms_pSingleton->m_pUnk20;
+    m_pChin = Unk7F18AF44(&lbl_80197284);
+    m_pChin->GetModelRef()->Unk7F05D0AC();
+    TRef<AModelInstance> oChin = m_pChin->GetModelRef();
+    m_iFingerBone = oChin->Unk7F05C1C0(TString8("c_chin_finger02", 0));
+    m_pUnk44 = new TUnk7F069724();
+    m_pShot = new TUnk7F1E6BEC(TNULL, 0x15, &lbl_80197100, &lbl_80196F48, -0xB1, 1.0f);
+    for (TINT i = 0; i < 4; i++) {
+        m_aTrails[i] = lbl_801958A0->Unk7F05F25C(TString8("fx_ttchintrail", 0));
+        if (m_aTrails[i]) {
+            m_aTrails[i]->Unk7F05C808();
+            m_aTrails[i]->Unk7F05CD80(0);
+            m_aTrails[i]->Unk7F05C5A0(1.0f);
+            m_aTrails[i]->Unk7F05C010(0);
+        }
+        m_afTrailTimes[i] = 0.0f;
+    }
+}
+
+void AWeaponCleftBoyWonder::Unk64(void *a_pUnk)
+{
+    m_pShot->Unk7F1E6A30((TINT)a_pUnk);
+    m_pChin->GetModelRef()->Unk7F05D948(ANTWorldEntity::Unk7F083E9C, a_pUnk);
+    m_pEntity = a_pUnk;
+}
+
+AWeaponCleftBoyWonder::~AWeaponCleftBoyWonder()
+{
+    if (m_pShot)
+        delete m_pShot;
+    if (m_pUnk44)
+        delete m_pUnk44;
+    Unk7F18AFC4(m_pChin);
+    for (TINT i = 0; i < 4; i++) {
+        if (m_aTrails[i]) {
+            AModelInstance *pTrail = m_aTrails[i];
+            m_aTrails[i] = TNULL;
+            lbl_801958A0->Unk7F05F410(pTrail);
+        }
+    }
+}
+
+void AWeaponCleftBoyWonder::Unk7F18BA0C(TFLOAT a_fDeltaTime)
+{
+    if (m_bOut) {
+        m_pShot->Unk7F1E6BA4(a_fDeltaTime);
+        Unk7F18E0E4(a_fDeltaTime);
+    }
+}
+
+void AWeaponCleftBoyWonder::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
+{
+    TINT iMode;
+    TFLOAT fDist;
+    TFLOAT fDot;
+    if (static_cast<AAnimatableObject *>(Unk6C())->Unk7F020E64(s_strSlamFire.m_oString) == 1 || static_cast<AAnimatableObject *>(Unk6C())->Unk7F020E64(s_strSlamFireO.m_oString) == 1) {
+        iMode = 0x15;
+        static TFLOAT s_fSlamDot = Unk7F312390(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk34 * 0.017453294f);
+        fDot = s_fSlamDot;
+        fDist = TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk30;
+    } else if (static_cast<AAnimatableObject *>(Unk6C())->Unk7F020E64(s_strCombo1.m_oString) == 1 ||
+               static_cast<AAnimatableObject *>(Unk6C())->Unk7F020E64(s_strCombo1O.m_oString) == 1) {
+        iMode = 0x12;
+        static TFLOAT s_fCombo1Dot = Unk7F312390(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk24 * 0.017453294f);
+        fDot = s_fCombo1Dot;
+        fDist = TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk20;
+        Unk7F18E018(0);
+    } else if (static_cast<AAnimatableObject *>(Unk6C())->Unk7F020E64(s_strCombo2.m_oString) == 1 ||
+               static_cast<AAnimatableObject *>(Unk6C())->Unk7F020E64(s_strCombo2O.m_oString) == 1) {
+        iMode = 0x13;
+        static TFLOAT s_fCombo2Dot = Unk7F312390(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk2C * 0.017453294f);
+        fDot = s_fCombo2Dot;
+        fDist = TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk28;
+        Unk7F18E018(1);
+    } else {
+        return;
+    }
+    Unk7F18B644(a_rVec, iMode, fDist, fDot);
+}
+
+void AWeaponCleftBoyWonder::Unk68(TINT a_iUnk)
+{
+    m_bOut = a_iUnk;
+    if (a_iUnk == 0) {
+        for (TINT i = 0; i < 4; i++) {
+            if (m_aTrails[i])
+                m_aTrails[i]->Unk7F05C010(0);
+            m_afTrailTimes[i] = 0.0f;
+        }
+    }
+}
+
+void AWeaponCleftBoyWonder::Unk7F18E018(TINT a_iIndex)
+{
+    TFLOAT fTime;
+    switch (a_iIndex) {
+    case 0:
+        fTime = 0.05f;
+        break;
+    case 1:
+        fTime = 0.1f;
+        break;
+    case 2:
+        fTime = 0.05f;
+        break;
+    case 3:
+        fTime = 0.05f;
+        break;
+    default:
+        fTime = 0.0f;
+        break;
+    }
+    m_afTrailTimes[a_iIndex] = fTime + 0.4f;
+    if (m_aTrails[a_iIndex]) {
+        m_aTrails[a_iIndex]->Unk7F05C010(0);
+        m_aTrails[a_iIndex]->Unk7F05C5A0(1.0f);
+        Unk7F18E2FC(a_iIndex);
+    }
+}
+
+void AWeaponCleftBoyWonder::Unk7F18E0E4(TFLOAT a_fDeltaTime)
+{
+    TVector4 vCentre = static_cast<ANTWorldEntity *>(Unk60())->Unk7F0847A8();
+    for (TINT i = 0; i <= 3; i++) {
+        if (!(m_afTrailTimes[i] <= 0.0f)) {
+            TFLOAT fTime = m_afTrailTimes[i] - a_fDeltaTime;
+            m_afTrailTimes[i] = fTime;
+            if (!(fTime > 0.0f)) {
+                m_aTrails[i]->Unk7F05C010(0);
+                m_afTrailTimes[i] = 0.0f;
+            } else if (!(fTime > 0.4f)) {
+                m_aTrails[i]->Unk7F05C5A0(fTime * 2.5f);
+                TVector4 vPos = vCentre;
+                switch (i) {
+                case 1:
+                    vPos.y -= 0.4f;
+                    break;
+                case 2:
+                {
+                    TVector4 vOffset = static_cast<ANTWorldEntity *>(Unk60())->Unk7F084050();
+                    vOffset.Multiply(-0.75f);
+                    vPos.Add(vOffset);
+                    break;
+                }
+                case 3:
+                {
+                    TVector4 vOffset = static_cast<ANTWorldEntity *>(Unk60())->Unk7F084050();
+                    vOffset.Multiply(-0.25f);
+                    vPos.Add(vOffset);
+                    break;
+                }
+                }
+                m_aTrails[i]->Unk7F05BEC0(vPos);
+                m_aTrails[i]->Unk7F05C010(1);
+            } else {
+                m_aTrails[i]->Unk7F05C010(0);
+            }
+        }
+    }
+}
+
+void AWeaponCleftBoyWonder::Unk7F18E2FC(TINT a_iIndex)
+{
+    TVector4 vPos = static_cast<ANTWorldEntity *>(Unk60())->Unk7F0847A8();
+    TMatrix44 oMatrix = static_cast<ANTWorldEntity *>(Unk60())->Unk7F083F24();
+    if (m_aTrails[a_iIndex]) {
+        switch (a_iIndex) {
+        case 0:
+            oMatrix.Unk7F293358(lbl_801984C8 * 0.125f);
+            break;
+        case 1:
+            oMatrix.Unk7F293358(lbl_801984C8 * 0.875f);
+            vPos.y -= 0.4f;
+            break;
+        case 2:
+            oMatrix.Unk7F293358(lbl_801984C8 * 0.5f);
+        {
+            TVector4 vOffset = static_cast<ANTWorldEntity *>(Unk60())->Unk7F084050();
+            vOffset.Multiply(-0.75f);
+            vPos.Add(vOffset);
+            break;
+        }
+        case 3:
+            oMatrix.Unk7F293358(lbl_801984C8 * 0.5f);
+        {
+            TVector4 vOffset = static_cast<ANTWorldEntity *>(Unk60())->Unk7F084050();
+            vOffset.Multiply(-0.25f);
+            vPos.Add(vOffset);
+            break;
+        }
+        }
+        oMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION) = vPos;
+        m_aTrails[a_iIndex]->Unk7F05BBDC(oMatrix);
+    }
+}
+
+void AWeaponCleftBoyWonder::Unk7F18E538()
+{
+    TMatrix44 oBone;
+    TRef<AModelInstance> oChin = m_pChin->GetModelRef();
+    oChin->Unk7F05C25C(m_iFingerBone, oBone);
+    TVector4 vStart = oBone.GetTranslation();
+    TVector4 vDirection = static_cast<ANTWorldEntity *>(m_pEntity)->Unk7F084050();
+    ANTWorldEntity *pTarget = static_cast<ANTCharEntity *>(m_pEntity)->m_pUnk16C;
+    if (pTarget) {
+        TVector4 vToTarget = pTarget->Unk7F0847A8() - vStart;
+        vDirection = vToTarget;
+        vDirection.Normalise();
+    }
+    vDirection.w = 1.0f;
+    vStart.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkF4;
+    TVector4 vPos;
+    Unk7F18E808(vStart, vPos);
+    m_pShot->Unk7F1E6A38(vPos, 0, 1.0f);
+    vPos.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkFC;
+    vDirection.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkE8);
+    TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x16, vPos, vDirection);
+    if (pShot) {
+        TUnk80195C40 *pUpgrades = TUnk80195C40::ms_pSingleton;
+        TINT iWeapon = Unk7F18BA04();
+        TFLOAT fRange;
+        if (pUpgrades->Unk7F196290(TUnk80195C40::Unk7F196500(iWeapon), iWeapon) == 1)
+            fRange = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk14;
+        else
+            fRange = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk18;
+        ((AProjectileCleft *)pShot)->Unk7F17AD10(fRange / TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkE8, m_pEntity);
+        Unk7F18E018(3);
+        Unk7F18B8E0(1, 2, 4);
+    }
+}
+
+void AWeaponCleftBoyWonder::Unk7F18E808(const TVector4 &a_rcFrom, TVector4 &a_rOut)
+{
+    TUnk7F063540Hits oHits;
+    oHits.m_iCount = 0;
+    TFLOAT fDistance = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkF8;
+    TUnk7F0649Hit *pHit = oHits.m_aHits;
+    for (TINT i = 0; i < 0x100; i++) {
+        pHit->m_iUnk0 = 0;
+        pHit->m_iUnk4 = -1;
+        pHit->m_iUnk8 = -1;
+        pHit->m_fUnkC = -1.0f;
+        pHit->m_iUnk10 = 0;
+        pHit++;
+    }
+    TUnk7F068444 *pResult = TUnk801958E8::ms_pSingleton->Unk7F063540(a_rcFrom, TVector4::VEC_POSY, fDistance, &oHits,
+                                                                       TNULL, TNULL, 0xA, -0xB1, 0x27);
+    if (pResult && (TUINT)(pResult->m_iUnk3C - 1) <= 1 && !(fDistance < 0.0f)) {
+        TBOOL bGround = TTRUE;
+        if (!(Unk7F069704(pResult)->m_ucUnkB8 & 0x80))
+            bGround = TFALSE;
+        if (bGround) {
+            TVector4 vGround = a_rcFrom + TVector4::VEC_POSY * fDistance;
+            a_rOut = vGround;
+            a_rOut.y += -0.02f;
+            return;
+        }
+    }
+
+    oHits.m_iCount = 0;
+    TFLOAT fDistance2 = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkF8;
+    pHit = oHits.m_aHits;
+    for (TINT i = 0; i < 0x100; i++) {
+        pHit->m_iUnk0 = 0;
+        pHit->m_iUnk4 = -1;
+        pHit->m_iUnk8 = -1;
+        pHit->m_fUnkC = -1.0f;
+        pHit->m_iUnk10 = 0;
+        pHit++;
+    }
+    if (TUnk801958E8::ms_pSingleton->Unk7F063540(a_rcFrom, TVector4::VEC_POSY, fDistance2, &oHits, TNULL, TNULL, 1,
+                                                 -0xB1, 0x27)) {
+        if (oHits.Begin() != oHits.End()) {
+            TVector4 vGround = a_rcFrom + TVector4::VEC_POSY * fDistance2;
+            a_rOut = vGround;
+            a_rOut.y += -0.02f;
+            return;
+        }
+    }
+    a_rOut = a_rcFrom;
+}
+
+// Copies emitted after the static initialiser.
+inline TINT AWeaponCleftBoyWonder::Unk7F18BA04() { return 0xE; }
+inline void *AWeaponCleftBoyWonder::Unk6C() { return m_pChin; }

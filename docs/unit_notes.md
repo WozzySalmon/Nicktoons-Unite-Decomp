@@ -13138,3 +13138,24 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   OpenBarnyard's two `TINT16`s (OnAttach passes -1, -1; TGUIScreen's
   override renamed), and `AHudElement::Unknown1` takes two TINTs (the
   dialog passes them to `TGUIWidget::SetPosition`).
+
+## game/AWeaponCleftBoyWonder.cpp (was Unk7F18D698, NonMatching: 16 of 18 match)
+
+- Timmy's Cleft weapon (0x48): the "timmychin" model, a TUnk7F1E6BEC shot
+  helper and four "fx_ttchintrail" trails (TRef array at 0x24, times at
+  0x34), on ATimmyWeapon. ATimmy's m_pWeapon558; replaces the
+  `TUnk7F18D708.h` placeholder.
+- Matching shapes: the destructor's loop needs `if (m_aTrails[i]) {
+  AModelInstance *p = m_aTrails[i]; ... }` (the original loads into r4 and
+  copies); the trail offsets are a per-case `TVector4 vOffset =
+  ...Unk7F084050(); vOffset.Multiply(k); vPos.Add(vOffset);` (cross-jumped
+  between cases 2 and 3); the first test is `!(t <= 0.0f)` (`cror un,eq,lt;
+  bso`); Unk7F18E018's switch has separate `case 0`, `case 2` and `case 3`
+  bodies (separate compares for 2 and 3; merged code).
+- Not matched: slot 6 (`fn_7F18DD4C`, the final call's `fmr f1` and `mr r5`
+  are swapped; tried declaration orders, a copy and a used result) and
+  fn_7F18E808 (the ground search: the original's frame is 0x10 bigger and
+  its two distance floats sit after all the vector temporaries).
+- TUnk8019599C fields: Object4C 0x20-0x34 (the three attacks' reach and aim
+  angle), Inner 0xE8/0xF4/0xF8/0xFC (shot speed, height, ground search,
+  height above ground), Entry 0x14/0x18 as floats (the shot range).

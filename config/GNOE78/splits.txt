@@ -2496,10 +2496,12 @@ game/AWeaponBubbleWand.cpp:
 	.rodata     start:0x8008CC50 end:0x8008CD78
 	.bss        start:0x8012BBA0 end:0x8012BBD0
 
-game/Unk7F18D698.cpp:
+game/AWeaponCleftBoyWonder.cpp:
 	.vmtext     start:0x7F18D698 end:0x7F18ED84
 	.ctors      start:0x7F314E4C end:0x7F314E50
 	.dtors      start:0x7F31572C end:0x7F315730
+	.rodata     start:0x8008CD78 end:0x8008CFE8
+	.bss        start:0x8012BBD0 end:0x8012BC60
 
 game/AWeaponDoodleBob.cpp:
 	.vmtext     start:0x7F18ED84 end:0x7F18F4EC

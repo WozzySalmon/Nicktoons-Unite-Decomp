@@ -18,7 +18,14 @@ public:
     TFLOAT m_fUnk14;       // 0x14
     TFLOAT m_fUnk18;       // 0x18
     TFLOAT m_fUnk1C;       // 0x1C
-    TUINT8 m_aUnk20[0x18]; // 0x20..0x37
+    // AWeaponCleftBoyWonder's three attacks: the reach and the aim angle (in
+    // degrees) of the first combo hit, the second and the slam.
+    TFLOAT m_fUnk20;       // 0x20
+    TFLOAT m_fUnk24;       // 0x24
+    TFLOAT m_fUnk28;       // 0x28
+    TFLOAT m_fUnk2C;       // 0x2C
+    TFLOAT m_fUnk30;       // 0x30
+    TFLOAT m_fUnk34;       // 0x34
     TFLOAT m_fUnk38;       // 0x38: AWeaponFoamGloves' aiming angle
     TFLOAT m_fUnk3C;       // 0x3C
     TFLOAT m_fUnk40;       // 0x40: ABob's karate lunge speed (also m_fUnk15C)
