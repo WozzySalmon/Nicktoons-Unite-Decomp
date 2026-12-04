@@ -77,7 +77,7 @@ public:
     // Removes the states (AApplication.h's Shutdown).
     void Shutdown() __asm__("fn_7F011FD0");
 
-    static TUnk7F0115C4 *ms_pSingleton __asm__("lbl_80195650");
+    static TUnk7F0115C4 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F0115C4.ms_pSingleton");
 };
 
 // g_oTheApp (AApplication, include/game/AApplication.h), with only its

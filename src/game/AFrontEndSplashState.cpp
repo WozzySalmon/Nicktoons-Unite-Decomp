@@ -77,7 +77,7 @@ public:
     // Removes the states (AApplication.h's Shutdown).
     void Shutdown() __asm__("fn_7F011FD0");
 
-    static TUnk7F0115C4 *ms_pSingleton __asm__("lbl_80195650");
+    static TUnk7F0115C4 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F0115C4.ms_pSingleton");
 };
 
 // The main menu (game/Unk7F006B28.cpp, 0x78 bytes).

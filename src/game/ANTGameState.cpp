@@ -15,7 +15,7 @@ TUnkCommand Unk7F012F1C(void *a_pInputEvent) __asm__("fn_7F012F1C");
 class TUnk7F0115C4 {
 public:
     void PushState(AGameState *a_pState) __asm__("fn_7F011918");
-    static TUnk7F0115C4 *ms_pSingleton __asm__("lbl_80195650");
+    static TUnk7F0115C4 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F0115C4.ms_pSingleton");
 };
 
 TDEFINE_CLASS(ANTGameState, AGameState, 0x10000, 4);

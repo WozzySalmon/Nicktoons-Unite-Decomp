@@ -85,7 +85,7 @@ public:
     TBOOL Unk7F011F7C(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F011F7C");
     void Shutdown() __asm__("fn_7F011FD0");                  // fn_7F011FD0
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-    static TUnk7F0115C4 *ms_pSingleton __asm__("lbl_80195650"); // lbl_80195650
+    static TUnk7F0115C4 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F0115C4.ms_pSingleton");
 
     TINT m_unk00[0x5C / 4];
     AGameState *m_pCurrentState; // 0x5C

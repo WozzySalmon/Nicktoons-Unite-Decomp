@@ -1,0 +1,237 @@
+// Unit 0x7F0115C4-0x7F0123BC: the game state controller (TUnk7F0115C4,
+// OpenBarnyard's AGameStateController) and its global event
+// (include/game/TUnk7F0115C4.h).
+#include <new>
+#include "toshi/TTextureFactory.h"
+#include "game/TUnk7F0115C4.h"
+#include "toshi/TMath.h"
+#include "toshi/TApplication.h"
+
+// The out-of-line instance lives in src/toshi/TGlobalEmitter.cpp.
+extern template void TGlobalEmitter<TGenericGlobalEvent>::Throw(const TGenericGlobalEvent &);
+
+template <> TUnk7F0115C4 *TSingleton<TUnk7F0115C4>::ms_pSingleton = TNULL;
+
+extern TApplication g_oTheApp;
+
+// TSingleton<AInputMapManager>::ms_pSingleton (defined in game/AInputMapManager.cpp).
+extern AInputMapManager *g_pInputMapManager __asm__("lbl_801956AC");
+
+// Sends EVENT to the listeners of the controller's events: the loop of
+// TGlobalEmitter<T>::Throw, written out where an event is thrown (as an
+// inline function, its iterator would be reached through a register).
+#define THROW_EVENT(EVENT)                                                                       \
+    {                                                                                            \
+        const TUnk7F0115C4Event &rEvent = EVENT;                                                 \
+        struct {                                                                                 \
+            TGenericGlobalListener<TUnk7F0115C4Event> *m_pCur;                                  \
+            TGenericGlobalListener<TUnk7F0115C4Event> *m_pNext;                                 \
+            TQList<TGenericGlobalListener<TUnk7F0115C4Event> >::TNode *m_pEnd;                  \
+        } it;                                                                                    \
+        it.m_pCur = TGlobalEmitter<TUnk7F0115C4Event>::sm_oListeners.m_oRoot.Next();            \
+        it.m_pNext = TNULL;                                                                      \
+        it.m_pEnd = &TGlobalEmitter<TUnk7F0115C4Event>::sm_oListeners.m_oRoot;                  \
+        while (it.m_pCur != it.m_pEnd) {                                                         \
+            it.m_pNext = it.m_pCur->Next();                                                      \
+            it.m_pCur->Execute(rEvent);                                                          \
+            it.m_pCur = it.m_pNext;                                                              \
+        }                                                                                        \
+    }
+
+inline void TUnk7F0115C4Event::ThrowGlobal() const
+{
+    THROW_EVENT(*this);
+    TGlobalEmitter<TGenericGlobalEvent>::Throw(*(const TGenericGlobalEvent *)this);
+}
+
+// Declared in game/AInputMapManager.h.
+inline AInputCommandArray::AInputCommandArray(TINT *a_pBuffer, TINT a_iSize) : m_oCommands(a_pBuffer, a_iSize, 0)
+{
+}
+
+TUnk7F0115C4::TUnk7F0115C4() : m_oCommands(m_aCommandBuffer, 5)
+{
+    m_pPushedState = TNULL;
+}
+
+TUnk7F0115C4::~TUnk7F0115C4()
+{
+}
+
+TBOOL TUnk7F0115C4::Init()
+{
+    PushState(new AGameState);
+    return TTRUE;
+}
+
+void TUnk7F0115C4::Update(TFLOAT a_fDeltaTime)
+{
+    a_fDeltaTime = TMath::Min(a_fDeltaTime, 0.1f);
+    GetCurrentState()->OnUpdate(a_fDeltaTime);
+}
+
+void TUnk7F0115C4::Unk21()
+{
+    GetCurrentState()->Unk21();
+}
+
+void TUnk7F0115C4::Unk22()
+{
+    GetCurrentState()->Unk22();
+}
+
+void TUnk7F0115C4::DestroyCurrentState()
+{
+    AGameState *pState = m_oStates.Back();
+    m_oStates.PopBack();
+
+    if (pState->m_bUnk50 & 1) {
+        pState->OnDeactivate();
+        pState->m_bUnk50 &= ~1;
+        THROW_EVENT(TUnk7F0115C4Event(pState, TUnk7F0115C4Event::TYPE_DEACTIVATED));
+    }
+
+    if (pState->m_bUnk50 & 2) {
+        pState->OnRemoval();
+        pState->m_bUnk50 &= ~2;
+    }
+
+    delete pState;
+}
+
+void TUnk7F0115C4::PushState(AGameState *a_pState)
+{
+    m_pPushedState = a_pState;
+
+    if (!m_oStates.IsEmpty()) {
+        if (!(m_oStates.Back()->m_bUnk50 & 4)) {
+            m_oStates.Back()->OnSuspend();
+            m_oStates.Back()->m_bUnk50 |= 4;
+        }
+        if (m_oStates.Back()->m_bUnk50 & 1) {
+            m_oStates.Back()->OnDeactivate();
+            m_oStates.Back()->m_bUnk50 &= ~1;
+            THROW_EVENT(TUnk7F0115C4Event(m_oStates.Back(), TUnk7F0115C4Event::TYPE_DEACTIVATED));
+        }
+    }
+
+    m_oStates.PushBack(a_pState);
+    m_pPushedState = TNULL;
+
+    if (!(a_pState->m_bUnk50 & 2)) {
+        a_pState->OnInsertion();
+        a_pState->m_bUnk50 |= 2;
+    }
+
+    if ((a_pState->m_bUnk50 & 1) == 0) {
+        a_pState->OnActivate();
+        a_pState->m_bUnk50 |= 1;
+        THROW_EVENT(TUnk7F0115C4Event(a_pState, TUnk7F0115C4Event::TYPE_ACTIVATED));
+    }
+}
+
+void TUnk7F0115C4::PopCurrentState()
+{
+    AGameState *pState = GetCurrentState();
+    if (m_oStates.Size() > 1)
+        PopState(pState);
+}
+
+void TUnk7F0115C4::PopState(AGameState *a_pState)
+{
+    AGameState *pState = m_oStates.Back();
+    m_oStates.PopBack();
+
+    if (pState->m_bUnk50 & 1) {
+        pState->OnDeactivate();
+        pState->m_bUnk50 &= ~1;
+        THROW_EVENT(TUnk7F0115C4Event(pState, TUnk7F0115C4Event::TYPE_DEACTIVATED));
+    }
+
+    if (pState->m_bUnk50 & 2) {
+        pState->OnRemoval();
+        pState->m_bUnk50 &= ~2;
+    }
+
+    if (m_oStates.Size() == 1) {
+        g_oTheApp.Destroy();
+    } else {
+        if (m_oStates.Back()->m_bUnk50 & 4) {
+            m_oStates.Back()->OnResume(pState);
+            m_oStates.Back()->m_bUnk50 &= ~4;
+        }
+        if ((m_oStates.Back()->m_bUnk50 & 1) == 0) {
+            TINT eType = TUnk7F0115C4Event::TYPE_ACTIVATED;
+            m_oStates.Back()->OnActivate();
+            m_oStates.Back()->m_bUnk50 |= 1;
+            THROW_EVENT(TUnk7F0115C4Event(m_oStates.Back(), eType));
+        }
+    }
+
+    delete pState;
+}
+
+AGameState *TUnk7F0115C4::GetCurrentState()
+{
+    return m_oStates.Back();
+}
+
+TBOOL TUnk7F0115C4::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
+{
+    AGameState *pState = GetCurrentState();
+    pState->Unk4(a_pEvent);
+
+    g_pInputMapManager->PushInputMap((AInputMap *)pState->m_pInputMap);
+    g_pInputMapManager->GetEventCommands(a_pEvent, m_oCommands);
+
+    for (TINT i = 0; i < m_oCommands.m_oCommands.Size(); i++) {
+        if (pState->ProcessCommand(m_oCommands.m_oCommands.At(i), a_pEvent) == TTRUE) {
+            g_pInputMapManager->PopInputMap();
+            return TTRUE;
+        }
+    }
+
+    g_pInputMapManager->PopInputMap();
+    return pState->ProcessInput(a_pEvent) == TTRUE;
+}
+
+TBOOL TUnk7F0115C4::Unk7F011F7C(const TInputInterface::InputEvent *a_pEvent)
+{
+    return GetCurrentState()->Unk5(a_pEvent) == TTRUE;
+}
+
+void TUnk7F0115C4::Shutdown()
+{
+    TBOOL bCurrent = TTRUE;
+
+    while (m_oStates.Size() > 1) {
+        AGameState *pState = m_oStates.Back();
+        m_oStates.PopBack();
+
+        if (bCurrent) {
+            bCurrent = TFALSE;
+            if (pState->m_bUnk50 & 1) {
+                pState->OnDeactivate();
+                pState->m_bUnk50 &= ~1;
+                THROW_EVENT(TUnk7F0115C4Event(pState, TUnk7F0115C4Event::TYPE_DEACTIVATED));
+            }
+        }
+
+        if (pState->m_bUnk50 & 2) {
+            pState->OnRemoval();
+            pState->m_bUnk50 &= ~2;
+        }
+
+        delete pState;
+    }
+}
+
+void TUnk7F0115C4::Unk7F012120()
+{
+}
+
+// AInputMapManager.cpp calls these two. Without the template repository
+// (configure.py's cflags_game_norepo) an implicit instance is local to the
+// unit; an explicit one is global.
+template void T2DynamicVector<TINT>::Clear();
+template TINT T2DynamicVector<TINT>::Size() const;

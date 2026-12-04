@@ -54,7 +54,7 @@ public:
 class TUnk7F0115C4 {
 public:
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-    static TUnk7F0115C4 *ms_pSingleton __asm__("lbl_80195650");
+    static TUnk7F0115C4 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F0115C4.ms_pSingleton");
 
     TINT m_unk00[0x60 / 4];
     virtual ~TUnk7F0115C4();

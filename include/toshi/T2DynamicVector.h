@@ -105,6 +105,11 @@ public:
         : T2GenericDynamicVector(a_pAllocator, a_iInitialSize, a_iGrowSize, sizeof(T))
     {
     }
+    // On a buffer of the owner's (it is never freed).
+    T2DynamicVector(T *a_pElements, TINT a_iInitialSize, TINT a_iNumElements)
+        : T2GenericDynamicVector(a_pElements, a_iInitialSize, a_iNumElements)
+    {
+    }
 
     virtual ~T2DynamicVector()
     {

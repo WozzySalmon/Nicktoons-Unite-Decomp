@@ -21,8 +21,13 @@ struct AInputMapManagerComparator {
 // Capacity and PushBack are emitted in this unit.
 class AInputCommandArray {
 public:
-    void Clear() __asm__("fn_7F012124");
-    TINT Size() const __asm__("fn_7F0121B0");
+    // On a buffer of a_iSize commands (the state controller's). Inline,
+    // defined in game/Unk7F0115C4.cpp: defined here, it would make the
+    // vector's destructor come before the controller event's ThrowGlobal.
+    AInputCommandArray(TINT *a_pBuffer, TINT a_iSize);
+
+    void Clear() __asm__("Clear__t15T2DynamicVector1Zi");
+    TINT Size() const __asm__("Size__Ct15T2DynamicVector1Zi");
     // Inline; defined in game/AInputMapManager.cpp after the vector's
     // explicit specialisations.
     void AddCommand(TINT a_iCommand);

@@ -71,7 +71,7 @@ TPString8Static s_strL8CS2 = "L8_CS2";
 
 TDEFINE_CLASS(APlankton, AEnemyBoss, 0x10000, 16);
 
-extern TUnk7F0115C4 *lbl_80195650 __asm__("lbl_80195650");
+extern TUnk7F0115C4 *lbl_80195650 __asm__("_t10TSingleton1Z12TUnk7F0115C4.ms_pSingleton");
 extern const TFLOAT lbl_801984CC __asm__("lbl_801984CC");
 extern TPString8 lbl_80196FE0 __asm__("lbl_80196FE0");
 extern TPString8 lbl_80196FE4 __asm__("lbl_80196FE4");

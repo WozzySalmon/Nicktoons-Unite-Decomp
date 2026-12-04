@@ -68,7 +68,7 @@ public:
     // removes the states before the splash state is pushed.
     void Shutdown() __asm__("fn_7F011FD0");
 
-    static TUnk7F0115C4 *ms_pSingleton __asm__("lbl_80195650");
+    static TUnk7F0115C4 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F0115C4.ms_pSingleton");
 };
 
 // The pictures and movies, in the order they are shown. One array: six

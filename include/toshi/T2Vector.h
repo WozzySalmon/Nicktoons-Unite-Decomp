@@ -91,6 +91,14 @@ T2Vector<T, MaxSize>::Iterator::Iterator(T2Vector *a_pVector, TINT a_iIndex)
 {
 }
 
+// Generic for the state controller's stack (game/Unk7F0115C4.cpp); the
+// other users write theirs as explicit specialisations.
+template <class T, TINT MaxSize>
+TINT T2Vector<T, MaxSize>::Size() const
+{
+    return m_iNumElements;
+}
+
 template <class T, TINT MaxSize>
 TBOOL T2Vector<T, MaxSize>::IsEmpty() const
 {

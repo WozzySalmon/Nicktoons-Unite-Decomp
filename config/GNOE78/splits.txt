@@ -189,6 +189,8 @@ game/Unk7F0115C4.cpp:
 	.vmtext     start:0x7F0115C4 end:0x7F0123BC
 	.ctors      start:0x7F314954 end:0x7F314958
 	.dtors      start:0x7F315250 end:0x7F315254
+	.rodata     start:0x80045890 end:0x80045960
+	.sdata      start:0x80195650 end:0x80195654 align:4
 
 game/Unk7F0123BC.cpp:
 	.vmtext     start:0x7F0123BC end:0x7F012BB0
