@@ -1833,14 +1833,14 @@ void ANTCharEntity::Unk7F07E5C4(TINT a_iState, const TVector4 &a_rcTarget)
 TFLOAT ANTCharEntity::Unk7F07E8F8()
 {
     TVector4 vCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation();
-    TVector4 vDelta = m_vTranslation - vCamera;
+    TVector4 vPosition = GetTranslation();
+    TVector4 vDelta = vPosition - vCamera;
     return vDelta.Magnitude();
 }
 
 TVector4 ANTCharEntity::Unk7F07E9D4()
 {
-    const TVector4 &rCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation();
-    return m_vTranslation - rCamera;
+    return GetTranslation() - TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation();
 }
 
 TBOOL ANTCharEntity::Unk7F07EA70()

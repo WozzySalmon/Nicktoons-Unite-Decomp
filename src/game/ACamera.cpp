@@ -4,6 +4,7 @@
 
 #include <new>
 #include "game/ACamera.h"
+#include "game/ANTCharEntity.h"
 #include "game/ALoadingScreenState.h"
 
 TDEFINE_CLASS_NORUNTIME(ACamera, TObject, 0x10001, 1);
@@ -972,7 +973,7 @@ void TUnk7F01DBCC::Update(TFLOAT a_fDeltaTime)
     if (m_iUnk30 == 1) {
         Unk7F01E054(a_fDeltaTime);
         if (Unk7F01E2CC() == 1) {
-            Unk7F07E9D4(&v0, m_iUnk24);
+            v0 = reinterpret_cast<ANTCharEntity *>(m_iUnk24)->Unk7F07E9D4();
             f0 = 1.0f;
             f1 = 0.0f;
             TFLOAT fDot = v0.GetAngleBetweenVector(v1);
@@ -980,7 +981,7 @@ void TUnk7F01DBCC::Update(TFLOAT a_fDeltaTime)
             TFLOAT fX = TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk10 * fScale;
             if (m_iUnk34 == 1)
                 fX = TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk14 * fScale;
-            TFLOAT fPlayer = Unk7F07E8F8(m_iUnk24);
+            TFLOAT fPlayer = reinterpret_cast<ANTCharEntity *>(m_iUnk24)->Unk7F07E8F8();
             TUnk8019599CInner *pInner = (TUnk8019599CInner *)TUnk8019599C::ms_pSingleton->GetUnk0C();
             TMath::Clip(fPlayer, pInner->m_fUnk08, pInner->m_fUnk0C);
             m_fUnk20 = ((pInner->m_fUnk1C - pInner->m_fUnk18) * (fPlayer / pInner->m_fUnk0C) + pInner->m_fUnk18 + fX) * 0.5f;

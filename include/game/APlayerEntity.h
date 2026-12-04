@@ -133,8 +133,6 @@ public:
     void *Unk7F0A6A04(ANTCharEntity *a_pTarget) __asm__("fn_7F0A6A04");
     void Unk7F0A5E1C() __asm__("fn_7F0A5E1C");
 
-    // Distance from this player's translation to the current camera.
-    TFLOAT Unk7F07E8F8() __asm__("fn_7F07E8F8");
     // fn_7F09B870: adds a component to the list at 0x510.
     void AddComponent(TUnk7F08861C *a_pComponent) __asm__("fn_7F09B870");
 

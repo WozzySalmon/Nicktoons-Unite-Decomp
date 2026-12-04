@@ -148,8 +148,10 @@ public:
     TINT Unk7F07CC04() __asm__("fn_7F07CC04");
     // Returns the state it settles on.
     TINT Unk7F07DBD4(TINT a_iState, TINT a_iSet, const TVector4 *a_pTarget);
-    TFLOAT Unk7F07E8F8() __asm__("fn_7F07E8F8");
-    TVector4 Unk7F07E9D4() __asm__("fn_7F07E9D4");
+    // The distance from the camera (ACamera's overlay helper, the HUD bar).
+    TFLOAT Unk7F07E8F8();
+    // The offset from the camera.
+    TVector4 Unk7F07E9D4();
     void Unk7F07F95C(TVector4 &a_rOut) __asm__("fn_7F07F95C");
     void Unk7F07D8B4(TFLOAT a_fDeltaTime) __asm__("fn_7F07D8B4");
     void Unk7F07F010(TINT a_iIndex, TINT a_iOn) __asm__("fn_7F07F010");
