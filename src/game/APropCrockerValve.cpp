@@ -2,8 +2,9 @@
 // (include/game/APropCrockerValve.h). The prop raises Crocker's shield when a
 // player is near it.
 #include <new>
-// The original's .rodata has TRenderName's two strings and the two HAL
-// names after "bad_alloc", so the file includes TTextureFactory.h.
+// The original's .rodata has the "[ERROR]" text 4-aligned after "bad_alloc"
+// (TSkeleton.h first), then the two HAL names (TTextureFactory.h).
+#include "toshi/TSkeleton.h"
 #include "toshi/TTextureFactory.h"
 #include "game/APropCrockerValve.h"
 #include "game/ACameraCollisionEdge.h"
@@ -84,12 +85,10 @@ void APropCrockerValve::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_fUnk184 += a_fDeltaTime;
             TFLOAT fValue = (1.0f - Unk7F312390(m_fUnk184 * lbl_801984D0)) * 0.5f;
             TVector4 v = lbl_8012A6D0 * fValue;
-            TRef<AModelInstance> oModel;
-            oModel = m_pAnimD0->GetModelInstance();
-            oModel->m_vUnk50 = v;
-        } else {
-            if (m_fUnk184 == 0.0f)
-                return;
+            m_pAnimD0->GetModelRef()->m_vUnk50 = v;
+            return;
+        }
+        if (m_fUnk184 != 0.0f) {
             m_fUnk184 += a_fDeltaTime;
             TFLOAT fValue = (1.0f - Unk7F312390(m_fUnk184 * lbl_801984D0)) * 0.5f;
             if (!(fValue > 0.1f)) {
@@ -97,15 +96,11 @@ void APropCrockerValve::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 return;
             }
             TVector4 v = lbl_8012A6D0 * fValue;
-            TRef<AModelInstance> oModel;
-            oModel = m_pAnimD0->GetModelInstance();
-            oModel->m_vUnk50 = v;
+            m_pAnimD0->GetModelRef()->m_vUnk50 = v;
+            return;
         }
-    } else {
-        TRef<AModelInstance> oModel;
-            oModel = m_pAnimD0->GetModelInstance();
-        oModel->m_vUnk50 = TVector4::VEC_ZERO;
     }
+    m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
 }
 
 void APropCrockerValve::Unk7F083C50()
@@ -161,3 +156,6 @@ void APropCrockerValve::Unk7F084718()
     Unk7F0823C4(0);
 }
 
+// Stands for a member the original linker stripped: its -1.0f constant
+// follows Unk7F084718's in this unit's .rodata.
+TSTRIPPED TFLOAT APropCrockerValve::UnkStripped() { return -1.0f; }

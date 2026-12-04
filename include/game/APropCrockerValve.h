@@ -32,9 +32,8 @@ public:
     virtual TINT Unk7F084688() { return m_iUnk178 == 1; } // slot 45
     virtual TINT Unk7F08470C() { return m_iUnk17C; } // slot 56
 
-    // Stand-in for the removed inline function whose empty string leaves
-    // four zero bytes after "bad_alloc" in this unit's .rodata.
-    const TCHAR *UnkStripped() TSTRIPPED;
+    // A member the original linker stripped (see the .cpp).
+    TFLOAT UnkStripped() TSTRIPPED;
 
     AShieldCalamitousCrocker *m_pUnk170; // 0x170
     TFLOAT m_fUnk174; // 0x174
@@ -44,7 +43,5 @@ public:
     TFLOAT m_fUnk184; // 0x184
     TUINT8 m_aUnk188[0x8]; // 0x188..0x18F
 };
-
-inline const TCHAR *APropCrockerValve::UnkStripped() { return ""; }
 
 #endif
