@@ -37,3 +37,8 @@ add_relocations:
 - source: .vmtext:0x7F2A14C0
   type: l
   target: __OSBusClock
+# ACalamitous::Unk7F11688C: two switch cases share the tail that does the
+# lfd, so dtk does not pair this @ha with its @l.
+- source: .vmtext:0x7F116970
+  type: ha
+  target: lbl_800715E0

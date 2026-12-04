@@ -58,7 +58,7 @@ public:
     void Unk7F116550(TFLOAT a_fDeltaTime);
     void Unk7F11688C(TFLOAT a_fDeltaTime);
     void Unk7F116C88();
-    class APlayerEntity *Unk7F116F24();
+    class APlayerEntity *Unk7F116F24(TFLOAT a_fAngle, TFLOAT a_fMinRange, TFLOAT a_fRange);
     void Unk7F1173C8();
     void Unk7F11757C(TFLOAT a_fDeltaTime);
     void Unk7F1176B0();
@@ -72,7 +72,7 @@ public:
     TBOOL Unk7F118E68();
     TVector4 Unk7F118D58();
     void Unk7F1196E8(TFLOAT a_fDeltaTime);
-    void Unk7F119750(TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+    void Unk7F119750(TFLOAT a_fMinRange, TFLOAT a_fMaxRange);
     void Unk7F119960(TFLOAT a_fDeltaTime);
     void Unk7F119A98();
     void Unk7F119DD8(TVector4 &a_rPosition);
@@ -91,10 +91,12 @@ public:
     TINT m_aiUnk420[4]; // 0x420..0x42F: model bone indices
     TINT m_aiUnk430[4]; // 0x430..0x43F: second set of bone indices
     TVector4 m_vecUnk440; // 0x440..0x44F
-    TINT m_aiUnk450[8];  // 0x450..0x46F: attack counters and timers
-    TFLOAT m_fUnk470; // 0x470
-    TFLOAT m_fUnk474; // 0x474
-    TFLOAT m_fUnk478; // 0x478
+    TINT m_aiUnk450[3];  // 0x450..0x45B: players already shot at by the homing gun
+    TINT m_iUnk45C;      // 0x45C
+    TINT m_iUnk460;      // 0x460
+    TFLOAT m_fUnk464;    // 0x464
+    TINT m_iUnk468;      // 0x468: the player Unk7F116F24 picked last time
+    TFLOAT m_afUnk46C[4]; // 0x46C..0x47B: per-shield time before it can come back
     TINT m_aiUnk47C[4]; // 0x47C..0x48B
     TFLOAT m_afUnk48C[4]; // 0x48C..0x49B: turret activation timers
     TFLOAT m_afUnk49C[4]; // 0x49C..0x4AB: turret attack timers
@@ -114,7 +116,7 @@ public:
     TFLOAT m_fUnk85C; // 0x85C
     TINT m_iUnk860; // 0x860
     TFLOAT m_fUnk864; // 0x864
-    TINT m_iUnk868; // 0x868
+    TFLOAT m_fUnk868; // 0x868: the distance to the target
     TINT m_iUnk86C; // 0x86C
     TFLOAT m_fUnk870; // 0x870
     TINT m_iUnk874; // 0x874

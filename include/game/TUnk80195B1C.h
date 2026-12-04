@@ -127,7 +127,14 @@ struct TUnk7F0F5E48Object {
     TFLOAT m_fUnkF0;       // 0xF0
     TFLOAT m_fUnkF4;       // 0xF4
     TFLOAT m_fUnkF8;      // 0xF8
-    TUINT8 m_aUnkFC[0x20]; // 0xFC..0x11B
+    TUINT8 m_aUnkFC[0x4];  // 0xFC..0xFF
+    TFLOAT m_fUnk100;      // 0x100: ACalamitous's Crocker gun: the spread of a burst, in degrees
+    TINT m_iUnk104;        // 0x104: ... and its number of shots
+    TFLOAT m_fUnk108;      // 0x108: ACalamitous's Vlad gun: the spread of a burst, in degrees
+    TINT m_iUnk10C;        // 0x10C: ... and its number of shots
+    TUINT8 m_aUnk110[0x4]; // 0x110..0x113
+    TFLOAT m_fUnk114;      // 0x114: ACalamitous's shortest time between two shrink rays
+    TFLOAT m_fUnk118;      // 0x118: ACalamitous's longest time between two shrink rays
     TFLOAT m_fUnk11C;      // 0x11C: the shrink ray's first time (TUnk7F1E28BC)
     TFLOAT m_fUnk120;      // 0x120: the shrink ray's time between two searches
     TFLOAT m_fUnk124;     // 0x124

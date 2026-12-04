@@ -11009,19 +11009,55 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - `Unk7F084708` reads pi and pi/2 from `.sdata2` (`lbl_801984C8`,
     `lbl_801984CC`).
 - `game/ACalamitous.cpp` (was `game/Unk7F11399C.cpp`) has its real source but stays
-  NonMatching: 31 of 60 functions verify, with the class registration, the
+  NonMatching: 44 of 60 functions verify, with the class registration, the
   destructor and the static initialiser (fourteen pooled strings).
   ACalamitous is the final boss (0x890 bytes), an `AEnemyBoss` with four
   turrets (0x4D0), four shields (0x4E0) and the current character index at
   0x41C.
   - Not decompiled yet (empty bodies with the original's size): the
-    constructor past its base call (0xD94 bytes) and 25 attack and state
-    functions.
+    constructor past its base call (0xD94 bytes), `Unk6`, `Unk7F084654`,
+    `Unk7F084810`, `Unk7F118144`, `Unk7F1185B4` and `Unk7F118A78`.
   - Near misses: `Unk7F07C2F0` (the original tests 0xA5 with `bgt`, 0xA3
     with `bge` and 0xA1 with `blt`; ProDG rewrites the constants),
     `Unk7F084708` (the original indexes its two arrays with two counters),
     `Unk7F115194` (two instructions swapped) and `Unk7F118E68` (the same
-    instructions in a different order).
+    instructions in a different order). Also:
+    - `Unk7F116F24` (11 instructions): in its first loop the original keeps
+      the matrix row pointer and the constant 1 in swapped registers, and it
+      orders the last `GetPlayer` differently.
+    - `Unk7F1176B0` (one instruction): the original keeps `&vPosition` in
+      r31 only up to the spawn call, puts the grenade there and recomputes
+      the address for the sound. `Unk7F117C28`, the same code with one more
+      live register, verifies.
+    - `Unk7F119A98`: the original keeps `&vDirection` in a register across
+      the join of its two branches, though the no-target branch never
+      touches it.
+    - `Unk7F07BFF8`: the camera point copy and the subtraction are scheduled
+      differently (the original computes all three differences, then stores
+      them).
+    - `Unk7F082B5C` and `Unk7F07BB8C`: register choices only (`this` and
+      the ANTCharEntity copy; a 0 the original keeps in r29 across a call).
+  - The player picker `Unk7F116F24(angle, min range, max range)` keeps the
+    last pick at 0x468 and avoids it unless it is the only choice. The
+    shrink-ray attack's helpers are at 0x500 (`TUnk7F1E939C`, Vlad's fist
+    attack) and 0x560 (`TUnk7F1E28BC`, the shrink ray; it ends at 0x848, so
+    the old `m_pChar840` was its weapon pointer). They stay byte arrays
+    because their constructors and destructors are not named yet.
+  - Every gun computes its bone position with the same
+    `TRef<AModelInstance>` block; the matrix and the `TRef` share the frame
+    with later block-scoped vectors, so the declaration order and scopes
+    decide the stack layout (`Unk7F119A98`'s second vector is block-local
+    in one branch and reuses the slot of the position declared later).
+  - `Unk7F11688C`'s switch cases are in the order 0, 2, 1, 3, and two of
+    them share a tail; `config.yml` adds the `@ha` relocation dtk missed at
+    0x7F116970 (`lbl_800715E0`).
+  - `Unk7F116550`, `Unk7F07BB8C` and `Unk7F084650` read the behaviour's
+    used-attack mask through a file-local `GetBehaviour(ANTCharEntity *)`;
+    with the plain member access the original's copy of the base pointer
+    disappears. The same goes for `GetModelRef(ANTWorldEntityAnimated *)` in
+    `Unk7F119DD8` and `Unk7F07BFF8`.
+  - `Unk7F084650` and `Unk7F082B5C` store `m_iUnk294` through an
+    `ANTCharEntity *pChar = this` copy; the virtual calls go through `this`.
   - The unit owns `.rodata` 0x80071370-0x80071E40 and `.bss`
     0x80129CDC-0x80129DB4 (the `TClass` and fourteen `TPString8Static`s).
     The static initialiser matches only with the `TClass` definition before

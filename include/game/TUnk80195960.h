@@ -131,6 +131,8 @@ public:
     void Unk7F2AC424(TFLOAT a_fDeltaTime) __asm__("Tick__14TUnkGUIElementf");
     // The address of m_vUnk1A0.
     const TVector4 *Unk7F0729A4() __asm__("fn_7F0729A4");
+    // A copy of m_vUnk1A0 (ACalamitous::Unk7F07BFF8 inlines it).
+    TVector4 GetUnk1A0() const { return m_vUnk1A0; }
     TFLOAT Unk7F07293C() __asm__("fn_7F07293C");
 
     // The animation event callback connected to the listener at 0x1C0.
