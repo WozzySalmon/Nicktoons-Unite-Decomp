@@ -12,6 +12,7 @@
 class AAnimationBreakpoint;
 class ACrockerBehaviour;
 class ACrockerSchedule;
+class APlayerEntity;
 class TUnk7F10F500;
 class TUnk7F110914;
 class TUnk7F110AD4;
@@ -59,9 +60,9 @@ public:
     void Unk7F10D23C();
     void Unk7F10D3A4(TINT a_iUnk1, void *a_pUnk, TINT a_iUnk2);
     void Unk7F10E3CC();
-    void Unk7F10E47C();
+    APlayerEntity *Unk7F10E47C(); // the closest player not yet targeted
     void Unk7F10E594();
-    void Unk7F10E6CC();
+    void Unk7F10E6CC(TFLOAT a_fDeltaTime);
     void Unk7F10E7A8(TINT a_iEffect);
     void Unk7F10E89C();
     void Unk7F10E9D8();

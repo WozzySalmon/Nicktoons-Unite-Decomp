@@ -69,9 +69,15 @@ public:
 // 0x80070448, whose first virtual function is fn_7F110CF4.
 class TUnk7F110C64 {
 public:
+    TUnk7F110C64(const TVector4 &a_r1, const TVector4 &a_r2, const TVector4 &a_r3);
+
     void *m_pUnk0;                  // 0x0: vtable pointer
     TUINT8 m_aUnk4[0xC];            // 0x4..0xF
-    TVector4 m_avUnk10[3];          // 0x10..0x3F: the three comparison points
+    // 0x10..0x3F: the three comparison points (three members: the
+    // constructor has no array loop).
+    TVector4 m_vUnk10;
+    TVector4 m_vUnk20;
+    TVector4 m_vUnk30;
 };
 
 #endif
