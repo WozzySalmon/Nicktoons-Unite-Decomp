@@ -735,7 +735,7 @@ config.libs = [
             Object(Matching, "game/APhaseSoldierBehaviour.cpp"),
             Object(NonMatching, "game/AFleabotBossBehaviour.cpp"),
             Object(NonMatching, "game/AActorTokenMiniGame.cpp"),
-            Object(NonMatching, "game/AGhostGuard.cpp"),
+            Object(Matching, "game/AGhostGuard.cpp"),
             Object(Matching, "game/APropSwitchPressure.cpp"),
             Object(Matching, "game/APropSwitchQuarterBackSmash.cpp"),
             Object(Matching, "game/APropSwitchTarget.cpp"),
