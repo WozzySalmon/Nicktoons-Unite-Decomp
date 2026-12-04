@@ -13540,3 +13540,12 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   got their names in symbols.txt.
 - Screen 4 (0x7F1C9628, 0x39C bytes) derives from screen 3 (0x7F1C8B04);
   screen 5 (0x7F1C976C) is 0x134 bytes. AInGameMainMenuState builds 4 and 5.
+- **game/Unk7F1C976C.cpp** (NonMatching, 8 of 9 match; `.rodata` matches):
+  the quit screen `TUnk7F1C976C` (0x134 bytes). The constructor needs all
+  four members in the initialiser list. The controller picture takes
+  `SetAttachment(7, 1)`, the menu text `SetAttachment(5, 2)`, and the
+  transforms are moved through a `T2GUITransform &` local. `Unk01` is left
+  with one float register (f13 for the original's f12) in its two
+  `y += offset` statements; a local float, an inline helper and `y = y + x`
+  don't change it. The colours read are new named fields of
+  `TUnk8019565C2C` (0xE0/0xE4, 0x120, 0x128-0x148, 0x150-0x164, 0x16C).

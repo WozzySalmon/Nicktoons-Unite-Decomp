@@ -49,4 +49,32 @@ public:
     TWCHAR m_wszUnk124[0x40]; // 0x124: the title with the player's name
 };
 
+class TUnk7F218EAC;
+class TUnk7F20E668;
+class TUnk7F2AE5C0;
+
+// The quit screen (0x7F1C976C, 0x134 bytes; AInGameMainMenuState builds
+// it): one entry, a highlight bar and a controller picture. Its only
+// command (1, after a second) closes it; closing quits to the front end.
+class TUnk7F1C976C : public TUnk7F1CAEC0 {
+public:
+    TUnk7F1C976C(AInGameMainMenuState *a_pState);
+    virtual ~TUnk7F1C976C();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+    virtual void Unk08(TFLOAT a_fDeltaTime);
+    virtual void Unk09();
+    virtual void Unk10();
+
+    // The entry's callback: sets m_iUnk08 to 0.
+    static void Unk7F1C9F70(TUnk7F1C976C **a_ppScreen);
+
+    TUnk7F1C976C *m_pSelf;    // 0x120
+    TUnk7F218EAC *m_pUnk124;  // 0x124: the picture row
+    TUnk7F2AE5C0 *m_pUnk128;  // 0x128: the highlight bar
+    TFLOAT m_fUnk12C;         // 0x12C: the time shown
+    TUnk7F20E668 *m_pUnk130;  // 0x130: the controller picture
+};
+
 #endif

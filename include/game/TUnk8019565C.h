@@ -89,7 +89,9 @@ public:
     TFLOAT m_fUnk6C;     // 0x6C: the arrows' height scale
     TFLOAT m_fUnk70;     // 0x70
     TFLOAT m_fUnk74;     // 0x74
-    TUINT8 m_aUnk78[0xE8 - 0x78];
+    TUINT8 m_aUnk78[0xE0 - 0x78];
+    TFLOAT m_fUnkE0;      // 0xE0: the in-game quit screen's menu offsets
+    TFLOAT m_fUnkE4;      // 0xE4
     TFLOAT m_afUnkE8[3];  // 0xE8: the end-of-level rows' name colour (0 to 1)
     TFLOAT m_afUnkF4[3];  // 0xF4: their counter's colour
     TFLOAT m_afUnk100[4]; // 0x100: the player column's values for players 0, 1, 3 and 2
@@ -97,13 +99,20 @@ public:
     TFLOAT m_fUnk114;    // 0x114: their gap before the token picture
     TFLOAT m_fUnk118;    // 0x118: the token picture's scale
     TFLOAT m_fUnk11C;    // 0x11C: the star picture's scale
-    TUINT8 m_aUnk120[4];
+    TFLOAT m_fUnk120;    // 0x120: the quit screen's controller-picture spacing
     TINT m_iUnk124;      // 0x124: how fast the front-end counter counts
-    TUINT8 m_aUnk128[0x14C - 0x128];
+    // 0x128-0x148 and 0x150-0x164: the in-game quit screen (game/Unk7F1C976C.cpp).
+    TFLOAT m_afUnk128[3]; // 0x128: its entry's colour (0 to 1)
+    TFLOAT m_afUnk134[4]; // 0x134: its highlight bar's colour
+    TFLOAT m_fUnk144;    // 0x144: the bar's width scale
+    TFLOAT m_fUnk148;    // 0x148: the menu's height offset
     TFLOAT m_fUnk14C;    // 0x14C: the menu subtitle's height scale
-    TUINT8 m_aUnk150[0x168 - 0x150];
+    TFLOAT m_afUnk150[3]; // 0x150: the quit screen's subtitle colour
+    TFLOAT m_fUnk15C;    // 0x15C
+    TFLOAT m_fUnk160;    // 0x160: the subtitle's scale
+    TFLOAT m_fUnk164;    // 0x164
     TFLOAT m_fUnk168;    // 0x168: the rows' gap before the star picture
-    TUINT8 m_aUnk16C[4];
+    TFLOAT m_fUnk16C;    // 0x16C: the quit screen's pictures' height offset
     TFLOAT m_fUnk170;    // 0x170: their gap before the counter
     TFLOAT m_fUnk174;    // 0x174
     TFLOAT m_fUnk178;    // 0x178

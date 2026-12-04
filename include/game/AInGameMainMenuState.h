@@ -22,6 +22,8 @@ public:
     // Set the flags at 0x64 and 0x6C.
     void Unk7F1CAAAC() __asm__("fn_7F1CAAAC");
     void Unk7F1CAAB8() __asm__("fn_7F1CAAB8");
+    // Called by the quit screen's destructor.
+    void Unk7F1CACE8() __asm__("fn_7F1CACE8");
 
     // ANTGameState slot 26, overridden by fn_7F1CAA40.
     virtual TBOOL Unk25(TInputDevice *a_pDevice) __asm__("fn_7F1CAA40");
