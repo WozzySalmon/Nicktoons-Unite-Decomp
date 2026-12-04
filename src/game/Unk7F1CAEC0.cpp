@@ -209,7 +209,7 @@ TBOOL TUnk7F1CAEC0::Unk06(void *a_pUnk)
     return TFALSE;
 }
 
-TBOOL TUnk7F1CAEC0::Unk07()
+TBOOL TUnk7F1CAEC0::Unk07(void *a_pUnk)
 {
     return TFALSE;
 }

@@ -49,26 +49,48 @@ public:
     TWCHAR m_wszUnk124[0x40]; // 0x124: the title with the player's name
 };
 
-// The third and fourth files' screens (0x7F1C8B04, 0x7F1C9628), not
-// written yet: only what AInGameMainMenuState needs to build the fourth
-// (0x39C bytes; its constructor takes the command that opened the menu).
+class TUnk7F038DD8;
+class TUnk7F038C88;
+class TUnk7F21A4EC;
+
+// A message screen (0x7F1C8B04, 0x39C bytes): a text box with the text at
+// 0x134 in a box (0x394) with a glow (0x390), over a background (0x398).
+// It keeps the command that opened the menu. Unk06 and Unk07 take the
+// device an input came from: a controller that isn't in play (Unk06) or a
+// pause from no device (Unk07) opens a new TUnk7F1C9628 for it.
 class TUnk7F1C8B04 : public TUnk7F1CAEC0 {
 public:
-    TUnk7F1C8B04(AInGameMainMenuState *a_pState) TSTRIPPED;
+    TUnk7F1C8B04(AInGameMainMenuState *a_pState, TUnkCommand a_oCommand);
     virtual ~TUnk7F1C8B04();
     virtual void Unk01();
     virtual void Unk02();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+    virtual TBOOL Unk06(void *a_pUnk);
+    virtual TBOOL Unk07(void *a_pUnk);
     virtual void Unk08(TFLOAT a_fDeltaTime);
     virtual void Unk09();
     virtual void Unk10();
+
+    // Closes the menu (the callback form: called with &m_pSelf).
+    static void Unk7F1C90E4(TUnk7F1C8B04 **a_ppScreen);
+    TBOOL Unk7F1C9470(TUnkCommand a_oCommand);
+
+    TUnk7F1C8B04 *m_pSelf;        // 0x120: set by TUnk7F1C9628
+    TUnkCommand m_oCommand;       // 0x124
+    TWCHAR m_wszText[300];        // 0x134
+    TUnk7F038DD8 *m_pText;        // 0x38C
+    TUnk7F21A4EC *m_pGlow;        // 0x390
+    TUnk7F038C88 *m_pBox;         // 0x394
+    TUnk7F038C88 *m_pBackground;  // 0x398
 };
 
+// The message screen for a command (0x7F1C9628): Unk01 sets the text from
+// the command (4: player n's controller, 6: no controller).
 class TUnk7F1C9628 : public TUnk7F1C8B04 {
 public:
-    TUnk7F1C9628(AInGameMainMenuState *a_pState, TUnkCommand a_oCommand) __asm__("fn_7F1C9628");
-
-    TUINT8 m_aUnk120[0x39C - 0x120];
+    TUnk7F1C9628(AInGameMainMenuState *a_pState, TUnkCommand a_oCommand);
+    virtual ~TUnk7F1C9628();
+    virtual void Unk01();
 };
 
 class TUnk7F218EAC;

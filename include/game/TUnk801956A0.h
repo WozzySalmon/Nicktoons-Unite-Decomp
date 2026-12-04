@@ -22,6 +22,16 @@ struct TUnkCommand {
     TInputDevice *m_pUnk0C; // 0xC: the device the command came from
 };
 
+// A command from no device (as Unk7F012F1C returns). Callers store the
+// words through the command's address (the first through its base).
+inline void ClearCommand(TUnkCommand *a_pCommand)
+{
+    a_pCommand->m_iUnk00 = -1;
+    a_pCommand->m_iUnk04 = -1;
+    a_pCommand->m_iCommand = 7;
+    a_pCommand->m_pUnk0C = TNULL;
+}
+
 // The input map singleton at lbl_801956A0 (its unit is game/Unk7F026E40.cpp),
 // with only what the game states call.
 class TUnk801956A0 { // 0x70 bytes, vtable at 0x6C
@@ -80,7 +90,8 @@ public:
     // The same function called as a member with the device (TUnk80195D14::Unk7F1C6060 does).
     TINT Unk7F027DA0Dev(TInputDevice *a_pDevice) __asm__("Unk7F027DA0__12TUnk801956A0");
     TINT Unk7F027DA8(TInputDevice *a_pDevice);
-    TInputDevice *Unk7F027E24(TBOOL a_bEnabled);
+    // The first argument isn't used (the menu passes a command's second word).
+    TInputDevice *Unk7F027E24(TINT a_iUnk, TBOOL a_bEnabled);
     TBOOL Unk7F027F20(TUINT a_uiIndex) const;
     void Unk7F027F50(TINT a_iUnk, TUINT a_uiIndex);
     TInputDevice *Unk7F027F8C() const;

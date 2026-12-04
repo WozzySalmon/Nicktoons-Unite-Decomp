@@ -25,16 +25,6 @@
 
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 
-// A command from no device (as Unk7F012F1C returns). Inline: the
-// constructor stores the words through the member's address.
-static inline void ClearCommand(TUnkCommand *a_pCommand)
-{
-    a_pCommand->m_iUnk00 = -1;
-    a_pCommand->m_iUnk04 = -1;
-    a_pCommand->m_iCommand = 7;
-    a_pCommand->m_pUnk0C = TNULL;
-}
-
 TDEFINE_CLASS_NORUNTIME(AInGameMainMenuState, ANTGameState, 0x10000, 1);
 
 AInGameMainMenuState::AInGameMainMenuState(TINT a_iKind)
@@ -241,7 +231,7 @@ void AInGameMainMenuState::Unk4(const TInputInterface::InputEvent *a_pInputEvent
 TBOOL AInGameMainMenuState::Unk8(void *a_pInputEvent)
 {
     if (m_pMenu)
-        return m_pMenu->Unk07();
+        return m_pMenu->Unk07(a_pInputEvent);
     return TTRUE;
 }
 

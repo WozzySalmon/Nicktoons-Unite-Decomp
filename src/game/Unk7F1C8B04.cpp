@@ -1,0 +1,194 @@
+// Unit 0x7F1C8B04-0x7F1C9628: TUnk7F1C8B04 (include/game/TUnk7F1C84DC.h),
+// the in-game menu's message screen.
+
+#include <new>
+#include "game/TUnk7F1C84DC.h"
+#include "toshi/TSkeleton.h"
+#include "game/AApplication.h"
+#include "game/AGUISystem.h"
+#include "game/TUnk801956C0.h"
+#include "game/TUnk801956A0.h"
+#include "game/TUnk801956B4.h"
+#include "game/TUnk80195710.h"
+#include "game/TUnk80195D14.h"
+#include "game/TUnk7F038DD8.h"
+#include "game/TUnk7F21A4EC.h"
+#include "game/ACamera.h"
+#include "game/AControllerRemovedState.h"
+#include "toshi/TInputGCDeviceController.h"
+
+extern const TCHAR *lbl_800A5004[] __asm__("lbl_800A5004");
+
+TUnk7F1C8B04::TUnk7F1C8B04(AInGameMainMenuState *a_pState, TUnkCommand a_oCommand)
+    : TUnk7F1CAEC0(a_pState, 0), m_oCommand(a_oCommand), m_pText(TNULL), m_pGlow(TNULL), m_pBox(TNULL),
+      m_pBackground(TNULL)
+{
+}
+
+TUnk7F1C8B04::~TUnk7F1C8B04() {}
+
+void TUnk7F1C8B04::Unk01()
+{
+    TUINT32 uiBoxColour = 0xFFFFFF00;
+    TUINT32 uiBackgroundColour = 0xFF;
+    TFLOAT fWidth, fHeight;
+    AGUISystem::ms_pSingleton->m_pRootElement->GetDimensions(fWidth, fHeight);
+    TFLOAT fScreenWidth, fScreenHeight;
+    lbl_80196140->m_pRootElement->GetDimensions(fScreenWidth, fScreenHeight);
+    TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
+    m_pText = new TUnk7F038DD8();
+    m_pText->Unk7F038E74(pFont, m_wszText, pFont->GetWidth(m_wszText, 1.0f));
+    m_pText->GetText()->SetLayoutWidth(fWidth * 0.7f);
+    m_pText->m_iUnk30 = m_pText->m_iUnk2C = 4;
+    m_pText->GetText()->m_iUnk3C = -1;
+    m_pText->SetEnabled(1);
+    m_pText->m_uiFlags |= 1;
+    TFLOAT fTextWidth, fTextHeight;
+    m_pText->GetText()->GetDimensions(fTextWidth, fTextHeight);
+    m_pBox = new TUnk7F038C88();
+    m_pBox->SetSize(fWidth * 0.85f, fTextHeight + 28.0f);
+    m_pBox->m_iUnk30 = m_pBox->m_iUnk2C = 4;
+    m_pBox->m_iUnk94 = uiBoxColour;
+    m_pBox->SetEnabled(1);
+    m_pBox->m_uiFlags |= 1;
+    m_pGlow = new TUnk7F21A4EC(-1, 0xFF, 1, 1, lbl_800A5004);
+    m_pBackground = new TUnk7F038C88();
+    m_pBackground->SetSize(fScreenWidth, fScreenHeight);
+    m_pBackground->m_iUnk30 = m_pBackground->m_iUnk2C = 4;
+    m_pBackground->m_iUnk94 = uiBackgroundColour;
+    m_pBackground->SetEnabled(1);
+    m_pBackground->m_uiFlags |= 1;
+    Unk7F1CB490(1);
+    Unk7F1CB594(1);
+    Unk09();
+}
+
+void TUnk7F1C8B04::Unk02()
+{
+    if (m_pGlow) {
+        m_pGlow->RemoveFromParent();
+        delete m_pGlow;
+        m_pGlow = TNULL;
+    }
+    if (m_pBox) {
+        m_pBox->RemoveFromParent();
+        delete m_pBox;
+        m_pBox = TNULL;
+    }
+    if (m_pText) {
+        m_pText->RemoveFromParent();
+        delete m_pText;
+        m_pText = TNULL;
+    }
+    if (m_pBackground) {
+        m_pBackground->RemoveFromParent();
+        delete m_pBackground;
+        m_pBackground = TNULL;
+    }
+}
+
+TBOOL TUnk7F1C8B04::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+{
+    return TFALSE;
+}
+
+void TUnk7F1C8B04::Unk08(TFLOAT a_fDeltaTime)
+{
+}
+
+void TUnk7F1C8B04::Unk09()
+{
+    g_oTheApp.SetUnk78(1);
+    m_pGlow->RemoveFromParent();
+    m_pBox->RemoveFromParent();
+    m_pText->RemoveFromParent();
+    m_pBackground->RemoveFromParent();
+    TUnkGUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
+    pRoot->AddChildTail(m_pBackground);
+    m_pBox->AddChildTail(m_pGlow);
+    pRoot->AddChildTail(m_pBox);
+    pRoot->AddChildTail(m_pText);
+}
+
+void TUnk7F1C8B04::Unk10()
+{
+    m_pGlow->RemoveFromParent();
+    m_pBox->RemoveFromParent();
+    m_pText->RemoveFromParent();
+    m_pBackground->RemoveFromParent();
+}
+
+void TUnk7F1C8B04::Unk7F1C90E4(TUnk7F1C8B04 **a_ppScreen)
+{
+    TUnk7F1C8B04 *pScreen = *a_ppScreen;
+    pScreen->Unk7F1CB490(0);
+    pScreen->Unk7F1CB594(0);
+    TUnk80195710::ms_pSingleton->Unk7F03A5C8();
+    TUnk801956B4::ms_pSingleton->Unk7F02F074();
+    TUnk801956B4::ms_pSingleton->Unk7F02EB94(0);
+    pScreen->m_pState->Unk7F1CAAAC();
+    pScreen->SwitchTo(TNULL);
+    g_oTheApp.SetUnk78(0);
+}
+
+TBOOL TUnk7F1C8B04::Unk07(void *a_pUnk)
+{
+    TInputDevice *pDevice = static_cast<TInputDevice *>(a_pUnk);
+    TUnkCommand oCommand = Unk7F012F1C(pDevice);
+    TBOOL bClose;
+    if (TUnk801956B4::ms_pSingleton->m_iUnkEC == 0)
+        bClose = Unk7F1C9470(TUnk801956A0::ms_pSingleton->Unk7F027BF4(pDevice)) == TTRUE;
+    else
+        bClose = TTRUE;
+    if (pDevice->IsA(&TInputGCDeviceController::ms_oClass) == TTRUE && bClose == TTRUE) {
+        Unk7F1C90E4(&m_pSelf);
+    } else if (oCommand.m_pUnk0C == TNULL && oCommand.m_iCommand == 6) {
+        TUnk7F1C9628 *pScreen = new TUnk7F1C9628(m_pState, oCommand);
+        pScreen->SetDevice(m_pDevice);
+        SwitchTo(pScreen);
+    }
+    return TTRUE;
+}
+
+TBOOL TUnk7F1C8B04::Unk06(void *a_pUnk)
+{
+    TInputDevice *pDevice = static_cast<TInputDevice *>(a_pUnk);
+    TUnk801956B4 *pManager = TUnk801956B4::ms_pSingleton;
+    TUnkCommand oCommand = Unk7F013154(pDevice);
+    if (pManager->m_iUnkEC == 0 || TUnk801956B4::ms_pSingleton->m_iUnkEC == 1) {
+        if (pManager->Unk7F02E7E8(TUnk801956A0::ms_pSingleton->Unk7F027BF4(pDevice))) {
+            if (pDevice->IsA(&TInputDeviceController::ms_oClass) == TTRUE) {
+                if (TUnk80195D14::IsSingletonCreated() == TTRUE)
+                    pManager->Unk7F02E498(oCommand, TUnk80195D14::ms_pSingleton->Unk7F1C69C4(pDevice));
+                else
+                    pManager->Unk7F02E498(oCommand, 5);
+                if (TUnk801956A0::ms_pSingleton->m_iUnk48 == 0) {
+                    TUnk7F1C9628 *pScreen = new TUnk7F1C9628(m_pState, oCommand);
+                    pScreen->SetDevice(m_pDevice);
+                    SwitchTo(pScreen);
+                }
+            }
+        }
+    }
+    return TTRUE;
+}
+
+TBOOL TUnk7F1C8B04::Unk7F1C9470(TUnkCommand a_oCommand)
+{
+    TUnk801956B4 *pManager = TUnk801956B4::ms_pSingleton;
+    if (pManager->m_iUnkEC != 0)
+        return TFALSE;
+    TINT iPlayer = 5;
+    pManager->Unk7F02E58C(a_oCommand, &iPlayer);
+    if (TUnk80195D14::IsSingletonCreated() == TTRUE)
+        TUnk80195D14::ms_pSingleton->Unk7F1C6060(iPlayer, TUnk801956A0::ms_pSingleton->Unk7F027E24(a_oCommand.m_iUnk04, a_oCommand.m_iUnk00));
+    TUnkCommand oNext;
+    ClearCommand(&oNext);
+    if (pManager->m_oUnk04.IsEmpty() == TTRUE)
+        return TTRUE;
+    oNext = (TUnkCommand)pManager->m_oUnk04.Back();
+    TUnk7F1C9628 *pScreen = new TUnk7F1C9628(m_pState, oNext);
+    pScreen->SetDevice(m_pDevice);
+    SwitchTo(pScreen);
+    return TFALSE;
+}

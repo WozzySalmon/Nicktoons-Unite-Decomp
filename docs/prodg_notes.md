@@ -797,6 +797,10 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   to the else block; `f < c` gives `bge` instead. A `TBOOL` local declared
   (and set to 0) first in the function is set with `li` before the first
   call, into a saved register.
+- **A class passed by value mangles with `G`:** `f(TUnkCommand)` is
+  `f__...G11TUnkCommand`, not `...11TUnkCommand`. The caller copies the
+  object to a stack temporary and passes its address (a returned temporary
+  is passed without the copy).
 - **`if (p) return p->F(); return 0;`** puts the null case first
   (`bne; li r3,0; b`); `if (p == NULL) return 0; return p->F();` puts it
   last.

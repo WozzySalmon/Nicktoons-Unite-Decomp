@@ -9,10 +9,11 @@ public:
     TUnk801956B4();
     virtual ~TUnk801956B4();
 
-    void Unk7F02E498(TINT a_iUnk, const TUnkCommand *a_pCommand, TINT a_iValue);
-    TBOOL Unk7F02E58C(const TUnkCommand *a_pCommand, TINT *a_pOut);
+    // The commands are passed by value (the callers copy them).
+    void Unk7F02E498(TUnkCommand a_oCommand, TINT a_iValue);
+    TBOOL Unk7F02E58C(TUnkCommand a_oCommand, TINT *a_pOut);
     void Unk7F02E6FC(const TUnkCommand *a_pCommand);
-    TBOOL Unk7F02E7E8(const TUnkCommand *a_pCommand);
+    TBOOL Unk7F02E7E8(TUnkCommand a_oCommand);
     TBOOL Unk7F02E908(const TUnkCommand *a_pCommand);
     TBOOL Unk7F02EA28(const TUnkCommand *a_pCommand, TINT a_i0, TINT a_i1, TINT a_i2);
     void Update(TFLOAT a_fDeltaTime);

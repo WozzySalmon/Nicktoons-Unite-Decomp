@@ -42,7 +42,8 @@ public:
     virtual void Unk05(const TInputInterface::InputEvent *a_pEvent);
     // AInGameMainMenuState::Unk7 passes its argument on (kind 5 only).
     virtual TBOOL Unk06(void *a_pUnk);
-    virtual TBOOL Unk07();
+    // AInGameMainMenuState::Unk8 passes its argument on.
+    virtual TBOOL Unk07(void *a_pUnk);
     // Called each frame with the frame time (AInGameMainMenuState passes f1).
     virtual void Unk08(TFLOAT a_fDeltaTime) = 0;
     virtual void Unk09() = 0;

@@ -32,6 +32,9 @@ struct TUnk7F02F0BCArray {
 
     void Unk7F02F0BC();                                     // fn_7F02F0BC
     void Unk7F02F170(const TUnk7F02E34CEntry &a_rEntry);     // fn_7F02F170
+    // Inline accessors kept out of line in game/AApplication.cpp's unit.
+    TBOOL IsEmpty() __asm__("fn_7F006238");
+    TUnk7F02E34CEntry &Back() __asm__("fn_7F006248");
 };
 
 #endif

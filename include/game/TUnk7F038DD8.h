@@ -18,6 +18,9 @@ public:
     // (fn_7F038E74).
     void Unk7F038E74(void *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth) __asm__("fn_7F038E74");
 
+    // Calls through it are virtual (the screens of game/Unk7F1C8B04.cpp).
+    TUnk7F2AE940 *GetText() { return &m_oText; }
+
     void *m_pFont;         // 0x58
     TUnk7F2AE940 m_oText;  // 0x5C
 };

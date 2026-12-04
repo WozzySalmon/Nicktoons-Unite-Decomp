@@ -124,9 +124,9 @@ TUnk801956B4::~TUnk801956B4()
     ms_pSingleton = TNULL;
 }
 
-void TUnk801956B4::Unk7F02E498(TINT a_iUnk, const TUnkCommand *a_pCommand, TINT a_iValue)
+void TUnk801956B4::Unk7F02E498(TUnkCommand a_oCommand, TINT a_iValue)
 {
-    const TUnkCommand &key = *a_pCommand;
+    const TUnkCommand &key = a_oCommand;
     TUnk7F02E34CEntry e;
     if (Unk7F02E908(&key) == TFALSE) {
         e.m_iUnk00 = key.m_iUnk00;
@@ -140,7 +140,7 @@ void TUnk801956B4::Unk7F02E498(TINT a_iUnk, const TUnkCommand *a_pCommand, TINT 
     }
 }
 
-TBOOL TUnk801956B4::Unk7F02E58C(const TUnkCommand *a_pCommand, TINT *a_pOut)
+TBOOL TUnk801956B4::Unk7F02E58C(TUnkCommand a_oCommand, TINT *a_pOut)
 {
     TBOOL bFound = TFALSE;
     TBOOL bAgain;
@@ -151,7 +151,7 @@ TBOOL TUnk801956B4::Unk7F02E58C(const TUnkCommand *a_pCommand, TINT *a_pOut)
             TUnk7F02F1DCIterator end(&m_oUnk04, TUnk7F02F1F0Tag());
             if (it.m_iIndex == end.m_iIndex && it.m_pArray == end.m_pArray)
                 break;
-            TUnkCommand key = *a_pCommand;
+            TUnkCommand key = a_oCommand;
             TUnk7F02E34CEntry *p = &it.m_pArray->m_aEntries[it.m_iIndex];
             if (p->m_iUnk00 == key.m_iUnk00 && p->m_iUnk04 == key.m_iUnk04) {
                 TINT iIndex = it.m_iIndex;
@@ -175,7 +175,7 @@ void TUnk801956B4::Unk7F02E6FC(const TUnkCommand *a_pCommand)
 {
     const TUnkCommand &key = *a_pCommand;
     TUnk7F02E34CEntry e;
-    if (Unk7F02E7E8(&key) == TFALSE) {
+    if (Unk7F02E7E8(key) == TFALSE) {
         e.m_iUnk00 = key.m_iUnk00;
         e.m_iUnk04 = key.m_iUnk04;
         e.m_iCommand = key.m_iCommand;
@@ -187,14 +187,14 @@ void TUnk801956B4::Unk7F02E6FC(const TUnkCommand *a_pCommand)
     }
 }
 
-TBOOL TUnk801956B4::Unk7F02E7E8(const TUnkCommand *a_pCommand)
+TBOOL TUnk801956B4::Unk7F02E7E8(TUnkCommand a_oCommand)
 {
     TUnk7F02F1DCIterator it(&m_oUnk78);
     for (;;) {
         TUnk7F02F1DCIterator end(&m_oUnk78, TUnk7F02F1F0Tag());
         if (it.m_iIndex == end.m_iIndex && it.m_pArray == end.m_pArray)
             return TFALSE;
-        TUnkCommand key = *a_pCommand;
+        TUnkCommand key = a_oCommand;
         TUnk7F02E34CEntry *p = &it.m_pArray->m_aEntries[it.m_iIndex];
         if (p->m_iUnk00 == key.m_iUnk00 && p->m_iUnk04 == key.m_iUnk04)
             return TTRUE;
@@ -281,7 +281,7 @@ void TUnk801956B4::Unk7F02ED38(TINT a_iUnk)
         TUnk7F02E34CEntry key = *p;
         if (TUnk801956A0::ms_pSingleton->Unk7F02783C(key.m_pUnk0C) == 0 && key.m_i10 != 5 && key.m_i14 != 4) {
             TUnk7F02E34CEntry copy = key;
-            Unk7F02E498(0, &copy, p->m_i14);
+            Unk7F02E498(copy, p->m_i14);
         }
         it2.m_iIndex++;
     }

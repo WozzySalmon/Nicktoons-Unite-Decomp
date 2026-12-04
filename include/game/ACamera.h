@@ -147,7 +147,8 @@ public:
     virtual void Unk12();
     virtual void Unk13();
     virtual void Unk14();
-    virtual void Unk15();
+    // Slot 16: TUnk7F038B90::SetEnabled.
+    virtual void SetEnabled(TBOOL a_bEnabled);
     virtual void Unk16(TINT a_iUnk);
     TUINT8 m_aUnk98[0xC8 - 0x98];
 };

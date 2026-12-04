@@ -407,7 +407,7 @@ TINT TUnk801956A0::Unk7F027DA8(TInputDevice *a_pDevice)
     return iResult;
 }
 
-TInputDevice *TUnk801956A0::Unk7F027E24(TBOOL a_bEnabled)
+TInputDevice *TUnk801956A0::Unk7F027E24(TINT a_iUnk, TBOOL a_bEnabled)
 {
     DeviceList::Iterator it = m_oActiveDevices.Unk7F013368();
     while (it != m_oActiveDevices.Unk7F013378()) {
