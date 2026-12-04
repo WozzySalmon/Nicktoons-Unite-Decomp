@@ -21,10 +21,14 @@ public:
     TINT m_iStep; // 0x78: 4 when the reset button was pressed
 };
 
-// 0x78 bytes.
+// Opens the save file to find out whether it exists, and reads the free
+// space on the card (0x78 bytes); then starts the job for SaveLoadSKU's
+// mode.
 class TUnk7F24214C : public GCSaveLoadState {
 public:
-    TUnk7F24214C() __asm__("fn_7F24214C");
+    TUnk7F24214C();
+    virtual ~TUnk7F24214C();
+    virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime);
 };
 
 // 0x80 bytes.
@@ -40,6 +44,33 @@ public:
 class TUnk7F24359C : public GCSaveLoadState {
 public:
     TUnk7F24359C(TINT a_iUnk) __asm__("fn_7F24359C");
+
+    TINT m_iUnk78;   // 0x78
+    TFLOAT m_fUnk7C; // 0x7C
+};
+
+// 0x94 bytes.
+class TUnk7F243160 : public GCSaveLoadState {
+public:
+    TUnk7F243160() __asm__("fn_7F243160");
+
+    TINT m_iUnk78[7]; // 0x78
+};
+
+// 0x108 bytes.
+class TUnk7F243BF8 : public GCSaveLoadState {
+public:
+    TUnk7F243BF8(TINT a_iUnk) __asm__("fn_7F243BF8");
+
+    TINT m_iUnk78[0x22]; // 0x78
+    TINT m_iUnk100;      // 0x100
+    TFLOAT m_fUnk104;    // 0x104
+};
+
+// 0x80 bytes.
+class TUnk7F2441E0 : public GCSaveLoadState {
+public:
+    TUnk7F2441E0(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F2441E0");
 
     TINT m_iUnk78;   // 0x78
     TFLOAT m_fUnk7C; // 0x7C

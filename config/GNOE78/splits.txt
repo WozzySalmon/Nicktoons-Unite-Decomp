@@ -3737,6 +3737,7 @@ game/Unk7F24187C.cpp:
 game/Unk7F24214C.cpp:
 	.vmtext     start:0x7F24214C end:0x7F24272C
 	.rodata     start:0x800A8B20 end:0x800A8C28
+	.sdata2     start:0x801984BC end:0x801984C0
 
 game/Unk7F24272C.cpp:
 	.vmtext     start:0x7F24272C end:0x7F242B9C

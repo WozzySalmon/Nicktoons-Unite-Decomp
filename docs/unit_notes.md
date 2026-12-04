@@ -13649,3 +13649,16 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   Unk27(0.0f); break; }`; an `if` range test gives `cmplwi`.
 - `.rodata` has a 4-byte zero after `"bad_alloc"`: the `L""` from
   TUnk7F20EFA4.h, so the unit includes it.
+
+## game/Unk7F24214C.cpp (Matching): TUnk7F24214C, the save-file lookup job
+
+- Opens the save file (`fn_80034C50` with `g_szSaveFileName`, `lbl_80195F24`)
+  to keep its file number in SaveLoadSKU's 0x98 (-1: none), closes it, reads
+  the free bytes and file entries (`fn_80031E28`) and starts the next job
+  for the mode. The handle is a local CARDFileInfo-like struct.
+- The first error switch only matches with the cases in the order 0/1, 5/6,
+  2/3/4 (the 0/1 and 2/3/4 cases have the same code); the second switch is
+  0/1, 5/6, 2, 3, 4.
+- `g_iSaveFileBytes` (0x4000, `.sdata2` 0x801984BC) is declared `extern
+  const` above and defined at the end of the file, so it is loaded, not
+  folded; the unit owns that `.sdata2` word.

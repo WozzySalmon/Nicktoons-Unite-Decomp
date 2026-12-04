@@ -1086,7 +1086,8 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   into a `.rodata` literal; `extern const TFLOAT lbl_X;` above and
   `const TFLOAT lbl_X = 2.0f;` at the end of the file gives the original's
   `lfs fN, lbl_X@sda21(r0)` from `.sdata2` (APickupMega). The unit then owns
-  that `.sdata2` word in `splits.txt`.
+  that `.sdata2` word in `splits.txt`. The same holds for an integer
+  (`lwz rN, lbl_X@sda21(r0)`: `g_iSaveFileBytes` in game/Unk7F24214C.cpp).
 - **Float tests and their branches:** for a jump past an `if` body,
   `x > c` gives `ble`, while `!(x <= c)` gives `cror un,eq,lt; bso`
   (likewise `x < c` gives `bge`, `!(x >= c)` gives `cror un,eq,gt; bso`).
