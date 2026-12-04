@@ -12,14 +12,6 @@ inline void ASBL1SandyEscortState::UnkPrint(const TCHAR *, TFLOAT, TFLOAT) {}
 
 // Unknown functions keep their addresses as names.
 
-// The original subtracts only x, y and z here (the step's w is unused).
-static inline void SubtractStep(TVector4 &a_rPos, const TVector4 &a_rStep)
-{
-    a_rPos.x -= a_rStep.x;
-    a_rPos.y -= a_rStep.y;
-    a_rPos.z -= a_rStep.z;
-}
-
 TDEFINE_CLASS(ASBL1SandyEscortState, AMiniGameState, 0, 16);
 
 // Declared after the class's TClass so the string is constructed second.
@@ -29,8 +21,8 @@ ASBL1SandyEscortState::ASBL1SandyEscortState()
     : m_pUnk5C(TNULL)
 {
     m_iState60 = 3;
-    m_fUnk64 = 255.0f;
-    m_fUnk68 = 255.0f;
+    m_fUnk64 = 0.0f;
+    m_fUnk68 = 0.0f;
     m_vecUnk70 = TVector4::VEC_ZERO;
     m_vecUnk80 = TVector4::VEC_ZERO;
 
@@ -41,7 +33,6 @@ ASBL1SandyEscortState::ASBL1SandyEscortState()
 
 TBOOL ASBL1SandyEscortState::Unk27(TFLOAT a_fDeltaTime)
 {
-    T2DList<AGameState>::Iterator it, itEnd;
     TUnk80195960 *pController = TUnk80195960::ms_pSingleton;
 
     switch (m_iState60) {
@@ -50,32 +41,37 @@ TBOOL ASBL1SandyEscortState::Unk27(TFLOAT a_fDeltaTime)
             m_iState60 = 1;
             pController->Unk7F070FF4(5);
             SetColourIndex(1);
-            m_fUnk64 = 0.5f;
-            SetColour(1, (TUINT32)(TINT)(m_fUnk64 * 1.0f));
+            m_fUnk64 = 0.0f;
+            SetColour(1, (TUINT32)(TINT)(m_fUnk64 * 255.0f));
 
-            for (it = m_ChildStates.Begin(), itEnd = m_ChildStates.End(); it != itEnd; it++) {
-                AGameState *pChild = it;
-                if (pChild->GetClass()->IsA(&AMiniGameState::ms_oClass) && pChild != this)
-                    ((AMiniGameState *)pChild)->m_bUnk58 = TFALSE;
+            // Every other mini-game state of the owner stops.
+            T2DList<AGameState> &rStates = m_pOwnerState->m_ChildStates;
+            T2DList<AGameState>::Iterator it, itEnd;
+            for (it = rStates.Begin(), itEnd = rStates.End(); it != itEnd; it++) {
+                if (((AGameState *)it)->GetClass()->IsA(&AMiniGameState::ms_oClass)) {
+                    AGameState *pState = it;
+                    if (pState != this)
+                        ((AMiniGameState *)pState)->m_bUnk58 = TFALSE;
+                }
             }
         }
         return TTRUE;
     }
 
     case 1: {
-        m_fUnk64 += a_fDeltaTime * 2.0f;
-        m_fUnk64 = TMath::Min(10.0f, m_fUnk64);
-        SetColour(1, (TUINT32)(TINT)(m_fUnk64 * 1.0f));
+        m_fUnk64 += a_fDeltaTime * 0.5f;
+        m_fUnk64 = TMath::Min(1.0f, m_fUnk64);
+        SetColour(1, (TUINT32)(TINT)(m_fUnk64 * 255.0f));
 
-        if (m_fUnk64 < 10.0f)
+        if (m_fUnk64 < 1.0f)
             return TTRUE;
 
         m_iState60 = 2;
         m_vecUnk70 = m_pUnk5C->m_vTranslation;
 
-        m_vecUnk70 = m_vecUnk70 + TVector4::VEC_NEGY * 15.0f;
-        m_vecUnk70.x += 10.0f;
-        m_vecUnk70.w += 10.0f;
+        m_vecUnk70.Add(TVector4::VEC_NEGY * 2.0f);
+        m_vecUnk70.x += 1.0f;
+        m_vecUnk70.z += 1.0f;
 
         ((TUnk7F01F518 *)pController->m_pUnk164)->Unk7F01F518(m_vecUnk70, m_pUnk5C->m_vTranslation);
 
@@ -85,24 +81,24 @@ TBOOL ASBL1SandyEscortState::Unk27(TFLOAT a_fDeltaTime)
     }
 
     case 2: {
-        if (m_fUnk64 <= 0.5f) {
-            SetColourIndex(0);
+        if (!(m_fUnk64 <= 0.0f)) {
+            m_fUnk64 -= a_fDeltaTime * 0.5f;
+            m_fUnk64 = TMath::Max(0.0f, m_fUnk64);
+            SetColour(1, (TUINT32)(TINT)(m_fUnk64 * 255.0f));
         } else {
-            m_fUnk64 -= a_fDeltaTime * 2.0f;
-            m_fUnk64 = TMath::Max(0.5f, m_fUnk64);
-            SetColour(1, (TUINT32)(TINT)(m_fUnk64 * 1.0f));
+            SetColourIndex(0);
         }
 
         m_fUnk68 += a_fDeltaTime;
 
-        if (TVector4::Distance(m_vecUnk70, m_pUnk5C->m_vTranslation) > 0.0f) {
-            SubtractStep(m_vecUnk70, m_vecUnk80 * a_fDeltaTime);
+        if (!(TVector4::Distance(m_vecUnk70, m_pUnk5C->m_vTranslation) >= 10.0f)) {
+            m_vecUnk70 -= m_vecUnk80 * a_fDeltaTime;
             ((TUnk7F01F518 *)pController->m_pUnk164)->Unk7F01F518(m_vecUnk70, m_pUnk5C->m_vTranslation);
         }
 
-        ShowMessage(T2Locale::ms_pSingleton->GetString(0xBD), 1.0f, 400);
+        ShowMessage(T2Locale::ms_pSingleton->GetString(0xBD), 15.0f, 400);
 
-        if (m_fUnk68 >= 255.0f) {
+        if (!(m_fUnk68 <= 10.0f)) {
             AGameLoader::Unk7F00FE58(TUnk80195958::ms_pSingleton->m_pUnk58->m_uiUnk08, 0);
             return TFALSE;
         }

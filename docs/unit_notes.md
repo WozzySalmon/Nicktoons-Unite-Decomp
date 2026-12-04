@@ -1744,17 +1744,22 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     That name would have to be renamed in `symbols.txt` if the unit is
     switched to Matching.
 - `game/ASBL1SandyEscortState.cpp` (was `game/Unk7F201FD8.cpp`) has its real source
-  but stays NonMatching: `Unk27` (fn_7F202140) has the original's logic, stack
-  frame and constants, but ProDG saves r28..31 instead of r27..31 and keeps the
-  state in r9 instead of r29; 322 instructions against the original's 316.
-  The other 10 functions and all of the unit's `.rodata`/`.bss` match.
+  but stays NonMatching: `Unk27` (fn_7F202140) differs only in the register
+  of the clamp's pointer select (r11 against r9) and the slot of the 255.0
+  load, in both fades (16 instructions). Its constants were once shifted by
+  one slot; the original fades a 0..1 value (`+= dt * 0.5`, clamped,
+  `* 255.0f` for the colour), walks the owner state's child list
+  (`m_pOwnerState`, 0x48), adds x/y/z only (`TVector4::Add`, `-=`), and its
+  three tests are written negated (`!(a <= 0.0f)`, `!(d >= 10.0f)`,
+  `!(t <= 10.0f)`) for the `cror` + `bso` branches. The constructor sets both
+  floats to 0.0. The other 10 functions and the unit's `.rodata`/`.bss` match.
 - The class (0x90 bytes, version 0, alignment 16) is a mini-game state that
   looks up the pooled character "sandy" (a `TPString8Static` at lbl_8012D568)
   and runs four steps: wait for a virtual check on that character, move to a
-  point 15 units against VEC_NEGY and 10 units off in x/w, approach the
-  character in state 2 with a message, and end the level after 255 seconds
-  of accumulated frame time. `SetColour(1, (TINT)(m_fUnk64 * 1.0f))` drives
-  an overlay colour from a value clamped to 0.5..10.
+  point 2 units along VEC_NEGY and 1 unit off in x and z, back away to 10
+  units from the character in state 2 with a message, and end the level
+  after 10 seconds of accumulated frame time. `SetColour(1, (TINT)(m_fUnk64 * 255.0f))` drives
+  an overlay colour from a value clamped to 0..1.
 - `Unk7F0835F0` is `ANTWorldEntity::Unk7F0835F0(const TPString8 &)`, a static
   member declared in `include/game/ANTWorldEntity.h` with an `__asm__` label:
   its argument is a pooled-string key (the tree node at +0x10 is compared to
