@@ -92,7 +92,7 @@ void TUnk7F2220F8::Unk15()
             iDone = 1;
             continue;
         }
-        TINT iQuads = ((pBatch->m_pRange->m_uiEnd - pBatch->m_uiStart) >> 2) & 0x3FFF;
+        TINT iQuads = ((pBatch->m_pMesh->m_uiMaxVertices - pBatch->m_uiNumVertices) >> 2) & 0x3FFF;
         if (iQuads == 0)
             return;
         if (iQuads + (TINT)i >= (TINT)m_uiUnk2) {
@@ -170,7 +170,7 @@ void TUnk7F2220F8::Unk15()
                 iVertex3 += 4;
             } while (--iRemaining != 0);
         }
-        Unk7F21BF6C(pBatch, iBytes & 0xFFFC, Unk7F21C12C(pBatch, iQuads));
+        pBatch->Unk7F21BF6C(iBytes & 0xFFFC, pBatch->Unk7F21C12C(iQuads));
     } while (!iDone);
 }
 

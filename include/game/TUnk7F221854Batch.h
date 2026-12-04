@@ -4,6 +4,7 @@
 #include "toshi/TVector2.h"
 #include "toshi/TVector3.h"
 #include "toshi/TVector4.h"
+#include "game/ASysMesh.h"
 
 // The current view (the pointer lbl_80195E70): its clip planes and the four
 // corner offsets the particle quads are built from.
@@ -16,25 +17,49 @@ struct TUnk7F221854View {
 };
 extern TUnk7F221854View *g_pUnk7F221854View __asm__("lbl_80195E70");
 
-// The vertex range a batch writes into (only the end is known).
-struct TUnk7F221854Range {
-    TUINT8 m_aUnk00[0x14]; // 0x0
-    TUINT16 m_uiEnd;       // 0x14
+// One index of the batch's mesh: the position, colour and UV indices of a
+// vertex (all the same).
+struct TUnk7F221854Index {
+    TUINT16 m_uiPosition; // 0x0
+    TUINT16 m_uiColour;   // 0x2
+    TUINT16 m_uiUV;       // 0x4
 };
 
-// A block of quad vertices handed out by fn_7F21E884, to be filled in and
-// handed back with fn_7F21BF6C. Four vertices per quad.
+// A block of quad vertices in a locked ASysMesh (OpenBarnyard's particle mesh
+// lock), handed out by fn_7F21E884, filled in and handed back with
+// fn_7F21BF6C. Four vertices per quad. The code is in game/Unk7F21BEE4.cpp.
 struct TUnk7F221854Batch {
-    TUINT8 m_aUnk00[0xC];          // 0x0
-    TUnk7F221854Range *m_pRange;   // 0xC
-    TUINT m_uiStart;               // 0x10
-    TUINT8 m_aUnk14[0x38];         // 0x14
-    TVector3 *m_pPositions;  // 0x4C: four vertices per quad
-    TUINT *m_pColours;       // 0x50
-    TVector2 *m_pUVs;        // 0x54
+    // Locks a_pMesh and starts writing at its first vertex and index.
+    void Unk7F21BEE4(ASysMesh *a_pMesh, TMaterial *a_pMaterial) __asm__("fn_7F21BEE4");
+    // Moves past a_uiNumVertices vertices and a_uiNumIndices indices; when
+    // the mesh is full, unlocks, validates and renders it.
+    void Unk7F21BF6C(TUINT a_uiNumVertices, TUINT a_uiNumIndices) __asm__("fn_7F21BF6C");
+    // Unlocks, validates and renders the mesh, if one is locked.
+    void Unk7F21C080() __asm__("fn_7F21C080");
+    // Writes the indices of a_uiQuads quads (six each: a strip with the
+    // first and last vertex doubled) and returns how many it wrote.
+    TUINT16 Unk7F21C12C(TUINT a_uiQuads) __asm__("fn_7F21C12C");
+
+    // The mesh index of vertex a_uiVertex of this batch.
+    TUINT GetMeshVertex(TUINT16 a_uiVertex) const { return a_uiVertex + m_uiNumVertices; }
+    // Points index a_iIndex at vertex a_uiVertex of this batch.
+    void SetIndex(TINT a_iIndex, TUINT a_uiVertex)
+    {
+        m_pIndices[a_iIndex].m_uiColour = GetMeshVertex(a_uiVertex);
+        m_pIndices[a_iIndex].m_uiPosition = GetMeshVertex(a_uiVertex);
+        m_pIndices[a_iIndex].m_uiUV = GetMeshVertex(a_uiVertex);
+    }
+
+    TUINT8 m_aUnk00[0xC];              // 0x0
+    ASysMesh *m_pMesh;                 // 0xC
+    TUINT m_uiNumVertices;             // 0x10
+    TUINT m_uiNumIndices;              // 0x14
+    ASysMesh::LockBuffer m_oLockBuffer; // 0x18
+    TUnk7F221854Index *m_pIndices;     // 0x48
+    TVector3 *m_pPositions;            // 0x4C: four vertices per quad
+    TUINT *m_pColours;                 // 0x50
+    TVector2 *m_pUVs;                  // 0x54
 };
 TUnk7F221854Batch *Unk7F21E884(TUnk7F221854View *a_pView, TUINT a_uiBytes, TINT a_iSize, TINT a_iUnk) __asm__("fn_7F21E884");
-TINT Unk7F21C12C(TUnk7F221854Batch *a_pBatch, TUINT a_uiQuads) __asm__("fn_7F21C12C");
-void Unk7F21BF6C(TUnk7F221854Batch *a_pBatch, TUINT a_uiBytes, TINT a_iUnk) __asm__("fn_7F21BF6C");
 
 #endif
