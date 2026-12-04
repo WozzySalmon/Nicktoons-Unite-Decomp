@@ -47,6 +47,8 @@
 #include "game/AWeaponShrinkGun.h"
 #include "game/AParticleSystemGeneric.h"
 #include "game/AParticleEmitter.h"
+#include "game/AProjectileCrockerToyBlast.h"
+#include "game/AProjectileCrockerSpawnGrunt.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "toshi/TMath.h"
 
@@ -697,18 +699,15 @@ void ACrocker::Unk7F07C2F0(TINT a_iState)
 
 void ACrocker::Unk7F07C86C(TFLOAT a_fDeltaTime)
 {
-    // Near miss: the original keeps this in r31 and the ANTCharEntity part in
-    // r30; here they are swapped.
-    ANTCharEntity *pChar = this;
-    if (pChar->Unk7F084624() == 1) {
+    if (Unk7F084624() == 1) {
         switch (m_iUnk414) {
         case 1:
-            if (!pChar->m_pAnimD0->Unk7F020E64(s_strCrockerFlyleft.m_oString))
-                pChar->m_pAnimD0->PlayAnimation(s_strCrockerFlyleft.m_oString);
+            if (!GetAnim(this)->Unk7F020E64(s_strCrockerFlyleft.m_oString))
+                GetAnim(this)->PlayAnimation(s_strCrockerFlyleft.m_oString);
             break;
         case 2:
-            if (!pChar->m_pAnimD0->Unk7F020E64(s_strCrockerFlyright.m_oString))
-                pChar->m_pAnimD0->PlayAnimation(s_strCrockerFlyright.m_oString);
+            if (!GetAnim(this)->Unk7F020E64(s_strCrockerFlyright.m_oString))
+                GetAnim(this)->PlayAnimation(s_strCrockerFlyright.m_oString);
             break;
         }
     }
@@ -858,8 +857,8 @@ void ACrocker::Unk7F10E9D8()
 
 void ACrocker::Unk7F10EA24()
 {
-    // Near miss: the original reads m_iUnk17C after loading the slot.
-    Unk7F07DA44(m_iUnk17C);
+    ANTCharEntity *pChar = this;
+    Unk7F07DA44(pChar->m_iUnk17C);
 }
 
 void ACrocker::Unk7F10EA60(TINT *a_pCount, ANTWorldEntity **a_pEntities) const
@@ -1425,7 +1424,90 @@ void ACrocker::Unk7F084708()
     Unk7F086264();
 }
 
+// Slot 138: the attack animations' fire frames.
 void ACrocker::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
-    // Not decompiled yet: the original is 0x5C0 bytes.
+    AAnimationBreakpointFrame *pFrame = (AAnimationBreakpointFrame *)a_pUnk;
+    if (!((TObject *)a_pUnk)->IsExactly(&AAnimationBreakpointFrame::ms_oClass))
+        return;
+    switch (Unk7F084624()) {
+    case 0x97:
+        // Rapid missiles: from the right hand, backwards along the hand,
+        // homing on the closest player nobody else is after.
+        if (pFrame->m_strName == s_strCrockerRapidmissilefire.m_oString) {
+            TVector4 vPosition;
+            TVector4 vDirection;
+            TMatrix44 oMatrix;
+            GetModelRef(this)->Unk7F05C25C(m_iUnk41C, oMatrix);
+            vPosition = oMatrix.GetTranslation();
+            vDirection = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
+            vDirection.Negate3();
+            vDirection.Multiply(10.0f);
+            TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x1A, vPosition, vDirection);
+            if (pShot) {
+                pShot->m_iUnk54 = (TINT)Unk7F10E47C();
+                ANTWorldEntity *pEntity = this;
+                pShot->m_iUnk50 = (TINT)pEntity;
+                Unk7F10E7A8(1);
+            }
+        }
+        break;
+    case 0x9F:
+        if (pFrame->m_strName == s_strCrockerPowerdrainfireleft.m_oString) {
+            Unk7F10F194(0);
+        } else if (pFrame->m_strName == s_strCrockerPowerdrainfireright.m_oString) {
+            Unk7F10F194(1);
+        } else if (pFrame->m_strName == s_strCrockerStrafebegincharge.m_oString) {
+            m_iUnk664 = 1;
+            Unk7F0C3BC8(0x25C, TUnk80195718::ms_pSingleton->m_pUnkC->m_iUnk0C);
+        }
+        break;
+    case 0x99:
+        // Spawns a grunt from the left hand at a free waypoint: any in the
+        // first two stages, one past the line in the last.
+        if (pFrame->m_strName == s_strCrockerSpawngruntfire.m_oString) {
+            TVector4 vPosition;
+            TMatrix44 oMatrix;
+            GetModelRef(this)->Unk7F05C25C(m_iUnk418, oMatrix);
+            vPosition = oMatrix.GetTranslation();
+            TUnk80070460 oAnyPoint;
+            TUnk7F110C64 oPastLine(vPosition, TVector4(0.0f, -42.0f, 0.0f, 1.0f), TVector4(3.5f, 6.5f, 2.0f, 1.0f));
+            switch (m_iUnk410) {
+            case 0:
+            case 1:
+                Unk7F110B1C(m_pUnk67C, &oAnyPoint);
+                break;
+            case 2:
+                Unk7F110B1C(m_pUnk67C, &oPastLine);
+                break;
+            }
+            TVector4 vTarget;
+            if (Unk7F110B68(m_pUnk67C, vTarget)) {
+                TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x1B, vPosition, TVector4::VEC_ZERO);
+                if (pShot) {
+                    ((AProjectileCrockerSpawnGrunt *)pShot)->Unk7F170C28(vTarget);
+                    pShot->m_pUnk40 = this;
+                    Unk7F10E7A8(3);
+                    Unk7F0C3BC8(0x25D, TUnk80195718::ms_pSingleton->m_pUnkC->m_iUnk10);
+                }
+            }
+        }
+        break;
+    case 0x98:
+        // The toy blast: from the left hand at the player near the boss.
+        if (pFrame->m_strName == s_strCrockerToyblastfire.m_oString) {
+            TVector4 vPosition;
+            TMatrix44 oMatrix;
+            GetModelRef(this)->Unk7F05C25C(m_iUnk418, oMatrix);
+            vPosition = oMatrix.GetTranslation();
+            TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x1C, vPosition, TVector4::VEC_ZERO);
+            if (pShot) {
+                ((AProjectileCrockerToyBlast *)pShot)->Unk7F171D3C(
+                    TUnk80195D14::ms_pSingleton->Unk7F1C6644(m_vTranslation, 0)->m_vTranslation);
+                pShot->m_pUnk44 = this;
+                Unk7F10E7A8(2);
+            }
+        }
+        break;
+    }
 }
