@@ -113,36 +113,16 @@ void APropSwitchPressure::Unk7F1577D8(const TPString8 &a_rName)
 
 void APropSwitchPressure::Unk7F084654()
 {
-    ANamedAnimationSet *pFirst;
-    {
-        TRef<ANamedAnimationSet> oRef(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
-        pFirst = oRef.Get();
-    }
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
     m_pUnk190 = new TUnk7F022F6C(&lbl_80197624);
     m_pUnk194 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
-
-    TUnk7F022F6C *pFirstAnim = m_pUnk190;
-    TUnk7F022F6C *pSecondAnim = m_pUnk194;
-    TBOOL bFirst;
-    {
-        TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
-        TUnk7F05BBAC *pModel = oRef->Unk7F05BBAC();
-        bFirst = pFirstAnim->Unk7F02322C(&lbl_80196E70, pModel, oVec);
-    }
-    if (bFirst == 1)
-        pFirst->Unk7F023B34(m_pUnk190);
-
-    TBOOL bSecond;
-    {
-        TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
-        TUnk7F05BBAC *pModel = oRef->Unk7F05BBAC();
-        bSecond = pSecondAnim->Unk7F02322C(&lbl_80196E6C, pModel, oVec);
-    }
-    if (bSecond == 1)
-        pFirst->Unk7F023B34(m_pUnk194);
+    if (m_pUnk190->Unk7F02322C(&lbl_80196E70, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1)
+        pSet->Unk7F023B34(m_pUnk190);
+    if (m_pUnk194->Unk7F02322C(&lbl_80196E6C, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1)
+        pSet->Unk7F023B34(m_pUnk194);
 
     ANTWorldEntityAnimated::Unk7F084654();
 }

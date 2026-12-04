@@ -120,22 +120,11 @@ void APropTrampPlatform::Unk7F084118(const TVector4 &a_rcPosition)
 
 void APropTrampPlatform::Unk7F1515E0()
 {
-    ANamedAnimationSet *pSet;
-    {
-        TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
-        pSet = oSet;
-    }
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
-    TUnk7F022F6C *pAnimation = new TUnk7F022F6C(&lbl_80197624);
-    m_pUnk274 = pAnimation;
+    m_pUnk274 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
-
-    TBOOL bAdded;
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        bAdded = pAnimation->Unk7F02322C(&lbl_80196E4C, oModel->Unk7F05BBAC(), oVec);
-    }
-    if (bAdded == 1)
-        pSet->Unk7F023B34(pAnimation);
+    if (m_pUnk274->Unk7F02322C(&lbl_80196E4C, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1)
+        pSet->Unk7F023B34(m_pUnk274);
 }
