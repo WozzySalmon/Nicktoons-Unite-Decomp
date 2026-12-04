@@ -695,3 +695,49 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   temporary (`lwz` from 0x28, `stw` to 0x18) comes from a declaration
   followed by an assignment (`TVector4 v; v = Func();`).
 
+
+## Findings from ACalamitous
+
+- **Reading a member vector through a `const T &` local** makes an inlined
+  `operator-` load x, y and z first and then store them; reading the member
+  directly interleaves the loads and stores.
+- **`if (a) X; else if (b) X;`** keeps the `1` of a later `1 << i` in a
+  register (two uses); `if (a || b) X;` folds it into `rotlw`.
+- **Switch case order sets the block layout:** the order the cases are
+  written in is the order of their blocks (Unk7F11688C: 0, 2, 1, 3;
+  Unk7F084810: 0xAA, 0xA2, 0xA1, 0xA3...0xA7, 0xA9, 0xA8).
+- **`TObject::IsA` inline vs `GetClass()->IsA(...)`:** the inline loads the
+  class address before the virtual `GetClass` call; the explicit form after.
+- **`0.010000001f` in `.rodata`** is `0.1f * 0.1f` folded.
+- **A by-value accessor** (`TVector4 GetUnk1A0() const`) makes a temporary
+  copy; a reference accessor or a direct read does not.
+- **`memset` declared `extern "C" void *memset(void *, int, unsigned, ...)`**
+  gives the `crclr` before the call that the original has.
+- **The base conversion of `this` has no null check.** A cast of another
+  pointer (`(ANTWorldEntity *)a_pBoss`, or `(ANTWorldEntity &)*a_pBoss`)
+  does. When the original calls a base-class inline on a parameter with no
+  null check, the call is inside an inline member of the derived class
+  (`a_pBoss->GetSchedule()` returning `FindComponent<...>()`).
+- **A one-word clearing loop in a constructor**
+  (`li i,0; ...; stw 0,0(p); subi p,p,4; addic. i,i,-1; bge`) is a
+  `TBitField<32>` member's constructor; the members before it in the
+  constructor's body are member initialisers.
+- **A pointer kept in a second register** (`addi r30,r31,0x10; mr r28,r30`)
+  is a local `Base *p = this` declared after the first uses of `this`
+  converted to that base: the earlier uses take r30, the later ones r28.
+- **Loops over a component list that keep the iterator and the end on the
+  stack** (`stw r0,0x54(r1); stw r25,0x50(r1)`) declare the end as its own
+  iterator (`Iterator end = &m_oRoot; ... it != end`), as `FindComponent`
+  does; `it != &m_oRoot` keeps both in registers.
+- **Early `return TFALSE` that branches to a shared `li r3,0` at the end:**
+  the original nests the work under the opposite test and has one
+  `return TFALSE` at the end. Two early returns put `li r3,0` before each
+  branch.
+- **Unresolved:** slot 6's component-flag loops index the `TBitField<32>`
+  at 0x50 of the sequence slot with `1 << i` and no word-index division,
+  but the clear branch still uses `lwzx` with a register known to be 0.
+  Neither `TBitField::Set` (division) nor a raw `m_Values[0]` (no index
+  register) matches.
+- **dtk misses an `@ha` relocation** when a cross-jumped tail separates it
+  from its `@l` (two paths share the `lfs ...@l(r9)`): add it with
+  `add_relocations` in `config.yml`.

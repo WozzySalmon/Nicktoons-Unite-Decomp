@@ -11009,13 +11009,18 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   - `Unk7F084708` reads pi and pi/2 from `.sdata2` (`lbl_801984C8`,
     `lbl_801984CC`).
 - `game/ACalamitous.cpp` (was `game/Unk7F11399C.cpp`) has its real source but stays
-  NonMatching: 46 of 60 functions verify, with the class registration, the
-  destructor and the static initialiser (fourteen pooled strings).
+  NonMatching: 49 of 60 functions verify, with the class registration, the
+  constructor, the destructor, slot 35 and the static initialiser (fourteen
+  pooled strings, renamed `s_strACalamitous...`).
   ACalamitous is the final boss (0x890 bytes), an `AEnemyBoss` with four
   turrets (0x4D0), four shields (0x4E0) and the current character index at
   0x41C.
-  - Not decompiled yet (empty bodies with the original's size): the
-    constructor past its base call (0xD94 bytes), `Unk6` and `Unk7F084654`.
+  - Every function is written. Slot 6 (`Unk6`) is a near miss: it saves
+    the transform (0x10, a `TMatrix44`) and a bit per component (0x50, a
+    `TBitField<32>`) in the `ASSeqController` slot at the entity's 0x2C.
+    Its two component loops index the bit field with `1 << i` and no word
+    division, and the clear branch uses `lwzx` with a register known to be
+    0; neither `TBitField::Set`/`IsSet` nor a raw `m_Values[0]` gives that.
   - Near misses: `Unk7F07C2F0` (the original tests 0xA5 with `bgt`, 0xA3
     with `bge` and 0xA1 with `blt`; ProDG rewrites the constants),
     `Unk7F084708` (the original indexes its two arrays with two counters),
@@ -11037,9 +11042,12 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     - `Unk7F084810` (5 instructions) and `Unk7F1176B0`: the inlined
       `TRandom::RandRaw` keeps the decremented count in r9 in the original
       and in r0 here.
-    - `Unk7F118144` and `Unk7F1185B4` (one instruction per generator): the
-      original reads the behaviour's mask as `lwzx` with a register that
-      holds 0 (`addi r9,r9,0x124; lwzx r0,r9,rN`), here a plain `lwz`.
+    - `Unk7F118144` and `Unk7F1185B4` (3 branch targets each): the
+      behaviour's mask is a `TBitField<32>` read with `IsSet` (the `lwzx`
+      with a 0 register), and the schedule is found through the inline
+      `ACalamitous::GetSchedule()` (no null check on `this`). In generator
+      checks 2 to 4 the `TPString8` copy's null test jumps one block further
+      here than in the original.
   - `Unk7F118144(generator, boss)` and `Unk7F1185B4(generator, on, boss)`
     are static callbacks (renamed with their parameters): the constructor
     stores them with the boss in each "generator_0N" prop (0x1CC..0x1D8).
@@ -11058,8 +11066,12 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     last pick at 0x468 and avoids it unless it is the only choice. The
     shrink-ray attack's helpers are at 0x500 (`TUnk7F1E939C`, Vlad's fist
     attack) and 0x560 (`TUnk7F1E28BC`, the shrink ray; it ends at 0x848, so
-    the old `m_pChar840` was its weapon pointer). They stay byte arrays
-    because their constructors and destructors are not named yet.
+    the old `m_pChar840` was its weapon pointer). They are real members:
+    `fn_7F1E28BC`/`fn_7F1E291C` are `TUnk7F1E28BC`'s constructor and
+    destructor. The constructor stores the bones and turrets in the order
+    0, 2, 1, 3 and converts `this` to `ANTCharEntity` once in a block for
+    the first steps and again (`pChar`, a second register) after the
+    `GetModelRef(this)` callback setup.
   - Every gun computes its bone position with the same
     `TRef<AModelInstance>` block; the matrix and the `TRef` share the frame
     with later block-scoped vectors, so the declaration order and scopes
