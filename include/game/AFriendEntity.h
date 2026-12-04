@@ -65,7 +65,6 @@ public:
 // The original emits these after the static initialiser, in this order.
 inline TBOOL AFriendEntity::Unk145() { return TFALSE; }
 inline TBOOL AFriendEntity::Unk7F080388() { return m_iUnk2B4; }
-inline void AFriendEntity::Unk147() { Unk7F0766D8(0); }
 inline void AFriendEntity::Unk148() {}
 inline void AFriendEntity::Unk149() {}
 

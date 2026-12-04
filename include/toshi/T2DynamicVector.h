@@ -132,7 +132,6 @@ public:
     Iterator Find(const T &a_rValue);
     // Takes the iterator by value: callers copy it to their stack first.
     Iterator Erase(Iterator a_It);
-    TINT Unk7F076214(T a_rFirst, T a_rSecond) const;
 
     // The two element accesses: the original's code adds the element
     // pointer and the offset in the order of each.
@@ -144,12 +143,6 @@ template <class T>
 T2DynamicVector<T>::Iterator::Iterator(T2DynamicVector *a_pVector, TINT a_iIndex)
     : m_iIndex(a_iIndex), m_pVector(a_pVector)
 {
-}
-
-template <class T>
-TINT T2DynamicVector<T>::Unk7F076214(T a_rFirst, T a_rSecond) const
-{
-    return Unk7F28FD20(a_rFirst->m_fUnk4 - a_rSecond->m_fUnk4);
 }
 
 template <class T>
