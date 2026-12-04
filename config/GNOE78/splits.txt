@@ -606,8 +606,10 @@ game/AMoviePlayer.cpp:
 game/ABINKMoviePlayer.cpp:
 	.vmtext     start:0x7F0516D4 end:0x7F052674
 
-game/Unk7F052674.cpp:
+game/Main.cpp:
 	.vmtext     start:0x7F052674 end:0x7F052BAC
+	.rodata     start:0x8004E920 end:0x8004E9E0
+	.data       start:0x800B7F78 end:0x800B7FA0
 
 game/AKeyFrameLibraryManager.cpp:
 	.vmtext     start:0x7F052BAC end:0x7F053798

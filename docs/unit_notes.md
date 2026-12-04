@@ -12955,7 +12955,7 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
 
 - `game/AMoviePlayer.cpp` (0x7F051598-0x7F0516D4, Matching; `.rodata` 0x8004E638-0x8004E728, `.sdata` 0x80195830-0x80195834): OpenBarnyard's `AMoviePlayer` base without `TTask`. Fields as in OpenBarnyard (emitter at 0x4, created/fullscreen/muted/hidden at 0x10-0x1C), vtable pointer at 0x20, 18 slots: the seven pure functions, then OnUpdate (slot 11, takes the frame time: AApplication calls it), OnCreate, OnDestroy, two empty ones and Unk1/Unk2. Source order: constructor, destructor, OnCreate, OnDestroy, the two empty slots, OnUpdate, `ThrowEvent` (fn_7F051680, not virtual); the in-class inline virtuals (Mute, IsFullScreen, SetHideMovie, SetFullScreen, Unk1, Unk2) come last. It includes `toshi/TRenderName.h` (the `[ERROR]` string) and `toshi/TMemory.h` (the destructor frees with `TFree`).
 - The singleton is `TSingleton<AMoviePlayer>::ms_pSingleton` (was `lbl_80195830`); the units that declare their own copy of the class use that name in their `__asm__` labels.
-- The rest of the old dtk unit was split again: `game/ABINKMoviePlayer.cpp` (below) and `game/Unk7F052674.cpp` (no source, 0x7F052674-0x7F052BAC): TGUI component copying (fn_7F052674), a RecurseTree callback (fn_7F052A34) and `main` (fn_7F052A74, with `"start"` and the copyright string). Its `.rodata` starts at the `"bad_alloc"` at 0x8004E8A0.
+- The rest of the old dtk unit was split again: `game/ABINKMoviePlayer.cpp` (below) and `game/Main.cpp` (was `game/Unk7F052674.cpp`, 0x7F052674-0x7F052BAC, linked): TGUI component copying (fn_7F052674), a RecurseTree callback (fn_7F052A34) and `main` (fn_7F052A74, with `"start"` and the copyright string). Its `.rodata` starts at the `"bad_alloc"` at 0x8004E8A0.
 
 ## ABINKMoviePlayer (split from Unk7F051598, NonMatching)
 
@@ -13010,3 +13010,15 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   FlushDyingResources) and `fn_7F2B0E04` (deletes CreateUnknown's object)
   keep address names. `fn_7F2B14A8` is `TMatrixStack::IsEmpty`, written in
   this file in the original's order.
+
+## Main (was Unk7F052674, linked)
+
+- `src/game/Main.cpp`: `main` (the start-up code in main.dol calls it), a
+  function that copies the TClass of ten GUI classes (so the linker keeps
+  them) and the class-tree callback that deinitialises every class.
+- GCC calls `__main` at the start of `main` by itself: `fn_8001225C` (run the
+  static constructors once) is `__main`, not a call in the source.
+- `ToshiCreate("")` shares TRenderName.h's `""` (the word after
+  `"bad_alloc"`). `.data` 0x800B7F78 is `g_apszIOPModules`, the PS2
+  version's IOP module names (`"SIO2MAN"` twice), which no code reads.
+- `{ TClass oClass(X::ms_oClass); }` ten times reuses one stack slot.

@@ -411,6 +411,7 @@ config.libs = [
             Object(Matching, "game/ANTWorldShader.cpp"),
             Object(Matching, "game/AMoviePlayer.cpp"),
             Object(NonMatching, "game/ABINKMoviePlayer.cpp"),
+            Object(Matching, "game/Main.cpp"),
             Object(Matching, "game/ALineShader.cpp"),
             Object(NonMatching, "game/AFXShader.cpp"),
             Object(Matching, "game/AWorldShader.cpp"),
