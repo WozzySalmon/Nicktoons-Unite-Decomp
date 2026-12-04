@@ -5,7 +5,6 @@
 #include "game/TUnk7F1ACC00.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
-#include "toshi/TPString8.h"
 
 class ANTCharEntity;
 class ANTWorldEntity;
@@ -14,20 +13,6 @@ class AAIMoveProbe;
 // cos 50 degrees (0.6427876), and a tuning value (0.05) in .sdata.
 extern const TFLOAT g_fUnk801981D0 __asm__("lbl_801981D0");
 extern TFLOAT g_fUnk80195A9C __asm__("lbl_80195A9C");
-
-class TUnk7F068444;
-
-// What slot 14 (fn_7F0BA594) found under the owner (0x30 bytes on
-// fn_7F0B6F5C's stack): the collision object hit, the surface normal, the
-// collision group and the distance.
-struct AGndMotorGroundHit {
-    TUnk7F068444 *m_pHit;     // 0x0
-    TUINT8 m_aUnk04[0xC];     // 0x4
-    TVector4 m_vNormal;       // 0x10
-    TPString8 m_strGroup;     // 0x20
-    TFLOAT m_fDistance;       // 0x24
-    TUINT8 m_aUnk28[0x8];     // 0x28
-};
 
 // The motor component at AActor::m_pMotor, and the component the owner's
 // list is searched for (0x190 bytes): it moves its owner (an
@@ -71,7 +56,7 @@ public:
     virtual void Unk26() __asm__("fn_7F0B94C8");
     // Moves towards a_rcGoal: a_eMoveType 0 walks (slot 52), 1 jumps, 2
     // flies; 0 for any other type.
-    virtual TINT Unk27(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType) __asm__("fn_7F0B9D40");
+    virtual TINT Unk27(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType);
     // Stores the vector's two values at 0x40 and 0x48.
     virtual void Unk7F0BB14C(const TVector2 &a_rVec, TFLOAT a_fDeltaTime) __asm__("fn_7F0B94B4");
     virtual void Unk7F0BB150(TINT a_iUnk) __asm__("fn_7F0B9F88");
@@ -100,9 +85,11 @@ public:
     virtual TINT Unk7F0BAC64() __asm__("fn_7F0BAC64");
     virtual void Unk7F0BAC6C(TINT a_iUnk) __asm__("fn_7F0BAC6C");
     virtual void Unk7F0B6F5C() __asm__("fn_7F0B6F5C");
-    // Slot 53: the walk of Unk27.
-    virtual TINT Unk7F0B957C() __asm__("fn_7F0B957C");
+    // Slot 53: the walk of Unk27 (Unk27 passes its goal and delta time on).
+    virtual TINT Unk7F0B957C(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime) __asm__("fn_7F0B957C");
 
+    // Pushes the owner out of an entity it overlaps, along the axis of the
+    // smallest overlap, then tries the spots around it (fn_7F0B6D54).
     void Unk7F0B6918() __asm__("fn_7F0B6918");
     // Tries the next spot around the owner (a_riTry counts the tries: 16
     // directions on 6 rings); -1 once the owner has been moved there.
@@ -116,6 +103,8 @@ public:
     void Unk7F0B8EA0(TFLOAT a_fDeltaTime);
     // Follows the jump curve m_oJump while it runs.
     void Unk7F0B8EDC(TFLOAT a_fDeltaTime);
+    // Moves the owner by the velocity against the world and tells the
+    // entities hit (their slots 32 and 33).
     void Unk7F0B8BC0(TFLOAT a_fDeltaTime) __asm__("fn_7F0B8BC0");
     void Unk7F0B8FF8(TFLOAT a_fDeltaTime) __asm__("fn_7F0B8FF8");
     // Steers the X/Z velocity towards a_rcDirection.
@@ -126,8 +115,8 @@ public:
     // 85).
     TBOOL Unk7F0BA184(ANTWorldEntity *a_pEntity);
     // The jump and the flight of Unk27.
-    TINT Unk7F0B9AEC() __asm__("fn_7F0B9AEC");
-    TINT Unk7F0BA764() __asm__("fn_7F0BA764");
+    TINT Unk7F0B9AEC(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime) __asm__("fn_7F0B9AEC");
+    TINT Unk7F0BA764(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime) __asm__("fn_7F0BA764");
 
     // The owner (ANTEntityComponent's m_pUnk0C).
     TSTRIPPED ANTCharEntity *GetOwner();

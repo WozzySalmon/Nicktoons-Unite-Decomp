@@ -8,6 +8,7 @@ class TPString8;
 class TUnk7F0BF9E4;
 class TVector4;
 class TUnk7F069E78;
+class TUnkRecordArray;
 
 // A character entity (0x2E0 bytes): the player entities, the enemies and
 // the other characters derive from it. Its unit, game/ANTCharEntity.cpp, is
@@ -129,6 +130,10 @@ public:
     virtual TINT Unk7F080548() __asm__("fn_7F080548"); // slot 143
     virtual void Unk7F07BFF8(TFLOAT a_fDeltaTime) __asm__("fn_7F07BFF8"); // slot 144: reads f1
     void Unk7F07FAF0() __asm__("fn_7F07FAF0");
+    // Moves by a_rcMove against the world: returns the move made, writes the
+    // new position to a_rvPosition and the hits to a_rHits (read by
+    // AGndMotorComponent's fn_7F0B8BC0).
+    TVector4 Unk7F0777E4(const TVector4 &a_rcMove, TVector4 &a_rvPosition, TUnkRecordArray &a_rHits) __asm__("fn_7F0777E4");
     TINT Unk7F07CC04() __asm__("fn_7F07CC04");
     void Unk7F07DBD4(TINT a_iState, TINT a_iSet, const TVector4 *a_pTarget) __asm__("fn_7F07DBD4");
     TFLOAT Unk7F07E8F8() __asm__("fn_7F07E8F8");

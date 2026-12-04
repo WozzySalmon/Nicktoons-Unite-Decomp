@@ -8,6 +8,7 @@
 #include "game/TUnk7F068444.h"
 #include "game/TUnk801958E8.h"
 #include "game/TUnk7F1808E0Base.h"
+#include "game/TUnkRecordArray.h"
 #include "game/AModelInstance.h"
 #include "game/TUnk80195D48.h"
 #include "game/TUnk80195D88.h"
@@ -68,30 +69,9 @@ extern TFLOAT lbl_801959C4 __asm__("lbl_801959C4");
 extern TFLOAT lbl_801959C8 __asm__("lbl_801959C8");
 extern TPString8 lbl_80196F44 __asm__("lbl_80196F44");
 
-// The two fixed-size arrays the AI's ground search callbacks keep: records
-// of 0x30 bytes (up to 5) and plain vectors (up to 10), both after a count
-// and 0xC bytes of padding.
-class TUnkRecord {
-public:
-    TINT m_iId;           // 0x0
-    TUINT8 m_aUnk04[0xC]; // 0x4..0xF
-    TVector4 m_vPos;      // 0x10
-    TPString8 m_strName;  // 0x20
-    TUINT8 m_aUnk24[0xC]; // 0x24..0x2F
-};
-
-class TUnkRecordArray {
-public:
-    void Clear() __asm__("fn_7F0786C0");
-    TINT GetCount() __asm__("fn_7F0787CC");
-    TINT GetCapacity() __asm__("fn_7F0787D4");
-    void Add(const TUnkRecord &a_rcRecord) __asm__("fn_7F0787DC");
-
-    TINT m_iCount;         // 0x0
-    TUINT8 m_aUnk04[0xC]; // 0x4..0xF
-    TUnkRecord m_aRecords[5];
-};
-
+// The array of plain vectors (up to 10) the AI's ground search callbacks
+// keep after a count and 0xC bytes of padding; the array of hit records is
+// in game/TUnkRecordArray.h.
 class TUnkVectorArray {
 public:
     void Clear() __asm__("fn_7F0788F4");
@@ -108,9 +88,9 @@ void TUnkRecordArray::Clear()
 {
     for (TINT i = 0; i < m_iCount; i++) {
         TUnkRecord oEmpty;
-        m_aRecords[i].m_iId = oEmpty.m_iId;
-        m_aRecords[i].m_vPos = oEmpty.m_vPos;
-        m_aRecords[i].m_strName = oEmpty.m_strName;
+        m_aRecords[i].m_pHit = oEmpty.m_pHit;
+        m_aRecords[i].m_vNormal = oEmpty.m_vNormal;
+        m_aRecords[i].m_strGroup = oEmpty.m_strGroup;
     }
     m_iCount = 0;
 }
@@ -121,9 +101,9 @@ TINT TUnkRecordArray::GetCapacity() { return 5; }
 void TUnkRecordArray::Add(const TUnkRecord &a_rcRecord)
 {
     TUnkRecord &rDst = *reinterpret_cast<TUnkRecord *>(m_iCount * 0x30 + (TUINT)this + 0x10);
-    rDst.m_iId = a_rcRecord.m_iId;
-    rDst.m_vPos = a_rcRecord.m_vPos;
-    rDst.m_strName = a_rcRecord.m_strName;
+    rDst.m_pHit = a_rcRecord.m_pHit;
+    rDst.m_vNormal = a_rcRecord.m_vNormal;
+    rDst.m_strGroup = a_rcRecord.m_strGroup;
     m_iCount++;
 }
 

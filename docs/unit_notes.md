@@ -13772,13 +13772,38 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   made by the static initialiser; the collision callbacks read the copy.
 - Also written: the update (slot 9, fn_7F0B9224, matches), the reset (slot
   8: 2 store-order differences), the jump (slot 29, matches), the move
-  dispatcher (slot 27: the two stores before the switch are swapped), slots
+  dispatcher (slot 27, matches once the walk, jump and flight take its goal
+  and delta time), slots
   26 (3 store-order differences), 28, 30, 34 and the two small helpers. The
   float tests follow the original's branch forms: `!(x < 0.0f)` gives `blt`,
   `!(x > 0.0f)` gives `bgt`, `!(x <= c)` gives `cror un,eq,lt; bso`. The
   owner is an ANTCharEntity (its slot 81 is called), reached through the
   `TSTRIPPED` inline GetOwner.
-- Left: the other non-inline functions from fn_7F0B6918 to fn_7F0BA764, the
-  two local collision callbacks (vtables lbl_8005BE58 and lbl_8005BEA0,
-  functions fn_7F0BADE0 and fn_7F0BAED8-fn_7F0BAF48) and the touch list's
-  destructor (fn_7F0BAE48). The unit's `.rodata` starts at 0x8005BB90.
+- Second pass (65 functions verify):
+  - Slot 14 (fn_7F0BA594) is the ground probe: a swept box under the owner
+    with a local collision filter (`AGndMotorGroundFilter`, vtable
+    lbl_8005BE58: slots 1-4 reject polygons steeper than `lbl_801973AC`,
+    slot 6 keeps the group hit). The result is a `TUnkRecord`
+    (game/TUnkRecordArray.h, shared with ANTCharEntity's hit array). 8
+    instructions differ: the stack arguments of fn_7F063110 get other
+    registers (0x27 sits in r30 in the original).
+  - fn_7F0B6F5C matches: the ground test that sets m_iUnk80 (0 none, 1
+    ground, 2 an entity, which is told through its slot 32) and m_fUnk88
+    from the slope.
+  - fn_7F0B6D54 matches once its copies of the try position are declared at
+    the top (see prodg_notes "Stack slot order").
+  - fn_7F0B8BC0 (move against the world through ANTCharEntity's
+    fn_7F0777E4) has the right code and length; 123 instructions differ in
+    the loop's registers (the original keeps the records' base from the
+    array constructor in r27). Its array destructor is a local out-of-line
+    copy (0x7F0BAE48, matches) because `~TUnkRecordArray` is defined
+    inline after its use in this file.
+  - fn_7F0B9AEC (jump, 40 differ: register order of the jump pointer and
+    the box copy), fn_7F0BA764 (flight: one `fmr f1,f30` before Divide is
+    missing, everything after is shifted), fn_7F0B6918 (push out of an
+    overlapping entity: same code, but the original has one more 16-byte
+    stack slot at 0x18, so every offset is 0x10 off).
+- Left: fn_7F0B7290 (the walk, 4.8 KB), fn_7F0B856C, slot 53
+  (fn_7F0B957C), the second collision filter (vtable lbl_8005BEA0, slot 7
+  fn_7F0BADE0, used by fn_7F0B7290). The unit's `.rodata` starts at
+  0x8005BB90.
