@@ -175,7 +175,10 @@ public:
     TUINT8 m_aUnk04[0x4];        // 0x4
     TUnk8019599CEntry *m_pUnk08; // 0x8: AJimmyBehaviour's slot 25 reads it
     TUnk8019599CInner *m_pUnk0C; // 0xC: ABob copies the pointer into its 0x17C
-    TUINT8 m_aUnk10[0x10];       // 0x10..0x1F
+    TUINT8 m_aUnk10[0x4];        // 0x10..0x13
+    TUnk8019599CInner *m_pUnk14; // 0x14: APlankton's slot 180 divides its 0x0 by m_pUnk18's
+    TUnk8019599CInner *m_pUnk18; // 0x18
+    TUINT8 m_aUnk1C[0x4];        // 0x1C..0x1F
     TUnk8019599CInner *m_pUnk20; // 0x20: AJellyFishSchedule's slot 17 reads its 0x94
     TUINT8 m_aUnk24[0x4];        // 0x24..0x27
     TUnk8019599CInner *m_pUnk28; // 0x28: the per-player tuning floats (APlayerEntity slots 124/125)

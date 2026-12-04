@@ -40,7 +40,7 @@ struct TUnk80195B1CObject {
     TFLOAT m_fUnk6C;       // 0x6C
     TFLOAT m_fUnk70;      // 0x70: TUnk7F1E5474's two scale speeds
     TFLOAT m_fUnk74;      // 0x74
-    TUINT8 m_aUnk78[0x4]; // 0x78..0x7B
+    TFLOAT m_fUnk78;      // 0x78: APlankton's beam length
     // AFleabotBossBehaviour's slot-4 case compares the slot-27 result with
     // this word.
     TINT m_iUnk7C;        // 0x7C
@@ -94,7 +94,7 @@ struct TUnk7F0F5E48Object {
     TFLOAT m_fUnk6C;      // 0x6C
     TFLOAT m_fUnk70;      // 0x70
     TFLOAT m_fUnk74;      // 0x74
-    TUINT8 m_aUnk78[0x4]; // 0x78..0x7B
+    TFLOAT m_fUnk78;      // 0x78: APlankton's beam length
     TINT m_iUnk7C;        // 0x7C
     TFLOAT m_fUnk80;      // 0x80
     TFLOAT m_fUnk84;      // 0x84

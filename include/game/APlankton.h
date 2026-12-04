@@ -82,16 +82,11 @@ public:
     TINT m_iUnk450;                 // 0x450: state timer
     TUINT8 m_aUnk454[0xC];          // 0x454..0x45F
     TVector4 m_vUnk460;             // 0x460: the current destination
-    TVector4 m_v470;             // 0x470..0x4C0: waypoint 0..4
-    TVector4 m_v480;
-    TVector4 m_v490;
-    TVector4 m_v4A0;
-    TVector4 m_v4B0;
-    TVector4 m_v4C0;                // 0x4C0
+    TVector4 m_avUnk470[6];         // 0x470..0x4CF: the "floorway01".."floorway06" points
     TVector4 m_v4D0;             // 0x4D0: "centreway"
     ANTWorldEntity *m_pUnk4E0;      // 0x4E0: "alarmlight01"
     TINT m_iUnk4E4;                 // 0x4E4
-    void *m_apUnk4E8[4];            // 0x4E8: active pulse grenades
+    class AProjectilePlanktonPulseGrenade *m_apUnk4E8[4]; // 0x4E8: active pulse grenades
     TFLOAT m_fUnk4F8;               // 0x4F8
     TFLOAT m_fUnk4FC;               // 0x4FC: time until the next grenade
     TINT m_iUnk500;                 // 0x500: next grenade slot

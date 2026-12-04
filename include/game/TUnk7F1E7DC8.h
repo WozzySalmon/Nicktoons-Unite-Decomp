@@ -39,4 +39,7 @@ public:
     TUINT8 m_aUnk44[0xC];             // 0x44..0x4F
 };
 
+// Advances the fade value all the rings share (once a frame, from APlankton).
+void Unk7F1E8978(TFLOAT a_fDeltaTime);
+
 #endif

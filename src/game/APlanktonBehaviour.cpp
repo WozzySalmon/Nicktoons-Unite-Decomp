@@ -74,9 +74,9 @@ TBOOL APlanktonBehaviour::Unk7F0C14B8(ANTWorldEntity *a_pTarget, TINT a_iUnk)
     APlankton *pPlankton = (APlankton *)((TUINT8 *)m_pUnk0C - 0x10);
     ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
     if (pPlankton->m_iUnk428 == 2) {
-        TVector4 v0 = pPlankton->m_v480 - pPlankton->m_v470;
-        TVector4 v1 = pPlankton->m_v4C0 - pPlankton->m_v470;
-        TVector4 v2 = pPlankton->m_v4A0 - pPlankton->m_v470;
+        TVector4 v0 = pPlankton->m_avUnk470[1] - pPlankton->m_avUnk470[0];
+        TVector4 v1 = pPlankton->m_avUnk470[5] - pPlankton->m_avUnk470[0];
+        TVector4 v2 = pPlankton->m_avUnk470[3] - pPlankton->m_avUnk470[0];
         v1.NormaliseXZ();
         v2.NormaliseXZ();
         v0.NormaliseXZ();
