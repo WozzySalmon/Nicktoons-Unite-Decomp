@@ -829,6 +829,12 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   directly interleaves the loads and stores.
 - **`if (a) X; else if (b) X;`** keeps the `1` of a later `1 << i` in a
   register (two uses); `if (a || b) X;` folds it into `rotlw`.
+- **A zero test before a `switch`:** `cmpwi 0; beq end` followed by the
+  compare tree of the other values is `if (x == 0) break; switch (x) {...}`;
+  `case 0: break;` puts 0 inside the tree instead (TUnk7F24272C::Unk27).
+- **Storing one of two constants through a pointer:** `if (c) p->m = -2;
+  else p->m = -3;` gives `cmpwi; li r0,-3; bne; li r0,-2; stw r0`. The `?:`
+  form loads the first constant into another register before the compare.
 - **Which copy cross-jumping keeps:** when whole `case` blocks are
   identical, GCC keeps the last one in source order and turns the earlier
   copies into jumps to it. So when a switch's early cases jump forward into

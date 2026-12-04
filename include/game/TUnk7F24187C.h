@@ -31,6 +31,22 @@ public:
     virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime);
 };
 
+// Asks whether to delete the save file (when it can't be read) and deletes
+// it (0x7C bytes). It clears the three save slots first.
+class TUnk7F24272C : public GCSaveLoadState {
+public:
+    TUnk7F24272C();
+    virtual ~TUnk7F24272C();
+    virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime);
+    // Runs the delete to its end.
+    virtual void Unk28();
+
+    // Starts step a_iStep: 1 asks, 2 deletes, 3 says it failed.
+    void SetStep(TINT a_iStep);
+
+    TINT m_iStep; // 0x78: 4 when the reset button was pressed
+};
+
 // 0x80 bytes.
 class TUnk7F242B9C : public GCSaveLoadState {
 public:

@@ -13662,3 +13662,13 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
 - `g_iSaveFileBytes` (0x4000, `.sdata2` 0x801984BC) is declared `extern
   const` above and defined at the end of the file, so it is loaded, not
   folded; the unit owns that `.sdata2` word.
+
+## game/Unk7F24272C.cpp (Matching): TUnk7F24272C, the save-file delete job
+
+- Clears the three save slots (through `GetSlot`), asks whether to delete
+  the save file (a 3- or 4-answer menu, the fourth in mode 2), deletes it
+  by number (`fn_8003591C` with SaveLoadSKU's 0x98) and says when it
+  failed. SetStep (fn_7F242A24) starts each step. TUnk7F243160 makes it.
+- The two choice switches are `if (m_iChoice == 0) break; switch ...`, and
+  the result after a delete is an `if`/`else` store (see prodg_notes).
+- The destructor is the second function (defined after the constructor).
