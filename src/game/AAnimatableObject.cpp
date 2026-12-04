@@ -1,0 +1,175 @@
+// Unit 0x7F0204C4-0x7F02132C (was game/Unk7F0204C4.cpp): AAnimatableObject
+// (include/game/AAnimatableObject.h), as in OpenBarnyard's
+// Animation/AAnimatableObject.cpp.
+#include <new>
+#define AANIMATABLEOBJECT_CPP
+#include "game/AAnimatableObject.h"
+#include "game/AAnimationBreakpoint.h"
+#include "game/TUnk7F021D50.h"
+#include "game/TUnk7F022F6C.h"
+#include "game/TUnk7F05EF50.h"
+#include "game/TUnk7F2A7624.h"
+#include "toshi/TStringManager.h"
+
+// The model manager (AApplication+0x40).
+extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+
+TDEFINE_CLASS_NORUNTIME(AAnimatableObject, TObject, 0x10000, 1);
+
+AAnimatableObject::AAnimatableObject()
+    : m_iUnk10(0), m_pType(TNULL), m_bCreated(TFALSE), m_oEmitter44(this)
+{
+}
+
+AAnimatableObject::~AAnimatableObject()
+{
+    if (m_refModelInstance) {
+        AModelInstance *pInstance = m_refModelInstance;
+        m_refModelInstance = TNULL;
+        lbl_801958A0->Unk7F05F410(pInstance);
+    }
+}
+
+TBOOL AAnimatableObject::Update(TFLOAT a_fDeltaTime)
+{
+    if (m_bCreated == TTRUE) {
+        TUnk7F022DFCList oEvents;
+        m_oUnk18.Update(a_fDeltaTime, oEvents);
+        UpdateAnimControllers(a_fDeltaTime);
+        TINT iNumEvents = oEvents.Size();
+        if (iNumEvents > 0) {
+            for (TINT i = 0; i < iNumEvents; i++) {
+                TUnk7F022DFC &rEvent = oEvents.m_aEvents[i];
+                if (rEvent.m_iKind == 2)
+                    ((AAnimationBreakpoint *)rEvent.m_iUnkC)->Execute(this, rEvent.m_fTime);
+            }
+            m_oEmitter44.Throw(&oEvents);
+        }
+    }
+    return TTRUE;
+}
+
+void AAnimatableObject::UpdateAnimControllers(TFLOAT a_fDeltaTime)
+{
+}
+
+TBOOL AAnimatableObject::Unk7F0207F8(const TCHAR *a_szName, TINT a_iUnk10, TINT a_iUnk)
+{
+    m_iUnk10 = a_iUnk10;
+    m_pType = TNULL;
+    TUnk7F05EF50 *pManager = lbl_801958A0;
+    m_refModelInstance = pManager->Unk7F05F25C(TString8(a_szName));
+    if (m_refModelInstance) {
+        TUnk7F2A7624 *pTransform = m_refModelInstance->m_pUnk04;
+        pTransform->m_uiFlags70 |= 4;
+        pTransform->m_fUnk88 = 1.0f;
+        m_bCreated = TTRUE;
+        m_oUnk18.SetSkeletonInstance((TSkeletonInstance *)m_refModelInstance->m_pUnk04->m_pUnk04->m_pUnk04);
+        m_refAnimationSet = new ANamedAnimationSet(&lbl_80197624);
+        ANamedAnimationSet *pSet = m_refAnimationSet;
+        pSet->m_strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "default", TNULL);
+        m_oUnk18.m_pNamedAnimationSet = m_refAnimationSet;
+    }
+    return m_bCreated;
+}
+
+TBOOL AAnimatableObject::Unk7F020AA0(TUnk7F021D50 *a_pType, TINT a_iUnk10, TINT a_iUnk)
+{
+    m_iUnk10 = a_iUnk10;
+    m_pType = a_pType;
+    m_refModelInstance = lbl_801958A0->Unk7F05F37C((TUnk7F05ABDC *)a_pType->m_pUnk20);
+    if (m_refModelInstance) {
+        TUnk7F2A7624 *pTransform = m_refModelInstance->m_pUnk04;
+        pTransform->m_uiFlags70 |= 4;
+        pTransform->m_fUnk88 = 1.0f;
+        m_bCreated = TTRUE;
+        m_oUnk18.SetSkeletonInstance((TSkeletonInstance *)m_refModelInstance->m_pUnk04->m_pUnk04->m_pUnk04);
+        m_oUnk18.m_pNamedAnimationSet = a_pType->Unk7F022808();
+    }
+    return m_bCreated;
+}
+
+TBOOL AAnimatableObject::Unk7F020C54(const TPString8 &a_rcName) const
+{
+    TUnk7F022F6C *pAnimation = m_oUnk18.GetNamedAnimationSet()->Unk7F023ECC(a_rcName);
+    return pAnimation != TNULL;
+}
+
+TUnk7F02496C *AAnimatableObject::PlayAnimation(const TPString8 &a_rcName)
+{
+    return Unk7F020D24(a_rcName);
+}
+
+TUnk7F02496C *AAnimatableObject::Unk7F020D24(const TPString8 &a_rcName)
+{
+    TUnk7F022F6C *pAnimation = m_oUnk18.GetNamedAnimationSet()->Unk7F023ECC(a_rcName);
+    if (pAnimation == TNULL)
+        return TNULL;
+    return m_oUnk18.PlayAnim(a_rcName, -1.0f);
+}
+
+TBOOL AAnimatableObject::Unk7F020DF4(const TPString8 &a_rcName)
+{
+    TUnk7F02496C *pRef = m_oUnk18.FindAnimationRef(a_rcName);
+    if (pRef)
+        return m_oUnk18.Unk7F024C40(pRef);
+    return TFALSE;
+}
+
+TBOOL AAnimatableObject::Unk7F020E64(const TPString8 &a_rcName)
+{
+    return m_oUnk18.FindAnimationRef(a_rcName) != TNULL;
+}
+
+TBOOL AAnimatableObject::Unk7F020ECC(const TPString8 &a_rcName)
+{
+    return !Unk7F020E64(a_rcName) && m_oUnk18.Unk7F0256D4(a_rcName) == TNULL;
+}
+
+TFLOAT AAnimatableObject::Unk7F020F20(const TPString8 &a_rcName)
+{
+    TUnk7F02496C *pRef = m_oUnk18.FindAnimationRef(a_rcName);
+    if (pRef)
+        return m_oUnk18.Unk7F024C08(pRef);
+    return 0.0f;
+}
+
+TFLOAT AAnimatableObject::Unk7F020F98(const TPString8 &a_rcName)
+{
+    TUnk7F022F6C *pAnimation = m_oUnk18.GetNamedAnimationSet()->Unk7F023ECC(a_rcName);
+    if (pAnimation)
+        return pAnimation->m_fUnk28;
+    return -1.0f;
+}
+
+TBOOL AAnimatableObject::Unk7F021050(const TPString8 &a_rcName, TFLOAT a_fSpeed)
+{
+    TUnk7F02496C *pRef = m_oUnk18.Unk7F024B3C(m_oUnk18.m_llAnimRefs, a_rcName);
+    if (pRef)
+        return m_oUnk18.Unk7F024C7C(pRef, a_fSpeed);
+    return TFALSE;
+}
+
+void AAnimatableObject::KillAllAnimations()
+{
+    TUnk7F022DFCList oEvents;
+    m_oUnk18.KillAllAnimations(oEvents);
+    TINT iNumEvents = oEvents.Size();
+    if (iNumEvents > 0) {
+        for (TINT i = 0; i < iNumEvents; i++) {
+            TUnk7F022DFC &rEvent = oEvents.m_aEvents[i];
+            if (rEvent.m_iKind == 2)
+                ((AAnimationBreakpoint *)rEvent.m_iUnkC)->Execute(this, rEvent.m_fTime);
+        }
+        m_oEmitter44.Throw(&oEvents);
+    }
+}
+
+void AAnimatableObject::Unk7F021188(TINT a_iUnk)
+{
+    m_refModelInstance->Unk7F05C010(a_iUnk);
+}
+
+inline TUnk7F022DFCList::~TUnk7F022DFCList()
+{
+}

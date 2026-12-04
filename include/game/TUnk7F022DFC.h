@@ -18,7 +18,7 @@ public:
     TINT m_iKind;       // 0x0
     TINT m_iUnk4;       // 0x4
     TPString8 m_oName;  // 0x8
-    TINT m_iUnkC;       // 0xC
+    TINT m_iUnkC;       // 0xC: kind 2: the AAnimationBreakpoint to execute
     TFLOAT m_fTime;     // 0x10
 };
 

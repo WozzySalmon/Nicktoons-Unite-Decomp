@@ -120,7 +120,7 @@ void APhaseSoldierSummon::Unk7F1E7910()
 {
     m_iUnk150 = 0;
     Unk7F08461C(0);
-    m_pAnimD0->Unk7F0210AC();
+    m_pAnimD0->KillAllAnimations();
     m_oUnk170.Unk7F1E8FDC();
     if (m_pUnk1E0) {
         ((AParticleSystemGeneric *)m_pUnk1E0)->Unk7F22CF78();

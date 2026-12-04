@@ -539,7 +539,7 @@ void AGhost::Unk7F0D7B20(TINT a_iUnk)
         Unk7F0D79B4(1);
         pChar->m_iUnk164 = 0xF;
         static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour)->SetUnk10(0);
-        pChar->m_pAnimD0->Unk7F0210AC();
+        pChar->m_pAnimD0->KillAllAnimations();
         GHOST_CHAR->Unk7F08461C(0);
         if (m_pUnk400 != TNULL)
             m_pUnk400->Unk7F18B490(0);

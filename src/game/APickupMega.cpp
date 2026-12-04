@@ -68,7 +68,7 @@ void APickupMega::Unk7F082814(TBOOL a_bOn)
         if (a_bOn)
             m_pUnk240->PlayAnimation(g_strIdle);
         else
-            m_pUnk240->Unk7F0210AC();
+            m_pUnk240->KillAllAnimations();
     }
 }
 
@@ -118,7 +118,7 @@ void APickupMega::Unk7F142384()
 void APickupMega::Unk7F1423E4()
 {
     APickupSphere::Unk7F1423E4();
-    m_pUnk240->Unk7F0210AC();
+    m_pUnk240->KillAllAnimations();
     m_pUnk240->Unk7F021188(0);
     for (TINT i = 0; i < 7; i++)
         m_aUnk248[i].Unk7F1476B8(0);
@@ -129,7 +129,7 @@ void APickupMega::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (m_iUnk158 == 0 && ((m_ucUnkB8 & 0x10) != 0 || m_iUnk130 == 2 || m_iUnk130 == 4)) {
         APickupSphere::Unk7F082B5C(a_fDeltaTime);
         m_pUnk240->GetModelRef()->Unk7F05BEC0(m_vTranslation);
-        m_pUnk240->Unk7F0206E8(a_fDeltaTime);
+        m_pUnk240->Update(a_fDeltaTime);
         m_fUnk2D4 += a_fDeltaTime;
         if (!(lbl_80197FA8 > m_fUnk2D4))
             m_fUnk2D4 -= lbl_80197FA8;
@@ -153,7 +153,7 @@ void APickupMega::Unk7F142E48(TINT a_iUnk)
         m_pUnk240->Unk7F021188(iFlag);
         for (TINT i = 0; i < 7; i++)
             m_aUnk248[i].Unk7F1476B8(iFlag);
-        m_pUnk240->Unk7F0210AC();
+        m_pUnk240->KillAllAnimations();
         if (a_iUnk == 0)
             m_pUnk240->PlayAnimation(g_strIdle);
     }

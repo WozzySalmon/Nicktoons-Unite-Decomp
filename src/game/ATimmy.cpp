@@ -661,7 +661,7 @@ void ATimmy::Unk7F07C86C(TFLOAT a_fDeltaTime)
             m_pAnimD0->Unk7F020DF4(lbl_801971EC);
         if (m_oComponents.GetUnk14()->m_iUnk10 == 1 && !m_pAnimD0->Unk7F020E64(g_strIdleSS.m_oString)) {
             bHandled = TTRUE;
-            m_pAnimD0->Unk7F0210AC();
+            m_pAnimD0->KillAllAnimations();
             m_pAnimD0->PlayAnimation(g_strIdleSS.m_oString);
         }
     }
@@ -754,7 +754,7 @@ TBOOL ATimmy::Unk7F0803DC(TINT a_iState)
 
     if (m_pActiveWeapon && !bOne) {
         Unk7F0A3240();
-        m_pAnimD0->Unk7F0210AC();
+        m_pAnimD0->KillAllAnimations();
         m_pAnimD0->Unk7F021188(0);
         m_pActiveWeapon->Unk68(0);
         if (m_pActiveWeapon->Unk7F18B470())

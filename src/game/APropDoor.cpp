@@ -155,7 +155,7 @@ void APropDoor::Unk7F13FA54(const TPString8 &a_rName)
         fSpeed = (fSpeed / fDuration2) * fAnimLength;
     }
 
-    pObject->Unk7F0210AC();
+    pObject->KillAllAnimations();
     m_pUnk194 = (TUnk7F02496C *)m_pAnimD0->PlayAnimation(a_rName);
     m_pUnk194->Unk7F024680(fSpeed);
     m_pUnk194->Unk7F024750(1.0f);

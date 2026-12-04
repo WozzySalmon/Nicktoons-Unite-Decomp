@@ -171,7 +171,7 @@ void AShield::Unk7F1ECBF8()
     do {
         (*pp++)->Unk7F1EDC80();
     } while (--i);
-    m_pAnimD0->Unk7F0210AC();
+    m_pAnimD0->KillAllAnimations();
 }
 
 void AShield::Unk7F1ECCA4(TBOOL a_bSet)

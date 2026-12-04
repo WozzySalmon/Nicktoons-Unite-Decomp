@@ -195,7 +195,7 @@ void APropBubblePlatform::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void
 void APropBubblePlatform::Unk7F150928()
 {
     if (m_pAnimD0->Unk7F020E64(g_strAnimIdle) || m_pAnimD0->Unk7F020ECC(g_strAnimMove)) {
-        m_pAnimD0->Unk7F0210AC();
+        m_pAnimD0->KillAllAnimations();
         m_pAnimD0->PlayAnimation(g_strUnk80196E4C);
     }
 }
@@ -227,7 +227,7 @@ void APropBubblePlatform::Unk7F082B5C(TFLOAT a_fDeltaTime)
     m_pUnk260->Unk7F082B5C(a_fDeltaTime);
     TBOOL bPlaying = (m_pAnimD0->m_oUnk18.Unk7F024BC8() != 0);
     if (bPlaying == 0) {
-        m_pAnimD0->Unk7F0210AC();
+        m_pAnimD0->KillAllAnimations();
         m_pAnimD0->PlayAnimation(g_strAnimIdle);
     }
 }

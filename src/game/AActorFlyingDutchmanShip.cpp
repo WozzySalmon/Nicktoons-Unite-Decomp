@@ -131,8 +131,8 @@ void AActorFlyingDutchmanShip::Unk7F084708()
 void AActorFlyingDutchmanShip::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
     ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
-    m_pUnk16C->Unk7F0206E8(a_fDeltaTime);
-    m_pUnk170->Unk7F0206E8(a_fDeltaTime);
+    m_pUnk16C->Update(a_fDeltaTime);
+    m_pUnk170->Update(a_fDeltaTime);
 
     TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
     oModel->Unk7F05BBC0()->UpdateState();

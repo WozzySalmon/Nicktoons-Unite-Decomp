@@ -161,5 +161,5 @@ void APropSprinkler::Unk7F138628()
 void APropSprinkler::Unk7F138650()
 {
     m_pWeapon->Unk7F19CB40();
-    m_pAnimD0->Unk7F0210AC();
+    m_pAnimD0->KillAllAnimations();
 }

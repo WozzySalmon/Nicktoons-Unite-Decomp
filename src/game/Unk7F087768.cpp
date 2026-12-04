@@ -104,6 +104,6 @@ void TUnk7F087768::SetUnk18(TINT a_iUnk)
     if (a_iUnk == 1)
         m_pUnk34->PlayAnimation(lbl_80196E54);
     else
-        m_pUnk34->Unk7F0210AC();
+        m_pUnk34->KillAllAnimations();
     m_iUnk18 = a_iUnk;
 }

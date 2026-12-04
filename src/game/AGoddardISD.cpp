@@ -413,7 +413,7 @@ void AGoddardISD::Unk7F080490(TINT a_iUnk)
     if (a_iUnk == 1) {
         ANTCharEntity *pEntity = this;
         if (pEntity->m_pAnimD0->m_oUnk18.Unk7F024B3C(pEntity->m_pAnimD0->m_oUnk18.m_llAnimRefs, s_strShootMove.m_oString) != 0)
-            pEntity->m_pAnimD0->Unk7F0210AC();
+            pEntity->m_pAnimD0->KillAllAnimations();
     } else {
         Unk7F084810(0x49, -1.0f);
     }

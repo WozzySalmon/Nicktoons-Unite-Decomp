@@ -789,7 +789,7 @@ void ADanny::Unk7F0A76F8()
 
 void ADanny::Unk7F084690()
 {
-    m_pAnimD0->Unk7F0210AC();
+    m_pAnimD0->KillAllAnimations();
     m_iUnk31C = 0;
     m_iUnk570 = 0;
     m_iUnk380 = 0;

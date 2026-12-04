@@ -22,7 +22,9 @@ public:
 class TUnk7F2A7624 : public TUnk7F2A7624Base, public TTransformObject {
 public:
     // fn_7F053CF8 sets this on each model's transform object.
-    TUINT8 m_aUnk70[0x1C]; // 0x70..0x8B
+    TUINT32 m_uiFlags70;   // 0x70: AAnimatableObject sets bit 4
+    TUINT8 m_aUnk74[0x14]; // 0x74..0x87
+    TFLOAT m_fUnk88;       // 0x88: AAnimatableObject sets 1.0
     TFLOAT m_fUnk8C;       // 0x8C
 };
 

@@ -96,7 +96,7 @@ AAnimatableObject *TUnk7F02132C::Unk7F02149C(void *a_pFound, TINT a_iUnk1, TINT 
 {
     AAnimatableObject *pObject = new AAnimatableObject;
     m_oList04.PushBack(pObject);
-    if (pObject->Unk7F020AA0(a_pFound, a_iUnk1, a_iUnk2))
+    if (pObject->Unk7F020AA0((TUnk7F021D50 *)a_pFound, a_iUnk1, a_iUnk2))
         Unk7F0215AC(pObject);
     return pObject;
 }
@@ -191,7 +191,7 @@ void TUnk7F02132C::Update(TFLOAT a_fDeltaTime)
     T2DList<AAnimatableObject>::Iterator it = m_oList04.Begin(), end = m_oList04.End();
     while (it != end) {
         AAnimatableObject *pObject = it;
-        pObject->Unk7F0206E8(a_fDeltaTime);
+        pObject->Update(a_fDeltaTime);
         it++;
     }
 }

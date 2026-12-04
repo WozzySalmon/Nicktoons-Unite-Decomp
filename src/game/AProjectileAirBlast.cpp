@@ -151,7 +151,7 @@ void AProjectileAirBlast::Unk03(TFLOAT a_fDeltaTime)
         TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());
         oModel->Unk7F05BEC0(m_vUnk10);
     }
-    m_pUnk40->Unk7F0206E8(a_fDeltaTime);
+    m_pUnk40->Update(a_fDeltaTime);
 
     if (m_pUnk40->m_oUnk18.Unk7F024BC8() == 0) {
         Unk06();
@@ -222,6 +222,6 @@ void AProjectileAirBlast::Unk06()
 
 void AProjectileAirBlast::Unk07()
 {
-    m_pUnk40->Unk7F0210AC();
+    m_pUnk40->KillAllAnimations();
     Unk06();
 }

@@ -51,7 +51,7 @@ void APropSwitchSlamRepeating::Unk7F084650(void *a_pUnk, TINT a_iKey, TVector4 *
     case 0x2A:
     case 0x2B:
         if (m_pUnk190) {
-            m_pAnimD0->Unk7F0210AC();
+            m_pAnimD0->KillAllAnimations();
             m_pAnimD0->PlayAnimation(lbl_80196C88);
         }
         APropSwitch::Unk7F084650(a_pUnk, 0x71, a_pOut);

@@ -57,7 +57,7 @@ void APropSmallBubblePlatform::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
     APropPlatform::Unk7F082B5C(a_fDeltaTime);
     if (m_pAnimD0->m_oUnk18.Unk7F024BC8() == 0) {
-        m_pAnimD0->Unk7F0210AC();
+        m_pAnimD0->KillAllAnimations();
         m_pAnimD0->PlayAnimation(g_strAnimIdle);
     }
 }

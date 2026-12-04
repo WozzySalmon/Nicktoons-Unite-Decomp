@@ -1398,7 +1398,7 @@ TBOOL ACrocker::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             m_oComponents.m_pMotor->Unk25(vDirection);
             GetAnim(this)->GetModelRef()->Unk7F05BD54(m_vTranslation, Unk7F084050());
         }
-        GetAnim(this)->Unk7F0210AC();
+        GetAnim(this)->KillAllAnimations();
         Unk7F084810(2, -1.0f);
         FindComponent<AActorComponent>()->SetUnk10(0);
         ASSeqController::ms_pSingleton->Unk7F23BF64(m_pUnk2C);

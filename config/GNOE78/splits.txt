@@ -297,7 +297,7 @@ game/AFreeCamera.cpp:
 	.bss        start:0x800E8AB0 end:0x800E8AE0
 	.sdata      start:0x80195670 end:0x80195678
 
-game/Unk7F0204C4.cpp:
+game/AAnimatableObject.cpp:
 	.vmtext     start:0x7F0204C4 end:0x7F02132C
 	.ctors      start:0x7F314988 end:0x7F31498C
 	.dtors      start:0x7F315280 end:0x7F315284

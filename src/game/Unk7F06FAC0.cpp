@@ -491,7 +491,7 @@ TUnk80195960::TUnk80195960(TUnk7F06BDA4World *a_pWorld)
 void TUnk80195960::Unk7F073538(TFLOAT a_fDeltaTime)
 {
     m_fUnk524 = m_fUnk524 + a_fDeltaTime;
-    m_pUnk51C->Unk7F0206E8(a_fDeltaTime);
+    m_pUnk51C->Update(a_fDeltaTime);
     m_pUnk51C->GetModelRef()->Unk7F05BBC0()->UpdateState();
     TMatrix44 oMatrix;
     {
@@ -858,7 +858,7 @@ TINT TUnk80195960::Unk7F073118(const TPString8 &a_rName)
         }
         pSet->Unk7F023B34(m_pUnk520);
     }
-    m_pUnk51C->Unk7F0210AC();
+    m_pUnk51C->KillAllAnimations();
     if (m_pUnk51C->PlayAnimation(a_rName) == TNULL)
         return 0;
     m_pUnk51C->Unk7F020F98(a_rName);

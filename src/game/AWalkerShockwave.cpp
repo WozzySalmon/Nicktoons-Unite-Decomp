@@ -145,7 +145,7 @@ void AWalkerShockwave::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (fTime >= 2.0f) {
         m_fUnk158 = -1.0f;
         Unk7F08461C(0);
-        m_pAnimD0->Unk7F0210AC();
+        m_pAnimD0->KillAllAnimations();
         return;
     }
 

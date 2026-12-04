@@ -376,7 +376,7 @@ void APropIgnitableBreakable::Unk7F131B44(TPString8 *a_pName)
     const TString8 *pName = &a_pName->GetString8();
     if (pName->m_iStrLen > 0) {
         m_bUnk2D8 = 1;
-        ((AAnimatableObject *)m_pAnimD0)->Unk7F0210AC();
+        ((AAnimatableObject *)m_pAnimD0)->KillAllAnimations();
         Unk7F13DC64(*a_pName, 1.0f, 0);
     }
 }

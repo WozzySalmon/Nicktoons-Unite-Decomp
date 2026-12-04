@@ -936,7 +936,7 @@ void ANTCharEntity::Unk7F079A08()
         m_oComponents.m_pMotor->Unk17(oVelocity);
         if (m_oComponents.m_pMotor->Unk14(0.2f, TNULL) != 0 || m_oComponents.m_pMotor->Unk15() != 0) {
             if (!(oVelocity.y < 0.0f)) {
-                m_pAnimD0->Unk7F0210AC();
+                m_pAnimD0->KillAllAnimations();
                 Unk7F084810(0x17, -1.0f);
             }
         }

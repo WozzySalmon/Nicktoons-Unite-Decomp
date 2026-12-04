@@ -7,6 +7,10 @@
 #include "game/TUnk7F02496C.h"
 #include "toshi/TRef.h"
 #include "game/ANamedAnimationSet.h"
+#include "game/TUnk7F022DFC.h"
+#include "toshi/T2GlobalAllocator.h"
+
+extern T2GlobalAllocator lbl_80197624;
 
 class ANamedAnimationSet;
 class TUnk7F022DFC;
@@ -19,10 +23,18 @@ class TSkeletonInstance;
 // AToshiAnimationInterface::AnimEventList): a count, then the events.
 class TUnk7F022DFCList {
 public:
+    TUnk7F022DFCList() : m_iNumEvents(0) {}
+    // Written (inline) at the end of game/AAnimatableObject.cpp: the
+    // original calls it out of line.
+    ~TUnk7F022DFCList();
+
     // Returns the next free event (a template copy in AApplication's unit).
     TUnk7F022DFC &Push() __asm__("fn_7F00620C");
+    // The number of events (a template copy in AApplication's unit).
+    TINT Size() __asm__("fn_7F006228");
 
-    TINT m_iNumEvents; // 0x0
+    TINT m_iNumEvents;           // 0x0
+    TUnk7F022DFC m_aEvents[20];  // 0x4
 };
 
 // The animations of an animated object (0x24 bytes), as in OpenBarnyard's
@@ -34,7 +46,8 @@ class TUnk7F0247A4 {
 public:
     typedef T2DList<TUnk7F02496C> RefList;
 
-    TUnk7F0247A4() __asm__("fn_7F0247A4");
+    // The allocator isn't used.
+    TUnk7F0247A4(T2Allocator *a_pAllocator = &lbl_80197624) __asm__("fn_7F0247A4");
     ~TUnk7F0247A4();
 
     void Update(TFLOAT a_fDeltaTime, TUnk7F022DFCList &a_rEvents) __asm__("fn_7F0248CC");

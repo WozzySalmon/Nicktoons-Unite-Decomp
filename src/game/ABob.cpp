@@ -188,7 +188,7 @@ void ABob::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TRef<AModelInstance> oModel(m_pUnk560->GetModelRef());
         oModel->Unk7F05BBDC(oTransform);
     }
-    m_pUnk560->Unk7F0206E8(a_fDeltaTime);
+    m_pUnk560->Update(a_fDeltaTime);
 }
 TINT ABob::Unk7F084614()
 {
@@ -242,7 +242,7 @@ void ABob::Unk7F084690()
             m_iUnk5B0 = -1;
         }
     } else if (m_iUnk55C == 0) {
-        m_pAnimD0->Unk7F0210AC();
+        m_pAnimD0->KillAllAnimations();
         m_iUnk31C = 0;
         m_iUnk380 = 0;
         m_fUnk384 = 0.0f;
@@ -412,7 +412,7 @@ void ABob::Unk7F07C2F0(TINT a_iUnk)
             break;
         case 0x84:
             if (m_iUnk174 != 1)
-                m_pAnimD0->Unk7F0210AC();
+                m_pAnimD0->KillAllAnimations();
             break;
         case 0x90:
             m_iUnk598 = 0;
@@ -559,7 +559,7 @@ void ABob::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             if (m_iUnk380 == 0) {
                 Unk7F084810(0x84, -1.0f);
                 m_iUnk31C = 1;
-                m_pAnimD0->Unk7F0210AC();
+                m_pAnimD0->KillAllAnimations();
                 m_pAnimD0->PlayAnimation(s_strSpatulaFire.m_oString);
             } else {
                 Unk7F08CED4();
@@ -656,7 +656,7 @@ void ABob::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         } else if (s_strWaterbomb.m_oString == pFrame->m_strName) {
             m_fUnk15C = 3.0f;
             m_oComponents.m_pMotor->Unk39(TFALSE);
-            m_pAnimD0->Unk7F0210AC();
+            m_pAnimD0->KillAllAnimations();
             TUnk7F02496C *pAnim = m_pAnimD0->PlayAnimation(s_strWaterbombSwappose.m_oString);
             if (pAnim)
                 pAnim->Unk7F024750(1.0f);
@@ -785,7 +785,7 @@ void ABob::Unk7F0A76E4(TINT a_iUnk)
             m_pAnimD0->Unk7F020DF4(s_strSpatulaCharged.m_oString);
             if (!Unk7F080388() || a_iUnk == 0) {
                 m_iUnk31C = 1;
-                m_pAnimD0->Unk7F0210AC();
+                m_pAnimD0->KillAllAnimations();
                 m_pAnimD0->PlayAnimation(s_strSpatulaFire.m_oString);
             }
             Unk7F084810(0x8F, -1.0f);
@@ -805,7 +805,7 @@ void ABob::Unk7F0A76E4(TINT a_iUnk)
                 iAnim = ARandom::ms_pSingleton->m_oRandom.GetInt(3);
             m_iUnk31C = 1;
             Unk7F084810(0x84, -1.0f);
-            m_pAnimD0->Unk7F0210AC();
+            m_pAnimD0->KillAllAnimations();
             switch (iAnim) {
             case 0:
                 m_pAnimD0->PlayAnimation(s_strKarateFire01.m_oString);
@@ -1041,8 +1041,8 @@ void ABob::Unk7F08E640(TINT a_iSoaked)
         }
         m_oListener210.Disconnect();
         m_oListener210.Connect(&m_pAnimD0->m_oEmitter44, this, Unk7F07B314, 0);
-        m_pAnimD0->Unk7F0210AC();
-        m_pUnk560->Unk7F0210AC();
+        m_pAnimD0->KillAllAnimations();
+        m_pUnk560->KillAllAnimations();
         m_pAnimD0->Unk7F021188(1);
         m_pUnk560->Unk7F021188(0);
         if (m_pUnk594 != TNULL) {
@@ -1059,7 +1059,7 @@ void ABob::Unk7F08E640(TINT a_iSoaked)
         }
         m_oListener210.Disconnect();
         m_oListener210.Connect(&m_pUnk560->m_oEmitter44, this, Unk7F07B314, 0);
-        m_pAnimD0->Unk7F0210AC();
+        m_pAnimD0->KillAllAnimations();
         m_pAnimD0->Unk7F021188(0);
         m_pUnk560->Unk7F021188(1);
         m_iUnk5AC = m_iUnk174;

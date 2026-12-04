@@ -28,7 +28,6 @@ extern TPString8 lbl_80197258 __asm__("lbl_80197258");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
 TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
-void Unk7F0210AC(AAnimatableObject *a_pAnim) __asm__("fn_7F0210AC");
 
 TDEFINE_CLASS(AFairy, AWorldPropAnimated, 0x10000, 16);
 
@@ -157,7 +156,7 @@ void AFairy::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (m_iUnk170 == 1 && a_iUnk == 0x8E) {
         m_iUnk170 = 0;
-        Unk7F0210AC(m_pAnimD0);
+        m_pAnimD0->KillAllAnimations();
         m_pAnimD0->PlayAnimation(s_strAnimDestAFairy.m_oString);
     }
 }

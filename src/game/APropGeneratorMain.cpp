@@ -180,7 +180,7 @@ void APropGeneratorMain::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 void APropGeneratorMain::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     Unk7F12F3F4(0);
-    m_pAnimD0->Unk7F0210AC();
+    m_pAnimD0->KillAllAnimations();
     m_iState1E0 = 0;
     Unk7F12E540();
     Unk7F08461C(0);
@@ -301,7 +301,7 @@ void APropGeneratorMain::Unk7F084714(TINT a_iUnk)
     if (a_iUnk == 1) {
         m_iState1E0 = 3;
         Unk7F12F3F4(0);
-        m_pAnimD0->Unk7F0210AC();
+        m_pAnimD0->KillAllAnimations();
         TINT iTarget = m_iIndex1F8;
         ANTCharEntity **ppTargets = m_apTargets170;
         ppTargets += iTarget;

@@ -10,6 +10,7 @@
 #include "game/ACameraCollisionEdge.h"
 #include "game/ATimmyWeapon.h"
 #include "game/TUnk7F021524.h"
+#include "game/AAnimatableObject.h"
 #include "game/TUnk7F05EF50.h"
 
 extern TPString8 g_strUnk80196BE4 __asm__("lbl_80196BE4");
@@ -94,7 +95,7 @@ void APropBall::Unk7F08461C(TINT a_iUnk)
 {
     ANTWorldEntityAnimated::Unk7F08461C(a_iUnk);
     if (m_pAnimD0)
-        ((TUnk7F021524 *)m_pAnimD0)->Unk7F021188(a_iUnk);
+        m_pAnimD0->Unk7F021188(a_iUnk);
 }
 
 void APropBall::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)

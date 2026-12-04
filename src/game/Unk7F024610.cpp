@@ -96,7 +96,7 @@ void TUnk7F02496C::Unk7F024750(TFLOAT a_fWeight)
         pAnimation->SetDestWeight(a_fWeight, 0.0f);
 }
 
-TUnk7F0247A4::TUnk7F0247A4()
+TUnk7F0247A4::TUnk7F0247A4(T2Allocator *a_pAllocator)
 {
     m_fTime = 0.0f;
     m_iAllStatic = TTRUE;

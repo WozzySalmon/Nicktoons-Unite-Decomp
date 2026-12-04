@@ -92,7 +92,7 @@ void AProjectilePlanktonPulseGrenade::Unk05(const TVector4 &a_rUnk10, const TVec
             pVec->z = 0.25f;
             pVec->w = 1.0f;
         }
-        m_pUnk44->Unk7F021188(1);
+        ((AAnimatableObject *)m_pUnk44)->Unk7F021188(1);
     }
 
     m_fUnk58 = 0.25f;
@@ -131,7 +131,7 @@ void AProjectilePlanktonPulseGrenade::Unk06()
         if (m_pUnk4C)
             delete m_pUnk4C;
         m_pUnk4C = TNULL;
-        m_pUnk44->Unk7F021188(0);
+        ((AAnimatableObject *)m_pUnk44)->Unk7F021188(0);
         lbl_80195678->Unk7F0218E8(m_pUnk44);
         m_pUnk44 = TNULL;
     }

@@ -312,7 +312,7 @@ void APropShieldGenerator::Unk7F082814(TBOOL a_bOn)
 void APropShieldGenerator::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk170 == 0) {
-        m_pAnimD0->Unk7F0210AC();
+        m_pAnimD0->KillAllAnimations();
         Unk7F137414();
         Unk7F137120();
         m_iUnk170 = 2;
