@@ -21,6 +21,10 @@ public:
     virtual void Unk06();
     virtual void Unk07();
 
+    // Stand-in for a function the original's linker removed. Its -1.0
+    // constant stays in .rodata before the vtable.
+    TSTRIPPED TFLOAT StrippedNegOne();
+
 
     // ADripEmitter passes 0, the particle, its gravity, friction and type
     // (the type is evaluated first, so it is the last argument).

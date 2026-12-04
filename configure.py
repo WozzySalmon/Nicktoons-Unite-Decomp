@@ -614,7 +614,7 @@ config.libs = [
             Object(Matching, "game/AJackFentonBehaviour.cpp"),
             Object(Matching, "game/ABikiniBottomRebelBehaviour.cpp"),
             Object(Matching, "game/AGorillaBehaviour.cpp"),
-            Object(NonMatching, "game/AProjectileDrip.cpp"),
+            Object(Matching, "game/AProjectileDrip.cpp"),
             Object(Matching, "game/APropTriggerAnimation.cpp"),
             Object(NonMatching, "game/APropSnapTo.cpp"),
             Object(Matching, "game/Unk7F1F2734.cpp"),
