@@ -22,6 +22,9 @@ public:
                      const TVector4 &a_rUnk7, TINT a_iUnk8,
                      TFLOAT a_fUnk9);
     static TUnk80195DB8 *ms_pSingleton __asm__("lbl_80195DB8");
+    // A call: AMiniFleabot's slot 46 loads the pointer before evaluating the
+    // other arguments.
+    static TUnk80195DB8 *GetSingleton() { return ms_pSingleton; }
     void Unk7F1FFA1C(TFLOAT a_fDeltaTime);
     void Unk7F1FFA7C();
     void Unk7F1FFACC();

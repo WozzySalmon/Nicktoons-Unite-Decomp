@@ -27,7 +27,7 @@ AProjectileFleabotBomb::AProjectileFleabotBomb()
     : AProjectile(0x18),
       m_pOwner40(TNULL),
       m_pUnk44(TNULL),
-      m_pUnk50(TNULL),
+      m_iUnk50(0),
       m_iUnk54(-1),
       m_fUnk58(-1.0f),
       m_pUnk5C(TNULL),
@@ -96,7 +96,7 @@ void AProjectileFleabotBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_r
 void AProjectileFleabotBomb::Unk7F181800(const TVector4 &a_rUnk20)
 {
     m_vUnk20 = a_rUnk20;
-    m_pUnk50 = TNULL;
+    m_iUnk50 = 0;
     m_pUnk5C = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196FC8, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
@@ -124,7 +124,7 @@ void AProjectileFleabotBomb::Unk06()
     AProjectile::Unk06();
     m_iUnk54 = -1;
     m_pOwner40 = TNULL;
-    m_pUnk50 = TNULL;
+    m_iUnk50 = 0;
 }
 
 void AProjectileFleabotBomb::Unk07()
@@ -137,7 +137,7 @@ void AProjectileFleabotBomb::Unk03(TFLOAT a_fDeltaTime)
     if (m_iUnk30 == 0)
         return;
 
-    if (m_pUnk50) {
+    if (m_iUnk50) {
         m_fUnk58 += a_fDeltaTime;
         if (!(m_fUnk58 <= 1.0f))
             m_fUnk58 = 1.0f;

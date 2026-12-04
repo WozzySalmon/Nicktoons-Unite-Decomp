@@ -12,6 +12,7 @@ class AMiniFleabotBehaviour;
 class AModelInstance;
 class TPString8;
 class TUnk7F16D7CC;
+class AProjectileFleabotBomb;
 
 // The mini fleabot enemy (0x510 bytes, align 16; TClass parent AEnemy), in
 // src/game/AMiniFleabot.cpp. Its main vtable is lbl_8006CED8, its
@@ -42,7 +43,7 @@ public:
     virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
     virtual TBOOL Unk7F080464(); // slot 104
     virtual TBOOL Unk7F08046C(); // slot 105
-    virtual void Unk7F0FB6CC(); // slot 179 (new)
+    virtual void Unk7F0FB6CC(TFLOAT a_fDeltaTime); // slot 179 (new)
 
     // Non-virtual helpers, all before the static initialiser.
     // Clears the word at 0x478 when it is set (AMiniFleabotSchedule's slot 14,
@@ -64,7 +65,9 @@ public:
     TVector4 m_vUnk460;     // 0x460..0x46F: where the jump started
     TFLOAT m_fUnk470;       // 0x470: the attack timer
     TFLOAT m_fUnk474;       // 0x474: how long the attack has been running
-    TUnk7F16D7CC *m_pUnk478; // 0x478: the projectile being fired
+    // 0x478: the bomb being fired (Unk7F07C2F0 creates it with type 0x18 and
+    // sets its owner and bone; Unk7F0FBA10 calls its slot 7).
+    AProjectileFleabotBomb *m_pUnk478;
     TRef<AModelInstance> m_oModelRefs[2]; // 0x47C: [0] shockwave, [1] volume light
     TFLOAT m_fUnk484; // 0x484: the model's first scale
     TFLOAT m_fUnk488; // 0x488: the model's second scale

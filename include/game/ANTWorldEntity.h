@@ -196,6 +196,7 @@ public:
 
     // Collision proximity test (fn_7F1B713C) on this entity's position.
     TBOOL Unk7F1B713C(const TVector4 *a_pPosition) __asm__("fn_7F1B713C");
+    const TVector4 &GetTranslation() const { return m_vTranslation; }
 
     // The first component of class T (TNULL if none). Inline: the
     // behaviours' slot 12 overrides (AJackFentonBehaviour's fn_7F0FA970)

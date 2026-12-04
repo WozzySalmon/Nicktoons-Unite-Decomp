@@ -18,6 +18,12 @@ class AProjectileFleabotBomb : public AProjectile {
 
 public:
     AProjectileFleabotBomb();
+    // Makes the bomb follow one of its owner's bones (AMiniFleabot::Unk7F07C2F0).
+    void FollowBone(TINT a_iBone)
+    {
+        m_iUnk50 = 1;
+        m_iUnk54 = a_iBone;
+    }
     virtual ~AProjectileFleabotBomb();
 
     virtual void Unk03(TFLOAT a_fDeltaTime);
@@ -32,7 +38,7 @@ public:
     ANTWorldEntityAnimated *m_pOwner40; // 0x40
     AParticleSystemGeneric *m_pUnk44;             // 0x44: the particle effect
     AParticle *m_apUnk48[2];            // 0x48, 0x4C: the particles it emits
-    void *m_pUnk50;                     // 0x50
+    TINT m_iUnk50;                      // 0x50: 1 while it follows the owner's bone
     TINT m_iUnk54;                      // 0x54: the model's bone id
     TFLOAT m_fUnk58;                    // 0x58
     AParticleSystemGeneric *m_pUnk5C;          // 0x5C: another particle effect
