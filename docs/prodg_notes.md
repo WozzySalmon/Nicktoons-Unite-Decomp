@@ -966,3 +966,42 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **Function order is not checked by `fncmp`.** A unit whose functions all
   verify can still fail the checksum because two definitions are swapped;
   compare the `.o` symbol order with `symbols.txt` before linking.
+
+## Findings from the hidden-file splits (AFriendEntity, AAnimationBreakpoint, AFadeTransitionState)
+
+- **Signs that one unit holds more than one source file:** two
+  `"bad_alloc"` strings inside one unit's `.rodata`; template instances
+  (`__t15T2DynamicVector...`, `T2DList` copies) followed by another class's
+  `GetClass` (template instances only come at the end of a file); or a
+  vtable/string block whose functions sit in the middle of a range. The
+  file before the boundary ends with its template instances; the next one
+  starts with its `TDEFINE_CLASS` functions. A file without constants has
+  only `"bad_alloc"` (12 bytes, padded to 16) as its `.rodata`, so it
+  needs `<new>` but none of the headers that add the `[ERROR]` or HAL
+  strings.
+- Splitting a range moves `.ctors`/`.dtors`, `.bss` (`ms_oClass`) and the
+  `.rodata` block to the file that owns the static initialiser; a `.sdata`
+  pointer to a string goes with the file whose `.rodata` holds the string.
+  `dtk` refuses a split inside a symbol: shrink the crossing `lbl_` and add
+  a new label at the boundary.
+- `_GLOBAL_.I/.D.<name>` is named after the file's first global, which for
+  a class file is `GetClass__C<class>`; rename the pair after a split.
+- **A 1-byte stack temporary passed as `this` (`stb r27,0x20(r1)` with
+  `r27 = 0`, then `addi r3,r1,0x20`)** is a value-initialised empty functor,
+  `SortResults()(a, b)`: OpenToshi's `T2SortedVector::FindInsertionPoint`.
+  Each call gets its own byte (0x20, 0x21). `Push` initialises
+  `bNotUnique = TFALSE` before `FindInsertionPoint` stores `TFALSE` again,
+  which explains two stores of 0 to the same slot. Scalars whose address is
+  taken (`const T &` value, `TBOOL &` flag) get their slots after the
+  aggregate temporaries.
+- **A float constant one bit above the expected value (0x3F23D70B, not
+  0.64f = 0x3F23D70A) is a folded product:** `0.8f * 0.8f`.
+- A `TBOOL` set to `TFALSE` and then, under `if (call())`, to a float
+  comparison (`b = c <= f(x)`) compiles to `li rN,0` before the call and
+  `fcmpu`/`cror`/`mfcr`/`clrlwi`; two later `if (b == TTRUE)` tests share
+  one compare in `cr4` (AProjectileCleft).
+- `&m_aArray[i]` is turned into pointer arithmetic by the front end and
+  emits `addi rX,rX,offset; add rX,this,rX`; the original's
+  `add rX,rX,this; addi rX,rX,offset` (AProjectileCleft and
+  AProjectileFreezeRay trail matrices) is not reproduced by references,
+  casts, accessors or `+ i` forms; only an explicit integer sum gives it.

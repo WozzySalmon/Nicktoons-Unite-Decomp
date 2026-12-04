@@ -12822,3 +12822,44 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
 - APickupSmall (14 of 15 verify; the 15th differs only in an unlabelled
   `lis`): not linkable yet, its `.rodata` split is 0xA0 bytes but the unit
   has 0x3C0 (the vtables), and `TDEFINE_CLASS` must move below the helper.
+
+## Hidden source files split out and linked
+
+- `game/Unk7F076214.cpp` (0x7F076214-0x7F07642C, Matching): the sorted
+  insert of APlayerEntity's target-finder results (`fn_7F076240`), written
+  as OpenToshi's `T2SortedVector::Push`/`FindInsertionPoint` on the plain
+  `T2DynamicVector` (static inline helpers; the loop index is `TUINT`, the
+  compare is `cmplw`). The comparison at 0x7F076214 is
+  `TUnk7F076214SortResults::operator()` (its `this` is a 1-byte temporary);
+  the old `T2DynamicVector::Unk7F076214` member is gone. `.rodata` is the
+  "bad_alloc" at 0x80053D50.
+- `game/AFriendEntity.cpp` (0x7F07642C-0x7F0768D4, Matching): `Unk147` is an
+  ordinary function after `Unk7F0766D8` (no longer inline in the header);
+  `toshi/TRenderName.h` after `<new>` 8-aligns the `[ERROR]` string.
+- `game/Unk7F1D8960.cpp` (0x7F1D8960-0x7F1D8D04, Matching): the effects
+  manager alone; `.rodata` is the "bad_alloc" at 0x8009AA40. The floor
+  marker is `game/Unk7F1D8D04.cpp` (NonMatching: `fn_7F1D8D90`), with the
+  floats, the static initialiser and `s_fMaxTilt`.
+- `game/AAnimationBreakpoint.cpp` (0x7F022AB0-0x7F022DFC, Matching):
+  `Unk7F022B1C` comes before `CreateBreakpoint`. The rest of the old range is
+  `game/Unk7F02132C.cpp` (NonMatching, 24 of 36), still two files: the
+  breakpoint database (`.rodata` 0x80047858) and `TUnk7F021D50`
+  (0x8004792C, starting at 0x7F021D50). Its `.sdata` word 0x8019567C points
+  at the database's "data\modeltypes\" string.
+- `game/AFadeTransitionState.cpp` (0x7F1C7980-0x7F1C7E78, Matching): source
+  order ctor, dtor, OnUpdate, OnInsertion, OnRemoval, OnActivate,
+  OnDeactivate, ProcessCommand, Unk7F1C7D10; `Unk28`, `Unk29`, `Unk13` are
+  inline virtuals after the static initialiser. The rest of the old range
+  is `game/Unk7F1C27E4.cpp` (NonMatching; no longer in `class_stubs.txt`);
+  the `.rodata` before 0x800985C0 holds seven more "bad_alloc" blocks, so
+  it is still several files.
+- `AWalkerShield`'s range also starts with three small files (TUnk7F1F69B8 +
+  TUnk7F1F6A24, TUnk7F1F6C94, TUnk7F1F6E64: "bad_alloc" at 0x800A070C,
+  0x800A0760, 0x800A07B0) before AWalkerShield's own at 0x800A07F0; none of
+  them verifies fully yet.
+- `AProjectileCleft::Unk03` rewritten from the original (470 instructions,
+  21 differ): `vDelta = m_vUnk10 - vStart` (after the base update), a world
+  hit ends the projectile, the ground hit flag is reused after the respawn
+  timer, the trail step is `0.8f * 0.8f`. Left: the register choice of the
+  `vHit`/`vDelta` addresses and the trail matrix address order (see
+  prodg_notes).
