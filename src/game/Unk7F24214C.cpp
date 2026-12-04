@@ -6,20 +6,11 @@
 // The menu header's L"" is the 4 bytes after "bad_alloc" in the .rodata.
 #include "game/TUnk7F20EFA4.h"
 
-// A memory-card file's handle (Nintendo's CARDFileInfo).
-struct TUnk7F24214CFile {
-    TINT m_iChannel;   // 0x0
-    TINT m_iFileNo;    // 0x4
-    TINT m_iOffset;    // 0x8
-    TINT m_iLength;    // 0xC
-    TUINT16 m_uiBlock; // 0x10
-};
-
 extern "C" {
 // The memory-card library (Nintendo's SDK): open and close a file, and read
 // the free bytes and file entries.
-TINT fn_80034C50(TINT a_iChannel, const TCHAR *a_szFileName, TUnk7F24214CFile *a_pFile);
-TINT fn_80034D6C(TUnk7F24214CFile *a_pFile);
+TINT fn_80034C50(TINT a_iChannel, const TCHAR *a_szFileName, TUnk7F24187CFile *a_pFile);
+TINT fn_80034D6C(TUnk7F24187CFile *a_pFile);
 TINT fn_80031E28(TINT a_iChannel, TINT *a_piBytesFree, TINT *a_piFilesFree);
 }
 
@@ -35,7 +26,7 @@ TUnk7F24214C::TUnk7F24214C()
 
 GCSaveLoadState *TUnk7F24214C::Unk27(TFLOAT a_fDeltaTime)
 {
-    TUnk7F24214CFile oFile;
+    TUnk7F24187CFile oFile;
 
     GCSaveLoadState::Unk27(a_fDeltaTime);
 

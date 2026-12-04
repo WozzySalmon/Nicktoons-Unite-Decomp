@@ -1094,6 +1094,9 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `lfs fN, lbl_X@sda21(r0)` from `.sdata2` (APickupMega). The unit then owns
   that `.sdata2` word in `splits.txt`. The same holds for an integer
   (`lwz rN, lbl_X@sda21(r0)`: `g_iSaveFileBytes` in game/Unk7F24214C.cpp).
+  A small `const char` array goes to `.sdata2` with a brace initialiser
+  (`{ '7', '8' }`) but to `.rodata` with a string initialiser (`"78"`)
+  (game/Unk7F243160.cpp).
 - **Float tests and their branches:** for a jump past an `if` body,
   `x > c` gives `ble`, while `!(x <= c)` gives `cror un,eq,lt; bso`
   (likewise `x < c` gives `bge`, `!(x >= c)` gives `cror un,eq,gt; bso`).

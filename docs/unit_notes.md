@@ -13686,3 +13686,17 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   SaveLoadSKU.cpp (the class's key unit) would emit an out-of-line copy.
 - The mode-5/6 test is written `!= 6 && != 5` with the result-1 block first;
   step 2's choice switch has `case 2` before `case 1`.
+
+## game/Unk7F243160.cpp (Matching): TUnk7F243160, the save-file load job
+
+- Reads the file's status (`fn_80035C40`, a CARDStat-like local) and
+  checks its game and company codes against `g_acSaveGameName` ("GNOE")
+  and `g_acSaveCompany` ("78"), opens it by number (`fn_80034B4C`), reads
+  it into the save data (`fn_80035400`), closes it and checks the data
+  (TUnk7F240314::Unk7F2404E0). A file from another game, or a bad one,
+  goes to the delete job (TUnk7F24272C).
+- The two codes are 4- and 2-byte `char` arrays with brace initialisers in
+  `.sdata2` (0x801984C0-0x801984C8, owned by the unit); a string
+  initialiser (`"78"`, 3 bytes) goes to `.rodata` instead.
+- The file handle struct (CARDFileInfo-like) moved to the jobs' header as
+  TUnk7F24187CFile (TUnk7F24214C uses it too).

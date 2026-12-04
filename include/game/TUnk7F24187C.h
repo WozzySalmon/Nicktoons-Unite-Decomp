@@ -75,12 +75,28 @@ public:
     TFLOAT m_fUnk7C; // 0x7C
 };
 
-// 0x94 bytes.
+// A memory-card file's handle (Nintendo's CARDFileInfo, 0x14 bytes).
+struct TUnk7F24187CFile {
+    TINT m_iChannel;   // 0x0
+    TINT m_iFileNo;    // 0x4
+    TINT m_iOffset;    // 0x8
+    TINT m_iLength;    // 0xC
+    TUINT16 m_uiBlock; // 0x10
+};
+
+// Loads the save file (0x94 bytes): checks that it belongs to this game,
+// reads it into the save data and checks it.
 class TUnk7F243160 : public GCSaveLoadState {
 public:
-    TUnk7F243160() __asm__("fn_7F243160");
+    TUnk7F243160();
+    virtual ~TUnk7F243160();
+    virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime);
+    // Runs the read to its end.
+    virtual void Unk28();
 
-    TINT m_iUnk78[7]; // 0x78
+    TINT m_iStep;             // 0x78: 3 when the reset button was pressed
+    TUnk7F24187CFile m_oFile; // 0x7C
+    TBOOL m_bWrongGame;       // 0x90: the file is another game's
 };
 
 // 0x108 bytes.
