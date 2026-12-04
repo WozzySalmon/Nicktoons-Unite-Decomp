@@ -88,13 +88,15 @@ public:
 
 // The three collision callbacks of the move (fn_7F0777E4) and the slide
 // (fn_7F078188). Each adds the hits it is told about to a hit array
-// (slot 5, with no normal and no group).
+// (slot 5, with no normal and no group). They have no constructor of their
+// own: the users set m_pHits after the declaration (a constructor with an
+// argument, though inlined, is also emitted out of line, which the
+// original doesn't have).
 //
 // Vtable lbl_800543D8: slot 1 accepts the polygons whose normal points
 // down less than lbl_801981D0, slot 6 keeps the group hit.
 class TUnk800543D8 : public TUnk7F1808E0Base {
 public:
-    TUnk800543D8(TUnkRecordArray *a_pHits) : m_pHits(a_pHits) {}
     virtual TBOOL Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
     virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
     virtual void Unk6(const TPString8 &a_rName);
@@ -107,7 +109,6 @@ public:
 // Vtable lbl_80054388: only collects the hits.
 class TUnk80054388 : public TUnk7F1808E0Base {
 public:
-    TUnk80054388(TUnkRecordArray *a_pHits) : m_pHits(a_pHits) {}
     virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
     virtual ~TUnk80054388() {}
 
@@ -118,7 +119,6 @@ public:
 // 10), slot 6 the group.
 class TUnk80054338 : public TUnk7F1808E0Base {
 public:
-    TUnk80054338(TUnkRecordArray *a_pHits) : m_pHits(a_pHits) {}
     virtual TBOOL Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
     virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
     virtual void Unk6(const TPString8 &a_rName);
@@ -768,7 +768,8 @@ extern TFLOAT g_fUnk801959A8 __asm__("lbl_801959A8");
 TBOOL ANTCharEntity::Unk7F078188(const TVector4 &a_rcStart, TVector4 &a_rvMove, TUnkRecordArray *a_pHits)
 {
     TVector4 vOriginal = a_rvMove;
-    TUnk80054338 oFilter(a_pHits);
+    TUnk80054338 oFilter;
+    oFilter.m_pHits = a_pHits;
     TFLOAT fDist;
     TVector4 vDir;
     TVector4 vNormal;
@@ -842,7 +843,8 @@ TVector4 ANTCharEntity::Unk7F0777E4(TVector4 a_vMove, TVector4 &a_rvPosition, TU
     vDir.Divide(fLength);
     TINT iUnk;
     TFLOAT fRadius = Unk7F084634();
-    TUnk80054388 oHitFilter(a_pHits);
+    TUnk80054388 oHitFilter;
+    oHitFilter.m_pHits = a_pHits;
     TUnk7F068444 *pHit = (TUnk7F068444 *)TUnk801958E8::GetSingleton()->Unk7F063110(
         vStart, *Unk7F084640(), vDir, &fDist, &vNormal, fRadius, &iUnk, m_pUnk20, &oHitFilter, 0, m_iUnk24, 4);
     if (pHit == TNULL) {
@@ -866,7 +868,8 @@ TVector4 ANTCharEntity::Unk7F0777E4(TVector4 a_vMove, TVector4 &a_rvPosition, TU
     pHit = (TUnk7F068444 *)TUnk801958E8::GetSingleton()->Unk7F063110(
         vStart, *Unk7F084640(), vDir, &fDist, &vNormal, 0.0f, &iUnk, m_pUnk20, TNULL, 0, m_iUnk24, 4);
     if (pHit == TNULL) {
-        TUnk800543D8 oGroundFilter(a_pHits);
+        TUnk800543D8 oGroundFilter;
+        oGroundFilter.m_pHits = a_pHits;
         fRadius += g_fUnk801959A8;
         pHit = (TUnk7F068444 *)TUnk801958E8::GetSingleton()->Unk7F063110(
             vEnd, *Unk7F084640(), TVector4::VEC_POSY, &fRadius, &vNormal, 0.0f, &iUnk, m_pUnk20, &oGroundFilter, 0,
