@@ -21,10 +21,7 @@ ABoxGhost::ABoxGhost()
 {
     m_iUnk4C0 = 0;
 
-    TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
-    AModelInstance *pModel = oModel.Get();
-    TString8 sBone("c__spine");
-    m_iUnk4C4 = pModel->Unk7F05C16C(sBone);
+    m_iUnk4C4 = m_pAnimD0->GetModelRef()->Unk7F05C16C(TString8("c__spine"));
 }
 
 void ABoxGhost::Unk7F082B5C(TFLOAT a_fDeltaTime)
@@ -47,9 +44,8 @@ void ABoxGhost::Unk7F084724(TVector4 &a_rOut)
     if (m_iUnk4C4 == -1) {
         a_rOut = Unk7F0847A8();
     } else {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
         TMatrix44 oMatrix;
-        oModel->Unk7F05C25C(m_iUnk4C4, oMatrix);
+        m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk4C4, oMatrix);
         a_rOut = oMatrix.GetTranslation();
     }
 }
