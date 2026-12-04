@@ -48,6 +48,12 @@
 #include "game/TUnk7F068444.h"
 #include "game/TUnk7F076240Elem.h"
 #include "game/TUnk80197CFC.h"
+#include "game/TUnkRecordArray.h"
+#include "game/Unk7F1AA84C.h"
+#include "game/ANTEntityManager.h"
+#include "game/APickupNickToken.h"
+#include "game/APickupSolid.h"
+#include "game/APropSeesaw.h"
 #include "game/TUnk7F1F8870.h"
 #include "game/TUnk7F1E6BEC.h"
 #include "game/TUnk80195D0C.h"
@@ -75,30 +81,30 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 
 // The animation and event names the player looks up (the static table at
 // 0x80127410).
-static TPString8Static s_strRestart = "restart";
-static TPString8Static s_strKnockdown = "knockdown";
-static TPString8Static s_strDeathStart = "death_start";
-static TPString8Static s_strDeathIdle = "death_idle";
-static TPString8Static s_strDefendLp = "defend_lp";
-static TPString8Static s_strDefendLeft = "defend_left";
-static TPString8Static s_strDefendRight = "defend_right";
-static TPString8Static s_strPlayerJumpAttackApex = "jumpAttack_Apex";
-static TPString8Static s_strPlayerJumpAttackEnd = "jumpAttack_End";
-static TPString8Static s_strPickupStart = "pickup_start";
-static TPString8Static s_strPickupIdle = "pickup_idle";
-static TPString8Static s_strPickupRun = "pickup_run";
-static TPString8Static s_strPickupEnd = "pickup_end";
-static TPString8Static s_strPickupThrow = "pickup_throw";
-static TPString8Static s_strTouchObject = "touchObject";
-static TPString8Static s_strReleaseObject = "releaseObject";
-static TPString8Static s_strSkid = "skid";
-static TPString8Static s_strSkidTurn = "skidTurn";
-static TPString8Static s_strAllowRotation = "allowRotation";
-static TPString8Static s_strLeverPull = "lever_pull";
-static TPString8Static s_strActivateLever = "activateLever";
-static TPString8Static s_strJumpButtonTest = "JumpButtonTest";
-static TPString8Static s_strShakeCamera = "ShakeCamera";
-static TPString8Static s_strEndJumpAttack = "EndJumpAttack";
+TPString8Static s_strAPlayerEntityRestart = "restart";
+TPString8Static s_strAPlayerEntityKnockdown = "knockdown";
+TPString8Static s_strAPlayerEntityDeathStart = "death_start";
+TPString8Static s_strAPlayerEntityDeathIdle = "death_idle";
+TPString8Static s_strAPlayerEntityDefendLp = "defend_lp";
+TPString8Static s_strAPlayerEntityDefendLeft = "defend_left";
+TPString8Static s_strAPlayerEntityDefendRight = "defend_right";
+TPString8Static s_strAPlayerEntityPlayerJumpAttackApex = "jumpAttack_Apex";
+TPString8Static s_strAPlayerEntityPlayerJumpAttackEnd = "jumpAttack_End";
+TPString8Static s_strAPlayerEntityPickupStart = "pickup_start";
+TPString8Static s_strAPlayerEntityPickupIdle = "pickup_idle";
+TPString8Static s_strAPlayerEntityPickupRun = "pickup_run";
+TPString8Static s_strAPlayerEntityPickupEnd = "pickup_end";
+TPString8Static s_strAPlayerEntityPickupThrow = "pickup_throw";
+TPString8Static s_strAPlayerEntityTouchObject = "touchObject";
+TPString8Static s_strAPlayerEntityReleaseObject = "releaseObject";
+TPString8Static s_strAPlayerEntitySkid = "skid";
+TPString8Static s_strAPlayerEntitySkidTurn = "skidTurn";
+TPString8Static s_strAPlayerEntityAllowRotation = "allowRotation";
+TPString8Static s_strAPlayerEntityLeverPull = "lever_pull";
+TPString8Static s_strAPlayerEntityActivateLever = "activateLever";
+TPString8Static s_strAPlayerEntityJumpButtonTest = "JumpButtonTest";
+TPString8Static s_strAPlayerEntityShakeCamera = "ShakeCamera";
+TPString8Static s_strAPlayerEntityEndJumpAttack = "EndJumpAttack";
 // The colour of the "LocationIcon" frame (0xFFC4007F), set by the static initialiser.
 static TINT s_iIconColour = MakeColour(0xFF, 0xC4, 0x00, 0x7F);
 
@@ -531,7 +537,7 @@ void APlayerEntity::Unk7F084798(TINT, TINT, TINT)
     m_oComponents.m_pMotor->Unk41(0);
     Unk7F0A3240();
     if (m_pUnk320 != TNULL && m_iUnk340 == 0) {
-        TBOOL bPickup = m_pAnimD0->Unk7F020E64(s_strPickupStart.m_oString);
+        TBOOL bPickup = m_pAnimD0->Unk7F020E64(s_strAPlayerEntityPickupStart.m_oString);
         if (!bPickup) {
             m_pUnk320->Unk87();
             m_pUnk320->Unk84(0);
@@ -834,6 +840,28 @@ void APlayerEntity::Unk7F083414(void *a_pUnk, TINT a_iCount)
     }
 }
 
+void APlayerEntity::Unk7F07DD00(TINT a_iUnk, const TVector4 *a_pUnk)
+{
+    if (Unk7F0804B8()) {
+        switch (Unk7F07DBD4(a_iUnk, 1, a_pUnk)) {
+        case 1:
+            Unk7F0A62F0(2, 2, 5);
+            break;
+        case 2:
+        case 5:
+        case 6:
+            Unk7F0A62F0(1, 1, 5);
+            break;
+        case 3:
+        case 8:
+        case 9:
+            Unk7F0A62F0(0, 0, 5);
+            break;
+        }
+        ANTCharEntity::Unk7F07DD00(a_iUnk, a_pUnk);
+    }
+}
+
 void APlayerEntity::Unk7F0A62F0(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
     TUnk801956B8::ms_pSingleton->Unk7F02F6F4(m_pUnk318, a_iUnk1, a_iUnk2, a_iUnk3, 0);
@@ -851,6 +879,14 @@ void APlayerEntity::Unk7F0A706C()
     }
     m_pUnk320 = TNULL;
     m_fUnk534 = 5.0f;
+}
+
+void APlayerEntity::Unk7F0A00C4(TUnkHudPair a_oPos, TUnkHudPair a_oSize, TFLOAT a_f0, TFLOAT a_f1,
+                                TFLOAT a_f2, TINT a_i4, TINT a_i5, TINT a_i6)
+{
+    TUnk7F01D234 *pElement = new TUnk7F01D234((TINT)this, a_oPos, a_oSize, a_f0, a_f1, a_f2, a_i4, a_i5, a_i6);
+    m_iUnk310 = (TINT)pElement;
+    TUnk7F0154C0::ms_pSingleton->AddMessageBox(pElement);
 }
 
 void APlayerEntity::Unk7F0A0190(TINT a_iUnk)
@@ -939,6 +975,25 @@ void *APlayerEntity::Unk7F079814()
 TINT APlayerEntity::Unk7F0A6F0C()
 {
     return Unk7F0A5660()->Unk7F1ED4DC();
+}
+
+void APlayerEntity::Unk7F0A6F44(TINT a_iUnk)
+{
+    if (Unk7F084674() != 0) {
+        TINT iReady = 0;
+        if (m_iUnk52C != 0 && Unk7F07CC04() != 0) {
+            iReady = 1;
+        }
+        if (iReady == 0 && a_iUnk != 0) {
+            return;
+        }
+    }
+    if (m_pUnk3A8 != TNULL && m_pUnk3A8->Unk7F1ED4DC() == 1)
+        return;
+    m_fUnk230 = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk80;
+    Unk7F07CB10(TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk88);
+    m_iUnk52C = a_iUnk;
+    TUnk801956B8::ms_pSingleton->Unk7F02F6F4(m_pUnk318, 0, 2, 4, 0);
 }
 
 // Slot 21: tests the player's position against a_iCount planes (the original
@@ -1548,7 +1603,7 @@ void APlayerEntity::Unk7F09F0B0(TINT a_iUnk)
     TVector4 vBase = m_vTranslation - TVector4(0.0f, m_vUnk330.y, 0.0f, 1.0f);
     TVector4 vOffset = m_pUnk320->Unk7F0847A8();
     TVector4 vBox = *m_pUnk320->Unk7F084640();
-    if (m_pAnimD0->Unk7F020E64(s_strPickupEnd.m_oString)) {
+    if (m_pAnimD0->Unk7F020E64(s_strAPlayerEntityPickupEnd.m_oString)) {
         vBox.Add(TVector4(0.1f, 0.1f, 0.1f, 1.0f));
         vOffset = TVector4(0.0f, 0.0f, 0.35f, 1.0f);
         vOffset.z += vBox.z;
@@ -1958,6 +2013,172 @@ void APlayerEntity::Unk7F0A3124(APropSeesaw *a_pSeesaw)
 }
 
 // Slot 177: in a jump (states 0x14 and 0x16) with the vertical speed between -5 and 3.5.
+TBOOL APlayerEntity::Unk7F0A2B08()
+{
+    if (m_iUnk3A4 == 0 && Unk7F0803D4() == 0 && m_pUnk320 == TNULL && m_iUnk40C == 0 && m_iUnk380 == 0 &&
+        m_oComponents.GetMotor()->Unk7F0BB158() != 0 &&
+        (m_oComponents.GetMotor()->Unk7F0BB168().MagnitudeSq() > 0.0f ||
+         (Unk7F084624() != 0x14 && Unk7F084624() != 0x16)))
+        return TTRUE;
+    return TFALSE;
+}
+
+extern TFLOAT lbl_80195A34;
+
+// Slot 46.
+void APlayerEntity::Unk7F084690()
+{
+    if (m_pUnk3B4->m_iUnk18 == 0)
+        m_pUnk3B4->Unk7F1E5FF8();
+    if (m_pUnk4E0 != TNULL) {
+        static_cast<TUnk7F1EA950 *>(m_pUnk4E0)->Unk7F1EAA00();
+        m_pUnk4E0 = TNULL;
+    }
+    if (m_iUnk340 == 1) {
+        APropBomb *pBomb = m_pUnk320;
+        Unk7F0A5498(0);
+        TVector4 vPosition = Unk7F0847A8();
+        vPosition.y -= Unk7F084640()->y + pBomb->Unk7F084640()->y + lbl_80195A34;
+        pBomb->Unk7F084118(vPosition);
+        Unk7F0A76EC(1);
+    }
+    TUnk80195D0C::ms_pSingleton->Unk7F1C54CC(1);
+    Unk7F0A7704();
+}
+
+// The seesaw whose TObject part is a_pObject (no null check in the original).
+static inline APropSeesaw *SeesawOf(TObject *a_pObject)
+{
+    return (APropSeesaw *)((TUINT8 *)a_pObject - 0x18);
+}
+
+// Slot 166.
+void APlayerEntity::Unk7F0A2F74()
+{
+    TUnkGroundHit oHit;
+    if (m_oComponents.GetMotor()->Unk14(0.2f, &oHit) && oHit.m_pHit != TNULL &&
+        (oHit.m_pHit->m_iUnk3C == 1 || oHit.m_pHit->m_iUnk3C == 2) &&
+        oHit.m_pHit->m_pUnk34->IsExactly(&APropSeesaw::ms_oClass)) {
+        Unk7F0A3124(SeesawOf(oHit.m_pHit->m_pUnk34));
+    } else if (m_pUnk16C != TNULL && m_pUnk16C->Unk7F0846BC()) {
+        Unk7F0A30A4();
+    } else {
+        Unk7F0A31BC();
+    }
+}
+
+// Slot 155.
+TBOOL APlayerEntity::Unk7F0A3BDC()
+{
+    TBOOL bAttacking = TFALSE;
+    TBOOL bPulling = m_pAnimD0->Unk7F020E64(s_strAPlayerEntityLeverPull.m_oString);
+    if (m_iUnk31C == 1 || m_iUnk31C == 2 || Unk7F084624() == 0x84)
+        bAttacking = TTRUE;
+    TBOOL bUnk44C = TFALSE;
+    if (m_pUnk44C != TNULL && m_iUnk454 != 0)
+        bUnk44C = TTRUE;
+    TBOOL bState83 = Unk7F084624() == 0x83;
+    TBOOL bState12 = Unk7F084624() == 0x12;
+    TBOOL bCarrying = m_pUnk320 != TNULL;
+    return !bAttacking && !bPulling && !bCarrying && !bState83 && !bUnk44C && !bState12;
+}
+
+void APlayerEntity::Unk7F0A01F4(TFLOAT a_fDeltaTime)
+{
+    TINT bBusy = 0;
+    if (m_iUnk2F8 != 0 || m_iUnk2E8 != 0 || lbl_80195A0C != 0) {
+        bBusy = 1;
+    }
+    if (bBusy == 1 && m_iUnk2F4 < 0) {
+        m_iUnk2F4 = 0;
+        return;
+    }
+    // Every 0.01 seconds, move one step of the pending amount (0x2F4) into
+    // 0x2E4, then keep 0x2E4 within 0..100.
+    if (m_fUnk2F0 < 0.0f || !((m_fUnk2F0 -= a_fDeltaTime) >= 0.0f)) {
+        m_fUnk2F0 += 0.01f;
+        TINT iPending = m_iUnk2F4;
+        if (iPending > 0) {
+            if (iPending < TUnk8019599C::ms_pSingleton->m_pUnk0C->m_iUnk20) {
+                m_iUnk2E4 += iPending;
+                m_iUnk2F4 = 0;
+            } else {
+                m_iUnk2E4 += TUnk8019599C::ms_pSingleton->m_pUnk0C->m_iUnk20;
+                m_iUnk2F4 = iPending - TUnk8019599C::ms_pSingleton->m_pUnk0C->m_iUnk20;
+            }
+        } else if (iPending < 0) {
+            if (iPending > -TUnk8019599C::ms_pSingleton->m_pUnk0C->m_iUnk20) {
+                m_iUnk2E4 += iPending;
+                m_iUnk2F4 = 0;
+            } else {
+                m_iUnk2E4 -= TUnk8019599C::ms_pSingleton->m_pUnk0C->m_iUnk20;
+                m_iUnk2F4 = iPending + TUnk8019599C::ms_pSingleton->m_pUnk0C->m_iUnk20;
+            }
+        }
+    }
+    if (m_iUnk2E4 < 0)
+        m_iUnk2E4 = 0;
+    if (m_iUnk2E4 > 100)
+        m_iUnk2E4 = 100;
+}
+
+// The respawn: full health, the restart animation and the life pick-up
+// effect.
+void APlayerEntity::Unk7F0A2758(ANTWorldEntity *a_pSender)
+{
+    if (m_pUnk3B4->m_iUnk18 == 1)
+        m_pUnk3B4->Unk7F1E6144();
+    TINT iHealth = m_iUnk17C * TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk68;
+    Unk7F07DA44(iHealth - (m_iUnk180 + m_iUnk294));
+    TUnk80195958::ms_pSingleton->Unk7F06E690(5);
+    TUnk80195958::ms_pSingleton->Unk7F06E780();
+    m_pAnimD0->PlayAnimation(s_strAPlayerEntityRestart.m_oString);
+    TUnk7F1FE5D0 *pEffect;
+    {
+        TUnk80195DB8 *pEffects = TUnk80195DB8::ms_pSingleton;
+        TVector4 vPosition = Unk7F0847A8();
+        TString8 strEmpty("");
+        TString8 strEffect("fx_lifepickupeffect");
+        TVector4 vColour(0.52f, 0.96f, 0.0f, 1.0f);
+        pEffect = pEffects->Unk7F1FF90C(vPosition, *(const TPString8 *)TNULL, *(const TPString8 *)TNULL,
+                                        strEmpty, strEffect, -1, vColour, 0, 0.6f);
+    }
+    ASoundManager::ms_pSingleton->Unk7F03CBE8(0xD);
+    if (pEffect != TNULL) {
+        pEffect->Unk7F1FF110(this);
+    }
+    Unk7F0A2940(a_pSender);
+    m_iUnk508 = 0;
+    m_fUnk504 = 0.0f;
+}
+
+// The tokens a_pSender's player loses when it knocks this one out: they
+// drop around this player.
+void APlayerEntity::Unk7F0A2940(ANTWorldEntity *a_pSender)
+{
+    if (a_pSender == TNULL)
+        return;
+    TINT iTokens = TUnk80195D1C::ms_pSingleton->Unk7F1C77F8(static_cast<APlayerEntity *>(a_pSender)->m_iUnk314);
+    TUnk8019599CEntry *pTokens = TUnk8019599C::ms_pSingleton->m_pUnk2C;
+    if (iTokens < (TINT)pTokens->m_pUnk14)
+        iTokens = Unk7F1AAE10(iTokens / 2, iTokens);
+    else
+        iTokens = Unk7F1AAE10(pTokens->m_iUnk10, (TINT)pTokens->m_pUnk14);
+    TINT iLost = iTokens;
+    TUnk80195D1C::ms_pSingleton->Unk7F1C779C(static_cast<APlayerEntity *>(a_pSender)->m_iUnk314, iLost);
+    TVector4 vOffset;
+    for (TINT i = 0; i < iLost; i++) {
+        ANTWorldEntity *pToken = ANTEntityManager::ms_pSingleton->Unk7F080774(&APickupNickToken::ms_oClass);
+        pToken->Unk7F083FF4(Unk7F083F24());
+        TVector4 vPosition = m_vTranslation + TVector4::VEC_NEGY;
+        pToken->Unk7F084118(vPosition);
+        Unk7F1AAA8C(vPosition, 2, 4, 7.0f, 7.0f);
+        vOffset = vPosition;
+        static_cast<APickupSolid *>(pToken)->Unk7F1429D8((TUnk801958E8 *)static_cast<ANTWorldEntity *>(this), vOffset);
+        static_cast<APickupSolid *>(pToken)->Unk7F147E90();
+    }
+}
+
 TBOOL APlayerEntity::Unk7F0A3260()
 {
     if (Unk7F084624() == 0x14 || Unk7F084624() == 0x16) {
@@ -1967,6 +2188,30 @@ TBOOL APlayerEntity::Unk7F0A3260()
             return TTRUE;
     }
     return TFALSE;
+}
+
+// The box test of the collision object's mesh list (as in Unk7F062D44.cpp).
+TBOOL Unk7F068318(TUnk7F067DE0 *a_pList, const TVector4 &a_rCentre, TVector4 *a_pHalf, TINT a_iType,
+                  void *a_pFilter) __asm__("fn_7F068318");
+
+TINT APlayerEntity::Unk7F0A34A8()
+{
+    ANTWorldEntity *pEntity = Unk7F0A0CE8(3, 1);
+    if (pEntity != TNULL) {
+        TUnk7F068444 *pObject = pEntity->m_pUnk20;
+        if (pObject != TNULL) {
+            const TVector4 &rPosition = m_vTranslation;
+            TVector4 *pHalf = Unk7F084640();
+            TBOOL bHit;
+            if (pObject->m_pList != TNULL)
+                bHit = Unk7F068318(pObject->m_pList, rPosition, pHalf, 0xFF, TNULL);
+            else
+                bHit = TMath::AABBVsAABB(rPosition, *pHalf, pObject->m_vUnk10, pObject->m_vUnk20, TNULL);
+            if (bHit == TTRUE && pObject->TestUnk38(TUnk80197CFC::ms_iFlags | 0x188))
+                return 1;
+        }
+    }
+    return 0;
 }
 
 extern TINT lbl_80195A10 __asm__("lbl_80195A10");

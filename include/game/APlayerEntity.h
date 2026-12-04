@@ -5,6 +5,7 @@
 #include "toshi/T2DynamicVector.h"
 
 class TUnk7F0AEAF8;
+struct TUnkHudPair;
 #include "game/TUnk7F0124B0.h"
 class TUnk7F1E6BEC;
 class AShield;
@@ -81,6 +82,8 @@ public:
     TINT Unk7F0A5ACC(ANTCharEntity *a_pTarget) __asm__("fn_7F0A5ACC");
     TINT Unk7F0A6908() __asm__("fn_7F0A6908");
 
+    void Unk7F0A00C4(TUnkHudPair a_oPos, TUnkHudPair a_oSize, TFLOAT a_f0, TFLOAT a_f1,
+                     TFLOAT a_f2, TINT a_i4, TINT a_i5, TINT a_i6) __asm__("fn_7F0A00C4");
     void Unk7F0A0190(TINT a_iUnk) __asm__("fn_7F0A0190");
     void Unk7F0A43BC() __asm__("fn_7F0A43BC");
     TBOOL Unk7F0A0334(TINT a_iOn) __asm__("fn_7F0A0334");
@@ -112,7 +115,8 @@ public:
     AShield *Unk7F0A5660() __asm__("fn_7F0A5660");
     ANTWorldEntity *Unk7F0A0CE8(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F0A0CE8");
     // Helpers of this unit that its slot 33 (fn_7F0A13D8) calls.
-    TBOOL Unk7F0A2758(ANTWorldEntity *a_pSender) __asm__("fn_7F0A2758");
+    void Unk7F0A2758(ANTWorldEntity *a_pSender) __asm__("fn_7F0A2758");
+    void Unk7F0A2940(ANTWorldEntity *a_pSender) __asm__("fn_7F0A2940");
     // Holds the walker's chains that caught this player (TNULL: freed).
     void Unk7F0A26D0(class TUnk7F1EA950 *a_pChains) __asm__("fn_7F0A26D0");
     void Unk7F0A6334() __asm__("fn_7F0A6334");

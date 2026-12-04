@@ -19,7 +19,10 @@ public:
     TFLOAT m_fUnk14;       // 0x14
     TFLOAT m_fUnk18;       // 0x18
     TFLOAT m_fUnk1C;       // 0x1C: ADannyBehaviour's slot 25 reads these three
-    TFLOAT m_fUnk20;       // 0x20
+    union {                // 0x20: APlayerEntity's fn_7F0A01F4 reads the m_pUnk0C one
+        TFLOAT m_fUnk20;   // as the integer step it moves from 0x2F4 to 0x2E4
+        TINT m_iUnk20;
+    };
     TFLOAT m_fUnk24;       // 0x24
     TFLOAT m_fUnk28;       // 0x28: ABobBehaviour's slot 25 reads these four
     TFLOAT m_fUnk2C;       // 0x2C

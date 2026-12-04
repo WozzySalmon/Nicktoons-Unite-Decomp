@@ -80,10 +80,20 @@ public:
     void Unk7F20DE58() __asm__("fn_7F20DE58");
     TUINT8 m_aUnk98[0x124 - 0x98];
 };
+// Two floats passed by value to the HUD element constructors below (a
+// position and a size; the callers copy it word by word, so it has no
+// constructors of its own).
+struct TUnkHudPair {
+    TUnkHudPair() {}
+    TUnkHudPair(const TUnkHudPair &a_rcOther) { *this = a_rcOther; }
+    TFLOAT x;
+    TFLOAT y;
+};
+
 class TUnk7F204E20 : public TUnkGUIElement {
 public:
-    TUnk7F204E20(TINT a_i0, const TUnk24 &a_roRecord, TINT a_i4, TINT a_i5, TINT a_i6,
-                 TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2) __asm__("fn_7F204E20");
+    TUnk7F204E20(TINT a_i0, TUnkHudPair a_oSize, TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2,
+                 TINT a_i4, TINT a_i5, TINT a_i6) __asm__("fn_7F204E20");
     void Unk7F2056E4() __asm__("fn_7F2056E4");
     void Unk7F205708() __asm__("fn_7F205708");
     void Unk7F20572C() __asm__("fn_7F20572C");
@@ -204,8 +214,8 @@ public:
 // The single-GUI-element HUD element built by fn_7F01D234.
 class TUnk7F01D234 : public AHudElement {
 public:
-    TUnk7F01D234(TINT a_i0, const TUnk24 &a_roRecord, const TVector4 &a_rcPos,
-                 TINT a_i4, TINT a_i5, TINT a_i6, TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2);
+    TUnk7F01D234(TINT a_i0, TUnkHudPair a_oPos, TUnkHudPair a_oSize,
+                 TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2, TINT a_i4, TINT a_i5, TINT a_i6);
     virtual ~TUnk7F01D234();
 
     virtual TBOOL OnAttach();

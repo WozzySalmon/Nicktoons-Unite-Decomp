@@ -235,18 +235,18 @@ void TUnk7F01CC28::Unk7F01CFA8()
 
 // ---- the single-element HUD element ---------------------------------------
 
-TUnk7F01D234::TUnk7F01D234(TINT a_i0, const TUnk24 &a_roRecord, const TVector4 &a_rcPos,
-                           TINT a_i4, TINT a_i5, TINT a_i6, TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2)
+TUnk7F01D234::TUnk7F01D234(TINT a_i0, TUnkHudPair a_oPos, TUnkHudPair a_oSize,
+                           TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2, TINT a_i4, TINT a_i5, TINT a_i6)
     : AHudElement(2), m_pElement(TNULL)
 {
     TUnkGUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk24;
-    m_pElement = new TUnk7F204E20(a_i0, a_roRecord, a_i4, a_i5, a_i6, a_f0, a_f1, a_f2);
-    m_pElement->m_iUnk30 = 0;
-    m_pElement->m_iUnk2C = 0;
-    m_pElement->AddChildTail(pRoot);
+    TUnk7F204E20 *pElement = new TUnk7F204E20(a_i0, a_oSize, a_f0, a_f1, a_f2, a_i4, a_i5, a_i6);
+    m_pElement = pElement;
+    pElement->m_iUnk2C = 0;
+    pElement->m_iUnk30 = 0;
+    pRoot->AddChildTail(m_pElement);
     m_pElement->m_uiFlags &= ~1;
-    m_pElement->m_oTransform.m_aVectors[0].y = a_rcPos.x;
-    m_pElement->m_oTransform.m_aVectors[1].x = a_rcPos.y;
+    m_pElement->m_oTransform.SetTranslation(a_oPos.x, a_oPos.y);
 }
 
 TUnk7F01D234::~TUnk7F01D234()
