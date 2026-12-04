@@ -42,6 +42,34 @@ AProjectileGruntBomb::~AProjectileGruntBomb()
 {
 }
 
+// Set a particle's angles (m_vUnk40) or its 0x30 vector, unless its flags
+// say otherwise: bit 0 takes z only, bit 2 keeps the old values. The zeros
+// are parameters (loaded once, before the flag test), and ProDG emits the
+// three stores in reverse order (z, y, x).
+static inline void SetRotation(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
+{
+    TUINT32 uiFlags = a_pParticle->m_uiUnk68;
+    if (uiFlags & 0x1) {
+        a_pParticle->m_vUnk40.z = a_fZ;
+    } else if (!(uiFlags & 0x4)) {
+        a_pParticle->m_vUnk40.x = a_fX;
+        a_pParticle->m_vUnk40.y = a_fY;
+        a_pParticle->m_vUnk40.z = a_fZ;
+    }
+}
+
+static inline void SetUnk30(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
+{
+    TUINT32 uiFlags = a_pParticle->m_uiUnk68;
+    if (uiFlags & 0x1) {
+        a_pParticle->m_vUnk30.z = a_fZ;
+    } else if (!(uiFlags & 0x4)) {
+        a_pParticle->m_vUnk30.x = a_fX;
+        a_pParticle->m_vUnk30.y = a_fY;
+        a_pParticle->m_vUnk30.z = a_fZ;
+    }
+}
+
 void AProjectileGruntBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_vUnk10 = a_rUnk10;
@@ -52,46 +80,23 @@ void AProjectileGruntBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
     m_fUnk58 = 0.0f;
     m_pUnk44 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197070, TVector4::VEC_ZERO,
                                                         TVector4::VEC_NEGY, TTRUE));
-    if (m_pUnk44 == TNULL)
-        return;
+    if (m_pUnk44) {
+        AParticleEmitter *pEffect = ((AParticleSystemGeneric *)m_pUnk44)->Unk7F22CE88(lbl_80197070);
+        for (TINT i = 0; i <= 1; i++) {
+            m_apUnk48[i] = pEffect->Unk7F233D80();
+            if (m_apUnk48[i] == TNULL)
+                continue;
 
-    AParticleEmitter *pEffect = ((AParticleSystemGeneric *)m_pUnk44)->Unk7F22CE88(lbl_80197070);
-    for (TINT i = 0; i <= 1; ++i) {
-        AParticle *pParticle = pEffect->Unk7F233D80();
-        m_apUnk48[i] = pParticle;
-        if (pParticle == TNULL)
-            continue;
-
-        pParticle->m_vUnk10 = a_rUnk10;
-        pParticle->m_fUnk5C = m_fUnk58;
-        TFLOAT fOffset = (TFLOAT)i * lbl_801984C8;
-        if (pParticle->m_uiUnk68 & 1) {
-            pParticle->m_vUnk40.z = fOffset;
-        } else if (!(pParticle->m_uiUnk68 & 4)) {
-            pParticle->m_vUnk40.z = fOffset;
-            pParticle->m_vUnk40.y = 0.0f;
-            pParticle->m_vUnk40.x = 0.0f;
+            m_apUnk48[i]->m_vUnk10 = a_rUnk10;
+            m_apUnk48[i]->m_fUnk5C = m_fUnk58;
+            SetRotation(m_apUnk48[i], 0.0f, 0.0f, (TFLOAT)i * lbl_801984C8);
         }
     }
 
-    if (m_apUnk48[0]) {
-        if (m_apUnk48[0]->m_uiUnk68 & 1) {
-            m_apUnk48[0]->m_vUnk30.z = lbl_801984C8;
-        } else if (!(m_apUnk48[0]->m_uiUnk68 & 4)) {
-            m_apUnk48[0]->m_vUnk30.z = lbl_801984C8;
-            m_apUnk48[0]->m_vUnk30.y = 0.0f;
-            m_apUnk48[0]->m_vUnk30.x = 0.0f;
-        }
-    }
-    if (m_apUnk48[1]) {
-        if (m_apUnk48[1]->m_uiUnk68 & 1) {
-            m_apUnk48[1]->m_vUnk30.z = -lbl_801984C8;
-        } else if (!(m_apUnk48[1]->m_uiUnk68 & 4)) {
-            m_apUnk48[1]->m_vUnk30.z = -lbl_801984C8;
-            m_apUnk48[1]->m_vUnk30.y = 0.0f;
-            m_apUnk48[1]->m_vUnk30.x = 0.0f;
-        }
-    }
+    if (m_apUnk48[0])
+        SetUnk30(m_apUnk48[0], 0.0f, 0.0f, lbl_801984C8);
+    if (m_apUnk48[1])
+        SetUnk30(m_apUnk48[1], 0.0f, 0.0f, -lbl_801984C8);
 
     m_oUnk60.Unk7F1E1740();
     Unk7F186ADC(TTRUE);

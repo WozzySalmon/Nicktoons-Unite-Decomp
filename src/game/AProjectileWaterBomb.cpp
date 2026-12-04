@@ -31,6 +31,34 @@ AProjectileWaterBomb::AProjectileWaterBomb()
 
 AProjectileWaterBomb::~AProjectileWaterBomb() {}
 
+// Set a particle's angles (m_vUnk40) or its 0x30 vector, unless its flags
+// say otherwise: bit 0 takes z only, bit 2 keeps the old values. The zeros
+// are parameters (loaded once, before the flag test), and ProDG emits the
+// three stores in reverse order (z, y, x).
+static inline void SetRotation(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
+{
+    TUINT32 uiFlags = a_pParticle->m_uiUnk68;
+    if (uiFlags & 0x1) {
+        a_pParticle->m_vUnk40.z = a_fZ;
+    } else if (!(uiFlags & 0x4)) {
+        a_pParticle->m_vUnk40.x = a_fX;
+        a_pParticle->m_vUnk40.y = a_fY;
+        a_pParticle->m_vUnk40.z = a_fZ;
+    }
+}
+
+static inline void SetUnk30(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
+{
+    TUINT32 uiFlags = a_pParticle->m_uiUnk68;
+    if (uiFlags & 0x1) {
+        a_pParticle->m_vUnk30.z = a_fZ;
+    } else if (!(uiFlags & 0x4)) {
+        a_pParticle->m_vUnk30.x = a_fX;
+        a_pParticle->m_vUnk30.y = a_fY;
+        a_pParticle->m_vUnk30.z = a_fZ;
+    }
+}
+
 void AProjectileWaterBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_fUnk64 = 0.0f;
@@ -42,44 +70,25 @@ void AProjectileWaterBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
     m_pUnk44 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197070, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk44) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk44)->Unk7F22CE88(lbl_80197070);
-        for (TINT i = 0; i < 2; i++) {
+        for (TINT i = 0; i <= 1; i++) {
             m_pUnk48[i] = pObj->Unk7F233D80();
-            if (!m_pUnk48[i])
+            if (m_pUnk48[i] == TNULL)
                 continue;
+
             m_pUnk48[i]->m_vUnk10 = a_rUnk10;
-            TFLOAT f = (TFLOAT)i * lbl_801984C8;
-            TUINT32 uiFlags = m_pUnk48[i]->m_uiUnk68;
-            if (!(uiFlags & 0x1) && !(uiFlags & 0x4)) {
-                m_pUnk48[i]->m_vUnk40.y = 0.0f;
-                m_pUnk48[i]->m_vUnk40.x = 0.0f;
-            }
-            if ((uiFlags & 0x1) || !(uiFlags & 0x4))
-                m_pUnk48[i]->m_vUnk40.z = f;
+            SetRotation(m_pUnk48[i], 0.0f, 0.0f, (TFLOAT)i * lbl_801984C8);
         }
     }
-    if (m_pUnk48[0]) {
-        TUINT32 uiFlags = m_pUnk48[0]->m_uiUnk68;
-        if (uiFlags & 0x1) {
-            m_pUnk48[0]->m_vUnk40.z = lbl_801984C8;
-        } else if (!(uiFlags & 0x4)) {
-            m_pUnk48[0]->m_vUnk40.z = lbl_801984C8;
-            m_pUnk48[0]->m_vUnk40.y = 0.0f;
-            m_pUnk48[0]->m_vUnk40.x = 0.0f;
-        }
-    }
-    if (m_pUnk48[1]) {
-        TUINT32 uiFlags = m_pUnk48[1]->m_uiUnk68;
-        if (uiFlags & 0x1) {
-            m_pUnk48[1]->m_vUnk40.z = -lbl_801984C8;
-        } else if (!(uiFlags & 0x4)) {
-            m_pUnk48[1]->m_vUnk40.z = -lbl_801984C8;
-            m_pUnk48[1]->m_vUnk40.y = 0.0f;
-            m_pUnk48[1]->m_vUnk40.x = 0.0f;
-        }
-    }
+
+    if (m_pUnk48[0])
+        SetUnk30(m_pUnk48[0], 0.0f, 0.0f, lbl_801984C8);
+    if (m_pUnk48[1])
+        SetUnk30(m_pUnk48[1], 0.0f, 0.0f, -lbl_801984C8);
+
     m_oUnk54.Unk7F1E1740();
-    m_pUnk50 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197074, a_rUnk10, TVector4::VEC_NEGY, TTRUE);
+    m_pUnk50 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197074, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
+
 void AProjectileWaterBomb::Unk06()
 {
     if (m_iUnk30 == 0)

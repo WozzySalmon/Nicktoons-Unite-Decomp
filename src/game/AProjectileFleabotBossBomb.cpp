@@ -38,6 +38,34 @@ AProjectileFleabotBossBomb::~AProjectileFleabotBossBomb()
 {
 }
 
+// Set a particle's angles (m_vUnk40) or its 0x30 vector, unless its flags
+// say otherwise: bit 0 takes z only, bit 2 keeps the old values. The zeros
+// are parameters (loaded once, before the flag test), and ProDG emits the
+// three stores in reverse order (z, y, x).
+static inline void SetRotation(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
+{
+    TUINT32 uiFlags = a_pParticle->m_uiUnk68;
+    if (uiFlags & 0x1) {
+        a_pParticle->m_vUnk40.z = a_fZ;
+    } else if (!(uiFlags & 0x4)) {
+        a_pParticle->m_vUnk40.x = a_fX;
+        a_pParticle->m_vUnk40.y = a_fY;
+        a_pParticle->m_vUnk40.z = a_fZ;
+    }
+}
+
+static inline void SetUnk30(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
+{
+    TUINT32 uiFlags = a_pParticle->m_uiUnk68;
+    if (uiFlags & 0x1) {
+        a_pParticle->m_vUnk30.z = a_fZ;
+    } else if (!(uiFlags & 0x4)) {
+        a_pParticle->m_vUnk30.x = a_fX;
+        a_pParticle->m_vUnk30.y = a_fY;
+        a_pParticle->m_vUnk30.z = a_fZ;
+    }
+}
+
 void AProjectileFleabotBossBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_vUnk10 = a_rUnk10;
@@ -57,42 +85,13 @@ void AProjectileFleabotBossBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 
 
             m_pUnk48[i]->m_vUnk10 = a_rUnk10;
             m_pUnk48[i]->m_fUnk5C = m_fUnk58;
-            TFLOAT f = (TFLOAT)i * lbl_801984C8;
-            TUINT32 uiFlags = m_pUnk48[i]->m_uiUnk68;
-            if (uiFlags & 0x1) {
-                m_pUnk48[i]->m_vUnk40.z = f;
-            } else if (!(uiFlags & 0x4)) {
-                TFLOAT fZero = 0.0f;
-                m_pUnk48[i]->m_vUnk40.z = f;
-                m_pUnk48[i]->m_vUnk40.y = fZero;
-                m_pUnk48[i]->m_vUnk40.x = fZero;
-            }
+            SetRotation(m_pUnk48[i], 0.0f, 0.0f, (TFLOAT)i * lbl_801984C8);
         }
-    }
 
-    if (AParticle *pParticle = m_pUnk48[0]) {
-        TFLOAT f = lbl_801984C8;
-        TUINT32 uiFlags = pParticle->m_uiUnk68;
-        if (uiFlags & 0x1) {
-            pParticle->m_vUnk40.z = f;
-        } else if (!(uiFlags & 0x4)) {
-            TFLOAT fZero = 0.0f;
-            pParticle->m_vUnk40.z = f;
-            pParticle->m_vUnk40.y = fZero;
-            pParticle->m_vUnk40.x = fZero;
-        }
-    }
-    if (AParticle *pParticle = m_pUnk48[1]) {
-        TFLOAT f = -lbl_801984C8;
-        TUINT32 uiFlags = pParticle->m_uiUnk68;
-        if (uiFlags & 0x1) {
-            pParticle->m_vUnk40.z = f;
-        } else if (!(uiFlags & 0x4)) {
-            TFLOAT fZero = 0.0f;
-            pParticle->m_vUnk40.z = f;
-            pParticle->m_vUnk40.y = fZero;
-            pParticle->m_vUnk40.x = fZero;
-        }
+        if (m_pUnk48[0])
+            SetUnk30(m_pUnk48[0], 0.0f, 0.0f, lbl_801984C8);
+        if (m_pUnk48[1])
+            SetUnk30(m_pUnk48[1], 0.0f, 0.0f, -lbl_801984C8);
     }
 
     m_oUnk60.Unk7F1E1740();

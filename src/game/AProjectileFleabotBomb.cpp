@@ -39,6 +39,34 @@ AProjectileFleabotBomb::AProjectileFleabotBomb()
 
 AProjectileFleabotBomb::~AProjectileFleabotBomb() {}
 
+// Set a particle's angles (m_vUnk40) or its 0x30 vector, unless its flags
+// say otherwise: bit 0 takes z only, bit 2 keeps the old values. The zeros
+// are parameters (loaded once, before the flag test), and ProDG emits the
+// three stores in reverse order (z, y, x).
+static inline void SetRotation(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
+{
+    TUINT32 uiFlags = a_pParticle->m_uiUnk68;
+    if (uiFlags & 0x1) {
+        a_pParticle->m_vUnk40.z = a_fZ;
+    } else if (!(uiFlags & 0x4)) {
+        a_pParticle->m_vUnk40.x = a_fX;
+        a_pParticle->m_vUnk40.y = a_fY;
+        a_pParticle->m_vUnk40.z = a_fZ;
+    }
+}
+
+static inline void SetUnk30(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
+{
+    TUINT32 uiFlags = a_pParticle->m_uiUnk68;
+    if (uiFlags & 0x1) {
+        a_pParticle->m_vUnk30.z = a_fZ;
+    } else if (!(uiFlags & 0x4)) {
+        a_pParticle->m_vUnk30.x = a_fX;
+        a_pParticle->m_vUnk30.y = a_fY;
+        a_pParticle->m_vUnk30.z = a_fZ;
+    }
+}
+
 void AProjectileFleabotBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_vUnk10 = a_rUnk10;
@@ -49,47 +77,24 @@ void AProjectileFleabotBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_r
     m_fUnk58 = 0.0f;
     m_pUnk44 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196FC4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
-    TFLOAT fZero = 0.0f;
     if (m_pUnk44) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk44)->Unk7F22CE88(lbl_80196FC4);
-        for (TINT i = 0; i < 2; ++i) {
+        for (TINT i = 0; i <= 1; i++) {
             m_apUnk48[i] = pObj->Unk7F233D80();
-            if (m_apUnk48[i]) {
-                m_apUnk48[i]->m_vUnk10 = a_rUnk10;
-                m_apUnk48[i]->m_fUnk5C = m_fUnk58;
-                TFLOAT fValue = (TFLOAT)i * lbl_801984C8;
-                TUINT32 uiFlags = m_apUnk48[i]->m_uiUnk68;
-                if (uiFlags & 1) {
-                    m_apUnk48[i]->m_vUnk40.z = fValue;
-                } else if (!(uiFlags & 4)) {
-                    m_apUnk48[i]->m_vUnk40.z = fValue;
-                    m_apUnk48[i]->m_vUnk40.y = fZero;
-                    m_apUnk48[i]->m_vUnk40.x = fZero;
-                }
-            }
+            if (m_apUnk48[i] == TNULL)
+                continue;
+
+            m_apUnk48[i]->m_vUnk10 = a_rUnk10;
+            m_apUnk48[i]->m_fUnk5C = m_fUnk58;
+            SetRotation(m_apUnk48[i], 0.0f, 0.0f, (TFLOAT)i * lbl_801984C8);
         }
     }
 
-    if (m_apUnk48[0]) {
-        TUINT32 uiFlags = m_apUnk48[0]->m_uiUnk68;
-        if (uiFlags & 1) {
-            m_apUnk48[0]->m_vUnk30.z = lbl_801984C8;
-        } else if (!(uiFlags & 4)) {
-            m_apUnk48[0]->m_vUnk30.z = lbl_801984C8;
-            m_apUnk48[0]->m_vUnk30.y = fZero;
-            m_apUnk48[0]->m_vUnk30.x = fZero;
-        }
-    }
-    if (m_apUnk48[1]) {
-        TUINT32 uiFlags = m_apUnk48[1]->m_uiUnk68;
-        if (uiFlags & 1) {
-            m_apUnk48[1]->m_vUnk30.z = -lbl_801984C8;
-        } else if (!(uiFlags & 4)) {
-            m_apUnk48[1]->m_vUnk30.z = -lbl_801984C8;
-            m_apUnk48[1]->m_vUnk30.y = fZero;
-            m_apUnk48[1]->m_vUnk30.x = fZero;
-        }
-    }
+    if (m_apUnk48[0])
+        SetUnk30(m_apUnk48[0], 0.0f, 0.0f, lbl_801984C8);
+    if (m_apUnk48[1])
+        SetUnk30(m_apUnk48[1], 0.0f, 0.0f, -lbl_801984C8);
+
     m_oUnk60.Unk7F1E1740();
 }
 
