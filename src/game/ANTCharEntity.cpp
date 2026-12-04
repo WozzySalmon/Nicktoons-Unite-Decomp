@@ -1980,11 +1980,14 @@ TBOOL ANTCharEntity::Unk7F07FABC()
     return m_oComponents.m_pNavigator->GetNumWaypointsLeft() <= 1;
 }
 
+// By value: the call's result is built straight into the parameter.
+static inline void SetModelScale(AModelInstance *a_pModel, TVector4 a_vScale) { a_pModel->m_vUnk50 = a_vScale; }
+
 void ANTCharEntity::Unk7F07FAF0()
 {
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->m_vUnk50 = Unk7F080504();
+        SetModelScale(oModel, Unk7F080504());
     }
     m_fUnk2C8 = 0.2f;
 }
@@ -2018,10 +2021,11 @@ void ANTCharEntity::Unk7F07F678(TINT a_iUnk)
 {
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        AModelInstance *pModel = oModel;
         if (a_iUnk != 0)
-            oModel->m_uiUnk14 |= 8;
+            pModel->m_uiUnk14 |= 8;
         else
-            oModel->m_uiUnk14 &= ~8;
+            pModel->m_uiUnk14 &= ~8;
     }
     if (m_ucUnkB8 & 0x10) {
         if (a_iUnk != 0)
@@ -2065,19 +2069,18 @@ void ANTCharEntity::Unk7F082B04(const TVector4 &a_rcColour)
 void ANTCharEntity::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
 {
     if (a_iState != Unk7F084624()) {
-        m_fUnk90 = a_fTime;
-        m_fUnk8C = 0.0f;
-        m_iUnk88 = a_iState;
-        m_ucUnkB8 &= 0xFE;
+        ANTWorldEntity::Unk7F084810(a_iState, a_fTime);
         TUnk7F074AB4 *pMotor = m_oComponents.m_pMotor;
         switch (a_iState) {
-        case 0x14:
-            m_iUnk2B0 = 0;
-            break;
         case 0:
             pMotor->Unk13(m_fUnk158 * m_fUnk160 + m_fUnk158);
             break;
         case 1:
+            pMotor->Unk13(m_fUnk15C * m_fUnk160 + m_fUnk15C);
+            break;
+        case 0x14:
+            m_iUnk2B0 = 0;
+            break;
         case 2:
         case 3:
         case 0xB:
@@ -2114,12 +2117,14 @@ void ANTCharEntity::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
 
 void ANTCharEntity::Unk7F07BFF8(TFLOAT a_fDeltaTime)
 {
-    TVector4 vDirection = m_oComponents.m_pMotor->Unk24();
-    vDirection.NormaliseXZ();
-    TVector4 vUnk;
-    Unk7F07BE88(Unk7F084624(), vUnk);
-    if (Unk7F082520(vDirection, m_fUnk234, a_fDeltaTime, Unk7F0804F8(), vUnk.x, vUnk.y, vUnk.z, vUnk.w) == 1)
-        m_fUnk234 = 1.0f;
+    {
+        TVector4 vDirection = m_oComponents.m_pMotor->Unk24();
+        vDirection.NormaliseXZ();
+        TVector4 vUnk;
+        Unk7F07BE88(Unk7F084624(), vUnk);
+        if (Unk7F082520(vDirection, m_fUnk234, a_fDeltaTime, Unk7F0804F8(), vUnk.x, vUnk.y, vUnk.z, vUnk.w) == 1)
+            m_fUnk234 = 1.0f;
+    }
     TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
     oModel->Unk7F05BD54(m_vTranslation, Unk7F084050());
 }
@@ -2242,7 +2247,8 @@ void ANTCharEntity::Unk7F07C86C(TFLOAT)
             strAnim = lbl_80196FF0;
         if (m_pAnimD0->Unk7F020E64(strAnim) != 0) {
             TFLOAT fRatio = pMotor->Unk11() / pMotor->Unk12();
-            m_pAnimD0->Unk7F021050(strAnim, TMath::Max(fRatio, lbl_801959C4));
+            TFLOAT fSpeed = TMath::Max(fRatio, lbl_801959C4);
+            m_pAnimD0->Unk7F021050(strAnim, fSpeed);
         } else {
             m_pAnimD0->PlayAnimation(strAnim);
         }
@@ -2251,15 +2257,14 @@ void ANTCharEntity::Unk7F07C86C(TFLOAT)
     case 0:
         if (m_pAnimD0->Unk7F020E64(lbl_801972C4) != 0) {
             TFLOAT fRatio = pMotor->Unk11() / pMotor->Unk12();
-            m_pAnimD0->Unk7F021050(lbl_801972C4, TMath::Max(fRatio, lbl_801959C8));
+            TFLOAT fSpeed = TMath::Max(fRatio, lbl_801959C8);
+            m_pAnimD0->Unk7F021050(lbl_801972C4, fSpeed);
             return;
         }
         m_pAnimD0->PlayAnimation(lbl_801972C4);
         return;
     case 2:
-        TBOOL bPlaying = 1;
-        if (m_pAnimD0->m_oUnk18.Unk7F024BC8() == TNULL)
-            bPlaying = 0;
+        TBOOL bPlaying = m_pAnimD0->m_oUnk18.Unk7F024BC8() != TNULL;
         if (bPlaying == 0)
             m_pAnimD0->PlayAnimation(lbl_801970A8);
         break;
@@ -2455,24 +2460,21 @@ void ANTCharEntity::Unk7F07D8B4(TFLOAT a_fDeltaTime)
     TFLOAT fTimer = m_fUnk290;
     if (fTimer < 0.0f || (m_fUnk290 = fTimer - a_fDeltaTime, !(m_fUnk290 >= 0.0f))) {
         m_fUnk290 = m_fUnk290 + 0.01f;
-        TINT iPending = m_iUnk294;
-        if (iPending > 0) {
-            TINT iCurrent = m_iUnk294;
-            if (iCurrent >= (TINT)Unk7F0804D0()) {
-                m_iUnk180 = m_iUnk180 + (TINT)Unk7F0804D0();
-                m_iUnk294 = m_iUnk294 - (TINT)Unk7F0804D0();
+        if (m_iUnk294 > 0) {
+            if (m_iUnk294 >= (TINT)Unk7F0804D0()) {
+                m_iUnk180 += (TINT)Unk7F0804D0();
+                m_iUnk294 -= (TINT)Unk7F0804D0();
             } else {
+                m_iUnk180 += m_iUnk294;
                 m_iUnk294 = 0;
-                m_iUnk180 = m_iUnk180 + iCurrent;
             }
-        } else if (iPending < 0) {
-            TINT iCurrent = m_iUnk294;
-            if (iCurrent > -(TINT)Unk7F0804D0()) {
+        } else if (m_iUnk294 < 0) {
+            if (m_iUnk294 > -(TINT)Unk7F0804D0()) {
+                m_iUnk180 += m_iUnk294;
                 m_iUnk294 = 0;
-                m_iUnk180 = m_iUnk180 + iCurrent;
             } else {
-                m_iUnk180 = m_iUnk180 - (TINT)Unk7F0804D0();
-                m_iUnk294 = m_iUnk294 + (TINT)Unk7F0804D0();
+                m_iUnk180 -= (TINT)Unk7F0804D0();
+                m_iUnk294 += (TINT)Unk7F0804D0();
             }
         }
     }
@@ -2489,16 +2491,17 @@ void ANTCharEntity::Unk7F07F010(TINT a_iIndex, TINT a_iOn)
         TUtil::MemClear(pState, 0x30);
         m_apUnk298[a_iIndex] = (TUnkTrailState *)pState;
         m_apUnk2A0[a_iIndex] = new T2SList<TUnkTrailNode>;
-        for (TINT i = 0x14; i != 0; i--) {
+        for (TINT i = 0; i < 0x14; i++) {
             TUnkTrailNode *pNode = new TUnkTrailNode;
             pNode->m_vUnk10 = m_vTranslation;
             pNode->m_fUnk20 = TKernelInterface::ms_pSingleton->m_pScheduler->m_TotalTime;
             m_apUnk2A0[a_iIndex]->PushBack(pNode);
         }
-        *(TINT *)m_apUnk298[a_iIndex] = 1;
+        m_apUnk298[a_iIndex]->m_iOn = 1;
         return;
     }
-    if (m_apUnk298[a_iIndex] != TNULL && *(TINT *)m_apUnk298[a_iIndex] != 0 && a_iOn == 0) {
+    TUnkTrailState *pState = m_apUnk298[a_iIndex];
+    if (pState != TNULL && pState->m_iOn != 0 && a_iOn == 0) {
         T2SList<TUnkTrailNode> *pList = m_apUnk2A0[a_iIndex];
         pList->DeleteAll();
         if (m_apUnk2A0[a_iIndex] != TNULL)
