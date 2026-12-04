@@ -36,6 +36,10 @@
 #include "game/ARandom.h"
 #include "game/ASSeqState.h"
 #include "toshi/TMatrix44.h"
+#include "game/AActorComponent.h"
+#include "game/ASSeqController.h"
+#include "game/TUnk7F074AB4.h"
+#include "game/AModelInstance.h"
 
 // Functions of other units that the code calls but whose class is not known.
 class TUnk7F01C4FC;
@@ -513,9 +517,66 @@ TClass ACrocker::ms_oClass("ACrocker", &AEnemyBoss::ms_oClass, ACrocker::CreateT
 
 inline TINT ACrocker::Unk145() { return 0x18; }
 
+// The entity's animated object, through the base pointer.
+static inline AAnimatableObject *GetAnim(ANTWorldEntityAnimated *a_pEntity) { return a_pEntity->m_pAnimD0; }
+
+// Sets or clears bit 3 of the entity's flag byte at 0xB8.
+static inline void SetUnkB8Bit3(ANTWorldEntity *a_pEntity, TBOOL a_bSet)
+{
+    if (a_bSet)
+        a_pEntity->m_ucUnkB8 |= 8;
+    else
+        a_pEntity->m_ucUnkB8 &= ~8;
+}
+
+// Slot 6, as ACalamitous's: a scripted sequence takes (a_iUnk1 != 0) or
+// gives back control. Taking it saves the transform and which components
+// were on in an ASSeqController slot and turns them off; giving it back
+// restores them, and the transform unless actor a_iUnk3 keeps its sequence
+// position.
 TBOOL ACrocker::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
-    // Not decompiled yet: the original is 0x70C bytes.
+    if (a_iUnk1 != 0) {
+        if (FindComponent<AActorComponent>()->m_iUnk10 == 0) {
+            m_pUnk2C = ASSeqController::ms_pSingleton->Unk7F23BF28();
+            SetUnkB8Bit3(this, Unk7F084614());
+            Unk7F084810(5, -1.0f);
+            m_pUnk2C->m_oUnk10 = Unk7F083F24();
+            Unk7F08461C(1);
+            m_iUnk30 = 0;
+            TINT i = 0;
+            T2SList<ANTEntityComponent>::Iterator end = &m_oRoot;
+            for (T2SList<ANTEntityComponent>::Iterator it = m_oRoot.Next(); it != end; it++) {
+                m_pUnk2C->m_oUnk50.SetBit(i, it->m_iUnk10);
+                it->SetUnk10(0);
+                i++;
+            }
+            FindComponent<AActorComponent>()->SetUnk10(1);
+            return TTRUE;
+        }
+    } else if (FindComponent<AActorComponent>()->m_iUnk10 != 0) {
+        m_iUnk30 = 0;
+        TINT i = 0;
+        T2SList<ANTEntityComponent>::Iterator end = &m_oRoot;
+        for (T2SList<ANTEntityComponent>::Iterator it = m_oRoot.Next(); it != end; it++) {
+            it->SetUnk10(m_pUnk2C->m_oUnk50.IsBitSet(i));
+            i++;
+        }
+        if (!ASSeqController::ms_pSingleton->Unk7F23B050(a_iUnk3, 0)) {
+            Unk7F083FF4(m_pUnk2C->m_oUnk10);
+            TVector4 vDirection = m_pUnk2C->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
+            vDirection.w = 1.0f;
+            Unk7F085164(&vDirection);
+            m_oComponents.m_pMotor->Unk25(vDirection);
+            GetAnim(this)->GetModelRef()->Unk7F05BD54(m_vTranslation, Unk7F084050());
+        }
+        GetAnim(this)->Unk7F0210AC();
+        Unk7F084810(2, -1.0f);
+        FindComponent<AActorComponent>()->SetUnk10(0);
+        ASSeqController::ms_pSingleton->Unk7F23BF64(m_pUnk2C);
+        return TTRUE;
+    }
+    return TFALSE;
 }
 
 void ACrocker::Unk7F082B5C(TFLOAT a_fDeltaTime)

@@ -32,6 +32,29 @@ public:
         return (m_Values[a_iBitNum / MIN_NUM_BITS] & (1 << (a_iBitNum % NUM_BITS))) != 0;
     }
 
+    // A second form of Set and IsSet, for one-word fields: the word index
+    // is a local 0 and the bit number is not reduced. With a variable bit
+    // the index then folds away, except on Set's clear path, where GCC
+    // reuses the register known to hold the TFALSE (`lwzx rA,rB,rFlag`).
+    // The entity slot-6 copies in ACalamitous and ACrocker store their
+    // component flags with it (TBitField's own forms divide the bit number).
+    void SetBit(TINT a_iBitNum, TBOOL a_bSet)
+    {
+        TINT iIndex = 0;
+        TUINT uiBit = 1 << a_iBitNum;
+
+        if (a_bSet)
+            m_Values[iIndex] |= uiBit;
+        else
+            m_Values[iIndex] &= ~uiBit;
+    }
+
+    TBOOL IsBitSet(TINT a_iBitNum) const
+    {
+        TINT iIndex = 0;
+        return (m_Values[iIndex] & (1 << a_iBitNum)) != 0;
+    }
+
     TUINT32 m_Values[(NUM_BITS + MIN_NUM_BITS - 1) / MIN_NUM_BITS];
 };
 

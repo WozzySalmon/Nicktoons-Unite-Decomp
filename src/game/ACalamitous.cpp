@@ -117,6 +117,9 @@ inline ACalamitousSchedule *ACalamitous::GetSchedule()
     return FindComponent<ACalamitousSchedule>();
 }
 
+// The entity's animated object, through the base pointer.
+static inline AAnimatableObject *GetAnim(ANTWorldEntityAnimated *a_pEntity) { return a_pEntity->m_pAnimD0; }
+
 // Sets or clears bit 3 of the entity's flag byte at 0xB8.
 static inline void SetUnkB8Bit3(ANTWorldEntity *a_pEntity, TBOOL a_bSet)
 {
@@ -1406,7 +1409,7 @@ TBOOL ACalamitous::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             TINT i = 0;
             T2SList<ANTEntityComponent>::Iterator end = &m_oRoot;
             for (T2SList<ANTEntityComponent>::Iterator it = m_oRoot.Next(); it != end; it++) {
-                m_pUnk2C->m_oUnk50.Set(i, it->m_iUnk10);
+                m_pUnk2C->m_oUnk50.SetBit(i, it->m_iUnk10);
                 it->SetUnk10(0);
                 i++;
             }
@@ -1418,7 +1421,7 @@ TBOOL ACalamitous::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         TINT i = 0;
         T2SList<ANTEntityComponent>::Iterator end = &m_oRoot;
         for (T2SList<ANTEntityComponent>::Iterator it = m_oRoot.Next(); it != end; it++) {
-            it->SetUnk10(m_pUnk2C->m_oUnk50.IsSet(i));
+            it->SetUnk10(m_pUnk2C->m_oUnk50.IsBitSet(i));
             i++;
         }
         if (!ASSeqController::ms_pSingleton->Unk7F23B050(a_iUnk3, 0)) {
@@ -1429,7 +1432,7 @@ TBOOL ACalamitous::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             m_oComponents.m_pMotor->Unk25(vDirection);
             GetModelRef(this)->Unk7F05BD54(m_vecUnk880, Unk7F084050());
         }
-        m_pAnimD0->Unk7F0210AC();
+        GetAnim(this)->Unk7F0210AC();
         Unk7F084810(2, -1.0f);
         FindComponent<AActorComponent>()->SetUnk10(0);
         ASSeqController::ms_pSingleton->Unk7F23BF64(m_pUnk2C);
