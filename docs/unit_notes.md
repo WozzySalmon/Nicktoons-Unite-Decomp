@@ -13728,3 +13728,16 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   one-line body (`ShowText(TNULL, 5.0f)`). Unk27 restarts (TUnk7F24187C)
   once SaveLoadSKU's 0x88 is clear, else answer 1 goes to
   TUnk7F243BF8(1) and answer 2 ends with -7.
+
+## game/Unk7F243BF8.cpp (Matching): TUnk7F243BF8, the save job
+
+- Opens the save file (`fn_80034B4C`) or creates it (`fn_80034EF8` with the
+  save data's size), writes it (`fn_80035764`), closes it, then reads its
+  status into 0x94 and sets the icon and comment (`fn_80035C40`,
+  `fn_80035D54`). Step 6 keeps the message up until 5 s have passed.
+  TUnk7F2441E0 then shows the result.
+- The status setters are the SDK's card.h macros, defined in the unit on the
+  CARDStat-like struct (now TUnk7F24187CStat in the jobs' header, also used
+  by TUnk7F243160): the `(TUINT16)` cast of `CARDSetIconSpeed` is what gives
+  the `rlwinm ...,30,27` mask. The statement order that matches is comment,
+  icon address, banner format, icon animation, icon format, two speeds.

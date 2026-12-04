@@ -90,6 +90,22 @@ struct TUnk7F24187CFile {
     TUINT16 m_uiBlock; // 0x10
 };
 
+// A memory-card file's status (Nintendo's CARDStat, 0x6C bytes).
+struct TUnk7F24187CStat {
+    TCHAR m_szFileName[32];    // 0x00
+    TUINT m_uiLength;          // 0x20
+    TUINT m_uiTime;            // 0x24
+    TCHAR m_acGameName[4];     // 0x28
+    TCHAR m_acCompany[2];      // 0x2C
+    TUINT8 m_uiBannerFormat;   // 0x2E: bits 0-1 the banner's format, bit 2 the icon's animation
+    TUINT8 m_uiPad2F;          // 0x2F
+    TUINT m_uiIconAddr;        // 0x30
+    TUINT16 m_uiIconFormat;    // 0x34: 2 bits per icon frame
+    TUINT16 m_uiIconSpeed;     // 0x36: 2 bits per icon frame
+    TUINT m_uiCommentAddr;     // 0x38
+    TUINT m_uiOffsets[12];     // 0x3C
+};
+
 // Loads the save file (0x94 bytes): checks that it belongs to this game,
 // reads it into the save data and checks it.
 class TUnk7F243160 : public GCSaveLoadState {
@@ -116,14 +132,27 @@ public:
     virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime);
 };
 
-// 0x108 bytes.
+// Saves (0x108 bytes): opens the save file (a_bUnk with a file there) or
+// creates it, writes the save data, closes it and sets its icon and
+// comment; then TUnk7F2441E0 shows the result.
 class TUnk7F243BF8 : public GCSaveLoadState {
 public:
-    TUnk7F243BF8(TINT a_iUnk) __asm__("fn_7F243BF8");
+    TUnk7F243BF8(TINT a_iUnk);
+    virtual ~TUnk7F243BF8();
+    virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime);
+    // Runs the save to its end.
+    virtual void Unk28();
 
-    TINT m_iUnk78[0x22]; // 0x78
-    TINT m_iUnk100;      // 0x100
-    TFLOAT m_fUnk104;    // 0x104
+    // Starts step a_iStep: 1 opens, 2 creates, 3 writes, 4 closes, 5 sets
+    // the status, 6 ends.
+    void SetStep(TINT a_iStep);
+
+    TINT m_iStep;             // 0x78: 7 when the reset button was pressed
+    TINT m_iFileNo;           // 0x7C
+    TUnk7F24187CFile m_oFile; // 0x80
+    TUnk7F24187CStat m_oStat; // 0x94
+    TINT m_iUnk100;           // 0x100: a_iUnk
+    TFLOAT m_fTime;           // 0x104: the time since the save began
 };
 
 // 0x80 bytes.

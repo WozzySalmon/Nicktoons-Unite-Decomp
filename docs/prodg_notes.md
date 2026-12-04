@@ -829,6 +829,10 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   directly interleaves the loads and stores.
 - **`if (a) X; else if (b) X;`** keeps the `1` of a later `1 << i` in a
   register (two uses); `if (a || b) X;` folds it into `rotlw`.
+- **Bit-field setters on a `u16`:** `x = (TUINT16)((x & ~(3 << 2)) | (0 << 2))`
+  (the GameCube SDK's `CARDSetIconSpeed` macro shape) keeps the 32-bit mask
+  `rlwinm rN,rN,0,30,27`; the same update without the cast (`x &= ~0xC`,
+  `(x | 3) & ~0xC`) gives `andi. rN,rN,0xFFF3` (game/Unk7F243BF8.cpp).
 - **A zero test before a `switch`:** `cmpwi 0; beq end` followed by the
   compare tree of the other values is `if (x == 0) break; switch (x) {...}`;
   `case 0: break;` puts 0 inside the tree instead (TUnk7F24272C::Unk27).

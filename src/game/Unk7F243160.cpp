@@ -9,21 +9,11 @@
 #include "toshi/T2Locale.h"
 #include "toshi/TStringManager.h"
 
-// A memory-card file's status (Nintendo's CARDStat, 0x6C bytes).
-struct TUnk7F243160Stat {
-    TCHAR m_szFileName[32]; // 0x00
-    TUINT m_uiLength;       // 0x20
-    TUINT m_uiTime;         // 0x24
-    TCHAR m_acGameName[4];  // 0x28
-    TCHAR m_acCompany[2];   // 0x2C
-    TUINT8 m_aUnk2E[0x3E];  // 0x2E
-};
-
 extern "C" {
 // The memory-card library (Nintendo's SDK): read the result of the last
 // call, a file's status, open a file by number, read it, and close it.
 TINT fn_80031DF8(TINT a_iChannel);
-TINT fn_80035C40(TINT a_iChannel, TINT a_iFileNo, TUnk7F243160Stat *a_pStat);
+TINT fn_80035C40(TINT a_iChannel, TINT a_iFileNo, TUnk7F24187CStat *a_pStat);
 TINT fn_80034B4C(TINT a_iChannel, TINT a_iFileNo, TUnk7F24187CFile *a_pFile);
 TINT fn_80035400(TUnk7F24187CFile *a_pFile, void *a_pBuffer, TINT a_iLength, TINT a_iOffset, void *a_pCallback);
 TINT fn_80034D6C(TUnk7F24187CFile *a_pFile);
@@ -57,7 +47,7 @@ GCSaveLoadState *TUnk7F243160::Unk27(TFLOAT a_fDeltaTime)
 
     switch (m_iStep) {
     case 0: {
-        TUnk7F243160Stat oStat;
+        TUnk7F24187CStat oStat;
         m_pSKU->m_iUnmountResult = fn_80035C40(0, m_pSKU->m_iUnk98, &oStat);
         if (m_pSKU->m_iUnmountResult != 0) {
             m_iStep = 2;
