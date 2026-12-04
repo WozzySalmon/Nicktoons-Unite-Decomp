@@ -34,13 +34,6 @@ TDEFINE_CLASS(AFairy, AWorldPropAnimated, 0x10000, 16);
 
 static TPString8Static s_strAnimDestAFairy = "anim_dest";
 
-// The animation set is counted while the named animation is stopped.
-static inline void StopAnimation(ANamedAnimationSet *a_pSet, TUnk7F022F6C *a_pAnimation)
-{
-    TRef<ANamedAnimationSet> oSet(a_pSet);
-    oSet->Unk7F023B6C(a_pAnimation);
-}
-
 AFairy::AFairy()
     : m_iUnk170(1), m_pAnim174(TNULL), m_pUnk178(TNULL), m_iUnk17C(-1),
       m_fUnk180(0.0f), m_fUnk184(0.0f), m_pUnk188(TNULL)
@@ -51,7 +44,7 @@ AFairy::AFairy()
 AFairy::~AFairy()
 {
     if (m_pAnim174) {
-        StopAnimation(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet, m_pAnim174);
+        m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_pAnim174);
         if (m_pAnim174)
             delete m_pAnim174;
     }
@@ -66,29 +59,16 @@ AFairy::~AFairy()
         m_pUnk188->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
         m_pUnk188 = TNULL;
     }
-
-    Unk7F08461C(0);
-    TUnk7F13ED24::Unk7F13F230(this);
-    Unk7F0823C4(TFALSE);
 }
 
 void AFairy::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
     AWorldPropAnimated::Unk7F0828CC(a_pProperties);
 
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
-        TString8 oBone("c_spine");
-        m_iUnk17C = oModel->Unk7F05C1C0(oBone);
-    }
+    m_iUnk17C = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("c_spine"));
 
     if (!m_pUnk178) {
-        AModelInstance *pNew;
-        {
-            TString8 oName("fx_fairyglow");
-            pNew = lbl_801958A0->Unk7F05F25C(oName);
-        }
-        m_pUnk178 = pNew;
+        m_pUnk178 = lbl_801958A0->Unk7F05F25C(TString8("fx_fairyglow"));
         m_pUnk178->Unk7F05C010(0);
         m_pUnk178->Unk7F05BBDC(TMatrix44::IDENTITY);
         m_pUnk178->Unk7F05CBEC();
@@ -98,27 +78,25 @@ void AFairy::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     m_pAnim174 = Unk7F13E2C0(s_strAnimDestAFairy.m_oString, 0, 1.0f);
 }
 
+// A lerp written out with constant ends: (b - a) folds at compile time, so
+// 0.8 to 1.0 leaves 0.19999998f and 1.0 to 1.2 leaves 0.20000005f in .rodata
+// (an inline function would subtract at run time).
+#define LERP(a, b, t) ((a) + ((b) - (a)) * (t))
+
 void AFairy::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    TFLOAT fOne = 1.0f;
-    TFLOAT fHalf;
-
     AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
 
     m_fUnk180 += a_fDeltaTime;
     if (m_pUnk178) {
-        TFLOAT fSin = Unk7F312518((m_fUnk180 + a_fDeltaTime) * (lbl_801984D0 * fOne));
-        fHalf = 0.5f;
-        TFLOAT fValue = (fSin + fHalf) * fOne;
-        m_pUnk178->Unk7F05C5A0((fHalf - fValue) * fOne + 0.8f);
-        m_pUnk178->m_vUnk20.Set(fValue * 0.2f + fHalf, fValue * 0.2f + fHalf, fValue * 0.2f + fHalf, fHalf);
+        TFLOAT fValue = (Unk7F312518(m_fUnk180 * (lbl_801984D0 * 0.5f)) + 1.0f) * 0.5f;
+        m_pUnk178->Unk7F05C5A0(LERP(0.8f, 1.0f, 1.0f - fValue));
+        TFLOAT fScale = LERP(1.0f, 1.2f, fValue);
+        m_pUnk178->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
     }
 
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
-        TMatrix44 oMatrix;
-        oModel->Unk7F05C25C(m_iUnk17C, oMatrix);
-    }
+    TMatrix44 oMatrix;
+    m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk17C, oMatrix);
 
     if (m_iUnk170 == 0 && Unk7F1A3B84(a_fDeltaTime)) {
         if (m_pUnk178)
@@ -127,10 +105,9 @@ void AFairy::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TUnk7F13ED24::Unk7F13F230(this);
         Unk7F0823C4(TFALSE);
 
-        TVector4 oPosition;
-        TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F60, oPosition, TVector4::VEC_NEGY, 1);
-        TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971B4, oPosition, TVector4::VEC_NEGY, 1);
-        ASoundManager::ms_pSingleton->Unk7F03CE84(0xA8, oPosition.AsVector3(), 1.0f);
+        TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F60, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
+        TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971B4, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
+        ASoundManager::ms_pSingleton->Unk7F03CE84(0xA8, oMatrix.GetTranslation().AsVector3(), -1.0f);
 
         if (m_pUnk188) {
             m_pUnk188->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
@@ -140,19 +117,18 @@ void AFairy::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     if (m_pUnk188) {
         m_fUnk184 += a_fDeltaTime;
-        if (!(m_fUnk184 <= 0.05f)) {
-            m_fUnk184 = 1.5f;
+        if (!(m_fUnk184 <= 0.2f)) {
             TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
             AParticle *pParticle = m_pUnk188->Unk7F233D80();
             if (pParticle) {
-                TVector4 oDirection(2.0f * pRandom->GetFloat() + 1.0f,
-                                     2.0f * pRandom->GetFloat() + 1.0f,
-                                     2.0f * pRandom->GetFloat() + 1.0f, fHalf);
+                TVector4 oDirection(pRandom->GetFloatMinMax(-1.0f, 1.0f),
+                                    pRandom->GetFloatMinMax(-1.0f, 1.0f),
+                                    pRandom->GetFloatMinMax(-1.0f, 1.0f), 1.0f);
                 oDirection.Normalise();
-                TVector4 oScaled = oDirection * 1.0f;
-                TVector4 oPosition;
-                pParticle->m_vUnk10 = oPosition + oScaled;
+                TVector4 vOffset = oDirection * 0.5f;
+                pParticle->m_vUnk10 = oMatrix.GetTranslation() + vOffset;
             }
+            m_fUnk184 = 0.0f;
         }
     }
 }
@@ -163,12 +139,8 @@ void AFairy::Unk7F083C50()
 
     if (m_pUnk178) {
         TMatrix44 oMatrix;
-        {
-            TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
-            oModel->Unk7F05C25C(m_iUnk17C, oMatrix);
-        }
-        TVector4 oVector;
-        m_pUnk178->Unk7F05BEC0(oVector);
+        m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk17C, oMatrix);
+        m_pUnk178->Unk7F05BEC0(oMatrix.GetTranslation());
         m_pUnk178->Unk7F05C010(1);
         m_pUnk178->Unk7F05D8B4();
     }
