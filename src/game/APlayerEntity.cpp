@@ -64,6 +64,7 @@
 #include "toshi/T2Allocator.h"
 #include "toshi/TPString8Static.h"
 #include "game/AConsoleVar.h"
+#include "game/TUnk80195AE0.h"
 
 TDEFINE_CLASS_NORUNTIME(APlayerEntity, ANTCharEntity, 0x10000, 1);
 
@@ -1917,4 +1918,91 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
         Unk7F09D4EC(pFound[0].m_pEntity, &oQuery, a_iMode, iFlag);
     }
     return oQuery.m_pBest;
+}
+
+// The pooled animation names "chained" and "chained_struggle" (game/Unk7F045B60.cpp's table).
+extern TPString8 lbl_80196EC0 __asm__("lbl_80196EC0");
+extern TPString8 lbl_80196EC4 __asm__("lbl_80196EC4");
+
+// Holds the walker's chains that caught this player; TNULL lets it go.
+void APlayerEntity::Unk7F0A26D0(TUnk7F1EA950 *a_pChains)
+{
+    Unk7F0A3240();
+    m_pUnk4E0 = a_pChains;
+    if (a_pChains == TNULL) {
+        m_pAnimD0->Unk7F020DF4(lbl_80196EC0);
+        m_pAnimD0->Unk7F020DF4(lbl_80196EC4);
+        m_oComponents.GetMotor()->Unk37(0);
+    }
+}
+
+// Tells the behaviour of each target in m_pUnk51C about the entity at 0x16C.
+void APlayerEntity::Unk7F0A30A4()
+{
+    TINT iCount = m_pUnk51C->Unk7F0A7104();
+    for (TINT i = 0; i < iCount; i++) {
+        TUnk7F0A8010Entry *pEntries = m_pUnk51C->m_aEntries;
+        pEntries[i].m_pTarget->m_oComponents.m_pBehaviour->Unk7F0B10DC((TINT)this, m_pUnk16C);
+    }
+}
+
+// Offers a_pSeesaw to the behaviour of each player not under AI until one takes it.
+void APlayerEntity::Unk7F0A3124(APropSeesaw *a_pSeesaw)
+{
+    TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
+    for (TINT i = 0; i <= 3; i++) {
+        APlayerEntity *pPlayer = pPlayers->GetPlayer(i);
+        if (!pPlayer->Unk7F080388() && pPlayer->m_oComponents.m_pBehaviour->Unk7F0B0F9C(this, a_pSeesaw))
+            return;
+    }
+}
+
+// Slot 177: in a jump (states 0x14 and 0x16) with the vertical speed between -5 and 3.5.
+TBOOL APlayerEntity::Unk7F0A3260()
+{
+    if (Unk7F084624() == 0x14 || Unk7F084624() == 0x16) {
+        TVector4 vVelocity;
+        m_oComponents.m_pMotor->Unk17(vVelocity);
+        if (!(vVelocity.y < -5.0f) && vVelocity.y <= 3.5f)
+            return TTRUE;
+    }
+    return TFALSE;
+}
+
+extern TINT lbl_80195A10 __asm__("lbl_80195A10");
+extern TQuaternion g_oIdentityQuat __asm__("lbl_8012EEC0");
+
+// Slot 157: a_iUnk 0 sets 0x2B0 when the player falls fast enough with 0x4E4 set; otherwise clears it.
+void APlayerEntity::Unk7F0A3D8C(TINT a_iUnk)
+{
+    if (a_iUnk == 0) {
+        if (m_iUnk2B0 == 0 && lbl_80195A10 == 1) {
+            TFLOAT fSpeed = 0.25f;
+            TVector4 vVelocity;
+            m_oComponents.m_pMotor->Unk17(vVelocity);
+            if (!(vVelocity.y >= -fSpeed) && m_iUnk4E4 == 1)
+                m_iUnk2B0 = 1;
+        }
+    } else {
+        m_iUnk2B0 = 0;
+    }
+}
+
+// Spawns the enemy of kind 0 at the player when it has none (fn_7F0C4380
+// returns an AEnemy: its ANTCharEntity is at 0x10) and takes control of it.
+void APlayerEntity::Unk7F0A6334()
+{
+    if (m_pUnk44C == TNULL) {
+        AEnemy *pEnemy = reinterpret_cast<AEnemy *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4380(
+            0, m_vTranslation, g_oIdentityQuat, 0, 0, TNULL, 2, TNULL, 1));
+        Unk7F0A5ACC(pEnemy);
+        m_iUnk454 = 1;
+    }
+}
+
+// Sets the player id at 0x314 and refreshes the HUD element at 0x310.
+void APlayerEntity::Unk7F0A7040(TINT a_iId)
+{
+    m_iUnk314 = a_iId;
+    reinterpret_cast<TUnk7F01D234 *>(m_iUnk310)->m_pElement->Unk7F20593C();
 }

@@ -76,8 +76,8 @@ extern TPString8 lbl_80197104 __asm__("lbl_80197104");
 extern TPString8 lbl_801971D8 __asm__("lbl_801971D8");
 // Two global pooled strings with their text (another unit builds them).
 // The animation names the knock-down handling plays (slot 140, fn_7F07C2F0).
-TPString8Static s_strRestart("restart");
-TPString8Static s_strKnockDown("knockDown");
+TPString8Static s_strANTCharEntityRestart("restart");
+TPString8Static s_strANTCharEntityKnockDown("knockDown");
 extern TPString8 lbl_801970CC __asm__("lbl_801970CC");
 extern TPString8 lbl_80197108 __asm__("lbl_80197108");
 extern TPString8 lbl_801970D4 __asm__("lbl_801970D4");
@@ -2202,8 +2202,8 @@ void ANTCharEntity::Unk7F07C2F0(TINT a_iState)
             m_pAnimD0->PlayAnimation(lbl_801972C4);
         break;
     case 11:
-        if (!m_pAnimD0->Unk7F020E64(s_strKnockDown.m_oString) && m_pAnimD0->Unk7F020C54(s_strKnockDown.m_oString) == TTRUE)
-            m_pAnimD0->PlayAnimation(s_strKnockDown.m_oString);
+        if (!m_pAnimD0->Unk7F020E64(s_strANTCharEntityKnockDown.m_oString) && m_pAnimD0->Unk7F020C54(s_strANTCharEntityKnockDown.m_oString) == TTRUE)
+            m_pAnimD0->PlayAnimation(s_strANTCharEntityKnockDown.m_oString);
         break;
     case 12:
     case 0x81:
@@ -2337,11 +2337,11 @@ void ANTCharEntity::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEn
             Unk7F084810(0x16, -1.0f);
     }
     TPooledString8 *pName = static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName.GetPtr();
-    if (pName == s_strKnockDown.m_oString.GetPtr()) {
-        reinterpret_cast<AAnimatableObject *>(a_pBreakpoint)->PlayAnimation(s_strRestart.m_oString);
+    if (pName == s_strANTCharEntityKnockDown.m_oString.GetPtr()) {
+        reinterpret_cast<AAnimatableObject *>(a_pBreakpoint)->PlayAnimation(s_strANTCharEntityRestart.m_oString);
         return;
     }
-    if (pName == s_strRestart.m_oString.GetPtr()) {
+    if (pName == s_strANTCharEntityRestart.m_oString.GetPtr()) {
         if (m_oComponents.m_pUnk14->m_iUnk10 == 0) {
             m_oComponents.m_pMotor->Unk43(1);
             m_oComponents.m_pMotor->Unk7F0BB174(1);

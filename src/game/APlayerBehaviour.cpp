@@ -459,15 +459,22 @@ void APlayerBehaviour::Unk7F0B0E4C()
     }
 }
 
-void APlayerBehaviour::Unk7F0B0F9C()
+// Slot 48: sends the owner's schedule to the end of a_pSeesaw farther from a_pEntity.
+TBOOL APlayerBehaviour::Unk7F0B0F9C(ANTWorldEntity *a_pEntity, APropSeesaw *a_pSeesaw)
 {
     if (m_iUnkF0 != 0)
-        return;
-    AAINode *pA = TNULL, *pB = TNULL;
-    TVector4 vPos = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
-    AAINode *pNode = pA;
-    AAISchedule *pSchedule = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>();
-    static_cast<APlayerSchedule *>(pSchedule)->Unk7F0B4634(pNode);
+        return TFALSE;
+    AAINode *pA;
+    AAINode *pB;
+    a_pSeesaw->Unk7F15BEA0(&pA, &pB);
+    const TVector4 &rPosition = a_pEntity->m_vTranslation;
+    TFLOAT fDistA = TVector4::DistanceSq(rPosition, pA->m_vPosition);
+    AAINode *pNode;
+    if (!(fDistA <= TVector4::DistanceSq(rPosition, pB->m_vPosition)))
+        pNode = pA;
+    else
+        pNode = pB;
+    return ((ANTWorldEntity *)m_pUnk0C)->FindComponent<APlayerSchedule>()->Unk7F0B4634(pNode);
 }
 
 TBOOL APlayerBehaviour::Unk7F0B10DC(TINT a_iUnk, void *a_pEntity)

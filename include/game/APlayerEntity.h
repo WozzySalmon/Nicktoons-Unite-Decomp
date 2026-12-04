@@ -77,7 +77,8 @@ public:
     TBOOL Unk7F0A6934(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F0A6934");
     void Unk7F09F0B0(TINT a_iUnk) __asm__("fn_7F09F0B0");
     void Unk7F0A43A4() __asm__("fn_7F0A43A4");
-    TINT Unk7F0A5ACC(void *a_pUnk) __asm__("fn_7F0A5ACC");
+    // Takes control of a_pTarget (its slot 33 with 0x8B); 1 when it did.
+    TINT Unk7F0A5ACC(ANTCharEntity *a_pTarget) __asm__("fn_7F0A5ACC");
     TINT Unk7F0A6908() __asm__("fn_7F0A6908");
 
     void Unk7F0A0190(TINT a_iUnk) __asm__("fn_7F0A0190");
@@ -115,6 +116,9 @@ public:
     // Holds the walker's chains that caught this player (TNULL: freed).
     void Unk7F0A26D0(class TUnk7F1EA950 *a_pChains) __asm__("fn_7F0A26D0");
     void Unk7F0A6334() __asm__("fn_7F0A6334");
+    void Unk7F0A30A4() __asm__("fn_7F0A30A4");
+    void Unk7F0A3124(class APropSeesaw *a_pSeesaw) __asm__("fn_7F0A3124");
+    void Unk7F0A7040(TINT a_iId) __asm__("fn_7F0A7040");
     void Unk7F0A6F44(TINT a_iUnk) __asm__("fn_7F0A6F44");
     // Both take the player only (fn_7F0A52D4 also a direction).
     TINT Unk7F0A52D4(TVector4 *a_pDirection) __asm__("fn_7F0A52D4");

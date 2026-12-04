@@ -1182,7 +1182,7 @@ TINT ADanny::Unk7F094FC0(void *a_pUnk)
     TINT iValue = m_iUnk2E4;
     if (iValue <= Unk7F0A6908())
         return 0;
-    TINT iRet = Unk7F0A5ACC(a_pUnk);
+    TINT iRet = Unk7F0A5ACC((ANTCharEntity *)a_pUnk);
     if (iRet == 1)
         m_fUnk450 = -1.0f;
     return iRet;

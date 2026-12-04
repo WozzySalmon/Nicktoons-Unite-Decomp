@@ -93,6 +93,8 @@ public:
     void Unk7F205814(TFLOAT a_fValue) __asm__("fn_7F205814");
     void Unk7F2058F4() __asm__("fn_7F2058F4");
     void Unk7F205918() __asm__("fn_7F205918");
+    // Refreshes the element from its player's id (0x4C->0x314).
+    void Unk7F20593C() __asm__("fn_7F20593C");
     TUINT8 m_aUnk4C[0xC];  // 0x4C..0x57
     TINT m_iUnk58;         // 0x58
     TUINT8 m_aUnk5C[0x8];  // 0x5C..0x63
