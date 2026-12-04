@@ -39,10 +39,18 @@ void ABoxGhost::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 }
 
+// Takes the vector by value: the call's result lands in the argument slot,
+// and the copy to a_rOut reads it with direct stack loads (a plain
+// assignment from the call reads it through a base register).
+static inline void CopyVector(TVector4 &a_rOut, TVector4 a_vValue)
+{
+    a_rOut = a_vValue;
+}
+
 void ABoxGhost::Unk7F084724(TVector4 &a_rOut)
 {
     if (m_iUnk4C4 == -1) {
-        a_rOut = Unk7F0847A8();
+        CopyVector(a_rOut, Unk7F0847A8());
     } else {
         TMatrix44 oMatrix;
         m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk4C4, oMatrix);
