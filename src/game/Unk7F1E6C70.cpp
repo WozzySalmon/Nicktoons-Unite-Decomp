@@ -55,15 +55,17 @@ void TUnk7F1E6CA0::Unk7F1E6DA4(TFLOAT a_fDelta)
     m_fUnk14 = m_fUnk14 + a_fDelta;
     if (m_fUnk10 > m_fUnk14)
         return;
+    TFLOAT fK = m_fUnk4;
+    TFLOAT fStep = m_fUnk10;
     TFLOAT fTime = m_fUnk14;
-    TFLOAT fPos = m_fUnk8;
     TFLOAT fVel = m_fUnkC;
+    TFLOAT fPos = m_fUnk8;
     do {
-        fPos = fVel * m_fUnk10 + fPos;
-        fTime -= m_fUnk10;
-        fVel -= m_fUnk4 * (fPos / m_fUnk0);
-    } while (m_fUnk10 <= fTime);
-    m_fUnk14 = fTime;
+        fPos += fVel * fStep;
+        fTime -= fStep;
+        fVel -= fK * (fPos / m_fUnk0);
+    } while (fStep <= fTime);
     m_fUnk8 = fPos;
     m_fUnkC = fVel;
+    m_fUnk14 = fTime;
 }
