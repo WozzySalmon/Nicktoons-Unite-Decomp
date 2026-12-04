@@ -12759,3 +12759,18 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   GetFraction (register choice), Unk7F1EA950 (copy loop registers),
   Unk7F087F70 Unk5 (return branch layout), Unk7F1E6C70 fn_7F1E6DA4 (an
   `fmr` copy of the limit), AWeapon fn_7F18B644 (loop guard order).
+
+## ABoxGhost, AFlyingDutchman constructors; slot 61 still open
+
+- Both constructors verify once the spine lookup and the skin call each go
+  through a `m_pAnimD0->GetModelRef()` temporary instead of a named
+  `TRef<AModelInstance>` block local.
+- Slot 61 (`Unk7F084724(TVector4 &)`) is still 75 vs 79 in both units (and the
+  unwritten `ANTCharEntity` copy, fn_7F07F8D8, has the same shape). The
+  original copies the slot-29 return value with four direct `lwz rN,off(r1)`
+  loads and shares only the last two stores with the else branch. Every form
+  tried compiles to the `addi r9,r1,8` base-register copy, which GCC then
+  tail-merges whole: `a_rOut = f()`, a named local (copy-init, direct-init or
+  assigned), `TVector4(f())`, an inline wrapper returning `f()`, a plain struct
+  without the user copy constructor, and a non-virtual call. A member-wise copy
+  gives `lfs`/`stfs` instead.
