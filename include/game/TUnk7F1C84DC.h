@@ -4,7 +4,7 @@
 #include "game/TUnk7F1CAEC0.h"
 
 // Five screens of the in-game (pause) menu, each in its own file before
-// game/AInGameMainMenuState.cpp (0x7F1C84DC-0x7F1C9FA4; every file has its
+// game/AInGameMainMenuState.cpp (0x7F1C84DC-0x7F1C9F80; every file has its
 // own "bad_alloc"). They are TUnk7F1CAEC0s; the names are the addresses of
 // their first functions. A screen passes the address of m_pSelf (0x120) as
 // its entries' callback data, so a callback gets the screen back.

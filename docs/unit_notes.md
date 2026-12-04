@@ -13523,7 +13523,7 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   0x80098CB0), so it is six files. Each of the first five holds one
   TUnk7F1CAEC0 screen and its vtable; the code ranges follow from which
   functions each vtable lists: 0x7F1C84DC, 0x7F1C86F0, 0x7F1C8B04,
-  0x7F1C9628, 0x7F1C976C, and game/AInGameMainMenuState.cpp from 0x7F1C9FA4
+  0x7F1C9628, 0x7F1C976C, and game/AInGameMainMenuState.cpp from 0x7F1C9F80
   (it has the static initialiser and the class stub's registration). The
   vtable labels were cut to 0x78 and labels added at each "bad_alloc".
 - **game/Unk7F1C84DC.cpp** and **game/Unk7F1C86F0.cpp** (Matching): screens
