@@ -124,14 +124,20 @@ public:
     TFLOAT m_fUnk7C; // 0x7C
 };
 
-// A message job (0x84 bytes): shows the locale text a_iText.
+// A message job (0x84 bytes): shows the locale text a_iText with a menu of
+// two or three answers. The first ends the operation (result 1, or -7 with
+// a_iUnk2 or a_iUnk3); the second retries (with a_iUnk3: ends with 0); the
+// third quits the game with a_bCanQuit (to the console's menu), or with
+// a_iUnk3 unmounts the card and retries.
 class TUnk7F243808 : public GCSaveLoadState {
 public:
-    TUnk7F243808(TINT a_iText, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F243808");
+    TUnk7F243808(TINT a_iText, TBOOL a_bCanQuit, TINT a_iUnk2, TINT a_iUnk3);
+    virtual ~TUnk7F243808();
+    virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime);
 
-    TINT m_iUnk78; // 0x78
-    TINT m_iUnk7C; // 0x7C
-    TINT m_iUnk80; // 0x80
+    TINT m_iUnk78;     // 0x78: a_iUnk2
+    TBOOL m_bCanQuit;  // 0x7C
+    TINT m_iUnk80;     // 0x80: a_iUnk3
 };
 
 #endif

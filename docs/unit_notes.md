@@ -13712,3 +13712,10 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   constructor uses the first. A function with no callers was dead-stripped
   after the constructor; it is written as a `TSTRIPPED` default constructor
   with a guessed body that uses the two constants in that order.
+
+## game/Unk7F243808.cpp (Matching): TUnk7F243808, the message-with-menu job
+
+- Shows a locale text with two or three answers (see the header). With
+  a_bCanQuit (TUnk7F24214C's "no room" message at start-up) the third answer
+  calls `g_oTheApp.Shutdown(TTRUE)`. The constructor's parameters go to
+  0x7C, 0x78 and 0x80 (second, third, fourth).
