@@ -2,49 +2,128 @@
 #define GAME_APARTICLESYSTEMGENERIC_H
 
 #include "toshi/Defines.h"
+#include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "toshi/TPString8.h"
+#include "toshi/T2DList.h"
+#include "game/AParticleEmitter.h"
+#include "game/AParticleEmitterType.h"
+#include "game/AParticleEmitterQuad.h"
+#include "game/AParticleEmitterMesh.h"
+#include "game/AParticleEmitterSprite.h"
 
-class AParticleEmitter;
 class AModelInstance;
-class TPString8;
+class PProperties;
 
-// A particle system: the object the particle manager makes for an effect
-// (TUnk7F21D4E8::Unk7F21D4E8). Its class is registered as
-// AParticleSystemGeneric in game/Unk7F22C4AC.cpp (0x1A0 bytes), which is
-// still a stub with its own placeholder; this declares the offsets and
-// functions other units use. The four functions are the last of that unit
-// and keep their addresses' names. The emitter in use is at 0x110; each
-// emitter's shared data (TUnk7F2346A0) points back here at its 0x0.
-class AParticleSystemGeneric {
+// The three particle-system classes of game/AParticleSystemGeneric.cpp.
+
+// The record that sets a system up (0x40 bytes): where it starts, the way
+// it points and whether it starts at once.
+class AParticleSystemCreateData : public TObject {
+    TDECLARE_CLASS();
+
 public:
-    // Returns m_pUnk110. Every caller passes an emitter name in r4; the
-    // function doesn't read it.
-    AParticleEmitter *Unk7F22CE88(const TPString8 &a_rName) __asm__("fn_7F22CE88");
-    // Makes the system follow a bone of a model (AAnimationBreakpointParticles).
-    void Unk7F22CE90(AModelInstance *a_pModel, TINT a_iBone, TBOOL a_bUnk1, TBOOL a_bUnk2) __asm__("fn_7F22CE90");
-    // Stores its first argument in the emitter data's 0x8C; when it is
-    // nonzero, stores the second at 0x190 and, unless it is 1, in the
-    // emitter data's 0x88.
-    void Unk7F22CF48(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F22CF48");
-    // Sets the emitter data's 0x84 to 1 (stops the effect).
-    void Unk7F22CF78() __asm__("fn_7F22CF78");
-    void Unk7F22CB78() __asm__("fn_7F22CB78");
-    // Sets the system up from a record of the position, direction and flag
-    // (fn_7F22CDBC; the record is AParticleSystemCreateData).
-    void Unk7F22CDBC(class AParticleSystemCreateData &a_rData) __asm__("fn_7F22CDBC"); // AWeaponBubbleWand calls it before moving the effect
+    AParticleSystemCreateData(const TVector4 &a_rcPosition, const TVector4 &a_rcDirection, TINT a_bStart);
+    virtual ~AParticleSystemCreateData();
 
-    TUINT8 m_aUnk0[0x10]; // 0x0..0xF
-    TVector4 m_vUnk10;    // 0x10: AProjectilePocketPoofer copies a vector here
-    TVector4 m_vUnk20;    // 0x20: the position (Unk7F22CE90 sets it from the bone)
-    TVector4 m_vUnk30;    // 0x30: the direction (the quad emitter turns it into Euler angles)
-    TUINT8 m_aUnk40[0x28];   // 0x40..0x67
-    TFLOAT m_fUnk68;         // 0x68
-    TUINT8 m_aUnk6C[0x3C];   // 0x6C..0xA7
-    TINT m_iUnkA8;           // 0xA8
-    TUINT8 m_aUnkAC[0x30];   // 0xAC..0xDB
-    TUINT32 m_uUnkDC;     // 0xDC: bit 4 is read by AProjectileGhostFist
-    TUINT8 m_aUnkE0[0x30]; // 0xE0..0x10F
-    AParticleEmitter *m_pUnk110; // 0x110: the emitter in use
+    TUINT8 m_aUnk04[0xC];  // 0x4
+    TVector4 m_vPosition;  // 0x10
+    TVector4 m_vDirection; // 0x20
+    TINT m_bStart;         // 0x30: 1: AParticleSystemGeneric::Init starts the system
+    TUINT8 m_aUnk34[0xC];  // 0x34
+};
+
+class AParticleSystemGeneric;
+
+// A "ParticleSystemType" effect's type (0x120 bytes): its name, the system
+// class it makes and the emitter type its systems share.
+class AParticleSystemType : public TObject, public T2DList<AParticleSystemType>::Node {
+    TDECLARE_CLASS();
+
+public:
+    AParticleSystemType();
+    virtual ~AParticleSystemType();
+
+    // Reads the "Name", "NumToPool" and "EmitterType" properties.
+    // (Not matched yet: the original tests the property iterator through a
+    // TBOOL compare and keeps the class name copy's address.)
+    void Create(const PProperties *a_pProperties) __asm__("fn_7F22C758");
+    // Counts a system made from the type.
+    void AddSystem(AParticleSystemGeneric *a_pSystem);
+    void CreateEmitterType(const PProperties *a_pProperties);
+
+    TUINT8 m_aUnk0C[0x4];                // 0xC
+    TPString8 m_strName;                 // 0x10
+    const TClass *m_pSystemClass;             // 0x14: AParticleSystemGeneric or a class derived from it
+    TINT m_iUnk18;                       // 0x18
+    TINT m_iNumSystems;                  // 0x1C
+    AParticleEmitterType m_oEmitterType; // 0x20
+    TINT m_iNumToPool;                   // 0x110
+    TUINT8 m_aUnk114[0xC];               // 0x114
+};
+
+// A particle system (0x1A0 bytes): the object the particle manager makes for
+// an effect (TUnk7F21D4E8::Unk7F21D4E8). It holds one emitter of each kind
+// and uses the one its type's emitter type names; the emitter's shared data
+// (TUnk7F2346A0) points back here at its 0x0.
+class AParticleSystemGeneric : public TObject, public T2DList<AParticleSystemGeneric>::Node {
+    TDECLARE_CLASS();
+
+public:
+    AParticleSystemGeneric();
+    virtual ~AParticleSystemGeneric();
+
+    void SetOwner(void *a_pOwner);
+    // Picks and sets up the emitter of the type (m_pType) at the record's
+    // position and direction.
+    void Init(AParticleSystemCreateData *a_pData);
+    void Start();
+    // Stops the emitter (slot 5) and the system.
+    void Stop();
+    void Reset();
+    // Follows the bone (if any), updates the emitter and stops the system
+    // once the emitter is done.
+    // (Not matched yet, as AttachToBone.)
+    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F22CC2C");
+    void Render();
+    // Moves the system to the record's position and direction and restarts
+    // the emitter (AWeaponBubbleWand calls it before moving the effect).
+    void Restart(AParticleSystemCreateData &a_rData);
+    // Returns m_pEmitter. Every caller passes an emitter name; the function
+    // doesn't read it.
+    AParticleEmitter *GetEmitter(const TPString8 &a_rName);
+    // Makes the system follow a bone of a model (AAnimationBreakpointParticles):
+    // its position, its direction or both. Returns TTRUE.
+    // (Not matched yet: two registers of the bone vector copies are swapped.)
+    TBOOL AttachToBone(AModelInstance *a_pModel, TINT a_iBone, TBOOL a_bPosition, TBOOL a_bDirection)
+        __asm__("fn_7F22CE90");
+    // Stores its first argument in the emitter data's 0x8C; when it is
+    // zero, stores the second at 0x190 and, when that is 1, in the emitter
+    // data's 0x88.
+    void Unk7F22CF48(TINT a_iUnk1, TINT a_iUnk2);
+    // Sets the emitter data's 0x84 to 1 (stops the effect).
+    void Unk7F22CF78();
+
+    void *m_pOwner;                        // 0xC: the effect that owns it
+    AParticleSystemType *m_pType;          // 0x10
+    TUINT8 m_aUnk14[0xC];                  // 0x14
+    TVector4 m_vPosition;                  // 0x20
+    TVector4 m_vDirection;                 // 0x30: the quad emitter turns it into Euler angles
+    TUnk7F2346A0 m_oEmitterData;           // 0x40
+    TUINT8 m_aUnk10C[0x4];                 // 0x10C
+    AParticleEmitter *m_pEmitter;          // 0x110: the emitter in use
+    AParticleEmitterQuad m_oQuadEmitter;   // 0x114
+    AParticleEmitterMesh m_oMeshEmitter;   // 0x134
+    AParticleEmitterSprite m_oSpriteEmitter; // 0x154
+    TINT m_bRunning;                       // 0x174
+    TINT m_bUnk178;                        // 0x178: the type has systems to pool
+    TINT m_bFinished;                      // 0x17C: Update's emitter is done
+    AModelInstance *m_pModel;              // 0x180: the model followed
+    TINT m_iBone;                          // 0x184
+    TBOOL m_bFollowPosition;               // 0x188
+    TBOOL m_bFollowDirection;              // 0x18C
+    TINT m_iUnk190;                        // 0x190
+    TUINT8 m_aUnk194[0xC];                 // 0x194
 };
 
 #endif

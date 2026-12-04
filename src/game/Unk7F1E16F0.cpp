@@ -53,7 +53,7 @@ void TUnk7F1E16F0::Unk7F1E1740()
         AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
             lbl_8019706C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pSystem)
-            lbl_80195D68 = pSystem->Unk7F22CE88(lbl_8019706C);
+            lbl_80195D68 = pSystem->GetEmitter(lbl_8019706C);
     }
 
     if (lbl_80195D68) {

@@ -74,7 +74,7 @@ void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
 
     if (bHit == TTRUE) {
         if (m_pUnk64 != TNULL) {
-            m_pUnk64->m_pUnkC->m_pUnk0->m_vUnk20 = vHit;
+            m_pUnk64->m_pUnkC->m_pUnk0->m_vPosition = vHit;
             m_fUnk68 = m_pUnk64->m_pUnkC->m_pUnk4->m_fUnk1C * a_fDeltaTime + m_fUnk68;
             TINT iCount = (TINT)m_fUnk68;
             if (iCount > 0) {
@@ -141,7 +141,7 @@ void AProjectileCleft::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
     AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196ED4, a_rUnk10, TVector4::VEC_NEGY, TTRUE);
     if (pEffect != TNULL) {
-        m_pUnk64 = ((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(lbl_80196ED4);
+        m_pUnk64 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196ED4);
         m_fUnk68 = 0.0f;
         m_iUnk570 = 0;
         for (TINT i = 0; i <= 0x13; i++)

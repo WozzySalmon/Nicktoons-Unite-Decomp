@@ -38,7 +38,7 @@ void TUnk7F1E6E18::Unk7F1E6F14()
     AParticleSystemGeneric *pSystem = lbl_80195DF0->Unk7F21D4E8(
         m_strUnk00, *(const TVector4 *)&m_oUnk10.m_f41, TVector4::VEC_NEGY, TTRUE);
     if (pSystem) {
-        AParticleEmitter *pEmitter = pSystem->Unk7F22CE88(m_strUnk00);
+        AParticleEmitter *pEmitter = pSystem->GetEmitter(m_strUnk00);
         TFLOAT fStep = lbl_801984D0 / (TFLOAT)(TUINT)m_iUnk4;
         for (TUINT i = 0; i < (TUINT)m_iUnk4; i++) {
             AParticle *pParticle = pEmitter->Unk7F233D80();

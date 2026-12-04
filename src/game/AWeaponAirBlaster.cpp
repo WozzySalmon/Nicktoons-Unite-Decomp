@@ -103,7 +103,7 @@ void AWeaponAirBlaster::Unk7F18C154()
     m_pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196E20, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (m_pEffect) {
-        AParticleEmitter *pObjects = m_pEffect->Unk7F22CE88(lbl_80196E20);
+        AParticleEmitter *pObjects = m_pEffect->GetEmitter(lbl_80196E20);
         for (TINT i = 0; i < 3; i++) {
             AParticle *pParticle = pObjects->Unk7F233D80();
             if (pParticle) {

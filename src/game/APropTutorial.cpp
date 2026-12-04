@@ -67,7 +67,7 @@ void APropTutorial::Unk7F082814(TBOOL a_bOn)
                 AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                     lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pEffect)
-                    ms_pUnk80195BB8 = pEffect->Unk7F22CE88(lbl_80196F40);
+                    ms_pUnk80195BB8 = pEffect->GetEmitter(lbl_80196F40);
             }
             if (ms_pUnk80195BB8) {
                 ms_iUnkBBC++;

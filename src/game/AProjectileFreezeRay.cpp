@@ -116,7 +116,7 @@ void AProjectileFreezeRay::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
 
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FF8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (pEffect != TNULL) {
-        m_pUnk68 = ((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(lbl_80196FF8);
+        m_pUnk68 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196FF8);
     }
     m_iUnk6C = 0;
     m_iUnk470 = 0;

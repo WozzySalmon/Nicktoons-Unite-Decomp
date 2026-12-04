@@ -8,6 +8,7 @@
 #include "toshi/TMath.h"
 #include "game/AParticleEmitLine.h"
 #include "game/AParticleEmitter.h"
+#include "game/AParticleSystemGeneric.h"
 #include "toshi/PPropertyReader.h"
 #include "game/ARandom.h"
 #include "toshi/TMatrix44.h"
@@ -92,6 +93,6 @@ void AParticleEmitLine::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
     TFLOAT fDiff = fWidth - fMin;
     TFLOAT fOffset = fMin + fDiff * pRandom->GetFloat();
     TVector4 vOffset = vLineDirection * fOffset;
-    TVector4 vPosition = a_pEmitter->m_pUnkC->m_pUnk0->m_vUnk20 + vOffset;
+    TVector4 vPosition = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition + vOffset;
     *a_pPosition = vPosition;
 }

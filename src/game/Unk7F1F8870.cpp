@@ -146,7 +146,7 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
                     m_aoModels[i]->Unk7F05BEC0(vPosition);
             }
             if (m_apSystems[0])
-                m_apSystems[0]->m_vUnk20 = vPosition;
+                m_apSystems[0]->m_vPosition = vPosition;
             m_fTime += a_fDeltaTime;
         }
         break;
@@ -156,7 +156,7 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
             Unk7F1F9684();
             return;
         }
-        m_pEmitter->m_pUnkC->m_pUnk0->m_vUnk20 = m_pOwner->m_vTranslation;
+        m_pEmitter->m_pUnkC->m_pUnk0->m_vPosition = m_pOwner->m_vTranslation;
         TFLOAT fAlpha = 0.0f;
         TFLOAT fSize = 0.0f;
         m_fTime += a_fDeltaTime;
@@ -300,12 +300,12 @@ void TUnk7F1F8870::Unk7F1F9978(const TPString8 *a_pName1, const TPString8 *a_pNa
     if (a_pName1 != TNULL) {
         AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(*a_pName1, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pSystem)
-            m_pEmitter = pSystem->Unk7F22CE88(*a_pName1);
+            m_pEmitter = pSystem->GetEmitter(*a_pName1);
     }
     if (a_pName2 != TNULL) {
         AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(*a_pName2, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pSystem)
-            pEmitter = pSystem->Unk7F22CE88(*a_pName2);
+            pEmitter = pSystem->GetEmitter(*a_pName2);
         if (pEmitter) {
             TUnk7F1E8F14 *pEffect = &m_aoEffects[0];
             AParticle *pParticle = pEmitter->Unk7F233D80();
@@ -320,7 +320,7 @@ void TUnk7F1F8870::Unk7F1F9978(const TPString8 *a_pName1, const TPString8 *a_pNa
     if (a_pName3 != TNULL) {
         AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(*a_pName3, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pSystem)
-            pEmitter = pSystem->Unk7F22CE88(*a_pName3);
+            pEmitter = pSystem->GetEmitter(*a_pName3);
         if (pEmitter) {
             TUnk7F1E8F14 *pEffect = &m_aoEffects[1];
             AParticle *pParticle = pEmitter->Unk7F233D80();

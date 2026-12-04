@@ -148,7 +148,7 @@ void AProjectileAirBlastGrenade::Unk7F178AD0(TFLOAT a_fDeltaTime)
 
     if (m_pUnkC4) {
         AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)m_pUnkC4;
-        pEffect->m_vUnk20 = m_vUnk10;
+        pEffect->m_vPosition = m_vUnk10;
     }
 
     TFLOAT fScale = m_oRef40->Unk7F05C5B8();

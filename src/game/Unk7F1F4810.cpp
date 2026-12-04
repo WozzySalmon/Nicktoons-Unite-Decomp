@@ -38,7 +38,7 @@ void TUnk7F1F4810::Unk7F1ED9E0(const TVector4 &a_rcPosition, TVector4 *a_pUnk, v
     void *pEffect = lbl_80195DF0->Unk7F21D4E8(s_strStarsShieldImpact.m_oString, TVector4::VEC_ZERO,
                                               TVector4::VEC_NEGY, TTRUE);
     if (pEffect)
-        m_pUnk44 = ((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(s_strStarsShieldImpact.m_oString);
+        m_pUnk44 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(s_strStarsShieldImpact.m_oString);
 }
 
 void TUnk7F1F4810::Unk7F1EDC80()

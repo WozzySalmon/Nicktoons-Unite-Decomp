@@ -57,7 +57,7 @@ void TUnk7F1E52B8::Unk7F1E53A8()
 void TUnk7F1E52B8::Unk7F1E5410(const TVector4 &a_rPosition)
 {
     if (m_pEffect1)
-        m_pEffect1->m_vUnk20 = a_rPosition;
+        m_pEffect1->m_vPosition = a_rPosition;
     if (m_pEffect2)
-        m_pEffect2->m_vUnk20 = a_rPosition;
+        m_pEffect2->m_vPosition = a_rPosition;
 }

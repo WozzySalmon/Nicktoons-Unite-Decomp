@@ -107,7 +107,7 @@ void ADripEmitter::Unk7F1229B4()
         void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strType,
             TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
         if (pEffect)
-            m_pEffect = ((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(m_strType);
+            m_pEffect = ((AParticleSystemGeneric *)pEffect)->GetEmitter(m_strType);
         if (!m_pEffect)
             return;
     }

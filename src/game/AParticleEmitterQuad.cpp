@@ -50,12 +50,12 @@ AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
     if (pStrategy) {
         pStrategy->Unk5(this, &vDirection, &vPosition);
     } else {
-        vPosition = m_pUnkC->m_pUnk0->m_vUnk20;
+        vPosition = m_pUnkC->m_pUnk0->m_vPosition;
         vDirection = m_pUnkC->m_vUnk90;
     }
 
     if (m_pUnkC->m_pUnk4->m_uiUnkDC & 0x10) {
-        const TVector4 &rOrigin = m_pUnkC->m_pUnk0->m_vUnk20;
+        const TVector4 &rOrigin = m_pUnkC->m_pUnk0->m_vPosition;
         vPosition.x -= rOrigin.x;
         vPosition.y -= rOrigin.y;
         vPosition.z -= rOrigin.z;
@@ -151,7 +151,7 @@ AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
 
     // The quad's remaining data: an orthonormal basis around the emitter's
     // direction, turned into the Euler angles the particle renders with.
-    TVector4 vDir = m_pUnkC->m_pUnk0->m_vUnk30;
+    TVector4 vDir = m_pUnkC->m_pUnk0->m_vDirection;
     TVector4 vUp = TVector4::VEC_NEGY;
     if (lbl_801984E8 >= TMath::Abs(vDir.Unk7F299154(TVector4::VEC_NEGY)))
         vUp = TVector4::VEC_POSZ;
@@ -203,7 +203,7 @@ TINT AParticleEmitterQuad::Unk10(AParticle *a_pParticle, void *a_pUnused, TVecto
 {
     TVector4 vPosition = a_pParticle->m_vUnk10;
     if (m_pUnkC->m_pUnk4->m_uiUnkDC & 0x10) {
-        const TVector4 &rOrigin = m_pUnkC->m_pUnk0->m_vUnk20;
+        const TVector4 &rOrigin = m_pUnkC->m_pUnk0->m_vPosition;
         vPosition.x += rOrigin.x;
         vPosition.y += rOrigin.y;
         vPosition.z += rOrigin.z;

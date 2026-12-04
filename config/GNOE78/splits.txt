@@ -3471,7 +3471,7 @@ game/AParticle.cpp:
 	.bss        start:0x8012D574 end:0x8012D5A4
 	.sbss       start:0x80197518 end:0x8019751C align:4
 
-game/Unk7F22C4AC.cpp:
+game/AParticleSystemGeneric.cpp:
 	.vmtext     start:0x7F22C4AC end:0x7F22D138
 	.ctors      start:0x7F31503C end:0x7F315040
 	.dtors      start:0x7F3158E8 end:0x7F3158EC

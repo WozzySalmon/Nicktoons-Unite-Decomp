@@ -7,6 +7,7 @@
 #include "toshi/TTextureFactory.h"
 #include "game/AParticleEmitBox.h"
 #include "game/AParticleEmitter.h"
+#include "game/AParticleSystemGeneric.h"
 #include "toshi/PPropertyReader.h"
 #include "game/ARandom.h"
 #include "toshi/TMatrix44.h"
@@ -71,7 +72,7 @@ void AParticleEmitBox::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection
     TVector4 vResult;
     TVector4 vScaled;
 
-    *a_pPosition = a_pEmitter->m_pUnkC->m_pUnk0->m_vUnk20;
+    *a_pPosition = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition;
 
     {
         TFLOAT fMin = -m_fUnk4;
@@ -96,10 +97,10 @@ void AParticleEmitBox::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection
     }
 
     if (m_iUnk18 == 1) {
-        if (TVector4::DistanceSq(*a_pPosition, a_pEmitter->m_pUnkC->m_pUnk0->m_vUnk20) == 0.0f) {
+        if (TVector4::DistanceSq(*a_pPosition, a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition) == 0.0f) {
             *a_pDirection = vVelocity;
         } else {
-            vResult = *a_pPosition - a_pEmitter->m_pUnkC->m_pUnk0->m_vUnk20;
+            vResult = *a_pPosition - a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition;
             *a_pDirection = vResult;
             a_pDirection->Normalise();
         }

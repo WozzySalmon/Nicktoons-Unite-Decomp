@@ -106,8 +106,8 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
             m_aModel50[1]->m_vUnk20 = TVector4(fScale, fScale, fScale, 1.0f);
         }
         if (m_pUnk74) {
-            m_pUnk74->m_vUnk20 = m_vUnk10;
-            m_pUnk74->m_vUnk30 = m_vUnk20;
+            m_pUnk74->m_vPosition = m_vUnk10;
+            m_pUnk74->m_vDirection = m_vUnk20;
         }
         m_oUnk78.Unk7F1E18F0();
 

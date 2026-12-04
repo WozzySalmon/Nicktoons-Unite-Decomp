@@ -32,6 +32,9 @@ public:
 
     // Reads the type's properties and makes its affectors (fn_7F231638).
     void Unk7F231638(const PProperties *a_pProperties) __asm__("fn_7F231638");
+    // Called by the "ParticleSystemType" list node's second slot
+    // (game/Unk7F21FFD0.cpp).
+    void Unk7F232300() __asm__("fn_7F232300");
 
     void *m_pUnkC;     // 0x0C
     TINT m_iUnk10;     // 0x10: an index from TUnk7F21D4E8::Unk7F21D230

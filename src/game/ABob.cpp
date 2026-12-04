@@ -1066,7 +1066,7 @@ void ABob::Unk7F08E640(TINT a_iSoaked)
         Unk7F0803DC(2);
         AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
             lbl_80196F3C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
-        m_pUnk594 = pSystem ? pSystem->Unk7F22CE88(lbl_80196F3C) : TNULL;
+        m_pUnk594 = pSystem ? pSystem->GetEmitter(lbl_80196F3C) : TNULL;
         Unk7F08DCC4();
     }
     Unk7F084810(2, -1.0f);

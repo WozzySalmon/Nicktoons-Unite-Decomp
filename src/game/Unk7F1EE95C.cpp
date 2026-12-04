@@ -36,7 +36,7 @@ void TUnk7F1EE95C::Unk7F1ED9E0(const TVector4 &a_rcPosition, TVector4 *a_pUnk, v
     m_fUnk60 = 0.0f;
     void *pEffect = lbl_80195DF0->Unk7F21D4E8(lbl_8019725C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (pEffect)
-        m_pUnk44 = ((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(lbl_8019725C);
+        m_pUnk44 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_8019725C);
 }
 
 void TUnk7F1EE95C::Unk7F1EDC80()

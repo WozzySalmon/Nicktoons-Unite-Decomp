@@ -82,7 +82,7 @@ void AProjectileCrockerSeekerMissile::Unk05(const TVector4 &a_rUnk10, const TVec
     m_pUnk60 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196EF4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk60) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk60)->Unk7F22CE88(lbl_80196EF4);
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk60)->GetEmitter(lbl_80196EF4);
         m_pUnk68 = pObj->Unk7F233D80();
         if (m_pUnk68) {
             m_pUnk68->m_fUnk5C = 1.0f;
@@ -109,7 +109,7 @@ void AProjectileCrockerSeekerMissile::Unk03(TFLOAT a_fDeltaTime)
     AProjectile::Unk03(a_fDeltaTime);
 
     if (m_pUnk64) {
-        m_pUnk64->m_vUnk20 = m_vUnk10;
+        m_pUnk64->m_vPosition = m_vUnk10;
     }
     if (m_pUnk68) {
         m_pUnk68->m_vUnk10 = m_vUnk10;

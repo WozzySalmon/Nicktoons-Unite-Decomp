@@ -81,10 +81,10 @@ void AProjectileGhostFist::Unk7F1842F0(void *a_pEntity, TINT a_iUnk1, TINT a_iUn
     }
     if (a_iUnk2)
         m_pUnkD4 = (TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
-            lbl_80197054, m_vUnkC0, TVector4::VEC_NEGY, TTRUE))->Unk7F22CE88(lbl_80197050);
+            lbl_80197054, m_vUnkC0, TVector4::VEC_NEGY, TTRUE))->GetEmitter(lbl_80197050);
     else
         m_pUnkD4 = (TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
-            lbl_80197050, m_vUnkC0, TVector4::VEC_NEGY, TTRUE))->Unk7F22CE88(lbl_80197050);
+            lbl_80197050, m_vUnkC0, TVector4::VEC_NEGY, TTRUE))->GetEmitter(lbl_80197050);
 }
 
 void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)

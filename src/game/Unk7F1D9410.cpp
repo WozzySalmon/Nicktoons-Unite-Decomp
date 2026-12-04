@@ -207,13 +207,13 @@ void TUnk7F1D9754::Unk7F1D9898(TINT a_iKey, TINT a_iRow, TINT a_bUnk)
                 AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                     aNames[a_iRow], TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pSystem != TNULL)
-                    m_apUnk04[a_iRow] = pSystem->Unk7F22CE88(aNames[a_iRow]);
+                    m_apUnk04[a_iRow] = pSystem->GetEmitter(aNames[a_iRow]);
             }
             if (m_pUnk14 == TNULL) {
                 AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                     lbl_80196FAC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pSystem != TNULL)
-                    m_pUnk14 = pSystem->Unk7F22CE88(lbl_80196FAC);
+                    m_pUnk14 = pSystem->GetEmitter(lbl_80196FAC);
             }
             if (m_apUnk04[a_iRow] != TNULL && m_pUnk14 != TNULL) {
                 AParticle *pUnk1;
@@ -484,20 +484,20 @@ void TUnk7F1DAB10::SetPosition(const TVector4 &a_rPosition)
     if (m_pParticle != TNULL)
         m_pParticle->m_vUnk10 = a_rPosition;
     if (m_pSystem2 != TNULL)
-        m_pSystem2->m_vUnk20 = a_rPosition;
+        m_pSystem2->m_vPosition = a_rPosition;
 }
 
 void TUnk7F1DAB10::SetDirection(const TVector4 &a_rDirection)
 {
     if (m_pSystem2 != TNULL)
-        m_pSystem2->m_vUnk30 = a_rDirection;
+        m_pSystem2->m_vDirection = a_rDirection;
 }
 
 void TUnk7F1DAB10::Init(const TVector4 &a_rPosition, const TVector4 &a_rDirection, TINT a_iMode)
 {
     m_pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_oName1, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pSystem != TNULL) {
-        AParticleEmitter *pEmitter = m_pSystem->Unk7F22CE88(m_oName1);
+        AParticleEmitter *pEmitter = m_pSystem->GetEmitter(m_oName1);
         if (a_iMode == 1) {
             AParticleEmitterType *pType = pEmitter->m_pUnkC->m_pUnk4;
             m_fMin = pType->m_fUnk64;
@@ -1107,9 +1107,9 @@ void TUnk7F1DC898Beam::Unk7F1DD960()
     AParticleSystemGeneric *pSystem74 = m_pSystem74;
     vPosition.w += -0.02f;
     if (pSystem74 != TNULL)
-        pSystem74->m_vUnk20 = vPosition;
+        pSystem74->m_vPosition = vPosition;
     if (m_pSystem78 != TNULL)
-        m_pSystem78->m_vUnk20 = vPosition;
+        m_pSystem78->m_vPosition = vPosition;
 }
 
 void TUnk7F1DC898Beam::Unk7F1DDA30()
@@ -1155,7 +1155,7 @@ void TUnk7F1DF694::Unk7F1DF754(TINT a_iSlot, ANTWorldEntity *a_pEntity, TINT a_i
         if (m_pEmitter == TNULL) {
             AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                 lbl_801971F4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
-            m_pEmitter = pSystem->Unk7F22CE88(lbl_801971F4);
+            m_pEmitter = pSystem->GetEmitter(lbl_801971F4);
         }
         pParticle = m_pEmitter->Unk7F233D80();
         pSlot->m_pParticle = pParticle;

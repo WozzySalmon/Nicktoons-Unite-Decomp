@@ -33,7 +33,7 @@ void TUnk80195D50::Unk7F1E0B30(ANTCharEntity *a_pEntity, TINT a_iUnk, TVector4 *
         AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
             aNames[a_iKind], TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pSystem)
-            m_apEmitters[a_iKind] = pSystem->Unk7F22CE88(aNames[a_iKind]);
+            m_apEmitters[a_iKind] = pSystem->GetEmitter(aNames[a_iKind]);
     }
     if (m_apEmitters[a_iKind] == TNULL)
         return;

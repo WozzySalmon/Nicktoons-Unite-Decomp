@@ -33,7 +33,7 @@ void TUnk7F1E37D8::Unk7F1E382C(const TVector4 &a_rVec)
     m_iUnk34 = 1;
     AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strName, TVector4::VEC_ZERO, a_rVec, TTRUE);
     if (pSystem) {
-        m_pEmitter = pSystem->Unk7F22CE88(m_strName);
+        m_pEmitter = pSystem->GetEmitter(m_strName);
         m_pEmitter->m_pUnkC->m_vUnk90 = a_rVec;
 
         AffectorVector &rAffectors = m_pEmitter->m_pUnkC->m_pUnk4->m_oAffectors;

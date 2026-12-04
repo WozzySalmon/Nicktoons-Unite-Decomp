@@ -25,7 +25,7 @@ TUnk7F1F8380 *TUnk80195D88::Unk7F1F85B4(ANTWorldEntity *a_pEntity, TFLOAT a_fVal
             if (m_pEmitter == TNULL) {
                 AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197148, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pSystem)
-                    m_pEmitter = pSystem->Unk7F22CE88(lbl_80197148);
+                    m_pEmitter = pSystem->GetEmitter(lbl_80197148);
             }
             if (m_pEmitter != TNULL) {
                 AParticle *pParticle = m_pEmitter->Unk7F233D80();

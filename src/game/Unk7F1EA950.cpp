@@ -94,7 +94,7 @@ void TUnk7F1EA950::Unk7F1EAA50(TFLOAT a_fDeltaTime)
                 AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                     lbl_801972D0, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pSystem)
-                    lbl_80195D80 = pSystem->Unk7F22CE88(lbl_801972D0);
+                    lbl_80195D80 = pSystem->GetEmitter(lbl_801972D0);
             }
             if (lbl_80195D80 != TNULL) {
                 for (TINT j = 0; j < 3; j++) {

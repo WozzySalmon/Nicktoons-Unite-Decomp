@@ -196,7 +196,7 @@ void AProjectileDoomsdayLaser::Unk05(const TVector4 &a_rUnk10, const TVector4 &a
     {
         AParticleSystemGeneric *pEffect = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F20, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE));
         if (pEffect) {
-            m_pUnk4C = pEffect->Unk7F22CE88(lbl_80196F20);
+            m_pUnk4C = pEffect->GetEmitter(lbl_80196F20);
         }
     }
 

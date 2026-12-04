@@ -45,7 +45,7 @@ void ACrystalCentre::Unk7F1FB784(const TVector4 &a_rUnk1, const TVector4 &a_rUnk
     AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196FFC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect != 0) {
-        m_pUnk1E4 = pEffect->Unk7F22CE88(lbl_80196FFC);
+        m_pUnk1E4 = pEffect->GetEmitter(lbl_80196FFC);
         AParticle *pObj = m_pUnk1E4->Unk7F233D80();
         if (pObj != 0) {
             TVector4 v = a_rUnk1;

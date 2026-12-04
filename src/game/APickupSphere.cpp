@@ -88,7 +88,7 @@ void APickupSphere::Unk7F142384()
                     m_iUnk234 = 0;
                     return;
                 }
-                lbl_80195BC8 = pEffect->Unk7F22CE88(lbl_80196F40);
+                lbl_80195BC8 = pEffect->GetEmitter(lbl_80196F40);
             }
             lbl_80195BCC++;
             AParticle *pParticle = lbl_80195BC8->Unk7F233D80();
@@ -211,7 +211,7 @@ void APickupSphere::Unk7F082814(TBOOL a_bOn)
                     lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pEffect == TNULL)
                     return;
-                lbl_80195BC8 = pEffect->Unk7F22CE88(lbl_80196F40);
+                lbl_80195BC8 = pEffect->GetEmitter(lbl_80196F40);
             }
             lbl_80195BCC++;
             AParticle *pParticle = lbl_80195BC8->Unk7F233D80();
@@ -274,7 +274,7 @@ void APickupSphere::Unk7F142E48(TINT a_iUnk)
                     lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pEffect == TNULL)
                     return;
-                lbl_80195BC8 = pEffect->Unk7F22CE88(lbl_80196F40);
+                lbl_80195BC8 = pEffect->GetEmitter(lbl_80196F40);
             }
             lbl_80195BCC++;
             AParticle *pParticle = lbl_80195BC8->Unk7F233D80();

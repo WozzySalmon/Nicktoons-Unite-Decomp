@@ -13065,3 +13065,27 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
 - TUnk7F021524 (include/game/TUnk7F021524.h) is this class seen through its
   private model ref; its Unk7F021188 was removed and callers use
   AAnimatableObject's.
+
+## game/AParticleSystemGeneric.cpp (was game/Unk7F22C4AC.cpp)
+
+- AParticleSystemCreateData (0x40), AParticleSystemType (the
+  "ParticleSystemType" effect type, 0x120) and AParticleSystemGeneric (0x1A0)
+  in include/game/AParticleSystemGeneric.h. Barnyard's particle system is a
+  different design, so the names come from the class names, the property
+  names (`"Name"`, `"NumToPool"`, `"EmitterType"`) and the code. 18 of 21
+  functions match (NonMatching).
+- The system holds a quad, a mesh and a sprite emitter by value at 0x114,
+  0x134 and 0x154 and points m_pEmitter (0x110) at the one whose TClass the
+  type's emitter type names (AParticleEmitterType::m_pUnkC). The emitter data
+  (TUnk7F2346A0, constructor fn_7F232644) is at 0x40, so 0x10 is the type
+  pointer, not a vector: AProjectileFlare's stores to "0x10" were the
+  position at 0x20.
+- Init reads the particle limit `lbl_80195DFC` into a local before the
+  emitter's slot 8 call (read after the call otherwise).
+- **Not matched:** Create (the property loop's `!=` is tested as a TBOOL,
+  as T2SList's iterator does, but adding that operator to TDList's iterator
+  makes the existing iterator compares ambiguous; the class-name copy also
+  keeps its address in a register), Update and AttachToBone (r7/r8 swapped in
+  the two bone vector copies).
+- .rodata 0x800A6468-0x800A65A0: "bad_alloc", TRenderName.h's strings,
+  TTextureFactory.h's two names, the three vtables and the class names.

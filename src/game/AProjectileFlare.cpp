@@ -62,7 +62,7 @@ void AProjectileFlare::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
     m_pUnk48 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk48) {
-        m_pUnk44 = (AParticle *)((AParticleSystemGeneric *)m_pUnk48)->Unk7F22CE88(lbl_80196F94)->Unk7F233D80();
+        m_pUnk44 = (AParticle *)((AParticleSystemGeneric *)m_pUnk48)->GetEmitter(lbl_80196F94)->Unk7F233D80();
         if (m_pUnk44) {
             m_pUnk44->m_vUnk10 = a_rUnk10;
             m_pUnk44->m_fUnk5C = 1.5625f;
@@ -123,11 +123,11 @@ void AProjectileFlare::Unk03(TFLOAT a_fDeltaTime)
             m_pUnk44->m_vUnk10 = m_vUnk60;
         }
         if (m_pUnk4C) {
-            m_pUnk4C->m_vUnk10 = m_vUnk60;
-            m_pUnk4C->m_vUnk30 = vDirection;
+            m_pUnk4C->m_vPosition = m_vUnk60;
+            m_pUnk4C->m_vDirection = vDirection;
         }
         if (m_pUnk50) {
-            m_pUnk50->m_vUnk10 = m_vUnk60;
+            m_pUnk50->m_vPosition = m_vUnk60;
         }
 
         m_oUnk88.Unk7F1E18F0();

@@ -191,7 +191,7 @@ void AProjectilePlanktonPulseGrenade::Unk03(TFLOAT a_fDeltaTime)
         AProjectile::Unk03(a_fDeltaTime);
 
         if (m_pUnk5C)
-            m_pUnk5C->m_vUnk20 = m_vUnk10;
+            m_pUnk5C->m_vPosition = m_vUnk10;
 
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
         TINT iMask = -0x294;

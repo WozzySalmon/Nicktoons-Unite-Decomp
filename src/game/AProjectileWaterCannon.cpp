@@ -50,8 +50,8 @@ void AProjectileWaterCannon::Unk03(TFLOAT a_fDeltaTime)
         AProjectile::Unk03(a_fDeltaTime);
 
         if (m_pUnk44) {
-            m_pUnk44->m_vUnk20 = vStart;
-            m_pUnk44->m_vUnk30 = vDirection;
+            m_pUnk44->m_vPosition = vStart;
+            m_pUnk44->m_vDirection = vDirection;
         }
 
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);

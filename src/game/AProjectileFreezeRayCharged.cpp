@@ -151,7 +151,7 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
     AProjectile::Unk03(a_fDeltaTime);
 
     if (m_pUnkD0)
-        m_pUnkD0->m_vUnk20 = m_vUnk10;
+        m_pUnkD0->m_vPosition = m_vUnk10;
 
     m_oRef40->Unk7F05BEC0(m_vUnk10);
     m_oRef44->Unk7F05BEC0(m_vUnk10);

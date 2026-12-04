@@ -170,7 +170,7 @@ void AFairy::Unk7F082814(TBOOL a_bOn)
             void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                 lbl_80197258, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
             if (pEffect) {
-                m_pUnk188 = ((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(lbl_80197258);
+                m_pUnk188 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197258);
             }
         }
     } else {

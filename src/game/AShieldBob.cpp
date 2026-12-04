@@ -176,7 +176,7 @@ void AShieldBob::Unk7F1ECAC4()
     refModel->Unk7F05C5A0(0.2f);
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EA4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect != TNULL)
-        m_pUnk18C = ((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(lbl_80196EA4);
+        m_pUnk18C = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196EA4);
 }
 
 
@@ -262,7 +262,7 @@ void AShieldBob::Unk7F1ECD24(const TVector4 &a_rcPosition, const TVector4 &a_rcD
     AShield::Unk7F1ECD24(a_rcPosition, a_rcDirection);
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971FC, a_rcPosition, a_rcDirection, 1);
     if (pEffect != TNULL) {
-        AParticleEmitter *pEmitter = ((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(lbl_801971FC);
+        AParticleEmitter *pEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_801971FC);
         pEmitter->Unk7F233DBC(pEmitter->m_pUnkC->m_pUnk4->m_iUnkA8);
     }
 }

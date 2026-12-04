@@ -84,7 +84,7 @@ void AWeaponWaterSpray::Unk7F19CAD4(TBOOL a_bUnk)
                                                          TVector4::VEC_NEGY, 1);
     if (pEffect) {
         AParticleSystemGeneric *pObject = (AParticleSystemGeneric *)pEffect;
-        m_pUnk10 = pObject->Unk7F22CE88(lbl_801972EC);
+        m_pUnk10 = pObject->GetEmitter(lbl_801972EC);
     }
 }
 

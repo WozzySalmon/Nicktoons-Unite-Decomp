@@ -317,12 +317,12 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
             if (m_pUnk88 == TNULL) {
                 AParticleSystemGeneric *pEff = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971E4, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
                 if (pEff != TNULL) {
-                    m_pUnk88 = pEff->Unk7F22CE88(lbl_801971E4);
+                    m_pUnk88 = pEff->GetEmitter(lbl_801971E4);
                 }
             }
             if (m_pUnk88 != TNULL) {
                 AParticleSystemGeneric *pObj = m_pUnk88->m_pUnkC->m_pUnk0;
-                pObj->m_vUnk20 = vPos;
+                pObj->m_vPosition = vPos;
                 TVector4 vDir;
                 vDir.x = -oMat.m_f31;
                 vDir.y = -oMat.m_f32;
@@ -337,7 +337,7 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                 if (m_pUnk84 != TNULL) {
                     TVector4 vP = vPos;
                     vP.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk120;
-                    m_pUnk84->m_vUnk20 = vP;
+                    m_pUnk84->m_vPosition = vP;
                 }
             }
         }
@@ -384,7 +384,7 @@ void AWeaponRemedy::Unk7F19A128()
     m_iUnkB8 = 2;
     m_pUnk80 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1));
     if (m_pUnk80 != TNULL) {
-        AParticle *pParticle = m_pUnk80->Unk7F22CE88(lbl_80196F40)->Unk7F233D80();
+        AParticle *pParticle = m_pUnk80->GetEmitter(lbl_80196F40)->Unk7F233D80();
         if (pParticle != TNULL) {
             m_oUnk10.Unk7F1E8F50(pParticle);
         }

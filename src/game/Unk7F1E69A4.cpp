@@ -32,7 +32,7 @@ void TUnk7F1E6BEC::Unk7F1E6A38(const TVector4 &a_rPos, TINT a_iUnk, TFLOAT a_fUn
     m_pEffectAC = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         m_strUnkA8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pEffectAC) {
-        AParticle *pParticle = m_pEffectAC->Unk7F22CE88(m_strUnkA8)->Unk7F233D80();
+        AParticle *pParticle = m_pEffectAC->GetEmitter(m_strUnkA8)->Unk7F233D80();
         if (pParticle)
             m_oUnk00.Unk7F1E0024(m_pOwnerA0, pParticle, m_iUnkA4, a_rPos, a_iUnk, a_fUnk, 16.0f, -90.0f, 0.35f);
     }
@@ -44,7 +44,7 @@ void TUnk7F1E6BEC::Unk7F1E6AEC(const TVector4 &a_rVec, TINT a_iUnk1, TINT a_iUnk
     m_pEffectAC = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         m_strUnkA8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pEffectAC) {
-        AParticle *pParticle = m_pEffectAC->Unk7F22CE88(m_strUnkA8)->Unk7F233D80();
+        AParticle *pParticle = m_pEffectAC->GetEmitter(m_strUnkA8)->Unk7F233D80();
         if (pParticle)
             m_oUnk00.Unk7F1E0024(m_pOwnerA0, pParticle, m_iUnkA4, a_rVec, a_iUnk2, a_fUnk, 16.0f, -90.0f, 0.35f);
     }

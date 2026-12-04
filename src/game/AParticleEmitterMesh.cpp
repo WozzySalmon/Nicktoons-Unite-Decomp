@@ -6,6 +6,7 @@
 // "bad_alloc", so the file includes it or a header that does.
 #include "toshi/TTextureFactory.h"
 #include "game/AParticleEmitterMesh.h"
+#include "game/AParticleSystemGeneric.h"
 #include "game/AParticleEmitStrategy.h"
 #include "game/ARandom.h"
 #include "toshi/TMatrix44.h"
@@ -27,7 +28,7 @@ AParticleEmitterMesh::AParticleEmitterMesh() {}
 
 AParticleEmitterMesh::~AParticleEmitterMesh() {}
 
-void AParticleEmitterMesh::Unk6() { AParticleEmitter::Unk6(); }
+void AParticleEmitterMesh::Unk6(TFLOAT a_fDeltaTime) { AParticleEmitter::Unk6(a_fDeltaTime); }
 
 AParticle *AParticleEmitterMesh::Unk7(TFLOAT a_fUnused)
 {
@@ -45,12 +46,12 @@ AParticle *AParticleEmitterMesh::Unk7(TFLOAT a_fUnused)
     if (pStrategy) {
         pStrategy->Unk5(this, &vDirection, &vPosition);
     } else {
-        vPosition = m_pUnkC->m_pUnk0->m_vUnk20;
+        vPosition = m_pUnkC->m_pUnk0->m_vPosition;
         vDirection = m_pUnkC->m_vUnk90;
     }
 
     if (m_pUnkC->m_pUnk4->m_uiUnkDC & 0x10) {
-        const TVector4 &rOrigin = m_pUnkC->m_pUnk0->m_vUnk20;
+        const TVector4 &rOrigin = m_pUnkC->m_pUnk0->m_vPosition;
         vPosition.x -= rOrigin.x;
         vPosition.y -= rOrigin.y;
         vPosition.z -= rOrigin.z;

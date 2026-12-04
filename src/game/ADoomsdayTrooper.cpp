@@ -651,7 +651,7 @@ void ADoomsdayTrooper::Unk7F0D0744(TFLOAT a_fDeltaTime)
         m_pModel428->Unk7F05BEC0(m_vTranslation);
     }
     if (m_oUnk400.m_pUnk24 != 0)
-        static_cast<AParticleSystemGeneric *>(m_oUnk400.m_pUnk24)->m_vUnk20 = mBone.GetTranslation();
+        static_cast<AParticleSystemGeneric *>(m_oUnk400.m_pUnk24)->m_vPosition = mBone.GetTranslation();
 }
 
 void ADoomsdayTrooper::Unk7F0D09E0()

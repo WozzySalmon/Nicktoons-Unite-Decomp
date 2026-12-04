@@ -247,7 +247,7 @@ void AWeaponFoamGloves::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     if (m_pUnk48) {
         TUnk7F2346A0 *pHolder = m_pUnk48->m_pUnkC;
         AParticleSystemGeneric *pObj = pHolder->m_pUnk0;
-        if (pObj->m_pUnk110->Unk7F233E20() == 0) {
+        if (pObj->m_pEmitter->Unk7F233E20() == 0) {
             for (AParticle *pParticle = m_pUnk48->m_oParticleList.Head();
                  pParticle != m_pUnk48->m_oParticleList.End(); pParticle = pParticle->Next())
                 pParticle->m_iUnk6C = 0;
@@ -375,7 +375,7 @@ void AWeaponFoamGloves::Unk7F191768()
             TFLOAT fSpeed = iWeapon == 0x27 ? TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk7C : TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk78;
             void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197234, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
             if (pEffect)
-                m_pUnk48 = (static_cast<AParticleSystemGeneric *>(pEffect))->Unk7F22CE88(lbl_80197234);
+                m_pUnk48 = (static_cast<AParticleSystemGeneric *>(pEffect))->GetEmitter(lbl_80197234);
             TVector4 vPoint;
             {
                 TMatrix44 oMatrix;
@@ -387,7 +387,7 @@ void AWeaponFoamGloves::Unk7F191768()
             if (m_pUnk48) {
                 TUnk7F2346A0 *pHolder = m_pUnk48->m_pUnkC;
                 AParticleSystemGeneric *pObj = pHolder->m_pUnk0;
-                pObj->m_vUnk20 = vPoint;
+                pObj->m_vPosition = vPoint;
                 m_pUnk48->Unk7F233DBC(0x10);
             }
             {
@@ -400,7 +400,7 @@ void AWeaponFoamGloves::Unk7F191768()
             if (m_pUnk48) {
                 TUnk7F2346A0 *pHolder = m_pUnk48->m_pUnkC;
                 AParticleSystemGeneric *pObj = pHolder->m_pUnk0;
-                pObj->m_vUnk20 = vPoint;
+                pObj->m_vPosition = vPoint;
                 m_pUnk48->Unk7F233DBC(0x10);
                 if (m_pUnk48) {
                     TINT iOffset = 0;

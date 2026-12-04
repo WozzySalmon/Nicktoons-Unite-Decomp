@@ -86,7 +86,7 @@ void AAnimationBreakpointParticles::Execute(AAnimatableObject *a_pObject, TFLOAT
                 m_pEffect = pEffect;
                 if (pEffect) {
                     TRef<AModelInstance> oModel3(*(AModelInstance **)((TUINT8 *)pTarget + 0x3C));
-                    pEffect->Unk7F22CE90(oModel3.Get(), iBone, TTRUE, TTRUE);
+                    pEffect->AttachToBone(oModel3.Get(), iBone, TTRUE, TTRUE);
                 }
             }
         }

@@ -47,7 +47,7 @@ void APickupDamageBoost::Unk7F082B5C(TFLOAT a_fDeltaTime)
     for (TINT i = 0; i <= 2; i++)
         m_aUnk250[i].Unk7F14A250(oMatrix, a_fDeltaTime);
     if (m_pUnk410)
-        m_pUnk410->m_vUnk20 = v;
+        m_pUnk410->m_vPosition = v;
 }
 
 void APickupDamageBoost::Unk7F1428AC()
@@ -86,7 +86,7 @@ void APickupDamageBoost::Unk7F084118(const TVector4 &a_rcPosition)
     for (TINT i = 0; i <= 2; i++)
         m_aUnk250[i].Unk7F14A35C(oMatrix);
     if (m_pUnk410)
-        m_pUnk410->m_vUnk20 = m_vTranslation;
+        m_pUnk410->m_vPosition = m_vTranslation;
 }
 
 void APickupDamageBoost::Unk7F083C50()

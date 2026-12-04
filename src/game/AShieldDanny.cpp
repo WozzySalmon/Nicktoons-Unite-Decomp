@@ -100,7 +100,7 @@ void AShieldDanny::Unk7F1ECD24(const TVector4 &a_rPosition, const TVector4 &a_rD
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197200, a_rPosition,
                                                               a_rDirection, TTRUE);
     if (pEffect) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)pEffect)->Unk7F22CE88(lbl_80197200);
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197200);
         pObj->Unk7F233DBC(pObj->m_pUnkC->m_pUnk4->m_iUnkA8);
     }
 }

@@ -81,7 +81,7 @@ void AProjectileGruntBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
     m_pUnk44 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197070, TVector4::VEC_ZERO,
                                                         TVector4::VEC_NEGY, TTRUE));
     if (m_pUnk44) {
-        AParticleEmitter *pEffect = ((AParticleSystemGeneric *)m_pUnk44)->Unk7F22CE88(lbl_80197070);
+        AParticleEmitter *pEffect = ((AParticleSystemGeneric *)m_pUnk44)->GetEmitter(lbl_80197070);
         for (TINT i = 0; i <= 1; i++) {
             m_apUnk48[i] = pEffect->Unk7F233D80();
             if (m_apUnk48[i] == TNULL)
@@ -182,7 +182,7 @@ void AProjectileGruntBomb::Unk03(TFLOAT a_fDeltaTime)
         if (m_apUnk48[1])
             m_apUnk48[1]->m_vUnk10 = m_vUnk10;
         if (m_pUnk5C)
-            m_pUnk5C->m_vUnk20 = m_vUnk10;
+            m_pUnk5C->m_vPosition = m_vUnk10;
 
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
         TINT iMask;

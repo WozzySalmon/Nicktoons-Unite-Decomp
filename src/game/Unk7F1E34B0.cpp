@@ -49,7 +49,7 @@ void TUnk7F1E34B0::Unk7F1E350C()
         TPString8 oName = (i == 0) ? lbl_80196EC8 : lbl_80196ECC;
         m_apSystems[i] = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(oName, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (m_apSystems[i]) {
-            m_apParticles[i] = m_apSystems[i]->Unk7F22CE88(oName)->Unk7F233D80();
+            m_apParticles[i] = m_apSystems[i]->GetEmitter(oName)->Unk7F233D80();
             if (m_apParticles[i]) {
                 m_apParticles[i]->m_uiColour = g_uiUnk801974E8;
                 m_apParticles[i]->m_fUnk5C = m_fSize * s_afScale[i];

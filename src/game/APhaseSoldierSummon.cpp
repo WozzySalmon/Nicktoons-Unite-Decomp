@@ -92,7 +92,7 @@ void APhaseSoldierSummon::Unk81()
         m_pUnk1E4 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197154, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
         m_pUnk1E0 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
         if (m_pUnk1E0) {
-            AParticleEmitter *pEffect = ((AParticleSystemGeneric *)m_pUnk1E0)->Unk7F22CE88(lbl_80196F40);
+            AParticleEmitter *pEffect = ((AParticleSystemGeneric *)m_pUnk1E0)->GetEmitter(lbl_80196F40);
             m_oUnk170.Unk7F1E8F50(pEffect->Unk7F233D80());
         }
         Unk7F084118(m_pUnk158->m_vRotation);

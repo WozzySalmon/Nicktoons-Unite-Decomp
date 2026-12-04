@@ -7,6 +7,7 @@
 #include "toshi/TTextureFactory.h"
 #include "game/AParticleEmitSphere.h"
 #include "game/AParticleEmitter.h"
+#include "game/AParticleSystemGeneric.h"
 #include "toshi/PPropertyReader.h"
 #include "game/ARandom.h"
 
@@ -55,7 +56,7 @@ void AParticleEmitSphere::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirect
     TVector4 vOffset = vDirection;
     vOffset.Multiply(m_fUnk4);
 
-    *a_pPosition = a_pEmitter->m_pUnkC->m_pUnk0->m_vUnk20 + vOffset;
+    *a_pPosition = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition + vOffset;
 
     if (IsFlagSet(m_bUnk8, 2) == TTRUE) {
         *a_pDirection = a_pEmitter->m_pUnkC->m_vUnk90;

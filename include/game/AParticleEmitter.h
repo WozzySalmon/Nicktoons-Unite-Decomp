@@ -8,9 +8,10 @@
 #include "toshi/T2DList.h"
 #include "game/AParticle.h"
 #include "game/AParticleEmitterType.h"
-#include "game/AParticleSystemGeneric.h"
 
 class AParticle;
+class AParticleSystemGeneric;
+class AParticleSystemCreateData;
 
 // The game's three memory blocks (the particle block is the first).
 extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
@@ -20,9 +21,15 @@ extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
 // emitter read are known.
 class TUnk7F2346A0 {
 public:
+    TUnk7F2346A0() __asm__("fn_7F232644");
+    // Sets the fields back to their starting values.
+    void Reset() __asm__("fn_7F2326D8");
+
     AParticleSystemGeneric *m_pUnk0; // 0x0: the system the emitter belongs to
     AParticleEmitterType *m_pUnk4;  // 0x4
-    TUINT8 m_aUnk08[0x14 - 0x8];
+    TUINT8 m_aUnk08[0xC - 0x8];
+    TINT m_iUnkC;                   // 0xC: the particle limit divided by the emitter's slot 8
+    TUINT8 m_aUnk10[0x14 - 0x10];
     TINT m_iUnk14;                  // 0x14: nonzero: emit inside a box
     TUINT8 m_aUnk18[0x20 - 0x18];
     TVector4 m_vUnk20;              // 0x20: the emitter's position
@@ -59,7 +66,8 @@ public:
     virtual void Unk3() __asm__("fn_7F232948");
     virtual void Unk4();
     virtual void Unk5() __asm__("fn_7F232A70");
-    virtual void Unk6() __asm__("fn_7F232B60");
+    // Updates the emitter and its particles.
+    virtual void Unk6(TFLOAT a_fDeltaTime) __asm__("fn_7F232B60");
     virtual AParticle *Unk7(TFLOAT a_fUnused) = 0;
     virtual TINT Unk8() = 0;
     virtual void Unk9() __asm__("fn_7F2333C4");
@@ -83,6 +91,8 @@ public:
     // TTRUE once the emitter is done (stopped, or past its type's
     // lifetime, AParticleEmitterType::m_fUnk18, unless that is -1).
     TBOOL Unk7F233B68();
+    // Restarts the emitter from the record (AParticleSystemGeneric::Restart).
+    void Unk7F233BD8(AParticleSystemCreateData *a_pData) __asm__("fn_7F233BD8");
     // Turns the matrix of each particle that has one to face the camera.
     void Unk7F233FCC();
 

@@ -120,7 +120,7 @@ void AWeaponFreezeRay::Unk70()
     ((AModelInstance *)oRef.Get())->Unk7F05C25C(m_iUnk1C, oMatrix);
     TVector4 vPosition = *(const TVector4 *)&oMatrix.m_f41;
     if (m_pEffect20)
-        m_pEffect20->m_vUnk20 = vPosition;
+        m_pEffect20->m_vPosition = vPosition;
     m_oUnk14->Unk7F05BEC0(vPosition);
     m_oUnk14->Unk7F05D8B4();
     TMatrix44 oModelMatrix;

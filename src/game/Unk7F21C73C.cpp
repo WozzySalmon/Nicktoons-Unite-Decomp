@@ -259,17 +259,6 @@ TINT TUnk7F21D4E8::Unk7F21DF2C(const TCHAR *a_szFile)
     return 0;
 }
 
-// The record that sets an effect up (its class is in game/Unk7F22C4AC.cpp,
-// 0x3C bytes).
-class AParticleSystemCreateData : public TObject {
-public:
-    AParticleSystemCreateData(const TVector4 &a_rcPosition, const TVector4 &a_rcDirection, TINT a_iUnk)
-        __asm__("fn_7F22C5B0");
-    virtual ~AParticleSystemCreateData();
-
-    TUINT8 m_aUnk[0x3C - sizeof(TObject)];
-};
-
 AParticleSystemGeneric *TUnk7F21D4E8::Unk7F21D4E8(const TPString8 &a_rName, const TVector4 &a_rcPosition,
                                                   const TVector4 &a_rcDirection, TBOOL a_bUnk)
 {
@@ -279,7 +268,7 @@ AParticleSystemGeneric *TUnk7F21D4E8::Unk7F21D4E8(const TPString8 &a_rName, cons
         return TNULL;
     AParticleSystemCreateData oData(a_rcPosition, a_rcDirection, a_bUnk);
     AParticleSystemGeneric *pSystem = (AParticleSystemGeneric *)((TUINT8 *)pObj + 0x30);
-    pSystem->Unk7F22CDBC(oData);
+    pSystem->Restart(oData);
     return pSystem;
 }
 

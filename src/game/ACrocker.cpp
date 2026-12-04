@@ -821,7 +821,7 @@ void ACrocker::Unk7F10E7A8(TINT a_iEffect)
         if (!m_pUnk554)
             return;
     }
-    m_pUnk554->Unk7F22CE88(lbl_80196EFC)->Unk7F233D80();
+    m_pUnk554->GetEmitter(lbl_80196EFC)->Unk7F233D80();
 }
 
 void ACrocker::Unk7F10E89C()
@@ -844,7 +844,7 @@ void ACrocker::Unk7F10E89C()
     TMatrix44 oMatrix;
     GetModelRef(this)->Unk7F05C25C(iBone, oMatrix);
     vPosition = oMatrix.GetTranslation();
-    m_pUnk554->m_vUnk20 = vPosition;
+    m_pUnk554->m_vPosition = vPosition;
 }
 
 void ACrocker::Unk7F10E9D8()
@@ -1093,21 +1093,21 @@ void ACrocker::Unk7F10FFF0()
         TVector4 vDown;
         TMatrix44 oMatrix;
         m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk584, oMatrix);
-        m_pUnk58C->m_vUnk20 = oMatrix.GetTranslation();
+        m_pUnk58C->m_vPosition = oMatrix.GetTranslation();
         vDown = oMatrix.AsBasisVector4(BASISVECTOR_UP);
         vDown.Negate3();
         vDown.w = 1.0f;
-        m_pUnk58C->Unk7F22CE88(lbl_80196EE4)->m_pUnkC->m_vUnk90 = vDown;
+        m_pUnk58C->GetEmitter(lbl_80196EE4)->m_pUnkC->m_vUnk90 = vDown;
     }
     if (m_pUnk590) {
         TVector4 vDown;
         TMatrix44 oMatrix;
         m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk588, oMatrix);
-        m_pUnk590->m_vUnk20 = oMatrix.GetTranslation();
+        m_pUnk590->m_vPosition = oMatrix.GetTranslation();
         vDown = oMatrix.AsBasisVector4(BASISVECTOR_UP);
         vDown.Negate3();
         vDown.w = 1.0f;
-        m_pUnk590->Unk7F22CE88(lbl_80196EE4)->m_pUnkC->m_vUnk90 = vDown;
+        m_pUnk590->GetEmitter(lbl_80196EE4)->m_pUnkC->m_vUnk90 = vDown;
     }
 }
 

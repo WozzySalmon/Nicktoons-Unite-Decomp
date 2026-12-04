@@ -42,12 +42,12 @@ AParticle *AParticleEmitterSprite::Unk7(TFLOAT a_fUnused)
     if (pStrategy) {
         pStrategy->Unk5(this, &vDirection, &vPosition);
     } else {
-        vPosition = m_pUnkC->m_pUnk0->m_vUnk20;
+        vPosition = m_pUnkC->m_pUnk0->m_vPosition;
         vDirection = m_pUnkC->m_vUnk90;
     }
 
     if (m_pUnkC->m_pUnk4->m_uiUnkDC & 0x10) {
-        const TVector4 &rOrigin = m_pUnkC->m_pUnk0->m_vUnk20;
+        const TVector4 &rOrigin = m_pUnkC->m_pUnk0->m_vPosition;
         vPosition.x -= rOrigin.x;
         vPosition.y -= rOrigin.y;
         vPosition.z -= rOrigin.z;
@@ -151,7 +151,7 @@ TINT AParticleEmitterSprite::Unk10(AParticle *a_pParticle, void *a_pUnused, TVec
     TVector4 vPosition;
     vPosition = a_pParticle->m_vUnk10;
     if (m_pUnkC->m_pUnk4->m_uiUnkDC & 0x10) {
-        const TVector4 &rOrigin = m_pUnkC->m_pUnk0->m_vUnk20;
+        const TVector4 &rOrigin = m_pUnkC->m_pUnk0->m_vPosition;
         vPosition.x += rOrigin.x;
         vPosition.y += rOrigin.y;
         vPosition.z += rOrigin.z;

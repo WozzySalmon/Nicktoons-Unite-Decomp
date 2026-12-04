@@ -7,6 +7,7 @@
 #include "toshi/TTextureFactory.h"
 #include "game/AParticleEmitCone.h"
 #include "game/AParticleEmitter.h"
+#include "game/AParticleSystemGeneric.h"
 #include "toshi/PPropertyReader.h"
 #include "toshi/TMath.h"
 #include "toshi/TQuaternion.h"
@@ -79,5 +80,5 @@ void AParticleEmitCone::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
     }
 
     *a_pDirection = vDirection;
-    *a_pPosition = a_pEmitter->m_pUnkC->m_pUnk0->m_vUnk20;
+    *a_pPosition = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition;
 }

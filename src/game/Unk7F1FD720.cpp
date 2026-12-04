@@ -159,7 +159,7 @@ void TUnk7F1FD720::Unk7F1FDF9C(TFLOAT a_fDeltaTime, TINT a_iRing)
     vPos.Add(TVector4::VEC_NEGY * m_afSpeed[a_iRing] * a_fDeltaTime);
     m_aModels[a_iRing]->Unk7F05BEC0(vPos);
     if (m_apEffects[a_iRing])
-        m_apEffects[a_iRing]->m_vUnk20 = vPos;
+        m_apEffects[a_iRing]->m_vPosition = vPos;
 
     m_afLife[a_iRing] -= a_fDeltaTime;
     if (!(m_afLife[a_iRing] >= 0.0f)) {

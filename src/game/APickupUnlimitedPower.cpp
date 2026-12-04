@@ -139,7 +139,7 @@ void APickupUnlimitedPower::Unk7F082B5C(TFLOAT a_fDeltaTime)
         for (TINT i = 0; i < 2; i++) {
             AParticleSystemGeneric *pEffect = m_apEffects[i];
             if (pEffect != TNULL) {
-                pEffect->m_vUnk20 = m_vTranslation;
+                pEffect->m_vPosition = m_vTranslation;
             }
         }
     }
@@ -160,7 +160,7 @@ void APickupUnlimitedPower::Unk7F084118(const TVector4 &a_rcPosition)
     for (TINT i = 0; i < 2; i++) {
         AParticleSystemGeneric *pEffect = m_apEffects[i];
         if (pEffect != TNULL) {
-            pEffect->m_vUnk20 = m_vTranslation;
+            pEffect->m_vPosition = m_vTranslation;
         }
     }
 }

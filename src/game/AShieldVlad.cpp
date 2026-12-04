@@ -57,7 +57,7 @@ void TUnk7F1F1AF4::Unk7F1ED9E0(const TVector4 &a_rPosition, TVector4 *a_pUnk, vo
     TVector4 vPos = a_rPosition + vScaled;
     AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019724C, vPos, vDir, 1);
     if (pEffect != TNULL) {
-        m_pUnk40 = pEffect->Unk7F22CE88(lbl_8019724C);
+        m_pUnk40 = pEffect->GetEmitter(lbl_8019724C);
         m_pUnk40->Unk7F233DBC(0xF);
         TNodeList<AParticle> *pList = &m_pUnk40->m_oParticleList;
         TNodeList<AParticle>::Iterator it = pList->Begin();
@@ -78,7 +78,7 @@ void TUnk7F1F1AF4::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
     AParticleEmitter *pEffectList = m_pUnk40;
     if (pEffectList != TNULL) {
         AParticleSystemGeneric *pEffect = pEffectList->m_pUnkC->m_pUnk0;
-        if (m_iUnk48 == 0 && pEffect->m_pUnk110->Unk7F233E20() == 0) {
+        if (m_iUnk48 == 0 && pEffect->m_pEmitter->Unk7F233E20() == 0) {
             TNodeList<AParticle> *pList = &pEffectList->m_oParticleList;
             TNodeList<AParticle>::Iterator it = pList->Begin();
             TNodeList<AParticle>::Iterator itEnd = pList->End();

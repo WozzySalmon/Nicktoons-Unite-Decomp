@@ -314,11 +314,11 @@ void APropIgnitableBreakable::Unk7F13159C()
     if (m_pUnk2C8)
         m_pUnk2C8->Unk7F05BEC0(vPos);
     if (m_pUnk2C0)
-        m_pUnk2C0->m_vUnk20 = vPos;
+        m_pUnk2C0->m_vPosition = vPos;
     if (m_pUnk2C4) {
         if (m_iUnk2A8 == 1)
             vPos.w -= m_fUnk2BC;
-        m_pUnk2C4->m_vUnk20 = vPos;
+        m_pUnk2C4->m_vPosition = vPos;
     }
 }
 

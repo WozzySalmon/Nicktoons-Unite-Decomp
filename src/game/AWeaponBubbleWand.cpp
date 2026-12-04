@@ -128,10 +128,10 @@ void AWeaponBubbleWand::Unk7F18D47C(const TMatrix44 &a_rcTransform)
 {
     m_pUnk04->Unk7F05BBDC(a_rcTransform);
     if (m_pUnk18) {
-        m_pUnk18->Unk7F22CB78();
+        m_pUnk18->Start();
         TMatrix44 oMatrix;
         m_pUnk04->Unk7F05C25C(m_iUnk10, oMatrix);
-        m_pUnk18->m_vUnk20 = oMatrix.GetTranslation();
+        m_pUnk18->m_vPosition = oMatrix.GetTranslation();
     }
 }
 

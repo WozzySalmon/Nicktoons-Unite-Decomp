@@ -8,6 +8,7 @@
 #include "game/AParticleEmitRing.h"
 #include "toshi/TMath.h"
 #include "game/AParticleEmitter.h"
+#include "game/AParticleSystemGeneric.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/PPropertyReader.h"
 #include "game/ARandom.h"
@@ -56,10 +57,10 @@ void AParticleEmitRing::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
 
     TVector4 vPosition = vX;
     TVector4 vSum;
-    vSum.x = a_pEmitter->m_pUnkC->m_pUnk0->m_vUnk20.x + vPosition.x;
-    vSum.y = a_pEmitter->m_pUnkC->m_pUnk0->m_vUnk20.y + vPosition.y;
-    vSum.z = a_pEmitter->m_pUnkC->m_pUnk0->m_vUnk20.z + vPosition.z;
-    vSum.w = a_pEmitter->m_pUnkC->m_pUnk0->m_vUnk20.w;
+    vSum.x = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition.x + vPosition.x;
+    vSum.y = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition.y + vPosition.y;
+    vSum.z = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition.z + vPosition.z;
+    vSum.w = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition.w;
     *a_pPosition = vSum;
 
     TFLOAT fMinusOne = -1.0f;

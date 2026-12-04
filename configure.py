@@ -399,6 +399,7 @@ config.libs = [
             Object(NonMatching, "game/Unk7F2220F8.cpp", cflags=cflags_game_norepo),
             Object(NonMatching, "game/Unk7F226548.cpp", cflags=cflags_game_norepo),
             Object(Matching, "game/AParticle.cpp"),
+            Object(NonMatching, "game/AParticleSystemGeneric.cpp"),
             Object(Matching, "game/AParticleAffector.cpp"),
             Object(NonMatching, "game/AParticleAlpha.cpp"),
             Object(NonMatching, "game/AParticleAttractor.cpp"),
