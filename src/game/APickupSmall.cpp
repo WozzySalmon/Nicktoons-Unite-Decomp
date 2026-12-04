@@ -20,8 +20,10 @@ TUnk7F14746C::TUnk7F14746C() { m_refModel = TNULL; }
 TUnk7F14746C::~TUnk7F14746C()
 {
     AModelInstance *pModel = m_refModel;
-    m_refModel = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
+    if (pModel) {
+        m_refModel = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
 }
 
 void TUnk7F14746C::Unk7F1475A4(const TString8 &a_rName, TUnk7F059C10 *a_pUnk, TINT a_iBone, TFLOAT a_fUnk)
@@ -52,16 +54,14 @@ void TUnk7F14746C::Unk7F1476DC(TFLOAT a_fUnk)
 {
     Unk7F147674();
     TFLOAT fValue = a_fUnk + m_fUnk0C;
-    TFLOAT fTwo = 2.0f;
-    if (!(fValue <= fTwo))
-        fValue -= fTwo;
-    TFLOAT fOne = 1.0f;
-    TFLOAT fScale = 0.85f;
-    if (fValue >= fOne)
-        fValue = fValue * fScale + (0.15f - fOne * fScale);
+    if (!(fValue <= 2.0f))
+        fValue -= 2.0f;
+    TFLOAT fScale;
+    if (!(fValue >= 1.0f))
+        fScale = (1.0f - fValue) * 0.85f + 0.15f;
     else
-        fValue = (fOne - fValue) * fScale + 0.15f;
-    m_refModel->Unk7F05C5A0(fValue);
+        fScale = (fValue - 1.0f) * 0.85f + 0.15f;
+    m_refModel->Unk7F05C5A0(fScale);
 }
 
 APickupSmall::APickupSmall(TINT a_iUnk, const TString8 &a_rName, const TString8 &a_rName2,
