@@ -672,3 +672,26 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - A by-value class parameter: the caller copies a named object to its stack
   and passes the copy's address, but passes a function's returned temporary
   straight through. A copy before a call is the sign of a by-value parameter.
+
+## Findings from AMiniFleabot
+
+- An inline accessor that returns a reference (`const TVector4
+  &GetTranslation() const`) puts the member's address in a register before
+  the other operands are evaluated (`addi r28,r31,0x70` before a call,
+  then loads through r28). Reading the member directly folds the offset
+  into each load. The register holding `&member` is the sign.
+- A file-local inline that takes the entity pointer
+  (`GetModelRef(ANTWorldEntityAnimated *)`) gives the base pointer its own
+  register (`addi r9,r31,0x10; lwz r11,0xd0(r9); mr r28,r9`) that a later
+  `ANTCharEntity *pChar = this` shares. Reading `m_pAnimD0` directly folds
+  the base offset into the load.
+- A float constant held in a callee-saved register across a call it is
+  not an argument of (`lfs f31,...` before the call, `fmr f1,f31` after)
+  is a local initialised before the call: `TFLOAT f = 0.0f; Call1();
+  Call2(f);`. A literal argument is loaded after the call.
+- A literal passed to a `const TFLOAT &` parameter gets a temporary at the
+  top of the frame (after every local), not a named slot.
+- A `TVector4 v = Func();` constructs in place; the original's copy from a
+  temporary (`lwz` from 0x28, `stw` to 0x18) comes from a declaration
+  followed by an assignment (`TVector4 v; v = Func();`).
+

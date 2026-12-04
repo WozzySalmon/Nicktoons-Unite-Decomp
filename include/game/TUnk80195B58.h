@@ -7,7 +7,10 @@
 // schedule reads the timing floats in the object it points to (the
 // "data/Enemies/MiniFleabotData.trb" table).
 struct TUnk80195B58Data {
-    TFLOAT m_fUnk0; // 0x00: AMiniFleabotBehaviour's slot 29 returns this
+    union { // 0x00: AMiniFleabotBehaviour's slot 29 returns the float;
+        TFLOAT m_fUnk0; // AMiniFleabot's constructor reads it as an integer
+        TINT m_iUnk0;
+    };
     TFLOAT m_fUnk4; // 0x04: minimum target distance for its slot 14
     TFLOAT m_fUnk8; // 0x08: maximum target distance for its slot 14
     TFLOAT m_fUnkC;      // 0x0C

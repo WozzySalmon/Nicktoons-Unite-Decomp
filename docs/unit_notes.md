@@ -11232,17 +11232,34 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     destructor at the end of its scope (the original calls the
     PProperties destructor first, then the reader's).
 - `game/AMiniFleabot.cpp` (was `game/Unk7F0FAB60.cpp`) has real source for
-  `AMiniFleabot`, the small flying fleabot enemy, but stays NonMatching: 15
-  of its 31 functions verify. Its vtables are `_vt.12AMiniFleabot`,
-  `_vt.12AMiniFleabot.12TUnk7F13ED24` and `_vt.12AMiniFleabot.7TObject`.
+  `AMiniFleabot`, the small flying fleabot enemy, but stays NonMatching:
+  every function is written and 21 of its 31 verify. Its vtables are
+  `_vt.12AMiniFleabot`, `_vt.12AMiniFleabot.12TUnk7F13ED24` and
+  `_vt.12AMiniFleabot.7TObject`.
   - The class is 0x510 bytes: the members end with the shockwave effect
     (`TUnk7F1E6E18`, 0x4B0..0x507) and 8 bytes of padding.
-  - The constructor (body), the destructor and 10 more functions are
-    empty bodies with the original's size. `TUnk7F1E6E18` needs a real destructor before the destructor can be written.
-  - `Unk7F0FBA10` releases the projectile at 0x478 through virtual slot 7
-    of a vtable at +8 of that object, as on an `AProjectile`. Main types
-    the projectile as `TUnk7F16D7CC`, whose fields at 0x20/0x40/0x50 don't
-    fit `AProjectile`'s; the two names probably describe one class.
+  - The projectile at 0x478 is an `AProjectileFleabotBomb` (type 0x18 of
+    the projectile manager): `Unk7F07C2F0` sets its owner (0x40), bone
+    (0x54) and follow flag (0x50, an integer, through the inline
+    `FollowBone`, whose two stores come out in reverse source order);
+    `Unk7F0FBA10` releases it through slot 7 of its TObject vtable.
+  - `Unk7F0FB6CC` (slot 179) takes the delta time: its caller leaves f1
+    alone. It casts the planned path with two rays and is 24 instructions
+    off (register choice: the original keeps `this+0x10` in a register for
+    `m_fUnk80` and `m_pUnk20`).
+  - `Unk7F07C2F0`'s switch needs a fifth, empty `case 0x61: break;` for the
+    original's tree (`cmpwi 0x62` at the root). Its bone reads go through a
+    file-local inline `GetModelRef(ANTWorldEntityAnimated *)`, which gives
+    the original's `addi r9,r31,0x10 ... mr r28,r9`.
+  - `Unk7F080534` is 2 instructions off (the order of `li r0,0` and the
+    animated object's load before the reference count).
+  - Near misses written in full: the constructor (register choice around the
+    two component searches), `Unk7F082B5C` (one `li r30,0` the original
+    loads before the flag test), `Unk7F0FC574` (the jump-target search,
+    630 of 631 instructions, register choice), `Unk7F0FD15C` (the
+    shockwave placement: the swap of the matrix's up and forward rows
+    uses fewer registers in the original), `Unk7F0FD650` (the shockwave
+    damage: the original hoists the class addresses out of the loop).
   - Slot 126 (`Unk7F07BE88`) copies a function-local static vector that is
     zeroed with `memset` before its four floats are stored; a `static
     TVector4` with a constructor gives the same stores without the
