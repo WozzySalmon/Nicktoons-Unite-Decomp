@@ -65,7 +65,7 @@ public:
     virtual TINT Unk7F0803D4(); // slot 94
     virtual TBOOL Unk7F0803DC(TINT a_iState); // slot 95
     virtual TFLOAT Unk7F07FA60(); // slot 110
-        virtual void Unk7F079990(); // slot 131: fn_7F0918A8
+        virtual void Unk7F079990(TFLOAT a_fDeltaTime); // slot 131: fn_7F0918A8
     virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133: fn_7F094388
     virtual void *Unk7F079730(); // slot 134: fn_7F090E64
     virtual void Unk7F0797A4(); // slot 136: fn_7F090ED8

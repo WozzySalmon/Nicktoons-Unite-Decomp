@@ -192,10 +192,10 @@ TFLOAT AJimmy::Unk7F082CE0()
     return 0.7f;
 }
 
-void AJimmy::Unk7F079990()
+void AJimmy::Unk7F079990(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk31C != 2) {
-        ANTCharEntity::Unk7F079990();
+        ANTCharEntity::Unk7F079990(a_fDeltaTime);
     }
 }
 

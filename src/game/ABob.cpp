@@ -386,9 +386,9 @@ TBOOL ABob::Unk7F0804A0()
 {
     return Unk7F084624() != 0x8F;
 }
-void ABob::Unk7F079990()
+void ABob::Unk7F079990(TFLOAT a_fDeltaTime)
 {
-    ANTCharEntity::Unk7F079990();
+    ANTCharEntity::Unk7F079990(a_fDeltaTime);
 }
 void ABob::Unk7F07A364(TFLOAT a_fDeltaTime)
 {

@@ -236,10 +236,10 @@ void ATimmy::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 }
 
-void ATimmy::Unk7F079990()
+void ATimmy::Unk7F079990(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk31C != 2)
-        APlayerEntity::Unk7F079990();
+        APlayerEntity::Unk7F079990(a_fDeltaTime);
 }
 
 void ATimmy::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)

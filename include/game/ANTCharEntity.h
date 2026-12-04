@@ -118,7 +118,8 @@ public:
     virtual TVector4 Unk7F080504() __asm__("fn_7F080504"); // slot 128
     virtual TBOOL Unk7F07B170() __asm__("fn_7F07B170"); // slot 129: 0 in states 0-2 and 15-16, else 1
     virtual void Unk7F079A08() __asm__("fn_7F079A08"); // slot 130
-    virtual void Unk7F079990() __asm__("fn_7F079990"); // slot 131
+    // Slot 11 passes the delta time; nothing reads it.
+    virtual void Unk7F079990(TFLOAT a_fDeltaTime) __asm__("fn_7F079990"); // slot 131
     virtual void Unk7F07A364(TFLOAT a_fDeltaTime) __asm__("fn_7F07A364"); // slot 132
     virtual void Unk7F07C2F0(TINT a_iUnk = 0) __asm__("fn_7F07C2F0"); // slot 133 (fn_7F07C2F0 reads r4)
     virtual void *Unk7F079730() __asm__("fn_7F079730"); // slot 134: fn_7F0F7988 returns the new behaviour

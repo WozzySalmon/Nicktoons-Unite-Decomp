@@ -43,6 +43,8 @@
 #include "game/AAISteer.h"
 #include "game/APlayerInputComponent.h"
 #include "game/ASSeq.h"
+#include "game/ABarHudElement.h"
+#include "game/TUnk80195960.h"
 
 // The shared 0.0f in .sdata2, reached through r13.
 extern TFLOAT lbl_80197CDC;
@@ -1163,7 +1165,7 @@ void ANTCharEntity::Unk7F079918(TINT a_iForce)
         Unk7F084810(2, -1.0f);
 }
 
-void ANTCharEntity::Unk7F079990()
+void ANTCharEntity::Unk7F079990(TFLOAT a_fDeltaTime)
 {
     TINT iState = Unk7F084624();
     if (iState > 6) {
@@ -1190,6 +1192,108 @@ void ANTCharEntity::Unk7F079A08()
         break;
     case 0x17:
         break;
+    }
+}
+
+// The original copies the position into a parameter on the stack before
+// storing it: a by-value setter.
+static inline void SetRespawn(ANTCharEntity *a_pChar, TVector4 a_vPosition) { a_pChar->m_vUnk2D0 = a_vPosition; }
+
+// Slot 11: the character's update.
+void ANTCharEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
+{
+    TVector4 vOld = m_vTranslation;
+    if (!(m_fUnk2C8 <= 0.0f)) {
+        m_fUnk2C8 -= a_fDeltaTime;
+        if (!(m_fUnk2C8 > 0.0f)) {
+            {
+                TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+                oModel->m_vUnk50 = TVector4::VEC_ZERO;
+            }
+            m_fUnk2C8 = 0.0f;
+        }
+    } else if (m_iUnk2CC == 0) {
+        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        oModel->m_vUnk50 = TVector4::VEC_ZERO;
+    }
+    if (Unk7F084624() == 4) {
+        ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
+        return;
+    }
+    if (!(m_fUnk178 <= 0.0f))
+        m_fUnk178 -= a_fDeltaTime;
+    if (Unk7F080388())
+        Unk7F079990(a_fDeltaTime);
+    Unk7F07C86C(a_fDeltaTime);
+    {
+        TVector4 vCentre = Unk7F0847A8();
+        m_pUnk20->m_vUnk10 = vCentre;
+    }
+    Unk7F07BFF8(a_fDeltaTime);
+    Unk7F07A364(a_fDeltaTime);
+    if (m_iUnk188 == 1) {
+        if (m_iUnk180 < m_iUnk17C / 4)
+            static_cast<ABarHudElement *>(m_pUnk184)->Unk7F016218(1);
+        else if (static_cast<ABarHudElement *>(m_pUnk184)->m_iUnk20 == 1)
+            static_cast<ABarHudElement *>(m_pUnk184)->Unk7F016218(0);
+    }
+    if (!m_oComponents.m_pMotor->Unk15()) {
+        if (!(m_fUnk228 <= 0.0f)) {
+            m_fUnk228 -= a_fDeltaTime;
+        } else {
+            m_oComponents.m_pMotor->Unk39(0);
+            if (Unk7F084624() != 0x92 && Unk7F084624() != 0x85 && Unk7F084624() != 0x8A)
+                m_oComponents.m_pMotor->Unk37(0);
+        }
+    }
+    ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
+    m_fUnk168 += a_fDeltaTime;
+    if (Unk7F0803D4()) {
+        m_fUnk168 = 0.0f;
+        if (Unk7F0804A0() == 1)
+            Unk7F0804B0(1);
+    }
+    for (TINT i = 0; i <= 1; i++) {
+        if (m_apUnk298[i] != TNULL && m_apUnk298[i]->m_iOn != 0)
+            Unk7F07EC88(i, a_fDeltaTime);
+    }
+    if (Unk7F080388()) {
+        TUnk80195960 *pCamera = TUnk80195960::ms_pSingleton;
+        if (pCamera->m_iUnk160 == 2) {
+            const TVector4 *pCentre = pCamera->Unk7F073004();
+            TFLOAT fRadius = pCamera->Unk7F07300C();
+            TFLOAT fOld = TVector4::DistanceXZ(*pCentre, vOld);
+            TFLOAT fNew = TVector4::DistanceXZ(*pCentre, m_vTranslation);
+            if (!(fOld >= fRadius)) {
+                if (!(fNew < fRadius)) {
+                    TVector4 vPosition(vOld.x, m_vTranslation.y, vOld.z, 1.0f);
+                    ANTWorldEntityAnimated::Unk7F084118(vPosition);
+                }
+                if (!(fRadius - TVector4::DistanceXZ(*pCentre, m_vTranslation) > 0.1f)) {
+                    TVector4 vDirection = m_vTranslation - *pCentre;
+                    vDirection.NormaliseXZ();
+                    pCamera->Unk7F0730D4(vDirection);
+                }
+            } else {
+                if (!(fNew <= fOld)) {
+                    TVector4 vPosition(vOld.x, m_vTranslation.y, vOld.z, 1.0f);
+                    ANTWorldEntityAnimated::Unk7F084118(vPosition);
+                }
+                TVector4 vDirection = m_vTranslation - *pCentre;
+                vDirection.NormaliseXZ();
+                pCamera->Unk7F0730D4(vDirection);
+            }
+        }
+    }
+    TUnk7F074AB4 *pMotor = m_oComponents.m_pMotor;
+    if (pMotor->Unk15() && pMotor->Unk16()) {
+        if (m_oComponents.m_pMoveProbe->IsStandablePosition(Unk7F0847A8(), g_fUnk80195A9C, 0, 2.0f)) {
+            Unk7F0840F0(m_vUnk2D0);
+            m_vUnk2D0.y -= 0.2f;
+            if (m_iUnk2B4 != 0) {
+                SetRespawn(reinterpret_cast<ANTCharEntity *>(m_pUnk2B8), m_vUnk2D0);
+            }
+        }
     }
 }
 

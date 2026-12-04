@@ -24,7 +24,7 @@ public:
     // Overrides (slot numbers from vtdiff against APlayerEntity).
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual TFLOAT Unk7F082CE0(); // slot 36
-    virtual void Unk7F079990(); // slot 131
+    virtual void Unk7F079990(TFLOAT a_fDeltaTime); // slot 131
     virtual TFLOAT Unk158(); // slot 158
     virtual void Unk7F0A7654(); // slot 159
     virtual const TCHAR *Unk195(); // slot 195

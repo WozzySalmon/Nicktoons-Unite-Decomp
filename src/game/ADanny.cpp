@@ -274,9 +274,9 @@ void ADanny::Unk7F082B5C(TFLOAT a_fDeltaTime)
     m_pUnk584->Unk7F1E6BA4(a_fDeltaTime);
 }
 
-void ADanny::Unk7F079990()
+void ADanny::Unk7F079990(TFLOAT a_fDeltaTime)
 {
-    APlayerEntity::Unk7F079990();
+    APlayerEntity::Unk7F079990(a_fDeltaTime);
 }
 
 void ADanny::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
