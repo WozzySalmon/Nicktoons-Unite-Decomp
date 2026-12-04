@@ -771,7 +771,7 @@ config.libs = [
             Object(Matching, "game/AGhostRatBehaviour.cpp"),
             Object(NonMatching, "game/ADeathZone.cpp"),
             Object(Matching, "game/APropTrampPlatform.cpp"),
-            Object(NonMatching, "game/Unk7F14746C.cpp"),
+            Object(Matching, "game/Unk7F14746C.cpp"),
             Object(Matching, "game/APickupSmall.cpp"),
             Object(NonMatching, "game/AKeyFrameLibraryManager.cpp"),
             Object(NonMatching, "game/AGiantClamBehaviour.cpp"),

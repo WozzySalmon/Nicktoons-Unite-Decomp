@@ -42,3 +42,8 @@ add_relocations:
 - source: .vmtext:0x7F116970
   type: ha
   target: lbl_800715E0
+# TUnk7F14746C::Unk7F1476DC: both branches load 0.15f, and the shared
+# @l is after the join, so dtk does not pair the first @ha.
+- source: .vmtext:0x7F147734
+  type: ha
+  target: lbl_8007EB80
