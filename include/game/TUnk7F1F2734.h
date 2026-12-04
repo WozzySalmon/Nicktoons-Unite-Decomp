@@ -5,7 +5,7 @@
 
 // The invulnerability-shield impact effect (0x40 bytes), allocated three
 // times by AShieldInvulnerability's constructor. Its constructor and
-// destructor are the first two functions of game/AShieldInvulnerability.cpp.
+// destructor are in src/game/Unk7F1F2734.cpp.
 class TUnk7F1F2734 : public TUnk7F1ED53C {
 public:
     TUnk7F1F2734();

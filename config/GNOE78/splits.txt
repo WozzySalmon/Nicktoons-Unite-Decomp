@@ -3142,11 +3142,15 @@ game/AShieldVlad.cpp:
 	.ctors      start:0x7F314FB8 end:0x7F314FBC
 	.dtors      start:0x7F31586C end:0x7F315870
 
+game/Unk7F1F2734.cpp:
+	.vmtext     start:0x7F1F2734 end:0x7F1F27D8
+	.rodata     start:0x8009E6A8 end:0x8009E708
+
 game/AShieldInvulnerability.cpp:
-	.vmtext     start:0x7F1F2734 end:0x7F1F2CDC
+	.vmtext     start:0x7F1F27D8 end:0x7F1F2CDC
 	.ctors      start:0x7F314FBC end:0x7F314FC0
 	.dtors      start:0x7F315870 end:0x7F315874
-	.rodata     start:0x8009E698 end:0x8009E708
+	.rodata     start:0x8009E708 end:0x8009EA80
 	.bss        start:0x8012D184 end:0x8012D1B4
 
 game/AShieldDoomsday.cpp:
