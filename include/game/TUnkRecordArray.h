@@ -7,21 +7,30 @@
 class TUnk7F068444;
 
 // A collision hit (0x30 bytes): the collision object hit, the surface
-// normal, the collision group and the distance. AGndMotorComponent's slot
-// 14 fills one; fn_7F0777E4 (game/ANTCharEntity.cpp) fills an array of
-// them, which AGndMotorComponent's fn_7F0B8BC0 walks (the hit's type at
-// 0x3C and entity at 0x34, the normal's y).
+// normal and the collision group. fn_7F0777E4 (game/ANTCharEntity.cpp)
+// fills an array of them, which AGndMotorComponent's fn_7F0B8BC0 walks (the
+// hit's type at 0x3C and entity at 0x34, the normal's y). The normal is
+// 16-byte aligned: the original's copies (the array's Clear and Add) copy
+// only the three fields, and fn_7F077F10 builds one with a brace
+// initialiser (GCC clears all 0x30 bytes with memset, then stores them).
 class TUnkRecord {
 public:
-    TUnk7F068444 *m_pHit;  // 0x0
-    TUINT8 m_aUnk04[0xC];  // 0x4..0xF
-    TVector4 m_vNormal;    // 0x10
-    TPString8 m_strGroup;  // 0x20
-    TFLOAT m_fDistance;    // 0x24
-    TUINT8 m_aUnk28[0x8];  // 0x28..0x2F
+    TUnk7F068444 *m_pHit;                         // 0x0
+    TVector4 m_vNormal __attribute__((aligned(16))); // 0x10
+    TPString8 m_strGroup;                         // 0x20
 };
 
-// Up to 5 hits after a count and 0xC bytes of padding. The functions are
+// AGndMotorComponent's ground probe result (slot 14, read by fn_7F0B6F5C):
+// the same three fields and the distance to the ground after the group.
+class TUnkGroundHit {
+public:
+    TUnk7F068444 *m_pHit;                         // 0x0
+    TVector4 m_vNormal __attribute__((aligned(16))); // 0x10
+    TPString8 m_strGroup;                         // 0x20
+    TFLOAT m_fDistance;                           // 0x24
+};
+
+// Up to 5 hits after a count (the records start at 0x10). The functions are
 // in game/ANTCharEntity.cpp.
 class TUnkRecordArray {
 public:
@@ -29,15 +38,16 @@ public:
     // Inline, but defined after its use in game/Unk7F0B6614.cpp, so that
     // unit has its own copy (0x7F0BAE48) that fn_7F0B8BC0 calls.
     ~TUnkRecordArray();
-    void Clear() __asm__("fn_7F0786C0");
-    TINT GetCount() __asm__("fn_7F0787CC");
+    void Clear();
+    TINT GetCount();
     TUnkRecord &operator[](TINT a_iIndex) { TUnkRecord *pRecords = m_aRecords; return pRecords[a_iIndex]; }
-    TINT GetCapacity() __asm__("fn_7F0787D4");
-    void Add(const TUnkRecord &a_rcRecord) __asm__("fn_7F0787DC");
+    TINT GetCapacity();
+    void Add(const TUnkRecord &a_rcRecord);
+    // Adds a record for a_pHit unless the array is full or already holds it.
+    void Unk7F077F10(TUnk7F068444 *a_pHit, const TVector4 &a_rcNormal, const TPString8 &a_rcGroup);
 
-    TINT m_iCount;         // 0x0
-    TUINT8 m_aUnk04[0xC]; // 0x4..0xF
-    TUnkRecord m_aRecords[5];
+    TINT m_iCount; // 0x0
+    TUnkRecord m_aRecords[5]; // 0x10
 };
 
 #endif

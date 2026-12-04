@@ -3,6 +3,7 @@
 // enemies and the other characters derive from it).
 #include <new>
 #include "game/ANTCharEntity.h"
+#include "game/AConsoleVar.h"
 #include "game/TUnk8019599C.h"
 #include "game/TUnk7F19D954.h"
 #include "game/TUnk7F068444.h"
@@ -50,7 +51,7 @@ extern const TINT lbl_80197CF8;
 extern TFLOAT lbl_801984EC;
 extern const TFLOAT lbl_801984C8;
 extern const TFLOAT lbl_801984D0;
-void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize);
+extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 extern TPString8 lbl_80196FF0 __asm__("lbl_80196FF0");
 extern TPString8 lbl_801970A8 __asm__("lbl_801970A8");
 extern TPString8 lbl_801971EC __asm__("lbl_801971EC");
@@ -69,28 +70,112 @@ extern TFLOAT lbl_801959C4 __asm__("lbl_801959C4");
 extern TFLOAT lbl_801959C8 __asm__("lbl_801959C8");
 extern TPString8 lbl_80196F44 __asm__("lbl_80196F44");
 
-// The array of plain vectors (up to 10) the AI's ground search callbacks
-// keep after a count and 0xC bytes of padding; the array of hit records is
-// in game/TUnkRecordArray.h.
+// The array of plain vectors (up to 10) the ground search callback below
+// keeps (the vectors start at 0x10); the array of hit records is in
+// game/TUnkRecordArray.h.
 class TUnkVectorArray {
 public:
+    TUnkVectorArray() : m_iCount(0) {}
     void Clear() __asm__("fn_7F0788F4");
     TINT GetCount() __asm__("fn_7F0788A4");
     TINT GetCapacity() __asm__("fn_7F0788AC");
     void Add(const TVector4 &a_rcVector) __asm__("fn_7F0788B4");
 
-    TINT m_iCount;         // 0x0
-    TUINT8 m_aUnk04[0xC]; // 0x4..0xF
-    TVector4 m_aVectors[10];
+    TINT m_iCount;                                       // 0x0
+    TVector4 m_aVectors[10] __attribute__((aligned(16))); // 0x10
 };
+
+// The three collision callbacks of the move (fn_7F0777E4) and the slide
+// (fn_7F078188). Each adds the hits it is told about to a hit array
+// (slot 5, with no normal and no group).
+//
+// Vtable lbl_800543D8: slot 1 accepts the polygons whose normal points
+// down less than lbl_801981D0, slot 6 keeps the group hit.
+class TUnk800543D8 : public TUnk7F1808E0Base {
+public:
+    TUnk800543D8(TUnkRecordArray *a_pHits) : m_pHits(a_pHits) {}
+    virtual TBOOL Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
+    virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
+    virtual void Unk6(const TPString8 &a_rName);
+    virtual ~TUnk800543D8() {}
+
+    TPString8 m_strGroup;     // 0x4
+    TUnkRecordArray *m_pHits; // 0x8
+};
+
+// Vtable lbl_80054388: only collects the hits.
+class TUnk80054388 : public TUnk7F1808E0Base {
+public:
+    TUnk80054388(TUnkRecordArray *a_pHits) : m_pHits(a_pHits) {}
+    virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
+    virtual ~TUnk80054388() {}
+
+    TUnkRecordArray *m_pHits; // 0x4
+};
+
+// Vtable lbl_80054338: slot 1 keeps the normal of every polygon hit (up to
+// 10), slot 6 the group.
+class TUnk80054338 : public TUnk7F1808E0Base {
+public:
+    TUnk80054338(TUnkRecordArray *a_pHits) : m_pHits(a_pHits) {}
+    virtual TBOOL Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
+    virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
+    virtual void Unk6(const TPString8 &a_rName);
+    virtual ~TUnk80054338() {}
+
+    TUnkVectorArray m_oNormals; // 0x10
+    TPString8 m_strGroup;       // 0xC0
+    TUnkRecordArray *m_pHits;   // 0xC4
+};
+
+void TUnk800543D8::Unk6(const TPString8 &a_rName) { m_strGroup = a_rName; }
+
+TBOOL TUnk800543D8::Unk5(TUnk7F068444 *a_pHit)
+{
+    if (m_pHits)
+        m_pHits->Unk7F077F10(a_pHit, TVector4::VEC_ZERO, TPString8());
+    return TFALSE;
+}
+
+TBOOL TUnk800543D8::Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
+{
+    return -a_rcNormal.y < g_fUnk801981D0;
+}
+
+TBOOL TUnk80054388::Unk5(TUnk7F068444 *a_pHit)
+{
+    if (m_pHits)
+        m_pHits->Unk7F077F10(a_pHit, TVector4::VEC_ZERO, TPString8());
+    return TFALSE;
+}
+
+void ANTCharEntity::Unk7F078B88(const TVector4 &a_rcCentre, TVector4 &a_rOut)
+{
+    a_rOut = a_rcCentre;
+    a_rOut.y += Unk7F084640()->y;
+}
+
+TBOOL TUnk80054338::Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
+{
+    if (m_oNormals.GetCount() < m_oNormals.GetCapacity())
+        m_oNormals.Add(a_rcNormal);
+    return TFALSE;
+}
+
+void TUnk80054338::Unk6(const TPString8 &a_rName) { m_strGroup = a_rName; }
+
+TBOOL TUnk80054338::Unk5(TUnk7F068444 *a_pHit)
+{
+    if (m_pHits)
+        m_pHits->Unk7F077F10(a_pHit, TVector4::VEC_ZERO, TPString8());
+    return TFALSE;
+}
 
 void TUnkRecordArray::Clear()
 {
     for (TINT i = 0; i < m_iCount; i++) {
         TUnkRecord oEmpty;
-        m_aRecords[i].m_pHit = oEmpty.m_pHit;
-        m_aRecords[i].m_vNormal = oEmpty.m_vNormal;
-        m_aRecords[i].m_strGroup = oEmpty.m_strGroup;
+        m_aRecords[i] = oEmpty;
     }
     m_iCount = 0;
 }
@@ -100,10 +185,7 @@ TINT TUnkRecordArray::GetCapacity() { return 5; }
 
 void TUnkRecordArray::Add(const TUnkRecord &a_rcRecord)
 {
-    TUnkRecord &rDst = *reinterpret_cast<TUnkRecord *>(m_iCount * 0x30 + (TUINT)this + 0x10);
-    rDst.m_pHit = a_rcRecord.m_pHit;
-    rDst.m_vNormal = a_rcRecord.m_vNormal;
-    rDst.m_strGroup = a_rcRecord.m_strGroup;
+    m_aRecords[m_iCount] = a_rcRecord;
     m_iCount++;
 }
 
@@ -643,6 +725,38 @@ TINT Unk7F077050(TINT a_iState)
     default:
         return 0;
     }
+}
+
+void TUnkRecordArray::Unk7F077F10(TUnk7F068444 *a_pHit, const TVector4 &a_rcNormal, const TPString8 &a_rcGroup)
+{
+    if (GetCount() < GetCapacity()) {
+        for (TINT i = 0; i < GetCount(); i++) {
+            if (m_aRecords[i].m_pHit == a_pHit)
+                return;
+        }
+        TUnkRecord oRecord = { a_pHit, a_rcNormal, a_rcGroup };
+        Add(oRecord);
+    }
+}
+
+// Pushes a_rvMove out along a_vNormal: by its part into the surface plus
+// the collision pushback (the vertical pushback on a ceiling-like face; a
+// face that leans down is made vertical first), scaled by a_fScale.
+void Unk7F07802C(TVector4 &a_rvMove, TVector4 a_vNormal, TFLOAT a_fScale)
+{
+    TVector4 vDir = a_rvMove;
+    vDir.Normalise();
+    TFLOAT fPush = -a_vNormal.Unk7F299154(vDir);
+    if (!(-a_vNormal.y >= g_fUnk801981D0)) {
+        if (!(a_vNormal.y >= 0.0f)) {
+            a_vNormal.y = 0.0f;
+            a_vNormal.Normalise();
+        }
+        fPush += g_cvCollisionPushback.m_fValue;
+    } else {
+        fPush += g_cvCollisionVerticalPushback.m_fValue;
+    }
+    a_rvMove.Add(a_vNormal * fPush * a_fScale);
 }
 
 ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)

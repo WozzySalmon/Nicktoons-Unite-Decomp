@@ -336,7 +336,7 @@ void AGndMotorComponent::Unk7F0B6D54(TINT &a_riTry)
 void AGndMotorComponent::Unk7F0B6F5C()
 {
     if (GetOwner()->Unk7F084624() != 20) {
-        TUnkRecord oHit;
+        TUnkGroundHit oHit;
         if (Unk14(g_fUnk80195AA0, &oHit)) {
             m_fUnk84 = oHit.m_fDistance;
             if ((TUINT)(oHit.m_pHit->m_iUnk3C - 1) <= 1) {
@@ -856,7 +856,7 @@ TINT AGndMotorComponent::Unk7F0BA764(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDel
 
 TINT AGndMotorComponent::Unk14(TFLOAT a_fDistance, void *a_pResult)
 {
-    TUnkRecord *pResult = (TUnkRecord *)a_pResult;
+    TUnkGroundHit *pResult = (TUnkGroundHit *)a_pResult;
     TFLOAT fDistance = a_fDistance;
     TVector4 vNormal;
     AGndMotorGroundFilter oFilter(pResult != TNULL ? &pResult->m_strGroup : TNULL);

@@ -134,6 +134,8 @@ public:
     // new position to a_rvPosition and the hits to a_pHits when it is not
     // TNULL (AGndMotorComponent's fn_7F0B7290 passes TNULL once).
     TVector4 Unk7F0777E4(TVector4 a_vMove, TVector4 &a_rvPosition, TUnkRecordArray *a_pHits) __asm__("fn_7F0777E4");
+    // The position for a centre: a_rcCentre raised by the box's half height.
+    void Unk7F078B88(const TVector4 &a_rcCentre, TVector4 &a_rOut);
     TINT Unk7F07CC04() __asm__("fn_7F07CC04");
     void Unk7F07DBD4(TINT a_iState, TINT a_iSet, const TVector4 *a_pTarget) __asm__("fn_7F07DBD4");
     TFLOAT Unk7F07E8F8() __asm__("fn_7F07E8F8");
