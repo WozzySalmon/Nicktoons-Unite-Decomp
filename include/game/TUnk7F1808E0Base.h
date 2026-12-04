@@ -15,8 +15,11 @@ public:
     // Slot 1 filters a polygon by its normal and corners (OpenToshi's
     // ACollisionFunctor::PreFilterSweptAABBPoly; the base returns 0).
     virtual TBOOL Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle) __asm__("fn_7F0698E0");
-    virtual TINT Unk2() __asm__("fn_7F0698E8");
-    virtual TINT Unk3() __asm__("fn_7F0698F0");
+    // Slots 2 and 3 filter a polygon by its normal too (OpenToshi's
+    // PreFilterSweptSpherePoly and PreFilterSpherePoly): AGndMotorComponent's
+    // ground filter reads the normal's y in both.
+    virtual TBOOL Unk2(const TVector4 &a_rcNormal) __asm__("fn_7F0698E8");
+    virtual TBOOL Unk3(const TVector4 &a_rcNormal) __asm__("fn_7F0698F0");
     // Slot 4 tests a surface normal (fn_7F0698F8 returns TFALSE; the
     // ground search below and the AI network's probe override it).
     virtual TBOOL Unk4(const TVector4 &a_rcNormal) __asm__("fn_7F0698F8");

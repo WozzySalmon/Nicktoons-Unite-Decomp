@@ -25,7 +25,9 @@ public:
     virtual void Unk7F08465C(TFLOAT a_fDeltaTime); // slot 38
     virtual void Unk7F084660(); // slot 39
     virtual void Unk7F07DB8C(); // slot 84
-    virtual void Unk03(); // TUnk7F13ED24 slot 3
+    // Not virtual: neither of the original's tables (lbl_80085CD0, and
+    // lbl_80085CB0 for TUnk7F13ED24) has a slot for it, and slot 85 is Unk85.
+    void Unk03();
 
     // Inline in the class's source: the original emits them after the
     // static initialiser, in this declaration order.

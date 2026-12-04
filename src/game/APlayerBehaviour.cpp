@@ -503,7 +503,7 @@ TBOOL APlayerBehaviour::Unk7F0B121C()
         return TFALSE;
     if (pOwner->m_oComponents.m_pMotor->GetClass()->IsA(&AGndMotorComponent::ms_oClass) == 0)
         return TFALSE;
-    TObject *pChild = ((AGndMotorComponent *)pOwner->m_oComponents.m_pMotor)->m_pUnk8C;
+    ANTWorldEntity *pChild = ((AGndMotorComponent *)pOwner->m_oComponents.m_pMotor)->m_pUnk8C;
     if (pChild == TNULL)
         return TFALSE;
     TClass *pClass = pChild->GetClass();

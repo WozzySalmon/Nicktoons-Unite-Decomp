@@ -5,13 +5,29 @@
 #include "game/TUnk7F1ACC00.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
+#include "toshi/TPString8.h"
 
 class ANTCharEntity;
+class ANTWorldEntity;
 class AAIMoveProbe;
 
 // cos 50 degrees (0.6427876), and a tuning value (0.05) in .sdata.
 extern const TFLOAT g_fUnk801981D0 __asm__("lbl_801981D0");
 extern TFLOAT g_fUnk80195A9C __asm__("lbl_80195A9C");
+
+class TUnk7F068444;
+
+// What slot 14 (fn_7F0BA594) found under the owner (0x30 bytes on
+// fn_7F0B6F5C's stack): the collision object hit, the surface normal, the
+// collision group and the distance.
+struct AGndMotorGroundHit {
+    TUnk7F068444 *m_pHit;     // 0x0
+    TUINT8 m_aUnk04[0xC];     // 0x4
+    TVector4 m_vNormal;       // 0x10
+    TPString8 m_strGroup;     // 0x20
+    TFLOAT m_fDistance;       // 0x24
+    TUINT8 m_aUnk28[0x8];     // 0x28
+};
 
 // The motor component at AActor::m_pMotor, and the component the owner's
 // list is searched for (0x190 bytes): it moves its owner (an
@@ -88,13 +104,27 @@ public:
     virtual TINT Unk7F0B957C() __asm__("fn_7F0B957C");
 
     void Unk7F0B6918() __asm__("fn_7F0B6918");
-    void Unk7F0B7290() __asm__("fn_7F0B7290");
-    void Unk7F0B856C() __asm__("fn_7F0B856C");
-    // The owner's AI behaviour picks fn_7F0B856C or fn_7F0B7290.
-    void Unk7F0B8EA0();
+    // Tries the next spot around the owner (a_riTry counts the tries: 16
+    // directions on 6 rings); -1 once the owner has been moved there.
+    void Unk7F0B6D54(TINT &a_riTry);
+    void Unk7F0B7290(TFLOAT a_fDeltaTime) __asm__("fn_7F0B7290");
+    void Unk7F0B856C(TFLOAT a_fDeltaTime) __asm__("fn_7F0B856C");
+    // Moves the owner to a_rcPosition; a move in X/Z turns m_vUnk50 that way.
+    void Unk7F0B717C(const TVector4 &a_rcPosition);
+    // The owner's AI behaviour picks fn_7F0B856C or fn_7F0B7290 (fn_7F0B8FF8
+    // passes its delta time on).
+    void Unk7F0B8EA0(TFLOAT a_fDeltaTime);
+    // Follows the jump curve m_oJump while it runs.
+    void Unk7F0B8EDC(TFLOAT a_fDeltaTime);
+    void Unk7F0B8BC0(TFLOAT a_fDeltaTime) __asm__("fn_7F0B8BC0");
     void Unk7F0B8FF8(TFLOAT a_fDeltaTime) __asm__("fn_7F0B8FF8");
+    // Steers the X/Z velocity towards a_rcDirection.
+    void Unk7F0B90F8(TFLOAT a_fDeltaTime, const TVector4 &a_rcDirection);
     // Empty.
     void Unk7F0BAA7C();
+    // Whether a_pEntity is a trampoline-like prop (an anemone asks its slot
+    // 85).
+    TBOOL Unk7F0BA184(ANTWorldEntity *a_pEntity);
     // The jump and the flight of Unk27.
     TINT Unk7F0B9AEC() __asm__("fn_7F0B9AEC");
     TINT Unk7F0BA764() __asm__("fn_7F0BA764");
@@ -118,7 +148,7 @@ public:
     TINT m_iUnk80;                // 0x80
     TFLOAT m_fUnk84;              // 0x84: -1
     TFLOAT m_fUnk88;              // 0x88
-    TObject *m_pUnk8C;            // 0x8C: child checked by APlayerBehaviour
+    ANTWorldEntity *m_pUnk8C;     // 0x8C: the entity stood on (APlayerBehaviour checks it)
     TVector4 m_vUnk90;            // 0x90: Unk46 returns it
     TVector4 m_vUnkA0;            // 0xA0
     TFLOAT m_fUnkB0;              // 0xB0: m_vUnkA0's time
