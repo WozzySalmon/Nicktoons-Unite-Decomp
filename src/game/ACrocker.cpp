@@ -40,6 +40,12 @@
 #include "game/ASSeqController.h"
 #include "game/TUnk7F074AB4.h"
 #include "game/AModelInstance.h"
+#include "game/ACameraCollisionEdge.h"
+#include "game/ALetterBoxHudElement.h"
+#include "game/AFloatHudElement.h"
+#include "game/TUnk80195718.h"
+#include "game/AWeaponShrinkGun.h"
+#include "game/AParticleSystemGeneric.h"
 
 // Functions of other units that the code calls but whose class is not known.
 class TUnk7F01C4FC;
@@ -82,6 +88,33 @@ extern TPString8 lbl_800E86DC __asm__("lbl_800E86DC");
 TString8 s_strRechargeName;
 extern TPString8 lbl_80196EFC __asm__("lbl_80196EFC");
 extern TPString8 lbl_80196F08 __asm__("lbl_80196F08");
+
+// The boss's behaviour, through the entity (an inline the original
+// expands with its own copy of the base pointer).
+static inline ACrockerBehaviour *GetBehaviour(ANTCharEntity *a_pEntity)
+{
+    return (ACrockerBehaviour *)a_pEntity->m_oComponents.GetBehaviour();
+}
+
+// The entity's model, through its animated object (an inline the original
+// expands with its own copy of the base pointer).
+static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity)
+{
+    return a_pEntity->m_pAnimD0->GetModelRef();
+}
+
+// The entity's animated object, through the base pointer.
+static inline AAnimatableObject *GetAnim(ANTWorldEntityAnimated *a_pEntity) { return a_pEntity->m_pAnimD0; }
+
+// Sets or clears bit 3 of the entity's flag byte at 0xB8.
+static inline void SetUnkB8Bit3(ANTWorldEntity *a_pEntity, TBOOL a_bSet)
+{
+    if (a_bSet)
+        a_pEntity->m_ucUnkB8 |= 8;
+    else
+        a_pEntity->m_ucUnkB8 &= ~8;
+}
+
 extern TPString8 lbl_80196EF0 __asm__("lbl_80196EF0");
 extern TPString8 lbl_80196EE4 __asm__("lbl_80196EE4");
 extern TUnk80195C20 *lbl_80195C20 __asm__("lbl_80195C20");
@@ -95,14 +128,116 @@ void ACrocker::InitialiseClass() {}
 void ACrocker::DeinitialiseClass() {}
 
 ACrocker::ACrocker()
-    : AEnemyBoss(s_strCrockerBoss.m_oString), m_oUnk5B0(1.2f, 3.0f, 0.3f, 30.0f)
+    : AEnemyBoss(s_strCrockerBoss.m_oString)
+    , m_iUnk410(0)
+    , m_iUnk414(0)
+    , m_iUnk42C(0)
+    , m_iUnk44C(-1)
+    , m_pUnk554(TNULL)
+    , m_iUnk558(0)
+    , m_fUnk568(0.0f)
+    , m_iUnk56C(-1)
+    , m_oUnk570(0.0f, 1.33f)
+    , m_iUnk584(-1)
+    , m_iUnk588(-1)
+    , m_pUnk58C(TNULL)
+    , m_pUnk590(TNULL)
+    , m_oUnk5B0(1.2f, 3.0f, 0.3f, 30.0f)
+    , m_bUnk630(TTRUE)
+    , m_iUnk634(0)
+    , m_iUnk638(0)
+    , m_pUnk678(TNULL)
+    , m_pUnk67C(TNULL)
+    , m_iUnk680(-1)
 {
-    // Not decompiled yet: the original is 0xB80 bytes.
+    m_pUnk674 = new TUnk7F10F500;
+    ANTCharEntity *pChar = this;
+    pChar->ANTWorldEntityAnimated::Unk7F08461C(1);
+    pChar->Unk7F079494();
+    pChar->Unk7F079564();
+    pChar->Unk7F082720();
+    pChar->Unk7F07A5C4(0);
+    pChar->ANTCharEntity::Unk7F082B04(TVector4(1.0f, 2.5f, 0.5f, 1.0f));
+    m_iUnk418 = GetModelRef(this)->Unk7F05C1C0(TString8("ch_locatorlhand"));
+    m_iUnk41C = GetModelRef(this)->Unk7F05C1C0(TString8("ch_locatorrhand"));
+    m_iUnk420 = GetModelRef(this)->Unk7F05C1C0(TString8("ch_locator_wandl"));
+    m_iUnk424 = GetModelRef(this)->Unk7F05C1C0(TString8("ch_locator_wandr"));
+    m_iUnk56C = GetModelRef(this)->Unk7F05C1C0(TString8("c_pelvis"));
+
+    m_oWand55C = (AModelInstance *)lbl_801958A0->Unk7F05F25C(TString8("crocker_wand"));
+    m_oWand560 = (AModelInstance *)lbl_801958A0->Unk7F05F25C(TString8("crocker_wand"));
+    m_oWand55C->Unk7F05C010(1);
+    m_oWand560->Unk7F05C010(1);
+    m_oRecharge564 = (AModelInstance *)lbl_801958A0->Unk7F05F25C(TString8("fx_crockerrecharge"));
+    m_oRecharge564->Unk7F05C010(0);
+    m_oRecharge564->Unk7F05C808();
+    m_oRecharge564->m_uiUnk14 |= 0x10;
+    m_oRecharge564->Unk7F05C5A0(0.0f);
+    m_oRecharge564->Unk7F05D584(TVector4::VEC_NEGY);
+    m_oRecharge564->Unk7F05CEC8(0, 0);
+    m_iUnk428 = m_oWand55C->Unk7F05C1C0(TString8("ch_locator_missile"));
+
+    TINT iHealth = g_pUnk80195B1C->m_piUnk0[5];
+    pChar->m_iUnk17C = iHealth;
+    m_iUnk180 = iHealth;
+    m_strUnk8 = "crocker";
+    Unk7F0C3B14((TUnk7F01C4FC *)new TUnk7F01B184(static_cast<ANTCharEntity *>(this)));
+    AEnemyBoss::Unk7F0BCCC0(1);
+    GetAnim(this)->PlayAnimation(s_strCrockerIdle.m_oString);
+    m_pUnk404->Unk7F0181B0(0);
+    m_iUnk584 = GetModelRef(this)->Unk7F05C1C0(TString8("ch_locatorrfoot"));
+    m_iUnk588 = GetModelRef(this)->Unk7F05C1C0(TString8("ch_locatorlfoot"));
+    m_pUnk58C = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
+    m_pUnk590 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
+    Unk7F10FFF0();
+    m_oComponents.m_pMotor->SetUnk10(0);
+    GetModelRef(this)->Unk7F05D948(Unk7F10D084, this);
+    m_oUnk5B0.Unk7F1E2310();
+    Unk7F0C37D0();
+    Unk7F0C3BF4(0x25B);
+    Unk7F0C3C08(TUnk80195718::ms_pSingleton->m_pUnkC->m_iUnk00, TUnk80195718::ms_pSingleton->m_pUnkC->m_fUnk04,
+                TUnk80195718::ms_pSingleton->m_pUnkC->m_fUnk08);
 }
 
 ACrocker::~ACrocker()
 {
-    // Not decompiled yet: the original is 0x3C0 bytes.
+    Unk7F1104A4(TFALSE);
+    {
+        AModelInstance *pModel = m_oWand560;
+        m_oWand560 = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
+    {
+        AModelInstance *pModel = m_oWand55C;
+        m_oWand55C = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
+    if (m_oRecharge564 != TNULL) {
+        AModelInstance *pModel = m_oRecharge564;
+        m_oRecharge564 = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
+    if (m_pUnk58C) {
+        m_pUnk58C->Unk7F22CF78();
+        m_pUnk58C = TNULL;
+    }
+    if (m_pUnk590) {
+        m_pUnk590->Unk7F22CF78();
+        m_pUnk590 = TNULL;
+    }
+    if (m_pUnk678) {
+        delete[] m_pUnk678;
+        m_pUnk678 = TNULL;
+    }
+    if (m_pUnk67C) {
+        delete m_pUnk67C;
+        m_pUnk67C = TNULL;
+    }
+    Unk7F10E9D8();
+    if (m_pUnk674) {
+        delete m_pUnk674;
+        m_pUnk674 = TNULL;
+    }
 }
 
 // Helpers built from the object's state flags.
@@ -142,11 +277,9 @@ TUnk7F110914::TUnk7F110914()
 {
 }
 
-void Unk7F1108D4(TUnk7F110914 *a_pRecord, TINT a_iFlag)
+TUnk7F110914::~TUnk7F110914()
 {
-    Unk7F110958(a_pRecord);
-    if (a_iFlag & 1)
-        TFree(a_pRecord);
+    Unk7F110958(this);
 }
 
 void Unk7F110914(TUnk7F110914 *a_pRecord, const TCHAR *a_szName)
@@ -445,9 +578,54 @@ void ACrocker::Unk7F1104A4(TBOOL a_bOn)
     }
 }
 
+// Slot 35 (the level has loaded): the behaviour builds its waypoints, the
+// boss moves to its start point, and the three stages' spawn points and
+// waypoint records are looked up by name.
 void ACrocker::Unk7F084654()
 {
-    // Not decompiled yet: the original is 0x420 bytes.
+    ACrockerBehaviour *pBehaviour = GetBehaviour(this);
+    pBehaviour->Unk7F111F98();
+    TVector4 vStart;
+    pBehaviour->Unk7F111D2C(vStart);
+    Unk7F084118(vStart);
+    m_vUnk610 = m_vTranslation;
+
+    TString8 oName((T2Allocator *)TNULL);
+    m_iUnk450 = 5;
+    m_iUnk454 = 5;
+    m_iUnk458 = 4;
+    for (TINT i = 0; i < m_iUnk450; i++) {
+        oName.Format("Stage1spawn_0%d", i + 1);
+        ANTWorldEntity *pPoint = ANTWorldEntity::Unk7F0835F0(
+            TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+        m_aavUnk460[0][i] = pPoint->m_vTranslation;
+    }
+    for (TINT i = 0; i < m_iUnk454; i++) {
+        oName.Format("Stage2spawn_0%d", i + 1);
+        ANTWorldEntity *pPoint = ANTWorldEntity::Unk7F0835F0(
+            TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+        m_aavUnk460[1][i] = pPoint->m_vTranslation;
+    }
+    for (TINT i = 0; i < m_iUnk458; i++) {
+        oName.Format("Stage3spawn_0%d", i + 1);
+        ANTWorldEntity *pPoint = ANTWorldEntity::Unk7F0835F0(
+            TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+        m_aavUnk460[2][i] = pPoint->m_vTranslation;
+    }
+
+    TUnk80195AE0::ms_pSingleton->Unk7F0C404C(0, 4);
+    TUnk80195AE0::ms_pSingleton->Unk7F0C404C(2, 8);
+    TUnk80195AE0::ms_pSingleton->Unk7F0C404C(1, 8);
+
+    m_pUnk678 = new TUnk7F110914[3];
+    for (TINT i = 0; i < 3; i++) {
+        TString8 oFormat((T2Allocator *)TNULL);
+        oFormat.Format("Stage%dspawn_%%.2d", i + 1);
+        Unk7F110914(&m_pUnk678[i], oFormat);
+    }
+    m_pUnk67C = new TUnk7F110AD4;
+    Unk7F110B14(m_pUnk67C, m_pUnk678);
+    ANTWorldEntityAnimated::Unk7F084654();
 }
 
 void ACrocker::Unk7F07BFF8(TFLOAT a_fDeltaTime)
@@ -516,18 +694,6 @@ TClass ACrocker::ms_oClass("ACrocker", &AEnemyBoss::ms_oClass, ACrocker::CreateT
                            ACrocker::DeinitialiseClass, 0x10000, sizeof(ACrocker), 16);
 
 inline TINT ACrocker::Unk145() { return 0x18; }
-
-// The entity's animated object, through the base pointer.
-static inline AAnimatableObject *GetAnim(ANTWorldEntityAnimated *a_pEntity) { return a_pEntity->m_pAnimD0; }
-
-// Sets or clears bit 3 of the entity's flag byte at 0xB8.
-static inline void SetUnkB8Bit3(ANTWorldEntity *a_pEntity, TBOOL a_bSet)
-{
-    if (a_bSet)
-        a_pEntity->m_ucUnkB8 |= 8;
-    else
-        a_pEntity->m_ucUnkB8 &= ~8;
-}
 
 // Slot 6, as ACalamitous's: a scripted sequence takes (a_iUnk1 != 0) or
 // gives back control. Taking it saves the transform and which components

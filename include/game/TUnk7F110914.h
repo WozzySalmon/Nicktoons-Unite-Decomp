@@ -33,6 +33,7 @@ public:
 class TUnk7F110914 {
 public:
     TUnk7F110914();
+    ~TUnk7F110914();
 
     TINT m_iUnk0;                   // 0x0
     TUnk7F110B68Node *m_pUnk4;      // 0x4: the nodes tested by the random search

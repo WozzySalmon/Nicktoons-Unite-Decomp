@@ -91,19 +91,18 @@ public:
     TINT m_iUnk41C;                        // 0x41C: right-hand bone
     TINT m_iUnk420;                        // 0x420: left wand bone
     TINT m_iUnk424;                        // 0x424: right wand bone
-    TINT m_iUnk428;                        // 0x428: pelvis bone
+    TINT m_iUnk428;                        // 0x428: the wand's missile locator bone
     TINT m_iUnk42C;                        // 0x42C
     TUINT8 m_aUnk430[0x10];                // 0x430..0x43F
-    TINT m_aiUnk440[4];                    // 0x440..0x44C: player slots
+    TINT m_aiUnk440[3];                    // 0x440..0x44B: player slots
+    TINT m_iUnk44C;                        // 0x44C: -1 at first
     TINT m_iUnk450;                        // 0x450: spawn counts
     TINT m_iUnk454;
     TINT m_iUnk458;
     TUINT8 m_aUnk45C[0x4];
-    TVector4 m_avUnk460[5];                 // 0x460: stage 1 spawn points
-    TVector4 m_avUnk4B0[4];                 // 0x4B0: stage 2 spawn points
-    TUINT8 m_aUnk4F0[0x10];                // 0x4F0..0x4FF
-    TVector4 m_avUnk500[4];                 // 0x500: stage 3 spawn points
-    TUINT8 m_aUnk540[0x10];                // 0x540..0x54F
+    // 0x460..0x54F: the spawn points of each stage (5, 5 and 4 are used).
+    // The constructor's empty 3x5 loop is this array's TVector4 constructor.
+    TVector4 m_aavUnk460[3][5];
     TFLOAT m_fUnk550;                      // 0x550
     AParticleSystemGeneric *m_pUnk554;            // 0x554: the active effect
     TINT m_iUnk558;                        // 0x558: its kind
@@ -111,7 +110,7 @@ public:
     TRef<AModelInstance> m_oWand55C;       // 0x560: wand model
     TRef<AModelInstance> m_oRecharge564;   // 0x564: recharge effect model
     TFLOAT m_fUnk568;                      // 0x568
-    TUINT8 m_aUnk56C[0x4];                 // 0x56C..0x56F
+    TINT m_iUnk56C;                        // 0x56C: pelvis bone
     TUnk7F1F6E64 m_oUnk570;                // 0x570
     TINT m_iUnk584;                        // 0x584: right-foot bone
     TINT m_iUnk588;                        // 0x588: left-foot bone
