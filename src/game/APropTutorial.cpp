@@ -35,22 +35,16 @@ APropTutorial::APropTutorial()
     : AWorldPropAnimated(TPString8::Create(TUnk80196050::GetTPString8Pool(), "QuestionMark")),
       m_oUnk1F0(0.1f, 0.016f, 30.0f)
 {
-    TUnk7F1E8F14 *pObj = &m_oUnk180;
-
     m_fUnk220 = 0.0f;
     m_pUnk224 = 0;
     m_pUnk228 = 0;
 
-    {
-        TRef<AModelInstance> oModel;
-        oModel = m_pAnimD0->GetModelInstance();
-        oModel->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.25f, 0.75f));
-    }
+    m_pAnimD0->GetModelRef()->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.25f, 0.75f));
 
     Unk7F08461C(1);
 
-    pObj->Unk7F1E8F20(TVector4(0.3137f, 0.53725f, 0.996078f, 0.75f), 1.0f, 0.0f);
-    pObj->Unk7F1E9388(0.75f);
+    m_oUnk180.Unk7F1E8F20(TVector4(0.3137f, 0.53725f, 0.996078f, 0.75f), 1.0f, 0.0f);
+    m_oUnk180.Unk7F1E9388(0.75f);
 }
 
 APropTutorial::~APropTutorial()
@@ -137,37 +131,36 @@ void APropTutorial::Unk7F082B5C(TFLOAT a_fDeltaTime)
     Unk7F13AA34();
 }
 
+// Squared distance on the XZ plane.
+static inline TFLOAT DistanceSqXZ(const TVector4 &a_rcA, const TVector4 &a_rcB)
+{
+    TFLOAT fDX = a_rcA.x - a_rcB.x;
+    TFLOAT fDZ = a_rcA.z - a_rcB.z;
+    return fDX * fDX + fDZ * fDZ;
+}
+
 void APropTutorial::Unk7F13AA34()
 {
     TFLOAT fMinDistSq = 25.0f;
-    APropTutorial *pThis = this;
-    TVector4 *pPos = &pThis->m_vTranslation;
 
     for (TINT i = 0; i < 4; i++) {
         APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
         if (pPlayer && pPlayer->Unk7F080388() == TTRUE) {
-            TFLOAT fDX = pPos->x - pPlayer->m_vTranslation.x;
-            TFLOAT fDZ = pPos->z - pPlayer->m_vTranslation.z;
-            TFLOAT fDistSq = fDX * fDX + fDZ * fDZ;
+            TFLOAT fDistSq = DistanceSqXZ(m_vTranslation, pPlayer->m_vTranslation);
             if (!(fMinDistSq < fDistSq))
                 fMinDistSq = fDistSq;
         }
     }
 
-    if (fMinDistSq >= 25.0f) {
-        m_fUnk220 = 0.0f;
-
-        TRef<AModelInstance> oModel;
-        oModel = m_pAnimD0->GetModelInstance();
-        oModel->Unk7F05C5A0(0.0f);
-    } else {
+    if (!(fMinDistSq >= 25.0f)) {
         TFLOAT fGlow = 1.0f - fMinDistSq * 0.04f;
         if (m_pUnk228)
             m_pUnk228->Unk7F1F84D8(fGlow * 0.15f);
-
-        TRef<AModelInstance> oModel;
-        oModel = m_pAnimD0->GetModelInstance();
-        oModel->Unk7F05C5A0(fGlow * 0.8f + 0.2f);
+        m_pAnimD0->GetModelRef()->Unk7F05C5A0(fGlow * 0.8f + 0.2f);
+    } else {
+        if (m_pUnk228)
+            m_pUnk228->Unk7F1F84D8(0.0f);
+        m_pAnimD0->GetModelRef()->Unk7F05C5A0(0.2f);
     }
 }
 
@@ -206,20 +199,15 @@ void APropTutorial::Unk7F13AD58()
 
 void APropTutorial::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
-    APropTutorial *pThis = this;
-    TUnk7F069E78 *pProps = a_pProperties;
-    AWorldPropAnimated::Unk7F0828CC(pProps);
+    AWorldPropAnimated::Unk7F0828CC(a_pProperties);
 
     const char *szLocale;
-    pProps->Unk7F069ED8(szLocale, "Locale");
-    pThis->m_iUnk174 = TUnk80195F28::ms_pSingleton->Unk7F245634(szLocale);
+    a_pProperties->Unk7F069ED8(szLocale, "Locale");
+    m_iUnk174 = TUnk80195F28::ms_pSingleton->Unk7F245634(szLocale);
 
-    pThis->m_pUnk20->m_iUnk38 = 0;
+    m_pUnk20->m_iUnk38 = 0;
 
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
-        oModel->Unk7F05CBEC();
-    }
+    m_pAnimD0->GetModelRef()->Unk7F05CBEC();
 }
 
 inline TBOOL APropTutorial::Unk7F08469C()

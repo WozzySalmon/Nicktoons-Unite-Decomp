@@ -50,41 +50,25 @@ extern const TINT lbl_80197CFC;
 AGhostRat::AGhostRat()
     : AEnemy(s_strAGhostRatName.m_oString), m_pUnk400(TNULL)
 {
-    TVector4 oColour;
-    TVector4 *pColour = &oColour;
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-
     pChar->Unk7F079494();
     pChar->Unk7F079564();
     pChar->Unk7F082720();
     pChar->ANTWorldEntityAnimated::Unk7F08461C(1);
     pChar->Unk7F07A5C4(0);
-
-    pColour->Set(0.35f, 0.25f, 0.35f, 1.0f);
-    pChar->Unk7F082B04(*pColour);
-
+    pChar->ANTCharEntity::Unk7F082B04(TVector4(0.35f, 0.25f, 0.35f, 1.0f));
     pChar->m_iUnk164 |= 2;
 
-    T2GenericSList::Node *pNode = m_oRoot.Next();
-    T2GenericSList::Node *pEnd = &m_oRoot;
-    AAIPathFinder *pPathFinder = TNULL;
-    while (pNode != pEnd) {
-        pPathFinder = static_cast<AAIPathFinder *>(static_cast<ANTEntityComponent *>(pNode));
-        if (pPathFinder->GetClass()->IsA(&AAIPathFinder::ms_oClass))
-            break;
-        pNode = pNode->Next();
-    }
-    pPathFinder->m_iUnk1C = 4;
+    FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
 
-    pChar->m_fUnk158 = g_pUnk80195B40->m_fUnk4;
-    pChar->m_fUnk15C = g_pUnk80195B40->m_fUnk8;
+    ANTCharEntity *pChar2 = static_cast<ANTCharEntity *>(this);
+    pChar2->m_fUnk158 = g_pUnk80195B40->m_fUnk4;
+    pChar2->m_fUnk15C = g_pUnk80195B40->m_fUnk8;
+    pChar2->m_pAnimD0->GetModelRef()->Unk7F05D870();
 
-    TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelInstance());
-    oModel->Unk7F05D870();
-
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 0.85f);
-    pChar->m_iUnk17C = g_pUnk80195B40->m_iUnk0;
-    pChar->m_iUnk180 = g_pUnk80195B40->m_iUnk0;
+    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar2, 0.85f);
+    pChar2->m_iUnk17C = g_pUnk80195B40->m_iUnk0;
+    pChar2->m_iUnk180 = g_pUnk80195B40->m_iUnk0;
 }
 
 AGhostRat::~AGhostRat()
@@ -93,28 +77,21 @@ AGhostRat::~AGhostRat()
 
 void AGhostRat::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    TVector4 oDirection;
-    TVector4 oTarget;
-    TVector4 *pDir = &oDirection;
-    AGhostRat *pThis = this;
-
-    if (pThis->Unk7F084688() != 0 && pThis->Unk7F084624() != 0x83) {
-        pThis->Unk7F084690();
-        AGhostRatSchedule *pSchedule = static_cast<ANTWorldEntity *>(pThis)->FindComponent<AGhostRatSchedule>();
-        pSchedule->Unk7F1C1548(0x5E);
+    if (Unk7F084688() != 0 && Unk7F084624() != 0x83) {
+        Unk7F084690();
+        FindComponent<AGhostRatSchedule>()->Unk7F1C1548(0x5E);
     }
 
     if (!(m_fUnk420 <= 0.0f))
         m_fUnk420 -= a_fDeltaTime;
 
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(pThis);
-    AMotorComponent *pMotor = pChar->m_oComponents.m_pMotor;
-    *pDir = pMotor->Unk24();
-    pDir->NormaliseXZ();
+    TVector4 oDirection = m_oComponents.m_pMotor->Unk24();
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    oDirection.NormaliseXZ();
 
     if (Unk7F084624() == 1) {
-        oTarget = pThis->Unk7F083F24().GetTranslation();
-        TFLOAT fAngle = TMath::AngleBetweenXZ(oTarget, *pDir);
+        TVector4 oForward = pChar->Unk7F083F24().AsBasisVector4(BASISVECTOR_FORWARD);
+        TFLOAT fAngle = TMath::AngleBetweenXZ(oForward, oDirection);
         if (!(fAngle <= 0.05f))
             Unk7F0BFAB4(s_strAGhostRatTurnRight.m_oString);
         else if (!(fAngle >= -0.05f))
@@ -125,7 +102,7 @@ void AGhostRat::Unk7F082B5C(TFLOAT a_fDeltaTime)
         }
     }
 
-    pThis->AEnemy::Unk7F082B5C(a_fDeltaTime);
+    AEnemy::Unk7F082B5C(a_fDeltaTime);
 }
 
 AGhostRatBehaviour *AGhostRat::Unk7F079730()
@@ -155,21 +132,13 @@ void AGhostRat::Unk7F0797A4()
 
 void AGhostRat::Unk7F0BCCC0(TINT a_iUnk)
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-
     AEnemy::Unk7F0BCCC0(a_iUnk);
-    Unk7F0C07D8();
-
-    T2GenericSList::Node *pNode = m_oRoot.Next();
-    T2GenericSList::Node *pEnd = &m_oRoot;
-    AGhostRatSchedule *pSchedule = TNULL;
-    while (pNode != pEnd) {
-        pSchedule = static_cast<AGhostRatSchedule *>(static_cast<ANTEntityComponent *>(pNode));
-        if (pSchedule->GetClass()->IsA(&AGhostRatSchedule::ms_oClass))
-            break;
-        pNode = pNode->Next();
+    static_cast<ANTCharEntity *>(this)->Unk7F07F5BC(a_iUnk);
+    if (a_iUnk != 0) {
+        m_fUnk420 = g_pUnk80195B40->m_fUnkC;
+        m_pUnk400 = TNULL;
     }
-    pSchedule->Unk7F1C1548(0x5C);
+    FindComponent<AGhostRatSchedule>()->Unk7F1C1548(0x5C);
 }
 
 void AGhostRat::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
@@ -219,7 +188,18 @@ void AGhostRat::Unk7F07F5BC(TINT a_iUnk)
 
 void AGhostRat::Unk7F07C2F0(TINT a_iUnk)
 {
-    AEnemy::Unk7F07C2F0(a_iUnk);
+    switch (a_iUnk) {
+    case 0:
+    case 1:
+    case 2:
+    case 0x83: {
+        ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+        pChar->m_pAnimD0->Unk7F020DF4(s_strAGhostRatTurnRight.m_oString);
+        pChar->m_pAnimD0->Unk7F020DF4(s_strAGhostRatTurnLeft.m_oString);
+        AEnemy::Unk7F07C2F0(a_iUnk);
+        break;
+    }
+    }
 }
 
 TBOOL AGhostRat::Unk7F0F7E94()
