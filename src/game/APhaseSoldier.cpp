@@ -69,8 +69,8 @@ APhaseSoldier::APhaseSoldier()
     TVector4 oColour(0.2f, 0.6f, 0.2f, 1.0f);
     Unk7F082B04(oColour);
 
-    m_fUnk148 = g_pUnk80195B64->m_pUnk0->m_fUnk8;
-    m_fUnk14C = g_pUnk80195B64->m_pUnk0->m_fUnkC;
+    m_fUnk158 = g_pUnk80195B64->m_pUnk0->m_fUnk8;
+    m_fUnk15C = g_pUnk80195B64->m_pUnk0->m_fUnkC;
 
     TRef<AModelInstance> oModelRef = m_pAnimD0->GetModelRef();
     {

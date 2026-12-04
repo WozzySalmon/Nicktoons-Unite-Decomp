@@ -201,20 +201,20 @@ void APropPortal::Unk7F1336C4(TFLOAT a_fScale)
         m_refUnk18C->m_vUnk20.Set(a_fScale, a_fScale, a_fScale, 1.0f);
 }
 
-void APropPortal::Unk5(TINT a_iUnk, void *a_pUnk)
+TBOOL APropPortal::Unk5(TINT a_iUnk, void *a_pUnk)
 {
     TUnk7F1337D8 *pMessage = (TUnk7F1337D8 *)a_pUnk;
     if (a_iUnk == 10) {
         if (TStringManager::String8CompareNoCase(pMessage->m_pUnk0C, "open") == 0) {
             Unk7F133878();
-            return;
+            return TTRUE;
         }
         if (TStringManager::String8CompareNoCase(pMessage->m_pUnk0C, "close") == 0) {
             Unk7F1338C4();
-            return;
+            return TTRUE;
         }
     }
-    ANTWorldEntityAnimated::Unk5(a_iUnk, a_pUnk);
+    return ANTWorldEntityAnimated::Unk5(a_iUnk, a_pUnk);
 }
 
 void APropPortal::Unk7F133878()

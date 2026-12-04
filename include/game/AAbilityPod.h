@@ -42,11 +42,11 @@ public:
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime);       // slot 11
     virtual void Unk7F083C50();                          // slot 22
-    virtual void Unk7F084620(TFLOAT a_fUnk); // slot 23
+    // slot 35 (the original vtable has it there, not in slot 23)
+    virtual void Unk7F084654();
     virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
     virtual void Unk7F084650(void *a_pUnk, TINT a_iId, TVector4 *a_pOut);        // slot 33
     virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties);                            // slot 34
-    virtual void Unk7F084654() __asm__("fn_7F08565C"); // slot 35
     virtual TBOOL Unk7F08469C();                         // slot 48
     virtual TINT Unk7F0846CC();                          // slot 54
     virtual TFLOAT Unk7F08479C();                        // slot 69

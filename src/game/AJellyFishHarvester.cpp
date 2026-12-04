@@ -262,7 +262,6 @@ void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TRef<AModelInstance> oAnim = m_pAnimD0->GetModelRef();
         oAnim->Unk7F05C25C(m_iUnk424, oMatrix);
         m_afUnk498[i] += a_fDeltaTime;
-        pEntity->Unk7F0840B4(0);
         pEntity->Unk7F084118(m_vTranslation);
         TVector4 vTarget = pEntity->m_vTranslation;
         TVector4 vGoal = m_vec470;

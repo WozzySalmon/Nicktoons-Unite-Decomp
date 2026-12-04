@@ -35,7 +35,7 @@ public:
     virtual TINT Unk7F08470C(); // slot 56
     virtual void Unk7F084714(TINT a_iUnk); // slot 58
     virtual void Unk7F084718(); // slot 59
-    virtual void Unk7F086BE8(); // slot 77
+    virtual void Unk7F086BE8(TVector4 &a_rOut); // slot 77
     virtual TFLOAT Unk7F07FAB0(); // slot 87
     virtual void Unk7F07E24C() __asm__("fn_7F0CF108"); // slot 99 - not written, see notes.md
     virtual TBOOL Unk7F080464(); // slot 104

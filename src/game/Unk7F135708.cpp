@@ -19,7 +19,7 @@
 #include "toshi/TStringManager.h"
 
 TFLOAT sinf(TFLOAT a_fValue) __asm__("fn_7F312518");
-TBOOL Unk7F084F6C(void *a_pCaller, void *a_pOwner, void *a_pData) __asm__("fn_7F084F6C");
+TBOOL Unk7F084F6C(void *a_pCaller, void *a_pOwner, void *a_pData) __asm__("Unk7F084F6C__22ANTWorldEntityAnimatedPvN21");
 TDEFINE_CLASS(APropShieldGenerator, AWorldPropAnimated, 0x10000, 16);
 
 APropShieldGenerator::APropShieldGenerator()

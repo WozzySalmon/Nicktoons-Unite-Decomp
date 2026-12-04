@@ -29,6 +29,7 @@
 #include "game/APlayerEntity.h"
 #include "game/AModelInstance.h"
 #include "toshi/TRef.h"
+#include "game/APickup2.h"
 
 // Data in other units: the animation name, the identity quaternion used for
 // the spawn records and the global allocator.
@@ -172,12 +173,12 @@ void APropShakable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             TINT iType = Unk7F16C240(Unk7F16C368(m_strUnk174.GetString8().m_pBuffer));
             TVector4 vecTo(vecDir.x, vecDir.y, vecDir.z, vecDir.w);
             Unk7F1AA84C(vecTo, a_pOut, 2, 4, 4.0f, 10.0f);
-            // The asm calls slot 74 on the pickup, so it is at least animated.
-            ANTWorldEntityAnimated *pSpawned = static_cast<ANTWorldEntityAnimated *>(TUnk7F14A874::ms_pSingleton->Unk7F14AA28(iType));
+            // The asm calls slot 74 on the pickup with this and the offset.
+            APickup2 *pSpawned = static_cast<APickup2 *>(TUnk7F14A874::ms_pSingleton->Unk7F14AA28(iType));
             if (pSpawned) {
                 pSpawned->Unk7F084118(m_vTranslation);
                 pSpawned->Unk7F083FF4(Unk7F083F24());
-                pSpawned->Unk7F0860B8();
+                pSpawned->Unk7F1429D8((TUnk801958E8 *)this, vecTo);
             }
         }
         m_iUnk17C = 1;
@@ -201,7 +202,7 @@ void APropShakable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                 m_apUnk19C[m_iUnk1AC]->m_pUnk400 = this;
                 m_apUnk19C[m_iUnk1AC]->m_oUnk2F0.Unk7F13EFD0(Unk7F13F218());
                 m_apUnk19C[m_iUnk1AC]->m_iUnk3D4 &= 0xFFFFFF7F;
-                m_apUnk19C[m_iUnk1AC]->m_ucUnk118 &= 0xBF;
+                m_apUnk19C[m_iUnk1AC]->ClearUnkB8Bit6();
                 if (m_strUnk1B4.GetString8().Compare("", -1) != 0) {
                     TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                         m_strUnk1B4, m_apUnk19C[m_iUnk1AC]->m_vUnk70,

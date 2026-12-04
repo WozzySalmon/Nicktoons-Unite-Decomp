@@ -70,6 +70,16 @@ public:
         TFLOAT m_fTime;     // 0x10
         TUINT8 m_aUnk14[0x3C];
     };
+    // Event 4 for the actors: an animation, played a_iLoops times (-1:
+    // until stopped).
+    struct AnimationInstruction {
+        TINT m_iType;       // 0x0
+        TUINT32 m_uiFlags;  // 0x4
+        TINT m_aUnk08;      // 0x8
+        TINT m_iUnk0C;      // 0xC
+        const TCHAR *m_szName; // 0x10
+        TINT m_iLoops;      // 0x14
+    };
     struct CommandInstruction {
         TINT m_iType;       // 0x0
         TUINT32 m_uiFlags;  // 0x4

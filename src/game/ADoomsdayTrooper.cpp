@@ -781,15 +781,13 @@ void ADoomsdayTrooper::Unk7F0D10E0(TINT a_iUnk)
     }
 }
 
-void ADoomsdayTrooper::Unk7F086BE8()
+void ADoomsdayTrooper::Unk7F086BE8(TVector4 &a_rOut)
 {
-    // The original writes its vector through r4, which the shared slot
-    // declaration does not have; the whole computation is kept here.
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelInstance());
     TMatrix44 mBone;
     oModel->Unk7F05C25C(m_iUnk5FC, mBone);
-    TVector4 a_rOut = mBone.GetTranslation() - m_vUnk70;
+    a_rOut = mBone.GetTranslation() - m_vUnk70;
     a_rOut.y = 0.0f;
 }
 

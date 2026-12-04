@@ -42,7 +42,7 @@ void Unk7F1C70C4(TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C70C4");
 extern TUnk80195858Local *lbl_80195858;
 
 // ANTWorldEntityAnimated's slot 5, which returns a value here.
-TBOOL Unk7F085A78(TUnk80195960 *a_pThis, TINT a_iType, void *a_pData) __asm__("fn_7F085A78");
+TBOOL Unk7F085A78(TUnk80195960 *a_pThis, TINT a_iType, void *a_pData) __asm__("Unk5__22ANTWorldEntityAnimatediPv");
 
 extern T2GlobalAllocator lbl_80197624;
 

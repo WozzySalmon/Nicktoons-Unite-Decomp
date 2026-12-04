@@ -145,11 +145,11 @@ TBOOL AActorFlyingDutchmanShip::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     return ANTWorldEntityAnimated::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
 }
 
-void AActorFlyingDutchmanShip::Unk5(TINT a_iUnk, void *a_pUnk)
+TBOOL AActorFlyingDutchmanShip::Unk5(TINT a_iUnk, void *a_pUnk)
 {
     if (a_iUnk == 4)
         m_pUnk16C->PlayAnimation(s_strL6CS2.m_oString);
-    ANTWorldEntityAnimated::Unk5(a_iUnk, a_pUnk);
+    return ANTWorldEntityAnimated::Unk5(a_iUnk, a_pUnk);
 }
 
 TPString8Static s_strDutchmanShipRig = "dutchmanShip_rig";

@@ -19,6 +19,7 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TUtil.h"
+#include "game/APickup2.h"
 
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 extern TPString8 lbl_80196E78 __asm__("lbl_80196E78");
@@ -205,12 +206,13 @@ void APropBreakable::Unk7F161004()
     Unk7F1AAA8C(vUnk, 2, 4, 3.0f, 6.0f);
     ANTWorldEntity *pPickup = TUnk7F14A874::ms_pSingleton->Unk7F14AA28(m_iUnk260);
     if (pPickup) {
-        ANTWorldEntityAnimated *pAnimated = static_cast<ANTWorldEntityAnimated *>(pPickup);
+        // Slot 74 is the pickup's: it is passed this and the offset.
+        APickup2 *pAnimated = static_cast<APickup2 *>(pPickup);
         TMatrix44 m = Unk7F083F24();
         TMatrix44 *pMatrix = &m;
         pAnimated->Unk7F083FF4(*pMatrix);
         pAnimated->Unk7F084118(m_vTranslation);
-        pAnimated->Unk7F0860B8();
+        pAnimated->Unk7F1429D8((TUnk801958E8 *)this, vUnk);
     }
 }
 

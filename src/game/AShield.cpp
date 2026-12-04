@@ -295,11 +295,8 @@ void AShield::Unk7F083C50()
 
 void AShield::Unk7F1ED36C()
 {
-    // The shared slot 77 has no arguments in the other units' headers; here
-    // it writes the vector through r4 (a by-value return the header cannot
-    // show without changing that shared declaration).
     TVector4 vOffset;
-    static_cast<ANTWorldEntityAnimated *>(m_pUnk160)->Unk7F086BE8();
+    static_cast<ANTWorldEntityAnimated *>(m_pUnk160)->Unk7F086BE8(vOffset);
     ANTWorldEntity *pOwner = m_pUnk160;
     TVector4 vTemp;
     vTemp.x = pOwner->m_vTranslation.x + vOffset.x;

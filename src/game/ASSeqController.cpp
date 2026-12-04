@@ -33,7 +33,7 @@ void TUnk7F23A0D8::Unk7F23A134(const TCHAR *a_szName) { m_strUnk8 = a_szName; }
 
 TINT TUnk7F23A0D8::Unk7F23A158() { return 0; }
 
-void TUnk7F23A0D8::Unk7F23A160() {}
+void TUnk7F23A0D8::Unk7F23A160(ANTWorldEntity *a_pEntity) {}
 
 // Strings owned by this unit.
 const TCHAR s_strASSeqControllerIni[] = "Data/Common/Actors.ini";

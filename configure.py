@@ -728,6 +728,7 @@ config.libs = [
             Object(Matching, "game/AProjectileFleabotBossBomb.cpp"),
             Object(NonMatching, "game/AShield.cpp"),
             Object(NonMatching, "game/APropTrigger.cpp"),
+            Object(NonMatching, "game/ANTWorldEntityAnimated.cpp"),
             Object(NonMatching, "game/ANTWorldEntityStaticMesh.cpp"),
             Object(NonMatching, "game/APickupDamageBoost.cpp"),
             Object(NonMatching, "game/AIceCube.cpp"),

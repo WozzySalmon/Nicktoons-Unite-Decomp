@@ -101,7 +101,7 @@ void Unk7F0BFAB4(ASyndicateGrunt *, const TPString8 &) __asm__("fn_7F0BFAB4");
 TObject *Unk7F063110(TUnk801958E8 *, TVector4 *, const TVector4 *, const TVector4 *, const TFLOAT &,
     void *, void *, void *, void *, TFLOAT, TINT, TINT, TINT, TINT) __asm__("fn_7F063110");
 TUnk7F16D7CC *Unk7F16D5C4(TUnk80195C20 *, TINT, const TVector4 &, const TVector4 &) __asm__("fn_7F16D5C4");
-void Unk7F083FF4(void *a_pAnim, TFLOAT a_fTime) __asm__("fn_7F084F8C");
+void Unk7F083FF4(void *a_pAnim, TFLOAT a_fTime) __asm__("Unk7F083FF4__22ANTWorldEntityAnimatedRC9TMatrix44");
 // AEnemyBehaviour slot 153 and AAIBehaviour slot 27 read an argument that
 // their shared declarations lack; the address-named declarations are for the
 // calls made through the objects' own code.

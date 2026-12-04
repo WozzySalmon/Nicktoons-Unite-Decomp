@@ -21,7 +21,7 @@ public:
     APropPortal();
     virtual ~APropPortal(); // slot 1
 
-    virtual void Unk5(TINT a_iUnk, void *a_pUnk); // slot 5
+    virtual TBOOL Unk5(TINT a_iUnk, void *a_pUnk); // slot 5
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F08461C(TINT a_iUnk); // slot 18
     virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 2 of TUnk7F13ED24's table

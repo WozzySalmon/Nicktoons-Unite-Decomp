@@ -762,10 +762,12 @@ game/Unk7F081F8C.cpp:
 	.ctors      start:0x7F314A6C end:0x7F314A70
 	.dtors      start:0x7F315354 end:0x7F315358
 
-game/Unk7F0848B4.cpp:
+game/ANTWorldEntityAnimated.cpp:
 	.vmtext     start:0x7F0848B4 end:0x7F086C64
 	.ctors      start:0x7F314A70 end:0x7F314A74
 	.dtors      start:0x7F315358 end:0x7F31535C
+	.rodata     start:0x80055078 end:0x80055478
+	.bss        start:0x80126C80 end:0x80126CC8
 
 game/ANTWorldEntityStaticMesh.cpp:
 	.vmtext     start:0x7F086C64 end:0x7F0873E0

@@ -411,7 +411,7 @@ void AAbilityPod::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     Unk7F08461C(1);
 }
 
-void AAbilityPod::Unk7F084620(TFLOAT /*a_fUnk*/)
+void AAbilityPod::Unk7F084654()
 {
     TVector4 v;
     {
@@ -527,7 +527,7 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
             }
             break;
         case 2:
-            if (m_pPlayer194->Unk7F086264() == 0) {
+            if (m_pPlayer194->Unk7F080388() == 0) {
                 Unk7F11FD24(1);
             } else if (!(m_fUnk18C < 0.15f)) {
                 m_iUnk188 = 1;

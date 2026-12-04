@@ -39,17 +39,20 @@ public:
     // ASSeqController's update passes it to the actors).
     virtual void Unk4(TFLOAT a_fDeltaTime) = 0;
     // The original passes a mode and a properties pointer to slot 5, and
-    // three words to slot 6 (fn_7F082CF4, fn_7F082F30 read them).
-    virtual void Unk5(TINT a_iUnk, void *a_pUnk) = 0;
+    // three words to slot 6 (fn_7F082CF4, fn_7F082F30 read them). Slot 5
+    // returns a TBOOL (ANTWorldEntityAnimated's returns fn_7F082CF4's).
+    virtual TBOOL Unk5(TINT a_iUnk, void *a_pUnk) = 0;
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) = 0;
     // Slot 7 takes a mode in r4, a script instance in r5 and a float in f1
     // (fn_7F083184 tests r4, keeps r5 and f1; ASSeq's update calls it). It
     // returns TTRUE once the instruction is done (ANTCharEntity's and
     // ACrocker's set r3; ASSeq ignores it).
     virtual TBOOL Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk) = 0;
-    virtual void Unk8() = 0;
+    // TTRUE when the entity is idle (fn_7F083348 tests the state at 0x30).
+    virtual TBOOL Unk8() = 0;
     virtual TINT Unk7F23A158(); // slot 9
-    virtual void Unk7F23A160(); // slot 10
+    // Detaches an entity (ANTWorldEntityAnimated's reads r4).
+    virtual void Unk7F23A160(class ANTWorldEntity *a_pEntity); // slot 10
 
     TINT m_iUnk00;        // 0x00: ASyndicateGrunt clears it on a prop's 0x38 entity
     TINT m_iUnk04;        // 0x04: the entity id (ANTEntityManager looks entities up by it; AActor stores its second argument here)
@@ -97,15 +100,17 @@ public:
     virtual ~ANTWorldEntity(); // slot 1: fn_7F0821E4
 
     virtual void Unk4(TFLOAT a_fDeltaTime) __asm__("fn_7F0846D4"); // slot 4
-    virtual void Unk5(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F082CF4"); // slot 5
+    virtual TBOOL Unk5(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F082CF4"); // slot 5
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) __asm__("fn_7F082F30"); // slot 6: ANTCharEntity's returns 1 or 0; ATimmy tests it
     virtual TBOOL Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk) __asm__("fn_7F083184"); // slot 7
-    virtual void Unk8() __asm__("fn_7F083348"); // slot 8
+    virtual TBOOL Unk8() __asm__("fn_7F083348"); // slot 8
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F082B5C"); // slot 11: the overrides read f1
     // Slot 12 sets the rotation (0x50) and the translation (0x60) from a
     // matrix; fn_7F083F24 returns them as one.
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform) __asm__("fn_7F083FF4"); // slot 12
-    virtual void Unk7F0840B4(TINT a_iUnk) __asm__("fn_7F0840B4"); // slot 13: APropWater passes 0
+    // Slot 13 turns the entity to face a direction (fn_7F0840B4 builds the
+    // rotation with TMatrix44::Unk7F2933F8 from both vectors).
+    virtual void Unk7F0840B4(const TVector4 &a_rcDirection, const TVector4 &a_rcUp) __asm__("fn_7F0840B4"); // slot 13
     // Sets the position (copies a_rcPosition to 0x60).
     virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F084118"); // slot 14
     virtual TBOOL Unk7F084608() __asm__("fn_7F084608"); // slot 15: fn_7F084608 returns 0
