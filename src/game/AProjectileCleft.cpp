@@ -36,6 +36,8 @@ AProjectileCleft::~AProjectileCleft()
     }
 }
 
+extern const TFLOAT lbl_80198468;
+
 void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
 {
     m_fUnk44 -= a_fDeltaTime;
@@ -46,80 +48,69 @@ void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
 
     TVector4 vStart = m_vUnk10;
     AProjectile::Unk03(a_fDeltaTime);
-    TVector4 vDelta = m_vUnk20 - m_vUnk10;
+    TVector4 vDelta = m_vUnk10;
+    vDelta -= vStart;
     TFLOAT fMag = vDelta.Magnitude();
     vDelta.Multiply(1.0f / fMag);
-    TVector4 vHit;
-    TVector4 vScaled;
 
     TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(
         vStart, vDelta, fMag, m_pUnk40->m_pUnk20, TNULL, 0x20, 0xC1, lbl_80198068);
     if (pHit != TNULL) {
         if (pHit->m_iUnk3C - 1 <= 1U) {
-            vScaled.Multiply(vDelta, fMag);
-            vHit = vScaled + vStart;
+            TVector4 vHit = vStart + vDelta * fMag;
             Unk7F069704(pHit)->Unk7F084650(
                 m_pUnk40 != TNULL ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x15, &vHit);
         }
-    } else {
-        TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk34;
-        TFLOAT fEnemyDistance = pInner->m_fUnkD8;
-        TBOOL bHit = TUnk801958E8::ms_pSingleton->Unk7F063950(
-            fEnemyDistance, m_pUnk40->m_pUnk20, &vStart, &vHit, &vScaled);
-        if (bHit != 0 && 0.3f <= vScaled.Unk7F299154(TVector4::VEC_NEGY)) {
-            if (m_pUnk64 != TNULL) {
-                m_pUnk64->m_pUnkC->m_pUnk0->m_vUnk20 = vHit;
-                m_fUnk68 = m_pUnk64->m_pUnkC->m_pUnk4->m_fUnk1C * a_fDeltaTime + m_fUnk68;
-                TINT iCount = (TINT)m_fUnk68;
-                if (iCount > 0) {
-                    for (TINT i = iCount; i > 0; i--) {
-                        AParticle *pParticle = m_pUnk64->Unk7F233D80();
-                        if (pParticle != TNULL) {
-                            pParticle->m_pUnk6C = &m_aMatrices[m_iUnk570];
-                            m_iUnk570++;
-                            if (m_iUnk570 > 0x13)
-                                m_iUnk570 = 0;
-                        }
+        Unk06();
+        return;
+    }
+
+    TVector4 vHit;
+    TVector4 vNormal;
+    TFLOAT fRange = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkD8;
+    TBOOL bHit = TFALSE;
+    if (TUnk801958E8::ms_pSingleton->Unk7F063950(fRange, m_pUnk40->m_pUnk20, &vStart, &vHit, &vNormal))
+        bHit = lbl_80198468 <= vNormal.Unk7F299154(TVector4::VEC_NEGY);
+
+    if (bHit == TTRUE) {
+        if (m_pUnk64 != TNULL) {
+            m_pUnk64->m_pUnkC->m_pUnk0->m_vUnk20 = vHit;
+            m_fUnk68 = m_pUnk64->m_pUnkC->m_pUnk4->m_fUnk1C * a_fDeltaTime + m_fUnk68;
+            TINT iCount = (TINT)m_fUnk68;
+            if (iCount > 0) {
+                for (TINT i = 0; i < iCount; i++) {
+                    AParticle *pParticle = m_pUnk64->Unk7F233D80();
+                    if (pParticle != TNULL) {
+                        pParticle->m_pUnk6C = &m_aMatrices[m_iUnk570];
+                        if (++m_iUnk570 > 0x13)
+                            m_iUnk570 = 0;
                     }
-                    m_fUnk68 -= (TFLOAT)iCount;
                 }
-                m_pUnk64->Unk7F233FCC();
+                m_fUnk68 -= (TFLOAT)iCount;
             }
+            m_pUnk64->Unk7F233FCC();
+        }
 
-            TVector4 vDirection = m_vUnk20;
-            vDirection.Normalise();
-            vDirection.x = -vDirection.x;
-            vDirection.y = -vDirection.y;
-            vDirection.z = -vDirection.z;
-            vDirection.Multiply(0.2f);
+        TVector4 vDirection = m_vUnk20;
+        vDirection.Normalise();
+        vDirection.Negate3();
+        vDirection.Multiply(0.2f);
 
-            if (m_iUnk60 == 1) {
-                TVector4 vTarget = vHit + vDirection;
-                TVector4 vOffset = vTarget - m_vUnk50;
-                TFLOAT fDistance = vOffset.NormaliseMag();
-                if (fDistance > 0.64f) {
-                    do {
-                        TVector4 vStep = vOffset * 0.8f;
-                        fDistance -= 0.64f;
-                        vOffset = vStep;
-                        vStep = vOffset * 0.8f;
-                        vOffset = vStep;
-                        m_vUnk50.Add(vOffset);
-                        TUnk7F1FBFBC::ms_pSingleton->Unk7F1FBD28(m_vUnk50, vScaled, vDelta);
-                    } while (fDistance > 0.64f);
-                }
-            } else {
-                TVector4 vTarget = vHit + vDirection;
-                m_vUnk50 = vTarget;
-                TUnk7F1FBFBC::ms_pSingleton->Unk7F1FBD28(m_vUnk50, vScaled, vDelta);
-                m_iUnk60 = 1;
+        if (m_iUnk60 == 1) {
+            TVector4 vOffset = (vHit + vDirection) - m_vUnk50;
+            TFLOAT fDistance = vOffset.NormaliseMag();
+            if (!(fDistance <= 0.8f * 0.8f)) {
+                do {
+                    m_vUnk50.Add(vOffset * 0.8f * 0.8f);
+                    fDistance -= 0.8f * 0.8f;
+                    TUnk7F1FBFBC::ms_pSingleton->Unk7F1FBD28(m_vUnk50, vNormal, vDelta);
+                } while (fDistance > 0.8f * 0.8f);
             }
-
-            vStart.x = -vStart.x;
-            vStart.y = -vStart.y;
-            vStart.z = -vStart.z;
-            TUnk7F1FBFBC::ms_pSingleton->Unk7F1FBC74(vStart, vScaled, vDelta);
-            return;
+        } else {
+            TVector4 vTarget = vHit + vDirection;
+            m_vUnk50 = vTarget;
+            TUnk7F1FBFBC::ms_pSingleton->Unk7F1FBD28(m_vUnk50, vNormal, vDelta);
+            m_iUnk60 = 1;
         }
     }
 
@@ -127,13 +118,14 @@ void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
     if (m_fUnk48 > 0.0f)
         return;
 
-    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
-    TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk34;
-    TFLOAT fMax = pInner->m_fUnkE4;
-    TFLOAT fMin = pInner->m_fUnkE0;
-    TUINT32 uiRandom = pRandom->RandRaw();
-    m_fUnk48 = (fMax - fMin) * ((TFLOAT)(TINT)(uiRandom >> 1) * 4.6566129E-10f) + fMin;
-    Unk06();
+    m_fUnk48 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkE0, TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkE4);
+
+    if (bHit == TTRUE) {
+        vDelta.Negate3();
+        TUnk7F1FBFBC::ms_pSingleton->Unk7F1FBC74(vHit, vNormal, vDelta);
+    } else {
+        Unk06();
+    }
 }
 
 void AProjectileCleft::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
