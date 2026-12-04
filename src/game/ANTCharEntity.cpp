@@ -993,7 +993,7 @@ TFLOAT ANTCharEntity::Unk7F0803C0() { return 1.5f; }
 TINT ANTCharEntity::Unk7F0803CC() { return m_iUnk164; }
 TINT ANTCharEntity::Unk7F0803D4() { return 0; }
 TBOOL ANTCharEntity::Unk7F0803DC(TINT a_iState) { m_iUnk174 = a_iState; return 1; }
-TINT ANTCharEntity::Unk7F08466C() { return m_fUnk23C != m_fUnk240; }
+TINT ANTCharEntity::Unk7F08466C() { return m_fUnk240 != m_fUnk23C; }
 TINT ANTCharEntity::Unk7F084674() { return m_fUnk240 != 1.0f && !Unk7F08466C(); }
 TINT ANTCharEntity::Unk7F08045C() { return 0; }
 TBOOL ANTCharEntity::Unk7F080464() { return 0; }
