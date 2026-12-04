@@ -32,10 +32,10 @@ AProjectileGruntBomb::AProjectileGruntBomb()
       m_fUnk58(-1.0f), m_pUnk5C(TNULL), m_oUnk60(this, 0xF4A023FF, 3.0f)
 {
     m_iUnk70 = -1;
-    m_apUnk48[1] = TNULL;
-    m_fUnk78 = 0.0f;
     m_iUnk74 = 0;
+    m_fUnk78 = 0.0f;
     m_apUnk48[0] = TNULL;
+    m_apUnk48[1] = TNULL;
 }
 
 AProjectileGruntBomb::~AProjectileGruntBomb()

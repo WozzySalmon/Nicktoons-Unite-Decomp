@@ -30,8 +30,8 @@ AProjectileFleabotBossBomb::AProjectileFleabotBossBomb()
     : AProjectile(0x19), m_pUnk40(TNULL), m_pUnk44(TNULL), m_iUnk50(0), m_iUnk54(-1),
       m_fUnk58(-1.0f), m_oUnk60(this, 0xF48723FF, 3.0f), m_pUnk5C(TNULL)
 {
-    m_pUnk48[1] = TNULL;
     m_pUnk48[0] = TNULL;
+    m_pUnk48[1] = TNULL;
 }
 
 AProjectileFleabotBossBomb::~AProjectileFleabotBossBomb()
@@ -135,9 +135,9 @@ void AProjectileFleabotBossBomb::Unk06()
         m_pUnk5C = TNULL;
     }
     AProjectile::Unk06();
-    m_iUnk50 = 0;
-    m_iUnk54 = -1;
     m_pUnk40 = TNULL;
+    m_iUnk54 = -1;
+    m_iUnk50 = 0;
 }
 
 void AProjectileFleabotBossBomb::Unk07()
