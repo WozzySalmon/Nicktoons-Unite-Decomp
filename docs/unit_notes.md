@@ -13741,3 +13741,12 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   by TUnk7F243160): the `(TUINT16)` cast of `CARDSetIconSpeed` is what gives
   the `rlwinm ...,30,27` mask. The statement order that matches is comment,
   icon address, banner format, icon animation, icon format, two speeds.
+
+## game/Unk7F2441E0.cpp (Matching): TUnk7F2441E0, the end-of-save job
+
+- With a_bSucceeded it shows text 0x3DB (a save file was there and a_iUnk
+  is set) or 0x3CA for 1.5 s; otherwise a retry menu (0x3DC or 0x3C9). The
+  success text is two whole `ShowText(GetString(...))` calls in an
+  `if`/`else` (cross-jumped); a `?:` in the argument gives other code.
+- With this file all ten memory-card jobs (0x7F24187C-0x7F2443F8) are
+  Matching; only game/GCSaveLoadState.cpp is left NonMatching.

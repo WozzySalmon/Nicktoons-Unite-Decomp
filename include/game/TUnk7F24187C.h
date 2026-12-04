@@ -155,13 +155,17 @@ public:
     TFLOAT m_fTime;           // 0x104: the time since the save began
 };
 
-// 0x80 bytes.
+// The end of a save (0x80 bytes): with a_bSucceeded it shows a message
+// (another one when a save file was there and a_iUnk is set) for 1.5
+// seconds, otherwise it asks whether to retry.
 class TUnk7F2441E0 : public GCSaveLoadState {
 public:
-    TUnk7F2441E0(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F2441E0");
+    TUnk7F2441E0(TBOOL a_bSucceeded, TINT a_iUnk);
+    virtual ~TUnk7F2441E0();
+    virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime);
 
-    TINT m_iUnk78;   // 0x78
-    TFLOAT m_fUnk7C; // 0x7C
+    TBOOL m_bSucceeded; // 0x78
+    TFLOAT m_fTime;     // 0x7C: the time the message has shown
 };
 
 // A message job (0x84 bytes): shows the locale text a_iText with a menu of
