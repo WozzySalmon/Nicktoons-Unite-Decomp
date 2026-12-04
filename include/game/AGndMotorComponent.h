@@ -107,7 +107,7 @@ public:
     void Unk7F0B8EDC(TFLOAT a_fDeltaTime);
     // Moves the owner by the velocity against the world and tells the
     // entities hit (their slots 32 and 33).
-    void Unk7F0B8BC0(TFLOAT a_fDeltaTime) __asm__("fn_7F0B8BC0");
+    void Unk7F0B8BC0(TFLOAT a_fDeltaTime);
     void Unk7F0B8FF8(TFLOAT a_fDeltaTime) __asm__("fn_7F0B8FF8");
     // Steers the X/Z velocity towards a_rcDirection.
     void Unk7F0B90F8(TFLOAT a_fDeltaTime, const TVector4 &a_rcDirection);

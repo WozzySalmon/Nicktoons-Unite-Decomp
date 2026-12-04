@@ -131,9 +131,9 @@ public:
     virtual void Unk7F07BFF8(TFLOAT a_fDeltaTime) __asm__("fn_7F07BFF8"); // slot 144: reads f1
     void Unk7F07FAF0() __asm__("fn_7F07FAF0");
     // Moves by a_rcMove against the world: returns the move made, writes the
-    // new position to a_rvPosition and the hits to a_rHits (read by
-    // AGndMotorComponent's fn_7F0B8BC0).
-    TVector4 Unk7F0777E4(const TVector4 &a_rcMove, TVector4 &a_rvPosition, TUnkRecordArray &a_rHits) __asm__("fn_7F0777E4");
+    // new position to a_rvPosition and the hits to a_pHits when it is not
+    // TNULL (AGndMotorComponent's fn_7F0B7290 passes TNULL once).
+    TVector4 Unk7F0777E4(TVector4 a_vMove, TVector4 &a_rvPosition, TUnkRecordArray *a_pHits) __asm__("fn_7F0777E4");
     TINT Unk7F07CC04() __asm__("fn_7F07CC04");
     void Unk7F07DBD4(TINT a_iState, TINT a_iSet, const TVector4 *a_pTarget) __asm__("fn_7F07DBD4");
     TFLOAT Unk7F07E8F8() __asm__("fn_7F07E8F8");

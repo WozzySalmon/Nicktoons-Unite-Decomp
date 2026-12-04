@@ -7,6 +7,8 @@
 #include "game/AAIBehaviour.h"
 #include "game/AAIMoveProbe.h"
 #include "game/AAINavigator.h"
+#include "game/AEnemy.h"
+#include "game/APlayerEntity.h"
 #include "game/AActorTokenMiniGame.h"
 #include "game/AGiantClam.h"
 #include "game/APropSeesaw.h"
@@ -30,6 +32,13 @@ extern TFLOAT g_fUnk80195AA0 __asm__("lbl_80195AA0");
 extern TFLOAT g_fUnk80195AC0 __asm__("lbl_80195AC0");
 // The share of the jump's time after which landing ends it (.sdata).
 extern TFLOAT g_fUnk80195ABC __asm__("lbl_80195ABC");
+// Tuning values of fn_7F0B7290 (.sdata): the speeds below which it stops
+// on the ground and on a platform, the time before a player's turn starts
+// a skid, and the margin of the slide test.
+extern TFLOAT g_fUnk80195AA4 __asm__("lbl_80195AA4");
+extern TFLOAT g_fUnk80195AA8 __asm__("lbl_80195AA8");
+extern TFLOAT g_fUnk80195AAC __asm__("lbl_80195AAC");
+extern TFLOAT g_fUnk80195AB0 __asm__("lbl_80195AB0");
 // The speed below which fn_7F0B856C stops on a moving platform (.sdata).
 extern TFLOAT g_fUnk80195AB4 __asm__("lbl_80195AB4");
 // The shortest step the walk tries (.sdata).
@@ -52,6 +61,17 @@ public:
 
     TPString8 *m_pGroup; // 0x4
 };
+
+// fn_7F0B7290's collision callback (vtable lbl_8005BEA0, a function-local
+// static): slot 7 ignores everything but the entities whose slot 54
+// returns 0.
+class AGndMotorEntityFilter : public TUnk7F1808E0Base {
+public:
+    virtual TBOOL Unk7(ANTWorldEntity *a_pEntity);
+};
+
+// Whether a character state is one of a set (game/AEntityAnimUnitTest.cpp).
+TBOOL Unk7F074A60(TINT a_iState);
 
 // The largest float (.sdata2).
 extern const TFLOAT g_fUnk801984EC __asm__("lbl_801984EC");
@@ -358,6 +378,181 @@ void AGndMotorComponent::Unk7F0B717C(const TVector4 &a_rcPosition)
     }
 }
 
+void AGndMotorComponent::Unk7F0B7290(TFLOAT a_fDeltaTime)
+{
+    TVector4 vDir = m_vUnk40;
+    if (m_bUnk140 == TTRUE) {
+        if (!(vDir.NormaliseXZ() <= 0.0f)) {
+            m_vUnk150.Multiply(5.0f);
+            m_vUnk150.Add(vDir);
+            m_vUnk150.Divide(6.0f);
+        } else {
+            m_vUnk150.Multiply(0.83f);
+            vDir.z = 0.0f;
+        }
+    }
+    m_vUnk40.y = m_fUnk70 * m_fUnk104;
+    if (m_bUnk138)
+        m_vVelocity.y += m_vUnk40.y * a_fDeltaTime;
+    TBOOL bStop = TFALSE;
+    TFLOAT fPushSq = m_vUnk40.MagnitudeSqXZ();
+    TVector4 vCarry(0.0f, 0.0f, 0.0f, 1.0f);
+    if (!(m_vVelocity.y < 0.0f) && !(m_fUnk84 < 0.0f)) {
+        if (m_iUnk80 == 1) {
+            if (!(m_fUnk84 > m_fUnk88 * g_fUnk801981D0 + g_fUnk80195A9C))
+                m_vVelocity.y = 0.0f;
+            AAINavigator *pNavigator = GetOwner()->m_oComponents.GetNavigator();
+            if (pNavigator->m_iUnk10) {
+                if ((TUINT)(pNavigator->GetStateUnk18() - 1) > 1)
+                    bStop = TTRUE;
+            } else if (!(fPushSq > g_fUnk80195AA4 * g_fUnk80195AA4)) {
+                bStop = TTRUE;
+            }
+        } else if (m_iUnk80 == 2 && !(m_fUnk84 > m_fUnk88 * g_fUnk801981D0 + g_fUnk80195A9C)) {
+            TVector4 vPlatform = m_pUnk8C->Unk7F084834(TVector4::VEC_POSY, this);
+            if (!(vPlatform.w >= -0.95f)) {
+                m_vVelocity.y += vPlatform.y;
+                vPlatform.y = 0.0f;
+                if (!(m_vVelocity.y >= 0.001f) && !(m_vVelocity.y <= -0.001f))
+                    m_vVelocity.y = 0.0f;
+            } else {
+                m_vVelocity.y = 0.0f;
+            }
+            vCarry.Add(vPlatform);
+            AAINavigator *pNavigator = GetOwner()->m_oComponents.GetNavigator();
+            if (pNavigator->m_iUnk10) {
+                if ((TUINT)(pNavigator->GetStateUnk18() - 1) > 1)
+                    bStop = TTRUE;
+            } else if (!(fPushSq > g_fUnk80195AA8 * g_fUnk80195AA8)) {
+                bStop = TTRUE;
+            }
+            vCarry.w = 1.0f;
+        }
+    }
+    if (m_bUnk140 == TTRUE) {
+        if (GetOwner()->Unk7F080388() && !(m_fUnk148 <= g_fUnk80195AAC) && Unk15() && bStop &&
+            GetOwner()->IsA(&APlayerEntity::ms_oClass)) {
+            if (Unk7F074A60(GetOwner()->Unk7F084624()) || GetOwner()->Unk7F084624() == 2)
+                GetOwner()->Unk7F084810(15, -1.0f);
+            m_fUnk148 = 0.0f;
+        }
+        TVector4 vFacing = m_vUnk150;
+        if (vFacing.NormaliseXZ() == 0.0f)
+            vFacing.z = 0.0f;
+        TFLOAT fTurn = vFacing.x * vDir.x + vFacing.z * vDir.z;
+        TFLOAT fAlong = Unk24().x * vFacing.x + Unk24().z * vFacing.z;
+        if ((GetOwner()->Unk7F084624() == 1 || GetOwner()->Unk7F084624() == 15) && !(fTurn >= -0.8f) && Unk15() &&
+            !(fAlong <= 0.5f) && GetOwner()->Unk7F080388() && GetOwner()->IsA(&APlayerEntity::ms_oClass)) {
+            GetOwner()->Unk7F084810(16, -1.0f);
+            if (m_vVelocity.MagnitudeSqXZ() == 0.0f)
+                m_vVelocity = vFacing * Unk12() * 5.0f;
+            m_fUnk148 = 0.0f;
+        }
+    }
+    if (m_bUnk134 && !(fPushSq <= g_fEpsilon)) {
+        m_vVelocity.x += m_vUnk40.x * a_fDeltaTime * Unk22();
+        m_vVelocity.z += m_vUnk40.z * a_fDeltaTime * Unk22();
+        m_vVelocity.ClampLengthXZ(m_fUnk60);
+        if (m_bUnk130 && !(m_vVelocity.MagnitudeXZ() <= 0.0f)) {
+            m_vUnk20 = m_vVelocity;
+            m_vUnk20.NormaliseXZ();
+        }
+    }
+    if (GetOwner()->Unk7F084624() == 15 || GetOwner()->Unk7F084624() == 16) {
+        TVector4 vFacing = m_vUnk150;
+        if (vFacing.NormaliseXZ() == 0.0f)
+            vFacing.z = 0.0f;
+        Unk7F0B90F8(a_fDeltaTime, vFacing * -1.0f);
+    }
+    if (!Unk15() && !(fPushSq >= g_fEpsilon)) {
+        TVector4 vBrake = m_vVelocity;
+        if (vBrake.NormaliseXZ() == 0.0f)
+            vBrake.z = 0.0f;
+        vBrake.Multiply(-1.0f);
+        Unk7F0B90F8(a_fDeltaTime, vBrake);
+    } else if ((bStop && m_iUnk180 == 0) || !m_bUnk13C) {
+        m_vVelocity.z = 0.0f;
+        m_vVelocity.x = 0.0f;
+    }
+    m_vUnk40 = TVector4::VEC_ZERO;
+    TVector4 vPosition;
+    TUnkRecordArray oHits;
+    TVector4 vMove = vCarry + m_vUnk120;
+    if (m_iUnk100 == 0)
+        vMove.Add(m_vVelocity);
+    else
+        vMove.y += m_vVelocity.y;
+    if (GetOwner()->Unk7F084624() == 0x88)
+        vMove.ClampLengthXZ(m_fUnk60);
+    TFLOAT fDistance = -1.0f;
+    static AGndMotorEntityFilter s_oFilter;
+    TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F062DA0(
+        GetOwner()->Unk7F0847A8(), (void *)GetOwner()->Unk7F084640(), GetOwner()->m_pUnk20, &s_oFilter, 2, -0xB1, 0x27);
+    if (pHit == TNULL && !(vMove.MagnitudeSqXZ() <= 0.0f)) {
+        TVector4 vDirection = vMove;
+        TVector4 vNormal;
+        fDistance = (vDirection.NormaliseMag() + g_fUnk80195AB0) * a_fDeltaTime;
+        TINT iUnk;
+        pHit = (TUnk7F068444 *)TUnk801958E8::ms_pSingleton->Unk7F063110(
+            GetOwner()->Unk7F0847A8(), *GetOwner()->Unk7F084640(), vDirection, &fDistance, &vNormal, 0.0f, &iUnk,
+            GetOwner()->m_pUnk20, pHit, 2, -0xB1, 0x27);
+    }
+    if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1 && pHit->m_pUnk34 != (TObject *)m_pUnk8C) {
+        TVector4 vAway = GetOwner()->Unk7F0847A8() - pHit->m_vUnk10;
+        vAway.NormaliseXZ();
+        TVector4 vPush = Unk7F069704(pHit)->Unk7F084834(vAway, this);
+        if (!(vPush.MagnitudeSq() <= 0.0f) &&
+            (fDistance < 0.0f || !(fDistance - vPush.Magnitude() * a_fDeltaTime >= vMove.Magnitude() * a_fDeltaTime)) &&
+            !(vMove.Unk7F299154(vPush) > 0.0f)) {
+            if (!(vMove.MagnitudeSq() <= 0.0f)) {
+                TVector4 vOld = vMove;
+                TVector4 vSlide = vPush;
+                vSlide.Normalise();
+                vPush.Add(vSlide + vOld);
+            }
+            ANTCharEntity *pOwner = GetOwner();
+            pOwner->Unk7F0777E4(vPush * a_fDeltaTime, vPosition, TNULL);
+            Unk7F0B717C(vPosition);
+            m_vVelocity.x = 0.0f;
+            m_vVelocity.z = 0.0f;
+            return;
+        }
+    }
+    ANTCharEntity *pOwner = GetOwner();
+    TVector4 vDone = pOwner->Unk7F0777E4(vMove * a_fDeltaTime, vPosition, &oHits);
+    m_iUnk16C = 0;
+    if (!(vDone.MagnitudeSq() <= 0.0f)) {
+        for (TINT i = 0; i < oHits.GetCount(); i++) {
+            if ((TUINT)(oHits[i].m_pHit->m_iUnk3C - 1) <= 1) {
+                TObject &rObject = *oHits[i].m_pHit->m_pUnk34;
+                ANTWorldEntity *pEntity = &static_cast<ANTWorldEntity &>(rObject);
+                pEntity->Unk7F0836B8(*(TObject *)GetOwner(), &vPosition, &oHits[i].m_vNormal, &oHits[i].m_strGroup);
+                TINT iUnk = GetOwner()->Unk7F07EB70(GetOwner()->Unk7F084624());
+                if (iUnk != -1 &&
+                    (!pEntity->Unk7F0846BC() ||
+                     (pEntity->Unk7F0846BC() && rObject.IsA(&AEnemy::ms_oClass) &&
+                      static_cast<ANTCharEntity *>(pEntity)->Unk7F0803B8() == GetOwner()->Unk7F0803B8())))
+                    pEntity->Unk7F084650((TObject *)GetOwner(), iUnk, &vPosition);
+            }
+            TFLOAT fUp = -oHits[i].m_vNormal.y;
+            if (!(m_vVelocity.y >= 0.0f) && !(fUp >= 0.0f))
+                m_vVelocity.y = 0.0f;
+            TUnk7F068444 *pRecordHit = oHits[i].m_pHit;
+            if ((pRecordHit->m_iUnk3C == 0 ||
+                 ((TUINT)(pRecordHit->m_iUnk3C - 1) <= 1 && pRecordHit->TestUnk38(-1) &&
+                  !Unk7F069704(pRecordHit)->IsA(&ANTCharEntity::ms_oClass))) &&
+                !(fUp >= g_fUnk801981D0)) {
+                m_iUnk16C = 1;
+                m_vUnk170 = oHits[i].m_vNormal;
+            }
+        }
+        Unk7F0B717C(vPosition);
+        m_vVelocity = vDone / a_fDeltaTime - (vCarry + m_vUnk120);
+    } else {
+        m_vVelocity = TVector4::VEC_ZERO;
+    }
+}
+
 void AGndMotorComponent::Unk7F0B856C(TFLOAT a_fDeltaTime)
 {
     TVector4 vDir = m_vUnk40;
@@ -420,14 +615,15 @@ void AGndMotorComponent::Unk7F0B856C(TFLOAT a_fDeltaTime)
         m_vVelocity.x = 0.0f;
     }
     m_vUnk40 = TVector4::VEC_ZERO;
+    TVector4 vPosition;
     TUnkRecordArray oHits;
     TVector4 vMove = vCarry + m_vUnk120;
     if (m_iUnk100 == 0)
         vMove.Add(m_vVelocity);
     else
         vMove.y += m_vVelocity.y;
-    TVector4 vPosition;
-    TVector4 vDone = GetOwner()->Unk7F0777E4(vMove * a_fDeltaTime, vPosition, oHits);
+    ANTCharEntity *pOwner = GetOwner();
+    TVector4 vDone = pOwner->Unk7F0777E4(vMove * a_fDeltaTime, vPosition, &oHits);
     if (!(vDone.MagnitudeSq() <= 0.0f)) {
         Unk7F0B717C(vPosition);
         m_vVelocity = vDone / a_fDeltaTime - (vCarry + m_vUnk120);
@@ -440,7 +636,8 @@ void AGndMotorComponent::Unk7F0B8BC0(TFLOAT a_fDeltaTime)
 {
     TUnkRecordArray oHits;
     TVector4 vPosition;
-    TVector4 vMove = GetOwner()->Unk7F0777E4(m_vVelocity * a_fDeltaTime, vPosition, oHits);
+    ANTCharEntity *pOwner = GetOwner();
+    TVector4 vMove = pOwner->Unk7F0777E4(m_vVelocity * a_fDeltaTime, vPosition, &oHits);
     if (!(vMove.MagnitudeSq() <= 0.0f)) {
         for (TINT i = 0; i < oHits.GetCount(); i++) {
             if ((TUINT)(oHits[i].m_pHit->m_iUnk3C - 1) <= 1) {
@@ -451,7 +648,8 @@ void AGndMotorComponent::Unk7F0B8BC0(TFLOAT a_fDeltaTime)
                 if (iUnk != -1)
                     pEntity->Unk7F084650((TObject *)GetOwner(), iUnk, &vPosition);
             }
-            if (!(m_vVelocity.y >= 0.0f) && !(-oHits[i].m_vNormal.y >= 0.0f))
+            TFLOAT fUp = -oHits[i].m_vNormal.y;
+            if (!(m_vVelocity.y >= 0.0f) && !(fUp >= 0.0f))
                 m_vVelocity.y = 0.0f;
         }
         if (m_iUnk100 == 0) {
@@ -746,6 +944,15 @@ void AGndMotorComponent::Unk7F0BAA7C()
 TFLOAT g_fUnk801973AC = g_fUnk801981D0;
 
 inline TUnkRecordArray::~TUnkRecordArray() {}
+
+inline TBOOL AGndMotorEntityFilter::Unk7(ANTWorldEntity *a_pEntity)
+{
+    TUnk7F068444 *pHit = (TUnk7F068444 *)a_pEntity;
+    TBOOL bIgnore = TFALSE;
+    if ((TUINT)(pHit->m_iUnk3C - 1) > 1 || !Unk7F069704(pHit)->Unk7F0846CC())
+        bIgnore = TTRUE;
+    return bIgnore;
+}
 
 inline TBOOL AGndMotorGroundFilter::Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
 {

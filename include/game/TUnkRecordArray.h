@@ -31,7 +31,7 @@ public:
     ~TUnkRecordArray();
     void Clear() __asm__("fn_7F0786C0");
     TINT GetCount() __asm__("fn_7F0787CC");
-    TUnkRecord &operator[](TINT a_iIndex) { return m_aRecords[a_iIndex]; }
+    TUnkRecord &operator[](TINT a_iIndex) { TUnkRecord *pRecords = m_aRecords; return pRecords[a_iIndex]; }
     TINT GetCapacity() __asm__("fn_7F0787D4");
     void Add(const TUnkRecord &a_rcRecord) __asm__("fn_7F0787DC");
 

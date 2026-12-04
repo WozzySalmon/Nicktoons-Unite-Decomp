@@ -13779,7 +13779,7 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   `!(x > 0.0f)` gives `bgt`, `!(x <= c)` gives `cror un,eq,lt; bso`. The
   owner is an ANTCharEntity (its slot 81 is called), reached through the
   `TSTRIPPED` inline GetOwner.
-- Second pass (65 functions verify):
+- Second pass (67 functions verify):
   - Slot 14 (fn_7F0BA594) is the ground probe: a swept box under the owner
     with a local collision filter (`AGndMotorGroundFilter`, vtable
     lbl_8005BE58: slots 1-4 reject polygons steeper than `lbl_801973AC`,
@@ -13793,11 +13793,16 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   - fn_7F0B6D54 matches once its copies of the try position are declared at
     the top (see prodg_notes "Stack slot order").
   - fn_7F0B8BC0 (move against the world through ANTCharEntity's
-    fn_7F0777E4) has the right code and length; 123 instructions differ in
-    the loop's registers (the original keeps the records' base from the
-    array constructor in r27). Its array destructor is a local out-of-line
-    copy (0x7F0BAE48, matches) because `~TUnkRecordArray` is defined
-    inline after its use in this file.
+    fn_7F0777E4) matches. Three things it needed: fn_7F0777E4 takes the
+    move by value (each caller copies the product into an argument slot);
+    the owner is read into a local (`ANTCharEntity *pOwner = GetOwner();`)
+    before the call, so it loads before the multiply; and
+    `TUnkRecordArray::operator[]` goes through a local pointer to the
+    records, so the records' base (0x18, from the constructor loop) stays
+    in a register. `-normal.y` is read into a local before the test of
+    the velocity. Its array destructor is a local out-of-line copy
+    (0x7F0BAE48, matches) because `~TUnkRecordArray` is defined inline
+    after its use in this file.
   - fn_7F0B9AEC (jump, 40 differ: register order of the jump pointer and
     the box copy), fn_7F0BA764 (flight: one `fmr f1,f30` before Divide is
     missing, everything after is shifted), fn_7F0B6918 (push out of an
@@ -13811,8 +13816,25 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
     Cases 3 and 4 are separate `return 0`s (merged ones become a range
     test).
   - fn_7F0B856C (the move on a moving platform, slot 31 of the entity stood
-    on): same code, 236 differ, mostly registers; `m_vUnk150.Add(vDir)`
-    schedules the loads of vDir.y/z earlier than the original.
-- Left: fn_7F0B7290 (4.8 KB) and the second collision filter (vtable
-  lbl_8005BEA0, slot 7 fn_7F0BADE0, used by fn_7F0B7290). The unit's `.rodata` starts at
-  0x8005BB90.
+    on): 13 differ, all in `m_vUnk150.Add(vDir)`: the original loads vDir.z
+    after the store of the new y, ours loads vDir.y and vDir.z first. Not
+    fixed by writing Add as three `+=`, through a reference, through Set,
+    or with locals.
+  - fn_7F0B7290 (the ground move; 1207 instructions): same code and frame,
+    479 differ. Its locals: vDir 0x18, vCarry 0x28, then one 16-byte slot
+    at 0x38 shared by block-local vectors (the platform's move, the facing
+    vector twice, the brake direction) and then the hit position (declared
+    just before the array, so it takes the freed 0x38). vMove is 0x48,
+    the array 0x78 (count) / 0x88 (records), fDistance 0x1B8, iUnk 0x1BC.
+    The ray's direction and normal are block locals (0x58, 0x68). In the
+    slide, `vOld` is declared before `vSlide`. Left: the same Add
+    scheduling as fn_7F0B856C at the start, the original never keeps
+    &vMove in a register (ours keeps it in r31 for the three calls after
+    the distance test, which shifts registers r26/r27/r29/r30 from the
+    fn_7F063110 call on), and `vSlide + vOld` and its Add into vPush are
+    computed y first in the original.
+  - The second collision filter (`AGndMotorEntityFilter`, vtable
+    lbl_8005BEA0, a function-local static in fn_7F0B7290, guard
+    lbl_801973A8): slot 7 (fn_7F0BADE0) matches; it ignores everything but
+    hits of type 1 or 2 whose entity answers fn_7F0846CC.
+- The unit's `.rodata` starts at 0x8005BB90.
