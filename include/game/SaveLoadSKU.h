@@ -10,15 +10,6 @@ class TUnk7F2AE5C0;
 class TUnk7F2AE940;
 class TUnk801956C0;
 
-// The memory-card job (0x7C bytes) every operation makes: it reads the mode
-// from SaveLoadSKU's m_iMode.
-class TUnk7F24187C : public GCSaveLoadState {
-public:
-    TUnk7F24187C() __asm__("fn_7F24187C");
-
-    TINT m_iUnk78; // 0x78
-};
-
 // The GameCube's save/load state (0xAC bytes): it loads the memory card's
 // icon and banner pictures, shows the save messages in a text box and runs
 // the memory-card jobs. Its virtual functions after SaveLoad's start one

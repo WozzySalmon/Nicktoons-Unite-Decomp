@@ -13631,3 +13631,21 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   - The selected answer is a nested `?:` in the call (an if/else chain
     gives a different block order).
 
+
+## game/Unk7F24187C.cpp (Matching): TUnk7F24187C, the first memory-card job
+
+- The job every SaveLoadSKU operation starts with (0x7C bytes, header
+  include/game/TUnk7F24187C.h, which now holds the ten jobs; the placeholder
+  moved there from SaveLoadSKU.h). Unk27 probes slot A (`fn_80033654`, the
+  sector size must be 0x2000), mounts it (`fn_80033D5C` with SaveLoadSKU's
+  two callbacks and the work area `lbl_80175DE0`) or checks it
+  (`fn_80033560`), then starts the next job for SaveLoadSKU's mode and the
+  card's result (`delete this; return new ...`).
+- The four inner switches only match with each case written in full in the
+  order 0, -13/-6, -5, -2, default: GCC keeps the last of identical blocks
+  (see prodg_notes "Which copy cross-jumping keeps"). Mode 3/4's default
+  reads `m_pSKU->m_iMode` after `delete this`, as the original does.
+- Unk28 is `switch (m_iStep) { case 0: case 1: case 2: while (m_iStep != 4)
+  Unk27(0.0f); break; }`; an `if` range test gives `cmplwi`.
+- `.rodata` has a 4-byte zero after `"bad_alloc"`: the `L""` from
+  TUnk7F20EFA4.h, so the unit includes it.

@@ -5,6 +5,7 @@
 // "bad_alloc".
 #include "toshi/TRenderName.h"
 #include "game/SaveLoadSKU.h"
+#include "game/TUnk7F24187C.h"
 #include "game/AApplication.h"
 #include "game/AGUISystem.h"
 #include "game/AInputMapManager.h"

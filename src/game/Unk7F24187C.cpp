@@ -1,0 +1,207 @@
+// Unit 0x7F24187C-0x7F24214C: TUnk7F24187C, the memory-card job every
+// save/load operation starts with (include/game/TUnk7F24187C.h).
+#include <new>
+#include "game/TUnk7F24187C.h"
+#include "game/SaveLoadSKU.h"
+// The menu header's L"" is the 4 bytes after "bad_alloc" in the .rodata.
+#include "game/TUnk7F20EFA4.h"
+#include "toshi/T2Locale.h"
+
+extern "C" {
+// The memory-card library (Nintendo's SDK): probe a slot (its size and
+// sector size), mount it, read the result of the last call, and check it.
+TINT fn_80033654(TINT a_iChannel, TINT *a_piMemSize, TINT *a_piSectorSize);
+TINT fn_80033D5C(TINT a_iChannel, void *a_pWorkArea, void (*a_fnDetach)(), void (*a_fnAttach)(TINT, TINT));
+TINT fn_80031DF8(TINT a_iChannel);
+TINT fn_80033560(TINT a_iChannel, void *a_pCallback);
+}
+
+// The memory-card library's work area.
+extern TUINT8 lbl_80175DE0[];
+
+TUnk7F24187C::TUnk7F24187C()
+{
+    m_iStep = 0;
+    m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x3D3), 5.0f);
+}
+
+void TUnk7F24187C::Unk28()
+{
+    switch (m_iStep) {
+    case 0:
+    case 1:
+    case 2:
+        while (m_iStep != 4)
+            Unk27(0.0f);
+        break;
+    }
+}
+
+GCSaveLoadState *TUnk7F24187C::Unk27(TFLOAT a_fDeltaTime)
+{
+    GCSaveLoadState::Unk27(a_fDeltaTime);
+
+    switch (m_iStep) {
+    case 0:
+        m_pSKU->m_iUnk90 = 0;
+        m_pSKU->m_iUnk94 = 0;
+        m_pSKU->m_iUnmountResult = fn_80033654(0, &m_pSKU->m_iUnk90, &m_pSKU->m_iUnk94);
+        if (m_pSKU->m_iUnmountResult == -1)
+            break;
+        if (Unk7F24521C()) {
+            m_iStep = 4;
+        } else if (m_pSKU->m_iUnmountResult != 0) {
+            m_iStep = 3;
+        } else if (m_pSKU->m_iUnk94 != 0x2000) {
+            m_pSKU->m_iUnmountResult = -2;
+            m_iStep = 3;
+        } else if (!m_pSKU->m_bUnmount) {
+            m_pSKU->m_iUnmountResult =
+                fn_80033D5C(0, lbl_80175DE0, SaveLoadSKU::Unk7F241704, SaveLoadSKU::Unk7F2416D4);
+            m_iStep = 1;
+        } else {
+            m_pSKU->m_iUnmountResult = fn_80033560(0, TNULL);
+            m_iStep = 2;
+        }
+        break;
+    case 1:
+        m_pSKU->m_iUnmountResult = fn_80031DF8(0);
+        if (m_pSKU->m_iUnmountResult == -1)
+            break;
+        if (Unk7F24521C()) {
+            m_iStep = 4;
+            break;
+        }
+        switch (m_pSKU->m_iUnmountResult) {
+        case 0:
+        case -6:
+        case -13:
+            m_pSKU->m_iUnmountResult = fn_80033560(0, TNULL);
+            m_iStep = 2;
+            break;
+        default:
+            m_iStep = 3;
+            break;
+        }
+        break;
+    case 2:
+        m_pSKU->m_iUnmountResult = fn_80031DF8(0);
+        if (m_pSKU->m_iUnmountResult == -1)
+            break;
+        if (Unk7F24521C())
+            m_iStep = 4;
+        else
+            m_iStep = 3;
+        break;
+    case 3:
+        switch (m_pSKU->m_iMode) {
+        case 0:
+        case 1:
+            switch (m_pSKU->m_iUnmountResult) {
+            case 0:
+                m_pSKU->m_iResult = 1;
+                delete this;
+                return new TUnk7F24214C();
+            case -13:
+            case -6:
+                m_pSKU->m_iResult = 1;
+                delete this;
+                return new TUnk7F242B9C(0);
+            case -5:
+                m_pSKU->m_iResult = -1;
+                delete this;
+                return new TUnk7F243808(0x3DE, 0, 0, 0);
+            case -2:
+                m_pSKU->m_iResult = -1;
+                delete this;
+                return new TUnk7F243808(0x3DF, 0, 0, 0);
+            default:
+                m_pSKU->m_iResult = -1;
+                delete this;
+                return new TUnk7F243808(0x3C2, 0, 0, 0);
+            }
+        case 5:
+        case 6:
+            switch (m_pSKU->m_iUnmountResult) {
+            case 0:
+                m_pSKU->m_iResult = 1;
+                delete this;
+                return new TUnk7F24214C();
+            case -13:
+            case -6:
+                m_pSKU->m_iResult = 1;
+                delete this;
+                return new TUnk7F242B9C(0);
+            case -5:
+                m_pSKU->m_iResult = -1;
+                delete this;
+                return new TUnk7F243808(0x3DE, 0, 0, 0);
+            case -2:
+                m_pSKU->m_iResult = -1;
+                delete this;
+                return new TUnk7F243808(0x3DF, 0, 0, 0);
+            default:
+                m_pSKU->m_iResult = -1;
+                delete this;
+                return new TUnk7F243808(0x3C7, 0, 0, 0);
+            }
+        case 2:
+            switch (m_pSKU->m_iUnmountResult) {
+            case 0:
+                m_pSKU->m_iResult = 1;
+                delete this;
+                return new TUnk7F24214C();
+            case -13:
+            case -6:
+                m_pSKU->m_iResult = 1;
+                delete this;
+                return new TUnk7F242B9C(1);
+            case -5:
+                m_pSKU->m_iResult = -1;
+                delete this;
+                return new TUnk7F243808(0x3DE, 0, 0, 1);
+            case -2:
+                m_pSKU->m_iResult = -1;
+                delete this;
+                return new TUnk7F243808(0x3DF, 0, 0, 1);
+            default:
+                m_pSKU->m_iResult = -1;
+                delete this;
+                return new TUnk7F243808(0x3CE, 0, 0, 1);
+            }
+        case 3:
+        case 4:
+            switch (m_pSKU->m_iUnmountResult) {
+            case 0:
+                m_pSKU->m_iResult = 1;
+                delete this;
+                return new TUnk7F24214C();
+            case -13:
+            case -6:
+                m_pSKU->m_iResult = 1;
+                delete this;
+                return new TUnk7F242B9C(1);
+            case -5:
+                m_pSKU->m_iResult = -1;
+                delete this;
+                return new TUnk7F243808(0x3DE, 0, 1, 0);
+            case -2:
+                m_pSKU->m_iResult = -1;
+                delete this;
+                return new TUnk7F243808(0x3DF, 0, 1, 0);
+            default:
+                m_pSKU->m_iResult = -1;
+                delete this;
+                if (m_pSKU->m_iMode == 2)
+                    return new TUnk7F24359C(0);
+                return new TUnk7F243808(0x3CE, 0, 1, 0);
+            }
+        }
+        break;
+    }
+    return this;
+}
+
+TUnk7F24187C::~TUnk7F24187C()
+{
+}

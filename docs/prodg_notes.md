@@ -829,6 +829,14 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   directly interleaves the loads and stores.
 - **`if (a) X; else if (b) X;`** keeps the `1` of a later `1 << i` in a
   register (two uses); `if (a || b) X;` folds it into `rotlw`.
+- **Which copy cross-jumping keeps:** when whole `case` blocks are
+  identical, GCC keeps the last one in source order and turns the earlier
+  copies into jumps to it. So when a switch's early cases jump forward into
+  another case's block, write every case in full, in the order of the blocks
+  that survive (`TUnk7F24187C::Unk27`: four nested switches, each `case 0`,
+  `case -13: case -6`, `case -5`, `case -2`, `default`). A copy that differs
+  only in the register holding a pointer stays, and jumps into the later block
+  after its first differing store.
 - **Switch case order sets the block layout:** the order the cases are
   written in is the order of their blocks (Unk7F11688C: 0, 2, 1, 3;
   Unk7F084810: 0xAA, 0xA2, 0xA1, 0xA3...0xA7, 0xA9, 0xA8).
