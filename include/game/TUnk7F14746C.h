@@ -26,7 +26,7 @@ public:
 
     void Unk7F1475A4(const TString8 &a_rName, TUnk7F059C10 *a_pUnk, TINT a_iBone, TFLOAT a_fUnk);
     void Unk7F147674();
-    void Unk7F1476B8();
+    void Unk7F1476B8(TINT a_iShow); // passes a_iShow to the model's fn_7F05C010
     void Unk7F1476DC(TFLOAT a_fUnk);
 
 }; // 0x14

@@ -43,9 +43,9 @@ void TUnk7F14746C::Unk7F147674()
     m_refModel->Unk7F05BBDC(oMatrix);
 }
 
-void TUnk7F14746C::Unk7F1476B8()
+void TUnk7F14746C::Unk7F1476B8(TINT a_iShow)
 {
-    m_refModel->Unk7F05C010(1);
+    m_refModel->Unk7F05C010(a_iShow);
 }
 
 void TUnk7F14746C::Unk7F1476DC(TFLOAT a_fUnk)

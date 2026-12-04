@@ -1813,6 +1813,7 @@ game/APickupMega.cpp:
 	.dtors      start:0x7F3155C4 end:0x7F3155C8
 	.rodata     start:0x8007D310 end:0x8007D688
 	.bss        start:0x8012A980 end:0x8012A9B0
+	.sdata2     start:0x80197FA8 end:0x80197FAC
 
 game/APickupMegaHealth.cpp:
 	.vmtext     start:0x7F14644C end:0x7F146748
