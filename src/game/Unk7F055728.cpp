@@ -1320,7 +1320,7 @@ TINT TUnk7F05A498::Unk7F05A5E4(const TCHAR *a_szName)
 // The wrapper a texture record owns at 0x8 (8 bytes).
 class TUnk7F060D94 {
 public:
-    TUnk7F060D94() __asm__("fn_7F060D94");
+    TUnk7F060D94();
     ~TUnk7F060D94();
     void Init(const void *a_pEntry) __asm__("fn_7F060DD0");
     void Destroy() __asm__("fn_7F060F64");
