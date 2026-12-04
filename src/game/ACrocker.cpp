@@ -42,6 +42,7 @@
 #include "game/AModelInstance.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ALetterBoxHudElement.h"
+#include "game/TUnk7F0958F0.h"
 #include "game/AFloatHudElement.h"
 #include "game/TUnk80195718.h"
 #include "game/AWeaponShrinkGun.h"
@@ -1408,7 +1409,157 @@ TBOOL ACrocker::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 
 void ACrocker::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    // Not decompiled yet: the original is 0xAF8 bytes.
+    if (!m_iUnk634)
+        Unk7F1104A4(TTRUE);
+
+    switch (Unk7F084624()) {
+    case 1:
+    case 0x95: {
+        TVector4 vMove;
+        Unk7F10E9D8();
+        ((ACrockerBehaviour *)m_oComponents.GetBehaviour())->Unk7F111D2C(vMove);
+        vMove -= m_vUnk610;
+        m_fUnk550 += a_fDeltaTime * 15.0f;
+        if (!(m_fUnk550 <= 10.0f))
+            m_fUnk550 = 10.0f;
+        TFLOAT fSpeed = vMove.Magnitude() * 4.0f + 1.0f;
+        if (!(fSpeed <= m_fUnk550))
+            fSpeed = m_fUnk550;
+        vMove.ClampLength(fSpeed * a_fDeltaTime);
+        vMove.Add(m_vUnk610);
+        vMove.w = 1.0f;
+        m_vUnk610 = vMove;
+        break;
+    }
+    case 0x93:
+    case 0x94: {
+        m_oUnk5B0.Unk7F1E2370(a_fDeltaTime);
+        TVector4 vMove = m_vUnk620;
+        vMove -= m_vUnk5A0;
+        TFLOAT fSpeed = vMove.Magnitude() + 1.0f;
+        if (!(fSpeed <= 6.0f))
+            fSpeed = 6.0f;
+        vMove.ClampLength(fSpeed * a_fDeltaTime);
+        vMove.Add(m_vUnk5A0);
+        vMove.w = 1.0f;
+        m_vUnk5A0 = vMove;
+
+        // The reference gives the original's copy order (x direct, the rest
+        // through a pointer).
+        const TVector4 &rcOffset = m_oUnk5B0.m_vUnk20;
+        TVector4 vOffset = rcOffset;
+        vOffset.x *= 5.0f;
+        TMatrix44 oMatrix = Unk7F083F24();
+        TMatrix44::RotateVector(vOffset, oMatrix, vOffset);
+        GetModelRef(this)->Unk7F05C25C(m_iUnk584, oMatrix);
+        TVector4 vUp = oMatrix.AsBasisVector4(BASISVECTOR_UP);
+        m_vUnk600.Add(vUp * a_fDeltaTime * 30.0f);
+        m_vUnk600.ClampLength(10.0f);
+        TVector4 vScale;
+        vScale.Set(2.0f, 0.5f, 0.5f, 1.0f);
+        TMatrix44::RotateVector(vScale, Unk7F083F24(), vScale);
+        TVector4 vVelocity = m_vUnk600;
+        vVelocity.y *= 0.5f;
+        m_vUnk610.Add((vVelocity + vScale) * a_fDeltaTime);
+        break;
+    }
+    case 0x81: {
+        if (m_pUnk554) {
+            m_pUnk554->Unk7F22CF48(0, 1);
+            m_pUnk554 = TNULL;
+        }
+        TVector4 vMove = m_vUnk620;
+        vMove -= m_vUnk610;
+        TFLOAT fSpeed = vMove.Magnitude() * 4.0f + 1.0f;
+        if (!(fSpeed <= 6.0f))
+            fSpeed = 6.0f;
+        vMove.ClampLength(fSpeed * a_fDeltaTime);
+        vMove.Add(m_vUnk610);
+        vMove.w = 1.0f;
+        m_vUnk610 = vMove;
+        break;
+    }
+    case 0x96:
+    case 0x98:
+    case 0x99:
+    case 0x9A:
+        m_bUnk630 = TFALSE;
+        break;
+    case 0x97:
+        m_bUnk630 = TTRUE;
+        break;
+    case 0x9B:
+        m_vUnk610.y -= a_fDeltaTime * 7.0f;
+        break;
+    case 0x9C: {
+        TVector4 vMove;
+        Unk7F10E9D8();
+        Unk7F10EC74(vMove);
+        vMove -= m_vUnk610;
+        m_fUnk550 += a_fDeltaTime * 15.0f;
+        if (!(m_fUnk550 <= 10.0f))
+            m_fUnk550 = 10.0f;
+        TFLOAT fSpeed = vMove.Magnitude() * 4.0f + 1.0f;
+        if (!(fSpeed <= m_fUnk550))
+            fSpeed = m_fUnk550;
+        vMove.ClampLength(fSpeed * a_fDeltaTime);
+        vMove.Add(m_vUnk610);
+        vMove.w = 1.0f;
+        m_vUnk610 = vMove;
+        break;
+    }
+    case 0x9E: {
+        Unk7F10E9D8();
+        TVector4 vMove = m_vUnk640;
+        vMove -= m_vUnk610;
+        m_fUnk550 += a_fDeltaTime * 15.0f;
+        if (!(m_fUnk550 <= 10.0f))
+            m_fUnk550 = 10.0f;
+        TFLOAT fSpeed = vMove.Magnitude() * 4.0f + 1.0f;
+        if (!(fSpeed <= m_fUnk550))
+            fSpeed = m_fUnk550;
+        vMove.ClampLength(fSpeed * a_fDeltaTime);
+        vMove.Add(m_vUnk610);
+        vMove.w = 1.0f;
+        m_vUnk610 = vMove;
+        break;
+    }
+    case 0x9F: {
+        TVector4 vMove = m_vUnk640 + m_vUnk650 * m_fUnk660;
+        m_vUnk610 = vMove;
+        if (m_iUnk664)
+            m_fUnk660 += a_fDeltaTime * 13.0f;
+        break;
+    }
+    case 0xA0:
+        m_fUnk660 += m_fUnk670 * a_fDeltaTime;
+        m_fUnk670 -= a_fDeltaTime * 3.25f;
+        if (!(m_fUnk670 >= 0.0f))
+            m_fUnk670 = 0.0f;
+        break;
+    case 2:
+    case 0x9D:
+        break;
+    }
+
+    Unk7F10FFF0();
+    Unk7F10FDD4(a_fDeltaTime);
+    if (m_oComponents.GetUnk14()->m_iUnk10 == 0)
+        Unk7F10E6CC(a_fDeltaTime);
+    Unk7F07C86C(a_fDeltaTime);
+    Unk7F07BFF8(a_fDeltaTime);
+    Unk7F10E89C();
+    ANTCharEntity *pChar = this;
+    if (pChar->m_iUnk294 != 0)
+        pChar->Unk7F07D8B4(a_fDeltaTime);
+    ((TUnk7F0958F0 *)&m_aUnk304[0xC])->Unk7F095B2C(a_fDeltaTime);
+    m_pUnk404->Update(a_fDeltaTime);
+    TVector4 vPosition = Unk7F0847A8();
+    m_pUnk20->m_vUnk10 = vPosition;
+    ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
+    Unk7F10E594();
+    if (!(m_fUnk66C <= 0.0f))
+        m_fUnk66C -= a_fDeltaTime;
 }
 
 // Slot 55: puts the two wands on their bones, turned round.
