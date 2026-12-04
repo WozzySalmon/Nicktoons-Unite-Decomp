@@ -817,11 +817,11 @@ void AGhost::Unk7F080490(TINT a_iUnk)
     Unk7F084810(0x33, -1.0f);
 }
 
-void AGhost::Unk7F07FC00(TINT a_iUnk)
+void AGhost::Unk7F07FC00(TINT a_iUnk, TObject *a_pOther)
 {
     TINT iState = a_iUnk;
 
-    AEnemy::Unk7F07FC00(a_iUnk);
+    AEnemy::Unk7F07FC00(a_iUnk, a_pOther);
     if (iState == 0) {
         Unk7F0D7B20(3);
         return;

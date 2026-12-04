@@ -72,7 +72,7 @@ void APropPlayerTeleport::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void
 
     if (a_rObject.GetClass()->IsA(pTestClass)
         || (a_rObject.GetClass()->IsA(&ANTCharEntity::ms_oClass)
-            && static_cast<ANTCharEntity &>(a_rObject).m_iUnk29C != 0)) {
+            && static_cast<ANTCharEntity &>(a_rObject).m_apUnk298[1] != TNULL)) {
         ANTCharEntity &rChar = static_cast<ANTCharEntity &>(a_rObject);
         TVector4 vPoint = *pPoint;
         vPoint.y -= rChar.Unk7F084640()->y;

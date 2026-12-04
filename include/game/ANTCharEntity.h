@@ -9,6 +9,8 @@ class TUnk7F0BF9E4;
 class TVector4;
 class TUnk7F069E78;
 class TUnkRecordArray;
+struct TUnkTrailState;
+class TUnkTrailNode;
 
 // A character entity (0x2E0 bytes): the player entities, the enemies and
 // the other characters derive from it. Its unit, game/ANTCharEntity.cpp, is
@@ -34,7 +36,7 @@ public:
     void Unk7F080240() __asm__("fn_7F080240");
     virtual ~ANTCharEntity(); // slot 1
 
-    virtual TBOOL Unk5(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F07CCA0"); // slot 5
+    virtual TBOOL Unk5(TINT a_iType, void *a_pInstruction); // slot 5
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) __asm__("fn_7F07CFD4"); // slot 6
     virtual TBOOL Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk) __asm__("fn_7F07D84C"); // slot 7
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F079B10"); // slot 11
@@ -81,7 +83,8 @@ public:
     virtual void Unk7F07E374(const TVector4 &a_rcDirection) __asm__("fn_7F07E374"); // slot 100: AEnemy passes a direction on
     virtual void Unk7F07E49C(const TVector4 &a_rcDirection) __asm__("fn_7F07E49C"); // slot 101: AEnemy passes a direction on
     virtual void Unk7F07E5C4(TINT a_iState, const TVector4 &a_rcTarget) __asm__("fn_7F07E5C4"); // slot 102
-    virtual void Unk7F07F1A4() __asm__("fn_7F07F1A4"); // slot 103
+    // Slot 103: a jump of type a_iType (the state at 0x280 when 0).
+    virtual void Unk7F07F1A4(TINT a_iType); // slot 103
     virtual TBOOL Unk7F080464() __asm__("fn_7F080464"); // slot 104
     virtual TBOOL Unk7F08046C() __asm__("fn_7F08046C"); // slot 105
     virtual TBOOL Unk7F07EA70() __asm__("fn_7F07EA70"); // slot 106
@@ -90,7 +93,9 @@ public:
     virtual void Unk7F07F678(TINT a_iUnk) __asm__("fn_7F07F678"); // slot 109: fn_7F07F678 reads r4
     virtual TFLOAT Unk7F07FA60() __asm__("fn_7F07FA60"); // slot 110
     virtual TINT Unk7F080484() __asm__("fn_7F080484"); // slot 111: the original returns 1
-    virtual void Unk7F07FC00(TINT a_iUnk) __asm__("fn_7F07FC00"); // slot 112: AGhost reads r4
+    // Slot 112: fn_7F07B414 passes 1 and the other entity, or 0 and TNULL;
+    // AEnemy and AGhost pass r5 on untouched.
+    virtual void Unk7F07FC00(TINT a_iOn, TObject *a_pOther); // slot 112
     virtual void Unk7F08048C() __asm__("fn_7F08048C"); // slot 113
     // fn_7F10AAC8 compares this slot's float result with the task's time.
     virtual void Unk7F080490(TINT a_iUnk) __asm__("fn_7F080490"); // slot 114: returns nothing (the overrides leave f1 alone)
@@ -140,12 +145,15 @@ public:
     // The position for a centre: a_rcCentre raised by the box's half height.
     void Unk7F078B88(const TVector4 &a_rcCentre, TVector4 &a_rOut);
     TINT Unk7F07CC04() __asm__("fn_7F07CC04");
-    void Unk7F07DBD4(TINT a_iState, TINT a_iSet, const TVector4 *a_pTarget) __asm__("fn_7F07DBD4");
+    // Returns the state it settles on.
+    TINT Unk7F07DBD4(TINT a_iState, TINT a_iSet, const TVector4 *a_pTarget);
     TFLOAT Unk7F07E8F8() __asm__("fn_7F07E8F8");
     TVector4 Unk7F07E9D4() __asm__("fn_7F07E9D4");
     void Unk7F07F95C(TVector4 &a_rOut) __asm__("fn_7F07F95C");
     void Unk7F07D8B4(TFLOAT a_fDeltaTime) __asm__("fn_7F07D8B4");
     void Unk7F07F010(TINT a_iIndex, TINT a_iOn) __asm__("fn_7F07F010");
+    // Samples the trail a_iIndex (the slot-11 update calls it).
+    void Unk7F07EC88(TINT a_iIndex, TFLOAT a_fDeltaTime) __asm__("fn_7F07EC88");
     void Unk7F079918(TINT a_iForce) __asm__("fn_7F079918");
     // The animation listener at 0x210 calls this (fn_7F07F624 connects it).
     static TBOOL Unk7F07B314(void *a_pCaller, void *a_pOwner, void *a_pData) __asm__("fn_7F07B314");
@@ -211,9 +219,11 @@ public:
     TINT m_iUnk28C;          // 0x28C
     TFLOAT m_fUnk290;        // 0x290
     TINT m_iUnk294;          // 0x294: ACalamitousBehaviour tests it with m_iUnk180; ACrockerBehaviour's slot 14 reads it
-    TUINT8 m_aUnk298[0x29C - 0x298]; // 0x298..0x29B (the constructor clears 0x298..0x29F as two pointers)
-    TINT m_iUnk29C;          // 0x29C: APropPlayerTeleport tests it for Danny
-    TUINT8 m_aUnk2A0[8];     // 0x2A0..0x2A7: cleared by the constructor
+    // The two weapon-swing trails (made by fn_7F07F010, sampled by
+    // fn_7F07EC88): their state blocks and their lists of samples.
+    // APropPlayerTeleport and AProjectileVlad test the second state.
+    TUnkTrailState *m_apUnk298[2];          // 0x298
+    T2SList<TUnkTrailNode> *m_apUnk2A0[2];   // 0x2A0
     TFLOAT m_fUnk2A8;        // 0x2A8
     TFLOAT m_fUnk2AC;        // 0x2AC
     TINT m_iUnk2B0;          // 0x2B0

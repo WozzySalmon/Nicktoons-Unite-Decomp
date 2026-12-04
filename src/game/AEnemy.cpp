@@ -725,9 +725,9 @@ void AEnemy::Unk7F0BF42C()
     }
 }
 
-void AEnemy::Unk7F07FC00(TINT a_iUnk)
+void AEnemy::Unk7F07FC00(TINT a_iUnk, TObject *a_pOther)
 {
-    ANTCharEntity::Unk7F07FC00(a_iUnk);
+    ANTCharEntity::Unk7F07FC00(a_iUnk, a_pOther);
     if (a_iUnk == 0) {
         m_fUnk3A8 = TUnk8019599C::ms_pSingleton->m_pUnk3C->m_fUnk00;
         Unk7F0BECEC();

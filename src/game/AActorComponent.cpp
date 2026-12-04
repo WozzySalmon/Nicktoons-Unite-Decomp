@@ -76,7 +76,7 @@ inline void AActorComponent::Unk11(TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk
     m_iUnk44 = 1;
 }
 
-inline void AActorComponent::Unk12(TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3)
+inline void AActorComponent::Unk12(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     m_fUnk20 = a_fUnk1;
     m_fUnk24 = a_fUnk2;

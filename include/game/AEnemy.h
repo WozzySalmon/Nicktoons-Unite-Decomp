@@ -62,7 +62,7 @@ public:
     virtual TBOOL Unk7F080464(); // slot 104
     virtual TBOOL Unk7F08046C(); // slot 105
     virtual TINT Unk7F080484(); // slot 111
-    virtual void Unk7F07FC00(TINT a_iUnk); // slot 112: AGhost reads r4 and passes it on
+    virtual void Unk7F07FC00(TINT a_iUnk, TObject *a_pOther); // slot 112: AGhost reads r4 and passes both on
     virtual void *Unk7F0804D0(); // slot 123
     virtual TVector4 Unk7F080504(); // slot 128
     virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133

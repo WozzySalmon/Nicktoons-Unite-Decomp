@@ -125,7 +125,7 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
             m_vUnk10, m_vUnk20, fDistance, aHits, TNULL, TNULL, 0, 0x27, -0x294);
         if (pHit) {
             if ((pHit->m_pEntity->GetClass()->IsA(&AEnemy::ms_oClass) == false ||
-                 static_cast<ANTCharEntity *>(pHit->m_pEntity)->m_iUnk29C != 0) &&
+                 static_cast<ANTCharEntity *>(pHit->m_pEntity)->m_apUnk298[1] != TNULL) &&
                 pHit->m_pEntity->GetClass()->IsA(&ACalamitous::ms_oClass) == false) {
                 TVector4 vScaled;
                 vScaled.Multiply(m_vUnk20, fDistance);

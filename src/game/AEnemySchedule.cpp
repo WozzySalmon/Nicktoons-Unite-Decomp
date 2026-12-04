@@ -339,7 +339,7 @@ void AEnemySchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
 TBOOL AEnemySchedule::Unk7F0C7190()
 {
     TINT iUnk = GetEnemy()->m_iUnk280;
-    GetEnemy()->Unk7F07F1A4();
+    GetEnemy()->Unk7F07F1A4(iUnk);
     switch (iUnk) {
     case 0:
         m_iUnk54 = 0xF;

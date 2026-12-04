@@ -17,7 +17,8 @@ public:
 
     virtual void Unk9(TFLOAT a_fDeltaTime) __asm__("fn_7F0B6204");
     virtual void Unk11(TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TINT a_iUnk) __asm__("fn_7F0B6570");
-    virtual void Unk12(TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3) __asm__("fn_7F0B659C");
+    // Reads f1 and f2 only; ANTCharEntity's slot 5 passes two floats.
+    virtual void Unk12(TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F0B659C");
 
     TINT m_iUnk18;       // 0x18
     TFLOAT m_fUnk1C;     // 0x1C

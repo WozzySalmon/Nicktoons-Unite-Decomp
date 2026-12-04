@@ -91,6 +91,17 @@ public:
         TFLOAT m_fZ;        // 0x14
         TFLOAT m_fYaw;      // 0x18
     };
+    // Event 2 as ANTCharEntity's slot 5 reads it: the position, then a
+    // word at 0x18 tested against 1 (passed to AActorComponent's slot 11).
+    struct WalkInstruction {
+        TINT m_iType;       // 0x0
+        TUINT32 m_uiFlags;  // 0x4
+        TINT m_aUnk08;      // 0x8
+        TFLOAT m_fX;        // 0xC
+        TFLOAT m_fY;        // 0x10
+        TFLOAT m_fZ;        // 0x14
+        TINT m_iUnk18;      // 0x18
+    };
     // Event 1 for the actors: a turn by an angle in degrees over a time.
     struct TurnInstruction {
         TINT m_iType;       // 0x0

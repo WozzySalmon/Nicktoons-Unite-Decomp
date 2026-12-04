@@ -42,6 +42,7 @@
 #include "game/AAINavigator.h"
 #include "game/AAISteer.h"
 #include "game/APlayerInputComponent.h"
+#include "game/ASSeq.h"
 
 // The shared 0.0f in .sdata2, reached through r13.
 extern TFLOAT lbl_80197CDC;
@@ -943,8 +944,8 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
     , m_iUnk2CC(0)
     , m_vUnk2D0(TVector4::VEC_ZERO)
 {
-    TUtil::MemClear(m_aUnk298, 8);
-    TUtil::MemClear(m_aUnk2A0, 8);
+    TUtil::MemClear(m_apUnk298, 8);
+    TUtil::MemClear(m_apUnk2A0, 8);
     m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), lbl_80197CF8);
 
     TINT iSet;
@@ -1034,18 +1035,28 @@ public:
     TUINT8 m_aUnk24[0xC];
 };
 
+// The state block of a trail (0x30 bytes, cleared when made).
+struct TUnkTrailState {
+    TINT m_iOn;          // 0x0
+    TFLOAT m_fTimer;     // 0x4: counts down to the next sample
+    TUINT8 m_aUnk08[8];  // 0x8
+    TVector4 m_vUnk10;   // 0x10: the weighted mean of the steps between the samples
+    TVector4 m_vUnk20;   // 0x20: the last one long enough, flattened
+};
+
+// Per trail: the time between two samples and the weight lost per step.
+static const TFLOAT s_aTrailTimes[2][2] = { { 0.25f, 0.0f }, { 0.1f, 0.05f } };
+
 ANTCharEntity::~ANTCharEntity()
 {
-    T2SList<TUnkTrailNode> **ppLists = reinterpret_cast<T2SList<TUnkTrailNode> **>(m_aUnk2A0);
-    void **ppStates = reinterpret_cast<void **>(m_aUnk298);
     for (TINT i = 0; i <= 1; i++) {
-        if (ppLists[i] != TNULL) {
-            ppLists[i]->DeleteAll();
-            if (ppLists[i] != TNULL)
-                delete ppLists[i];
+        if (m_apUnk2A0[i] != TNULL) {
+            m_apUnk2A0[i]->DeleteAll();
+            if (m_apUnk2A0[i] != TNULL)
+                delete m_apUnk2A0[i];
         }
-        if (ppStates[i] != TNULL)
-            delete (TUINT8 *)ppStates[i];
+        if (m_apUnk298[i] != TNULL)
+            delete (TUINT8 *)m_apUnk298[i];
     }
     m_oListener210.Disconnect();
     if (m_pUnk20->m_pList != TNULL)
@@ -1312,6 +1323,50 @@ TINT ANTCharEntity::Unk7F07CC04()
     return TUnk801958E8::ms_pSingleton->Unk7F062DA0(vStart, &m_vUnk250, m_pUnk20, &oFilter, 0, -0xB1, 0x27) == TNULL;
 }
 
+// The scripted sequence instructions (slot 5): 0 places the character, 2
+// walks it to a position (through its actor component), 1 turns it.
+TBOOL ANTCharEntity::Unk5(TINT a_iType, void *a_pInstruction)
+{
+    if (!Unk8())
+        return TFALSE;
+    switch (a_iType) {
+    case 0: {
+        ASSeq::PlaceInstruction *pPlace = (ASSeq::PlaceInstruction *)a_pInstruction;
+        TVector4 vPos(pPlace->m_fX, pPlace->m_fY, pPlace->m_fZ, 1.0f);
+        vPos.Multiply(-1.0f);
+        vPos.x = -vPos.x;
+        Unk7F083FF4(TMatrix44::IDENTITY);
+        Unk7F084118(vPos);
+        m_vUnk2D0 = vPos;
+        m_oComponents.m_pMotor->Unk18(TVector4::VEC_ZERO);
+        TMatrix44 mTransform = Unk7F083F24();
+        mTransform.Unk7F2932B8(pPlace->m_fYaw * 0.017453294f);
+        Unk7F083FF4(mTransform);
+        m_oComponents.m_pMotor->Unk25(Unk7F084050());
+        m_iUnk30 = a_iType;
+        break;
+    }
+    case 2: {
+        ASSeq::WalkInstruction *pWalk = (ASSeq::WalkInstruction *)a_pInstruction;
+        TVector4 vPos(pWalk->m_fX, pWalk->m_fY, pWalk->m_fZ, 1.0f);
+        vPos.Multiply(-1.0f);
+        vPos.x = -vPos.x;
+        FindComponent<AActorComponent>()->Unk11(vPos.x, vPos.y, vPos.z, pWalk->m_iUnk18 == 1);
+        m_iUnk30 = 1;
+        break;
+    }
+    case 1: {
+        ASSeq::TurnInstruction *pTurn = (ASSeq::TurnInstruction *)a_pInstruction;
+        ((AActorComponent *)m_oComponents.m_pUnk14)->Unk12(pTurn->m_fAngle, pTurn->m_fTime);
+        m_iUnk30 = 2;
+        break;
+    }
+    default:
+        return ANTWorldEntityAnimated::Unk5(a_iType, a_pInstruction);
+    }
+    return TTRUE;
+}
+
 void ANTCharEntity::Unk7F084794()
 {
     if (Unk7F084624() == 6)
@@ -1374,6 +1429,136 @@ TBOOL ANTCharEntity::Unk7F07EBF0(ANTWorldEntity *a_pOther)
     return 1;
 }
 
+// Samples trail a_iIndex: when its timer runs out, the oldest node takes
+// the current position and time and goes to the front, and the trail's
+// direction becomes the weighted mean of the steps between the samples.
+void ANTCharEntity::Unk7F07EC88(TINT a_iIndex, TFLOAT a_fDeltaTime)
+{
+    TUnkTrailState *pState = m_apUnk298[a_iIndex];
+    pState->m_fTimer -= a_fDeltaTime;
+    if (pState->m_fTimer > 0.0f)
+        return;
+    pState->m_fTimer = s_aTrailTimes[a_iIndex][0];
+    TINT iCount = 0;
+    TUnkTrailNode *pNode = static_cast<TUnkTrailNode *>(m_apUnk2A0[a_iIndex]->PopBack());
+    pNode->m_vUnk10 = m_vTranslation;
+    pNode->m_fUnk20 = TKernelInterface::ms_pSingleton->m_pScheduler->m_TotalTime;
+    pNode->InsertAfter(&m_apUnk2A0[a_iIndex]->m_oRoot);
+    T2SList<TUnkTrailNode>::Iterator it = m_apUnk2A0[a_iIndex]->Begin();
+    T2SList<TUnkTrailNode>::Iterator itPrev = m_apUnk2A0[a_iIndex]->Begin();
+    T2SList<TUnkTrailNode>::Iterator itEnd = m_apUnk2A0[a_iIndex]->End();
+    it++;
+    pState->m_vUnk10 = TVector4::VEC_ZERO;
+    TFLOAT fWeight = 1.0f;
+    while (it != itEnd) {
+        TVector4 vStep;
+        vStep = itPrev->m_vUnk10 - it->m_vUnk10;
+        if (!(vStep.MagnitudeSq() <= 0.01f)) {
+            pState->m_vUnk10.Add((itPrev->m_vUnk10 - it->m_vUnk10) * fWeight);
+            fWeight -= s_aTrailTimes[a_iIndex][1];
+            fWeight = TMath::Max(0.0f, fWeight);
+            iCount++;
+        }
+        it++;
+        itPrev++;
+    }
+    if (iCount != 0) {
+        pState->m_vUnk10.Divide(iCount);
+        if (!(pState->m_vUnk10.MagnitudeSqXZ() <= 0.01f)) {
+            pState->m_vUnk20 = pState->m_vUnk10;
+            pState->m_vUnk20.y = 0.0f;
+        }
+    }
+}
+
+// Slot 103: points the character along the offset to its target (0x270)
+// and gives the motor a jump of type a_iType (the state at 0x280 when 0):
+// the offset's direction scaled by the type's speed ratio, with the type's
+// upward speed.
+void ANTCharEntity::Unk7F07F1A4(TINT a_iType)
+{
+    TVector4 vJump = m_vUnk270;
+    vJump.Normalise();
+    TINT iType;
+    if (a_iType != 0)
+        iType = a_iType;
+    else
+        iType = m_iUnk280;
+    switch (iType) {
+    case 1:
+        vJump.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk14->m_fUnk00 / TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk00);
+        vJump.y = 0.0f;
+        m_oComponents.m_pMotor->Unk7F0BB154(vJump, TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk00, -15.0f);
+        break;
+    case 4:
+        vJump.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk14->m_fUnk0C / TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk0C);
+        vJump.y = -TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk28;
+        m_oComponents.m_pMotor->Unk7F0BB154(vJump, TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk0C, -15.0f);
+        break;
+    case 5:
+        vJump.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk14->m_fUnk10 / TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk10);
+        vJump.y = -TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk2C;
+        m_oComponents.m_pMotor->Unk7F0BB154(vJump, TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk10, -15.0f);
+        break;
+    case 6:
+        vJump.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk14->m_fUnk14 / TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk14);
+        vJump.y = -TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk30;
+        m_oComponents.m_pMotor->Unk7F0BB154(vJump, TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk14, -15.0f);
+        break;
+    case 7:
+        vJump.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk14->m_fUnk18 / TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk18);
+        vJump.y = -TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk34;
+        m_oComponents.m_pMotor->Unk7F0BB154(vJump, TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk18, -15.0f);
+        break;
+    case 8:
+        vJump.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk14->m_fUnk1C / TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk1C);
+        vJump.y = -TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk38;
+        m_oComponents.m_pMotor->Unk7F0BB154(vJump, TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk1C, -15.0f);
+        break;
+    case 9:
+        vJump.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk14->m_fUnk20 / TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk20);
+        vJump.y = -TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk3C;
+        m_oComponents.m_pMotor->Unk7F0BB154(vJump, TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk20, -15.0f);
+        break;
+    default:
+        return;
+    }
+    TVector4 vFacing;
+    vFacing.Set(m_vUnk270.AsVector3());
+    vFacing.Negate3();
+    vFacing.w = 1.0f;
+    vFacing.NormaliseXZ();
+    m_oComponents.m_pMotor->Unk25(vFacing);
+    m_oComponents.m_pMotor->Unk43(0);
+    m_oComponents.m_pMotor->Unk7F0BB174(0);
+    m_oComponents.m_pMotor->Unk39(0);
+}
+
+// Slot 112: a_iOn 1 hands the character to a_pOther (0x2B4/0x2B8) and
+// stops its schedule, behaviour, navigator and motor; 0 gives it back.
+void ANTCharEntity::Unk7F07FC00(TINT a_iOn, TObject *a_pOther)
+{
+    if (!Unk7F080484())
+        return;
+    if (a_iOn == 1) {
+        m_iUnk2B4 = a_iOn;
+        m_pUnk2B8 = a_pOther;
+        FindComponent<AAISchedule>()->SetUnk10(0);
+        FindComponent<AAIBehaviour>()->SetUnk10(0);
+        FindComponent<AAINavigator>()->SetUnk10(0);
+        FindComponent<AMotorComponent>()->Unk19(10.0f);
+        Unk7F082720();
+    } else {
+        m_iUnk2B4 = 0;
+        m_pUnk2B8 = TNULL;
+        FindComponent<AAISchedule>()->SetUnk10(1);
+        FindComponent<AAIBehaviour>()->SetUnk10(1);
+        FindComponent<AAINavigator>()->SetUnk10(1);
+        FindComponent<AMotorComponent>()->Unk19(0.0f);
+        Unk7F082720();
+    }
+}
+
 void ANTCharEntity::Unk7F07F5BC(TINT a_iUnk)
 {
     if (m_pUnk224 != (void *)a_iUnk) {
@@ -1388,7 +1573,7 @@ TFLOAT ANTCharEntity::Unk7F07FA60()
     return Unk7F084640()->y * 3.0f;
 }
 
-void ANTCharEntity::Unk7F07DBD4(TINT a_iState, TINT a_iSet, const TVector4 *a_pTarget)
+TINT ANTCharEntity::Unk7F07DBD4(TINT a_iState, TINT a_iSet, const TVector4 *a_pTarget)
 {
     if (a_iState >= 7 && a_iState <= 9) {
         if (Unk7F08046C() == 0)
@@ -1401,7 +1586,81 @@ void ANTCharEntity::Unk7F07DBD4(TINT a_iState, TINT a_iSet, const TVector4 *a_pT
     if (a_iSet != 0) {
         m_iUnk280 = a_iState;
         if (a_pTarget != TNULL)
-            m_vUnk270 = *a_pTarget - m_vTranslation;
+            m_vUnk270 = *a_pTarget - GetTranslation();
+    }
+    return a_iState;
+}
+
+// Slot 98: starts the move of state a_iState towards a_pTarget (flattened;
+// the facing when it is zero): the jumps 1-3 give the motor their speed
+// along it, the others go to slot 102.
+void ANTCharEntity::Unk7F07DD00(TINT a_iState, const TVector4 *a_pTarget)
+{
+    if (!Unk7F0804B8())
+        return;
+    TVector4 vTarget = *a_pTarget;
+    vTarget.y = 0.0f;
+    if (vTarget.MagnitudeSq() == 0.0f)
+        vTarget = Unk7F084050();
+    TINT iState = Unk7F07DBD4(a_iState, 1, &vTarget);
+    switch (iState) {
+    case 1: {
+        m_iUnk280 = iState;
+        m_vUnk270 = vTarget;
+        Unk7F07E24C();
+        TVector4 vJump = vTarget;
+        vJump.y = 0.0f;
+        vJump.Normalise();
+        vJump.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk14->m_fUnk00 / TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk00);
+        m_oComponents.m_pMotor->Unk7F0BB154(vJump, TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk00, -15.0f);
+        m_oComponents.m_pMotor->Unk7F0BB174(0);
+        break;
+    }
+    case 2: {
+        TVector4 vJump = vTarget;
+        vJump.y = 0.0f;
+        vJump.Normalise();
+        vJump.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk14->m_fUnk04 / TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk04);
+        m_oComponents.m_pMotor->Unk7F0BB154(vJump, TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk04, -15.0f);
+        m_oComponents.m_pMotor->Unk7F0BB154(vJump * 0.1f, 0.0f, -15.0f);
+        m_oComponents.m_pMotor->Unk7F0BB174(0);
+        Unk7F07E374(vJump);
+        break;
+    }
+    case 3: {
+        TVector4 vJump = vTarget;
+        vJump.y = 0.0f;
+        vJump.Normalise();
+        vJump.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk14->m_fUnk08 / TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk08);
+        m_oComponents.m_pMotor->Unk7F0BB154(vJump, TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk08, -15.0f);
+        m_oComponents.m_pMotor->Unk7F0BB154(vJump * 0.1f, 0.0f, -15.0f);
+        TVector4 vFacing;
+        vFacing = vJump;
+        vFacing.Negate3();
+        vFacing.NormaliseXZ();
+        m_oComponents.m_pMotor->Unk25(vFacing);
+        m_oComponents.m_pMotor->Unk7F0BB174(0);
+        Unk7F07E49C(vJump);
+        break;
+    }
+    case 4:
+        Unk7F07E5C4(4, vTarget);
+        break;
+    case 5:
+        Unk7F07E5C4(5, vTarget);
+        break;
+    case 6:
+        Unk7F07E5C4(6, vTarget);
+        break;
+    case 7:
+        Unk7F07E5C4(7, vTarget);
+        break;
+    case 8:
+        Unk7F07E5C4(8, vTarget);
+        break;
+    case 9:
+        Unk7F07E5C4(9, vTarget);
+        break;
     }
 }
 
@@ -1604,7 +1863,7 @@ void ANTCharEntity::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
         case 0xC:
         case 0xD:
             pMotor->Unk13(m_fUnk15C * m_fUnk160 + m_fUnk15C);
-            Unk7F07F1A4();
+            Unk7F07F1A4(0);
             break;
         case 0x17:
             TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F44, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
@@ -1943,29 +2202,27 @@ void ANTCharEntity::Unk7F07D8B4(TFLOAT a_fDeltaTime)
 
 void ANTCharEntity::Unk7F07F010(TINT a_iIndex, TINT a_iOn)
 {
-    T2SList<TUnkTrailNode> **ppLists = reinterpret_cast<T2SList<TUnkTrailNode> **>(m_aUnk2A0);
-    void **ppStates = reinterpret_cast<void **>(m_aUnk298);
-    if (ppStates[a_iIndex] == TNULL && a_iOn != 0) {
+    if (m_apUnk298[a_iIndex] == TNULL && a_iOn != 0) {
         TUINT8 *pState = new TUINT8[0x30];
         TUtil::MemClear(pState, 0x30);
-        ppStates[a_iIndex] = pState;
-        ppLists[a_iIndex] = new T2SList<TUnkTrailNode>;
+        m_apUnk298[a_iIndex] = (TUnkTrailState *)pState;
+        m_apUnk2A0[a_iIndex] = new T2SList<TUnkTrailNode>;
         for (TINT i = 0x14; i != 0; i--) {
             TUnkTrailNode *pNode = new TUnkTrailNode;
             pNode->m_vUnk10 = m_vTranslation;
             pNode->m_fUnk20 = TKernelInterface::ms_pSingleton->m_pScheduler->m_TotalTime;
-            ppLists[a_iIndex]->PushBack(pNode);
+            m_apUnk2A0[a_iIndex]->PushBack(pNode);
         }
-        *(TINT *)ppStates[a_iIndex] = 1;
+        *(TINT *)m_apUnk298[a_iIndex] = 1;
         return;
     }
-    if (ppStates[a_iIndex] != TNULL && *(TINT *)ppStates[a_iIndex] != 0 && a_iOn == 0) {
-        T2SList<TUnkTrailNode> *pList = ppLists[a_iIndex];
+    if (m_apUnk298[a_iIndex] != TNULL && *(TINT *)m_apUnk298[a_iIndex] != 0 && a_iOn == 0) {
+        T2SList<TUnkTrailNode> *pList = m_apUnk2A0[a_iIndex];
         pList->DeleteAll();
-        if (ppLists[a_iIndex] != TNULL)
-            delete ppLists[a_iIndex];
-        ppLists[a_iIndex] = TNULL;
-        delete (TUINT8 *)ppStates[a_iIndex];
-        ppStates[a_iIndex] = TNULL;
+        if (m_apUnk2A0[a_iIndex] != TNULL)
+            delete m_apUnk2A0[a_iIndex];
+        m_apUnk2A0[a_iIndex] = TNULL;
+        delete (TUINT8 *)m_apUnk298[a_iIndex];
+        m_apUnk298[a_iIndex] = TNULL;
     }
 }
