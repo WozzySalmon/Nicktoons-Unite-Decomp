@@ -38,15 +38,11 @@ static TPString8Static s_strStunnedFlinch = "stunned_flinch";
 static TPString8Static s_strStunnedLp = "stunned_lp";
 static TPString8Static s_strStunnedAwaken = "stunned_awaken";
 
-// The two colour tables used by slot 126 (fn_7F0DD2AC).
-static TFLOAT s_aAGhostPirateColourNormal[4];
-static TFLOAT s_aAGhostPirateColourStunned[4];
 
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
 extern TFLOAT lbl_801984EC __asm__("lbl_801984EC");
-extern TINT lbl_801973C4 __asm__("lbl_801973C4");
 extern const TINT lbl_80197CFC;
 
 TDEFINE_CLASS(AGhostPirate, AGhost, 0x10000, 16);
@@ -58,18 +54,13 @@ AGhostPirate::AGhostPirate()
     Unk7F0D6570();
     Unk7F0D65B0();
 
-    {
-        TRef<AModelInstance> ref(((AAnimatableObject *)m_oListenerD4.m_pCaller)->GetModelInstance());
-        AModelInstance *pUnk = ref.Get();
-        TString8 sLocator("ch_r_locator");
-        m_iUnk404 = pUnk->Unk7F05C1C0(sLocator);
-    }
+    m_iUnk404 = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_r_locator"));
 
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
     m_pUnk400 = new AWeaponGhostCutlass();
-    m_pUnk400->Unk7F18BA14((ANTCharEntity *)this);
+    m_pUnk400->Unk7F18BA14(pChar);
 
-    TBOOL bUnk = (m_iUnk430 == 3) ? TFALSE : TTRUE;
-    m_pUnk400->Unk7F1940D4(bUnk);
+    m_pUnk400->Unk7F1940D4(m_iUnk430 != 3);
     Unk7F084708();
 
     AModelInstance *pModel = m_pUnk400->Unk7F18B468();
@@ -83,19 +74,13 @@ AGhostPirate::AGhostPirate()
     m_fUnk424 = 0.4f;
     m_iUnk410 = 0;
 
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
-    TINT iTuning = *(TINT *)&TUnk80195B34::ms_pSingleton->m_fUnk0C;
-
+    TINT iTuning = TUnk80195B34::ms_pSingleton->m_iUnk00;
     pChar->m_iUnk180 = iTuning;
-    pChar->m_iUnk17C = iTuning;
+    m_iUnk17C = iTuning;
 
-    {
-        TRef<AModelInstance> ref(((AAnimatableObject *)m_oListenerD4.m_pCaller)->GetModelInstance());
-        AModelInstance *pUnk = ref.Get();
-        pUnk->Unk7F05D948(&AGhostPirate::Unk7F0DD9AC, this);
-    }
+    pChar->m_pAnimD0->GetModelRef()->Unk7F05D948(&AGhostPirate::Unk7F0DD9AC, this);
 
-    pChar->m_oComponents.m_pMotor->Unk13(pChar->m_fUnk15C * pChar->m_fUnk160 + pChar->m_fUnk15C);
+    m_oComponents.m_pMotor->Unk13(pChar->m_fUnk15C * pChar->m_fUnk160 + pChar->m_fUnk15C);
 }
 
 AGhostPirate::~AGhostPirate()
@@ -176,40 +161,24 @@ void AGhostPirate::Unk7F082B5C(TFLOAT a_fDeltaTime)
     AGhost::Unk7F082B5C(a_fDeltaTime);
 }
 
+// The colour table is a function-local static with a dynamic initialiser
+// (lbl_801984C8 is an extern constant), so ProDG zero-fills each entry and
+// then stores the fields, behind a first-use guard.
+struct TColour4 {
+    TFLOAT x, y, z, w;
+};
+
 void AGhostPirate::Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut)
 {
-    if (lbl_801973C4 == 0) {
-        TFLOAT *pBase = s_aAGhostPirateColourNormal;
+    static TColour4 s_aColours[2] = {
+        { lbl_801984C8, 0.1f, 9.0f, 18.0f },
+        { lbl_801984C8 * 4.0f, 0.1f, 118.0f, 18.0f },
+    };
 
-        memset(pBase, 0, 0x10);
-        pBase[2] = 9.0f;
-        s_aAGhostPirateColourNormal[0] = lbl_801984C8;
-        pBase[1] = 0.1f;
-        pBase[3] = 18.0f;
-        memset(pBase + 4, 0, 0x10);
-        pBase[7] = 18.0f;
-        pBase[4] = lbl_801984C8 * 4.0f;
-        pBase[5] = 0.1f;
-        pBase[6] = 118.0f;
-        lbl_801973C4 = 1;
-    }
-
-    TINT *pSource;
     if (a_iUnk == 0x39)
-        pSource = (TINT *)s_aAGhostPirateColourStunned;
+        a_rOut = *(const TVector4 *)&s_aColours[1];
     else
-        pSource = (TINT *)s_aAGhostPirateColourNormal;
-    TINT *pDest = (TINT *)&a_rOut;
-
-    TINT v0 = pSource[0];
-    TINT v3 = pSource[3];
-    TINT v4 = pSource[1];
-    TINT v8 = pSource[2];
-
-    pDest[3] = v3;
-    pDest[0] = v0;
-    pDest[1] = v4;
-    pDest[2] = v8;
+        a_rOut = *(const TVector4 *)&s_aColours[0];
 }
 
 void AGhostPirate::Unk7F0DD3C4()
@@ -257,17 +226,16 @@ void AGhostPirate::Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 
     if (m_iUnk4A0 == 0) {
         TUnk7F074AC0 *pComponents = &pChar->m_oComponents;
-        AAIBehaviour *pBehaviour = (AAIBehaviour *)pComponents->m_pBehaviour;
 
-        if (a_pEntity == pBehaviour->Unk7F1B9338()) {
+        if (a_pEntity == ((AAIBehaviour *)pComponents->m_pBehaviour)->Unk7F1B9338()) {
             m_iUnk4A0 = 1;
-        } else if (a_pEntity->GetClass()->IsA(&AShield::ms_oClass)) {
+        } else {
             const TClass *pClass = &AShield::ms_oClass;
-            TUnk7F0DDBACEntity *pTarget = (TUnk7F0DDBACEntity *)a_pEntity;
-
-            (void)pClass;
-            if (pTarget->m_pUnk160 == pBehaviour->Unk7F1B9338())
-                m_iUnk4A0 = 1;
+            if (a_pEntity->GetClass()->IsA(pClass)) {
+                void *pOwner = ((TUnk7F0DDBACEntity *)a_pEntity)->m_pUnk160;
+                if (pOwner == ((AAIBehaviour *)pComponents->m_pBehaviour)->Unk7F1B9338())
+                    m_iUnk4A0 = 1;
+            }
         }
     }
 }
@@ -278,24 +246,23 @@ void AGhostPirate::UnkStripped3()
     TVector4 v(0.7f, 0.0f, 0.0f, -1.0f);
 }
 
+// The product comes back by value: the original copies it to a temporary
+// and then into mOut.
+static inline TMatrix44 Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_rcRight)
+{
+    TMatrix44 mResult;
+    mResult.Multiply(a_rcLeft, a_rcRight);
+    return mResult;
+}
+
 void AGhostPirate::Unk7F084708()
 {
-    TMatrix44 mBone, mLocal, mMiddle, mOut, mResult;
+    TMatrix44 mBone, mLocal, mOut;
 
-    {
-        TRef<AModelInstance> ref(((AAnimatableObject *)m_oListenerD4.m_pCaller)->GetModelInstance());
-        AModelInstance *pUnk = ref.Get();
-        pUnk->Unk7F05C214(m_iUnk404, mBone);
-    }
-    {
-        TRef<AModelInstance> ref(((AAnimatableObject *)m_oListenerD4.m_pCaller)->GetModelInstance());
-        AModelInstance *pUnk = ref.Get();
-        pUnk->m_pUnk04->GetLocalMatrixImp(mLocal);
-    }
+    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->Unk7F05C214(m_iUnk404, mBone);
+    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->m_pUnk04->GetLocalMatrixImp(mLocal);
 
-    mResult.Multiply(mLocal, mBone);
-    mMiddle = mResult;
-    mOut = mMiddle;
+    mOut = Multiply(mLocal, mBone);
 
     m_pUnk400->Unk7F18B468()->Unk7F05BBDC(mOut);
 }
@@ -411,13 +378,16 @@ void AGhostPirate::Unk7F07C86C(TFLOAT a_fDeltaTime)
 
     TINT iState = Unk7F084624();
 
-    if (iState != 0x1F) {
-        if (iState == 0x39)
-            Unk7F0BFAB4(s_strGhostRageLoop.m_oString);
-        else
-            pChar->ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
-    } else {
+    switch (iState) {
+    case 0x39:
+        Unk7F0BFAB4(s_strGhostRageLoop.m_oString);
+        break;
+    case 0x1F:
         Unk7F0BFAB4(s_strStunnedLp.m_oString);
+        break;
+    default:
+        pChar->ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
+        break;
     }
 }
 

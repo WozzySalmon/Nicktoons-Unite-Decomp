@@ -7,7 +7,7 @@
 // fn_7F0DE790 are declared.
 class TUnk80195B34 {
 public:
-    TUINT8 m_aUnk00[0x4]; // 0x0..0x3
+    TINT m_iUnk00;        // 0x0: AGhostPirate's constructor copies it to the character's 0x17C and 0x180
     TFLOAT m_fUnk4;       // 0x4: read by AGhostPirate's slot 121
     TFLOAT m_fUnk08;      // 0x8: AGhostPirate passes it to AEnemy's slot 173
     TFLOAT m_fUnk0C;      // 0x0C
