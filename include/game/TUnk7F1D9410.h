@@ -173,6 +173,7 @@ public:
     void Unk7F1DDA30();
 
     TBOOL IsUnk6CSet() const { return m_iUnk6C != 0; }
+    void SetOwner(void *a_pOwner) { m_pOwner = a_pOwner; }
 
     void *m_pOwner;                      // 0x0
     TRef<AModelInstance> m_aoModels[3][2]; // 0x4

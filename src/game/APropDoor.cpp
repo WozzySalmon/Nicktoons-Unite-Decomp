@@ -201,7 +201,7 @@ void APropDoor::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     }
 
     if (iGarageDoor == 0) {
-        oDimensions = TVector4(3.0f, 2.0f, 3.0f, 0.5f);
+        oDimensions = TVector4(3.5f, 2.0f, 3.0f, 1.0f);
     } else {
         a_pProperties->Unk7F069EB8(oDimensions, "AABBDimensions");
     }
@@ -211,11 +211,11 @@ void APropDoor::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
     TUnk7F2A7624 *pTransform;
     {
-        TRef<AModelInstance> oRef(m_pAnimD0->GetModelInstance());
+        TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
         pTransform = oRef->m_pUnk04->m_pUnk04->m_pUnk00;
     }
-    pTransform->m_Matrix.m_f24 += pTransform->m_Matrix.m_f24;
-    pTransform->m_fUnk0C += pTransform->m_fUnk0C;
+    pTransform->m_Matrix.AsBasisVector4(BASISVECTOR_UP).w *= 2.0f;
+    pTransform->m_fUnk0C *= 2.0f;
 }
 
 void APropDoor::Unk7F13FE44()

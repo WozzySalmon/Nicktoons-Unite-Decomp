@@ -20,6 +20,7 @@
 #include "game/ASSeqState.h"
 #include "game/AApplication.h"
 #include "game/AModelInstance.h"
+#include "game/TUnk7F2A7624.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/ARandom.h"
 #include "game/AWeaponWaterSprayImpl.h"
@@ -95,8 +96,74 @@ static inline TINT Unk7F05C1C0(AModelInstance *a_pModel, const TCHAR *a_szName)
 
 APlankton::APlankton()
     : AEnemyBoss(s_strPlankton.m_oString)
+    , m_iUnk428(0)
+    , m_iUnk42C(6)
+    , m_iUnk430(0)
+    , m_iUnk434(0)
+    , m_iUnk438(0)
+    , m_iUnk43C(0)
+    , m_iUnk440(1)
+    , m_iUnk444(1)
+    , m_iUnk448(0)
+    , m_fUnk44C(TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkE8)
+    , m_iUnk450(0)
+    , m_vUnk460(TVector4::VEC_ZERO)
+    , m_v4D0(TVector4::VEC_ZERO)
+    , m_pUnk4E0(TNULL)
+    , m_iUnk4E4(0)
+    , m_fUnk4F8(0.0f)
+    , m_fUnk4FC(0.0f)
+    , m_iUnk500(0)
+    , m_vUnk690(TVector4::VEC_ZERO)
+    , m_fUnk6A0(1.3f)
+    , m_pUnk750(TNULL)
+    , m_fUnk75C(1.0f)
+    , m_fUnk760(0.01f)
+    , m_iUnk764(1)
 {
-    // Not decompiled yet: the original is 0x99C bytes.
+    ANTCharEntity *pChar = this;
+    pChar->ANTWorldEntityAnimated::Unk7F08461C(1);
+    pChar->Unk7F079494();
+    pChar->Unk7F079564();
+    pChar->Unk7F082720();
+    pChar->Unk7F07A5C4(0);
+    pChar->ANTCharEntity::Unk7F082B04(TVector4(1.4f, 1.0f, 1.4f, 1.0f));
+    pChar->FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
+    pChar->m_fUnk158 = 5.5f;
+    pChar->m_fUnk15C = 5.5f;
+    TINT iHealth = TUnk80195B1C::ms_pUnk80195B1C->m_piUnk0[4];
+    pChar->m_iUnk17C = iHealth;
+    m_iUnk180 = iHealth;
+    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 5.0f);
+    Unk7F0C3B14((TUnk7F01C4FC *)new TUnk7F01CAE0(pChar));
+    m_iUnk410 = GetModelRef(this)->Unk7F05C1C0(TString8("ch_l_locator"));
+    m_iUnk414 = GetModelRef(this)->Unk7F05C1C0(TString8("ch_r_locator"));
+    m_iUnk418 = GetModelRef(this)->Unk7F05C1C0(TString8("ch_l_eye"));
+    m_iUnk41C = GetModelRef(this)->Unk7F05C1C0(TString8("ch_r_eye"));
+    m_aiUnk420[0] = GetModelRef(this)->Unk7F05C1C0(TString8("mouthl"));
+    m_aiUnk420[1] = GetModelRef(this)->Unk7F05C1C0(TString8("mouthr"));
+    m_pUnk3B4 = new TUnk7F1E5D34(pChar, 1.8f);
+    for (TINT i = 0; i < 4; i++)
+        m_apUnk4E8[i] = TNULL;
+    for (TINT i = 0; i < 2; i++) {
+        m_aUnk510[i].Unk7F1DC960(1, 0.1f, 1.2f, 0.1f);
+        m_aUnk510[i].SetOwner(pChar);
+    }
+    for (TINT i = 0; i < 2; i++)
+        m_apUnk754[i] = TNULL;
+    Unk7F0BCCC0(1);
+    m_oComponents.m_pMotor->SetUnk10(0);
+    Unk7F0C37D0();
+    Unk7F0C3BF4(0x260);
+    Unk7F0C3C08(TUnk80195718::ms_pSingleton->m_pUnk10->m_iUnk00, TUnk80195718::ms_pSingleton->m_pUnk10->m_fUnk04,
+                TUnk80195718::ms_pSingleton->m_pUnk10->m_fUnk08);
+    TUnk7F2A7624 *pTransform;
+    {
+        TRef<AModelInstance> oRef(GetModelRef(this));
+        pTransform = oRef->m_pUnk04->m_pUnk04->m_pUnk00;
+    }
+    pTransform->m_Matrix.AsBasisVector4(BASISVECTOR_UP).w *= 2.0f;
+    pTransform->m_fUnk0C *= 2.0f;
 }
 
 // Slot 35: limits the minions to half the spawn count each, and finds the
