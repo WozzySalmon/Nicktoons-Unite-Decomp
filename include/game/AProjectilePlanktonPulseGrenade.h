@@ -8,6 +8,7 @@
 class TUnk7F022F6C;
 class TUnk7F021524;
 class TUnk7F177094;
+class AAnimatableObject;
 
 // A 0x80-byte, 16-aligned projectile named by the unit's
 // "AProjectilePlanktonPulseGrenade" string. It carries a target entity at
@@ -33,9 +34,13 @@ public:
     void Unk7F176EFC();
     void Unk7F177094(TINT a_iUnk1, TINT a_iUnk2);
 
+    // Stand-in for a function the original's linker removed. Its -1.0
+    // constant stays in .rodata before the vtable.
+    TSTRIPPED TFLOAT StrippedNegOne();
+
     TUnk7F177094 *m_pUnk40;     // 0x40: the entity the projectile belongs to
     TUnk7F021524 *m_pUnk44;     // 0x44
-    TINT m_iUnk48;              // 0x48
+    AAnimatableObject *m_pUnk48; // 0x48: the animation whose bone the projectile follows
     TUnk7F022F6C *m_pUnk4C;     // 0x4C
     TINT m_iUnk50;              // 0x50: the target-tracking flag
     TINT m_iUnk54;              // 0x54

@@ -38,7 +38,7 @@ AProjectilePlanktonPulseGrenade::AProjectilePlanktonPulseGrenade()
     : AProjectile(0x1F),
       m_pUnk40(TNULL),
       m_pUnk44(TNULL),
-      m_iUnk48(0),
+      m_pUnk48(TNULL),
       m_pUnk4C(TNULL),
       m_iUnk50(0),
       m_iUnk54(-1),
@@ -53,8 +53,8 @@ AProjectilePlanktonPulseGrenade::~AProjectilePlanktonPulseGrenade() {}
 
 void AProjectilePlanktonPulseGrenade::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_vUnk20 = a_rUnk20;
     m_vUnk10 = a_rUnk10;
+    m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
     Unk7F16C540();
     TUnk80195678 *pTable = lbl_80195678;
@@ -81,7 +81,7 @@ void AProjectilePlanktonPulseGrenade::Unk05(const TVector4 &a_rUnk10, const TVec
         }
         {
             TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
-            oRef->Unk7F05BEC0(a_rUnk20);
+            oRef->Unk7F05BEC0(a_rUnk10);
         }
         {
             TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
@@ -141,7 +141,7 @@ void AProjectilePlanktonPulseGrenade::Unk06()
     }
     AProjectile::Unk06();
     m_pUnk40 = TNULL;
-    m_iUnk48 = 0;
+    m_pUnk48 = TNULL;
     m_iUnk54 = -1;
     m_iUnk50 = 0;
 }
@@ -151,132 +151,107 @@ void AProjectilePlanktonPulseGrenade::Unk07()
     Unk06();
 }
 
+static inline void SetScale(TVector4 &a_rScale, TFLOAT a_fValue)
+{
+    a_rScale.Set(a_fValue, a_fValue, a_fValue, 1.0f);
+}
+
+static inline TBOOL HasParticle(const TUnk7F1E16F0 &a_rShadow)
+{
+    return a_rShadow.m_pUnk8 != TNULL;
+}
+
 void AProjectilePlanktonPulseGrenade::Unk03(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk30 == 0)
         return;
 
-    if (m_iUnk50) {
+    if (m_iUnk50 != 0) {
         m_fUnk58 += a_fDeltaTime;
         if (!(m_fUnk58 <= 1.0f))
             m_fUnk58 = 1.0f;
-        {
-            TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
-            AModelInstance *pModel = oRef;
-            TVector4 *pVec = &pModel->m_vUnk20;
-            pVec->x = m_fUnk58;
-            pVec->y = m_fUnk58;
-            pVec->z = m_fUnk58;
-            pVec->w = 1.0f;
-        }
-        {
-            TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
-            TMatrix44 oMatrix;
-            oRef->Unk7F05C25C(m_iUnk54, oMatrix);
-            m_vUnk10 = oMatrix.GetTranslation();
-        }
+        if (m_pUnk44)
+            SetScale(((AAnimatableObject *)m_pUnk44)->GetModelRef()->m_vUnk20, m_fUnk58);
+
+        TMatrix44 oMatrix;
+        m_pUnk48->GetModelRef()->Unk7F05C25C(m_iUnk54, oMatrix);
+        m_vUnk10 = oMatrix.GetTranslation();
         Unk7F16C540();
     } else {
         m_fUnk70 += a_fDeltaTime;
         if (m_pUnk44) {
             TFLOAT fScale = Unk7F312390(m_fUnk70 * lbl_801984D0 * 3.0f);
-            TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
-            TFLOAT fValue = fScale * 0.25f + 1.0f;
-            AModelInstance *pModel = oRef;
-            TVector4 *pVec = &pModel->m_vUnk20;
-            pVec->x = fValue;
-            pVec->y = fValue;
-            pVec->z = fValue;
-            pVec->w = 1.0f;
+            SetScale(((AAnimatableObject *)m_pUnk44)->GetModelRef()->m_vUnk20, fScale * 0.25f + 1.0f);
         }
 
         m_vUnk20.y += a_fDeltaTime * 13.0f;
-        TVector4 vStart(m_vUnk10);
-        TVector4 vDirection(m_vUnk20);
+        TVector4 vStart = m_vUnk10;
+        TVector4 vDirection = m_vUnk20;
         vDirection.Normalise();
         AProjectile::Unk03(a_fDeltaTime);
 
-        if (m_pUnk5C) {
+        if (m_pUnk5C)
             m_pUnk5C->m_vUnk20 = m_vUnk10;
-        }
 
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
-
-        TUnk7F0649List oList;
-        TUnk7F0649Hit aHits[256];
-        oList.m_pUnk0 = TNULL;
-        TUnk7F0649Hit *pHit = aHits;
-        for (TINT i = 0; i < 256; ++i) {
+        TINT iMask = -0x294;
+        TUnk7F063540Hits oHits;
+        oHits.m_iCount = 0;
+        TUnk7F0649Hit *pHit = oHits.m_aHits;
+        for (TINT i = 0; i < 0x100; i++) {
             pHit->m_iUnk0 = 0;
             pHit->m_iUnk4 = -1;
             pHit->m_iUnk8 = -1;
             pHit->m_fUnkC = -1.0f;
             pHit->m_iUnk10 = 0;
-            ++pHit;
+            pHit++;
         }
 
-        TINT iUnk8 = -0xB1;
-        TINT iUnkC = lbl_80198068;
-        TUnk7F068444 *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
-            vStart, vDirection, fDistance, aHits, m_pUnk40->m_pUnk20, TNULL, 0, iUnk8, iUnkC);
-        if (pRayHit) {
-            TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)pRayHit;
-            TVector4 vOffset;
-            vOffset.Multiply(vDirection, fDistance);
-            TVector4 vHit = vStart + vOffset;
-            ASoundManager::ms_pSingleton->Unk7F03CE84(0x10A, vHit.AsVector3(), -1.0f);
+        TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)TUnk801958E8::ms_pSingleton->Unk7F063540(
+            vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk20, TNULL, 0, iMask, lbl_80198068);
+        if (pResult) {
+            TVector4 vSound = vStart + vDirection * fDistance;
+            ASoundManager::ms_pSingleton->Unk7F03CE84(0x10A, *(const TVector3 *)&vSound, -1.0f);
 
-            TObject *pObject = pResult->m_pUnk34;
-            ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<ANTWorldEntity *>(pObject));
-            if (pObject->GetClass()->IsA(&ANTCharEntity::ms_oClass)) {
-                if (pChar->Unk7F0803B8() == TNULL) {
-                    TObject *pOwner = m_pUnk40 ? static_cast<TObject *>(m_pUnk40) : TNULL;
-                    pChar->Unk7F084650(pOwner, 0x56, &vHit);
-                }
-            } else if (pObject->GetClass()->IsA(&AShield::ms_oClass)) {
-                TObject *pOwner = m_pUnk40 ? static_cast<TObject *>(m_pUnk40) : TNULL;
-                pChar->Unk7F084650(pOwner, 0x56, &vHit);
+            if (pResult->m_pUnk34->IsA(&ANTCharEntity::ms_oClass)) {
+                TObject &rObject = *pResult->m_pUnk34;
+                ANTCharEntity &rEntity = static_cast<ANTCharEntity &>(rObject);
+                if (rEntity.Unk7F0803B8() == TNULL)
+                    rEntity.Unk7F084650(m_pUnk40 ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x56, &vSound);
+            } else if (pResult->m_pUnk34->IsA(&AShield::ms_oClass)) {
+                TObject &rObject = *pResult->m_pUnk34;
+                ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
+                rEntity.Unk7F084650(m_pUnk40 ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x56, &vSound);
             }
 
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197180, vHit, TVector4::VEC_NEGY, TTRUE);
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197180, vSound, TVector4::VEC_NEGY, TTRUE);
 
-            TUnk7F0649Iterator oCur;
-            TUnk7F0649Iterator oEnd;
-            oEnd.m_iUnk0 = 0;
-            oEnd.m_pUnk4 = TNULL;
-            Unk7F0649E0(&oCur, &oList);
-            if (oEnd.m_iUnk0 != oCur.m_iUnk0 || oEnd.m_pUnk4 != oCur.m_pUnk4)
-                oEnd = oCur;
-
-            for (;;) {
-                Unk7F0649F4(&oCur, &oList);
-                if (oEnd.m_iUnk0 == oCur.m_iUnk0 && oEnd.m_pUnk4 == oCur.m_pUnk4)
-                    break;
-
-                TUnk7F0649Node *pNode = &oCur.m_pUnk4[oCur.m_iUnk0];
-                TObject *pOther = (TObject *)pNode->m_oHit.m_iUnk10;
-                if (!pOther || pOther->GetClass()->IsA(&APropPlatform::ms_oClass)) {
-                    TUnk80195B1CObject *pParams = g_pUnk80195B1C->m_pUnk10;
-                    TUnk80195D50::ms_pSingleton->Unk7F1E0B30((ANTCharEntity *)m_pUnk40, 0x56, &vHit, 2,
-                                              2.0f, pParams->m_fUnk64, pParams->m_fUnk68,
-                                              pParams->m_fUnk6C);
-                    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197178, vHit, TVector4::VEC_NEGY, TTRUE);
+            TUnk7F063540HitsIterator oIt(0, (TUnk7F063540Hits *)TNULL);
+            oIt = oHits.Begin();
+            while (oIt != oHits.End()) {
+                TUnk7F0649Hit &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];
+                ANTWorldEntity *pEntity = (ANTWorldEntity *)rHit.m_iUnk10;
+                if (pEntity == TNULL || pEntity->IsA(&APropPlatform::ms_oClass)) {
+                    TUnk80195D50::ms_pSingleton->Unk7F1E0B30((ANTCharEntity *)m_pUnk40, 0x56, &vSound, 2, 2.0f,
+                                              g_pUnk80195B1C->m_pUnk10->m_fUnk64,
+                                              g_pUnk80195B1C->m_pUnk10->m_fUnk68,
+                                              g_pUnk80195B1C->m_pUnk10->m_fUnk6C);
+                    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197178, vSound, TVector4::VEC_NEGY, TTRUE);
                     break;
                 }
-                ++oEnd.m_iUnk0;
+                ++oIt;
             }
             Unk06();
             return;
         }
-
-        if (m_pUnk44) {
-            TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
-            oRef->Unk7F05BEC0(m_vUnk10);
-        }
-        if (m_oUnk60.m_pUnk8)
-            m_oUnk60.Unk7F1E18F0();
     }
+
+    if (m_pUnk44)
+        ((AAnimatableObject *)m_pUnk44)->GetModelRef()->Unk7F05BEC0(m_vUnk10);
+    if (HasParticle(m_oUnk60) == TTRUE)
+        m_oUnk60.Unk7F1E18F0();
 }
+
 void AProjectilePlanktonPulseGrenade::Unk04()
 {
     if (m_pUnk44) {
@@ -287,29 +262,24 @@ void AProjectilePlanktonPulseGrenade::Unk04()
 
 void AProjectilePlanktonPulseGrenade::Unk7F176EFC()
 {
-    {
-        TRef<ANamedAnimationSet> oOld(m_pUnk44->GetNamedRef());
-    }
-    TUnk7F022F6C *pAnim = new TUnk7F022F6C(&lbl_80197624);
-    m_pUnk4C = pAnim;
+    ANamedAnimationSet *pSet = m_pUnk44->GetNamedRef();
+    m_pUnk4C = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    {
-        TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
-        pAnim->Unk7F02322C(&lbl_80196E60, oRef->Unk7F05BBAC(), oVec);
-    }
-    ANamedAnimationSet *pSet = m_pUnk44->m_oRef28.Get();
-    pSet->Unk7F023B34(pAnim);
+    m_pUnk4C->Unk7F02322C(&lbl_80196E60, ((AAnimatableObject *)m_pUnk44)->GetModelRef()->Unk7F05BBAC(), oVec);
+    pSet->Unk7F023B34(m_pUnk4C);
 }
 
 void AProjectilePlanktonPulseGrenade::Unk7F177094(TINT a_iUnk1, TINT a_iUnk2)
 {
     m_iUnk54 = a_iUnk1;
     m_iUnk50 = 1;
-    m_iUnk48 = a_iUnk2;
+    m_pUnk48 = (AAnimatableObject *)a_iUnk2;
     if (a_iUnk2 == 0)
-        m_iUnk48 = m_pUnk40->m_iUnkD0;
+        m_pUnk48 = (AAnimatableObject *)m_pUnk40->m_iUnkD0;
 }
+
+TFLOAT AProjectilePlanktonPulseGrenade::StrippedNegOne() { return -1.0f; }
 
 
 
