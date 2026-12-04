@@ -809,7 +809,7 @@ config.libs = [
             Object(NonMatching, "game/APickupInvulnerability.cpp"),
             Object(NonMatching, "game/AEntityHash.cpp"),
             Object(NonMatching, "game/AProjectileWaterCannon.cpp"),
-            Object(NonMatching, "game/AWeaponStarFlinger.cpp"),
+            Object(Matching, "game/AWeaponStarFlinger.cpp"),
             Object(NonMatching, "game/AProjectileFreezeRay.cpp"),
             Object(NonMatching, "game/AInputMap.cpp"),
             Object(NonMatching, "game/AGiantClam.cpp"),
