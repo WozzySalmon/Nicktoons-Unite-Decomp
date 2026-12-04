@@ -1,7 +1,9 @@
 // Unit 0x7F1E37D8-0x7F1E3E68: TUnk7F1E37D8 (include/game/TUnk7F1E37D8.h),
-// the particle trail AWalker keeps. It has no <new>: its .rodata is the
-// unit's floats alone. The two T2Vector functions at the end are the
+// the particle trail AWalker keeps. Its .rodata starts with "bad_alloc",
+// the "[ERROR]" text and the two TTexture strings, as in Unk7F1E34B0. The two T2Vector functions at the end are the
 // instantiations for the particle type's list of affectors that it uses.
+#include <new>
+#include "toshi/TTextureFactory.h"
 #include "game/TUnk7F1E37D8.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AParticleEmitter.h"
@@ -94,19 +96,27 @@ void TUnk7F1E37D8::Unk7F1E39DC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
     m_fUnk30 -= (TFLOAT)iSteps * m_fUnk38;
 }
 
+// Adds the frame time to the age of a particle with a lifetime (not -1)
+// that is still alive, and calls Unk7F22C33C once it runs out. An inline
+// function: written out in Unk7F1E3D3C, the loads of the lifetime and of the
+// -1.0f constant swap places. It can't be an AParticle member in AParticle.h:
+// AParticle.cpp would then emit its -1.0f constant.
+static inline void UpdateAge(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
+{
+    if (a_pParticle->m_fLifeTime != -1.0f && !(a_pParticle->m_fAge >= a_pParticle->m_fLifeTime)) {
+        a_pParticle->m_fAge += a_fDeltaTime;
+        if (!(a_pParticle->m_fAge < a_pParticle->m_fLifeTime))
+            a_pParticle->Unk7F22C33C();
+    }
+}
+
 void TUnk7F1E37D8::Unk7F1E3D3C(const TVector4 &a_rPosition, TFLOAT a_fDeltaTime)
 {
     if (m_pEmitter) {
         AParticle *pParticle = m_pEmitter->Unk7F233D80();
         if (pParticle) {
             pParticle->m_vUnk10 = a_rPosition;
-            if (pParticle->m_fLifeTime != -1.0f) {
-                if (!(pParticle->m_fAge >= pParticle->m_fLifeTime)) {
-                    pParticle->m_fAge += a_fDeltaTime;
-                    if (!(pParticle->m_fAge < pParticle->m_fLifeTime))
-                        pParticle->Unk7F22C33C();
-                }
-            }
+            UpdateAge(pParticle, a_fDeltaTime);
             if (m_fUnk3C != -1.0f)
                 pParticle->m_fUnk5C = TMath::Lerp(pParticle->m_fUnk5C, m_fUnk3C, TMath::Min(a_fDeltaTime * m_fUnk40, 1.0f));
         }
