@@ -29,6 +29,8 @@ public:
     void Unk7F13FA54(const TPString8 &a_rName); // fn_7F1404B4 passes a pooled string
     void Unk7F13FB1C();
     void Unk7F13FE44();
+    TFLOAT UnkStripped1() TSTRIPPED;
+    TFLOAT UnkStripped2() TSTRIPPED;
 
     TINT m_iUnk170;                         // 0x170: the trigger's state in APropDoorTrigger
     TINT m_iUnk174;                         // 0x174

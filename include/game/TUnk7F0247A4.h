@@ -5,6 +5,8 @@
 #include "toshi/T2SList.h"
 #include "toshi/T2DList.h"
 #include "game/TUnk7F02496C.h"
+#include "toshi/TRef.h"
+#include "game/ANamedAnimationSet.h"
 
 class ANamedAnimationSet;
 class TUnk7F022DFC;
@@ -73,6 +75,8 @@ public:
     TUnk7F02496C *Unk7F0256D4(const TPString8 &a_rName) __asm__("fn_7F0256D4");
     void Unk7F0257F0() __asm__("fn_7F0257F0");
 
+    TRef<ANamedAnimationSet> GetNamedAnimationSet() const { return m_pNamedAnimationSet; }
+
     TUnk7F02496C *FindAnimationRef(const TPString8 &a_rName)
     {
         TUnk7F02496C *pRef = Unk7F024B3C(m_llAnimRefs, a_rName);
@@ -83,7 +87,10 @@ public:
 
     RefList m_llAnimRefs;                     // 0x00
     RefList m_llOverlayAnimRefs;              // 0x08
-    ANamedAnimationSet *m_pNamedAnimationSet; // 0x10 (AAnimatableObject's 0x28), counted
+    // 0x10 (AAnimatableObject's 0x28). A TRef: callers copy it through
+    // GetNamedAnimationSet (null stored before the pointer is read), and the
+    // destructor's release is this member's own.
+    TRef<ANamedAnimationSet> m_pNamedAnimationSet;
     TSkeletonInstance *m_pSkeletonInstance;   // 0x14
     TFLOAT m_fTime;                           // 0x18: since an animation last started or ended
     TINT m_iAllStatic;                        // 0x1C

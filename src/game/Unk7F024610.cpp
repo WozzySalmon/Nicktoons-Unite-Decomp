@@ -114,12 +114,7 @@ TUnk7F0247A4::~TUnk7F0247A4()
         lbl_80196B68.PushBack(m_llAnimRefs.PopBack());
     while (!m_llOverlayAnimRefs.IsEmpty())
         lbl_80196B68.PushBack(m_llOverlayAnimRefs.PopBack());
-
-    if (m_pNamedAnimationSet) {
-        if (m_pNamedAnimationSet->DecRefCount() == 0)
-            m_pNamedAnimationSet->Delete();
-        m_pNamedAnimationSet = TNULL;
-    }
+    // m_pNamedAnimationSet's own destructor releases the set.
 }
 
 void TUnk7F0247A4::Update(TFLOAT a_fDeltaTime, TUnk7F022DFCList &a_rEvents)

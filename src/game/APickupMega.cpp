@@ -96,21 +96,13 @@ APickupMega::~APickupMega()
 
 void APickupMega::Unk7F145D10()
 {
-    ANamedAnimationSet *pFirst = m_pUnk240->m_oUnk18.m_pNamedAnimationSet;
-    {
-        TRef<ANamedAnimationSet> oRef(pFirst);
-    }
+    ANamedAnimationSet *pSet = m_pUnk240->m_oUnk18.GetNamedAnimationSet();
     m_pUnk244 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
-    oVec.m_oVec.w = 1.0f;
     oVec.m_iUnk10 = 1;
-    {
-        TRef<AModelInstance> oRef;
-        oRef = m_pUnk240->GetModelInstance();
-        m_pUnk244->Unk7F02322C(&g_strIdle, oRef->Unk7F05BBAC(), oVec);
-    }
-    pFirst->Unk7F023B34(m_pUnk244);
+    m_pUnk244->Unk7F02322C(&g_strIdle, m_pUnk240->GetModelRef()->Unk7F05BBAC(), oVec);
+    pSet->Unk7F023B34(m_pUnk244);
 }
 
 void APickupMega::Unk7F084118(const TVector4 &a_rcPosition)

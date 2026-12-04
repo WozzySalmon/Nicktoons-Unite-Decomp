@@ -726,7 +726,7 @@ config.libs = [
             Object(NonMatching, "game/TGUIActionMap.cpp"),
             Object(NonMatching, "game/ADamageBarrier.cpp"),
             Object(NonMatching, "game/Unk7F13ED24.cpp"),
-            Object(NonMatching, "game/APropDoor.cpp"),
+            Object(Matching, "game/APropDoor.cpp"),
             Object(NonMatching, "game/Unk7F135708.cpp"),
             Object(NonMatching, "game/AProjectileVladFastAttackMissile.cpp"),
             Object(Matching, "game/APhaseSoldierBehaviour.cpp"),

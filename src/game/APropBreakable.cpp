@@ -263,20 +263,10 @@ void APropBreakable::Unk91()
 
 void APropBreakable::Unk7F084654()
 {
-    ANamedAnimationSet *pSet;
-    {
-        ANamedAnimationSet *pOld = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-        TRef<ANamedAnimationSet> oOld(pOld);
-        pSet = oOld.Get();
-    }
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
     m_pUnk288 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
-    TBOOL bSuccess;
-    {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        bSuccess = m_pUnk288->Unk7F02322C(&lbl_80196E78, oModel->Unk7F05BBAC(), oVec);
-    }
-    if (bSuccess) {
+    if (m_pUnk288->Unk7F02322C(&lbl_80196E78, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1) {
         pSet->Unk7F023B34(m_pUnk288);
     } else {
         delete m_pUnk288;

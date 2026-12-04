@@ -27,16 +27,16 @@ TDEFINE_CLASS_NORUNTIME(APropDoor, AWorldPropAnimated, 0x10000, 1);
 
 APropDoor::APropDoor()
 {
-    m_iUnk170 = 3;
-    m_iUnk178 = 1;
-    m_fUnk180 = 0.0f;
-    m_pUnk194 = TNULL;
-    m_ucUnkB8 |= 0x80;
-    m_iUnk184 = 0;
     m_iUnk174 = 1;
+    m_iUnk170 = 3;
+    m_iUnk184 = 0;
     m_bUnk188 = TFALSE;
     m_pUnk18C = TNULL;
+    m_iUnk178 = 1;
+    m_fUnk180 = 0.0f;
     m_pUnk190 = TNULL;
+    m_pUnk194 = TNULL;
+    m_ucUnkB8 |= 0x80;
 }
 
 APropDoor::~APropDoor()
@@ -63,12 +63,8 @@ void APropDoor::Unk7F083FF4(const TMatrix44 &a_rcTransform)
 {
     AWorldPropAnimated::Unk7F083FF4(a_rcTransform);
 
-    TVector4 oPosition;
-    {
-        TVector4 oOffset;
-        oOffset.Multiply(TVector4::VEC_NEGY, Unk7F084640()->y);
-        oPosition = m_vTranslation + oOffset;
-    }
+    const TVector4 &rcPosition = m_vTranslation;
+    TVector4 oPosition = rcPosition + TVector4::VEC_NEGY * Unk7F084640()->y;
     m_pUnk20->m_vUnk10 = oPosition;
 }
 
@@ -76,12 +72,8 @@ void APropDoor::Unk7F084118(const TVector4 &a_rcPosition)
 {
     AWorldPropAnimated::Unk7F084118(a_rcPosition);
 
-    TVector4 oPosition;
-    {
-        TVector4 oOffset;
-        oOffset.Multiply(TVector4::VEC_NEGY, Unk7F084640()->y);
-        oPosition = m_vTranslation + oOffset;
-    }
+    const TVector4 &rcPosition = m_vTranslation;
+    TVector4 oPosition = rcPosition + TVector4::VEC_NEGY * Unk7F084640()->y;
     m_pUnk20->m_vUnk10 = oPosition;
 }
 
@@ -90,11 +82,8 @@ void APropDoor::Unk7F082B5C(TFLOAT a_fDeltaTime)
     AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
 
     {
-        TRef<AModelInstance> oRef;
-        oRef = m_pAnimD0->GetModelInstance();
-        AModelInstance *pModel = oRef.Get();
-        TMatrix44 oMatrix = Unk7F083F24();
-        pModel->Unk7F05BBDC(oMatrix);
+        TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
+        oRef->Unk7F05BBDC(Unk7F083F24());
     }
 
     if (m_iUnk170 == 0) {
@@ -115,6 +104,10 @@ void APropDoor::Unk7F082B5C(TFLOAT a_fDeltaTime)
         }
     }
 }
+
+// Stands for a member the original linker stripped: its 0.0f constant
+// follows the per-frame update's two in this unit's .rodata.
+TSTRIPPED TFLOAT APropDoor::UnkStripped1() { return 0.0f; }
 
 void APropDoor::Unk7F13F93C()
 {
@@ -218,32 +211,20 @@ void APropDoor::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     pTransform->m_fUnk0C *= 2.0f;
 }
 
+// Another stripped member: its -1.0f follows slot 34's constants.
+TSTRIPPED TFLOAT APropDoor::UnkStripped2() { return -1.0f; }
+
 void APropDoor::Unk7F13FE44()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-    {
-        TRef<ANamedAnimationSet> oRef;
-        oRef = pSet;
-    }
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
     m_pUnk18C = new TUnk7F022F6C(&lbl_80197624);
     m_pUnk190 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
 
-    TBOOL bAdded;
-    {
-        TRef<AModelInstance> oRef;
-        oRef = m_pAnimD0->GetModelInstance();
-        bAdded = m_pUnk18C->Unk7F02322C(&lbl_80196E74, oRef->Unk7F05BBAC(), oVec);
-    }
-    if (bAdded == 1)
+    if (m_pUnk18C->Unk7F02322C(&lbl_80196E74, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1)
         pSet->Unk7F023B34(m_pUnk18C);
-    {
-        TRef<AModelInstance> oRef;
-        oRef = m_pAnimD0->GetModelInstance();
-        bAdded = m_pUnk190->Unk7F02322C(&lbl_80196E50, oRef->Unk7F05BBAC(), oVec);
-    }
-    if (bAdded == 1)
+    if (m_pUnk190->Unk7F02322C(&lbl_80196E50, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1)
         pSet->Unk7F023B34(m_pUnk190);
 }
