@@ -15,8 +15,9 @@ class TClass;
 // at 0x8 and the element pointer at 0x10 match every copy of Clear() in the game
 // (fn_7F0060E8 destroys TString8s, 12 bytes each). Unlike OpenBarnyard, the
 // template has a virtual destructor: its vtable pointer is at 0x14, after the
-// base class's data, so the object is 0x18 bytes (fn_7F01476C, the TString8
-// version's destructor, stores the vtable lbl_80045DC0 there).
+// base class's data, so the object is 0x18 bytes (the TString8
+// version's destructor, in game/AModelViewState.cpp, stores the vtable
+// there).
 class AJellyFishHarvester;
 class TString8;
 
@@ -31,7 +32,9 @@ public:
 
     void Grow(TINT a_iNumElements, TINT a_iElementSize);
     void Reallocate(TINT a_iNewSize, TINT a_iElementSize);
-    void Unk7F014708(TString8 *a_pStr) __asm__("fn_7F014708");
+    // T2DynamicVector<TString8>::Append (game/AModelViewState.cpp), for the
+    // vectors still declared as T2GenericDynamicVector.
+    void Unk7F014708(TString8 *a_pStr) __asm__("Append__t15T2DynamicVector1Z8TString8RC8TString8");
     // Copies a_rOther's elements (reallocating when the sizes differ). The
     // name is unknown.
     void Copy(const T2GenericDynamicVector &a_rOther, TINT a_iElementSize) __asm__("fn_7F29A2E8");

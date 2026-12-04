@@ -132,7 +132,7 @@ AKeyFrameLibraryManager::~AKeyFrameLibraryManager()
     m_oMutex.Destroy();
 }
 
-TBOOL AKeyFrameLibraryManager::LoadLibrary(const TCHAR *a_szName)
+TBOOL AKeyFrameLibraryManager::LoadLibrary(const TCHAR *a_szName, TTRB *a_pTRB)
 {
     TMutexLock oLock(&m_oMutex);
 

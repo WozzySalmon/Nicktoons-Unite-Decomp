@@ -298,7 +298,7 @@ void TGUIScreen::DeinitialiseClass()
 
 TGUIWidget *TGUIScreen::Clone() const { return new TGUIScreen(*this); }
 void TGUIScreen::Pack() { Unk7F274C44(); }
-void TGUIScreen::Layout() { m_bLayoutValid = TTRUE; }
+void TGUIScreen::Layout(TINT16 a_iMaxWidth, TINT16 a_iMaxHeight) { m_bLayoutValid = TTRUE; }
 
 void TGUIScreen::SetInputContext(TGUIInputContext *a_pInputContext)
 {

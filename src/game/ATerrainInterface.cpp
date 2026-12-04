@@ -2,6 +2,7 @@
 // (include/game/ATerrainInterface.h). ATerrainInterface is the terrain
 // manager singleton; ATerrainSection is the 0x2960-byte model node it keeps.
 #include <new>
+#define ATERRAININTERFACE_CPP
 #include "game/TUnk80196104.h"
 #include "toshi/TTextureFactory.h"
 #include "game/ATerrainInterface.h"

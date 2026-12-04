@@ -102,8 +102,11 @@ public:
 
 };
 
+// Only ATerrainInterface.cpp has these strings in its .rodata.
+#ifdef ATERRAININTERFACE_CPP
 TSTRIPPED inline const TCHAR *ATerrainInterface::UnkStripped1() { return "Database"; }
 TSTRIPPED inline const TCHAR *ATerrainInterface::UnkStripped2() { return "POOL_ATerrainInterface"; }
+#endif
 
 
 

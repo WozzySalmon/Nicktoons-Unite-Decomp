@@ -5,6 +5,7 @@
 #include "game/ANTGameState.h"
 #include "toshi/TPString8.h"
 #include "toshi/TString16.h"
+#include "game/TUnk7F0147DC.h"
 
 class AGoddardSaveState;
 
@@ -20,20 +21,6 @@ public:
     // AInputMapManager's string-to-ID lookups (OpenBarnyard).
     TINT GetCommandCode(const TPString8 &a_rName) __asm__("GetCommandCode__16AInputMapManagerRC9TPString8");
     TINT GetDoodadFromKey(const TPString8 &a_rName) __asm__("GetDoodadFromKey__16AInputMapManagerRC9TPString8");
-};
-
-// The number dialog (game/Unk7F014118.cpp): the answer goes to a_pAnswer.
-// 0x88 bytes: both this unit and AGoddardSaveState.cpp allocate exactly
-// this size in their TMalloc(0x88) before fn_7F0147DC.
-class TUnk7F0147DC : public AGameState {
-public:
-    TUnk7F0147DC(TINT a_iText, TINT *a_pAnswer, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F0147DC");
-
-    // fn_7F0147DC writes these fields; the 0x78 one is a TString16.
-    TUINT8 m_aPad58[4];     // 0x58..0x5B
-    TINT m_aUnk5C[7];       // 0x5C..0x77
-    TString16 m_oUnk78;     // 0x78..0x83
-    TINT m_iUnk84;          // 0x84..0x87
 };
 
 // The save/load bases (game/Unk7F240B04.cpp and AApplication.cpp). Their

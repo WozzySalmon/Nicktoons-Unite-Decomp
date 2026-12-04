@@ -9,6 +9,7 @@
 #include "toshi/TSkeleton.h"
 
 class TFile;
+class TTRB;
 
 // Orders the manager's TString8 keys with TString8::Compare, as the
 // comparisons in LoadLibrary and the tree's Insert show.
@@ -31,7 +32,9 @@ public:
     AKeyFrameLibraryManager();
     virtual ~AKeyFrameLibraryManager();
 
-    TBOOL LoadLibrary(const TCHAR *a_szName);
+    // The second parameter (OpenBarnyard's a_pTRB) isn't read; both
+    // callers pass TNULL.
+    TBOOL LoadLibrary(const TCHAR *a_szName, TTRB *a_pTRB = TNULL);
     TBOOL LoadLibrary(TFile *a_pFile, const TCHAR *a_szName);
     TBOOL UnrefLibrary(const TCHAR *a_szName);
     void UnloadAllLibraries();

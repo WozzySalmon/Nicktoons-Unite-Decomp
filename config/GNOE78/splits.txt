@@ -218,10 +218,20 @@ game/AControllerRemovedState.cpp:
 	.rodata     start:0x80045B80 end:0x80045CD0
 	.bss        start:0x800E88D4 end:0x800E8904
 
-game/Unk7F014118.cpp:
-	.vmtext     start:0x7F014118 end:0x7F015224
+game/AModelViewState.cpp:
+	.vmtext     start:0x7F014118 end:0x7F0147DC
+	.rodata     start:0x80045CD0 end:0x80045EB0
+
+game/TUnk7F0147DC.cpp:
+	.vmtext     start:0x7F0147DC end:0x7F014F30
+	.rodata     start:0x80045EB0 end:0x80046008
+
+game/ADialogHudElement.cpp:
+	.vmtext     start:0x7F014F30 end:0x7F015224
 	.ctors      start:0x7F314960 end:0x7F314964
 	.dtors      start:0x7F31525C end:0x7F315260
+	.rodata     start:0x80046008 end:0x80046098
+	.bss        start:0x800E8904 end:0x800E8934
 
 game/Unk7F015224.cpp:
 	.vmtext     start:0x7F015224 end:0x7F0152E8

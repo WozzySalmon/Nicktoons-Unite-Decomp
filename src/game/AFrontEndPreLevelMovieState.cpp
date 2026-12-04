@@ -14,6 +14,7 @@
 #include "game/ANTGameState.h"
 #include "game/TUnkGUIElement.h"
 #include "game/TLevelEntry.h"
+#include "game/TUnk7F0147DC.h"
 
 // The classes AFrontEndPreLevelMovieState uses, named after their
 // constructors or their instance pointers, with only what it uses.
@@ -108,15 +109,6 @@ public:
     TUINT8 m_aUnk58[0x6C - 0x58];
 };
 
-// A dialog state (0x88 bytes, in game/Unk7F014118.cpp): a text number, where
-// to write the answer, and two numbers.
-class TUnk7F0147DC : public AGameState {
-public:
-    TUnk7F0147DC(TINT a_iText, TINT *a_pAnswer, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F0147DC");
-    virtual ~TUnk7F0147DC();
-
-    TUINT8 m_aUnk58[0x88 - 0x58];
-};
 
 // Returns a level's 0x50-byte entry in a table (ANickToonsWorldState's unit).
 // Loads that level (AGameLoader's unit).

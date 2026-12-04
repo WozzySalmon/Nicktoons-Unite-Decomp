@@ -13108,3 +13108,33 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   the glow-colour multiply setup inside the near branch and jumps into the
   shared `bl`, with the zero-colour store after; goto, nested-else and
   direct-assignment shapes all miss by 4 instructions).
+
+## game/Unk7F014118.cpp split into three files (AModelViewState, TUnk7F0147DC, ADialogHudElement)
+
+- The stub unit's `.rodata` (0x80045CD0-0x80046098) has three `"bad_alloc"`s
+  (0x80045CD0, 0x80045EB0, 0x80046008), and two template instances
+  (`T2DynamicVector<TString8>::Append` and its destructor) sit at 0x7F014708,
+  so it is three source files: 0x7F014118-0x7F0147DC, 0x7F0147DC-0x7F014F30
+  and 0x7F014F30-0x7F015224 (the last has the static initialiser).
+- **game/AModelViewState.cpp** (NonMatching, all 9 functions match): a debug
+  state with no TClass whose constructor was stripped; the name is the
+  `"ModelViewState"` text after the header strings (a stripped inline
+  `GetName` in the .cpp puts it there). It loads `data/worldmodel*` and
+  makes the collision world, entity manager, terrain and viewport manager.
+  The `.rodata` still differs: the original has one more `-1.0f` after
+  OnInsertion's `1.0f` (0x80045DBC), from code that isn't known.
+  `ATerrainInterface.h`'s stripped `"Database"`/`"POOL_ATerrainInterface"`
+  inlines are now only in ATerrainInterface.cpp (`ATERRAININTERFACE_CPP`):
+  the original has those strings once, and this unit doesn't have them.
+- `AKeyFrameLibraryManager::LoadLibrary(const TCHAR *)` takes a second,
+  unread `TTRB *` (OpenBarnyard's): both callers pass `r5 = 0`.
+- **game/TUnk7F0147DC.cpp** (Matching): the question dialog of the save
+  screens and AFrontEndPreLevelMovieState, TUnk7F00BD3C's code without the
+  panel and on AGameState. Header `include/game/TUnk7F0147DC.h` replaces the
+  two placeholder declarations.
+- **game/ADialogHudElement.cpp** (Matching): AHudElement with a TGUIWidget
+  at 0x18. Hide needs `TBOOL bVisible = TFALSE;` passed to `SetState` and
+  stored (the 0 is kept in a saved register). `TGUIWidget::Layout` takes
+  OpenBarnyard's two `TINT16`s (OnAttach passes -1, -1; TGUIScreen's
+  override renamed), and `AHudElement::Unknown1` takes two TINTs (the
+  dialog passes them to `TGUIWidget::SetPosition`).

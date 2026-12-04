@@ -67,7 +67,7 @@ public:
     virtual TBOOL OnButtonRepeat(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions);
     virtual TBOOL OnButtonRelease(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions);
     virtual void Pack();
-    virtual void Layout();
+    virtual void Layout(TINT16 a_iMaxWidth, TINT16 a_iMaxHeight);
 
     // TGUIScreen's own functions (OpenBarnyard's names).
     void Unk7F266CE8(TGUIWidget *a_pWidget);

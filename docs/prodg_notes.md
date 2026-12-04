@@ -296,6 +296,12 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   ...; }` compiles to `mr.; beq; cmpwi 1; beq`. The original's
   `cmpwi 1; beq; bgt; cmpwi 0; bne` came from a third, empty case
   (`case TSEEK_END: break;`, `toshi/TNativeFile_GC.cpp`).
+- **Two answers with the same code:** `if (x == 0 || x == 1)` gives a range
+  test (`cmplwi 1; bgt`) and `case 0: case 1:` a two-sided one (`cmpwi 1;
+  bgt; cmpwi 0; blt`). The original's `cmpwi 0; beq A; cmpwi 1; bne end`
+  with one body came from two cases each with its own copy of the body:
+  cross-jumping merges them (`TUnk7F0147DC::OnUpdate`, as in
+  `TUnk7F00BD3C::OnUpdate`).
 - **Saved condition register (`mfcr` / `mtcrf 128`):** A pointer compared with
   0 once and tested again in a loop (`TThread *p = ...; while (...) { if (p ==
   TNULL) ... }`) keeps the comparison in a saved CR; a `TBOOL` local becomes

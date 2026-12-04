@@ -156,7 +156,8 @@ public:
     virtual TBOOL OnPointerExit() __asm__("fn_7F27439C");
     virtual TBOOL OnPaint(TGUIDisplayContext *a_pDisplayContext) __asm__("fn_7F274650");
     virtual void Pack() __asm__("fn_7F2763A4");
-    virtual void Layout() = 0; // slot 36, pure in this game
+    // OpenBarnyard's parameters (ADialogHudElement passes -1, -1).
+    virtual void Layout(TINT16 a_iMaxWidth, TINT16 a_iMaxHeight) = 0; // slot 36, pure in this game
     virtual TBOOL DeserialiseState(const PProperties *a_pProperties) __asm__("fn_7F272474");
     virtual TBOOL DeserialiseParameters(const PProperties *a_pProperties) __asm__("fn_7F2725B4");
     virtual TBOOL DeserialiseChildren(const PProperties *a_pProperties) __asm__("fn_7F2728E0");

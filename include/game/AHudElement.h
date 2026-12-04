@@ -25,7 +25,8 @@ public:
     AHudElement(Mask a_eMask);
     virtual ~AHudElement();
 
-    virtual void Unknown1(void *a_pUnk1, void *a_pUnk2) __asm__("fn_7F015430");
+    // ADialogHudElement's moves its dialog widget there (TGUIWidget::SetPosition).
+    virtual void Unknown1(TINT a_iX, TINT a_iY) __asm__("fn_7F015430");
     virtual void GetDimensions(TINT &a_rWidth, TINT &a_rHeight) __asm__("fn_7F015434");
     virtual TBOOL OnAttach() __asm__("fn_7F015438");
     virtual void OnDetach() __asm__("fn_7F015440");
@@ -41,7 +42,7 @@ public:
 
 // Inline, emitted after the static initialiser in the order of these
 // definitions (not the vtable's).
-inline void AHudElement::Unknown1(void *a_pUnk1, void *a_pUnk2) {}
+inline void AHudElement::Unknown1(TINT a_iX, TINT a_iY) {}
 inline void AHudElement::GetDimensions(TINT &a_rWidth, TINT &a_rHeight) {}
 inline TBOOL AHudElement::OnAttach() { return TTRUE; }
 inline void AHudElement::OnDetach() {}
