@@ -2990,9 +2990,31 @@ game/AFlyThroughState.cpp:
 	.bss        start:0x8012CE94 end:0x8012CEC4
 
 game/Unk7F1C84DC.cpp:
-	.vmtext     start:0x7F1C84DC end:0x7F1CAEC0
+	.vmtext     start:0x7F1C84DC end:0x7F1C86F0
+	.rodata     start:0x800988A8 end:0x80098980
+
+game/Unk7F1C86F0.cpp:
+	.vmtext     start:0x7F1C86F0 end:0x7F1C8B04
+	.rodata     start:0x80098980 end:0x80098A58
+
+game/Unk7F1C8B04.cpp:
+	.vmtext     start:0x7F1C8B04 end:0x7F1C9628
+	.rodata     start:0x80098A58 end:0x80098B30
+
+game/Unk7F1C9628.cpp:
+	.vmtext     start:0x7F1C9628 end:0x7F1C976C
+	.rodata     start:0x80098B30 end:0x80098BB8
+
+game/Unk7F1C976C.cpp:
+	.vmtext     start:0x7F1C976C end:0x7F1C9FA4
+	.rodata     start:0x80098BB8 end:0x80098CB0
+
+game/AInGameMainMenuState.cpp:
+	.vmtext     start:0x7F1C9FA4 end:0x7F1CAEC0
 	.ctors      start:0x7F314F54 end:0x7F314F58
 	.dtors      start:0x7F315830 end:0x7F315834
+	.rodata     start:0x80098CB0 end:0x80098E88
+	.bss        start:0x8012CEC4 end:0x8012CEF4
 
 game/Unk7F1CAEC0.cpp:
 	.vmtext     start:0x7F1CAEC0 end:0x7F1D0750

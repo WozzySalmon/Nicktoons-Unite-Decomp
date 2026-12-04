@@ -42,7 +42,8 @@ public:
     virtual void Unk05(const TInputInterface::InputEvent *a_pEvent);
     virtual TBOOL Unk06();
     virtual TBOOL Unk07();
-    virtual void Unk08() = 0;
+    // Called each frame with the frame time (AInGameMainMenuState passes f1).
+    virtual void Unk08(TFLOAT a_fDeltaTime) = 0;
     virtual void Unk09() = 0;
     virtual void Unk10() = 0;
     // Takes the device a player uses and names it.

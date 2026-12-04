@@ -355,7 +355,7 @@ TINT TUnk80195D14::Unk7F1C69C4(void *a_pController)
     return 5;
 }
 
-TINT TUnk80195D14::Unk7F1C6A0C()
+TUINT TUnk80195D14::Unk7F1C6A0C()
 {
     TINT iCount = 0;
     for (TINT i = 0; i < 4; i++) {

@@ -55,7 +55,8 @@ public:
     static void Unk7F1C7134(TVector4 &a_rOut, TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C7134");
     // The player found near a_rPos (ACrocker aims its toy blast at it).
     APlayerEntity *Unk7F1C6644(const TVector4 &a_rPos, TINT a_iUnk) __asm__("fn_7F1C6644");
-    TINT Unk7F1C6A0C() __asm__("fn_7F1C6A0C");
+    // The number of players in play (unsigned: callers compare it with cmplwi).
+    TUINT Unk7F1C6A0C() __asm__("fn_7F1C6A0C");
     APlayerEntity *Unk7F1C67D4(const TVector4 &a_rPosition, TBOOL a_bCheck81,
                                TBOOL a_bCheck45, TFLOAT a_fMaxDistance) __asm__("fn_7F1C67D4");
     APlayerEntity *Unk7F1C6AEC(TINT a_iId) __asm__("fn_7F1C6AEC");

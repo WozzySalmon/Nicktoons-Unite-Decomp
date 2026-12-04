@@ -1,27 +1,59 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class AInGameMainMenuState: the TClass object, GetClass, the functions
-// the TClass is built from and the destructor (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// Unit 0x7F1C84DC-0x7F1C86F0: TUnk7F1C84DC (include/game/TUnk7F1C84DC.h),
+// the first of the in-game menu's screens before AInGameMainMenuState.
+
 #include <new>
-#include "toshi/TObject.h"
+#include "toshi/TRenderName.h"
+#include "game/TUnk7F1C84DC.h"
+#include "game/AApplication.h"
+#include "game/TUnk801956C0.h"
+#include "toshi/T2Locale.h"
 
-class ANTGameState : public TObject {
-public:
-    virtual ~ANTGameState();
-    static TClass ms_oClass;
-};
+TUnk7F1C84DC::~TUnk7F1C84DC() {}
 
-class AInGameMainMenuState : public ANTGameState {
-    TDECLARE_CLASS();
+void TUnk7F1C84DC::Unk01()
+{
+    TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956CC;
+    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x15C), TNULL, &m_pSelf, pFont, -1.0f, -1.0f);
+    m_pMenu->Unk7F210164(0, -1, 1);
+    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x162), (void (*)(void *))Unk7F1C86E0, &m_pSelf, TNULL,
+                         -1.0f, -1.0f);
+    m_pMenu->Unk7F20F970(-1, 0.0f, 0.0f, -1.0f, 50.0f);
+    Unk7F1CB490(1);
+    Unk7F1CB594(1);
+    m_iUnk118 = 3;
+    TUnk7F1CAEC0::Unk01();
+}
 
-public:
-    virtual ~AInGameMainMenuState();
+void TUnk7F1C84DC::Unk02()
+{
+}
 
-    TUINT8 m_aUnk[0xa0];
-};
+TBOOL TUnk7F1C84DC::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+{
+    return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
+}
 
-TDEFINE_CLASS_NORUNTIME(AInGameMainMenuState, ANTGameState, 0x10000, 1);
+void TUnk7F1C84DC::Unk08(TFLOAT a_fDeltaTime)
+{
+    if (m_pMenu->Unk7F20FE48(a_fDeltaTime) == 2)
+        m_iUnk08 = 0;
+    if (m_iUnk08 == 0) {
+        m_pState->Unk7F1CAAB8();
+        SwitchTo(TNULL);
+        g_oTheApp.SetUnk78(0);
+    }
+}
 
-AInGameMainMenuState::~AInGameMainMenuState() {}
+void TUnk7F1C84DC::Unk09()
+{
+    g_oTheApp.SetUnk78(1);
+}
+
+void TUnk7F1C84DC::Unk10()
+{
+}
+
+void TUnk7F1C84DC::Unk7F1C86E0(TUnk7F1C84DC **a_ppScreen)
+{
+    (*a_ppScreen)->m_iUnk08 = 0;
+}

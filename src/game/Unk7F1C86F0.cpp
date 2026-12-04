@@ -1,0 +1,107 @@
+// Unit 0x7F1C86F0-0x7F1C8B04: TUnk7F1C86F0 (include/game/TUnk7F1C84DC.h), a
+// screen of the in-game menu.
+
+#include <new>
+#include "toshi/TRenderName.h"
+#include "game/TUnk7F1C84DC.h"
+#include "game/TUnk7F1CBB30.h"
+#include "game/AApplication.h"
+#include "game/AFloatHudElement.h"
+#include "game/TUnk80195710.h"
+#include "game/TUnk80195D14.h"
+#include "toshi/PPropertyReader.h"
+#include "toshi/T2Locale.h"
+#include "toshi/TInputGCDeviceController.h"
+
+// The player's name (game/Unk7F202744.cpp).
+const TWCHAR *Unk7F20A47C(TINT a_iPlayer) __asm__("fn_7F20A47C");
+
+TUnk7F1C86F0::TUnk7F1C86F0(AInGameMainMenuState *a_pState) : TUnk7F1CAEC0(a_pState, 3)
+{
+    m_iUnk08 = 2;
+    m_pSelf = this;
+}
+
+TUnk7F1C86F0::~TUnk7F1C86F0() {}
+
+void TUnk7F1C86F0::Unk01()
+{
+    TINT iPlayer = 4;
+    if (m_pDevice != TNULL && m_pDevice->IsA(&TInputDeviceController::ms_oClass))
+        iPlayer = TUnk80195D14::ms_pSingleton->Unk7F1C6990((TINT)m_pDevice);
+    TINT iColour = -1;
+    if (iPlayer == 4) {
+        m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x154), TNULL, &m_pSelf, TNULL, -1.0f, -1.0f);
+    } else {
+        Unk7F0124B0(m_wszUnk124, 0x40, 0x155, PPropertyValue((TWCHAR *)Unk7F20A47C(iPlayer), TFALSE));
+        iColour = TUnk80195D14::ms_pSingleton->Unk7F1C7440(iPlayer);
+        m_pMenu->Unk7F20F5DC(m_wszUnk124, TNULL, TNULL, TNULL, -1.0f, -1.0f);
+    }
+    m_pMenu->Unk7F210164(0, iColour, 1);
+    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x156), (void (*)(void *))Unk7F1C8AE4, &m_pSelf, TNULL,
+                         -1.0f, -1.0f);
+    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x157), (void (*)(void *))Unk7F1C8AF4, &m_pSelf, TNULL,
+                         -1.0f, -1.0f);
+    m_pMenu->Unk7F20F970(2, 0.0f, 0.0f, -1.0f, 50.0f);
+    TUnk7F1CAEC0::Unk01();
+}
+
+void TUnk7F1C86F0::Unk02()
+{
+}
+
+TBOOL TUnk7F1C86F0::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+{
+    TInputDevice *pSource = a_pEvent->m_pSource;
+    if (m_pDevice == pSource)
+        return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
+    return TFALSE;
+}
+
+void TUnk7F1C86F0::Unk08(TFLOAT a_fDeltaTime)
+{
+    if (m_pMenu->Unk7F20FE48(a_fDeltaTime) == 2)
+        m_iUnk08 = 1;
+    switch (m_iUnk08) {
+    case 0:
+        if (TUnk80195D14::ms_pSingleton->Unk7F1C6A0C() > 1) {
+            TUnk80195D14::ms_pSingleton->Unk7F1C5E64((TInputDeviceController *)m_pDevice);
+            Unk7F1CB490(0);
+            Unk7F1CB594(0);
+            TUnk80195710::ms_pSingleton->Unk7F03A5C8();
+            m_pState->Unk7F1CAAAC();
+            SwitchTo(TNULL);
+            g_oTheApp.SetUnk78(0);
+        } else {
+            m_pState->Unk7F1CAAB8();
+            SwitchTo(TNULL);
+            g_oTheApp.SetUnk78(0);
+            g_oTheApp.SetUnk74(0);
+        }
+        break;
+    case 1: {
+        TUnk7F1CDE44 *pNext = new TUnk7F1CDE44(m_pState);
+        pNext->SetDevice(m_pDevice);
+        SwitchTo(pNext);
+        break;
+    }
+    }
+}
+
+void TUnk7F1C86F0::Unk09()
+{
+}
+
+void TUnk7F1C86F0::Unk10()
+{
+}
+
+void TUnk7F1C86F0::Unk7F1C8AE4(TUnk7F1C86F0 **a_ppScreen)
+{
+    (*a_ppScreen)->m_iUnk08 = 0;
+}
+
+void TUnk7F1C86F0::Unk7F1C8AF4(TUnk7F1C86F0 **a_ppScreen)
+{
+    (*a_ppScreen)->m_iUnk08 = 1;
+}

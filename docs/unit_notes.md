@@ -13515,3 +13515,28 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   use `++it` (the unused postfix copy leaves a stack store that only
   AEnemyBehaviour's slot 41 has). AGhostPirateSchedule and
   ADoomsdayTrooperSchedule pass a `TVector4` to slot 51.
+
+## game/Unk7F1C84DC.cpp split into six files (in-game menu screens, AInGameMainMenuState)
+
+- The old unit (0x7F1C84DC-0x7F1CAEC0) has six `"bad_alloc"`s in its
+  `.rodata` (0x800988A8, 0x80098980, 0x80098A58, 0x80098B30, 0x80098BB8,
+  0x80098CB0), so it is six files. Each of the first five holds one
+  TUnk7F1CAEC0 screen and its vtable; the code ranges follow from which
+  functions each vtable lists: 0x7F1C84DC, 0x7F1C86F0, 0x7F1C8B04,
+  0x7F1C9628, 0x7F1C976C, and game/AInGameMainMenuState.cpp from 0x7F1C9FA4
+  (it has the static initialiser and the class stub's registration). The
+  vtable labels were cut to 0x78 and labels added at each "bad_alloc".
+- **game/Unk7F1C84DC.cpp** and **game/Unk7F1C86F0.cpp** (Matching): screens
+  `TUnk7F1C84DC` (no retained code builds one) and `TUnk7F1C86F0` (0x1A4
+  bytes, the player-name title; built by Unk7F1CAEC0's code). Each file
+  includes `toshi/TRenderName.h` first for its `""` and `[ERROR]` strings.
+  The player-name `PPropertyValue` is a temporary in the call. F2's
+  ProcessCommand needs `TInputDevice *pSource = a_pEvent->m_pSource;` first.
+- `TUnk7F1CAEC0` slot 9 (`Unk08`) takes the frame time (AInGameMainMenuState
+  calls it with f1); the base and TUnk7F1CBB30.h's three overrides were
+  changed. `TUnk80195D14::Unk7F1C6A0C` (the number of players in play)
+  returns `TUINT`: TUnk7F1C86F0 compares it with `cmplwi`. The base class's
+  verified destructor, Unk01, ProcessInput, Unk05/06/07, SetDevice and Unk12
+  got their names in symbols.txt.
+- Screen 4 (0x7F1C9628, 0x39C bytes) derives from screen 3 (0x7F1C8B04);
+  screen 5 (0x7F1C976C) is 0x134 bytes. AInGameMainMenuState builds 4 and 5.

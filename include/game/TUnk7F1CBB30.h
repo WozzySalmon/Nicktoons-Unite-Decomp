@@ -20,7 +20,7 @@ public:
     virtual void Unk02();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pEvent);
-    virtual void Unk08();
+    virtual void Unk08(TFLOAT a_fDeltaTime);
     virtual void Unk09();
     virtual void Unk10();
 
@@ -68,7 +68,7 @@ public:
     virtual void Unk01();
     virtual void Unk02();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
-    virtual void Unk08();
+    virtual void Unk08(TFLOAT a_fDeltaTime);
     virtual void Unk09();
     virtual void Unk10();
     virtual TBOOL Unk12();
@@ -97,7 +97,7 @@ public:
     virtual void Unk02();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     virtual void Unk05(const TInputInterface::InputEvent *a_pEvent);
-    virtual void Unk08();
+    virtual void Unk08(TFLOAT a_fDeltaTime);
     virtual void Unk09();
     virtual void Unk10();
 
