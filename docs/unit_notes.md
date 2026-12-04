@@ -13700,3 +13700,15 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   initialiser (`"78"`, 3 bytes) goes to `.rodata` instead.
 - The file handle struct (CARDFileInfo-like) moved to the jobs' header as
   TUnk7F24187CFile (TUnk7F24214C uses it too).
+
+## game/Unk7F24359C.cpp (Matching): TUnk7F24359C, the end-of-operation job
+
+- With a_bSucceeded (1 after a good load) it shows text 0x3D1 and ends
+  after 1.5 s; otherwise it shows a retry menu (0x3CF; three answers in
+  mode 2). Answer 1 retries (a new TUnk7F24187C), 2 ends (a -1 result
+  becomes 0 in mode 2), 3 ends with -7. `if (m_iChoice == 0) return this;`
+  comes before the answer switch.
+- The `.rodata` has two 0.0f, 5.0f pairs before Unk27's 1.5f, but only the
+  constructor uses the first. A function with no callers was dead-stripped
+  after the constructor; it is written as a `TSTRIPPED` default constructor
+  with a guessed body that uses the two constants in that order.

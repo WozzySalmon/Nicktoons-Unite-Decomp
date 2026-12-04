@@ -66,13 +66,19 @@ public:
     TINT m_iUnk7C; // 0x7C: 1: the result of a "no" is -3, else -7
 };
 
-// 0x80 bytes.
+// The end of an operation (0x80 bytes): with a_bSucceeded it shows a
+// message for 1.5 seconds, otherwise it asks whether to retry (and, in
+// mode 2, whether to go on without saving).
 class TUnk7F24359C : public GCSaveLoadState {
 public:
-    TUnk7F24359C(TINT a_iUnk) __asm__("fn_7F24359C");
+    TUnk7F24359C(TBOOL a_bSucceeded);
+    // Dead-stripped; see game/Unk7F24359C.cpp.
+    TSTRIPPED TUnk7F24359C();
+    virtual ~TUnk7F24359C();
+    virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime);
 
-    TINT m_iUnk78;   // 0x78
-    TFLOAT m_fUnk7C; // 0x7C
+    TBOOL m_bSucceeded; // 0x78
+    TFLOAT m_fTime;     // 0x7C: the time the message has shown
 };
 
 // A memory-card file's handle (Nintendo's CARDFileInfo, 0x14 bytes).
