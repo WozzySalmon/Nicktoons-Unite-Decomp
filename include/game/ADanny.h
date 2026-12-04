@@ -11,7 +11,7 @@
 #include "game/AWeaponGhostFist.h"
 #include "game/AWeaponPhaseShift.h"
 #include "game/AShieldDanny.h"
-#include "game/TUnk7F19428C.h"
+#include "game/AWeaponGhostWail.h"
 #include "game/TUnk7F1E5D34.h"
 #include "game/TUnk7F1E6BEC.h"
 #include "game/TUnk80195718.h"
@@ -105,7 +105,7 @@ public:
     TINT m_iUnk550;   // the head bone
     AWeaponGhostFist *m_pUnk554;
     AWeaponPhaseShift *m_pUnk558;
-    TUnk7F19428C *m_pUnk55C;
+    AWeaponGhostWail *m_pUnk55C;
     TINT m_iUnk560;
     TINT m_iUnk564;
     TINT m_iUnk568;

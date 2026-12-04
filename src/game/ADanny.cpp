@@ -132,7 +132,7 @@ ADanny::ADanny()
     m_pUnk554->Unk7F18BA14(this);
     m_pUnk558 = new AWeaponPhaseShift;
     m_pUnk558->Unk7F18BA14(this);
-    m_pUnk55C = new TUnk7F19428C;
+    m_pUnk55C = new AWeaponGhostWail;
     m_pUnk55C->Unk7F18BA14(this);
     m_pUnk3B0 = new TUnk7F1E6BEC(this, 0x2A, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
     m_pUnk584 = new TUnk7F1E6BEC(this, 0x18, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
