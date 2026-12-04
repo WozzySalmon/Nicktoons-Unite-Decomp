@@ -353,6 +353,7 @@ config.libs = [
         [
             Object(NonMatching, "game/AApplication.cpp"),
             Object(Matching, "game/ALoadTimeProfiler.cpp"),
+            Object(Matching, "game/Unk7F00668C.cpp"),
             Object(Matching, "game/Unk7F015224.cpp"),
             Object(Matching, "game/AHudElement.cpp"),
             Object(Matching, "game/AWeaponGhostBaton.cpp"),

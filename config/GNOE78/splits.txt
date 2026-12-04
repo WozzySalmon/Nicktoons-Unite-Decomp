@@ -28,6 +28,8 @@ game/ALoadTimeProfiler.cpp:
 game/Unk7F00668C.cpp:
 	.vmtext     start:0x7F00668C end:0x7F00694C
 	.ctors      start:0x7F31492C end:0x7F314930
+	.rodata     start:0x80042F34 end:0x80042FA0
+	.bss        start:0x800E86D0 end:0x800E86F4
 	.sdata      start:0x8019562C end:0x80195630
 
 game/ARandom.cpp:

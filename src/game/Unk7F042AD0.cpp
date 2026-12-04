@@ -8,12 +8,14 @@
 #include "game/ASoundManager.h"
 
 extern const TCHAR *g_szSoundPath __asm__("lbl_80195740");
-extern TUnk800AEA30 g_aSoundAllocators[2] __asm__("lbl_800E86E4");
+// The memory pools' allocators (game/Unk7F00668C.cpp); the banks use the
+// sound pool's.
+extern TUnk800AEA30 g_aPoolAllocators[3] __asm__("lbl_800E86DC");
 extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
 extern T2GlobalAllocator lbl_80197624;
 
 ASoundBank::ASoundBank(const TPString8 &a_rName, const TPString8 &a_rPath, TINT a_iStream)
-    : m_strName(a_rName), m_iStream(a_iStream), m_pEntries(TNULL), m_iFSB(0), m_oNames(&g_aSoundAllocators[0])
+    : m_strName(a_rName), m_iStream(a_iStream), m_pEntries(TNULL), m_iFSB(0), m_oNames(&g_aPoolAllocators[1])
 {
     TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
     TString8 strPath(g_szSoundPath, TNULL);
@@ -96,7 +98,7 @@ void ASoundBank::DestroyAll()
 }
 
 TString8 ASoundBank::ms_strExtension;
-ASoundBank::BankMap ASoundBank::ms_oBanks(&g_aSoundAllocators[0]);
+ASoundBank::BankMap ASoundBank::ms_oBanks(&g_aPoolAllocators[1]);
 
 ASoundBank *ASoundBank::LoadBank(const TString8 &a_rName, TINT a_iUnk)
 {
