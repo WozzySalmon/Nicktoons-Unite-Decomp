@@ -2938,10 +2938,13 @@ game/AAIPathFinder.cpp:
 	.rodata     start:0x80097E58 end:0x80097F98
 	.bss        start:0x8012CCB0 end:0x8012CCE0
 
-game/Unk7F1C01DC.cpp:
+game/AAISchedule.cpp:
 	.vmtext     start:0x7F1C01DC end:0x7F1C2378
 	.ctors      start:0x7F314F44 end:0x7F314F48
 	.dtors      start:0x7F315820 end:0x7F315824
+	.rodata     start:0x80097F98 end:0x80098130
+	.bss        start:0x8012CCE0 end:0x8012CD40
+	.sdata      start:0x80195D04 end:0x80195D08
 
 game/AAIDefaultSchedules.cpp:
 	.vmtext     start:0x7F1C2378 end:0x7F1C27E4

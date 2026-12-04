@@ -3,6 +3,7 @@
 
 #include "game/ANTEntityComponent.h"
 #include "game/TUnk7F1C27E4.h"
+#include "toshi/T2Map.h"
 
 // The two schedule base classes, both in game/Unk7F1C01DC.cpp (not
 // decompiled yet). AAISchedulePure (0x18 bytes, no runtime class) adds no
@@ -13,47 +14,92 @@ class AAISchedulePure : public ANTEntityComponent {
     TDECLARE_CLASS();
 
 public:
-    virtual ~AAISchedulePure();
+    virtual ~AAISchedulePure() {}
+
+    // Slot 11 (OpenToshi's TranslateSchedule): the schedule record of a
+    // schedule id.
+    virtual void *Unk7F1C1D6C(TINT a_iUnk) = 0;
 };
 
-// A schedule (0x40 bytes): APlayerSchedule and AEnemySchedule derive from
-// it. Its constructor is fn_7F1C0270. Its vtable is lbl_80098010: the first
-// slots below are the ones whose function differs from
-// ANTEntityComponent's (tools/vtdecl.py wrote them), then the new slots,
-// 11-17.
+// The custom interrupts of one schedule (OpenToshi's T2Vector of
+// CustomInterrupt, MAX_CUSTOM_INTERRUPTS 10): the map's nodes copy it with
+// no constructor, so it is a plain struct; its two members are written out
+// of line in game/AAISchedule.cpp, as template members.
+template <class T, TINT MaxSize>
+struct AAIScheduleInterruptList {
+    TINT Size() const;
+    // The next free item (the count goes up by one).
+    T *PushBack();
+
+    TINT m_iNumElements; // 0x0
+    T m_aItems[MaxSize]; // 0x4
+};
+
+// The schedule-id comparison of the custom-interrupt map.
+struct AAIScheduleComparator {
+    static TINT Compare(TINT a_iA, TINT a_iB) { return a_iA - a_iB; }
+};
+
+// A schedule (0x40 bytes, OpenToshi's AAISchedule): APlayerSchedule and
+// AEnemySchedule derive from it. It runs the tasks of the current schedule
+// (the manager at 0x18 keeps the task table and the task's time) and asks
+// the behaviour at 0x20 to pick a new one when it is over. Its vtable is
+// _vt.11AAISchedule; the slots keep their address names (11-17 are new). The
+// code is in src/game/AAISchedule.cpp.
 class AAISchedule : public AAISchedulePure {
     TDECLARE_CLASS();
 
 public:
-    AAISchedule() __asm__("fn_7F1C0270");
+    // A list of schedules that can interrupt a schedule.
+    struct CustomInterrupt {
+        const TINT *m_pSchedules; // 0x0
+        TINT m_iNumSchedules;     // 0x4
+    };
+
+    typedef AAIScheduleInterruptList<CustomInterrupt, 10> CustomInterruptList;
+    typedef T2Map<TINT, CustomInterruptList, AAIScheduleComparator> CustomInterruptMap;
+
+    AAISchedule();
     virtual ~AAISchedule(); // slot 3
 
-    virtual void Unk8() __asm__("fn_7F1C18EC"); // slot 8
-    virtual void Unk9(TFLOAT a_fDeltaTime) __asm__("fn_7F1C0968"); // slot 9
+    // ResetComponent: finds the behaviour and the navigator components.
+    virtual void Unk8(); // slot 8
+    // Tick: runs the current task, or lets the behaviour choose a schedule.
+    virtual void Unk9(TFLOAT a_fDeltaTime); // slot 9
 
-    virtual void *Unk7F1C1D6C(TINT a_iUnk) __asm__("fn_7F1C1D6C"); // slot 11: AEnemySchedule returns a schedule-table record
-    // Slot 12: passes a_iUnk on to slot 11 and returns the flag at 0x1C.
-    virtual TBOOL Unk7F1C1548(TINT a_iUnk) __asm__("fn_7F1C1548"); // slot 12
-    // fn_7F1C168C itself reads r4 (it searches the interrupt list for that
-    // id), so the shared declaration takes the argument.
-    virtual TBOOL Unk7F1C168C(TINT a_iUnk) __asm__("fn_7F1C168C"); // slot 13
-    virtual void Unk7F1C0B78(TINT a_iUnk) __asm__("fn_7F1C0B78"); // slot 14
-    virtual void Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk) __asm__("fn_7F1C0C58"); // slot 15: AGiantClamSchedule passes (id, 0)
-    virtual TBOOL Unk7F1C0EC0(TINT a_iUnk) __asm__("fn_7F1C0EC0"); // slot 16: AJimmySchedule passes 0x12
-    virtual void Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime) __asm__("fn_7F1C0358"); // slot 17
+    // Slot 11: the default schedules' records (AEnemySchedule returns its own
+    // tables' records).
+    virtual void *Unk7F1C1D6C(TINT a_iUnk); // slot 11
+    // Slot 12 (StartSchedule): returns the active flag at 0x1C.
+    virtual TBOOL Unk7F1C1548(TINT a_iUnk); // slot 12
+    // Slot 13 (CanScheduleInterrupt): searches the schedule's own and custom
+    // interrupt lists for a_iUnk.
+    virtual TBOOL Unk7F1C168C(TINT a_iUnk); // slot 13
+    // Slot 14 (OnTaskFailed).
+    virtual void Unk7F1C0B78(TINT a_iUnk); // slot 14
+    // Slot 15 (OnTaskFinished): AGiantClamSchedule passes (id, 0).
+    virtual void Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk); // slot 15
+    // Slot 16 (StartTask): AJimmySchedule passes 0x12.
+    virtual TBOOL Unk7F1C0EC0(TINT a_iUnk); // slot 16
+    // Slot 17 (UpdateTask).
+    virtual void Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
 
-    // Registers the schedules allowed to interrupt a_eSchedule; the game's
-    // derived schedules use it for the custom interrupts in their
-    // constructor. The code is fn_7F1C17FC.
-    void Unk7F1C17FC(TINT a_eSchedule, const TINT *a_pSchedules, TINT a_iNumSchedules) __asm__("fn_7F1C17FC");
-    void Unk7F1C1A70(TFLOAT a_fDeltaTime) __asm__("fn_7F1C1A70");
-    TINT Unk7F1C1D20() __asm__("fn_7F1C1D20");
+    // Registers the schedules allowed to interrupt a_eSchedule
+    // (AppendCustomInterruptToSchedule); the game's derived schedules use it
+    // for the custom interrupts in their constructor.
+    void Unk7F1C17FC(TINT a_eSchedule, const TINT *a_pSchedules, TINT a_iNumSchedules);
+    // Follows the navigator: finishes or fails the task when it stops, and
+    // tells the owner when its moving state changes.
+    void Unk7F1C1A70(TFLOAT a_fDeltaTime);
+    // The owner's state for the current move: 0x14 on the ground (flag 4 of
+    // the owner's 0x84), else 1.
+    TINT Unk7F1C1D20();
 
     TUnk7F1C2810 *m_pUnk18; // 0x18: the schedule manager (fn_7F1C2810)
-    TINT m_iUnk1C;          // 0x1C
+    TINT m_iUnk1C;          // 0x1C: TTRUE while a schedule runs
     class AAIBehaviour *m_pUnk20; // 0x20: the behaviour that runs this schedule
-    void *m_pUnk24;         // 0x24: the navigator used by ASanyEscortSchedule
-    TUINT8 m_aUnk28[0x18];  // 0x28..0x3F
+    class AAINavigator *m_pUnk24; // 0x24: the owner's navigator
+    CustomInterruptMap m_oCustomInterrupts; // 0x28
 };
 
 #endif

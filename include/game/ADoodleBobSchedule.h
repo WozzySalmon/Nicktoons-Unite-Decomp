@@ -15,7 +15,7 @@ struct TUnk801278F0 {
 };
 
 // DoodleBob's AI schedule (0x40 bytes). tools/vtdecl.py against
-// lbl_80098010 (AAISchedule) shows that only slots 11, 16 and 17 differ;
+// _vt.11AAISchedule shows that only slots 11, 16 and 17 differ;
 // the other slots and all the data come from AAISchedule. The code is in
 // game/ADoodleBobSchedule.cpp.
 class ADoodleBobSchedule : public AAISchedule {

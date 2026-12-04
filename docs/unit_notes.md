@@ -13234,3 +13234,45 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
 - fn_7F05BF24 (the model's world translation into r4) is declared here as a
   free function: AModelInstance.h has it with no argument for
   AProjectileAirBlastVortex, and two members can't share the label.
+
+## game/AAISchedule.cpp (was Unk7F1C01DC, Matching)
+
+- AAISchedule (0x40, OpenToshi's AAISchedule in an older form) and its pure
+  base AAISchedulePure. The custom interrupts at 0x28 are a
+  `T2Map<TINT, AAIScheduleInterruptList<CustomInterrupt, 10>,
+  AAIScheduleComparator>`; its 12 template members (fn_7F1C1D8C-fn_7F1C2154)
+  are explicit specializations, declared at the top and defined at the end in
+  the game's order.
+- AAIBehaviour's slot 34 takes a third argument (`TBOOL a_bFailed`), so the
+  three overrides are now `...iii`. AAINavigator got `GetResult()` and
+  `GetMoveType()`; TUnk7F1C2810 got `GetCurrentTask()`, `GetSchedule()` and
+  `GetRecord()`. AEnemy got `Unk7F0BE44C()` (fn_7F0BE44C, a member: it reads
+  `this+0x3F4`).
+- The derived schedules' own `Unk7F1C17FC` declarations (AEnemySchedule,
+  AGoddardISDSchedule) are gone; they use the base member.
+  AEnemySchedule::Unk7F0C591C casts its `const void *` to `const TINT *`.
+- Matching shapes:
+  - The "task timed out" test can't be an inline `TBOOL` function: GCC
+    keeps its result in a register (`li rX,0/1` + `cmpwi`). It is written out
+    at each use, and the task time is read through `Unk7F0E8438()` (a call
+    result is loaded before the right-hand side's null test; `m_fUnkC` read
+    directly is loaded after).
+  - Case 6 calls `IsNearEndGoal` before testing the timeout (`TBOOL bNear =`
+    first, then `if (bTimedOut || bNear)`).
+  - UpdateTask's switch bodies are in the order 6, 5 (falls into 4), 4, 15,
+    9, 10, 11, 12-14, 0-2/7.
+  - StartTask: cases 0 and 1 are two copies of the same body (the original
+    tests 0 and 1 with `beq` each; `case 0: case 1:` gives a range test); the
+    1.0 constant is a `const TFLOAT` declared before the first call; the goal
+    vector is used through a `TVector4 &` local.
+  - Unk7F1C1D20: `case 0: break;` and `case 1: ... return 1;` before the
+    final `return 1`.
+  - Unk7F1C1548 keeps the task table in a local before calling
+    `m_pUnk18->Unk7F1C28BC`; Unk7F1C17FC stores the pointer then the count.
+  - The AEnemy test in case 12-14 needs `if (IsA) { ANTWorldEntity &rOwner =
+    ...; if (static_cast<AEnemy &>(rOwner).Unk7F0BE44C()) ... }` (a nested
+    `if` with the reference declared inside: no null test, and m_pUnk0C is
+    reloaded).
+- The extra declarations shift GCC's numbering of function-local statics in
+  units that include these headers (AGhostPirate's `s_aColours.954` now
+  compiles as `.975`): only an UNVERIFIED in fncmp, not a code change.

@@ -50,6 +50,9 @@ public:
 
     // The schedule reads the state word at 0x18 as an integer (1 or 2).
     TINT GetStateUnk18() const { return (TINT)m_eState; }
+    // AAISchedule reads the result and the current goal's move type.
+    RESULT GetResult() const { return m_eResult; }
+    TINT GetMoveType() const { return m_CurrentGoal.m_eMoveType; }
 
     static AConsoleVar cvShowWaypoints;
     static AConsoleVar cvShowSteering;

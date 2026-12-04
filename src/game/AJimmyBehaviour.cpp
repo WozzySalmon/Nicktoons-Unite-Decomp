@@ -41,7 +41,7 @@ TBOOL AJimmyBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
     return APlayerBehaviour::Unk7F1B9C20(a_iArg1, a_iArg2);
 }
 
-TBOOL AJimmyBehaviour::Unk7F1B9C28()
+TBOOL AJimmyBehaviour::Unk7F1B9C28(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFailed)
 {
     return TFALSE;
 }

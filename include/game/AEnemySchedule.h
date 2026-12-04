@@ -11,7 +11,7 @@ class AEnemyBehaviour;
 // Placeholder for AEnemySchedule, for the derived schedules. Only what the
 // schedules' code shows is declared. AAISchedule comes from AAISchedule.h;
 // the slots below are the ones whose function differs from its vtable
-// lbl_80098010 (tools/vtdecl.py against _vt.14AEnemySchedule), with the
+// _vt.11AAISchedule (tools/vtdecl.py against _vt.14AEnemySchedule), with the
 // signatures the derived schedules' code proves. The constructor's code is
 // in src/game/Unk7F0C5534.cpp.
 class AEnemySchedule : public AAISchedule {
@@ -53,8 +53,6 @@ public:
     virtual TFLOAT Unk7F0C7648(); // slot 25
     virtual TFLOAT Unk7F0C7654(); // slot 26
 
-    // Registers a task id with the tree at 0x28 and the given table.
-    void Unk7F1C17FC(TINT a_iUnk, const void *a_pUnk, TINT a_iCount) __asm__("fn_7F1C17FC");
     // Registers the enemy's task ids 0x0D-0x17 with the given table.
     void Unk7F0C591C(const void *a_pUnk);
 

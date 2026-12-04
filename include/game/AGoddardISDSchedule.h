@@ -24,9 +24,6 @@ public:
     virtual void Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
     virtual TFLOAT Unk7F0C7600(); // slot 19
 
-    // fn_7F1C17FC adds the table of task ids to the schedule's 0x18 object.
-    void Unk7F1C17FC(TINT a_iUnk, const TINT *a_pTasks, TINT a_iCount) __asm__("fn_7F1C17FC");
-
     // Stand-ins for inline member functions removed by the linker: their
     // float constants are in this unit's .rodata but no retained code uses
     // them.

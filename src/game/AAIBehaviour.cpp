@@ -613,7 +613,7 @@ inline TFLOAT AAIBehaviour::Unk7F1B9C14() { return 5.0f; }
 
 inline TBOOL AAIBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2) { return TFALSE; }
 
-inline TBOOL AAIBehaviour::Unk7F1B9C28() { return TFALSE; }
+inline TBOOL AAIBehaviour::Unk7F1B9C28(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFailed) { return TFALSE; }
 
 inline TINT AAIBehaviour::Unk7F1B9C30() { return 0; }
 

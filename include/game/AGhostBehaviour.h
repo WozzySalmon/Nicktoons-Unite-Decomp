@@ -30,7 +30,7 @@ public:
     virtual void Unk7F1B7760();                     // slot 14
     virtual TFLOAT Unk7F1B9C14();                   // slot 29
     virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2); // slot 33
-    virtual TBOOL Unk7F1B9C28();                    // slot 34
+    virtual TBOOL Unk7F1B9C28(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFailed); // slot 34
     virtual void Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget); // slot 40
     virtual TBOOL Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
     virtual TINT Unk7F0C35EC();                     // slot 61

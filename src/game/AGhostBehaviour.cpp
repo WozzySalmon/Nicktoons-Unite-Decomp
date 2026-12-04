@@ -194,7 +194,7 @@ TBOOL AGhostBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
     return TTRUE;
 }
 
-TBOOL AGhostBehaviour::Unk7F1B9C28() { return TFALSE; }
+TBOOL AGhostBehaviour::Unk7F1B9C28(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFailed) { return TFALSE; }
 
 void AGhostBehaviour::Unk7F0C1E2C(TINT a_iArg1, TINT a_iArg2, TINT a_iArg3)
 {

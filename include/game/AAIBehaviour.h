@@ -96,7 +96,9 @@ public:
     virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2); // slot 33
     // Its own code, fn_7F1B9C28, is `li r3,0; blr`; AJimmyBehaviour's
     // override returns 0 too, so this slot has a TBOOL return value.
-    virtual TBOOL Unk7F1B9C28(); // slot 34
+    // AAISchedule passes the schedule, the task and TTRUE when the task
+    // failed (TFALSE when it finished).
+    virtual TBOOL Unk7F1B9C28(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFailed); // slot 34
     // Slot 35: a_pSender is an object (APlayerBehaviour tests it for
     // ANTCharEntity), a_iId an event id (the overrides test it with
     // fn_7F07768C or fn_7F077700), and AEnemyBehaviour reads a vector from

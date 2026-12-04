@@ -59,6 +59,13 @@ struct TUnk7F1C2810 {
         return m_fUnkC;
     }
 
+    // The current task's id (-1 with no schedule).
+    TINT GetCurrentTask() const { return m_pUnk4 != TNULL ? (*m_pUnk4)[m_iUnk0].m_iUnk0 : -1; }
+    // The current schedule's id (-1 with none).
+    TINT GetSchedule() const { return m_pUnk4 != TNULL ? m_iUnk8 : -1; }
+    // The current schedule's record (TUnk7F1C27E4Record's layout).
+    const TINT *GetRecord() const { return (const TINT *)m_pUnk4; }
+
     // Updates the current task's time from the task-pair table.
     void Unk7F1C28E8() __asm__("fn_7F1C28E8");
     void Unk7F1C2854() __asm__("fn_7F1C2854");

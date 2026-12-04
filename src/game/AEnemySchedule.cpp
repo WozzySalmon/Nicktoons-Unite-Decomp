@@ -81,7 +81,7 @@ void AEnemySchedule::DeinitialiseClass() {}
 void AEnemySchedule::Unk7F0C591C(const void *a_pUnk)
 {
     for (TINT i = 0xD; i <= 0x17; i++)
-        Unk7F1C17FC(i, a_pUnk, 1);
+        Unk7F1C17FC(i, (const TINT *)a_pUnk, 1);
 }
 
 void AEnemySchedule::Unk8()

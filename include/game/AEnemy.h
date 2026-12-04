@@ -34,6 +34,8 @@ class AEnemy : public TStubBaseNode10, public ANTCharEntity, public TUnk7F13ED24
 
 public:
     void Unk7F0BE428() __asm__("fn_7F0BE428");
+    // Asks the object at 0x3F4 (fn_7F0C4FDC) for a flag.
+    TBOOL Unk7F0BE44C() __asm__("fn_7F0BE44C");
     TBOOL Unk7F0BFD58(TVector4 *a_pOut) __asm__("fn_7F0BFD58");
     AEnemy(const TPString8 &a_rName) __asm__("fn_7F0BC9DC");
     virtual ~AEnemy(); // slot 1
