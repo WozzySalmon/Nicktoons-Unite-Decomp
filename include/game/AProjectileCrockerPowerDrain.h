@@ -1,0 +1,66 @@
+#ifndef GAME_APROJECTILECROCKERPOWERDRAIN_H
+#define GAME_APROJECTILECROCKERPOWERDRAIN_H
+
+#include "game/AProjectile.h"
+#include "game/AModelInstance.h"
+#include "game/TUnk7F1E6E18.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TRef.h"
+
+class ANTWorldEntity;
+class APlayerEntity;
+class AParticle;
+class AParticleSystemGeneric;
+
+// A 0x140-byte projectile named by the unit's string: Crocker's power-drain
+// missile ("crocker_missile"). It flies and steers until it hits something
+// or its time runs out (state 1), then grows two "fx_spawnring" rings where
+// it landed, hurts the players on the ground near it and starts a burst
+// effect (state 2), and removes itself once the rings have faded and the
+// burst is over (state 3). The code is in
+// src/game/AProjectileCrockerPowerDrain.cpp. The virtual functions keep
+// AProjectile's slot names; the others keep their addresses' names.
+class AProjectileCrockerPowerDrain : public AProjectile {
+    TDECLARE_CLASS();
+
+public:
+    AProjectileCrockerPowerDrain();
+    virtual ~AProjectileCrockerPowerDrain();
+
+    virtual void Unk03(TFLOAT a_fDeltaTime);
+    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Unk06();
+    virtual void Unk07();
+
+    // Stops the trail and glow effects.
+    void Unk7F16F2D0();
+    // Grows ring a_iIndex and fades it out.
+    void Unk7F16F350(TFLOAT a_fDeltaTime, TINT a_iIndex);
+    // Hits the players standing on the ground near the projectile.
+    void Unk7F16F424();
+    // Steers the velocity towards m_vUnk130 in the model's own axes.
+    void Unk7F16F560(TFLOAT a_fDeltaTime);
+    // Sets the velocity and the direction it steers towards.
+    void Unk7F16F818(const TVector4 &a_rVelocity);
+
+    TINT m_iState;                   // 0x40: 1 flying, 2 and 3 after the hit
+    ANTWorldEntity *m_pOwner;        // 0x44: the entity that fired it
+    APlayerEntity *m_pHitPlayer;     // 0x48: the player it hit
+    AParticleSystemGeneric *m_pUnk4C; // 0x4C: the hit's effect
+    AParticleSystemGeneric *m_pUnk50; // 0x50: the trail
+    AParticle *m_pUnk54;             // 0x54: the glow particle
+    TRef<AModelInstance> m_oModel;   // 0x58: "crocker_missile"
+    TINT m_iStarBone;                // 0x5C: the model's "ch_locator_star"
+    TFLOAT m_fTime;                  // 0x60
+    TUINT8 m_aUnk64[0xC];            // 0x64..0x6F
+    TUnk7F1E6E18 m_oBurst;           // 0x70
+    TUINT8 m_aUnkC4[0xC];            // 0xC4..0xCF
+    TMatrix44 m_oHitMatrix;          // 0xD0: the hit effect's particle reads it
+    TRef<AModelInstance> m_aRings[2]; // 0x110: "fx_spawnring"
+    TFLOAT m_afRingTimes[2];         // 0x118: fade-out times
+    TFLOAT m_afRingScales[2];        // 0x120
+    TUINT8 m_aUnk128[0x8];           // 0x128..0x12F
+    TVector4 m_vUnk130;              // 0x130: the direction it steers towards
+};
+
+#endif

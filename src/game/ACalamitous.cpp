@@ -89,7 +89,8 @@ extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
 TFLOAT Unk7F3115AC(TFLOAT a_fY, TFLOAT a_fX) __asm__("fn_7F3115AC");
-void Unk7F16F818(TUnk7F16D7CC *a_pShot, const TVector4 &a_rVelocity) __asm__("fn_7F16F818");
+// AProjectileCrockerPowerDrain::Unk7F16F818 (sets the missile's velocity).
+void Unk7F16F818(TUnk7F16D7CC *a_pShot, const TVector4 &a_rVelocity) __asm__("Unk7F16F818__28AProjectileCrockerPowerDrainRC8TVector4");
 void Unk7F05BF24(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
 TBOOL Unk7F0776EC(TINT a_iUnk) __asm__("fn_7F0776EC");
 TINT Unk7F0768D4(TINT a_iUnk) __asm__("fn_7F0768D4");

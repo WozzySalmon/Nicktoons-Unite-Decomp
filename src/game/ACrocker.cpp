@@ -953,7 +953,8 @@ TBOOL ACrocker::Unk7F10F14C() const { return m_fUnk660 >= 40.0f; }
 void ACrocker::Unk7F10F16C(TFLOAT a_fValue) { m_fUnk66C = a_fValue; }
 TBOOL ACrocker::Unk7F10F174() const { return m_fUnk66C <= 0.0f; }
 
-void Unk7F16F818(TUnk7F16D7CC *a_pShot, const TVector4 &a_rVelocity) __asm__("fn_7F16F818");
+// AProjectileCrockerPowerDrain::Unk7F16F818 (sets the missile's velocity).
+void Unk7F16F818(TUnk7F16D7CC *a_pShot, const TVector4 &a_rVelocity) __asm__("Unk7F16F818__28AProjectileCrockerPowerDrainRC8TVector4");
 
 // Fires a missile from the wand in a_iHand (0 or 1) along the strafe
 // direction, curving it sideways.

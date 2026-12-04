@@ -2245,10 +2245,12 @@ game/Unk7F16C7F8.cpp:
 	.vmtext     start:0x7F16C7F8 end:0x7F16E12C
 	.ctors      start:0x7F314DBC end:0x7F314DC0
 
-game/Unk7F16E12C.cpp:
+game/AProjectileCrockerPowerDrain.cpp:
 	.vmtext     start:0x7F16E12C end:0x7F16F954
 	.ctors      start:0x7F314DC0 end:0x7F314DC4
 	.dtors      start:0x7F3156A0 end:0x7F3156A4
+	.rodata     start:0x80089FD8 end:0x8008A178
+	.bss        start:0x8012B540 end:0x8012B570
 
 game/AProjectileCrockerSeekerMissile.cpp:
 	.vmtext     start:0x7F16F954 end:0x7F17031C
