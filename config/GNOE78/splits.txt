@@ -3379,10 +3379,12 @@ game/ASBL1BoulderChaseState.cpp:
 	.rodata     start:0x800A2940 end:0x800A2B28
 	.bss        start:0x8012D4D8 end:0x8012D508
 
-game/Unk7F2017A8.cpp:
+game/ASBL1RebelFindingState.cpp:
 	.vmtext     start:0x7F2017A8 end:0x7F201FD8
 	.ctors      start:0x7F315014 end:0x7F315018
 	.dtors      start:0x7F3158C4 end:0x7F3158C8
+	.rodata     start:0x800A2B28 end:0x800A2CA0
+	.bss        start:0x8012D508 end:0x8012D538
 
 game/ASBL1SandyEscortState.cpp:
 	.vmtext     start:0x7F201FD8 end:0x7F202744

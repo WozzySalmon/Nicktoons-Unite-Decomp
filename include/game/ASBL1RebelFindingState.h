@@ -2,15 +2,39 @@
 #define GAME_ASBL1REBELFINDINGSTATE_H
 
 #include "game/AMiniGameState.h"
+#include "toshi/T2DynamicVector.h"
 
-// Placeholder for the 0xFC-byte mini-game state whose unit
-// (game/Unk7F2017A8.cpp) is still a stub: only its constructor is used here.
+class ABikiniBottomRebelEntity;
+
+// A mini-game state (0xFC bytes): when it is inserted it collects every
+// ABikiniBottomRebelEntity in the level and shows how many there are (text
+// 0xBF); once each one's word at 0x2F0 is set it shows text 0xC2, waits four
+// seconds and ends. The code is in src/game/ASBL1RebelFindingState.cpp.
 class ASBL1RebelFindingState : public AMiniGameState {
-public:
-    ASBL1RebelFindingState() __asm__("fn_7F201818");
-    virtual TBOOL Unk27(TFLOAT a_fDeltaTime) __asm__("fn_7F201918");
+    TDECLARE_CLASS();
 
-    TUINT8 m_aUnk5C[0xFC - 0x5C];
+public:
+    ASBL1RebelFindingState();
+    virtual ~ASBL1RebelFindingState();
+
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+    virtual TBOOL Unk27(TFLOAT a_fDeltaTime);
+
+    void Unk7F201B60();
+    // TTRUE once every rebel's m_iUnk2F0 is set.
+    TBOOL Unk7F201B6C();
+    void Unk7F201BD8();
+    void Unk7F201C00();
+    void Unk7F201C7C(TFLOAT a_fDeltaTime);
+    // Stops every other mini-game state of the owner (as
+    // ASBL1SandyEscortState does in its update).
+    void Unk7F201CE0();
+
+    TINT m_iState;                                       // 0x5C: 0 to 3
+    T2DynamicVector<ABikiniBottomRebelEntity *> m_vecRebels; // 0x60
+    TFLOAT m_fTimer;                                     // 0x78
+    TWCHAR m_wszText[0x40];                              // 0x7C
 };
 
 #endif

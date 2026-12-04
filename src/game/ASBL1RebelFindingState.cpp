@@ -1,0 +1,138 @@
+// Unit 0x7F2017A8-0x7F201FD8 (was game/Unk7F2017A8.cpp): ASBL1RebelFindingState
+// (include/game/ASBL1RebelFindingState.h).
+#include <new>
+// TRenderName.h's "[ERROR]" string follows "bad_alloc" in this unit's .rodata.
+#include "toshi/TRenderName.h"
+#include "toshi/T2GlobalAllocator.h"
+#include "toshi/T2Locale.h"
+#include "toshi/T2SList.h"
+#include "toshi/PPropertyReader.h"
+#include "game/ASBL1RebelFindingState.h"
+#include "game/ABikiniBottomRebelEntity.h"
+#include "game/ANTEntityManager.h"
+#include "game/TUnk80195D08.h"
+#include "game/TUnk80195958.h"
+#include "game/TUnk801959B8.h"
+#include "game/TUnk8019565C.h"
+
+extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
+
+// game/Unk7F0123BC.cpp: formats locale text a_iText with one argument.
+void FormatTags(TWCHAR *a_wszOutString, TINT a_iOutSize, TINT a_iText, const PPropertyValue &a_rcArg1)
+    __asm__("fn_7F0124B0");
+
+TDEFINE_CLASS(ASBL1RebelFindingState, AMiniGameState, 0x10000, 4);
+
+ASBL1RebelFindingState::ASBL1RebelFindingState()
+    : m_iState(4), m_vecRebels(&lbl_80197624, 4, 4)
+{
+    m_fTimer = 0.0f;
+    Unk7F201B60();
+}
+
+ASBL1RebelFindingState::~ASBL1RebelFindingState()
+{
+}
+
+void ASBL1RebelFindingState::OnInsertion()
+{
+    TUnk80195D08::ms_pSingleton->m_iUnk14 = 0;
+    TUnk80195D08::ms_pSingleton->Unk7F1C50C4();
+    TUnk80195958::ms_pSingleton->m_pUnk60->Show();
+    TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01AEE8();
+    TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01A8DC(1);
+
+    T2SList<ANTWorldEntity>::Iterator it = ANTEntityManager::ms_pSingleton->m_oEntities.Begin();
+    T2SList<ANTWorldEntity>::Iterator end = ANTEntityManager::ms_pSingleton->m_oEntities.End();
+    for (; it != end; it++) {
+        ANTWorldEntity *pEntity = it;
+        TClass *pClass = &ABikiniBottomRebelEntity::ms_oClass;
+        if (pEntity->GetClass()->IsA(pClass)) {
+            ABikiniBottomRebelEntity *pRebel = (ABikiniBottomRebelEntity *)(ANTWorldEntity *)it;
+            m_vecRebels.PushBack(pRebel);
+        }
+    }
+
+    FormatTags(m_wszText, 0x40, 0xBF, PPropertyValue(m_vecRebels.Size()));
+    ShowMessage(m_wszText, TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk58, 400);
+    AMiniGameState::OnInsertion();
+}
+
+void ASBL1RebelFindingState::OnRemoval()
+{
+    AMiniGameState::OnRemoval();
+}
+
+TBOOL ASBL1RebelFindingState::Unk27(TFLOAT a_fDeltaTime)
+{
+    switch (m_iState) {
+    case 0:
+        Unk7F201BD8();
+        break;
+    case 1:
+        if (Unk7F201B6C() == TTRUE)
+            Unk7F201C00();
+        break;
+    case 2:
+        break;
+    case 3:
+        Unk7F201C7C(a_fDeltaTime);
+        return TFALSE;
+    case 4:
+        // The state the constructor sets before resetting it to 0.
+        break;
+    }
+    return TTRUE;
+}
+
+void ASBL1RebelFindingState::Unk7F201B60()
+{
+    m_iState = 0;
+}
+
+TBOOL ASBL1RebelFindingState::Unk7F201B6C()
+{
+    for (TINT i = 0; i < m_vecRebels.Size(); i++) {
+        if (m_vecRebels.At(i)->m_iUnk2F0 == 0)
+            return TFALSE;
+    }
+    return TTRUE;
+}
+
+void ASBL1RebelFindingState::Unk7F201BD8()
+{
+    m_iState = 1;
+    Unk7F201CE0();
+}
+
+void ASBL1RebelFindingState::Unk7F201C00()
+{
+    ShowMessage(T2Locale::ms_pSingleton->GetString(0xC2), TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk58, 400);
+    m_iState = 3;
+    m_fTimer = 4.0f;
+}
+
+void ASBL1RebelFindingState::Unk7F201C7C(TFLOAT a_fDeltaTime)
+{
+    m_fTimer -= a_fDeltaTime;
+    if (!(m_fTimer > 0.0f)) {
+        m_vecRebels.Clear();
+        TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01A8DC(0);
+        m_bUnk58 = TFALSE;
+    }
+}
+
+void ASBL1RebelFindingState::Unk7F201CE0()
+{
+    T2DList<AGameState> &rStates = m_pOwnerState->m_ChildStates;
+    T2DList<AGameState>::Iterator it, itEnd;
+    if (!rStates.IsEmpty()) {
+        for (it = rStates.Begin(), itEnd = rStates.End(); it != itEnd; it++) {
+            if (((AGameState *)it)->GetClass()->IsA(&AMiniGameState::ms_oClass)) {
+                AGameState *pState = it;
+                if (pState != this)
+                    ((AMiniGameState *)pState)->m_bUnk58 = TFALSE;
+            }
+        }
+    }
+}
