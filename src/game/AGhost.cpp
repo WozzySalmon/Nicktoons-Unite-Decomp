@@ -79,7 +79,7 @@ TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 
 // The flag word at 0x3D4 is reached through a reference (`lwzu`), and the
 // test after the toggle is materialised as a boolean.
-static inline void ToggleFlag(TUINT *a_pFlags, TUINT a_uiBit)
+static inline void ToggleFlag(TUINT32 *a_pFlags, TUINT a_uiBit)
 {
     if (*a_pFlags & a_uiBit)
         *a_pFlags &= ~a_uiBit;
@@ -87,7 +87,7 @@ static inline void ToggleFlag(TUINT *a_pFlags, TUINT a_uiBit)
         *a_pFlags |= a_uiBit;
 }
 
-static inline TBOOL IsFlagSet(const TUINT *a_pFlags, TUINT a_uiBit)
+static inline TBOOL IsFlagSet(const TUINT32 *a_pFlags, TUINT a_uiBit)
 {
     return (*a_pFlags & a_uiBit) != 0;
 }
@@ -277,7 +277,7 @@ void AGhost::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
     }
     default:
         AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
-        TUINT *pFlags = &m_uiUnk3D4;
+        TUINT32 *pFlags = &m_oUnk3D4.m_Values[0];
         ToggleFlag(pFlags, 1);
         if (!IsFlagSet(pFlags, 1)) {
             Unk7F0D9034();
@@ -521,7 +521,7 @@ void AGhost::Unk7F0D7B20(TINT a_iUnk)
         rComponents.m_pMotor->Unk37(0);
         TClass *pClass = &AZombieBase::ms_oClass;
         if (pTarget->GetClass()->IsA(pClass)) {
-            Unk7F1A54C0(pTarget, pChar);
+            static_cast<AZombieBase *>(pTarget)->Unk7F1A54C0(pChar);
             pTarget->Unk7F084810(2, -1.0f);
             rComponents.m_pBehaviour->Unk7F1B7760();
         }

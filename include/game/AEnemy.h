@@ -5,6 +5,7 @@ class AAnimationBreakpoint;
 #include "game/ANTCharEntity.h"
 #include "game/TUnk7F13ED24.h"
 #include "toshi/TDList.h"
+#include "toshi/TBitField.h"
 
 class TPString8;
 class AEnemyTrigger;
@@ -134,10 +135,12 @@ public:
     TINT m_iUnk3BC;                 // 0x3BC: cleared by Unk7F0C70A8
     // 0x3C0: slot 46 (AEnemy's and APlankton's) stores the model's forward
     // axis here, scaled. (ADeathZone and AGiantClamBehaviour reach 0x3C4 from
-    // the ANTCharEntity part at 0x10, so that is m_uiUnk3D4.)
+    // the ANTCharEntity part at 0x10, so that is m_oUnk3D4.)
     TVector4 m_vUnk3C0;
     TINT m_iUnk3D0;                // 0x3D0: Jack checks it in slot 11
-    TUINT m_uiUnk3D4;        // 0x3D4: bit 3 disables AGiantClamBehaviour's target checks; ADeathZone sets bit 2
+    // 0x3D4: bit 3 disables AGiantClamBehaviour's target checks; ADeathZone
+    // sets bit 2; AZombieBase sets bit 7 on its ghosts with Set (`lwzx`).
+    TBitField<32> m_oUnk3D4;
     TINT m_iUnk3D8;          // 0x3D8: cleared by AGhostRat's slot 46
     TINT m_iUnk3DC;          // 0x3DC: cleared by AGhostRat's slot 46
     TINT m_iUnk3E0;         // 0x3E0: the third value the enemy pool's spawn function sets

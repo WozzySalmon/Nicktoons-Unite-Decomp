@@ -136,7 +136,7 @@ TUnk7F0C4380 *TUnk80195AE0::Unk7F0C4380(TINT a_iType, const TVector4 &a_rVec, co
         T2DList<TUnk7F0C4D4C>::Iterator it;
         for (it = m_aoUnkDC[a_iType].Begin(); it != m_aoUnkDC[a_iType].End(); it++) {
             AEnemy *pOut = it->m_pUnk08;
-            if ((pOut->m_uiUnk3D4 & 0x40) != 0 && pOut->m_pUnk3F0 != TNULL) {
+            if ((pOut->m_oUnk3D4.m_Values[0] & 0x40) != 0 && pOut->m_pUnk3F0 != TNULL) {
                 pOut->m_pUnk3F0->Unk7F0C7E1C(pOut);
                 TUnk7F0C4D4C *pNode = it;
                 pNode->Remove();
@@ -298,7 +298,7 @@ void TUnk80195AE0::Unk7F0C404C(TINT a_iKey, TINT a_iCount)
             pNode->m_pUnk08 = static_cast<AEnemy *>(pEntity);
             pNode->m_pUnk08->Unk7F0BCCC0(0);
             pNode->m_pUnk08->Unk7F0823C4(0);
-            pNode->m_pUnk08->m_uiUnk3D4 |= 0x80;
+            pNode->m_pUnk08->m_oUnk3D4.m_Values[0] |= 0x80;
             ANTEntityManager::ms_pSingleton->Unk7F080878(pNode->m_pUnk08);
             m_aoUnk04[a_iKey].PushBack(pNode);
         }

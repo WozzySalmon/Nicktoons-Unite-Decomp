@@ -313,7 +313,7 @@ void AEnemySchedule::Unk7F1C0B78(TINT a_iUnk)
         break;
     }
     GetEnemy()->Unk7F0BE428();
-    if (GetEnemy()->m_uiUnk3D4 & 8) {
+    if (GetEnemy()->m_oUnk3D4.m_Values[0] & 8) {
         m_iUnk1C = 0;
         TINT iTask = m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1;
         Unk7F0C59F8()->Unk7F1B9C20(iTask, 1);

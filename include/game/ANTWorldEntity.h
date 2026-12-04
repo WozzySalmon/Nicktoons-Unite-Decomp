@@ -251,7 +251,16 @@ public:
     TPString8 m_strUnkB4;          // 0xB4
     // 0xB8: flag bits (bit 6 is set/cleared by AGiantClamSchedule). A signed
     // byte: clearing a bit (`&= ~0x20`) then gives the original's `rlwinm`.
+    // Clearing bit 0 with an unsigned mask (`&= ~1u`) gives the original's
+    // `rlwinm 24,30`; `&= 0xFE` gives `clrrwi` (AZombieBase, AJellyFish).
     TINT8 m_ucUnkB8;
+    // Clears bit 6 (0x40) of m_ucUnkB8. A member: called through a derived
+    // pointer, the base adjustment is a separate `addi` (AZombieBase).
+    void ClearUnkB8Bit6() TSTRIPPED;
+    // Sets the state at 0x88 with its time, the time at 0x8C to 0 and
+    // clears bit 0 of m_ucUnkB8. Inline: AZombieBase's slot 25 keeps the
+    // state in r4 only through it.
+    void SetUnk88(TINT a_iState, TFLOAT a_fTime) TSTRIPPED;
     TUINT8 m_aUnkB9[0x3];           // 0xB9..0xBB
     TUnk7F0247A4 *m_pUnkBCList;     // 0xBC: second effect list
     TUnk7F0247A4 *m_pUnkC0List;     // 0xC0: third effect list
@@ -259,5 +268,18 @@ public:
     TUINT8 m_aUnkC8[0x4];           // 0xC8..0xCB
     void *m_pUnkCC;                 // 0xCC: AEnemyBoss clears the pointer; the static mesh keeps a state word here
 };
+
+inline void ANTWorldEntity::ClearUnkB8Bit6()
+{
+    m_ucUnkB8 &= ~0x40;
+}
+
+inline void ANTWorldEntity::SetUnk88(TINT a_iState, TFLOAT a_fTime)
+{
+    m_iUnk88 = a_iState;
+    m_fUnk8C = 0.0f;
+    m_fUnk90 = a_fTime;
+    m_ucUnkB8 &= ~1u;
+}
 
 #endif

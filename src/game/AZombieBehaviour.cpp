@@ -33,8 +33,8 @@ void AZombieBehaviour::Unk7F1B7760()
         if (((AZombieBase *)m_pUnk0C)->Unk7F084624() == 3)
             m_fUnk18 = 0.2f;
         Unk7F1B8028();
-        TBOOL bBusy = ((AZombieBase *)m_pUnk0C)->m_iUnk2F4 != -1 ||
-                      ((AZombieBase *)m_pUnk0C)->m_iUnk2F0 != 0;
+        TBOOL bBusy = ((AZombieBase *)m_pUnk0C)->m_oSpawn.m_iType != -1 ||
+                      ((AZombieBase *)m_pUnk0C)->m_pGhost != TNULL;
         TINT iUnk;
         if (bBusy)
             iUnk = Unk7F1A696C();
@@ -133,7 +133,7 @@ TINT AZombieBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
         break;
     case 0x4: {
         AZombieBase *pZombie = Unk7F1A67DC();
-        TBOOL bBusy = pZombie->m_iUnk2F4 != -1 || pZombie->m_iUnk2F0 != 0;
+        TBOOL bBusy = pZombie->m_oSpawn.m_iType != -1 || pZombie->m_pGhost != TNULL;
         if (bBusy) {
             iState = 0;
         } else {
@@ -178,7 +178,7 @@ TUnk7F0AEBDCNode *AZombieBehaviour::Unk7F1B9C6C()
 TINT AZombieBehaviour::Unk7F1B833C(ANTCharEntity *a_pEntity)
 {
     AZombieBase *pOwner = Unk7F1A67DC();
-    TBOOL bBusy = pOwner->m_iUnk2F4 != -1 || pOwner->m_iUnk2F0 != 0;
+    TBOOL bBusy = pOwner->m_oSpawn.m_iType != -1 || pOwner->m_pGhost != TNULL;
     TObject *pObject = static_cast<TObject *>(a_pEntity);
     TClass *pClass;
     if (bBusy) {

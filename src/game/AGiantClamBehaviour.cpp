@@ -85,7 +85,7 @@ void AGiantClamBehaviour::Unk7F1B7760()
 
     TINT iSchedule = 0x3F;
     TBOOL bSkipChecks = TTRUE;
-    if ((pOwner->m_uiUnk3D4 & 8) == 0)
+    if ((pOwner->m_oUnk3D4.m_Values[0] & 8) == 0)
         bSkipChecks = TFALSE;
     if (bSkipChecks == TFALSE) {
         if (Unk7F1B9338() != TNULL) {

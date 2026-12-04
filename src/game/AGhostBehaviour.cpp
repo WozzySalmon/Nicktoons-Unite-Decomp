@@ -76,7 +76,7 @@ void AGhostBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
         if (m_pUnk124 != TNULL) {
             ((TObject *)m_pUnk124)->Delete();
             if (((TObject *)m_pUnk124)->GetClass()->IsA(&AZombieBase::ms_oClass) == TTRUE)
-                Unk7F1A63CC(m_pUnk124, m_pUnk0C);
+                ((AZombieBase *)m_pUnk124)->Unk7F1A63CC((ANTCharEntity *)m_pUnk0C);
         }
         AAnimatableObject *pAnim = static_cast<ANTWorldEntityAnimated *>(Unk7F0D9640())->m_pAnimD0;
         {
@@ -391,7 +391,7 @@ TINT AGhostBehaviour::Unk7F0DA7B8()
 void AGhostBehaviour::Unk7F0DAAB0()
 {
     if (m_iUnk120 == 0) {
-        Unk7F1A63CC(m_pUnk124, m_pUnk0C);
+        ((AZombieBase *)m_pUnk124)->Unk7F1A63CC((ANTCharEntity *)m_pUnk0C);
         static_cast<AGhost *>(Unk7F0D9640())->m_pUnk42C = m_pUnk124;
         ((ANTWorldEntity *)m_pUnk124)->m_oComponents.m_pMotor->Unk37(0);
     }
@@ -405,7 +405,7 @@ TBOOL AGhostBehaviour::Unk7F0DAB34(void *a_pEntity)
     TBOOL bResult = TFALSE;
     if (((ANTWorldEntity *)a_pEntity)->GetClass()->IsA(&AZombieBase::ms_oClass) != 0) {
         m_iUnk120 = 0;
-        Unk7F1A54C0(a_pEntity, m_pUnk0C);
+        ((AZombieBase *)a_pEntity)->Unk7F1A54C0((ANTCharEntity *)m_pUnk0C);
         bResult = TTRUE;
     }
     return bResult;
@@ -421,9 +421,9 @@ TBOOL AGhostBehaviour::Unk7F0DABB8(void *a_pEntity)
         AZombieBase *pGhost = static_cast<AZombieBase *>((ANTWorldEntity *)a_pEntity);
         if (!(pGhost->m_fUnk2EC > 0.0f)) {
             TBOOL bBusy = TFALSE;
-            if (pGhost->m_iUnk2F4 != -1 || pGhost->m_iUnk2F0 != 0)
+            if (pGhost->m_oSpawn.m_iType != -1 || pGhost->m_pGhost != TNULL)
                 bBusy = TTRUE;
-            if (bBusy == TFALSE && Unk7F1A6350(a_pEntity, m_pUnk0C) != 0)
+            if (bBusy == TFALSE && ((AZombieBase *)a_pEntity)->Unk7F1A6350((ANTCharEntity *)m_pUnk0C) != 0)
                 bResult = TTRUE;
         }
         return bResult;

@@ -357,7 +357,7 @@ void ADoomsdayTrooper::Unk7F0CF434()
 
 void ADoomsdayTrooper::Unk7F0CF504()
 {
-    if ((m_uiUnk3D4 & 8) != 0)
+    if ((m_oUnk3D4.m_Values[0] & 8) != 0)
         return;
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     ANTWorldEntity *pTarget = pChar->m_iUnk2B4 == 0

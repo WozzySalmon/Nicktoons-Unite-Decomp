@@ -65,9 +65,6 @@ inline TFLOAT AGhostBehaviour::Unk7F0C35F4() { return 1.3f; }
 
 // Functions of other units, called by this one (their names are their
 // addresses until their own code is decompiled).
-void Unk7F1A63CC(void *a_pTarget, void *a_pOwner) __asm__("fn_7F1A63CC");
-void Unk7F1A54C0(void *a_pTarget, void *a_pOwner) __asm__("fn_7F1A54C0");
-TBOOL Unk7F1A6350(void *a_pTarget, void *a_pOwner) __asm__("fn_7F1A6350");
 void *Unk7F0C1308(TINT a_iUnk) __asm__("fn_7F0C1308");
 
 #endif

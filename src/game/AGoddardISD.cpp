@@ -339,7 +339,7 @@ void AGoddardISD::Unk7F0E9C18(TINT a_iUnk)
 
 void AGoddardISD::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
 {
-    TBOOL bNoTargetChecks = (m_uiUnk3D4 & 8) != 0;
+    TBOOL bNoTargetChecks = (m_oUnk3D4.m_Values[0] & 8) != 0;
     if (bNoTargetChecks != 0) {
         TBOOL bValid = this->AEnemy::Unk7F0BDF80() != 0;
         if (bValid != 0) {

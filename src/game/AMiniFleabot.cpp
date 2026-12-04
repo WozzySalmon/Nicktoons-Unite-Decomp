@@ -134,7 +134,7 @@ void AMiniFleabot::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (m_iUnk400 != 0 && m_oUnk420.m_iUnk3C != 0)
         Unk7F0FB6CC(a_fDeltaTime);
 
-    if (IsFlagSet(m_uiUnk3D4, 8) && m_iUnk400 != 0) {
+    if (IsFlagSet(m_oUnk3D4.m_Values[0], 8) && m_iUnk400 != 0) {
         Unk7F084810(0x63, -1.0f);
         m_oUnk420.m_iUnk3C = 0;
     }

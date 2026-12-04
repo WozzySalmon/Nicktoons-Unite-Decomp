@@ -12,7 +12,7 @@ class TUnk7F069E78;
 
 // A Bikini Bottom rebel (0x410 bytes, 16-byte aligned). Its unit registers
 // the class and holds the overrides listed below; the other virtual slots
-// come from the parent (tools/vtdiff.py against lbl_800545E8).
+// come from the parent (tools/vtdiff.py against _vt.13ANTCharEntity).
 class ABikiniBottomRebelEntity : public AFriendEntity {
     TDECLARE_CLASS();
 

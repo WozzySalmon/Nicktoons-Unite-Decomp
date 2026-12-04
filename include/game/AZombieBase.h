@@ -3,53 +3,122 @@
 class AAnimationBreakpoint;
 
 #include "game/ANTCharEntity.h"
+#include "toshi/TPString8.h"
 
 class AAnimationBreakpointFrame;
+class AGhost;
+class TUnk7F1E5D34;
 
-// AZombieBase (0x340 bytes), the parent of AZombieFemale. Its main vtable is
-// lbl_80092F58; tools/vtdiff.py against ANTCharEntity's lbl_800545E8 gives
-// the overrides below and one new slot, 145. Its unit,
-// game/Unk7F1A43FC.cpp, is still original code: the constructor takes a
-// pooled string (fn_7F1A455C) and the destructor is fn_7F1A4840.
+// The enemy a zombie spawns when its ghost leaves, with its pickups (read
+// from the zombie's level properties).
+struct AZombieBaseSpawn {
+    AZombieBaseSpawn()
+    {
+        m_iType = -1;
+        m_iMaxPickups = m_iMinPickups = 1;
+    }
+
+    TINT m_iType;        // 0x0: the class index (TUnk80195AE0), or -1 for none
+    TINT m_iMinPickups;  // 0x4: "MinPickups"
+    TINT m_iMaxPickups;  // 0x8: "MaxPickups"
+    TINT8 m_cPickupType; // 0xC: "PickupType"
+};
+
+// AZombieBase (0x340 bytes), the parent of the zombies (AZombieMale,
+// AZombieFemale, AZombieFemale2). A ghost can possess it (m_pGhost); it can
+// summon up to four ghosts of its own and, from its level properties, spawn
+// an enemy (m_oSpawn) when a possessing ghost leaves. Its main vtable is
+// _vt.11AZombieBase; tools/vtdiff.py against _vt.13ANTCharEntity
+// gives the overrides below and one new slot, 145. The code is in
+// src/game/AZombieBase.cpp.
 class AZombieBase : public ANTCharEntity {
     TDECLARE_CLASS();
 
 public:
-    AZombieBase(const TPString8 &a_rUnk) __asm__("fn_7F1A455C");
+    TSTRIPPED AZombieBase();
+    // Defined first: the inline virtual functions below call it.
+    TBOOL IsPossessed() const TSTRIPPED;
+
+    AZombieBase(const TPString8 &a_rName);
     virtual ~AZombieBase();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F1A4C74");      // slot 11
-    virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F1A6034"); // slot 25
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime);                                // slot 11
+    virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime);                      // slot 25
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F1A4FF8"); // slot 33
-    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F1A4A0C");      // slot 34
-    virtual void Unk7F084654() __asm__("fn_7F1A4BA4");      // slot 35
-    virtual TINT Unk7F084688() __asm__("fn_7F1A66C4");      // slot 45
-    virtual TBOOL Unk7F0846BC() __asm__("fn_7F1A669C");     // slot 52
-    // The two members used by AZombieSchedule's slot-16 and slot-17
-    // overrides. The code is in this class's unit (fn_7F1A5BB0/5FAC).
+    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties);                   // slot 34
+    virtual void Unk7F084654();                                                   // slot 35
+    virtual TINT Unk7F084688();                                                   // slot 45
+    // TTRUE while a ghost possesses it or it has an enemy to spawn.
+    virtual TBOOL Unk7F0846BC();                                                  // slot 52
+    virtual TFLOAT Unk7F07FA60();                                                 // slot 110
+    virtual TINT Unk7F080484();                                                   // slot 111
+    virtual void Unk7F07C2F0(TINT a_iUnk);                                        // slot 133
+    virtual void *Unk7F079730();                                                  // slot 134
+    virtual void Unk7F0797A4();                                                   // slot 136
+    virtual void Unk7F080534(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
+    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime);                                // slot 141
+    virtual TINT Unk7F1A6650();                                                   // slot 145
+
+    // Reads the first entry of the property list: the enemy to spawn and its
+    // pickups ("MinPickups", "MaxPickups", "Target", "PickupType").
+    void Unk7F1A4A48(class TUnk7F069E78 *a_pProperties) __asm__("fn_7F1A4A48");
+    // Sets the possessing ghost (TNULL when it leaves).
+    void Unk7F1A54C0(ANTCharEntity *a_pGhost);
+    // Starts a stun for the given hit type; TTRUE if it is stunned.
+    TBOOL Unk7F1A5760(TINT a_iType);
+    // TTRUE when it may summon its ghosts now.
+    TBOOL Unk7F1A5858();
+    // TTRUE if one more ghost (two with an enemy to spawn) fits.
+    TBOOL Unk7F1A58D0();
+    // Summons one or two ghosts beside it.
+    void Unk7F1A5914() __asm__("fn_7F1A5914");
+    // TTRUE if nothing blocks the two points beside it.
     TBOOL Unk7F1A5BB0() __asm__("fn_7F1A5BB0");
-    void Unk7F1A5FAC(TINT a_iUnk) __asm__("fn_7F1A5FAC");
+    // Adds a summoned ghost to the first free place.
+    void Unk7F1A5F18(AGhost *a_pGhost);
+    // Starts or ends the stun.
+    void Unk7F1A5FAC(TBOOL a_bStunned);
+    // Plays an animation unless it is playing (or restarts it).
+    TBOOL Unk7F1A62EC(const TPString8 &a_rName, TBOOL a_bRestart);
+    // Reserves the zombie for one of its ghosts; TTRUE if a_pGhost has it.
+    TBOOL Unk7F1A6350(ANTCharEntity *a_pGhost);
+    // Frees the reservation of a_pGhost.
+    void Unk7F1A63CC(ANTCharEntity *a_pGhost);
 
-    virtual TFLOAT Unk7F07FA60() __asm__("fn_7F1A66CC");      // slot 110
-    virtual TINT Unk7F080484() __asm__("fn_7F1A6658");      // slot 111
-    virtual void Unk7F07C2F0(TINT a_iUnk) __asm__("fn_7F1A60A4");      // slot 133
-    virtual void *Unk7F079730() __asm__("fn_7F1A4928");      // slot 134
-    virtual void Unk7F0797A4() __asm__("fn_7F1A499C");      // slot 136
-    virtual void Unk7F080534(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk) __asm__("fn_7F1A627C");      // slot 138
-    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime) __asm__("fn_7F1A4E1C"); // slot 141
-    virtual void Unk7F1A6650() __asm__("fn_7F1A6650");      // slot 145
+    // Stand-in for a member removed by the linker: its -1.0f is in this
+    // unit's .rodata (0x80092F50) but no retained code uses it.
+    static TSTRIPPED TFLOAT StrippedNegOne();
 
-    // Used by this unit's fn_7F1A5858 and slot 14.
-    TBOOL Unk7F1A5858() __asm__("fn_7F1A5858");
-
-    TUINT8 m_aUnk2E0[0x8];  // 0x2E0..0x2E7
-    TFLOAT m_fUnk2E8;       // 0x2E8
-    TFLOAT m_fUnk2EC;       // 0x2EC: the ghost tests this time
-    TINT m_iUnk2F0;         // 0x2F0
-    TINT m_iUnk2F4;         // 0x2F4
-    TUINT8 m_aUnk2F8[0x30]; // 0x2F8..0x327
-    TINT m_iUnk328; // 0x328: the flag fn_7F1A5FAC writes
-    TUINT8 m_aUnk32C[0x14]; // 0x32C..0x33F
+    ANTCharEntity *m_pUnk2E0; // 0x2E0: the ghost it is reserved for
+    TFLOAT m_fUnk2E4;         // 0x2E4: the time before the next fidget
+    TFLOAT m_fUnk2E8;         // 0x2E8: the time before the next summon
+    TFLOAT m_fUnk2EC;         // 0x2EC: the ghost tests this time
+    ANTCharEntity *m_pGhost;  // 0x2F0: the possessing ghost
+    AZombieBaseSpawn m_oSpawn; // 0x2F4: the enemy to spawn
+    TPString8 m_strTarget;    // 0x304
+    TINT m_iUnk308;           // 0x308
+    AGhost *m_apGhosts[4];    // 0x30C: its summoned ghosts
+    TINT m_iNumGhosts;        // 0x31C
+    TBOOL m_bUnk320;          // 0x320: the target was told
+    ANTWorldEntity *m_pTarget; // 0x324
+    TINT m_iUnk328;           // 0x328: stunned (fn_7F1A5FAC)
+    TFLOAT m_fUnk32C;         // 0x32C: the stun time
+    TFLOAT m_fUnk330;         // 0x330: the stun time left
+    TUnk7F1E5D34 *m_pUnk334;  // 0x334: the stun effect
+    TUINT8 m_aUnk338[8];      // 0x338..0x33F: not used in this unit
 };
+
+inline AZombieBase::AZombieBase()
+{
+}
+
+inline TBOOL AZombieBase::IsPossessed() const { return m_oSpawn.m_iType != -1 || m_pGhost != TNULL; }
+
+// The inline virtual functions, in the order the original emits them.
+inline TINT AZombieBase::Unk7F1A6650() { return -1; }
+inline TINT AZombieBase::Unk7F080484() { return IsPossessed() && m_iUnk328; }
+inline TBOOL AZombieBase::Unk7F0846BC() { return IsPossessed(); }
+inline TINT AZombieBase::Unk7F084688() { return 0; }
+inline TFLOAT AZombieBase::Unk7F07FA60() { return 2.5f; }
 
 #endif

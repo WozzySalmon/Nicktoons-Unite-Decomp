@@ -2757,10 +2757,12 @@ game/AFlyingDutchman.cpp:
 	.rodata     start:0x80092A78 end:0x80092E60
 	.bss        start:0x8012C4BC end:0x8012C4F8
 
-game/Unk7F1A43FC.cpp:
+game/AZombieBase.cpp:
 	.vmtext     start:0x7F1A43FC end:0x7F1A6730
 	.ctors      start:0x7F314EE0 end:0x7F314EE4
 	.dtors      start:0x7F3157C0 end:0x7F3157C4
+	.rodata     start:0x80092E60 end:0x800934B0
+	.bss        start:0x8012C4F8 end:0x8012C5C4
 
 game/AZombieBehaviour.cpp:
 	.vmtext     start:0x7F1A6730 end:0x7F1A6F54

@@ -106,6 +106,8 @@ public:
         return m_pPtr->m_oString;
     }
     const TCHAR *GetString() const { return GetString8().m_pBuffer; }
+    // TTRUE for no pooled string or an empty one (AZombieBase's slot 35).
+    TBOOL IsEmpty() const { return m_pPtr ? m_pPtr->m_oString.Length() == 0 : TTRUE; }
     // OpenBarnyard's. Its test jumps to the empty string, where
     // GetString8's jumps to the pooled one (AParticleScale::Create needs
     // this one, AParticleAffector::Create GetString8).

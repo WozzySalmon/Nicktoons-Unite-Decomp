@@ -13276,3 +13276,52 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
 - The extra declarations shift GCC's numbering of function-local statics in
   units that include these headers (AGhostPirate's `s_aColours.954` now
   compiles as `.975`): only an UNVERIFIED in fncmp, not a code change.
+
+## game/AZombieBase.cpp (was Unk7F1A43FC, NonMatching: 35 of 39 match)
+
+- AZombieBase (ANTCharEntity -> 0x340, align 16), the parent of AZombieMale,
+  AZombieFemale and AZombieFemale2. A ghost possesses it (`m_pGhost`, 0x2F0);
+  it summons up to four ghosts of its own (`m_apGhosts`, 0x30C) and, from
+  the first entry of its property list (fn_7F1A4A48), spawns an enemy with
+  pickups (`AZombieBaseSpawn m_oSpawn`, 0x2F4) when the possessing ghost
+  leaves. 0x2E0 is the ghost it is reserved for (Unk7F1A6350/63CC, called
+  from AGhostBehaviour). The stun (0x328-0x334) uses a TUnk7F1E5D34 effect.
+- Vtables: `_vt.11AZombieBase` (0x80092F58) and `_vt.11AZombieBase.7TObject`;
+  ANTCharEntity's were renamed `_vt.13ANTCharEntity` (0x800545E8) and
+  `_vt.13ANTCharEntity.7TObject`: both units' constructors and destructors
+  load them. vtcheck is clean.
+- `.rodata` 0x80092E60-0x800934B0; `.bss` 0x8012C4F8-0x8012C5C4 (13
+  TPString8Static animation names, then the TClass). The 0.0f at 0x80092F4C
+  is slot 25's; the -1.0f after it (0x80092F50) is used by no code: a
+  stripped stand-in (`StrippedNegOne`) puts it there, as in AZombieSchedule.
+- Not matching (their symbols keep their `fn_` names, declared with
+  `__asm__`):
+  - fn_7F1A4A48: the original zeroes the "PickupType" pointer with its own
+    `li r0,0`; ours reuses r29 (the unused TPString8's zero), one
+    instruction shorter.
+  - fn_7F1A4FF8 (slot 33): before `Unk7F0D8158(this)` the original sets r4
+    before r3 (2 instructions swapped).
+  - fn_7F1A5914: float scheduling of the two spawn positions.
+  - fn_7F1A5BB0: the loop over the two points; the original walks a pointer
+    (r28) to the `.w` fields with no counter.
+- Shared header changes: ANTWorldEntity got `ClearUnkB8Bit6()` and
+  `SetUnk88()` (inline, TSTRIPPED); AEnemy's 0x3D4 is now
+  `TBitField<32> m_oUnk3D4` (the users read `m_oUnk3D4.m_Values[0]`);
+  TPString8 got `IsEmpty()`; ANTCharEntity got an inline default
+  constructor; TUnk8019599C's 0x3C is a pointer; TUnk80195B88 got named
+  floats (ZombieData.trb).
+- Matching shapes:
+  - Clearing bit 0 of the signed `m_ucUnkB8` needs an unsigned mask
+    (`&= ~1u`: `rlwinm 24,30`; `&= 0xFE` gives `clrrwi`). Clearing bit 6 with
+    `&= ~0x40` gives the original's `rlwinm 26,24`. AJellyFish's and
+    ANTCharEntity's `&= 0xFE` may want the same.
+  - Inline non-virtual members of a class whose vtable is emitted in this
+    unit (the default constructor, `IsPossessed`) are emitted out of line
+    unless declared TSTRIPPED and defined after the class.
+  - The inline virtuals are emitted in the order they are defined after the
+    class: Unk7F1A6650, Unk7F080484, Unk7F0846BC, Unk7F084688, Unk7F07FA60.
+  - Slot 25 keeps the state in r4 only through the `SetUnk88` inline.
+  - `m_iMaxPickups = m_iMinPickups = 1` stores the outer one first.
+  - Temporaries passed straight to Unk7F0C4380 share one stack slot.
+  - fn_7F1A5760 and slot 133 repeat case bodies (0x1B and 0x1C each test
+    with `beq`).

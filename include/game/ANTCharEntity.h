@@ -12,7 +12,7 @@ class TUnk7F069E78;
 // A character entity (0x2E0 bytes): the player entities, the enemies and
 // the other characters derive from it. Its unit, game/ANTCharEntity.cpp, is
 // partly decompiled; its constructor is fn_7F078DE0 and its destructor
-// _._13ANTCharEntity (0x7F079338). Its main vtable is lbl_800545E8: the first slots below are
+// _._13ANTCharEntity (0x7F079338). Its main vtable is _vt.13ANTCharEntity: the first slots below are
 // the ones whose function differs from ANTWorldEntityAnimated's (slot
 // numbers as in ANTWorldEntity.h; tools/vtdiff.py lists them), then its new
 // slots, 81-144, each under the name of its function. The types are guesses
@@ -22,6 +22,9 @@ class ANTCharEntity : public ANTWorldEntityAnimated {
     TDECLARE_CLASS();
 
 public:
+    // The one a run-time created class's inline default constructor calls
+    // (AZombieBase::CreateTObject).
+    TSTRIPPED ANTCharEntity();
     ANTCharEntity(const TPString8 &a_rName) __asm__("fn_7F078DE0");
     // Rotates (0, 0, 1) by the entity's rotation and returns it (fn_7F084050).
     TVector4 Unk7F084050() const __asm__("fn_7F084050");
@@ -218,5 +221,9 @@ public:
     TINT m_iUnk2CC;          // 0x2CC: set with m_iUnk22C by ADeathZone
     TVector4 m_vUnk2D0;      // 0x2D0: APropPlayerTeleport's new position
 };
+
+inline ANTCharEntity::ANTCharEntity()
+{
+}
 
 #endif

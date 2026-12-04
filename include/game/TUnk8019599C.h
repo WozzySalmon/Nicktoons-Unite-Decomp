@@ -197,7 +197,7 @@ public:
     TUnk8019599CInner *m_pUnk30; // 0x30: AWeaponQuarterBackGear reads its float at 4
     TUnk8019599CInner *m_pUnk34; // 0x34
     TUnk8019599CObject38 *m_pUnk38; // 0x38
-    TUINT8 m_aUnk3C[0x4];        // 0x3C..0x3F
+    TUnk8019599CInner *m_pUnk3C; // 0x3C: AZombieBase's stun times (0x4..0x30)
     TUnk8019599CInner *m_pUnk40; // 0x40: AGiantClamBehaviour's slot 29 reads its 0x4
     TUnk8019599CInner *m_pUnk44; // 0x44: AGiantClamBehaviour's slot 14 reads its 0x4
     TUnk8019599CInner *m_pUnk48; // 0x48
