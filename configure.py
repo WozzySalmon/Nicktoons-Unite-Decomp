@@ -893,7 +893,7 @@ config.libs = [
             Object(NonMatching, "game/Unk7F1617F0.cpp"),
             Object(NonMatching, "game/AGhost.cpp"),
             Object(NonMatching, "game/AMiniFleabot.cpp"),
-            Object(NonMatching, "game/AWeaponBubbleWand.cpp"),
+            Object(Matching, "game/AWeaponBubbleWand.cpp"),
             Object(NonMatching, "game/AFloatHudElement.cpp"),
             Object(NonMatching, "game/AMultiViewportManager.cpp"),
             Object(NonMatching, "game/Unk7F055728.cpp"),

@@ -23,17 +23,7 @@ class AWeaponBubbleWand : public AWeapon {
 public:
     AWeaponBubbleWand();
 
-    virtual ~AWeaponBubbleWand()
-    {
-        AModelInstance *pModel = m_pUnk04;
-        if (pModel) {
-            m_pUnk04 = TNULL;
-            lbl_801958A0->Unk7F05F410(pModel);
-        }
-        TUnk7F1277E8 *pUnk = TUnk7F1277E8::ms_pSingleton;
-        if (pUnk)
-            delete pUnk;
-    }
+    virtual ~AWeaponBubbleWand();
 
     // AWeapon's slots 3, 4 and 10; slot 3 is written inline, after the
     // static initialiser, as in the original.
@@ -46,6 +36,8 @@ public:
     // Places the wand (ABob passes a matrix) and its effect at the nozzle.
     void Unk7F18D47C(const TMatrix44 &a_rcTransform);
     TBOOL Unk7F18D4F8(TVector4 &a_rVec);
+    // A member the original linker stripped (see the .cpp).
+    TFLOAT UnkStripped1() TSTRIPPED;
 
     TINT m_iUnk10;    // 0x10: the "nozzle" bone index returned by Unk7F05C16C
     TINT m_iUnk14;    // 0x14: the effect's state

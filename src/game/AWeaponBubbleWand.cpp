@@ -33,6 +33,18 @@ AWeaponBubbleWand::AWeaponBubbleWand()
     new TUnk7F1277E8;
 }
 
+AWeaponBubbleWand::~AWeaponBubbleWand()
+{
+    AModelInstance *pModel = m_pUnk04;
+    if (pModel) {
+        m_pUnk04 = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
+    TUnk7F1277E8 *pUnk = TUnk7F1277E8::ms_pSingleton;
+    if (pUnk)
+        delete pUnk;
+}
+
 void AWeaponBubbleWand::Unk7F18D078(TINT a_iUnk)
 {
     // Blows a bubble bomb in front of the wand, unless the ground is too
@@ -62,6 +74,14 @@ void AWeaponBubbleWand::Unk7F18D078(TINT a_iUnk)
     m_iUnk14 = 0;
 }
 
+// Transforms a vector in place. An inline function: the call passes its
+// reference parameter twice (addi r3; mr r5, r3) where a direct call reuses
+// the vector's address register.
+static inline void TransformInPlace(TVector4 &a_rVector, const TMatrix44 &a_rcMatrix)
+{
+    TMatrix44::TransformVector(a_rVector, a_rcMatrix, a_rVector);
+}
+
 void AWeaponBubbleWand::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 {
     if (!m_pUnk1C)
@@ -75,9 +95,13 @@ void AWeaponBubbleWand::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     TVector4 vOffset = *m_pUnk1C->Unk7F084640();
     vOffset.x = 0.0f;
     TVector4 vPosition = vOffset;
-    TMatrix44::TransformVector(vPosition, oMatrix, vPosition);
+    TransformInPlace(vPosition, oMatrix);
     m_pUnk1C->Unk7F084118(vPosition);
 }
+
+// Stands for a member the original linker stripped: its -1.0f constant
+// follows the update's 0.0f in this unit's .rodata.
+TSTRIPPED TFLOAT AWeaponBubbleWand::UnkStripped1() { return -1.0f; }
 
 void AWeaponBubbleWand::Unk7F18D39C()
 {
