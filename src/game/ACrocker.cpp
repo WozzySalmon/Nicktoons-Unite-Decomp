@@ -47,6 +47,7 @@
 #include "game/AWeaponShrinkGun.h"
 #include "game/AParticleSystemGeneric.h"
 #include "game/AParticleEmitter.h"
+#include "game/AAnimationBreakpointFrame.h"
 #include "toshi/TMath.h"
 
 // Functions of other units that the code calls but whose class is not known.
@@ -125,6 +126,8 @@ static inline ACrockerBehaviour *GetBehaviour(ANTCharEntity *a_pEntity)
 
 // The entity's model, through its animated object (an inline the original
 // expands with its own copy of the base pointer).
+static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
+
 static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity)
 {
     return a_pEntity->m_pAnimD0->GetModelRef();
@@ -147,8 +150,6 @@ extern TPString8 lbl_80196EE4 __asm__("lbl_80196EE4");
 extern TUnk80195C20 *lbl_80195C20 __asm__("lbl_80195C20");
 extern TUnk80195960 *lbl_80195960 __asm__("lbl_80195960");
 TINT g_aCrockerStateVtable[31];
-// TUnk7F110C64's vtable (its one function is Unk7F110CF4).
-extern TINT lbl_80070448[] __asm__("lbl_80070448");
 
 TClass *ACrocker::GetClass() const { return &ms_oClass; }
 TObject *ACrocker::CreateTObject() { return new ACrocker(); }
@@ -327,9 +328,25 @@ TVector4 *Unk7F110978(TUnk7F110914 *a_pList, TINT a_iIndex)
     return &a_pList->m_avUnk10[a_iIndex];
 }
 
-void Unk7F110988(TUnk7F110914 *a_pRecord, const TCHAR *a_szName)
+// Reads the positions of the entities a_szFormat names (with 1, 2, ...)
+// until one is missing.
+void Unk7F110988(TUnk7F110914 *a_pRecord, const TCHAR *a_szFormat)
 {
-    // Not decompiled yet: the original is 0x14C bytes.
+    a_pRecord->m_iUnkD0 = 0;
+    TString8 sName;
+    for (TINT i = 0;; i++) {
+        sName.Format(a_szFormat, i + 1);
+        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), sName, TNULL);
+        ANTWorldEntity *pEntity = TNULL;
+        if (oName.GetString8().Length() != 0) {
+            ANTWorldEntity *pFound = ANTWorldEntity::Unk7F0835F0(oName);
+            if (pFound)
+                pEntity = pFound;
+        }
+        if (!pEntity)
+            break;
+        pEntity->Unk7F0840F0(a_pRecord->m_avUnk10[a_pRecord->m_iUnkD0++]);
+    }
 }
 
 TUnk7F110AD4::TUnk7F110AD4()
@@ -345,9 +362,22 @@ void Unk7F110B24(TUnk7F110AD4 *a_pRecord)
     Unk7F111074(&a_pRecord->m_oUnk8, 0, Unk7F110970(a_pRecord->m_pUnk0));
 }
 
+// Takes random waypoints out of the list until one passes the record's test
+// and returns its position; TFALSE once the list is empty.
 TBOOL Unk7F110B68(TUnk7F110AD4 *a_pRecord, TVector4 &a_rOut)
 {
-    // Not decompiled yet: the original is 0xFC bytes.
+    TUnk7F111074 *pList = &a_pRecord->m_oUnk8;
+    for (;;) {
+        if (!Unk7F1110AC(pList))
+            return TFALSE;
+        TINT iPick = ARandom::GetSingleton()->m_oRandom.GetInt(Unk7F1110AC(pList));
+        TINT iIndex = Unk7F1110B4(pList, iPick);
+        Unk7F1110C0(pList, iPick);
+        if (a_pRecord->m_pUnk4 && a_pRecord->m_pUnk4->Unk7F110CF4(*Unk7F110978(a_pRecord->m_pUnk0, iIndex))) {
+            a_rOut = *Unk7F110978(a_pRecord->m_pUnk0, iIndex);
+            return TTRUE;
+        }
+    }
 }
 
 // ---- the state that plays the stage's cut scene --------------------------
@@ -414,9 +444,38 @@ void Unk7F1110C0(TUnk7F111074 *a_pList, TINT a_iIndex)
     a_pList->SetCount(a_pList->Count() - 1);
 }
 
+TBOOL Unk7F0776EC(TINT a_iUnk) __asm__("fn_7F0776EC");
+TINT Unk7F0768D4(TINT a_iUnk) __asm__("fn_7F0768D4");
+
+// A hit: outside the attack and knockback states, the first hit after the
+// boss was opened up costs it health; at none left the valves close. The
+// behaviour hears about every hit.
 void ACrocker::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    // Not decompiled yet: the original is 0xF4 bytes.
+    if (!Unk7F0776EC(a_iUnk))
+        return;
+    switch (Unk7F084624()) {
+    case 0x81:
+    case 0x93:
+    case 0x94:
+    case 0x9A:
+    case 0x9B:
+    case 0x9C:
+    case 0x9D:
+    case 0x9E:
+    case 0x9F:
+    case 0xA0:
+        return;
+    }
+    if (!m_bUnk630)
+        return;
+    m_bUnk630 = TFALSE;
+    m_iUnk180 -= Unk7F0768D4(a_iUnk);
+    if (m_iUnk180 <= 0) {
+        m_iUnk180 = 0;
+        Unk7F10EB40(0);
+    }
+    GetBehaviour(this)->Unk7F1B88AC((TObject *)a_pUnk, a_iUnk, *a_pOut);
 }
 
 // Not written yet: the original function is still linked from the game bytes.
@@ -427,19 +486,213 @@ void ACrocker::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 // Not written yet: the original function is still linked from the game bytes.
 
+// Animation events: the fall start loops into the fall, the knockback ends
+// in state 2 and the strafe start goes on into the strafe.
 void ACrocker::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
-    // Not decompiled yet: the original is 0x14C bytes.
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
+
+    if (Unk7F084624() == 0x93 && pFrame->m_strName == s_strCrockerFallstart.m_oString) {
+        GetAnim(this)->PlayAnimation(s_strCrockerFallloop.m_oString);
+        GetAnim(this)->Unk7F021050(s_strCrockerFallloop.m_oString, 0.8f);
+    } else if (Unk7F084624() == 0x81 && pFrame->m_strName == s_strCrockerKnockback.m_oString) {
+        Unk7F084810(2, -1.0f);
+    } else if (Unk7F084624() == 0x9F && pFrame->m_strName == s_strCrockerStrafestart.m_oString) {
+        GetAnim(this)->PlayAnimation(s_strCrockerStrafe.m_oString);
+    } else {
+        AEnemy::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
+    }
 }
 
+// Slot 25: entering a state.
+// Near miss (6 of 357 differ): in state 1 the original copies the matrix's
+// right vector with r10, r11 and r9 instead of r11, r9 and r10.
 void ACrocker::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
 {
-    // Not decompiled yet: the original is 0x594 bytes.
+    m_bUnk668 = TTRUE;
+    switch (a_iState) {
+    case 0x93:
+        // Falls back from the aim point, away from where it faces.
+        m_vUnk620 = Unk7F084050();
+        m_vUnk620.Negate3();
+        m_vUnk620.Multiply(6.0f);
+        m_vUnk620.Add(m_vUnk610);
+        m_vUnk620.w = 1.0f;
+        m_pUnk674->Unk7F10F660();
+        m_oUnk5B0.Unk7F1E2310();
+        m_vUnk5A0 = m_vUnk610;
+        m_vUnk600 = TVector4::VEC_ZERO;
+        break;
+    case 0x95:
+        m_pUnk674->Unk7F10F654();
+        m_fUnk550 = 0.0f;
+        break;
+    case 0x97:
+        m_aiUnk440[0] = -1;
+        m_aiUnk440[1] = -1;
+        m_aiUnk440[2] = -1;
+        m_pUnk674->Unk7F10F654();
+        break;
+    case 0x99:
+        Unk7F110B24(m_pUnk67C);
+    case 0x96:
+    case 0x98:
+    case 0x9A:
+        m_pUnk674->Unk7F10F654();
+        break;
+    case 2:
+        m_iUnk414 = 0;
+        m_bUnk630 = TTRUE;
+        m_pUnk674->Unk7F10F654();
+        m_bUnk668 = TFALSE;
+        break;
+    case 1: {
+        // Flies left or right, whichever side the behaviour's target is on.
+        m_bUnk630 = TTRUE;
+        TVector4 vTarget;
+        GetBehaviour(this)->Unk7F111D2C(vTarget);
+        const TVector4 &rcPosition = m_vTranslation;
+        vTarget -= rcPosition;
+        vTarget.y = 0.0f;
+        vTarget.NormaliseXZ();
+        TVector4 vLeft = Unk7F083F24().AsBasisVector4(BASISVECTOR_RIGHT);
+        vLeft.Negate3();
+        if (!(vTarget.Unk7F299154(vLeft) >= 0.0f))
+            m_iUnk414 = 2;
+        else
+            m_iUnk414 = 1;
+        m_fUnk550 = 0.0f;
+        m_pUnk674->Unk7F10F654();
+        break;
+    }
+    case 0x81:
+        m_vUnk620 = Unk7F084050();
+        m_vUnk620.Negate3();
+        m_vUnk620.Multiply(3.0f);
+        m_vUnk620.Add(m_vUnk610);
+        m_vUnk620.w = 1.0f;
+        m_vUnk620.y -= 1.0f;
+        m_pUnk674->Unk7F10F660();
+        break;
+    case 0x9B: {
+        m_pUnk674->Unk7F10F660();
+        if (!GetAnim(this)->Unk7F020E64(s_strCrockerIdle.m_oString))
+            GetAnim(this)->PlayAnimation(s_strCrockerIdle.m_oString);
+        TFLOAT fDrop = 5.0f;
+        if (m_iUnk410 == 2)
+            fDrop += fDrop;
+        m_bUnk668 = TFALSE;
+        m_fUnk63C = m_vTranslation.y - fDrop;
+        break;
+    }
+    case 0x9D:
+        m_pUnk674->Unk7F10F654();
+        if (!GetAnim(this)->Unk7F020E64(s_strCrockerIdle.m_oString))
+            GetAnim(this)->PlayAnimation(s_strCrockerIdle.m_oString);
+        Unk7F10EA24();
+        Unk7F10EB40(1);
+        m_bUnk668 = TFALSE;
+        break;
+    case 0x9E:
+        Unk7F10ED68(m_vUnk640, m_vUnk650);
+        m_vUnk610 = m_vUnk640;
+        m_vUnk610.y -= 10.0f;
+        break;
+    case 0x9F:
+        m_fUnk660 = 0.0f;
+        m_iUnk664 = 0;
+        m_bUnk668 = TFALSE;
+        break;
+    case 0xA0:
+        m_bUnk668 = TFALSE;
+        m_fUnk670 = 13.0f;
+        break;
+    case 0x9C: {
+        m_bUnk668 = TFALSE;
+        Unk7F085164(TVector4(0.0f, 0.0f, 1.0f, 1.0f));
+        Unk7F10F3E4();
+        break;
+    }
+    }
+    AEnemy::Unk7F084810(a_iState, a_fTime);
 }
 
-void ACrocker::Unk7F07C2F0(TINT a_iUnk)
+// Starts the animation of a new state (unless it is already playing).
+void ACrocker::Unk7F07C2F0(TINT a_iState)
 {
-    // Not decompiled yet: the original is 0x388 bytes.
+    switch (a_iState) {
+    case 2:
+        if (!GetAnim(this)->Unk7F020E64(s_strCrockerIdle.m_oString))
+            GetAnim(this)->PlayAnimation(s_strCrockerIdle.m_oString);
+        break;
+    case 0x81:
+        if (!GetAnim(this)->Unk7F020E64(s_strCrockerKnockback.m_oString))
+            GetAnim(this)->PlayAnimation(s_strCrockerKnockback.m_oString);
+        break;
+    case 0:
+    case 1:
+        switch (m_iUnk414) {
+        case 1:
+            if (!GetAnim(this)->Unk7F020E64(s_strCrockerFlyleft.m_oString))
+                GetAnim(this)->PlayAnimation(s_strCrockerFlyleft.m_oString);
+            break;
+        case 2:
+            if (!GetAnim(this)->Unk7F020E64(s_strCrockerFlyright.m_oString))
+                GetAnim(this)->PlayAnimation(s_strCrockerFlyright.m_oString);
+            break;
+        }
+        break;
+    case 0x93:
+        if (!GetAnim(this)->Unk7F020E64(s_strCrockerFallstart.m_oString))
+            GetAnim(this)->PlayAnimation(s_strCrockerFallstart.m_oString);
+        break;
+    case 0x94:
+        if (!GetAnim(this)->Unk7F020E64(s_strCrockerFallend.m_oString))
+            GetAnim(this)->PlayAnimation(s_strCrockerFallend.m_oString);
+        break;
+    case 0x95:
+        if (!GetAnim(this)->Unk7F020E64(s_strCrockerReturn.m_oString))
+            GetAnim(this)->PlayAnimation(s_strCrockerReturn.m_oString);
+        break;
+    case 0x96:
+        if (!GetAnim(this)->Unk7F020E64(s_strCrockerAttackpowerdrain.m_oString))
+            GetAnim(this)->PlayAnimation(s_strCrockerAttackpowerdrain.m_oString);
+        break;
+    case 0x97:
+        if (!GetAnim(this)->Unk7F020E64(s_strCrockerAttackrapidmissiles.m_oString))
+            GetAnim(this)->PlayAnimation(s_strCrockerAttackrapidmissiles.m_oString);
+        break;
+    case 0x98:
+        if (!GetAnim(this)->Unk7F020E64(s_strCrockerAttacktoyblast.m_oString))
+            GetAnim(this)->PlayAnimation(s_strCrockerAttacktoyblast.m_oString);
+        break;
+    case 0x99:
+        if (!GetAnim(this)->Unk7F020E64(s_strCrockerAttackspawngrunts.m_oString))
+            GetAnim(this)->PlayAnimation(s_strCrockerAttackspawngrunts.m_oString);
+        break;
+    case 0x9A:
+        if (!GetAnim(this)->Unk7F020E64(s_strCrockerLaugh.m_oString))
+            GetAnim(this)->PlayAnimation(s_strCrockerLaugh.m_oString);
+        break;
+    case 0x9F:
+        if (!GetAnim(this)->Unk7F020E64(s_strCrockerStrafestart.m_oString))
+            GetAnim(this)->PlayAnimation(s_strCrockerStrafestart.m_oString);
+        break;
+    case 0xA0:
+        if (!GetAnim(this)->Unk7F020E64(s_strCrockerStrafeend.m_oString))
+            GetAnim(this)->PlayAnimation(s_strCrockerStrafeend.m_oString);
+        break;
+    case 0x9D:
+        if (!GetAnim(this)->Unk7F020E64(s_strCrockerRecharge.m_oString)) {
+            GetAnim(this)->PlayAnimation(s_strCrockerRecharge.m_oString);
+            if (m_oRecharge564) {
+                m_oRecharge564->Unk7F05C010(1);
+                m_fUnk568 = 0.0f;
+                Unk7F10FDD4(m_fUnk568);
+            }
+        }
+        break;
+    }
 }
 
 void ACrocker::Unk7F07C86C(TFLOAT a_fDeltaTime)
@@ -805,14 +1058,57 @@ void ACrocker::Unk7F10FD78()
     m_vUnk610 = v;
 }
 
+// Updates the recharge effect: it fades in over the first second, stays,
+// fades out until 3.66 seconds and then stops. It follows the pelvis.
 void ACrocker::Unk7F10FDD4(TFLOAT a_fDeltaTime)
 {
-    // Not decompiled yet: the original is 0x21C bytes.
+    if (m_oRecharge564 && (m_oRecharge564->m_uiUnk14 & 1)) {
+        // A direct (not virtual) call through a reference keeps the
+        // member's address in a register, as the original does.
+        TUnk7F1F6E64 &rFade = m_oUnk570;
+        rFade.TUnk7F1F6E64::Unk7F1F6ED4(a_fDeltaTime);
+        m_oRecharge564->Unk7F05CFAC(0, 0, rFade.m_fUnk0, rFade.m_fUnk4);
+        m_fUnk568 += a_fDeltaTime;
+        TFLOAT fAlpha = 0.0f;
+        if (!(m_fUnk568 > 1.0f))
+            fAlpha = 1.0f - (1.0f - m_fUnk568);
+        else if (!(m_fUnk568 > 3.0f))
+            fAlpha = 1.0f;
+        else if (!(m_fUnk568 > 3.66f))
+            fAlpha = 1.0f - (m_fUnk568 - 3.0f) * 1.5151513f;
+        else
+            m_oRecharge564->Unk7F05C010(0);
+        m_oRecharge564->Unk7F05C5A0(fAlpha);
+        TMatrix44 oMatrix = TMatrix44::IDENTITY;
+        GetModelRef(this)->Unk7F05C25C(m_iUnk56C, oMatrix);
+        m_oRecharge564->Unk7F05BEC0(oMatrix.GetTranslation());
+    }
 }
 
+// Keeps the two shield effects on the feet, blowing down along each foot.
+// Near miss (4 of 190 differ): the original loads the 1.0f into f11, not f12.
 void ACrocker::Unk7F10FFF0()
 {
-    // Not decompiled yet: the original is 0x2F8 bytes.
+    if (m_pUnk58C) {
+        TVector4 vDown;
+        TMatrix44 oMatrix;
+        m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk584, oMatrix);
+        m_pUnk58C->m_vUnk20 = oMatrix.GetTranslation();
+        vDown = oMatrix.AsBasisVector4(BASISVECTOR_UP);
+        vDown.Negate3();
+        vDown.w = 1.0f;
+        m_pUnk58C->Unk7F22CE88(lbl_80196EE4)->m_pUnkC->m_vUnk90 = vDown;
+    }
+    if (m_pUnk590) {
+        TVector4 vDown;
+        TMatrix44 oMatrix;
+        m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk588, oMatrix);
+        m_pUnk590->m_vUnk20 = oMatrix.GetTranslation();
+        vDown = oMatrix.AsBasisVector4(BASISVECTOR_UP);
+        vDown.Negate3();
+        vDown.w = 1.0f;
+        m_pUnk590->Unk7F22CE88(lbl_80196EE4)->m_pUnkC->m_vUnk90 = vDown;
+    }
 }
 
 void ACrocker::Unk7F1104A4(TBOOL a_bOn)
@@ -944,18 +1240,40 @@ static void Unk7F11051C(ACrocker *a_pBoss)
 
 TUnk7F110C64::TUnk7F110C64(const TVector4 &a_r1, const TVector4 &a_r2, const TVector4 &a_r3)
 {
-    m_pUnk0 = (void *)lbl_80070448;
     m_vUnk10 = a_r1;
     m_vUnk20 = a_r2;
     m_vUnk30 = a_r3;
 }
 
-TBOOL Unk7F110CF4(TUnk7F110C64 *a_pObj, const TVector4 &a_rPos)
+// Accepts a position unless the vertical plane through m_vUnk10 and it
+// separates m_vUnk10 from m_vUnk20 by more than the box m_vUnk30 allows.
+TBOOL TUnk7F110C64::Unk7F110CF4(const TVector4 &a_rcPosition)
 {
-    // Not decompiled yet: the original is 0x1C8 bytes.
+    TVector4 vDiff = a_rcPosition - m_vUnk10;
+    TVector4 vNormal;
+    vNormal.CrossProduct(vDiff, TVector4::VEC_POSY);
+    vNormal.Normalise();
+    TFLOAT fStart = m_vUnk10.Unk7F299154(vNormal);
+    TVector4 vSide;
+    vSide.CrossProduct(vNormal, TVector4::VEC_POSY);
+    TFLOAT fSideStart = vSide.Unk7F299154(m_vUnk10);
+    TFLOAT fSideEnd = vSide.Unk7F299154(a_rcPosition);
+    TVector4 vAbs;
+    vAbs.Abs4(vNormal);
+    TFLOAT fExtent = vAbs.Unk7F299154(m_vUnk30);
+    if (TMath::Abs(vNormal.Unk7F299154(m_vUnk20) - fStart) > fExtent)
+        return TTRUE;
+    vAbs.Abs4(vSide);
+    fExtent = TMath::Abs(vAbs.Unk7F299154(m_vUnk30));
+    TFLOAT fToStart = vSide.Unk7F299154(m_vUnk20) - fSideStart;
+    if (TMath::Abs(fToStart) > fExtent)
+        return TTRUE;
+    TFLOAT fToEnd = vSide.Unk7F299154(m_vUnk20) - fSideEnd;
+    if (TMath::Abs(fToEnd) > fExtent)
+        return TTRUE;
+    return fToStart * fToEnd > 0.0f;
 }
 
-TINT Unk7F1115F8() { return 1; }
 
 TClass ACrocker::ms_oClass("ACrocker", &AEnemyBoss::ms_oClass, ACrocker::CreateTObject,
                            ACrocker::CreateTObjectInPlace, ACrocker::InitialiseClass,
@@ -1000,7 +1318,7 @@ TBOOL ACrocker::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             Unk7F083FF4(m_pUnk2C->m_oUnk10);
             TVector4 vDirection = m_pUnk2C->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
             vDirection.w = 1.0f;
-            Unk7F085164(&vDirection);
+            Unk7F085164(vDirection);
             m_oComponents.m_pMotor->Unk25(vDirection);
             GetAnim(this)->GetModelRef()->Unk7F05BD54(m_vTranslation, Unk7F084050());
         }
@@ -1018,9 +1336,17 @@ void ACrocker::Unk7F082B5C(TFLOAT a_fDeltaTime)
     // Not decompiled yet: the original is 0xAF8 bytes.
 }
 
+// Slot 55: puts the two wands on their bones, turned round.
 void ACrocker::Unk7F084708()
 {
-    // Not decompiled yet: the original is 0x1E0 bytes.
+    TMatrix44 oMatrix;
+    m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk420, oMatrix);
+    oMatrix.Unk7F293218(DegreesToRadians(180.0f));
+    m_oWand55C->Unk7F05BBDC(oMatrix);
+    GetModelRef(this)->Unk7F05C25C(m_iUnk424, oMatrix);
+    oMatrix.Unk7F293218(DegreesToRadians(180.0f));
+    m_oWand560->Unk7F05BBDC(oMatrix);
+    Unk7F086264();
 }
 
 void ACrocker::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)

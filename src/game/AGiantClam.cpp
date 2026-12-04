@@ -260,7 +260,7 @@ void AGiantClam::Unk7F0E088C(ANTCharEntity *a_pTarget)
         v2.NormaliseXZ();
         m_pUnk430->Unk7F084118(m_vUnk420);
         m_pUnk430->m_oComponents.m_pMotor->Unk25(v2);
-        ((ANTWorldEntityAnimated *)m_pUnk430)->Unk7F085164(&v2);
+        ((ANTWorldEntityAnimated *)m_pUnk430)->Unk7F085164(v2);
         m_pUnk430->Unk7F08461C(1);
         m_pUnk430->m_oComponents.m_pMotor->Unk37(0);
         m_pUnk430->m_oComponents.m_pMotor->Unk10(m_pUnk430);

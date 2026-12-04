@@ -131,7 +131,7 @@ public:
     TVector4 m_vUnk640;                    // 0x640: strafe point
     TVector4 m_vUnk650;                    // 0x650: strafe direction
     TFLOAT m_fUnk660;                      // 0x660
-    TFLOAT m_fUnk664;                      // 0x664
+    TINT m_iUnk664;                        // 0x664
     TBOOL m_bUnk668;                       // 0x668
     TFLOAT m_fUnk66C;                      // 0x66C
     TFLOAT m_fUnk670;                      // 0x670

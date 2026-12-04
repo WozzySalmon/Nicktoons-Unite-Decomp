@@ -112,6 +112,12 @@ public:
         y -= a_rcVec.y;
         z -= a_rcVec.z;
     }
+    // OpenToshi's operator-=: Substract (x, y and z only).
+    TVector4 &operator-=(const TVector4 &a_rcVec)
+    {
+        Substract(a_rcVec);
+        return *this;
+    }
     // OpenBarnyard's Negate3: the vector with x, y and z negated.
     void Negate3(const TVector4 &a_rcVec) { Set(-a_rcVec.x, -a_rcVec.y, -a_rcVec.z, a_rcVec.w); }
     // OpenToshi's Negate3: x, y and z only.

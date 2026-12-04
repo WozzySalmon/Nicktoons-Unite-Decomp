@@ -29,7 +29,7 @@ APatrick::APatrick()
     APlayerBehaviour *pBehaviour = m_oComponents.m_pBehaviour;
     pBehaviour->m_iUnkF0 = 1;
     pBehaviour->m_iUnkF4 = 0;
-    Unk7F085164(&m_oComponents.m_pMotor->Unk24());
+    Unk7F085164(m_oComponents.m_pMotor->Unk24());
     Unk7F076560();
     Unk7F07678C(0x289);
     Unk7F0767A0(TUnk80195718::ms_pSingleton->m_pUnk4->m_iUnk00,

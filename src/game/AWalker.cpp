@@ -590,7 +590,7 @@ void AWalker::Unk7F07C2F0(TINT a_iState)
                                 pPoint->m_vTranslation.w);
             m_vUnkA80 = vDirection;
             m_vUnkA80.NormaliseXZ();
-            pChar->Unk7F085164(&m_vUnkA80);
+            pChar->Unk7F085164(m_vUnkA80);
             m_fUnkA78 = 1.0f;
             TFLOAT fDist = TVector4::DistanceXZ(pChar->m_vUnk70, pPoint->m_vTranslation);
             TVector4 vForce = m_vUnkA80 * 1.965f;

@@ -92,7 +92,7 @@ void AEnemyBoss::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
     TVector4 vDirection = Unk7F084050();
     AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
     m_oComponents.m_pMotor->Unk25(vDirection);
-    Unk7F085164(&vDirection);
+    Unk7F085164(vDirection);
 }
 
 TBOOL AEnemyBoss::Unk7F0C3AE0()

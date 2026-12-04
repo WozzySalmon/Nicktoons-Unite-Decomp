@@ -20,12 +20,18 @@ public:
     TINT m_iUnk30;                  // 0x30
 };
 
-// The node behind a waypoint record's list at +4. Its first virtual
-// function tests a position (called by the random waypoint search).
+// The test a waypoint search runs on each candidate position (vtable slot
+// 1). It has no data, so a derived object's vptr is at 0.
 class TUnk7F110B68Node {
 public:
-    TUINT8 m_aUnk0[0x8]; // 0x0..0x7
-    virtual TBOOL Unk7F110B68(const TVector4 *a_pPosition) = 0;
+    virtual TBOOL Unk7F110CF4(const TVector4 &a_rcPosition) = 0; // slot 1
+};
+
+// The test that accepts every position (vtable lbl_80070460; its function
+// is emitted after the unit's static initialiser, so it is inline).
+class TUnk80070460 : public TUnk7F110B68Node {
+public:
+    virtual TBOOL Unk7F110CF4(const TVector4 &a_rcPosition) { return TTRUE; }
 };
 
 // The waypoint record: a format string, the list of positions and the chosen
@@ -65,13 +71,12 @@ public:
     ACrocker *m_pUnk64;             // 0x64
 };
 
-// The strafe-point chooser built at fn_7F110C64. Its vtable is
-// 0x80070448, whose first virtual function is fn_7F110CF4.
-class TUnk7F110C64 {
+// The strafe-point test built at fn_7F110C64 (vtable lbl_80070448).
+class TUnk7F110C64 : public TUnk7F110B68Node {
 public:
     TUnk7F110C64(const TVector4 &a_r1, const TVector4 &a_r2, const TVector4 &a_r3);
+    virtual TBOOL Unk7F110CF4(const TVector4 &a_rcPosition);
 
-    void *m_pUnk0;                  // 0x0: vtable pointer
     TUINT8 m_aUnk4[0xC];            // 0x4..0xF
     // 0x10..0x3F: the three comparison points (three members: the
     // constructor has no array loop).

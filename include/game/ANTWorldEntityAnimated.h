@@ -45,7 +45,7 @@ public:
     virtual void Unk7F084708() __asm__("fn_7F086504");              // slot 55
 
     virtual void Unk7F086BE0(AAnimatableObject *a_pAnim = TNULL) __asm__("fn_7F086BE0"); // slot 72
-    virtual void Unk7F085164(TVector4 *a_pOut) __asm__("fn_7F085164"); // slot 73: AEnemyBoss passes a direction vector
+    virtual void Unk7F085164(const TVector4 &a_rcDirection) __asm__("fn_7F085164"); // slot 73: a direction vector (ACrocker passes a temporary)
     virtual void Unk7F0860B8() __asm__("fn_7F0860B8"); // slot 74
     virtual void Unk7F086A10() __asm__("fn_7F086A10"); // slot 75
     virtual TBOOL Unk7F085EEC(void *a_pUnk) __asm__("fn_7F085EEC"); // slot 76

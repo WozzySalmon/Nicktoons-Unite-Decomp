@@ -1428,7 +1428,7 @@ TBOOL ACalamitous::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             Unk7F083FF4(m_pUnk2C->m_oUnk10);
             TVector4 vDirection = m_pUnk2C->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
             vDirection.w = 1.0f;
-            Unk7F085164(&vDirection);
+            Unk7F085164(vDirection);
             m_oComponents.m_pMotor->Unk25(vDirection);
             GetModelRef(this)->Unk7F05BD54(m_vecUnk880, Unk7F084050());
         }
