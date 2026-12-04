@@ -118,12 +118,18 @@ void AProjectileWaterBomb::Unk07()
     Unk06();
 }
 
+// The shadow is showing (it holds a particle).
+static inline TBOOL HasParticle(const TUnk7F1E16F0 &a_rShadow)
+{
+    return a_rShadow.m_pUnk8 != TNULL;
+}
+
 void AProjectileWaterBomb::Unk03(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk30 == 0)
         return;
 
-    m_fUnk64 = m_fUnk64 + a_fDeltaTime;
+    m_fUnk64 += a_fDeltaTime;
     if (m_fUnk64 > 5.0f) {
         Unk06();
         return;
@@ -143,43 +149,37 @@ void AProjectileWaterBomb::Unk03(TFLOAT a_fDeltaTime)
         m_pUnk50->m_vUnk20 = m_vUnk10;
 
     TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
-    TUnk7F0649Hit aItems[256];
-    for (TINT i = 0; i < 256; i++) {
-        aItems[i].m_iUnk0 = 0;
-        aItems[i].m_iUnk4 = -1;
-        aItems[i].m_iUnk8 = -1;
-        aItems[i].m_fUnkC = -1.0f;
-        aItems[i].m_iUnk10 = 0;
+    TUnk7F063540Hits oHits;
+    oHits.m_iCount = 0;
+    TUnk7F0649Hit *pHit = oHits.m_aHits;
+    for (TINT i = 0; i < 0x100; i++) {
+        pHit->m_iUnk0 = 0;
+        pHit->m_iUnk4 = -1;
+        pHit->m_iUnk8 = -1;
+        pHit->m_fUnkC = -1.0f;
+        pHit->m_iUnk10 = 0;
+        pHit++;
     }
 
-    TUnk7F068444 *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
-        vStart, vDirection, fDistance, aItems,
-        m_pUnk40->m_pUnk20, TNULL, 0, -0x93, lbl_80198068);
-    if (pRayHit == 0) {
-        if (m_oUnk54.m_pUnk8)
-            m_oUnk54.Unk7F1E18F0();
-        return;
-    }
+    TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)TUnk801958E8::ms_pSingleton->Unk7F063540(
+        vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk20, TNULL, 0, -0x93, lbl_80198068);
+    if (pResult != TNULL && !pResult->m_pUnk34->IsA(&ACalamitous::ms_oClass)) {
+        TVector4 vSound = vStart + vDirection * fDistance;
+        ASoundManager::ms_pSingleton->Unk7F03CE84(0x10A, *(const TVector3 *)&vSound, -1.0f);
 
-    TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)pRayHit;
-    TObject *pObject = pResult->m_pUnk34;
-    if (pObject->GetClass()->IsA(&ACalamitous::ms_oClass)) {
+        if (pResult->m_pUnk34->IsA(&ANTCharEntity::ms_oClass)) {
+            TObject &rObject = *pResult->m_pUnk34;
+            ANTCharEntity &rEntity = static_cast<ANTCharEntity &>(rObject);
+            if (rEntity.Unk7F0803B8() == TNULL) {
+                rEntity.Unk7F084650(m_pUnk40 ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x63, &vSound);
+            }
+        }
         Unk06();
         return;
     }
 
-    TVector4 vScaled;
-    vScaled.Multiply(vDirection, fDistance);
-    TVector4 vSound = vScaled + vStart;
-    ASoundManager::ms_pSingleton->Unk7F03CE84(
-        0x10A, *(const TVector3 *)&vSound, -1.0f);
-
-    ANTCharEntity *pEntity = &static_cast<ANTCharEntity &>(static_cast<ANTWorldEntity &>(*pObject));
-    if (pEntity->Unk7F07DB8C()) {
-        TObject *pOther = m_pUnk40 ? static_cast<TObject *>(m_pUnk40) : TNULL;
-        pEntity->Unk7F084650(pOther, 0x63, &vSound);
-    }
-    Unk06();
+    if (HasParticle(m_oUnk54) == TTRUE)
+        m_oUnk54.Unk7F1E18F0();
 }
 
 TFLOAT AProjectileWaterBomb::UnkStripped1() { return -1.0f; }

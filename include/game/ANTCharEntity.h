@@ -56,8 +56,8 @@ public:
     virtual TBOOL Unk7F080388() __asm__("fn_7F080388"); // slot 81: AGameState tests it before adding a controller
     virtual TINT Unk7F0803B0() __asm__("fn_7F0803B0"); // slot 82
     virtual TBOOL Unk7F07DB44(TINT a_iUnk) __asm__("fn_7F07DB44"); // slot 83
-    virtual TBOOL Unk7F07DB8C() __asm__("fn_7F07DB8C"); // slot 84: returns a tested value in AProjectileWaterBomb
-    virtual void *Unk7F0803B8() __asm__("fn_7F0803B8"); // slot 85: AWeapon reads the result
+    virtual TBOOL Unk7F07DB8C() __asm__("fn_7F07DB8C"); // slot 84
+    virtual void *Unk7F0803B8() __asm__("fn_7F0803B8"); // slot 85: AWeapon reads the result; AProjectileWaterBomb only hits a character whose result is null
     virtual TFLOAT Unk7F07FAA4() __asm__("fn_7F07FAA4"); // slot 86: the original returns f1 (60.0f here)
     virtual TFLOAT Unk7F07FAB0() __asm__("fn_7F07FAB0"); // slot 87: the original returns f1
     virtual TBOOL Unk7F07FABC() __asm__("fn_7F07FABC"); // slot 88
