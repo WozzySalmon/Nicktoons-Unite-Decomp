@@ -38,9 +38,7 @@ AWeaponDoodleBob::~AWeaponDoodleBob()
 void AWeaponDoodleBob::Unk7F18BA14(void *a_pEntity)
 {
     m_pEntity = a_pEntity;
-    TRef<AModelInstance> oString(((ANTWorldEntityAnimated *)a_pEntity)->m_pAnimD0->GetModelInstance());
-    TString8 oName("ch_r_locator", TNULL);
-    m_iUnk18 = oString->Unk7F05C1C0(oName);
+    m_iUnk18 = ((ANTWorldEntityAnimated *)a_pEntity)->m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_r_locator", TNULL));
 }
 
 void AWeaponDoodleBob::Unk7F18BA0C(TFLOAT a_fDeltaTime)
@@ -56,16 +54,15 @@ void AWeaponDoodleBob::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 void AWeaponDoodleBob::Unk7F18BA10(const TVector4 &a_rDirection, TBOOL a_bUnk)
 {
     if (m_pEntity) {
-        TRef<AModelInstance> oString(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelInstance());
         TMatrix44 vPosition;
-        oString->Unk7F05C25C(m_iUnk18, vPosition);
-        TVector4 vVelocity;
+        ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk18, vPosition);
+        TVector4 vVelocity = TVector4::VEC_ZERO;
+        TVector4 vStart = vPosition.GetTranslation();
         vVelocity.Set(a_rDirection.x, a_rDirection.y, a_rDirection.z, 1.0f);
-        TVector4 vStart(vPosition.m_f11, vPosition.m_f12, vPosition.m_f13, vPosition.m_f14);
         vVelocity.y = -TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk1C;
         vVelocity.Normalise();
-        TFLOAT fHigh = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk24;
         TFLOAT fLow = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk20;
+        TFLOAT fHigh = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk24;
         TFLOAT fRandom = ARandom::GetSingleton()->m_oRandom.GetFloat();
         vVelocity.Multiply((fHigh - fLow) * fRandom + fLow);
         if (m_pUnk1C)
