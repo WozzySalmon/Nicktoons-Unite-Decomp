@@ -12718,3 +12718,44 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   `TVector4(1, -1, -1, 1)` temporary through a base register but copies it
   with direct stack loads; none of the temporary/named/`Set` forms tried
   match.
+
+## Shields, weapons, props and the end-of-level row (linked units)
+
+- `game/AShieldInvulnerability.cpp` is linked. Its impact effect is a unit of
+  its own, `game/Unk7F1F2734.cpp` (code 0x7F1F2734..0x7F1F27D8, `.rodata`
+  from the effect string at 0x8009E6A8). AShieldInvulnerability's `.rodata`
+  is 0x8009E708..0x8009EA80; `toshi/TRenderName.h` after `<new>` gives the
+  8-aligned "[ERROR]" text. Its static initialiser is named after
+  `GetClass__C22AShieldInvulnerability`. fn_7F1F2A90 verifies with
+  `m_pAnimD0->GetModelRef()->m_vUnk20 = v`.
+- `game/Unk7F1E37D8.cpp` is linked: its `.rodata` is 0x8009BB30..0x8009BBD0
+  ("bad_alloc", "[ERROR]", the TTexture names, then its floats);
+  `lbl_8009BBC8` was split at 0x8009BBD0. fn_7F1E3D3C ages the particle
+  through a local inline (`UpdateAge`). The two T2Vector `Begin`/`End`
+  instantiations got their mangled names.
+- `game/AWeaponBubbleWand.cpp` is linked: the destructor is defined in the
+  `.cpp` after the constructor, the update transforms through a local inline
+  (`TransformInPlace`), and `UnkStripped1` stands for an unused `-1.0f`.
+- `game/Unk7F2AE940.cpp` is linked: Unk7F2AEAB8 reads the position with
+  `m_oTransform.GetTranslation(vecPos)`.
+- `game/ACrystalCentre.cpp` is linked: the update uses
+  `m_oUnkD0.m_vUnk10.Set(...)`; Unk7F1FB784 lowers the effect position's y
+  (not w) and copies it into the matrix with `SetTranslation`.
+- `game/APropCrockerValve.cpp` is linked: when the glow timer is 0 the update
+  falls through to the zero colour (it used to return); the colour is set
+  through `GetModelRef()` temporaries; `toshi/TSkeleton.h` first gives the
+  4-aligned "[ERROR]" (the empty-string stand-in is gone); `UnkStripped`
+  stands for an unused `-1.0f` after Unk7F084718's constants.
+- `game/Unk7F219740.cpp`: TUnk7F219FDC is now TUnk7F219740 (constructor
+  0x7F219740, destructor 0x7F219FDC; the stub in TUnk7F218EAC.h is gone). The
+  constructor is written but NonMatching: same frame and instruction shapes,
+  but the original keeps the `1.0f` constant's address in r25 (one more saved
+  register) and schedules the member stores before the first call
+  differently. Computing the name into a local gets the reload of
+  `m_pUnkB4` after the name call right, but adds 8 bytes to the frame.
+- Left NonMatching after tries (small differences): TGUIIconComponent Paint
+  (alpha `lbz`), Unk7F1E5474 Unk7F1E5BF8 (prologue order), AFxGlow and
+  AFxTorch (a load scheduled across stack stores), AParticleAgeFractionTest
+  GetFraction (register choice), Unk7F1EA950 (copy loop registers),
+  Unk7F087F70 Unk5 (return branch layout), Unk7F1E6C70 fn_7F1E6DA4 (an
+  `fmr` copy of the limit), AWeapon fn_7F18B644 (loop guard order).

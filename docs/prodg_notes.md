@@ -823,3 +823,42 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   declarations to swap them (APropSwitchTarget). Defining an empty virtual
   out of line early in the `.cpp` emits it there; `inline` after the class
   moves it to the group after the static initialiser (ATimmyWeapon).
+- **Small effect classes with their own `"bad_alloc"` block are their own
+  units.** Two `"bad_alloc"` blocks in what looked like one unit's `.rodata`
+  (AShieldInvulnerability) means two source files: the impact effect
+  TUnk7F1F2734 is game/Unk7F1F2734.cpp. Like the other effect units
+  (Unk7F1EDF54, Unk7F1F31EC) it has no `<new>`, and its range starts at its
+  own string, after the `"bad_alloc"` and padding.
+- **An unowned `"bad_alloc"` + `"[ERROR]"` + TTexture block right before a
+  unit's floats belongs to that unit** (Unk7F1E37D8 includes `<new>` and
+  `toshi/TTextureFactory.h`; its old "no `<new>`" comment was wrong).
+- **`ngcld` exits 99 with no message** when a linked unit defines a function
+  under its mangled name while `symbols.txt` still calls it `fn_...`: the
+  original-bytes objects still reference the `fn_` name, and
+  `tools/check_link.py` doesn't report it. Rename the symbols before linking
+  (Unk7F1E37D8's T2Vector `Begin`/`End`).
+
+## Findings from the shield, weapon and GUI units
+
+- **A `TSTRIPPED` inline member defined in a class's header still emits its
+  float constants in the class's own `.cpp`** (an `AParticle::UpdateAge`
+  helper put a `-1.0f` into AParticle.cpp's `.rodata`). A helper inline that
+  only one unit uses belongs in that unit's `.cpp` (`static inline`).
+- **An inline helper changes load order against written-out code.** The
+  particle-ageing code in Unk7F1E37D8's fn_7F1E3D3C loads the member before
+  the `-1.0f` only through an inline function, and AWeaponBubbleWand's
+  in-place `TransformVector(v, m, v)` passes the vector's address as
+  `addi r3; mr r5, r3` only through an inline wrapper (a direct call reuses
+  a saved address register).
+- **Call an inline on the member itself, not through a local pointer to the
+  member**: `m_oUnkD0.m_vUnk10.Set(...)` (ACrystalCentre) and
+  `m_oTransform.GetTranslation(v)` (Unk7F2AE940) give the original's store
+  and load order; `TVector4 *p = &m_oUnkD0.m_vUnk10; p->x = ...` does not.
+- **Stack slots of block-scoped aggregates are shared.** Three
+  `T2GUITransform` scales and a `PPropertyValue` temporary all live at
+  `0x8(r1)` in Unk7F219740's constructor: each transform is in its own
+  `{ }` block. A float whose address is taken (`GetDimensions(fW, fH)`) gets
+  its slot after the aggregates, in declaration order.
+- **Unsolved:** the TGUI components' `Paint` reads the clipped alpha with
+  `lbz 0x33(r1)`. Returning `TUINT8` from the inline gives the `lbz` but keeps
+  the variable's address in a register (TGUIIconComponent, one instruction).
