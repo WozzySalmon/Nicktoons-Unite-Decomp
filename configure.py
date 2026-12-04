@@ -898,6 +898,7 @@ config.libs = [
             Object(Matching, "game/Unk7F243160.cpp"),
             Object(Matching, "game/Unk7F24359C.cpp"),
             Object(Matching, "game/Unk7F243808.cpp"),
+            Object(Matching, "game/Unk7F243AB0.cpp"),
             Object(NonMatching, "game/GCSaveLoadState.cpp"),
             Object(NonMatching, "game/AJellyFishHarvester.cpp"),
             Object(NonMatching, "game/AWeaponUpgradeState.cpp"),

@@ -13719,3 +13719,12 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   a_bCanQuit (TUnk7F24214C's "no room" message at start-up) the third answer
   calls `g_oTheApp.Shutdown(TTRUE)`. The constructor's parameters go to
   0x7C, 0x78 and 0x80 (second, third, fourth).
+
+## game/Unk7F243AB0.cpp (Matching): TUnk7F243AB0, a question job with no callers
+
+- Nothing builds this job: its constructor was dead-stripped, so the file
+  starts with the destructor. The `.rodata` keeps the constructor's 5.0f
+  (after the L"" word); the constructor is `TSTRIPPED` with a guessed
+  one-line body (`ShowText(TNULL, 5.0f)`). Unk27 restarts (TUnk7F24187C)
+  once SaveLoadSKU's 0x88 is clear, else answer 1 goes to
+  TUnk7F243BF8(1) and answer 2 ends with -7.

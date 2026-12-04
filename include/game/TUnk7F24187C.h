@@ -105,6 +105,17 @@ public:
     TBOOL m_bWrongGame;       // 0x90: the file is another game's
 };
 
+// A question job whose constructor no code calls (it was dead-stripped, so
+// the class keeps the address of its destructor). While the card stays
+// unmounted it waits for an answer: 1 goes on to TUnk7F243BF8(1), 2 ends
+// with -7; once the card is back it starts again (TUnk7F24187C).
+class TUnk7F243AB0 : public GCSaveLoadState {
+public:
+    TSTRIPPED TUnk7F243AB0();
+    virtual ~TUnk7F243AB0();
+    virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime);
+};
+
 // 0x108 bytes.
 class TUnk7F243BF8 : public GCSaveLoadState {
 public:
