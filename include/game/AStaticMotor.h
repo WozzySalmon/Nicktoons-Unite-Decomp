@@ -44,9 +44,9 @@ public:
     virtual void Unk42(TFLOAT a_fUnk) __asm__("fn_7F0BC910");
     virtual void Unk43(TINT a_iUnk) __asm__("fn_7F0BC914");
     virtual TBOOL Unk38() __asm__("fn_7F0BC918");
-    virtual void Unk39(TBOOL a_bUnk) __asm__("fn_7F0BC920");
+    virtual void Unk39(bool a_bUnk) __asm__("fn_7F0BC920");
     virtual TBOOL Unk40() __asm__("fn_7F0BC924");
-    virtual void Unk41(TBOOL a_bUnk) __asm__("fn_7F0BC92C");
+    virtual void Unk41(bool a_bUnk) __asm__("fn_7F0BC92C");
     virtual TVector4 Unk46() __asm__("fn_7F0BC930");
 
     TUINT8 m_aUnk18[0x8]; // 0x18
@@ -81,9 +81,9 @@ inline void AStaticMotor::Unk37(TINT a_iUnk) {}
 inline void AStaticMotor::Unk42(TFLOAT a_fUnk) {}
 inline void AStaticMotor::Unk43(TINT a_iUnk) {}
 inline TBOOL AStaticMotor::Unk38() { return TFALSE; }
-inline void AStaticMotor::Unk39(TBOOL a_bUnk) {}
+inline void AStaticMotor::Unk39(bool a_bUnk) {}
 inline TBOOL AStaticMotor::Unk40() { return TFALSE; }
-inline void AStaticMotor::Unk41(TBOOL a_bUnk) {}
+inline void AStaticMotor::Unk41(bool a_bUnk) {}
 // Returned through a reference: `return TVector4::VEC_NEGY` loads the first
 // word before taking the vector's address.
 inline TVector4 AStaticMotor::Unk46()

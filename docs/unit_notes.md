@@ -13750,3 +13750,27 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   `if`/`else` (cross-jumped); a `?:` in the argument gives other code.
 - With this file all ten memory-card jobs (0x7F24187C-0x7F2443F8) are
   Matching; only game/GCSaveLoadState.cpp is left NonMatching.
+
+## game/Unk7F0B6614.cpp (NonMatching, in progress): AGndMotorComponent
+
+- Replaced the last class stub. The class (0x190 bytes, include/game/
+  AGndMotorComponent.h) has its full vtable: slots 6-53 override
+  AMotorComponent's and add six (47-53). 33 of its functions are inline
+  accessors emitted after the static initialiser in the order of their
+  definitions in the header (so they keep their `fn_` names through asm
+  labels); all of them match.
+- The constructor matches with every member but three in the initialiser
+  list: the jump trajectory (TUnk7F1ACC00 at 0xC0) is built between 0xB0 and
+  0x100. The three motor-data floats (0x68, 0x74, 0x6C) are set in the body
+  through one local pointer.
+- Slots 39, 41 and 48 store `!a_bUnk` as `xori 1`: their parameters are
+  `bool` (4 bytes with this compiler); AMotorComponent's and AStaticMotor's
+  declarations changed to match (every caller passes a constant).
+- Unk15 is `TBOOL bResult = TFALSE; if (m_iUnk80 > 0) bResult = ...; return
+  bResult;` (the `mfcr` form); a plain `&&` gives branches.
+- `lbl_801973AC` (.sbss) is a copy of the constant `lbl_801981D0` (cos 50)
+  made by the static initialiser; the collision callbacks read the copy.
+- Left: the 30 non-inline functions from fn_7F0B6918 to fn_7F0BA764, the
+  two local collision callbacks (vtables lbl_8005BE58 and lbl_8005BEA0,
+  functions fn_7F0BADE0 and fn_7F0BAED8-fn_7F0BAF48) and the touch list's
+  destructor (fn_7F0BAE48). The unit's `.rodata` starts at 0x8005BB90.

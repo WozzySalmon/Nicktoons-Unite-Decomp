@@ -53,9 +53,9 @@ public:
     virtual TINT Unk36() = 0;
     virtual void Unk37(TINT a_iUnk) = 0;
     virtual TBOOL Unk38() = 0;
-    virtual void Unk39(TBOOL a_bUnk) = 0;
+    virtual void Unk39(bool a_bUnk) = 0;
     virtual TBOOL Unk40() = 0;
-    virtual void Unk41(TBOOL a_bUnk) = 0;
+    virtual void Unk41(bool a_bUnk) = 0;
     virtual void Unk42(TFLOAT a_fUnk) = 0;
     virtual void Unk43(TINT a_iUnk) = 0;
     virtual void Unk7F0BB174(TINT a_iUnk) __asm__("fn_7F0BB174");

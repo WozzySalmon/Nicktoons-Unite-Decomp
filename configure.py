@@ -371,6 +371,7 @@ config.libs = [
             Object(Matching, "game/AParticleEmitStrategy.cpp"),
             Object(Matching, "game/AMotorComponent.cpp"),
             Object(Matching, "game/AStaticMotor.cpp"),
+            Object(NonMatching, "game/Unk7F0B6614.cpp"),
             Object(NonMatching, "game/AEnemy.cpp"),
             Object(Matching, "game/Unk7F0C0AE4.cpp"),
             Object(NonMatching, "game/AEnemyBehaviour.cpp"),
