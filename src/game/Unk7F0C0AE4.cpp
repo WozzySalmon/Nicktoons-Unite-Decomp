@@ -1,32 +1,21 @@
-// Stub written by tools/gen_class_stubs.py: only the registration of
-// class AEnemyBehaviour: the TClass object, GetClass, the functions
-// the TClass is built from and the destructor (a non-empty initialise function stays
-// the original's code). The class layout is a placeholder of the
-// right size, not the real one. The rest of the unit is still the
-// original's code.
+// The unit 0x7F0C0AE4-0x7F0C0B18: only the destructor of a class whose
+// constructor is in no retained code (its vtable, 0x8005CEC0, is read by
+// nothing else). The vtable pointer is at 0x214, after the class's data.
+
 #include <new>
-#include "toshi/TObject.h"
+#include "toshi/TTextureFactory.h"
+#include "toshi/TPString8Static.h"
 
-class AAIBehaviour : public TObject {
+class TUnk7F0C0AE4 {
 public:
-    virtual ~AAIBehaviour();
-    static TClass ms_oClass;
+    virtual ~TUnk7F0C0AE4();
+
+    TUINT8 m_aUnk00[0x214]; // 0x0
 };
 
-class AEnemyBehaviour : public AAIBehaviour {
-    TDECLARE_CLASS();
+// Stand-ins for two functions the original linker removed: each left a
+// 0.0f in .rodata (0x8005CEB4 and 0x8005CEB8), before the vtable.
+TSTRIPPED static TFLOAT TUnk7F0C0AE4StrippedZero1() { return 0.0f; }
+TSTRIPPED static TFLOAT TUnk7F0C0AE4StrippedZero2() { return 0.0f; }
 
-public:
-    virtual ~AEnemyBehaviour() {};
-
-    AEnemyBehaviour() __asm__("fn_7F0C0C04");
-
-    TUINT8 m_aUnk[0x11c];
-};
-
-TClass *AEnemyBehaviour::GetClass() const { return &ms_oClass; }
-TObject *AEnemyBehaviour::CreateTObject() { return (TObject *)new AEnemyBehaviour(); }
-TObject *AEnemyBehaviour::CreateTObjectInPlace(void *a_pPtr) { return (TObject *)new (a_pPtr) AEnemyBehaviour(); }
-TClass AEnemyBehaviour::ms_oClass("AEnemyBehaviour", &AAIBehaviour::ms_oClass, AEnemyBehaviour::CreateTObject, AEnemyBehaviour::CreateTObjectInPlace,
-                       AEnemyBehaviour::InitialiseClass, AEnemyBehaviour::DeinitialiseClass, 0x10000,
-                       sizeof(AEnemyBehaviour), 16);
+TUnk7F0C0AE4::~TUnk7F0C0AE4() {}

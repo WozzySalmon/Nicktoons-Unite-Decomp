@@ -13456,3 +13456,14 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   word to float). AEnemySchedule now calls `GetEnemy()->Unk7F0BE44C()` (the
   original passes the enemy in r3); ADoomsdayTrooper's slot 20 calls
   `AEnemy::Unk7F083414`.
+
+## game/Unk7F0C0AE4.cpp (Matching: 1 function)
+
+- The unit is only the destructor of an unnamed class (`TUnk7F0C0AE4`, 0x218
+  bytes, vtable pointer at 0x214 after its data). No retained code builds
+  one: nothing but the destructor reads its vtable (0x8005CEC0). Its own
+  `.rodata` (0x8005CE40-0x8005CED8) starts with a second `"bad_alloc"`,
+  which is how the unit boundary was found; the old Unk7F0C0AE4 split was
+  this unit plus AEnemyBehaviour (now `game/AEnemyBehaviour.cpp`, from
+  0x7F0C0B18). Two stripped stand-ins supply the two 0.0f words before the
+  vtable.
