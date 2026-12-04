@@ -156,7 +156,8 @@ public:
     void Unk7F0794EC() __asm__("fn_7F0794EC");
     void Unk7F079564() __asm__("fn_7F079564");
     void Unk7F07A5C4(TINT a_iUnk) __asm__("fn_7F07A5C4");
-    void Unk7F07B1D0() __asm__("fn_7F07B1D0");
+    void Unk7F07B1D0();
+    TPString8 Unk7F07C1C8(TINT a_iMove);
     void Unk7F07F624() __asm__("fn_7F07F624");
     // The state at 0x174 (the player characters' weapon). Read through the
     // getter, `GetUnk174() == 0 || GetUnk174() == 1` keeps two compares as

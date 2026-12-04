@@ -28,6 +28,7 @@
 #include "game/APropTrampPlatform.h"
 #include "toshi/TMath.h"
 #include "toshi/TRef.h"
+#include "toshi/TPString8Static.h"
 #include "game/AAnimatableObject.h"
 #include "game/AAIBehaviour.h"
 #include "game/AAISchedule.h"
@@ -64,8 +65,13 @@ extern TPString8 lbl_801970F0 __asm__("lbl_801970F0");
 extern TPString8 lbl_801970F4 __asm__("lbl_801970F4");
 extern TPString8 lbl_80197104 __asm__("lbl_80197104");
 extern TPString8 lbl_801971D8 __asm__("lbl_801971D8");
-extern TPString8 lbl_80126BA4 __asm__("lbl_80126BA4");
-extern TPString8 lbl_80126BB0 __asm__("lbl_80126BB0");
+// Two global pooled strings with their text (another unit builds them).
+extern TPString8Static lbl_80126BA4 __asm__("lbl_80126BA4");
+extern TPString8Static lbl_80126BB0 __asm__("lbl_80126BB0");
+extern TPString8 lbl_801970CC __asm__("lbl_801970CC");
+extern TPString8 lbl_80197108 __asm__("lbl_80197108");
+extern TPString8 lbl_801970D4 __asm__("lbl_801970D4");
+extern TFLOAT lbl_801959C0 __asm__("lbl_801959C0");
 extern TFLOAT lbl_801959C4 __asm__("lbl_801959C4");
 extern TFLOAT lbl_801959C8 __asm__("lbl_801959C8");
 extern TPString8 lbl_80196F44 __asm__("lbl_80196F44");
@@ -1195,6 +1201,23 @@ TBOOL ANTCharEntity::Unk7F07B170()
     return 1;
 }
 
+// Turns the motor towards the entity at 0x16C, unless the motor already
+// moves away from it (its direction on XZ points the other way).
+void ANTCharEntity::Unk7F07B1D0()
+{
+    if (m_pUnk16C) {
+        TVector4 vFacing = m_pUnk16C->GetTranslation() - GetTranslation();
+        vFacing.NormaliseXZ();
+        TVector4 vVelocity;
+        m_oComponents.m_pMotor->Unk17(vVelocity);
+        TVector4 vDirection = vVelocity;
+        vDirection.NormaliseXZ();
+        if (vVelocity.MagnitudeSqXZ() != 0.0f && vDirection.x * vFacing.x + vDirection.z * vFacing.z <= 0.0f)
+            return;
+        m_oComponents.m_pMotor->Unk25(vFacing);
+    }
+}
+
 TBOOL ANTCharEntity::Unk7F07B314(void *a_pCaller, void *a_pOwner, void *a_pData)
 {
     return static_cast<ANTCharEntity *>(a_pCaller)->Unk7F07B334(static_cast<AAnimationBreakpoint *>(a_pOwner),
@@ -1616,6 +1639,111 @@ void ANTCharEntity::Unk7F07BFF8(TFLOAT a_fDeltaTime)
     oModel->Unk7F05BD54(m_vTranslation, Unk7F084050());
 }
 
+// The animation of a move (a_iMove 20, 22 or 23): one set unless the motor's
+// slot 11 is below lbl_801959C0, another then; none for other moves.
+TPString8 ANTCharEntity::Unk7F07C1C8(TINT a_iMove)
+{
+    if (!(m_oComponents.m_pMotor->Unk11() < lbl_801959C0)) {
+        switch (a_iMove) {
+        case 20:
+            return lbl_801970EC;
+        case 22:
+            return lbl_801970CC;
+        case 23:
+            return lbl_801970D8;
+        }
+    } else {
+        switch (a_iMove) {
+        case 20:
+            return lbl_801970F4;
+        case 22:
+            return lbl_801970D4;
+        case 23:
+            return lbl_801970E0;
+        }
+    }
+    return TPString8();
+}
+
+// Plays the animation of a state (slot 133) unless it already plays.
+void ANTCharEntity::Unk7F07C2F0(TINT a_iState)
+{
+    switch (a_iState) {
+    case 20:
+        if (!m_pAnimD0->Unk7F020E64(Unk7F07C1C8(20)))
+            m_pAnimD0->PlayAnimation(Unk7F07C1C8(a_iState));
+        break;
+    case 22:
+        if (!m_pAnimD0->Unk7F020E64(Unk7F07C1C8(22))) {
+            m_pAnimD0->PlayAnimation(Unk7F07C1C8(a_iState));
+            AAnimatableObject *pAnim = m_pAnimD0;
+            TUnk7F02496C *pRef = pAnim->m_oUnk18.FindAnimationRef(Unk7F07C1C8(a_iState));
+            if (pRef)
+                pRef->Unk7F0246C8(1.3f);
+        }
+        break;
+    case 23:
+        if (!m_pAnimD0->Unk7F020E64(Unk7F07C1C8(23))) {
+            m_pAnimD0->PlayAnimation(Unk7F07C1C8(a_iState));
+            TUnk7F02496C *pRef = m_pAnimD0->m_oUnk18.Unk7F024BC8();
+            if (pRef) {
+                pRef->Unk7F024750(1.0f);
+                pRef->m_pSkeleton->UpdateState();
+            }
+        }
+        break;
+    case 3:
+        if (!m_pAnimD0->Unk7F020E64(lbl_801971D8)) {
+            m_pAnimD0->PlayAnimation(lbl_801971D8);
+            Unk7F08462C(m_pAnimD0->Unk7F020F98(lbl_801971D8));
+        }
+        break;
+    case 1:
+        if (!m_pAnimD0->Unk7F020E64(lbl_801971EC))
+            m_pAnimD0->PlayAnimation(lbl_801971EC);
+        break;
+    case 14:
+        if (!m_pAnimD0->Unk7F020E64(lbl_80196FF0))
+            m_pAnimD0->PlayAnimation(lbl_80196FF0);
+        break;
+    case 0:
+        if (!m_pAnimD0->Unk7F020E64(lbl_801972C4))
+            m_pAnimD0->PlayAnimation(lbl_801972C4);
+        break;
+    case 11:
+        if (!m_pAnimD0->Unk7F020E64(lbl_80126BB0.m_oString) && m_pAnimD0->Unk7F020C54(lbl_80126BB0.m_oString) == TTRUE)
+            m_pAnimD0->PlayAnimation(lbl_80126BB0.m_oString);
+        break;
+    case 12:
+    case 0x81:
+        if (!m_pAnimD0->Unk7F020E64(lbl_80197104))
+            m_pAnimD0->PlayAnimation(lbl_80197104);
+        break;
+    case 13:
+        switch (m_iUnk280) {
+        case 5:
+        case 6:
+            if (!m_pAnimD0->Unk7F020E64(lbl_80197104))
+                m_pAnimD0->PlayAnimation(lbl_80197104);
+            break;
+        case 8:
+        case 9:
+            if (!m_pAnimD0->Unk7F020E64(lbl_80197108))
+                m_pAnimD0->PlayAnimation(lbl_80197108);
+            break;
+        }
+        break;
+    case 2:
+    case 5:
+        if (!m_pAnimD0->Unk7F020E64(lbl_801970A8)) {
+            m_pAnimD0->PlayAnimation(lbl_801970A8);
+            m_pAnimD0->Unk7F020DF4(lbl_801972C4);
+            m_pAnimD0->Unk7F020DF4(lbl_801971EC);
+        }
+        break;
+    }
+}
+
 void ANTCharEntity::Unk7F07C86C(TFLOAT)
 {
     TUnk7F074AB4 *pMotor = m_oComponents.m_pMotor;
@@ -1730,11 +1858,11 @@ void ANTCharEntity::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEn
             Unk7F084810(0x16, -1.0f);
     }
     TPooledString8 *pName = static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName.GetPtr();
-    if (pName == lbl_80126BB0.GetPtr()) {
-        reinterpret_cast<AAnimatableObject *>(a_pBreakpoint)->PlayAnimation(lbl_80126BA4);
+    if (pName == lbl_80126BB0.m_oString.GetPtr()) {
+        reinterpret_cast<AAnimatableObject *>(a_pBreakpoint)->PlayAnimation(lbl_80126BA4.m_oString);
         return;
     }
-    if (pName == lbl_80126BA4.GetPtr()) {
+    if (pName == lbl_80126BA4.m_oString.GetPtr()) {
         if (m_oComponents.m_pUnk14->m_iUnk10 == 0) {
             m_oComponents.m_pMotor->Unk43(1);
             m_oComponents.m_pMotor->Unk7F0BB174(1);
