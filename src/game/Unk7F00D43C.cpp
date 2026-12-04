@@ -17,28 +17,28 @@
 // The object the load entry opens (0xB4 bytes). When the base is done:
 // with result 1, the load screen if a slot holds a game (else the screen
 // says so, step 8); otherwise the screen goes back to its menu.
-class TUnk7F00D43C : public TUnk7F240BBCGoddard {
+class TUnk7F00D43C : public SaveLoadSKU {
 public:
     TUnk7F00D43C(TUnk7F00D59C *a_pScreen, TUnk7F240314 *a_pMemory);
     virtual ~TUnk7F00D43C() {}
-    virtual void Unk17();
+    virtual void OnRemoval();
 
     TUnk7F00D59C *m_pScreen;   // 0xAC
     TUnk7F240314 *m_pMemory;   // 0xB0
 };
 
 TUnk7F00D43C::TUnk7F00D43C(TUnk7F00D59C *a_pScreen, TUnk7F240314 *a_pMemory)
-    : TUnk7F240BBCGoddard(a_pMemory, 1)
+    : SaveLoadSKU(a_pMemory, 1)
 {
     m_pScreen = a_pScreen;
     m_pMemory = a_pMemory;
 }
 
-void TUnk7F00D43C::Unk17()
+void TUnk7F00D43C::OnRemoval()
 {
-    TUnk7F240BBCGoddard::Unk17();
+    SaveLoadSKU::OnRemoval();
 
-    if (m_aUnk[0x74 / 4 - 1] == 1) {
+    if (m_iResult == 1) {
         TBOOL bFound = TFALSE;
         for (TINT i = 0; i <= 2; i++) {
             if (m_pMemory->m_pUnkC->GetSlot(i)->m_iState) {
@@ -170,7 +170,7 @@ void TUnk7F00D59C::Unk06(TFLOAT a_fDeltaTime)
             delete m_pMemory;
         m_pMemory = TNULL;
         TUnk7F00F70C *pSave = new TUnk7F00F70C(&m_iSaveAnswer, g_oTheApp.m_pUnk68);
-        pSave->Unk34();
+        pSave->Unk33();
         m_pState->m_iUnk74 = 0;
         TUnk7F0115C4::ms_pSingleton->Unk7F011918(pSave);
         m_iUnk08 = 7;
@@ -193,7 +193,7 @@ void TUnk7F00D59C::Unk06(TFLOAT a_fDeltaTime)
     case 2: {
         m_pMemory = new TUnk7F240314(0x2000, 0x20, 0x2040, 0);
         TUnk7F00F598 *pSaveLoad = new TUnk7F00F598(this, m_pMemory);
-        pSaveLoad->Unk32();
+        pSaveLoad->Unk31();
         m_pState->m_iUnk74 = 0;
         TUnk7F0115C4::ms_pSingleton->Unk7F011918(pSaveLoad);
         m_iUnk08 = 3;
@@ -202,7 +202,7 @@ void TUnk7F00D59C::Unk06(TFLOAT a_fDeltaTime)
     case 4: {
         m_pMemory = new TUnk7F240314(0x2000, 0x20, 0x2040, 0);
         TUnk7F00D43C *pLoad = new TUnk7F00D43C(this, m_pMemory);
-        pLoad->Unk31();
+        pLoad->Unk30();
         m_pState->m_iUnk74 = 0;
         TUnk7F0115C4::ms_pSingleton->Unk7F011918(pLoad);
         m_iUnk08 = 5;

@@ -143,7 +143,7 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
             g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0 = oOptions;
             g_oTheApp.m_unk70 = m_iSlot64;
             TUnk7F00F70C *pMenu = new TUnk7F00F70C(&m_iAnswer5C, g_oTheApp.m_pUnk68);
-            pMenu->Unk34();
+            pMenu->Unk33();
             TUnk7F0115C4::ms_pSingleton->Unk7F011918(pMenu);
             m_iStep144 = 4;
         }

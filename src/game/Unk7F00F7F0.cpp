@@ -67,7 +67,7 @@ void TUnk7F00F7F0::Unk06(TFLOAT a_fDeltaTime)
             g_oTheApp.m_unk70 = m_iSlot;
 
             TUnk7F00F70C *pSave = new TUnk7F00F70C(&m_iSaveAnswer, g_oTheApp.m_pUnk68);
-            pSave->Unk34();
+            pSave->Unk33();
             m_pState->m_iUnk74 = 0;
             TUnk7F0115C4::ms_pSingleton->Unk7F011918(pSave);
             m_iUnk08 = 4;

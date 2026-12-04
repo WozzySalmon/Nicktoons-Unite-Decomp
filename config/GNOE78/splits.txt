@@ -3676,10 +3676,13 @@ game/SaveLoad.cpp:
 	.rodata     start:0x800A86D0 end:0x800A8820
 	.bss        start:0x8012DB68 end:0x8012DB98
 
-game/Unk7F240B04.cpp:
+game/SaveLoadSKU.cpp:
 	.vmtext     start:0x7F240B04 end:0x7F24187C
 	.ctors      start:0x7F3150AC end:0x7F3150B0
 	.dtors      start:0x7F315958 end:0x7F31595C
+	.rodata     start:0x800A8820 end:0x800A8A10
+	.bss        start:0x8012DB98 end:0x8012DBC8
+	.sdata      start:0x80195F20 end:0x80195F28
 
 game/Unk7F24187C.cpp:
 	.vmtext     start:0x7F24187C end:0x7F24547C

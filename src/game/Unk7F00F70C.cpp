@@ -5,17 +5,17 @@
 #include "game/AGoddardSaveState.h"
 
 TUnk7F00F70C::TUnk7F00F70C(TINT *a_pAnswer, TUnk7F240314 *a_pMemory)
-    : TUnk7F240BBCGoddard(a_pMemory, 1)
+    : SaveLoadSKU(a_pMemory, 1)
 {
     m_pAnswerAC = a_pAnswer;
     m_pMemoryB0 = a_pMemory;
 }
 
-void TUnk7F00F70C::Unk17()
+void TUnk7F00F70C::OnRemoval()
 {
-    TUnk7F240BBCGoddard::Unk17();
+    SaveLoadSKU::OnRemoval();
 
-    switch (m_aUnk[0x74 / 4 - 1]) {
+    switch (m_iResult) {
     case 1:
         *m_pAnswerAC = 1;
         break;

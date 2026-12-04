@@ -535,17 +535,7 @@ void TUnk7F2402AC::Unk7F24091C(TINT16 a_iValue)
 
 // --- SaveLoad ---
 
-SaveLoad::SaveLoad()
-{
-}
-
-SaveLoad::~SaveLoad()
-{
-}
-
-// --- SaveLoad ---
-
-void SaveLoad::Unk34()
+SaveLoad::SaveLoad(TUnk7F240314 *a_pSaveData, TBOOL a_bUnk)
 {
 }
 

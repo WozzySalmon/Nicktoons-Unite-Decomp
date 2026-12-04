@@ -5,17 +5,17 @@
 #include "game/AGoddardSaveState.h"
 
 TUnk7F00F598::TUnk7F00F598(TUnk7F00D59C *a_pScreen, TUnk7F240314 *a_pMemory)
-    : TUnk7F240BBCGoddard(a_pMemory, 1)
+    : SaveLoadSKU(a_pMemory, 1)
 {
     m_pScreen = a_pScreen;
     m_pMemory = a_pMemory;
 }
 
-void TUnk7F00F598::Unk17()
+void TUnk7F00F598::OnRemoval()
 {
-    TUnk7F240BBCGoddard::Unk17();
+    SaveLoadSKU::OnRemoval();
 
-    switch (m_aUnk[0x74 / 4 - 1]) {
+    switch (m_iResult) {
     case 1: {
         TUnk7F00F7F0 *pNext = new TUnk7F00F7F0(m_pScreen->m_pState, m_pMemory);
         m_pScreen->SwitchTo(pNext);

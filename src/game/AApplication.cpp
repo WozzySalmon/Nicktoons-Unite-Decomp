@@ -7,7 +7,7 @@
 #include "game/T2GUIFontManager.h"
 #include "game/TUnk801956B4.h"
 #include "game/TUnk80195D1C.h"
-#include "game/SaveLoad.h"
+#include "game/SaveLoadSKU.h"
 #include "game/TUnk80196104.h"
 #include "game/TUnk7F038FFC.h"
 #include "toshi/TDebug.h"
@@ -33,7 +33,6 @@ void fn_80024ED8(void);
 void fn_7F2DA810(void);
 void fn_7F2D75BC(void);
 void fn_80019220(TINT, TINT, TINT);
-void fn_7F241110(void *);
 void fn_8003B4C8(TINT *, TINT);
 void fn_8003A67C(void);
 void fn_80041F0C(void);
@@ -192,68 +191,16 @@ void fn_7F015224(void);
 void Unk7F02FE88();
 }
 
-// The object InitApp makes last. Its class is defined in this file: the vtable
-// (0x80042AF0, 36 functions) and two of its functions (the destructor fn_7F006340
-// and the slot-17 override fn_7F006370) are here. Slots 4-14, 18, 19 and 22-27
-// point at functions around 0x7F010000 that this class probably overrides; they
-// keep the base names here until that file is decompiled.
-class TUnk7F240BBCBase { // a Toshi TObject: vtable at 0
-    // The asm names are the functions in AUnk80042AF0's vtable (0x80042AF0) at
-    // each slot. Some may be overrides from a class in between.
+// The object InitApp makes last: a SaveLoadSKU (game/SaveLoadSKU.cpp) whose
+// OnRemoval also calls AGameLoader::Unk7F00FCFC. Its vtable (0x80042AF0) and
+// destructor (fn_7F006340) and OnRemoval (fn_7F006370) are in this unit.
+class AUnk80042AF0 : public SaveLoadSKU {
 public:
-    // Slot 0 is SaveLoadSKU's GetClass: this class is SaveLoadSKU or derives
-    // from it without its own GetClass.
-    virtual TClass *GetClass() __asm__("GetClass__C11SaveLoadSKU");
-    virtual void Delete() __asm__("Delete__7TObject");
-    virtual ~TUnk7F240BBCBase();
-    virtual void Unk4() __asm__("fn_7F0102FC");
-    virtual void Unk5() __asm__("fn_7F011534");
-    virtual void Unk6() __asm__("fn_7F0103CC");
-    virtual void Unk7() __asm__("fn_7F241714");
-    virtual void Unk8() __asm__("fn_7F012C8C");
-    virtual void Unk9() __asm__("fn_7F012CAC");
-    virtual void Unk10() __asm__("fn_7F010740");
-    virtual void Unk11() __asm__("fn_7F011538");
-    virtual void Unk12() __asm__("fn_7F0109F4");
-    virtual void Unk13() __asm__("fn_7F010AAC");
-    virtual void Unk14() __asm__("fn_7F011554");
-    virtual void Unk15() __asm__("fn_7F2413D8");
-    virtual void Unk16() __asm__("fn_7F241088");
-    virtual void Unk17();
-    virtual void Unk18() __asm__("fn_7F010FE0");
-    virtual void Unk19() __asm__("fn_7F010F1C");
-    virtual void Unk20() __asm__("fn_7F24164C");
-    virtual void Unk21() __asm__("fn_7F24166C");
-    virtual void Unk22() __asm__("fn_7F010AFC");
-    virtual void Unk23() __asm__("fn_7F010B9C");
-    virtual void Unk24() __asm__("fn_7F01155C");
-    virtual void Unk25() __asm__("fn_7F011564");
-    virtual void Unk26() __asm__("fn_7F012EBC");
-    virtual void Unk27() __asm__("fn_7F012DD4");
-    virtual void Unk28() __asm__("fn_7F241194");
-    virtual void Unk29() __asm__("fn_7F2411E0");
-    virtual void Unk30() __asm__("fn_7F24122C");
-    virtual void Unk31() __asm__("fn_7F2412EC");
-    virtual void Unk32() __asm__("fn_7F241338");
-    virtual void Unk33() __asm__("fn_7F241384");
-    virtual void Unk34() __asm__("fn_7F24128C");
-    virtual void Unk35();
-    virtual void Unk36() __asm__("fn_7F2413D0");
-};
-class TUnk7F240BBC : public TUnk7F240BBCBase { // own vtable 0x800A88D0
-public:
-    TUnk7F240BBC(TUnk7F240314 *a_pUnk, TINT a_iUnk) __asm__("fn_7F240BBC"); // fn_7F240BBC
-    virtual ~TUnk7F240BBC();                         // fn_7F240F54
-    virtual void Unk17() __asm__("fn_7F2410CC");                            // fn_7F2410CC
-    TINT m_unk04[(0xAC - 4) / 4];
-};
-class AUnk80042AF0 : public TUnk7F240BBC { // 0xAC bytes
-public:
-    AUnk80042AF0() : TUnk7F240BBC(g_oTheApp.m_pUnk68, 1) {}
+    AUnk80042AF0() : SaveLoadSKU(g_oTheApp.m_pUnk68, 1) {}
     virtual ~AUnk80042AF0() {}
-    virtual void Unk17()
+    virtual void OnRemoval()
     {
-        TUnk7F240BBC::Unk17();
+        SaveLoadSKU::OnRemoval();
         AGameLoader::Unk7F00FCFC();
     }
 };
@@ -507,7 +454,7 @@ void AApplication::InitApp()
     TThread::Sleep(200);
     m_pUnk60->Update(0.1f);
     AUnk80042AF0 *pUnk = new AUnk80042AF0;
-    pUnk->Unk28();
+    pUnk->Unk27();
     TUnk7F0115C4::ms_pSingleton->Unk7F011918(pUnk);
     m_pUnk20->Update(0.0f);
     TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
@@ -526,7 +473,7 @@ void AApplication::Shutdown(TBOOL a_bUnk)
 {
     if (TUnk7F0115C4::IsSingletonCreated()) {
         if (TUnk7F0115C4::ms_pSingleton->GetUnk()->IsA(&SaveLoad::ms_oClass) == TTRUE)
-            fn_7F241110(TUnk7F0115C4::ms_pSingleton->GetUnk());
+            ((SaveLoadSKU *)TUnk7F0115C4::ms_pSingleton->GetUnk())->Unk7F241110();
     }
     fn_8003A4B4();
     fn_80025D44(1);

@@ -50,11 +50,11 @@ public:
 
 // The save/load object the options screen opens (0xB0 bytes, vtable
 // lbl_80099050).
-class TUnk7F1CBA30 : public TUnk7F240BBCGoddard {
+class TUnk7F1CBA30 : public SaveLoadSKU {
 public:
     TUnk7F1CBA30(TUnk7F1CBB30 *a_pScreen) __asm__("fn_7F1CBA30");
     virtual ~TUnk7F1CBA30();
-    virtual void Unk17();
+    virtual void OnRemoval();
 
     TUnk7F1CBB30 *m_pScreen; // 0xAC
 };

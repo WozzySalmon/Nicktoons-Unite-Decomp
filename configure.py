@@ -876,6 +876,7 @@ config.libs = [
             Object(NonMatching, "game/APropPickupable.cpp"),
             Object(NonMatching, "game/APropStamper.cpp"),
             Object(NonMatching, "game/SaveLoad.cpp"),
+            Object(Matching, "game/SaveLoadSKU.cpp"),
             Object(NonMatching, "game/AJellyFishHarvester.cpp"),
             Object(NonMatching, "game/AWeaponUpgradeState.cpp"),
             Object(NonMatching, "game/Unk7F062D44.cpp"),

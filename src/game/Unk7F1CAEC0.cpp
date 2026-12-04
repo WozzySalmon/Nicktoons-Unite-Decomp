@@ -221,15 +221,15 @@ TBOOL TUnk7F1CAEC0::Unk12()
 // --- TUnk7F1CBA30 and the options screen TUnk7F1CBB30 ---
 
 TUnk7F1CBA30::TUnk7F1CBA30(TUnk7F1CBB30 *a_pScreen)
-    : TUnk7F240BBCGoddard(g_oTheApp.m_pUnk68, 1)
+    : SaveLoadSKU(g_oTheApp.m_pUnk68, 1)
 {
     m_pScreen = a_pScreen;
 }
 
-void TUnk7F1CBA30::Unk17()
+void TUnk7F1CBA30::OnRemoval()
 {
-    m_pScreen->Unk7F1CBAC8(m_aUnk[0x74 / 4 - 1] == 1);
-    TUnk7F240BBCGoddard::Unk17();
+    m_pScreen->Unk7F1CBAC8(m_iResult == 1);
+    SaveLoadSKU::OnRemoval();
 }
 
 void TUnk7F1CBB30::Unk7F1CBAC8(TINT a_iFlag)

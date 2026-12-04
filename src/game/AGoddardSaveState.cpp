@@ -14,17 +14,17 @@ extern const TCHAR s_szBadAlloc[];
 extern const TCHAR s_szInputMap[];
 
 TUnk7F1D7108::TUnk7F1D7108(AGoddardSaveState *a_pState, TUnk7F240314 *a_pMemory)
-    : TUnk7F240BBCGoddard(a_pMemory, 1)
+    : SaveLoadSKU(a_pMemory, 1)
 {
     m_pUnkAC = a_pState;
     m_pUnkB0 = a_pMemory;
 }
 
-void TUnk7F1D7108::Unk17()
+void TUnk7F1D7108::OnRemoval()
 {
-    TUnk7F240BBCGoddard::Unk17();
+    SaveLoadSKU::OnRemoval();
 
-    switch (m_aUnk[0x74 / 4 - 1]) {
+    switch (m_iResult) {
     case 1: {
         AGoddardSlotSelect *pSelect = new AGoddardSlotSelect();
         pSelect->Unk7F1D7B78(m_pUnkAC, m_pUnkB0);
@@ -124,7 +124,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
     case 0: {
         m_pUnk5C = new TUnk7F240314(0x2000, 0x20, 0x2040, 0);
         TUnk7F1D7108 *pList = new TUnk7F1D7108(this, m_pUnk5C);
-        pList->Unk32();
+        pList->Unk31();
         TUnk7F0115C4::ms_pSingleton->Unk7F011918(pList);
         return m_iStep = 1;
     }
@@ -145,7 +145,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
         delete m_pUnk5C;
         m_pUnk5C = TNULL;
         TUnk7F00F70C *pMenu = new TUnk7F00F70C(&m_iUnk60, g_oTheApp.m_pUnk68);
-        pMenu->Unk34();
+        pMenu->Unk33();
         TUnk7F0115C4::ms_pSingleton->Unk7F011918(pMenu);
         return m_iStep = 3;
     }

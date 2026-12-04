@@ -13181,3 +13181,28 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   member-by-member `TMinterm::operator=`; FindFont reads the name through
   `TPString8`'s `const TString8 *` conversion; FindWidgetClass is a member
   (the name is in r4), unlike OpenBarnyard's static one.
+
+## game/SaveLoadSKU.cpp (was Unk7F240B04, Matching)
+
+- The GameCube's save/load state (SaveLoad -> SaveLoadSKU, 0xAC): loads
+  `Data/Icons/icon.tpl` and `banner.tpl`, a text box for the save messages
+  (ShowText), an optional black background and a TUnk7F203B2C prompt; slots
+  0xE0-0x110 start one memory-card job each (mode 0, 1, 6, 4, 2, 3, 6) by
+  making a `TUnk7F24187C` (GCSaveLoadState's class, 0x7C) that OnUpdate runs
+  until it returns TNULL. m_iResult (0x74, slot 0x120) is what the save menus
+  switch on. `lbl_80195F24` is this unit's `"NToons05"` file-name pointer.
+- Replaces the copies of the class in AApplication.cpp (AUnk80042AF0 now
+  derives from SaveLoadSKU and overrides OnRemoval) and AGoddardSaveState.h
+  (TUnk7F240BBCGoddard): their users override OnRemoval, read m_iResult and
+  call the operations one number lower (Unk34 -> Unk33 ...), since the old
+  copies numbered the slots from GetClass.
+- SaveLoad: `SaveLoad()` is inline (TSTRIPPED, inlined in CreateTObject) and
+  the out-of-line constructor takes SaveLoadSKU's two arguments (they are
+  still in r4/r5 at the call; `__8SaveLoadP12TUnk7F240314i`); `~SaveLoad` and
+  `Unk34` are inline (emitted after SaveLoad.cpp's static initialiser);
+  `Unk35` returns TINT.
+- Matching shapes: the constructor sets m_iMode before m_fTextTime; OnUpdate
+  tests the job with `if (m_pJob) { ...; return TTRUE; }` last; ShowText
+  copies m_fTextScale into a local after measuring the text; the picture
+  copies take the image pointer into a local first; SetTextVisible is
+  `SetFlag(1, a_bVisible == TTRUE)`.

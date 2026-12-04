@@ -56,12 +56,21 @@ struct TUnk7F23FEntry4C
 // The save/load state. It adds the save-system operations to ANTGameState;
 // the names after Unk26 are its slot numbers. The code is in
 // src/game/SaveLoad.cpp.
+class TUnk7F240314;
+
 class SaveLoad : public ANTGameState {
     TDECLARE_CLASS();
 
 public:
-    SaveLoad();
-    virtual ~SaveLoad();
+    // Inline (SaveLoadSKU's default constructor has it inlined; this unit's
+    // copy was stripped).
+    TSTRIPPED SaveLoad();
+    // The constructor SaveLoadSKU's other constructor calls (its arguments
+    // are still in place at the call; the save data is a guess).
+    SaveLoad(TUnk7F240314 *a_pSaveData, TBOOL a_bUnk);
+    // Inline: SaveLoadSKU's destructor has it inlined, and this unit emits
+    // it after its static initialiser.
+    virtual ~SaveLoad() {}
 
     virtual void Unk27() = 0;
     virtual void Unk28() = 0;
@@ -70,8 +79,12 @@ public:
     virtual void Unk31() = 0;
     virtual void Unk32() = 0;
     virtual void Unk33() = 0;
-    virtual void Unk34();
-    virtual void Unk35() = 0;
+    virtual void Unk34() {}
+    virtual TINT Unk35() = 0;
 };
+
+inline SaveLoad::SaveLoad()
+{
+}
 
 #endif

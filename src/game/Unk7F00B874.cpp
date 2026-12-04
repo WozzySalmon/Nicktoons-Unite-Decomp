@@ -14,10 +14,10 @@
 // The save/load menu object the third step opens (0xB0 bytes, vtable
 // 0x80044700). Its code is inline: only its destructor and Unk17 are out
 // of line, after the screen's code.
-class TUnk7F00BC4C : public TUnk7F240BBCGoddard {
+class TUnk7F00BC4C : public SaveLoadSKU {
 public:
     TUnk7F00BC4C(TUnk7F00B874 *a_pScreen)
-        : TUnk7F240BBCGoddard(g_oTheApp.m_pUnk68, 1)
+        : SaveLoadSKU(g_oTheApp.m_pUnk68, 1)
     {
         m_pScreen = a_pScreen;
     }
@@ -26,11 +26,11 @@ public:
     // When the base is done: the screen goes to step 6, and unless the
     // result is an error other than -1, -2, -3 or -7, the in-game menu
     // state starts.
-    virtual void Unk17()
+    virtual void OnRemoval()
     {
-        TUnk7F240BBCGoddard::Unk17();
+        SaveLoadSKU::OnRemoval();
 
-        TINT iResult = m_aUnk[0x74 / 4 - 1];
+        TINT iResult = m_iResult;
 
         if (iResult < 0) {
             switch (iResult) {
@@ -104,7 +104,7 @@ void TUnk7F00B874::Unk06(TFLOAT a_fDeltaTime)
         break;
     case 3: {
         TUnk7F00BC4C *pSaveLoad = new TUnk7F00BC4C(this);
-        pSaveLoad->Unk29();
+        pSaveLoad->Unk28();
         m_pState->m_iUnk74 = 0;
         TUnk7F0115C4::ms_pSingleton->Unk7F011918(pSaveLoad);
         m_iUnk08 = 4;
