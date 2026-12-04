@@ -22,9 +22,7 @@ APropSmallBubblePlatform::APropSmallBubblePlatform()
     : APropPlatform(g_strBubble, 0), m_fUnk260(0.67f)
 {
     Unk7F08461C(1);
-    TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
-    TVector4 oVector(m_fUnk260, m_fUnk260, m_fUnk260, 1.0f);
-    oModel->m_vUnk20 = oVector;
+    m_pAnimD0->GetModelRef()->m_vUnk20 = TVector4(m_fUnk260, m_fUnk260, m_fUnk260, 1.0f);
 }
 
 APropSmallBubblePlatform::~APropSmallBubblePlatform() {}
@@ -44,13 +42,7 @@ void APropSmallBubblePlatform::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
         m_pUnk20 = new TUnk7F068444((TObject *)this, -1);
     }
     APropPlatform::Unk7F0828CC(a_pProperties);
-    TVector4 *pVector = Unk7F084640();
-    TVector4 oCopy;
-    TVector4 oScale(m_fUnk260, m_fUnk260, m_fUnk260, 1.0f);
-    TVector4 oResult;
-    oResult.Multiply(*pVector, oScale);
-    oCopy = oResult;
-    Unk7F082B04(oCopy);
+    Unk7F082B04(*Unk7F084640() * TVector4(m_fUnk260, m_fUnk260, m_fUnk260, 1.0f));
 }
 
 void APropSmallBubblePlatform::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
