@@ -936,6 +936,8 @@ config.libs = [
             Object(NonMatching, "game/Unk7F044684.cpp"),
             Object(Matching, "game/Unk7F045B60.cpp"),
             Object(NonMatching, "game/APlayerEntity.cpp"),
+            Object(NonMatching, "game/Unk7F1C27E4.cpp"),
+            Object(Matching, "game/AFadeTransitionState.cpp"),
             # Stub sources with only the class registration (tools/gen_class_stubs.py).
             *[
                 Object(NonMatching, line.strip())

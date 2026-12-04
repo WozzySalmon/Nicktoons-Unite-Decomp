@@ -55,7 +55,7 @@
 
 // Functions of other units that the code calls but whose class is not known.
 class TUnk7F01C4FC;
-void Unk7F1C79A4() __asm__("fn_7F1C79A4");
+void Unk7F1C79A4() __asm__("__20AFadeTransitionState");
 void Unk7F1C7C14() __asm__("fn_7F1C7C14");
 // AFadeTransitionState's destructor, called with the delete flag by the
 // crocker state's.

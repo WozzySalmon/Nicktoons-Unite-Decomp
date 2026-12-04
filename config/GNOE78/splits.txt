@@ -2896,9 +2896,14 @@ game/AAIDefaultSchedules.cpp:
 	.bss        start:0x8012CD40 end:0x8012CE64
 
 game/Unk7F1C27E4.cpp:
-	.vmtext     start:0x7F1C27E4 end:0x7F1C7E78
+	.vmtext     start:0x7F1C27E4 end:0x7F1C7980
+
+game/AFadeTransitionState.cpp:
+	.vmtext     start:0x7F1C7980 end:0x7F1C7E78
 	.ctors      start:0x7F314F4C end:0x7F314F50
 	.dtors      start:0x7F315828 end:0x7F31582C
+	.rodata     start:0x800985C0 end:0x80098740
+	.bss        start:0x8012CE64 end:0x8012CE94
 
 game/AFlyThroughState.cpp:
 	.vmtext     start:0x7F1C7E78 end:0x7F1C84DC
