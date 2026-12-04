@@ -1,54 +1,38 @@
 // Unit 0x7F067CF8-0x7F068444: the collision mesh list (TUnk7F067DE0).
 #include <new>
-#include "game/AAINetwork.h"
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/AApplication.h"
-#include "game/AGUITextureFactory.h"
-#include "game/ALoadingScreenState.h"
-#include "game/ASkinShader.h"
-#include "game/ANTEntityManager.h"
-#include "game/ASSeqController.h"
-#include "game/TUnk80195AE0.h"
-#include "game/TUnk80195C20.h"
-#include "game/TUnk80195C50.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk80195D30.h"
-#include "game/ANTCharEntity.h"
-#include "game/APropPlatform.h"
-#include "game/ATerrainInterface.h"
-#include "toshi/TRenderInterface.h"
-#include "game/TUnk7F06A114.h"
-#include "game/TUnk7F068444.h"
-#include "game/TUnk7F069A64.h"
-#include "game/TUnk7F069E78.h"
-#include "game/TUnk7F1808E0Base.h"
+#include "game/TUnk7F2A2D4C.h"
 #include "game/TUnk801958E8.h"
 #include "toshi/TMath.h"
-#include "toshi/TDebug.h"
-#include "toshi/TMemory.h"
 #include "toshi/TModel.h"
-#include "toshi/PPropertyReader.h"
-#include "toshi/TPlane.h"
-#include "toshi/TPString8Static.h"
 #include "toshi/TSkeleton.h"
-#include "toshi/TStringManager.h"
 
 // The mesh a_i of the list's set, with the offset first in the address
 // as the original has it.
 #define MESH(a_i) (*(TUnk7F06741C **)((a_i) * 4 + (TUINT)m_pSet->GetMeshes()))
 
 
-extern const TFLOAT lbl_8004FE64[];
-extern const TFLOAT lbl_8004FE68[];
-extern const TFLOAT lbl_8004FE6C[];
-extern const TFLOAT lbl_8004FFA0[];
-extern const TFLOAT lbl_80050094[];
-extern const TFLOAT lbl_80050090[];
-extern const TFLOAT lbl_801984F0;
-extern const TFLOAT lbl_80050088[];
-extern const TFLOAT lbl_8005008C[];
-extern const TFLOAT lbl_80050420[];
-void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
+// OpenBarnyard's one-argument TMatrix44::Multiply: a_rMatrix = a_rMatrix *
+// a_rcRight, through a copy.
+static inline void Multiply(TMatrix44 &a_rMatrix, const TMatrix44 &a_rcRight)
+{
+    TMatrix44 oCopy = a_rMatrix;
+    a_rMatrix.Multiply(oCopy, a_rcRight);
+}
+
+// Left out by the original linker: only their constants are in the file's
+// .rodata, after the render-name strings.
+TSTRIPPED static TFLOAT TUnk7F067DE0_StrippedFloats1(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4, TFLOAT a_f5)
+{
+    return (a_f1 + 1.0f) * a_f2 * 0.01f + (a_f3 + 0.0f) * a_f4 * 0.1f + a_f5 * 0.004f;
+}
+
+TSTRIPPED static TFLOAT TUnk7F067DE0_StrippedFloats2(TFLOAT a_fValue)
+{
+    return a_fValue < 1.0f ? -1.0f : a_fValue;
+}
 
 // The three vertices of the triangle a hit record names: the list's mesh
 // at word 1 and the triangle at word 2 (fn_7F067CF8).
@@ -156,9 +140,7 @@ void TUnk7F067DE0::Unk7F068230(TINT a_iBone, TMatrix44 *a_pOut)
     TMatrix44 oBone;
     ((TSkeletonInstance *)m_pEntity->m_pSkeleton04->m_pUnk04)->GetBoneTransformCurrent(a_iBone, oBone);
     m_pEntity->m_oTransform.GetLocalMatrixImp(*a_pOut);
-    TMatrix44 oLocal = *a_pOut;
-    TMatrix44 &rOut = *a_pOut;
-    rOut.Multiply(oLocal, oBone);
+    Multiply(*a_pOut, oBone);
 }
 
 TBOOL TUnk7F067DE0::Unk7F068318(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)

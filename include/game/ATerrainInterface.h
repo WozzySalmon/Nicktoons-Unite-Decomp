@@ -9,29 +9,7 @@
 #include "toshi/TTransformObject.h"
 #include "toshi/Unk7F2A7E70.h"
 #include "game/ACameraCollisionEdge.h"
-
-// The object at +0x4 of the argument of fn_7F045D98. Its callback slots
-// are at +0x8 and +0xC.
-
-class TUnk7F04601C {
-public:
-    TUINT8 m_aUnk0[0x8];                    // 0x0
-    TINT m_iUnk8;                           // 0x8
-    TUINT8 m_aUnkC[0x24];                   // 0xC
-    TINT m_iUnk30;                          // 0x30
-};
-
-class TUnk7F2A2D4C {
-public:
-    void UpdateState() __asm__("fn_7F2A2D4C");
-
-    TUnk7F04601C *m_pUnk00;                 // 0x0
-    TUnk7F0674F8 *m_pUnk04;                // 0x4
-    typedef void (*t_Callback)(TUnk7F0674F8 *);
-    t_Callback m_pfnUnk08;                            // 0x8
-    void (*m_pfnUnk0C)();                   // 0xC
-    void *m_pUnk10;                         // 0x10
-};
+#include "game/TUnk7F2A2D4C.h"
 
 // The 8-byte node inserted in ATerrainInterface's second list.
 class TUnk7F045FB4 : public T2SList<TUnk7F045FB4>::Node {
