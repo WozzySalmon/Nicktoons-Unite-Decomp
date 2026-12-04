@@ -2,7 +2,7 @@
 #define GAME_APLANKTON_H
 
 #include "game/AEnemyBoss.h"
-#include "game/TUnk7F1DC898.h"
+#include "game/TUnk7F1D9410.h"
 #include "game/TUnk7F1E5D34.h"
 #include "game/TUnk7F1E7DC8.h"
 #include "toshi/TPString8Static.h"
@@ -46,7 +46,7 @@ public:
     virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
     virtual TINT Unk7F0C0840(); // slot 158: inline
     virtual TFLOAT Unk7F0C3D00(); // slot 179
-    virtual TINT Unk180(void *a_pUnk); // slot 180: inline
+    virtual TINT Unk180(TObject &a_rObject, TVector4 *a_pPosition); // slot 180
 
     void Unk7F106ED4();
     TINT Unk7F1072A0();
@@ -64,12 +64,11 @@ public:
     void Unk7F109378();
     TINT Unk7F109538();
 
-    TRef<AModelInstance> m_oUnk410; // 0x410: "ch_l_locator"
-    TRef<AModelInstance> m_oUnk414; // 0x414: "ch_r_locator"
+    TINT m_iUnk410;                 // 0x410: "ch_l_locator"
+    TINT m_iUnk414;                 // 0x414: "ch_r_locator"
     TINT m_iUnk418;                 // 0x418: "ch_l_eye"
     TINT m_iUnk41C;                 // 0x41C: "ch_r_eye"
-    TINT m_iUnk420;                 // 0x420: "mouthl"
-    TINT m_iUnk424;                 // 0x424: "mouthr"
+    TINT m_aiUnk420[2];             // 0x420, 0x424: "mouthl", "mouthr"
     TINT m_iUnk428;                 // 0x428: the movement state
     TINT m_iUnk42C;                 // 0x42C: 6
     TINT m_iUnk430;                 // 0x430: remaining floor dashes
@@ -97,11 +96,13 @@ public:
     TFLOAT m_fUnk4FC;               // 0x4FC: time until the next grenade
     TINT m_iUnk500;                 // 0x500: next grenade slot
     TUINT8 m_aUnk504[0xC];          // 0x504..0x50F
-    TUnk7F1DC898 m_aUnk510[2];      // 0x510, 0x5D0: "floorway0%d"
-    TUnk7F1E7DC8 m_aUnk690[2];      // 0x690, 0x6E0
-    TUINT8 m_aUnk730[0x20];         // 0x730..0x74F
+    TUnk7F1DC898Beam m_aUnk510[2];  // 0x510, 0x5D0: the beams
+    TVector4 m_vUnk690;             // 0x690: zero at first; turned with RotateY
+    TFLOAT m_fUnk6A0;               // 0x6A0
+    TUINT8 m_aUnk6A4[0xC];          // 0x6A4..0x6AF
+    TUnk7F1E7DC8 m_aUnk6B0[2];      // 0x6B0, 0x700: the shockwave rings
     class APropBomb *m_pUnk750;     // 0x750
-    TINT m_aiUnk754[2];             // 0x754: active bubble effects
+    AParticleSystemGeneric *m_apUnk754[2]; // 0x754: active bubble effects
     TFLOAT m_fUnk75C;               // 0x75C: beam charge
     TFLOAT m_fUnk760;               // 0x760: minion spawn timer
     TINT m_iUnk764;                 // 0x764: minion spawn count
@@ -111,9 +112,13 @@ public:
 inline void APlankton::Unk7F07E24C() { AEnemy::Unk7F07E24C(); }
 inline TINT APlankton::Unk7F0804B8() { return 0; }
 inline TINT APlankton::Unk145() { return 0x19; }
+// TTRUE in states 0x1F and 0x1E.
 inline TINT APlankton::Unk7F0C0840()
 {
-    // Not decompiled yet: the original is 0x78 bytes.
+    TINT iResult = 0;
+    if (Unk7F084624() == 0x1F || Unk7F084624() == 0x1E)
+        iResult = 1;
+    return iResult;
 }
 
 #endif

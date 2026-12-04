@@ -265,7 +265,7 @@ void ADeathZone::Unk7F082B5C(TFLOAT a_fDeltaTime)
             continue;
         ANTCharEntity *pChar = pEntry->m_pUnk08;
         if (pChar->GetClass()->IsA(&AEnemy::ms_oClass)) {
-            (static_cast<AEnemy *>(pChar))->m_iUnk3C4 |= 4;
+            (static_cast<AEnemy *>(pChar))->m_uiUnk3D4 |= 4;
             pChar->Unk7F084650(static_cast<TObject *>(this), 0x68, &m_vTranslation);
             m_oList.Unk7F15F974();
             s_aADeathZoneFreeList80197404.PushBack(pEntry);

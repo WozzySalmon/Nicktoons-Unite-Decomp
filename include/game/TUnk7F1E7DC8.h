@@ -19,7 +19,8 @@ public:
     ~TUnk7F1E7DC8();
 
     // Starts the wave at a position, finding the floor under it.
-    void Unk7F1E7F18(const TVector4 &a_rPosition, const TVector4 &a_rVec, ANTCharEntity *a_pEntity) __asm__("fn_7F1E7F18");
+    // a_pFilter is the ray-cast filter (APlankton passes its collision object).
+    void Unk7F1E7F18(const TVector4 &a_rPosition, void *a_pFilter, ANTCharEntity *a_pEntity) __asm__("fn_7F1E7F18");
     // Grows the ring, fades it and hurts the players it passes over.
     void Unk7F1E8444(TFLOAT a_fDeltaTime) __asm__("fn_7F1E8444");
     // Gives both models back to the model manager.

@@ -39,34 +39,34 @@
 #include "toshi/TSingleton.h"
 #include "toshi/TVector4.h"
 
-static TPString8Static s_strPlankton = "plankton";
-static TPString8Static s_strIdleLp = "idle_lp";
-static TPString8Static s_strDashIn = "dash_in";
-static TPString8Static s_strDashCharge = "dash_charge";
-static TPString8Static s_strDash = "dash";
-static TPString8Static s_strDashOut = "dash_out";
-static TPString8Static s_strStunnedLoop = "stunned_loop";
-static TPString8Static s_strStunnedIn = "stunned_in";
-static TPString8Static s_strStunnedOut = "stunned_out";
-static TPString8Static s_strStunnedFlinch = "stunned_flinch";
-static TPString8Static s_strClaws = "claws";
-static TPString8Static s_strBlock = "block";
-static TPString8Static s_strSlam = "slam";
-static TPString8Static s_strSlamLand = "slamland";
-static TPString8Static s_strFastMissile = "fastmissile";
-static TPString8Static s_strSlowMissile = "slowmissile";
-static TPString8Static s_strSummon = "summon";
-static TPString8Static s_strFlee = "flee";
-static TPString8Static s_strFleeUp = "fleeup";
-static TPString8Static s_strFleeDown = "fleedown";
-static TPString8Static s_strFleeLand = "fleeland";
-static TPString8Static s_strTurnLeft = "turnleft";
-static TPString8Static s_strTurnRight = "turnright";
-static TPString8Static s_strLaserBeam = "laserbeam";
-static TPString8Static s_strLaserPulseCharge = "laserpulsecharge";
-static TPString8Static s_strLaserPulse = "laserpulse";
-static TPString8Static s_strBubbleBlow = "bubbleblow";
-static TPString8Static s_strL8CS2 = "L8_CS2";
+TPString8Static s_strPlankton = "plankton";
+TPString8Static s_strPlanktonIdleLp = "idle_lp";
+TPString8Static s_strPlanktonDashIn = "dash_in";
+TPString8Static s_strPlanktonDashCharge = "dash_charge";
+TPString8Static s_strPlanktonDash = "dash";
+TPString8Static s_strPlanktonDashOut = "dash_out";
+TPString8Static s_strPlanktonStunnedLoop = "stunned_loop";
+TPString8Static s_strPlanktonStunnedIn = "stunned_in";
+TPString8Static s_strPlanktonStunnedOut = "stunned_out";
+TPString8Static s_strPlanktonStunnedFlinch = "stunned_flinch";
+TPString8Static s_strPlanktonClaws = "claws";
+TPString8Static s_strPlanktonBlock = "block";
+TPString8Static s_strPlanktonSlam = "slam";
+TPString8Static s_strPlanktonSlamLand = "slamland";
+TPString8Static s_strPlanktonFastMissile = "fastmissile";
+TPString8Static s_strPlanktonSlowMissile = "slowmissile";
+TPString8Static s_strPlanktonSummon = "summon";
+TPString8Static s_strPlanktonFlee = "flee";
+TPString8Static s_strPlanktonFleeUp = "fleeup";
+TPString8Static s_strPlanktonFleeDown = "fleedown";
+TPString8Static s_strPlanktonFleeLand = "fleeland";
+TPString8Static s_strPlanktonTurnLeft = "turnleft";
+TPString8Static s_strPlanktonTurnRight = "turnright";
+TPString8Static s_strPlanktonLaserBeam = "laserbeam";
+TPString8Static s_strPlanktonLaserPulseCharge = "laserpulsecharge";
+TPString8Static s_strPlanktonLaserPulse = "laserpulse";
+TPString8Static s_strPlanktonBubbleBlow = "bubbleblow";
+TPString8Static s_strL8CS2 = "L8_CS2";
 
 TDEFINE_CLASS(APlankton, AEnemyBoss, 0x10000, 16);
 
@@ -79,6 +79,8 @@ extern TFLOAT lbl_801973EC __asm__("lbl_801973EC");
 extern TINT lbl_801973F0 __asm__("lbl_801973F0");
 extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 extern void *lbl_80195B10 __asm__("lbl_80195B10");
+
+static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
 
 static inline TINT Unk7F05C1C0(AModelInstance *a_pModel, const TCHAR *a_szName)
 {
@@ -99,12 +101,22 @@ void APlankton::Unk7F084654()
 
 void APlankton::Unk7F083C50()
 {
-    // Not decompiled yet: the original is 0x68 bytes.
+    ANTCharEntity::Unk7F083C50();
+    for (TINT i = 0; i < 2; i++) {
+        if (m_aUnk510[i].IsUnk6CSet())
+            m_aUnk510[i].Unk7F1DD880();
+    }
 }
 
 inline APlankton::~APlankton()
 {
-    // Not decompiled yet: the original is 0x100 bytes.
+    delete m_pUnk3B4;
+    for (TINT i = 0; i < 2; i++) {
+        if (m_apUnk754[i]) {
+            m_apUnk754[i]->Unk7F22CF78();
+            m_apUnk754[i] = TNULL;
+        }
+    }
 }
 
 void APlankton::Unk7F106ED4()
@@ -170,17 +182,78 @@ TFLOAT APlankton::Unk7F0C3D00()
 
 void APlankton::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    // Not decompiled yet: the original is 0x78 bytes.
+    if (Unk7F0C0840()) {
+        AEnemy::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
+        Unk7F0BFAB4(s_strPlanktonStunnedFlinch.m_oString);
+    }
 }
 
+// In state 0x77 a bomb that touches the boss sticks to it.
 void APlankton::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    // Not decompiled yet: the original is 0xD8 bytes.
+    if (Unk7F084624() == 0x77 && a_rObject.IsA(&APropBomb::ms_oClass)) {
+        m_pUnk750 = static_cast<APropBomb *>(&a_rObject);
+        m_pUnk750->Unk7F084118(m_vTranslation);
+        m_pUnk750->m_iUnk278 = 1;
+        Unk180(a_rObject, a_pUnk);
+        m_iUnk448 = 1;
+    }
 }
 
+// Plays the animation for a new state.
 void APlankton::Unk7F07C2F0(TINT a_iUnk)
 {
-    // Not decompiled yet: the original is 0x210 bytes.
+    switch (a_iUnk) {
+    case 0x14:
+    case 0x16:
+        break;
+    case 2:
+        Unk7F0BFAB4(ARandom::GetSingleton()->m_oRandom.GetInt(2) == 0 ? s_strPlanktonTurnLeft.m_oString
+                                                                      : s_strPlanktonTurnRight.m_oString);
+        break;
+    case 0x76:
+        Unk7F0BFAB4(s_strPlanktonDashIn.m_oString);
+        break;
+    case 0x77:
+        Unk7F0BFAB4(s_strPlanktonDashCharge.m_oString);
+        break;
+    case 0x78:
+        Unk7F0BFAB4(s_strPlanktonDash.m_oString);
+        break;
+    case 0x79:
+        Unk7F0BFAB4(s_strPlanktonDashOut.m_oString);
+        break;
+    case 0x1D:
+        Unk7F0BFAB4(s_strPlanktonStunnedIn.m_oString);
+        break;
+    case 0x1F:
+        Unk7F0BFAB4(s_strPlanktonStunnedLoop.m_oString);
+        break;
+    case 0x1E:
+        Unk7F0BFAB4(s_strPlanktonStunnedFlinch.m_oString);
+        break;
+    case 0x20:
+        Unk7F0BFAB4(s_strPlanktonStunnedOut.m_oString);
+        break;
+    case 0x74:
+        Unk7F0BFAB4(s_strPlanktonSlam.m_oString);
+        break;
+    case 0x67:
+        Unk7F0BFAB4(s_strPlanktonFastMissile.m_oString);
+        break;
+    case 0x68:
+        Unk7F0BFAB4(s_strPlanktonSlowMissile.m_oString);
+        break;
+    case 0x4E:
+        Unk7F0BFAB4(s_strPlanktonSummon.m_oString);
+        break;
+    case 0x75:
+        Unk7F0BFAB4(s_strPlanktonFlee.m_oString);
+        break;
+    default:
+        AEnemy::Unk7F07C2F0(a_iUnk);
+        break;
+    }
 }
 
 void APlankton::Unk7F083FF4(const TMatrix44 &a_rcTransform)
@@ -193,14 +266,41 @@ void APlankton::Unk7F084118(const TVector4 &a_rcPosition)
     ANTCharEntity::Unk7F084118(a_rcPosition);
 }
 
-TINT APlankton::Unk180(void *a_pUnk)
+TINT APlankton::Unk180(TObject &a_rObject, TVector4 *a_pPosition)
 {
     // Not decompiled yet: the original is 0x21C bytes.
 }
 
+// The movement state machine: 0 waits at the centre, then dashes (2 once
+// health is at least half, otherwise 1); 1 and 2 go back after three dashes.
 TINT APlankton::Unk7F107A98()
 {
-    // Not decompiled yet: the original is 0x11C bytes.
+    switch (m_iUnk428) {
+    case 0:
+        if (!(m_fUnk44C >= 0.0f)) {
+            TFLOAT fHealth = (TFLOAT)m_iUnk180;
+            TFLOAT fHalf = (TFLOAT)m_iUnk17C * 0.5f;
+            m_iUnk428 = !(fHealth >= fHalf) ? 1 : 2;
+            m_iUnk434 = 0;
+        }
+        break;
+    case 1:
+        if (m_iUnk450 > 3) {
+            m_iUnk428 = 2;
+            m_iUnk450 = 0;
+            m_iUnk440 = 1;
+        }
+        break;
+    case 2:
+        if (m_iUnk450 > 3 || m_iUnk448 == 1) {
+            m_iUnk428 = 0;
+            m_iUnk450 = 0;
+            m_iUnk448 = 0;
+            m_iUnk444 = 1;
+        }
+        break;
+    }
+    return m_iUnk428;
 }
 
 void APlankton::Unk7F082B5C(TFLOAT a_fDeltaTime)
@@ -210,9 +310,20 @@ void APlankton::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
 void APlankton::Unk7F1080C8() {}
 
+// Moves towards the destination; on arrival snaps onto it. Returns whether
+// the boss has arrived.
 TINT APlankton::Unk7F108260(TFLOAT a_fDeltaTime)
 {
-    // Not decompiled yet: the original is 0x118 bytes.
+    const TVector4 &rcPosition = m_vTranslation;
+    TVector4 vStep = m_vUnk460;
+    vStep -= rcPosition;
+    vStep.ClampLength(a_fDeltaTime * 30.0f);
+    vStep.Add(rcPosition);
+    Unk7F084118(vStep);
+    TINT iArrived = Unk7F108378();
+    if (iArrived)
+        Unk7F084118(m_vUnk460);
+    return iArrived;
 }
 
 TINT APlankton::Unk7F108378()
@@ -226,9 +337,19 @@ void APlankton::Unk7F0BCCC0(TINT a_iUnk)
     FindComponent<APlanktonSchedule>()->Unk7F1C1548(0x8D);
 }
 
+// Slot 46 (defeat): keep the model's forward axis (reversed), drop the
+// grenades and start the "L8_CS2" cutscene unless it is already running.
 void APlankton::Unk7F084690()
 {
-    // Not decompiled yet: the original is 0x1B0 bytes.
+    TVector4 vForward;
+    TMatrix44 oMatrix;
+    m_pAnimD0->GetModelRef()->Unk7F05BDBC(oMatrix);
+    vForward = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+    vForward.Multiply(-1.0f);
+    m_vUnk3C0 = vForward;
+    Unk7F106ED4();
+    if (!ASSeqController::ms_pSingleton->Unk7F23AC6C(((const TString8 *)s_strL8CS2.m_oString)->m_pBuffer)->m_bUnk3C)
+        TUnk7F0115C4::ms_pSingleton->Unk7F011918(new ASSeqState(*(const TString8 *)s_strL8CS2.m_oString, 1));
 }
 
 void APlankton::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
@@ -236,9 +357,18 @@ void APlankton::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
     // Not decompiled yet: the original is 0x220 bytes.
 }
 
+// Slam landing: a dust burst under the boss and a shockwave ring in the
+// first free slot.
 void APlankton::Unk7F10886C()
 {
-    // Not decompiled yet: the original is 0x8C bytes.
+    ANTCharEntity *pChar = this;
+    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FE0, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
+    for (TINT i = 0; i < 2; i++) {
+        if (!m_aUnk6B0[i].IsActive()) {
+            m_aUnk6B0[i].Unk7F1E7F18(m_vTranslation, pChar->m_pUnk20, pChar);
+            break;
+        }
+    }
 }
 
 void APlankton::Unk7F1088F8()
@@ -265,27 +395,72 @@ void APlankton::Unk7F1090B8()
 
 void APlankton::Unk7F1090DC()
 {
-    // Not decompiled yet: the original is 0x7C bytes.
+    m_iUnk430 = m_iUnk42C - Unk7F109538();
+    if (!m_iUnk4E4) {
+        m_pUnk4E0->Unk7F08467C(this, TNULL);
+        m_iUnk4E4 = 1;
+    }
+    m_iUnk434 = 1;
+    m_iUnk438 = 1;
 }
 
+// Spawns the minions at the waypoints in turn (enemy type 4 at the even
+// ones, 5 at the odd ones), each a little later than the one before.
 void APlankton::Unk7F109158(TFLOAT a_fDeltaTime)
 {
-    // Not decompiled yet: the original is 0x148 bytes.
+    m_fUnk760 -= a_fDeltaTime;
+    if (!(m_fUnk760 > 0.0f)) {
+        m_fUnk760 = 1.5f / (TFLOAT)m_iUnk764++;
+        TINT iRandom = ARandom::GetSingleton()->m_oRandom.GetInt(2);
+        if ((m_iUnk43C & 1) == 0)
+            TUnk80195AE0::ms_pSingleton->Unk7F0C4380(4, (&m_v470)[m_iUnk43C], lbl_8012EEC0, 1, 1, TNULL, iRandom,
+                                                     TNULL, 1);
+        else
+            TUnk80195AE0::ms_pSingleton->Unk7F0C4380(5, (&m_v470)[m_iUnk43C], lbl_8012EEC0, 1, 1, TNULL, iRandom,
+                                                     TNULL, 1);
+        m_iUnk43C++;
+        if (--m_iUnk430 <= 0) {
+            m_iUnk43C = 0;
+            m_iUnk438 = 0;
+        }
+    }
 }
 
+// Animation events: "summon" turns the alarm light back off; a flinch
+// while stunned stops the boss and goes back to the stunned loop.
 void APlankton::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
-    // Not decompiled yet: the original is 0xD8 bytes.
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
+    if (pFrame->m_strName == s_strPlanktonSummon.m_oString) {
+        if (m_iUnk4E4 == 1) {
+            m_pUnk4E0->Unk7F08467C(this, TNULL);
+            m_iUnk4E4 = 0;
+        }
+    } else if (pFrame->m_strName == s_strPlanktonStunnedFlinch.m_oString) {
+        m_iUnk3BC = -1;
+        m_oComponents.m_pMotor->Unk7F0BB174(1);
+        Unk7F0BFAB4(s_strPlanktonStunnedLoop.m_oString);
+    }
+    AEnemy::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
 }
 
 void *APlankton::Unk7F079730()
 {
-    // Not decompiled yet: the original is 0x78 bytes.
+    APlanktonBehaviour *pBehaviour = (APlanktonBehaviour *)APlanktonBehaviour::ms_oClass.CreateObject();
+    pBehaviour->Unk10(static_cast<ANTCharEntity *>(this));
+    pBehaviour->m_pUnk0C = static_cast<ANTCharEntity *>(this);
+    pBehaviour->InsertAfter(&m_oRoot);
+    m_oComponents.Unk7F074AB4(pBehaviour);
+    return pBehaviour;
 }
 
 void APlankton::Unk7F0797A4()
 {
-    // Not decompiled yet: the original is 0x74 bytes.
+    APlanktonSchedule *pSchedule = (APlanktonSchedule *)APlanktonSchedule::ms_oClass.CreateObject();
+    pSchedule->Unk10(static_cast<ANTCharEntity *>(this));
+    pSchedule->m_pUnk0C = static_cast<ANTCharEntity *>(this);
+    pSchedule->InsertAfter(&m_oRoot);
+    m_oComponents.Unk7F074AB4(pSchedule);
 }
 
 TINT APlankton::Unk7F109538()
@@ -301,12 +476,51 @@ TBOOL APlankton::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     return bResult;
 }
 
+// Per-frame effects by state: bubbles from both mouth corners (0x77), the
+// stuck bomb (0x1D) and the beam (0x78).
 void APlankton::Unk7F07C86C(TFLOAT a_fDeltaTime)
 {
-    // Not decompiled yet: the original is 0x194 bytes.
+    ANTCharEntity *pChar = this;
+    switch (Unk7F084624()) {
+    case 0x77:
+        for (TINT i = 0; i < 2; i++) {
+            if (!m_apUnk754[i]) {
+                TMatrix44 oMatrix;
+                pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_aiUnk420[i], oMatrix);
+                m_apUnk754[i] = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019707C, oMatrix.GetTranslation(),
+                                                                         TVector4::VEC_NEGY, TTRUE);
+            }
+        }
+        break;
+    case 0x1D:
+        if (m_pUnk750)
+            m_pUnk750->Unk7F127444();
+        break;
+    case 0x78:
+        Unk7F109378();
+        break;
+    }
+    pChar->ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
 }
 
+// Fires the beam: aimed ahead, off to one side (up or down at random)
+// and dipped, with a 50-degree spread.
 void APlankton::Unk7F109378()
 {
-    // Not decompiled yet: the original is 0x1C0 bytes.
+    if (lbl_801973F0 == 0) {
+        lbl_801973EC = Unk7F312390(DegreesToRadians(50.0f));
+        lbl_801973F0 = 1;
+    }
+    TVector4 vSide;
+    TVector4 vUp;
+    vUp = ARandom::GetSingleton()->m_oRandom.GetInt(2) == 0 ? TVector4::VEC_NEGY : TVector4::VEC_POSY;
+    ANTCharEntity *pChar = this;
+    vSide.CrossProduct(pChar->Unk7F084050(), vUp);
+    vSide.Normalise();
+    vSide.Multiply(TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkF4);
+    TVector4 vForward = pChar->Unk7F084050();
+    vForward.Multiply(TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkF4);
+    vSide.Add(vForward);
+    vSide.y -= TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkF4;
+    Unk7F0C00D4(pChar->Unk7F084050(), 5.0f, lbl_801973EC, 0x62, 0, vSide);
 }

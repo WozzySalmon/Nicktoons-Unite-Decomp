@@ -156,8 +156,8 @@ public:
 };
 
 // The 0xC0-byte beam effect (AGoddardISD embeds one at 0x430 and APlankton two;
-// include/game/TUnk80195D40.h and TUnk7F1DC898.h describe the same object
-// under other names). Three rows of two models, two animated values, a
+// include/game/TUnk80195D40.h describes the same object under another
+// name). Three rows of two models, two animated values, a
 // particle effect at 0x44 and two particle systems at 0x74 and 0x78.
 class TUnk7F1DC898Beam {
 public:
@@ -171,6 +171,8 @@ public:
     void Unk7F1DD8F0();
     void Unk7F1DD960();
     void Unk7F1DDA30();
+
+    TBOOL IsUnk6CSet() const { return m_iUnk6C != 0; }
 
     void *m_pOwner;                      // 0x0
     TRef<AModelInstance> m_aoModels[3][2]; // 0x4
