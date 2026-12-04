@@ -13604,3 +13604,16 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   - `TUnk7F02F0BCArray::IsEmpty`/`Back` are fn_7F006238/fn_7F006248 (inline
     accessors kept out of line in AApplication's unit); `ClearCommand`
     moved to TUnk801956A0.h.
+
+## game/Unk7F24187C.cpp split into eleven files (GCSaveLoadState and its states)
+
+- The old unit (0x7F24187C-0x7F24547C) has eleven `"bad_alloc"`s in its
+  `.rodata` (0x800A8A10 to 0x800A94C8, one every 0x108-0x120 bytes), so it
+  is eleven files. The first ten each hold one GCSaveLoadState-derived
+  state (they inherit its GetClass and two of its slots) and its 0xF8-byte
+  vtable; the code ranges follow from the functions that load each file's
+  vtable (the eighth file, 0x7F243AB0, has no constructor). The last file,
+  game/GCSaveLoadState.cpp from 0x7F2443F8, is the base class with the
+  TClass registration and the class stub. The vtable labels were cut to
+  0xF8 and labels added at each `"bad_alloc"`.
+
