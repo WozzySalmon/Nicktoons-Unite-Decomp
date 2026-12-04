@@ -12924,12 +12924,12 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   code is stripped (only "bad_alloc", the render strings and 14 floats are
   left), between Unk7F1E0AA8 and Unk7F1E0E88.
 
-## Unk7F21BEE4 (the particle batch, TUnk7F221854Batch)
+## Unk7F21BEE4 (the particle batch, TUnk7F221854Batch, linked)
 
-- `game/Unk7F21BEE4.cpp` (NonMatching, 4 of 4 verify, not linked): the batch locks an `ASysMesh` (OpenBarnyard's particle mesh lock; `include/game/TUnk7F221854Batch.h` now has the real layout: mesh 0xC, vertex and index counts 0x10/0x14, the `ASysMesh::LockBuffer` at 0x18, then the index, position, colour and UV pointers). Each index is three `TUINT16` (position, colour and UV index, all the same vertex).
+- `game/Unk7F21BEE4.cpp` (Matching): the batch locks an `ASysMesh` (OpenBarnyard's particle mesh lock; `include/game/TUnk7F221854Batch.h` now has the real layout: mesh 0xC, vertex and index counts 0x10/0x14, the `ASysMesh::LockBuffer` at 0x18, then the index, position, colour and UV pointers). Each index is three `TUINT16` (position, colour and UV index, all the same vertex).
 - Begin (`fn_7F21BEE4`): the stream loads go through a local `apStreams` pointer (`addi r10, this, 0x20`), and the counts are cleared before the pointers. Advance (`fn_7F21BF6C`): the new counts are locals passed to `Unlock` (`clrlwi`); Flush (`fn_7F21C080`) passes the members (`lhz 0x12/0x16`). The reset clears the fields in their order (the scheduler moves the last store first).
 - `fn_7F21C12C` matched only through two inline members: `SetIndex(TINT, TUINT a_uiVertex)` called as `v, v++, v++, v++, v, v++` (the post-increments give the `mr` copies before each `clrlwi`), and `GetMeshVertex(TUINT16)` returning `TUINT` (a direct `u16 = u16 + m_uiNumVertices` is narrowed by the front end to `lhz 0x12`; the call result isn't).
-- Not linked because its `.rodata` is undecided: the unit needs one `"bad_alloc"` chunk of 0xC bytes. Chunk 0x800A5280 (the earlier split note) also holds int-to-float doubles, 1.0f, 16384.0f and 2^-14 that no code references (stripped functions); chunk 0x800A52E0 holds only `"bad_alloc"` but could as well be `Unk7F21C30C`'s or a hidden file's.
+- Linked (`.rodata` 0x800A5280-0x800A52E0): the chunk's int-to-float doubles, 1.0f, 28.0f, 1.0f, the unsigned double with 16384.0f and 2^-14, and the last double come from five `TSTRIPPED` stand-ins at the end of the file (their constants come out byte for byte). `lbl_800A5218` was split at 0x800A5280.
 
 ## Unk7F0123BC (text formatting, linked)
 
