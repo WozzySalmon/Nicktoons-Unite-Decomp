@@ -2,6 +2,7 @@
 #define GAME_SAVELOADSKU_H
 
 #include "game/SaveLoad.h"
+#include "game/GCSaveLoadState.h"
 
 class TUnk7F203B2C;
 class TUnk7F240314;
@@ -9,25 +10,13 @@ class TUnk7F2AE5C0;
 class TUnk7F2AE940;
 class TUnk801956C0;
 
-// A memory-card job state of game/Unk7F24187C.cpp (GCSaveLoadState's
-// class): it runs one save or load operation; SaveLoadSKU::OnUpdate updates
-// it until it returns TNULL. Not decompiled yet.
-class GCSaveLoadState : public ANTGameState {
-public:
-    virtual ~GCSaveLoadState();
-    // Runs a step and returns the state to run next.
-    virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime); // vtable 0xE0
-    // Cancels the operation.
-    virtual void Unk28(); // vtable 0xE8
-};
-
 // The memory-card job (0x7C bytes) every operation makes: it reads the mode
 // from SaveLoadSKU's m_iMode.
 class TUnk7F24187C : public GCSaveLoadState {
 public:
     TUnk7F24187C() __asm__("fn_7F24187C");
 
-    TUINT8 m_aUnk58[0x24]; // 0x58
+    TINT m_iUnk78; // 0x78
 };
 
 // The GameCube's save/load state (0xAC bytes): it loads the memory card's

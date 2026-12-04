@@ -13616,4 +13616,18 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   game/GCSaveLoadState.cpp from 0x7F2443F8, is the base class with the
   TClass registration and the class stub. The vtable labels were cut to
   0xF8 and labels added at each `"bad_alloc"`.
+- **game/GCSaveLoadState.cpp** (NonMatching, 21 of 26; replaced the class
+  stub): the base of the memory-card jobs (0x78 bytes), moved out of
+  SaveLoadSKU.h into include/game/GCSaveLoadState.h. It builds question
+  menus with 2, 3 or 4 answers (Unk7F244548/880/C64 and wrappers taking a
+  text number); the 3-answer one never stores its third command (the
+  original reads m_iCommand3 as it is). Left:
+  - The three menu builders match in code, but each function's float pool
+    in the original is 150, 0, 10, -1, 50 (ours: 150, 10, -1, 0, 50). A
+    0.0f local before the constructor gives the right pool and wrong code.
+  - The constructor stores 0x70 before 0x58/0x5C in the original.
+  - Unk7F2452BC's identity transform stores the zeros first (then the
+    ones) and uses f12 for the 13.0f; no store order tried gives it.
+  - The selected answer is a nested `?:` in the call (an if/else chain
+    gives a different block order).
 
