@@ -375,14 +375,18 @@ game/AInputMapManager.cpp:
 	.ctors      start:0x7F3149B4 end:0x7F3149B8
 	.dtors      start:0x7F3152A8 end:0x7F3152AC
 
+game/Unk7F02E34C.cpp:
+	.vmtext     start:0x7F02E34C end:0x7F02FF58
+	.rodata     start:0x800487A0 end:0x80048860
+	.data       start:0x800B6F98 end:0x800B7098
+	.sdata      start:0x801956BC end:0x801956C0
+
 game/AGUIAudioContext.cpp:
-	.vmtext     start:0x7F02E34C end:0x7F03014C
+	.vmtext     start:0x7F02FF58 end:0x7F03014C
 	.ctors      start:0x7F3149B8 end:0x7F3149BC
 	.dtors      start:0x7F3152AC end:0x7F3152B0
-	.rodata     start:0x800487A0 end:0x800487F8
-	.data       start:0x800B6F98 end:0x800B7098
+	.rodata     start:0x80048860 end:0x800488B8
 	.bss        start:0x800E8CD4 end:0x800E8D04
-	.sdata      start:0x801956BC end:0x801956C0
 
 game/AGUIDisplayContext.cpp:
 	.vmtext     start:0x7F03014C end:0x7F0346FC

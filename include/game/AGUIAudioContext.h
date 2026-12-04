@@ -10,7 +10,7 @@ class AGUIAudioContext : public TGUIAudioContext {
 
 public:
     AGUIAudioContext();
-    virtual ~AGUIAudioContext() {}
+    virtual ~AGUIAudioContext();
 
     // Plays a sound when the sound manager exists and the ID is not negative.
     virtual void PlaySound(TINT16 a_iSoundID);
