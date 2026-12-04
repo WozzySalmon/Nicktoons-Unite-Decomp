@@ -632,7 +632,7 @@ config.libs = [
             Object(NonMatching, "game/AProjectilePocketPoofer.cpp"),
             Object(NonMatching, "game/AWaypointEntity.cpp"),
             Object(NonMatching, "game/AParticleEffectTrigger.cpp"),
-            Object(NonMatching, "game/APropSwitch.cpp"),
+            Object(Matching, "game/APropSwitch.cpp"),
             Object(Matching, "game/ASpriteShaderHAL.cpp"),
             Object(Matching, "game/AShieldCalamitousVlad.cpp"),
             Object(NonMatching, "game/APropPlayerTeleport.cpp"),

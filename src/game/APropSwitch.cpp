@@ -44,8 +44,7 @@ void APropSwitch::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F069CC4(m_iUnk18C, "Activated");
     AWorldPropAnimated::Unk7F0828CC(a_pProperties);
 
-    TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
-    oModel->Unk7F05CA5C();
+    m_pAnimD0->GetModelRef()->Unk7F05CA5C();
 }
 
 TBOOL APropSwitch::Unk7F08469C()
@@ -84,23 +83,14 @@ void APropSwitch::Unk7F156F48(TFLOAT a_fDeltaTime)
         return;
 
     if (m_iUnk170 == 1) {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
-        oModel->Unk7F05D9BC(0, 0.0f);
-    } else {
-        if (!((m_fUnk184 += a_fDeltaTime) <= 1.2f)) {
-            TRef<AModelInstance> oModel;
-            TINT iState;
-            if (m_iUnk188) {
-                oModel = m_pAnimD0->GetModelInstance();
-                iState = 0;
-            } else {
-                oModel = m_pAnimD0->GetModelInstance();
-                iState = 1;
-            }
-            oModel->Unk7F05D9BC(iState, 0.7f);
-            m_fUnk184 = 0.0f;
-            m_iUnk188 ^= 1;
-        }
+        m_pAnimD0->GetModelRef()->Unk7F05D9BC(0, 0.0f);
+    } else if (!((m_fUnk184 += a_fDeltaTime) <= 1.2f)) {
+        if (m_iUnk188)
+            m_pAnimD0->GetModelRef()->Unk7F05D9BC(0, 0.7f);
+        else
+            m_pAnimD0->GetModelRef()->Unk7F05D9BC(1, 0.7f);
+        m_iUnk188 ^= 1;
+        m_fUnk184 = 0.0f;
     }
 }
 
