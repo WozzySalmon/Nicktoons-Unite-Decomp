@@ -118,60 +118,53 @@ void AProjectilePocketPoofer::Unk07()
 
 void AProjectilePocketPoofer::Unk03(TFLOAT a_fDeltaTime)
 {
-    TVector4 vPrev;
-    TFLOAT fMag;
-
-    if (m_fUnk40 > 1.0f) {
-        Unk06();
-        return;
-    }
-    m_fUnk40 = m_fUnk40 + a_fDeltaTime / TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk74;
-    if (m_fUnk40 > 1.0f) {
+    if (m_fUnk40 > 1.0f ||
+        !((m_fUnk40 = m_fUnk40 + a_fDeltaTime / TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk74) <= 1.0f)) {
         Unk06();
         return;
     }
 
-    vPrev = m_vUnk10;
+    TVector4 vPrev = m_vUnk10;
     AProjectile::Unk03(a_fDeltaTime);
 
     if (m_pUnk4C)
-        m_pUnk4C->m_vUnk10 = m_vUnk10;
+        m_pUnk4C->m_vUnk20 = m_vUnk10;
     if (m_pUnk50)
         m_pUnk50->m_vUnk10 = m_vUnk10;
 
-    TVector4 vDelta = m_vUnk10 - vPrev;
-    TVector4 oCopy = vDelta;
-    fMag = oCopy.NormaliseMag();
+    TVector4 vCurrent = m_vUnk10;
+    TVector4 vDirection = vCurrent - vPrev;
+    TFLOAT fDistance = vDirection.NormaliseMag();
     TINT iType = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0xC), 0xC);
     TINT iParam = 0;
     if (iType == 2)
         iParam = !(m_iUnk54 ^ 1);
-    TINT iStack8 = iParam != 0 ? 0xD1 : 0xC1;
+    TINT iMask = iParam != 0 ? 0xD1 : 0xC1;
 
+    TVector4 vHit;
     void *pUnk;
-    ANTWorldEntity *pEntity = (ANTWorldEntity *)Unk7F0640D8(
-        lbl_801958E8, vPrev, oCopy, &fMag, vDelta, &pUnk, 0,
-        m_pUnk44->m_pUnk20, iStack8, 0x20, lbl_80198068, 0.1f, 0.0f);
-    if (pEntity) {
-        TINT iValue = pEntity->m_iUnk3C;
-        if ((TUINT32)(iValue - 1) <= 1U) {
+    TUnk7F068444 *pResult = (TUnk7F068444 *)Unk7F0640D8(
+        lbl_801958E8, vPrev, vDirection, &fDistance, vHit, &pUnk, 0,
+        m_pUnk44->m_pUnk20, iMask, 0x20, lbl_80198068, 0.1f, 0.0f);
+    if (pResult) {
+        ANTWorldEntity *pEntity = (ANTWorldEntity *)pResult;
+        if ((TUINT32)(pEntity->m_iUnk3C - 1) <= 1U) {
             TObject *pObject = pEntity->m_pUnk34;
             // The entity whose TObject part (at 0x18) the hit holds. The
             // original has no null test, which a static_cast would add.
             ANTWorldEntity *pTarget = (ANTWorldEntity *)((char *)pObject - 0x18);
-            if (!pTarget->GetClass()->IsA(&APlayerEntity::ms_oClass)) {
-                TVector4 vSum = vPrev + (vPrev * fMag);
-                TINT iFlag;
-                if (iType == 2 && m_iUnk54 == 1)
-                    iFlag = 0x10;
-                else if ((iType == 1 && m_iUnk54 == 1) || iType == 2)
-                    iFlag = 0xF;
-                else
-                    iFlag = 0xE;
-                pTarget->Unk7F084650(static_cast<TObject *>(this), iFlag, &vSum);
-            }
+            if (pTarget->GetClass()->IsA(&APlayerEntity::ms_oClass))
+                return;
+            TVector4 vSum = vPrev + vDirection * fDistance;
+            TINT iFlag;
+            if (iType == 2 && m_iUnk54 == 1)
+                iFlag = 0x10;
+            else if ((iType == 1 && m_iUnk54 == 1) || iType == 2)
+                iFlag = 0xF;
+            else
+                iFlag = 0xE;
+            pTarget->Unk7F084650(static_cast<TObject *>(this), iFlag, &vSum);
         }
+        Unk06();
     }
-
-    Unk06();
 }
