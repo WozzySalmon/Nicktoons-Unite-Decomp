@@ -49,6 +49,7 @@
 #include "game/TUnk80195960.h"
 #include "game/APlayerEntity.h"
 #include "game/APlayerBehaviour.h"
+#include "game/TUnk8004FF50Deleter.h"
 
 // The shared 0.0f in .sdata2, reached through r13.
 extern TFLOAT lbl_80197CDC;
@@ -1543,9 +1544,10 @@ void ANTCharEntity::Unk7F07A5C4(TINT a_iMode)
 TINT ANTCharEntity::Unk7F07CC04()
 {
     TVector4 vStart = m_vTranslation;
-    TUnk8004FF50 oFilter;
-    vStart.y -= m_vUnk250.y;
-    return TUnk801958E8::ms_pSingleton->Unk7F062DA0(vStart, &m_vUnk250, m_pUnk20, &oFilter, 0, -0xB1, 0x27) == TNULL;
+    TVector4 *pExtent = &m_vUnk250;
+    TUnk8004FF50Deleter oFilter;
+    vStart.y -= pExtent->y;
+    return TUnk801958E8::ms_pSingleton->Unk7F062DA0(vStart, pExtent, m_pUnk20, &oFilter, 0, -0xB1, 0x27) == TNULL;
 }
 
 // The scripted sequence instructions (slot 5): 0 places the character, 2
@@ -1606,15 +1608,13 @@ void ANTCharEntity::Unk7F07DA44(TINT a_iUnk)
 
 TVector4 ANTCharEntity::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
-    TVector4 vResult;
     if (!(a_rcVec.y <= 0.0f)) {
         ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(a_pMotor->m_pUnk0C);
-        vResult = pOwner->m_vTranslation - m_vTranslation;
-        vResult.NormaliseXZ();
-    } else {
-        vResult = TVector4::VEC_ZERO;
+        TVector4 vDir = pOwner->GetTranslation() - GetTranslation();
+        vDir.NormaliseXZ();
+        return vDir;
     }
-    return vResult;
+    return TVector4::VEC_ZERO;
 }
 
 TBOOL ANTCharEntity::Unk7F07DB44(TINT a_iUnk)
@@ -1998,11 +1998,13 @@ void ANTCharEntity::Unk7F080240()
 void ANTCharEntity::Unk7F082814(TBOOL a_bOn)
 {
     ANTWorldEntity::Unk7F082814(a_bOn);
-    TBOOL bFlag = 1;
+    TBOOL bFlag;
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         if (!(oModel->m_uiUnk14 & 8))
             bFlag = 0;
+        else
+            bFlag = 1;
     }
     if (bFlag) {
         if (a_bOn != 0)
@@ -2032,8 +2034,7 @@ void ANTCharEntity::Unk7F07F678(TINT a_iUnk)
 void ANTCharEntity::Unk7F084724(TVector4 &a_rOut)
 {
     if (m_iUnk2C0 == -1) {
-        TVector4 vDirection = Unk7F0847A8();
-        a_rOut = vDirection;
+        ANTWorldEntity::Unk7F084724(a_rOut);
     } else {
         Unk7F07F95C(a_rOut);
     }
@@ -2265,46 +2266,32 @@ void ANTCharEntity::Unk7F07C86C(TFLOAT)
     }
 }
 
+// Slot 126's four values per state (the last four arguments of
+// fn_7F082520 in slot 144). A plain struct: the original's table has no
+// constructor loop, and its dynamic initialiser clears each entry first.
+struct TUnkStateParams {
+    TFLOAT x, y, z, w;
+};
+
 void ANTCharEntity::Unk7F07BE88(TINT a_iState, TVector4 &a_rOut)
 {
-    static TINT s_iScaleReady;
-    static TFLOAT s_fScale;
-    static TINT s_iTableReady;
-    static TVector4 s_aColours[3];
-    if (s_iScaleReady == 0) {
-        s_iScaleReady = 1;
-        s_fScale = lbl_801984C8 * 4.0f;
+    static const TFLOAT s_fScale = lbl_801984C8 * 4.0f;
+    static TUnkStateParams s_aParams[3] = {
+        { lbl_801984D0, 0.1f, 18.0f, 18.0f },
+        { s_fScale, 0.1f, 18.0f, 18.0f },
+        { lbl_801984C8, 0.1f, 21.0f, 19.0f },
+    };
+    switch (a_iState) {
+    case 0x84:
+        a_rOut = *(const TVector4 *)&s_aParams[1];
+        break;
+    case 0x10:
+        a_rOut = *(const TVector4 *)&s_aParams[2];
+        break;
+    default:
+        a_rOut = *(const TVector4 *)&s_aParams[0];
+        break;
     }
-    if (s_iTableReady == 0) {
-        memset(&s_aColours[0], 0, 0x10);
-        TFLOAT fY = 0.1f;
-        TFLOAT fZ = 18.0f;
-        s_aColours[0].y = fY;
-        s_aColours[0].x = lbl_801984D0;
-        s_aColours[0].z = fZ;
-        s_aColours[0].w = fZ;
-        memset(&s_aColours[1], 0, 0x10);
-        s_aColours[1].w = fZ;
-        s_aColours[1].x = s_fScale;
-        s_aColours[1].y = fY;
-        s_aColours[1].z = fZ;
-        memset(&s_aColours[2], 0, 0x10);
-        s_aColours[2].w = 19.0f;
-        s_aColours[2].x = lbl_801984C8;
-        s_aColours[2].y = fY;
-        s_aColours[2].z = 21.0f;
-        s_iTableReady = 1;
-    }
-    const TVector4 *pColour;
-    if (a_iState != 0x10) {
-        if (a_iState == 0x84)
-            pColour = &s_aColours[1];
-        else
-            pColour = &s_aColours[0];
-    } else {
-        pColour = &s_aColours[2];
-    }
-    a_rOut = *pColour;
 }
 
 // An animation event record: its name is the pooled string at 0x8.
