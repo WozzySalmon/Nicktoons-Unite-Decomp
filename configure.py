@@ -433,7 +433,7 @@ config.libs = [
             Object(Matching, "game/Unk7F2AE338.cpp"),
             Object(Matching, "game/Unk7F2AE5C0.cpp"),
             Object(Matching, "game/Unk7F2AE894.cpp"),
-            Object(NonMatching, "game/Unk7F2AE940.cpp"),
+            Object(Matching, "game/Unk7F2AE940.cpp"),
             Object(Matching, "game/Unk7F2AEBC4.cpp"),
             Object(Matching, "toshi/T2GUITransform.cpp"),
             Object(Matching, "game/Unk7F2AF70C.cpp"),
