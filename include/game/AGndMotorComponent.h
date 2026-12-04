@@ -6,7 +6,8 @@
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 
-class ANTWorldEntity;
+class ANTCharEntity;
+class AAIMoveProbe;
 
 // cos 50 degrees (0.6427876), and a tuning value (0.05) in .sdata.
 extern const TFLOAT g_fUnk801981D0 __asm__("lbl_801981D0");
@@ -86,7 +87,20 @@ public:
     // Slot 53: the walk of Unk27.
     virtual TINT Unk7F0B957C() __asm__("fn_7F0B957C");
 
-    TSTRIPPED ANTWorldEntity *GetOwner();
+    void Unk7F0B6918() __asm__("fn_7F0B6918");
+    void Unk7F0B7290() __asm__("fn_7F0B7290");
+    void Unk7F0B856C() __asm__("fn_7F0B856C");
+    // The owner's AI behaviour picks fn_7F0B856C or fn_7F0B7290.
+    void Unk7F0B8EA0();
+    void Unk7F0B8FF8(TFLOAT a_fDeltaTime) __asm__("fn_7F0B8FF8");
+    // Empty.
+    void Unk7F0BAA7C();
+    // The jump and the flight of Unk27.
+    TINT Unk7F0B9AEC() __asm__("fn_7F0B9AEC");
+    TINT Unk7F0BA764() __asm__("fn_7F0BA764");
+
+    // The owner (ANTEntityComponent's m_pUnk0C).
+    TSTRIPPED ANTCharEntity *GetOwner();
 
     TUINT8 m_aUnk18[0x20 - 0x18]; // 0x18
     TVector4 m_vUnk20;            // 0x20: VEC_POSX at first
@@ -100,7 +114,7 @@ public:
     TFLOAT m_fUnk70;              // 0x70: 20
     TFLOAT m_fUnk74;              // 0x74: from the motor data
     TFLOAT m_fUnk78;              // 0x78: 1
-    TINT m_iUnk7C;                // 0x7C
+    AAIMoveProbe *m_pMoveProbe;   // 0x7C: the owner's (Unk8 finds it)
     TINT m_iUnk80;                // 0x80
     TFLOAT m_fUnk84;              // 0x84: -1
     TFLOAT m_fUnk88;              // 0x88
@@ -135,7 +149,7 @@ public:
     TUINT8 m_aUnk184[0x190 - 0x184];
 };
 
-inline ANTWorldEntity *AGndMotorComponent::GetOwner() { return (ANTWorldEntity *)m_pUnk0C; }
+inline ANTCharEntity *AGndMotorComponent::GetOwner() { return (ANTCharEntity *)m_pUnk0C; }
 
 inline TFLOAT AGndMotorComponent::Unk12() { return m_fUnk60; }
 inline TBOOL AGndMotorComponent::Unk15()

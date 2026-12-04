@@ -19,6 +19,13 @@ public:
     void Unk7F1ACF3C(TVector4 &a_rOut, TFLOAT a_fValue) __asm__("fn_7F1ACF3C");
     void Unk7F1ACD90(TVector4 &a_rOut, const TVector4 &a_rStart, const TVector4 &a_rEnd, TFLOAT a_fValue) __asm__("fn_7F1ACD90");
 
+    // Ends the flight (AGndMotorComponent's walk).
+    void Stop()
+    {
+        if (m_iUnk3C != 0)
+            m_iUnk3C = 0;
+    }
+
     TVector4 m_vUnk00; // 0x00
     TVector4 m_vUnk10; // 0x10
     TVector4 m_vUnk20; // 0x20

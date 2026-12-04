@@ -13770,7 +13770,15 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   bResult;` (the `mfcr` form); a plain `&&` gives branches.
 - `lbl_801973AC` (.sbss) is a copy of the constant `lbl_801981D0` (cos 50)
   made by the static initialiser; the collision callbacks read the copy.
-- Left: the 30 non-inline functions from fn_7F0B6918 to fn_7F0BA764, the
+- Also written: the update (slot 9, fn_7F0B9224, matches), the reset (slot
+  8: 2 store-order differences), the jump (slot 29, matches), the move
+  dispatcher (slot 27: the two stores before the switch are swapped), slots
+  26 (3 store-order differences), 28, 30, 34 and the two small helpers. The
+  float tests follow the original's branch forms: `!(x < 0.0f)` gives `blt`,
+  `!(x > 0.0f)` gives `bgt`, `!(x <= c)` gives `cror un,eq,lt; bso`. The
+  owner is an ANTCharEntity (its slot 81 is called), reached through the
+  `TSTRIPPED` inline GetOwner.
+- Left: the other non-inline functions from fn_7F0B6918 to fn_7F0BA764, the
   two local collision callbacks (vtables lbl_8005BE58 and lbl_8005BEA0,
   functions fn_7F0BADE0 and fn_7F0BAED8-fn_7F0BAF48) and the touch list's
   destructor (fn_7F0BAE48). The unit's `.rodata` starts at 0x8005BB90.
