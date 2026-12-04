@@ -113,8 +113,7 @@ void APropStamper::Unk7F082B5C(TFLOAT a_fDeltaTime)
             if (pElement->m_pUnk0->GetClass()->IsA(&APlayerEntity::ms_oClass)) {
                 Unk7F0A357C(pElement->m_pUnk0, 0);
             }
-            T2DynamicVector<TUnk1B8>::Iterator it = m_oUnk1B8.Find(*pElement);
-            m_oUnk1B8.Erase(it);
+            m_oUnk1B8.Erase(m_oUnk1B8.Find(*pElement));
         }
         else {
             pElement->m_fUnk20 = 0.5f;
@@ -401,23 +400,18 @@ T2DynamicVector<APropStamper::TUnk1B8>::Iterator T2DynamicVector<APropStamper::T
 template <>
 T2DynamicVector<APropStamper::TUnk1B8>::Iterator T2DynamicVector<APropStamper::TUnk1B8>::Find(const APropStamper::TUnk1B8 &a_rValue)
 {
-    Iterator itEnd = Begin();
-    Iterator it = itEnd;
-    for (;;) {
-        itEnd = End();
-        if (it == itEnd)
-            break;
-        if ((*this)[it.m_iIndex].m_pUnk0 == a_rValue.m_pUnk0)
+    Iterator it;
+    for (it = Begin(); it != End(); ++it) {
+        if (it.Value().m_pUnk0 == a_rValue.m_pUnk0)
             return it;
-        it.m_iIndex++;
     }
     return End();
 }
 
 template <>
-T2DynamicVector<APropStamper::TUnk1B8>::Iterator T2DynamicVector<APropStamper::TUnk1B8>::Erase(const Iterator &a_rIterator)
+T2DynamicVector<APropStamper::TUnk1B8>::Iterator T2DynamicVector<APropStamper::TUnk1B8>::Erase(Iterator a_It)
 {
-    TINT iIndex = a_rIterator.m_iIndex;
+    TINT iIndex = a_It.m_iIndex;
     APropStamper::TUnk1B8 *pElement = &(*this)[iIndex];
     TUtil::MemMove(pElement, pElement + 1, (m_iNumElements - iIndex - 1) * sizeof(APropStamper::TUnk1B8));
     m_iNumElements--;
@@ -462,15 +456,10 @@ T2DynamicVector<ANTWorldEntity *>::Iterator T2DynamicVector<ANTWorldEntity *>::E
 template <>
 T2DynamicVector<ANTWorldEntity *>::Iterator T2DynamicVector<ANTWorldEntity *>::Find(ANTWorldEntity *const &a_rValue)
 {
-    Iterator itEnd = Begin();
-    Iterator it = itEnd;
-    for (;;) {
-        itEnd = End();
-        if (it == itEnd)
-            break;
-        if ((*this)[it.m_iIndex] == a_rValue)
+    Iterator it;
+    for (it = Begin(); it != End(); ++it) {
+        if (it.Value() == a_rValue)
             return it;
-        it.m_iIndex++;
     }
     return End();
 }

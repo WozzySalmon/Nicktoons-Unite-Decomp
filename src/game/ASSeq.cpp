@@ -296,9 +296,10 @@ void ASSeq::OnFinished()
 
 void ASSeq::Unk7F2392F4(TINT a_iTrack)
 {
+    Instruction *pInst = m_ppTracks[a_iTrack];
     ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);
     if (pActor != TNULL)
-        pActor->Unk4();
+        pActor->Unk5(pInst->m_iType, pInst);
 }
 
 void ASSeq::Unk7F239360(TINT a_iUnk)
@@ -307,16 +308,18 @@ void ASSeq::Unk7F239360(TINT a_iUnk)
 
 void ASSeq::Unk7F239364(TINT a_iTrack)
 {
+    Instruction *pInst = m_ppTracks[a_iTrack];
     ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);
     if (pActor != TNULL)
-        pActor->Unk4();
+        pActor->Unk5(pInst->m_iType, pInst);
 }
 
 void ASSeq::Unk7F2393D0(TINT a_iTrack)
 {
+    Instruction *pInst = m_ppTracks[a_iTrack];
     ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);
     if (pActor != TNULL)
-        pActor->Unk4();
+        pActor->Unk5(pInst->m_iType, pInst);
 }
 
 void ASSeq::StartVoice(TINT a_iTrack)
@@ -414,7 +417,7 @@ void ASSeq::StartCommand(TINT a_iTrack)
                 ASSeqController::ms_pSingleton->Unk7F23B078(m_pScriptHeader->m_apTrackActors[a_iTrack], 0);
                 return;
             }
-            pActor->Unk4();
+            pActor->Unk5(pInst->m_iType, pInst);
         }
     }
 }

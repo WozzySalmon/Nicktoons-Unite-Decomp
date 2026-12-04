@@ -125,9 +125,9 @@ void ACalamitous::Unk7F118A78(TFLOAT a_fDeltaTime)
     // Not decompiled yet: the original is 0x2E0 bytes.
 }
 
-TINT ACalamitous::Unk7F11A3B0(TINT a_iUnk)
+ACalamitousTurret *ACalamitous::Unk7F11A3B0(TINT a_iUnk)
 {
-    return (TINT)m_apTurret[a_iUnk];
+    return m_apTurret[a_iUnk];
 }
 
 void ACalamitous::Unk7F11A3C0(TINT a_iUnk)

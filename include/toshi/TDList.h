@@ -62,13 +62,18 @@ template <class T>
 class TDList : public TGenericDList {
 public:
     // A single pointer that walks to the list's root (OpenJPOG's TDList
-    // Iterator). The null check on ++ comes from the game's code.
+    // Iterator). The null check on ++ comes from the game's code. As in
+    // OpenJPOG, it has an empty destructor and compares through its
+    // conversion to T*: the destructor keeps iterators in memory, and the
+    // loops test the two pointers directly (ASSeqController::Unk7F23B224,
+    // TUnk7F06A114::Unk7F06B158).
     class Iterator {
     public:
         Iterator() : m_pPtr(TNULL) {}
         Iterator(T *a_pPtr) : m_pPtr(a_pPtr) {}
+        ~Iterator() {}
 
-        TBOOL operator!=(const Iterator &a_rOther) const { return m_pPtr != a_rOther.m_pPtr; }
+        operator T *() const { return m_pPtr; }
         T *operator->() const { return m_pPtr; }
         T &operator*() const { return *m_pPtr; }
         void operator++()

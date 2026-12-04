@@ -60,6 +60,6 @@ template <> TINT T2DynamicVector<APropStamper::TUnk1B8>::Size() const;
 template <> T2DynamicVector<APropStamper::TUnk1B8>::Iterator T2DynamicVector<APropStamper::TUnk1B8>::Begin();
 template <> T2DynamicVector<APropStamper::TUnk1B8>::Iterator T2DynamicVector<APropStamper::TUnk1B8>::End();
 template <> T2DynamicVector<APropStamper::TUnk1B8>::Iterator T2DynamicVector<APropStamper::TUnk1B8>::Find(const APropStamper::TUnk1B8 &a_rValue);
-template <> T2DynamicVector<APropStamper::TUnk1B8>::Iterator T2DynamicVector<APropStamper::TUnk1B8>::Erase(const Iterator &a_rIterator);
+template <> T2DynamicVector<APropStamper::TUnk1B8>::Iterator T2DynamicVector<APropStamper::TUnk1B8>::Erase(Iterator a_It);
 
 #endif

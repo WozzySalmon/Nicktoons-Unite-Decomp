@@ -141,11 +141,11 @@ T2RedBlackTree<T, C>::~T2RedBlackTree()
 template <class T, class C>
 void T2RedBlackTree<T, C>::DeleteNodes(Iterator *a_pIt, Iterator *a_pEnd)
 {
-    Node *pNode = a_pIt->m_pNode;
-    while (pNode != a_pEnd->m_pNode) {
-        Node *pNext = static_cast<Node *>(GetSuccessorOf(pNode));
+    Iterator it = *a_pIt;
+    while (it != *a_pEnd) {
+        Node *pNode = it.GetNode();
+        ++it;
         Delete(pNode);
-        pNode = pNext;
     }
 }
 
@@ -168,7 +168,10 @@ typename T2RedBlackTree<T, C>::Iterator T2RedBlackTree<T, C>::Insert(const T &a_
     Node *pInsertTo = static_cast<Node *>(&m_oRoot);
     while (pCurrent != &ms_oNil) {
         pInsertTo = pCurrent;
-        pCurrent = static_cast<Node *>(C::Compare(pCurrent->m_Value, a_rValue) > 0 ? pCurrent->m_pLeft : pCurrent->m_pRight);
+        if (C::Compare(pCurrent->m_Value, a_rValue) > 0)
+            pCurrent = static_cast<Node *>(pCurrent->m_pLeft);
+        else
+            pCurrent = static_cast<Node *>(pCurrent->m_pRight);
     }
     pNode->m_pParent = pInsertTo;
     if (pInsertTo == &m_oRoot || C::Compare(pInsertTo->m_Value, a_rValue) > 0)

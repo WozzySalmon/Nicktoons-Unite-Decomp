@@ -81,7 +81,7 @@ public:
     static TFLOAT Unk7F11A1F0(const TVector4 &a_rDir, const TVector4 &a_rFrom, const TVector4 &a_rTo);
     static void Unk7F11A28C(TVector4 &a_rDir, TFLOAT a_fAngle);
     void Unk7F11A304(TINT a_iUnk, const TVector3 *a_pPosition);
-    TINT Unk7F11A3B0(TINT a_iUnk);
+    ACalamitousTurret *Unk7F11A3B0(TINT a_iUnk);
     void Unk7F11A3C0(TINT a_iUnk);
 
     TFLOAT m_fUnk410; // 0x410

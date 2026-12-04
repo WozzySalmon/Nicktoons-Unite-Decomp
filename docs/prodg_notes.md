@@ -651,3 +651,24 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **Two shapes of `TVector4` subtraction:** in most of the game (ADanny, Unk7F06A114, Unk7F06FAC0, AGhost slot 138) each difference is stored as soon as it is computed, which is the header's `operator-`. In AGhost `Unk7F0C0834` and `Unk7F0D71A4` and AGhostPirate `Unk7F0DD3C4` all three differences are computed before any store. A `Set(x - o.x, ...)` operator- gives that shape but loses six verified functions elsewhere, so the header keeps the first form; the source of the second shape is still unknown.
 - **`!(a >= b) ? a : b` in a `TFLOAT` local** gives `fmr f13, f0; fcmpu; cror un, eq, gt; bso; fmr f13, f31` (the default value first). `TMath::Min` (by reference) forces both values to memory.
 - **An override that ignores its arguments still declares them** when a caller passes them: AGhost slot 179 passes its three arguments to AGhostBehaviour's slot 67, which only calls another member.
+
+## Findings from ASSeqController
+
+- An object whose class has a user copy constructor is given an 8-byte
+  aligned stack slot, even when it is one pointer. A user destructor alone
+  (an empty `~Iterator() {}`) keeps the object in memory but packs it at 4.
+- `TDList<T>::Iterator` has an empty destructor and compares through
+  `operator T *()` (OpenJPOG's). With a `TBOOL operator!=` the loop test
+  becomes `li 1 / cmpw / li 0 / cmpwi`; with the conversion GCC tests the two
+  pointers directly and copies the test to the top of the loop.
+- A temporary that an inline member function is called on (`Get().GetId()`,
+  `Get().GetMesh().Length()`) keeps its stack slot until the end of the
+  enclosing statement, including every `else if` of an `if` chain. Reading a
+  member of the temporary directly (`Get().m_strId.m_pBuffer`) frees the slot
+  after the condition. The slot offsets of later temporaries show which form
+  the original used.
+- `a || b` where both sides build temporaries with destructors adds cleanup
+  flags (`li rN,1`); two `if`/`else if` tests with the same body do not.
+- A by-value class parameter: the caller copies a named object to its stack
+  and passes the copy's address, but passes a function's returned temporary
+  straight through. A copy before a call is the sign of a by-value parameter.

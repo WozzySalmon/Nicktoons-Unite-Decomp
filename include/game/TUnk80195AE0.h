@@ -36,9 +36,9 @@ public:
     // Loads the 9 TRB files the enemies' animations come from (fn_7F0C48FC), and frees them.
     void Unk7F0C48FC(TINT a_iUnk) __asm__("fn_7F0C48FC");
     void Unk7F0C49A8(TINT a_iUnk) __asm__("fn_7F0C49A8");
-    // Finds the waiting enemy whose word at 4 is a_pKey (its vtable pointer),
-    // or the one named a_rName.
-    ANTWorldEntity *Unk7F0C4A30(const void *a_pKey) __asm__("fn_7F0C4A30");
+    // Finds the waiting enemy with the entity id a_iId (ANTWorldEntity's word
+    // at 4; ASSeqController passes an actor id), or the one named a_rName.
+    ANTWorldEntity *Unk7F0C4A30(TINT a_iId) __asm__("fn_7F0C4A30");
     ANTWorldEntity *Unk7F0C4AF8(const TString8 &a_rName) __asm__("fn_7F0C4AF8");
 
     void Unk7F0C47C0(TINT a_iValue) __asm__("fn_7F0C47C0");

@@ -130,7 +130,8 @@ public:
     Iterator End();
     Iterator Insert(const Iterator &a_rIt, const T &a_rItem);
     Iterator Find(const T &a_rValue);
-    Iterator Erase(const Iterator &a_rIterator);
+    // Takes the iterator by value: callers copy it to their stack first.
+    Iterator Erase(Iterator a_It);
     TINT Unk7F076214(T a_rFirst, T a_rSecond) const;
 
     // The two element accesses: the original's code adds the element
@@ -241,23 +242,18 @@ typename T2DynamicVector<T>::Iterator T2DynamicVector<T>::End()
 template <class T>
 typename T2DynamicVector<T>::Iterator T2DynamicVector<T>::Find(const T &a_rValue)
 {
-    Iterator itEnd = Begin();
-    Iterator it = itEnd;
-    for (;;) {
-        itEnd = End();
-        if (it == itEnd)
-            break;
-        if ((*this)[it.m_iIndex] == a_rValue)
+    Iterator it;
+    for (it = Begin(); it != End(); ++it) {
+        if (it.Value() == a_rValue)
             return it;
-        it.m_iIndex++;
     }
     return End();
 }
 
 template <class T>
-typename T2DynamicVector<T>::Iterator T2DynamicVector<T>::Erase(const Iterator &a_rIterator)
+typename T2DynamicVector<T>::Iterator T2DynamicVector<T>::Erase(Iterator a_It)
 {
-    TINT iIndex = a_rIterator.m_iIndex;
+    TINT iIndex = a_It.m_iIndex;
     T *pElement = &(*this)[iIndex];
     TUtil::MemMove(pElement, pElement + 1, (m_iNumElements - iIndex - 1) * sizeof(T));
     m_iNumElements--;

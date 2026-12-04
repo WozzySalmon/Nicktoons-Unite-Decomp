@@ -575,11 +575,11 @@ AInputMap::CommandMap::Iterator AInputMap::CommandMap::End()
 
 template <> void T2RedBlackTree<AInputMap::Mapping, AInputMap::Comparator>::DeleteNodes(Iterator *a_pIt, Iterator *a_pEnd)
 {
-    Node *pNode = a_pIt->m_pNode;
-    while (pNode != a_pEnd->m_pNode) {
-        Node *pNext = static_cast<Node *>(GetSuccessorOf(pNode));
+    Iterator it = *a_pIt;
+    while (it != *a_pEnd) {
+        Node *pNode = it.GetNode();
+        ++it;
         Delete(pNode);
-        pNode = pNext;
     }
 }
 

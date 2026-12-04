@@ -78,8 +78,7 @@ void TUnk7F08861C::Unk7F0887D8()
         } else {
             TUnk7F0882E4 *pMarker = pEntity->Unk7F08394C(Unk3());
             Unk7F089158(pMarker);
-            Vector::Iterator itCopy(it);
-            m_oTargets.Erase(itCopy);
+            m_oTargets.Erase(it);
         }
     }
 

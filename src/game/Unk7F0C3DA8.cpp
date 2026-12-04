@@ -363,14 +363,14 @@ void TUnk80195AE0::Unk7F0C49A8(TINT a_iUnk)
     Unk7F006BC0(&lbl_80195B6C, &lbl_80195B70);
 }
 
-ANTWorldEntity *TUnk80195AE0::Unk7F0C4A30(const void *a_pKey)
+ANTWorldEntity *TUnk80195AE0::Unk7F0C4A30(TINT a_iId)
 {
     ANTWorldEntity *pFound = TNULL;
     for (TINT i = 0; i <= 26; i++) {
         T2DList<TUnk7F0C4D4C>::Iterator it;
         for (it = m_aoUnk04[i].Begin(); it != m_aoUnk04[i].End(); it++) {
             ANTWorldEntity *pEntity = it->m_pUnk08;
-            if (*(const void **)((TUINT8 *)pEntity + 4) == a_pKey) {
+            if (pEntity->m_iUnk04 == a_iId) {
                 pFound = it->m_pUnk08 ? pEntity : TNULL;
                 break;
             }

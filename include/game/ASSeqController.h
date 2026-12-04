@@ -18,26 +18,46 @@ class ANTWorldEntity;
 class TUnk7F23AB94;
 class ASSeqFade;
 
-// The object of a loaded script in the controller's tree: the script's
-// number, its name and the file it came from.
-struct TUnk7F23B224 {
-    TINT m_iUnk00;
-    TString8 m_oUnk04;
-    TString8 m_oUnk10;
+// An actor of the actor list (Actors.ini): its id and its mesh.
+struct TUnk7F23B224Value {
+    // Inline accessors: the copies Unk7F23B5A0 reads through them keep their
+    // stack slots until the end of the statement.
+    const TString8 &GetId() const { return m_strId; }
+    const TString8 &GetMesh() const { return m_strMesh; }
 
-    TUnk7F23B224() : m_iUnk00(0) {}
+    TString8 m_strId;   // 0x0
+    TString8 m_strMesh; // 0xC
+};
+
+// The controller's tree element: the actor's index in the list and its
+// value. Insert and the tree's Insert copy-construct both strings.
+struct TUnk7F23B224 {
+    TINT m_iIndex;                // 0x0
+    TUnk7F23B224Value m_oValue;   // 0x4
+
+    TUnk7F23B224(const TINT &a_rIndex, const TUnk7F23B224Value &a_rValue)
+        : m_iIndex(a_rIndex), m_oValue(a_rValue)
+    {
+    }
+
+    // By value, like T2Pair's GetSecond (ASSeqController::Unk7F23B5A0
+    // copies both strings each time it reads one).
+    TUnk7F23B224Value GetSecond() const { return m_oValue; }
 
     static TINT Compare(const TUnk7F23B224 &a_rFirst, const TUnk7F23B224 &a_rSecond)
     {
-        return a_rFirst.m_iUnk00 - a_rSecond.m_iUnk00;
+        return a_rFirst.m_iIndex == a_rSecond.m_iIndex ? 0 : (a_rFirst.m_iIndex < a_rSecond.m_iIndex ? -1 : 1);
     }
 };
 
+// One of the controller's 16 slots (0x60 bytes). Each takes the next id.
 struct TUnk7F23BF28 {
+    inline TUnk7F23BF28();
+
     TUINT8 m_cUnk00;
     TINT m_iUnk04;
     TUINT8 m_aUnk08[0x48];
-    TINT m_iUnk50;
+    void *m_apUnk50[1];
     TUINT8 m_aUnk54[0xC];
 };
 
@@ -49,8 +69,17 @@ struct TUnk7F23B5A0 {
 
 class TUnk7F23C050 : public T2RedBlackTree<TUnk7F23B224, TUnk7F23B224> {
 public:
+    typedef T2RedBlackTree<TUnk7F23B224, TUnk7F23B224> Tree;
+
     TUnk7F23C050(T2Allocator *a_pAllocator);
     ~TUnk7F23C050();
+
+    // Out of line in the original (Clear calls Begin and End).
+    Iterator Begin();
+    Iterator End();
+    void Clear();
+    Iterator Insert(const TINT &a_rIndex, const TUnk7F23B224Value &a_rValue);
+    TINT Size() const;
 };
 
 // The scripted-sequence controller (0x6A0 bytes). The class and the names
@@ -80,7 +109,7 @@ public:
     ASSeq *Unk7F23AD7C(T2DynamicVector<ASSeq *> &a_rScripts, const TCHAR *a_szFileName);
     void Unk7F23AE38(TINT a_iCount);
     void Unk7F23AECC();
-    void *Unk7F23AF1C(TINT a_iIndex, ANTWorldEntity *a_pActor, TBOOL a_bUpdate);
+    void Unk7F23AF1C(TINT a_iIndex, ANTWorldEntity *a_pActor, TBOOL a_bUpdate);
     void Unk7F23B15C();
     void Unk7F23B224(const TCHAR *a_szFileName);
     void Unk7F23B5A0();
@@ -107,5 +136,17 @@ public:
     TUnk7F23C050 m_oTree;                        // 0x88
     TUnk7F23BF28 m_aUnkA0[16];               // 0xA0
 };
+
+// The original clears m_apUnk50 with a counter and a pointer that walks
+// down from the first element (subic. / bge); an indexed loop compares the
+// pointer instead.
+inline TUnk7F23BF28::TUnk7F23BF28()
+{
+    void **ppUnk = m_apUnk50;
+    for (TINT i = 0; i >= 0; i--)
+        *ppUnk-- = TNULL;
+    m_cUnk00 = ASSeqController::ms_iNextSlotId++;
+    m_iUnk04 = 0;
+}
 
 #endif

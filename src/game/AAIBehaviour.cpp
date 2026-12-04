@@ -248,7 +248,6 @@ void AAIBehaviour::Unk7F1B8028()
         TFLOAT fDx = pEntity->m_vTranslation.x - pOwner->m_vTranslation.x;
         TFLOAT fDz = pEntity->m_vTranslation.z - pOwner->m_vTranslation.z;
         if (!((fDx * fDx + fDz * fDz) > fSight)) {
-            pEntity->Unk4();
             if (pEntity->GetClass()->IsA(&AEnemyBoss::ms_oClass)) {
                 if (pEntity->Unk7F084688() == 0) {
                     m_uiUnk20 |= 0x10;

@@ -35,7 +35,9 @@ public:
     // pointer to TString8::CompareNoCase; fn_7F23A12C leaves that pointer in r3.
     virtual TString8 *Unk7F23A12C(); // slot 2
     virtual void Unk7F23A134(const TCHAR *a_szName); // slot 3
-    virtual void Unk4() = 0;
+    // Slot 4 takes the frame time (ANTWorldEntity's passes f1 on to slot 11;
+    // ASSeqController's update passes it to the actors).
+    virtual void Unk4(TFLOAT a_fDeltaTime) = 0;
     // The original passes a mode and a properties pointer to slot 5, and
     // three words to slot 6 (fn_7F082CF4, fn_7F082F30 read them).
     virtual void Unk5(TINT a_iUnk, void *a_pUnk) = 0;
@@ -92,7 +94,7 @@ public:
                      TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4, TFLOAT a_f5) __asm__("fn_7F082520");
     virtual ~ANTWorldEntity(); // slot 1: fn_7F0821E4
 
-    virtual void Unk4() __asm__("fn_7F0846D4"); // slot 4
+    virtual void Unk4(TFLOAT a_fDeltaTime) __asm__("fn_7F0846D4"); // slot 4
     virtual void Unk5(TINT a_iUnk, void *a_pUnk) __asm__("fn_7F082CF4"); // slot 5
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) __asm__("fn_7F082F30"); // slot 6: ANTCharEntity's returns 1 or 0; ATimmy tests it
     virtual void Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk) __asm__("fn_7F083184"); // slot 7
