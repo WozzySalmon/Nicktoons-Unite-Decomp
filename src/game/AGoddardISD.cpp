@@ -341,7 +341,7 @@ void AGoddardISD::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
 {
     TBOOL bNoTargetChecks = (m_oUnk3D4.m_Values[0] & 8) != 0;
     if (bNoTargetChecks != 0) {
-        TBOOL bValid = this->AEnemy::Unk7F0BDF80() != 0;
+        TBOOL bValid = this->AEnemy::Unk7F0BDF80(a_iState) != 0;
         if (bValid != 0) {
             Unk7F0BE470();
             return;
@@ -369,7 +369,7 @@ void AGoddardISD::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         ((ANTCharEntity *)pEntity->m_pUnk2B8)->Unk7F084650(a_pUnk, a_iState, a_pOut);
         return;
     }
-    if (this->AEnemy::Unk7F0BDF80() == 0) {
+    if (this->AEnemy::Unk7F0BDF80(a_iState) == 0) {
         AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
         return;
     }

@@ -279,7 +279,7 @@ void TUnk7F129738::Unk7F12A46C()
                 TClass *pClass = static_cast<TObject *>(pEntity)->GetClass();
                 if (pClass->IsA(&AEnemy::ms_oClass) == true) {
                     // AEnemy's ANTWorldEntity base is at +0x10.
-                    static_cast<AEnemy *>(pEntity)->Unk7F0BFCB8();
+                    static_cast<AEnemy *>(pEntity)->Unk7F0BFCB8(this);
                     m_iUnk70 = 1;
                 }
                 if (pClass->IsA(&AJellyFish::ms_oClass) == true) {

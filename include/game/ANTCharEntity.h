@@ -77,8 +77,8 @@ public:
     virtual TINT Unk7F08045C() __asm__("fn_7F08045C"); // slot 97: APropBreakable subtracts its result
     virtual void Unk7F07DD00(TINT a_iUnk, const TVector4 *a_pUnk) __asm__("fn_7F07DD00"); // slot 98
     virtual void Unk7F07E24C() __asm__("fn_7F07E24C"); // slot 99
-    virtual void Unk7F07E374() __asm__("fn_7F07E374"); // slot 100
-    virtual void Unk7F07E49C() __asm__("fn_7F07E49C"); // slot 101
+    virtual void Unk7F07E374(const TVector4 &a_rcDirection) __asm__("fn_7F07E374"); // slot 100: AEnemy passes a direction on
+    virtual void Unk7F07E49C(const TVector4 &a_rcDirection) __asm__("fn_7F07E49C"); // slot 101: AEnemy passes a direction on
     virtual void Unk7F07E5C4(TINT a_iState, const TVector4 &a_rcTarget) __asm__("fn_7F07E5C4"); // slot 102
     virtual void Unk7F07F1A4() __asm__("fn_7F07F1A4"); // slot 103
     virtual TBOOL Unk7F080464() __asm__("fn_7F080464"); // slot 104

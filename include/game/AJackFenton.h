@@ -47,7 +47,7 @@ public:
     virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
     virtual void Unk7F0BFB04(TINT a_iUnk); // slot 156
     virtual TINT Unk7F0C0840(); // slot 158
-    virtual void Unk7F0BEBC0(); // slot 159
+    virtual void Unk7F0BEBC0(const TVector4 &a_rcFrom); // slot 159
 
     TINT m_iUnk400; // 0x400: the glove state
     TRef<AModelInstance> m_refUnk404; // 0x404: the left glove

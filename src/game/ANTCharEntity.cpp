@@ -193,7 +193,7 @@ TINT Unk7F0768D4(TINT a_iState) __asm__("fn_7F0768D4");
 
 TINT Unk7F0768D4(TINT a_iState)
 {
-    TINT *aiTable = *reinterpret_cast<TINT **>(TUnk8019599C::ms_pSingleton->m_aUnk04);
+    TINT *aiTable = TUnk8019599C::ms_pSingleton->m_piUnk04;
     switch (a_iState) {
     case 0x1:
         return aiTable[0x8 / 4];
@@ -1161,7 +1161,7 @@ void ANTCharEntity::Unk7F07E24C()
     FindComponent<AAISchedule>()->Unk7F1C1548(4);
 }
 
-void ANTCharEntity::Unk7F07E374()
+void ANTCharEntity::Unk7F07E374(const TVector4 &a_rcDirection)
 {
     if (Unk7F080388() == 1) {
         Unk7F084810(0x81, -1.0f);
@@ -1170,7 +1170,7 @@ void ANTCharEntity::Unk7F07E374()
     FindComponent<AAISchedule>()->Unk7F1C1548(5);
 }
 
-void ANTCharEntity::Unk7F07E49C()
+void ANTCharEntity::Unk7F07E49C(const TVector4 &a_rcDirection)
 {
     if (Unk7F080388() == 1) {
         Unk7F084810(0xB, -1.0f);

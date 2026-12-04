@@ -716,6 +716,39 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   followed by an assignment (`TVector4 v; v = Func();`).
 
 
+## Findings from AEnemy
+
+- A virtual call through a base subobject puts `this+0x10` in a
+  callee-saved register. A field read through `ANTCharEntity *pChar = this`
+  declared in the same block reuses it (`lwz r0,0x294(r29)`); a `pChar`
+  declared earlier in the function gets its own register and a copy
+  (`addi r27,r31,16; mr r29,r27`). Declare `pChar` just before its first
+  use, once per block, and keep the virtual calls on `this`.
+- Two `TBitField::Set(n, TFALSE)` calls in a row compile to one
+  `rlwinm` (both bits cleared at once) through a register holding the
+  word's address; `m_Values[0] &= ~mask` uses an offset from `this`.
+- `switch (x) { case 4: case 5: case 6: ...; case 7: case 8: case 9: ... }`
+  gives `cmpwi 4; blt; cmpwi 6; bgt; ...`. The `if (x >= 4)` form gives
+  `cmpwi 3; ble`.
+- Members set in the constructor's mem-initialiser list are stored before
+  the next member's constructor runs (a `TBitField` clearing loop); set in
+  the body, they are stored after every member constructor.
+- A local object constructed in one statement from a `?:` expression (a
+  two-argument constructor) gets its stack slot before the locals of an
+  inline function called inside that expression (`FindComponent`'s
+  iterator); declared first and assigned field by field, its slot comes
+  after them.
+- A comparison result used by a later call (`Start(i, fSide >= 0.0f)`)
+  and computed before a `switch`/`if` chain must be a `TBOOL` local
+  computed before the chain: written in the call, it is computed after
+  the chain and cross-jumped with other cases' calls.
+- `TBOOL b = TTRUE; if (!(x & m)) b = TFALSE; if (b)` gives the original's
+  `li r11,1; andi.; bne; li r11,0; cmpwi r11,0`; the `b = TFALSE` first
+  form puts `li 0` first.
+- An inline parameter is not constant-folded, so a helper like
+  `(a_fUpper - a_fLower) * GetFloat()` called with `(0.0f, 100.0f)` keeps the
+  `fsubs` of two loaded constants (`TRandom::GetFloatRange`).
+
 ## Findings from ACalamitous
 
 - **Reading a member vector through a `const T &` local** makes an inlined

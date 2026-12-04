@@ -36,15 +36,13 @@ public:
     virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT Unk145(); // slot 145
     virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
-    virtual void Unk7F0BEBC0(); // slot 159
+    virtual void Unk7F0BEBC0(const TVector4 &a_rcFrom); // slot 159
 
     TFLOAT m_fUnk400;         // 0x400: facing angle
     TFLOAT m_fUnk404;         // 0x404: time until the next shot
     TINT m_aUnk408[4];        // 0x408: the four gun bones
     TINT m_iUnk418;           // 0x418: the centre gun bone
     AShieldPopper *m_pUnk41C; // 0x41C
-
-    void Unk7F0BDF20(TINT a_iUnk) __asm__("fn_7F0BDF20");
 
 private:
     void Unk7F103634();

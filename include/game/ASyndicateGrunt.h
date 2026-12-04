@@ -26,8 +26,8 @@ public:
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void Unk7F084690(); // slot 46
     virtual void Unk7F07E24C(); // slot 99
-    virtual void Unk7F07E374(); // slot 100
-    virtual void Unk7F07E49C(); // slot 101
+    virtual void Unk7F07E374(const TVector4 &a_rcDirection); // slot 100
+    virtual void Unk7F07E49C(const TVector4 &a_rcDirection); // slot 101
     virtual TBOOL Unk7F080464(); // slot 104
     virtual TBOOL Unk7F08046C(); // slot 105
     virtual void Unk7F08048C(); // slot 113

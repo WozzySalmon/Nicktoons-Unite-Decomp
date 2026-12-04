@@ -545,11 +545,11 @@ void AFleabotBoss::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         }
     }
 }
-void AFleabotBoss::Unk7F0BE1E4(TINT a_iUnk, void *a_pUnk2, void *a_pUnk3)
+void AFleabotBoss::Unk7F0BE1E4(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
 {
     m_iUnk428++;
     m_iUnk42C -= a_iUnk;
-    AEnemy::Unk7F0BE1E4(a_iUnk, a_pUnk2, a_pUnk3);
+    AEnemy::Unk7F0BE1E4(a_iUnk, a_pAttacker, a_iKind, a_pPosition);
 }
 void AFleabotBoss::Unk7F100E68()
 {

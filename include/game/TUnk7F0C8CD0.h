@@ -14,8 +14,6 @@ class TUnk7F0C8CD0 {
 public:
     TUnk7F0C8CD0(ANTEntityManager *a_pManager);
     void Unk7F0C8EFC(TINT a_iFlag);
-    TINT Unk7F0C8F38();
-    void Unk7F0C8F8C(void *a_pProp);
 
     TUINT8 m_aUnk00[0x8];         // 0x0..0x7
     void *m_apProps[10];          // 0x8..0x2F
@@ -24,5 +22,11 @@ public:
     void *m_pUnk5C;               // 0x5C
 };
 
+
+// Its toy functions are free functions taking the spawner (their mangled
+// names in symbols.txt say so): Unk7F0C8F38 hands out a free toy (the
+// address of the prop, as an int), Unk7F0C8F8C takes it back.
+TINT Unk7F0C8F38(TUnk7F0C8CD0 *a_pThis);
+void Unk7F0C8F8C(TUnk7F0C8CD0 *a_pThis, void *a_pProp);
 
 #endif

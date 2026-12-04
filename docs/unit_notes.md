@@ -13422,3 +13422,37 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   is clean now).
 - `ASSeq.h` gained `AnimationInstruction` (type, flags, name at 0x10, loops
   at 0x14), read by slot 76.
+
+## game/AEnemy.cpp (was Unk7F0BC9B8, NonMatching: 73 of 78 match)
+
+- AEnemy (0x400 bytes, ANTCharEntity at 0x10): the base of every enemy.
+  `include/game/AEnemy.h` was rewritten from the code (fields 0x2F8-0x3FC,
+  slots 146-178). Its `.rodata` (0x8005C638-0x8005CE40) and `.bss`
+  (0x80127C4C-0x80127CC4, six `TPString8Static`s renamed
+  `s_strEnemy*`) match byte for byte.
+- Not matching (they keep their labels): fn_7F0BD818 (slot 33, 349 vs 348:
+  the `ref->m_vUnk50 = Unk7F080504()` temporary keeps its address in a
+  register, see the TVector4-temporary note in prodg_notes), fn_7F0BE034 and
+  fn_7F0BE5E0 (`GetPlayer`'s base and index registers are swapped:
+  `addi r11,r11,4; slwi r9` in the original), fn_7F0BE2BC (slot 46: the
+  original keeps the zero for `m_pUnk20->m_iUnk38` in r29 but loads a fresh
+  0 for `m_iUnk180`; every form tried shares r29 for both), fn_7F0C00D4
+  (slot 173: one `lis` of `TVector4::VEC_ZERO` is hoisted out of the loop in
+  the original only).
+- Twelve stripped functions left a -2.0f, -5.0f and 1.0f each
+  (0x8005C758-0x8005C7E7) and one a -1.0f (0x8005C7F8); the `.cpp` has
+  `TSTRIPPED` stand-ins for them.
+- The `AEntityHash` callback of slot 173 is a file-local class
+  (`TUnk7F0C09E0`, vtable 0x8005C800) with a two-argument inline
+  constructor: constructed in one statement, its stack slot comes before
+  `FindComponent`'s iterator, as in the original.
+- Signature fixes in other units: slots 100/101 take `const TVector4 &`,
+  slot 150 takes `(TINT, void *, TINT, TVector4 *)`, slot 153
+  `ANTCharEntity *`, slot 154 a `TINT`, slot 159 `const TVector4 &`, slot
+  160 `TUnk7F129738 *`, slots 162/164 a `TBOOL`, slot 175 a `TFLOAT`
+  (renamed overrides in AWalker, AFleabotBoss, AJellyFishHarvester,
+  AJackFenton, APopper, AEnemyBoss, ASyndicateGrunt(W), ADoomsdayTrooper).
+  `TUnk8019599C::m_piUnk04` is a table of ints (AEnemy converts its first
+  word to float). AEnemySchedule now calls `GetEnemy()->Unk7F0BE44C()` (the
+  original passes the enemy in r3); ADoomsdayTrooper's slot 20 calls
+  `AEnemy::Unk7F083414`.

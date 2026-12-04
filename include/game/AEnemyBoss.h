@@ -30,12 +30,12 @@ public:
     virtual TINT Unk7F080484();                 // slot 111
     virtual void Unk7F0BCCC0(TINT a_iUnk);                 // slot 147
     virtual TINT Unk7F0BE9C8(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4); // slot 157
-    virtual void Unk7F0BEBC0();                 // slot 159
-    virtual void Unk7F0BFCB8();                 // slot 160
+    virtual void Unk7F0BEBC0(const TVector4 &a_rcFrom);                 // slot 159
+    virtual void Unk7F0BFCB8(class TUnk7F129738 *a_pUnk);                 // slot 160
     virtual TINT Unk7F0C0848();                 // slot 161
-    virtual void Unk7F0C0860();                 // slot 162
+    virtual void Unk7F0C0860(TBOOL a_bOn);                 // slot 162
     virtual TINT Unk7F0C088C();                 // slot 163
-    virtual void Unk7F0C08A4();                 // slot 164
+    virtual void Unk7F0C08A4(TBOOL a_bOn);                 // slot 164
     virtual void Unk7F0BFD10();                 // slot 165
     virtual void Unk7F0BF248();                 // slot 167
     virtual void Unk7F0BF42C();                 // slot 168

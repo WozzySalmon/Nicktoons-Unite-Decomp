@@ -156,7 +156,7 @@ TUnk7F0C4380 *TUnk80195AE0::Unk7F0C4380(TINT a_iType, const TVector4 &a_rVec, co
         pEntity->Unk7F084118(a_rVec);
         pEnemy->m_iUnk3D8 = a_iUnk30;
         pEnemy->m_iUnk3DC = a_iUnk31;
-        pEnemy->m_iUnk3E0 = a_iUnk32;
+        pEnemy->m_uiUnk3E0 = a_iUnk32;
         pEnemy->Unk7F13EFD0(static_cast<ANTWorldEntity *>(a_pUnk38));
         if (a_pUnk40 != TNULL)
             pEnemy->m_oComponents.m_pUnk14->Unk7F1B9C04(static_cast<ANTWorldEntity *>(a_pUnk40));

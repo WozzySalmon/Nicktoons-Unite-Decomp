@@ -1022,10 +1022,12 @@ game/AStaticMotor.cpp:
 	.rodata     start:0x8005C478 end:0x8005C638
 	.bss        start:0x80127C1C end:0x80127C4C
 
-game/Unk7F0BC9B8.cpp:
+game/AEnemy.cpp:
 	.vmtext     start:0x7F0BC9B8 end:0x7F0C0AE4
 	.ctors      start:0x7F314B00 end:0x7F314B04
 	.dtors      start:0x7F3153E4 end:0x7F3153E8
+	.rodata     start:0x8005C638 end:0x8005CE40
+	.bss        start:0x80127C4C end:0x80127CC4
 
 game/Unk7F0C0AE4.cpp:
 	.vmtext     start:0x7F0C0AE4 end:0x7F0C3678

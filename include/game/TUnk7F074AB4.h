@@ -29,6 +29,8 @@ public:
     TINT m_iUnk24;        // 0x24
     TUINT8 m_aUnk28[0x10]; // 0x28..0x37
     TINT m_iUnk38;        // 0x38: animation mask
+    TUINT8 m_aUnk3C[0x44]; // 0x3C..0x7F
+    TINT m_iUnk80;        // 0x80: 2 for an enemy that walks on the wall (AEnemy)
 };
 
 

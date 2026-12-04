@@ -69,7 +69,7 @@ void ASyndicateGruntW::Unk7F08461C(TINT a_iUnk)
     ANTWorldEntityAnimated::Unk7F08461C(a_iUnk);
 }
 
-void ASyndicateGruntW::Unk7F0C091C()
+void ASyndicateGruntW::Unk7F0C091C(TFLOAT a_fUnk)
 {
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());

@@ -34,6 +34,11 @@ public:
     // (ATerrainSection, ACameraCollisionEdge, ...).
     TINT m_iUnk3C;         // 0x3C
 
+    // TTRUE if any of a_iMask's flags are set (AEnemy's area attack).
+    // TSTRIPPED and defined after the class: Unk7F068444.cpp emits the
+    // vtable, and with it an out-of-line copy of every in-class inline.
+    TBOOL TestUnk38(TINT a_iMask) const TSTRIPPED;
+
     // The collision query; r3 is this component. The vector at r5 is the
     // filter built by the entity's slot 28.
     TINT Unk7F068608(const TVector4 &a_rEnd, void *a_pUnk,
@@ -56,5 +61,7 @@ public:
     TBOOL Unk7F069604(const TVector4 &a_rSphere, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F069604");
     void Unk7F069648(const TVector4 &a_rCenter, const TVector4 &a_rHalf, void *a_pHits, TINT a_iUnk) __asm__("fn_7F069648");
 }; // 0x44
+
+inline TBOOL TUnk7F068444::TestUnk38(TINT a_iMask) const { return (m_iUnk38 & a_iMask) ? TTRUE : TFALSE; }
 
 #endif

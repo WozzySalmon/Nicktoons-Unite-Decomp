@@ -40,7 +40,6 @@ extern const TUnk7F1C2378Pair s_aAEnemyScheduleStunnedTasks[4] = {{7, 0.0f}, {0x
 
 // Functions of other units.
 void Unk7F0210AC(void *) __asm__("fn_7F0210AC");
-TBOOL Unk7F0BE44C() __asm__("fn_7F0BE44C");
 
 TClass *AEnemySchedule::GetClass() const { return &ms_oClass; }
 TObject *AEnemySchedule::CreateTObject() { return new AEnemySchedule(); }
@@ -382,12 +381,12 @@ TBOOL AEnemySchedule::Unk7F0C72B4(TFLOAT a_fDeltaTime)
             }
             return 1;
         }
-        if (Unk7F0BE44C() == 0)
+        if (GetEnemy()->Unk7F0BE44C() == 0)
             return !Unk7F0C59F8()->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0);
         return 1;
     }
     if (iTask <= 0xE) {
-        if (Unk7F0BE44C() == 0 && Unk7F0C59F8()->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0) == 1) {
+        if (GetEnemy()->Unk7F0BE44C() == 0 && Unk7F0C59F8()->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0) == 1) {
             return 1;
         }
         return 0;

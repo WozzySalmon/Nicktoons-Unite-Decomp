@@ -82,7 +82,7 @@ APhaseSoldier::APhaseSoldier()
         m_iUnk400 = oModelRef->Unk7F05C1C0(sRightLocator);
     }
     oModelRef->Unk7F05D870();
-    m_iUnk300 &= ~8;
+    m_oUnk300.m_Values[0] &= ~8;
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.85f);
     m_iUnk180 = g_pUnk80195B64->m_pUnk0->m_iUnk0;
     Unk7F0EC950(0);

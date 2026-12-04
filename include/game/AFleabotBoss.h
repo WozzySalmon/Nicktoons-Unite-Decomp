@@ -42,7 +42,7 @@ public:
     virtual TINT Unk145(); // slot 145
     virtual void Unk7F0C07D8(); // slot 146
     virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
-    virtual void Unk7F0BE1E4(TINT a_iUnk, void *a_pUnk2, void *a_pUnk3); // slot 150
+    virtual void Unk7F0BE1E4(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition); // slot 150
 
     // Non-virtual helpers.
     void Unk7F0FF608();

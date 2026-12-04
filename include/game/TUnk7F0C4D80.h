@@ -34,8 +34,9 @@ public:
     // Starts the animations a_iKind and a_iSide select, if the enemy is on the ground.
     void Start(TINT a_iKind, TINT a_iSide) __asm__("fn_7F0C4DD4");
     void Stop() __asm__("fn_7F0C4F00");
-    // Plays the next part once the last one ended.
-    void Update() __asm__("fn_7F0C4F0C");
+    // Plays the next part once the last one ended. AEnemy's slot 11 passes
+    // its frame time (f1), which is not read.
+    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F0C4F0C");
     TBOOL IsDone() __asm__("fn_7F0C4FDC");
     // Picks the animations for the side, or for the other side (mirrored).
     TBOOL Find(TINT a_iKind, TINT a_iSide, TINT *a_piMirrored) __asm__("fn_7F0C501C");

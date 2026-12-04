@@ -71,7 +71,6 @@ static TPString8Static s_strStunnedFlinch __asm__("lbl_801283B0") = "stunnedFlin
 static TPString8Static s_strIdle __asm__("lbl_801283BC") = "idle_lp";
 
 // Entry points in units that are still the original's code, named by address.
-void Unk7F0BD794() __asm__("fn_7F0BD794");
 void Unk7F05F410(void *a_pUnk, void *a_pModel) __asm__("fn_7F05F410");
 void *Unk7F05F25C(void *a_pUnk, const TString8 &a_rName) __asm__("fn_7F05F25C");
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
@@ -264,7 +263,7 @@ void ADoomsdayTrooper::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
 void ADoomsdayTrooper::Unk7F083414(void *a_pUnk, TINT a_iCount)
 {
-    Unk7F0BD794();
+    AEnemy::Unk7F083414(a_pUnk, a_iCount);
     if (m_oShield.m_iUnk15C != 0)
         m_oShield.Unk7F083C50();
 }
@@ -701,10 +700,10 @@ TINT ADoomsdayTrooper::Unk7F0D0C68()
     return iRet;
 }
 
-TBOOL ADoomsdayTrooper::Unk7F0BDF80()
+TBOOL ADoomsdayTrooper::Unk7F0BDF80(TINT a_iKind)
 {
     TBOOL bResult = TFALSE;
-    AEnemy::Unk7F0BDF80();
+    AEnemy::Unk7F0BDF80(a_iKind);
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     if (pChar->m_iUnk2B4 == 0) {
         TINT iState = Unk7F084624();

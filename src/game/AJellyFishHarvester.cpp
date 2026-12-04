@@ -660,7 +660,7 @@ void AJellyFishHarvester::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
         AEnemyBoss::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
 }
 
-void AJellyFishHarvester::Unk7F0BE1E4(TINT a_iUnk, void *a_pUnk2, void *a_pUnk3)
+void AJellyFishHarvester::Unk7F0BE1E4(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
 {
     if (Unk7F084674() != 0)
         static_cast<ANTCharEntity &>(*this).ANTCharEntity::Unk7F07DA44(a_iUnk);
@@ -803,7 +803,7 @@ void AJellyFishHarvester::Unk7F0BCCC0(TINT a_iUnk)
 TBOOL AJellyFishHarvester::Unk7F0C0800()
 {
     TBOOL bFlag = 1;
-    if ((m_iUnk300 & 1) == 0)
+    if ((m_oUnk300.m_Values[0] & 1) == 0)
         bFlag = 0;
     if (bFlag == 1 && m_iUnk410 != 4)
         return TTRUE;

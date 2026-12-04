@@ -96,8 +96,6 @@ TDEFINE_CLASS(ASyndicateGrunt, AEnemy, 0x10000, 16);
 // Other units' functions called here. Every callee keeps its address name.
 void Unk7F05C25C(TRef<AModelInstance> *a_pRef, TINT a_iBone, TMatrix44 &a_rMatrix) __asm__("fn_7F05C25C");
 void Unk7F079918(ANTWorldEntity *, TINT) __asm__("fn_7F079918");
-void Unk7F0BDF20(ASyndicateGrunt *, TINT) __asm__("fn_7F0BDF20");
-void Unk7F0BFAB4(ASyndicateGrunt *, const TPString8 &) __asm__("fn_7F0BFAB4");
 TObject *Unk7F063110(TUnk801958E8 *, TVector4 *, const TVector4 *, const TVector4 *, const TFLOAT &,
     void *, void *, void *, void *, TFLOAT, TINT, TINT, TINT, TINT) __asm__("fn_7F063110");
 TUnk7F16D7CC *Unk7F16D5C4(TUnk80195C20 *, TINT, const TVector4 &, const TVector4 &) __asm__("fn_7F16D5C4");
@@ -501,7 +499,7 @@ void ASyndicateGrunt::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
     AEnemy::Unk7F084810(a_iState, a_fTime);
 }
 
-void ASyndicateGrunt::Unk7F07E49C()
+void ASyndicateGrunt::Unk7F07E49C(const TVector4 &a_rcDirection)
 {
     ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(this);
     if (pEntity->m_iUnk2B4 == 1) {
@@ -513,7 +511,7 @@ void ASyndicateGrunt::Unk7F07E49C()
         pSchedule->Unk7F1C1548(0x27);
 }
 
-void ASyndicateGrunt::Unk7F07E374()
+void ASyndicateGrunt::Unk7F07E374(const TVector4 &a_rcDirection)
 {
     ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(this);
     if (pEntity->m_iUnk2B4 == 1) {
@@ -589,7 +587,7 @@ void ASyndicateGrunt::Unk7F0C9760()
         ((AAIBehaviour *)pTarget)->Unk7F1B889C();
     else
         ((AAIBehaviour *)pTarget)->Unk7F1B889C();
-    Unk7F0BFE78();
+    Unk7F0BFE78(static_cast<ANTCharEntity *>(pTarget));
     m_iUnk408 = 0;
 }
 

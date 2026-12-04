@@ -206,7 +206,7 @@ void AWalker::Unk7F082B5C(TFLOAT a_fDeltaTime)
         vDirection.NormaliseXZ();
         pChar->m_oComponents.m_pMotor->Unk25(vDirection);
     } else if (m_iStateAC8 == 3 || m_iStateAC8 == 6) {
-        Unk7F0BE1E4(0, TNULL, TNULL);
+        Unk7F0BE1E4(0, TNULL, 0, TNULL);
     }
 
     if (pChar->Unk7F084688() != 0 && pChar->Unk7F084624() != 0x83) {
@@ -277,7 +277,7 @@ void AWalker::Unk7F0F370C(TINT a_iState)
         m_iUnkA6C = 0;
         for (TINT i = 0; i < 4; i++)
             m_aFlagsAB8[i] = 0;
-        Unk7F0BE1E4(0, TNULL, TNULL);
+        Unk7F0BE1E4(0, TNULL, 0, TNULL);
         break;
     }
     case 3: {
@@ -291,7 +291,7 @@ void AWalker::Unk7F0F370C(TINT a_iState)
         pChar->m_iUnk164 = 7;
         pChar->m_oComponents.m_pMotor->m_iUnk24 = 0x10;
         pChar->m_iUnk24 = 0x50;
-        Unk7F0BE1E4(0, TNULL, TNULL);
+        Unk7F0BE1E4(0, TNULL, 0, TNULL);
 
         ANTWorldEntity *pPoint = m_aPointsAA8[m_iUnkA74];
         TVector4 vDirection(pPoint->m_vTranslation.x - pChar->m_vTranslation.x,
@@ -422,11 +422,11 @@ void AWalker::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
     }
 }
 
-void AWalker::Unk7F0BE1E4(TINT a_iUnk, void *a_pUnk2, void *a_pUnk3)
+void AWalker::Unk7F0BE1E4(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
 {
     m_iUnkA6C++;
     m_iUnkA70 -= a_iUnk;
-    AEnemy::Unk7F0BE1E4(a_iUnk, a_pUnk2, a_pUnk3);
+    AEnemy::Unk7F0BE1E4(a_iUnk, a_pAttacker, a_iKind, a_pPosition);
 }
 
 void AWalker::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
@@ -610,7 +610,7 @@ void AWalker::Unk7F07C2F0(TINT a_iState)
                 pAnim->PlayAnimation(lbl_801972E8);
             m_iUnkA54 = 1;
         }
-        Unk7F0BE1E4(0, TNULL, TNULL);
+        Unk7F0BE1E4(0, TNULL, 0, TNULL);
         break;
     case 0x54:
         if (pAnim->Unk7F020E64(lbl_801972E8) == 0)

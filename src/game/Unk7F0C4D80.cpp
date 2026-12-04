@@ -67,7 +67,7 @@ void TUnk7F0C4D80::Stop()
     m_iUnk28 = 0;
 }
 
-void TUnk7F0C4D80::Update()
+void TUnk7F0C4D80::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk28 != 0) {
         if (m_apAnims[m_iUnk24][m_iUnk20]->m_iCount > m_iUnk1C) {

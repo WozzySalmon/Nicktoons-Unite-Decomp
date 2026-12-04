@@ -148,12 +148,12 @@ void AEnemyBoss::Unk7F0C3C08(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 
 inline TINT AEnemyBoss::Unk7F084664() { return 0; }
 inline TINT AEnemyBoss::Unk7F08470C() { return 0; }
-inline void AEnemyBoss::Unk7F0BEBC0() {}
-inline void AEnemyBoss::Unk7F0BFCB8() {}
+inline void AEnemyBoss::Unk7F0BEBC0(const TVector4 &a_rcFrom) {}
+inline void AEnemyBoss::Unk7F0BFCB8(TUnk7F129738 *a_pUnk) {}
 inline TINT AEnemyBoss::Unk7F0C0848() { return 0; }
-inline void AEnemyBoss::Unk7F0C0860() {}
+inline void AEnemyBoss::Unk7F0C0860(TBOOL a_bOn) {}
 inline TINT AEnemyBoss::Unk7F0C088C() { return 0; }
-inline void AEnemyBoss::Unk7F0C08A4() {}
+inline void AEnemyBoss::Unk7F0C08A4(TBOOL a_bOn) {}
 inline void AEnemyBoss::Unk7F0BFD10() {}
 inline TFLOAT AEnemyBoss::Unk7F0C3D00() { return 0.0f; }
 inline TINT AEnemyBoss::Unk7F080484() { return 0; }

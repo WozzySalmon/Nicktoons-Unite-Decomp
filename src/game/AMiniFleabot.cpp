@@ -102,7 +102,7 @@ AMiniFleabot::AMiniFleabot()
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelInstance());
         m_iUnk410 = oModel->Unk7F05C1C0(TString8("c_r_foot"));
     }
-    m_iUnk300 &= ~8;
+    m_oUnk300.m_Values[0] &= ~8;
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 0.85f);
 }
 

@@ -27,6 +27,13 @@ public:
             m_Values[a_iBitNum / MIN_NUM_BITS] &= ~uiBit;
     }
 
+    // Clears every bit (AEnemy's constructor: the loop counts down with a
+    // compare of the pointer, unlike the constructor's).
+    void Clear()
+    {
+        for (TINT i = (TINT)(sizeof(m_Values) / sizeof(*m_Values)) - 1; i >= 0; i--)
+            m_Values[i] = 0;
+    }
     TBOOL IsSet(TINT a_iBitNum) const
     {
         return (m_Values[a_iBitNum / MIN_NUM_BITS] & (1 << (a_iBitNum % NUM_BITS))) != 0;

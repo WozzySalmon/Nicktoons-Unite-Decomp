@@ -160,7 +160,10 @@ public:
     TINT m_iUnk74;         // 0x74
     TFLOAT m_fUnk78;       // 0x78: AWeaponFoamGloves' glove effect speed
     TFLOAT m_fUnk7C;       // 0x7C
-    TUINT8 m_aUnk80[0x10]; // 0x80..0x8F
+    TFLOAT m_fUnk80;       // 0x80: AEnemy's slot-33 scale times (attack kind 4)
+    TFLOAT m_fUnk84;       // 0x84: (attack kind 5)
+    TFLOAT m_fUnk88;       // 0x88: the scale AEnemy shrinks to
+    TUINT8 m_aUnk8C[4];    // 0x8C..0x8F
     TFLOAT m_fUnk90;       // 0x90: AWeaponShrinkGun's aiming code reads it
     TUINT8 m_aUnk94[4];    // 0x94..0x97
     TFLOAT m_fUnk98;       // 0x98: AJimmyBehaviour's slot 25 reads it
@@ -183,7 +186,9 @@ public:
 class TUnk8019599C {
 public:
     TUnk8019599CEntry *m_pUnk00; // 0x0
-    TUINT8 m_aUnk04[0x4];        // 0x4
+    // 0x4: a table of ints: Unk7F0768D4 reads a hit's damage from it, and
+    // AEnemy scales the damage by its first word (a percentage).
+    TINT *m_piUnk04;
     TUnk8019599CEntry *m_pUnk08; // 0x8: AJimmyBehaviour's slot 25 reads it
     TUnk8019599CInner *m_pUnk0C; // 0xC: ABob copies the pointer into its 0x17C
     TUINT8 m_aUnk10[0x4];        // 0x10..0x13
