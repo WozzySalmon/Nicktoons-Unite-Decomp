@@ -85,7 +85,9 @@ public:
     virtual TINT Unk7F0BAC64() __asm__("fn_7F0BAC64");
     virtual void Unk7F0BAC6C(TINT a_iUnk) __asm__("fn_7F0BAC6C");
     virtual void Unk7F0B6F5C() __asm__("fn_7F0B6F5C");
-    // Slot 53: the walk of Unk27 (Unk27 passes its goal and delta time on).
+    // Slot 53: the walk of Unk27 (Unk27 passes its goal and delta time on):
+    // turns and speeds up towards the goal, then asks the move probe
+    // (CheckGroundMove) whether the step is free.
     virtual TINT Unk7F0B957C(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime) __asm__("fn_7F0B957C");
 
     // Pushes the owner out of an entity it overlaps, along the axis of the

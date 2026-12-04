@@ -13803,7 +13803,16 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
     missing, everything after is shifted), fn_7F0B6918 (push out of an
     overlapping entity: same code, but the original has one more 16-byte
     stack slot at 0x18, so every offset is 0x10 off).
-- Left: fn_7F0B7290 (the walk, 4.8 KB), fn_7F0B856C, slot 53
-  (fn_7F0B957C), the second collision filter (vtable lbl_8005BEA0, slot 7
-  fn_7F0BADE0, used by fn_7F0B7290). The unit's `.rodata` starts at
+  - Slot 53 (fn_7F0B957C, the walk towards a goal through
+    AAIMoveProbe::CheckGroundMove): same code, 140 differ. The original
+    copies the new goal (0x28) into a stack slot nothing reads (0x38) after
+    `vGoal = vStart + vToGoal`; an unused `TVector4 vWanted = vGoal;` brings
+    it to 69, but that is not written (no evidence of what the copy was).
+    Cases 3 and 4 are separate `return 0`s (merged ones become a range
+    test).
+  - fn_7F0B856C (the move on a moving platform, slot 31 of the entity stood
+    on): same code, 236 differ, mostly registers; `m_vUnk150.Add(vDir)`
+    schedules the loads of vDir.y/z earlier than the original.
+- Left: fn_7F0B7290 (4.8 KB) and the second collision filter (vtable
+  lbl_8005BEA0, slot 7 fn_7F0BADE0, used by fn_7F0B7290). The unit's `.rodata` starts at
   0x8005BB90.
