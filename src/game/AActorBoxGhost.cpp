@@ -43,7 +43,7 @@ AActorBoxGhost::AActorBoxGhost()
     m_strUnk8 = "boxGhost";
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.85f);
 
-    m_pUnk178 = Unk7F13E2C0(s_strTalkBL6BoxGhost.m_oString, 0, 1.0f);
+    m_pUnk178 = Unk7F13E2C0(s_strTalkBL6BoxGhost.m_oString, 1.0f, 0);
 }
 
 AActorBoxGhost::~AActorBoxGhost()

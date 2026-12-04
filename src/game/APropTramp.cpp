@@ -198,14 +198,14 @@ void APropTramp::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     m_pUnk20->m_iUnk38 = lbl_80197CF8 | 0x10;
 }
 
-void APropTramp::Unk7F13D4A4(TVector4 *a_pVectors, TVector4 *a_pVector,
+void APropTramp::Unk7F13D4A4(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB,
                              const TCHAR *a_szName, void *a_pUnk)
 {
     TVector4 a[3];
     for (TINT i = 0; i < 3; i++)
-        a[i] = a_pVectors[i];
-    TVector4 v = *a_pVector;
-    AWorldPropAnimated::Unk7F13D4A4(a, &v, a_szName, a_pUnk);
+        a[i] = ((const TVector4 *)a_pTransform)[i];
+    TVector4 v = *a_pAABB;
+    AWorldPropAnimated::Unk7F13D4A4((const TMatrix44 *)a, &v, a_szName, a_pUnk);
     m_pUnk20->m_iUnk38 = lbl_80197CF8 | 0x10;
     m_iUnk19C = 0x46;
     Unk7F07DB8C();

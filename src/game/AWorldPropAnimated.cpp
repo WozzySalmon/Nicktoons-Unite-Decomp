@@ -1,0 +1,264 @@
+// Unit 0x7F13CFA8-0x7F13E6EC (was game/Unk7F13CFA8.cpp): AWorldPropAnimated
+// (include/game/AWorldPropAnimated.h), the animated sibling of
+// AWorldPropStatic (game/AWorldPropStatic.cpp).
+#include <new>
+#include "toshi/TRenderName.h"
+#include "game/AWorldPropAnimated.h"
+#include "game/AAnimatableObject.h"
+#include "game/ACameraCollisionEdge.h"
+#include "game/AModelInstance.h"
+#include "game/ANamedAnimationSet.h"
+#include "game/AApplication.h"
+#include "game/TUnk7F022F6C.h"
+#include "game/TUnk7F068444.h"
+#include "game/TUnk7F069E78.h"
+#include "game/AEntityHash.h"
+#include "game/TUnk80195D14.h"
+#include "game/TUnk8019599C.h"
+#include "game/ANTCharEntity.h"
+#include "game/APlayerEntity.h"
+#include "toshi/TStringManager.h"
+
+extern const TFLOAT lbl_801984D0; // 2 pi
+
+TFLOAT Unk7F312390(TFLOAT a_fAngle) __asm__("fn_7F312390"); // cos
+
+// Two colours (no names are known): APropCrockerValve and APropGeneratorMain
+// use the first; the glow of a phaseable prop is the second.
+TVector4 lbl_8012A6D0(-0.25f, -0.25f, 1.0f, 0.0f);
+TVector4 lbl_8012A6E0(0.0f, 1.0f, 0.0f, 0.0f);
+
+TDEFINE_CLASS(AWorldPropAnimated, ANTWorldEntityAnimated, 0x10000, 16);
+
+AWorldPropAnimated::AWorldPropAnimated()
+{
+    m_fGlowTime = 0.0f;
+    m_bPhaseable = TFALSE;
+}
+
+AWorldPropAnimated::AWorldPropAnimated(const TPString8 &a_rName)
+    : ANTWorldEntityAnimated(a_rName)
+{
+    m_fGlowTime = 0.0f;
+    m_bPhaseable = TFALSE;
+}
+
+AWorldPropAnimated::~AWorldPropAnimated()
+{
+    if (m_pUnk20) {
+        if (m_pUnk20->m_pList)
+            m_pUnk20->m_pList->Unk7F067DFC(3);
+        delete m_pUnk20;
+    }
+}
+
+void AWorldPropAnimated::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+{
+    ANTWorldEntityAnimated::Unk7F0828CC(a_pProperties);
+    TUnk7F13ED24::Unk7F0828CC(a_pProperties);
+
+    TVector4 oVec;
+    if (a_pProperties->Unk7F069D88(oVec, "AABBDimensions")) {
+        Unk7F082B04(oVec);
+        Unk7F0827A0();
+    }
+
+    if (m_pUnk20 == TNULL) {
+        m_pUnk20 = new TUnk7F068444(this, lbl_80197CF8);
+        TUnk7F067434 *pSet = (TUnk7F067434 *)(TUINT)m_pAnimD0->GetModelRef()->m_pUnk18->m_iUnk44;
+        if (pSet) {
+            TUnk7F067DE0 *pList = new TUnk7F067DE0();
+            pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
+            m_pUnk20->m_pList = pList;
+        } else {
+            m_pUnk20->m_vUnk20 = oVec;
+        }
+    }
+
+    m_bPhaseable = TFALSE;
+    if (a_pProperties->Unk7F069CC4(m_bPhaseable, "Phaseable")) {
+        TINT iFlags = m_pUnk20->m_iUnk38;
+        if (m_bPhaseable == TFALSE)
+            iFlags |= 0x10;
+        else
+            iFlags &= ~0x10;
+        m_pUnk20->m_iUnk38 = iFlags;
+    }
+
+    m_pUnk20->m_iUnk38 |= 0x200;
+    TBOOL bSolid = TTRUE;
+    a_pProperties->Unk7F069CC4(bSolid, "Solid");
+    if (bSolid == TFALSE)
+        m_pUnk20->m_iUnk38 = bSolid;
+}
+
+void AWorldPropAnimated::Unk7F13D4A4(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB, const TCHAR *a_szName,
+                                     void *a_pUnused)
+{
+    TPString8 strName;
+    strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName, TNULL);
+    TUnk7F02132C *pTable = TUnk7F02132C::ms_pSingleton;
+    void *pFound = pTable->Unk7F021938(&strName);
+    if (pFound == TNULL) {
+        m_pAnimD0 = pTable->Unk7F021524(a_szName, (TINT)this, 0);
+        if (m_pAnimD0) {
+            TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+            m_oListenerD4.Connect(&oModel->m_oEmitter8, this, Unk7F084F6C, 0);
+        }
+    } else {
+        m_pAnimD0 = pTable->Unk7F02149C(pFound, (TINT)this, 0);
+        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        m_oListenerD4.Connect(&oModel->m_oEmitter8, this, Unk7F084F6C, 0);
+    }
+    Unk7F08461C(1);
+    Unk7F082B04(*a_pAABB);
+    Unk7F0827A0();
+
+    if (m_pUnk20 == TNULL) {
+        m_pUnk20 = new TUnk7F068444(this, lbl_80197CF8);
+        TUnk7F067434 *pSet = (TUnk7F067434 *)(TUINT)m_pAnimD0->GetModelRef()->m_pUnk18->m_iUnk44;
+        if (pSet) {
+            TUnk7F067DE0 *pList = new TUnk7F067DE0();
+            pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
+            m_pUnk20->m_pList = pList;
+        } else {
+            m_pUnk20->m_vUnk20 = *a_pAABB;
+        }
+    }
+
+    m_pUnk20->m_iUnk38 &= ~0x10;
+    Unk7F083FF4(*a_pTransform);
+}
+
+// Shared by the slot-12 and slot-14 overrides, as AWorldPropStatic's: the
+// model follows the entity and the entity hash is told when it moved.
+static inline void AWorldPropAnimated_Moved(AWorldPropAnimated *a_pThis, const TVector4 &a_rOld)
+{
+    if (a_pThis->m_pUnk20) {
+        TVector4 oVec = a_pThis->Unk7F0847A8();
+        a_pThis->m_pUnk20->m_vUnk10 = oVec;
+    }
+    a_pThis->m_pAnimD0->GetModelRef()->Unk7F05BBDC(a_pThis->Unk7F083F24());
+    if ((a_pThis->m_ucUnkB8 & 4) != 0) {
+        TFLOAT fDistSq = (a_pThis->m_vTranslation.x - a_rOld.x) * (a_pThis->m_vTranslation.x - a_rOld.x) +
+                         (a_pThis->m_vTranslation.z - a_rOld.z) * (a_pThis->m_vTranslation.z - a_rOld.z);
+        if (fDistSq <= 0.0f)
+            return;
+        AEntityHash::ms_pSingleton->Unk7F075594(a_pThis, 0);
+    }
+}
+
+void AWorldPropAnimated::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+{
+    TVector4 oOld = m_vTranslation;
+    ANTWorldEntityAnimated::Unk7F083FF4(a_rcTransform);
+    AWorldPropAnimated_Moved(this, oOld);
+}
+
+void AWorldPropAnimated::Unk7F084118(const TVector4 &a_rcPosition)
+{
+    TVector4 oOld = m_vTranslation;
+    ANTWorldEntityAnimated::Unk7F084118(a_rcPosition);
+    AWorldPropAnimated_Moved(this, oOld);
+}
+
+TFLOAT AWorldPropAnimated::Unk7F13DC64(const TPString8 &a_rName, TFLOAT a_fSpeed, TBOOL a_bLoop)
+{
+    if (((const TString8 *)a_rName)->Length() != 0) {
+        ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
+        pSet->Unk7F023B6C(m_pUnkE8);
+        TUnk7F023748 oVec;
+        TUnk7F022F6C *pAnimation = m_pUnkE8;
+        oVec.m_iUnk10 = a_bLoop;
+        oVec.m_oVec.w = a_fSpeed;
+        TBOOL bResult = pAnimation->Unk7F02322C((TPString8 *)&a_rName, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
+        if (bResult) {
+            pSet->Unk7F023B34(m_pUnkE8);
+            TUnk7F02132C::ms_pSingleton->Unk7F0215AC(m_pAnimD0);
+            m_pAnimD0->KillAllAnimations();
+            TUnk7F02496C *pRef = m_pAnimD0->PlayAnimation(a_rName);
+            if (pRef)
+                return pRef->Unk7F024674();
+        }
+    }
+    return -1.0f;
+}
+
+// The squared distance of two points on the XZ plane.
+static inline TFLOAT AWorldPropAnimated_DistanceSqXZ(const TVector4 &a_rA, const TVector4 &a_rB)
+{
+    return (a_rA.x - a_rB.x) * (a_rA.x - a_rB.x) + (a_rA.z - a_rB.z) * (a_rA.z - a_rB.z);
+}
+
+void AWorldPropAnimated::Unk7F082B5C(TFLOAT a_fDeltaTime)
+{
+    ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
+    if (Unk7F13E2B8() == TTRUE) {
+        TBOOL bNear = TFALSE;
+        for (TINT i = 0; i <= 3; i++) {
+            APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
+            if (pPlayer && pPlayer->Unk7F080388() == TTRUE) {
+                if (TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnkA8 >=
+                    AWorldPropAnimated_DistanceSqXZ(m_vTranslation, pPlayer->m_vTranslation)) {
+                    bNear = TTRUE;
+                    break;
+                }
+            }
+        }
+        TFLOAT fGlow;
+        if (bNear == TTRUE) {
+            m_fGlowTime += a_fDeltaTime;
+            fGlow = (1.0f - Unk7F312390(m_fGlowTime * lbl_801984D0)) * 0.5f;
+            goto apply;
+        }
+        if (m_fGlowTime != 0.0f) {
+            m_fGlowTime += a_fDeltaTime;
+            fGlow = (1.0f - Unk7F312390(m_fGlowTime * lbl_801984D0)) * 0.5f;
+            if (!(fGlow > 0.1f)) {
+                m_fGlowTime = 0.0f;
+                return;
+            }
+        apply:
+            TVector4 vColour = lbl_8012A6E0 * fGlow;
+            m_pAnimD0->GetModelRef()->m_vUnk50 = vColour;
+        } else {
+            m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
+        }
+    } else if (Unk7F08470C() == 0) {
+        m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
+        m_fGlowTime = 0.0f;
+    }
+}
+
+TINT AWorldPropAnimated::Unk7F13E2B8()
+{
+    return m_bPhaseable;
+}
+
+TUnk7F022F6C *AWorldPropAnimated::Unk7F13E2C0(TPString8 a_strName, TFLOAT a_fSpeed, TINT a_bLoop)
+{
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
+    TUnk7F022F6C *pAnimation = new TUnk7F022F6C(&lbl_80197624);
+    TUnk7F023748 oVec;
+    oVec.m_oVec.w = a_fSpeed;
+    oVec.m_iUnk10 = a_bLoop;
+    TBOOL bResult = pAnimation->Unk7F02322C(&a_strName, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
+    if (bResult == 1) {
+        pSet->Unk7F023B34(pAnimation);
+        TUnk7F02132C::ms_pSingleton->Unk7F0215AC(m_pAnimD0);
+    } else {
+        delete pAnimation;
+        pAnimation = TNULL;
+    }
+    return pAnimation;
+}
+
+TBOOL AWorldPropAnimated::Unk7F13E4D0(TUnk7F022F6C *a_pAnimation)
+{
+    if (m_pAnimD0 && a_pAnimation) {
+        m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(a_pAnimation);
+        delete a_pAnimation;
+        return TTRUE;
+    }
+    return TFALSE;
+}

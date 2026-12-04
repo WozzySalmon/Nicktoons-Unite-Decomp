@@ -1738,7 +1738,7 @@ game/ATimer.cpp:
 	.rodata     start:0x80079DF8 end:0x8007A0F0
 	.bss        start:0x8012A66C end:0x8012A6A0
 
-game/Unk7F13CFA8.cpp:
+game/AWorldPropAnimated.cpp:
 	.vmtext     start:0x7F13CFA8 end:0x7F13E6EC
 	.ctors      start:0x7F314CA4 end:0x7F314CA8
 	.dtors      start:0x7F315588 end:0x7F31558C

@@ -58,7 +58,7 @@ public:
     // fn_7F020D04 and fn_7F020E64 on the object at 0xD0.
     AAnimatableObject *m_pAnimD0;   // 0xD0
     TGenericListener m_oListenerD4; // 0xD4..0xE7: the model's animation events
-    TUINT8 m_aUnkE8[4];             // 0xE8..0xEB
+    class TUnk7F022F6C *m_pUnkE8;   // 0xE8: the animation AWorldPropAnimated::Unk7F13DC64 plays
     TPString8 m_strUnkEC;           // 0xEC: APropGeneratorMain passes it to PlayAnimation
     TUINT8 m_aUnkF0[0x118 - 0xF0];  // 0xF0..0x117
     TUINT8 m_ucUnk118;              // 0x118: APropShakable clears bit 6 on its spawned entity

@@ -131,7 +131,7 @@ void APropPickupable::Unk88(TVector4 *a_pVectors, TVector4 *a_pVector,
 {
     TMatrix44 oMatrix = *reinterpret_cast<const TMatrix44 *>(a_pVectors);
     TVector4 oVec = *a_pVector;
-    AWorldPropAnimated::Unk7F13D4A4(reinterpret_cast<TVector4 *>(&oMatrix), &oVec, a_szName, (void *)a_iUnk18C);
+    AWorldPropAnimated::Unk7F13D4A4(&oMatrix, &oVec, a_szName, (void *)a_iUnk18C);
     m_iUnk18C = a_iUnk18C;
     m_iUnk1FC = a_iUnk1FC;
     Unk7F084654();

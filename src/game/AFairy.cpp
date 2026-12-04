@@ -74,7 +74,7 @@ void AFairy::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
         m_pUnk178->m_uiUnk14 |= 0x10;
     }
 
-    m_pAnim174 = Unk7F13E2C0(s_strAnimDestAFairy.m_oString, 0, 1.0f);
+    m_pAnim174 = Unk7F13E2C0(s_strAnimDestAFairy.m_oString, 1.0f, 0);
 }
 
 // A lerp written out with constant ends: (b - a) folds at compile time, so
