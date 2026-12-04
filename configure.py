@@ -655,7 +655,7 @@ config.libs = [
             Object(NonMatching, "game/AWeaponShrinkGun.cpp"),
             Object(Matching, "game/AShieldPopper.cpp"),
             Object(NonMatching, "game/AWalkerSchedule.cpp"),
-            Object(NonMatching, "game/AActorFlyingDutchmanShip.cpp"),
+            Object(Matching, "game/AActorFlyingDutchmanShip.cpp"),
             Object(Matching, "game/AFlyingDutchman.cpp"),
             Object(NonMatching, "game/AHardDeathZone.cpp"),
             Object(NonMatching, "game/AJellyFishSchedule.cpp"),
