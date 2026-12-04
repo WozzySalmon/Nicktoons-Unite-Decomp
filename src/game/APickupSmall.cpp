@@ -1,68 +1,18 @@
-// Unit 0x7F14746C-0x7F147AEC: APickupSmall and the small model helper its
-// mega pickup uses. Both classes are declared in include/game/.
+// Unit 0x7F14777C-0x7F147AEC: APickupSmall (include/game/APickupSmall.h).
+// The model helper before it is game/Unk7F14746C.cpp.
 
 #include <new>
-#include "toshi/TTextureFactory.h"
+#include "toshi/TRenderName.h"
 #include "toshi/TMath.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 #include "game/APickupSphere.h"
 #include "game/APickupSmall.h"
-#include "game/TUnk7F14746C.h"
 
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 static const TFLOAT s_aAPickupSmallInterpTable[] = { 0.25f, 0.2f };
 
 TDEFINE_CLASS_NORUNTIME(APickupSmall, APickupSphere, 0x10000, 1);
-
-TUnk7F14746C::TUnk7F14746C() { m_refModel = TNULL; }
-
-TUnk7F14746C::~TUnk7F14746C()
-{
-    AModelInstance *pModel = m_refModel;
-    if (pModel) {
-        m_refModel = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
-    }
-}
-
-void TUnk7F14746C::Unk7F1475A4(const TString8 &a_rName, TUnk7F059C10 *a_pUnk, TINT a_iBone, TFLOAT a_fUnk)
-{
-    m_pUnk04 = a_pUnk;
-    m_iUnk08 = a_iBone;
-    m_fUnk0C = a_fUnk;
-    m_refModel = lbl_801958A0->Unk7F05F25C(a_rName);
-    m_refModel->Unk7F05C010(1);
-    m_refModel->Unk7F05C808();
-    m_refModel->Unk7F05CD80(1);
-    Unk7F147674();
-}
-
-void TUnk7F14746C::Unk7F147674()
-{
-    TMatrix44 oMatrix;
-    m_pUnk04->Unk7F059C54(m_iUnk08, oMatrix);
-    m_refModel->Unk7F05BBDC(oMatrix);
-}
-
-void TUnk7F14746C::Unk7F1476B8(TINT a_iShow)
-{
-    m_refModel->Unk7F05C010(a_iShow);
-}
-
-void TUnk7F14746C::Unk7F1476DC(TFLOAT a_fUnk)
-{
-    Unk7F147674();
-    TFLOAT fValue = a_fUnk + m_fUnk0C;
-    if (!(fValue <= 2.0f))
-        fValue -= 2.0f;
-    TFLOAT fScale;
-    if (!(fValue >= 1.0f))
-        fScale = (1.0f - fValue) * 0.85f + 0.15f;
-    else
-        fScale = (fValue - 1.0f) * 0.85f + 0.15f;
-    m_refModel->Unk7F05C5A0(fScale);
-}
 
 APickupSmall::APickupSmall(TINT a_iUnk, const TString8 &a_rName, const TString8 &a_rName2,
                            const TString8 &a_rName3, const TVector4 &a_rVector,
