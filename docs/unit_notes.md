@@ -12679,3 +12679,42 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
 
 - `AJimmy::~AJimmy` is written (code matches; the `$$` on its vtable loads is the vtable's contents: the original `_vt.6AJimmy` has about 15 overrides (slots 162-199, fn_7F0989xx-fn_7F09A1xx) the source does not declare yet). It deletes the shield, the stars, the ribbon and the four weapons at 0x548, 0x550, 0x54C and 0x554 (`AJimmy.h` now names 0x548-0x550 as `AWeapon *`). `lbl_80057720`/`lbl_80057D68` are renamed `_vt.6AJimmy`/`_vt.6AJimmy.7TObject` (the destructor stores them).
 - `AWeaponBubbleWand::Unk7F18D078` (slot 13) is written and verifies: it puts a bubble bomb (`TUnk7F1277E8::Unk7F12792C`) in front of the nozzle unless `Unk7F18D4F8` finds ground. It passes its state to the bomb's slot 92, so `APropBomb::Unk92` now takes a `TINT` (unused; renamed `Unk92__9APropBombi`). `Unk7F18D47C` takes the wand's matrix (ABob passes it in r4; renamed `...RC9TMatrix44`) and verifies. `Unk7F18BA0C` is 102 vs 102 with 3 differences: the translation copy is OpenBarnyard's `oMatrix.SetTranslation(vTranslation)` (now in `TMatrix44.h`; the plain `GetTranslation() = v` read the source through a pointer register), and what is left is that the original computes `&vPosition` again for `TransformVector` where ours reuses a saved register.
+
+## ACrocker, APlankton (bosses), APropDoor and the prop switches linked
+
+- **ACrocker** (73 verified): the per-frame update verifies with per-case
+  `TVector4 vMove` locals, `case 2: case 0x9D: break;`, `!(x <= K)` compares
+  and a `const TVector4 &rcOffset` reference. Its function-local static
+  data symbols still have address names.
+- **APlankton** (42 verified): the constructor verifies (the beam loop calls
+  `TUnk7F1DC898Beam::SetOwner`, the transform's doubled float is the w of
+  the matrix's second row through `AsBasisVector4`). Near misses with notes:
+  the per-frame update (323 vs 325: the beam end copy), Unk7F084654,
+  Unk7F07C86C, Unk7F108DEC, Unk7F084810. Layout facts: the bone ints at
+  0x410..0x424, floor points `m_avUnk470[6]`, pulse grenades
+  `m_apUnk4E8[4]`, beams `m_aUnk510[2]` (TUnk7F1DC898Beam, the six
+  `fn_7F1DC898..7F1DD880` functions renamed), shockwave rings at 0x6B0,
+  `TUnk80195B1C::m_fUnk78` is the beam length.
+- **TUnk7F0247A4::m_pNamedAnimationSet is a `TRef<ANamedAnimationSet>`**
+  with `GetNamedAnimationSet()` returning a copy. Its destructor's release
+  is the member's own (still verifies). With it the "build the named
+  animations" functions of APropDoor, APropBreakable, APickupMega,
+  APropSwitchTarget, APropSwitchSlam(Repeating), APropSwitchQuarterBackSmash,
+  APropSwitchPressure, APropLever, APropValve, APropTrampPlatform and
+  ATimmyWeapon verify (model refs as call temporaries).
+- **Linked:** APropDoor (two stripped members for its unused `0.0f` and
+  `-1.0f`), APropSwitchTarget, APropSwitchQuarterBackSmash, APropValve,
+  APropSwitchPressure, APropLever, APropSwitchSlam,
+  APropSwitchSlamRepeating, APropTrampPlatform, ATimmyWeapon.
+- **ATimmyWeapon's unit starts at GetClass (0x7F18AE9C).** The "PowerupData"
+  TRB loader (`fn_7F18ADD0`, `fn_7F18AE60`) is game/Unk7F18ADD0.cpp with
+  `.rodata` 0x8008C848 and `.sdata` 0x80195C30..0x80195C38; the next
+  `"bad_alloc"` (0x8008C860) and 8 zero bytes of `.sdata` (0x80195C38) are a
+  code-less unit, game/Unk8008C860.cpp.
+- **APropPlatform** slots 86 and 88 keep their symbols.txt names through
+  `__asm__` until their parameter types verify (APropTrampPlatform's linked
+  vtable needs them).
+- **ACalamitousTurret Unk7F11C0A0** (open): the original builds the
+  `TVector4(1, -1, -1, 1)` temporary through a base register but copies it
+  with direct stack loads; none of the temporary/named/`Set` forms tried
+  match.

@@ -741,3 +741,85 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **dtk misses an `@ha` relocation** when a cross-jumped tail separates it
   from its `@l` (two paths share the `lfs ...@l(r9)`): add it with
   `add_relocations` in `config.yml`.
+
+## Findings from ACrocker, APlankton, APropDoor and the prop units
+
+- **A reference to a member vector** (`const TVector4 &rcPosition =
+  m_vTranslation;`) lets the scheduler hoist the member's y/z loads above
+  stores to stack locals (APlankton Unk180, Unk7F108260, ACrocker
+  Unk7F082B5C). It also fixed APropSwitchSlamRepeating's distance test.
+- **Assignment vs initialisation:** `TVector4 v; v = c ? A : B;` goes
+  through an address register; `TVector4 v = ...` does not.
+- **An if/else with two `operator-` expansions** (cross-jumped) matches where
+  a ternary of lvalues does not.
+- **Arrays of empty-constructor types** (`TVector4`, `TMatrix44`) each emit an
+  empty count loop: count the loops to tell arrays from single locals.
+- **Locals declared per `case`** share one stack slot; one declared outside
+  the `switch` keeps its own. An explicit empty `case N: break;` reshapes the
+  binary search tree of the switch.
+- **`for (...) { if (!x) { ...; break; } }`** matches where the same loop
+  with `return` does not.
+- **`!(x <= K)`** gives `cror un,eq,lt` + `bso`; `!(x >= K)` gives
+  `cror un,eq,gt`.
+- **`x *= 2.0f`** compiles to `fadds f0,f0,f0` (no constant).
+- **A field reached through an inline accessor that returns a reference**
+  (`m.AsBasisVector4(BASISVECTOR_UP).w *= 2.0f`) puts the sub-object's
+  address in a register (`addi r9,r31,0x20; lfs f0,0xc(r9)`); the plain
+  field (`m.m_f24`) folds the offset (APlankton's constructor, APropDoor's
+  slot 34).
+- **Calling a method and then storing a field on one array element in a
+  loop:** `a[i].F(); a[i].m_p = x;` makes two induction pointers (a `stwx`);
+  an inline setter (`a[i].SetOwner(x)`) shares one pointer and keeps the
+  count-down loop.
+- **A temporary passed to an inline operator's `const &` parameter is
+  copied** into its own stack slot (`rcPosition + VEC_NEGY * y`: the
+  product's x/y/z copied as words, w later), which the original showed.
+- **TRef copy vs TRef from a pointer:** the copy constructor stores the
+  null *before* it reads the source pointer; `TRef(T *)` reads the pointer
+  first (an inline's argument is evaluated before its body). The order in
+  the original told that `TUnk7F0247A4::m_pNamedAnimationSet` is a
+  `TRef<ANamedAnimationSet>` member (its destructor's release is then the
+  member's own: after jump threading it has the shape of `Release()`).
+- **A TRef returned by value and used as a call temporary**
+  (`x.GetNamedAnimationSet()`, `m_pAnimD0->GetModelRef()->F()`) is built in
+  the call's return slot: no register holds its address, and each later
+  TRef in the same stack slot computes its own (`addi r28,r1,8;
+  mr r25,r28`). A named local TRef makes one hoisted address register
+  that every later TRef in that slot reuses. For a raw pointer, a small
+  inline that returns `TRef<T>(p)` gives the same return-slot form.
+- **Call temporaries vs a block:** `if (m_p->F(&s, GetModelRef()->G(), v)
+  == 1)` loads `m_p` before the TRef temporary is built; a block with a
+  named TRef loads it after.
+- **Inside a `new` expression the allocation comes first:**
+  `m_p = new A(TPString8::Create(...GetModelRef()...), this);` calls
+  `TMalloc` before the pool and the model ref (APropTrampPlatform).
+- **Members a TPString8 member's constructor sets** are stored before the
+  constructor body's stores; put the plain members in the initialiser list
+  to get the original's store order (APropTrampPlatform).
+- **Unused float constants between two functions' pools** are stripped
+  members: a `TSTRIPPED` function returning the constant restores them
+  (APropDoor: `0.0f` after the per-frame update's, `-1.0f` after slot 34's).
+
+## Unit boundaries, `.sdata` sizes and string alignment
+
+- **Every unit's `.rodata` starts with `"bad_alloc"`.** A `"bad_alloc"` in a
+  gap between two units' `.rodata` marks a unit of its own. ATimmyWeapon's
+  first two functions (the "PowerupData" loader) were such a unit
+  (game/Unk7F18ADD0.cpp), and a second `"bad_alloc"` right after it is a
+  unit with no code at all (game/Unk8008C860.cpp, which also owns 8 zero
+  bytes of `.sdata`).
+- **`.sdata` holds objects of up to 8 bytes.** A 12-byte object goes to
+  `.data` and the code addresses it with `lis`/`addi`, so an `@sda21`
+  access proves the object is at most 8 bytes.
+- **The "[ERROR] %s is to long" string after `"bad_alloc"`** is 8-aligned
+  (4 zero bytes between) when `toshi/TRenderName.h` is the first header after
+  `<new>`; through `toshi/TSkeleton.h` first it is only 4-aligned.
+- **Inline members defined in a header leak their strings into every unit
+  that includes it.** Define a stripped inline whose strings belong to one
+  unit in that unit's `.cpp` (TUnk800A6170's two ribbon strings live in
+  APickupSolid.cpp).
+- **Emission order:** a member declared in the class with an inline body is
+  emitted after the static initialiser in declaration order, so swap the
+  declarations to swap them (APropSwitchTarget). Defining an empty virtual
+  out of line early in the `.cpp` emits it there; `inline` after the class
+  moves it to the group after the static initialiser (ATimmyWeapon).
