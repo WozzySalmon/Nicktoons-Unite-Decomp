@@ -256,6 +256,9 @@ void AGndMotorComponent::Unk7F0BB150(TINT a_iUnk)
 void AGndMotorComponent::Unk7F0B6918()
 {
     TVector4 vCentre = GetOwner()->Unk7F0847A8();
+    // Never used: the original's frame has an unused 16-byte slot here,
+    // between the centre (0x8) and the box (0x28).
+    TVector4 vUnused;
     TVector4 vBox = *GetOwner()->Unk7F084640();
     ANTCharEntity *pOwner = GetOwner();
     TUnk7F068444 *pHit =
@@ -270,15 +273,15 @@ void AGndMotorComponent::Unk7F0B6918()
         TINT iSign = 0;
         TFLOAT fBest = g_fUnk801984EC;
         for (TINT i = 0; i < 3; i++) {
-            TFLOAT fGap = TMath::Abs(((const TFLOAT *)&vMine)[i] + ((const TFLOAT *)&vBox)[i] -
-                                     (((const TFLOAT *)&vTheirs)[i] - ((const TFLOAT *)pTheirBox)[i]));
+            TFLOAT fGap = TMath::Abs(vMine.AsArray()[i] + vBox.AsArray()[i] -
+                                     (vTheirs.AsArray()[i] - pTheirBox->AsArray()[i]));
             if (!(fGap <= 0.0f) && !(fGap >= fBest)) {
                 fBest = fGap;
                 iAxis = i;
                 iSign = -1;
             }
-            fGap = TMath::Abs(((const TFLOAT *)&vMine)[i] - ((const TFLOAT *)&vBox)[i] -
-                              (((const TFLOAT *)&vTheirs)[i] + ((const TFLOAT *)pTheirBox)[i]));
+            fGap = TMath::Abs(vMine.AsArray()[i] - vBox.AsArray()[i] -
+                              (vTheirs.AsArray()[i] + pTheirBox->AsArray()[i]));
             if (!(fGap <= 0.0f) && !(fGap >= fBest)) {
                 fBest = fGap;
                 iAxis = i;

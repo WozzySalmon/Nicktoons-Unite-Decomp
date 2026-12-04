@@ -92,7 +92,7 @@ public:
 
     // Pushes the owner out of an entity it overlaps, along the axis of the
     // smallest overlap, then tries the spots around it (fn_7F0B6D54).
-    void Unk7F0B6918() __asm__("fn_7F0B6918");
+    void Unk7F0B6918();
     // Tries the next spot around the owner (a_riTry counts the tries: 16
     // directions on 6 rings); -1 once the owner has been moved there.
     void Unk7F0B6D54(TINT &a_riTry);

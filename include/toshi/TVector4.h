@@ -34,6 +34,9 @@ public:
     }
 
     TVector4() {}
+    // OpenToshi's AsArray: the components as an array.
+    TFLOAT *AsArray() { return (TFLOAT *)this; }
+    const TFLOAT *AsArray() const { return (const TFLOAT *)this; }
     // User-declared, as in the original: with it, functions in AAIBehaviour,
     // AParticleDrag, APlayerBehaviour, AWeaponBubbleWand, Unk7F1522BC and
     // TVector4.cpp match (GCC no longer merges two copies of one vector).

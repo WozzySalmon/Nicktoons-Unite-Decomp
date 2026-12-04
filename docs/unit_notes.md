@@ -13779,7 +13779,7 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   `!(x > 0.0f)` gives `bgt`, `!(x <= c)` gives `cror un,eq,lt; bso`. The
   owner is an ANTCharEntity (its slot 81 is called), reached through the
   `TSTRIPPED` inline GetOwner.
-- Second pass (67 functions verify):
+- Second pass (68 functions verify):
   - Slot 14 (fn_7F0BA594) is the ground probe: a swept box under the owner
     with a local collision filter (`AGndMotorGroundFilter`, vtable
     lbl_8005BE58: slots 1-4 reject polygons steeper than `lbl_801973AC`,
@@ -13804,10 +13804,16 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
     (0x7F0BAE48, matches) because `~TUnkRecordArray` is defined inline
     after its use in this file.
   - fn_7F0B9AEC (jump, 40 differ: register order of the jump pointer and
-    the box copy), fn_7F0BA764 (flight: one `fmr f1,f30` before Divide is
-    missing, everything after is shifted), fn_7F0B6918 (push out of an
-    overlapping entity: same code, but the original has one more 16-byte
-    stack slot at 0x18, so every offset is 0x10 off).
+    the box copy; the original also loads the goal copy after the store to
+    the jump's 0x38, ours before), fn_7F0BA764 (flight: one `fmr f1,f30`
+    before Divide is missing, everything after is shifted; other forms of
+    the distance test and dropping `pDir` don't change it).
+  - fn_7F0B6918 (push out of an overlapping entity) matches. The axis loop
+    reads the vectors through `TVector4::AsArray()` (OpenToshi's), which
+    keeps each vector's address in a saved register as the original does;
+    the casts `((const TFLOAT *)&v)[i]` don't. The original's frame has an
+    unused 16-byte slot at 0x18 between the centre and the box: it is an
+    unused `TVector4 vUnused;` (no code touches the slot).
   - Slot 53 (fn_7F0B957C, the walk towards a goal through
     AAIMoveProbe::CheckGroundMove): same code, 140 differ. The original
     copies the new goal (0x28) into a stack slot nothing reads (0x38) after
