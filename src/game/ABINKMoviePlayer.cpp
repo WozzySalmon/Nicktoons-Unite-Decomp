@@ -124,7 +124,7 @@ void ABINKMoviePlayer::Render(TFLOAT a_fDeltaTime)
         DrawMovie(pViewport);
         EndRender(pViewport);
         pViewport->End();
-        pRenderer->Unk7F2B145C();
+        pRenderer->BeginEndSceneHAL();
         pRenderer->SetCurrentContext(pOldContext);
     }
 }
@@ -155,7 +155,7 @@ TBOOL ABINKMoviePlayer::EndRender(TViewport *a_pViewport)
 {
     TRenderInterface *pRenderer = TRenderInterface::ms_pSingleton;
     ASpriteShader::ms_pSingleton->EndMeshGeneration();
-    pRenderer->Unk7F2B145C();
+    pRenderer->BeginEndSceneHAL();
     return TTRUE;
 }
 
@@ -202,7 +202,7 @@ TBOOL ABINKMoviePlayer::CreateSurfaces()
     m_oRect.pMaterial = m_pMaterial;
     m_pViewport = new TViewport(TTRUE);
     // The display size (width and height as the first two words).
-    const TINT *piMode = (const TINT *)TRenderInterface::ms_pSingleton->Unk09();
+    const TINT *piMode = (const TINT *)TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
     m_pViewport->SetX(0.0f);
     m_pViewport->SetY(0.0f);
     m_pViewport->SetWidth(piMode[0]);

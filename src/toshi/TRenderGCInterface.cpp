@@ -26,97 +26,100 @@ TRenderGCInterface::TRenderGCInterface()
 
 TRenderGCInterface::~TRenderGCInterface()
 {
-    Unk11();
+    Destroy();
 }
 
-TINT TRenderGCInterface::Unk10()
+TINT TRenderGCInterface::Create()
 {
-    if (TRenderInterface::Unk10() != 0) {
+    if (TRenderInterface::Create() != 0) {
         m_p6B4 = new TUnk7F2B5658();
         return 1;
     }
     return 0;
 }
 
-TINT TRenderGCInterface::Unk11()
+TINT TRenderGCInterface::Destroy()
 {
     if (IsCreated() == 0)
         return 1;
 
     FlushDyingResources();
-    Unk36();
+    DestroySystemResources();
     if (m_p6B4 != TNULL)
         m_p6B4->Unk7F2B5790(3);
     m_p6B4 = TNULL;
-    Unk04();
-    return TRenderInterface::Unk11();
+    DestroyDisplay();
+    return TRenderInterface::Destroy();
 }
 
-TINT TRenderGCInterface::Unk27() { return 0; }
+TUnk7F2B0E04 *TRenderGCInterface::CreateUnknown(const TCHAR *a_szName, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+{
+    return TNULL;
+}
 
-TINT TRenderGCInterface::Unk03()
+TINT TRenderGCInterface::CreateDisplay()
 {
     m_oMode6A0.m_ui04 = lbl_800E8550.m_uUnk1C;
     m_oMode6A0.m_ui00 = lbl_800E8550.m_uUnk18;
-    m_uiUnk14 = 1;
+    m_bDisplayCreated = TTRUE;
     return 1;
 }
 
-TINT TRenderGCInterface::Unk04()
+TINT TRenderGCInterface::DestroyDisplay()
 {
     if (IsDisplayCreated() == 0)
         return 1;
-    return TRenderInterface::Unk04();
+    return TRenderInterface::DestroyDisplay();
 }
 
-TINT TRenderGCInterface::Unk05()
+TINT TRenderGCInterface::Update(TFLOAT a_fDeltaTime)
 {
-    TRenderInterface::Unk05();
+    TRenderInterface::Update(a_fDeltaTime);
     return 1;
 }
 
 void TRenderGCInterface::Unk7F2BA138() { Unk8003A67C(); }
 
-TINT TRenderGCInterface::Unk06()
+TINT TRenderGCInterface::BeginScene()
 {
-    if (TRenderInterface::Unk06() == 1) {
-        m_uiUnk0C = 1;
+    if (TRenderInterface::BeginScene() == 1) {
+        m_bInScene = TTRUE;
         lbl_80196138 = 1;
 
         TUnk7F2BA158 oData;
 
-        ((TGenericEmitter *)((TUINT8 *)this + 0x16C))->Throw(&oData);
+        m_BeginSceneEmitter.Throw(&oData);
         Unk80041DFC();
     }
     return 1;
 }
 
-TINT TRenderGCInterface::Unk07()
+TINT TRenderGCInterface::EndScene()
 {
     TUnk7F2BA1AC oData;
 
-    ((TGenericEmitter *)((TUINT8 *)this + 0x178))->Throw(&oData);
+    m_EndSceneEmitter.Throw(&oData);
     Unk80041F0C();
-    m_uiUnk0C = 0;
-    TRenderInterface::Unk07();
+    m_bInScene = TFALSE;
+    TRenderInterface::EndScene();
     return 1;
 }
 
 TRenderDevice *TRenderGCInterface::GetCurrentDevice() { return TNULL; }
 
-TRenderDisplayMode *TRenderGCInterface::Unk09() { return (TRenderDisplayMode *)&m_oMode6A0; }
+TRenderDisplayMode *TRenderGCInterface::GetCurrentDisplayParams() { return (TRenderDisplayMode *)&m_oMode6A0; }
 
-void *TRenderGCInterface::Unk22() { return new TUnk7F2BD170; }
+void *TRenderGCInterface::CreateCapture() { return new TUnk7F2BD170; }
 
-void TRenderGCInterface::Unk23(void *a_pUnk)
+void TRenderGCInterface::DestroyCapture(void *a_pCapture)
 {
-    TUnk7F2BA23C *p = (TUnk7F2BA23C *)a_pUnk;
+    TUnk7F2BA23C *p = (TUnk7F2BA23C *)a_pCapture;
     p->Unk02(p);
     if (p != TNULL)
         p->Unk00(3);
 }
 
-void *TRenderGCInterface::CreateRenderContext() { return new TUnk7F2B3F60(this); }
+TRenderContext *TRenderGCInterface::CreateRenderContext() { return new TUnk7F2B3F60(this); }
 
 void TRenderGCInterface::ConnectDefaultViewportHandlers(void *a_pViewport)
 {
@@ -155,9 +158,9 @@ TModel *TRenderGCInterface::CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk)
     return (TModel *)pResult;
 }
 
-void TRenderGCInterface::Unk33() {}
+void TRenderGCInterface::CreateDebugText() {}
 
-void TRenderGCInterface::Unk34() {}
+void TRenderGCInterface::DestroyDebugText() {}
 
 void Unk7F2BA4B0(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix)
 {

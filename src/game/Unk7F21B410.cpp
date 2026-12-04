@@ -164,7 +164,7 @@ void TUnk7F21B410::Unk7F21B964(TFLOAT)
         m_pFrame->m_uiFlags &= ~1u;
         break;
     }
-    TRenderDisplayMode *pMode = TRenderInterface::ms_pSingleton->Unk09();
+    TRenderDisplayMode *pMode = TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
     TFLOAT fWidth, fHeight;
     TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
     TFLOAT fScaleX = fWidth / (TFLOAT)((TINT *)pMode)[0];

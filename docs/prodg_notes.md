@@ -65,6 +65,13 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   pointer and calls the base destructor with the in-charge flag; an implicit
   destructor does not store its own vtable pointer (though an inlined base
   destructor still stores the base's).
+- **Implicit destructor of a member's class is called, not inlined:** a member
+  whose class derives from a template with an inline destructor
+  (`class TUnk7F046A64 : public TNodeTree<TResource> {}`) gets an implicit
+  destructor that GCC writes out of line (`_._12TUnk7F046A64`) and calls from
+  the owner's destructor. Writing `~TUnk7F046A64() {}` inlines the whole
+  `DeleteAll` loop into the owner's destructor, as the original does
+  (`TRenderInterface::~TRenderInterface`).
 - **Copy constructors with default arguments:** `T(const T &, T2Allocator * = TNULL)`
   counts as the copy constructor: returning `T` by value calls it
   (`fn(ret, &local, 0)`), not a bitwise copy. Default arguments matter.

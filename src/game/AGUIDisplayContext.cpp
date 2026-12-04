@@ -56,7 +56,7 @@ void AGUIDisplayContext::BeginScene()
 void AGUIDisplayContext::EndScene()
 {
     m_pShader->EndMeshGeneration();
-    TRenderInterface::GetSingleton()->Unk7F2B145C();
+    TRenderInterface::GetSingleton()->BeginEndSceneHAL();
 }
 
 void AGUIDisplayContext::PushRotation(TFLOAT a_fAngle, TINT a_iCentreX, TINT a_iCentreY)

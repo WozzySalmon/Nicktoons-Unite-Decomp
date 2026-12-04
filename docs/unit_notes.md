@@ -12981,3 +12981,32 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
 
 - `game/ASBL1RebelFindingState.cpp` (0x7F2017A8-0x7F201FD8, Matching; `.rodata` 0x800A2B28-0x800A2CA0, `.bss` 0x8012D508-0x8012D538): a mini-game state (0xFC bytes, TClass flags 0x10000). On insertion it collects every `ABikiniBottomRebelEntity` from `ANTEntityManager`'s list into a `T2DynamicVector<ABikiniBottomRebelEntity *>` (0x60, its template functions and vtable are this unit's), formats text 0xBF with the count into its own `TWCHAR[0x40]` (0x7C) and shows it. State 0 stops the owner's other mini-game states (`Unk7F201CE0`, the same loop as ASBL1SandyEscortState's, here behind `IsEmpty`); state 1 waits for every rebel's `m_iUnk2F0`; then text 0xC2, four seconds (state 3) and the state ends (`m_bUnk58`).
 - Matching details: the switch has an empty `case 4` (the constructor's first state) as well as `case 2`, which makes 2 the root of GCC's compare tree. In the entity loop, the entity pointer and the `TClass *` are locals (in that order), and the rebel pointer passed to `PushBack` is a local of its own (it is converted from the iterator again).
+
+## TRenderInterface (was Unk7F2B086C, NonMatching: 44 of 45 functions match)
+
+- `src/toshi/TRenderInterface.cpp`, OpenBarnyard's TRenderInterface with the
+  same 37 vtable slots. Bases `TObject, TRefCounted` (the destructor stores -1
+  at 0x4). The destructor is pure virtual with a body (vtable slot holds
+  `__pure_virtual`), as are slots 4-10.
+- Inline virtuals (aspect ratios, light matrices, empty failure handlers)
+  are in-class bodies under `TRENDERINTERFACE_DEFINE_INLINES`, so
+  TRenderGCInterface doesn't emit copies. `GetSingleton` is hidden from the
+  unit for the same reason (GCC would write it out of line).
+- `.rodata`: `TRenderName.h` gives `""`/`[ERROR]` after `"bad_alloc"`; two
+  TSTRIPPED functions give the strings of OpenBarnyard's FindDevice and of a
+  resource-tree printer (`"[Dying]"`, `"\\/"`).
+- The resource tree is `TUnk7F046A64` (now in `toshi/TResource.h`): Insert
+  adds the node through OpenToshi's InsertBefore; `m_Prev->m_Next` must read
+  the field just written (`a_pNode->m_Prev->m_Next = a_pNode`).
+- `Create`: `if (m_pCreatedContext == TNULL) return TFALSE;` first (the
+  if/else form shares `li r3, 0`).
+- `DeleteResourceAtomic`: `if (!(state & EXTERNAL)) delete p; else p->~TResource();`.
+- **CreateResource (fn_7F2B0F0C) doesn't match:** the original compares
+  `a_pParent` with 0 into `cr4` before calling GetResources (saving CR with
+  `mfcr`); ours compares after the Remove call (4 instructions short). Tried:
+  ReInsert with the test first/second, a TBOOL local, a ternary, a TNode*
+  parameter, OpenJPOG's `this != TNULL` test, two whole branches.
+- `fn_7F2B13F8` (DestroyResourceRecurse of the root's children, then
+  FlushDyingResources) and `fn_7F2B0E04` (deletes CreateUnknown's object)
+  keep address names. `fn_7F2B14A8` is `TMatrixStack::IsEmpty`, written in
+  this file in the original's order.

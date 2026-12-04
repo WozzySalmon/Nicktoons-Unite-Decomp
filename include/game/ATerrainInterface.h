@@ -28,13 +28,6 @@ public:
     T2DynamicVector<TString8> *m_pNameVector08; // 0x8
 };
 
-// The renderer's resource tree (renderer+0x13C). Its root node is at +0
-// and the node count at +0x14, as in TNodeTree<TResource>.
-class TUnk7F046A64 : public TNodeTree<TResource> {
-public:
-    TResource *Remove(TResource *a_pNode, TBOOL a_bFlag);
-};
-
 // The 12 bytes at ATerrainSection+0x28D0: only its string pointer is used.
 struct TUnk7F0467D0 {
     TCHAR *m_pBuffer; // 0x0

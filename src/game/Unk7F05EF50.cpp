@@ -1129,9 +1129,9 @@ void TUnk7F0613D4::Unk7F0620B0(TINT a_iIndex, TINT a_iObject, TINT a_iMode, TINT
 TBOOL TUnk7F062284::Unk7F062284()
 {
     TRenderGCInterface *pRender = new TRenderGCInterface;
-    *reinterpret_cast<TINT *>(&pRender->m_aUnk04[4]) = 0;
-    pRender->Unk10();
-    pRender->Unk03();
+    pRender->m_bCreateSystemResources = TFALSE;
+    pRender->Create();
+    pRender->CreateDisplay();
     Unk7F062310();
     return TTRUE;
 }
@@ -1139,11 +1139,11 @@ TBOOL TUnk7F062284::Unk7F062284()
 TBOOL TUnk7F062284::Unk7F062310()
 {
     TRenderInterface *pRender = TRenderInterface::ms_pSingleton;
-    pRender->SetSystemResource(pRender->CreateResource(&TNullResource::ms_oClass, "VFactories", TNULL), 0);
+    pRender->SetResourceExplicit(pRender->CreateResource(&TNullResource::ms_oClass, "VFactories", TNULL), 0);
     TVertexFactoryFormat oFormat;
     const TClass *pVertexClass = TClass::Find("TVertexFactoryResource", TNULL);
     TResource *pVertexFactory = pRender->CreateResource(pVertexClass, "VFSYSVNDUV1", pRender->GetSystemResource(0));
-    pRender->SetSystemResource(pVertexFactory, 1);
+    pRender->SetResourceExplicit(pVertexFactory, 1);
     oFormat.m_uiNumStreams = 3;
     oFormat.m_aStreamFormats[0].m_uiVertexSize = 0xC;
     oFormat.m_aStreamFormats[0].m_Unk = 0;
@@ -1152,21 +1152,21 @@ TBOOL TUnk7F062284::Unk7F062310()
     oFormat.m_aStreamFormats[2].m_uiVertexSize = 8;
     oFormat.m_aStreamFormats[2].m_Unk = 0;
     static_cast<TVertexFactoryResourceInterface *>(pVertexFactory)->Create(&oFormat, 10000, 0);
-    pRender->SetSystemResource(pRender->CreateResource(&TNullResource::ms_oClass, "Shaders", TNULL), 0xB);
-    pRender->SetSystemResource(pRender->CreateResource(&TNullResource::ms_oClass, "IFactories", TNULL), 9);
+    pRender->SetResourceExplicit(pRender->CreateResource(&TNullResource::ms_oClass, "Shaders", TNULL), 0xB);
+    pRender->SetResourceExplicit(pRender->CreateResource(&TNullResource::ms_oClass, "IFactories", TNULL), 9);
     const TClass *pIndexClass = TClass::Find("TIndexFactoryResource", TNULL);
-    pRender->SetSystemResource(pRender->CreateResource(pIndexClass, "IFSYS", pRender->GetSystemResource(9)), 0xA);
+    pRender->SetResourceExplicit(pRender->CreateResource(pIndexClass, "IFSYS", pRender->GetSystemResource(9)), 0xA);
     TIndexFactoryFormat oIndexFormat;
     oIndexFormat.m_uiIndexSize = 6;
     static_cast<TIndexFactoryResourceInterface *>(pRender->GetSystemResource(0xA))->Create(&oIndexFormat, 10000, 0);
     TResource *pStorage = pRender->CreateResource(&TNullResource::ms_oClass, "Storage", TNULL);
-    pRender->SetSystemResource(pStorage, 0x15);
-    pRender->SetSystemResource(pRender->CreateResource(&TNullResource::ms_oClass, "Meshes", pStorage), 0x16);
-    pRender->SetSystemResource(pRender->CreateResource(&TNullResource::ms_oClass, "Textures", pStorage), 0x17);
-    pRender->SetSystemResource(pRender->CreateResource(&TNullResource::ms_oClass, "Sounds", pStorage), 0x18);
-    pRender->SetSystemResource(pRender->CreateResource(&TNullResource::ms_oClass, "GFXFiles", pStorage), 0x19);
+    pRender->SetResourceExplicit(pStorage, 0x15);
+    pRender->SetResourceExplicit(pRender->CreateResource(&TNullResource::ms_oClass, "Meshes", pStorage), 0x16);
+    pRender->SetResourceExplicit(pRender->CreateResource(&TNullResource::ms_oClass, "Textures", pStorage), 0x17);
+    pRender->SetResourceExplicit(pRender->CreateResource(&TNullResource::ms_oClass, "Sounds", pStorage), 0x18);
+    pRender->SetResourceExplicit(pRender->CreateResource(&TNullResource::ms_oClass, "GFXFiles", pStorage), 0x19);
     TResource *pScene = pRender->CreateResource(&TScene::ms_oClass, "Scene", TNULL);
-    pRender->SetSystemResource(pScene, 0x1A);
+    pRender->SetResourceExplicit(pScene, 0x1A);
     pScene->Create();
     return TTRUE;
 }

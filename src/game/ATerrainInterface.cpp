@@ -68,8 +68,8 @@ ATerrainInterface::~ATerrainInterface()
 void ATerrainInterface::DestroyResource()
 {
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
-    if (pRenderer->Unk06() == 1)
-        pRenderer->Unk07();
+    if (pRenderer->BeginScene() == 1)
+        pRenderer->EndScene();
     while (m_llSections3C.Begin() != m_llSections3C.End()) {
         T2GenericSList::Node *pNode = m_llSections3C.PopFront();
         ATerrainSection *pSection = static_cast<ATerrainSection *>(pNode);
@@ -186,7 +186,7 @@ void ATerrainInterface::Unk7F046124(TUnk7F04616C *a_pArg)
         }
     }
     TResource *pResource = static_cast<TResource *>(this);
-    TUnk7F046A64 *pTree = TRenderInterface::GetSingleton()->GetResourceRoot();
+    TUnk7F046A64 *pTree = TRenderInterface::GetSingleton()->GetResources();
     TResource *pRoot = pTree->GetRoot();
     pTree->Remove(pResource, TFALSE);
     if (pRoot->m_Next != TNULL) {
@@ -275,19 +275,39 @@ void ATerrainInterface::Unk7F046804()
 
 // TNodeTree<TResource>::Remove with the "move children to the parent" flag.
 // GCC writes this inline function after the static initialiser, as in the
-// original. The first argument is the tree (renderer+0x138).
+// original. The first argument is the tree (renderer+0x13C). Not matching
+// yet: the original converts the tree to its root node with a null check
+// (`tree ? tree - 4 : 0`) and keeps the node in r28.
 inline TResource *TUnk7F046A64::Remove(TResource *a_pNode, TBOOL a_bFlag)
 {
-    TResource *pNode = a_pNode;
+    TNodeTree<TResource> *pTree = a_pNode->Tree();
+    if (pTree != TNULL) {
+        if (pTree != this)
+            return a_pNode;
+        m_Count -= 1;
+    }
     if (a_bFlag == TTRUE) {
-        while (pNode->Child() != TNULL) {
-            TResource *pChild = pNode->Child();
-            TResource *pNewParent = (pNode->m_Parent == &(static_cast<TUnk7F046A64 *>(pNode->m_Tree))->m_Root)
-                                        ? TNULL
-                                        : pNode->m_Parent;
-            TNodeTree<TResource>::Remove(*pChild, TFALSE);
-            TNodeTree<TResource>::Insert(pNewParent != TNULL ? pNewParent : GetRoot(), pChild);
+        while (a_pNode->Child() != TNULL) {
+            TResource *pNewParent =
+                (a_pNode->Parent() == a_pNode->Tree()->GetRoot()) ? TNULL : a_pNode->Parent();
+            ReInsert(pNewParent, a_pNode->Child());
         }
     }
-    return TNodeTree<TResource>::Remove(*pNode, TFALSE);
+    TResource *pParent = a_pNode->m_Parent;
+    if (pParent != TNULL) {
+        if (pParent->Child() == a_pNode) {
+            if (a_pNode->Next() == a_pNode)
+                pParent->m_Child = TNULL;
+            else
+                pParent->m_Child = a_pNode->Next();
+        }
+        a_pNode->m_Parent = TNULL;
+    }
+    a_pNode->m_Prev->m_Next = a_pNode->m_Next;
+    a_pNode->m_Next->m_Prev = a_pNode->m_Prev;
+    TNode *pNode = a_pNode;
+    pNode->m_Next = a_pNode;
+    a_pNode->m_Tree = TNULL;
+    a_pNode->m_Prev = a_pNode;
+    return a_pNode;
 }

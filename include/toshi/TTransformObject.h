@@ -21,6 +21,8 @@ public:
     // matrix; its own unit defines these (fn_7F055528, fn_7F055548).
     void Unk7F055528();
     void Unk7F055548(const TMatrix44 &a_rMatrix);
+    // Written in src/toshi/TRenderInterface.cpp (EndScene calls it).
+    TBOOL IsEmpty();
 
     // Top() indexes the matrices from 0x10 with 0x40-byte elements; TScene's
     // constructor runs their empty inline constructors 20 times.

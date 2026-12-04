@@ -21,6 +21,7 @@
 #include "game/AEntityHash.h"
 #include "game/TUnk80195DE0.h"
 #include "game/T2GUITextureSectionManager.h"
+#include "toshi/TRenderInterface.h"
 
 // Functions from other files, not identified yet. C names, so they link to the
 // original code's symbols.
@@ -139,12 +140,6 @@ public:
     void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F039E8C"); // fn_7F039E8C
     UNK_SINGLETON_STATICS(TUnk80195710, "lbl_80195710");
     TINT m_unk00[0x48 / 4];
-};
-// Used by AApplication::OnDestroy.
-class TUnk80197BCC {
-public:
-    void Unk7F2B114C() __asm__("fn_7F2B114C"); // fn_7F2B114C
-    UNK_SINGLETON_STATICS(TUnk80197BCC, "lbl_80197BCC");
 };
 class TUnk80195698 {
 public:
@@ -632,8 +627,8 @@ TBOOL AApplication::OnDestroy()
         delete TUnk80195710::ms_pSingleton;
         if (TUnk801958A0::ms_pSingleton)
             TUnk801958A0::ms_pSingleton->Unk7F05F45C();
-        if (TUnk80197BCC::ms_pSingleton)
-            TUnk80197BCC::ms_pSingleton->Unk7F2B114C();
+        if (TRenderInterface::GetSingleton())
+            TRenderInterface::GetSingleton()->FlushDyingResources();
         delete m_pUnkD0;
         m_pUnkD0 = TNULL;
         T2GUITextureSectionManager::Close();

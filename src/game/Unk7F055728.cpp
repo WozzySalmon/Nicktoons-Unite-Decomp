@@ -81,7 +81,7 @@ TUnk7F055728::~TUnk7F055728()
     TRenderInterface::ms_pSingleton->FlushDyingResources();
     TRenderInterface::ms_pSingleton->FlushDyingResources();
     TRenderInterface::ms_pSingleton->FlushDyingResources();
-    TRenderInterface::ms_pSingleton->Unk11();
+    TRenderInterface::ms_pSingleton->Destroy();
     delete TRenderInterface::ms_pSingleton;
 }
 
@@ -536,7 +536,7 @@ void TUnk7F055728::Unk7F0566D0(TINT a_iIndex, TFLOAT)
     Unk7F0353A8(&oUnk, pViewport);
     Unk7F03540C(&oUnk, pViewport);
     pViewport->End();
-    pRenderer->Unk7F2B145C();
+    pRenderer->BeginEndSceneHAL();
     pRenderer->SetCurrentContext(pOld);
 }
 
@@ -638,7 +638,7 @@ void TUnk7F055728::Unk7F05633C(TFLOAT a_fDeltaTime)
     pViewport->m_pRenderCtx->m_pCamera = pOldCamera;
     pStack->Pop();
     pViewport->End();
-    pRenderer->Unk7F2B145C();
+    pRenderer->BeginEndSceneHAL();
     m_pUnk10->Begin();
     m_pUnk10->End();
     pRenderer->SetCurrentContext(pOld);
@@ -657,7 +657,7 @@ extern TFLOAT lbl_80197CB0 __asm__("lbl_80197CB0");
 // Makes the two viewports and the camera object.
 void TUnk7F055728::Unk7F05724C()
 {
-    TRenderDisplayMode *pMode = TRenderInterface::ms_pSingleton->Unk09();
+    TRenderDisplayMode *pMode = TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
     m_pUnk8 = new TViewport(TTRUE);
     m_pUnk8->SetX(0.0f);
     m_pUnk8->SetY(0.0f);

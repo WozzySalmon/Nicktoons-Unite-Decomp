@@ -7,10 +7,12 @@
 #include "toshi/TTransformObject.h"
 #include "toshi/TVector2.h"
 #include "toshi/TKeyframeLibraryManager.h"
+#include "toshi/TRefCounted.h"
+#include "toshi/TNodeList.h"
+#include "toshi/TResource.h"
+#include "toshi/TEvent.h"
 
 class TCameraObject;
-class TResource;
-class TUnk7F046A64;
 class TModel;
 class TPlane;
 
@@ -38,104 +40,165 @@ public:
     virtual TRenderDisplayMode *GetMode();
 };
 
-// The renderer (OpenBarnyard's TRenderInterface), with only what the camera
-// and model code use: the virtual functions before them are placeholders.
-// Its one instance is in lbl_80197BCC.
-class TRenderInterface : public TObject {
+// One display adapter (OpenBarnyard's TRenderAdapter), with only what the
+// renderer's destructor uses: a list node, then data, then the vtable
+// pointer (0x1C).
+class TRenderAdapter : public TNodeList<TRenderAdapter>::TNode {
 public:
-    // The renderer is built in fn_7F2B0890; it fills most of its 0x6A0 bytes
-    // directly, so only the fields other units write are named here.
-    TRenderInterface() __asm__("fn_7F2B0890");
-    virtual ~TRenderInterface();
+    virtual ~TRenderAdapter();
 
-    TRenderContext *GetCurrentContext() __asm__("fn_7F2B1440");
-    void SetCurrentContext(TRenderContext *a_pContext) __asm__("fn_7F2B1448");
-    // The root of the renderer's resource tree (renderer+0x13C).
-    TUnk7F046A64 *GetResourceRoot() __asm__("fn_7F2B0F04");
-    // Takes the resource out of the renderer's tree and deletes it (the
-    // name is OpenBarnyard's).
-    void DestroyResource(TResource *a_pResource) __asm__("fn_7F2B1038");
-    // One of the renderer's system resources (OpenBarnyard's
-    // GetSystemResource; 0x1B is the texture factory).
-    TResource *GetSystemResource(TINT a_eResource) __asm__("fn_7F2B1430");
-    // Stores a resource as one of the system resources (the same numbering).
-    void SetSystemResource(TResource *a_pResource, TINT a_eResource) __asm__("fn_7F2B0DCC");
+    TUINT8 m_aUnkC[0x10]; // 0xC
+};
+
+// What the renderer's CreateUnknown makes (OpenBarnyard's m_Unk2); the
+// GameCube renderer makes none. Only its virtual destructor is known.
+class TUnk7F2B0E04 {
+public:
+    virtual ~TUnk7F2B0E04();
+};
+
+// The renderer (OpenBarnyard's TRenderInterface, 0x6A0 bytes), with
+// OpenBarnyard's virtual functions in the same order. Its one instance is in
+// lbl_80197BCC. The code is in src/toshi/TRenderInterface.cpp; the inline
+// virtual functions are compiled only there (TRENDERINTERFACE_DEFINE_INLINES).
+class TRenderInterface : public TObject, public TRefCounted {
+    TDECLARE_CLASS();
+
+public:
+    enum { SYSRESOURCE_NUMOF = 28 };
+
+    TRenderInterface();
+    virtual ~TRenderInterface() = 0;
+
+    // The base versions of slots 4-7 have bodies (the vtable holds
+    // __pure_virtual); TRenderGCInterface's overrides call them.
+    virtual TBOOL CreateDisplay() = 0;                    // 0x20
+    virtual TBOOL DestroyDisplay() = 0;                   // 0x28
+    virtual TBOOL Update(TFLOAT a_fDeltaTime) = 0;        // 0x30
+    virtual TBOOL BeginScene() = 0;                       // 0x38
+    virtual TBOOL EndScene() = 0;                         // 0x40
+    virtual TRenderDevice *GetCurrentDevice() = 0;        // 0x48
+    virtual TRenderDisplayMode *GetCurrentDisplayParams() = 0; // 0x50
+    virtual TBOOL Create();                               // 0x58
+    virtual TBOOL Destroy();                              // 0x60
+#ifdef TRENDERINTERFACE_DEFINE_INLINES
+    virtual void RenderIndexPrimitive(TINT a_ePrimitiveType, TINT a_iNumVertices, TINT a_iNumPrimitives,
+                                      TINT a_pIndices, TINT a_pVertices, TINT a_iVertexStride)
+    {
+    }
+#else
+    virtual void RenderIndexPrimitive(TINT a_ePrimitiveType, TINT a_iNumVertices, TINT a_iNumPrimitives,
+                                      TINT a_pIndices, TINT a_pVertices, TINT a_iVertexStride);
+#endif
+    virtual void DumpStats();                             // 0x70
+    virtual void GetScreenOffset(TVector2 &a_rVec);       // 0x78
+    virtual void SetScreenOffset(const TVector2 &a_rVec); // 0x80
+#ifdef TRENDERINTERFACE_DEFINE_INLINES
+    virtual TFLOAT GetScreenAspectRatio() { return 4.0f / 3.0f; }
+    virtual TFLOAT GetPixelAspectRatio() { return 1.0f; }
+    virtual TBOOL SetPixelAspectRatio(TFLOAT a_fPixelAspectRatio) { return TFALSE; }
+    virtual TBOOL IsTextureFormatSupported(TINT a_eTextureFormat) { return TTRUE; }
+    virtual TBOOL Supports32BitTextures() { return TFALSE; }
+#else
+    virtual TFLOAT GetScreenAspectRatio();                // 0x88
+    virtual TFLOAT GetPixelAspectRatio();                 // 0x90
+    virtual TBOOL SetPixelAspectRatio(TFLOAT a_fPixelAspectRatio);
+    virtual TBOOL IsTextureFormatSupported(TINT a_eTextureFormat);
+    virtual TBOOL Supports32BitTextures();
+#endif
+    // The pointer is stored in TViewport at 0x4 (slot 0xB0).
+    virtual TRenderContext *CreateRenderContext() = 0;    // 0xB0
+    virtual void *CreateCapture() = 0;                    // 0xB8
+    virtual void DestroyCapture(void *a_pCapture) = 0;    // 0xC0
+#ifdef TRENDERINTERFACE_DEFINE_INLINES
+    virtual void SetLightDirectionMatrix(const TMatrix44 &a_rMatrix) { m_LightDirection = a_rMatrix; }
+    virtual void SetLightColourMatrix(const TMatrix44 &a_rMatrix) { m_LightColour = a_rMatrix; }
+#else
+    virtual void SetLightDirectionMatrix(const TMatrix44 &a_rMatrix); // 0xC8
+    virtual void SetLightColourMatrix(const TMatrix44 &a_rMatrix);    // 0xD0
+#endif
+    virtual void ConnectDefaultViewportHandlers(void *a_pViewport); // 0xD8
+    virtual TUnk7F2B0E04 *CreateUnknown(const TCHAR *a_szName, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) = 0;
+    // Three ways to make a model (0xE8, 0xF0, 0xF8): from a name, from
+    // loaded data and from a TRB file.
+    virtual TModel *CreateModel(const TCHAR *a_szName, TINT a_iUnk) = 0;
+    virtual TModel *CreateModel2(void *a_pUnk, TINT a_iUnk) = 0;
+    virtual TModel *CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk) = 0;
+#ifdef TRENDERINTERFACE_DEFINE_INLINES
+    virtual void OnInitializationFailureDevice() {}
+    virtual void OnInitializationFailureDisplay() {}
+#else
+    virtual void OnInitializationFailureDevice();         // 0x100
+    virtual void OnInitializationFailureDisplay();        // 0x108
+#endif
+    virtual void CreateDebugText() = 0;                   // 0x110
+    virtual void DestroyDebugText() = 0;                  // 0x118
+    virtual TBOOL CreateSystemResources();                // 0x120
+    virtual void DestroySystemResources();                // 0x128
+
+    void SetResourceExplicit(TResource *a_pResource, TINT a_eResource);
+    // Deletes a_pUnk through its virtual destructor (Destroy uses it on
+    // what CreateUnknown made).
+    void Unk7F2B0E04(TUnk7F2B0E04 *a_pUnk);
+    TBOOL IsCreated();
+    TBOOL IsDisplayCreated();
+    // The renderer's resource tree.
+    TUnk7F046A64 *GetResources();
     // Makes a resource of a class, gives it a name and attaches it to a
-    // parent (OpenBarnyard's CreateResource).
+    // parent (the root if a_pParent is TNULL).
     TResource *CreateResource(const TClass *a_pClass, const TCHAR *a_szName, TResource *a_pParent)
         __asm__("fn_7F2B0F0C");
+    // Marks the resource and its children as dying and invalidates them;
+    // FlushDyingResources deletes them.
+    void DestroyResource(TResource *a_pResource);
+    void DestroyResourceRecurse(TResource *a_pResource);
+    void FlushDyingResources();
+    void DestroyDyingResources(TResource *a_pResources);
+    void DeleteResource(TResource *a_pResource);
+    void DeleteResourceRecurse(TResource *a_pResource);
+    void DeleteResourceAtomic(TResource *a_pResource);
+    // Destroys every resource in the tree and deletes them
+    // (DestroySystemResources calls it).
+    void Unk7F2B13F8();
+    TResource *GetSystemResource(TINT a_eResource);
+    TRenderContext *GetCurrentContext();
+    TRenderContext *SetCurrentContext(TRenderContext *a_pContext);
+    // Flushes the GameCube renderer's order tables (OpenBarnyard's
+    // BeginEndSceneHAL).
+    void BeginEndSceneHAL();
 
-    // Slots 3-11 are in OpenBarnyard's order: CreateDisplay, DestroyDisplay,
-    // Update, BeginScene, EndScene, GetCurrentDevice, GetCurrentDisplayParams,
-    // Create and Destroy. Slots 4-7 are pure virtual functions with a body
-    // (the vtable holds __pure_virtual); TRenderGCInterface's overrides call
-    // those bodies directly, so they carry the original's names.
-    virtual TINT Unk03();
-    virtual TINT Unk04() __asm__("fn_7F2B0E44") = 0;
-    virtual TINT Unk05() __asm__("fn_7F2B0E54") = 0;
-    virtual TINT Unk06() __asm__("fn_7F2B0E78") = 0;
-    virtual TINT Unk07() __asm__("fn_7F2B0EC8") = 0;
-    virtual TRenderDevice *GetCurrentDevice(); // 0x48
-    virtual TRenderDisplayMode *Unk09();
-    virtual TINT Unk10() __asm__("fn_7F2B0CB8");
-    virtual TINT Unk11() __asm__("fn_7F2B0D54");
-    virtual void Unk12() __asm__("fn_7F2B1550");
-    virtual void Unk13() __asm__("fn_7F2B0F00");
-    virtual void Unk14() __asm__("fn_7F2B1480");
-    virtual void Unk15() __asm__("fn_7F2B1494");
-    virtual void Unk16() __asm__("fn_7F2B1554");
-    virtual TFLOAT GetPixelAspectRatio() __asm__("fn_7F2B1560"); // 0x90
-    virtual void Unk18() __asm__("fn_7F2B156C");
-    virtual void Unk19() __asm__("fn_7F2B1574");
-    virtual void Unk20() __asm__("fn_7F2B157C");
-    // OpenBarnyard's CreateRenderContext: the pointer is stored in
-    // TViewport at 0x4 (slot 0xB0).
-    virtual void *CreateRenderContext();
-    virtual void *Unk22();
-    virtual void Unk23(void *a_pUnk);
-    // OpenBarnyard's: copy the matrix into m_LightDirection / m_LightColour.
-    virtual void SetLightDirectionMatrix(const TMatrix44 &a_rMatrix) __asm__("fn_7F2B1584");
-    virtual void SetLightColourMatrix(const TMatrix44 &a_rMatrix) __asm__("fn_7F2B15F0");
-    // OpenBarnyard's ConnectDefaultViewportHandlers (slot 0xD8).
-    virtual void ConnectDefaultViewportHandlers(void *a_pViewport) __asm__("fn_7F2B1458");
-    virtual TINT Unk27();
-    // Three ways to make a model (0xE8, 0xF0, 0xF8); the names are unknown.
-    virtual TModel *CreateModel(const TCHAR *a_szName, TINT a_iUnk);
-    virtual TModel *CreateModel2(void *a_pUnk, TINT a_iUnk);
-    virtual TModel *CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk);
-    // The vtable has 37 slots; these complete it (slots 31-36).
-    virtual void Unk31() __asm__("fn_7F2B165C");
-    virtual void Unk32() __asm__("fn_7F2B1660");
-    virtual void Unk33();
-    virtual void Unk34();
-    virtual void Unk35() __asm__("fn_7F2B0DDC");
-    virtual void Unk36() __asm__("fn_7F2B0DE4");
-
-    // OpenBarnyard's names: the flags at 0x10 and 0x14, and the function
-    // that deletes the resources marked for deletion.
-    TBOOL IsCreated() __asm__("fn_7F2B0EF0");
-    TBOOL IsDisplayCreated() __asm__("fn_7F2B0EF8");
-    void FlushDyingResources() __asm__("fn_7F2B114C");
-    // fn_7F2B145C takes the renderer singleton (the callers pass it in r3).
-    void Unk7F2B145C() __asm__("fn_7F2B145C");
-
-    static TClass ms_oClass;
-
+    // GCC 2.95 would emit it out of line in TRenderInterface.cpp (it
+    // writes every inline member of a class whose vtable it emits); the
+    // original has no copy.
+#ifndef TRENDERINTERFACE_DEFINE_INLINES
     static TRenderInterface *GetSingleton() { return ms_pSingleton; }
+#endif
 
-    TUINT8 m_aUnk04[8];      // 0x4
-    TUINT32 m_uiUnk0C;       // 0xC
-    TUINT32 m_uiUnk10;       // 0x10
-    TUINT32 m_uiUnk14;       // 0x14
-    TUINT8 m_aUnk18[0x88];   // 0x18..0xA0
-    TMatrix44 m_LightDirection; // 0xA0
-    TMatrix44 m_LightColour;    // 0xE0: its first row is copied into render packets
-    TUINT8 m_aUnk120[0x40];     // 0x120..0x160
-    // The renderer's keyframe library manager is embedded here: TModel and
-    // AKeyFrameLibraryManager take its address (`addi r3, rX, 0x160`).
+    TBOOL m_bCreateSystemResources;                    // 0x8
+    TBOOL m_bInScene;                                  // 0xC
+    TBOOL m_bCreated;                                  // 0x10
+    TBOOL m_bDisplayCreated;                           // 0x14
+    TVector2 m_ScreenOffset;                           // 0x18
+    TRenderContext *m_pCurrentContext;                 // 0x20
+    TRenderContext *m_pCreatedContext;                 // 0x24
+    TResource *m_aSystemResources[SYSRESOURCE_NUMOF];  // 0x28
+    TUINT8 m_aUnk98[8];                                // 0x98
+    TMatrix44 m_LightDirection;                        // 0xA0
+    TMatrix44 m_LightColour;                           // 0xE0: its first row is copied into render packets
+    void *m_pDebugText;                                // 0x120
+    TUnk7F2B0E04 *m_pUnk124;                           // 0x124
+    void *m_pInvalidTexture;                           // 0x128
+    TNodeList<TRenderAdapter> m_AdapterList;           // 0x12C
+    TUnk7F046A64 m_Resources;                          // 0x13C
+    TUINT32 m_uiResourceCount;                         // 0x154
+    TUINT32 m_uiFrameCount;                            // 0x158
+    TBOOL m_bHasDyingResources;                        // 0x15C
+    // TModel and AKeyFrameLibraryManager take its address.
     TKeyframeLibraryManager m_oKeyframeLibraryManager; // 0x160
-    TUINT8 m_aUnk16C[0x24]; // 0x16C..0x18F
-    TMatrixStack m_oMatrixStack; // 0x190..0x69F
+    TGenericEmitter m_BeginSceneEmitter;               // 0x16C
+    TGenericEmitter m_EndSceneEmitter;                 // 0x178
+    TUINT8 m_aUnk184[0xC];                             // 0x184
+    TMatrixStack m_oMatrixStack;                       // 0x190..0x69F
 
     static TRenderInterface *ms_pSingleton __asm__("lbl_80197BCC");
 };

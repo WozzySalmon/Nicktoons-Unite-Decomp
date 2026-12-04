@@ -9,7 +9,7 @@
 #include "toshi/TUnk7F2BA1AC.h"
 
 // The GameCube renderer: the concrete TRenderInterface. Its constructor calls
-// the abstract renderer's constructor (fn_7F2B0890) and then fills the last
+// the abstract renderer's constructor and then fills the last
 // 0x20 bytes of the 0x6C0-byte object. The code is in
 // src/game/TRenderGCInterface.cpp.
 
@@ -87,25 +87,26 @@ public:
     TRenderGCInterface();
     virtual ~TRenderGCInterface();
 
-    virtual TINT Unk03() __asm__("fn_7F2BA0A8");
-    virtual TINT Unk04() __asm__("fn_7F2BA0D4");
-    virtual TINT Unk05() __asm__("fn_7F2BA114");
-    virtual TINT Unk06() __asm__("fn_7F2BA158");
-    virtual TINT Unk07() __asm__("fn_7F2BA1AC");
+    virtual TINT CreateDisplay() __asm__("fn_7F2BA0A8");
+    virtual TINT DestroyDisplay() __asm__("fn_7F2BA0D4");
+    virtual TINT Update(TFLOAT a_fDeltaTime) __asm__("fn_7F2BA114");
+    virtual TINT BeginScene() __asm__("fn_7F2BA158");
+    virtual TINT EndScene() __asm__("fn_7F2BA1AC");
     virtual TRenderDevice *GetCurrentDevice() __asm__("fn_7F2BA1F8");
-    virtual TRenderDisplayMode *Unk09() __asm__("fn_7F2BA200");
-    virtual TINT Unk10() __asm__("fn_7F2B9FB4");
-    virtual TINT Unk11() __asm__("fn_7F2BA00C");
-    virtual void *CreateRenderContext() __asm__("fn_7F2BA2A0");
-    virtual void *Unk22() __asm__("fn_7F2BA208");
-    virtual void Unk23(void *a_pUnk) __asm__("fn_7F2BA23C");
+    virtual TRenderDisplayMode *GetCurrentDisplayParams() __asm__("fn_7F2BA200");
+    virtual TINT Create() __asm__("fn_7F2B9FB4");
+    virtual TINT Destroy() __asm__("fn_7F2BA00C");
+    virtual TRenderContext *CreateRenderContext() __asm__("fn_7F2BA2A0");
+    virtual void *CreateCapture() __asm__("fn_7F2BA208");
+    virtual void DestroyCapture(void *a_pCapture) __asm__("fn_7F2BA23C");
     virtual void ConnectDefaultViewportHandlers(void *a_pViewport) __asm__("fn_7F2BA2E4");
-    virtual TINT Unk27() __asm__("fn_7F2BA0A0");
+    virtual TUnk7F2B0E04 *CreateUnknown(const TCHAR *a_szName, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+        __asm__("fn_7F2BA0A0");
     virtual TModel *CreateModel(const TCHAR *a_szName, TINT a_iUnk) __asm__("fn_7F2BA304");
     virtual TModel *CreateModel2(void *a_pUnk, TINT a_iUnk) __asm__("fn_7F2BA39C");
     virtual TModel *CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk) __asm__("fn_7F2BA42C");
-    virtual void Unk33() __asm__("fn_7F2BA4A8");
-    virtual void Unk34() __asm__("fn_7F2BA4AC");
+    virtual void CreateDebugText() __asm__("fn_7F2BA4A8");
+    virtual void DestroyDebugText() __asm__("fn_7F2BA4AC");
 
     void Unk8003A67C() __asm__("fn_8003A67C");
     void Unk7F2BA138() __asm__("fn_7F2BA138");

@@ -118,7 +118,7 @@ TBOOL AGUISystem::Init()
     m_pInputContext = new AGUIInputContext;
     m_pTextureFactory->SetPath(TString8("data/gui/textures"));
     pManager->SetSoundFactory(m_pSoundFactory);
-    TINT *pMode = (TINT *)TRenderInterface::ms_pSingleton->Unk09();
+    TINT *pMode = (TINT *)TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
     m_pScreen = new TGUIScreen;
     m_pScreen->SetSize(pMode[0], pMode[1]);
     m_pScreen->m_pDisplayContext = m_pDisplayContext;
