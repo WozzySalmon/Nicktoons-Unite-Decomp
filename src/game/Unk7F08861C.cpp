@@ -71,9 +71,10 @@ void TUnk7F08861C::Unk7F0887D8()
     TFLOAT fRadius = Unk9();
     Vector::Iterator it = m_oTargets.Begin();
     while (it != m_oTargets.End()) {
-        ANTWorldEntity *pEntity = it.Value().m_pEntity;
-        TFLOAT fDistance = TVector4::Distance(vPosition, pEntity->m_vTranslation) - pEntity->m_fUnk80;
-        if (!(fDistance > fRadius) && Unk10(*pEntity) && pEntity->Unk7F084614()) {
+        TUnk7F08861CEntry oEntry = it.Value();
+        ANTWorldEntity *pEntity = oEntry.m_pEntity;
+        oEntry.m_fDistance = TVector4::Distance(vPosition, pEntity->m_vTranslation) - pEntity->m_fUnk80;
+        if (!(oEntry.m_fDistance > fRadius) && Unk10(*pEntity) && pEntity->Unk7F084614()) {
             ++it;
         } else {
             TUnk7F0882E4 *pMarker = pEntity->Unk7F08394C(Unk3());
@@ -164,16 +165,14 @@ void TUnk7F08861C::Unk7F0891AC(TUnk7F08861CEntry a_oEntry)
         return;
     }
     Vector::Iterator it = m_oTargets.Begin();
-    Vector *pTargets = &m_oTargets;
-    for (; it != pTargets->End(); ++it) {
+    for (; it != m_oTargets.End(); ++it) {
         TUnk7F08861CEntry oElement = it.Value();
         if (a_oEntry.m_fDistance < oElement.m_fDistance) {
-            Vector::Iterator itCopy(it);
-            pTargets->Insert(itCopy, a_oEntry);
+            m_oTargets.Insert(Vector::Iterator(it), a_oEntry);
             return;
         }
     }
-    pTargets->PushBack(a_oEntry);
+    m_oTargets.PushBack(a_oEntry);
 }
 
 ANTWorldEntity *TUnk7F08861C::Unk7F0892CC() { return TUnk80195D14::ms_pSingleton->m_apPlayers[1]; }
