@@ -12760,17 +12760,24 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   Unk7F087F70 Unk5 (return branch layout), Unk7F1E6C70 fn_7F1E6DA4 (an
   `fmr` copy of the limit), AWeapon fn_7F18B644 (loop guard order).
 
-## ABoxGhost, AFlyingDutchman constructors; slot 61 still open
+## ABoxGhost, AFlyingDutchman, AFairy, AGhostGeneric, AGhostGuard linked
 
-- Both constructors verify once the spine lookup and the skin call each go
-  through a `m_pAnimD0->GetModelRef()` temporary instead of a named
-  `TRef<AModelInstance>` block local.
-- Slot 61 (`Unk7F084724(TVector4 &)`) is still 75 vs 79 in both units (and the
-  unwritten `ANTCharEntity` copy, fn_7F07F8D8, has the same shape). The
-  original copies the slot-29 return value with four direct `lwz rN,off(r1)`
-  loads and shares only the last two stores with the else branch. Every form
-  tried compiles to the `addi r9,r1,8` base-register copy, which GCC then
-  tail-merges whole: `a_rOut = f()`, a named local (copy-init, direct-init or
-  assigned), `TVector4(f())`, an inline wrapper returning `f()`, a plain struct
-  without the user copy constructor, and a non-virtual call. A member-wise copy
-  gives `lfs`/`stfs` instead.
+- Both constructors (ABoxGhost, AFlyingDutchman) verify once the spine lookup
+  and the skin call each go through a `m_pAnimD0->GetModelRef()` temporary
+  instead of a named `TRef<AModelInstance>` block local.
+- Slot 61 (`Unk7F084724(TVector4 &)`) copies the slot-29 result with direct
+  stack loads: the first branch is `CopyVector(a_rOut, Unk7F0847A8())`
+  through a local by-value inline. The unwritten `ANTCharEntity` copy
+  (fn_7F07F8D8) has the same shape.
+- AGhostGeneric/AGhostGuard/AGhostPirate: the character base is
+  `this + 0x10`; the bone product is `mOut = Multiply(mLocal, mBone)` through
+  a local by-value helper. AGhostGuard clears `m_iUnk414` (0, not 1).
+  AGhostPirate's constructor reads `TUnk80195B34::m_iUnk00` (a TINT at 0x0)
+  into the character's 0x17C/0x180 and stays one `mr` off (the original
+  keeps the base pointer in two registers); its slot-61 colours are the
+  function-local `s_aColours.837` behind `_.tmp_0.838`.
+- AFairy: the destructor makes no slot calls after the spark emitter; the
+  update's constants are lerps (0.8..1.0 and 1.0..1.2), a -1.0f sound
+  volume, a 0.2f spark timer reset to 0, `GetFloatMinMax(-1, 1)` directions
+  scaled by 0.5f, and the position goes to the particle through a by-value
+  `SetPosition` inline.

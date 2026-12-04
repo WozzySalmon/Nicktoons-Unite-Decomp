@@ -862,3 +862,46 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **Unsolved:** the TGUI components' `Paint` reads the clipped alpha with
   `lbz 0x33(r1)`. Returning `TUINT8` from the inline gives the `lbz` but keeps
   the variable's address in a register (TGUIIconComponent, one instruction).
+
+## Findings from the ghost units and AFairy
+
+- **A struct copied from a by-value parameter uses direct stack loads.**
+  Copying a call's or an inline operator's returned `TVector4` straight into
+  a reference or member (`a_rOut = Unk7F0847A8();`,
+  `p->m_vUnk10 = a + b;`) reads the temporary through a base register
+  (`addi r9,r1,8; lwz r8,8(r1); lwz r0,12(r9)...`), so GCC tail-merges the
+  copy with a matching one or reloads the words. When the original reads all
+  four words with `lwz rN,off(r1)` (or reuses the registers it just stored),
+  the value went through a by-value parameter of a small inline:
+  `static inline void CopyVector(TVector4 &o, TVector4 v) { o = v; }`
+  (ABoxGhost, AFlyingDutchman slot 61) or
+  `SetPosition(AParticle *p, TVector4 v) { p->m_vUnk10 = v; }` (AFairy). A
+  named local (`TVector4 v = f(); o = v;`) does not help: it is the same
+  temporary.
+- **Keep such helpers out of class headers.** An inline member function in a
+  class header is emitted out of line in the class's own unit (an
+  `AParticle::SetUnk10` grew AParticle.cpp by 0x28 bytes); use a
+  `static inline` in the one `.cpp`.
+- **A by-value return through an inline helper gives two struct copies.**
+  `mOut = Multiply(mLocal, mBone)` with
+  `static inline TMatrix44 Multiply(a, b) { TMatrix44 r; r.Multiply(a, b); return r; }`
+  copies the result to a temporary and then into `mOut` (two 16-word loops),
+  and puts the temporaries after the declared matrices on the stack (the
+  ghost units' slot 61).
+- **Lerps with constant ends were written so `(b - a)` folds.** Constants
+  like `0.19999998f` (`1.0f - 0.8f`) and `0.20000005f` (`1.2f - 1.0f`) in
+  `.rodata` come from `a + (b - a) * t` with literal `a` and `b`; an inline
+  function with float parameters subtracts at run time, so AFairy uses a
+  macro. `TRandom::GetFloatMinMax(-1.0f, 1.0f)` does fold (its `2.0f`
+  multiply becomes `fadds f0,f0,f0`).
+- **Function-local statics with a non-constant initialiser** (an `extern
+  const` float) are zero-filled with `memset` and then stored field by
+  field behind a `.sbss` guard. The compiled names are `NAME.N` for the
+  object and `_.tmp_0.N+1` for the guard (AGhostPirate's colour table).
+- **Base sub-object pointers:** in the AGhost classes `ANTCharEntity` sits
+  at `this + 0x10`. Taking `static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))`
+  into a local before `new` gives the original's early
+  `addi rN,r31,0x10`; members reached through `this` fold the offset
+  (`stw r0,0x18c(r31)`).
+- **Deferred inline functions are emitted in source order** after the
+  static initialiser (AGhostGuard's three trailing inlines).
