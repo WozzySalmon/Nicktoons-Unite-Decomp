@@ -11,6 +11,8 @@
 #include "game/ACalamitousCollisionEntity.h"
 #include "game/ANTEntityManager.h"
 #include "game/TUnk7F074AB4.h"
+#include "game/AActorComponent.h"
+#include "game/ASSeqController.h"
 #include "game/AShield.h"
 #include "game/AShieldCalamitous.h"
 #include "game/AShieldCalamitousCrocker.h"
@@ -49,6 +51,7 @@
 #include "game/AApplication.h"
 #include "game/AFloatHudElement.h"
 #include "game/APropDoorManual.h"
+#include "game/APropShieldGenerator.h"
 #include "game/AAnimationBreakpointFrame.h"
 
 TClass ACalamitous::ms_oClass("ACalamitous", &AEnemyBoss::ms_oClass, ACalamitous::CreateTObject, ACalamitous::CreateTObjectInPlace,
@@ -111,6 +114,15 @@ static inline ACalamitousBehaviour *GetBehaviour(ANTCharEntity *a_pEntity)
 inline ACalamitousSchedule *ACalamitous::GetSchedule()
 {
     return FindComponent<ACalamitousSchedule>();
+}
+
+// Sets or clears bit 3 of the entity's flag byte at 0xB8.
+static inline void SetUnkB8Bit3(ANTWorldEntity *a_pEntity, TBOOL a_bSet)
+{
+    if (a_bSet)
+        a_pEntity->m_ucUnkB8 |= 8;
+    else
+        a_pEntity->m_ucUnkB8 &= ~8;
 }
 
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
@@ -795,9 +807,74 @@ void ACalamitous::Unk7F11A28C(TVector4 &a_rDir, TFLOAT a_fAngle)
     a_rDir = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
 }
 
+// The cages and switches whose models are reset when the fight starts.
+static const TCHAR *const s_apszCalamitousCages[] = {
+    "timmycage", "bubblecage", "dannycage", "slamcage", "qbslamswitch", "irisdoor", TNULL
+};
+
+// Slot 35 (the level has loaded): hooks the boss up to its four shield
+// generators and the iris door, resets the cages and sets the spawn counts.
 void ACalamitous::Unk7F084654()
 {
-    // Not decompiled yet: the original is 0x4E4 bytes.
+    m_vecUnk880 = m_vTranslation;
+    ANTWorldEntityAnimated::Unk7F084654();
+    m_iUnk86C = 0;
+
+    TString8 oName((T2Allocator *)TNULL);
+    APropShieldGenerator *pGenerator;
+
+    oName.Format("generator_01");
+    pGenerator = (APropShieldGenerator *)ANTWorldEntity::Unk7F0835F0(
+        TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+    pGenerator->m_pUnk1D4 = (void (*)(void *, TINT))Unk7F118144;
+    pGenerator->m_iUnk1D8 = (TINT)this;
+    pGenerator->m_iUnk1CC = (TINT)Unk7F1185B4;
+    pGenerator->m_iUnk1D0 = (TINT)this;
+
+    oName.Format("generator_02");
+    pGenerator = (APropShieldGenerator *)ANTWorldEntity::Unk7F0835F0(
+        TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+    pGenerator->m_pUnk1D4 = (void (*)(void *, TINT))Unk7F118144;
+    pGenerator->m_iUnk1D8 = (TINT)this;
+    pGenerator->m_iUnk1CC = (TINT)Unk7F1185B4;
+    pGenerator->m_iUnk1D0 = (TINT)this;
+
+    oName.Format("generator_03");
+    pGenerator = (APropShieldGenerator *)ANTWorldEntity::Unk7F0835F0(
+        TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+    pGenerator->m_pUnk1D4 = (void (*)(void *, TINT))Unk7F118144;
+    pGenerator->m_iUnk1D8 = (TINT)this;
+    pGenerator->m_iUnk1CC = (TINT)Unk7F1185B4;
+    pGenerator->m_iUnk1D0 = (TINT)this;
+
+    oName.Format("generator_04");
+    pGenerator = (APropShieldGenerator *)ANTWorldEntity::Unk7F0835F0(
+        TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+    pGenerator->m_pUnk1D4 = (void (*)(void *, TINT))Unk7F118144;
+    pGenerator->m_iUnk1D8 = (TINT)this;
+    pGenerator->m_iUnk1CC = (TINT)Unk7F1185B4;
+    pGenerator->m_iUnk1D0 = (TINT)this;
+
+    m_vecUnk4B0 = m_vecUnk880;
+    m_vecUnk4C0 = m_vecUnk4B0;
+    m_vecUnk4C0.y += 10.0f;
+
+    oName.Format("irisdoor");
+    m_pUnk850 = (APropDoorManual *)ANTWorldEntity::Unk7F0835F0(
+        TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+    m_pUnk850->Unk7F140A30();
+
+    for (TINT i = 0; s_apszCalamitousCages[i]; i++) {
+        oName.Format(s_apszCalamitousCages[i]);
+        ANTWorldEntity *pEntity = ANTWorldEntity::Unk7F0835F0(
+            TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+        if (pEntity)
+            GetModelRef((ANTWorldEntityAnimated *)pEntity)->Unk7F05D0AC();
+    }
+
+    TUnk80195AE0::ms_pSingleton->Unk7F0C404C(0, Unk7F113A34(0));
+    TUnk80195AE0::ms_pSingleton->Unk7F0C404C(8, Unk7F113A34(8));
+    TUnk80195AE0::ms_pSingleton->Unk7F0C404C(0x17, Unk7F113A34(0x17));
 }
 
 // Enters a state: resets the timers and counters of the attack or move it
@@ -1237,9 +1314,53 @@ void ACalamitous::Unk7F117C28()
     }
 }
 
+// Slot 6: a scripted sequence takes (a_iUnk1 != 0) or gives back control.
+// Taking it saves the transform and which components were on in an
+// ASSeqController slot and turns them off; giving it back restores them,
+// and the transform unless actor a_iUnk3 keeps its sequence position.
 TBOOL ACalamitous::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
-    // Not decompiled yet: the original is 0x70C bytes.
+    if (a_iUnk1 != 0) {
+        if (FindComponent<AActorComponent>()->m_iUnk10 == 0) {
+            m_pUnk2C = ASSeqController::ms_pSingleton->Unk7F23BF28();
+            SetUnkB8Bit3(this, Unk7F084614());
+            Unk7F084810(5, -1.0f);
+            m_pUnk2C->m_oUnk10 = Unk7F083F24();
+            Unk7F08461C(1);
+            m_iUnk30 = 0;
+            TINT i = 0;
+            T2SList<ANTEntityComponent>::Iterator end = &m_oRoot;
+            for (T2SList<ANTEntityComponent>::Iterator it = m_oRoot.Next(); it != end; it++) {
+                m_pUnk2C->m_oUnk50.Set(i, it->m_iUnk10);
+                it->SetUnk10(0);
+                i++;
+            }
+            FindComponent<AActorComponent>()->SetUnk10(1);
+            return TTRUE;
+        }
+    } else if (FindComponent<AActorComponent>()->m_iUnk10 != 0) {
+        m_iUnk30 = 0;
+        TINT i = 0;
+        T2SList<ANTEntityComponent>::Iterator end = &m_oRoot;
+        for (T2SList<ANTEntityComponent>::Iterator it = m_oRoot.Next(); it != end; it++) {
+            it->SetUnk10(m_pUnk2C->m_oUnk50.IsSet(i));
+            i++;
+        }
+        if (!ASSeqController::ms_pSingleton->Unk7F23B050(a_iUnk3, 0)) {
+            Unk7F083FF4(m_pUnk2C->m_oUnk10);
+            TVector4 vDirection = m_pUnk2C->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
+            vDirection.w = 1.0f;
+            Unk7F085164(&vDirection);
+            m_oComponents.m_pMotor->Unk25(vDirection);
+            GetModelRef(this)->Unk7F05BD54(m_vecUnk880, Unk7F084050());
+        }
+        m_pAnimD0->Unk7F0210AC();
+        Unk7F084810(2, -1.0f);
+        FindComponent<AActorComponent>()->SetUnk10(0);
+        ASSeqController::ms_pSingleton->Unk7F23BF64(m_pUnk2C);
+        return TTRUE;
+    }
+    return TFALSE;
 }
 
 void ACalamitous::Unk7F119960(TFLOAT a_fDeltaTime)

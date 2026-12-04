@@ -11,6 +11,8 @@
 #include "toshi/T2RedBlackTree.h"
 #include "toshi/T2Allocator.h"
 #include "toshi/TFile.h"
+#include "toshi/TBitField.h"
+#include "toshi/TMatrix44.h"
 #include "game/ASSeq.h"
 #include "game/ASSeqFade.h"
 
@@ -51,13 +53,16 @@ struct TUnk7F23B224 {
 };
 
 // One of the controller's 16 slots (0x60 bytes). Each takes the next id.
+// An entity's slot 6 saves its transform (0x10) and a bit per component
+// (0x50: was the component's 0x10 set) here while a sequence runs.
 struct TUnk7F23BF28 {
     inline TUnk7F23BF28();
 
     TUINT8 m_cUnk00;
     TINT m_iUnk04;
-    TUINT8 m_aUnk08[0x48];
-    void *m_apUnk50[1];
+    TUINT8 m_aUnk08[0x8];
+    TMatrix44 m_oUnk10;
+    TBitField<32> m_oUnk50;
     TUINT8 m_aUnk54[0xC];
 };
 
@@ -142,9 +147,6 @@ public:
 // pointer instead.
 inline TUnk7F23BF28::TUnk7F23BF28()
 {
-    void **ppUnk = m_apUnk50;
-    for (TINT i = 0; i >= 0; i--)
-        *ppUnk-- = TNULL;
     m_cUnk00 = ASSeqController::ms_iNextSlotId++;
     m_iUnk04 = 0;
 }
