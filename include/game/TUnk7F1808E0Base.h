@@ -3,22 +3,30 @@
 
 #include "game/ANTWorldEntity.h"
 
+class TPString8;
 
-// The base of the callback object in AProjectileFlare's search: seven
-// functions, then the destructor in slot 8. The functions the callback
-// doesn't override belong to game/Unk7F067CF8.cpp and keep their addresses'
-// names. Its vtable is in that unit (lbl_8004FEF0).
+
+// The base of the collision callbacks (OpenToshi's ACollisionFunctor):
+// seven slots. The functions a callback doesn't override belong to
+// game/Unk7F067CF8.cpp and game/Unk7F069938.cpp and keep their addresses'
+// names; the base's own vtable isn't in the game.
 class TUnk7F1808E0Base {
 public:
-    virtual TINT Unk1() __asm__("fn_7F0698E0");
+    // Slot 1 filters a polygon by its normal and corners (OpenToshi's
+    // ACollisionFunctor::PreFilterSweptAABBPoly; the base returns 0).
+    virtual TBOOL Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle) __asm__("fn_7F0698E0");
     virtual TINT Unk2() __asm__("fn_7F0698E8");
     virtual TINT Unk3() __asm__("fn_7F0698F0");
     // Slot 4 tests a surface normal (fn_7F0698F8 returns TFALSE; the
     // ground search below and the AI network's probe override it).
     virtual TBOOL Unk4(const TVector4 &a_rcNormal) __asm__("fn_7F0698F8");
-    virtual TBOOL Unk5(TUnk7F068444 *a_pHit) __asm__("fn_7F06984C");
-    virtual void Unk6() __asm__("fn_7F069900");
-    virtual TBOOL Unk7(ANTWorldEntity *a_pEntity) __asm__("fn_7F069740");
+    // The base's slots 5 and 7 return TFALSE (fn_7F069938, fn_7F069940;
+    // game/Unk7F069938.cpp): AAIMoveProbe's vtables keep them.
+    virtual TBOOL Unk5(TUnk7F068444 *a_pHit) __asm__("fn_7F069938");
+    // Slot 6 is told the collision group hit (OpenToshi's HitGroup; the
+    // base does nothing, AAIMoveProbe's step filters keep the name).
+    virtual void Unk6(const TPString8 &a_rName) __asm__("fn_7F069900");
+    virtual TBOOL Unk7(ANTWorldEntity *a_pEntity) __asm__("fn_7F069940");
 };
 
 // A ground search callback (vtable lbl_8004FF50, also in

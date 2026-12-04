@@ -67,7 +67,7 @@ public:
     // fn_7F07EB78 reads the two vectors in r4/r5 and returns a 0/1 result
     // (AAIPathFinder's extra jump precondition).
     virtual TBOOL Unk7F07EB78(const TVector4 &a_rcStart, const TVector4 &a_rcGoal) __asm__("fn_7F07EB78"); // slot 89
-    virtual TBOOL Unk7F07EBF0(TObject *a_pOther) __asm__("fn_7F07EBF0"); // slot 90
+    virtual TBOOL Unk7F07EBF0(ANTWorldEntity *a_pOther) __asm__("fn_7F07EBF0"); // slot 90: AAIMoveProbe passes the entity of a collision object
     virtual TFLOAT Unk7F0803C0() __asm__("fn_7F0803C0"); // slot 91: returns 1.5f
     virtual TINT Unk7F0803CC() __asm__("fn_7F0803CC"); // slot 92: fn_7F0803CC returns the word at 0x164
     virtual TINT Unk7F07EB70(TINT) __asm__("fn_7F07EB70"); // slot 93: returns -1; ABob's maps 0x85/0x86 to 0x2B

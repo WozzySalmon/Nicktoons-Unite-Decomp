@@ -13,12 +13,12 @@
 class TUnk7F069724Filter : public TUnk7F1808E0Base {
 public:
     TUnk7F069724Filter() __asm__("fn_7F069724");
-    virtual TINT Unk1() __asm__("fn_7F0698E0");
+    virtual TBOOL Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle) __asm__("fn_7F0698E0");
     virtual TINT Unk2() __asm__("fn_7F0698E8");
     virtual TINT Unk3() __asm__("fn_7F0698F0");
     virtual TBOOL Unk4(const TVector4 &a_rcNormal) __asm__("fn_7F0698F8");
     virtual TBOOL Unk5(TUnk7F068444 *a_pHit) __asm__("fn_7F06984C");
-    virtual void Unk6() __asm__("fn_7F069900");
+    virtual void Unk6(const TPString8 &a_rName) __asm__("fn_7F069900");
     virtual TBOOL Unk7(ANTWorldEntity *a_pEntity) __asm__("fn_7F069740");
     virtual ~TUnk7F069724Filter();
 
@@ -32,11 +32,11 @@ public:
     void *m_pTeam; // 0x4
 };
 
-inline TINT TUnk7F069724Filter::Unk1() { return 0; }
+inline TBOOL TUnk7F069724Filter::Unk1(const TVector4 &, const TVector4 *) { return TFALSE; }
 inline TINT TUnk7F069724Filter::Unk2() { return 0; }
 inline TINT TUnk7F069724Filter::Unk3() { return 0; }
 inline TBOOL TUnk7F069724Filter::Unk4(const TVector4 &) { return TFALSE; }
-inline void TUnk7F069724Filter::Unk6() {}
+inline void TUnk7F069724Filter::Unk6(const TPString8 &) {}
 inline TUnk7F069724Filter::~TUnk7F069724Filter() {}
 
 TUnk7F069724Filter::TUnk7F069724Filter()

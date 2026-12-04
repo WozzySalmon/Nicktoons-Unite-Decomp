@@ -10,8 +10,9 @@ class TUnk7F0628F4 {
 public:
     TUnk7F0628F4() {}
     void Construct() __asm__("fn_7F0628F4");
-    void Unk7F062968(TINT a_iFlags) __asm__("fn_7F062968");
+    void Unk7F062968(TINT a_iFlags) __asm__("_._12TUnk7F0628F4"); // the destructor
     void Unk7F062AB0() __asm__("fn_7F062AB0");
+    void Unk7F062B1C() __asm__("fn_7F062B1C");
 
     struct Stack {
         TINT m_iCount;      // 0x0, -1 when empty

@@ -2913,10 +2913,14 @@ game/AAIBehaviour.cpp:
 	.rodata     start:0x80097678 end:0x800979B0
 	.bss        start:0x8012CB70 end:0x8012CBA0
 
-game/Unk7F1B9EFC.cpp:
+game/AAIMoveProbe.cpp:
 	.vmtext     start:0x7F1B9EFC end:0x7F1BC44C
 	.ctors      start:0x7F314F34 end:0x7F314F38
 	.dtors      start:0x7F315810 end:0x7F315814
+	.rodata     start:0x800979B0 end:0x80097C50
+	.bss        start:0x8012CBA0 end:0x8012CC20
+	.sdata      start:0x80195CD4 end:0x80195CE8
+	.sbss       start:0x8019748C end:0x80197494
 
 game/AAINavigator.cpp:
 	.vmtext     start:0x7F1BC44C end:0x7F1BDB3C

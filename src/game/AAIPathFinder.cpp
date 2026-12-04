@@ -154,8 +154,8 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
         break;
     }
 
-    if (m_pProbe->m_pUnk20 != TNULL && m_pProbe->m_pUnk20->m_iUnk3C == 2) {
-            ANTCharEntity *pObstruction = static_cast<ANTCharEntity *>(m_pProbe->m_pUnk20->m_pUnk34);
+    if (m_pProbe->m_oObstruction.m_pObject != TNULL && m_pProbe->m_oObstruction.m_pObject->m_iUnk3C == 2) {
+            ANTCharEntity *pObstruction = static_cast<ANTCharEntity *>(m_pProbe->m_oObstruction.m_pObject->m_pUnk34);
             AMotorComponent *pTheirMotor = pObstruction->m_oComponents.m_pMotor;
             if (pTheirMotor != TNULL) {
                 TFLOAT fDistSq = (vGoal.x - a_rvStart.x) * (vGoal.x - a_rvStart.x) +
@@ -213,9 +213,9 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
             return 1;
         }
     }
-    if (m_pProbe->m_pUnk20 != TNULL) {
-        pEntity->Unk7F084610(m_pProbe->m_pUnk20);
-        TUINT uiType = m_pProbe->m_pUnk20->m_iUnk3C;
+    if (m_pProbe->m_oObstruction.m_pObject != TNULL) {
+        pEntity->Unk7F084610(m_pProbe->m_oObstruction.m_pObject);
+        TUINT uiType = m_pProbe->m_oObstruction.m_pObject->m_iUnk3C;
         if ((uiType - 1) <= 1)
             return -2;
         if (uiType != 0)

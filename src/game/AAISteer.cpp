@@ -75,9 +75,9 @@ void AAISteer::AddWorldConstraint(TFLOAT a_fYaw, TFLOAT a_fSpan, TFLOAT a_fDista
     TUINT8 uiSide = 0;
     AAIMoveProbe *pProbe = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMoveProbe;
 
-    if (pProbe->m_vObstructionNormal.IsEqual(TVector4::VEC_ZERO) != TTRUE) {
+    if (pProbe->m_oObstruction.m_vNormal.IsEqual(TVector4::VEC_ZERO) != TTRUE) {
         TVector4 vCross;
-        vCross.CrossProduct(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMoveProbe->m_vObstructionNormal,
+        vCross.CrossProduct(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMoveProbe->m_oObstruction.m_vNormal,
                             m_vToGoal);
         if (!(vCross.y >= 0.0f))
             uiSide = AAIMoveSolver::SIDE_Right;
@@ -92,7 +92,7 @@ void AAISteer::AddWorldConstraint(TFLOAT a_fYaw, TFLOAT a_fSpan, TFLOAT a_fDista
 void AAISteer::AddNPCConstraint(TFLOAT a_fYaw, TFLOAT a_fSpan, TFLOAT a_fDistance)
 {
     ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_pUnk0C);
-    TUnk7F068444 *pObject = pEntity->m_oComponents.m_pMoveProbe->m_pUnk20;
+    TUnk7F068444 *pObject = pEntity->m_oComponents.m_pMoveProbe->m_oObstruction.m_pObject;
     ANTWorldEntity &rBlocker = static_cast<ANTWorldEntity &>(*pObject->m_pUnk34);
     ANTWorldEntity *pBlocker = &rBlocker;
 
@@ -110,7 +110,7 @@ void AAISteer::AddNPCConstraint(TFLOAT a_fYaw, TFLOAT a_fSpan, TFLOAT a_fDistanc
     m_oSolver.AddConstraint(oConstraint);
 
     // Remember the ones that move (AdjustSuggestions).
-    if (static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMoveProbe->m_pUnk20->m_iUnk3C == 2 &&
+    if (static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMoveProbe->m_oObstruction.m_pObject->m_iUnk3C == 2 &&
         !m_lMovingBlockers.IsFull())
         m_lMovingBlockers.Push(pBlocker);
 }

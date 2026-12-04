@@ -1114,9 +1114,9 @@ TBOOL ANTCharEntity::Unk7F07EB78(const TVector4 &a_rcStart, const TVector4 &a_rc
     return TMath::Abs(a_rcStart.y - a_rcGoal.y) <= 1.7f;
 }
 
-TBOOL ANTCharEntity::Unk7F07EBF0(TObject *a_pOther)
+TBOOL ANTCharEntity::Unk7F07EBF0(ANTWorldEntity *a_pOther)
 {
-    if (a_pOther->GetClass()->IsA(&APropTramp::ms_oClass) != 0 || a_pOther->GetClass()->IsA(&APropTrampPlatform::ms_oClass) != 0)
+    if (a_pOther->IsA(&APropTramp::ms_oClass) || a_pOther->IsA(&APropTrampPlatform::ms_oClass))
         return 0;
     return 1;
 }

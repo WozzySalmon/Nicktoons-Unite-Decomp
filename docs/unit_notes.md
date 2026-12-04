@@ -13325,3 +13325,59 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   - Temporaries passed straight to Unk7F0C4380 share one stack slot.
   - fn_7F1A5760 and slot 133 repeat case bodies (0x1B and 0x1C each test
     with `beq`).
+
+## game/AAIMoveProbe.cpp (was Unk7F1B9EFC, NonMatching: 24 of 27 match)
+
+- AAIMoveProbe (ANavigatingComponent + a collision-callback base at 0x18,
+  0x50 bytes), OpenToshi's class of the same name: CheckGroundMove,
+  CheckJumpMove, CheckFlyMove and IsStandablePosition test a move for the
+  AI; what blocks it is kept in `AAIObstruction m_oObstruction` (0x20:
+  object, normal at 0x30, two distances, the collision group). AAISteer and
+  AAIPathFinder now read `m_oObstruction.m_pObject` / `.m_vNormal` (they
+  were `m_pUnk20` / `m_vObstructionNormal`).
+- The class's static collision cache (`InitialiseClass` makes a
+  TUnk7F0628F4; `DeinitialiseClass` empties and deletes it). fn_7F062968 is
+  that class's destructor (it tests the in-charge bit before TFree) and was
+  renamed `_._12TUnk7F0628F4`.
+- Collision callbacks: three local classes (step, jump and ground filters)
+  with only inline virtuals. Their vtables come out in the reverse order of
+  the class declarations (Step, Jump, Ground declared gives Ground, Jump,
+  Step at 0x80097A88/AD0/B18); their inline members come out in definition
+  order. TUnk7F1808E0Base's slot 1 is `Unk1(const TVector4 &, const TVector4
+  *)` (OpenToshi's PreFilterSweptAABBPoly) and slot 6 `Unk6(const TPString8
+  &)` (HitGroup); game/Unk7F069724.cpp follows. ANTCharEntity slot 90
+  (fn_7F07EBF0) takes an ANTWorldEntity and now matches.
+- The callback base's vtable (0x80097BC0) has the base's slots and an
+  offset of 0 in entry 0, so it is a class of its own
+  (`TUnk80097BC0`), not AAIMoveProbe's second vtable (that would hold
+  -0x18). ProDG shares the base's vtable when a derived class overrides
+  nothing, so `TUnk80097BC0` redeclares slot 5 as an inline function with
+  the base's `__asm__` name: a class with only inline virtuals gets a local
+  vtable in each unit.
+- `.rodata` 0x800979B0-0x80097C50 needs `toshi/TTextureFactory.h` then
+  `toshi/TSkeleton.h` ("", "[ERROR] %s is to long", the HAL names). The
+  axes table at 0x80097C20 is 16-aligned (the original's TVector4).
+  Unused constants: {0.5, 0.0} at 0x80097A40 with the jump filter's vtable
+  (`AAIMoveProbeStrippedJumpSweep`) and {-1.0, 0.0} at 0x80097A80
+  (`AAIMoveProbeStrippedNegOne`), both TSTRIPPED stand-ins.
+- `.bss` 0x8012CBA0-0x8012CC20 (IsStandablePosition's four corners, the jump
+  gravity, the TClass); `.sdata` 0x80195CD4-0x80195CE8 (cache pointer and
+  four tuning values); `.sbss` 0x8019748C-0x80197494 (the two statics'
+  guards).
+- Not matching (their symbols keep their `fn_` names, declared with
+  `__asm__`):
+  - fn_7F1BADFC (SteppedGroundTest): 464 vs 495 instructions. The original
+    frame is 0x168 (step flags at 0x114) and it tests the flags at entry
+    (`andi.`, `mfcr r24`, bits 2 and 3 kept); ours tests them where used.
+  - fn_7F1BBC4C (CheckJumpMove): 255 vs 258, register choice in the loop.
+  - fn_7F1BC054 (CheckFlyMove): 109 vs 110. The original keeps the address
+    of the direction in r25 and loads the world pointer early; declaring
+    the vector first or a world local didn't help.
+- Matching shapes:
+  - `a = b = x` through references stores b first.
+  - Separate locals for each dot product fix TriangleIntersectsBox's
+    registers; IsStandablePosition's loop-invariant `w` store comes from
+    `vProbe.w = 1.0f` before the loop.
+  - A reference local (`TObject &r = *p; &static_cast<ANTWorldEntity &>(r)`)
+    avoids the cast's null test.
+  - ProbeGround needs one `return TFALSE` at the end after an if/else.

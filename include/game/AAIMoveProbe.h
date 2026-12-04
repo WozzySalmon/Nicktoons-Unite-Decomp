@@ -1,36 +1,95 @@
 #ifndef GAME_AAIMOVEPROBE_H
 #define GAME_AAIMOVEPROBE_H
 
-#include "game/ANTEntityComponent.h"
+#include "game/ANavigatingComponent.h"
+#include "game/TUnk7F1808E0Base.h"
 #include "toshi/TClass.h"
+#include "toshi/TPString8.h"
 #include "toshi/TVector4.h"
 #include "game/TUnk7F068444.h"
 
-class ANTCharEntity;
+class AMotorComponent;
+class TUnk7F0628F4;
 
-// AAIMoveProbe (OpenToshi's class of the same name). The unit's code needs
-// its CheckGroundMove and the obstruction it recorded at 0x20.
-class AAIMoveProbe : public ANTEntityComponent {
+// What blocked the last probe (OpenToshi's APathfindingComponent::
+// Obstruction, kept here in the probe). 0x30 bytes.
+struct AAIObstruction {
+    // Clears it: no object, a zero normal, both distances -1 and no group.
+    void Reset();
+
+    // 0x0: the collision object of the obstruction; its owner (0x34) is the
+    // entity, its owner kind (0x3C) 2 for a moving one.
+    TUnk7F068444 *m_pObject;
+    TUINT8 m_aUnk04[0xC];  // 0x4..0xF
+    // 0x10: the obstruction's normal, zero when there is none (AAISteer).
+    TVector4 m_vNormal;
+    TFLOAT m_fUnk20;       // 0x20: -1 when reset
+    TFLOAT m_fUnk24;       // 0x24: -1 when reset
+    TPString8 m_strGroup;  // 0x28: the collision group hit
+    TUINT8 m_aUnk2C[0x4];  // 0x2C..0x2F
+};
+
+// The collision-callback base of AAIMoveProbe. Its vtable (0x80097BC0) is
+// this unit's own copy of TUnk7F1808E0Base's slots, entry 0 included (the
+// offset is 0, so it is a class of its own and not AAIMoveProbe's second
+// vtable). A class whose virtual functions are all inline has its vtable
+// written in every unit that uses it, so slot 5 is redeclared inline
+// with the base's function.
+class TUnk80097BC0 : public TUnk7F1808E0Base {
+public:
+    inline virtual TBOOL Unk5(TUnk7F068444 *a_pHit) __asm__("fn_7F069938");
+};
+
+// AAIMoveProbe (OpenToshi's class of the same name, 0x50 bytes): tests
+// whether an AI character can make a move (walking, jumping or flying);
+// what blocks the move is kept in m_oObstruction. It is also a collision
+// callback (the base at 0x18) whose slots are the base's own. The code is
+// in src/game/AAIMoveProbe.cpp.
+class AAIMoveProbe : public ANavigatingComponent, public TUnk80097BC0 {
     TDECLARE_CLASS();
 
 public:
-    // OpenToshi's AAIMoveProbe::CheckGroundMove; the game's copy is in
-    // game/Unk7F1B9EFC.cpp. 5 means a clear move.
-    TINT CheckGroundMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TUINT a_uiFlags) __asm__("fn_7F1BA540");
-    // OpenToshi's AAIMoveProbe::CheckJumpMove and CheckFlyMove.
+    // OpenToshi's PROBERESULT: 0-4 block the move, 5 is clear.
+    enum PROBERESULT {
+        PROBERESULT_PushableObject = 1,
+        PROBERESULT_Object = 2,
+        PROBERESULT_Wall = 3,
+        PROBERESULT_NoGround = 4,
+        PROBERESULT_Clear = 5,
+    };
+
+    AAIMoveProbe();
+    virtual ~AAIMoveProbe();
+    virtual void Unk8(); // slot 8: OpenToshi's ResetComponent
+
+
+    TINT CheckGroundMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TUINT a_uiFlags);
+    // ABob's karate lunge passes the target, a distance, 2 and 1.0f.
+    TBOOL IsStandablePosition(const TVector4 &a_rvPosition, TFLOAT a_fProbeDist, TINT a_iUnk, TFLOAT a_fUnk);
+    // CheckJumpMove and CheckFlyMove don't match yet (src/game/AAIMoveProbe.cpp).
     TINT CheckJumpMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TUINT a_uiFlags) __asm__("fn_7F1BBC4C");
     TINT CheckFlyMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TUINT a_uiFlags) __asm__("fn_7F1BC054");
-    // OpenToshi's AAIMoveProbe::IsStandablePosition (the arguments match:
-    // ABob's karate lunge passes the target, a distance, 2 and 1.0f).
-    TBOOL IsStandablePosition(const TVector4 &a_rvPosition, TFLOAT a_fProbeDist, TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F1BBA34");
 
-    TUINT8 m_aUnk18[0x8];    // 0x18..0x1F
-    // 0x20: the collision object of the last obstruction; its owner (0x34)
-    // is the entity, its owner kind (0x3C) 2 for a moving one.
-    TUnk7F068444 *m_pUnk20;
-    TUINT8 m_aUnk24[0xC];    // 0x24..0x2F
-    // 0x30: the obstruction's normal, zero when there is none (AAISteer).
-    TVector4 m_vObstructionNormal;
+    // One step of a walk (OpenToshi's TestGroundStep): 1 fine, -1 no ground,
+    // -2 the step can't be climbed, -3 blocked (the obstruction is set).
+    TINT TestGroundStep(const TVector4 &a_rvStart, const TVector4 &a_rvDirection, TVector4 &a_rvPosition,
+                        TFLOAT a_fUnk, TFLOAT a_fStepHeight, TUINT &a_ruiFlags, TUnk7F0628F4 *a_pCache);
+    // The obstruction's PROBERESULT: 0 terrain, PushableObject or Object.
+    TINT ProbeResult(TUnk7F068444 *a_pObject);
+    // Sweeps the box down from a_rvPosition; a_rfProbeDst is the distance
+    // to the ground. TFALSE when nothing is hit.
+    TBOOL ProbeGround(TFLOAT &a_rfProbeDst, const TVector4 &a_rvPosition, const TVector4 &a_rvHalfExtents,
+                      TUnk7F0628F4 *a_pCache, TBOOL a_bUnk);
+
+private:
+    // Doesn't match yet (src/game/AAIMoveProbe.cpp).
+    TINT SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TFLOAT a_fUnk, TFLOAT a_fStepHeight,
+                           TFLOAT a_fUnk2, TUINT a_uiFlags) __asm__("fn_7F1BADFC");
+    void ResetObstruction();
+
+public:
+    AMotorComponent *m_pMotor;    // 0x1C
+    AAIObstruction m_oObstruction; // 0x20
 };
 
 #endif
