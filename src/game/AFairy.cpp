@@ -83,6 +83,13 @@ void AFairy::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 // (an inline function would subtract at run time).
 #define LERP(a, b, t) ((a) + ((b) - (a)) * (t))
 
+// Takes the vector by value: the sum is built straight into the argument
+// slot, and the copy into the particle then needs no reloads.
+static inline void SetPosition(AParticle *a_pParticle, TVector4 a_vPosition)
+{
+    a_pParticle->m_vUnk10 = a_vPosition;
+}
+
 void AFairy::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
@@ -126,7 +133,7 @@ void AFairy::Unk7F082B5C(TFLOAT a_fDeltaTime)
                                     pRandom->GetFloatMinMax(-1.0f, 1.0f), 1.0f);
                 oDirection.Normalise();
                 TVector4 vOffset = oDirection * 0.5f;
-                pParticle->m_vUnk10 = oMatrix.GetTranslation() + vOffset;
+                SetPosition(pParticle, oMatrix.GetTranslation() + vOffset);
             }
             m_fUnk184 = 0.0f;
         }

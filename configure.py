@@ -674,7 +674,7 @@ config.libs = [
             Object(NonMatching, "game/AProjectileDebris.cpp"),
             Object(NonMatching, "game/AGUITextureFactory.cpp"),
             Object(NonMatching, "game/AAINavigator.cpp"),
-            Object(NonMatching, "game/AFairy.cpp"),
+            Object(Matching, "game/AFairy.cpp"),
             Object(NonMatching, "game/APlayerInputComponent.cpp"),
             Object(NonMatching, "game/AProjectileAirBlast.cpp"),
             Object(NonMatching, "game/APropFleabossGenerator.cpp"),
