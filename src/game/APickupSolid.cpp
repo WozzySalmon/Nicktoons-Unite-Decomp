@@ -10,6 +10,10 @@
 #include "game/APickupSolid.h"
 #include "game/TUnk801958E8.h"
 #include "game/TUnk800A6170.h"
+
+inline const TCHAR *TUnk800A6170::UnkStripped1() { return "ribbon_particles"; }
+inline const TCHAR *TUnk800A6170::UnkStripped2() { return "interp_ribbon_particles"; }
+
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/TUnk8019599C.h"
 #include "game/TUnk80195D40.h"

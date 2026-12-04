@@ -1,7 +1,9 @@
-// Unit 0x7F18ADD0-0x7F18B300 (was game/Unk7F18ADD0.cpp): ATimmyWeapon
-// (include/game/ATimmyWeapon.h) and the powerup helpers.
+// Unit 0x7F18AE9C-0x7F18B300: ATimmyWeapon (include/game/ATimmyWeapon.h)
+// and the powerup helpers. The "PowerupData" loader before it is its own
+// unit, game/Unk7F18ADD0.cpp.
 
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TTRB.h"
 #include "toshi/TMemory.h"
 #include "toshi/TPString8.h"
@@ -13,35 +15,9 @@
 
 extern T2GlobalAllocator lbl_80197624;
 
-static TTRB *s_pTRB __asm__("lbl_80195C30");
-static TUnk80195678 *s_pUnk __asm__("lbl_80195678");
-static void *s_pPowerupData __asm__("lbl_80195C34");
+extern TUnk80195678 *s_pUnk __asm__("lbl_80195678");
 
 TDEFINE_CLASS(ATimmyWeapon, AWeapon, 0x10000, 4);
-
-void Unk7F18ADD0(const TCHAR *a_szFile)
-{
-    s_pTRB = new TTRB;
-    if (s_pTRB->Load(a_szFile, 0) != TTRB::ERROR_OK) {
-        if (s_pTRB)
-            delete s_pTRB;
-        s_pTRB = TNULL;
-    } else {
-        s_pPowerupData = s_pTRB->GetSymbolAddress("PowerupData");
-    }
-}
-
-void Unk7F18AE60()
-{
-    if (s_pTRB)
-        delete s_pTRB;
-    s_pTRB = TNULL;
-    s_pPowerupData = TNULL;
-}
-
-void ATimmyWeapon::Unk7F18B490(TBOOL a_bUnk)
-{
-}
 
 AAnimatableObject *ATimmyWeapon::Unk7F18AF44(TPString8 *a_pString)
 {
@@ -82,6 +58,7 @@ void ATimmyWeapon::Unk7F18AFF0(AAnimatableObject *a_pData, TPString8 *a_pName, T
 // Inline: the original emits these after the static initialiser.
 inline void *ATimmyWeapon::Unk60() { return m_pEntity; }
 inline void ATimmyWeapon::Unk64(void *a_pUnk) { m_pEntity = a_pUnk; }
+inline void ATimmyWeapon::Unk7F18B490(TBOOL a_bUnk) {}
 inline void ATimmyWeapon::Unk68(TINT a_iUnk) {}
 inline void *ATimmyWeapon::Unk6C() { return TNULL; }
 inline void ATimmyWeapon::Unk70() {}

@@ -84,7 +84,7 @@ public:
     TFLOAT m_fUnkA0;              // 0xA0
 };
 
-inline const TCHAR *TUnk800A6170::UnkStripped1() { return "ribbon_particles"; }
-inline const TCHAR *TUnk800A6170::UnkStripped2() { return "interp_ribbon_particles"; }
+// UnkStripped1 and UnkStripped2 are defined in APickupSolid.cpp (their
+// strings are in its .rodata; here they would leak into every includer).
 
 #endif

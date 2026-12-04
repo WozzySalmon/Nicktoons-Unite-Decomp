@@ -2406,8 +2406,17 @@ game/AProjectileWaterSpray.cpp:
 	.rodata     start:0x8008C6F0 end:0x8008C848
 	.bss        start:0x8012BAE0 end:0x8012BB10
 
+game/Unk7F18ADD0.cpp:
+	.vmtext     start:0x7F18ADD0 end:0x7F18AE9C
+	.rodata     start:0x8008C848 end:0x8008C860
+	.sdata      start:0x80195C30 end:0x80195C38
+
+game/Unk8008C860.cpp:
+	.rodata     start:0x8008C860 end:0x8008C870
+	.sdata      start:0x80195C38 end:0x80195C40
+
 game/ATimmyWeapon.cpp:
-	.vmtext     start:0x7F18ADD0 end:0x7F18B300
+	.vmtext     start:0x7F18AE9C end:0x7F18B300
 	.ctors      start:0x7F314E3C end:0x7F314E40
 	.dtors      start:0x7F31571C end:0x7F315720
 	.rodata     start:0x8008C870 end:0x8008C970

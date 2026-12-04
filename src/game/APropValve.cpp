@@ -11,7 +11,6 @@
 #include "toshi/TRef.h"
 #include "game/AAnimatableObject.h"
 #include "game/ANamedAnimationSet.h"
-#include "game/ATimmyWeapon.h"
 #include "game/APlayerEntity.h"
 #include "game/ATimmy.h"
 #include "game/APropValve.h"
