@@ -12781,3 +12781,18 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   volume, a 0.2f spark timer reset to 0, `GetFloatMinMax(-1, 1)` directions
   scaled by 0.5f, and the position goes to the particle through a by-value
   `SetPosition` inline.
+
+## Bomb projectiles linked (WaterBomb, FleabotBomb, FleabotBossBomb, GruntBomb)
+
+- `Unk03` in each: an attached branch (GetModelRef), else a ray cast into a
+  `TUnk7F063540Hits` buffer with `TINT iMask = -0x93` (GruntBomb picks mask
+  and hit code from `m_pUnk40->m_iUnk2B4`) and `lbl_80198068`; on a hit it
+  damages a character or shield (`IsA`, reference casts), plays the effect,
+  walks the hits with `TUnk7F063540HitsIterator` (`=`, `!=`, `++` added) and
+  stops at the first null entity or `APropPlatform`, then calls `Unk06`.
+  Hit codes: GruntBomb 0x3B, FleabotBomb 0x54, FleabotBossBomb 0x56.
+- Particle helpers are local inlines: `SetRotation`/`SetUnk30` test flag 0x1
+  (z only) and flag 0x4 (skip).
+- FleabotBomb and FleabotBossBomb each have one stripped `-1.0f` stand-in
+  (`StrippedNegOne`) after `Unk03`.
+- `AProjectileFleabotBomb::FollowBone` is a local inline in AMiniFleabot.cpp.

@@ -905,3 +905,32 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   (`stw r0,0x18c(r31)`).
 - **Deferred inline functions are emitted in source order** after the
   static initialiser (AGhostGuard's three trailing inlines).
+
+## Findings from the bomb projectile units
+
+- **Consecutive stores often come out in reverse source order.** Two
+  member stores (`m_pUnk48[0] = a; m_pUnk48[1] = b;`) or the x/y/z of a
+  vector can be emitted last-first. Try every order of the statements
+  before changing anything else.
+- **`TObject::IsA(cls)` and `GetClass()->IsA(cls)` differ.** The inline
+  wrapper loads the class address (`lis/addi`) before the `GetClass()`
+  call; the spelled-out form loads it after.
+- **A reference cast has no null check.** `TObject &rObject = *p;
+  X &r = static_cast<X &>(rObject);` adjusts the pointer directly, while
+  `&static_cast<X &>(*p)` and a pointer `static_cast` keep the
+  `cmpwi/beq` null test.
+- **Argument order follows variables, not literals.** A mask held in a local
+  (`TINT iMask = -0x93;`) is loaded where the original loads it; the same
+  literal written in the call moves to the end of the argument setup. A
+  ternary written inside the call puts the vtable load before the ternary.
+- **`v.Set(-v.x, -v.y, -v.z, v.w)`** gives the original's in-place
+  `fneg` sequence where a `Negate3()` method call does not.
+- **Inline members of a class with a vtable are emitted in that class's
+  unit** even when only another unit calls them (`FollowBone` in the
+  FleabotBomb header grew its unit by 0x10). A plain struct without a
+  vtable (`TUnk7F063540HitsIterator`) does not emit its inline operators.
+- **A stripped function's float constant can sit before the vtable.** When
+  the last function's constant pool ends 4 bytes early, a single stripped
+  stand-in (`TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }`) fills
+  it; the word after it is the vtable's 8-byte alignment padding, so do not
+  add a second constant for a trailing `0`.
