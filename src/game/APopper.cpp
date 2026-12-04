@@ -201,7 +201,7 @@ void *APopper::Unk7F079730()
     APopperBehaviour *pBehaviour = (APopperBehaviour *)APopperBehaviour::ms_oClass.CreateObject();
     pBehaviour->Unk10(pOwner);
     pBehaviour->m_pUnk0C = pOwner;
-    pBehaviour->InsertAfter(&m_oRoot);
+    pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
@@ -212,7 +212,7 @@ void APopper::Unk7F0797A4()
     APopperSchedule *pSchedule = (APopperSchedule *)APopperSchedule::ms_oClass.CreateObject();
     pSchedule->Unk10(pOwner);
     pSchedule->m_pUnk0C = pOwner;
-    pSchedule->InsertAfter(&m_oRoot);
+    pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pSchedule);
 }
 

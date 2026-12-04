@@ -5,6 +5,7 @@
 #include <new>
 // The original's .rodata has "[ERROR] %s is too long..." and the two
 // TTextureFactory HAL names; see game/TUnk7F0AFAF8.h for the strings.
+#include "game/TUnk7F068444.h"
 #include "game/TUnk7F0AFAF8.h"
 #include "game/AJackFenton.h"
 #include "game/APlayerBehaviour.h"
@@ -190,7 +191,7 @@ TINT APlayerBehaviour::Unk7F0AFDF0()
     // The collision query reads the owner's filter from two virtual slots;
     // those slots are not declared by ANTWorldEntity.h yet.
     TVector4 vFilter = TVector4::VEC_ZERO;
-    pWorld->Unk7F062DA0(vFilter, TNULL, (void *)pOwner->m_pUnk34, &pFound, 2, -177, 0x27);
+    pWorld->Unk7F062DA0(vFilter, TNULL, pOwner->m_pUnk20, &pFound, 2, -177, 0x27);
     if (pFound != TNULL)
         return 0;
     if ((pOwner->m_ucUnkB8 & 0x10) != 0 || m_fUnk120 > 2.0f)
@@ -551,8 +552,8 @@ void APlayerBehaviour::Unk7F0B1334()
     }
     if (Unk7F0AFDF0() == 1)
         iSchedule = 0;
-    T2SList<ANTEntityComponent>::Iterator end = &pOwner->m_oRoot;
-    T2SList<ANTEntityComponent>::Iterator it = pOwner->m_oRoot.Next();
+    T2SList<ANTEntityComponent>::Iterator end = &pOwner->m_oComponentList.m_oRoot;
+    T2SList<ANTEntityComponent>::Iterator it = pOwner->m_oComponentList.m_oRoot.Next();
     while (it != end) {
         if (it->GetClass()->IsA(&AAISchedule::ms_oClass) == 1) {
             AAISchedule *pFound = static_cast<AAISchedule *>((ANTEntityComponent *)it);
@@ -610,8 +611,8 @@ void APlayerBehaviour::Unk7F0B1A94() { m_iUnk124 = 1; }
 void APlayerBehaviour::Unk7F0B1AA0()
 {
     ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
-    T2SList<ANTEntityComponent>::Iterator end = &pOwner->m_oRoot;
-    T2SList<ANTEntityComponent>::Iterator it = pOwner->m_oRoot.Next();
+    T2SList<ANTEntityComponent>::Iterator end = &pOwner->m_oComponentList.m_oRoot;
+    T2SList<ANTEntityComponent>::Iterator it = pOwner->m_oComponentList.m_oRoot.Next();
     while (it != end) {
         if (it->GetClass()->IsA(&AAISchedule::ms_oClass) == 1) {
             AAISchedule *pSchedule = static_cast<AAISchedule *>((ANTEntityComponent *)it);
@@ -773,8 +774,8 @@ TBOOL TUnk7F0B2034::Unk7F0B21B0()
     T2DynamicVector<AAINode *> oVector(&lbl_80197624, 0x20, 0x20);
     AAIPathFinder *pPath = TNULL;
     ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnkFB4;
-    T2SList<ANTEntityComponent>::Iterator end = &pOwner->m_oRoot;
-    T2SList<ANTEntityComponent>::Iterator it = pOwner->m_oRoot.Next();
+    T2SList<ANTEntityComponent>::Iterator end = &pOwner->m_oComponentList.m_oRoot;
+    T2SList<ANTEntityComponent>::Iterator it = pOwner->m_oComponentList.m_oRoot.Next();
     while (it != end) {
         if (it->GetClass()->IsA(&AAIPathFinder::ms_oClass) == 1) {
             pPath = static_cast<AAIPathFinder *>((ANTEntityComponent *)it);
@@ -848,7 +849,8 @@ TClass APlayerBehaviour::ms_oClass("APlayerBehaviour", &AAIBehaviour::ms_oClass,
 // static initialiser, as in the original unit.
 TBOOL TUnk7F0B2760::Unk7F0B2760(ANTWorldEntity *a_pEntity)
 {
-    TObject *pObject = a_pEntity->m_pUnk34;
+    // a_pEntity is a collision object: its owner is at 0x34.
+    TObject *pObject = ((TUnk7F068444 *)a_pEntity)->m_pUnk34;
     if (pObject->GetClass()->IsA(&ATeleportBlocker::ms_oClass) == 0)
         return TFALSE;
     ATeleportBlocker *pBlocker = static_cast<ATeleportBlocker *>(static_cast<ANTWorldEntity *>(pObject));

@@ -55,8 +55,8 @@ void AActorComponent::Unk9(TFLOAT a_fDeltaTime)
         oDelta.x *= 1000000000.0f;
         oDelta.y *= 1000000000.0f;
 
-        T2GenericSList::Node *pNode = pOwner->m_oRoot.Next();
-        T2GenericSList::Node *pEnd = &pOwner->m_oRoot;
+        T2GenericSList::Node *pNode = pOwner->m_oComponentList.m_oRoot.Next();
+        T2GenericSList::Node *pEnd = &pOwner->m_oComponentList.m_oRoot;
         AGndMotorComponent *pFound = TNULL;
         while (pNode != pEnd) {
             pFound = (AGndMotorComponent *)((TUINT8 *)pNode - 4);

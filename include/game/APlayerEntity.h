@@ -40,7 +40,7 @@ public:
     // the parent's functions in these slots.
     virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F09F7A0"); // slot 14
     virtual void Unk7F083414(void *a_pUnk, TINT a_iCount) __asm__("fn_7F0A5820"); // slot 20
-    virtual TINT Unk7F083358() __asm__("fn_7F0A5740"); // slot 21
+    virtual TBOOL Unk7F083358(const TVector4 *a_pPlanes, TINT a_iCount) __asm__("fn_7F0A5740"); // slot 21
     virtual TVector4 *Unk7F084640() __asm__("fn_7F09F6FC"); // slot 28
     virtual TVector4 Unk7F0847A8() __asm__("fn_7F09F718"); // slot 29
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F0A13D8"); // slot 33

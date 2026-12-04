@@ -257,7 +257,7 @@ void *AGorilla::Unk7F079730()
     AGorillaBehaviour *pBehaviour = (AGorillaBehaviour *)AGorillaBehaviour::ms_oClass.CreateObject();
     pBehaviour->Unk10(this);
     pBehaviour->m_pUnk0C = this;
-    pBehaviour->InsertAfter(&m_oRoot);
+    pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
     m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
@@ -268,7 +268,7 @@ void AGorilla::Unk7F0797A4()
     AGorillaSchedule *pSchedule = (AGorillaSchedule *)AGorillaSchedule::ms_oClass.CreateObject();
     pSchedule->Unk10(this);
     pSchedule->m_pUnk0C = this;
-    pSchedule->InsertAfter(&m_oRoot);
+    pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
     m_oComponents.Unk7F074AB4(pSchedule);
 }

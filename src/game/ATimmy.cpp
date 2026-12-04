@@ -170,7 +170,7 @@ void *ATimmy::Unk7F079730()
     ATimmyBehaviour *pBehaviour = (ATimmyBehaviour *)ATimmyBehaviour::ms_oClass.CreateObject();
     pBehaviour->Unk10(this);
     pBehaviour->m_pUnk0C = this;
-    pBehaviour->InsertAfter(&m_oRoot);
+    pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(static_cast<TObject *>(pBehaviour));
     return pBehaviour;
 }
@@ -180,7 +180,7 @@ void ATimmy::Unk7F0797A4()
     APlayerSchedule *pSchedule = (APlayerSchedule *)APlayerSchedule::ms_oClass.CreateObject();
     pSchedule->Unk10(this);
     pSchedule->m_pUnk0C = this;
-    pSchedule->InsertAfter(&m_oRoot);
+    pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(static_cast<TObject *>(pSchedule));
 }
 

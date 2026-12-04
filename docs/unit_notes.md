@@ -13382,6 +13382,16 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
     avoids the cast's null test.
   - ProbeGround needs one `return TFALSE` at the end after an if/else.
 
+## game/ANTWorldEntity.cpp (was Unk7F081F8C, Matching: all 99 functions)
+
+- The base class of every world entity. `include/game/ANTWorldEntity.h` was rewritten from the code: 0x28 `T2SList<ANTEntityComponent> m_oComponentList` (the destructor's `DeleteAll()`), 0x34 `TFLOAT m_fUnk34`, 0x3C/0x40 two markers (`TUnk7F0882E4 *`), 0x50 `TQuaternion m_qRotation`, 0xC0 `TFLOAT`, 0xC8 and 0xCC `TINT`s (0xCC is a detail level, not a pointer). `ms_oNameMap` is a `T2Map<TPString8, ANTWorldEntity *, TPString8::Comparator>` (0x18 bytes). Callers in ~45 units were updated for the renamed fields.
+- The second base at 0x14 is `TUnk7F23A0D8` (vtable and out-of-line functions in `game/ASSeqController.cpp`). Its constructor and destructor are inlined here, so this `.cpp` defines both `inline`. In the header, the constructor's `m_strUnk8("")` put an unused `""` into the `.rodata` of every includer and shifted four linked units by 8 bytes.
+- Inline virtual functions are defined in slot order in the class; slots 29, 25 and 31 are defined after it, in that order, because the original emits them last. Non-virtual helpers that other units use (`GetTranslation`, `GetEntityNode`, `TestUnkB8`, `SetUnkCC`, `ClearUnkB8Bit6`) are `TSTRIPPED` and defined after the class: in the key unit, every inline member is otherwise emitted out of line. `ANTWorldEntityStrippedNegOne` (stripped, returns `-1.0f`) supplies a constant before the vtable.
+- `TQuaternion` gained OpenToshi's user-declared copy constructor (`{ *this = a; }`): the constructor's store order needs it.
+- Slot changes found here: slot 7 of `ANTEntityComponent` takes a `TBOOL` (APlayerInputComponent's override renamed to `Unk7__21APlayerInputComponenti`), slot 21 is `TBOOL Unk7F083358(const TVector4 *a_pPlanes, TINT a_iCount)` (a plane test), slots 70 and 71 return a `TVector4` and take no arguments.
+- Matching ideas: `Unk7F082520` needs each branch's own `Rotate` call and `double` `TMath::Abs`; `Unk5`'s `switch` lists its cases in the order 0, 10, 1, 2 (block order); `Unk7F083758` is `TVector4 v = *Unk7F084640() * 2.0f`; `Unk7F083804` uses early returns (two tail-merged `return 1` blocks).
+- `.bss` ends at 0x80126C78: the 8 bytes after `ms_oNameMap` are never referenced, and an 8-byte placeholder static would go to `.sbss`, so they stay in dtk's automatic gap unit.
+
 ## game/ANTWorldEntityAnimated.cpp (was Unk7F0848B4, NonMatching: 34 of 37 match)
 
 - ANTWorldEntityAnimated (ANTWorldEntity + an animation object at 0xD0, up to

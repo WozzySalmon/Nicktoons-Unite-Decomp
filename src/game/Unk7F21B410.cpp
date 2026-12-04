@@ -120,15 +120,13 @@ void TUnk7F21B410::Unk7F21BBC0(TFLOAT a_fDeltaTime)
     Unk7F21B964(a_fDeltaTime);
 }
 
-void Unk7F082C48(TVector4 *a_pOut, ANTWorldEntity *a_pEntity) __asm__("fn_7F082C48");
 extern const TFLOAT lbl_801984C8;
 extern const TFLOAT lbl_801984CC;
 
 void TUnk7F21B410::Unk7F21B964(TFLOAT)
 {
     TVector2 vScreen;
-    TVector4 vPos;
-    Unk7F082C48(&vPos, m_pOwner);
+    TVector4 vPos = m_pOwner->Unk7F082C48();
     vPos.y -= 0.5f;
     TINT iRegion = TUnk7F055728::ms_pSingleton->Unk7F056B20(&vPos, (TVector4 *)&vScreen, m_fUnk60 * 0.5f,
                                                            m_fUnk60 * 0.5f, m_fUnk60 * 0.5f, m_fUnk60 * 0.5f);

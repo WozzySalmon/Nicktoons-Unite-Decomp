@@ -95,7 +95,7 @@ void APhaseSoldierSummon::Unk81()
             AParticleEmitter *pEffect = ((AParticleSystemGeneric *)m_pUnk1E0)->GetEmitter(lbl_80196F40);
             m_oUnk170.Unk7F1E8F50(pEffect->Unk7F233D80());
         }
-        Unk7F084118(m_pUnk158->m_vRotation);
+        Unk7F084118(m_pUnk158->m_qRotation.AsVector4());
     }
     m_pUnk1E8 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197158, m_vTranslation,
                                                           TVector4::VEC_NEGY, 1);

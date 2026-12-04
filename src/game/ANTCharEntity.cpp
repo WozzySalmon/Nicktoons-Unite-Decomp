@@ -828,7 +828,7 @@ void *ANTCharEntity::Unk7F079730()
     AAIBehaviour *pBehaviour = (AAIBehaviour *)AAIBehaviour::ms_oClass.CreateObject();
     pBehaviour->Unk10(this);
     pBehaviour->m_pUnk0C = this;
-    pBehaviour->InsertAfter(&m_oRoot);
+    pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
@@ -838,7 +838,7 @@ void ANTCharEntity::Unk7F0797A4()
     AAISchedule *pSchedule = (AAISchedule *)AAISchedule::ms_oClass.CreateObject();
     pSchedule->Unk10(this);
     pSchedule->m_pUnk0C = this;
-    pSchedule->InsertAfter(&m_oRoot);
+    pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pSchedule);
 }
 
@@ -847,7 +847,7 @@ void *ANTCharEntity::Unk7F079814()
     AGndMotorComponent *pMotor = (AGndMotorComponent *)AGndMotorComponent::ms_oClass.CreateObject();
     pMotor->Unk10(this);
     pMotor->m_pUnk0C = this;
-    pMotor->InsertAfter(&m_oRoot);
+    pMotor->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pMotor);
     return pMotor;
 }
@@ -857,7 +857,7 @@ void *ANTCharEntity::Unk7F079888()
     AActorComponent *pActor = (AActorComponent *)AActorComponent::ms_oClass.CreateObject();
     pActor->Unk10(this);
     pActor->m_pUnk0C = this;
-    pActor->InsertAfter(&m_oRoot);
+    pActor->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pActor);
     pActor->SetUnk10(0);
     return pActor;
@@ -874,7 +874,7 @@ void ANTCharEntity::Unk7F0794EC()
     APlayerInputComponent *pInput = (APlayerInputComponent *)APlayerInputComponent::ms_oClass.CreateObject();
     static_cast<ANTEntityComponent *>(pInput)->Unk10(this);
     pInput->m_pUnk0C = this;
-    pInput->InsertAfter(&m_oRoot);
+    pInput->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pInput);
     pInput->m_pUnk18 = m_oComponents.m_pMotor;
 }
@@ -885,27 +885,27 @@ void ANTCharEntity::Unk7F079564()
     AAIPathFinder *pPathFinder = (AAIPathFinder *)AAIPathFinder::ms_oClass.CreateObject();
     pPathFinder->Unk10(this);
     pPathFinder->m_pUnk0C = this;
-    pPathFinder->InsertAfter(&m_oRoot);
+    pPathFinder->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pPathFinder);
     AAIPath *pPath = (AAIPath *)AAIPath::ms_oClass.CreateObject();
     pPath->Unk10(this);
     pPath->m_pUnk0C = this;
-    pPath->InsertAfter(&m_oRoot);
+    pPath->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pPath);
     AAIMoveProbe *pProbe = (AAIMoveProbe *)AAIMoveProbe::ms_oClass.CreateObject();
     pProbe->Unk10(this);
     pProbe->m_pUnk0C = this;
-    pProbe->InsertAfter(&m_oRoot);
+    pProbe->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pProbe);
     AAINavigator *pNavigator = (AAINavigator *)AAINavigator::ms_oClass.CreateObject();
     pNavigator->Unk10(this);
     pNavigator->m_pUnk0C = this;
-    pNavigator->InsertAfter(&m_oRoot);
+    pNavigator->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pNavigator);
     AAISteer *pSteer = (AAISteer *)AAISteer::ms_oClass.CreateObject();
     pSteer->Unk10(this);
     pSteer->m_pUnk0C = this;
-    pSteer->InsertAfter(&m_oRoot);
+    pSteer->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pSteer);
     Unk7F0797A4();
 }

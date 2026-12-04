@@ -279,7 +279,7 @@ void APropPickupable::Unk7F169CE0(TObject &a_rObject)
 
 void APropPickupable::Unk7F169F20(TObject &a_rObject)
 {
-    Unk7F169CE0(*EntityFromObject(a_rObject)->m_pUnk34);
+    Unk7F169CE0(*((TUnk7F068444 *)EntityFromObject(a_rObject))->m_pUnk34);
     Unk7F0836B8(*static_cast<TObject *>(this), &m_vUnk170, TNULL, TNULL);
     m_pUnk208 = TNULL;
 }

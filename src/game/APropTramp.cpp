@@ -100,8 +100,8 @@ void APropTramp::Unk7F082B5C(TFLOAT a_fDeltaTime)
         pEntity->m_oComponents.m_pMotor->Unk17(vPos);
 
         APlayerInputComponent *pInput = TNULL;
-        T2SList<ANTEntityComponent>::Iterator it = pEntity->m_oRoot.Next();
-        T2SList<ANTEntityComponent>::Iterator end = &pEntity->m_oRoot;
+        T2SList<ANTEntityComponent>::Iterator it = pEntity->m_oComponentList.m_oRoot.Next();
+        T2SList<ANTEntityComponent>::Iterator end = &pEntity->m_oComponentList.m_oRoot;
         for (; it != end; it++) {
             if (it->GetClass()->IsA(&APlayerInputComponent::ms_oClass) == TTRUE) {
                 pInput = (APlayerInputComponent *)(ANTEntityComponent *)it;

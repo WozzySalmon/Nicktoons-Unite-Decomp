@@ -123,8 +123,8 @@ ADoomsdayTrooper::ADoomsdayTrooper(TINT a_iUnk)
     pChar->Unk7F079564();
     pChar->Unk7F082720();
 
-    T2GenericSList::Node *pNode = m_oRoot.Next();
-    T2GenericSList::Node *pEnd = &m_oRoot;
+    T2GenericSList::Node *pNode = m_oComponentList.m_oRoot.Next();
+    T2GenericSList::Node *pEnd = &m_oComponentList.m_oRoot;
     AAIPathFinder *pPathFinder = TNULL;
     while (pNode != pEnd) {
         pPathFinder = static_cast<AAIPathFinder *>(pNode);
@@ -144,7 +144,7 @@ ADoomsdayTrooper::ADoomsdayTrooper(TINT a_iUnk)
     pChar->m_iUnk17C = iType;
     pChar->m_iUnk180 = iType;
 
-    pNode = m_oRoot.Next();
+    pNode = m_oComponentList.m_oRoot.Next();
     AMotorComponent *pMotor = TNULL;
     while (pNode != pEnd) {
         pMotor = static_cast<AMotorComponent *>(pNode);
@@ -181,7 +181,7 @@ void *ADoomsdayTrooper::Unk7F079730()
         (ADoomsdayTrooperBehaviour *)ADoomsdayTrooperBehaviour::ms_oClass.CreateObject();
     pBehaviour->Unk10(pChar);
     pBehaviour->m_pUnk0C = pChar;
-    pBehaviour->InsertAfter(&m_oRoot);
+    pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     pChar->m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
@@ -193,7 +193,7 @@ void ADoomsdayTrooper::Unk7F0797A4()
         (ADoomsdayTrooperSchedule *)ADoomsdayTrooperSchedule::ms_oClass.CreateObject();
     pSchedule->Unk10(pChar);
     pSchedule->m_pUnk0C = pChar;
-    pSchedule->InsertAfter(&m_oRoot);
+    pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     pChar->m_oComponents.Unk7F074AB4(pSchedule);
 }
 
@@ -210,8 +210,8 @@ void ADoomsdayTrooper::Unk7F0BCCC0(TINT a_iUnk)
     m_fUnk43C = 0.0f;
     m_iUnk440 = 0;
 
-    T2GenericSList::Node *pNode = m_oRoot.Next();
-    T2GenericSList::Node *pEnd = &m_oRoot;
+    T2GenericSList::Node *pNode = m_oComponentList.m_oRoot.Next();
+    T2GenericSList::Node *pEnd = &m_oComponentList.m_oRoot;
     ADoomsdayTrooperSchedule *pSchedule = TNULL;
     while (pNode != pEnd) {
         pSchedule = static_cast<ADoomsdayTrooperSchedule *>(pNode);
@@ -401,8 +401,8 @@ void ADoomsdayTrooper::Unk7F0BE470()
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     m_iUnk190 = 0;
     pChar->m_iUnk22C = 0;
-    T2GenericSList::Node *pNode = m_oRoot.Next();
-    T2GenericSList::Node *pEnd = &m_oRoot;
+    T2GenericSList::Node *pNode = m_oComponentList.m_oRoot.Next();
+    T2GenericSList::Node *pEnd = &m_oComponentList.m_oRoot;
     ADoomsdayTrooperSchedule *pSchedule = TNULL;
     while (pNode != pEnd) {
         pSchedule = static_cast<ADoomsdayTrooperSchedule *>(pNode);
@@ -739,8 +739,8 @@ void ADoomsdayTrooper::Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk)
         a_pEntity->GetClass();
         if (a_pEntity->GetClass()->IsA(&APlayerEntity::ms_oClass) && a_iUnk == 0x40
             && (static_cast<APlayerEntity *>(a_pEntity)->Unk7F0A6F0C() != 0 || Unk7F084688() != 0)) {
-            T2GenericSList::Node *pNode = m_oRoot.Next();
-            T2GenericSList::Node *pEnd = &m_oRoot;
+            T2GenericSList::Node *pNode = m_oComponentList.m_oRoot.Next();
+            T2GenericSList::Node *pEnd = &m_oComponentList.m_oRoot;
             AAISchedule *pSchedule = TNULL;
             while (pNode != pEnd) {
                 pSchedule = static_cast<AAISchedule *>(pNode);

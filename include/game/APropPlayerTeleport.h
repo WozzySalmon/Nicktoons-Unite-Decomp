@@ -32,9 +32,6 @@ public:
     virtual void Unk7F084654(); // slot 35
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
-    // fn_7F084050 is a member of ANTCharEntity in its own unit, but this
-    // unit calls it on the prop (it only reads the rotation at 0x50).
-    TVector4 Unk7F084050() const __asm__("fn_7F084050");
 
     TVector4 Unk7F13226C(TINT a_iIndex) const;
     void Unk7F132398();

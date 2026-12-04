@@ -6,6 +6,7 @@
 // before this unit's floats and vtable.
 #include "toshi/TTextureFactory.h"
 #include "game/AProjectilePocketPoofer.h"
+#include "game/TUnk7F068444.h"
 #include "game/APlayerEntity.h"
 #include "game/AWeaponFlareGunImpl.h"
 #include "game/TUnk8019599C.h"
@@ -147,9 +148,8 @@ void AProjectilePocketPoofer::Unk03(TFLOAT a_fDeltaTime)
         lbl_801958E8, vPrev, vDirection, &fDistance, vHit, &pUnk, 0,
         m_pUnk44->m_pUnk20, iMask, 0x20, lbl_80198068, 0.1f, 0.0f);
     if (pResult) {
-        ANTWorldEntity *pEntity = (ANTWorldEntity *)pResult;
-        if ((TUINT32)(pEntity->m_iUnk3C - 1) <= 1U) {
-            TObject *pObject = pEntity->m_pUnk34;
+        if ((TUINT32)(pResult->m_iUnk3C - 1) <= 1U) {
+            TObject *pObject = pResult->m_pUnk34;
             // The entity whose TObject part (at 0x18) the hit holds. The
             // original has no null test, which a static_cast would add.
             ANTWorldEntity *pTarget = (ANTWorldEntity *)((char *)pObject - 0x18);

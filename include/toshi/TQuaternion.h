@@ -22,6 +22,10 @@ public:
     }
 
     TQuaternion() {}
+    // User-declared, as OpenToshi's (a word copy through operator=):
+    // ANTWorldEntity's constructor then copies the identity after its
+    // vtable stores, as the original does.
+    TQuaternion(const TQuaternion &a_rcOther) { *this = a_rcOther; }
     TQuaternion(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ, TFLOAT a_fW) { Set(a_fX, a_fY, a_fZ, a_fW); }
 
     void SetConjugate()

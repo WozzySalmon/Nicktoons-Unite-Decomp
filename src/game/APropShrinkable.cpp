@@ -20,7 +20,7 @@
 TDEFINE_CLASS(APropShrinkable, AWorldPropStatic, 0x10000, 16);
 
 APropShrinkable::APropShrinkable()
-    : m_oUnk110(&m_vRotation, &m_vTranslation)
+    : m_oUnk110(&m_qRotation, &m_vTranslation)
 {
     m_vUnk150 = TVector4::VEC_ZERO;
     m_iUnk160 = 0;

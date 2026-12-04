@@ -18,7 +18,7 @@ public:
     virtual ~APlayerInputComponent();
 
     virtual void Unk6();
-    virtual void Unk7();
+    virtual void Unk7(TBOOL a_bVisible);
     virtual void Unk9(TFLOAT a_fDeltaTime);
     virtual void Unk10();
 

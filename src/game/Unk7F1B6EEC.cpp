@@ -8,7 +8,6 @@
 
 TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
-void Unk7F082C48(TVector4 *a_pOut, ANTWorldEntity *a_pEntity) __asm__("fn_7F082C48");
 
 TFLOAT Unk7F1B6EEC(TVector4 &a_rvDirection) __asm__("fn_7F1B6EEC");
 TVector4 &Unk7F1B6F5C(TVector4 &a_rvOut, TFLOAT a_fAngle) __asm__("fn_7F1B6F5C");
@@ -48,8 +47,7 @@ TBOOL Unk7F1B6FD8(ANTWorldEntity *a_pOwner, const TVector4 &a_rvPosition, ANTWor
                   TFLOAT a_fRadius)
 {
     TVector4 vDir;
-    TVector4 vTarget;
-    Unk7F082C48(&vTarget, a_pTarget);
+    TVector4 vTarget = a_pTarget->Unk7F082C48();
     vDir = TVector4(vTarget.x - a_rvPosition.x, vTarget.y - a_rvPosition.y, vTarget.z - a_rvPosition.z, vTarget.w);
     TFLOAT fDistance = vDir.Magnitude();
     vDir.Divide(fDistance);
@@ -69,8 +67,7 @@ TBOOL Unk7F1B6FD8(ANTWorldEntity *a_pOwner, const TVector4 &a_rvPosition, ANTWor
 
 TBOOL ANTWorldEntity::Unk7F1B713C(const TVector4 *a_pPosition)
 {
-    TVector4 vTarget;
-    Unk7F082C48(&vTarget, this);
+    TVector4 vTarget = Unk7F082C48();
     TVector4 vDir = vTarget - *a_pPosition;
     TFLOAT fDistance = vDir.Magnitude();
     vDir.Divide(fDistance);

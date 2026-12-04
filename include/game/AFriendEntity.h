@@ -29,7 +29,6 @@ public:
     // Other units' functions called directly by ABikiniBottomRebelEntity.
     void Unk7F079494() __asm__("fn_7F079494");
     void Unk7F079564() __asm__("fn_7F079564");
-    void Unk7F082720() __asm__("fn_7F082720");
     void Unk7F07A5C4(TINT a_iUnk) __asm__("fn_7F07A5C4");
     void Unk7F07D8B4(TFLOAT a_fDeltaTime) __asm__("fn_7F07D8B4");
     // Unk149's out-of-line copy: the original calls it directly, which a

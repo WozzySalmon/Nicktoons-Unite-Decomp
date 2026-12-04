@@ -180,7 +180,7 @@ AJellyFishHarvester::~AJellyFishHarvester()
 
 void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    if (static_cast<ANTCharEntity &>(*this).m_pUnkCC == (void *)2)
+    if (static_cast<ANTCharEntity &>(*this).m_iUnkCC == 2)
         Unk7F0E33C0(0);
     else if (m_iUnk410 != 4)
         Unk7F0E33C0(1);
@@ -529,7 +529,7 @@ void *AJellyFishHarvester::Unk7F079730()
     ANTEntityComponent *pBehaviour = (ANTEntityComponent *)AJellyFishHarvesterBehaviour::ms_oClass.CreateObject();
     pBehaviour->Unk10(pChar);
     pBehaviour->m_pUnk0C = pChar;
-    pBehaviour->InsertAfter(&m_oRoot);
+    pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
@@ -540,7 +540,7 @@ void AJellyFishHarvester::Unk7F0797A4()
     ANTEntityComponent *pSchedule = (ANTEntityComponent *)AJellyFishHarvesterSchedule::ms_oClass.CreateObject();
     pSchedule->Unk10(pChar);
     pSchedule->m_pUnk0C = pChar;
-    pSchedule->InsertAfter(&m_oRoot);
+    pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pSchedule);
 }
 

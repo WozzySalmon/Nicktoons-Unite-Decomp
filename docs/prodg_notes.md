@@ -452,6 +452,11 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   `.sdata`/`.sbss`/`.sdata2` (reached through `r13`). For an unknown global in
   `.bss`/`.data` (reached via `lis`/`addi`), declare it as an incomplete type
   (`class TUnkX; extern TUnkX lbl_X;`) so ProDG does not use `r13`.
+- **Unreferenced bytes at the end of a unit's `.bss`:** a placeholder
+  `static TUINT8 s_aUnk[N];` recreates them only when N is more than 8 (ProDG
+  puts 8 bytes or less in `.sbss`). For 8 or fewer, end the unit's `.bss`
+  range before them in `splits.txt` and leave them to dtk's automatic split
+  (`game/ANTWorldEntity.cpp`: 8 bytes after `ms_oNameMap`).
 - **Multi-file units:** Original splits end at each `_GLOBAL_.I` function, so a
   single unit can contain multiple original `.cpp` files when some lacked static
   initialisers (each original file generally starts `.rodata` with `"bad_alloc"`).
@@ -833,6 +838,11 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   that includes it.** Define a stripped inline whose strings belong to one
   unit in that unit's `.cpp` (TUnk800A6170's two ribbon strings live in
   APickupSolid.cpp).
+  This includes a constructor's member initialisers: `TUnk7F23A0D8()
+  : m_strUnk8("") {}` in `ANTWorldEntity.h` put an unused `""` into the
+  `.rodata` of every includer and shifted four linked units by 8 bytes.
+  Declare such a constructor in the class and define it `inline` in the one
+  `.cpp` that uses it.
 - **Emission order:** a member declared in the class with an inline body is
   emitted after the static initialiser in declaration order, so swap the
   declarations to swap them (APropSwitchTarget). Defining an empty virtual

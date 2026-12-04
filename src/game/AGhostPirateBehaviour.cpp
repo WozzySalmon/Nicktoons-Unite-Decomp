@@ -118,7 +118,7 @@ void AGhostPirateBehaviour::Unk7F0DE7F8()
     T2DList<TUnk7F0AEBDCNode>::Iterator it = pList->Begin();
     while (it != end) {
         TUnk7F0AEBDCNode *pNode = (TUnk7F0AEBDCNode *)it.m_pNode;
-        if ((TINT)pNode->m_pUnk08 != ((ANTWorldEntity *)m_pUnk0C)->Unk7F083358()) {
+        if ((void *)pNode->m_pUnk08 != Unk7F1B9338()) {
             TFLOAT fDistance = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, pNode->m_pUnk08->m_vTranslation);
             if (!(fDistance >= fBest)) {
                 pBest = pNode;

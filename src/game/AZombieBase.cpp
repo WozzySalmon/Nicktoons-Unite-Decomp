@@ -105,7 +105,7 @@ void *AZombieBase::Unk7F079730()
     AZombieBehaviour *pBehaviour = (AZombieBehaviour *)AZombieBehaviour::ms_oClass.CreateObject();
     pBehaviour->Unk10(this);
     pBehaviour->m_pUnk0C = this;
-    pBehaviour->InsertAfter(&m_oRoot);
+    pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
@@ -115,7 +115,7 @@ void AZombieBase::Unk7F0797A4()
     AZombieSchedule *pSchedule = (AZombieSchedule *)AZombieSchedule::ms_oClass.CreateObject();
     pSchedule->Unk10(this);
     pSchedule->m_pUnk0C = this;
-    pSchedule->InsertAfter(&m_oRoot);
+    pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pSchedule);
 }
 
@@ -419,7 +419,7 @@ void AZombieBase::Unk7F1A5FAC(TBOOL a_bStunned)
 void AZombieBase::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
 {
     if (a_iState == 3) {
-        SetUnk88(a_iState, a_fTime);
+        ANTWorldEntity::Unk7F084810(a_iState, a_fTime);
         Unk7F07C2F0(3);
         return;
     }

@@ -44,8 +44,8 @@ void AZombieBehaviour::Unk7F1B7760()
         // The owner's component list contains schedules; the first schedule
         // gets the value computed above.
         ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
-        T2GenericSList::Node *pNode = pEntity->m_oRoot.Next();
-        T2GenericSList::Node *pEnd = &pEntity->m_oRoot;
+        T2GenericSList::Node *pNode = pEntity->m_oComponentList.m_oRoot.Next();
+        T2GenericSList::Node *pEnd = &pEntity->m_oComponentList.m_oRoot;
         AAISchedule *pFound = TNULL;
         TClass *pClass = &AAISchedule::ms_oClass;
         while (pNode != pEnd) {

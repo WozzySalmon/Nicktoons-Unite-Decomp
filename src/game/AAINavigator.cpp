@@ -223,7 +223,7 @@ void AAINavigator::SetGoalWaypoint(AAIWaypoint *a_pWaypoint, const TVector4 *a_p
     }
 
     if (cvOptimisePath.GetBool() &&
-        static_cast<ANTWorldEntity *>(m_pUnk0C)->m_pUnkCC == TNULL &&
+        static_cast<ANTWorldEntity *>(m_pUnk0C)->m_iUnkCC == 0 &&
         !(m_pCurrentWaypoint->m_uiFlags & 1)) {
         AAIWaypoint *pCurrent = m_pCurrentWaypoint;
         TBOOL bCanOptimise = TTRUE;

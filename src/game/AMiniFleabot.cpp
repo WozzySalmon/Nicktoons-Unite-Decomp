@@ -49,7 +49,6 @@
 #include "game/AAnimationBreakpointParticles.h"
 
 extern TPString8 lbl_80197138;
-TVector4 Unk7F082C48(ANTWorldEntity *a_pEntity) __asm__("fn_7F082C48");
 extern TPString8 lbl_801970CC __asm__("lbl_801970CC");
 extern TPString8 lbl_801970D8 __asm__("lbl_801970D8");
 extern TPString8 lbl_801970EC __asm__("lbl_801970EC");
@@ -232,7 +231,7 @@ AMiniFleabotBehaviour *AMiniFleabot::Unk7F079730()
 
     pBehaviour->Unk10(pChar);
     pBehaviour->m_pUnk0C = pChar;
-    pBehaviour->InsertAfter(&m_oRoot);
+    pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     pChar->m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
@@ -245,7 +244,7 @@ void AMiniFleabot::Unk7F0797A4()
 
     pSchedule->Unk10(pChar);
     pSchedule->m_pUnk0C = pChar;
-    pSchedule->InsertAfter(&m_oRoot);
+    pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     pChar->m_oComponents.Unk7F074AB4(pSchedule);
 }
 
@@ -278,7 +277,7 @@ void AMiniFleabot::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pEnt
                 oModel->Unk7F05C25C(m_iUnk414, oMatrix);
             }
             oMatrix.GetTranslation(vGun);
-            vVelocity = (pTarget->GetTranslation() + Unk7F082C48(pTarget)) / 2.0f - vGun;
+            vVelocity = (pTarget->GetTranslation() + pTarget->Unk7F082C48()) / 2.0f - vGun;
             TFLOAT fMagnitude = vVelocity.Magnitude();
             vVelocity.Normalise();
             vVelocity.Multiply(fMagnitude * 1.2f);

@@ -237,9 +237,9 @@ void ANTWorldEntityAnimated::Unk7F083414(void *a_pPlanes, TINT a_iCount)
     } else {
         iState = 2;
     }
-    if (iState != (TINT)m_pUnkCC)
-        Unk7F084790(m_pUnkCC, iState);
-    m_pUnkCC = (void *)iState;
+    if (iState != m_iUnkCC)
+        Unk7F084790((void *)m_iUnkCC, iState);
+    m_iUnkCC = iState;
 
     pModel->Unk7F05C0D0(bVisible);
     TUINT32 uiShown = 0;

@@ -291,8 +291,8 @@ void ADeathZone::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 pChar->m_iUnk24 = iFlags;
                 if (pChar->Unk7F08466C() != 0) {
                     ANTEntityComponent *pComponent = TNULL;
-                    T2SList<ANTEntityComponent>::Iterator it(pChar->m_oRoot.m_pNext);
-                    T2SList<ANTEntityComponent>::Iterator end(&pChar->m_oRoot);
+                    T2SList<ANTEntityComponent>::Iterator it(pChar->m_oComponentList.m_oRoot.m_pNext);
+                    T2SList<ANTEntityComponent>::Iterator end(&pChar->m_oComponentList.m_oRoot);
                     while (it != end) {
                         ANTEntityComponent *pTest = it;
                         if (pTest->GetClass()->IsA(&APlayerInputComponent::ms_oClass) == 1)

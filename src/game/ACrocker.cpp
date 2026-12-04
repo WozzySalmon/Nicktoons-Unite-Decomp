@@ -1227,7 +1227,7 @@ void *ACrocker::Unk7F079730()
     ACrockerBehaviour *pBehaviour = (ACrockerBehaviour *)ACrockerBehaviour::ms_oClass.CreateObject();
     pBehaviour->Unk10(static_cast<ANTCharEntity *>(this));
     pBehaviour->m_pUnk0C = static_cast<ANTCharEntity *>(this);
-    pBehaviour->InsertAfter(&m_oRoot);
+    pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
@@ -1237,7 +1237,7 @@ void ACrocker::Unk7F0797A4()
     ACrockerSchedule *pSchedule = (ACrockerSchedule *)ACrockerSchedule::ms_oClass.CreateObject();
     pSchedule->Unk10(static_cast<ANTCharEntity *>(this));
     pSchedule->m_pUnk0C = static_cast<ANTCharEntity *>(this);
-    pSchedule->InsertAfter(&m_oRoot);
+    pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pSchedule);
 }
 
@@ -1374,8 +1374,8 @@ TBOOL ACrocker::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             Unk7F08461C(1);
             m_iUnk30 = 0;
             TINT i = 0;
-            T2SList<ANTEntityComponent>::Iterator end = &m_oRoot;
-            for (T2SList<ANTEntityComponent>::Iterator it = m_oRoot.Next(); it != end; it++) {
+            T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
+            for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
                 m_pUnk2C->m_oUnk50.SetBit(i, it->m_iUnk10);
                 it->SetUnk10(0);
                 i++;
@@ -1386,8 +1386,8 @@ TBOOL ACrocker::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     } else if (FindComponent<AActorComponent>()->m_iUnk10 != 0) {
         m_iUnk30 = 0;
         TINT i = 0;
-        T2SList<ANTEntityComponent>::Iterator end = &m_oRoot;
-        for (T2SList<ANTEntityComponent>::Iterator it = m_oRoot.Next(); it != end; it++) {
+        T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
+        for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
             it->SetUnk10(m_pUnk2C->m_oUnk50.IsBitSet(i));
             i++;
         }

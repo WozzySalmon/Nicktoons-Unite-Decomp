@@ -96,8 +96,8 @@ AGoddardISD::AGoddardISD()
     Unk7F0EA0B8(1);
 
     AAIPathFinder *pPath = TNULL;
-    T2SList<ANTEntityComponent>::Iterator it = m_oRoot.Next();
-    while (it != T2SList<ANTEntityComponent>::Iterator(&m_oRoot)) {
+    T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next();
+    while (it != T2SList<ANTEntityComponent>::Iterator(&m_oComponentList.m_oRoot)) {
         if (it->GetClass()->IsA(&AAIPathFinder::ms_oClass) == TTRUE) {
             pPath = (AAIPathFinder *)(ANTEntityComponent *)it;
             break;
@@ -146,7 +146,7 @@ void *AGoddardISD::Unk7F079730()
     AEnemyBehaviour *pBehaviour = (AEnemyBehaviour *)AGoddardISDBehaviour::ms_oClass.CreateObject();
     pBehaviour->Unk10(pOwner);
     pBehaviour->m_pUnk0C = pOwner;
-    pBehaviour->InsertAfter(&m_oRoot);
+    pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
@@ -157,7 +157,7 @@ void AGoddardISD::Unk7F0797A4()
     AEnemySchedule *pSchedule = (AEnemySchedule *)AGoddardISDSchedule::ms_oClass.CreateObject();
     pSchedule->Unk10(pOwner);
     pSchedule->m_pUnk0C = pOwner;
-    pSchedule->InsertAfter(&m_oRoot);
+    pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pSchedule);
 }
 

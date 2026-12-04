@@ -295,7 +295,7 @@ void *AJackFenton::Unk7F079730()
     AJackFentonBehaviour *pBehaviour = static_cast<AJackFentonBehaviour *>(AJackFentonBehaviour::ms_oClass.CreateObject());
     pBehaviour->Unk10(pEntity);
     pBehaviour->m_pUnk0C = pEntity;
-    pBehaviour->InsertAfter(&pEntity->m_oRoot);
+    pBehaviour->InsertAfter(&pEntity->m_oComponentList.m_oRoot);
     pEntity->m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
@@ -306,7 +306,7 @@ void AJackFenton::Unk7F0797A4()
     AEnemySchedule *pSchedule = static_cast<AEnemySchedule *>(AEnemySchedule::ms_oClass.CreateObject());
     pSchedule->Unk10(pEntity);
     pSchedule->m_pUnk0C = pEntity;
-    pSchedule->InsertAfter(&pEntity->m_oRoot);
+    pSchedule->InsertAfter(&pEntity->m_oComponentList.m_oRoot);
     pEntity->m_oComponents.Unk7F074AB4(pSchedule);
 }
 

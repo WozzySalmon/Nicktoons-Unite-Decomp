@@ -120,7 +120,7 @@ void ANTEntityManager::Unk7F0809E4(TFLOAT a_fDeltaTime)
     for (; it != end;) {
         ANTWorldEntity *pEntity = it;
         it++;
-        if ((pEntity->m_ucUnkB8 & 4) && ((pEntity->m_ucUnkB8 & 0x40) || pEntity->m_pUnkCC != (void *)2)) {
+        if ((pEntity->m_ucUnkB8 & 4) && ((pEntity->m_ucUnkB8 & 0x40) || pEntity->m_iUnkCC != 2)) {
             TVector4 vOldPosition = pEntity->m_vTranslation;
             pEntity->Unk7F084620(a_fDeltaTime);
             TFLOAT fX = pEntity->m_vTranslation.x - vOldPosition.x;

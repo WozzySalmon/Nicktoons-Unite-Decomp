@@ -757,10 +757,13 @@ game/ANTEntityManager.cpp:
 	.bss        start:0x80126BBC end:0x80126BF0
 	.sdata      start:0x801959D0 end:0x801959D8
 
-game/Unk7F081F8C.cpp:
+game/ANTWorldEntity.cpp:
 	.vmtext     start:0x7F081F8C end:0x7F0848B4
 	.ctors      start:0x7F314A6C end:0x7F314A70
 	.dtors      start:0x7F315354 end:0x7F315358
+	.rodata     start:0x80054C38 end:0x80055078
+	.data       start:0x800B80D0 end:0x800B80F8
+	.bss        start:0x80126BF0 end:0x80126C78
 
 game/ANTWorldEntityAnimated.cpp:
 	.vmtext     start:0x7F0848B4 end:0x7F086C64

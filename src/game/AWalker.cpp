@@ -99,8 +99,8 @@ AWalker::AWalker()
     TVector4 oColour(0.4f, 1.2f, 0.4f, 1.0f);
     static_cast<ANTCharEntity *>(this)->Unk7F082B04(oColour);
 
-    T2GenericSList::Node *pNode = static_cast<ANTCharEntity *>(this)->m_oRoot.Next();
-    T2GenericSList::Node *pEnd = &static_cast<ANTCharEntity *>(this)->m_oRoot;
+    T2GenericSList::Node *pNode = static_cast<ANTCharEntity *>(this)->m_oComponentList.m_oRoot.Next();
+    T2GenericSList::Node *pEnd = &static_cast<ANTCharEntity *>(this)->m_oComponentList.m_oRoot;
     AAIPathFinder *pFinder = TNULL;
     while (pNode != pEnd) {
         pFinder = static_cast<AAIPathFinder *>(static_cast<ANTEntityComponent *>(pNode));
@@ -116,7 +116,7 @@ AWalker::AWalker()
     m_iUnk180 = g_pUnk80195B1C->m_pUnk4->m_fUnk04;
     static_cast<ANTCharEntity *>(this)->m_iUnk164 = 5;
 
-    pNode = static_cast<ANTCharEntity *>(this)->m_oRoot.Next();
+    pNode = static_cast<ANTCharEntity *>(this)->m_oComponentList.m_oRoot.Next();
     AMotorComponent *pMotor = TNULL;
     while (pNode != pEnd) {
         pMotor = static_cast<AMotorComponent *>(static_cast<ANTEntityComponent *>(pNode));
@@ -215,8 +215,8 @@ void AWalker::Unk7F082B5C(TFLOAT a_fDeltaTime)
             pShield->Unk7F1F7BE0();
         pEffect->Unk7F1E3988();
 
-        T2GenericSList::Node *pNode = pChar->m_oRoot.Next();
-        T2GenericSList::Node *pEnd = &pChar->m_oRoot;
+        T2GenericSList::Node *pNode = pChar->m_oComponentList.m_oRoot.Next();
+        T2GenericSList::Node *pEnd = &pChar->m_oComponentList.m_oRoot;
         AWalkerSchedule *pSchedule = TNULL;
         while (pNode != pEnd) {
             pSchedule = static_cast<AWalkerSchedule *>(static_cast<ANTEntityComponent *>(pNode));
@@ -380,7 +380,7 @@ AWalkerBehaviour *AWalker::Unk7F079730()
 
     pBehaviour->Unk10(pChar);
     pBehaviour->m_pUnk0C = pChar;
-    pBehaviour->InsertAfter(&pChar->m_oRoot);
+    pBehaviour->InsertAfter(&pChar->m_oComponentList.m_oRoot);
     pChar->m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
@@ -392,7 +392,7 @@ void AWalker::Unk7F0797A4()
 
     pSchedule->Unk10(pChar);
     pSchedule->m_pUnk0C = pChar;
-    pSchedule->InsertAfter(&pChar->m_oRoot);
+    pSchedule->InsertAfter(&pChar->m_oComponentList.m_oRoot);
     pChar->m_oComponents.Unk7F074AB4(pSchedule);
 }
 
@@ -737,8 +737,8 @@ void AWalker::Unk7F084690()
 void AWalker::Unk7F0BCCC0(TINT a_iUnk)
 {
     AEnemyBoss::Unk7F0BCCC0(a_iUnk);
-    T2GenericSList::Node *pNode = static_cast<ANTCharEntity *>(this)->m_oRoot.Next();
-    T2GenericSList::Node *pEnd = &static_cast<ANTCharEntity *>(this)->m_oRoot;
+    T2GenericSList::Node *pNode = static_cast<ANTCharEntity *>(this)->m_oComponentList.m_oRoot.Next();
+    T2GenericSList::Node *pEnd = &static_cast<ANTCharEntity *>(this)->m_oComponentList.m_oRoot;
     AWalkerSchedule *pSchedule = TNULL;
     while (pNode != pEnd) {
         pSchedule = static_cast<AWalkerSchedule *>(static_cast<ANTEntityComponent *>(pNode));

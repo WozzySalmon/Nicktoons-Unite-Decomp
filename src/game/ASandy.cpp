@@ -129,7 +129,7 @@ void *ASandy::Unk7F079730()
         static_cast<ASandyBehaviourEscort *>(ASandyBehaviourEscort::ms_oClass.CreateObject());
     pBehaviour->Unk10(this);
     pBehaviour->m_pUnk0C = this;
-    pBehaviour->InsertAfter(&m_oRoot);
+    pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
@@ -140,7 +140,7 @@ void ASandy::Unk7F0797A4()
         static_cast<ASanyEscortSchedule *>(ASanyEscortSchedule::ms_oClass.CreateObject());
     pSchedule->Unk10(this);
     pSchedule->m_pUnk0C = this;
-    pSchedule->InsertAfter(&m_oRoot);
+    pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pSchedule);
 }
 

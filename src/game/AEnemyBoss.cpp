@@ -117,12 +117,12 @@ void AEnemyBoss::Unk7F0C3B14(TUnk7F01C4FC *a_pElement)
 void AEnemyBoss::Unk7F083414(void *a_pUnk, TINT a_iCount)
 {
     ANTWorldEntity *p = this;
-    void *pZero = TNULL;
+    TINT iZero = 0;
     AEnemy::Unk7F083414(a_pUnk, a_iCount);
-    void *pUnk = p->m_pUnkCC;
-    if (pZero != pUnk)
-        p->Unk7F084790(pUnk, 0);
-    p->m_pUnkCC = pZero;
+    TINT iUnk = p->m_iUnkCC;
+    if (iZero != iUnk)
+        p->Unk7F084790((void *)iUnk, 0);
+    p->m_iUnkCC = iZero;
 }
 
 void AEnemyBoss::Unk7F0C3BC8(TINT a_iUnk, TINT a_iRange)

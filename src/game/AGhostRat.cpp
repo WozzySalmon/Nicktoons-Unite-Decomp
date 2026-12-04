@@ -112,7 +112,7 @@ AGhostRatBehaviour *AGhostRat::Unk7F079730()
 
     pBehaviour->Unk10(pChar);
     pBehaviour->m_pUnk0C = pChar;
-    pBehaviour->InsertAfter(&m_oRoot);
+    pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
     pChar->m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
@@ -125,7 +125,7 @@ void AGhostRat::Unk7F0797A4()
 
     pSchedule->Unk10(pChar);
     pSchedule->m_pUnk0C = pChar;
-    pSchedule->InsertAfter(&m_oRoot);
+    pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     // The six component pointers start at m_pMotor (TUnk7F074AB4.h).
     pChar->m_oComponents.Unk7F074AB4(pSchedule);
 }

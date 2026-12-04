@@ -339,14 +339,11 @@ ACalamitousTurret *ACalamitous::Unk7F11A3B0(TINT a_iUnk)
 
 void ACalamitous::Unk7F11A3C0(TINT a_iUnk)
 {
-    // The entity's words at 0x3C and 0x40 hold object pointers here, but
-    // APropStamper reads 0x3C as a type number (1 or 2). ANTWorldEntity.h
-    // keeps an int and a byte array there until the fields are understood,
-    // so this function casts.
-    TUnk7F11A3C0Node *pNode = (TUnk7F11A3C0Node *)m_iUnk3C;
+    // The entity's two markers (0x3C, 0x40); kind 5 is this unit's node.
+    TUnk7F11A3C0Node *pNode = (TUnk7F11A3C0Node *)m_pMarker;
     if (pNode && pNode->m_iUnk20 == 5)
         pNode->Unk9(a_iUnk);
-    pNode = *(TUnk7F11A3C0Node **)m_aUnk40;
+    pNode = (TUnk7F11A3C0Node *)m_pMarker2;
     if (pNode && pNode->m_iUnk20 == 5)
         pNode->Unk9(a_iUnk);
 }
@@ -368,7 +365,6 @@ TINT ACalamitous::Unk7F0C0840()
 void Unk7F1EA844(void *a_pOut) __asm__("Unk7F1EA844__12TUnk7F1E939C");
 // The sign of a_fValue (-1, 0 or 1).
 TFLOAT Unk7F28FCE8(TFLOAT a_fValue) __asm__("fn_7F28FCE8");
-void *Unk7F0835F0(TPooledString8 **a_ppString) __asm__("fn_7F0835F0");
 
 void ACalamitous::Unk7F117F2C()
 {
@@ -567,7 +563,7 @@ void *ACalamitous::Unk7F079730()
     ACalamitousBehaviour *pBehaviour = (ACalamitousBehaviour *)ACalamitousBehaviour::ms_oClass.CreateObject();
     pBehaviour->Unk10(static_cast<ANTCharEntity *>(this));
     pBehaviour->m_pUnk0C = static_cast<ANTCharEntity *>(this);
-    pBehaviour->InsertAfter(&m_oRoot);
+    pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
@@ -577,7 +573,7 @@ void ACalamitous::Unk7F0797A4()
     ACalamitousSchedule *pSchedule = (ACalamitousSchedule *)ACalamitousSchedule::ms_oClass.CreateObject();
     pSchedule->Unk10(static_cast<ANTCharEntity *>(this));
     pSchedule->m_pUnk0C = static_cast<ANTCharEntity *>(this);
-    pSchedule->InsertAfter(&m_oRoot);
+    pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pSchedule);
 }
 
@@ -1408,8 +1404,8 @@ TBOOL ACalamitous::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             Unk7F08461C(1);
             m_iUnk30 = 0;
             TINT i = 0;
-            T2SList<ANTEntityComponent>::Iterator end = &m_oRoot;
-            for (T2SList<ANTEntityComponent>::Iterator it = m_oRoot.Next(); it != end; it++) {
+            T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
+            for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
                 m_pUnk2C->m_oUnk50.SetBit(i, it->m_iUnk10);
                 it->SetUnk10(0);
                 i++;
@@ -1420,8 +1416,8 @@ TBOOL ACalamitous::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     } else if (FindComponent<AActorComponent>()->m_iUnk10 != 0) {
         m_iUnk30 = 0;
         TINT i = 0;
-        T2SList<ANTEntityComponent>::Iterator end = &m_oRoot;
-        for (T2SList<ANTEntityComponent>::Iterator it = m_oRoot.Next(); it != end; it++) {
+        T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
+        for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
             it->SetUnk10(m_pUnk2C->m_oUnk50.IsBitSet(i));
             i++;
         }

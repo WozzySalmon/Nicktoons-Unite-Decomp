@@ -26,8 +26,6 @@ public:
     // (AZombieBase::CreateTObject).
     TSTRIPPED ANTCharEntity();
     ANTCharEntity(const TPString8 &a_rName) __asm__("fn_7F078DE0");
-    // Rotates (0, 0, 1) by the entity's rotation and returns it (fn_7F084050).
-    TVector4 Unk7F084050() const __asm__("fn_7F084050");
     // Ignores its receiver and reads a float from lbl_80195B1C's object.
     TFLOAT Unk7F1074C4() const __asm__("fn_7F1074C4");
     // fn_7F080240 copies this character's vector at 0x2D0 into slot 14 and
@@ -148,8 +146,6 @@ public:
     void Unk7F0794EC() __asm__("fn_7F0794EC");
     void Unk7F079564() __asm__("fn_7F079564");
     void Unk7F07A5C4(TINT a_iUnk) __asm__("fn_7F07A5C4");
-    // Called by AGiantClam's constructor before its other components.
-    void Unk7F082720() __asm__("fn_7F082720");
     void Unk7F07B1D0() __asm__("fn_7F07B1D0");
     void Unk7F07F624() __asm__("fn_7F07F624");
     // The state at 0x174 (the player characters' weapon). Read through the

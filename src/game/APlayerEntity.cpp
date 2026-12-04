@@ -929,7 +929,7 @@ void *APlayerEntity::Unk7F079814()
     AGndMotorComponent *pMotor = (AGndMotorComponent *)AGndMotorComponent::ms_oClass.CreateObject();
     pMotor->Unk10(this);
     pMotor->m_pUnk0C = this;
-    pMotor->InsertAfter(&m_oRoot);
+    pMotor->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pMotor);
     m_oComponents.m_pMotor->Unk19(7.0f);
     return FindComponent<AMotorComponent>();

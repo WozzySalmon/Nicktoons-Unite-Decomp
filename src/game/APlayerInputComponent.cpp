@@ -62,7 +62,7 @@ void APlayerInputComponent::Unk6()
 {
 }
 
-void APlayerInputComponent::Unk7()
+void APlayerInputComponent::Unk7(TBOOL a_bVisible)
 {
 }
 

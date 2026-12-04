@@ -14,7 +14,6 @@ public:
     AActorHarvesterSuck();
     virtual ~AActorHarvesterSuck();
 
-    TVector4 Unk7F084050() __asm__("fn_7F084050");
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F08461C(TINT a_iUnk); // slot 18

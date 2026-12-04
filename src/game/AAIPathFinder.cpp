@@ -174,7 +174,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
                         bMoveSameWay = 1;
                     }
                 }
-                if (bMoveSameWay || Unk7F1BE650(a_rvStart, a_rvGoal, pObstruction->m_pUnk34)) {
+                if (bMoveSameWay || Unk7F1BE650(a_rvStart, a_rvGoal, m_pProbe->m_oObstruction.m_pObject->m_pUnk34)) {
                     TVector4 vGoalCopy = a_rvGoal;
                     iResult = m_pProbe->CheckGroundMove(vStart, vGoalCopy, 2);
                     if (!IsBlocked(iResult)) {

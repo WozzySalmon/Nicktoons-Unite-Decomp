@@ -87,7 +87,7 @@ TObject *AJellyFish::Unk7F0D3C04()
     AJellyFishBehaviour *pBehaviour = (AJellyFishBehaviour *)AJellyFishBehaviour::ms_oClass.CreateObject();
     pBehaviour->Unk10(this);
     pBehaviour->m_pUnk0C = this;
-    pBehaviour->InsertAfter(&m_oRoot);
+    pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
@@ -97,7 +97,7 @@ void AJellyFish::Unk7F0D3C78()
     AJellyFishSchedule *pSchedule = (AJellyFishSchedule *)AJellyFishSchedule::ms_oClass.CreateObject();
     pSchedule->Unk10(this);
     pSchedule->m_pUnk0C = this;
-    pSchedule->InsertAfter(&m_oRoot);
+    pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pSchedule);
 }
 
@@ -106,7 +106,7 @@ void AJellyFish::Unk7F0D3CE8()
     AStaticMotor *pMotor = (AStaticMotor *)AStaticMotor::ms_oClass.CreateObject();
     pMotor->Unk10(this);
     pMotor->m_pUnk0C = this;
-    pMotor->InsertAfter(&m_oRoot);
+    pMotor->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pMotor);
 }
 
@@ -115,13 +115,13 @@ void AJellyFish::Unk7F0D3D58()
     AAINavigator *pNavigator = (AAINavigator *)AAINavigator::ms_oClass.CreateObject();
     pNavigator->Unk10(this);
     pNavigator->m_pUnk0C = this;
-    pNavigator->InsertAfter(&m_oRoot);
+    pNavigator->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pNavigator);
 }
 
 void AJellyFish::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    if (m_pUnkCC != TNULL)
+    if (m_iUnkCC != 0)
         return;
 
     AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);

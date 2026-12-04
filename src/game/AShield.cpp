@@ -226,7 +226,7 @@ void AShield::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 void AShield::Unk7F1ED048()
 {
-    if (m_pUnk160->m_pUnkCC == (void *)2) {
+    if (m_pUnk160->m_iUnkCC == 2) {
         Unk7F1ECCA4(0);
     } else if (m_iUnk15C == 1) {
         Unk7F1ECCA4(1);

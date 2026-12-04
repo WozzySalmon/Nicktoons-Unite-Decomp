@@ -759,7 +759,7 @@ void AAINetwork::Unk7F1AFD24()
     AAIMoveProbe *pProbe = (AAIMoveProbe *)AAIMoveProbe::ms_oClass.CreateObject();
     pProbe->Unk10(pEntity);
     pProbe->m_pUnk0C = pEntity;
-    pProbe->InsertAfter(&pEntity->m_oRoot);
+    pProbe->InsertAfter(&pEntity->m_oComponentList.m_oRoot);
     pEntity->m_oComponents.Unk7F074AB4(pProbe);
     pEntity->m_iUnk24 = 0x41;
 

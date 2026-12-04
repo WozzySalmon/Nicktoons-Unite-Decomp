@@ -331,7 +331,7 @@ AVladBehaviour *AVlad::Unk7F079730()
     AVladBehaviour *pBehaviour = (AVladBehaviour *)AVladBehaviour::ms_oClass.CreateObject();
     pBehaviour->Unk10(pChar);
     pBehaviour->m_pUnk0C = pChar;
-    pBehaviour->InsertAfter(&m_oRoot);
+    pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     pChar->m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
@@ -342,7 +342,7 @@ void AVlad::Unk7F0797A4()
     AVladSchedule *pSchedule = (AVladSchedule *)AVladSchedule::ms_oClass.CreateObject();
     pSchedule->Unk10(pChar);
     pSchedule->m_pUnk0C = pChar;
-    pSchedule->InsertAfter(&m_oRoot);
+    pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     pChar->m_oComponents.Unk7F074AB4(pSchedule);
 }
 

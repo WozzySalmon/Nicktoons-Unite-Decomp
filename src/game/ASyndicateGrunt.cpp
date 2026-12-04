@@ -197,7 +197,7 @@ TUnk7F0C8CD0::TUnk7F0C8CD0(ANTEntityManager *a_pManager)
         ANTWorldEntity *pPropEntity = &static_cast<ANTWorldEntity &>(*static_cast<TObject *>(pProp));
         pPropEntity->Unk7F0823C4(TFALSE);
         pPropEntity->m_pUnk38->m_iUnk00 = 0;
-        pPropEntity->m_iUnk3C = 0;
+        pPropEntity->m_pMarker = TNULL;
         a_pThis->m_aiFlags[i] = 1;
     }
     a_pThis->m_iUnk58 = ARandom::ms_pSingleton->m_oRandom.GetInt(9);
@@ -285,7 +285,7 @@ void *ASyndicateGrunt::Unk7F079730()
         ASyndicateGruntBehaviour::ms_oClass.CreateObject();
     pBehaviour->Unk10(static_cast<ANTWorldEntity *>(this));
     pBehaviour->m_pUnk0C = static_cast<ANTWorldEntity *>(this);
-    pBehaviour->GetListNode()->InsertAfter(&static_cast<ANTWorldEntity *>(this)->m_oRoot);
+    pBehaviour->GetListNode()->InsertAfter(&static_cast<ANTWorldEntity *>(this)->m_oComponentList.m_oRoot);
     ((TUnk7F074AC0 *)&(static_cast<ANTWorldEntity *>(this)->m_oComponents.m_pMotor))->Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
@@ -296,7 +296,7 @@ void ASyndicateGrunt::Unk7F0797A4()
         ASyndicateGruntSchedule::ms_oClass.CreateObject();
     pSchedule->Unk10(static_cast<ANTWorldEntity *>(this));
     pSchedule->m_pUnk0C = static_cast<ANTWorldEntity *>(this);
-    pSchedule->GetListNode()->InsertAfter(&static_cast<ANTWorldEntity *>(this)->m_oRoot);
+    pSchedule->GetListNode()->InsertAfter(&static_cast<ANTWorldEntity *>(this)->m_oComponentList.m_oRoot);
     ((TUnk7F074AC0 *)&(static_cast<ANTWorldEntity *>(this)->m_oComponents.m_pMotor))->Unk7F074AB4(pSchedule);
 }
 
@@ -573,8 +573,8 @@ void ASyndicateGrunt::Unk7F0C9760()
         // The original reads the component list at +0x28 of the pointer at
         // 0x2B8 without adjusting it.
         ANTWorldEntity *pRoot = (ANTWorldEntity *)(void *)pEntity->m_pUnk2B8;
-        T2SList<ANTEntityComponent>::Iterator end(&pRoot->m_oRoot);
-        for (T2SList<ANTEntityComponent>::Iterator it = pRoot->m_oRoot.Next();
+        T2SList<ANTEntityComponent>::Iterator end(&pRoot->m_oComponentList.m_oRoot);
+        for (T2SList<ANTEntityComponent>::Iterator it = pRoot->m_oComponentList.m_oRoot.Next();
              it != end; it++) {
             if (it->GetClass()->IsA(&AAIBehaviour::ms_oClass)) {
                 pBehaviour = (AAIBehaviour *)((ANTEntityComponent *)it);

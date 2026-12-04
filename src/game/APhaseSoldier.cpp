@@ -102,7 +102,7 @@ APhaseSoldierBehaviour *APhaseSoldier::Unk7F079730()
     APhaseSoldierBehaviour *pBehaviour = (APhaseSoldierBehaviour *)APhaseSoldierBehaviour::ms_oClass.CreateObject();
     pBehaviour->Unk10(static_cast<ANTCharEntity *>(this));
     pBehaviour->m_pUnk0C = static_cast<ANTCharEntity *>(this);
-    pBehaviour->InsertAfter(&this->m_oRoot);
+    pBehaviour->InsertAfter(&this->m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
@@ -112,7 +112,7 @@ void APhaseSoldier::Unk7F0797A4()
     APhaseSoldierSchedule *pSchedule = (APhaseSoldierSchedule *)APhaseSoldierSchedule::ms_oClass.CreateObject();
     pSchedule->Unk10(static_cast<ANTCharEntity *>(this));
     pSchedule->m_pUnk0C = static_cast<ANTCharEntity *>(this);
-    pSchedule->InsertAfter(&this->m_oRoot);
+    pSchedule->InsertAfter(&this->m_oComponentList.m_oRoot);
     m_oComponents.Unk7F074AB4(pSchedule);
 }
 

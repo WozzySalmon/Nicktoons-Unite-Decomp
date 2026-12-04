@@ -1,5 +1,6 @@
 // Unit 0x7F138780-0x7F139F50: APropStamper (constructor, setup, sound, collision, stamper logic).
 #include <new>
+#include "game/TUnk7F068444.h"
 #include "game/APropStamper.h"
 #include "game/TUnk7F069E78.h"
 #include "game/TUnk801958E8.h"
@@ -203,7 +204,7 @@ TINT APropStamper::Unk7F139284(const char *a_pName)
 
 void APropStamper::Unk7F1392E8(TFLOAT a_fDeltaTime)
 {
-    if (m_pUnkCC != TNULL) {
+    if (m_iUnkCC != 0) {
         if (!(m_fUnk230 >= 1.0f)) {
             m_fUnk230 += a_fDeltaTime;
             return;
@@ -324,7 +325,7 @@ void APropStamper::Unk7F139444()
     TINT i = 0;
     while (i < m_oUnk1D0.m_oStack18.Unk7F139BF8()) {
         void **pEntry = m_oUnk1D0.m_oStack18.Unk7F139C04(i);
-        ANTWorldEntity *pEnt2 = *(ANTWorldEntity **)*(void **)pEntry;
+        TUnk7F068444 *pEnt2 = *(TUnk7F068444 **)*(void **)pEntry;
         if (pEnt2) {
             if (((TUINT32)pEnt2->m_iUnk3C - 1) <= 1U) {
                 ANTWorldEntity *pKey = (ANTWorldEntity *)((TUINT8 *)pEnt2->m_pUnk34 - 0x18);

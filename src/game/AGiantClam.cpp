@@ -77,7 +77,7 @@ AStaticMotor *AGiantClam::Unk7F0DFD04()
     AStaticMotor *pMotor = (AStaticMotor *)AStaticMotor::ms_oClass.CreateObject();
     pMotor->Unk10(pOwner);
     pMotor->m_pUnk0C = pOwner;
-    pMotor->InsertAfter(&pThis->m_oRoot);
+    pMotor->InsertAfter(&pThis->m_oComponentList.m_oRoot);
     static_cast<ANTWorldEntity &>(*this).m_oComponents.Unk7F074AB4(pMotor);
     return pMotor;
 }
@@ -108,9 +108,9 @@ void AGiantClam::Unk7F082B5C(TFLOAT a_fDeltaTime)
             }
         } else {
             for (T2SList<ANTEntityComponent>::Iterator it =
-                     static_cast<ANTWorldEntity *>(m_pUnk430->m_pUnk2B8)->m_oRoot.Next();
+                     static_cast<ANTWorldEntity *>(m_pUnk430->m_pUnk2B8)->m_oComponentList.m_oRoot.Next();
                  it != T2SList<ANTEntityComponent>::Iterator(
-                     &static_cast<ANTWorldEntity *>(m_pUnk430->m_pUnk2B8)->m_oRoot);
+                     &static_cast<ANTWorldEntity *>(m_pUnk430->m_pUnk2B8)->m_oComponentList.m_oRoot);
                  it++) {
                 if (it->GetClass()->IsA(&AAISchedule::ms_oClass) == 1) {
                     ((AAISchedule *)(ANTEntityComponent *)it)->SetUnk10(0);
@@ -151,7 +151,7 @@ void *AGiantClam::Unk7F079730()
     ANTEntityComponent *p = (ANTEntityComponent *)AGiantClamBehaviour::ms_oClass.CreateObject();
     p->Unk10(pOwner);
     p->m_pUnk0C = pOwner;
-    p->InsertAfter(&pThis->m_oRoot);
+    p->InsertAfter(&pThis->m_oComponentList.m_oRoot);
     static_cast<ANTWorldEntity &>(*this).m_oComponents.Unk7F074AB4(p);
     return p;
 }
@@ -163,7 +163,7 @@ void AGiantClam::Unk7F0797A4()
     ANTEntityComponent *p = (ANTEntityComponent *)AGiantClamSchedule::ms_oClass.CreateObject();
     p->Unk10(pOwner);
     p->m_pUnk0C = pOwner;
-    p->InsertAfter(&pThis->m_oRoot);
+    p->InsertAfter(&pThis->m_oComponentList.m_oRoot);
     static_cast<ANTWorldEntity &>(*this).m_oComponents.Unk7F074AB4(p);
 }
 
@@ -181,8 +181,8 @@ void AGiantClam::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2
         ANTEntityComponent *pComp = (ANTEntityComponent *)&a_rObject;
         pComp->Unk10(pComp->m_pUnk0C);
         pComp->GetClass()->IsA(&ANTCharEntity::ms_oClass);
-        for (T2SList<ANTEntityComponent>::Iterator it = m_oRoot.Next();
-             it != T2SList<ANTEntityComponent>::Iterator(&m_oRoot); it++) {
+        for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next();
+             it != T2SList<ANTEntityComponent>::Iterator(&m_oComponentList.m_oRoot); it++) {
             if (it->GetClass()->IsA(&AGiantClamSchedule::ms_oClass) == 1) {
                 ((AAISchedule *)(ANTEntityComponent *)it)->SetUnk10(0x3E);
                 break;
@@ -231,9 +231,9 @@ void AGiantClam::Unk7F0E088C(ANTCharEntity *a_pTarget)
                 TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFDFC(a_pTarget, 0);
             } else {
                 for (T2SList<ANTEntityComponent>::Iterator it =
-                     static_cast<ANTWorldEntity &>(*a_pTarget).m_oRoot.Next();
+                     static_cast<ANTWorldEntity &>(*a_pTarget).m_oComponentList.m_oRoot.Next();
                      it != T2SList<ANTEntityComponent>::Iterator(
-                         &static_cast<ANTWorldEntity &>(*a_pTarget).m_oRoot);
+                         &static_cast<ANTWorldEntity &>(*a_pTarget).m_oComponentList.m_oRoot);
                      it++) {
                     if (it->GetClass()->IsA(&AAISchedule::ms_oClass) == 1) {
                         ((AAISchedule *)(ANTEntityComponent *)it)->SetUnk10(0);

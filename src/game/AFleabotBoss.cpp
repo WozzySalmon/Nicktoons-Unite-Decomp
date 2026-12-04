@@ -42,10 +42,7 @@
 #include "toshi/TRandom.h"
 
 // Pooled strings held in other units.
-void Unk7F082C48(TVector4 *a_pOut, ANTWorldEntity *a_pEntity) __asm__("fn_7F082C48");
-void Unk7F0843B0(void *a_pOut, void *a_pUnk1, TPString8Static *a_pName, void *a_pOwner) __asm__("fn_7F0843B0");
 
-extern void *lbl_80126C60 __asm__("lbl_80126C60");
 
 extern TPString8 lbl_80196BE0 __asm__("lbl_80196BE0");
 extern TPString8 lbl_80196FD0 __asm__("lbl_80196FD0");
@@ -365,7 +362,7 @@ void AFleabotBoss::Unk7F10036C(TFLOAT a_fDeltaTime)
             return;
         }
         if (!(m_fUnk448 >= (TFLOAT)((ANTCharEntity *)this)->m_iUnk180) && m_iUnk41C != 0) {
-            static_cast<ANTWorldEntity *>(this)->Unk7F084790(static_cast<ANTWorldEntity *>(this)->m_pUnkCC, 1);
+            static_cast<ANTWorldEntity *>(this)->Unk7F084790((void *)static_cast<ANTWorldEntity *>(this)->m_iUnkCC, 1);
             m_fUnk448 = pTuning->m_fUnk70 / (pTuning->m_fUnk74 * (TFLOAT)((ANTCharEntity *)this)->m_iUnk17C);
         }
         return;
@@ -519,7 +516,7 @@ void *AFleabotBoss::Unk7F079730()
         (AFleabotBossBehaviour *)AFleabotBossBehaviour::ms_oClass.CreateObject();
     pBehaviour->Unk10(pOwner);
     pBehaviour->m_pUnk0C = pOwner;
-    pBehaviour->InsertAfter(&m_oRoot);
+    pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     pOwner->m_oComponents.Unk7F074AB4(pBehaviour);
     return pBehaviour;
 }
@@ -530,7 +527,7 @@ void AFleabotBoss::Unk7F0797A4()
         (AFleabotBossSchedule *)AFleabotBossSchedule::ms_oClass.CreateObject();
     pSchedule->Unk10(pOwner);
     pSchedule->m_pUnk0C = pOwner;
-    pSchedule->InsertAfter(&m_oRoot);
+    pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     pOwner->m_oComponents.Unk7F074AB4(pSchedule);
 }
 void AFleabotBoss::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
@@ -610,7 +607,7 @@ void AFleabotBoss::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk
     }
     if (a_pFrame->m_strName == lbl_80197220) {
         ANTCharEntity *pChar = this;
-        ANTWorldEntity *pTarget = (ANTWorldEntity *)((ANTWorldEntity *)((TUnk7F074AC0 *)pChar->m_oComponents.m_pSteer)->m_pMotor)->Unk7F083358();
+        ANTWorldEntity *pTarget = (ANTWorldEntity *)pChar->m_oComponents.m_pUnk14->Unk7F1B9338();
         if (!pTarget) {
             Unk7F101F50();
             return;
@@ -795,8 +792,7 @@ void AFleabotBoss::Unk7F0BCCC0(TINT a_iUnk)
     if (a_iUnk != 0) {
         if (ANTWorldEntity::Unk7F0835F0(s_strFleaBotBoss.m_oString) == TNULL) {
             ANTWorldEntity *pEntity = this;
-            void *pOwner = pEntity;
-            Unk7F0843B0(&pOwner, &lbl_80126C60, &s_strFleaBotBoss, &pOwner);
+            ANTWorldEntity::ms_oNameMap.Insert(s_strFleaBotBoss.m_oString, pEntity);
         }
         Unk7F100590(2);
         AFleabotBossSchedule *pSchedule = ((ANTWorldEntity *)this)->FindComponent<AFleabotBossSchedule>();

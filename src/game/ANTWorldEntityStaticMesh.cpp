@@ -16,7 +16,7 @@
 TDEFINE_CLASS(ANTWorldEntityStaticMesh, ANTWorldEntity, 0x10000, 16);
 
 ANTWorldEntityStaticMesh::ANTWorldEntityStaticMesh()
-    : m_oUnkD0(&m_vRotation, &m_vTranslation)
+    : m_oUnkD0(&m_qRotation, &m_vTranslation)
 {
 }
 
@@ -27,7 +27,7 @@ ANTWorldEntityStaticMesh::~ANTWorldEntityStaticMesh()
 }
 
 ANTWorldEntityStaticMesh::ANTWorldEntityStaticMesh(const TPString8 &a_rName)
-    : m_oUnkD0(&m_vRotation, &m_vTranslation)
+    : m_oUnkD0(&m_qRotation, &m_vTranslation)
 {
     TUnk80195870 *pManager = TUnk80195870::ms_pSingleton;
     const TString8 *pName = a_rName.m_pPtr ? &a_rName.m_pPtr->m_oString : &TPString8::ms_sEmpty;
@@ -118,9 +118,9 @@ void ANTWorldEntityStaticMesh::Unk7F083414(void *a_pUnk, TINT a_iCount)
             iState = 1;
     }
 
-    if ((void *)iState != m_pUnkCC)
+    if (iState != m_iUnkCC)
         Unk7F084790((void *)iState, iCount);
-    m_pUnkCC = (void *)iState;
+    m_iUnkCC = iState;
 
     if (pMesh->m_iUnk24 != 0) {
         if (!bInside)

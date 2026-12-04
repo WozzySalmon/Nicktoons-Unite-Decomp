@@ -200,7 +200,7 @@ void APropGeneratorMain::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 
 void APropGeneratorMain::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    if (m_pUnkCC == (void *)2)
+    if (m_iUnkCC == 2)
         return;
     AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
     TFLOAT fScale;
