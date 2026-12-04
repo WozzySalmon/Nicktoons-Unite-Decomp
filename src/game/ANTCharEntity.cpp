@@ -43,6 +43,8 @@
 #include "game/AAISteer.h"
 #include "game/APlayerInputComponent.h"
 #include "game/ASSeq.h"
+#include "game/ASSeqController.h"
+#include "game/AParticleSystemGeneric.h"
 #include "game/ABarHudElement.h"
 #include "game/TUnk80195960.h"
 
@@ -1199,6 +1201,8 @@ void ANTCharEntity::Unk7F079A08()
 // storing it: a by-value setter.
 static inline void SetRespawn(ANTCharEntity *a_pChar, TVector4 a_vPosition) { a_pChar->m_vUnk2D0 = a_vPosition; }
 
+static inline void SetCentre(TUnk7F068444 *a_pCollision, TVector4 a_vCentre) { a_pCollision->m_vUnk10 = a_vCentre; }
+
 // Slot 11: the character's update.
 void ANTCharEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
@@ -1225,10 +1229,7 @@ void ANTCharEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (Unk7F080388())
         Unk7F079990(a_fDeltaTime);
     Unk7F07C86C(a_fDeltaTime);
-    {
-        TVector4 vCentre = Unk7F0847A8();
-        m_pUnk20->m_vUnk10 = vCentre;
-    }
+    SetCentre(m_pUnk20, Unk7F0847A8());
     Unk7F07BFF8(a_fDeltaTime);
     Unk7F07A364(a_fDeltaTime);
     if (m_iUnk188 == 1) {
@@ -1263,31 +1264,31 @@ void ANTCharEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
             const TVector4 *pCentre = pCamera->Unk7F073004();
             TFLOAT fRadius = pCamera->Unk7F07300C();
             TFLOAT fOld = TVector4::DistanceXZ(*pCentre, vOld);
-            TFLOAT fNew = TVector4::DistanceXZ(*pCentre, m_vTranslation);
+            TFLOAT fNew = TVector4::DistanceXZ(*pCentre, GetTranslation());
             if (!(fOld >= fRadius)) {
                 if (!(fNew < fRadius)) {
-                    TVector4 vPosition(vOld.x, m_vTranslation.y, vOld.z, 1.0f);
+                    TVector4 vPosition(vOld.x, GetTranslation().y, vOld.z, 1.0f);
                     ANTWorldEntityAnimated::Unk7F084118(vPosition);
                 }
-                if (!(fRadius - TVector4::DistanceXZ(*pCentre, m_vTranslation) > 0.1f)) {
-                    TVector4 vDirection = m_vTranslation - *pCentre;
+                if (!(fRadius - TVector4::DistanceXZ(*pCentre, GetTranslation()) > 0.1f)) {
+                    TVector4 vDirection = GetTranslation() - *pCentre;
                     vDirection.NormaliseXZ();
                     pCamera->Unk7F0730D4(vDirection);
                 }
             } else {
                 if (!(fNew <= fOld)) {
-                    TVector4 vPosition(vOld.x, m_vTranslation.y, vOld.z, 1.0f);
+                    TVector4 vPosition(vOld.x, GetTranslation().y, vOld.z, 1.0f);
                     ANTWorldEntityAnimated::Unk7F084118(vPosition);
                 }
-                TVector4 vDirection = m_vTranslation - *pCentre;
+                TVector4 vDirection = GetTranslation() - *pCentre;
                 vDirection.NormaliseXZ();
                 pCamera->Unk7F0730D4(vDirection);
             }
         }
     }
-    TUnk7F074AB4 *pMotor = m_oComponents.m_pMotor;
+    TUnk7F074AB4 *pMotor = m_oComponents.GetMotor();
     if (pMotor->Unk15() && pMotor->Unk16()) {
-        if (m_oComponents.m_pMoveProbe->IsStandablePosition(Unk7F0847A8(), g_fUnk80195A9C, 0, 2.0f)) {
+        if (m_oComponents.GetMoveProbe()->IsStandablePosition(Unk7F0847A8(), g_fUnk80195A9C, 0, 2.0f)) {
             Unk7F0840F0(m_vUnk2D0);
             m_vUnk2D0.y -= 0.2f;
             if (m_iUnk2B4 != 0) {
@@ -2275,6 +2276,76 @@ void ANTCharEntity::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEn
             Unk7F079918(1);
         }
     }
+}
+
+// Slot 6, as ACrocker's and ACalamitous's: a scripted sequence takes
+// (a_iUnk1 != 0) or gives back control. It first drops the attachments and
+// particle effects, as ANTWorldEntityAnimated's does.
+TBOOL ANTCharEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+{
+    for (TINT i = 0; i < 2; i++) {
+        m_aAttachments[i].m_pEntity = TNULL;
+        m_aAttachments[i].m_iBone = -1;
+    }
+    m_iNumAttachments = 0;
+    for (TINT j = 0; j < 5; j++) {
+        if (m_aParticles[j].m_pSystem)
+            m_aParticles[j].m_pSystem->Unk7F22CF78();
+        m_aParticles[j].m_pSystem = TNULL;
+        m_aParticles[j].m_iBone = -1;
+    }
+    m_iNumParticles = 0;
+    if (a_iUnk1 != 0) {
+        if (FindComponent<AActorComponent>()->m_iUnk10 == 0) {
+            m_pUnk2C = ASSeqController::ms_pSingleton->Unk7F23BF28();
+            if (Unk7F084614())
+                m_ucUnkB8 |= 8;
+            else
+                m_ucUnkB8 &= ~8;
+            Unk7F084810(5, -1.0f);
+            m_pUnk2C->m_oUnk10 = Unk7F083F24();
+            m_pUnk2C->m_iUnk54 = m_iUnk24;
+            m_iUnk24 = 0x240;
+            Unk7F08461C(1);
+            m_iUnk30 = 0;
+            TINT i = 0;
+            T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
+            for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
+                m_pUnk2C->m_oUnk50.SetBit(i, it->m_iUnk10);
+                it->SetUnk10(0);
+                i++;
+            }
+            FindComponent<AGndMotorComponent>()->SetUnk10(1);
+            FindComponent<AActorComponent>()->SetUnk10(1);
+            return TTRUE;
+        }
+    } else if (FindComponent<AActorComponent>()->m_iUnk10 != 0) {
+        m_iUnk30 = 0;
+        TINT i = 0;
+        T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
+        for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
+            it->SetUnk10(m_pUnk2C->m_oUnk50.IsBitSet(i));
+            i++;
+        }
+        if (!ASSeqController::ms_pSingleton->Unk7F23B050(a_iUnk3, 0)) {
+            Unk7F083FF4(m_pUnk2C->m_oUnk10);
+            TVector4 vDirection = m_pUnk2C->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
+            vDirection.w = 1.0f;
+            Unk7F085164(vDirection);
+            m_oComponents.m_pMotor->Unk25(vDirection);
+            TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+            oModel->Unk7F05BD54(m_vTranslation, Unk7F084050());
+        }
+        m_pAnimD0->KillAllAnimations();
+        Unk7F084810(2, -1.0f);
+        FindComponent<AActorComponent>()->SetUnk10(0);
+        m_oComponents.GetNavigator()->Unk7F1BCC7C(1);
+        Unk7F08461C(TestUnkB8(8));
+        m_iUnk24 = m_pUnk2C->m_iUnk54;
+        ASSeqController::ms_pSingleton->Unk7F23BF64(m_pUnk2C);
+        return TTRUE;
+    }
+    return TFALSE;
 }
 
 TBOOL ANTCharEntity::Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk)

@@ -54,6 +54,7 @@ public:
     void Unk7F074AB4(TObject *a_pOwner);
     TBOOL Unk7F074B94(const TClass *a_pClass, TObject *a_pOwner, TObject *&a_rpOut);
 
+    TUnk7F074AB4 *GetMotor() const { return m_pMotor; }
     AAIMoveProbe *GetMoveProbe() const { return m_pMoveProbe; }
     AAINavigator *GetNavigator() const { return m_pNavigator; }
     APlayerBehaviour *GetBehaviour() const { return m_pBehaviour; }

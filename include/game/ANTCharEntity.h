@@ -37,7 +37,7 @@ public:
     virtual ~ANTCharEntity(); // slot 1
 
     virtual TBOOL Unk5(TINT a_iType, void *a_pInstruction); // slot 5
-    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) __asm__("fn_7F07CFD4"); // slot 6
+    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
     virtual TBOOL Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk) __asm__("fn_7F07D84C"); // slot 7
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F079B10"); // slot 11
     virtual void Unk7F082814(TBOOL a_bOn) __asm__("fn_7F07F7B4"); // slot 19
