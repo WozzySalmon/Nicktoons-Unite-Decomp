@@ -47,13 +47,23 @@ public:
     TINT m_iStep; // 0x78: 4 when the reset button was pressed
 };
 
-// 0x80 bytes.
+// Asks whether to format the card (when it is broken or from another
+// region) and formats it (0x80 bytes). TUnk7F24187C passes 1 as a_iUnk in
+// modes 2 to 4.
 class TUnk7F242B9C : public GCSaveLoadState {
 public:
-    TUnk7F242B9C(TINT a_iUnk) __asm__("fn_7F242B9C");
+    TUnk7F242B9C(TINT a_iUnk);
+    virtual ~TUnk7F242B9C();
+    virtual GCSaveLoadState *Unk27(TFLOAT a_fDeltaTime);
+    // Runs the format to its end.
+    virtual void Unk28();
 
-    TINT m_iStep;  // 0x78
-    TINT m_iUnk7C; // 0x7C
+    // Starts step a_iStep: 1 asks, 2 asks again, 3 formats, 4 says it
+    // failed.
+    void SetStep(TINT a_iStep);
+
+    TINT m_iStep;  // 0x78: 5 when the reset button was pressed
+    TINT m_iUnk7C; // 0x7C: 1: the result of a "no" is -3, else -7
 };
 
 // 0x80 bytes.

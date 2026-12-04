@@ -13672,3 +13672,17 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
 - The two choice switches are `if (m_iChoice == 0) break; switch ...`, and
   the result after a delete is an `if`/`else` store (see prodg_notes).
 - The destructor is the second function (defined after the constructor).
+
+## game/Unk7F242B9C.cpp (Matching): TUnk7F242B9C, the card format job
+
+- Asks (twice) whether to format the card, formats it (`fn_800347E0`) and
+  reports the result; in modes 5 and 6 a good format goes on to
+  TUnk7F243BF8(1). TUnk7F24187C makes it with 1 in modes 2 to 4 (a "no"
+  then gives -3 instead of -7).
+- "Mode is 3 or 4" and "mode is 5 or 6" are two compares each (`cmpwi 4;
+  beq; cmpwi 3; bne`): they go through the new inline `SaveLoadSKU::GetMode`
+  (a direct `m_iMode` read folds into one range test). GetMode is
+  `TSTRIPPED` in the class and defined `inline` after it, because
+  SaveLoadSKU.cpp (the class's key unit) would emit an out-of-line copy.
+- The mode-5/6 test is written `!= 6 && != 5` with the result-1 block first;
+  step 2's choice switch has `case 2` before `case 1`.

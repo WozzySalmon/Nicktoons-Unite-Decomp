@@ -48,6 +48,10 @@ public:
     // Unmounts the card if the callbacks said so.
     void Unk7F24168C();
     void SetTextVisible(TBOOL a_bVisible);
+    // (The jobs' "mode is 3 or 4" tests compare twice, which an inline
+    // getter gives; a direct read is folded into one range test. The
+    // out-of-line copy this unit emits was dead-stripped.)
+    TSTRIPPED TINT GetMode();
     void SetTextTime(TFLOAT a_fTime);
 
     // The memory-card callbacks: they ask for the card to be unmounted.
@@ -86,6 +90,11 @@ public:
 
 inline SaveLoadSKU::SaveLoadSKU() : m_pSaveData(TNULL)
 {
+}
+
+inline TINT SaveLoadSKU::GetMode()
+{
+    return m_iMode;
 }
 
 #endif
