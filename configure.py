@@ -605,7 +605,7 @@ config.libs = [
             Object(Matching, "game/ACrystalCentre.cpp"),
             Object(Matching, "game/ACrystalFire.cpp"),
             Object(Matching, "game/ADoodleBobSchedule.cpp"),
-            Object(NonMatching, "game/AGhostGeneric.cpp"),
+            Object(Matching, "game/AGhostGeneric.cpp"),
             Object(Matching, "game/AShieldDoomsday.cpp"),
             Object(Matching, "game/AShieldCalamitousCrocker.cpp"),
             Object(Matching, "game/AShieldCalamitousPlankton.cpp"),

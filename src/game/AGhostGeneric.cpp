@@ -23,18 +23,13 @@ AGhostGeneric::AGhostGeneric()
     Unk7F0D6570();
     Unk7F0D65B0();
 
-    {
-        TRef<AModelInstance> ref(((AAnimatableObject *)m_oListenerD4.m_pCaller)->GetModelInstance());
-        AModelInstance *pUnk = ref.Get();
-        TString8 sLocator("ch_r_locator");
-        m_iUnk404 = pUnk->Unk7F05C1C0(sLocator);
-    }
+    m_iUnk404 = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_r_locator"));
 
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
     m_pUnk400 = new AWeaponGhostMace();
-    m_pUnk400->Unk7F18BA14((ANTCharEntity *)this);
+    m_pUnk400->Unk7F18BA14(pChar);
 
-    TBOOL bUnk = (m_iUnk430 == 3) ? TFALSE : TTRUE;
-    m_pUnk400->Unk7F1940D4(bUnk);
+    m_pUnk400->Unk7F1940D4(m_iUnk430 != 3);
     this->AGhostGeneric::Unk7F084708();
 
     AModelInstance *pModel = m_pUnk400->Unk7F18B468();
@@ -48,11 +43,7 @@ AGhostGeneric::AGhostGeneric()
     m_iUnk414 = 1;
     m_iUnk410 = 0;
 
-    {
-        TRef<AModelInstance> ref(((AAnimatableObject *)m_oListenerD4.m_pCaller)->GetModelInstance());
-        AModelInstance *pUnk = ref.Get();
-        pUnk->Unk7F05D948(&AGhostGeneric::Unk7F0DF95C, this);
-    }
+    pChar->m_pAnimD0->GetModelRef()->Unk7F05D948(&AGhostGeneric::Unk7F0DF95C, this);
 }
 
 AGhostGeneric::~AGhostGeneric()
@@ -60,24 +51,23 @@ AGhostGeneric::~AGhostGeneric()
     delete m_pUnk400;
 }
 
+// The product comes back by value: the original copies it to a temporary
+// and then into mOut.
+static inline TMatrix44 Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_rcRight)
+{
+    TMatrix44 mResult;
+    mResult.Multiply(a_rcLeft, a_rcRight);
+    return mResult;
+}
+
 void AGhostGeneric::Unk7F084708()
 {
-    TMatrix44 mBone, mLocal, mMiddle, mOut, mResult;
+    TMatrix44 mBone, mLocal, mOut;
 
-    {
-        TRef<AModelInstance> ref(((AAnimatableObject *)m_oListenerD4.m_pCaller)->GetModelInstance());
-        AModelInstance *pUnk = ref.Get();
-        pUnk->Unk7F05C214(m_iUnk404, mBone);
-    }
-    {
-        TRef<AModelInstance> ref(((AAnimatableObject *)m_oListenerD4.m_pCaller)->GetModelInstance());
-        AModelInstance *pUnk = ref.Get();
-        pUnk->m_pUnk04->GetLocalMatrixImp(mLocal);
-    }
+    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->Unk7F05C214(m_iUnk404, mBone);
+    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->m_pUnk04->GetLocalMatrixImp(mLocal);
 
-    mResult.Multiply(mLocal, mBone);
-    mMiddle = mResult;
-    mOut = mMiddle;
+    mOut = Multiply(mLocal, mBone);
 
     m_pUnk400->Unk7F18B468()->Unk7F05BBDC(mOut);
 }
