@@ -9860,7 +9860,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
 - The six TViewport SKU hooks at 0x7F2B6120-0x7F2B66BC (`fn_7F2B6120`,
   `fn_7F2B6148`, `fn_7F2B614C`, `fn_7F2B6150`, `fn_7F2B66B8`, `fn_7F2B66BC`)
   are not part of this unit: they are in the separate unit
-  `game/Unk7F2B6120.cpp` (0x7F2B6120-0x7F2B66C0, no source yet). Their
+  `toshi/TViewport_GC.cpp` (was `game/Unk7F2B6120.cpp`, 0x7F2B6120-0x7F2B66C0). Their
   `__asm__` labels are in `include/toshi/TViewport.h` and their symbols are
   `fn_` names. `TUnk7F2B3F60::Update` keeps its label on slot 4 of that
   object's vtable (`fn_7F2B3FCC`), which `BeginSKU` calls.
@@ -13022,3 +13022,20 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   `"bad_alloc"`). `.data` 0x800B7F78 is `g_apszIOPModules`, the PS2
   version's IOP module names (`"SIO2MAN"` twice), which no code reads.
 - `{ TClass oClass(X::ms_oClass); }` ten times reuses one stack slot.
+
+## TViewport_GC (was Unk7F2B6120, NonMatching: 5 of 6 functions match)
+
+- `src/toshi/TViewport_GC.cpp`: TViewport's SKU hooks, as OpenBarnyard's
+  TViewport_DX8.cpp. BeginSKU (when EnableDefaultBeginRender is set) scales
+  the height by the video mode's efbHeight / xfbHeight (`lbl_800E8564` is
+  the GXRenderModeObj), clamps the box to 0..0x6AC, sets the GX viewport and
+  scissor, then clears: through the copy clear colour when the renderer's
+  `lbl_80196138` flag is set, otherwise by drawing a quad in the background
+  colour through the GX FIFO.
+- **BeginSKU (fn_7F2B6150) doesn't match:** 13 instructions at the start of
+  the FIFO writes are scheduled differently (the original loads 0.0f before
+  the three colour bytes). Tried: the colour before/after/between the
+  writes, inline vertex helpers, plain volatile pointers, a union pointer.
+- The unit's `.rodata` is 0x800B1908-0x800B1978 (`"bad_alloc"`, TRenderName's
+  `""`/`[ERROR]`, the two int-to-float constants, 0.0f, 1.0f and
+  -16777215.0f).

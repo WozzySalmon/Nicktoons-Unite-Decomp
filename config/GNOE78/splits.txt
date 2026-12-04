@@ -4476,7 +4476,7 @@ toshi/TVertexPoolResource.cpp:
 	.rodata     start:0x800B1838 end:0x800B1908
 	.bss        start:0x80133A00 end:0x80133A30
 
-game/Unk7F2B6120.cpp:
+toshi/TViewport_GC.cpp:
 	.vmtext     start:0x7F2B6120 end:0x7F2B66C0
 
 game/LexerT.cpp:

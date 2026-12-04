@@ -64,12 +64,13 @@ public:
     TViewport(TBOOL a_bFlag) __asm__("fn_7F2B1F6C");
     virtual ~TViewport();
 
-    virtual void Unk01() __asm__("fn_7F2B66BC");   // slot 1
+    virtual void Unk01();                           // slot 1
+    // Doesn't match yet (src/toshi/TViewport_GC.cpp).
     virtual void BeginSKU() __asm__("fn_7F2B6150"); // slot 2
-    virtual void EndSKU() __asm__("fn_7F2B66B8");   // slot 3
-    virtual void ChangeSKU(ChangeEvent *a_pEvent) __asm__("fn_7F2B614C"); // slot 4
-    virtual void Unk05() __asm__("fn_7F2B6120");   // slot 5
-    virtual void Unk06() __asm__("fn_7F2B6148");   // slot 6
+    virtual void EndSKU();                          // slot 3
+    virtual void ChangeSKU(ChangeEvent *a_pEvent);  // slot 4
+    virtual void Unk05();                           // slot 5
+    virtual void Unk06();                           // slot 6
 
     TFLOAT GetX() __asm__("fn_7F2B2504");
     TFLOAT GetY() __asm__("fn_7F2B2510");
