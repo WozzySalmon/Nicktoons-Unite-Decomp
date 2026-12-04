@@ -4,16 +4,16 @@
 #include "toshi/Defines.h"
 class TUnk7F1CE928;
 
-// Placeholder for the in-game menu state built by fn_7F1C9FA4 (0xA4 bytes)
+// Placeholder for AInGameMainMenuState (game/AInGameMainMenuState.h, 0xA4 bytes)
 // and the object at its 0x5C, which fn_7F1CE928 fills with a message. Only
 // the members these units need are declared.
 class TUnk7F1C9FA4 {
 public:
-    TUnk7F1C9FA4(TINT a_iUnk) __asm__("fn_7F1C9FA4");
+    TUnk7F1C9FA4(TINT a_iUnk) __asm__("__20AInGameMainMenuStatei");
     // The original takes the allocation in r3 and the menu type in r4
     // (AActorTokenMiniGame and ANickToonsWorldState both show this).
-    static TUnk7F1C9FA4 *Create(void *a_pMem, TINT a_iType) __asm__("fn_7F1C9FA4");
-    void Unk7F1CAAEC(TINT a_iUnk) __asm__("fn_7F1CAAEC");
+    static TUnk7F1C9FA4 *Create(void *a_pMem, TINT a_iType) __asm__("__20AInGameMainMenuStatei");
+    void Unk7F1CAAEC(TINT a_iUnk) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
     TUINT8 m_aUnk00[0x5C];
     TUnk7F1CE928 *m_pUnk5C; // 0x5C
     TUINT8 m_aUnk60[0xA4 - 0x60]; // the rest of the 0xA4-byte state

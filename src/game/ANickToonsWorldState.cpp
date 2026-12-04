@@ -59,7 +59,7 @@ void *Unk7F01D5E0(TVector4 *a_pVec, TFLOAT a_f1, TFLOAT a_f2) __asm__("__12TUnk7
 void Unk7F03A2AC(void *a_pUnk, const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("fn_7F03A2AC");
 void Unk7F03E060(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__("fn_7F03E060");
 void Unk7F1C7568(TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C7568");
-void Unk7F1CAAEC(void *a_pState, void *a_pEvent) __asm__("fn_7F1CAAEC");
+void Unk7F1CAAEC(void *a_pState, void *a_pEvent) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
 void Unk7F1C7134(TVector4 *a_pOut, TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C7134");
 void Unk7F218080(void *a_pUnk1, TUnk7F2AE5C0 *a_pUnk2) __asm__("fn_7F218080");
 void Unk7F2AF2A4(const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("Rotate__14T2GUITransformf");

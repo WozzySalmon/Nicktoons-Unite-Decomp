@@ -54,4 +54,13 @@ public:
     TUnk7F2AE5C0 *m_pUnk140;       // 0x140
 };
 
+// The other start-up screen (vtable lbl_800994C0, 0x13C bytes; its code in
+// game/Unk7F1CAEC0.cpp isn't written yet).
+class TUnk7F1CE810 : public TUnk7F1CEA3C {
+public:
+    TUnk7F1CE810(AInGameMainMenuState *a_pState) __asm__("fn_7F1CE810");
+
+    TUnk7F2AE5C0 *m_pUnk138; // 0x138
+};
+
 #endif

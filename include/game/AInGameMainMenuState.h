@@ -4,33 +4,88 @@
 #include "game/ANTGameState.h"
 #include "game/TUnk801956A0.h"
 
-// The in-game menu state (game/Unk7F1C84DC.cpp), 0xA4 bytes. The local
-// copy in ANTGameState.cpp had the constructor, SetInputEvent and the
-// member array; Unk25 is ANTGameState slot 26, overridden here by
-// fn_7F1CAA40 (vtable _vt.20AInGameMainMenuState).
-class AInGameMainMenuState : public ANTGameState {
-public:
-    static TClass ms_oClass;
+class TUnk7F1CAEC0;
+class TUnk7F2029D8;
+class TUnk7F2AE338;
 
+// The in-game (pause) menu state (game/AInGameMainMenuState.cpp, 0xA4
+// bytes). It shows one screen at a time (a TUnk7F1CAEC0 at 0x5C, chosen by
+// the kind at 0x74 when the state is inserted) over a plasma background
+// (0x58) that fades in, and passes the input and the frame time to it. The
+// quit screen (kind 6) adds two pictures (0x98, 0x9C), the second one
+// pulsing.
+class AInGameMainMenuState : public ANTGameState {
+    TDECLARE_CLASS();
+
+public:
     // Named after the constructor's address (review: don't use a bare
     // TUnkCommand name for this parameter type in this header).
     typedef TUnkCommand TUnk7F1CA0A4Command;
-    AInGameMainMenuState(TINT a_iUnk, TUnk7F1CA0A4Command a_oCommand) __asm__("fn_7F1CA0A4");
-    void SetInputEvent(void *a_pInputEvent) __asm__("fn_7F1CAAEC");
-    // Starts a_pMenu (its slot 1) and keeps it at 0x5C (fn_7F1CAA60).
-    void SetMenu(class TUnk7F1CAEC0 *a_pMenu) __asm__("fn_7F1CAA60");
+    // a_iKind picks the first screen (see OnInsertion).
+    AInGameMainMenuState(TINT a_iKind);
+    AInGameMainMenuState(TINT a_iKind, TUnk7F1CA0A4Command a_oCommand);
+    virtual ~AInGameMainMenuState();
+
+    virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent);
+    virtual void Unk4(const TInputInterface::InputEvent *a_pInputEvent);
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent);
+    virtual TBOOL Unk7(void *a_pUnk);
+    virtual TBOOL Unk8(void *a_pInputEvent);
+    virtual TBOOL Unk13();
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+    virtual void OnSuspend();
+    virtual void OnResume(AGameState *a_pPreviousState);
+    virtual void OnActivate();
+    virtual void OnDeactivate();
+    virtual TINT Unk23();
+    // ANTGameState slot 26: calls ANTGameState::Unk7.
+    virtual TBOOL Unk25(TInputDevice *a_pDevice);
+
+    // Does nothing (OnInsertion calls it first).
+    void Unk7F1CA1DC();
+    // Closes the state (OnUpdate, once the last screen is gone).
+    TBOOL Unk7F1CA550();
+    // Starts a_pMenu (its Unk01) and keeps it at 0x5C.
+    void SetMenu(TUnk7F1CAEC0 *a_pMenu);
     // Set the flags at 0x64 and 0x6C.
-    void Unk7F1CAAAC() __asm__("fn_7F1CAAAC");
-    void Unk7F1CAAB8() __asm__("fn_7F1CAAB8");
-    // Called by the quit screen's destructor.
-    void Unk7F1CACE8() __asm__("fn_7F1CACE8");
+    void Unk7F1CAAAC();
+    void Unk7F1CAAB8();
+    // Quits to the front end (OnUpdate, when 0x6C alone is set).
+    void Unk7F1CAAC4();
+    void SetInputEvent(void *a_pInputEvent);
+    // Starts the background's fade: a_iFadeIn 1 waits for the time in the
+    // menu colours (0x7C) and fades in, 0 shows it at once.
+    void Unk7F1CAAF4(TINT a_iFadeIn);
+    // Makes the plasma background as big as the screen.
+    void Unk7F1CAB48();
+    // Makes the quit screen's two pictures.
+    void Unk7F1CAC30();
+    // Hides them (called by the quit screen's destructor).
+    void Unk7F1CACE8();
+    // Fades the background in by a_fDeltaTime.
+    void Unk7F1CAD0C(TFLOAT a_fDeltaTime);
 
-    // ANTGameState slot 26, overridden by fn_7F1CAA40.
-    virtual TBOOL Unk25(TInputDevice *a_pDevice) __asm__("fn_7F1CAA40");
-
-    class TUnkGUIElement *m_pUnk58; // 0x58
-    class TUnk7F1CAEC0 *m_pMenu;    // 0x5C: the screen showing
-    TUINT8 m_aUnk60[0xA4 - 0x60];
+    TUnk7F2029D8 *m_pUnk58;       // 0x58: the plasma background
+    TUnk7F1CAEC0 *m_pMenu;        // 0x5C: the screen showing
+    TINT m_iUnk60;                // 0x60
+    TINT m_iUnk64;                // 0x64
+    TINT m_iUnk68;                // 0x68
+    TINT m_iUnk6C;                // 0x6C
+    TInputDevice *m_pDevice;      // 0x70: the device that opened the menu
+    TINT m_iKind;                 // 0x74
+    TUnkCommand m_oCommand;       // 0x78
+    TINT m_iUnk88;                // 0x88: 1 once the background is made
+    TINT m_iUnk8C;                // 0x8C: 1 while it fades in
+    TINT m_iUnk90;                // 0x90
+    TFLOAT m_fUnk94;              // 0x94: the time before the fade
+    TUnk7F2AE338 *m_pUnk98;       // 0x98
+    TUnk7F2AE338 *m_pUnk9C;       // 0x9C: the pulsing picture
+    TFLOAT m_fUnkA0;              // 0xA0: its pulse angle
 };
+
+inline TBOOL AInGameMainMenuState::Unk13() { return TTRUE; }
+inline TINT AInGameMainMenuState::Unk23() { return 1; }
 
 #endif

@@ -10,6 +10,7 @@
 #include "game/TUnk7F1CAEC0.h"
 #include "game/TUnk7F1CBB30.h"
 #include "game/TUnk7F1CEA3C.h"
+#include "game/TUnk7F2029D8.h"
 #include "game/TUnk7F1D08E0.h"
 #include "game/AApplication.h"
 #include "game/ASoundManager.h"
@@ -203,7 +204,7 @@ void TUnk7F1CAEC0::Unk05(const TInputInterface::InputEvent *a_pEvent)
 {
 }
 
-TBOOL TUnk7F1CAEC0::Unk06()
+TBOOL TUnk7F1CAEC0::Unk06(void *a_pUnk)
 {
     return TFALSE;
 }

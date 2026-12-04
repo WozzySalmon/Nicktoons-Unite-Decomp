@@ -40,7 +40,8 @@ public:
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) = 0;
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pEvent);
     virtual void Unk05(const TInputInterface::InputEvent *a_pEvent);
-    virtual TBOOL Unk06();
+    // AInGameMainMenuState::Unk7 passes its argument on (kind 5 only).
+    virtual TBOOL Unk06(void *a_pUnk);
     virtual TBOOL Unk07();
     // Called each frame with the frame time (AInGameMainMenuState passes f1).
     virtual void Unk08(TFLOAT a_fDeltaTime) = 0;

@@ -34,7 +34,7 @@
 
 extern T2GlobalAllocator lbl_80197624;
 extern TINT Unk7F19C85C(const char *a_szName) __asm__("fn_7F19C85C");
-extern void Unk7F1CAAEC(TINT a_iUnk) __asm__("fn_7F1CAAEC");
+extern void Unk7F1CAAEC(TINT a_iUnk) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
 extern TFLOAT sinf(TFLOAT a_fValue) __asm__("fn_7F312518");
 
 extern TPString8 s_strWidth __asm__("lbl_80196DEC");

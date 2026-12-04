@@ -13549,3 +13549,28 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   `y += offset` statements; a local float, an inline helper and `y = y + x`
   don't change it. The colours read are new named fields of
   `TUnk8019565C2C` (0xE0/0xE4, 0x120, 0x128-0x148, 0x150-0x164, 0x16C).
+- **game/AInGameMainMenuState.cpp** (Matching; replaced the class stub):
+  the pause-menu state (0xA4 bytes). OnInsertion builds the first screen
+  from the kind at 0x74 (0: TUnk7F1CBB30, 2/3/4: TUnk7F1CD46C, 5:
+  TUnk7F1C9628 with the command, 6: the quit screen, 7: TUnk7F1CE4A4, 8:
+  TUnk7F1CE810, else TUnk7F1CDE44); kinds 0 and 2-4 also make the plasma
+  background (TUnk7F2029D8), which fades in from the menu colours'
+  0x78/0x7C/0x80. Matching details:
+  - The one-argument constructor sets the command through an inline helper
+    taking `TUnkCommand *` (the first word via `this`, the rest via
+    `this+0x78`); member stores give a different order. `m_fUnk94` is
+    written before `m_fUnkA0` for the original's A0-then-94 stores.
+  - OnUpdate's no-screen branch is `if (64 == 1 || 68 == 1) {close} else if
+    (6C == 1) {quit} else {close}`: the two `close` copies are merged but
+    both calls keep `mr r3,r31` (see prodg_notes).
+  - Unk7 (slot 8) has no return on its middle path (the original leaves r3
+    as it is); `TUnk7F1CAEC0::Unk06` takes that function's argument
+    (renamed `Unk06__12TUnk7F1CAEC0Pv`).
+  - The pulsing picture's colour is `MakeColour(a, 0xFF, a, 0xFF)` (as in
+    Unk7F1E34B0.cpp); a written-out `(a << 24) | 0xFF0000 | ...` reorders.
+  - `Unk7F1CAD0C`: `TBOOL bFading = TFALSE;` first, then
+    `if (!(f >= c)) { set; bFading = f < c; }`.
+  - fn_7F1C9FA4 and fn_7F1CAAEC were renamed; the stand-ins in
+    TUnk7F1C9FA4.h, ANickToonsWorldState.cpp, AControllerRemovedState.cpp
+    and Unk7F11C6BC.cpp now use the new labels. TUnk7F1C9628 (screen 4)
+    and TUnk7F1CE810 are declared with only their constructors.

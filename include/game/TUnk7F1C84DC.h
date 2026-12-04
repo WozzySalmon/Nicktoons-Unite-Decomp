@@ -49,6 +49,28 @@ public:
     TWCHAR m_wszUnk124[0x40]; // 0x124: the title with the player's name
 };
 
+// The third and fourth files' screens (0x7F1C8B04, 0x7F1C9628), not
+// written yet: only what AInGameMainMenuState needs to build the fourth
+// (0x39C bytes; its constructor takes the command that opened the menu).
+class TUnk7F1C8B04 : public TUnk7F1CAEC0 {
+public:
+    TUnk7F1C8B04(AInGameMainMenuState *a_pState) TSTRIPPED;
+    virtual ~TUnk7F1C8B04();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+    virtual void Unk08(TFLOAT a_fDeltaTime);
+    virtual void Unk09();
+    virtual void Unk10();
+};
+
+class TUnk7F1C9628 : public TUnk7F1C8B04 {
+public:
+    TUnk7F1C9628(AInGameMainMenuState *a_pState, TUnkCommand a_oCommand) __asm__("fn_7F1C9628");
+
+    TUINT8 m_aUnk120[0x39C - 0x120];
+};
+
 class TUnk7F218EAC;
 class TUnk7F20E668;
 class TUnk7F2AE5C0;

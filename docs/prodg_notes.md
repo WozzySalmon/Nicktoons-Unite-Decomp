@@ -787,6 +787,19 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `const TVector4 *` parameter (the `(TINT)&v` call sites become `&v`).
 - **`v.Negate3(v)`** (Barnyard's two-argument form on the same vector)
   schedules the preceding copy differently from the one-argument `Negate3()`.
+- **A merged duplicate tail keeps its argument move.** `if (a || b) {F();
+  return 1;} else if (c) {G(); return 0;} else {F(); return 1;}` puts `G`
+  first, `F` once at the end, and keeps `mr r3,r31` before both calls:
+  the calls follow labels at reload time, so the `this` copy in r3 isn't
+  reused. `if (!a && !b && c) {G(); return 0;} F(); return 1;` drops the
+  move before `G`.
+- **`if (!(f >= c))`** (and `!(f <= 0)`) compiles to `cror un,eq,gt; bso`
+  to the else block; `f < c` gives `bge` instead. A `TBOOL` local declared
+  (and set to 0) first in the function is set with `li` before the first
+  call, into a saved register.
+- **`if (p) return p->F(); return 0;`** puts the null case first
+  (`bne; li r3,0; b`); `if (p == NULL) return 0; return p->F();` puts it
+  last.
 - **`T *p = a ? a : F();`** into a new local, then `if (p == NULL) return`,
   keeps one null test that later code can reuse: a base-class conversion of
   `p` in a loop (`p != q` with `q` of a base type at offset 0x18) reads the

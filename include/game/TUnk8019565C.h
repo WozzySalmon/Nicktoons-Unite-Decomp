@@ -89,7 +89,10 @@ public:
     TFLOAT m_fUnk6C;     // 0x6C: the arrows' height scale
     TFLOAT m_fUnk70;     // 0x70
     TFLOAT m_fUnk74;     // 0x74
-    TUINT8 m_aUnk78[0xE0 - 0x78];
+    TFLOAT m_fUnk78;     // 0x78: the in-game menu background's fade-in speed
+    TFLOAT m_fUnk7C;     // 0x7C: the time before it fades in
+    TFLOAT m_fUnk80;     // 0x80: its full alpha
+    TUINT8 m_aUnk84[0xE0 - 0x84];
     TFLOAT m_fUnkE0;      // 0xE0: the in-game quit screen's menu offsets
     TFLOAT m_fUnkE4;      // 0xE4
     TFLOAT m_afUnkE8[3];  // 0xE8: the end-of-level rows' name colour (0 to 1)
