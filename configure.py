@@ -418,6 +418,7 @@ config.libs = [
             Object(NonMatching, "game/AFrontEndMovieState.cpp"),
             Object(Matching, "game/AFrontEndPreLevelMovieState.cpp"),
             Object(Matching, "game/AFrontEndSplashState.cpp"),
+            Object(Matching, "game/Unk7F0123BC.cpp"),
             Object(Matching, "game/ANTGameState.cpp"),
             Object(Matching, "game/AMiniGameState.cpp"),
             Object(Matching, "game/ASysShader.cpp"),

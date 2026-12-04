@@ -192,6 +192,7 @@ game/Unk7F0115C4.cpp:
 
 game/Unk7F0123BC.cpp:
 	.vmtext     start:0x7F0123BC end:0x7F012BB0
+	.rodata     start:0x80045960 end:0x800459A0
 
 game/ANTGameState.cpp:
 	.vmtext     start:0x7F012BB0 end:0x7F012F1C

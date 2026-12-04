@@ -872,8 +872,8 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   initialiser (so no `.ctors` entry, and dtk had merged it): text
   helpers with their own `"bad_alloc"` at 0x80045960 and strings
   (`"command"`, 16-bit `"%d"`, `"*ERROR*"`); two of them are called from
-  11 units. They keep the name `game/Unk7F0123BC.cpp`, with no source
-  yet. `TClass::IsA` now returns `bool`: `!IsA(...)` compiled to an
+  11 units. They keep the name `game/Unk7F0123BC.cpp` (linked since: see the
+  section "Unk7F0123BC (text formatting)"). `TClass::IsA` now returns `bool`: `!IsA(...)` compiled to an
   `xori`, which GCC emits only for a value known to be 0 or 1 (IsA
   itself and its other callers compile the same).
 - `game/AMiniGameState.cpp` (was `game/Unk7F200984.cpp`) is linked: the
@@ -12925,3 +12925,9 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
 - Begin (`fn_7F21BEE4`): the stream loads go through a local `apStreams` pointer (`addi r10, this, 0x20`), and the counts are cleared before the pointers. Advance (`fn_7F21BF6C`): the new counts are locals passed to `Unlock` (`clrlwi`); Flush (`fn_7F21C080`) passes the members (`lhz 0x12/0x16`). The reset clears the fields in their order (the scheduler moves the last store first).
 - `fn_7F21C12C` matched only through two inline members: `SetIndex(TINT, TUINT a_uiVertex)` called as `v, v++, v++, v++, v, v++` (the post-increments give the `mr` copies before each `clrlwi`), and `GetMeshVertex(TUINT16)` returning `TUINT` (a direct `u16 = u16 + m_uiNumVertices` is narrowed by the front end to `lhz 0x12`; the call result isn't).
 - Not linked because its `.rodata` is undecided: the unit needs one `"bad_alloc"` chunk of 0xC bytes. Chunk 0x800A5280 (the earlier split note) also holds int-to-float doubles, 1.0f, 16384.0f and 2^-14 that no code references (stripped functions); chunk 0x800A52E0 holds only `"bad_alloc"` but could as well be `Unk7F21C30C`'s or a hidden file's.
+
+## Unk7F0123BC (text formatting, linked)
+
+- `game/Unk7F0123BC.cpp` is linked (`.rodata` 0x80045960-0x800459A0): OpenBarnyard's `ALocale::FormatTags` and `FormatValue` as free functions that keep their `fn_` labels (callers in many units declare them with those). The order is the one-argument wrapper (`fn_7F0123BC`), the two locale-id wrappers, the main `FormatTags` (`fn_7F012500`) and `FormatValue` (`fn_7F012A2C`). Unlike Barnyard, `%{command:NAME}` is handled here (`AInputMapManager::GetCommandCode` of the pooled name, then `GetCommandLocalisedName`), and `FormatValue` has no money or `#` formats: both specs give `"*ERROR*"`, written as two branches (the strings are in that order).
+- Matching details of `fn_7F012500`: `aiSeparators` is declared at function level (otherwise the `TString8()` temporary of the `%N` branch shares its stack slot and the frame is 0x10 bytes smaller); the next character is read through `const TWCHAR *pNext = m_pBuffer + iOpen` (gives `lhzx buf, idx`); `iOpen = iTagPos + 1` is a local and the plain `%` branch sets `iPos = iOpen`; the pool is fetched into a local before the `GetCommandCode` call (the singleton is loaded after the call); the flag is `(bFound != 0) & (bHasName != 0)`; the `%N` digit test is `*(table + (unsigned)c)`; and the `'}'` search goes through a `TString16 &` to the string (the original passes the string's address from a saved register only there).
+- The input-map manager's singleton is reached through `extern AInputMapManager *g_pInputMapManager __asm__("lbl_801956AC")`: `TSingleton<AInputMapManager>::ms_pSingleton` gets that label only in `AInputMapManager.cpp`'s definition, and a specialised declaration with the label is ignored.
