@@ -3409,6 +3409,7 @@ game/Unk7F21BEE4.cpp:
 
 game/Unk7F21C30C.cpp:
 	.vmtext     start:0x7F21C30C end:0x7F21C73C
+	.rodata     start:0x800A52E0 end:0x800A52EC
 
 game/Unk7F21C73C.cpp:
 	.vmtext     start:0x7F21C73C end:0x7F21FFD0
