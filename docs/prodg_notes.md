@@ -205,6 +205,17 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   aItems[i]`) lists the scaled index first. Declare the pointer where it is
   used (inside the loop or branch) so it doesn't take a register for the
   whole function (ASoundManager `Unk7F03EB58`).
+- **`p[n + 1]` directly vs through an inline accessor:** `p->m_pValues[n +
+  1]` written out is distributed by the front end (`p + n*8 + 8`), so the
+  loop keeps one `n*8` induction register and reaches the second element
+  with `lwzu r,8(rX)`. Through an inline `GetValue(n + 1)`, `n + 1` is a
+  value of its own that CSE merges with the loop's `n++` (`mr rN,rTmp`), and
+  the offset is recomputed with `slwi` (ASoundManager's sound parser).
+- **Element pointer before the value:** `T *p = &vec[0]; f = <value>;
+  p[n].x = f;` loads the elements pointer first and adds the offset after the
+  value; `vec[n].x = <value>;` computes the whole address first, and `f =
+  <value>; vec[n].x = f;` loads the pointer after the value (the sound
+  parser's float arrays).
 - **Duplicate branch bodies are merged:** `if (s == -1) X; else if (s == -2)
   Y; else if (s == -3) X;` compiles to one copy of X that the `-1` test
   jumps into (cross-jumping), keeping the tests in source order. A `switch`
