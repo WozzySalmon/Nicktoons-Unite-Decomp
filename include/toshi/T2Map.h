@@ -44,7 +44,7 @@ public:
     ~T2Map();
 
     TBOOL IsEmpty() const;
-    // Defined where the instantiating unit can write it out of line.
+    // Through the map's own (out-of-line) Begin and End.
     void Clear();
     Iterator Begin();
     Iterator End();
@@ -82,6 +82,14 @@ template <class K, class V, class C>
 TBOOL T2Map<K, V, C>::IsEmpty() const
 {
     return m_iNumElements == 0;
+}
+
+template <class K, class V, class C>
+void T2Map<K, V, C>::Clear()
+{
+    Iterator it = Begin();
+    Iterator end = End();
+    this->DeleteNodes(&it, &end);
 }
 
 template <class K, class V, class C>

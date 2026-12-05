@@ -14609,3 +14609,12 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     `operator[]` (`(*m_pVector)[i]`) was emitted out of line
     (`__vc__18ASoundSampleVectori`); indexing `m_poElements` directly
     inlines.
+- `game/Unk7F037D6C`: `T2Map::Clear` now has a generic body in
+  `include/toshi/T2Map.h` (`it = Begin(); end = End(); DeleteNodes(&it,
+  &end);` through the map's out-of-line Begin and End). The TPString8 map's
+  Clear and Begin VERIFY here, as do AInputMapManager's three Clear copies.
+  Its `DeleteNodes` (named from the compiled template) is 34 off, as are
+  AInputMapManager's two whose pairs hold a TPString8 or a Command: the
+  same instructions, but `mr r3,r31; li r28,0` sit at the top of the loop
+  body in the original and in the loop test in ours (eight forms of the
+  loop tried; the int pairs' copies VERIFY).

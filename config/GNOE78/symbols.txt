@@ -1720,9 +1720,9 @@ __t14T2RedBlackTree2Zt6T2Pair3Z9TPString8ZiZQ29TPString810ComparatorZt6T2Pair3Z9
 _._t14T2RedBlackTree2Zt6T2Pair3Z9TPString8ZiZQ29TPString810ComparatorZt6T2Pair3Z9TPString8ZiZQ29TPString810Comparator = .vmtext:0x7F04132C; // type:function size:0x20
 __t5T2Map3Z9TPString8ZiZQ29TPString810ComparatorP11T2Allocator = .vmtext:0x7F04134C; // type:function size:0x30
 _._t5T2Map3Z9TPString8ZiZQ29TPString810Comparator = .vmtext:0x7F04137C; // type:function size:0x20
-fn_7F04139C = .vmtext:0x7F04139C; // type:function size:0x38
+Begin__t5T2Map3Z9TPString8ZiZQ29TPString810Comparator = .vmtext:0x7F04139C; // type:function size:0x38
 End__t5T2Map3Z9TPString8ZiZQ29TPString810Comparator = .vmtext:0x7F0413D4; // type:function size:0xC
-fn_7F0413E0 = .vmtext:0x7F0413E0; // type:function size:0xD0
+DeleteNodes__t14T2RedBlackTree2Zt6T2Pair3Z9TPString8ZiZQ29TPString810ComparatorZt6T2Pair3Z9TPString8ZiZQ29TPString810ComparatorPQ2t14T2RedBlackTree2Zt6T2Pair3Z9TPString8ZiZQ29TPString810ComparatorZt6T2Pair3Z9TPString8ZiZQ29TPString810Comparator8IteratorT1 = .vmtext:0x7F0413E0; // type:function size:0xD0
 Clear__t5T2Map3Z9TPString8ZiZQ29TPString810Comparator = .vmtext:0x7F0414B0; // type:function size:0x54
 fn_7F041504 = .vmtext:0x7F041504; // type:function size:0x20
 fn_7F041524 = .vmtext:0x7F041524; // type:function size:0x60
