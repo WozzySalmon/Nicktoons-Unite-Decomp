@@ -80,6 +80,8 @@ class ASoundSampleVector : public T2GenericDynamicVector {
 public:
     TINT Size() const __asm__("fn_7F041D04");
     void Clear() __asm__("fn_7F0061BC");
+    // Drops the samples past a_iCapacity and reallocates to that capacity.
+    void Unk7F041788(TINT a_iCapacity) __asm__("fn_7F041788");
     ASoundSample &operator[](TINT a_iIndex) { return ((ASoundSample *)m_poElements)[a_iIndex]; }
     // T2DynamicVector's offset-first access.
     ASoundSample &At(TINT a_iIndex) { return *(ASoundSample *)(a_iIndex * sizeof(ASoundSample) + (TUINT)m_poElements); }

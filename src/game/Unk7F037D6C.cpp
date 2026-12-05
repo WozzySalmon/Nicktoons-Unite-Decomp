@@ -1138,6 +1138,29 @@ void ASoundManager::OnChildDied(TClass *a_pClass, TTask *a_pDeletedTask)
 {
 }
 
+// Stops every voice, drops all commands and streams, empties the music
+// sounds' samples and starts the clock again (OpenBarnyard's Reset). Two
+// instructions off, like OnCreate: the music loop's test.
+TBOOL ASoundManager::Reset()
+{
+    Unk7F03D1EC();
+    for (T2DList<ASoundVoiceBuffer>::Iterator it = m_oCommandVoices.Begin(); it != m_oCommandVoices.End(); ++it)
+        it->m_pCommands->DeleteAll(&m_oCommandPool);
+    for (TINT i = 0; i < 128; i++)
+        GetVoice(i)->Unk7F03FFC8();
+    m_oStreams.DeleteAll(&m_oStreamPool);
+    m_oUnkA8E18.Clear();
+    for (TINT iSound = 0x293; iSound < 0x2B3; iSound++) {
+        ASoundDef *pSounds = m_aSounds;
+        pSounds[iSound].m_oSamples.Clear();
+        pSounds[iSound].m_oSamples.Unk7F041788(0);
+        m_oUnkA8E18.Push(iSound);
+    }
+    m_fTime = 0.0f;
+    m_oTimer.Reset();
+    return TTRUE;
+}
+
 // Two instructions off: the original ends the loop with `cmpwi 0x2B3; blt`,
 // this gives `cmpwi 690; ble` (tried while, do-while and != forms).
 TBOOL ASoundManager::OnCreate()

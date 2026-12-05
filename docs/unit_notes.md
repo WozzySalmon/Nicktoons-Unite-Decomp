@@ -14499,3 +14499,13 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   blt`, every loop form here gives `cmpwi 690; ble`); the FMOD set-up is one
   instruction long (the original loads `li r3,0` before the FSOUND_Init
   branch and falls through to `li r3,1`).
+- `game/Unk7F037D6C`: `Reset` (fn_7F03B554, OpenBarnyard's Reset) is
+  written, 2 off with the same music-loop test as OnCreate (`cmpwi 0x2B3;
+  blt` in the original, `cmpwi 690; ble` here; the counter's address is
+  taken for `Push(const TINT &)` in both). Needed otherwise: the voices
+  through `GetVoice(i)` (a pointer local outside the loop gives an
+  end-pointer loop instead of the count-down), the sounds array pointer
+  declared inside the music loop, and the stream list's
+  `DeleteAll(&m_oStreamPool)` (copies fn_7F041688/640/654).
+  `ASoundSampleVector::Unk7F041788(n)` (fn_7F041788) drops the samples past
+  n and reallocates.
