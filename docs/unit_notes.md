@@ -14389,3 +14389,11 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   a list root plus a node `new`ed from `g_pUnk800E86D0[1]`), the two
   callback lists, and constructors for `TSoundIntArray` (count 0),
   `TSoundTrackArray::Track` (-1) and `TSoundTrackArray` (count 0).
+- `game/Unk7F037D6C` voice reset `ASoundVoice::Unk7F03FFC8` (fn_7F03FFC8) matches.
+  The voice's 0x54 member is a node plus a `T2DList<ASoundCommand> *` (0xC);
+  `T2DList<T>::DeleteAll(T2Allocator *)` (pop front, `Delete` to the pool) has
+  three copies: commands fn_7F0415D0, callbacks fn_7F042018, parts fn_7F0420C4.
+  Needed: the end-callback list in a pointer local, both callback lists through
+  `pCallbacks[i]` (gives the down-counted loop), `IsLinked() == TTRUE` (gives
+  `cmpwi 1; bne`), and the field stores in the order 8, 14, 18, 1C, C, 10
+  (the scheduler reorders them to the original's 10, 1C, 8, 14, 18, C).

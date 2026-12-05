@@ -471,13 +471,38 @@ extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
 
 inline ASoundVoiceBuffer::ASoundVoiceBuffer()
 {
-    m_pData = new (g_pUnk800E86D0[1]) T2GenericDList::Node();
+    m_pCommands = new (g_pUnk800E86D0[1]) T2DList<ASoundCommand>();
 }
 
 ASoundVoice::ASoundVoice()
     : m_iUnk8(0), m_iUnkC(0), m_iUnk10(0), m_fUnk14(-1.0f), m_pSound(TNULL), m_fUnk1C(-1.0f), m_iUnk20(-1),
       m_vPosition(TVector4::VEC_ZERO), m_fVolume(1.0f), m_fPitch(1.0f), m_iUnk48(0)
 {
+}
+
+void ASoundVoice::Unk7F03FFC8()
+{
+    T2DList<ASoundCallback> *pEndCallbacks = &m_aCallbacks[1];
+    for (T2DList<ASoundCallback>::Iterator it = pEndCallbacks->Begin(); it != pEndCallbacks->End(); ++it)
+        it->m_pfnCallback((void *)1, this - ASoundManager::ms_pSingleton->m_aVoices, it->m_pData);
+    m_iUnk8 = 0;
+    m_fUnk14 = -1.0f;
+    m_pSound = TNULL;
+    m_fUnk1C = -1.0f;
+    m_iUnkC = 0;
+    m_iUnk10 = 0;
+    for (T2DList<ASoundVoicePart>::Iterator it2 = m_oParts.Begin(); it2 != m_oParts.End(); ++it2)
+        it2->m_pSample->m_pBank->Release(it2->m_pSample->m_iIndex);
+    m_oUnk54.m_pCommands->DeleteAll(&ASoundManager::ms_pSingleton->m_oCommandPool);
+    if (m_oUnk54.m_oNode.IsLinked() == TTRUE)
+        m_oUnk54.m_oNode.Remove();
+    T2DList<ASoundCallback> *pCallbacks = m_aCallbacks;
+    for (TINT i = 0; i < 2; i++)
+        pCallbacks[i].DeleteAll(&ASoundManager::ms_pSingleton->m_oCallbackPool);
+    m_iUnk48 = 0;
+    m_oParts.DeleteAll(&ASoundManager::ms_pSingleton->m_oPartPool);
+    if (IsLinked() == TTRUE)
+        Remove();
 }
 
 ASoundCommand::~ASoundCommand()

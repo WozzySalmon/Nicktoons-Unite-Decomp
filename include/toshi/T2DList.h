@@ -2,6 +2,7 @@
 #define TOSHI_T2DLIST_H
 
 #include "toshi/Defines.h"
+#include "toshi/T2Allocator.h"
 
 // Toshi's other doubly linked list, OpenBarnyard's T2GenericDList (inline
 // there). The node's insert and remove functions and two of the list's are
@@ -101,6 +102,8 @@ public:
     Iterator Erase(Iterator &a_rIterator);
     // Deletes every element (virtual destructor).
     void DeleteAll();
+    // Gives every element back to a_pAllocator (the sound manager's pools).
+    void DeleteAll(T2Allocator *a_pAllocator);
     void PushBack(T *a_pItem);
     // The original has out-of-line copies of these in the AAINavigator unit.
     Iterator InsertAfter(Iterator a_itWhere, T *a_pItem);
@@ -196,6 +199,13 @@ typename T2DList<T>::Iterator T2DList<T>::InsertAfter(Iterator a_itWhere, T *a_p
 
 // The root goes through T * on its way to InsertBefore (the original tests
 // it for 4, the T * of a null pointer).
+template <class T>
+void T2DList<T>::DeleteAll(T2Allocator *a_pAllocator)
+{
+    while (!IsEmpty())
+        a_pAllocator->Delete(PopFront());
+}
+
 template <class T>
 void T2DList<T>::PushBack(T *a_pItem)
 {

@@ -156,25 +156,27 @@ struct ASoundCommand : public T2DList<ASoundCommand>::Node {
     TINT m_iUnk2C;               // 0x2C
 };
 
-// A list root and a node of its own allocated from the sound memory block
+// A node and a list of commands allocated from the sound memory block
 // (0xC bytes); the constructor is in game/Unk7F037D6C.cpp.
 struct ASoundVoiceBuffer {
     inline ASoundVoiceBuffer();
     ~ASoundVoiceBuffer()
     {
-        if (m_pData)
-            delete m_pData;
+        if (m_pCommands)
+            delete m_pCommands;
     }
 
-    T2GenericDList::Node m_oRoot;   // 0x0
-    T2GenericDList::Node *m_pData;  // 0x8
+    T2GenericDList::Node m_oNode;           // 0x0
+    T2DList<ASoundCommand> *m_pCommands;    // 0x8
 };
 
 // A playing voice (0x360 bytes, 128 of them in the manager).
 struct ASoundVoice : public T2DList<ASoundVoice>::Node {
     ASoundVoice();
     ~ASoundVoice();
-    void Unk7F03FFC8() __asm__("fn_7F03FFC8");
+    // Stops the voice: calls its end callbacks, releases its samples and
+    // gives its commands, callbacks and parts back to the manager's pools.
+    void Unk7F03FFC8();
 
     // 0x0: the node in its group's list of voices
     TINT m_iUnk8;                 // 0x8, 1 while the voice is in use
