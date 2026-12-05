@@ -22,11 +22,11 @@ TDEFINE_CLASS(APropAnemone, APropTramp, 0x10000, 16);
 
 APropAnemone::APropAnemone()
 {
-    m_iUnk1AC = 0;
-    m_fUnk190 = 2.0f;
     m_pAnimation1 = TNULL;
     m_pAnimation2 = TNULL;
     m_pFound = TNULL;
+    m_iUnk1AC = 0;
+    m_fUnk190 = 2.0f;
 }
 
 APropAnemone::~APropAnemone()
