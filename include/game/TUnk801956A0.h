@@ -91,7 +91,7 @@ public:
     TINT Unk7F027DA0Dev(TInputDevice *a_pDevice) __asm__("Unk7F027DA0__12TUnk801956A0");
     TINT Unk7F027DA8(TInputDevice *a_pDevice);
     // The first argument isn't used (the menu passes a command's second word).
-    TInputDevice *Unk7F027E24(TINT a_iUnk, TBOOL a_bEnabled);
+    TInputDevice *Unk7F027E24(TINT a_iUnk, TINT a_iPort);
     TBOOL Unk7F027F20(TUINT a_uiIndex) const;
     void Unk7F027F50(TINT a_iUnk, TUINT a_uiIndex);
     TInputDevice *Unk7F027F8C() const;

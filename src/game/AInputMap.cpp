@@ -401,20 +401,22 @@ TINT TUnk801956A0::Unk7F027DA0() { return -1; }
 
 TINT TUnk801956A0::Unk7F027DA8(TInputDevice *a_pDevice)
 {
-    TINT iResult = -1;
-    if (a_pDevice && a_pDevice->GetClass()->IsA(&TInputGCDeviceController::ms_oClass) == 1)
-        iResult = static_cast<TInputGCDeviceController *>(a_pDevice)->Unknown2();
-    return iResult;
+    if (a_pDevice) {
+        TClass *pClass = &TInputGCDeviceController::ms_oClass;
+        if (a_pDevice->GetClass()->IsA(pClass) == 1)
+            return static_cast<TInputGCDeviceController *>(a_pDevice)->GetPortIndex();
+    }
+    return -1;
 }
 
-TInputDevice *TUnk801956A0::Unk7F027E24(TINT a_iUnk, TBOOL a_bEnabled)
+TInputDevice *TUnk801956A0::Unk7F027E24(TINT a_iUnk, TINT a_iPort)
 {
     DeviceList::Iterator it = m_oActiveDevices.Unk7F013368();
     while (it != m_oActiveDevices.Unk7F013378()) {
         TInputDevice *pDevice = it->m_pDevice;
         pDevice->GetClass()->IsA(&TInputGCDeviceController::ms_oClass);
         if (pDevice->GetClass()->IsA(&TInputGCDeviceController::ms_oClass) == 1 &&
-            static_cast<TInputGCDeviceController *>(pDevice)->Unknown2() == a_bEnabled)
+            static_cast<TInputGCDeviceController *>(pDevice)->GetPortIndex() == a_iPort)
             return pDevice;
         ++it;
     }
