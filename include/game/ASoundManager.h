@@ -10,17 +10,18 @@
 #include "toshi/TBitArray.h"
 #include "toshi/TVector3.h"
 #include "toshi/TVector4.h"
+#include "toshi/T2DynamicVector.h"
 
 // Four words the sound functions pass by value (fn_7F03CC28, fn_7F03CC8C):
 // the first is unused, the other three go to the sound's extra fields.
 struct TSoundExtra {
-    TSoundExtra()
-    {
-        m_i0 = 0;
-        m_i3 = -1;
-        m_i1 = -1;
-        m_i2 = -2;
-    }
+    TSoundExtra() : m_i0(0), m_i1(-1), m_i2(-2), m_i3(-1) {}
+
+    // The music plays set the words through these (direct stores give the
+    // original's copy a different order).
+    void SetUnk3(TINT a_iUnk) { m_i3 = a_iUnk; }
+    void SetUnk1(TINT a_iUnk) { m_i1 = a_iUnk; }
+    void SetUnk2(TINT a_iUnk) { m_i2 = a_iUnk; }
 
     TINT m_i0;
     TINT m_i1;
@@ -45,6 +46,27 @@ struct TSoundTrackArray {
     Track m_aTracks[12]; // 0x4
 };
 
+class ASoundBank;
+
+// One sample of a sound: a bank and the sample's index in it (0x30 bytes).
+struct ASoundSample {
+    ASoundBank *m_pBank;    // 0x0
+    TINT m_iIndex;          // 0x4
+    TUINT8 m_aUnk08[0x28];  // 0x8
+};
+
+// A sound's samples: a dynamic vector without the virtual destructor (0x14
+// bytes). Its Size and Clear are template copies whose element type's name
+// is unknown (fn_7F041D04 in this unit, fn_7F0061BC in AApplication).
+class ASoundSampleVector : public T2GenericDynamicVector {
+public:
+    TINT Size() const __asm__("fn_7F041D04");
+    void Clear() __asm__("fn_7F0061BC");
+    ASoundSample &operator[](TINT a_iIndex) { return ((ASoundSample *)m_poElements)[a_iIndex]; }
+    // T2DynamicVector's offset-first access.
+    ASoundSample &At(TINT a_iIndex) { return *(ASoundSample *)(a_iIndex * sizeof(ASoundSample) + (TUINT)m_poElements); }
+};
+
 // A sound definition (0x348 bytes, 0x2B3 of them in the manager): its node
 // links it into the list of the group it belongs to.
 struct ASoundDef {
@@ -54,7 +76,7 @@ struct ASoundDef {
     TINT m_iGroup;                  // 0x10, the index of its group (0x1C bytes each)
     TINT m_iUnk14;                  // 0x14
     TFLOAT m_fUnk18;                // 0x18
-    TUINT8 m_aUnk1C[0x14];          // 0x1C, a T2DynamicVector of 0x30-byte items
+    ASoundSampleVector m_oSamples;  // 0x1C
     TSoundIntArray m_oUnk30;        // 0x30
     TSoundTrackArray m_oTracks;     // 0x64
     TBitArray m_oUnk308;            // 0x308
@@ -84,6 +106,8 @@ struct ASoundGroup {
 
 // A playing voice (0x360 bytes, 128 of them in the manager).
 struct ASoundVoice {
+    void Unk7F03FFC8() __asm__("fn_7F03FFC8");
+
     T2GenericDList::Node m_oNode; // 0x0
     TINT m_iUnk8;                 // 0x8, 1 while the voice is in use
     TINT m_iUnkC;                 // 0xC
@@ -131,7 +155,7 @@ public:
 
     TINT Unk7F03CA00(const TPString8 &a_rName);
     // Returns the sound handle, or -1 (AFxTorch stores the result).
-    TINT Unk7F03CE84(TINT a_iSound, const TVector3 &a_rcPosition, TFLOAT a_fVolume) __asm__("fn_7F03CE84");
+    TINT Unk7F03CE84(TINT a_iSound, const TVector3 &a_rcPosition, TFLOAT a_fVolume);
     TINT Unk7F03CEBC(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fDistanceSq) __asm__("fn_7F03CEBC");
     void Unk7F03D078(TINT a_iSound);
     // The air blaster changes a playing sound's pitch and reads its step.
@@ -142,10 +166,10 @@ public:
     void Unk7F03D2F4(TINT a_iSound, TFLOAT a_fVolume);
     TFLOAT Unk7F03D8EC(TINT a_iId);
     void Unk7F03DA64(TINT a_iSound, TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2) __asm__("fn_7F03DA64");
-    TINT Unk7F040FB4(TINT a_iSound) __asm__("fn_7F040FB4");
+    TINT Unk7F040FB4(TINT a_iSound);
     // Play music (the three differ in the extra words they pass to fn_7F03CC28).
-    TINT Unk7F040F30(TINT a_iSound) __asm__("fn_7F040F30");
-    TINT Unk7F041038(TINT a_iSound, TINT a_i1, TINT a_i2) __asm__("fn_7F041038");
+    TINT Unk7F040F30(TINT a_iSound);
+    TINT Unk7F041038(TINT a_iSound, TINT a_i1, TINT a_i2);
     void Unk7F040F0C(TINT a_iUnk);
     // Stores a_bOn; when it is 0, sets every one of the 128 sounds' volume
     // (the main menu's first screen calls it with 0).
@@ -156,7 +180,13 @@ public:
     TINT Unk7F03CBE8(TINT a_iSound);
     // The volume of a group of sounds ("InGame": what the movies play at).
     TFLOAT Unk7F03D688(const TPString8 &a_rName);
-    TFLOAT Unk7F03CAC4(TINT a_iSound) __asm__("fn_7F03CAC4");
+    // The sound's length in seconds: its first sample's with flag 8, else
+    // the sum of its samples' (0 for -1).
+    TFLOAT Unk7F03CAC4(TINT a_iSound);
+    // Frees one of the 32 sounds made at run time (0x293 to 0x2B2): stops
+    // its voice (a_iVoice, -1: none), gives its index back and clears its
+    // samples.
+    void Unk7F03CB70(TINT a_iSound, TINT a_iVoice);
     TINT Unk7F03E3D0(TINT a_iSound);
     // Called by the sound loader for a bank whose sounds did not load.
     void Unk7F03E3F4(class ASoundBank *a_pBank) __asm__("fn_7F03E3F4");

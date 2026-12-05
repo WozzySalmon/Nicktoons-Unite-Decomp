@@ -14301,3 +14301,17 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   after the if/else (worse: 81 instructions) don't change it. The substrings
   must be temporaries inside the call, and the library call is in each
   branch.
+- Sound manager, more matches: the three music plays `Unk7F040F30`,
+  `Unk7F040FB4`, `Unk7F041038` (`TSoundExtra`'s constructor is an
+  initialiser list in member order, and the words after `m_i0` are set
+  through inline setters `SetUnk1/2/3`: with direct stores the copy for the
+  by-value argument forwards the wrong constant), `Unk7F03CE84` (positional
+  play at full volume), `Unk7F03CAC4` (a sound's length) and `Unk7F03CB70`
+  (frees one of the 32 run-time sounds 0x293-0x2B2). The sound and voice
+  arrays are indexed through a pointer local (`ASoundDef *pSounds =
+  m_aSounds; &pSounds[i]`), as in the earlier voice functions, and the
+  sample loop uses the offset-first `At(i)`. `ASoundDef` 0x1C is now
+  `ASoundSampleVector` (a `T2GenericDynamicVector` without the vtable,
+  0x30-byte `ASoundSample`s: bank, index); its `Size` (`fn_7F041D04`) and
+  `Clear` (`fn_7F0061BC`, in AApplication) are template copies with an
+  unknown element type name, so they keep their labels.

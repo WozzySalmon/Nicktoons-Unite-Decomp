@@ -130,6 +130,45 @@ TINT ASoundManager::Unk7F03CC8C(TINT a_iSound, TINT a_i0, TSoundExtra a_oExtra, 
     return Unk7F03CCBC(a_iSound, a_i0, a_oExtra.m_i1, a_oExtra.m_i2, a_oExtra.m_i3, a_fVolume, a_fPitch);
 }
 
+TFLOAT ASoundManager::Unk7F03CAC4(TINT a_iSound)
+{
+    TFLOAT fLength = 0.0f;
+    if (a_iSound != -1) {
+        ASoundDef *pSounds = m_aSounds;
+        ASoundDef *pSound = &pSounds[a_iSound];
+        if (pSound->m_uiFlags & 8) {
+            ASoundSample &rSample = pSound->m_oSamples[0];
+            fLength = rSample.m_pBank->GetLength(rSample.m_iIndex);
+        } else {
+            for (TINT i = 0; i < pSound->m_oSamples.Size(); i++) {
+                ASoundSample &rSample = pSound->m_oSamples.At(i);
+                fLength += rSample.m_pBank->GetLength(rSample.m_iIndex);
+            }
+        }
+    }
+    return fLength;
+}
+
+void ASoundManager::Unk7F03CB70(TINT a_iSound, TINT a_iVoice)
+{
+    if ((TUINT)(a_iSound - 0x293) <= 0x1F) {
+        if (a_iVoice != -1) {
+            ASoundVoice *pVoices = m_aVoices;
+            pVoices[a_iVoice].Unk7F03FFC8();
+        }
+        m_oUnkA8E18.Push(a_iSound);
+        ASoundDef *pSounds = m_aSounds;
+        pSounds[a_iSound].m_oSamples.Clear();
+    }
+}
+
+// Plays sound a_iSound at a position at full volume (the last argument
+// goes to Unk7F03CEBC's distance).
+TINT ASoundManager::Unk7F03CE84(TINT a_iSound, const TVector3 &a_rcPosition, TFLOAT a_fVolume)
+{
+    return Unk7F03CEBC(a_iSound, (const TVector4 &)a_rcPosition, 0, 1.0f, 0.0f, a_fVolume);
+}
+
 void ASoundManager::Unk7F03D078(TINT a_iSound)
 {
     Unk7F03D0A0(a_iSound, 0.0f);
@@ -300,7 +339,7 @@ TINT ASoundManager::Unk7F040F30(TINT a_iSound)
         return -1;
     TSoundExtra oExtra;
     oExtra.m_i0 = 1;
-    oExtra.m_i3 = 0xB;
+    oExtra.SetUnk3(0xB);
     return Unk7F03CC28(a_iSound, oExtra);
 }
 
@@ -310,7 +349,7 @@ TINT ASoundManager::Unk7F040FB4(TINT a_iSound)
         return -1;
     TSoundExtra oExtra;
     oExtra.m_i0 = 1;
-    oExtra.m_i3 = 0xA;
+    oExtra.SetUnk3(0xA);
     return Unk7F03CC28(a_iSound, oExtra);
 }
 
@@ -320,8 +359,8 @@ TINT ASoundManager::Unk7F041038(TINT a_iSound, TINT a_i1, TINT a_i2)
         return -1;
     TSoundExtra oExtra;
     oExtra.m_i0 = 1;
-    oExtra.m_i1 = a_i1;
-    oExtra.m_i2 = a_i2;
+    oExtra.SetUnk1(a_i1);
+    oExtra.SetUnk2(a_i2);
     return Unk7F03CC28(a_iSound, oExtra);
 }
 
