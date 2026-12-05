@@ -14240,3 +14240,14 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   argument itself gives one instruction less, as in TUnk7F20E4B0's
   `Unk7F20E544`); `GetText` is `TSTRIPPED` and defined after the class, or
   this unit (which owns the vtable) emits it.
+- `TUnk7F038FFC` (the GUI renderer, game/TUnk7F038FFC.h rewritten from
+  the AApplication stand-in: base `TUnk7F2AE894`, the display context at
+  0x20 and its sprite shader at 0x24): 14 of 15 functions verify. The
+  constructor now takes the `AGUIDisplayContext *` (AApplication passes it
+  without the `(TINT)` cast); `TRenderDisplayMode` has its width and height
+  ints at 0x0/0x4. `CreateMaterialFromName` keeps the texture in a local
+  before `CreateMaterial`; `GetTexture` is `if (p) return p->tex; return
+  TNULL;`; `Unk7` and `Unk7F0391F8` need the two scales in locals before
+  either store. `SetTransform` is 10 instructions off: the original loads
+  the 0.0f and 1.0f constants before the transform's fields (Set, named
+  constants and member stores all load them after).

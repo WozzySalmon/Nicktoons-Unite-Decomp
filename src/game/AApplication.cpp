@@ -299,7 +299,7 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     if (!m_pUnk5C->Init())
         return TFALSE;
     PrintMemInfo("8", TNULL);
-    lbl_80196140->SetUnk00(new TUnk7F038FFC((TINT)m_pUnk5C->m_pDisplayContext));
+    lbl_80196140->SetUnk00(new TUnk7F038FFC(m_pUnk5C->m_pDisplayContext));
     new TUnk7F05A498;
     TUnk7F05A498::ms_pSingleton->Init();
     PrintMemInfo("9", TNULL);

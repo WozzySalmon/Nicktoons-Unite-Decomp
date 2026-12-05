@@ -20,6 +20,12 @@
 #include "game/TUnk7F038C88.h"
 #include "game/TUnk7F038DD8.h"
 #include "game/T2GUIFont.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TRenderInterface.h"
+#include "toshi/TMaterial.h"
+#include "game/ASpriteMaterial.h"
+#include "game/ASpriteShader.h"
+#include "game/AGUIDisplayContext.h"
 
 // FMOD and the OS, which this unit calls (their names are unknown).
 extern "C" {
@@ -762,7 +768,7 @@ void TUnk7F03800C::Unk7F038488()
 {
     for (TINT i = 0; i < 6; i++) {
         if (m_apUnk50[i] != TNULL) {
-            lbl_80196140->GetUnk00()->Unk03((const TCHAR *)m_apUnk50[i]->m_pUnk4C);
+            lbl_80196140->GetUnk00()->DestroyMaterial(m_apUnk50[i]->m_pUnk4C);
             m_apUnk50[i]->RemoveFromParent();
             delete m_apUnk50[i];
             m_apUnk50[i] = TNULL;
@@ -919,6 +925,129 @@ TFLOAT TUnk7F038DD8::Unk18()
 void TUnk7F038DD8::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     m_oText.GetDimensions(a_rfWidth, a_rfHeight);
+}
+
+// ---- TUnk7F038FFC: the GUI renderer ----
+
+// A texture record of the texture manager; the texture is at 0x1C.
+class TUnk7F05A510 {
+public:
+    TUINT8 m_aUnk00[0x1C];
+    TTexture *m_pTexture; // 0x1C
+};
+
+TUnk7F038FFC::TUnk7F038FFC(AGUIDisplayContext *a_pDisplayContext)
+    : m_pDisplayContext(a_pDisplayContext), m_pShader(a_pDisplayContext->m_pShader)
+{
+}
+
+TUnk7F038FFC::~TUnk7F038FFC()
+{
+}
+
+void *TUnk7F038FFC::CreateMaterial(void *a_pTexture)
+{
+    TMaterial *pMaterial = m_pShader->CreateMaterial(TNULL);
+    pMaterial->Create();
+    pMaterial->SetTexture(0, (TTexture *)a_pTexture);
+    pMaterial->m_iNumTex = 1;
+    return pMaterial;
+}
+
+void *TUnk7F038FFC::CreateMaterialFromName(const TCHAR *a_szName)
+{
+    void *pTexture = GetTexture(a_szName);
+    return CreateMaterial(pTexture);
+}
+
+void TUnk7F038FFC::DestroyMaterial(void *a_pMaterial)
+{
+    TMaterial *pMaterial = (TMaterial *)a_pMaterial;
+    if (pMaterial) {
+        pMaterial->OnDestroy();
+        delete pMaterial;
+    }
+}
+
+void *TUnk7F038FFC::GetTexture(const TCHAR *a_szName)
+{
+    TUnk7F05A510 *pRecord = TUnk7F05A498::ms_pSingleton->Unk7F05A510(a_szName);
+    if (pRecord)
+        return pRecord->m_pTexture;
+    return TNULL;
+}
+
+TINT TUnk7F038FFC::GetWidth(void *a_pMaterial)
+{
+    return ((ASpriteTexture *)((TMaterial *)a_pMaterial)->m_pTextures[0])->m_iWidth;
+}
+
+TINT TUnk7F038FFC::GetHeight(void *a_pMaterial)
+{
+    return ((ASpriteTexture *)((TMaterial *)a_pMaterial)->m_pTextures[0])->m_iHeight;
+}
+
+void TUnk7F038FFC::Unk7F0391F8(TFLOAT *a_pfX, TFLOAT *a_pfY)
+{
+    TRenderDisplayMode *pMode = TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
+    TFLOAT fWidth, fHeight;
+    lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
+    TFLOAT fScaleX = (TFLOAT)pMode->m_iWidth / fWidth;
+    TFLOAT fScaleY = (TFLOAT)pMode->m_iHeight / fHeight;
+    *a_pfX /= fScaleX;
+    *a_pfY /= fScaleY;
+}
+
+void TUnk7F038FFC::Unk7()
+{
+    m_fScaleX = m_pDisplayContext->m_fScaleX;
+    m_fScaleY = m_pDisplayContext->m_fScaleY;
+    TRenderDisplayMode *pMode = TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
+    TFLOAT fWidth, fHeight;
+    lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
+    TFLOAT fScaleX = (TFLOAT)pMode->m_iWidth / fWidth;
+    TFLOAT fScaleY = (TFLOAT)pMode->m_iHeight / fHeight;
+    m_pDisplayContext->m_fScaleX = fScaleX;
+    m_pDisplayContext->m_fScaleY = fScaleY;
+    m_pDisplayContext->BeginScene();
+}
+
+void TUnk7F038FFC::Unk8()
+{
+    m_pDisplayContext->EndScene();
+    m_pDisplayContext->m_fScaleX = m_fScaleX;
+    m_pDisplayContext->m_fScaleY = m_fScaleY;
+}
+
+void TUnk7F038FFC::SetMaterial(void *a_pMaterial)
+{
+    if (!a_pMaterial)
+        a_pMaterial = m_pShader->m_pFillMaterial;
+    m_pShader->SetMaterial((ASpriteMaterial *)a_pMaterial);
+}
+
+void TUnk7F038FFC::SetTransform(const T2GUITransform &a_rTransform)
+{
+    TUnk7F2AE894::SetTransform(a_rTransform);
+    TMatrix44 mTransform;
+    mTransform.Set(m_oTransform.m_aVectors[0].x, m_oTransform.m_aVectors[0].y, 0.0f, 0.0f,
+                   m_oTransform.m_aVectors[1].x, m_oTransform.m_aVectors[1].y, 0.0f, 0.0f,
+                   0.0f, 0.0f, 1.0f, 0.0f,
+                   m_oTransform.m_aVectors[2].x, m_oTransform.m_aVectors[2].y, 0.0f, 1.0f);
+    m_pShader->SetTransform(mTransform);
+}
+
+void TUnk7F038FFC::RenderRectangle(const TVector2 &a_rMin, const TVector2 &a_rMax, const TVector2 &a_rUV0,
+                                   const TVector2 &a_rUV1)
+{
+    m_pShader->Unk7F04BF28(m_iUnk18);
+    m_pShader->Unk7F04AE44(a_rMin, a_rUV0, a_rMax, a_rUV1, 0.0f);
+}
+
+void TUnk7F038FFC::RenderTriStrip(TVector2 *a_pVertices, TVector2 *a_pUVs, TUINT32 a_uiCount)
+{
+    m_pShader->Unk7F04BF28(m_iUnk18);
+    m_pShader->Unk7F04B288(a_pVertices, a_pUVs, a_uiCount);
 }
 
 // ---- TUnk8019570C: the sound loader ----

@@ -1,26 +1,44 @@
 #ifndef GAME_TUNK7F038FFC_H
 #define GAME_TUNK7F038FFC_H
 
-#include "toshi/Defines.h"
+#include "game/TUnk7F2AE894.h"
 
-// GCC 2.95 puts the vtable pointer after all of a class's own data, so a
-// vtable at 0x1C in a 0x30-byte object means a base class with 0x1C bytes.
-// The two classes are copied unchanged from src/game/AApplication.cpp; the
-// extra virtual declarations are the slots other units call through it.
-class TUnk7F038FFCBase { // vtable at 0x1C
+class AGUIDisplayContext;
+class ASpriteShader;
+
+// The game's GUI renderer (0x30 bytes, vtable lbl_800497A0, code in
+// game/Unk7F037D6C.cpp): TUnk7F2AE894 drawn through the sprite shader of a
+// GUI display context. Its materials are sprite materials, its textures
+// the texture manager's (lbl_80195874).
+class TUnk7F038FFC : public TUnk7F2AE894 {
 public:
-    TINT m_unk00[7];
-    virtual ~TUnk7F038FFCBase();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual TINT Unk03(const TCHAR *a_szName);
-    virtual void Unk04();
-    virtual void Unk05(TINT a_iUnk);
-};
-class TUnk7F038FFC : public TUnk7F038FFCBase { // 0x30 bytes
-public:
-    TUnk7F038FFC(TINT a_iUnk) __asm__("fn_7F038FFC");
-    TINT m_unk20[4];
+    TUnk7F038FFC(AGUIDisplayContext *a_pDisplayContext);
+    virtual ~TUnk7F038FFC();
+
+    virtual void *CreateMaterial(void *a_pTexture);
+    virtual void *CreateMaterialFromName(const TCHAR *a_szName);
+    virtual void DestroyMaterial(void *a_pMaterial);
+    virtual void *GetTexture(const TCHAR *a_szName);
+    virtual TINT GetWidth(void *a_pMaterial);
+    virtual TINT GetHeight(void *a_pMaterial);
+    // Begin and end a scene: the context's scale is set from the display's
+    // size over the root element's for the scene, then put back.
+    virtual void Unk7();
+    virtual void Unk8();
+    // A_pMaterial, or the shader's fill material for TNULL.
+    virtual void SetMaterial(void *a_pMaterial);
+    virtual void SetTransform(const T2GUITransform &a_rTransform);
+    virtual void RenderRectangle(const TVector2 &a_rMin, const TVector2 &a_rMax, const TVector2 &a_rUV0,
+                                 const TVector2 &a_rUV1);
+    virtual void RenderTriStrip(TVector2 *a_pVertices, TVector2 *a_pUVs, TUINT32 a_uiCount);
+
+    // Scales a point from the display's pixels into the root element's.
+    void Unk7F0391F8(TFLOAT *a_pfX, TFLOAT *a_pfY);
+
+    AGUIDisplayContext *m_pDisplayContext; // 0x20
+    ASpriteShader *m_pShader;              // 0x24
+    TFLOAT m_fScaleX;                      // 0x28: the context's own, kept during a scene
+    TFLOAT m_fScaleY;                      // 0x2C
 };
 
 #endif

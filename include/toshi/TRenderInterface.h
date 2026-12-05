@@ -20,7 +20,9 @@ class TPlane;
 // constructor uses: its vtable pointer is at 0xC.
 class TRenderDisplayMode {
 public:
-    TUINT8 m_aUnk00[0xC]; // 0x0
+    TINT m_iWidth;        // 0x0
+    TINT m_iHeight;       // 0x4
+    TUINT8 m_aUnk08[0x4]; // 0x8
 
     virtual void Unk00();
     virtual void Unk01();
