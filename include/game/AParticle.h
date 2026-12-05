@@ -25,8 +25,9 @@ public:
 
     // Takes the vector by value: the original copies a computed position to
     // the parameter's stack slot and to m_vUnk10 from the same registers
-    // (Timmy's shield effects).
-    void SetPosition(TVector4 a_vPosition) { m_vUnk10 = a_vPosition; }
+    // (Timmy's shield effects). Stripped: defined inline after the class, so
+    // AParticle's unit (which emits the vtable) drops its out-of-line copy.
+    void SetPosition(TVector4 a_vPosition) TSTRIPPED;
     TVector4 m_vUnk10;    // 0x10
     TVector4 m_vUnk20;    // 0x20
     TVector4 m_vUnk30;    // 0x30
@@ -50,5 +51,7 @@ public:
     TFLOAT m_fUnk78;      // 0x78
     TINT m_iUnk7C;        // 0x7C: the constructor doesn't set it
 };
+
+inline void AParticle::SetPosition(TVector4 a_vPosition) { m_vUnk10 = a_vPosition; }
 
 #endif
