@@ -161,8 +161,8 @@ void fn_7F2BA7F0(void);
 void fn_7F263FA4(void);
 void fn_7F006BC0(TINT *, TINT *);
 void fn_7F0152AC(void);
-void fn_7F06269C(void);
 }
+void Unk7F06269C();
 extern TINT lbl_80195B18;
 extern TINT lbl_80195B1C;
 
@@ -677,7 +677,7 @@ TBOOL AApplication::OnDestroy()
         Unk7F0749F4();
         fn_7F006BC0(&lbl_80195B18, &lbl_80195B1C);
         fn_7F0152AC();
-        fn_7F06269C();
+        Unk7F06269C();
         CallbackAF8();
         return TTRUE;
     }

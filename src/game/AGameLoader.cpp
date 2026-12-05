@@ -30,8 +30,8 @@ void Unk7F1EF144() __asm__("fn_7F1EF144");
 void Unk7F1EF1AC() __asm__("fn_7F1EF1AC");
 void Unk7F025878() __asm__("fn_7F025878");
 void Unk7F0258CC() __asm__("fn_7F0258CC");
-void Unk7F1ABE3C() __asm__("fn_7F1ABE3C");
-void Unk7F1ABF0C() __asm__("fn_7F1ABF0C");
+void Unk7F1ABE3C() __asm__("Unk7F1ABE3C__Fv");
+void Unk7F1ABF0C() __asm__("Unk7F1ABF0C__Fv");
 // Frees every node of a list (a T2DList template copy).
 void Unk7F00FC28(T2GenericDList *a_pList) __asm__("fn_7F00FC28");
 

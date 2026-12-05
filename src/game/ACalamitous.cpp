@@ -96,7 +96,7 @@ TBOOL Unk7F0776EC(TINT a_iUnk) __asm__("fn_7F0776EC");
 TINT Unk7F0768D4(TINT a_iUnk) __asm__("fn_7F0768D4");
 extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 // TUnk7F1E28BC::Unk7F1E2990 on the helper at 0x560 (it starts the shrink ray).
-void Unk7F1E2990(void *a_pHelper, const TVector4 &a_rTarget) __asm__("fn_7F1E2990");
+void Unk7F1E2990(void *a_pHelper, const TVector4 &a_rTarget) __asm__("Unk7F1E2990__12TUnk7F1E28BCRC8TVector4");
 void Unk7F1E29F0(void *a_pHelper, TFLOAT a_fDeltaTime) __asm__("fn_7F1E29F0");
 
 // The entity's model, through its animated object (an inline the original

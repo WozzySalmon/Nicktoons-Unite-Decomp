@@ -180,7 +180,7 @@ extern TFLOAT lbl_80195A38 __asm__("lbl_80195A38");
 // The original's callers leave the argument of these virtuals in r4; their
 // code reads it, so they are written as functions that take it.
 TINT Unk7F0A5740Impl(APlayerEntity *a_pPlayer, TVector4 *a_pPlanes, TINT a_iCount) __asm__("fn_7F0A5740");
-TINT Unk7F28DF50(TVector4 *a_pPoint, TVector4 *a_pPlane) __asm__("fn_7F28DF50");
+TINT Unk7F28DF50(TVector4 *a_pPoint, TVector4 *a_pPlane) __asm__("ClassifyPlane__C12TUnk7F28DF4CRC6TPlane");
 void Unk7F0A2D5CImpl(APlayerEntity *a_pPlayer, TINT a_iUnk) __asm__("fn_7F0A2D5C");
 void Unk7F0A2DE0Impl(APlayerEntity *a_pPlayer, TINT a_iPlayer) __asm__("fn_7F0A2DE0");
 TINT Unk7F09D14CImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry) __asm__("fn_7F09D14C");

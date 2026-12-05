@@ -16,7 +16,7 @@ class TUnk80195D142B0 {
 public:
     void Unk7F1DFD80(TINT a_iMode) __asm__("fn_7F1DFD80");
     // AGiantClam passes the target and a grab/release flag.
-    void Unk7F1DFDFC(ANTWorldEntity *a_pTarget, TINT a_iUnk) __asm__("fn_7F1DFDFC");
+    void Unk7F1DFDFC(ANTWorldEntity *a_pTarget, TINT a_iUnk) __asm__("Unk7F1DFDFC__12TUnk7F1DF694ii");
 
     TUINT8 m_aUnk00[0x24];
     TINT m_iMode; // 0x24

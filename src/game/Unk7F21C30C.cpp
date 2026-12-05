@@ -26,35 +26,35 @@ public:
 
 class TUnk7F2204E4 : public TUnk7F221854 {
 public:
-    TUnk7F2204E4() __asm__("fn_7F2204E4");
+    TUnk7F2204E4() __asm__("__12TUnk7F2204E4");
     PARTICLE_TYPE_OVERRIDES
     TUINT8 m_aUnk30[0x1C0 - 0x30];
 };
 
 class TUnk7F2247B0 : public TUnk7F221854 {
 public:
-    TUnk7F2247B0() __asm__("fn_7F2247B0");
+    TUnk7F2247B0() __asm__("__12TUnk7F2247B0");
     PARTICLE_TYPE_OVERRIDES
     TUINT8 m_aUnk30[0xC0 - 0x30];
 };
 
 class TUnk7F229F98 : public TUnk7F221854 {
 public:
-    TUnk7F229F98() __asm__("fn_7F229F98");
+    TUnk7F229F98() __asm__("__12TUnk7F229F98");
     PARTICLE_TYPE_OVERRIDES
     TUINT8 m_aUnk30[0x90 - 0x30];
 };
 
 class TUnk7F229810 : public TUnk7F221854 {
 public:
-    TUnk7F229810() __asm__("fn_7F229810");
+    TUnk7F229810() __asm__("__12TUnk7F229810");
     PARTICLE_TYPE_OVERRIDES
     TUINT8 m_aUnk30[0xC0 - 0x30];
 };
 
 class TUnk7F229A0C : public TUnk7F221854 {
 public:
-    TUnk7F229A0C() __asm__("fn_7F229A0C");
+    TUnk7F229A0C() __asm__("__12TUnk7F229A0C");
     PARTICLE_TYPE_OVERRIDES
     TUINT8 m_aUnk30[0xB0 - 0x30];
 };

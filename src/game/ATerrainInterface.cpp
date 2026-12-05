@@ -14,7 +14,7 @@
 #include "toshi/TStringManager.h"
 
 static TBOOL Unk7F29C820() __asm__("fn_7F29C820");
-static void Unk7F064D1C() __asm__("fn_7F064D1C");
+void Unk7F064D1C();
 static void Unk7F05B9B0() __asm__("fn_7F05B9B0");
 
 extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");

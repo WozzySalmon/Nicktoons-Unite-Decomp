@@ -68,7 +68,7 @@ extern TUnkFxMgr5F4 *lbl_80195DA8 __asm__("lbl_80195DA8");
 extern TUnkFxMgr610 *lbl_80195DB8 __asm__("lbl_80195DB8");
 extern TUnk7F1FFB9C *lbl_80195DC0 __asm__("lbl_80195DC0");
 
-void *Unk7F1D9410Ctor(void *) __asm__("fn_7F1D9410");
+void *Unk7F1D9410Ctor(void *) __asm__("__12TUnk7F1D9410");
 void *Unk7F1D9754Ctor(void *) __asm__("fn_7F1D9754");
 void *Unk7F1F8550Ctor(void *) __asm__("fn_7F1F8550");
 void *Unk7F1E14E0Ctor(void *) __asm__("fn_7F1E14E0");
@@ -79,8 +79,8 @@ void *Unk7F1FE320Ctor(void *) __asm__("__12TUnk7F1FE320");
 void *Unk80195DB8Ctor(void *) __asm__("__12TUnk80195DB8");
 void *Unk7F1FFB9CCtor(void *) __asm__("__12TUnk7F1FFB9C");
 
-void Unk7F1D94B8(void *) __asm__("fn_7F1D94B8");
-void Unk7F1D9B38(void *, TFLOAT) __asm__("fn_7F1D9B38");
+void Unk7F1D94B8(void *) __asm__("Unk7F1D94B8__12TUnk7F1D9410");
+void Unk7F1D9B38(void *, TFLOAT) __asm__("Unk7F1D9B38__12TUnk7F1D9754f");
 void Unk7F1E15E8(void *, TFLOAT) __asm__("fn_7F1E15E8");
 void Unk7F1FBD74(void *, TFLOAT) __asm__("Unk7F1FBD74__12TUnk7F1FBFBCf");
 void Unk7F1FD618(void *, TFLOAT) __asm__("fn_7F1FD618");
@@ -89,7 +89,7 @@ void Unk7F1FE4A4(void *, TFLOAT) __asm__("Unk7F1FE4A4__12TUnk7F1FE320f");
 void Unk7F1FFA1C(void *, TFLOAT) __asm__("Unk7F1FFA1C__12TUnk80195DB8f");
 void Unk7F1FFC94(void *, TFLOAT) __asm__("Unk7F1FFC94__12TUnk7F1FFB9Cf");
 void Unk7F1F86D8(void *) __asm__("fn_7F1F86D8");
-void Unk7F1D9C68(void *) __asm__("fn_7F1D9C68");
+void Unk7F1D9C68(void *) __asm__("Unk7F1D9C68__12TUnk7F1D9754");
 void Unk7F1FFA7C(void *) __asm__("Unk7F1FFA7C__12TUnk80195DB8");
 
 TUnk80195D30::TUnk80195D30()

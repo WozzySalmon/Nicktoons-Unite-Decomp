@@ -10,13 +10,13 @@
 // still the original's code, so its functions keep their addresses' names.
 class TUnk7F1DDAA8 {
 public:
-    TUnk7F1DDAA8() __asm__("fn_7F1DDAA8");
-    void Unk7F1DDD34(TINT a_iFlag) __asm__("fn_7F1DDD34");
+    TUnk7F1DDAA8() __asm__("__15TUnk7F1DDAA8Aim");
+    void Unk7F1DDD34(TINT a_iFlag) __asm__("_._15TUnk7F1DDAA8Aim");
 
     void Unk7F1DDB58(const TString8 &a_rName1, const TString8 &a_rName2, void *a_pUnk,
                      TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3) __asm__("fn_7F1DDB58");
     void Unk7F1DE254(const TVector4 &a_rPos, TFLOAT a_fDeltaTime) __asm__("fn_7F1DE254");
-    void Unk7F1DE964() __asm__("fn_7F1DE964");
+    void Unk7F1DE964() __asm__("Unk7F1DE964__15TUnk7F1DDAA8Aim");
     void Unk7F1DDF50(const TVector4 &a_rPos, ANTWorldEntity *a_pTarget) __asm__("fn_7F1DDF50");
 
     TUINT8 m_aUnk00[0x18];  // 0x0

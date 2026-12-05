@@ -21,19 +21,19 @@ class TUnk800A6170 : public TUnk800A6170Data {
 public:
     // Members whose code is still the original's, named after their own
     // functions; the pickup calls all three with the effect as r3.
-    void Unk7F22BE9C(TFLOAT a_fValue) __asm__("fn_7F22BE9C");
-    void Unk7F229B7C(TFLOAT a_fValue) __asm__("fn_7F229B7C");
-    void Unk7F22B778(TINT a_iFlag, TBOOL a_bSet) __asm__("fn_7F22B778");
+    void Unk7F22BE9C(TFLOAT a_fValue) __asm__("SetUnk80__12TUnk7F229F98f");
+    void Unk7F229B7C(TFLOAT a_fValue) __asm__("SetInterval__12TUnk7F229A0Cf");
+    void Unk7F22B778(TINT a_iFlag, TBOOL a_bSet) __asm__("SetFlag__12TUnk7F229F98Usi");
     // AGhost attaches the ribbon to a bone of its weapon's model and sets two
     // flags (fn_7F2298EC, fn_7F229B84).
-    void Unk7F2298EC(class AModelInstance *a_pModel, TINT a_iBone) __asm__("fn_7F2298EC");
-    void Unk7F229B84(TBOOL a_bUnk1, TBOOL a_bUnk2) __asm__("fn_7F229B84");
+    void Unk7F2298EC(class AModelInstance *a_pModel, TINT a_iBone) __asm__("SetBone__12TUnk7F229810P14AModelInstancei");
+    void Unk7F229B84(TBOOL a_bUnk1, TBOOL a_bUnk2) __asm__("SetInterpFlag__12TUnk7F229A0Cii");
     // The ribbon's ring of sampled points, as called by AProjectileGhostFist.
-    TINT Unk7F22B5E0(const TVector4 &a_rVec1, const TVector4 &a_rVec2) __asm__("fn_7F22B5E0");
-    void Unk7F22BEB0(TINT a_iIndex, const TVector4 &a_rVec) __asm__("fn_7F22BEB0");
-    TFLOAT Unk7F22BEF8(TINT a_iIndex) __asm__("fn_7F22BEF8");
-    void Unk7F22BF20(TINT a_iIndex, TFLOAT a_fValue) __asm__("fn_7F22BF20");
-    TINT Unk7F22BF48(TINT a_iIndex) __asm__("fn_7F22BF48");
+    TINT Unk7F22B5E0(const TVector4 &a_rVec1, const TVector4 &a_rVec2) __asm__("AddPoint__12TUnk7F229F98RC8TVector4T1");
+    void Unk7F22BEB0(TINT a_iIndex, const TVector4 &a_rVec) __asm__("SetPosition__12TUnk7F229F98iRC8TVector4");
+    TFLOAT Unk7F22BEF8(TINT a_iIndex) __asm__("GetAge__12TUnk7F229F98i");
+    void Unk7F22BF20(TINT a_iIndex, TFLOAT a_fValue) __asm__("SetAge__12TUnk7F229F98if");
+    TINT Unk7F22BF48(TINT a_iIndex) __asm__("GetIndex__12TUnk7F229F98Ui");
 
     // The original's .rodata keeps these two effect names before this
     // unit's floats: inline members whose code the linker removed. The

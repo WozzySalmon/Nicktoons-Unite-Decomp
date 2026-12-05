@@ -12,7 +12,7 @@ public:
     TUnk7F0A7C68() {}
     // The original table has only this one function slot; the rest of its
     // 0x18 bytes are zero (as in lbl_80053D10).
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity) __asm__("fn_7F0A7C68");
+    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity) __asm__("Unk1__12TUnk7F0A7C68P14ANTWorldEntity");
 };
 
 #endif
