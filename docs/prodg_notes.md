@@ -1343,3 +1343,14 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   rotation runs on to a later `break` and the layout changes. The voice
   search `Unk7F03F2BC` (game/Unk7F037D6C.cpp) needed `if (i == iLast)
   break;` with the found case as `goto found;` past the `i = -1`.
+- **An inline helper that returns a value costs a register copy:** a
+  helper such as `p = Find(name); if (!p) p = Play(name); return p;` called
+  as `pRef = Helper(name);` keeps its own `p` and copies it into `pRef` at
+  the end (`mr. r3,r3` and a later `mr r30,r3`). The original's code with
+  the same body written out at each call site gives `mr. r30,r3` straight
+  into `pRef`. GCC's cross-jumping then merges the written-out copies'
+  identical tails, so the original shows one shared find-or-play block
+  that each `case` jumps to after loading its own name. A float parameter
+  of such a helper is also loaded at the inline's entry and kept in an
+  `f` register across the calls, instead of right before its use. (AJimmy's
+  move helpers `Unk7F098020` and `Unk7F0983E8`.)

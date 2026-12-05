@@ -9,6 +9,8 @@
 #include "toshi/TObject.h"
 #include "toshi/TPString8.h"
 #include "game/AJimmy.h"
+#include "game/AAnimatableObject.h"
+#include "game/TUnk7F02496C.h"
 #include "game/AConsoleVar.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk8019599C.h"
@@ -516,6 +518,86 @@ void AJimmy::Unk7F098838()
     }
 }
 
+// The air blaster's move for the state a_iState (unless it fires or
+// charges); a_fTime > 0 sets the move's time.
+void AJimmy::Unk7F098020(TINT a_iState, TFLOAT a_fTime)
+{
+    if (m_pAnimD0->Unk7F020E64(g_strAirBlastCharged.m_oString) ||
+        m_pAnimD0->Unk7F020E64(g_strAirBlastCharging.m_oString) ||
+        m_pAnimD0->Unk7F020E64(g_strAirBlastFire.m_oString) ||
+        m_pAnimD0->Unk7F020E64(g_strAirBlastFireCharged.m_oString))
+        return;
+    TUnk7F02496C *pRef = TNULL;
+    TFLOAT fSpeed = m_oComponents.m_pMotor->Unk11();
+    switch (a_iState) {
+    case 1:
+        pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strBlasterRun.m_oString);
+        if (!pRef)
+            pRef = m_pAnimD0->PlayAnimation(g_strBlasterRun.m_oString);
+        break;
+    case 0:
+        pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strBlasterWalk.m_oString);
+        if (!pRef)
+            pRef = m_pAnimD0->PlayAnimation(g_strBlasterWalk.m_oString);
+        break;
+    case 2:
+        pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strBlasterIdle.m_oString);
+        if (!pRef)
+            pRef = m_pAnimD0->PlayAnimation(g_strBlasterIdle.m_oString);
+        break;
+    case 0x14:
+        pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strBlasterStatJumpUp.m_oString);
+        if (fSpeed >= 0.1f || pRef) {
+            pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strBlasterRunJumpUp.m_oString);
+            if (!pRef)
+                pRef = m_pAnimD0->PlayAnimation(g_strBlasterRunJumpUp.m_oString);
+        } else {
+            pRef = m_pAnimD0->PlayAnimation(g_strBlasterStatJumpUp.m_oString);
+        }
+        break;
+    case 0x16:
+        if (!(fSpeed >= 0.1f)) {
+            pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strBlasterStatJumpDown.m_oString);
+            if (!pRef) {
+                pRef = m_pAnimD0->PlayAnimation(g_strBlasterStatJumpDown.m_oString);
+                if (pRef)
+                    pRef->Unk7F0246C8(1.3f);
+            }
+        } else {
+            pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strBlasterRunJumpDown.m_oString);
+            if (!pRef) {
+                pRef = m_pAnimD0->PlayAnimation(g_strBlasterRunJumpDown.m_oString);
+                if (pRef)
+                    pRef->Unk7F0246C8(1.3f);
+            }
+        }
+        break;
+    case 0x17:
+        if (!(fSpeed >= 0.1f)) {
+            pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strBlasterStatJumpLand.m_oString);
+            if (!pRef)
+                pRef = m_pAnimD0->PlayAnimation(g_strBlasterStatJumpLand.m_oString);
+        } else {
+            pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strBlasterRunJumpLand.m_oString);
+            if (!pRef)
+                pRef = m_pAnimD0->PlayAnimation(g_strBlasterRunJumpLand.m_oString);
+        }
+        break;
+    case 0xF:
+        pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strBlasterSkid.m_oString);
+        if (!pRef)
+            pRef = m_pAnimD0->PlayAnimation(g_strBlasterSkid.m_oString);
+        break;
+    case 0x10:
+        pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strBlasterSkidTurn.m_oString);
+        if (!pRef)
+            pRef = m_pAnimD0->PlayAnimation(g_strBlasterSkidTurn.m_oString);
+        break;
+    }
+    if (!(a_fTime <= 0.0f) && pRef)
+        pRef->Unk7F024750(a_fTime);
+}
+
 void AJimmy::Unk7F098320()
 {
     m_pAnimD0->Unk7F020DF4(g_strBlasterRun.m_oString);
@@ -528,6 +610,86 @@ void AJimmy::Unk7F098320()
     m_pAnimD0->Unk7F020DF4(g_strBlasterStatJumpUp.m_oString);
     m_pAnimD0->Unk7F020DF4(g_strBlasterStatJumpDown.m_oString);
     m_pAnimD0->Unk7F020DF4(g_strBlasterStatJumpLand.m_oString);
+}
+
+// The flare gun's move for the state a_iState (unless it fires or charges);
+// a_fTime > 0 sets the move's time.
+void AJimmy::Unk7F0983E8(TINT a_iState, TFLOAT a_fTime)
+{
+    if (m_pAnimD0->Unk7F020E64(g_strFlareGunCharged.m_oString) ||
+        m_pAnimD0->Unk7F020E64(g_strFlareGunCharging.m_oString) ||
+        m_pAnimD0->Unk7F020E64(g_strFlareGunFire.m_oString))
+        return;
+    TUnk7F02496C *pRef = TNULL;
+    TFLOAT fSpeed = m_oComponents.m_pMotor->Unk11();
+    switch (a_iState) {
+    case 1:
+        pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strFlareGunRun.m_oString);
+        if (!pRef)
+            pRef = m_pAnimD0->PlayAnimation(g_strFlareGunRun.m_oString);
+        break;
+    case 0:
+        pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strFlareGunWalk.m_oString);
+        if (!pRef)
+            pRef = m_pAnimD0->PlayAnimation(g_strFlareGunWalk.m_oString);
+        break;
+    case 2:
+        pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strFlareGunIdle.m_oString);
+        if (!pRef)
+            pRef = m_pAnimD0->PlayAnimation(g_strFlareGunIdle.m_oString);
+        break;
+    case 0x14:
+        if (!(fSpeed >= 0.1f)) {
+            pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strFlareGunStatJumpUp.m_oString);
+            if (!pRef)
+                pRef = m_pAnimD0->PlayAnimation(g_strFlareGunStatJumpUp.m_oString);
+        } else {
+            pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strFlareGunRunJumpUp.m_oString);
+            if (!pRef)
+                pRef = m_pAnimD0->PlayAnimation(g_strFlareGunRunJumpUp.m_oString);
+        }
+        break;
+    case 0x16:
+        if (!(fSpeed >= 0.1f)) {
+            pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strFlareGunStatJumpDown.m_oString);
+            if (!pRef) {
+                pRef = m_pAnimD0->PlayAnimation(g_strFlareGunStatJumpDown.m_oString);
+                if (pRef)
+                    pRef->Unk7F0246C8(1.3f);
+            }
+        } else {
+            pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strFlareGunRunJumpDown.m_oString);
+            if (!pRef) {
+                pRef = m_pAnimD0->PlayAnimation(g_strFlareGunRunJumpDown.m_oString);
+                if (pRef)
+                    pRef->Unk7F0246C8(1.3f);
+            }
+        }
+        break;
+    case 0x17:
+        if (!(fSpeed >= 0.1f)) {
+            pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strFlareGunStatJumpLand.m_oString);
+            if (!pRef)
+                pRef = m_pAnimD0->PlayAnimation(g_strFlareGunStatJumpLand.m_oString);
+        } else {
+            pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strFlareGunRunJumpLand.m_oString);
+            if (!pRef)
+                pRef = m_pAnimD0->PlayAnimation(g_strFlareGunRunJumpLand.m_oString);
+        }
+        break;
+    case 0xF:
+        pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strFlareGunSkid.m_oString);
+        if (!pRef)
+            pRef = m_pAnimD0->PlayAnimation(g_strFlareGunSkid.m_oString);
+        break;
+    case 0x10:
+        pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strFlareGunSkidTurn.m_oString);
+        if (!pRef)
+            pRef = m_pAnimD0->PlayAnimation(g_strFlareGunSkidTurn.m_oString);
+        break;
+    }
+    if (!(a_fTime <= 0.0f) && pRef)
+        pRef->Unk7F024750(a_fTime);
 }
 
 void AJimmy::Unk7F098690()

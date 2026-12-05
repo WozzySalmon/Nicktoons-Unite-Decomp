@@ -76,10 +76,10 @@ public:
     // Ends the quarter-back gear's charge (a_iUnk 1: also resets the gear).
     void Unk7F099AB4(TINT a_iUnk);
     void Unk7F0967D4() __asm__("fn_7F0967D4");
-    void Unk7F098020(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F098020");
+    void Unk7F098020(TINT a_iState, TFLOAT a_fTime);
     // Stops the air blaster's moves.
     void Unk7F098320();
-    void Unk7F0983E8(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F0983E8");
+    void Unk7F0983E8(TINT a_iState, TFLOAT a_fTime);
     // Stops the flare gun's moves.
     void Unk7F098690();
     void Unk7F098768(); // the gear's Unk7F1986A4(1)

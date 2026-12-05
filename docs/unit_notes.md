@@ -14757,3 +14757,10 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     (`TINT iEnergy = m_iUnk2E4;`, kept in r29 across the call), but the
     second branch's `return Unk7F0A0CE8(7, 0) != TNULL;` is placed at the
     end of the original (`bge` to it) and inline in ours.
+  - The weapon move helpers `Unk7F098020` (air blaster) and `Unk7F0983E8`
+    (flare gun) match with each case's find-or-play written out (`pRef =
+    m_pAnimD0->m_oUnk18.FindAnimationRef(name); if (!pRef) pRef =
+    m_pAnimD0->PlayAnimation(name);`); an inline helper adds a register
+    copy. The jump tests are `!(fSpeed >= 0.1f)` with the standing name
+    first. The blaster's jump-up first looks for its standing animation
+    and moves to the running one if that plays or Jimmy moves.
