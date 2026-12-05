@@ -28,6 +28,7 @@
 #include "game/AJimmySchedule.h"
 #include "game/AModelInstance.h"
 #include "game/AAnimationBreakpointFrame.h"
+#include "game/APlayerInputComponent.h"
 #include "game/AAnimatableObject.h"
 #include "game/TUnk80195C40.h"
 #include "game/TUnk80195D40.h"
@@ -418,6 +419,169 @@ void AJimmy::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 
     if (!bHandled)
         APlayerEntity::Unk7F080534(a_pBreakpoint, a_pUnk);
+}
+
+// Animation ends (slot 140): the jump landings and the weapons' charge and
+// fire animations. a_pBreakpoint is the animated object.
+void AJimmy::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+{
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
+    TBOOL bHandled = TTRUE;
+
+    if (Unk7F084624() == 0x17) {
+        if (pFrame->m_strName == lbl_801970E0) {
+            Unk7F079918(1);
+            TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.Unk7F024BC8();
+            if (pAnim != TNULL) {
+                pAnim->Unk7F024750(1.0f);
+                Unk7F098798(2, 1.0f);
+                pAnim->m_pSkeleton->UpdateState();
+            }
+        } else if (pFrame->m_strName == lbl_801970D8) {
+            Unk7F084810(1, -1.0f);
+            TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.Unk7F024BC8();
+            if (pAnim != TNULL) {
+                pAnim->Unk7F024750(1.0f);
+                Unk7F098798(1, 1.0f);
+                pAnim->m_pSkeleton->UpdateState();
+            }
+        }
+    } else {
+        bHandled = TFALSE;
+    }
+
+    if (pFrame->m_strName == g_strAirBlastCharging.m_oString) {
+        if (m_iUnk380 == 0) {
+            m_iUnk31C = 1;
+            m_pAnimD0->PlayAnimation(g_strAirBlastFire.m_oString);
+        } else {
+            Unk7F097B4C();
+        }
+        bHandled = TTRUE;
+    } else if (pFrame->m_strName == g_strAirBlastFire.m_oString) {
+        TINT iState = Unk7F084624();
+        if (iState == 2)
+            Unk7F098798(2, 1.0f);
+        else
+            Unk7F098798(iState, -1.0f);
+        bHandled = TTRUE;
+    } else if (pFrame->m_strName == g_strAirBlastFireCharged.m_oString) {
+        bHandled = TTRUE;
+        Unk7F098798(Unk7F084624(), -1.0f);
+    } else if (pFrame->m_strName == g_strQBackFire01.m_oString || pFrame->m_strName == g_strQBackFire02.m_oString) {
+        if (m_pUnk554->m_bUnk14 == TTRUE) {
+            bHandled = TTRUE;
+            m_pAnimD0->PlayAnimation(g_strQBackFire02.m_oString);
+        } else {
+            Unk7F099AB4(0);
+            bHandled = TTRUE;
+        }
+    } else if (pFrame->m_strName == g_strQBackCharging.m_oString) {
+        if (m_iUnk380 == 0) {
+            if (m_iUnk560 == 0) {
+                m_iUnk31C = 1;
+                m_pUnk554->Unk7F18BA1C();
+                m_pAnimD0->PlayAnimation(g_strQBackFire01.m_oString);
+                Unk7F084810(0x87, -1.0f);
+                m_oComponents.m_pMotor->Unk43(0);
+                m_pUnk16C = Unk7F0A0CE8(1, 0);
+                TVector4 vDirection;
+                Unk7F0A58D0(vDirection, this, m_vTranslation);
+                vDirection.NormaliseXZ();
+                m_pUnk554->Unk7F198024(vDirection, TFALSE);
+                Unk7F085164(vDirection);
+                Unk7F0804B0(0);
+                m_iUnk560 = 1;
+            }
+        } else {
+            Unk7F097B4C();
+        }
+        bHandled = TTRUE;
+    } else if (pFrame->m_strName == g_strShrinkerFire.m_oString) {
+        if (m_pUnk16C != TNULL) {
+            // The shrink gun ignores the vector.
+            m_pUnk550->Unk7F18BA10(*(const TVector4 *)TNULL, TFALSE);
+            m_iUnk388 = 0;
+            m_pUnk16C = TNULL;
+        }
+        bHandled = TTRUE;
+        m_pAnimD0->PlayAnimation(g_strShrinkerFireLp.m_oString);
+    } else if (pFrame->m_strName == g_strShrinkerFireLp.m_oString) {
+        m_iUnk31C = 0;
+        bHandled = TTRUE;
+        m_oComponents.m_pMotor->Unk13(m_fUnk15C * m_fUnk160 + m_fUnk15C);
+        Unk7F0803DC(m_iUnk558);
+        Unk7F0A3240();
+        Unk7F09C758();
+    } else if (pFrame->m_strName == g_strShrinkerOverload.m_oString) {
+        bHandled = TTRUE;
+        m_oComponents.m_pMotor->Unk7F0BB174(1);
+        m_oComponents.m_pMotor->Unk43(1);
+        m_iUnk31C = 0;
+        Unk7F079918(1);
+        Unk7F0803DC(m_iUnk558);
+    } else if (pFrame->m_strName == g_strShrinkerCharging.m_oString) {
+        if (m_iUnk380 == 0 && m_pUnk16C != TNULL) {
+            m_iUnk31C = 1;
+            m_pAnimD0->PlayAnimation(g_strShrinkerFire.m_oString);
+            m_iUnk388 = 1;
+            Unk7F084810(0x84, -1.0f);
+            m_oComponents.m_pMotor->Unk26();
+            m_oComponents.m_pMotor->Unk7F0BB174(0);
+            m_oComponents.m_pMotor->Unk43(0);
+        } else if (FindComponent<APlayerInputComponent>()->m_iUnk4C == 1) {
+            Unk7F097B4C();
+        }
+        bHandled = TTRUE;
+    } else if (pFrame->m_strName == g_strShrinkerCharged.m_oString) {
+        if (!((AAnimatableObject *)a_pBreakpoint)->Unk7F020E64(g_strShrinkerOverload.m_oString) && m_pUnk16C != TNULL) {
+            m_iUnk31C = 1;
+            m_pAnimD0->PlayAnimation(g_strShrinkerFire.m_oString);
+            m_iUnk388 = 1;
+            m_fUnk55C = 0.0f;
+            Unk7F084810(0x84, -1.0f);
+            m_oComponents.m_pMotor->Unk26();
+            m_oComponents.m_pMotor->Unk7F0BB174(0);
+            m_oComponents.m_pMotor->Unk43(0);
+        }
+        bHandled = TTRUE;
+    } else if (pFrame->m_strName == g_strAirBlastCharged.m_oString) {
+        if (m_iUnk31C == 2) {
+            m_iUnk31C = 1;
+            m_pAnimD0->PlayAnimation(g_strAirBlastFireCharged.m_oString);
+        }
+    } else if (g_strFlareGunCharged.m_oString == pFrame->m_strName) {
+        if (m_iUnk31C == 2) {
+            m_iUnk31C = 1;
+            m_pAnimD0->PlayAnimation(g_strFlareGunFire.m_oString);
+        }
+        bHandled = TTRUE;
+    } else if (g_strFlareGunCharging.m_oString == pFrame->m_strName) {
+        if (m_iUnk380 == 0) {
+            m_iUnk31C = 1;
+            m_pAnimD0->PlayAnimation(g_strFlareGunFire.m_oString);
+        } else {
+            Unk7F097B4C();
+        }
+        bHandled = TTRUE;
+    } else if (g_strFlareGunFire.m_oString == pFrame->m_strName) {
+        m_iUnk31C = 0;
+        Unk7F084810(2, -1.0f);
+        bHandled = TTRUE;
+        Unk7F09C758();
+        Unk7F098798(Unk7F084624(), -1.0f);
+    } else if (g_strAmusingAb01.m_oString == pFrame->m_strName) {
+        m_iUnk524 = 0;
+        bHandled = TTRUE;
+        Unk7F098798(Unk7F084624(), 1.0f);
+    } else if (g_strAmusingFg01.m_oString == pFrame->m_strName) {
+        m_iUnk524 = 0;
+        bHandled = TTRUE;
+        Unk7F098798(Unk7F084624(), 1.0f);
+    }
+
+    if (!bHandled)
+        APlayerEntity::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
 }
 
 void AJimmy::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)

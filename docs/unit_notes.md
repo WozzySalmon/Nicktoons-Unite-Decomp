@@ -14774,3 +14774,9 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   - Slot 138 (breakpoints) follows Danny's: the stack slots need the
     position vectors declared before the model block / before the "nozzle"
     lookup (`oMatrix.GetTranslation(vPos)` into a vector declared earlier).
+  - Slot 140 (animation ends): `bHandled` starts true and is cleared when
+    the state isn't 0x17; "airBlast_CHARGED" leaves it unchanged. The
+    first parameter is the animated object (`shrinker_CHARGED` tests
+    `((AAnimatableObject *)a_pBreakpoint)->Unk7F020E64(shrinker_OVERLOAD)`),
+    and `shrinker_FIRE` calls the shrink gun's slot 6 with a null vector
+    reference (the gun ignores it).
