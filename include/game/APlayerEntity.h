@@ -146,7 +146,8 @@ public:
     // fn_7F09B870: adds a component to the list at 0x510.
     void AddComponent(TUnk7F08861C *a_pComponent);
 
-    static void Unk7F0A58D0(TVector4 &a_rOut, APlayerEntity *a_pPlayer, const TVector4 &a_rVec) __asm__("fn_7F0A58D0");
+    // The aiming direction (see APlayerEntity.cpp).
+    static TVector4 Unk7F0A58D0(APlayerEntity *a_pPlayer, const TVector4 &a_rcFrom);
 
     virtual void Unk7F09FC4C(TINT) __asm__("fn_7F09FC4C"); // slot 145: ABob's constructor passes 0
     virtual TBOOL Unk7F0A2B08(); // slot 146

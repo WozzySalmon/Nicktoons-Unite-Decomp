@@ -388,8 +388,7 @@ void ADanny::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             Unk7F084810(0x84, -1.0f);
             m_iUnk31C = 1;
             if (GetUnk174() == 0 || GetUnk174() == 1) {
-                TVector4 vDirection;
-                Unk7F0A58D0(vDirection, this, m_vTranslation);
+                TVector4 vDirection = Unk7F0A58D0(this, m_vTranslation);
                 if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) <= 1)
                     m_pAnimD0->PlayAnimation(s_strComboRight.m_oString);
                 else if (!(m_oComponents.m_pMotor->Unk11() <= 0.1f))
@@ -413,8 +412,7 @@ void ADanny::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         if (m_iUnk31C == 1) {
             Unk7F084810(0x84, -1.0f);
             if (GetUnk174() == 0 || GetUnk174() == 1) {
-                TVector4 vDirection;
-                Unk7F0A58D0(vDirection, this, m_vTranslation);
+                TVector4 vDirection = Unk7F0A58D0(this, m_vTranslation);
                 if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) <= 1)
                     m_pAnimD0->PlayAnimation(s_strComboRight.m_oString);
                 else if (!(m_oComponents.m_pMotor->Unk11() <= 0.1f))
@@ -589,8 +587,7 @@ void ADanny::Unk7F0A76E4(TINT a_iUnk)
             return;
 
         TBOOL bStarted = TTRUE;
-        TVector4 vDirection;
-        Unk7F0A58D0(vDirection, this, m_vTranslation);
+        TVector4 vDirection = Unk7F0A58D0(this, m_vTranslation);
         TFLOAT fDistance = 0.0f;
         switch (m_iUnk570) {
         case 0:

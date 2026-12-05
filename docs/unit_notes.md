@@ -14816,3 +14816,21 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   m_apPlayers[iPlayer] : TNULL`); the open-coded `pPlayer = TNULL; if
   (iPlayer <= 3) pPlayer = ...` order puts the null branch first, and a
   ternary on `GetArray()[i]` swaps the `lwzx` operands.
+- `game/APlayerEntity.cpp` `fn_7F0A58D0` is now
+  `APlayerEntity::Unk7F0A58D0(APlayerEntity *, const TVector4 &)` (static,
+  returns the aiming direction **by value**; it verifies). The body ends
+  with `mr r3, <return slot>`, the sign of a by-value class return; the old
+  `void (TVector4 &out, ...)` declaration let the callers compile, but a
+  `TVector4 &` return reorders one caller's argument set-up. Callers now
+  write `TVector4 vDirection = Unk7F0A58D0(this, pos);` (ABob, ADanny,
+  AJimmy unchanged in code; ADanny's slot 140 went from 25 to 19 differing
+  words), and ATimmy's slot 138 now verifies with the weapon's slot-
+  `Unk74` vector passed straight in (`Unk7F0A58D0(this,
+  m_pActiveWeapon->Unk74())`, so `vDirection`'s slot comes before the
+  temporary's). Shape of the body: the target block declares `TVector4
+  vDiff = target - from;` (copied from the subtraction's temporary); the
+  facing test is in the `if` condition, `if (!m_pUnk16C ||
+  !(DotXZ(Unk7F084050(), vResult) >= 0.707f)) { fallback }`, so the
+  facing's temporary still holds its stack slot while the fallback's first
+  statement is expanded (a separate `if` with a block-scoped facing vector
+  lets the fallback reuse that slot).

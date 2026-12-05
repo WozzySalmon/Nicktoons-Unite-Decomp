@@ -256,9 +256,7 @@ void ATimmy::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
             vDirection.NormaliseXZ();
             m_pActiveWeapon->Unk7F18BA10(vDirection, TFALSE);
         } else if (pFrame->m_strName == lbl_80196C60 || pFrame->m_strName == lbl_80196C5C) {
-            TVector4 vDirection;
-            TVector4 vTarget = m_pActiveWeapon->Unk74();
-            Unk7F0A58D0(vDirection, this, vTarget);
+            TVector4 vDirection = Unk7F0A58D0(this, m_pActiveWeapon->Unk74());
             m_pActiveWeapon->Unk7F18BA10(vDirection, m_iUnk550);
             m_iUnk550 = bHandled;
             bHandled = TTRUE;

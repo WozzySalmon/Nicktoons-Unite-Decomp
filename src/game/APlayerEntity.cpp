@@ -1005,6 +1005,43 @@ TINT Unk7F0A5740Impl(APlayerEntity *a_pPlayer, TVector4 *a_pPlanes, TINT a_iCoun
     return 1;
 }
 
+// The direction a player aims in: towards the target at 0x16C (its slot 29
+// position, the vertical part clipped to 0.0874 of the horizontal distance)
+// unless that is more than 45 degrees off the player's facing; otherwise the
+// facing, made level and square to the motor's up vector (slot 46).
+// The dot product of the x and z parts.
+static inline TFLOAT DotXZ(const TVector4 &a_rcA, const TVector4 &a_rcB)
+{
+    return a_rcA.x * a_rcB.x + a_rcA.z * a_rcB.z;
+}
+
+// The direction a player aims in: towards the target at 0x16C (its slot 29
+// position, the height clipped to 0.0874 of the level distance) unless that
+// is more than 45 degrees off the player's facing; otherwise the facing,
+// made level and square to the motor's up vector (slot 46).
+TVector4 APlayerEntity::Unk7F0A58D0(APlayerEntity *a_pPlayer, const TVector4 &a_rcFrom)
+{
+    TVector4 vResult;
+    if (a_pPlayer->m_pUnk16C != TNULL) {
+        TVector4 vDiff = a_pPlayer->m_pUnk16C->Unk7F0847A8() - a_rcFrom;
+        TFLOAT fLimit = vDiff.MagnitudeXZ() * 0.0874f;
+        vResult = vDiff;
+        TMath::Clip(vResult.y, -fLimit, fLimit);
+        vResult.Normalise();
+    }
+    if (a_pPlayer->m_pUnk16C == TNULL || !(DotXZ(a_pPlayer->Unk7F084050(), vResult) >= 0.707f)) {
+        vResult = a_pPlayer->Unk7F084050();
+        vResult.NormaliseXZ();
+        vResult.w = 1.0f;
+        TVector4 vUp = a_pPlayer->m_oComponents.m_pMotor->Unk46();
+        TVector4 vSide;
+        vSide.CrossProduct(vUp, vResult);
+        vResult.CrossProduct(vSide, vUp);
+        vResult.Normalise();
+    }
+    return vResult;
+}
+
 // The inline callback functions.
 inline TBOOL TUnk7F0A77A4::Unk1(ANTWorldEntity *a_pEntity)
 {

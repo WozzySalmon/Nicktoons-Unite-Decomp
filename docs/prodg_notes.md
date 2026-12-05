@@ -1384,3 +1384,16 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   where `r3` held the comparison's load). A separate block-local pointer in
   the first loop uses a scratch register and no copy (TUnk80195C20's
   destructor).
+- **A temporary made in an `if` condition keeps its stack slot through the
+  body's first statement:** `if (!p || !(Dot(Get(), v) >= k)) { v = F();
+  TVector4 a = G(); ... }` puts `F()`'s temporary in a fresh slot (the
+  condition's temporary is freed only after that statement), and `a` then
+  reuses `F()`'s. Written as a separate `if (p) { TVector4 f = Get(); if
+  (...) return v; }`, the facing's slot is free again and the body's
+  vectors move down a slot. Stack slot reuse in a function is a strong hint
+  about where temporaries and block-scoped variables were.
+- **A class returned by value ends with `mr r3, rN`:** the callee returns
+  the hidden return-slot pointer it was given. A `void F(T &out, ...)`
+  declaration compiles the same at the callers (`T v; F(v, ...)` and `T v =
+  F(...)` both pass `&v` in r3) but not in the callee, and `T &F(T &out,
+  ...)` changes the order of the callers' argument set-up.

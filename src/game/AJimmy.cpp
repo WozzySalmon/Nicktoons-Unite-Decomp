@@ -375,8 +375,7 @@ void AJimmy::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
                     oModel->Unk7F05C25C(m_iUnk540, oMatrix);
                 }
                 oMatrix.GetTranslation(vPos);
-                TVector4 vDirection;
-                Unk7F0A58D0(vDirection, this, vPos);
+                TVector4 vDirection = Unk7F0A58D0(this, vPos);
                 bHandled = TTRUE;
                 m_pUnk548->Unk7F18C500(&vDirection);
             }
@@ -387,8 +386,7 @@ void AJimmy::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
                 TINT iNozzle = m_pUnk54C->Unk7F18B468()->Unk7F05C1C0(TString8("nozzle"));
                 m_pUnk444->Unk7F18B468()->Unk7F05C25C(iNozzle, oMatrix);
                 oMatrix.GetTranslation(vPos);
-                TVector4 vDirection;
-                Unk7F0A58D0(vDirection, this, vPos);
+                TVector4 vDirection = Unk7F0A58D0(this, vPos);
                 if (m_pUnk16C == TNULL) {
                     m_pUnk54C->Unk7F18F8D0(vDirection, TNULL);
                 } else {
@@ -474,8 +472,7 @@ void AJimmy::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                 Unk7F084810(0x87, -1.0f);
                 m_oComponents.m_pMotor->Unk43(0);
                 m_pUnk16C = Unk7F0A0CE8(1, 0);
-                TVector4 vDirection;
-                Unk7F0A58D0(vDirection, this, m_vTranslation);
+                TVector4 vDirection = Unk7F0A58D0(this, m_vTranslation);
                 vDirection.NormaliseXZ();
                 m_pUnk554->Unk7F198024(vDirection, TFALSE);
                 Unk7F085164(vDirection);
@@ -859,8 +856,7 @@ void AJimmy::Unk7F0A76E4(TINT a_iUnk)
             Unk7F084810(0x87, -1.0f);
             m_oComponents.m_pMotor->Unk43(0);
             m_pUnk16C = Unk7F0A0CE8(1, 0);
-            TVector4 vDirection;
-            Unk7F0A58D0(vDirection, this, m_vTranslation);
+            TVector4 vDirection = Unk7F0A58D0(this, m_vTranslation);
             vDirection.NormaliseXZ();
             m_pUnk554->Unk7F198024(vDirection, TFALSE);
             Unk7F085164(vDirection);
@@ -1399,8 +1395,7 @@ void AJimmy::Unk7F09C968(TINT a_iUnk)
                 Unk7F084810(0x87, -1.0f);
                 m_oComponents.m_pMotor->Unk43(0);
                 m_pUnk16C = Unk7F0A0CE8(1, 0);
-                TVector4 vDirection;
-                APlayerEntity::Unk7F0A58D0(vDirection, this, m_vTranslation);
+                TVector4 vDirection = APlayerEntity::Unk7F0A58D0(this, m_vTranslation);
                 vDirection.NormaliseXZ();
                 m_pUnk554->Unk7F198024(vDirection, 0);
                 Unk7F085164(vDirection);
