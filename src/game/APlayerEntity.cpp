@@ -1741,7 +1741,7 @@ void APlayerEntity::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             PPropertyValue oValue(TUnk80195D1C::ms_pSingleton->Unk7F1C77F8(m_iUnk314));
             pText->Unk7F0124B0(0x40, 0x5D, oValue);
         }
-        m_pUnk458->Unk7F01E2D4((TINT)pText);
+        m_pUnk458->Unk7F01E2D4(pText->m_wszText);
         m_pUnk458->Unk7F01E788();
         break;
     }

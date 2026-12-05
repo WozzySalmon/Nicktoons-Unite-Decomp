@@ -691,7 +691,7 @@ TBOOL TUnk7F01DBCC::OnAttach()
     TUINT32 uiColour = ((TUINT32)(TINT)(TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk34 * 255.0f) << 24) |
                        ((TUINT32)(TINT)(TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk38 * 255.0f) << 16) |
                        ((TUINT32)(TINT)(TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk30 * 255.0f) << 8) | 0xFF;
-    m_pElement28->m_uiUnkF4 = uiColour;
+    m_pElement28->m_oText.m_uiColour = uiColour;
     TUnk80195DE0::ms_pSingleton->m_pUnk24->AddChildTail(static_cast<TUnkGUIElement *>(m_pElement28));
     p44->Unk16(1);
     p48->Unk16(1);
@@ -767,13 +767,13 @@ void TUnk7F01DBCC::Unk7F01E054(TFLOAT a_fDeltaTime)
 {
     TFLOAT fValue = 0.0f;
     if (m_iUnk30 == 1) {
-        fValue = Unk7F209F18(m_pElement28->m_pText);
+        fValue = Unk7F209F18(&m_pElement28->m_oText);
     } else if (m_iUnk34 == 1) {
         fValue = (TFLOAT)(TUINT8)m_pElement44->m_iUnk94;
         fValue -= a_fDeltaTime * TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk2C;
         TMath::Clip(fValue, 0.0f, 1.0f);
         if (m_iUnk30 == 1)
-            Unk7F209E5C(m_pElement28->m_pText, fValue);
+            Unk7F209E5C(&m_pElement28->m_oText, fValue);
         if (m_iUnk34 == 1)
             Unk7F01EC5C(fValue);
         if (!(fValue > 0.0f)) {
@@ -809,14 +809,13 @@ TINT TUnk7F01DBCC::Unk7F01E2CC()
     return m_iUnk2C;
 }
 
-void TUnk7F01DBCC::Unk7F01E2D4(TINT a_iUnk)
+void TUnk7F01DBCC::Unk7F01E2D4(const TWCHAR *a_wszText)
 {
     if (m_pElement28 != TNULL) {
-        TUnk7F20E4B0Text *p = m_pElement28->m_pText;
-        p->m_iUnk4C = a_iUnk;
-        p->m_iUnk5C = 1;
-        TFLOAT fWidth = Unk7F2AD250((void *)TUnk801956CC::ms_pSingleton, p, 1.0f);
-        Unk7F2AE9EC(p, 1, fWidth, (TFLOAT)Unk7F2AD1B8(TUnk801956CC::ms_pSingleton));
+        TUnk7F20E4B0Text *pText = &m_pElement28->m_oText;
+        pText->m_wszText = a_wszText;
+        pText->m_iUnk5C = 1;
+        Unk7F2AE9EC(&m_pElement28->m_oText, 1, Unk7F2AD250(m_pUnk58, a_wszText, 1.0f), Unk7F2AD1B8(m_pUnk58));
     }
 }
 
@@ -842,8 +841,8 @@ void TUnk7F01DBCC::Unk7F01E560(TVector4 &a_rOut)
 void TUnk7F01DBCC::Unk7F01E788()
 {
     Unk7F01E7E4(1);
-    Unk7F209E5C(m_pElement28->m_pText, 1.0f);
-    Unk7F01E048(1, TUnk8019599C::ms_pSingleton->m_pUnk00->m_fUnk00);
+    Unk7F209E5C(&m_pElement28->m_oText, 1.0f);
+    Unk7F01E048(1, TUnk8019599C::ms_pSingleton->m_pUnk0C->m_fUnk00);
 }
 
 void TUnk7F01DBCC::Unk7F01E7E4(TINT a_iUnk)

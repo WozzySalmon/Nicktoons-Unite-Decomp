@@ -120,14 +120,18 @@ public:
     void Unk7F20AF24(TFLOAT a_fValue) __asm__("fn_7F20AF24");
     TUINT8 m_aUnk98[0x118 - 0x98];
 };
-// The text object the overlay-shadow element edits through its pointer at
-// 0xB8; only the two integers it writes are declared.
+// The text object embedded at the overlay-shadow element's 0xB8 (0x64
+// bytes, TUnk7F2AE940 in game/TUnk7F20E4B0.h); only the fields this unit
+// writes are declared.
 class TUnk7F20E4B0Text {
 public:
-    TUINT8 m_aUnk00[0x4C];
-    TINT m_iUnk4C; // 0x4C
+    TUINT8 m_aUnk00[0x3C];
+    TUINT32 m_uiColour; // 0x3C
+    TUINT8 m_aUnk40[0xC];
+    const TWCHAR *m_wszText; // 0x4C
     TUINT8 m_aUnk50[0xC];
-    TINT m_iUnk5C; // 0x5C
+    TINT m_iUnk5C;      // 0x5C
+    TUINT8 m_aUnk60[0x4];
 };
 
 class TUnk7F20E4B0 : public TUnkGUIElement {
@@ -141,10 +145,7 @@ public:
     TVector4 m_vUnk70;          // 0x70
     TVector4 m_vUnk80;          // 0x80
     TUINT8 m_aUnk90[0x28];      // 0x90..0xB7
-    TUnk7F20E4B0Text *m_pText;  // 0xB8
-    TUINT8 m_aUnkBC[0x38];      // 0xBC..0xF3
-    TUINT32 m_uiUnkF4;          // 0xF4
-    TUINT8 m_aUnkF8[0x11C - 0xF8];
+    TUnk7F20E4B0Text m_oText;   // 0xB8..0x11B
 };
 class TUnk7F038C88 : public TUnk7F204B5CData {
 public:
@@ -281,7 +282,8 @@ public:
     void Unk7F01E18C(TINT a_iUnk);
     void Unk7F01E22C(TINT a_iUnk);
     TINT Unk7F01E2CC();
-    void Unk7F01E2D4(TINT a_iUnk);
+    // Shows a_wszText, sized to the font at 0x58.
+    void Unk7F01E2D4(const TWCHAR *a_wszText);
     void Unk7F01E560(TVector4 &a_rOut);
     void Unk7F01E788();
     void Unk7F01E7E4(TINT a_iUnk);
