@@ -3337,8 +3337,21 @@ game/AShieldPopper.cpp:
 	.bss        start:0x8012D2E0 end:0x8012D310
 
 game/Unk7F1F53C4.cpp:
-	.vmtext     start:0x7F1F53C4 end:0x7F1F69B8
+	.vmtext     start:0x7F1F53C4 end:0x7F1F5F20
+
+game/Unk7F1F5F20.cpp:
+	.vmtext     start:0x7F1F5F20 end:0x7F1F6318
+	.rodata     start:0x800A0578 end:0x800A0590
+
+game/Unk7F1F6318.cpp:
+	.vmtext     start:0x7F1F6318 end:0x7F1F6434
+	.rodata     start:0x800A0590 end:0x800A0608
+
+game/Unk7F1F6434.cpp:
+	.vmtext     start:0x7F1F6434 end:0x7F1F69B8
 	.ctors      start:0x7F314FE0 end:0x7F314FE4
+	.rodata     start:0x800A0608 end:0x800A06C8
+	.sbss       start:0x80197500 end:0x80197508
 
 game/AWalkerShield.cpp:
 	.vmtext     start:0x7F1F69B8 end:0x7F1F8024

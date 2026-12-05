@@ -33,6 +33,13 @@ public:
         y += a_rcVec.y;
         z += a_rcVec.z;
     }
+    // OpenToshi's: the sum of two vectors.
+    void Add(const TVector3 &a_rcVec1, const TVector3 &a_rcVec2)
+    {
+        x = a_rcVec1.x + a_rcVec2.x;
+        y = a_rcVec1.y + a_rcVec2.y;
+        z = a_rcVec1.z + a_rcVec2.z;
+    }
     void operator+=(const TVector3 &a_rcVec) { Add(a_rcVec); }
     TVector3 &operator-=(const TVector3 &a_rcVec)
     {

@@ -11,6 +11,12 @@ public:
     // Empty, but it makes arrays of planes run a constructor loop
     // (TRenderContext's constructor has four empty ones).
     TPlane() {}
+    // OpenToshi's: the plane with a normal through a point.
+    TPlane(const TVector3 &a_rcNormal, const TVector3 &a_rcPoint)
+    {
+        m_Normal = a_rcNormal;
+        m_fDistance = TVector3::DotProduct(a_rcNormal, a_rcPoint);
+    }
 
     // Sets the plane through three points (the normal is
     // counter-clockwise). The file has two copies of this code; neither

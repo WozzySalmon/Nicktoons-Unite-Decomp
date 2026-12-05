@@ -176,7 +176,7 @@ void ABob::Unk7F082B5C(TFLOAT a_fDeltaTime)
     ((AWeapon *)m_pUnk548)->Unk7F18BA0C(a_fDeltaTime);
     ((AWeapon *)m_pUnk54C)->Unk7F18BA0C(a_fDeltaTime);
     ((AWeapon *)m_pUnk550)->Unk7F18BA0C(a_fDeltaTime);
-    m_pUnk558->Unk7F1F59A4(a_fDeltaTime);
+    m_pUnk558->Update(a_fDeltaTime);
     ((AWeapon *)m_pUnk554)->Unk7F18BA0C(a_fDeltaTime);
 
     TMatrix44 oTransform;
@@ -491,7 +491,7 @@ void ABob::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
             if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(5), 5) == 2)
                 fScale = 5.0f;
             bHandled = TTRUE;
-            m_pUnk558->Unk7F1F56F4(vPosition, fScale);
+            m_pUnk558->Start(vPosition, fScale);
             ((AWeapon *)m_pUnk54C)->Unk7F18B524(TTRUE, TTRUE);
         } else if (pFrame->m_strName == s_strKaratebothtrailstart.m_oString) {
             if (m_iUnk5A8 != 0)
@@ -1272,7 +1272,7 @@ ABob::~ABob()
         delete m_pUnk3B4;
     delete m_pUnk3B0;
     if (m_pUnk558 != TNULL)
-        m_pUnk558->Unk7F1F561C(3);
+        delete m_pUnk558;
     delete (AWeapon *)m_pUnk54C;
     delete (AWeapon *)m_pUnk548;
     delete (AWeapon *)m_pUnk554;

@@ -2,29 +2,45 @@
 #define GAME_TUNK7F1F53C4_H
 
 #include "toshi/TPString8.h"
+#include "toshi/TVector4.h"
+#include "game/TUnk7F1F5F20.h"
 
-// The pooled ribbon-effect name owned by game/Unk7F1F53C4.cpp, which also
-// starts this effect (fn_7F1F5810); AWeaponFoamGloves reads the same name.
+// The pooled effect names owned by game/Unk7F1F53C4.cpp: the shockwave's
+// ring particles (AWeaponFoamGloves reads the same name) and its splashes.
 extern TPString8 lbl_80197234 __asm__("lbl_80197234");
+extern TPString8 lbl_80197238 __asm__("lbl_80197238");
 
-class ANTWorldEntity;
-class TVector4;
+class APlayerEntity;
+class AParticleEmitter;
+class TMatrix44;
 
-// The 0xE0-byte karate trail effect that ABob makes for its foam gloves
-// (fn_7F1F53C4 constructs it for an entity). Its unit is still the
-// original's code. fn_7F1F561C is its deleting destructor, called with 3;
-// it is declared as a plain member because a non-virtual destructor can't
-// take an __asm__ name.
+// The soak-slam shockwave that ABob makes for its bomb hit (0xE0 bytes, no
+// vtable): four models on a time line, a ring of particles that each get a
+// matrix, a few splashes spawned at random round the centre, and a growing
+// sphere that hits enemies. Address names; the code is in
+// src/game/Unk7F1F53C4.cpp.
 class TUnk7F1F53C4 {
 public:
-    TUnk7F1F53C4(ANTWorldEntity *a_pOwner) __asm__("fn_7F1F53C4");
-    void Unk7F1F561C(TINT a_iFlags) __asm__("fn_7F1F561C");
-    // The per-frame update (ABob's slot 11 passes the time step).
-    void Unk7F1F59A4(TFLOAT a_fDeltaTime) __asm__("fn_7F1F59A4");
-    // Starts a splash at a position with a scale (ABob's "bombHit").
-    void Unk7F1F56F4(const TVector4 &a_rvPosition, TFLOAT a_fScale) __asm__("fn_7F1F56F4");
+    TUnk7F1F53C4(APlayerEntity *a_pOwner);
+    ~TUnk7F1F53C4();
 
-    TUINT8 m_aUnk00[0xE0]; // 0x00..0xDF
+    // Starts the shockwave at a position with a scale (ABob's "bombHit").
+    void Start(const TVector4 &a_rPosition, TFLOAT a_fScale);
+    // The per-frame update (ABob's slot 11 passes the time step).
+    void Update(TFLOAT a_fDeltaTime);
+
+    TUnk7F1F5F20 m_aModels[4];          // 0x00
+    TFLOAT m_fTime;                     // 0xA0: -1 when not running
+    TFLOAT m_fSpawnTime;                // 0xA4
+    TUINT8 m_aUnkA8[0x8];               // 0xA8
+    TVector4 m_vPosition;               // 0xB0
+    AParticleEmitter *m_pSplashEmitter; // 0xC0
+    AParticleEmitter *m_pRingEmitter;   // 0xC4
+    TINT m_iSplashesLeft;               // 0xC8
+    APlayerEntity *m_pOwner;            // 0xCC
+    TFLOAT m_fRadius;                   // 0xD0
+    TMatrix44 *m_pMatrices;             // 0xD4: one per ring particle
+    TUINT8 m_aUnkD8[0x8];               // 0xD8
 };
 
 #endif

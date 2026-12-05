@@ -14026,3 +14026,41 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   `B` unshifted (ours hoists `R << 24` and `B << 8`), so its register
   allocation differs throughout; colour component types and an alpha
   local made no difference.
+
+## The soak-slam shockwave: game/Unk7F1F53C4.cpp, Unk7F1F5F20.cpp, Unk7F1F6318.cpp, Unk7F1F6434.cpp (0x7F1F53C4-0x7F1F69B8)
+
+- The old single range is four source files: its `.rodata` has four
+  `"bad_alloc"` starts (0x800A0448, 0x800A0578, 0x800A0590, 0x800A0608).
+  The `.ctors` entry (fn_7F1F698C) belongs to the last.
+- `game/Unk7F1F5F20.cpp` (Matching, 9/9): `TUnk7F1F5F20`, one model of the
+  shockwave (0x28 bytes: a `TRef<AModelInstance>`, a time line of four
+  times, three scales, an alpha and an overall scale). Its `.rodata` is
+  `"bad_alloc"`, an empty string (a stripped inline in the header) and the
+  two 1.0f constants. The deleting destructor needs `toshi/TMemory.h`, or
+  GCC calls `__builtin_delete` instead of `TFree`.
+- `game/Unk7F1F6318.cpp` (Matching, 6/6): `TUnk7F1F6318`, the ring with a
+  second effect at its start; it holds a `TUnk7F1F6434` at 0 (the
+  destructor calls the member's destructor with 2) and forwards to it.
+- `game/Unk7F1F6434.cpp` (NonMatching, 6/9 VERIFIED): `TUnk7F1F6434`, a
+  one-particle ring (system, particle, time). `GetScreenWidth` (fn_7F1F6700)
+  verifies with OpenToshi's `TPlane(normal, point)` constructor and
+  `TVector3::Add(a, b)` (both added to the headers), `vNormal.Negate3();
+  vNormal.w = 1.0f;` and `TVector3 vHit1 = vDir1 * fFar;` (the scaled ray
+  is the hit point's slot). Differing: `Start` (1 word: the original's
+  shared `lis r9,0x800a` for the two -1.0f stores has no relocation in dtk's
+  listing) and `Update` (8: the registers of the shrink branch). The
+  `.rodata` (0x800A0608-0x800A06C8) and `.sbss` (0x80197500-0x80197508, two
+  colour words only the static initialiser writes) are assigned and
+  byte-identical, so the unit can be linked once `Update` matches.
+- `game/Unk7F1F53C4.cpp` (NonMatching, 2/4): `TUnk7F1F53C4`, the shockwave
+  (0xE0 bytes) that ABob starts on its bomb hit. The constructor and the
+  destructor VERIFY. The particle loops need the list in a local
+  (`TNodeList<AParticle> *pList = &m_pRingEmitter->m_oParticleList;`) and
+  `it != pList->End()`: with the list read through the member each time,
+  GCC reloads it after every store. The matrix loop writes
+  `it->m_iUnk6C = iOffset + (TINT)m_pMatrices` and adds 0x40 after `it++`.
+  `Start` and `Update` differ in register allocation (the original gives a
+  stack vector's address no callee-saved register).
+- Store order rules used here: `SetTimes`/`SetScales` and the constructor
+  zero stores follow the "last store first" rule (see
+  `docs/prodg_notes.md`).
