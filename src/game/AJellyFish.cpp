@@ -236,10 +236,7 @@ void AJellyFish::Unk7F084810(TINT a_iUnk1, TFLOAT a_fUnk)
     if (a_iUnk1 == Unk7F084624())
         return;
 
-    m_iUnk88 = a_iUnk1;
-    m_ucUnkB8 &= 0xFE;
-    m_fUnk90 = a_fUnk;
-    m_fUnk8C = 0.5f;
+    ANTWorldEntity::Unk7F084810(a_iUnk1, a_fUnk);
     Unk7F0D48F4(a_iUnk1);
 }
 
@@ -248,8 +245,8 @@ void AJellyFish::Unk7F0D4604(TFLOAT a_fDeltaTime)
     TVector4 vDir = m_oComponents.m_pMotor->Unk24();
     vDir.NormaliseXZ();
 
-    TFLOAT fOut = 0.0f;
-    this->Unk7F082520(vDir, fOut, a_fDeltaTime, 0.5f, lbl_801984C8, 0.05f, 0.1f, 18.0f);
+    TFLOAT fOut = 0.5f;
+    this->Unk7F082520(vDir, fOut, a_fDeltaTime, 0.05f, lbl_801984C8, 0.1f, 1.0f, 18.0f);
 
     m_pAnimD0->GetModelRef()->Unk7F05BD54(m_vTranslation, Unk7F084050());
 }

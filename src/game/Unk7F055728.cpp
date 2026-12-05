@@ -66,7 +66,7 @@
 #include "toshi/TVector4.h"
 
 TUnk7F055728::TUnk7F055728()
-    : m_iUnk04(0), m_pUnk8(TNULL), m_pUnkC(TNULL), m_pUnk10(TNULL), m_fUnk14(1.0f), m_iUnk18(0), m_iUnk1C(0), m_iUnk20(0),
+    : m_iUnk04(0), m_pUnk8(TNULL), m_pUnkC(TNULL), m_pUnk10(TNULL), m_fUnk14(70.0f), m_iUnk18(0), m_iUnk1C(0), m_iUnk20(0),
       m_iUnk24(0), m_iUnk30(0), m_oEmitter(this)
 {
     m_bUnk50 = TTRUE;

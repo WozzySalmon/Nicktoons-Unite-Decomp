@@ -820,7 +820,7 @@ TINT ADoomsdayTrooper::Unk7F0D17D0() { return 0; }
 TFLOAT ADoomsdayTrooper::Unk7F084634() { return 0.5f; }
 TFLOAT ADoomsdayTrooper::Unk7F07FAB0()
 {
-    if (m_fUnk44C == 0.5f)
+    if (m_fUnk44C == 0.0f)
         return ANTCharEntity::Unk7F07FAB0();
     return m_fUnk44C;
 }

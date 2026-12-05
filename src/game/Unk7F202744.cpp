@@ -1569,7 +1569,7 @@ TUnk7F211480::TUnk7F211480()
 {
     m_pPicture = TNULL;
     m_iUnk5C = 0;
-    m_fUnk60 = 1.0f;
+    m_fUnk60 = 0.0f;
 }
 
 TUnk7F211480::~TUnk7F211480()
