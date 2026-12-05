@@ -29,12 +29,10 @@ void Unk7F00F57C(void *a_pData);
 
 void TUnk7F00F128::Unk01()
 {
-    // The original keeps the array's address in a saved register (r24)
-    // set among the loop's hoisted constants; this form schedules it one
-    // place earlier (4 instructions differ). Setting pScale inside the loop
-    // matches, but no one would write that.
+    // pScale is declared first and set just before the call: initialised
+    // at its declaration, GCC schedules its address one place earlier.
     TFLOAT af[6];
-    TFLOAT *pScale = af;
+    TFLOAT *pScale;
 
     for (TINT i = 1; i <= 4; i++) {
         m_aEntries[i].m_pScreen = this;
@@ -54,6 +52,7 @@ void TUnk7F00F128::Unk01()
     af[3] = fScale;
     af[4] = 0.0f;
     af[5] = 0.0f;
+    pScale = af;
     Unk7F2AF228(pTransform, pScale);
 
     TUnk7F00B270::Unk01();

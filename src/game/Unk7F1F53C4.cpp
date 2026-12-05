@@ -124,9 +124,7 @@ void TUnk7F1F53C4::Update(TFLOAT a_fDeltaTime)
                         TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
                         TVector4 vDirection(pRandom->GetFloatMinMax(-1.0f, 1.0f), 0.0f, pRandom->GetFloatMinMax(-1.0f, 1.0f), 1.0f);
                         vDirection.Normalise();
-                        TVector4 vOffset = vDirection * pRandom->GetFloatRange(0.0f, 0.75f);
-                        TVector4 vPosition = m_vPosition + vOffset;
-                        pParticle->m_vUnk10 = vPosition;
+                        pParticle->m_vUnk10 = m_vPosition + vDirection * pRandom->GetFloatRange(0.0f, 0.75f);
                     }
                 }
                 if (m_iSplashesLeft == 0 && m_pSplashEmitter) {
