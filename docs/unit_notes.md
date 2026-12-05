@@ -13982,3 +13982,30 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     with `+1/+2/+3` gives 311. The first corner's UV is copied with a
     plain assignment (integer moves; `TVector2`'s copy constructor copies
     floats).
+
+## game/Unk7F229810.cpp (0x7F229810-0x7F22C128): the ribbon particle systems (NonMatching)
+
+- Three classes on `TUnk7F221854`, all address names, in
+  `include/game/TUnk7F229F98.h`: `TUnk7F229F98` "ribbon_particles" (0x90
+  bytes, vtable `lbl_800A62E0`, 21 slots, GetType 20), `TUnk7F229A0C`
+  "interp_ribbon_particles" (0xB0, `lbl_800A6170`, GetType 30) and
+  `TUnk7F229810` "bone_ribbon_particles" (0xC0, `lbl_800A5FE0`, GetType 10).
+  A ribbon is a ring of points (position, direction, age pages at
+  0x30/0x40/0x50; head 0x68, tail 0x6C, capacity 0x70). Slot 21 is a new
+  virtual (`Finish`: let the ribbon run out).
+- The file defines the bone class first, then the interp class, then the
+  base: that is the text order. The base's in-class `IsType`/`Create`/
+  `GetType` and slot 2 come after the static initialiser; the derived
+  classes' are out of line.
+- `TUnkPages::SetCount` takes a `TINT` and tests `(count & mask) > 0`: on a
+  count loaded from a word (the ribbon's capacity) the original branches with
+  `ble`; on a halfword or a just-truncated register it stays `beq`, so the
+  other particle units are unchanged.
+- The base `Unk14`'s count is computed into a `TUINT` local and then stored
+  to the halfword: stored directly, GCC shortens the subtraction to halfword
+  loads.
+- Still differing: the base constructor (the `m_iUnk84 = 0` store is always
+  scheduled first; the original stores it last), `Unk12`/`Reset` (the
+  original zeroes `m_uiUnk2` from its own register and stores `m_usFlags`
+  last) and the render (`Unk15`, a strip of two vertices per point: the batch
+  fetch is in the `while` condition, as the original jumps to the test).

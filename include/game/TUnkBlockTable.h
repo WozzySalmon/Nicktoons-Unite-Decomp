@@ -201,10 +201,10 @@ public:
 
     // Makes the table long enough for a_uiCount elements; TFALSE when it
     // can't (the table then holds as many blocks as it got).
-    TBOOL SetCount(TUINT a_uiCount)
+    TBOOL SetCount(TINT a_iCount)
     {
-        TINT iBlocks = (TINT)a_uiCount >> Size::sm_iShift;
-        if (a_uiCount & Size::sm_iMask)
+        TINT iBlocks = a_iCount >> Size::sm_iShift;
+        if ((a_iCount & Size::sm_iMask) > 0)
             iBlocks++;
         return SetBlockCount(iBlocks);
     }

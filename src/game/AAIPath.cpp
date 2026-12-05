@@ -26,21 +26,20 @@ TFLOAT AAIPath::Unk7F1BDC98(const TVector4 &a_rvPosition, AAIWaypoint *a_pWaypoi
 
 void AAIPath::RemoveWaypoints(AAIWaypoint *a_pStart, AAIWaypoint *a_pEnd)
 {
-    AAIWaypoint *pWaypoint = a_pStart;
     AAIWaypoint *pEnd = a_pEnd;
-    if (pWaypoint == pEnd)
+    if (a_pStart == pEnd)
     {
-        pWaypoint->Remove();
-        AAIWaypoint::sm_FreeList.PushBack(pWaypoint);
+        a_pStart->Remove();
+        AAIWaypoint::sm_FreeList.PushBack(a_pStart);
         return;
     }
     do
     {
-        AAIWaypoint *pItem = pWaypoint;
-        pWaypoint = (AAIWaypoint *)pWaypoint->m_pNext;
+        AAIWaypoint *pItem = a_pStart;
+        a_pStart = (AAIWaypoint *)a_pStart->m_pNext;
         pItem->Remove();
         AAIWaypoint::sm_FreeList.PushBack(pItem);
-    } while (pWaypoint != pEnd);
+    } while (a_pStart != pEnd);
     pEnd->Remove();
     AAIWaypoint::sm_FreeList.PushBack(pEnd);
 }
