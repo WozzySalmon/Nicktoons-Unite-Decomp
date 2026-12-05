@@ -43,6 +43,7 @@
 #include "game/TUnk80195DE0.h"
 #include "game/APlayerEntity.h"
 #include "game/TUnk80195D1C.h"
+#include "game/TUnk7F20D7D0.h"
 #include "game/TUnk80195D0C.h"
 #include "toshi/PPropertyReader.h"
 
@@ -1366,6 +1367,42 @@ TUnk7F20CD9C::~TUnk7F20CD9C()
     }
 }
 
+// The weapon icon's owner: its weapon at 0x174 and its character at 0x318.
+class TUnk7F20CD9COwner {
+public:
+    TUINT8 m_aUnk00[0x174];
+    TINT m_iUnk174;
+    TUINT8 m_aUnk178[0x318 - 0x178];
+    TINT m_iUnk318;
+};
+
+void TUnk7F20CD9C::Tick(TFLOAT a_fDeltaTime)
+{
+    if (!m_pUnkBC)
+        TUnk7F20DA24::Tick(a_fDeltaTime);
+    if (m_iUnkC0 == ((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk174) {
+        if (m_iUnkC8 == 0)
+            m_fUnkC4 += a_fDeltaTime;
+    } else {
+        Unk7F20D40C();
+    }
+    if (m_iUnkC8 == 0)
+        Unk7F20D374();
+    TUnk7F20DA24::Tick(a_fDeltaTime);
+}
+
+void TUnk7F20CD9C::Unk7F20D260(TINT a_iMode)
+{
+    TUnk8019565C00 *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk00;
+    if (a_iMode == 1)
+        m_pUnkB4->m_oPicture.m_iUnk3C = (TINT)(pBlock->m_fUnkFC * 255.0f) << 24 | (TINT)(pBlock->m_fUnk100 * 255.0f) << 16 |
+                                        (TINT)(pBlock->m_fUnk104 * 255.0f) << 8 | (TINT)(m_pUnkB8->Unk16() * 255.0f);
+    else {
+        TINT iWhite = 0xFF;
+        m_pUnkB4->m_oPicture.m_iUnk3C = iWhite << 24 | iWhite << 16 | iWhite << 8 | (TINT)(m_pUnkB4->Unk16() * 255.0f);
+    }
+}
+
 void TUnk7F20CD9C::Unk7F20D374()
 {
     if (!(m_fUnkC4 < TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkAC)) {
@@ -1379,6 +1416,17 @@ void TUnk7F20CD9C::Unk7F20D3C8()
     Unk7F20D4DC(1);
     Unk7F20D508(0);
     m_iUnkC8 = 0;
+}
+
+void TUnk7F20CD9C::Unk7F20D40C()
+{
+    m_iUnkC0 = TUnk80195C40::ms_pSingleton->Unk7F194FCC(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
+    TUnk7F2AECAC *pEntry = TUnk80195DE0::ms_pSingleton->Unk7F20992C(
+        TUnk80195C40::ms_pSingleton->Unk7F196394(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318, m_iUnkC0));
+    m_pUnkB8->Unk7F20E35C(pEntry);
+    Unk7F20D4DC(0);
+    Unk7F20D508(1);
+    m_fUnkC4 = 0.0f;
 }
 
 void TUnk7F20CD9C::Unk7F20D49C()
@@ -1424,11 +1472,38 @@ void TUnk7F20CD9C::Unk7F20D56C(TINT a_iRunning)
     m_pUnkB8->Unk14(a_iRunning, 0, 1);
 }
 
+void TUnk7F20CD9C::Unk7F20D5E4(TFLOAT a_fScale)
+{
+    if (m_pUnkB4)
+        m_pUnkB4->m_oTransform.Scale(a_fScale, a_fScale);
+}
+
+void TUnk7F20CD9C::Unk7F20D658(TFLOAT a_fScale)
+{
+    if (m_pUnkB8)
+        m_pUnkB8->m_oTransform.Scale(a_fScale, a_fScale);
+}
+
 void TUnk7F20CD9C::Unk7F20D6CC(TINT a_iAnchor, TINT a_iPivot)
 {
     TUnk7F20E260 *pPicture = m_pUnkB4;
     pPicture->m_iUnk2C = a_iAnchor;
     pPicture->m_iUnk30 = a_iPivot;
+}
+
+void TUnk7F20CD9C::Unk7F20D6DC(TINT a_iMode)
+{
+    if (m_iUnkCC != a_iMode) {
+        TUnk7F2AECAC *pEntry;
+        if (a_iMode == 0)
+            pEntry = TUnk80195DE0::ms_pSingleton->Unk7F209A9C(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
+        else
+            pEntry = TUnk80195DE0::ms_pSingleton->Unk7F209C0C(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
+        if (pEntry) {
+            m_pUnkB4->Unk7F20E35C(pEntry);
+            m_iUnkCC = a_iMode;
+        }
+    }
 }
 
 void TUnk7F20CD9C::Unk7F20D758(TFLOAT a_fUnk)
@@ -1440,6 +1515,62 @@ void TUnk7F20CD9C::Unk7F20D758(TFLOAT a_fUnk)
 void TUnk7F20CD9C::Unk13()
 {
     m_pUnkB4->Unk15(m_pUnkB8->Unk16());
+}
+
+// ---- TUnk7F20D7D0: a two-choice prompt box ----
+
+TUnk7F20D7D0::~TUnk7F20D7D0()
+{
+    if (m_pUnk60) {
+        m_pUnk60->RemoveFromParent();
+        delete m_pUnk60;
+        m_pUnk60 = TNULL;
+    }
+    if (m_pUnk5C) {
+        m_pUnk5C->RemoveFromParent();
+        delete m_pUnk5C;
+        m_pUnk5C = TNULL;
+    }
+    m_pUnk58->RemoveFromParent();
+    delete m_pUnk58;
+    m_pUnk54->RemoveFromParent();
+    delete m_pUnk54;
+}
+
+void TUnk7F20D7D0::Unk13()
+{
+    TFLOAT fWidth, fHeight;
+    GetDimensions(fWidth, fHeight);
+    m_pUnk54->SetDimensions(fWidth, fHeight);
+    TFLOAT fBorderWidth, fBorderHeight;
+    m_pUnk54->Unk7F21AF44(fBorderWidth, fBorderHeight);
+    fWidth -= fBorderWidth * 2.0f;
+    m_pUnk58->SetLayoutWidth(fWidth);
+}
+
+void TUnk7F20D7D0::Tick(TFLOAT a_fDeltaTime)
+{
+}
+
+TBOOL TUnk7F20D7D0::Unk12(TINT a_iKey)
+{
+    if (m_iUnk4C == 1 && m_iUnk50 == 0) {
+        if (m_iUnk64 == a_iKey) {
+            m_iUnk50 = 2;
+            return TTRUE;
+        }
+        if (m_iUnk68 == a_iKey) {
+            m_iUnk50 = 1;
+            return TTRUE;
+        }
+        return TFALSE;
+    }
+    return TFALSE;
+}
+
+TINT TUnk7F20D7D0::Unk14()
+{
+    return m_iUnk50;
 }
 
 // ---- TUnk7F204E20: the HUD of a character ----
@@ -1880,14 +2011,6 @@ void TUnk7F203B2C::Unk7F203D2C()
 // ---- TUnk7F20CD9C: the constructor ----
 
 void Unk7F2AF2A4(void *a_pUnk, TFLOAT a_fUnk) __asm__("Rotate__14T2GUITransformf");
-
-class TUnk7F20CD9COwner {
-public:
-    TUINT8 m_aUnk00[0x174];
-    TINT m_iUnk174;
-    TUINT8 m_aUnk178[0x318 - 0x178];
-    TINT m_iUnk318;
-};
 
 TUnk7F20CD9C::TUnk7F20CD9C(void *a_pOwner, TFLOAT a_fUnk)
 {

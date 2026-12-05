@@ -14173,3 +14173,24 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   registers from the start. Same unsolved shape as TUnk7F20A894's
   constructor (docs/prodg_notes.md "high half of a float constant hoisted").
 
+## Unk7F202744.cpp: the weapon icon's methods and the prompt box (0x7F20D1C4-0x7F20DA24)
+
+- `TUnk7F20CD9C` (the weapon icon): `Tick`, `Unk7F20D260`, `Unk7F20D40C`,
+  `Unk7F20D5E4`, `Unk7F20D658` and `Unk7F20D6DC` verify (its constructor
+  still differs). `Tick` calls the base `Tick` and carries on when it has
+  no owner (the original's), and tests "same weapon" first:
+  `if (C0 == owner->174) { if (!C8) C4 += dt; } else D40C(); if (!C8) D374();`.
+  `Unk7F20D40C` needs the picture lookup in a local before
+  `m_pUnkB8->Unk7F20E35C(pEntry)`. `Unk7F20D5E4/D658` are
+  `T2GUITransform::Scale`.
+- `Unk7F20D260`'s white-with-alpha is `TINT iWhite = 0xFF; iWhite << 24 |
+  iWhite << 16 | iWhite << 8 | alpha` (the original's `li r0,-0x100; or`):
+  the literal 0xFFFFFF00, `~0xFF` or `-0x100` give `oris; ori` instead.
+- `TUnk7F20D7D0` (vtable `_vt.12TUnk7F20D7D0`, base TUnkGUIElement, three
+  new virtuals in slots 12-14) is a two-choice prompt: all 5 functions
+  verify. No code in the retail game references the vtable but the
+  destructor, so there is no constructor and the size is unknown. Its
+  destructor's `if (p) delete p;` is plain `delete p` (GCC tests for null).
+  The vtable is followed by the next file's `"bad_alloc"`, so this is the
+  last class of its source file.
+

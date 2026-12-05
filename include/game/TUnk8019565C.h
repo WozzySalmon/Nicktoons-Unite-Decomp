@@ -187,7 +187,10 @@ public:
     TFLOAT m_fUnkD8;     // 0xD8
     TUINT8 m_aUnkDC[0x1C]; // 0xDC..0xF7
     TFLOAT m_fUnkF8;     // 0xF8
-    TUINT8 m_aUnkFC[0x18]; // 0xFC..0x113
+    TFLOAT m_fUnkFC;     // 0xFC: the weapon icon's colour, 0 to 1
+    TFLOAT m_fUnk100;    // 0x100
+    TFLOAT m_fUnk104;    // 0x104
+    TUINT8 m_aUnk108[0xC]; // 0x108..0x113
     TFLOAT m_fUnk114;    // 0x114
     TFLOAT m_fUnk118;    // 0x118
     TFLOAT m_fUnk11C;    // 0x11C
