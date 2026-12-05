@@ -62,19 +62,14 @@ APropPickupable::APropPickupable(TINT a_i188, TINT a_i18C)
     m_iUnk248 = 0;
 }
 
-APropPickupable::APropPickupable(TINT a_i188, TINT a_i18C, TFLOAT a_f190, TFLOAT a_f1F8, TFLOAT a_f200)
+APropPickupable::APropPickupable(TFLOAT a_f190, TINT a_i188, TINT a_i18C, TFLOAT a_f1F8, TFLOAT a_f200)
     : AWorldPropAnimated()
 {
-    TFLOAT f190 = a_f190;
-    TINT i188 = a_i188;
-    TFLOAT f1F8 = a_f1F8;
-    TFLOAT f200 = a_f200;
-    TINT i18C = a_i18C;
     m_vUnk170 = TVector4::VEC_ZERO;
     m_fUnk184 = 18.0f;
-    m_fUnk190 = f190;
-    m_iUnk188 = i188;
-    m_iUnk18C = i18C;
+    m_iUnk188 = a_i188;
+    m_iUnk18C = a_i18C;
+    m_fUnk190 = a_f190;
     m_iUnk180 = 0;
     m_pUnk194 = TNULL;
     m_iUnk198 = 0;
@@ -86,8 +81,8 @@ APropPickupable::APropPickupable(TINT a_i188, TINT a_i18C, TFLOAT a_f190, TFLOAT
     m_iUnk1F0 = 0;
     m_iUnk1FC = 1;
     m_fUnk1F4 = 5.0f;
-    m_fUnk1F8 = f1F8;
-    m_fUnk200 = f200;
+    m_fUnk1F8 = a_f1F8;
+    m_fUnk200 = a_f200;
     m_iUnk204 = 1;
     m_pUnk208 = TNULL;
     m_iUnk20C = 0;

@@ -16,7 +16,7 @@ class APropPickupable : public AWorldPropAnimated {
 
 public:
     APropPickupable(TINT a_i188 = 0, TINT a_i18C = 0);
-    APropPickupable(TINT a_i188, TINT a_i18C, TFLOAT a_f190, TFLOAT a_f1F8, TFLOAT a_f200);
+    APropPickupable(TFLOAT a_f190, TINT a_i188, TINT a_i18C, TFLOAT a_f1F8, TFLOAT a_f200);
     virtual ~APropPickupable(); // slot 1
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11

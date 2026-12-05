@@ -51,7 +51,7 @@ static const TFLOAT s_fBombGlow = 0.2f;
 TDEFINE_CLASS(APropBomb, APropPickupable, 0x10000, 16);
 
 APropBomb::APropBomb()
-    : APropPickupable(0, 1, s_fPickupScale0, s_fPickupScale1, s_fPickupScale2)
+    : APropPickupable(s_fPickupScale0, 0, 1, s_fPickupScale1, s_fPickupScale2)
     , m_iUnk250(-1)
     , m_iUnk254(0)
 {

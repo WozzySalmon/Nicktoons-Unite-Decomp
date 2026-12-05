@@ -21,7 +21,7 @@ extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 TDEFINE_CLASS(APropBall, APropPickupable, 0x10000, 16);
 
 APropBall::APropBall()
-    : APropPickupable(0, 1, 1.0f, 0.65f, 0.05f)
+    : APropPickupable(1.0f, 0, 1, 0.65f, 0.05f)
 {
     TVector4 v(0.2f, 0.2f, 0.2f, 1.0f);
     Unk7F082B04(v);
