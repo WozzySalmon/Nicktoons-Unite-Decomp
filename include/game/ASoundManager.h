@@ -13,6 +13,7 @@
 #include "toshi/TVector4.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/T2Vector.h"
+#include "toshi/T2DataVector.h"
 #include "toshi/T2ObjectPool.h"
 #include "toshi/TSingleton.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -80,64 +81,8 @@ struct ASoundSample {
 };
 
 // A sound's samples: a dynamic vector without the virtual destructor (0x14
-// bytes). Its Size and Clear are template copies whose element type's name
-// is unknown (fn_7F041D04 in this unit, fn_7F0061BC in AApplication).
-class ASoundSampleVector : public T2GenericDynamicVector {
-public:
-    // T2DynamicVector's iterator.
-    class Iterator {
-    public:
-        Iterator() {}
-        Iterator(const Iterator &a_rOther) : m_iIndex(a_rOther.m_iIndex), m_pVector(a_rOther.m_pVector) {}
-
-        ASoundSample *operator->() { return &((ASoundSample *)m_pVector->m_poElements)[m_iIndex]; }
-        TBOOL operator!=(const Iterator &a_rOther) const
-        {
-            return m_iIndex != a_rOther.m_iIndex || m_pVector != a_rOther.m_pVector;
-        }
-        Iterator &operator++()
-        {
-            m_iIndex++;
-            return *this;
-        }
-
-        TINT m_iIndex;                 // 0x0
-        ASoundSampleVector *m_pVector; // 0x4
-    };
-
-    ASoundSampleVector(T2Allocator *a_pAllocator, TINT a_iInitialSize, TINT a_iGrowSize)
-        : T2GenericDynamicVector(a_pAllocator, a_iInitialSize, a_iGrowSize, sizeof(ASoundSample))
-    {
-    }
-    // An empty vector on the same allocator, then a copy of the elements.
-    ASoundSampleVector(const ASoundSampleVector &a_rOther) : T2GenericDynamicVector(a_rOther.m_pAllocator, 0, 0, 0)
-    {
-        *this = a_rOther;
-    }
-    // Clear, then Copy.
-    ASoundSampleVector &operator=(const ASoundSampleVector &a_rOther) __asm__("fn_7F0421E8");
-    Iterator Begin() __asm__("fn_7F042228");
-    Iterator End() __asm__("fn_7F04223C");
-    ~ASoundSampleVector()
-    {
-        Clear();
-        if (m_pAllocator != TNULL)
-            Reallocate(0, sizeof(ASoundSample));
-        else
-            m_poElements = TNULL;
-    }
-
-    TINT Size() const __asm__("fn_7F041D04");
-    // Grows the capacity to at least a_iSize.
-    void Reserve(TINT a_iSize) __asm__("fn_7F041B0C");
-    void PushBack(const ASoundSample &a_rSample) __asm__("fn_7F041B3C");
-    void Clear() __asm__("fn_7F0061BC");
-    // Drops the samples past a_iCapacity and reallocates to that capacity.
-    void Unk7F041788(TINT a_iCapacity) __asm__("fn_7F041788");
-    ASoundSample &operator[](TINT a_iIndex) { return ((ASoundSample *)m_poElements)[a_iIndex]; }
-    // T2DynamicVector's offset-first access.
-    ASoundSample &At(TINT a_iIndex) { return *(ASoundSample *)(a_iIndex * sizeof(ASoundSample) + (TUINT)m_poElements); }
-};
+// bytes). Its Clear is the instance in AApplication's range (fn_7F0061BC).
+typedef T2DataVector<ASoundSample> ASoundSampleVector;
 
 // A sound definition (0x348 bytes, 0x2B3 of them in the manager): its node
 // links it into the list of the group it belongs to.

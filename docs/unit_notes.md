@@ -14672,3 +14672,22 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     added, and the bottom edge is computed inside the column loop (`TINT
     iBottom = iY + iHeight;`, hoisted by the compiler into a copy); the row
     ends with `iY += iHeight`.
+- `game/Unk7F037D6C`: the sample vector (`ASoundSampleVector`) is now a
+  typedef of `T2DataVector<ASoundSample>` (`include/toshi/T2DataVector.h`,
+  the dynamic vector without the virtual destructor). Its instances at the
+  end of the unit verify under their template names: `Reserve`, `PushBack`
+  (the copy is a 0x18-byte word loop), `Size`, `Erase(from, to)`,
+  `Unk7F041788` (erase past n, then reallocate to n), `operator=`
+  (`Clear` then `Copy`, returning void), `Begin`, `End`. Added to the
+  template (additive): an inline `Iterator(index, vector)` constructor and
+  `->`, `!=`, `++`, the copy constructor, `operator=`, `Begin`, `End`,
+  `PushBack`, `Erase`, `Unk7F041788`, `operator[]`.
+  - `Erase` copies both indices into locals first and indexes with
+    `operator[]` (elements + offset); after `MemMove` it reads the indices
+    through the references again (`m_iNumElements -= to - from`).
+  - Its `Clear` is the instance at 0x7F0061BC in AApplication's range, as
+    are the command list's `Front`, `Size`, `IsEmpty` and `Begin`
+    (0x7F006170-0x7F0061AC). `OfferTemplateInstances` in AApplication.cpp
+    now offers all five (they verify), but GCC emits them in another order
+    than the original (sample `Clear`, `Size`, `Begin`, the TString8
+    `Clear`, `Front`, `IsEmpty`); the unit is still NonMatching.

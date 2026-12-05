@@ -22,6 +22,7 @@
 #include "game/TUnk80195DE0.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "toshi/TRenderInterface.h"
+#include "game/ASoundManager.h"
 
 // Functions from other files, not identified yet. C names, so they link to the
 // original code's symbols.
@@ -888,6 +889,17 @@ void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock)
 inline void OfferTemplateInstances(T2DynamicVector<TString8> &a_rStrings)
 {
     a_rStrings.Clear(); // fn_7F0060E8
+}
+
+// The sound manager's command list and sample vector (game/Unk7F037D6C.cpp
+// calls them).
+inline void OfferTemplateInstances(T2DList<ASoundCommand> &a_rCommands, ASoundSampleVector &a_rSamples)
+{
+    a_rCommands.Front();   // 0x7F006170
+    a_rCommands.Size();    // 0x7F006178
+    a_rCommands.IsEmpty(); // 0x7F006198
+    a_rCommands.Begin();   // 0x7F0061AC
+    a_rSamples.Clear();    // 0x7F0061BC
 }
 
 // The size of the breakpoint list of a named animation (game/ANamedAnimation.cpp calls it).
