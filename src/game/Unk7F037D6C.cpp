@@ -120,7 +120,7 @@ void TUnk7F037D6C::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 // Plays front-end sound a_iSound at full volume.
 TINT ASoundManager::Unk7F03CBE8(TINT a_iSound)
 {
-    return Unk7F03CCBC(a_iSound, 0, 1.0f, 0.0f, -1, -2, -1);
+    return Unk7F03CCBC(a_iSound, 1.0f, 0, 0.0f, -1, -2, -1);
 }
 
 TINT ASoundManager::Unk7F03CC28(TINT a_iSound, TSoundExtra a_oExtra)
@@ -130,7 +130,7 @@ TINT ASoundManager::Unk7F03CC28(TINT a_iSound, TSoundExtra a_oExtra)
 
 TINT ASoundManager::Unk7F03CC8C(TINT a_iSound, TINT a_i0, TSoundExtra a_oExtra, TFLOAT a_fVolume, TFLOAT a_fPitch)
 {
-    return Unk7F03CCBC(a_iSound, a_i0, a_fVolume, a_fPitch, a_oExtra.m_i1, a_oExtra.m_i2, a_oExtra.m_i3);
+    return Unk7F03CCBC(a_iSound, a_fVolume, a_i0, a_fPitch, a_oExtra.m_i1, a_oExtra.m_i2, a_oExtra.m_i3);
 }
 
 TFLOAT ASoundManager::Unk7F03CAC4(TINT a_iSound)
@@ -300,7 +300,7 @@ TINT ASoundManager::Unk7F03CEBC(TINT a_iSound, const TVector4 &a_rcPosition, TFL
     AFreeCamera *pCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4();
     if (a_fDistanceSq != -1.0f && a_fDistanceSq < TVector4::DistanceSq(pCamera->GetMatrix().GetTranslation(), a_rcPosition))
         return -1;
-    TINT iVoice = Unk7F03CCBC(a_iSound, a_iUnk, a_fUnk1, a_fUnk2, -1, -2, -1);
+    TINT iVoice = Unk7F03CCBC(a_iSound, a_fUnk1, a_iUnk, a_fUnk2, -1, -2, -1);
     if (iVoice == -1)
         return -1;
     ASoundDef *pSounds = m_aSounds;
@@ -325,6 +325,82 @@ void ASoundManager::Unk7F03D92C(TINT a_iSound, const TVector4 &a_rcPosition, TFL
             Unk7F03E810(6, a_fTime, pVoice, it->m_pSample, vPosition, it, 0, -1);
         }
     }
+}
+
+TINT ASoundManager::Unk7F03CCBC(TINT a_iSound, TFLOAT a_fVolume, TINT a_i0, TFLOAT a_fPitch, TINT a_i1, TINT a_i2, TINT a_i3)
+{
+    TINT iVoice = -1;
+    if (a_iSound != -1) {
+        ASoundDef *pSounds = m_aSounds;
+        ASoundDef *pSound = &pSounds[a_iSound];
+        if (pSound->m_oSamples.Size() != 0) {
+            iVoice = Unk7F03F2BC();
+            if (iVoice == -1)
+                return -1;
+            ASoundVoice *pVoices = m_aVoices;
+            ASoundVoice *pVoice = &pVoices[iVoice];
+            pVoice->m_iUnk348 = a_i1;
+            pVoice->m_iUnk34C = a_i2;
+            pVoice->m_iUnk350 = a_i3;
+            pVoice->m_fUnk14 = Unk7F0412B0();
+            ASoundGroup *pGroups = m_aGroups;
+            pGroups[pSound->m_iGroup].m_oVoices.PushBack(pVoice);
+            TUINT32 uiFlags = pSound->m_uiFlags;
+            if (a_i0 == 1) {
+                uiFlags |= 1;
+                pVoice->m_fUnk1C = Unk7F0412B0();
+            }
+            if (!(a_fVolume <= 1.0f))
+                a_fVolume = 1.0f;
+            pVoice->m_fVolume = a_fVolume;
+            pVoice->m_pSound = pSound;
+            pVoice->m_fPitch = 1.0f;
+            TINT iCount = pSound->m_oUnk30.Size();
+            pVoice->m_oUnk70 = pSound->m_oUnk314;
+            pVoice->m_oTracks = pSound->m_oTracks;
+            TINT iStart = 0;
+            for (TINT i = 0; i < iCount; i++) {
+                TINT iEnd = iStart + pSound->m_oUnk30.m_aItems[i];
+                if (pSound->m_oUnk308.GetBit(i))
+                    uiFlags |= 2;
+                else
+                    uiFlags &= ~2;
+                Unk7F0404D4(pVoice, i, iStart, iEnd, uiFlags, a_fPitch, 1);
+                iStart += pSound->m_oUnk30.m_aItems[i];
+            }
+            pVoice->m_iUnk8 = 1;
+        }
+    }
+    return iVoice;
+}
+
+// Not matching yet: the original's loop enters at the wrap-around test and
+// walks a pointer to the voices' start times.
+TINT ASoundManager::Unk7F03F2BC()
+{
+    TINT iLast = m_iUnkAAEB0;
+    TINT i = iLast + 1;
+    for (;;) {
+        if (i == 128)
+            i = 0;
+        if (i == iLast) {
+            i = -1;
+            break;
+        }
+        if (!(m_aVoices[i].m_fUnk14 > 0.0f) && Unk7F03E3D0(i) != 1)
+            break;
+        i++;
+    }
+    if (i != -1)
+        m_iUnkAAEB0 = i;
+    return i;
+}
+
+TFLOAT ASoundManager::Unk7F0412B0()
+{
+    m_oTimer.Update();
+    m_fTime += m_oTimer.GetDelta();
+    return m_fTime;
 }
 
 // Plays sound a_iSound at a position at full volume (the last argument

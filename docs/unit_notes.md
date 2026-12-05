@@ -14351,3 +14351,17 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   message; `prodg_cc.py` reports it with `PRODG_CC_LEGACY=1`): the stand-in
   is now skipped when `TUnk7F038C88.h` came first, and the local
   `TUnk7F05A510` gave way to `AGUITextureFactory.h`'s.
+- Core play `Unk7F03CCBC(sound, volume, i0, pitch, i1, i2, i3)` verifies
+  (the prologue's save order gave the parameter order; all callers
+  updated): it takes a free voice (`Unk7F03F2BC`), stores i1-i3 at
+  0x348-0x350, the start time (`Unk7F0412B0`, which also verifies: the
+  timer's delta added to 0xAAECC), links the voice into its group, copies
+  the sound's 0x314 int array and its tracks into the voice and starts
+  each track through `fn_7F0404D4` (bit i of the sound's 0x308 bit array
+  sets flag 2; the track's end must be computed before the bit test).
+  `TBitArray::GetBit` is new; `TSoundIntArray`/`TSoundTrackArray` got
+  `Size`/`operator=` labels (copies at the unit's end). The voice
+  allocator `Unk7F03F2BC` is written but off (46 vs 45): the original
+  enters its loop at the wrap-around test and walks a pointer to the
+  voices' start times; for(;;), while, pointer and shared-wrap shapes all
+  miss.

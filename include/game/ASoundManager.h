@@ -30,8 +30,12 @@ struct TSoundExtra {
     TINT m_i3;
 };
 
-// Twelve ints and how many are used (0x34 bytes).
+// Twelve ints and how many are used (0x34 bytes). Its functions are copies
+// at the end of game/Unk7F037D6C.cpp.
 struct TSoundIntArray {
+    TINT Size() const __asm__("fn_7F041D38");
+    TSoundIntArray &operator=(const TSoundIntArray &a_rOther) __asm__("fn_7F041C58");
+
     TINT m_iCount;       // 0x0
     TINT m_aItems[12];   // 0x4
 };
@@ -42,6 +46,8 @@ struct TSoundTrackArray {
         TINT m_iUnk0;
         TSoundIntArray m_oUnk4;
     };
+
+    TSoundTrackArray &operator=(const TSoundTrackArray &a_rOther) __asm__("fn_7F041E20");
 
     TINT m_iCount;       // 0x0
     Track m_aTracks[12]; // 0x4
@@ -83,8 +89,8 @@ struct ASoundDef {
     ASoundSampleVector m_oSamples;  // 0x1C
     TSoundIntArray m_oUnk30;        // 0x30
     TSoundTrackArray m_oTracks;     // 0x64
-    TBitArray m_oUnk308;            // 0x308
-    TUINT8 m_aUnk314[0x348 - 0x314];
+    TBitArray m_oUnk308;            // 0x308: a bit per track
+    TSoundIntArray m_oUnk314;       // 0x314
 };
 
 // A list of sound indices (a node holds an int: 0xC bytes), whose nodes come
@@ -149,7 +155,12 @@ struct ASoundVoice : public T2DList<ASoundVoice>::Node {
     T2DList<ASoundVoicePart> m_oParts; // 0x4C, the samples it plays
     TUINT8 m_aUnk54[0xC];         // 0x54
     T2DList<ASoundCallback> m_aCallbacks[2]; // 0x60
-    TUINT8 m_aUnk70[0x360 - 0x70];
+    TSoundIntArray m_oUnk70;      // 0x70: the sound's 0x314
+    TSoundTrackArray m_oTracks;   // 0xA4: the sound's tracks
+    TINT m_iUnk348;               // 0x348
+    TINT m_iUnk34C;               // 0x34C
+    TINT m_iUnk350;               // 0x350
+    TUINT8 m_aUnk354[0xC];        // 0x354
 };
 
 // The sound manager (game/Unk7F037D6C.cpp), a task of 0xAAF5C bytes. Its
@@ -235,7 +246,15 @@ public:
     void Unk7F03E060(const TPString8 &a_rName, TINT a_iUnk) __asm__("fn_7F03E060");
 
     // Plays front-end sound a_iSound with a volume and a pitch (fn_7F03CCBC).
-    TINT Unk7F03CCBC(TINT a_iSound, TINT a_i0, TFLOAT a_fVolume, TFLOAT a_fPitch, TINT a_i1, TINT a_i2, TINT a_i3) __asm__("fn_7F03CCBC");
+    // Starts sound a_iSound on a free voice (a_i0 1: also notes the time at
+    // 0x1C); returns the voice, or -1.
+    TINT Unk7F03CCBC(TINT a_iSound, TFLOAT a_fVolume, TINT a_i0, TFLOAT a_fPitch, TINT a_i1, TINT a_i2, TINT a_i3);
+    // A free voice after the last one handed out, or -1.
+    TINT Unk7F03F2BC();
+    // Updates the timer and returns the seconds since the last Reset.
+    TFLOAT Unk7F0412B0();
+    void Unk7F0404D4(ASoundVoice *a_pVoice, TINT a_iTrack, TINT a_iStart, TINT a_iEnd, TUINT32 a_uiFlags, TFLOAT a_fPitch,
+                     TINT a_iUnk) __asm__("fn_7F0404D4");
     // Sets the music mode (fn_7F03FD24).
     void Unk7F03FD24(TINT a_iMode);
     void Unk7F03FD90();

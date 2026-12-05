@@ -13,6 +13,7 @@ public:
     // Sets every word to the initial value.
     void Reset();
     void SetBit(TINT a_iIndex, TINT a_iValue);
+    TINT GetBit(TINT a_iIndex) const { return (m_pBuffer[a_iIndex >> 5] >> (a_iIndex & 31)) & 1; }
 
     TUINT32 *m_pBuffer;         // 0x0
     TINT m_iSize;               // 0x4

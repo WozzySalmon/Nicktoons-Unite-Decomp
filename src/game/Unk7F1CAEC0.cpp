@@ -327,7 +327,7 @@ void TUnk7F1CBB30::Unk7F1CD004()
 {
     TUnk7F20F76C *pSelected = (TUnk7F20F76C *)m_pMenu->m_pUnkC->m_pUnkB8;
     if (pSelected == m_pUnk124) {
-        ASoundManager::ms_pSingleton->Unk7F03CCBC(7, 0, pSelected->m_fValue, 0.0f, -1, -2, -1);
+        ASoundManager::ms_pSingleton->Unk7F03CCBC(7, pSelected->m_fValue, 0, 0.0f, -1, -2, -1);
     }
 }
 
