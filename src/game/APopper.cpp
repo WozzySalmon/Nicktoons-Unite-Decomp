@@ -458,24 +458,23 @@ void APopper::Unk7F083414(void *a_pUnk, TINT a_iCount)
 
 void APopper::Unk7F08048C()
 {
-    ANTWorldEntity *pOwner = this;
     m_oComponents.m_pMotor->Unk7F0BB174(0);
     m_oComponents.m_pMotor->Unk26();
-    Unk7F0803DC(0);
-    pOwner->Unk7F084810(0x67, -1.0f);
+    Unk7F0803DC(0x1A);
+    Unk7F084810(0x67, -1.0f);
 }
 
 void APopper::Unk7F080490(TINT a_iUnk)
 {
-    ANTWorldEntity *pOwner = this;
     if (a_iUnk == 1) {
+        ANTWorldEntity *pOwner = this;
         m_oComponents.m_pMotor->Unk7F0BB174(1);
         pOwner->Unk7F084810(2, -1.0f);
     } else {
         m_oComponents.m_pMotor->Unk7F0BB174(0);
         m_oComponents.m_pMotor->Unk26();
         Unk7F0803DC(0x1B);
-        pOwner->Unk7F084810(0x68, -1.0f);
+        Unk7F084810(0x68, -1.0f);
     }
 }
 

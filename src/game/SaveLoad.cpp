@@ -560,10 +560,10 @@ void T2GenericDynamicVector::Unk7F240244(void *a_pValue)
 // --- Unk7F23FA40 ---
 TUnk7F23FA40::TUnk7F23FA40()
 {
-    m_uiUnkC = 0;
-    m_uiUnk8 = 1;
     m_uiUnk0 = 0;
     m_uiUnk4 = 0;
+    m_uiUnk8 = 1;
+    m_uiUnkC = 0;
 }
 
 // --- Big save/load functions (rough) ---

@@ -360,7 +360,7 @@ void TUnk7F019BD4::Unk7F019ED0(TINT a_iIndex)
 {
     if (a_iIndex == -1)
         return;
-    if (a_iIndex > -1) {
+    if (a_iIndex >= -1) {
         if (a_iIndex < 4) {
             Unk7F019540(a_iIndex);
             Unk7F0199BC(a_iIndex);

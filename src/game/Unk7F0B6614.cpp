@@ -185,9 +185,9 @@ void AGndMotorComponent::Unk7F0BB14C(const TVector2 &a_rVec, TFLOAT a_fDeltaTime
 void AGndMotorComponent::Unk26()
 {
     if (GetOwner()->Unk7F080388() || m_iUnk164 == 0 || (m_iUnk164 == 1 && (m_iUnk164 = 0, TTRUE))) {
-        m_fUnk64 = 0.0f;
         m_vVelocity.x = 0.0f;
         m_vVelocity.z = 0.0f;
+        m_fUnk64 = 0.0f;
     } else {
         m_vVelocity = TVector4::VEC_ZERO;
         m_fUnk64 = 0.0f;
@@ -227,9 +227,9 @@ void AGndMotorComponent::Unk8()
     m_iUnk10C = 0;
     m_fUnk64 = 0.0f;
     m_bUnk130 = TTRUE;
-    m_iUnk180 = 0;
-    m_iUnk164 = 0;
     m_iUnk100 = 0;
+    m_iUnk164 = 0;
+    m_iUnk180 = 0;
     m_fUnk104 = 1.0f;
     Unk7F0B6F5C();
 }

@@ -122,7 +122,7 @@ AAbilityPod::~AAbilityPod()
 void AAbilityPod::Unk7F11ED24()
 {
     s_avAbilityPodColours[3] = TVector4(0.549f, 1.0f, 0.635f, 0.784f);
-    s_avAbilityPodColours[0] = TVector4(0.51f, 1.0f, 0.863f, 0.784f);
+    s_avAbilityPodColours[0] = TVector4(0.51f, 0.863f, 1.0f, 0.784f);
     s_avAbilityPodColours[1] = TVector4(1.0f, 0.709f, 0.96f, 0.784f);
     s_avAbilityPodColours[2] = TVector4(1.0f, 0.96f, 0.745f, 0.784f);
 }

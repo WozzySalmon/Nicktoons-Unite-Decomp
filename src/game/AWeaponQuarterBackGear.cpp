@@ -179,9 +179,9 @@ void AWeaponQuarterBackGear::Unk7F198244()
 
 void AWeaponQuarterBackGear::Unk7F198274()
 {
-    m_fUnk48 = 0.0f;
     m_fUnk10 = 0.0f;
     m_fUnk18 = 0.0f;
+    m_fUnk48 = 0.0f;
     Unk7F1982EC();
     Unk7F18BA1C();
     ((AGndMotorComponent *)((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor)->Unk7F0BABB4();

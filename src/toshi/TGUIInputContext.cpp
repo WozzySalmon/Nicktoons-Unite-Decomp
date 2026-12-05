@@ -19,9 +19,8 @@ TDEFINE_CLASS_NORUNTIME(TGUIInputContext, TObject, 0x10000, 1);
 // ---- Functions of the 0x14-byte listener object (FMOD) ----
 
 TUnk7F26245C::TUnk7F26245C()
+    : m_pUnk00(TNULL), m_pUnk04(TNULL)
 {
-    m_pUnk00 = TNULL;
-    m_pUnk04 = TNULL;
 }
 
 TUnk7F26245C::~TUnk7F26245C() {}
