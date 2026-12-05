@@ -12,21 +12,47 @@ Usage: tools/check_link.py   (after ninja has built the objects)
 Exit code 1 if any name is missing.
 """
 import re
-import subprocess
+import struct
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-NM = ROOT / "build/binutils/powerpc-eabi-nm"
+if str(ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tools"))
+import prodg_cc
+
+
+def read_elf_syms(path):
+    """Return (undef_names, defined_global_names) from a big-endian ELF32 object."""
+    data = path.read_bytes()
+    if data[:4] != b"\x7fELF" or data[4] != 1 or data[5] != 2:
+        return set(), set()
+    shoff, = struct.unpack_from(">I", data, 0x20)
+    shentsize, shnum = struct.unpack_from(">HH", data, 0x2E)
+    sections = [struct.unpack_from(">10I", data, shoff + i * shentsize) for i in range(shnum)]
+    undefs, defs = set(), set()
+    for sh in sections:
+        if sh[1] != 2:  # SHT_SYMTAB
+            continue
+        str_off = sections[sh[6]][4]
+        for off in range(sh[4], sh[4] + sh[5], 16):
+            st_name, _, _, st_info, _, shndx = struct.unpack_from(">IIIBBH", data, off)
+            if st_name == 0:
+                continue
+            bind = st_info >> 4
+            if shndx == 0:
+                if bind != 2:  # not STB_WEAK
+                    end = data.index(b"\0", str_off + st_name)
+                    undefs.add(data[str_off + st_name : end].decode("ascii", "replace"))
+            elif bind in (1, 2):  # STB_GLOBAL or STB_WEAK
+                end = data.index(b"\0", str_off + st_name)
+                defs.add(data[str_off + st_name : end].decode("ascii", "replace"))
+    return undefs, defs
 
 
 def main():
     units = re.findall(r'Object\(Matching,\s*"([^"]+)"', (ROOT / "configure.py").read_text())
-    known = set()
-    for line in open(ROOT / "config/GNOE78/symbols.txt"):
-        m = re.match(r"(\S+) = ", line)
-        if m:
-            known.add(m.group(1))
+    known = set(prodg_cc.symbols_map().keys())
     # Symbols at fixed addresses outside every section (the SDK's low-memory
     # globals, such as __OSBusClock) are defined in the linker script.
     for line in open(ROOT / "config/GNOE78/ldscript.ld"):
@@ -38,13 +64,10 @@ def main():
     for unit, obj in objects.items():
         if not obj.exists():
             sys.exit(f"{obj} not built yet; run ninja first")
-        out = subprocess.run([NM, obj], capture_output=True, text=True, check=True).stdout
-        for line in out.splitlines():
-            parts = line.split()
-            if len(parts) == 2 and parts[0] == "U":
-                needed.setdefault(unit, set()).add(parts[1])
-            elif len(parts) == 3 and parts[1].isupper():
-                defined.add(parts[2])
+        u_undefs, u_defs = read_elf_syms(obj)
+        if u_undefs:
+            needed[unit] = u_undefs
+        defined.update(u_defs)
     missing = 0
     for unit, names in sorted(needed.items()):
         for name in sorted(names - known - defined):

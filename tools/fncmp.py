@@ -3,6 +3,8 @@
 
 Usage:
   tools/fncmp.py SRC SYMBOL TARGET [-v VERSION|all] [-q] [--pairs] [-- extra ngccc flags]
+  tools/fncmp.py SRC SYMBOL TARGET --variants SPEC [-j N] [-v VERSION] [-q] [-- extra flags]
+  tools/fncmp.py SRC SYMBOL TARGET --sweep FILE1 [FILE2 ...] [-j N] [-v VERSION] [-q] [-- extra flags]
   tools/fncmp.py SRC --all [-v VERSION] [-q] [--pairs] [-- extra ngccc flags]
   tools/fncmp.py SRC SYM1=TGT1 [SYM2=TGT2 ...] [-v VERSION] [-q] [--pairs] [-- extra ngccc flags]
 
@@ -473,12 +475,12 @@ def source_unit(src):
     return name if name in prodg_cc._load_meta()[1] else None
 
 
-def compile_src(src, version, flags, out, symbol=None):
+def compile_src(src, version, flags, out, symbol=None, unit_override=None, allow_fail=False):
     """Compile as the build does: through tools/prodg_cc.py, so a unit's template
     instances (-frepo) are emitted the same way."""
     cc = PRODG / version
     env = dict(os.environ, SN_NGC_PATH=str(cc))
-    unit = source_unit(src)
+    unit = unit_override if unit_override is not None else source_unit(src)
     if isinstance(symbol, (list, tuple, set)):
         also = tuple(symbol)
     elif symbol:
@@ -494,7 +496,10 @@ def compile_src(src, version, flags, out, symbol=None):
     ]
     rc, output = prodg_cc.compile_command(cmd, unit=unit, also=also, env=env, cwd=ROOT, capture=True)
     if rc:
+        if allow_fail:
+            return False, output
         sys.exit(f"ProDG {version} failed:\n{output}")
+    return True, output
 
 
 def compare(elf, ours, theirs, verbose, target=None):
@@ -754,22 +759,132 @@ def run_batch_pairs(src, pair_specs, version, flags, quiet, show_pairs):
     sys.exit(worst)
 
 
+def _parse_variant_spec(spec):
+    """Parse --variants SPEC into [(label, [extra_flags])].
+
+    Supported formats:
+      '0..15'                  -> VARIANT=0 .. VARIANT=15
+      'NAME=0..15'             -> NAME=0 .. NAME=15
+      '-DFOO=1,-DFOO=2,-DBAR'  -> arbitrary comma-separated flag groups
+    """
+    m = re.fullmatch(r"(?:([A-Za-z_][A-Za-z0-9_]*)=)?(-?\d+)\.\.(-?\d+)", spec.strip())
+    if m:
+        macro = m.group(1) or "VARIANT"
+        lo, hi = int(m.group(2)), int(m.group(3))
+        step = 1 if hi >= lo else -1
+        return [(f"{macro}={v}", [f"-D{macro}={v}"]) for v in range(lo, hi + step, step)]
+    out = []
+    for item in spec.split(","):
+        item = item.strip()
+        if not item:
+            continue
+        out.append((item, item.split()))
+    return out
+
+
+def run_parallel_sweep(src, symbol, target, jobs_spec, version, base_flags, quiet, max_workers):
+    """Compile and compare many variants/candidate files in parallel in /dev/shm.
+
+    `jobs_spec` is [(label, cand_src, extra_flags)].
+    """
+    from concurrent.futures import ThreadPoolExecutor
+
+    hint_unit = source_unit(src)
+    theirs = target_words(target, hint_unit=hint_unit)
+    # Warm shared caches before spawning worker threads
+    symbols()
+    original_bytes(0x80003100, 4)
+    tgt_short = target.rpartition(":")[2]
+    rank_of = {VERIFIED: 2, UNVERIFIED: 1, DIFFERS: 0}
+    labels = {VERIFIED: "VERIFIED", UNVERIFIED: "UNVERIFIED", DIFFERS: "differs"}
+
+    with tempfile.TemporaryDirectory(dir=SHM_DIR) as tmp:
+        tmp_path = Path(tmp)
+
+        def worker(idx_item):
+            idx, (label, cand_src, extra_flags) = idx_item
+            obj = tmp_path / f"cand_{idx}.o"
+            ok, log = compile_src(
+                cand_src, version, [*base_flags, *extra_flags], obj,
+                symbol=symbol, unit_override=hint_unit, allow_fail=True,
+            )
+            if not ok:
+                first_err = next((l.strip() for l in log.splitlines() if "error:" in l.lower() or l.strip()), "compile failed")
+                return (-1, -10**9, -10**9, idx, label, None, 0, 0, 0, obj, first_err)
+            elf = Elf(obj)
+            if elf.function(symbol) is None:
+                return (-1, -10**9, -10**9, idx, label, None, 0, 0, 0, obj, f"{symbol} not found in object")
+            ours = object_words(elf, obj, symbol, need_text=False)
+            res, diffs, unv = compare(elf, ours, theirs, verbose=False, target=tgt_short)
+            return (rank_of[res], -diffs, -abs(len(ours) - len(theirs)), idx, label, res, diffs, unv, len(ours), obj, "")
+
+        workers = max(1, min(max_workers or (os.cpu_count() or 16), len(jobs_spec)))
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            results = list(ex.map(worker, enumerate(jobs_spec)))
+
+        ranked = sorted(results, key=lambda r: (r[0], r[1], r[2], -r[3]), reverse=True)
+        for rank_val, _, _, idx, label, res, diffs, unv, olen, obj, err in ranked:
+            if res is None:
+                print(f"  {label:<28} ERROR      {err[:72]}")
+            else:
+                unv_note = f", {unv} unverified" if unv else ""
+                print(f"  {label:<28} {labels[res]:<10} {olen} vs {len(theirs)} insns, {diffs} differ{unv_note}")
+
+        best = ranked[0] if ranked else None
+        if best is None or best[5] is None:
+            sys.exit(DIFFERS)
+        best_res = best[5]
+        if not quiet and best_res == DIFFERS:
+            _, _, _, _, label, _, _, _, _, obj, _ = best
+            print(f"\n=== Best variant: {label} ===")
+            elf = Elf(obj)
+            ours = object_words(elf, obj, symbol, need_text=True)
+            compare(elf, ours, theirs, verbose=True, target=tgt_short)
+        sys.exit(best_res)
+
+
 def main():
     args = sys.argv[1:]
     flags = []
     if "--" in args:
         flags = args[args.index("--") + 1 :]
         args = args[: args.index("--")]
-    version, quiet = "3.7", False
+    version, quiet, workers = "3.7", False, 0
     if "-v" in args:
         version = args[args.index("-v") + 1]
         del args[args.index("-v") : args.index("-v") + 2]
+    if "-j" in args:
+        workers = int(args[args.index("-j") + 1])
+        del args[args.index("-j") : args.index("-j") + 2]
     if "-q" in args:
         quiet = True
         args.remove("-q")
     show_pairs = "--pairs" in args
     if show_pairs:
         args.remove("--pairs")
+    if "--variants" in args:
+        vi = args.index("--variants")
+        spec = args[vi + 1]
+        del args[vi : vi + 2]
+        if len(args) != 3:
+            sys.exit("Usage: tools/fncmp.py SRC SYMBOL TARGET --variants SPEC [-j N] [-v VERSION] [-q] [-- extra flags]")
+        src, symbol, target = args
+        variants = _parse_variant_spec(spec)
+        if not variants:
+            sys.exit(f"Empty --variants spec: {spec}")
+        jobs_spec = [(lbl, src, vflags) for lbl, vflags in variants]
+        run_parallel_sweep(src, symbol, target, jobs_spec, version, flags, quiet, workers)
+        return
+    if "--sweep" in args:
+        si = args.index("--sweep")
+        cand_files = args[si + 1 :]
+        args = args[:si]
+        if len(args) != 3 or not cand_files:
+            sys.exit("Usage: tools/fncmp.py SRC SYMBOL TARGET --sweep FILE1 [FILE2 ...] [-j N] [-v VERSION] [-q] [-- extra flags]")
+        src, symbol, target = args
+        jobs_spec = [(Path(f).name, f, []) for f in cand_files]
+        run_parallel_sweep(src, symbol, target, jobs_spec, version, flags, quiet, workers)
+        return
     batch_all = "--all" in args
     if batch_all:
         args.remove("--all")

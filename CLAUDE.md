@@ -42,8 +42,11 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
    unit has a generated class stub in `config/GNOE78/class_stubs.txt`, replace
    it and remove its line (see [`docs/toshi_engine.md`](docs/toshi_engine.md)).
 4. **Verify:** `tools/fncmp.py src/game/UNIT.cpp MANGLED_NAME fn_7FXXXXXX`
-   (add `-v all` to try every ProDG version, `-q` for one line). It checks
-   instructions, call/data targets (`@@`), and `.rodata` bytes (`$$`).
+   (add `-v all` to try every ProDG version, `-q` for one line, `--all -q` to
+   check every function of the unit in one compile, or `--variants 0..15` /
+   `--sweep CAND1.cpp CAND2.cpp ...` to test many variants in parallel in
+   `/dev/shm`). It checks instructions, call/data targets (`@@`), and `.rodata`
+   bytes (`$$`).
    - A `$$` on a vtable load means vtable words differ: run `tools/vtcheck.py UNIT`
      after `ninja` (a slot holding the parent's function usually means an
      override's parameter types differ from the base declaration).

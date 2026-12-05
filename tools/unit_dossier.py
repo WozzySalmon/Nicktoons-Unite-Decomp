@@ -87,10 +87,18 @@ def load_symbols():
     by_name = {}
     sym_path = ROOT / "config/GNOE78/symbols.txt"
     if sym_path.exists():
-        for line in sym_path.read_text(encoding="utf-8", errors="ignore").splitlines():
-            m = re.match(r"(\S+)\s*=\s*(\.\w+):0x([0-9A-Fa-f]+);", line)
-            if m:
-                by_name[m.group(1)] = (m.group(2), int(m.group(3), 16))
+        with open(sym_path, encoding="utf-8", errors="ignore") as f:
+            for line in f:
+                eq = line.find(" = ")
+                if eq <= 0:
+                    continue
+                semi = line.find(";", eq + 3)
+                if semi < 0:
+                    continue
+                rhs = line[eq + 3 : semi]
+                colon = rhs.find(":0x")
+                if colon > 0:
+                    by_name[line[:eq]] = (rhs[:colon], int(rhs[colon + 3 :], 16))
     return by_name
 
 
@@ -178,14 +186,30 @@ def load_report_unit(unit: str):
 
 
 def index_header_mentions(symbols_of_interest: set[str]) -> dict[str, list[str]]:
-    """Find which include/ headers mention each symbol/label (one fast pass over include/)."""
+    """Find which include/ headers mention each symbol/label."""
     hits = {s: [] for s in symbols_of_interest}
     if not symbols_of_interest:
         return hits
     inc_dir = ROOT / "include"
     if not inc_dir.exists():
         return hits
-    # Build one combined regex for speed
+    import shutil
+    rg = shutil.which("rg")
+    if rg:
+        r = subprocess.run(
+            [rg, "-o", "-w", "-F", "--no-heading", "--no-line-number", "--with-filename",
+             "--glob", "*.h", "-f", "-", "include"],
+            input="\n".join(sorted(symbols_of_interest)) + "\n",
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        if r.returncode in (0, 1):
+            for line in r.stdout.splitlines():
+                path, _, sym = line.partition(":")
+                lst = hits.get(sym)
+                if lst is not None and len(lst) < 3 and path not in lst:
+                    lst.append(path)
+            return hits
+    # Fallback: single combined regex pass in Python
     pat = re.compile(r"\b(" + "|".join(re.escape(s) for s in sorted(symbols_of_interest, key=len, reverse=True)) + r")\b")
     for hp in sorted(inc_dir.rglob("*.h")):
         rel = str(hp.relative_to(ROOT))
@@ -298,16 +322,18 @@ def main():
         if len(fn_strings) > 40:
             print(f"  ... (+{len(fn_strings) - 40} more)")
 
-    # TClass summary via class_units.py when unit has TClass ctor call
+    # TClass summary via class_units.py (in-process, cached TClass map in /dev/shm)
     if "fn_7F293FD8" in ext_calls or any("TClass" in k for k in ext_calls):
-        res = subprocess.run(
-            [sys.executable, str(ROOT / "tools/class_units.py"), unit],
-            capture_output=True, text=True
-        )
-        if res.returncode == 0 and res.stdout.strip():
-            print("\n--- TClass registration (class_units.py) ---")
-            for line in res.stdout.strip().splitlines()[:35]:
-                print(f"  {line}")
+        if str(ROOT / "tools") not in sys.path:
+            sys.path.insert(0, str(ROOT / "tools"))
+        import class_units
+        class_units.build_class_map()
+        if class_units.asm_path(unit).exists():
+            res = class_units.describe(unit)
+            if res is not None and res[1].strip():
+                print("\n--- TClass registration (class_units.py) ---")
+                for line in res[1].strip().splitlines()[:35]:
+                    print(f"  {line}")
 
     # Callees & data refs annotated with include/ hits (prioritize non-.rodata globals & vtables)
     top_calls = sorted(ext_calls.items(), key=lambda kv: (-kv[1], kv[0]))[: args.max_callees]

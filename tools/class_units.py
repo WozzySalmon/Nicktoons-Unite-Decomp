@@ -20,12 +20,19 @@ stores the parent's (no destructor declared).
 
 Usage: tools/class_units.py [--simple] [UNIT ...]   (UNIT as in splits.txt, e.g. game/Unk7F2312C4.cpp)
 """
+import hashlib
+import os
+import pickle
 import re
 import struct
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tools"))
+import prodg_cc
+
 ASM = ROOT / "build/GNOE78/asm"
 dol = (ROOT / "orig/GNOE78/main_vm.dol").read_bytes()
 _offs = struct.unpack(">18I", dol[0:72])
@@ -54,12 +61,11 @@ def cstring(addr):
 
 def load_symbols():
     by_name, by_addr = {}, {}
-    for line in open(ROOT / "config/GNOE78/symbols.txt"):
-        m = re.match(r"(\S+) = \.\w+:0x([0-9A-Fa-f]+);", line)
-        if m:
-            a = int(m.group(2), 16)
-            by_name[m.group(1)] = a
-            by_addr.setdefault(a, m.group(1))
+    for name, entry in prodg_cc.symbols_map().items():
+        if entry is not None:
+            a = entry[0]
+            by_name[name] = a
+            by_addr.setdefault(a, name)
     return by_name, by_addr
 
 
@@ -207,6 +213,19 @@ CLASS_OF_TCLASS = {}
 
 
 def build_class_map():
+    if CLASS_OF_TCLASS:
+        return
+    key = prodg_cc._config_stat_key()
+    tag = hashlib.sha1(str(ROOT).encode()).hexdigest()[:12]
+    cache_path = prodg_cc.SHM_ROOT / f"nu_class_map_{tag}.pkl"
+    try:
+        with open(cache_path, "rb") as f:
+            cached_key, data = pickle.load(f)
+        if cached_key == key:
+            CLASS_OF_TCLASS.update(data)
+            return
+    except Exception:
+        pass
     for unit in all_units():
         p = asm_path(unit)
         if not p.exists():
@@ -215,6 +234,13 @@ def build_class_map():
             for c in tclass_calls(insns):
                 if isinstance(c["obj"], int) and isinstance(c["name"], int):
                     CLASS_OF_TCLASS[c["obj"]] = cstring(c["name"])
+    try:
+        tmp = prodg_cc.SHM_ROOT / f".nu_class_map_{tag}.{os.getpid()}.tmp"
+        with open(tmp, "wb") as f:
+            pickle.dump((key, dict(CLASS_OF_TCLASS)), f, protocol=pickle.HIGHEST_PROTOCOL)
+        os.replace(tmp, cache_path)
+    except Exception:
+        pass
 
 
 def describe(unit):
