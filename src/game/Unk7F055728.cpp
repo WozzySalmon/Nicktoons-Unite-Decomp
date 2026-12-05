@@ -1346,8 +1346,8 @@ public:
     TINT m_iItemSize;         // 0x4
     TINT m_iBlockItems;       // 0x8
     TINT m_iCount;            // 0xC
-    TUINT8 m_aUnk10[0x8];     // 0x10: the block vector's head
-    T2Allocator *m_pAllocator;
+    TUINT8 m_aUnk10[0xC];     // 0x10: the block vector's head
+    T2Allocator *m_pAllocator; // 0x1C
     void **m_ppBlocks;        // 0x20
 };
 
