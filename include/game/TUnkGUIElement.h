@@ -229,10 +229,13 @@ public:
     virtual ~TUnk7F03800C();
 
     void Unk7F038488();
+    // Loads the texture library "data/matlibs/<a_szName>.ttl" into 0x4C
+    // (with lbl_80195708 set, which nothing does, "<name>16<ext>.ttl").
+    void Unk7F038550(const TCHAR *a_szName);
     // a_szName is a texture name ("bkg_...").
     void SetTexture(const TCHAR *a_szName) __asm__("fn_7F0380A4");
 
-    TUINT32 m_uiUnk4C;         // 0x4C
+    TUINT32 m_uiUnk4C;         // 0x4C: the texture library
     union {
         TUINT8 m_aUnk50[0x18];
         TUnk7F03800CTexture *m_apUnk50[6]; // 0x50

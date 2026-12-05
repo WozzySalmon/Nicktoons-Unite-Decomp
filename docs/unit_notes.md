@@ -14289,3 +14289,15 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   0` after. The constructor's three member clears match only as
   initialisers. The vtable is 0x60 bytes and is the last thing of its
   source file: `"bad_alloc"` follows at 0x800493C8 (a new file's .rodata).
+- `fn_7F038FAC` is the destructor of an otherwise unused picture class
+  (`TUnk7F038FAC : TUnk7F2AE5C0`, vtable `_vt.12TUnk7F038FAC` at
+  0x800496A0, local to `Unk7F037D6C.cpp`): `RemoveFromParent()` and the base
+  destructor. Verifies. Its vtable is again the last thing of a source file.
+- `TUnk7F03800C::Unk7F038550(name)` (`fn_7F038550`, not renamed) loads the
+  texture library `data/matlibs/<name>.ttl` into 0x4C (with the never-set
+  int `lbl_80195708` at 1, `<base>16<ext>.ttl`). Written but 4 instructions
+  off: both `String8Format` calls set r3 before r4 where the original sets
+  r4 (0x100) first; `sizeof`, `&szPath[0]`, per-branch buffers and the call
+  after the if/else (worse: 81 instructions) don't change it. The substrings
+  must be temporaries inside the call, and the library call is in each
+  branch.

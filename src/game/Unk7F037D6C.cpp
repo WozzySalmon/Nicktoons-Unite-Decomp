@@ -28,6 +28,7 @@
 #include "game/ASpriteShader.h"
 #include "game/AGUIDisplayContext.h"
 #include "game/TUnk7F20EFA4.h"
+#include "game/TUnk7F2AE5C0.h"
 
 // FMOD and the OS, which this unit calls (their names are unknown).
 extern "C" {
@@ -788,6 +789,26 @@ void TUnk7F03800C::Unk7F038488()
     }
 }
 
+// Never set (0): with 1, Unk7F038550 loads the "16" libraries.
+extern TINT lbl_80195708 __asm__("lbl_80195708");
+
+void TUnk7F03800C::Unk7F038550(const TCHAR *a_szName)
+{
+    TString8 strSuffix("16");
+    TString8 strName(a_szName);
+    TUnk7F05A498 *pLibs = TUnk7F05A498::ms_pSingleton;
+    TCHAR szPath[0x100];
+    if (lbl_80195708 == 1) {
+        TINT iDot = strName.FindReverse('.', -1);
+        TStringManager::String8Format(szPath, sizeof(szPath), "data/matlibs/%s%s%s.ttl", strName.Mid(0, iDot).m_pBuffer,
+                                      strSuffix.m_pBuffer, strName.Mid(iDot, strName.Length()).m_pBuffer);
+        m_uiUnk4C = pLibs->Unk7F05A5E4(szPath);
+    } else {
+        TStringManager::String8Format(szPath, sizeof(szPath), "data/matlibs/%s.ttl", strName.m_pBuffer);
+        m_uiUnk4C = pLibs->Unk7F05A5E4(szPath);
+    }
+}
+
 extern const TCHAR *lbl_800A5004[] __asm__("lbl_800A5004");
 
 TUnk7F038698::TUnk7F038698(TUINT32 a_uiColour, TINT a_iUnk)
@@ -1066,6 +1087,19 @@ TFLOAT TUnk7F038DD8::Unk18()
 void TUnk7F038DD8::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     m_oText.GetDimensions(a_rfWidth, a_rfHeight);
+}
+
+// A picture that takes itself out of its parent when it goes (vtable
+// lbl_800496A0, the last thing of its source file). Nothing builds one; its
+// destructor is here because its vtable is.
+class TUnk7F038FAC : public TUnk7F2AE5C0 {
+public:
+    virtual ~TUnk7F038FAC();
+};
+
+TUnk7F038FAC::~TUnk7F038FAC()
+{
+    RemoveFromParent();
 }
 
 // ---- TUnk7F038FFC: the GUI renderer ----
