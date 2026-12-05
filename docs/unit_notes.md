@@ -14337,3 +14337,17 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   the loop) verify. `ASoundVoice` now derives from
   `T2DList<ASoundVoice>::Node` (its group-list node at 0) and the group's
   list at 0x14 is a `T2DList<ASoundVoice>` (`Begin/End` copies named).
+- Positional plays: `Unk7F03CEBC(sound, position, f1, int, f2, distSq)`
+  (skips the sound when the camera, `TUnk7F01FCE8::GetUnk4()`, is further
+  than distSq unless it is -1; flag 4 then places the voice) and
+  `Unk7F03D92C(voice, position, time)` (stores the position and sends each
+  channel (x, y, -z)) verify. Both take a `TVector4` (the callers passed
+  `m_vTranslation.AsVector3()`; now `m_vTranslation`). Parameter orders
+  found from the argument set-up order: `Unk7F03CEBC` has its first float
+  before the int, and `fn_7F03CCBC` is `(sound, i0, volume, pitch, i1, i2,
+  i3)` (callers in this unit, `APropSoundEmitter` and `Unk7F1CAEC0`
+  updated). Including `AFreeCamera.h` here clashed with `ACamera.h`'s
+  stand-in `TUnk7F038C88` (ProDG then emits an empty object with no
+  message; `prodg_cc.py` reports it with `PRODG_CC_LEGACY=1`): the stand-in
+  is now skipped when `TUnk7F038C88.h` came first, and the local
+  `TUnk7F05A510` gave way to `AGUITextureFactory.h`'s.

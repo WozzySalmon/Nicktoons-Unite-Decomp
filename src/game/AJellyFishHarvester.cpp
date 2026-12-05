@@ -329,7 +329,7 @@ void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_oUnk4B0.Unk7F1E5BF8(a_fDeltaTime, &m_vec460, &m_vec470, vPos);
     }
     if (m_iUnk560 != -1)
-        ASoundManager::ms_pSingleton->Unk7F03D92C(m_iUnk560, m_vTranslation.AsVector3(), 0.0f);
+        ASoundManager::ms_pSingleton->Unk7F03D92C(m_iUnk560, m_vTranslation, 0.0f);
     AEnemyBoss::Unk7F082B5C(a_fDeltaTime);
 }
 

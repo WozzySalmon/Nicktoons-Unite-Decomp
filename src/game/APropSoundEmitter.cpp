@@ -49,7 +49,7 @@ void APropSoundEmitter::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (iStartPlaying == 1) {
         if (m_iUnkDC == 0 && m_iUnkE0 == -1) {
             TFLOAT fMaxDistanceSq = m_fMaxSoundDistance * m_fMaxSoundDistance;
-            iSound = ASoundManager::ms_pSingleton->Unk7F03CEBC(m_iSoundEffect, m_vTranslation, 0, 1.0f, 0.0f, fMaxDistanceSq);
+            iSound = ASoundManager::ms_pSingleton->Unk7F03CEBC(m_iSoundEffect, m_vTranslation, 1.0f, 0, 0.0f, fMaxDistanceSq);
             m_iUnkE0 = iSound;
             m_iUnkDC = iStartPlaying;
         }

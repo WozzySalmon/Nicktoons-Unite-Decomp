@@ -147,6 +147,9 @@ public:
     TUINT8 m_aUnk90[0x28];      // 0x90..0xB7
     TUnk7F20E4B0Text m_oText;   // 0xB8..0x11B
 };
+// A stand-in of the menu picture (game/TUnk7F038C88.h has the real class);
+// left out when that header came first.
+#ifndef GAME_TUNK7F038C88_H
 class TUnk7F038C88 : public TUnk7F204B5CData {
 public:
     TUnk7F038C88() __asm__("__12TUnk7F038C88");
@@ -164,6 +167,7 @@ public:
     virtual void Unk16(TINT a_iUnk);
     TUINT8 m_aUnk98[0xC8 - 0x98];
 };
+#endif
 
 // The GUI manager whose root element is at 0x24 (the same object as
 // TUnk801956D8's m_pUnkCC in other units).

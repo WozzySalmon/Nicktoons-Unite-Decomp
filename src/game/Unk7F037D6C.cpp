@@ -28,6 +28,8 @@
 #include "game/ASpriteShader.h"
 #include "game/AGUIDisplayContext.h"
 #include "game/TUnk7F20EFA4.h"
+#include "game/AFreeCamera.h"
+#include "game/AGUITextureFactory.h"
 #include "toshi/TMath.h"
 #include "game/TUnk7F2AE5C0.h"
 
@@ -118,7 +120,7 @@ void TUnk7F037D6C::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 // Plays front-end sound a_iSound at full volume.
 TINT ASoundManager::Unk7F03CBE8(TINT a_iSound)
 {
-    return Unk7F03CCBC(a_iSound, 0, -1, -2, -1, 1.0f, 0.0f);
+    return Unk7F03CCBC(a_iSound, 0, 1.0f, 0.0f, -1, -2, -1);
 }
 
 TINT ASoundManager::Unk7F03CC28(TINT a_iSound, TSoundExtra a_oExtra)
@@ -128,7 +130,7 @@ TINT ASoundManager::Unk7F03CC28(TINT a_iSound, TSoundExtra a_oExtra)
 
 TINT ASoundManager::Unk7F03CC8C(TINT a_iSound, TINT a_i0, TSoundExtra a_oExtra, TFLOAT a_fVolume, TFLOAT a_fPitch)
 {
-    return Unk7F03CCBC(a_iSound, a_i0, a_oExtra.m_i1, a_oExtra.m_i2, a_oExtra.m_i3, a_fVolume, a_fPitch);
+    return Unk7F03CCBC(a_iSound, a_i0, a_fVolume, a_fPitch, a_oExtra.m_i1, a_oExtra.m_i2, a_oExtra.m_i3);
 }
 
 TFLOAT ASoundManager::Unk7F03CAC4(TINT a_iSound)
@@ -293,11 +295,43 @@ void ASoundManager::Unk7F03D5A8(TINT a_iGroup, TFLOAT a_fVolume, TFLOAT a_fTime)
     }
 }
 
+TINT ASoundManager::Unk7F03CEBC(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fUnk1, TINT a_iUnk, TFLOAT a_fUnk2, TFLOAT a_fDistanceSq)
+{
+    AFreeCamera *pCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4();
+    if (a_fDistanceSq != -1.0f && a_fDistanceSq < TVector4::DistanceSq(pCamera->GetMatrix().GetTranslation(), a_rcPosition))
+        return -1;
+    TINT iVoice = Unk7F03CCBC(a_iSound, a_iUnk, a_fUnk1, a_fUnk2, -1, -2, -1);
+    if (iVoice == -1)
+        return -1;
+    ASoundDef *pSounds = m_aSounds;
+    if (!(pSounds[a_iSound].m_uiFlags & 4))
+        return iVoice;
+    Unk7F03D92C(iVoice, a_rcPosition, a_fUnk2);
+    return iVoice;
+}
+
+void ASoundManager::Unk7F03D92C(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fTime)
+{
+    if (a_iSound == -1)
+        return;
+    ASoundVoice *pVoices = m_aVoices;
+    ASoundVoice *pVoice = &pVoices[a_iSound];
+    if (pVoice->m_fUnk14 <= 0.0f)
+        return;
+    pVoice->m_vPosition = a_rcPosition;
+    for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
+        if (it->m_iChannel != -1) {
+            TVector3 vPosition(a_rcPosition.x, a_rcPosition.y, -a_rcPosition.z);
+            Unk7F03E810(6, a_fTime, pVoice, it->m_pSample, vPosition, it, 0, -1);
+        }
+    }
+}
+
 // Plays sound a_iSound at a position at full volume (the last argument
 // goes to Unk7F03CEBC's distance).
 TINT ASoundManager::Unk7F03CE84(TINT a_iSound, const TVector3 &a_rcPosition, TFLOAT a_fVolume)
 {
-    return Unk7F03CEBC(a_iSound, (const TVector4 &)a_rcPosition, 0, 1.0f, 0.0f, a_fVolume);
+    return Unk7F03CEBC(a_iSound, (const TVector4 &)a_rcPosition, 1.0f, 0, 0.0f, a_fVolume);
 }
 
 void ASoundManager::Unk7F03D078(TINT a_iSound)
@@ -1273,13 +1307,6 @@ TUnk7F038FAC::~TUnk7F038FAC()
 }
 
 // ---- TUnk7F038FFC: the GUI renderer ----
-
-// A texture record of the texture manager; the texture is at 0x1C.
-class TUnk7F05A510 {
-public:
-    TUINT8 m_aUnk00[0x1C];
-    TTexture *m_pTexture; // 0x1C
-};
 
 TUnk7F038FFC::TUnk7F038FFC(AGUIDisplayContext *a_pDisplayContext)
     : m_pDisplayContext(a_pDisplayContext), m_pShader(a_pDisplayContext->m_pShader)

@@ -288,7 +288,7 @@ void APropPlatform::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 
     if (m_iUnk24C != -1) {
-        ASoundManager::ms_pSingleton->Unk7F03D92C(m_iUnk24C, m_vTranslation.AsVector3(), 0.0f);
+        ASoundManager::ms_pSingleton->Unk7F03D92C(m_iUnk24C, m_vTranslation, 0.0f);
     }
 }
 

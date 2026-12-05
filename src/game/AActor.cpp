@@ -117,7 +117,7 @@ void AActor::Unk7F19D9CC(AAnimatableObject *a_pObject, AAnimationBreakpointFrame
 void AActor::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk164 != -1)
-        ASoundManager::ms_pSingleton->Unk7F03D92C(m_iUnk164, m_vTranslation.AsVector3(), 0.0f);
+        ASoundManager::ms_pSingleton->Unk7F03D92C(m_iUnk164, m_vTranslation, 0.0f);
     ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
 }
 

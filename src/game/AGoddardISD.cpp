@@ -212,7 +212,7 @@ void AGoddardISD::Unk7F082B5C(TFLOAT a_fDeltaTime)
     else if (bPulse)
         Unk7F0E91A4(1);
     if (m_iSound4F4 != -1)
-        ASoundManager::ms_pSingleton->Unk7F03D92C(m_iSound4F4, m_vTranslation.AsVector3(), 0.0f);
+        ASoundManager::ms_pSingleton->Unk7F03D92C(m_iSound4F4, m_vTranslation, 0.0f);
 }
 
 void AGoddardISD::Unk7F0E91A4(TBOOL a_bOn)

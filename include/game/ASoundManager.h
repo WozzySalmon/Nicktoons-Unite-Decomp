@@ -183,12 +183,15 @@ public:
     TINT Unk7F03CA00(const TPString8 &a_rName);
     // Returns the sound handle, or -1 (AFxTorch stores the result).
     TINT Unk7F03CE84(TINT a_iSound, const TVector3 &a_rcPosition, TFLOAT a_fVolume);
-    TINT Unk7F03CEBC(TINT a_iSound, const TVector4 &a_rcPosition, TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fDistanceSq) __asm__("fn_7F03CEBC");
+    // Plays sound a_iSound at a_rcPosition, unless the camera is further away
+    // than a_fDistanceSq (squared; -1: always). Returns the voice, or -1.
+    TINT Unk7F03CEBC(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fUnk1, TINT a_iUnk, TFLOAT a_fUnk2, TFLOAT a_fDistanceSq);
     void Unk7F03D078(TINT a_iSound);
     // The air blaster changes a playing sound's pitch and reads its step.
     // Plays a sound at a position with an explicit volume (AActor's slot 11).
-    void Unk7F03D92C(TINT a_iSound, const TVector3 &a_rcPosition, TFLOAT a_fVolume)
-        __asm__("fn_7F03D92C");
+    void Unk7F03D92C(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fTime);
+    void Unk7F03E810(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample, const TVector3 &a_rcPosition,
+                     ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F03E810");
     void Unk7F03D768(TINT a_iSound, TFLOAT a_fVolume);
     void Unk7F03D2F4(TINT a_iSound, TFLOAT a_fVolume);
     TFLOAT Unk7F03D8EC(TINT a_iId);
@@ -232,7 +235,7 @@ public:
     void Unk7F03E060(const TPString8 &a_rName, TINT a_iUnk) __asm__("fn_7F03E060");
 
     // Plays front-end sound a_iSound with a volume and a pitch (fn_7F03CCBC).
-    TINT Unk7F03CCBC(TINT a_iSound, TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TFLOAT a_fVolume, TFLOAT a_fPitch) __asm__("fn_7F03CCBC");
+    TINT Unk7F03CCBC(TINT a_iSound, TINT a_i0, TFLOAT a_fVolume, TFLOAT a_fPitch, TINT a_i1, TINT a_i2, TINT a_i3) __asm__("fn_7F03CCBC");
     // Sets the music mode (fn_7F03FD24).
     void Unk7F03FD24(TINT a_iMode);
     void Unk7F03FD90();
