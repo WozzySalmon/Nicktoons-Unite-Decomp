@@ -291,7 +291,10 @@ public:
     void Unk7F03D768(TINT a_iSound, TFLOAT a_fVolume);
     void Unk7F03D2F4(TINT a_iSound, TFLOAT a_fVolume);
     TFLOAT Unk7F03D8EC(TINT a_iId);
-    void Unk7F03DA64(TINT a_iSound, TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2) __asm__("fn_7F03DA64");
+    // Fades voice a_iVoice out over a_fDuration seconds with volume commands
+    // (a_fRate of them a second), then stops it when a_bStop is TTRUE.
+    // OpenBarnyard's FadeOutCue does it with a fade object instead.
+    void Unk7F03DA64(TINT a_iVoice, TFLOAT a_fDuration, TBOOL a_bStop, TFLOAT a_fRate);
     TINT Unk7F040FB4(TINT a_iSound);
     // Play music (the three differ in the extra words they pass to fn_7F03CC28).
     TINT Unk7F040F30(TINT a_iSound);
@@ -300,6 +303,10 @@ public:
     // Stores a_bOn; when it is 0, sets every one of the 128 sounds' volume
     // (the main menu's first screen calls it with 0).
     void Unk7F03DCB8(TBOOL a_bOn);
+    // TTRUE while voice a_iVoice is paused, has commands waiting or one of
+    // its channels plays (a stream's channel counts until it has started).
+    // OpenBarnyard's IsCuePlaying.
+    TBOOL Unk7F03E4C8(TINT a_iVoice);
     ASoundVoice *GetVoice(TINT a_iVoice)
     {
         ASoundVoice *pVoices = m_aVoices;

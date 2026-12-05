@@ -14447,3 +14447,15 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     `GetVoice(a_iVoice)->m_iUnk20 = fn_7F2E085C(iHandle)` (an inline
     `GetVoice` with the array pointer local; the original recomputes the
     voice's address after the call).
+- `game/Unk7F037D6C`: `Unk7F03E4C8` (OpenBarnyard's `IsCuePlaying`) matches
+  with a `TBOOL bResult` and `break`s (Barnyard's `return TTRUE`s give other
+  code), the used test as `!(m_fUnk14 <= 0.0f)`, and the stream loop calling
+  FSOUND_IsPlaying (fn_7F2DA198) before testing the part's started flag
+  0x20. `Unk7F03DA64(voice, duration, stop, rate)` fades a voice out with
+  `duration * rate` volume commands (type 3) and stops it afterwards
+  (Barnyard's FadeOutCue does this with a fade object); it matches with the
+  command time computed first in the part loop, the group through
+  `ASoundGroup *pGroups = m_aGroups; ASoundGroup *pGroup = &pGroups[...]`,
+  and the volume multiplied in two statements (the original compounds it
+  over the parts). ASSeq's call now passes (voice, 1.0f, TTRUE, rate);
+  ASSeq's count is unchanged.

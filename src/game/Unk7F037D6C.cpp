@@ -542,6 +542,35 @@ TINT ASoundManager::Unk7F040374(ASoundDef *a_pSound, TINT a_iTrack, TINT a_iStar
 extern "C" void fn_7F2D9A88(TINT a_iChannel, TINT a_bPause);
 extern "C" TINT fn_7F2E085C(TINT a_iStream);
 
+void ASoundManager::Unk7F03DA64(TINT a_iVoice, TFLOAT a_fDuration, TBOOL a_bStop, TFLOAT a_fRate)
+{
+    if (a_iVoice == -1)
+        return;
+    ASoundVoice *pVoice = GetVoice(a_iVoice);
+    if (pVoice->m_iUnkC == 1)
+        Unk7F0401BC(pVoice, 3);
+    pVoice->m_iUnk10 = 1;
+    pVoice->m_iUnkC = 0;
+    if (pVoice->m_fUnk14 <= 0.0f)
+        return;
+    TINT iSteps = a_fDuration * a_fRate;
+    for (TINT i = 1; i <= iSteps; i++) {
+        TFLOAT fVolume = pVoice->m_fVolume * (1.0f - (TFLOAT)i / (TFLOAT)iSteps);
+        for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
+            ASoundVoicePart *pPart = it;
+            TFLOAT fTime = (TFLOAT)i * (a_fDuration / (TFLOAT)iSteps);
+            ASoundGroup *pGroups = m_aGroups;
+            ASoundGroup *pGroup = &pGroups[pVoice->m_pSound->m_iGroup];
+            fVolume *= pPart->m_pSample->m_fVolume;
+            fVolume *= pGroup->m_fVolume;
+            if (pPart->m_iChannel != -1)
+                Unk7F03E728(3, fTime, pVoice, pPart->m_pSample, fVolume, pPart, 0, -1);
+        }
+    }
+    if (a_bStop == TTRUE)
+        Unk7F03D0A0(a_iVoice, a_fDuration + 1.0f);
+}
+
 void ASoundManager::Unk7F03DD14(TINT a_iVoice, TINT a_bPause)
 {
     if (a_iVoice == -1)
@@ -580,6 +609,38 @@ void ASoundManager::Unk7F03DD14(TINT a_iVoice, TINT a_bPause)
             fn_7F2D9A88(pPart->m_iChannel, 0);
         }
     }
+}
+
+// FMOD: TTRUE while a channel plays.
+extern "C" TBOOL fn_7F2DA198(TINT a_iChannel);
+
+TBOOL ASoundManager::Unk7F03E4C8(TINT a_iVoice)
+{
+    TBOOL bResult = TFALSE;
+    if (a_iVoice == -1)
+        return TFALSE;
+    ASoundVoice *pVoice = GetVoice(a_iVoice);
+    if (pVoice->m_fUnk1C > 0.0f || !pVoice->m_oUnk54.m_pCommands->IsEmpty()) {
+        bResult = TTRUE;
+    } else if (!(pVoice->m_fUnk14 <= 0.0f) && pVoice->m_pSound != TNULL) {
+        if (pVoice->m_pSound->m_uiFlags & 0x10) {
+            for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
+                TBOOL bPlaying = fn_7F2DA198(it->m_iChannel);
+                if (!(it->m_iUnk10 & 0x20) || bPlaying == TTRUE) {
+                    bResult = TTRUE;
+                    break;
+                }
+            }
+        } else {
+            for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
+                if (fn_7F2DA198(it->m_iChannel) == TTRUE) {
+                    bResult = TTRUE;
+                    break;
+                }
+            }
+        }
+    }
+    return bResult;
 }
 
 void ASoundManager::Unk7F03E060(const TPString8 &a_rName, TINT a_bPause)

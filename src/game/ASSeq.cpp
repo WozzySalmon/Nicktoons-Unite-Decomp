@@ -220,7 +220,7 @@ void ASSeq::Stop(TBOOL a_bUnk)
     m_pController->m_pFade->FadeOut(TTRUE, 1.0f, 0.0f);
     if (ASoundManager::ms_pSingleton->Unk7F03E3D0(m_iSound) == 1) {
         m_fUnk5C = 1.0f;
-        ASoundManager::ms_pSingleton->Unk7F03DA64(m_iSound, 1, 1.0f, ASoundManager::ms_fVolume3);
+        ASoundManager::ms_pSingleton->Unk7F03DA64(m_iSound, 1.0f, TTRUE, ASoundManager::ms_fVolume3);
     }
     if (a_bUnk)
         m_bUnk48 = TTRUE;
