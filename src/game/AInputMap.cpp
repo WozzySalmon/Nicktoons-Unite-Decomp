@@ -232,7 +232,7 @@ TUnk801956A0::TUnk801956A0()
         pNode->m_iFlag = 0;
         m_oFreeNodes.Unk7F028064(pNode);
     }
-    TUtil::MemSet(m_apCommands, 0, sizeof(m_apCommands));
+    TUtil::MemSet(m_apCommands.GetArray(), 0, sizeof(m_apCommands));
 }
 
 TUnk801956A0::~TUnk801956A0()

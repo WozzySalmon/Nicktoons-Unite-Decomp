@@ -8,6 +8,7 @@
 #include "toshi/TInputGCDeviceController.h"
 #include "toshi/T2DList.h"
 #include "toshi/TEvent.h"
+#include "toshi/T2Array.h"
 
 class TUnk801956BC;
 
@@ -110,7 +111,7 @@ public:
     TFLOAT m_fDeltaTime;                      // 0x44
     TINT m_iUnk48;                            // 0x48
     TGenericEmitter m_oEmitter;               // 0x4C
-    TUnk801956BC *m_apCommands[4];            // 0x58
+    T2Array<TUnk801956BC *, 4> m_apCommands;  // 0x58
     TFLOAT m_fUnk68;                          // 0x68
 
     static TUnk801956A0 *ms_pSingleton __asm__("lbl_801956A0");
