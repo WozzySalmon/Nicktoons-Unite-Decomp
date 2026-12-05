@@ -1114,6 +1114,11 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   member stores (`m_pUnk48[0] = a; m_pUnk48[1] = b;`) or the x/y/z of a
   vector can be emitted last-first. Try every order of the statements
   before changing anything else.
+- **In a longer run of stores of one constant, the last one moves to the
+  top.** `a = 0; b = 0; ... h = 0;` comes out as `h, a, b, ..., g`, and when
+  the run starts with a halfword store the first statement gets its own
+  `li rN,0`. So find the store the original emits first and write it last
+  (the ribbon particles' state clear and constructor, game/Unk7F229810).
 - **`TObject::IsA(cls)` and `GetClass()->IsA(cls)` differ.** The inline
   wrapper loads the class address (`lis/addi`) before the `GetClass()`
   call; the spelled-out form loads it after.

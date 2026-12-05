@@ -5,7 +5,6 @@
 
 inline void TUnk7F229F98::ClearState()
 {
-    m_iUnk84 = 0;
     m_uiUnk2 = 0;
     m_uiHead = 0;
     m_uiTail = 0;
@@ -13,6 +12,7 @@ inline void TUnk7F229F98::ClearState()
     m_usUnk74 = 0;
     m_usUnk76 = 0;
     m_usFlags = 0;
+    m_iUnk84 = 0;
 }
 
 // --- "bone_ribbon_particles" --------------------------------------------------
@@ -168,18 +168,18 @@ TINT TUnk7F229A0C::GetType() { return 30; }
 TUnk7F229F98::TUnk7F229F98()
     : m_oPositions(4, 10), m_oDirections(4, 10), m_oAges(4, 10)
 {
-    m_uiCount = 0;
     m_uiHead = 0;
     m_uiTail = 0;
     m_uiCapacity = 0;
     m_usUnk74 = 0;
     m_usUnk76 = 0;
+    m_iUnk84 = 0;
+    m_uiCount = 0;
     m_fAgeRate = 0.4f;
     m_fWidth = 0.2f;
     m_usFlags = 1;
     m_uiColour = 0xFFFFFF00;
     m_fUnk80 = 1.0f;
-    m_iUnk84 = 0;
     TUnk7F229F98::Reset();
 }
 
@@ -318,27 +318,27 @@ void TUnk7F229F98::Unk15()
         TUINT8 uiB = m_uiColour >> 8;
         uiVertsLeft -= uiVerts;
         for (TUINT16 j = 0; j < iPairs; j++) {
-            TINT iVertex = j * 2;
+            TINT iVertex = j << 1;
             TINT iVertex1 = iVertex + 1;
             if (iFlip == 0) {
-                pBatch->m_pUVs[iVertex].x = 0.0f;
-                pBatch->m_pUVs[iVertex].y = 1.0f;
-                pBatch->m_pUVs[iVertex1].x = 0.0f;
+                pBatch->m_pUVs[iVertex].Set(0.0f, 1.0f);
+                pBatch->m_pUVs[iVertex1].Set(0.0f, 0.0f);
             } else {
-                pBatch->m_pUVs[iVertex].x = 1.0f;
-                pBatch->m_pUVs[iVertex].y = 1.0f;
-                pBatch->m_pUVs[iVertex1].x = 1.0f;
+                pBatch->m_pUVs[iVertex].Set(1.0f, 1.0f);
+                pBatch->m_pUVs[iVertex1].Set(1.0f, 0.0f);
             }
-            pBatch->m_pUVs[iVertex1].y = 0.0f;
             iFlip ^= 1;
             TUINT uiIndex = iPoint + m_uiTail;
             if (uiIndex > m_uiCapacity - 1)
                 uiIndex -= m_uiCapacity;
             TFLOAT fAlpha = 1.0f;
-            if (iPoint < m_usUnk74)
-                fAlpha = TMath::Lerp(0.0f, 1.0f, (TFLOAT)iPoint / (TFLOAT)m_usUnk74);
-            if (iPoint + m_usUnk76 > m_uiUnk2) {
-                TFLOAT fFade = TMath::Lerp(1.0f, 0.0f, ((TFLOAT)iPoint + 1.0f + (TFLOAT)m_usUnk76 - (TFLOAT)m_uiUnk2) / (TFLOAT)m_usUnk76);
+            TINT iFadeIn = m_usUnk74;
+            if (iPoint < iFadeIn)
+                fAlpha = TMath::Lerp(0.0f, 1.0f, (TFLOAT)iPoint / (TFLOAT)iFadeIn);
+            TINT iFadeOut = m_usUnk76;
+            TINT iCount = m_uiUnk2;
+            if (iPoint + iFadeOut > iCount) {
+                TFLOAT fFade = TMath::Lerp(1.0f, 0.0f, ((TFLOAT)iPoint + 1.0f + (TFLOAT)iFadeOut - (TFLOAT)iCount) / (TFLOAT)iFadeOut);
                 if (!(fFade >= fAlpha))
                     fAlpha = fFade;
             }
@@ -351,6 +351,7 @@ void TUnk7F229F98::Unk15()
             pBatch->m_pColours[iVertex1] = uiColour;
             TVector4 &rPos = m_oPositions[uiIndex];
             const TVector4 *pDir = &m_oDirections[uiIndex];
+            TVector4 vSide;
             TVector4 vScaled;
             if (m_usFlags & 8) {
                 vScaled = m_oDirections[uiIndex] * m_oAges[uiIndex];
@@ -362,25 +363,30 @@ void TUnk7F229F98::Unk15()
             if (m_usFlags & 4) {
                 pBatch->m_pPositions[iVertex] = *(TVector3 *)&rPos;
                 if (m_usFlags & 2) {
-                    pBatch->m_pPositions[iVertex1].x = pDir->x + rPos.x;
-                    pBatch->m_pPositions[iVertex1].y = pDir->y + rPos.y;
-                    pBatch->m_pPositions[iVertex1].z = pDir->z + rPos.z;
+                    TVector3 &rOut = pBatch->m_pPositions[iVertex1];
+                    rOut.x = pDir->x + rPos.x;
+                    rOut.y = pDir->y + rPos.y;
+                    rOut.z = pDir->z + rPos.z;
                 } else {
-                    TVector4 vSide;
                     vSide.Multiply(*pDir, 2.0f);
-                    pBatch->m_pPositions[iVertex1].x = vSide.x + rPos.x;
-                    pBatch->m_pPositions[iVertex1].y = vSide.y + rPos.y;
-                    pBatch->m_pPositions[iVertex1].z = vSide.z + rPos.z;
+                    TVector3 &rOut = pBatch->m_pPositions[iVertex1];
+                    rOut.x = vSide.x + rPos.x;
+                    rOut.y = vSide.y + rPos.y;
+                    rOut.z = vSide.z + rPos.z;
                 }
             } else {
-                TVector4 vSide;
-                vSide.Negate3(*pDir);
-                pBatch->m_pPositions[iVertex].x = vSide.x + rPos.x;
-                pBatch->m_pPositions[iVertex].y = vSide.y + rPos.y;
-                pBatch->m_pPositions[iVertex].z = vSide.z + rPos.z;
-                pBatch->m_pPositions[iVertex1].x = pDir->x + rPos.x;
-                pBatch->m_pPositions[iVertex1].y = pDir->y + rPos.y;
-                pBatch->m_pPositions[iVertex1].z = pDir->z + rPos.z;
+                vSide.x = -pDir->x;
+                vSide.y = -pDir->y;
+                vSide.z = -pDir->z;
+                vSide.w = pDir->w;
+                TVector3 &rOut0 = pBatch->m_pPositions[iVertex];
+                rOut0.x = vSide.x + rPos.x;
+                rOut0.y = vSide.y + rPos.y;
+                rOut0.z = vSide.z + rPos.z;
+                TVector3 &rOut1 = pBatch->m_pPositions[iVertex1];
+                rOut1.x = pDir->x + rPos.x;
+                rOut1.y = pDir->y + rPos.y;
+                rOut1.z = pDir->z + rPos.z;
             }
             iPoint++;
         }

@@ -14004,8 +14004,17 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - The base `Unk14`'s count is computed into a `TUINT` local and then stored
   to the halfword: stored directly, GCC shortens the subtraction to halfword
   loads.
-- Still differing: the base constructor (the `m_iUnk84 = 0` store is always
-  scheduled first; the original stores it last), `Unk12`/`Reset` (the
-  original zeroes `m_uiUnk2` from its own register and stores `m_usFlags`
-  last) and the render (`Unk15`, a strip of two vertices per point: the batch
-  fetch is in the `while` condition, as the original jumps to the test).
+- The base constructor and the state clear (`ClearState`, inlined in
+  `Unk12`/`Reset`) match once the store the original emits first is written
+  last: in a run of zero stores GCC schedules the last one first
+  (`m_uiCount` last in the constructor, `m_iUnk84` last in `ClearState`).
+- Still differing: only the render (`Unk15`, fn_7F22B7A0, 442 vs 447: a
+  strip of two vertices per point; the batch fetch is in the `while`
+  condition, as the original jumps to the test). What got it close: the
+  texture coordinates through `TVector2::Set`, `j << 1` for the vertex,
+  references for the output positions, one `vSide` declared before
+  `vScaled`, and the negation written per component. Left: the original
+  hoists `(R << 24) | (G << 16)` of the colour out of the loop and keeps
+  `B` unshifted (ours hoists `R << 24` and `B << 8`), so its register
+  allocation differs throughout; colour component types and an alpha
+  local made no difference.
