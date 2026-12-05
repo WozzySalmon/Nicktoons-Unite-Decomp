@@ -14705,3 +14705,20 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   pVoice->m_oUnk70.m_aItems` (index-first `lwzx`). Left: the two
   `iFirst` sums compare `i < n` as `cmpw iFirst, n` instead of the
   original's `cmpwi n, 0`, and the registers of the count pointer.
+- `game/AJimmy.cpp`, first pass at the player class (33 of 74 verify): the
+  header now declares every override of APlayerEntity's slots (from
+  `tools/vtdiff.py _vt.6AJimmy lbl_80058B28`, named as ATimmy's), with the
+  unwritten ones still on their `fn_` labels, and a new slot 199
+  (`Unk7F099D9C`). Jimmy's fields: bones "ch_r_locator" (0x540) and
+  "c_head" (0x544), the air blaster 0x548, flare gun 0x54C, shrink gun
+  0x550 and quarter-back gear 0x554; m_iUnk174 picks the weapon (0 air
+  blaster, 1 shrink gun, 2 gear, 3 flare gun). Verified: the constructor
+  (the initialiser list's floats are 0.0f; it reads
+  `TUnk8019599C::m_pUnk00->m_iUnk00`, an int view of the first float),
+  slots 18, 20, 93, 106, 116, 127, 134, 136, 160, 163, 168, 188, 196, 199.
+  - Slot 93 maps 0x85/0x86 to 0x28 with a `switch` (an `if` range becomes
+    `addi; cmplwi`); slot 106 `if (state == 2) return TFALSE; return
+    ANTCharEntity::...;`; slot 116 `if (x != 0x87) return TTRUE; return
+    TFALSE;`.
+  - Slot 163's argument is an entity (Jimmy calls its slot 40), though
+    the parent declares a TINT: the override casts it.

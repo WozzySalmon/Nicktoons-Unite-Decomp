@@ -116,7 +116,10 @@ public:
 // so far.
 class TUnk8019599CEntry {
 public:
-    TFLOAT m_fUnk00;       // 0x0: APickup2 scales its acceleration by this
+    union {                // 0x0: APickup2 scales its acceleration by this;
+        TFLOAT m_fUnk00;   // AJimmy's constructor copies it as an int
+        TINT m_iUnk00;
+    };
     union {                // 0x4: its square is the players' search radius;
         TFLOAT m_fUnk04;   // ADanny's constructor copies it as an int
         TINT m_iUnk04;
