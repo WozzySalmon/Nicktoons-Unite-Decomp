@@ -22,7 +22,7 @@ public:
     virtual ~TMaterial();
     virtual void OnDestroy();
     virtual TBOOL Create();
-    virtual void PreRender(); // out of line here: the GUI texture factory calls it through the vtable
+    virtual void PreRender() {}
     virtual void PostRender() {}
 
     void SetName(const TCHAR *a_szName);

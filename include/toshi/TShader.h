@@ -29,7 +29,8 @@ public:
     virtual ~TShader();
 
     // Used by the shaders that override Validate (game/ASpriteShaderHAL.cpp).
-    TBOOL IsValidated() const { return (m_State & State_Validated) != 0; }
+    // Inline everywhere; the original has no copy of it in TShader.cpp.
+    TBOOL IsValidated() const TSTRIPPED;
     virtual void OnDestroy();
     virtual void Flush();
     virtual void StartFlush() = 0;
@@ -44,5 +45,10 @@ public:
     TUINT32 m_State;         // 0x4
     TShader *m_pNextShader;  // 0x8
 };
+
+inline TBOOL TShader::IsValidated() const
+{
+    return (m_State & State_Validated) != 0;
+}
 
 #endif
