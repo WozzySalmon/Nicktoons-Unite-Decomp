@@ -14472,3 +14472,11 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   its stack slots). The command sort functor ends
   `if (!(a >= b)) return -1; return 0;`. The command list's InsertBefore
   copy is fn_7F041ED4.
+- `game/Unk7F037D6C`: command handler `Unk7F03F830` (type 1, OpenBarnyard's
+  `EventHandler_PlayStream`) matches as Barnyard writes it. New types:
+  `ASoundVoicePart()` has Barnyard's ChannelRef defaults (channel -1, volume
+  1.0, frequency 44100) as member initialisers; `ASoundStream` (0x14,
+  Barnyard's StreamRef: part, voice, -1) comes from the pool at 0x3C, now
+  `T2DynamicObjectPool<ASoundStream> m_oStreamPool`, and waits in
+  `T2DList<ASoundStream> m_oStreams` at 0xA8C50. PushBack copies:
+  fn_7F041F78 (parts), fn_7F041FA4 (streams).

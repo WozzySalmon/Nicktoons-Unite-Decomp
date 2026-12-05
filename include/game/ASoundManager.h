@@ -136,11 +136,27 @@ struct ASoundCallback : public T2DList<ASoundCallback>::Node {
 // One sample a voice plays: its FMOD channel (-1: none) and the sample
 // (0x10 bytes).
 struct ASoundVoicePart : public T2DList<ASoundVoicePart>::Node {
+    // OpenBarnyard's ChannelRef defaults.
+    ASoundVoicePart()
+        : m_iChannel(-1), m_pSample(TNULL), m_iUnk10(0), m_fVolume(1.0f), m_iFrequency(44100)
+    {
+    }
+
     TINT m_iChannel;         // 0x8
     ASoundSample *m_pSample; // 0xC
     TINT m_iUnk10;           // 0x10
     TFLOAT m_fVolume;        // 0x14: kept until the channel starts
     TINT m_iFrequency;       // 0x18: the same
+};
+
+// A streamed voice part waiting for its stream to start (0x14 bytes, from
+// the manager's pool at 0x3C; OpenBarnyard's StreamRef).
+struct ASoundStream : public T2DList<ASoundStream>::Node {
+    ASoundStream() : m_pPart(TNULL), m_pVoice(TNULL), m_iUnk10(-1) {}
+
+    ASoundVoicePart *m_pPart;    // 0x8
+    struct ASoundVoice *m_pVoice; // 0xC
+    TINT m_iUnk10;               // 0x10
 };
 
 // A timed change to a voice (0x30 bytes, from the manager's pool at 0x24):
@@ -403,6 +419,8 @@ public:
     void Unk7F03E904(ASoundVoice *a_pVoice, ASoundCommand *a_pCommand);
     // Command handlers: stop the part (fn_7F03F9C4, through fn_7F03F9EC),
     // set its volume, its frequency, its position.
+    // Command type 1: start a streamed part.
+    void Unk7F03F830(ASoundCommand *a_pCommand);
     void Unk7F03F9C4(ASoundCommand *a_pCommand);
     void Unk7F03F9EC(ASoundVoice *a_pVoice, ASoundVoicePart *a_pPart);
     void Unk7F03FA88(ASoundCommand *a_pCommand);
@@ -416,7 +434,7 @@ public:
 
     TUINT32 m_uiUnk20;                  // 0x20, the singleton base's slot
     T2DynamicObjectPool<ASoundCommand> m_oCommandPool; // 0x24
-    TUINT8 m_aUnk3C[0x18];              // 0x3C, one more object pool
+    T2DynamicObjectPool<ASoundStream> m_oStreamPool; // 0x3C
     T2DynamicObjectPool<ASoundVoicePart> m_oPartPool; // 0x54
     T2DynamicObjectPool<ASoundCallback> m_oCallbackPool; // 0x6C
     NameMap m_oNameMap;                 // 0x84, sound name to sound index
@@ -425,7 +443,7 @@ public:
     TUINT32 m_uiUnk8DC0C;
     TVector4 m_vUnk8DC10[4] __attribute__((aligned(16))); // 0x8DC10: the original's TVector4 is 16-aligned
     ASoundVoice m_aVoices[128];         // 0x8DC50
-    T2GenericDList::Node m_oUnkA8C50;   // 0xA8C50
+    T2DList<ASoundStream> m_oStreams;    // 0xA8C50, streams waiting to start
     ASoundGroup m_aGroups[16];          // 0xA8C58
     TSoundIndexList m_oUnkA8E18;        // 0xA8E18
     TUINT8 m_aUnkA8E24[0xAAEB0 - 0xA8E24];

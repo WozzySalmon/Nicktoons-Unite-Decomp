@@ -656,6 +656,30 @@ void ASoundManager::Unk7F03E904(ASoundVoice *a_pVoice, ASoundCommand *a_pCommand
     }
 }
 
+// Starts a streamed part of the command's voice: the stream is opened later
+// (OpenBarnyard's EventHandler_PlayStream).
+void ASoundManager::Unk7F03F830(ASoundCommand *a_pCommand)
+{
+    ASoundVoice *pVoice = a_pCommand->m_pVoice;
+    if (pVoice->m_pSound && m_oPartPool.CanAllocate(sizeof(ASoundVoicePart))) {
+        ASoundVoicePart *pPart = m_oPartPool.New<ASoundVoicePart>();
+        pVoice->m_iUnk48++;
+        pVoice->m_oParts.PushBack(pPart);
+        pPart->m_pSample = a_pCommand->m_pSample;
+        pPart->m_fVolume = a_pCommand->m_vValue.x * pVoice->m_fVolume;
+        TMath::Clip(pPart->m_fVolume, 0.0f, 1.0f);
+        pPart->m_iFrequency = pPart->m_pSample->m_iFrequency;
+        pPart->m_iUnk10 = a_pCommand->m_iUnk10 & ~0x20;
+        if (m_oStreamPool.CanAllocate(sizeof(ASoundStream))) {
+            ASoundStream *pStream = m_oStreamPool.New<ASoundStream>();
+            pPart->m_iChannel = -1;
+            pStream->m_pPart = pPart;
+            pStream->m_pVoice = pVoice;
+            m_oStreams.PushBack(pStream);
+        }
+    }
+}
+
 void ASoundManager::Unk7F03E060(const TPString8 &a_rName, TINT a_bPause)
 {
     NameMap::Iterator it = m_oGroupMap.Find(a_rName);
