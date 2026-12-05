@@ -61,7 +61,7 @@ AGiantClam::AGiantClam()
     pChar->Unk7F07A5C4(0);
     pChar->ANTCharEntity::Unk7F082B04(TVector4(1.0f, 0.5f, 1.0f, 1.0f));
     pChar->m_iUnk17C = 1;
-    pChar->m_iUnk190 = 1;
+    m_iUnk180 = 1;
 }
 
 AGiantClam::~AGiantClam()

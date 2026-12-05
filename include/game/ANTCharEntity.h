@@ -198,7 +198,7 @@ public:
     class AHudElement *m_pUnk184; // 0x184: a message box on the HUD
     TINT m_iUnk188;          // 0x188
     TUINT8 m_aUnk18C[4];     // 0x18C..0x18F
-    TINT m_iUnk190;          // 0x190: set by AGiantClam
+    TINT m_iUnk190;          // 0x190
     TUINT8 m_aUnk194[0x18];  // 0x194..0x1AB
     TINT m_iUnk1AC;          // 0x1AC: decremented by AGhostRat's helper
     TUINT8 m_aUnk1B0[0x60];  // 0x1B0..0x20F

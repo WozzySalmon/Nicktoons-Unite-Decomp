@@ -44,8 +44,8 @@ TUnk7F1F6E64::TUnk7F1F6E64(TFLOAT a_fUnk0, TFLOAT a_fUnk4)
 
 void TUnk7F1F6E64::Set(TFLOAT a_fFirst, TFLOAT a_fSecond)
 {
-    m_fUnk10 = a_fSecond;
     m_fUnkC = a_fFirst;
+    m_fUnk10 = a_fSecond;
 }
 
 TFLOAT TUnk7F1F6E64::GetUnkC() const
@@ -282,8 +282,8 @@ void AWalkerShield::Unk7F1F7B64()
     if (m_iUnk150 == 0) {
         m_iUnk150 = 1;
         m_fUnk158 = 1.0f;
-        m_fUnk1AC = 0.0f;
         m_fUnk174 = 0.0f;
+        m_fUnk1AC = 0.0f;
         m_oValue160.Unk7F1F69DC();
         m_iSound1B0 = ASoundManager::ms_pSingleton->Unk7F03CE84(0x33, m_vTranslation.AsVector3(), -1.0f);
     }

@@ -23,9 +23,8 @@ TSTRIPPED const TCHAR *AProjectileDebris::UnkStripped1()
 TDEFINE_CLASS(AProjectileDebris, AProjectile, 0x10000, 16);
 
 AProjectileDebris::AProjectileDebris()
-    : AProjectile(7)
+    : AProjectile(7), m_pUnk40(TNULL)
 {
-    m_pUnk40 = TNULL;
     m_iUnk48 = 0;
     m_iUnk4C = 0;
     m_vUnk50.Set(1.0f, 1.0f, 1.0f, 1.0f);
