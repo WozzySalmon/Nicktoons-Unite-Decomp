@@ -250,25 +250,25 @@ public:
     TUnk7F221854() __asm__("fn_7F221854");
     virtual ~TUnk7F221854();
 
-    virtual TINT Unk1(TINT a_iUnk) __asm__("fn_7F2220B4");           // slot 1: a_iUnk * 4
-    virtual TUINT16 GetCount() __asm__("fn_7F2220BC");               // slot 2
-    virtual TINT Unk3() __asm__("fn_7F2220C4");                      // slot 3: 0
-    virtual void SetUnk2(TUINT16 a_usUnk) __asm__("fn_7F2220CC");    // slot 4
-    virtual void SetCapacity(TINT a_iCount) __asm__("fn_7F2218F0");  // slot 5
-    virtual TFLOAT Unk6() __asm__("fn_7F2220D4");                    // slot 6
-    virtual void Unk7(TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F2220E0"); // slot 7
-    virtual TBOOL IsVisible() __asm__("fn_7F222014");                // slot 8
-    virtual void Unk9(TINT a_iUnk) __asm__("fn_7F2218E0");           // slot 9
-    virtual TINT Unk10() __asm__("fn_7F2220E4");                     // slot 10: 0
+    virtual TINT Unk1(TINT a_iUnk) __asm__("Unk7F2220B4__12TUnk7F221854i");           // slot 1: a_iUnk * 4
+    virtual TUINT16 GetCount() __asm__("GetCount__12TUnk7F221854");               // slot 2
+    virtual TINT Unk3() __asm__("Unk7F2220C4__12TUnk7F221854");                      // slot 3: 0
+    virtual void SetUnk2(TUINT16 a_usUnk) __asm__("SetUnk2__12TUnk7F221854Us");    // slot 4
+    virtual void SetCapacity(TINT a_iCount) __asm__("SetCount__12TUnk7F221854i");  // slot 5
+    virtual TFLOAT Unk6() __asm__("Unk7F2220D4__12TUnk7F221854");                    // slot 6
+    virtual void Unk7(TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("Unk7F2220E0__12TUnk7F221854ff"); // slot 7
+    virtual TBOOL IsVisible() __asm__("Unk7F222014__12TUnk7F221854");                // slot 8
+    virtual void Unk9(TINT a_iUnk) __asm__("SetUnk24__12TUnk7F221854i");           // slot 9
+    virtual TINT Unk10() __asm__("Unk7F2220E4__12TUnk7F221854");                     // slot 10: 0
     virtual void Unk11() = 0;                                        // slot 11
-    virtual void Unk12() __asm__("fn_7F221FDC");                     // slot 12
+    virtual void Unk12() __asm__("Reset__12TUnk7F221854");                     // slot 12
     virtual TBOOL Unk13(TFLOAT a_fDelta) = 0;                       // slot 13
     virtual void Unk14() = 0;                                        // slot 14
     virtual TBOOL IsType(const TString8 &a_rName) = 0;               // slot 15
     virtual TUnk7F221854 *Create() = 0;                              // slot 16
     virtual TINT GetType() = 0;                                      // slot 17
-    virtual void *Unk18() __asm__("fn_7F2220EC");                    // slot 18: 0 (the effect classes return a list node)
-    virtual void Unk19(void *a_pNode) __asm__("fn_7F2220F4");          // slot 19: ignores its argument (the effect classes take the list node)
+    virtual void *Unk18() __asm__("Unk7F2220EC__12TUnk7F221854");                    // slot 18: 0 (the effect classes return a list node)
+    virtual void Unk19(void *a_pNode) __asm__("Unk7F2220F4__12TUnk7F221854");          // slot 19: ignores its argument (the effect classes take the list node)
 
     // Tests the sphere of radius a_fRadius round a_pvPosition against the
     // camera's frustum planes.
