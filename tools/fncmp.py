@@ -75,11 +75,16 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tools"))
+import prodg_cc
+
 BIN = ROOT / "build/binutils"
 PRODG = ROOT / "build/compilers/ProDG"
 WIBO = ROOT / "build/tools/wibo"
 SYMBOLS = ROOT / "config/GNOE78/symbols.txt"
 ORIG_DOL = ROOT / "orig/GNOE78/main_vm.dol"
+SHM_DIR = str(prodg_cc.SHM_ROOT)
 
 DEFAULT_FLAGS = ["-O2", "-fno-weak", "-frepo", f"-I{ROOT / 'include'}", f"-I{ROOT / 'build/GNOE78/include'}"]
 
@@ -105,12 +110,7 @@ def symbols():
     """name -> (address, size) from symbols.txt. A name given twice maps to None."""
     global _symbols
     if _symbols is None:
-        _symbols = {}
-        for line in open(SYMBOLS):
-            m = re.match(r"(\S+) = \.\w+:0x([0-9A-Fa-f]+);(?:.*size:0x([0-9A-Fa-f]+))?", line)
-            if m:
-                value = (int(m.group(2), 16), int(m.group(3) or "0", 16))
-                _symbols[m.group(1)] = None if m.group(1) in _symbols else value
+        _symbols = prodg_cc.symbols_map()
     return _symbols
 
 
@@ -192,20 +192,49 @@ def functions_in_file(path):
     return out
 
 
-def target_words(name):
+def target_words(name, hint_unit=None):
     """(word, relocation kind or None, text, target) for each instruction of an original function.
 
     `UNIT:NAME` (e.g. game/Unk7F22E870:__static_initialization_and_destruction_0)
     looks only in that unit's file, for a local name that every unit has."""
     asm = ROOT / "build/GNOE78/asm"
     unit, _, name = name.rpartition(":")
-    paths = [asm / f"{unit}.s"] if unit else sorted(asm.rglob("*.s"))
     pattern = re.compile(rf"^\.fn {re.escape(name)},")
-    found = []
-    for path in paths:
+    if unit:
+        path = asm / f"{unit}.s"
         if not path.is_file():
             sys.exit(f"{path} not found")
         lines = path.read_text().splitlines()
+        for i, line in enumerate(lines):
+            if pattern.match(line):
+                return parse_function(lines, i)
+        sys.exit(f"{name} not found in {path}")
+
+    # Fast path: check the source's unit and the symbol's splits.txt unit first
+    # instead of scanning all ~1,500 .s files (68 MB).
+    candidates = []
+    for u in (hint_unit, prodg_cc.symbol_to_unit_map().get(name)):
+        if u:
+            stem = u[:-4] if u.endswith(".cpp") else (u[:-2] if u.endswith(".c") else u)
+            p = asm / f"{stem}.s"
+            if p not in candidates and p.is_file():
+                candidates.append(p)
+    for path in candidates:
+        text = path.read_text()
+        if f".fn {name}," in text:
+            lines = text.splitlines()
+            for i, line in enumerate(lines):
+                if pattern.match(line):
+                    return parse_function(lines, i)
+
+    # Fallback: scan every .s file (catches stale duplicates or unsplit units)
+    needle = f".fn {name},"
+    found = []
+    for path in sorted(asm.rglob("*.s")):
+        text = path.read_text()
+        if needle not in text:
+            continue
+        lines = text.splitlines()
         for i, line in enumerate(lines):
             if pattern.match(line):
                 found.append((path, lines, i))
@@ -311,7 +340,7 @@ def disassemble_all(obj):
     return texts
 
 
-def object_words(elf, obj, symbol, all_texts=None):
+def object_words(elf, obj, symbol, all_texts=None, need_text=True):
     """(word, kind, text, display target, place) for each instruction of a compiled function."""
     fn = elf.function(symbol)
     if fn is None:
@@ -320,7 +349,9 @@ def object_words(elf, obj, symbol, all_texts=None):
     code = elf.section_bytes(shndx)
     relocs = elf.relocs.get(shndx, {})
     sec_name = elf.sections[shndx]["name"]
-    if all_texts is not None:
+    if not need_text:
+        texts = {}
+    elif all_texts is not None:
         texts = {off: all_texts.get((sec_name, off), "") for off in range(start, end, 4)}
     else:
         dump = subprocess.run(
@@ -439,7 +470,7 @@ def source_unit(src):
         name = Path(src).resolve().relative_to(ROOT / "src").as_posix()
     except ValueError:
         return None
-    return name if f"\n{name}:" in "\n" + (ROOT / "config/GNOE78/splits.txt").read_text() else None
+    return name if name in prodg_cc._load_meta()[1] else None
 
 
 def compile_src(src, version, flags, out, symbol=None):
@@ -448,24 +479,22 @@ def compile_src(src, version, flags, out, symbol=None):
     cc = PRODG / version
     env = dict(os.environ, SN_NGC_PATH=str(cc))
     unit = source_unit(src)
-    also_args = []
     if isinstance(symbol, (list, tuple, set)):
-        for s in symbol:
-            also_args.extend(["--also", s])
+        also = tuple(symbol)
     elif symbol:
-        also_args.extend(["--also", symbol])
-    wrapper = [sys.executable, ROOT / "tools/prodg_cc.py", *(["--unit", unit] if unit else []),
-               *also_args, "--"]
-    r = subprocess.run(
+        also = (symbol,)
+    else:
+        also = ()
+    cmd = [
         # "-fno-repo" (not a ProDG flag) drops -frepo, for a unit compiled
         # without the template repository (configure.py cflags_game_norepo).
-        [*wrapper, WIBO, cc / "ngccc.exe",
-         *[f for f in DEFAULT_FLAGS if not ("-fno-repo" in flags and f == "-frepo")],
-         *[f for f in flags if f != "-fno-repo"], "-c", src, "-o", out],
-        env=env, capture_output=True, text=True, cwd=ROOT,
-    )
-    if r.returncode:
-        sys.exit(f"ProDG {version} failed:\n{r.stdout}{r.stderr}")
+        WIBO, cc / "ngccc.exe",
+        *[f for f in DEFAULT_FLAGS if not ("-fno-repo" in flags and f == "-frepo")],
+        *[f for f in flags if f != "-fno-repo"], "-c", src, "-o", out,
+    ]
+    rc, output = prodg_cc.compile_command(cmd, unit=unit, also=also, env=env, cwd=ROOT, capture=True)
+    if rc:
+        sys.exit(f"ProDG {version} failed:\n{output}")
 
 
 def compare(elf, ours, theirs, verbose, target=None):
@@ -525,9 +554,10 @@ def compare(elf, ours, theirs, verbose, target=None):
                         unverified += 1
         if not same:
             diffs += 1
-        if same and unverified != before:
-            mark = "??"  # matches, but the target couldn't be checked
-        rows.append(("  " if same and mark != "??" else mark) + f" {a[2] if a else '':<50} {b[2] if b else ''}")
+        if verbose:
+            if same and unverified != before:
+                mark = "??"  # matches, but the target couldn't be checked
+            rows.append(("  " if same and mark != "??" else mark) + f" {a[2] if a else '':<50} {b[2] if b else ''}")
     if verbose:
         print(f"   {'compiled':<50} original")
         print("\n".join(rows))
@@ -580,18 +610,17 @@ def run_batch_all(src, version, flags, quiet, show_pairs):
     labels = {VERIFIED: "VERIFIED", UNVERIFIED: "UNVERIFIED", DIFFERS: "differs"}
     worst = VERIFIED
 
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(dir=SHM_DIR) as tmp:
         obj = Path(tmp) / f"out_{version}.o"
         compile_src(src, version, flags, obj)
         elf = Elf(obj)
-        all_texts = disassemble_all(obj)
         compiled_fns = elf.defined_functions()
         compiled_set = set(compiled_fns)
         words_cache = {}
 
         def get_words(sym):
             if sym not in words_cache:
-                words_cache[sym] = object_words(elf, obj, sym, all_texts=all_texts)
+                words_cache[sym] = object_words(elf, obj, sym, need_text=False)
             return words_cache[sym]
 
         matched_entries = []  # (orig_name, sym, res, diffs, unv, pairing, ours_len, theirs_len)
@@ -677,9 +706,11 @@ def run_batch_all(src, version, flags, quiet, show_pairs):
         print(f"ProDG {version} summary ({asm_unit}): {n_ver}/{len(matched_entries)} VERIFIED, {n_unv} UNVERIFIED, {n_diff} differ")
 
         if not quiet and diff_items:
+            all_texts = disassemble_all(obj)
             for orig_name, sym in diff_items:
                 print(f"\n=== {orig_name} (compiled as {sym}) ===")
-                compare(elf, get_words(sym), theirs_map[orig_name], verbose=True, target=orig_name)
+                ours = object_words(elf, obj, sym, all_texts=all_texts, need_text=True)
+                compare(elf, ours, theirs_map[orig_name], verbose=True, target=orig_name)
 
     sys.exit(worst)
 
@@ -690,21 +721,21 @@ def run_batch_pairs(src, pair_specs, version, flags, quiet, show_pairs):
     for spec in pair_specs:
         sym, _, tgt = spec.partition("=")
         pairs.append((sym, tgt))
-    theirs_list = [target_words(tgt) for _, tgt in pairs]
+    hint_unit = source_unit(src)
+    theirs_list = [target_words(tgt, hint_unit=hint_unit) for _, tgt in pairs]
     labels = {VERIFIED: "VERIFIED", UNVERIFIED: "UNVERIFIED", DIFFERS: "differs"}
     worst = VERIFIED
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(dir=SHM_DIR) as tmp:
         obj = Path(tmp) / f"out_{version}.o"
         compile_src(src, version, flags, obj, symbol=[s for s, _ in pairs])
         elf = Elf(obj)
-        all_texts = disassemble_all(obj)
         diff_items = []
         for (sym, tgt), theirs in zip(pairs, theirs_list):
             if elf.function(sym) is None:
                 worst = DIFFERS
                 print(f"  {tgt:<55} MISSING    ({sym} not found in object)")
                 continue
-            ours = object_words(elf, obj, sym, all_texts=all_texts)
+            ours = object_words(elf, obj, sym, need_text=False)
             res, diffs, unv = compare(elf, ours, theirs, verbose=False, target=tgt.rpartition(":")[2])
             worst = max(worst, res, key=[VERIFIED, UNVERIFIED, DIFFERS].index)
             unv_note = f", {unv} unverified" if unv else ""
@@ -713,10 +744,12 @@ def run_batch_pairs(src, pair_specs, version, flags, quiet, show_pairs):
                 for o_n, t_n in sorted(compare.pairing.items()):
                     print(f"    pair {o_n} {t_n}")
             if res == DIFFERS:
-                diff_items.append((sym, tgt, ours, theirs))
+                diff_items.append((sym, tgt, theirs))
         if not quiet and diff_items:
-            for sym, tgt, ours, theirs in diff_items:
+            all_texts = disassemble_all(obj)
+            for sym, tgt, theirs in diff_items:
                 print(f"\n=== {tgt} (compiled as {sym}) ===")
+                ours = object_words(elf, obj, sym, all_texts=all_texts, need_text=True)
                 compare(elf, ours, theirs, verbose=True, target=tgt.rpartition(":")[2])
     sys.exit(worst)
 
@@ -750,15 +783,16 @@ def main():
 
     src, symbol, target = args
     versions = sorted(p.name for p in PRODG.iterdir()) if version == "all" else [version]
-    theirs = target_words(target)
+    theirs = target_words(target, hint_unit=source_unit(src))
     worst = VERIFIED
-    with tempfile.TemporaryDirectory() as tmp:
+    verbose = not quiet and len(versions) == 1
+    with tempfile.TemporaryDirectory(dir=SHM_DIR) as tmp:
         for v in versions:
             obj = Path(tmp) / f"out_{v}.o"
             compile_src(src, v, flags, obj, symbol)
             elf = Elf(obj)
-            ours = object_words(elf, obj, symbol)
-            result, diffs, unverified = compare(elf, ours, theirs, verbose=not quiet and len(versions) == 1, target=target)
+            ours = object_words(elf, obj, symbol, need_text=verbose)
+            result, diffs, unverified = compare(elf, ours, theirs, verbose=verbose, target=target)
             worst = max(worst, result, key=[VERIFIED, UNVERIFIED, DIFFERS].index)
             if show_pairs:
                 for ours_name, theirs_name in sorted(compare.pairing.items()):

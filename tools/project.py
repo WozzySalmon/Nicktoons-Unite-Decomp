@@ -713,8 +713,9 @@ def generate_build_ninja(
     mwld_implicit: List[Optional[Path]] = [compilers_implicit or mwld, wrapper_implicit]
 
     # ProDG: ngccc (GCC driver) and ngcld find their config through SN_NGC_PATH.
-    # ngccc -MMD writes the depfile next to the object, with a `.obj` target.
-    prodg_env = f"env SN_NGC_PATH={compiler_path} "
+    # Use /dev/shm for temp files when available so ProDG's intermediate I/O stays in RAM.
+    shm_env = "TMP=/dev/shm TEMP=/dev/shm TMPDIR=/dev/shm " if os.name != "nt" and os.path.isdir("/dev/shm") else ""
+    prodg_env = f"env SN_NGC_PATH={compiler_path} {shm_env}"
     ngccc = compiler_path / "ngccc.exe"
     # Compiled through tools/prodg_cc.py, which redoes the original link step's
     # template repository (-frepo) choice of which instances $unit emits.
@@ -762,8 +763,7 @@ def generate_build_ninja(
         mwcc_pch_sjis_implicit.append(transform_dep)
         mwcc_extab_implicit.append(transform_dep)
         mwcc_sjis_extab_implicit.append(transform_dep)
-        ngccc_cmd = f"{CHAIN}{ngccc_cmd} && $python {transform_dep} --target $out $basefile.d $basefile.d"
-        ngccc_implicit.append(transform_dep)
+        # prodg_cc.py writes Unix-format depfiles directly (both fast and fallback paths).
 
     n.comment("Link ELF file")
     if is_prodg(config.linker_version):
