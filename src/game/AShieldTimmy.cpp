@@ -95,11 +95,10 @@ void AShieldTimmy::Unk7F082B5C(TFLOAT a_fDeltaTime)
                     TVector4 vDirection(fX, fY, fZ, 1.0f);
                     vDirection.Normalise();
 
-                    TVector4 vPosition = m_vTranslation;
+                    TVector4 vPosition = GetTranslation();
                     vPosition.y += lbl_80198384;
-                    TVector4 vOffset;
-                    vOffset.Multiply(vDirection, lbl_80198388);
-                    pParticle->m_vUnk10 = vPosition + vOffset;
+                    TVector4 vOffset = vDirection * lbl_80198388;
+                    pParticle->SetPosition(vPosition + vOffset);
 
                     TUnk7F1EFFE8 *pEntry = g_oShieldTimmyFreeList.PopBack();
                     pEntry->m_pUnk8 = pParticle;
@@ -118,24 +117,19 @@ void AShieldTimmy::Unk7F084118(const TVector4 &a_rcPosition)
     TVector4 vPosition = a_rcPosition;
     vPosition.y += lbl_80198384;
     TUnk7F1EF680List::Iterator it = m_oList.Begin();
-    for (;;) {
-        TUnk7F1EFFE8 *pEntry = (TUnk7F1EFFE8 *)it.m_pNode;
-        AParticle *pParticle = pEntry->m_pUnk8;
+    while (it != m_oList.End()) {
+        AParticle *pParticle = it->m_pUnk8;
         TINT iExpired = pParticle->m_fLifeTime != -1.0f
             ? (TINT)(pParticle->m_fAge >= pParticle->m_fLifeTime) : 0;
         if (iExpired != 0 || pParticle->m_pUnk50 != m_pUnk180) {
-            TUnk7F1EF680List::Iterator itCopy(it);
-            m_oList.Erase(itCopy);
-            g_oShieldTimmyFreeList.PushBack((TUnk7F1EFFE8 *)it.m_pNode);
+            T2GenericDList::Node *pNode = it.m_pNode;
+            TUnk7F1EF680List::Iterator itCopy(pNode);
+            it = m_oList.Erase(itCopy);
+            g_oShieldTimmyFreeList.PushBack((TUnk7F1EFFE8 *)pNode);
         } else {
-            TVector4 vNew = vPosition + pEntry->m_vUnk10;
-            pParticle->m_vUnk10 = vNew;
-            pEntry->m_vUnk10 = vNew;
+            pParticle->SetPosition(vPosition + it->m_vUnk10);
             ++it;
         }
-        TUnk7F1EF680List::Iterator end = m_oList.End();
-        if (it.m_pNode == end.m_pNode)
-            break;
     }
 }
 

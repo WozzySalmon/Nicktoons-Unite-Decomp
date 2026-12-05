@@ -95,7 +95,7 @@ void TUnk7F1EE95C::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
                 vDirection.Add(m_vUnk50);
                 vDirection.Normalise();
                 TVector4 vOffset = vDirection * lbl_80198388;
-                pParticle->m_vUnk10 = vBase + vOffset;
+                pParticle->SetPosition(vBase + vOffset);
                 TUnk7F1EF36C *pEntry = g_oShieldTimmySparkPool.PopBack();
                 pEntry->m_pUnk8 = pParticle;
                 pEntry->m_vUnk10 = vOffset;
@@ -121,7 +121,7 @@ void TUnk7F1EE95C::Unk7F1ED944(const TVector4 &a_rcPosition)
             it = m_oSparks.Erase(itCopy);
             g_oShieldTimmySparkPool.PushBack((TUnk7F1EF36C *)pNode);
         } else {
-            pParticle->m_vUnk10 = vBase + it->m_vUnk10;
+            pParticle->SetPosition(vBase + it->m_vUnk10);
             ++it;
         }
     }

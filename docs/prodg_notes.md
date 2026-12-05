@@ -1365,3 +1365,14 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   constructor:** a loop over a member array that runs before the body
   (interleaved with the vtable store) comes from the element type's own
   constructor, not from code in the body.
+- **A by-value class parameter can be what makes a store reuse registers:**
+  `p->v = a + b;` (TVector4 with a user copy constructor) copies the sum's
+  temporary into `p->v` through a pointer register (`addi r7, r1, 8; lwz r0,
+  12(r7)`, only the first word taken from a register). An inline setter
+  taking the vector by value, `void SetPosition(TVector4 v) { m_v = v; }`,
+  stores the same four loaded registers into the parameter's slot and into
+  `m_v`, with no reloads (AParticle in Timmy's shield units).
+- **Copying a member through a const-reference accessor changes the load
+  order:** `TVector4 v = GetTranslation();` (returns `const TVector4 &`) and
+  `TVector4 v = m_vTranslation;` schedule the four word loads differently
+  around a following `v.y += h;` (AShieldTimmy's slot 11).

@@ -23,6 +23,10 @@ public:
     void SetAlpha(TFLOAT a_fAlpha);
     TFLOAT GetAlpha();
 
+    // Takes the vector by value: the original copies a computed position to
+    // the parameter's stack slot and to m_vUnk10 from the same registers
+    // (Timmy's shield effects).
+    void SetPosition(TVector4 a_vPosition) { m_vUnk10 = a_vPosition; }
     TVector4 m_vUnk10;    // 0x10
     TVector4 m_vUnk20;    // 0x20
     TVector4 m_vUnk30;    // 0x30
