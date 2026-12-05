@@ -414,9 +414,9 @@ void AEnemy::Unk7F0BE034(void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
         if (Unk7F0803B0() == 0) {
             TINT iHealth = -Unk7F0768D4(a_iKind);
             if (iPlayer != 5) {
-                TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
-                if (pPlayers->GetPlayer(iPlayer)->m_iUnk304 == 1)
+                if (TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk304 == 1)
                     iHealth *= 2;
+                TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
                 APlayerEntity *pPlayer = pPlayers->GetPlayer(Unk7F076FD0(a_iKind));
                 if (pPlayer != TNULL && !pPlayer->Unk7F080388()) {
                     TINT iScale = *TUnk8019599C::ms_pSingleton->m_piUnk04;
