@@ -387,7 +387,7 @@ public:
     // Sets the music mode (fn_7F03FD24).
     void Unk7F03FD24(TINT a_iMode);
     void Unk7F03FD90();
-    TBOOL Unk7F03FC54() __asm__("fn_7F03FC54");
+    TBOOL Unk7F03FC54();
 
     // The music mode (4: menu music?, 2: ...), 0xAAF24 into the manager.
     TINT GetMusicMode() { return m_iMusicMode; }

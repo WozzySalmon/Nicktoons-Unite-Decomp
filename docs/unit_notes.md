@@ -14493,3 +14493,9 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   TUINT/TUINT8 locals, `128u`, a cast, TMath::Min), and the part and sample
   handle sit in r31/r30 the other way round. Its part erase copy is
   fn_7F041F2C.
+- `game/Unk7F037D6C`: `OnCreate` (fn_7F03B698) and the FMOD set-up
+  `Unk7F03FC54` were already written under address labels; both now carry
+  their names. OnCreate is 2 off (the original's loop ends `cmpwi 0x2B3;
+  blt`, every loop form here gives `cmpwi 690; ble`); the FMOD set-up is one
+  instruction long (the original loads `li r3,0` before the FSOUND_Init
+  branch and falls through to `li r3,1`).

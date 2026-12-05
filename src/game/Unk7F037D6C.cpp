@@ -1091,7 +1091,10 @@ void ASoundManager::Unk7F03FD90()
     fn_800286F0(0);
 }
 
-// Sets FMOD up with its buffers.
+// Sets FMOD up with its buffers. One instruction long: the original sets
+// r3 to 0 before the FSOUND_Init test's branch and returns 1 on the way
+// through (tried early returns, a result variable and a signed char
+// FSOUND_Init).
 TBOOL ASoundManager::Unk7F03FC54()
 {
     m_iUnkAAF4C = 0x300000;
@@ -1135,6 +1138,8 @@ void ASoundManager::OnChildDied(TClass *a_pClass, TTask *a_pDeletedTask)
 {
 }
 
+// Two instructions off: the original ends the loop with `cmpwi 0x2B3; blt`,
+// this gives `cmpwi 690; ble` (tried while, do-while and != forms).
 TBOOL ASoundManager::OnCreate()
 {
     if (Unk7F03FC54() == 1) {
