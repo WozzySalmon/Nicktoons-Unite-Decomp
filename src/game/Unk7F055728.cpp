@@ -1854,10 +1854,10 @@ void AModelInstance::Unk7F05D9BC(TINT a_iState, TFLOAT a_fTime)
         m_fUnkB4 = 1.0f / a_fTime;
         return;
     }
-    m_aiUnk98[5] = a_iState;
-    m_fUnkB4 = 0.0f;
-    m_fUnkB0 = 1.0f;
     m_aiUnk98[4] = a_iState;
+    m_aiUnk98[5] = a_iState;
+    m_fUnkB0 = 1.0f;
+    m_fUnkB4 = 0.0f;
 }
 
 extern TINT lbl_80197338 __asm__("lbl_80197338");
