@@ -263,6 +263,11 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   word after the object in `.sbss` (`_.tmp_N.NNN`), and the first call
   registers the destructor with `atexit` through a local `__tcf_N` placed
   just before the function. Both data names keep the compiler's numbers.
+  Those numbers come from a label counter that counts every label the unit
+  compiles before the static, headers included, so a header change shifts
+  them (PPropertyValue's `s_strEmpty.681` became `.708`). The build still
+  matches, but `fncmp` reports `@@`/`??` on the static: rename it in
+  `symbols.txt` to the number in the current object (`objdump -t`).
 - **Float tests in `&&`/`||` chains:** a test that branches *to the body*
   uses its own sense (`a < b` gives `blt`, `a >= b` gives `cror un, eq, gt;
   bso`), but a test that branches *past the body* is the naive opposite

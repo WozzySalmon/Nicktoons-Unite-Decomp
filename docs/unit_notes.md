@@ -1878,8 +1878,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   `_vt.15AActorComponent`.
 - `game/AWeapon.cpp` (was `game/Unk7F18B300.cpp`) has its real source but stays
   NonMatching: every function and the static initialiser is VERIFIED except
-  `fn_7F18B644` (159 vs 167 instructions, 159 differ), so the unit is
-  NonMatching.
+  `fn_7F18B644` (1 difference, below), so the unit is NonMatching.
   - `AWeapon` (0x10 bytes) is the base of the weapons. Its constructor clears
     the counted model at 0x4, the entity at 0x8 and the word at 0xC; the
     destructor predecrements the model's refcount, calls its secondary-base
@@ -1912,9 +1911,12 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     flags pointer at +0x20, a translation at +0x60 and a radius at +0x80. It
     filters by the flags object's word at +0x38 (mask 0xC1 or 0x10), a
     distance/radius test against the first float argument, and a dot product
-    against the second. The closest source has all these semantics but GCC
-    assigns the loop's three counters to different saved registers (r25/r26/r27)
-    and emits 159 instructions against the original's 167, so it does not match.
+    against the second. Indexing as `AEntityHashResult &rResult = pResults[i];`
+    gets the original's loop (a strength-reduced byte offset set up after the
+    first test) and leaves 1 difference: the original's `lwzx` has the offset
+    register first and the results pointer second, ours the other way round
+    (a hand-built `uiOffset + (TUINT)pResults` gives that order but sets the
+    offset up before the test, 3 differences).
   - The strings in this unit's `.rodata` are TTextureFactory.h's (`[ERROR] %s
     is too long...`, the two HAL names) and a -1.0f of a stripped function, in
     the same order as in `AWeaponGhostPhaseable.cpp`, followed by the callback
