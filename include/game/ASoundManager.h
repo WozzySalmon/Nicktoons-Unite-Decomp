@@ -36,10 +36,42 @@ struct TSoundExtra {
 // Twelve ints and how many are used (0x34 bytes). Its functions are copies
 // at the end of game/Unk7F037D6C.cpp.
 struct TSoundIntArray {
+    // An index into the array and the array (T2Vector's iterator).
+    struct Iterator {
+        // A copy constructor of its own: Begin's result is built in the
+        // variable, End's in a temporary (fn_7F040A14).
+        Iterator() {}
+        Iterator(const Iterator &a_rOther) : m_iIndex(a_rOther.m_iIndex), m_pArray(a_rOther.m_pArray) {}
+        TINT &operator*() { return m_pArray->m_aItems[m_iIndex]; }
+        Iterator &operator++()
+        {
+            m_iIndex++;
+            return *this;
+        }
+        TBOOL operator!=(const Iterator &a_rOther) const
+        {
+            return m_iIndex != a_rOther.m_iIndex || m_pArray != a_rOther.m_pArray;
+        }
+
+        TINT m_iIndex;            // 0x0
+        TSoundIntArray *m_pArray; // 0x4
+    };
+
     TSoundIntArray() : m_iCount(0) {}
     TINT Size() const __asm__("fn_7F041D38");
+    TBOOL IsEmpty() const __asm__("fn_7F042174");
+    Iterator Begin() __asm__("fn_7F042184");
+    Iterator End() __asm__("fn_7F042198");
+    // Zeroes the used items and empties the array.
+    void Clear() __asm__("fn_7F0421AC");
+    void PushBack(const TINT &a_rValue) __asm__("fn_7F041CE0");
     TSoundIntArray &operator=(const TSoundIntArray &a_rOther) __asm__("fn_7F041C58");
-    TINT &operator[](TINT a_iIndex) { return m_aItems[a_iIndex]; }
+    // T2Vector's operator[]: through a pointer to the items.
+    TINT &operator[](TINT a_iIndex)
+    {
+        TINT *pItems = m_aItems;
+        return pItems[a_iIndex];
+    }
 
     TINT m_iCount;       // 0x0
     TINT m_aItems[12];   // 0x4
@@ -63,16 +95,20 @@ struct TSoundTrackArray {
 
 class ASoundBank;
 
-// One sample of a sound: a bank and the sample's index in it (0x30 bytes).
+// One sample of a sound: a bank and the sample's index in it (0x30 bytes,
+// OpenBarnyard's ASound::Sample).
 struct ASoundSample {
     ASoundBank *m_pBank;    // 0x0
     TINT m_iIndex;          // 0x4
     TFLOAT m_fVolume;       // 0x8
-    TUINT8 m_aUnk0C[0x8];   // 0xC
-    TFLOAT m_fUnk14;        // 0x14: scales the bank's frequency
-    TUINT8 m_aUnk18[0x8];   // 0x18
+    TFLOAT m_fMinVolume;    // 0xC: the volume is scaled by a random
+    TFLOAT m_fMaxVolume;    // 0x10: multiplier between these
+    TFLOAT m_fUnk14;        // 0x14: scales the bank's frequency (fPitch)
+    TFLOAT m_fMinPitch;     // 0x18
+    TFLOAT m_fMaxPitch;     // 0x1C
     TINT m_iFrequency;      // 0x20
-    TUINT8 m_aUnk24[0x8];   // 0x24
+    TFLOAT m_fStart;        // 0x24: the delay before it plays
+    TFLOAT m_fVarDelay;     // 0x28: up to this much more, at random
     TINT m_iWeight;         // 0x2C: its chance to be picked in its track
 };
 
@@ -81,10 +117,40 @@ struct ASoundSample {
 // is unknown (fn_7F041D04 in this unit, fn_7F0061BC in AApplication).
 class ASoundSampleVector : public T2GenericDynamicVector {
 public:
+    // T2DynamicVector's iterator.
+    class Iterator {
+    public:
+        Iterator() {}
+        Iterator(const Iterator &a_rOther) : m_iIndex(a_rOther.m_iIndex), m_pVector(a_rOther.m_pVector) {}
+
+        ASoundSample *operator->() { return &((ASoundSample *)m_pVector->m_poElements)[m_iIndex]; }
+        TBOOL operator!=(const Iterator &a_rOther) const
+        {
+            return m_iIndex != a_rOther.m_iIndex || m_pVector != a_rOther.m_pVector;
+        }
+        Iterator &operator++()
+        {
+            m_iIndex++;
+            return *this;
+        }
+
+        TINT m_iIndex;                 // 0x0
+        ASoundSampleVector *m_pVector; // 0x4
+    };
+
     ASoundSampleVector(T2Allocator *a_pAllocator, TINT a_iInitialSize, TINT a_iGrowSize)
         : T2GenericDynamicVector(a_pAllocator, a_iInitialSize, a_iGrowSize, sizeof(ASoundSample))
     {
     }
+    // An empty vector on the same allocator, then a copy of the elements.
+    ASoundSampleVector(const ASoundSampleVector &a_rOther) : T2GenericDynamicVector(a_rOther.m_pAllocator, 0, 0, 0)
+    {
+        *this = a_rOther;
+    }
+    // Clear, then Copy.
+    ASoundSampleVector &operator=(const ASoundSampleVector &a_rOther) __asm__("fn_7F0421E8");
+    Iterator Begin() __asm__("fn_7F042228");
+    Iterator End() __asm__("fn_7F04223C");
     ~ASoundSampleVector()
     {
         Clear();
@@ -476,8 +542,22 @@ public:
     TINT Unk7F03F2BC();
     // Updates the timer and returns the seconds since the last Reset.
     TFLOAT Unk7F0412B0();
-    void Unk7F0404D4(ASoundVoice *a_pVoice, TINT a_iTrack, TINT a_iStart, TINT a_iEnd, TUINT32 a_uiFlags, TFLOAT a_fPitch,
+    // Queues the samples a_iStart..a_iEnd - 1 of track a_iTrack on a_pVoice
+    // (OpenBarnyard's CreatePlaySoundEvent): flag 8 picks one of them, else
+    // each plays (flag 0x10: streamed, 0x80: picked by weight). a_fDelay
+    // (-1: none) delays them.
+    void Unk7F0404D4(ASoundVoice *a_pVoice, TINT a_iTrack, TINT a_iStart, TINT a_iEnd, TUINT32 a_uiFlags, TFLOAT a_fDelay,
                      TINT a_iUnk) __asm__("fn_7F0404D4");
+    // The next sample of a track that plays its samples in turn (modes 1-3)
+    // or at random (4-6), remembered in the track's history.
+    TINT Unk7F040A14(ASoundDef *a_pSound, TINT a_iTrack, TUINT32 a_uiFlags, TSoundTrackArray::Track *a_pTrack,
+                     TINT a_iStart, TINT a_iEnd) __asm__("fn_7F040A14");
+    // Queues sample a_iSample of a_pVoice's sound.
+    void Unk7F040BB8(ASoundVoice *a_pVoice, TINT a_iSample, TINT a_iTrack, TINT a_iStart, TINT a_iEnd, TUINT32 a_uiFlags,
+                     TFLOAT a_fDelay, TINT a_iUnk) __asm__("fn_7F040BB8");
+    // The index of a_pSound's sample with the same name as sample a_iIndex
+    // of its first sample's bank, or -1.
+    TINT Unk7F0410BC(ASoundDef *a_pSound, TINT a_iIndex) __asm__("fn_7F0410BC");
     // Sets the music mode (fn_7F03FD24).
     void Unk7F03FD24(TINT a_iMode);
     void Unk7F03FD90();

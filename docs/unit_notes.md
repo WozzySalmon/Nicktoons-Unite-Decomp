@@ -14570,3 +14570,36 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     loads.
   - Named: `IsEmpty`/`Front` of `T2DList<ASoundVoiceBuffer>` and
     `Begin`/`End` of `T2DList<ASoundStream>` (VERIFIED).
+- `game/Unk7F037D6C`: `fn_7F0404D4` (play a track of a voice's sound: one
+  sample, or every sample in [start, end)), `fn_7F040A14` (the track's next
+  sample: modes 1-3 one past the highest in its history, wrapped; 4-6 at
+  random), `fn_7F040BB8` (queue one sample) and `fn_7F0410BC` (find a
+  sample by its bank name) match.
+  - The volume times the group's volume is a new local (`fGroupVolume`),
+    not `fVolume *=` (Clip takes `fVolume`'s address, so `*=` stores it
+    back). The `TVector3` argument is a local filled member by member
+    (`v.x = ...; v.y = ...; v.z = 0.0f;`): the constructor's `Set` stores
+    through a pointer register.
+  - The group goes through `ASoundGroup *pGroups = m_aGroups;
+    pGroups[i].m_fVolume` (`addis; add; lfs -0x739c`), as in the other
+    functions. `TFLOAT fVarDelay = pSample->m_fVarDelay;` before the random
+    call keeps it in f31 across the inline `GetFloat`.
+  - The track is read as `aTracks[a_iTrack].m_iUnk0` and passed as
+    `&aTracks[a_iTrack]` with `aTracks` a pointer local: a `pTrack =
+    &aTracks[i]` variable gives base-first `lwzx`/`add`.
+  - `TSoundIntArray::operator[]` goes through a pointer to the items
+    (`addi rB,this,0x34` first); `if (x == -1) a = s; else a = f();`
+    schedules the compare before the `mr`, where `a = s; if (x != -1)`
+    does not.
+  - The track history (`TSoundIntArray`) and the sample vector have
+    T2DynamicVector-style iterators (index, vector) with their own copy
+    constructor; without it Begin's result is not built in the variable
+    and the calls get a `crclr`. Their IsEmpty/Begin/End/Clear/PushBack and
+    the sample vector's copy (`operator=`, Begin, End) are declared by
+    label (fn_7F042174...fn_7F04223C, fn_7F041CE0); the sample vector's
+    copy constructor is `T2GenericDynamicVector(alloc, 0, 0, 0)` then
+    `*this = other`.
+  - An inline in the nested iterator that called the vector's in-class
+    `operator[]` (`(*m_pVector)[i]`) was emitted out of line
+    (`__vc__18ASoundSampleVectori`); indexing `m_poElements` directly
+    inlines.

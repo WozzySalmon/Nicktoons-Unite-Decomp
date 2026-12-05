@@ -1259,6 +1259,185 @@ TBOOL ASoundManager::OnCreate()
     return TTRUE;
 }
 
+void ASoundManager::Unk7F0404D4(ASoundVoice *a_pVoice, TINT a_iTrack, TINT a_iStart, TINT a_iEnd, TUINT32 a_uiFlags,
+                                TFLOAT a_fDelay, TINT a_iUnk)
+{
+    ASoundDef *pSound = a_pVoice->m_pSound;
+    TINT iLoop = pSound->m_oUnk314.m_aItems[a_iTrack];
+    if (iLoop > 0 || iLoop == -1)
+        a_uiFlags &= ~2;
+    TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
+    if (a_uiFlags & 8) {
+        TINT iSample;
+        if ((a_uiFlags & 0x80) && pSound->m_oUnk30[a_iTrack] > 1)
+            iSample = Unk7F040374(pSound, a_iTrack, a_iStart, a_iEnd);
+        else
+            iSample = pRandom->GetInt(a_iEnd - a_iStart) + a_iStart;
+        if ((a_uiFlags & 0x10) && a_pVoice->m_iUnk348 != -1) {
+            if (a_pVoice->m_iUnk34C == -1)
+                iSample = a_iStart;
+            else
+                iSample = Unk7F0410BC(pSound, a_pVoice->m_iUnk34C);
+        }
+                TSoundTrackArray::Track *aTracks = GetVoice(a_pVoice - m_oVoices.m_aVoices)->m_pSound->m_oTracks.m_aTracks;
+        if (aTracks[a_iTrack].m_iUnk0 != -1)
+            iSample = Unk7F040A14(pSound, a_iTrack, a_uiFlags, &aTracks[a_iTrack], a_iStart, a_iEnd);
+        if (iSample == -1)
+            iSample = a_iStart;
+        ASoundSample *pSample = &pSound->m_oSamples[iSample];
+        TFLOAT fVolume = pSample->m_fVolume * pRandom->GetFloatMinMax(pSample->m_fMinVolume, pSample->m_fMaxVolume);
+        TMath::Clip(fVolume, 0.0f, 1.0f);
+        TFLOAT fPitch = pRandom->GetFloatMinMax(pSample->m_fMinPitch, pSample->m_fMaxPitch);
+        ASoundGroup *pGroups = m_aGroups;
+        TFLOAT fGroupVolume = fVolume * pGroups[pSound->m_iGroup].m_fVolume;
+        TFLOAT fDelay = 0.0f;
+        if (!(a_uiFlags & 0x10) && a_pVoice->m_iUnk348 == -1) {
+            TFLOAT fVarDelay = pSample->m_fVarDelay;
+            fDelay = fVarDelay * pRandom->GetFloat();
+        }
+        TFLOAT fStart = pSample->m_fStart + fDelay;
+        if (a_fDelay != -1.0f || !a_iUnk) {
+            fStart += a_fDelay;
+            if (!a_iUnk) {
+                if (!(fStart >= 0.0f))
+                    fStart = 0.0f;
+                fStart += pSound->m_oSamples.At(iSample).m_pBank->GetLength(pSound->m_oSamples.At(iSample).m_iIndex);
+            }
+        }
+        TINT iStream = 0;
+        if (a_uiFlags & 0x10)
+            iStream = 1;
+        TVector3 vParams;
+        vParams.x = fGroupVolume;
+        vParams.y = fPitch;
+        vParams.z = 0.0f;
+        Unk7F03E810(iStream, fStart, a_pVoice, pSample, vParams, TNULL, a_uiFlags, a_iTrack);
+    } else {
+        if (pSound->m_oUnk30[a_iTrack] > 1 && !(a_uiFlags & 0x10))
+            return;
+                TSoundTrackArray::Track *aTracks = GetVoice(a_pVoice - m_oVoices.m_aVoices)->m_pSound->m_oTracks.m_aTracks;
+        if (aTracks[a_iTrack].m_iUnk0 != -1) {
+            TINT iSample = Unk7F040A14(pSound, a_iTrack, a_uiFlags, &aTracks[a_iTrack], a_iStart, a_iEnd);
+            if (iSample == -1)
+                iSample = a_iStart;
+            Unk7F040BB8(a_pVoice, iSample, a_iTrack, a_iStart, a_iEnd, a_uiFlags, a_fDelay, a_iUnk);
+        } else if (a_uiFlags & 0x10) {
+            TINT iSample;
+            if ((a_uiFlags & 0x80) && pSound->m_oUnk30[a_iTrack] > 1)
+                iSample = Unk7F040374(pSound, a_iTrack, a_iStart, a_iEnd);
+            else
+                iSample = pRandom->GetInt(a_iEnd - a_iStart) + a_iStart;
+            Unk7F040BB8(a_pVoice, iSample, a_iTrack, a_iStart, a_iEnd, a_uiFlags, a_fDelay, a_iUnk);
+        } else {
+            for (TINT i = a_iStart; i < a_iEnd; i++)
+                Unk7F040BB8(a_pVoice, i, a_iTrack, a_iStart, a_iEnd, a_uiFlags, a_fDelay, a_iUnk);
+        }
+    }
+}
+
+TINT ASoundManager::Unk7F040A14(ASoundDef *a_pSound, TINT a_iTrack, TUINT32 a_uiFlags,
+                                TSoundTrackArray::Track *a_pTrack, TINT a_iStart, TINT a_iEnd)
+{
+    TINT iSample = -1;
+    switch (a_pTrack->m_iUnk0) {
+    case 1:
+    case 2:
+    case 3:
+        if (a_pTrack->m_oUnk4.IsEmpty() == TTRUE) {
+            iSample = a_iStart;
+        } else {
+            TSoundIntArray::Iterator it = a_pTrack->m_oUnk4.Begin();
+            TINT iLast = -1;
+            for (TSoundIntArray::Iterator itEnd = a_pTrack->m_oUnk4.End(); it != itEnd; ++it) {
+                if (*it > iLast)
+                    iLast = *it;
+            }
+            iSample = iLast + 1;
+            TMath::Wrap(iSample, a_iStart, a_iEnd - 1);
+        }
+        break;
+    case 4:
+    case 5:
+    case 6:
+        TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
+        if ((a_uiFlags & 0x80) && a_pSound->m_oUnk30[a_iTrack] > 1)
+            iSample = Unk7F040374(a_pSound, a_iTrack, a_iStart, a_iEnd);
+        else
+            iSample = pRandom->GetInt(a_iEnd - a_iStart) + a_iStart;
+        break;
+    }
+    if (iSample == -1)
+        iSample = a_iStart;
+    if (a_iEnd - a_iStart == a_pTrack->m_oUnk4.Size())
+        a_pTrack->m_oUnk4.Clear();
+    a_pTrack->m_oUnk4.PushBack(iSample);
+    return iSample;
+}
+
+// With a timed start (a_iUnk 0), the sample starts after the previous one in
+// the range (streamed) or the longest one in it.
+void ASoundManager::Unk7F040BB8(ASoundVoice *a_pVoice, TINT a_iSample, TINT a_iTrack, TINT a_iStart, TINT a_iEnd,
+                                TUINT32 a_uiFlags, TFLOAT a_fDelay, TINT a_iUnk)
+{
+    TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
+    ASoundDef *pSound = a_pVoice->m_pSound;
+    ASoundSample *pSample = &pSound->m_oSamples[a_iSample];
+    TFLOAT fVolume = pSample->m_fVolume * pRandom->GetFloatMinMax(pSample->m_fMinVolume, pSample->m_fMaxVolume);
+    TMath::Clip(fVolume, 0.0f, 1.0f);
+    TFLOAT fPitch = pRandom->GetFloatMinMax(pSample->m_fMinPitch, pSample->m_fMaxPitch);
+    ASoundGroup *pGroups = m_aGroups;
+    TVector3 vParams;
+    vParams.x = fVolume * pGroups[pSound->m_iGroup].m_fVolume;
+    vParams.y = fPitch;
+    vParams.z = 0.0f;
+    TFLOAT fVarDelay = pSample->m_fVarDelay;
+    TFLOAT fStart = pSample->m_fStart + fVarDelay * pRandom->GetFloat();
+    if (a_fDelay != -1.0f || !a_iUnk) {
+        fStart += a_fDelay;
+        if (!a_iUnk) {
+            if (!(fStart >= 0.0f))
+                fStart = 0.0f;
+            TFLOAT fLength = 0.0f;
+            if (a_uiFlags & 0x10) {
+                TINT iRange = a_iEnd - a_iStart;
+                TINT iPrev = a_iSample - 1;
+                if (iPrev < 0)
+                    iPrev += iRange;
+                iPrev = iPrev % iRange + a_iStart;
+                fLength = pSound->m_oSamples.At(iPrev).m_pBank->GetLength(pSound->m_oSamples.At(iPrev).m_iIndex);
+            } else {
+                for (TINT i = a_iStart; i < a_iEnd; i++) {
+                    TFLOAT fSampleLength =
+                        pSound->m_oSamples.At(i).m_pBank->GetLength(pSound->m_oSamples.At(i).m_iIndex);
+                    if (!(fLength >= fSampleLength))
+                        fLength = fSampleLength;
+                }
+            }
+            fStart += fLength;
+        }
+    }
+    TINT iStream = 0;
+    if (a_uiFlags & 0x10)
+        iStream = 1;
+    Unk7F03E810(iStream, fStart, a_pVoice, &pSound->m_oSamples[a_iSample], vParams, TNULL, a_uiFlags, a_iTrack);
+}
+
+TINT ASoundManager::Unk7F0410BC(ASoundDef *a_pSound, TINT a_iIndex)
+{
+    ASoundSampleVector oSamples(a_pSound->m_oSamples);
+    TINT iFound = -1;
+    ASoundSampleVector::Iterator it = oSamples.Begin();
+    ASoundSampleVector::Iterator itEnd = oSamples.End();
+    TPString8 strName = *it->m_pBank->GetName(a_iIndex);
+    for (TINT i = 0; it != itEnd; ++it, i++) {
+        if (it->m_pBank->GetName(it->m_iIndex)->CompareStrings(strName) == 0) {
+            iFound = i;
+            break;
+        }
+    }
+    return iFound;
+}
+
 // FMOD's stream functions: FSOUND_Stream_GetNumSubStreams,
 // FSOUND_Stream_SetSubStream, FSOUND_Stream_GetOpenState,
 // FSOUND_Stream_PlayEx and FSOUND_Stream_SetMode; fn_7F2D7A48 takes no
