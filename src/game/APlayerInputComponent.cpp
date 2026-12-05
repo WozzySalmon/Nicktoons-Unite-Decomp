@@ -194,8 +194,8 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
 
 void APlayerInputComponent::Unk7F0BBC78()
 {
-    m_iUnk30 = 0;
     m_vUnk1C = TVector2::VEC_ZERO;
+    m_iUnk30 = 0;
 }
 
 void APlayerInputComponent::Unk7F0BBC9C()
