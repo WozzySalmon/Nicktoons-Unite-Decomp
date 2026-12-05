@@ -14373,3 +14373,13 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   comes before the value, as the prologue's save order shows) and
   `Unk7F03E810` (a position copied component by component) verify; each
   queues the command with `fn_7F03E904`.
+- Command handlers and destructors: `Unk7F03F9C4/F9EC` (stop a part:
+  FMOD stop, release the bank sample, unlink, `m_oPartPool.Delete`; the
+  pool at 0x54 is `T2DynamicObjectPool<ASoundVoicePart>`), `Unk7F03FA88`
+  (part volume = command value x voice volume, `TMath::Clip` to 0..1, to
+  FMOD as 0..255 or 0 while 0xAAF10 is 1; the two clear pairs are written
+  0xC-then-0x10 and 0x10-then-0xC), `Unk7F03FB84` (frequency),
+  `Unk7F03FC14` (3D position), `~ASoundCommand` and `~ASoundVoice` verify.
+  The voice's 0x54 is a 0xC-byte member whose destructor frees its pointer
+  at +8 (`if (m_pData) delete m_pData;`), destroyed after the callback
+  lists.

@@ -466,6 +466,75 @@ ASoundCommand::ASoundCommand()
 {
 }
 
+ASoundCommand::~ASoundCommand()
+{
+}
+
+ASoundVoice::~ASoundVoice()
+{
+}
+
+// FMOD: a channel's 3D position, frequency and volume.
+extern "C" void fn_7F2D7DC0(TINT, const TFLOAT *, const TFLOAT *);
+extern "C" void fn_7F2D9040(TINT, TINT);
+extern "C" void fn_7F2D91B4(TINT, TINT);
+
+void ASoundManager::Unk7F03F9C4(ASoundCommand *a_pCommand)
+{
+    Unk7F03F9EC(a_pCommand->m_pVoice, a_pCommand->m_pPart);
+}
+
+void ASoundManager::Unk7F03F9EC(ASoundVoice *a_pVoice, ASoundVoicePart *a_pPart)
+{
+    if (a_pVoice->m_pSound == TNULL)
+        return;
+    fn_7F2D8F24(a_pPart->m_iChannel);
+    a_pPart->m_pSample->m_pBank->Release(a_pPart->m_pSample->m_iIndex);
+    a_pVoice->m_iUnk48--;
+    a_pPart->Remove();
+    m_oPartPool.Delete(a_pPart);
+}
+
+void ASoundManager::Unk7F03FA88(ASoundCommand *a_pCommand)
+{
+    ASoundVoice *pVoice = a_pCommand->m_pVoice;
+    if (pVoice->m_pSound == TNULL)
+        return;
+    ASoundVoicePart *pPart = a_pCommand->m_pPart;
+    pPart->m_fVolume = a_pCommand->m_vValue.x * pVoice->m_fVolume;
+    TMath::Clip(pPart->m_fVolume, 0.0f, 1.0f);
+    TINT iVolume;
+    if (m_iUnkAAF10 == 1)
+        iVolume = 0;
+    else
+        iVolume = pPart->m_fVolume * 255.0f;
+    if (pVoice->m_iUnkC == 1 && a_pCommand->m_vValue.x == pPart->m_fVolume) {
+        pVoice->m_iUnkC = 0;
+        pVoice->m_iUnk10 = 0;
+    } else if (pVoice->m_iUnk10 == 1 && pPart->m_fVolume == 0.0f) {
+        pVoice->m_iUnk10 = 0;
+        pVoice->m_iUnkC = 0;
+    }
+    fn_7F2D91B4(pPart->m_iChannel, iVolume);
+}
+
+void ASoundManager::Unk7F03FB84(ASoundCommand *a_pCommand)
+{
+    ASoundVoice *pVoice = a_pCommand->m_pVoice;
+    if (pVoice->m_pSound == TNULL)
+        return;
+    ASoundVoicePart *pPart = a_pCommand->m_pPart;
+    pPart->m_iFrequency = a_pCommand->m_pSample->m_iFrequency * a_pCommand->m_vValue.x * pVoice->m_fPitch;
+    fn_7F2D9040(pPart->m_iChannel, pPart->m_iFrequency);
+}
+
+void ASoundManager::Unk7F03FC14(ASoundCommand *a_pCommand)
+{
+    if (a_pCommand->m_pVoice->m_pSound == TNULL)
+        return;
+    fn_7F2D7DC0(a_pCommand->m_pPart->m_iChannel, &a_pCommand->m_vValue.x, TNULL);
+}
+
 // Plays sound a_iSound at a position at full volume (the last argument
 // goes to Unk7F03CEBC's distance).
 TINT ASoundManager::Unk7F03CE84(TINT a_iSound, const TVector3 &a_rcPosition, TFLOAT a_fVolume)

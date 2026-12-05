@@ -140,6 +140,7 @@ struct ASoundVoicePart : public T2DList<ASoundVoicePart>::Node {
 // it ends at m_fEndTime.
 struct ASoundCommand : public T2DList<ASoundCommand>::Node {
     ASoundCommand();
+    ~ASoundCommand();
 
     TINT m_iType;                // 0x8
     TFLOAT m_fEndTime;           // 0xC
@@ -151,8 +152,23 @@ struct ASoundCommand : public T2DList<ASoundCommand>::Node {
     TINT m_iUnk2C;               // 0x2C
 };
 
+// A buffer a voice frees when it goes (0xC bytes; only the destructor is
+// known).
+struct ASoundVoiceBuffer {
+    ~ASoundVoiceBuffer()
+    {
+        if (m_pData)
+            delete m_pData;
+    }
+
+    TINT m_iUnk0;     // 0x0
+    TINT m_iUnk4;     // 0x4
+    TUINT8 *m_pData;  // 0x8
+};
+
 // A playing voice (0x360 bytes, 128 of them in the manager).
 struct ASoundVoice : public T2DList<ASoundVoice>::Node {
+    ~ASoundVoice();
     void Unk7F03FFC8() __asm__("fn_7F03FFC8");
 
     // 0x0: the node in its group's list of voices
@@ -169,7 +185,7 @@ struct ASoundVoice : public T2DList<ASoundVoice>::Node {
     TFLOAT m_fPitch;              // 0x44
     TINT m_iUnk48;                // 0x48
     T2DList<ASoundVoicePart> m_oParts; // 0x4C, the samples it plays
-    TUINT8 m_aUnk54[0xC];         // 0x54
+    ASoundVoiceBuffer m_oUnk54;   // 0x54
     T2DList<ASoundCallback> m_aCallbacks[2]; // 0x60
     TSoundIntArray m_oUnk70;      // 0x70: the sound's 0x314
     TSoundTrackArray m_oTracks;   // 0xA4: the sound's tracks
@@ -297,6 +313,13 @@ public:
     ASoundCommand *Unk7F03E650(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample,
                                ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2);
     void Unk7F03E904(ASoundVoice *a_pVoice, ASoundCommand *a_pCommand) __asm__("fn_7F03E904");
+    // Command handlers: stop the part (fn_7F03F9C4, through fn_7F03F9EC),
+    // set its volume, its frequency, its position.
+    void Unk7F03F9C4(ASoundCommand *a_pCommand);
+    void Unk7F03F9EC(ASoundVoice *a_pVoice, ASoundVoicePart *a_pPart);
+    void Unk7F03FA88(ASoundCommand *a_pCommand);
+    void Unk7F03FB84(ASoundCommand *a_pCommand);
+    void Unk7F03FC14(ASoundCommand *a_pCommand);
 
     // sdata2 constant used by the sequence sound restart; another unit owns it.
     static const TFLOAT ms_fVolume3 __asm__("lbl_80197C6C");
@@ -305,7 +328,8 @@ public:
 
     TUINT32 m_uiUnk20;                  // 0x20, the singleton base's slot
     T2DynamicObjectPool<ASoundCommand> m_oCommandPool; // 0x24
-    TUINT8 m_aPools[0x30];              // 0x3C, two more object pools of 0x18 bytes
+    TUINT8 m_aUnk3C[0x18];              // 0x3C, one more object pool
+    T2DynamicObjectPool<ASoundVoicePart> m_oPartPool; // 0x54
     T2DynamicObjectPool<ASoundCallback> m_oCallbackPool; // 0x6C
     NameMap m_oNameMap;                 // 0x84, sound name to sound index
     NameMap m_oGroupMap;                // 0x9C, group name to group index
