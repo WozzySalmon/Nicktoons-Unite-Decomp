@@ -128,20 +128,22 @@ struct TUnk7F20F818 {
 // (TUnk7F211480) with five more elements.
 class TUnk7F2107E0 : public TUnk7F211480 {
 public:
-    TUnk7F2107E0() __asm__("fn_7F2107E0");
+    TUnk7F2107E0();
     virtual ~TUnk7F2107E0();
-    virtual void Render() __asm__("fn_7F2111D8");
-    virtual void Unk11() __asm__("fn_7F210F44");
-    virtual void Unk12() __asm__("fn_7F211054");
-    virtual void SetEnabled(TBOOL a_bEnabled) __asm__("fn_7F2110DC");
-    virtual void Unk13(TFLOAT a_fUnk) __asm__("fn_7F211240");
-    virtual TFLOAT Unk17() __asm__("fn_7F2111F8");
-    virtual TFLOAT Unk18() __asm__("fn_7F211200");
+    virtual void Render();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void SetEnabled(TBOOL a_bEnabled);
+    virtual void Unk13(TFLOAT a_fUnk);
+    virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
+    virtual TINT Unk14(const TUINT32 *a_puiFlags);
+    virtual TFLOAT Unk17();
+    virtual TFLOAT Unk18();
 
     // Sets the entry up from a record.
     void Unk7F2109F4(const struct TUnk7F20F818 &a_rEntry) __asm__("fn_7F2109F4");
     // Sets the value (0 or 1).
-    void Unk7F21130C(TINT a_iValue, TINT a_iUnk) __asm__("fn_7F21130C");
+    void Unk7F21130C(TINT a_iValue, TINT a_iUnk);
 
     TUnkGUIElement *m_pUnk64;  // 0x64
     TUnkGUIElement *m_pUnk68;  // 0x68

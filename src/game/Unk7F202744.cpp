@@ -2126,7 +2126,7 @@ TUnk7F2107E0::TUnk7F2107E0()
     m_pUnk6C = TNULL;
     m_pUnk70 = TNULL;
     m_pUnk74 = TNULL;
-    m_fUnk78 = 1.0f;
+    m_fUnk78 = 0.0f;
     m_iValue = 0;
     m_iUnk80 = 0;
 }
@@ -2212,11 +2212,6 @@ void TUnk7F2107E0::Render()
     TUnk7F211480::Render();
 }
 
-void TUnk7F2107E0::Unk13(TFLOAT a_fUnk)
-{
-    TUnk7F211480::Unk13(a_fUnk);
-}
-
 TFLOAT TUnk7F2107E0::Unk17()
 {
     return m_fUnk78;
@@ -2225,6 +2220,37 @@ TFLOAT TUnk7F2107E0::Unk17()
 TFLOAT TUnk7F2107E0::Unk18()
 {
     return m_fUnk78;
+}
+
+// The size of the entry is the size of its first element.
+void TUnk7F2107E0::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+{
+    m_pUnk64->GetDimensions(a_rfWidth, a_rfHeight);
+}
+
+void TUnk7F2107E0::Unk13(TFLOAT a_fUnk)
+{
+    TUnk7F211480::Unk13(a_fUnk);
+}
+
+// Inputs 4 and 8 flip the value.
+TINT TUnk7F2107E0::Unk14(const TUINT32 *a_puiFlags)
+{
+    switch (*a_puiFlags) {
+    case 4:
+        if (m_iValue == 0)
+            Unk7F21130C(1, 1);
+        else if (m_iValue == 1)
+            Unk7F21130C(0, 1);
+        break;
+    case 8:
+        if (m_iValue == 1)
+            Unk7F21130C(0, 1);
+        else if (m_iValue == 0)
+            Unk7F21130C(1, 1);
+        break;
+    }
+    return TUnk7F211480::Unk14(a_puiFlags);
 }
 
 void TUnk7F2107E0::Unk7F21130C(TINT a_iValue, TINT a_iUnk)
