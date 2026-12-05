@@ -49,5 +49,6 @@ TFLOAT AParticleAgeFractionTest::GetFraction(const AParticle *a_pParticle)
         fStart = m_fMinAgeFrac;
         fEnd = 1.0f;
     }
-    return (fFraction - fStart) / (fEnd - fStart);
+    TFLOAT fRange = fEnd - fStart;
+    return (fFraction - fStart) / fRange;
 }

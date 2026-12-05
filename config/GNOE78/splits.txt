@@ -3655,6 +3655,8 @@ game/AParticleAgeFractionTest.cpp:
 	.vmtext     start:0x7F237CD4 end:0x7F237FAC
 	.ctors      start:0x7F315084 end:0x7F315088
 	.dtors      start:0x7F315930 end:0x7F315934
+	.rodata     start:0x800A75A8 end:0x800A7690
+	.bss        start:0x8012D994 end:0x8012D9C4
 
 game/AParticleAgeTest.cpp:
 	.vmtext     start:0x7F237FAC end:0x7F238270

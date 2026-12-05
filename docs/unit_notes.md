@@ -744,11 +744,10 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     early returns invert a branch.
   - `GetFraction` matched in AParticleAgeTest only with the start set in
     both branches (`fStart = m_fMinAge;` twice), as the original loads it.
-  - AParticleAgeFractionTest's `GetFraction` (`fn_7F237E44`) still differs
-    in registers: the original keeps the fraction in f0 and subtracts the
-    numerator first. Tried: the same shape as AParticleAgeTest's, an inline
-    helper for the fraction, `==` instead of `!=`, the end set before the
-    start, the subtractions in locals, a local for the maximum.
+  - AParticleAgeFractionTest's `GetFraction` (`fn_7F237E44`) matches with
+    the range in a local: `TFLOAT fRange = fEnd - fStart; return (fFraction
+    - fStart) / fRange;` (found from a permuter hint). The unit is linked
+    (`.rodata` 0x800A75A8-0x800A7690, `.bss` 0x8012D994-0x8012D9C4).
 - `game/AParticle.cpp` (was `game/Unk7F22C128.cpp`) is linked: the
   particle (0x80 bytes, a TObject and a TNodeList node). Found there:
   - The static initialiser also sets the start colour (`lbl_80197518`,
