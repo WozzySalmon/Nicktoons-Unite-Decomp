@@ -508,7 +508,7 @@ TBOOL AJellyFishHarvester::Unk7F0E4A24()
 ANTWorldEntity *AJellyFishHarvester::Unk7F0E748C(T2DynamicVector<ANTWorldEntity *> *a_pVec)
 {
     ANTWorldEntity **ppElements = (ANTWorldEntity **)a_pVec->m_poElements;
-    return (ANTWorldEntity *)&(*a_pVec)[a_pVec->m_iNumElements - 1];
+    return (ANTWorldEntity *)&ppElements[a_pVec->m_iNumElements - 1];
 }
 
 void AJellyFishHarvester::Unk7F0E74A4(T2DynamicVector<ANTWorldEntity *> *a_pVec)
