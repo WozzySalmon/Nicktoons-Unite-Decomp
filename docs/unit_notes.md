@@ -14231,3 +14231,12 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   (flag bits 0x20 -> 2, 0x10 -> 1), the ring link `Unk7F038C40` (m_pUnk4C
   and m_pUnk50 are now typed `TUnk7F038B90 *`), and `Unk16-18` (0, 0.0f,
   0.0f; the two 0.0f constants stay separate).
+- `TUnk7F038C88` (menu picture, new header game/TUnk7F038C88.h) and
+  `TUnk7F038DD8` (menu text, game/TUnk7F038DD8.h now complete): all 8 + 9
+  functions verify. Each vtable is followed by `"bad_alloc"`, so each class
+  was a source file of its own. The stand-ins of TUnk7F038C88 in
+  game/ACamera.h and src/game/AGameState.cpp keep labels, now the real
+  names. `Unk7F038E74` passes the stored `m_pFont` on to `SetFont` (the
+  argument itself gives one instruction less, as in TUnk7F20E4B0's
+  `Unk7F20E544`); `GetText` is `TSTRIPPED` and defined after the class, or
+  this unit (which owns the vtable) emits it.

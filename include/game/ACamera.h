@@ -149,11 +149,11 @@ public:
 };
 class TUnk7F038C88 : public TUnk7F204B5CData {
 public:
-    TUnk7F038C88() __asm__("fn_7F038C88");
+    TUnk7F038C88() __asm__("__12TUnk7F038C88");
     // Set the size and the texture section of the picture (fn_7F038D1C,
     // fn_7F038D40); the picture is the TUnk7F2AE5C0 member at 0x58.
-    void SetSize(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F038D1C");
-    void SetSection(class TUnk7F2AECAC *a_pSection) __asm__("fn_7F038D40");
+    void SetSize(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("SetSize__12TUnk7F038C88ff");
+    void SetSection(class TUnk7F2AECAC *a_pSection) __asm__("SetSection__12TUnk7F038C88P12TUnk7F2AECAC");
     class TUnk7F2AE5C0 *GetPicture() { return (class TUnk7F2AE5C0 *)((TUINT8 *)this + 0x58); }
     virtual void Unk11();
     virtual void Unk12();

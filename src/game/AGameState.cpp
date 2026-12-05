@@ -20,10 +20,10 @@
 // The rectangle over the screen (0xC8 bytes).
 class TUnk7F038C88 : public TUnk7F038B90 {
 public:
-    TUnk7F038C88() __asm__("fn_7F038C88");
+    TUnk7F038C88() __asm__("__12TUnk7F038C88");
     // Not virtual (the rectangle's slot 6 is the base's), so not named
     // SetDimensions: that would override the base's virtual one.
-    void Unk7F038D1C(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F038D1C");
+    void Unk7F038D1C(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("SetSize__12TUnk7F038C88ff");
 
     TUINT8 m_aUnk58[0x3C];
     TUINT32 m_uiColour; // 0x94
