@@ -12,7 +12,7 @@ public:
     virtual void Unk7F2220E0(TFLOAT a_fA, TFLOAT a_fB); // slot 8
     virtual void Unk12();                  // slot 12: pure in the base
     virtual void Reset();                   // slot 13
-    virtual TBOOL Unk14();
+    virtual TBOOL Unk14(TFLOAT a_fDeltaTime);
     virtual void Unk15();
 
 private:
@@ -25,6 +25,7 @@ public:
     TFLOAT m_fUnk60;              // 0x60
     TFLOAT m_fUnk64;              // 0x64
     TFLOAT m_fUnk68;              // 0x68
+    TINT m_iUnk6C;                // 0x6C
 };
 
 #endif

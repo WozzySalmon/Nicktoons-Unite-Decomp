@@ -8,6 +8,8 @@
 
 #include "game/TUnk7F221854Batch.h"
 
+class TString8;
+
 // The base class of the particle quad renderers (constructor fn_7F221854,
 // vtable _vt.12TUnk7F221854): 0x30 bytes, vptr at 0x2C. Its slots 12 and 14 to
 // 18 are pure. TUnk7F2220F8 keeps the per-particle data in three paged arrays
@@ -30,11 +32,11 @@ public:
     virtual TINT Unk7F2220E4();                   // slot 11
     virtual void Unk12() = 0;                    // slot 12: derived: gives every particle its start values
     virtual void Reset();                         // slot 13
-    virtual TBOOL Unk14() = 0;                    // slot 14: derived: places the particles
+    virtual TBOOL Unk14(TFLOAT a_fDeltaTime) = 0; // slot 14: derived: moves the particles
     virtual void Unk15() = 0;                     // slot 15
-    virtual void Unk16() = 0;                     // slot 16
-    virtual void Unk17() = 0;                     // slot 17
-    virtual void Unk18() = 0;                     // slot 18
+    virtual TBOOL IsType(const TString8 &a_rName) = 0; // slot 16: the type's name
+    virtual TUnk7F221854 *Create() = 0;           // slot 17: a new system of the type
+    virtual TINT GetType() = 0;                   // slot 18
     virtual TINT Unk7F2220EC();                   // slot 19
     virtual void Unk7F2220F4();                   // slot 20
 
@@ -44,7 +46,7 @@ public:
 
     // Texture coordinates of frame a_iFrame of a sprite sheet laid out as
     // a_iLayout, into four corners.
-    void GetFrameUVs(TVector2 *a_pUV0, TVector2 *a_pUV1, TVector2 *a_pUV2, TVector2 *a_pUV3, TUINT a_uiFrame, TINT a_iLayout);
+    void GetFrameUVs(TVector2 *a_pUV0, TVector2 *a_pUV1, TVector2 *a_pUV2, TVector2 *a_pUV3, TUINT a_uiFrame, TINT a_iLayout) __asm__("fn_7F22190C");
 
     TUINT16 m_uiCount;   // 0x0
     TUINT16 m_uiUnk2;    // 0x2

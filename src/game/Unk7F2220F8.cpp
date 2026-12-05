@@ -39,7 +39,7 @@ void TUnk7F2220F8::SetCount(TINT a_iCount)
 }
 
 // Places every particle on a spiral around the emitter.
-TBOOL TUnk7F2220F8::Unk14()
+TBOOL TUnk7F2220F8::Unk14(TFLOAT a_fDeltaTime)
 {
     for (TUINT i = 0; i < m_uiCount; i++) {
         m_oPositions[i] = m_vUnk10;

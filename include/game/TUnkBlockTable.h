@@ -170,7 +170,7 @@ public:
 template <class T>
 TUnkBlockArray<T *> TUnkBlockTable<T>::sm_oPool(10, 0);
 
-// The three kinds of paged array. The block size (a shift and a mask) is set
+// The kinds of paged array. The block size (a shift and a mask) is set
 // when the particle manager starts (Unk7F21863C.cpp's unit), one pair for
 // each kind. The arrays are one template: a unit only sets up the pools of
 // the kinds whose SetCount it uses (a plain class's inline SetCount would
@@ -186,6 +186,11 @@ struct TUnkColourPageSize {
 struct TUnkFloatPageSize {
     static TINT sm_iShift __asm__("lbl_80195E0C");
     static TINT sm_iMask __asm__("lbl_80195E10");
+};
+// Byte pages: 0x20 bytes a block.
+struct TUnkBytePageSize {
+    static TINT sm_iShift __asm__("lbl_80195E2C");
+    static TINT sm_iMask __asm__("lbl_80195E30");
 };
 
 template <class T, class Size>
@@ -220,5 +225,6 @@ public:
 typedef TUnkPages<TVector4, TUnkVec4PageSize> TUnkVec4Pages;
 typedef TUnkPages<TUINT32, TUnkColourPageSize> TUnkColourPages;
 typedef TUnkPages<TFLOAT, TUnkFloatPageSize> TUnkFloatPages;
+typedef TUnkPages<TUINT8, TUnkBytePageSize> TUnkBytePages;
 
 #endif
