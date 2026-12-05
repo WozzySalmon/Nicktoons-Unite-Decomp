@@ -14365,3 +14365,11 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   enters its loop at the wrap-around test and walks a pointer to the
   voices' start times; for(;;), while, pointer and shared-wrap shapes all
   miss.
+- Voice commands: `ASoundCommand` (0x30 bytes: list node, type, end time,
+  int, voice, sample, part, `TVector3` value, int; from
+  `T2DynamicObjectPool<ASoundCommand>` at 0x24) has an out-of-line
+  constructor (`__13ASoundCommand`, initialisers in member order). The
+  three makers `Unk7F03E650` (no value), `Unk7F03E728` (a float; the sample
+  comes before the value, as the prologue's save order shows) and
+  `Unk7F03E810` (a position copied component by component) verify; each
+  queues the command with `fn_7F03E904`.

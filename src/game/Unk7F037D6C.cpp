@@ -240,7 +240,7 @@ void ASoundManager::Unk7F03D31C(TINT a_iSound, TFLOAT a_fVolume, TFLOAT a_fTime)
         ASoundGroup *pGroups = m_aGroups;
         TFLOAT fVolume = it->m_pSample->m_fVolume * pGroups[pSound->m_iGroup].m_fVolume;
         if (it->m_iChannel != -1)
-            Unk7F03E728(3, a_fTime, pVoice, fVolume, it->m_pSample, it, 0, -1);
+            Unk7F03E728(3, a_fTime, pVoice, it->m_pSample, fVolume, it, 0, -1);
         else
             it->m_fVolume = fVolume;
         if (pSound->m_uiFlags & 0x10)
@@ -261,7 +261,7 @@ void ASoundManager::Unk7F03D790(TINT a_iSound, TFLOAT a_fPitch, TFLOAT a_fTime)
     pVoice->m_fPitch = a_fPitch;
     for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
         if (it->m_iChannel != -1)
-            Unk7F03E728(4, a_fTime, pVoice, 1.0f, it->m_pSample, it, 0, -1);
+            Unk7F03E728(4, a_fTime, pVoice, it->m_pSample, 1.0f, it, 0, -1);
         else
             it->m_iFrequency = it->m_pSample->m_iFrequency * a_fPitch;
     }
@@ -401,6 +401,69 @@ TFLOAT ASoundManager::Unk7F0412B0()
     m_oTimer.Update();
     m_fTime += m_oTimer.GetDelta();
     return m_fTime;
+}
+
+ASoundCommand *ASoundManager::Unk7F03E650(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample,
+                                          ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2)
+{
+    ASoundCommand *pCommand = TNULL;
+    if (m_oCommandPool.CanAllocate(sizeof(ASoundCommand))) {
+        pCommand = m_oCommandPool.New<ASoundCommand>();
+        pCommand->m_iType = a_iType;
+        pCommand->m_pSample = a_pSample;
+        pCommand->m_pPart = a_pPart;
+        pCommand->m_iUnk10 = a_iUnk1;
+        pCommand->m_pVoice = a_pVoice;
+        pCommand->m_fEndTime = Unk7F0412B0() + a_fTime;
+        pCommand->m_iUnk2C = a_iUnk2;
+        Unk7F03E904(a_pVoice, pCommand);
+    }
+    return pCommand;
+}
+
+ASoundCommand *ASoundManager::Unk7F03E728(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample,
+                                          TFLOAT a_fValue, ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2)
+{
+    ASoundCommand *pCommand = TNULL;
+    if (m_oCommandPool.CanAllocate(sizeof(ASoundCommand))) {
+        pCommand = m_oCommandPool.New<ASoundCommand>();
+        pCommand->m_iType = a_iType;
+        pCommand->m_pSample = a_pSample;
+        pCommand->m_pPart = a_pPart;
+        pCommand->m_iUnk10 = a_iUnk1;
+        pCommand->m_vValue.x = a_fValue;
+        pCommand->m_pVoice = a_pVoice;
+        pCommand->m_fEndTime = Unk7F0412B0() + a_fTime;
+        pCommand->m_iUnk2C = a_iUnk2;
+        Unk7F03E904(a_pVoice, pCommand);
+    }
+    return pCommand;
+}
+
+ASoundCommand *ASoundManager::Unk7F03E810(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample,
+                                          const TVector3 &a_rcPosition, ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2)
+{
+    ASoundCommand *pCommand = TNULL;
+    if (m_oCommandPool.CanAllocate(sizeof(ASoundCommand))) {
+        pCommand = m_oCommandPool.New<ASoundCommand>();
+        pCommand->m_iType = a_iType;
+        pCommand->m_pSample = a_pSample;
+        pCommand->m_pPart = a_pPart;
+        pCommand->m_iUnk10 = a_iUnk1;
+        pCommand->m_pVoice = a_pVoice;
+        pCommand->m_vValue.x = a_rcPosition.x;
+        pCommand->m_vValue.y = a_rcPosition.y;
+        pCommand->m_vValue.z = a_rcPosition.z;
+        pCommand->m_fEndTime = Unk7F0412B0() + a_fTime;
+        pCommand->m_iUnk2C = a_iUnk2;
+        Unk7F03E904(a_pVoice, pCommand);
+    }
+    return pCommand;
+}
+
+ASoundCommand::ASoundCommand()
+    : m_iType(0), m_fEndTime(0.0f), m_iUnk10(0), m_pVoice(TNULL), m_pSample(TNULL), m_pPart(TNULL), m_iUnk2C(-1)
+{
 }
 
 // Plays sound a_iSound at a position at full volume (the last argument

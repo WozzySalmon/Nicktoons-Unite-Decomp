@@ -135,6 +135,22 @@ struct ASoundVoicePart : public T2DList<ASoundVoicePart>::Node {
     TINT m_iFrequency;       // 0x18: the same
 };
 
+// A timed change to a voice (0x30 bytes, from the manager's pool at 0x24):
+// m_iType 2 fades out, 3 changes the volume, 4 the pitch, 6 the position;
+// it ends at m_fEndTime.
+struct ASoundCommand : public T2DList<ASoundCommand>::Node {
+    ASoundCommand();
+
+    TINT m_iType;                // 0x8
+    TFLOAT m_fEndTime;           // 0xC
+    TINT m_iUnk10;               // 0x10
+    struct ASoundVoice *m_pVoice; // 0x14
+    ASoundSample *m_pSample;     // 0x18
+    ASoundVoicePart *m_pPart;    // 0x1C
+    TVector3 m_vValue;           // 0x20: the new volume or pitch (x), or position
+    TINT m_iUnk2C;               // 0x2C
+};
+
 // A playing voice (0x360 bytes, 128 of them in the manager).
 struct ASoundVoice : public T2DList<ASoundVoice>::Node {
     void Unk7F03FFC8() __asm__("fn_7F03FFC8");
@@ -201,8 +217,8 @@ public:
     // The air blaster changes a playing sound's pitch and reads its step.
     // Plays a sound at a position with an explicit volume (AActor's slot 11).
     void Unk7F03D92C(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fTime);
-    void Unk7F03E810(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample, const TVector3 &a_rcPosition,
-                     ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F03E810");
+    ASoundCommand *Unk7F03E810(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample,
+                               const TVector3 &a_rcPosition, ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2);
     void Unk7F03D768(TINT a_iSound, TFLOAT a_fVolume);
     void Unk7F03D2F4(TINT a_iSound, TFLOAT a_fVolume);
     TFLOAT Unk7F03D8EC(TINT a_iId);
@@ -268,16 +284,19 @@ public:
     TBOOL Unk7F03E3B8();
     // Sets sound a_iSound's volume (0 to 1) over a_fTime seconds.
     void Unk7F03D31C(TINT a_iSound, TFLOAT a_fVolume, TFLOAT a_fTime);
-    void Unk7F03E728(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, TFLOAT a_fValue, ASoundSample *a_pSample,
-                     ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F03E728");
+    ASoundCommand *Unk7F03E728(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample, TFLOAT a_fValue,
+                               ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2);
     void Unk7F0402B8(ASoundVoice *a_pVoice, TINT a_iUnk, TFLOAT a_fVolume) __asm__("fn_7F0402B8");
     // Sets sound a_iSound's pitch over a_fTime seconds.
     void Unk7F03D790(TINT a_iSound, TFLOAT a_fPitch, TFLOAT a_fTime);
     // Stops sound a_iSound, fading it out over a_fTime seconds.
     void Unk7F03D0A0(TINT a_iSound, TFLOAT a_fTime);
     void Unk7F0401BC(ASoundVoice *a_pVoice, TINT a_iUnk) __asm__("fn_7F0401BC");
-    void Unk7F03E650(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample, ASoundVoicePart *a_pPart,
-                     TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F03E650");
+    // Make a command for a voice (fn_7F03E650 without a value, fn_7F03E728
+    // with a float, fn_7F03E810 with a position) and queue it.
+    ASoundCommand *Unk7F03E650(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample,
+                               ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2);
+    void Unk7F03E904(ASoundVoice *a_pVoice, ASoundCommand *a_pCommand) __asm__("fn_7F03E904");
 
     // sdata2 constant used by the sequence sound restart; another unit owns it.
     static const TFLOAT ms_fVolume3 __asm__("lbl_80197C6C");
@@ -285,7 +304,8 @@ public:
     static TINT ms_iUnk80195738 __asm__("lbl_80195738");
 
     TUINT32 m_uiUnk20;                  // 0x20, the singleton base's slot
-    TUINT8 m_aPools[0x48];              // 0x24, three more object pools of 0x18 bytes
+    T2DynamicObjectPool<ASoundCommand> m_oCommandPool; // 0x24
+    TUINT8 m_aPools[0x30];              // 0x3C, two more object pools of 0x18 bytes
     T2DynamicObjectPool<ASoundCallback> m_oCallbackPool; // 0x6C
     NameMap m_oNameMap;                 // 0x84, sound name to sound index
     NameMap m_oGroupMap;                // 0x9C, group name to group index
