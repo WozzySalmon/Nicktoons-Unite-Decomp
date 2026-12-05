@@ -62,7 +62,8 @@ What is compared, and the mark on a line that fails:
   UNVERIFIED. Such lines are marked "??" in the listing.
 
 Default flags are the game's (configure.py cflags_game): -O2 -fno-weak -frepo
-(an extra flag -fno-repo removes -frepo, as configure.py's cflags_game_norepo)
+(an extra flag -fno-repo removes -frepo, as configure.py's cflags_game_norepo;
+units configure.py builds with cflags_game_norepo get it automatically)
 and the include paths. The compile goes through tools/prodg_cc.py like the
 build's, and SYMBOL is always emitted if the file offers it as a template
 instance, so a template function can be compared before it is renamed.
@@ -475,12 +476,27 @@ def source_unit(src):
     return name if name in prodg_cc._load_meta()[1] else None
 
 
+_NOREPO_UNITS = None
+
+
+def norepo_units():
+    """Units that configure.py builds with cflags_game_norepo (no -frepo)."""
+    global _NOREPO_UNITS
+    if _NOREPO_UNITS is None:
+        text = (ROOT / "configure.py").read_text()
+        _NOREPO_UNITS = set(re.findall(r'Object\(\w+,\s*"([^"]+)",\s*cflags=cflags_game_norepo', text))
+    return _NOREPO_UNITS
+
+
 def compile_src(src, version, flags, out, symbol=None, unit_override=None, allow_fail=False):
     """Compile as the build does: through tools/prodg_cc.py, so a unit's template
     instances (-frepo) are emitted the same way."""
     cc = PRODG / version
     env = dict(os.environ, SN_NGC_PATH=str(cc))
     unit = unit_override if unit_override is not None else source_unit(src)
+    if unit in norepo_units() and "-fno-repo" not in flags:
+        # Compile the unit with the flags the build gives it.
+        flags = [*flags, "-fno-repo"]
     if isinstance(symbol, (list, tuple, set)):
         also = tuple(symbol)
     elif symbol:

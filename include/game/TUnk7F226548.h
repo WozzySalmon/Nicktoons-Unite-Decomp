@@ -173,75 +173,46 @@ TUnkBlockArray<T *> TUnkBlockTable<T>::sm_oPool(10, 0);
 
 // The three kinds of paged array. The block size (a shift and a mask) is set
 // when the particle manager starts (Unk7F21863C.cpp's unit), one pair for
-// each kind.
-class TUnkVec4Pages : public TUnkBlockTable<TVector4> {
-public:
-    TUnkVec4Pages(TINT a_iGrowSize, TINT a_iSize) : TUnkBlockTable<TVector4>(a_iGrowSize, a_iSize) {}
-    ~TUnkVec4Pages() {}
-
-    // Makes the table long enough for a_uiCount elements; TFALSE when it
-    // can't (the table then holds as many blocks as it got).
-    TBOOL SetCount(TUINT a_uiCount)
-    {
-        TINT iBlocks = (TINT)a_uiCount >> sm_iShift;
-        if (a_uiCount & sm_iMask)
-            iBlocks++;
-        return SetBlockCount(iBlocks);
-    }
-    // The number of elements the blocks hold.
-    TUINT GetCapacity() { return m_oBlocks.m_iNumElements << sm_iShift; }
-
-    TVector4 &At(TUINT a_uiIndex) { return m_oBlocks.m_pData[(TINT)a_uiIndex >> sm_iShift][a_uiIndex & sm_iMask]; }
-
+// each kind. The arrays are one template: a unit only sets up the pools of
+// the kinds whose SetCount it uses (a plain class's inline SetCount would
+// make GCC instantiate every kind's pool in every unit that includes this).
+struct TUnkVec4PageSize {
     static TINT sm_iShift __asm__("lbl_80195E1C");
     static TINT sm_iMask __asm__("lbl_80195E20");
 };
-
-class TUnkColourPages : public TUnkBlockTable<TUINT32> {
-public:
-    TUnkColourPages(TINT a_iGrowSize, TINT a_iSize) : TUnkBlockTable<TUINT32>(a_iGrowSize, a_iSize) {}
-    ~TUnkColourPages() {}
-
-    // Makes the table long enough for a_uiCount elements; TFALSE when it
-    // can't (the table then holds as many blocks as it got).
-    TBOOL SetCount(TUINT a_uiCount)
-    {
-        TINT iBlocks = (TINT)a_uiCount >> sm_iShift;
-        if (a_uiCount & sm_iMask)
-            iBlocks++;
-        return SetBlockCount(iBlocks);
-    }
-    // The number of elements the blocks hold.
-    TUINT GetCapacity() { return m_oBlocks.m_iNumElements << sm_iShift; }
-
-    TUINT32 &At(TUINT a_uiIndex) { return m_oBlocks.m_pData[(TINT)a_uiIndex >> sm_iShift][a_uiIndex & sm_iMask]; }
-
+struct TUnkColourPageSize {
     static TINT sm_iShift __asm__("lbl_80195E3C");
     static TINT sm_iMask __asm__("lbl_80195E40");
 };
+struct TUnkFloatPageSize {
+    static TINT sm_iShift __asm__("lbl_80195E0C");
+    static TINT sm_iMask __asm__("lbl_80195E10");
+};
 
-class TUnkFloatPages : public TUnkBlockTable<TFLOAT> {
+template <class T, class Size>
+class TUnkPages : public TUnkBlockTable<T> {
 public:
-    TUnkFloatPages(TINT a_iGrowSize, TINT a_iSize) : TUnkBlockTable<TFLOAT>(a_iGrowSize, a_iSize) {}
-    ~TUnkFloatPages() {}
+    TUnkPages(TINT a_iGrowSize, TINT a_iSize) : TUnkBlockTable<T>(a_iGrowSize, a_iSize) {}
+    ~TUnkPages() {}
 
     // Makes the table long enough for a_uiCount elements; TFALSE when it
     // can't (the table then holds as many blocks as it got).
     TBOOL SetCount(TUINT a_uiCount)
     {
-        TINT iBlocks = (TINT)a_uiCount >> sm_iShift;
-        if (a_uiCount & sm_iMask)
+        TINT iBlocks = (TINT)a_uiCount >> Size::sm_iShift;
+        if (a_uiCount & Size::sm_iMask)
             iBlocks++;
         return SetBlockCount(iBlocks);
     }
     // The number of elements the blocks hold.
-    TUINT GetCapacity() { return m_oBlocks.m_iNumElements << sm_iShift; }
+    TUINT GetCapacity() { return m_oBlocks.m_iNumElements << Size::sm_iShift; }
 
-    TFLOAT &At(TUINT a_uiIndex) { return m_oBlocks.m_pData[(TINT)a_uiIndex >> sm_iShift][a_uiIndex & sm_iMask]; }
-
-    static TINT sm_iShift __asm__("lbl_80195E0C");
-    static TINT sm_iMask __asm__("lbl_80195E10");
+    T &At(TUINT a_uiIndex) { return m_oBlocks.m_pData[(TINT)a_uiIndex >> Size::sm_iShift][a_uiIndex & Size::sm_iMask]; }
 };
+
+typedef TUnkPages<TVector4, TUnkVec4PageSize> TUnkVec4Pages;
+typedef TUnkPages<TUINT32, TUnkColourPageSize> TUnkColourPages;
+typedef TUnkPages<TFLOAT, TUnkFloatPageSize> TUnkFloatPages;
 
 // The base (constructor fn_7F221854, vtable lbl_800A5958, 20 slots; the
 // slots without a body here are pure virtual).
