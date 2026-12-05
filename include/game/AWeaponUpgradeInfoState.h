@@ -18,9 +18,9 @@
 // A GUI element with a label (0x74 bytes: new fn_7F203B2C).
 class TUnk7F203B2C : public TUnkGUIElement {
 public:
-    void Create(TINT a_iUnk, const TWCHAR *a_wszText, TFLOAT a_fScale) __asm__("fn_7F203B2C");
+    void Create(TINT a_iUnk, const TWCHAR *a_wszText, TFLOAT a_fScale) __asm__("__12TUnk7F203B2CiPCUsf");
     // The other constructor (a fixed text instead of a key).
-    void Create(const TWCHAR *a_wszText, const TWCHAR *a_wszLabel, TFLOAT a_fScale) __asm__("fn_7F203BBC");
+    void Create(const TWCHAR *a_wszText, const TWCHAR *a_wszLabel, TFLOAT a_fScale) __asm__("__12TUnk7F203B2CPCUsT1f");
     void Unk7F203D2C() __asm__("fn_7F203D2C");
 
     TUINT8 m_aUnk4C[0x28];

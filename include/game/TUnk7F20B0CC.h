@@ -9,7 +9,7 @@ class ANTCharEntity;
 // fn_7F20B0CC, code in game/Unk7F202744.cpp; vtable lbl_800A3950).
 class TUnk7F20B0CC : public TUnk7F203F38 {
 public:
-    TUnk7F20B0CC(ANTCharEntity *a_pOwner, const TCHAR *a_szName, TINT a_iIndex) __asm__("fn_7F20B0CC");
+    TUnk7F20B0CC(ANTCharEntity *a_pOwner, const TCHAR *a_szName, TINT a_iIndex);
     virtual ~TUnk7F20B0CC();
     virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F20B148");
 

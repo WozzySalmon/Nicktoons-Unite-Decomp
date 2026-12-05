@@ -9,7 +9,7 @@
 // ACamera.h has an older partial declaration of this class.
 class TUnk7F204B5C : public TUnk7F20E260 {
 public:
-    TUnk7F204B5C(const TCHAR *a_szName) __asm__("fn_7F204B5C");
+    TUnk7F204B5C(const TCHAR *a_szName);
     virtual ~TUnk7F204B5C();
 };
 

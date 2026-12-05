@@ -14,7 +14,7 @@ struct TUnk7F1CEA3CEntry {
 // A GUI element of 0xEC bytes (fn_7F214FF0), only constructed here.
 class TUnk7F214FF0 : public TUnkGUIElement {
 public:
-    TUnk7F214FF0() __asm__("fn_7F214FF0");
+    TUnk7F214FF0() __asm__("__12TUnk7F214FF0");
     TUINT8 m_aUnk4C[0xEC - 0x4C];
 };
 

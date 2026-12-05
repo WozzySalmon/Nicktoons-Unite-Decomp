@@ -15,34 +15,34 @@ class TUnk7F2AE5C0;
 // alpha up or down by a speed. It adds slots 11 to 17.
 class TUnk7F20DA24 : public TUnkGUIElement {
 public:
-    TUnk7F20DA24() __asm__("fn_7F20DA24");
+    TUnk7F20DA24();
     virtual ~TUnk7F20DA24();
     // Slot 1 (fn_7F20DB18): steps the colour and alpha animations.
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F20DB18");
+    virtual void Tick(TFLOAT a_fDeltaTime);
     // Sets the colour (0xRRGGBBAA).
-    virtual void Unk11(TUINT32 a_uiColour) __asm__("fn_7F20DDE4");
+    virtual void Unk11(TUINT32 a_uiColour);
     // The colour to fade to; this one calls itself.
-    virtual TUINT32 Unk12() __asm__("fn_7F20E22C");
+    virtual TUINT32 Unk12();
     // Tells the owner (m_pOwner) that the colour animation ended.
-    virtual void Unk13() __asm__("fn_7F20DDEC");
+    virtual void Unk13();
     // Sets the alpha animation: running, instant start, direction.
-    virtual void Unk14(TINT a_iRunning, TINT a_iInstant, TINT a_iDown) __asm__("fn_7F20DE2C");
-    virtual void Unk15(TFLOAT a_fAlpha) __asm__("fn_7F20DFE8");
-    virtual TFLOAT Unk16() __asm__("fn_7F20E008");
+    virtual void Unk14(TINT a_iRunning, TINT a_iInstant, TINT a_iDown);
+    virtual void Unk15(TFLOAT a_fAlpha);
+    virtual TFLOAT Unk16();
     // Steps the alpha animation.
-    virtual void Unk17(TFLOAT a_fDeltaTime) __asm__("fn_7F20DE94");
+    virtual void Unk17(TFLOAT a_fDeltaTime);
 
     // Starts (a_iActive) or stops the colour animation from the base colour.
-    void Unk7F20DC08(TINT a_iActive, TINT a_iLoop) __asm__("fn_7F20DC08");
+    void Unk7F20DC08(TINT a_iActive, TINT a_iLoop);
     // The same from a given colour.
-    void Unk7F20DC74(TINT a_iActive, TUINT32 a_uiColour, TINT a_iLoop) __asm__("fn_7F20DC74");
+    void Unk7F20DC74(TINT a_iActive, TUINT32 a_uiColour, TINT a_iLoop);
     void Unk7F20DCDC(TFLOAT a_fDeltaTime) __asm__("fn_7F20DCDC");
-    void Unk7F20DE58() __asm__("fn_7F20DE58");
-    void Unk7F20E028(TFLOAT a_fDeltaTime) __asm__("fn_7F20E028");
-    void Unk7F20E10C() __asm__("fn_7F20E10C");
-    void Unk7F20E14C(TFLOAT a_fScale) __asm__("fn_7F20E14C");
-    void Unk7F20E1F0(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fC) __asm__("fn_7F20E1F0");
-    void Unk7F20E200(TINT a_iUnk) __asm__("fn_7F20E200");
+    void Unk7F20DE58();
+    void Unk7F20E028(TFLOAT a_fDeltaTime);
+    void Unk7F20E10C();
+    void Unk7F20E14C(TFLOAT a_fScale);
+    void Unk7F20E1F0(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fC);
+    void Unk7F20E200(TINT a_iUnk);
 
     TINT m_iUnk4C;             // 0x4C: the colour animation is running
     TINT m_iUnk50;             // 0x50: it loops

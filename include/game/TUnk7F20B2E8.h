@@ -18,15 +18,15 @@ public:
     TUnk7F20B2E8() __asm__("fn_7F20B2E8");
     virtual ~TUnk7F20B2E8();
     virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F20BBBC");
-    virtual void Unk13() __asm__("fn_7F20BF1C");
+    virtual void Unk13();
 
-    void Unk7F20BBA8(TUINT32 a_uiColour) __asm__("fn_7F20BBA8");
-    void Unk7F20BDA0() __asm__("fn_7F20BDA0");
-    void Unk7F20BE24(TINT a_iRunning) __asm__("fn_7F20BE24");
-    void Unk7F20BEEC(TFLOAT a_fUnk) __asm__("fn_7F20BEEC");
-    void Unk7F20BEF8(TFLOAT a_fUnk) __asm__("fn_7F20BEF8");
-    void Unk7F20BF04(TFLOAT a_fUnk) __asm__("fn_7F20BF04");
-    void Unk7F20BF10(TFLOAT a_fUnk) __asm__("fn_7F20BF10");
+    void Unk7F20BBA8(TUINT32 a_uiColour);
+    void Unk7F20BDA0();
+    void Unk7F20BE24(TINT a_iRunning);
+    void Unk7F20BEEC(TFLOAT a_fUnk);
+    void Unk7F20BEF8(TFLOAT a_fUnk);
+    void Unk7F20BF04(TFLOAT a_fUnk);
+    void Unk7F20BF10(TFLOAT a_fUnk);
 
     TUnk7F20B2E8Owner *m_pUnkB4; // 0xB4
     TINT m_iUnkB8;               // 0xB8

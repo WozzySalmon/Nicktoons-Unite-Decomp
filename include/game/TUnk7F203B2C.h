@@ -9,10 +9,10 @@
 // first key of an input command, the second a fixed text.
 class TUnk7F203B2C : public TUnkGUIElement {
 public:
-    TUnk7F203B2C(TINT a_iCommand, const TWCHAR *a_wszLabel, TFLOAT a_fScale) __asm__("fn_7F203B2C");
-    TUnk7F203B2C(const TWCHAR *a_wszText, const TWCHAR *a_wszLabel, TFLOAT a_fScale) __asm__("fn_7F203BBC");
+    TUnk7F203B2C(TINT a_iCommand, const TWCHAR *a_wszLabel, TFLOAT a_fScale);
+    TUnk7F203B2C(const TWCHAR *a_wszText, const TWCHAR *a_wszLabel, TFLOAT a_fScale);
     virtual ~TUnk7F203B2C();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F203CF4");
+    virtual void Tick(TFLOAT a_fDeltaTime);
 
     void Unk7F203D2C() __asm__("fn_7F203D2C");
 

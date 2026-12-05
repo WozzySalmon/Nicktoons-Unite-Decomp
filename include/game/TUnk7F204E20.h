@@ -12,17 +12,17 @@
 class TUnk7F204E20 : public TUnkGUIElement {
 public:
     virtual ~TUnk7F204E20();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F2056C4");
+    virtual void Tick(TFLOAT a_fDeltaTime);
 
-    void Unk7F2056E4() __asm__("fn_7F2056E4");
-    void Unk7F205708() __asm__("fn_7F205708");
-    void Unk7F20572C() __asm__("fn_7F20572C");
-    void Unk7F205750() __asm__("fn_7F205750");
-    void Unk7F205774() __asm__("fn_7F205774");
-    void Unk7F2057BC(TINT a_iRunning) __asm__("fn_7F2057BC");
-    void Unk7F205814(TFLOAT a_fUnk) __asm__("fn_7F205814");
-    void Unk7F2058F4(TINT a_iAnchor, TINT a_iPivot) __asm__("fn_7F2058F4");
-    void Unk7F205918(TFLOAT a_fScale) __asm__("fn_7F205918");
+    void Unk7F2056E4();
+    void Unk7F205708();
+    void Unk7F20572C();
+    void Unk7F205750();
+    void Unk7F205774();
+    void Unk7F2057BC(TINT a_iRunning);
+    void Unk7F205814(TFLOAT a_fUnk);
+    void Unk7F2058F4(TINT a_iAnchor, TINT a_iPivot);
+    void Unk7F205918(TFLOAT a_fScale);
 
     void *m_pUnk4C;            // 0x4C
     TINT m_iUnk50;             // 0x50

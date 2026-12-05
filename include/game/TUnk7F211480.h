@@ -19,20 +19,20 @@ struct TUnk7F211560Record {
 // TUnk7F2107E0 derives from it.
 class TUnk7F211480 : public TUnk7F038B90 {
 public:
-    TUnk7F211480() __asm__("fn_7F211480");
+    TUnk7F211480();
     virtual ~TUnk7F211480();
-    virtual void Render() __asm__("fn_7F21168C");
-    virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight) __asm__("fn_7F2116BC");
+    virtual void Render();
+    virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
     // Puts the picture in the entry, and takes it out (Unk12).
-    virtual void Unk11() __asm__("fn_7F2115F4");
-    virtual void Unk12() __asm__("fn_7F211644");
-    virtual void Unk13(TFLOAT a_fUnk) __asm__("fn_7F2116F4");
-    virtual void SetEnabled(TBOOL a_bEnabled) __asm__("fn_7F211684");
-    virtual TINT Unk16() __asm__("fn_7F211714");
-    virtual TFLOAT Unk17() __asm__("fn_7F2116AC");
-    virtual TFLOAT Unk18() __asm__("fn_7F2116B4");
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13(TFLOAT a_fUnk);
+    virtual void SetEnabled(TBOOL a_bEnabled);
+    virtual TINT Unk16();
+    virtual TFLOAT Unk17();
+    virtual TFLOAT Unk18();
 
-    void Unk7F211560(const TUnk7F211560Record *a_pRecord) __asm__("fn_7F211560");
+    void Unk7F211560(const TUnk7F211560Record *a_pRecord);
 
     TUnk7F2AE5C0 *m_pPicture; // 0x58
     TINT m_iUnk5C;            // 0x5C

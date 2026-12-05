@@ -10,7 +10,7 @@ class ANTCharEntity;
 // of TUnk7F203F38 that follows the character's health.
 class TUnk7F204C60 : public TUnk7F203F38 {
 public:
-    TUnk7F204C60(ANTCharEntity *a_pOwner, const TCHAR *a_szName, TINT a_iIndex) __asm__("fn_7F204C60");
+    TUnk7F204C60(ANTCharEntity *a_pOwner, const TCHAR *a_szName, TINT a_iIndex);
     virtual ~TUnk7F204C60();
     virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F204CDC");
 

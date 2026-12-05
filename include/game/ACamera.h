@@ -76,8 +76,8 @@ extern TFLOAT lbl_80196B64;
 // in other units; the sizes are the ones those constructors allocate.
 class TUnk7F204B5C : public TUnk7F204B5CData {
 public:
-    TUnk7F204B5C(const TCHAR *a_szName) __asm__("fn_7F204B5C");
-    void Unk7F20DE58() __asm__("fn_7F20DE58");
+    TUnk7F204B5C(const TCHAR *a_szName) __asm__("__12TUnk7F204B5CPCc");
+    void Unk7F20DE58() __asm__("Unk7F20DE58__12TUnk7F20DA24");
     TUINT8 m_aUnk98[0x124 - 0x98];
 };
 // Two floats passed by value to the HUD element constructors below (a
@@ -94,15 +94,15 @@ class TUnk7F204E20 : public TUnkGUIElement {
 public:
     TUnk7F204E20(TINT a_i0, TUnkHudPair a_oSize, TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2,
                  TINT a_i4, TINT a_i5, TINT a_i6) __asm__("fn_7F204E20");
-    void Unk7F2056E4() __asm__("fn_7F2056E4");
-    void Unk7F205708() __asm__("fn_7F205708");
-    void Unk7F20572C() __asm__("fn_7F20572C");
-    void Unk7F205750() __asm__("fn_7F205750");
-    void Unk7F205774() __asm__("fn_7F205774");
-    void Unk7F2057BC(TINT a_iFlag) __asm__("fn_7F2057BC");
-    void Unk7F205814(TFLOAT a_fValue) __asm__("fn_7F205814");
-    void Unk7F2058F4() __asm__("fn_7F2058F4");
-    void Unk7F205918() __asm__("fn_7F205918");
+    void Unk7F2056E4() __asm__("Unk7F2056E4__12TUnk7F204E20");
+    void Unk7F205708() __asm__("Unk7F205708__12TUnk7F204E20");
+    void Unk7F20572C() __asm__("Unk7F20572C__12TUnk7F204E20");
+    void Unk7F205750() __asm__("Unk7F205750__12TUnk7F204E20");
+    void Unk7F205774() __asm__("Unk7F205774__12TUnk7F204E20");
+    void Unk7F2057BC(TINT a_iFlag) __asm__("Unk7F2057BC__12TUnk7F204E20i");
+    void Unk7F205814(TFLOAT a_fValue) __asm__("Unk7F205814__12TUnk7F204E20f");
+    void Unk7F2058F4() __asm__("Unk7F2058F4__12TUnk7F204E20ii");
+    void Unk7F205918() __asm__("Unk7F205918__12TUnk7F204E20f");
     // Refreshes the element from its player's id (0x4C->0x314).
     void Unk7F20593C() __asm__("fn_7F20593C");
     TUINT8 m_aUnk4C[0xC];  // 0x4C..0x57
@@ -114,10 +114,10 @@ public:
 class TUnk7F20A894 : public TUnk7F204B5CData {
 public:
     TUnk7F20A894() __asm__("fn_7F20A894");
-    void Unk7F20AEEC() __asm__("fn_7F20AEEC");
-    void Unk7F20AF38(TUINT32 a_uiColour) __asm__("fn_7F20AF38");
-    void Unk7F20AE74(TINT a_iFlag) __asm__("fn_7F20AE74");
-    void Unk7F20AF24(TFLOAT a_fValue) __asm__("fn_7F20AF24");
+    void Unk7F20AEEC() __asm__("Unk7F20AEEC__12TUnk7F20A894");
+    void Unk7F20AF38(TUINT32 a_uiColour) __asm__("Unk7F20AF38__12TUnk7F20A894Ul");
+    void Unk7F20AE74(TINT a_iFlag) __asm__("Unk7F20AE74__12TUnk7F20A894i");
+    void Unk7F20AF24(TFLOAT a_fValue) __asm__("Unk7F20AF24__12TUnk7F20A894f");
     TUINT8 m_aUnk98[0x118 - 0x98];
 };
 // The text object embedded at the overlay-shadow element's 0xB8 (0x64
@@ -136,8 +136,8 @@ public:
 
 class TUnk7F20E4B0 : public TUnkGUIElement {
 public:
-    TUnk7F20E4B0() __asm__("fn_7F20E4B0");
-    virtual void GetDimensions(TFLOAT &a_rX, TFLOAT &a_rY) __asm__("fn_7F20E5C8");
+    TUnk7F20E4B0() __asm__("__12TUnk7F20E4B0");
+    virtual void GetDimensions(TFLOAT &a_rX, TFLOAT &a_rY) __asm__("GetDimensions__12TUnk7F20E4B0RfT1");
 
     TUINT8 m_aUnk4C[0x14];      // 0x4C..0x5F
     TUnkGUIElement *m_pUnk60;   // 0x60

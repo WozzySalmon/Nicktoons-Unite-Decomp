@@ -23,13 +23,13 @@ public:
     typedef void (*t_Callback)(TUnk7F203068 *a_pButton, void *a_pUserData);
 
     // a_pStyle is a table in .rodata (lbl_800A3048), a_pFont the debug font.
-    TUnk7F203068(const void *a_pStyle, void *a_pFont) __asm__("fn_7F203068");
+    TUnk7F203068(const void *a_pStyle, void *a_pFont);
     virtual ~TUnk7F203068();
     // Slot 1 (fn_7F2032E4): follows the mouse and calls the callback.
     virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F2032E4");
 
     void SetText(const TWCHAR *a_wszText) __asm__("fn_7F2031C8");
-    void SetVisible(TBOOL a_bVisible) __asm__("fn_7F2032B4");
+    void SetVisible(TBOOL a_bVisible);
     void SetCallback(t_Callback a_pfnCallback, void *a_pUserData)
     {
         m_pUserData = a_pUserData;

@@ -11,20 +11,20 @@ class TUnk7F21171C : public TUnk7F038B90 {
 public:
     TUnk7F21171C() __asm__("fn_7F21171C");
     virtual ~TUnk7F21171C();
-    virtual void Render() __asm__("fn_7F211A90");
-    virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight) __asm__("fn_7F211B64");
+    virtual void Render();
+    virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
     virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F211BA8");
     virtual void Unk11() __asm__("fn_7F2119B4");
     virtual void Unk12() __asm__("fn_7F211A14");
-    virtual void Unk13(TFLOAT a_fUnk) __asm__("fn_7F211BE0");
-    virtual void SetEnabled(TBOOL a_bEnabled) __asm__("fn_7F211A5C");
-    virtual TINT Unk16() __asm__("fn_7F211D4C");
-    virtual TFLOAT Unk17() __asm__("fn_7F211AF4");
-    virtual TFLOAT Unk18() __asm__("fn_7F211B2C");
+    virtual void Unk13(TFLOAT a_fUnk);
+    virtual void SetEnabled(TBOOL a_bEnabled);
+    virtual TINT Unk16();
+    virtual TFLOAT Unk17();
+    virtual TFLOAT Unk18();
 
     // Sets the text and keeps a copy of it.
-    void SetText(const TWCHAR *a_wszText) __asm__("fn_7F211960");
-    void Unk7F211A80(TINT a_iUnk) __asm__("fn_7F211A80");
+    void SetText(const TWCHAR *a_wszText);
+    void Unk7F211A80(TINT a_iUnk);
 
     TUnk7F2AE940 m_oText;    // 0x58
     TINT m_iUnkBC;           // 0xBC

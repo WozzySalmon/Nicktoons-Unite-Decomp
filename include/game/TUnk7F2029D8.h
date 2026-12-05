@@ -12,16 +12,16 @@ class TUnk7F2029D8 : public TUnkGUIElement {
 public:
     TUnk7F2029D8(const TCHAR *a_szMatLib, const TCHAR *a_szGradient, const TCHAR *a_szCloud, const TCHAR *a_szCloudAdditive) __asm__("fn_7F2029D8");
     virtual ~TUnk7F2029D8();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F202AC0");
+    virtual void Tick(TFLOAT a_fDeltaTime);
 
     // Makes the three pictures.
     void Init(const TCHAR *a_szGradient, const TCHAR *a_szCloud, const TCHAR *a_szCloudAdditive) __asm__("fn_7F202B1C");
     // Deletes the pictures.
-    void Clear() __asm__("fn_7F202CD4");
+    void Clear();
     // Moves picture a_iIndex (0 gradient, 1 turning cloud, 2 scrolling cloud).
     void UpdatePicture(TINT a_iIndex, TFLOAT a_fDeltaTime) __asm__("fn_7F202D54");
-    void Unk7F202FE0(TFLOAT a_fAlpha) __asm__("fn_7F202FE0");
-    TFLOAT Unk7F20303C(TINT a_iIndex) __asm__("fn_7F20303C");
+    void Unk7F202FE0(TFLOAT a_fAlpha);
+    TFLOAT Unk7F20303C(TINT a_iIndex);
 
     TUnk7F2AE338 *m_apPicture[3]; // 0x4C
     TFLOAT m_fUnk58;              // 0x58: the turning cloud's angle

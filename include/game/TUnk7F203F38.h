@@ -11,19 +11,19 @@ class TUnk7F203F38 : public TUnk7F20DA24 {
 public:
     TUnk7F203F38(TINT a_iUnk, const TCHAR *a_szName) __asm__("fn_7F203F38");
     virtual ~TUnk7F203F38();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F204AC4");
-    virtual void Unk13() __asm__("fn_7F204AE4");
-    virtual void Unk18(TINT a_iActive) __asm__("fn_7F204950");
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void Unk13();
+    virtual void Unk18(TINT a_iActive);
 
     // Sets the pictures' colour.
-    void Unk7F204528(TUINT32 a_uiColour) __asm__("fn_7F204528");
+    void Unk7F204528(TUINT32 a_uiColour);
     // Sets the second picture's colour.
-    void Unk7F204548(TUINT32 a_uiColour) __asm__("fn_7F204548");
+    void Unk7F204548(TUINT32 a_uiColour);
     void Unk7F204564(TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F204564");
-    void Unk7F2049D8(TINT a_iRunning) __asm__("fn_7F2049D8");
-    void Unk7F204A50(TFLOAT a_fUnk) __asm__("fn_7F204A50");
-    void Unk7F204A64(TFLOAT a_fUnk) __asm__("fn_7F204A64");
-    void Unk7F204A78() __asm__("fn_7F204A78");
+    void Unk7F2049D8(TINT a_iRunning);
+    void Unk7F204A50(TFLOAT a_fUnk);
+    void Unk7F204A64(TFLOAT a_fUnk);
+    void Unk7F204A78();
 
     TINT m_iUnkB4;               // 0xB4
     TUnk7F20E260 *m_pUnkB8;      // 0xB8

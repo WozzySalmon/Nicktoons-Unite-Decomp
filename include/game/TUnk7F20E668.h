@@ -12,10 +12,10 @@ public:
     TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F20E668");
     virtual ~TUnk7F20E668();
     virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F20ED80");
-    virtual void Render() __asm__("fn_7F20EF18");
+    virtual void Render();
 
     // Starts (1) or stops the sound that goes with it.
-    void Unk7F20EF38(TINT a_iOn) __asm__("fn_7F20EF38");
+    void Unk7F20EF38(TINT a_iOn);
 
     TUnk7F20E4B0 *m_pUnkB4;    // 0xB4
     TUnk7F2AE5C0 *m_pUnkB8;    // 0xB8

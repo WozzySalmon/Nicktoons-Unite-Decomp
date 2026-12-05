@@ -167,7 +167,7 @@ public:
 // A slider entry (fn_7F20F76C): the value is at 0xA4.
 class TUnk7F20F76C : public TUnk7F038B90 {
 public:
-    TUnk7F20F76C() __asm__("fn_7F213E64");
+    TUnk7F20F76C() __asm__("__12TUnk7F213EE8");
     // Sets it up from a record (0x138 bytes in all).
     void Init(const void *a_pRecord) __asm__("fn_7F214204");
 
@@ -184,34 +184,34 @@ public:
     virtual ~TUnk7F20EFA4();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F20FEFC");
     // Turns a button event into a command for ProcessCommand (slot 2).
-    virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F210048");
+    virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pEvent);
 
-    void Unk7F20F5D0(TFLOAT a_f0, TFLOAT a_f1) __asm__("fn_7F20F5D0");
+    void Unk7F20F5D0(TFLOAT a_f0, TFLOAT a_f1);
     // Adds a slider entry; choosing it calls a_pCallback(a_pData).
-    TUnk7F20F76C *Unk7F20F76C(const void *a_pRecord, void (*a_pCallback)(void *), void *a_pData) __asm__("fn_7F20F76C");
-    void Unk7F2102B8(TINT a_bOn) __asm__("fn_7F2102B8");
-    void Unk7F21038C(TFLOAT a_fUnk) __asm__("fn_7F21038C");
+    TUnk7F20F76C *Unk7F20F76C(const void *a_pRecord, void (*a_pCallback)(void *), void *a_pData);
+    void Unk7F2102B8(TINT a_bOn);
+    void Unk7F21038C(TFLOAT a_fUnk);
     // The command a button event stands for.
-    static TINT Unk7F2100B8(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F2100B8");
+    static TINT Unk7F2100B8(const TInputInterface::InputEvent *a_pEvent);
     // Adds an on/off entry; choosing it calls a_pCallback(a_pData).
-    TUnk7F2107E0 *Unk7F20F818(const TUnk7F20F818 &a_rEntry, void (*a_pCallback)(void *), void *a_pData) __asm__("fn_7F20F818");
+    TUnk7F2107E0 *Unk7F20F818(const TUnk7F20F818 &a_rEntry, void (*a_pCallback)(void *), void *a_pData);
     // Adds an entry (a text box, TUnk7F214FF0) showing a_wszText; choosing
     // it calls a_pCallback(a_pData). a_pFont TNULL: the menu's own.
     TUnk7F038B90 *Unk7F20F5DC(const TWCHAR *a_wszText, void (*a_pCallback)(void *), void *a_pData,
                               TUnk801956C0 *a_pFont, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F20F5DC");
     // The question dialog calls it (0, -1, 1) after adding its text.
-    void Unk7F210164(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F210164");
-    TINT Unk7F20FE48(TFLOAT a_fDeltaTime) __asm__("fn_7F20FE48");
-    void Unk7F210220(TINT a_bOn) __asm__("fn_7F210220");
-    TUnk7F2101F0 *Unk7F2101F0(TINT a_iIndex) __asm__("fn_7F2101F0");
-    void Unk7F2102EC(const TWCHAR *a_wszText) __asm__("fn_7F2102EC");
+    void Unk7F210164(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2);
+    TINT Unk7F20FE48(TFLOAT a_fDeltaTime);
+    void Unk7F210220(TINT a_bOn);
+    TUnk7F2101F0 *Unk7F2101F0(TINT a_iIndex);
+    void Unk7F2102EC(const TWCHAR *a_wszText);
     void Unk7F2103A4(const TUnk7F2103A4 *a_pData) __asm__("fn_7F2103A4");
     // Shows a subtitle (a text on a picture) below the title.
-    void Unk7F210674(const TWCHAR *a_wszText, TUINT32 a_uiColour, TFLOAT a_fScale) __asm__("fn_7F210674");
-    void Unk7F2104F4(const TWCHAR *a_wszText, TUINT32 a_uiColour) __asm__("fn_7F2104F4");
-    void Unk7F20F970(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F20F970");
+    void Unk7F210674(const TWCHAR *a_wszText, TUINT32 a_uiColour, TFLOAT a_fScale);
+    void Unk7F2104F4(const TWCHAR *a_wszText, TUINT32 a_uiColour);
+    void Unk7F20F970(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4);
     // Adds a save slot's entry; choosing it calls a_pCallback(a_pData).
-    class TUnk7F211DF8 *Unk7F20F8C4(const struct TUnk7F1D7E78 *a_pRecord, void (*a_pCallback)(void *), void *a_pData) __asm__("fn_7F20F8C4");
+    class TUnk7F211DF8 *Unk7F20F8C4(const struct TUnk7F1D7E78 *a_pRecord, void (*a_pCallback)(void *), void *a_pData);
 };
 
 // The menu's highlight-bar object (fn_7F038698), a GUI element: the

@@ -64,7 +64,7 @@ public:
 class TUnk801956CC {
 public:
     TFLOAT GetWidth(const void *a_pString, TFLOAT a_fScale) __asm__("GetTextWidth__9T2GUIFontPCUsf");
-    void Unk7F20E544(const void *a_pUnk, TFLOAT a_fUnk) __asm__("fn_7F20E544");
+    void Unk7F20E544(const void *a_pUnk, TFLOAT a_fUnk) __asm__("Unk7F20E544__12TUnk7F20E4B0iPCUsf");
 
     static TUnk801956CC *ms_pSingleton __asm__("lbl_801956CC");
 };

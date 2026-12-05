@@ -28,7 +28,7 @@ public:
 };
 
 typedef void (*TUnk7F1D8838CallbackFn)(TUnk7F1D8838Data *);
-void Unk7F20F8C4(TUnk7F20EFA4 *a_pMenu, void *a_p0, TUnk7F1D8838CallbackFn a_pCallback, TUnk7F1D8838Data *a_pData) __asm__("fn_7F20F8C4");
+void Unk7F20F8C4(TUnk7F20EFA4 *a_pMenu, void *a_p0, TUnk7F1D8838CallbackFn a_pCallback, TUnk7F1D8838Data *a_pData) __asm__("Unk7F20F8C4__12TUnk7F20EFA4PC12TUnk7F1D7E78PFPv_vPv");
 
 // The save-slot selection state of a Goddard game (0x354 bytes). Its code is
 // in src/game/AGoddardSlotSelect.cpp. The overrides take their names from

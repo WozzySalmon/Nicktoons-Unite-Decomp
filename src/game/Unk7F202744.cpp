@@ -442,8 +442,8 @@ void TUnk7F20DA24::Unk7F20DCDC(TFLOAT a_fDeltaTime)
             TINT iSame = Unk7F20A424(uiColour, m_uiUnk58, m_iUnk70);
             if (iSame == 1) {
                 m_iUnk6C = iSame;
-                m_uiUnk58 = m_uiUnk60;
                 m_fUnk64 = 0.0f;
+                m_uiUnk58 = m_uiUnk60;
                 return;
             }
         }
@@ -599,6 +599,16 @@ void TUnk7F20E260::Tick(TFLOAT a_fDeltaTime)
     m_oPicture.TUnkGUIElement::Tick(a_fDeltaTime);
 }
 
+void TUnk7F20E260::Unk7F20E338(TFLOAT a_fWidth, TFLOAT a_fHeight)
+{
+    m_oPicture.Unk7F2AE640(a_fWidth, a_fHeight);
+}
+
+void TUnk7F20E260::Unk7F20E35C(TUnk7F2AECAC *a_pMaterial)
+{
+    m_oPicture.Unk7F2AE710(a_pMaterial);
+}
+
 void TUnk7F20E260::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     m_oPicture.Unk7F2AC9C4(a_rfWidth, a_rfHeight);
@@ -649,9 +659,9 @@ TUnk7F20E4B0::~TUnk7F20E4B0()
 
 void TUnk7F20E4B0::Unk7F20E544(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_fScale)
 {
-    TUnk7F2AE940 *pText = &m_oText;
     m_iFont = a_iFont;
-    Unk7F2AE9D0(pText, (void *)a_iFont, a_fScale);
+    TUnk7F2AE940 *pText = &m_oText;
+    Unk7F2AE9D0(pText, (void *)m_iFont, a_fScale);
     pText->m_pUnk4C = (void *)a_wszText;
     pText->m_iUnk5C = 1;
 }
