@@ -12632,7 +12632,9 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
 
 ## Unk7F2204E4 ("milk_particles")
 
-- `game/Unk7F2204E4.cpp` (NonMatching, 2 of 15): an early draft by a worker agent that stopped at the usage limit. `fncmp --all` pairs the last functions wrongly (the inline `IsType`/`Create`/`GetType` slots); check them one by one.
+- `game/Unk7F2204E4.cpp` (NonMatching, 9 of 15): an early draft by a worker agent that stopped at the usage limit. The vtable gives the last three virtuals: `IsType` fn_7F221788, `Create` fn_7F2217C0, `GetType` fn_7F2217F4; fn_7F2216F4 is the static initialiser (the float block pool only). It matched once the page arrays in `TUnk7F226548.h` became a template (see `docs/prodg_notes.md`).
+- The constructor and destructor differ only in the vtable words (slots still named `fn_`: `Unk11`, `Unk13`, `Unk14`, `SetCapacity`). `Unk11` (stores 0xCC, 0x150, 0x0 from one zero register) and `Unk13` (the `At` lookup's load order) are scheduling differences.
+- **Lead, three copies of the particle base classes:** `TUnk7F221854` and `TUnk7F2220F8` are declared in `include/game/TUnk7F221854.h` + `TUnk7F2220F8.h` (used by `Unk7F2220F8.cpp`, page arrays `TParticlePageArray<T, Pages>` with pool `ms_oPool`) and again in `TUnk7F226548.h` (page arrays `TUnkPages<T, Size>` on `TUnkBlockTable<T>::sm_oPool`). The original pools are `_t14TUnkBlockTable1Z<T>.sm_oPool`, so `Unk7F2220F8.cpp`'s constructor, 542-instruction destructor, `SetCount` and static initialiser differ only in the pool names. Moving that unit onto `TUnk7F226548.h`'s classes (one definition of each class) should verify them; check `SetPageCount` vs `SetBlockCount` and `SetPageCountShrink` vs `MoveBlocks(0)` give the same code.
 
 ## AGUISystem (0x7F035CA8-0x7F036A68, was Unk7F035CA8)
 
