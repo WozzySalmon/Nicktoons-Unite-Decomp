@@ -87,9 +87,9 @@ static TPString8Static s_strImpactEnd = "ImpactEnd";
 static TPString8Static s_strRestart = "restart";
 static TPString8Static s_strKnockBack = "knockBack";
 static TPString8Static s_strKnockDown = "knockDown";
-static TPString8Static s_strStunned = "stunned";
+static TPString8Static s_strStunnedSG = "stunned";
 static TPString8Static s_strAwaken = "awaken";
-static TPString8Static s_strSoundImpact = "SoundImpact";
+static TPString8Static s_strSoundImpactSG = "SoundImpact";
 
 TDEFINE_CLASS(ASyndicateGrunt, AEnemy, 0x10000, 16);
 
@@ -481,7 +481,7 @@ void ASyndicateGrunt::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_p
             1.0f, 16.0f, -90.0f, 0.35f);
         return;
     }
-    if (pFrame->m_strName == s_strSoundImpact.m_oString) {
+    if (pFrame->m_strName == s_strSoundImpactSG.m_oString) {
         Unk7F0BDF20(0x108);
     }
 }

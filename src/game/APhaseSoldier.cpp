@@ -49,7 +49,7 @@ static TPString8Static s_strImpactStart = "ImpactStart";
 static TPString8Static s_strImpactEnd = "ImpactEnd";
 static TPString8Static s_strPunchImpact = "PunchImpact";
 static TPString8Static s_strShockwave = "shockwave";
-static TPString8Static s_strSoundImpact = "SoundImpact";
+static TPString8Static s_strSoundImpactPS = "SoundImpact";
 
 TDEFINE_CLASS(APhaseSoldier, AEnemy, 0x10000, 16);
 
@@ -287,7 +287,7 @@ void APhaseSoldier::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUn
                                       1.0f, 16.0f, -90.0f, 0.35f);
             return;
         }
-        if (a_pFrame->m_strName == s_strSoundImpact.m_oString)
+        if (a_pFrame->m_strName == s_strSoundImpactPS.m_oString)
             Unk7F0BDF20(-1);
     }
 }

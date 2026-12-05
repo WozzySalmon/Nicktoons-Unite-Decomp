@@ -1171,11 +1171,11 @@ void TUnk7F1DF694::Unk7F1DF754(TINT a_iSlot, ANTWorldEntity *a_pEntity, TINT a_i
 
 // 50 degrees in radians: evaluated by the unit's static initialiser.
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.0174532942f; }
-static TFLOAT s_fMaxTilt = DegreesToRadians(50.0f);
+static TFLOAT s_fMaxTilt7F1D9410 = DegreesToRadians(50.0f);
 
 void TUnk7F1DF694::Unk7F1DF8B0()
 {
-    TFLOAT fMaxTilt = s_fMaxTilt;
+    TFLOAT fMaxTilt = s_fMaxTilt7F1D9410;
     for (TINT i = 0; i < 4; i++) {
         ANTWorldEntity *pEntity = (ANTWorldEntity *)m_aSlots[i].m_iId;
         if (pEntity == TNULL)

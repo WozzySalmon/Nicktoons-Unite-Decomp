@@ -37,7 +37,7 @@ static TPString8Static s_strGoddardisd("goddardisd");
 static TPString8Static s_strRecoil("recoil");
 static TPString8Static s_strDeath("death");
 static TPString8Static s_strImpactStart("ImpactStart");
-static TPString8Static s_strSoundImpact("SoundImpact");
+static TPString8Static s_strSoundImpactGISD("SoundImpact");
 static TPString8Static s_strGoddardClaw("goddard_claw");
 static TPString8Static s_strGoddardPulse("goddard_pulse");
 static TPString8Static s_strGoddardBeam("goddard_beam");
@@ -466,7 +466,7 @@ void AGoddardISD::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
             }
             break;
         }
-        if (pFrame->m_strName.m_pPtr == s_strSoundImpact.m_oString.m_pPtr)
+        if (pFrame->m_strName.m_pPtr == s_strSoundImpactGISD.m_oString.m_pPtr)
             Unk7F0BDF20(0xF9);
     }
 }
