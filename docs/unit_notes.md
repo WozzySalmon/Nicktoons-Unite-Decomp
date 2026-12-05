@@ -13875,3 +13875,27 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
     lbl_801973A8): slot 7 (fn_7F0BADE0) matches; it ignores everything but
     hits of type 1 or 2 whose entity answers fn_7F0846CC.
 - The unit's `.rodata` starts at 0x8005BB90.
+
+## Permuter hints (tools/permute.py, 2026-12-05)
+
+Tries the permuter made match (fncmp VERIFIED) but only with code the rules
+don't allow; each points at what the real source does differently. The tries
+are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
+
+- game/AControllerRemovedState.cpp `Unk7F013FDC__FPiPPv`: matches when the
+  array's `+ 1` offset comes from a temporary (`new_var = 1;
+  ((void **)(a_pCount + new_var))[iCount]`). The real code likely has a
+  struct, a count followed by a 10-entry pointer array.
+- game/APlayerEntity.cpp `fn_7F0A0374` (`APlayerEntity::Unk7F0A0374`):
+  matches with the last `if`/stores wrapped in `do { ... } while (0)`: the
+  store to `m_fUnk30C` must stay ahead of the load of `m_iUnk304`.
+- game/SaveLoad.cpp `Unk7F2405E8__15TUnk7F240314_C0`: matches with the
+  `Unk8001A008()` call, its locals and the `m_iUnk8` store in their own
+  `do { } while (0)` block (try a nested scope or a single expression).
+- game/ANTCharEntity.cpp `fn_7F079990`: matches when `0x16` is in a
+  variable. The original compares `cmpwi 0x16; bge`, but ProDG turns a
+  written `>= 0x16` into `> 0x15`, so the original's 0x16 was not a
+  literal there. Not a switch (tried), not a plain inline range helper (tried).
+- game/ACamera.cpp `Unk7F01E048__12TUnk7F01DBCCif`: not a permuter case;
+  the original stores the int at 0x18, the source at 0x24 (`m_iUnk24`): the
+  wrong member.

@@ -320,7 +320,7 @@ TBOOL AWeaponQuarterBackGear::Unk7F198C40()
             ((APlayerEntity *)m_pEntity)->m_iUnk2E8 != 0 || lbl_80195A0C != 0)
             bUnk = TTRUE;
         if (bUnk == TFALSE) {
-            TBOOL bResult = ((APlayerEntity *)m_pEntity)->m_iUnk2F4 + ((APlayerEntity *)m_pEntity)->m_iUnk2E4 <= 0;
+            TBOOL bResult = ((APlayerEntity *)m_pEntity)->m_iUnk2E4 + ((APlayerEntity *)m_pEntity)->m_iUnk2F4 <= 0;
             return !bResult;
         }
     }

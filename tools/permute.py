@@ -1,0 +1,471 @@
+#!/usr/bin/env python3
+"""Run decomp-permuter on one C++ function of this game.
+
+The permuter (/root/tools/decomp-permuter) changes a function's code at random
+(a temporary for an expression, two statements swapped, a type changed ...),
+compiles each try and keeps the ones whose instructions come closer to the
+original's. It reads only C (pycparser), so this script hands it the C++ unit
+in three parts:
+
+- the unit before and after the function, preprocessed, inside PERM_IGNORE
+  (passed to the compiler untouched, never parsed);
+- every class, struct, enum and typedef name as `typedef int NAME;` inside
+  PERM_PRETEND (seen by the C parser only, so it can tell types from values);
+- the function itself under the name PERMUTED_FN, with a C version of its
+  first line (`A::B(T &x)` becomes `PERMUTED_FN(T *x)`). Before each compile,
+  compile.sh puts the real C++ line (and a constructor's initialiser list) back.
+
+Each try compiles the whole unit with the unit's own ProDG flags (native gcc -E
+is skipped: base.c is already preprocessed), and the try's object for the
+permuter holds only the function's words, with the fields a relocation fills
+zeroed and branches inside the function resolved, as fncmp compares them. The
+target object holds the original's words the same way. A score of 0 means every
+instruction matches; `judge` then puts each try's code back into a copy of the
+source file and runs `fncmp --sweep` on them, which also checks call and data
+targets. Only fncmp's VERIFIED counts.
+
+Functions the C parser can't read (templates, `new`, references or `::` in the
+body, function-style casts) are refused at `setup`.
+
+Usage:
+  tools/permute.py setup SRC SYMBOL TARGET        make build/permuter/TARGET/
+  tools/permute.py run SRC SYMBOL TARGET [-s SECONDS] [-j THREADS]
+                                                  setup, permute (nice 19), judge
+  tools/permute.py judge SRC SYMBOL TARGET        fncmp the best tries of a run
+  tools/permute.py compile DIR IN.c OUT.o         (compile.sh's step)
+
+SRC, SYMBOL and TARGET are fncmp's (src/game/X.cpp, the mangled name, the
+original's name in symbols.txt).
+"""
+import os
+import re
+import shlex
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import prodg_cc  # noqa: E402
+
+PERMUTER = Path(os.environ.get("PERMUTER", "/root/tools/decomp-permuter"))
+PERMUTER_PY = PERMUTER / ".venv/bin/python"
+WORK = ROOT / "build/permuter"
+BIN = ROOT / "build/binutils"
+FN = "PERMUTED_FN"
+TOP = 8  # best tries judged
+
+C_KEYWORDS = {
+    "auto", "break", "case", "char", "const", "continue", "default", "do", "double", "else", "enum",
+    "extern", "float", "for", "goto", "if", "int", "long", "register", "return", "short", "signed",
+    "sizeof", "static", "struct", "switch", "typedef", "union", "unsigned", "void", "volatile", "while",
+}
+
+
+# --- finding the function --------------------------------------------------------
+
+
+def qualified_name(symbol):
+    """`Class::Name` (or a free function's name) for a GCC 2.95 mangled name, or None."""
+    m = re.fullmatch(r"_\._(\d+)(\w+)", symbol)
+    if m and len(m.group(2)) == int(m.group(1)):
+        return f"{m.group(2)}::~{m.group(2)}"
+    m = re.fullmatch(r"__(\d+)(\w+)", symbol)
+    if m:
+        n = int(m.group(1))
+        cls = m.group(2)[:n]
+        return f"{cls}::{cls}"
+    m = re.fullmatch(r"(\w+?)__(C?)(\d+)(\w+)", symbol)
+    if m:
+        n = int(m.group(3))
+        return f"{m.group(4)[:n]}::{m.group(1)}"
+    m = re.fullmatch(r"(\w+?)__F\w*", symbol)
+    if m:
+        return m.group(1)
+    if re.fullmatch(r"\w+", symbol) and "__" not in symbol:
+        return symbol
+    return None
+
+
+def labelled_name(text, symbol):
+    """`Class::Name` of a function declared `Name(...) __asm__("SYMBOL")` in TEXT (the
+    class is the nearest one opened before the declaration), or None."""
+    m = re.search(rf"(~?\w+)\s*\([^;{{}}]*\)\s*(?:const\s*)?__asm__\s*\(\s*\"{re.escape(symbol)}\"\s*\)", text)
+    if not m:
+        return None
+    cls = None
+    for c in re.finditer(r"\b(?:class|struct)\s+(\w+)[^;{]*\{", text[: m.start()]):
+        cls = c.group(1)
+    return f"{cls}::{m.group(1)}" if cls else m.group(1)
+
+
+def skip_string(text, i):
+    """Index after the string or character literal starting at text[i]."""
+    quote = text[i]
+    i += 1
+    while i < len(text) and text[i] != quote:
+        i += 2 if text[i] == "\\" else 1
+    return i + 1
+
+
+def matching(text, i, open_c, close_c):
+    """Index after the bracket that closes the one at text[i]."""
+    depth = 0
+    while i < len(text):
+        c = text[i]
+        if c in "\"'":
+            i = skip_string(text, i)
+            continue
+        if c == open_c:
+            depth += 1
+        elif c == close_c:
+            depth -= 1
+            if depth == 0:
+                return i + 1
+        i += 1
+    raise ValueError("unbalanced brackets")
+
+
+def find_definition(text, qname):
+    """(start of the header's line, start of the body's `{`, end of the body) of the
+    one definition of QNAME in TEXT, or a reason it can't be used."""
+    pat = re.compile(rf"(?m)^[^;{{}}#\n]*?(?<![\w:~]){re.escape(qname)}\s*\(")
+    hits = []
+    for m in pat.finditer(text):
+        try:
+            after_params = matching(text, m.end() - 1, "(", ")")
+        except ValueError:
+            continue
+        j = after_params
+        # const, an initialiser list: up to the body's `{` (none before a `;`: a declaration)
+        while j < len(text) and text[j] not in "{;":
+            if text[j] == "(":
+                j = matching(text, j, "(", ")")
+                continue
+            j += 1
+        if j < len(text) and text[j] == "{":
+            hits.append((m.start(), j))
+    if len(hits) != 1:
+        return f"{len(hits)} definitions of {qname}"
+    start, brace = hits[0]
+    return start, brace, matching(text, brace, "{", "}")
+
+
+# --- turning it into the permuter's base.c -----------------------------------------
+
+
+def type_names(text):
+    names = set(re.findall(r"\b(?:class|struct|union|enum)\s+(\w+)", text))
+    for td in re.findall(r"\btypedef\b([^;]*);", text):
+        m = re.search(r"\(\s*\*\s*(\w+)\s*\)", td) or re.search(r"(\w+)\s*(?:\[[^\]]*\]\s*)*$", td)
+        if m:
+            names.add(m.group(1))
+    names |= {"bool", "wchar_t"}
+    return sorted(names - C_KEYWORDS)
+
+
+def c_header(header, qname):
+    """The C parser's version of a C++ function header: `RET PERMUTED_FN(PARAMS)`."""
+    i = header.index(qname)
+    ret = header[:i]
+    p0 = header.index("(", i)
+    params = header[p0 + 1 : matching(header, p0, "(", ")") - 1]
+    ret = re.sub(r"\b(virtual|static|inline|explicit)\b", "", ret).replace("&", "*").strip()
+    if not ret or "~" in qname or qname.split("::")[-1] == qname.split("::")[0]:
+        ret = "void"  # constructor, destructor
+    if "<" in ret or "::" in ret:
+        ret = "int"
+    out = []
+    depth, cur = 0, ""
+    for c in params + ",":
+        if c == "," and depth == 0:
+            out.append(cur)
+            cur = ""
+            continue
+        depth += c in "(<"
+        depth -= c in ")>"
+        cur += c
+    cparams = []
+    for p in out:
+        p = p.split("=")[0].strip()
+        if not p:
+            continue
+        p = p.replace("&", "*")
+        p = re.sub(r"\b\w+::", "", p)
+        if "<" in p or p == "...":
+            return f"{ret} {FN}(void)"
+        cparams.append(p)
+    return f"{ret} {FN}({', '.join(cparams) or 'void'})"
+
+
+def balance_comment_free(text):
+    """TEXT with `#pragma` lines added so its parentheses balance outside string
+    literals, which the permuter's PERM_IGNORE( ... ) needs. ProDG ignores them."""
+    depth, low, i = 0, 0, 0
+    while i < len(text):
+        c = text[i]
+        if c in "\"'":
+            i = skip_string(text, i)
+            continue
+        depth += c == "("
+        depth -= c == ")"
+        low = min(low, depth)
+        i += 1
+    head = f"#pragma nu_permute {'(' * -low}\n" if low < 0 else ""
+    tail = f"\n#pragma nu_permute {')' * (depth - low)}\n" if depth - low > 0 else ""
+    return head + text + tail
+
+
+def unit_command(src):
+    """The ProDG command ninja compiles SRC's unit with, parsed by prodg_cc."""
+    rel = Path(src).resolve().relative_to(ROOT / "src").with_suffix(".o")
+    out = subprocess.run(["ninja", "-t", "commands", f"build/GNOE78/src/{rel}"], cwd=ROOT,
+                         capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1]
+    cmd = shlex.split(out)
+    cmd = cmd[cmd.index("--") + 1 :]
+    if "&&" in cmd:  # the .vmtext rename after it
+        cmd = cmd[: cmd.index("&&")]
+    info = prodg_cc._parse_direct_pipeline(cmd)
+    if info is None:
+        sys.exit("permute.py: needs prodg_cc's fast path (native gcc, cc1plus.exe, NgcAs.exe)")
+    return info
+
+
+def work_dir(target):
+    return WORK / target.rpartition(":")[2]
+
+
+def setup(src, symbol, target):
+    """build/permuter/TARGET/ for the permuter; exits with the reason if the function can't be used."""
+    import fncmp
+
+    qname = qualified_name(symbol)
+    if qname is None:
+        sys.exit(f"permute.py: can't tell the source name of {symbol}")
+    info = unit_command(src)
+    d = work_dir(target)
+    if d.exists():
+        shutil.rmtree(d)
+    d.mkdir(parents=True)
+    pre = subprocess.run([*prodg_cc.preprocess_command(info), "-P", str(Path(src).resolve())],
+                         cwd=ROOT, capture_output=True, text=True)
+    if pre.returncode:
+        sys.exit(f"permute.py: {src} doesn't preprocess:\n{pre.stderr[-500:]}")
+    text = pre.stdout
+    qname = labelled_name(text, symbol) or qname
+    found = find_definition(text, qname)
+    if isinstance(found, str):
+        sys.exit(f"permute.py: {found}")
+    start, brace, end = found
+    header, body = text[start:brace], text[brace:end]
+    if re.search(r"\bnew\b|\bdelete\b|::|<\w|\bstatic_cast\b|\breinterpret_cast\b", body):
+        sys.exit(f"permute.py: {qname}'s body is C++ the C parser can't read (new/delete, ::, templates, casts)")
+    (d / "header.txt").write_text(header.rstrip() + "\n")
+    base = (
+        f"PERM_IGNORE({balance_comment_free(text[:start])})\n"
+        f"PERM_PRETEND({' '.join(f'typedef int {n};' for n in type_names(text[:start]))})\n"
+        f"{c_header(header, qname)}\n{body}\n"
+        f"PERM_IGNORE({balance_comment_free(text[end:])})\n"
+    )
+    (d / "base.c").write_text(base)
+    (d / "symbol.txt").write_text(symbol + "\n")
+    (d / "qname.txt").write_text(qname + "\n")
+    (d / "flags.txt").write_text(shlex.join([str(info["cc_dir"]), *info["cc1_flags"], "--", *info["as_flags"]]) + "\n")
+    theirs = fncmp.target_words(target, hint_unit=fncmp.source_unit(src))
+    write_words_object([masked(w, k) for w, k, _, _ in theirs], symbol, d / "target.o")
+    (d / "compile.sh").write_text(f"#!/bin/bash\nexec python3 {ROOT / 'tools/permute.py'} compile {d} \"$1\" \"$3\"\n")
+    os.chmod(d / "compile.sh", 0o755)
+    (d / "settings.toml").write_text(
+        f'func_name = "{FN}"\ncompiler_type = "gcc"\n'
+        f'objdump_command = "{BIN / "powerpc-eabi-objdump"} -drz -M gekko"\n'
+    )
+    # The permuter's own reading of base.c (its --debug run writes the text it
+    # compiles) must give the words fncmp gets from the source.
+    r = subprocess.run([PERMUTER_PY, PERMUTER / "permuter.py", "--debug", str(d)], cwd=d,
+                       capture_output=True, text=True)
+    m = re.search(r"base score = (\d+)", r.stdout + r.stderr, re.I)
+    if r.returncode or not m or not (d / "debug_source.c").exists():
+        (d / "debug.log").write_text(r.stdout + r.stderr)
+        sys.exit(f"permute.py: the permuter can't take base.c ({d / 'debug.log'}):\n{(r.stdout + r.stderr)[-600:]}")
+    compile_try(d, d / "debug_source.c", d / "base.o")
+    with tempfile.TemporaryDirectory(dir=prodg_cc.SHM_ROOT) as tmp:
+        obj = Path(tmp) / "src.o"
+        fncmp.compile_src(src, "3.7", [], obj, symbol)
+        elf = fncmp.Elf(obj)
+        ours = [masked(w, k) for w, k, _, _, _ in fncmp.object_words(elf, obj, symbol, need_text=False)]
+    if text_words(d / "base.o") != ours:
+        sys.exit("permute.py: the permuter's base.c compiles to other words than the source does")
+    (d / "base_score.txt").write_text(m.group(1) + "\n")
+    return d
+
+
+def text_words(obj):
+    import fncmp
+    import struct
+    elf = fncmp.Elf(obj)
+    for i, sec in enumerate(elf.sections):
+        if sec["name"] == ".text":
+            data = elf.section_bytes(i)
+            return [struct.unpack_from(">I", data, o)[0] for o in range(0, len(data), 4)]
+    return []
+
+
+# --- compiling a try -----------------------------------------------------------------
+
+
+def masked(word, kind):
+    import fncmp
+    return word & ~fncmp.KIND_MASKS.get(kind, 0) if kind else word
+
+
+def write_words_object(words, symbol, out):
+    """An object whose .text is WORDS, under SYMBOL."""
+    with tempfile.TemporaryDirectory(dir=prodg_cc.SHM_ROOT) as tmp:
+        s = Path(tmp) / "w.s"
+        s.write_text(".text\n.globl f\nf:\n" + "".join(f".4byte {w:#010x}\n" for w in words))
+        subprocess.run([BIN / "powerpc-eabi-as", "-mgekko", "-o", out, s], check=True, capture_output=True)
+
+
+def compile_try(d, c_file, out):
+    import fncmp
+
+    d = Path(d)
+    header = (d / "header.txt").read_text()
+    symbol = (d / "symbol.txt").read_text().strip()
+    flags = shlex.split((d / "flags.txt").read_text())
+    cc_dir = Path(flags[0])
+    sep = flags.index("--")
+    cc1_flags, as_flags = flags[1:sep], flags[sep + 1 :]
+    text = Path(c_file).read_text()
+    text, n = re.subn(rf"(?m)^[^\n]*\b{FN}\s*\([^\n]*\n", lambda _: header, text, count=1)
+    if not n:
+        sys.exit(f"permute.py: no {FN} line in {c_file}")
+    wibo = str(ROOT / "build/tools/wibo")
+    # run() gives each run a folder of its own (NU_PERMUTE_TMP) and removes it at
+    # the end: the permuter is killed at the time limit, mid-compile.
+    parent = os.environ.get("NU_PERMUTE_TMP") or prodg_cc.SHM_ROOT
+    with tempfile.TemporaryDirectory(prefix="nu_permute_", dir=parent) as tmp:
+        tmp = Path(tmp)
+        (tmp / "u.i").write_text(text)
+        env = dict(os.environ, SN_NGC_PATH=str(cc_dir), TMP=str(tmp), TEMP=str(tmp), TMPDIR=str(tmp))
+        r = subprocess.run([wibo, "-C", str(tmp), str(cc_dir / "cc1plus.exe"), "-quiet", *cc1_flags,
+                            str(tmp / "u.i"), "-o", str(tmp / "u.s")], env=env, capture_output=True, text=True,
+                           timeout=60)
+        if r.returncode:
+            sys.stderr.write(r.stdout + r.stderr)
+            sys.exit(1)
+        r = subprocess.run([wibo, str(cc_dir / "NgcAs.exe"), *as_flags, str(tmp / "u.s"), "-o", str(tmp / "u.o")],
+                           env=env, capture_output=True, text=True, cwd=ROOT, timeout=60)
+        if r.returncode:
+            sys.stderr.write(r.stdout + r.stderr)
+            sys.exit(1)
+        elf = fncmp.Elf(tmp / "u.o")
+        if elf.function(symbol) is None:
+            sys.exit(f"permute.py: {symbol} not in the object")
+        words = [masked(w, k) for w, k, _, _, _ in fncmp.object_words(elf, tmp / "u.o", symbol, need_text=False)]
+        write_words_object(words, symbol, out)
+
+
+# --- running and judging ---------------------------------------------------------------
+
+
+def body_of(source_c):
+    """The PERMUTED_FN body in one of the permuter's tries."""
+    text = Path(source_c).read_text()
+    m = re.search(rf"(?m)^[^\n]*\b{FN}\s*\(", text)
+    if not m:
+        return None
+    brace = text.index("{", m.end())
+    return text[brace : matching(text, brace, "{", "}")]
+
+
+def judge(src, symbol, target, quiet=False):
+    """fncmp --sweep over the best tries put back into the source; returns fncmp's exit code."""
+    d = work_dir(target)
+    tries = []
+    for out in d.glob("output-*"):
+        m = re.match(r"output-(\d+)-(\d+)$", out.name)
+        if m and (out / "source.c").exists():
+            tries.append((int(m.group(1)), int(m.group(2)), out))
+    if not tries:
+        print(f"{target}: the permuter kept no try")
+        return 1
+    original = Path(src).read_text()
+    found = find_definition(original, (d / "qname.txt").read_text().strip())
+    if isinstance(found, str):
+        sys.exit(f"permute.py: in {src}: {found}")
+    start, brace, end = found
+    cands = []
+    cand_dir = d / "candidates"
+    cand_dir.mkdir(exist_ok=True)
+    for score, n, out in sorted(tries)[:TOP]:
+        body = body_of(out / "source.c")
+        if body is None:
+            continue
+        path = cand_dir / f"score{score}-{n}{Path(src).suffix}"
+        path.write_text(original[:brace] + body + original[end:])
+        cands.append(str(path))
+    r = subprocess.run([sys.executable, ROOT / "tools/fncmp.py", src, symbol, target, "--sweep", *cands,
+                        *(["-q"] if quiet else [])], cwd=ROOT)
+    return r.returncode
+
+
+def run(src, symbol, target, seconds, threads):
+    d = setup(src, symbol, target)
+    log = d / "permuter.log"
+    start = time.time()
+    run_tmp = Path(tempfile.mkdtemp(prefix="nu_permute_run_", dir=prodg_cc.SHM_ROOT))
+    with open(log, "w") as f:
+        p = subprocess.Popen(["nice", "-n", "19", PERMUTER_PY, PERMUTER / "permuter.py", "-j", str(threads),
+                              "--best-only", "--better-only", "--stop-on-zero", str(d)],
+                             stdout=f, stderr=subprocess.STDOUT, start_new_session=True, cwd=d,
+                             env=dict(os.environ, NU_PERMUTE_TMP=str(run_tmp)))
+        try:
+            p.wait(timeout=seconds)
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid, signal.SIGKILL)
+            p.wait()
+    shutil.rmtree(run_tmp, ignore_errors=True)
+    text = log.read_text(errors="replace")
+    base = re.search(r"base score = (\d+)", text)
+    iters = re.findall(r"iteration (\d+)", text)
+    print(f"{target}: base score {base.group(1) if base else '?'}, "
+          f"{iters[-1] if iters else '?'} tries in {time.time() - start:.0f} s")
+    if not base:
+        print(log.read_text()[-1500:])
+        return 2
+    return judge(src, symbol, target, quiet=True)
+
+
+def main():
+    args = sys.argv[1:]
+    seconds, threads = 600, max(1, (os.cpu_count() or 4) - 4)
+    if "-s" in args:
+        i = args.index("-s")
+        seconds = int(args[i + 1])
+        del args[i : i + 2]
+    if "-j" in args:
+        i = args.index("-j")
+        threads = int(args[i + 1])
+        del args[i : i + 2]
+    if not args:
+        sys.exit(__doc__)
+    cmd, rest = args[0], args[1:]
+    if cmd == "compile" and len(rest) == 3:
+        compile_try(*rest)
+    elif cmd == "setup" and len(rest) == 3:
+        print(setup(*rest))
+    elif cmd == "judge" and len(rest) == 3:
+        sys.exit(judge(*rest))
+    elif cmd == "run" and len(rest) == 3:
+        sys.exit(run(*rest, seconds, threads))
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main()

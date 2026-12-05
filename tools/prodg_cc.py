@@ -452,20 +452,10 @@ def _normalize_depfile_fallback(depfile, obj, out_dep=None):
     (out_dep or depfile).write_text(output, encoding="UTF-8")
 
 
-def _compile_fast(info, unit, only, also, base_env, cwd=None, capture=False):
-    """Run native gcc -E -> wibo -C /dev/shm cc1plus/cc1 -> wibo NgcAs.
-
-    Returns (rc, output), or None to signal fallback to legacy ngccc.exe.
-    """
-    src = info["src"]
-    obj = info["obj"]
+def preprocess_command(info):
+    """The native `gcc -E` command (without input and output) that stands in for
+    ProDG's cpp: its predefined macros, then the command's -I/-D/-U flags."""
     is_cpp = info["is_cpp"]
-    has_repo = info["has_repo"]
-    cc_dir = info["cc_dir"]
-    wibo = str(Path(info["wibo"]).resolve()) if info["wibo"] else None
-    want_mmd = info["want_mmd"]
-    work_cwd = str(cwd) if cwd is not None else None
-
     cpp_cmd = [
         _GCC_PATH, "-E", "-nostdinc", "-undef", "-Wno-builtin-macro-redefined",
         "-x", "c++" if is_cpp else "c",
@@ -486,6 +476,24 @@ def _compile_fast(info, unit, only, also, base_env, cwd=None, capture=False):
     if info["opt_level"] == "-Os":
         cpp_cmd.append("-D__OPTIMIZE_SIZE__")
     cpp_cmd.extend(info["cpp_user_flags"])
+    return cpp_cmd
+
+
+def _compile_fast(info, unit, only, also, base_env, cwd=None, capture=False):
+    """Run native gcc -E -> wibo -C /dev/shm cc1plus/cc1 -> wibo NgcAs.
+
+    Returns (rc, output), or None to signal fallback to legacy ngccc.exe.
+    """
+    src = info["src"]
+    obj = info["obj"]
+    is_cpp = info["is_cpp"]
+    has_repo = info["has_repo"]
+    cc_dir = info["cc_dir"]
+    wibo = str(Path(info["wibo"]).resolve()) if info["wibo"] else None
+    want_mmd = info["want_mmd"]
+    work_cwd = str(cwd) if cwd is not None else None
+
+    cpp_cmd = preprocess_command(info)
 
     if want_mmd:
         depfile = obj.with_suffix(".d")

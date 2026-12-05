@@ -52,6 +52,11 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
      `--variants 0..N` (compiles with `-DVARIANT=0` … `N`), or write whole
      candidate files and pass them to `--sweep` (SRC still names the unit).
      Results come back ranked best first, with the best one's diff.
+   - For register or order differences that resist that, run decomp-permuter:
+     `tools/permute.py run SRC MANGLED_NAME fn_7FXXXXXX [-s SECONDS]` (runs at
+     `nice 19`; only fncmp's `VERIFIED` on its tries counts). Its matches are
+     often hacks (`do { } while (0)`, dummy temporaries): use them as hints
+     and write the natural C++ that gives the same code.
    - A `$$` on a vtable load means vtable words differ: run `tools/vtcheck.py UNIT`
      after `ninja` (a slot holding the parent's function usually means an
      override's parameter types differ from the base declaration).

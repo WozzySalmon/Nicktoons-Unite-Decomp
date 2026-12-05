@@ -632,8 +632,9 @@ void APlayerBehaviour::Unk7F0B1AA0()
 
 void APlayerBehaviour::Unk7F0B1B84(const TVector4 &a_rStart, const TVector4 &a_rTarget)
 {
-    ((ANTWorldEntity *)m_pUnk0C)->Unk7F084118(a_rStart);
-    ((APlayerEntity *)m_pUnk0C)->Unk7F0A33DC();
+    APlayerEntity *pPlayer = (APlayerEntity *)m_pUnk0C;
+    pPlayer->Unk7F084118(a_rStart);
+    pPlayer->Unk7F0A33DC();
     m_iUnkF0 = 1;
     m_vUnk100 = a_rStart;
     m_vUnk110 = a_rTarget;
