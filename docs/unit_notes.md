@@ -14271,3 +14271,21 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   match: the original stores 0x14 and 0x20 before the two list roots and
   writes the 0x2C block through a separate pointer; no statement order,
   initialiser list or reference (2,880 variants tried) gives that.
+- Highlight bar `TUnk7F038698` (0x7F038698-0x7F038B8C, 0xC0 bytes, base
+  `TUnk7F21A4EC`, vtable `_vt.12TUnk7F038698`; declared in
+  `include/game/TUnk7F20EFA4.h`): all 7 functions verify. It keeps the
+  menu's entries in their ring (first at 0xB4, selected at 0xB8; 0xBC = 1
+  moves the selected entry to the top of the children). `Unk7F038784` lays
+  them out (each entry: half its height plus `Unk17()` above, the same plus
+  `Unk18()` below, attachment 1/1; the width is the widest unless the third
+  argument is not -1); it needs `TFLOAT fY = a_fTop;` before the two zeroing
+  stores with the first-entry load between them, and the width maximum as
+  `fMax = m_fUnk34; if (!(fMax >= fWidth)) fMax = fWidth;` (`TMath::Max`
+  takes references and keeps `&fWidth` in a register). `Unk7F0388EC` ticks
+  the entries, hit-tests the pointer (bit 0x40; the point follows the
+  button bits) and gives the selected entry the buttons; on 0 it moves to
+  the next (bit 1, ring at 0x4C) or previous (bit 2, ring at 0x50) enabled
+  entry. It needs its whole body inside `if (pEntry != TNULL)` with `return
+  0` after. The constructor's three member clears match only as
+  initialisers. The vtable is 0x60 bytes and is the last thing of its
+  source file: `"bad_alloc"` follows at 0x800493C8 (a new file's .rodata).
