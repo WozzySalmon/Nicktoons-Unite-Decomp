@@ -14459,3 +14459,16 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   and the volume multiplied in two statements (the original compounds it
   over the parts). ASSeq's call now passes (voice, 1.0f, TTRUE, rate);
   ASSeq's count is unchanged.
+- `game/Unk7F037D6C`: `Unk7F03E904` (OpenBarnyard's `AddEventToCue`)
+  matches. The voice's command list is now `ASoundCommandList`, a
+  `T2SortedList<ASoundCommand, T2DList<ASoundCommand>,
+  ASoundCommandSortResults>`; the manager's list at 0xAAEB4 is the same
+  template over `ASoundVoiceBuffer` (`T2SortedList.h` gained a partial
+  specialization for `T2DList` containers with Barnyard's inline `Push`;
+  AAINetwork's `T2SList` form is unchanged). Needed: `pFirst = TNULL` then
+  `if (!IsEmpty()) pFirst = Front();` (Front is fn_7F006170), and the
+  re-sort written out as `if (IsLinked() == TTRUE) Remove(); Push(...)`
+  rather than an inline `ReInsert` (that nests the second `Push` and moves
+  its stack slots). The command sort functor ends
+  `if (!(a >= b)) return -1; return 0;`. The command list's InsertBefore
+  copy is fn_7F041ED4.

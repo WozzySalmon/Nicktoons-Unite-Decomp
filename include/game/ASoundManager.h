@@ -3,6 +3,7 @@
 
 #include "toshi/TTask.h"
 #include "toshi/T2DList.h"
+#include "toshi/T2SortedList.h"
 #include "toshi/THPTimer.h"
 #include "toshi/TEvent.h"
 #include "toshi/TPString8.h"
@@ -159,6 +160,23 @@ struct ASoundCommand : public T2DList<ASoundCommand>::Node {
     TINT m_iUnk2C;               // 0x2C
 };
 
+// Orders a voice's commands by start time (OpenBarnyard's
+// SoundEventSortResults).
+struct ASoundCommandSortResults {
+    TINT operator()(const ASoundCommand &a_rcA, const ASoundCommand &a_rcB) const
+    {
+        TFLOAT fA = a_rcA.m_fEndTime;
+        TFLOAT fB = a_rcB.m_fEndTime;
+        if (fA > fB)
+            return 1;
+        if (!(fA >= fB))
+            return -1;
+        return 0;
+    }
+};
+
+typedef T2SortedList<ASoundCommand, T2DList<ASoundCommand>, ASoundCommandSortResults> ASoundCommandList;
+
 // A voice's timed commands (0xC bytes): the list is allocated from the sound
 // memory block; the node links the voice into the manager's list of voices
 // with commands, sorted by their first command's end time. The constructor
@@ -171,24 +189,20 @@ struct ASoundVoiceBuffer : public T2DList<ASoundVoiceBuffer>::Node {
             delete m_pCommands;
     }
 
-    T2DList<ASoundCommand> *m_pCommands;    // 0x8
+    ASoundCommandList *m_pCommands;         // 0x8
 };
 
 // A playing voice (0x360 bytes, 128 of them in the manager).
-// The manager's list of voices with commands, kept in order of their first
-// command's time (OpenBarnyard's m_QueuedSortedEventLists, a T2SortedList;
-// its Push and FindInsertionPoint are inline).
-class ASoundVoiceBufferList : public T2DList<ASoundVoiceBuffer> {
-public:
-    // Below 0 when a_pA goes before a_pB: the earlier first command first, a
-    // voice with commands before one without (OpenBarnyard's
-    // SoundEventListSortResults).
-    static TINT Compare(ASoundVoiceBuffer *a_pA, ASoundVoiceBuffer *a_pB)
+// Orders the voices with commands by their first command's start time, a
+// voice with commands before one without (OpenBarnyard's
+// SoundEventListSortResults).
+struct ASoundVoiceBufferSortResults {
+    TINT operator()(const ASoundVoiceBuffer &a_rcA, const ASoundVoiceBuffer &a_rcB) const
     {
-        if ((TINT)a_pA->m_pCommands->Size() > 0) {
-            if ((TINT)a_pB->m_pCommands->Size() > 0) {
-                ASoundCommand *pA = a_pA->m_pCommands->Begin();
-                ASoundCommand *pB = a_pB->m_pCommands->Begin();
+        if ((TINT)a_rcA.m_pCommands->Size() > 0) {
+            if ((TINT)a_rcB.m_pCommands->Size() > 0) {
+                ASoundCommand *pA = a_rcA.m_pCommands->Begin();
+                ASoundCommand *pB = a_rcB.m_pCommands->Begin();
                 if (pA->m_fEndTime > pB->m_fEndTime)
                     return 1;
                 if (!(pA->m_fEndTime >= pB->m_fEndTime))
@@ -197,22 +211,15 @@ public:
             }
             return 1;
         }
-        if ((TINT)a_pB->m_pCommands->Size() > 0)
+        if ((TINT)a_rcB.m_pCommands->Size() > 0)
             return -1;
         return 0;
     }
-
-    // OpenBarnyard's T2SortedList::Push with FindInsertionPoint inline.
-    Iterator Push(ASoundVoiceBuffer *a_pValue)
-    {
-        Iterator it;
-        for (it = Begin(); it != End(); ++it) {
-            if (Compare(a_pValue, it) < 0)
-                break;
-        }
-        return InsertBefore(it, a_pValue);
-    }
 };
+
+// The manager's list of voices with commands (OpenBarnyard's
+// m_QueuedSortedEventLists).
+typedef T2SortedList<ASoundVoiceBuffer, T2DList<ASoundVoiceBuffer>, ASoundVoiceBufferSortResults> ASoundVoiceBufferList;
 
 struct ASoundVoice : public T2DList<ASoundVoice>::Node {
     ASoundVoice();
@@ -390,7 +397,10 @@ public:
     // with a float, fn_7F03E810 with a position) and queue it.
     ASoundCommand *Unk7F03E650(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample,
                                ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2);
-    void Unk7F03E904(ASoundVoice *a_pVoice, ASoundCommand *a_pCommand) __asm__("fn_7F03E904");
+    // Adds a_pCommand to a_pVoice's commands in time order and, when the
+    // first command changes, re-sorts the voice in the manager's list
+    // (OpenBarnyard's AddEventToCue).
+    void Unk7F03E904(ASoundVoice *a_pVoice, ASoundCommand *a_pCommand);
     // Command handlers: stop the part (fn_7F03F9C4, through fn_7F03F9EC),
     // set its volume, its frequency, its position.
     void Unk7F03F9C4(ASoundCommand *a_pCommand);

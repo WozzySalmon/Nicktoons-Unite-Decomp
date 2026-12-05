@@ -490,7 +490,7 @@ extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
 
 inline ASoundVoiceBuffer::ASoundVoiceBuffer()
 {
-    m_pCommands = new (g_pUnk800E86D0[1]) T2DList<ASoundCommand>();
+    m_pCommands = new (g_pUnk800E86D0[1]) ASoundCommandList();
 }
 
 ASoundVoice::ASoundVoice()
@@ -641,6 +641,19 @@ TBOOL ASoundManager::Unk7F03E4C8(TINT a_iVoice)
         }
     }
     return bResult;
+}
+
+void ASoundManager::Unk7F03E904(ASoundVoice *a_pVoice, ASoundCommand *a_pCommand)
+{
+    ASoundCommand *pFirst = TNULL;
+    if (!a_pVoice->m_oUnk54.m_pCommands->IsEmpty())
+        pFirst = a_pVoice->m_oUnk54.m_pCommands->Front();
+    a_pVoice->m_oUnk54.m_pCommands->Push(a_pCommand);
+    if (pFirst != a_pVoice->m_oUnk54.m_pCommands->Front()) {
+        if (a_pVoice->m_oUnk54.IsLinked() == TTRUE)
+            a_pVoice->m_oUnk54.Remove();
+        m_oCommandVoices.Push(&a_pVoice->m_oUnk54);
+    }
 }
 
 void ASoundManager::Unk7F03E060(const TPString8 &a_rName, TINT a_bPause)
