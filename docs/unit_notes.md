@@ -14383,3 +14383,9 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   The voice's 0x54 is a 0xC-byte member whose destructor frees its pointer
   at +8 (`if (m_pData) delete m_pData;`), destroyed after the callback
   lists.
+- `ASoundVoice`'s constructor (`__11ASoundVoice`, out of line) verifies:
+  member initialisers (start times -1.0, volume and pitch 1.0, position
+  `TVector4::VEC_ZERO` copied as words), the 0x54 member (`ASoundVoiceBuffer`:
+  a list root plus a node `new`ed from `g_pUnk800E86D0[1]`), the two
+  callback lists, and constructors for `TSoundIntArray` (count 0),
+  `TSoundTrackArray::Track` (-1) and `TSoundTrackArray` (count 0).

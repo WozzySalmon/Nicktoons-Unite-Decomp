@@ -466,6 +466,20 @@ ASoundCommand::ASoundCommand()
 {
 }
 
+// The sound manager's memory blocks (the sound block is the second).
+extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
+
+inline ASoundVoiceBuffer::ASoundVoiceBuffer()
+{
+    m_pData = new (g_pUnk800E86D0[1]) T2GenericDList::Node();
+}
+
+ASoundVoice::ASoundVoice()
+    : m_iUnk8(0), m_iUnkC(0), m_iUnk10(0), m_fUnk14(-1.0f), m_pSound(TNULL), m_fUnk1C(-1.0f), m_iUnk20(-1),
+      m_vPosition(TVector4::VEC_ZERO), m_fVolume(1.0f), m_fPitch(1.0f), m_iUnk48(0)
+{
+}
+
 ASoundCommand::~ASoundCommand()
 {
 }
@@ -737,8 +751,6 @@ TINT ASoundManager::Unk7F041038(TINT a_iSound, TINT a_i1, TINT a_i2)
     return Unk7F03CC28(a_iSound, oExtra);
 }
 
-// The sound manager's memory blocks (the sound block is the second).
-extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
 
 // The music commands (their create functions are the manager's
 // Unk7F03A21C, Unk7F03A2AC and Unk7F03A324, the constructors inline).

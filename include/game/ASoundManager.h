@@ -33,6 +33,7 @@ struct TSoundExtra {
 // Twelve ints and how many are used (0x34 bytes). Its functions are copies
 // at the end of game/Unk7F037D6C.cpp.
 struct TSoundIntArray {
+    TSoundIntArray() : m_iCount(0) {}
     TINT Size() const __asm__("fn_7F041D38");
     TSoundIntArray &operator=(const TSoundIntArray &a_rOther) __asm__("fn_7F041C58");
 
@@ -43,10 +44,13 @@ struct TSoundIntArray {
 // A sound's tracks: up to twelve, each an int and its own int array.
 struct TSoundTrackArray {
     struct Track {
+        Track() : m_iUnk0(-1) {}
+
         TINT m_iUnk0;
         TSoundIntArray m_oUnk4;
     };
 
+    TSoundTrackArray() : m_iCount(0) {}
     TSoundTrackArray &operator=(const TSoundTrackArray &a_rOther) __asm__("fn_7F041E20");
 
     TINT m_iCount;       // 0x0
@@ -152,22 +156,23 @@ struct ASoundCommand : public T2DList<ASoundCommand>::Node {
     TINT m_iUnk2C;               // 0x2C
 };
 
-// A buffer a voice frees when it goes (0xC bytes; only the destructor is
-// known).
+// A list root and a node of its own allocated from the sound memory block
+// (0xC bytes); the constructor is in game/Unk7F037D6C.cpp.
 struct ASoundVoiceBuffer {
+    inline ASoundVoiceBuffer();
     ~ASoundVoiceBuffer()
     {
         if (m_pData)
             delete m_pData;
     }
 
-    TINT m_iUnk0;     // 0x0
-    TINT m_iUnk4;     // 0x4
-    TUINT8 *m_pData;  // 0x8
+    T2GenericDList::Node m_oRoot;   // 0x0
+    T2GenericDList::Node *m_pData;  // 0x8
 };
 
 // A playing voice (0x360 bytes, 128 of them in the manager).
 struct ASoundVoice : public T2DList<ASoundVoice>::Node {
+    ASoundVoice();
     ~ASoundVoice();
     void Unk7F03FFC8() __asm__("fn_7F03FFC8");
 
