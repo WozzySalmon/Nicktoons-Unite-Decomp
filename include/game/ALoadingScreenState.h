@@ -135,7 +135,7 @@ public:
     virtual void OnInsertion() __asm__("fn_7F009388");
     virtual void OnRemoval() __asm__("fn_7F009910");
     void Unk7F009B24(TFLOAT a_fDeltaTime) __asm__("fn_7F009B24");
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F009CF8");
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnActivate() __asm__("fn_7F009DF4");
     virtual void OnDeactivate() __asm__("fn_7F009E14");
 
