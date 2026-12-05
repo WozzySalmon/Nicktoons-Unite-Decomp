@@ -540,7 +540,6 @@ void TUnk7F055728::Unk7F0566D0(TINT a_iIndex, TFLOAT)
     pRenderer->SetCurrentContext(pOld);
 }
 
-void Unk7F16D528(TUnk80195C20 *a_pThis) __asm__("fn_7F16D528");
 void Unk7F1D8CD0(void *a_pThis) __asm__("fn_7F1D8CD0");
 void Unk7F05FE2C(TUnk7F05EF50 *a_pThis) __asm__("fn_7F05FE2C");
 void Unk7F21F6E0(void *a_pThis) __asm__("fn_7F21F6E0");
@@ -609,7 +608,7 @@ void TUnk7F055728::Unk7F05633C(TFLOAT a_fDeltaTime)
         if (TUnk80195C20::ms_pSingleton == TNULL)
             bUnk1 = TFALSE;
         if (bUnk1)
-            Unk7F16D528(TUnk80195C20::ms_pSingleton);
+            TUnk80195C20::ms_pSingleton->Unk7F16D528();
         TBOOL bUnk2 = TTRUE;
         if (lbl_80195D30 == TNULL)
             bUnk2 = TFALSE;

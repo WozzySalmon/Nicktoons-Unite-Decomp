@@ -6272,7 +6272,8 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   slot, searches for a hit along the flight direction and damages a player with
   ANTCharEntity's slot 33. Its .rodata starts with TTextureFactory's strings,
   then the constants (0, 1, 0.5, 0.25, 450, DEG2RAD, 10, 8, -1) and the vtable.
-- The two helpers in game/Unk7F16C7F8.cpp take five or nine arguments; the
+- The two helpers (now in game/Unk7F16D8D4.cpp, declared in
+  include/game/TUnk7F16DD94.h) take five or nine arguments; the
   first one ignores its last two, but the caller still passes them. Their
   declarations' parameter order is interleaved because GCC 2.95's float
   register allocation in `fn_7F170134` depends on it: a plain
@@ -14068,3 +14069,49 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - Store order rules used here: `SetTimes`/`SetScales` and the constructor
   zero stores follow the "last store first" rule (see
   `docs/prodg_notes.md`).
+
+## Projectile manager and steering helpers (0x7F16C7F8-0x7F16E12C)
+
+- The range held two source files (two `"bad_alloc"`s in .rodata at
+  0x80089F28 and 0x80089FA8), now split: `game/Unk7F16C7F8.cpp`
+  (0x7F16C7F8-0x7F16D8D4) and `game/Unk7F16D8D4.cpp` (0x7F16D8D4-0x7F16E12C,
+  with the `.ctors` entry, `.bss` 0x8012B490-0x8012B540 and the `.sbss`
+  guard 0x8019740C).
+- `game/Unk7F16C7F8.cpp` (NonMatching, 19/20 VERIFIED): `TUnk80195C20`, the
+  projectile manager (0x128 bytes), a `TSingleton<TUnk80195C20>` (the
+  constructor stores the singleton before the vtable; the destructor clears
+  it last), so `lbl_80195C20` is now `_t10TSingleton1Z12TUnk80195C20.ms_pSingleton`.
+  Members: `T2DList<AProjectile> m_aFree[32]` at 4, the active list at
+  0x104, `T2DynamicVector<AProjectile *>` at 0x10C (vtable at 0x120) and
+  the vtable at 0x124. `AddProjectiles` (fn_7F16CA38) is a 32-case switch
+  whose bodies are in the original's order 0, 2-6, 8, 9, 10, 7, 11-25, 29,
+  26, 28, 27, 1, 30, 31; it verifies as written (the cases the compare tree
+  reaches with `beq` fold the list offset, the others compute it). All 13
+  template copies verify by their mangled names. `.rodata` needs
+  `toshi/TRenderName.h` first ("" and the `[ERROR]` text) and a stripped
+  -1.0f stand-in; it is byte-identical apart from the `.sdata` padding.
+- The destructor (98 instructions, 12 differ) is the one miss: the
+  original copies the active-list node into r30 before `++it` and calls
+  `Unk06` through it, with no stack temporary. `it++` gives the right
+  count but stores the old iterator to the stack; `++it`, a node pointer,
+  `it = p->m_pNext` and dropping `~Iterator()` (tested, worse elsewhere)
+  don't.
+- `game/Unk7F16D8D4.cpp` (NonMatching, 2/7 VERIFIED, 2 UNVERIFIED):
+  `TUnk7F16DD94`, a frame round an axis (side, up, axis, origin), with
+  `GetAngle` (atan2 of the up and side dot products, side computed first:
+  needs the side dot in a local) and `Rotate` (fn_7F299680 round the axis
+  with w 1). The two file statics are one array `s_aFrames[2]` (round x and
+  round y): two separate objects give each its own `lis`. The constructor's
+  axis table is a function-local static built after the axis choice; it
+  differs in register allocation (the original never keeps the locals'
+  addresses in registers when copying them into the members).
+- Both steering helpers differ only in their four angle-wrap loops (the
+  rest of `Unk7F16DA10` lines up once the direction is the single
+  expression `a_rTarget - a_rPos - a_rVelocity * 0.2f`, which gives the
+  original's temporaries and frame): the original tests `cror un,eq,lt; bso`
+  at the loop top and `bgt` at the bottom. `while (x > PI)` gives `ble` at
+  the top; `while (!(x <= PI))` gives the top but `cror; bns` at the bottom;
+  `if (!(x <= PI)) do ... while (x > PI)` gives both tests but reloads PI and
+  changes the registers. Same open problem as Unk7F1E2370 in
+  docs/prodg_notes.md.
+

@@ -3,9 +3,9 @@
 
 #include "toshi/Defines.h"
 
-// Placeholder for the object that owns the projectile allocated by
-// fn_7F16D5C4 (its unit is still the original's code). Only the members read
-// by the projectiles are here; its function keeps its address's name.
+// Placeholder for the object that owns a projectile handed out by the
+// projectile manager (TUnk80195C20::Unk7F16D5C4). Only the members read by
+// the projectiles are here.
 class ANTWorldEntity;
 class TUnk7F16D5C4 {
 public:

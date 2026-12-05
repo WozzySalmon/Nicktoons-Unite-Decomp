@@ -1,14 +1,16 @@
 #ifndef GAME_TUNK80195C20_H
 #define GAME_TUNK80195C20_H
 
-// Placeholder for the projectile manager (its own unit is still the
-// original's code, so its other functions keep their addresses' names).
-// AProjectile's Unk06 hands completed projectiles back to it.
+// The projectile manager. AProjectile's Unk06 hands completed projectiles
+// back to it.
 
 #include "toshi/Defines.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
 #include "game/TUnk7F16D5C4.h"
+#include "toshi/T2DList.h"
+#include "toshi/T2DynamicVector.h"
+#include "toshi/TSingleton.h"
 
 class AProjectile;
 
@@ -44,14 +46,28 @@ public:
 
 };
 
-class TUnk80195C20 {
+// The projectile manager (0x128 bytes, vtable lbl_80089F78), in .vmtext
+// 0x7F16C7F8-0x7F16D8D4 (src/game/Unk7F16C7F8.cpp). The constructor makes a
+// pool of each of the 32 projectile types; Unk7F16D5C4 moves one from its
+// type's free list to the active list, and a projectile that has finished
+// goes into m_oFinished (Unk7F16D650) until the next update puts it back.
+class TUnk80195C20 : public TSingleton<TUnk80195C20> {
 public:
-    void Unk7F16D650(AProjectile *a_pProjectile) __asm__("fn_7F16D650");
-    void Unk7F16D41C(TFLOAT a_fDeltaTime) __asm__("fn_7F16D41C");
-    TUnk7F16D7CC *Unk7F16D5C4(TINT a_iValue, const TVector4 &a_rPos, const TVector4 &a_rDirection)
-        __asm__("fn_7F16D5C4");
+    enum { NUM_TYPES = 32 };
 
-    static TUnk80195C20 *ms_pSingleton __asm__("lbl_80195C20");
+    TUnk80195C20(const TINT *a_piCounts);
+    virtual ~TUnk80195C20();
+
+    // Adds a_iCount new projectiles of type a_iType to its free list.
+    void AddProjectiles(TINT a_iType, TINT a_iCount);
+    void Unk7F16D41C(TFLOAT a_fDeltaTime);
+    void Unk7F16D528();
+    TUnk7F16D7CC *Unk7F16D5C4(TINT a_iType, const TVector4 &a_rPos, const TVector4 &a_rDirection);
+    void Unk7F16D650(AProjectile *a_pProjectile);
+
+    T2DList<AProjectile> m_aFree[NUM_TYPES];   // 0x4
+    T2DList<AProjectile> m_oActive;            // 0x104
+    T2DynamicVector<AProjectile *> m_oFinished; // 0x10C
 };
 
 #endif

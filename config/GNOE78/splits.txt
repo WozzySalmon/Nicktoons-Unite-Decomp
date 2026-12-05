@@ -2255,8 +2255,16 @@ game/AProjectile.cpp:
 	.bss        start:0x8012B460 end:0x8012B490
 
 game/Unk7F16C7F8.cpp:
-	.vmtext     start:0x7F16C7F8 end:0x7F16E12C
+	.vmtext     start:0x7F16C7F8 end:0x7F16D8D4
+	.rodata     start:0x80089F28 end:0x80089FA8
+	.sdata      start:0x80195C20 end:0x80195C28
+
+game/Unk7F16D8D4.cpp:
+	.vmtext     start:0x7F16D8D4 end:0x7F16E12C
 	.ctors      start:0x7F314DBC end:0x7F314DC0
+	.rodata     start:0x80089FA8 end:0x80089FD8
+	.bss        start:0x8012B490 end:0x8012B540
+	.sbss       start:0x8019740C end:0x80197410
 
 game/AProjectileCrockerPowerDrain.cpp:
 	.vmtext     start:0x7F16E12C end:0x7F16F954

@@ -98,7 +98,6 @@ void Unk7F05C25C(TRef<AModelInstance> *a_pRef, TINT a_iBone, TMatrix44 &a_rMatri
 void Unk7F079918(ANTWorldEntity *, TINT) __asm__("fn_7F079918");
 TObject *Unk7F063110(TUnk801958E8 *, TVector4 *, const TVector4 *, const TVector4 *, const TFLOAT &,
     void *, void *, void *, void *, TFLOAT, TINT, TINT, TINT, TINT) __asm__("fn_7F063110");
-TUnk7F16D7CC *Unk7F16D5C4(TUnk80195C20 *, TINT, const TVector4 &, const TVector4 &) __asm__("fn_7F16D5C4");
 void Unk7F083FF4(void *a_pAnim, TFLOAT a_fTime) __asm__("Unk7F083FF4__22ANTWorldEntityAnimatedRC9TMatrix44");
 // AEnemyBehaviour slot 153 and AAIBehaviour slot 27 read an argument that
 // their shared declarations lack; the address-named declarations are for the
@@ -450,7 +449,7 @@ void ASyndicateGrunt::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_p
         vDirection.Multiply(-2.0f);
         vDirection.Multiply(3.5f);
         Unk7F0C9E34();
-        m_pUnk420 = Unk7F16D5C4(TUnk80195C20::ms_pSingleton, 0, oTransform.AsBasisVector4(BASISVECTOR_RIGHT), vDirection);
+        m_pUnk420 = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0, oTransform.AsBasisVector4(BASISVECTOR_RIGHT), vDirection);
         if (m_pUnk420 != TNULL) {
             m_fUnk41C = 0.0f;
             m_pUnk420->m_pUnk40 = pEntity;

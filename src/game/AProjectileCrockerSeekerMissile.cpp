@@ -10,6 +10,7 @@
 #include "game/APlayerEntity.h"
 #include "game/TUnk801958E8.h"
 #include "game/TUnk7F063540.h"
+#include "game/TUnk7F16DD94.h"
 
 // Pooled names (a TPString8Initialiser table fills them in).
 extern TPString8 lbl_80196EF4;
@@ -19,14 +20,6 @@ extern TPString8 lbl_80196F04;
 
 extern TINT lbl_80198068 __asm__("lbl_80198068");
 extern const TFLOAT lbl_801984F0;
-
-// The two distance helpers in game/Unk7F16C7F8.cpp. The first ignores its
-// last two vector arguments; the caller still passes them.
-void Unk7F16D8D4(TFLOAT *a_pOut0, TFLOAT *a_pOut1, const TVector4 &a_rUnk20,
-                 const TVector4 &a_rVector, const TVector4 &a_rUnk10) __asm__("fn_7F16D8D4");
-void Unk7F16DA10(TFLOAT *a_pOut0, TFLOAT *a_pOut1, const TVector4 &a_rUnk20,
-                 TFLOAT a_f1, TFLOAT a_f2, const TVector4 &a_rVector,
-                 const TVector4 &a_rUnk10, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F16DA10");
 
 TDEFINE_CLASS(AProjectileCrockerSeekerMissile, AProjectile, 0x10000, 16);
 
