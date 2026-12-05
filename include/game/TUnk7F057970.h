@@ -43,7 +43,7 @@ public:
     inline void FillDome(const TVector4 *a_pRow0, const TVector4 *a_pRow1, const TVector4 *a_pRow2, const TVector4 *a_pRow3);
     void Unk7F059A40() __asm__("fn_7F059A40");
     void Unk7F05949C() __asm__("fn_7F05949C");
-    void Unk7F059058(const TMatrix44 *a_pTarget0, const TMatrix44 *a_pTarget1, TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F059058");
+    void Unk7F059058(TFLOAT a_fTime, const TMatrix44 *a_pTarget0, const TMatrix44 *a_pTarget1, TINT a_iState) __asm__("fn_7F059058");
     void Init(const TCHAR *a_szPath) __asm__("fn_7F057E34");
 
     TINT m_iUnk00; // the number of resources in m_ppUnk120

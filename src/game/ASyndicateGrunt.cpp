@@ -492,8 +492,8 @@ void ASyndicateGrunt::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
         return;
     if (a_iState != 3 && a_iState != 0x81 && a_iState != 0xB
         && a_iState != 0xC && a_iState != 0xD) {
-        m_oComponents.m_pMotor->Unk7F0BAC08(1);
-        m_oComponents.m_pMotor->Unk7F0BAC10(1);
+        m_oComponents.m_pMotor->Unk7F0BB174(1);
+        m_oComponents.m_pMotor->Unk43(1);
     }
     AEnemy::Unk7F084810(a_iState, a_fTime);
 }
@@ -604,15 +604,15 @@ void ASyndicateGrunt::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_p
         if (pEntity->m_iUnk2B4 == 1) {
             m_oComponents.m_pMotor->Unk7F0BABF8(0);
             if (pEntity->m_pAnimD0->m_oUnk18.Unk7F024BC8() == 0) {
-                m_oComponents.m_pMotor->Unk7F0BAC08(2);
+                m_oComponents.m_pMotor->Unk43(2);
             }
         }
     } else if (pName == s_strBombRelease.m_oString.m_pPtr) {
         ((AAnimatableObject *)a_pBreakpoint)->PlayAnimation(s_strGruntBomb.m_oString);
         m_oComponents.m_pMotor->Unk7F0B94C8();
     } else if (pName == s_strGruntBomb.m_oString.m_pPtr) {
-        m_oComponents.m_pMotor->Unk7F0BAC08(1);
-        m_oComponents.m_pMotor->Unk7F0BAC10(1);
+        m_oComponents.m_pMotor->Unk7F0BB174(1);
+        m_oComponents.m_pMotor->Unk43(1);
         m_oComponents.m_pMotor->Unk7F0B94C8();
         if (Unk7F084688() == 0) {
             if (pEntity->m_iUnk2B4 != 1)
@@ -622,7 +622,7 @@ void ASyndicateGrunt::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_p
         }
     } else if (pName == s_strSpark.m_oString.m_pPtr) {
         if (Unk7F084624() != 0xC && Unk7F084624() != 0xD) {
-            m_oComponents.m_pMotor->Unk7F0BAC10(1);
+            m_oComponents.m_pMotor->Unk7F0BB174(1);
             if (Unk7F084688() == 0) {
                 if (pEntity->m_iUnk2B4 != 0)
                     Unk7F084810(2, -1.0f);

@@ -21,9 +21,8 @@ public:
     virtual void Unk7F0BAC28() __asm__("fn_7F0BAC28");
     virtual void Unk7F0BAC34() __asm__("fn_7F0BAC34");
     virtual void Unk7F0BAC3C(TINT a_iUnk) __asm__("fn_7F0BAC3C");
-    virtual void Unk7F0BAC00(TFLOAT a_fValue) __asm__("fn_7F0BAC00");
-    virtual void Unk7F0BAC08(TINT a_iUnk) __asm__("fn_7F0BAC08");
-    virtual void Unk7F0BAC10(TINT a_iUnk) __asm__("fn_7F0BAC10");
+    // fn_7F0BAC00, fn_7F0BAC08 and fn_7F0BAC10 are AMotorComponent's Unk42,
+    // Unk43 and Unk7F0BB174 (slots 0x150, 0x158, 0x160): call them by those.
 
     TUINT8 m_aUnk18[0xC]; // 0x18..0x23
     TINT m_iUnk24;        // 0x24
