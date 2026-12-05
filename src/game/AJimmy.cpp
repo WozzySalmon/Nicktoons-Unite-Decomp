@@ -64,19 +64,10 @@ TBOOL Unk7F074A60(TINT a_iIndex);
 
 TUnk7F0958F0::TUnk7F0958F0()
 {
-    Entry *pEntry = m_aEntries;
-    for (TINT i = 0; i < 4; i++, pEntry++) {
-        pEntry->m_vUnk00 = TVector4::VEC_ZERO;
-        pEntry->m_fUnk10 = 0.0f;
-        pEntry->m_iUnk14 = 0;
-    }
-
     TVector4 vDirection = TVector4::VEC_POSX;
     TFLOAT fAngle = lbl_801984C8 * 0.33333334f;
-    for (Entry *pSet = m_aEntries; pSet <= &m_aEntries[3]; pSet++) {
-        TVector4 vOut;
-        vOut.Multiply(vDirection, 1.0f);
-        pSet->m_vUnk00 = vOut;
+    for (TINT i = 0; i < 4; i++) {
+        m_aEntries[i].m_vUnk00 = vDirection * 1.0f;
         vDirection.RotateY(fAngle);
         vDirection.Normalise();
     }
@@ -89,24 +80,22 @@ TUnk7F0958F0::~TUnk7F0958F0()
 TINT TUnk7F0958F0::Unk7F095A74(TVector4 *a_pOut, TINT a_iIndex, TINT a_iState, TFLOAT a_fValue)
 {
     Entry *pEntry = &m_aEntries[a_iIndex];
-    TINT iResult;
     if (pEntry->m_fUnk10 <= 0.0f || a_iState == pEntry->m_iUnk14) {
         pEntry->m_fUnk10 = a_fValue;
-        iResult = a_iIndex;
-    } else {
-        pEntry = m_aEntries;
-        iResult = 0;
-        for (TINT i = 4; i != 0; i--, pEntry++, iResult++) {
-            if (pEntry->m_fUnk10 <= 0.0f)
-                break;
-        }
-        if (iResult == 4)
-            return -1;
-        pEntry->m_fUnk10 = a_fValue;
+        pEntry->m_iUnk14 = a_iState;
+        *a_pOut = pEntry->m_vUnk00;
+        return a_iIndex;
     }
-    pEntry->m_iUnk14 = a_iState;
-    *a_pOut = pEntry->m_vUnk00;
-    return iResult;
+    for (TINT i = 0; i < 4; i++) {
+        Entry &rEntry = m_aEntries[i];
+        if (rEntry.m_fUnk10 <= 0.0f) {
+            rEntry.m_fUnk10 = a_fValue;
+            rEntry.m_iUnk14 = a_iState;
+            *a_pOut = rEntry.m_vUnk00;
+            return i;
+        }
+    }
+    return -1;
 }
 
 TUnk7F0958F0::Entry *TUnk7F0958F0::Unk7F095B20(TINT a_iIndex)

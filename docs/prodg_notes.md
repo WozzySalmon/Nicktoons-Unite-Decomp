@@ -1354,3 +1354,14 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   of such a helper is also loaded at the inline's entry and kept in an
   `f` register across the calls, instead of right before its use. (AJimmy's
   move helpers `Unk7F098020` and `Unk7F0983E8`.)
+- **A reference local in a loop keeps a separate pointer induction
+  variable:** in `for (i = 0; i < 4; i++) { Entry &rEntry = m_aEntries[i];
+  if (rEntry.f <= 0) { ...; return i; } }` GCC's loop pass keeps the entry
+  pointer and `i * sizeof(Entry)` as two registers, each stepped by `addi`.
+  Writing `pEntry = &m_aEntries[i];` (or using `m_aEntries[i]` directly)
+  instead computes the pointer with `add rP, rThis, rOffset` in each pass.
+  (`TUnk7F0958F0::Unk7F095A74` in game/AJimmy.cpp.)
+- **A zeroing loop before a constructor's body can be the array's element
+  constructor:** a loop over a member array that runs before the body
+  (interleaved with the vtable store) comes from the element type's own
+  constructor, not from code in the body.

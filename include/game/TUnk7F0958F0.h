@@ -10,6 +10,8 @@
 class TUnk7F0958F0 {
 public:
     struct Entry {
+        Entry() : m_vUnk00(TVector4::VEC_ZERO), m_fUnk10(0.0f), m_iUnk14(0) {}
+
         TVector4 m_vUnk00;  // 0x00
         TFLOAT m_fUnk10;    // 0x10
         TINT m_iUnk14;      // 0x14

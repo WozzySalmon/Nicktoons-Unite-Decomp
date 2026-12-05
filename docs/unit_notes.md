@@ -14780,3 +14780,10 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     `((AAnimatableObject *)a_pBreakpoint)->Unk7F020E64(shrinker_OVERLOAD)`),
     and `shrinker_FIRE` calls the shrink gun's slot 6 with a null vector
     reference (the gun ignores it).
+  - The holder `TUnk7F0958F0` now matches: its entries' zeroing loop is
+    `Entry`'s own constructor (array construction, run before the
+    constructor body), and the body's loop is index-based (`for (i = 0;
+    i < 4; i++)`, giving the signed `cmpw` on the strength-reduced
+    pointer) with `vDirection * 1.0f` returned by value. `Unk7F095A74`
+    repeats the claim code in both paths (cross-jumped in the original)
+    and its loop needs `Entry &rEntry = m_aEntries[i];`.
