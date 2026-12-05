@@ -561,9 +561,13 @@ TBOOL APropBomb::Unk7F0846A4(ANTWorldEntity *)
 
 TBOOL APropBomb::Unk7F127424() const
 {
-    if (m_iUnk254 > 8)
-        return TFALSE;
-    return (m_iUnk254 >= 6) ? TTRUE : TFALSE;
+    switch (m_iUnk254) {
+    case 6:
+    case 7:
+    case 8:
+        return TTRUE;
+    }
+    return TFALSE;
 }
 
 TVector4 APropBomb::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)

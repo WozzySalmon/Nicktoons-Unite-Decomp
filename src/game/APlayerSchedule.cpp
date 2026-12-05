@@ -82,8 +82,11 @@ APlayerSchedule::APlayerSchedule()
 
 void APlayerSchedule::Unk7F1C0B78(TINT a_iUnk)
 {
+    // A local, not a literal: the original compares >= 0x11 (cmpwi 0x11;
+    // blt), which GCC would fold into > 0x10 for a literal.
+    TINT iFirst = 0x11;
     if (a_iUnk <= 0x15) {
-        if (a_iUnk >= 0x11)
+        if (a_iUnk >= iFirst)
             (static_cast<ANTWorldEntity *>(m_pUnk0C))->Unk7F084810(2, -1.0f);
     }
     AAISchedule::Unk7F1C0B78(a_iUnk);
