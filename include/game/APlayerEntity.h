@@ -196,9 +196,9 @@ public:
     virtual void Unk7F0A428C() __asm__("fn_7F0A428C"); // slot 186
     virtual void Unk7F0A433C(TINT a_iUnk, TFLOAT a_fUnk); // slot 187: reads r4 and f1
     virtual void Unk7F0A7704(); // slot 188
-    virtual void Unk7F0A4400(const TVector4 *a_pPos, const TVector4 *a_pDir) __asm__("fn_7F0A4400"); // slot 189: tests r5 for null; ATimmy passes two vectors
+    virtual void Unk7F0A4400(const TVector4 *a_pPosition, const TVector4 *a_pDirection); // slot 189: walk to a position
     virtual void Unk7F0A46B0(TFLOAT a_fDeltaTime); // slot 190
-    virtual void Unk7F0A4940() __asm__("fn_7F0A4940"); // slot 191
+    virtual void Unk7F0A4940(); // slot 191: ends the walk
     virtual TBOOL Unk7F0A7708(); // slot 192
     virtual void Unk7F0A7710(TINT); // slot 193
     virtual AWeapon *Unk7F0A7714(); // slot 194: returns m_pUnk444

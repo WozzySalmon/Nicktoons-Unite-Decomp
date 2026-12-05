@@ -14869,3 +14869,9 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   -0.1f)`. 0x3EC is now `m_iUnk3EC` and `TVector4 m_vUnk3F0` (w -1 means
   no direction). Both slots' navigator and ground-motor lookups are
   `FindComponent<...>()`.
+- `game/APlayerEntity.cpp`: slot 189 (`Unk7F0A4400`, walk to a position
+  under AI control) and slot 191 (`Unk7F0A4940`, end the walk) verify.
+  Slot 189 reads the navigator through `m_oComponents.GetNavigator()` (the
+  original keeps `&m_oComponents` in a register; direct `m_pNavigator`
+  reads don't), stores `m_iUnk400` before `m_iUnk404` in the source to get
+  0x404 first, and calls the ground motor's slot 51 (`Unk7F0BAC6C(1)`).

@@ -863,6 +863,48 @@ void APlayerEntity::Unk7F07F678(TINT a_iUnk)
     Unk7F0A5660()->Unk7F1ED4CC(a_iUnk);
 }
 
+// Slot 189: walks the player to *a_pPosition under AI control (the input
+// component off, the navigator woken), turning to *a_pDirection at the end
+// (slot 190); slot 191 at once if the path is already done.
+void APlayerEntity::Unk7F0A4400(const TVector4 *a_pPosition, const TVector4 *a_pDirection)
+{
+    if (a_pDirection != TNULL) {
+        m_vUnk3F0 = *a_pDirection;
+    } else {
+        m_vUnk3F0.w = -1.0f;
+    }
+    m_iUnk400 = 0;
+    m_iUnk404 = 0;
+    Unk7F082720();
+    FindComponent<AGndMotorComponent>()->Unk7F0BAC6C(1);
+    FindComponent<APlayerInputComponent>()->SetUnk10(0);
+    if (m_oComponents.GetNavigator()->m_iUnk10 == 0) {
+        m_oComponents.GetNavigator()->SetUnk10(1);
+        m_oComponents.GetNavigator()->Unk9(1.0f);
+    }
+    if (m_oComponents.GetNavigator()->Unk7F1BD1FC(*a_pPosition, TNULL, TNULL, 0.01f) == 1) {
+        Unk7F0A4940();
+        m_iUnk404 = 0;
+    } else {
+        Unk7F084810(1, -1.0f);
+    }
+}
+
+// Slot 191: ends a walk started by slot 189 and gives the player back
+// control (0x404: the goal was reached).
+void APlayerEntity::Unk7F0A4940()
+{
+    Unk7F084810(2, -1.0f);
+    m_iUnk400 = 1;
+    m_iUnk404 = FindComponent<AAINavigator>()->GetResult() == AAINavigator::RESULT_Reached;
+    FindComponent<APlayerInputComponent>()->Unk7F0BBC78();
+    FindComponent<APlayerInputComponent>()->Unk7F0BBC9C();
+    FindComponent<APlayerInputComponent>()->SetUnk10(1);
+    FindComponent<AGndMotorComponent>()->Unk25(Unk7F084050());
+    FindComponent<AGndMotorComponent>()->Unk7F0BAC6C(0);
+    FindComponent<AAINavigator>()->SetUnk10(0);
+}
+
 // Slot 190: once the navigator has finished (state 2), turns the player to
 // the direction at 0x3F0 through the motor (more than 0.1 off), or sets the
 // ground motor's facing and calls slot 191; a failed path calls slot 191.
