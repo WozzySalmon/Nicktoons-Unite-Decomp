@@ -57,9 +57,9 @@ public:
     // 0xB8: the vtable pointer
 
     // Stores its float on the model and sets a bit in its flags (fn_7F05C5A0).
-    void Unk7F05C5A0(TFLOAT a_fUnk) __asm__("fn_7F05C5A0");
+    void Unk7F05C5A0(TFLOAT a_fUnk);
     // Reads a float property from the model (AProjectileAirBlastGrenade).
-    TFLOAT Unk7F05C5B8() __asm__("fn_7F05C5B8");
+    TFLOAT Unk7F05C5B8();
     // Writes the world transform from a matrix (fn_7F05BBDC).
     // Writes the world transform (the name and arguments are unknown).
     void Unk7F05BDBC(TMatrix44 &a_rMatrix) __asm__("fn_7F05BDBC");
@@ -67,63 +67,63 @@ public:
     // calls it with just the model, leaving the caller's r4 in place.
     void Unk7F05BF24() __asm__("fn_7F05BF24");
     // (fn_7F05BF24 writes the translation row into r4; the callers above leave r4 alone.)
-    void Unk7F05BFBC(TVector4 &a_rOut) __asm__("fn_7F05BFBC");
+    void Unk7F05BFBC(TVector4 &a_rOut);
     // Sets the model's transform from a matrix (AProjectileGhostRageVortex).
     // Finds a bone by name (its index, or -1).
-    TINT Unk7F05C16C(const TString8 &a_rName) __asm__("fn_7F05C16C");
+    TINT Unk7F05C16C(const TString8 &a_rName);
     // Marks its skin materials (fn_7F05D180 reads no arguments but this).
-    void Unk7F05D180() __asm__("fn_7F05D180");
+    void Unk7F05D180();
     void Unk7F05D414() __asm__("fn_7F05D414");
-    void Unk7F05D508(TFLOAT a_fUnk) __asm__("fn_7F05D508");
-    void Unk7F05D870() __asm__("fn_7F05D870");
+    void Unk7F05D508(TFLOAT a_fUnk);
+    void Unk7F05D870();
     void Unk7F05C68C() __asm__("fn_7F05C68C");
     void Unk7F05D294(TFLOAT a_fScale) __asm__("fn_7F05D294");
-    void Unk7F05D374() __asm__("fn_7F05D374");
+    void Unk7F05D374();
     void Unk7F05D5AC() __asm__("fn_7F05D5AC");
-    void Unk7F05D82C() __asm__("fn_7F05D82C");
-    void Unk7F05D900(TFLOAT a_fDeltaTime) __asm__("fn_7F05D900");
+    void Unk7F05D82C();
+    void Unk7F05D900(TFLOAT a_fDeltaTime);
     // Checks whether the model has a skin material (fn_7F05C628).
     TBOOL Unk7F05C628() __asm__("fn_7F05C628");
     void Unk7F05C808() __asm__("fn_7F05C808");
     // Writes the transform from a direction vector (APickupLife's slot 14).
-    void Unk7F05BD54(const TVector4 &a_rVec, const TVector4 &a_rDir) __asm__("fn_7F05BD54");
+    void Unk7F05BD54(const TVector4 &a_rVec, const TVector4 &a_rDir);
     // Returns 1 when the model has a hierarchy to which the scroll/alpha
     // setters apply (fn_7F05C5C4).
     TINT Unk7F05C5C4() __asm__("fn_7F05C5C4");
     void Unk7F05D2F0(const TVector4 &a_rVec) __asm__("fn_7F05D2F0");
     void Unk7F05C010(TINT a_iUnk) __asm__("fn_7F05C010");
     // Applies a vector to the model's FX state (AProjectileDebris).
-    void Unk7F05BF78(const TVector4 &a_rVec) __asm__("fn_7F05BF78");
-    void Unk7F05D0AC() __asm__("fn_7F05D0AC");
+    void Unk7F05BF78(const TVector4 &a_rVec);
+    void Unk7F05D0AC();
     // Sets the owner's transform from a matrix built with a_rMatrix.
     // fn_7F05BBAC reads the named-animation chain through this object's
     // +4, +8 and +C pointers.
-    TUnk7F05BBAC *Unk7F05BBAC() __asm__("fn_7F05BBAC");
+    TUnk7F05BBAC *Unk7F05BBAC();
     // The model's name (Toshi's name for the object at model+0x20).
-    TString8 *Unk7F05BBD0() __asm__("fn_7F05BBD0");
+    TString8 *Unk7F05BBD0();
     // Registers a callback and its argument on the model.
     void Unk7F05D948(void (*a_pCallback)(void *), void *a_pArg) __asm__("fn_7F05D948");
     // fn_7F05D9BC(a_iState, a_fTime) writes four fields at 0xA8..0xB4.
     void Unk7F05C0D0(TINT a_iUnk) __asm__("fn_7F05C0D0");
-    void Unk7F05D988() __asm__("fn_7F05D988");
-    void Unk7F05D9BC(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F05D9BC");
+    void Unk7F05D988();
+    void Unk7F05D9BC(TINT a_iState, TFLOAT a_fTime);
     void Unk7F05CA5C() __asm__("fn_7F05CA5C");
     // Called by APropLever's slot 34 through the animatable object's model.
     void Unk7F05CB24() __asm__("fn_7F05CB24");
     // Three pointers deep from 0x4: the skeleton instance. fn_7F05BBAC reads
     // one more level; ATimmyWeapon.h declares it on TUnk7F18AF44, the
     // "PowerupData" object, which may be a model instance too (open).
-    TSkeletonInstance *Unk7F05BBC0() __asm__("fn_7F05BBC0");
-    void Unk7F05BEC0(const TVector4 &a_rVec) __asm__("fn_7F05BEC0");
-    void Unk7F05D584(const TVector4 &a_rVec) __asm__("fn_7F05D584");
+    TSkeletonInstance *Unk7F05BBC0();
+    void Unk7F05BEC0(const TVector4 &a_rVec);
+    void Unk7F05D584(const TVector4 &a_rVec);
     void Unk7F05CBEC() __asm__("fn_7F05CBEC");
-    void Unk7F05D8B4() __asm__("fn_7F05D8B4");
-    void Unk7F05C990() __asm__("fn_7F05C990");
+    void Unk7F05D8B4();
+    void Unk7F05C990();
     // Sets the model's transform from a_rcTransform (r3 is the model, r4
     // the matrix, which is only read).
     void Unk7F05BBDC(const TMatrix44 &a_rcTransform) __asm__("fn_7F05BBDC");
     // Returns fn_7F05C16C()'s result; on -1 it calls fn_7F2A247C with a_rName.
-    TINT Unk7F05C1C0(const TString8 &a_rName) __asm__("fn_7F05C1C0");
+    TINT Unk7F05C1C0(const TString8 &a_rName);
     // Writes the transform of a bone into a_rMatrix (the bone index comes
     // from Unk7F05C1C0).
     void Unk7F05C214(TINT a_iBone, TMatrix44 &a_rMatrix) __asm__("fn_7F05C214");

@@ -28,27 +28,27 @@ class TUnk80195D14 {
 public:
     TBOOL Unk7F1C5B08(TInputDevice *a_pDevice) __asm__("fn_7F1C5B08");
     // Returns TTRUE when a player was told (fn_7F0A2758).
-    TBOOL Unk7F1C7358() __asm__("fn_7F1C7358");
+    TBOOL Unk7F1C7358();
     // The per-frame update (Unk7F06ADE0 calls it).
     void Unk7F1C63F8(TFLOAT a_fDeltaTime) __asm__("fn_7F1C63F8");
     TBOOL Unk7F1C653C(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F1C653C");
     void Unk7F1C7568() __asm__("fn_7F1C7568");
     // Called with a controller when a device changes (game/AControllerRemovedState.cpp).
-    void Unk7F1C5E64(TInputDeviceController *a_pController) __asm__("fn_7F1C5E64");
-    void Unk7F1C60F4(TINT a_iValue) __asm__("fn_7F1C60F4");
+    void Unk7F1C5E64(TInputDeviceController *a_pController);
+    void Unk7F1C60F4(TINT a_iValue);
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     // Walks m_apPlayers and returns the first one whose slot 81 succeeds.
-    APlayerEntity *Unk7F1C73CC() __asm__("fn_7F1C73CC");
+    APlayerEntity *Unk7F1C73CC();
     void Unk7F1C5D64(TObject *a_pObject, TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2,
                      void *a_pEntry, TINT a_iUnk3, TINT a_iIndex) __asm__("fn_7F1C5D64");
     // The character (APlayerEntity's 0x314) of the player on a controller, or 4.
-    TINT Unk7F1C6990(TINT a_iController) __asm__("fn_7F1C6990");
+    TINT Unk7F1C6990(TINT a_iController);
     // The colour of a character (the table at 0x30C).
-    TINT Unk7F1C7440(TINT a_iCharacter) __asm__("fn_7F1C7440");
+    TINT Unk7F1C7440(TINT a_iCharacter);
     // Searches the four players for a position.
     TFLOAT Unk7F1C6710(const TVector4 &a_rcPos, TINT a_iUnk) __asm__("fn_7F1C6710");
     // Returns the index of the controller in m_aiControllers (5 if absent).
-    TINT Unk7F1C69C4(void *a_pController) __asm__("fn_7F1C69C4");
+    TINT Unk7F1C69C4(void *a_pController);
     // Sets the controller of slot a_iIndex (and its two input words from the device).
     void Unk7F1C6060(TINT a_iIndex, TInputDevice *a_pDevice) __asm__("fn_7F1C6060");
     void Unk7F1C6110(TINT a_iPlayer, TINT a_iValue) __asm__("fn_7F1C6110");
@@ -56,23 +56,23 @@ public:
     // The player found near a_rPos (ACrocker aims its toy blast at it).
     APlayerEntity *Unk7F1C6644(const TVector4 &a_rPos, TINT a_iUnk) __asm__("fn_7F1C6644");
     // The number of players in play (unsigned: callers compare it with cmplwi).
-    TUINT Unk7F1C6A0C() __asm__("fn_7F1C6A0C");
+    TUINT Unk7F1C6A0C();
     APlayerEntity *Unk7F1C67D4(const TVector4 &a_rPosition, TBOOL a_bCheck81,
                                TBOOL a_bCheck45, TFLOAT a_fMaxDistance) __asm__("fn_7F1C67D4");
-    APlayerEntity *Unk7F1C6AEC(TINT a_iId) __asm__("fn_7F1C6AEC");
+    APlayerEntity *Unk7F1C6AEC(TINT a_iId);
     // True when the player of controller a_iController has a_iUnk3A0 at 0x3A0 (5 means none).
-    TBOOL Unk7F1C708C(TINT a_iController, TINT a_iUnk3A0) __asm__("fn_7F1C708C");
+    TBOOL Unk7F1C708C(TINT a_iController, TINT a_iUnk3A0);
     // Tells controller a_iController that player a_iUnk3A0 is its choice.
     void Unk7F1C6ED8(TINT a_iController, TINT a_iUnk3A0) __asm__("fn_7F1C6ED8");
-    void Unk7F1C70C4() __asm__("fn_7F1C70C4");
-    void Unk7F1C7650() __asm__("fn_7F1C7650");
+    void Unk7F1C70C4();
+    void Unk7F1C7650();
     // Sets the players that are not null (slots 0 to 3).
     void Unk7F1C5AD4(APlayerEntity *a_pUnk0, APlayerEntity *a_pUnk1, APlayerEntity *a_pUnk2,
-                     APlayerEntity *a_pUnk3) __asm__("fn_7F1C5AD4");
+                     APlayerEntity *a_pUnk3);
     void Unk7F1C5EB0(TINT a_iIndex) __asm__("fn_7F1C5EB0");
     // Gives out the first free slot of m_aiUnk2A0 (4 when there is none).
-    TINT Unk7F1C6A7C() __asm__("fn_7F1C6A7C");
-    void Unk7F1C6AD0(TINT a_iSlot) __asm__("fn_7F1C6AD0");
+    TINT Unk7F1C6A7C();
+    void Unk7F1C6AD0(TINT a_iSlot);
 
     // The player in slot a_iIndex, or TNULL past the last one (inline: its
     // index test is in AFlyThroughState::OnInsertion).

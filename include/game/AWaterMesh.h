@@ -16,11 +16,11 @@ public:
     virtual ~AWaterMesh();
 
     // Keeps the flags and the vector, then creates the mesh if Unk10 can.
-    virtual TBOOL Create(TUINT32 a_uiFlags, const TVector3 &a_rVec) __asm__("fn_7F04EB1C");
+    virtual TBOOL Create(TUINT32 a_uiFlags, const TVector3 &a_rVec);
     // Only calls Unk11.
-    virtual void Unk9() __asm__("fn_7F04EAE8");
-    virtual TBOOL Unk10() __asm__("fn_7F04ED8C");
-    virtual void Unk11() __asm__("fn_7F04ED94");
+    virtual void Unk9();
+    virtual TBOOL Unk10();
+    virtual void Unk11();
 
     TUINT32 m_uiUnk10; // 0x10
     TUINT32 m_uiFlags; // 0x14

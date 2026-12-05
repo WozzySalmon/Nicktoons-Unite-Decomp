@@ -35,7 +35,7 @@ public:
     virtual TMesh *CreateMesh(const TCHAR *a_szName) = 0;
     // Draws and clears the lines (inline: emitted after the static
     // initialiser, before the mesh's Render).
-    virtual void FlushLines() __asm__("fn_7F04CB34");
+    virtual void FlushLines();
     virtual void AddLines(const TVector3 *a_pStarts, const TVector3 *a_pEnds, const TUINT32 *a_pStartColours,
                           const TUINT32 *a_pEndColours, TINT a_iNumLines) = 0;
     virtual void AddLineDirect(const TVector3 &a_rcStart, const TVector3 &a_rcEnd, TUINT32 a_uiStartColour,
@@ -62,7 +62,7 @@ public:
     ALineMesh();
     virtual ~ALineMesh();
 
-    virtual TBOOL Render() __asm__("fn_7F04CB38");
+    virtual TBOOL Render();
 };
 
 inline TBOOL ALineMesh::Render() { return TTRUE; }

@@ -15,7 +15,7 @@ typedef TStack<TUnk7F062634Block *, 0x400> TUnk7F062634Pool;
 // them back, at most 0x80 at a time.
 class TUnk7F062758 {
 public:
-    TUnk7F062758(TINT a_iUnk00) __asm__("fn_7F062758");
+    TUnk7F062758(TINT a_iUnk00);
     ~TUnk7F062758();
 
     TUnk7F062634Block *Unk7F0627AC(TINT a_iValue) __asm__("fn_7F0627AC");
@@ -34,7 +34,7 @@ public:
     ~TUnk7F0628F4();
 
     TUnk7F062758 *Unk7F0629E0(TINT a_iUnk) __asm__("fn_7F0629E0");
-    void Unk7F062A68(TUnk7F062758 *a_pOwner) __asm__("fn_7F062A68");
+    void Unk7F062A68(TUnk7F062758 *a_pOwner);
     TStack<TUnk7F062758 *, 5> *Unk7F062AB0() __asm__("fn_7F062AB0");
     TStack<TUnk7F062758 *, 5> *Unk7F062B1C() __asm__("fn_7F062B1C");
 

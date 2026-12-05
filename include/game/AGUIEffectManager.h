@@ -34,8 +34,8 @@ public:
         T2GenericDList::Node *m_pNode;
     };
 
-    Iterator Begin() const __asm__("fn_7F0349AC");
-    Iterator End() const __asm__("fn_7F0349BC");
+    Iterator Begin() const;
+    Iterator End() const;
 
     T2GenericDList::Node m_oRoot; // 0x0
 };
@@ -55,7 +55,7 @@ public:
     virtual void OnActivate();
     virtual void OnDeactivate();
 
-    TBOOL Unk7F0348D0(TUnk7F034800Effect *a_pEffect) __asm__("fn_7F0348D0");
+    TBOOL Unk7F0348D0(TUnk7F034800Effect *a_pEffect);
 
     TUnk7F0349AC m_List; // 0x24
 };

@@ -12,14 +12,14 @@ class AParticle;
 // addresses' names.
 class TUnk7F1F8380 {
 public:
-    TUnk7F1F8380() __asm__("fn_7F1F8380");
+    TUnk7F1F8380();
     // Takes the entity and the particle and moves the particle to the entity.
-    void Unk7F1F8394(ANTWorldEntity *a_pEntity, AParticle *a_pParticle) __asm__("fn_7F1F8394");
+    void Unk7F1F8394(ANTWorldEntity *a_pEntity, AParticle *a_pParticle);
     // Lets go of both and gives the particle back.
-    void Unk7F1F8410() __asm__("fn_7F1F8410");
-    void Unk7F1F844C() __asm__("fn_7F1F844C");
-    void Unk7F1F84D8(TFLOAT a_fAlpha) __asm__("fn_7F1F84D8");
-    void Unk7F1F8520(TFLOAT a_fSize) __asm__("fn_7F1F8520");
+    void Unk7F1F8410();
+    void Unk7F1F844C();
+    void Unk7F1F84D8(TFLOAT a_fAlpha);
+    void Unk7F1F8520(TFLOAT a_fSize);
 
     TBOOL IsActive() const { return m_pEntity != TNULL; }
 

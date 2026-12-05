@@ -35,7 +35,7 @@ public:
     static TBOOL Create();
     // Closes the log and destroys the instance. Not in OpenBarnyard (its
     // LogUninitialise does both): the name is made up.
-    static void Destroy() __asm__("fn_7F2982A8");
+    static void Destroy();
 
     // Starts the engine: the memory, the kernel interface (unknown names),
     // the file manager, the string pools' holder and TUtil itself.

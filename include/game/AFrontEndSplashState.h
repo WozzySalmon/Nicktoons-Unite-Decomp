@@ -17,18 +17,18 @@ public:
     AFrontEndSplashState();
     virtual ~AFrontEndSplashState();
 
-    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent) __asm__("fn_7F008918");
-    virtual TBOOL Unk5(const TInputInterface::InputEvent *a_pInputEvent) __asm__("fn_7F008984");
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent);
+    virtual TBOOL Unk5(const TInputInterface::InputEvent *a_pInputEvent);
     // Stops the movie when a button goes down.
-    virtual void Unk4(const TInputInterface::InputEvent *a_pInputEvent) __asm__("fn_7F0089A4");
+    virtual void Unk4(const TInputInterface::InputEvent *a_pInputEvent);
     // Makes the text box.
-    virtual void OnInsertion() __asm__("fn_7F008A18");
-    virtual void OnRemoval() __asm__("fn_7F008B04");
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F008BB0");
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     // Replaces every state with the main menu.
     void Unk7F008D84() __asm__("fn_7F008D84");
-    virtual void OnActivate() __asm__("fn_7F008DDC");
-    virtual void OnDeactivate() __asm__("fn_7F008E3C");
+    virtual void OnActivate();
+    virtual void OnDeactivate();
 
     TUnk7F214FF0 *m_pText;     // 0x58
     TWCHAR m_wszText[0x40];    // 0x5C: string 0x40B

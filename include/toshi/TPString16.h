@@ -94,7 +94,7 @@ public:
     // Prints every string of the pool through TString16::Unk7F29FDE4 (a debug
     // dump; Remove calls it when a string isn't in the pool). The name is
     // unknown.
-    void Unk7F29DE40() __asm__("fn_7F29DE40");
+    void Unk7F29DE40();
 
     T2Allocator *m_pAllocator; // 0x0
     Map m_oMap;                // 0x4

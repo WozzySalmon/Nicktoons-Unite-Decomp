@@ -21,7 +21,7 @@
 // slots without a body here are pure virtual).
 class TUnk7F221854 {
 public:
-    TUnk7F221854() __asm__("fn_7F221854");
+    TUnk7F221854() __asm__("__12TUnk7F221854");
     virtual ~TUnk7F221854();
 
     virtual TINT Unk1(TINT a_iUnk) __asm__("Unk7F2220B4__12TUnk7F221854i");           // slot 1: a_iUnk * 4
@@ -46,7 +46,7 @@ public:
 
     // Tests the sphere of radius a_fRadius round a_pvPosition against the
     // camera's frustum planes.
-    TBOOL Unk7F222040(TFLOAT a_fRadius, const TVector4 *a_pvPosition) __asm__("fn_7F222040");
+    TBOOL Unk7F222040(TFLOAT a_fRadius, const TVector4 *a_pvPosition) __asm__("IsVisible__12TUnk7F221854PC8TVector4f");
 
     // Texture coordinates of frame a_uiFrame of a sprite sheet laid out as
     // a_iLayout, into four corners (TUnk7F221854.h declares it too).
@@ -94,8 +94,8 @@ public:
 
     virtual void SetCapacity(TINT a_iCount);              // slot 5
     virtual TBOOL IsVisible();                            // slot 8
-    virtual void Unk11() __asm__("fn_7F226908");          // slot 11
-    virtual void Unk12() __asm__("fn_7F227158");          // slot 12
+    virtual void Unk11();          // slot 11
+    virtual void Unk12();          // slot 12
     virtual TBOOL Unk13(TFLOAT a_fDelta) __asm__("fn_7F228200"); // slot 13
     virtual TBOOL IsType(const TString8 &a_rName);        // slot 15
     virtual TUnk7F221854 *Create();                       // slot 16

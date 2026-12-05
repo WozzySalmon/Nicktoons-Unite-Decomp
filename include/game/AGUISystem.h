@@ -38,25 +38,25 @@ public:
     virtual ~AGUISystem();
 
     TBOOL Init() __asm__("fn_7F035F98");
-    void Destroy() __asm__("fn_7F0363EC");
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F03658C");
+    void Destroy();
+    void Update(TFLOAT a_fDeltaTime);
     // Gives a button press to the screen; tells if it was used when the
     // screen is not the top input manager.
-    TBOOL OnButtonPress(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F0365DC");
-    void Shutdown() __asm__("fn_7F0366D4");
+    TBOOL OnButtonPress(const TInputInterface::InputEvent *a_pEvent);
+    void Shutdown();
     // Shows a dialog on the screen (and gives it the focus), and hides it.
-    void ShowDialog(TGUIWidget *a_pDialog, TBOOL a_bFocus) __asm__("fn_7F0366D8");
-    void HideDialog(TGUIWidget *a_pDialog) __asm__("fn_7F036738");
+    void ShowDialog(TGUIWidget *a_pDialog, TBOOL a_bFocus);
+    void HideDialog(TGUIWidget *a_pDialog);
     // OpenBarnyard's AGameState::HUDParams::Apply calls it.
-    void ApplyHUDParams() __asm__("fn_7F03682C");
+    void ApplyHUDParams();
 
     // The listeners' callbacks.
-    static TBOOL OnManagerMessage(void *a_pCaller, void *a_pOwner, void *a_pData) __asm__("fn_7F036668");
-    static TBOOL OnFocusChange(void *a_pCaller, void *a_pOwner, void *a_pData) __asm__("fn_7F036778");
-    static TBOOL OnScreenPaint(void *a_pCaller, void *a_pOwner, void *a_pData) __asm__("fn_7F036780");
+    static TBOOL OnManagerMessage(void *a_pCaller, void *a_pOwner, void *a_pData);
+    static TBOOL OnFocusChange(void *a_pCaller, void *a_pOwner, void *a_pData);
+    static TBOOL OnScreenPaint(void *a_pCaller, void *a_pOwner, void *a_pData);
     // The GUI elements' visibility hook: an element shows when one of its
     // bits at 0x44 is set in m_uiVisibleMask.
-    static TBOOL IsElementVisible(TUnkGUIElement *a_pElement) __asm__("fn_7F036864");
+    static TBOOL IsElementVisible(TUnkGUIElement *a_pElement);
 
     TGUIScreen *m_pScreen;                      // 0x4
     TINT m_iUnk8;                               // 0x8

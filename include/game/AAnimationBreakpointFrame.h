@@ -13,8 +13,8 @@ class AAnimationBreakpointFrame : public AAnimationBreakpoint {
 public:
     AAnimationBreakpointFrame();
 
-    virtual TBOOL Create(const PProperties *a_pProperties) __asm__("fn_7F0260F0");
-    virtual void Execute(AAnimatableObject *a_pObject, TFLOAT a_fTime) __asm__("fn_7F026138");
+    virtual TBOOL Create(const PProperties *a_pProperties);
+    virtual void Execute(AAnimatableObject *a_pObject, TFLOAT a_fTime);
 
     TPString8 m_strName; // 0x8
 };

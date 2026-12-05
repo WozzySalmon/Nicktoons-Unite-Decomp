@@ -27,7 +27,7 @@ extern TINT lbl_80198068 __asm__("lbl_80198068");
 void *Unk7F0640D8(void *a_pUnk0, const TVector4 &a_rUnk1, const TVector4 &a_rUnk2,
                   TFLOAT *a_pfUnk3, const TVector4 &a_rUnk4, void **a_ppUnk6,
                   TINT a_iUnk7, void *a_pUnk8, TINT a_iStack9, TINT a_iStackA,
-                  TINT a_iStackB, TFLOAT a_f0, TFLOAT a_f1) __asm__("fn_7F0640D8");
+                  TINT a_iStackB, TFLOAT a_f0, TFLOAT a_f1) __asm__("Unk7F0640D8__12TUnk801958E8RC8TVector4ffPvPfT4N34iii");
 
 TDEFINE_CLASS(AProjectilePocketPoofer, AProjectile, 0x10000, 16);
 

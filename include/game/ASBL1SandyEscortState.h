@@ -41,7 +41,7 @@ class ASBL1SandyEscortState : public AMiniGameState {
     TDECLARE_CLASS();
 
 public:
-    ASBL1SandyEscortState() __asm__("fn_7F202048");
+    ASBL1SandyEscortState();
     virtual ~ASBL1SandyEscortState() {}
 
     virtual TBOOL Unk27(TFLOAT a_fDeltaTime) __asm__("fn_7F202140");

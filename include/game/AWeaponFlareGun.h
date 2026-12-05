@@ -18,7 +18,7 @@ public:
 
     // Inline: emitted after the static initialiser (fn_7F18FB78).
     TINT Unk7F18BA04() { return 0xA; }
-    void Unk7F18BA0C(TFLOAT a_fDeltaTime) __asm__("fn_7F18F8CC");
+    void Unk7F18BA0C(TFLOAT a_fDeltaTime);
     void Unk7F18B490(TBOOL a_bUnk) __asm__("fn_7F18FAA0");
     virtual void Unk7F18F8D0(const TVector4 &a_rDirection, const TVector4 *a_pOffset) __asm__("fn_7F18F8D0");
 

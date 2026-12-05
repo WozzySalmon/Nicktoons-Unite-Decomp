@@ -46,10 +46,10 @@ public:
     TGUITextureAnimation(const TGUITextureAnimation &a_rcOther) __asm__("fn_7F284A74");
     virtual ~TGUITextureAnimation();
 
-    virtual TGUITextureAnimation *Clone() const __asm__("fn_7F284BDC");
-    virtual void GetBBox(TUINT16 &a_rX, TUINT16 &a_rY, TUINT16 &a_rWidth, TUINT16 &a_rHeight, TFLOAT a_fTime) const __asm__("fn_7F284C20");
-    virtual void GetBBox(TUINT16 &a_rX, TUINT16 &a_rY, TUINT16 &a_rWidth, TUINT16 &a_rHeight, TINT a_iFrame) const __asm__("fn_7F284CFC");
-    virtual void SetBBox(TUINT16 a_uiX, TUINT16 a_uiY, TUINT16 a_uiWidth, TUINT16 a_uiHeight, TINT a_iFrame) __asm__("fn_7F284D5C");
+    virtual TGUITextureAnimation *Clone() const;
+    virtual void GetBBox(TUINT16 &a_rX, TUINT16 &a_rY, TUINT16 &a_rWidth, TUINT16 &a_rHeight, TFLOAT a_fTime) const;
+    virtual void GetBBox(TUINT16 &a_rX, TUINT16 &a_rY, TUINT16 &a_rWidth, TUINT16 &a_rHeight, TINT a_iFrame) const;
+    virtual void SetBBox(TUINT16 a_uiX, TUINT16 a_uiY, TUINT16 a_uiWidth, TUINT16 a_uiHeight, TINT a_iFrame);
 
     TFLOAT m_fFrequency;    // 0x24: duration of a frame
     TArray<Frame> m_aFrames; // 0x28

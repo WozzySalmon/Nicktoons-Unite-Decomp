@@ -14,8 +14,8 @@ public:
     APropDoorTriggerOnce();
     virtual ~APropDoorTriggerOnce();
 
-    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3) __asm__("fn_7F1414D0"); // slot 32
-    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2) __asm__("fn_7F141418"); // slot 43
+    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 };
 
 // Inline: the original emits it after the static initialiser.

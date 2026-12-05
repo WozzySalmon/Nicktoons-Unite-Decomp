@@ -21,14 +21,14 @@ class AWorldShader : public TShader, public TSingleton<AWorldShader> {
 public:
     AWorldShader();
     virtual ~AWorldShader();
-    virtual void EnableRenderEnvMap(TBOOL a_bEnable) __asm__("fn_7F04D544");
-    virtual TBOOL IsHighEndSkinning() __asm__("fn_7F04D548");
-    virtual void EnableHighEndSkinning(TBOOL a_bEnable) __asm__("fn_7F04D550");
-    virtual TBOOL IsCapableHighEndSkinning() __asm__("fn_7F04D554");
-    virtual TBOOL IsLightScattering() __asm__("fn_7F04D55C");
-    virtual void SetLightScattering(TBOOL a_bEnable) __asm__("fn_7F04D564");
-    virtual TBOOL IsAlphaBlendMaterial() __asm__("fn_7F04D568");
-    virtual void SetAlphaBlendMaterial(TBOOL a_bIsAlphaBlendMaterial) __asm__("fn_7F04D570");
+    virtual void EnableRenderEnvMap(TBOOL a_bEnable);
+    virtual TBOOL IsHighEndSkinning();
+    virtual void EnableHighEndSkinning(TBOOL a_bEnable);
+    virtual TBOOL IsCapableHighEndSkinning();
+    virtual TBOOL IsLightScattering();
+    virtual void SetLightScattering(TBOOL a_bEnable);
+    virtual TBOOL IsAlphaBlendMaterial();
+    virtual void SetAlphaBlendMaterial(TBOOL a_bIsAlphaBlendMaterial);
     virtual AWorldMaterial *CreateMaterial(const TCHAR *a_szName) = 0;
     virtual AWorldMesh *CreateMesh(const TCHAR *a_szName) = 0;
 

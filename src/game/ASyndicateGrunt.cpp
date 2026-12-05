@@ -95,9 +95,9 @@ TDEFINE_CLASS(ASyndicateGrunt, AEnemy, 0x10000, 16);
 
 // Other units' functions called here. Every callee keeps its address name.
 void Unk7F05C25C(TRef<AModelInstance> *a_pRef, TINT a_iBone, TMatrix44 &a_rMatrix) __asm__("fn_7F05C25C");
-void Unk7F079918(ANTWorldEntity *, TINT) __asm__("fn_7F079918");
+void Unk7F079918(ANTWorldEntity *, TINT) __asm__("Unk7F079918__13ANTCharEntityi");
 TObject *Unk7F063110(TUnk801958E8 *, TVector4 *, const TVector4 *, const TVector4 *, const TFLOAT &,
-    void *, void *, void *, void *, TFLOAT, TINT, TINT, TINT, TINT) __asm__("fn_7F063110");
+    void *, void *, void *, void *, TFLOAT, TINT, TINT, TINT, TINT) __asm__("Unk7F063110__12TUnk801958E8RC8TVector4N21PfP8TVector4fPiPvT8iii");
 void Unk7F083FF4(void *a_pAnim, TFLOAT a_fTime) __asm__("Unk7F083FF4__22ANTWorldEntityAnimatedRC9TMatrix44");
 // AEnemyBehaviour slot 153 and AAIBehaviour slot 27 read an argument that
 // their shared declarations lack; the address-named declarations are for the

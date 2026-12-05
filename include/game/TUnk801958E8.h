@@ -34,9 +34,9 @@ public:
         TUnk7F068444 *operator*() const { return (TUnk7F068444 *)m_pNode; }
         T2GenericDList::Node *m_pNode;
     };
-    Iterator Begin() const __asm__("fn_7F0649C8");
-    Iterator End() const __asm__("fn_7F0649D8");
-    void PushBack(TUnk7F068444 *a_pItem) __asm__("fn_7F064A08");
+    Iterator Begin() const;
+    Iterator End() const;
+    void PushBack(TUnk7F068444 *a_pItem);
 };
 
 class TUnk801958E8;
@@ -53,7 +53,7 @@ public:
     TUnk801958E8();
     virtual ~TUnk801958E8();
 
-    void Unk7F064710(TUnk7F068444 *a_pFilter) __asm__("fn_7F064710");
+    void Unk7F064710(TUnk7F068444 *a_pFilter);
     // Collects the collision objects a query box touches (the query record's
     // layout is in game/Unk7F062D44.cpp).
     void Unk7F064734(void *a_pCache, void *a_pQuery, TINT a_iUnk) __asm__("fn_7F064734");
@@ -67,11 +67,11 @@ public:
                       const TVector4 &a_rvDirection, TFLOAT *a_pfDelta,
                       TVector4 *a_pvOut, TFLOAT a_fDistance, TINT *a_piOut,
                       void *a_pIgnored, void *a_pOwner, TINT a_iFlags,
-                      TINT a_iMask, TINT a_iUnk) __asm__("fn_7F063110");
+                      TINT a_iMask, TINT a_iUnk);
     // The ray cast: the first hit, or TNULL (fn_7F063540 returns r21, set
     // from a list entry's word at 0x20 or a found record).
     TUnk7F068444 *Unk7F063540(const TVector4 &a_rStart, const TVector4 &a_rDirection, const TFLOAT &a_rDistance,
-                                        void *a_pHits, void *a_pFilter, void *a_pCallback, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5) __asm__("fn_7F063540");
+                                        void *a_pHits, void *a_pFilter, void *a_pCallback, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5);
     // The search APropTransporter::Unk7F13A280 uses before its slot-14 call.
     // AJellyFish reads the hit object's fields, so the result is a pointer.
     TUnk7F068444 *Unk7F062DA0(const TVector4 &a_rcUnk, void *a_pUnk, void *a_pUnk2,
@@ -81,16 +81,16 @@ public:
     // belongs to at 0x34, with no adjust on the returned pointer.
     TUnk7F068444 *Unk7F064424(TVector4 *a_pQuery, TFLOAT *a_pfValue, void *a_pUnk,
                                 void *a_pIgnored, void *a_pUnk2, TINT a_iUnk1, TINT a_iUnk2,
-                                TINT a_iUnk3) __asm__("fn_7F064424");
+                                TINT a_iUnk3);
     // The swept sphere test (fn_7F0640D8): the first hit, or TNULL. Called by
     // AProjectilePocketPoofer and the AI units.
     TUnk7F068444 *Unk7F0640D8(const TVector4 &a_rStart, TFLOAT a_fRadius, TFLOAT a_fExtra, void *a_pUnk,
                               TFLOAT *a_pfDistance, void *a_pUnk2, void *a_pUnk3, void *a_pFilter,
-                              void *a_pIgnored, TINT a_iMask, TINT a_iFlags, TINT a_iType) __asm__("fn_7F0640D8");
+                              void *a_pIgnored, TINT a_iMask, TINT a_iFlags, TINT a_iType);
     // The shorter ray cast (fn_7F063D0C): the first hit, or TNULL.
     TUnk7F068444 *Unk7F063D0C(const TVector4 &a_rStart, const TVector4 &a_rDirection,
                      TFLOAT &a_rDistance, void *a_pFilter, void *a_pCallback,
-                     TINT a_iFlags, TINT a_iMask, TINT a_iUnk) __asm__("fn_7F063D0C");
+                     TINT a_iFlags, TINT a_iMask, TINT a_iUnk);
     // AProjectileCleft's wider enemy search. It reads r4..r8 only; the
     // callers' r9/r10 hold leftovers of their own code, not arguments.
     TBOOL Unk7F063950(const TFLOAT &a_rDistance, void *a_pFilter,
@@ -136,7 +136,7 @@ struct TUnk7F0649List {
 struct TUnk7F063540Hits;
 struct TUnk7F063540HitsIterator {
     TUnk7F063540HitsIterator(TINT a_iIndex, TUnk7F063540Hits *a_pHits) : m_iIndex(a_iIndex), m_pHits(a_pHits) {}
-    TUnk7F063540HitsIterator(TUnk7F063540Hits *a_pHits, TINT a_iIndex) __asm__("fn_7F0675CC");
+    TUnk7F063540HitsIterator(TUnk7F063540Hits *a_pHits, TINT a_iIndex);
     TUnk7F063540HitsIterator(const TUnk7F063540HitsIterator &a_rOther) : m_iIndex(a_rOther.m_iIndex), m_pHits(a_rOther.m_pHits) {}
     TUnk7F063540HitsIterator &operator=(const TUnk7F063540HitsIterator &a_rOther)
     {
@@ -160,15 +160,15 @@ struct TUnk7F063540HitsIterator {
 };
 
 struct TUnk7F063540Hits {
-    TUnk7F063540HitsIterator Begin() __asm__("fn_7F0649E0");
-    TUnk7F063540HitsIterator End() __asm__("fn_7F0649F4");
+    TUnk7F063540HitsIterator Begin() __asm__("__20TUnk7F0649E0IteratorP14TUnk7F0649Node");
+    TUnk7F063540HitsIterator End() __asm__("__20TUnk7F0649F4IteratorP14TUnk7F0649Node");
     // Removes the record at the iterator and returns an iterator at the
     // record that followed it.
     TINT Unk7F00FCA4() __asm__("fn_7F00FCA4");
     TUnk7F0649Hit *Unk7F00FCAC() __asm__("fn_7F00FCAC");
-    TUnk7F063540HitsIterator Unk7F0675DC(const TUnk7F063540HitsIterator &a_rIterator) __asm__("fn_7F0675DC");
+    TUnk7F063540HitsIterator Unk7F0675DC(const TUnk7F063540HitsIterator &a_rIterator);
     // The record added last (fn_7F069710).
-    TUnk7F0649Hit *Unk7F069710() __asm__("fn_7F069710");
+    TUnk7F0649Hit *Unk7F069710();
     TINT m_iCount;
     TUnk7F0649Hit m_aHits[0x100];
 };
@@ -179,8 +179,8 @@ struct TUnk7F0649HitArray {
     TUnk7F0649Node m_aNodes[256];
 };
 
-void Unk7F0649E0(TUnk7F0649Iterator *a_pOut, void *a_pList) __asm__("fn_7F0649E0");
-void Unk7F0649F4(TUnk7F0649Iterator *a_pOut, void *a_pList) __asm__("fn_7F0649F4");
+void Unk7F0649E0(TUnk7F0649Iterator *a_pOut, void *a_pList) __asm__("__20TUnk7F0649E0IteratorP14TUnk7F0649Node");
+void Unk7F0649F4(TUnk7F0649Iterator *a_pOut, void *a_pList) __asm__("__20TUnk7F0649F4IteratorP14TUnk7F0649Node");
 // fn_7F18A578 passes the search's list here, AProjectileDrip passes a hit.
 TVector4 Unk7F067D3C(void *a_pUnk) __asm__("fn_7F067D3C");
 

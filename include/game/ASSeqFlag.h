@@ -19,7 +19,7 @@ public:
     virtual ~ASSeqFlag();
 
     // Clears all the flags.
-    void Clear() __asm__("fn_7F23D040");
+    void Clear();
     // Inlined into ASSeq; the copies ProDG writes with -fno-weak are
     // stripped, as in the other headers with inline members.
     void Set(TINT a_iFlag) TSTRIPPED;

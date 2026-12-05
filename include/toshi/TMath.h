@@ -40,7 +40,7 @@ inline TFLOAT Abs(TFLOAT a_fValue) { return __builtin_fabsf(a_fValue); }
 // Casts the ray from a_rcRayOrigin along a_rcRayDir against the sphere
 // around a_rcCenter: 2 and the two distances if it hits it, else 0.
 TINT RayVsCircle3D(const TVector3 &a_rcRayOrigin, const TVector3 &a_rcRayDir, const TVector3 &a_rcCenter,
-                   TFLOAT a_fRadius, TFLOAT &a_rfNear, TFLOAT &a_rfFar) __asm__("fn_7F28F5D8");
+                   TFLOAT a_fRadius, TFLOAT &a_rfNear, TFLOAT &a_rfFar) __asm__("RayVsCircle3D__5TMathRC8TVector3N21fRfT5");
 
 // TTRUE if the line from a_rcStart1 to a_rcEnd1 crosses the one from
 // a_rcStart2 to a_rcEnd2 (not parallel); a_rfT is where, along the first.
@@ -60,7 +60,7 @@ TFLOAT DistanceAlongSegment(const TVector4 &a_rcPoint, const TVector4 &a_rcStart
 // TTRUE if the segment from a_rcStart to a_rcEnd crosses the plane;
 // a_rOut is where.
 TBOOL LineIntersectsPlane3D(const TPlane &a_rcPlane, const TVector3 &a_rcStart, const TVector3 &a_rcEnd,
-                            TVector3 &a_rOut) __asm__("fn_7F28FA60");
+                            TVector3 &a_rOut) __asm__("LineIntersectsPlane3D__5TMathRC6TPlaneRC8TVector3T2R8TVector3");
 
 // a_fA + (a_fB - a_fA) * a_fT.
 TFLOAT Lerp(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fT) __asm__("fn_7F28FBDC");
@@ -90,23 +90,23 @@ void HermitePosition(TVector4 &a_rvOut, const TVector4 &a_rvStart, const TVector
                      const TVector4 &a_rvEnd, const TVector4 &a_rvEndTangent, TFLOAT a_fT) __asm__("fn_7F28FEE8");
 // The length of that curve, from 11 points on it.
 TFLOAT HermiteLength(const TVector4 &a_rvStart, const TVector4 &a_rvStartTangent, const TVector4 &a_rvEnd,
-                     const TVector4 &a_rvEndTangent) __asm__("fn_7F29015C");
+                     const TVector4 &a_rvEndTangent) __asm__("HermiteLength__5TMathRC8TVector4N31");
 
 // Casts the ray from a_rcStart along a_rcDirection against the box of half
 // size a_rcHalfSize around a_rcCentre: TTRUE if it hits it within
 // a_rfDistance (the AI network editor picks its nodes with it).
 TBOOL RayVsAABB(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, const TVector4 &a_rcCenter,
-                const TVector4 &a_rcHalfExtents, TFLOAT &a_rfDistance) __asm__("fn_7F290258");
+                const TVector4 &a_rcHalfExtents, TFLOAT &a_rfDistance) __asm__("RayVsAABB__5TMathRC8TVector4N31Rf");
 
 // TTRUE if the ray from a_rcOrigin along a_rcDirection hits the front of
 // the triangle a_ppVertices; a_rfDistance is where.
 TBOOL RayVsTriangle(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, const TVector3 *const *a_ppVertices,
-                    TFLOAT &a_rfDistance) __asm__("fn_7F2903A0");
+                    TFLOAT &a_rfDistance) __asm__("RayVsTriangle__5TMathRC8TVector4T1PCPC8TVector3Rf");
 
 // TTRUE if the two boxes overlap. If not, *a_pCenter1Inside (when given)
 // says whether the first box's centre is inside the second box.
 TBOOL AABBVsAABB(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfExtents1, const TVector4 &a_rcCenter2,
-                 const TVector4 &a_rcHalfExtents2, TBOOL *a_pCenter1Inside) __asm__("fn_7F2913C4");
+                 const TVector4 &a_rcHalfExtents2, TBOOL *a_pCenter1Inside) __asm__("AABBVsAABB__5TMathRC8TVector4N31Pi");
 // The directions (normalised) of the triangle's three edges.
 void GetSweptSegmentTriangleEdgeDirs(const TVector3 *const *a_ppVertices, TVector3 *a_pOutEdgeDirs) __asm__("fn_7F290E74");
 // The triangle's normal (counter-clockwise), normalised.

@@ -92,10 +92,10 @@ extern TPString8 lbl_80196F44 __asm__("lbl_80196F44");
 class TUnkVectorArray {
 public:
     TUnkVectorArray() : m_iCount(0) {}
-    void Clear() __asm__("fn_7F0788F4");
-    TINT GetCount() __asm__("fn_7F0788A4");
-    TINT GetCapacity() __asm__("fn_7F0788AC");
-    void Add(const TVector4 &a_rcVector) __asm__("fn_7F0788B4");
+    void Clear();
+    TINT GetCount();
+    TINT GetCapacity();
+    void Add(const TVector4 &a_rcVector);
     TVector4 &operator[](TINT a_iIndex) { TVector4 *pVectors = m_aVectors; return pVectors[a_iIndex]; }
 
     TINT m_iCount;                                       // 0x0

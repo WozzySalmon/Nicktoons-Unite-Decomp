@@ -31,7 +31,7 @@ public:
     Node *PopBack();
     // Links a_pNode in before a_pWhere. Not in OpenBarnyard; the name is
     // made up.
-    void InsertBefore(Node *a_pWhere, Node *a_pNode) __asm__("fn_7F29ADC4");
+    void InsertBefore(Node *a_pWhere, Node *a_pNode);
     Node *Erase(Node *a_pFrom, Node *a_pTo);
     void Clear();
     TUINT Size() const;

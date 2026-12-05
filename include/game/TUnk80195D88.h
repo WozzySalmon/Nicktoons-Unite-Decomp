@@ -40,9 +40,9 @@ public:
     // Takes a_pEntity's follower away and stops the effect when none is left.
     void Unk7F1F8718(ANTWorldEntity *a_pEntity) __asm__("fn_7F1F8718");
     // The first follower with no entity, or 0.
-    TUnk7F1F8380 *Unk7F1F87C4() __asm__("fn_7F1F87C4");
+    TUnk7F1F8380 *Unk7F1F87C4();
     // The follower of a_pEntity, or 0.
-    TUnk7F1F8380 *Unk7F1F8804(ANTWorldEntity *a_pEntity) __asm__("fn_7F1F8804");
+    TUnk7F1F8380 *Unk7F1F8804(ANTWorldEntity *a_pEntity);
 
     AParticleEmitter *m_pEmitter;      // 0x04: the effect's emitter, 0 when stopped
     TUnk7F1F8380 m_aoFollowers[8];     // 0x08

@@ -47,18 +47,18 @@ public:
     AWeaponGhostFist(); // fn_7F1933B4
     virtual ~AWeaponGhostFist();
 
-    virtual TINT Unk7F18BA04() __asm__("fn_7F193C3C"); // returns 0
-    virtual void Unk7F18BA0C(TFLOAT a_fDeltaTime) __asm__("fn_7F19347C");
-    virtual void Unk7F18BA1C() __asm__("fn_7F193530");
+    virtual TINT Unk7F18BA04(); // returns 0
+    virtual void Unk7F18BA0C(TFLOAT a_fDeltaTime);
+    virtual void Unk7F18BA1C();
 
     // The extra vtable slot; creates the hit and updates the weapon.
     virtual void Unk7F193680(const TVector4 &a_rVec) __asm__("fn_7F193680");
 
-    void Unk7F1934CC(const TVector4 &a_rVec, const TVector4 &a_rVec1) __asm__("fn_7F1934CC");
-    void Unk7F19358C(const TVector4 &a_rVec, const TVector4 &a_rVec1) __asm__("fn_7F19358C");
-    void Unk7F1935F0(const TVector4 &a_rVec, const TVector4 &a_rVec1, const TVector4 &a_rVec2) __asm__("fn_7F1935F0");
-    void Unk7F193B7C(TINT a_iUnk) __asm__("fn_7F193B7C");
-    void Unk7F193B9C(TINT a_iUnk) __asm__("fn_7F193B9C");
+    void Unk7F1934CC(const TVector4 &a_rVec, const TVector4 &a_rVec1);
+    void Unk7F19358C(const TVector4 &a_rVec, const TVector4 &a_rVec1);
+    void Unk7F1935F0(const TVector4 &a_rVec, const TVector4 &a_rVec1, const TVector4 &a_rVec2);
+    void Unk7F193B7C(TINT a_iUnk);
+    void Unk7F193B9C(TINT a_iUnk);
 
     TUnk7F1E52B8 m_unk10;
     TUnk7F1E52B8 m_unk20;

@@ -10,7 +10,7 @@ class AWaterMaterial : public TMaterial {
     TDECLARE_CLASS();
 
 public:
-    virtual void SetUnk50(TINT a_iUnk) __asm__("fn_7F04EAB0");
+    virtual void SetUnk50(TINT a_iUnk);
 
     TUINT8 m_aUnk48[0x8]; // 0x48
     TINT m_iUnk50;        // 0x50

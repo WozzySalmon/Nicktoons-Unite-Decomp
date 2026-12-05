@@ -33,17 +33,17 @@ public:
         TINT m_iUnk8;             // 0x8
     };
 
-    TUnk7F218EAC(TFLOAT a_fSpacing) __asm__("fn_7F218EAC");
+    TUnk7F218EAC(TFLOAT a_fSpacing);
     virtual ~TUnk7F218EAC();
 
     // Makes the elements and stacks them.
     void Unk7F219108() __asm__("fn_7F219108");
     // The value for the character a_iCharacter (0 when there is none).
     TINT Unk7F219518(TINT a_iCharacter) __asm__("fn_7F219518");
-    TFLOAT Unk7F219568(TINT a_iIndex) __asm__("fn_7F219568");
+    TFLOAT Unk7F219568(TINT a_iIndex);
     APlayerEntity *Unk7F2195C4(TINT a_iIndex) __asm__("fn_7F2195C4");
     // The first element's size.
-    void Unk7F21960C(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight) __asm__("fn_7F21960C");
+    void Unk7F21960C(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
 
     ItemList m_oItems;      // 0x4C
     TFLOAT m_fSpacing;      // 0x60

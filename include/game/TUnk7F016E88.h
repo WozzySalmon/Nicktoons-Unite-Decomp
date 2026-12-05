@@ -31,26 +31,26 @@ public:
     virtual ~TUnk7F016E88();
 
     virtual TBOOL OnAttach() __asm__("fn_7F016F84");                   // slot 6
-    virtual void OnDetach() __asm__("fn_7F017338");                    // slot 7
-    virtual TBOOL Show() __asm__("fn_7F0173F8");                       // slot 8
-    virtual void Hide() __asm__("fn_7F017418");                        // slot 9
-    virtual void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F0175A8");   // slot 10
+    virtual void OnDetach();                    // slot 7
+    virtual TBOOL Show();                       // slot 8
+    virtual void Hide();                        // slot 9
+    virtual void Update(TFLOAT a_fDeltaTime);   // slot 10
     // Slot 12 (the parent's Unk7F0181B0): shows or hides both pictures.
-    virtual void Unk7F0181B0(TINT a_iUnk) __asm__("fn_7F017438");
+    virtual void Unk7F0181B0(TINT a_iUnk);
     // Slot 13 is the parent's Unk7F019BCC.
     // Slot 14: the parent's record setter, by value.
-    virtual void Unk14(TUnk24 a_oRecord) __asm__("fn_7F0177E0");
+    virtual void Unk14(TUnk24 a_oRecord);
     // Slots 15 and 16 set the colour index of the bar and the background.
-    virtual void Unk15(TINT a_iColour) __asm__("fn_7F016F5C");
-    virtual void Unk16(TINT a_iColour) __asm__("fn_7F016F70");
+    virtual void Unk15(TINT a_iColour);
+    virtual void Unk16(TINT a_iColour);
     // Slot 17 sets the rectangle the bar sits in.
-    virtual void Unk17(const TUnk7F016E88Rect &a_rRect) __asm__("fn_7F017868");
+    virtual void Unk17(const TUnk7F016E88Rect &a_rRect);
 
     // The old name of slot 12 (AFriendEntity calls it).
     void Unk7F017438(TINT a_iUnk) TSTRIPPED;
 
     // Scales the bar to a_fFraction of its length (fn_7F017674).
-    void Unk7F017674(TFLOAT a_fFraction) __asm__("fn_7F017674");
+    void Unk7F017674(TFLOAT a_fFraction);
 
     ANTCharEntity *m_pUnk7C;     // 0x7C
     TUnk7F038C88 *m_pUnk80;      // 0x80: the bar

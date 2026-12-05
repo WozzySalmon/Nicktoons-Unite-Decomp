@@ -18,7 +18,7 @@ public:
     static void DeinitialiseStatic();
 
     // Sets the text (the game sets the strings of static arrays with it).
-    void Unk7F29F33C(const TCHAR *a_szString) __asm__("fn_7F29F33C");
+    void Unk7F29F33C(const TCHAR *a_szString);
 
     static TPString8Static *ms_pHead;
     static TPString8Static *ms_pTail;

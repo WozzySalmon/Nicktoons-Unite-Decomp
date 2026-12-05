@@ -62,10 +62,10 @@ public:
 
     // Out of line here (fn_7F29A52C, fn_7F29A560, fn_7F29A584 and
     // fn_7F29A598 in other units).
-    void Unk7F29A52C(void *a_pFirst, TINT a_iCount, TINT a_iStride) __asm__("fn_7F29A52C");
-    TINT Unk7F29A560() __asm__("fn_7F29A560");
-    void *Unk7F29A584() __asm__("fn_7F29A584");
-    void Unk7F29A598(void *a_pNode) __asm__("fn_7F29A598");
+    void Unk7F29A52C(void *a_pFirst, TINT a_iCount, TINT a_iStride) __asm__("Init__12TUnk7F29A52CPvii");
+    TINT Unk7F29A560() __asm__("Count__C12TUnk7F29A52C");
+    void *Unk7F29A584() __asm__("Pop__12TUnk7F29A52C");
+    void Unk7F29A598(void *a_pNode) __asm__("Push__12TUnk7F29A52CPv");
 };
 
 // The allocator's storage, at AEntityHash+0x40: the vptr comes from the base,

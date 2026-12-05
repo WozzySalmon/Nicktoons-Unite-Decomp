@@ -74,11 +74,11 @@ public:
 
 class TUnk7F21C30C : public TNodeList<TUnk7F21C30CNode> {
 public:
-    TUnk7F21C30C() __asm__("fn_7F21C30C");
+    TUnk7F21C30C();
     ~TUnk7F21C30C();
 
     // The particle-system object whose IsType accepts a_rName (TNULL if none).
-    TUnk7F221854 *Find(const TString8 &a_rName) __asm__("fn_7F21C698");
+    TUnk7F221854 *Find(const TString8 &a_rName);
 };
 
 TUnk7F21C30C::TUnk7F21C30C()

@@ -19,17 +19,17 @@ public:
     virtual ~AFrontEndPreLevelMovieState();
 
     // Picks the movies of level a_iLevel (one of four levels have movies).
-    void SetLevel(TINT a_iLevel) __asm__("fn_7F0080E4");
-    TBOOL HasMoreMovies() __asm__("fn_7F008128");
+    void SetLevel(TINT a_iLevel);
+    TBOOL HasMoreMovies();
 
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F008154");
-    void PlayMovie(TINT a_iIndex) __asm__("fn_7F008344");
-    virtual void OnActivate() __asm__("fn_7F00845C");
-    virtual void OnDeactivate() __asm__("fn_7F008598");
-    virtual void OnRemoval() __asm__("fn_7F0085EC");
-    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent) __asm__("fn_7F008664");
+    void PlayMovie(TINT a_iIndex);
+    virtual void OnActivate();
+    virtual void OnDeactivate();
+    virtual void OnRemoval();
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent);
     // New in this class (AFrontEndMovieState has its own); does nothing.
-    virtual void Unk26() __asm__("fn_7F008740");
+    virtual void Unk26();
 
     struct LevelMovies {
         const TCHAR **m_apszMovies;

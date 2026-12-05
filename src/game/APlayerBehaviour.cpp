@@ -88,7 +88,7 @@ TINT Unk7F077784(TINT a_iId) __asm__("fn_7F077784");
 
 
 
-TFLOAT Unk7F299154(const TVector4 &a_rVec1, const TVector4 &a_rVec2) __asm__("fn_7F299154");
+TFLOAT Unk7F299154(const TVector4 &a_rVec1, const TVector4 &a_rVec2) __asm__("Unk7F299154__C8TVector4RC8TVector4");
 
 // Globals read by this unit (sdata).
 extern TINT *lbl_80195A54 __asm__("lbl_80195A54");

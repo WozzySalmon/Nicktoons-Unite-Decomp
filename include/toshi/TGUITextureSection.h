@@ -18,26 +18,26 @@ class TGUITextureSection : public TObject, public TNodeList<TGUITextureSection>:
 public:
     TGUITextureSection();
     TGUITextureSection(TINT16 a_iTexture, const TPString8 &a_rcName, TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight,
-                       TINT a_iRotation, TBOOL a_bWrap, TBOOL a_bMirrorX, TBOOL a_bMirrorY) __asm__("fn_7F26D43C");
-    TGUITextureSection(const TGUITextureSection &a_rcOther) __asm__("fn_7F26D508");
+                       TINT a_iRotation, TBOOL a_bWrap, TBOOL a_bMirrorX, TBOOL a_bMirrorY);
+    TGUITextureSection(const TGUITextureSection &a_rcOther);
     virtual ~TGUITextureSection();
 
-    virtual TGUITextureSection *Clone() const __asm__("fn_7F26D5E0");
+    virtual TGUITextureSection *Clone() const;
     // The float version comes first in this game's vtable, as OpenBarnyard
     // notes (the int version ignores its frame argument too).
-    virtual void GetBBox(TUINT16 &a_rX, TUINT16 &a_rY, TUINT16 &a_rWidth, TUINT16 &a_rHeight, TFLOAT a_fTime) const __asm__("fn_7F26D874");
-    virtual void GetBBox(TUINT16 &a_rX, TUINT16 &a_rY, TUINT16 &a_rWidth, TUINT16 &a_rHeight, TINT a_iFrame) const __asm__("fn_7F26D898");
-    virtual void SetBBox(TUINT16 a_uiX, TUINT16 a_uiY, TUINT16 a_uiWidth, TUINT16 a_uiHeight, TINT a_iFrame) __asm__("fn_7F26D8BC");
+    virtual void GetBBox(TUINT16 &a_rX, TUINT16 &a_rY, TUINT16 &a_rWidth, TUINT16 &a_rHeight, TFLOAT a_fTime) const;
+    virtual void GetBBox(TUINT16 &a_rX, TUINT16 &a_rY, TUINT16 &a_rWidth, TUINT16 &a_rHeight, TINT a_iFrame) const;
+    virtual void SetBBox(TUINT16 a_uiX, TUINT16 a_uiY, TUINT16 a_uiWidth, TUINT16 a_uiHeight, TINT a_iFrame);
 
     void Set(TINT16 a_iTexture, const TPString8 &a_rcName, TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight,
-             TINT a_iRotation, TBOOL a_bWrap, TBOOL a_bMirrorX, TBOOL a_bMirrorY) __asm__("fn_7F26D710");
+             TINT a_iRotation, TBOOL a_bWrap, TBOOL a_bMirrorX, TBOOL a_bMirrorY);
     const TPString8 &GetName() const TSTRIPPED;
     // OpenBarnyard's accessors, inlined into TGUIElement's painting.
     TUINT16 GetWidth() const TSTRIPPED;
     TUINT16 GetHeight() const TSTRIPPED;
     TUINT32 GetRotation() const TSTRIPPED;
 
-    void Assign(const TGUITextureSection &a_rcOther) __asm__("fn_7F26D624");
+    void Assign(const TGUITextureSection &a_rcOther);
 
 protected:
     TINT16 m_iTexture; // 0x10, -1 if not set

@@ -37,7 +37,7 @@ public:
 };
 extern TUnk801956D8Local *lbl_801956D8 __asm__("_t10TSingleton1Z10AGUISystem.ms_pSingleton");
 
-void Unk7F1C70C4(TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C70C4");
+void Unk7F1C70C4(TUnk80195D14 *a_pPlayers) __asm__("Unk7F1C70C4__12TUnk80195D14");
 
 extern TUnk80195858Local *lbl_80195858;
 
@@ -65,7 +65,7 @@ public:
     TINT m_iUnk50;
 };
 extern TUnk80195C50Local *lbl_80195C50;
-TINT Unk7F06BE74(TUnk7F06BDA4World *a_pWorld, TVector4 *a_pPosition) __asm__("fn_7F06BE74");
+TINT Unk7F06BE74(TUnk7F06BDA4World *a_pWorld, TVector4 *a_pPosition) __asm__("Unk7F06BE74__12TUnk7F06A114RC8TVector4");
 
 extern TVector4 s_vUnk80126A70 __asm__("lbl_80126A70");
 extern TINT s_iGuard8019737C __asm__("lbl_8019737C");

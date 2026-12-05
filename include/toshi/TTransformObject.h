@@ -14,7 +14,7 @@ public:
     TMatrixStack() : m_iTop(0) {}
 
     TMatrix44 &Top();
-    void PushNull() __asm__("fn_7F2A79F4");
+    void PushNull();
     // Pop returns the new top matrix.
     TMatrix44 *Pop();
     // The split-screen manager resets the stack and pushes a copy of a

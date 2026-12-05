@@ -15,7 +15,7 @@
 // game/Unk7F1E3E68.cpp.
 class TUnk7F1E3E68 {
 public:
-    TUnk7F1E3E68() __asm__("fn_7F1E3E68");
+    TUnk7F1E3E68();
     ~TUnk7F1E3E68();
     // Makes the four models on first use, hides them when the ground below
     // the position can't take the ring, and starts the ring there.
@@ -24,7 +24,7 @@ public:
     // Gives the four models back.
     void Unk7F1E4D84() __asm__("fn_7F1E4D84");
     // TTRUE when all four models exist.
-    TBOOL Unk7F1E4E2C() __asm__("fn_7F1E4E2C");
+    TBOOL Unk7F1E4E2C();
     static void Unk7F1E4E6C(TFLOAT a_fDeltaTime) __asm__("fn_7F1E4E6C");
 
     TRef<AModelInstance> m_aModels[4]; // 0x00

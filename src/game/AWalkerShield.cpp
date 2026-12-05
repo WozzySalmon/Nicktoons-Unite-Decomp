@@ -14,7 +14,7 @@
 
 extern TPString8 lbl_80196E60 __asm__("lbl_80196E60");
 extern TPString8 lbl_80197034 __asm__("lbl_80197034");
-void Unk7F0246C8(TFLOAT a_fUnk) __asm__("fn_7F0246C8");
+void Unk7F0246C8(TFLOAT a_fUnk) __asm__("Unk7F0246C8__12TUnk7F02496Cf");
 
 TDEFINE_CLASS_NORUNTIME(AWalkerShield, ANTWorldEntityAnimated, 0x10000, 1);
 

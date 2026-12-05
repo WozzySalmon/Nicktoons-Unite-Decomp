@@ -19,13 +19,13 @@ public:
     // Slot 1 (fn_7F21B884): shows or hides the icon and moves it.
     virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F21B884");
     // Slot 3 (fn_7F21BEB8): draws the children.
-    virtual void Render() __asm__("fn_7F21BEB8");
+    virtual void Render();
 
     // Sets the colour of the frame (fn_7F21BED8).
-    void Unk7F21BED8(TINT a_iUnk) __asm__("fn_7F21BED8");
-    void Unk7F21B710(TFLOAT a_fAngle) __asm__("fn_7F21B710");
+    void Unk7F21BED8(TINT a_iUnk);
+    void Unk7F21B710(TFLOAT a_fAngle);
     // Shows both pictures and places the icon at the screen's edge (fn_7F21B964).
-    void Unk7F21BBC0(TFLOAT a_fDeltaTime) __asm__("fn_7F21BBC0");
+    void Unk7F21BBC0(TFLOAT a_fDeltaTime);
     void Unk7F21B964(TFLOAT a_fDeltaTime) __asm__("fn_7F21B964");
     void Unk7F21BC04(TFLOAT a_fDeltaTime) __asm__("fn_7F21BC04");
 

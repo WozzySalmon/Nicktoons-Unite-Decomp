@@ -9,11 +9,11 @@
 // reset by fn_7F1E2310.
 class TUnk7F1E2298 {
 public:
-    TUnk7F1E2298(TFLOAT a_f0, TFLOAT a_f4, TFLOAT a_f8, TFLOAT a_fC) __asm__("fn_7F1E2298");
+    TUnk7F1E2298(TFLOAT a_f0, TFLOAT a_f4, TFLOAT a_f8, TFLOAT a_fC);
 
     // Sets the four values at 0 to 0x10 (the last as 1 / a_fD), then resets.
-    void Unk7F1E22C8(TFLOAT a_f0, TFLOAT a_f4, TFLOAT a_fC, TFLOAT a_fD) __asm__("fn_7F1E22C8");
-    void Unk7F1E2310() __asm__("fn_7F1E2310");
+    void Unk7F1E22C8(TFLOAT a_f0, TFLOAT a_f4, TFLOAT a_fC, TFLOAT a_fD);
+    void Unk7F1E2310();
     void Unk7F1E2370(TFLOAT a_fDelta) __asm__("fn_7F1E2370");
 
     TFLOAT m_fUnk00;              // 0x00

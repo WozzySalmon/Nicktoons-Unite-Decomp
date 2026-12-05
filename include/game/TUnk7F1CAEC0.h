@@ -12,16 +12,16 @@
 class TUnk7F1CAEC0 {
 public:
     // a_iNumItems: the menu's entries (no menu when 0 or less).
-    TUnk7F1CAEC0(AInGameMainMenuState *a_pState, TINT a_iNumItems) __asm__("fn_7F1CAEC0");
+    TUnk7F1CAEC0(AInGameMainMenuState *a_pState, TINT a_iNumItems);
 
     // Gives the state to a_pNext and deletes this screen.
-    void SwitchTo(TUnk7F1CAEC0 *a_pNext) __asm__("fn_7F1CB21C");
+    void SwitchTo(TUnk7F1CAEC0 *a_pNext);
     // Starts (1) or stops the front end's music (fn_7F1CB490).
-    void Unk7F1CB490(TINT a_iOn) __asm__("fn_7F1CB490");
-    void Unk7F1CB594(TINT a_iOn) __asm__("fn_7F1CB594");
-    void Unk7F1CB7D0() __asm__("fn_7F1CB7D0");
+    void Unk7F1CB490(TINT a_iOn);
+    void Unk7F1CB594(TINT a_iOn);
+    void Unk7F1CB7D0();
     // Builds the menu again with a_iNumItems entries.
-    void Unk7F1CB8A8(TINT a_iNumItems) __asm__("fn_7F1CB8A8");
+    void Unk7F1CB8A8(TINT a_iNumItems);
 
     AInGameMainMenuState *m_pState; // 0x0
     TUnk7F20EFA4 *m_pMenu;          // 0x4

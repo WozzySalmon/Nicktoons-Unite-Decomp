@@ -39,7 +39,7 @@ extern TPString8 lbl_80196C60 __asm__("lbl_80196C60");
 extern TPString8 lbl_80196C5C __asm__("lbl_80196C5C");
 extern TPString8 lbl_801971EC __asm__("lbl_801971EC");
 
-void Unk7F09BD5C() __asm__("fn_7F09BD5C");
+void Unk7F09BD5C() __asm__("Unk7F08461C__13APlayerEntityi");
 TBOOL Unk7F074A30(TINT a_iIndex);
 TBOOL Unk7F074A60(TINT a_iIndex);
 /* fn_7F024B3C is TUnk7F0247A4::Unk7F024B3C, declared in TUnk7F0247A4.h. */

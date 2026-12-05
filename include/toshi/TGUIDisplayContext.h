@@ -31,9 +31,9 @@ public:
     struct ClipStack {
         ClipStack() : m_iTop(0) {}
 
-        void Push(const TGUIRectangle &a_rcRect) __asm__("fn_7F26176C");
-        void Push() __asm__("fn_7F2617AC");
-        TGUIRectangle &Pop() __asm__("fn_7F2617E4");
+        void Push(const TGUIRectangle &a_rcRect) __asm__("Push__Q218TGUIDisplayContext9ClipStackRC13TGUIRectangle");
+        void Push() __asm__("Push__Q218TGUIDisplayContext9ClipStack");
+        TGUIRectangle &Pop() __asm__("Pop__Q218TGUIDisplayContext9ClipStack");
         TGUIRectangle &Top();
 
         TINT m_iTop;                             // 0x0
@@ -50,9 +50,9 @@ public:
     friend class TGUIWidget;
     friend class AGUISystem; // sets m_fCurrentTime each frame
 
-    virtual void PushClip(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight) __asm__("fn_7F2614D8");
-    virtual void PopClip() __asm__("fn_7F261560");
-    virtual void PushRotation(TFLOAT a_fAngle) __asm__("fn_7F261584");
+    virtual void PushClip(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight);
+    virtual void PopClip();
+    virtual void PushRotation(TFLOAT a_fAngle);
     virtual void PushRotation(TFLOAT a_fAngle, TINT a_iCentreX, TINT a_iCentreY) = 0;
     virtual void PushScale(TFLOAT a_fScaleX, TFLOAT a_fScaleY) = 0;
     virtual void PopTransform() = 0;
@@ -69,7 +69,7 @@ public:
     virtual void DrawTexturePie(const TGUITextureSection *a_pTextureSection, const TGUIColour &a_rcColour, TINT a_iX, TINT a_iY, TFLOAT a_fStartAngle, TFLOAT a_fEndAngle) = 0;
     virtual void DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont *a_pFont, const TGUIColour &a_rcColour, const TWCHAR *a_wszLabel) = 0;
     virtual void DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont *a_pFont, const TGUIColour &a_rcColour, const TWCHAR *a_wszLabel, const TGUIRectangle *a_pClipRect) = 0;
-    virtual void DrawFormattedText(TGUIFormattedText &a_rText, TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight) __asm__("fn_7F261614");
+    virtual void DrawFormattedText(TGUIFormattedText &a_rText, TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight);
     virtual void Unknown_0x64() = 0;
     virtual void Imp_DrawTextureSection(const TGUITextureSection *a_pTextureSection, const TGUIColour &a_rcColour, TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TGUIAlignment a_eAlignX, TGUIAlignment a_eAlignY) = 0;
     virtual void Imp_DrawFilledRectangle(TINT a_iX1, TINT a_iY1, TINT a_iX2, TINT a_iY2, const TGUIColour &a_rcColour) = 0;

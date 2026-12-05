@@ -20,10 +20,10 @@ public:
 
 protected:
     TBOOL HasFreeObjects() const { return m_pHead != TNULL; }
-    void Initialise(UnusedObject *a_pObjects, TUINT a_uiMaxNumber, TUINT a_uiObjectSize) __asm__("fn_7F29A52C");
-    TUINT GetNumFreeObjects() const __asm__("fn_7F29A560");
-    UnusedObject *GetObject() __asm__("fn_7F29A584");
-    void ReturnObject(UnusedObject *a_pObject) __asm__("fn_7F29A598");
+    void Initialise(UnusedObject *a_pObjects, TUINT a_uiMaxNumber, TUINT a_uiObjectSize) __asm__("Init__12TUnk7F29A52CPvii");
+    TUINT GetNumFreeObjects() const __asm__("Count__C12TUnk7F29A52C");
+    UnusedObject *GetObject() __asm__("Pop__12TUnk7F29A52C");
+    void ReturnObject(UnusedObject *a_pObject) __asm__("Push__12TUnk7F29A52CPv");
 
     UnusedObject *m_pHead; // 0x4
 };

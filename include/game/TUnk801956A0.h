@@ -46,8 +46,8 @@ public:
 
     class DeviceList : public T2DList<DeviceNode> {
     public:
-        Iterator Unk7F013368() const __asm__("fn_7F013368");
-        Iterator Unk7F013378() const __asm__("fn_7F013378");
+        Iterator Unk7F013368() const __asm__("Unk7F013368__CQ212TUnk801956A010DeviceList");
+        Iterator Unk7F013378() const __asm__("Unk7F013378__CQ212TUnk801956A010DeviceList");
         void Unk7F028064(DeviceNode *a_pNode);
         TBOOL Unk7F028090() const;
         DeviceNode *Unk7F0280A4();

@@ -16,20 +16,20 @@ public:
     TUnk7F0154C0();
     virtual ~TUnk7F0154C0();
 
-    TBOOL Init() __asm__("fn_7F01551C");
-    void Shutdown() __asm__("fn_7F015524");
+    TBOOL Init();
+    void Shutdown();
     void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F0155D8");
-    bool IsReady() __asm__("fn_7F015754");
+    bool IsReady();
     // AGameState.cpp's names for the two functions that attach and detach
     // one of its message boxes.
-    TBOOL AddMessageBox(AHudElement *a_pMessageBox) __asm__("fn_7F01580C");
-    void RemoveMessageBox(AHudElement *a_pMessageBox) __asm__("fn_7F015870");
+    TBOOL AddMessageBox(AHudElement *a_pMessageBox);
+    void RemoveMessageBox(AHudElement *a_pMessageBox);
 
     // The out-of-line copies of T2DList<AHudElement>'s Begin, End and
     // PushBack (their mangled instances are named fn_ in the original).
-    static T2DList<AHudElement>::Iterator Begin(const T2DList<AHudElement> *a_pList) __asm__("fn_7F0158D4");
-    static T2DList<AHudElement>::Iterator End(const T2DList<AHudElement> *a_pList) __asm__("fn_7F0158E4");
-    static void PushBack(T2DList<AHudElement> *a_pList, AHudElement *a_pElement) __asm__("fn_7F0158EC");
+    static T2DList<AHudElement>::Iterator Begin(const T2DList<AHudElement> *a_pList);
+    static T2DList<AHudElement>::Iterator End(const T2DList<AHudElement> *a_pList);
+    static void PushBack(T2DList<AHudElement> *a_pList, AHudElement *a_pElement);
 
     T2DList<AHudElement> m_List; // 0x4
 };

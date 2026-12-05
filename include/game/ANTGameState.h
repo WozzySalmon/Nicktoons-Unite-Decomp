@@ -20,9 +20,9 @@ public:
     // Opens the in-game menu on command 6.
     virtual TBOOL Unk8(void *a_pInputEvent) __asm__("fn_7F012CAC");
     // Called with a controller (fn_7F013040 in game/Unk7F012F1C.cpp).
-    virtual TBOOL Unk25(TInputDevice *a_pDevice) __asm__("fn_7F012EBC");
+    virtual TBOOL Unk25(TInputDevice *a_pDevice);
     // TTRUE unless a_pObject is a game state.
-    virtual TBOOL Unk26(TObject *a_pObject) __asm__("fn_7F012DD4");
+    virtual TBOOL Unk26(TObject *a_pObject);
 };
 
 inline TBOOL ANTGameState::Unk25(TInputDevice *a_pDevice) { return TTRUE; }

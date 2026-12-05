@@ -22,11 +22,11 @@ class TString8;
 // models circling the owner), 4 to 11 the effects made of particles.
 class TUnk7F1F8870 : public TNodeList<TUnk7F1F8870>::TNode {
 public:
-    TUnk7F1F8870() __asm__("fn_7F1F8870");
+    TUnk7F1F8870();
     ~TUnk7F1F8870(); // fn_7F1F89A8
 
     // Starts the effect a_iType on the entity a_pUnk (the manager picks a free slot).
-    void Unk7F1F8A7C(TINT a_iType, void *a_pUnk) __asm__("fn_7F1F8A7C");
+    void Unk7F1F8A7C(TINT a_iType, void *a_pUnk);
     void Unk7F1F8D28(TFLOAT a_fValue) __asm__("fn_7F1F8D28");
     void Unk7F1F9684() __asm__("fn_7F1F9684");
     // The orbit effects: a particle effect (if a name is given) and three models.

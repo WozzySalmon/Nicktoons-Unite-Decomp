@@ -24,14 +24,14 @@ public:
     ASkinShader();
     virtual ~ASkinShader();
 
-    virtual void EnableRenderEnvMap(TBOOL a_bEnable) __asm__("fn_7F0488C4");
-    virtual TBOOL IsHighEndSkinning() __asm__("fn_7F0488C8");
-    virtual void EnableHighEndSkinning(TBOOL a_bEnable) __asm__("fn_7F0488D0");
-    virtual TBOOL IsCapableHighEndSkinning() __asm__("fn_7F0488D4");
-    virtual TBOOL IsLightScattering() __asm__("fn_7F0488DC");
-    virtual void SetLightScattering(TBOOL a_bEnable) __asm__("fn_7F0488E4");
-    virtual TBOOL IsAlphaBlendMaterial() __asm__("fn_7F0488E8");
-    virtual void SetAlphaBlendMaterial(TBOOL a_bIsAlphaBlendMaterial) __asm__("fn_7F0488F0");
+    virtual void EnableRenderEnvMap(TBOOL a_bEnable);
+    virtual TBOOL IsHighEndSkinning();
+    virtual void EnableHighEndSkinning(TBOOL a_bEnable);
+    virtual TBOOL IsCapableHighEndSkinning();
+    virtual TBOOL IsLightScattering();
+    virtual void SetLightScattering(TBOOL a_bEnable);
+    virtual TBOOL IsAlphaBlendMaterial();
+    virtual void SetAlphaBlendMaterial(TBOOL a_bIsAlphaBlendMaterial);
     virtual ASkinMaterial *CreateMaterial(const TCHAR *a_szName) = 0;
     virtual ASkinMesh *CreateMesh(const TCHAR *a_szName) = 0;
     virtual TINT AddLight(const TVector3 &a_rPosition, TFLOAT a_fIntensity) = 0;
@@ -43,11 +43,11 @@ public:
     // can't be seen.
     virtual void Unk24() = 0;
     virtual TFLOAT Unk25() = 0;
-    virtual void EnableClouds(TBOOL a_bEnabled) __asm__("fn_7F0488F4");
-    virtual TBOOL IsEnabledClouds() __asm__("fn_7F0488F8");
-    virtual TBOOL IsCapablePointLights() __asm__("fn_7F048900");
-    virtual void SetPointLights(TBOOL a_bEnabled) __asm__("fn_7F048908");
-    virtual TBOOL IsPointLightsEnabled() __asm__("fn_7F04890C");
+    virtual void EnableClouds(TBOOL a_bEnabled);
+    virtual TBOOL IsEnabledClouds();
+    virtual TBOOL IsCapablePointLights();
+    virtual void SetPointLights(TBOOL a_bEnabled);
+    virtual TBOOL IsPointLightsEnabled();
 
     TINT32 m_iSomeColour; // 0x10: 0 at first
     TINT m_iUnk14;        // 0x14: 128 at first

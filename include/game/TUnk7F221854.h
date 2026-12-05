@@ -18,7 +18,7 @@ class TString8;
 // addresses: no string or RTTI names them.
 class TUnk7F221854 {
 public:
-    TUnk7F221854() __asm__("fn_7F221854");
+    TUnk7F221854();
     virtual ~TUnk7F221854();                      // slot 1
     virtual TINT Unk7F2220B4(TINT a_iCount);      // slot 2: bytes of a_iCount values
     virtual TUINT16 GetCount();                   // slot 3
@@ -42,7 +42,7 @@ public:
 
     // Tests the sphere at a_pCentre (radius a_fRadius) against the planes of
     // the current view (lbl_80195E70).
-    TBOOL IsVisible(const TVector4 *a_pCentre, TFLOAT a_fRadius) __asm__("fn_7F222040");
+    TBOOL IsVisible(const TVector4 *a_pCentre, TFLOAT a_fRadius);
 
     // Texture coordinates of frame a_iFrame of a sprite sheet laid out as
     // a_iLayout, into four corners.

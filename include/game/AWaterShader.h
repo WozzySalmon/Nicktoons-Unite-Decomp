@@ -19,16 +19,16 @@ public:
 
     virtual TBOOL Create();
 
-    virtual TBOOL Unk11() __asm__("fn_7F04ED44");
-    virtual void Unk12() __asm__("fn_7F04ED4C");
+    virtual TBOOL Unk11();
+    virtual void Unk12();
     virtual void Unk13() = 0;
     virtual void Unk14() = 0;
     virtual void Unk15() = 0;
-    virtual void Unk16() __asm__("fn_7F04ED50");
-    virtual void Unk17() __asm__("fn_7F04ED54");
-    virtual TBOOL Unk18() __asm__("fn_7F04ED58");
-    virtual TBOOL Unk19() __asm__("fn_7F04ED60");
-    virtual void Unk20() __asm__("fn_7F04ED68");
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual TBOOL Unk18();
+    virtual TBOOL Unk19();
+    virtual void Unk20();
 
     TUINT8 m_aUnk10[0x24]; // 0x10
 };

@@ -23,7 +23,7 @@ void Unk7F0067D0(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUI
                  void *a_pUserData) __asm__("fn_7F0067D0");
 
 // The renderer's function (TRenderGCInterface's) that the singleton is used with.
-void Unk7F2BA138(TRenderInterface *a_pRenderer) __asm__("fn_7F2BA138");
+void Unk7F2BA138(TRenderInterface *a_pRenderer) __asm__("Unk7F2BA138__18TRenderGCInterface");
 
 extern TUnk7F06A114 *lbl_80195918 __asm__("lbl_80195918");
 

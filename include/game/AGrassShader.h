@@ -22,14 +22,14 @@ class AGrassShader : public TShader, public TSingleton<AGrassShader> {
 public:
     AGrassShader() TSTRIPPED;
     virtual ~AGrassShader();
-    virtual void EnableRenderEnvMap(TBOOL a_bEnable) __asm__("fn_7F04F090");
-    virtual TBOOL IsHighEndSkinning() __asm__("fn_7F04F094");
-    virtual void EnableHighEndSkinning(TBOOL a_bEnable) __asm__("fn_7F04F09C");
-    virtual TBOOL IsCapableHighEndSkinning() __asm__("fn_7F04F0A0");
-    virtual TBOOL IsLightScattering() __asm__("fn_7F04F0A8");
-    virtual void SetLightScattering(TBOOL a_bEnable) __asm__("fn_7F04F0B0");
-    virtual TBOOL IsAlphaBlendMaterial() __asm__("fn_7F04F0B4");
-    virtual void SetAlphaBlendMaterial(TBOOL a_bIsAlphaBlendMaterial) __asm__("fn_7F04F0BC");
+    virtual void EnableRenderEnvMap(TBOOL a_bEnable);
+    virtual TBOOL IsHighEndSkinning();
+    virtual void EnableHighEndSkinning(TBOOL a_bEnable);
+    virtual TBOOL IsCapableHighEndSkinning();
+    virtual TBOOL IsLightScattering();
+    virtual void SetLightScattering(TBOOL a_bEnable);
+    virtual TBOOL IsAlphaBlendMaterial();
+    virtual void SetAlphaBlendMaterial(TBOOL a_bIsAlphaBlendMaterial);
     virtual AGrassMaterial *CreateMaterial(const TCHAR *a_szName) = 0;
     virtual AGrassMesh *CreateMesh(const TCHAR *a_szName) = 0;
 

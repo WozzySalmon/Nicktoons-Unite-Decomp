@@ -33,7 +33,7 @@ public:
     static TString8 *Unk7F05B4E8(TString8 *a_pOut, const TString8 &a_rPath) __asm__("fn_7F05B4E8");
     TManagedModel *Unk7F05AFAC(TFile *a_pFile, const TString8 &a_rPath) __asm__("fn_7F05AFAC");
     TManagedModel *Unk7F05B034(const TString8 &a_rPath) __asm__("fn_7F05B034");
-    void Unk7F05AF0C() __asm__("fn_7F05AF0C");
+    void Unk7F05AF0C();
     void Unk7F05AF44() __asm__("fn_7F05AF44");
 
     TINT m_iUnk00;                     // 0x0: a running number

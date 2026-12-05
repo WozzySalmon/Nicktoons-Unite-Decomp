@@ -13,11 +13,11 @@ public:
     virtual ~TTextureResource();
     virtual TUINT GetWidth() = 0;
     virtual TUINT GetHeight() = 0;
-    virtual TBOOL Lock(void *a_pLockState) __asm__("fn_7F2A72C0");
-    virtual void Unlock() __asm__("fn_7F2A72C8");
+    virtual TBOOL Lock(void *a_pLockState);
+    virtual void Unlock();
     virtual void CreateFromT2Texture(void *a_pTexture) = 0;
     virtual TBOOL Create(const TCHAR *a_szFileName, TUINT a_eTextureFlags) = 0;
-    virtual TBOOL CreateEx(void *a_pData, TUINT a_uiDataSize, TUINT a_uiWidth, TUINT a_uiHeight, TUINT a_uiMipLevels, TUINT a_eFormat, TUINT a_uiMipMapFlags) __asm__("fn_7F2A72A0");
+    virtual TBOOL CreateEx(void *a_pData, TUINT a_uiDataSize, TUINT a_uiWidth, TUINT a_uiHeight, TUINT a_uiMipLevels, TUINT a_eFormat, TUINT a_uiMipMapFlags);
     virtual TBOOL Create(void *a_pData, TUINT a_uiDataSize, TUINT a_eTextureFlags, TUINT a_uiWidth, TUINT a_uiHeight) = 0;
 
     TUINT32 m_eAddressing;                      // 0x2C

@@ -17,11 +17,11 @@ public:
     virtual ~AParticle();
 
     // Sets the age and the lifetime back to 0.
-    void Reset() __asm__("fn_7F22C2F4");
-    void Unk7F22C33C() __asm__("fn_7F22C33C");
+    void Reset();
+    void Unk7F22C33C();
     // The alpha is the colour's low byte (0 to 255 for 0 to 1).
-    void SetAlpha(TFLOAT a_fAlpha) __asm__("fn_7F22C340");
-    TFLOAT GetAlpha() __asm__("fn_7F22C374");
+    void SetAlpha(TFLOAT a_fAlpha);
+    TFLOAT GetAlpha();
 
     TVector4 m_vUnk10;    // 0x10
     TVector4 m_vUnk20;    // 0x20

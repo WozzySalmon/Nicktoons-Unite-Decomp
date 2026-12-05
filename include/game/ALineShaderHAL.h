@@ -18,19 +18,19 @@ public:
 
     // The empty overrides are inline in the original, written out after the
     // static initialiser and this class's destructor (see below).
-    virtual void StartFlush() __asm__("fn_7F04D0E0");
-    virtual void EndFlush() __asm__("fn_7F04D0E4");
-    virtual void AddTriangle(const TVector3 *a_pVertices, TUINT32 a_uiColour) __asm__("fn_7F04D0E8");
+    virtual void StartFlush();
+    virtual void EndFlush();
+    virtual void AddTriangle(const TVector3 *a_pVertices, TUINT32 a_uiColour);
     virtual void AddLines(const TVector3 *a_pStarts, const TVector3 *a_pEnds, const TUINT32 *a_pStartColours,
-                          const TUINT32 *a_pEndColours, TINT a_iNumLines) __asm__("fn_7F04D0EC");
+                          const TUINT32 *a_pEndColours, TINT a_iNumLines);
 
-    virtual void OnDestroy() __asm__("fn_7F04CDC4");
-    virtual TBOOL Create() __asm__("fn_7F04CD94");
-    virtual void Render(void *a_pRenderPacket) __asm__("fn_7F04CDEC");
-    virtual TMaterial *CreateMaterial(const TCHAR *a_szName) __asm__("fn_7F04CDE4");
-    virtual TMesh *CreateMesh(const TCHAR *a_szName) __asm__("fn_7F04CDF0");
+    virtual void OnDestroy();
+    virtual TBOOL Create();
+    virtual void Render(void *a_pRenderPacket);
+    virtual TMaterial *CreateMaterial(const TCHAR *a_szName);
+    virtual TMesh *CreateMesh(const TCHAR *a_szName);
     virtual void AddLineDirect(const TVector3 &a_rcStart, const TVector3 &a_rcEnd, TUINT32 a_uiStartColour,
-                               TUINT32 a_uiEndColour) __asm__("fn_7F04CDF8");
+                               TUINT32 a_uiEndColour);
 };
 
 // Written in this order to match the original's function order after its

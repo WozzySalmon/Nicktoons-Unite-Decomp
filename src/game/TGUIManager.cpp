@@ -21,8 +21,8 @@
 // Two empty functions of another unit, called first by InitialiseClass and
 // last by DeinitialiseClass (OpenBarnyard initialises TGUIFunction's classes
 // there).
-void Unk7F27AE28() __asm__("fn_7F27AE28");
-void Unk7F27AE2C() __asm__("fn_7F27AE2C");
+void Unk7F27AE28() __asm__("InitialiseStatic__11TGUIElement");
+void Unk7F27AE2C() __asm__("DeinitialiseStatic__11TGUIElement");
 
 TClass *TGUIManager::GetClass() const { return &ms_oClass; }
 TObject *TGUIManager::CreateTObject() { return new TGUIManager(); }

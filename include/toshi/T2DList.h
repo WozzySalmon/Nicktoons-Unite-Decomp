@@ -16,9 +16,9 @@ public:
 
         TBOOL IsLinked() const { return m_pNext != this; }
 
-        void InsertBefore(Node *a_pInsertBefore) __asm__("fn_7F299E00");
-        void InsertAfter(Node *a_pInsertAfter) __asm__("fn_7F299E1C");
-        void Remove() __asm__("fn_7F299E38");
+        void InsertBefore(Node *a_pInsertBefore) __asm__("InsertBefore__Q214T2GenericDList4NodePQ214T2GenericDList4Node");
+        void InsertAfter(Node *a_pInsertAfter) __asm__("InsertAfter__Q214T2GenericDList4NodePQ214T2GenericDList4Node");
+        void Remove() __asm__("Remove__Q214T2GenericDList4Node");
 
         Node *m_pNext; // 0x0
         Node *m_pPrev; // 0x4
@@ -32,8 +32,8 @@ public:
     Node *PopBack();
 
     // Unlinks every node.
-    void Clear() __asm__("fn_7F299E5C");
-    TUINT Size() const __asm__("fn_7F299E98");
+    void Clear();
+    TUINT Size() const;
 
     Node m_oRoot; // 0x0
 };

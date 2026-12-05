@@ -10,10 +10,10 @@
 // functions keep their addresses' names.
 class TUnk7F1E20F8 {
 public:
-    TUnk7F1E20F8(TFLOAT a_fLimit, TFLOAT a_fMaxSpeed, TFLOAT a_fStep, TFLOAT a_fRate) __asm__("fn_7F1E20F8");
-    void Unk7F1E2128(TFLOAT a_fLimit, TFLOAT a_fMaxSpeed, TFLOAT a_fStep, TFLOAT a_fRate) __asm__("fn_7F1E2128");
+    TUnk7F1E20F8(TFLOAT a_fLimit, TFLOAT a_fMaxSpeed, TFLOAT a_fStep, TFLOAT a_fRate);
+    void Unk7F1E2128(TFLOAT a_fLimit, TFLOAT a_fMaxSpeed, TFLOAT a_fStep, TFLOAT a_fRate);
     // Clears the value, the speed and the time.
-    void Unk7F1E2168() __asm__("fn_7F1E2168");
+    void Unk7F1E2168();
     void Unk7F1E2180(TFLOAT a_fDeltaTime) __asm__("fn_7F1E2180");
 
     TFLOAT m_fUnk00; // 0x00: the limit of the value

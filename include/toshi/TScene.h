@@ -18,7 +18,7 @@ public:
     TScene();
     virtual ~TScene();
 
-    virtual TBOOL Create() __asm__("fn_7F2B193C");
+    virtual TBOOL Create();
 
     TBOOL m_bInScene;                  // 0x2C
     TUINT m_uiSceneStamp;              // 0x30

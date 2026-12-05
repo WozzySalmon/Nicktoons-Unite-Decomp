@@ -13,7 +13,7 @@ public:
     virtual ~AParticleDrag() {}
 
     virtual void Create(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType) __asm__("fn_7F22E5E4");
-    virtual void Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime) __asm__("fn_7F22E634");
+    virtual void Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime);
 
     TFLOAT m_fMaxSpeed; // 0x14
     TFLOAT m_fRate;     // 0x18

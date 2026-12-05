@@ -32,19 +32,19 @@ class TUnk7F0C4D80 {
 public:
     TUnk7F0C4D80(AEnemy *a_pOwner) __asm__("fn_7F0C4D80");
     // Starts the animations a_iKind and a_iSide select, if the enemy is on the ground.
-    void Start(TINT a_iKind, TINT a_iSide) __asm__("fn_7F0C4DD4");
-    void Stop() __asm__("fn_7F0C4F00");
+    void Start(TINT a_iKind, TINT a_iSide);
+    void Stop();
     // Plays the next part once the last one ended. AEnemy's slot 11 passes
     // its frame time (f1), which is not read.
     void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F0C4F0C");
-    TBOOL IsDone() __asm__("fn_7F0C4FDC");
+    TBOOL IsDone();
     // Picks the animations for the side, or for the other side (mirrored).
-    TBOOL Find(TINT a_iKind, TINT a_iSide, TINT *a_piMirrored) __asm__("fn_7F0C501C");
-    TBOOL Select(TINT a_iKind, TINT a_iSide) __asm__("fn_7F0C5090");
-    void Play() __asm__("fn_7F0C51DC");
-    TINT GetEnded() __asm__("fn_7F0C5250");
+    TBOOL Find(TINT a_iKind, TINT a_iSide, TINT *a_piMirrored);
+    TBOOL Select(TINT a_iKind, TINT a_iSide);
+    void Play();
+    TINT GetEnded();
     // Tells that the animation a_rName ended.
-    void Unk7F0C5258(const TPString8 &a_rName) __asm__("fn_7F0C5258");
+    void Unk7F0C5258(const TPString8 &a_rName);
 
     AEnemy *m_pOwner;                       // 0x00
     TUnk7F0C4D80Anims *m_apAnims[2][3];     // 0x04: [side][kind]

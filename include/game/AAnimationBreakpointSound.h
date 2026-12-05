@@ -14,12 +14,12 @@ class AAnimationBreakpointSound : public AAnimationBreakpoint {
 public:
     AAnimationBreakpointSound();
 
-    virtual TBOOL Create(const PProperties *a_pProperties) __asm__("fn_7F026A58");
-    virtual void Execute(AAnimatableObject *a_pObject, TFLOAT a_fTime) __asm__("fn_7F026C48");
+    virtual TBOOL Create(const PProperties *a_pProperties);
+    virtual void Execute(AAnimatableObject *a_pObject, TFLOAT a_fTime);
 
     // Looks the sound up by name; the other sets the ID and the time.
-    virtual TBOOL Unk7F026B00(const TPString8 &a_rName) __asm__("fn_7F026B00");
-    virtual TBOOL Unk7F026C10(TFLOAT a_fTime, TINT a_iSound) __asm__("fn_7F026C10");
+    virtual TBOOL Unk7F026B00(const TPString8 &a_rName);
+    virtual TBOOL Unk7F026C10(TFLOAT a_fTime, TINT a_iSound);
 
     TINT m_iSoundId; // 0x8
 

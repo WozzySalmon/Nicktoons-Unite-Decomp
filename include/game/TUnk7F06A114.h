@@ -20,7 +20,7 @@ extern T2GlobalAllocator lbl_80197624;
 // The regions a region touches: a count, then the region numbers.
 class TUnk7F06A114Neighbours {
 public:
-    void Add(const TINT &a_rIndex) __asm__("fn_7F06CDEC");
+    void Add(const TINT &a_rIndex);
 
     TINT m_iCount;       // 0x0
     TINT m_aIndices[0x41]; // 0x4
@@ -63,7 +63,7 @@ public:
     // TTRUE if the two boxes overlap (fn_7F06B7FC).
     TBOOL Unk7F06B7FC(const TUnk7F06A114Region &a_rOther) const __asm__("fn_7F06B7FC");
     // TTRUE if the point is inside the box.
-    TBOOL Unk7F06BDA4(const TVector4 &a_rPoint) const __asm__("fn_7F06BDA4");
+    TBOOL Unk7F06BDA4(const TVector4 &a_rPoint) const;
 
     TINT m_iId;                           // 0x0
     TINT m_iCamera;                       // 0x4
@@ -140,14 +140,14 @@ public:
     ~TUnk7F06A114();
 
     // The region that holds the point, or -1 (fn_7F06BE74).
-    TUINT Unk7F06BE74(const TVector4 &a_rPoint) __asm__("fn_7F06BE74");
+    TUINT Unk7F06BE74(const TVector4 &a_rPoint);
     // Lists the regions every region overlaps (fn_7F06BEF8).
-    void Unk7F06BEF8() __asm__("fn_7F06BEF8");
+    void Unk7F06BEF8();
     // Rebuilds the terrain from the names in the parameters (fn_7F06AE7C);
     // a_pNames is the second list, or TNULL.
-    void Unk7F06AE7C(const TUnk7F06A114Params *a_pParams, T2DynamicVector<TString8> *a_pNames) __asm__("fn_7F06AE7C");
+    void Unk7F06AE7C(const TUnk7F06A114Params *a_pParams, T2DynamicVector<TString8> *a_pNames);
     // Prints the time of each loading step (fn_7F06C644).
-    void Unk7F06C644() __asm__("fn_7F06C644");
+    void Unk7F06C644();
     // Reads the cameras of levelnfo.trb's "cameras" block (fn_7F06B158).
     void Unk7F06B158(const PProperties *a_pCameras) __asm__("fn_7F06B158");
     // Makes the two phase materials of both slots (fn_7F06CAD4).
@@ -157,12 +157,12 @@ public:
     // Reads the cameras and regions of the level (fn_7F06AF1C).
     TBOOL Unk7F06AF1C(const TString8 &a_rcFileName) __asm__("fn_7F06AF1C");
     // Frees the phase materials and lets go of their textures (fn_7F06CC6C).
-    void Unk7F06CC6C() __asm__("fn_7F06CC6C");
+    void Unk7F06CC6C();
     // The phase material slot (fn_7F06CDA0).
-    TUnk7F06A114Phase *Unk7F06CDA0(TINT a_iIndex) __asm__("fn_7F06CDA0");
+    TUnk7F06A114Phase *Unk7F06CDA0(TINT a_iIndex);
     // The camera of an index: with a_iMode 1 the one it hands over to, if any
     // (fn_7F06CDB0).
-    TUnk7F06A114CameraBase *Unk7F06CDB0(TINT a_iIndex, TINT a_iMode) __asm__("fn_7F06CDB0");
+    TUnk7F06A114CameraBase *Unk7F06CDB0(TINT a_iIndex, TINT a_iMode);
 
     TUINT8 m_aUnk00[4];                // 0x0
     ATerrainInterface *m_pTerrain;     // 0x4

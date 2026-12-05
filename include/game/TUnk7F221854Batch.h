@@ -33,12 +33,12 @@ struct TUnk7F221854Batch {
     void Unk7F21BEE4(ASysMesh *a_pMesh, TMaterial *a_pMaterial) __asm__("fn_7F21BEE4");
     // Moves past a_uiNumVertices vertices and a_uiNumIndices indices; when
     // the mesh is full, unlocks, validates and renders it.
-    void Unk7F21BF6C(TUINT a_uiNumVertices, TUINT a_uiNumIndices) __asm__("fn_7F21BF6C");
+    void Unk7F21BF6C(TUINT a_uiNumVertices, TUINT a_uiNumIndices);
     // Unlocks, validates and renders the mesh, if one is locked.
-    void Unk7F21C080() __asm__("fn_7F21C080");
+    void Unk7F21C080();
     // Writes the indices of a_uiQuads quads (six each: a strip with the
     // first and last vertex doubled) and returns how many it wrote.
-    TUINT16 Unk7F21C12C(TUINT a_uiQuads) __asm__("fn_7F21C12C");
+    TUINT16 Unk7F21C12C(TUINT a_uiQuads);
 
     // The mesh index of vertex a_uiVertex of this batch.
     TUINT GetMeshVertex(TUINT16 a_uiVertex) const { return a_uiVertex + m_uiNumVertices; }

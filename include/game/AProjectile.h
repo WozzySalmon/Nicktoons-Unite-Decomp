@@ -13,19 +13,19 @@ class AProjectile : public T2GenericDList::Node, public TObject {
     TDECLARE_CLASS();
 
 public:
-    AProjectile(TINT a_iUnk38) __asm__("fn_7F16C494");
+    AProjectile(TINT a_iUnk38);
     virtual ~AProjectile();
 
-    virtual void Unk03(TFLOAT a_fDeltaTime) __asm__("fn_7F16C550");
-    virtual void Unk04() __asm__("fn_7F16C710");
-    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20) __asm__("fn_7F16C72C");
-    virtual void Unk06() __asm__("fn_7F16C630");
+    virtual void Unk03(TFLOAT a_fDeltaTime);
+    virtual void Unk04();
+    virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Unk06();
     virtual void Unk07() = 0;
-    virtual TFLOAT Unk08() __asm__("fn_7F16C714");
-    virtual TFLOAT Unk09() __asm__("fn_7F16C720");
+    virtual TFLOAT Unk08();
+    virtual TFLOAT Unk09();
 
-    void Unk7F16C5DC(TFLOAT a_fDeltaTime) __asm__("fn_7F16C5DC");
-    void Unk7F16C540() __asm__("fn_7F16C540");
+    void Unk7F16C5DC(TFLOAT a_fDeltaTime);
+    void Unk7F16C540();
 
     TUINT8 m_aUnk0C[4]; // 0x0C
     TVector4 m_vUnk10;  // 0x10

@@ -42,7 +42,7 @@ public:
     void StartEveryUpdate2();
 
     // Stops the timer and sets its time to 0. The name is unknown.
-    void Unk7F296DD0() __asm__("fn_7F296DD0");
+    void Unk7F296DD0();
 
     TGenericEmitter m_oEmitter; // 0x20
     TINT m_eMode;               // 0x2C: 0 stopped, 1 every update, 2 after a count, 3 after a time, 4 every update

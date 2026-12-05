@@ -12,8 +12,8 @@ class AAnimationBreakpointDebug : public AAnimationBreakpoint {
 public:
     AAnimationBreakpointDebug();
 
-    virtual TBOOL Create(const PProperties *a_pProperties) __asm__("fn_7F025E98");
-    virtual void Execute(AAnimatableObject *a_pObject, TFLOAT a_fTime) __asm__("fn_7F025EE0");
+    virtual TBOOL Create(const PProperties *a_pProperties);
+    virtual void Execute(AAnimatableObject *a_pObject, TFLOAT a_fTime);
 
     TPString8 m_strMessage; // 0x8
 };

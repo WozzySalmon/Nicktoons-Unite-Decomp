@@ -62,11 +62,11 @@ class AGUIRenderObject;
 // render object. Its functions are in this unit.
 class TUnk7F03534C {
 public:
-    void Unk7F03534C(AGUIRenderObject *a_pUnk4) __asm__("fn_7F03534C");
-    AGUIRenderObject *Unk7F035354() __asm__("fn_7F035354");
-    TINT Unk7F03535C() __asm__("fn_7F03535C");
-    TINT Unk7F0353A8() __asm__("fn_7F0353A8");
-    TINT Unk7F03540C() __asm__("fn_7F03540C");
+    void Unk7F03534C(AGUIRenderObject *a_pUnk4);
+    AGUIRenderObject *Unk7F035354();
+    TINT Unk7F03535C();
+    TINT Unk7F0353A8();
+    TINT Unk7F03540C();
 
     TUINT8 m_aUnk00[4];            // 0x0
     AGUIRenderObject *m_pUnk4;    // 0x4
@@ -85,13 +85,13 @@ public:
 
     // Slot 7 replaces TResource::OnDestroy with an empty function; slot 8
     // (new) keeps its argument at 0x3c and calls TResource::Create.
-    virtual void OnDestroy() __asm__("fn_7F0351C0");
-    virtual TBOOL Unk08(TUINT32 a_uiUnk3C) __asm__("fn_7F03519C");
+    virtual void OnDestroy();
+    virtual TBOOL Unk08(TUINT32 a_uiUnk3C);
 
-    TViewport *Unk7F0351C4() __asm__("fn_7F0351C4");
-    TViewport *Unk7F0351CC(TViewport *a_pUnk34) __asm__("fn_7F0351CC");
-    TUnk7F035288 *Unk7F035288(TUnk7F035288 *a_pUnk38) __asm__("fn_7F035288");
-    TUnk7F035288 *Unk7F035344() __asm__("fn_7F035344");
+    TViewport *Unk7F0351C4();
+    TViewport *Unk7F0351CC(TViewport *a_pUnk34);
+    TUnk7F035288 *Unk7F035288(TUnk7F035288 *a_pUnk38);
+    TUnk7F035288 *Unk7F035344();
 
     TUnk7F03534C m_oUnk2C;          // 0x2c
     TViewport *m_pUnk34;      // 0x34

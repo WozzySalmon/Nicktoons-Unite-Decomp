@@ -16,7 +16,7 @@ public:
 
     virtual TINT16 GetSoundID(const PPropertyName &a_rcName) __asm__("fn_7F0356A0");
     virtual TINT16 Unknown_0x18(const PPropertyName &a_rcName) __asm__("fn_7F035914");
-    virtual PPropertyName Unknown_0x1C() __asm__("fn_7F035B88");
+    virtual PPropertyName Unknown_0x1C();
 
     struct TUnk7F035610 {
         PPropertyName m_oName0; // 0x0

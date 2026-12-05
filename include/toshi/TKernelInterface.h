@@ -40,8 +40,8 @@ public:
 
     // Create the kernel and its scheduler (returns TTRUE), and destroy them
     // (toshi/TUtil.cpp). The names are unknown.
-    static TBOOL Create() __asm__("fn_7F299B18");
-    static void Destroy() __asm__("fn_7F299B78");
+    static TBOOL Create();
+    static void Destroy();
 
     // Updates the timer, counts the frame rate and updates the scheduler.
     void Update();

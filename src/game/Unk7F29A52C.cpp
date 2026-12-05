@@ -13,10 +13,10 @@
 // back one item.
 class TUnk7F29A52C {
 public:
-    void Init(void *a_pMem, TINT a_iCount, TINT a_iStride) __asm__("fn_7F29A52C");
-    TINT Count() const __asm__("fn_7F29A560");
-    void *Pop() __asm__("fn_7F29A584");
-    void Push(void *a_pItem) __asm__("fn_7F29A598");
+    void Init(void *a_pMem, TINT a_iCount, TINT a_iStride);
+    TINT Count() const;
+    void *Pop();
+    void Push(void *a_pItem);
 
     TINT m_iUnk00;     // 0x0
     void **m_ppHead;   // 0x4

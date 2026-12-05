@@ -19,9 +19,9 @@ public:
     TUnk7F034AE8() __asm__("fn_7F034AE8");
     ~TUnk7F034AE8();
 
-    void Apply() __asm__("fn_7F034B38");
-    void Remove() __asm__("fn_7F034B5C");
-    void SetFlags(TUINT32 a_uiFlags) __asm__("fn_7F034B60");
+    void Apply();
+    void Remove();
+    void SetFlags(TUINT32 a_uiFlags);
 
     TUINT32 m_uiFlags;     // 0x0
     TUINT32 m_aUnk04[4];   // 0x4
@@ -45,53 +45,53 @@ public:
     virtual ~AGameState();
 
     // The functions that return TTRUE once a child returns TTRUE.
-    virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent) __asm__("fn_7F0102FC");
+    virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent);
     // The state controller calls it with each input event before the
     // commands (see ProcessCommand).
-    virtual void Unk4(const TInputInterface::InputEvent *a_pInputEvent) __asm__("fn_7F011534");
-    virtual TBOOL Unk5(const TInputInterface::InputEvent *a_pInputEvent) __asm__("fn_7F0103CC");
+    virtual void Unk4(const TInputInterface::InputEvent *a_pInputEvent);
+    virtual TBOOL Unk5(const TInputInterface::InputEvent *a_pInputEvent);
     // OpenBarnyard's ProcessCommand: the state controller calls it with
     // each command the input event maps to. Each child is called with its
     // own input map pushed.
-    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent) __asm__("fn_7F01049C");
-    virtual TBOOL Unk7(void *a_pUnk) __asm__("fn_7F0105A0");
-    virtual TBOOL Unk8(void *a_pUnk) __asm__("fn_7F010670");
-    virtual TBOOL Unk9(void *a_pUnk1, void *a_pUnk2) __asm__("fn_7F010740");
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent);
+    virtual TBOOL Unk7(void *a_pUnk);
+    virtual TBOOL Unk8(void *a_pUnk);
+    virtual TBOOL Unk9(void *a_pUnk1, void *a_pUnk2);
 
     // The message box: shown for a time, unless a message with a higher
     // priority is showing.
-    virtual TBOOL IsMessageShown() __asm__("fn_7F011538");
-    virtual void ShowMessage(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iPriority) __asm__("fn_7F0109F4");
-    virtual void HideMessage() __asm__("fn_7F010AAC");
+    virtual TBOOL IsMessageShown();
+    virtual void ShowMessage(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iPriority);
+    virtual void HideMessage();
 
-    virtual TBOOL Unk13() __asm__("fn_7F011554");
+    virtual TBOOL Unk13();
     // Opens the controller-removed state instead while a controller is
     // missing (Unk7F010818).
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F010820");
-    virtual void OnInsertion() __asm__("fn_7F010C3C");
-    virtual void OnRemoval() __asm__("fn_7F010E0C");
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnInsertion();
+    virtual void OnRemoval();
     // Calls the children's OnDeactivate, not their OnSuspend.
-    virtual void OnSuspend() __asm__("fn_7F010FE0");
-    virtual void OnResume(AGameState *a_pPreviousState) __asm__("fn_7F010F1C");
-    virtual void OnActivate() __asm__("fn_7F01120C");
-    virtual void OnDeactivate() __asm__("fn_7F0112C0");
-    virtual void Unk21() __asm__("fn_7F010AFC");
-    virtual void Unk22() __asm__("fn_7F010B9C");
-    virtual TINT Unk23() __asm__("fn_7F01155C");
+    virtual void OnSuspend();
+    virtual void OnResume(AGameState *a_pPreviousState);
+    virtual void OnActivate();
+    virtual void OnDeactivate();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual TINT Unk23();
     // Passed to the controller-removed state's constructor.
-    virtual TINT Unk24() __asm__("fn_7F011564");
+    virtual TINT Unk24();
 
     // Returns TTRUE (the controllers are there?).
-    TBOOL Unk7F010818() __asm__("fn_7F010818");
+    TBOOL Unk7F010818();
 
-    void AddChildState(AGameState *a_pChildState) __asm__("fn_7F01109C");
+    void AddChildState(AGameState *a_pChildState);
     // Takes a_pChildState out of its list, removes and deletes it.
-    void RemoveChildState(AGameState *a_pChildState) __asm__("fn_7F0110EC");
+    void RemoveChildState(AGameState *a_pChildState);
     // Sets the colour index; the rectangle is shown for index 1 only.
-    void SetColourIndex(TINT a_iIndex) __asm__("fn_7F011158");
-    static void SetColour(TINT a_iIndex, TUINT32 a_uiColour) __asm__("fn_7F0111D8");
+    void SetColourIndex(TINT a_iIndex);
+    static void SetColour(TINT a_iIndex, TUINT32 a_uiColour);
     // Callers pass the state, but it isn't used.
-    void Unk7F0111E8() __asm__("fn_7F0111E8");
+    void Unk7F0111E8();
 
     TUnk7F034AE8 m_HUDParams;             // 0xC
     T2DList<AGameState> m_ChildStates;    // 0x30

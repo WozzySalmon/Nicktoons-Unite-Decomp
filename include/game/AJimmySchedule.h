@@ -13,7 +13,7 @@ class AJimmySchedule : public APlayerSchedule {
 public:
     AJimmySchedule();
 
-    virtual TBOOL Unk7F1C0EC0(TINT a_iUnk) __asm__("fn_7F0AF9AC"); // slot 16
+    virtual TBOOL Unk7F1C0EC0(TINT a_iUnk); // slot 16
 };
 
 #endif

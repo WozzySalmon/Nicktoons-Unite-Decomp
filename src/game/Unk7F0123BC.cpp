@@ -23,7 +23,7 @@ extern const TCHAR lbl_800B6591[];
 #define MAX_NUM_TAG_TOKENS 4
 
 void FormatTags(TWCHAR *a_wszOutString, TINT a_iOutSize, const TWCHAR *a_wszString, TINT a_iNumArgs,
-                const PPropertyValue *a_pArgs) __asm__("fn_7F012500");
+                const PPropertyValue *a_pArgs) __asm__("FormatTags__FPUsiPCUsiPC14PPropertyValue");
 void FormatTags(TWCHAR *a_wszOutString, TINT a_iOutSize, const TWCHAR *a_wszString, const PPropertyValue &a_rcArg1)
     __asm__("fn_7F0123BC");
 void FormatTags(TWCHAR *a_wszOutString, TINT a_iOutSize, TINT a_iLocaleId) __asm__("fn_7F012460");

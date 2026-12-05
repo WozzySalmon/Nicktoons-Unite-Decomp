@@ -44,7 +44,7 @@ public:
     ~TUnk7F05A498();
     void Init() __asm__("fn_7F05A864");
     void Unk7F05A8E0() __asm__("fn_7F05A8E0");
-    TINT Unk7F05A5E4(const TCHAR *a_szName) __asm__("fn_7F05A5E4");
+    TINT Unk7F05A5E4(const TCHAR *a_szName);
     void Unk7F05A778(TINT a_iUnk) __asm__("fn_7F05A778");
     // Looks a name up in its tables (fn_7F05A510), used by AGUITextureFactory.
     TUnk7F05A510 *Unk7F05A510(const TCHAR *a_szName) __asm__("fn_7F05A510");
@@ -109,7 +109,7 @@ public:
 
 void *Unk7F06A114(void *a_pWorld, void *a_pSource, TINT a_iUnk) __asm__("fn_7F06A114");
 TBOOL Unk7F06BFA4(void *a_pWorld, TFLOAT a_fUnk) __asm__("fn_7F06BFA4");
-void Unk7F06C644(void *a_pWorld) __asm__("fn_7F06C644");
+void Unk7F06C644(void *a_pWorld) __asm__("Unk7F06C644__12TUnk7F06A114");
 void Unk7F28FC74(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("fn_7F28FC74");
 void Unk7F2AE640(void *a_pElement, TFLOAT a_f0, TFLOAT a_f1) __asm__("Unk7F2AE640__12TUnk7F2AE5C0ff");
 void Unk7F2AE710(void *a_pElement, void *a_pEntry) __asm__("Unk7F2AE710__12TUnk7F2AE5C0PC12TUnk7F2AECAC");
@@ -128,16 +128,16 @@ class ALoadingScreenState : public ANTGameState {
 
 public:
     ALoadingScreenState();
-    ALoadingScreenState(void *a_pUnk, TINT a_iUnkAC, TClass *a_pClass) __asm__("fn_7F009258");
+    ALoadingScreenState(void *a_pUnk, TINT a_iUnkAC, TClass *a_pClass);
     virtual ~ALoadingScreenState();
 
-    virtual TBOOL Unk5(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F009368");
+    virtual TBOOL Unk5(const TInputInterface::InputEvent *a_pEvent);
     virtual void OnInsertion() __asm__("fn_7F009388");
-    virtual void OnRemoval() __asm__("fn_7F009910");
+    virtual void OnRemoval();
     void Unk7F009B24(TFLOAT a_fDeltaTime) __asm__("fn_7F009B24");
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
-    virtual void OnActivate() __asm__("fn_7F009DF4");
-    virtual void OnDeactivate() __asm__("fn_7F009E14");
+    virtual void OnActivate();
+    virtual void OnDeactivate();
 
     TUnk7F06A114 *m_pUnk58;         // 0x58
     TUnk5C m_oUnk5C;           // 0x5C

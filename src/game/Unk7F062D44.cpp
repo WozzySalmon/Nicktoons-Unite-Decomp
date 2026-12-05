@@ -176,9 +176,9 @@ public:
     static void *operator new(TUINT) { return TMalloc(0x50, TNULL, TNULL, -1); }
     TUnk7F064C68();
     virtual ~TUnk7F064C68();
-    void Unk7F0650C4() __asm__("fn_7F0650C4");
+    void Unk7F0650C4() __asm__("Unk7F0650C4__12TUnk7F064C68");
     TBOOL Unk7F064D8C(TINT a_iIndex, TModel *a_pSource) __asm__("fn_7F064D8C");
-    TUnk7F251EE0 *Unk7F067414() __asm__("fn_7F067414");
+    TUnk7F251EE0 *Unk7F067414() __asm__("Unk7F067414__12TUnk7F064C68");
     void Unk7F065CCC(class TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVector4 *a_pExtents, void *a_pPool,
                      TINT a_iMask) __asm__("fn_7F065CCC");
     TBOOL Unk7F065F5C(class TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVector4 *a_pExtents, TINT a_iMask,
@@ -187,7 +187,7 @@ public:
                       TINT a_iMask) __asm__("fn_7F065414");
     TBOOL Unk7F0650D0(class TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TVector4 *a_pDirection, TFLOAT *a_pfDistance,
                       struct TUnk7F063540Hits *a_pHits, TINT a_iMask) __asm__("fn_7F0650D0");
-    TModelCollisionData *Unk7F06741C() __asm__("fn_7F06741C");
+    TModelCollisionData *Unk7F06741C() __asm__("Unk7F06741C__12TUnk7F064C68");
 
     TVector4 m_vUnk00;       // the bounding sphere's centre
     TFLOAT m_fUnk10;         // and its radius
@@ -205,12 +205,12 @@ class TUnk7F067434 {
 public:
     TUnk7F067434() __asm__("fn_7F067434");
     virtual ~TUnk7F067434();
-    TINT Unk7F067898() __asm__("fn_7F067898");
+    TINT Unk7F067898() __asm__("Unk7F067898__12TUnk7F067434");
     TINT Unk7F00FCC8() __asm__("fn_7F00FCC8");
-    TUnk7F064C68 **Unk7F067888(TINT a_iIndex) __asm__("fn_7F067888");
-    void Unk7F067A7C() __asm__("fn_7F067A7C");
-    void Unk7F067AB8(TUnk7F064C68 **a_ppItem) __asm__("fn_7F067AB8");
-    TBOOL Unk7F0674F8(TModel *a_pSource) __asm__("fn_7F0674F8");
+    TUnk7F064C68 **Unk7F067888(TINT a_iIndex) __asm__("Unk7F067888__12TUnk7F067434i");
+    void Unk7F067A7C() __asm__("Unk7F067A7C__12TUnk7F067434");
+    void Unk7F067AB8(TUnk7F064C68 **a_ppItem) __asm__("Unk7F067AB8__12TUnk7F067434PP12TUnk7F064C68");
+    TBOOL Unk7F0674F8(TModel *a_pSource) __asm__("Unk7F0674F8__12TUnk7F067434P6TModel");
 
     TINT m_iCount;                  // 0x0
     TUnk7F064C68 *m_apUnk04[0x20];  // 0x4
@@ -237,7 +237,7 @@ extern TUnk80195910 *lbl_80195910 __asm__("lbl_80195910");
 
 // A reference count whose reader adds one (called by the section loops).
 struct TUnk7F064A34 {
-    TINT Unk7F064A34() __asm__("fn_7F064A34");
+    TINT Unk7F064A34();
     TINT m_iUnk0;
 };
 
@@ -271,21 +271,21 @@ struct TUnk7F0649HitEmpty : public TUnk7F0649Hit {
 // Iterators and counters of the other arrays the unit uses (template copies
 // for other element types; each keeps an index and the array).
 struct TUnk7F0676D4Iterator {
-    TUnk7F0676D4Iterator(void *a_pArray, TINT a_iIndex) __asm__("fn_7F0676D4");
+    TUnk7F0676D4Iterator(void *a_pArray, TINT a_iIndex) __asm__("__20TUnk7F0676D4IteratorPvi");
     TINT m_iIndex;
     void *m_pArray;
 };
 
 
 struct TUnk7F0678A0Iterator {
-    TUnk7F0678A0Iterator(void *a_pArray, TINT a_iIndex) __asm__("fn_7F0678A0");
+    TUnk7F0678A0Iterator(void *a_pArray, TINT a_iIndex) __asm__("__20TUnk7F0678A0IteratorPvi");
     TINT m_iIndex;
     void *m_pArray;
 };
 
 
 struct TUnk7F0676CC {
-    TINT Unk7F0676CC() __asm__("fn_7F0676CC");
+    TINT Unk7F0676CC() __asm__("Unk7F0676CC__12TUnk7F0676CC");
     TINT m_iCount;
 };
 
@@ -293,7 +293,7 @@ struct TUnk7F0676CC {
 // The iterators over the hit list the ray casts return (see
 // TUnk7F0649Iterator in TUnk801958E8.h).
 struct TUnk7F0649E0Iterator {
-    TUnk7F0649E0Iterator(TUnk7F0649Node *a_pList) __asm__("fn_7F0649E0");
+    TUnk7F0649E0Iterator(TUnk7F0649Node *a_pList);
     TINT m_iUnk0;
     TUnk7F0649Node *m_pUnk4;
 };
@@ -304,7 +304,7 @@ TUnk7F0649E0Iterator::TUnk7F0649E0Iterator(TUnk7F0649Node *a_pList)
 }
 
 struct TUnk7F0649F4Iterator {
-    TUnk7F0649F4Iterator(TUnk7F0649Node *a_pList) __asm__("fn_7F0649F4");
+    TUnk7F0649F4Iterator(TUnk7F0649Node *a_pList);
     TINT m_iUnk0;
     TUnk7F0649Node *m_pUnk4;
 };
@@ -331,9 +331,9 @@ struct TUnk7F0676E4Iterator {
 };
 
 struct TUnk7F0676E4Array {
-    void Unk7F0676E4(TINT a_iIndex, TINT a_iCount, TBOOL a_bMove) __asm__("fn_7F0676E4");
+    void Unk7F0676E4(TINT a_iIndex, TINT a_iCount, TBOOL a_bMove) __asm__("Unk7F0676E4__17TUnk7F0676E4Arrayiii");
     TUnk7F0676E4Iterator Unk7F0677D8(const TUnk7F0676E4Iterator &a_rIterator, const TUnk7F0676E4Element &a_rElement,
-                                     TBOOL a_bMove) __asm__("fn_7F0677D8");
+                                     TBOOL a_bMove) __asm__("Unk7F0677D8__17TUnk7F0676E4ArrayRC20TUnk7F0676E4IteratorRC19TUnk7F0676E4Elementi");
     TINT m_iCount;
     TINT m_aUnk04[3];
     TUnk7F0676E4Element m_aElements[1]; // 0x10
@@ -369,9 +369,9 @@ struct TUnk7F0678B0Iterator {
 };
 
 struct TUnk7F0678B0Array {
-    void Unk7F0678B0(TINT a_iIndex, TINT a_iCount, TBOOL a_bMove) __asm__("fn_7F0678B0");
+    void Unk7F0678B0(TINT a_iIndex, TINT a_iCount, TBOOL a_bMove) __asm__("Unk7F0678B0__17TUnk7F0678B0Arrayiii");
     TUnk7F0678B0Iterator Unk7F0679B8(const TUnk7F0678B0Iterator &a_rIterator, const TUnk7F0678B0Element &a_rElement,
-                                     TBOOL a_bMove) __asm__("fn_7F0679B8");
+                                     TBOOL a_bMove) __asm__("Unk7F0679B8__17TUnk7F0678B0ArrayRC20TUnk7F0678B0IteratorRC19TUnk7F0678B0Elementi");
     TINT m_iCount;
     TINT m_aUnk04[3];
     TUnk7F0678B0Element m_aElements[1]; // 0x10
@@ -394,9 +394,9 @@ public:
 
 class TUnk7F067DE0;
 TBOOL Unk7F068318(TUnk7F067DE0 *a_pList, const TVector4 &a_rStart, TVector4 *a_pBox, TINT a_iType,
-                  TUnk7F062DA0Filter *a_pFilter) __asm__("fn_7F068318");
+                  TUnk7F062DA0Filter *a_pFilter) __asm__("Unk7F068318__12TUnk7F067DE0iiii");
 TBOOL Unk7F2913C4(const TVector4 &a_rStart, TVector4 *a_pBox, TVector4 *a_pMin, TVector4 *a_pMax,
-                  TINT a_iUnk) __asm__("fn_7F2913C4");
+                  TINT a_iUnk) __asm__("AABBVsAABB__5TMathRC8TVector4N31Pi");
 
 TUnk7F068444 *TUnk801958E8::Unk7F062DA0(const TVector4 &a_rcUnk, void *a_pUnk, void *a_pUnk2,
                                         void *a_pUnk3, TINT a_iUnk, TINT a_iUnk2, TINT a_iUnk3)
@@ -493,7 +493,7 @@ struct TUnk7F064734Entry {
 class TUnk7F064734Cache {
 public:
     TUnk7F064734Entry *Unk7F0629E0(TUnk7F068444 *a_pObject) __asm__("fn_7F0629E0");
-    void Unk7F062A68(TUnk7F064734Entry *a_pEntry) __asm__("fn_7F062A68");
+    void Unk7F062A68(TUnk7F064734Entry *a_pEntry) __asm__("Unk7F062A68__12TUnk7F0628F4P12TUnk7F062758");
 };
 
 void Unk7F069648(TUnk7F068444 *a_pObject, TVector4 *a_pCentre, TVector4 *a_pExtents, TUnk7F064734Entry *a_pEntry,
@@ -1033,7 +1033,7 @@ struct TUnk80195910Query {
     TUnk80195910Hit *m_pUnk98;
 };
 
-void Unk7F067DE0Bone(class TUnk7F067DE0 *a_pList, TINT a_iBone, TMatrix44 *a_pOut) __asm__("fn_7F068230");
+void Unk7F067DE0Bone(class TUnk7F067DE0 *a_pList, TINT a_iBone, TMatrix44 *a_pOut) __asm__("Unk7F068230__12TUnk7F067DE0iP9TMatrix44");
 void Unk7F2546E8(void *a_pQuery, TFLOAT *a_pRay, TUnk7F251EE0 *a_pMesh, TMatrix44 *a_pMatrix, TINT *a_pOut) __asm__("fn_7F2546E8");
 
 
@@ -1050,8 +1050,8 @@ struct TUnk7F0672DCTriangle {
 
 // The array the triangles are kept in (count first, then the pointers).
 struct TUnk7F0672DCArray {
-    TINT Unk7F064A34() __asm__("fn_7F064A34");
-    TUnk7F0672DCTriangle **Unk7F067888(TINT a_iIndex) __asm__("fn_7F067888");
+    TINT Unk7F064A34() __asm__("Unk7F064A34__12TUnk7F064A34");
+    TUnk7F0672DCTriangle **Unk7F067888(TINT a_iIndex) __asm__("Unk7F067888__12TUnk7F067434i");
 };
 
 struct TUnk7F0672DCSet {
@@ -1060,7 +1060,7 @@ struct TUnk7F0672DCSet {
 };
 
 TBOOL Unk7F2903A0(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT **a_ppVertices,
-                  TFLOAT *a_pfOut) __asm__("fn_7F2903A0");
+                  TFLOAT *a_pfOut) __asm__("RayVsTriangle__5TMathRC8TVector4T1PCPC8TVector3Rf");
 
 // The ray against a set of triangles: the nearest hit distance is stored.
 TBOOL Unk7F0672DC(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT *a_pfDistance,

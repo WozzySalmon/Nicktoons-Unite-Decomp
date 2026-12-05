@@ -77,7 +77,7 @@ class TUnk7F05A498 { // 0x1C bytes
 public:
     TUnk7F05A498() __asm__("fn_7F05A498");
     ~TUnk7F05A498();                                 // fn_7F05A4C8
-    TINT Unk7F05A5E4(const TCHAR *a_szName) __asm__("fn_7F05A5E4");         // fn_7F05A5E4
+    TINT Unk7F05A5E4(const TCHAR *a_szName) __asm__("Unk7F05A5E4__12TUnk7F05A498PCc");         // fn_7F05A5E4
     void Unk7F05A778(TINT a_iUnk) __asm__("fn_7F05A778");                   // fn_7F05A778
     void Init() __asm__("fn_7F05A864");                                     // fn_7F05A864
     static TUnk7F05A498 *ms_pSingleton __asm__("lbl_80195874");              // lbl_80195874
@@ -149,7 +149,7 @@ public:
 };
 class TUnk80195D0C { // vtable at 0x8
 public:
-    TUnk80195D0C() __asm__("fn_7F1C5420"); // fn_7F1C5420, 0xC bytes
+    TUnk80195D0C() __asm__("__12TUnk80195D0C"); // fn_7F1C5420, 0xC bytes
     UNK_SINGLETON_STATICS(TUnk80195D0C, "lbl_80195D0C");
     TINT m_unk00[2];
     virtual ~TUnk80195D0C();
@@ -169,7 +169,7 @@ extern TINT lbl_80195B1C;
 // Used by AApplication::InitApp.
 class TUnk7F043640 { // vtable at 0x30
 public:
-    static TUnk7F043640 *Find(const TPString8 &a_rName) __asm__("fn_7F043640"); // fn_7F043640
+    static TUnk7F043640 *Find(const TPString8 &a_rName) __asm__("Find__10ASoundBankRC9TPString8"); // fn_7F043640
     TINT m_unk00[0x30 / 4];
     virtual TBOOL Unk1();
 };

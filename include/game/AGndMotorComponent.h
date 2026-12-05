@@ -33,58 +33,58 @@ public:
     // The owner became visible (TTRUE) or hidden: the time step (0x8)
     // becomes 0 or 1/30.
     virtual void Unk7(TBOOL a_bVisible);
-    virtual void Unk8() __asm__("fn_7F0B9DD8");
-    virtual void Unk9(TFLOAT a_fDeltaTime) __asm__("fn_7F0B9224");
+    virtual void Unk8();
+    virtual void Unk9(TFLOAT a_fDeltaTime);
 
     // The speed: the velocity's length in the XZ plane.
-    virtual TFLOAT Unk11() __asm__("fn_7F0BADA4");
-    virtual TFLOAT Unk12() __asm__("fn_7F0BAB20");
-    virtual void Unk13(TFLOAT a_fUnk) __asm__("fn_7F0BAC74");
+    virtual TFLOAT Unk11();
+    virtual TFLOAT Unk12();
+    virtual void Unk13(TFLOAT a_fUnk);
     virtual TINT Unk14(TFLOAT a_fUnk, void *a_pUnk) __asm__("fn_7F0BA594");
-    virtual TBOOL Unk15() __asm__("fn_7F0BAB28");
+    virtual TBOOL Unk15();
     // m_iUnk80 is 1.
-    virtual TBOOL Unk16() __asm__("fn_7F0BAB64");
-    virtual void Unk17(TVector4 &a_rOut) __asm__("fn_7F0BAD4C");
-    virtual void Unk18(const TVector4 &a_rVec) __asm__("fn_7F0BAD74");
-    virtual void Unk19(TFLOAT a_fUnk) __asm__("fn_7F0BADD0");
-    virtual void Unk20(TFLOAT a_fUnk) __asm__("fn_7F0BADD8");
-    virtual TFLOAT Unk21() __asm__("fn_7F0BAC7C");
-    virtual TFLOAT Unk22() __asm__("fn_7F0BACD0");
-    virtual const TVector4 &Unk23() __asm__("fn_7F0BADC8");
-    virtual TVector4 &Unk24() __asm__("fn_7F0BAD9C");
-    virtual void Unk25(const TVector4 &a_rVec) __asm__("fn_7F0BAD24");
-    virtual void Unk26() __asm__("fn_7F0B94C8");
+    virtual TBOOL Unk16();
+    virtual void Unk17(TVector4 &a_rOut);
+    virtual void Unk18(const TVector4 &a_rVec);
+    virtual void Unk19(TFLOAT a_fUnk);
+    virtual void Unk20(TFLOAT a_fUnk);
+    virtual TFLOAT Unk21();
+    virtual TFLOAT Unk22();
+    virtual const TVector4 &Unk23();
+    virtual TVector4 &Unk24();
+    virtual void Unk25(const TVector4 &a_rVec);
+    virtual void Unk26();
     // Moves towards a_rcGoal: a_eMoveType 0 walks (slot 52), 1 jumps, 2
     // flies; 0 for any other type.
     virtual TINT Unk27(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType);
     // Stores the vector's two values at 0x40 and 0x48.
-    virtual void Unk7F0BB14C(const TVector2 &a_rVec, TFLOAT a_fDeltaTime) __asm__("fn_7F0B94B4");
-    virtual void Unk7F0BB150(TINT a_iUnk) __asm__("fn_7F0B9F88");
-    virtual void Unk7F0BB154(const TVector4 &a_rVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F0BA4B8");
-    virtual TFLOAT Unk31() __asm__("fn_7F0BABAC");
-    virtual TINT Unk7F0BB158() __asm__("fn_7F0BA29C");
-    virtual void Unk7F0BB160(TINT a_iUnk) __asm__("fn_7F0BAC5C");
-    virtual void Unk7F0BB164(const TVector4 &a_rVec, TFLOAT a_fUnk) __asm__("fn_7F0BA568");
-    virtual const TVector4 &Unk7F0BB168() __asm__("fn_7F0BABA4");
-    virtual TINT Unk36() __asm__("fn_7F0BABF0");
-    virtual void Unk37(TINT a_iUnk) __asm__("fn_7F0BABF8");
-    virtual TBOOL Unk38() __asm__("fn_7F0BAC20");
-    virtual void Unk39(bool a_bUnk) __asm__("fn_7F0BAC28");
-    virtual TBOOL Unk40() __asm__("fn_7F0BAC34");
-    virtual void Unk41(bool a_bUnk) __asm__("fn_7F0BAC3C");
-    virtual void Unk42(TFLOAT a_fUnk) __asm__("fn_7F0BAC00");
-    virtual void Unk43(TINT a_iUnk) __asm__("fn_7F0BAC08");
-    virtual void Unk7F0BB174(TINT a_iUnk) __asm__("fn_7F0BAC10");
-    virtual TINT Unk7F0BB178() __asm__("fn_7F0BAC18");
-    virtual TVector4 Unk46() __asm__("fn_7F0BAB78");
+    virtual void Unk7F0BB14C(const TVector2 &a_rVec, TFLOAT a_fDeltaTime);
+    virtual void Unk7F0BB150(TINT a_iUnk);
+    virtual void Unk7F0BB154(const TVector4 &a_rVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+    virtual TFLOAT Unk31();
+    virtual TINT Unk7F0BB158();
+    virtual void Unk7F0BB160(TINT a_iUnk);
+    virtual void Unk7F0BB164(const TVector4 &a_rVec, TFLOAT a_fUnk);
+    virtual const TVector4 &Unk7F0BB168();
+    virtual TINT Unk36();
+    virtual void Unk37(TINT a_iUnk);
+    virtual TBOOL Unk38();
+    virtual void Unk39(bool a_bUnk);
+    virtual TBOOL Unk40();
+    virtual void Unk41(bool a_bUnk);
+    virtual void Unk42(TFLOAT a_fUnk);
+    virtual void Unk43(TINT a_iUnk);
+    virtual void Unk7F0BB174(TINT a_iUnk);
+    virtual TINT Unk7F0BB178();
+    virtual TVector4 Unk46();
     // Slot 47: clears the push (0x110 and 0x120).
-    virtual void Unk7F0BABB4() __asm__("fn_7F0BABB4");
+    virtual void Unk7F0BABB4();
     // Slot 48: stores !a_iUnk at 0x140 (ADanny's state 0x13 turns it on and off).
-    virtual void Unk7F0BAC48(bool a_bUnk) __asm__("fn_7F0BAC48");
-    virtual TINT Unk7F0BAC54() __asm__("fn_7F0BAC54");
-    virtual TINT Unk7F0BAC64() __asm__("fn_7F0BAC64");
-    virtual void Unk7F0BAC6C(TINT a_iUnk) __asm__("fn_7F0BAC6C");
-    virtual void Unk7F0B6F5C() __asm__("fn_7F0B6F5C");
+    virtual void Unk7F0BAC48(bool a_bUnk);
+    virtual TINT Unk7F0BAC54();
+    virtual TINT Unk7F0BAC64();
+    virtual void Unk7F0BAC6C(TINT a_iUnk);
+    virtual void Unk7F0B6F5C();
     // Slot 53: the walk of Unk27 (Unk27 passes its goal and delta time on):
     // turns and speeds up towards the goal, then asks the move probe
     // (CheckGroundMove) whether the step is free.
@@ -108,7 +108,7 @@ public:
     // Moves the owner by the velocity against the world and tells the
     // entities hit (their slots 32 and 33).
     void Unk7F0B8BC0(TFLOAT a_fDeltaTime);
-    void Unk7F0B8FF8(TFLOAT a_fDeltaTime) __asm__("fn_7F0B8FF8");
+    void Unk7F0B8FF8(TFLOAT a_fDeltaTime);
     // Steers the X/Z velocity towards a_rcDirection.
     void Unk7F0B90F8(TFLOAT a_fDeltaTime, const TVector4 &a_rcDirection);
     // Empty.

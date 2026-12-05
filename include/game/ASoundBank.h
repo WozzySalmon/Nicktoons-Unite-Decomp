@@ -39,24 +39,24 @@ public:
     virtual ~ASoundBank();
 
     static ASoundBank *LoadBank(const TString8 &a_rName, TINT a_iUnk) __asm__("fn_7F042E44");
-    static ASoundBank *Find(const TPString8 &a_rName) __asm__("fn_7F043640");
-    static void DestroyAll() __asm__("fn_7F0435C0");
-    static void Destroy(ASoundBank *a_pBank) __asm__("fn_7F04355C");
-    static ASoundBank *Create(const TPString8 &a_rName, const TPString8 &a_rLibrary, const TPString8 &a_rType, const TPString8 &a_rPath) __asm__("fn_7F043914");
+    static ASoundBank *Find(const TPString8 &a_rName);
+    static void DestroyAll();
+    static void Destroy(ASoundBank *a_pBank);
+    static ASoundBank *Create(const TPString8 &a_rName, const TPString8 &a_rLibrary, const TPString8 &a_rType, const TPString8 &a_rPath);
 
-    TINT FindIndex(const TPString8 &a_rName) __asm__("fn_7F043708");
+    TINT FindIndex(const TPString8 &a_rName);
     void ReadEntries(PProperties *a_pProperties, TINT a_iUnk) __asm__("fn_7F043B1C");
 
-    ASoundBankEntry &GetEntry(TINT a_iIndex) __asm__("fn_7F043904");
+    ASoundBankEntry &GetEntry(TINT a_iIndex);
     // The handle, loaded through the virtual GetHandle when there is none.
-    TINT LoadHandle(TINT a_iIndex, TINT a_iUnk) __asm__("fn_7F0437E0");
-    TINT GetRawHandle(TINT a_iIndex) __asm__("fn_7F0437CC");
-    TINT GetIndex(TINT a_iIndex) __asm__("fn_7F043850");
-    TPString8 *GetName(TINT a_iIndex) __asm__("fn_7F043864");
-    TINT GetFrequency(TINT a_iIndex) __asm__("fn_7F043878");
-    TFLOAT GetLength(TINT a_iIndex) __asm__("fn_7F04388C");
-    void SetMemory(TINT a_iIndex) __asm__("fn_7F0438B4");
-    void SetStream(TINT a_iIndex) __asm__("fn_7F0438DC");
+    TINT LoadHandle(TINT a_iIndex, TINT a_iUnk);
+    TINT GetRawHandle(TINT a_iIndex);
+    TINT GetIndex(TINT a_iIndex);
+    TPString8 *GetName(TINT a_iIndex);
+    TINT GetFrequency(TINT a_iIndex);
+    TFLOAT GetLength(TINT a_iIndex);
+    void SetMemory(TINT a_iIndex);
+    void SetStream(TINT a_iIndex);
 
     typedef T2Map<TPString8, ASoundBank *, TPString8::Comparator> BankMap;
     typedef T2DynamicVector<ASoundBankEntry> EntryVector;
@@ -79,7 +79,7 @@ public:
 class ASoundBankDir : public ASoundBank {
 public:
     virtual ~ASoundBankDir();
-    ASoundBankDir(const TPString8 &a_rName, const TPString8 &a_rPath) __asm__("fn_7F045620");
+    ASoundBankDir(const TPString8 &a_rName, const TPString8 &a_rPath);
     virtual TINT LoadSounds();
     virtual TINT UnloadSounds();
 };
@@ -88,7 +88,7 @@ public:
 class ASoundBankFile : public ASoundBank {
 public:
     virtual ~ASoundBankFile();
-    ASoundBankFile(const TPString8 &a_rName, const TPString8 &a_rPath) __asm__("fn_7F044684");
+    ASoundBankFile(const TPString8 &a_rName, const TPString8 &a_rPath);
     virtual TINT LoadSounds();
     virtual TINT UnloadSounds();
 };
@@ -96,7 +96,7 @@ public:
 class ASoundBankStream : public ASoundBank {
 public:
     virtual ~ASoundBankStream();
-    ASoundBankStream(const TPString8 &a_rName, const TPString8 &a_rPath) __asm__("fn_7F044CE0");
+    ASoundBankStream(const TPString8 &a_rName, const TPString8 &a_rPath);
     virtual TINT LoadSounds();
     virtual TINT UnloadSounds();
 };

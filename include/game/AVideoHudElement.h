@@ -17,12 +17,12 @@ public:
     AVideoHudElement();
     virtual ~AVideoHudElement();
 
-    virtual TBOOL Unk03() __asm__("fn_7F015ABC");
-    virtual void Unk04() __asm__("fn_7F015AC4");
-    virtual void Unk05() __asm__("fn_7F015AC8");
-    virtual void Unk06() __asm__("fn_7F015AD4");
-    virtual void Unk07() __asm__("fn_7F015AE0");
-    virtual void Unk08() __asm__("fn_7F015AE4");
+    virtual TBOOL Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
 
     TUINT32 m_uiUnk0C;      // 0xC
     TUINT32 m_uiUnk10;      // 0x10

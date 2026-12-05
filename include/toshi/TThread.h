@@ -23,9 +23,9 @@ public:
     TBOOL Create(TUINT a_uiStackSize, TINT a_iPriority, FLAGS a_eFlags);
     TBOOL Destroy();
     // The OS thread's entry point: runs Main, then Exit.
-    static void *ThreadEntry(void *a_pThread) __asm__("fn_7F2A13CC");
+    static void *ThreadEntry(void *a_pThread);
     // Exit for the thread that is running. The name is unknown.
-    static void ExitCurrent() __asm__("fn_7F2A1418");
+    static void ExitCurrent();
     static void Exit(TThread *a_pThread);
     static void Sleep(TUINT a_uiMilliseconds);
 

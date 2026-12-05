@@ -12,10 +12,10 @@ class TUnk7F1EFFE8;
 // Slots 1 to 5 replace the base's five virtuals.
 class TUnk7F1EE95C : public TUnk7F1ED53C {
 public:
-    TUnk7F1EE95C() __asm__("fn_7F1EE95C");
+    TUnk7F1EE95C();
     virtual ~TUnk7F1EE95C(); // slot 0: fn_7F1EE9F0
 
-    virtual void Unk7F1ED9E0(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2) __asm__("fn_7F1EEA38");
+    virtual void Unk7F1ED9E0(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2);
     virtual void Unk7F1EDC80() __asm__("fn_7F1EEB48");
     virtual void Unk7F1EDCD8(TFLOAT a_fDeltaTime) __asm__("fn_7F1EEC28");
     virtual void Unk7F1ED944(const TVector4 &a_rcPosition) __asm__("fn_7F1EEFC0");

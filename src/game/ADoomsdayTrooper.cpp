@@ -71,8 +71,8 @@ static TPString8Static s_strStunnedFlinch __asm__("lbl_801283B0") = "stunnedFlin
 static TPString8Static s_strIdle __asm__("lbl_801283BC") = "idle_lp";
 
 // Entry points in units that are still the original's code, named by address.
-void Unk7F05F410(void *a_pUnk, void *a_pModel) __asm__("fn_7F05F410");
-void *Unk7F05F25C(void *a_pUnk, const TString8 &a_rName) __asm__("fn_7F05F25C");
+void Unk7F05F410(void *a_pUnk, void *a_pModel) __asm__("Unk7F05F410__12TUnk7F05EF50P14AModelInstance");
+void *Unk7F05F25C(void *a_pUnk, const TString8 &a_rName) __asm__("Unk7F05F25C__12TUnk7F05EF50RC8TString8");
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }

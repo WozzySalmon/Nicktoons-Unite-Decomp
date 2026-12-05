@@ -29,9 +29,9 @@ public:
 
     virtual void Unk7F0181B0(TINT a_iUnk);
     // Shared with TUnk7F017890 and TUnk7F016E88, which call it by label.
-    virtual void *Unk7F019BCC() __asm__("fn_7F019BCC");
+    virtual void *Unk7F019BCC();
 
-    void Unk7F018998(TUnk24 a_oRecord) __asm__("fn_7F018998");
+    void Unk7F018998(TUnk24 a_oRecord);
     void Unk7F019540(TINT a_iIndex);
     void Unk7F019610(const TWCHAR *a_wszText, T2GUIFont *a_pFont, TINT a_iX, TINT a_iY,
                      TINT a_iShadowX, TINT a_iShadowY);

@@ -18,15 +18,15 @@ public:
     AFrontEndMovieState();
     virtual ~AFrontEndMovieState();
 
-    virtual void OnInsertion() __asm__("fn_7F0078F8");
-    virtual void OnRemoval() __asm__("fn_7F007918");
+    virtual void OnInsertion();
+    virtual void OnRemoval();
     // New in this class; does nothing.
-    virtual void Unk26() __asm__("fn_7F007938");
+    virtual void Unk26();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F00793C");
     // Adds the full-screen picture that shows the legal screen and the logos.
-    virtual void OnActivate() __asm__("fn_7F007D04");
-    virtual void OnDeactivate() __asm__("fn_7F007DB8");
-    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent) __asm__("fn_7F007E54");
+    virtual void OnActivate();
+    virtual void OnDeactivate();
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent);
 
     TUnk7F03800C *m_pPicture; // 0x58
     TFLOAT m_fTimer;          // 0x5C

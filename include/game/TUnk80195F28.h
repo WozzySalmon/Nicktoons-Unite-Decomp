@@ -29,7 +29,7 @@ public:
 
     TUnk80195F28(const TCHAR *a_szFile);
     ~TUnk80195F28();
-    TINT Unk7F245634(const char *a_pName) __asm__("fn_7F245634");
+    TINT Unk7F245634(const char *a_pName);
 
     static TUnk80195F28 *ms_pSingleton __asm__("lbl_80195F28");
 

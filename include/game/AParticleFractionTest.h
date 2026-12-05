@@ -12,9 +12,8 @@ class AParticleFractionTest : public AParticleTest {
     TDECLARE_CLASS();
 
 public:
-    virtual void Create(AParticleAffector *a_pAffector, const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
-        __asm__("fn_7F238318");
-    virtual TBOOL Test(const AParticle *a_pParticle) __asm__("fn_7F238420");
+    virtual void Create(AParticleAffector *a_pAffector, const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType);
+    virtual TBOOL Test(const AParticle *a_pParticle);
 
     TFLOAT m_fPassFraction; // 0x8: "PassFraction" (required)
 };

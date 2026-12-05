@@ -15,7 +15,7 @@ class AWeaponWaterSpray : public AWeapon {
     TDECLARE_CLASS();
 
 public:
-    AWeaponWaterSpray() __asm__("fn_7F19C934");
+    AWeaponWaterSpray();
     virtual ~AWeaponWaterSpray();
 
     // Inline: emitted after the static initialiser in the original.
@@ -23,13 +23,13 @@ public:
     virtual void Unk7F18BA0C(TFLOAT a_fDeltaTime) __asm__("fn_7F19CBA0");
     virtual TBOOL Unk7F18B4BC();
     // Starts firing. Its argument is unused, but the sprinkler passes 0.
-    virtual void Unk7F19CAD4(TBOOL a_bUnk) __asm__("fn_7F19CAD4");
+    virtual void Unk7F19CAD4(TBOOL a_bUnk);
 
     // Takes the model by reference: the original moves it into m_oModel.
     void Unk7F19C988(TRef<AModelInstance> a_refModel, TINT a_iJoint) __asm__("fn_7F19C988");
-    void Unk7F19CB40() __asm__("fn_7F19CB40");
+    void Unk7F19CB40();
     void Unk7F19D1F0(TMatrix44 &a_rMatrix, TVector4 &a_rVector, TINT a_iValue,
-                     const TVector4 &a_rDirection) __asm__("fn_7F19D1F0");
+                     const TVector4 &a_rDirection);
 
     AParticleEmitter *m_pUnk10;          // 0x10
     TRef<AModelInstance> m_pModel;   // 0x14: the spray's model

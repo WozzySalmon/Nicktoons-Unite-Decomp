@@ -14,10 +14,10 @@
 
 class TUnk8004FF50Deleter : public TUnk7F1808E0Base {
 public:
-    virtual TBOOL Unk5(TUnk7F068444 *) __asm__("fn_7F069938");
-    virtual TBOOL Unk7(ANTWorldEntity *) __asm__("fn_7F069940");
+    virtual TBOOL Unk5(TUnk7F068444 *);
+    virtual TBOOL Unk7(ANTWorldEntity *);
     virtual ~TUnk8004FF50Deleter();
-    virtual TBOOL Unk4(const TVector4 &a_rcNormal) __asm__("fn_7F06997C");
+    virtual TBOOL Unk4(const TVector4 &a_rcNormal);
 };
 
 inline TBOOL TUnk8004FF50Deleter::Unk5(TUnk7F068444 *) { return TFALSE; }

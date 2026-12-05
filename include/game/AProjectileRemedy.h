@@ -20,7 +20,7 @@ public:
     virtual void Unk03(TFLOAT a_fDeltaTime) __asm__("fn_7F1894AC");
     virtual void Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20) __asm__("fn_7F1892DC");
     virtual void Unk06() __asm__("fn_7F18940C");
-    virtual void Unk07() __asm__("fn_7F189478");
+    virtual void Unk07();
 
     TFLOAT m_fUnk40;            // 0x40: 1 at Unk05, counts down in Unk03
     AParticleSystemGeneric *m_pUnk44;     // 0x44: the particle effect

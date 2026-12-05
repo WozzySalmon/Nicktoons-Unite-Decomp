@@ -12,7 +12,7 @@
 // limits by the distance from this position to the camera.
 class TUnk7F0882E4 {
 public:
-    TUnk7F0882E4(TINT a_iKind) __asm__("fn_7F0882E4");
+    TUnk7F0882E4(TINT a_iKind);
     virtual ~TUnk7F0882E4();
 
     virtual void SetPosition(const TVector4 &a_rcPos) { m_vPos = a_rcPos; }

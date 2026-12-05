@@ -14,12 +14,12 @@ class TUnk7F1E0E88 {
 public:
     enum { KIND_WATER = 0, KIND_TOXIC = 1 };
 
-    TUnk7F1E0E88() __asm__("fn_7F1E0E88");
+    TUnk7F1E0E88();
     ~TUnk7F1E0E88();
 
     void Init(TINT a_iKind) __asm__("fn_7F1E0FB8");
     // Puts the splash at a_rPosition, facing a_rNormal, at a random turn.
-    void Start(const TVector4 &a_rPosition, const TVector4 &a_rNormal, TFLOAT a_fScale) __asm__("fn_7F1E1158");
+    void Start(const TVector4 &a_rPosition, const TVector4 &a_rNormal, TFLOAT a_fScale);
     void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F1E12E8");
 
     TRef<AModelInstance> m_oModel; // 0x0
@@ -40,8 +40,8 @@ public:
 
     // Starts a splash of kind a_iKind (0 water, 1 toxic) when one is free.
     void Unk7F1E1590(const TVector4 &a_rPosition, const TVector4 &a_rNormal, TINT a_iKind, TFLOAT a_fScale) __asm__("fn_7F1E1590");
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F1E15E8");
-    TUnk7F1E0E88 *GetFreeSplash(TINT a_iKind) __asm__("fn_7F1E1638");
+    void Update(TFLOAT a_fDeltaTime);
+    TUnk7F1E0E88 *GetFreeSplash(TINT a_iKind);
 
     TUnk7F1E0E88 m_aSplashes[NUM_SPLASHES]; // 0x4
 };

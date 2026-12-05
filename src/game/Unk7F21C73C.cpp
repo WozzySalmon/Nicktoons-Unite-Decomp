@@ -87,7 +87,7 @@ public:
 class TUnkFxNodeB : public TNodeList<TUnkFxNodeB>::TNode {
 public:
     ~TUnkFxNodeB();
-    TUnkFxNodeE *FindE(const TCHAR *a_szName) __asm__("fn_7F21D08C");
+    TUnkFxNodeE *FindE(const TCHAR *a_szName);
     TString8 m_strName;           // 0xC
     TUnkFxObjF **m_ppObjects;     // 0x18
     TINT m_iObjects;              // 0x1C

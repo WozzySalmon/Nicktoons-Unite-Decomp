@@ -19,16 +19,16 @@ public:
 
     // The caller passes 2 to destroy it and 3 to destroy and free it (it is
     // GCC's in-charge destructor, called by hand).
-    void Unk7F1E1EE8(TINT a_iMode) __asm__("fn_7F1E1EE8");
-    void Unk7F1E1F28(TFLOAT a_fUnk) __asm__("fn_7F1E1F28");
-    void Unk7F1E1F4C(TINT a_iUnk) __asm__("fn_7F1E1F4C");
-    void Unk7F1E1F70(TVector4 &a_rVec) __asm__("fn_7F1E1F70");
+    void Unk7F1E1EE8(TINT a_iMode);
+    void Unk7F1E1F28(TFLOAT a_fUnk);
+    void Unk7F1E1F4C(TINT a_iUnk);
+    void Unk7F1E1F70(TVector4 &a_rVec);
     // Starts the effect, then places the particle.
-    void Unk7F1E1FB8() __asm__("fn_7F1E1FB8");
+    void Unk7F1E1FB8();
     // Gives the particle back and forgets the effect.
-    void Unk7F1E201C() __asm__("fn_7F1E201C");
+    void Unk7F1E201C();
     // Replaces the particle by a new one with the stored values.
-    void Unk7F1E2060() __asm__("fn_7F1E2060");
+    void Unk7F1E2060();
 
     AParticleEmitter *m_pUnk00; // 0x0: the effect's emitter
     AParticle *m_pUnk04;        // 0x4: the particle it made

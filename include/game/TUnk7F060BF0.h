@@ -16,7 +16,7 @@ public:
     ~TUnk7F060D94();
 
     // Frees the texture object.
-    void Unk7F060F64() __asm__("fn_7F060F64");
+    void Unk7F060F64();
     // Makes the texture from one 0x34-byte description of the file's
     // "Textures" symbol.
     TBOOL Unk7F060DD0(void *a_pDescription) __asm__("fn_7F060DD0");
@@ -52,9 +52,9 @@ public:
     ~TUnk7F060FA4();
 
     void Unk7F061054() __asm__("fn_7F061054");
-    TBOOL Unk7F061130(TTRB *a_pTRB) __asm__("fn_7F061130");
+    TBOOL Unk7F061130(TTRB *a_pTRB);
     TBOOL Unk7F061178(void *a_pTextures) __asm__("fn_7F061178");
-    TUnk7F060FA4Texture *Unk7F061300(TINT a_iIndex) __asm__("fn_7F061300");
+    TUnk7F060FA4Texture *Unk7F061300(TINT a_iIndex);
     TINT Unk7F061310(const TCHAR *a_szName) __asm__("fn_7F061310");
 
     TString8 m_oName;               // 0x8
@@ -67,7 +67,7 @@ public:
 // at 4 (the 4 bytes before it are a singleton base).
 class TUnk7F060BF0 {
 public:
-    TUnk7F060FA4 *Unk7F060BF0(TTRB *a_pTRB, const TCHAR *a_szName) __asm__("fn_7F060BF0");
+    TUnk7F060FA4 *Unk7F060BF0(TTRB *a_pTRB, const TCHAR *a_szName);
     TUnk7F060FA4Texture *Unk7F060C84(const TCHAR *a_szName, TUnk7F060FA4 **a_ppFile, TINT *a_piIndex) __asm__("fn_7F060C84");
 
     static TUnk7F060BF0 *ms_pSingleton __asm__("lbl_801958B8");

@@ -18,15 +18,15 @@ public:
     ~TUnk80196050();
 
     // Creates the instance (returns TTRUE) and destroys it.
-    static TBOOL Create() __asm__("fn_7F295F30");
-    static void Destroy() __asm__("fn_7F295F68");
+    static TBOOL Create();
+    static void Destroy();
 
     // Set a pool and return it.
-    TPString8Pool *SetTPString8Pool(TPString8Pool *a_pPool) __asm__("fn_7F295F98");
-    TPString16Pool *SetTPString16Pool(TPString16Pool *a_pPool) __asm__("fn_7F295FA4");
+    TPString8Pool *SetTPString8Pool(TPString8Pool *a_pPool);
+    TPString16Pool *SetTPString16Pool(TPString16Pool *a_pPool);
 
-    static TPString8Pool *GetTPString8Pool() __asm__("fn_7F295FB0");
-    static TPString16Pool *GetTPString16Pool() __asm__("fn_7F295FBC");
+    static TPString8Pool *GetTPString8Pool();
+    static TPString16Pool *GetTPString16Pool();
 
     static TUnk80196050 *ms_pInstance __asm__("lbl_80196050");
 
@@ -54,13 +54,13 @@ public:
     // vsprintf into a_szString, then a 0 in its last byte (a_iSize - 1).
     static void String8Format(TCHAR *a_szString, TINT a_iSize, const TCHAR *a_szFormat, ...); // fn_7F296078
     // The same with a va_list.
-    static TINT String8FormatV(TCHAR *a_szString, TINT a_iSize, const TCHAR *a_szFormat, va_list a_vArgs) __asm__("fn_7F29612C");
+    static TINT String8FormatV(TCHAR *a_szString, TINT a_iSize, const TCHAR *a_szFormat, va_list a_vArgs);
     // Writes a_iValue in base a_iRadix (10, 8 or 16) into a_szString.
-    static TCHAR *String8IntToString(TINT a_iValue, TCHAR *a_szString, TINT a_iRadix) __asm__("fn_7F296170");
+    static TCHAR *String8IntToString(TINT a_iValue, TCHAR *a_szString, TINT a_iRadix);
     // A hash of the text: hash * 5 + each character.
-    static TINT String8Hash(const TCHAR *a_szString) __asm__("fn_7F296190");
+    static TINT String8Hash(const TCHAR *a_szString);
     // tolower.
-    static TCHAR CharToLower(TINT a_iChar) __asm__("fn_7F2961C4");
+    static TCHAR CharToLower(TINT a_iChar);
     static TFLOAT String8ToFloat(const TCHAR *a_szString); // fn_7F296204, atof
     // wcscmp, or wcsncmp when a_iLength isn't -1.
     static TINT String16Compare(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength = -1); // fn_7F296228
@@ -74,10 +74,10 @@ public:
     static TINT String16Format(TWCHAR *a_wszString, TINT a_iSize, const TWCHAR *a_wszFormat, ...); // fn_7F296364
     // vswprintf (a_iSize isn't used). A format that starts with '%' is
     // written with a space before it, and the space is taken off again.
-    static TINT String16FormatV(TWCHAR *a_wszString, TINT a_iSize, const TWCHAR *a_wszFormat, va_list a_vArgs) __asm__("fn_7F2963F4");
+    static TINT String16FormatV(TWCHAR *a_wszString, TINT a_iSize, const TWCHAR *a_wszFormat, va_list a_vArgs);
     // A copy in new memory (TMalloc) of a_iLength characters (all of them
     // for -1), with a 0 after them.
-    static TWCHAR *String16Duplicate(const TWCHAR *a_wszString, TINT a_iLength) __asm__("fn_7F296470");
+    static TWCHAR *String16Duplicate(const TWCHAR *a_wszString, TINT a_iLength);
     // Widens up to a_iLength characters (all of them for -1) and ends a_wszDst.
     static TWCHAR *StringCharToUnicode(TWCHAR *a_wszDst, const TCHAR *a_szSrc, TINT a_iLength); // fn_7F2964E8
     // Copies a_iLength characters, keeping the low byte of each.

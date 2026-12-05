@@ -44,35 +44,35 @@ public:
     TUnk80195710() __asm__("fn_7F039DC4");
     ~TUnk80195710();
 
-    void Unk7F03A2AC(TFLOAT a_fUnk) __asm__("fn_7F03A2AC");
+    void Unk7F03A2AC(TFLOAT a_fUnk);
     // The first argument is the music id AMusicTrigger stores at +0xC.
-    void Unk7F03A21C(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F03A21C");
+    void Unk7F03A21C(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
     void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F039E8C");
     void Unk7F03A324(TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F03A324");
-    TINT Unk7F03A3F4() __asm__("fn_7F03A3F4");
-    void Unk7F03A078(TINT a_iUnk) __asm__("fn_7F03A078");
+    TINT Unk7F03A3F4();
+    void Unk7F03A078(TINT a_iUnk);
     // TTRUE when the track a_iTrack is the one playing (the front-end
     // screens test 0x2A, their music, before starting it).
-    TBOOL Unk7F03A6AC(TINT a_iTrack) __asm__("fn_7F03A6AC");
+    TBOOL Unk7F03A6AC(TINT a_iTrack);
     // Stops the music.
-    void Unk7F03A780() __asm__("fn_7F03A780");
+    void Unk7F03A780();
 
     // Queues a command (on the second list while the queue is held).
-    void Unk7F03A0F8(TUnk80195710Command *a_pCommand) __asm__("fn_7F03A0F8");
+    void Unk7F03A0F8(TUnk80195710Command *a_pCommand);
     // Deletes every queued command and the current one.
-    void Unk7F03A134() __asm__("fn_7F03A134");
+    void Unk7F03A134();
     // Stops the sound.
-    void Unk7F03A444() __asm__("fn_7F03A444");
+    void Unk7F03A444();
     // Starts track a_iTrack.
     void Unk7F03A490(TINT a_iTrack) __asm__("fn_7F03A490");
     // The "Music" group's volume (the manager isn't used).
-    TFLOAT Unk7F03A4D8() __asm__("fn_7F03A4D8");
+    TFLOAT Unk7F03A4D8();
     // Sets the sound's volume to a_fVolume times the group's.
-    void Unk7F03A568(TFLOAT a_fVolume) __asm__("fn_7F03A568");
+    void Unk7F03A568(TFLOAT a_fVolume);
     // Same as Unk7F03A5E8 (nothing uses the result).
-    void Unk7F03A5C8() __asm__("fn_7F03A5C8");
+    void Unk7F03A5C8();
     // TTRUE while a sound is playing.
-    TBOOL Unk7F03A5E8() __asm__("fn_7F03A5E8");
+    TBOOL Unk7F03A5E8();
     void Unk7F03A600(TINT a_iPause) __asm__("fn_7F03A600");
     void Unk7F03A65C(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F03A65C");
 

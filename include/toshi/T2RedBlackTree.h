@@ -13,7 +13,7 @@ public:
     T2GenericRedBlackTreeNode();
     // Makes the node point at itself (ms_oNil). The game passes 0; the
     // argument's type and the name are unknown.
-    T2GenericRedBlackTreeNode(TINT a_iUnused) __asm__("fn_7F29A5AC");
+    T2GenericRedBlackTreeNode(TINT a_iUnused);
     ~T2GenericRedBlackTreeNode();
 
     TINT m_iRed;                         // 0x0

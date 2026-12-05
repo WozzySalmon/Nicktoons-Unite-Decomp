@@ -44,8 +44,8 @@ public:
     virtual ~TGUIFunction() {}
 
     virtual TGUIFunction *Clone() = 0;
-    virtual TBOOL Deserialise(const PProperties *a_pProperties) __asm__("fn_7F261D08");
-    virtual TBOOL Serialise(PProperties *a_pProperties) __asm__("fn_7F261E08");
+    virtual TBOOL Deserialise(const PProperties *a_pProperties);
+    virtual TBOOL Serialise(PProperties *a_pProperties);
     virtual TFLOAT ComputeNormalised(TFLOAT a_fValue) = 0;
 
     // OpenBarnyard's TGUIFunction::Compute, inlined into the components'

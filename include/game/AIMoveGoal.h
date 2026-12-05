@@ -6,8 +6,8 @@
 // OpenToshi's AIMoveGoal_t, 0x30 bytes in this game. Reset is
 // fn_7F1AD0C4 and the empty GetGoal copy is fn_7F1AD0C0.
 struct AIMoveGoal_t {
-    const TVector4 &GetGoal() const __asm__("fn_7F1AD0C0");
-    void Reset() __asm__("fn_7F1AD0C4");
+    const TVector4 &GetGoal() const;
+    void Reset();
 
     TVector4 m_vGoal;       // 0x00
     TVector4 m_vFacing;     // 0x10

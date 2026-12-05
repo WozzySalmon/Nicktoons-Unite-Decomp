@@ -10,7 +10,7 @@
 #include "toshi/TStringManager.h"
 
 // External helpers that have no declaration in a Toshi decompilation.
-extern void Unk7F2B2504() __asm__("fn_7F2B2504");
+extern void Unk7F2B2504() __asm__("GetX__9TViewport");
 
 TClass *TFileLexerUTF8::GetClass() const { return &ms_oClass; }
 TObject *TFileLexerUTF8::CreateTObject() { return new TFileLexerUTF8(); }
@@ -224,7 +224,7 @@ TFileLexerUTF8::Token TFileLexerUTF8::GetNextToken()
 static TCHAR s_acTFileLexerUTF8WordBuffer[0x804];
 
 extern TINT Unk800080D0(const TCHAR *, const TCHAR *, ...) __asm__("fn_800080D0");
-extern TCHAR CharToLower(TINT) __asm__("fn_7F2961C4");
+extern TCHAR CharToLower(TINT) __asm__("CharToLower__14TStringManageri");
 
 TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
 {

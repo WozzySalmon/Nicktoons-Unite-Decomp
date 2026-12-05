@@ -10,10 +10,10 @@
 class TUnk7F1D0668 {
 public:
     TUnk7F1D0668() : m_iLast(-1) {}
-    void Push(TUnkGUIElement *const *a_ppElement) __asm__("fn_7F1D0668");
-    TINT GetCount() __asm__("fn_7F1D0690");
-    TUnkGUIElement **At(TINT a_iIndex) __asm__("fn_7F1D069C");
-    void Clear() __asm__("fn_7F1D39FC");
+    void Push(TUnkGUIElement *const *a_ppElement);
+    TINT GetCount();
+    TUnkGUIElement **At(TINT a_iIndex);
+    void Clear();
 
     TINT m_iLast;
     TUnkGUIElement *m_apElements[20];

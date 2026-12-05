@@ -14,10 +14,9 @@ class AParticleAgeTest : public AParticleTest {
 public:
     AParticleAgeTest();
 
-    virtual void Create(AParticleAffector *a_pAffector, const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
-        __asm__("fn_7F238070");
-    virtual TBOOL Test(const AParticle *a_pParticle) __asm__("fn_7F238188");
-    virtual TFLOAT GetFraction(const AParticle *a_pParticle) __asm__("fn_7F2381DC");
+    virtual void Create(AParticleAffector *a_pAffector, const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType);
+    virtual TBOOL Test(const AParticle *a_pParticle);
+    virtual TFLOAT GetFraction(const AParticle *a_pParticle);
 
     TFLOAT m_fMinAge; // 0x8: "MinAge" (required), 0 at first
     TFLOAT m_fMaxAge; // 0xC: "MaxAge" (optional), -1 at first

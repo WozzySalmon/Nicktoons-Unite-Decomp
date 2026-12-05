@@ -34,8 +34,8 @@ public:
     virtual ~TUnk80195AE0();
 
     // Loads the 9 TRB files the enemies' animations come from (fn_7F0C48FC), and frees them.
-    void Unk7F0C48FC(TINT a_iUnk) __asm__("fn_7F0C48FC");
-    void Unk7F0C49A8(TINT a_iUnk) __asm__("fn_7F0C49A8");
+    void Unk7F0C48FC(TINT a_iUnk);
+    void Unk7F0C49A8(TINT a_iUnk);
     // Finds the waiting enemy with the entity id a_iId (ANTWorldEntity's word
     // at 4; ASSeqController passes an actor id), or the one named a_rName.
     ANTWorldEntity *Unk7F0C4A30(TINT a_iId) __asm__("fn_7F0C4A30");
@@ -43,10 +43,10 @@ public:
 
     void Unk7F0C47C0(TINT a_iValue) __asm__("fn_7F0C47C0");
     // The per-frame update (Unk7F06ADE0 calls it).
-    void Unk7F0C4028(TFLOAT a_fDeltaTime) __asm__("fn_7F0C4028");
+    void Unk7F0C4028(TFLOAT a_fDeltaTime);
     void Unk7F0C404C(TINT a_iKey, TINT a_iCount) __asm__("fn_7F0C404C");
     // Called once for each controller in OnUpdate.
-    void Unk7F0C4894(TINT a_iIndex) __asm__("fn_7F0C4894");
+    void Unk7F0C4894(TINT a_iIndex);
     // fn_7F0C4380 reads r3-r10 and two stack arguments (10 total). APropShakable,
     // AProjectileCrockerSpawnGrunt, APhaseSoldier and AEnemyTrigger all call it.
     // The three small values are words in the original (stored with stw).
@@ -54,9 +54,9 @@ public:
                              TINT a_iUnk30, TINT a_iUnk31, void *a_pUnk40, TINT a_iUnk32,
                              void *a_pUnk38, TINT a_iUnk) __asm__("fn_7F0C4380");
 
-    TINT Unk7F0C4794(TINT a_iId) __asm__("fn_7F0C4794");
+    TINT Unk7F0C4794(TINT a_iId);
     void Unk7F0C4630(AEnemy *a_pEnemy) __asm__("fn_7F0C4630");
-    TINT Unk7F0C4768(TINT a_iId) __asm__("fn_7F0C4768");
+    TINT Unk7F0C4768(TINT a_iId);
 
 
     T2DList<TUnk7F0C4D4C> m_aoUnk04[27]; // 0x04: enemies waiting, for each type

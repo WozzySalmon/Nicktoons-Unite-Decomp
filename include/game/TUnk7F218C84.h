@@ -10,17 +10,17 @@ class TUnk7F2AE940;
 class TUnk7F2AE940;
 class TUnk7F218C84 : public TUnkGUIElement {
 public:
-    TUnk7F218C84() __asm__("fn_7F218C84");
+    TUnk7F218C84();
     // Slot 0 (fn_7F218CDC): releases the font and the text element.
     virtual ~TUnk7F218C84();
     // Slot 3 (fn_7F218E94): draws nothing.
     virtual void Render();
 
     // Makes the text element (font "Rekord_16") and puts it in the middle.
-    void Unk7F218D74(TFLOAT a_fScale) __asm__("fn_7F218D74");
-    void Unk7F218E2C(TINT a_iUnk1, TFLOAT a_fUnk, const TWCHAR *a_wszText) __asm__("fn_7F218E2C");
-    void Unk7F218E44(TFLOAT a_fDeltaTime) __asm__("fn_7F218E44");
-    void Unk7F218E98() __asm__("fn_7F218E98");
+    void Unk7F218D74(TFLOAT a_fScale);
+    void Unk7F218E2C(TINT a_iUnk1, TFLOAT a_fUnk, const TWCHAR *a_wszText);
+    void Unk7F218E44(TFLOAT a_fDeltaTime);
+    void Unk7F218E98();
 
     TFLOAT m_fUnk4C;      // 0x4C: time shown
     TFLOAT m_fUnk50;      // 0x50: time to show (0: not showing)

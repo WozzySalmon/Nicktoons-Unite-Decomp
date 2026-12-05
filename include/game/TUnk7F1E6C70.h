@@ -9,13 +9,13 @@
 // leaves the current value at +8.
 class TUnk7F1E6C70 {
 public:
-    TUnk7F1E6C70(TFLOAT a_fMin, TFLOAT a_fChangeAcc, TFLOAT a_fDuration) __asm__("fn_7F1E6C70");
+    TUnk7F1E6C70(TFLOAT a_fMin, TFLOAT a_fChangeAcc, TFLOAT a_fDuration);
     // The setter TUnk7F1E6CA0 also has (the same function, fn_7F1E6CB4).
-    void Unk7F1E6CB4(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDuration) __asm__("fn_7F1E6CB4");
-    void Unk7F1E6CE4() __asm__("fn_7F1E6CE4");
-    void Unk7F1E6DA4(TFLOAT a_fDelta) __asm__("fn_7F1E6DA4");
+    void Unk7F1E6CB4(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDuration) __asm__("Unk7F1E6CB4__12TUnk7F1E6CA0fff");
+    void Unk7F1E6CE4();
+    void Unk7F1E6DA4(TFLOAT a_fDelta) __asm__("Unk7F1E6DA4__12TUnk7F1E6CA0f");
     // Sets a mode (0 or 1) and the current value read through m_fUnk8.
-    void Unk7F1E6D0C(TINT a_iMode, TFLOAT a_fValue) __asm__("fn_7F1E6D0C");
+    void Unk7F1E6D0C(TINT a_iMode, TFLOAT a_fValue);
 
     TFLOAT m_fUnk0;        // 0x0: the limit
     TFLOAT m_fUnk4;        // 0x4: the pull back

@@ -20,8 +20,8 @@ public:
     virtual void Unk80012EBC_6() = 0;
     // Gives the position of the object that lbl_80195670 holds, with w = 1.
     virtual void Unk7F01FB74(TVector4 &a_rPosition) __asm__("fn_7F01FB74");
-    virtual void Unk7F01FB68() __asm__("fn_7F01FB68");
-    virtual void Unk7F01FC8C() __asm__("fn_7F01FC8C");
+    virtual void Unk7F01FB68();
+    virtual void Unk7F01FC8C();
 
     TINT m_iUnk4; // 0x4
     TINT m_iUnk8; // 0x8

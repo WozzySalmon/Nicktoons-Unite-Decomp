@@ -383,9 +383,9 @@ public:
     static void Unk7F2B3964() __asm__("Unk7F2B3964__12TUnk7F2B38EC");
 };
 
-void Unk7F2B2580(TViewport *a_pViewport, TINT a_iUnk) __asm__("fn_7F2B2580");
+void Unk7F2B2580(TViewport *a_pViewport, TINT a_iUnk) __asm__("AllowDepthClear__9TViewporti");
 void Unk7F2BA864(TUnk7F2BA68C *a_pGUI) __asm__("fn_7F2BA864");
-void Unk7F05FD70(TUnk7F05EF50 *a_pManager, TFLOAT a_fDeltaTime) __asm__("fn_7F05FD70");
+void Unk7F05FD70(TUnk7F05EF50 *a_pManager, TFLOAT a_fDeltaTime) __asm__("Unk7F05FD70__12TUnk7F05EF50f");
 // The viewport manager's update, which the original calls with the frame time in f1.
 void Unk7F055258(AMultiViewportManager *a_pManager, TFLOAT a_fDeltaTime) __asm__("Unk7F055258__21AMultiViewportManager");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
@@ -461,7 +461,7 @@ void TUnk7F055728::Update(TFLOAT a_fDeltaTime)
 
 extern TFLOAT lbl_8004F1B0 __asm__("lbl_8004F1B0");
 extern TObject *lbl_80195888 __asm__("lbl_80195888");
-void Unk7F060400() __asm__("fn_7F060400");
+void Unk7F060400() __asm__("Unk7F060400__12TUnk7F05EF50");
 
 template <class T>
 static inline void DestroyShader(T *a_pShader)
@@ -502,18 +502,18 @@ void TUnk7F055728::Shutdown()
 // itself can't be included: ProDG stops silently on it in this unit).
 class AGUIRenderObject {
 public:
-    TViewport *Unk7F0351C4() __asm__("fn_7F0351C4");
+    TViewport *Unk7F0351C4() __asm__("Unk7F0351C4__16AGUIRenderObject");
 };
 
 class TUnk7F03534C {
 public:
-    void Unk7F03534C(AGUIRenderObject *a_pUnk4) __asm__("fn_7F03534C");
+    void Unk7F03534C(AGUIRenderObject *a_pUnk4) __asm__("Unk7F03534C__12TUnk7F03534CP16AGUIRenderObject");
     TUINT8 m_aUnk00[8];
 };
 
-void Unk7F03535C(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("fn_7F03535C");
-void Unk7F0353A8(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("fn_7F0353A8");
-void Unk7F03540C(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("fn_7F03540C");
+void Unk7F03535C(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("Unk7F03535C__12TUnk7F03534C");
+void Unk7F0353A8(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("Unk7F0353A8__12TUnk7F03534C");
+void Unk7F03540C(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("Unk7F03540C__12TUnk7F03534C");
 
 // Draws one of the GUI manager's render objects (a_iIndex picks it).
 void TUnk7F055728::Unk7F0566D0(TINT a_iIndex, TFLOAT)
@@ -540,8 +540,8 @@ void TUnk7F055728::Unk7F0566D0(TINT a_iIndex, TFLOAT)
     pRenderer->SetCurrentContext(pOld);
 }
 
-void Unk7F1D8CD0(void *a_pThis) __asm__("fn_7F1D8CD0");
-void Unk7F05FE2C(TUnk7F05EF50 *a_pThis) __asm__("fn_7F05FE2C");
+void Unk7F1D8CD0(void *a_pThis) __asm__("Unk7F1D8CD0__12TUnk80195D30");
+void Unk7F05FE2C(TUnk7F05EF50 *a_pThis) __asm__("Unk7F05FE2C__12TUnk7F05EF50");
 void Unk7F21F6E0(void *a_pThis) __asm__("fn_7F21F6E0");
 void Unk7F05A07C(TUnk80195870 *a_pThis) __asm__("fn_7F05A07C");
 void Unk7F0587AC(TUnk7F057970 *a_pThis) __asm__("fn_7F0587AC");
@@ -808,7 +808,7 @@ void TUnk7F057970::Unk7F0593E4()
     }
 }
 
-void Unk7F05F410(TUnk7F05EF50 *a_pManager, TINT a_iKey) __asm__("fn_7F05F410");
+void Unk7F05F410(TUnk7F05EF50 *a_pManager, TINT a_iKey) __asm__("Unk7F05F410__12TUnk7F05EF50P14AModelInstance");
 
 TUnk80195870::TUnk80195870() {}
 
@@ -1245,9 +1245,9 @@ void TUnk80195870::Unk7F05A07C()
 class TUnk7F05A510Node : public TGenericDList::TNode {
 public:
     // Sets the record up from a library entry (fn_7F05AB00).
-    void Unk7F05AB00(const void *a_pEntry) __asm__("fn_7F05AB00");
+    void Unk7F05AB00(const void *a_pEntry);
     // Lets the texture go and clears the name (fn_7F05AB6C).
-    void Unk7F05AB6C() __asm__("fn_7F05AB6C");
+    void Unk7F05AB6C();
 
     void *m_pUnk08;      // 0x8: the texture library's entry
     TString8 m_oName;    // 0xC
@@ -1322,7 +1322,7 @@ public:
     TUnk7F060D94();
     ~TUnk7F060D94();
     void Init(const void *a_pEntry) __asm__("fn_7F060DD0");
-    void Destroy() __asm__("fn_7F060F64");
+    void Destroy() __asm__("Unk7F060F64__12TUnk7F060D94");
 
     TINT m_iUnk0;
     TINT m_iUnk4;
@@ -1333,13 +1333,13 @@ public:
 class TUnk7F05A510Node;
 class TTextureStack {
 public:
-    TTextureStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize) __asm__("fn_7F299EC0");
-    void Push() __asm__("fn_7F299F38");
+    TTextureStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize) __asm__("__12TUnk7F299EC0P11T2Allocatorii");
+    void Push() __asm__("Push__12TUnk7F299EC0");
 
-    void **Unk7F05A9BC() __asm__("fn_7F05A9BC");
-    void Unk7F05A9F0(TUnk7F05A510Node *const *a_ppNode) __asm__("fn_7F05A9F0");
-    TINT Unk7F05AA38() __asm__("fn_7F05AA38");
-    void **Unk7F05AA40(TINT a_iIndex) __asm__("fn_7F05AA40");
+    void **Unk7F05A9BC();
+    void Unk7F05A9F0(TUnk7F05A510Node *const *a_ppNode);
+    TINT Unk7F05AA38();
+    void **Unk7F05AA40(TINT a_iIndex);
 
     TINT m_iUnk00;
     TINT m_iItemSize;         // 0x4
@@ -1494,7 +1494,7 @@ const TCHAR *Unk7F05ABD4(const TTextureEntry *a_pEntry) { return a_pEntry->m_szN
 
 // The game's running number for these models.
 extern TINT lbl_80195878 __asm__("lbl_80195878");
-void Unk7F2BA138(TRenderInterface *a_pRenderer) __asm__("fn_7F2BA138");
+void Unk7F2BA138(TRenderInterface *a_pRenderer) __asm__("Unk7F2BA138__18TRenderGCInterface");
 
 // Makes the model's short name from a path: the part after the last slash,
 // up to the first underscore, at most 8 characters.
@@ -1613,7 +1613,7 @@ public:
     TUnk7F0674Entity() __asm__("fn_7F067434");
     TUINT8 m_aUnk00[0x94];
 };
-void Unk7F0674F8(TUnk7F0674Entity *a_pEntity, TINT a_iModel) __asm__("fn_7F0674F8");
+void Unk7F0674F8(TUnk7F0674Entity *a_pEntity, TINT a_iModel) __asm__("Unk7F0674F8__12TUnk7F067434P6TModel");
 
 // Makes the 0x94-byte collision entity if the model has any collision data.
 void TUnk7F05ABDC::Unk7F05AF44()
@@ -1658,7 +1658,7 @@ TString8 *TUnk7F05ABDC::Unk7F05B4E8(TString8 *a_pOut, const TString8 &a_rPath)
 
 extern TFLOAT lbl_8004F358 __asm__("lbl_8004F358");
 extern TFLOAT lbl_8004F35C __asm__("lbl_8004F35C");
-TUnk7F2A40E0 *Unk7F2A498C(TManagedModel *a_pModel, const TCHAR *a_szName) __asm__("fn_7F2A498C");
+TUnk7F2A40E0 *Unk7F2A498C(TManagedModel *a_pModel, const TCHAR *a_szName) __asm__("CreateSceneObject__13TManagedModel");
 
 // Makes a model instance of the model and keeps a reference to it.
 TRef<AModelInstance> TUnk7F05ABDC::Unk7F05B10C()
@@ -2040,7 +2040,7 @@ void AModelInstance::Unk7F05D584(const TVector4 &a_rVec)
 // Sets the two words at 0x98 from the entry the manager at lbl_80195918 gives.
 class TUnk80195918 {
 public:
-    TINT *Unk7F06CDA0(TINT a_iIndex) __asm__("fn_7F06CDA0");
+    TINT *Unk7F06CDA0(TINT a_iIndex) __asm__("Unk7F06CDA0__12TUnk7F06A114i");
     static TUnk80195918 *ms_pSingleton __asm__("lbl_80195918");
 };
 

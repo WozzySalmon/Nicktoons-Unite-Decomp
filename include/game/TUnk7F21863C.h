@@ -16,12 +16,12 @@ public:
     TUnk7F21863C() __asm__("fn_7F21863C");
     virtual ~TUnk7F21863C();
     // Slot 1 (fn_7F218BEC): makes the text blink.
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F218BEC");
+    virtual void Tick(TFLOAT a_fDeltaTime);
 
     // Sets the text and whether it blinks (fn_7F218894).
-    void Unk7F218894(const TWCHAR *a_wszText, TINT a_iUnk2) __asm__("fn_7F218894");
+    void Unk7F218894(const TWCHAR *a_wszText, TINT a_iUnk2);
     // Switches the prompt on (1) or off.
-    void Unk7F218BB4(TINT a_iEnabled) __asm__("fn_7F218BB4");
+    void Unk7F218BB4(TINT a_iEnabled);
     void Unk7F218A1C() __asm__("fn_7F218A1C");
 
     void *m_pFont;               // 0xB4

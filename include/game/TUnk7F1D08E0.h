@@ -15,7 +15,7 @@
 // A colour packed as 0xRRGGBBAA; fn_7F1D1780 replaces its alpha by a float's.
 struct TUnk7F1D1780 {
     TUINT32 m_uiValue;
-    void SetAlpha(TFLOAT a_fAlpha) __asm__("fn_7F1D1780");
+    void SetAlpha(TFLOAT a_fAlpha);
 };
 
 class TUnk7F1D2778;
@@ -36,7 +36,7 @@ public:
 class TUnk7F1D08E0 {
 public:
     TUnk7F1D08E0(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_iUnk60,
-                 TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F1D08E0");
+                 TFLOAT a_fWidth, TFLOAT a_fHeight);
     virtual ~TUnk7F1D08E0();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
@@ -47,21 +47,21 @@ public:
     virtual const TWCHAR *GetTitle() = 0;
 
     void Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk) __asm__("fn_7F1D0D3C");
-    void SetTitle(const TWCHAR *a_wszText) __asm__("fn_7F1D15C8");
-    void SetHint(const TWCHAR *a_wszText) __asm__("fn_7F1D1620");
-    void SetCaption(const TWCHAR *a_wszText) __asm__("fn_7F1D1678");
+    void SetTitle(const TWCHAR *a_wszText);
+    void SetHint(const TWCHAR *a_wszText);
+    void SetCaption(const TWCHAR *a_wszText);
     TINT Unk7F1D16D0() __asm__("fn_7F1D16D0");
-    void Unk7F1D1720() __asm__("fn_7F1D1720");
+    void Unk7F1D1720();
     void Unk7F1D1C88(TFLOAT a_fAlpha) __asm__("fn_7F1D1C88");
     void Unk7F1D1D40(TINT a_iSelected) __asm__("fn_7F1D1D40");
-    void Unk7F1D20F0(TINT a_iIndex) __asm__("fn_7F1D20F0");
-    void Unk7F1D243C() __asm__("fn_7F1D243C");
+    void Unk7F1D20F0(TINT a_iIndex);
+    void Unk7F1D243C();
     void Unk7F1D24F0(TINT a_iController) __asm__("fn_7F1D24F0");
-    void Unk7F1D260C(TINT a_iColourA, TINT a_iColourB) __asm__("fn_7F1D260C");
+    void Unk7F1D260C(TINT a_iColourA, TINT a_iColourB);
     TINT Unk7F1D2654() __asm__("fn_7F1D2654");
-    const TWCHAR *Unk7F1D2688() __asm__("fn_7F1D2688");
-    TBOOL Unk7F1D271C() __asm__("fn_7F1D271C");
-    TFLOAT Unk7F1D2754() __asm__("fn_7F1D2754");
+    const TWCHAR *Unk7F1D2688();
+    TBOOL Unk7F1D271C();
+    TFLOAT Unk7F1D2754();
 
     TUnk7F1D2778 **m_ppItems;      // 0x00
     TINT m_iCount;                 // 0x04
@@ -100,12 +100,12 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void Render();
 
-    TBOOL Unk7F1D2A54() __asm__("fn_7F1D2A54");
+    TBOOL Unk7F1D2A54();
     void Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TINT a_iUnkA0) __asm__("fn_7F1D2A68");
     TBOOL Unk7F1D3094(TINT a_iUnk) __asm__("fn_7F1D3094");
     void Unk7F1D3274() __asm__("fn_7F1D3274");
-    void Unk7F1D3588(TBOOL a_bSelected, TUINT32 a_uiColour) __asm__("fn_7F1D3588");
-    TBOOL Unk7F1D39B8() __asm__("fn_7F1D39B8");
+    void Unk7F1D3588(TBOOL a_bSelected, TUINT32 a_uiColour);
+    TBOOL Unk7F1D39B8();
 
     TUnk7F2AE940 *m_pUnk4C;        // 0x4C: the name
     TUnk7F2AE940 *m_pUnk50;        // 0x50: the level text

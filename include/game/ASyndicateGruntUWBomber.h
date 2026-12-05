@@ -17,8 +17,8 @@ public:
 public:
     ASyndicateGruntUWBomber();
     virtual ~ASyndicateGruntUWBomber();
-    virtual TINT Unk145() __asm__("fn_7F0CD37C");
-    virtual TFLOAT Unk7F0CB044() __asm__("fn_7F0CD384");
+    virtual TINT Unk145();
+    virtual TFLOAT Unk7F0CB044();
 };
 
 inline ASyndicateGruntUWBomber::~ASyndicateGruntUWBomber() {}

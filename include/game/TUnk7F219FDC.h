@@ -82,7 +82,7 @@ public:
     // Slot 1 (fn_7F21A2A8).
     virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F21A2A8");
     // Slot 3 (fn_7F21A4CC): draws the children.
-    virtual void Render() __asm__("fn_7F21A4CC");
+    virtual void Render();
 
     // Starts (1) or stops the front-end sound this element plays.
     void SetSound(TINT a_iOn) __asm__("fn_7F21A460");

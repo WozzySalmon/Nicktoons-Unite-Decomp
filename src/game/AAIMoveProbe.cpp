@@ -87,8 +87,8 @@ struct AAIProbePoly {
 
 // The polygons of one collision object (a TStack: the top, then the items).
 struct AAIProbePolys {
-    TINT Size() __asm__("fn_7F064A34");
-    AAIProbePoly **At(TINT a_iIndex) __asm__("fn_7F067888");
+    TINT Size() __asm__("Unk7F064A34__12TUnk7F064A34");
+    AAIProbePoly **At(TINT a_iIndex) __asm__("Unk7F067888__12TUnk7F067434i");
 
     TINT m_iTop;
 };

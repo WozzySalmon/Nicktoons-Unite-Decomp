@@ -55,9 +55,9 @@ public:
     static TBOOL CreateStaticData(TUINT a_uiMaxMaterials, TUINT a_uiMaxRenderPackets);
     // Takes the memory of a_uiSize bytes' worth of render packets from the
     // end of the packet buffer (the loading screen uses it).
-    static void *Unk7F2B30A4(TUINT a_uiSize) __asm__("fn_7F2B30A4");
+    static void *Unk7F2B30A4(TUINT a_uiSize);
     // Gives the packets taken by Unk7F2B30A4 back.
-    static void Unk7F2B30F8() __asm__("fn_7F2B30F8");
+    static void Unk7F2B30F8();
 
     TBOOL Create(TShader *a_pShader, TINT a_iPriority);
     TRegMaterial *RegisterMaterial(TMaterial *a_pMat);

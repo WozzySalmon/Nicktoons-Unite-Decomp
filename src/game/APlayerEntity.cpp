@@ -2186,7 +2186,7 @@ TBOOL APlayerEntity::Unk7F0A3260()
 
 // The box test of the collision object's mesh list (as in Unk7F062D44.cpp).
 TBOOL Unk7F068318(TUnk7F067DE0 *a_pList, const TVector4 &a_rCentre, TVector4 *a_pHalf, TINT a_iType,
-                  void *a_pFilter) __asm__("fn_7F068318");
+                  void *a_pFilter) __asm__("Unk7F068318__12TUnk7F067DE0iiii");
 
 TINT APlayerEntity::Unk7F0A34A8()
 {

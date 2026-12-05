@@ -48,7 +48,7 @@ class ASoundManager {
 public:
     // Looks a_rName up in a tree and returns a float of that entry (the
     // volume of a group of sounds?).
-    TFLOAT Unk7F03D688(const TPString8 &a_rName) __asm__("fn_7F03D688");
+    TFLOAT Unk7F03D688(const TPString8 &a_rName) __asm__("Unk7F03D688__13ASoundManagerRC9TPString8");
 
     static ASoundManager *ms_pSingleton __asm__("lbl_80195730");
 };
@@ -74,9 +74,9 @@ public:
 // AGameStateController).
 class TUnk7F0115C4 {
 public:
-    void PushState(AGameState *a_pState) __asm__("fn_7F011918");
+    void PushState(AGameState *a_pState) __asm__("PushState__12TUnk7F0115C4P10AGameState");
     // Removes the states (AApplication.h's Shutdown).
-    void Shutdown() __asm__("fn_7F011FD0");
+    void Shutdown() __asm__("Shutdown__12TUnk7F0115C4");
 
     static TUnk7F0115C4 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F0115C4.ms_pSingleton");
 };
@@ -94,7 +94,7 @@ extern TUnkApp g_oTheApp;
 // The main menu (game/Unk7F006B28.cpp, 0x78 bytes).
 class AFrontEndMainMenuState : public AFrontEndState {
 public:
-    AFrontEndMainMenuState(TBOOL a_bUnk) __asm__("fn_7F006CDC");
+    AFrontEndMainMenuState(TBOOL a_bUnk) __asm__("__22AFrontEndMainMenuStatei");
     virtual ~AFrontEndMainMenuState();
 
     TUINT8 m_aUnk58[0x78 - 0x58];
@@ -103,7 +103,7 @@ public:
 // The save state (game/Unk7F1D7108.cpp, 0x6C bytes).
 class AGoddardSaveState : public ANTGameState {
 public:
-    AGoddardSaveState() __asm__("fn_7F1D72D8");
+    AGoddardSaveState() __asm__("__17AGoddardSaveState");
     virtual ~AGoddardSaveState();
 
     TUINT8 m_aUnk58[0x6C - 0x58];

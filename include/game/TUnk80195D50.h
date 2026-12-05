@@ -24,11 +24,11 @@ public:
     // fn_7F1E0B30 reads only r4-r7 and f1-f4; r8/r9 at its call sites are
     // leftovers (a constant address and a zero), not arguments.
     void Unk7F1E0B30(ANTCharEntity *a_pEntity, TINT a_iUnk, TVector4 *a_pPos, TINT a_iKind,
-        TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4) __asm__("fn_7F1E0B30");
+        TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4);
     // Called once per frame (fn_7F1E0D34).
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F1E0D34");
+    void Update(TFLOAT a_fDeltaTime);
     // The first shot that isn't running (TNULL: none).
-    TUnk7F1DFF10 *GetFreeShot() __asm__("fn_7F1E0DD8");
+    TUnk7F1DFF10 *GetFreeShot();
 
     TUINT8 m_aUnk04[0xC];                     // 0x4
     TUnk7F1DFF10 m_aShots[NUM_SHOTS];         // 0x10

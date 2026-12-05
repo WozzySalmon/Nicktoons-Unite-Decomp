@@ -54,8 +54,8 @@ public:
             S1Vector *m_pVector;
         };
 
-        Iterator Erase(Iterator a_itFrom, Iterator a_itTo) __asm__("fn_7F2A5B50");
-        void SetSize(TINT a_iNewSize) __asm__("fn_7F2A5BEC");
+        Iterator Erase(Iterator a_itFrom, Iterator a_itTo) __asm__("Erase__Q219TModelCollisionData8S1VectorGQ319TModelCollisionData8S1Vector8IteratorT1");
+        void SetSize(TINT a_iNewSize) __asm__("SetSize__Q219TModelCollisionData8S1Vectori");
         S1 &operator[](TINT a_iIndex) { return *(S1 *)(a_iIndex * sizeof(S1) + (TUINT)m_poElements); }
     };
 
@@ -82,7 +82,7 @@ public:
                 m_poElements = TNULL;
         }
 
-        void Clear() __asm__("fn_7F2A58AC");
+        void Clear() __asm__("Clear__Q219TModelCollisionData15CollGroupVector");
         // T2DynamicVector<T>::Size, a copy in AApplication.
         TINT Size() const __asm__("fn_7F0061FC");
         struct Iterator {
@@ -92,21 +92,21 @@ public:
             CollGroupVector *m_pVector;
         };
 
-        Iterator Erase(Iterator a_itFrom, Iterator a_itTo) __asm__("fn_7F2A596C");
-        void SetSize(TINT a_iNewSize) __asm__("fn_7F2A5A78");
+        Iterator Erase(Iterator a_itFrom, Iterator a_itTo) __asm__("Erase__Q219TModelCollisionData15CollGroupVectorGQ319TModelCollisionData15CollGroupVector8IteratorT1");
+        void SetSize(TINT a_iNewSize) __asm__("SetSize__Q219TModelCollisionData15CollGroupVectori");
         // The offset comes first in the original's adds.
         CollGroup &operator[](TINT a_iIndex) { return *(CollGroup *)(a_iIndex * sizeof(CollGroup) + (TUINT)m_poElements); }
     };
 
-    TModelCollisionData() __asm__("fn_7F2A4DB4");
+    TModelCollisionData();
     ~TModelCollisionData();
 
     // Frees the vertices and indices and clears the groups.
-    void Unk7F2A4E7C() __asm__("fn_7F2A4E7C");
+    void Unk7F2A4E7C();
     // The group that a_iFace is in (OpenBarnyard's?).
-    TINT Unk7F2A4EE0(TINT a_iFace) __asm__("fn_7F2A4EE0");
+    TINT Unk7F2A4EE0(TINT a_iFace);
     // The three vertices of a triangle.
-    void Unk7F2A4F5C(TINT a_iTriangle, void **a_ppVertices) __asm__("fn_7F2A4F5C");
+    void Unk7F2A4F5C(TINT a_iTriangle, void **a_ppVertices);
 
     TINT m_iBoneID;              // 0x0
     TUINT8 *m_pVertices;         // 0x4: 0xC bytes each
@@ -153,8 +153,8 @@ public:
     virtual TBOOL GetUnknownFlag() = 0;
 
     // Reads the file with LoadTRB(TFile *) (the names are unknown).
-    TBOOL Unk7F2A514C(TFile *a_pFile) __asm__("fn_7F2A514C");
-    TBOOL Unk7F2A516C(const TCHAR *a_szFileName) __asm__("fn_7F2A516C");
+    TBOOL Unk7F2A514C(TFile *a_pFile);
+    TBOOL Unk7F2A516C(const TCHAR *a_szFileName);
     TBOOL LoadTRB(const TCHAR *a_szFileName);
     TBOOL LoadTRB(TFile *a_pFile);
     TBOOL LoadTRB(TTRB *a_pTRB);

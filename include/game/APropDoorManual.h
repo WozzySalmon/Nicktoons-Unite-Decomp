@@ -14,9 +14,9 @@ public:
     // Emitted after the static initialiser, with the class's vtables.
     virtual ~APropDoorManual() {}
 
-    void Unk7F1409F0() __asm__("fn_7F1409F0");
-    void Unk7F140A10() __asm__("fn_7F140A10");
-    void Unk7F140A30() __asm__("fn_7F140A30");
+    void Unk7F1409F0();
+    void Unk7F140A10();
+    void Unk7F140A30();
 };
 
 #endif

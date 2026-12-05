@@ -27,7 +27,7 @@ class TUnk7F13ED24 {
 public:
     typedef T2SList<TUnk7F13F218Node> List;
 
-    TUnk7F13ED24() __asm__("fn_7F13ED24");
+    TUnk7F13ED24();
     virtual ~TUnk7F13ED24();                           // slot 1
     // Slot 2 has the name of ANTWorldEntity's slot 34: AEnemy and the props
     // put one function in both slots, so one override covers both. Reads
@@ -37,15 +37,15 @@ public:
     // Returns the name of the target at a_iIndex (empty when there is none).
     TString8 Unk7F13EF18(TINT a_iIndex) __asm__("fn_7F13EF18");
     // Adds a target holding a_pEntity (TFALSE for none).
-    TBOOL Unk7F13EFD0(ANTWorldEntity *a_pEntity) __asm__("fn_7F13EFD0");
+    TBOOL Unk7F13EFD0(ANTWorldEntity *a_pEntity);
     // Sets the entity of the target at a_iIndex.
     void Unk7F13F020(ANTWorldEntity *a_pEntity, TINT a_iIndex) __asm__("fn_7F13F020");
     // Forgets every target.
-    void Unk7F13F060() __asm__("fn_7F13F060");
+    void Unk7F13F060();
     // The entity of the first target (TNULL when there are none).
-    ANTWorldEntity *Unk7F13F218() __asm__("fn_7F13F218");
+    ANTWorldEntity *Unk7F13F218();
     // Passes a_pEntity to each target's entity (its slot 43).
-    void Unk7F13F230(ANTWorldEntity *a_pEntity) __asm__("fn_7F13F230");
+    void Unk7F13F230(ANTWorldEntity *a_pEntity);
 
     List m_oList; // 0x0
 };

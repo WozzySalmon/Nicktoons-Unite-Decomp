@@ -42,14 +42,14 @@ public:
     // AGndMotorComponent's reads only the second and third arguments.
     virtual TINT Unk27(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime, TINT a_eMoveType) = 0;
     // Every caller passes its delta time in f1 (ADanny passes 0.0f, AGhostPirate 0.7f).
-    virtual void Unk7F0BB14C(const TVector2 &a_rVec, TFLOAT a_fDeltaTime) __asm__("fn_7F0BB14C");
-    virtual void Unk7F0BB150(TINT a_iUnk) __asm__("fn_7F0BB150");
-    virtual void Unk7F0BB154(const TVector4 &a_rVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F0BB154");
+    virtual void Unk7F0BB14C(const TVector2 &a_rVec, TFLOAT a_fDeltaTime);
+    virtual void Unk7F0BB150(TINT a_iUnk);
+    virtual void Unk7F0BB154(const TVector4 &a_rVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
     virtual TFLOAT Unk31() = 0;
-    virtual TINT Unk7F0BB158() __asm__("fn_7F0BB158");
-    virtual void Unk7F0BB160(TINT a_iUnk) __asm__("fn_7F0BB160");
-    virtual void Unk7F0BB164(const TVector4 &a_rVec, TFLOAT a_fUnk) __asm__("fn_7F0BB164");
-    virtual const TVector4 &Unk7F0BB168() __asm__("fn_7F0BB168");
+    virtual TINT Unk7F0BB158();
+    virtual void Unk7F0BB160(TINT a_iUnk);
+    virtual void Unk7F0BB164(const TVector4 &a_rVec, TFLOAT a_fUnk);
+    virtual const TVector4 &Unk7F0BB168();
     virtual TINT Unk36() = 0;
     virtual void Unk37(TINT a_iUnk) = 0;
     virtual TBOOL Unk38() = 0;
@@ -58,8 +58,8 @@ public:
     virtual void Unk41(bool a_bUnk) = 0;
     virtual void Unk42(TFLOAT a_fUnk) = 0;
     virtual void Unk43(TINT a_iUnk) = 0;
-    virtual void Unk7F0BB174(TINT a_iUnk) __asm__("fn_7F0BB174");
-    virtual TINT Unk7F0BB178() __asm__("fn_7F0BB178");
+    virtual void Unk7F0BB174(TINT a_iUnk);
+    virtual TINT Unk7F0BB178();
     virtual TVector4 Unk46() = 0;
 };
 

@@ -39,21 +39,20 @@ public:
     virtual TBOOL Validate();
     virtual void Invalidate();
 
-    virtual TBOOL CreatePools(FLAGS a_eFlags, TUINT16 a_uiMaxVertices, TUINT16 a_uiMaxIndices)
-        __asm__("fn_7F046FC4");
-    virtual TBOOL Create(void *a_pUnk, const TCHAR *a_szSomeString) __asm__("fn_7F04701C");
-    virtual TBOOL Lock(LockBuffer &a_rLockBuffer) __asm__("fn_7F0471FC");
+    virtual TBOOL CreatePools(FLAGS a_eFlags, TUINT16 a_uiMaxVertices, TUINT16 a_uiMaxIndices);
+    virtual TBOOL Create(void *a_pUnk, const TCHAR *a_szSomeString);
+    virtual TBOOL Lock(LockBuffer &a_rLockBuffer);
     // 0xFFFF keeps a pool's current count.
-    virtual void Unlock(TUINT16 a_uiNumVertices, TUINT16 a_uiNumIndices) __asm__("fn_7F04728C");
-    virtual TVertexPoolResourceInterface *GetVertexPool() __asm__("fn_7F047328");
-    virtual TIndexPoolResourceInterface *GetIndexPool() __asm__("fn_7F047330");
+    virtual void Unlock(TUINT16 a_uiNumVertices, TUINT16 a_uiNumIndices);
+    virtual TVertexPoolResourceInterface *GetVertexPool();
+    virtual TIndexPoolResourceInterface *GetIndexPool();
     virtual void SetZBias(TINT a_iZBias) = 0;
 
-    TBOOL CreateResource() __asm__("fn_7F047060");
-    void DestroyResources() __asm__("fn_7F047184");
+    TBOOL CreateResource();
+    void DestroyResources();
     // Validate calls it when the mesh has a string (Create); it only
     // returns TTRUE. Not in OpenBarnyard.
-    TBOOL Unk7F0471F4() __asm__("fn_7F0471F4");
+    TBOOL Unk7F0471F4();
 
     FLAGS m_uiFlags;                             // 0x10
     TUINT16 m_uiMaxVertices;                     // 0x14

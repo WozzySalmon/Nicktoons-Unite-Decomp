@@ -17,8 +17,8 @@ void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize);
 
 // Not identified yet: what ToshiCreate and ToshiDestroy start and stop
 // after the memory (in OpenBarnyard the kernel interface).
-void fn_7F299B18() __asm__("fn_7F299B18");
-void fn_7F299B78() __asm__("fn_7F299B78");
+void fn_7F299B18() __asm__("Create__16TKernelInterface");
+void fn_7F299B78() __asm__("Destroy__16TKernelInterface");
 
 TUINT32 TUtil::s_aiCRC32LUT[256];
 

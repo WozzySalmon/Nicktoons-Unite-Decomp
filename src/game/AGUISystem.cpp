@@ -58,7 +58,7 @@ public:
 
     TINT m_unk00[0x60 / 4];
     virtual ~TUnk7F0115C4();
-    virtual void Unk7F011778() __asm__("fn_7F011778");
+    virtual void Unk7F011778() __asm__("Unk21__12TUnk7F0115C4");
 };
 
 // The top of a TStack's items (an instance in game/AApplication.cpp).

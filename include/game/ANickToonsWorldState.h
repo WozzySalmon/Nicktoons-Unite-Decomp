@@ -38,8 +38,8 @@ public:
 
 class TUnk7F071634 : public TWorldStateUnk64VTable {
 public:
-    void Unk7F071634(TFLOAT a_fValue) __asm__("fn_7F071634");
-    void Unk7F071664(TFLOAT a_fValue) __asm__("fn_7F071664");
+    void Unk7F071634(TFLOAT a_fValue) __asm__("Unk7F071634__12TUnk80195960f");
+    void Unk7F071664(TFLOAT a_fValue) __asm__("Unk7F071664__12TUnk80195960f");
     void Unk7F07123C(TFLOAT a_fValue) __asm__("fn_7F07123C");
     void Unk7F0714CC(TFLOAT a_fValue) __asm__("fn_7F0714CC");
     void Unk7F0710F4(TFLOAT a_fValue) __asm__("fn_7F0710F4");
@@ -87,10 +87,10 @@ public:
     virtual void Unk04() = 0;
     virtual void Unk05() = 0;
 
-    void Unk7F03CBE8(TINT a_iValue) __asm__("fn_7F03CBE8");
+    void Unk7F03CBE8(TINT a_iValue) __asm__("Unk7F03CBE8__13ASoundManageri");
     void Unk7F03E060(TPString8 *a_pName, TINT a_iUnk) __asm__("fn_7F03E060");
     void Unk7F03E1AC(TINT a_iUnk) __asm__("fn_7F03E1AC");
-    TINT Unk7F03E3B8() __asm__("fn_7F03E3B8");
+    TINT Unk7F03E3B8() __asm__("Unk7F03E3B8__13ASoundManager");
     // Used by AApplication.
     void Load(const TCHAR *a_szFile) __asm__("fn_7F03C948");
     void Unk7F03E3F4(TUnk7F043640 *a_pUnk) __asm__("fn_7F03E3F4");
@@ -130,9 +130,9 @@ public:
     // Non-virtual members, named after their addresses.
     TBOOL Unk7F06E42C(TInputDevice *a_pDevice) __asm__("fn_7F06E42C");
     void Unk7F06E690(TINT a_iValue) __asm__("fn_7F06E690");
-    void Unk7F06E780() __asm__("fn_7F06E780");
+    void Unk7F06E780() __asm__("Unk7F06E780__12TUnk80195958");
     TBOOL Unk7F06F144(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F06F144");
-    TBOOL Unk7F06F2A4(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F06F2A4");
+    TBOOL Unk7F06F2A4(const TInputInterface::InputEvent *a_pEvent);
     TBOOL Unk7F06E314(TINT a_iCommand);
     void Unk7F06E2DC();
     TBOOL Unk7F06E48C(TInputDevice *a_pDevice);
@@ -151,7 +151,7 @@ public:
     void Unk7F06EFF8();
     static TUnk7F06F36C Unk7F06F36C(ANTWorldGameState *a_pState,
                                         const TInputInterface::InputEvent *a_pEvent,
-                                        TINT a_iDoodad) __asm__("fn_7F06F36C");
+                                        TINT a_iDoodad);
 
     TUINT8 m_aUnk5C[4];     // 0x5C
     AHudElement *m_pUnk60;  // 0x60

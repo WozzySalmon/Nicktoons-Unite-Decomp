@@ -12,11 +12,11 @@ public:
     TDECLARE_CLASS();
 
 public:
-    ASyndicateGruntBomber() __asm__("fn_7F0CC2EC");
+    ASyndicateGruntBomber();
     virtual ~ASyndicateGruntBomber() {}
 
-    virtual TINT Unk145() __asm__("fn_7F0CC43C"); // returns 2
-    virtual TFLOAT Unk7F0CB044() __asm__("fn_7F0CC444");
+    virtual TINT Unk145(); // returns 2
+    virtual TFLOAT Unk7F0CB044();
 };
 
 #endif

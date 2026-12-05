@@ -14,11 +14,11 @@ public:
     AFrontEndState();
     virtual ~AFrontEndState();
 
-    virtual TBOOL Unk13() __asm__("fn_7F009140");
-    virtual void OnInsertion() __asm__("fn_7F009018");
-    virtual void OnRemoval() __asm__("fn_7F009038");
+    virtual TBOOL Unk13();
+    virtual void OnInsertion();
+    virtual void OnRemoval();
     // TTRUE unless a_pObject is a game state.
-    virtual TBOOL Unk25(TObject *a_pObject) __asm__("fn_7F009058");
+    virtual TBOOL Unk25(TObject *a_pObject);
 };
 
 inline TBOOL AFrontEndState::Unk13() { return TTRUE; }

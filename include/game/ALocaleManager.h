@@ -18,9 +18,9 @@ public:
 
     // Creates this and the table of string names; the language is set by
     // the caller. Always returns 1.
-    static TBOOL Create() __asm__("fn_7F245788");
+    static TBOOL Create();
     // Deletes both.
-    static void Destroy() __asm__("fn_7F2457E0");
+    static void Destroy();
 
     void *m_pLocaleBuffer; // 0x1D8
 };

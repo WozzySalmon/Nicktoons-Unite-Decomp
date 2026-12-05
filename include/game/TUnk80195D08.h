@@ -60,12 +60,12 @@ TUnk7F2AECAC *Unk7F2AECAC(const TCHAR *a_szName) __asm__("GetTextureSection__26T
 // current one.
 class TUnk80195D08 : public TSingleton<TUnk80195D08> {
 public:
-    TUnk80195D08() __asm__("fn_7F1C2F6C");
+    TUnk80195D08();
     virtual ~TUnk80195D08();
 
     // Fills the table.
     void Unk7F1C305C() __asm__("fn_7F1C305C");
-    void Unk7F1C50C4() __asm__("fn_7F1C50C4");
+    void Unk7F1C50C4();
     // The icon of the current item, and its colour.
     TUnk7F2AECAC *Unk7F1C5104() __asm__("fn_7F1C5104");
     TINT Unk7F1C5268() __asm__("fn_7F1C5268");

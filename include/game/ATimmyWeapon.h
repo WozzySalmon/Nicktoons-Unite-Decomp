@@ -30,19 +30,19 @@ class ATimmyWeapon : public AWeapon {
 public:
     virtual ~ATimmyWeapon() {}
 
-    class AAnimatableObject *Unk7F18AF44(TPString8 *a_pString) __asm__("fn_7F18AF44");
-    void Unk7F18AFC4(void *a_pObj) __asm__("fn_7F18AFC4");
+    class AAnimatableObject *Unk7F18AF44(TPString8 *a_pString);
+    void Unk7F18AFC4(void *a_pObj);
     void Unk7F18AFF0(class AAnimatableObject *a_pData, TPString8 *a_pName, TBOOL a_bFlag) __asm__("fn_7F18AFF0");
 
     // AWeapon::Unk7F18B490 overridden with an empty body.
-    virtual void Unk7F18B490(TBOOL a_bUnk) __asm__("fn_7F18B264");
+    virtual void Unk7F18B490(TBOOL a_bUnk);
 
-    virtual void *Unk60() __asm__("fn_7F18B254");
-    virtual void Unk64(void *a_pUnk) __asm__("fn_7F18B25C");
-    virtual void Unk68(TINT a_iUnk) __asm__("fn_7F18B268");
-    virtual void *Unk6C() __asm__("fn_7F18B26C");
-    virtual void Unk70() __asm__("fn_7F18B274");
-    virtual TVector4 Unk74() __asm__("fn_7F18B278");
+    virtual void *Unk60();
+    virtual void Unk64(void *a_pUnk);
+    virtual void Unk68(TINT a_iUnk);
+    virtual void *Unk6C();
+    virtual void Unk70();
+    virtual TVector4 Unk74();
 };
 
 void Unk7F18ADD0(const TCHAR *a_szFile) __asm__("fn_7F18ADD0");

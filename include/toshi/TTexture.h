@@ -17,8 +17,8 @@ public:
 // PreRender uploads it and reads two of its fields to pick a blend mode.
 class TTexture {
 public:
-    TBOOL Unk7F2B4AC8(TINT a_iUnk0, TINT a_iUnk1) __asm__("fn_7F2B4AC8");
-    TBOOL Unk7F2B459C(TINT a_iUnk0, TINT a_iUnk1) __asm__("fn_7F2B459C");
+    TBOOL Unk7F2B4AC8(TINT a_iUnk0, TINT a_iUnk1) __asm__("Unk7F2B4AC8__12TUnk7F2B45F4ii");
+    TBOOL Unk7F2B459C(TINT a_iUnk0, TINT a_iUnk1) __asm__("Unk7F2B459C__12TUnk7F2B45F4UiUi");
 
     TUINT8 m_aUnk00[0xC];        // 0x0..0xB
     TUnk7F049A14Entry *m_pUnk0C;      // 0xC

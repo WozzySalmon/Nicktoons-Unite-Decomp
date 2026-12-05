@@ -37,7 +37,7 @@ struct AAIObstruction {
 // with the base's function.
 class TUnk80097BC0 : public TUnk7F1808E0Base {
 public:
-    inline virtual TBOOL Unk5(TUnk7F068444 *a_pHit) __asm__("fn_7F069938");
+    inline virtual TBOOL Unk5(TUnk7F068444 *a_pHit) __asm__("Unk5__19TUnk8004FF50DeleterP12TUnk7F068444");
 };
 
 // AAIMoveProbe (OpenToshi's class of the same name, 0x50 bytes): tests

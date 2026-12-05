@@ -17,9 +17,9 @@ public:
                  void *a_pData, void *a_pUnk0, void *a_pUnk1);
 
     void Unk7F2B44F8(TINT a_iFlag);
-    void Unk7F2B4AC8(TINT a_iUnk0, TINT a_iUnk1) __asm__("fn_7F2B4AC8"); // also TTexture.h
+    void Unk7F2B4AC8(TINT a_iUnk0, TINT a_iUnk1); // also TTexture.h
     void Unk7F2B4570();
-    void Unk7F2B459C(TUINT a_ui0, TUINT a_ui1) __asm__("fn_7F2B459C"); // also TTexture.h
+    void Unk7F2B459C(TUINT a_ui0, TUINT a_ui1); // also TTexture.h
     void Unk7F2B45C8(TUINT a_ui0, TUINT a_ui1);
     void Unk7F2B484C();
     TUINT Unk7F2B499C(TINT a_uiFormat) const;

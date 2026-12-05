@@ -46,14 +46,14 @@ public:
 // game/Unk7F1D0750.cpp). It holds a copy of the save slot's data.
 class TUnk7F1D0750 : public TUnk7F1CEFE4 {
 public:
-    TUnk7F1D0750(AWeaponUpgradeState *a_pState, TINT a_iUnk) __asm__("fn_7F1D0750");
+    TUnk7F1D0750(AWeaponUpgradeState *a_pState, TINT a_iUnk);
     virtual ~TUnk7F1D0750();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual TBOOL Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     virtual void Unk12() __asm__("fn_7F1CF050");
     virtual TINT Unk13();
 
-    void Unk7F1D07F8(TINT a_iUnk) __asm__("fn_7F1D07F8");
+    void Unk7F1D07F8(TINT a_iUnk);
     void Unk7F1D0874() __asm__("fn_7F1D0874");
 
     TINT m_iUnk50;           // 0x50: 13

@@ -16,7 +16,7 @@ public:
     AParticleEmitBox();
     virtual ~AParticleEmitBox() {}
 
-    virtual void Unk4(const PProperties *a_pProperties) __asm__("fn_7F22F07C");
+    virtual void Unk4(const PProperties *a_pProperties);
     virtual void Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
         __asm__("fn_7F22F164");
 

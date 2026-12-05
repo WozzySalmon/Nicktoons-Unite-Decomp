@@ -21,18 +21,18 @@ public:
     }
 
     // The template's functions (T2DynamicVector<T>, T a pointer type).
-    void PushBack(void *const &a_rValue) __asm__("fn_7F29A050");
-    void *&Back() __asm__("fn_7F29A0B4");
-    void PopBack() __asm__("fn_7F29A0CC");
+    void PushBack(void *const &a_rValue);
+    void *&Back();
+    void PopBack();
 };
 
 class TUnk7F299EC0 {
 public:
-    TUnk7F299EC0(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize) __asm__("fn_7F299EC0");
+    TUnk7F299EC0(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize);
 
-    void Push() __asm__("fn_7F299F38");
-    void Pop() __asm__("fn_7F299FB8");
-    void Init(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize) __asm__("fn_7F29A038");
+    void Push();
+    void Pop();
+    void Init(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize);
 
     T2Allocator *m_pAllocator;  // 0x0
     TINT m_iItemSize;           // 0x4

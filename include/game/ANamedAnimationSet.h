@@ -20,19 +20,19 @@ class ANamedAnimationSet : public TRefCounted, public TObject {
 public:
     typedef T2Map<TPString8, TUnk7F022F6C *, TPString8::Comparator> Map;
 
-    ANamedAnimationSet() __asm__("fn_7F023984");
-    ANamedAnimationSet(T2Allocator *a_pAllocator) __asm__("fn_7F0239E4");
+    ANamedAnimationSet();
+    ANamedAnimationSet(T2Allocator *a_pAllocator);
     virtual ~ANamedAnimationSet();
 
-    void Unk7F023B34(TUnk7F022F6C *a_pAnimation) __asm__("fn_7F023B34");
+    void Unk7F023B34(TUnk7F022F6C *a_pAnimation);
     void Unk7F023B6C(TUnk7F022F6C *a_pAnimation) __asm__("fn_7F023B6C");
     TBOOL Unk7F023C48(const PProperties *a_pProperties, TSkeleton *a_pSkeleton) __asm__("fn_7F023C48");
-    TBOOL Unk7F023DB4(const PProperties *a_pProperties, TSkeleton *a_pSkeleton) __asm__("fn_7F023DB4");
-    TUnk7F022F6C *Unk7F023EA8() __asm__("fn_7F023EA8");
+    TBOOL Unk7F023DB4(const PProperties *a_pProperties, TSkeleton *a_pSkeleton);
+    TUnk7F022F6C *Unk7F023EA8();
     TUnk7F022F6C *Unk7F023ECC(const TPString8 &a_rName) __asm__("fn_7F023ECC");
-    TUnk7F022F6C *Unk7F023F90(const TCHAR *a_szName) __asm__("fn_7F023F90");
-    TINT Unk7F024040() __asm__("fn_7F024040");
-    TUnk7F022F6C *Unk7F0240C8(TINT a_iIndex) __asm__("fn_7F0240C8");
+    TUnk7F022F6C *Unk7F023F90(const TCHAR *a_szName);
+    TINT Unk7F024040();
+    TUnk7F022F6C *Unk7F0240C8(TINT a_iIndex);
 
     TPString8 m_strName;        // 0x8, after TRefCounted and TObject
     Map m_oMap;                 // 0xC

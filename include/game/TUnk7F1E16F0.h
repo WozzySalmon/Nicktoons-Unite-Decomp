@@ -16,10 +16,10 @@ public:
     ~TUnk7F1E16F0();
 
     // Takes a particle (and makes the emitter for the first shadow).
-    void Unk7F1E1740() __asm__("fn_7F1E1740");
+    void Unk7F1E1740();
     // Gives the particle back (and the emitter with the last one).
-    void Unk7F1E187C() __asm__("fn_7F1E187C");
-    void Unk7F1E18F0() __asm__("fn_7F1E18F0");
+    void Unk7F1E187C();
+    void Unk7F1E18F0();
     // Lays the particle on the floor below the owner moved by a_rOffset,
     // looking down a_fDistance at most.
     void Unk7F1E194C(const TVector4 &a_rOffset, TFLOAT a_fDistance) __asm__("fn_7F1E194C");

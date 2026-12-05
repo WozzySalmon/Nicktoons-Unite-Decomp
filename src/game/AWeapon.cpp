@@ -19,7 +19,7 @@ TDEFINE_CLASS(AWeapon, TObject, 0x10000, 4);
 class TUnk8008C9E8 : public AEntityHashCallback {
 public:
     TUnk8008C9E8(ANTWorldEntity *a_pEntity) : m_pEntity(a_pEntity) {}
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity) __asm__("fn_7F18BA20");
+    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
 
     ANTWorldEntity *m_pEntity; // 0x4
 };

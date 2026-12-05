@@ -15,8 +15,8 @@ public:
     ADoodleBobBehaviour();
     virtual ~ADoodleBobBehaviour();
 
-    virtual void Unk7F1B7760() __asm__("fn_7F0AEF40"); // slot 14
-    virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2) __asm__("fn_7F0AEF94"); // slot 33
+    virtual void Unk7F1B7760(); // slot 14
+    virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2); // slot 33
 
     // A stripped member: its 0.0f constant stays in .rodata.
     TFLOAT UnkStripped() TSTRIPPED;

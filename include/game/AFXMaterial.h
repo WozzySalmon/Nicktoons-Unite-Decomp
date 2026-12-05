@@ -20,9 +20,9 @@ public:
     AFXMaterial();
     virtual ~AFXMaterial();
     virtual TBOOL Create();
-    virtual TBOOL Create(BLENDMODE a_eBlendMode) __asm__("fn_7F04F938");
+    virtual TBOOL Create(BLENDMODE a_eBlendMode);
     // Keeps the mode and sets FLAGS_BLENDING for any mode but the default.
-    virtual void SetBlendMode(BLENDMODE a_eBlendMode) __asm__("fn_7F04F688");
+    virtual void SetBlendMode(BLENDMODE a_eBlendMode);
 
     BLENDMODE m_eBlendMode; // 0x48
     TINT m_iUnk4C;          // 0x4C

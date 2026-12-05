@@ -31,9 +31,9 @@ public:
     virtual void Unk09();
     virtual void Unk10();
 
-    void Unk7F1CEB78() __asm__("fn_7F1CEB78");
-    void Unk7F1CEC30() __asm__("fn_7F1CEC30");
-    void Unk7F1CEF7C(TINT a_bShow) __asm__("fn_7F1CEF7C");
+    void Unk7F1CEB78();
+    void Unk7F1CEC30();
+    void Unk7F1CEF7C(TINT a_bShow);
 
     TINT m_iUnk120;                // 0x120
     TUnk7F2AE5C0 *m_pUnk124;       // 0x124: the backdrop picture

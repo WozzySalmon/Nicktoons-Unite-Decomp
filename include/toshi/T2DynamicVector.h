@@ -37,10 +37,10 @@ public:
     void Unk7F014708(TString8 *a_pStr) __asm__("Append__t15T2DynamicVector1Z8TString8RC8TString8");
     // Copies a_rOther's elements (reallocating when the sizes differ). The
     // name is unknown.
-    void Copy(const T2GenericDynamicVector &a_rOther, TINT a_iElementSize) __asm__("fn_7F29A2E8");
+    void Copy(const T2GenericDynamicVector &a_rOther, TINT a_iElementSize);
     // Opens a gap of a_iCount elements at a_iIndex (growing if needed). The
     // name is unknown.
-    void InsertGap(TINT a_iIndex, TINT a_iCount, TINT a_iElementSize) __asm__("fn_7F29A3B4");
+    void InsertGap(TINT a_iIndex, TINT a_iCount, TINT a_iElementSize);
     // Pushes a 4-byte element (fn_7F240244): grows by 1, copies 4 bytes,
     // increments count.
     void Unk7F240244(void *a_pValue);

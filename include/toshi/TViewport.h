@@ -61,7 +61,7 @@ public:
         ChangeEvent_Y = 6,
     };
 
-    TViewport(TBOOL a_bFlag) __asm__("fn_7F2B1F6C");
+    TViewport(TBOOL a_bFlag);
     virtual ~TViewport();
 
     virtual void Unk01();                           // slot 1
@@ -72,35 +72,35 @@ public:
     virtual void Unk05();                           // slot 5
     virtual void Unk06();                           // slot 6
 
-    TFLOAT GetX() __asm__("fn_7F2B2504");
-    TFLOAT GetY() __asm__("fn_7F2B2510");
-    TFLOAT GetWidth() __asm__("fn_7F2B251C");
-    TFLOAT GetHeight() __asm__("fn_7F2B2528");
-    TFLOAT GetMinZ() __asm__("fn_7F2B2534");
-    TFLOAT GetMaxZ() __asm__("fn_7F2B2540");
+    TFLOAT GetX();
+    TFLOAT GetY();
+    TFLOAT GetWidth();
+    TFLOAT GetHeight();
+    TFLOAT GetMinZ();
+    TFLOAT GetMaxZ();
 
-    void Begin() __asm__("fn_7F2B25A0");
-    void End() __asm__("fn_7F2B25DC");
+    void Begin();
+    void End();
 
-    TBOOL AllowBackgroundClear(TBOOL a_bAllow) __asm__("fn_7F2B2570");
-    TBOOL AllowDepthClear(TBOOL a_bAllow) __asm__("fn_7F2B2580");
-    TBOOL EnableDefaultBeginRender(TBOOL a_bEnable) __asm__("fn_7F2B2590");
+    TBOOL AllowBackgroundClear(TBOOL a_bAllow);
+    TBOOL AllowDepthClear(TBOOL a_bAllow);
+    TBOOL EnableDefaultBeginRender(TBOOL a_bEnable);
 
-    TFLOAT SetX(TFLOAT a_fValue) __asm__("fn_7F2B20DC");
-    TFLOAT SetY(TFLOAT a_fValue) __asm__("fn_7F2B2180");
-    TFLOAT SetWidth(TFLOAT a_fValue) __asm__("fn_7F2B2224");
-    TFLOAT SetHeight(TFLOAT a_fValue) __asm__("fn_7F2B22C8");
-    TFLOAT SetMinZ(TFLOAT a_fValue) __asm__("fn_7F2B236C");
-    TFLOAT SetMaxZ(TFLOAT a_fValue) __asm__("fn_7F2B2410");
+    TFLOAT SetX(TFLOAT a_fValue);
+    TFLOAT SetY(TFLOAT a_fValue);
+    TFLOAT SetWidth(TFLOAT a_fValue);
+    TFLOAT SetHeight(TFLOAT a_fValue);
+    TFLOAT SetMinZ(TFLOAT a_fValue);
+    TFLOAT SetMaxZ(TFLOAT a_fValue);
 
     TRenderContext *GetRenderContext() const;
 
-    void SetBackgroundColor(TUINT8 a_cR, TUINT8 a_cG, TUINT8 a_cB, TUINT8 a_cA) __asm__("fn_7F2B24B4");
-    void GetBackgroundColor(TUINT8 &a_cR, TUINT8 &a_cG, TUINT8 &a_cB, TUINT8 &a_cA) __asm__("fn_7F2B254C");
+    void SetBackgroundColor(TUINT8 a_cR, TUINT8 a_cG, TUINT8 a_cB, TUINT8 a_cA);
+    void GetBackgroundColor(TUINT8 &a_cR, TUINT8 &a_cG, TUINT8 &a_cB, TUINT8 &a_cA);
 
     // The floats at 0x1C and 0x20 of the object at 0x4.
-    TFLOAT Unk7F2B251C() __asm__("fn_7F2B251C");
-    TFLOAT Unk7F2B2528() __asm__("fn_7F2B2528");
+    TFLOAT Unk7F2B251C() __asm__("GetWidth__9TViewport");
+    TFLOAT Unk7F2B2528() __asm__("GetHeight__9TViewport");
 
     TBOOL m_bAllowBackgroundClear; // 0xC
     TBOOL m_aUnk10;             // 0x10

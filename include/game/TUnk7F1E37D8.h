@@ -15,14 +15,14 @@ class AParticleEmitter;
 // addresses' names; the code is in game/Unk7F1E37D8.cpp.
 class TUnk7F1E37D8 {
 public:
-    TUnk7F1E37D8(const TPString8 &a_rName, TFLOAT a_fStep) __asm__("fn_7F1E37D8");
+    TUnk7F1E37D8(const TPString8 &a_rName, TFLOAT a_fStep);
     // Starts the effect named m_strName with the direction as its velocity.
-    void Unk7F1E382C(const TVector4 &a_rVec) __asm__("fn_7F1E382C");
+    void Unk7F1E382C(const TVector4 &a_rVec);
     // Stops the effect.
-    void Unk7F1E3988() __asm__("fn_7F1E3988");
-    void Unk7F1E39DC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime) __asm__("fn_7F1E39DC");
+    void Unk7F1E3988();
+    void Unk7F1E39DC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime);
     // Emits one particle at the position and ages it by the time.
-    void Unk7F1E3D3C(const TVector4 &a_rPosition, TFLOAT a_fDeltaTime) __asm__("fn_7F1E3D3C");
+    void Unk7F1E3D3C(const TVector4 &a_rPosition, TFLOAT a_fDeltaTime);
 
     AParticleEmitter *m_pEmitter; // 0x00
     TPString8 m_strName;          // 0x04

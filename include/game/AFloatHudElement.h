@@ -55,7 +55,7 @@ public:
 
 // The display context is TGUIDisplayContext (toshi/TGUIDisplayContext.h).
 
-void Unk7F0568A8(void *a_pUnk, TFLOAT *a_pfValue) __asm__("fn_7F0568A8");
+void Unk7F0568A8(void *a_pUnk, TFLOAT *a_pfValue) __asm__("Unk7F0568A8__12TUnk7F055728P8TVector3");
 
 // The Vlad/Calamitous/Crocker/Plankton score popup element
 // (fn_7F019BD4, vtable lbl_80046810).

@@ -36,7 +36,7 @@ public:
         TVector2 UV2;               // 0x20
     };
 
-    static AMoviePlayer *Create() __asm__("fn_7F0516D4");
+    static AMoviePlayer *Create();
 
     ABINKMoviePlayer();
     virtual ~ABINKMoviePlayer();

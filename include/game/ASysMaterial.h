@@ -21,8 +21,8 @@ public:
     ASysMaterial();
     virtual ~ASysMaterial();
     virtual TBOOL Create();
-    virtual TBOOL Create(BLENDMODE a_eBlendMode) __asm__("fn_7F04749C");
-    virtual void SetBlendMode(BLENDMODE a_eBlendMode) __asm__("fn_7F046DE8");
+    virtual TBOOL Create(BLENDMODE a_eBlendMode);
+    virtual void SetBlendMode(BLENDMODE a_eBlendMode);
 
     TTexture *m_pTexture;   // 0x48
     TUINT m_uiUnk4C;        // 0x4C

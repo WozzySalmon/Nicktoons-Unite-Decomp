@@ -47,46 +47,46 @@ public:
     typedef T2DList<TUnk7F02496C> RefList;
 
     // The allocator isn't used.
-    TUnk7F0247A4(T2Allocator *a_pAllocator = &lbl_80197624) __asm__("fn_7F0247A4");
+    TUnk7F0247A4(T2Allocator *a_pAllocator = &lbl_80197624);
     ~TUnk7F0247A4();
 
-    void Update(TFLOAT a_fDeltaTime, TUnk7F022DFCList &a_rEvents) __asm__("fn_7F0248CC");
+    void Update(TFLOAT a_fDeltaTime, TUnk7F022DFCList &a_rEvents);
     // Plays the named animation (a_fWeight below 0: its own weight). Returns
     // its ref when one is made or it already plays; when main animations
     // play, the new one is queued after each of them instead (TNULL).
-    TUnk7F02496C *PlayAnim(const TPString8 &a_rName, TFLOAT a_fWeight) __asm__("fn_7F02496C");
+    TUnk7F02496C *PlayAnim(const TPString8 &a_rName, TFLOAT a_fWeight);
     // Finds the ref of the animation called a_rName in a_rList.
-    TUnk7F02496C *Unk7F024B3C(RefList &a_rList, const TPString8 &a_rName) __asm__("fn_7F024B3C");
+    TUnk7F02496C *Unk7F024B3C(RefList &a_rList, const TPString8 &a_rName);
     // Returns the first main animation's ref, or TNULL.
-    TUnk7F02496C *Unk7F024BC8() __asm__("fn_7F024BC8");
+    TUnk7F02496C *Unk7F024BC8();
     // The sequence time of the ref's animation, 0 if it doesn't play.
-    TFLOAT Unk7F024C08(TUnk7F02496C *a_pRef) __asm__("fn_7F024C08");
+    TFLOAT Unk7F024C08(TUnk7F02496C *a_pRef);
     // Blends the ref's animation out; TFALSE if it doesn't play.
-    TBOOL Unk7F024C40(TUnk7F02496C *a_pRef) __asm__("fn_7F024C40");
-    TBOOL Unk7F024C7C(TUnk7F02496C *a_pRef, TFLOAT a_fSpeed) __asm__("fn_7F024C7C");
-    void UpdateAnimations(RefList &a_rList, TFLOAT a_fDeltaTime, TUnk7F022DFCList &a_rEvents) __asm__("fn_7F024CC0");
+    TBOOL Unk7F024C40(TUnk7F02496C *a_pRef);
+    TBOOL Unk7F024C7C(TUnk7F02496C *a_pRef, TFLOAT a_fSpeed);
+    void UpdateAnimations(RefList &a_rList, TFLOAT a_fDeltaTime, TUnk7F022DFCList &a_rEvents);
     void UpdateAnimation(TFLOAT a_fDeltaTime, TUnk7F02496C *a_pRef, TAnimation *a_pAnimation,
-                         TUnk7F022DFCList &a_rEvents) __asm__("fn_7F024E60");
+                         TUnk7F022DFCList &a_rEvents);
     // Sends the ref's end event.
-    void Unk7F02504C(TFLOAT a_fDeltaTime, TUnk7F02496C *a_pRef, TUnk7F022DFCList &a_rEvents) __asm__("fn_7F02504C");
-    void SetSkeletonInstance(TSkeletonInstance *a_pInstance) __asm__("fn_7F0250A4");
-    TAnimation *GetAnimation(TUnk7F02496C *a_pRef) __asm__("fn_7F0250AC");
+    void Unk7F02504C(TFLOAT a_fDeltaTime, TUnk7F02496C *a_pRef, TUnk7F022DFCList &a_rEvents);
+    void SetSkeletonInstance(TSkeletonInstance *a_pInstance);
+    TAnimation *GetAnimation(TUnk7F02496C *a_pRef);
     // TTRUE if the ref's animation finishes blending out within the time
     // (or doesn't play).
-    TBOOL IsAnimFinishing(TUnk7F02496C *a_pRef, TFLOAT a_fDeltaTime) __asm__("fn_7F0250E8");
+    TBOOL IsAnimFinishing(TUnk7F02496C *a_pRef, TFLOAT a_fDeltaTime);
     // TTRUE if the looped animation wraps around within the time.
-    TBOOL IsAnimLoopEnding(TUnk7F02496C *a_pRef, TFLOAT a_fDeltaTime) __asm__("fn_7F02512C");
-    TAnimation *PlayAnimImpl(TUnk7F022F6C *a_pAnimation, TFLOAT a_fWeight, TUnk7F02496C *a_pRef) __asm__("fn_7F0251A4");
-    TUnk7F02496C *CreateAnimationRef(TUnk7F022F6C *a_pAnimation, TFLOAT a_fWeight) __asm__("fn_7F025278");
-    TUnk7F02496C *CreateOverlayAnimationRef(TUnk7F022F6C *a_pAnimation, TFLOAT a_fWeight) __asm__("fn_7F0252A0");
-    TUnk7F02496C *CreateRef(RefList &a_rList, TUnk7F022F6C *a_pAnimation, TFLOAT a_fWeight) __asm__("fn_7F0252C8");
+    TBOOL IsAnimLoopEnding(TUnk7F02496C *a_pRef, TFLOAT a_fDeltaTime);
+    TAnimation *PlayAnimImpl(TUnk7F022F6C *a_pAnimation, TFLOAT a_fWeight, TUnk7F02496C *a_pRef);
+    TUnk7F02496C *CreateAnimationRef(TUnk7F022F6C *a_pAnimation, TFLOAT a_fWeight);
+    TUnk7F02496C *CreateOverlayAnimationRef(TUnk7F022F6C *a_pAnimation, TFLOAT a_fWeight);
+    TUnk7F02496C *CreateRef(RefList &a_rList, TUnk7F022F6C *a_pAnimation, TFLOAT a_fWeight);
     // Sends the end event of every animation and removes them all.
-    void KillAllAnimations(TUnk7F022DFCList &a_rEvents) __asm__("fn_7F025368");
-    TBOOL IsAllStatic() __asm__("fn_7F02554C");
+    void KillAllAnimations(TUnk7F022DFCList &a_rEvents);
+    TBOOL IsAllStatic();
     // The duration of the ref's sequence, -1 if it doesn't play.
-    TFLOAT GetAnimDuration(TUnk7F02496C *a_pRef) __asm__("fn_7F025684");
+    TFLOAT GetAnimDuration(TUnk7F02496C *a_pRef);
     TUnk7F02496C *Unk7F0256D4(const TPString8 &a_rName) __asm__("fn_7F0256D4");
-    void Unk7F0257F0() __asm__("fn_7F0257F0");
+    void Unk7F0257F0();
 
     TRef<ANamedAnimationSet> GetNamedAnimationSet() const { return m_pNamedAnimationSet; }
 

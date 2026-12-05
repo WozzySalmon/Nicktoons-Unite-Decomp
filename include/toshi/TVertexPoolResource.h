@@ -23,8 +23,8 @@ public:
     virtual void Unlock(TUINT16 a_uiNewNumVertices);
     virtual TBOOL Create(TVertexFactoryResourceInterface *a_pFactory, TUINT16 a_uiMaxVertices, TUINT16 a_uiFlags);
 
-    TUINT8 *Unk7F2B5FD0(TUINT a_uiStream) __asm__("fn_7F2B5FD0");
-    TVertexFactoryResourceInterface *Unk7F2B6028() const __asm__("fn_7F2B6028");
+    TUINT8 *Unk7F2B5FD0(TUINT a_uiStream);
+    TVertexFactoryResourceInterface *Unk7F2B6028() const;
 
     TUINT8 m_aUnk38[4];          // 0x38
     TUINT32 m_aUnk3C[8];         // 0x3C: offsets into the vertex buffer

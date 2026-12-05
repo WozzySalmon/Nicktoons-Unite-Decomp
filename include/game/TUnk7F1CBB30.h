@@ -25,14 +25,14 @@ public:
     virtual void Unk10();
 
     // Callbacks of the entries (r3 is the screen, as the entry's data).
-    static void Unk7F1CCFDC(TUnk7F1CBB30Entry *a_pEntry) __asm__("fn_7F1CCFDC");
-    TFLOAT Unk7F1CCFEC() __asm__("fn_7F1CCFEC");
-    TFLOAT Unk7F1CCFF8() __asm__("fn_7F1CCFF8");
-    void Unk7F1CD004() __asm__("fn_7F1CD004");
-    void Unk7F1CD124(TINT a_bShow) __asm__("fn_7F1CD124");
-    void Unk7F1CBAC8(TINT a_iFlag) __asm__("fn_7F1CBAC8");
+    static void Unk7F1CCFDC(TUnk7F1CBB30Entry *a_pEntry);
+    TFLOAT Unk7F1CCFEC();
+    TFLOAT Unk7F1CCFF8();
+    void Unk7F1CD004();
+    void Unk7F1CD124(TINT a_bShow);
+    void Unk7F1CBAC8(TINT a_iFlag);
     void Unk7F1CD060(TINT a_iMode) __asm__("fn_7F1CD060");
-    void Unk7F1CD0C8() __asm__("fn_7F1CD0C8");
+    void Unk7F1CD0C8();
 
     TUnk7F1CBB30 *m_pSelf;    // 0x120
     TUnk7F20F76C *m_pUnk124;  // 0x124
@@ -74,8 +74,8 @@ public:
     virtual TBOOL Unk12();
 
     // Callbacks (the screen is the entry's data).
-    static void Unk7F1CDE1C(TUnk7F1CBB30Entry *a_pEntry) __asm__("fn_7F1CDE1C");
-    static void Unk7F1CDE2C(TUnk7F1CBB30Entry *a_pEntry) __asm__("fn_7F1CDE2C");
+    static void Unk7F1CDE1C(TUnk7F1CBB30Entry *a_pEntry);
+    static void Unk7F1CDE2C(TUnk7F1CBB30Entry *a_pEntry);
 
     TUnk7F1CD46C *m_pSelf;       // 0x120
     TINT m_iUnk124;              // 0x124
@@ -101,9 +101,9 @@ public:
     virtual void Unk09();
     virtual void Unk10();
 
-    static void Unk7F1CE474(TUnk7F1CBB30Entry *a_pEntry) __asm__("fn_7F1CE474");
-    static void Unk7F1CE484(TUnk7F1CBB30Entry *a_pEntry) __asm__("fn_7F1CE484");
-    static void Unk7F1CE494(TUnk7F1CBB30Entry *a_pEntry) __asm__("fn_7F1CE494");
+    static void Unk7F1CE474(TUnk7F1CBB30Entry *a_pEntry);
+    static void Unk7F1CE484(TUnk7F1CBB30Entry *a_pEntry);
+    static void Unk7F1CE494(TUnk7F1CBB30Entry *a_pEntry);
 
     TUnk7F1CDE44 *m_pSelf;       // 0x120
     TUnkGUIElement *m_pUnk124;   // 0x124

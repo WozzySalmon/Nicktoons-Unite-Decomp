@@ -17,12 +17,12 @@ public:
 
     // Loads the model: a ".trb" or ".trz" file with CreateFromTRB, any
     // other name through the renderer.
-    TBOOL Create(const TCHAR *a_szFileName) __asm__("fn_7F2A47C4");
-    TBOOL Create2(void *a_pUnk) __asm__("fn_7F2A4874");
-    TBOOL CreateFromTRB(const TCHAR *a_szFileName) __asm__("fn_7F2A48D0");
-    TBOOL SetModel(TModel *a_pModel) __asm__("fn_7F2A492C");
-    void Destroy() __asm__("fn_7F2A4938");
-    TUnk7F2A40E0 *CreateSceneObject() __asm__("fn_7F2A498C");
+    TBOOL Create(const TCHAR *a_szFileName);
+    TBOOL Create2(void *a_pUnk);
+    TBOOL CreateFromTRB(const TCHAR *a_szFileName);
+    TBOOL SetModel(TModel *a_pModel);
+    void Destroy();
+    TUnk7F2A40E0 *CreateSceneObject();
 
     TModel *GetModel() const { return m_pModel; }
 

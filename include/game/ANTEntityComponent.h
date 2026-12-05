@@ -16,16 +16,16 @@ class ANTEntityComponent : public TObject, public T2GenericSList::Node {
 public:
     ANTEntityComponent();
     virtual ~ANTEntityComponent() {}
-    virtual void SetUnk10(TINT a_iUnk) __asm__("fn_7F0BB474"); // slot 4
-    virtual void Unk5() __asm__("fn_7F0BB47C"); // slot 5
-    virtual void Unk6() __asm__("fn_7F0BB480"); // slot 6
+    virtual void SetUnk10(TINT a_iUnk); // slot 4
+    virtual void Unk5(); // slot 5
+    virtual void Unk6(); // slot 6
     // Slot 7: the owner became visible (TTRUE) or hidden (ANTWorldEntity's
     // slot 19).
-    virtual void Unk7(TBOOL a_bVisible) __asm__("fn_7F0BB484"); // slot 7
-    virtual void Unk8() __asm__("fn_7F0BB488"); // slot 8
-    virtual void Unk9(TFLOAT a_fDeltaTime) __asm__("fn_7F0BB48C"); // slot 9
+    virtual void Unk7(TBOOL a_bVisible); // slot 7
+    virtual void Unk8(); // slot 8
+    virtual void Unk9(TFLOAT a_fDeltaTime); // slot 9
     // fn_7F0F7988 passes the owner as r4 to this slot.
-    virtual void Unk10(void *a_pUnk) __asm__("fn_7F0BB490"); // slot 10
+    virtual void Unk10(void *a_pUnk); // slot 10
 
 
     T2GenericSList::Node *GetListNode() TSTRIPPED; // the list node is at +4

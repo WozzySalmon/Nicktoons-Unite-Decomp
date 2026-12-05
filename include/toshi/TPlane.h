@@ -22,8 +22,8 @@ public:
     // counter-clockwise). The file has two copies of this code; neither
     // returns this, so neither is a constructor. Which one is the Set that
     // OpenToshi has, and what the other is, can't be seen.
-    void Unk7F2948EC(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3) __asm__("fn_7F2948EC");
-    void Unk7F294944(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3) __asm__("fn_7F294944");
+    void Unk7F2948EC(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3);
+    void Unk7F294944(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3);
 
     // The plane as a vector: the normal, then the distance (OpenToshi's).
     TVector4 &AsVector4() { return *(TVector4 *)this; }

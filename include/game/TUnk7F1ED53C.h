@@ -18,11 +18,11 @@ public:
     // AShieldDoomsday's slot-33 call passes the effect's position, a second
     // vector and a word stored at 0x14 (read by fn_7F1ED9E0).
     virtual void Unk7F1ED9E0(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2) __asm__("fn_7F1ED9E0"); // slot 1
-    virtual void Unk7F1EDC80() __asm__("fn_7F1EDC80"); // slot 2
+    virtual void Unk7F1EDC80(); // slot 2
     virtual void Unk7F1EDCD8(TFLOAT a_fDeltaTime) __asm__("fn_7F1EDCD8"); // slot 3: AShield's slot 11 passes the frame time (f1)
     virtual void Unk7F1ED944(const TVector4 &a_rcPosition) __asm__("fn_7F1ED944"); // slot 4: AShield's slot 14 passes the position (r4)
 
-    void Unk7F1EDF00(TFLOAT a_fUnk) __asm__("fn_7F1EDF00");
+    void Unk7F1EDF00(TFLOAT a_fUnk);
     TFLOAT Unk7F1EDE8C() __asm__("fn_7F1EDE8C");
 
     TRef<AModelInstance> m_refModel0;  // 0x0

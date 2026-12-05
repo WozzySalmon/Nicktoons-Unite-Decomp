@@ -9,7 +9,7 @@
 void fn_7F28FEE8(TVector4 &a_rOut, const TVector4 &a_rP0, const TVector4 &a_rP1, const TVector4 &a_rP2,
                  const TVector4 &a_rP3, TFLOAT a_fT) __asm__("fn_7F28FEE8");
 TFLOAT fn_7F29015C(const TVector4 &a_rP0, const TVector4 &a_rP1, const TVector4 &a_rP2,
-                   const TVector4 &a_rP3) __asm__("fn_7F29015C");
+                   const TVector4 &a_rP3) __asm__("HermiteLength__5TMathRC8TVector4N31");
 
 TUnk7F28ED54::TUnk7F28ED54()
 {

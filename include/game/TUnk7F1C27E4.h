@@ -14,7 +14,7 @@ struct TUnk7F1C27E4Record {
 
     void Unk7F1C27E4(TINT a_iUnk, const void *a_pUnk0, TINT a_iUnk1,
                      const void *a_pUnk2, TINT a_iUnk2,
-                     const void *a_pName) __asm__("fn_7F1C27E4");
+                     const void *a_pName);
 };
 
 template <int N>
@@ -67,17 +67,17 @@ struct TUnk7F1C2810 {
     const TINT *GetRecord() const { return (const TINT *)m_pUnk4; }
 
     // Updates the current task's time from the task-pair table.
-    void Unk7F1C28E8() __asm__("fn_7F1C28E8");
-    void Unk7F1C2854() __asm__("fn_7F1C2854");
+    void Unk7F1C28E8();
+    void Unk7F1C2854();
     // The current task pair is the table's last.
     TBOOL IsLastTask() const
     {
         return m_pUnk4 != TNULL ? m_iUnk0 == ((const TINT *)m_pUnk4)[1] - 1 : TFALSE;
     }
     // Moves on to the next task pair (unless the last is current).
-    void Unk7F1C286C() __asm__("fn_7F1C286C");
+    void Unk7F1C286C();
     // Sets the task table and its index, then resets the time.
-    void Unk7F1C28BC(const TUnk7F1C2378Pair **a_ppUnk4, TINT a_iUnk8) __asm__("fn_7F1C28BC");
+    void Unk7F1C28BC(const TUnk7F1C2378Pair **a_ppUnk4, TINT a_iUnk8);
 };
 
 #endif

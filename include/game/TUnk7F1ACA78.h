@@ -34,19 +34,19 @@ public:
 // that look at its last item and push a string.
 class TUnk7F1ACBStack {
 public:
-    TUnk7F1ACBStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize) __asm__("fn_7F299EC0");
+    TUnk7F1ACBStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize) __asm__("__12TUnk7F299EC0P11T2Allocatorii");
     ~TUnk7F1ACBStack() { Clear(); }
 
-    void Push() __asm__("fn_7F299F38");
-    void Pop() __asm__("fn_7F299FB8");
-    void *Back() __asm__("fn_7F1ACB80");
-    void PushBack(const TString8 &a_rString) __asm__("fn_7F1ACBB4");
+    void Push() __asm__("Push__12TUnk7F299EC0");
+    void Pop() __asm__("Pop__12TUnk7F299EC0");
+    void *Back();
+    void PushBack(const TString8 &a_rString);
     // Pops every string (in game/Unk7F1ABBCC.cpp, with the next two).
-    void Clear() __asm__("fn_7F1AC750");
+    void Clear();
     // Destroys the last string and pops it.
-    void PopBack() __asm__("fn_7F1AC6E8");
-    TINT Size() const __asm__("fn_7F1AC944");
-    TString8 *At(TINT a_iIndex) __asm__("fn_7F1AC94C");
+    void PopBack();
+    TINT Size() const;
+    TString8 *At(TINT a_iIndex);
 
     TINT m_iUnk00;
     TINT m_iItemSize;        // 0x4
@@ -65,8 +65,8 @@ public:
 
     void Init(const TVector3 *a_pCentre, const TVector3 *a_pHalfExtents, const TCHAR *const *a_ppNames,
               TINT a_iNumNames) __asm__("fn_7F1ACA78");
-    TBOOL Unk7F1ACB20(const TVector3 *a_pPoint) __asm__("fn_7F1ACB20");
-    TUnk7F1ACBStack *GetNames() __asm__("fn_7F1ACB78");
+    TBOOL Unk7F1ACB20(const TVector3 *a_pPoint);
+    TUnk7F1ACBStack *GetNames();
 
     TUnk7F1ACBStack m_oNames; // 0x18
 };

@@ -38,10 +38,10 @@ public:
         return m_iNameLength == uiLength ? TStringManager::String8CompareNoCase(m_szName, a_szName, m_iNameLength) == 0 : TFALSE;
     }
 
-    TKeyframeLibrary() __asm__("fn_7F2A1BB8");
+    TKeyframeLibrary();
 
-    static TKeyframeLibrary *CreateFromData(const TCHAR *a_szName, TINT a_iNumTranslations, TINT a_iNumQuaternions, TINT a_iNumScales, const TVector3 &a_rcSomeVector) __asm__("fn_7F2A1BE8");
-    void Delete() __asm__("fn_7F2A1CF4");
+    static TKeyframeLibrary *CreateFromData(const TCHAR *a_szName, TINT a_iNumTranslations, TINT a_iNumQuaternions, TINT a_iNumScales, const TVector3 &a_rcSomeVector);
+    void Delete();
 
     // Stores the name, with a warning when it is too long (the string is
     // also OpenBarnyard's TMaterial::SetName's).
@@ -74,8 +74,8 @@ public:
 
 class TKeyframeLibraryInstance {
 public:
-    TKeyframeLibrary *CreateEx(TKeyframeLibrary *a_pLibrary, TINT a_iTKeyCount, TINT a_iQKeyCount, TINT a_iSKeyCount, TINT a_iTBaseIndex, TINT a_iQBaseIndex, TINT a_iSBaseIndex) __asm__("fn_7F2A1D38");
-    void Destroy() __asm__("fn_7F2A1D14");
+    TKeyframeLibrary *CreateEx(TKeyframeLibrary *a_pLibrary, TINT a_iTKeyCount, TINT a_iQKeyCount, TINT a_iSKeyCount, TINT a_iTBaseIndex, TINT a_iQBaseIndex, TINT a_iSBaseIndex);
+    void Destroy();
 
     TKeyframeLibrary *m_pLibrary;         // 0x0
     TINT m_iTBaseIndex;                   // 0x4
@@ -145,11 +145,11 @@ public:
     TSkeletonBone *GetBone(TINT a_iBone) { return &m_pBones[a_iBone]; }
 
     // Turns the file offsets in the skeleton data into pointers.
-    TBOOL Relocate(void *a_pOrigin) __asm__("fn_7F2A20F0");
-    void Delete() __asm__("fn_7F2A2190");
+    TBOOL Relocate(void *a_pOrigin);
+    void Delete();
     TSkeletonInstance *CreateInstance(TBOOL a_bSetBasePose) __asm__("fn_7F2A21C8");
-    TINT GetBoneID(const TCHAR *a_szBoneName, TINT a_iLength) __asm__("fn_7F2A2314");
-    TINT GetSequenceID(const TCHAR *a_szSequenceName, TINT a_iLength) __asm__("fn_7F2A23C8");
+    TINT GetBoneID(const TCHAR *a_szBoneName, TINT a_iLength);
+    TINT GetSequenceID(const TCHAR *a_szSequenceName, TINT a_iLength);
     // Sets the translation scale from the library and decompresses every
     // key (the results aren't kept). The name is unknown.
     void Unk7F2A247C(TBOOL a_bDecompress) __asm__("fn_7F2A247C");
@@ -190,12 +190,12 @@ public:
     TSkeletonSequence *GetSequencePtr() const;
 
     TBOOL UpdateTime(TFLOAT a_fDeltaTime) __asm__("fn_7F2A3710");
-    TBOOL IsFinishing(TFLOAT a_fDeltaTime) const __asm__("fn_7F2A39C4");
-    TBOOL SetUpdateStateOnRemove(TBOOL a_bUpdateState) __asm__("fn_7F2A3A30");
-    void RemoveAnimation(TFLOAT a_fBlendOutSpeed) __asm__("fn_7F2A3A5C");
-    TFLOAT SetWeight(TFLOAT a_fWeight) __asm__("fn_7F2A3A8C");
-    TFLOAT SetDestWeight(TFLOAT a_fDestWeight, TFLOAT a_fBlendInSpeed) __asm__("fn_7F2A3AA4");
-    TFLOAT SetTime(TFLOAT a_fTime) __asm__("fn_7F2A3AD8");
+    TBOOL IsFinishing(TFLOAT a_fDeltaTime) const;
+    TBOOL SetUpdateStateOnRemove(TBOOL a_bUpdateState);
+    void RemoveAnimation(TFLOAT a_fBlendOutSpeed);
+    TFLOAT SetWeight(TFLOAT a_fWeight);
+    TFLOAT SetDestWeight(TFLOAT a_fDestWeight, TFLOAT a_fBlendInSpeed);
+    TFLOAT SetTime(TFLOAT a_fTime);
 
     TUINT16 *GetBones() { return (TUINT16 *)(this + 1); }
 
@@ -225,19 +225,19 @@ public:
     }
 
 
-    void Delete() __asm__("fn_7F2A25E0");
+    void Delete();
 
-    TAnimation *AddAnimation(TINT16 a_iSequenceIndex, TFLOAT a_fDestWeight, TFLOAT a_fBlendInSpeed) __asm__("fn_7F2A2610");
-    TAnimation *AddManagedAnimation(TINT16 a_iSequenceIndex, TFLOAT a_fDestWeight, TFLOAT a_fBlendInSpeed, TFLOAT a_fBlendOutSpeed) __asm__("fn_7F2A263C");
+    TAnimation *AddAnimation(TINT16 a_iSequenceIndex, TFLOAT a_fDestWeight, TFLOAT a_fBlendInSpeed);
+    TAnimation *AddManagedAnimation(TINT16 a_iSequenceIndex, TFLOAT a_fDestWeight, TFLOAT a_fBlendInSpeed, TFLOAT a_fBlendOutSpeed);
     TAnimation *AddAnimationFull(TINT16 a_iSequenceIndex, TFLOAT a_fDestWeight, TFLOAT a_fBlendInSpeed, TFLOAT a_fBlendOutSpeed, TUINT16 a_eFlags) __asm__("fn_7F2A2660");
-    void RemoveAnimation(TAnimation *a_pAnimation, TFLOAT a_fBlendOutSpeed) __asm__("fn_7F2A2910");
-    void RemoveAllAnimations(TFLOAT a_fBlendOutSpeed) __asm__("fn_7F2A2A28");
-    TAnimation *GetAnimation(TINT16 a_iSeqId) __asm__("fn_7F2A2B6C");
-    void UpdateTime(TFLOAT a_fDeltaTime) __asm__("fn_7F2A2C0C");
+    void RemoveAnimation(TAnimation *a_pAnimation, TFLOAT a_fBlendOutSpeed);
+    void RemoveAllAnimations(TFLOAT a_fBlendOutSpeed);
+    TAnimation *GetAnimation(TINT16 a_iSeqId);
+    void UpdateTime(TFLOAT a_fDeltaTime);
     void UpdateState() __asm__("fn_7F2A2D4C");
     void SetStateFromBasePose() __asm__("fn_7F2A33B8");
-    TMatrix44 &GetBoneTransformCurrent(TINT a_iBone, TMatrix44 &a_rOutTransform) __asm__("fn_7F2A348C");
-    TINT GetBoneID(const TCHAR *a_szBoneName) __asm__("fn_7F2A357C");
+    TMatrix44 &GetBoneTransformCurrent(TINT a_iBone, TMatrix44 &a_rOutTransform);
+    TINT GetBoneID(const TCHAR *a_szBoneName);
 
     TUINT32 m_eFlags;                       // 0x0
     TUINT32 m_iSize;                        // 0x4

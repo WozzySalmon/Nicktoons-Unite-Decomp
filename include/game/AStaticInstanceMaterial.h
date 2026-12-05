@@ -19,9 +19,9 @@ public:
 
     virtual ~AStaticInstanceMaterial();
     virtual TBOOL Create();
-    virtual TBOOL Create(BLENDMODE a_eBlendMode) __asm__("fn_7F04F438");
+    virtual TBOOL Create(BLENDMODE a_eBlendMode);
     // Keeps the mode and sets FLAGS_BLENDING for any mode but the default.
-    virtual void SetBlendMode(BLENDMODE a_eBlendMode) __asm__("fn_7F04F250");
+    virtual void SetBlendMode(BLENDMODE a_eBlendMode);
 
     TTexture *m_aTextures[4]; // 0x48
     BLENDMODE m_eBlendMode;   // 0x58

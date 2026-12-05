@@ -17,19 +17,19 @@ public:
 
     void Create(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, void *a_pUnk, TFLOAT a_fScale) __asm__("fn_7F21A4EC");
     // Set the picture's two colours (0xRRGGBBAA).
-    void SetColourA(TUINT32 a_uiColour) __asm__("fn_7F21B368");
-    void SetColourB(TUINT32 a_uiColour) __asm__("fn_7F21B390");
-    void Unk7F21AF44(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight) __asm__("fn_7F21AF44");
+    void SetColourA(TUINT32 a_uiColour);
+    void SetColourB(TUINT32 a_uiColour);
+    void Unk7F21AF44(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
     // Place icon a_iIcon: a side piece (fn_7F21A918 horizontal, fn_7F21AAD4
     // vertical) between the pieces a_iIconB and a_iIconC.
     void Unk7F21A918(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk, TFLOAT a_fPos) __asm__("fn_7F21A918");
     void Unk7F21AAD4(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk, TFLOAT a_fPos) __asm__("fn_7F21AAD4");
     void Unk7F21ACAC(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT a_iUnk4, TINT a_iUnk5, TFLOAT a_fUnk) __asm__("fn_7F21ACAC");
-    void Unk7F21B3FC() __asm__("fn_7F21B3FC");
-    void Unk7F21B3A4() __asm__("fn_7F21B3A4");
-    void Unk7F21B3D0() __asm__("fn_7F21B3D0");
+    void Unk7F21B3FC();
+    void Unk7F21B3A4();
+    void Unk7F21B3D0();
     // Shows or hides every part of the picture.
-    void SetShown(TINT a_iShown) __asm__("fn_7F21A84C");
+    void SetShown(TINT a_iShown);
 
     TUINT8 m_aUnk4C[0x4];
     TUnk7F2AE338 *m_apIcon[8];   // 0x50

@@ -38,54 +38,53 @@ public:
     // game/Unk7F27ADA4.cpp, which has no decompiled source yet. The
     // destructor is declared without a name label: ProDG drops calls to
     // destructors that carry one.
-    TGUIElement() __asm__("fn_7F27ADA4");
+    TGUIElement();
     ~TGUIElement();
     // The GUI's objects are allocated and freed with TGUINew and TGUIDelete;
     // the destructor's deleting form calls the second (defined in
     // game/Unk7F27ADA4.cpp, where it is inlined).
     static void operator delete(void *a_pMemory);
 
-    TGUIElement &operator=(const TGUIElement &a_rcOther) __asm__("fn_7F27AE30");
+    TGUIElement &operator=(const TGUIElement &a_rcOther);
 
     // The element's properties: the colour, the alignments and the fills,
     // then one of the texture, label and solid blocks (OpenBarnyard's
     // Deserialise). Its old name here was GetParameter.
-    TBOOL Deserialise(const PProperties *a_pProperties) __asm__("fn_7F27AFB8");
-    TBOOL GetParameter(PProperties *a_pProperties) __asm__("fn_7F27AFB8");
-    TBOOL DeserialiseTexture(const PProperties *a_pProperties) __asm__("fn_7F27B4E0");
-    TBOOL DeserialiseLabel(const PProperties *a_pProperties) __asm__("fn_7F27B620");
-    TBOOL DeserialiseSolid(const PProperties *a_pProperties) __asm__("fn_7F27B794");
-    TBOOL Serialise(PProperties *a_pProperties) __asm__("fn_7F27B79C");
+    TBOOL Deserialise(const PProperties *a_pProperties);
+    TBOOL GetParameter(PProperties *a_pProperties) __asm__("Deserialise__11TGUIElementPC11PProperties");
+    TBOOL DeserialiseTexture(const PProperties *a_pProperties);
+    TBOOL DeserialiseLabel(const PProperties *a_pProperties);
+    TBOOL DeserialiseSolid(const PProperties *a_pProperties);
+    TBOOL Serialise(PProperties *a_pProperties);
 
     // The game has no strings to set here: its pooled strings are
     // TPString8Static objects of this unit (empty in the original).
-    static void InitialiseStatic() __asm__("fn_7F27AE28");
-    static void DeinitialiseStatic() __asm__("fn_7F27AE2C");
+    static void InitialiseStatic();
+    static void DeinitialiseStatic();
 
     // Sets the type, clearing the texture section or the font when it
     // becomes a texture or a label (OpenBarnyard's ChangeType).
-    void ChangeType(ElementType a_eType) __asm__("fn_7F27AF58");
+    void ChangeType(ElementType a_eType);
     // Copies a_rcOther (OpenBarnyard's Assign).
-    void Assign(const TGUIElement &a_rcOther) __asm__("fn_7F27AE60");
+    void Assign(const TGUIElement &a_rcOther);
     // Sets the label (the address of the label pointer, as in OpenBarnyard's
     // note on Nicktoons) and returns the element.
-    TGUIElement &SetLabel(const TWCHAR *a_wszLabel) __asm__("fn_7F27AF10");
+    TGUIElement &SetLabel(const TWCHAR *a_wszLabel);
     void PaintTextureSection(TGUIDisplayContext *a_pDisplayContext, const TGUITextureSection *a_pTextureSection,
                              const TGUIRectangle *a_pRect, const TGUIColour &a_rcColour) const __asm__("fn_7F27C218");
 
-    const TClass *GetType() const __asm__("fn_7F27AF84");
-    void SetParameter(TINT a_iIndex) __asm__("fn_7F27AF4C");
+    const TClass *GetType() const;
+    void SetParameter(TINT a_iIndex);
 
     // The original's callers leave the formatted text in the register after
     // the five declared arguments (fn_7F27BBD0); the value is in r9.
     void FormatText(PPropertyValue *a_pParameters, TINT &a_rWidth, TINT &a_rHeight,
-                    TINT a_iMaxWidth, TINT a_iMaxHeight, TGUIFormattedText *a_pText) const
-        __asm__("fn_7F27BBD0");
+                    TINT a_iMaxWidth, TINT a_iMaxHeight, TGUIFormattedText *a_pText) const;
 
-    void GetPreferredSize(PPropertyValue *a_pParameters, TINT &a_rWidth, TINT &a_rHeight) const __asm__("fn_7F27BA9C");
-    void Paint(TGUIDisplayContext *a_pDisplayContext, const PPropertyValue *a_pParameters, const TGUIRectangle *a_pRect) const __asm__("fn_7F27BCC4");
+    void GetPreferredSize(PPropertyValue *a_pParameters, TINT &a_rWidth, TINT &a_rHeight) const;
+    void Paint(TGUIDisplayContext *a_pDisplayContext, const PPropertyValue *a_pParameters, const TGUIRectangle *a_pRect) const;
     void Paint(TGUIDisplayContext *a_pDisplayContext, const PPropertyValue *a_pParameters, const TGUIRectangle *a_pRect,
-               const TGUIRectangle *a_pOffset, const TGUIColour &a_rcColour) const __asm__("fn_7F27BEE4");
+               const TGUIRectangle *a_pOffset, const TGUIColour &a_rcColour) const;
 
     // The names of the properties and of the enumerations' values.
     static TPString8Static str_type;

@@ -230,9 +230,9 @@ public:
     void Unk7F038AAC(TUnk7F038B90 *a_pEntry) __asm__("fn_7F038AAC");
     // The selected entry's number.
     TINT Unk7F038B4C() __asm__("fn_7F038B4C");
-    void Unk7F21A84C(TINT a_bOn) __asm__("fn_7F21A84C");
-    void Unk7F21B3A4(TFLOAT a_fUnk) __asm__("fn_7F21B3A4");
-    void Unk7F21B3D0(TFLOAT a_fUnk) __asm__("fn_7F21B3D0");
+    void Unk7F21A84C(TINT a_bOn) __asm__("SetShown__12TUnk7F21A4ECi");
+    void Unk7F21B3A4(TFLOAT a_fUnk) __asm__("Unk7F21B3A4__12TUnk7F21A4EC");
+    void Unk7F21B3D0(TFLOAT a_fUnk) __asm__("Unk7F21B3D0__12TUnk7F21A4EC");
 
     TUINT8 m_aUnkB4[4];
     void *m_pUnkB8; // 0xB8: the selected entry

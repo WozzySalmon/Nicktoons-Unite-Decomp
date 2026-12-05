@@ -37,7 +37,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F1CF350");
     virtual TBOOL Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F1CF6AC");
     virtual void Unk12() __asm__("fn_7F1CFD10");
-    virtual TINT Unk13() __asm__("fn_7F1D06DC");
+    virtual TINT Unk13();
     virtual TINT Unk14(TINT a_iIndex);
 
     TUnkGUIElement *m_pUnk50;   // 0x50
@@ -59,8 +59,8 @@ public:
 
     void Unk7F1CF844() __asm__("fn_7F1CF844");
     void Unk7F1CFB28() __asm__("fn_7F1CFB28");
-    void Unk7F1CFEBC() __asm__("fn_7F1CFEBC");
-    void Unk7F1CFF98(TFLOAT a_fAlpha) __asm__("fn_7F1CFF98");
+    void Unk7F1CFEBC();
+    void Unk7F1CFF98(TFLOAT a_fAlpha);
 };
 
 // The two variants (vtables lbl_80099850 and lbl_800997C8).
@@ -106,7 +106,7 @@ public:
 
 #include "game/TUnk7F1D4124.h"
 // Free helpers in other units, named after their addresses.
-void Unk7F0111E8() __asm__("fn_7F0111E8");
+void Unk7F0111E8() __asm__("Unk7F0111E8__10AGameState");
 void Unk7F28FBE8(TFLOAT *a_pfValue) __asm__("fn_7F28FBE8");
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 

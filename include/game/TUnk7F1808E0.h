@@ -15,7 +15,7 @@ class AProjectileFlare;
 class TUnk7F1808E0 : public TUnk7F1808E0Base {
 public:
     virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
-    virtual TBOOL Unk7(ANTWorldEntity *a_pEntity) __asm__("fn_7F069940");
+    virtual TBOOL Unk7(ANTWorldEntity *a_pEntity) __asm__("Unk7__19TUnk8004FF50DeleterP14ANTWorldEntity");
     virtual ~TUnk7F1808E0();
 
     AProjectileFlare *m_pOwner; // 0x4

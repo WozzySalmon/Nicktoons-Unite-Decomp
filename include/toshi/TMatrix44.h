@@ -68,11 +68,11 @@ public:
     void Transpose(const TMatrix44 &a_rcMatrix);
     // this = a_rcMatrix1 + a_rcMatrix2 (the skin shader blends bone
     // matrices with it).
-    void Unk7F292CC4(const TMatrix44 &a_rcMatrix1, const TMatrix44 &a_rcMatrix2) __asm__("fn_7F292CC4");
+    void Unk7F292CC4(const TMatrix44 &a_rcMatrix1, const TMatrix44 &a_rcMatrix2);
     // this = a_rcLeft * a_rcRight.
     void Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_rcRight) __asm__("fn_7F292D00");
     // this = a_rcMatrix * a_fScalar.
-    void Unk7F292D94(const TMatrix44 &a_rcMatrix, TFLOAT a_fScalar) __asm__("fn_7F292D94");
+    void Unk7F292D94(const TMatrix44 &a_rcMatrix, TFLOAT a_fScalar);
     // Inverts a matrix without scale in place (TCameraObject::Render).
     void InvertOrthogonal();
     // The game has no copy of the TSTRIPPED functions (see Defines.h): only
@@ -88,7 +88,7 @@ public:
     TBOOL IsOrthogonal() const TSTRIPPED;
     // TTRUE if the basis is left-handed (the right and up rows' cross
     // product points away from the forward row).
-    TBOOL Unk7F292E54() const __asm__("fn_7F292E54");
+    TBOOL Unk7F292E54() const;
     void SetTranslationOnly(const TVector3 &a_rcTranslation) TSTRIPPED;
     void Scale(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ);
     void Scale(const TVector4 &a_rcScalars);
@@ -101,9 +101,9 @@ public:
     void RotateZ(TFLOAT a_fAngle);
     // Three more functions with the same code as RotateX, RotateY and
     // RotateZ, in that order; the game's code calls these.
-    void Unk7F293218(TFLOAT a_fAngle) __asm__("fn_7F293218");
-    void Unk7F2932B8(TFLOAT a_fAngle) __asm__("fn_7F2932B8");
-    void Unk7F293358(TFLOAT a_fAngle) __asm__("fn_7F293358");
+    void Unk7F293218(TFLOAT a_fAngle);
+    void Unk7F2932B8(TFLOAT a_fAngle);
+    void Unk7F293358(TFLOAT a_fAngle);
     // Sets the matrix's rotation from a direction and an up vector, which
     // chooses the remaining axis (OpenToshi's LookAtDirection).
     void Unk7F2933F8(const TVector4 &a_rcDirection, const TVector4 &a_rcUp) __asm__("fn_7F2933F8");

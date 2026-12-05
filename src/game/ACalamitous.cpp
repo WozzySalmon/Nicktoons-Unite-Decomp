@@ -556,7 +556,7 @@ void ACalamitous::Unk7F11A304(TINT a_iUnk, const TVector3 *a_pPosition)
 
 // External helpers from units that are still original code. They keep the
 // names of their addresses.
-void Unk7F2932B8(TMatrix44 &a_rMatrix, TFLOAT a_fAngle) __asm__("fn_7F2932B8");
+void Unk7F2932B8(TMatrix44 &a_rMatrix, TFLOAT a_fAngle) __asm__("Unk7F2932B8__9TMatrix44f");
 TFLOAT Unk7F3115AC(TFLOAT a_fX, TFLOAT a_fY) __asm__("fn_7F3115AC");
 extern const TFLOAT lbl_801984C8;
 

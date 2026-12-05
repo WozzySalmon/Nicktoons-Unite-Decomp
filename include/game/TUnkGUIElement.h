@@ -179,7 +179,7 @@ public:
 // and of AGameState's rectangle. Its slots 11 to 14 do nothing here.
 class TUnk7F038B90 : public TUnkGUIElement {
 public:
-    TUnk7F038B90() __asm__("fn_7F038B90");
+    TUnk7F038B90();
     virtual ~TUnk7F038B90();
 
     virtual void Unk11();
@@ -218,7 +218,7 @@ public:
     TUnk7F03800C() __asm__("fn_7F03800C");
     virtual ~TUnk7F03800C();
 
-    void Unk7F038488() __asm__("fn_7F038488");
+    void Unk7F038488();
     // a_szName is a texture name ("bkg_...").
     void SetTexture(const TCHAR *a_szName) __asm__("fn_7F0380A4");
 

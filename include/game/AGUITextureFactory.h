@@ -19,7 +19,7 @@ public:
 
     // TRef calls Delete when the count reaches zero; fn_7F05AB6C is the
     // original's release of this object.
-    void Delete() __asm__("fn_7F05AB6C");
+    void Delete() __asm__("Unk7F05AB6C__16TUnk7F05A510Node");
 };
 
 // The renderer's material library manager (fn_7F036BD4+0x60). Its slot 6

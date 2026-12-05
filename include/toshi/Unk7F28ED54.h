@@ -14,10 +14,10 @@ public:
     virtual ~TUnk7F28ED54();
 
     // Sets the four points and works out the length again.
-    void Set(const TVector4 &a_rP0, const TVector4 &a_rP1, const TVector4 &a_rP2, const TVector4 &a_rP3) __asm__("fn_7F28EE50");
+    void Set(const TVector4 &a_rP0, const TVector4 &a_rP1, const TVector4 &a_rP2, const TVector4 &a_rP3);
     // The point at a_fT.
-    TVector4 GetPoint(TFLOAT a_fT) const __asm__("fn_7F28EF08");
-    void UpdateLength() __asm__("fn_7F28EF6C");
+    TVector4 GetPoint(TFLOAT a_fT) const;
+    void UpdateLength();
 
     TVector4 m_oP0;       // 0x0
     TVector4 m_oP1;       // 0x10

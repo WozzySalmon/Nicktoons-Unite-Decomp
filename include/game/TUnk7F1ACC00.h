@@ -9,15 +9,15 @@
 // projectiles call; the class keeps their addresses as names.
 class TUnk7F1ACC00 {
 public:
-    TUnk7F1ACC00() __asm__("fn_7F1ACC00");
+    TUnk7F1ACC00();
     // Sets up and then plans the flight (fn_7F1ACCA8).
     TUnk7F1ACC00(TVector4 &a_rOut, const TVector4 &a_rStart, const TVector4 &a_rEnd, TFLOAT a_fValue);
     ~TUnk7F1ACC00(); // fn_7F1ACD68
 
     // Advances the time and tells whether the flight is still going.
-    TBOOL Unk7F1ACF14(TFLOAT a_fDeltaTime) __asm__("fn_7F1ACF14");
-    void Unk7F1ACF3C(TVector4 &a_rOut, TFLOAT a_fValue) __asm__("fn_7F1ACF3C");
-    void Unk7F1ACD90(TVector4 &a_rOut, const TVector4 &a_rStart, const TVector4 &a_rEnd, TFLOAT a_fValue) __asm__("fn_7F1ACD90");
+    TBOOL Unk7F1ACF14(TFLOAT a_fDeltaTime);
+    void Unk7F1ACF3C(TVector4 &a_rOut, TFLOAT a_fValue);
+    void Unk7F1ACD90(TVector4 &a_rOut, const TVector4 &a_rStart, const TVector4 &a_rEnd, TFLOAT a_fValue);
 
     // Ends the flight (AGndMotorComponent's walk).
     void Stop()

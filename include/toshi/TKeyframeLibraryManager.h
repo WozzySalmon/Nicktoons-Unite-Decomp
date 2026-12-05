@@ -12,14 +12,14 @@ class TKeyframeLibrary;
 // the class apart from the rest of TSkeleton.h.
 class TKeyframeLibraryManager {
 public:
-    TKeyframeLibraryManager() __asm__("fn_7F2A1DEC");
+    TKeyframeLibraryManager();
     ~TKeyframeLibraryManager();
 
     // Reads a library from a file (OpenBarnyard reads a TRB file instead).
-    TKeyframeLibrary *LoadLibrary(TFile *a_pFile) __asm__("fn_7F2A1E80");
-    TKeyframeLibrary *LoadLibrary(const TCHAR *a_szFilePath) __asm__("fn_7F2A1F64");
-    void UnloadLibrary(TKeyframeLibrary *a_pLibrary) __asm__("fn_7F2A1FE8");
-    TKeyframeLibrary *GetLibrary(const TCHAR *a_szName) __asm__("fn_7F2A2044");
+    TKeyframeLibrary *LoadLibrary(TFile *a_pFile);
+    TKeyframeLibrary *LoadLibrary(const TCHAR *a_szFilePath);
+    void UnloadLibrary(TKeyframeLibrary *a_pLibrary);
+    TKeyframeLibrary *GetLibrary(const TCHAR *a_szName);
 
     TQList<TKeyframeLibrary> m_List; // 0x0
     TINT m_iNumLibraries;            // 0x8

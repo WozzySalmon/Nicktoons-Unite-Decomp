@@ -29,9 +29,9 @@ class TUnk7F1ABBCCVisible {
 public:
     TUnk7F1ABBCCVisible() : m_iCount(0) {}
 
-    void Clear() __asm__("fn_7F1AC868");
-    TINT Size() const __asm__("fn_7F1AC93C");
-    void Push(TUnk7F1ACA78 *const &a_rpArea) __asm__("fn_7F1AC9A4");
+    void Clear();
+    TINT Size() const;
+    void Push(TUnk7F1ACA78 *const &a_rpArea);
 
     TINT m_iCount;                  // 0x0
     TUnk7F1ACA78 *m_apItems[5];     // 0x4
@@ -40,18 +40,18 @@ public:
 // The block stack of areas (0x24 bytes, like TUnk7F1ACBStack's).
 class TUnk7F1ABBCCAreas {
 public:
-    TUnk7F1ABBCCAreas(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize) __asm__("fn_7F299EC0");
+    TUnk7F1ABBCCAreas(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize) __asm__("__12TUnk7F299EC0P11T2Allocatorii");
     ~TUnk7F1ABBCCAreas() { Clear(); }
 
-    void PushRaw() __asm__("fn_7F299F38");
-    void PopRaw() __asm__("fn_7F299FB8");
+    void PushRaw() __asm__("Push__12TUnk7F299EC0");
+    void PopRaw() __asm__("Pop__12TUnk7F299EC0");
     // The out-of-line copies of the stack's functions for this item size.
-    void Pop() __asm__("fn_7F1AC790");
-    void Clear() __asm__("fn_7F1AC828");
-    TUnk7F1ACA78 *Back() __asm__("fn_7F1AC8A4");
-    TUnk7F1ACA78 *Push() __asm__("fn_7F1AC8D8");
-    TINT Size() const __asm__("fn_7F1AC934");
-    TUnk7F1ACA78 *At(TINT a_iIndex) __asm__("fn_7F1AC978");
+    void Pop();
+    void Clear();
+    TUnk7F1ACA78 *Back();
+    TUnk7F1ACA78 *Push();
+    TINT Size() const;
+    TUnk7F1ACA78 *At(TINT a_iIndex);
 
     TINT m_iUnk00;
     TINT m_iItemSize;          // 0x4
@@ -68,14 +68,14 @@ public:
     ~TUnk80195C50();
 
     void Unk7F1ABD14(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, const char **a_pUnk3,
-                     TINT a_iUnk4, TINT a_iUnk5) __asm__("fn_7F1ABD14");
-    void Unk7F1ABD64() __asm__("fn_7F1ABD64");
-    void Unk7F1ABDD8() __asm__("fn_7F1ABDD8");
+                     TINT a_iUnk4, TINT a_iUnk5);
+    void Unk7F1ABD64();
+    void Unk7F1ABDD8();
     // TTRUE while it still has work; AGameLoader calls it until it is done.
     TBOOL Unk7F1ABFCC() __asm__("fn_7F1ABFCC");
     void Unk7F1AC0D4(void *a_pUnk) __asm__("fn_7F1AC0D4");
-    void Unk7F1AC4F8(TUnk7F1ABBCCVisible *a_pVisible, const void *a_pUnk) __asm__("fn_7F1AC4F8");
-    void Unk7F1AC5B8() __asm__("fn_7F1AC5B8");
+    void Unk7F1AC4F8(TUnk7F1ABBCCVisible *a_pVisible, const void *a_pUnk);
+    void Unk7F1AC5B8();
     void Unk7F1AC5BC(const TCHAR *a_szName) __asm__("fn_7F1AC5BC");
 
     TUnk7F1ABBCCVisible m_oVisible;           // 0x4

@@ -20,16 +20,16 @@ public:
 // out to the entities the ray hits.
 class TUnk80195DA0 : public TUnk80195DA0Singleton {
 public:
-    TUnk80195DA0() __asm__("fn_7F1FD52C");
+    TUnk80195DA0();
     virtual ~TUnk80195DA0(); // fn_7F1FD6E4
 
     // Freezes a_pEntity: gives it a free cube, or grows the one it has.
-    void Unk7F1FD598(ANTWorldEntity *a_pEntity) __asm__("fn_7F1FD598");
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F1FD618");
+    void Unk7F1FD598(ANTWorldEntity *a_pEntity);
+    void Update(TFLOAT a_fDeltaTime);
     // The first cube not in use (TNULL if all four are).
-    AIceCube *FindFreeCube() __asm__("fn_7F1FD67C");
+    AIceCube *FindFreeCube();
     // The cube a_pEntity is frozen in (TNULL if none).
-    AIceCube *FindCube(ANTWorldEntity *a_pEntity) __asm__("fn_7F1FD6B8");
+    AIceCube *FindCube(ANTWorldEntity *a_pEntity);
 
     static TUnk80195DA0 *ms_pSingleton __asm__("lbl_80195DA0");
 

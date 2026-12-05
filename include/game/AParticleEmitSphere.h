@@ -19,9 +19,8 @@ public:
     AParticleEmitSphere();
     virtual ~AParticleEmitSphere() {}
 
-    virtual void Unk4(const PProperties *a_pProperties) __asm__("fn_7F230DCC");
-    virtual void Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
-        __asm__("fn_7F230E64");
+    virtual void Unk4(const PProperties *a_pProperties);
+    virtual void Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition);
 
     TFLOAT m_fUnk4;  // 0x4: "Radius"
     TUINT8 m_bUnk8;  // 0x8: bit 0 "InwardVelocity", bit 1 "InheritDir"

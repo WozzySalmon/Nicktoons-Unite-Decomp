@@ -26,14 +26,14 @@ public:
     virtual ~AHudElement();
 
     // ADialogHudElement's moves its dialog widget there (TGUIWidget::SetPosition).
-    virtual void Unknown1(TINT a_iX, TINT a_iY) __asm__("fn_7F015430");
-    virtual void GetDimensions(TINT &a_rWidth, TINT &a_rHeight) __asm__("fn_7F015434");
-    virtual TBOOL OnAttach() __asm__("fn_7F015438");
-    virtual void OnDetach() __asm__("fn_7F015440");
-    virtual TBOOL Show() __asm__("fn_7F01544C");
-    virtual void Hide() __asm__("fn_7F01545C");
-    virtual void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F015444");
-    virtual void Reset() __asm__("fn_7F015448");
+    virtual void Unknown1(TINT a_iX, TINT a_iY);
+    virtual void GetDimensions(TINT &a_rWidth, TINT &a_rHeight);
+    virtual TBOOL OnAttach();
+    virtual void OnDetach();
+    virtual TBOOL Show();
+    virtual void Hide();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void Reset();
 
     Mask m_eMask;              // 0x0C
     TBOOL m_bForceHide;        // 0x10

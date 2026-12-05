@@ -15,9 +15,8 @@ public:
     AGUIInputContext();
     virtual ~AGUIInputContext();
 
-    virtual void Unknown_0x1C() __asm__("fn_7F034F70");
-    virtual void SetContextCommand(ContextCommandInfo &a_rCommand, TINT a_iCommandID, const TWCHAR *a_wszLabel)
-        __asm__("fn_7F03500C");
+    virtual void Unknown_0x1C();
+    virtual void SetContextCommand(ContextCommandInfo &a_rCommand, TINT a_iCommandID, const TWCHAR *a_wszLabel);
 };
 
 // Inline, emitted after AGUIInputContext.cpp's static initialiser.

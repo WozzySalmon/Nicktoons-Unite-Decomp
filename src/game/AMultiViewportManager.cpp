@@ -36,7 +36,7 @@ extern TMatrix44 lbl_8012EE50 __asm__("lbl_8012EE50");
 extern TINT lbl_801958B4 __asm__("lbl_801958B4");
 static const TUnk7F055258Colour s_oAMultiViewportManagerColour = { 0.4f, 0.4f, 0.4f, 0.0f };
 
-void Unk7F05FF4C(void *, void (*)()) __asm__("fn_7F05FF4C");
+void Unk7F05FF4C(void *, void (*)()) __asm__("Unk7F05FF4C__12TUnk7F05EF50PFP12TUnk7F05ABDC_v");
 
 // The small cursor the viewfinder uses to walk its model list.
 TUnk7F0543D8 TUnk7F053798::Unk7F0543D8()

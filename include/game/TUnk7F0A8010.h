@@ -36,23 +36,23 @@ struct TUnk7F0A8010Iterator {
 
 class TUnk7F0A8010 {
 public:
-    TUnk7F0A8010(APlayerEntity *a_pPlayer) __asm__("fn_7F0A8010");
+    TUnk7F0A8010(APlayerEntity *a_pPlayer);
 
     // fn_7F0A806C: the destructor with its in-charge flag (3 deletes the
     // object); the player calls it directly.
-    void Unk7F0A806C(TINT a_iFlags) __asm__("fn_7F0A806C");
+    void Unk7F0A806C(TINT a_iFlags);
     // Adds a_pTarget (fn_7F0A8094).
-    void Unk7F0A8094(ANTCharEntity *a_pTarget) __asm__("fn_7F0A8094");
+    void Unk7F0A8094(ANTCharEntity *a_pTarget);
     // Looks for a_pTarget (fn_7F0A80D0); returns its entry.
     void *Unk7F0A80D0(ANTCharEntity *a_pTarget) __asm__("fn_7F0A80D0");
     void Unk7F0A8144(ANTWorldEntity *a_pOwner) __asm__("fn_7F0A8144");
     // The number of entries.
-    TINT Unk7F0A7104() __asm__("fn_7F0A7104");
+    TINT Unk7F0A7104();
 
     // The rest of the unit: the entry made for a target and the slots'
     // positions (fn_7F0A81DC puts them in a fan around the player).
     void Unk7F0A81DC() __asm__("fn_7F0A81DC");
-    TUnk7F0A8010Entry *Unk7F0A8614() __asm__("fn_7F0A8614");
+    TUnk7F0A8010Entry *Unk7F0A8614();
     // Takes an entry out and moves the later ones down (fn_7F0A8644).
     // (The result goes through a pointer, not a hidden return slot.)
     static void Unk7F0A8644(TUnk7F0A8010Iterator *a_pOut, TUnk7F0A8010 *a_pList,

@@ -13,13 +13,13 @@
 class TUnk7F069724Filter : public TUnk7F1808E0Base {
 public:
     TUnk7F069724Filter() __asm__("fn_7F069724");
-    virtual TBOOL Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle) __asm__("fn_7F0698E0");
-    virtual TBOOL Unk2(const TVector4 &a_rcNormal) __asm__("fn_7F0698E8");
-    virtual TBOOL Unk3(const TVector4 &a_rcNormal) __asm__("fn_7F0698F0");
-    virtual TBOOL Unk4(const TVector4 &a_rcNormal) __asm__("fn_7F0698F8");
-    virtual TBOOL Unk5(TUnk7F068444 *a_pHit) __asm__("fn_7F06984C");
-    virtual void Unk6(const TPString8 &a_rName) __asm__("fn_7F069900");
-    virtual TBOOL Unk7(ANTWorldEntity *a_pEntity) __asm__("fn_7F069740");
+    virtual TBOOL Unk1(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
+    virtual TBOOL Unk2(const TVector4 &a_rcNormal);
+    virtual TBOOL Unk3(const TVector4 &a_rcNormal);
+    virtual TBOOL Unk4(const TVector4 &a_rcNormal);
+    virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
+    virtual void Unk6(const TPString8 &a_rName);
+    virtual TBOOL Unk7(ANTWorldEntity *a_pEntity);
     virtual ~TUnk7F069724Filter();
 
     // Stand-ins for inline members the original linker removed: an empty

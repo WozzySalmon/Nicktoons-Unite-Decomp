@@ -83,7 +83,7 @@ TINT TUnk7F06BDA4Neighbours<N>::GetCount() const
 
 class TUnk7F06BDA4Area {
 public:
-    TBOOL Unk7F06BDA4(const TVector4 *a_pPosition) __asm__("fn_7F06BDA4");
+    TBOOL Unk7F06BDA4(const TVector4 *a_pPosition) __asm__("Unk7F06BDA4__C18TUnk7F06A114RegionRC8TVector4");
 
     TINT m_iUnk00; // 0x00: matched against the nodes' 0x28
     TINT m_iId; // 0x04
@@ -99,7 +99,7 @@ public:
 
 class TUnk7F06BDA4World {
 public:
-    TUnk7F06BDA4Node *Unk7F06CDB0(TINT a_iIndex, TINT a_iUnk) __asm__("fn_7F06CDB0");
+    TUnk7F06BDA4Node *Unk7F06CDB0(TINT a_iIndex, TINT a_iUnk) __asm__("Unk7F06CDB0__12TUnk7F06A114ii");
 
     TUINT8 m_aUnk00[0x60];
     TINT m_iNodeCount; // 0x60
@@ -124,27 +124,27 @@ class TUnk80195960 : public ANTWorldEntityAnimated, public TUnk80195960Singleton
 public:
     TINT Unk7F073118(const TPString8 &a_rName) __asm__("fn_7F073118");
     TFLOAT Unk7F0736D4(const TPString8 &a_rName) __asm__("fn_7F0736D4");
-    TBOOL Unk7F073500(const TPString8 &a_rName) __asm__("fn_7F073500");
-    void Unk7F070FF4(TINT a_iUnk) __asm__("fn_7F070FF4");
-    void Unk7F071F60(TINT a_iValue, TFLOAT a_f1, TFLOAT a_f2) __asm__("fn_7F071F60");
-    void Unk7F071614(const class TVector2 &a_rAxes) __asm__("fn_7F071614");
+    TBOOL Unk7F073500(const TPString8 &a_rName);
+    void Unk7F070FF4(TINT a_iUnk);
+    void Unk7F071F60(TINT a_iValue, TFLOAT a_f1, TFLOAT a_f2);
+    void Unk7F071614(const class TVector2 &a_rAxes);
     void Unk7F2AC424(TFLOAT a_fDeltaTime) __asm__("Tick__14TUnkGUIElementf");
     // The address of m_vUnk1A0.
-    const TVector4 *Unk7F0729A4() __asm__("fn_7F0729A4");
+    const TVector4 *Unk7F0729A4();
     // A copy of m_vUnk1A0 (ACalamitous::Unk7F07BFF8 inlines it).
     TVector4 GetUnk1A0() const { return m_vUnk1A0; }
-    TFLOAT Unk7F07293C() __asm__("fn_7F07293C");
+    TFLOAT Unk7F07293C();
 
     // The animation event callback connected to the listener at 0x1C0.
-    static TBOOL Unk7F07186C(void *a_pCaller, void *a_pOwner, void *a_pData) __asm__("fn_7F07186C");
-    TBOOL Unk7F07188C(void *a_pOwner, TUnk7F19D954Data *a_pData) __asm__("fn_7F07188C");
+    static TBOOL Unk7F07186C(void *a_pCaller, void *a_pOwner, void *a_pData);
+    TBOOL Unk7F07188C(void *a_pOwner, TUnk7F19D954Data *a_pData);
 
     // The first virtual functions of this class (slots 81..84 of lbl_80052D98;
     // the three events call 82..84, and the original defines them empty).
     virtual TVector4 Unk7F072AA4() __asm__("fn_7F072AA4"); // slot 81: the camera's position with w 1
-    virtual void Unk7F071974(void *a_pOwner, void *a_pData) __asm__("fn_7F071974"); // slot 82
-    virtual void Unk7F07196C(void *a_pOwner, void *a_pData) __asm__("fn_7F07196C"); // slot 83
-    virtual void Unk7F071970(void *a_pOwner, void *a_pData) __asm__("fn_7F071970"); // slot 84
+    virtual void Unk7F071974(void *a_pOwner, void *a_pData); // slot 82
+    virtual void Unk7F07196C(void *a_pOwner, void *a_pData); // slot 83
+    virtual void Unk7F071970(void *a_pOwner, void *a_pData); // slot 84
 
     // Slot 5 (a script command, a TUnk7F0729ACCommand for type 10): returns 1
     // for "changeFOV", else the result of ANTWorldEntityAnimated's slot 5.
@@ -158,10 +158,10 @@ public:
     void Unk7F073538(TFLOAT a_fDeltaTime) __asm__("fn_7F073538");
     void Unk7F070DB4(TFLOAT a_fDeltaTime) __asm__("fn_7F070DB4");
     // Eases a_pPosition towards a_pTarget with a_pVelocity (a damped spring).
-    void Unk7F073730(TVector4 *a_pPosition, const TVector4 *a_pTarget, TVector4 *a_pVelocity, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F073730");
+    void Unk7F073730(TVector4 *a_pPosition, const TVector4 *a_pTarget, TVector4 *a_pVelocity, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
     void Unk7F072B04(TINT a_iA, TINT a_iB) __asm__("fn_7F072B04");
-    void Unk7F070878(TFLOAT a_fDeltaTime) __asm__("fn_7F070878");
-    void Unk7F070A08(TFLOAT a_fDeltaTime) __asm__("fn_7F070A08");
+    void Unk7F070878(TFLOAT a_fDeltaTime);
+    void Unk7F070A08(TFLOAT a_fDeltaTime);
     void Unk7F070BCC(TFLOAT a_fDeltaTime) __asm__("fn_7F070BCC");
     // The camera-follow helpers of Unk7F070BCC (names of their results are guesses).
     TINT Unk7F073A44(TFLOAT a_fDeltaTime, TVector4 *a_pOut, TFLOAT *a_pfOut) __asm__("fn_7F073A44");
@@ -170,21 +170,21 @@ public:
     void Unk7F074348(TFLOAT a_fDeltaTime, TFLOAT a_fDistance, TINT a_iA, TINT a_iB, TINT a_iOther, TFLOAT *a_pfOut, TFLOAT a_fBlend) __asm__("fn_7F074348");
     void Unk7F0740C4(TFLOAT a_fDeltaTime, TFLOAT a_fDistance, TINT a_iNode, TINT a_iOther, TFLOAT *a_pfOut) __asm__("fn_7F0740C4");
     void Unk7F073CFC(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TFLOAT *a_pfOut) __asm__("fn_7F073CFC");
-    void Unk7F071FC8() __asm__("fn_7F071FC8");
+    void Unk7F071FC8();
     void Unk7F072400(TFLOAT a_fDeltaTime) __asm__("fn_7F072400");
-    void Unk7F070F60(ACamera *a_pCamera) __asm__("fn_7F070F60");
-    void Unk7F0710C4(TINT a_iUnk) __asm__("fn_7F0710C4");
+    void Unk7F070F60(ACamera *a_pCamera);
+    void Unk7F0710C4(TINT a_iUnk);
     void Unk7F0710F4(TFLOAT a_fValue) __asm__("fn_7F0710F4");
     void Unk7F07123C(TFLOAT a_fValue) __asm__("fn_7F07123C");
     void Unk7F071384(TFLOAT a_fValue) __asm__("fn_7F071384");
     void Unk7F0714CC(TFLOAT a_fValue) __asm__("fn_7F0714CC");
-    void Unk7F071634(TFLOAT a_fValue) __asm__("fn_7F071634");
-    void Unk7F071664(TFLOAT a_fValue) __asm__("fn_7F071664");
-    TFLOAT Unk7F07300C() __asm__("fn_7F07300C");
-    TFLOAT Unk7F073074() __asm__("fn_7F073074");
-    const TVector4 *Unk7F073004() __asm__("fn_7F073004");
-    void Unk7F0730D4(const TVector4 &a_rcVec) __asm__("fn_7F0730D4");
-    void Unk7F073968(TINT a_iDirection, TFLOAT a_fDeltaTime, TFLOAT a_fDistance) __asm__("fn_7F073968");
+    void Unk7F071634(TFLOAT a_fValue);
+    void Unk7F071664(TFLOAT a_fValue);
+    TFLOAT Unk7F07300C();
+    TFLOAT Unk7F073074();
+    const TVector4 *Unk7F073004();
+    void Unk7F0730D4(const TVector4 &a_rcVec);
+    void Unk7F073968(TINT a_iDirection, TFLOAT a_fDeltaTime, TFLOAT a_fDistance);
 
     TUINT8 m_aUnk154[0x160 - 0x154];
     TINT m_iUnk160; // 0x160: the mode (0 to 4)

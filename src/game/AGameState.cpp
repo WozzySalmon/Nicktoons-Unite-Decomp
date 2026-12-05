@@ -56,8 +56,8 @@ public:
 // AGameStateController).
 class TUnk7F0115C4 {
 public:
-    void PushState(AGameState *a_pState) __asm__("fn_7F011918");
-    void Unk7F011B74() __asm__("fn_7F011B74");
+    void PushState(AGameState *a_pState) __asm__("PushState__12TUnk7F0115C4P10AGameState");
+    void Unk7F011B74() __asm__("PopCurrentState__12TUnk7F0115C4");
     static TUnk7F0115C4 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F0115C4.ms_pSingleton");
 };
 

@@ -27,7 +27,7 @@ public:
 // The slot list the save state pushes while it is saving (0xB4 bytes).
 class TUnk7F1D7108 : public SaveLoadSKU {
 public:
-    TUnk7F1D7108(AGoddardSaveState *a_pState, TUnk7F240314 *a_pMemory) __asm__("fn_7F1D7108");
+    TUnk7F1D7108(AGoddardSaveState *a_pState, TUnk7F240314 *a_pMemory);
     virtual ~TUnk7F1D7108();
     virtual void OnRemoval() __asm__("fn_7F1D715C");
 
@@ -73,20 +73,20 @@ class AGoddardSaveState : public ANTGameState {
     TDECLARE_CLASS();
 
 public:
-    AGoddardSaveState() __asm__("fn_7F1D72D8");
+    AGoddardSaveState();
     virtual ~AGoddardSaveState();
 
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F1D778C");
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F1D74D8");
     virtual void OnInsertion() __asm__("fn_7F1D7744");
     virtual void OnRemoval() __asm__("fn_7F1D7764");
-    virtual void OnActivate() __asm__("fn_7F1D7784");
-    virtual void OnDeactivate() __asm__("fn_7F1D7788");
+    virtual void OnActivate();
+    virtual void OnDeactivate();
 
-    void Unk7F1D73C0() __asm__("fn_7F1D73C0");
-    void Unk7F1D7474(TINT a_iStep) __asm__("fn_7F1D7474");
-    void Unk7F1D7494() __asm__("fn_7F1D7494");
-    void Unk7F1D77BC(TINT a_iUnk) __asm__("fn_7F1D77BC");
+    void Unk7F1D73C0();
+    void Unk7F1D7474(TINT a_iStep);
+    void Unk7F1D7494();
+    void Unk7F1D77BC(TINT a_iUnk);
 
     TINT m_iStep;                 // 0x58
     TUnk7F240314 *m_pUnk5C;       // 0x5C

@@ -18,9 +18,9 @@ class AGUITextureFactory;
 
 class TUnk801956D8 {
 public:
-    void Shutdown() __asm__("fn_7F0366D4");
-    void ApplyHUDParams() __asm__("fn_7F03682C");
-    TINT Unk7F0365DC(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F0365DC");
+    void Shutdown() __asm__("Shutdown__10AGUISystem");
+    void ApplyHUDParams() __asm__("ApplyHUDParams__10AGUISystem");
+    TINT Unk7F0365DC(const TInputInterface::InputEvent *a_pEvent) __asm__("OnButtonPress__10AGUISystemPCQ215TInputInterface10InputEvent");
 
     static TUnk801956D8 *ms_pSingleton __asm__("_t10TSingleton1Z10AGUISystem.ms_pSingleton");
 

@@ -9,9 +9,9 @@
 // constructor, invoked by the member at APropGlowStatic+0x110.
 class TUnk7F1E6CA0 {
 public:
-    TUnk7F1E6CA0() __asm__("fn_7F1E6CA0");
-    void Unk7F1E6CB4(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDuration) __asm__("fn_7F1E6CB4");
-    void Unk7F1E6DA4(TFLOAT a_fDelta) __asm__("fn_7F1E6DA4");
+    TUnk7F1E6CA0();
+    void Unk7F1E6CB4(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDuration);
+    void Unk7F1E6DA4(TFLOAT a_fDelta);
 
     TFLOAT m_fUnk0;  // 0x0
     TFLOAT m_fUnk4;  // 0x4

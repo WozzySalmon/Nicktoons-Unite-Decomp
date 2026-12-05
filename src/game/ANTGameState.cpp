@@ -14,7 +14,7 @@ TUnkCommand Unk7F012F1C(void *a_pInputEvent) __asm__("fn_7F012F1C");
 // The game state controller (as in src/game/AGameState.cpp).
 class TUnk7F0115C4 {
 public:
-    void PushState(AGameState *a_pState) __asm__("fn_7F011918");
+    void PushState(AGameState *a_pState) __asm__("PushState__12TUnk7F0115C4P10AGameState");
     static TUnk7F0115C4 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F0115C4.ms_pSingleton");
 };
 

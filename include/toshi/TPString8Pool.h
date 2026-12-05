@@ -24,8 +24,8 @@ public:
     void Remove(TPooledString8 *a_pString);
     // Called by TPString8Initialiser before its strings are set up and before
     // each one is released. Empty here; the names are unknown.
-    void Unk7F29E624(TINT a_iCount) __asm__("fn_7F29E624");
-    void Unk7F29E6BC(TPString8 *a_pString) __asm__("fn_7F29E6BC");
+    void Unk7F29E624(TINT a_iCount);
+    void Unk7F29E6BC(TPString8 *a_pString);
 
     T2Allocator *GetAllocator() const { return m_pAllocator; }
 

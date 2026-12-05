@@ -17,11 +17,11 @@ public:
     ~TFreeList();
 
     // Calls SetCapacity(m_iCapacity) on every free list. The name is unknown.
-    static void Unk7F28E91C() __asm__("fn_7F28E91C");
+    static void Unk7F28E91C();
     // Frees the blocks of every free list (as OpenBarnyard's).
     static void DeinitialiseAll();
     // Frees the list's blocks. The name is unknown.
-    void Unk7F28EA14() __asm__("fn_7F28EA14");
+    void Unk7F28EA14();
 
     void *New(TUINT a_uiSize);
     void Delete(void *a_pData);

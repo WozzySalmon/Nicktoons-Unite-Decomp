@@ -21,7 +21,7 @@ extern const TCHAR *lbl_800B81B4[6];
 
 // OPCODE's overlap test (its owner is in another unit).
 TBOOL Unk7F2913C4(TVector4 *a_p1, TVector4 *a_p2, TVector4 *a_p3, TVector4 *a_p4,
-                  TINT a_iUnk) __asm__("fn_7F2913C4");
+                  TINT a_iUnk) __asm__("AABBVsAABB__5TMathRC8TVector4N31Pi");
 
 TDEFINE_CLASS(APropTravelator, APropTrigger, 0x10000, 16);
 

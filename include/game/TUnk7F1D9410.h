@@ -21,10 +21,10 @@ class TString8;
 // which links the list head to itself and loads the shared model.
 class TUnk7F1D8D04 {
 public:
-    TUnk7F1D8D04(void *a_pOwner, TFLOAT a_fUnk) __asm__("fn_7F1D8D04");
+    TUnk7F1D8D04(void *a_pOwner, TFLOAT a_fUnk);
     void Unk7F1D8D90() __asm__("fn_7F1D8D90");
     // Clears the shared model pointer (lbl_80195D38).
-    static void Unk7F1D8D84() __asm__("fn_7F1D8D84");
+    static void Unk7F1D8D84();
 
     TUnk7F1D8D04 *m_pUnk0; // 0x0
     TUnk7F1D8D04 *m_pUnk4; // 0x4: points to the element itself
@@ -49,7 +49,7 @@ public:
 };
 
 // Looks up the colour of the effect with the key a_iKey (the name is unknown).
-void Unk7F07F95C(TINT a_iKey, TVector4 *a_pColour) __asm__("fn_7F07F95C");
+void Unk7F07F95C(TINT a_iKey, TVector4 *a_pColour) __asm__("Unk7F07F95C__13ANTCharEntityR8TVector4");
 
 // One of the six 0x124-byte phase glow effects of TUnk7F1D9754 (constructor
 // fn_7F1D9EBC). The unit is original code still; only what the manager reads

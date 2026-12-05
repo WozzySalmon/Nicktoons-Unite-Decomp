@@ -15,36 +15,36 @@
 // the parts they use. The code is in src/game/Unk7F0115C4.cpp.
 class TUnk7F0115C4 : public TSingleton<TUnk7F0115C4> {
 public:
-    TUnk7F0115C4() __asm__("fn_7F0115C4");
+    TUnk7F0115C4();
     virtual ~TUnk7F0115C4();
     // They forward to the current state's Unk21 and Unk22.
-    virtual void Unk21() __asm__("fn_7F011778");
-    virtual void Unk22() __asm__("fn_7F0117B0");
+    virtual void Unk21();
+    virtual void Unk22();
 
     // Pushes the bottom state (OpenBarnyard's OnCreate).
-    TBOOL Init() __asm__("fn_7F0116BC");
+    TBOOL Init();
     // Updates the current state with the frame time (at most 0.1 seconds).
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F01170C");
+    void Update(TFLOAT a_fDeltaTime);
     // Takes the current state off the stack, deactivates, removes and
     // deletes it.
-    void DestroyCurrentState() __asm__("fn_7F0117E8");
+    void DestroyCurrentState();
     // Suspends and deactivates the current state, then pushes, inserts and
     // activates a_pState.
-    void PushState(AGameState *a_pState) __asm__("fn_7F011918");
+    void PushState(AGameState *a_pState);
     // Pops the current state unless it is the bottom one.
-    void PopCurrentState() __asm__("fn_7F011B74");
+    void PopCurrentState();
     // Pops the current state; the state under it is resumed and activated.
     // When only the bottom state is left, the application is destroyed.
-    void PopState(AGameState *a_pState) __asm__("fn_7F011BC0");
-    AGameState *GetCurrentState() __asm__("fn_7F011E50");
+    void PopState(AGameState *a_pState);
+    AGameState *GetCurrentState();
     // Gives an input event to the current state: first as commands of its
     // input map, then the event itself.
-    TBOOL ProcessInput(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F011E78");
-    TBOOL Unk7F011F7C(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F011F7C");
+    TBOOL ProcessInput(const TInputInterface::InputEvent *a_pEvent);
+    TBOOL Unk7F011F7C(const TInputInterface::InputEvent *a_pEvent);
     // Destroys every state but the bottom one (only the current one is
     // deactivated).
-    void Shutdown() __asm__("fn_7F011FD0");
-    void Unk7F012120() __asm__("fn_7F012120");
+    void Shutdown();
+    void Unk7F012120();
 
     T2Vector<AGameState *, 10> m_oStates; // 0x4
     TINT m_aCommandBuffer[5];             // 0x30

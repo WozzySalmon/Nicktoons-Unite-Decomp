@@ -69,7 +69,7 @@ public:
     void Normalise();
     TFLOAT NormaliseMag();
     // x * x' + y * y' + z * z' (DotProduct3, static or member).
-    TFLOAT Unk7F299154(const TVector4 &a_rcVec) const __asm__("fn_7F299154");
+    TFLOAT Unk7F299154(const TVector4 &a_rcVec) const;
     static TFLOAT DistanceSq(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
     static TFLOAT Distance(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
     static TFLOAT DistanceXZ(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
@@ -86,9 +86,9 @@ public:
     void ProjectNormalToPlane(const TVector4 &a_rcVec, const TVector4 &a_rcVec2);
     // Sets this to a unit vector perpendicular to a_rcVec, with x or y 0
     // (the larger of |x| and |y| stays), and returns it.
-    TVector4 &Unk7F2995A8(const TVector4 &a_rcVec) __asm__("fn_7F2995A8");
+    TVector4 &Unk7F2995A8(const TVector4 &a_rcVec);
     // Returns a_rcVec rotated by a_fAngle around a_rcAxis (Rodrigues).
-    static TVector4 Unk7F299680(const TVector4 &a_rcVec, const TVector4 &a_rcAxis, TFLOAT a_fAngle) __asm__("fn_7F299680");
+    static TVector4 Unk7F299680(const TVector4 &a_rcVec, const TVector4 &a_rcAxis, TFLOAT a_fAngle);
 
     TVector4 operator+(const TVector4 &a_rcOther) const
     {

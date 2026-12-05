@@ -43,28 +43,28 @@ public:
 
     static TUnk7F05EF50 *ms_pUnk801958A0 __asm__("lbl_801958A0");
     // Finds a model by its name; the caller passes the result's slot in r3.
-    TUnk7F021D50Model *Unk7F05F088(TString8 &a_rResult) __asm__("fn_7F05F088");
+    TUnk7F021D50Model *Unk7F05F088(TString8 &a_rResult);
     // TTRUE if a model of that name is in the map.
-    TBOOL Unk7F05F15C(const TString8 &a_rName) __asm__("fn_7F05F15C");
+    TBOOL Unk7F05F15C(const TString8 &a_rName);
 
-    AModelInstance *Unk7F05F25C(const TString8 &a_rName) __asm__("fn_7F05F25C");
-    AModelInstance *Unk7F05F37C(TUnk7F05ABDC *a_pEntry) __asm__("fn_7F05F37C");
+    AModelInstance *Unk7F05F25C(const TString8 &a_rName);
+    AModelInstance *Unk7F05F37C(TUnk7F05ABDC *a_pEntry);
     void Unk7F05F45C() __asm__("fn_7F05F45C");
-    TUnk7F05ABDC *Unk7F05F5A4(const TString8 &a_rFirst, const TString8 &a_rSecond) __asm__("fn_7F05F5A4");
-    TUnk7F05ABDC *Unk7F05F5F4(TFile *a_pFile, const TString8 &a_rName) __asm__("fn_7F05F5F4");
-    void Unk7F05F640(TUnk7F05ABDC *a_pEntry) __asm__("fn_7F05F640");
-    ModelMap::Iterator Unk7F05F680(ModelMap *a_pMap, TUnk7F05ABDC *a_pEntry) __asm__("fn_7F05F680");
+    TUnk7F05ABDC *Unk7F05F5A4(const TString8 &a_rFirst, const TString8 &a_rSecond);
+    TUnk7F05ABDC *Unk7F05F5F4(TFile *a_pFile, const TString8 &a_rName);
+    void Unk7F05F640(TUnk7F05ABDC *a_pEntry);
+    ModelMap::Iterator Unk7F05F680(ModelMap *a_pMap, TUnk7F05ABDC *a_pEntry);
     TBOOL Unk7F05F858(const TString8 &a_rName, const TString8 &a_rFile) __asm__("fn_7F05F858");
-    TUnk7F05ABDC *Unk7F05FAA0(const TString8 &a_rName, const TString8 &a_rFile, TTRB::t_MemoryFuncAlloc a_fnAlloc, TTRB::t_MemoryFuncDealloc a_fnDealloc) __asm__("fn_7F05FAA0");
+    TUnk7F05ABDC *Unk7F05FAA0(const TString8 &a_rName, const TString8 &a_rFile, TTRB::t_MemoryFuncAlloc a_fnAlloc, TTRB::t_MemoryFuncDealloc a_fnDealloc);
     void Unk7F05FC38(const TString8 &a_rName) __asm__("fn_7F05FC38");
-    void Unk7F05FD70(TFLOAT a_fUnk) __asm__("fn_7F05FD70");
-    void Unk7F05FE2C() __asm__("fn_7F05FE2C");
-    void Unk7F05FF4C(void (*a_pFunc)(TUnk7F05ABDC *)) __asm__("fn_7F05FF4C");
-    void Unk7F05F410(AModelInstance *a_pModel) __asm__("fn_7F05F410");
+    void Unk7F05FD70(TFLOAT a_fUnk);
+    void Unk7F05FE2C();
+    void Unk7F05FF4C(void (*a_pFunc)(TUnk7F05ABDC *));
+    void Unk7F05F410(AModelInstance *a_pModel);
     // TTRUE while it still has work; AGameLoader calls it until it is done.
     TBOOL Unk7F05F9DC() __asm__("fn_7F05F9DC");
     TBOOL Unk7F05F710(TFile *a_pFile, const TString8 &a_rName) __asm__("fn_7F05F710");
-    static void Unk7F060400() __asm__("fn_7F060400");
+    static void Unk7F060400();
 
     static TUnk7F05EF50 *ms_pSingleton __asm__("lbl_801958A0");
 

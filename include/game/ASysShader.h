@@ -23,8 +23,8 @@ public:
     virtual ~ASysShader();
     virtual ASysMaterial *CreateMaterial(const TCHAR *a_szName) = 0;
     virtual ASysMesh *CreateMesh(const TCHAR *a_szName) = 0;
-    virtual TBOOL IsLightScattering() __asm__("fn_7F047490");
-    virtual void SetLightScattering(TBOOL a_bEnabled) __asm__("fn_7F047498");
+    virtual TBOOL IsLightScattering();
+    virtual void SetLightScattering(TBOOL a_bEnabled);
 };
 
 inline TBOOL ASysShader::IsLightScattering() { return TFALSE; }

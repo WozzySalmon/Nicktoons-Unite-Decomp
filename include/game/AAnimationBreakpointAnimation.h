@@ -19,8 +19,8 @@ public:
 
     AAnimationBreakpointAnimation();
 
-    virtual TBOOL Create(const PProperties *a_pProperties) __asm__("fn_7F025B48");
-    virtual void Execute(AAnimatableObject *a_pObject, TFLOAT a_fTime) __asm__("fn_7F025BE8");
+    virtual TBOOL Create(const PProperties *a_pProperties);
+    virtual void Execute(AAnimatableObject *a_pObject, TFLOAT a_fTime);
 
     MODE m_eMode;              // 0x08
     TPString8 m_strModelName;  // 0x0C

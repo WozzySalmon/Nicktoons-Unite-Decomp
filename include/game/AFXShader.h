@@ -23,24 +23,24 @@ public:
     AFXShader();
     virtual ~AFXShader();
 
-    virtual void EnableRenderEnvMap(TBOOL a_bEnable) __asm__("fn_7F04F8E8");
-    virtual TBOOL IsHighEndSkinning() __asm__("fn_7F04F8EC");
-    virtual void EnableHighEndSkinning(TBOOL a_bEnable) __asm__("fn_7F04F8F4");
-    virtual TBOOL IsCapableHighEndSkinning() __asm__("fn_7F04F8F8");
-    virtual TBOOL IsLightScattering() __asm__("fn_7F04F900");
-    virtual void SetLightScattering(TBOOL a_bEnable) __asm__("fn_7F04F908");
-    virtual TBOOL IsAlphaBlendMaterial() __asm__("fn_7F04F90C");
-    virtual void SetAlphaBlendMaterial(TBOOL a_bIsAlphaBlendMaterial) __asm__("fn_7F04F914");
+    virtual void EnableRenderEnvMap(TBOOL a_bEnable);
+    virtual TBOOL IsHighEndSkinning();
+    virtual void EnableHighEndSkinning(TBOOL a_bEnable);
+    virtual TBOOL IsCapableHighEndSkinning();
+    virtual TBOOL IsLightScattering();
+    virtual void SetLightScattering(TBOOL a_bEnable);
+    virtual TBOOL IsAlphaBlendMaterial();
+    virtual void SetAlphaBlendMaterial(TBOOL a_bIsAlphaBlendMaterial);
     virtual AFXMaterial *CreateMaterial(const TCHAR *a_szName) = 0;
     virtual AFXMesh *CreateMesh(const TCHAR *a_szName) = 0;
     virtual TINT AddLight(const TVector3 &a_rPosition, TFLOAT a_fIntensity) = 0;
     virtual void SetLight(TINT a_iIndex, const TVector3 &a_rPosition, TFLOAT a_fIntensity) = 0;
     virtual void RemoveLight(TINT a_iIndex) = 0;
-    virtual void EnableClouds(TBOOL a_bEnabled) __asm__("fn_7F04F918");
-    virtual TBOOL IsEnabledClouds() __asm__("fn_7F04F91C");
-    virtual TBOOL IsCapablePointLights() __asm__("fn_7F04F924");
-    virtual void SetPointLights(TBOOL a_bEnabled) __asm__("fn_7F04F92C");
-    virtual TBOOL IsPointLightsEnabled() __asm__("fn_7F04F930");
+    virtual void EnableClouds(TBOOL a_bEnabled);
+    virtual TBOOL IsEnabledClouds();
+    virtual TBOOL IsCapablePointLights();
+    virtual void SetPointLights(TBOOL a_bEnabled);
+    virtual TBOOL IsPointLightsEnabled();
 
     TINT32 m_iSomeColour; // 0x10: 0 at first
     TINT m_iUnk14;        // 0x14: 128 at first

@@ -37,7 +37,7 @@ extern TPString8 g_strUnk80196BE4 __asm__("lbl_80196BE4");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 extern TFLOAT Unk7F312518(TFLOAT a_fUnk) __asm__("fn_7F312518");
-extern void Unk7F0A4FAC(ANTWorldEntity *a_pEntity) __asm__("fn_7F0A4FAC");
+extern void Unk7F0A4FAC(ANTWorldEntity *a_pEntity) __asm__("Unk7F0A4FAC__13APlayerEntity");
 extern TPString8Static g_strUnk80196E94 __asm__("lbl_80196E94");
 extern TPString8Static g_strUnk80196E98 __asm__("lbl_80196E98");
 

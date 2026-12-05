@@ -57,7 +57,7 @@ void T2FixedStack<T, N>::Push(const T &a_rItem)
 // and 10 are pure. The names are guesses from the code.
 class TUnk7F08861C {
 public:
-    TUnk7F08861C(ANTWorldEntity *a_pOwner) __asm__("fn_7F08861C");
+    TUnk7F08861C(ANTWorldEntity *a_pOwner);
     virtual ~TUnk7F08861C();
 
     // fn_7F089508: returns the owner.
@@ -105,22 +105,22 @@ public:
     // object.
     void Unk7F0887D8() __asm__("fn_7F0887D8");
     // fn_7F08875C: fills the stack of markers.
-    void Unk7F08875C() __asm__("fn_7F08875C");
+    void Unk7F08875C();
     // fn_7F0890E0: takes a marker from the stack.
-    TUnk7F0882E4 *Unk7F0890E0() __asm__("fn_7F0890E0");
+    TUnk7F0882E4 *Unk7F0890E0();
     // fn_7F089158: resets a marker and puts it back on the stack.
-    void Unk7F089158(TUnk7F0882E4 *a_pMarker) __asm__("fn_7F089158");
+    void Unk7F089158(TUnk7F0882E4 *a_pMarker);
     // fn_7F0891AC: inserts an entry into the list, which is sorted by its
     // distance.
-    void Unk7F0891AC(TUnk7F08861CEntry a_oEntry) __asm__("fn_7F0891AC");
+    void Unk7F0891AC(TUnk7F08861CEntry a_oEntry);
 
     // The four functions fn_7F0892CC, fn_7F0892D8, fn_7F0892E4 and
     // fn_7F0892F0 ignore this: they return the second, first, third and
     // fourth player (lbl_80195D14's 0x8, 0x4, 0xC and 0x10).
-    ANTWorldEntity *Unk7F0892CC() __asm__("fn_7F0892CC");
-    ANTWorldEntity *Unk7F0892D8() __asm__("fn_7F0892D8");
-    ANTWorldEntity *Unk7F0892E4() __asm__("fn_7F0892E4");
-    ANTWorldEntity *Unk7F0892F0() __asm__("fn_7F0892F0");
+    ANTWorldEntity *Unk7F0892CC();
+    ANTWorldEntity *Unk7F0892D8();
+    ANTWorldEntity *Unk7F0892E4();
+    ANTWorldEntity *Unk7F0892F0();
 
     ANTWorldEntity *m_pOwner;                       // 0x00
     T2DynamicVector<TUnk7F08861CEntry> m_oTargets;  // 0x04..0x1B: vtable at 0x18 (lbl_80055B08)

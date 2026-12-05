@@ -14,8 +14,8 @@ public:
     AActorSam();
     virtual ~AActorSam();
 
-    virtual void Unk7F1A1C0C() __asm__("fn_7F1A1030"); // copies m_fUnk28C to m_fUnk288
-    virtual TINT Unk7F1A228C() __asm__("fn_7F1A1028"); // returns 0x1c
+    virtual void Unk7F1A1C0C(); // copies m_fUnk28C to m_fUnk288
+    virtual TINT Unk7F1A228C(); // returns 0x1c
 };
 
 // Inline: the original emits these after the static initialiser.

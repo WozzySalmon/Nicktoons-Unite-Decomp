@@ -24,12 +24,12 @@ public:
     virtual ~ALetterBoxHudElement();
 
     virtual TBOOL OnAttach() __asm__("fn_7F01C7B4");
-    virtual void OnDetach() __asm__("fn_7F01C878");
-    virtual TBOOL Show() __asm__("fn_7F01C87C");
-    virtual void Hide() __asm__("fn_7F01C8D4");
+    virtual void OnDetach();
+    virtual TBOOL Show();
+    virtual void Hide();
 
-    static TBOOL Unk7F01C90C(void *a_pCaller, void *a_pOwner, void *a_pData) __asm__("fn_7F01C90C");
-    TBOOL Unk7F01C92C(void *a_pOwner, TINT *a_pData) __asm__("fn_7F01C92C");
+    static TBOOL Unk7F01C90C(void *a_pCaller, void *a_pOwner, void *a_pData);
+    TBOOL Unk7F01C92C(void *a_pOwner, TINT *a_pData);
 
     void Unk0(TGUIDisplayContext *a_pContext, const TGUIRectangle &a_roRect, const TGUIColour &a_roColour)
     {
@@ -63,7 +63,7 @@ class AGUITextureFactory;
 
 class TUnk801956D8 {
 public:
-    void Shutdown() __asm__("fn_7F0366D4");
+    void Shutdown() __asm__("Shutdown__10AGUISystem");
 
     TUINT8 m_aUnk00[0x4];
     TUnk801956D8_4 *m_pUnk4;
@@ -96,19 +96,19 @@ public:
 class TUnk7F038C88;
 class TUnk7F017890 : public TUnk7F018898 {
 public:
-    TUnk7F017890(void *a_pUnk) __asm__("fn_7F017890");
+    TUnk7F017890(void *a_pUnk);
     virtual ~TUnk7F017890();
 
     virtual TBOOL OnAttach() __asm__("fn_7F01795C");                  // slot 6
-    virtual void OnDetach() __asm__("fn_7F018020");                   // slot 7
-    virtual TBOOL Show() __asm__("fn_7F018170");                      // slot 8
-    virtual void Hide() __asm__("fn_7F018190");                       // slot 9
-    virtual void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F018458");  // slot 10
-    virtual void Unk7F0181B0(TINT a_iUnk) __asm__("fn_7F0181B0");     // slot 12
+    virtual void OnDetach();                   // slot 7
+    virtual TBOOL Show();                      // slot 8
+    virtual void Hide();                       // slot 9
+    virtual void Update(TFLOAT a_fDeltaTime);  // slot 10
+    virtual void Unk7F0181B0(TINT a_iUnk);     // slot 12
 
     // Scale the background's and the bar's pictures to a_fFraction.
-    void Unk7F018558(TFLOAT a_fFraction) __asm__("fn_7F018558");
-    void Unk7F0186C4(TFLOAT a_fFraction) __asm__("fn_7F0186C4");
+    void Unk7F018558(TFLOAT a_fFraction);
+    void Unk7F0186C4(TFLOAT a_fFraction);
 
     TINT m_iUnk7C;                // 0x7C
     TFLOAT m_fUnk80;              // 0x80

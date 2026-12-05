@@ -19,8 +19,7 @@ public:
     // r4 is the mask stored at 0x1C, r5 the effect's pooled name and f1 the
     // value stored at 0x84. The shockwave pool's array of shots
     // (TUnk80195D50) is built with the default arguments: "dust_ring".
-    TUnk7F1DFF10(TINT a_iMask = -0x93, const TPString8 &a_rName = ms_strDustRing, TFLOAT a_fUnk = 1.0f)
-        __asm__("fn_7F1DFF10");
+    TUnk7F1DFF10(TINT a_iMask = -0x93, const TPString8 &a_rName = ms_strDustRing, TFLOAT a_fUnk = 1.0f);
     ~TUnk7F1DFF10();
     // Starts the shot (a ray cast down from the position lays the effect on
     // the floor); the derived helper calls it with its owner and the

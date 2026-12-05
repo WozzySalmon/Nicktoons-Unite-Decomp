@@ -82,23 +82,23 @@ public:
 
     static TBOOL Initialise(TUINT a_uiHeapSize, TUINT a_uiReservedSize, TUINT a_uiUnused = 0);
     static void Deinitialise();
-    static TUINT GetFreePhysicalMemory() __asm__("fn_7F29C750");
-    static void SysFree(void *a_pMem) __asm__("fn_7F29C774");
-    static void *SysAlloc(TUINT a_uiSize) __asm__("fn_7F29C7A4");
-    static void *SysAllocClear(TUINT a_uiSize) __asm__("fn_7F29C7D8");
+    static TUINT GetFreePhysicalMemory();
+    static void SysFree(void *a_pMem);
+    static void *SysAlloc(TUINT a_uiSize);
+    static void *SysAllocClear(TUINT a_uiSize);
     static TUINT MapSizeToFreeList(TUINT a_uiSize);
 
     void *Alloc(TUINT a_uiSize, TUINT a_uiAlignment, MemBlock *a_pMemBlock, const TCHAR *a_szFileName, TINT a_iLineNum);
     TBOOL Free(const void *a_pMem);
-    void *Realloc(void *a_pMem, TUINT a_uiSize, MemBlock *a_pMemBlock) __asm__("fn_7F29CD90");
+    void *Realloc(void *a_pMem, TUINT a_uiSize, MemBlock *a_pMemBlock);
     MemBlock *CreateMemBlockInPlace(void *a_pMem, TUINT a_uiSize, const TCHAR *a_szName);
     TBOOL FreeMemBlock(MemBlock *a_pMemBlock);
     MemBlock *CreateMemBlock(TUINT a_uiSize, const TCHAR *a_szName, MemBlock *a_pOwnerBlock, TINT a_iUnused = 0);
-    MemBlock *CreateMemBlockInPlace2(void *a_pMem, TUINT a_uiSize, const TCHAR *a_szName) __asm__("fn_7F29D0DC");
+    MemBlock *CreateMemBlockInPlace2(void *a_pMem, TUINT a_uiSize, const TCHAR *a_szName);
     void DestroyMemBlock(MemBlock *a_pMemBlock);
     static void GetMemInfo(MemInfo &a_rMemInfo, MemBlock *a_pMemBlock);
-    static void DumpMemInfo() __asm__("fn_7F29D2E4");
-    static void DebugPrintHALMemInfo(const TCHAR *a_szText) __asm__("fn_7F29D2E8");
+    static void DumpMemInfo();
+    static void DebugPrintHALMemInfo(const TCHAR *a_szText);
     static TBOOL TestMemIntegrity(MemBlock *a_pMemBlock) __asm__("fn_7F29D2EC");
     MemBlock *SetGlobalBlock(MemBlock *a_pMemBlock);
     MemBlock *GetGlobalBlock() const { return m_pGlobalBlock; }

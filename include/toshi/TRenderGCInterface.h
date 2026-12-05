@@ -87,31 +87,30 @@ public:
     TRenderGCInterface();
     virtual ~TRenderGCInterface();
 
-    virtual TINT CreateDisplay() __asm__("fn_7F2BA0A8");
-    virtual TINT DestroyDisplay() __asm__("fn_7F2BA0D4");
-    virtual TINT Update(TFLOAT a_fDeltaTime) __asm__("fn_7F2BA114");
-    virtual TINT BeginScene() __asm__("fn_7F2BA158");
-    virtual TINT EndScene() __asm__("fn_7F2BA1AC");
-    virtual TRenderDevice *GetCurrentDevice() __asm__("fn_7F2BA1F8");
-    virtual TRenderDisplayMode *GetCurrentDisplayParams() __asm__("fn_7F2BA200");
-    virtual TINT Create() __asm__("fn_7F2B9FB4");
-    virtual TINT Destroy() __asm__("fn_7F2BA00C");
-    virtual TRenderContext *CreateRenderContext() __asm__("fn_7F2BA2A0");
-    virtual void *CreateCapture() __asm__("fn_7F2BA208");
-    virtual void DestroyCapture(void *a_pCapture) __asm__("fn_7F2BA23C");
-    virtual void ConnectDefaultViewportHandlers(void *a_pViewport) __asm__("fn_7F2BA2E4");
-    virtual TUnk7F2B0E04 *CreateUnknown(const TCHAR *a_szName, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
-        __asm__("fn_7F2BA0A0");
-    virtual TModel *CreateModel(const TCHAR *a_szName, TINT a_iUnk) __asm__("fn_7F2BA304");
-    virtual TModel *CreateModel2(void *a_pUnk, TINT a_iUnk) __asm__("fn_7F2BA39C");
-    virtual TModel *CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk) __asm__("fn_7F2BA42C");
-    virtual void CreateDebugText() __asm__("fn_7F2BA4A8");
-    virtual void DestroyDebugText() __asm__("fn_7F2BA4AC");
+    virtual TINT CreateDisplay();
+    virtual TINT DestroyDisplay();
+    virtual TINT Update(TFLOAT a_fDeltaTime);
+    virtual TINT BeginScene();
+    virtual TINT EndScene();
+    virtual TRenderDevice *GetCurrentDevice();
+    virtual TRenderDisplayMode *GetCurrentDisplayParams();
+    virtual TINT Create();
+    virtual TINT Destroy();
+    virtual TRenderContext *CreateRenderContext();
+    virtual void *CreateCapture();
+    virtual void DestroyCapture(void *a_pCapture);
+    virtual void ConnectDefaultViewportHandlers(void *a_pViewport);
+    virtual TUnk7F2B0E04 *CreateUnknown(const TCHAR *a_szName, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3);
+    virtual TModel *CreateModel(const TCHAR *a_szName, TINT a_iUnk);
+    virtual TModel *CreateModel2(void *a_pUnk, TINT a_iUnk);
+    virtual TModel *CreateModelTRB(const TCHAR *a_szName, TINT a_iUnk);
+    virtual void CreateDebugText();
+    virtual void DestroyDebugText();
 
     void Unk8003A67C() __asm__("fn_8003A67C");
-    void Unk7F2BA138() __asm__("fn_7F2BA138");
+    void Unk7F2BA138();
     // Flushes every order table (OpenBarnyard's FlushOrderTables).
-    void Unk7F2BA554() __asm__("fn_7F2BA554");
+    void Unk7F2BA554();
 
     TRenderGCMode m_oMode6A0;    // 0x6A0
     TUnk7F2B5658 *m_p6B4;        // 0x6B4

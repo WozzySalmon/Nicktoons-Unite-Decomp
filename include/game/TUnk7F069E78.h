@@ -14,34 +14,34 @@ class TUnk7F069A64List;
 
 class TUnk7F069E78 {
 public:
-    TBOOL Unk7F069E78(TFLOAT &a_rValue, const char *a_pName) const __asm__("fn_7F069E78");
+    TBOOL Unk7F069E78(TFLOAT &a_rValue, const char *a_pName) const;
     // Each writes the value of the property a_pName to a_rValue (an int and
     // a flag: AMusicTrigger reads "Music" and "PlayImmediately" with them).
-    TBOOL Unk7F069E58(TINT &a_rValue, const char *a_pName) const __asm__("fn_7F069E58");
-    TBOOL Unk7F069CC4(TBOOL &a_rValue, const char *a_pName) const __asm__("fn_7F069CC4");
+    TBOOL Unk7F069E58(TINT &a_rValue, const char *a_pName) const;
+    TBOOL Unk7F069CC4(TBOOL &a_rValue, const char *a_pName) const;
     // Reads an integer property ("Counter" in ATriggerCounter).
-    TBOOL Unk7F069AA8(TINT &a_rValue, const char *a_pName) const __asm__("fn_7F069AA8");
-    TBOOL Unk7F069C10(TFLOAT &a_rValue, const char *a_pName) const __asm__("fn_7F069C10");
+    TBOOL Unk7F069AA8(TINT &a_rValue, const char *a_pName) const;
+    TBOOL Unk7F069C10(TFLOAT &a_rValue, const char *a_pName) const;
     // Finds a string property of a_pName and writes it to a_rValue.
-    TBOOL Unk7F069ED8(const char *&a_rValue, const char *a_pName) const __asm__("fn_7F069ED8");
+    TBOOL Unk7F069ED8(const char *&a_rValue, const char *a_pName) const;
     // Writes the value of the property a_pName to a_rValue (ATeleporterHelper
     // reads entity names with it).
-    TBOOL Unk7F06A0F4(const char *&a_rValue, const char *a_pName) const __asm__("fn_7F06A0F4");
+    TBOOL Unk7F06A0F4(const char *&a_rValue, const char *a_pName) const;
     // Fills a vector from four named floats (fn_7F069D88).
-    TBOOL Unk7F069D88(TVector4 &a_rValue, const char *a_pName) const __asm__("fn_7F069D88");
-    TBOOL Unk7F069EB8(TVector4 &a_rValue, const char *a_pName) const __asm__("fn_7F069EB8");
+    TBOOL Unk7F069D88(TVector4 &a_rValue, const char *a_pName) const;
+    TBOOL Unk7F069EB8(TVector4 &a_rValue, const char *a_pName) const;
     // Copies the vector of a four-float property (AParticleEffectTrigger's
     // "AABBDimensions") into a_rValue; returns whether it was found.
     // Finds a property by name; entries are 0x14 bytes each.
-    class TUnk7F0699C0 *Unk7F0699C0(const char *a_pName) const __asm__("fn_7F0699C0");
-    TBOOL Unk7F069F8C(TPString8 &a_rString, const char *a_pName) const __asm__("fn_7F069F8C");
+    class TUnk7F0699C0 *Unk7F0699C0(const char *a_pName) const;
+    TBOOL Unk7F069F8C(TPString8 &a_rString, const char *a_pName) const;
     // Looks up a pooled-string property by name (fn_7F069F8C).
-    TBOOL Unk7F06A0D4(TPString8 &a_rValue, const TCHAR *a_pName) const __asm__("fn_7F06A0D4");
-    TBOOL Unk7F069E98(TINT &a_rValue, const char *a_pName) const __asm__("fn_7F069E98");
+    TBOOL Unk7F06A0D4(TPString8 &a_rValue, const TCHAR *a_pName) const;
+    TBOOL Unk7F069E98(TINT &a_rValue, const char *a_pName) const;
     // Returns the list behind a type-8 property (fn_7F069A64).
-    TUnk7F069A64List *Unk7F069A64() const __asm__("fn_7F069A64");
+    TUnk7F069A64List *Unk7F069A64() const;
     // These three read an int, a TBOOL and a byte out of a property entry.
-    TBOOL Unk7F069B5C(TBOOL &a_rValue, const char *a_pName) const __asm__("fn_7F069B5C");
+    TBOOL Unk7F069B5C(TBOOL &a_rValue, const char *a_pName) const;
 
     // The type-8 entries returned by Unk7F069A64 are property lists with a
     // class name at 0, a matrix at 0xC and a vector at 0x10.

@@ -43,8 +43,8 @@ class TUnk7F03AE80 : public TUnk7F03AE80Base { // 0xAAF60 bytes, at AApplication
 public:
     TUnk7F03AE80() __asm__("fn_7F03AE80");
     void Unk7F03D4A4(const TPString8 &a_rName, TFLOAT a_fUnk, TFLOAT a_fUnk2) __asm__("fn_7F03D4A4"); // fn_7F03D4A4
-    void Unk7F03FD24(TINT a_iUnk) __asm__("fn_7F03FD24"); // fn_7F03FD24
-    void Unk7F040F0C(TINT a_iUnk) __asm__("fn_7F040F0C"); // fn_7F040F0C
+    void Unk7F03FD24(TINT a_iUnk) __asm__("Unk7F03FD24__13ASoundManageri"); // fn_7F03FD24
+    void Unk7F040F0C(TINT a_iUnk) __asm__("Unk7F040F0C__13ASoundManageri"); // fn_7F040F0C
     TINT m_unk04[(0xAAF60 - 4) / 4];
 };
 
@@ -71,19 +71,19 @@ public:
 
 class TUnk7F0115C4 { // 0x64 bytes, at AApplication+0x58; vtable at 0x60
 public:
-    TUnk7F0115C4() __asm__("fn_7F0115C4");
-    TUnk7F011E50Object *GetUnk() __asm__("fn_7F011E50");      // fn_7F011E50
+    TUnk7F0115C4() __asm__("__12TUnk7F0115C4");
+    TUnk7F011E50Object *GetUnk() __asm__("GetCurrentState__12TUnk7F0115C4");      // fn_7F011E50
     // The object at +4 is the current game state: callers of
     // fn_7F011E50 use it with AGameState's fn_7F011158 (ASSeqFade).
-    AGameState *GetCurrentState() __asm__("fn_7F011E50");
-    TBOOL Init() __asm__("fn_7F0116BC");                     // fn_7F0116BC
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F01170C"); // fn_7F01170C
-    void Unk7F011918(void *a_pUnk) __asm__("fn_7F011918");   // fn_7F011918
-    void Unk7F012120() __asm__("fn_7F012120");               // fn_7F012120
-    void Unk7F0117E8() __asm__("fn_7F0117E8");               // fn_7F0117E8
-    void Unk7F011E78(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F011E78");
-    TBOOL Unk7F011F7C(const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F011F7C");
-    void Shutdown() __asm__("fn_7F011FD0");                  // fn_7F011FD0
+    AGameState *GetCurrentState() __asm__("GetCurrentState__12TUnk7F0115C4");
+    TBOOL Init() __asm__("Init__12TUnk7F0115C4");                     // fn_7F0116BC
+    void Update(TFLOAT a_fDeltaTime) __asm__("Update__12TUnk7F0115C4f"); // fn_7F01170C
+    void Unk7F011918(void *a_pUnk) __asm__("PushState__12TUnk7F0115C4P10AGameState");   // fn_7F011918
+    void Unk7F012120() __asm__("Unk7F012120__12TUnk7F0115C4");               // fn_7F012120
+    void Unk7F0117E8() __asm__("DestroyCurrentState__12TUnk7F0115C4");               // fn_7F0117E8
+    void Unk7F011E78(const TInputInterface::InputEvent *a_pEvent) __asm__("ProcessInput__12TUnk7F0115C4PCQ215TInputInterface10InputEvent");
+    TBOOL Unk7F011F7C(const TInputInterface::InputEvent *a_pEvent) __asm__("Unk7F011F7C__12TUnk7F0115C4PCQ215TInputInterface10InputEvent");
+    void Shutdown() __asm__("Shutdown__12TUnk7F0115C4");                  // fn_7F011FD0
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     static TUnk7F0115C4 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F0115C4.ms_pSingleton");
 
@@ -97,11 +97,11 @@ public:
 #include "game/TUnk801956B8.h"  // at AApplication+0x2C
 class TUnk7F21C7A0 { // 0x160 bytes, at AApplication+0x30
 public:
-    TUnk7F21C7A0() __asm__("fn_7F21C7A0");
+    TUnk7F21C7A0() __asm__("__12TUnk7F21D4E8");
     ~TUnk7F21C7A0();                  // fn_7F21CD4C
     void Unk7F21EAB0() __asm__("fn_7F21EAB0");               // fn_7F21EAB0
     void Shutdown() __asm__("fn_7F21F254");                  // fn_7F21F254
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F21F4C8"); // fn_7F21F4C8
+    void Update(TFLOAT a_fDeltaTime) __asm__("Unk7F21F4C8__12TUnk7F21D4E8f"); // fn_7F21F4C8
     TINT m_unk00[0x160 / 4];
 };
 class AFreeCamera;
@@ -204,7 +204,7 @@ public:
 };
 class TUnk7F0516D4 : public TUnk7F051598 { // 0x180 bytes, at AApplication+0x64
 public:
-    static TUnk7F0516D4 *Create() __asm__("fn_7F0516D4"); // fn_7F0516D4: new ABINKMoviePlayer (include/game/ABINKMoviePlayer.h)
+    static TUnk7F0516D4 *Create() __asm__("Create__16ABINKMoviePlayer"); // fn_7F0516D4: new ABINKMoviePlayer (include/game/ABINKMoviePlayer.h)
     TINT m_unk24[(0x180 - 0x24) / 4];
 };
 struct TUnk7F240314_C0 {
@@ -305,35 +305,35 @@ public:
 
 class TUnk7F055728 : public TUnk7F055728Singleton { // 0x60 bytes, at AApplication+0x24; vtable at 0x5C
 public:
-    TUnk7F055728() __asm__("fn_7F055728");
+    TUnk7F055728();
     void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F055958"); // fn_7F055958
-    TBOOL Init() __asm__("fn_7F055C88");                     // fn_7F055C88
+    TBOOL Init();                     // fn_7F055C88
     TBOOL Unk55CD0() __asm__("fn_7F055CD0");                 // fn_7F055CD0
     void Shutdown() __asm__("fn_7F055FC8");                  // fn_7F055FC8
-    void Unk7F057484() __asm__("fn_7F057484");
+    void Unk7F057484();
     // Projects a world point from the given camera object to a screen point.
     TBOOL Unk7F056984(void *a_pCamera, TVector4 *a_pPoint, TVector4 *a_pDir) __asm__("fn_7F056984");
-    static void Unk7F057580() __asm__("fn_7F057580");
+    static void Unk7F057580();
     static void Unk7F057650() __asm__("fn_7F057650");
     void Unk7F05724C() __asm__("fn_7F05724C");
-    void Unk7F05633C(TFLOAT a_fDeltaTime) __asm__("fn_7F05633C");
+    void Unk7F05633C(TFLOAT a_fDeltaTime);
     void Unk7F0566D0(TINT a_iUnk, TFLOAT a_fDeltaTime) __asm__("fn_7F0566D0");
-    static void Unk7F0574E4(const TCHAR *a_szPath) __asm__("fn_7F0574E4");
-    static void Unk7F0578B0() __asm__("fn_7F0578B0");
-    void Unk7F055888() __asm__("fn_7F055888");
-    void Unk7F055F20(const TCHAR *a_szUnk) __asm__("fn_7F055F20");
-    void Unk7F055F70() __asm__("fn_7F055F70");
-    void Unk7F056314() __asm__("fn_7F056314");
+    static void Unk7F0574E4(const TCHAR *a_szPath);
+    static void Unk7F0578B0();
+    void Unk7F055888();
+    void Unk7F055F20(const TCHAR *a_szUnk);
+    void Unk7F055F70();
+    void Unk7F056314();
     void Unk7F0567A8(TFLOAT a_fDeltaTime) __asm__("fn_7F0567A8");
-    void Unk7F05680C(const TMatrix44 *a_pMatrix, ACamera *a_pCamera) __asm__("fn_7F05680C");
-    void Unk7F0568A8(TVector3 *a_pPoint) __asm__("fn_7F0568A8");
+    void Unk7F05680C(const TMatrix44 *a_pMatrix, ACamera *a_pCamera);
+    void Unk7F0568A8(TVector3 *a_pPoint);
     void Unk7F05708C(ACamera *a_pCamera, const TVector2 *a_pScreen, TVector3 *a_pOrigin, TVector3 *a_pDir)
         __asm__("fn_7F05708C");
     void Unk7F0570F4(const TVector3 *a_pPos, const TQuaternion *a_pRot, const TVector2 *a_pScreen,
                      TVector3 *a_pOrigin, TVector3 *a_pDir) __asm__("fn_7F0570F4");
-    void Unk7F056808(TFLOAT a_fDeltaTime) __asm__("fn_7F056808");
-    void Unk7F056888(TFLOAT *a_pOut) __asm__("fn_7F056888");
-    TBOOL Unk7F056AE4(TVector4 *a_pUnk1, TVector4 *a_pUnk2) __asm__("fn_7F056AE4");
+    void Unk7F056808(TFLOAT a_fDeltaTime);
+    void Unk7F056888(TFLOAT *a_pOut);
+    TBOOL Unk7F056AE4(TVector4 *a_pUnk1, TVector4 *a_pUnk2);
     TBOOL Unk7F056B20(TVector4 *a_pUnk1, TVector4 *a_pUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3,
                       TFLOAT a_fUnk4) __asm__("fn_7F056B20");
     static TUnk7F055728 *ms_pSingleton __asm__("lbl_80195858");
@@ -367,8 +367,8 @@ inline TUnk7F055728Singleton::~TUnk7F055728Singleton() { TUnk7F055728::ms_pSingl
 class TUnk7F2AE5C0;
 class TUnk7F013380 { // 0x18 bytes, at AApplication+0x20 until InitApp has run; vtable at 0x14
 public:
-    TUnk7F013380() __asm__("fn_7F013380");
-    TBOOL Update(TFLOAT a_fDeltaTime) __asm__("fn_7F01361C"); // fn_7F01361C
+    TUnk7F013380();
+    TBOOL Update(TFLOAT a_fDeltaTime); // fn_7F01361C
     TUnk7F2AE5C0 *m_pBackground; // 0x0
     TUnk7F2AE5C0 *m_pIcon;       // 0x4
     TINT m_iFrame;               // 0x8: Update's frame count
