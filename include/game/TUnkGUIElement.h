@@ -69,6 +69,8 @@ public:
 
     // OpenBarnyard's SetAttachment (anchor at 0x2C, pivot at 0x30) and Show.
     void SetAttachment(TINT a_iAnchor, TINT a_iPivot) TSTRIPPED;
+    // OpenBarnyard's SetColour (the colour at 0x3C).
+    void SetColour(TUINT32 a_uiColour) TSTRIPPED;
     void Show() TSTRIPPED;
 
     // The colour at 0x3C as 0 to 1 floats, and the same with one part
@@ -141,6 +143,11 @@ inline void TUnkGUIElement::SetFlag(TUINT32 a_uiFlag, TBOOL a_bSet)
         m_uiFlags |= a_uiFlag;
     else
         m_uiFlags &= ~a_uiFlag;
+}
+
+inline void TUnkGUIElement::SetColour(TUINT32 a_uiColour)
+{
+    m_iUnk3C = a_uiColour;
 }
 
 inline void TUnkGUIElement::SetAttachment(TINT a_iAnchor, TINT a_iPivot)

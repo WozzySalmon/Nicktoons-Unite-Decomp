@@ -149,7 +149,7 @@ public:
     TFLOAT m_fUnk184;    // 0x184
     TUINT8 m_aUnk188[4]; // 0x188
     TFLOAT m_fUnk18C;    // 0x18C
-    TUINT8 m_aUnk190[4]; // 0x190
+    TFLOAT m_fUnk190;    // 0x190: the time a HUD counter takes to roll up
     TFLOAT m_fUnk194;    // 0x194: the text box frame's height scale
     TFLOAT m_fUnk198;    // 0x198: the end-of-level rows' height
 };

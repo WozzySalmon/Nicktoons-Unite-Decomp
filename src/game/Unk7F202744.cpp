@@ -1781,6 +1781,32 @@ TUnk7F20E668::~TUnk7F20E668()
     }
 }
 
+// Rolls the number up towards m_fUnkCC (the huddata 0x2C block's 0x190 is
+// the time it takes), with the counting sound while it moves.
+void TUnk7F20E668::Tick(TFLOAT a_fDeltaTime)
+{
+    if (!(m_fUnkCC <= m_fUnkD0)) {
+        m_fUnkD0 += m_fUnkCC * a_fDeltaTime / TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk190;
+        TMath::Clip(m_fUnkD0, 0.0f, m_fUnkCC);
+        Unk7F20EF38(1);
+        Unk7F0124B0(m_awszUnkD4, 0x20, 0x171, PPropertyValue(TMath::Round(m_fUnkD0)));
+        m_pUnkBC->GetText()->SetText(m_awszUnkD4);
+        if (m_iUnk114) {
+            TFLOAT fWidth, fHeight;
+            m_pUnkBC->GetText()->GetDimensions(fWidth, fHeight);
+            m_pUnkBC->SetDimensions(((TUnk801956C0 *)m_iUnk114)->GetWidth(m_awszUnkD4, 1.0f), fHeight);
+            m_pUnkBC->GetText()->SetLayoutWidth(((TUnk801956C0 *)m_iUnk114)->GetWidth(m_awszUnkD4, 1.0f));
+        }
+    } else {
+        Unk7F20EF38(0);
+        if (m_iUnk11C == 1) {
+            ASoundManager::ms_pSingleton->Unk7F03CBE8(3);
+            m_iUnk11C = 0;
+        }
+    }
+    TUnk7F20DA24::Tick(a_fDeltaTime);
+}
+
 void TUnk7F20E668::Render()
 {
     TUnkGUIElement::Render();
@@ -2227,11 +2253,9 @@ TUnk7F20EFA4::~TUnk7F20EFA4()
         m_pUnk58 = TNULL;
     }
     m_pUnk2C->RemoveFromParent();
-    if (m_pUnk2C)
-        delete m_pUnk2C;
+    delete m_pUnk2C;
     m_pUnk38->RemoveFromParent();
-    if (m_pUnk38)
-        delete m_pUnk38;
+    delete m_pUnk38;
     if (m_pSlots)
         TFree(m_pSlots);
     m_pUnkC->RemoveFromParent();
@@ -2823,11 +2847,9 @@ void TUnk7F21171C::Unk11()
 {
     if (m_bEnabled != 0) {
         TUnk7F2AE940 *pText = &m_oText;
-        pText->m_fUnk54 = m_fUnkD4;
-        pText->m_iUnk5C = 1;
-        pText->m_iUnk3C = m_iUnkC0 == 1 ? m_uiUnkE4 : m_uiUnkD8;
-        pText->m_fUnk34 = m_fUnkE8 * m_fUnkD4;
-        pText->m_iUnk5C = 1;
+        pText->SetScale(m_fUnkD4);
+        m_oText.SetColour(m_iUnkC0 == 1 ? m_uiUnkE4 : m_uiUnkD8);
+        m_oText.SetLayoutWidth(m_fUnkE8 * m_fUnkD4);
         m_iUnkBC = 1;
     }
 }
@@ -2835,9 +2857,8 @@ void TUnk7F21171C::Unk11()
 void TUnk7F21171C::Unk12()
 {
     TUnk7F2AE940 *pText = &m_oText;
-    pText->m_iUnk5C = 1;
-    pText->m_fUnk54 = m_fUnkD0;
-    pText->m_fUnk34 = m_fUnkE8;
+    pText->SetScale(m_fUnkD0);
+    pText->SetLayoutWidth(m_fUnkE8);
     pText->m_iUnk3C = m_bEnabled == 1 ? m_uiUnkDC : m_uiUnkE0;
     m_iUnkBC = 0;
     m_iUnkC0 = 0;
@@ -2892,9 +2913,8 @@ void TUnk7F21171C::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 
 void TUnk7F21171C::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
-    m_oText.m_iUnk5C = 1;
-    m_oText.m_fUnk34 = a_fWidth * m_fUnkD4;
-    m_oText.TUnkGUIElement::Unk7F2AC9D8(a_fWidth, a_fHeight);
+    m_oText.SetLayoutWidth(a_fWidth * m_fUnkD4);
+    TUnkGUIElement::SetDimensions(a_fWidth, a_fHeight);
 }
 
 void TUnk7F21171C::Unk13(TFLOAT a_fUnk)

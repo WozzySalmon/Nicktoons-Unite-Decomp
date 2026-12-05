@@ -58,6 +58,13 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - **Destructor in-charge flag:** Destructors take a hidden flag (`2` = destroy
   only, `3` = destroy and free). `delete p;` on a class with a destructor
   compiles to `if (p) p->~T(3)`.
+- **`if (p) delete p;` is not the same code as `delete p;`:** the extra test
+  is merged away, but it still changes what the compiler remembers across the
+  join: after `m_p->RemoveFromParent(); delete m_p;` the 0 stored by the next
+  `RemoveFromParent` is reused from a saved register, while the `if (m_p)`
+  form loads it again with `li r0,0` (one extra instruction).
+  `TUnk7F20EFA4`'s destructor needs the plain form for its last two members
+  and the `if` form for the members before them.
 - **Member object vs base class (destructor and constructor shape):** a class
   whose destructor calls another class's destructor with the constant `2`, then
   frees itself (`andi. r0, flag, 1; TFree`), and whose constructor stores its

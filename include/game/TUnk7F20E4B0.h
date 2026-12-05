@@ -21,6 +21,8 @@ public:
     // Sets the font, the text and the scale.
     void Unk7F20E544(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_fScale);
 
+    TUnk7F2AE940 *GetText() { return &m_oText; }
+
     TINT m_iFont;          // 0xB4
     TUnk7F2AE940 m_oText;  // 0xB8
 };

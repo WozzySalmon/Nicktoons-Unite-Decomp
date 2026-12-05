@@ -11,7 +11,7 @@ class TUnk7F20E668 : public TUnk7F20DA24 {
 public:
     TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F20E668");
     virtual ~TUnk7F20E668();
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F20ED80");
+    virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void Render();
 
     // Starts (1) or stops the sound that goes with it.

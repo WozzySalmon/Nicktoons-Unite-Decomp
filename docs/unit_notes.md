@@ -14194,3 +14194,24 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   The vtable is followed by the next file's `"bad_alloc"`, so this is the
   last class of its source file.
 
+## Unk7F202744.cpp: more HUD and menu functions (third batch)
+
+- `TUnk7F20E668::Tick` (fn_7F20ED80) verifies: the counter rolls m_fUnkD0 up
+  to m_fUnkCC over huddata 0x2C's 0x190 seconds (`TMath::Clip`), playing the
+  counting sound, and rewrites its number. The text calls go through the new
+  inline `TUnk7F20E4B0::GetText()` (a pointer, so `GetDimensions` stays a
+  virtual call; through the member itself it would be a direct call).
+- `TUnk7F20EFA4`'s destructor verifies with plain `delete` for m_pUnk2C and
+  m_pUnk38 (see docs/prodg_notes.md).
+- `TUnk7F21171C::Unk12` and `SetDimensions` verify through the text's inline
+  setters (`SetScale`, `SetLayoutWidth`); `SetDimensions` calls the base
+  `TUnkGUIElement::SetDimensions` on the entry itself. `Unk11` (fn_7F2119B4)
+  is two instructions off (`li r0,1` and the `lfs` of 0xE8 swapped) with
+  the new inline `TUnkGUIElement::SetColour`; the permuter matched it only
+  with a `do { } while (0)` round the last two statements.
+- `TUnk7F20EFA4::Unk7F20F5DC` (fn_7F20F5DC) is one instruction short: the
+  original copies the font argument to a second register before the `new`
+  and numbers the float registers differently. `TUnk7F20DA24::Unk7F20DCDC`
+  is 4 instructions off after storing m_fUnk64 before m_uiUnk58 (the other
+  orders let the compiler share the m_uiUnk58 store with the other path).
+

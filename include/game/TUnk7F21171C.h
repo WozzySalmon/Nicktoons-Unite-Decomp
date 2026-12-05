@@ -13,9 +13,9 @@ public:
     virtual ~TUnk7F21171C();
     virtual void Render();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
-    virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F211BA8");
+    virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
     virtual void Unk11() __asm__("fn_7F2119B4");
-    virtual void Unk12() __asm__("fn_7F211A14");
+    virtual void Unk12();
     virtual void Unk13(TFLOAT a_fUnk);
     virtual void SetEnabled(TBOOL a_bEnabled);
     virtual TINT Unk16();
