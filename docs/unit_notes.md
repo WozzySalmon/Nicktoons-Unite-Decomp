@@ -14650,3 +14650,23 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     duplicates the destructor. `LoadBank` takes the name through
     `*(const TString8 *)strBank` (the conversion whose test jumps to the
     empty string).
+- `game/Unk7F037D6C`: `TUnk7F03800C::SetTexture` (fn_7F0380A4, named
+  `SetTexture__12TUnk7F03800CPCc`) matches: it loads the material library,
+  then builds six TUnk7F2AE338 pictures "<name>_1.tga" to "_6.tga" in three
+  columns (256, 256, 128) and two rows (256, 192), scaled to the root
+  element's size (the second row's V coordinates stop at 0.75). The
+  children's type is now TUnk7F2AE338 (the TUnk7F03800CTexture placeholder
+  is gone). `fn_7F038550` is renamed `Unk7F038550__12TUnk7F03800CPCc` (its
+  source is here; still 4 off) so the call resolves.
+  - The size tables are function statics (`.rodata` widths, `.sdata2`
+    heights); the word at 0x80049268 is the compiler's pool entry for the
+    widths' address (the inner loop's start pointer).
+  - The UVs and corners are written as TVector2 pairs (`pUVs[2].Set(0.0f,
+    fV)`); eight float stores in any order give other schedules.
+  - The zero anchor and pivot are `SetAttachment(0, 0)` for the element
+    and each child (one pointer load for both stores; the scheduler puts
+    0x30 first).
+  - The right edge is a new variable copied to `iX` after the child is
+    added, and the bottom edge is computed inside the column loop (`TINT
+    iBottom = iY + iHeight;`, hoisted by the compiler into a copy); the row
+    ends with `iY += iHeight`.
