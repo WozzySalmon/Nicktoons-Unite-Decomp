@@ -14513,3 +14513,35 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   is a local (`TINT iEnd = 0x2B3;`), which keeps the original's
   `cmpwi 0x2B3; blt` (rule in docs/prodg_notes.md). This supersedes the
   "2 off" notes above.
+- `game/Unk7F037D6C`: the constructor (`__13ASoundManager`, fn_7F03AE80)
+  matches, and the create functions are now compiled (`TDEFINE_CLASS`).
+  The destructor (fn_7F03B314) is 5 off: the addresses of the group map
+  (0x9C) and the command pool (0x24) swap r22/r23; the rest matches.
+  - Layout found: `ASoundManager` derives from `TTask` and
+    `TSingleton<ASoundManager>` (the 4 bytes at 0x20; `lbl_80195730` is
+    `_t10TSingleton1Z13ASoundManager.ms_pSingleton`). The sounds and the
+    voices are each a struct holding the array (`ASoundDefArray`,
+    `ASoundVoiceArray`): the sounds' constructor is out of line
+    (`__14ASoundDefArray`, fn_7F042390, with `ASoundDef()` inline), and the
+    destructor finds each array's end from its start. `ASoundDef`'s
+    destructor is out of line (`_._9ASoundDef`, fn_7F0422EC). The camera
+    data at 0x8DC10 is OpenBarnyard's `CameraData` (ZERO, ZERO, POSZ,
+    NEGY). The index list at 0xA8E18 takes its nodes from a
+    `T2ObjectPool<Node, 0x2B3>` at 0xA8E30 (objects 16-aligned at +0x10).
+    0xAAED0 is OpenBarnyard's `SoundEventManager`: 8 member-function
+    pointers (8 bytes each in GCC 2.95), cleared with `memset`, handlers set
+    for types 0, 1, 2, 3, 4 and 6. 0xAAF10-0xAAF20 are OpenBarnyard's muted
+    flag, min-hardware flag, 32, 32 and 22050; 0xAAF28 is a `TSoundExtra`.
+  - The pools at 0x54 and 0x6C share one vtable, so they are one type:
+    `T2DynamicObjectPool` takes the object size as an optional argument.
+  - The FMOD calls are `FSOUND_SetReserved(ch, signed char)` and
+    `FSOUND_SetPriority(ch, int)`, both returning `signed char`: with `void`
+    the constant arguments load in the other order (rule in
+    docs/prodg_notes.md).
+  - Named from their vtable slots (not compiled yet: the unit owns no
+    `.rodata`, so the template vtables are not emitted): the ten functions
+    of each of the four pools; `_vt.13ASoundManager` and the pool vtables.
+    `fn_7F04125C`/`fn_7F041288` load and free the TRB whose "Main" symbol
+    is `TUnk80195718::ms_pSingleton` (VERIFIED, named
+    `Unk7F04125C`/`Unk7F041288`); the red-black tree's constructor,
+    destructor and `Insert` copies are named and VERIFY.

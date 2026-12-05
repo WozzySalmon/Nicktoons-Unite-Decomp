@@ -13,6 +13,8 @@
 #include "toshi/TVector4.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/T2ObjectPool.h"
+#include "toshi/TSingleton.h"
+#include "toshi/T2GlobalAllocator.h"
 
 // Four words the sound functions pass by value (fn_7F03CC28, fn_7F03CC8C):
 // the first is unused, the other three go to the sound's extra fields.
@@ -78,6 +80,19 @@ struct ASoundSample {
 // is unknown (fn_7F041D04 in this unit, fn_7F0061BC in AApplication).
 class ASoundSampleVector : public T2GenericDynamicVector {
 public:
+    ASoundSampleVector(T2Allocator *a_pAllocator, TINT a_iInitialSize, TINT a_iGrowSize)
+        : T2GenericDynamicVector(a_pAllocator, a_iInitialSize, a_iGrowSize, sizeof(ASoundSample))
+    {
+    }
+    ~ASoundSampleVector()
+    {
+        Clear();
+        if (m_pAllocator != TNULL)
+            Reallocate(0, sizeof(ASoundSample));
+        else
+            m_poElements = TNULL;
+    }
+
     TINT Size() const __asm__("fn_7F041D04");
     void Clear() __asm__("fn_7F0061BC");
     // Drops the samples past a_iCapacity and reallocates to that capacity.
@@ -89,7 +104,18 @@ public:
 
 // A sound definition (0x348 bytes, 0x2B3 of them in the manager): its node
 // links it into the list of the group it belongs to.
+extern TUnk800AEA30 g_aPoolAllocators[3] __asm__("lbl_800E86DC");
+
 struct ASoundDef {
+    ASoundDef()
+        : m_uiFlags(0), m_iGroup(0), m_ui8Priority(0xFF), m_fMinDistance(1.0f), m_oSamples(&g_aPoolAllocators[1], 0, 1)
+    {
+        m_oUnk308.Create(12, 0);
+    }
+    // Out of line (fn_7F0422EC), so the array's destructor loop is inline
+    // in the manager's.
+    ~ASoundDef();
+
     T2GenericDList::Node m_oNode;   // 0x0
     TUINT32 m_uiFlags;              // 0x8 (4: positional, 8: has a length, 0x10: ...)
     TPString8 m_strName;            // 0xC
@@ -104,21 +130,38 @@ struct ASoundDef {
     TSoundIntArray m_oUnk314;       // 0x314
 };
 
+// The manager's 0x2B3 sound definitions. Its constructor is out of line in
+// the original (fn_7F042390: one loop with the definitions' constructor
+// inline), while the destructor's loop is inline in the manager's.
+struct ASoundDefArray {
+    ASoundDef m_aSounds[0x2B3];
+};
+
 // A list of sound indices (a node holds an int: 0xC bytes), whose nodes come
 // from the pool behind it. Its functions are template copies in this unit.
 struct TSoundIndexList {
+    TSoundIndexList(T2Allocator *a_pAllocator) : m_pAllocator(a_pAllocator) {}
+
     void Push(const TINT &a_riIndex) __asm__("fn_7F0417F4");
     // Gives every node back to a_pPool.
     void Clear() __asm__("fn_7F041524");
 
     T2GenericDList::Node m_oRoot; // 0x0
     T2Allocator *m_pAllocator;    // 0x8
+
+    // A node: 0xC bytes.
+    struct Node : public T2GenericDList::Node {
+        TINT m_iIndex; // 0x8
+    };
 };
 
 struct ASoundVoice;
 
 // A group of sounds (the volume of "InGame" or "Music"): 0x1C bytes.
 struct ASoundGroup {
+    // The volume at 0x10 is left as it is (OpenBarnyard's Category).
+    ASoundGroup() : m_iUnk0(1), m_iUnk4(1), m_iUnk8(0), m_fVolume(1.0f) {}
+
     TINT m_iUnk0;                   // 0x0
     TINT m_iUnk4;                   // 0x4
     TINT m_iUnk8;                   // 0x8
@@ -276,12 +319,55 @@ struct ASoundVoice : public T2DList<ASoundVoice>::Node {
 // each) start at 0xB4, the 128 playing voices (0x360 bytes each) at
 // 0x8DC50. Functions this unit doesn't write yet are the original's code;
 // their names are unknown, so they keep their addresses.
-class ASoundManager : public TTask {
+// The manager's 128 voices. A struct of their own: the manager's
+// destructor finds the array's end from its start, as for the sounds.
+struct ASoundVoiceArray {
+    ASoundVoice m_aVoices[128];
+};
+
+// Where the listener is (OpenBarnyard's CameraData, 0x40 bytes).
+struct ASoundCameraData {
+    ASoundCameraData()
+        : m_vPosition(TVector4::VEC_ZERO), m_vVelocity(TVector4::VEC_ZERO), m_vForward(TVector4::VEC_POSZ),
+          m_vUp(TVector4::VEC_NEGY)
+    {
+    }
+
+    TVector4 m_vPosition __attribute__((aligned(16))); // 0x0: the original's TVector4 is 16-aligned
+    TVector4 m_vVelocity;                              // 0x10
+    TVector4 m_vForward;                               // 0x20
+    TVector4 m_vUp;                                    // 0x30
+};
+
+class ASoundManager : public TTask, public TSingleton<ASoundManager> {
     TDECLARE_CLASS();
 
 public:
     typedef T2Map<TPString8, TINT, TPString8::Comparator> NameMap;
+    // A command handler (OpenBarnyard's SoundEventManager::EventHandler).
+    typedef void (ASoundManager::*CommandHandler)(ASoundCommand *a_pCommand);
 
+    // The command types (OpenBarnyard's SOUNDEVENT; 5 and 7 have no handler).
+    enum {
+        COMMAND_PlaySound = 0,
+        COMMAND_PlayStream = 1,
+        COMMAND_Stop = 2,
+        COMMAND_Volume = 3,
+        COMMAND_Frequency = 4,
+        COMMAND_Position = 6,
+        COMMAND_NUMOF = 8
+    };
+
+    // OpenBarnyard's SoundEventManager: a handler for each command type.
+    struct CommandHandlers {
+        // Inline, in game/Unk7F037D6C.cpp (it clears the table with memset).
+        CommandHandlers();
+        void Set(TINT a_iType, CommandHandler a_fnHandler) { m_aHandlers[a_iType] = a_fnHandler; }
+
+        CommandHandler m_aHandlers[COMMAND_NUMOF]; // 0x0
+    };
+
+    ASoundManager();
     virtual ~ASoundManager();
     virtual TBOOL Reset();
     virtual TBOOL OnCreate();
@@ -335,7 +421,7 @@ public:
     TBOOL Unk7F03E4C8(TINT a_iVoice);
     ASoundVoice *GetVoice(TINT a_iVoice)
     {
-        ASoundVoice *pVoices = m_aVoices;
+        ASoundVoice *pVoices = m_oVoices.m_aVoices;
         return &pVoices[a_iVoice];
     }
     // Pauses (1) or unpauses voice a_iVoice; unpausing moves its start time
@@ -440,39 +526,43 @@ public:
 
     // sdata2 constant used by the sequence sound restart; another unit owns it.
     static const TFLOAT ms_fVolume3 __asm__("lbl_80197C6C");
-    static ASoundManager *ms_pSingleton __asm__("lbl_80195730");
     static TINT ms_iUnk80195738 __asm__("lbl_80195738");
+    // The "local" file system (OpenBarnyard's ms_pFileSystem).
+    static class TFileSystem *ms_pFileSystem __asm__("lbl_80195734");
 
-    TUINT32 m_uiUnk20;                  // 0x20, the singleton base's slot
+    // Load and free the TRB file whose "Main" symbol is
+    // TUnk80195718::ms_pSingleton.
+    void Unk7F04125C();
+    void Unk7F041288();
+    // Empties a group's voice list (a template copy, T2DList<ASoundVoice>'s).
+    static void Unk7F041504(T2DList<ASoundVoice> *a_pList) __asm__("fn_7F041504");
+
     T2DynamicObjectPool<ASoundCommand> m_oCommandPool; // 0x24
     T2DynamicObjectPool<ASoundStream> m_oStreamPool; // 0x3C
     T2DynamicObjectPool<ASoundVoicePart> m_oPartPool; // 0x54
-    T2DynamicObjectPool<ASoundCallback> m_oCallbackPool; // 0x6C
+    // The same type as the part pool (they share a vtable).
+    T2DynamicObjectPool<ASoundVoicePart> m_oCallbackPool; // 0x6C
     NameMap m_oNameMap;                 // 0x84, sound name to sound index
     NameMap m_oGroupMap;                // 0x9C, group name to group index
-    ASoundDef m_aSounds[0x2B3];         // 0xB4
-    TUINT32 m_uiUnk8DC0C;
-    TVector4 m_vUnk8DC10[4] __attribute__((aligned(16))); // 0x8DC10: the original's TVector4 is 16-aligned
-    ASoundVoice m_aVoices[128];         // 0x8DC50
+    ASoundDefArray m_oSounds;           // 0xB4
+    ASoundCameraData m_oCameraData;     // 0x8DC10
+    ASoundVoiceArray m_oVoices;         // 0x8DC50
     T2DList<ASoundStream> m_oStreams;    // 0xA8C50, streams waiting to start
     ASoundGroup m_aGroups[16];          // 0xA8C58
-    TSoundIndexList m_oUnkA8E18;        // 0xA8E18
-    TUINT8 m_aUnkA8E24[0xAAEB0 - 0xA8E24];
+    TSoundIndexList m_oUnkA8E18;        // 0xA8E18, the free run-time sounds (0x293 to 0x2B2)
+    T2ObjectPool<TSoundIndexList::Node, 0x2B3> m_oUnkA8E18Pool; // 0xA8E30, its nodes
     TINT m_iUnkAAEB0;                   // 0xAAEB0, the voice last handed out
     ASoundVoiceBufferList m_oCommandVoices; // 0xAAEB4, by first command's start time
     THPTimer m_oTimer;                  // 0xAAEBC
     TFLOAT m_fTime;                     // 0xAAECC, seconds since the last Reset
-    TUINT8 m_aUnkAAED0[0xAAF10 - 0xAAED0];
+    CommandHandlers m_oHandlers;        // 0xAAED0
     TINT m_iUnkAAF10;                   // 0xAAF10, what Unk7F03DCB8 stores; 1 plays new channels silent
-    TINT m_iUnkAAF14;
-    TINT m_iUnkAAF18;
-    TINT m_iUnkAAF1C;
-    TINT m_iUnkAAF20;
+    TINT m_iUnkAAF14;                   // 0xAAF14 (1; OpenBarnyard's m_bUseMinHardwareChannels)
+    TINT m_iUnkAAF18;                   // 0xAAF18 (32; m_iMinHWChannels)
+    TINT m_iUnkAAF1C;                   // 0xAAF1C (32; m_iNumChannels)
+    TINT m_iUnkAAF20;                   // 0xAAF20 (22050; m_iGlobalFrequency)
     TINT m_iMusicMode;                  // 0xAAF24
-    TINT m_iUnkAAF28;
-    TINT m_iUnkAAF2C;
-    TINT m_iUnkAAF30;
-    TINT m_iUnkAAF34;
+    TSoundExtra m_oUnkAAF28;            // 0xAAF28
     TGenericListener m_oListener;       // 0xAAF38
     TINT m_iUnkAAF4C;
     TINT m_iUnkAAF50;

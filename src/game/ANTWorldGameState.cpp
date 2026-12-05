@@ -11,7 +11,7 @@
 extern const TFLOAT lbl_800529CC[];
 
 extern TUnk801956A0 *lbl_801956A0;
-extern TUnk80195730 *lbl_80195730;
+extern TUnk80195730 *lbl_80195730 __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
 
 TBOOL ANickToonsWorldState::Unk7F06F144(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {

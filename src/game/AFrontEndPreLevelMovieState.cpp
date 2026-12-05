@@ -50,7 +50,7 @@ public:
     // volume of a group of sounds?).
     TFLOAT Unk7F03D688(const TPString8 &a_rName) __asm__("Unk7F03D688__13ASoundManagerRC9TPString8");
 
-    static ASoundManager *ms_pSingleton __asm__("lbl_80195730");
+    static ASoundManager *ms_pSingleton __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
 };
 
 // The render manager (AApplication.h's TUnk7F055728).

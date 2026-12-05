@@ -58,7 +58,7 @@ public:
     TFLOAT Unk7F03D688(const TPString8 &a_rName) __asm__("Unk7F03D688__13ASoundManagerRC9TPString8");
 
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-    static ASoundManager *ms_pSingleton __asm__("lbl_80195730");
+    static ASoundManager *ms_pSingleton __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
 };
 
 // The input map manager (AApplication.cpp's TUnk801956AC).

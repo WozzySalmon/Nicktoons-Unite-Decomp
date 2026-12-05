@@ -5,9 +5,12 @@
 
 // Toshi's bit array (as in OpenBarnyard, 0xC bytes). The code is in
 // src/toshi/TBitArray.cpp. Here Create returns TTRUE, and the game has no
-// out-of-line constructor or destructor.
+// out-of-line constructor or destructor (the sound definitions' inline
+// constructor clears the fields, then calls Create).
 class TBitArray {
 public:
+    TBitArray() : m_pBuffer(TNULL), m_iSize(0), m_uiInitialisedWith(0) {}
+
     TBOOL Create(TINT a_iNumBits, TINT a_iInitialiseWith);
     void Destroy();
     // Sets every word to the initial value.

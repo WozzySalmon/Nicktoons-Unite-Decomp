@@ -97,7 +97,7 @@ public:
 
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     static TUnk80195730 *GetSingleton() { return ms_pSingleton; }
-    static TUnk80195730 *ms_pSingleton __asm__("lbl_80195730");
+    static TUnk80195730 *ms_pSingleton __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
 };
 
 // ANickToonsWorldState is 0x12C bytes; the fields the functions in

@@ -199,6 +199,11 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 
 ## Codegen, scheduling, and matching idioms
 
+- **An unused return value changes the order of constant arguments:** for
+  `f(10, 1);` a callee declared `void` gives `li r3,10; li r4,1`, one that
+  returns a value (ignored by the caller) gives `li r4,1; li r3,10`. Declare
+  library functions with their real return type (FMOD's `FSOUND_SetReserved`
+  and `FSOUND_SetPriority` return `signed char`; ASoundManager's constructor).
 - **Store scheduling:** ProDG's scheduler reorders independent stores, so source
   order doesn't always match emitted order (try permuting adjacent stores). A
   store overwritten later in the function is scheduled first — preserve

@@ -32,11 +32,13 @@ protected:
 template <class T>
 class T2DynamicObjectPool : public T2GenericObjectPool {
 public:
-    T2DynamicObjectPool(T2Allocator *a_pAllocator, TINT a_iMaxNumber)
+    // The size can differ from T's: the sound manager's pools at 0x54 and
+    // 0x6C share one vtable but hold 0x1C- and 0x10-byte objects.
+    T2DynamicObjectPool(T2Allocator *a_pAllocator, TINT a_iMaxNumber, TUINT a_uiObjectSize = sizeof(T))
     {
         m_pAllocator = a_pAllocator;
         m_iMaxNumber = a_iMaxNumber;
-        m_uiObjectSize = sizeof(T);
+        m_uiObjectSize = a_uiObjectSize;
         m_pData = m_pAllocator->Malloc(m_iMaxNumber * m_uiObjectSize, 4);
         Initialise((UnusedObject *)m_pData, m_iMaxNumber, m_uiObjectSize);
     }
@@ -67,6 +69,38 @@ private:
     TINT m_iMaxNumber;         // 0xC
     TUINT m_uiObjectSize;      // 0x10
     void *m_pData;             // 0x14
+};
+
+// A pool of a_iMaxNumber objects of T kept inside the pool itself. The
+// objects start 16-aligned, after 8 bytes of padding (the sound manager's
+// index pool: IsAddressInPool checks this + 0x10 to this + 0x10 + the size).
+template <class T, TINT MaxNumber>
+class T2ObjectPool : public T2GenericObjectPool {
+public:
+    T2ObjectPool() { Initialise((UnusedObject *)m_aObjects, MaxNumber, sizeof(T)); }
+    virtual ~T2ObjectPool() {}
+
+    virtual void *Malloc(TUINT a_uiSize) { return GetObject(); }
+    virtual void *Malloc(TUINT a_uiSize, TUINT a_uiAlignment) { return TNULL; }
+    virtual void Free(void *a_pMem) { ReturnObject((UnusedObject *)a_pMem); }
+    virtual TBOOL CanAllocate(TUINT a_uiSize) const { return m_pHead != TNULL; }
+    virtual void *TryMalloc(TUINT a_uiSize)
+    {
+        if (HasFreeObjects())
+            return GetObject();
+        return TNULL;
+    }
+    virtual void *TryMalloc(TUINT a_uiSize, TUINT a_uiAlignment) { return TNULL; }
+
+    virtual TUINT GetUsedSize() const { return (MaxNumber - GetNumFreeObjects()) * sizeof(T); }
+    virtual TUINT GetCapacity() const { return MaxNumber * sizeof(T); }
+    virtual TBOOL IsAddressInPool(const void *a_pAddress) const
+    {
+        return (TUINT)a_pAddress >= (TUINT)m_aObjects && (TUINT)a_pAddress < (TUINT)m_aObjects + MaxNumber * sizeof(T);
+    }
+
+private:
+    TUINT8 m_aObjects[MaxNumber * sizeof(T)] __attribute__((aligned(16)));
 };
 
 #endif
