@@ -14591,14 +14591,20 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     (`addi rB,this,0x34` first); `if (x == -1) a = s; else a = f();`
     schedules the compare before the `mr`, where `a = s; if (x != -1)`
     does not.
-  - The track history (`TSoundIntArray`) and the sample vector have
-    T2DynamicVector-style iterators (index, vector) with their own copy
-    constructor; without it Begin's result is not built in the variable
-    and the calls get a `crclr`. Their IsEmpty/Begin/End/Clear/PushBack and
-    the sample vector's copy (`operator=`, Begin, End) are declared by
-    label (fn_7F042174...fn_7F04223C, fn_7F041CE0); the sample vector's
-    copy constructor is `T2GenericDynamicVector(alloc, 0, 0, 0)` then
-    `*this = other`.
+  - The int arrays are `T2Vector<TINT, 12>` and the track array
+    `T2Vector<ASoundTrack, 12>` (a track: play mode and history). Their
+    copies at the unit's end are named from the compiled template
+    (Size, IsEmpty, Begin, End, Clear, PushBack, Copy, `operator=`; all
+    VERIFY except `PushBack<ASoundTrack>`, which no written function calls
+    yet). `T2Vector()` now sets the count in its initialiser list: in the
+    body, the count is stored after the items are built (ASoundVoice's and
+    ASoundDefArray's constructors).
+  - The iterators (index, vector) have their own copy constructor; without
+    it Begin's result is not built in the variable and the calls get a
+    `crclr`. The sample vector's copy (`operator=`), Begin and End are
+    declared by label (fn_7F0421E8, fn_7F042228, fn_7F04223C: its template
+    is unknown); its copy constructor is `T2GenericDynamicVector(alloc, 0,
+    0, 0)` then `*this = other`.
   - An inline in the nested iterator that called the vector's in-class
     `operator[]` (`(*m_pVector)[i]`) was emitted out of line
     (`__vc__18ASoundSampleVectori`); indexing `m_poElements` directly

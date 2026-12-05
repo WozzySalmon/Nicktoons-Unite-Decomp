@@ -12,6 +12,7 @@
 #include "toshi/TVector3.h"
 #include "toshi/TVector4.h"
 #include "toshi/T2DynamicVector.h"
+#include "toshi/T2Vector.h"
 #include "toshi/T2ObjectPool.h"
 #include "toshi/TSingleton.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -33,65 +34,22 @@ struct TSoundExtra {
     TINT m_i3;
 };
 
-// Twelve ints and how many are used (0x34 bytes). Its functions are copies
-// at the end of game/Unk7F037D6C.cpp.
-struct TSoundIntArray {
-    // An index into the array and the array (T2Vector's iterator).
-    struct Iterator {
-        // A copy constructor of its own: Begin's result is built in the
-        // variable, End's in a temporary (fn_7F040A14).
-        Iterator() {}
-        Iterator(const Iterator &a_rOther) : m_iIndex(a_rOther.m_iIndex), m_pArray(a_rOther.m_pArray) {}
-        TINT &operator*() { return m_pArray->m_aItems[m_iIndex]; }
-        Iterator &operator++()
-        {
-            m_iIndex++;
-            return *this;
-        }
-        TBOOL operator!=(const Iterator &a_rOther) const
-        {
-            return m_iIndex != a_rOther.m_iIndex || m_pArray != a_rOther.m_pArray;
-        }
+// Twelve ints and how many are used (0x34 bytes): T2Vector<TINT, 12>. Its
+// out-of-line functions are template copies at the end of
+// game/Unk7F037D6C.cpp.
+typedef T2Vector<TINT, 12> TSoundIntArray;
 
-        TINT m_iIndex;            // 0x0
-        TSoundIntArray *m_pArray; // 0x4
-    };
+// One of a sound's tracks (0x38 bytes): its play mode (-1: none; 1-3: its
+// samples in turn, 4-6: at random) and the samples it has played.
+struct ASoundTrack {
+    ASoundTrack() : m_iUnk0(-1) {}
 
-    TSoundIntArray() : m_iCount(0) {}
-    TINT Size() const __asm__("fn_7F041D38");
-    TBOOL IsEmpty() const __asm__("fn_7F042174");
-    Iterator Begin() __asm__("fn_7F042184");
-    Iterator End() __asm__("fn_7F042198");
-    // Zeroes the used items and empties the array.
-    void Clear() __asm__("fn_7F0421AC");
-    void PushBack(const TINT &a_rValue) __asm__("fn_7F041CE0");
-    TSoundIntArray &operator=(const TSoundIntArray &a_rOther) __asm__("fn_7F041C58");
-    // T2Vector's operator[]: through a pointer to the items.
-    TINT &operator[](TINT a_iIndex)
-    {
-        TINT *pItems = m_aItems;
-        return pItems[a_iIndex];
-    }
-
-    TINT m_iCount;       // 0x0
-    TINT m_aItems[12];   // 0x4
+    TINT m_iUnk0;           // 0x0
+    TSoundIntArray m_oUnk4; // 0x4
 };
 
-// A sound's tracks: up to twelve, each an int and its own int array.
-struct TSoundTrackArray {
-    struct Track {
-        Track() : m_iUnk0(-1) {}
-
-        TINT m_iUnk0;
-        TSoundIntArray m_oUnk4;
-    };
-
-    TSoundTrackArray() : m_iCount(0) {}
-    TSoundTrackArray &operator=(const TSoundTrackArray &a_rOther) __asm__("fn_7F041E20");
-
-    TINT m_iCount;       // 0x0
-    Track m_aTracks[12]; // 0x4
-};
+// A sound's tracks: up to twelve.
+typedef T2Vector<ASoundTrack, 12> TSoundTrackArray;
 
 class ASoundBank;
 
@@ -550,7 +508,7 @@ public:
                      TINT a_iUnk) __asm__("fn_7F0404D4");
     // The next sample of a track that plays its samples in turn (modes 1-3)
     // or at random (4-6), remembered in the track's history.
-    TINT Unk7F040A14(ASoundDef *a_pSound, TINT a_iTrack, TUINT32 a_uiFlags, TSoundTrackArray::Track *a_pTrack,
+    TINT Unk7F040A14(ASoundDef *a_pSound, TINT a_iTrack, TUINT32 a_uiFlags, ASoundTrack *a_pTrack,
                      TINT a_iStart, TINT a_iEnd) __asm__("fn_7F040A14");
     // Queues sample a_iSample of a_pVoice's sound.
     void Unk7F040BB8(ASoundVoice *a_pVoice, TINT a_iSample, TINT a_iTrack, TINT a_iStart, TINT a_iEnd, TUINT32 a_uiFlags,

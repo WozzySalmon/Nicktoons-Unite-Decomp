@@ -51,7 +51,9 @@ public:
         T2Vector *m_pVector; // 0x4
     };
 
-    T2Vector() { m_iNumElements = 0; }
+    // The count is set before the items are built (ASoundManager's track
+    // arrays).
+    T2Vector() : m_iNumElements(0) {}
 
     TINT Size() const;
     TBOOL IsEmpty() const;
@@ -63,6 +65,9 @@ public:
     void PopBack();
     Iterator Begin();
     Iterator End();
+    // Copies a_rOther's items; the items past them are reset to T().
+    void Copy(const T2Vector &a_rOther);
+    T2Vector &operator=(const T2Vector &a_rOther);
     // Through a pointer to the items: GetClosestNodes' binary search keeps
     // that pointer in a register.
     T &At(TINT a_iIndex)
@@ -112,6 +117,38 @@ void T2Vector<T, MaxSize>::Clear()
         m_aItems[i] = T();
 
     m_iNumElements = 0;
+}
+
+template <class T, TINT MaxSize>
+typename T2Vector<T, MaxSize>::Iterator T2Vector<T, MaxSize>::Begin()
+{
+    return Iterator(0, this);
+}
+
+template <class T, TINT MaxSize>
+typename T2Vector<T, MaxSize>::Iterator T2Vector<T, MaxSize>::End()
+{
+    return Iterator(m_iNumElements, this);
+}
+
+template <class T, TINT MaxSize>
+void T2Vector<T, MaxSize>::Copy(const T2Vector &a_rOther)
+{
+    TINT i;
+    for (i = 0; i < a_rOther.m_iNumElements; i++)
+        m_aItems[i] = a_rOther.m_aItems[i];
+
+    for (; i < m_iNumElements; i++)
+        m_aItems[i] = T();
+
+    m_iNumElements = a_rOther.m_iNumElements;
+}
+
+template <class T, TINT MaxSize>
+T2Vector<T, MaxSize> &T2Vector<T, MaxSize>::operator=(const T2Vector &a_rOther)
+{
+    Copy(a_rOther);
+    return *this;
 }
 
 template <class T, TINT MaxSize>

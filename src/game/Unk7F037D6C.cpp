@@ -1269,7 +1269,7 @@ void ASoundManager::Unk7F0404D4(ASoundVoice *a_pVoice, TINT a_iTrack, TINT a_iSt
     TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
     if (a_uiFlags & 8) {
         TINT iSample;
-        if ((a_uiFlags & 0x80) && pSound->m_oUnk30[a_iTrack] > 1)
+        if ((a_uiFlags & 0x80) && pSound->m_oUnk30.At(a_iTrack) > 1)
             iSample = Unk7F040374(pSound, a_iTrack, a_iStart, a_iEnd);
         else
             iSample = pRandom->GetInt(a_iEnd - a_iStart) + a_iStart;
@@ -1279,7 +1279,7 @@ void ASoundManager::Unk7F0404D4(ASoundVoice *a_pVoice, TINT a_iTrack, TINT a_iSt
             else
                 iSample = Unk7F0410BC(pSound, a_pVoice->m_iUnk34C);
         }
-                TSoundTrackArray::Track *aTracks = GetVoice(a_pVoice - m_oVoices.m_aVoices)->m_pSound->m_oTracks.m_aTracks;
+                ASoundTrack *aTracks = GetVoice(a_pVoice - m_oVoices.m_aVoices)->m_pSound->m_oTracks.m_aItems;
         if (aTracks[a_iTrack].m_iUnk0 != -1)
             iSample = Unk7F040A14(pSound, a_iTrack, a_uiFlags, &aTracks[a_iTrack], a_iStart, a_iEnd);
         if (iSample == -1)
@@ -1313,9 +1313,9 @@ void ASoundManager::Unk7F0404D4(ASoundVoice *a_pVoice, TINT a_iTrack, TINT a_iSt
         vParams.z = 0.0f;
         Unk7F03E810(iStream, fStart, a_pVoice, pSample, vParams, TNULL, a_uiFlags, a_iTrack);
     } else {
-        if (pSound->m_oUnk30[a_iTrack] > 1 && !(a_uiFlags & 0x10))
+        if (pSound->m_oUnk30.At(a_iTrack) > 1 && !(a_uiFlags & 0x10))
             return;
-                TSoundTrackArray::Track *aTracks = GetVoice(a_pVoice - m_oVoices.m_aVoices)->m_pSound->m_oTracks.m_aTracks;
+                ASoundTrack *aTracks = GetVoice(a_pVoice - m_oVoices.m_aVoices)->m_pSound->m_oTracks.m_aItems;
         if (aTracks[a_iTrack].m_iUnk0 != -1) {
             TINT iSample = Unk7F040A14(pSound, a_iTrack, a_uiFlags, &aTracks[a_iTrack], a_iStart, a_iEnd);
             if (iSample == -1)
@@ -1323,7 +1323,7 @@ void ASoundManager::Unk7F0404D4(ASoundVoice *a_pVoice, TINT a_iTrack, TINT a_iSt
             Unk7F040BB8(a_pVoice, iSample, a_iTrack, a_iStart, a_iEnd, a_uiFlags, a_fDelay, a_iUnk);
         } else if (a_uiFlags & 0x10) {
             TINT iSample;
-            if ((a_uiFlags & 0x80) && pSound->m_oUnk30[a_iTrack] > 1)
+            if ((a_uiFlags & 0x80) && pSound->m_oUnk30.At(a_iTrack) > 1)
                 iSample = Unk7F040374(pSound, a_iTrack, a_iStart, a_iEnd);
             else
                 iSample = pRandom->GetInt(a_iEnd - a_iStart) + a_iStart;
@@ -1336,7 +1336,7 @@ void ASoundManager::Unk7F0404D4(ASoundVoice *a_pVoice, TINT a_iTrack, TINT a_iSt
 }
 
 TINT ASoundManager::Unk7F040A14(ASoundDef *a_pSound, TINT a_iTrack, TUINT32 a_uiFlags,
-                                TSoundTrackArray::Track *a_pTrack, TINT a_iStart, TINT a_iEnd)
+                                ASoundTrack *a_pTrack, TINT a_iStart, TINT a_iEnd)
 {
     TINT iSample = -1;
     switch (a_pTrack->m_iUnk0) {
@@ -1349,8 +1349,8 @@ TINT ASoundManager::Unk7F040A14(ASoundDef *a_pSound, TINT a_iTrack, TUINT32 a_ui
             TSoundIntArray::Iterator it = a_pTrack->m_oUnk4.Begin();
             TINT iLast = -1;
             for (TSoundIntArray::Iterator itEnd = a_pTrack->m_oUnk4.End(); it != itEnd; ++it) {
-                if (*it > iLast)
-                    iLast = *it;
+                if (it.Value() > iLast)
+                    iLast = it.Value();
             }
             iSample = iLast + 1;
             TMath::Wrap(iSample, a_iStart, a_iEnd - 1);
@@ -1360,7 +1360,7 @@ TINT ASoundManager::Unk7F040A14(ASoundDef *a_pSound, TINT a_iTrack, TUINT32 a_ui
     case 5:
     case 6:
         TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
-        if ((a_uiFlags & 0x80) && a_pSound->m_oUnk30[a_iTrack] > 1)
+        if ((a_uiFlags & 0x80) && a_pSound->m_oUnk30.At(a_iTrack) > 1)
             iSample = Unk7F040374(a_pSound, a_iTrack, a_iStart, a_iEnd);
         else
             iSample = pRandom->GetInt(a_iEnd - a_iStart) + a_iStart;
