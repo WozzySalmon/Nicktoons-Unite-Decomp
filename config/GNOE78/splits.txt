@@ -3338,6 +3338,7 @@ game/AShieldPopper.cpp:
 
 game/Unk7F1F53C4.cpp:
 	.vmtext     start:0x7F1F53C4 end:0x7F1F5F20
+	.rodata     start:0x800A0448 end:0x800A0578
 
 game/Unk7F1F5F20.cpp:
 	.vmtext     start:0x7F1F5F20 end:0x7F1F6318

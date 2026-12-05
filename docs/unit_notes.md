@@ -14060,7 +14060,11 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   GCC reloads it after every store. The matrix loop writes
   `it->m_iUnk6C = iOffset + (TINT)m_pMatrices` and adds 0x40 after `it++`.
   `Start` and `Update` differ in register allocation (the original gives a
-  stack vector's address no callee-saved register).
+  stack vector's address no callee-saved register). The `.rodata`
+  (0x800A0448-0x800A0578) is assigned and byte-identical: it needs
+  `toshi/TTextureFactory.h` first (the empty string, the `[ERROR]` message
+  and the two HAL names) and ends with a stripped `Stop()`'s -1.0f and 0.0f
+  (a guess at what used them).
 - Store order rules used here: `SetTimes`/`SetScales` and the constructor
   zero stores follow the "last store first" rule (see
   `docs/prodg_notes.md`).

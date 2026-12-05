@@ -1,4 +1,5 @@
 #include <new>
+#include "toshi/TTextureFactory.h"
 #include "game/TUnk7F1F53C4.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AEnemy.h"
@@ -168,4 +169,11 @@ void TUnk7F1F53C4::Update(TFLOAT a_fDeltaTime)
             m_pRingEmitter->Unk7F233FCC();
         }
     }
+}
+
+// A guess at the stripped function whose constants close the .rodata.
+void TUnk7F1F53C4::Stop()
+{
+    m_fTime = -1.0f;
+    m_fSpawnTime = 0.0f;
 }

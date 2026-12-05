@@ -28,6 +28,9 @@ public:
     void Start(const TVector4 &a_rPosition, TFLOAT a_fScale);
     // The per-frame update (ABob's slot 11 passes the time step).
     void Update(TFLOAT a_fDeltaTime);
+    // Not in the game: its two constants (-1.0f, 0.0f) end the unit's
+    // .rodata after Update's, with no code using them.
+    void Stop() TSTRIPPED;
 
     TUnk7F1F5F20 m_aModels[4];          // 0x00
     TFLOAT m_fTime;                     // 0xA0: -1 when not running
