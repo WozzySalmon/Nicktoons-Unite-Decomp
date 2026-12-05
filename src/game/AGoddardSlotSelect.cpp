@@ -258,8 +258,7 @@ void AGoddardSlotSelect::OnInsertion()
     m_pMenu148->Unk7F2104F4(pStrings->GetString(0x118), uiTextColour);
 
     TUnk7F2103A4 oData;
-    oData.m_iUnk00 = i;
-    Unk7F2039CC(4, &oData.m_iUnk00);
+    Unk7F2039CC(4, &oData);
 
     TUnk7F2103A4 oCopy = oData;
     m_pMenu148->Unk7F2103A4(&oCopy);

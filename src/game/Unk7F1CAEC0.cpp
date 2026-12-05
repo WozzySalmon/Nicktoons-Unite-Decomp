@@ -169,11 +169,10 @@ void TUnk7F1CAEC0::Unk7F1CB594(TINT a_iOn)
 void TUnk7F1CAEC0::Unk7F1CB7D0()
 {
     if (m_pMenu != TNULL) {
+        TUnk801956AC::ms_pSingleton->Unk7F02D464(m_pState->m_pInputMap);
         TUnk7F2103A4 oData;
         TUnk7F2103A4 *pData = &oData;
-        TUnk801956AC::ms_pSingleton->Unk7F02D464(m_pState->m_pInputMap);
-        pData->m_iUnk00 = 0;
-        Unk7F2039CC(m_iUnk118, &pData->m_iUnk00);
+        Unk7F2039CC(m_iUnk118, pData);
         TUnk7F2103A4 oCopy = *pData;
         m_pMenu->Unk7F2103A4(&oCopy);
         TUnk801956AC::ms_pSingleton->Unk7F02D4A8();

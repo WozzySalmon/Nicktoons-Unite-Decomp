@@ -14115,3 +14115,28 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   changes the registers. Same open problem as Unk7F1E2370 in
   docs/prodg_notes.md.
 
+## Unk7F202744.cpp: the caption row (0x7F2034D0-0x7F203B2C)
+
+- `TUnk7F2034D0` (0x68 bytes, vtable `_vt.12TUnk7F2034D0`, only the
+  destructor overridden) shows a text record as a row of `TUnk7F203B2C`
+  menu lines, each line the child of the one before. All 13 functions of
+  the original file verify: constructor, destructor, `Init`, the record
+  filler `Unk7F2039CC` and nine `T2Vector` copies, written as explicit
+  specialisations after the code (declared at the top of the file) so they
+  keep the original's address order inside the merged unit.
+- The text record `TUnk7F2103A4` is a `T2Vector<TUnk7F2103A4Line, 5>`
+  (count + five 12-byte lines: command, string id, scale). Its constructor's
+  zero store replaced the callers' `m_iUnk00 = 0`; game/Unk7F00B270.cpp and
+  game/Unk7F1CAEC0.cpp declare the record after the `Unk7F02D464` call so
+  the store stays after it. The six source tables and their index table are
+  file statics in the original's memory order (texts 0-3, 5, 4).
+- The line vector holds `TUnk7F203B2C *`, not `TUnkGUIElement *`: with the
+  base type, `PushBack(pLine)` builds a converted temporary instead of
+  passing the local's own stack slot.
+- `Init`'s "next line" is `itSaved = itLine; itNext = ++itLine; itLine =
+  itSaved;` (the original increments the loop iterator in memory and
+  restores it through `operator=`, with its self-assignment test).
+- `Unk7F2039CC` needs the table entry copied to a local and its line
+  pointer in another (`const TUnk7F2103A4Line *pLine = oSource.m_pLines;`)
+  for the original's extra `mr`.
+

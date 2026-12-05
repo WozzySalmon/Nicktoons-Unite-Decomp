@@ -17,8 +17,7 @@ TUnk7F00E174::TUnk7F00E174(AFrontEndMainMenuState *a_pState)
     TUnk801956AC::ms_pSingleton->Unk7F02D464(m_pState->m_pInputMap);
     TUnk7F2103A4 oText;
     TUnk7F2103A4 *pText = &oText;
-    pText->m_iUnk00 = 0;
-    Unk7F2039CC(5, &pText->m_iUnk00);
+    Unk7F2039CC(5, pText);
     Unk7F00E374(*pText);
     TUnk801956AC::ms_pSingleton->Unk7F02D4A8();
 

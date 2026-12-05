@@ -93,11 +93,10 @@ void TUnk7F00B270::Unk01()
     }
 
     if (Unk11()) {
+        TUnk801956AC::ms_pSingleton->Unk7F02D464(m_pState->m_pInputMap);
         TUnk7F2103A4 oData;
         TUnk7F2103A4 *pData = &oData;
-        TUnk801956AC::ms_pSingleton->Unk7F02D464(m_pState->m_pInputMap);
-        pData->m_iUnk00 = 0;
-        Unk7F2039CC(m_iUnk10, &pData->m_iUnk00);
+        Unk7F2039CC(m_iUnk10, pData);
         TUnk7F2103A4 oCopy = *pData;
         m_pMenu->Unk7F2103A4(&oCopy);
         TUnk801956AC::ms_pSingleton->Unk7F02D4A8();

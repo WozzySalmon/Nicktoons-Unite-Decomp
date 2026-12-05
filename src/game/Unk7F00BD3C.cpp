@@ -112,8 +112,7 @@ void TUnk7F00BD3C::OnInsertion()
     TUnk801956AC::ms_pSingleton->Unk7F02D464(m_pInputMap);
     TUnk7F2103A4 oStyle;
     TUnk7F2103A4 *pStyle = &oStyle;
-    pStyle->m_iUnk00 = 0;
-    Unk7F2039CC(m_iStyle, &pStyle->m_iUnk00);
+    Unk7F2039CC(m_iStyle, pStyle);
     TUnk7F2103A4 oCopy = *pStyle;
     m_pMenu->Unk7F2103A4(&oCopy);
     TUnk801956AC::ms_pSingleton->Unk7F02D4A8();
