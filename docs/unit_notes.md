@@ -14090,12 +14090,12 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   template copies verify by their mangled names. `.rodata` needs
   `toshi/TRenderName.h` first ("" and the `[ERROR]` text) and a stripped
   -1.0f stand-in; it is byte-identical apart from the `.sdata` padding.
-- The destructor (98 instructions, 12 differ) is the one miss: the
-  original copies the active-list node into r30 before `++it` and calls
-  `Unk06` through it, with no stack temporary. `it++` gives the right
-  count but stores the old iterator to the stack; `++it`, a node pointer,
-  `it = p->m_pNext` and dropping `~Iterator()` (tested, worse elsewhere)
-  don't.
+- The destructor matches with one `AProjectile *pProjectile;` declared at
+  the top and assigned in both loops (`pProjectile = it; ++it;
+  pProjectile->Unk06();`, then `pProjectile = m_oFinished.Back();`): the
+  second loop keeps it across calls in r30, so the first loop copies the
+  node into r30 too. The unit now matches 20 of 20 and links as
+  `Matching`.
 - `game/Unk7F16D8D4.cpp` (NonMatching, 2/7 VERIFIED, 2 UNVERIFIED):
   `TUnk7F16DD94`, a frame round an axis (side, up, axis, origin), with
   `GetAngle` (atan2 of the up and side dot products, side computed first:

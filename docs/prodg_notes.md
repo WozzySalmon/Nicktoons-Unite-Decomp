@@ -1376,3 +1376,11 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   order:** `TVector4 v = GetTranslation();` (returns `const TVector4 &`) and
   `TVector4 v = m_vTranslation;` schedule the four word loads differently
   around a following `v.y += h;` (AShieldTimmy's slot 11).
+- **One variable reused by two loops gets one register for both:** a
+  pointer declared at function scope and assigned in two loops
+  (`AProjectile *p;` then `p = it; ++it; p->F();` and `p = list.Back();
+  ... calls ...`) lives across calls in the second loop, so the first loop
+  also keeps it in a callee-saved register (`mr r30, r3` at the loop top,
+  where `r3` held the comparison's load). A separate block-local pointer in
+  the first loop uses a scratch register and no copy (TUnk80195C20's
+  destructor).

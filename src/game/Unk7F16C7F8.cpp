@@ -50,15 +50,16 @@ TUnk80195C20::TUnk80195C20(const TINT *a_piCounts)
 
 TUnk80195C20::~TUnk80195C20()
 {
+    AProjectile *pProjectile;
     T2DList<AProjectile>::Iterator it = m_oActive.Begin();
     T2DList<AProjectile>::Iterator itEnd = m_oActive.End();
     while (it != itEnd) {
-        AProjectile *pProjectile = it;
-        it++;
+        pProjectile = it;
+        ++it;
         pProjectile->Unk06();
     }
     while (!m_oFinished.IsEmpty()) {
-        AProjectile *pProjectile = m_oFinished.Back();
+        pProjectile = m_oFinished.Back();
         pProjectile->Remove();
         m_aFree[pProjectile->m_iUnk38].PushBack(pProjectile);
         m_oFinished.PopBack();
