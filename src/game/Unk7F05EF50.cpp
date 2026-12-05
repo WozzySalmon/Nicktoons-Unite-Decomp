@@ -711,16 +711,12 @@ typedef TStack<TUnk7F062758 *, 5> OwnerStack;
 
 TUnk7F062634Pool lbl_80125800(-1);
 
+// The instances in the original's order.
 template<> void TUnk7F062634Pool::Push(TUnk7F062634Block *const &a_rItem)
 {
     m_iTop++;
     if (m_iTop <= 0x3FF)
         m_aItems[m_iTop] = a_rItem;
-}
-
-template<> TUnk7F062634Block *&TUnk7F062634Pool::Pop()
-{
-    return m_aItems[m_iTop--];
 }
 
 template<> TBOOL TUnk7F062634Pool::IsEmpty() const
@@ -733,9 +729,14 @@ template<> TUnk7F062634Block *&TUnk7F062634Pool::Top()
     return m_aItems[m_iTop];
 }
 
-template<> TBOOL TUnk7F062634Pool::IsFull() const
+template<> TUnk7F062634Block *&TUnk7F062634Pool::Pop()
 {
-    return m_iTop == 0x3FE;
+    return m_aItems[m_iTop--];
+}
+
+template<> TBOOL BlockStack::IsFull() const
+{
+    return m_iTop >= 0x7F;
 }
 
 template<> void BlockStack::Push(TUnk7F062634Block *const &a_rItem)
@@ -760,21 +761,11 @@ template<> TUnk7F062634Block *&BlockStack::Top()
     return m_aItems[m_iTop];
 }
 
-template<> TBOOL BlockStack::IsFull() const
-{
-    return m_iTop == 0x7E;
-}
-
 template<> void OwnerStack::Push(TUnk7F062758 *const &a_rItem)
 {
     m_iTop++;
     if (m_iTop <= 4)
         m_aItems[m_iTop] = a_rItem;
-}
-
-template<> TUnk7F062758 *&OwnerStack::Pop()
-{
-    return m_aItems[m_iTop--];
 }
 
 template<> TBOOL OwnerStack::IsEmpty() const
@@ -787,9 +778,14 @@ template<> TUnk7F062758 *&OwnerStack::Top()
     return m_aItems[m_iTop];
 }
 
+template<> TUnk7F062758 *&OwnerStack::Pop()
+{
+    return m_aItems[m_iTop--];
+}
+
 template<> TBOOL OwnerStack::IsFull() const
 {
-    return m_iTop == 3;
+    return m_iTop >= 4;
 }
 
 void Unk7F062634()
