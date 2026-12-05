@@ -14215,3 +14215,19 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   is 4 instructions off after storing m_fUnk64 before m_uiUnk58 (the other
   orders let the compiler share the m_uiUnk58 store with the other path).
 
+
+## Unk7F037D6C.cpp: the animated picture and the menu element base
+
+- `TUnk7F037D6C` (0xDC bytes, new header game/TUnk7F037D6C.h, base
+  `TUnk7F038B90`, replaces the stand-in in TUnk7F2132F0.h): an animated
+  picture cycling through a table of frames. All 10 functions verify.
+  `Unk11`/`Unk12` set the picture's colour to 0xFFFF8080 / white through
+  the inline `TUnkGUIElement::SetColour`.
+- The section goes after `TDEFINE_CLASS_EXTERN(ASoundManager ...)`: the
+  unit's static initialisers are named after the first global function of
+  the file (`_GLOBAL_.I.GetClass__C13ASoundManager`), so nothing may be
+  defined before `ASoundManager::GetClass`.
+- `TUnk7F038B90` (the menu element base) now verifies completely: `Unk14`
+  (flag bits 0x20 -> 2, 0x10 -> 1), the ring link `Unk7F038C40` (m_pUnk4C
+  and m_pUnk50 are now typed `TUnk7F038B90 *`), and `Unk16-18` (0, 0.0f,
+  0.0f; the two 0.0f constants stay separate).

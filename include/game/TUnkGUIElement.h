@@ -195,19 +195,22 @@ public:
     virtual void Unk13(TFLOAT a_fUnk);
     // Tells what a_puiFlags holds: 2 if bit 0x20 is set, 1 for 0x10, else 0
     // (fn_7F038C18).
-    virtual TINT Unk14(const TUINT32 *a_puiFlags) __asm__("fn_7F038C18");
+    virtual TINT Unk14(const TUINT32 *a_puiFlags);
     // Stores a_bEnabled at 0x54 (fn_7F038C5C); the text box also switches
     // its colour between 0x00FF00FF and the dimmer 0x007F00FF.
     virtual void SetEnabled(TBOOL a_bEnabled);
     // Return 0 and two constants of .rodata (lbl_800494C8, lbl_800494CC);
     // the menu entries return their size or margins.
-    virtual TINT Unk16() __asm__("fn_7F038C64");
-    virtual TFLOAT Unk17() __asm__("fn_7F038C6C");
-    virtual TFLOAT Unk18() __asm__("fn_7F038C78");
+    virtual TINT Unk16();
+    virtual TFLOAT Unk17();
+    virtual TFLOAT Unk18();
     virtual void Unk19(TFLOAT a_fWidth);
 
-    void *m_pUnk4C;    // 0x4C: the element itself at first
-    void *m_pUnk50;    // 0x50: the element itself at first
+    // Links the element into a_pOther's ring, after it.
+    void Unk7F038C40(TUnk7F038B90 *a_pOther);
+
+    TUnk7F038B90 *m_pUnk4C;  // 0x4C: the next in the ring (the element itself at first)
+    TUnk7F038B90 *m_pUnk50;  // 0x50: the previous one
     TBOOL m_bEnabled;  // 0x54: TTRUE at first
 };
 

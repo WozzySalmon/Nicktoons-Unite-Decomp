@@ -16,6 +16,7 @@
 #include "toshi/TUtil.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "game/TUnk8019570C.h"
+#include "game/TUnk7F037D6C.h"
 
 // FMOD and the OS, which this unit calls (their names are unknown).
 extern "C" {
@@ -35,6 +36,71 @@ void fn_7F2D7C44(TFLOAT);
 }
 
 TDEFINE_CLASS_EXTERN(ASoundManager, TTask, 0x10000, 16);
+
+// ---- TUnk7F037D6C: an animated picture ----
+
+TUnk7F037D6C::TUnk7F037D6C(TINT a_iNumFrames, TFLOAT a_fFrameTime)
+    : m_ppFrames(TNULL), m_iNumFrames(a_iNumFrames), m_iFrame(0), m_fFrameTime(a_fFrameTime),
+      m_fTimeLeft(a_fFrameTime)
+{
+    m_ppFrames = new TUnk7F2AECAC *[a_iNumFrames];
+}
+
+TUnk7F037D6C::~TUnk7F037D6C()
+{
+    if (m_ppFrames)
+        delete[] m_ppFrames;
+}
+
+void TUnk7F037D6C::Unk7F037E50(TFLOAT a_fWidth, TFLOAT a_fHeight)
+{
+    m_oPicture.Unk7F2AE640(a_fWidth, a_fHeight);
+}
+
+void TUnk7F037D6C::Unk7F037E74(TINT a_iIndex, TUnk7F2AECAC *a_pEntry)
+{
+    if (a_iIndex == 0)
+        m_oPicture.Unk7F2AE710(a_pEntry);
+    m_ppFrames[a_iIndex] = a_pEntry;
+}
+
+void TUnk7F037D6C::Unk11()
+{
+    m_oPicture.SetColour(0xFFFF8080);
+}
+
+void TUnk7F037D6C::Unk12()
+{
+    m_oPicture.SetColour(0xFFFFFFFF);
+}
+
+void TUnk7F037D6C::Render()
+{
+    m_oPicture.Render();
+    TUnkGUIElement::Render();
+}
+
+void TUnk7F037D6C::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+{
+    m_oPicture.GetDimensions(a_rfWidth, a_rfHeight);
+}
+
+void TUnk7F037D6C::Unk13(TFLOAT a_fDeltaTime)
+{
+    m_fTimeLeft -= a_fDeltaTime;
+    if (!(m_fTimeLeft > 0.0f)) {
+        m_fTimeLeft = m_fFrameTime;
+        m_oPicture.Unk7F2AE710(m_ppFrames[m_iFrame++]);
+        if (m_iFrame >= m_iNumFrames)
+            m_iFrame = 0;
+    }
+}
+
+void TUnk7F037D6C::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
+{
+    TUnkGUIElement::SetDimensions(a_fWidth, a_fHeight);
+    m_oPicture.SetDimensions(a_fWidth, a_fHeight);
+}
 
 // Plays front-end sound a_iSound at full volume.
 TINT ASoundManager::Unk7F03CBE8(TINT a_iSound)
@@ -719,9 +785,42 @@ TUnk7F038B90::~TUnk7F038B90() {}
 void TUnk7F038B90::Unk11() {}
 void TUnk7F038B90::Unk12() {}
 void TUnk7F038B90::Unk13(TFLOAT a_fUnk) {}
+TINT TUnk7F038B90::Unk14(const TUINT32 *a_puiFlags)
+{
+    TUINT32 uiFlags = *a_puiFlags;
+    if (uiFlags & 0x20)
+        return 2;
+    if (uiFlags & 0x10)
+        return 1;
+    return 0;
+}
+
+void TUnk7F038B90::Unk7F038C40(TUnk7F038B90 *a_pOther)
+{
+    m_pUnk50 = a_pOther;
+    m_pUnk4C = a_pOther->m_pUnk4C;
+    a_pOther->m_pUnk4C = this;
+    m_pUnk4C->m_pUnk50 = this;
+}
+
 void TUnk7F038B90::SetEnabled(TBOOL a_bEnabled)
 {
     m_bEnabled = a_bEnabled;
+}
+
+TINT TUnk7F038B90::Unk16()
+{
+    return 0;
+}
+
+TFLOAT TUnk7F038B90::Unk17()
+{
+    return 0.0f;
+}
+
+TFLOAT TUnk7F038B90::Unk18()
+{
+    return 0.0f;
 }
 void TUnk7F038B90::Unk19(TFLOAT a_fWidth) {}
 

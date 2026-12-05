@@ -5,22 +5,9 @@
 #include "game/TUnk7F2AE940.h"
 #include "game/TUnk801956C0.h"
 #include "game/TUnk7F21171C.h"
+#include "game/TUnk7F037D6C.h"
 
 class TUnk7F2AE5C0;
-
-// A frame of three pieces (0xDC bytes, constructor fn_7F037D6C).
-class TUnk7F037D6C : public TUnkGUIElement {
-public:
-    TUnk7F037D6C(TINT a_iPieces, TFLOAT a_fUnk) __asm__("fn_7F037D6C");
-    void Unk7F037E50(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F037E50");
-    // Sets piece a_iIndex from a material.
-    void Unk7F037E74(TINT a_iIndex, void *a_pEntry) __asm__("fn_7F037E74");
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13(TFLOAT a_fUnk);
-
-    TUINT8 m_aUnk4C[0xDC - 0x4C];
-};
 
 // Three menu entries whose small functions are written (code in
 // game/Unk7F202744.cpp); only the members those functions use are declared.
