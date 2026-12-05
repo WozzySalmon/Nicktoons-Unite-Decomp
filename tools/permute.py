@@ -24,8 +24,12 @@ instruction matches; `judge` then puts each try's code back into a copy of the
 source file and runs `fncmp --sweep` on them, which also checks call and data
 targets. Only fncmp's VERIFIED counts.
 
-Functions the C parser can't read (templates, `new`, references or `::` in the
-body, function-style casts) are refused at `setup`.
+A qualified name in the body (`ANTWorldEntity::Unk5(...)`, `TMath::PI`) reaches
+the permuter as one identifier (`ANTWorldEntity__nuq__Unk5`) and is turned back
+before each compile; `delete X;` goes through as `__nudelete__(X);` the same way,
+and `static_cast<T *>(x)` becomes a C cast (same code). Functions the C parser
+still can't read (templates, `new`, references, other C++ casts, a qualified type
+in a declaration) are refused at `setup`.
 
 Usage:
   tools/permute.py setup SRC SYMBOL TARGET        make build/permuter/TARGET/
@@ -57,6 +61,8 @@ PERMUTER_PY = PERMUTER / ".venv/bin/python"
 WORK = ROOT / "build/permuter"
 BIN = ROOT / "build/binutils"
 FN = "PERMUTED_FN"
+QUAL = "__nuq__"  # stands for `::` inside an identifier the C parser reads
+DELETE = "__nudelete__"  # `delete X;` reaches the C parser as `__nudelete__(X);`
 TOP = 8  # best tries judged
 
 C_KEYWORDS = {
@@ -202,6 +208,16 @@ def c_header(header, qname):
     return f"{ret} {FN}({', '.join(cparams) or 'void'})"
 
 
+def from_c(text):
+    """Undo setup's stand-ins for C++ the C parser can't read."""
+    text = text.replace(QUAL, "::")
+    while (i := text.find(DELETE + "(")) >= 0:
+        open_i = i + len(DELETE)
+        close_i = matching(text, open_i, "(", ")") - 1
+        text = text[:i] + "delete " + text[open_i + 1 : close_i] + text[close_i + 1 :]
+    return text
+
+
 def balance_comment_free(text):
     """TEXT with `#pragma` lines added so its parentheses balance outside string
     literals, which the permuter's PERM_IGNORE( ... ) needs. ProDG ignores them."""
@@ -262,6 +278,12 @@ def setup(src, symbol, target):
         sys.exit(f"permute.py: {found}")
     start, brace, end = found
     header, body = text[start:brace], text[brace:end]
+    if QUAL in text or DELETE in text:
+        sys.exit(f"permute.py: {src} already holds the text {QUAL} or {DELETE}")
+    body = re.sub(r"\b(\w+)::(?=\w)", rf"\1{QUAL}", body)
+    body = re.sub(r"\bdelete\s+([^;]+);", rf"{DELETE}(\1);", body)
+    # static_cast<T>(x) and a C cast give the same code; a match is rewritten by hand anyway.
+    body = re.sub(r"\bstatic_cast<([\w\s*]+)>\(", r"(\1)(", body)
     if re.search(r"\bnew\b|\bdelete\b|::|<\w|\bstatic_cast\b|\breinterpret_cast\b", body):
         sys.exit(f"permute.py: {qname}'s body is C++ the C parser can't read (new/delete, ::, templates, casts)")
     (d / "header.txt").write_text(header.rstrip() + "\n")
@@ -340,7 +362,7 @@ def compile_try(d, c_file, out):
     cc_dir = Path(flags[0])
     sep = flags.index("--")
     cc1_flags, as_flags = flags[1:sep], flags[sep + 1 :]
-    text = Path(c_file).read_text()
+    text = from_c(Path(c_file).read_text())
     text, n = re.subn(rf"(?m)^[^\n]*\b{FN}\s*\([^\n]*\n", lambda _: header, text, count=1)
     if not n:
         sys.exit(f"permute.py: no {FN} line in {c_file}")
@@ -380,7 +402,7 @@ def body_of(source_c):
     if not m:
         return None
     brace = text.index("{", m.end())
-    return text[brace : matching(text, brace, "{", "}")]
+    return from_c(text[brace : matching(text, brace, "{", "}")])
 
 
 def judge(src, symbol, target, quiet=False):
