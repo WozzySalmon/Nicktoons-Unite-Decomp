@@ -19,6 +19,8 @@ public:
 
     // As in OpenBarnyard: the arguments are taken by value, so they are
     // copied before Malloc is called. A unit that uses New includes <new>.
+    template <class T>
+    T *New() { return new (Malloc(sizeof(T))) T(); }
     template <class T, class A>
     T *New(A a_Arg) { return new (Malloc(sizeof(T))) T(a_Arg); }
     template <class T, class A1, class A2, class A3>

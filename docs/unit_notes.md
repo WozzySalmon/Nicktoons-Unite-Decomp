@@ -14315,3 +14315,17 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   0x30-byte `ASoundSample`s: bank, index); its `Size` (`fn_7F041D04`) and
   `Clear` (`fn_7F0061BC`, in AApplication) are template copies with an
   unknown element type name, so they keep their labels.
+- Sound manager voices (second batch): `Unk7F03CFA8` (adds an end-of-sound
+  callback: `ASoundCallback`, 0x10 bytes, from `T2DynamicObjectPool<
+  ASoundCallback>` at 0x6C through the new `T2Allocator::New<T>()`, pushed
+  on one of the voice's two lists at 0x60), `Unk7F03D1EC` (stops every
+  voice), `Unk7F03D0A0` (stop with a fade), `Unk7F03D31C` (volume over
+  time; `TMath::Max(0.0f, v)` then `if (!(v <= 1.0f)) v = 1.0f;`) and
+  `Unk7F03D790` (pitch over time) verify, with the template copies
+  `T2DList<ASoundCallback>::PushBack` and `T2DList<ASoundVoicePart>::Begin/
+  End/Size`. The voice's list at 0x4C holds `ASoundVoicePart`s (channel,
+  sample, then the volume and frequency kept until the channel starts); a
+  sample has its volume at 0x8 and frequency at 0x20. Arrays (voices,
+  groups, a voice's callback lists) are all indexed through pointer locals.
+  `fn_7F03E650` and `fn_7F03E728` take the time as their second argument
+  (the float's place changes the argument order).

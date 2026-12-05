@@ -28,6 +28,7 @@
 #include "game/ASpriteShader.h"
 #include "game/AGUIDisplayContext.h"
 #include "game/TUnk7F20EFA4.h"
+#include "toshi/TMath.h"
 #include "game/TUnk7F2AE5C0.h"
 
 // FMOD and the OS, which this unit calls (their names are unknown).
@@ -159,6 +160,108 @@ void ASoundManager::Unk7F03CB70(TINT a_iSound, TINT a_iVoice)
         m_oUnkA8E18.Push(a_iSound);
         ASoundDef *pSounds = m_aSounds;
         pSounds[a_iSound].m_oSamples.Clear();
+    }
+}
+
+void ASoundManager::Unk7F03CFA8(TINT a_iSound, TINT a_iFlag, void (*a_pCallback)(void *, TINT, void *), void *a_pData)
+{
+    if (a_iSound == -1)
+        return;
+    ASoundVoice *pVoices = m_aVoices;
+    ASoundVoice *pVoice = &pVoices[a_iSound];
+    if (pVoice->m_fUnk14 <= 0.0f)
+        return;
+    if (!m_oCallbackPool.CanAllocate(sizeof(ASoundCallback)))
+        return;
+    ASoundCallback *pCallback = m_oCallbackPool.New<ASoundCallback>();
+    pCallback->m_pfnCallback = a_pCallback;
+    pCallback->m_pData = a_pData;
+    T2DList<ASoundCallback> *pLists = pVoice->m_aCallbacks;
+    pLists[a_iFlag].PushBack(pCallback);
+}
+
+extern "C" TBOOL fn_7F2D8F24(TINT);
+
+void ASoundManager::Unk7F03D1EC()
+{
+    ASoundVoice *pVoices = m_aVoices;
+    for (TINT i = 0; i < 128; i++) {
+        ASoundVoice *pVoice = &pVoices[i];
+        if (pVoice->m_fUnk14 <= 0.0f)
+            continue;
+        for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
+            if (it->m_iChannel != -1)
+                fn_7F2D8F24(it->m_iChannel);
+            it->m_pSample->m_pBank->Release(it->m_pSample->m_iIndex);
+        }
+        pVoice->Unk7F03FFC8();
+    }
+}
+
+void ASoundManager::Unk7F03D0A0(TINT a_iSound, TFLOAT a_fTime)
+{
+    if (a_iSound == -1)
+        return;
+    ASoundVoice *pVoices = m_aVoices;
+    ASoundVoice *pVoice = &pVoices[a_iSound];
+    if (pVoice->m_fUnk14 <= 0.0f)
+        return;
+    if (pVoice->m_oParts.Size() == 0 && a_fTime == 0.0f) {
+        pVoice->Unk7F03FFC8();
+        return;
+    }
+    for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
+        if (it->m_iChannel != -1) {
+            if (pVoice->m_pSound->m_uiFlags & 0x10)
+                Unk7F0401BC(pVoice, 1);
+            else
+                Unk7F0401BC(pVoice, 0);
+            Unk7F03E650(2, a_fTime, pVoice, it->m_pSample, it, 0, -1);
+        }
+    }
+}
+
+void ASoundManager::Unk7F03D31C(TINT a_iSound, TFLOAT a_fVolume, TFLOAT a_fTime)
+{
+    if (a_iSound == -1)
+        return;
+    a_fVolume = TMath::Max(0.0f, a_fVolume);
+    ASoundVoice *pVoices = m_aVoices;
+    ASoundVoice *pVoice = &pVoices[a_iSound];
+    ASoundDef *pSound = pVoice->m_pSound;
+    if (pVoice->m_fUnk14 <= 0.0f)
+        return;
+    if (!(a_fVolume <= 1.0f))
+        a_fVolume = 1.0f;
+    pVoice->m_fVolume = a_fVolume;
+    for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
+        ASoundGroup *pGroups = m_aGroups;
+        TFLOAT fVolume = it->m_pSample->m_fVolume * pGroups[pSound->m_iGroup].m_fVolume;
+        if (it->m_iChannel != -1)
+            Unk7F03E728(3, a_fTime, pVoice, fVolume, it->m_pSample, it, 0, -1);
+        else
+            it->m_fVolume = fVolume;
+        if (pSound->m_uiFlags & 0x10)
+            Unk7F0402B8(pVoice, 1, fVolume);
+    }
+}
+
+void ASoundManager::Unk7F03D790(TINT a_iSound, TFLOAT a_fPitch, TFLOAT a_fTime)
+{
+    if (a_iSound == -1)
+        return;
+    ASoundVoice *pVoices = m_aVoices;
+    ASoundVoice *pVoice = &pVoices[a_iSound];
+    if (pVoice->m_fUnk14 <= 0.0f)
+        return;
+    if (pVoice->m_fPitch == a_fPitch)
+        return;
+    pVoice->m_fPitch = a_fPitch;
+    for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
+        if (it->m_iChannel != -1)
+            Unk7F03E728(4, a_fTime, pVoice, 1.0f, it->m_pSample, it, 0, -1);
+        else
+            it->m_iFrequency = it->m_pSample->m_iFrequency * a_fPitch;
     }
 }
 

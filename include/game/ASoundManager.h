@@ -11,6 +11,7 @@
 #include "toshi/TVector3.h"
 #include "toshi/TVector4.h"
 #include "toshi/T2DynamicVector.h"
+#include "toshi/T2ObjectPool.h"
 
 // Four words the sound functions pass by value (fn_7F03CC28, fn_7F03CC8C):
 // the first is unused, the other three go to the sound's extra fields.
@@ -52,7 +53,10 @@ class ASoundBank;
 struct ASoundSample {
     ASoundBank *m_pBank;    // 0x0
     TINT m_iIndex;          // 0x4
-    TUINT8 m_aUnk08[0x28];  // 0x8
+    TFLOAT m_fVolume;       // 0x8
+    TUINT8 m_aUnk0C[0x14];  // 0xC
+    TINT m_iFrequency;      // 0x20
+    TUINT8 m_aUnk24[0xC];   // 0x24
 };
 
 // A sound's samples: a dynamic vector without the virtual destructor (0x14
@@ -104,6 +108,25 @@ struct ASoundGroup {
     T2GenericDList::Node m_oVoices; // 0x14, its playing voices
 };
 
+// A function a voice calls when its sound ends, with the voice's handle and
+// m_pData (0x10 bytes, from the manager's pool at 0x6C).
+struct ASoundCallback : public T2DList<ASoundCallback>::Node {
+    ASoundCallback() : m_pfnCallback(TNULL), m_pData(TNULL) {}
+
+    void (*m_pfnCallback)(void *, TINT, void *); // 0x8
+    void *m_pData;                               // 0xC
+};
+
+// One sample a voice plays: its FMOD channel (-1: none) and the sample
+// (0x10 bytes).
+struct ASoundVoicePart : public T2DList<ASoundVoicePart>::Node {
+    TINT m_iChannel;         // 0x8
+    ASoundSample *m_pSample; // 0xC
+    TINT m_iUnk10;           // 0x10
+    TFLOAT m_fVolume;        // 0x14: kept until the channel starts
+    TINT m_iFrequency;       // 0x18: the same
+};
+
 // A playing voice (0x360 bytes, 128 of them in the manager).
 struct ASoundVoice {
     void Unk7F03FFC8() __asm__("fn_7F03FFC8");
@@ -121,8 +144,10 @@ struct ASoundVoice {
     TFLOAT m_fVolume;             // 0x40
     TFLOAT m_fPitch;              // 0x44
     TINT m_iUnk48;                // 0x48
-    T2GenericDList::Node m_oUnk4C; // 0x4C, the sounds it plays
-    TUINT8 m_aUnk54[0x360 - 0x54];
+    T2DList<ASoundVoicePart> m_oParts; // 0x4C, the samples it plays
+    TUINT8 m_aUnk54[0xC];         // 0x54
+    T2DList<ASoundCallback> m_aCallbacks[2]; // 0x60
+    TUINT8 m_aUnk70[0x360 - 0x70];
 };
 
 // The sound manager (game/Unk7F037D6C.cpp), a task of 0xAAF5C bytes. Its
@@ -187,12 +212,14 @@ public:
     // its voice (a_iVoice, -1: none), gives its index back and clears its
     // samples.
     void Unk7F03CB70(TINT a_iSound, TINT a_iVoice);
+    // Stops every voice that is playing, releasing its samples.
+    void Unk7F03D1EC();
     TINT Unk7F03E3D0(TINT a_iSound);
     // Called by the sound loader for a bank whose sounds did not load.
     void Unk7F03E3F4(class ASoundBank *a_pBank) __asm__("fn_7F03E3F4");
     // Sets the function that is called with a playing sound's handle and a_pData
     // when the sound ends.
-    void Unk7F03CFA8(TINT a_iSound, TINT a_iFlag, void (*a_pCallback)(void *, TINT, void *), void *a_pData) __asm__("fn_7F03CFA8");
+    void Unk7F03CFA8(TINT a_iSound, TINT a_iFlag, void (*a_pCallback)(void *, TINT, void *), void *a_pData);
     TINT Unk7F03E370(TINT a_iSound);
     // Adds/removes a named sound category (called with "InGame" and
     // "Music" by the weapon-upgrade state).
@@ -211,9 +238,18 @@ public:
     TINT Unk7F03CC28(TINT a_iSound, TSoundExtra a_oExtra);
     TINT Unk7F03CC8C(TINT a_iSound, TINT a_i0, TSoundExtra a_oExtra, TFLOAT a_fVolume, TFLOAT a_fPitch);
     TBOOL Unk7F03E3B8();
-    void Unk7F03D31C(TINT a_iSound, TFLOAT a_fVolume, TFLOAT a_fTime) __asm__("fn_7F03D31C");
-    void Unk7F03D790(TINT a_iSound, TFLOAT a_fPitch, TFLOAT a_fTime) __asm__("fn_7F03D790");
-    void Unk7F03D0A0(TINT a_iSound, TFLOAT a_fTime) __asm__("fn_7F03D0A0");
+    // Sets sound a_iSound's volume (0 to 1) over a_fTime seconds.
+    void Unk7F03D31C(TINT a_iSound, TFLOAT a_fVolume, TFLOAT a_fTime);
+    void Unk7F03E728(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, TFLOAT a_fValue, ASoundSample *a_pSample,
+                     ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F03E728");
+    void Unk7F0402B8(ASoundVoice *a_pVoice, TINT a_iUnk, TFLOAT a_fVolume) __asm__("fn_7F0402B8");
+    // Sets sound a_iSound's pitch over a_fTime seconds.
+    void Unk7F03D790(TINT a_iSound, TFLOAT a_fPitch, TFLOAT a_fTime);
+    // Stops sound a_iSound, fading it out over a_fTime seconds.
+    void Unk7F03D0A0(TINT a_iSound, TFLOAT a_fTime);
+    void Unk7F0401BC(ASoundVoice *a_pVoice, TINT a_iUnk) __asm__("fn_7F0401BC");
+    void Unk7F03E650(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample, ASoundVoicePart *a_pPart,
+                     TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F03E650");
 
     // sdata2 constant used by the sequence sound restart; another unit owns it.
     static const TFLOAT ms_fVolume3 __asm__("lbl_80197C6C");
@@ -221,7 +257,8 @@ public:
     static TINT ms_iUnk80195738 __asm__("lbl_80195738");
 
     TUINT32 m_uiUnk20;                  // 0x20, the singleton base's slot
-    TUINT8 m_aPools[0x60];              // 0x24, four object pools of 0x18 bytes
+    TUINT8 m_aPools[0x48];              // 0x24, three more object pools of 0x18 bytes
+    T2DynamicObjectPool<ASoundCallback> m_oCallbackPool; // 0x6C
     NameMap m_oNameMap;                 // 0x84, sound name to sound index
     NameMap m_oGroupMap;                // 0x9C, group name to group index
     ASoundDef m_aSounds[0x2B3];         // 0xB4
