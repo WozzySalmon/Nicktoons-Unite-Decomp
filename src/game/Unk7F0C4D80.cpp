@@ -118,7 +118,8 @@ TBOOL TUnk7F0C4D80::Select(TINT a_iKind, TINT a_iSide)
                 TUnk7F0C4D80Anims *pAnims = pSet->m_ppAnims[i];
                 TBOOL bAll = TTRUE;
                 for (TINT j = 0; j < pAnims->m_iCount; j++) {
-                    if (!pAnim->Unk7F020C54(pAnims->m_ppNames[j]->m_oString))
+                    TPString8Static **ppName = &pAnims->m_ppNames[j];
+                    if (!pAnim->Unk7F020C54((*ppName)->m_oString))
                         bAll = TFALSE;
                 }
                 if (bAll == TTRUE && iFound == -1)

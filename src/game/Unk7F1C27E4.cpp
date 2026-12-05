@@ -331,7 +331,8 @@ void TUnk80195D14::Unk7F1C60F4(TINT a_iValue)
 {
     if (a_iValue != 5) {
         TINT *pControllers = m_aiControllers;
-        pControllers[a_iValue] = 0;
+        TINT *p = &pControllers[a_iValue];
+        *p = 0;
     }
 }
 
@@ -386,7 +387,8 @@ void TUnk80195D14::Unk7F1C6AD0(TINT a_iSlot)
 {
     if (a_iSlot != 4) {
         TINT *pSlots = m_aiUnk2A0;
-        pSlots[a_iSlot] = 0;
+        TINT *p = &pSlots[a_iSlot];
+        *p = 0;
     }
 }
 
@@ -432,7 +434,8 @@ void TUnk80195D1C::Unk7F1C779C(TINT a_iIndex, TINT a_iAmount)
 TINT TUnk80195D1C::Unk7F1C77F8(TINT a_iIndex)
 {
     TINT *pCounts = m_aiOld;
-    return pCounts[a_iIndex];
+    TINT *p = &pCounts[a_iIndex];
+    return *p;
 }
 
 void TUnk80195D1C::Unk7F1C7934()
@@ -455,8 +458,7 @@ TBOOL TUnk80195D14::Unk7F1C708C(TINT a_iController, TINT a_iUnk3A0)
 {
     if (a_iController == 5 || a_iUnk3A0 == 5)
         return TFALSE;
-    APlayerEntity **ppPlayers = m_apPlayers.GetArray();
-    return ppPlayers[a_iController]->m_iUnk3A0 == a_iUnk3A0;
+    return m_apPlayers[a_iController]->m_iUnk3A0 == a_iUnk3A0;
 }
 
 void TUnk80195D14::Unk7F1C70C4()
@@ -492,7 +494,10 @@ APlayerEntity *TUnk80195D14::Unk7F1C73CC()
 
 TINT TUnk80195D14::Unk7F1C7440(TINT a_iCharacter)
 {
-    return m_piUnk30C[a_iCharacter];
+    // The element's address first (as an inline accessor returning a
+    // reference would): the indexed load then takes the base first.
+    TINT *p = &m_piUnk30C[a_iCharacter];
+    return *p;
 }
 
 void TUnk80195D14::Unk7F1C7650()

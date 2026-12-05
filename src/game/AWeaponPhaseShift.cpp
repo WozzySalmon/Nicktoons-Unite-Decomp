@@ -526,9 +526,9 @@ void TUnk80195C40::Unk7F194F78(TINT a_iWeapon, TINT a_iGroup, TINT a_iValue)
 TINT TUnk80195C40::Unk7F194FCC(TINT a_iPlayer)
 {
     TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
-    TINT *pWeapon = &m_oUnk4.m_aiUnk278[1];
-    TINT iWeapon = pWeapon[a_iPlayer];
-    return p[Unk7F19C7C0(iWeapon)].m_iUnk14;
+    TINT *pWeapons = m_oUnk4.m_aiUnk278;
+    TINT *pWeapon = &pWeapons[a_iPlayer];
+    return p[Unk7F19C7C0(*pWeapon)].m_iUnk14;
 }
 
 TUnk7F1948BC *TUnk80195C40::Unk7F19501C(TINT a_iPlayer)
@@ -549,67 +549,58 @@ TUnk7F1948BC *TUnk80195C40::Unk7F19501C(TINT a_iPlayer)
 TINT TUnk80195C40::Unk7F195064(TINT a_iPlayer, TINT a_iGroup)
 {
     TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
-    TINT i = a_iGroup + 1;
-    if (i <= 3) {
-        while (i <= 3) {
-            if (p[i].m_iUnk0 == 1 && p[i].m_iUnk20 == 1)
-                break;
-            i++;
-        }
-        if (i > 3)
-            i = 0;
-    } else
-        i = 0;
-    while (i <= 3) {
+    TINT i;
+    for (i = a_iGroup + 1; i <= 3; i++) {
         if (p[i].m_iUnk0 == 1 && p[i].m_iUnk20 == 1)
             break;
-        i++;
+    }
+    if (i > 3)
+        i = 0;
+    for (; i <= 3; i++) {
+        if (p[i].m_iUnk0 == 1 && p[i].m_iUnk20 == 1)
+            break;
     }
     return i;
 }
 
 TINT TUnk80195C40::Unk7F195104(TINT a_iPlayer, TINT a_iGroup)
 {
-    TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
     TINT i = a_iGroup - 1;
-    while (i >= 0) {
+    TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
+    for (; i >= 0; i--) {
         if (p[i].m_iUnk0 == 1 && p[i].m_iUnk20 == 1)
             break;
-        i--;
     }
     if (i < 0)
         i = 3;
-    while (i >= 0) {
+    for (; i >= 0; i--) {
         if (p[i].m_iUnk0 == 1 && p[i].m_iUnk20 == 1)
             break;
-        i--;
     }
     return i;
 }
 
 void TUnk80195C40::Unk7F19519C(TINT a_iPlayer)
 {
-    TINT *p = &((TINT *)m_oUnk4.m_aiUnk278)[a_iPlayer];
-    TINT iGroup = Unk7F19C7C0(*p);
-    TINT iFound = Unk7F195064(a_iPlayer, iGroup);
-    TINT iResult = Unk7F1962EC(a_iPlayer, iFound);
-    *p = iResult;
+    TINT *pWeapons = m_oUnk4.m_aiUnk278;
+    TINT *p = &pWeapons[a_iPlayer];
+    *p = Unk7F1962EC(a_iPlayer, Unk7F195064(a_iPlayer, Unk7F19C7C0(*p)));
     Unk7F1966F4();
 }
 
 void TUnk80195C40::Unk7F195204(TINT a_iPlayer)
 {
-    TINT *p = &((TINT *)m_oUnk4.m_aiUnk278)[a_iPlayer];
-    TINT iWeapon = *p;
-    *p = Unk7F1962EC(a_iPlayer, Unk7F195104(a_iPlayer, Unk7F19C7C0(iWeapon)));
+    TINT *pWeapons = m_oUnk4.m_aiUnk278;
+    TINT *p = &pWeapons[a_iPlayer];
+    *p = Unk7F1962EC(a_iPlayer, Unk7F195104(a_iPlayer, Unk7F19C7C0(*p)));
     Unk7F1966F4();
 }
 
 void TUnk80195C40::Unk7F19526C(TINT a_iPlayer)
 {
-    TINT iValue = Unk7F196394(a_iPlayer, 0);
-    TINT *pWeapon = &m_oUnk4.m_aiUnk278[1];
-    pWeapon[a_iPlayer] = iValue;
+    TINT *pWeapons = m_oUnk4.m_aiUnk278;
+    TINT *pWeapon = &pWeapons[a_iPlayer];
+    *pWeapon = Unk7F196394(a_iPlayer, 0);
     Unk7F1966F4();
 }
 

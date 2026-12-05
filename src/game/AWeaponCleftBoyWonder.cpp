@@ -32,7 +32,7 @@ extern TPString8 lbl_80197284 __asm__("lbl_80197284"); // "timmychin"
 extern TPString8 lbl_80197100 __asm__("lbl_80197100"); // "jump_slam_cleft"
 extern TPString8 lbl_80196F48 __asm__("lbl_80196F48");
 
-TDEFINE_CLASS(AWeaponCleftBoyWonder, ATimmyWeapon, 0x10000, 4);
+TDEFINE_CLASS(AWeaponCleftBoyWonder, AWeapon, 0x10000, 4);
 
 // Timmy's attack animations, in the order the static initialiser builds them.
 static TPString8Static s_strSlamFire = "slam_FIRE";

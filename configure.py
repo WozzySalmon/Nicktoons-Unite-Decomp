@@ -821,7 +821,7 @@ config.libs = [
             Object(Matching, "game/AGoddardISDBehaviour.cpp"),
             Object(NonMatching, "game/Unk7F1CAEC0.cpp"),
             Object(NonMatching, "game/Unk7F1D0750.cpp"),
-            Object(NonMatching, "game/Unk7F1D3A94.cpp"),
+            Object(Matching, "game/Unk7F1D3A94.cpp"),
             Object(NonMatching, "game/Unk7F1D41B4.cpp"),
             Object(NonMatching, "game/Unk7F1D9410.cpp"),
             Object(NonMatching, "game/AWeaponUpgradeInfoState.cpp"),

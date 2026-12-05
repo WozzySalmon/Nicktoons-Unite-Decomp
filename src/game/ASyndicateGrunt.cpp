@@ -218,9 +218,8 @@ TINT Unk7F0C8F38(TUnk7F0C8CD0 *a_pThis)
         ++a_pThis->m_iUnk58;
     TINT i = a_pThis->m_iUnk58;
     if (a_pThis->m_aiFlags[i] == 1) {
-        void **pProps = a_pThis->m_apProps;
         a_pThis->m_aiFlags[i] = 0;
-        return (TINT)pProps[a_pThis->m_iUnk58];
+        return (TINT)a_pThis->m_apProps[a_pThis->m_iUnk58];
     }
     return 0;
 }

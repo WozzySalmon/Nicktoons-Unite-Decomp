@@ -1457,7 +1457,8 @@ TUnk7F203B2C::~TUnk7F203B2C()
 void TUnk7F203B2C::Tick(TFLOAT a_fDeltaTime)
 {
     TUnkGUIElement::Tick(a_fDeltaTime);
-    m_pText->m_iUnk3C = m_iUnk3C;
+    TINT iValue = m_iUnk3C;
+    m_pText->m_iUnk3C = iValue;
 }
 
 void TUnk7F203B2C::Unk7F203D2C()

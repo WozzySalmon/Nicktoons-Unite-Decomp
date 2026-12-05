@@ -129,7 +129,7 @@ void TUnk7F01CC28::OnDetach()
 
 TBOOL TUnk7F01CC28::Show()
 {
-    m_oListener.Connect(&TUnk801956D8::ms_pSingleton->m_pUnk4->m_oUnkC0, this, (TGenericListener::t_Callback)&TUnk7F01CC28::Unk7F01D084, 0);
+    m_oListener.Connect(&TUnk801956D8::ms_pSingleton->m_pUnk4->m_oUnkC0, this, (TGenericListener::t_Callback)&TUnk7F01CC28::Unk7F01D064, 0);
     for (TINT i = 0; i < 6; i++)
         m_apElements[i]->m_uiFlags |= 1;
     m_pElement->m_uiFlags |= 1;
@@ -402,7 +402,7 @@ void TUnk7F01D5E0::OnDetach()
 
 TBOOL TUnk7F01D5E0::Show()
 {
-    m_oListener.Connect(&TUnk801956D8::ms_pSingleton->m_pUnk4->m_oUnkC0, this, (TGenericListener::t_Callback)&TUnk7F01D5E0::Unk7F01D928, 0);
+    m_oListener.Connect(&TUnk801956D8::ms_pSingleton->m_pUnk4->m_oUnkC0, this, (TGenericListener::t_Callback)&TUnk7F01D5E0::Unk7F01D908, 0);
     m_pElement->m_uiFlags |= 1;
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;
@@ -759,8 +759,8 @@ void TUnk7F01DBCC::Unk7F01DFF4(TINT a_iUnk)
 
 void TUnk7F01DBCC::Unk7F01E048(TINT a_iUnk, TFLOAT a_fUnk)
 {
+    m_iUnk18 = a_iUnk;
     m_fUnk1C = a_fUnk;
-    m_iUnk24 = a_iUnk;
 }
 
 void TUnk7F01DBCC::Unk7F01E054(TFLOAT a_fDeltaTime)

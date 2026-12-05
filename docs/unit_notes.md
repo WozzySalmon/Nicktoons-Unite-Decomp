@@ -13906,6 +13906,26 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - game/AFleabotBoss.cpp `Unk7F08467C__12AFleabotBossP14ANTWorldEntityPv`:
   matches when the 1 stored to `m_iUnk414` comes from a `char` local set
   before the `if` (the original loads the 1 early).
-- game/ACamera.cpp `Unk7F01E048__12TUnk7F01DBCCif`: not a permuter case;
-  the original stores the int at 0x18, the source at 0x24 (`m_iUnk24`): the
-  wrong member.
+- game/ACamera.cpp `Unk7F01E048__12TUnk7F01DBCCif`: fixed (it sets
+  `m_iUnk18`, not `m_iUnk24`). The two camera `Show`s connect the wrappers
+  `Unk7F01D064`/`Unk7F01D908` (static) as the listener callback, not the
+  functions they call.
+
+## Near-miss pass findings (2026-12-05, second round)
+
+- game/AWeaponCleftBoyWonder.cpp: the C++ class derives from ATimmyWeapon,
+  but its `TDEFINE_CLASS` names `AWeapon` as the TClass parent (the static
+  initialiser passes `_7AWeapon.ms_oClass`).
+- game/ACrockerBehaviour.cpp `Unk7F111BB4`: a waypoint within 10 units of
+  the camera still counts as a try (the old `continue` skipped `iTry++`).
+- game/ADoomsdayTrooper.cpp `Unk7F07FAB0`: returns `m_fUnk44C` when it
+  isn't 0.5 (instructions match; the unit's `.rodata` doesn't yet).
+- game/APopper.cpp: the motor calls go through `this`, not an
+  `ANTWorldEntity *` local; `Unk7F080490` still differs by one register
+  base in its first branch.
+- Not matched, tried: PPropertyWriter `Put(char, int)` (the original tests
+  the count before the loop with a jump, like an unsigned counter, but
+  compares signed); APickup2 `Unk7F142384` and TInputGCDeviceController
+  `Initialise` (store order: no statement order matches); TUnk801956A0
+  `Unk7F027F20`/`Unk7F027F50`; AAINetwork `GetClosestNode` (the loop index
+  starts from the register holding 0).

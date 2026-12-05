@@ -762,6 +762,12 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   (an inline returning 5) keeps `cmpwi 5; bge`; a literal `4 >= i` style
   compare gives `cmpwi 4; bgt`. GCC 2.95 inlines at the RTL level, after the
   tree folding that would rewrite the constant.
+- **Indexed-access operand order:** `p[i]` through a pointer local gives
+  `lwzx rD,rIdx,rBase`; a member array indexed directly, an inline
+  `T &operator[]`, or `T *pElem = &p[i]; *pElem` gives `lwzx rD,rBase,rIdx`;
+  Toshi's `(T *)(i * sizeof(T) + (TUINT)m_pData)` (dynamic vector
+  `At`/`PushBack`) gives `add rD,rOff,rBase`. A lone swapped indexed load
+  or `add` is usually one of these (19 functions matched this way).
 - **Write a counted loop over a member array as `for (i = 0; i < n; i++) a[i].F();`:**
   GCC strength-reduces it to the pointer and count-down form the
   disassembly shows (`addi rP,rP,size; subic. rN,rN,1; bne`), but a

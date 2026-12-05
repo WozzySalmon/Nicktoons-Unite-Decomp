@@ -820,8 +820,8 @@ TINT ADoomsdayTrooper::Unk7F0D17D0() { return 0; }
 TFLOAT ADoomsdayTrooper::Unk7F084634() { return 0.5f; }
 TFLOAT ADoomsdayTrooper::Unk7F07FAB0()
 {
-    // The original returns the base's value, or f1 unchanged (this float).
-    if (0.5f == m_fUnk44C)
+    if (m_fUnk44C == 0.5f)
         return ANTCharEntity::Unk7F07FAB0();
+    return m_fUnk44C;
 }
 

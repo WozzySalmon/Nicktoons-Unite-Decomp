@@ -126,10 +126,10 @@ void ACrockerBehaviour::Unk7F111BB4(TVector4 *a_pUnk)
     while (TTRUE) {
         iWaypoint = m_pUnk128->Unk7F11232C();
         TUnk7F111F98Waypoint *pWaypoint = m_pUnk128->Unk7F11248C(iWaypoint);
-        if (TVector4::DistanceSq(TUnk80195960::ms_pSingleton->m_vTranslation, pWaypoint->m_vecPosition) <= 100.0f)
-            continue;
-        if (((TUnk7F01F518 *)TUnk80195960::ms_pSingleton->m_pUnk164)->Unk7F01F974(pWaypoint->m_vecPosition) == 1)
-            bFound = TTRUE;
+        if (!(TVector4::DistanceSq(TUnk80195960::ms_pSingleton->m_vTranslation, pWaypoint->m_vecPosition) <= 100.0f)) {
+            if (((TUnk7F01F518 *)TUnk80195960::ms_pSingleton->m_pUnk164)->Unk7F01F974(pWaypoint->m_vecPosition) == 1)
+                bFound = TTRUE;
+        }
         iTry++;
         if (bFound)
             break;
@@ -250,7 +250,8 @@ void TUnk7F111F98::Unk7F1120DC(TINT a_iStage)
             TINT iIndex = i + iOffset;
             if (iIndex != i && iIndex >= 0 && iIndex < pStage->m_iNumWaypoints) {
                 m_iUnk490++;
-                pCurrent->m_piNeighbours[pCurrent->m_iNumNeighbours++] = iIndex;
+                TINT *piSlot = &pCurrent->m_piNeighbours[pCurrent->m_iNumNeighbours++];
+                *piSlot = iIndex;
             }
         }
     }
@@ -275,7 +276,8 @@ TINT TUnk7F111F98::Unk7F11238C(const TVector4 &a_rcPosition)
     TINT iBest = -1;
     TFLOAT fBest = 0.0f;
     for (TINT i = 0; i < pStage->m_iNumWaypoints; i++) {
-        TVector4 vDelta = pStage->m_pWaypoints[i].m_vecPosition - a_rcPosition;
+        TUnk7F111F98Waypoint *pWaypoint = &pStage->m_pWaypoints[i];
+        TVector4 vDelta = pWaypoint->m_vecPosition - a_rcPosition;
         TFLOAT fDistance = vDelta.Magnitude();
         if (fDistance < fBest || iBest == -1) {
             fBest = fDistance;

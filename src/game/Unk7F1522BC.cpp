@@ -278,7 +278,7 @@ void TUnk7F1538B0Vector::Clear()
 void TUnk7F1538B0Vector::PushBack(const TVector4 &a_rValue)
 {
     Grow(1, sizeof(TVector4));
-    TVector4 *pValue = &Data()[m_iNumElements];
+    TVector4 *pValue = (TVector4 *)(m_iNumElements * sizeof(TVector4) + (TUINT)m_poElements);
     if (pValue != TNULL)
         *pValue = a_rValue;
     m_iNumElements++;
@@ -292,7 +292,7 @@ TINT TUnk7F1538B0Vector::Size() const
 void TUnk7F153840Vector::PushBack(const TClass *const &a_rValue)
 {
     Grow(1, sizeof(const TClass *));
-    const TClass **pValue = &Data()[m_iNumElements];
+    const TClass **pValue = (const TClass **)(m_iNumElements * sizeof(const TClass *) + (TUINT)m_poElements);
     if (pValue != TNULL)
         *pValue = a_rValue;
     m_iNumElements++;
@@ -336,7 +336,8 @@ TUnk7F1537D0Vector::Iterator TUnk7F1537D0Vector::Erase(const Iterator &a_rIterat
 void TUnk7F1537D0Vector::PushBack(const TUnk7F153668Entry &a_rValue)
 {
     Grow(1, sizeof(TUnk7F153668Entry));
-    TUnk7F153668Entry *pEntry = &(*this)[m_iNumElements];
+    TUnk7F153668Entry *pEntry =
+        (TUnk7F153668Entry *)(m_iNumElements * sizeof(TUnk7F153668Entry) + (TUINT)m_poElements);
     if (pEntry != TNULL) {
         pEntry->m_pEntity = a_rValue.m_pEntity;
         pEntry->m_fUnk04 = a_rValue.m_fUnk04;

@@ -197,7 +197,7 @@ public:
     virtual void Update(TFLOAT a_fDeltaTime);
 
     static TBOOL Unk7F01D084();
-    void Unk7F01D064();
+    static void Unk7F01D064();
     void Unk7F01CF48();
     void Unk7F01CFA8();
     void Unk7F01D090();
@@ -254,7 +254,7 @@ public:
     virtual void Update(TFLOAT a_fDeltaTime);
 
     static TBOOL Unk7F01D928();
-    void Unk7F01D908();
+    static void Unk7F01D908();
     void Unk7F01D934();
     void Unk7F01D960(TINT a_iFlag);
     void Unk7F01D98C(TFLOAT a_fValue);
