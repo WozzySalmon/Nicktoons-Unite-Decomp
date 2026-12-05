@@ -77,12 +77,12 @@ void APropSprinkler::Unk7F082B04(const TVector4 &a_rcColour)
 void APropSprinkler::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
     TVector4 oVec;
-    TVector4 *pVec = &oVec;
 
     ANTWorldEntity::Unk7F0828CC(a_pProperties);
     TUnk7F13ED24::Unk7F0828CC(a_pProperties);
 
-    a_pProperties->Unk7F069EB8(*pVec, "AABBDimensions");
+    a_pProperties->Unk7F069EB8(oVec, "AABBDimensions");
+    TVector4 *pVec = &oVec;
     pVec->Multiply(0.5f);
     Unk7F082B04(*pVec);
 }

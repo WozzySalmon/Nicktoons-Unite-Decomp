@@ -527,7 +527,7 @@ TBOOL ASSeq::UpdateVoice(TINT a_iTrack, TFLOAT a_fDeltaTime)
 TBOOL ASSeq::Unk7F239DE0(TINT a_iTrack, TFLOAT a_fDeltaTime)
 {
     TINT iRet = 1;
-    m_oFlags.Set(m_ppTracks[a_iTrack]->m_iFlag);
+    m_oFlags.Set(m_ppTracks[a_iTrack]->m_aUnk08);
     return iRet;
 }
 

@@ -675,9 +675,8 @@ void *TUnk7F02FA7C::Unk7F02FDA0()
 TBOOL TUnk7F02FA7C::Unk7F02FE44(TUINT a_iIndex, const TUnk800B7048Float **a_ppSounds, TINT *a_pCount)
 {
     if (a_iIndex <= 9) {
-        const TUnk800B7048Entry *pEntry = &s_aUnk7F02FAC8Table[a_iIndex];
-        *a_ppSounds = pEntry->m_pSounds;
-        *a_pCount = pEntry->m_iCount;
+        *a_ppSounds = s_aUnk7F02FAC8Table[a_iIndex].m_pSounds;
+        *a_pCount = s_aUnk7F02FAC8Table[a_iIndex].m_iCount;
         return TTRUE;
     }
     *a_ppSounds = TNULL;
