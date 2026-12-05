@@ -86,8 +86,8 @@ static TPString8Static s_strComboKick2 = "combo_kick2";
 static TPString8Static s_strCanCombo2 = "CanCombo2";
 static TPString8Static s_strCanCombo3 = "CanCombo3";
 static TPString8Static s_strComboKickEnd = "ComboKickEnd";
-static TPString8Static s_strAmusing01 = "amusing_01";
-static TPString8Static s_strAmusing02 = "amusing_02";
+static TPString8Static s_strDannyAmusing01 = "amusing_01";
+static TPString8Static s_strDannyAmusing02 = "amusing_02";
 static TPString8Static s_strReleaseGhostRight = "ReleaseGhostRight";
 static TPString8Static s_strReleaseGhostLeft = "ReleaseGhostLeft";
 static TPString8Static s_strReleaseGhostKick = "ReleaseGhostKick";
@@ -483,8 +483,8 @@ void ADanny::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         bHandled = TTRUE;
     } else if (s_strGhostWailAttackEnd.m_oString == pEntry->m_strName) {
         bHandled = TTRUE;
-    } else if (s_strAmusing01.m_oString == pEntry->m_strName ||
-               s_strAmusing02.m_oString == pEntry->m_strName) {
+    } else if (s_strDannyAmusing01.m_oString == pEntry->m_strName ||
+               s_strDannyAmusing02.m_oString == pEntry->m_strName) {
         m_iUnk524 = 0;
         bHandled = TTRUE;
     } else if (s_strOvershadow.m_oString == pEntry->m_strName) {
@@ -1202,10 +1202,10 @@ TINT ADanny::Unk7F0A7724(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0:
-        m_pAnimD0->PlayAnimation(s_strAmusing01.m_oString);
+        m_pAnimD0->PlayAnimation(s_strDannyAmusing01.m_oString);
         return TTRUE;
     case 1:
-        m_pAnimD0->PlayAnimation(s_strAmusing02.m_oString);
+        m_pAnimD0->PlayAnimation(s_strDannyAmusing02.m_oString);
         return TTRUE;
     }
     return TFALSE;
