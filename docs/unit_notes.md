@@ -14834,3 +14834,27 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   facing's temporary still holds its stack slot while the fallback's first
   statement is expanded (a separate `if` with a block-scoped facing vector
   lets the fallback reuse that slot).
+- `game/APlayerEntity.cpp`, more functions written and verified:
+  - `Unk7F0A52D4` (fn_7F0A52D4): is there room in front for the carried
+    bomb (its box grown by 0.15/0.3/0.15 and moved 0.25 past its depth,
+    tested with `TUnk801958E8::Unk7F062DA0`). `TVector4 vBox =
+    *m_pUnk320->Unk7F084640() + TVector4(...)` puts the constant vector in
+    the slot that `vOffset` reuses next.
+  - `Unk7F0A63B8(TINT a_iPressed)` (fn_7F0A63B8): slot 149's handling while
+    Danny possesses a character; slot 149 passes its own `a_iPressed`
+    straight through (it was declared without the argument). The ground
+    test is `m_pUnk44C->FindComponent<AGndMotorComponent>()->Unk15()`.
+  - The placeholder `TUnk7F0AEAF8` (the object at 0x44C) is gone: its
+    fields (0x158, 0x15C, 0x160, 0x2D0) and the slots 113-115 called on it
+    are `ANTCharEntity`'s, so `m_pUnk44C` is an `ANTCharEntity *` (the six
+    units that used the placeholder compile the same). 0x514 is `TINT
+    m_iUnk514`.
+  - Slot 149 (`Unk7F09C968`) now verifies: passing `a_iPressed` on fixed
+    the register numbering; `pFound->m_vTranslation - GetTranslation()`
+    fixed the subtraction's load order; the last part is two plain if/else
+    pairs (`if (Unk7F09C7FC()) { set } else { m_iUnk50C = 1; }`, the
+    second with `Unk7F09D298(0)` before the store), not early returns; and
+    the sweep's mask argument is `m_pUnk320->GetUnk24()`, a new inline
+    `ANTWorldEntity` accessor (`TSTRIPPED`, defined after the class): an
+    inline call argument is worked out before the stack arguments are
+    stored, which is the original's order.

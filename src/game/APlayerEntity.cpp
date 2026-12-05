@@ -15,7 +15,6 @@
 #include "game/AWeapon.h"
 #include "game/AMotorComponent.h"
 #include "game/TUnk7F074AB4.h"
-#include "game/TUnk7F0AEAF8.h"
 #include "game/APropBomb.h"
 #include "game/TUnk80195D14.h"
 #include "game/AAbilityPod.h"
@@ -546,6 +545,25 @@ void APlayerEntity::Unk7F084798(TINT, TINT, TINT)
             Unk7F0A76EC(1);
         }
     }
+}
+
+// True when the carried bomb has room in front of the player, facing
+// *a_pDirection: its box, grown by 0.15/0.3/0.15, placed 0.25 past its depth
+// ahead of the player and resting on the ground, hits nothing.
+TINT APlayerEntity::Unk7F0A52D4(TVector4 *a_pDirection)
+{
+    if (Unk7F0803B8() == (void *)1 && Unk7F0A34A8() == 1) {
+        return 0;
+    }
+    TVector4 vBox = *m_pUnk320->Unk7F084640() + TVector4(0.15f, 0.3f, 0.15f, 1.0f);
+    TVector4 vOffset(0.0f, 0.0f, 0.25f, 1.0f);
+    vOffset.z += vBox.z;
+    TMatrix44 oMatrix;
+    oMatrix.Unk7F2933F8(*a_pDirection, TVector4::VEC_NEGY);
+    oMatrix.GetTranslation() = m_vTranslation;
+    TMatrix44::TransformVector(vOffset, oMatrix, vOffset);
+    vOffset.y -= vBox.y;
+    return TUnk801958E8::ms_pSingleton->Unk7F062DA0(vOffset, &vBox, m_pUnk20, TNULL, 0, -0xB1, 0x27) == TNULL;
 }
 
 void APlayerEntity::Unk7F0A5498(TINT a_iUnk)
@@ -1498,12 +1516,41 @@ TBOOL APlayerEntity::Unk7F07DB44(TINT a_iUnk)
     return ANTCharEntity::Unk7F07DB44(a_iUnk);
 }
 
+// Slot 149 while Danny possesses a character: holding the button for 0.2
+// (m_fUnk450 counts up elsewhere) and letting go makes the character use its
+// slot 113, or its slot 114 when its slot 115 is below 0. The character must
+// stand on the ground (its ground motor's slot 15) and the player must have
+// the ability (weapon 1).
+void APlayerEntity::Unk7F0A63B8(TINT a_iPressed)
+{
+    if (m_pUnk44C != TNULL) {
+        TBOOL bOnGround = TFALSE;
+        if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(1), 1) > 0 &&
+            m_pUnk44C->FindComponent<AGndMotorComponent>()->Unk15()) {
+            bOnGround = TTRUE;
+        }
+        if (a_iPressed != 0) {
+            if (m_fUnk450 < 0.2f || m_iUnk514 == 0) {
+                m_pUnk44C->Unk7F08048C();
+            } else if (!(m_pUnk44C->Unk7F080494() >= 0.0f) && bOnGround == TTRUE) {
+                m_pUnk44C->Unk7F080490(1);
+            } else if (!(m_fUnk450 >= m_pUnk44C->Unk7F080494()) && bOnGround == TTRUE) {
+                m_pUnk44C->Unk7F08048C();
+            }
+            m_fUnk450 = -1.0f;
+        } else {
+            m_iUnk514 = a_iPressed;
+            m_fUnk450 = 0.0f;
+        }
+    }
+}
+
 // Slot 149: called every frame with 1 while the player is holding the
 // action button and with 0 otherwise.
 void APlayerEntity::Unk7F09C968(TINT a_iPressed)
 {
     if (m_pUnk44C != TNULL) {
-        Unk7F0A63B8();
+        Unk7F0A63B8(a_iPressed);
         return;
     }
     if (Unk7F084674() != 0) {
@@ -1575,7 +1622,7 @@ void APlayerEntity::Unk7F09C968(TINT a_iPressed)
         TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
         if (pWorld->Unk7F063110(
                 m_pUnk320->Unk7F0847A8(), *m_pUnk320->Unk7F084640(), vForward, &fReach, &vHit, fZero, &iOut,
-                m_pUnk20, TNULL, 0, m_pUnk320->m_iUnk24, 0x27) != TNULL) {
+                m_pUnk20, TNULL, 0, m_pUnk320->GetUnk24(), 0x27) != TNULL) {
             return;
         }
         if (Unk7F084624() == 8) {
@@ -1593,7 +1640,7 @@ void APlayerEntity::Unk7F09C968(TINT a_iPressed)
         TVector4 vFace;
         if (pFound != TNULL) {
             {
-                TVector4 vToFound = pFound->m_vTranslation - m_vTranslation;
+                TVector4 vToFound = pFound->m_vTranslation - GetTranslation();
                 vFace = vToFound;
             }
             vFace.NormaliseXZ();
@@ -1613,17 +1660,18 @@ void APlayerEntity::Unk7F09C968(TINT a_iPressed)
         if (Unk7F09C7FC() != 0) {
             m_fUnk384 = fZero;
             m_iUnk380 = 1;
-            return;
+        } else {
+            m_iUnk50C = 1;
         }
     } else {
         if (Unk7F09C7FC() != 0) {
             m_fUnk384 = fZero;
             m_iUnk380 = 1;
-            return;
+        } else {
+            Unk7F09D298(0);
+            m_iUnk50C = 1;
         }
-        Unk7F09D298(0);
     }
-    m_iUnk50C = 1;
 }
 
 // Recomputes the box (centre at 0x370, half sizes at 0x360, offset at 0x350)

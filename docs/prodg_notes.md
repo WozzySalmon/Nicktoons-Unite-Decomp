@@ -1397,3 +1397,11 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   declaration compiles the same at the callers (`T v; F(v, ...)` and `T v =
   F(...)` both pass `&v` in r3) but not in the callee, and `T &F(T &out,
   ...)` changes the order of the callers' argument set-up.
+- **An inline accessor in a call's argument list is evaluated before the
+  stack arguments are stored:** for a call with more than eight integer
+  arguments, `F(..., TNULL, 0, p->m_iMask, 0x27)` stores the constant stack
+  arguments first and loads `p->m_iMask` after them (the loads can't move
+  above the stores), while `F(..., TNULL, 0, p->GetMask(), 0x27)` (an
+  inline `return m_iMask;`) loads it first, like any call-type argument.
+  When the original loads a member before storing constant stack
+  arguments, look for an accessor (APlayerEntity slot 149).

@@ -7,7 +7,6 @@
 #include "game/ADannyBehaviour.h"
 #include "game/APlayerEntity.h"
 #include "game/ARandom.h"
-#include "game/TUnk7F0AEAF8.h"
 #include "game/APlayerBehaviour.h"
 #include "game/TUnk7F0AEBDCNode.h"
 #include "toshi/T2DList.h"
@@ -40,7 +39,7 @@ void ADannyBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
 TBOOL ADannyBehaviour::Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2)
 {
     ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
-    TUnk7F0AEAF8 *pUnk = ((APlayerEntity *)pOwner)->m_pUnk44C;
+    ANTCharEntity *pUnk = ((APlayerEntity *)pOwner)->m_pUnk44C;
     if (pUnk != TNULL)
         return pUnk->m_oComponents.m_pBehaviour->Unk7F1B7F64(a_pf1, a_pf2);
 

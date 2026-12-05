@@ -16,7 +16,6 @@
 #include "game/AShieldDanny.h"
 #include "game/AWeaponGhostFist.h"
 #include "game/AWeaponPhaseShift.h"
-#include "game/TUnk7F0AEAF8.h"
 #include "game/TUnk8019599C.h"
 #include "game/TUnk80195C40.h"
 #include "game/TUnk80195D40.h"
@@ -1121,7 +1120,7 @@ TBOOL ADanny::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         // Let go of the possessed entity: put Danny back beside it.
         m_pUnk20->m_iUnk38 = lbl_80197CFC;
         {
-            TUnk7F0AEAF8 *pPossessed = m_pUnk44C;
+            ANTCharEntity *pPossessed = m_pUnk44C;
             const TVector4 &rPosition = pPossessed->m_vTranslation;
             Unk7F084118(rPosition - *pPossessed->Unk7F084640() * TVector4(0.0f, 2.0f, 0.0f, 1.0f));
         }

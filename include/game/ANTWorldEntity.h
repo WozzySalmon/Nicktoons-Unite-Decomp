@@ -240,6 +240,8 @@ public:
     // Collision proximity test (fn_7F1B713C) on this entity's position.
     TBOOL Unk7F1B713C(const TVector4 *a_pPosition) __asm__("fn_7F1B713C");
     const TVector4 &GetTranslation() const TSTRIPPED;
+    // The word at 0x24, which the sweep and box tests take as their mask.
+    TINT GetUnk24() const TSTRIPPED;
 
     // The first component of class T (TNULL if none). Inline: the
     // behaviours' slot 12 overrides (AJackFentonBehaviour's fn_7F0FA970)
@@ -320,6 +322,7 @@ public:
 };
 
 inline const TVector4 &ANTWorldEntity::GetTranslation() const { return m_vTranslation; }
+inline TINT ANTWorldEntity::GetUnk24() const { return m_iUnk24; }
 
 inline T2SList<ANTWorldEntity>::Node *ANTWorldEntity::GetEntityNode() { return this; }
 

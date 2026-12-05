@@ -4,7 +4,6 @@
 #include "game/ANTCharEntity.h"
 #include "toshi/T2DynamicVector.h"
 
-class TUnk7F0AEAF8;
 struct TUnkHudPair;
 #include "game/TUnk7F0124B0.h"
 class TUnk7F1E6BEC;
@@ -124,9 +123,10 @@ public:
     void Unk7F0A3124(class APropSeesaw *a_pSeesaw);
     void Unk7F0A7040(TINT a_iId);
     void Unk7F0A6F44(TINT a_iUnk) __asm__("fn_7F0A6F44");
-    // Both take the player only (fn_7F0A52D4 also a direction).
-    TINT Unk7F0A52D4(TVector4 *a_pDirection) __asm__("fn_7F0A52D4");
-    void Unk7F0A63B8() __asm__("fn_7F0A63B8");
+    // Room in front for the carried bomb.
+    TINT Unk7F0A52D4(TVector4 *a_pDirection);
+    // Slot 149's action-button handling while Danny possesses a character.
+    void Unk7F0A63B8(TINT a_iPressed);
     // True when m_iUnk2E4 and m_iUnk2F4 add up to nothing left (ABob's
     // "FireBubbles" then does nothing).
     TBOOL IsEmpty() const { return m_iUnk2E4 + m_iUnk2F4 <= 0; }
@@ -153,7 +153,7 @@ public:
     virtual TBOOL Unk7F0A2B08(); // slot 146
     virtual TBOOL Unk7F09CFE4() __asm__("fn_7F09CFE4"); // slot 147
     virtual void Unk7F09B9C8(TINT a_iUnk) __asm__("fn_7F09B9C8"); // slot 148
-    virtual void Unk7F09C968(TINT) __asm__("fn_7F09C968"); // slot 149
+    virtual void Unk7F09C968(TINT a_iPressed); // slot 149
     virtual TINT Unk7F09D14C(TINT a_iOn, TINT a_iRetry) __asm__("fn_7F09D14C"); // slot 150: a_iOn 1 = on, else off (a_iRetry: remember the request when the player can't do it yet)
     virtual void Unk7F0A2D5C() __asm__("fn_7F0A2D5C"); // slot 151
     virtual void Unk7F0A2DE0() __asm__("fn_7F0A2DE0"); // slot 152
@@ -274,7 +274,7 @@ public:
     TINT m_iUnk440;                  // 0x440: the effect slot (a TUnk7F1F8870 *)
     AWeapon *m_pUnk444;              // 0x444: the weapon in use (Danny stores his ghost fist)
     TINT m_iUnk448;                  // 0x448
-    TUnk7F0AEAF8 *m_pUnk44C;       // 0x44C: ADannyBehaviour's slot 25
+    ANTCharEntity *m_pUnk44C;      // 0x44C: the character Danny possesses (ADannyBehaviour's slot 25)
     TFLOAT m_fUnk450;                // 0x450: Danny's damage scale
     TINT m_iUnk454;                  // 0x454
     TUnk7F01DBCC *m_pUnk458;         // 0x458: the HUD element built by fn_7F09F8C8
@@ -293,7 +293,7 @@ public:
     TINT m_iUnk508;                  // 0x508
     TINT m_iUnk50C;                  // 0x50C
     T2DynamicVector<TUnk7F08861C *> *m_pUnk510; // 0x510: the five target-finding components
-    TUINT8 m_aUnk514[0x518 - 0x514]; // 0x514..0x517
+    TINT m_iUnk514;                  // 0x514: the action button was held while possessing
     TFLOAT m_fUnk518;                // 0x518
     TUnk7F0A8010 *m_pUnk51C;         // 0x51C
     TFLOAT m_fUnk520;                // 0x520
