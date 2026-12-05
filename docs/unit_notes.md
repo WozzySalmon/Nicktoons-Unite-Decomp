@@ -13903,6 +13903,9 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   `do { } while (0)` block (try a nested scope or a single expression).
 - game/ACrockerBehaviour.cpp `Unk7F112050__12TUnk7F111F98`: matches with an
   empty `do { } while (0);` between `m_iUnk0 = 0;` and the empty loop.
+- game/AFleabotBoss.cpp `Unk7F08467C__12AFleabotBossP14ANTWorldEntityPv`:
+  matches when the 1 stored to `m_iUnk414` comes from a `char` local set
+  before the `if` (the original loads the 1 early).
 - game/ACamera.cpp `Unk7F01E048__12TUnk7F01DBCCif`: not a permuter case;
   the original stores the int at 0x18, the source at 0x24 (`m_iUnk24`): the
   wrong member.

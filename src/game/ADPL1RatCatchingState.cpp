@@ -182,35 +182,26 @@ TUnk7F1FE5D0 *TUnk80195DB8::Unk7F1FF90C(const TVector4 &a_rUnk1, const TPString8
 
 void TUnk80195DB8::Unk7F1FFA1C(TFLOAT a_fDeltaTime)
 {
-    TUnk7F1FE5D0 *pRat = &m_aRat[0];
-    TINT i = 8;
-    do {
-        if (pRat->Unk7F1FEFCC() == 0)
-            pRat[0].Unk7F1FEDB0(a_fDeltaTime);
-        pRat++;
-    } while (--i != 0);
+    for (TINT i = 0; i < 8; i++) {
+        if (m_aRat[i].Unk7F1FEFCC() == 0)
+            m_aRat[i].Unk7F1FEDB0(a_fDeltaTime);
+    }
 }
 
 void TUnk80195DB8::Unk7F1FFA7C()
 {
-    TUnk7F1FE5D0 *pRat = &m_aRat[0];
-    TINT i = 8;
-    do {
-        if (pRat->Unk7F1FEFCC() == 0)
-            pRat[0].Unk7F1FEF84();
-        pRat++;
-    } while (--i != 0);
+    for (TINT i = 0; i < 8; i++) {
+        if (m_aRat[i].Unk7F1FEFCC() == 0)
+            m_aRat[i].Unk7F1FEF84();
+    }
 }
 
 void TUnk80195DB8::Unk7F1FFACC()
 {
-    TUnk7F1FE5D0 *pRat = &m_aRat[0];
-    TINT i = 8;
-    do {
-        if (pRat->Unk7F1FEFCC() == 0)
-            pRat[0].Unk7F1FEFFC();
-        pRat++;
-    } while (--i != 0);
+    for (TINT i = 0; i < 8; i++) {
+        if (m_aRat[i].Unk7F1FEFCC() == 0)
+            m_aRat[i].Unk7F1FEFFC();
+    }
 }
 
 TUnk7F1FFB9C::TUnk7F1FFB9C()
@@ -251,11 +242,11 @@ void TUnk7F1FFB9C::Unk7F1FFBE8(TINT a_iUnk)
 
 void TUnk7F1FFB9C::Unk7F1FFC58(TINT a_iType)
 {
+    TINT iFirst = 4;
     m_iUnk88 = a_iType;
-    m_fUnk08 = 0.0f;
-    m_fUnk04 = 0.0f;
+    m_fUnk08 = m_fUnk04 = 0.0f;
     if (a_iType <= 7) {
-        if (a_iType >= 4) {
+        if (a_iType >= iFirst) {
             m_iUnk84 = 1;
             return;
         }
