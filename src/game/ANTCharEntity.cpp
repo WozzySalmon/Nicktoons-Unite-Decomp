@@ -1175,9 +1175,12 @@ void ANTCharEntity::Unk7F079918(TINT a_iForce)
 void ANTCharEntity::Unk7F079990(TFLOAT a_fDeltaTime)
 {
     TINT iState = Unk7F084624();
+    // A local, not a literal: the original compares >= 0x16 (cmpwi 0x16;
+    // bge), which GCC would fold into > 0x15 for a literal.
+    TINT iFirst = 0x16;
     if (iState > 6) {
         if (iState <= 0x17) {
-            if (iState >= 0x16 || iState == 0x14)
+            if (iState >= iFirst || iState == 0x14)
                 Unk7F079A08();
         }
     }

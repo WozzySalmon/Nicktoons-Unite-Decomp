@@ -762,6 +762,13 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   (an inline returning 5) keeps `cmpwi 5; bge`; a literal `4 >= i` style
   compare gives `cmpwi 4; bgt`. GCC 2.95 inlines at the RTL level, after the
   tree folding that would rewrite the constant.
+- **A local holding the constant isn't canonicalised either:** `TINT iFirst =
+  0x16; ... x >= iFirst` keeps `cmpwi 0x16; bge`, where `x >= 0x16` becomes
+  `cmpwi 0x15; bgt` (the value is propagated at RTL level, after folding).
+  When the original's `bge`/`blt` constant is not the one a literal would
+  give and no inline is in sight, try a local declared at the top of the
+  function (ANTCharEntity `fn_7F079990`, ACalamitous `Unk7F07C2F0`; the
+  permuter found both as a dummy temporary).
 - **`T2Array::operator[]`** (a member array behind an inline accessor)
   computes the array's address first (`addi rB,this,off; slwi; lwzx rD,rB,rI`)
   and doesn't fold `[n - 1]` into the displacement (`subi; slwi; lwzx`). A

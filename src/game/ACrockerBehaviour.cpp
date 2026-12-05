@@ -214,9 +214,9 @@ void TUnk7F111F98::Unk7F112068()
     for (TINT i = 0; i <= 2; i++)
         Unk7F1120DC(i);
     m_iUnk6EC = 0xCCCCCCCC;
-    m_iUnk0 = 1;
     m_iNumWaypoints = 0xDDDDDDDD;
     m_iUnk490 = 0xDDDDDDDD;
+    m_iUnk0 = 1;
 }
 
 void TUnk7F111F98::Unk7F1120DC(TINT a_iStage)

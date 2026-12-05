@@ -470,11 +470,13 @@ void ACalamitous::Unk7F1185B4(ANTWorldEntity *a_pGenerator, TINT a_iOn, ACalamit
 
 void ACalamitous::Unk7F07C2F0(TINT a_iUnk)
 {
-    // Near miss: the original tests 0xA5 (bgt), 0xA3 (bge) and 0xA1 (blt);
-    // ProDG turns these tests into > 0xA2 and <= 0xA0.
+    // Locals, not literals: the original tests 0xA5 (bgt), 0xA3 (bge) and
+    // 0xA1 (blt), which GCC would fold into > 0xA2 and <= 0xA0 for literals.
+    TINT iFirst = 0xA1;
+    TINT iLast = 0xA3;
     if (a_iUnk <= 0xA5) {
-        if (a_iUnk < 0xA3) {
-            if (a_iUnk >= 0xA1) {
+        if (a_iUnk < iLast) {
+            if (a_iUnk >= iFirst) {
                 switch (m_iUnk41C) {
                 case 0:
                     m_pAnimD0->PlayAnimation(s_strACalamitousVladOut.m_oString);

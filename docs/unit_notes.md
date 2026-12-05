@@ -13901,10 +13901,8 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - game/SaveLoad.cpp `Unk7F2405E8__15TUnk7F240314_C0`: matches with the
   `Unk8001A008()` call, its locals and the `m_iUnk8` store in their own
   `do { } while (0)` block (try a nested scope or a single expression).
-- game/ANTCharEntity.cpp `fn_7F079990`: matches when `0x16` is in a
-  variable. The original compares `cmpwi 0x16; bge`, but ProDG turns a
-  written `>= 0x16` into `> 0x15`, so the original's 0x16 was not a
-  literal there. Not a switch (tried), not a plain inline range helper (tried).
+- game/ACrockerBehaviour.cpp `Unk7F112050__12TUnk7F111F98`: matches with an
+  empty `do { } while (0);` between `m_iUnk0 = 0;` and the empty loop.
 - game/ACamera.cpp `Unk7F01E048__12TUnk7F01DBCCif`: not a permuter case;
   the original stores the int at 0x18, the source at 0x24 (`m_iUnk24`): the
   wrong member.

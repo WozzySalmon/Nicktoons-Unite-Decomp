@@ -227,13 +227,8 @@ void ABarHudElement::Unk7F016610(TINT a_iValue)
     if (a_iValue == 1) {
         Unk7F0161E4();
     } else {
-        TGUIColour *pColour8C = &m_oColour8C;
-        TGUIColour *pColour90 = &m_oColour90;
-        TINT *p9C = &m_iUnk9C;
-        pColour8C->m_uiAlpha = 0;
-        m_iUnk20 = 0;
-        pColour90->m_uiAlpha = 0;
-        *p9C = 0;
+        m_oColour8C.m_uiAlpha = m_oColour90.m_uiAlpha = 0;
+        m_iUnk20 = m_iUnk9C = 0;
     }
     m_iUnkA8 = a_iValue;
 }
