@@ -14803,3 +14803,10 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   `g_oShieldTimmySparkPool` (.sbss 0x801974F0); AGameLoader calls its
   create/free functions `Unk7F1EF144__Fv`/`Unk7F1EF1AC__Fv`. 17 of 21
   verify; the static initialiser's two wrappers only miss the local name.
+- `game/Unk7F1EE95C.cpp` and `game/AShieldTimmy.cpp` now link as `Matching`
+  (the glow unit owns .rodata 0x8009D540-0x8009D650 and .sbss
+  0x801974F0-0x801974F8). Giving the glow unit its .sbss left the word at
+  0x801974EC (`s_fRingTilt`, used by `game/Unk7F1E5D34.cpp`) with no
+  object: dtk does not make a gap object for it, ngcld fails silently and
+  GNU ld names the undefined `s_fRingTilt`. Fix: `game/Unk7F1E5D34.cpp`
+  owns `.sbss 0x801974EC-0x801974F0`.
