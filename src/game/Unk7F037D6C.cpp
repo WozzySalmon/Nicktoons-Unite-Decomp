@@ -265,6 +265,34 @@ void ASoundManager::Unk7F03D790(TINT a_iSound, TFLOAT a_fPitch, TFLOAT a_fTime)
     }
 }
 
+void ASoundManager::Unk7F03D4A4(const TPString8 &a_rName, TFLOAT a_fVolume, TFLOAT a_fTime)
+{
+    TINT iGroup;
+    NameMap::Iterator it = m_oGroupMap.Find(a_rName);
+    if (it == m_oGroupMap.End()) {
+        iGroup = m_oGroupMap.GetNumElements();
+        m_oGroupMap.Insert(a_rName, iGroup);
+    } else {
+        iGroup = it->m_Second;
+    }
+    Unk7F03D5A8(iGroup, a_fVolume, a_fTime);
+}
+
+void ASoundManager::Unk7F03D5A8(TINT a_iGroup, TFLOAT a_fVolume, TFLOAT a_fTime)
+{
+    if (a_iGroup == -1)
+        return;
+    ASoundGroup *pGroups = m_aGroups;
+    ASoundGroup *pGroup = &pGroups[a_iGroup];
+    pGroup->m_fUnk10 = pGroup->m_fVolume;
+    pGroup->m_fVolume = a_fVolume;
+    T2DList<ASoundVoice> &rVoices = pGroup->m_oVoices;
+    for (T2DList<ASoundVoice>::Iterator it = rVoices.Begin(); it != rVoices.End(); ++it) {
+        ASoundVoice *pVoices = m_aVoices;
+        Unk7F03D31C(it - pVoices, 1.0f, a_fTime);
+    }
+}
+
 // Plays sound a_iSound at a position at full volume (the last argument
 // goes to Unk7F03CEBC's distance).
 TINT ASoundManager::Unk7F03CE84(TINT a_iSound, const TVector3 &a_rcPosition, TFLOAT a_fVolume)

@@ -14329,3 +14329,11 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   groups, a voice's callback lists) are all indexed through pointer locals.
   `fn_7F03E650` and `fn_7F03E728` take the time as their second argument
   (the float's place changes the argument order).
+- Group volume: `Unk7F03D4A4(name, volume, time)` (finds the group,
+  adding it with the next index when it is new; `GetNumElements` is the
+  shared `fn_7F0062E4`) and `Unk7F03D5A8(group, volume, time)` (keeps the
+  old volume at 0x10, then reapplies 1.0 to each voice of the group's list;
+  the voice index is `it - pVoices` with the pointer local declared inside
+  the loop) verify. `ASoundVoice` now derives from
+  `T2DList<ASoundVoice>::Node` (its group-list node at 0) and the group's
+  list at 0x14 is a `T2DList<ASoundVoice>` (`Begin/End` copies named).

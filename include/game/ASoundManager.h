@@ -98,6 +98,8 @@ struct TSoundIndexList {
     T2Allocator *m_pAllocator;    // 0x8
 };
 
+struct ASoundVoice;
+
 // A group of sounds (the volume of "InGame" or "Music"): 0x1C bytes.
 struct ASoundGroup {
     TINT m_iUnk0;                   // 0x0
@@ -105,7 +107,7 @@ struct ASoundGroup {
     TINT m_iUnk8;                   // 0x8
     TFLOAT m_fVolume;               // 0xC
     TFLOAT m_fUnk10;                // 0x10
-    T2GenericDList::Node m_oVoices; // 0x14, its playing voices
+    T2DList<ASoundVoice> m_oVoices; // 0x14, its playing voices
 };
 
 // A function a voice calls when its sound ends, with the voice's handle and
@@ -128,10 +130,10 @@ struct ASoundVoicePart : public T2DList<ASoundVoicePart>::Node {
 };
 
 // A playing voice (0x360 bytes, 128 of them in the manager).
-struct ASoundVoice {
+struct ASoundVoice : public T2DList<ASoundVoice>::Node {
     void Unk7F03FFC8() __asm__("fn_7F03FFC8");
 
-    T2GenericDList::Node m_oNode; // 0x0
+    // 0x0: the node in its group's list of voices
     TINT m_iUnk8;                 // 0x8, 1 while the voice is in use
     TINT m_iUnkC;                 // 0xC
     TINT m_iUnk10;                // 0x10
@@ -205,6 +207,10 @@ public:
     TINT Unk7F03CBE8(TINT a_iSound);
     // The volume of a group of sounds ("InGame": what the movies play at).
     TFLOAT Unk7F03D688(const TPString8 &a_rName);
+    // Sets a group's volume (by name, adding the group if it is new; or by
+    // index) over a_fTime seconds, and reapplies it to the group's voices.
+    void Unk7F03D4A4(const TPString8 &a_rName, TFLOAT a_fVolume, TFLOAT a_fTime);
+    void Unk7F03D5A8(TINT a_iGroup, TFLOAT a_fVolume, TFLOAT a_fTime);
     // The sound's length in seconds: its first sample's with flag 8, else
     // the sum of its samples' (0 for -1).
     TFLOAT Unk7F03CAC4(TINT a_iSound);
