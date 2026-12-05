@@ -25,7 +25,7 @@ public:
     virtual ~AJimmy(); // slot 1
 
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F096520"); // slot 11
+    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F08461C(TINT a_iUnk); // slot 18
     virtual void Unk7F083414(void *a_pUnk, TINT a_iCount); // slot 20
     virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime); // slot 25
@@ -54,7 +54,7 @@ public:
     virtual TFLOAT Unk158(); // slot 158
     virtual void Unk7F0A7654(); // slot 159
     virtual TBOOL Unk7F0A56A8(); // slot 160
-    virtual void Unk7F0A76E4(TINT a_iUnk) __asm__("fn_7F098940"); // slot 162
+    virtual void Unk7F0A76E4(TINT a_iUnk); // slot 162
     virtual TBOOL Unk7F09C768(TINT a_iUnk); // slot 163
     virtual void Unk7F09D298(TINT a_iUnk); // slot 165
     virtual void Unk7F0A76E8(); // slot 167
@@ -75,7 +75,7 @@ public:
 
     // Ends the quarter-back gear's charge (a_iUnk 1: also resets the gear).
     void Unk7F099AB4(TINT a_iUnk);
-    void Unk7F0967D4() __asm__("fn_7F0967D4");
+    void Unk7F0967D4();
     void Unk7F098020(TINT a_iState, TFLOAT a_fTime);
     // Stops the air blaster's moves.
     void Unk7F098320();

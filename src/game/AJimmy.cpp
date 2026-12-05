@@ -36,6 +36,7 @@
 #include "game/TUnk80195718.h"
 #include "game/TUnk7F02496C.h"
 #include "game/TUnk7F1DDAA8.h"
+#include "game/TUnk7F2A7624.h"
 
 extern TINT lbl_80195920 __asm__("lbl_80195920");
 extern TPString8 lbl_801970C0 __asm__("lbl_801970C0");
@@ -279,6 +280,83 @@ AJimmy::~AJimmy()
         delete m_pUnk554;
 }
 
+// Per-frame update (slot 11): updates the weapons and runs Jimmy's timers.
+void AJimmy::Unk7F082B5C(TFLOAT a_fDeltaTime)
+{
+    if (Unk7F0803D4() && m_iUnk174 != 2)
+        Unk7F07B1D0();
+    APlayerEntity::Unk7F082B5C(a_fDeltaTime);
+    m_pUnk548->Unk7F18BA0C(a_fDeltaTime);
+    m_pUnk550->Unk7F18BA0C(a_fDeltaTime);
+    m_pUnk54C->Unk7F18BA0C(a_fDeltaTime);
+    m_pUnk554->Unk7F18BA0C(a_fDeltaTime);
+    TUnk7F1DDAA8 &rAim = m_pUnk550->m_aUnk10[0];
+    if (rAim.IsAiming() && rAim.m_pUnk40) {
+        TVector4 vTarget;
+        m_pUnk550->Unk7F19AFD8(vTarget);
+        m_oComponents.m_pMotor->Unk25(vTarget);
+    }
+    if (!(m_fUnk55C <= 0.0f)) {
+        m_fUnk55C -= a_fDeltaTime;
+        if (!(m_fUnk55C > 0.0f)) {
+            m_pUnk550->Unk7F19AF24();
+            Unk7F084810(7, -1.0f);
+            m_oComponents.m_pMotor->Unk26();
+            m_oComponents.m_pMotor->Unk7F0BB174(0);
+            m_oComponents.m_pMotor->Unk43(0);
+        }
+    }
+    if (Unk7F084624() == 0x89)
+        m_oComponents.m_pMotor->Unk37(1);
+    if (m_pUnk554 && m_pUnk554->m_bUnk14 == TTRUE && !m_pUnk554->Unk7F198C40())
+        Unk7F099AB4(0);
+    if (!(m_fUnk564 <= 0.0f)) {
+        m_fUnk564 -= a_fDeltaTime;
+        if (!(m_fUnk564 > 0.0f)) {
+            m_fUnk564 = 0.0f;
+            Unk7F0803DC(m_iUnk558);
+        }
+    }
+}
+
+static inline TMatrix44 Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_rcRight)
+{
+    TMatrix44 oResult;
+    oResult.Multiply(a_rcLeft, a_rcRight);
+    return oResult;
+}
+
+// Moves the weapon in use to Jimmy's hand ("ch_r_locator"), and the flare
+// gun's goggles to his head ("c_head").
+void AJimmy::Unk7F0967D4()
+{
+    if (m_pUnk444 == TNULL)
+        return;
+    TMatrix44 oHand;
+    TMatrix44 oLocal;
+    TMatrix44 oMatrix;
+    {
+        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        oModel->Unk7F05C214(m_iUnk540, oHand);
+    }
+    {
+        TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+        oModel->m_pUnk04->GetLocalMatrixImp(oLocal);
+    }
+    oMatrix = Multiply(oLocal, oHand);
+    m_pUnk444->Unk7F18B468()->Unk7F05BBDC(oMatrix);
+    if (m_iUnk174 == 3) {
+        AModelInstance *pGoggles = m_pUnk54C->m_pUnk18;
+        TMatrix44 oHead;
+        {
+            TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+            oModel->Unk7F05C214(m_iUnk544, oHead);
+        }
+        oMatrix = Multiply(oLocal, oHead);
+        pGoggles->Unk7F05BBDC(oMatrix);
+    }
+}
+
 void AJimmy::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     APlayerEntity::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
@@ -515,6 +593,64 @@ void AJimmy::Unk7F098838()
     case 3:
         Unk7F098690();
         return;
+    }
+}
+
+// Fires the weapon in hand (slot 162): unless it is charged and a_iUnk is
+// set, starts its fire animation.
+void AJimmy::Unk7F0A76E4(TINT a_iUnk)
+{
+    switch (m_iUnk174) {
+    case 0:
+        m_pAnimD0->Unk7F020DF4(g_strAirBlastCharging.m_oString);
+        m_pAnimD0->Unk7F020DF4(g_strAirBlastCharged.m_oString);
+        if (!Unk7F080388() || a_iUnk == 0) {
+            m_iUnk31C = 1;
+            Unk7F098320();
+            m_pAnimD0->PlayAnimation(g_strAirBlastFire.m_oString);
+        }
+        break;
+    case 1:
+        m_pAnimD0->Unk7F020DF4(g_strShrinkerCharging.m_oString);
+        m_pAnimD0->Unk7F020DF4(g_strShrinkerCharged.m_oString);
+        if (!Unk7F080388() || a_iUnk == 0) {
+            m_iUnk31C = 1;
+            m_pAnimD0->PlayAnimation(g_strShrinkerFire.m_oString);
+            m_iUnk388 = 1;
+            Unk7F084810(0x84, -1.0f);
+            m_oComponents.m_pMotor->Unk26();
+            m_oComponents.m_pMotor->Unk7F0BB174(0);
+            m_oComponents.m_pMotor->Unk43(0);
+        }
+        break;
+    case 3:
+        m_pAnimD0->Unk7F020DF4(g_strFlareGunCharging.m_oString);
+        m_pAnimD0->Unk7F020DF4(g_strFlareGunCharged.m_oString);
+        if (!Unk7F080388() || a_iUnk == 0) {
+            m_iUnk31C = 1;
+            Unk7F098690();
+            m_pAnimD0->PlayAnimation(g_strFlareGunFire.m_oString);
+        }
+        break;
+    case 2:
+        if (IsEmpty() == TTRUE)
+            break;
+        m_pAnimD0->Unk7F020DF4(g_strQBackCharging.m_oString);
+        if (!Unk7F080388() || a_iUnk == 0) {
+            m_iUnk31C = 1;
+            m_pUnk554->Unk7F18BA1C();
+            m_pAnimD0->PlayAnimation(g_strQBackFire01.m_oString);
+            Unk7F084810(0x87, -1.0f);
+            m_oComponents.m_pMotor->Unk43(0);
+            m_pUnk16C = Unk7F0A0CE8(1, 0);
+            TVector4 vDirection;
+            Unk7F0A58D0(vDirection, this, m_vTranslation);
+            vDirection.NormaliseXZ();
+            m_pUnk554->Unk7F198024(vDirection, TFALSE);
+            Unk7F085164(vDirection);
+            Unk7F0804B0(0);
+        }
+        break;
     }
 }
 

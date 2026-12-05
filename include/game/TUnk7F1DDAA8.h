@@ -18,6 +18,7 @@ public:
     void Unk7F1DE254(const TVector4 &a_rPos, TFLOAT a_fDeltaTime) __asm__("fn_7F1DE254");
     void Unk7F1DE964() __asm__("Unk7F1DE964__15TUnk7F1DDAA8Aim");
     void Unk7F1DDF50(const TVector4 &a_rPos, ANTWorldEntity *a_pTarget) __asm__("fn_7F1DDF50");
+    TBOOL IsAiming() const { return m_iUnk6C != 0; }
 
     TUINT8 m_aUnk00[0x18];  // 0x0
     TUINT8 m_aUnk18[0x14];  // 0x18: two 5-float vectors

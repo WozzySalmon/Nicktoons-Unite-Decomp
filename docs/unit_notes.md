@@ -14764,3 +14764,10 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     copy. The jump tests are `!(fSpeed >= 0.1f)` with the standing name
     first. The blaster's jump-up first looks for its standing animation
     and moves to the running one if that plays or Jimmy moves.
+  - Slot 11 (per-frame update) needs a local reference to the shrink gun's
+    first aiming effect (`TUnk7F1DDAA8 &rAim = m_pUnk550->m_aUnk10[0];`)
+    so `addi r9, r3, 0x10` is kept for both field reads. Its timers use
+    `!(m_fUnk55C <= 0.0f)` outside and `!(m_fUnk55C > 0.0f)` inside (`bgt`).
+  - `Unk7F0967D4` (weapon to hand, goggles to head) follows ABob's and
+    AGhostGeneric's matrix pattern (scoped TRef per bone read, by-value
+    Multiply inline). Slot 162 (fire) matched as written.
