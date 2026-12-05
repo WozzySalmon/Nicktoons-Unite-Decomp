@@ -56,6 +56,8 @@ extern TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 // A .bss object whose first float Unk7F09B9C8 reads. ProDG reaches it with
 // lis/addi, not through r13, so it is bigger than 8 bytes; a vector is a guess.
 
+TDEFINE_CLASS(ADanny, APlayerEntity, 0x10000, 16);
+
 static TPString8Static s_strGhostFistCharging = "ghostfist_CHARGING";
 static TPString8Static s_strGhostFistChargingO = "ghostfist_CHARGINGo";
 static TPString8Static s_strGhostFistCharged = "ghostfist_CHARGED";
@@ -94,7 +96,6 @@ static TPString8Static s_strReleaseGhostKick = "ReleaseGhostKick";
 static TPString8Static s_strReleaseGhostKick2 = "ReleaseGhostKick2";
 static TPString8Static s_strPhaseJump = "phasejump";
 
-TDEFINE_CLASS(ADanny, APlayerEntity, 0x10000, 16);
 
 ADanny::ADanny()
     : APlayerEntity(3, lbl_80195920 != 0 ? lbl_80196F10 : lbl_80196F0C)
