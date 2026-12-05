@@ -525,29 +525,35 @@ void ATimmy::Unk7F0A76E4(TINT a_iUnk)
         m_iUnk31C = 1;
         break;
     case 2: {
-        // Near miss (2 instructions): the original shares one PlayAnimation call
-        // between the four combo animations below.
+        // Each path ends with the same three statements, which GCC merges into
+        // one PlayAnimation call and one tail, as in the original. Still 7 off:
+        // the original loads m_pWeapon558 into r3 after the store of 3.
         TBOOL bStarted = TTRUE;
         TBOOL bMoving = m_oComponents.m_pMotor->Unk11() > 0.1f;
         switch (m_iUnk56C) {
         case 0:
-            if (!bMoving)
+            if (!bMoving) {
                 m_pAnimD0->PlayAnimation(g_strAttackCombo1.m_oString);
-            else
+                m_iUnk56C = 3;
+                m_pWeapon558->Unk7F18B524(0, 1);
+            } else {
                 m_pAnimD0->PlayAnimation(g_strAttackCombo1O.m_oString);
-            m_iUnk56C = 3;
-            m_pWeapon558->Unk7F18B524(0, 1);
+                m_iUnk56C = 3;
+                m_pWeapon558->Unk7F18B524(0, 1);
+            }
             break;
         case 1:
             if (!bMoving) {
                 m_pAnimD0->PlayAnimation(g_strAttackCombo2.m_oString);
+                m_iUnk56C = 3;
+                m_pWeapon558->Unk7F18B524(0, 1);
             } else {
                 m_pAnimD0->Unk7F020DF4(g_strAttackCombo1.m_oString);
                 m_pAnimD0->Unk7F020DF4(g_strAttackCombo1O.m_oString);
                 m_pAnimD0->PlayAnimation(g_strAttackCombo2O.m_oString);
+                m_iUnk56C = 3;
+                m_pWeapon558->Unk7F18B524(0, 1);
             }
-            m_iUnk56C = 3;
-            m_pWeapon558->Unk7F18B524(0, 1);
             break;
         default:
             bStarted = TFALSE;

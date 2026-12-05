@@ -10992,8 +10992,13 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   counted effect models (`TRef<AModelInstance>` at 0x598) and an animation
   state machine. Its main vtable is `lbl_80059B18`, its TObject vtable
   `lbl_8005A158`.
-  - Near miss: `Unk7F0A76E4` (185 vs 183 instructions: the original shares
-    one `PlayAnimation` call between the four combo animations).
+  - Near miss: `Unk7F0A76E4`. The original shares one `PlayAnimation` call
+    and one `m_iUnk56C = 3; m_pWeapon558->Unk7F18B524(0, 1)` tail between the
+    four combo animations: writing those three statements out in each of the
+    four paths lets GCC cross-jump them the same way (183 instructions, 7
+    differ). Left: the original loads `m_pWeapon558` into r3 after the store
+    of 3; ours loads it into r11 before the store (casts and `TFALSE/TTRUE`
+    arguments change nothing).
   - Constructor: the Timmy weapons are given their owner through
     `ATimmyWeapon` slot 14 (`Unk64(this)`, vtable offset 0x70); the remedy box
     through `AWeapon::Unk7F18BA14` (offset 0x38). `new TUnk7F18D708` needs the
