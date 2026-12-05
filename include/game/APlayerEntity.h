@@ -87,7 +87,7 @@ public:
     void Unk7F0A0190(TINT a_iUnk) __asm__("fn_7F0A0190");
     void Unk7F0A43BC() __asm__("fn_7F0A43BC");
     TBOOL Unk7F0A0334(TINT a_iOn) __asm__("fn_7F0A0334");
-    TBOOL Unk7F0A0374(TINT a_iOn) __asm__("fn_7F0A0374");
+    TBOOL Unk7F0A0374(TINT a_iOn);
     void Unk7F0A4FAC() __asm__("fn_7F0A4FAC");
     void Unk7F0A62F0(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F0A62F0");
     static void Unk7F0A43C8(void *a_pUnk, TINT a_iSound, void *a_pPlayer) __asm__("fn_7F0A43C8");

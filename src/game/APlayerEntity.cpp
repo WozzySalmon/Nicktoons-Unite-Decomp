@@ -920,13 +920,7 @@ TBOOL APlayerEntity::Unk7F0A0334(TINT a_iOn)
 
 TBOOL APlayerEntity::Unk7F0A0374(TINT a_iOn)
 {
-    TFLOAT fValue;
-    if (a_iOn == 1) {
-        fValue = m_fUnk308;
-    } else {
-        fValue = 0.0f;
-    }
-    m_fUnk30C = fValue;
+    m_fUnk30C = (a_iOn == 1) ? m_fUnk308 : 0.0f;
     if (m_iUnk304 == 1 && a_iOn == 0) {
         m_iUnk304 = a_iOn;
         return 1;

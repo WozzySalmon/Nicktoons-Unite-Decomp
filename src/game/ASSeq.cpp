@@ -536,8 +536,7 @@ TBOOL ASSeq::Unk7F239E34(TINT a_iTrack, TFLOAT a_fDeltaTime)
     Instruction *pInst = m_ppTracks[a_iTrack];
     ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);
     if (pActor != TNULL) {
-        pActor->Unk7(pInst->m_iType, pInst, a_fDeltaTime);
-        return TTRUE;
+        return pActor->Unk7(pInst->m_iType, pInst, a_fDeltaTime);
     }
 
     MiniGameInstruction *pMiniGame = (MiniGameInstruction *)pInst;
