@@ -480,6 +480,73 @@ ASoundVoice::ASoundVoice()
 {
 }
 
+void ASoundManager::Unk7F03E3F4(ASoundBank *a_pBank)
+{
+    ASoundDef *pSounds = m_aSounds;
+    for (TINT i = 0; i < 0x293; i++) {
+        ASoundDef *pSound = &pSounds[i];
+        for (TINT j = 0; j < pSound->m_oSamples.Size(); j++) {
+            ASoundSample &rSample = pSound->m_oSamples[j];
+            if (a_pBank == rSample.m_pBank)
+                rSample.m_iFrequency = rSample.m_fUnk14 * a_pBank->GetFrequency(rSample.m_iIndex);
+        }
+    }
+}
+
+TINT ASoundManager::Unk7F040374(ASoundDef *a_pSound, TINT a_iTrack, TINT a_iStart, TINT a_iEnd)
+{
+    TINT *pCounts = a_pSound->m_oUnk30.m_aItems;
+    TINT *pWeights = (TINT *)TMalloc(pCounts[a_iTrack] * sizeof(TINT), g_pUnk800E86D0[0], TNULL, -1);
+    TINT iTotal = 0;
+    TINT n = 0;
+    for (TINT i = a_iStart; i < a_iEnd; i++) {
+        pWeights[n] = a_pSound->m_oSamples.At(i).m_iWeight;
+        iTotal += pWeights[n];
+        n++;
+    }
+    TINT *pTable = (TINT *)TMalloc(iTotal * sizeof(TINT), g_pUnk800E86D0[0], TNULL, -1);
+    TINT iEntry = 0;
+    TINT j = 0;
+    for (TINT i = a_iStart; i < a_iEnd; i++, j++) {
+        for (TINT k = 0; k < pWeights[j]; k++)
+            pTable[iEntry++] = i;
+    }
+    TINT iResult = pTable[ARandom::ms_pSingleton->m_oRandom.GetInt(iTotal)];
+    if (pWeights)
+        TFree(pWeights);
+    if (pTable)
+        TFree(pTable);
+    return iResult;
+}
+
+void ASoundManager::Unk7F0401BC(ASoundVoice *a_pVoice, TINT a_iType)
+{
+    T2DList<ASoundCommand>::Iterator it, itEnd;
+    it = a_pVoice->m_oUnk54.m_pCommands->Begin();
+    itEnd = a_pVoice->m_oUnk54.m_pCommands->End();
+    for (T2DList<ASoundCommand>::Iterator itCur = it; itCur != itEnd;) {
+        ASoundCommand *pCommand = itCur;
+        if (pCommand->m_iType == a_iType) {
+            T2DList<ASoundCommand>::Iterator itErase(pCommand);
+            itCur = a_pVoice->m_oUnk54.m_pCommands->Erase(itErase);
+            m_oCommandPool.Delete(pCommand);
+        } else {
+            ++itCur;
+        }
+    }
+}
+
+void ASoundManager::Unk7F0402B8(ASoundVoice *a_pVoice, TINT a_iType, TFLOAT a_fValue)
+{
+    T2DList<ASoundCommand>::Iterator it, itEnd;
+    it = a_pVoice->m_oUnk54.m_pCommands->Begin();
+    itEnd = a_pVoice->m_oUnk54.m_pCommands->End();
+    for (T2DList<ASoundCommand>::Iterator itCur = it; itCur != itEnd; ++itCur) {
+        if (itCur->m_iType == a_iType)
+            itCur->m_vValue.x = a_fValue;
+    }
+}
+
 void ASoundVoice::Unk7F03FFC8()
 {
     T2DList<ASoundCallback> *pEndCallbacks = &m_aCallbacks[1];

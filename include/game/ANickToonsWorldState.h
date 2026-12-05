@@ -93,7 +93,7 @@ public:
     TINT Unk7F03E3B8() __asm__("Unk7F03E3B8__13ASoundManager");
     // Used by AApplication.
     void Load(const TCHAR *a_szFile) __asm__("fn_7F03C948");
-    void Unk7F03E3F4(TUnk7F043640 *a_pUnk) __asm__("fn_7F03E3F4");
+    void Unk7F03E3F4(TUnk7F043640 *a_pUnk) __asm__("Unk7F03E3F4__13ASoundManagerP10ASoundBank");
 
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     static TUnk80195730 *GetSingleton() { return ms_pSingleton; }

@@ -64,9 +64,12 @@ struct ASoundSample {
     ASoundBank *m_pBank;    // 0x0
     TINT m_iIndex;          // 0x4
     TFLOAT m_fVolume;       // 0x8
-    TUINT8 m_aUnk0C[0x14];  // 0xC
+    TUINT8 m_aUnk0C[0x8];   // 0xC
+    TFLOAT m_fUnk14;        // 0x14: scales the bank's frequency
+    TUINT8 m_aUnk18[0x8];   // 0x18
     TINT m_iFrequency;      // 0x20
-    TUINT8 m_aUnk24[0xC];   // 0x24
+    TUINT8 m_aUnk24[0x8];   // 0x24
+    TINT m_iWeight;         // 0x2C: its chance to be picked in its track
 };
 
 // A sound's samples: a dynamic vector without the virtual destructor (0x14
@@ -275,7 +278,9 @@ public:
     void Unk7F03D1EC();
     TINT Unk7F03E3D0(TINT a_iSound);
     // Called by the sound loader for a bank whose sounds did not load.
-    void Unk7F03E3F4(class ASoundBank *a_pBank) __asm__("fn_7F03E3F4");
+    // Sets the frequency of every sample from a_pBank: the bank's frequency
+    // times the sample's scale at 0x14.
+    void Unk7F03E3F4(class ASoundBank *a_pBank);
     // Sets the function that is called with a playing sound's handle and a_pData
     // when the sound ends.
     void Unk7F03CFA8(TINT a_iSound, TINT a_iFlag, void (*a_pCallback)(void *, TINT, void *), void *a_pData);
@@ -309,12 +314,17 @@ public:
     void Unk7F03D31C(TINT a_iSound, TFLOAT a_fVolume, TFLOAT a_fTime);
     ASoundCommand *Unk7F03E728(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample, TFLOAT a_fValue,
                                ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2);
-    void Unk7F0402B8(ASoundVoice *a_pVoice, TINT a_iUnk, TFLOAT a_fVolume) __asm__("fn_7F0402B8");
+    // Sets the value of each of a_pVoice's commands of type a_iType.
+    void Unk7F0402B8(ASoundVoice *a_pVoice, TINT a_iType, TFLOAT a_fValue);
     // Sets sound a_iSound's pitch over a_fTime seconds.
     void Unk7F03D790(TINT a_iSound, TFLOAT a_fPitch, TFLOAT a_fTime);
     // Stops sound a_iSound, fading it out over a_fTime seconds.
     void Unk7F03D0A0(TINT a_iSound, TFLOAT a_fTime);
-    void Unk7F0401BC(ASoundVoice *a_pVoice, TINT a_iUnk) __asm__("fn_7F0401BC");
+    // Picks one of a_pSound's samples a_iStart..a_iEnd - 1 (track a_iTrack)
+    // at random, each as likely as its weight.
+    TINT Unk7F040374(ASoundDef *a_pSound, TINT a_iTrack, TINT a_iStart, TINT a_iEnd);
+    // Removes a_pVoice's commands of type a_iType.
+    void Unk7F0401BC(ASoundVoice *a_pVoice, TINT a_iType);
     // Make a command for a voice (fn_7F03E650 without a value, fn_7F03E728
     // with a float, fn_7F03E810 with a position) and queue it.
     ASoundCommand *Unk7F03E650(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample,

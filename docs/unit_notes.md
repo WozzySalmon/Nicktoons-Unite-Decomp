@@ -14397,3 +14397,15 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   `pCallbacks[i]` (gives the down-counted loop), `IsLinked() == TTRUE` (gives
   `cmpwi 1; bne`), and the field stores in the order 8, 14, 18, 1C, C, 10
   (the scheduler reorders them to the original's 10, 1C, 8, 14, 18, C).
+- `game/Unk7F037D6C`: the command-list loops `Unk7F0401BC` (remove commands
+  of a type) and `Unk7F0402B8` (set their value) match. Both keep three
+  iterators on the stack: `it` and `itEnd` default-constructed then assigned
+  from `Begin()`/`End()`, and the loop iterator copied from `it`. The erase
+  passes a named `Iterator itErase(pCommand)` to `Erase(Iterator &)`
+  (fn_7F042128). `Unk7F03E3F4(ASoundBank *)` (bank frequency times the
+  sample's scale at 0x14, over the 0x293 ordinary sounds) needs
+  `a_pBank == rSample.m_pBank` in that order. `Unk7F040374` (weighted random
+  sample of a track; weight at sample 0x2C) needs the per-track counts read
+  through a pointer local (`pCounts[a_iTrack]` gives `lwzx r3,r5,r9`) and a
+  separate index for the weights array. AApplication's stand-in class
+  `TUnk7F043640` is `ASoundBank` (its `Find` is at 0x7F043640).
