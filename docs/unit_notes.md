@@ -14251,3 +14251,11 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   either store. `SetTransform` is 10 instructions off: the original loads
   the 0.0f and 1.0f constants before the transform's fields (Set, named
   constants and member stores all load them after).
+- `TUnk8019570C` (the sound loader) now verifies completely: the
+  destructor clears both lists in its body before the members' destructors
+  run; `Unk7F0397A4/9884` load banks by name (`ASoundBank::Find` of a pooled
+  string, `LoadSounds`, then the sound manager's `Unk7F03E3F4` when that
+  fails); `Unk7F039A84/9B20` unload a list through `At(i)` (the
+  offset-first element access). The `T2DynamicVector<TUnk8019570CEntry>`
+  copies `Size`, `Begin`, `Find` and the destructor are named, so -frepo
+  emits them.

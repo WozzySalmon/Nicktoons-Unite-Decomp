@@ -25,14 +25,20 @@ class TUnk8019570C : public TUnkSingletonBaseD<TUnk8019570C> {
 public:
     typedef T2DynamicVector<TUnk8019570CEntry> Vector;
 
-    TUnk8019570C() __asm__("fn_7F039648");
+    TUnk8019570C();
     virtual ~TUnk8019570C();
 
     static TUnk8019570C *ms_pSingleton __asm__("lbl_8019570C");
 
     // Remembers a bank (once).
-    void Unk7F039960(void *a_pBank, TINT a_iFlag) __asm__("fn_7F039960");
-    void Unk7F0399F0(void *a_pBank) __asm__("fn_7F0399F0");
+    void Unk7F039960(void *a_pBank, TINT a_iFlag);
+    void Unk7F0399F0(void *a_pBank);
+    // Load the named banks and remember them in the first / second list.
+    void Unk7F0397A4(const TCHAR **a_ppNames, TINT a_iCount);
+    void Unk7F039884(const TCHAR **a_ppNames, TINT a_iCount);
+    // Unload the banks of the first / second list (and empty it for 1).
+    void Unk7F039A84(TINT a_iClear);
+    void Unk7F039B20(TINT a_iClear);
 
     Vector m_oUnk4;  // 0x4: loaded for a level
     Vector m_oUnk1C; // 0x1C
