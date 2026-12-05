@@ -4,6 +4,8 @@
 #include "game/APlayerEntity.h"
 #include "game/AShield.h"
 #include "game/ACamera.h"
+#include "game/AApplication.h"
+#include "game/AFreeCamera.h"
 #include "game/TUnk8019599C.h"
 #include "game/TUnk80195C40.h"
 #include "game/TUnk7F1E5D34.h"
@@ -722,10 +724,10 @@ void APlayerEntity::Unk7F0A33DC()
     if (m_iUnk40C != 0) {
         Unk7F0A4940();
         if (m_iUnk40C == 4) {
-            ((AAbilityPod *)m_iUnk410)->Unk7F11FD24(1);
+            m_pUnk410->Unk7F11FD24(1);
         }
         m_iUnk40C = 0;
-        m_iUnk410 = 0;
+        m_pUnk410 = TNULL;
     }
 }
 
@@ -861,6 +863,60 @@ void APlayerEntity::Unk7F07F678(TINT a_iUnk)
 {
     ANTCharEntity::Unk7F07F678(a_iUnk);
     Unk7F0A5660()->Unk7F1ED4CC(a_iUnk);
+}
+
+// Called every frame by slot 11 while 0x40C is set: the steps of using the
+// ability pod at 0x410. 1: when the walk to it ends, take the input away and
+// tell the pod (event 0x75); 2: when the pod is ready, walk onto it facing
+// the camera; 3: when there, tell the pod again; 4: when the pod is done,
+// walk back to 0x420; 5: when there, stop. A failed walk ends it.
+void APlayerEntity::Unk7F0A4FF4()
+{
+    switch (m_iUnk40C) {
+    case 1:
+        if (m_iUnk400 == 1) {
+            if (m_iUnk404 == 0) {
+                m_iUnk40C = 0;
+                m_pUnk410 = TNULL;
+            } else {
+                m_iUnk40C = 2;
+                FindComponent<APlayerInputComponent>()->SetUnk10(0);
+                m_pUnk410->Unk7F084650(static_cast<TObject *>(this), 0x75, TNULL);
+            }
+        }
+        break;
+    case 2:
+        if (m_pUnk410->Unk7F120FA8()) {
+            TVector4 vCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation();
+            TVector4 vDirection = vCamera - GetTranslation();
+            vDirection.NormaliseXZ();
+            Unk7F0A4400(&m_pUnk410->m_vTranslation, &vDirection);
+            m_iUnk40C = 3;
+        }
+        break;
+    case 3:
+        if (m_iUnk400 == 1) {
+            if (m_iUnk404 == 0) {
+                m_iUnk40C = 0;
+                m_pUnk410 = TNULL;
+            } else {
+                m_pUnk410->Unk7F084650(static_cast<TObject *>(this), 0x75, TNULL);
+                m_iUnk40C = 4;
+            }
+        }
+        break;
+    case 4:
+        if (m_pUnk410->Unk7F120FF0()) {
+            Unk7F0A4400(&m_vUnk420, TNULL);
+            m_iUnk40C = 5;
+        }
+        break;
+    case 5:
+        if (m_iUnk400 == 1) {
+            m_iUnk40C = 0;
+        }
+        break;
+    }
 }
 
 // Slot 189: walks the player to *a_pPosition under AI control (the input
@@ -1380,7 +1436,7 @@ APlayerEntity::APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName)
     , m_iUnk404(0)
     , m_fUnk408(0.0f)
     , m_iUnk40C(0)
-    , m_iUnk410(0)
+    , m_pUnk410(TNULL)
     , m_iUnk430(0)
     , m_iUnk434(0)
     , m_fUnk43C(0.0f)
@@ -1549,10 +1605,10 @@ TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
         }
         if (i == lbl_80195A1C && m_iUnk400 == 1) {
             m_iUnk40C = 0;
-            m_iUnk410 = 0;
+            m_pUnk410 = TNULL;
         } else {
             m_iUnk40C = 1;
-            m_iUnk410 = (TINT)a_pTarget;
+            m_pUnk410 = static_cast<AAbilityPod *>(a_pTarget);
         }
         return 1;
     }

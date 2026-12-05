@@ -11,6 +11,7 @@ class AShield;
 class TUnk7F1E5D34;
 class TUnk7F1E6BEC;
 class APropBomb;
+class AAbilityPod;
 class AAnimationBreakpoint;
 class TUnk7F01DBCC;
 class TUnk7F0A8010;
@@ -85,6 +86,8 @@ public:
                      TFLOAT a_f2, TINT a_i4, TINT a_i5, TINT a_i6) __asm__("fn_7F0A00C4");
     void Unk7F0A0190(TINT a_iUnk);
     void Unk7F0A43BC();
+    // The steps of using the ability pod at 0x410 (slot 11 calls it).
+    void Unk7F0A4FF4();
     TBOOL Unk7F0A0334(TINT a_iOn);
     TBOOL Unk7F0A0374(TINT a_iOn);
     void Unk7F0A4FAC();
@@ -265,7 +268,7 @@ public:
     TINT m_iUnk404;                  // 0x404
     TFLOAT m_fUnk408;                // 0x408
     TINT m_iUnk40C;                  // 0x40C
-    TINT m_iUnk410;                  // 0x410: the ability pod picked up in state 4
+    AAbilityPod *m_pUnk410;          // 0x410: the ability pod being used (0x40C its step)
     TUINT8 m_aUnk414[0x420 - 0x414]; // 0x414..0x41F
     TVector4 m_vUnk420;              // 0x420: where the player stands to use a pod
     TINT m_iUnk430;                  // 0x430

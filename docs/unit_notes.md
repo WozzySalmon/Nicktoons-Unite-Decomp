@@ -14875,3 +14875,11 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   original keeps `&m_oComponents` in a register; direct `m_pNavigator`
   reads don't), stores `m_iUnk400` before `m_iUnk404` in the source to get
   0x404 first, and calls the ground motor's slot 51 (`Unk7F0BAC6C(1)`).
+- `game/APlayerEntity.cpp`: `Unk7F0A4FF4` (fn_7F0A4FF4, called by slot 11
+  while 0x40C is set) verifies: the five steps of using an ability pod
+  (`AAbilityPod *m_pUnk410`, was a `TINT`; 0x40C is the step). Each case
+  ends with its `m_iUnk40C = n;` store, which the original shares; the
+  "walk failed" path is written `m_iUnk40C = 0; m_pUnk410 = TNULL;` (GCC
+  emits the two zero stores in reverse, so the 0x40C one comes last and
+  joins the shared store). The camera position is
+  `TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation()`.
