@@ -1333,3 +1333,13 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   constructor the other scalars had to be in the initialiser list, not the
   body, to get the original's store order. (Music manager constructor
   `fn_7F039DC4`.)
+- **A loop entered with `b` to a test at its bottom:** GCC 2.95's
+  `expand_end_loop` moves the code from the loop's start up to its first
+  conditional jump to the loop's end label to the bottom, and enters the
+  loop with a `b` to it. So when the original's loop is `b TEST; BODY; INC;
+  TEST: ...; bne BODY`, the source's first exit from the loop is a plain
+  `if (...) break;` and everything before it ends up in TEST. A block such
+  as `{ i = -1; break; }` is not a conditional jump to the end, so the
+  rotation runs on to a later `break` and the layout changes. The voice
+  search `Unk7F03F2BC` (game/Unk7F037D6C.cpp) needed `if (i == iLast)
+  break;` with the found case as `goto found;` past the `i = -1`.

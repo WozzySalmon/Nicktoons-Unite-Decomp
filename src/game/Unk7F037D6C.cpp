@@ -572,21 +572,24 @@ TINT ASoundManager::Unk7F03CCBC(TINT a_iSound, TFLOAT a_fVolume, TINT a_i0, TFLO
 
 // Not matching yet: the original's loop enters at the wrap-around test and
 // walks a pointer to the voices' start times.
+// Finds the next voice after the last one found (wrapping at 128) whose
+// start time (0x14) is not positive and for which Unk7F03E3D0 isn't 1; -1
+// if none. The found case jumps past the -1: only then is the `i == iLast`
+// test the loop's own exit, which GCC moves to the bottom of the loop.
 TINT ASoundManager::Unk7F03F2BC()
 {
     TINT iLast = m_iUnkAAEB0;
-    TINT i = iLast + 1;
-    for (;;) {
+    TINT i;
+    for (i = iLast + 1;; i++) {
         if (i == 128)
             i = 0;
-        if (i == iLast) {
-            i = -1;
+        if (i == iLast)
             break;
-        }
         if (!(m_oVoices.m_aVoices[i].m_fUnk14 > 0.0f) && Unk7F03E3D0(i) != 1)
-            break;
-        i++;
+            goto found;
     }
+    i = -1;
+found:
     if (i != -1)
         m_iUnkAAEB0 = i;
     return i;
@@ -1032,7 +1035,7 @@ extern "C" signed char fn_7F2D91B4(TINT, TINT);
 extern "C" signed char fn_7F2DBDB4(TINT a_iSample, TINT a_iMode);
 extern "C" TINT fn_7F2D8D10(TINT a_iChannel, TINT a_iSample, void *a_pDsp, TBOOL a_bPaused);
 // FMOD's FSOUND_SetPriority.
-extern "C" signed char fn_7F2D9C20(TINT a_iChannel, TINT a_iPriority);
+extern "C" signed char fn_7F2D9C20(TINT a_iChannel, TUINT8 a_uiPriority);
 extern "C" signed char fn_7F2DA224(TINT a_iChannel, TFLOAT a_fMin, TFLOAT a_fMax);
 
 // Not matching yet (303 of 304 instructions): the original passes the
@@ -1064,9 +1067,7 @@ void ASoundManager::Unk7F03F370(ASoundCommand *a_pCommand)
                 iVolume = pPart->m_fVolume * 255.0f;
             fn_7F2D91B4(pPart->m_iChannel, iVolume);
             fn_7F2D9040(pPart->m_iChannel, pPart->m_iFrequency);
-            TUINT uiPriority = pSound->m_ui8Priority;
-            if (uiPriority > 128)
-                uiPriority = 128;
+            TUINT8 uiPriority = pSound->m_ui8Priority > 128 ? 128 : pSound->m_ui8Priority;
             fn_7F2D9C20(pPart->m_iChannel, uiPriority);
             if (pPart->m_iUnk10 & 4) {
                 TVector3 vPosition;
@@ -1083,7 +1084,8 @@ void ASoundManager::Unk7F03F370(ASoundCommand *a_pCommand)
             for (T2DList<ASoundCallback>::Iterator it = pVoice->m_aCallbacks[0].Begin(); it != pVoice->m_aCallbacks[0].End(); ++it)
                 it->m_pfnCallback(TNULL, pVoice - m_oVoices.m_aVoices, it->m_pData);
             if (a_pCommand->m_iUnk2C != -1) {
-                TINT iLoops = pVoice->m_oUnk70.m_aItems[a_pCommand->m_iUnk2C];
+                TINT *pLoops = pVoice->m_oUnk70.m_aItems;
+                TINT iLoops = pLoops[a_pCommand->m_iUnk2C];
                 if (iLoops == -1) {
                     TINT iFirst = 0;
                     for (TINT i = 0; i < a_pCommand->m_iUnk2C; i++)
@@ -1099,7 +1101,7 @@ void ASoundManager::Unk7F03F370(ASoundCommand *a_pCommand)
                     }
                     Unk7F0404D4(pVoice, a_pCommand->m_iUnk2C, iFirst, iEnd, a_pCommand->m_iUnk10, 0.1f, 0);
                 } else if (iLoops > 0) {
-                    pVoice->m_oUnk70.m_aItems[a_pCommand->m_iUnk2C] = iLoops - 1;
+                    pLoops[a_pCommand->m_iUnk2C] = iLoops - 1;
                     TINT iFirst = 0;
                     for (TINT i = 0; i < a_pCommand->m_iUnk2C; i++)
                         iFirst += pSound->m_oUnk30.m_aItems[i];

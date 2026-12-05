@@ -14691,3 +14691,17 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     now offers all five (they verify), but GCC emits them in another order
     than the original (sample `Clear`, `Size`, `Begin`, the TString8
     `Clear`, `Front`, `IsEmpty`); the unit is still NonMatching.
+- `game/Unk7F037D6C`: the voice search `Unk7F03F2BC` matches. The
+  original's loop starts with `b` to a test at the bottom (wrap at 128,
+  then `i != iLast`), so `if (i == iLast) break;` is the loop's first
+  exit; the found case is `goto found;` past the `i = -1` (with `{ i = -1;
+  break; }` in the loop, or a found `break`, GCC rotates more of the body
+  and the layout differs; an inline helper with `return`s is 46).
+- `Unk7F03F370` (sample play) is 12 off now (was 183): FSOUND_SetPriority
+  (`fn_7F2D9C20`) takes a `TUINT8` priority, passed through a `TUINT8`
+  local set with `?:` (`p > 128 ? 128 : p`; the `if` form or a `TINT`
+  local lose the `clrlwi`, the `?:` straight in the call loads the channel
+  first). The loop counts go through `TINT *pLoops =
+  pVoice->m_oUnk70.m_aItems` (index-first `lwzx`). Left: the two
+  `iFirst` sums compare `i < n` as `cmpw iFirst, n` instead of the
+  original's `cmpwi n, 0`, and the registers of the count pointer.
