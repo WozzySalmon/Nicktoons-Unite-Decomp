@@ -31,11 +31,7 @@ TBOOL Unk7F012F60(TObject *a_pDevice)
             pDevice = static_cast<TInputDeviceController *>(a_pDevice);
         TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
         TINT iPlayer = pPlayers->Unk7F1C69C4(pDevice);
-        APlayerEntity *pPlayer = TNULL;
-        if (iPlayer <= 3) {
-            APlayerEntity **ppPlayers = pPlayers->m_apPlayers.GetArray();
-            pPlayer = ppPlayers[iPlayer];
-        }
+        APlayerEntity *pPlayer = pPlayers->GetPlayer(iPlayer);
         if (pPlayer != TNULL) {
             if (pPlayer->Unk7F080388() == 1)
                 return TTRUE;

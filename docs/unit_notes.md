@@ -14810,3 +14810,9 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   object: dtk does not make a gap object for it, ngcld fails silently and
   GNU ld names the undefined `s_fRingTilt`. Fix: `game/Unk7F1E5D34.cpp`
   owns `.sbss 0x801974EC-0x801974F0`.
+- `game/Unk7F012F1C.cpp` (input helpers) now matches 9 of 9 and links as
+  `Matching`: `Unk7F012F60` picks the player with
+  `TUnk80195D14::GetPlayer(iPlayer)` (the inline `iPlayer <= 3 ?
+  m_apPlayers[iPlayer] : TNULL`); the open-coded `pPlayer = TNULL; if
+  (iPlayer <= 3) pPlayer = ...` order puts the null branch first, and a
+  ternary on `GetArray()[i]` swaps the `lwzx` operands.
