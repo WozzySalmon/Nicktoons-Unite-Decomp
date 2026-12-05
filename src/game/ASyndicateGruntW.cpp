@@ -27,18 +27,17 @@ ASyndicateGruntW::ASyndicateGruntW(TINT a_iUnk)
     m_pModel430->Unk7F05C010(0);
     m_pModel430->Unk7F05C808();
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
-        TString8 oBone("c_spine1", TNULL);
-        m_iBone434 = oModel->Unk7F05C1C0(oBone);
+        TRef<AModelInstance> oModel;
+        oModel = m_pAnimD0->GetModelInstance();
+        m_iBone434 = oModel->Unk7F05C1C0(TString8("c_spine1", TNULL));
     }
 }
 
 ASyndicateGruntW::~ASyndicateGruntW()
 {
-    AModelInstance *pModel = m_pModel430.Get();
+    AModelInstance *pModel = m_pModel430;
     m_pModel430 = TNULL;
-    if (pModel)
-        lbl_801958A0->Unk7F05F410(pModel);
+    lbl_801958A0->Unk7F05F410(pModel);
 }
 
 void ASyndicateGruntW::Unk7F082B5C(TFLOAT a_fDeltaTime)
@@ -46,7 +45,8 @@ void ASyndicateGruntW::Unk7F082B5C(TFLOAT a_fDeltaTime)
     ASyndicateGrunt::Unk7F082B5C(a_fDeltaTime);
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
+        TRef<AModelInstance> oModel;
+        oModel = m_pAnimD0->GetModelInstance();
         oModel->Unk7F05C25C(m_iBone434, oMatrix);
     }
     m_pModel430->Unk7F05BBDC(oMatrix);
@@ -57,7 +57,8 @@ void ASyndicateGruntW::Unk7F083C50()
     ANTCharEntity::Unk7F083C50();
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
+        TRef<AModelInstance> oModel;
+        oModel = m_pAnimD0->GetModelInstance();
         oModel->Unk7F05C25C(m_iBone434, oMatrix);
     }
     m_pModel430->Unk7F05BBDC(oMatrix);
@@ -72,22 +73,21 @@ void ASyndicateGruntW::Unk7F08461C(TINT a_iUnk)
 void ASyndicateGruntW::Unk7F0C091C(TFLOAT a_fUnk)
 {
     {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
-        oModel->Unk7F05C5A0(0.0f);
+        TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
+        ref->Unk7F05C5A0(a_fUnk);
     }
-    m_pModel430->Unk7F05C5A0(0.0f);
+    m_pModel430->Unk7F05C5A0(a_fUnk);
 }
 
 void ASyndicateGruntW::Unk7F0BCCC0(TINT a_iUnk)
 {
     ASyndicateGrunt::Unk7F0BCCC0(a_iUnk);
-    ANTWorldEntityAnimated::Unk7F08461C(0);
+    Unk7F08461C(a_iUnk);
 }
 
 void ASyndicateGruntW::Unk7F07A364(TFLOAT a_fDeltaTime)
 {
     ANTCharEntity::Unk7F07A364(a_fDeltaTime);
-    TFLOAT fUnk = m_fUnk240;
     AModelInstance *pModel = m_pModel430;
-    pModel->m_vUnk20.Set(fUnk, fUnk, fUnk, 1.0f);
+    pModel->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
 }

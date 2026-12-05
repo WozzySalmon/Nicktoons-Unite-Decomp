@@ -5337,8 +5337,16 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
 - Slot 17 (`Unk7F084614`) returns a number: `fn_7F084EA4` returns a masked byte. Slot 19 is the shared `Unk7F082814(TBOOL a_bOn)` (r4 is passed to every component); slot 33 takes a `TObject` whose `ANTWorldEntity` base is at +0x18 — `AsWorldEntity(TObject &)` in the header uses a reference cast, which has no null check. The original's extra null-pointer increment after each counted-pointer release is now written by `TRef`'s destructor; the three functions still differ in other ways (the constructor by 4 instructions).
 - `TRef<AModelInstance>`'s counted-pointer pattern in this unit is: default construct, assign the model, use it, then let the destructor release it; getting GCC to keep `this`, the translation pointer and the counted-pointer slot in the original's registers is the remaining blocker.
 - `game/ASyndicateGruntW.cpp` (was `game/Unk7F0CD640.cpp`) has its real source
-  but stays NonMatching: the constructor, destructor, slots 11/22, 175, 147
-  and 132 still differ. Slots 18, 145, the four class functions and the static
+  but stays NonMatching: only the constructor and the destructor still differ
+  (both in the scheduling of the `TRef` null stores; the constructor is
+  127/127 with 36 differing, the destructor 78/78 with 9). Later fixes:
+  slots 11/22 and 175 use `TRef<AModelInstance> oModel; oModel = ...;`
+  (declared, then assigned), and slot 175 is AEnemy's inline body
+  (`TRef ref(m_pAnimD0->GetModelRef())`) with the float passed on; slot 147
+  calls slot 18 virtually with its argument (`Unk7F08461C(a_iUnk)`); slot 132
+  passes `m_fUnk240` three times with no local; the destructor calls
+  `Unk7F05F410` with no null test; the constructor passes the bone name as a
+  temporary `TString8`. The paragraphs below are the older state. Slots 18, 145, the four class functions and the static
   initialiser are VERIFIED; the create functions and the two `_GLOBAL_`
   functions are UNVERIFIED as expected (a call to a local name that appears
   in many units cannot be checked by address).
