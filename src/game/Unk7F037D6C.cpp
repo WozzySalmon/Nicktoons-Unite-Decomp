@@ -1139,8 +1139,7 @@ void ASoundManager::OnChildDied(TClass *a_pClass, TTask *a_pDeletedTask)
 }
 
 // Stops every voice, drops all commands and streams, empties the music
-// sounds' samples and starts the clock again (OpenBarnyard's Reset). Two
-// instructions off, like OnCreate: the music loop's test.
+// sounds' samples and starts the clock again (OpenBarnyard's Reset).
 TBOOL ASoundManager::Reset()
 {
     Unk7F03D1EC();
@@ -1150,7 +1149,8 @@ TBOOL ASoundManager::Reset()
         GetVoice(i)->Unk7F03FFC8();
     m_oStreams.DeleteAll(&m_oStreamPool);
     m_oUnkA8E18.Clear();
-    for (TINT iSound = 0x293; iSound < 0x2B3; iSound++) {
+    TINT iEnd = 0x2B3;
+    for (TINT iSound = 0x293; iSound < iEnd; iSound++) {
         ASoundDef *pSounds = m_aSounds;
         pSounds[iSound].m_oSamples.Clear();
         pSounds[iSound].m_oSamples.Unk7F041788(0);
@@ -1161,12 +1161,13 @@ TBOOL ASoundManager::Reset()
     return TTRUE;
 }
 
-// Two instructions off: the original ends the loop with `cmpwi 0x2B3; blt`,
-// this gives `cmpwi 690; ble` (tried while, do-while and != forms).
+// The music sounds' end is held in a local: a literal bound gives
+// `cmpwi 690; ble` where the original has `cmpwi 0x2B3; blt`.
 TBOOL ASoundManager::OnCreate()
 {
     if (Unk7F03FC54() == 1) {
-        for (TINT iSound = 0x293; iSound < 0x2B3; iSound++)
+        TINT iEnd = 0x2B3;
+        for (TINT iSound = 0x293; iSound < iEnd; iSound++)
             m_oUnkA8E18.Push(iSound);
     }
     m_oListener.Connect(&g_pKernel->m_oEmitter, this, Unk7F03B770, 0);

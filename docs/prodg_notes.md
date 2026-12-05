@@ -1286,3 +1286,10 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **A base class's inline virtual called by name** (`ANTWorldEntity::Unk7F084810(a_iState, a_fTime);`) gives the base's store order inside an override; writing the same stores out may schedule them differently (ANTCharEntity slots 25 and 61).
 - **Small structs passed by value:** a plain 8-byte struct passed by value is loaded into registers at the callee's entry (`lwz rA,0(r5); lwz rB,4(r5)`). The original keeps the pointer and copies the struct word by word into a new stack copy when passing it on, which needs a user copy constructor that copies the whole object (`T(const T &o) { *this = o; }`); a member-by-member float copy gives `lfs`/`stfs` (game/ACamera.cpp `TUnkHudPair`).
 - **Int and float parameter order:** ints and floats take registers from separate sequences, so `(TINT, TINT, TFLOAT, TFLOAT)` and `(TINT, TFLOAT, TINT, TFLOAT)` use the same registers. The order still shows in a caller: the argument moves before a call are scheduled in parameter order, so try the interleavings when only those moves differ.
+- **Loop bound in a local (`blt N` vs `ble N-1`):** combine rewrites
+  `i < 691` into `i <= 690` (`cmpwi 690; ble`). When the original ends a
+  loop with `cmpwi N; blt` (the full bound and `blt`), the bound was a local
+  variable: `TINT iEnd = 0x2B3; for (i = 0x293; i < iEnd; i++)`. The
+  constant reaches the compare only after combine, so it stays `<`. (Sound
+  manager OnCreate and Reset, whose counter lives on the stack for a
+  `const TINT &` call.)

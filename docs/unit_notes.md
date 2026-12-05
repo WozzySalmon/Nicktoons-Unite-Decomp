@@ -14509,3 +14509,7 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   `DeleteAll(&m_oStreamPool)` (copies fn_7F041688/640/654).
   `ASoundSampleVector::Unk7F041788(n)` (fn_7F041788) drops the samples past
   n and reallocates.
+- `game/Unk7F037D6C`: OnCreate and Reset now VERIFY: the music loops' end
+  is a local (`TINT iEnd = 0x2B3;`), which keeps the original's
+  `cmpwi 0x2B3; blt` (rule in docs/prodg_notes.md). This supersedes the
+  "2 off" notes above.
