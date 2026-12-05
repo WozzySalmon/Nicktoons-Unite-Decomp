@@ -415,7 +415,7 @@ TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEv
         return iResult;
 }
 
-void APlayerInputComponent::Unk10()
+void APlayerInputComponent::Unk10(void *a_pUnk)
 {
 }
 

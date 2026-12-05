@@ -20,7 +20,7 @@ public:
     virtual void Unk6();
     virtual void Unk7(TBOOL a_bVisible);
     virtual void Unk9(TFLOAT a_fDeltaTime);
-    virtual void Unk10();
+    virtual void Unk10(void *a_pUnk);
 
     void Unk7F0BBC78();
     void Unk7F0BBC9C();
