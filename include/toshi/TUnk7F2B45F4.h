@@ -53,7 +53,10 @@ public:
     TFLOAT m_fUnk8C;       // 0x8C
     TFLOAT m_fUnk90;       // 0x90
     TFLOAT m_fUnk94;       // 0x94
-    TUINT32 m_uiUnk98;     // 0x98 (width/height packed)
+    union {
+        TUINT32 m_uiUnk98;       // 0x98: the width and height packed
+        TUINT16 m_auiSize98[2];  // 0x98: the width, 0x9A: the height
+    };
     TUINT32 m_uiUnk9C;     // 0x9C
     TUINT32 m_uiSize;      // 0xA0
 };

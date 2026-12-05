@@ -459,32 +459,29 @@ void TUnk7F2B45F4::Unk7F2B484C()
 {
     TUINT32 uiFlags = m_uiFlags;
     if (!(uiFlags & 0x20000000)) {
-        Unk8003C1F4(this, m_pData, (TUINT16)m_uiUnk78, (TUINT16)m_uiUnk9C, m_iUnk70, m_uiUnk78, m_uiUnk7C,
+        Unk8003C1F4(this, m_pData, m_auiSize98[0], m_auiSize98[1], m_iUnk70, m_uiUnk78, m_uiUnk7C,
                     (uiFlags >> 28) & 1);
     } else if (uiFlags & 0x10) {
-        Unk8003C7DC(m_pUnk64, m_pUnk64, 0, m_uiUnk6C);
+        Unk8003C7DC(m_aObj48, m_pUnk64, 0, m_uiUnk6C);
         Unk8003C7DC(m_aObj54, m_pUnk68, 0, m_uiUnk6C);
-        TUINT32 uiZero = 0;
-        Unk8003C440(m_aObj00, m_pData, (TUINT16)m_uiUnk78, (TUINT16)m_uiUnk9C, 9, m_uiUnk78, m_uiUnk7C, uiZero, uiZero);
-        uiZero = 1;
-        Unk8003C440(m_aObj20, m_pData, (TUINT16)m_uiUnk78, (TUINT16)m_uiUnk9C, 9, m_uiUnk78,
-                    m_uiUnk7C, uiZero, uiZero);
+        Unk8003C440(m_aObj00, m_pData, m_auiSize98[0], m_auiSize98[1], 9, m_uiUnk78, m_uiUnk7C, 0, 0);
+        Unk8003C440(m_aObj20, m_pData, m_auiSize98[0], m_auiSize98[1], 9, m_uiUnk78, m_uiUnk7C, 0, 1);
     } else {
-        Unk8003C440(m_aObj00, m_pData, (TUINT16)m_uiUnk78, (TUINT16)m_uiUnk9C, m_iUnk70, m_uiUnk78, m_uiUnk7C,
+        Unk8003C440(m_aObj00, m_pData, m_auiSize98[0], m_auiSize98[1], m_iUnk70, m_uiUnk78, m_uiUnk7C,
                     (uiFlags >> 28) & 1, m_uiUnk60);
-        Unk8003C7DC(m_pUnk64, m_pUnk64, m_iUnk74, m_uiUnk6C);
+        Unk8003C7DC(m_aObj48, m_pUnk64, m_iUnk74, m_uiUnk6C);
     }
     TUINT32 uiFlags2 = m_uiFlags;
-    Unk8003C488(this, m_uiUnk88, m_uiUnk84, uiFlags2 & 1, (uiFlags2 >> 1) & 1, m_uiUnk80, m_fUnk8C, m_fUnk90,
-                m_fUnk94);
+    Unk8003C488(this, m_uiUnk88, m_uiUnk84, m_fUnk8C, m_fUnk90, m_fUnk94, uiFlags2 & 1, (uiFlags2 >> 1) & 1,
+                m_uiUnk80);
 }
 
 TUINT TUnk7F2B45F4::Unk7F2B499C(TINT a_uiFormat) const
 {
     switch (a_uiFormat) {
         case 0: case 8: case 14: return 4;
-        case 1: case 9: case 17: return 8;
-        case 2: case 3: case 4: case 5: case 10: case 19: return 16;
+        case 1: case 2: case 9: case 17: return 8;
+        case 3: case 4: case 5: case 10: case 19: return 16;
         case 6: case 22: return 32;
         default: return 0;
     }
@@ -702,11 +699,11 @@ void TUnk7F2B45F4::Unk7F2B4F88()
             Unk7F2B5044();
             break;
         case 1:
+        case 2:
         case 9:
         case 17:
             Unk7F2B5154();
             break;
-        case 2:
         case 3:
         case 4:
         case 5:
