@@ -31,8 +31,8 @@ public:
     virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F097DE4"); // slot 25
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual TFLOAT Unk7F082CE0(); // slot 36
-    virtual void Unk7F084690() __asm__("fn_7F099128"); // slot 46
-    virtual void Unk7F084708() __asm__("fn_7F099810"); // slot 55
+    virtual void Unk7F084690(); // slot 46
+    virtual void Unk7F084708(); // slot 55
     virtual void Unk7F084798(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F097C98"); // slot 68
     virtual TINT Unk7F07EB70(TINT a_iState); // slot 93
     virtual TBOOL Unk7F0803DC(TINT a_iState) __asm__("fn_7F096C24"); // slot 95
@@ -43,14 +43,14 @@ public:
     virtual void Unk7F079A08() __asm__("fn_7F0963C0"); // slot 130
     virtual void Unk7F079990(TFLOAT a_fDeltaTime); // slot 131
     virtual void Unk7F07A364(TFLOAT a_fDeltaTime) __asm__("fn_7F0996A0"); // slot 132
-    virtual void Unk7F07C2F0(TINT a_iUnk = 0) __asm__("fn_7F097F4C"); // slot 133
+    virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133
     virtual void *Unk7F079730(); // slot 134
     virtual void Unk7F0797A4(); // slot 136
     virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk) __asm__("fn_7F096EB0"); // slot 138
     virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry) __asm__("fn_7F097220"); // slot 140
-    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime) __asm__("fn_7F098878"); // slot 141
+    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
     virtual void Unk7F09C968(TINT a_iUnk = 0) __asm__("fn_7F0994D0"); // slot 149
-    virtual TBOOL Unk7F0A3BDC() __asm__("fn_7F099A3C"); // slot 155
+    virtual TBOOL Unk7F0A3BDC(); // slot 155
     virtual TFLOAT Unk158(); // slot 158
     virtual void Unk7F0A7654(); // slot 159
     virtual TBOOL Unk7F0A56A8(); // slot 160
@@ -60,20 +60,33 @@ public:
     virtual void Unk7F0A76E8() __asm__("fn_7F098D84"); // slot 167
     virtual void Unk7F0A76EC(TINT a_iUnk); // slot 168
     virtual void Unk7F0A76F8() __asm__("fn_7F098FD0"); // slot 171
-    virtual TINT Unk7F0A76FC() __asm__("fn_7F098F28"); // slot 172
-    virtual TBOOL Unk7F09C7FC() __asm__("fn_7F0991D0"); // slot 175
+    virtual TINT Unk7F0A76FC(ANTWorldEntity *a_pOther); // slot 172
+    virtual TBOOL Unk7F09C7FC(); // slot 175
     virtual void Unk7F0A3240() __asm__("fn_7F099240"); // slot 176
     virtual void Unk7F0A7704(); // slot 188
     virtual TBOOL Unk7F0A7708() __asm__("fn_7F099DDC"); // slot 192
     virtual void Unk7F0A7710(TINT a_iUnk) __asm__("fn_7F099F58"); // slot 193
     virtual const TCHAR *Unk195(); // slot 195
     virtual TINT Unk7F0A771C(); // slot 196
-    virtual TINT Unk7F0A7724(TINT a_iUnk) __asm__("fn_7F09A084"); // slot 197
+    virtual TINT Unk7F0A7724(TINT a_iUnk); // slot 197
     // Slot 199, Jimmy's own: adds the counter 9 of TUnk80195C40 to itself.
     virtual void Unk7F099D9C(); // slot 199
 
     void Unk7F099AB4(TINT a_iUnk) __asm__("fn_7F099AB4");
-    void Unk7F098768(); // internal helper (fn_7F098768)
+    void Unk7F0967D4() __asm__("fn_7F0967D4");
+    void Unk7F098020(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F098020");
+    // Stops the air blaster's moves.
+    void Unk7F098320();
+    void Unk7F0983E8(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F0983E8");
+    // Stops the flare gun's moves.
+    void Unk7F098690();
+    void Unk7F098768(); // the gear's Unk7F1986A4(1)
+    // The weapon in hand's animation for the state a_iState.
+    void Unk7F098798(TINT a_iState, TFLOAT a_fTime);
+    void Unk7F098838();
+    // The shrink gun's overload: called by AWeaponShrinkGun (through
+    // ANTCharEntity's declaration).
+    void Unk7F099414();
 
     TINT m_iUnk540;                    // 0x540: bone "ch_r_locator"
     TINT m_iUnk544;                    // 0x544: bone "c_head"

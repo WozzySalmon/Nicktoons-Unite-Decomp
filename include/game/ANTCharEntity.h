@@ -185,7 +185,7 @@ public:
     TFLOAT m_fUnk160;        // 0x160 (read by the player behaviours)
     // AWeaponShrinkGun reads the aiming target here and calls this function
     // on the entity when no effect is active.
-    void Unk7F099414() __asm__("fn_7F099414");
+    void Unk7F099414() __asm__("Unk7F099414__6AJimmy"); // AJimmy's (game/AJimmy.cpp)
 
     TINT m_iUnk164;                // 0x164
     TFLOAT m_fUnk168;              // 0x168

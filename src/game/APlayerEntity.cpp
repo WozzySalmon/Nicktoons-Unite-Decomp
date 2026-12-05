@@ -269,7 +269,7 @@ void APlayerEntity::Unk7F0A76F8()
 }
 
 // Slot 172.
-TINT APlayerEntity::Unk7F0A76FC()
+TINT APlayerEntity::Unk7F0A76FC(ANTWorldEntity *a_pOther)
 {
     return 0;
 }

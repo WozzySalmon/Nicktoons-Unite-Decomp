@@ -30,6 +30,7 @@
 #include "game/TUnk80195D40.h"
 #include "game/TUnk7F074AB4.h"
 #include "game/AActorComponent.h"
+#include "game/ASSeqController.h"
 
 extern TINT lbl_80195920 __asm__("lbl_80195920");
 extern TPString8 lbl_801970C0 __asm__("lbl_801970C0");
@@ -130,52 +131,52 @@ void TUnk7F0958F0::Unk7F095BAC(TINT a_iState)
 
 TDEFINE_CLASS(AJimmy, APlayerEntity, 0x10000, 16);
 
-static TPString8Static s_strAirBlastCharging = "airBlast_CHARGING";
-static TPString8Static s_strAirBlastCharged = "airBlast_CHARGED";
-static TPString8Static s_strAirBlastFireCharged = "airBlast_FIRE_CHARGED";
-static TPString8Static s_strAirBlastFire = "airBlast_FIRE";
-static TPString8Static s_strQBackFire01 = "qBack_FIRE01";
-static TPString8Static s_strQBackFire02 = "qBack_FIRE02";
-static TPString8Static s_strQBackCharging = "qBack_CHARGING";
-static TPString8Static s_strAllowSmash = "allowSmash";
-static TPString8Static s_strShrinkerOverload = "shrinker_OVERLOAD";
-static TPString8Static s_strShrinkerCharging = "shrinker_CHARGING";
-static TPString8Static s_strShrinkerCharged = "shrinker_CHARGED";
-static TPString8Static s_strShrinkerFire = "shrinker_FIRE";
-static TPString8Static s_strShrinkerFireLp = "shrinker_FIRE_lp";
-static TPString8Static s_strJumpAttackApexJimmy = "jumpAttack_Apex";
-static TPString8Static s_strJumpAttackDownJimmy = "jumpAttack_Down";
-static TPString8Static s_strJumpAttackEndJimmy = "jumpAttack_End";
-static TPString8Static s_strFlareGunCharged = "flareGun_CHARGED";
-static TPString8Static s_strFlareGunCharging = "flareGun_CHARGING";
-static TPString8Static s_strFlareGunFire = "flareGun_FIRE";
-static TPString8Static s_strFlareFire = "FlareFire";
-static TPString8Static s_strEndAirBlower = "EndAirBlower";
-static TPString8Static s_strBlasterRun = "Blaster_Run";
-static TPString8Static s_strBlasterWalk = "Blaster_Walk";
-static TPString8Static s_strBlasterIdle = "Blaster_Idle";
-static TPString8Static s_strBlasterStatJumpUp = "Blaster_Stat_Jump_Up";
-static TPString8Static s_strBlasterStatJumpDown = "Blaster_Stat_Jump_Down";
-static TPString8Static s_strBlasterStatJumpLand = "Blaster_Stat_Jump_Land";
-static TPString8Static s_strBlasterRunJumpUp = "Blaster_Run_Jump_Up";
-static TPString8Static s_strBlasterRunJumpDown = "Blaster_Run_Jump_Down";
-static TPString8Static s_strBlasterRunJumpLand = "Blaster_Run_Jump_Land";
-static TPString8Static s_strBlasterSkid = "Blaster_Skid";
-static TPString8Static s_strBlasterSkidTurn = "Blaster_Skid_Turn";
-static TPString8Static s_strFlareGunRun = "FlareGun_Run";
-static TPString8Static s_strFlareGunWalk = "FlareGun_Walk";
-static TPString8Static s_strFlareGunIdle = "FlareGun_Idle";
-static TPString8Static s_strFlareGunRunJumpUp = "FlareGun_Run_Jump_Up";
-static TPString8Static s_strFlareGunStatJumpUp = "FlareGun_Stat_Jump_Up";
-static TPString8Static s_strFlareGunStatJumpDown = "FlareGun_Stat_Jump_Down";
-static TPString8Static s_strFlareGunStatJumpLand = "FlareGun_Stat_Jump_Land";
-static TPString8Static s_strFlareGunRunJumpDown = "FlareGun_Run_Jump_Down";
-static TPString8Static s_strFlareGunRunJumpLand = "FlareGun_Run_Jump_Land";
-static TPString8Static s_strFlareGunSkid = "FlareGun_Skid";
-static TPString8Static s_strFlareGunSkidTurn = "FlareGun_Skid_Turn";
-static TPString8Static s_strAmusingAb01 = "amusing_AB01";
-static TPString8Static s_strAmusingFg01 = "amusing_FG01";
-static TPString8Static s_strSkid = "skid";
+TPString8Static g_strAirBlastCharging = "airBlast_CHARGING";
+TPString8Static g_strAirBlastCharged = "airBlast_CHARGED";
+TPString8Static g_strAirBlastFireCharged = "airBlast_FIRE_CHARGED";
+TPString8Static g_strAirBlastFire = "airBlast_FIRE";
+TPString8Static g_strQBackFire01 = "qBack_FIRE01";
+TPString8Static g_strQBackFire02 = "qBack_FIRE02";
+TPString8Static g_strQBackCharging = "qBack_CHARGING";
+TPString8Static g_strAllowSmash = "allowSmash";
+TPString8Static g_strShrinkerOverload = "shrinker_OVERLOAD";
+TPString8Static g_strShrinkerCharging = "shrinker_CHARGING";
+TPString8Static g_strShrinkerCharged = "shrinker_CHARGED";
+TPString8Static g_strShrinkerFire = "shrinker_FIRE";
+TPString8Static g_strShrinkerFireLp = "shrinker_FIRE_lp";
+TPString8Static g_strJumpAttackApexJimmy = "jumpAttack_Apex";
+TPString8Static g_strJumpAttackDownJimmy = "jumpAttack_Down";
+TPString8Static g_strJumpAttackEndJimmy = "jumpAttack_End";
+TPString8Static g_strFlareGunCharged = "flareGun_CHARGED";
+TPString8Static g_strFlareGunCharging = "flareGun_CHARGING";
+TPString8Static g_strFlareGunFire = "flareGun_FIRE";
+TPString8Static g_strFlareFire = "FlareFire";
+TPString8Static g_strEndAirBlower = "EndAirBlower";
+TPString8Static g_strBlasterRun = "Blaster_Run";
+TPString8Static g_strBlasterWalk = "Blaster_Walk";
+TPString8Static g_strBlasterIdle = "Blaster_Idle";
+TPString8Static g_strBlasterStatJumpUp = "Blaster_Stat_Jump_Up";
+TPString8Static g_strBlasterStatJumpDown = "Blaster_Stat_Jump_Down";
+TPString8Static g_strBlasterStatJumpLand = "Blaster_Stat_Jump_Land";
+TPString8Static g_strBlasterRunJumpUp = "Blaster_Run_Jump_Up";
+TPString8Static g_strBlasterRunJumpDown = "Blaster_Run_Jump_Down";
+TPString8Static g_strBlasterRunJumpLand = "Blaster_Run_Jump_Land";
+TPString8Static g_strBlasterSkid = "Blaster_Skid";
+TPString8Static g_strBlasterSkidTurn = "Blaster_Skid_Turn";
+TPString8Static g_strFlareGunRun = "FlareGun_Run";
+TPString8Static g_strFlareGunWalk = "FlareGun_Walk";
+TPString8Static g_strFlareGunIdle = "FlareGun_Idle";
+TPString8Static g_strFlareGunRunJumpUp = "FlareGun_Run_Jump_Up";
+TPString8Static g_strFlareGunStatJumpUp = "FlareGun_Stat_Jump_Up";
+TPString8Static g_strFlareGunStatJumpDown = "FlareGun_Stat_Jump_Down";
+TPString8Static g_strFlareGunStatJumpLand = "FlareGun_Stat_Jump_Land";
+TPString8Static g_strFlareGunRunJumpDown = "FlareGun_Run_Jump_Down";
+TPString8Static g_strFlareGunRunJumpLand = "FlareGun_Run_Jump_Land";
+TPString8Static g_strFlareGunSkid = "FlareGun_Skid";
+TPString8Static g_strFlareGunSkidTurn = "FlareGun_Skid_Turn";
+TPString8Static g_strAmusingAb01 = "amusing_AB01";
+TPString8Static g_strAmusingFg01 = "amusing_FG01";
+TPString8Static g_strSkid = "skid";
 
 
 // ---------------------------------------------------------------------------
@@ -396,4 +397,177 @@ void AJimmy::Unk7F0A76EC(TINT a_iUnk)
         else
             m_pUnk444->Unk7F18B490(a_iUnk);
     }
+}
+
+TINT AJimmy::Unk7F0A76FC(ANTWorldEntity *a_pOther)
+{
+    if (a_pOther != TNULL && m_iUnk174 == 1) {
+        TINT iResult = 0;
+        if (a_pOther->Unk7F084664())
+            iResult = a_pOther->Unk7F084674() == 0;
+        return iResult;
+    }
+    return 0;
+}
+
+TBOOL AJimmy::Unk7F09C7FC()
+{
+    TBOOL bReady = TTRUE;
+    if (m_pUnk554 != TNULL && m_iUnk174 == 2)
+        bReady = m_pUnk554->Unk7F198C40();
+    TBOOL bResult = TFALSE;
+    if (bReady && APlayerEntity::Unk7F09C7FC())
+        bResult = TTRUE;
+    return bResult;
+}
+
+void AJimmy::Unk7F084690()
+{
+    m_pAnimD0->KillAllAnimations();
+    Unk7F098798(Unk7F084624(), -1.0f);
+    m_iUnk31C = 0;
+    m_iUnk380 = 0;
+    m_fUnk384 = 0.0f;
+    m_fUnk55C = 0.0f;
+    if (m_iUnk174 == 1)
+        Unk7F0803DC(m_iUnk558);
+    APlayerEntity::Unk7F084690();
+}
+
+void AJimmy::Unk7F084708()
+{
+    Unk7F0967D4();
+    if (m_iUnk174 == 2 || m_iUnk558 == 2)
+        m_pUnk554->Unk7F198708();
+    APlayerEntity::Unk7F084708();
+}
+
+TBOOL AJimmy::Unk7F0A3BDC()
+{
+    TBOOL bBusy = TFALSE;
+    if (m_pUnk554->m_bUnk1C || m_pUnk554->m_bUnk14)
+        bBusy = TTRUE;
+    TBOOL bResult = TFALSE;
+    TBOOL bShrinkGun = m_iUnk174 == 1;
+    if (APlayerEntity::Unk7F0A3BDC() && !bBusy)
+        bResult = !bShrinkGun;
+    return bResult;
+}
+
+TINT AJimmy::Unk7F0A7724(TINT a_iUnk)
+{
+    switch (m_iUnk174) {
+    case 0:
+        if (a_iUnk == 0) {
+            m_pAnimD0->PlayAnimation(g_strAmusingAb01.m_oString);
+            Unk7F098320();
+            return 1;
+        }
+        break;
+    case 3:
+        if (a_iUnk == 0) {
+            m_pAnimD0->PlayAnimation(g_strAmusingFg01.m_oString);
+            Unk7F098690();
+            return 1;
+        }
+        break;
+    }
+    return 0;
+}
+
+void AJimmy::Unk7F098798(TINT a_iState, TFLOAT a_fTime)
+{
+    if (ASSeqController::ms_pSingleton->Unk7F23AC40() == 1)
+        return;
+    switch (m_iUnk174) {
+    case 0:
+        Unk7F098020(a_iState, a_fTime);
+        return;
+    case 3:
+        Unk7F0983E8(a_iState, a_fTime);
+        return;
+    case 2:
+        Unk7F098768();
+        break;
+    }
+}
+
+void AJimmy::Unk7F098838()
+{
+    switch (m_iUnk174) {
+    case 0:
+        Unk7F098320();
+        return;
+    case 3:
+        Unk7F098690();
+        return;
+    }
+}
+
+void AJimmy::Unk7F098320()
+{
+    m_pAnimD0->Unk7F020DF4(g_strBlasterRun.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strBlasterWalk.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strBlasterIdle.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strBlasterSkid.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strBlasterSkidTurn.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strBlasterRunJumpDown.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strBlasterRunJumpLand.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strBlasterStatJumpUp.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strBlasterStatJumpDown.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strBlasterStatJumpLand.m_oString);
+}
+
+void AJimmy::Unk7F098690()
+{
+    m_pAnimD0->Unk7F020DF4(g_strFlareGunRun.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strFlareGunWalk.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strFlareGunIdle.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strFlareGunSkid.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strFlareGunSkidTurn.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strFlareGunRunJumpUp.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strFlareGunRunJumpDown.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strFlareGunRunJumpLand.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strFlareGunStatJumpUp.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strFlareGunStatJumpDown.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strFlareGunStatJumpLand.m_oString);
+}
+
+void AJimmy::Unk7F07C86C(TFLOAT a_fDeltaTime)
+{
+    TINT iState = Unk7F084624();
+    if (m_pUnk320 == TNULL && m_iUnk524 == 0 && iState != 0x16 && iState != 0x14 &&
+        m_oComponents.m_pUnk14->m_iUnk10 == 0)
+        Unk7F098798(iState, -1.0f);
+    if (m_iUnk174 == 2)
+        Unk7F098798(iState, -1.0f);
+    APlayerEntity::Unk7F07C86C(a_fDeltaTime);
+}
+
+void AJimmy::Unk7F07C2F0(TINT a_iUnk)
+{
+    TBOOL bGear = TFALSE;
+    if (m_iUnk174 == 2 || (m_iUnk174 == 1 && m_iUnk558 == 2))
+        bGear = TTRUE;
+    if (a_iUnk == 7) {
+        m_pAnimD0->Unk7F020DF4(g_strShrinkerCharging.m_oString);
+        m_pAnimD0->Unk7F020DF4(g_strShrinkerCharged.m_oString);
+        if (bGear == TTRUE)
+            Unk7F098768();
+        m_pAnimD0->PlayAnimation(g_strShrinkerOverload.m_oString);
+        return;
+    }
+    Unk7F098838();
+    if (m_pUnk320 == TNULL)
+        Unk7F098798(a_iUnk, -1.0f);
+    APlayerEntity::Unk7F07C2F0(a_iUnk);
+}
+
+void AJimmy::Unk7F099414()
+{
+    m_pAnimD0->Unk7F020DF4(g_strShrinkerFireLp.m_oString);
+    m_oComponents.m_pMotor->Unk7F0BB174(1);
+    m_oComponents.m_pMotor->Unk43(1);
+    Unk7F0803DC(m_iUnk558);
+    Unk7F079918(1);
 }

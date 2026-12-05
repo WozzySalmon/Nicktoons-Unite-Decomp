@@ -14722,3 +14722,16 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     TFALSE;`.
   - Slot 163's argument is an entity (Jimmy calls its slot 40), though
     the parent declares a TINT: the override casts it.
+- `game/AJimmy.cpp`, second pass (46 of 74 verify): slots 46, 55, 133,
+  141, 155, 172, 175, 197 and the helpers `Unk7F098320` / `Unk7F098690`
+  (stop the air blaster's and flare gun's moves), `Unk7F098798` (the
+  weapon's move for a state), `Unk7F098838` and `Unk7F099414` (the shrink
+  gun's overload; AWeaponShrinkGun calls it through ANTCharEntity's
+  declaration, whose label now names it). The pooled animation names are
+  globals `g_str...` (named in symbols.txt like ATimmy's).
+  - Slot 172 takes an entity (Jimmy calls its slots 40 and 42), so
+    APlayerEntity's declaration and symbol now have the parameter
+    (`Unk7F0A76FC__13APlayerEntityP14ANTWorldEntity`).
+  - Slot 46 stores 0x31C, 0x380, 0x384, 0x55C in that source order (the
+    original's schedule); slot 155 computes `m_iUnk174 == 1` into a local
+    before the base call and returns its negation.
