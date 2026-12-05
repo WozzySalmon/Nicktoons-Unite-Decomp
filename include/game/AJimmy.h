@@ -24,7 +24,7 @@ public:
     AJimmy();
     virtual ~AJimmy(); // slot 1
 
-    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) __asm__("fn_7F099864"); // slot 6
+    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F096520"); // slot 11
     virtual void Unk7F08461C(TINT a_iUnk); // slot 18
     virtual void Unk7F083414(void *a_pUnk, TINT a_iCount); // slot 20
@@ -35,7 +35,7 @@ public:
     virtual void Unk7F084708(); // slot 55
     virtual void Unk7F084798(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 68
     virtual TINT Unk7F07EB70(TINT a_iState); // slot 93
-    virtual TBOOL Unk7F0803DC(TINT a_iState) __asm__("fn_7F096C24"); // slot 95
+    virtual TBOOL Unk7F0803DC(TINT a_iState); // slot 95
     virtual TBOOL Unk7F07EA70(); // slot 106
     virtual TBOOL Unk7F0804A0(); // slot 116
     virtual void Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut); // slot 126
@@ -49,7 +49,7 @@ public:
     virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk) __asm__("fn_7F096EB0"); // slot 138
     virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry) __asm__("fn_7F097220"); // slot 140
     virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
-    virtual void Unk7F09C968(TINT a_iUnk = 0) __asm__("fn_7F0994D0"); // slot 149
+    virtual void Unk7F09C968(TINT a_iUnk = 0); // slot 149
     virtual TBOOL Unk7F0A3BDC(); // slot 155
     virtual TFLOAT Unk158(); // slot 158
     virtual void Unk7F0A7654(); // slot 159

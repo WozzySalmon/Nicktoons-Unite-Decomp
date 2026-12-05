@@ -31,6 +31,7 @@
 #include "game/TUnk7F074AB4.h"
 #include "game/AActorComponent.h"
 #include "game/ASSeqController.h"
+#include "game/TUnk80195718.h"
 #include "game/TUnk7F02496C.h"
 #include "game/TUnk7F1DDAA8.h"
 
@@ -863,4 +864,137 @@ void AJimmy::Unk7F099AB4(TINT a_iUnk)
     m_fUnk15C = 3.0f;
     m_oComponents.m_pMotor->Unk13(3.0f);
     Unk7F09C758();
+}
+
+void AJimmy::Unk7F09C968(TINT a_iUnk)
+{
+    if (a_iUnk == 1) {
+        if (m_iUnk174 == 2) {
+            if (m_pUnk554->m_bUnk14 == TTRUE)
+                Unk7F099AB4(1);
+            if (Unk7F084624() == 0x89) {
+                m_iUnk390 = 0;
+                m_pAnimD0->Unk7F020DF4(g_strQBackCharging.m_oString);
+                m_iUnk380 = 0;
+                m_fUnk384 = 0.0f;
+                m_iUnk31C = a_iUnk;
+                m_pUnk554->Unk7F18BA1C();
+                m_pAnimD0->PlayAnimation(g_strQBackFire01.m_oString);
+                Unk7F084810(0x87, -1.0f);
+                m_oComponents.m_pMotor->Unk43(0);
+                m_pUnk16C = Unk7F0A0CE8(1, 0);
+                TVector4 vDirection;
+                APlayerEntity::Unk7F0A58D0(vDirection, this, m_vTranslation);
+                vDirection.NormaliseXZ();
+                m_pUnk554->Unk7F198024(vDirection, 0);
+                Unk7F085164(vDirection);
+                Unk7F0804B0(0);
+                m_iUnk560 = a_iUnk;
+            }
+        }
+    } else if (!(m_fUnk55C <= 0.0f)) {
+        Unk7F0803DC(m_iUnk558);
+    }
+    APlayerEntity::Unk7F09C968(a_iUnk);
+}
+
+TBOOL AJimmy::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+{
+    if (APlayerEntity::Unk6(a_iUnk1, a_pUnk2, a_iUnk3) == 1) {
+        if (a_iUnk1 != 0) {
+            switch (m_iUnk174) {
+            case 0:
+                m_pUnk548->Unk7F18B490(0);
+                break;
+            case 3:
+                m_pUnk54C->Unk7F18B490(0);
+                break;
+            case 1:
+                m_pUnk550->Unk7F18B490(0);
+                break;
+            case 2:
+                m_pUnk554->Unk7F18B490(0);
+                m_pUnk554->Unk7F1986A4(0);
+                break;
+            }
+            if (m_pUnk554->m_bUnk14 || m_pUnk554->m_bUnk1C) {
+                Unk7F099AB4(0);
+                m_pUnk554->Unk7F198274();
+            }
+        } else {
+            switch (m_iUnk174) {
+            case 0:
+                m_pUnk548->Unk7F18B490(1);
+                break;
+            case 3:
+                m_pUnk54C->Unk7F18B490(1);
+                break;
+            case 1:
+                m_pUnk550->Unk7F18B490(1);
+                break;
+            case 2:
+                m_pUnk554->Unk7F18B490(1);
+                m_pUnk554->Unk7F1986A4(1);
+                break;
+            }
+        }
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+TBOOL AJimmy::Unk7F0803DC(TINT a_iState)
+{
+    if (a_iState == 1)
+        m_fUnk564 = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk8C + 5.0f;
+    else
+        m_fUnk564 = 0.0f;
+    Unk7F0A43A4();
+    if (m_pUnk44C != TNULL)
+        Unk7F0A5E1C();
+    if (m_pUnk444 != TNULL) {
+        if (m_pUnk554->m_iUnk24 == 1 && (a_iState == 1 || a_iState == 2)) {
+            if (m_pUnk444 == m_pUnk550)
+                m_pUnk444->Unk7F18B490(0);
+        } else {
+            m_pUnk444->Unk7F18B490(0);
+            m_pUnk554->Unk7F198640(0);
+        }
+        m_pUnk444 = TNULL;
+    }
+    if (m_iUnk174 != a_iState) {
+        Unk7F098838();
+        if (m_iUnk174 == 1 && m_pAnimD0->Unk7F020E64(g_strShrinkerCharged.m_oString)) {
+            m_pAnimD0->Unk7F020DF4(g_strShrinkerCharged.m_oString);
+            m_fUnk55C = 0.0f;
+        }
+    }
+    switch (a_iState) {
+    case -1:
+        break;
+    case 0:
+        m_pUnk444 = m_pUnk548;
+        Unk7F0967D4();
+        m_iUnk558 = a_iState;
+        Unk7F098020(Unk7F084624(), -1.0f);
+        break;
+    case 1:
+        m_pUnk444 = m_pUnk550;
+        Unk7F0967D4();
+        Unk7F0A433C(0x87, TUnk80195718::ms_pSingleton->m_pUnk0->m_fUnk10);
+        break;
+    case 3:
+        m_pUnk444 = m_pUnk54C;
+        Unk7F0967D4();
+        m_iUnk558 = a_iState;
+        Unk7F0983E8(Unk7F084624(), -1.0f);
+        break;
+    case 2:
+        m_iUnk558 = a_iState;
+        m_pUnk444 = m_pUnk554;
+        m_pUnk554->Unk7F198640(1);
+        break;
+    }
+    m_pUnk444->Unk7F18B490(1);
+    return APlayerEntity::Unk7F0803DC(a_iState);
 }

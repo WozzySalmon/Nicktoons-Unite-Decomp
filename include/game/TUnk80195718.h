@@ -16,7 +16,10 @@ public:
         TFLOAT m_fUnk0C;            // 0xC: ADanny reads it
         TINT m_iUnk0C;              // 0xC: Vlad's (m_pUnk14) is an int
     };
-    TINT m_iUnk10;                  // 0x10
+    union {
+        TINT m_iUnk10;              // 0x10
+        TFLOAT m_fUnk10;            // 0x10: AJimmy passes it with 0x87 to slot 187
+    };
     union {
         TFLOAT m_fUnk14;            // 0x14: Timmy's (m_pUnk0) goes with 0x89 to slot 187
         TINT m_iUnk14;              // 0x14: APlankton reads m_pUnk10's as an int
