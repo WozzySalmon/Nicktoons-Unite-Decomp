@@ -357,10 +357,9 @@ void APropBomb::Unk7F1253F8()
 {
     if (m_iUnk254 == 2)
         m_iUnk278 = 0;
-    TINT iValue = TUnk80197CFC::ms_iFlags;
     m_iUnk254 = 4;
     m_iUnk198 = 0;
-    m_pUnk20->m_iUnk38 = iValue;
+    m_pUnk20->m_iUnk38 = TUnk80197CFC::ms_iFlags;
 }
 
 void APropBomb::Unk7F126804()

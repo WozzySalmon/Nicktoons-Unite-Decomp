@@ -412,12 +412,10 @@ void TUnk7F240314_C0::Unk7F2405E8()
 {
     m_fUnk0 = 1.0f;
     m_fUnk4 = 0.5f;
-    TINT iResult = Unk8001A008();
-    TUINT8 iVal = 4;
-    if (iResult == 0) {
-        iVal = 2;
-    }
-    m_iUnk8 = iVal;
+    if (Unk8001A008() == 0)
+        m_iUnk8 = 2;
+    else
+        m_iUnk8 = 4;
     m_bUnk9 = 0;
 }
 
