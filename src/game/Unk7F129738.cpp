@@ -373,7 +373,6 @@ TUnk7F12AB08::TUnk7F12AB08(TUnk7F12AA80 *a_pList, TUnk7F12AAE0 *a_pIndex)
 
 TUnk7F12AB84::TUnk7F12AB84()
 {
-    TUnk7F12AB84::ms_pSingleton = this;
     m_oList.m_iCount = -1;
     Unk7F12AC20();
 }
@@ -381,7 +380,6 @@ TUnk7F12AB84::TUnk7F12AB84()
 TUnk7F12AB84::~TUnk7F12AB84()
 {
     Unk7F12AC94();
-    TUnk7F12AB84::ms_pSingleton = TNULL;
 }
 
 void TUnk7F12AB84::Unk7F12AC20()
