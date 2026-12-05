@@ -4187,6 +4187,7 @@ toshi/TRandom.cpp:
 
 toshi/TScheduler.cpp:
 	.vmtext     start:0x7F2955DC end:0x7F295EE8
+	.rodata     start:0x800AE268 end:0x800AE2F8
 
 toshi/TStringManager.cpp:
 	.vmtext     start:0x7F295EE8 end:0x7F2965EC

@@ -3,8 +3,10 @@
 // template copy, comes last.
 
 #include <new>
+#include "toshi/TRenderName.h"
 #include "toshi/TScheduler.h"
 #include "toshi/TKernelInterface.h"
+#include "toshi/TMath.h"
 #include "toshi/TMemory.h"
 
 // Set by the first update (OpenBarnyard's TSystemManager::ms_bWasEverUpdated).
@@ -137,9 +139,10 @@ void TScheduler::DeleteTaskAtomic(TTask *a_pTask)
 {
     if (a_pTask != TNULL) {
         TBOOL bCanDelete = TTRUE;
-        TTask *pParent = ((a_pTask->m_Tree ? a_pTask->m_Tree->GetRoot() : TNULL) == a_pTask->Parent())
+        TNodeTree<TTask>::TNode *pNode = a_pTask;
+        TTask *pParent = ((a_pTask->m_Tree ? a_pTask->m_Tree->GetRoot() : TNULL) == pNode->Parent())
                              ? TNULL
-                             : a_pTask->Parent();
+                             : pNode->Parent();
 
         if (HasParentTask(this, pParent) == TTRUE && pParent->IsDying() == TFALSE)
             bCanDelete = pParent->OnChildDying(a_pTask);
@@ -161,4 +164,21 @@ void TScheduler::DeleteTaskAtomic(TTask *a_pTask)
 
 void TScheduler::Unk7F295DE0()
 {
+}
+
+void TScheduler::SetDebugSlowTime(TBOOL a_bSlowTime)
+{
+    m_MaxDeltaTime = a_bSlowTime ? 0.005f : 0.25f;
+}
+
+void TScheduler::SetDebugDeltaTimeMult(TBOOL a_bUse, TFLOAT a_fMult)
+{
+    m_UseDebugDeltaTimeMult = a_bUse;
+    m_DebugDeltaTimeMult = a_fMult;
+    TMath::Clip(m_DebugDeltaTimeMult, 0.0f, 100.0f);
+}
+
+TBOOL TScheduler::IsDebugSlowTime() const
+{
+    return m_MaxDeltaTime == 0.005f;
 }

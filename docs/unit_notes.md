@@ -110,8 +110,17 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
 - `toshi/TScheduler.cpp` (0x7F2955DC-0x7F295EE8, between `toshi/TRandom.cpp`
   and the rest of the old `game/Unk7F295128.cpp`) is OpenBarnyard's
   TScheduler without the delta-time callback, then its template copy of
-  `TNodeTree<TTask>::DeleteRecurse`. 11 of 12 functions match;
-  `DeleteTaskAtomic` (asm name) differs in one register. Found there:
+  `TNodeTree<TTask>::DeleteRecurse`. Matching (2026-12-05), `.rodata`
+  0x800AE268-0x800AE2F8. `DeleteTaskAtomic` matched once the parent is read
+  through the task's node, `TNodeTree<TTask>::TNode *pNode = a_pTask;
+  ... pNode->Parent()` (with `a_pTask->Parent()` GCC computes the node
+  address after loading `m_Tree`, in another register). The `.rodata` has
+  `""` and `"[ERROR] %s is to long..."` after `"bad_alloc"`
+  (`toshi/TRenderName.h`, included first), and after Update's constants
+  the floats of three stripped functions (`TSTRIPPED`): `SetDebugSlowTime`
+  (0.005f, 0.25f), `SetDebugDeltaTimeMult` (`TMath::Clip` to 0.0f-100.0f),
+  both OpenBarnyard's, and an unknown one using 0.005f (`IsDebugSlowTime`,
+  a made-up body). Found there:
   `x = a; if (x == b) x = TNULL;` where OpenBarnyard has `?:`; a small
   struct (the tree's `Iterator`) stays on the stack; and the inline
   `TNodeTree` code matched only with `Remove(T *, TBOOL)`, the pointer

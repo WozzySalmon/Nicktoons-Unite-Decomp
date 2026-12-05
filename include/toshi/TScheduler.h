@@ -22,9 +22,14 @@ public:
     void DestroyDyingTasks(TTask *a_pTask);
     void DeleteTask(TTask *a_pTask);
     void DeleteTaskRecurse(TTask *a_pTask);
-    // Doesn't match yet (6 instructions: GCC keeps the task's node address
-    // in another register).
-    void DeleteTaskAtomic(TTask *a_pTask) __asm__("fn_7F295BDC");
+    void DeleteTaskAtomic(TTask *a_pTask);
+
+    // Stripped from the game; only their float constants are left in the
+    // unit's .rodata (0.005f, 0.25f; 0.0f, 100.0f; 0.005f), after Update's.
+    // The first two are OpenBarnyard's; the third is unknown.
+    void SetDebugSlowTime(TBOOL a_bSlowTime) TSTRIPPED;
+    void SetDebugDeltaTimeMult(TBOOL a_bUse, TFLOAT a_fMult) TSTRIPPED;
+    TBOOL IsDebugSlowTime() const TSTRIPPED;
 
     TNodeTree<TTask> m_TaskTree;   // 0x0
     TFLOAT m_DeltaTime;            // 0x18
