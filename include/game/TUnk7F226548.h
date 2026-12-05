@@ -69,7 +69,7 @@ public:
     TUnk7F2220F8();
     virtual ~TUnk7F2220F8();
 
-    virtual void SetCapacity(TINT a_iCount) __asm__("fn_7F222A3C");        // slot 5
+    virtual void SetCapacity(TINT a_iCount) __asm__("SetCount__12TUnk7F2220F8i"); // slot 5
     virtual void Unk7(TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("Unk7F2220E0__12TUnk7F2220F8ff"); // slot 7
     virtual void Unk11() __asm__("fn_7F223528");                           // slot 11
     virtual void Unk12() __asm__("Reset__12TUnk7F2220F8");                 // slot 12

@@ -11,15 +11,16 @@ extern "C" TFLOAT fn_7F312390(TFLOAT a_fValue);
 // to what the pool could supply.
 inline void TUnk7F2220F8::AllocatePages()
 {
-    if (!m_oPositions.SetPageCount(m_oPositions.PagesFor(m_uiCount)))
-        m_uiCount = m_oPositions.m_oPages.Size() << TUnkVec4PageSize::sm_iShift;
-    if (!m_oAges.SetPageCount(m_oAges.PagesFor(m_uiCount)))
-        m_uiCount = m_oAges.m_oPages.Size() << TUnkFloatPageSize::sm_iShift;
-    if (!m_oColours.SetPageCount(m_oColours.PagesFor(m_uiCount)))
-        m_uiCount = m_oColours.m_oPages.Size() << TUnkColourPageSize::sm_iShift;
+    if (!m_oPositions.SetCount(m_uiCount))
+        m_uiCount = m_oPositions.GetCapacity();
+    if (!m_oAges.SetCount(m_uiCount))
+        m_uiCount = m_oAges.GetCapacity();
+    if (!m_oColours.SetCount(m_uiCount))
+        m_uiCount = m_oColours.GetCapacity();
 }
 
 TUnk7F2220F8::TUnk7F2220F8()
+    : m_oPositions(4, 10), m_oAges(4, 10), m_oColours(4, 10)
 {
     m_uiCount = 0;
     TUnk7F2220F8::Reset();
@@ -30,7 +31,8 @@ TUnk7F2220F8::~TUnk7F2220F8() {}
 
 void TUnk7F2220F8::SetCount(TINT a_iCount)
 {
-    m_uiCount = a_iCount;
+    TUINT16 uiCount = a_iCount;
+    m_uiCount = uiCount;
     AllocatePages();
     if (m_uiUnk2 > m_uiCount)
         m_uiUnk2 = m_uiCount;

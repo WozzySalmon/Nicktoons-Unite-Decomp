@@ -207,6 +207,14 @@ public:
     TUINT GetCapacity() { return m_oBlocks.m_iNumElements << Size::sm_iShift; }
 
     T &At(TUINT a_uiIndex) { return m_oBlocks.m_pData[(TINT)a_uiIndex >> Size::sm_iShift][a_uiIndex & Size::sm_iMask]; }
+    // The same element through the table's operator[] (a different register
+    // order for the block load).
+    T &operator[](TINT a_iIndex)
+    {
+        TINT iBlock = a_iIndex >> Size::sm_iShift;
+        TINT iElement = a_iIndex & Size::sm_iMask;
+        return m_oBlocks[iBlock][iElement];
+    }
 };
 
 typedef TUnkPages<TVector4, TUnkVec4PageSize> TUnkVec4Pages;
