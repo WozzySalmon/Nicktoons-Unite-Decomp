@@ -89,7 +89,7 @@ TINT AWeapon::Unk7F18B524(TBOOL a_bUnk1, TBOOL a_bUnk2)
     return 0;
 }
 
-TINT AWeapon::Unk7F18B644(const TVector4 &a_rVec, TINT a_iUnk, TFLOAT a_fMaxDist, TFLOAT a_fDotLimit)
+TINT AWeapon::Unk7F18B644(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT a_iUnk, TFLOAT a_fDotLimit)
 {
     TUnk8008C9E8 oSearch((ANTWorldEntity *)m_pEntity);
 
@@ -98,9 +98,8 @@ TINT AWeapon::Unk7F18B644(const TVector4 &a_rVec, TINT a_iUnk, TFLOAT a_fMaxDist
         (TUINT8 *)m_pEntity + 0x60, &uiCount, &oSearch, 0, 0x1F4, 0, a_fMaxDist);
     TINT iHandled = 0;
     TUINT32 i = 0;
-    TUINT32 uiOffset = 0;
-    for (; i < uiCount; i++, uiOffset += sizeof(AEntityHashResult)) {
-        ANTWorldEntity *pTarget = *(ANTWorldEntity **)((TUINT8 *)pResults + uiOffset);
+    for (TUINT32 uiOffset = 0; i < uiCount; i++, uiOffset += sizeof(AEntityHashResult)) {
+        ANTWorldEntity *pTarget = *(ANTWorldEntity **)(uiOffset + (TUINT)pResults);
         if (*(void **)((TUINT8 *)pTarget + 0x20)) {
             void *pSelfFlags = ((APlayerEntity *)m_pEntity)->Unk7F0803B8();
             TUINT8 *pFlags = *(TUINT8 **)((TUINT8 *)pTarget + 0x20);

@@ -115,8 +115,8 @@ void TUnk7F1E5474::Unk7F1E5B74()
     m_aScales[1].Set(0.0f, -TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk74 * 3.0f);
 }
 
-void TUnk7F1E5474::Unk7F1E5BF8(TVector4 *a_pPosition, TVector4 *a_pDirection, const TVector4 &a_rTarget,
-                               TFLOAT a_fDeltaTime)
+void TUnk7F1E5474::Unk7F1E5BF8(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TVector4 *a_pDirection,
+                               const TVector4 &a_rTarget)
 {
     if (m_iUnk00 == 1) {
         TUnk7F1F6E64 *pScale1 = &m_aScales[0];

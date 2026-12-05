@@ -26,7 +26,7 @@ void AActorHarvesterSuck::Unk7F082B5C(TFLOAT a_fDeltaTime)
         vPos.y += 1.0f;
         TVector4 vScaled = vDir * -2.0f;
         TVector4 vTarget = vPos + vScaled;
-        pUnk->Unk7F1E5BF8(&m_vTranslation, &vDir, vTarget, a_fDeltaTime);
+        pUnk->Unk7F1E5BF8(a_fDeltaTime, &m_vTranslation, &vDir, vTarget);
     }
     AActor::Unk7F082B5C(a_fDeltaTime);
 }

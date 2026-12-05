@@ -139,7 +139,7 @@ void AWeaponStarFlinger::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
     else
         iMode = 0xE;
 
-    if (Unk7F18B644(a_rVec, iMode, TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk44, s_fSin) != 0) {
+    if (Unk7F18B644(a_rVec, TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk44, iMode, s_fSin) != 0) {
         ((AProjectilePocketPoofer *)pOwner)->Unk06();
         Unk7F19C320(2);
         Unk7F18B524(a_bUnk, 1);

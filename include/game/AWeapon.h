@@ -29,7 +29,7 @@ public:
     virtual TINT Unk7F18B524(TBOOL a_bUnk1, TBOOL a_bUnk2) __asm__("fn_7F18B524");
 
     AModelInstance *Unk7F18B468() __asm__("fn_7F18B468");
-    TINT Unk7F18B644(const TVector4 &a_rVec, TINT a_iUnk, TFLOAT a_fMaxDist, TFLOAT a_fDotLimit) __asm__("fn_7F18B644");
+    TINT Unk7F18B644(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT a_iUnk, TFLOAT a_fDotLimit) __asm__("fn_7F18B644");
     void Unk7F18B8E0(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F18B8E0");
 
     TRef<AModelInstance> m_pUnk04; // 0x4: a counted model

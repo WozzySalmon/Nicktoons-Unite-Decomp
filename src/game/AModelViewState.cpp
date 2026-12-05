@@ -113,6 +113,10 @@ void AModelViewState::OnInsertion()
                                                          TVector4(0.0f, 0.0f, 0.0f, 1.0f));
 }
 
+// A stripped function of this file used -1.0f (the original's .rodata has
+// it after OnInsertion's constants).
+static TSTRIPPED TFLOAT AModelViewState_StrippedMinusOne() { return -1.0f; }
+
 void AModelViewState::OnRemoval()
 {
     ATerrainInterface::GetSingleton()->DestroyResource();

@@ -130,18 +130,12 @@ TUnk7F127B34 *TUnk7F127B34::Unk7F127B48(TUnk7F1277E8Array *a_pArray)
 
 TUnk7F127B34 *TUnk7F127B34::Unk7F127B5C(TUnk7F1277E8Array *a_pArray, TUnk7F127B34 *a_pCursor)
 {
-    TINT i = a_pCursor->m_iIndex;
-    if (i < a_pArray->m_iCount - 1) {
-        do {
-            a_pArray->m_apEntities[i] = a_pArray->m_apEntities[i + 1];
-            i++;
-        } while (i < a_pArray->m_iCount - 1);
-    }
+    for (TINT i = a_pCursor->m_iIndex; i < a_pArray->m_iCount - 1; i++)
+        a_pArray->m_apEntities[i] = a_pArray->m_apEntities[i + 1];
     a_pArray->m_apEntities[a_pArray->m_iCount - 1] = TNULL;
     a_pArray->m_iCount = a_pArray->m_iCount - 1;
-    TUnk7F1277E8Array **pp = &m_pArray;
-    *pp = a_pArray;
     m_iIndex = a_pCursor->m_iIndex;
+    m_pArray = a_pArray;
     return this;
 }
 

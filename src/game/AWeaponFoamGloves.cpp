@@ -169,8 +169,8 @@ void AWeaponFoamGloves::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
         s_iFoamGlovesAimInitialised = 1;
     }
     TINT iEquipped = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(7), 7);
-    Unk7F18B644(a_rVec, iEquipped == 2 ? 0x25 : 0x24,
-        TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk38, s_fFoamGlovesAimCache);
+    Unk7F18B644(a_rVec, TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk38, iEquipped == 2 ? 0x25 : 0x24,
+                s_fFoamGlovesAimCache);
     Unk7F191768();
     m_iUnk24 = 0;
 }

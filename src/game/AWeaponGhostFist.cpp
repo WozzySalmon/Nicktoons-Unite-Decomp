@@ -114,7 +114,7 @@ void AWeaponGhostFist::Unk7F193680(const TVector4 &a_rVec)
     else {
         iAnim = m_iUnk34 ? 0x17 : 0x16;
     }
-    Unk7F18B644(a_rVec, iAnim, fVec, fAngle);
+    Unk7F18B644(a_rVec, fVec, iAnim, fAngle);
 
     TVector4 oColour;
     TVector4 oHit;

@@ -124,7 +124,7 @@ void AWeaponCleftBoyWonder::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
     } else {
         return;
     }
-    Unk7F18B644(a_rVec, iMode, fDist, fDot);
+    Unk7F18B644(a_rVec, fDist, iMode, fDot);
 }
 
 void AWeaponCleftBoyWonder::Unk68(TINT a_iUnk)

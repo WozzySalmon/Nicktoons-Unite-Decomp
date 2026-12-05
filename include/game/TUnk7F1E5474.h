@@ -28,7 +28,7 @@ public:
     // Shrinks the models.
     void Unk7F1E5B74();
     // Advances the values and moves the models (while running).
-    void Unk7F1E5BF8(TVector4 *a_pPosition, TVector4 *a_pDirection, const TVector4 &a_rTarget, TFLOAT a_fDeltaTime);
+    void Unk7F1E5BF8(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TVector4 *a_pDirection, const TVector4 &a_rTarget);
     void Unk7F1E5CEC();
 
     TINT m_iUnk00;                   // 0x00: 1 while running

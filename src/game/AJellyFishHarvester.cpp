@@ -326,7 +326,7 @@ void AJellyFishHarvester::Unk7F082B5C(TFLOAT a_fDeltaTime)
         oAnim->Unk7F05C25C(m_iUnk424, oMatrix);
         vGoal.Multiply(vGoal, 2.0f);
         TVector4 vPos = m_vTranslation + vGoal;
-        m_oUnk4B0.Unk7F1E5BF8(&m_vec460, &m_vec470, vPos, a_fDeltaTime);
+        m_oUnk4B0.Unk7F1E5BF8(a_fDeltaTime, &m_vec460, &m_vec470, vPos);
     }
     if (m_iUnk560 != -1)
         ASoundManager::ms_pSingleton->Unk7F03D92C(m_iUnk560, m_vTranslation.AsVector3(), 0.0f);

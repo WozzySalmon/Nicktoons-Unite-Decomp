@@ -762,6 +762,15 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   (an inline returning 5) keeps `cmpwi 5; bge`; a literal `4 >= i` style
   compare gives `cmpwi 4; bgt`. GCC 2.95 inlines at the RTL level, after the
   tree folding that would rewrite the constant.
+- **Prologue parameter copies follow the declaration order:** the moves
+  that save incoming parameters (`mr r27,r4`, `fmr f31,f1`) come in the
+  order the parameters are declared, across the int and float register
+  files. If the original copies a float before an int, the float was
+  declared first. The registers stay the same, so callers keep working;
+  only the mangled name and the source order of arguments change.
+  (TUnk7F1E5474 `Unk7F1E5BF8(TFLOAT, TVector4 *, TVector4 *, const
+  TVector4 &)`; AWeapon `Unk7F18B644(const TVector4 &, TFLOAT, TINT,
+  TFLOAT)`, which also fixed the call in AWeaponCleftBoyWonder.)
 - **Indexed-access operand order:** `p[i]` through a pointer local gives
   `lwzx rD,rIdx,rBase`; a member array indexed directly, an inline
   `T &operator[]`, or `T *pElem = &p[i]; *pElem` gives `lwzx rD,rBase,rIdx`;

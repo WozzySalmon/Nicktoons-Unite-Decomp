@@ -13161,8 +13161,10 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   `"ModelViewState"` text after the header strings (a stripped inline
   `GetName` in the .cpp puts it there). It loads `data/worldmodel*` and
   makes the collision world, entity manager, terrain and viewport manager.
-  The `.rodata` still differs: the original has one more `-1.0f` after
-  OnInsertion's `1.0f` (0x80045DBC), from code that isn't known.
+  The `.rodata` still differs: the `-1.0f` after OnInsertion's `1.0f`
+  (0x80045DBC) now comes from a stripped stand-in, but the original writes
+  `T2DynamicVector<TString8>`'s vtable before AModelViewState's (ours comes
+  after). Instantiating the vector before the class doesn't change that.
   `ATerrainInterface.h`'s stripped `"Database"`/`"POOL_ATerrainInterface"`
   inlines are now only in ATerrainInterface.cpp (`ATERRAININTERFACE_CPP`):
   the original has those strings once, and this unit doesn't have them.
