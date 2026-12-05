@@ -21,6 +21,8 @@
 #include "game/APlayerInputComponent.h"
 #include "game/APlayerBehaviour.h"
 #include "game/AGndMotorComponent.h"
+#include "game/AAINavigator.h"
+#include "game/TUnk7F28FEA4.h"
 #include "game/ARandom.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk80195718.h"
@@ -396,6 +398,12 @@ void APlayerEntity::Unk7F09C8C8()
     }
 }
 
+// The dot product of the x and z parts.
+static inline TFLOAT DotXZ(const TVector4 &a_rcA, const TVector4 &a_rcB)
+{
+    return a_rcA.x * a_rcB.x + a_rcA.z * a_rcB.z;
+}
+
 // Slot 150.
 TINT Unk7F09D14CImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry)
 {
@@ -419,6 +427,34 @@ TINT Unk7F09D14CImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry)
         a_pPlayer->m_pUnk3A8->Unk7F1ECAC4();
     }
     return 1;
+}
+
+// Slot 165: picks the target for the weapon in hand (when it can pay for
+// a_iUnk's shot, else slot 185): the current one at 0x16C if it is still in
+// the behaviour's range (slot 25), within 60 degrees of the motor's facing,
+// not busy (slot 45) and a target (slot 52 or 47), else a new one (kind 5);
+// then slot 153 with it.
+void APlayerEntity::Unk7F09D298(TINT a_iUnk)
+{
+    if (Unk7F0A7714() != TNULL && !Unk7F0A0C94(Unk7F0A7714()->Unk7F18B524(a_iUnk, 0))) {
+        Unk7F0A41E4();
+        return;
+    }
+    TFLOAT fMin;
+    TFLOAT fMax;
+    m_oComponents.m_pBehaviour->Unk7F1B7F64(&fMin, &fMax);
+    if (m_pUnk16C != TNULL) {
+        TVector4 vDirection = m_pUnk16C->m_vTranslation - GetTranslation();
+        TFLOAT fDistance = vDirection.NormaliseXZ();
+        TFLOAT fDot = DotXZ(m_oComponents.m_pMotor->Unk24(), vDirection);
+        if (fDistance > fMax || fDistance < fMin || fDot < 0.5f || m_pUnk16C->Unk7F084688() != 0 ||
+            (m_pUnk16C->Unk7F0846BC() == 0 && m_pUnk16C->Unk7F084694() == 0)) {
+            m_pUnk16C = Unk7F0A0CE8(5, 0);
+        }
+    } else {
+        m_pUnk16C = Unk7F0A0CE8(5, 0);
+    }
+    Unk7F09C650(a_iUnk, m_pUnk16C);
 }
 
 // Slot 55.
@@ -827,6 +863,31 @@ void APlayerEntity::Unk7F07F678(TINT a_iUnk)
     Unk7F0A5660()->Unk7F1ED4CC(a_iUnk);
 }
 
+// Slot 190: once the navigator has finished (state 2), turns the player to
+// the direction at 0x3F0 through the motor (more than 0.1 off), or sets the
+// ground motor's facing and calls slot 191; a failed path calls slot 191.
+void APlayerEntity::Unk7F0A46B0(TFLOAT a_fDeltaTime)
+{
+    m_fUnk408 += a_fDeltaTime;
+    if (m_oComponents.m_pNavigator->GetStateUnk18() == 2) {
+        if (FindComponent<AAINavigator>()->GetResult() == AAINavigator::RESULT_Reached) {
+            Unk7F084810(2, -1.0f);
+            TFLOAT fAngle = 0.0f;
+            if (m_vUnk3F0.w != -1.0f) {
+                fAngle = Unk7F28FEA4(Unk7F084050(), m_vUnk3F0);
+            }
+            if (fAngle > 0.1f || !(fAngle >= -0.1f)) {
+                m_oComponents.m_pMotor->Unk25(m_vUnk3F0);
+            } else {
+                FindComponent<AGndMotorComponent>()->Unk25(Unk7F084050());
+                Unk7F0A4940();
+            }
+        } else {
+            Unk7F0A4940();
+        }
+    }
+}
+
 void APlayerEntity::Unk7F0A4FAC()
 {
     m_iUnk340 = 0;
@@ -1027,12 +1088,6 @@ TINT Unk7F0A5740Impl(APlayerEntity *a_pPlayer, TVector4 *a_pPlanes, TINT a_iCoun
 // position, the vertical part clipped to 0.0874 of the horizontal distance)
 // unless that is more than 45 degrees off the player's facing; otherwise the
 // facing, made level and square to the motor's up vector (slot 46).
-// The dot product of the x and z parts.
-static inline TFLOAT DotXZ(const TVector4 &a_rcA, const TVector4 &a_rcB)
-{
-    return a_rcA.x * a_rcB.x + a_rcA.z * a_rcB.z;
-}
-
 // The direction a player aims in: towards the target at 0x16C (its slot 29
 // position, the height clipped to 0.0874 of the level distance) unless that
 // is more than 45 degrees off the player's facing; otherwise the facing,

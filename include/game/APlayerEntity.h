@@ -169,7 +169,7 @@ public:
     virtual void Unk7F0A76E4(TINT); // slot 162
     virtual TBOOL Unk7F09C768(TINT); // slot 163
     virtual TINT Unk7F09BDF0(void *a_pTarget) __asm__("fn_7F09BDF0"); // slot 164: the player tries to use a_pTarget (1 when it did)
-    virtual void Unk7F09D298(TINT a_iUnk) __asm__("fn_7F09D298"); // slot 165
+    virtual void Unk7F09D298(TINT a_iUnk); // slot 165: picks the target
     virtual void Unk7F0A2F74(); // slot 166
     virtual void Unk7F0A76E8(); // slot 167
     virtual void Unk7F0A76EC(TINT); // slot 168
@@ -197,7 +197,7 @@ public:
     virtual void Unk7F0A433C(TINT a_iUnk, TFLOAT a_fUnk); // slot 187: reads r4 and f1
     virtual void Unk7F0A7704(); // slot 188
     virtual void Unk7F0A4400(const TVector4 *a_pPos, const TVector4 *a_pDir) __asm__("fn_7F0A4400"); // slot 189: tests r5 for null; ATimmy passes two vectors
-    virtual void Unk7F0A46B0() __asm__("fn_7F0A46B0"); // slot 190
+    virtual void Unk7F0A46B0(TFLOAT a_fDeltaTime); // slot 190
     virtual void Unk7F0A4940() __asm__("fn_7F0A4940"); // slot 191
     virtual TBOOL Unk7F0A7708(); // slot 192
     virtual void Unk7F0A7710(TINT); // slot 193
@@ -259,7 +259,8 @@ public:
     TFLOAT m_fUnk3E0;                // 0x3E0
     TINT m_iUnk3E4;                  // 0x3E4
     TFLOAT m_fUnk3E8;                // 0x3E8
-    TUINT8 m_aUnk3EC[0x400 - 0x3EC]; // 0x3EC..0x3FF
+    TINT m_iUnk3EC;                  // 0x3EC
+    TVector4 m_vUnk3F0;              // 0x3F0: the direction slot 190 turns to (w -1: none)
     TINT m_iUnk400;                  // 0x400
     TINT m_iUnk404;                  // 0x404
     TFLOAT m_fUnk408;                // 0x408

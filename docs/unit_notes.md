@@ -14858,3 +14858,14 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     `ANTWorldEntity` accessor (`TSTRIPPED`, defined after the class): an
     inline call argument is worked out before the stack arguments are
     stored, which is the original's order.
+- `game/APlayerEntity.cpp`: slot 165 (`Unk7F09D298`, picks the target:
+  keeps 0x16C while it is in the behaviour's slot-25 range, within
+  `DotXZ >= 0.5` of the motor's facing (slot 24), not busy (slot 45) and a
+  target (slot 52 or 47), else `Unk7F0A0CE8(5, 0)`; then slot 153) and
+  slot 190 (`Unk7F0A46B0(TFLOAT)`, the turn to the stored direction once
+  the navigator has finished; it takes the frame time, which is added to
+  0x408) verify. Slot 190 is nested if/else blocks with the "path failed"
+  `Unk7F0A4940()` last, and its second angle test is `!(fAngle >=
+  -0.1f)`. 0x3EC is now `m_iUnk3EC` and `TVector4 m_vUnk3F0` (w -1 means
+  no direction). Both slots' navigator and ground-motor lookups are
+  `FindComponent<...>()`.
