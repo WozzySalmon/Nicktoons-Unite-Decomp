@@ -923,6 +923,11 @@ def main():
         if len(args) != 3 or not cand_files:
             sys.exit("Usage: tools/fncmp.py SRC SYMBOL TARGET --sweep FILE1 [FILE2 ...] [-j N] [-v VERSION] [-q] [-- extra flags]")
         src, symbol, target = args
+        # ProDG picks the language from the extension: a candidate not named
+        # *.cpp would not compile as C++ (and its object would be missing).
+        bad = [f for f in cand_files if not f.endswith(".cpp")]
+        if bad:
+            sys.exit(f"--sweep candidates must end in .cpp: {' '.join(bad)}")
         jobs_spec = [(Path(f).name, f, []) for f in cand_files]
         run_parallel_sweep(src, symbol, target, jobs_spec, version, flags, quiet, workers)
         return
