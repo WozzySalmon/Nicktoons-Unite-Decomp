@@ -47,6 +47,11 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
    `--sweep CAND1.cpp CAND2.cpp ...` to test many variants in parallel in
    `/dev/shm`). It checks instructions, call/data targets (`@@`), and `.rodata`
    bytes (`$$`).
+   - For a function a few instructions off, try rewrites in parallel instead of
+     one edit per run: wrap each candidate in `#if VARIANT == N` blocks and run
+     `--variants 0..N` (compiles with `-DVARIANT=0` … `N`), or write whole
+     candidate files and pass them to `--sweep` (SRC still names the unit).
+     Results come back ranked best first, with the best one's diff.
    - A `$$` on a vtable load means vtable words differ: run `tools/vtcheck.py UNIT`
      after `ninja` (a slot holding the parent's function usually means an
      override's parameter types differ from the base declaration).

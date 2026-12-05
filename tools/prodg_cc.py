@@ -19,6 +19,11 @@ Without --unit, every instance the object itself needs is chosen (for scratch
 files). --also SYMBOL chooses that instance as well, if offered: fncmp uses it
 to compare a template function before it has its name in symbols.txt.
 
+Chosen instances come after the unit's ordinary functions, in the order they
+were first needed, and before its static initialiser and the inline virtual
+functions of its classes, if the template's functions are defined outside the
+class body (inside it, they come after those).
+
 Fast-path pipeline (enabled automatically when native `gcc` and ProDG's
 cc1plus.exe/cc1.exe/NgcAs.exe are available; set PRODG_CC_LEGACY=1 to force
 ngccc.exe):

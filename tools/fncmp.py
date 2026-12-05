@@ -3,8 +3,8 @@
 
 Usage:
   tools/fncmp.py SRC SYMBOL TARGET [-v VERSION|all] [-q] [--pairs] [-- extra ngccc flags]
-  tools/fncmp.py SRC SYMBOL TARGET --variants SPEC [-j N] [-v VERSION] [-q] [-- extra flags]
-  tools/fncmp.py SRC SYMBOL TARGET --sweep FILE1 [FILE2 ...] [-j N] [-v VERSION] [-q] [-- extra flags]
+  tools/fncmp.py SRC SYMBOL TARGET --variants SPEC [-j N] [-v VERSION|all] [-q] [-- extra flags]
+  tools/fncmp.py SRC SYMBOL TARGET --sweep FILE1 [FILE2 ...] [-j N] [-v VERSION|all] [-q] [-- extra flags]
   tools/fncmp.py SRC --all [-v VERSION] [-q] [--pairs] [-- extra ngccc flags]
   tools/fncmp.py SRC SYM1=TGT1 [SYM2=TGT2 ...] [-v VERSION] [-q] [--pairs] [-- extra ngccc flags]
 
@@ -782,13 +782,27 @@ def _parse_variant_spec(spec):
     return out
 
 
+def short_error(log):
+    """The first line of compiler output that reports an error (else the first
+    line), with folder names cut from paths so the message fits on one row."""
+    lines = [l.strip() for l in log.splitlines() if l.strip()]
+    line = next((l for l in lines if "error" in l.lower()), lines[0] if lines else "compile failed")
+    return re.sub(r"\S*[/\\]", "", line)
+
+
 def run_parallel_sweep(src, symbol, target, jobs_spec, version, base_flags, quiet, max_workers):
     """Compile and compare many variants/candidate files in parallel in /dev/shm.
 
-    `jobs_spec` is [(label, cand_src, extra_flags)].
+    `jobs_spec` is [(label, cand_src, extra_flags)]. With `version` "all",
+    every job runs once per ProDG version.
     """
     from concurrent.futures import ThreadPoolExecutor
 
+    if version == "all":
+        versions = sorted(p.name for p in PRODG.iterdir())
+        jobs_spec = [(f"{v} {label}", cand, fl, v) for v in versions for label, cand, fl in jobs_spec]
+    else:
+        jobs_spec = [(label, cand, fl, version) for label, cand, fl in jobs_spec]
     hint_unit = source_unit(src)
     theirs = target_words(target, hint_unit=hint_unit)
     # Warm shared caches before spawning worker threads
@@ -801,19 +815,26 @@ def run_parallel_sweep(src, symbol, target, jobs_spec, version, base_flags, quie
     with tempfile.TemporaryDirectory(dir=SHM_DIR) as tmp:
         tmp_path = Path(tmp)
 
+        def failed(idx, label, obj, message):
+            return (-1, -10**9, -10**9, idx, label, None, 0, 0, 0, obj, message)
+
         def worker(idx_item):
-            idx, (label, cand_src, extra_flags) = idx_item
+            idx, (label, cand_src, extra_flags, cand_version) = idx_item
             obj = tmp_path / f"cand_{idx}.o"
-            ok, log = compile_src(
-                cand_src, version, [*base_flags, *extra_flags], obj,
-                symbol=symbol, unit_override=hint_unit, allow_fail=True,
-            )
+            try:
+                ok, log = compile_src(
+                    cand_src, cand_version, [*base_flags, *extra_flags], obj,
+                    symbol=symbol, unit_override=hint_unit, allow_fail=True,
+                )
+            except SystemExit as e:
+                # prodg_cc stops with sys.exit on some failures (an object with
+                # no code, a timeout): report it for this candidate only.
+                return failed(idx, label, obj, short_error(str(e.code)))
             if not ok:
-                first_err = next((l.strip() for l in log.splitlines() if "error:" in l.lower() or l.strip()), "compile failed")
-                return (-1, -10**9, -10**9, idx, label, None, 0, 0, 0, obj, first_err)
+                return failed(idx, label, obj, short_error(log))
             elf = Elf(obj)
             if elf.function(symbol) is None:
-                return (-1, -10**9, -10**9, idx, label, None, 0, 0, 0, obj, f"{symbol} not found in object")
+                return failed(idx, label, obj, f"{symbol} not found in object")
             ours = object_words(elf, obj, symbol, need_text=False)
             res, diffs, unv = compare(elf, ours, theirs, verbose=False, target=tgt_short)
             return (rank_of[res], -diffs, -abs(len(ours) - len(theirs)), idx, label, res, diffs, unv, len(ours), obj, "")
@@ -825,7 +846,7 @@ def run_parallel_sweep(src, symbol, target, jobs_spec, version, base_flags, quie
         ranked = sorted(results, key=lambda r: (r[0], r[1], r[2], -r[3]), reverse=True)
         for rank_val, _, _, idx, label, res, diffs, unv, olen, obj, err in ranked:
             if res is None:
-                print(f"  {label:<28} ERROR      {err[:72]}")
+                print(f"  {label:<28} ERROR      {err[:100]}")
             else:
                 unv_note = f", {unv} unverified" if unv else ""
                 print(f"  {label:<28} {labels[res]:<10} {olen} vs {len(theirs)} insns, {diffs} differ{unv_note}")
