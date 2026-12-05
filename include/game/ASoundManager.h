@@ -228,7 +228,10 @@ public:
 
     // The listener's callback (TKernelInterface's event).
     static TBOOL Unk7F03B770(void *a_pCaller, void *a_pOwner, void *a_pData);
-    void Unk7F03E1AC(TINT a_iUnk) __asm__("fn_7F03E1AC");
+    // 1 pauses the channels of every voice whose group pauses (counted, so
+    // pauses nest); 0 undoes one pause and, at the last, restarts the
+    // channels that were not paused on their own.
+    void Unk7F03E1AC(TINT a_bPause);
 
     // The update, as the pause screens call it.
     void Update(TFLOAT a_fDeltaTime) { OnUpdate(a_fDeltaTime); }
@@ -278,6 +281,10 @@ public:
     void Unk7F03D1EC();
     TINT Unk7F03E3D0(TINT a_iSound);
     // Called by the sound loader for a bank whose sounds did not load.
+    // Reads the sound definitions from the TRB file a_szFile, then adds the
+    // "Voice" group; TFALSE when the file does not load.
+    TBOOL Load(const TCHAR *a_szFile);
+    void Unk7F03BD28(class TTRB *a_pTRB) __asm__("fn_7F03BD28");
     // Sets the frequency of every sample from a_pBank: the bank's frequency
     // times the sample's scale at 0x14.
     void Unk7F03E3F4(class ASoundBank *a_pBank);
@@ -287,7 +294,8 @@ public:
     TINT Unk7F03E370(TINT a_iSound);
     // Adds/removes a named sound category (called with "InGame" and
     // "Music" by the weapon-upgrade state).
-    void Unk7F03E060(const TPString8 &a_rName, TINT a_iUnk) __asm__("fn_7F03E060");
+    // Pauses (1) or unpauses (0) the voices of the group named a_rName.
+    void Unk7F03E060(const TPString8 &a_rName, TINT a_bPause);
 
     // Plays front-end sound a_iSound with a volume and a pitch (fn_7F03CCBC).
     // Starts sound a_iSound on a free voice (a_i0 1: also notes the time at

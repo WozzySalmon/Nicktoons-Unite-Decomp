@@ -88,11 +88,11 @@ public:
     virtual void Unk05() = 0;
 
     void Unk7F03CBE8(TINT a_iValue) __asm__("Unk7F03CBE8__13ASoundManageri");
-    void Unk7F03E060(TPString8 *a_pName, TINT a_iUnk) __asm__("fn_7F03E060");
-    void Unk7F03E1AC(TINT a_iUnk) __asm__("fn_7F03E1AC");
+    void Unk7F03E060(TPString8 *a_pName, TINT a_iUnk) __asm__("Unk7F03E060__13ASoundManagerRC9TPString8i");
+    void Unk7F03E1AC(TINT a_iUnk) __asm__("Unk7F03E1AC__13ASoundManageri");
     TINT Unk7F03E3B8() __asm__("Unk7F03E3B8__13ASoundManager");
     // Used by AApplication.
-    void Load(const TCHAR *a_szFile) __asm__("fn_7F03C948");
+    TBOOL Load(const TCHAR *a_szFile) __asm__("Load__13ASoundManagerPCc");
     void Unk7F03E3F4(TUnk7F043640 *a_pUnk) __asm__("Unk7F03E3F4__13ASoundManagerP10ASoundBank");
 
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }

@@ -31,6 +31,7 @@
 #include "game/AFreeCamera.h"
 #include "game/AGUITextureFactory.h"
 #include "toshi/TMath.h"
+#include "toshi/TTRB.h"
 #include "game/TUnk7F2AE5C0.h"
 
 // FMOD and the OS, which this unit calls (their names are unknown).
@@ -131,6 +132,24 @@ TINT ASoundManager::Unk7F03CC28(TINT a_iSound, TSoundExtra a_oExtra)
 TINT ASoundManager::Unk7F03CC8C(TINT a_iSound, TINT a_i0, TSoundExtra a_oExtra, TFLOAT a_fVolume, TFLOAT a_fPitch)
 {
     return Unk7F03CCBC(a_iSound, a_fVolume, a_i0, a_fPitch, a_oExtra.m_i1, a_oExtra.m_i2, a_oExtra.m_i3);
+}
+
+// FMOD's memory statistics (current and highest use).
+extern "C" void fn_7F2D4DA8(TUINT *a_pCurrent, TUINT *a_pMax);
+// The "Voice" group's name (set in game/Unk7F045B60.cpp).
+extern TPString8 lbl_80196DE4;
+
+TBOOL ASoundManager::Load(const TCHAR *a_szFile)
+{
+    TTRB oTRB;
+    if (oTRB.Load(a_szFile, 0) != TTRB::ERROR_OK)
+        return TFALSE;
+    Unk7F03BD28(&oTRB);
+    oTRB.Close();
+    m_oGroupMap.Insert(lbl_80196DE4, m_oGroupMap.GetNumElements());
+    TUINT uiCurrent, uiMax;
+    fn_7F2D4DA8(&uiCurrent, &uiMax);
+    return TTRUE;
 }
 
 TFLOAT ASoundManager::Unk7F03CAC4(TINT a_iSound)
@@ -517,6 +536,57 @@ TINT ASoundManager::Unk7F040374(ASoundDef *a_pSound, TINT a_iTrack, TINT a_iStar
     if (pTable)
         TFree(pTable);
     return iResult;
+}
+
+void ASoundManager::Unk7F03E060(const TPString8 &a_rName, TINT a_bPause)
+{
+    NameMap::Iterator it = m_oGroupMap.Find(a_rName);
+    if (it != m_oGroupMap.End()) {
+        ASoundGroup *pGroups = m_aGroups;
+        T2DList<ASoundVoice> *pVoices = &pGroups[it->m_Second].m_oVoices;
+        for (T2DList<ASoundVoice>::Iterator itVoice = pVoices->Begin(); itVoice != pVoices->End(); ++itVoice) {
+            ASoundVoice *pAll = m_aVoices;
+            Unk7F03DD14(itVoice - pAll, a_bPause);
+        }
+    }
+}
+
+// FMOD: pauses (1) or unpauses (0) a channel.
+extern "C" void fn_7F2D9A88(TINT a_iChannel, TINT a_bPause);
+
+// Four instructions off: the original loads the group index into r9 and the
+// group's word into r0; this gives the reverse (tried a sound local, nested
+// tests, declaration orders and casts).
+void ASoundManager::Unk7F03E1AC(TINT a_bPause)
+{
+    if (a_bPause == 1) {
+        if (ms_iUnk80195738 == 0) {
+            for (TINT i = 0; i < 128; i++) {
+                ASoundVoice *pVoices = m_aVoices;
+                ASoundVoice *pVoice = &pVoices[i];
+                ASoundGroup *pGroups = m_aGroups;
+                if (pVoice->m_pSound && pGroups[pVoice->m_pSound->m_iGroup].m_iUnk0 == 1) {
+                    for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it)
+                        fn_7F2D9A88(it->m_iChannel, 1);
+                }
+            }
+        }
+        ms_iUnk80195738++;
+    } else if (ms_iUnk80195738 > 0) {
+        if (--ms_iUnk80195738 == 0) {
+            for (TINT i = 0; i < 128; i++) {
+                ASoundVoice *pVoices = m_aVoices;
+                ASoundVoice *pVoice = &pVoices[i];
+                if (pVoice->m_pSound) {
+                    for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
+                        if (!(it->m_iUnk10 & 1))
+                            fn_7F2D9A88(it->m_iChannel, 0);
+                    }
+                }
+            }
+            Unk7F0412B0();
+        }
+    }
 }
 
 void ASoundManager::Unk7F0401BC(ASoundVoice *a_pVoice, TINT a_iType)

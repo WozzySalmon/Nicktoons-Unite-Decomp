@@ -57,7 +57,7 @@ void *Unk7F01CC28(void) __asm__("__12TUnk7F01CC28");
 // TUnk7F01D5E0's constructor (game/ACamera.cpp).
 void *Unk7F01D5E0(TVector4 *a_pVec, TFLOAT a_f1, TFLOAT a_f2) __asm__("__12TUnk7F01D5E0P8TVector4ff");
 void Unk7F03A2AC(void *a_pUnk, const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("Unk7F03A2AC__12TUnk80195710f");
-void Unk7F03E060(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__("fn_7F03E060");
+void Unk7F03E060(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__("Unk7F03E060__13ASoundManagerRC9TPString8i");
 void Unk7F1C7568(TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C7568");
 void Unk7F1CAAEC(void *a_pState, void *a_pEvent) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
 void Unk7F1C7134(TVector4 *a_pOut, TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C7134");

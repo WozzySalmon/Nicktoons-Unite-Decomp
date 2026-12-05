@@ -14409,3 +14409,12 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   through a pointer local (`pCounts[a_iTrack]` gives `lwzx r3,r5,r9`) and a
   separate index for the weights array. AApplication's stand-in class
   `TUnk7F043640` is `ASoundBank` (its `Find` is at 0x7F043640).
+- `game/Unk7F037D6C`: `ASoundManager::Load` (fn_7F03C948: TTRB load, the
+  parser fn_7F03BD28, then the "Voice" group added to the group map and
+  FMOD's memory statistics fn_7F2D4DA8 read into unused locals) matches with
+  an early `return TFALSE` on a failed load. The group pause `Unk7F03E060`
+  matches with the voice array's pointer local declared inside the loop
+  (outside it, the subtraction reassociates). The global pause `Unk7F03E1AC`
+  needs both voice loops' pointer locals inside the loop and the group array
+  pointer after the voice; it is still 4 off (group index in r0, word in r9;
+  the original has them the other way round).
