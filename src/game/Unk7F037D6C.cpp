@@ -538,6 +538,50 @@ TINT ASoundManager::Unk7F040374(ASoundDef *a_pSound, TINT a_iTrack, TINT a_iStar
     return iResult;
 }
 
+// FMOD: pauses (1) or unpauses (0) a channel.
+extern "C" void fn_7F2D9A88(TINT a_iChannel, TINT a_bPause);
+extern "C" TINT fn_7F2E085C(TINT a_iStream);
+
+void ASoundManager::Unk7F03DD14(TINT a_iVoice, TINT a_bPause)
+{
+    if (a_iVoice == -1)
+        return;
+    ASoundVoice *pVoice = GetVoice(a_iVoice);
+    if (pVoice->m_fUnk14 <= 0.0f)
+        return;
+    ASoundDef *pSound = pVoice->m_pSound;
+    if (a_bPause == TTRUE) {
+        if (pVoice->m_fUnk1C >= 0.0f)
+            return;
+        pVoice->m_fUnk1C = Unk7F0412B0();
+        if (pVoice->m_oUnk54.IsLinked() == TTRUE)
+            pVoice->m_oUnk54.Remove();
+        for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
+            ASoundVoicePart *pPart = it;
+            pPart->m_iUnk10 |= 1;
+            fn_7F2D9A88(pPart->m_iChannel, 1);
+            if ((pSound->m_uiFlags & 0x10) && pPart->m_iChannel != -1) {
+                TINT iHandle = pPart->m_pSample->m_pBank->LoadHandle(pPart->m_pSample->m_iIndex, 0);
+                GetVoice(a_iVoice)->m_iUnk20 = fn_7F2E085C(iHandle);
+            }
+        }
+    } else {
+        if (pVoice->m_fUnk1C <= 0.0f)
+            return;
+        ASoundVoiceBuffer *pBuffer = &pVoice->m_oUnk54;
+        TFLOAT fPaused = Unk7F0412B0() - pVoice->m_fUnk1C;
+        pVoice->m_fUnk1C = -1.0f;
+        pVoice->m_fUnk14 += fPaused;
+        if (!pBuffer->IsLinked() && !pBuffer->m_pCommands->IsEmpty())
+            m_oCommandVoices.Push(pBuffer);
+        for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
+            ASoundVoicePart *pPart = it;
+            pPart->m_iUnk10 &= ~1;
+            fn_7F2D9A88(pPart->m_iChannel, 0);
+        }
+    }
+}
+
 void ASoundManager::Unk7F03E060(const TPString8 &a_rName, TINT a_bPause)
 {
     NameMap::Iterator it = m_oGroupMap.Find(a_rName);
@@ -631,8 +675,8 @@ void ASoundVoice::Unk7F03FFC8()
     for (T2DList<ASoundVoicePart>::Iterator it2 = m_oParts.Begin(); it2 != m_oParts.End(); ++it2)
         it2->m_pSample->m_pBank->Release(it2->m_pSample->m_iIndex);
     m_oUnk54.m_pCommands->DeleteAll(&ASoundManager::ms_pSingleton->m_oCommandPool);
-    if (m_oUnk54.m_oNode.IsLinked() == TTRUE)
-        m_oUnk54.m_oNode.Remove();
+    if (m_oUnk54.IsLinked() == TTRUE)
+        m_oUnk54.Remove();
     T2DList<ASoundCallback> *pCallbacks = m_aCallbacks;
     for (TINT i = 0; i < 2; i++)
         pCallbacks[i].DeleteAll(&ASoundManager::ms_pSingleton->m_oCallbackPool);

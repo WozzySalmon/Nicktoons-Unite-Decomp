@@ -14418,3 +14418,32 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   needs both voice loops' pointer locals inside the loop and the group array
   pointer after the voice; it is still 4 off (group index in r0, word in r9;
   the original has them the other way round).
+- `game/Unk7F037D6C`: the per-voice pause `Unk7F03DD14` matches. OpenBarnyard's
+  `ASoundManager::PauseCue` is its later version (Barnyard's `Cue` = voice,
+  `SoundEvent` = `ASoundCommand`, the cue's `oEventList` = the voice's 0x54
+  `ASoundVoiceBuffer`, `m_QueuedSortedEventLists` = the manager's list at
+  0xAAEB4, now `ASoundVoiceBufferList m_oCommandVoices`). Needed:
+  - `ASoundVoiceBuffer` derives from `T2DList<ASoundVoiceBuffer>::Node`; its
+    list copies are Begin fn_7F041584, End fn_7F041594, InsertBefore
+    fn_7F041878; the command list's Size is fn_7F006178 (AApplication).
+  - `ASoundVoiceBufferList::Push` (Barnyard's `T2SortedList::Push` with
+    `FindInsertionPoint` written into it): `Iterator it;` then
+    `for (it = Begin(); ...)`, break on `Compare(...) < 0`, then
+    `return InsertBefore(it, a_pValue);`. A separate inline
+    FindInsertionPoint adds a copy of the returned iterator.
+  - `T2DList<T>::InsertBefore` takes `const Iterator &` (the caller passes
+    `it`'s own address); the AI units' two copies were renamed to the `RC`
+    mangling and AAINavigator's explicit instantiation updated (both units'
+    counts unchanged).
+  - The comparator: sizes compared signed (`(TINT)Size() > 0`), nested
+    `if (A) { if (B) {...} return 1; }`, and
+    `if (a > b) return 1; if (!(a >= b)) return -1; return 0;` (shares the
+    `li -1` with the outer return).
+  - The pause early-returns on `m_fUnk1C >= 0.0f`, unpause on `<= 0.0f`;
+    `TFLOAT fPaused = time - m_fUnk1C;` is computed and `m_fUnk1C = -1`
+    stored before `m_fUnk14 += fPaused`; each part loop takes
+    `ASoundVoicePart *pPart = it;`; the stream position is
+    `TINT iHandle = LoadHandle(...)` first, then
+    `GetVoice(a_iVoice)->m_iUnk20 = fn_7F2E085C(iHandle)` (an inline
+    `GetVoice` with the array pointer local; the original recomputes the
+    voice's address after the call).

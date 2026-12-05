@@ -466,5 +466,5 @@ template T2DList<AAIWaypoint>::Iterator::Iterator(
 template T2DList<AAIWaypoint>::Iterator::Iterator(const T2DList<AAIWaypoint> *);
 template AAIWaypoint *T2DList<AAIWaypoint>::Back() const;
 template T2DList<AAIWaypoint>::Iterator T2DList<AAIWaypoint>::InsertBefore(
-    T2DList<AAIWaypoint>::Iterator, AAIWaypoint *);
+    const T2DList<AAIWaypoint>::Iterator &, AAIWaypoint *);
 template TUINT T2DList<AAIWaypoint>::Size() const;

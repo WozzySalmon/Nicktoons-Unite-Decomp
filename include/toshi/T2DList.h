@@ -107,7 +107,7 @@ public:
     void PushBack(T *a_pItem);
     // The original has out-of-line copies of these in the AAINavigator unit.
     Iterator InsertAfter(Iterator a_itWhere, T *a_pItem);
-    Iterator InsertBefore(Iterator a_itWhere, T *a_pItem);
+    Iterator InsertBefore(const Iterator &a_itWhere, T *a_pItem);
 };
 
 template <class T>
@@ -197,8 +197,6 @@ typename T2DList<T>::Iterator T2DList<T>::InsertAfter(Iterator a_itWhere, T *a_p
     return Iterator(a_pItem);
 }
 
-// The root goes through T * on its way to InsertBefore (the original tests
-// it for 4, the T * of a null pointer).
 template <class T>
 void T2DList<T>::DeleteAll(T2Allocator *a_pAllocator)
 {
@@ -206,6 +204,8 @@ void T2DList<T>::DeleteAll(T2Allocator *a_pAllocator)
         a_pAllocator->Delete(PopFront());
 }
 
+// The root goes through T * on its way to InsertBefore (the original tests
+// it for 4, the T * of a null pointer).
 template <class T>
 void T2DList<T>::PushBack(T *a_pItem)
 {
@@ -214,7 +214,7 @@ void T2DList<T>::PushBack(T *a_pItem)
 }
 
 template <class T>
-typename T2DList<T>::Iterator T2DList<T>::InsertBefore(Iterator a_itWhere, T *a_pItem)
+typename T2DList<T>::Iterator T2DList<T>::InsertBefore(const Iterator &a_itWhere, T *a_pItem)
 {
     a_pItem->InsertBefore(a_itWhere.m_pNode);
     return Iterator(a_pItem);

@@ -159,9 +159,11 @@ struct ASoundCommand : public T2DList<ASoundCommand>::Node {
     TINT m_iUnk2C;               // 0x2C
 };
 
-// A node and a list of commands allocated from the sound memory block
-// (0xC bytes); the constructor is in game/Unk7F037D6C.cpp.
-struct ASoundVoiceBuffer {
+// A voice's timed commands (0xC bytes): the list is allocated from the sound
+// memory block; the node links the voice into the manager's list of voices
+// with commands, sorted by their first command's end time. The constructor
+// is in game/Unk7F037D6C.cpp.
+struct ASoundVoiceBuffer : public T2DList<ASoundVoiceBuffer>::Node {
     inline ASoundVoiceBuffer();
     ~ASoundVoiceBuffer()
     {
@@ -169,11 +171,49 @@ struct ASoundVoiceBuffer {
             delete m_pCommands;
     }
 
-    T2GenericDList::Node m_oNode;           // 0x0
     T2DList<ASoundCommand> *m_pCommands;    // 0x8
 };
 
 // A playing voice (0x360 bytes, 128 of them in the manager).
+// The manager's list of voices with commands, kept in order of their first
+// command's time (OpenBarnyard's m_QueuedSortedEventLists, a T2SortedList;
+// its Push and FindInsertionPoint are inline).
+class ASoundVoiceBufferList : public T2DList<ASoundVoiceBuffer> {
+public:
+    // Below 0 when a_pA goes before a_pB: the earlier first command first, a
+    // voice with commands before one without (OpenBarnyard's
+    // SoundEventListSortResults).
+    static TINT Compare(ASoundVoiceBuffer *a_pA, ASoundVoiceBuffer *a_pB)
+    {
+        if ((TINT)a_pA->m_pCommands->Size() > 0) {
+            if ((TINT)a_pB->m_pCommands->Size() > 0) {
+                ASoundCommand *pA = a_pA->m_pCommands->Begin();
+                ASoundCommand *pB = a_pB->m_pCommands->Begin();
+                if (pA->m_fEndTime > pB->m_fEndTime)
+                    return 1;
+                if (!(pA->m_fEndTime >= pB->m_fEndTime))
+                    return -1;
+                return 0;
+            }
+            return 1;
+        }
+        if ((TINT)a_pB->m_pCommands->Size() > 0)
+            return -1;
+        return 0;
+    }
+
+    // OpenBarnyard's T2SortedList::Push with FindInsertionPoint inline.
+    Iterator Push(ASoundVoiceBuffer *a_pValue)
+    {
+        Iterator it;
+        for (it = Begin(); it != End(); ++it) {
+            if (Compare(a_pValue, it) < 0)
+                break;
+        }
+        return InsertBefore(it, a_pValue);
+    }
+};
+
 struct ASoundVoice : public T2DList<ASoundVoice>::Node {
     ASoundVoice();
     ~ASoundVoice();
@@ -188,7 +228,7 @@ struct ASoundVoice : public T2DList<ASoundVoice>::Node {
     TFLOAT m_fUnk14;              // 0x14, the start time
     ASoundDef *m_pSound;          // 0x18
     TFLOAT m_fUnk1C;              // 0x1C
-    TINT m_iUnk20;                // 0x20
+    TINT m_iUnk20;                // 0x20: a stream's position, kept while paused
     TUINT8 m_aUnk24[0xC];         // 0x24
     TVector4 m_vPosition;         // 0x30
     TFLOAT m_fVolume;             // 0x40
@@ -260,8 +300,14 @@ public:
     // Stores a_bOn; when it is 0, sets every one of the 128 sounds' volume
     // (the main menu's first screen calls it with 0).
     void Unk7F03DCB8(TBOOL a_bOn);
-    // Pauses (a_bPause 1) or unpauses sound a_iSound.
-    void Unk7F03DD14(TINT a_iSound, TINT a_bPause) __asm__("fn_7F03DD14");
+    ASoundVoice *GetVoice(TINT a_iVoice)
+    {
+        ASoundVoice *pVoices = m_aVoices;
+        return &pVoices[a_iVoice];
+    }
+    // Pauses (1) or unpauses voice a_iVoice; unpausing moves its start time
+    // on by the time it was paused and puts it back in the command list.
+    void Unk7F03DD14(TINT a_iVoice, TINT a_bPause);
     // Plays front-end sound a_iSound (1: can't, 7: page turn in the level picker).
     TINT Unk7F03CBE8(TINT a_iSound);
     // The volume of a group of sounds ("InGame": what the movies play at).
@@ -367,7 +413,7 @@ public:
     TSoundIndexList m_oUnkA8E18;        // 0xA8E18
     TUINT8 m_aUnkA8E24[0xAAEB0 - 0xA8E24];
     TINT m_iUnkAAEB0;                   // 0xAAEB0, the voice last handed out
-    T2GenericDList::Node m_oUnkAAEB4;   // 0xAAEB4
+    ASoundVoiceBufferList m_oCommandVoices; // 0xAAEB4, by first command's start time
     THPTimer m_oTimer;                  // 0xAAEBC
     TFLOAT m_fTime;                     // 0xAAECC, seconds since the last Reset
     TUINT8 m_aUnkAAED0[0xAAF10 - 0xAAED0];
