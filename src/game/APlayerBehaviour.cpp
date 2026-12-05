@@ -721,8 +721,9 @@ void APlayerBehaviour::Unk8()
         ((APlayerEntity *)m_pUnk128)->Unk7F0A69BC((ANTWorldEntity *)m_pUnk0C);
         m_pUnk128 = TNULL;
     }
-    if (m_oUnk130.m_bUnkFB8 != 0)
-        m_oUnk130.Unk7F0B2194();
+    TUnk7F0B2034 *pUnk = &m_oUnk130;
+    if (pUnk->m_bUnkFB8 != 0)
+        pUnk->Unk7F0B2194();
     AAIBehaviour::Unk8();
 }
 
