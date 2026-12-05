@@ -33,6 +33,7 @@
 #include "toshi/TTRB.h"
 #include "toshi/TFile.h"
 #include "game/TUnk80195718.h"
+#include "game/Unk7F28E5DC.h"
 #include "game/TUnk7F2AE5C0.h"
 
 // FMOD and the OS, which this unit calls (their names are unknown).
@@ -540,7 +541,8 @@ TINT ASoundManager::Unk7F040374(ASoundDef *a_pSound, TINT a_iTrack, TINT a_iStar
 }
 
 // FMOD: pauses (1) or unpauses (0) a channel.
-extern "C" void fn_7F2D9A88(TINT a_iChannel, TINT a_bPause);
+// FMOD's FSOUND_SetPaused.
+extern "C" signed char fn_7F2D9A88(TINT a_iChannel, signed char a_bPause);
 extern "C" TINT fn_7F2E085C(TINT a_iStream);
 
 void ASoundManager::Unk7F03DA64(TINT a_iVoice, TFLOAT a_fDuration, TBOOL a_bStop, TFLOAT a_fRate)
@@ -837,18 +839,26 @@ ASoundVoice::~ASoundVoice()
 {
 }
 
+// A position as FMOD takes it: FMOD's z axis points the other way.
+static inline void ToFMODVector(TVector3 &a_rOut, const TVector4 &a_rcVec)
+{
+    a_rOut.x = a_rcVec.x;
+    a_rOut.y = a_rcVec.y;
+    a_rOut.z = -a_rcVec.z;
+}
+
 // FMOD: a channel's 3D position, frequency and volume.
-extern "C" void fn_7F2D7DC0(TINT, const TFLOAT *, const TFLOAT *);
-extern "C" void fn_7F2D9040(TINT, TINT);
-extern "C" void fn_7F2D91B4(TINT, TINT);
+extern "C" signed char fn_7F2D7DC0(TINT, const TFLOAT *, const TFLOAT *);
+extern "C" signed char fn_7F2D9040(TINT, TINT);
+extern "C" signed char fn_7F2D91B4(TINT, TINT);
 
 // FMOD: the sample's loop mode, play a sample, the channel's priority and
 // its 3D minimum and maximum distances.
-extern "C" void fn_7F2DBDB4(TINT a_iSample, TINT a_iMode);
+extern "C" signed char fn_7F2DBDB4(TINT a_iSample, TINT a_iMode);
 extern "C" TINT fn_7F2D8D10(TINT a_iChannel, TINT a_iSample, void *a_pDsp, TBOOL a_bPaused);
 // FMOD's FSOUND_SetPriority.
 extern "C" signed char fn_7F2D9C20(TINT a_iChannel, TINT a_iPriority);
-extern "C" void fn_7F2DA224(TINT a_iChannel, TFLOAT a_fMin, TFLOAT a_fMax);
+extern "C" signed char fn_7F2DA224(TINT a_iChannel, TFLOAT a_fMin, TFLOAT a_fMax);
 
 // Not matching yet (303 of 304 instructions): the original passes the
 // clamped priority through `clrlwi` (a byte conversion this lacks) and keeps
@@ -884,8 +894,8 @@ void ASoundManager::Unk7F03F370(ASoundCommand *a_pCommand)
                 uiPriority = 128;
             fn_7F2D9C20(pPart->m_iChannel, uiPriority);
             if (pPart->m_iUnk10 & 4) {
-                const TVector4 &rPosition = pVoice->m_vPosition;
-                TVector3 vPosition(rPosition.x, rPosition.y, -rPosition.z);
+                TVector3 vPosition;
+                ToFMODVector(vPosition, pVoice->m_vPosition);
                 fn_7F2DA224(pPart->m_iChannel, pSound->m_fMinDistance, 10000.0f);
                 fn_7F2D7DC0(pPart->m_iChannel, &vPosition.x, TNULL);
             }
@@ -1246,6 +1256,219 @@ TBOOL ASoundManager::OnCreate()
             m_oUnkA8E18.Push(iSound);
     }
     m_oListener.Connect(&g_pKernel->m_oEmitter, this, Unk7F03B770, 0);
+    return TTRUE;
+}
+
+// FMOD's stream functions: FSOUND_Stream_GetNumSubStreams,
+// FSOUND_Stream_SetSubStream, FSOUND_Stream_GetOpenState,
+// FSOUND_Stream_PlayEx and FSOUND_Stream_SetMode; fn_7F2D7A48 takes no
+// arguments (its name is unknown).
+extern "C" TINT fn_7F2E0560(TINT a_iStream);
+extern "C" signed char fn_7F2E0538(TINT a_iStream, TINT a_iIndex);
+extern "C" TINT fn_7F2E0AE0(TINT a_iStream);
+extern "C" TINT fn_7F2DF9A0(TINT a_iChannel, TINT a_iStream, void *a_pDsp, TBOOL a_bPaused);
+extern "C" signed char fn_7F2E0980(TINT a_iStream, TUINT a_uiMode);
+extern "C" void fn_7F2D7A48();
+
+// Starts a stream once FMOD has opened it (OpenBarnyard's UpdateStreamCue),
+// on channel a_iChannel (-1: the voice's reserved channel, any free one, or
+// one taken from another voice). Then queues the next sample of each of the
+// sound's tracks that loops. Returns 0 while the stream is still opening.
+TINT ASoundManager::Unk7F03EB58(ASoundStream *a_pStream, TINT a_iChannel)
+{
+    ASoundVoice *pVoice = a_pStream->m_pVoice;
+    TINT iResult = 1;
+    ASoundDef *pSound = pVoice->m_pSound;
+    if (pSound) {
+        ASoundVoicePart *pPart = a_pStream->m_pPart;
+        TINT iStream = pPart->m_pSample->m_pBank->LoadHandle(pPart->m_pSample->m_iIndex, 0);
+        if (!(pSound->m_uiFlags & 0x40)) {
+            fn_7F2E0560(iStream);
+            fn_7F2E0538(iStream, pPart->m_pSample->m_pBank->GetIndex(pPart->m_pSample->m_iIndex));
+            pSound->m_uiFlags |= 0x40;
+        }
+        TINT iState = fn_7F2E0AE0(iStream);
+        TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
+        if (iState == -1) {
+            pSound->m_uiFlags &= ~0x40;
+            pVoice->Unk7F03FFC8();
+        } else if (iState == -2) {
+            iResult = 0;
+        } else if (iState == -3) {
+            pSound->m_uiFlags &= ~0x40;
+            pVoice->Unk7F03FFC8();
+        } else if (iState == 0) {
+            pSound->m_uiFlags &= ~0x40;
+            if (a_iChannel == -1) {
+                if (pVoice->m_iUnk350 != -1) {
+                    if (fn_7F2DA198(pVoice->m_iUnk350) && !fn_7F2D8F24(pVoice->m_iUnk350))
+                        fn_7F2D7A48();
+                    pPart->m_iChannel = fn_7F2DF9A0(pVoice->m_iUnk350, iStream, TNULL, TTRUE);
+                    if (pPart->m_iChannel != -1)
+                        pPart->m_iChannel = pVoice->m_iUnk350;
+                    else
+                        fn_7F2D7A48();
+                } else {
+                    pPart->m_iChannel = fn_7F2DF9A0(-1, iStream, TNULL, TTRUE);
+                }
+                if (pPart->m_iChannel == -1)
+                    pPart->m_iChannel = fn_7F2DF9A0(Unk7F03F0AC(), iStream, TNULL, TTRUE);
+            } else {
+                pPart->m_iChannel = fn_7F2DF9A0(a_iChannel, iStream, TNULL, TTRUE);
+            }
+            if (pPart->m_iChannel != -1) {
+                fn_7F2D9C20(pPart->m_iChannel, 0xFF);
+                pPart->m_iUnk10 |= 0x20;
+                pSound->m_uiFlags |= 0x20;
+                TUINT uiFlags = pPart->m_iUnk10;
+                TINT iVolume;
+                if (m_iUnkAAF10 == 1)
+                    iVolume = 0;
+                else
+                    iVolume = pPart->m_fVolume * 255.0f;
+                fn_7F2D91B4(pPart->m_iChannel, iVolume);
+                fn_7F2D9040(pPart->m_iChannel, pPart->m_iFrequency);
+                fn_7F2D9C20(pPart->m_iChannel, 0xFF);
+                TUINT uiMode = (uiFlags & 2) ? 2 : 1;
+                if (!(uiFlags & 4))
+                    uiMode |= 0x2000;
+                fn_7F2E0980(iStream, uiMode);
+                if (uiFlags & 4) {
+                    TVector3 vPosition;
+                    ToFMODVector(vPosition, pVoice->m_vPosition);
+                    fn_7F2DA224(pPart->m_iChannel, pSound->m_fMinDistance, 10000.0f);
+                    fn_7F2D7DC0(pPart->m_iChannel, &vPosition.x, TNULL);
+                }
+                if (pPart->m_iUnk10 & 1) {
+                    if (pVoice->m_oUnk54.IsLinked() == TTRUE)
+                        pVoice->m_oUnk54.Remove();
+                } else {
+                    TINT iPaused = fn_7F2D9A88(pPart->m_iChannel, 0);
+                    if (pPart->m_iChannel == pVoice->m_iUnk350 && iPaused == 0)
+                        fn_7F2D7A48();
+                }
+                if (pVoice->m_iUnk348 != -1) {
+                    pVoice->m_iUnk348 = -1;
+                    pVoice->m_iUnk34C = -2;
+                }
+                pVoice->m_iUnk350 = -1;
+                for (T2DList<ASoundCallback>::Iterator it = pVoice->m_aCallbacks[0].Begin(); it != pVoice->m_aCallbacks[0].End(); ++it)
+                    it->m_pfnCallback(TNULL, pVoice - m_oVoices.m_aVoices, it->m_pData);
+                for (TINT i = 0; i < pSound->m_oUnk30.Size(); i++) {
+                    TINT *aLoops = pVoice->m_oUnk70.m_aItems;
+                    if (aLoops[i] == -1) {
+                        TINT *aCounts = pSound->m_oUnk30.m_aItems;
+                        TINT iStart = 0;
+                        for (TINT j = 0; j < i; j++)
+                            iStart += aCounts[j];
+                        TINT iEnd = iStart + aCounts[i];
+                        for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
+                            if (!fn_7F2DA198(it->m_iChannel)) {
+                                ASoundVoicePart *pDone = it;
+                                T2DList<ASoundVoicePart>::Iterator itErase(pDone);
+                                it = pVoice->m_oParts.Erase(itErase);
+                                m_oPartPool.Delete(pDone);
+                            }
+                        }
+                        Unk7F0404D4(pVoice, i, iStart, iEnd, 0x10, 0.1f, 0);
+                    } else if (aLoops[i] > 0) {
+                        aLoops[i]--;
+                        TINT *aCounts = pSound->m_oUnk30.m_aItems;
+                        TINT iStart = 0;
+                        for (TINT j = 0; j < i; j++)
+                            iStart += aCounts[j];
+                        Unk7F0404D4(pVoice, i, iStart, iStart + aCounts[i], 0x10, -1.0f, 0);
+                    }
+                }
+            }
+        }
+    }
+    return iResult;
+}
+
+// FMOD's FSOUND_3D_Listener_SetAttributes and FSOUND_Update.
+extern "C" void fn_7F2D7A50(const TFLOAT *a_pPosition, const TFLOAT *a_pVelocity, TFLOAT a_fForwardX,
+                            TFLOAT a_fForwardY, TFLOAT a_fForwardZ, TFLOAT a_fUpX, TFLOAT a_fUpY, TFLOAT a_fUpZ);
+extern "C" void fn_7F2D77C0();
+
+// Runs the commands that are due, drops the streams that are done with,
+// frees the voices that stopped, and moves FMOD's listener to the camera
+// (OpenBarnyard's OnUpdate).
+TBOOL ASoundManager::OnUpdate(TFLOAT a_fDeltaTime)
+{
+    if (ms_iUnk80195738 == 0) {
+        TFLOAT fTime = Unk7F0412B0();
+        ASoundVoiceBuffer *pBuffer;
+        while (!m_oCommandVoices.IsEmpty() && (pBuffer = m_oCommandVoices.Front())->m_pCommands->Front()->m_fEndTime <= fTime) {
+            while (TTRUE) {
+                ASoundCommand *pCommand = pBuffer->m_pCommands->PopFront();
+                m_oHandlers.Execute(pCommand->m_iType, this, pCommand);
+                m_oCommandPool.Delete(pCommand);
+                if (pBuffer->IsLinked() != TTRUE)
+                    break;
+                if (pBuffer->m_pCommands->IsEmpty()) {
+                    pBuffer->Remove();
+                    break;
+                }
+                if (pBuffer->m_pCommands->Front()->m_fEndTime <= fTime)
+                    continue;
+                pBuffer->Remove();
+                m_oCommandVoices.Push(pBuffer);
+                break;
+            }
+        }
+        T2DList<ASoundStream>::Iterator it = m_oStreams.Begin();
+        while (it != m_oStreams.End()) {
+            if (Unk7F03EB58(it, -1) == 1) {
+                T2DList<ASoundStream>::Iterator itStream = it;
+                ++it;
+                itStream->Remove();
+                m_oStreamPool.Delete<ASoundStream>(itStream);
+            } else
+                ++it;
+        }
+        for (TINT i = 0; i < 128; i++) {
+            ASoundVoice *pVoice = GetVoice(i);
+            if (pVoice->m_fUnk14 <= 0.0f || Unk7F03E4C8(i))
+                continue;
+            TINT iSound = pVoice->m_pSound - m_oSounds.m_aSounds;
+            if (iSound < 0x293)
+                pVoice->Unk7F03FFC8();
+            else
+                Unk7F03CB70(iSound, i);
+        }
+    }
+    if (TUnk7F01FCE8::IsSingletonCreated() == TTRUE && TUnk7F01FCE8::GetSingleton()->GetUnk4() != TNULL) {
+        AFreeCamera *pCamera = TUnk7F01FCE8::GetSingleton()->GetUnk4();
+        TVector4 &rForward = m_oCameraData.m_vForward;
+        TVector4 &rUp = m_oCameraData.m_vUp;
+        m_oCameraData.m_vPosition = pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_TRANSLATION);
+        rForward = pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
+        rForward.w = 1.0f;
+        rUp = pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
+        rUp.w = 1.0f;
+        rUp.x = -rUp.x;
+        rUp.y = -rUp.y;
+        rUp.z = -rUp.z;
+    } else {
+        m_oCameraData.m_vPosition.Set(0.0f, 0.0f, 0.0f, 1.0f);
+        m_oCameraData.m_vForward.Set(0.0f, 0.0f, 1.0f, 1.0f);
+        m_oCameraData.m_vUp.Set(0.0f, 1.0f, 0.0f, 1.0f);
+    }
+    const TVector4 &rPosition = m_oCameraData.m_vPosition;
+    const TVector4 &rVelocity = m_oCameraData.m_vVelocity;
+    const TVector4 &rForward = m_oCameraData.m_vForward;
+    const TVector4 &rUp = m_oCameraData.m_vUp;
+    TFLOAT aPosition[3];
+    aPosition[0] = rPosition.x;
+    aPosition[1] = rPosition.y;
+    aPosition[2] = -rPosition.z;
+    TFLOAT aVelocity[3];
+    aVelocity[0] = rVelocity.x;
+    aVelocity[1] = rVelocity.y;
+    aVelocity[2] = -rVelocity.z;
+    fn_7F2D7A50(aPosition, aVelocity, rForward.x, rForward.y, -rForward.z, rUp.x, rUp.y, -rUp.z);
+    fn_7F2D77C0();
     return TTRUE;
 }
 

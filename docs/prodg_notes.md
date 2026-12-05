@@ -199,6 +199,21 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 
 ## Codegen, scheduling, and matching idioms
 
+- **`lwzx rIndex, rBase` vs `lwzx rBase, rIndex`:** indexing an array member
+  (`p->m_aItems[i]`) builds base + index, so the indexed load lists the base
+  first. Indexing a pointer variable (`TINT *aItems = p->m_aItems;
+  aItems[i]`) lists the scaled index first. Declare the pointer where it is
+  used (inside the loop or branch) so it doesn't take a register for the
+  whole function (ASoundManager `Unk7F03EB58`).
+- **Duplicate branch bodies are merged:** `if (s == -1) X; else if (s == -2)
+  Y; else if (s == -3) X;` compiles to one copy of X that the `-1` test
+  jumps into (cross-jumping), keeping the tests in source order. A `switch`
+  with the same cases builds a compare tree instead.
+- **Component stores through a pointer:** an inline helper with a reference
+  parameter (`void F(TVector3 &a_rOut, const TVector4 &a_rcIn)`) stores the
+  components one by one through a pointer register (x folded into the
+  frame offset). Writing the same statements inline stores straight to the
+  frame; a constructor call loads all components first.
 - **An unused return value changes the order of constant arguments:** for
   `f(10, 1);` a callee declared `void` gives `li r3,10; li r4,1`, one that
   returns a value (ignored by the caller) gives `li r4,1; li r3,10`. Declare

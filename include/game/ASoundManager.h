@@ -39,6 +39,7 @@ struct TSoundIntArray {
     TSoundIntArray() : m_iCount(0) {}
     TINT Size() const __asm__("fn_7F041D38");
     TSoundIntArray &operator=(const TSoundIntArray &a_rOther) __asm__("fn_7F041C58");
+    TINT &operator[](TINT a_iIndex) { return m_aItems[a_iIndex]; }
 
     TINT m_iCount;       // 0x0
     TINT m_aItems[12];   // 0x4
@@ -363,6 +364,11 @@ public:
         // Inline, in game/Unk7F037D6C.cpp (it clears the table with memset).
         CommandHandlers();
         void Set(TINT a_iType, CommandHandler a_fnHandler) { m_aHandlers[a_iType] = a_fnHandler; }
+        void Execute(TINT a_iType, ASoundManager *a_pManager, ASoundCommand *a_pCommand)
+        {
+            CommandHandler fnHandler = m_aHandlers[a_iType];
+            (a_pManager->*fnHandler)(a_pCommand);
+        }
 
         CommandHandler m_aHandlers[COMMAND_NUMOF]; // 0x0
     };
@@ -516,6 +522,9 @@ public:
     // EventHandler_PlaySound); a track's last sample queues the track's
     // next one.
     void Unk7F03F370(ASoundCommand *a_pCommand);
+    // Starts a stream once FMOD has opened it; 1 when it is done with
+    // (started or failed), 0 while it is still opening.
+    TINT Unk7F03EB58(ASoundStream *a_pStream, TINT a_iChannel);
     // Command type 1: start a streamed part.
     void Unk7F03F830(ASoundCommand *a_pCommand);
     void Unk7F03F9C4(ASoundCommand *a_pCommand);

@@ -14545,3 +14545,28 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     is `TUnk80195718::ms_pSingleton` (VERIFIED, named
     `Unk7F04125C`/`Unk7F041288`); the red-black tree's constructor,
     destructor and `Insert` copies are named and VERIFY.
+- `game/Unk7F037D6C`: `Unk7F03EB58` (OpenBarnyard's `UpdateStreamCue`:
+  start a stream once FMOD has opened it, then queue the next sample of the
+  looping tracks) matches. `OnUpdate` (fn_7F03B798, from the vtable slot) is
+  written and 17 off, all in the camera branch (r28/r29 and r7/r8 swapped
+  around the `1.0f` load); the event loop, the stream loop and the voice
+  loop match.
+  - The open-state checks are an if-chain in the order -1, -2, -3, 0 whose
+    -1 and -3 bodies are the same code (cross-jumping merges them); a
+    `switch` gives a compare tree.
+  - The channel's 3D position goes through an inline helper with a
+    reference parameter (`ToFMODVector`, z negated): the stores then go
+    through a pointer, one component at a time. The play handler
+    (`Unk7F03F370`) has the same code and now uses it too.
+  - `pDone = it; Iterator itErase(pDone); it = Erase(itErase);
+    Delete(pDone)` (as in the play handler) keeps the part in a register.
+  - Indexing through a pointer local declared where it is used
+    (`TINT *aLoops = pVoice->m_oUnk70.m_aItems;` inside the loop) gives the
+    original's `lwzx rIndex, rBase` operand order (rule in
+    docs/prodg_notes.md).
+  - FMOD calls now return `signed char` as FMOD's do (SetFrequency,
+    SetVolume, SetPaused, 3D_SetAttributes, 3D_SetMinMaxDistance,
+    Sample_SetMode); `fn_7F2D9040`'s void declaration swapped its argument
+    loads.
+  - Named: `IsEmpty`/`Front` of `T2DList<ASoundVoiceBuffer>` and
+    `Begin`/`End` of `T2DList<ASoundStream>` (VERIFIED).
