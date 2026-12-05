@@ -21,6 +21,8 @@ public:
     void Unk7F19AF24();
     void Unk7F19AFD8(TVector4 &a_rVec);
     void Unk7F19B168();
+    // TTRUE while the first aiming effect is active (AJimmy's slot 25).
+    TBOOL IsAiming() const { return m_aUnk10[0].m_iUnk6C != 0; }
 
     TUnk7F1DDAA8 m_aUnk10[5];       // 0x10..0x2E0
     TINT m_iUnk2E0;                 // 0x2E0: the nozzle bone index

@@ -169,7 +169,7 @@ public:
     TFLOAT m_fUnk80;       // 0x80: AEnemy's slot-33 scale times (attack kind 4)
     TFLOAT m_fUnk84;       // 0x84: (attack kind 5)
     TFLOAT m_fUnk88;       // 0x88: the scale AEnemy shrinks to
-    TUINT8 m_aUnk8C[4];    // 0x8C..0x8F
+    TFLOAT m_fUnk8C;       // 0x8C: AJimmy's shrink-gun charge time
     TFLOAT m_fUnk90;       // 0x90: AWeaponShrinkGun's aiming code reads it
     TUINT8 m_aUnk94[4];    // 0x94..0x97
     TFLOAT m_fUnk98;       // 0x98: AJimmyBehaviour's slot 25 reads it

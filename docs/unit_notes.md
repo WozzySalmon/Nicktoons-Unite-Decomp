@@ -14735,3 +14735,16 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   - Slot 46 stores 0x31C, 0x380, 0x384, 0x55C in that source order (the
     original's schedule); slot 155 computes `m_iUnk174 == 1` into a local
     before the base call and returns its negation.
+- `game/AJimmy.cpp`, third pass (53 of 74 verify): slots 25, 68, 126,
+  132, 165, 167, 193 and `Unk7F097B4C` (the weapon in hand is charged).
+  - Slot 126 is ATimmy/AGhostPirate's colour slot: for the charged gear
+    it copies a function-static `{x, y, z, w}` brace-initialised from four
+    floats of `TUnk8019599C::m_pUnk20` (0x4C-0x58). The floats are read
+    into locals before the static's declaration (the original loads them
+    before the guard test); with the reads inside the initialiser the
+    code is 4 longer.
+  - Slot 25 tests the shrink gun through `AWeaponShrinkGun::IsAiming()`
+    (new inline: `m_aUnk10[0].m_iUnk6C != 0`; its bool is materialised,
+    `li 1; bne; li 0`), written `if (!gun || !gun->IsAiming()) motor(1);
+    else if (...) motor(0);`.
+  - `TUnk8019599CEntry` 0x8C is a float (the shrink gun's charge time).
