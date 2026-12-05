@@ -498,7 +498,17 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   member (and the static-init function that builds it) is emitted only in the
   unit that owns its `.bss` range. Before the unit is linked, compare it with
   `tools/fncmp.py SRC __static_initialization_and_destruction_0=fn_X
-  _GLOBAL_.I.fn_Y=fn_I _GLOBAL_.D.fn_Y=fn_D -- -fno-repo`.
+  _GLOBAL_.I.fn_Y=fn_I _GLOBAL_.D.fn_Y=fn_D -- -fno-repo`. (fncmp adds
+  `-fno-repo` by itself for units configure.py builds with
+  `cflags_game_norepo`.)
+- **Which template statics a unit sets up:** without `-frepo`, a template's
+  static data member gets a static-init entry in every unit that
+  instantiates a function using it. An inline member of a *plain* class
+  counts even when nothing calls it: its body is compiled with the class, so
+  every unit including the header sets up the static. When the original
+  units each set up only the statics they use, the classes with those inline
+  members were templates too (Nicktoons Unite, the particle page arrays in
+  `include/game/TUnk7F226548.h`: three classes became `TUnkPages<T, Size>`).
 - **A helper that must not be emitted:** a private inline member of a class whose
   vtable is in the unit is emitted out of line (`-fno-weak`) even when every call
   is inlined; declare it `TSTRIPPED` in the class and define it `inline` before
