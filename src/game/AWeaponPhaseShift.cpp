@@ -42,13 +42,10 @@ static const TCHAR *s_aPhaseShiftNames[16] = {
 
 AWeaponPhaseShift::AWeaponPhaseShift()
 {
-    m_iUnk1C = 0;
-    m_fUnk28 = 0.0f;
     m_iUnk10 = 0;
-    m_fUnk14 = 0.0f;
-    m_fUnk18 = 0.0f;
-    m_fUnk20 = 0.0f;
-    m_fUnk24 = 0.0f;
+    m_iUnk1C = 0;
+    m_fUnk24 = m_fUnk20 = m_fUnk18 = m_fUnk14 = 0.0f;
+    m_fUnk28 = 0.0f;
 }
 
 AWeaponPhaseShift::~AWeaponPhaseShift()

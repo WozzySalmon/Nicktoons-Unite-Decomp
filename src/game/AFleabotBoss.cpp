@@ -768,10 +768,9 @@ void AFleabotBoss::Unk7F0C07D8()
 void AFleabotBoss::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (!(m_fUnk440 >= 0.0f)) {
-        TFLOAT fZero = 0.0f;
-        m_fUnk44C = fZero;
         m_iUnk414 = 1;
         m_fUnk440 = 6.0f;
+        m_fUnk44C = 0.0f;
     }
 }
 

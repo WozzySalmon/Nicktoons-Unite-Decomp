@@ -585,8 +585,10 @@ TFLOAT TUnk801956B8::Unk7F02F9EC(TINT a_iIndex)
 {
     const TUnk800B7048Float *pSounds = TNULL;
     TINT iCount = 0;
-    if (Unk7F02FA48(a_iIndex, &pSounds, &iCount) == 1)
-        return pSounds[iCount - 1].m_fValue;
+    if (Unk7F02FA48(a_iIndex, &pSounds, &iCount) == 1) {
+        const TUnk800B7048Float *pEnd = pSounds + iCount;
+        return pEnd[-1].m_fValue;
+    }
     return -1.0f;
 }
 

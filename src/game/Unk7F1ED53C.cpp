@@ -42,8 +42,7 @@ TUnk7F1ED53C::~TUnk7F1ED53C()
 void TUnk7F1ED53C::Unk7F1ED944(const TVector4 &a_rcPosition)
 {
     m_refModel0->Unk7F05BEC0(a_rcPosition);
-    TVector4 vSum = a_rcPosition + m_vec20;
-    m_refModel10->Unk7F05BEC0(vSum);
+    m_refModel10->Unk7F05BEC0(a_rcPosition + m_vec20);
 }
 
 void TUnk7F1ED53C::Unk7F1ED9E0(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)

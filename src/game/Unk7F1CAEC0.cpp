@@ -534,10 +534,10 @@ TUnk7F1CEA3C::TUnk7F1CEA3C(AInGameMainMenuState *a_pState)
 {
     m_iUnk120 = -1;
     m_fUnk130 = 0.0f;
-    m_iUnk134 = 0;
     m_pUnk124 = TNULL;
     m_iUnk128 = 0;
     m_pUnk12C = TNULL;
+    m_iUnk134 = 0;
     Unk7F1CEB78();
     Unk7F1CEC30();
 }

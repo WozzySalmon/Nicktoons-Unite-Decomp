@@ -865,11 +865,11 @@ void TUnk7F1DB3D8::Unk7F1DC84C()
 TUnk7F1DC898Beam::TUnk7F1DC898Beam()
     : m_pOwner(TNULL)
 {
-    m_pSystem78 = TNULL;
     m_fUnk70 = -1.0f;
-    m_iUnkB0 = 1;
     m_iUnk6C = 0;
     m_pSystem74 = TNULL;
+    m_pSystem78 = TNULL;
+    m_iUnkB0 = 1;
 }
 
 TUnk7F1DC898Beam::~TUnk7F1DC898Beam()
