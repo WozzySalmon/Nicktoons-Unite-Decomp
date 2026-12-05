@@ -29,7 +29,8 @@ public:
 // fn_7F0228EC, fn_7F022900 and fn_7F0229A8.
 class TUnk7F021D50Sets {
 public:
-    TBOOL Unk7F0228EC(TINT a_iUnk) const;
+    // TTRUE when a_rSets holds a_iCount sets (called as (0, sets)).
+    static TBOOL Unk7F0228EC(TINT a_iCount, const TUnk7F021D50Sets &a_rSets);
     void Unk7F022900(const TRef<ANamedAnimationSet> &a_rSet);
     void Unk7F0229A8();
 

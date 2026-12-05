@@ -316,9 +316,9 @@ TUnk7F021D50::SetRef TUnk7F021D50::Unk7F022838(const TPString8 *a_pName)
     return SetRef();
 }
 
-TBOOL TUnk7F021D50Sets::Unk7F0228EC(TINT a_iUnk) const
+TBOOL TUnk7F021D50Sets::Unk7F0228EC(TINT a_iCount, const TUnk7F021D50Sets &a_rSets)
 {
-    return m_iCount == a_iUnk;
+    return a_rSets.m_iCount == a_iCount;
 }
 
 void TUnk7F021D50Sets::Unk7F022900(const TRef<ANamedAnimationSet> &a_rSet)
@@ -414,7 +414,7 @@ TBOOL TUnk7F021D50::Unk7F022520(PProperties *a_pProperties)
         SetRef oFound = Unk7F022838(&strName);
         oSet.m_aSets[0] = oFound;
     }
-    if (oSet.Unk7F0228EC(0)) {
+    if (TUnk7F021D50Sets::Unk7F0228EC(0, oSet)) {
         ANamedAnimationSet *pSet = new ANamedAnimationSet(&lbl_80197624);
         oSet.m_aSets[0] = pSet;
         m_oSets.Unk7F022900(oSet.m_aSets[0]);
