@@ -55,16 +55,29 @@ public:
 };
 
 
-// The huddata block at TUnk8019565C+0x38: the spacing of the players'
-// icon row and the scale of each icon.
+// The huddata block at TUnk8019565C+0x38: the players' icon row
+// (TUnk7F20BF94) and its icons (TUnk7F20C4B8).
 class TUnk8019565C38 {
 public:
-    TFLOAT m_fSpacing; // 0x0
-    TFLOAT m_fUnk04;   // 0x4
-    TFLOAT m_fUnk08;   // 0x8
-    TFLOAT m_fUnk0C;   // 0xC
-    TFLOAT m_fUnk10;   // 0x10
-    TFLOAT m_fUnk14;   // 0x14
+    TFLOAT m_fSpacing;     // 0x0: between the icons
+    TFLOAT m_fNameScale;   // 0x4
+    TFLOAT m_fUnk08;       // 0x8: the icons' scales (players 0, 1, 3, 2)
+    TFLOAT m_fUnk0C;       // 0xC
+    TFLOAT m_fUnk10;       // 0x10
+    TFLOAT m_fUnk14;       // 0x14
+    TFLOAT m_fArrowScale;  // 0x18
+    TFLOAT m_fUnk1C;       // 0x1C
+    TFLOAT m_fWidth;       // 0x20: an icon's size
+    TFLOAT m_fHeight;      // 0x24
+    TUINT8 m_aUnk28[0x10]; // 0x28
+    TFLOAT m_fNameR;       // 0x38: the name's colour, 0 to 1
+    TFLOAT m_fNameG;       // 0x3C
+    TFLOAT m_fNameB;       // 0x40
+    TFLOAT m_fUnk44;       // 0x44: the portrait's position
+    TFLOAT m_fUnk48;       // 0x48
+    TFLOAT m_fNameWidth;   // 0x4C
+    TFLOAT m_fUnk50;       // 0x50: the second portrait's offset
+    TFLOAT m_fUnk54;       // 0x54
 };
 
 // The huddata block at TUnk8019565C+0x2C: the front-end menus' colours

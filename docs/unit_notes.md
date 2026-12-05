@@ -14156,3 +14156,20 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   added through the saved copy (`itSaved.Value()->AddChildTail(...)`); the
   loop iterator form reads the wrong stack slot.
 
+## Unk7F202744.cpp: the player icon (0x7F20C4B8-0x7F20CD9C)
+
+- `TUnk7F20C4B8` (0x118 bytes): the player's portrait twice (the second
+  offset by huddata 0x38's 0x50/0x54 and coloured 0xFF), a "SelectArrow"
+  picture in the controller's colour (`TUnk80195D14::Unk7F1C7440`), and a
+  number text (string 0x5D formatted with `TUnk80195D1C::Unk7F1C77F8` of the
+  player's controller, 0 with none). Destructor, `Tick`, `Unk7F20CD20` and
+  `Unk7F20CD88` verify.
+- The constructor's four scale transforms share one stack slot: they are
+  the inline `T2GUITransform::Scale(x, y)` (a local transform, then
+  `PreMultiply`), added to toshi/T2GUITransform.h.
+- The constructor is one instruction short (378 vs 377 with the original's
+  frame 8 bytes larger): the original keeps `lis lbl_800A3BF0@ha` (the 1.0f
+  for `GetTextWidth`) and `li 0xFF` (the second portrait's colour) in saved
+  registers from the start. Same unsolved shape as TUnk7F20A894's
+  constructor (docs/prodg_notes.md "high half of a float constant hoisted").
+

@@ -31,6 +31,15 @@ public:
     }
 
     void PreMultiply(const T2GUITransform &a_rTransform);
+    // Scales by a_fX and a_fY (the HUD icons; a local transform each time).
+    void Scale(TFLOAT a_fX, TFLOAT a_fY)
+    {
+        T2GUITransform oScale;
+        oScale.m_aVectors[0].Set(a_fX, 0.0f);
+        oScale.m_aVectors[1].Set(0.0f, a_fY);
+        oScale.m_aVectors[2].Set(0.0f, 0.0f);
+        PreMultiply(oScale);
+    }
     void Rotate(TFLOAT a_fAngle);
     void Transform(TVector2 &a_rOutVec, const TVector2 &a_rVec) const;
     static void Multiply(T2GUITransform &a_rOut, const T2GUITransform &a_rA, const T2GUITransform &a_rB);
