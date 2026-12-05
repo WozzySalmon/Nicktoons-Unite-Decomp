@@ -82,9 +82,9 @@ public:
     // A T2Array: indexing it with a variable computes the array's address
     // before the index (lwzx base, index), unlike a plain array.
     T2Array<APlayerEntity *, 4> m_apPlayers; // 0x4
-    TINT m_aiControllers[4];       // 0x14
+    T2Array<TINT, 4> m_aiControllers; // 0x14
     TUINT8 m_aUnk24[0x2A0 - 0x24];
-    TINT m_aiUnk2A0[4];            // 0x2A0: which of the four slots Unk7F1C6A7C has given out
+    T2Array<TINT, 4> m_aiUnk2A0;   // 0x2A0: which of the four slots Unk7F1C6A7C has given out
     TUnk80195D142B0 m_Unk2B0;      // 0x2B0
     TUINT8 m_aUnk2D8[0x2F0 - 0x2D8];
     TVector4 m_vecUnk2F0;          // 0x2F0: APropSectionRespawnPoint's slot 43 copies its spawn position here

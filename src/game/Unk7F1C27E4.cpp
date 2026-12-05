@@ -330,9 +330,7 @@ void TUnk80195D14::Unk7F1C5E64(TInputDeviceController *a_pController)
 void TUnk80195D14::Unk7F1C60F4(TINT a_iValue)
 {
     if (a_iValue != 5) {
-        TINT *pControllers = m_aiControllers;
-        TINT *p = &pControllers[a_iValue];
-        *p = 0;
+        m_aiControllers[a_iValue] = 0;
     }
 }
 
@@ -386,9 +384,7 @@ TINT TUnk80195D14::Unk7F1C6A7C()
 void TUnk80195D14::Unk7F1C6AD0(TINT a_iSlot)
 {
     if (a_iSlot != 4) {
-        TINT *pSlots = m_aiUnk2A0;
-        TINT *p = &pSlots[a_iSlot];
-        *p = 0;
+        m_aiUnk2A0[a_iSlot] = 0;
     }
 }
 
@@ -417,25 +413,21 @@ TUnk80195D1C::~TUnk80195D1C()
 
 void TUnk80195D1C::Unk7F1C7740(TINT a_iIndex, TINT a_iDelta)
 {
-    TINT *pCounts = m_aiOld;
-    pCounts[a_iIndex] += a_iDelta;
-    pCounts[a_iIndex] = TArray<TINT>::TArrayMin(999, pCounts[a_iIndex]);
+    m_aiOld[a_iIndex] += a_iDelta;
+    m_aiOld[a_iIndex] = TArray<TINT>::TArrayMin(999, m_aiOld[a_iIndex]);
     Unk7F1C7934();
 }
 
 void TUnk80195D1C::Unk7F1C779C(TINT a_iIndex, TINT a_iAmount)
 {
-    TINT *pCounts = m_aiOld;
-    pCounts[a_iIndex] -= a_iAmount;
-    pCounts[a_iIndex] = TArray<TINT>::TArrayMax(0, pCounts[a_iIndex]);
+    m_aiOld[a_iIndex] -= a_iAmount;
+    m_aiOld[a_iIndex] = TArray<TINT>::TArrayMax(0, m_aiOld[a_iIndex]);
     Unk7F1C7934();
 }
 
 TINT TUnk80195D1C::Unk7F1C77F8(TINT a_iIndex)
 {
-    TINT *pCounts = m_aiOld;
-    TINT *p = &pCounts[a_iIndex];
-    return *p;
+    return m_aiOld[a_iIndex];
 }
 
 void TUnk80195D1C::Unk7F1C7934()

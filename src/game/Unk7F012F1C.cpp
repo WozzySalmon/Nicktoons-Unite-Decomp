@@ -94,8 +94,7 @@ void Unk7F013228()
 void Unk7F0132AC(TINT a_iController)
 {
     if (TUnk80195D14::IsSingletonCreated() == 1 && a_iController != 5) {
-        TINT *piControllers = TUnk80195D14::ms_pSingleton->m_aiControllers;
-        Unk7F0132FC(reinterpret_cast<TObject *>(piControllers[a_iController]));
+        Unk7F0132FC(reinterpret_cast<TObject *>(TUnk80195D14::ms_pSingleton->m_aiControllers[a_iController]));
     }
 }
 
