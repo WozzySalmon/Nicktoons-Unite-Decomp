@@ -14787,3 +14787,9 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     pointer) with `vDirection * 1.0f` returned by value. `Unk7F095A74`
     repeats the claim code in both paths (cross-jumped in the original)
     and its loop needs `Entry &rEntry = m_aEntries[i];`.
+  - Slot 192 matches with early returns: `if (!a || b || (c && !d)) return
+    TFALSE;`, then each energy branch has its own `Unk7F0A41E4(); return
+    TFALSE;` (the original cross-jumped them into the second copy) and the
+    `return Unk7F0A0CE8(7, 0) != TNULL;` is the function's last statement,
+    so its false case shares the first return's `li r3, 0`.
+  - Every function of the unit now matches (fncmp `--all`).

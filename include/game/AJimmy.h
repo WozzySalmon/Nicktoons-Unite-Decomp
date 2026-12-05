@@ -64,7 +64,7 @@ public:
     virtual TBOOL Unk7F09C7FC(); // slot 175
     virtual void Unk7F0A3240(); // slot 176
     virtual void Unk7F0A7704(); // slot 188
-    virtual TBOOL Unk7F0A7708() __asm__("fn_7F099DDC"); // slot 192
+    virtual TBOOL Unk7F0A7708(); // slot 192
     virtual void Unk7F0A7710(TINT a_iUnk); // slot 193
     virtual const TCHAR *Unk195(); // slot 195
     virtual TINT Unk7F0A771C(); // slot 196
