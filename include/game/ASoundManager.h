@@ -56,12 +56,21 @@ class ASoundBank;
 // One sample of a sound: a bank and the sample's index in it (0x30 bytes,
 // OpenBarnyard's ASound::Sample).
 struct ASoundSample {
+    // The pitch range is left as it is; the volume range is set in the
+    // body (the sound parser, fn_7F03BD28, stores the maximum last but one).
+    ASoundSample()
+        : m_pBank(TNULL), m_iIndex(-1), m_fVolume(1.0f), m_fPitch(1.0f), m_iFrequency(44100), m_fStart(0.0f),
+          m_fVarDelay(0.0f), m_iWeight(50)
+    {
+        m_fMinVolume = m_fMaxVolume = 0.0f;
+    }
+
     ASoundBank *m_pBank;    // 0x0
     TINT m_iIndex;          // 0x4
     TFLOAT m_fVolume;       // 0x8
     TFLOAT m_fMinVolume;    // 0xC: the volume is scaled by a random
     TFLOAT m_fMaxVolume;    // 0x10: multiplier between these
-    TFLOAT m_fUnk14;        // 0x14: scales the bank's frequency (fPitch)
+    TFLOAT m_fPitch;        // 0x14: scales the bank's frequency ("pitches")
     TFLOAT m_fMinPitch;     // 0x18
     TFLOAT m_fMaxPitch;     // 0x1C
     TINT m_iFrequency;      // 0x20
@@ -119,6 +128,9 @@ public:
     }
 
     TINT Size() const __asm__("fn_7F041D04");
+    // Grows the capacity to at least a_iSize.
+    void Reserve(TINT a_iSize) __asm__("fn_7F041B0C");
+    void PushBack(const ASoundSample &a_rSample) __asm__("fn_7F041B3C");
     void Clear() __asm__("fn_7F0061BC");
     // Drops the samples past a_iCapacity and reallocates to that capacity.
     void Unk7F041788(TINT a_iCapacity) __asm__("fn_7F041788");

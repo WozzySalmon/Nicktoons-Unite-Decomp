@@ -14618,3 +14618,35 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   same instructions, but `mr r3,r31; li r28,0` sit at the top of the loop
   body in the original and in the loop test in ours (eight forms of the
   loop tried; the int pairs' copies VERIFY).
+- `game/Unk7F037D6C`: the sound definition parser `fn_7F03BD28` matches
+  (776 instructions). It walks the TRB file's binary properties
+  (`include/toshi/PBProperties.h`, new, with OpenBarnyard's layout and
+  names) and compares each key with `String8Compare` against the .sdata
+  string pointers `lbl_80195748`... ("Sound", "category", "flags", "banks",
+  "waves", "volumes", "pitches", "starts", "mindist", "priority", "volrand",
+  "pitchrand", "playlisttype", "vardelays", "tracks", "weights",
+  "trackloop", "loopstarts", "id"), where OpenBarnyard's LoadSoundBank looks
+  each key up. The sample field at 0x14 is the "pitches" value
+  (`m_fPitch`). `PushBack<ASoundTrack>` now VERIFIES too (the parser calls
+  it).
+  - `ASoundSample()` sets the volume range in its body (`m_fMinVolume =
+    m_fMaxVolume = 0.0f`: the maximum is stored before the minimum, after
+    the other members) and leaves the pitch range unset.
+  - The category lookup is `it = Find(str); if (it != End())`;
+    `IsValid(it)` shares End's stack slot with Insert's result.
+  - Each float array loop takes `ASoundSample *pSamples =
+    &pSound->m_oSamples[0];` before reading the value into a local, then
+    stores `pSamples[n].m_fX = f`: the elements pointer is loaded first and
+    the address add comes after the value. Writing the store directly
+    computes the address first; reading the value first loads the
+    pointer late.
+  - The pairs ("volrand", "pitchrand") read the second value as
+    `pArray->m_pValues[n + 1]`: through an inline `GetValue(n + 1)` the
+    `n + 1` is CSE'd with the loop's `n++` and the offset is no longer
+    strength-reduced (`lwzu r9,8(r11)` in the original). The parity test
+    is `(n & 1) == 0` (`!(n & 1)` computes it with `xori`).
+  - A failed bank load falls through to the bank name's destructor
+    (`if (!pBank) pBank = LoadBank(...); if (pBank) {...}`); a `continue`
+    duplicates the destructor. `LoadBank` takes the name through
+    `*(const TString8 *)strBank` (the conversion whose test jumps to the
+    empty string).

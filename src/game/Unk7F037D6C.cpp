@@ -31,6 +31,7 @@
 #include "game/AGUITextureFactory.h"
 #include "toshi/TMath.h"
 #include "toshi/TTRB.h"
+#include "toshi/PBProperties.h"
 #include "toshi/TFile.h"
 #include "game/TUnk80195718.h"
 #include "game/Unk7F28E5DC.h"
@@ -134,6 +135,179 @@ TINT ASoundManager::Unk7F03CC28(TINT a_iSound, TSoundExtra a_oExtra)
 TINT ASoundManager::Unk7F03CC8C(TINT a_iSound, TINT a_i0, TSoundExtra a_oExtra, TFLOAT a_fVolume, TFLOAT a_fPitch)
 {
     return Unk7F03CCBC(a_iSound, a_fVolume, a_i0, a_fPitch, a_oExtra.m_i1, a_oExtra.m_i2, a_oExtra.m_i3);
+}
+
+// The keys of the sound definitions (.sdata pointers to the strings).
+extern const TCHAR *g_szSoundKeySound __asm__("lbl_80195748");
+extern const TCHAR *g_szSoundKeyCategory __asm__("lbl_80195750");
+extern const TCHAR *g_szSoundKeyFlags __asm__("lbl_80195754");
+extern const TCHAR *g_szSoundKeyBanks __asm__("lbl_80195758");
+extern const TCHAR *g_szSoundKeyWaves __asm__("lbl_8019575C");
+extern const TCHAR *g_szSoundKeyVolumes __asm__("lbl_80195760");
+extern const TCHAR *g_szSoundKeyPitches __asm__("lbl_80195764");
+extern const TCHAR *g_szSoundKeyStarts __asm__("lbl_80195768");
+extern const TCHAR *g_szSoundKeyMinDist __asm__("lbl_8019576C");
+extern const TCHAR *g_szSoundKeyPriority __asm__("lbl_80195770");
+extern const TCHAR *g_szSoundKeyVolRand __asm__("lbl_80195774");
+extern const TCHAR *g_szSoundKeyPitchRand __asm__("lbl_80195778");
+extern const TCHAR *g_szSoundKeyPlaylistType __asm__("lbl_8019577C");
+extern const TCHAR *g_szSoundKeyVarDelays __asm__("lbl_80195780");
+extern const TCHAR *g_szSoundKeyTracks __asm__("lbl_80195784");
+extern const TCHAR *g_szSoundKeyWeights __asm__("lbl_80195788");
+extern const TCHAR *g_szSoundKeyTrackLoop __asm__("lbl_8019578C");
+extern const TCHAR *g_szSoundKeyLoopStarts __asm__("lbl_80195790");
+extern const TCHAR *g_szSoundKeyId __asm__("lbl_80195794");
+
+// Reads every "Sound" block of the TRB file's properties into the next
+// sound definition (OpenBarnyard's LoadSoundBank, which looks the keys up
+// instead of walking them).
+void ASoundManager::Unk7F03BD28(TTRB *a_pTRB)
+{
+    TINT iSound = 0;
+    PBProperties *pMain = (PBProperties *)a_pTRB->GetSymbolAddress("Main");
+    TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
+    for (TINT i = 0; i < pMain->m_iCount; i++) {
+        PBProperties *pGroup = pMain->m_pProperties[i].m_pValue->GetProperties();
+        for (TINT j = 0; j < pGroup->m_iCount; j++) {
+            if (TStringManager::String8Compare(pGroup->m_pProperties[j].m_pName->m_szName, g_szSoundKeySound, -1) != 0)
+                continue;
+            ASoundDef *pSounds = m_oSounds.m_aSounds;
+            ASoundDef *pSound = &pSounds[iSound];
+            PBPropertyValueArray *pBanks = TNULL;
+            PBProperties *pProperties = pGroup->m_pProperties[j].m_pValue->GetProperties();
+            for (TINT k = 0; k < pProperties->m_iCount; k++) {
+                const TCHAR *szName = pProperties->m_pProperties[k].m_pName->m_szName;
+                PBPropertyValue *pValue = pProperties->m_pProperties[k].m_pValue;
+                if (TStringManager::String8Compare(szName, g_szSoundKeyId, -1) == 0) {
+                } else if (TStringManager::String8Compare(szName, g_szSoundKeyCategory, -1) == 0) {
+                    TPString8 strCategory = TPString8::Create(pPool, pValue->GetString(), TNULL);
+                    NameMap::Iterator it = m_oGroupMap.Find(strCategory);
+                    if (it != m_oGroupMap.End()) {
+                        pSound->m_iGroup = it->GetSecond();
+                    } else {
+                        pSound->m_iGroup = m_oGroupMap.GetNumElements();
+                        m_oGroupMap.Insert(strCategory, m_oGroupMap.GetNumElements());
+                    }
+                } else if (TStringManager::String8Compare(szName, g_szSoundKeyFlags, -1) == 0) {
+                    pSound->m_uiFlags = pValue->GetInteger();
+                } else if (TStringManager::String8Compare(szName, g_szSoundKeyBanks, -1) == 0) {
+                    pBanks = pValue->GetArray();
+                } else if (TStringManager::String8Compare(szName, g_szSoundKeyWaves, -1) == 0) {
+                    PBPropertyValueArray *pWaves = pValue->GetArray();
+                    pSound->m_oSamples.Reserve(pBanks->GetSize());
+                    for (TUINT n = 0; n < pBanks->GetSize(); n++) {
+                        ASoundSample oSample;
+                        TPString8 strBank = TPString8::Create(pPool, pBanks->m_pValues[n].GetString(), TNULL);
+                        ASoundBank *pBank = ASoundBank::Find(strBank);
+                        if (pBank == TNULL)
+                            pBank = ASoundBank::LoadBank(*(const TString8 *)strBank, 0);
+                        if (pBank != TNULL) {
+                            oSample.m_pBank = pBank;
+                            TPString8 strWave = TPString8::Create(pPool, pWaves->m_pValues[n].GetString(), TNULL);
+                            TINT iIndex = pBank->FindIndex(strWave);
+                            if (iIndex != -1) {
+                                oSample.m_iIndex = iIndex;
+                                pSound->m_oSamples.PushBack(oSample);
+                                if (pSound->m_uiFlags & 4)
+                                    pBank->SetStream(iIndex);
+                                else
+                                    pBank->SetMemory(iIndex);
+                            }
+                        }
+                    }
+                } else if (TStringManager::String8Compare(szName, g_szSoundKeyVolumes, -1) == 0) {
+                    PBPropertyValueArray *pArray = pValue->GetArray();
+                    for (TUINT n = 0; n < pArray->GetSize(); n++) {
+                        ASoundSample *pSamples = &pSound->m_oSamples[0];
+                        TFLOAT fVolume = pArray->m_pValues[n].GetFloat();
+                        pSamples[n].m_fVolume = fVolume;
+                    }
+                } else if (TStringManager::String8Compare(szName, g_szSoundKeyPitches, -1) == 0) {
+                    PBPropertyValueArray *pArray = pValue->GetArray();
+                    for (TUINT n = 0; n < pArray->GetSize(); n++) {
+                        ASoundSample *pSamples = &pSound->m_oSamples[0];
+                        TFLOAT fPitch = pArray->m_pValues[n].GetFloat();
+                        pSamples[n].m_fPitch = fPitch;
+                    }
+                } else if (TStringManager::String8Compare(szName, g_szSoundKeyStarts, -1) == 0) {
+                    PBPropertyValueArray *pArray = pValue->GetArray();
+                    for (TUINT n = 0; n < pArray->GetSize(); n++) {
+                        ASoundSample *pSamples = &pSound->m_oSamples[0];
+                        TFLOAT fStart = pArray->m_pValues[n].GetFloat();
+                        pSamples[n].m_fStart = fStart;
+                    }
+                } else if (TStringManager::String8Compare(szName, g_szSoundKeyMinDist, -1) == 0) {
+                    pSound->m_fMinDistance = pValue->GetFloat();
+                } else if (TStringManager::String8Compare(szName, g_szSoundKeyPriority, -1) == 0) {
+                    pSound->m_ui8Priority = pValue->GetInteger();
+                } else if (TStringManager::String8Compare(szName, g_szSoundKeyVolRand, -1) == 0) {
+                    PBPropertyValueArray *pArray = pValue->GetArray();
+                    TINT iSample = 0;
+                    for (TUINT n = 0; n < pArray->GetSize(); n++) {
+                        if ((n & 1) == 0) {
+                            ASoundSample *pSamples = &pSound->m_oSamples[0];
+                            TFLOAT fMin = pArray->m_pValues[n].GetFloat();
+                            pSamples[iSample].m_fMinVolume = fMin;
+                            pSamples = &pSound->m_oSamples[0];
+                            TFLOAT fMax = pArray->m_pValues[n + 1].GetFloat();
+                            pSamples[iSample].m_fMaxVolume = fMax;
+                            iSample++;
+                        }
+                    }
+                } else if (TStringManager::String8Compare(szName, g_szSoundKeyPitchRand, -1) == 0) {
+                    PBPropertyValueArray *pArray = pValue->GetArray();
+                    TINT iSample = 0;
+                    for (TUINT n = 0; n < pArray->GetSize(); n++) {
+                        if ((n & 1) == 0) {
+                            ASoundSample *pSamples = &pSound->m_oSamples[0];
+                            TFLOAT fMin = pArray->m_pValues[n].GetFloat();
+                            pSamples[iSample].m_fMinPitch = fMin;
+                            pSamples = &pSound->m_oSamples[0];
+                            TFLOAT fMax = pArray->m_pValues[n + 1].GetFloat();
+                            pSamples[iSample].m_fMaxPitch = fMax;
+                            iSample++;
+                        }
+                    }
+                } else if (TStringManager::String8Compare(szName, g_szSoundKeyPlaylistType, -1) == 0) {
+                    PBPropertyValueArray *pArray = pValue->GetArray();
+                    for (TUINT n = 0; n < pArray->GetSize(); n++) {
+                        ASoundTrack oTrack;
+                        oTrack.m_iUnk0 = pArray->m_pValues[n].GetInteger();
+                        pSound->m_oTracks.PushBack(oTrack);
+                    }
+                } else if (TStringManager::String8Compare(szName, g_szSoundKeyVarDelays, -1) == 0) {
+                    PBPropertyValueArray *pArray = pValue->GetArray();
+                    for (TUINT n = 0; n < pArray->GetSize(); n++) {
+                        ASoundSample *pSamples = &pSound->m_oSamples[0];
+                        TFLOAT fVarDelay = pArray->m_pValues[n].GetFloat();
+                        pSamples[n].m_fVarDelay = fVarDelay;
+                    }
+                } else if (TStringManager::String8Compare(szName, g_szSoundKeyTracks, -1) == 0) {
+                    PBPropertyValueArray *pArray = pValue->GetArray();
+                    for (TUINT n = 0; n < pArray->GetSize(); n++)
+                        pSound->m_oUnk30.PushBack(pArray->m_pValues[n].GetInteger());
+                } else if (TStringManager::String8Compare(szName, g_szSoundKeyWeights, -1) == 0) {
+                    PBPropertyValueArray *pArray = pValue->GetArray();
+                    for (TUINT n = 0; n < pArray->GetSize(); n++) {
+                        ASoundSample *pSamples = &pSound->m_oSamples[0];
+                        TFLOAT fWeight = pArray->m_pValues[n].GetFloat();
+                        pSamples[n].m_iWeight = TMath::Round(fWeight);
+                    }
+                } else if (TStringManager::String8Compare(szName, g_szSoundKeyTrackLoop, -1) == 0) {
+                    PBPropertyValueArray *pArray = pValue->GetArray();
+                    for (TUINT n = 0; n < pArray->GetSize(); n++) {
+                        if (pArray->m_pValues[n].GetInteger() != 0)
+                            pSound->m_oUnk308.SetBit(n, 1);
+                    }
+                } else if (TStringManager::String8Compare(szName, g_szSoundKeyLoopStarts, -1) == 0) {
+                    PBPropertyValueArray *pArray = pValue->GetArray();
+                    for (TUINT n = 0; n < pArray->GetSize(); n++)
+                        pSound->m_oUnk314.PushBack(pArray->m_pValues[n].GetInteger());
+                }
+            }
+            iSound++;
+        }
+    }
 }
 
 // FMOD's memory statistics (current and highest use).
@@ -509,7 +683,7 @@ void ASoundManager::Unk7F03E3F4(ASoundBank *a_pBank)
         for (TINT j = 0; j < pSound->m_oSamples.Size(); j++) {
             ASoundSample &rSample = pSound->m_oSamples[j];
             if (a_pBank == rSample.m_pBank)
-                rSample.m_iFrequency = rSample.m_fUnk14 * a_pBank->GetFrequency(rSample.m_iIndex);
+                rSample.m_iFrequency = rSample.m_fPitch * a_pBank->GetFrequency(rSample.m_iIndex);
         }
     }
 }
