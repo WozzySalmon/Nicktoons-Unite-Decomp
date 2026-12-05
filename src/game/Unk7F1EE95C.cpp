@@ -13,7 +13,7 @@ extern TUnk7F21D4E8 *lbl_80195DF0 __asm__("lbl_80195DF0");
 extern const TFLOAT lbl_80198388 __asm__("lbl_80198388");
 
 // The entries the sparks use (lbl_801974F0): all sixteen made at the level's start.
-static T2DList<TUnk7F1EFFE8> s_oSparkPool;
+T2DList<TUnk7F1EF36C> g_oShieldTimmySparkPool;
 
 TUnk7F1EE95C::TUnk7F1EE95C()
     : TUnk7F1ED53C(TString8("fx_ttshieldimpact", TNULL), 1.0f), m_fUnk40(0.0f), m_pUnk44(TNULL)
@@ -53,11 +53,11 @@ void TUnk7F1EE95C::Unk7F1EEB88()
         m_pUnk44 = TNULL;
     }
     while (!m_oSparks.IsEmpty()) {
-        T2DList<TUnk7F1EFFE8>::Iterator it = m_oSparks.Begin();
+        T2DList<TUnk7F1EF36C>::Iterator it = m_oSparks.Begin();
         T2GenericDList::Node *pNode = it.m_pNode;
-        T2DList<TUnk7F1EFFE8>::Iterator itCopy(pNode);
-        T2DList<TUnk7F1EFFE8>::Iterator itNext = m_oSparks.Erase(itCopy);
-        s_oSparkPool.PushBack((TUnk7F1EFFE8 *)pNode);
+        T2DList<TUnk7F1EF36C>::Iterator itCopy(pNode);
+        T2DList<TUnk7F1EF36C>::Iterator itNext = m_oSparks.Erase(itCopy);
+        g_oShieldTimmySparkPool.PushBack((TUnk7F1EF36C *)pNode);
     }
 }
 
@@ -79,7 +79,7 @@ void TUnk7F1EE95C::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
         return;
     do {
         m_fUnk60 -= fInterval;
-        if (s_oSparkPool.IsEmpty() == 0 && m_pUnk44) {
+        if (g_oShieldTimmySparkPool.IsEmpty() == 0 && m_pUnk44) {
             AParticle *pParticle = m_pUnk44->Unk7F233D80();
             if (pParticle) {
                 TVector4 vBase;
@@ -96,7 +96,7 @@ void TUnk7F1EE95C::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
                 vDirection.Normalise();
                 TVector4 vOffset = vDirection * lbl_80198388;
                 pParticle->m_vUnk10 = vBase + vOffset;
-                TUnk7F1EFFE8 *pEntry = s_oSparkPool.PopBack();
+                TUnk7F1EF36C *pEntry = g_oShieldTimmySparkPool.PopBack();
                 pEntry->m_pUnk8 = pParticle;
                 pEntry->m_vUnk10 = vOffset;
                 m_oSparks.PushBack(pEntry);
@@ -110,16 +110,16 @@ void TUnk7F1EE95C::Unk7F1ED944(const TVector4 &a_rcPosition)
     TUnk7F1ED53C::Unk7F1ED944(a_rcPosition);
     TVector4 vBase;
     Unk7F05BF24(m_refModel0, vBase);
-    T2DList<TUnk7F1EFFE8>::Iterator it = m_oSparks.Begin();
+    T2DList<TUnk7F1EF36C>::Iterator it = m_oSparks.Begin();
     while (it != m_oSparks.End()) {
         AParticle *pParticle = it->m_pUnk8;
         TINT iExpired = pParticle->m_fLifeTime != -1.0f
             ? (TINT)(pParticle->m_fAge >= pParticle->m_fLifeTime) : 0;
         if (iExpired != 0 || pParticle->m_pUnk50 != m_pUnk44) {
             T2GenericDList::Node *pNode = it.m_pNode;
-            T2DList<TUnk7F1EFFE8>::Iterator itCopy(pNode);
+            T2DList<TUnk7F1EF36C>::Iterator itCopy(pNode);
             it = m_oSparks.Erase(itCopy);
-            s_oSparkPool.PushBack((TUnk7F1EFFE8 *)pNode);
+            g_oShieldTimmySparkPool.PushBack((TUnk7F1EF36C *)pNode);
         } else {
             pParticle->m_vUnk10 = vBase + it->m_vUnk10;
             ++it;
@@ -131,12 +131,12 @@ void TUnk7F1EE95C::Unk7F1ED944(const TVector4 &a_rcPosition)
 void Unk7F1EF144()
 {
     for (TINT i = 16; i != 0; i--) {
-        TUnk7F1EFFE8 *p = new TUnk7F1EFFE8;
-        s_oSparkPool.PushBack(p);
+        TUnk7F1EF36C *p = new TUnk7F1EF36C;
+        g_oShieldTimmySparkPool.PushBack(p);
     }
 }
 
 void Unk7F1EF1AC()
 {
-    s_oSparkPool.DeleteAll();
+    g_oShieldTimmySparkPool.DeleteAll();
 }

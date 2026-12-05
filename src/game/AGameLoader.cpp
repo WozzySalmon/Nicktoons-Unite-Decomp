@@ -26,8 +26,8 @@ TDEFINE_CLASS_NORUNTIME(AGameLoader, TObject, 0x10000, 1);
 // Other units' functions, named after their addresses.
 void Unk7F13F0E4() __asm__("fn_7F13F0E4");
 void Unk7F13F178() __asm__("fn_7F13F178");
-void Unk7F1EF144() __asm__("fn_7F1EF144");
-void Unk7F1EF1AC() __asm__("fn_7F1EF1AC");
+void Unk7F1EF144();
+void Unk7F1EF1AC();
 void Unk7F025878() __asm__("fn_7F025878");
 void Unk7F0258CC() __asm__("fn_7F0258CC");
 void Unk7F1ABE3C() __asm__("Unk7F1ABE3C__Fv");

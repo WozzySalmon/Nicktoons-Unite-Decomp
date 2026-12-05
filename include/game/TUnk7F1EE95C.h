@@ -4,8 +4,23 @@
 #include "game/TUnk7F1ED53C.h"
 #include "toshi/T2DList.h"
 
+class AParticle;
 class AParticleEmitter;
-class TUnk7F1EFFE8;
+
+// A spark on the effect's list (and on the unit's pool of sixteen): the
+// list links, the particle, its offset from the model, then the vtable
+// pointer at 0x20 (lbl_8009D638; its inline deleting destructor is
+// fn_7F1EF36C). AShieldTimmy's unit has its own class of the same shape
+// (TUnk7F1EFFE8, with its own list functions).
+class TUnk7F1EF36C : public T2DList<TUnk7F1EF36C>::Node {
+public:
+    TUnk7F1EF36C() {}
+    virtual ~TUnk7F1EF36C() {}
+
+    AParticle *m_pUnk8;   // 0x8
+    TUINT8 m_aUnkC[4];    // 0xC..0xF
+    TVector4 m_vUnk10;    // 0x10..0x1F
+} __attribute__((aligned(16)));
 
 // One of the three glow effects made by AShieldTimmy's constructor (0x70
 // bytes, vtable lbl_8009D600 at 0x34). Its code is in game/Unk7F1EE95C.cpp.
@@ -29,7 +44,7 @@ public:
     TUINT8 m_aUnk48[0x8];         // 0x48..0x4F
     TVector4 m_vUnk50;            // 0x50: the direction the sparks fly in
     TFLOAT m_fUnk60;              // 0x60: the time since the last spark
-    T2DList<TUnk7F1EFFE8> m_oSparks; // 0x64
+    T2DList<TUnk7F1EF36C> m_oSparks; // 0x64
     TINT m_iUnk6C;                // 0x6C: the class is 0x70 bytes (AShieldTimmy allocates that)
 };
 

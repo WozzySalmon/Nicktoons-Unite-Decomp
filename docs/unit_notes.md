@@ -14793,3 +14793,13 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     `return Unk7F0A0CE8(7, 0) != TNULL;` is the function's last statement,
     so its false case shares the first return's `li r3, 0`.
   - Every function of the unit now matches (fncmp `--all`).
+- `game/Unk7F1EE95C.cpp` (Timmy's shield glow effect): the spark entries on
+  its list and its pool are their own class, `TUnk7F1EF36C` (vtable
+  `_vt.12TUnk7F1EF36C` = lbl_8009D638, deleting destructor fn_7F1EF36C),
+  not AShieldTimmy's `TUnk7F1EFFE8`: the unit has its own copies of the
+  list functions (`IsEmpty`, `Begin`, `Erase`, `PushBack`, `PopBack`, the
+  `Iterator(Node *)` constructor, `PopFront`, `DeleteAll`), which -frepo
+  could only emit once per element type. The pool is the global
+  `g_oShieldTimmySparkPool` (.sbss 0x801974F0); AGameLoader calls its
+  create/free functions `Unk7F1EF144__Fv`/`Unk7F1EF1AC__Fv`. 17 of 21
+  verify; the static initialiser's two wrappers only miss the local name.
