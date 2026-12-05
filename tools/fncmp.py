@@ -449,7 +449,11 @@ def check_data(elf, place, word, orig_target, address=None, depth=0):
             name = local_name(elf, ptr)
             target = symbol_address(name) if name else None
         theirs_ptr, = struct.unpack_from(">I", theirs, r_off - offset)
-        if target is None and ptr[0] == "local" and depth == 0:
+        if target is None and ptr[0] == "local" and elf.symbol_at(ptr[1], ptr[2], kind=2):
+            # A function of the object not in symbols.txt yet (a vtable slot):
+            # its code is compared on its own, not as data. Unverified.
+            pass
+        elif target is None and ptr[0] == "local" and depth == 0:
             # A pointer to the object's own data (a string in a table): compare
             # what it points at with what the original's pointer points at.
             inner = check_data(elf, ptr, 0, None, address=theirs_ptr, depth=1)

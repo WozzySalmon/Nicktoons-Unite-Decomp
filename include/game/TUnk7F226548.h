@@ -7,6 +7,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TVector2.h"
 #include "game/TUnk7F221854Batch.h"
+#include "game/TUnkBlockTable.h"
 
 // A family of particle-system classes in .vmtext 0x7F221854-0x7F22C128: no
 // TClass, no RTTI strings, a vtable pointer after the data (0x2C bytes in the
@@ -15,204 +16,6 @@
 // back they go to a pool shared by every table of the same element type, and
 // new blocks come from there. All names are address names.
 
-// A growable array of block pointers (0x10 bytes, laid out like TArray).
-// Push stores the new count before it reads the element.
-template <class T>
-class TUnkBlockArray {
-public:
-    TUnkBlockArray(TINT a_iGrowSize, TINT a_iSize)
-    {
-        m_iNumElements = 0;
-        m_iGrowSize = a_iGrowSize;
-        m_iNumAllocElements = a_iSize;
-        if (m_iNumAllocElements > 0)
-            m_pData = new T[m_iNumAllocElements];
-        else
-            m_pData = TNULL;
-    }
-    ~TUnkBlockArray()
-    {
-        if (m_pData)
-            delete[] m_pData;
-    }
-
-    void Push(const T &a_rElement)
-    {
-        if (m_iNumElements + 1 > m_iNumAllocElements)
-            Resize(Max(m_iNumAllocElements + m_iGrowSize, m_iNumElements + 1));
-        TINT iIndex = m_iNumElements;
-        m_iNumElements = iIndex + 1;
-        T *pSlot = &m_pData[iIndex];
-        *pSlot = a_rElement;
-    }
-
-    void Resize(TINT a_iNewSize)
-    {
-        if (a_iNewSize == 0) {
-            if (m_pData)
-                delete[] m_pData;
-            m_pData = TNULL;
-            m_iNumAllocElements = 0;
-            m_iNumElements = 0;
-        } else {
-            T *pNewBuffer = new T[a_iNewSize];
-            TINT iCopySize = Min(m_iNumElements, a_iNewSize);
-            for (TINT i = 0; i < iCopySize; i++)
-                pNewBuffer[i] = m_pData[i];
-            m_iNumAllocElements = a_iNewSize;
-            if (m_pData)
-                delete[] m_pData;
-            m_pData = pNewBuffer;
-        }
-    }
-
-    static const TINT &Min(const TINT &a_rA, const TINT &a_rB)
-    {
-        return a_rA <= a_rB ? a_rA : a_rB;
-    }
-
-    static const TINT &Max(const TINT &a_rA, const TINT &a_rB)
-    {
-        return a_rA >= a_rB ? a_rA : a_rB;
-    }
-
-    TINT m_iGrowSize;         // 0x0
-    TINT m_iNumElements;      // 0x4
-    TINT m_iNumAllocElements; // 0x8
-    T *m_pData;               // 0xC
-};
-
-// The table of blocks of a paged array (0x10 bytes) and the shared pool of
-// free blocks of its element type.
-template <class T>
-class TUnkBlockTable {
-public:
-    TUnkBlockTable(TINT a_iGrowSize, TINT a_iSize) : m_oBlocks(a_iGrowSize, a_iSize) {}
-    ~TUnkBlockTable() { Clear(); }
-
-    // Gives every block back to the pool: the destructor's and Reset's copy
-    // of the code, which has no limit of 10 blocks and no result.
-    void Clear() { MoveBlocks(0); }
-
-    void MoveBlocks(TINT a_iBlocks)
-    {
-        TINT iBlocks = m_oBlocks.m_iNumElements;
-        TBOOL bDone;
-        if (a_iBlocks == iBlocks) {
-            bDone = TTRUE;
-        } else if (a_iBlocks > 10) {
-            bDone = TFALSE;
-        } else if (a_iBlocks < iBlocks) {
-            while (a_iBlocks < m_oBlocks.m_iNumElements) {
-                TINT iLast = m_oBlocks.m_iNumElements - 1;
-                T **ppBlock = m_oBlocks.m_pData + iLast;
-                sm_oPool.Push(*ppBlock);
-                if (m_oBlocks.m_iNumElements > 0)
-                    m_oBlocks.m_iNumElements--;
-            }
-            bDone = TTRUE;
-        } else {
-            bDone = TFALSE;
-            if (sm_oPool.m_iNumElements > 0) {
-                TINT i = iBlocks;
-                while (i < a_iBlocks) {
-                    if (sm_oPool.m_iNumElements <= 0)
-                        goto out;
-                    TINT iLast = sm_oPool.m_iNumElements - 1;
-                    T **ppBlock = sm_oPool.m_pData + iLast;
-                    m_oBlocks.Push(*ppBlock);
-                    if (sm_oPool.m_iNumElements > 0)
-                        sm_oPool.m_iNumElements--;
-                    i++;
-                }
-                bDone = TTRUE;
-            }
-        }
-    out:
-        return;
-    }
-
-    // Makes the table a_iBlocks long, moving blocks to or from the pool.
-    // TFALSE when it can't (more than 10 blocks, or the pool is empty).
-    TBOOL SetBlockCount(TINT a_iBlocks)
-    {
-        if (a_iBlocks == m_oBlocks.m_iNumElements)
-            return TTRUE;
-        if (a_iBlocks > 10)
-            return TFALSE;
-        if (a_iBlocks < m_oBlocks.m_iNumElements) {
-            while (a_iBlocks < m_oBlocks.m_iNumElements) {
-                TINT iLast = m_oBlocks.m_iNumElements - 1;
-                T **ppBlock = m_oBlocks.m_pData + iLast;
-                sm_oPool.Push(*ppBlock);
-                if (m_oBlocks.m_iNumElements > 0)
-                    m_oBlocks.m_iNumElements--;
-            }
-            return TTRUE;
-        }
-        if (sm_oPool.m_iNumElements <= 0)
-            return TFALSE;
-        for (TINT i = m_oBlocks.m_iNumElements; i < a_iBlocks; i++) {
-            if (sm_oPool.m_iNumElements <= 0)
-                return TFALSE;
-            TINT iLast = sm_oPool.m_iNumElements - 1;
-            T **ppBlock = sm_oPool.m_pData + iLast;
-            m_oBlocks.Push(*ppBlock);
-            if (sm_oPool.m_iNumElements > 0)
-                sm_oPool.m_iNumElements--;
-        }
-        return TTRUE;
-    }
-
-    TUnkBlockArray<T *> m_oBlocks; // 0x0
-    static TUnkBlockArray<T *> sm_oPool;
-};
-
-template <class T>
-TUnkBlockArray<T *> TUnkBlockTable<T>::sm_oPool(10, 0);
-
-// The three kinds of paged array. The block size (a shift and a mask) is set
-// when the particle manager starts (Unk7F21863C.cpp's unit), one pair for
-// each kind. The arrays are one template: a unit only sets up the pools of
-// the kinds whose SetCount it uses (a plain class's inline SetCount would
-// make GCC instantiate every kind's pool in every unit that includes this).
-struct TUnkVec4PageSize {
-    static TINT sm_iShift __asm__("lbl_80195E1C");
-    static TINT sm_iMask __asm__("lbl_80195E20");
-};
-struct TUnkColourPageSize {
-    static TINT sm_iShift __asm__("lbl_80195E3C");
-    static TINT sm_iMask __asm__("lbl_80195E40");
-};
-struct TUnkFloatPageSize {
-    static TINT sm_iShift __asm__("lbl_80195E0C");
-    static TINT sm_iMask __asm__("lbl_80195E10");
-};
-
-template <class T, class Size>
-class TUnkPages : public TUnkBlockTable<T> {
-public:
-    TUnkPages(TINT a_iGrowSize, TINT a_iSize) : TUnkBlockTable<T>(a_iGrowSize, a_iSize) {}
-    ~TUnkPages() {}
-
-    // Makes the table long enough for a_uiCount elements; TFALSE when it
-    // can't (the table then holds as many blocks as it got).
-    TBOOL SetCount(TUINT a_uiCount)
-    {
-        TINT iBlocks = (TINT)a_uiCount >> Size::sm_iShift;
-        if (a_uiCount & Size::sm_iMask)
-            iBlocks++;
-        return SetBlockCount(iBlocks);
-    }
-    // The number of elements the blocks hold.
-    TUINT GetCapacity() { return m_oBlocks.m_iNumElements << Size::sm_iShift; }
-
-    T &At(TUINT a_uiIndex) { return m_oBlocks.m_pData[(TINT)a_uiIndex >> Size::sm_iShift][a_uiIndex & Size::sm_iMask]; }
-};
-
-typedef TUnkPages<TVector4, TUnkVec4PageSize> TUnkVec4Pages;
-typedef TUnkPages<TUINT32, TUnkColourPageSize> TUnkColourPages;
-typedef TUnkPages<TFLOAT, TUnkFloatPageSize> TUnkFloatPages;
 
 // The base (constructor fn_7F221854, vtable lbl_800A5958, 20 slots; the
 // slots without a body here are pure virtual).
@@ -258,18 +61,18 @@ public:
     TINT m_iUnk28;         // 0x28
 };
 
-// The middle class (constructor fn_7F2220F8, destructor fn_7F2221C4, vtable
-// lbl_800A5AD8): three paged arrays, for the positions, the ages and the
+// The middle class (constructor __12TUnk7F2220F8, destructor fn_7F2221C4, vtable
+// _vt.12TUnk7F2220F8): three paged arrays, for the positions, the ages and the
 // colours of the particles.
 class TUnk7F2220F8 : public TUnk7F221854 {
 public:
-    TUnk7F2220F8() __asm__("fn_7F2220F8");
+    TUnk7F2220F8();
     virtual ~TUnk7F2220F8();
 
     virtual void SetCapacity(TINT a_iCount) __asm__("fn_7F222A3C");        // slot 5
-    virtual void Unk7(TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F22474C"); // slot 7
+    virtual void Unk7(TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("Unk7F2220E0__12TUnk7F2220F8ff"); // slot 7
     virtual void Unk11() __asm__("fn_7F223528");                           // slot 11
-    virtual void Unk12() __asm__("fn_7F223FC4");                           // slot 12
+    virtual void Unk12() __asm__("Reset__12TUnk7F2220F8");                 // slot 12
     virtual TBOOL Unk13(TFLOAT a_fDelta) __asm__("fn_7F22338C");         // slot 13
     virtual void Unk14() __asm__("fn_7F22403C");                           // slot 14
 

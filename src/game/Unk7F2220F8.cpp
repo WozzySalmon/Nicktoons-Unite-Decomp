@@ -6,19 +6,17 @@
 extern "C" TFLOAT fn_7F312518(TFLOAT a_fValue);
 extern "C" TFLOAT fn_7F312390(TFLOAT a_fValue);
 
-template <class T, class P>
-TParticleBlockArray<T *> TParticlePageArray<T, P>::ms_oPool(10, 0);
 
 // Makes the three arrays hold pages for m_uiCount particles; the count is cut
 // to what the pool could supply.
 inline void TUnk7F2220F8::AllocatePages()
 {
     if (!m_oPositions.SetPageCount(m_oPositions.PagesFor(m_uiCount)))
-        m_uiCount = m_oPositions.m_oPages.Size() << g_iPageShiftVec4;
+        m_uiCount = m_oPositions.m_oPages.Size() << TUnkVec4PageSize::sm_iShift;
     if (!m_oAges.SetPageCount(m_oAges.PagesFor(m_uiCount)))
-        m_uiCount = m_oAges.m_oPages.Size() << g_iPageShiftFloat;
+        m_uiCount = m_oAges.m_oPages.Size() << TUnkFloatPageSize::sm_iShift;
     if (!m_oColours.SetPageCount(m_oColours.PagesFor(m_uiCount)))
-        m_uiCount = m_oColours.m_oPages.Size() << g_iPageShiftColour;
+        m_uiCount = m_oColours.m_oPages.Size() << TUnkColourPageSize::sm_iShift;
 }
 
 TUnk7F2220F8::TUnk7F2220F8()
