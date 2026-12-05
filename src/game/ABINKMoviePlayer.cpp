@@ -342,7 +342,8 @@ TBOOL ABINKMoviePlayer::DecodeFrame()
         void *apLevels[6];
     } oLock;
     pTexture->Unk7F2B5504(&oLock);
-    BinkCopyToBufferRect(m_hBink, oLock.pData, 0x1000, 0x1C0, 0, 0, 0, 0, 640, 448, 3);
+    void *pPixels = oLock.pData;
+    BinkCopyToBufferRect(m_hBink, pPixels, 0x1000, 0x1C0, 0, 0, 0, 0, 640, 448, 3);
     pTexture->Unk7F2B55F4();
     m_iFrame++;
     BinkNextFrame(m_hBink);
