@@ -14267,10 +14267,12 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   m_iUnk18 = 1; else m_iUnk18 = 0;`, not a state local), the new
   `Unk7F03A600(pause)` (the sound manager's `fn_7F03DD14`, then state 3 or
   1) and `Pause::Update` (`if (!playing || state == 1) return TTRUE;` as one
-  test, then early returns). The constructor (`fn_7F039DC4`) does not
-  match: the original stores 0x14 and 0x20 before the two list roots and
-  writes the 0x2C block through a separate pointer; no statement order,
-  initialiser list or reference (2,880 variants tried) gives that.
+  test, then early returns). The constructor (`fn_7F039DC4`) matches
+  with the scalars 0x4-0x20 in the initialiser list and the 0x2C block set
+  by an inline `TUnk80195710Params::Reset()` (-1, -1, -2, -1, -1, 1) in the
+  body, then `m_iUnk44 = 1`. The inline call is what makes GCC write the
+  block through its own pointer register (`addi r11, r9, 0x2c`); stores
+  written out field by field go through `r9`.
 - Highlight bar `TUnk7F038698` (0x7F038698-0x7F038B8C, 0xC0 bytes, base
   `TUnk7F21A4EC`, vtable `_vt.12TUnk7F038698`; declared in
   `include/game/TUnk7F20EFA4.h`): all 7 functions verify. It keeps the

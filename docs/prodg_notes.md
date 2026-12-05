@@ -1324,3 +1324,12 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   constant reaches the compare only after combine, so it stays `<`. (Sound
   manager OnCreate and Reset, whose counter lives on the stack for a
   `const TINT &` call.)
+- **A member struct's fields stored through their own pointer register:**
+  when the original writes a member struct's fields as
+  `addi r11,this,off; stw rA,off(this); stw rB,8(r11); ...` (the first
+  field through `this`, the rest through the new register), the source
+  called an inline member of the struct (`m_oUnk2C.Reset()`); the same
+  stores written field by field all go through `this`. In the same
+  constructor the other scalars had to be in the initialiser list, not the
+  body, to get the original's store order. (Music manager constructor
+  `fn_7F039DC4`.)

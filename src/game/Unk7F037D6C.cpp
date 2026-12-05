@@ -2232,21 +2232,9 @@ void TUnk80195710::Unk7F03A780()
 }
 
 TUnk80195710::TUnk80195710()
+    : m_iUnk4(-1), m_iUnk8(-1), m_iUnkC(-1), m_fUnk10(0.0f), m_fUnk14(0.0f), m_iUnk18(0), m_pUnk1C(TNULL), m_iUnk20(0)
 {
-    m_fUnk14 = 0.0f;
-    m_iUnk20 = 0;
-    m_iUnk4 = -1;
-    m_iUnk8 = -1;
-    m_iUnkC = -1;
-    m_fUnk10 = 0.0f;
-    m_iUnk18 = 0;
-    m_pUnk1C = TNULL;
-    m_oUnk2C.m_iUnk0 = -1;
-    m_oUnk2C.m_iUnk8 = -2;
-    m_oUnk2C.m_iUnk10 = -1;
-    m_oUnk2C.m_iUnk14 = 1;
-    m_oUnk2C.m_iUnk4 = -1;
-    m_oUnk2C.m_iUnkC = -1;
+    m_oUnk2C.Reset();
     m_iUnk44 = 1;
 }
 

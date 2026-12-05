@@ -29,6 +29,15 @@ public:
 // Six ints at 0x2C of the manager (the extra values for the sound
 // manager's music calls).
 struct TUnk80195710Params {
+    void Reset()
+    {
+        m_iUnk0 = -1;
+        m_iUnk4 = -1;
+        m_iUnk8 = -2;
+        m_iUnkC = -1;
+        m_iUnk10 = -1;
+        m_iUnk14 = 1;
+    }
     TINT m_iUnk0;
     TINT m_iUnk4;
     TINT m_iUnk8;
