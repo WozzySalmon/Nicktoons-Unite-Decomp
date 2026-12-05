@@ -6,6 +6,7 @@
 #include "toshi/TTextureFactory.h"
 #include "game/AApplication.h"
 #include "game/ALoadingScreenState.h"
+#include "game/TUnk7F06A114.h"
 
 TDEFINE_CLASS(ALoadingScreenState, ANTGameState, 0x10000, 4);
 

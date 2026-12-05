@@ -5,7 +5,7 @@
 #include "game/ANTGameState.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/TUnk801956B4.h"
-#include "game/TUnk7F06A114.h"
+class TUnk7F06A114;
 #include "toshi/T2Locale.h"
 #include "game/TUnkGUIElement.h"
 #include "game/TUnk7F2AE5C0.h"

@@ -354,7 +354,7 @@ config.libs = [
             Object(NonMatching, "game/AApplication.cpp"),
             Object(Matching, "game/ALoadTimeProfiler.cpp"),
             Object(Matching, "game/Unk7F00668C.cpp"),
-            Object(NonMatching, "game/AModelViewState.cpp"),
+            Object(Matching, "game/AModelViewState.cpp"),
             Object(Matching, "game/TUnk7F0147DC.cpp"),
             Object(Matching, "game/ADialogHudElement.cpp"),
             Object(Matching, "game/Unk7F015224.cpp"),

@@ -13166,15 +13166,19 @@ The shot `TUnk7F1DFF10` (include/game/TUnk7F1DFF10.h, 0xA0 bytes; the missile he
   (`T2DynamicVector<TString8>::Append` and its destructor) sit at 0x7F014708,
   so it is three source files: 0x7F014118-0x7F0147DC, 0x7F0147DC-0x7F014F30
   and 0x7F014F30-0x7F015224 (the last has the static initialiser).
-- **game/AModelViewState.cpp** (NonMatching, all 9 functions match): a debug
+- **game/AModelViewState.cpp** (Matching, linked): a debug
   state with no TClass whose constructor was stripped; the name is the
   `"ModelViewState"` text after the header strings (a stripped inline
   `GetName` in the .cpp puts it there). It loads `data/worldmodel*` and
   makes the collision world, entity manager, terrain and viewport manager.
-  The `.rodata` still differs: the `-1.0f` after OnInsertion's `1.0f`
-  (0x80045DBC) now comes from a stripped stand-in, but the original writes
-  `T2DynamicVector<TString8>`'s vtable before AModelViewState's (ours comes
-  after). Instantiating the vector before the class doesn't change that.
+  The `-1.0f` after OnInsertion's `1.0f` (0x80045DBC) comes from a stripped
+  stand-in. The original writes `T2DynamicVector<TString8>`'s vtable before
+  AModelViewState's: local vtables come out in reverse order of the classes'
+  definitions, so the vector class must first be instantiated after
+  AModelViewState (in OnRemoval). `ALoadingScreenState.h` used to include
+  `TUnk7F06A114.h`, whose by-value vector members instantiated it early; it
+  now forward-declares `TUnk7F06A114` (only `ALoadingScreenState.cpp` needs
+  the whole class and includes it itself).
   `ATerrainInterface.h`'s stripped `"Database"`/`"POOL_ATerrainInterface"`
   inlines are now only in ATerrainInterface.cpp (`ATERRAININTERFACE_CPP`):
   the original has those strings once, and this unit doesn't have them.
