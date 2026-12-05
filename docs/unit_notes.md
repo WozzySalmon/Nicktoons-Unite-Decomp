@@ -14140,3 +14140,19 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   pointer in another (`const TUnk7F2103A4Line *pLine = oSource.m_pLines;`)
   for the original's extra `mr`.
 
+## Unk7F202744.cpp: the player icon row (0x7F20BF94-0x7F20C4B8)
+
+- `TUnk7F20BF94` (0x84 bytes, vtable `_vt.12TUnk7F20BF94`, only the
+  destructor overridden; made by game/Unk7F1CAEC0.cpp with the huddata
+  spacing `TUnk8019565C::m_pUnk38->m_fSpacing`) is a row of the four
+  players' `TUnk7F20C4B8` icons (0x118 bytes each; the header was padded
+  to that size). All 9 functions verify: constructor, destructor, `Init`
+  and six `T2Vector<TUnk7F20C4B8 *, 4>` copies (explicit specialisations,
+  as for the caption row).
+- The constructor fills four (player index, scale) entries in the order
+  players 3, 1, 0, 2, the scales from huddata block 0x38's floats at 0x10,
+  0xC, 0x8 and 0x14; the entry's inline default constructor gives {5, 1.0f}.
+- `Init` is the caption row's layout loop with one difference: the child is
+  added through the saved copy (`itSaved.Value()->AddChildTail(...)`); the
+  loop iterator form reads the wrong stack slot.
+

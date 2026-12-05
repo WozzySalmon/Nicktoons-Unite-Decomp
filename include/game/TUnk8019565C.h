@@ -33,7 +33,7 @@ public:
     class TUnk8019565C2C *m_pUnk2C; // 0x2C: the front-end menu colours
     class TUnk8019565C30 *m_pUnk30; // 0x30: another block of huddata data
     class TUnk8019565C34 *m_pUnk34; // 0x34: the option toggles' look
-    TUINT8 m_aUnk38[0x4];
+    class TUnk8019565C38 *m_pUnk38; // 0x38: the player icons' spacing and scales
     class TUnk8019565C3C *m_pUnk3C; // 0x3C: colour arrays read by the save-slot state
     TUINT8 m_aUnk40[0x9C]; // 0x40..0xDB
     TFLOAT m_fUnkDC;   // 0xDC
@@ -54,6 +54,18 @@ public:
     static TUnk8019565C *ms_pSingleton __asm__("lbl_8019565C");
 };
 
+
+// The huddata block at TUnk8019565C+0x38: the spacing of the players'
+// icon row and the scale of each icon.
+class TUnk8019565C38 {
+public:
+    TFLOAT m_fSpacing; // 0x0
+    TFLOAT m_fUnk04;   // 0x4
+    TFLOAT m_fUnk08;   // 0x8
+    TFLOAT m_fUnk0C;   // 0xC
+    TFLOAT m_fUnk10;   // 0x10
+    TFLOAT m_fUnk14;   // 0x14
+};
 
 // The huddata block at TUnk8019565C+0x2C: the front-end menus' colours
 // (TUnk7F00B270::Unk01), red, green and blue from 0 to 1.
