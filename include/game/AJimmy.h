@@ -40,7 +40,7 @@ public:
     virtual TBOOL Unk7F0804A0(); // slot 116
     virtual void Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut); // slot 126
     virtual TFLOAT Unk7F0804F8(); // slot 127
-    virtual void Unk7F079A08() __asm__("fn_7F0963C0"); // slot 130
+    virtual void Unk7F079A08(); // slot 130
     virtual void Unk7F079990(TFLOAT a_fDeltaTime); // slot 131
     virtual void Unk7F07A364(TFLOAT a_fDeltaTime); // slot 132
     virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133
@@ -59,20 +59,22 @@ public:
     virtual void Unk7F09D298(TINT a_iUnk); // slot 165
     virtual void Unk7F0A76E8(); // slot 167
     virtual void Unk7F0A76EC(TINT a_iUnk); // slot 168
-    virtual void Unk7F0A76F8() __asm__("fn_7F098FD0"); // slot 171
+    virtual void Unk7F0A76F8(); // slot 171
     virtual TINT Unk7F0A76FC(ANTWorldEntity *a_pOther); // slot 172
     virtual TBOOL Unk7F09C7FC(); // slot 175
-    virtual void Unk7F0A3240() __asm__("fn_7F099240"); // slot 176
+    virtual void Unk7F0A3240(); // slot 176
     virtual void Unk7F0A7704(); // slot 188
     virtual TBOOL Unk7F0A7708() __asm__("fn_7F099DDC"); // slot 192
     virtual void Unk7F0A7710(TINT a_iUnk); // slot 193
     virtual const TCHAR *Unk195(); // slot 195
     virtual TINT Unk7F0A771C(); // slot 196
     virtual TINT Unk7F0A7724(TINT a_iUnk); // slot 197
-    // Slot 199, Jimmy's own: adds the counter 9 of TUnk80195C40 to itself.
-    virtual void Unk7F099D9C(); // slot 199
+    // Slot 199, Jimmy's own: TUnk80195C40::Unk7F19620C for weapon 9 (slot
+    // 192 tests it).
+    virtual TINT Unk7F099D9C(); // slot 199
 
-    void Unk7F099AB4(TINT a_iUnk) __asm__("fn_7F099AB4");
+    // Ends the quarter-back gear's charge (a_iUnk 1: also resets the gear).
+    void Unk7F099AB4(TINT a_iUnk);
     void Unk7F0967D4() __asm__("fn_7F0967D4");
     void Unk7F098020(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F098020");
     // Stops the air blaster's moves.

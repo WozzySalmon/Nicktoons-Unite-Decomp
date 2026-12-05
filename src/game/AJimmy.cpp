@@ -39,6 +39,15 @@ extern TPString8 lbl_801970C0 __asm__("lbl_801970C0");
 extern TPString8 lbl_801970C8 __asm__("lbl_801970C8");
 extern TPString8 lbl_801970F8 __asm__("lbl_801970F8");
 extern TPString8 lbl_80196F48 __asm__("lbl_80196F48");
+extern TPString8 lbl_801970CC __asm__("lbl_801970CC"); // "jumpDown"
+extern TPString8 lbl_801970D4 __asm__("lbl_801970D4"); // "jumpDown_STATIC"
+extern TPString8 lbl_801970D8 __asm__("lbl_801970D8"); // "jumpEnd"
+extern TPString8 lbl_801970E0 __asm__("lbl_801970E0"); // "jumpEnd_STATIC"
+extern TPString8 lbl_801970E4 __asm__("lbl_801970E4"); // "jumpStart"
+extern TPString8 lbl_801970E8 __asm__("lbl_801970E8"); // "jumpStart_STATIC"
+extern TPString8 lbl_801970EC __asm__("lbl_801970EC"); // "jumpUp"
+extern TPString8 lbl_801970F4 __asm__("lbl_801970F4"); // "jumpUp_STATIC"
+TBOOL Unk7F074A60(TINT a_iIndex);
 
 // ---------------------------------------------------------------------------
 // The four-entry holder. Its vtable has one slot, a destructor.
@@ -385,10 +394,10 @@ TFLOAT AJimmy::Unk7F0804F8()
     return 0.05f;
 }
 
-void AJimmy::Unk7F099D9C()
+TINT AJimmy::Unk7F099D9C()
 {
     TUnk80195C40 *pCounters = TUnk80195C40::ms_pSingleton;
-    pCounters->Unk7F19620C(TUnk80195C40::Unk7F196500(9), 9);
+    return pCounters->Unk7F19620C(TUnk80195C40::Unk7F196500(9), 9);
 }
 
 void AJimmy::Unk7F0A76EC(TINT a_iUnk)
@@ -723,4 +732,135 @@ void AJimmy::Unk7F097B4C()
         break;
     }
     Unk7F084810(2, -1.0f);
+}
+
+void AJimmy::Unk7F0A76F8()
+{
+    if (m_iUnk31C == 2) {
+        switch (m_iUnk174) {
+        case 0:
+            if (!m_pAnimD0->Unk7F020E64(g_strAirBlastCharged.m_oString) &&
+                !m_pAnimD0->Unk7F020E64(g_strAirBlastCharging.m_oString))
+                m_iUnk31C = 0;
+            break;
+        case 3:
+            if (!m_pAnimD0->Unk7F020E64(g_strFlareGunCharged.m_oString) &&
+                !m_pAnimD0->Unk7F020E64(g_strFlareGunCharging.m_oString))
+                m_iUnk31C = 0;
+            break;
+        case 2:
+            if (!m_pAnimD0->Unk7F020E64(g_strQBackCharging.m_oString))
+                m_iUnk31C = 0;
+            break;
+        }
+    } else if (m_iUnk31C == 1) {
+        switch (m_iUnk174) {
+        case 0:
+            if (!m_pAnimD0->Unk7F020E64(g_strAirBlastFire.m_oString) &&
+                !m_pAnimD0->Unk7F020E64(g_strAirBlastFireCharged.m_oString))
+                m_iUnk31C = 0;
+            break;
+        case 3:
+            if (!m_pAnimD0->Unk7F020E64(g_strFlareGunFire.m_oString))
+                m_iUnk31C = 0;
+            break;
+        case 2:
+            if (!m_pAnimD0->Unk7F020E64(g_strQBackFire01.m_oString) &&
+                !m_pAnimD0->Unk7F020E64(g_strQBackFire02.m_oString))
+                m_iUnk31C = 0;
+            break;
+        }
+    }
+}
+
+void AJimmy::Unk7F0A3240()
+{
+    switch (m_iUnk174) {
+    case 0:
+        m_pAnimD0->Unk7F020DF4(g_strAirBlastCharged.m_oString);
+        m_pAnimD0->Unk7F020DF4(g_strAirBlastCharging.m_oString);
+        m_pUnk548->Unk7F18BA1C();
+        break;
+    case 3:
+        m_pAnimD0->Unk7F020DF4(g_strFlareGunCharging.m_oString);
+        m_pAnimD0->Unk7F020DF4(g_strFlareGunCharged.m_oString);
+        m_pUnk54C->Unk7F18BA1C();
+        break;
+    case 1:
+        m_pAnimD0->Unk7F020DF4(g_strShrinkerCharging.m_oString);
+        m_pAnimD0->Unk7F020DF4(g_strShrinkerCharged.m_oString);
+        m_pUnk550->Unk7F18BA1C();
+        Unk7F0803DC(m_iUnk558);
+        m_fUnk55C = 0.0f;
+        break;
+    case 2:
+        m_pAnimD0->Unk7F020DF4(g_strQBackCharging.m_oString);
+        m_pUnk554->Unk7F18BA1C();
+        break;
+    }
+    APlayerEntity::Unk7F0A3240();
+}
+
+void AJimmy::Unk7F079A08()
+{
+    TVector4 vVelocity;
+    switch (Unk7F084624()) {
+    case 0x14:
+    case 0x16:
+        m_oComponents.m_pMotor->Unk17(vVelocity);
+        if (m_oComponents.m_pMotor->Unk14(0.2f, TNULL) != 0 || m_oComponents.m_pMotor->Unk15() != 0) {
+            if (!(vVelocity.y < 0.0f)) {
+                m_pAnimD0->Unk7F020DF4(lbl_801970E4);
+                m_pAnimD0->Unk7F020DF4(lbl_801970EC);
+                m_pAnimD0->Unk7F020DF4(lbl_801970CC);
+                m_pAnimD0->Unk7F020DF4(lbl_801970D8);
+                m_pAnimD0->Unk7F020DF4(lbl_801970E8);
+                m_pAnimD0->Unk7F020DF4(lbl_801970F4);
+                m_pAnimD0->Unk7F020DF4(lbl_801970D4);
+                m_pAnimD0->Unk7F020DF4(lbl_801970E0);
+                Unk7F084810(0x17, -1.0f);
+            }
+        }
+        break;
+    case 0x17:
+        break;
+    }
+}
+
+TBOOL AJimmy::Unk7F0A7708()
+{
+    if (Unk7F099D9C() && m_iUnk31C == 0 && (Unk7F084624() == 2 || Unk7F074A60(Unk7F084624()))) {
+        if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(9), 9) > 0) {
+            TINT iEnergy = m_iUnk2E4;
+            if (iEnergy >= TUnk80195C40::ms_pSingleton->Unk7F1965B0(m_pUnk550->Unk7F18BA04(), 2))
+                return TTRUE;
+        } else {
+            TINT iEnergy = m_iUnk2E4;
+            if (iEnergy >= TUnk80195C40::ms_pSingleton->Unk7F1965B0(m_pUnk550->Unk7F18BA04(), 0))
+                return Unk7F0A0CE8(7, 0) != TNULL;
+        }
+        Unk7F0A41E4();
+    }
+    return TFALSE;
+}
+
+void AJimmy::Unk7F099AB4(TINT a_iUnk)
+{
+    m_iUnk31C = 0;
+    m_pAnimD0->Unk7F020DF4(g_strQBackFire01.m_oString);
+    m_pAnimD0->Unk7F020DF4(g_strQBackFire02.m_oString);
+    m_oComponents.m_pMotor->Unk43(1);
+    TVector4 vForward = Unk7F083F24().AsBasisVector4(BASISVECTOR_FORWARD);
+    m_oComponents.m_pMotor->Unk25(vForward);
+    m_oComponents.m_pMotor->Unk7F0BABF8(0);
+    Unk7F084810(0xF, -1.0f);
+    if (a_iUnk == 1) {
+        m_iUnk390 = 0;
+        m_pUnk554->Unk7F198274();
+    } else {
+        m_pUnk554->Unk7F1982EC();
+    }
+    m_fUnk15C = 3.0f;
+    m_oComponents.m_pMotor->Unk13(3.0f);
+    Unk7F09C758();
 }

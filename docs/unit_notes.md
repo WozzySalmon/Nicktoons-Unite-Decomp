@@ -14748,3 +14748,12 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     `li 1; bne; li 0`), written `if (!gun || !gun->IsAiming()) motor(1);
     else if (...) motor(0);`.
   - `TUnk8019599CEntry` 0x8C is a float (the shrink gun's charge time).
+- `game/AJimmy.cpp`, fourth pass (57 of 74 verify): slots 130 (needs the
+  parent's empty `case 0x17:` for the compare tree), 171 (the outer test
+  is an `if`/`else if` on m_iUnk31C, not a `switch`), 176, slot 199's
+  return value (TUnk80195C40::Unk7F19620C's) and `Unk7F099AB4` (ends the
+  gear's charge; it takes the forward row of `Unk7F083F24()`).
+  - Slot 192 (`fn_7F099DDC`) is 20 off: the energy reads need a local
+    (`TINT iEnergy = m_iUnk2E4;`, kept in r29 across the call), but the
+    second branch's `return Unk7F0A0CE8(7, 0) != TNULL;` is placed at the
+    end of the original (`bge` to it) and inline in ours.
