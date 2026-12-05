@@ -468,23 +468,30 @@ void TUnk80195710::Unk7F03A444()
 
 void TUnk80195710::Unk7F03A490(TINT a_iTrack)
 {
-    TINT iSound = ASoundManager::ms_pSingleton->Unk7F040F30(a_iTrack);
-    m_iUnk4 = iSound;
-    TINT iState = 0;
-    if (iSound != -1)
-        iState = 1;
-    m_iUnk18 = iState;
+    m_iUnk4 = ASoundManager::ms_pSingleton->Unk7F040F30(a_iTrack);
+    if (m_iUnk4 != -1)
+        m_iUnk18 = 1;
+    else
+        m_iUnk18 = 0;
 }
 
 void TUnk80195710::Unk7F03A65C(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2)
 {
     m_iUnk8 = a_iTrack;
-    TINT iSound = ASoundManager::ms_pSingleton->Unk7F041038(a_iTrack, a_iUnk1, a_iUnk2);
-    m_iUnk4 = iSound;
-    TINT iState = 0;
-    if (iSound != -1)
-        iState = 1;
-    m_iUnk18 = iState;
+    m_iUnk4 = ASoundManager::ms_pSingleton->Unk7F041038(a_iTrack, a_iUnk1, a_iUnk2);
+    if (m_iUnk4 != -1)
+        m_iUnk18 = 1;
+    else
+        m_iUnk18 = 0;
+}
+
+// Pauses (a_iPause 1) or unpauses the track.
+void TUnk80195710::Unk7F03A600(TINT a_iPause)
+{
+    if (Unk7F03A5E8()) {
+        ASoundManager::ms_pSingleton->Unk7F03DD14(m_iUnk4, a_iPause);
+        m_iUnk18 = a_iPause ? 3 : 1;
+    }
 }
 
 TBOOL TUnk80195710::Unk7F03A5E8()
@@ -558,9 +565,7 @@ TBOOL TUnk80195710FadeOut::Update(TFLOAT a_fDeltaTime)
 
 TBOOL TUnk80195710Pause::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_pManager->Unk7F03A5E8() == 0)
-        return TTRUE;
-    if (m_pManager->Unk7F03A3F4() == 1)
+    if (m_pManager->Unk7F03A5E8() == 0 || m_pManager->Unk7F03A3F4() == 1)
         return TTRUE;
     if (m_fDuration <= 0.0f) {
         m_pManager->Unk7F03A600(1);
@@ -734,8 +739,7 @@ void TUnk80195710::Update(TFLOAT a_fDeltaTime)
         if (iPlaying == 0 && m_iUnk44 == 1) {
             TFLOAT fGap = m_fUnk14;
             if (!(fGap < 0.0f)) {
-                TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
-                m_fUnk10 = fGap * pRandom->GetFloat();
+                m_fUnk10 = fGap * ARandom::ms_pSingleton->m_oRandom.GetFloat();
                 m_iUnk18 = 2;
                 return;
             }
@@ -749,6 +753,8 @@ void TUnk80195710::Update(TFLOAT a_fDeltaTime)
         m_fUnk10 -= a_fDeltaTime;
         if (!(m_fUnk10 > 0.0f))
             Unk7F03A21C(m_iUnk8, 1.0f, 30.0f);
+        break;
+    case 0:
         break;
     }
 }

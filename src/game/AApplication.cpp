@@ -136,7 +136,7 @@ class TUnk80195710 {
 public:
     TUnk80195710() __asm__("fn_7F039DC4"); // fn_7F039DC4, 0x48 bytes
     ~TUnk80195710();                  // fn_7F039E38
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F039E8C"); // fn_7F039E8C
+    void Update(TFLOAT a_fDeltaTime); // fn_7F039E8C
     UNK_SINGLETON_STATICS(TUnk80195710, "lbl_80195710");
     TINT m_unk00[0x48 / 4];
 };

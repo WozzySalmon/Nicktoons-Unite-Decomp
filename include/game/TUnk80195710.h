@@ -47,7 +47,7 @@ public:
     void Unk7F03A2AC(TFLOAT a_fUnk);
     // The first argument is the music id AMusicTrigger stores at +0xC.
     void Unk7F03A21C(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F039E8C");
+    void Update(TFLOAT a_fDeltaTime);
     void Unk7F03A324(TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F03A324");
     TINT Unk7F03A3F4();
     void Unk7F03A078(TINT a_iUnk);
@@ -64,7 +64,7 @@ public:
     // Stops the sound.
     void Unk7F03A444();
     // Starts track a_iTrack.
-    void Unk7F03A490(TINT a_iTrack) __asm__("fn_7F03A490");
+    void Unk7F03A490(TINT a_iTrack);
     // The "Music" group's volume (the manager isn't used).
     TFLOAT Unk7F03A4D8();
     // Sets the sound's volume to a_fVolume times the group's.
@@ -73,8 +73,8 @@ public:
     void Unk7F03A5C8();
     // TTRUE while a sound is playing.
     TBOOL Unk7F03A5E8();
-    void Unk7F03A600(TINT a_iPause) __asm__("fn_7F03A600");
-    void Unk7F03A65C(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F03A65C");
+    void Unk7F03A600(TINT a_iPause);
+    void Unk7F03A65C(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2);
 
     // TTRUE while the list at 0x24 holds something or 0x1C is set; the
     // front end updates the manager until it is not.

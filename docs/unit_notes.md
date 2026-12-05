@@ -14259,3 +14259,15 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   offset-first element access). The `T2DynamicVector<TUnk8019570CEntry>`
   copies `Size`, `Begin`, `Find` and the destructor are named, so -frepo
   emits them.
+- Music manager `TUnk80195710`, more matches: `Update` (needs a `case 0:
+  break;` label: with only cases 1 and 2 GCC drops the `ble` of its
+  decision tree; and `ARandom::ms_pSingleton->m_oRandom.GetFloat()` called
+  directly, not through a `TRandom *` local, which moves the count into
+  r0), `Unk7F03A490`/`Unk7F03A65C` (`m_iUnk4 = call; if (m_iUnk4 != -1)
+  m_iUnk18 = 1; else m_iUnk18 = 0;`, not a state local), the new
+  `Unk7F03A600(pause)` (the sound manager's `fn_7F03DD14`, then state 3 or
+  1) and `Pause::Update` (`if (!playing || state == 1) return TTRUE;` as one
+  test, then early returns). The constructor (`fn_7F039DC4`) does not
+  match: the original stores 0x14 and 0x20 before the two list roots and
+  writes the 0x2C block through a separate pointer; no statement order,
+  initialiser list or reference (2,880 variants tried) gives that.
