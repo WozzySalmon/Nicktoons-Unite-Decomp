@@ -27,6 +27,7 @@
 #include "game/AJimmyBehaviour.h"
 #include "game/AJimmySchedule.h"
 #include "game/AModelInstance.h"
+#include "game/AAnimationBreakpointFrame.h"
 #include "game/AAnimatableObject.h"
 #include "game/TUnk80195C40.h"
 #include "game/TUnk80195D40.h"
@@ -39,6 +40,9 @@
 #include "game/TUnk7F2A7624.h"
 
 extern TINT lbl_80195920 __asm__("lbl_80195920");
+extern TPString8 lbl_80196BC8 __asm__("lbl_80196BC8"); // "BlasterAttach"
+extern TPString8 lbl_80196BCC __asm__("lbl_80196BCC"); // "BlasterDetach"
+extern TPString8 lbl_80196C54 __asm__("lbl_80196C54"); // "FireBlaster"
 extern TPString8 lbl_801970C0 __asm__("lbl_801970C0");
 extern TPString8 lbl_801970C8 __asm__("lbl_801970C8");
 extern TPString8 lbl_801970F8 __asm__("lbl_801970F8");
@@ -355,6 +359,65 @@ void AJimmy::Unk7F0967D4()
         oMatrix = Multiply(oLocal, oHead);
         pGoggles->Unk7F05BBDC(oMatrix);
     }
+}
+
+// Animation breakpoints (slot 138): attaching, detaching and firing the
+// weapons.
+void AJimmy::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+{
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
+    TBOOL bHandled = TFALSE;
+
+    if (pFrame->GetClass() == pClass) {
+        if (pFrame->m_strName == lbl_80196BC8) {
+            Unk7F0967D4();
+            bHandled = TTRUE;
+        } else if (pFrame->m_strName == lbl_80196BCC) {
+            bHandled = TTRUE;
+            Unk7F0803DC(-1);
+        } else if (pFrame->m_strName == lbl_80196C54) {
+            if (m_pUnk548 == m_pUnk444) {
+                TMatrix44 oMatrix;
+                TVector4 vPos;
+                {
+                    TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
+                    oModel->Unk7F05C25C(m_iUnk540, oMatrix);
+                }
+                oMatrix.GetTranslation(vPos);
+                TVector4 vDirection;
+                Unk7F0A58D0(vDirection, this, vPos);
+                bHandled = TTRUE;
+                m_pUnk548->Unk7F18C500(&vDirection);
+            }
+        } else if (g_strFlareFire.m_oString == pFrame->m_strName) {
+            if (m_pUnk54C == m_pUnk444) {
+                TVector4 vPos;
+                TMatrix44 oMatrix;
+                TINT iNozzle = m_pUnk54C->Unk7F18B468()->Unk7F05C1C0(TString8("nozzle"));
+                m_pUnk444->Unk7F18B468()->Unk7F05C25C(iNozzle, oMatrix);
+                oMatrix.GetTranslation(vPos);
+                TVector4 vDirection;
+                Unk7F0A58D0(vDirection, this, vPos);
+                if (m_pUnk16C == TNULL) {
+                    m_pUnk54C->Unk7F18F8D0(vDirection, TNULL);
+                } else {
+                    TVector4 vTarget = m_pUnk16C->m_vTranslation;
+                    m_pUnk54C->Unk7F18F8D0(vDirection, &vTarget);
+                }
+                m_pUnk54C->m_iUnk10 = 0;
+                bHandled = TTRUE;
+            }
+        } else if (g_strEndAirBlower.m_oString == pFrame->m_strName) {
+            m_iUnk31C = 0;
+            bHandled = TTRUE;
+            m_oComponents.m_pMotor->Unk13(m_fUnk15C * m_fUnk160 + m_fUnk15C);
+            Unk7F09C758();
+        }
+    }
+
+    if (!bHandled)
+        APlayerEntity::Unk7F080534(a_pBreakpoint, a_pUnk);
 }
 
 void AJimmy::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)

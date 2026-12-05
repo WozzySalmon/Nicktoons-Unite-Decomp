@@ -14771,3 +14771,6 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   - `Unk7F0967D4` (weapon to hand, goggles to head) follows ABob's and
     AGhostGeneric's matrix pattern (scoped TRef per bone read, by-value
     Multiply inline). Slot 162 (fire) matched as written.
+  - Slot 138 (breakpoints) follows Danny's: the stack slots need the
+    position vectors declared before the model block / before the "nozzle"
+    lookup (`oMatrix.GetTranslation(vPos)` into a vector declared earlier).
