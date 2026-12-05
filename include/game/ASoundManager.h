@@ -92,8 +92,9 @@ struct ASoundDef {
     TUINT32 m_uiFlags;              // 0x8 (4: positional, 8: has a length, 0x10: ...)
     TPString8 m_strName;            // 0xC
     TINT m_iGroup;                  // 0x10, the index of its group (0x1C bytes each)
-    TINT m_iUnk14;                  // 0x14
-    TFLOAT m_fUnk18;                // 0x18
+    TUINT8 m_ui8Priority;           // 0x14: the channel's FMOD priority (up to 128)
+    TUINT8 m_aUnk15[3];             // 0x15
+    TFLOAT m_fMinDistance;          // 0x18: a positional sound's FMOD minimum distance
     ASoundSampleVector m_oSamples;  // 0x1C
     TSoundIntArray m_oUnk30;        // 0x30
     TSoundTrackArray m_oTracks;     // 0x64
@@ -419,6 +420,14 @@ public:
     void Unk7F03E904(ASoundVoice *a_pVoice, ASoundCommand *a_pCommand);
     // Command handlers: stop the part (fn_7F03F9C4, through fn_7F03F9EC),
     // set its volume, its frequency, its position.
+    // Frees a channel: stops every part of the voice whose channel has the
+    // lowest FMOD priority (the whole voice when it has no parts) and
+    // returns that channel.
+    TINT Unk7F03F0AC();
+    // Command type 0: play a sample on a new part (OpenBarnyard's
+    // EventHandler_PlaySound); a track's last sample queues the track's
+    // next one.
+    void Unk7F03F370(ASoundCommand *a_pCommand);
     // Command type 1: start a streamed part.
     void Unk7F03F830(ASoundCommand *a_pCommand);
     void Unk7F03F9C4(ASoundCommand *a_pCommand);
@@ -452,7 +461,7 @@ public:
     THPTimer m_oTimer;                  // 0xAAEBC
     TFLOAT m_fTime;                     // 0xAAECC, seconds since the last Reset
     TUINT8 m_aUnkAAED0[0xAAF10 - 0xAAED0];
-    TINT m_iUnkAAF10;                   // 0xAAF10, what Unk7F03DCB8 stores
+    TINT m_iUnkAAF10;                   // 0xAAF10, what Unk7F03DCB8 stores; 1 plays new channels silent
     TINT m_iUnkAAF14;
     TINT m_iUnkAAF18;
     TINT m_iUnkAAF1C;

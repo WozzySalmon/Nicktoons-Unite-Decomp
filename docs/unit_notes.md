@@ -14480,3 +14480,16 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   `T2DynamicObjectPool<ASoundStream> m_oStreamPool`, and waits in
   `T2DList<ASoundStream> m_oStreams` at 0xA8C50. PushBack copies:
   fn_7F041F78 (parts), fn_7F041FA4 (streams).
+- `game/Unk7F037D6C`: `Unk7F03F0AC` (free a channel: stop the parts of the
+  voice whose channel has the lowest FMOD priority, fn_7F2D9CFC) matches.
+  It starts from `lbl_801984F8` read as one small-data `const TINT`
+  (INT_MAX; an `[8]` array declaration gives `lis`/`lwz`), indexes
+  `pVoices[i]` with no voice local, and tests `!(m_fUnk14 <= 0.0f)`.
+  The sample-play handler `Unk7F03F370` (OpenBarnyard's
+  `EventHandler_PlaySound` without the sample-mode/pan calls and STARTED
+  flags) is written, 303 of 304: the clamped `m_ui8Priority` (ASoundDef
+  0x14 is a byte; 0x18 is the minimum 3D distance) reaches FMOD's
+  SetPriority through a `clrlwi` this source does not produce (tried
+  TUINT/TUINT8 locals, `128u`, a cast, TMath::Min), and the part and sample
+  handle sit in r31/r30 the other way round. Its part erase copy is
+  fn_7F041F2C.

@@ -656,6 +656,51 @@ void ASoundManager::Unk7F03E904(ASoundVoice *a_pVoice, ASoundCommand *a_pCommand
     }
 }
 
+// FMOD: a channel's priority.
+extern "C" TINT fn_7F2D9CFC(TINT a_iChannel);
+// INT_MAX in .sdata2, read as a small-data word (AAIBehaviour declares the
+// eight words there as an array).
+extern const TINT lbl_801984F8;
+
+TINT ASoundManager::Unk7F03F0AC()
+{
+    TINT iChannel = -1;
+    ASoundVoice *pBest = TNULL;
+    TINT iBestPriority = lbl_801984F8;
+    ASoundVoice *pVoices = m_aVoices;
+    for (TINT i = 0; i < 128; i++) {
+        for (T2DList<ASoundVoicePart>::Iterator it = pVoices[i].m_oParts.Begin(); it != pVoices[i].m_oParts.End(); ++it) {
+            if (it->m_iChannel != -1 && !(pVoices[i].m_fUnk14 <= 0.0f)) {
+                TINT iPriority = fn_7F2D9CFC(it->m_iChannel);
+                if (iPriority <= iBestPriority) {
+                    iBestPriority = iPriority;
+                    pBest = &pVoices[i];
+                    iChannel = it->m_iChannel;
+                }
+            }
+        }
+    }
+    if (pBest->m_oParts.Size() == 0) {
+        pBest->Unk7F03FFC8();
+    } else {
+        for (T2DList<ASoundVoicePart>::Iterator it = pBest->m_oParts.Begin(); it != pBest->m_oParts.End(); ++it) {
+            if (it->m_iChannel != -1) {
+                if (pBest->m_pSound->m_uiFlags & 0x10)
+                    Unk7F0401BC(pBest, 1);
+                else
+                    Unk7F0401BC(pBest, 0);
+                Unk7F0401BC(pBest, 2);
+                Unk7F0401BC(pBest, 3);
+                Unk7F0401BC(pBest, 4);
+                Unk7F0401BC(pBest, 6);
+                Unk7F0401BC(pBest, 7);
+                Unk7F03F9EC(pBest, it);
+            }
+        }
+    }
+    return iChannel;
+}
+
 // Starts a streamed part of the command's voice: the stream is opened later
 // (OpenBarnyard's EventHandler_PlayStream).
 void ASoundManager::Unk7F03F830(ASoundCommand *a_pCommand)
@@ -694,7 +739,6 @@ void ASoundManager::Unk7F03E060(const TPString8 &a_rName, TINT a_bPause)
 }
 
 // FMOD: pauses (1) or unpauses (0) a channel.
-extern "C" void fn_7F2D9A88(TINT a_iChannel, TINT a_bPause);
 
 // Four instructions off: the original loads the group index into r9 and the
 // group's word into r0; this gives the reverse (tried a sound local, nested
@@ -796,6 +840,90 @@ ASoundVoice::~ASoundVoice()
 extern "C" void fn_7F2D7DC0(TINT, const TFLOAT *, const TFLOAT *);
 extern "C" void fn_7F2D9040(TINT, TINT);
 extern "C" void fn_7F2D91B4(TINT, TINT);
+
+// FMOD: the sample's loop mode, play a sample, the channel's priority and
+// its 3D minimum and maximum distances.
+extern "C" void fn_7F2DBDB4(TINT a_iSample, TINT a_iMode);
+extern "C" TINT fn_7F2D8D10(TINT a_iChannel, TINT a_iSample, void *a_pDsp, TBOOL a_bPaused);
+extern "C" void fn_7F2D9C20(TINT a_iChannel, TUINT8 a_uiPriority);
+extern "C" void fn_7F2DA224(TINT a_iChannel, TFLOAT a_fMin, TFLOAT a_fMax);
+
+// Not matching yet (303 of 304 instructions): the original passes the
+// clamped priority through `clrlwi` (a byte conversion this lacks) and keeps
+// the part in r31 and the sample handle in r30 (here the other way round).
+void ASoundManager::Unk7F03F370(ASoundCommand *a_pCommand)
+{
+    ASoundVoice *pVoice = a_pCommand->m_pVoice;
+    ASoundDef *pSound = pVoice->m_pSound;
+    if (pSound && m_oPartPool.CanAllocate(sizeof(ASoundVoicePart))) {
+        ASoundVoicePart *pPart = m_oPartPool.New<ASoundVoicePart>();
+        pVoice->m_iUnk48++;
+        pVoice->m_oParts.PushBack(pPart);
+        pPart->m_pSample = a_pCommand->m_pSample;
+        pPart->m_fVolume = a_pCommand->m_vValue.x * pVoice->m_fVolume;
+        TMath::Clip(pPart->m_fVolume, 0.0f, 1.0f);
+        ASoundSample *pSample = pPart->m_pSample;
+        pPart->m_iUnk10 = a_pCommand->m_iUnk10;
+        pPart->m_iFrequency = pSample->m_iFrequency * a_pCommand->m_vValue.y;
+        TINT iHandle = pSample->m_pBank->GetRawHandle(pSample->m_iIndex);
+        fn_7F2DBDB4(iHandle, (pPart->m_iUnk10 & 2) ? 2 : 1);
+        TINT iChannel = fn_7F2D8D10(-1, iHandle, TNULL, TTRUE);
+        pPart->m_iChannel = iChannel;
+        if (iChannel != -1) {
+            TINT iVolume;
+            if (m_iUnkAAF10 == 1)
+                iVolume = 0;
+            else
+                iVolume = pPart->m_fVolume * 255.0f;
+            fn_7F2D91B4(pPart->m_iChannel, iVolume);
+            fn_7F2D9040(pPart->m_iChannel, pPart->m_iFrequency);
+            TUINT uiPriority = pSound->m_ui8Priority;
+            if (uiPriority > 128)
+                uiPriority = 128;
+            fn_7F2D9C20(pPart->m_iChannel, uiPriority);
+            if (pPart->m_iUnk10 & 4) {
+                const TVector4 &rPosition = pVoice->m_vPosition;
+                TVector3 vPosition(rPosition.x, rPosition.y, -rPosition.z);
+                fn_7F2DA224(pPart->m_iChannel, pSound->m_fMinDistance, 10000.0f);
+                fn_7F2D7DC0(pPart->m_iChannel, &vPosition.x, TNULL);
+            }
+            if (pPart->m_iUnk10 & 1) {
+                if (pVoice->m_oUnk54.IsLinked() == TTRUE)
+                    pVoice->m_oUnk54.Remove();
+            } else {
+                fn_7F2D9A88(pPart->m_iChannel, TFALSE);
+            }
+            for (T2DList<ASoundCallback>::Iterator it = pVoice->m_aCallbacks[0].Begin(); it != pVoice->m_aCallbacks[0].End(); ++it)
+                it->m_pfnCallback(TNULL, pVoice - m_aVoices, it->m_pData);
+            if (a_pCommand->m_iUnk2C != -1) {
+                TINT iLoops = pVoice->m_oUnk70.m_aItems[a_pCommand->m_iUnk2C];
+                if (iLoops == -1) {
+                    TINT iFirst = 0;
+                    for (TINT i = 0; i < a_pCommand->m_iUnk2C; i++)
+                        iFirst += pSound->m_oUnk30.m_aItems[i];
+                    TINT iEnd = iFirst + pSound->m_oUnk30.m_aItems[a_pCommand->m_iUnk2C];
+                    for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
+                        if (!fn_7F2DA198(it->m_iChannel)) {
+                            ASoundVoicePart *pDone = it;
+                            T2DList<ASoundVoicePart>::Iterator itErase(pDone);
+                            it = pVoice->m_oParts.Erase(itErase);
+                            m_oPartPool.Delete(pDone);
+                        }
+                    }
+                    Unk7F0404D4(pVoice, a_pCommand->m_iUnk2C, iFirst, iEnd, a_pCommand->m_iUnk10, 0.1f, 0);
+                } else if (iLoops > 0) {
+                    pVoice->m_oUnk70.m_aItems[a_pCommand->m_iUnk2C] = iLoops - 1;
+                    TINT iFirst = 0;
+                    for (TINT i = 0; i < a_pCommand->m_iUnk2C; i++)
+                        iFirst += pSound->m_oUnk30.m_aItems[i];
+                    Unk7F0404D4(pVoice, a_pCommand->m_iUnk2C, iFirst, iFirst + pSound->m_oUnk30.m_aItems[a_pCommand->m_iUnk2C], a_pCommand->m_iUnk10, -1.0f, 0);
+                }
+            }
+        } else {
+            pVoice->Unk7F03FFC8();
+        }
+    }
+}
 
 void ASoundManager::Unk7F03F9C4(ASoundCommand *a_pCommand)
 {
