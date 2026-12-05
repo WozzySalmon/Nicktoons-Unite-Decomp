@@ -20,11 +20,9 @@ public:
 };
 
 // The crystal pools built by fn_7F1FBA84 (0x28C bytes), named after their
-// destructor at fn_7F1FBFBC. The first virtual slot is pure; the destructor
-// is the second slot.
+// destructor at fn_7F1FBFBC. The destructor is its only virtual function.
 class TUnk7F1FBFBC : public TUnk7F1FBFBCData {
 public:
-    virtual void Unk0() = 0;
     TUnk7F1FBFBC();
     virtual ~TUnk7F1FBFBC();
 

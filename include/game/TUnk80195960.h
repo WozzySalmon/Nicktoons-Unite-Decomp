@@ -146,10 +146,9 @@ public:
     virtual void Unk7F07196C(void *a_pOwner, void *a_pData) __asm__("fn_7F07196C"); // slot 83
     virtual void Unk7F071970(void *a_pOwner, void *a_pData) __asm__("fn_7F071970"); // slot 84
 
-    // Slot 5 (a script command): the original returns 1 for "changeFOV" and
-    // else the result of ANTWorldEntityAnimated's slot 5, which the shared
-    // declaration (void) does not show, so this is not an override yet.
-    TBOOL Unk7F0729AC(TINT a_iType, TUnk7F0729ACCommand *a_pCommand) __asm__("fn_7F0729AC");
+    // Slot 5 (a script command, a TUnk7F0729ACCommand for type 10): returns 1
+    // for "changeFOV", else the result of ANTWorldEntityAnimated's slot 5.
+    virtual TBOOL Unk5(TINT a_iType, void *a_pCommand) __asm__("fn_7F0729AC");
 
     // Not called outside the unit.
     TUnk80195960(TUnk7F06BDA4World *a_pWorld) __asm__("fn_7F06FB78");

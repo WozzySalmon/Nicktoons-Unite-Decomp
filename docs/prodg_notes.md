@@ -16,7 +16,10 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   in a `0x30`-byte object means `0x1C` bytes of base data before it. The offset
   shows up in every virtual call and virtual `delete` (`lwz r9, 0xNN(rX)`).
 - **Vtable entries:** Each entry is 8 bytes (`{short delta; short index; void *pfn}`),
-  with an empty slot 0 (RTTI off). Dump original vtables from
+  with an empty slot 0 (RTTI off) and an empty closing entry after the last
+  slot, so a vtable is `8 * (slots + 2)` bytes (a class whose only virtual is
+  its destructor has a 0x18-byte vtable; an 8-byte zero after the last
+  function is that closing entry, not a null slot). Dump original vtables from
   `build/GNOE78/asm/auto_05_*_rodata.s` and declare every virtual function in
   order so the vtable layout and destructor slot match.
 - **Mangling (GCC 2.95 old ABI):**

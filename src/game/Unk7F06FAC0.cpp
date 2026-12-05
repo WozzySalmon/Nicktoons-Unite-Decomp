@@ -42,7 +42,6 @@ void Unk7F1C70C4(TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C70C4");
 extern TUnk80195858Local *lbl_80195858;
 
 // ANTWorldEntityAnimated's slot 5, which returns a value here.
-TBOOL Unk7F085A78(TUnk80195960 *a_pThis, TINT a_iType, void *a_pData) __asm__("Unk5__22ANTWorldEntityAnimatediPv");
 
 extern T2GlobalAllocator lbl_80197624;
 
@@ -358,22 +357,23 @@ TBOOL TUnk80195960::Unk7F07188C(void *a_pOwner, TUnk7F19D954Data *a_pData)
     return 1;
 }
 
-TBOOL TUnk80195960::Unk7F0729AC(TINT a_iType, TUnk7F0729ACCommand *a_pCommand)
+TBOOL TUnk80195960::Unk5(TINT a_iType, void *a_pCommand)
 {
     if (a_iType == 10) {
-        if (TStringManager::String8CompareNoCase(a_pCommand->m_szName, "changeFOV", -1) == 0) {
-            TFLOAT fAngle = TStringManager::String8ToFloat(a_pCommand->m_szValue1);
+        TUnk7F0729ACCommand *pCommand = (TUnk7F0729ACCommand *)a_pCommand;
+        if (TStringManager::String8CompareNoCase(pCommand->m_szName, "changeFOV", -1) == 0) {
+            TFLOAT fAngle = TStringManager::String8ToFloat(pCommand->m_szValue1);
             if (!(fAngle >= 180.0f) && !(fAngle <= 0.0f))
                 ((ACamera *)m_pUnk164)->m_f98 = fAngle * 0.017453294f;
             return 1;
         }
-        if (TStringManager::String8CompareNoCase(a_pCommand->m_szName, "clip", -1) == 0) {
-            TFLOAT fNear = TStringManager::String8ToFloat(a_pCommand->m_szValue1);
-            lbl_80195858->m_fUnk14 = TStringManager::String8ToFloat(a_pCommand->m_szValue2);
+        if (TStringManager::String8CompareNoCase(pCommand->m_szName, "clip", -1) == 0) {
+            TFLOAT fNear = TStringManager::String8ToFloat(pCommand->m_szValue1);
+            lbl_80195858->m_fUnk14 = TStringManager::String8ToFloat(pCommand->m_szValue2);
             ((ACamera *)m_pUnk164)->m_f90 = fNear;
         }
     }
-    return Unk7F085A78(this, a_iType, a_pCommand);
+    return ANTWorldEntityAnimated::Unk5(a_iType, a_pCommand);
 }
 
 TUnk80195960::~TUnk80195960()
