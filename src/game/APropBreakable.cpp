@@ -23,7 +23,7 @@
 
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 extern TPString8 lbl_80196E78 __asm__("lbl_80196E78");
-extern TPooledString8 *lbl_80196F5C __asm__("lbl_80196F5C");
+extern TPString8 lbl_80196F5C __asm__("lbl_80196F5C");
 
 TINT Unk7F16C240() __asm__("fn_7F16C240");
 TINT Unk7F16C368(const TCHAR *a_szName) __asm__("fn_7F16C368");
@@ -84,7 +84,7 @@ void APropBreakable::Unk92(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec,
 {
     TMatrix44 oMatrix = a_rcMatrix;
     TVector4 oVec = a_rcVec;
-    APropPickupable::Unk88(&oMatrix.AsBasisVector4(BASISVECTOR_RIGHT), &oVec, (const TCHAR *)a_iUnk1, 1, 1);
+    APropPickupable::Unk88((TVector4 *)&oMatrix, &oVec, (const TCHAR *)a_iUnk1, 1, 1);
 
     Unk7F16C368("empty");
     Unk7F16C240();
@@ -92,8 +92,7 @@ void APropBreakable::Unk92(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec,
     m_iUnk298 = 0x11C;
     m_iUnk268 = a_iUnk2;
     m_iUnk264 = a_iUnk2;
-    if (m_str258.m_pPtr != lbl_80196F5C)
-        m_str258 = lbl_80196F5C;
+    m_str258 = lbl_80196F5C;
     m_bUnk294 = TTRUE;
 }
 

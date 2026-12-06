@@ -15261,3 +15261,11 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   initialisers; the body sets the base fields (m_fUnk254/250 from the size
   vector's y/x, ObjectWeight 0, m_iUnk204 1, m_vUnk170). lbl_80196F90 and
   lbl_80197230 are TPString8 globals (the copy constructor's compare).
+
+## APropBreakable::Unk92
+
+- lbl_80196F5C is a TPString8 global; the original's compare is
+  TPString8::operator='s own (`m_str258 = lbl_80196F5C;`, no explicit if),
+  and the matrix goes to Unk88 as `(TVector4 *)&oMatrix` (AsBasisVector4
+  keeps the address in a second register). 5 instructions left: a_iUnk2 and
+  &m_str258 swap r26/r27, and the two a_iUnk2 stores come out 0x264 first.
