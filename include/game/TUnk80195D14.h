@@ -4,6 +4,7 @@
 #include "toshi/TInputDeviceController.h"
 #include "toshi/TVector4.h"
 #include "toshi/T2Array.h"
+#include "game/TUnk7F0958F0.h"
 
 class APlayerEntity;
 class ANTWorldEntity;
@@ -24,6 +25,13 @@ public:
 
 // The players and their controllers: the object in lbl_80195D14 (its unit
 // is not decompiled yet). Only the members decompiled units use.
+// One player's claim slots, 0x90 bytes apart: TUnk7F0958F0 is 0x84 bytes
+// here and is followed by 0xC unknown bytes, as in AEnemy's copy at 0x310.
+struct TUnk80195D14Slots {
+    TUnk7F0958F0 m_oSlots;  // 0x00
+    TUINT8 m_aUnk84[0xC];   // 0x84..0x8F
+};
+
 class TUnk80195D14 {
 public:
     TBOOL Unk7F1C5B08(TInputDevice *a_pDevice) __asm__("fn_7F1C5B08");
@@ -84,7 +92,10 @@ public:
     // before the index (lwzx base, index), unlike a plain array.
     T2Array<APlayerEntity *, 4> m_apPlayers; // 0x4
     T2Array<TINT, 4> m_aiControllers; // 0x14
-    TUINT8 m_aUnk24[0x2A0 - 0x24];
+    TUINT8 m_aUnk24[0x60 - 0x24];
+    // 0x60: per player, the slots around that player that enemies claim
+    // (AAIBehaviour::Unk7F1B79E8).
+    TUnk80195D14Slots m_aUnk60[4];
     T2Array<TINT, 4> m_aiUnk2A0;   // 0x2A0: which of the four slots Unk7F1C6A7C has given out
     TUnk80195D142B0 m_Unk2B0;      // 0x2B0
     TUINT8 m_aUnk2D8[0x2F0 - 0x2D8];

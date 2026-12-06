@@ -23,12 +23,12 @@ TUnk7F0958F0::~TUnk7F0958F0()
 {
 }
 
-TINT TUnk7F0958F0::Unk7F095A74(TVector4 *a_pOut, TINT a_iIndex, TINT a_iState, TFLOAT a_fValue)
+TINT TUnk7F0958F0::Unk7F095A74(TVector4 *a_pOut, TINT a_iIndex, void *a_pOwner, TFLOAT a_fValue)
 {
     Entry *pEntry = &m_aEntries[a_iIndex];
-    if (pEntry->m_fUnk10 <= 0.0f || a_iState == pEntry->m_iUnk14) {
+    if (pEntry->m_fUnk10 <= 0.0f || a_pOwner == pEntry->m_pOwner) {
         pEntry->m_fUnk10 = a_fValue;
-        pEntry->m_iUnk14 = a_iState;
+        pEntry->m_pOwner = a_pOwner;
         *a_pOut = pEntry->m_vUnk00;
         return a_iIndex;
     }
@@ -36,7 +36,7 @@ TINT TUnk7F0958F0::Unk7F095A74(TVector4 *a_pOut, TINT a_iIndex, TINT a_iState, T
         Entry &rEntry = m_aEntries[i];
         if (rEntry.m_fUnk10 <= 0.0f) {
             rEntry.m_fUnk10 = a_fValue;
-            rEntry.m_iUnk14 = a_iState;
+            rEntry.m_pOwner = a_pOwner;
             *a_pOut = rEntry.m_vUnk00;
             return i;
         }
@@ -59,7 +59,7 @@ void TUnk7F0958F0::Unk7F095B2C(TFLOAT a_fValue)
         pEntry->m_fUnk10 = fValue;
         if (fValue > 0.0f)
             continue;
-        pEntry->m_iUnk14 = 0;
+        pEntry->m_pOwner = TNULL;
     }
 }
 
@@ -73,13 +73,13 @@ TINT TUnk7F0958F0::Unk7F095B70()
     return iCount;
 }
 
-void TUnk7F0958F0::Unk7F095BAC(TINT a_iState)
+void TUnk7F0958F0::Unk7F095BAC(void *a_pOwner)
 {
     Entry *pEntry = m_aEntries;
     for (TINT i = 0; i < 4; i++, pEntry++) {
-        if (pEntry->m_iUnk14 != a_iState)
+        if (pEntry->m_pOwner != a_pOwner)
             continue;
-        pEntry->m_iUnk14 = 0;
+        pEntry->m_pOwner = TNULL;
         pEntry->m_fUnk10 = 0.0f;
     }
 }

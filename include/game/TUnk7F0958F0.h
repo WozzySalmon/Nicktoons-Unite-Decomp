@@ -10,21 +10,22 @@
 class TUnk7F0958F0 {
 public:
     struct Entry {
-        Entry() : m_vUnk00(TVector4::VEC_ZERO), m_fUnk10(0.0f), m_iUnk14(0) {}
+        Entry() : m_vUnk00(TVector4::VEC_ZERO), m_fUnk10(0.0f), m_pOwner(TNULL) {}
 
         TVector4 m_vUnk00;  // 0x00
         TFLOAT m_fUnk10;    // 0x10
-        TINT m_iUnk14;      // 0x14
+        void *m_pOwner;     // 0x14: the entity holding the slot (AAIBehaviour passes its owner)
         TUINT8 m_aUnk18[8]; // 0x18..0x1F
     }; // 0x20
 
     TUnk7F0958F0();
     virtual ~TUnk7F0958F0();
-    TINT Unk7F095A74(TVector4 *a_pOut, TINT a_iIndex, TINT a_iState, TFLOAT a_fValue);
+    TINT Unk7F095A74(TVector4 *a_pOut, TINT a_iIndex, void *a_pOwner, TFLOAT a_fValue);
     Entry *Unk7F095B20(TINT a_iIndex);
     void Unk7F095B2C(TFLOAT a_fValue);
     TINT Unk7F095B70();
-    void Unk7F095BAC(TINT a_iState);
+    // Frees every slot a_pOwner holds.
+    void Unk7F095BAC(void *a_pOwner);
 
     Entry m_aEntries[4]; // 0x00..0x7F
 };

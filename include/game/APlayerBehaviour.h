@@ -26,7 +26,7 @@ public:
     virtual void Unk7F1B9C00(TINT a_iUnk); // slot 11
     virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk); // slot 12
     virtual void Unk7F1B7760(); // slot 14
-    virtual TVector4 Unk7F1B79E8(TINT *a_piPlayer, TFLOAT *a_pfDistance); // slot 20
+    virtual TVector4 Unk7F1B79E8(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDistance); // slot 20
     virtual TINT Unk7F1B833C(ANTCharEntity *a_pEntity); // slot 27
     virtual TFLOAT Unk7F1B9C14(); // slot 29
     virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2); // slot 33

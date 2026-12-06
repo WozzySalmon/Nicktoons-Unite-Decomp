@@ -27,11 +27,8 @@
 
 extern const TFLOAT lbl_80195CC8;
 extern const TFLOAT lbl_80195CCC;
-extern const TINT lbl_801984F8[8];
+extern const TINT lbl_801984F8;
 TBOOL Unk7F07768C(TINT a_iId) __asm__("fn_7F07768C");
-TINT Unk7F095B70(TINT *a_piRecords) __asm__("Unk7F095B70__12TUnk7F0958F0");
-TINT Unk7F095A74(TINT *a_piRecords, TVector4 *a_pOut, TINT a_iRecord, void *a_pOwner, TFLOAT a_fRadius) __asm__("Unk7F095A74__12TUnk7F0958F0P8TVector4iif");
-void Unk7F095BAC(TINT *a_piRecords, void *a_pOwner) __asm__("Unk7F095BAC__12TUnk7F0958F0i");
 APlayerEntity *Unk7F1C68D4(TUnk80195D14 *a_pPlayers, TINT a_iUnk, TINT *a_piIndex, TINT a_iCandidate) __asm__("fn_7F1C68D4");
 TINT Unk7F1C7450(TUnk80195D14 *a_pPlayers, TINT a_iIndex, TFLOAT *a_pPosition) __asm__("fn_7F1C7450");
 TFLOAT Unk7F1B6EEC(TVector4 &a_rvDirection) __asm__("fn_7F1B6EEC");
@@ -128,50 +125,49 @@ TVector4 AAIBehaviour::Unk7F1B7858(TFLOAT a_fDeltaTime)
     return vOut;
 }
 
-TVector4 AAIBehaviour::Unk7F1B79E8(TINT *a_piPlayer, TFLOAT *a_pfDistance)
+TVector4 AAIBehaviour::Unk7F1B79E8(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDistance)
 {
     TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
-    TINT iCandidate = lbl_801984F8[0];
+    TINT iCandidate = lbl_801984F8;
     if (m_iUnkD4 != -1) {
-        iCandidate = Unk7F095B70(&pPlayers->m_aiControllers[0]);
+        iCandidate = pPlayers->m_aUnk60[m_iUnkD4].m_oSlots.Unk7F095B70();
         if (iCandidate <= 1)
             iCandidate = 0;
     }
     TINT iFound = 0;
     APlayerEntity *pPlayer = Unk7F1C68D4(pPlayers, 1, &iFound, iCandidate);
     if (pPlayer == TNULL) {
-        if (m_iUnkD4 <= 3)
-            pPlayer = pPlayers->GetPlayer(m_iUnkD4);
-        iFound = m_iUnkD4;
-        if (pPlayer != TNULL && ((ANTWorldEntity *)pPlayer)->Unk7F08469C() == 0)
-            pPlayer = Unk7F1C68D4(pPlayers, 1, &iFound, lbl_801984F8[0]);
+        TINT iLast = m_iUnkD4;
+        if (iLast <= 3)
+            pPlayer = pPlayers->m_apPlayers[iLast];
+        iFound = iLast;
+        if (!((ANTCharEntity *)pPlayer)->Unk7F080388())
+            pPlayer = Unk7F1C68D4(pPlayers, 1, &iFound, lbl_801984F8);
     }
     if (m_iUnkD4 != -1)
-        Unk7F095BAC(&pPlayers->m_aiControllers[m_iUnkD4], m_pUnk0C);
+        pPlayers->m_aUnk60[m_iUnkD4].m_oSlots.Unk7F095BAC(m_pUnk0C);
 
-    TINT iRange = 0;
     if (pPlayer != TNULL) {
-        iRange = Unk7F1C7450(pPlayers, iFound, &((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.x);
-        TVector4 vOut;
-        TFLOAT fRadius = ((lbl_80195CCC - lbl_80195CC8) * ARandom::ms_pSingleton->m_oRandom.GetFloat()) + lbl_80195CC8;
-        if (Unk7F095A74(&pPlayers->m_aiControllers[iFound], &vOut, iRange, m_pUnk0C, fRadius) != -1) {
+        TINT iRange = Unk7F1C7450(pPlayers, iFound, &((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.x);
+        TFLOAT fRadius = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(lbl_80195CC8, lbl_80195CCC);
+        TVector4 vDir;
+        if (pPlayers->m_aUnk60[iFound].m_oSlots.Unk7F095A74(&vDir, iRange, m_pUnk0C, fRadius) != -1) {
             m_iUnkD4 = iFound;
-            TINT iPlayer = (iFound <= 3) ? pPlayers->m_aiControllers[iFound] : 0;
-            if (a_piPlayer != TNULL)
-                *a_piPlayer = iPlayer;
+            if (a_ppPlayer != TNULL)
+                *a_ppPlayer = pPlayers->GetPlayer(iFound);
             TMatrix44 oMatrix = ((ANTWorldEntity *)pPlayer)->Unk7F083F24();
-            TVector4 vDir;
             TMatrix44::RotateVector(vDir, oMatrix, vDir);
-            // The original calls Normalise and stores the length its square
-            // root left in f1; NormaliseMag returns the same value.
-            if (a_pfDistance != TNULL)
-                *a_pfDistance = vDir.NormaliseMag();
-            TFLOAT fDistance = m_pUnk24.IsEmpty() == 0 ? Unk7F1B9C44() : Unk7F1B9C50();
-            return ((ANTWorldEntity *)pPlayer)->m_vTranslation + vDir * fDistance;
+            if (a_pfDistance != TNULL) {
+                vDir.Normalise();
+                vDir.Multiply(*a_pfDistance);
+                return ((ANTWorldEntity *)pPlayer)->m_vTranslation + vDir;
+            }
+            return ((ANTWorldEntity *)pPlayer)->m_vTranslation
+                + vDir * (m_pUnk24.IsEmpty() == 0 ? Unk7F1B9C44() : Unk7F1B9C50());
         }
     }
-    if (a_piPlayer != TNULL)
-        *a_piPlayer = 0;
+    if (a_ppPlayer != TNULL)
+        *a_ppPlayer = TNULL;
     m_iUnkD4 = -1;
     return ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
 }

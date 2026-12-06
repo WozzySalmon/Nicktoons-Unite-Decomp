@@ -10,6 +10,7 @@
 
 class ANTWorldEntity;
 class ANTCharEntity;
+class APlayerEntity;
 
 // A node of the enemy list at 0x24 of an AAIBehaviour, as in OpenToshi's
 // AAIBehaviour::Enemy. Its entity is at 0x8, and the pool item is 0x18 bytes.
@@ -79,7 +80,7 @@ public:
     // Returns a point near a player in the hidden result (r3). Writes the
     // player index and the distance through the two pointers when they
     // are set (APlayerSchedule passes 0 or a float preset to 1.0f).
-    virtual TVector4 Unk7F1B79E8(TINT *a_piPlayer, TFLOAT *a_pfDistance); // slot 20
+    virtual TVector4 Unk7F1B79E8(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDistance); // slot 20
     // fn_7F1B9338 returns the pointer at 0xC4->0x8; APlanktonSchedule's
     // fn_7F10A914 passes it to the behaviour's slot 49.
     virtual void *Unk7F1B9338(); // slot 21

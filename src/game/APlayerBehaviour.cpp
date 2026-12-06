@@ -663,7 +663,7 @@ TINT APlayerBehaviour::Unk7F0B1CB0()
     return 0;
 }
 
-TVector4 APlayerBehaviour::Unk7F1B79E8(TINT *a_piPlayer, TFLOAT *a_pfDistance)
+TVector4 APlayerBehaviour::Unk7F1B79E8(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDistance)
 {
     APlayerEntity *pBest = TNULL;
     TINT iBest = s_iAPlayerBehaviourNoHealth;
