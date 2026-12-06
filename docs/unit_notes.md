@@ -16001,3 +16001,8 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   detaches them and adds bar, background and text to the GUI root.
 - `game/Unk7F016E88.cpp` fn_7F016F84: the two pictures are enabled through
   slot 16 (SetEnabled), not slot 17.
+
+### AIceCube: attach and crystal placement match (26/32)
+- Both `Unk7F1FC59C` and `Unk7F1FC928` call `ANTWorldEntity` slot 52 (`Unk7F0846BC`, vtable 0x1A0), not slot 48.
+- `Unk7F1FC928` verifies: the radius is `!(x <= z) ? x : z`; each found character entity is raised by `m_vUnk240.y` (not `.w`) unless its height is already above `-m_vUnk240.y`.
+- `Unk7F1FC59C` verifies: no inner blocks; the colour vector is `m_vUnk220 * 0.001f` stored in `m_oUnkD0.m_vUnk10`, then reused through `oColour.Set(x, z, y, 1.0f)` (the original swaps y and z; `Set` writes w through the pointer), halved and passed to `Unk7F082B04`. The earlier extra `Unk7F0847A8` call into `m_vUnk10` was not in the original.

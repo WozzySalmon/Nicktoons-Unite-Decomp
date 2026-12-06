@@ -221,25 +221,22 @@ void AIceCube::Unk7F1FC59C(ANTWorldEntity *a_pEntity)
     m_pUnk210 = a_pEntity;
     m_iUnk230 = 0;
 
-    {
-        TVector4 oPosition(a_pEntity->m_vTranslation);
-        a_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x11, &oPosition);
-        TMatrix44 oTransform = a_pEntity->Unk7F083F24();
-        Unk7F083FF4(oTransform);
-    }
+    TVector4 oPosition(a_pEntity->m_vTranslation);
+    a_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x11, &oPosition);
+    Unk7F083FF4(a_pEntity->Unk7F083F24());
 
-    m_pUnk20->m_iUnk38 = a_pEntity->Unk7F08469C() ? 0x80 : -1;
-    {
-        a_pEntity->Unk7F083758(m_vUnk220);
-        m_oUnkD0.m_vUnk10 = m_vUnk220 * 0.001f;
-        m_oUnkD0.m_vUnk10 = a_pEntity->Unk7F0847A8();
+    if (a_pEntity->Unk7F0846BC())
+        m_pUnk20->m_iUnk38 = 0x80;
+    else
+        m_pUnk20->m_iUnk38 = -1;
 
-        TVector4 oColour = m_vUnk220;
-        oColour.w = 1.0f;
-        oColour.Multiply(0.5f);
-        Unk7F082B04(oColour);
-        m_vUnk240 = oColour;
-    }
+    a_pEntity->Unk7F083758(m_vUnk220);
+    TVector4 oColour = m_vUnk220 * 0.001f;
+    m_oUnkD0.m_vUnk10 = oColour;
+    oColour.Set(m_vUnk220.x, m_vUnk220.z, m_vUnk220.y, 1.0f);
+    oColour.Multiply(0.5f);
+    Unk7F082B04(oColour);
+    m_vUnk240 = oColour;
 
     Unk7F1FC928();
     Unk7F08461C(1);
@@ -249,19 +246,15 @@ void AIceCube::Unk7F1FC59C(ANTWorldEntity *a_pEntity)
     m_oUnk188.Unk7F1E5038();
     m_oUnk1CC.Unk7F1E5038();
 
-    {
-        TMatrix44 oTransform = m_pUnk210->Unk7F083F24();
-        m_pUnk238->Unk7F05BBDC(oTransform);
-    }
+    m_pUnk238->Unk7F05BBDC(m_pUnk210->Unk7F083F24());
     m_pUnk238->m_vUnk20.Set(0.1f, 0.1f, 0.1f, 1.0f);
     m_pUnk238->Unk7F05C5A0(1.0f);
-    m_pUnk238->Unk7F05C010(m_pUnk210->Unk7F08471C() ? 1 : 0);
+    if (m_pUnk210->Unk7F08471C())
+        m_pUnk238->Unk7F05C010(1);
+    else
+        m_pUnk238->Unk7F05C010(0);
 
-    {
-        TVector4 oPosition = a_pEntity->Unk7F0847A8();
-        TUnk7F21D4E8 *pParticles = TUnk7F21D4E8::ms_pSingleton;
-        pParticles->Unk7F21D4E8(lbl_80197094, oPosition, TVector4::VEC_NEGY, TTRUE);
-    }
+    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197094, a_pEntity->Unk7F0847A8(), TVector4::VEC_NEGY, TTRUE);
 }
 
 void AIceCube::Unk7F1FC89C()
@@ -278,25 +271,25 @@ void AIceCube::Unk7F1FC89C()
 
 void AIceCube::Unk7F1FC928()
 {
-    if (m_pUnk210->Unk7F08469C())
+    if (m_pUnk210->Unk7F0846BC())
         return;
 
-    TFLOAT fRadius = m_pUnk210->Unk7F084640()->x >= m_pUnk210->Unk7F084640()->z
+    TFLOAT fRadius = !(m_pUnk210->Unk7F084640()->x <= m_pUnk210->Unk7F084640()->z)
                         ? m_pUnk210->Unk7F084640()->x
                         : m_pUnk210->Unk7F084640()->z;
     TUINT32 uiCount;
     AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
         &m_vTranslation, &uiCount, TNULL, 0, 0x1F4, 0, fRadius);
 
-    AEntityHashResult *pFound = apFound;
-    for (TUINT32 i = 0; i < uiCount; i++, pFound++) {
-        ANTWorldEntity *pEntity = pFound->m_pEntity;
-        if (pEntity->GetClass()->IsA(&ANTCharEntity::ms_oClass)
-            && (pEntity->Unk7F0846AC() || pEntity->Unk7F0846BC())) {
-            TVector4 oPosition(pEntity->m_vTranslation);
-            if (!(oPosition.w < -m_vUnk240.y))
-                oPosition.w -= m_vUnk240.y;
-            pEntity->Unk7F084118(oPosition);
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        if (apFound[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
+            ANTWorldEntity *pEntity = apFound[i].m_pEntity;
+            if (pEntity->Unk7F0846AC() || pEntity->Unk7F0846BC()) {
+                TVector4 oPosition(pEntity->m_vTranslation);
+                if (!(oPosition.y <= -m_vUnk240.y))
+                    oPosition.y -= m_vUnk240.y;
+                pEntity->Unk7F084118(oPosition);
+            }
         }
     }
 }
