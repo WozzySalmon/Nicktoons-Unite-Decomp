@@ -166,22 +166,8 @@ TVector4 AAIBehaviour::Unk7F1B79E8(TINT *a_piPlayer, TFLOAT *a_pfDistance)
             // root left in f1; NormaliseMag returns the same value.
             if (a_pfDistance != TNULL)
                 *a_pfDistance = vDir.NormaliseMag();
-            TVector4 vResult;
-            {
-                TVector4 vOffset;
-                if (m_pUnk24.IsEmpty() == 0) {
-                    Unk7F1B7DA0();
-                } else {
-                    void *pTarget = Unk7F1B9338();
-                    if (pTarget != TNULL)
-                        vOffset = ((ANTWorldEntity *)pTarget)->m_vTranslation;
-                    else
-                        vOffset = TVector4::VEC_ZERO;
-                }
-                vDir.Multiply(vOffset);
-                vResult = ((ANTWorldEntity *)pPlayer)->m_vTranslation + vDir;
-            }
-            return vResult;
+            TFLOAT fDistance = m_pUnk24.IsEmpty() == 0 ? Unk7F1B9C44() : Unk7F1B9C50();
+            return ((ANTWorldEntity *)pPlayer)->m_vTranslation + vDir * fDistance;
         }
     }
     if (a_piPlayer != TNULL)
@@ -190,26 +176,24 @@ TVector4 AAIBehaviour::Unk7F1B79E8(TINT *a_piPlayer, TFLOAT *a_pfDistance)
     return ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
 }
 
-void AAIBehaviour::Unk7F1B7DA0()
+TBOOL AAIBehaviour::Unk7F1B7DA0(TVector4 *a_pOut)
 {
-    TVector4 vOut;
+    TVector4 vOffset;
     if (m_pUnk24.IsEmpty() != 0)
-        return;
-    if (Unk7F1B7F84(&vOut) == 0)
-        return;
+        return TFALSE;
+    ANTWorldEntity *pTarget = (ANTWorldEntity *)Unk7F1B9338();
+    if (pTarget == TNULL)
+        return TFALSE;
     TFLOAT fMin, fMax;
-    this->Unk7F1B7F64(&fMin, &fMax);
-    TFLOAT fDist = ((fMax - fMin) * 0.15f) + fMin;
-    TVector4 vForward = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
-    TVector4 vPos;
-    ((ANTWorldEntity *)m_pUnk0C)->Unk7F0840F0(vPos);
-    vForward.NormaliseXZ();
-    vForward.Multiply(fDist);
-    TFLOAT fRandom = ARandom::ms_pSingleton->m_oRandom.GetFloat();
-    vForward.RotateY((lbl_801984C8 * 2.0f * fRandom) - lbl_801984C8);
-    vOut.x -= vForward.x;
-    vOut.y -= vForward.y;
-    vOut.z -= vForward.z;
+    Unk7F1B7F64(&fMin, &fMax);
+    TFLOAT fDistance = (fMax - fMin) * 0.15f + fMin;
+    vOffset = pTarget->Unk7F084050();
+    pTarget->Unk7F0840F0(*a_pOut);
+    vOffset.NormaliseXZ();
+    vOffset.Multiply(fDistance);
+    vOffset.RotateY(ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(-lbl_801984C8, lbl_801984C8));
+    *a_pOut -= vOffset;
+    return TTRUE;
 }
 
 void AAIBehaviour::Unk7F1B8028()

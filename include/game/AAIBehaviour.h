@@ -86,7 +86,9 @@ public:
     // fn_7F1B9280 returns the list node it found in r3, and its override
     // fn_7F0AEBDC returns the same node (ADannyBehaviour).
     virtual T2GenericDList::Node *Unk7F1B9280(); // slot 22
-    virtual void Unk7F1B7DA0(); // slot 23
+    // Slot 23: a point beside the target, a random turn off its facing;
+    // false without a target.
+    virtual TBOOL Unk7F1B7DA0(TVector4 *a_pOut); // slot 23
     virtual void Unk7F1B97F0(TVector4 *a_pUnk); // slot 24
     // ATimmyBehaviour's slot-25 override gives this slot's arguments and
     // return value; fn_7F1B7F64 itself stores through r4 and r5 and returns 1.
