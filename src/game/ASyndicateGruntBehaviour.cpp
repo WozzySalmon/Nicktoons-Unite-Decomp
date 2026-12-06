@@ -48,16 +48,14 @@ void ASyndicateGruntBehaviour::DeinitialiseClass()
 
 void ASyndicateGruntBehaviour::Unk7F1B7760()
 {
-    ANTWorldEntity *pEntity;
     if (m_fUnk18 > 0.0f)
         return;
-    pEntity = (ANTWorldEntity *)m_pUnk0C;
-    if (pEntity->Unk7F084608() == 0) {
+    if (((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk15() == 0) {
         Unk7F0CBF30();
         m_fUnk18 = 0.2f;
         return;
     }
-    if (pEntity->Unk7F084624() == 0x83)
+    if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() == 0x83)
         return;
     if (static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk40C == 1) {
         Unk7F0CB4E8();
@@ -66,7 +64,7 @@ void ASyndicateGruntBehaviour::Unk7F1B7760()
 
     TINT iSchedule = -1;
     Unk7F1B8028();
-    if (Unk7F1B9338() != 0 && m_pUnkC4 && m_pUnkC4->m_fUnk0C == 0.0f) {
+    if (Unk7F1B9338() != 0 && IsUnkC4AtZero()) {
         TINT iResult = Unk7F0CBE38(Unk7F0C3568());
         if (Unk7F0CBCB0((ANTCharEntity *)Unk7F1B9338()) == 0) {
             switch (iResult) {
@@ -80,9 +78,9 @@ void ASyndicateGruntBehaviour::Unk7F1B7760()
             }
         }
         if (iSchedule == -1) {
-            iSchedule = 0xE;
-            if (!Unk7F0C1960(1.0f, TNULL))
-                iSchedule = 0xD;
+            iSchedule = 0xD;
+            if (Unk7F0C1960(1.0f, TNULL))
+                iSchedule = 0xE;
         }
     } else {
         iSchedule = 0xF;
@@ -90,7 +88,7 @@ void ASyndicateGruntBehaviour::Unk7F1B7760()
             iSchedule = 1;
     }
 
-    pEntity->FindComponent<ASyndicateGruntSchedule>()->Unk7F1C1548(iSchedule);
+    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ASyndicateGruntSchedule>()->Unk7F1C1548(iSchedule);
 }
 
 void ASyndicateGruntBehaviour::Unk7F0CB4E8()
@@ -160,9 +158,8 @@ TBOOL ASyndicateGruntBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
 
 TINT ASyndicateGruntBehaviour::Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
-    ASyndicateGrunt *pGrunt = static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pUnk0C - 0x10));
-    pGrunt->Unk7F0C9E34();
-    static_cast<AEnemy *>(pGrunt)->Unk7F0BE9C8(a_iUnk1, a_iUnk2, a_iUnk3, 0);
+    static_cast<ASyndicateGrunt *>(GetEnemy())->Unk7F0C9E34();
+    GetEnemy()->Unk7F0BE9C8(a_iUnk1, a_iUnk2, a_iUnk3, 0);
     return 0;
 }
 
@@ -179,20 +176,14 @@ TINT ASyndicateGruntBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iU
 
 TBOOL ASyndicateGruntBehaviour::Unk67(TVector4 *a_pOut, TINT a_iUnk)
 {
-    ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
     ANTWorldEntity *pTarget = (ANTCharEntity *)Unk7F1B9338();
     if (pTarget == TNULL)
         return 0;
-
-    TVector4 oDelta(pEntity->m_vTranslation.x - pTarget->m_vTranslation.x,
-                    pEntity->m_vTranslation.y - pTarget->m_vTranslation.y,
-                    pEntity->m_vTranslation.z - pTarget->m_vTranslation.z,
-                    pEntity->m_vTranslation.w);
-    *a_pOut = oDelta;
+    *a_pOut = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation - pTarget->m_vTranslation;
     a_pOut->y = 0.0f;
     a_pOut->NormaliseXZ();
     a_pOut->Multiply(g_pUnk80195B7C->m_pUnk10->m_fUnk8);
-    a_pOut->Add(pEntity->m_vTranslation);
+    a_pOut->Add(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation);
     return 1;
 }
 
@@ -211,20 +202,16 @@ void ASyndicateGruntBehaviour::Unk7F1B9C64(TUnk7F0AEBDCNode *a_pNode)
 
 TUnk7F0AEBDCNode *ASyndicateGruntBehaviour::Unk7F1B9C6C()
 {
-    T2DList<TUnk7F0AEBDCNode>::Iterator it = m_pUnk24.Begin();
-    T2DList<TUnk7F0AEBDCNode>::Iterator end = m_pUnk24.End();
-    while (it != end) {
-        TUnk7F0AEBDCNode *pNode = (TUnk7F0AEBDCNode *)it.m_pNode;
-        if (g_oUnk80128060.Unk7F1C2A14(pNode->m_pUnk08) == 1) {
+    for (T2DList<TUnk7F0AEBDCNode>::Iterator it = m_pUnk24.Begin(); it != m_pUnk24.End(); it++) {
+        if (g_oUnk80128060.Unk7F1C2A14(it->m_pUnk08) == 1) {
             TFLOAT fDistance = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation,
-                                                    pNode->m_pUnk08->m_vTranslation);
-            if (g_oUnk80128060.Unk7F1C2AA4(pNode->m_pUnk08) <= 3) {
+                                                    it->m_pUnk08->m_vTranslation);
+            if (g_oUnk80128060.Unk7F1C2AA4(it->m_pUnk08) <= 3) {
                 TFLOAT fRadius = g_pUnk80195B7C->m_pUnk4->m_fUnk0;
-                if (fDistance < fRadius * fRadius)
-                    return pNode;
+                if (!(fDistance >= fRadius * fRadius))
+                    return it;
             }
         }
-        ++it;
     }
     return AEnemyBehaviour::Unk7F1B9C6C();
 }
@@ -296,40 +283,49 @@ TINT ASyndicateGruntBehaviour::Unk7F0CBE38(TFLOAT a_fDistance)
     }
     if (!(a_fDistance >= 0.0f))
         return -1;
-    TINT iResult = (a_fDistance > fInner * fInner) ? 6 :
-        ((a_fDistance < fOuter * fOuter ||
-          ARandom::GetSingleton()->m_oRandom.GetInt(0x64) <= 0x3B) ? 7 : 6);
+    TINT iResult;
+    if (!(a_fDistance > fInner * fInner)) {
+        if (!(a_fDistance < fOuter * fOuter)) {
+            iResult = 6;
+            if (ARandom::GetSingleton()->m_oRandom.GetInt(0x64) <= 0x3B)
+                iResult = 7;
+        } else {
+            iResult = 7;
+        }
+    } else {
+        iResult = 6;
+    }
     ((ANTCharEntity *)m_pUnk0C)->Unk7F0803DC(iResult);
     return iResult;
 }
 
+extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+
 void ASyndicateGruntBehaviour::Unk7F0CBF30()
 {
-    ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
-    TUnk7F074AB4 *pMotor = pEntity->m_oComponents.m_pMotor;
-    if (pMotor->Unk15() == 0)
+    TUnk7F074AB4 *pMotor = ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor;
+    if (pMotor->Unk15())
         return;
 
-    TVector4 oNormal;
-    pMotor->Unk17(oNormal);
-    if (pMotor->Unk31() <= 0.0f)
-        return;
-    if (!(oNormal.x == 0.0f && oNormal.y == 0.0f && oNormal.z == 0.0f))
+    TVector4 oVelocity;
+    pMotor->Unk17(oVelocity);
+    if (pMotor->Unk31() > 0.0f || oVelocity.y >= 0.0f || oVelocity.x != 0.0f || oVelocity.z != 0.0f)
         return;
 
-    TVector4 oDir = pEntity->Unk7F084050();
-    for (TINT i = 0; i < 4; i++) {
+    TVector4 oDir = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
+    TINT iNumTries = 4;
+    TFLOAT fTime = 0.5f;
+    for (TINT i = 0; i < iNumTries; i++) {
         oDir.NormaliseXZ();
         TFLOAT fDistance = 1.0f;
+        ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
         if (TUnk801958E8::ms_pSingleton->Unk7F063D0C(pEntity->m_vTranslation, oDir, fDistance,
                                                      pEntity->m_pUnk20, TNULL, 0, -0xB1, 0x27) == 0) {
             pMotor->Unk25(oDir);
-            TVector4 oScaled;
-            oScaled.Multiply(oDir, fDistance / 0.5f);
-            pMotor->Unk7F0BB154(oScaled, 0.5f, -15.0f);
+            pMotor->Unk7F0BB154(oDir * (fDistance / fTime), fTime, -15.0f);
             return;
         }
-        oDir.RotateY(6.2831853f / (TFLOAT)(i + 4));
+        oDir.RotateY(lbl_801984D0 / iNumTries);
     }
 }
 
