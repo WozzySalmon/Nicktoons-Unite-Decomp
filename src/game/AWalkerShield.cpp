@@ -157,9 +157,6 @@ AWalkerShield::AWalkerShield()
       m_fUnk158(0.0f), m_oModel15C(TNULL), m_oValue160(0.33f, 0.0f),
       m_fUnk174(0.0f), m_oModel178(TNULL), m_fUnk1AC(0.0f), m_iSound1B0(-1)
 {
-    for (TINT i = 0; i < 3; i++)
-        m_aObjects17C[i].Initialise();
-
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         oModel->Unk7F05C808();
@@ -213,15 +210,8 @@ AWalkerShield::~AWalkerShield()
         TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
         oSet->Unk7F023B6C(m_pAnimation154);
     }
-    if (m_pAnimation154) {
+    if (m_pAnimation154)
         delete m_pAnimation154;
-        m_pAnimation154 = TNULL;
-    }
-    for (TINT i = 2; i >= 0; i--)
-        m_aObjects17C[i].Unk7F1F8128(0);
-    m_oModel178 = TNULL;
-    m_oModel15C = TNULL;
-    this->ANTWorldEntityAnimated::~ANTWorldEntityAnimated();
 }
 
 void AWalkerShield::BuildAnimation()

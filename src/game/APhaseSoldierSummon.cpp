@@ -49,17 +49,17 @@ APhaseSoldierSummon::APhaseSoldierSummon(ANTWorldEntity *a_pOwner)
 
 APhaseSoldierSummon::~APhaseSoldierSummon()
 {
-    AModelInstance *pModel = m_refUnk15C.Get();
-    m_refUnk15C = TNULL;
-    TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+    if (m_refUnk15C) {
+        AModelInstance *pModel = m_refUnk15C.Get();
+        m_refUnk15C = TNULL;
+        TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel);
+    }
     {
         TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
         oSet->Unk7F023B6C(m_pUnk160);
     }
     if (m_pUnk160)
-        m_pUnk160->~TUnk7F022F6C();
-    m_refUnk15C = TNULL;
-    this->ANTWorldEntityAnimated::~ANTWorldEntityAnimated();
+        delete m_pUnk160;
 }
 
 void APhaseSoldierSummon::Unk7F1E75A8()

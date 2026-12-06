@@ -15564,3 +15564,17 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   initializer list, and the body order (found by a statement-order hill
   climb) is close to OpenToshi's: counts, materials, mesh limits, flags,
   render state, material, colour, the two vectors, the transform.
+
+### Destructors that ran member and base destructors twice
+- APhaseSoldierSummon and AWalkerShield ended their destructors with
+  `this->ANTWorldEntityAnimated::~ANTWorldEntityAnimated()` and by-hand member
+  cleanup, so the compiled code ran both twice. With natural bodies both
+  match: release the model only if set, release the animation through a
+  temporary `TRef<ANamedAnimationSet>`, `if (p) delete p;` (AWalkerShield does
+  not null its pointer afterwards), and let the members and base clean up.
+- `fn_7F1F8024`/`fn_7F1F8128` (Unk7F1F8024, a Matching unit) are
+  TUnk7F1F8024's constructor and destructor (the constructor returns `this`
+  and runs for each of AWalkerShield's three elements; the destructor frees
+  on `flag & 1`). Renamed `__12TUnk7F1F8024`/`_._12TUnk7F1F8024`; its model
+  is a `TRef<AModelInstance>` (the unit had viewed a plain pointer as a TRef),
+  and AWalkerShield no longer constructs/destroys the array by hand.

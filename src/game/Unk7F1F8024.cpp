@@ -15,38 +15,27 @@ extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 // Three colour words the constructor stores each time it runs.
 extern TUINT32 lbl_800B82A8[3] __asm__("lbl_800B82A8");
 
-// The class keeps the model in a plain pointer (AWalkerShield destroys the
-// objects by hand), so the counted-pointer code works on it through a view.
-static inline TRef<AModelInstance> &ModelRef(AModelInstance **a_ppModel)
+TUnk7F1F8024::TUnk7F1F8024()
+    : m_pModel(TNULL)
 {
-    return *reinterpret_cast<TRef<AModelInstance> *>(a_ppModel);
-}
-
-TUnk7F1F8024 *TUnk7F1F8024::Initialise()
-{
-    m_pModel = TNULL;
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
         TString8 oName("fx_walkershieldflame", 0);
-        ModelRef(&m_pModel) = pManager->Unk7F05F25C(oName);
+        m_pModel = pManager->Unk7F05F25C(oName);
     }
     m_pModel->Unk7F05C808();
     lbl_800B82A8[0] = 0xFF0000FF;
     lbl_800B82A8[1] = 0x00FF00FF;
     lbl_800B82A8[2] = 0x0000FFFF;
-    return this;
 }
 
-void TUnk7F1F8024::Unk7F1F8128(TINT a_iUnk)
+TUnk7F1F8024::~TUnk7F1F8024()
 {
     AModelInstance *pModel = m_pModel;
     if (pModel) {
-        ModelRef(&m_pModel) = TNULL;
+        m_pModel = TNULL;
         lbl_801958A0->Unk7F05F410(pModel);
     }
-    ModelRef(&m_pModel) = TNULL;
-    if (a_iUnk & 1)
-        TFree(this);
 }
 
 void TUnk7F1F8024::Set(TINT a_iIndex, TFLOAT a_fValue)
