@@ -41,10 +41,16 @@ public:
     TBOOL IsNearEndGoal(TFLOAT a_fDistance);
     TBOOL FaceDirection(const TVector4 &a_rvFacing);
     TBOOL DestinationValid(const TVector4 &a_rvGoal, TVector4 *a_pOutNodePosition);
-    TBOOL BuildPathLocal(BuildPathState &a_rState, AAINode *a_pGoalNode,
-                         void *a_pUnk, const TVector4 *a_pFacing, TFLOAT a_fRadius);
-    TBOOL BuildPathNetwork(BuildPathState &a_rState, AAINode *a_pStartNode,
-                           AAINode *a_pGoalNode, const TVector4 *a_pFacing);
+    // Both take the goal as a network node (APlayerSchedule passes TNULL for
+    // a_pUnk and a_pFacing and 0.01 for a_fRadius); the start is the
+    // entity's position (BuildPathLocal) or a node. a_pUnk is never read,
+    // nor is BuildPathNetwork's radius. BuildPathLocal saves f1 before r6,
+    // so the radius comes before the facing; BuildPathNetwork is given the
+    // same order.
+    TBOOL BuildPathLocal(AAINode *a_pGoalNode, void *a_pUnk, TFLOAT a_fRadius,
+                         const TVector4 *a_pFacing);
+    TBOOL BuildPathNetwork(AAINode *a_pStartNode, AAINode *a_pGoalNode, void *a_pUnk,
+                           TFLOAT a_fRadius, const TVector4 *a_pFacing);
     TBOOL Unk7F1BD1FC(const TVector4 &a_rvGoal, void *a_pUnk,
                       const TVector4 *a_pFacing, TFLOAT a_fDeltaTime);
 

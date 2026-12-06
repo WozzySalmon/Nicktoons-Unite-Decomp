@@ -11,6 +11,9 @@
 
 // Shared pathfinding epsilon used by CheckProgress.
 extern TFLOAT lbl_80195CE8 __asm__("lbl_80195CE8");
+// The local search's range, squared (.sdata2, defined at the end of the
+// file so that it is loaded rather than folded).
+extern const TFLOAT lbl_801981C8;
 
 
 TDEFINE_CLASS(AAINavigator, ANavigatingComponent, 0x10000, 16);
@@ -279,19 +282,17 @@ void AAINavigator::SetGoalWaypoint(AAIWaypoint *a_pWaypoint, const TVector4 *a_p
     }
 }
 
-TBOOL AAINavigator::BuildPathNetwork(BuildPathState &a_rState,
-                                     AAINode *a_pStartNode,
-                                     AAINode *a_pGoalNode,
-                                     const TVector4 *a_pFacing)
+TBOOL AAINavigator::BuildPathNetwork(AAINode *a_pStartNode, AAINode *a_pGoalNode, void *a_pUnk,
+                                     TFLOAT a_fRadius, const TVector4 *a_pFacing)
 {
-    if (m_fUnkE4 < 0.1f)
+    if (m_fUnkE4 <= 0.1f)
         return TTRUE;
 
     m_fUnkE4 = 0.0f;
     Unk7F1BCC7C(TFALSE);
     ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_pUnk0C);
     if (pEntity->m_oUnk84.IsSet(1)) {
-        pEntity->m_oComponents.m_pMotor->Unk18(a_pStartNode->m_vPosition);
+        pEntity->Unk7F084118(a_pStartNode->m_vPosition);
         if (m_pPathFinder->PathFindNetwork(a_pStartNode, a_pGoalNode, m_pPath) == 1) {
             SetGoalWaypoint(m_pPath->m_Path.Begin(), a_pFacing);
             m_eState = STATE_Moving;
@@ -302,22 +303,19 @@ TBOOL AAINavigator::BuildPathNetwork(BuildPathState &a_rState,
     return TTRUE;
 }
 
-TBOOL AAINavigator::BuildPathLocal(BuildPathState &a_rState,
-                                   AAINode *a_pGoalNode, void *a_pUnk,
-                                   const TVector4 *a_pFacing, TFLOAT a_fRadius)
+TBOOL AAINavigator::BuildPathLocal(AAINode *a_pGoalNode, void *a_pUnk, TFLOAT a_fRadius,
+                                   const TVector4 *a_pFacing)
 {
-    if (m_fUnkE4 < 0.1f)
+    if (m_fUnkE4 <= 0.1f)
         return TTRUE;
 
     m_fUnkE4 = 0.0f;
     Unk7F1BCC7C(TFALSE);
-    ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_pUnk0C);
-    pEntity->Unk7F0840F0(a_rState.m_vStart);
+    TVector4 vStart;
+    static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F0840F0(vStart);
     TINT eResult;
-    if (TVector4::DistanceSq(a_pGoalNode->m_vPosition, a_rState.m_vStart) <= 16.0f) {
-        eResult = m_pPathFinder->PathFindLocal(a_rState.m_vStart,
-                                               a_pGoalNode->m_vPosition,
-                                               m_pPath, a_fRadius);
+    if (!(TVector4::DistanceSq(a_pGoalNode->m_vPosition, vStart) > lbl_801981C8)) {
+        eResult = m_pPathFinder->PathFindLocal(vStart, a_pGoalNode->m_vPosition, m_pPath, a_fRadius);
         if (eResult == 1) {
             SetGoalWaypoint(m_pPath->m_Path.Begin(), a_pFacing);
             m_eState = STATE_Moving;
@@ -330,8 +328,9 @@ TBOOL AAINavigator::BuildPathLocal(BuildPathState &a_rState,
             return TFALSE;
         }
     }
-    if (pEntity->m_oUnk84.IsSet(1)) {
-        eResult = m_pPathFinder->PathFindNetwork(a_rState.m_vStart, a_pGoalNode, m_pPath);
+    if (static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oUnk84.IsSet(1)) {
+        static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F0840F0(vStart);
+        eResult = m_pPathFinder->PathFindNetwork(vStart, a_pGoalNode, m_pPath);
         if (eResult == 1) {
             SetGoalWaypoint(m_pPath->m_Path.Begin(), a_pFacing);
             m_eState = STATE_Moving;
@@ -466,8 +465,10 @@ TBOOL AAINavigator::GetEndGoal(TVector4 &a_rvOutGoal)
 // Explicit copies of the path-list templates used above.
 template T2DList<AAIWaypoint>::Iterator::Iterator(
     const T2DList<AAIWaypoint> *, AAIWaypoint *);
-template T2DList<AAIWaypoint>::Iterator::Iterator(const T2DList<AAIWaypoint> *);
+template T2DList<AAIWaypoint>::Iterator T2DList<AAIWaypoint>::Begin() const;
 template AAIWaypoint *T2DList<AAIWaypoint>::Back() const;
 template T2DList<AAIWaypoint>::Iterator T2DList<AAIWaypoint>::InsertBefore(
     const T2DList<AAIWaypoint>::Iterator &, AAIWaypoint *);
 template TUINT T2DList<AAIWaypoint>::Size() const;
+
+const TFLOAT lbl_801981C8 = 16.0f;

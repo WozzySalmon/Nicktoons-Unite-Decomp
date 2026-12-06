@@ -14965,3 +14965,19 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     bodies are the same (`lwz r0,0(r4); mr r9,r3; stw r0,0(r9)`), but every
     call has a `crclr`, which ProDG gives a by-value return and never a
     constructor call. Renamed to `Begin__Ct7T2DList1Z11AAIWaypoint`.
+- **AAINavigator::BuildPathNetwork / BuildPathLocal** (verified): neither
+  takes a `BuildPathState &`. Network is `(AAINode *start, AAINode *goal,
+  void *unk, TFLOAT radius, const TVector4 *facing)` (r4, r5, r6 unused, f1
+  unused, r7), Local is `(AAINode *goal, void *unk, TFLOAT radius, const
+  TVector4 *facing)` with the start a local TVector4 filled by
+  `ANTWorldEntity::Unk7F0840F0`. Local copies f1 before r6, which puts the
+  radius before the facing. Symbols renamed to the new manglings;
+  APlayerSchedule's calls pass `0.01f` (its f1) and TNULLs.
+  - Network moves the entity to the start node through ANTWorldEntity slot
+    14 (`Unk7F084118`), not the motor.
+  - Local's `DistanceSq(...) > 16` reads `lbl_801981C8` from `.sdata2`: an
+    `extern const TFLOAT` defined at the end of the file. The skip is
+    `if (!(d > lbl_801981C8))` (`bgt`). The entity is reloaded from
+    `m_pUnk0C` each time (no local), and the network branch fills the start
+    again before PathFindNetwork. Both early-out tests are `m_fUnkE4 <= 0.1f`
+    (`cror un,eq,lt`).

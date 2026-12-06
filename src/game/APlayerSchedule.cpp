@@ -277,7 +277,7 @@ TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
         AAINode *pWanted = pRecord->m_pNodeA;
         if (m_pUnk40 == pWanted)
             pWanted = pRecord->m_pNodeB;
-        if ((static_cast<AAINavigator *>(m_pUnk24))->BuildPathNetwork(*(AAINavigator::BuildPathState *)m_pUnk40, (AAINode *)pWanted, TNULL, TNULL) != 0) {
+        if ((static_cast<AAINavigator *>(m_pUnk24))->BuildPathNetwork(m_pUnk40, pWanted, TNULL, 0.01f, TNULL) != 0) {
             m_pUnk40 = TNULL;
             return 0;
         }
@@ -438,7 +438,7 @@ TBOOL APlayerSchedule::Unk7F0B4634(AAINode *a_pUnk)
     if (Unk7F1C168C(0x71) == 0)
         return 0;
     m_pUnk40 = TNULL;
-    if ((static_cast<AAINavigator *>(m_pUnk24))->BuildPathLocal(*(AAINavigator::BuildPathState *)a_pUnk, TNULL, TNULL, TNULL, 0.01f) == 0) {
+    if ((static_cast<AAINavigator *>(m_pUnk24))->BuildPathLocal(a_pUnk, TNULL, 0.01f, TNULL) == 0) {
         bResult = Unk7F1C1548(iSchedule);
         if (bResult != 0)
             m_pUnk40 = a_pUnk;
