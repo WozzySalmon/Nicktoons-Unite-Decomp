@@ -32,7 +32,7 @@ extern TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 static TVector4 s_vAPropPickupable(4.0f, -8.0f, 4.0f, 1.0f);
 
 APropPickupable::APropPickupable(TINT a_i188, TINT a_i18C)
-    : AWorldPropAnimated()
+    : TUnk7F168064()
 {
     m_vUnk170 = TVector4::VEC_ZERO;
     m_fUnk184 = 18.0f;
@@ -63,7 +63,7 @@ APropPickupable::APropPickupable(TINT a_i188, TINT a_i18C)
 }
 
 APropPickupable::APropPickupable(TFLOAT a_f190, TINT a_i188, TINT a_i18C, TFLOAT a_f1F8, TFLOAT a_f200)
-    : AWorldPropAnimated()
+    : TUnk7F168064()
 {
     m_vUnk170 = TVector4::VEC_ZERO;
     m_fUnk184 = 18.0f;
@@ -492,7 +492,7 @@ inline TBOOL APropPickupable::Unk7F08469C()
     return Unk7F0846A4(TNULL);
 }
 
-inline TINT APropPickupable::Unk85()
+inline TBOOL APropPickupable::Unk85()
 {
     return m_iUnk1FC;
 }

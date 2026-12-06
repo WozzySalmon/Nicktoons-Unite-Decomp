@@ -15280,3 +15280,22 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 ### AWalkerShockwave constructor (matched)
 - The model lookup builds its `TString8` argument inside the call:
   `m_pModel = lbl_801958A0->Unk7F05F25C(TString8("fx_walkershockwaveadd", TNULL));`
+
+### APropPickupable / APropInteractable: shared abstract base TUnk7F168064
+- `_._15APropPickupable` (0x7F168968, in APropPickupable's vtable and called
+  by APropBall, APropBomb and APropBreakable) stores the vtables at
+  0x80088810/0x800887E8/0x800887C8 and calls `~AWorldPropAnimated`. It is
+  byte-identical to `fn_7F168064` in APropInteractable's unit, and the
+  original `~APropInteractable` ends with the same stores.
+- Those tables belong to a data-less abstract class between
+  AWorldPropAnimated and both prop classes: `TUnk7F168064`
+  (`include/game/TUnk7F168064.h`), with pure virtual slots 84-87 and an
+  inline destructor. `#pragma interface` in its header and
+  `#pragma implementation "TUnk7F168064.h"` in `Unk7F1617F0.cpp` give the
+  one copy of its destructor (`_._12TUnk7F168064`) and vtables
+  (`_vt.12TUnk7F168064*`) in APropInteractable's unit.
+- Slots 85/86 must have one signature in all three classes, so
+  APropInteractable's `Unk85`/`Unk86` lost their `const` (symbols renamed to
+  `Unk85__17APropInteractable`/`Unk86__17APropInteractable`) and
+  APropPickupable's `Unk85` returns `TBOOL` (same type as `TINT`).
+- Both constructors now name `TUnk7F168064()` as their base initialiser.

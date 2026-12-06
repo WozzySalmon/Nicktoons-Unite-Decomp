@@ -1,4 +1,6 @@
-// Unit 0x7F1617F0-0x7F1684F4: APropInteractable.
+// Unit 0x7F1617F0-0x7F1684F4: APropInteractable. It also emits the inline
+// destructor and vtables of its abstract base, TUnk7F168064.
+#pragma implementation "TUnk7F168064.h"
 #include <new>
 #include "game/APropInteractable.h"
 #include "game/APropBreakable.h"
@@ -43,13 +45,13 @@ public:
 
 // The functions below are inline members in the original: GCC emits them
 // after the static initialiser, in this order.
-inline TBOOL APropInteractable::Unk85() const
+inline TBOOL APropInteractable::Unk85()
 {
     if (m_oFlags1D0.m_au[0] & 4)
         return 1;
     return 0;
 }
-inline TBOOL APropInteractable::Unk86() const
+inline TBOOL APropInteractable::Unk86()
 {
     if (m_oFlags1D0.m_au[0] & 0x04000000)
         return 1;
@@ -95,7 +97,7 @@ TBOOL TUnk7F168248::Unk1(ANTWorldEntity *a_pEntity)
 }
 
 APropInteractable::APropInteractable(TINT a_iUnk1, TINT a_iUnk2)
-    : AWorldPropAnimated(),
+    : TUnk7F168064(),
       m_vUnk170(TVector4::VEC_ZERO),
       m_fUnk180(1.0f),
       m_iUnk184(0),

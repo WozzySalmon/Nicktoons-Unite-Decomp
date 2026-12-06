@@ -1,7 +1,7 @@
 #ifndef GAME_APROPINTERACTABLE_H
 #define GAME_APROPINTERACTABLE_H
 
-#include "game/AWorldPropAnimated.h"
+#include "game/TUnk7F168064.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AAnimatableObject.h"
 #include "game/AModelInstance.h"
@@ -38,7 +38,7 @@ struct TUnk7F161D0 {
 // "properties" object: weight, hit points, destruction delays, animation and
 // trigger names, lists of classes it interacts with and shrink behaviour.
 // 0x370 bytes, 16-aligned. Its unit is game/APropInteractable.cpp.
-class APropInteractable : public AWorldPropAnimated {
+class APropInteractable : public TUnk7F168064 {
     TDECLARE_CLASS();
 
 public:
@@ -72,8 +72,8 @@ public:
     virtual TFLOAT Unk7F08479C(); // slot 69
 
     virtual void Unk84(TINT a_iUnk); // slot 84
-    virtual TBOOL Unk85() const; // slot 85, inline
-    virtual TBOOL Unk86() const; // slot 86, inline
+    virtual TBOOL Unk85(); // slot 85, inline
+    virtual TBOOL Unk86(); // slot 86, inline
     virtual void Unk87(); // slot 87
     virtual TINT Unk88(); // slot 88 (fn_7F166824; TUnk7F0895D8 tests the result)
     virtual TBOOL Unk89(TINT a_iAttack); // slot 89

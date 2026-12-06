@@ -54,6 +54,14 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   loop runs after those stores, the fields are a nested struct whose inline
   constructor does the work. Member initialisers or body assignments on flat
   fields address them from `this` and build the array first.
+- **A destructor that stores only its base's vtables:** when an inline base
+  destructor follows the derived destructor's own vtable stores with no call
+  in between, ProDG deletes the derived stores as dead (same address, stored
+  again). An empty derived destructor then compiles to a byte copy of the base
+  destructor: it stores the *base's* vtables and calls the grandparent's
+  destructor. A function in class D's vtable that writes another class's
+  vtables is this case: give D a data-less base with an inline destructor
+  (APropPickupable and APropInteractable share `TUnk7F168064`).
 - **Member arrays of a class with a destructor:** the outer loop that builds a
   2-D member array ends with `cmpwi rN, -1; bne` when the element class has a
   destructor as well as a constructor (with only a constructor it ends

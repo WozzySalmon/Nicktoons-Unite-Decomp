@@ -1,7 +1,7 @@
 #ifndef GAME_APROPPICKUPABLE_H
 #define GAME_APROPPICKUPABLE_H
 
-#include "game/AWorldPropAnimated.h"
+#include "game/TUnk7F168064.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TQuaternion.h"
 #include "toshi/TVector4.h"
@@ -10,8 +10,8 @@
 // decompiled as game/APropPickupable.cpp; the constructor is fn_7F16877C and
 // the destructor fn_7F168968. The main vtable is lbl_80088D08;
 // tools/vtdiff.py against AWorldPropAnimated's gives the overrides below and
-// the eight new slots, 84-91.
-class APropPickupable : public AWorldPropAnimated {
+// the eight new slots, 84-91 (84-87 are TUnk7F168064's pure virtuals).
+class APropPickupable : public TUnk7F168064 {
     TDECLARE_CLASS();
 
 public:
@@ -27,7 +27,7 @@ public:
     virtual TBOOL Unk7F0846A4(ANTWorldEntity *a_pOther); // slot 49
 
     virtual void Unk84(TINT a_iUnk); // slot 84: the carrier passes 1 on pickup, 0 on release; APropPickupable stores it at 0x1A0
-    virtual TINT Unk85(); // slot 85
+    virtual TBOOL Unk85(); // slot 85: returns m_iUnk1FC ("CanBeThrown")
     virtual TBOOL Unk86(); // slot 86: APropBomb's slot 49 tests it
     virtual void Unk87(); // slot 87
     virtual void Unk88(TVector4 *a_pVectors, TVector4 *a_pVector, const TCHAR *a_szName, TINT a_iUnk18C, TINT a_iUnk1FC); // slot 88

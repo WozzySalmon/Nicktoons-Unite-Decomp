@@ -1,0 +1,25 @@
+#ifndef GAME_TUNK7F168064_H
+#define GAME_TUNK7F168064_H
+
+// The abstract base of APropInteractable and APropPickupable: an
+// AWorldPropAnimated with four new pure virtual slots (84-87) and no data.
+// Its inline destructor and vtables (lbl_80088810, with the TObject and
+// TUnk7F13ED24 tables before it) have one copy, in APropInteractable's unit
+// (game/Unk7F1617F0.cpp, #pragma implementation). Both derived destructors
+// inline it, and ProDG then drops their own vtable stores as dead, so the
+// original ~APropPickupable is byte-identical to this destructor.
+#pragma interface
+
+#include "game/AWorldPropAnimated.h"
+
+class TUnk7F168064 : public AWorldPropAnimated {
+public:
+    virtual ~TUnk7F168064() {} // slot 1
+
+    virtual void Unk84(TINT a_iUnk) = 0; // slot 84
+    virtual TBOOL Unk85() = 0;           // slot 85
+    virtual TBOOL Unk86() = 0;           // slot 86
+    virtual void Unk87() = 0;            // slot 87
+};
+
+#endif
