@@ -66,7 +66,7 @@ extern TUnkFxMgr1C *lbl_80195D40 __asm__("lbl_80195D40");
 extern TUnkFxMgr1210 *lbl_7F1F9CB0 __asm__("_t10TSingleton1Z12TUnk7F1F9CB0.ms_pSingleton");
 extern TUnkFxMgr5F4 *lbl_80195DA8 __asm__("_t10TSingleton1Z12TUnk7F1FE320.ms_pSingleton");
 extern TUnkFxMgr610 *lbl_80195DB8 __asm__("_t10TSingleton1Z12TUnk80195DB8.ms_pSingleton");
-extern TUnk7F1FFB9C *lbl_80195DC0 __asm__("lbl_80195DC0");
+extern TUnk7F1FFB9C *lbl_80195DC0 __asm__("_t10TSingleton1Z12TUnk7F1FFB9C.ms_pSingleton");
 
 void *Unk7F1D9410Ctor(void *) __asm__("__12TUnk7F1D9410");
 void *Unk7F1D9754Ctor(void *) __asm__("fn_7F1D9754");
@@ -118,8 +118,7 @@ TUnk80195D30::~TUnk80195D30()
     delete lbl_7F1F9CB0;
     delete lbl_80195DA8;
     delete lbl_80195DB8;
-    if (lbl_80195DC0 != TNULL)
-        lbl_80195DC0->Unk7F1FFBE8(3);
+    delete lbl_80195DC0;
     TUnk80195D30::ms_pSingleton = TNULL;
 }
 
