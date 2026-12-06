@@ -17,6 +17,7 @@
 extern TPString8 lbl_80196E60 __asm__("lbl_80196E60");
 extern TPString8 lbl_80196F20 __asm__("lbl_80196F20");
 extern TPString8 lbl_80197004 __asm__("lbl_80197004");
+extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
 TDEFINE_CLASS_NORUNTIME(AProjectileDoomsdayLaser, AProjectile, 0x10000, 1);
 
@@ -166,14 +167,8 @@ void AProjectileDoomsdayLaser::Unk05(const TVector4 &a_rUnk10, const TVector4 &a
 
     Unk7F17EFEC();
 
-    {
-        TRef<AModelInstance> oRef(m_pUnk44->GetModelInstance());
-        oRef->Unk7F05CBEC();
-    }
-    {
-        TRef<AModelInstance> oRef(m_pUnk44->GetModelInstance());
-        oRef->m_uiUnk14 |= 0x10;
-    }
+    m_pUnk44->GetModelRef()->Unk7F05CBEC();
+    m_pUnk44->GetModelRef()->m_uiUnk14 |= 0x10;
 
     m_pUnk44->PlayAnimation(lbl_80196E60);
     m_pUnk44->Unk7F021188(1);
@@ -185,17 +180,16 @@ void AProjectileDoomsdayLaser::Unk05(const TVector4 &a_rUnk10, const TVector4 &a
         }
     }
 
-    TUnk7F1E16F0 *pCC = &m_oUnkCC;
     {
         TVector4 vDir = m_vUnk20;
         vDir.Normalise();
         m_mUnk60 = TMatrix44::IDENTITY;
-
-        if (TMath::Abs(vDir.Unk7F299154(TVector4::VEC_NEGY)) >= 0.9f) {
-            m_mUnk60.Unk7F2933F8(vDir, TVector4::VEC_POSX);
+        const TVector4 &rUp = TVector4::VEC_NEGY;
+        if (!(TMath::Abs(vDir.Unk7F299154(rUp)) >= 0.9f)) {
+            m_mUnk60.Unk7F2933F8(vDir, rUp);
         }
         else {
-            m_mUnk60.Unk7F2933F8(vDir, TVector4::VEC_NEGY);
+            m_mUnk60.Unk7F2933F8(vDir, TVector4::VEC_POSX);
         }
 
         m_mUnk60.GetTranslation() = m_vUnk10;
@@ -207,13 +201,13 @@ void AProjectileDoomsdayLaser::Unk05(const TVector4 &a_rUnk10, const TVector4 &a
         TFLOAT fMax = 0.1f;
         m_fUnk58 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
     }
-    m_fUnk50 = 0.0f;
     {
-        TFLOAT fTwoPi = 6.283185307f;
+        TFLOAT fTwoPi = lbl_801984D0;
         m_fUnk54 = fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat();
+        m_fUnk50 = 0.0f;
     }
 
-    pCC->Unk7F1E1740();
+    m_oUnkCC.Unk7F1E1740();
 }
 
 void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
@@ -230,13 +224,13 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
         iType = -0x93;
     }
 
-    if (m_fUnk58 > 0.0f) {
+    if (!(m_fUnk58 <= 0.0f)) {
         m_fUnk58 -= a_fDeltaTime;
-        if (m_fUnk58 < 0.0f) {
+        if (!(m_fUnk58 >= 0.0f)) {
             TFLOAT fMin = 0.05f;
             TFLOAT fMax = 0.1f;
             m_fUnk58 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
-            TFLOAT fTwoPi = 6.283185307f;
+            TFLOAT fTwoPi = lbl_801984D0;
             m_pUnk40->m_fUnk30 = fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat();
         }
     }
@@ -251,15 +245,14 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
         }
 
         if (m_pUnk44) {
-            TRef<AModelInstance> oRef(m_pUnk44->GetModelInstance());
-            oRef->Unk7F05BEC0(m_vUnk10);
+            m_pUnk44->GetModelRef()->Unk7F05BEC0(m_vUnk10);
         }
 
         m_oUnkCC.Unk7F1E18F0();
 
         {
-            TFLOAT fStep = 6.283185307f * 0.1f;
-            TINT iCount = (TINT)(((6.283185307f * (m_fUnkAC * 4.0f)) - m_fUnk50) / fStep);
+            TFLOAT fStep = lbl_801984D0 * 0.1f;
+            TINT iCount = (TINT)(((lbl_801984D0 * (m_fUnkAC * 4.0f)) - m_fUnk50) / fStep);
             TFLOAT fDistStep = (TVector4::Distance(m_mUnk60.GetTranslation(), m_vUnk10) - m_fUnkA0) / (TFLOAT)iCount;
             if (iCount > 0) {
                 TFLOAT fScale = 0.25f;
@@ -270,15 +263,10 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
                     TFLOAT fCos;
                     TMath::SinCos(m_fUnk50 + m_fUnk54, fSin, fCos);
                     if (pParticle) {
-                        TVector4 vRight;
-                        vRight.Multiply(m_mUnk60.AsBasisVector4(BASISVECTOR_RIGHT), fSin * fScale);
-                        TVector4 vTmp = m_mUnk60.GetTranslation() + vRight;
-                        TVector4 vUp;
-                        vUp.Multiply(m_mUnk60.AsBasisVector4(BASISVECTOR_UP), fCos * fScale);
-                        TVector4 vPos = vTmp + vUp;
-                        TVector4 vFwd;
-                        vFwd.Multiply(m_mUnk60.AsBasisVector4(BASISVECTOR_FORWARD), m_fUnkA0);
-                        vPos = vPos + vFwd;
+                        TVector4 vPos = m_mUnk60.GetTranslation() +
+                                        m_mUnk60.AsBasisVector4(BASISVECTOR_RIGHT) * (fSin * fScale) +
+                                        m_mUnk60.AsBasisVector4(BASISVECTOR_UP) * (fCos * fScale) +
+                                        m_mUnk60.AsBasisVector4(BASISVECTOR_FORWARD) * m_fUnkA0;
                         pParticle->m_vUnk10 = vPos;
                     }
                     m_fUnkA0 += fDistStep;
@@ -290,10 +278,10 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
         {
             TVector4 vDir = m_vUnk20;
             TFLOAT fMag = vDir.NormaliseMag() * a_fDeltaTime;
-            TVector4 vLookahead;
-            vLookahead.Multiply(vDir, 1.0f);
-            vLookahead = m_vUnk10 + vLookahead;
-            m_vUnkB0 = vLookahead;
+            {
+                TVector4 vPos = m_vUnk10 + vDir * 1.0f;
+                m_vUnkB0 = vPos;
+            }
 
             if (!(m_fUnkAC < 1.0f)) {
                 m_iUnkA8 = 2;
@@ -301,15 +289,19 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
                 return;
             }
 
-            TINT iCollide = (m_iUnkC0 == 0) ? iType : -1;
-            TUnk7F068444 *pHit = Unk7F17ECD4(iCollide);
+            TUnk7F068444 *pHit;
+            if (m_iUnkC0 == 0) {
+                pHit = Unk7F17ECD4(iType);
+            }
+            else {
+                pHit = Unk7F17ECD4(-1);
+            }
             if (pHit) {
                 if ((TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
-                    TVector4 vStep;
-                    vStep.Multiply(vDir, fMag);
-                    TVector4 vHitPos = m_vUnk10 + vStep;
-                    ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(*pHit->m_pUnk34);
-                    rTarget.Unk7F084650(static_cast<TObject *>(this), iUnk, &vHitPos);
+                    TVector4 vPos = m_vUnk10 + vDir * fMag;
+                    TObject &rObject = *pHit->m_pUnk34;
+                    ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(rObject);
+                    rTarget.Unk7F084650(static_cast<TObject *>(this), iUnk, &vPos);
                 }
                 Unk06();
                 return;
@@ -318,38 +310,24 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
     }
     else {
         AProjectile::Unk03(a_fDeltaTime);
+        TFLOAT fAlpha = 1.0f - 2.0f * m_fUnkAC;
         TFLOAT fScale = 1.0f - 2.0f * m_fUnkAC;
 
-        if (fScale < 0.0f || !(fScale > 0.0f)) {
+        if (fAlpha < 0.0f || !(fScale > 0.0f)) {
             Unk06();
             return;
         }
 
         if (m_pUnk40) {
             m_pUnk40->Unk7F05BEC0(m_vUnk10);
-            m_pUnk40->Unk7F05C5A0(fScale);
-            m_pUnk40->m_vUnk20.x = fScale;
-            m_pUnk40->m_vUnk20.y = fScale;
-            m_pUnk40->m_vUnk20.z = fScale;
-            m_pUnk40->m_vUnk20.w = 1.0f;
+            m_pUnk40->Unk7F05C5A0(fAlpha);
+            m_pUnk40->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
         }
 
         if (m_pUnk44) {
-            {
-                TRef<AModelInstance> oRef(m_pUnk44->GetModelInstance());
-                oRef->Unk7F05BEC0(m_vUnk10);
-            }
-            {
-                TRef<AModelInstance> oRef(m_pUnk44->GetModelInstance());
-                oRef->Unk7F05C5A0(fScale);
-            }
-            {
-                TRef<AModelInstance> oRef(m_pUnk44->GetModelInstance());
-                oRef->m_vUnk20.x = fScale;
-                oRef->m_vUnk20.y = fScale;
-                oRef->m_vUnk20.z = fScale;
-                oRef->m_vUnk20.w = 1.0f;
-            }
+            m_pUnk44->GetModelRef()->Unk7F05BEC0(m_vUnk10);
+            m_pUnk44->GetModelRef()->Unk7F05C5A0(fAlpha);
+            m_pUnk44->GetModelRef()->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
         }
     }
 }
