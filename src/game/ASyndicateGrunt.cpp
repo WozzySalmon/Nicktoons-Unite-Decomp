@@ -375,8 +375,8 @@ void ASyndicateGrunt::Unk7F07C2F0(TINT a_iState)
     case 0x21:
         if (pEntity->m_pAnimD0->Unk7F020E64(s_strRecoil.m_oString) == TNULL) {
             if (((ANTCharEntity *)pEntity)->m_iUnk2B4 == 1) {
-                m_oComponents.m_pMotor->Unk7F0B94C8();
-                m_oComponents.m_pMotor->Unk7F0BABF8(1);
+                m_oComponents.m_pMotor->Unk26();
+                m_oComponents.m_pMotor->Unk37(1);
             }
             pEntity->m_pAnimD0->PlayAnimation(s_strRecoil.m_oString);
             ANamedAnimationSet *pSet = pEntity->m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
@@ -387,8 +387,8 @@ void ASyndicateGrunt::Unk7F07C2F0(TINT a_iState)
     case 0x22:
         if (pEntity->m_pAnimD0->Unk7F020E64(s_strShock.m_oString) == TNULL) {
             if (((ANTCharEntity *)pEntity)->m_iUnk2C4 == 1) {
-                m_oComponents.m_pMotor->Unk7F0B94C8();
-                m_oComponents.m_pMotor->Unk7F0BABF8(1);
+                m_oComponents.m_pMotor->Unk26();
+                m_oComponents.m_pMotor->Unk37(1);
             }
             pEntity->m_pAnimD0->PlayAnimation(s_strShock.m_oString);
         }
@@ -590,23 +590,23 @@ void ASyndicateGrunt::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_p
     void *pName = pFrame->m_strName.m_pPtr;
     if (pName == s_strRecoil.m_oString.m_pPtr) {
         if (pEntity->m_iUnk2B4 == 1) {
-            m_oComponents.m_pMotor->Unk7F0BABF8(0);
+            m_oComponents.m_pMotor->Unk37(0);
             Unk7F084810(2, -1.0f);
         }
     } else if (pName == s_strShock.m_oString.m_pPtr) {
         if (pEntity->m_iUnk2B4 == 1) {
-            m_oComponents.m_pMotor->Unk7F0BABF8(0);
+            m_oComponents.m_pMotor->Unk37(0);
             if (pEntity->m_pAnimD0->m_oUnk18.Unk7F024BC8() == 0) {
                 m_oComponents.m_pMotor->Unk43(2);
             }
         }
     } else if (pName == s_strBombRelease.m_oString.m_pPtr) {
         ((AAnimatableObject *)a_pBreakpoint)->PlayAnimation(s_strGruntBomb.m_oString);
-        m_oComponents.m_pMotor->Unk7F0B94C8();
+        m_oComponents.m_pMotor->Unk26();
     } else if (pName == s_strGruntBomb.m_oString.m_pPtr) {
         m_oComponents.m_pMotor->Unk7F0BB174(1);
         m_oComponents.m_pMotor->Unk43(1);
-        m_oComponents.m_pMotor->Unk7F0B94C8();
+        m_oComponents.m_pMotor->Unk26();
         if (Unk7F084688() == 0) {
             if (pEntity->m_iUnk2B4 != 1)
                 ::Unk7F079918(pEntity, 1);

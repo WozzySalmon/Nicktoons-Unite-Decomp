@@ -141,19 +141,22 @@ void APhaseSoldier::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
 void APhaseSoldier::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    if (a_iUnk >= 6) {
-        if (a_iUnk > 7) {
-            if (a_iUnk == 0x68)
-                AEnemy::Unk7F084650(a_pUnk, 0x68, a_pOut);
-        } else if (m_iUnk408 != 3) {
+    switch (a_iUnk) {
+    case 6:
+    case 7:
+        if (m_iUnk408 != 3) {
             Unk7F0EC950(3);
             AAISchedule *pSchedule = this->FindComponent<AAISchedule>();
             pSchedule->Unk7F1C1548(4);
         }
+        return;
+    case 0x68:
+        AEnemy::Unk7F084650(a_pUnk, 0x68, a_pOut);
+        break;
     }
     if (m_iUnk408 == 3
-        || (a_pUnk != TNULL && ((TObject *)a_pUnk)->GetClass()->IsA(&ANTCharEntity::ms_oClass)
-            && (static_cast<ANTCharEntity *>(static_cast<TObject *>(a_pUnk)))->Unk7F0846BC())) {
+        || (a_pUnk != TNULL && ((TObject *)a_pUnk)->IsA(&ANTCharEntity::ms_oClass)
+            && (static_cast<ANTCharEntity *>(static_cast<TObject *>(a_pUnk)))->Unk7F0803B8())) {
         AEnemy::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
     }
 }

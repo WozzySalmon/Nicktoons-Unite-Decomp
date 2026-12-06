@@ -299,22 +299,21 @@ void AAbilityPod::Unk7F11FD24(TINT a_iState)
                 m_pAnim1BC->Unk7F021188(0);
                 m_pAnim1BC->Unk7F020DF4(s_strAnimLoop.m_oString);
                 m_pPlayer194->Unk7F084810(2, -1.0f);
-                m_pPlayer194->m_oComponents.m_pMotor->Unk7F0BAC3C(0);
+                m_pPlayer194->m_oComponents.m_pMotor->Unk41(false);
             }
             break;
         case 2:
             m_pAnim1BC->Unk7F021188(1);
             m_pAnim1BC->PlayAnimation(s_strAnimLoop.m_oString);
             m_pPlayer194->Unk7F084810(0x12, -1.0f);
-            m_pPlayer194->m_oComponents.m_pMotor->Unk7F0BAC3C(1);
+            m_pPlayer194->m_oComponents.m_pMotor->Unk41(true);
             {
                 TMatrix44 oMatrix = Unk7F083F24();
                 TVector4 v(0.0f, -2.0f, 0.0f, 1.0f);
-                TVector4 vOut;
-                TMatrix44::TransformVector(vOut, oMatrix, v);
+                TMatrix44::TransformVector(oMatrix.GetTranslation(), oMatrix, v);
                 oMatrix.Unk7F2933F8(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
                 TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
-                    m_pStr264, vOut, TVector4::VEC_POSY, 1);
+                    m_pStr264, oMatrix.GetTranslation(), TVector4::VEC_POSY, 1);
             }
             break;
         case 0:
