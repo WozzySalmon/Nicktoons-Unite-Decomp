@@ -52,23 +52,13 @@ void APropBall::Unk7F1244CC()
 {
     if (!m_pUnk20) {
         m_pUnk20 = new TUnk7F068444((ACameraCollisionEdge *)(TObject *)this, lbl_80197CFC);
-        TRef<AModelInstance> ref;
-        ref = ((TUnk7F021524 *)m_pAnimD0)->m_oRef3C;
-        TINT iUnk44 = ref->m_pUnk18->m_iUnk44;
-        ref = TNULL;
-        if (iUnk44 != 0) {
-            TUnk7F067DE0 *pUnk = new TUnk7F067DE0();
-            ref = ((TUnk7F021524 *)m_pAnimD0)->m_oRef3C;
-            pUnk->Unk7F067E24((TUnk7F067434 *)(TUINT)iUnk44, (TUnk7F0674F8 *)ref->m_pUnk04);
-            ref = TNULL;
-            m_pUnk20->m_pList = pUnk;
+        TUINT32 iSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_iUnk44;
+        if (iSet != 0) {
+            TUnk7F067DE0 *pList = new TUnk7F067DE0();
+            pList->Unk7F067E24((TUnk7F067434 *)iSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
+            m_pUnk20->m_pList = pList;
         } else {
-            TVector4 *pVec = Unk7F084640();
-            TUnk7F068444 *pProbe = m_pUnk20;
-            pProbe->m_vUnk20.x = pVec->x;
-            pProbe->m_vUnk20.w = pVec->w;
-            pProbe->m_vUnk20.y = pVec->y;
-            pProbe->m_vUnk20.z = pVec->z;
+            m_pUnk20->m_vUnk20 = *Unk7F084640();
         }
     }
 }
@@ -77,18 +67,12 @@ void APropBall::Unk7F1246DC(TPString8 &a_rName)
 {
     TUnk80195678 *pTable = lbl_80195678;
     void *pFound = pTable->Unk7F021938(&a_rName);
-    if (!pFound) {
-        const TString8 *pString = &TPString8::ms_sEmpty;
-        if (a_rName.m_pPtr)
-            pString = &a_rName.m_pPtr->m_oString;
-        m_pAnimD0 = (AAnimatableObject *)pTable->Unk7F021524(pString->m_pBuffer, m_iUnk254, 0);
-    } else {
+    if (pFound == TNULL)
+        m_pAnimD0 = (AAnimatableObject *)pTable->Unk7F021524(a_rName.GetString8().m_pBuffer, m_iUnk254, 0);
+    else
         m_pAnimD0 = (AAnimatableObject *)pTable->Unk7F02149C(pFound, m_iUnk254, 0);
-    }
-    Unk7F086BE0();
-    TRef<AModelInstance> ref;
-    ref = ((TUnk7F021524 *)m_pAnimD0)->m_oRef3C;
-    ref->Unk7F05C808();
+    Unk7F086BE0(m_pAnimD0);
+    m_pAnimD0->GetModelRef()->Unk7F05C808();
 }
 
 void APropBall::Unk7F08461C(TINT a_iUnk)
@@ -109,12 +93,14 @@ void APropBall::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2,
     }
 }
 
-// The original's -4.0f and -1.0f constants before its vtables belong to
-// slot 32, which is not implemented here.
 void APropBall::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     APropPickupable::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
 }
+
+// Stands in for a function the linker stripped: its -1.0f is the last
+// constant before the vtables.
+TFLOAT APropBall::UnkStripped() { return -1.0f; }
 
 inline TBOOL APropBall::Unk7F0846A4(ANTWorldEntity *)
 {
