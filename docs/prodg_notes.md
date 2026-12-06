@@ -1418,3 +1418,32 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   declaration order. Moving a flag's initialisation to the top of the
   function changes the scheduling instead (75 words off). An inline helper
   computing the flag also did not swap them in this case.
+
+## Findings from AAISteer::AttemptSteer (stack slots of vector temporaries)
+
+- **An inline operator returning a class by value costs one copy when it
+  initialises a variable and two when it is assigned:** `TVector4 v = a - b;`
+  copies the operator's local into `v`; `m = a - b;` copies it into a
+  return temporary and then into `m`. Count the copies in the disassembly to
+  tell the two apart.
+- **Variables of a nested block get their stack slots when the block is
+  entered, before its first statement runs.** A `TVector4 vCross` declared
+  after `TVector4 vToBlocker = a - b;` in the same `if` block takes a slot
+  before the operator's local does. When the original's `CrossProduct`
+  output shares the operator's slot, `vCross` was in an inner scope (an inner
+  `{ }` block gives it). Variables of the function's own body are allocated
+  where they are declared (AAISteer::AddNPCConstraint).
+- **One expression versus a named intermediate moves the slots:**
+  `g = p + Dir() * d;` allocates `operator+`'s return temporary first (the
+  lowest free slot), then `operator*`'s; with `TVector4 vMove = Dir() * d;`
+  `vMove` takes the lowest free slot instead. A frame 16 bytes smaller than
+  the original's, with the temporaries in other slots, is the sign.
+- **The left operand of an overloaded operator is loaded before the right
+  operand's calls only through an inline call:** `pEntity->GetTranslation() +
+  f()` loads `pEntity` into a saved register before `f()`; `pEntity->m_vTranslation
+  + f()` loads it after.
+- **Assignment copies padding, copy construction does not:** a struct whose
+  0x2C bytes of members are aligned to 16 (`__attribute__((aligned(16)))`)
+  is assigned with a block move of 0x30 bytes but copy-constructed member by
+  member (0x2C bytes). A trailing `TUINT8 m_aUnk2C[4]` member instead makes
+  the copy constructor copy those four bytes in a byte loop (AIMoveGoal_t).

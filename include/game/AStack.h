@@ -3,15 +3,15 @@
 
 #include "toshi/Defines.h"
 
-// OpenToshi's AStack: a fixed stack whose top index is -1 when empty. It has
-// no constructor: its owner calls Reset (AAISteer's constructor, where the
-// store comes after the body's). The other members are defined outside the
+// OpenToshi's AStack: a fixed stack whose top index is -1 when empty. Only
+// the constructor is inline: the other members are defined outside the
 // class, so the units call their out-of-line copies (AAISteer's).
-// AAISteer::AttemptSteer calls Reset out of line too (not written yet).
 template <class T, TINT C>
 class AStack {
 public:
-    void Reset() { m_iTop = -1; }
+    AStack() : m_iTop(-1) {}
+
+    void Reset();
     TINT Size() const;
     T &operator[](TINT a_iIndex);
     TBOOL IsFull() const;
@@ -20,6 +20,12 @@ public:
     TINT m_iTop;   // 0x0
     T m_aItems[C]; // 0x4
 };
+
+template <class T, TINT C>
+void AStack<T, C>::Reset()
+{
+    m_iTop = -1;
+}
 
 template <class T, TINT C>
 TINT AStack<T, C>::Size() const

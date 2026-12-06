@@ -199,16 +199,103 @@ AAINodeHash::HashBucket *AAINodeHash::GetBucket(TFLOAT a_fX, TFLOAT a_fY)
 
 TDEFINE_CLASS(AAISteer, ANTEntityComponent, 0x10000, 16);
 
-AAISteer::AAISteer() : m_lSuggestions(&lbl_80197624, 4, 4)
+AAISteer::AAISteer()
+    : m_lSuggestions(&lbl_80197624, 4, 4), m_pBlocker(TNULL), m_pLastBlocker(TNULL), m_fLastSolution(-10000.0f)
 {
-    m_pBlocker = TNULL;
-    m_pLastBlocker = TNULL;
-    m_fLastSolution = -10000.0f;
-    m_lMovingBlockers.Reset();
 }
 
 AAISteer::~AAISteer()
 {
+}
+
+// Which side of a_rcDirection a_rcOther is on (AAIMoveSolver::SIDE, 0 when
+// straight ahead).
+// The diagonal factors of AttemptSteer's bounding boxes (1.414, in .sdata:
+// statics the original could change).
+extern TFLOAT lbl_80195CAC;
+extern TFLOAT lbl_80195CB0;
+
+// NonMatching: only the flags store is off (5 words). The original ors 9
+// into the flags byte through an index register holding 0
+// (`li r11,0; lbzx; ori; stbx`), as AAIPathFinder::PathFindLocal_Imp does;
+// the source of that form isn't known yet.
+AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_rcGoal)
+{
+    m_oSolver.Reset();
+    m_lSuggestions.Clear();
+
+    // The XZ direction to the goal is normalised and never used.
+    TVector4 vDirection = a_rcGoal.GetGoal() - static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;
+    TFLOAT fLength = vDirection.MagnitudeXZ();
+    vDirection.x /= fLength;
+    vDirection.z /= fLength;
+
+    m_vToGoal = a_rcGoal.GetGoal() - static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;
+
+    TUnk7F074AB4 *pMotor = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor;
+    TFLOAT fDistance = TMath::Max(static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640()->x,
+                                  static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640()->z) *
+                       lbl_80195CAC;
+    AAIObstruction &rObstruction = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMoveProbe->m_oObstruction;
+
+    m_uiBlockerSide = 0;
+    m_pBlocker = TNULL;
+
+    TUnk7F068444 *pObject = rObstruction.m_pObject;
+
+    if (pObject != TNULL && (pObject->m_iUnk3C == 1 || pObject->m_iUnk3C == 2)) {
+        ANTWorldEntity *pBlocker = static_cast<ANTWorldEntity *>(pObject->m_pUnk34);
+
+        if (!IsSolveable(pBlocker, a_rcGoal)) {
+            Unk8();
+            return TNULL;
+        }
+
+        fDistance += TMath::Max(pBlocker->Unk7F084640()->x, pBlocker->Unk7F084640()->z) * lbl_80195CB0;
+
+        TVector4 vToBlocker = pBlocker->m_vTranslation - static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;
+        {
+            TVector4 vCross;
+            vCross.CrossProduct(m_vToGoal, vToBlocker);
+
+            if (!(vCross.y >= 0.0f))
+                m_uiBlockerSide |= AAIMoveSolver::SIDE_Right;
+            else if (!(vCross.y <= 0.0f))
+                m_uiBlockerSide |= AAIMoveSolver::SIDE_Left;
+        }
+
+        m_pBlocker = pBlocker;
+    }
+
+    m_lMovingBlockers.Reset();
+    AddMoveConstraints(fDistance);
+    AdjustSuggestions();
+
+    TFLOAT fSolution;
+
+    if (m_oSolver.Solve(m_lSuggestions, fSolution)) {
+        AIMoveGoal_t oGoal = a_rcGoal;
+        oGoal.m_vGoal = static_cast<ANTWorldEntity *>(m_pUnk0C)->GetTranslation() +
+                        AAIMoveSolver::YawToDirection(TINT(fSolution)) * fDistance;
+        oGoal.m_fRadius = 0.0f;
+
+        if (pMotor->Unk27(oGoal, a_fDeltaTime, oGoal.m_eMoveType) == 3) {
+            AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
+            pWaypoint->m_vPosition = oGoal.GetGoal();
+            pWaypoint->m_fRadius = 0.01f;
+            pWaypoint->m_pNode = TNULL;
+            for (TINT i = 0; i >= 0; i--)
+                (&pWaypoint->m_uiFlags)[i] = 0;
+            pWaypoint->m_uiFlags |= 9;
+
+            m_pLastBlocker = m_pBlocker;
+            m_fLastSolution = fSolution;
+            return pWaypoint;
+        }
+    }
+
+    Unk8();
+    return TNULL;
 }
 
 TBOOL AAISteer::IsSolveable(ANTWorldEntity *a_pBlocker, const AIMoveGoal_t &a_rcGoal)

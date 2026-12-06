@@ -3,9 +3,12 @@
 
 #include "toshi/TVector4.h"
 
-// OpenToshi's AIMoveGoal_t, 0x30 bytes in this game. Reset is
-// fn_7F1AD0C4 and the empty GetGoal copy is fn_7F1AD0C0.
-struct AIMoveGoal_t {
+// OpenToshi's AIMoveGoal_t, 0x30 bytes in this game: 0x2C bytes of members
+// aligned to 16. Assignments (bitwise) copy all 0x30 bytes
+// (AAINavigator::AttemptSteer); a copy construction copies the members only
+// (AAISteer::AttemptSteer). Reset is fn_7F1AD0C4 and the empty GetGoal copy
+// is fn_7F1AD0C0.
+struct __attribute__((aligned(16))) AIMoveGoal_t {
     const TVector4 &GetGoal() const;
     void Reset();
 
@@ -14,7 +17,6 @@ struct AIMoveGoal_t {
     TINT m_iUnk20;          // 0x20
     TINT m_eMoveType;       // 0x24
     TFLOAT m_fRadius;       // 0x28
-    TUINT8 m_aUnk2C[4];     // 0x2C: assignments copy all 0x30 bytes
 };
 
 #endif

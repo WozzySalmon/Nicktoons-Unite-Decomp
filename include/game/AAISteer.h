@@ -23,8 +23,9 @@ public:
     virtual ~AAISteer();
     virtual void Unk8(); // slot 8: OpenToshi's ResetComponent
 
-    // Not decompiled yet: AAINavigator calls it under its address's name.
-    AAIWaypoint *AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_rcGoal) __asm__("fn_7F1B5E3C");
+    // A waypoint that steers around what blocks the move to a_rcGoal
+    // (TNULL when nothing does).
+    AAIWaypoint *AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_rcGoal);
     // The debug render, compiled out (empty and out of line here).
     void RenderConstraints();
 

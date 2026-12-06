@@ -14943,3 +14943,12 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   probe loops of AddMoveConstraints are `while (!(fProbed >= 180.0f) &&
   !bFound)` with bFound reset before each; the static arc is initialised at
   run time from the int 30, and the frame has an unused 16-byte slot.
+- AAISteer: AttemptSteer is written, 5 words off (only the flags store, see
+  its comment). AStack's constructor is inline (`: m_iTop(-1)`) and the
+  other members are out of line; AAISteer's constructor sets the blocker
+  fields in its initialiser list, so the stack's `-1` store comes after them.
+  The blocker-side test keeps `vCross` in an inner block; the solved goal is
+  one expression (`GetTranslation() + YawToDirection(...) * fDistance`). The
+  sdata floats lbl_80195CAC/CB0 (1.414) and CB4 (0.1) are statics, used
+  through their labels. AIMoveGoal_t is now 0x2C bytes of members aligned
+  to 16 (was a trailing `m_aUnk2C[4]`).
