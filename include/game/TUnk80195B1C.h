@@ -120,7 +120,7 @@ struct TUnk7F0F5E48Object {
     TFLOAT m_fUnkD4;      // 0xD4
     TFLOAT m_fUnkD8;      // 0xD8
     TFLOAT m_fUnkDC;      // 0xDC
-    TUINT8 m_aUnkE0[0x4]; // 0xE0..0xE3
+    TFLOAT m_fUnkE0;      // 0xE0: how long Danny can possess a character (APlayerEntity)
     TFLOAT m_fUnkE4;      // 0xE4
     TFLOAT m_fUnkE8;       // 0xE8
     TFLOAT m_fUnkEC;       // 0xEC

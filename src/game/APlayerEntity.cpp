@@ -6,6 +6,7 @@
 #include "game/ACamera.h"
 #include "game/AApplication.h"
 #include "game/AFreeCamera.h"
+#include "game/TUnk80195B1C.h"
 #include "game/TUnk8019599C.h"
 #include "game/TUnk80195C40.h"
 #include "game/TUnk7F1E5D34.h"
@@ -2459,6 +2460,58 @@ void APlayerEntity::Unk7F0A2758(ANTWorldEntity *a_pSender)
     Unk7F0A2940(a_pSender);
     m_iUnk508 = 0;
     m_fUnk504 = 0.0f;
+}
+
+// ADanny's TClass (ADanny.h's includes would put the "[ERROR]" header string
+// before the unit's "" in .rodata).
+extern TClass g_oDannyClass __asm__("_6ADanny.ms_oClass");
+
+// Called every frame by slot 11 while Danny possesses a character (0x44C):
+// the held button's charge (0x450) fires the character's slot 114 or 113
+// once past 0.2; the possession costs one energy step a second (or lasts
+// the tuning time when 0x454 is set) and copies the character's transform
+// onto the player; it ends (Unk7F0A5E1C) when the character is busy, the
+// time is up, or the player has nothing left to pay with.
+void APlayerEntity::Unk7F0A6600(TFLOAT a_fDeltaTime)
+{
+    if (m_pUnk44C == TNULL) {
+        return;
+    }
+    if (!(m_fUnk450 < 0.0f)) {
+        TBOOL bOnGround = TFALSE;
+        if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(1), 1) > 0 &&
+            m_pUnk44C->FindComponent<AGndMotorComponent>()->Unk15()) {
+            bOnGround = TTRUE;
+        }
+        m_fUnk450 += a_fDeltaTime;
+        if (!(m_fUnk450 <= 0.2f) && m_iUnk514 == 0) {
+            if (bOnGround) {
+                m_pUnk44C->Unk7F080490(0);
+            } else {
+                m_pUnk44C->Unk7F08048C();
+            }
+            m_iUnk514 = 1;
+        }
+    }
+    if (m_pUnk44C->Unk7F084688() != 0 ||
+        (IsA(&g_oDannyClass) && GetUnk2E4() <= Unk7F0A6908() && m_iUnk454 == 0)) {
+        Unk7F0A5E1C();
+        return;
+    }
+    m_fUnk518 += a_fDeltaTime;
+    if (m_iUnk454 != 0) {
+        if (!(m_fUnk518 < g_pUnk80195B1C->m_pUnkC->m_fUnkE0)) {
+            Unk7F0A5E1C();
+            return;
+        }
+        Unk7F083FF4(m_pUnk44C->Unk7F083F24());
+    } else {
+        if (!(m_fUnk518 < 1.0f)) {
+            Unk7F0A0190(-Unk7F0A6908());
+            m_fUnk518 = 0.0f;
+        }
+        Unk7F083FF4(m_pUnk44C->Unk7F083F24());
+    }
 }
 
 // The tokens a_pSender's player loses when it knocks this one out: they

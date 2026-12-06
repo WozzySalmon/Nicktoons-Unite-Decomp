@@ -14893,3 +14893,15 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   first). The pooled names "run" (lbl_801971EC), "walk" (lbl_801972C4) and
   "idle" (lbl_801970A8) and the 0.4 speed floors (lbl_80195A2C/30) are
   declared at the top of that part of the file.
+- `game/APlayerEntity.cpp`: `Unk7F0A6600` (fn_7F0A6600, slot 11's update
+  while Danny possesses a character) verifies. It needed `!(a < b)` forms
+  for the timer tests, `!(m_fUnk450 <= 0.2f)` for the charge, and the
+  energy read before the `Unk7F0A6908()` call, which an inline accessor
+  gives (`GetUnk2E4()`, new, `TSTRIPPED` and defined after the class). The
+  tuning time is `g_pUnk80195B1C->m_pUnkC->m_fUnkE0` (was padding).
+- Including `game/ADanny.h` in this unit moves the `"[ERROR] %s is to
+  long..."` string ahead of the unit's `""` in `.rodata` (one of its
+  headers emits it when included), which breaks `fn_7F0A13D8` and
+  `fn_7F0A2758`'s `""` references. The unit names ADanny's class as
+  `extern TClass g_oDannyClass __asm__("_6ADanny.ms_oClass")` instead (as
+  Unk7F08A78C.cpp does).

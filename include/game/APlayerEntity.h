@@ -130,9 +130,13 @@ public:
     TINT Unk7F0A52D4(TVector4 *a_pDirection);
     // Slot 149's action-button handling while Danny possesses a character.
     void Unk7F0A63B8(TINT a_iPressed);
+    // Slot 11's update while Danny possesses a character.
+    void Unk7F0A6600(TFLOAT a_fDeltaTime);
     // True when m_iUnk2E4 and m_iUnk2F4 add up to nothing left (ABob's
     // "FireBubbles" then does nothing).
     TBOOL IsEmpty() const { return m_iUnk2E4 + m_iUnk2F4 <= 0; }
+    // The word at 0x2E4 (the energy that Unk7F0A0C94 and Unk7F0A6908 pay from).
+    TINT GetUnk2E4() const TSTRIPPED;
     // ANTCharEntity's slot 33 tests it as a TBOOL before scaling a hit.
     TBOOL HasUnk2F4() const { return m_iUnk2F4 != 0; }
     // True when the player has at least a_iCost of m_iUnk2E4 and isn't busy.
@@ -308,5 +312,7 @@ public:
     TFLOAT m_fUnk534;                // 0x534
     TUINT8 m_aUnk538[0x540 - 0x538]; // 0x538..0x53F (the TClass size is 0x540)
 };
+
+inline TINT APlayerEntity::GetUnk2E4() const { return m_iUnk2E4; }
 
 #endif
