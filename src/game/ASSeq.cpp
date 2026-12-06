@@ -242,7 +242,7 @@ void ASSeq::DeactivateActors()
     for (TINT i = 0; i < m_pScriptHeader->m_iNumTracks; i++) {
         ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[i]);
         if (pActor != TNULL)
-            pActor->Unk5(TFALSE, this);
+            pActor->Unk6(TFALSE, this, m_pScriptHeader->m_apTrackActors[i]);
     }
 }
 
@@ -259,8 +259,7 @@ TINT ASSeq::Unk7F2391D0(TINT a_iActor)
     TINT iResult = 1;
     if (pActor != TNULL) {
         m_pController->Unk7F23B098(a_iActor, 1);
-        pActor->Unk5(TTRUE, this);
-        iResult = TTRUE;
+        iResult = pActor->Unk6(TTRUE, this, a_iActor);
     }
     return iResult;
 }
@@ -409,7 +408,7 @@ void ASSeq::StartCommand(TINT a_iTrack)
         ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(oName);
         oName.Release(TNULL);
         if (pEntity)
-            pEntity->Unk7F084674();
+            pEntity->Unk7F08467C(TNULL, TNULL);
     } else {
         ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);
         if (pActor != TNULL) {

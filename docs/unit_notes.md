@@ -15762,3 +15762,7 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     called slot 23 `Unk7F084834`), and the hash query's 500 is its fifth argument,
     not its sixth. Still 35 off: the original hoists `&APlankton::ms_oClass` into r25
     and indexes `lwzx r31, offset, base`.
+  - ASSeq::DeactivateActors and Unk7F2391D0 call the actor's slot 6
+    `Unk6(on, this, actor index)` (not slot 5 with two arguments); Unk7F2391D0
+    returns that call's result (1 when there is no actor). StartCommand's
+    "TriggerProp" calls slot 43 `Unk7F08467C(TNULL, TNULL)`, not slot 42.
