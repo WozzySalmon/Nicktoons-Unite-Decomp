@@ -232,7 +232,7 @@ void AGhostSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 
     switch (a_iUnk) {
     case 0xF:
-        if ((pBehaviour->m_uiUnk1C & 0x10) &&
+        if ((pBehaviour->m_oFlags1C.m_Values[0] & 0x10) &&
             (pBehaviourVt->Unk21() == TNULL || pBehaviourVt->Unk17() != 0))
             Unk7F1C0B78(iTask);
         break;

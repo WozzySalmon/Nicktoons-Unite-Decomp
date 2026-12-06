@@ -60,7 +60,7 @@ void AFleabotBossBehaviour::Unk7F1B7760()
             iSchedule = 0x6A;
     } else if (pBoss->m_iUnk410 == 6) {
         iSchedule = 0x68;
-    } else if (m_uiUnk20 & 1) {
+    } else if (m_oFlags20.m_Values[0] & 1) {
         TVector4 oTarget, oDirection, oFacingCopy;
         Unk7F1B7F84(&oTarget);
         TVector4 oDelta = oTarget - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;

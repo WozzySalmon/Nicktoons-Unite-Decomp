@@ -1,14 +1,12 @@
 // Unit 0x7F1B73E4-0x7F1B9EFC: AAIBehaviour, the base of the game's AI
 // behaviours. Its enemies, their pool and the timers are the ones of
-// OpenToshi's AAIBehaviour; the pool's virtual functions are OpenToshi's
-// TUnk7F1B9D9C's.
+// OpenToshi's AAIBehaviour; the pool is a T2ObjectPool<AAIBehaviourEnemy, 5>.
 #include <new>
 // Nothing here calls these, but the original's .rodata has their strings.
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
 
 #include "game/AAIBehaviour.h"
-#include "toshi/TUnk7F1B9D9C.h"
 #include "game/AAISchedule.h"
 #include "game/AAINavigator.h"
 #include "game/AAIMoveProbe.h"
@@ -51,16 +49,8 @@ TUnk7F063540Result *Unk7F063D0C(void *a_pWorld, TVector4 *a_pOld, TVector4 *a_pD
 TDEFINE_CLASS(AAIBehaviour, ANTEntityComponent, 0x10000, 16);
 
 AAIBehaviour::AAIBehaviour()
+    : m_fUnk18(0.0f)
 {
-    m_fUnk18 = 0.0f;
-    m_uiUnk1C = 0;
-    T2GenericDList::Node *pRoot = &m_pUnk24.m_oRoot;
-    void *pPool = &m_oEnemyPool;
-    void *pObjects = ((TUnk7F1B9D9C *)pPool)->m_aObjects;
-    m_uiUnk20 = 0;
-    pRoot->m_pNext = pRoot;
-    pRoot->m_pPrev = pRoot;
-    ((TUnk7F1B9D9C *)pPool)->Initialise(pObjects, 5, 0x18);
     m_pUnkC8 = 0;
     m_fUnkCC = 2.0f;
     m_fUnkD0 = 6.0f;
@@ -83,7 +73,7 @@ AAIBehaviour::~AAIBehaviour()
 
 void AAIBehaviour::Unk7F1B75E4(TFLOAT a_fTime)
 {
-    this->m_uiUnk20 |= 4;
+    m_oFlags20.Set(2, TTRUE);
     this->m_fAttackedTimer = TMath::Max(this->m_fAttackedTimer, a_fTime);
 }
 
@@ -97,15 +87,15 @@ void AAIBehaviour::Unk9(TFLOAT a_fDeltaTime)
         ((ANTWorldEntity *)m_pUnk0C)->Unk7F08465C(fNew);
         m_fUnkCC = 0.0f;
     }
-    if ((m_uiUnk20 & 4) != 0) {
+    if ((m_oFlags20.m_Values[0] & 4) != 0) {
         m_fAttackedTimer -= a_fDeltaTime;
         if (!(m_fAttackedTimer > 0.0f))
-            m_uiUnk20 &= ~4;
+            m_oFlags20.m_Values[0] &= ~4;
     }
-    if ((m_uiUnk20 & 0x10) != 0) {
+    if ((m_oFlags20.m_Values[0] & 0x10) != 0) {
         m_fUnkDC -= a_fDeltaTime;
         if (!(m_fUnkDC > 0.0f))
-            m_uiUnk20 &= ~0x10;
+            m_oFlags20.m_Values[0] &= ~0x10;
     }
 }
 
@@ -230,12 +220,12 @@ void AAIBehaviour::Unk7F1B8028()
     if (pNear != TNULL) {
         TFLOAT fRadius = m_fUnkCC;
         if (!(TVector4::DistanceSq(pNear->m_vTranslation, pOwner->m_vTranslation) > fRadius * fRadius))
-            m_uiUnk20 |= 1;
+            m_oFlags20.Set(0, TTRUE);
         else
-            m_uiUnk20 &= ~1;
-        m_uiUnk20 |= 2;
+            m_oFlags20.m_Values[0] &= ~1;
+        m_oFlags20.m_Values[0] |= 2;
     } else {
-        m_uiUnk20 &= ~3;
+        m_oFlags20.m_Values[0] &= ~3;
     }
     TUnk7F1B8028Callback oCallback;
     oCallback.m_pUnk04 = m_pUnk0C;
@@ -250,7 +240,7 @@ void AAIBehaviour::Unk7F1B8028()
         if (!((fDx * fDx + fDz * fDz) > fSight)) {
             if (pEntity->GetClass()->IsA(&AEnemyBoss::ms_oClass)) {
                 if (pEntity->Unk7F084688() == 0) {
-                    m_uiUnk20 |= 0x10;
+                    m_oFlags20.m_Values[0] |= 0x10;
                     m_fUnkDC = 5.0f;
                 }
             }
@@ -264,38 +254,38 @@ void AAIBehaviour::Unk7F1B8028()
     m_fUnkCC = 0.0f;
 }
 
+// The enemy list is kept sorted by threat (OpenToshi's m_Enemies.Push).
+static inline T2DList<TUnk7F0AEBDCNode>::Iterator PushEnemy(TUnk7F0AEBDCNodeList &a_rList, AAIBehaviourEnemy *a_pEnemy)
+{
+    T2DList<TUnk7F0AEBDCNode>::Iterator it;
+    for (it = a_rList.Begin(); it != a_rList.End(); ++it) {
+        if (AAIBehaviourEnemy::CompareThreat(*a_pEnemy, *(AAIBehaviourEnemy *)it.m_pNode) < 0)
+            break;
+    }
+    return a_rList.InsertBefore(it, (TUnk7F0AEBDCNode *)a_pEnemy);
+}
+
 void AAIBehaviour::Unk7F1B83D4(ANTWorldEntity *a_pEntity)
 {
-    AAIBehaviourEnemy *pEnemy;
-    if (this->m_oEnemyPool.GetNumFreeObjects() == 5) {
-        pEnemy = (AAIBehaviourEnemy *)this->m_pUnk24.Back();
+    AAIBehaviourEnemy *pEnemy = TNULL;
+    if (m_pUnk24.Size() == 5) {
+        pEnemy = (AAIBehaviourEnemy *)m_pUnk24.Back();
         pEnemy->Remove();
     } else {
-        pEnemy = (AAIBehaviourEnemy *)this->m_oEnemyPool.Malloc(0x18);
-        pEnemy->m_pNext = pEnemy;
-        pEnemy->m_pPrev = pEnemy;
+        pEnemy = m_oEnemyPool.NewObject();
     }
     pEnemy->m_pEnemy = a_pEntity;
     pEnemy->m_fLostTime = 0.0f;
+    pEnemy->m_fDistanceSq = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, a_pEntity->m_vTranslation);
     pEnemy->m_fThreatRating = 0.0f;
-    pEnemy->m_fDistanceSq = TVector4::DistanceSq(((ANTWorldEntity *)this->m_pUnk0C)->m_vTranslation, a_pEntity->m_vTranslation);
-    T2GenericDList::Node *pNode = this->m_pUnk24.m_oRoot.m_pNext;
-    T2GenericDList::Node *pEnd = &this->m_pUnk24.m_oRoot;
-    while (pNode != pEnd) {
-        TFLOAT fThreat = pEnemy->m_fThreatRating;
-        TFLOAT fOther = ((AAIBehaviourEnemy *)pNode)->m_fThreatRating;
-        if (fThreat >= fOther)
-            break;
-        pNode = pNode->m_pNext;
-    }
-    pNode = this->m_pUnk24.InsertBefore(T2DList<TUnk7F0AEBDCNode>::Iterator(pNode),
-                                        (TUnk7F0AEBDCNode *)pEnemy).m_pNode;
+
+    PushEnemy(m_pUnk24, pEnemy);
 }
 
 TBOOL AAIBehaviour::Unk7F1B854C(const TVector4 &a_rDirection, TFLOAT a_fRadius)
 {
     ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
-    if (pOwner == TNULL || (m_uiUnk20 & 2) != 0)
+    if (pOwner == TNULL || m_oFlags20.IsSet(1))
         return TFALSE;
     AAISchedule *pSchedule = pOwner->FindComponent<AAISchedule>();
     AAINavigator *pNavigator = pOwner->FindComponent<AAINavigator>();
@@ -419,19 +409,19 @@ void AAIBehaviour::Unk7F1B8A80()
         }
         pInsert = m_pUnk24.InsertBefore(T2DList<TUnk7F0AEBDCNode>::Iterator(pInsert), (TUnk7F0AEBDCNode *)pEnemy).m_pNode;
     }
-    m_uiUnk20 &= ~1;
+    m_oFlags20.m_Values[0] &= ~1;
     T2GenericDList::Node *pFirst = m_pUnk24.m_oRoot.m_pNext;
     T2GenericDList::Node *pLast = &m_pUnk24.m_oRoot;
     while (pFirst != pLast) {
         if (!(((AAIBehaviourEnemy *)pFirst)->m_fLostTime > 20.0f))
-            m_uiUnk20 |= 1;
+            m_oFlags20.m_Values[0] |= 1;
         pFirst = pFirst->m_pNext;
     }
     if (m_pUnk24.IsEmpty() == 0)
-        m_uiUnk1C |= 0x20;
-    m_uiUnk20 &= ~2;
+        m_oFlags1C.m_Values[0] |= 0x20;
+    m_oFlags20.m_Values[0] &= ~2;
     if (m_pUnk24.IsEmpty() == 0)
-        m_uiUnk20 |= 0x20;
+        m_oFlags20.m_Values[0] |= 0x20;
     if (Unk7F1B9CA0())
         pOwner->Unk7F084810(0, -1.0f);
 }
@@ -440,7 +430,7 @@ TINT AAIBehaviour::Unk7F1B91EC(ANTCharEntity *a_pEntity)
 {
     ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
     if (a_pEntity->Unk7F0803B8() == (void *)1 && pOwner->Unk7F0803B8() == 0) {
-        if ((m_uiUnk1C & 0x10) != 0)
+        if (!m_oFlags1C.IsSet(4))
             return 1;
     }
     return 0;
@@ -520,7 +510,7 @@ TBOOL AAIBehaviour::Unk7F1B7F84(TVector4 *a_pOut)
 
 void AAIBehaviour::Unk7F1B8318()
 {
-    this->m_uiUnk1C |= 0x10;
+    m_oFlags1C.Set(4, TTRUE);
     this->m_fUnkDC = 10.0f;
 }
 
@@ -597,7 +587,7 @@ void AAIBehaviour::Unk8()
         pEnemy->Remove();
         m_oEnemyPool.Free(pEnemy);
     }
-    m_uiUnk20 = 0;
+    m_oFlags20.m_Values[0] = 0;
     ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0, -1.0f);
     m_fUnk18 = 0.3f;
 }
@@ -642,49 +632,6 @@ inline TBOOL AAIBehaviour::Unk7F1B9CA0()
     return TTRUE;
 }
 
-void *TUnk7F1B9D9C::Malloc(TUINT a_uiSize) { return GetObject(); }
-
-void *TUnk7F1B9D9C::Malloc(TUINT a_uiSize, TUINT a_uiAlignment) { return TNULL; }
-
-void TUnk7F1B9D9C::Free(void *a_pPtr) { ReturnObject(a_pPtr); }
-
-TBOOL TUnk7F1B9D9C::CanAllocate(TUINT a_uiSize) const { return m_ppHead != TNULL; }
-
-void *TUnk7F1B9D9C::TryMalloc(TUINT a_uiSize)
-{
-    TBOOL bCan = 1;
-    if (m_ppHead == TNULL)
-        bCan = 0;
-    if (bCan != 0)
-        return GetObject();
-    return TNULL;
-}
-
-void *TUnk7F1B9D9C::TryMalloc(TUINT a_uiSize, TUINT a_uiAlignment) { return TNULL; }
-
-TUINT TUnk7F1B9D9C::GetUsedSize() { return (5 - GetNumFreeObjects()) * 0x18; }
-
-TUINT TUnk7F1B9D9C::GetCapacity() const { return 0x78; }
-
-TBOOL TUnk7F1B9D9C::IsAddressInPool(const void *a_pAddress) const
-{
-    const TUINT8 *pStart = m_aObjects;
-    TBOOL bRet = 0;
-    do {
-        if ((const TUINT8 *)a_pAddress < pStart)
-            break;
-        bRet = (const TUINT8 *)a_pAddress < m_aObjects + sizeof(m_aObjects);
-    } while (0);
-    return bRet;
-}
-
-void TUnk7F1B9D9C::Unk7F1B9D14(TINT a_iFlag)
-{
-    this->~TUnk7F1B9D9C();
-    if ((a_iFlag & 1) != 0)
-        TFree(this);
-}
-
 TBOOL TUnk7F1B8028Callback::Unk1(ANTWorldEntity *a_pEntity)
 {
     a_pEntity->Unk7F084680();
@@ -693,24 +640,4 @@ TBOOL TUnk7F1B8028Callback::Unk1(ANTWorldEntity *a_pEntity)
     return TTRUE;
 }
 
-// The pool's free-list functions are declared once, in main's AEntityHash.h.
-void TUnk7F1B9D9C::Initialise(void *a_pObjects, TINT a_iCount, TINT a_iStride)
-{
-    static_cast<TUnk7F0760B4 *>(static_cast<void *>(this))->Unk7F29A52C(a_pObjects, a_iCount, a_iStride);
-}
-
-TINT TUnk7F1B9D9C::GetNumFreeObjects() const
-{
-    return static_cast<TUnk7F0760B4 *>(static_cast<void *>(const_cast<TUnk7F1B9D9C *>(this)))->Unk7F29A560();
-}
-
-void *TUnk7F1B9D9C::GetObject()
-{
-    return static_cast<TUnk7F0760B4 *>(static_cast<void *>(this))->Unk7F29A584();
-}
-
-void TUnk7F1B9D9C::ReturnObject(void *a_pObject)
-{
-    static_cast<TUnk7F0760B4 *>(static_cast<void *>(this))->Unk7F29A598(a_pObject);
-}
 

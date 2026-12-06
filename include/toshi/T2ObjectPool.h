@@ -18,10 +18,11 @@ public:
     virtual TBOOL IsAddressInPool(const void *a_pAddress) const = 0;
 
 
+    TUINT GetNumFreeObjects() const __asm__("Count__C12TUnk7F29A52C");
+
 protected:
     TBOOL HasFreeObjects() const { return m_pHead != TNULL; }
     void Initialise(UnusedObject *a_pObjects, TUINT a_uiMaxNumber, TUINT a_uiObjectSize) __asm__("Init__12TUnk7F29A52CPvii");
-    TUINT GetNumFreeObjects() const __asm__("Count__C12TUnk7F29A52C");
     UnusedObject *GetObject() __asm__("Pop__12TUnk7F29A52C");
     void ReturnObject(UnusedObject *a_pObject) __asm__("Push__12TUnk7F29A52CPv");
 
@@ -79,6 +80,10 @@ class T2ObjectPool : public T2GenericObjectPool {
 public:
     T2ObjectPool() { Initialise((UnusedObject *)m_aObjects, MaxNumber, sizeof(T)); }
     virtual ~T2ObjectPool() {}
+
+    // OpenToshi's: constructs a T in an object from the pool (the Malloc call
+    // is virtual, and the placement new tests its result).
+    T *NewObject() { return new (Malloc(sizeof(T))) T(); }
 
     virtual void *Malloc(TUINT a_uiSize) { return GetObject(); }
     virtual void *Malloc(TUINT a_uiSize, TUINT a_uiAlignment) { return TNULL; }

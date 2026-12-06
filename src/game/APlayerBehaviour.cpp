@@ -252,11 +252,11 @@ void APlayerBehaviour::Unk7F1B8028()
         }
     }
     if (bFound != TFALSE)
-        m_uiUnk1C |= 8;
+        m_oFlags1C.m_Values[0] |= 8;
     else
-        m_uiUnk1C &= ~8;
+        m_oFlags1C.m_Values[0] &= ~8;
     AAIBehaviour::Unk7F1B8028();
-    TFLOAT fBase = (m_uiUnk1C & 0x10) ? 2.0f : -1.0f;
+    TFLOAT fBase = (m_oFlags1C.m_Values[0] & 0x10) ? 2.0f : -1.0f;
     m_fUnkCC = fBase;
     m_fUnkD0 = 0.0f;
     if (m_pUnk12C != TNULL && ((ANTCharEntity *)m_pUnk12C)->m_pUnk16C != TNULL)
@@ -433,7 +433,7 @@ TUnk7F0AEBDCNode *APlayerBehaviour::Unk7F1B9C6C()
 TFLOAT APlayerBehaviour::Unk7F1B9C44()
 {
     TINT iUnk = 1;
-    if (!(m_uiUnk1C & 0x10))
+    if (!(m_oFlags1C.m_Values[0] & 0x10))
         iUnk = 0;
     if (iUnk != 0)
         return 6.0f;
@@ -443,7 +443,7 @@ TFLOAT APlayerBehaviour::Unk7F1B9C44()
 TFLOAT APlayerBehaviour::Unk7F1B9C14()
 {
     TINT iUnk = 1;
-    if (!(m_uiUnk1C & 0x10))
+    if (!(m_oFlags1C.m_Values[0] & 0x10))
         iUnk = 0;
     if (iUnk == 1)
         return 25.0f;
@@ -488,17 +488,17 @@ TINT APlayerBehaviour::Unk7F0B10E8(TBOOL a_bUnk)
     if (a_bUnk != 0)
         Unk7F1B8028();
     TBOOL bUnk = TTRUE;
-    if (!(m_uiUnk1C & 0x10))
+    if (!m_oFlags1C.IsSet(4))
         bUnk = TFALSE;
     if (bUnk != TFALSE && m_pUnk24.IsEmpty() != 0)
         return 1;
-    TUINT uiFlags = m_uiUnk1C;
+    TUINT uiFlags = m_oFlags1C.m_Values[0];
     TBOOL bCanMove = TFALSE;
     if (!(uiFlags & 1)) {
         if ((uiFlags & 0x20) != 0 && (uiFlags & 8) == 0)
             bCanMove = TTRUE;
     }
-    if (bCanMove == TFALSE && !(m_uiUnk20 & 4) && Unk7F0B192C() == 0)
+    if (bCanMove == TFALSE && !(m_oFlags20.m_Values[0] & 4) && Unk7F0B192C() == 0)
         return 0;
     return TUnk80195D14::ms_pSingleton->Unk7F1C6644(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, 1) != 0;
 }
@@ -529,10 +529,10 @@ void APlayerBehaviour::Unk7F0B1334()
         return;
     AAISchedule *pSchedule = pOwner->FindComponent<AAISchedule>();
     TINT iSchedule = 0;
-    TBOOL bFlag = (m_uiUnk20 & 4) != 0;
+    TBOOL bFlag = (m_oFlags20.m_Values[0] & 4) != 0;
     TBOOL bReady = bFlag;
     if (!bFlag) {
-        if ((m_uiUnk1C & 0x10) != 0 || (m_uiUnk1C & 8) != 0)
+        if ((m_oFlags1C.m_Values[0] & 0x10) != 0 || (m_oFlags1C.m_Values[0] & 8) != 0)
             bReady = TTRUE;
     }
     if (((APlayerEntity *)pOwner)->m_pUnk4E0 != TNULL) {
@@ -547,7 +547,7 @@ void APlayerBehaviour::Unk7F0B1334()
             ((APlayerEntity *)pOwner)->Unk7F0A33DC();
         }
     } else if (bReady != TFALSE) {
-        if ((m_uiUnk20 & 1) != 0 && (m_uiUnk1C & 2) == 0) {
+        if ((m_oFlags20.m_Values[0] & 1) != 0 && (m_oFlags1C.m_Values[0] & 2) == 0) {
             if (pSchedule->Unk7F1C1548(0) != 0 && bReady != TFALSE)
                 iSchedule = 0x70;
         } else if (Unk7F0B121C() == TFALSE) {
@@ -593,7 +593,7 @@ TBOOL APlayerBehaviour::Unk7F0B192C()
 TINT APlayerBehaviour::Unk7F0B19B0()
 {
     TBOOL bUnk = TTRUE;
-    if (!(m_uiUnk1C & 0x10))
+    if (!(m_oFlags1C.m_Values[0] & 0x10))
         bUnk = TFALSE;
     if (bUnk == TTRUE && m_pUnk24.IsEmpty() != 0)
         return 1;

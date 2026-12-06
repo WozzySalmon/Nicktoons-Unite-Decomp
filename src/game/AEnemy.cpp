@@ -282,7 +282,7 @@ void AEnemy::Unk7F083414(void *a_pUnk, TINT a_iCount)
     TINT iZero = 0;
     ANTWorldEntityAnimated::Unk7F083414(a_pUnk, a_iCount);
     TBOOL bUnk = TTRUE;
-    if (!(m_oComponents.m_pBehaviour->m_uiUnk1C & 0x10))
+    if (!(m_oComponents.m_pBehaviour->m_oFlags1C.m_Values[0] & 0x10))
         bUnk = TFALSE;
     if (bUnk)
         SetUnkCC(iZero);

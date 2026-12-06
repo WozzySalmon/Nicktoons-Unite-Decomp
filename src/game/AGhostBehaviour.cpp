@@ -133,7 +133,7 @@ void AGhostBehaviour::Unk7F0D9A58()
     Unk7F1B8028();
     TFLOAT f = Unk7F1B9C14();
     ANTCharEntity *pTarget = (ANTCharEntity *)Unk7F1B9338();
-    if (!(m_uiUnk1C & 0x10) || (pTarget != TNULL && f > 25.0f) || Unk7F1B9C0C() != TNULL) {
+    if (!m_oFlags1C.IsSet(4) || (pTarget != TNULL && f > 25.0f) || Unk7F1B9C0C() != TNULL) {
         iSchedule = 0xF;
     } else if (pTarget != TNULL && m_pUnkC4 != TNULL && m_pUnkC4->m_fUnk0C == 0.0f) {
         switch (Unk7F0DA5FC(f)) {

@@ -580,7 +580,7 @@ void APlayerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
                 }
                 return;
             }
-            if ((static_cast<AAIBehaviour *>(m_pUnk20))->m_uiUnk20 & 0x20) {
+            if ((static_cast<AAIBehaviour *>(m_pUnk20))->m_oFlags20.m_Values[0] & 0x20) {
                 Unk7F1C0C58(0xF, 1);
                 return;
             }

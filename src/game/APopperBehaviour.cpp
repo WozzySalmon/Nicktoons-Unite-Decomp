@@ -45,7 +45,7 @@ void APopperBehaviour::Unk7F1B7760()
 
     Unk7F1B8028();
     TINT iSchedule = 1;
-    TUINT32 uiFlags = m_uiUnk20;
+    TUINT32 uiFlags = m_oFlags20.m_Values[0];
     TBOOL bFlag = TTRUE;
     if (!(uiFlags & 1))
         bFlag = TFALSE;

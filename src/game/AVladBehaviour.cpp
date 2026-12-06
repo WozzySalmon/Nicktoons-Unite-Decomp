@@ -42,7 +42,7 @@ void AVladBehaviour::Unk7F1B7760()
         TINT iSchedule;
         // The original materialises this bit as 0/1 before testing it.
         TBOOL bFlag = 1;
-        if ((m_uiUnk20 & 1) == 0)
+        if ((m_oFlags20.m_Values[0] & 1) == 0)
             bFlag = 0;
         if (bFlag != 0) {
             AVlad *pVlad = (AVlad *)((TUINT8 *)m_pUnk0C - 0x10);

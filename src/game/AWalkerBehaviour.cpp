@@ -75,7 +75,7 @@ void AWalkerBehaviour::Unk7F1B7760()
         m_iUnk128 = 0;
         break;
     case 1: {
-        TBOOL bFlag = (m_uiUnk20 & 1) != 0;
+        TBOOL bFlag = (m_oFlags20.m_Values[0] & 1) != 0;
         if (!bFlag || Unk7F1B9338() == TNULL) {
             iTask = 0;
             break;

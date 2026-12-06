@@ -2,7 +2,7 @@
 #define GAME_AAIBEHAVIOUR_H
 
 #include "game/ANTEntityComponent.h"
-#include "toshi/TUnk7F1B9D9C.h"
+#include "toshi/T2ObjectPool.h"
 #include "toshi/T2DList.h"
 #include "game/TUnk7F0AEBDCNode.h"
 #include "toshi/TVector4.h"
@@ -15,6 +15,18 @@ class ANTCharEntity;
 // AAIBehaviour::Enemy. Its entity is at 0x8, and the pool item is 0x18 bytes.
 class AAIBehaviourEnemy : public T2DList<AAIBehaviourEnemy>::Node {
 public:
+    AAIBehaviourEnemy() : m_pEnemy(TNULL), m_fLostTime(0.0f), m_fThreatRating(0.0f) {}
+
+    // The enemy list is sorted by threat, the highest first: -1 when a_rcEnemy1
+    // is the bigger threat, 1 when it is the smaller one, 0 when they are equal.
+    static TINT CompareThreat(const AAIBehaviourEnemy &a_rcEnemy1, const AAIBehaviourEnemy &a_rcEnemy2)
+    {
+        TINT iResult = -1;
+        if (!(a_rcEnemy1.m_fThreatRating > a_rcEnemy2.m_fThreatRating))
+            iResult = a_rcEnemy1.m_fThreatRating < a_rcEnemy2.m_fThreatRating;
+        return iResult;
+    }
+
     ANTWorldEntity *m_pEnemy; // 0x8
     TFLOAT m_fLostTime;       // 0xC
     TFLOAT m_fThreatRating;   // 0x10
@@ -123,7 +135,7 @@ public:
     virtual TFLOAT Unk7F1B9C50(); // slot 45
     virtual void *Unk7F1B9C5C(); // slot 46: returns 0
 
-    // Tests bit a_iBit of m_uiUnk1C the way TBitField<32>::IsSet does: the
+    // Tests bit a_iBit of m_oFlags1C the way TBitField<32>::IsSet does: the
     // enemy behaviours read the word through an index register (lwzx with a
     // register known to hold 0), which a plain mask test doesn't give.
     TBOOL IsUnk1CSet(TINT a_iBit) const TSTRIPPED;
@@ -135,13 +147,12 @@ public:
     void Unk7F1B9520(TVector4 &a_rOut, const TVector4 &a_rvTarget, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
 
     TFLOAT m_fUnk18; // 0x18: set by ATimmyBehaviour's slot-12 override
-    TUINT m_uiUnk1C;                 // 0x1C
+    TBitField<32> m_oFlags1C;         // 0x1C
     // AFleabotBossBehaviour's slot 14 tests bit 0 of this word.
-    TUINT m_uiUnk20;                  // 0x20
+    TBitField<32> m_oFlags20;         // 0x20
     TUnk7F0AEBDCNodeList m_pUnk24;    // 0x24: list of the nearby characters
     TUINT8 m_aUnk2C[0x4];             // 0x2C..0x2F
-    TUnk7F1B9D9C m_oEnemyPool;        // 0x30..0xB7
-    TUINT8 m_aUnkB8[0x8];             // 0xB8..0xBF
+    T2ObjectPool<AAIBehaviourEnemy, 5> m_oEnemyPool; // 0x30..0xBF: the enemy list's nodes (16-aligned objects)
     TFLOAT m_fUnkC0;                  // 0xC0
     TUnk7F0AEBDCNode *m_pUnkC4;       // 0xC4
     // The next target in ASandyBehaviourEscort's escort chain.
@@ -155,7 +166,7 @@ public:
 
 inline TBOOL AAIBehaviour::IsUnk1CSet(TINT a_iBit) const
 {
-    return ((const TBitField<32> *)&m_uiUnk1C)->IsSet(a_iBit);
+    return m_oFlags1C.IsSet(a_iBit);
 }
 
 #endif

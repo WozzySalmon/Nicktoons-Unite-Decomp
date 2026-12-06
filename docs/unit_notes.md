@@ -15727,3 +15727,22 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - `TUnk7F161D0::SetFlag(mask, TUnk7F16810C)` is the shared helper behind Unk91/92/95:
   set in word 0, clear through `m_au[a_eOn]`. Unk87 and Unk7F163144 pass a local
   `TUnk7F16810C eOn = TUnk7F16810C_0` (a literal folds the index away).
+
+### AAIBehaviour: TBitField flags, T2ObjectPool enemy pool (9 more functions match)
+- The words at 0x1C and 0x20 are `TBitField<32> m_oFlags1C / m_oFlags20` (each has
+  the constructor's clearing loop in `__12AAIBehaviour`; `m_fUnk18` is in the
+  initializer list so its store comes first). Uses keep `.m_Values[0]` unless
+  `Set`/`IsSet` was shown to match (`/dev/shm` bitfix sweep: Unk7F1B75E4,
+  Unk7F1B8318, Unk7F1B91EC and parts of four other functions).
+- Unk7F1B91EC returns 1 when bit 4 of 0x1C is *clear*; the old source had it inverted.
+- The enemy pool at 0x30 is `T2ObjectPool<AAIBehaviourEnemy, 5>` (0x90 bytes with the
+  16-aligned objects; the old `m_aUnkB8` filler was its padding). Its ten virtual
+  functions and vtable are renamed to the template's names; the old
+  `TUnk7F1B9D9C` stand-in is gone.
+- Unk7F1B83D4 (add an enemy) tests the enemy *list's* `Size() == 5`, not the pool's
+  free count; it builds a new enemy with `m_oEnemyPool.NewObject()` (virtual Malloc,
+  placement new, `AAIBehaviourEnemy()` constructor) and inserts it sorted by threat
+  through an inline push returning `InsertBefore` (its result slot sits before the
+  loop's iterator temporaries). Still 1 short: the original copies the current node
+  to r11 for the compare (`mr r11, r9`); a functor, reference local or pointer
+  comparator all give the same code.
