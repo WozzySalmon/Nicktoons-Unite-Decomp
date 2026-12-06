@@ -28,7 +28,7 @@
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
 
-extern TINT lbl_80195DB8 __asm__("lbl_80195DB8");
+extern TINT lbl_80195DB8 __asm__("_t10TSingleton1Z12TUnk80195DB8.ms_pSingleton");
 extern TPString8 lbl_8019714C __asm__("lbl_8019714C");
 extern TPString8 lbl_80197150 __asm__("lbl_80197150");
 

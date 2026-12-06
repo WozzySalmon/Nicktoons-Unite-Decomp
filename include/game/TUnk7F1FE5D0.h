@@ -2,6 +2,7 @@
 #define GAME_TUNK7F1FE5D0_H
 
 #include "game/AModelInstance.h"
+#include "toshi/TRef.h"
 #include "game/TUnk7F1E8F14.h"
 #include "game/AParticle.h"
 #include "toshi/TPString8.h"
@@ -13,7 +14,7 @@
 class TUnk7F1FE5D0 {
 public:
     TUnk7F1FE5D0();
-    void Unk7F1FE7C4(TINT a_iUnk);
+    ~TUnk7F1FE5D0();
     void Unk7F1FE8A4(const TVector4 &a_rPosition, const TPooledString8 *a_pName1, TINT a_iUnk2,
                      TINT a_iUnk3, const TPooledString8 *a_pUnk4, const TPooledString8 *a_pName2,
                      TINT a_iUnk6, const TVector4 *a_pDirection, TFLOAT a_fUnk);
@@ -29,9 +30,7 @@ public:
     void Unk7F1FF6C8();
 
     TVector4 m_vec00;                  // 0x0
-    AModelInstance *m_ref10;      // 0x10
-    AModelInstance *m_ref14;      // 0x14
-    AModelInstance *m_ref18;      // 0x18
+    TRef<AModelInstance> m_aModels[3]; // 0x10..0x1B: the destructor releases them
     const TPString8 *m_pName1C;        // 0x1C
     const TPString8 *m_pName20;        // 0x20
     TINT m_iUnk24;                     // 0x24

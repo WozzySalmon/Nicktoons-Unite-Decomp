@@ -42,11 +42,15 @@
 TINT Unk7F1C5084(void *a_p) __asm__("fn_7F1C5084");
 void Unk7F0124B0(void *a_pOut, TINT a_i1, TINT a_i2, PPropertyValue *a_pValue) __asm__("fn_7F0124B0");
 
+// Two words the rats' destructor clears.
+extern TINT lbl_80195DB0 __asm__("lbl_80195DB0");
+extern TINT lbl_80195DB4 __asm__("lbl_80195DB4");
+
 TDEFINE_CLASS(ADPL1RatCatchingState, AMiniGameState, 0, 4);
 
 TUnk7F1FE320::TUnk7F1FE320()
 {
-    // Not decompiled yet: the original is 0x64 bytes.
+    Unk7F1FE500();
 }
 
 TUnk7F1FD720 *TUnk7F1FE320::Unk7F1FE384(void *a_pPlayer)
@@ -74,7 +78,6 @@ void TUnk7F1FE320::Unk7F1FE500()
 
 TUnk7F1FE320::~TUnk7F1FE320()
 {
-    // Not decompiled yet: the original is 0x80 bytes.
 }
 
 TUnk7F1FE5D0::TUnk7F1FE5D0()
@@ -82,9 +85,11 @@ TUnk7F1FE5D0::TUnk7F1FE5D0()
     // Not decompiled yet: the original is 0x1F4 bytes.
 }
 
-void TUnk7F1FE5D0::Unk7F1FE7C4(TINT a_iUnk)
+TUnk7F1FE5D0::~TUnk7F1FE5D0()
 {
-    // Not decompiled yet: the original is 0xE0 bytes.
+    lbl_80195DB0 = 0;
+    lbl_80195DB4 = 0;
+    Unk7F1FEFFC();
 }
 
 void TUnk7F1FE5D0::Unk7F1FE8A4(const TVector4 &a_rPosition, const TPooledString8 *a_pName1, TINT a_iUnk2,
@@ -106,7 +111,7 @@ void TUnk7F1FE5D0::Unk7F1FEF84()
 
 TBOOL TUnk7F1FE5D0::Unk7F1FEFCC() const
 {
-    return m_ref10 == TNULL && m_ref14 == TNULL && m_ref18 == TNULL;
+    return m_aModels[0] == TNULL && m_aModels[1] == TNULL && m_aModels[2] == TNULL;
 }
 
 void TUnk7F1FE5D0::Unk7F1FEFFC()
@@ -160,12 +165,11 @@ void TUnk7F1FE5D0::Unk7F1FF6C8()
 
 TUnk80195DB8::TUnk80195DB8()
 {
-    // Not decompiled yet: the original is 0x64 bytes.
+    Unk7F1FFACC();
 }
 
 TUnk80195DB8::~TUnk80195DB8()
 {
-    // Not decompiled yet: the original is 0x80 bytes.
 }
 
 TUnk7F1FE5D0 *TUnk80195DB8::Unk7F1FF90C(const TVector4 &a_rUnk1, const TPString8 &a_rUnk2,

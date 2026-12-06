@@ -15420,3 +15420,16 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   `Unk7F075F0C(this, -1000.0f, -1000.0f, 1000.0f, 1000.0f, 0xC, 0xC)`.
 - The destructor body does not call `m_oEntities.Clear()`; the list's own
   destructor does.
+
+### ADPL1RatCatchingState: the two rat managers are TSingletons; the rat's destructor
+- `TUnk7F1FE320` (ten TUnk7F1FD720) and `TUnk80195DB8` (eight
+  TUnk7F1FE5D0) store their singleton pointer before building the arrays and
+  clear it after destroying them: both are `TSingleton<...>` (the empty base
+  is the first 4 bytes). Constructors are just `Unk7F1FE500()` /
+  `Unk7F1FFACC()`; destructors are empty. `lbl_80195DA8`/`lbl_80195DB8` are
+  now the `_t10TSingleton1Z12...ms_pSingleton` names (aliases in
+  APhaseSoldier.cpp and Unk7F1D8960.cpp updated); their vtables are
+  `_vt.12TUnk7F1FE320`/`_vt.12TUnk80195DB8`.
+- `Unk7F1FE7C4__12TUnk7F1FE5D0i` was the rat's destructor (`_._12TUnk7F1FE5D0`):
+  it clears `lbl_80195DB0`/`lbl_80195DB4`, calls `Unk7F1FEFFC()`, and its
+  three models at 0x10 are `TRef<AModelInstance> m_aModels[3]`.
