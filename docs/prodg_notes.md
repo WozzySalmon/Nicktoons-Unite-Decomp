@@ -1490,3 +1490,18 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **The same holds the other way round:** `if (p != TNULL) { ...; return
   TTRUE; } return TFALSE;` puts the false return straight after the test.
   `if (p == TNULL) return TFALSE;` moves it to the end.
+- `obj->Set(TVector4(0, 0, 0, pSingleton->m_pData->m_fScale));` (a temporary
+  argument) loads the singleton into r9 and the member pointer into r11; a
+  named `TVector4 vScale(...)` local passed by name swaps them
+  (`Unk7F1D9410`, three functions).
+- `p->SetAlpha(m_iOn != 0 ? 1.0f : 0.0f);` loads `p` before testing `m_iOn`;
+  a float local set before the call tests first.
+- `L""` and `""` are separate `.rodata` constants (narrow strings are merged,
+  the 4-byte wide one is not): a zero word between two strings, after an
+  earlier `""`, is usually an `L""` from a header parsed between them
+  (`Unk7F00F128`: `TRenderName.h`, `TUnk7F20EFA4.h`, `TTextureFactory.h`).
+- Vtable `$$` on a constructor can mean wrongly named functions in
+  `symbols.txt`, not wrong code: `tools/vtcheck.py` now compares tables that
+  still have `lbl_` names in the original. A derived class with nothing to
+  destroy has a destructor that stores only the base vtable, so two
+  destructors look alike; each vtable's slot 1 says which is which.
