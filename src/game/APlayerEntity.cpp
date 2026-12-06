@@ -7,6 +7,7 @@
 #include "game/AApplication.h"
 #include "game/AFreeCamera.h"
 #include "game/TUnk80195B1C.h"
+#include "game/AShieldInvulnerability.h"
 #include "game/TUnk8019599C.h"
 #include "game/TUnk80195C40.h"
 #include "game/TUnk7F1E5D34.h"
@@ -2460,6 +2461,55 @@ void APlayerEntity::Unk7F0A2758(ANTWorldEntity *a_pSender)
     Unk7F0A2940(a_pSender);
     m_iUnk508 = 0;
     m_fUnk504 = 0.0f;
+}
+
+// The collision flag constants (ACalamitousCollisionEntity uses them too).
+extern const TINT lbl_80197CF8;
+extern const TINT lbl_80197CFC;
+
+// Ends a possession (0x44C): the player's and the character's collision
+// flags go back, the player reappears above the character with its own
+// input, motor and behaviour, and is thrown forward (3 times the character's
+// facing, 5 up); the shield flashes; with 0x454 set the character (an
+// AEnemy) gets its slot 146.
+void APlayerEntity::Unk7F0A5E1C()
+{
+    if (m_pUnk44C == TNULL) {
+        return;
+    }
+    m_pUnk20->m_iUnk38 = (lbl_80197CF8 & ~0x10) | 0x100;
+    m_iUnk24 = lbl_80197CFC | 0x108;
+    TVector4 vPosition = m_pUnk44C->m_vTranslation;
+    TVector4 *pExtent = m_pUnk44C->Unk7F084640();
+    vPosition.y -= pExtent->y + pExtent->y - g_cvCollisionVerticalPushback.m_fValue;
+    Unk7F084118(vPosition);
+    m_pUnk44C->Unk7F084650(static_cast<TObject *>(this), 0x8C, &m_vTranslation);
+    m_pUnk44C->m_iUnk24 = lbl_80197CFC | 0xA;
+    FindComponent<APlayerInputComponent>()->m_pUnk18 = m_oComponents.m_pMotor;
+    m_oComponents.m_pMotor->SetUnk10(1);
+    m_oComponents.m_pMotor->Unk37(0);
+    m_oComponents.m_pMotor->Unk39(0);
+    m_oComponents.GetBehaviour()->SetUnk10(1);
+    Unk7F082720();
+    Unk7F08461C(1);
+    TVector4 vVelocity = m_pUnk44C->Unk7F084050() * TVector4(3.0f, 0.0f, 3.0f, 1.0f);
+    vVelocity.y = 5.0f;
+    ANTCharEntity *pCharacter = m_pUnk44C;
+    m_pUnk44C = TNULL;
+    Unk7F084810(2, -1.0f);
+    m_oComponents.m_pMotor->Unk7F0BB150(1);
+    m_oComponents.m_pMotor->Unk7F0BB154(vVelocity, 0.35f, -15.0f);
+    vVelocity.NormaliseXZ();
+    m_oComponents.m_pMotor->Unk25(vVelocity);
+    Unk7F0803DC(m_iUnk174);
+    if (m_pUnk3AC != TNULL) {
+        static_cast<AShieldInvulnerability *>(m_pUnk3AC)->Unk7F1F2A90(1.0f);
+    }
+    if (m_iUnk454 != 0) {
+        ANTCharEntity &rCharacter = *pCharacter;
+        AEnemy &rEnemy = static_cast<AEnemy &>(rCharacter);
+        rEnemy.Unk7F0C07D8();
+    }
 }
 
 // ADanny's TClass (ADanny.h's includes would put the "[ERROR]" header string

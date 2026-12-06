@@ -148,7 +148,7 @@ public:
     TINT Unk7F0A69E0();
     void Unk7F0A6998(ANTCharEntity *a_pTarget);
     void *Unk7F0A6A04(ANTCharEntity *a_pTarget);
-    void Unk7F0A5E1C() __asm__("fn_7F0A5E1C");
+    void Unk7F0A5E1C();
 
     // fn_7F09B870: adds a component to the list at 0x510.
     void AddComponent(TUnk7F08861C *a_pComponent);

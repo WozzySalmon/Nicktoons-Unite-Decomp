@@ -14905,3 +14905,10 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   `fn_7F0A2758`'s `""` references. The unit names ADanny's class as
   `extern TClass g_oDannyClass __asm__("_6ADanny.ms_oClass")` instead (as
   Unk7F08A78C.cpp does).
+- `game/APlayerEntity.cpp`: `Unk7F0A5E1C` (ends a possession) verifies.
+  The launch velocity is one declaration, `TVector4 vVelocity =
+  m_pUnk44C->Unk7F084050() * TVector4(3.0f, 0.0f, 3.0f, 1.0f);` (its slot
+  comes before the temporaries'); the behaviour is reached through
+  `m_oComponents.GetBehaviour()`; the AEnemy call uses the reference-cast
+  rule in prodg_notes (`ANTCharEntity &r = *p; static_cast<AEnemy &>(r)`).
+  The collision constants are `extern const TINT lbl_80197CF8/CFC`.
