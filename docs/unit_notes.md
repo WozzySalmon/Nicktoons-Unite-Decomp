@@ -16192,3 +16192,11 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 
 - `Unk7F142384` (slot 77, the reset) verifies. Its eight constant stores come out of the scheduler as [last, first, seventh, second to sixth] of the source order. The source therefore lists 0x16C, 0x130, 0x134, 0x150, 0x158, 0x164, 0x170, 0x168.
 - `Unk7F082B5C`: state 4 ends with slot 77 (the reset), not slot 75. The homing step builds the direction straight from the target's slot 29 result. It uses the velocity `dir * m_fUnk168` both for the step and for the collision query. The query's seventh argument is an `int` out-value (`fn_7F068608`'s parameter is now `TINT *`, as `Unk7F062D44` already passed). The move calls `APickup2::Unk7F084118` directly (the original's `bl`, not slot 14). Still 193 vs 194: the original's frame is 16 bytes larger (a separate slot for the new position).
+
+### ASandyBehaviourEscort (Matching)
+
+- Every function verifies and the unit links from source (`Matching`). The earlier note at the top of this file (register allocation in four functions) is out of date.
+- `Unk7F1B7760` (slot 14): the escort chain's nodes are `TUnk7F1B93D4` (next at 0xD8, previous at 0xDC). The old source read them through ANTCharEntity's `m_oListenerD4`, which put the previous link at 0xD8 and the next at 0xD4. After stepping to a next node that exists, the function falls through to the navigator check; only the end of the chain returns early.
+- `Unk7F1B88AC` (slot 35): the hit reaction calls slot 122 (`Unk7F07DA44`) with the negated damage (`-Unk7F0768D4(id)`), not slot 46. The second test (slot 45 non-zero and slot 24 not 0x83, then schedule task 7 and slot 46) is inside the first `if`. Each use re-reads `m_pUnk0C`; only the middle block keeps it in a local.
+- `Unk7F0B5194`: the random offset is scaled by `TUnk8019599C::m_pUnk20->m_fUnk08` (offset 0x20, not 0x34). `dir *= scale` (OpenBarnyard's `TVector4::operator*=`, now in `TVector4.h`) gives the original's fresh `addi r3,r1,0x18` for the Multiply call; calling `dir.Multiply(scale)` directly keeps `&dir` in an extra saved register.
+- `Unk7F0B53A8`: `TVector4 vDiff = a - b; a_rOut = prev + vDiff * t;` sets the original's stack slots. A named `vScaled` or `vResult` moves them.

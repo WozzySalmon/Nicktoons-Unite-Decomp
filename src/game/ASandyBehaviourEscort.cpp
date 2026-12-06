@@ -9,6 +9,7 @@
 #include "game/ANTCharEntity.h"
 #include "game/ARandom.h"
 #include "game/ASandy.h"
+#include "game/TUnk7F1B93D4.h"
 #include "game/TUnk8019599C.h"
 #include "game/TUnk80195D14.h"
 #include "game/TUnk80195D48.h"
@@ -65,18 +66,19 @@ void ASandyBehaviourEscort::Unk7F1B7760()
     if (!(fDX * fDX + fDZ * fDZ > lbl_80195A90 * lbl_80195A90)) {
         if (m_iUnkEC != TNULL)
             return;
-        if (((ANTCharEntity *)m_pUnkC8)->m_oListenerD4.m_pPrev != TNULL) {
+        if (static_cast<TUnk7F1B93D4 *>(m_pUnkC8)->m_pUnkDC != TNULL) {
             TINT iZero = 0;
             TINT aiUnk[2];
             aiUnk[0] = iZero;
             aiUnk[1] = iZero;
-            ((ANTWorldEntity *)((ANTCharEntity *)m_pUnkC8)->m_oListenerD4.m_pPrev)->Unk7F08467C((ANTWorldEntity *)m_pUnkC8, aiUnk);
+            static_cast<TUnk7F1B93D4 *>(m_pUnkC8)->m_pUnkDC->Unk7F08467C(m_pUnkC8, aiUnk);
         }
         m_pUnkE0 = m_pUnkC8;
-        m_pUnkC8 = (ANTWorldEntity *)((ANTCharEntity *)m_pUnkC8)->m_oListenerD4.m_pNext;
-        if (m_pUnkC8 == TNULL)
+        m_pUnkC8 = static_cast<TUnk7F1B93D4 *>(m_pUnkC8)->m_pUnkD8;
+        if (m_pUnkC8 == TNULL) {
             ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(1);
-        return;
+            return;
+        }
     }
     if (m_iUnkEC == TNULL && Unk7F0B558C() == 0) {
         AAINavigator *pNav = (AAINavigator *)((ANTCharEntity *)m_pUnk0C)->m_oComponents.m_pNavigator;
@@ -108,24 +110,21 @@ TBOOL ASandyBehaviourEscort::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
 
 void ASandyBehaviourEscort::Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
 {
-    ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
     if (Unk7F077700(a_iId) && m_iUnkF0 == 0) {
-        if (pOwner->m_ucUnkB8 & 0x10)
-            pOwner->FindComponent<AAISchedule>()->Unk7F1C1548(0x79);
+        if (((ANTCharEntity *)m_pUnk0C)->m_ucUnkB8 & 0x10)
+            ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(0x79);
+        ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
         if (!(pOwner->m_fUnk178 > 0.0f)) {
             TVector4 vec = a_rcUnk - pOwner->m_vTranslation;
             vec.NormaliseXZ();
-            TVector4 pos = pOwner->Unk7F0847A8();
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FC0, pos, vec, TTRUE);
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FC0, pOwner->Unk7F0847A8(), vec, TTRUE);
             TUnk80195D48::ms_pSingleton->Unk7F1D9870(pOwner);
-            TINT iUnk = -Unk7F0768D4(a_iId);
-            pOwner->Unk7F084690();
-            (void)iUnk;
+            pOwner->Unk7F07DA44(-Unk7F0768D4(a_iId));
         }
-    }
-    if (pOwner->Unk7F084688() != 0 && pOwner->Unk7F084624() != 0x83) {
-        pOwner->FindComponent<AAISchedule>()->Unk7F1C1548(7);
-        pOwner->Unk7F084688();
+        if (((ANTCharEntity *)m_pUnk0C)->Unk7F084688() && ((ANTCharEntity *)m_pUnk0C)->Unk7F084624() != 0x83) {
+            ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(7);
+            ((ANTCharEntity *)m_pUnk0C)->Unk7F084690();
+        }
     }
 }
 
@@ -149,12 +148,11 @@ TBOOL ASandyBehaviourEscort::Unk7F0B5194(TVector4 &a_rOut)
 
     TVector4 vec;
     Unk7F0B53A8(vec);
-    TFLOAT fMin = -lbl_801984C8;
     TFLOAT fMax = lbl_801984C8;
-    TFLOAT fAngle = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
+    TFLOAT fMin = -fMax;
     TVector4 dir = TVector4::VEC_POSX;
-    dir.RotateY(fAngle);
-    dir.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk08);
+    dir.RotateY(fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat());
+    dir *= TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk08;
     a_rOut = vec + dir;
     return TTRUE;
 }
@@ -166,13 +164,8 @@ TBOOL ASandyBehaviourEscort::Unk7F0B53A8(TVector4 &a_rOut)
     if (m_pUnkE0 != TNULL) {
         ANTWorldEntity *pTarget = m_pUnkC8;
         ANTWorldEntity *pPrev = (ANTWorldEntity *)m_pUnkE0;
-        TFLOAT fDist = m_fUnkE4;
         TVector4 vDiff = pTarget->m_vTranslation - pPrev->m_vTranslation;
-        vDiff.w = pTarget->m_vTranslation.w;
-        TVector4 vScaled;
-        vScaled.Multiply(vDiff, fDist);
-        TVector4 vResult = pPrev->m_vTranslation + vScaled;
-        a_rOut = vResult;
+        a_rOut = pPrev->m_vTranslation + vDiff * m_fUnkE4;
     } else {
         a_rOut = ((ANTCharEntity *)m_pUnkC8)->m_vTranslation;
     }
