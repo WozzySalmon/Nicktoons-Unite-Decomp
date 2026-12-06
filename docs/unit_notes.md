@@ -16131,3 +16131,16 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - `Unk7F084708` writes the transformed shield offset into the bone matrix's translation and builds the facing basis in the same matrix (the old code dropped the position); the offset is `Unk7F084050() * 0.4` with y - 0.5 in one expression.
 - `Unk7F0F5684` keeps each found entity in a local until the pooled name is released, then stores it.
 - `Unk7F0F53E4` (168 vs 168) still differs: the original keeps the constant 1 for the last stack argument in a register across the loop.
+
+### ABikiniBottomRebelEntity (second pass)
+
+`game/ABikiniBottomRebelEntity.cpp`: 19 of 22 functions now verify (the two `_GLOBAL_` functions are instruction-identical but UNVERIFIED on their unnamed targets; the destructor is 44 vs 43). The unit stays NonMatching.
+- The seven pooled-string statics (`lbl_8012A0C0`..`lbl_8012A108`) are named `s_strABikiniBottomRebelEntity{BikiniRebel,IdleLP,Idle2,Idle3,Salute,RunLP,WalkLP}` from the static initialiser, which builds each from its string in that order.
+- Slot 146 is `TBOOL Unk146(const TPString8 &)` like `AFriendEntity`'s: returns 1 if the animation already plays, otherwise plays it and returns 0. Slot 133 (`Unk7F07C2F0`) switches on its argument (not `m_iUnk404`) and passes each animation name to slot 146 directly; case 1 is `run_lp` (the old code used `idle_lp`), and case 2 picks by `GetFloatRange(0, 5)`.
+- `m_strUnk2F4` is the "TargetPath" entity name, not an animation name.
+- The constructor sets `m_iUnk404`/`m_iUnk408` to -1 (no message; the original reuses the loop counter's final -1), and the vector for `Unk7F082B04` is (0.15, 0.6, 0.15, 1.0) (the old code swapped z and w).
+- Slot 33 (`Unk7F084650`) gets the player's `TObject` base (`+0x18`); it casts through a reference and reads `GetTranslation()`, and calls slot 12 of the found `ABikiniBottomRebelSchedule` with 0x7B (the salute schedule) without a null check (the old code null-checked and skipped the call).
+- `Unk7F1222C8` shows the bump-line text through `ShowMessage(text, time, 400)` on the world state.
+- Slot 141 (`Unk7F07C86C`): while `idle_lp` loops the timer counts down; at 0 it calls `Unk7F020DF4` on `idle_lp` and plays idle2 (for a random 7-9) or idle3 (10-11), setting the timer to that number. When `idle_lp` is not playing, the timer passing -7 (reset to 7) or the end of idle2/idle3 (`Unk7F122164`) calls `Unk7F020DF4` on both and plays `idle_lp`. The old code used the wrong names and order.
+- The target-name loop is `for (i = 0; i < n; i++) { if (i + 1 > 15) break; m_aUnk33C[i] = p[i]; }`.
+- Open: the destructor's `TString8[16]` array loop computes `this + 0x33C` into `r0` and copies it to `r29`; the original uses `r29` directly. `AActorTokenMiniGame`'s destructor has the same difference; an implicit destructor gives the same code.

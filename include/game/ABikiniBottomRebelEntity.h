@@ -30,14 +30,14 @@ public:
     virtual void Unk7F0797A4(); // slot 136: adds a schedule
     virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
 
-    virtual void Unk146();
+    virtual TBOOL Unk146(const TPString8 &a_rName); // slot 146
 
     bool Unk7F122164(const TPString8 &a_rName, TFLOAT a_fDeltaTime);
     void Unk7F12223C();
     void Unk7F1222C8();
 
     TINT m_iUnk2F0;                  // 0x2F0
-    TPString8 m_strUnk2F4;           // 0x2F4: pooled animation name
+    TPString8 m_strUnk2F4;           // 0x2F4: name of the target path entity
     ANTWorldEntity *m_pUnk2F8;       // 0x2F8: the entity found by its name
     ANTWorldEntity *m_apUnk2FC[16];   // 0x2FC: the entities found by name
     TString8 m_aUnk33C[16];          // 0x33C: 16 animation names

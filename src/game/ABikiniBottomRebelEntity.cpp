@@ -36,13 +36,11 @@ TDEFINE_CLASS(ABikiniBottomRebelEntity, AFriendEntity, 0x10000, 16);
 
 // fn_7F121750
 ABikiniBottomRebelEntity::ABikiniBottomRebelEntity()
-    : AFriendEntity(s_strABikiniBottomRebelEntityBikiniRebel.m_oString)
+    : AFriendEntity(s_strABikiniBottomRebelEntityBikiniRebel.m_oString), m_iUnk2F0(0), m_pUnk2F8(TNULL)
 {
-    m_iUnk2F0 = 0;
-    m_pUnk2F8 = TNULL;
-
-    m_iUnk408 = 0;
-    m_iUnk404 = 0;
+    // -1: no message (Unk7F1222C8 skips negative ids).
+    m_iUnk404 = -1;
+    m_iUnk408 = -1;
     m_fUnk3FC = 0.0f;
     m_iUnk400 = 0;
 
@@ -53,7 +51,7 @@ ABikiniBottomRebelEntity::ABikiniBottomRebelEntity()
 
     m_oComponents.m_pMotor->Unk13(2.0f);
 
-    TVector4 oUnk(0.15f, 0.6f, 1.0f, 0.15f);
+    TVector4 oUnk(0.15f, 0.6f, 0.15f, 1.0f);
     Unk7F082B04(oUnk);
 
     Unk7F08461C(1);
@@ -61,8 +59,8 @@ ABikiniBottomRebelEntity::ABikiniBottomRebelEntity()
 
     m_fUnk15C = 2.0f;
     m_fUnk158 = 0.8f;
-    for (TINT iZero = 15; iZero >= 0; iZero--)
-        m_apUnk2FC[iZero] = TNULL;
+    for (TINT i = 0; i < 16; i++)
+        m_apUnk2FC[i] = TNULL;
 }
 
 // fn_7F1218C0
@@ -105,14 +103,10 @@ void ABikiniBottomRebelEntity::Unk7F0828CC(TUnk7F069E78 *a_pUnk)
 
     TUnk7F0699C0 *pFound = pProps->Unk7F0699C0("Targets");
     if (pFound != TNULL && pFound->m_iUnk08 == 7) {
-        TINT i = 0;
-        if (pFound->m_iUnk0C > 0) {
-            const char **p = pFound->m_pUnk10;
-            while (i < pFound->m_iUnk0C && i + 1 <= 15) {
-                m_aUnk33C[i] = *p;
-                i++;
-                p++;
-            }
+        const char **p = pFound->m_pUnk10;
+        for (TINT i = 0; i < pFound->m_iUnk0C; i++) {
+            if (i + 1 > 15) break;
+            m_aUnk33C[i] = p[i];
         }
     }
 
@@ -132,9 +126,8 @@ void ABikiniBottomRebelEntity::Unk7F084654()
     for (TINT i = 0; i < 16; i++) {
         TString8 &rString = m_aUnk33C[i];
         if (rString != TNULL && (TUINT)rString.m_iStrLen > 0) {
-            TPString8 strTemp = TPString8::Create(TUnk80196050::GetTPString8Pool(),
-                                                  rString, TNULL);
-            m_apUnk2FC[i] = ANTEntityManager::ms_pSingleton->Unk7F081A3C(strTemp);
+            m_apUnk2FC[i] = ANTEntityManager::ms_pSingleton->Unk7F081A3C(
+                TPString8::Create(TUnk80196050::GetTPString8Pool(), rString, TNULL));
         } else {
             m_apUnk2FC[i] = TNULL;
         }
@@ -148,19 +141,22 @@ void ABikiniBottomRebelEntity::Unk7F084650(void *a_pPlayer, TINT a_iUnk, TVector
     if (a_pPlayer == TNULL)
         return;
 
-    TObject *pOther = (TObject *)a_pPlayer;
-    if (!pOther->GetClass()->IsA(&APlayerEntity::ms_oClass))
+    // a_pPlayer points at the entity's TObject base (0x18 into it).
+    TObject &rOther = *(TObject *)a_pPlayer;
+    if (!rOther.IsA(&APlayerEntity::ms_oClass))
         return;
 
     Unk7F1222C8();
 
-    TVector4 oDir = ((ANTWorldEntity *)a_pPlayer)->m_vTranslation - m_vTranslation;
+    ANTWorldEntity &rPlayer = static_cast<ANTWorldEntity &>(rOther);
+    TVector4 oDir = rPlayer.GetTranslation() - GetTranslation();
     oDir.NormaliseXZ();
-    m_oComponents.m_pNavigator->Unk7F1BCC7C(1);
-    m_oComponents.m_pNavigator->FaceDirection(oDir);
+    m_oComponents.GetNavigator()->Unk7F1BCC7C(1);
+    m_oComponents.GetNavigator()->FaceDirection(oDir);
 
-    ANTEntityComponent *pBehaviour = FindComponent<ABikiniBottomRebelSchedule>();
-    if (pBehaviour != TNULL && m_iUnk2F0 == 0) {
+    // Starts the salute schedule (0x7B).
+    FindComponent<ABikiniBottomRebelSchedule>()->Unk7F1C1548(0x7B);
+    if (m_iUnk2F0 == 0) {
         m_iUnk2F0 = 1;
         Unk7F12223C();
     }
@@ -169,28 +165,24 @@ void ABikiniBottomRebelEntity::Unk7F084650(void *a_pPlayer, TINT a_iUnk, TVector
 // fn_7F121E10
 void ABikiniBottomRebelEntity::Unk7F07C2F0(TINT a_iUnk)
 {
-    switch (m_iUnk404) {
+    switch (a_iUnk) {
     case 0x6D:
-        m_strUnk2F4 = s_strABikiniBottomRebelEntitySalute.m_oString;
-        Unk146();
+        Unk146(s_strABikiniBottomRebelEntitySalute.m_oString);
         return;
     case 1:
-        m_strUnk2F4 = s_strABikiniBottomRebelEntityIdleLP.m_oString;
-        Unk146();
+        Unk146(s_strABikiniBottomRebelEntityRunLP.m_oString);
         return;
     case 0:
-        m_strUnk2F4 = s_strABikiniBottomRebelEntityWalkLP.m_oString;
-        Unk146();
+        Unk146(s_strABikiniBottomRebelEntityWalkLP.m_oString);
         return;
     case 2: {
-        TFLOAT fRand = ARandom::ms_pSingleton->m_oRandom.GetFloat() * 5.0f;
+        TFLOAT fRand = ARandom::ms_pSingleton->m_oRandom.GetFloatRange(0.0f, 5.0f);
         if (!(fRand >= 3.0f))
-            m_strUnk2F4 = s_strABikiniBottomRebelEntityIdleLP.m_oString;
+            Unk146(s_strABikiniBottomRebelEntityIdleLP.m_oString);
         else if (!(fRand >= 4.0f))
-            m_strUnk2F4 = s_strABikiniBottomRebelEntityIdle2.m_oString;
+            Unk146(s_strABikiniBottomRebelEntityIdle2.m_oString);
         else
-            m_strUnk2F4 = s_strABikiniBottomRebelEntityIdle3.m_oString;
-        Unk146();
+            Unk146(s_strABikiniBottomRebelEntityIdle3.m_oString);
         return;
     }
     default:
@@ -202,58 +194,58 @@ void ABikiniBottomRebelEntity::Unk7F07C2F0(TINT a_iUnk)
 // fn_7F121FA0
 void ABikiniBottomRebelEntity::Unk7F07C86C(TFLOAT a_fDeltaTime)
 {
-    if (Unk7F084624() != 2) {
-        ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
-        return;
-    }
+    if (Unk7F084624() == 2) {
+        // After idle_lp has looped for the timer's 7 to 11 seconds, idle2 or
+        // idle3 plays once. When it ends (or the timer passes -7), idle_lp
+        // starts again with the timer at 7.
+        m_fUnk3FC -= a_fDeltaTime;
+        if (!(m_fUnk3FC > 0.0f) && m_pAnimD0->Unk7F020E64(s_strABikiniBottomRebelEntityIdleLP.m_oString)) {
+            TINT iTime = ARandom::ms_pSingleton->m_oRandom.GetInt(5) + 7;
+            m_pAnimD0->Unk7F020DF4(s_strABikiniBottomRebelEntityIdleLP.m_oString);
+            m_pAnimD0->PlayAnimation(iTime <= 9 ? s_strABikiniBottomRebelEntityIdle2.m_oString
+                                                : s_strABikiniBottomRebelEntityIdle3.m_oString);
+            m_fUnk3FC = iTime;
+            return;
+        }
 
-    m_fUnk3FC -= a_fDeltaTime;
-    if (m_fUnk3FC > 0.0f)
-        return;
+        if (m_pAnimD0->Unk7F020E64(s_strABikiniBottomRebelEntityIdleLP.m_oString))
+            return;
 
-    AAnimatableObject *pAnim = m_pAnimD0;
-    if (pAnim->Unk7F020E64(s_strABikiniBottomRebelEntityIdle2.m_oString)) {
-        TINT iRand = ARandom::ms_pSingleton->m_oRandom.GetInt(5) + 7;
-        pAnim->PlayAnimation(s_strABikiniBottomRebelEntityIdle2.m_oString);
-        pAnim->Unk7F020DF4(iRand <= 9 ? s_strABikiniBottomRebelEntityIdle2.m_oString : s_strABikiniBottomRebelEntityIdleLP.m_oString);
-        m_fUnk3FC = (TFLOAT)(TUINT16)iRand;
-        return;
-    }
-
-    TBOOL bReset = TFALSE;
-    if (!(m_fUnk3FC > -7.0f)) {
-        m_fUnk3FC = 7.0f;
-        bReset = TTRUE;
-    } else if (!Unk7F122164(s_strABikiniBottomRebelEntityIdle2.m_oString, a_fDeltaTime) &&
-               !Unk7F122164(s_strABikiniBottomRebelEntityIdleLP.m_oString, a_fDeltaTime)) {
-        return;
+        TBOOL bDone = TFALSE;
+        if (!(m_fUnk3FC > -7.0f)) {
+            bDone = TTRUE;
+            m_fUnk3FC = 7.0f;
+        }
+        if (!bDone)
+            bDone = Unk7F122164(s_strABikiniBottomRebelEntityIdle2.m_oString, a_fDeltaTime) ||
+                    Unk7F122164(s_strABikiniBottomRebelEntityIdle3.m_oString, a_fDeltaTime);
+        if (bDone) {
+            m_pAnimD0->Unk7F020DF4(s_strABikiniBottomRebelEntityIdle2.m_oString);
+            m_pAnimD0->Unk7F020DF4(s_strABikiniBottomRebelEntityIdle3.m_oString);
+            m_pAnimD0->PlayAnimation(s_strABikiniBottomRebelEntityIdleLP.m_oString);
+        }
     } else {
-        bReset = TTRUE;
-    }
-    if (bReset) {
-        pAnim->Unk7F020DF4(s_strABikiniBottomRebelEntityIdle2.m_oString);
-        pAnim->Unk7F020DF4(s_strABikiniBottomRebelEntityIdleLP.m_oString);
-        pAnim->PlayAnimation(s_strABikiniBottomRebelEntityIdleLP.m_oString);
+        ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
     }
 }
 
 // fn_7F122164
 bool ABikiniBottomRebelEntity::Unk7F122164(const TPString8 &a_rName, TFLOAT a_fDeltaTime)
 {
-    if ((m_pAnimD0)->Unk7F020E64(a_rName)) {
-        TFLOAT fTime = (m_pAnimD0)->Unk7F020F20(a_rName);
-        TFLOAT fLimit = (m_pAnimD0)->Unk7F020F98(a_rName);
-        fTime += a_fDeltaTime;
-        return fTime >= fLimit;
-    }
-    return false;
+    if (!m_pAnimD0->Unk7F020E64(a_rName))
+        return false;
+    TFLOAT fTime = m_pAnimD0->Unk7F020F20(a_rName);
+    return fTime + a_fDeltaTime >= m_pAnimD0->Unk7F020F98(a_rName);
 }
 
 // fn_7F1221EC
-void ABikiniBottomRebelEntity::Unk146()
+TBOOL ABikiniBottomRebelEntity::Unk146(const TPString8 &a_rName)
 {
-    if (!(m_pAnimD0)->Unk7F020E64(m_strUnk2F4))
-        (m_pAnimD0)->PlayAnimation(m_strUnk2F4);
+    if (m_pAnimD0->Unk7F020E64(a_rName) == TFALSE) {
+        m_pAnimD0->PlayAnimation(a_rName);
+        return TFALSE;
+    }
+    return TTRUE;
 }
 
 // fn_7F12223C
@@ -271,10 +263,8 @@ void ABikiniBottomRebelEntity::Unk7F1222C8()
     if (iUnk < 0)
         return;
 
-    TUnk80195958 *pHolder = TUnk80195958::ms_pSingleton;
-    TUnk80195958Inner *pInner = pHolder->m_pUnk58;
-    TUnk80195958 *pTarget = pInner->m_pUnk60;
-    TWCHAR *pString = T2Locale::ms_pSingleton->GetString(iUnk);
-    pInner->m_pfUnk64(pTarget, pString, 0x190,
-                     TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk58);
+    TUnk80195958::ms_pSingleton->ShowMessage(
+        T2Locale::ms_pSingleton->GetString(iUnk),
+        TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk58,
+        400);
 }
