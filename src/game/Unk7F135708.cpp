@@ -24,13 +24,11 @@ TDEFINE_CLASS(APropShieldGenerator, AWorldPropAnimated, 0x10000, 16);
 
 APropShieldGenerator::APropShieldGenerator()
     : AWorldPropAnimated(),
+      m_iUnk170(0),
+      m_iUnk174(0),
       m_oUnk190(1.0f, 1.0f),
       m_oUnk1A4(1.0f, 1.0f)
 {
-    m_iUnk170 = 0;
-    m_iUnk174 = 0;
-    m_apUnk1B8[0] = TNULL;
-    m_apUnk1B8[1] = TNULL;
     m_fUnk1C0 = 1.0f;
     m_fUnk1C4 = 1.0f;
     m_pUnk1C8 = TNULL;
@@ -38,6 +36,8 @@ APropShieldGenerator::APropShieldGenerator()
     m_iUnk1D0 = 0;
     m_pUnk1D4 = TNULL;
     m_iUnk1D8 = 0;
+    for (TINT i = 1; i >= 0; i--)
+        m_apUnk1B8[i] = TNULL;
 }
 
 APropShieldGenerator::~APropShieldGenerator()
@@ -252,42 +252,38 @@ void APropShieldGenerator::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_pUnk1C8->Unk7F082B5C(a_fDeltaTime);
 
     m_fUnk1C0 += a_fDeltaTime;
-    if (m_iUnk170 == 2) {
-        if (TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk124 <= m_fUnk1C0) {
-            Unk7F136FC8();
-            m_iUnk170 = 0;
-            m_fUnk1C0 = 0.0f;
-        }
-    } else if (m_iUnk170 > 2) {
-        return;
-    } else if (m_iUnk170 == 0) {
-        TFLOAT fPulse = sinf(m_fUnk1C0 * ms_fTwoPi);
-        if (m_pUnk180)
-            m_pUnk180->Unk7F05C5A0(fPulse * 0.125f + 0.875f);
-        TFLOAT fGlow = sinf(m_fUnk1C0 * (ms_fTwoPi * 1.5f)) * 0.10000000149011612f + 1.100000023841858f;
-        AModelInstance *pModel = m_pUnk184.Get();
-        if (pModel) {
-            pModel->m_vUnk20.x = fGlow;
-            pModel->m_vUnk20.y = fGlow;
-            pModel->m_vUnk20.z = fGlow;
-            pModel->m_vUnk20.w = 1.0f;
-        }
-        for (TINT i = 0; i < 2; i++) {
-            pModel = m_apUnk188[i].Get();
-            if (pModel) {
-                pModel->m_vUnk20.x = fGlow;
-                pModel->m_vUnk20.y = fGlow;
-                pModel->m_vUnk20.z = fGlow;
-                pModel->m_vUnk20.w = 1.0f;
+    switch (m_iUnk170) {
+        case 0: {
+            TFLOAT fPulse = sinf(m_fUnk1C0 * ms_fTwoPi);
+            if (m_pUnk180)
+                m_pUnk180->Unk7F05C5A0(fPulse * 0.125f + 0.875f);
+            TFLOAT fGlow = sinf(m_fUnk1C0 * (ms_fTwoPi * 1.5f)) * 0.10000000149011612f + 1.100000023841858f;
+            AModelInstance *pModel = m_pUnk184.Get();
+            if (pModel)
+                pModel->m_vUnk20.Set(fGlow, fGlow, fGlow, 1.0f);
+            for (TINT i = 0; i < 2; i++) {
+                AModelInstance *pPart = m_apUnk188[i].Get();
+                if (pPart)
+                    pPart->m_vUnk20.Set(fGlow, fGlow, fGlow, 1.0f);
             }
-        }
 
-        m_oUnk190.Unk7F1F6ED4(a_fDeltaTime);
-        m_oUnk1A4.Unk7F1F6ED4(a_fDeltaTime);
-        if (m_pUnk178)
-            m_pUnk178->Unk7F05CFAC(0, 0, m_oUnk190.m_fUnk0, m_oUnk190.m_fUnk4);
-        if (m_pUnk17C)
-            m_pUnk17C->Unk7F05CFAC(0, 0, m_oUnk1A4.m_fUnk0, m_oUnk1A4.m_fUnk4);
+            m_oUnk190.Unk7F1F6ED4(a_fDeltaTime);
+            m_oUnk1A4.Unk7F1F6ED4(a_fDeltaTime);
+            if (m_pUnk178)
+                m_pUnk178->Unk7F05CFAC(0, 0, m_oUnk190.GetUnk0(), m_oUnk190.GetUnk4());
+            if (m_pUnk17C)
+                m_pUnk17C->Unk7F05CFAC(0, 0, m_oUnk1A4.GetUnk0(), m_oUnk1A4.GetUnk4());
+            break;
+        }
+        case 2:
+            if (!(TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk124 > m_fUnk1C0)) {
+                Unk7F136FC8();
+                m_iUnk170 = 0;
+                m_fUnk1C0 = 0.0f;
+            }
+            break;
+        case 3:
+            break;
     }
 }
 
@@ -409,37 +405,39 @@ void APropShieldGenerator::Unk7F137120()
 void APropShieldGenerator::Unk7F137270()
 {
     TVector4 vPosition = m_vTranslation;
-    TVector4 vOtherPosition(m_vTranslation.x, m_vTranslation.y - 3.0f, m_vTranslation.z, m_vTranslation.w);
+    TVector4 vOtherPosition = vPosition;
+    vOtherPosition.y += -3.0f;
 
-    if (m_iUnk174 == 2) {
-        if (!m_apUnk1B8[0])
-            m_apUnk1B8[0] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
-                ms_strUnk80196EB8, vPosition, TVector4::VEC_NEGY, TTRUE);
-        if (!m_apUnk1B8[1])
-            m_apUnk1B8[1] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
-                ms_strUnk80196EBC, vPosition, TVector4::VEC_POSY, TTRUE);
-    } else if (m_iUnk174 > 3) {
-        if (m_iUnk174 == 4) {
+    switch (m_iUnk174) {
+        case 2:
+            if (!m_apUnk1B8[0])
+                m_apUnk1B8[0] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                    ms_strUnk80196EB8, vPosition, TVector4::VEC_NEGY, TTRUE);
+            if (!m_apUnk1B8[1])
+                m_apUnk1B8[1] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                    ms_strUnk80196EBC, vPosition, TVector4::VEC_POSY, TTRUE);
+            break;
+        case 4:
             if (!m_apUnk1B8[0])
                 m_apUnk1B8[0] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                     ms_strUnk80196EB0, vPosition, TVector4::VEC_NEGY, TTRUE);
             if (!m_apUnk1B8[1])
                 m_apUnk1B8[1] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                     ms_strUnk80196EB4, vPosition, TVector4::VEC_POSY, TTRUE);
-        } else {
+            break;
+        case 3:
+            if (!m_apUnk1B8[0])
+                m_apUnk1B8[0] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                    ms_strUnk80196EA8, vPosition, TVector4::VEC_NEGY, TTRUE);
+            if (!m_apUnk1B8[1])
+                m_apUnk1B8[1] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                    ms_strUnk80196EAC, vOtherPosition, TVector4::VEC_POSY, TTRUE);
+            break;
+        case 1:
+        default:
             m_apUnk1B8[0] = TNULL;
             m_apUnk1B8[1] = TNULL;
-        }
-    } else if (m_iUnk174 == 3) {
-        if (!m_apUnk1B8[0])
-            m_apUnk1B8[0] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
-                ms_strUnk80196EA8, vPosition, TVector4::VEC_NEGY, TTRUE);
-        if (!m_apUnk1B8[1])
-            m_apUnk1B8[1] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
-                ms_strUnk80196EAC, vOtherPosition, TVector4::VEC_POSY, TTRUE);
-    } else {
-        m_apUnk1B8[0] = TNULL;
-        m_apUnk1B8[1] = TNULL;
+            break;
     }
 }
 

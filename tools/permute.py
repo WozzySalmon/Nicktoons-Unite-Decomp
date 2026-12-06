@@ -165,7 +165,8 @@ def find_definition(text, qname):
 
 
 def type_names(text):
-    names = set(re.findall(r"\b(?:class|struct|union|enum)\s+(\w+)", text))
+    # A struct can carry an attribute before its name: struct __attribute__((aligned(16))) X.
+    names = set(re.findall(r"\b(?:class|struct|union|enum)\s+(?:__attribute__\s*\(\(.*?\)\)\s*)?(\w+)", text))
     for td in re.findall(r"\btypedef\b([^;]*);", text):
         m = re.search(r"\(\s*\*\s*(\w+)\s*\)", td) or re.search(r"(\w+)\s*(?:\[[^\]]*\]\s*)*$", td)
         if m:
