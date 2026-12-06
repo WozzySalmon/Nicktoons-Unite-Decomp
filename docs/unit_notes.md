@@ -15335,3 +15335,18 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   `m_pElement44 = TNULL` up. A sweep of those two statements' positions
   (best 10 off) and a hill climb over single moves (best 4 off, unnatural
   order) did not match.
+
+### TUnk7F1F6A24 / TUnk7F1F6C94 destructors are inline (AWalkerShield, APropDoorElectric)
+- The original `~TUnk7F1F6C94` (AWalkerShield, 0x7F1F6D88) has the parent's
+  destructor inlined, and `~TUnk7F1415D0` (APropDoorElectric) inlines its
+  member's `~TUnk7F1F6C94` and through it `~TUnk7F1F6A24` (vector Clear and
+  Reallocate, then the base vtables; the derived vtable stores are dead and
+  dropped). Both destructors are inline functions; their out-of-line copies
+  come from AWalkerShield, the unit with their vtables.
+- AWalkerShield.cpp now defines `inline TUnk7F1F6A24::~TUnk7F1F6A24() {}`,
+  and APropDoorElectric.cpp defines both inline, like Unk7F08ADB0.cpp and
+  Unk7F087F70.cpp. APropDoorElectric does not emit a copy of the vector's
+  `Clear` because of this.
+- AWalkerShield's function order still differs from the original (the
+  value classes and their template copies come before AWalkerShield's own
+  functions there).

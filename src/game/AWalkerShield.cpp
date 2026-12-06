@@ -86,7 +86,7 @@ TUnk7F1F6A24::TUnk7F1F6A24(TFLOAT a_fDuration)
 {
 }
 
-TUnk7F1F6A24::~TUnk7F1F6A24()
+inline TUnk7F1F6A24::~TUnk7F1F6A24()
 {
 }
 

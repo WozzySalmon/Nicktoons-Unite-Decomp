@@ -16,6 +16,11 @@ extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TCHAR *lbl_800B819C[] __asm__("lbl_800B819C");
 
 
+// The beam state's destructors are inline here (out of line in
+// game/AWalkerShield.cpp, which has their vtables).
+inline TUnk7F1F6A24::~TUnk7F1F6A24() {}
+inline TUnk7F1F6C94::~TUnk7F1F6C94() {}
+
 static const TFLOAT s_afOffsets[3] = {-0.8f, -2.4f, -3.8f};
 static const TFLOAT s_fNegOne = -1.0f;
 
