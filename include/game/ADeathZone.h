@@ -25,6 +25,11 @@ public:
 // The list is returned in a register pair: the original passes the result's
 // address as the hidden first argument (r3) and the list as the second (r4).
 struct TDeathZoneNodeRef {
+    TDeathZoneNodeRef(ADeathZoneEntry *a_pNode) : m_pNode(a_pNode) {}
+    ~TDeathZoneNodeRef() {}
+
+    TBOOL operator!=(const TDeathZoneNodeRef &a_rOther) const { return m_pNode != a_rOther.m_pNode; }
+
     ADeathZoneEntry *m_pNode;
 };
 

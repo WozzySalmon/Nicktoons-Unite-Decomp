@@ -188,22 +188,17 @@ void ADeathZone::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2
 
 TVector4 ADeathZone::Unk7F15EED4() const
 {
-    TVector4 oBest(0.0f, 1.0f, 0.0f, 0.0f);
-    TVector4 oRef = TUnk80195960::ms_pSingleton->m_vUnk1A0;
+    TVector4 oBest(0.0f, 0.0f, 0.0f, 1.0f);
     TFLOAT fBestSq = lbl_801984EC;
-    ANTWorldEntity *const *pEntity = m_apUnk184;
-    for (TINT i = 15; i != 0; i--) {
-        if (*pEntity == TNULL) {
-            pEntity++;
-            continue;
+    for (TINT i = 0; i < 15; i++) {
+        if (m_apUnk184[i]) {
+            TVector4 vRef = TUnk80195960::ms_pSingleton->m_vUnk1A0;
+            TFLOAT fDistSq = TVector4::DistanceSq(vRef, m_apUnk184[i]->m_vTranslation);
+            if (!(fDistSq >= fBestSq)) {
+                fBestSq = fDistSq;
+                oBest = m_apUnk184[i]->m_vTranslation;
+            }
         }
-        TVector4 *pPos = &(*pEntity)->m_vTranslation;
-        TFLOAT fDistSq = TVector4::DistanceSq(oRef, *pPos);
-        if (!(fDistSq >= fBestSq)) {
-            fBestSq = fDistSq;
-            oBest = *pPos;
-        }
-        pEntity++;
     }
     return oBest;
 }
@@ -211,18 +206,13 @@ TVector4 ADeathZone::Unk7F15EED4() const
 void ADeathZone::Unk7F15EFE4()
 {
     TDeathZoneNodeRef oIt = m_oList.Begin();
-    TDeathZoneNodeRef oEnd;
-    ADeathZoneEntry *pNode = oIt.m_pNode;
-    while ((oEnd = m_oList.End()), pNode != oEnd.m_pNode) {
-        ADeathZoneEntry *pEntry = pNode;
-        pNode = pNode->NextEntry();
-        ANTCharEntity *pChar = pEntry->m_pUnk08;
-        if (pChar == TNULL)
-            continue;
-        if (pChar->GetClass()->IsA(&APlayerEntity::ms_oClass)) {
+    while (oIt != m_oList.End()) {
+        ADeathZoneEntry *pEntry = oIt.m_pNode;
+        oIt.m_pNode = pEntry->NextEntry();
+        if (pEntry->m_pUnk08 && pEntry->m_pUnk08->IsA(&APlayerEntity::ms_oClass)) {
+            ANTCharEntity *pChar = pEntry->m_pUnk08;
             pChar->Unk7F080240();
-            TRef<AModelInstance> oModel = pChar->m_pAnimD0->GetModelRef();
-            oModel->m_vUnk50 = TVector4::VEC_ZERO;
+            pChar->m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
         }
     }
     while (!m_oList.IsEmpty()) {
@@ -256,11 +246,9 @@ void ADeathZone::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
     lbl_80195C18 = iUnk;
     TDeathZoneNodeRef oIt = m_oList.Begin();
-    TDeathZoneNodeRef oEnd;
-    ADeathZoneEntry *pNode = oIt.m_pNode;
-    while ((oEnd = m_oList.End()), pNode != oEnd.m_pNode) {
-        ADeathZoneEntry *pEntry = pNode;
-        pNode = pNode->NextEntry();
+    while (oIt != m_oList.End()) {
+        ADeathZoneEntry *pEntry = oIt.m_pNode;
+        oIt.m_pNode = pEntry->NextEntry();
         if (pEntry->m_iUnk14 == 2)
             continue;
         ANTCharEntity *pChar = pEntry->m_pUnk08;
@@ -395,17 +383,12 @@ void TDeathZoneList::Unk7F15F9A8()
 
 TDeathZoneNodeRef TDeathZoneList::Begin() const
 {
-    TDeathZoneNodeRef oRef;
-    oRef.m_pNode = static_cast<ADeathZoneEntry *>(m_oRoot.m_pNext);
-    return oRef;
+    return TDeathZoneNodeRef(static_cast<ADeathZoneEntry *>(m_oRoot.m_pNext));
 }
 
 TDeathZoneNodeRef TDeathZoneList::End() const
 {
-    TDeathZoneNodeRef oRef;
-    T2GenericDList::Node *pRoot = const_cast<T2GenericDList::Node *>(&m_oRoot);
-    oRef.m_pNode = static_cast<ADeathZoneEntry *>(pRoot);
-    return oRef;
+    return TDeathZoneNodeRef(static_cast<ADeathZoneEntry *>(const_cast<T2GenericDList::Node *>(&m_oRoot)));
 }
 
 ADeathZoneEntry *TDeathZoneList::Unk7F15FA10()
