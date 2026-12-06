@@ -119,12 +119,12 @@ void AProjectileDebris::Unk03(TFLOAT a_fDeltaTime)
             m_iUnk4C++;
             m_vUnk20.y *= -0.25f;
         } else {
-            Unk07();
+            Unk06();
             return;
         }
     }
     if (!(lbl_8019806C - 3.0f <= m_fUnk34)) {
-        Unk07();
+        Unk06();
         return;
     }
     AProjectile::Unk03(a_fDeltaTime);

@@ -55,30 +55,24 @@ void AProjectileFlareFalling::Unk7F18105C(TFLOAT a_fUnk)
     TUINT32 uiCount;
     AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
         &oBox, &uiCount, TNULL, 0, 500, 0, a_fUnk);
-    TClass *pIgnitableClass = &APropIgnitableBreakable::ms_oClass;
-    TClass *pInteractableClass = &APropInteractable::ms_oClass;
-    TClass *pEnemyClass = &AEnemy::ms_oClass;
 
-    TUINT32 i = 0;
-    TUINT32 iByte = 0;
-    while (i < uiCount) {
-        ANTWorldEntity *pEntity = apFound[iByte >> 3].m_pEntity;
-        if (pEntity->GetClass()->IsA(pIgnitableClass) ||
-            pEntity->GetClass()->IsA(pInteractableClass)) {
-            pEntity->Unk7F084650(static_cast<TObject *>(this), 7, &oBox);
-        } else if (pEntity->GetClass()->IsA(pEnemyClass)) {
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        if (apFound[i].m_pEntity->IsA(&APropIgnitableBreakable::ms_oClass) ||
+            apFound[i].m_pEntity->IsA(&APropInteractable::ms_oClass)) {
+            apFound[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 7, &oBox);
+        } else if (apFound[i].m_pEntity->IsA(&AEnemy::ms_oClass)) {
             // The search result points at the ANTCharEntity part of the enemy,
-            // whose AEnemy owner sits 0x10 before it. A reference cast avoids
-            // the null check a pointer downcast would add here.
-            AEnemy *pEnemy = &static_cast<AEnemy &>(*pEntity);
-            ANTCharEntity *pChar = static_cast<ANTCharEntity *>(pEntity);
-            if (pEnemy->Unk7F0BE9C8(0, 0, 0, 0) != 0 || pChar->Unk7F08466C() != 0 ||
-                pChar->Unk7F084664() != 0 || pChar->Unk7F0803B8() != TNULL) {
-                pEntity->Unk7F084650(static_cast<TObject *>(this), 7, &oBox);
+            // whose AEnemy owner sits 0x10 before it.
+            ANTWorldEntity &rEntity = *apFound[i].m_pEntity;
+            AEnemy &rEnemy = static_cast<AEnemy &>(rEntity);
+            // A stunned or otherwise busy enemy is only lit when slot 85
+            // returns something.
+            if ((rEnemy.Unk7F0C0840() == 0 && rEnemy.Unk7F084674() == 0 &&
+                 rEnemy.Unk7F08466C() == 0) ||
+                rEnemy.Unk7F0803B8() != TNULL) {
+                rEnemy.Unk7F084650(static_cast<TObject *>(this), 7, &oBox);
             }
         }
-        i++;
-        iByte += 8;
     }
 }
 
@@ -89,12 +83,12 @@ void AProjectileFlareFalling::Unk03(TFLOAT a_fDeltaTime)
 
     m_fUnk58 -= a_fDeltaTime;
     if (m_fUnk58 <= 0.0f) {
-        Unk07();
+        Unk06();
         return;
     }
 
     if (m_pUnk44) {
-        TFLOAT fAlpha = Unk08();
+        TFLOAT fAlpha = Unk09();
         TINT iMask = 0xFFFFFF00;
         m_pUnk44->m_uiColour = (TINT)(fAlpha * 255.0f) | iMask;
     }
@@ -124,7 +118,7 @@ void AProjectileFlareFalling::Unk03(TFLOAT a_fDeltaTime)
     if (TUnk801958E8::ms_pSingleton->Unk7F063D0C(vOld, vDelta, fMagnitude, TNULL, TNULL, 8, 0x41, 0x27) != TNULL) {
         m_vUnk20 = TVector4::VEC_ZERO;
         m_vUnk10 = TVector4::VEC_ZERO;
-        Unk07();
+        Unk06();
         return;
     }
 

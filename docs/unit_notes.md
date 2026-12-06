@@ -15766,3 +15766,14 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     `Unk6(on, this, actor index)` (not slot 5 with two arguments); Unk7F2391D0
     returns that call's result (1 when there is no actor). StartCommand's
     "TriggerProp" calls slot 43 `Unk7F08467C(TNULL, TNULL)`, not slot 42.
+- **AProjectile subclasses: vtable slots (2026-12-06).** AProjectileDebris,
+  AProjectileAirBlastVortex, AProjectileAirBlastGrenade and
+  AProjectileFlareFalling called Unk07/Unk08 where the original calls slot
+  Unk06 (vtable +0x38), and FlareFalling's Unk03 calls Unk09 (+0x50), not
+  Unk08. Instruction counts are unchanged; the call offsets now match.
+  - AProjectileFlare::Unk7F180558 and AProjectileFlareFalling::Unk7F18105C
+    (same function, hit kind 6 vs 7) match: a plain `for` loop reading
+    `apFound[i].m_pEntity` each time, `TObject::IsA` (hoists the class `lis`),
+    and `ANTWorldEntity &rEntity = *...; AEnemy &rEnemy = static_cast<AEnemy &>(rEntity);`
+    (no null check). An enemy is hit when slots 158, 42 and 41 all return 0,
+    or otherwise when slot 85 returns non-null; every call goes through AEnemy.

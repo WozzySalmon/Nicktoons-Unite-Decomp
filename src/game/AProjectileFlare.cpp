@@ -244,30 +244,26 @@ void AProjectileFlare::Unk7F180558(TFLOAT a_fUnk)
 {
     TVector4 vPosition(m_vUnk10);
     TUINT32 uiCount;
-    TUINT32 i = 0;
     AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &vPosition, &uiCount, TNULL, 0, 0x1F4, 0, a_fUnk);
-    TClass *pIgnitableClass = &APropIgnitableBreakable::ms_oClass;
-    TClass *pInteractableClass = &APropInteractable::ms_oClass;
-    TClass *pEnemyClass = &AEnemy::ms_oClass;
+        &vPosition, &uiCount, TNULL, 0, 500, 0, a_fUnk);
 
-    while (i < uiCount) {
-        AEntityHashResult *pCur = apFound + i;
-        ANTWorldEntity *pEntity = pCur->m_pEntity;
-        if (pEntity->GetClass()->IsA(pIgnitableClass) != 0 ||
-            pEntity->GetClass()->IsA(pInteractableClass) != 0) {
-            pEntity->Unk7F084650(static_cast<TObject *>(this), 6, &vPosition);
-        } else if (pEntity->GetClass()->IsA(pEnemyClass) != 0) {
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        if (apFound[i].m_pEntity->IsA(&APropIgnitableBreakable::ms_oClass) ||
+            apFound[i].m_pEntity->IsA(&APropInteractable::ms_oClass)) {
+            apFound[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 6, &vPosition);
+        } else if (apFound[i].m_pEntity->IsA(&AEnemy::ms_oClass)) {
             // The search result points at the ANTCharEntity part of the
-            // enemy; a reference cast reaches AEnemy without a null check.
-            AEnemy *pEnemy = &static_cast<AEnemy &>(*pEntity);
-            ANTCharEntity *pChar = static_cast<ANTCharEntity *>(pEntity);
-            if (pEnemy->Unk7F0C0840() != 0 || pChar->Unk7F084674() != 0 ||
-                pChar->Unk7F08466C() != 0 || pChar->Unk7F0803B8() != 0) {
-                pEntity->Unk7F084650(static_cast<TObject *>(this), 6, &vPosition);
+            // enemy, whose AEnemy owner sits 0x10 before it.
+            ANTWorldEntity &rEntity = *apFound[i].m_pEntity;
+            AEnemy &rEnemy = static_cast<AEnemy &>(rEntity);
+            // A stunned or otherwise busy enemy is only lit when slot 85
+            // returns something.
+            if ((rEnemy.Unk7F0C0840() == 0 && rEnemy.Unk7F084674() == 0 &&
+                 rEnemy.Unk7F08466C() == 0) ||
+                rEnemy.Unk7F0803B8() != TNULL) {
+                rEnemy.Unk7F084650(static_cast<TObject *>(this), 6, &vPosition);
             }
         }
-        ++i;
     }
 }
 

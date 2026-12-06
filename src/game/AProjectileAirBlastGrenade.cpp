@@ -225,7 +225,7 @@ void AProjectileAirBlastGrenade::Unk7F178AD0(TFLOAT a_fDeltaTime)
                     m_pUnkC4 = TNULL;
                 }
             } else {
-                Unk07();
+                Unk06();
             }
         }
     }
@@ -241,7 +241,7 @@ void AProjectileAirBlastGrenade::Unk7F179210(TFLOAT a_fDeltaTime)
 
     m_fUnk4C -= a_fDeltaTime;
     if (!(m_fUnk4C > 0.0f)) {
-        Unk07();
+        Unk06();
         return;
     }
 
