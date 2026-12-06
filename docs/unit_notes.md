@@ -15405,3 +15405,18 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   GCC's null-tested backward loop. Making it a real destructor needs those
   four member arrays split out of `m_aUnk0[16]` and the sorted array typed
   for `new[]`.
+
+### ANTEntityManager: TSingleton second base (constructor and destructor matched)
+- `ANTEntityManager : TObject, TSingleton<ANTEntityManager>` (as TGUIManager):
+  the constructor stores the singleton pointer between `TObject()` and the
+  vtable store; the destructor clears it after the members. The empty base
+  is the 4 bytes at 0x4 (was `m_pUnk04`). The pointer is defined with an
+  explicit specialization before `ms_iUnk04`, as the original's `.sdata`
+  has it first. `_16ANTEntityManager.ms_pSingleton` is now
+  `_t10TSingleton1Z16ANTEntityManager.ms_pSingleton` (Unk7F1FD52C.cpp's
+  alias updated).
+- The constructor's AEntityHash call passed its arguments in the wrong
+  order (ints where the floats go): it is
+  `Unk7F075F0C(this, -1000.0f, -1000.0f, 1000.0f, 1000.0f, 0xC, 0xC)`.
+- The destructor body does not call `m_oEntities.Clear()`; the list's own
+  destructor does.

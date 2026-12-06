@@ -3,6 +3,7 @@
 
 #include <new>
 #include "toshi/TObject.h"
+#include "toshi/TSingleton.h"
 #include "toshi/T2SList.h"
 #include "toshi/T2RedBlackTree.h"
 #include "toshi/TString8.h"
@@ -65,8 +66,10 @@ public:
 };
 
 // Owns the world entities loaded from a level's TRB and indexes their ids.
-// 0x24 bytes: vtable, entity list, then the id/count tree.
-class ANTEntityManager : public TObject {
+// 0x24 bytes: vtable, the empty TSingleton base (4 bytes), entity list,
+// then the id/count tree. The constructor stores the singleton pointer
+// before the vtable, as TGUIManager's does.
+class ANTEntityManager : public TObject, public TSingleton<ANTEntityManager> {
     TDECLARE_CLASS();
 
 public:
@@ -100,11 +103,10 @@ public:
     TFLOAT UnkStripped04() TSTRIPPED;
     TFLOAT UnkStripped05() TSTRIPPED;
 
-    void *m_pUnk04;                    // 0x04
+    // 0x04: the TSingleton base
     T2SList<ANTWorldEntity> m_oEntities; // 0x08
     TUnk7F0805A8Tree m_oTree;            // 0x0C
 
-    static ANTEntityManager *ms_pSingleton;
     static TINT ms_iUnk04;
 };
 

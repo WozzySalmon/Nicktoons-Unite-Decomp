@@ -40,15 +40,14 @@ extern const TFLOAT lbl_80197CF0[] __asm__("lbl_80197CF0");
 
 TDEFINE_CLASS(ANTEntityManager, TObject, 0x10000, 4);
 
-ANTEntityManager *ANTEntityManager::ms_pSingleton;
+template <> ANTEntityManager *TSingleton<ANTEntityManager>::ms_pSingleton = TNULL;
 TINT ANTEntityManager::ms_iUnk04;
 
 ANTEntityManager::ANTEntityManager() : m_oTree(&lbl_80197624)
 {
-    ms_pSingleton = this;
     ms_iUnk04 = 1;
-    AEntityHash::ms_pSingleton->Unk7F075F0C(this, 0xC, 0xC, -1000.0f, -1000.0f,
-                                               1000.0f, 1000.0f);
+    AEntityHash::ms_pSingleton->Unk7F075F0C(this, -1000.0f, -1000.0f, 1000.0f, 1000.0f,
+                                            0xC, 0xC);
 }
 
 ANTEntityManager::~ANTEntityManager()
@@ -60,8 +59,6 @@ ANTEntityManager::~ANTEntityManager()
         delete pEntity;
     }
     ms_iUnk04 = 0;
-    m_oEntities.Clear();
-    ms_pSingleton = TNULL;
 }
 
 ANTWorldEntity *ANTEntityManager::Unk7F080774(TClass *a_pClass)

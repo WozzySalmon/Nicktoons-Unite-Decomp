@@ -11,7 +11,7 @@
 // its stripped inline members would add their strings to this unit's .rodata,
 // which the original's doesn't have.
 class ANTEntityManager;
-extern ANTEntityManager *g_pEntityManager __asm__("_16ANTEntityManager.ms_pSingleton");
+extern ANTEntityManager *g_pEntityManager __asm__("_t10TSingleton1Z16ANTEntityManager.ms_pSingleton");
 ANTWorldEntity *Unk7F080774(ANTEntityManager *a_pManager, TClass *a_pClass) __asm__("Unk7F080774__16ANTEntityManagerP6TClass");
 
 TUnk80195DA0::TUnk80195DA0()
