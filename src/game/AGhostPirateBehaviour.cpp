@@ -54,7 +54,7 @@ void AGhostPirateBehaviour::Unk7F1B7760()
 
     Unk7F1B8028();
     iSchedule = 1;
-    if (Unk7F1B9338() != 0 && m_pUnkC4 && m_pUnkC4->m_fUnk0C == 0.0f) {
+    if (Unk7F1B9338() != 0 && IsUnkC4AtZero()) {
         ((TUnk7F0DE3C8 *)m_pUnk0C)->Unk7F0803DC(0xF);
         iSchedule = 0x3A;
     }
@@ -113,23 +113,22 @@ void AGhostPirateBehaviour::Unk7F0DE7F8()
     // The players list at 0x24, as ADannyBehaviour's slot 22 reads it.
     T2DList<TUnk7F0AEBDCNode> *pList = (T2DList<TUnk7F0AEBDCNode> *)&m_pUnk24;
     TUnk7F0AEBDCNode *pBest = TNULL;
+    T2DList<TUnk7F0AEBDCNode>::Iterator it;
     TFLOAT fBest = lbl_801984EC;
     T2DList<TUnk7F0AEBDCNode>::Iterator end = pList->End();
-    T2DList<TUnk7F0AEBDCNode>::Iterator it = pList->Begin();
-    while (it != end) {
-        TUnk7F0AEBDCNode *pNode = (TUnk7F0AEBDCNode *)it.m_pNode;
-        if ((void *)pNode->m_pUnk08 != Unk7F1B9338()) {
-            TFLOAT fDistance = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, pNode->m_pUnk08->m_vTranslation);
+    for (it = pList->Begin(); it != end; ++it) {
+        if ((void *)it->m_pUnk08 != Unk7F1B9338()) {
+            TFLOAT fDistance = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, it->m_pUnk08->m_vTranslation);
             if (!(fDistance >= fBest)) {
-                pBest = pNode;
+                pBest = it;
                 fBest = fDistance;
             }
         }
-        ++it;
     }
 
+    // Target the nearest player other than the current target.
     if (pBest)
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084664();
+        Unk7F1B9C64(pBest);
 }
 
 // Inline: emitted after the static initialiser.

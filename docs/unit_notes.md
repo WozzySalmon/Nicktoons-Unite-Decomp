@@ -16243,3 +16243,8 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 
 - Slot 14 verifies and the unit links from source. Same shape as APopperBehaviour's slot 14: `vDir` and `vForward` are declared first and assigned from temporaries. The target test is `Unk7F1B9338() != TNULL && IsUnkC4AtZero()`. The final choice is one `if` with `fDistance >= max || fDistance < min || !(fAngle <= 0.3f * lbl_801984C8)` (each form picked by its branch: `cror un,eq,gt`, `blt`, `cror un,eq,lt` to the else block).
 - Slot 29 (`Unk7F1B9C14`) is defined `inline`: the original emits it after the static initialiser.
+
+### AGhostPirateBehaviour (Matching)
+
+- Every function verifies and the unit links from source. `Unk7F0DE7F8` hands the nearest player other than the current target to the behaviour's own slot 40 (`Unk7F1B9C64(pBest)`); the old source called the owner's slot instead. The iterator is declared first (the default constructor stores 0), then `End()`, then `for (it = Begin(); ...)`; `it->m_pUnk08` is read through the iterator each time.
+- Slot 14's target test is `Unk7F1B9338() != 0 && IsUnkC4AtZero()`.
