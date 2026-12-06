@@ -122,19 +122,17 @@ void AWeaponShrinkGun::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
         TMatrix44 oMatrix;
         m_pUnk04->Unk7F05C25C(m_iUnk2E0, oMatrix);
         TClass *pTargetClass = &AJellyFishHarvester::ms_oClass;
-        TVector4 oPos = *(const TVector4 *)&oMatrix.m_f41;
+        TVector4 oPos = oMatrix.GetTranslation();
         ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(m_pEntity);
+        TObject &rObject = *pEntity;
         ANTWorldEntity *pTarget = pEntity->m_pUnk16C;
         if (!pTarget->GetClass()->IsA(pTargetClass) || !pTarget->Unk7F08466C()) {
             TVector4 *pPos = &oPos;
             pEffect->Unk7F1DDF50(*pPos, pTarget);
             m_iUnk2E4 = iActive;
             m_aUnk2E8[0] = pTarget;
-            void *pArg = TNULL;
-            if (pEntity)
-                pArg = &static_cast<TObject &>(*pEntity);
-            pTarget->Unk7F084650(pArg, 5, pPos);
-            Unk7F18B490(a_bUnk);
+            pTarget->Unk7F084650(pEntity ? &rObject : TNULL, 5, pPos);
+            Unk7F18B524(a_bUnk, TTRUE);
         }
     }
 }

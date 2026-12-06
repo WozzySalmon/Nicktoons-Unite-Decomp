@@ -15963,3 +15963,9 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   it and called slot 46 (AFleabotBoss), nothing (AJellyFishHarvester, which
   also read the bottom part's animation) or Unk7F07E24C (AWalker). The
   three functions are still far off for other reasons.
+- `game/AWeaponShrinkGun.cpp` Unk7F18BA10 (fire) matches: it ends with slot
+  12, `Unk7F18B524(a_bUnk, TTRUE)`, not slot 11 (Unk7F18B490). The muzzle
+  position is `oMatrix.GetTranslation()` (copied through a pointer), and
+  the hit's source is `pEntity ? &rObject : TNULL` with
+  `TObject &rObject = *pEntity;` bound early (the original adds 0x18 right
+  after loading the entity).
