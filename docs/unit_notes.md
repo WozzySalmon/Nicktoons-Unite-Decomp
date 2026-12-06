@@ -15070,3 +15070,15 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   reference, so the larger one's address is chosen). The other side is
   `vSide.Negate3(vSide)`. The tail is `if (test(side) == 0) { negate;
   return test(other side); } return TTRUE;`.
+- **AAIPathFinder::GetClosestReachableNode** (NonMatching: every
+  instruction matches, but the frame is 0x80 bytes where the original's is
+  0x90; nothing reads the extra 16 bytes at 0x38). It builds an unused
+  vector `(0, -box.y, 0, 1)` from slot 28 at 0x8 (a stripped debug use).
+  The goal (0x18) is declared before the start (0x28). The entity flags
+  are `m_oUnk84.IsSet(2/4/3)` in that order. The node test is
+  `IsFlagged(8)`. The ground loop resets the goal to the position when it
+  searches from the node. The jump and fly loops start with
+  `vStart = vGoal = a_rvPosition`. The 4.0f range is `.sdata2`'s
+  `lbl_801981C4` (an `extern const` defined at the end of the file). An
+  unused TVector4 local would fill the gap, but that is a dummy, so it is
+  not used.

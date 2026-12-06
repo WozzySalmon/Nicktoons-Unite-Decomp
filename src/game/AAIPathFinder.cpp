@@ -12,6 +12,9 @@
 #include "toshi/T2GlobalAllocator.h"
 
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
+// The cache search's node range (.sdata2, defined at the end of the file so
+// that it is loaded rather than folded).
+extern const TFLOAT lbl_801981C4;
 
 TDEFINE_CLASS(AAIPathFinder, ANavigatingComponent, 0x10000, 16);
 
@@ -329,74 +332,67 @@ AAINode *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, TU
 {
     if (a_rCache.m_iFilledSize == 0 ||
         !(TVector4::DistanceSq(a_rCache.m_vPosition, a_rvPosition) <= 0.04f * 1.0000001f)) {
-        AAINetwork::ClosestNodes &rNodes = AAINetwork::GetSingleton()->GetClosestNodes2(a_rvPosition, 4, 4.0f, 0xFF);
+        AAINetwork::ClosestNodes &rNodes = AAINetwork::GetSingleton()->GetClosestNodes2(a_rvPosition, 4, lbl_801981C4, 0xFF);
         for (TINT i = 0; i < rNodes.Size(); i++)
             a_rCache.m_apNodes[i] = rNodes.At(i).pNode;
         a_rCache.m_iFilledSize = rNodes.Size();
         a_rCache.m_vPosition = a_rvPosition;
     }
 
-    ANTCharEntity *pEntity = (ANTCharEntity *)m_pUnk0C;
-    AAIMoveProbe *pProbe = pEntity->m_oComponents.m_pMoveProbe;
+    AAIMoveProbe *pProbe = ((ANTCharEntity *)m_pUnk0C)->m_oComponents.m_pMoveProbe;
+    // Built from the bounding box and never read (a stripped debug use).
+    TVector4 vOffset(0.0f, -((ANTCharEntity *)m_pUnk0C)->Unk7F084640()->y, 0.0f, 1.0f);
     TINT iNumNodes = a_rCache.m_iFilledSize;
+    TVector4 vGoal = a_rvPosition;
     TVector4 vStart = a_rvPosition;
-    TVector4 vEnd = a_rvPosition;
-    TUINT uiFlags = pEntity->m_oUnk84.m_Values[0];
-    TBOOL bJump = 1;
-    if ((uiFlags & 0x4) == 0)
-        bJump = 0;
-    TBOOL bFly = 1;
-    if ((uiFlags & 0x8) == 0)
-        bFly = 0;
+    TBOOL bJump = ((ANTCharEntity *)m_pUnk0C)->m_oUnk84.IsSet(2);
+    TBOOL bGround = ((ANTCharEntity *)m_pUnk0C)->m_oUnk84.IsSet(4);
+    TBOOL bFly = ((ANTCharEntity *)m_pUnk0C)->m_oUnk84.IsSet(3);
 
-    if ((uiFlags & 0x10) != 0) {
+    if (bGround) {
         for (TINT i = 0; i < iNumNodes; i++) {
-            AAINode *pNode = a_rCache.m_apNodes[i];
-            if ((pNode->m_uiFlags & 8) == 0)
+            if (!a_rCache.m_apNodes[i]->IsFlagged(8))
                 continue;
-            TVector4 vNode = pNode->m_vPosition;
-            if (a_bFromNode)
-                vStart = vNode;
-            else
-                vEnd = vNode;
-            if (pProbe->CheckGroundMove(vStart, vEnd, a_uiProbeFlags) == 5) {
+            if (a_bFromNode) {
+                vStart = a_rCache.m_apNodes[i]->m_vPosition;
+                vGoal = a_rvPosition;
+            } else {
+                vGoal = a_rCache.m_apNodes[i]->m_vPosition;
+            }
+            if (pProbe->CheckGroundMove(vStart, vGoal, a_uiProbeFlags) == 5) {
                 a_rMoveKind = 0;
-                return pNode;
+                return a_rCache.m_apNodes[i];
             }
         }
     }
     if (bJump) {
-        vStart = a_rvPosition;
-        vEnd = a_rvPosition;
+        vStart = vGoal = a_rvPosition;
         for (TINT i = 0; i < iNumNodes; i++) {
-            AAINode *pNode = a_rCache.m_apNodes[i];
-            if ((pNode->m_uiFlags & 8) == 0)
+            if (!a_rCache.m_apNodes[i]->IsFlagged(8))
                 continue;
             if (a_bFromNode)
-                vStart = pNode->m_vPosition;
+                vStart = a_rCache.m_apNodes[i]->m_vPosition;
             else
-                vEnd = pNode->m_vPosition;
-            if (pEntity->Unk7F07EB78(vStart, vEnd) != 0 &&
-                pProbe->CheckJumpMove(vStart, vEnd, a_uiProbeFlags) == 5) {
+                vGoal = a_rCache.m_apNodes[i]->m_vPosition;
+            if (((ANTCharEntity *)m_pUnk0C)->Unk7F07EB78(vStart, vGoal) != 0 &&
+                pProbe->CheckJumpMove(vStart, vGoal, a_uiProbeFlags) == 5) {
                 a_rMoveKind = 1;
-                return pNode;
+                return a_rCache.m_apNodes[i];
             }
         }
     }
     if (bFly) {
-        vStart = a_rvPosition;
-        vEnd = a_rvPosition;
+        vStart = vGoal = a_rvPosition;
         for (TINT i = 0; i < iNumNodes; i++) {
-            AAINode *pNode = a_rCache.m_apNodes[i];
-            if ((pNode->m_uiFlags & 8) == 0)
+            if (!a_rCache.m_apNodes[i]->IsFlagged(8))
                 continue;
             if (a_bFromNode)
-                vStart = pNode->m_vPosition;
+                vStart = a_rCache.m_apNodes[i]->m_vPosition;
             else
-                vEnd = pNode->m_vPosition;
-            if (pProbe->CheckFlyMove(vStart, vEnd, a_uiProbeFlags) == 5) {
+                vGoal = a_rCache.m_apNodes[i]->m_vPosition;
+            if (pProbe->CheckFlyMove(vStart, vGoal, a_uiProbeFlags) == 5) {
                 a_rMoveKind = 2;
-                return pNode;
+                return a_rCache.m_apNodes[i];
             }
         }
     }
@@ -469,3 +465,5 @@ TBOOL AAIPathFinder::IsBlocked(TINT a_eProbeResult)
         return TTRUE;
     }
 }
+
+const TFLOAT lbl_801981C4 = 4.0f;
