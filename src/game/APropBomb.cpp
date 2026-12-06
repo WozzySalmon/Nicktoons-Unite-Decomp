@@ -376,7 +376,7 @@ void APropBomb::Unk7F126804()
         AEntityHashResult &rResult = aResults[i];
         ANTWorldEntity *pEntity = rResult.m_pEntity;
         if (pEntity->Unk7F0846BC() && !pEntity->Unk7F084688()) {
-            if (pEntity->GetClass()->IsA(&APlankton::ms_oClass) == TTRUE && pEntity->Unk7F084624() == 0x77)
+            if (pEntity->IsA(&APlankton::ms_oClass) == TTRUE && pEntity->Unk7F084624() == 0x77)
                 pEntity->Unk7F0836B8(*static_cast<TObject *>(this), &m_vTranslation, TNULL, TNULL);
             else if (((ANTCharEntity *)pEntity)->m_iUnk2B4 == 0) {
                 m_fUnk258 = 0.0f;
@@ -388,23 +388,16 @@ void APropBomb::Unk7F126804()
 
 void APropBomb::Unk7F126998()
 {
-    if (m_pUnk20)
-        return;
-    m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), TUnk80197CFC::ms_iFlags);
-    TRef<AModelInstance> ref;
-    ref = m_pAnimD0->GetModelRef();
-    TUINT32 iSet = ref->m_pUnk18->m_iUnk44;
-    ref = TNULL;
-    if (iSet != 0) {
-        TUnk7F067DE0 *pList = new TUnk7F067DE0();
-        ref = m_pAnimD0->GetModelRef();
-        pList->Unk7F067E24((TUnk7F067434 *)iSet, (TUnk7F0674F8 *)ref->m_pUnk04);
-        ref = TNULL;
-        m_pUnk20->m_pList = pList;
-    } else {
-        TVector4 *pVec = Unk7F084640();
-        TUnk7F068444 *pProbe = m_pUnk20;
-        pProbe->m_vUnk20 = *pVec;
+    if (!m_pUnk20) {
+        m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), TUnk80197CFC::ms_iFlags);
+        TUINT32 iSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_iUnk44;
+        if (iSet != 0) {
+            TUnk7F067DE0 *pList = new TUnk7F067DE0();
+            pList->Unk7F067E24((TUnk7F067434 *)iSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
+            m_pUnk20->m_pList = pList;
+        } else {
+            m_pUnk20->m_vUnk20 = *Unk7F084640();
+        }
     }
     m_pUnk20->m_iUnk38 = 0;
 }
@@ -413,18 +406,12 @@ void APropBomb::Unk7F126BB4(TPString8 &a_rName)
 {
     TUnk80195678 *pTable = TUnk80195678::ms_pSingleton;
     void *pFound = pTable->Unk7F021938(&a_rName);
-    if (!pFound) {
-        const TString8 *pString = &TPString8::ms_sEmpty;
-        if (a_rName.m_pPtr)
-            pString = &a_rName.m_pPtr->m_oString;
-        m_pAnimD0 = (AAnimatableObject *)pTable->Unk7F021524(pString->m_pBuffer, m_iUnk25C, 0);
-    } else {
+    if (pFound == TNULL)
+        m_pAnimD0 = (AAnimatableObject *)pTable->Unk7F021524(a_rName.GetString8().m_pBuffer, m_iUnk25C, 0);
+    else
         m_pAnimD0 = (AAnimatableObject *)pTable->Unk7F02149C(pFound, m_iUnk25C, 0);
-    }
-    Unk7F086BE0();
-    TRef<AModelInstance> ref;
-    ref = m_pAnimD0->GetModelRef();
-    ref->Unk7F05C808();
+    Unk7F086BE0(m_pAnimD0);
+    m_pAnimD0->GetModelRef()->Unk7F05C808();
 }
 
 void APropBomb::Unk7F083FF4(const TMatrix44 &a_rcTransform)
@@ -455,13 +442,11 @@ void APropBomb::Unk7F083C50()
 
 void APropBomb::Unk7F126DE0()
 {
-    TMatrix44 m = Unk7F083F24();
-    TVector4 v(m.m_f21, m.m_f22, m.m_f23, m.m_f24);
-    TVector4 oScaled = v * (m_fUnk270 * -0.2f);
-    TVector4 oPos = m_vTranslation + oScaled;
-    v.x = oPos.x;
-    m_oRef260->Unk7F05BEC0(v);
-    m_oRef264->Unk7F05BEC0(v);
+    TVector4 vPosition = Unk7F083F24().AsBasisVector4(BASISVECTOR_UP);
+    vPosition.Multiply(m_fUnk270 * -0.2f);
+    vPosition = m_vTranslation + vPosition;
+    m_oRef260->Unk7F05BEC0(vPosition);
+    m_oRef264->Unk7F05BEC0(vPosition);
 }
 
 void APropBomb::Unk7F126EE8()
@@ -513,14 +498,9 @@ void APropBomb::Unk7F127234(TINT a_iUnk)
 
 TBOOL APropBomb::Unk7F127260(ANTWorldEntity *a_pEntity) const
 {
-    TClass *pEnemyClass = &AEnemy::ms_oClass;
-    TClass *pInteractableClass = &APropInteractable::ms_oClass;
     TBOOL bResult = TFALSE;
-    if (a_pEntity->GetClass()->IsA(pEnemyClass) == 1) {
+    if (a_pEntity->IsA(&AEnemy::ms_oClass) == TTRUE || a_pEntity->IsA(&APropInteractable::ms_oClass) == TTRUE)
         bResult = TTRUE;
-    } else if (a_pEntity->GetClass()->IsA(pInteractableClass) == 1) {
-        bResult = TTRUE;
-    }
     return bResult;
 }
 
