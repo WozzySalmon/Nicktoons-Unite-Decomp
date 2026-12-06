@@ -127,14 +127,7 @@ void APropStamper::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
     TPString8 oStr;
     a_pProperties->Unk7F069F8C(oStr, "StamperType");
-    const char *pStr;
-    if (oStr.m_pPtr == TNULL) {
-        pStr = TPString8::ms_sEmpty.m_pBuffer;
-    }
-    else {
-        pStr = oStr.m_pPtr->m_oString.m_pBuffer;
-    }
-    m_iUnk174 = Unk7F139284(pStr);
+    m_iUnk174 = Unk7F139284(oStr.GetString());
 
     a_pProperties->Unk7F069C10(m_fUnk178, "StampDelay");
 
@@ -148,12 +141,11 @@ void APropStamper::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
     TVector4 vAABB;
     a_pProperties->Unk7F069EB8(vAABB, "AABBDimensions");
-    Unk7F084118(vAABB);
+    Unk7F082B04(vAABB);
 
     {
         TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
-        TString8 sBone("stamper_bone", TNULL);
-        m_iUnk200 = oRef->Unk7F05C1C0(sBone);
+        m_iUnk200 = oRef->Unk7F05C1C0(TString8("stamper_bone", TNULL));
     }
 
     a_pProperties->Unk7F069EB8(m_vUnk210, "RespawnPoint");
