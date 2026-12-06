@@ -576,42 +576,36 @@ void ASyndicateGrunt::Unk7F0C9760()
 
 void ASyndicateGrunt::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
-    ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(this);
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    void *pName = pFrame->m_strName.m_pPtr;
-    if (pName == s_strRecoilSG.m_oString.m_pPtr) {
-        if (pEntity->m_iUnk2B4 == 1) {
-            m_oComponents.m_pMotor->Unk37(0);
+    if (pFrame->m_strName == s_strShockSG.m_oString && GetUnk2B4() == 1) {
+        m_oComponents.m_pMotor->Unk37(0);
+        Unk7F084810(2, -1.0f);
+    } else if (pFrame->m_strName == s_strSparkSG.m_oString && GetUnk2B4() == 1) {
+        m_oComponents.m_pMotor->Unk37(0);
+        ANTWorldEntityAnimated *pAnimated = this;
+        if (pAnimated->m_pAnimD0->m_oUnk18.Unk7F024BC8() == 0)
             Unk7F084810(2, -1.0f);
-        }
-    } else if (pName == s_strShockSG.m_oString.m_pPtr) {
-        if (pEntity->m_iUnk2B4 == 1) {
-            m_oComponents.m_pMotor->Unk37(0);
-            if (pEntity->m_pAnimD0->m_oUnk18.Unk7F024BC8() == 0) {
-                m_oComponents.m_pMotor->Unk43(2);
-            }
-        }
-    } else if (pName == s_strBombReleaseSG.m_oString.m_pPtr) {
-        ((AAnimatableObject *)a_pBreakpoint)->PlayAnimation(s_strGruntBombSG.m_oString);
+    } else if (pFrame->m_strName == s_strKnockDownSG.m_oString) {
+        ((AAnimatableObject *)a_pBreakpoint)->PlayAnimation(s_strRestartSG.m_oString);
         m_oComponents.m_pMotor->Unk26();
-    } else if (pName == s_strGruntBombSG.m_oString.m_pPtr) {
-        m_oComponents.m_pMotor->Unk7F0BB174(1);
+    } else if (pFrame->m_strName == s_strRestartSG.m_oString) {
         m_oComponents.m_pMotor->Unk43(1);
+        m_oComponents.m_pMotor->Unk7F0BB174(1);
         m_oComponents.m_pMotor->Unk26();
         if (Unk7F084688() == 0) {
-            if (pEntity->m_iUnk2B4 != 1)
-                ::Unk7F079918(pEntity, 1);
+            if (GetUnk2B4() != 1)
+                Unk7F079918(1);
             else
                 Unk7F084810(2, -1.0f);
         }
-    } else if (pName == s_strSparkSG.m_oString.m_pPtr) {
+    } else if (pFrame->m_strName == s_strKnockBackSG.m_oString) {
         if (Unk7F084624() != 0xC && Unk7F084624() != 0xD) {
             m_oComponents.m_pMotor->Unk7F0BB174(1);
             if (Unk7F084688() == 0) {
-                if (pEntity->m_iUnk2B4 != 0)
+                if (GetUnk2B4() != 0)
                     Unk7F084810(2, -1.0f);
                 else
-                    ::Unk7F079918(pEntity, 1);
+                    Unk7F079918(1);
             }
         }
     }
