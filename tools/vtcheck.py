@@ -72,6 +72,43 @@ def compiled(obj):
     return res
 
 
+def guess_label(obj, name, addr):
+    """The original's label for a compiled vtable that has no name there yet.
+
+    Finds a function of the object that loads the table (`lis rX,_vt@ha`),
+    takes its address from symbols.txt, and reads the label the original
+    loads at the same offset. Returns None when no such function has an
+    address.
+    """
+    syms = subprocess.run([str(OBJDUMP), "-t", str(obj)], capture_output=True, text=True).stdout
+    funcs = []
+    for line in syms.splitlines():
+        m = re.match(r"([0-9a-f]+) .{7} \.(?:text|vmtext)\s+([0-9a-f]+) (\S+)$", line)
+        if m and int(m.group(2), 16):
+            funcs.append((int(m.group(1), 16), int(m.group(2), 16), m.group(3)))
+    out = subprocess.run([str(OBJDUMP), "-r", str(obj)], capture_output=True, text=True).stdout
+    section = None
+    for line in out.splitlines():
+        if line.startswith("RELOCATION RECORDS FOR"):
+            section = line.split("[")[1].split("]")[0]
+            continue
+        if section not in (".text", ".vmtext"):
+            continue
+        m = re.match(r"([0-9a-f]{8}) R_PPC_ADDR16_HA\s+(\S+)$", line)
+        if not m or m.group(2) != name:
+            continue
+        off = int(m.group(1), 16) & ~3
+        for start, size, fn in funcs:
+            if start <= off < start + size and fn in addr:
+                target = "%08X" % (addr[fn] + off - start)
+                for f in (ROOT / "build/GNOE78/asm").rglob("*.s"):
+                    text = f.read_text(errors="replace")
+                    mm = re.search(r"/\* " + target + r" .*?(lbl_[0-9A-F]{8})@ha", text)
+                    if mm:
+                        return mm.group(1)
+    return None
+
+
 def address(name, addr):
     """The address of a symbol name, a `fn_`/`lbl_` name or a number, or None."""
     if name in addr:
@@ -95,6 +132,14 @@ def main():
             continue
         for name, ours in compiled(obj).items():
             orig = original(name)
+            label = None
+            if orig is None:
+                label = guess_label(obj, name, addr)
+                if label is not None:
+                    orig = original(label)
+                    if orig is not None:
+                        print(f"{name}: compared with {label} (still a lbl_ label in the original)")
+                        orig = orig[:len(ours)]
             if orig is None:
                 # The original's table still has a lbl_ name: fncmp's $$ check
                 # on the constructor's vtable load compares it.
