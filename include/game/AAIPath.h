@@ -42,7 +42,6 @@ public:
 
     // Out-of-line copies emitted by AAINavigator's unit.
     static AAIWaypoint *Back(T2DList<AAIWaypoint> *a_pList);
-    static T2DList<AAIWaypoint>::Iterator Unk7F1BD934(T2DList<AAIWaypoint> *a_pList, AAIWaypoint *a_pItem);
 
     T2DList<AAIWaypoint> m_Path; // 0x18
 };

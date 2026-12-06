@@ -46,23 +46,20 @@ void AAIPath::RemoveWaypoints(AAIWaypoint *a_pStart, AAIWaypoint *a_pEnd)
 
 AAIWaypoint *AAIPath::ShortcutPath(AAIWaypoint *a_pStart, AAIWaypoint *a_pTarget, const TVector4 &a_rvPosition)
 {
-    if (a_pTarget->m_vPosition.IsEqual(a_rvPosition) == 1)
-    {
-        RemoveWaypoints(a_pStart, (AAIWaypoint *)a_pTarget->m_pPrev);
-        return a_pTarget;
+    if (a_pTarget->m_vPosition.IsEqual(a_rvPosition) != 1) {
+        AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
+        pWaypoint->m_vPosition = a_rvPosition;
+        pWaypoint->m_fRadius = 0.01f;
+        pWaypoint->m_pNode = TNULL;
+        for (TINT i = 0; i >= 0; i--)
+            (&pWaypoint->m_uiFlags)[i] = 0;
+        m_Path.InsertAfter(m_Path.Unk7F1BD934(a_pTarget), pWaypoint);
+        RemoveWaypoints(a_pStart, a_pTarget);
+        return pWaypoint;
     }
 
-    AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
-    pWaypoint->m_fRadius = 0.01f;
-    pWaypoint->m_vPosition = a_rvPosition;
-    pWaypoint->m_pNode = 0;
-    TUINT8 *pFlag = &pWaypoint->m_uiFlags;
-    TINT i = 0;
-    do { *pFlag-- = 0; } while (--i >= 0);
-
-    m_Path.InsertAfter(Unk7F1BD934(&m_Path, a_pTarget), pWaypoint);
-    RemoveWaypoints(a_pStart, a_pTarget);
-    return pWaypoint;
+    RemoveWaypoints(a_pStart, (AAIWaypoint *)a_pTarget->m_pPrev);
+    return a_pTarget;
 }
 
 TBOOL AAIPath::LookAheadOptimise(const OptimiseParams &a_rcParams, AAIWaypoint *a_pWaypoint, AAIWaypoint *&a_pNewWaypoint)

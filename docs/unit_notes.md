@@ -15082,3 +15082,11 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   `lbl_801981C4` (an `extern const` defined at the end of the file). An
   unused TVector4 local would fill the gap, but that is a dummy, so it is
   not used.
+- **AAIPath::ShortcutPath** (NonMatching): rewritten in the original's
+  order: the not-equal case first, the position copied before the radius,
+  the one-byte flag loop, and `m_Path.Unk7F1BD934(a_pTarget)` (the
+  by-value T2DList member; AAIPath's own static declaration was removed).
+  What is left: the original's frame has one more word (0x30 bytes, not
+  0x28). Its InsertAfter result temporary is at 0x8 and the iterator at
+  0xC, both addresses computed before the flag loop; this compile has them
+  the other way round. A named iterator local is further off.
