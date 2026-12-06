@@ -29,8 +29,6 @@ extern TCHAR lbl_801960AC[4];
 // AApplication::OnCreate replaces it.
 extern T2Allocator *(*lbl_801960B0)();
 
-// vsnprintf into a_szBuffer, then a 0 in its last byte.
-extern "C" TINT fn_7F29612C(TCHAR *a_szBuffer, TINT a_iSize, const TCHAR *a_szFormat, va_list a_vArgs);
 
 TPString8Static *TPString8Static::ms_pHead = TNULL;
 TPString8Static *TPString8Static::ms_pTail = TNULL;
@@ -89,8 +87,6 @@ extern TCHAR lbl_801759E0[0x400];
 extern "C" TWCHAR *fn_8000B0BC(const TWCHAR *a_wszString, TWCHAR a_wcFind);
 extern "C" TINT fn_8000B194(const TWCHAR *a_wszString);
 extern "C" TWCHAR *fn_8000B234(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iLength);
-// vswprintf into a_wszBuffer (as fn_7F29612C for TString8).
-extern "C" TINT fn_7F2963F4(TWCHAR *a_wszBuffer, TINT a_iSize, const TWCHAR *a_wszFormat, va_list a_vArgs);
 
 // Frees with the string's allocator, or TFree without one. Written out at each
 // use: an inline function evaluates its argument once, before the test.
@@ -314,7 +310,7 @@ TString16 &TString16::Format(const TWCHAR *a_wszFormat, ...)
     TWCHAR wszBuffer[0x400];
     va_list vArgs;
     va_start(vArgs, a_wszFormat);
-    fn_7F2963F4(wszBuffer, 0x400, a_wszFormat, vArgs);
+    TStringManager::String16FormatV(wszBuffer, 0x400, a_wszFormat, vArgs);
     Copy(wszBuffer, -1);
     return *this;
 }
@@ -596,7 +592,7 @@ TString8 &TString8::Format(const TCHAR *a_szFormat, ...)
     TCHAR szBuffer[0x400];
     va_list vArgs;
     va_start(vArgs, a_szFormat);
-    fn_7F29612C(szBuffer, sizeof(szBuffer), a_szFormat, vArgs);
+    TStringManager::String8FormatV(szBuffer, sizeof(szBuffer), a_szFormat, vArgs);
     Copy(szBuffer, -1);
     return *this;
 }

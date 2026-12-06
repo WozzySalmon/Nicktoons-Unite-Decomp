@@ -369,11 +369,14 @@ void ABINKMoviePlayer::Mute(TBOOL a_bMute)
 
 void ABINKMoviePlayer::SetVolume(TFLOAT a_fVolume)
 {
+    // Near miss (18 of 42): the original converts the volume after the
+    // loop's first test.
     TINT iMaxVolume = 0x10000;
     m_fVolume = a_fVolume;
-    TFLOAT fVolume = a_fVolume * iMaxVolume;
+    TINT iVolume = (TINT)(a_fVolume * iMaxVolume);
     for (TINT i = 0; i < m_hBink->NumTracks; i++)
-        BinkSetVolume(m_hBink, m_hBink->TrackIDs[i], (TINT)fVolume);}
+        BinkSetVolume(m_hBink, m_hBink->TrackIDs[i], iVolume);
+}
 
 void *BinkAlloc(TUINT a_uiSize)
 {

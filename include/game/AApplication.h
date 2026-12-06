@@ -41,7 +41,7 @@ public:
 };
 class TUnk7F03AE80 : public TUnk7F03AE80Base { // 0xAAF60 bytes, at AApplication+0x48
 public:
-    TUnk7F03AE80() __asm__("fn_7F03AE80");
+    TUnk7F03AE80() __asm__("__13ASoundManager");
     void Unk7F03D4A4(const TPString8 &a_rName, TFLOAT a_fUnk, TFLOAT a_fUnk2) __asm__("Unk7F03D4A4__13ASoundManagerRC9TPString8ff"); // fn_7F03D4A4
     void Unk7F03FD24(TINT a_iUnk) __asm__("Unk7F03FD24__13ASoundManageri"); // fn_7F03FD24
     void Unk7F040F0C(TINT a_iUnk) __asm__("Unk7F040F0C__13ASoundManageri"); // fn_7F040F0C

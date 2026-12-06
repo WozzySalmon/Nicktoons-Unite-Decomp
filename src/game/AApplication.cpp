@@ -37,7 +37,7 @@ void fn_80019220(TINT, TINT, TINT);
 void fn_8003B4C8(TINT *, TINT);
 void fn_8003A67C(void);
 void fn_80041F0C(void);
-TINT fn_7F245788(void);
+TINT fn_7F245788(void) __asm__("Create__14ALocaleManager");
 void fn_7F006748(TINT);
 }
 extern TBOOL (*g_pfnIsVisible)(TUnk7F2458BC *) __asm__("_14TUnkGUIElement.ms_pfnIsVisible");
@@ -123,7 +123,7 @@ class TUnk80195F10 {
 public:
     TUnk80195F10(); // fn_7F23EF68, 0x418 bytes
     ~TUnk80195F10(); // fn_7F23EFE8
-    void Update();   // fn_7F23F04C
+    void Update() __asm__("Unk7F23F04C__12TUnk80195F10"); // fn_7F23F04C
     UNK_SINGLETON_STATICS(TUnk80195F10, "_t10TSingleton1Z12TUnk80195F10.ms_pSingleton");
     TINT m_unk00[0x418 / 4];
 };
@@ -156,7 +156,7 @@ public:
     virtual ~TUnk80195D0C();
 };
 extern "C" {
-void Unk7F02FEF4();
+void Unk7F02FEF4() __asm__("Unk7F02FEF4__Fv");
 void fn_7F2ADC38(void);
 void fn_7F2BA7F0(void);
 void fn_7F263FA4(void);
@@ -189,7 +189,7 @@ extern TINT lbl_80195B20;
 extern "C" {
 void fn_7F006B28(TINT *, TINT *, TINT);
 void fn_7F015224(void);
-void Unk7F02FE88();
+void Unk7F02FE88() __asm__("Unk7F02FE88__Fv");
 }
 
 // The object InitApp makes last: a SaveLoadSKU (game/SaveLoadSKU.cpp) whose

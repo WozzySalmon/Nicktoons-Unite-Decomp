@@ -15836,3 +15836,13 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   fn_7F052524 are BeginRender, DrawMovie, CreateSurfaces and SetVolume
   (call sites in the verified Render and PlayMovie, and their own calls).
   The source defines them in a different order from the original.
+- **Stale `__asm__` labels (2026-12-06).** TString's Format calls
+  `TStringManager::String8FormatV/String16FormatV` (the old `fn_7F29612C` /
+  `fn_7F2963F4` externs pointed at renamed symbols). AApplication's
+  placeholders now use `__13ASoundManager`, `Create__14ALocaleManager`,
+  `Unk7F23F04C__12TUnk80195F10`, `Unk7F02FE88__Fv` and `Unk7F02FEF4__Fv`.
+  Named from their verified callers and their own near-identical code:
+  Unk7F1D9898 (TUnk7F1D9754), Unk7F1E2B98 (TUnk7F1E28BC), Unk7F16F350
+  (AProjectileCrockerPowerDrain), Unk7F1DEEFC (TUnk7F1DE9D0), Unk7F1DA1A4
+  (TUnk7F1D9EBC), Unk7F1DA820 (TUnk7F1DA5E4), and fn_7F064A8C as the
+  TUnk80195910 constructor.
