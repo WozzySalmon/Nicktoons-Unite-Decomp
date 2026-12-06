@@ -1458,3 +1458,35 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   pointer is strength-reduced (`stb; subic.; subi; bge`); the same loop in an
   inline function, or over the array, uses `stbx` (AAIWaypoint flags,
   AAISteer::AttemptSteer).
+- **A `crclr` before a call means the callee returns a class by value; a
+  constructor call never has one.** A small out-of-line body that looks
+  like an iterator constructor (`lwz r0,0(r4); mr r9,r3; stw r0,0(r9)`) is
+  just as likely a `Begin() const` copy (hidden return pointer in r3,
+  `this` in r4). If its calls have `crclr`, it is the by-value function
+  (Nicktoons Unite!: two `T2DList<AAIWaypoint>::Iterator` "constructors"
+  were `Begin()` and another by-value member).
+- **The order of the saved argument copies gives the order of mixed
+  parameters:** the prologue copies parameters to saved registers in
+  declaration order across both register files, so `fmr f31,f1` before
+  `mr r28,r6` means the float parameter comes before the pointer in r6
+  (Nicktoons Unite!'s `BuildPathLocal(AAINode *, void *, TFLOAT, const
+  TVector4 *)`, de Blob's has the same order).
+- **A bit-test helper's result negated into a variable:** with `return (x &
+  m) != 0;`, `TBOOL b = !Test(...)` combines into `mfcr`/`rlwinm`. Written
+  as `if ((x & m) == 0) return TFALSE; return TTRUE;`, it keeps the
+  original's `li rN,1; andi.; bne; li rN,0` and an `xori rN,rN,1` for the
+  `!`. `if (x & m) return TTRUE; return TFALSE;` gives `li rN,0; beq;
+  li rN,1` instead.
+- **`!(flags & 1)` on a `TUINT8` member as an `if` test can give `xori`;
+  `(flags & 1) == 0` gives the plain `andi.; bne`.**
+- **An empty `case N: break;` changes a switch's compare tree.** Cases
+  {0, 1, 2} plus a `default` that does nothing gave `cmpwi 0; blt; cmpwi 1;
+  ble; cmpwi 2; bne`. Adding `case 3: break;` gave the original's `cmpwi 2;
+  beq; bgt; cmpwi 0; blt` (Nicktoons Unite! AAINavigator tick).
+- **One `if` with `||` puts an early `return` inline:** `if (a || b)
+  return TFALSE; ...; return TTRUE;` keeps `li r3,0; b end` right after
+  the tests. Two separate `if`s (or `&&` around the body) move the false
+  return to the end of the function.
+- **The same holds the other way round:** `if (p != TNULL) { ...; return
+  TTRUE; } return TFALSE;` puts the false return straight after the test.
+  `if (p == TNULL) return TFALSE;` moves it to the end.
