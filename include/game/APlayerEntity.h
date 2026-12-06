@@ -160,13 +160,13 @@ public:
 
     virtual void Unk7F09FC4C(TINT a_iUnk); // slot 145: ABob's constructor passes 0
     virtual TBOOL Unk7F0A2B08(); // slot 146
-    virtual TBOOL Unk7F09CFE4() __asm__("fn_7F09CFE4"); // slot 147
+    virtual TBOOL Unk7F09CFE4(); // slot 147
     virtual void Unk7F09B9C8(TINT a_iUnk) __asm__("fn_7F09B9C8"); // slot 148
     virtual void Unk7F09C968(TINT a_iPressed); // slot 149
     virtual TINT Unk7F09D14C(TINT a_iOn, TINT a_iRetry) __asm__("fn_7F09D14C"); // slot 150: a_iOn 1 = on, else off (a_iRetry: remember the request when the player can't do it yet)
     virtual void Unk7F0A2D5C() __asm__("fn_7F0A2D5C"); // slot 151
     virtual void Unk7F0A2DE0() __asm__("fn_7F0A2DE0"); // slot 152
-    virtual TBOOL Unk7F09C650(TINT a_iUnk, ANTWorldEntity *a_pOther) __asm__("fn_7F09C650"); // slot 153
+    virtual TBOOL Unk7F09C650(TINT a_iUnk, ANTWorldEntity *a_pOther); // slot 153
     virtual TINT Unk7F0A3AE0(); // slot 154
     virtual TBOOL Unk7F0A3BDC(); // slot 155
     virtual void Unk7F0A3CFC(); // slot 156

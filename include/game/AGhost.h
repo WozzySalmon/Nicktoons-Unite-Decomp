@@ -47,7 +47,7 @@ public:
     virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
     virtual void Unk7F0BE57C(TFLOAT a_fUnk1, TFLOAT a_fUnk2); // slot 152
-    virtual void Unk7F0C0834(ANTWorldEntity *a_pEntity); // slot 155
+    virtual void Unk7F0C0834(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 155
     virtual TINT Unk7F0BE9C8(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4); // slot 157
     virtual void Unk7F0BE470(); // slot 166
     virtual void Unk7F0BF248(); // slot 167

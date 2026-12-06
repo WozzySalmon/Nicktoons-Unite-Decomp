@@ -87,7 +87,7 @@ public:
     virtual void Unk7F0BE57C(TFLOAT a_fUnk1, TFLOAT a_fUnk2); // slot 152
     virtual TBOOL Unk7F0BFE78(ANTCharEntity *a_pTarget); // slot 153
     virtual TBOOL Unk7F0BDF80(TINT a_iKind); // slot 154
-    virtual void Unk7F0C0834(ANTWorldEntity *a_pEntity); // slot 155: AGhost reads an entity in r4
+    virtual void Unk7F0C0834(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 155: AGhost reads an entity in r4; APlayerEntity slot 153 passes itself and its weapon state (0x174)
     virtual void Unk7F0BFB04(TINT a_iUnk); // slot 156
     // Slots 40, 52, 81, 104, 105, 111, 123, 128, 146, 148, 149, 155, 158,
     // 161-164, 174 and 175 are inline: src/game/AEnemy.cpp defines them in

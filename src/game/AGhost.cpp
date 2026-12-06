@@ -299,7 +299,7 @@ TINT AGhost::Unk7F0BD6E0()
 
 // Near miss: the original computes all three differences of each vector
 // subtraction before storing any of them.
-void AGhost::Unk7F0C0834(ANTWorldEntity *a_pEntity)
+void AGhost::Unk7F0C0834(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 {
     if (GHOST_CHAR->Unk7F084624() == 3 && m_iUnk430 != 1) {
         TVector4 vFacing = a_pEntity->Unk7F084050();

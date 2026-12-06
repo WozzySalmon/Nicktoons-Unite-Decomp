@@ -332,6 +332,64 @@ TINT APlayerEntity::Unk7F0A3AE0()
 }
 
 // Slot 163.
+// Slot 153: uses the weapon in hand on a_pOther when slot 163 allows it (an
+// enemy target is told first, through its slot 155); otherwise the aiming
+// stops (slot 176, or just the flag at 0x380).
+TBOOL APlayerEntity::Unk7F09C650(TINT a_iUnk, ANTWorldEntity *a_pOther)
+{
+    if (!Unk7F09C768((TINT)a_pOther)) {
+        if (m_iUnk3B8 != 0) {
+            Unk7F0A3240();
+        } else {
+            m_iUnk380 = 0;
+        }
+        return 0;
+    }
+    TClass *pEnemyClass;
+    if (a_pOther != TNULL && (pEnemyClass = &AEnemy::ms_oClass, a_pOther->GetClass()->IsA(pEnemyClass))) {
+        AEnemy &rEnemy = static_cast<AEnemy &>(*a_pOther);
+        rEnemy.Unk7F0C0834(this, m_iUnk174);
+    }
+    Unk7F0A76E4(a_iUnk);
+    return 1;
+}
+
+// Slot 147: TTRUE when the player can use the weapon in hand: not aiming
+// (0x380), slot 94 off, the motor's slot 15 on, something left to pay with,
+// no prop held, not in the slot 42 state unless 0x52C and the base test
+// allow it, in a standing or running state, and the invulnerability shield
+// not up.
+TBOOL APlayerEntity::Unk7F09CFE4()
+{
+    if (m_iUnk380 == 1 || Unk7F0803D4() == 1 || !m_oComponents.m_pMotor->Unk15() || IsEmpty() == TTRUE ||
+        m_iUnk340 == 1) {
+        return 0;
+    }
+    if (Unk7F084674()) {
+        TBOOL bAllowed = TFALSE;
+        if (m_iUnk52C != 0 && ANTCharEntity::Unk7F07CC04()) {
+            bAllowed = TTRUE;
+        }
+        if (!bAllowed) {
+            return 0;
+        }
+    }
+    switch (Unk7F084624()) {
+    case 0:
+    case 1:
+    case 2:
+    case 15:
+    case 16: {
+        TBOOL bResult = TFALSE;
+        if (m_pUnk3AC == TNULL || !m_pUnk3AC->Unk7F1ED4DC()) {
+            bResult = TTRUE;
+        }
+        return bResult;
+    }
+    }
+    return 0;
+}
+
 TBOOL APlayerEntity::Unk7F09C768(TINT)
 {
     if (m_iUnk31C != 1 && m_iUnk3A4 != 1 && m_iUnk430 == 0 && m_iUnk40C == 0) {

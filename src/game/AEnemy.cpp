@@ -1017,7 +1017,7 @@ inline void AEnemy::Unk7F0C0818() {}
 inline TINT AEnemy::Unk7F080484() { return 1; }
 inline TBOOL AEnemy::Unk7F080388() { return GetUnk2B4(); }
 inline TBOOL AEnemy::Unk7F0846BC() { return TTRUE; }
-inline void AEnemy::Unk7F0C0834(ANTWorldEntity *a_pEntity) {}
+inline void AEnemy::Unk7F0C0834(ANTWorldEntity *a_pEntity, TINT a_iUnk) {}
 inline TINT AEnemy::Unk7F084664() { return 1; }
 inline TINT AEnemy::Unk7F0C0840() { return m_iUnk3A0; }
 inline TBOOL AEnemy::Unk7F0C0848() { return m_oUnk3D4.IsSet(4) == TTRUE; }
