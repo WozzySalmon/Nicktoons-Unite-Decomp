@@ -203,7 +203,7 @@ struct TUnk7F1DF694Slot {
 };
 
 // Four coloured particles that can be switched on and off by id (vtable
-// lbl_8009B488, inline destructor fn_7F1DFEB0).
+// lbl_8009B488, inline destructor 0x7F1DFEB0).
 class TUnk7F1DF694 {
 public:
     TUnk7F1DF694();

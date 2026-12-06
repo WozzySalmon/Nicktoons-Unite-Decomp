@@ -75,7 +75,7 @@ public:
 };
 
 // The four lists the world keeps while it loads (0x60 bytes). Its destructor
-// is out of line (fn_7F06D118).
+// is out of line (`_._17TUnk7F06A114Lists`, 0x7F06D118).
 class TUnk7F06A114Lists {
 public:
     TUnk7F06A114Lists()
