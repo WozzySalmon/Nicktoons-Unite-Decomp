@@ -34,8 +34,14 @@ def symbols():
     return addr
 
 
+def asm_files():
+    """The disassembly files, newest first: dtk leaves files of old splits
+    behind, and a table can be in one of those too."""
+    return sorted((ROOT / "build/GNOE78/asm").rglob("*.s"), key=lambda f: f.stat().st_mtime, reverse=True)
+
+
 def original(name):
-    for f in (ROOT / "build/GNOE78/asm").rglob("*.s"):
+    for f in asm_files():
         text = f.read_text(errors="replace")
         m = re.search(r"^\.obj " + re.escape(name) + r", \w+\n(.*?)^\.endobj", text, re.M | re.S)
         if m:
@@ -101,7 +107,7 @@ def guess_label(obj, name, addr):
         for start, size, fn in funcs:
             if start <= off < start + size and fn in addr:
                 target = "%08X" % (addr[fn] + off - start)
-                for f in (ROOT / "build/GNOE78/asm").rglob("*.s"):
+                for f in asm_files():
                     text = f.read_text(errors="replace")
                     mm = re.search(r"/\* " + target + r" .*?(lbl_[0-9A-F]{8})@ha", text)
                     if mm:
