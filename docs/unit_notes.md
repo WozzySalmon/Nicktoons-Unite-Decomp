@@ -14883,3 +14883,13 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   emits the two zero stores in reverse, so the 0x40C one comes last and
   joins the shared store). The camera position is
   `TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation()`.
+- `game/APlayerEntity.cpp` slot 141 (`fn_7F0A1DC0`, the movement
+  animation per motor state) is written, 6 words off: the found-animation
+  path's branch should skip the shared null test (see the source comment
+  for what was tried). The lookup is a helper taking the player (the
+  original re-reads `m_pAnimD0` before `PlayAnimation`) and the name by
+  reference (the "pickup_run" address is kept whole in a register), with
+  the result in an out-reference (returning it puts the found value in r3
+  first). The pooled names "run" (lbl_801971EC), "walk" (lbl_801972C4) and
+  "idle" (lbl_801970A8) and the 0.4 speed floors (lbl_80195A2C/30) are
+  declared at the top of that part of the file.

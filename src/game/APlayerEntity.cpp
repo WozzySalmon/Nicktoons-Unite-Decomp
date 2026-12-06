@@ -431,6 +431,84 @@ TINT Unk7F09D14CImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry)
     return 1;
 }
 
+// The pooled animation names "run", "walk" and "idle" (game/Unk7F045B60.cpp's
+// table), and the slowest a walk or run animation plays.
+extern TPString8 lbl_801971EC __asm__("lbl_801971EC");
+extern TPString8 lbl_801972C4 __asm__("lbl_801972C4");
+extern TPString8 lbl_801970A8 __asm__("lbl_801970A8");
+extern TPString8 lbl_80196EC0 __asm__("lbl_80196EC0");
+extern TFLOAT lbl_80195A2C __asm__("lbl_80195A2C");
+extern TFLOAT lbl_80195A30 __asm__("lbl_80195A30");
+
+// The player's animation a_rcName if it is playing, else starts it.
+static inline void FindOrPlayAnimation(APlayerEntity *a_pPlayer, const TPString8 &a_rcName, TUnk7F02496C *&a_rpAnim)
+{
+    a_rpAnim = a_pPlayer->m_pAnimD0->m_oUnk18.Unk7F024B3C(a_pPlayer->m_pAnimD0->m_oUnk18.m_llAnimRefs, a_rcName);
+    if (a_rpAnim == TNULL) {
+        a_rpAnim = a_pPlayer->m_pAnimD0->PlayAnimation(a_rcName);
+    }
+}
+
+// NonMatching (6 words): when the animation is already playing, the
+// original's branch goes straight to the speed code; here it goes to the
+// null test of the shared tail first (tried: the helper as a return value,
+// a ternary, an early return, the lookups written out, the outer test as
+// an early break).
+// Slot 141: the movement animation for the motor state (1 run, 0 walk,
+// 2 idle): "chained" while held by a walker's chains, the pickup ones while
+// carrying, else the plain ones; walk and run play at the motor's speed
+// ratio, at least 0.4.
+
+void APlayerEntity::Unk7F07C86C(TFLOAT a_fDeltaTime)
+{
+    TUnk7F074AB4 *pMotor = m_oComponents.m_pMotor;
+    switch (Unk7F084624()) {
+    case 1: {
+        TUnk7F02496C *pAnim;
+        if (m_pUnk4E0 != TNULL) {
+            FindOrPlayAnimation(this, lbl_80196EC0, pAnim);
+        } else if (m_iUnk340 == 1) {
+            FindOrPlayAnimation(this, s_strAPlayerEntityPickupRun.m_oString, pAnim);
+        } else {
+            FindOrPlayAnimation(this, lbl_801971EC, pAnim);
+        }
+        if (pAnim != TNULL) {
+            TFLOAT fRatio = pMotor->Unk11() / pMotor->Unk12();
+            pAnim->Unk7F0246C8(TMath::Max(fRatio, lbl_80195A2C));
+        }
+        break;
+    }
+    case 0: {
+        TUnk7F02496C *pAnim;
+        if (m_pUnk4E0 != TNULL) {
+            FindOrPlayAnimation(this, lbl_80196EC0, pAnim);
+        } else if (m_iUnk340 == 1) {
+            FindOrPlayAnimation(this, s_strAPlayerEntityPickupRun.m_oString, pAnim);
+        } else {
+            FindOrPlayAnimation(this, lbl_801972C4, pAnim);
+        }
+        if (pAnim != TNULL) {
+            TFLOAT fRatio = pMotor->Unk11() / pMotor->Unk12();
+            pAnim->Unk7F0246C8(TMath::Max(fRatio, lbl_80195A30));
+        }
+        break;
+    }
+    case 2:
+        if (m_pUnk4E0 != TNULL) {
+            if (!m_pAnimD0->Unk7F020E64(lbl_80196EC0)) {
+                m_pAnimD0->PlayAnimation(lbl_80196EC0);
+            }
+        } else if (m_iUnk340 == 1) {
+            if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntityPickupIdle.m_oString)) {
+                m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupIdle.m_oString);
+            }
+        } else if (m_pAnimD0->m_oUnk18.Unk7F024BC8() == TNULL) {
+            m_pAnimD0->PlayAnimation(lbl_801970A8);
+        }
+        break;
+    }
+}
+
 // Slot 165: picks the target for the weapon in hand (when it can pay for
 // a_iUnk's shot, else slot 185): the current one at 0x16C if it is still in
 // the behaviour's range (slot 25), within 60 degrees of the motor's facing,
@@ -2208,7 +2286,6 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
 }
 
 // The pooled animation names "chained" and "chained_struggle" (game/Unk7F045B60.cpp's table).
-extern TPString8 lbl_80196EC0 __asm__("lbl_80196EC0");
 extern TPString8 lbl_80196EC4 __asm__("lbl_80196EC4");
 
 // Holds the walker's chains that caught this player; TNULL lets it go.

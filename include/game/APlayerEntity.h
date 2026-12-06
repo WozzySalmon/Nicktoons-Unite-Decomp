@@ -72,7 +72,7 @@ public:
     virtual void Unk7F07C2F0(TINT a_iUnk = 0) __asm__("fn_7F0A03BC"); // slot 133
     virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk) __asm__("fn_7F0A1BC4"); // slot 138
     virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry) __asm__("fn_7F0A20B8"); // slot 140
-    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime) __asm__("fn_7F0A1DC0"); // slot 141
+    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime) __asm__("fn_7F0A1DC0"); // slot 141: the movement animation
 
     // Other functions of this unit that subclasses call.
     TBOOL Unk7F0A6934(TINT a_iState, TFLOAT a_fTime);
