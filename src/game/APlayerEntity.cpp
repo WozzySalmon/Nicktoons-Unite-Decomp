@@ -523,6 +523,79 @@ void APlayerEntity::Unk7F084654()
     ANTWorldEntityAnimated::Unk7F084654();
 }
 
+// Slot 148: the action button (a_iUnk 1: released, which ends the charge
+// started at 0x448). Holding a prop, the player throws it towards the
+// nearest target (kind 9) when it is in front, else straight ahead; otherwise
+// the player uses the nearest usable thing (slot 164), or with nothing to use
+// starts a charge (slot 192) when not possessing.
+void APlayerEntity::Unk7F09B9C8(TINT a_iUnk)
+{
+    if (a_iUnk == 1) {
+        if (m_iUnk448 != 0) {
+            Unk7F0A7710(1);
+            m_iUnk448 = 0;
+        }
+        return;
+    }
+    if (Unk7F084688() != 0 || m_iUnk3A4 == 1 || m_iUnk380 == 1 || m_fUnk534 > 0.0f) {
+        return;
+    }
+    if (m_iUnk340 == 1) {
+        switch (Unk7F084624()) {
+        case 0:
+        case 1:
+        case 2: {
+            TVector4 vDirection;
+            ANTWorldEntity *pTarget = Unk7F0A0CE8(9, 1);
+            if (pTarget != TNULL) {
+                vDirection = pTarget->m_vTranslation - GetTranslation();
+                vDirection.NormaliseXZ();
+                if (!(DotXZ(vDirection, Unk7F084050()) >= 0.0f)) {
+                    vDirection = Unk7F084050();
+                }
+            } else {
+                vDirection = Unk7F084050();
+            }
+            if (Unk7F0A52D4(&vDirection) == 1) {
+                Unk7F084810(9, -1.0f);
+            }
+            break;
+        }
+        }
+        return;
+    }
+    if (Unk7F07B170()) {
+        return;
+    }
+    if (TUnk80195D14::ms_pSingleton->Unk7F1C7358() == 1) {
+        Unk7F0A2940(this);
+        return;
+    }
+    TINT iUsed = 0;
+    ANTWorldEntity *pTarget = Unk7F0A0CE8(0, 0);
+    if (pTarget != TNULL) {
+        switch (Unk7F084624()) {
+        case 0:
+        case 1:
+        case 2:
+        case 15:
+        case 16:
+            if (m_iUnk380 == 0) {
+                iUsed = Unk7F09BDF0(pTarget);
+            }
+            break;
+        }
+    }
+    if (iUsed != 0) {
+        return;
+    }
+    TBOOL bCharge = Unk7F0A7708();
+    if (bCharge == 1 && a_iUnk == 0 && (m_pUnk44C == TNULL || m_iUnk454 == 0)) {
+        Unk7F0A7710(0);
+        m_iUnk448 = bCharge;
+    }
+}
+
 // The collision flag constants (ACalamitousCollisionEntity uses them too).
 extern const TINT lbl_80197CF8;
 extern const TINT lbl_80197CFC;
