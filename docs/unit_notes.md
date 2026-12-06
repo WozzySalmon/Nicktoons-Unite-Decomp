@@ -15795,3 +15795,32 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     `Unk7F0BFDC4()` (not slot 147), test slot 24, use `m_pAnimD0`, and pass
     the argument to the base. Unk7F0BCCC0 resets the target and vector only
     when its argument is 0 and calls the schedule's slot 12 with no null test.
+- **AGoddardISD (2026-12-06).** The static strings at 0x80128D1C.. are
+  named after their literals (`s_strGoddardisd` .. `s_strGoddardImmShield`,
+  in declaration order). With the labels named, several functions turned
+  out to use the wrong strings:
+  - Unk7F07C2F0 plays `goddard_pulse` (0x49), `goddard_claw` (0x4B, the
+    only case that sets 0x400), `goddard_spawnout` (0x4D), `goddard_spawn`
+    (0x4C), `death` (0x83) and `goddard_beam` (0x4A).
+  - Unk7F07C86C and Unk7F080490 use `goddard_beam`.
+  - Unk7F080534: `IsExactly` on the frame class, slot 24 for the state,
+    `shoot_beam`/`shoot_move`/`shoot_end` in state 0x4A (the end case copies
+    the motor's slot-24 vector into an unused local), and the 0x4B impact
+    calls slot 173 `Unk7F0C00D4(facing, 1.7f, Unk7F312390(DegreesToRadians(140.0f)), bone, 1, VEC_ZERO)`
+    with bone 0x34 or 0x46 and sets 0x400.
+  - Unk7F07BB8C calls slot 25 `Unk7F084810(2, -1.0f)` through `this`
+    (tested through a per-branch `ANTCharEntity *`), not the model's slot 43.
+  - Unk7F082B5C: `switch (Unk7F084624())` with case 0x4A first; the pulse
+    turns off when the level of detail (0xCC, declared after the switch) is 2.
+  - Unk7F084690 calls slot 172 `Unk7F0BE268(0)` first and slot 146
+    `Unk7F0C07D8()` last (not the model's slot 63); the explosion colour is
+    (0.992, 0.557, 0.298, 1) and the int after it is 1. `GetSingleton()->`
+    with the temporaries passed as arguments.
+  - Unk7F0EA0B8 passes its argument on to the model's slot 18.
+- **AAIBehaviour (2026-12-06).** The enemy pool frees through OpenBarnyard's
+  `T2ObjectPool::DeleteObject` (virtual `Free`); the destructor uses the same
+  `while (m_pUnk24.IsEmpty() == 0)` loop as Unk8 and matches. Unk8 clears
+  both flag words and calls slot 40 `Unk7F1B9C64(TNULL)` (not the owner's
+  slot 25); it is 5 instructions off (r10/r11 swapped in the two clears).
+- **TUnk7F21B410::Tick (fn_7F21B884)** calls the owner's slot 50
+  `Unk7F0846AC()`; matches.

@@ -174,17 +174,13 @@ void AGoddardISD::Unk7F0BCCC0(TINT a_iUnk)
 void AGoddardISD::Unk7F084690()
 {
     Unk7F0E91A4(0);
-    m_pModel4F0->Unk7F084790(m_pModel4F0, 0);
-    ANTCharEntity *pEntity = this;
-    TVector4 vPosition = pEntity->Unk7F0847A8();
-    TString8 sExplosion("fx_ddaytrooperexplosion");
-    TString8 sExplosionAdd("fx_ddaytrooperexplosionadd");
-    TVector4 vColour(0.992156982421875f, 0.2980389893054962f, 0.5568600296974182f, 1.0f);
-    TUnk80195DB8::ms_pSingleton->Unk7F1FF90C(vPosition,
+    Unk7F0BE268(0);
+    TUnk80195DB8::GetSingleton()->Unk7F1FF90C(Unk7F0847A8(),
         lbl_80196F18, lbl_80196F14,
-        sExplosion, sExplosionAdd, 0, vColour, 0, 0.75f);
+        TString8("fx_ddaytrooperexplosion"), TString8("fx_ddaytrooperexplosionadd"), 0,
+        TVector4(0.992156982421875f, 0.5568600296974182f, 0.2980389893054962f, 1.0f), 1, 0.75f);
     AEnemy::Unk7F084690();
-    m_pModel4F0->Unk7F084790(m_pModel4F0, 0);
+    Unk7F0C07D8();
 }
 
 void AGoddardISD::Unk7F082B5C(TFLOAT a_fDeltaTime)
@@ -198,19 +194,22 @@ void AGoddardISD::Unk7F082B5C(TFLOAT a_fDeltaTime)
         }
         m_pModel4F0->Unk7F084118(oMatrix.GetTranslation());
     }
-    ANTCharEntity *pEntity = this;
-    TINT iState = pEntity->Unk7F084614();
-    bool bPulse = false;
-    if (iState >= 0) {
-        if (iState <= 1)
-            bPulse = true;
-        else if (iState == 0x4A)
-            Unk7F0E9270(a_fDeltaTime);
+    TBOOL bPulse = TFALSE;
+    switch (Unk7F084624()) {
+    case 0x4A:
+        Unk7F0E9270(a_fDeltaTime);
+        break;
+    case 0:
+    case 1:
+        bPulse = TTRUE;
+        break;
     }
-    if (pEntity->m_iUnk174 == 2)
-        Unk7F0E91A4(0);
-    else if (bPulse)
-        Unk7F0E91A4(1);
+    // Far away (level of detail 2) the pulse is switched off.
+    ANTCharEntity *pEntity = this;
+    if (pEntity->m_iUnkCC == 2)
+        Unk7F0E91A4(TFALSE);
+    else if (bPulse == TTRUE)
+        Unk7F0E91A4(TTRUE);
     if (m_iSound4F4 != -1)
         ASoundManager::ms_pSingleton->Unk7F03D92C(m_iSound4F4, m_vTranslation, 0.0f);
 }
@@ -397,7 +396,7 @@ void AGoddardISD::Unk7F0EA0B8(TINT a_iUnk)
 {
     m_iUnk404 = a_iUnk;
     if (m_pModel4F0 != TNULL) {
-        m_pModel4F0->Unk7F08461C(0);
+        m_pModel4F0->Unk7F08461C(a_iUnk);
         m_pModel4F0->Unk7F0823C4(a_iUnk);
     }
 }
@@ -412,7 +411,7 @@ void AGoddardISD::Unk7F080490(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
         ANTCharEntity *pEntity = this;
-        if (pEntity->m_pAnimD0->m_oUnk18.Unk7F024B3C(pEntity->m_pAnimD0->m_oUnk18.m_llAnimRefs, s_strShootMove.m_oString) != 0)
+        if (pEntity->m_pAnimD0->m_oUnk18.Unk7F024B3C(pEntity->m_pAnimD0->m_oUnk18.m_llAnimRefs, s_strGoddardBeam.m_oString) != 0)
             pEntity->m_pAnimD0->KillAllAnimations();
     } else {
         Unk7F084810(0x49, -1.0f);
@@ -422,24 +421,26 @@ void AGoddardISD::Unk7F080490(TINT a_iUnk)
 void AGoddardISD::Unk7F07C2F0(TINT a_iState)
 {
     switch (a_iState) {
-    case 0x49: Unk7F0BFAB4(s_strShootLeft.m_oString); m_iUnk400 = 1; break;
-    case 0x4B: Unk7F0BFAB4(s_strShootRight.m_oString); m_iUnk400 = 1; break;
-    case 0x4D: Unk7F0BFAB4(s_strShootBeam.m_oString); break;
-    case 0x4C: Unk7F0BFAB4(s_strShootMove.m_oString); break;
-    case 0x83: Unk7F0BFAB4(s_strShootEnd.m_oString); break;
-    case 0x4A: Unk7F0BFAB4(s_strGoddardSpawn.m_oString); m_iUnk418 = 0; break;
+    case 0x49: Unk7F0BFAB4(s_strGoddardPulse.m_oString); break;
+    case 0x4B: Unk7F0BFAB4(s_strGoddardClaw.m_oString); m_iUnk400 = 1; break;
+    case 0x4D: Unk7F0BFAB4(s_strGoddardSpawnOut.m_oString); break;
+    case 0x4C: Unk7F0BFAB4(s_strGoddardSpawn.m_oString); break;
+    case 0x83: Unk7F0BFAB4(s_strDeath.m_oString); break;
+    case 0x4A: Unk7F0BFAB4(s_strGoddardBeam.m_oString); m_iUnk418 = 0; break;
     case 0x1F: AEnemy::Unk7F07C2F0(2); break;
     case 0x1E: AEnemy::Unk7F07C2F0(3); break;
     default: AEnemy::Unk7F07C2F0(a_iState); break;
     }
 }
 
+static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
+
 void AGoddardISD::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
     AAnimationBreakpointFrame *pFrame = (AAnimationBreakpointFrame *)a_pUnk;
-    if (pFrame->GetClass()->IsA(&AAnimationBreakpointFrame::ms_oClass) == TTRUE) {
+    if (pFrame->IsExactly(&AAnimationBreakpointFrame::ms_oClass)) {
         ANTCharEntity *pEntity = this;
-        switch (pEntity->Unk7F084614()) {
+        switch (Unk7F084624()) {
         case 0x49:
             if (pFrame->m_strName.m_pPtr == s_strShootLeft.m_oString.m_pPtr)
                 Unk7F0E9C18(0);
@@ -448,21 +449,25 @@ void AGoddardISD::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
             break;
         case 0x4B:
             if (pFrame->m_strName.m_pPtr == s_strImpactStart.m_oString.m_pPtr) {
-                TVector4 vDirection = Unk7F084050();
-                Unk7F312390(140.0f * 0.01745329424738884f);
-                m_pModel4F0->Unk7F08467C(TNULL, &vDirection);
+                m_iUnk400 = 1;
+                TINT iBone = 0x46;
+                if (pEntity->m_iUnk2B4 != 0)
+                    iBone = 0x34;
+                Unk7F0C00D4(pEntity->Unk7F084050(), 1.7f, Unk7F312390(DegreesToRadians(140.0f)), iBone, 1,
+                            TVector4::VEC_ZERO);
             }
             break;
         case 0x4A:
-            if (pFrame->m_strName.m_pPtr == s_strGoddardSpawn.m_oString.m_pPtr) {
+            if (pFrame->m_strName.m_pPtr == s_strShootBeam.m_oString.m_pPtr) {
                 Unk7F0E966C();
                 m_iUnk418 = 1;
-            } else if (pFrame->m_strName.m_pPtr == s_strGoddardBeam.m_oString.m_pPtr) {
+            } else if (pFrame->m_strName.m_pPtr == s_strShootMove.m_oString.m_pPtr) {
                 m_iUnk418 = 2;
-            } else if (pFrame->m_strName.m_pPtr == s_strGoddardSpawnOut.m_oString.m_pPtr) {
+            } else if (pFrame->m_strName.m_pPtr == s_strShootEnd.m_oString.m_pPtr) {
                 m_iUnk400 = 0;
                 m_iUnk418 = 3;
-                pEntity->Unk7F084614();
+                // The original copies the motor's vector and never uses it.
+                TVector4 vUnused = pEntity->m_oComponents.GetMotor()->Unk24();
             }
             break;
         }
@@ -474,13 +479,13 @@ void AGoddardISD::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 void AGoddardISD::Unk7F07C86C(TFLOAT a_fDeltaTime)
 {
     ANTCharEntity *pEntity = this;
-    if (pEntity->m_pAnimD0->Unk7F020E64(s_strSpin.m_oString) != 0) {
+    if (pEntity->m_pAnimD0->Unk7F020E64(s_strGoddardBeam.m_oString) != 0) {
         if (m_iUnk418 == 1)
-            pEntity->m_pAnimD0->Unk7F021050(s_strSpin.m_oString, 0.05f / g_pUnk80195B4C->m_pUnk4->m_afUnk0[3]);
+            pEntity->m_pAnimD0->Unk7F021050(s_strGoddardBeam.m_oString, 0.05f / g_pUnk80195B4C->m_pUnk4->m_afUnk0[3]);
         else if (m_iUnk418 == 2)
-            pEntity->m_pAnimD0->Unk7F021050(s_strSpin.m_oString, 0.3f / g_pUnk80195B4C->m_pUnk4->m_afUnk0[4]);
+            pEntity->m_pAnimD0->Unk7F021050(s_strGoddardBeam.m_oString, 0.3f / g_pUnk80195B4C->m_pUnk4->m_afUnk0[4]);
         else
-            pEntity->m_pAnimD0->Unk7F021050(s_strSpin.m_oString, 1.0f);
+            pEntity->m_pAnimD0->Unk7F021050(s_strGoddardBeam.m_oString, 1.0f);
     }
     ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
 }
@@ -488,14 +493,15 @@ void AGoddardISD::Unk7F07C86C(TFLOAT a_fDeltaTime)
 void AGoddardISD::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    ANTCharEntity *pEntity = this;
     if (pFrame->m_strName.m_pPtr == s_strGoddardClaw.m_oString.m_pPtr) {
+        ANTCharEntity *pEntity = this;
         if (pEntity->m_iUnk2B4 != 0)
-            m_pModel4F0->Unk7F08467C(TNULL, TNULL);
+            Unk7F084810(2, -1.0f);
         m_iUnk400 = 0;
     } else if (pFrame->m_strName.m_pPtr == s_strGoddardPulse.m_oString.m_pPtr) {
-        if (pEntity->m_iUnk2B4 != 0 && m_pAnimD0->m_oUnk18.Unk7F024BC8() == 0)
-            m_pModel4F0->Unk7F08467C(TNULL, TNULL);
+        ANTCharEntity *pEntity = this;
+        if (pEntity->m_iUnk2B4 != 0 && pEntity->m_pAnimD0->m_oUnk18.Unk7F024BC8() == 0)
+            Unk7F084810(2, -1.0f);
     } else {
         AEnemy::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
     }

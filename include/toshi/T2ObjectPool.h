@@ -85,6 +85,14 @@ public:
     // is virtual, and the placement new tests its result).
     T *NewObject() { return new (Malloc(sizeof(T))) T(); }
 
+    // OpenBarnyard's: destroys the object and gives it back (the Free call
+    // is virtual; the release build drops the IsAddressInPool assert).
+    void DeleteObject(T *a_pObject)
+    {
+        a_pObject->~T();
+        Free(a_pObject);
+    }
+
     virtual void *Malloc(TUINT a_uiSize) { return GetObject(); }
     virtual void *Malloc(TUINT a_uiSize, TUINT a_uiAlignment) { return TNULL; }
     virtual void Free(void *a_pMem) { ReturnObject((UnusedObject *)a_pMem); }

@@ -63,11 +63,10 @@ AAIBehaviour::AAIBehaviour()
 
 AAIBehaviour::~AAIBehaviour()
 {
-    TUnk7F0AEBDCNodeList *pList = &m_pUnk24;
-    while (!pList->IsEmpty()) {
-        AAIBehaviourEnemy *pEnemy = (AAIBehaviourEnemy *)pList->Back();
+    while (m_pUnk24.IsEmpty() == 0) {
+        AAIBehaviourEnemy *pEnemy = (AAIBehaviourEnemy *)m_pUnk24.Back();
         pEnemy->Remove();
-        m_oEnemyPool.Free(pEnemy);
+        m_oEnemyPool.DeleteObject(pEnemy);
     }
 }
 
@@ -585,10 +584,11 @@ void AAIBehaviour::Unk8()
     while (m_pUnk24.IsEmpty() == 0) {
         AAIBehaviourEnemy *pEnemy = (AAIBehaviourEnemy *)m_pUnk24.Back();
         pEnemy->Remove();
-        m_oEnemyPool.Free(pEnemy);
+        m_oEnemyPool.DeleteObject(pEnemy);
     }
-    m_oFlags20.m_Values[0] = 0;
-    ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0, -1.0f);
+    m_oFlags20.Clear();
+    m_oFlags1C.Clear();
+    Unk7F1B9C64(TNULL);
     m_fUnk18 = 0.3f;
 }
 

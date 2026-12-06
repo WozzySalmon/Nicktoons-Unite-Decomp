@@ -95,8 +95,7 @@ void TUnk7F21B410::Unk7F21B710(TFLOAT a_fAngle)
 
 void TUnk7F21B410::Tick(TFLOAT a_fDeltaTime)
 {
-    // BLOCKED(header): the original passes no argument to slot 49 (no li r4).
-    if (m_pOwner->Unk7F0846A4(TNULL) && ((APlayerEntity *)m_pOwner)->m_uiFlags528) {
+    if (m_pOwner->Unk7F0846AC() && ((APlayerEntity *)m_pOwner)->m_uiFlags528) {
         m_uiFlags &= ~1u;
     } else {
         if (m_iUnk6C == 1)
