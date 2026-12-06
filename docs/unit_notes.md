@@ -15269,3 +15269,14 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   and the matrix goes to Unk88 as `(TVector4 *)&oMatrix` (AsBasisVector4
   keeps the address in a second register). 5 instructions left: a_iUnk2 and
   &m_str258 swap r26/r27, and the two a_iUnk2 stores come out 0x264 first.
+
+### APropSeesaw constructor (matched)
+- `__11APropSeesaw` matches when the body assigns members in declaration
+  order: floats 0x170..0x180, then `m_pUnk184`..`m_pUnk190 = TNULL`, then the
+  two list roots, then the 8-node loop. Found by sweeping all 720 orders of
+  the statement groups; other orders put `0x18C`/`0x190` in the wrong place.
+  `m_pUnk18C` is set to `TNULL` directly, not copied from `m_pUnk184`.
+
+### AWalkerShockwave constructor (matched)
+- The model lookup builds its `TString8` argument inside the call:
+  `m_pModel = lbl_801958A0->Unk7F05F25C(TString8("fx_walkershockwaveadd", TNULL));`

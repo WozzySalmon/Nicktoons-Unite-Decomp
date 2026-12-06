@@ -39,11 +39,7 @@ AWalkerShockwave::AWalkerShockwave()
 
     Unk7F1EB470();
 
-    {
-        TString8 sName("fx_walkershockwaveadd", TNULL);
-        AModelInstance *pNewModel = lbl_801958A0->Unk7F05F25C(sName);
-        m_pModel = pNewModel;
-    }
+    m_pModel = lbl_801958A0->Unk7F05F25C(TString8("fx_walkershockwaveadd", TNULL));
 
     m_pModel->Unk7F05CBEC();
     Unk7F083FF4(TMatrix44::IDENTITY);

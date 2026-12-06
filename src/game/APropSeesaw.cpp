@@ -37,16 +37,16 @@ extern TPString8 lbl_80196E68 __asm__("lbl_80196E68");
 APropSeesaw::APropSeesaw()
     : AWorldPropAnimated()
 {
-    m_pUnk190 = TNULL;
-    m_oList19C.m_pNext = (T2GenericSList::Node *)&m_oList19C;
-    m_oList1A0.m_pNext = (T2GenericSList::Node *)&m_oList1A0;
     m_fUnk170 = 0.0f;
     m_fUnk174 = 0.0f;
     m_fUnk17C = 0.0f;
     m_fUnk180 = 0.0f;
     m_pUnk184 = TNULL;
     m_pUnk188 = TNULL;
-    m_pUnk18C = (AAINode *)m_pUnk184;
+    m_pUnk18C = TNULL;
+    m_pUnk190 = TNULL;
+    m_oList19C.m_pNext = (T2GenericSList::Node *)&m_oList19C;
+    m_oList1A0.m_pNext = (T2GenericSList::Node *)&m_oList1A0;
     for (TINT i = 0; i < 8; i++) {
         SNode *pNode = (SNode *)TMalloc(sizeof(SNode));
         pNode->m_pNext = pNode;
