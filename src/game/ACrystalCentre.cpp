@@ -32,9 +32,9 @@ ACrystalCentre::ACrystalCentre()
     ClearEffect(m_iUnk1E0, m_pUnk1E4);
 }
 
-void ACrystalCentre::Unk7F1FA494(TFLOAT a_fTime)
+void ACrystalCentre::Unk7F1FA494(const TString8 &a_rModelName, TFLOAT a_fTime)
 {
-    ACrystalIce::Unk7F1FA050();
+    ACrystalIce::Unk7F1FA050(a_rModelName);
     m_fUnk190 = a_fTime;
 }
 

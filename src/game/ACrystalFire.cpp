@@ -27,9 +27,9 @@ ACrystalFire::ACrystalFire()
     m_oUnk144.Unk7F1E4F90(-3.6f, 0.0f);
 }
 
-void ACrystalFire::Unk7F1FA050()
+void ACrystalFire::Unk7F1FA050(const TString8 &a_rModelName)
 {
-    ACrystal::Unk7F1FA050();
+    ACrystal::Unk7F1FA050(a_rModelName);
     Unk7F082B04(TVector4(0.4f, 0.3f, 0.4f, 1.0f));
 }
 

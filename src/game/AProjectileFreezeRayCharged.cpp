@@ -38,49 +38,39 @@ TDEFINE_CLASS(AProjectileFreezeRayCharged, AProjectile, 0x10000, 16);
 
 AProjectileFreezeRayCharged::AProjectileFreezeRayCharged()
     : AProjectile(0x11),
-      m_oUnk4C(0.1f, 8192.0f, 0.0f),
-      m_oUnk70(lbl_80197090, *(const TINT *)&TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk04, 0.0f)
+      m_pUnk48(TNULL),
+      m_oUnk4C(1.0f, 0.1f, 30.0f),
+      m_iUnk68(0),
+      m_oUnk70(lbl_80197090, *(const TINT *)&TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk04, 0.0f),
+      m_pUnkD0(TNULL)
 {
-    m_pUnk48 = TNULL;
-    m_iUnk68 = 0;
-    m_pUnkD0 = TNULL;
+    for (TINT i = 0; i < 2; i++) {
+        m_aSnowflakes[i] = lbl_801958A0->Unk7F05F25C(TString8("fx_snowflake", 0));
+        m_aSnowflakes[i]->Unk7F05BBDC(TMatrix44::IDENTITY);
+        m_aSnowflakes[i]->Unk7F05C010(0);
+        m_aSnowflakes[i]->Unk7F05C808();
+        m_aSnowflakes[i]->m_uiUnk14 |= 0x10;
+    }
 
-    TString8 oSnow("fx_snowflake", 0);
-    m_oRef40 = lbl_801958A0->Unk7F05F25C(oSnow);
-    m_oRef40->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_oRef40->Unk7F05C010(0);
-    m_oRef40->Unk7F05C808();
-    m_oRef40->m_uiUnk14 |= 0x10;
-
-    m_oRef44 = lbl_801958A0->Unk7F05F25C(oSnow);
-    m_oRef44->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_oRef44->Unk7F05C010(0);
-    m_oRef44->Unk7F05C808();
-    m_oRef44->m_uiUnk14 |= 0x10;
-
-    TUnk8019599CInner *pParams = TUnk8019599C::ms_pSingleton->m_pUnk34;
-    TFLOAT fHeight = TMath::Max(pParams->m_fUnkD0, pParams->m_fUnkD4);
-    TVector4 vScale(0.0f, 0.0f, 0.0f, fHeight);
-    m_oRef40->Unk7F05D2F0(vScale);
+    m_aSnowflakes[0]->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f,
+                                           TMath::Max(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkD0,
+                                                      TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkD4)));
 
     m_pUnk64 = static_cast<ACrystalCentre *>(
         ANTEntityManager::ms_pSingleton->Unk7F080774(&ACrystalCentre::ms_oClass));
-    {
-        TString8 oName("fx_icecrystal03", 0);
-        m_pUnk64->Unk7F1FA494(pParams->m_fUnkC4);
-    }
+    m_pUnk64->Unk7F1FA494(TString8("fx_icecrystal03", 0), TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkC4);
 }
 
 AProjectileFreezeRayCharged::~AProjectileFreezeRayCharged()
 {
-    AModelInstance *pIce = m_oRef44.Get();
+    AModelInstance *pIce = m_aSnowflakes[1].Get();
     if (pIce) {
-        m_oRef44 = TNULL;
+        m_aSnowflakes[1] = TNULL;
         lbl_801958A0->Unk7F05F410(pIce);
     }
-    AModelInstance *pSnow = m_oRef40.Get();
+    AModelInstance *pSnow = m_aSnowflakes[0].Get();
     if (pSnow) {
-        m_oRef40 = TNULL;
+        m_aSnowflakes[0] = TNULL;
         lbl_801958A0->Unk7F05F410(pSnow);
     }
 }
@@ -129,8 +119,8 @@ void AProjectileFreezeRayCharged::Unk07()
         m_pUnk64->Unk7F1FA680();
     if (!(m_oUnk70.m_fUnkC == -1.0f))
         m_oUnk70.Unk7F1E70D4();
-    m_oRef40->Unk7F05C010(0);
-    m_oRef44->Unk7F05C010(0);
+    m_aSnowflakes[0]->Unk7F05C010(0);
+    m_aSnowflakes[1]->Unk7F05C010(0);
     if (m_pUnkD0) {
         m_pUnkD0->Unk7F22CF48(0, 1);
         m_pUnkD0 = TNULL;
@@ -140,8 +130,8 @@ void AProjectileFreezeRayCharged::Unk07()
 void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
 {
     if (lbl_8019806C == m_fUnk34) {
-        m_oRef40->Unk7F05C010(1);
-        m_oRef44->Unk7F05C010(1);
+        m_aSnowflakes[0]->Unk7F05C010(1);
+        m_aSnowflakes[1]->Unk7F05C010(1);
         m_pUnkD0 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
             lbl_80197068, m_vUnk10, TVector4::VEC_POSY, TTRUE);
     }
@@ -153,12 +143,12 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
     if (m_pUnkD0)
         m_pUnkD0->m_vPosition = m_vUnk10;
 
-    m_oRef40->Unk7F05BEC0(m_vUnk10);
-    m_oRef44->Unk7F05BEC0(m_vUnk10);
+    m_aSnowflakes[0]->Unk7F05BEC0(m_vUnk10);
+    m_aSnowflakes[1]->Unk7F05BEC0(m_vUnk10);
 
     TFLOAT fSpin = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkAC * a_fDeltaTime;
-    m_oRef40->Unk7F05D520(fSpin);
-    m_oRef44->Unk7F05D520(-fSpin);
+    m_aSnowflakes[0]->Unk7F05D520(fSpin);
+    m_aSnowflakes[1]->Unk7F05D520(-fSpin);
     m_oUnk4C.Unk7F1E6DA4(a_fDeltaTime);
 
     TFLOAT fHalf = 0.5f;
@@ -166,10 +156,10 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
         TUnk8019599CInner *pParams = TUnk8019599C::ms_pSingleton->m_pUnk34;
         TFLOAT fRange = m_oUnk4C.m_fUnk8 + fHalf;
         TFLOAT fFirst = (pParams->m_fUnkD0 - pParams->m_fUnkC8) * fHalf + pParams->m_fUnkC8;
-        m_oRef40->m_vUnk20.Set(fFirst, fFirst, fFirst, fHalf);
+        m_aSnowflakes[0]->m_vUnk20.Set(fFirst, fFirst, fFirst, fHalf);
         TFLOAT fOther = fHalf - fRange * fHalf;
         TFLOAT fSecond = (pParams->m_fUnkD4 - pParams->m_fUnkCC) * fOther + pParams->m_fUnkCC;
-        m_oRef44->m_vUnk20.Set(fSecond, fSecond, fSecond, fHalf);
+        m_aSnowflakes[1]->m_vUnk20.Set(fSecond, fSecond, fSecond, fHalf);
     }
 
     TVector4 vDirection(m_vUnk10 - vStart);
@@ -272,8 +262,8 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
         }
     }
 
-    m_oRef40->Unk7F05C010(0);
-    m_oRef44->Unk7F05C010(0);
+    m_aSnowflakes[0]->Unk7F05C010(0);
+    m_aSnowflakes[1]->Unk7F05C010(0);
     m_iUnk68 = 2;
     if (m_pUnkD0) {
         m_pUnkD0->Unk7F22CF48(0, 1);
@@ -284,7 +274,7 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
 void AProjectileFreezeRayCharged::Unk04()
 {
     if (m_iUnk68 == 1) {
-        m_oRef40->Unk7F05D8B4();
-        m_oRef44->Unk7F05D8B4();
+        m_aSnowflakes[0]->Unk7F05D8B4();
+        m_aSnowflakes[1]->Unk7F05D8B4();
     }
 }

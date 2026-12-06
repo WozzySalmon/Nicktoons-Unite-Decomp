@@ -44,21 +44,21 @@ TUnk7F1FBFBC::TUnk7F1FBFBC()
         ACrystalIce *pIce = static_cast<ACrystalIce *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&ACrystalIce::ms_oClass));
         m_apUnk04[i] = pIce;
         TString8 oName("fx_icecrystal03");
-        pIce->Unk7F1FA050();
+        pIce->Unk7F1FA050(oName);
     }
 
     for (ACrystalFire **p = m_apUnk184; p != m_apUnk184 + 0x20; p++) {
         ACrystalFire *pFire = static_cast<ACrystalFire *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&ACrystalFire::ms_oClass));
         *p = pFire;
         TString8 oName("fx_cleftguyfire");
-        pFire->Unk7F1FA050();
+        pFire->Unk7F1FA050(oName);
     }
 
     for (ACrystalFireCrack **p = m_apUnk204; p != m_apUnk204 + 0x20; p++) {
         ACrystalFireCrack *pCrack = static_cast<ACrystalFireCrack *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&ACrystalFireCrack::ms_oClass));
         *p = pCrack;
         TString8 oName("fx_cleftguycrack");
-        pCrack->Unk7F1FA050();
+        pCrack->Unk7F1FA050(oName);
     }
 }
 

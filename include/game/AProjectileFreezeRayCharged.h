@@ -35,8 +35,9 @@ public:
     void Unk7F18355C(TFLOAT a_fDeltaTime);
     void Unk7F1836C0(TFLOAT a_fDeltaTime);
 
-    TRef<AModelInstance> m_oRef40;    // 0x40: "fx_snowflake"
-    TRef<AModelInstance> m_oRef44;    // 0x44: the second snowflake model
+    // 0x40: the two "fx_snowflake" models (an array: the constructor builds
+    // and sets them up in loops).
+    TRef<AModelInstance> m_aSnowflakes[2];
     TUnk7F183518 *m_pUnk48;           // 0x48: the owner of the charge
     TUnk7F1E6C70 m_oUnk4C;            // 0x4C: the two models' charge controller
     ACrystalCentre *m_pUnk64;         // 0x64

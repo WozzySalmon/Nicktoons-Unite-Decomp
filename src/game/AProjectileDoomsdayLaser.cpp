@@ -21,24 +21,24 @@ extern TPString8 lbl_80197004 __asm__("lbl_80197004");
 TDEFINE_CLASS_NORUNTIME(AProjectileDoomsdayLaser, AProjectile, 0x10000, 1);
 
 AProjectileDoomsdayLaser::AProjectileDoomsdayLaser(TINT a_iUnk38, TINT a_iUnkC4, TINT a_iUnkC8)
-    : AProjectile(a_iUnk38)
-    , m_oUnkCC(this, 0x561588FF, 3.0f)
+    : AProjectile(a_iUnk38),
+      m_pUnk40(TNULL),
+      m_pUnk44(TNULL),
+      m_pUnk48(TNULL),
+      m_pUnk4C(TNULL),
+      m_fUnk50(0.0f),
+      m_fUnk54(0.0f),
+      m_fUnk58(0.0f),
+      m_mUnk60(TMatrix44::IDENTITY),
+      m_fUnkA0(0.0f),
+      m_pUnkA4(TNULL),
+      m_iUnkA8(0),
+      m_fUnkAC(0.0f),
+      m_iUnkC0(0),
+      m_iUnkC4(a_iUnkC4),
+      m_iUnkC8(a_iUnkC8),
+      m_oUnkCC(this, 0x561588FF, 3.0f)
 {
-    m_pUnk4C = TNULL;
-    m_fUnk58 = 0.0f;
-    m_pUnk40 = TNULL;
-    m_pUnk44 = TNULL;
-    m_pUnk48 = TNULL;
-    m_fUnk50 = 0.0f;
-    m_fUnk54 = 0.0f;
-    m_mUnk60 = TMatrix44::IDENTITY;
-    m_iUnkC4 = a_iUnkC4;
-    m_iUnkC8 = a_iUnkC8;
-    m_fUnkAC = 0.0f;
-    m_iUnkC0 = 0;
-    m_fUnkA0 = 0.0f;
-    m_pUnkA4 = TNULL;
-    m_iUnkA8 = 0;
 }
 
 AProjectileDoomsdayLaser::~AProjectileDoomsdayLaser()

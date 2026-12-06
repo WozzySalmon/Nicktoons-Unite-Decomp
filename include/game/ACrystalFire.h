@@ -17,7 +17,7 @@ public:
     virtual ~ACrystalFire() {}
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F1FA050();                    // slot 72
+    virtual void Unk7F1FA050(const TString8 &a_rModelName);                    // slot 72
 
     void Unk7F1FAB30(const TVector4 &a_rcVec, const TVector4 &a_rcDirection, const TVector4 &a_rcUp,
                      AParticle *a_pParticle);

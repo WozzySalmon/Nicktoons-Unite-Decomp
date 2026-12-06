@@ -83,11 +83,11 @@ ACrystal::ACrystal(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
     m_iUnk188 = 0;
 }
 
-void ACrystal::Unk7F1FA050()
+// Slot 72: loads the model named a_rModelName into the crystal's mesh.
+void ACrystal::Unk7F1FA050(const TString8 &a_rModelName)
 {
     TUnk7F059C10 *pMesh = &m_oUnkD0;
-    // The original leaves r4 as slot 72 received it.
-    TUnk80195870::ms_pSingleton->Unk7F059F60(TNULL, pMesh);
+    TUnk80195870::ms_pSingleton->Unk7F059F60(&a_rModelName, pMesh);
     pMesh->m_pUnk2C->Unk7F05C808();
     pMesh->m_pUnk2C->Unk7F05CD80(1);
     Unk7F083FF4(TMatrix44::IDENTITY);

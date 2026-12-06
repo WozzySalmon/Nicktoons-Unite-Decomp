@@ -14,7 +14,7 @@ class ACrystalIce : public ACrystal {
 public:
     ACrystalIce();
 
-    virtual void Unk7F1FA050(); // slot 72
+    virtual void Unk7F1FA050(const TString8 &a_rModelName); // slot 72
     virtual void Unk7F1FB784(const TVector4 &a_rcVec, const TVector4 &a_rcDirection); // slot 73
 
     // An inline member the original linker removed: its "" is the four
