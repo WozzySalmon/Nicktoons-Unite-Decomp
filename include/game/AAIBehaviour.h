@@ -142,6 +142,9 @@ public:
     // enemy behaviours read the word through an index register (lwzx with a
     // register known to hold 0), which a plain mask test doesn't give.
     TBOOL IsUnk1CSet(TINT a_iBit) const TSTRIPPED;
+    // Whether m_pUnkC4 is set and its 0xC float is 0 (the callers build the
+    // result in a register after their own test of slot 21).
+    TBOOL IsUnkC4AtZero() const TSTRIPPED;
 
     void Unk7F1B75E4(TFLOAT a_fTime);
     void Unk7F1B8318();
@@ -170,6 +173,14 @@ public:
 inline TBOOL AAIBehaviour::IsUnk1CSet(TINT a_iBit) const
 {
     return m_oFlags1C.IsSet(a_iBit);
+}
+
+inline TBOOL AAIBehaviour::IsUnkC4AtZero() const
+{
+    TBOOL bResult = TFALSE;
+    if (m_pUnkC4 != TNULL)
+        bResult = m_pUnkC4->m_fUnk0C == 0.0f;
+    return bResult;
 }
 
 #endif

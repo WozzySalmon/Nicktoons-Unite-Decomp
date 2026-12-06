@@ -18,8 +18,8 @@
 #include "game/AEntityHash.h"
 #include "game/ARandom.h"
 #include "game/AEnemy.h"
-#include "game/TUnk7F0DE3C8.h"
 #include "toshi/TVector4.h"
+#include "toshi/TMath.h"
 #include "toshi/TRef.h"
 
 #include "game/TUnk7F076068.h"
@@ -106,74 +106,78 @@ void AGhostBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
 
 void AGhostBehaviour::Unk7F1B7760()
 {
-    TUnk7F0DE3C8 *pEntity = (TUnk7F0DE3C8 *)m_pUnk0C;
-    if (m_fUnk18 > 0.0f || ((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() == 0x83)
+    if (m_fUnk18 > 0.0f || ((ANTCharEntity *)m_pUnk0C)->Unk7F084624() == 0x83)
         return;
-    TINT iSchedule;
-    switch (pEntity->m_iUnk420) {
-    case 1:
-        iSchedule = 0x17;
-        break;
-    case 0:
-        Unk7F0D9A58();
-        return;
-    case 3:
-        Unk7F0D9CF4();
-        return;
-    default:
-        static_cast<AGhost *>(Unk7F0D9640())->Unk7F0D7B20(0);
-        return;
+    // m_pUnk0C is the ghost's ANTCharEntity part, 0x10 into the AGhost.
+    ANTCharEntity &rOwner = *GetOwner();
+    AGhost &rGhost = static_cast<AGhost &>(rOwner);
+    if (rGhost.m_iUnk430 == 1) {
+        rOwner.FindComponent<AGhostSchedule>()->Unk7F1C1548(0x17);
+    } else {
+        switch (rGhost.m_iUnk430) {
+        case 0:
+            Unk7F0D9A58();
+            break;
+        case 3:
+            Unk7F0D9CF4();
+            break;
+        default:
+            rGhost.Unk7F0D7B20(0);
+        }
     }
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGhostSchedule>()->Unk7F1C1548(iSchedule);
 }
 
 void AGhostBehaviour::Unk7F0D9A58()
 {
     TINT iSchedule = 1;
     Unk7F1B8028();
-    TFLOAT f = Unk7F1B9C14();
-    ANTCharEntity *pTarget = (ANTCharEntity *)Unk7F1B9338();
-    if (!m_oFlags1C.IsSet(4) || (pTarget != TNULL && f > 25.0f) || Unk7F1B9C0C() != TNULL) {
+    TFLOAT fDistance = Unk7F0C3568();
+    ANTCharEntity &rOwner = *GetOwner();
+    AGhost &rGhost = static_cast<AGhost &>(rOwner);
+    if (IsUnk1CSet(4) && (Unk7F1B9338() == TNULL || !(fDistance <= 25.0f)) && Unk7F1B9C0C() != TNULL) {
         iSchedule = 0xF;
-    } else if (pTarget != TNULL && m_pUnkC4 != TNULL && m_pUnkC4->m_fUnk0C == 0.0f) {
-        switch (Unk7F0DA5FC(f)) {
-        case 0xD:
-            iSchedule = 0x30;
-            static_cast<ANTCharEntity *>(Unk7F0D9640())->Unk7F0803DC(0xD);
-            break;
-        case 0xC:
-            iSchedule = 0x31;
-            static_cast<ANTCharEntity *>(Unk7F0D9640())->Unk7F0803DC(0xC);
-            break;
-        case 5:
-            iSchedule = 0x12;
-            break;
-        default:
-            iSchedule = 0xD;
-            break;
+    } else {
+        if (Unk7F1B9338() != TNULL && IsUnkC4AtZero()) {
+            switch (Unk7F0DA5FC(fDistance)) {
+            case 0xD: {
+                iSchedule = 0x30;
+                ANTCharEntity &rChar = *Unk7F0D9640();
+                rChar.Unk7F0803DC(0xD);
+                break;
+            }
+            case 0xC: {
+                iSchedule = 0x31;
+                ANTCharEntity &rChar = *Unk7F0D9640();
+                rChar.Unk7F0803DC(0xC);
+                break;
+            }
+            case 5:
+                iSchedule = 0x12;
+                break;
+            default:
+                iSchedule = 0xD;
+                break;
+            }
+        } else if (rGhost.m_iUnk40C == 1 && ARandom::GetSingleton()->m_oRandom.GetInt(100) <= 0x1D) {
+            iSchedule = 0xF;
         }
-    } else if (static_cast<AGhost *>(Unk7F0D9640())->m_iUnk40C == 1 &&
-               ARandom::GetSingleton()->m_oRandom.GetInt(100) <= 0x1D) {
-        iSchedule = 0xF;
     }
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGhostSchedule>()->Unk7F1C1548(iSchedule);
+    GetOwner()->FindComponent<AGhostSchedule>()->Unk7F1C1548(iSchedule);
 }
 
 void AGhostBehaviour::Unk7F0D9CF4()
 {
     TINT iSchedule = 1;
-    AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10); // the enemy owner starts 0x10 before its behaviour component
-    if (static_cast<AGhost *>(pEnemy)->m_iUnk414 == 1 && Unk7F0DA7B8() == 0) {
+    ANTCharEntity &rOwner = *GetOwner();
+    AGhost &rGhost = static_cast<AGhost &>(rOwner);
+    if (rGhost.m_iUnk414 == 1 && Unk7F0DA7B8() == 0) {
         iSchedule = 0x33;
-        static_cast<ANTCharEntity *>(pEnemy)->Unk7F0803DC(0xE);
+        rGhost.Unk7F0803DC(0xE);
     }
-    if (iSchedule == 1) {
+    if (iSchedule != 1)
+        GetOwner()->FindComponent<AGhostSchedule>()->Unk7F1C1548(iSchedule);
+    else
         Unk7F0D9A58();
-        return;
-    }
-    {
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGhostSchedule>()->Unk7F1C1548(iSchedule);
-    }
 }
 
 TBOOL AGhostBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
@@ -244,7 +248,7 @@ TBOOL AGhostBehaviour::Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, 
 {
     if (a_iUnk == -1)
         a_iUnk = ((ANTCharEntity *)m_pUnk0C)->m_iUnk174;
-    TUnk80195B28Inner *pOffsets = TUnk80195B28::ms_pSingleton->m_pUnk4;
+    TUnk80195B28Inner *pOffsets = TUnk80195B28::ms_pSingleton->m_pUnk8;
     switch (a_iUnk) {
     case 0xD:
         *a_pf1 = pOffsets->m_fUnk0;
@@ -257,18 +261,17 @@ TBOOL AGhostBehaviour::Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, 
         *a_pf3 = pOffsets->m_fUnk1C;
         return TTRUE;
     case 0xE: {
-        TFLOAT f = ((TUnk7F0DE3C8 *)m_pUnk0C)->m_fUnk408;
+        ANTCharEntity &rOwner = *GetOwner();
+        TFLOAT fBase = static_cast<AGhost &>(rOwner).m_fUnk418;
+        // The target's larger x or z extent (slot 28's vector) is added.
         TFLOAT fOffset = 0.0f;
         if (m_pUnk124 != TNULL) {
-            TVector4 *pVec = static_cast<ANTCharEntity *>((ANTWorldEntity *)m_pUnk124)->Unk7F084640();
-            if (pVec != TNULL) {
-                TVector4 v;
-                v = *pVec;
-                if (!(v.z >= v.x))
-                    fOffset = v.x;
-            }
+            TVector4 v = *((ANTWorldEntity *)m_pUnk124)->Unk7F084640();
+            fOffset = v.z;
+            if (!(v.z >= v.x))
+                fOffset = v.x;
         }
-        f = f + fOffset;
+        TFLOAT f = fBase + fOffset;
         *a_pf1 = f;
         *a_pf2 = f + 1.0f;
         *a_pf3 = 0.4f;
@@ -297,7 +300,8 @@ TINT AGhostBehaviour::Unk7F0DA5FC(TFLOAT a_fDistance)
 {
     if (a_fDistance < 0.0f || Unk7F1B9338() == TNULL)
         return -1;
-    if (((TUnk7F0DE3C8 *)m_pUnk0C)->m_iUnk420 == 0 &&
+    ANTCharEntity &rOwner = *GetOwner();
+    if (static_cast<AGhost &>(rOwner).m_iUnk430 == 0 &&
         ((ANTCharEntity *)Unk7F1B9338())->Unk7F0803B8() == TNULL)
         return 0xC;
     if (((ANTCharEntity *)Unk7F1B9338())->Unk7F0803B8() != TNULL)
