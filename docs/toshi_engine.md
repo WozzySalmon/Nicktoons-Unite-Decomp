@@ -111,9 +111,20 @@ When replacing a stub with real source:
   4-byte "unknown" member at the base's offset (0x0, or 0x4 after
   `TObject`) is the empty base. Converted so far: ANTEntityManager,
   TUnk80195F10, TUnk80195C40, TUnk7F1FE320, TUnk80195DB8, TUnk7F02132C,
-  TUnk7F1F9CB0. Rename the pointer's label to
+  TUnk7F1F9CB0, TUnk801956B4/B8, TUnk7F14BA28, TUnk7F1FFB9C, TUnk7F1FBFBC,
+  TUnk7F0C8CD0, TUnk801956A0, ANickToonsWorldState. Rename the pointer's label to
   `_t10TSingleton1Z<len><Class>.ms_pSingleton` and update every
   `__asm__` alias first: ngcld fails silently on a missing one.
+- **As a second base:** when the store comes right *after* the first base's
+  constructor call (and before the class's own vtable store), and the
+  destructor clears it after the member destructors but before the first
+  base's destructor call, the class is `class X : public Base, public
+  TSingleton<X>`; the 4 bytes sit right after `Base`'s data
+  (ANickToonsWorldState: `ANTWorldGameState` ends at 0x5C, singleton at 0x5C).
+- **Vtable after the data:** a class whose only virtual is its destructor
+  and whose first base is the (vtable-less) `TSingleton` gets its vtable
+  pointer after its own data (GCC 2.95 appends the vptr field), e.g.
+  TUnk7F1FBFBC at 0x288 and TUnk7F0C8CD0 at 0x5C.
 
 ## `.rodata` boundaries and `"bad_alloc"`
 
