@@ -18,6 +18,13 @@ public:
     TUnk7F1E20F8 m_oWander; // 0x24
 };
 
+// Stand-in for the constructor the linker removed: its constants (0.5f,
+// 8.0f, 60.0f) come before Update's 0.5f in the .rodata.
+TUnk7F1DB2C4::TUnk7F1DB2C4()
+    : m_oWander(0.5f, 8.0f, 60.0f, 0.5f)
+{
+}
+
 void TUnk7F1DB2C4::Update(TFLOAT a_fDeltaTime)
 {
     TUnk7F1E20F8 *pWander = &m_oWander;

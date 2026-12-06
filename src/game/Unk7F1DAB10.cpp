@@ -2,6 +2,7 @@
 // Split from the old game/Unk7F1D9410.cpp, which held this file and its
 // neighbours: each had its own "bad_alloc" in .rodata.
 #include <new>
+#include "toshi/TTextureFactory.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TPString8.h"
 #include "game/AParticle.h"
@@ -143,4 +144,12 @@ void TUnk7F1DAB10::Update(TFLOAT a_fDeltaTime)
         m_pParticle->m_fUnk5C = pRandom->GetFloatMinMax(fMin, fMax);
     }
     m_iFlip ^= 1;
+}
+
+// Stand-in: the 0.0f and -1.0f in the original's .rodata, after Update's
+// constants and before the vtable, belong to a function the original linker
+// removed.
+TSTRIPPED TFLOAT TUnk7F1DAB10UnkStripped(TBOOL a_bUnk)
+{
+    return a_bUnk ? 0.0f : -1.0f;
 }
