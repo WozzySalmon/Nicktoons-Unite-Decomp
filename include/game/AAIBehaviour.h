@@ -90,7 +90,10 @@ public:
     // Slot 23: a point beside the target, a random turn off its facing;
     // false without a target.
     virtual TBOOL Unk7F1B7DA0(TVector4 *a_pOut); // slot 23
-    virtual void Unk7F1B97F0(TVector4 *a_pUnk); // slot 24
+    // Slot 24: a spot near the target at its size times 1.05 from it, on the
+    // owner's side (or at a random angle within 60 degrees of that); TTRUE
+    // when fn_7F1B6FD8 accepts the spot.
+    virtual TBOOL Unk7F1B97F0(TVector4 *a_pOut); // slot 24
     // ATimmyBehaviour's slot-25 override gives this slot's arguments and
     // return value; fn_7F1B7F64 itself stores through r4 and r5 and returns 1.
     virtual TBOOL Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2); // slot 25
@@ -150,7 +153,7 @@ public:
     void Unk7F1B8318();
     TBOOL Unk7F1B8344(ANTWorldEntity *a_pEntity);
     void Unk7F1B83D4(ANTWorldEntity *a_pEntity);
-    void Unk7F1B9520(TVector4 &a_rOut, const TVector4 &a_rvTarget, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+    void Unk7F1B9520(const TVector4 &a_rvTarget, TVector4 &a_rOut, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
 
     TFLOAT m_fUnk18; // 0x18: set by ATimmyBehaviour's slot-12 override
     TBitField<32> m_oFlags1C;         // 0x1C

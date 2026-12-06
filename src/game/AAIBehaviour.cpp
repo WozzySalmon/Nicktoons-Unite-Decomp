@@ -411,7 +411,7 @@ TINT AAIBehaviour::Unk7F1B91EC(ANTCharEntity *a_pEntity)
     return 0;
 }
 
-void AAIBehaviour::Unk7F1B9520(TVector4 &a_rOut, const TVector4 &a_rvTarget, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+void AAIBehaviour::Unk7F1B9520(const TVector4 &a_rvTarget, TVector4 &a_rOut, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     TFLOAT fMin, fMax;
     this->Unk7F1B7F64(&fMin, &fMax);
@@ -434,34 +434,35 @@ void AAIBehaviour::Unk7F1B9520(TVector4 &a_rOut, const TVector4 &a_rvTarget, TFL
     a_rOut = vGoal + vStep;
 }
 
-void AAIBehaviour::Unk7F1B97F0(TVector4 *a_pOut)
+TBOOL AAIBehaviour::Unk7F1B97F0(TVector4 *a_pOut)
 {
-    if (m_pUnk24.IsEmpty() != 0)
-        return;
-    ANTWorldEntity *pEnemy = (ANTWorldEntity *)Unk7F1B9338();
-    if (pEnemy == TNULL)
-        return;
-    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
-    TVector4 *pSize = pEnemy->Unk7F084640();
-    TFLOAT fDist = pSize->z * 1.05f;
-    TVector4 vDelta(pOwner->m_vTranslation.x - pEnemy->m_vTranslation.x,
-                    pOwner->m_vTranslation.y - pEnemy->m_vTranslation.y,
-                    pOwner->m_vTranslation.z - pEnemy->m_vTranslation.z,
-                    pOwner->m_vTranslation.w);
-    vDelta.NormaliseXZ();
-    TFLOAT fAngle = Unk7F1B6EEC(vDelta);
-    Unk7F1B9520(*a_pOut, pEnemy->m_vTranslation, fAngle, fDist);
-    a_pOut->y -= pOwner->Unk7F0846AC();
-    if (Unk7F1B6FD8(pOwner, *a_pOut, pEnemy, 0.1f) == 0) {
-        vDelta.NormaliseXZ();
-        fAngle = Unk7F1B6EEC(vDelta);
-        TFLOAT fRandom = ARandom::ms_pSingleton->m_oRandom.GetFloat();
-        fAngle += ((60.0f - -60.0f) * fRandom) + -60.0f;
-        fAngle += 360.0f;
-        fAngle -= 360.0f;
-        Unk7F1B9520(*a_pOut, pEnemy->m_vTranslation, fAngle, fDist);
-        a_pOut->y -= pOwner->Unk7F0846AC();
+    if (m_pUnk24.IsEmpty() == TFALSE) {
+        ANTWorldEntity *pTarget = (ANTWorldEntity *)Unk7F1B9338();
+        if (pTarget != TNULL) {
+            TVector4 *pSize = pTarget->Unk7F084640();
+            TFLOAT fDistance = TMath::Max(pSize->x, pSize->z) * 1.05f;
+            const TVector4 &rTargetPos = pTarget->m_vTranslation;
+            TVector4 vDir = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation - rTargetPos;
+            vDir.NormaliseXZ();
+            Unk7F1B9520(rTargetPos, *a_pOut, Unk7F1B6EEC(vDir), fDistance);
+            a_pOut->y -= ((ANTWorldEntity *)m_pUnk0C)->Unk7F082CE0();
+            if (Unk7F1B6FD8((ANTWorldEntity *)m_pUnk0C, *a_pOut, pTarget, 0.1f))
+                return TTRUE;
+
+            vDir.NormaliseXZ();
+            TFLOAT fAngle = Unk7F1B6EEC(vDir);
+            fAngle += ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(-60.0f, 60.0f);
+            if (!(fAngle >= 0.0f))
+                fAngle += 360.0f;
+            if (!(fAngle <= 360.0f))
+                fAngle -= 360.0f;
+            Unk7F1B9520(rTargetPos, *a_pOut, fAngle, fDistance);
+            a_pOut->y -= ((ANTWorldEntity *)m_pUnk0C)->Unk7F082CE0();
+            if (Unk7F1B6FD8((ANTWorldEntity *)m_pUnk0C, *a_pOut, pTarget, 0.1f))
+                return TTRUE;
+        }
     }
+    return TFALSE;
 }
 
 
