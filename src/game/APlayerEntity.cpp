@@ -1597,10 +1597,13 @@ TBOOL APlayerEntity::Unk7F0A4044()
 {
     TFLOAT fChance = TUnk80195718::ms_pSingleton->m_pUnk0->m_fUnk04;
     TFLOAT fValue = fChance * ARandom::ms_pSingleton->m_oRandom.GetFloat();
-    if (!(fValue < 1.0f) || m_iUnk3DC == 0) {
+    if (fValue >= 1.0f) {
         return 0;
     }
-    return 1;
+    if (m_iUnk3DC != 0) {
+        return 1;
+    }
+    return 0;
 }
 
 // Slot 184.

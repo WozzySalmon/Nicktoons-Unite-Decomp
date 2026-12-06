@@ -201,7 +201,7 @@ public:
     virtual TFLOAT Unk7F0A3E70(); // slot 180
     virtual void Unk7F0A3F30() __asm__("fn_7F0A3F30"); // slot 181
     virtual TBOOL Unk7F0A3F80(); // slot 182
-    virtual TBOOL Unk7F0A4044() __asm__("fn_7F0A4044"); // slot 183
+    virtual TBOOL Unk7F0A4044(); // slot 183
     virtual TBOOL Unk7F0A4120(); // slot 184
     virtual void Unk7F0A41E4() __asm__("fn_7F0A41E4"); // slot 185
     virtual void Unk7F0A428C() __asm__("fn_7F0A428C"); // slot 186
