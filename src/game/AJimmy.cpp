@@ -242,7 +242,7 @@ void AJimmy::Unk7F082B5C(TFLOAT a_fDeltaTime)
     m_pUnk54C->Unk7F18BA0C(a_fDeltaTime);
     m_pUnk554->Unk7F18BA0C(a_fDeltaTime);
     TUnk7F1DDAA8 &rAim = m_pUnk550->m_aUnk10[0];
-    if (rAim.IsAiming() && rAim.m_pUnk40) {
+    if (rAim.IsAiming() && rAim.m_pTarget) {
         TVector4 vTarget;
         m_pUnk550->Unk7F19AFD8(vTarget);
         m_oComponents.m_pMotor->Unk25(vTarget);

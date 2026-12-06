@@ -15640,3 +15640,11 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   deactivation of AProjectileCrockerSpawnGrunt, AProjectileCrockerToyBlast
   and AProjectileWaterCannon now match; `~APropShieldGenerator`,
   `~AWeaponFoamGloves` and AProjectilePopperMine's `Unk06` moved closer.
+
+### AWeaponShrinkGun destructor (fn_7F19A8D4) — matched
+- The five aiming effects at 0x10 are the real `TUnk7F1DDAA8Aim` class
+  (include/game/TUnk7F1D9410.h); `TUnk7F1DDAA8` is now a typedef for it, so GCC
+  emits the array destruction loop calling `_._15TUnk7F1DDAA8Aim` by itself.
+- The model at 0x4 is released with no null test: `Get()`, set to `TNULL`, then
+  `lbl_801958A0->Unk7F05F410(pModel)` even when the pointer was null.
+- `lbl_8019711C` is a `TPString8` ("laser_flash"), passed by reference.

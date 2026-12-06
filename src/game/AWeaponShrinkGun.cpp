@@ -18,7 +18,7 @@ AWeaponShrinkGun::AWeaponShrinkGun()
     for (TINT j = 5; j != 0; j--) {
         TString8 oRay("fx_shrinkray", 0);
         TString8 oAdd("fx_shrinkrayadd", 0);
-        pEffect->Unk7F1DDB58(oRay, oAdd, &lbl_8019711C, 1.0f, 2.5f, 0.5f);
+        pEffect->Unk7F1DDB58(oRay, oAdd, lbl_8019711C, 1.0f, 2.5f, 0.5f);
         pEffect++;
     }
 
@@ -38,14 +38,9 @@ AWeaponShrinkGun::AWeaponShrinkGun()
 
 AWeaponShrinkGun::~AWeaponShrinkGun()
 {
-    AModelInstance *pModel = m_pUnk04;
+    AModelInstance *pModel = m_pUnk04.Get();
     m_pUnk04 = TNULL;
     lbl_801958A0->Unk7F05F410(pModel);
-    TUnk7F1DDAA8 *pEnd = &m_aUnk10[5];
-    while (pEnd != m_aUnk10) {
-        --pEnd;
-        pEnd->Unk7F1DDD34(0);
-    }
 }
 
 void AWeaponShrinkGun::Unk7F18BA0C(TFLOAT a_fDeltaTime)
@@ -171,13 +166,13 @@ void AWeaponShrinkGun::Unk7F19AF24()
 void AWeaponShrinkGun::Unk7F19AFD8(TVector4 &a_rVec)
 {
     TUnk7F1DDAA8 *pEffects = m_aUnk10;
-    TVector4 oAverage = pEffects[0].m_pUnk40->m_vTranslation;
+    TVector4 oAverage = pEffects[0].m_pTarget->m_vTranslation;
     TINT iCount = 1;
     TUnk7F1DDAA8 *pEffect = &pEffects[1];
     for (TINT i = 4; i != 0; i--) {
         TBOOL bActive = pEffect->m_iUnk6C != 0;
         if (bActive) {
-            oAverage.Add(pEffect->m_pUnk40->m_vTranslation);
+            oAverage.Add(pEffect->m_pTarget->m_vTranslation);
             iCount++;
         }
         pEffect++;

@@ -235,6 +235,7 @@ public:
     void Unk7F1DE254(const TVector4 &a_rPos, TFLOAT a_fDeltaTime);
     void Unk7F1DE668(const TVector4 &a_rPos, TFLOAT a_fDeltaTime);
     void Unk7F1DE964();
+    TBOOL IsAiming() const { return m_iUnk6C != 0; }
 
     TRef<AModelInstance> m_aoModels[3][2]; // 0x0
     TUnk7F1F6E64 m_aoValues[2];            // 0x18
