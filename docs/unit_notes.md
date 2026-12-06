@@ -15619,3 +15619,8 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   m_aGloves[2]` at 0x404 (left, right): the destructor releases them in a
   loop, and the member destruction walks the array backwards. The
   destructor then matches; the constructor moved closer (434 -> 407 off).
+- Same session: `~APropBall` releases `m_oRef258` with the usual
+  `if (ref) { p = ref.Get(); ref = TNULL; manager->Unk7F05F410(p); }` (the
+  draft's empty-TRef assignment was different code), and
+  `~AProjectileFreezeRayCharged` releases its two snowflakes in a loop (as
+  AJackFenton's gloves). Both match.

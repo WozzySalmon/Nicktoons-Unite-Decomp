@@ -63,15 +63,12 @@ AProjectileFreezeRayCharged::AProjectileFreezeRayCharged()
 
 AProjectileFreezeRayCharged::~AProjectileFreezeRayCharged()
 {
-    AModelInstance *pIce = m_aSnowflakes[1].Get();
-    if (pIce) {
-        m_aSnowflakes[1] = TNULL;
-        lbl_801958A0->Unk7F05F410(pIce);
-    }
-    AModelInstance *pSnow = m_aSnowflakes[0].Get();
-    if (pSnow) {
-        m_aSnowflakes[0] = TNULL;
-        lbl_801958A0->Unk7F05F410(pSnow);
+    for (TINT i = 0; i < 2; i++) {
+        if (m_aSnowflakes[i]) {
+            AModelInstance *pModel = m_aSnowflakes[i].Get();
+            m_aSnowflakes[i] = TNULL;
+            lbl_801958A0->Unk7F05F410(pModel);
+        }
     }
 }
 

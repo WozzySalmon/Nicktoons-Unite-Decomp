@@ -36,11 +36,11 @@ APropBall::~APropBall()
         lbl_80195678->Unk7F0218E8(pD0);
         m_pAnimD0 = TNULL;
     }
-    AModelInstance *pModel258 = m_oRef258;
-    TRef<AModelInstance> oEmpty;
-    m_oRef258 = oEmpty;
-    if (pModel258)
-        lbl_801958A0->Unk7F05F410(pModel258);
+    if (m_oRef258) {
+        AModelInstance *pModel = m_oRef258.Get();
+        m_oRef258 = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
 }
 
 void APropBall::Unk7F082B5C(TFLOAT a_fDeltaTime)
