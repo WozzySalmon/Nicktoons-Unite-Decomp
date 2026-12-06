@@ -14915,7 +14915,7 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - APlayerEntity slot 173 (fn_7F09D4EC, the target finder's per-entity test):
   written, 7 words off (the two flags `bIgnored`/`bAnyFacing` swap r24/r25).
   Slot 169 (fn_7F09D7D0) is the "ignore this entity" test it calls (with the
-  entity still in r4). The query struct `TUnk7F09D4ECQuery` is now declared in
-  APlayerEntity.h. fn_7F0A5ACC (possession start) needs `TUINT i < 4` for the
+  entity still in r4). The query struct `TUnk7F09D4ECQuery` is forward-declared in
+  APlayerEntity.h (defined in the .cpp). fn_7F0A5ACC (possession start) needs `TUINT i < 4` for the
   player loop (`cmplwi` at the bottom, the inline GetPlayer keeps `cmpwi`).
   0x434 is the lever being pulled (`ANTWorldEntity *m_pUnk434`).
