@@ -367,35 +367,44 @@ void ASyndicateGrunt::Unk7F07E24C()
 
 void ASyndicateGrunt::Unk7F07C2F0(TINT a_iState)
 {
-    ANTWorldEntityAnimated *pEntity = static_cast<ANTWorldEntityAnimated *>(static_cast<ANTCharEntity *>(this));
     switch (a_iState) {
     case 0x21:
-        if (pEntity->m_pAnimD0->Unk7F020E64(s_strRecoilSG.m_oString) == TNULL) {
-            if (((ANTCharEntity *)pEntity)->m_iUnk2B4 == 1) {
+        if (m_pAnimD0->Unk7F020E64(s_strShockSG.m_oString) == 0) {
+            if (GetUnk2B4() == 1) {
                 m_oComponents.m_pMotor->Unk26();
                 m_oComponents.m_pMotor->Unk37(1);
             }
-            pEntity->m_pAnimD0->PlayAnimation(s_strRecoilSG.m_oString);
-            ANamedAnimationSet *pSet = pEntity->m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-            TUnk7F022F6C *pAnim = pSet->Unk7F023ECC(s_strRecoilSG.m_oString);
-            ::Unk7F083FF4(pAnim, pAnim->m_fUnk28);
+            m_pAnimD0->PlayAnimation(s_strShockSG.m_oString);
+            Unk7F08462C(m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023ECC(s_strShockSG.m_oString)->m_fUnk28);
         }
-        return;
+        break;
     case 0x22:
-        if (pEntity->m_pAnimD0->Unk7F020E64(s_strShockSG.m_oString) == TNULL) {
-            if (((ANTCharEntity *)pEntity)->m_iUnk2C4 == 1) {
+        if (m_pAnimD0->Unk7F020E64(s_strSparkSG.m_oString) == 0) {
+            if (m_iUnk2B4 == 1) {
                 m_oComponents.m_pMotor->Unk26();
                 m_oComponents.m_pMotor->Unk37(1);
             }
-            pEntity->m_pAnimD0->PlayAnimation(s_strShockSG.m_oString);
+            m_pAnimD0->PlayAnimation(s_strSparkSG.m_oString);
         }
-        return;
-    case 0x83: Unk7F0BFAB4(s_strGruntShockSG.m_oString); return;
-    case 0x1F: Unk7F0BFAB4(s_strGruntBombSG.m_oString); return;
-    case 0x20: Unk7F0BFAB4(s_strBombReleaseSG.m_oString); return;
-    case 0x1E: Unk7F0BFAB4(s_strImpactStartSG.m_oString); return;
-    case 0x1B: Unk7F0BFAB4(s_strImpactEndSG.m_oString); return;
-    default: AEnemy::Unk7F07C2F0(a_iState); return;
+        break;
+    case 0x83:
+        Unk7F0BFAB4(s_strDeathSG.m_oString);
+        break;
+    case 0x1F:
+        Unk7F0BFAB4(s_strStunnedSG.m_oString);
+        break;
+    case 0x20:
+        Unk7F0BFAB4(s_strAwaken.m_oString);
+        break;
+    case 0x1E:
+        Unk7F0BFAB4(s_strRecoilSG.m_oString);
+        break;
+    case 0x1B:
+        Unk7F0BFAB4(s_strIdleLpSG.m_oString);
+        break;
+    default:
+        AEnemy::Unk7F07C2F0(a_iState);
+        break;
     }
 }
 
