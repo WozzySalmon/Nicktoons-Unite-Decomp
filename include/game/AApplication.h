@@ -225,7 +225,7 @@ class TUnk7F2402AC { // 0x38 bytes, at AApplication+0x6C; freed without a destru
 public:
     TUnk7F2402AC() { Init(); }
     void Init();
-    void Unk7F24091C(TINT16 a_iValue);
+    void Unk7F24091C(TINT a_iValue);
 
     // 0x00..0x07; in a save slot, [1] is shown with text 0x5D, [2] is the
     // level (bit 15 set: none) and bit 0 of [3] hides the percentage.

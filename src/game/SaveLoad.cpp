@@ -6,6 +6,7 @@
 
 #include <new>
 #include "game/SaveLoad.h"
+#include "toshi/TMath.h"
 #include "game/TUnk801956BC.h"
 #include "game/TUnk7F02FA7C.h"
 #include "game/TUnk7F23FA40.h"
@@ -431,21 +432,19 @@ void TUnk7F2402AC::Init()
 }
 
 // fn_7F24091C
-void TUnk7F2402AC::Unk7F24091C(TINT16 a_iValue)
+// Keeps the larger of the stored value at 0x4 and a_iValue (as shorts);
+// values 0xE to 0x11 go through Unk7F06D3D4 first.
+void TUnk7F2402AC::Unk7F24091C(TINT a_iValue)
 {
-    TINT16 val = a_iValue;
-    if (val <= 0x11) {
-        if (val >= 0xE) {
-            val = (TINT16)Unk7F06D3D4(val);
-        }
+    switch (a_iValue) {
+    case 0xE:
+    case 0xF:
+    case 0x10:
+    case 0x11:
+        a_iValue = Unk7F06D3D4(a_iValue);
     }
-
-    TUINT16 cur = m_aUnk00[2];
-    TINT16 v = val;
-    if ((TINT16)v < (TINT16)cur) {
-        v = (TINT16)cur;
-    }
-    m_aUnk00[2] = (TUINT16)v;
+    TINT16 iValue = a_iValue;
+    m_aUnk00[2] = iValue < (TINT16)m_aUnk00[2] ? m_aUnk00[2] : iValue;
 }
 
 // --- SaveLoad ---

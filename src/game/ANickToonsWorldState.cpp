@@ -73,9 +73,9 @@ TDEFINE_CLASS(ANickToonsWorldState, ANTWorldGameState, 0x10000, 4);
 template <> ANickToonsWorldState *TSingleton<ANickToonsWorldState>::ms_pSingleton = TNULL;
 
 ANickToonsWorldState::ANickToonsWorldState()
-    : m_pUnk60(TNULL), m_pUnk64(TNULL), m_iUnk68(0), m_fUnk6C(5.0f), m_fUnk70(5.0f), m_iUnk74(0),
-      m_fUnk7C(5.0f), m_iUnk80(0), m_fUnk84(-1.0f), m_iUnk88(0), m_iUnk8C(0), m_iUnk90(1), m_iUnk94(0),
-      m_iUnk98(0), m_fUnk9C(5.0f), m_iUnkA0(0), m_iUnkA4(0), m_iUnkA8(0xC2), m_pUnkAC(TNULL), m_pUnkB0(TNULL)
+    : m_pUnk60(TNULL), m_pUnk64(TNULL), m_iUnk68(0), m_fUnk6C(0.0f), m_fUnk70(0.0f), m_iUnk74(0),
+      m_fUnk7C(0.0f), m_iUnk80(0), m_fUnk84(5.0f), m_iUnk88(0), m_iUnk8C(0), m_iUnk90(1), m_iUnk94(0),
+      m_iUnk98(0), m_fUnk9C(0.0f), m_iUnkA0(0), m_iUnkA4(0), m_iUnkA8(0xC2), m_pUnkAC(TNULL), m_pUnkB0(TNULL)
 {
     m_iUnk124 = 5;
     m_pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(s_strUnk80196B8C);
@@ -106,46 +106,48 @@ void ANickToonsWorldState::OnActivate()
 
 void ANickToonsWorldState::OnDeactivate()
 {
-    for (TINT i = 0; i <= 3; ++i) {
-        APlayerEntity *pPlayer = (i <= 3) ? TUnk80195D14::ms_pSingleton->m_apPlayers[i] : TNULL;
-        if (pPlayer != TNULL && (void *)pPlayer->m_iUnk310 != TNULL) {
-            void *pUnk = (void *)pPlayer->m_iUnk310;
-            ((TUnk7F01D234 *)pUnk)->Unk7F01D4C0();
-        }
+    for (TINT i = 0; i <= 3; i++) {
+        TUnk7F01D234 *pUnk = (TUnk7F01D234 *)TUnk80195D14::ms_pSingleton->GetPlayer(i)->m_iUnk310;
+        if (pUnk != TNULL)
+            pUnk->Unk7F01D4C0();
     }
 
     TUnk801956D8::ms_pSingleton->m_iUnkD0 = 2;
     TUnk801956B8::ms_pSingleton->Unk7F02F654();
     AGameState *pState = TUnk7F0115C4::ms_pSingleton->m_pCurrentState;
     if (pState != TNULL) {
-        pState->Delete();
-        bool bFly = pState->GetClass()->IsA(&AFlyThroughState::ms_oClass);
-        TINT iUnk = (0 - bFly) + bFly;
-        if (iUnk == 1) {
-            pState->Delete();
-            bool bMenu = pState->GetClass()->IsA(&AInGameMainMenuState::ms_oClass);
-            if (bMenu && (TUINT32)(((ANickToonsWorldState *)pState)->m_iUnk74 - 7) <= 1U)
-                iUnk = 0;
+        // Leaving for anything but a fly-through (or the in-game menu in
+        // kinds 7 and 8) clears the music value and pauses the "Music"
+        // channel; otherwise the players' HUD elements are hidden.
+        TBOOL bLeaving = !pState->IsA(&AFlyThroughState::ms_oClass);
+        if (bLeaving == TTRUE && pState->IsA(&AInGameMainMenuState::ms_oClass) &&
+            (TUINT32)(static_cast<AInGameMainMenuState *>(pState)->m_iKind - 7) <= 1)
+            bLeaving = TFALSE;
+        if (bLeaving) {
+            TUnk80195710::ms_pSingleton->m_iUnk44 = 0;
+            ASoundManager::ms_pSingleton->Unk7F03E060(
+                TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music", TNULL), 1);
+        } else if (TUnk80195D14::IsSingletonCreated() == TTRUE) {
+            for (TUINT i = 0; i <= 3; i++) {
+                APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
+                if (pPlayer != TNULL && pPlayer->m_iUnk310 != 0)
+                    pPlayer->m_pUnk458->Hide();
+            }
         }
-        if (iUnk != 0)
-            Unk7F1C7568(TUnk80195D14::ms_pSingleton);
+        if (TUnk80195D14::IsSingletonCreated() == TTRUE)
+            TUnk80195D14::ms_pSingleton->Unk7F1C7568();
     }
 
     m_iUnkA8 = m_HUDParams.m_uiFlags;
-    if (IsMessageShown() == 1) {
-        TINT iOldFlags = m_iUnkA8;
-        TINT iUnk = 0;
-        if (TUnk7F0115C4::ms_pSingleton->m_pCurrentState != TNULL) {
-            AGameState *pState2 = TUnk7F0115C4::ms_pSingleton->m_pCurrentState;
-            pState2->Delete();
-            bool bMenu = pState2->GetClass()->IsA(&AInGameMainMenuState::ms_oClass);
-            iUnk = (0 - bMenu) + bMenu;
-            if (iUnk != 0)
-                iUnk = ((ANickToonsWorldState *)pState2)->m_iUnk74 ^ 6;
-            iUnk = (0 - iUnk) + iUnk;
+    if (IsMessageShown() == TTRUE) {
+        TUINT32 uiFlags = m_iUnkA8;
+        TBOOL bInMenu6 = TFALSE;
+        if (pState != TNULL && pState->IsA(&AInGameMainMenuState::ms_oClass) == TTRUE)
+            bInMenu6 = static_cast<AInGameMainMenuState *>(pState)->m_iKind == 6;
+        if (!bInMenu6) {
+            uiFlags |= 2;
+            m_iUnkA8 = uiFlags;
         }
-        if (iUnk == 0)
-            m_iUnkA8 = iOldFlags | 2;
     }
     m_HUDParams.SetFlags(0);
 }
