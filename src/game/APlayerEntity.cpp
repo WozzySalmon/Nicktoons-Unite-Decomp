@@ -491,6 +491,100 @@ TBOOL APlayerEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     return ANTCharEntity::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
 }
 
+// The icon colour of a player under AI control, and how many directions
+// (and how far past both boxes) slot 145 tries when it puts a held prop down.
+extern TINT lbl_80197398 __asm__("lbl_80197398");
+extern TINT lbl_80195A24 __asm__("lbl_80195A24");
+extern TFLOAT lbl_80195A28 __asm__("lbl_80195A28");
+extern const TFLOAT lbl_801984D0;
+
+// Slot 145: a_iUnk 1 hands the player to a human (the camera's key 5, the
+// player's own icon colour), else to the AI: the HUD element hides, a jump
+// attack stops, a possession ends, the AI walk starts, and a held prop is
+// put down in the first of lbl_80195A24 directions around the player where
+// it fits (else dropped at the player's feet).
+void APlayerEntity::Unk7F09FC4C(TINT a_iUnk)
+{
+    if (m_pUnk3A8 != TNULL) {
+        m_pUnk3A8->Unk7F1ECBF8();
+    }
+    if (m_iUnk3A4 == 1) {
+        Unk7F0A5668(0);
+    }
+    if (a_iUnk == 1) {
+        if (TUnk80195958::IsSingletonCreated() == TTRUE) {
+            TUnk80195958::ms_pSingleton->Unk7F06E690(5);
+            TUnk80195958::ms_pSingleton->Unk7F06E780();
+        }
+        if ((TINT)Unk7F0803B8() == 1) {
+            m_pUnk20->m_iUnk38 = 0x10;
+            m_iUnk24 = 0xD0;
+        } else {
+            m_iUnk24 = lbl_80197CFC | 0x188;
+        }
+        if (m_pUnk4FC != TNULL) {
+            m_pUnk4FC->Unk7F21BED8(TUnk80195D14::ms_pSingleton->Unk7F1C7440(m_iUnk314));
+        }
+    } else {
+        if (m_pUnk4FC != TNULL) {
+            m_pUnk4FC->Unk7F21BED8(lbl_80197398);
+        }
+        if (TUnk80195958::IsSingletonCreated() == TTRUE && m_iUnk310 != 0) {
+            ((TUnk7F01D234 *)m_iUnk310)->Unk7F01D4C0();
+        }
+        m_iUnk24 = lbl_80197CFC | 0x88;
+        if ((TINT)Unk7F0803B8() == 1) {
+            m_pUnk20->m_iUnk38 = 0x10;
+            m_iUnk24 = 0x1D0;
+        } else {
+            m_iUnk24 = lbl_80197CFC | 0x180;
+        }
+        if (m_iUnk380 != 0) {
+            Unk7F0A3240();
+        }
+        if (Unk7F084624() == 0x85) {
+            m_pAnimD0->Unk7F020DF4(s_strAPlayerEntityPlayerJumpAttackApex.m_oString);
+            m_pAnimD0->Unk7F020DF4(s_strAPlayerEntityPlayerJumpAttackEnd.m_oString);
+            m_oComponents.m_pMotor->Unk42(1.0f);
+        }
+        if (m_pUnk318 == 3 && m_iUnk454 == 0) {
+            Unk7F0A5E1C();
+        }
+        if (m_iUnk400 == 0) {
+            Unk7F0A4940();
+        }
+        m_iUnk40C = 0;
+        m_iUnk430 = 0;
+        if (m_pUnk320 != TNULL) {
+            TVector4 vDirection = Unk7F084050();
+            TBOOL bPlaced = TFALSE;
+            vDirection.NormaliseXZ();
+            for (TINT i = 0; i < lbl_80195A24; i++) {
+                if (Unk7F0A52D4(&vDirection)) {
+                    bPlaced = TTRUE;
+                    m_oComponents.m_pMotor->Unk25(vDirection);
+                    Unk7F085164(vDirection);
+                    Unk7F084810(9, -1.0f);
+                    break;
+                }
+                vDirection.RotateY(lbl_801984D0 / (TFLOAT)lbl_80195A24);
+            }
+            if (!bPlaced) {
+                APropBomb *pProp = m_pUnk320;
+                Unk7F0A5498(0);
+                Unk7F0A76EC(1);
+                TVector4 vPosition = Unk7F0847A8();
+                vPosition.y -= Unk7F084640()->y + pProp->Unk7F084640()->y + lbl_80195A28;
+                pProp->Unk7F084118(vPosition);
+            }
+        }
+        m_iUnk4F0 = 0;
+        m_fUnk530 = 0.0f;
+    }
+    m_oComponents.m_pMotor->Unk43(1);
+    ANTCharEntity::Unk7F07A5C4(a_iUnk);
+}
+
 // Moves the carried bomb to the player's right hand ("ch_r_locator"), no
 // higher than the player's own position.
 void APlayerEntity::Unk7F09EE98()
