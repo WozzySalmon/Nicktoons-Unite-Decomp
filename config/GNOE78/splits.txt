@@ -852,10 +852,17 @@ game/ADanny.cpp:
 	.dtors      start:0x7F31537C end:0x7F315380
 	.bss        start:0x80126F50 end:0x8012713C
 
+game/TUnk7F0958F0.cpp:
+	.vmtext     start:0x7F0958F0 end:0x7F095BE0
+	.rodata     start:0x80057588 end:0x800575C8
+
 game/AJimmy.cpp:
-	.vmtext     start:0x7F0958F0 end:0x7F09A928
+	.vmtext     start:0x7F095BE0 end:0x7F09A928
 	.ctors      start:0x7F314A98 end:0x7F314A9C
 	.dtors      start:0x7F315380 end:0x7F315384
+	.rodata     start:0x800575C8 end:0x80058108
+	.bss        start:0x8012713C end:0x801273B0
+	.sbss       start:0x80197394 end:0x80197398
 
 game/APatrick.cpp:
 	.vmtext     start:0x7F09A928 end:0x7F09B16C
@@ -1696,7 +1703,6 @@ game/Unk7F135708.cpp:
 	.ctors      start:0x7F314C7C end:0x7F314C80
 	.dtors      start:0x7F315560 end:0x7F315564
 	.bss        start:0x8012A4BC end:0x8012A4EC
-	.sbss       start:0x80196EA8 end:0x80196EC0
 
 game/APropSnapTo.cpp:
 	.vmtext     start:0x7F1375A0 end:0x7F1378E4
