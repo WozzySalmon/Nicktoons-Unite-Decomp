@@ -15350,3 +15350,27 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - AWalkerShield's function order still differs from the original (the
   value classes and their template copies come before AWalkerShield's own
   functions there).
+
+### SaveLoad: the stream jobs and their main-thread steps
+- Symbol fixes from the vtable data (lbl_800A8498 holds the loader-job and
+  stream-job tables back to back): `0x7F23F878` is `~AMainThreadJob` (its
+  table, now `_vt.14AMainThreadJob`, has BeginJob/RunJob pure, and
+  AModelLoaderJob's constructor stores it); `0x7F23F8AC` is
+  `~AKeyframeLibStreamJob`; `0x7F23F844` is `~TUnk7F23F844`, an abstract
+  main-thread step (`_vt.12TUnk7F23F844`, was lbl_800A85C8). The six
+  `Unk7F23F8E0__FP7TObjecti`-style stand-ins are the jobs' and steps'
+  destructors (`_._12TUnk7F23F294` etc.).
+- `TUnk7F23F844`: list node, flag at 0x8, vtable at 0xC, one pure virtual.
+  Steps TUnk7F23F294/F340/F3BC derive from it and point back at their job
+  (0x10). Jobs TUnk7F23F250 and TUnk7F23F2D8 are TTRBStreamJobs with a step
+  at 0x54; TUnk7F23F36C derives from TUnk7F23F2D8 (its Process calls
+  TUnk7F23F2D8::Process first) and adds a managed model at 0x68, a second
+  step at 0x6C and an optional extra node at 0x80.
+- All these destructors and AMainThreadJob's/AKeyframeLibStreamJob's are
+  inline (the original emits them after everything else). The three jobs
+  declare no destructor at all: a declared empty one gives different
+  register numbers.
+- TUnk7F23F2D8::Process first makes its model with
+  `TRenderInterface::CreateModel(m_szFileName, 0)` (slot 0xE8); TUnk7F23F3BC
+  sets `m_bIsProcessed` (0x4) on its job, not 0x8; TUnk7F23F36C::Process
+  reads the queue singleton once into a local.

@@ -133,16 +133,6 @@ void AKeyframeLibStreamJob::Process()
     m_szName[0] = '\0';
 }
 
-AKeyframeLibStreamJob::~AKeyframeLibStreamJob()
-{
-}
-
-// --- AMainThreadJob ---
-
-AMainThreadJob::~AMainThreadJob()
-{
-}
-
 // --- AModelLoaderJob ---
 
 AModelLoaderJob::AModelLoaderJob()
@@ -223,114 +213,48 @@ TBOOL AMatLibLoaderJob::RunJob()
 // fn_7F23F250
 void TUnk7F23F250::Process()
 {
-    m_pSelf64 = this;
+    m_oStep54.m_pJob = this;
     m_unk50 = 0;
     TTRBStreamJob::Process();
-    TUnk80195F10::ms_pSingleton->Unk7F23F170(&m_oNode54);
+    TUnk80195F10::ms_pSingleton->Unk7F23F170(&m_oStep54);
 }
 
 // fn_7F23F294
 void TUnk7F23F294::Process()
 {
-    ((TUnk7F23F250 *)m_pUnk10)->m_unk50 = TUnk7F060BF0::ms_pSingleton->Unk7F060BF0(((TTRBStreamJob *)m_pUnk10)->m_pTRB, ((TTRBStreamJob *)m_pUnk10)->m_szFileName);
+    m_pJob->m_unk50 = TUnk7F060BF0::ms_pSingleton->Unk7F060BF0(m_pJob->m_pTRB, m_pJob->m_szFileName);
 }
 
 // fn_7F23F2D8
 void TUnk7F23F2D8::Process()
 {
-    m_pSelf64 = this;
-    m_unk50 = 0;
+    m_pModel50 = TRenderInterface::ms_pSingleton->CreateModel(m_szFileName, 0);
+    m_oStep54.m_pJob = this;
     TTRBStreamJob::Process();
-    TUnk80195F10::ms_pSingleton->Unk7F23F170(&m_oNode54);
+    TUnk80195F10::ms_pSingleton->Unk7F23F170(&m_oStep54);
 }
 
 // fn_7F23F340
 void TUnk7F23F340::Process()
 {
-    TUnk7F23F2D8 *pParent = (TUnk7F23F2D8 *)m_pUnk10;
-    ((TModel *)pParent->m_unk50)->LoadTRB(((TTRBStreamJob *)pParent)->m_pTRB);
+    m_pJob->m_pModel50->LoadTRB(m_pJob->m_pTRB);
 }
 
 // fn_7F23F36C
 void TUnk7F23F36C::Process()
 {
-    m_pSelf7C = this;
-    m_unk68 = 0;
-    TTRBStreamJob::Process();
-    TUnk80195F10::ms_pSingleton->Unk7F23F170(&m_oNode6C);
-    if (m_pUnk80 != TNULL) {
-        TUnk80195F10::ms_pSingleton->Unk7F23F170((T2GenericDList::Node *)m_pUnk80);
-    }
+    TUnk7F23F2D8::Process();
+    TUnk80195F10 *pQueue = TUnk80195F10::ms_pSingleton;
+    pQueue->Unk7F23F170(&m_oStep6C);
+    if (m_pUnk80 != TNULL)
+        pQueue->Unk7F23F170(m_pUnk80);
 }
 
 // fn_7F23F3BC
 void TUnk7F23F3BC::Process()
 {
-    TUnk7F23F2D8 *pParent = (TUnk7F23F2D8 *)m_pUnk10;
-    ((TManagedModel *)pParent->m_unk50)->SetModel((TModel *)pParent->m_unk50);
-    ((AMainThreadJob *)pParent)->m_bIsFinished = TTRUE;
-}
-
-// --- Unk7F23F844: deleting dtor for lbl_800A85C8 class ---
-void Unk7F23F844(TObject *a_pThis, TINT a_iFlags)
-{
-    if (a_iFlags & 1) {
-        TFree(a_pThis);
-    }
-}
-
-// --- fn_7F23F878: AMainThreadJob deleting dtor ---
-// Already defined as AMainThreadJob::~AMainThreadJob()
-
-// --- fn_7F23F8AC: TFileStreamJob deleting dtor (for AKeyframeLibStreamJob base) ---
-// AKeyframeLibStreamJob::~AKeyframeLibStreamJob() defined above
-
-// --- Unk7F23F8E0 ---
-void Unk7F23F8E0(TObject *a_pThis, TINT a_iFlags)
-{
-    if (a_iFlags & 1) {
-        TFree(a_pThis);
-    }
-}
-
-// --- Unk7F23F914 ---
-void Unk7F23F914(TObject *a_pThis, TINT a_iFlags)
-{
-    if (a_iFlags & 1) {
-        TFree(a_pThis);
-    }
-}
-
-// --- Unk7F23F954 ---
-void Unk7F23F954(TObject *a_pThis, TINT a_iFlags)
-{
-    if (a_iFlags & 1) {
-        TFree(a_pThis);
-    }
-}
-
-// --- Unk7F23F988 ---
-void Unk7F23F988(TObject *a_pThis, TINT a_iFlags)
-{
-    if (a_iFlags & 1) {
-        TFree(a_pThis);
-    }
-}
-
-// --- Unk7F23F9C8 ---
-void Unk7F23F9C8(TObject *a_pThis, TINT a_iFlags)
-{
-    if (a_iFlags & 1) {
-        TFree(a_pThis);
-    }
-}
-
-// --- Unk7F23F9FC ---
-void Unk7F23F9FC(TObject *a_pThis, TINT a_iFlags)
-{
-    if (a_iFlags & 1) {
-        TFree(a_pThis);
-    }
+    m_pJob->m_pModelRef68->SetModel(m_pJob->m_pModel50);
+    m_pJob->m_bIsProcessed = TTRUE;
 }
 
 

@@ -13,7 +13,7 @@ class TKeyframeLibrary;
 // then the vtable pointer. The older game has only BeginJob and RunJob.
 class AMainThreadJob : public T2DList<AMainThreadJob>::Node {
 public:
-    virtual ~AMainThreadJob();
+    virtual ~AMainThreadJob() {}
     virtual void BeginJob() = 0;
     virtual TBOOL RunJob() = 0;
 
@@ -58,7 +58,7 @@ public:
 class AKeyframeLibStreamJob : public TFileStreamJob {
 public:
     AKeyframeLibStreamJob();
-    virtual ~AKeyframeLibStreamJob();
+    virtual ~AKeyframeLibStreamJob() {}
     virtual void Process();
 
     TKeyframeLibrary *m_pLibrary;
@@ -66,74 +66,75 @@ public:
 };
 
 // The other stream jobs in this unit have no counterparts in the available
-// Toshi sources. They are named after their Process functions. The classes
-// with a TTRBStreamJob and a second TFileStreamJob base keep both bases, as
-// shown by the two vtable pointers their destructors restore.
-class TUnk7F23F36CBase : public TFileStreamJob {
+// Toshi sources; they are named after their Process functions. Each is a
+// TTRBStreamJob that, once its file is read on the stream thread, queues one
+// or two steps (TUnk7F23F844) to run on the main thread. A step points back
+// at its job. All their destructors are inline: the original emits them at
+// the end of the unit, and a job's destructor inlines its steps' and its
+// bases' (the derived vtable stores are dead and dropped). The jobs declare
+// no destructor: with a declared empty one the register numbers differ.
+
+// A main-thread step: a list node, a flag, then the vtable pointer at 0xC,
+// with one pure virtual. Its vtable is _vt.12TUnk7F23F844 (lbl_800A85C8).
+class TUnk7F23F844 : public T2GenericDList::Node {
 public:
-    TUnk7F23F36CBase() : TFileStreamJob(TNULL) {}
+    virtual ~TUnk7F23F844() {}
+    virtual void Process() = 0;
+
+    TBOOL m_bUnk8; // 0x8
 };
 
-class TUnk7F23F36C : public TTRBStreamJob {
+// Builds the job's object from its TRB (fn_7F23F294).
+class TUnk7F23F294 : public TUnk7F23F844 {
 public:
-    virtual ~TUnk7F23F36C();
+    virtual ~TUnk7F23F294() {}
     virtual void Process();
 
-    TUINT8 m_unk50[0x18];
-    TUINT32 m_unk68;
-    T2GenericDList::Node m_oNode6C;
-    TUINT8 m_unk74[8];
-    TUnk7F23F36C *m_pSelf7C;
-    TFileStreamJob *m_pUnk80;
+    class TUnk7F23F250 *m_pJob; // 0x10
 };
 
-class TUnk7F23F3BC : public TRefCounted, public TFileStreamJob {
+// Loads the job's model from its TRB (fn_7F23F340).
+class TUnk7F23F340 : public TUnk7F23F844 {
 public:
-    TUnk7F23F3BC() : TFileStreamJob(TNULL) {}
-    virtual ~TUnk7F23F3BC();
+    virtual ~TUnk7F23F340() {}
     virtual void Process();
 
-    TTRBStreamJob *m_pUnk10;
+    class TUnk7F23F2D8 *m_pJob; // 0x10
 };
 
-class TUnk7F23F2D8 : public TTRBStreamJob {
+// Gives the loaded model to the job's managed model and marks the job done
+// (fn_7F23F3BC).
+class TUnk7F23F3BC : public TUnk7F23F844 {
 public:
-    virtual ~TUnk7F23F2D8();
+    virtual ~TUnk7F23F3BC() {}
     virtual void Process();
 
-    void *m_unk50;
-    T2GenericDList::Node m_oNode54;
-    TUINT8 m_unk5C[8];
-    TUnk7F23F2D8 *m_pSelf64;
-};
-
-class TUnk7F23F340 : public TRefCounted, public TFileStreamJob {
-public:
-    TUnk7F23F340() : TFileStreamJob(TNULL) {}
-    virtual ~TUnk7F23F340();
-    virtual void Process();
-
-    TTRBStreamJob *m_pUnk10;
+    class TUnk7F23F36C *m_pJob; // 0x10
 };
 
 class TUnk7F23F250 : public TTRBStreamJob {
 public:
-    virtual ~TUnk7F23F250();
     virtual void Process();
 
-    void *m_unk50;
-    T2GenericDList::Node m_oNode54;
-    TUINT8 m_unk5C[8];
-    TUnk7F23F250 *m_pSelf64;
+    void *m_unk50;              // 0x50
+    TUnk7F23F294 m_oStep54;     // 0x54
 };
 
-class TUnk7F23F294 : public TRefCounted, public TFileStreamJob {
+class TUnk7F23F2D8 : public TTRBStreamJob {
 public:
-    TUnk7F23F294() : TFileStreamJob(TNULL) {}
-    virtual ~TUnk7F23F294();
     virtual void Process();
 
-    TTRBStreamJob *m_pUnk10;
+    TModel *m_pModel50;         // 0x50: made by CreateModel from the file name
+    TUnk7F23F340 m_oStep54;     // 0x54
+};
+
+class TUnk7F23F36C : public TUnk7F23F2D8 {
+public:
+    virtual void Process();
+
+    TManagedModel *m_pModelRef68;  // 0x68
+    TUnk7F23F3BC m_oStep6C;        // 0x6C
+    T2GenericDList::Node *m_pUnk80; // 0x80: another step to queue, if any
 };
 
 #endif
