@@ -437,6 +437,13 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   The case bodies are emitted in source order, so reorder them to match the
   original's address order (`TUnk7F1D08E0::Tick`: 0, 2, 5, 3, 1, then `case 4:
   break;`).
+- **Range tests that keep their constants are a `switch`.** A switch over
+  case ranges emits `cmpwi hi; bgt default; cmpwi lo; blt default` and
+  `cmpwi lo; bge` with the source constants. An `if` with `a <= hi && a >= lo`
+  folds into `addi; cmplwi`, and `a < lo` becomes `cmpwi lo-1; bgt`. When
+  one case body sits right after its own range test, with more of the
+  compare tree after it, that case is the first in the source
+  (APropBreakable `Unk7F084650`: cases 0x88-0x8A, 0x1A-0x1C, 0x6A-0x6C).
 - **`return x > 2` through `cr7`:** `cmpwi cr7, r0, 2; mfcr r3; extrwi r3, r3,
   1, 29` is a plain `x > 2` (bit 29 is cr7's GT); `x == 2` is `xori; subfic;
   adde`.
