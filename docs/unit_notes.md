@@ -16028,3 +16028,6 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 ### AProjectilePopperMine: blast is 8 off (was 132)
 - `Unk7F1888E0` reads the owner's flag (`m_iUnk2B4`) without a null test, passes `&m_vUnk10` itself to `AEntityHash::Unk7F075B94`, indexes the results by `i`, and uses the inline `TObject::IsA`. A character is skipped when slot 45 (`Unk7F084688`) or slot 85 (`Unk7F0803B8`, vtable 0x2A8) returns non-zero; the old code tested slot 52. A shield is hit with a fresh copy of `m_vUnk10`; the owner is re-read for each hit.
 - The 8 differences are only the load/store order of the shield branch's position copy (the original copies x, y, z, w in order); a default-constructed copy, field constructor, `AShield` cast and a local entity pointer are all worse or equal.
+
+### AJellyFishHarvester: hit handler matches (34/49)
+- `Unk7F084650` verifies: a hit of kind 4 or 5 while slot 41 is zero asks `FindComponent<AAISchedule>()` (no null test) whether slot 13 accepts schedule 4, then looks the schedule up again to start it with slot 12. Other hits reach `AEnemyBoss` only when slot 42 (`Unk7F084674`, vtable 0x150) is non-zero; the old code tested slot 52.

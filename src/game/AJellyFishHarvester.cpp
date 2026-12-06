@@ -650,13 +650,12 @@ void AJellyFishHarvester::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
 {
     if (Unk7F08466C() == 0 && (TUINT)(a_iUnk - 4) <= 1) {
         Unk7F0E652C(1);
-        AJellyFishHarvesterSchedule *pSchedule = FindComponent<AJellyFishHarvesterSchedule>();
-        if (pSchedule && pSchedule->Unk7F1C168C(4))
-            pSchedule->Unk7F1C1548(4);
+        if (FindComponent<AAISchedule>()->Unk7F1C168C(4))
+            FindComponent<AAISchedule>()->Unk7F1C1548(4);
         Unk7F0E5554(0);
         return;
     }
-    if (Unk7F084624() != 0x83 && Unk7F084688() == 0 && Unk7F0846BC() != 0)
+    if (Unk7F084624() != 0x83 && Unk7F084688() == 0 && Unk7F084674() != 0)
         AEnemyBoss::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
 }
 
