@@ -9,12 +9,12 @@ class APlayerEntity;
 class ANTWorldEntity;
 
 // The object at the players' 0x2B0 (its size is unknown). It holds four
-// (flag, effect) pairs from 0x0 and a mode at 0x24; fn_7F1DFD80 sets the
+// (flag, effect) pairs from 0x0 and a mode at 0x24; TUnk7F1DF694::Unk7F1DFD80 sets the
 // mode and, when it changes, passes each flagged effect one of two floats
 // (fn_7F22C340).
 class TUnk80195D142B0 {
 public:
-    void Unk7F1DFD80(TINT a_iMode) __asm__("fn_7F1DFD80");
+    void Unk7F1DFD80(TINT a_iMode) __asm__("Unk7F1DFD80__12TUnk7F1DF694i");
     // AGiantClam passes the target and a grab/release flag.
     void Unk7F1DFDFC(ANTWorldEntity *a_pTarget, TINT a_iUnk) __asm__("Unk7F1DFDFC__12TUnk7F1DF694ii");
 

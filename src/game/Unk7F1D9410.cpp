@@ -908,12 +908,11 @@ void TUnk7F1DC898Beam::Unk7F1DC960(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT
             m_aoModels[i][j]->m_uiUnk14 |= 0x10;
             m_aoModels[i][j]->Unk7F05C808();
             m_aoModels[i][j]->Unk7F05CEC8(0, 0);
-            TVector4 vScale(0.0f, 0.0f, 0.0f, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk98);
-            m_aoModels[i][j]->Unk7F05D2F0(vScale);
+            m_aoModels[i][j]->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk98));
         }
     }
-    m_iUnkB0 = a_iUnk;
     m_pOwner = TNULL;
+    m_iUnkB0 = a_iUnk;
 }
 
 void TUnk7F1DC898Beam::Unk7F1DCDE4(const TVector4 &a_rStart, const TVector4 &a_rEnd)
@@ -1279,10 +1278,7 @@ void TUnk7F1DF694::Unk7F1DFD80(TINT a_iOn)
         m_iOn = a_iOn;
         for (TINT i = 0; i < 4; i++) {
             if (m_aSlots[i].m_iId != 0) {
-                TFLOAT fAlpha = 1.0f;
-                if (m_iOn == 0)
-                    fAlpha = 0.0f;
-                m_aSlots[i].m_pParticle->SetAlpha(fAlpha);
+                m_aSlots[i].m_pParticle->SetAlpha(m_iOn != 0 ? 1.0f : 0.0f);
             }
         }
     }
@@ -1335,8 +1331,7 @@ void TUnk7F1DDAA8Aim::Unk7F1DDB58(const TString8 &a_rName1, const TString8 &a_rN
             m_aoModels[i][j]->m_uiUnk14 |= 0x10;
             m_aoModels[i][j]->Unk7F05C808();
             m_aoModels[i][j]->Unk7F05CEC8(0, 0);
-            TVector4 vScale(0.0f, 0.0f, 0.0f, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk98);
-            m_aoModels[i][j]->Unk7F05D2F0(vScale);
+            m_aoModels[i][j]->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk98));
         }
     }
 }
@@ -1506,8 +1501,7 @@ void TUnk7F1DE9D0::Unk7F1DEA7C(const TString8 &a_rName1, const TString8 &a_rName
             m_aoModels[i][j]->m_uiUnk14 |= 0x10;
             m_aoModels[i][j]->Unk7F05C808();
             m_aoModels[i][j]->Unk7F05CEC8(0, 0);
-            TVector4 vScale(0.0f, 0.0f, 0.0f, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk98);
-            m_aoModels[i][j]->Unk7F05D2F0(vScale);
+            m_aoModels[i][j]->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk98));
         }
     }
 }
