@@ -15757,3 +15757,8 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   - APropPickupable::Unk7F084654 tests slot 49 `Unk7F0846A4(TNULL)`, not slot 48.
   - APropDoorElectric::Unk7F083FF4 calls slot 66 `Unk7F082B04(v)`, not slot 65, and
     copies the transform inside the loop (each beam gets one offset, not a running sum).
+  - APropBomb::Unk7F126804: a plankton answering 0x77 gets slot 32
+    `Unk7F0836B8(*this as TObject, &m_vTranslation, TNULL, TNULL)` (the old source
+    called slot 23 `Unk7F084834`), and the hash query's 500 is its fifth argument,
+    not its sixth. Still 35 off: the original hoists `&APlankton::ms_oClass` into r25
+    and indexes `lwzx r31, offset, base`.

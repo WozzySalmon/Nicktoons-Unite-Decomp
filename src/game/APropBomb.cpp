@@ -370,23 +370,18 @@ void APropBomb::Unk7F126804()
         return;
     TUINT32 iCount;
     AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &m_vTranslation, &iCount, TNULL, 0, 0, 500,
+        &m_vTranslation, &iCount, TNULL, 0, 500, 0,
         TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk60);
     for (TUINT32 i = 0; i < iCount; i++) {
-        ANTWorldEntity *pEntity = aResults[i].m_pEntity;
-        if (!pEntity->Unk7F0846BC())
-            continue;
-        if (pEntity->Unk7F084688())
-            continue;
-        if (pEntity->GetClass()->IsA(&APlankton::ms_oClass)) {
-            if (pEntity->Unk7F084624() == 0x77) {
-                TVector4 v = pEntity->Unk7F084834(m_vUnk280, m_oComponents.m_pMotor);
-                continue;
+        AEntityHashResult &rResult = aResults[i];
+        ANTWorldEntity *pEntity = rResult.m_pEntity;
+        if (pEntity->Unk7F0846BC() && !pEntity->Unk7F084688()) {
+            if (pEntity->GetClass()->IsA(&APlankton::ms_oClass) == TTRUE && pEntity->Unk7F084624() == 0x77)
+                pEntity->Unk7F0836B8(*static_cast<TObject *>(this), &m_vTranslation, TNULL, TNULL);
+            else if (((ANTCharEntity *)pEntity)->m_iUnk2B4 == 0) {
+                m_fUnk258 = 0.0f;
+                m_iUnk254 = 6;
             }
-        }
-        if (((ANTCharEntity *)pEntity)->m_iUnk2B4 == 0) {
-            m_fUnk258 = 0.0f;
-            m_iUnk254 = 6;
         }
     }
 }
