@@ -34,7 +34,7 @@ class TUnk80195B28 {
 public:
     TUnk80195B28Inner *m_pUnk0; // 0x0
     TUnk80195B28Inner *m_pUnk4; // 0x4
-    TUINT8 m_aUnk8[0x4];        // 0x8..0xB
+    TUnk80195B28Inner *m_pUnk8; // 0x8: AGhostBehaviour's attack ranges
     TFLOAT m_fUnkC;             // 0xC
 
     static TUnk80195B28 *ms_pSingleton __asm__("lbl_80195B28");

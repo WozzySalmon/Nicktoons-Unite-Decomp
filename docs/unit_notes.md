@@ -16151,3 +16151,9 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - Slot 16 (`Unk7F1C0EC0`) returns the behaviour's slot 33 result (the old code returned 0). Events 0xB2-0xBB pass the event id as the second argument (the old code passed -1). Event 0x21 passes the current schedule id in both branches. The 0xB2-0xBB case comes first in the source so its body follows the range test, as in the original.
 - Slot 17 (`Unk7F1C0358`): events 0x28, 0x29, 0xB2-0xB4, 0xB7 and 0xBB need slot 18 and no "stunned_flinch" animation. 0xB6, 0xB9 and 0xBA need slot 18 only (the old code put 0xB3/0xB4 in the default case and skipped the stunned test for 0xB2/0xB7/0xBB). 0x26 compares with `fn_7F1074C4` and 0xB8 with slot 115 (`Unk7F080494`, not slot 50). Each finishes when the schedule manager's time is greater than the value.
 - `m_pUnk0C` is the boss's `ANTCharEntity` part, 0x10 into the `APlankton`. The source reads it at each use (a local is kept in a register). It converts through a named `ANTCharEntity &` (no null check). `fn_7F1074C4` is declared on `APlankton` (its unit), no longer on `ANTCharEntity`.
+
+### AGhostBehaviour (partial)
+
+- `Unk7F0C3610` passes the found node to slot 40 (`Unk7F1B9C64(p)`; the old code passed null).
+- `Unk7F0DAB34` and `Unk7F0DABB8` use the inline `TObject::IsA` on the entity (the class address is loaded before `GetClass()`); `Unk7F0DABB8` returns false at the end of the function.
+- `Unk7F0DA5FC` reads its two ranges from `TUnk80195B28`'s pointer at 0x8 (the old code used 0x4). The id passed to slot 48 is 0x31 for 0xC and 0x30 otherwise (the old code had them swapped). When slot 48 gives more than 1, 0xC becomes 0xD, or 5 in 60% of cases (the old code kept 0xC). The range test is `!(d > a*a)` with the far result in the `else`, and the middle band is `rand <= 74 ? 0xD : 0xC`.

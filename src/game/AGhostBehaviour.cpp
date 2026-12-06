@@ -205,11 +205,9 @@ TINT AGhostBehaviour::Unk7F0C1E2C(TINT a_iArg1, TINT a_iArg2, TINT a_iArg3)
 
 TINT AGhostBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
-    (void)a_iUnk1;
-    AGhostBehaviour *pThis = this;
-    void *p = Unk7F0C1308(a_iUnk2);
-    if (p != TNULL && !g_oAGhostBehaviourTasks.Unk7F1C2A14(((TUnk7F0AEBDCNode *)p)->m_pUnk08)) {
-        pThis->Unk7F1B9C64(TNULL);
+    TUnk7F0AEBDCNode *p = Unk7F0C1308(a_iUnk2);
+    if (p != TNULL && !g_oAGhostBehaviourTasks.Unk7F1C2A14(p->m_pUnk08)) {
+        Unk7F1B9C64(p);
         return TTRUE;
     }
     return TFALSE;
@@ -300,24 +298,28 @@ TINT AGhostBehaviour::Unk7F0DA5FC(TFLOAT a_fDistance)
     if (a_fDistance < 0.0f || Unk7F1B9338() == TNULL)
         return -1;
     if (((TUnk7F0DE3C8 *)m_pUnk0C)->m_iUnk420 == 0 &&
-        !((ANTCharEntity *)Unk7F1B9338())->Unk7F0803B8() != TNULL)
+        ((ANTCharEntity *)Unk7F1B9338())->Unk7F0803B8() == TNULL)
         return 0xC;
     if (((ANTCharEntity *)Unk7F1B9338())->Unk7F0803B8() != TNULL)
         return 0xD;
+    // 0xC beyond the first range, 0xD inside the second (and 75% of the
+    // time between them). When slot 48 gives more than 1 for id 0x31, 0xC
+    // becomes 0xD, or 5 in 60% of cases.
     TINT i;
-    TUnk80195B28Inner *pOffsets = TUnk80195B28::ms_pSingleton->m_pUnk4;
-    if (a_fDistance > pOffsets->m_fUnk10 * pOffsets->m_fUnk10)
+    TUnk80195B28Inner *pRanges = TUnk80195B28::ms_pSingleton->m_pUnk8;
+    if (!(a_fDistance > pRanges->m_fUnk10 * pRanges->m_fUnk10)) {
+        if (a_fDistance <= pRanges->m_fUnk20 * pRanges->m_fUnk20)
+            i = 0xD;
+        else
+            i = ARandom::GetSingleton()->m_oRandom.GetInt(100) <= 0x4A ? 0xD : 0xC;
+    } else
         i = 0xC;
-    else if (a_fDistance <= pOffsets->m_fUnk20 * pOffsets->m_fUnk20 ||
-             ARandom::GetSingleton()->m_oRandom.GetInt(100) <= 0x4A)
+    TINT iId = i == 0xC ? 0x31 : 0x30;
+    if (Unk7F0C17FC(iId, TNULL) > 1 && i == 0xC) {
         i = 0xD;
-    else
-        i = 0xC;
-    TINT iSlot = 0x31;
-    if (i == 0xC) iSlot = 0x30;
-    if (((AEnemyBehaviour *)this)->Unk7F0C17FC(iSlot, TNULL) > 1 && i == 0xC &&
-        ARandom::GetSingleton()->m_oRandom.GetInt(100) <= 0x3B)
-        i = 5;
+        if (ARandom::GetSingleton()->m_oRandom.GetInt(100) <= 0x3B)
+            i = 5;
+    }
     return i;
 }
 
@@ -403,28 +405,28 @@ void AGhostBehaviour::Unk7F0DAAB0()
 TBOOL AGhostBehaviour::Unk7F0DAB34(void *a_pEntity)
 {
     m_pUnk124 = a_pEntity;
-    TBOOL bResult = TFALSE;
-    if (((ANTWorldEntity *)a_pEntity)->GetClass()->IsA(&AZombieBase::ms_oClass) != 0) {
+    ANTWorldEntity *pEntity = (ANTWorldEntity *)a_pEntity;
+    if (pEntity->IsA(&AZombieBase::ms_oClass)) {
         m_iUnk120 = 0;
-        ((AZombieBase *)a_pEntity)->Unk7F1A54C0((ANTCharEntity *)m_pUnk0C);
-        bResult = TTRUE;
+        ((AZombieBase *)pEntity)->Unk7F1A54C0((ANTCharEntity *)m_pUnk0C);
+        return TTRUE;
     }
-    return bResult;
+    return TFALSE;
 }
 
+// Whether the zombie is free for this ghost: not while its 0x2EC timer is
+// positive, its spawn type is set (not -1) or it has a ghost, and only if
+// Unk7F1A6350 accepts this owner.
 TBOOL AGhostBehaviour::Unk7F0DABB8(void *a_pEntity)
 {
-    ANTWorldEntity *pObject = (ANTWorldEntity *)a_pEntity;
-    if (pObject->GetClass()->IsA(&AZombieBase::ms_oClass) == 0)
-        return TFALSE;
-    {
+    AZombieBase *pZombie = (AZombieBase *)a_pEntity;
+    if (pZombie->IsA(&AZombieBase::ms_oClass)) {
         TBOOL bResult = TFALSE;
-        AZombieBase *pGhost = static_cast<AZombieBase *>((ANTWorldEntity *)a_pEntity);
-        if (!(pGhost->m_fUnk2EC > 0.0f)) {
+        if (!(pZombie->m_fUnk2EC > 0.0f)) {
             TBOOL bBusy = TFALSE;
-            if (pGhost->m_oSpawn.m_iType != -1 || pGhost->m_pGhost != TNULL)
+            if (pZombie->m_oSpawn.m_iType != -1 || pZombie->m_pGhost != TNULL)
                 bBusy = TTRUE;
-            if (bBusy == TFALSE && ((AZombieBase *)a_pEntity)->Unk7F1A6350((ANTCharEntity *)m_pUnk0C) != 0)
+            if (!bBusy && pZombie->Unk7F1A6350((ANTCharEntity *)m_pUnk0C))
                 bResult = TTRUE;
         }
         return bResult;
