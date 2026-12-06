@@ -15108,3 +15108,7 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     misspelt `PopBack__17T2GenericDList` and is now `PopBack__14T2GenericDList`.
   - AAIPath's static stand-ins for `T2DList::Back` and `Unk7F1BD934` were
     removed; the members are called instead.
+
+### game/Unk7F1D9410: swapped destructor names (2026-12-05)
+
+- The two destructors that both store `lbl_8009AF08` were named the wrong way round. Each class's vtable slot 1 decides: `lbl_8009AF08` (TUnk7F1DAB10's, stored by its constructors) holds 0x7F1DB038, and `lbl_8009AFB8` (TUnk7F1DB0E0's, stored by its constructor) holds 0x7F1DB21C. TUnk7F1DB0E0's destructor stores only the base vtable because the derived store is dead once the base destructor is inlined. Slot 3 of `lbl_8009AFB8` is 0x7F1DB18C, now `Update__12TUnk7F1DB0E0f`; 0x7F1DABB8 is the 3-argument `Set__12TUnk7F1DAB10RC9TPString8ff` (verified). With the names right, the constructors and destructors of TUnk7F1DAB10, TUnk7F1DB0E0, TUnk7F1DDAA8Aim and TUnk7F1DE9D0 verify (34 to 44 of 88).
