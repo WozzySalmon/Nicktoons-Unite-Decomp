@@ -58,20 +58,17 @@ APopper::APopper()
     Unk7F079564();
     Unk7F082720();
     Unk7F07A5C4(0);
-    TVector4 vColour(0.65f, 1.2f, 0.65f, 1.0f);
-    Unk7F082B04(vColour);
-    AAIPathFinder *pFinder = FindComponent<AAIPathFinder>();
-    pFinder->m_iUnk1C = 4;
-    m_fUnk15C = 1.0f;
-    m_fUnk158 = 1.0f;
-    m_iUnk17C = (*lbl_80195B70)->m_pUnk0->m_iUnk0;
-    m_iUnk180 = m_iUnk17C;
-    AMotorComponent *pMotor = FindComponent<AMotorComponent>();
-    AIMoveGoal_t goal;
-    pMotor->Unk27(goal, 0.6f, 0);
+    Unk7F082B04(TVector4(0.65f, 1.2f, 0.65f, 1.0f));
+    FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
+    ANTCharEntity *pChar = this;
+    pChar->m_fUnk15C = 1.0f;
+    pChar->m_fUnk158 = 1.0f;
+    pChar->m_iUnk17C = (*lbl_80195B70)->m_pUnk0->m_iUnk0;
+    m_iUnk180 = pChar->m_iUnk17C;
+    FindComponent<AMotorComponent>()->Unk13(0.6f);
     m_oUnk84.Set(2, TFALSE);
-    m_pUnk3B4 = new TUnk7F1E5D34(this, 2.5f);
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 2.5f);
+    m_pUnk3B4 = new TUnk7F1E5D34(pChar, -0.5f);
+    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 2.5f);
     Unk7F103634();
 }
 
@@ -412,17 +409,17 @@ void APopper::Unk7F07C86C(TFLOAT a_fDeltaTime)
 
 void APopper::Unk7F084690()
 {
+    ANTCharEntity *pChar = this;
     m_fUnk3A4 = -1.0f;
     m_iUnk3A0 = 0;
     Unk7F08461C(0);
-    TVector4 vPos = Unk7F0847A8();
-    TString8 str1("fx_ddaytrooperexplosion", TNULL);
-    TString8 str2("fx_ddaytrooperexplosionadd", TNULL);
-    TVector4 vColour(0.99215698f, 0.55686003f, 0.29803899f, 1.0f);
-    TUnk80195DB8::ms_pSingleton->Unk7F1FF90C(vPos, lbl_80196F18, lbl_80196F14,
-                                               str1, str2, 0, vColour, 0, 0.75f);
+    TUnk80195DB8 *pEffects = TUnk80195DB8::ms_pSingleton;
+    pEffects->Unk7F1FF90C(
+        Unk7F0847A8(), lbl_80196F18, lbl_80196F14, TString8("fx_ddaytrooperexplosion", TNULL),
+        TString8("fx_ddaytrooperexplosionadd", TNULL), 0,
+        TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 1, 0.75f);
     m_pUnk20->m_iUnk38 = 0;
-    m_iUnk24 = 0;
+    pChar->m_iUnk24 = 0;
     Unk7F0BE268(0);
     AEnemy::Unk7F084690();
 }
@@ -466,15 +463,14 @@ void APopper::Unk7F08048C()
 void APopper::Unk7F080490(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
-        ANTWorldEntity *pOwner = this;
         m_oComponents.m_pMotor->Unk7F0BB174(1);
-        pOwner->Unk7F084810(2, -1.0f);
-    } else {
-        m_oComponents.m_pMotor->Unk7F0BB174(0);
-        m_oComponents.m_pMotor->Unk26();
-        Unk7F0803DC(0x1B);
-        Unk7F084810(0x68, -1.0f);
+        Unk7F084810(2, -1.0f);
+        return;
     }
+    m_oComponents.m_pMotor->Unk7F0BB174(0);
+    m_oComponents.m_pMotor->Unk26();
+    Unk7F0803DC(0x1B);
+    Unk7F084810(0x68, -1.0f);
 }
 
 inline void APopper::Unk7F0BEBC0(const TVector4 &a_rcFrom) {}

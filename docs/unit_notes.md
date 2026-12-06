@@ -16170,3 +16170,9 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - `TUnk7F2402AC::Unk7F24091C` takes a `TINT` (renamed from `...ACs`): it compares the word with 0x11 and 0xE, and `ANickToonsWorldState::OnUpdate` passes `Unk7F06D3D4`'s int without `extsh`. Values 0xE to 0x11 are a `switch` (the separate `cmpwi 0x11; bgt; cmpwi 0xe; blt` tests); the store keeps the larger short.
 - `OnResume` verifies: the "Music" name is a temporary in the `Unk7F03E060` call (released straight after it), not a named local.
 - Open: `Unk7F06EA30` builds a two-float position, copies it word by word to a second stack slot and passes that slot's address to `TUnk7F01D5E0`'s constructor (which reads only x and y). That looks like a by-value struct parameter whose copy is a plain member copy. `TVector2`'s user copy constructor would copy with `lfs`/`stfs`, so the type is still unknown.
+
+### APopper (partial)
+
+- `Unk7F084690` (slot 46) verifies. The effects singleton is read into a local before the position call. The effect call takes its two `TString8` names and colour as temporaries (the strings are destroyed straight after the call). Its eighth argument is 1 (the old code passed 0). The collision flags at 0x24 are cleared through the `pChar` (`ANTCharEntity *`) local.
+- The constructor is now 11 instructions off, all register choice. The motor call is slot 13 with 0.6 (the old code called `Unk27` with an `AIMoveGoal_t`). `TUnk7F1E5D34` gets -0.5 (the old code passed 2.5). The 0x158/0x15C/0x17C fields are written through the `ANTCharEntity` base, and the colour vector is a temporary. Open: the original computes `this + 0x10` into a volatile register for the field stores and copies it to `r29` for the last two calls.
+- `Unk7F080490` (slot 114) dropped the `pOwner` local. The original loads the vtable from `this` but adjusts with a `this + 0x10` computed before the first motor call in both branches; 15 differ.
