@@ -287,9 +287,6 @@ TUnk7F021D50::TUnk7F021D50()
 TUnk7F021D50::~TUnk7F021D50()
 {
     Unk7F0227B8();
-    for (TINT i = 3; i >= 0; i--)
-        m_oSets.m_aSets[i] = TNULL;
-    m_strName.Release(TNULL);
 }
 
 void TUnk7F021D50::Unk7F0227B8()

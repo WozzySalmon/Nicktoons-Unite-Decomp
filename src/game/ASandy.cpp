@@ -118,9 +118,7 @@ ASandy::~ASandy()
         delete m_pUnk300;
 
     if (m_pUnk2F0 != TNULL)
-        m_pUnk2F0->~TUnk7F21B410();
-
-    m_strUnk2F8.Release(TNULL);
+        delete m_pUnk2F0;
 }
 
 void *ASandy::Unk7F079730()
@@ -321,10 +319,8 @@ TBOOL ASandy::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     if (a_iUnk1 == TNULL) {
         const TCHAR *szName = a_pUnk2->GetName();
         if (TStringManager::String8CompareNoCase(szName, "L5_CS_TXT2") == 0) {
-            TPString8 str = TPString8::Create(TUnk80196050::GetTPString8Pool(),
-                                              "NToons Entity Instance05", 0);
-            ANTWorldEntity::Unk7F0835F0(str);
-            str.Release(TNULL);
+            ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(),
+                                                          "NToons Entity Instance05", 0));
             m_iUnk22C = 1;
             Unk7F08461C(0);
             m_iUnk2F4 = 0;
@@ -333,7 +329,7 @@ TBOOL ASandy::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             if (m_pHudElement != TNULL) {
                 TUnk7F0154C0::ms_pSingleton->RemoveMessageBox(m_pHudElement);
                 if (m_pHudElement != TNULL)
-                    m_pHudElement->~TUnk7F01D9B8();
+                    delete m_pHudElement;
                 m_pHudElement = TNULL;
             }
         }

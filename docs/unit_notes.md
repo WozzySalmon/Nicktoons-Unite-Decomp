@@ -15578,3 +15578,16 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   on `flag & 1`). Renamed `__12TUnk7F1F8024`/`_._12TUnk7F1F8024`; its model
   is a `TRef<AModelInstance>` (the unit had viewed a plain pointer as a TRef),
   and AWalkerShield no longer constructs/destroys the array by hand.
+
+### ASandy, TUnk7F021D50: more by-hand cleanup removed
+- `~ASandy`: `delete m_pUnk2F0` (it had called the destructor by hand) and no
+  `m_strUnk2F8.Release` (the member's destructor does it). `ASandy::Unk6`
+  passes a temporary `TPString8::Create(...)` and `delete`s the HUD element.
+- `~TUnk7F021D50` (Unk7F02132C) is just `Unk7F0227B8();`; the TRef array and
+  the name string destroy themselves.
+- Open: `~AAbilityPod` (Unk7F11C6BC). After the four model releases (the last
+  one clears 0x1C4 again instead of 0x1C0, a bug in the game) everything is
+  automatic member destruction, ending with a `delete[]` of the 8-byte hint
+  pairs at 0x184. That `delete[]` runs after `m_oUnk1D0`'s destructor, so 0x184
+  is a member object whose destructor does `delete[] m_pData`, not a plain
+  pointer; the unit's other users of `m_pPairs184` would have to change too.
