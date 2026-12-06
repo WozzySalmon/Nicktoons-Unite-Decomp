@@ -331,10 +331,14 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
 void APropBomb::Unk92(TINT a_iUnk)
 {
-    m_iUnk278 = 1;
+    m_iUnk278 = a_iUnk;
     m_fUnk258 = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk4C;
-    m_iUnk254 = 2;
-    m_fUnk258 += 2.0f;
+    if (a_iUnk == 1) {
+        m_iUnk254 = 2;
+        m_fUnk258 += 2.0f;
+    } else {
+        m_iUnk254 = 1;
+    }
     m_vUnk170 = TVector4::VEC_ZERO;
     m_iUnk204 = 0;
     m_iUnk198 = 1;
@@ -507,18 +511,15 @@ TBOOL APropBomb::Unk7F127260(ANTWorldEntity *a_pEntity) const
 void APropBomb::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     ANTWorldEntity *pOther = m_pUnk208;
-    if (pOther && !pOther->GetClass()->IsA(&APlankton::ms_oClass)) {
-        if (Unk7F127260(pOther) && !Unk7F127424()) {
-            if (a_iUnk == 0x6E) {
-                m_iUnk254 = 6;
-                m_fUnk258 = 0.0f;
-            }
-        } else {
-            APropPickupable::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
+    if (pOther && !pOther->IsA(&APlankton::ms_oClass)) {
+        if (!Unk7F127260(pOther) || Unk7F127424() == TTRUE)
+            return;
+        if (a_iUnk == 0x6E) {
+            m_iUnk254 = 6;
+            m_fUnk258 = 0.0f;
         }
-    } else {
-        APropPickupable::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
     }
+    APropPickupable::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
 }
 
 TBOOL APropBomb::Unk7F0846A4(ANTWorldEntity *)
@@ -546,19 +547,12 @@ TBOOL APropBomb::Unk7F127424() const
 
 TVector4 APropBomb::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
-    TVector4 vOut;
-    if (a_rcVec.y <= 0.0f) {
-        vOut = TVector4::VEC_ZERO;
-    } else {
-        ANTWorldEntity *pOther = (ANTWorldEntity *)a_pMotor->m_pUnk0C;
-        TVector4 v(pOther->m_vTranslation.x - m_vTranslation.x,
-                   pOther->m_vTranslation.y - m_vTranslation.y,
-                   pOther->m_vTranslation.z - m_vTranslation.z,
-                   pOther->m_vTranslation.w);
-        v.NormaliseXZ();
-        vOut = v;
+    if (!(a_rcVec.y <= 0.0f)) {
+        TVector4 vDir = ((ANTWorldEntity *)a_pMotor->m_pUnk0C)->m_vTranslation - m_vTranslation;
+        vDir.NormaliseXZ();
+        return vDir;
     }
-    return vOut;
+    return TVector4::VEC_ZERO;
 }
 
 void APropBomb::Unk7F127444()
@@ -587,14 +581,12 @@ inline TBOOL TUnk7F127678::Unk1(ANTWorldEntity *a_pEntity)
 {
     if (m_pBomb == a_pEntity)
         return TFALSE;
-    TClass *pClass = a_pEntity->GetClass();
-    if (pClass->IsA(&APlayerEntity::ms_oClass))
-        return ((APlayerEntity *)a_pEntity)->m_pUnk320 == m_pBomb;
-    if (pClass->IsA(&AEnemy::ms_oClass))
+    if (a_pEntity->IsA(&APlayerEntity::ms_oClass) == TTRUE) {
+        if (((APlayerEntity *)a_pEntity)->m_pUnk320 == m_pBomb)
+            return TTRUE;
+    } else if (a_pEntity->IsA(&AEnemy::ms_oClass) == TTRUE || a_pEntity->IsA(&AIceCube::ms_oClass) ||
+               a_pEntity->IsA(&APropInteractable::ms_oClass)) {
         return TTRUE;
-    if (pClass->IsA(&AIceCube::ms_oClass))
-        return TTRUE;
-    if (pClass->IsA(&APropInteractable::ms_oClass))
-        return TTRUE;
+    }
     return TFALSE;
 }
