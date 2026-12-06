@@ -1567,3 +1567,15 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   by cross-jumping; one combined range gives a different tree pivot. A case
   body placed right after its own test (`cmpwi 0x1d; bne next; ...; b shared`)
   is a case with its own copy of the shared code (AEnemySchedule).
+- **A by-value return's hidden slot is allocated when the call is expanded,
+  before the arguments.** A callee written as `static Node **F(Node **a_pOut,
+  ...)` with a declared `Node *pOut` gives the caller a different stack slot
+  order from the original's `Iterator F(...)` (an Iterator with a user copy
+  constructor), even when every other instruction matches. If only a call's
+  out-pointer and argument slots are shuffled, declare the callee as
+  returning the class (ANTEntityManager's id map: Begin, End, Insert).
+- **`it != Iterator(list.End())` keeps `End()` inside the loop.** Comparing
+  against a temporary Iterator (with a constructor and destructor) recomputes
+  `addi r0, rThis, 8` on every pass; `it != list.End()` against the raw node
+  pointer lets loop optimisation hoist it into a saved register
+  (ANTEntityManager `Unk7F0809E4`).
