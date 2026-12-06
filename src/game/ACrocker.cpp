@@ -150,7 +150,6 @@ static inline void SetUnkB8Bit3(ANTWorldEntity *a_pEntity, TBOOL a_bSet)
 
 extern TPString8 lbl_80196EF0 __asm__("lbl_80196EF0");
 extern TPString8 lbl_80196EE4 __asm__("lbl_80196EE4");
-extern TUnk80195C20 *lbl_80195C20 __asm__("lbl_80195C20");
 extern TUnk80195960 *lbl_80195960 __asm__("lbl_80195960");
 TINT g_aCrockerStateVtable[31];
 

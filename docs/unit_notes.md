@@ -15846,3 +15846,11 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   (AProjectileCrockerPowerDrain), Unk7F1DEEFC (TUnk7F1DE9D0), Unk7F1DA1A4
   (TUnk7F1D9EBC), Unk7F1DA820 (TUnk7F1DA5E4), and fn_7F064A8C as the
   TUnk80195910 constructor.
+- **APlayerBehaviour (2026-12-06).** Unk7F0B19B0 and Unk7F1B79E8 call the
+  players' slot 81 `Unk7F080388()` (not slot 45) and read the players through
+  a local `TUnk80195D14 *` (the original walks a pointer). Unk7F0B19B0
+  returns 1 when the list at 0x24 is *not* empty. Unk7F1B79E8 keeps the
+  lowest `Unk7F0A69E0()` as a TINT (it was a float), stores the call result
+  before the player, tests `m_pUnk128` (not the local) before slot
+  `Unk7F0A6998`, and returns the target's `Unk7F0A6A04(owner)` vector (the
+  call was the other way round) or the owner's position directly. Both match.

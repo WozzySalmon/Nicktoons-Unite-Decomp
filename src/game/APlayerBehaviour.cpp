@@ -595,17 +595,18 @@ TINT APlayerBehaviour::Unk7F0B19B0()
     TBOOL bUnk = TTRUE;
     if (!(m_oFlags1C.m_Values[0] & 0x10))
         bUnk = TFALSE;
-    if (bUnk == TTRUE && m_pUnk24.IsEmpty() != 0)
+    if (bUnk == TTRUE && m_pUnk24.IsEmpty() == 0)
         return 1;
     if (m_iUnk124 != 0) {
         m_iUnk124 = 0;
         return 2;
     }
     if (Unk7F0B192C() == 0) {
+        TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
         for (TINT i = 0; i < 4; i++) {
-            APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->m_apPlayers[i];
-            if (pPlayer != TNULL && pPlayer != (APlayerEntity *)m_pUnk0C &&
-                pPlayer->Unk7F084688() == 0)
+            APlayerEntity *pPlayer = pPlayers->m_apPlayers[i];
+            if (pPlayer != TNULL && (APlayerEntity *)m_pUnk0C != pPlayer &&
+                pPlayer->Unk7F080388() == 0)
                 pPlayer->m_oComponents.m_pBehaviour->Unk7F0B1A94();
         }
         return 2;
@@ -665,29 +666,25 @@ TINT APlayerBehaviour::Unk7F0B1CB0()
 TVector4 APlayerBehaviour::Unk7F1B79E8(TINT *a_piPlayer, TFLOAT *a_pfDistance)
 {
     APlayerEntity *pBest = TNULL;
-    TFLOAT fBest = (TFLOAT)s_iAPlayerBehaviourNoHealth;
+    TINT iBest = s_iAPlayerBehaviourNoHealth;
+    TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
     for (TINT i = 0; i < 4; i++) {
-        APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->m_apPlayers[i];
-        if (pPlayer != TNULL && pPlayer->Unk7F084688() != 0 && pPlayer->Unk7F0A69E0() < fBest) {
+        APlayerEntity *pPlayer = pPlayers->m_apPlayers[i];
+        if (pPlayer != TNULL && pPlayer->Unk7F080388() != 0 && pPlayer->Unk7F0A69E0() < iBest) {
+            iBest = pPlayer->Unk7F0A69E0();
             pBest = pPlayer;
-            fBest = pPlayer->Unk7F0A69E0();
         }
     }
-    TVector4 oOut;
     if (pBest != (APlayerEntity *)m_pUnk128) {
         if (m_pUnk128 != TNULL)
             ((APlayerEntity *)m_pUnk128)->Unk7F0A69BC((ANTWorldEntity *)m_pUnk0C);
         m_pUnk128 = pBest;
-        if (pBest != TNULL)
-            pBest->Unk7F0A6998((ANTCharEntity *)m_pUnk0C);
+        if (m_pUnk128 != TNULL)
+            ((APlayerEntity *)m_pUnk128)->Unk7F0A6998((ANTCharEntity *)m_pUnk0C);
     }
-    if (m_pUnk128 != TNULL) {
-        void *pTarget = ((APlayerEntity *)m_pUnk0C)->Unk7F0A6A04((ANTCharEntity *)m_pUnk128);
-        oOut = *(TVector4 *)pTarget;
-    } else {
-        oOut = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
-    }
-    return oOut;
+    if (m_pUnk128 != TNULL)
+        return *(TVector4 *)((APlayerEntity *)m_pUnk128)->Unk7F0A6A04((ANTCharEntity *)m_pUnk0C);
+    return ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
 }
 
 TFLOAT APlayerBehaviour::Unk7F1B9C50()
