@@ -1405,3 +1405,11 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   inline `return m_iMask;`) loads it first, like any call-type argument.
   When the original loads a member before storing constant stack
   arguments, look for an accessor (APlayerEntity slot 149).
+- **Two flags in swapped saved registers** (APlayerEntity slot 173): the
+  declaration order of the two locals does not change which gets r24 and
+  which r25. decomp-permuter "fixed" it by wrapping one assignment in
+  `do { } while (0)`, which is banned here; that hints the register goes by
+  how heavily GCC weights each variable (uses against live length), not by
+  declaration order. Moving a flag's initialisation to the top of the
+  function changes the scheduling instead (75 words off). An inline helper
+  computing the flag also did not swap them in this case.
