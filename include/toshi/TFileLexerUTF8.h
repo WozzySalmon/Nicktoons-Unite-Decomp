@@ -132,6 +132,10 @@ public:
     struct PreprocessorStack {
         static const TINT MAX_STATES = 32;
 
+        // Inline (the lexer's constructors set m_iTop before building
+        // m_aDefines), unlike the methods below.
+        PreprocessorStack() : m_iTop(0) {}
+
         void Clear();
         TINT *Top();
         TINT Size() const;

@@ -15198,3 +15198,25 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   TRef (`pModel = m_pUnkA8->GetModelInstance()`, no null test). 10
   instructions are left: the scale vector at the end is stored y, z, x and
   copied from r1 offsets in the original; no spelling tried changes that.
+
+## TFileLexerUTF8 (game/LexerT.cpp): constructors, destructor, Expect, Peek
+
+- Both constructors match with every scalar member in the initialiser list
+  (OpenBarnyard writes them in the body): the original sets them all before
+  m_aDefines is built. PreprocessorStack has an inline constructor setting
+  m_iTop (its store comes before m_oFlags' zeroing loop, a separate block).
+  The default constructor sets the token lookahead size and mask to 1, as in
+  OpenBarnyard; the other sets m_pLookaheadTokens to null first and sets the
+  flag before computing the size.
+- The round-up helper is `(TFLOAT)((a_iSize << 1) - 1)` (shift, no TINT16
+  cast); SetCharacterLookaheadSize computes the size before clearing back and
+  front.
+- The destructor body is only the two delete[]s; the emitter's and TArray's
+  own destructors (delete[] of the pooled strings) do the rest. Dropping the
+  explicit FreeData there moves Define by 2 instructions (52.6% to 50.6%).
+- SetInputStream uses TBitField::SetBit (direct store on the set path).
+- Expect uses `GetType()` (with `m_eType` the token's address register
+  differs); the two-argument Expect is `a_rToken = GetNextToken();` (the
+  temporary dies before the type is compared).
+- PeekNextToken: `if (a >= buffered) while (buffered <= a) {...}` (two entry
+  tests in the original).

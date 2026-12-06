@@ -30,7 +30,7 @@ static inline TUINT32 LexerFloatBits(TFLOAT a_fValue)
 
 static inline TINT LexerRoundUpToPowerOfTwo(TINT a_iSize)
 {
-    TFLOAT fValue = (TFLOAT)(TINT16)(a_iSize * 2 - 1);
+    TFLOAT fValue = (TFLOAT)((a_iSize << 1) - 1);
     return 1 << (((TINT)LexerFloatBits(fValue) >> 23) - 0x7F);
 }
 
@@ -43,51 +43,26 @@ void TFileLexerUTF8::DefinePlatformSymbols()
 }
 
 TFileLexerUTF8::TFileLexerUTF8()
+    : m_pFile(TNULL), m_bOutputComments(TFALSE), m_iStringMode(0), m_iCharLookaheadSize(0),
+      m_iCharLookaheadMask(0), m_piCharLookahead(TNULL), m_iCharLookaheadBack(0), m_iCharLookaheadFront(0),
+      m_iLine(0), m_iTokenLookaheadSize(1), m_iTokenLookaheadMask(1), m_pLookaheadTokens(new Token[1]),
+      m_iTokenLookaheadBuffered(0), m_iTokenLookaheadFront(0), m_iTokenLookaheadBack(0),
+      m_aDefines(10, 0), m_oEmitter(this)
 {
-    m_pFile = TNULL;
-    m_bOutputComments = TFALSE;
-    m_iStringMode = 0;
-    m_iCharLookaheadSize = 0;
-    m_iCharLookaheadMask = 0;
-    m_piCharLookahead = TNULL;
-    m_iCharLookaheadBack = 0;
-    m_iCharLookaheadFront = 0;
-    m_iLine = 0;
-    m_pLookaheadTokens = new Token[1];
-    m_iTokenLookaheadBuffered = 0;
-    m_iTokenLookaheadFront = 0;
-    m_iTokenLookaheadBack = 0;
-    m_oPreprocessorStack.m_iTop = 0;
-    new (&m_aDefines) TArray<TPString8>(10, 0);
-    new (&m_oEmitter) TGenericEmitter(this);
     m_oFlags.Set(FLAG_ALLOWPREPROCESSOR, TTRUE);
-
     DefinePlatformSymbols();
 }
 
 TFileLexerUTF8::TFileLexerUTF8(TFile *a_pInputStream, TINT a_iTokenLookaheadSize)
+    : m_pFile(a_pInputStream), m_bOutputComments(TFALSE), m_iStringMode(0), m_iCharLookaheadSize(0),
+      m_iCharLookaheadMask(0), m_piCharLookahead(TNULL), m_iCharLookaheadBack(0), m_iCharLookaheadFront(0),
+      m_iLine(0), m_iTokenLookaheadSize(0), m_iTokenLookaheadMask(0), m_pLookaheadTokens(TNULL),
+      m_iTokenLookaheadBuffered(0), m_iTokenLookaheadFront(0), m_iTokenLookaheadBack(0),
+      m_aDefines(10, 0), m_oEmitter(this)
 {
-    m_pFile = a_pInputStream;
-    m_bOutputComments = TFALSE;
-    m_iStringMode = 0;
-    m_iCharLookaheadSize = 0;
-    m_iCharLookaheadMask = 0;
-    m_piCharLookahead = TNULL;
-    m_iCharLookaheadBack = 0;
-    m_iCharLookaheadFront = 0;
-    m_iLine = 0;
-    m_iTokenLookaheadSize = 0;
-    m_iTokenLookaheadMask = 0;
-    m_iTokenLookaheadBuffered = 0;
-    m_iTokenLookaheadFront = 0;
-    m_iTokenLookaheadBack = 0;
-    m_oPreprocessorStack.m_iTop = 0;
-    new (&m_aDefines) TArray<TPString8>(10, 0);
-    new (&m_oEmitter) TGenericEmitter(this);
-
+    m_oFlags.Set(FLAG_ALLOWPREPROCESSOR, TTRUE);
     m_iTokenLookaheadSize = LexerRoundUpToPowerOfTwo(a_iTokenLookaheadSize);
     m_iTokenLookaheadMask = m_iTokenLookaheadSize - 1;
-    m_oFlags.Set(FLAG_ALLOWPREPROCESSOR, TTRUE);
     m_pLookaheadTokens = new Token[m_iTokenLookaheadSize];
 
     SetInputStream(m_pFile);
@@ -100,10 +75,7 @@ TFileLexerUTF8::~TFileLexerUTF8()
         delete[] m_piCharLookahead;
     if (m_pLookaheadTokens)
         delete[] m_pLookaheadTokens;
-    m_oEmitter.Destroy();
-    for (TINT i = m_aDefines.Size() - 1; i >= 0; i--)
-        m_aDefines[i].~TPString8();
-    m_aDefines.FreeData();
+    // The emitter's and the defines' own destructors do the rest.
 }
 
 static inline TBOOL IsAlpha(TINT a_iChar)
@@ -145,12 +117,11 @@ static inline TCHAR ToLower(TINT a_iChar)
 
 void TFileLexerUTF8::SetCharacterLookaheadSize(TINT a_iLookaheadSize)
 {
+    m_iCharLookaheadSize = LexerRoundUpToPowerOfTwo(a_iLookaheadSize);
     m_iCharLookaheadBack = 0;
     m_iCharLookaheadFront = 0;
-    TINT iSize = LexerRoundUpToPowerOfTwo(a_iLookaheadSize);
-    m_iCharLookaheadMask = iSize - 1;
-    m_iCharLookaheadSize = iSize;
-    m_piCharLookahead = new TINT[iSize];
+    m_iCharLookaheadMask = m_iCharLookaheadSize - 1;
+    m_piCharLookahead = new TINT[m_iCharLookaheadSize];
 
     for (TINT i = 0; i < m_iCharLookaheadSize; i++)
         m_piCharLookahead[i] = m_pFile->GetCChar();
@@ -164,7 +135,7 @@ void TFileLexerUTF8::SetInputStream(TFile *a_pInputStream)
     m_oPreprocessorStack.Clear();
     *m_oPreprocessorStack.Top() = TTRUE;
 
-    m_oFlags.Set(FLAG_ALLOWPREPROCESSOR, ComputePreprocessorAllow());
+    m_oFlags.SetBit(FLAG_ALLOWPREPROCESSOR, ComputePreprocessorAllow());
 
     SetCharacterLookaheadSize(3);
 }
@@ -181,25 +152,27 @@ TBOOL TFileLexerUTF8::ComputePreprocessorAllow()
 TBOOL TFileLexerUTF8::Expect(TokenType a_eType)
 {
     Token oToken = GetNextToken();
-    if (oToken.m_eType != a_eType)
+    if (oToken.GetType() != a_eType)
         return TFALSE;
     return TTRUE;
 }
 
 TBOOL TFileLexerUTF8::Expect(TokenType a_eType, Token &a_rToken)
 {
-    Token oToken = GetNextToken();
-    a_rToken = oToken;
-    return a_rToken.m_eType == a_eType;
+    a_rToken = GetNextToken();
+    return a_rToken.GetType() == a_eType;
 }
 
 TFileLexerUTF8::Token TFileLexerUTF8::PeekNextToken(TINT a_iDistance)
 {
-    while (a_iDistance >= m_iTokenLookaheadBuffered) {
-        TINT iBack = m_iTokenLookaheadBack;
-        m_pLookaheadTokens[iBack] = get_next_token();
-        m_iTokenLookaheadBack = (m_iTokenLookaheadBack + 1) & m_iTokenLookaheadMask;
-        m_iTokenLookaheadBuffered++;
+    // Toshi 1.0's loop is an unguarded do/while; this one is guarded.
+    if (a_iDistance >= m_iTokenLookaheadBuffered) {
+        while (m_iTokenLookaheadBuffered <= a_iDistance) {
+            TINT iBack = m_iTokenLookaheadBack;
+            m_pLookaheadTokens[iBack] = get_next_token();
+            m_iTokenLookaheadBack = (m_iTokenLookaheadBack + 1) & m_iTokenLookaheadMask;
+            m_iTokenLookaheadBuffered++;
+        }
     }
 
     m_oToken = m_pLookaheadTokens[(m_iTokenLookaheadFront + a_iDistance) & m_iTokenLookaheadMask];
