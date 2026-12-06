@@ -15596,3 +15596,18 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   the end of this unit, its only caller) while our build inlines it; the
   `TArray<TINT>` member's destructor is inlined in both. Giving
   DefinitionBlock an explicit constructor/destructor changed nothing.
+
+### Lead: TArray members behind two "pair array" pointers (not done)
+- `TUnk7F194918` (AWeaponPhaseShift) 0x250-0x25F and AAbilityPod
+  0x178-0x187 both have TArray's layout (grow size, count, capacity, data),
+  and both original destructors `delete[]` 8-byte {key, value} entries with
+  a new[] cookie (count at data-8), as `TArray::~TArray` does, at the
+  position of that member in the reverse member order. So both are probably
+  `TArray<Pair>` (Pair with a declared destructor, hence the cookie).
+- With that, `fn_7F196C60` is `TUnk7F194918`'s out-of-line destructor (body
+  empty: 0x260 `TUnk7F196928` via its destructor `Unk7F1969A8`, then the
+  TArray, then the 4x4 slot array), `~TUnk80195C40` is
+  `m_oUnk4.m_oUnk260.Unk7F196AA8();` plus member destructors, and
+  `~AAbilityPod` becomes the four model releases. The current insert code
+  (`Unk7F1952B4Insert`) treats the block as a hand-made buffer, so it and the
+  other users would need rewriting to TArray first.
