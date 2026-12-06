@@ -15777,3 +15777,21 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     and `ANTWorldEntity &rEntity = *...; AEnemy &rEnemy = static_cast<AEnemy &>(rEntity);`
     (no null check). An enemy is hit when slots 158, 42 and 41 all return 0,
     or otherwise when slot 85 returns non-null; every call goes through AEnemy.
+- **ASandy, AGiantClam, AJellyFishHarvester (2026-12-06).**
+  - All three `Unk7F07BE88` overrides copy the same 16-byte `.rodata`
+    constant (1, 0.1, 2.5, 9.0) as one block (`lwz` words 0, 3, 1, 2). A
+    `static const TVector4` has a constructor, so ProDG builds it at run time
+    in `.bss`; the original's `.rodata` copy is a plain
+    `static const TFLOAT s_af[4]` read as `*(const TVector4 *)s_af`. That also
+    makes AJellyFishHarvester's static initialiser match. ASandy and
+    AGiantClam had invented values.
+  - ASandy calls slot 24 `Unk7F084624` (the state at 0x88), not slot 45, in
+    Unk7F07C2F0, Unk7F07C86C and Unk7F082B5C. Its timer is
+    `GetFloatMinMax(1.0f, 2.0f)` (no 1.2 constant). Unk7F07BB8C tests the
+    `follow_me` string (lbl_8012756C), not `escort_idle_lp`, and returns
+    without calling the base when the timer is not negative
+    (`if (!(m_fUnk304 >= 0.0f))`; `< 0.0f` compiles differently).
+  - AGiantClam Unk7F07C2F0 and Unk7F07C86C call AEnemy slot 151
+    `Unk7F0BFDC4()` (not slot 147), test slot 24, use `m_pAnimD0`, and pass
+    the argument to the base. Unk7F0BCCC0 resets the target and vector only
+    when its argument is 0 and calls the schedule's slot 12 with no null test.

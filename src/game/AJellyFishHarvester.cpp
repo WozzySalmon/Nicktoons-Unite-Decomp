@@ -516,11 +516,11 @@ void AJellyFishHarvester::Unk7F0E74A4(T2DynamicVector<ANTWorldEntity *> *a_pVec)
     a_pVec->m_iNumElements--;
 }
 
-static const TVector4 s_oUnk8006743C(1.0f, 0.1f, 2.5f, 9.0f);
+static const TFLOAT s_oUnk8006743C[4] = { 1.0f, 0.1f, 2.5f, 9.0f };
 
 void AJellyFishHarvester::Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut)
 {
-    a_rOut = s_oUnk8006743C;
+    a_rOut = *(const TVector4 *)s_oUnk8006743C;
 }
 
 void *AJellyFishHarvester::Unk7F079730()

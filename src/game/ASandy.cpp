@@ -182,8 +182,8 @@ void ASandy::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
     m_pUnk300->Unk7F1E621C(a_fDeltaTime);
 
-    if (Unk7F084688() == 0x6C ||
-        (Unk7F084688() == 2 && ASSeqController::ms_pSingleton->Unk7F23AC40() == 0)) {
+    if (Unk7F084624() == 0x6C ||
+        (Unk7F084624() == 2 && ASSeqController::ms_pSingleton->Unk7F23AC40() == 0)) {
         TVector4 vec;
         TUnk80195D14::Unk7F1C7134(vec, TUnk80195D14::ms_pSingleton);
         TVector4 vDiff = vec - m_vTranslation;
@@ -205,9 +205,9 @@ void ASandy::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         m_pAnimD0->PlayAnimation(g_strAnimFollow);
         return;
     }
-    if (pAnim->m_pPtr == s_strEscortIdleLp.m_oString.m_pPtr && !(m_fUnk304 <= 0.0f)) {
-        TFLOAT fMin = 1.0f;
-        m_fUnk304 = fMin + ARandom::GetSingleton()->m_oRandom.GetFloat() * 1.2f;
+    if (pAnim->m_pPtr == s_strFollowMe.m_oString.m_pPtr) {
+        if (!(m_fUnk304 >= 0.0f))
+            m_fUnk304 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(1.0f, 2.0f);
         return;
     }
     ANTCharEntity::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
@@ -222,9 +222,8 @@ void ASandy::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
 
 void ASandy::Unk7F07C2F0(TINT a_iUnk)
 {
-    if (Unk7F084688() == 2) {
-        TFLOAT fMin = 1.0f;
-        m_fUnk304 = fMin + ARandom::GetSingleton()->m_oRandom.GetFloat() * 1.2f;
+    if (Unk7F084624() == 2) {
+        m_fUnk304 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(1.0f, 2.0f);
         return;
     }
     ANTCharEntity::Unk7F07C2F0(a_iUnk);
@@ -232,8 +231,8 @@ void ASandy::Unk7F07C2F0(TINT a_iUnk)
 
 void ASandy::Unk7F07C86C(TFLOAT a_fDeltaTime)
 {
-    if (Unk7F084688() == 0x6C ||
-        (Unk7F084688() == 2 && ASSeqController::ms_pSingleton->Unk7F23AC40() == 0)) {
+    if (Unk7F084624() == 0x6C ||
+        (Unk7F084624() == 2 && ASSeqController::ms_pSingleton->Unk7F23AC40() == 0)) {
         if (!(m_fUnk304 <= 0.0f) && Unk7F0846AC() != 0 &&
             static_cast<ASandyBehaviourEscort *>(static_cast<AAIBehaviour *>(m_oComponents.m_pBehaviour))->Unk7F0B5594() == 0 &&
             m_iUnk308 == 0) {
@@ -268,9 +267,11 @@ TBOOL ASandy::Unk7F0A946C()
     return TTRUE;
 }
 
+static const TFLOAT s_afUnk80059460[4] = { 1.0f, 0.1f, 2.5f, 9.0f };
+
 void ASandy::Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut)
 {
-    a_rOut = TVector4(1.0f, 0.1f, -1.0f, -0.6f);
+    a_rOut = *(const TVector4 *)s_afUnk80059460;
 }
 
 void ASandy::Unk7F084690()

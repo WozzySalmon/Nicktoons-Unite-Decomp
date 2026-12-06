@@ -165,12 +165,11 @@ void AGiantClam::Unk7F0797A4()
     static_cast<ANTWorldEntity &>(*this).m_oComponents.Unk7F074AB4(p);
 }
 
+static const TFLOAT s_afUnk800667A8[4] = { 1.0f, 0.1f, 2.5f, 9.0f };
+
 void AGiantClam::Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut)
 {
-    a_rOut.x = 0.0f;
-    a_rOut.y = 0.0f;
-    a_rOut.z = -1.0f;
-    a_rOut.w = -0.0f;
+    a_rOut = *(const TVector4 *)s_afUnk800667A8;
 }
 
 void AGiantClam::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
@@ -281,48 +280,45 @@ void AGiantClam::Unk7F0E088C(ANTCharEntity *a_pTarget)
 
 void AGiantClam::Unk7F07C2F0(TINT a_iUnk)
 {
-    AEnemy *pEnemy = this;
-    AAnimatableObject *pAnim = (AAnimatableObject *)static_cast<ANTWorldEntityAnimated &>(*this).m_oListenerD4.m_pCaller;
     switch (a_iUnk) {
     case 0x3D:
-        pEnemy->Unk7F0BCCC0(a_iUnk);
-        if (pAnim->Unk7F020E64(lbl_80197060) == 0)
-            pAnim->PlayAnimation(lbl_80197060);
+        Unk7F0BFDC4();
+        if (m_pAnimD0->Unk7F020E64(lbl_80197060) == 0)
+            m_pAnimD0->PlayAnimation(lbl_80197060);
         break;
     case 0x3E:
-        if (pAnim->Unk7F020E64(lbl_80197064) == 0)
-            pAnim->PlayAnimation(lbl_80197064);
+        if (m_pAnimD0->Unk7F020E64(lbl_80197064) == 0)
+            m_pAnimD0->PlayAnimation(lbl_80197064);
         break;
     case 0x3F:
-        if (pAnim->Unk7F020E64(lbl_80196E4C) == 0)
-            pAnim->PlayAnimation(lbl_80196E4C);
+        if (m_pAnimD0->Unk7F020E64(lbl_80196E4C) == 0)
+            m_pAnimD0->PlayAnimation(lbl_80196E4C);
         break;
     default:
-        ANTCharEntity::Unk7F07C2F0();
+        ANTCharEntity::Unk7F07C2F0(a_iUnk);
         break;
     }
 }
 
 void AGiantClam::Unk7F07C86C(TFLOAT a_fDeltaTime)
 {
-    ANTCharEntity *pChar = &static_cast<ANTCharEntity &>(*this);
-    if (pChar->Unk7F084614() == 0x3C) {
-        Unk7F0BCCC0(0);
-        if (((AAnimatableObject *)static_cast<ANTWorldEntityAnimated &>(*this).m_oListenerD4.m_pCaller)->Unk7F020E64(lbl_8019705C) == 0)
-            ((AAnimatableObject *)static_cast<ANTWorldEntityAnimated &>(*this).m_oListenerD4.m_pCaller)->PlayAnimation(lbl_8019705C);
+    if (Unk7F084624() == 0x3C) {
+        Unk7F0BFDC4();
+        if (m_pAnimD0->Unk7F020E64(lbl_8019705C) == 0)
+            m_pAnimD0->PlayAnimation(lbl_8019705C);
     } else {
-        pChar->ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
+        ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
     }
 }
 
 void AGiantClam::Unk7F0BCCC0(TINT a_iUnk)
 {
-    Unk7F0E088C(TNULL);
-    m_vUnk420 = TVector4::VEC_ZERO;
+    if (a_iUnk == 0) {
+        Unk7F0E088C(TNULL);
+        m_vUnk420 = TVector4::VEC_ZERO;
+    }
     AEnemy::Unk7F0BCCC0(a_iUnk);
-    AGiantClamSchedule *pSchedule = static_cast<ANTWorldEntity &>(*this).FindComponent<AGiantClamSchedule>();
-    if (pSchedule != TNULL)
-        pSchedule->Unk7F1C1548(1);
+    static_cast<ANTWorldEntity &>(*this).FindComponent<AGiantClamSchedule>()->Unk7F1C1548(1);
 }
 
 void AGiantClam::Unk7F084790(void *a_pUnk, TINT a_iUnk)
