@@ -1,8 +1,12 @@
 // Unit 0x7F00F128-0x7F00F598: TUnk7F00F128, the main menu's movies screen
 // (include/game/TUnk7F00B270.h).
 #include <new>
-// Nothing here uses it, but the .rodata has its HAL class names after the
-// "[ERROR]" string, as AFrontEndSplashState.cpp's does.
+// Nothing here uses these, but the .rodata after "bad_alloc" has
+// TRenderName.h's "" and "[ERROR]" text, then a 4-byte L"" (GCC's wchar_t,
+// from TUnk7F20EFA4.h's inline constructors), then TTextureFactory.h's two
+// HAL class names, in that order.
+#include "toshi/TRenderName.h"
+#include "game/TUnk7F20EFA4.h"
 #include "toshi/TTextureFactory.h"
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
