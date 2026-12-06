@@ -67,24 +67,24 @@ extern const TFLOAT lbl_8005EBA8 __asm__("lbl_8005EBA8");
 static const TFLOAT s_aASyndicateGrunt490[3] = { 0.0f, 0.0f, 0.0f };
 
 // The pooled names built by this unit's static initialiser, in their order.
-static TPString8Static s_strGruntg = "gruntg";
-static TPString8Static s_strGruntw = "gruntw";
-static TPString8Static s_strRecoil = "recoil";
-static TPString8Static s_strShock = "shock";
-static TPString8Static s_strSpark = "spark";
-static TPString8Static s_strDeath = "death";
-static TPString8Static s_strIdleLp = "idle_lp";
-static TPString8Static s_strRunLp = "run_lp";
-static TPString8Static s_strWalkLp = "walk_lp";
-static TPString8Static s_strIdle2 = "idle2";
-static TPString8Static s_strGruntBomb = "GruntBomb";
-static TPString8Static s_strBombRelease = "BombRelease";
-static TPString8Static s_strGruntShock = "GruntShock";
-static TPString8Static s_strImpactStart = "ImpactStart";
-static TPString8Static s_strImpactEnd = "ImpactEnd";
-static TPString8Static s_strRestart = "restart";
-static TPString8Static s_strKnockBack = "knockBack";
-static TPString8Static s_strKnockDown = "knockDown";
+static TPString8Static s_strGruntgSG = "gruntg";
+static TPString8Static s_strGruntwSG = "gruntw";
+static TPString8Static s_strRecoilSG = "recoil";
+static TPString8Static s_strShockSG = "shock";
+static TPString8Static s_strSparkSG = "spark";
+static TPString8Static s_strDeathSG = "death";
+static TPString8Static s_strIdleLpSG = "idle_lp";
+static TPString8Static s_strRunLpSG = "run_lp";
+static TPString8Static s_strWalkLpSG = "walk_lp";
+static TPString8Static s_strIdle2SG = "idle2";
+static TPString8Static s_strGruntBombSG = "GruntBomb";
+static TPString8Static s_strBombReleaseSG = "BombRelease";
+static TPString8Static s_strGruntShockSG = "GruntShock";
+static TPString8Static s_strImpactStartSG = "ImpactStart";
+static TPString8Static s_strImpactEndSG = "ImpactEnd";
+static TPString8Static s_strRestartSG = "restart";
+static TPString8Static s_strKnockBackSG = "knockBack";
+static TPString8Static s_strKnockDownSG = "knockDown";
 static TPString8Static s_strStunnedSG = "stunned";
 static TPString8Static s_strAwaken = "awaken";
 static TPString8Static s_strSoundImpactSG = "SoundImpact";
@@ -229,7 +229,7 @@ void TUnk7F0C8CD0::Unk7F0C8F8C(APropBreakable *a_pProp)
 }
 
 ASyndicateGrunt::ASyndicateGrunt(TINT a_iUnk0, TINT a_iUnk4)
-    : AEnemy(a_iUnk0 == 0 ? s_strGruntg.m_oString : s_strGruntw.m_oString),
+    : AEnemy(a_iUnk0 == 0 ? s_strGruntgSG.m_oString : s_strGruntwSG.m_oString),
       m_iUnk400(a_iUnk4), m_iBone404(0), m_iUnk408(0), m_iUnk40C(0),
       m_fUnk410(0.0f), m_fUnk414(0.0f), m_iUnk418(0), m_fUnk41C(0.0f),
       m_pUnk420(TNULL), m_iUnk424(0)
@@ -370,48 +370,46 @@ void ASyndicateGrunt::Unk7F07C2F0(TINT a_iState)
     ANTWorldEntityAnimated *pEntity = static_cast<ANTWorldEntityAnimated *>(static_cast<ANTCharEntity *>(this));
     switch (a_iState) {
     case 0x21:
-        if (pEntity->m_pAnimD0->Unk7F020E64(s_strRecoil.m_oString) == TNULL) {
+        if (pEntity->m_pAnimD0->Unk7F020E64(s_strRecoilSG.m_oString) == TNULL) {
             if (((ANTCharEntity *)pEntity)->m_iUnk2B4 == 1) {
                 m_oComponents.m_pMotor->Unk26();
                 m_oComponents.m_pMotor->Unk37(1);
             }
-            pEntity->m_pAnimD0->PlayAnimation(s_strRecoil.m_oString);
+            pEntity->m_pAnimD0->PlayAnimation(s_strRecoilSG.m_oString);
             ANamedAnimationSet *pSet = pEntity->m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-            TUnk7F022F6C *pAnim = pSet->Unk7F023ECC(s_strRecoil.m_oString);
+            TUnk7F022F6C *pAnim = pSet->Unk7F023ECC(s_strRecoilSG.m_oString);
             ::Unk7F083FF4(pAnim, pAnim->m_fUnk28);
         }
         return;
     case 0x22:
-        if (pEntity->m_pAnimD0->Unk7F020E64(s_strShock.m_oString) == TNULL) {
+        if (pEntity->m_pAnimD0->Unk7F020E64(s_strShockSG.m_oString) == TNULL) {
             if (((ANTCharEntity *)pEntity)->m_iUnk2C4 == 1) {
                 m_oComponents.m_pMotor->Unk26();
                 m_oComponents.m_pMotor->Unk37(1);
             }
-            pEntity->m_pAnimD0->PlayAnimation(s_strShock.m_oString);
+            pEntity->m_pAnimD0->PlayAnimation(s_strShockSG.m_oString);
         }
         return;
-    case 0x83: Unk7F0BFAB4(s_strGruntShock.m_oString); return;
-    case 0x1F: Unk7F0BFAB4(s_strGruntBomb.m_oString); return;
-    case 0x20: Unk7F0BFAB4(s_strBombRelease.m_oString); return;
-    case 0x1E: Unk7F0BFAB4(s_strImpactStart.m_oString); return;
-    case 0x1B: Unk7F0BFAB4(s_strImpactEnd.m_oString); return;
+    case 0x83: Unk7F0BFAB4(s_strGruntShockSG.m_oString); return;
+    case 0x1F: Unk7F0BFAB4(s_strGruntBombSG.m_oString); return;
+    case 0x20: Unk7F0BFAB4(s_strBombReleaseSG.m_oString); return;
+    case 0x1E: Unk7F0BFAB4(s_strImpactStartSG.m_oString); return;
+    case 0x1B: Unk7F0BFAB4(s_strImpactEndSG.m_oString); return;
     default: AEnemy::Unk7F07C2F0(a_iState); return;
     }
 }
 
 void ASyndicateGrunt::Unk7F07C86C(TFLOAT a_fDeltaTime)
 {
-    ANTWorldEntityAnimated *pEntity = static_cast<ANTWorldEntityAnimated *>(static_cast<ANTCharEntity *>(this));
     if (Unk7F084624() == 2) {
         m_fUnk414 -= a_fDeltaTime;
-        if (m_fUnk414 <= 0.0f && pEntity->m_pAnimD0->Unk7F020E64(s_strDeath.m_oString) == TNULL) {
-            pEntity->m_pAnimD0->PlayAnimation(s_strDeath.m_oString);
-            m_fUnk414 = 3.0f + (7.0f - 3.0f) * (TFLOAT)(TUINT)ARandom::ms_pSingleton->m_oRandom.RandRaw() * 4.6566129E-10f * 176.0f / 2.0f;
-            return;
+        if (!(m_fUnk414 > 0.0f) && m_pAnimD0->Unk7F020E64(s_strIdle2SG.m_oString) == 0) {
+            m_pAnimD0->PlayAnimation(s_strIdle2SG.m_oString);
+            m_fUnk414 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(3.0f, 7.0f);
+        } else if (m_pAnimD0->Unk7F020E64(s_strIdle2SG.m_oString) == 0 &&
+                   m_pAnimD0->Unk7F020E64(s_strIdleLpSG.m_oString) == 0) {
+            m_pAnimD0->PlayAnimation(s_strIdleLpSG.m_oString);
         }
-        if (pEntity->m_pAnimD0->Unk7F020E64(s_strDeath.m_oString) == TNULL
-            && pEntity->m_pAnimD0->Unk7F020E64(s_strIdle2.m_oString) == TNULL)
-            pEntity->m_pAnimD0->PlayAnimation(s_strIdle2.m_oString);
     } else {
         ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
     }
@@ -423,15 +421,15 @@ void ASyndicateGrunt::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_p
         return;
     AAnimationBreakpointFrame *pFrame = (AAnimationBreakpointFrame *)a_pBreakpoint;
     ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(this);
-    if (pFrame->m_strName == s_strImpactStart.m_oString) {
+    if (pFrame->m_strName == s_strImpactStartSG.m_oString) {
         m_iUnk408 = 1;
         return;
     }
-    if (pFrame->m_strName == s_strImpactEnd.m_oString) {
+    if (pFrame->m_strName == s_strImpactEndSG.m_oString) {
         m_iUnk408 = 0;
         return;
     }
-    if (pFrame->m_strName == s_strGruntBomb.m_oString) {
+    if (pFrame->m_strName == s_strGruntBombSG.m_oString) {
         TRef<AModelInstance> oModel(pEntity->m_pAnimD0->GetModelInstance());
         TMatrix44 oBone;
         Unk7F05C25C(&oModel, m_iBone404, oBone);
@@ -449,7 +447,7 @@ void ASyndicateGrunt::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_p
         }
         return;
     }
-    if (pFrame->m_strName == s_strBombRelease.m_oString) {
+    if (pFrame->m_strName == s_strBombReleaseSG.m_oString) {
         if (m_pUnk420 != TNULL) {
             TVector4 vDirection = pEntity->Unk7F084050();
             vDirection.Multiply(-2.0f);
@@ -459,7 +457,7 @@ void ASyndicateGrunt::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_p
         }
         return;
     }
-    if (pFrame->m_strName == s_strGruntShock.m_oString) {
+    if (pFrame->m_strName == s_strGruntShockSG.m_oString) {
         TRef<AModelInstance> oModel(pEntity->m_pAnimD0->GetModelInstance());
         TMatrix44 oBone;
         Unk7F05C25C(&oModel, m_iBone404, oBone);
@@ -581,22 +579,22 @@ void ASyndicateGrunt::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_p
     ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(this);
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     void *pName = pFrame->m_strName.m_pPtr;
-    if (pName == s_strRecoil.m_oString.m_pPtr) {
+    if (pName == s_strRecoilSG.m_oString.m_pPtr) {
         if (pEntity->m_iUnk2B4 == 1) {
             m_oComponents.m_pMotor->Unk37(0);
             Unk7F084810(2, -1.0f);
         }
-    } else if (pName == s_strShock.m_oString.m_pPtr) {
+    } else if (pName == s_strShockSG.m_oString.m_pPtr) {
         if (pEntity->m_iUnk2B4 == 1) {
             m_oComponents.m_pMotor->Unk37(0);
             if (pEntity->m_pAnimD0->m_oUnk18.Unk7F024BC8() == 0) {
                 m_oComponents.m_pMotor->Unk43(2);
             }
         }
-    } else if (pName == s_strBombRelease.m_oString.m_pPtr) {
-        ((AAnimatableObject *)a_pBreakpoint)->PlayAnimation(s_strGruntBomb.m_oString);
+    } else if (pName == s_strBombReleaseSG.m_oString.m_pPtr) {
+        ((AAnimatableObject *)a_pBreakpoint)->PlayAnimation(s_strGruntBombSG.m_oString);
         m_oComponents.m_pMotor->Unk26();
-    } else if (pName == s_strGruntBomb.m_oString.m_pPtr) {
+    } else if (pName == s_strGruntBombSG.m_oString.m_pPtr) {
         m_oComponents.m_pMotor->Unk7F0BB174(1);
         m_oComponents.m_pMotor->Unk43(1);
         m_oComponents.m_pMotor->Unk26();
@@ -606,7 +604,7 @@ void ASyndicateGrunt::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_p
             else
                 Unk7F084810(2, -1.0f);
         }
-    } else if (pName == s_strSpark.m_oString.m_pPtr) {
+    } else if (pName == s_strSparkSG.m_oString.m_pPtr) {
         if (Unk7F084624() != 0xC && Unk7F084624() != 0xD) {
             m_oComponents.m_pMotor->Unk7F0BB174(1);
             if (Unk7F084688() == 0) {
