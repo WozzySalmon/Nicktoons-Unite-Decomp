@@ -13,16 +13,7 @@
 class TFile;
 class PProperties;
 class TSkeleton;
-
-// The value returned by the model manager's Unk7F05F088: a wrapper whose
-// +4 pointer leads to the skeleton at +0x10.
-class TUnk7F021D50Model {
-public:
-    TINT m_aUnk00;
-    TUnk7F021D50Model *m_pUnk04;
-    TINT m_aUnk08[2];
-    TSkeleton *m_pUnk10;
-};
+class TUnk7F05ABDC;
 
 // The counted-reference vector at an entry's +0xC: a count followed by four
 // TRef slots. Its three out-of-line helpers are the original functions named
@@ -52,7 +43,7 @@ public:
 
     TPString8 m_strName;               // 0x8
     TUnk7F021D50Sets m_oSets;          // 0xC..0x1F
-    TUnk7F021D50Model *m_pUnk20;      // 0x20
+    TUnk7F05ABDC *m_pUnk20;           // 0x20: the loaded model (TUnk7F05EF50::Unk7F05F088)
 };
 
 #endif

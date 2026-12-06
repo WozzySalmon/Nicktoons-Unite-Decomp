@@ -21,25 +21,24 @@ extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
 // emitter read are known.
 class TUnk7F2346A0 {
 public:
-    TUnk7F2346A0() __asm__("fn_7F232644");
+    TUnk7F2346A0();
     // Sets the fields back to their starting values.
-    void Reset() __asm__("fn_7F2326D8");
+    void Reset();
 
     AParticleSystemGeneric *m_pUnk0; // 0x0: the system the emitter belongs to
     AParticleEmitterType *m_pUnk4;  // 0x4
-    TUINT8 m_aUnk08[0xC - 0x8];
+    TINT m_iUnk8;                   // 0x8
     TINT m_iUnkC;                   // 0xC: the particle limit divided by the emitter's slot 8
-    TUINT8 m_aUnk10[0x14 - 0x10];
+    TINT m_iUnk10;                  // 0x10: 1 at first
     TINT m_iUnk14;                  // 0x14: nonzero: emit inside a box
     TUINT8 m_aUnk18[0x20 - 0x18];
-    TVector4 m_vUnk20;              // 0x20: the emitter's position
-    TUINT8 m_aUnk30[0x50 - 0x30];
-    TVector4 m_vUnk50;              // 0x50
-    TVector4 m_vUnk60;              // 0x60
-    TFLOAT m_fUnk70;                // 0x70: size range override
-    TFLOAT m_fUnk74;                // 0x74
+    // Arrays: the constructor builds them with loops. The first vector is
+    // the emitter's position.
+    TVector4 m_avUnk20[3];          // 0x20
+    TVector4 m_avUnk50[2];          // 0x50
+    TFLOAT m_afUnk70[2];            // 0x70: size range override (-1.0f: none)
     TFLOAT m_fUnk78;                // 0x78: the emitter's age (AParticleEmitter::Unk7F233B68)
-    TUINT8 m_aUnk7C[0x80 - 0x7C];
+    TFLOAT m_fUnk7C;                // 0x7C
     TFLOAT m_fUnk80;                // 0x80
     TINT m_iUnk84;                  // 0x84: AParticleSystemGeneric::Unk7F22CF78 sets it to 1
     TINT m_iUnk88;                  // 0x88: set to 1 by the projectiles that end their trail

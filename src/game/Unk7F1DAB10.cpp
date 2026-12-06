@@ -103,8 +103,8 @@ void TUnk7F1DAB10::Init(const TVector4 &a_rPosition, const TVector4 &a_rDirectio
         AParticleEmitter *pEmitter = m_pSystem->GetEmitter(m_oName1);
         if (a_iMode == 1) {
             AParticleEmitterType *pType = pEmitter->m_pUnkC->m_pUnk4;
-            m_fMin = pType->m_fUnk64;
-            m_fMax = pType->m_fUnk68;
+            m_fMin = pType->m_afSize[0];
+            m_fMax = pType->m_afSize[1];
         }
         m_pParticle = pEmitter->Unk7F233D80();
         if (m_pParticle != TNULL) {

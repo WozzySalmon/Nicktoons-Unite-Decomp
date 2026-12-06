@@ -75,7 +75,7 @@ class TUnkFxNodeE : public TNodeList<TUnkFxNodeE>::TNode {
 public:
     virtual ~TUnkFxNodeE();
     virtual void V1() = 0;
-    virtual void V2();
+    virtual void V2(TUINT32 a_uiColour);
     TString8 m_strName; // 0xC
 };
 // An object with its vtable pointer at 0x2C.
@@ -156,7 +156,7 @@ TUnkFxNodeA::~TUnkFxNodeA()
 
 TUnkFxNodeE::~TUnkFxNodeE() {}
 
-void TUnkFxNodeE::V2() {}
+void TUnkFxNodeE::V2(TUINT32 a_uiColour) {}
 
 TUnkFxNodeC::~TUnkFxNodeC() {}
 

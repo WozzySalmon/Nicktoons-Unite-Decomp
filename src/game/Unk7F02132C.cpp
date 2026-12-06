@@ -18,6 +18,8 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TTRB.h"
 #include "toshi/TFile.h"
+#include "toshi/TManagedModel.h"
+#include "toshi/TModel.h"
 #include "toshi/TModel.h"
 #include "toshi/T2DList.h"
 
@@ -406,7 +408,7 @@ void TUnk7F021D50::Unk7F021E68(TFile *a_pFile, const TCHAR *a_szName)
 TBOOL TUnk7F021D50::Unk7F022520(PProperties *a_pProperties)
 {
     TUnk7F021D50Sets oSet;
-    TSkeleton *pSkeleton = m_pUnk20->m_pUnk04->m_pUnk10;
+    TSkeleton *pSkeleton = m_pUnk20->m_pModel->GetModel()->m_pSkeleton;
 
     if (a_pProperties != TNULL) {
         TPString8 strName;

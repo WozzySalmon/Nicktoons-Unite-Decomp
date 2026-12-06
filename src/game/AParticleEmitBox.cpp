@@ -34,7 +34,7 @@ AParticleEmitBox::AParticleEmitBox()
     m_iUnk18 = 0;
 }
 
-void AParticleEmitBox::Unk4(const PProperties *a_pProperties)
+void AParticleEmitBox::Unk4(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
 {
     a_pProperties->GetRequiredPropertyValue(m_fUnk4, g_strWidth);
     m_fUnk4 *= 0.5f;

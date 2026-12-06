@@ -24,7 +24,7 @@ AParticleEmitSphere::AParticleEmitSphere()
     m_bUnk8 = 0;
 }
 
-void AParticleEmitSphere::Unk4(const PProperties *a_pProperties)
+void AParticleEmitSphere::Unk4(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
 {
     a_pProperties->GetOptionalPropertyValue(m_fUnk4, g_strRadius);
 

@@ -18,7 +18,7 @@ class TUnkFxNodeE : public TNodeList<TUnkFxNodeE>::TNode {
 public:
     virtual ~TUnkFxNodeE() {}
     virtual void V1(const PProperties *a_pProperties) = 0;
-    virtual void V2();
+    virtual void V2(TUINT32 a_uiColour);
     TString8 m_strName; // 0xC
 };
 
@@ -28,7 +28,7 @@ class TUnk7F220354 : public TUnkFxNodeE {
 public:
     virtual ~TUnk7F220354() {}
     virtual void V1(const PProperties *a_pProperties);
-    virtual void V2();
+    virtual void V2(TUINT32 a_uiColour);
 
     TUINT8 m_aUnk1C[4];       // 0x1C: the type record is 8-byte aligned
     AParticleSystemType m_oType; // 0x20
@@ -75,9 +75,9 @@ void TUnk7F220354::V1(const PProperties *a_pProperties)
     m_oType.Create(a_pProperties);
 }
 
-void TUnk7F220354::V2()
+void TUnk7F220354::V2(TUINT32 a_uiColour)
 {
-    m_oType.m_oEmitterType.Unk7F232300();
+    m_oType.m_oEmitterType.Unk7F232300(a_uiColour);
 }
 
 void TUnk7F220120::Unk19(void *a_pNode)

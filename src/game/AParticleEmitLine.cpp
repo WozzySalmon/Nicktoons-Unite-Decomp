@@ -25,7 +25,7 @@ extern TQuaternion g_oIdentityQuat __asm__("lbl_8012EEC0");
 
 TDEFINE_CLASS(AParticleEmitLine, AParticleEmitStrategy, 0x10000, 4);
 
-void AParticleEmitLine::Unk4(const PProperties *a_pProperties)
+void AParticleEmitLine::Unk4(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
 {
     a_pProperties->GetRequiredPropertyValue(m_fUnkC, g_strWidth);
     m_fUnkC = m_fUnkC * 0.5f;

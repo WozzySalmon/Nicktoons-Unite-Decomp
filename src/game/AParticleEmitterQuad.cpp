@@ -61,11 +61,11 @@ AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
         vPosition.z -= rOrigin.z;
     }
 
-    TFLOAT fMin = m_pUnkC->m_fUnk70;
-    TFLOAT fMax = m_pUnkC->m_fUnk74;
+    TFLOAT fMin = m_pUnkC->m_afUnk70[0];
+    TFLOAT fMax = m_pUnkC->m_afUnk70[1];
     if (fMin == -1.0f || fMax == -1.0f) {
-        fMin = m_pUnkC->m_pUnk4->m_fUnk2C;
-        fMax = m_pUnkC->m_pUnk4->m_fUnk30;
+        fMin = m_pUnkC->m_pUnk4->m_afInitSpeed[0];
+        fMax = m_pUnkC->m_pUnk4->m_afInitSpeed[1];
     }
     vDirection.Multiply(fMin == fMax ? fMin : fMin + (fMax - fMin) * pRandom->GetFloat());
     pParticle->m_vUnk20 = vDirection;
@@ -78,26 +78,26 @@ AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
         pParticle->m_vUnk10 = vPosition;
     } else {
         TVector4 vRandom;
-        vRandom.Multiply(m_pUnkC->m_vUnk50, pRandom->GetFloat());
+        vRandom.Multiply(m_pUnkC->m_avUnk50[0], pRandom->GetFloat());
         TVector4 vRandom2;
-        vRandom2.Multiply(m_pUnkC->m_vUnk60, pRandom->GetFloat());
+        vRandom2.Multiply(m_pUnkC->m_avUnk50[1], pRandom->GetFloat());
         vRandom.Lerp4(vRandom, vRandom2, pRandom->GetFloat());
-        vRandom.Add(m_pUnkC->m_vUnk20);
+        vRandom.Add(m_pUnkC->m_avUnk20[0]);
         pParticle->m_vUnk10 = vRandom;
         pParticle->m_vUnk10.w = vRandom.w;
     }
 
-    pParticle->m_fUnk5C = m_pUnkC->m_pUnk4->m_fUnk64 +
-                          (m_pUnkC->m_pUnk4->m_fUnk68 - m_pUnkC->m_pUnk4->m_fUnk64) * pRandom->GetFloat();
+    pParticle->m_fUnk5C = m_pUnkC->m_pUnk4->m_afSize[0] +
+                          (m_pUnkC->m_pUnk4->m_afSize[1] - m_pUnkC->m_pUnk4->m_afSize[0]) * pRandom->GetFloat();
 
-    if (m_pUnkC->m_pUnk4->m_fUnk24 == -1.0f && m_pUnkC->m_pUnk4->m_fUnk28 == -1.0f)
-        pParticle->m_fAge = m_pUnkC->m_pUnk4->m_fUnk28;
+    if (m_pUnkC->m_pUnk4->m_afLifeTime[0] == -1.0f && m_pUnkC->m_pUnk4->m_afLifeTime[1] == -1.0f)
+        pParticle->m_fAge = m_pUnkC->m_pUnk4->m_afLifeTime[1];
     else
-        pParticle->m_fAge = m_pUnkC->m_pUnk4->m_fUnk24 +
-                            (m_pUnkC->m_pUnk4->m_fUnk28 - m_pUnkC->m_pUnk4->m_fUnk24) * pRandom->GetFloat();
+        pParticle->m_fAge = m_pUnkC->m_pUnk4->m_afLifeTime[0] +
+                            (m_pUnkC->m_pUnk4->m_afLifeTime[1] - m_pUnkC->m_pUnk4->m_afLifeTime[0]) * pRandom->GetFloat();
 
-    TFLOAT fMinScale = m_pUnkC->m_pUnk4->m_fUnk44;
-    TFLOAT fMaxScale = m_pUnkC->m_pUnk4->m_fUnk48;
+    TFLOAT fMinScale = m_pUnkC->m_pUnk4->m_afInitAngle[4];
+    TFLOAT fMaxScale = m_pUnkC->m_pUnk4->m_afInitAngle[5];
     TFLOAT fScale1 = fMinScale + (fMaxScale - fMinScale) * pRandom->GetFloat();
     TFLOAT fScale2 = fMinScale + (fMaxScale - fMinScale) * pRandom->GetFloat();
     TFLOAT fScale3 = fMinScale + (fMaxScale - fMinScale) * pRandom->GetFloat();
@@ -108,12 +108,12 @@ AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
     if ((pParticle->m_uiUnk68 & 1) || (pParticle->m_uiUnk68 & 4))
         pParticle->m_vUnk40.z = fScale3;
 
-    TFLOAT fRotMin1 = m_pUnkC->m_pUnk4->m_fUnk4C;
-    TFLOAT fRotMax1 = m_pUnkC->m_pUnk4->m_fUnk50;
-    TFLOAT fRotMin2 = m_pUnkC->m_pUnk4->m_fUnk54;
-    TFLOAT fRotMax2 = m_pUnkC->m_pUnk4->m_fUnk58;
-    TFLOAT fRotMin3 = m_pUnkC->m_pUnk4->m_fUnk5C;
-    TFLOAT fRotMax3 = m_pUnkC->m_pUnk4->m_fUnk60;
+    TFLOAT fRotMin1 = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[0];
+    TFLOAT fRotMax1 = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[1];
+    TFLOAT fRotMin2 = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[2];
+    TFLOAT fRotMax2 = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[3];
+    TFLOAT fRotMin3 = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[4];
+    TFLOAT fRotMax3 = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[5];
     TFLOAT fRot1 = fRotMin1 + (fRotMax1 - fRotMin1) * pRandom->GetFloat();
     TFLOAT fRot2 = fRotMin2 + (fRotMax2 - fRotMin2) * pRandom->GetFloat();
     TFLOAT fRot3 = fRotMin3 + (fRotMax3 - fRotMin3) * pRandom->GetFloat();

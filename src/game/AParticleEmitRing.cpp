@@ -22,7 +22,7 @@ extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
 
 TDEFINE_CLASS(AParticleEmitRing, AParticleEmitStrategy, 0x10000, 4);
 
-void AParticleEmitRing::Unk4(const PProperties *a_pProperties)
+void AParticleEmitRing::Unk4(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
 {
     a_pProperties->GetRequiredPropertyValue(m_fRadius, g_strRadius);
 }

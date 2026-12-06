@@ -29,7 +29,7 @@ static const TFLOAT s_fDegToRad = 0.01745329424738884f;
 
 TDEFINE_CLASS(AParticleEmitCone, AParticleEmitStrategy, 0x10000, 4);
 
-void AParticleEmitCone::Unk4(const PProperties *a_pProperties)
+void AParticleEmitCone::Unk4(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
 {
     PPropertyValueArray *pAngles = a_pProperties->GetOptionalProperty(g_strConeHalfAngle, PPropertyValue::TYPE_ARRAY)->GetArray();
 

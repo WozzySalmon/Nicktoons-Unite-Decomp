@@ -4,6 +4,7 @@
 #include "toshi/TObject.h"
 
 class AParticleEmitter;
+class AParticleEmitterType;
 class PProperties;
 class TVector4;
 
@@ -16,7 +17,9 @@ public:
     virtual ~AParticleEmitStrategy() {}
     // Pure virtual (vtable slots 4 and 5); their arguments are the ones the
     // derived classes' code reads (the original declarations had none).
-    virtual void Unk4(const PProperties *a_pProperties) = 0;
+    // AParticleEmitterType::Unk7F231638 passes the type as slot 4's second
+    // argument; no strategy reads it.
+    virtual void Unk4(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType) = 0;
     virtual void Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition) = 0;
 };
 

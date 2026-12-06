@@ -106,7 +106,7 @@ void AProjectileFleabotBossBomb::Unk7F17247C(const TVector4 &a_rUnk20)
         lbl_80196FDC, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
     m_fUnk58 = 1.0f;
     if (m_pUnk44)
-        m_fUnk58 = ((AParticleSystemGeneric *)m_pUnk44)->GetEmitter(lbl_80196FD4)->m_pUnkC->m_pUnk4->m_fUnk68;
+        m_fUnk58 = ((AParticleSystemGeneric *)m_pUnk44)->GetEmitter(lbl_80196FD4)->m_pUnkC->m_pUnk4->m_afSize[1];
 
     for (TINT i = 0; i <= 1; i++) {
         if (m_pUnk48[i])
@@ -160,7 +160,7 @@ void AProjectileFleabotBossBomb::Unk03(TFLOAT a_fDeltaTime)
         TFLOAT fMax = 1.0f;
         m_fUnk58 += a_fDeltaTime;
         if (m_pUnk44)
-            fMax = ((AParticleSystemGeneric *)m_pUnk44)->GetEmitter(lbl_80196FD4)->m_pUnkC->m_pUnk4->m_fUnk68;
+            fMax = ((AParticleSystemGeneric *)m_pUnk44)->GetEmitter(lbl_80196FD4)->m_pUnkC->m_pUnk4->m_afSize[1];
         if (!(fMax >= m_fUnk58))
             m_fUnk58 = fMax;
 

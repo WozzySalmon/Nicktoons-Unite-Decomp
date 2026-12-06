@@ -102,7 +102,7 @@ void AParticleSystemGeneric::Init(AParticleSystemCreateData *a_pData)
     m_vPosition = a_pData->m_vPosition;
     m_vDirection = a_pData->m_vDirection;
 
-    void *pClass = m_pType->m_oEmitterType.m_pUnkC;
+    const TClass *pClass = m_pType->m_oEmitterType.m_pUnkC;
     if (pClass == &AParticleEmitterSprite::ms_oClass)
         m_pEmitter = &m_oSpriteEmitter;
     else if (pClass == &AParticleEmitterQuad::ms_oClass)

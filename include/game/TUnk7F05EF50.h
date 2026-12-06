@@ -14,7 +14,6 @@
 // 0x24 bytes, at AApplication+0x40. The two functions here are the ones the
 // ghost weapons' unit calls; the rest of the class is still the original's
 // code, so they keep their addresses' names.
-class TUnk7F021D50Model;
 class TManagedModel;
 
 // Orders the model map's TString8 keys with TString8::Compare.
@@ -43,7 +42,8 @@ public:
 
     static TUnk7F05EF50 *ms_pUnk801958A0 __asm__("lbl_801958A0");
     // Finds a model by its name; the caller passes the result's slot in r3.
-    TUnk7F021D50Model *Unk7F05F088(TString8 &a_rResult);
+    // The loaded model with this name (TNULL: none).
+    TUnk7F05ABDC *Unk7F05F088(const TString8 &a_rName);
     // TTRUE if a model of that name is in the map.
     TBOOL Unk7F05F15C(const TString8 &a_rName);
 

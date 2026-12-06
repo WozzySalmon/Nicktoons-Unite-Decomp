@@ -150,7 +150,7 @@ TUnk7F05EF50::~TUnk7F05EF50()
     Unk7F060400();
 }
 
-TUnk7F021D50Model *TUnk7F05EF50::Unk7F05F088(TString8 &a_rName)
+TUnk7F05ABDC *TUnk7F05EF50::Unk7F05F088(const TString8 &a_rName)
 {
     ModelMap::Iterator it;
     ModelMap::Iterator oFound = m_oModels.Find(a_rName);
@@ -158,7 +158,7 @@ TUnk7F021D50Model *TUnk7F05EF50::Unk7F05F088(TString8 &a_rName)
     ModelMap::Iterator oEnd = m_oModels.End();
     if (it.m_pNode == oEnd.m_pNode)
         return TNULL;
-    return reinterpret_cast<TUnk7F021D50Model *>(it->m_Second);
+    return it->m_Second;
 }
 
 TBOOL TUnk7F05EF50::Unk7F05F15C(const TString8 &a_rName)

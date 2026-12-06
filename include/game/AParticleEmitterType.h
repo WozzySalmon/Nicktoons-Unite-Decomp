@@ -7,6 +7,8 @@
 #include "toshi/T2Vector.h"
 
 class TSkeletonInstance;
+class TManagedModel;
+class TClass;
 class AParticleAffector;
 class AParticleEmitStrategy;
 class PProperties;
@@ -30,48 +32,48 @@ public:
     AParticleEmitterType();
     virtual ~AParticleEmitterType();
 
-    // Reads the type's properties and makes its affectors (fn_7F231638).
+    // Reads the type's properties and makes its emit strategy, affectors and
+    // UV entries (fn_7F231638).
     void Unk7F231638(const PProperties *a_pProperties) __asm__("fn_7F231638");
-    // Called by the "ParticleSystemType" list node's second slot
-    // (game/Unk7F21FFD0.cpp).
-    void Unk7F232300() __asm__("fn_7F232300");
+    // Tints the two initial colours (into m_uiUnk74 and m_uiUnk78) and the
+    // affectors by a_uiColour's red, green and blue, unless the type has
+    // "DisableAmbientEffect". Called by the "ParticleSystemType" list
+    // node's second slot (game/Unk7F21FFD0.cpp).
+    void Unk7F232300(TUINT32 a_uiColour) __asm__("fn_7F232300");
 
-    void *m_pUnkC;     // 0x0C
-    TINT m_iUnk10;     // 0x10: an index from TUnk7F21D4E8::Unk7F21D230
-    TFLOAT m_fUnk14;   // 0x14
-    TFLOAT m_fUnk18;   // 0x18
-    TFLOAT m_fUnk1C;   // 0x1C: AProjectileCleft reads it
-    TUINT8 m_aUnk20[0x24 - 0x20];
-    TFLOAT m_fUnk24;
-    TFLOAT m_fUnk28;
-    TFLOAT m_fUnk2C;   // 0x2C: default size range
-    TFLOAT m_fUnk30;   // 0x30
-    TUINT8 m_aUnk34[0x44 - 0x34];
-    TFLOAT m_fUnk44;   // 0x44: scale range
-    TFLOAT m_fUnk48;
-    TFLOAT m_fUnk4C;   // 0x4C: rotation ranges
-    TFLOAT m_fUnk50;
-    TFLOAT m_fUnk54;
-    TFLOAT m_fUnk58;
-    TFLOAT m_fUnk5C;
-    TFLOAT m_fUnk60;
-    TFLOAT m_fUnk64;
-    TFLOAT m_fUnk68;
+    // The emitter's class ("ClassName", from AParticleEmitter's subclasses).
+    const TClass *m_pUnkC; // 0x0C
+    TINT m_iUnk10;     // 0x10: the "MaterialName" index from TUnk7F21D4E8::Unk7F21D230
+    TFLOAT m_fUnk14;   // 0x14: "EmitStartTime"
+    TFLOAT m_fUnk18;   // 0x18: "EmitEndTime"
+    // The ranges read from the property arrays of the same names (a single
+    // "EmitRate" value fills both of its entries).
+    TFLOAT m_afEmitRate[2];          // 0x1C: AProjectileCleft reads the first
+    TFLOAT m_afLifeTime[2];          // 0x24: "ParticleLifeTime"
+    TFLOAT m_afInitSpeed[2];         // 0x2C: "ParticleInitSpeed"
+    TFLOAT m_afInitAngle[6];         // 0x34: "ParticleInitAngle" (0.0f without it)
+    TFLOAT m_afInitAngularSpeed[6];  // 0x4C: "ParticleInitAngularSpeed"
+    TFLOAT m_afSize[2];              // 0x64: "ParticleSize"
+    // "ParticleInitColour" (four or eight 0-255 values): the first colour,
+    // and the second (the first again if there are not eight values).
     TUINT32 m_uiUnk6C; // 0x6C: 0xFFFFFFFF at first
     TUINT32 m_uiUnk70; // 0x70: 0xFFFFFFFF at first
     TUINT32 m_uiUnk74; // 0x74: a colour (AParticleColour fades from it)
     TUINT32 m_uiUnk78; // 0x78: the colour it fades to
     AffectorVector m_oAffectors; // 0x7C
-    TINT m_iUnkA8;     // 0xA8: a particle count (AShieldTimmy, AShieldJimmy, AShieldBob)
-    AParticleEmitStrategy *m_pUnkAC; // 0xAC: the emit strategy (deleted with the type)
-    TINT m_iUnkB0;     // 0xB0: the most live particles (none if not above 0)
+    TINT m_iUnkA8;     // 0xA8: "NumToPreEmit" (AShieldTimmy, AShieldJimmy, AShieldBob set it)
+    AParticleEmitStrategy *m_pUnkAC; // 0xAC: the "EmitStrategy" (deleted with the type)
+    TINT m_iUnkB0;     // 0xB0: "MaxEmitCount", the most live particles (no limit if not above 0)
     TUINT8 m_aUnkB4[0xC0 - 0xB4];
-    TVector4 m_vUnkC0; // 0xC0: four floats copied into new particles
-    T2DList<TUnk7F234350> m_oUnkD0; // 0xD0: the list the quad and sprite emitters pick from
-    TFLOAT m_fUnkD8;   // 0xD8: 30.0f at first
-    TUINT32 m_uiUnkDC; // 0xDC: flags (0x10: AParticleAttractor's position follows the emitter)
-    void *m_pUnkE0;    // 0xE0: an object with a listener list at 0x10
-    TSkeletonInstance *m_pUnkE4; // 0xE4
+    TVector4 m_vUnkC0; // 0xC0: the "Axis" of a "Billboard" type (w 1.0f), copied into new particles
+    T2DList<TUnk7F234350> m_oUnkD0; // 0xD0: the "UV" entries the quad and sprite emitters pick from
+    TFLOAT m_fUnkD8;   // 0xD8: "UVFramesPerSecond", 30.0f at first
+    // Flags: 1 "CanBeCulled", 2 "AnimateUVs", 4 "LoopUVs", 8 "Billboard",
+    // 0x10 "SyncToEmitterPos" (AParticleAttractor's position follows the
+    // emitter), 0x20 "DisableAmbientEffect".
+    TUINT32 m_uiUnkDC; // 0xDC
+    TManagedModel *m_pUnkE0; // 0xE0: the "Model" (the mesh emitter reads a listener list at 0x30)
+    TSkeletonInstance *m_pUnkE4; // 0xE4: an instance of the model's skeleton
     TUINT8 m_aUnkE8[0xF0 - 0xE8];
 };
 
