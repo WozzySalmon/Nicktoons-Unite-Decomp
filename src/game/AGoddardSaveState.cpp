@@ -103,19 +103,16 @@ void AGoddardSaveState::Unk7F1D7494()
 TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (m_iStep == 5) {
-        if (m_iUnk64) {
+        if (m_iUnk64)
             ((TUnk7F1D0750 *)m_iUnk64)->Unk7F1D07F8(1);
-            goto flag_set;
-        }
-        goto cleanup;
+        Unk7F0111E8();
+        return TTRUE;
     }
     if (m_iStep == 4) {
-    case4:
-        if (m_iUnk64) {
+        if (m_iUnk64)
             ((TUnk7F1D0750 *)m_iUnk64)->Unk7F1D07F8(0);
-            goto cleanup;
-        }
-        goto cleanup;
+        Unk7F0111E8();
+        return TTRUE;
     }
 
     AGameState::OnUpdate(a_fDeltaTime);
@@ -124,20 +121,27 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
     case 0: {
         m_pUnk5C = new TUnk7F240314(0x2000, 0x20, 0x2040, 0);
         TUnk7F1D7108 *pList = new TUnk7F1D7108(this, m_pUnk5C);
-        pList->Unk31();
+        pList->Unk32();
         TUnk7F0115C4::ms_pSingleton->Unk7F011918(pList);
-        return m_iStep = 1;
+        m_iStep = 1;
+        break;
     }
     case 6:
         AddChildState(new TUnk7F0147DC(0x3CC, &m_iUnk68, 2, 0));
-        return m_iStep = 7;
+        m_iStep = 7;
+        break;
     case 7:
-        if (m_iUnk60 == 0) {
-            return m_iStep = 2;
-        } else if (m_iUnk60 == 1) {
+        switch (m_iUnk68) {
+        case 0:
+            m_iStep = 2;
+            break;
+        case 1:
             delete m_pUnk5C;
             m_pUnk5C = TNULL;
-            goto case4;
+            if (m_iUnk64)
+                ((TUnk7F1D0750 *)m_iUnk64)->Unk7F1D07F8(0);
+            Unk7F0111E8();
+            break;
         }
         break;
     case 2: {
@@ -147,21 +151,21 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
         TUnk7F00F70C *pMenu = new TUnk7F00F70C(&m_iUnk60, g_oTheApp.m_pUnk68);
         pMenu->Unk33();
         TUnk7F0115C4::ms_pSingleton->Unk7F011918(pMenu);
-        return m_iStep = 3;
+        m_iStep = 3;
+        break;
     }
+    case 1: // waiting for the save list to finish
+        break;
     case 3:
         if (m_iUnk60 == 2) {
-            return m_iStep = 0;
+            m_iStep = 0;
         } else {
-            goto case4;
+            if (m_iUnk64)
+                ((TUnk7F1D0750 *)m_iUnk64)->Unk7F1D07F8(0);
+            Unk7F0111E8();
         }
-        return TTRUE;
+        break;
     }
-    return TTRUE;
-flag_set:
-    ((TUnk7F1D0750 *)m_iUnk64)->Unk7F1D07F8(1);
-cleanup:
-    Unk7F0111E8();
     return TTRUE;
 }
 
