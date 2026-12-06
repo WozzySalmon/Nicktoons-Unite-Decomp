@@ -72,6 +72,7 @@
 #include "game/TUnk80195D0C.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/APlayerSchedule.h"
+#include "toshi/TUnk7F28DF4C.h"
 #include "game/TUnk80195D1C.h"
 #include "game/TUnk80195D48.h"
 #include "game/TUnk80195DB8.h"
@@ -194,8 +195,6 @@ extern TINT lbl_80195A04 __asm__("lbl_80195A04");
 extern TFLOAT lbl_80195A38 __asm__("lbl_80195A38");
 // The original's callers leave the argument of these virtuals in r4; their
 // code reads it, so they are written as functions that take it.
-TINT Unk7F0A5740Impl(APlayerEntity *a_pPlayer, TVector4 *a_pPlanes, TINT a_iCount) __asm__("fn_7F0A5740");
-TINT Unk7F28DF50(TVector4 *a_pPoint, TVector4 *a_pPlane) __asm__("ClassifyPlane__C12TUnk7F28DF4CRC6TPlane");
 void Unk7F0A2D5CImpl(APlayerEntity *a_pPlayer, TINT a_iUnk) __asm__("fn_7F0A2D5C");
 void Unk7F0A2DE0Impl(APlayerEntity *a_pPlayer, TINT a_iPlayer) __asm__("fn_7F0A2DE0");
 TINT Unk7F09D14CImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry) __asm__("fn_7F09D14C");
@@ -1977,13 +1976,13 @@ void APlayerEntity::Unk7F0A6F44(TINT a_iUnk)
 
 // Slot 21: tests the player's position against a_iCount planes (the original
 // reads r4 and r5, which its callers don't set).
-TINT Unk7F0A5740Impl(APlayerEntity *a_pPlayer, TVector4 *a_pPlanes, TINT a_iCount)
+// Slot 21: TFALSE when the player's box (its slot 29 position and slot 28
+// extents) is wholly behind one of the a_iCount planes.
+TBOOL APlayerEntity::Unk7F083358(const TVector4 *a_pPlanes, TINT a_iCount)
 {
-    TINT i = 0;
-    TVector4 vPosition = a_pPlayer->Unk7F0847A8();
-    TVector4 vExtent = *a_pPlayer->Unk7F084640();
-    for (; i < a_iCount; i++) {
-        if (Unk7F28DF50(&vPosition, a_pPlanes + i) == -1) {
+    TUnk7F28DF4C oBox(Unk7F0847A8().AsVector3(), Unk7F084640()->AsVector3());
+    for (TINT i = 0; i < a_iCount; i++) {
+        if (oBox.ClassifyPlane(*(const TPlane *)&a_pPlanes[i]) == -1) {
             return 0;
         }
     }

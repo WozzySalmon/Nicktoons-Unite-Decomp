@@ -11,6 +11,11 @@ struct TSphere;
 class TUnk7F28DF4C {
 public:
     TUnk7F28DF4C();
+    // The box around a centre (APlayerEntity's slot 21 builds one inline).
+    TUnk7F28DF4C(const TVector3 &a_rcCentre, const TVector3 &a_rcHalfExtents)
+        : m_oCentre(a_rcCentre), m_oHalfExtents(a_rcHalfExtents)
+    {
+    }
 
     // -1 when the box is wholly behind the plane, 1 when wholly in front,
     // 0 when it crosses it.
