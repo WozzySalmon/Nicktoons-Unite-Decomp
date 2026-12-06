@@ -23,6 +23,18 @@ class AEntityHash;
 // the links with the root/ref type that owns them.
 class AEntityHashCell {
 public:
+    // An empty list: the links point at the cell itself.
+    AEntityHashCell()
+    {
+        m_pNext = (AEntityHashRef *)this;
+        m_pPrev = (AEntityHashRef *)this;
+        m_iUnk0 = 0;
+        m_iCount = 0;
+    }
+    // Unlinks and deletes every ref still in the list (defined after
+    // AEntityHashRef).
+    inline ~AEntityHashCell();
+
     TINT m_iUnk0;              // 0x0 (unused in a root)
     AEntityHashRef *m_pNext;   // 0x4
     AEntityHashRef *m_pPrev;   // 0x8
@@ -33,9 +45,9 @@ public:
 // links at 4 and 8, the entity at 0xC and the entity's next link at 0x10.
 class AEntityHashRef {
 public:
-    AEntityHashRef() {}
     AEntityHashRef(AEntityHashRef *a_pNextRef, ANTWorldEntity *a_pEntity);
-    void Unk7F075E88(TINT a_iFlag);
+    // Empty and out of line: `delete` frees the ref with TFree.
+    ~AEntityHashRef();
 
     AEntityHashCell *m_pCell;   // 0x0
     AEntityHashRef *m_pNext;    // 0x4
@@ -44,9 +56,26 @@ public:
     AEntityHashRef *m_pNextRef; // 0x10
 };
 
-// The free-list allocator at AEntityHash+0x40: one real class with the ten
-// virtual functions of the vtable at 0x80053CB0, defined out of line in
-// src/game/AEntityHash.cpp.
+inline AEntityHashCell::~AEntityHashCell()
+{
+    while (m_pNext != (AEntityHashRef *)this) {
+        AEntityHashRef *pRef = m_pNext;
+        pRef->m_pCell = TNULL;
+        pRef->m_pPrev->m_pNext = pRef->m_pNext;
+        pRef->m_pNext->m_pPrev = pRef->m_pPrev;
+        pRef->m_pNext = pRef;
+        pRef->m_pPrev = pRef;
+        m_iCount--;
+        delete pRef;
+    }
+}
+
+// The free-list allocator interface: the nine virtual functions of the
+// vtable at 0x80053CB0 (the class has no data, so the vptr is at 0 in the
+// allocator below). It declares no destructor: the allocator's virtual
+// destructor (the vtable's last slot) is the only one, and destroying the
+// allocator stores only its own vtable. AAIBehaviour's pool calls the
+// free-list functions through this class too.
 class TUnk7F0760B4 {
 public:
     virtual void *Unk7F0760B4(TINT a_iUnk);
@@ -58,7 +87,6 @@ public:
     virtual TINT Unk7F076164();
     virtual TINT Unk7F07618C();
     virtual TBOOL Unk7F076194(const void *a_pIndex);
-    virtual ~TUnk7F0760B4();
 
     // Out of line here (fn_7F29A52C, fn_7F29A560, fn_7F29A584 and
     // fn_7F29A598 in other units).
@@ -68,11 +96,14 @@ public:
     void Unk7F29A598(void *a_pNode) __asm__("Push__12TUnk7F29A52CPv");
 };
 
-// The allocator's storage, at AEntityHash+0x40: the vptr comes from the base,
-// the free-list head is at +4, the refs from +0x10 and the extra list root
-// at +0x5010.
+// The allocator, at AEntityHash+0x40 (0x5010 bytes): the free-list head at
+// +4 and the refs' storage from +0x10. Its inline constructor hands the
+// storage to the free list (AEntityHash's constructor calls Init before it
+// builds its root cell).
 class TUnk7F075044 : public TUnk7F0760B4 {
 public:
+    TUnk7F075044() { Unk7F29A52C(m_aRefs, 0x400, sizeof(AEntityHashRef)); }
+
     void *Unk7F0760B4(TINT a_iUnk);
     TINT Unk7F0760D4();
     void Unk7F0760DC(AEntityHashRef *a_pRef);
@@ -82,12 +113,14 @@ public:
     TINT Unk7F076164();
     TINT Unk7F07618C();
     TBOOL Unk7F076194(const void *a_pIndex);
-    ~TUnk7F075044();
+    // Inline: AEntityHash's destructor only stores the vtable.
+    virtual ~TUnk7F075044() {}
 
     void *m_pUnk4;                     // 0x4
     TUINT8 m_aUnk8[8];                 // 0x8..0xF
-    AEntityHashRef m_aRefs[0x400];     // 0x10
-    AEntityHashCell m_Unk5050;         // 0x5010
+    // Raw storage: the refs are built with placement new when they are
+    // taken from the free list.
+    TUINT8 m_aRefs[0x400 * sizeof(AEntityHashRef)]; // 0x10
 };
 
 class AEntityHashCallback {
@@ -150,6 +183,7 @@ public:
     ANTEntityManager *m_pManager;     // 0x38
     TUINT32 m_uiUnk3C;            // 0x3C
     TUnk7F075044 m_oFreeList;     // 0x40
+    AEntityHashCell m_oRoot;      // 0x5050: the list of the entities outside the grid
     TFLOAT m_fMaxX;               // 0x5060
     TFLOAT m_fMaxY;               // 0x5064
     TINT m_iXDiv;                 // 0x5068

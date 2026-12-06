@@ -15227,3 +15227,28 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - IfDef walks m_aDefines with Begin()/End() iterators in the original (index
   -1 ends it); our iterator form scores the same as the index loop (44.5%):
   the original's Begin() stores the default (0, 0) inside each branch.
+- Define (not done): the original isn't OpenBarnyard's. It searches with an
+  inlined sorted find (binary search; on a match it scans forward while the
+  next element compares equal, sets a found flag through a pointer, and
+  returns a TArray Iterator) and inserts with an inlined counted insert
+  (count 1 in a local; grows to alloc + max(count, grow) through references,
+  zero-fills the new TPString8 buffer, copies [0, pos) then [pos, size) up by
+  count). Neither helper exists in include/toshi/TArray.h yet.
+
+## AEntityHash (constructor, destructors)
+
+- The root list cell at 0x5050 is an AEntityHash member (`m_oRoot`), declared
+  between the free-list allocator and the cells, not part of the allocator:
+  the original builds it after the allocator's Init call and destroys it after
+  the cells. The allocator's refs are raw storage (no constructor loop) handed
+  to Init by its inline constructor.
+- AEntityHashCell has an inline constructor (links to itself, counters 0) and
+  an inline destructor that unlinks and `delete`s every ref; fn_7F075E88 is
+  AEntityHashRef's empty out-of-line destructor (`delete` = flag 3, the
+  explicit `~AEntityHashRef()` in Unk7F0753E4 = flag 2).
+- TUnk7F0760B4 (the allocator interface, vptr at 0) declares no destructor;
+  TUnk7F075044's `virtual ~TUnk7F075044() {}` is inline. Both destructors and
+  the ref destructor verify.
+- The constructor (89.5%) is left with scheduling: the original stores the
+  body's zeros in source order and keeps one more register move in the cell
+  loop.

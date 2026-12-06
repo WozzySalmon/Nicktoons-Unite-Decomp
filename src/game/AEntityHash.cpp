@@ -11,25 +11,6 @@ TDEFINE_CLASS(AEntityHash, TObject, 0x10000, 16);
 
 AEntityHash::AEntityHash()
 {
-    m_oFreeList.Unk7F29A52C(&m_oFreeList.m_aRefs[0], 0x400, 0x14);
-
-    AEntityHashCell *pRoot = &m_oFreeList.m_Unk5050;
-    pRoot->m_pNext = (AEntityHashRef *)pRoot;
-    pRoot->m_pPrev = (AEntityHashRef *)pRoot;
-    pRoot->m_iUnk0 = 0;
-    pRoot->m_iCount = 0;
-
-    AEntityHashCell *pRow = &m_aCells[0][0];
-    for (TINT i = 63; i >= 0; i--, pRow += 64) {
-        AEntityHashCell *pCell = pRow;
-        for (TINT j = 0; j < 64; j++, pCell++) {
-            pCell->m_pNext = (AEntityHashRef *)pCell;
-            pCell->m_pPrev = (AEntityHashRef *)pCell;
-            pCell->m_iUnk0 = 0;
-            pCell->m_iCount = 0;
-        }
-    }
-
     m_iYDiv = 0;
     m_fYOffset = 0.0f;
     m_pManager = TNULL;
@@ -45,41 +26,7 @@ AEntityHash::AEntityHash()
 
 AEntityHash::~AEntityHash()
 {
-    
-
-    AEntityHashCell *pCell = &m_aCells[63][63] + 1;
-    AEntityHashCell *pFirst = &m_aCells[0][0];
-    while (pCell != pFirst) {
-        pCell--;
-        if (pCell->m_pNext != (AEntityHashRef *)pCell) {
-            do {
-                AEntityHashRef *pRef = (AEntityHashRef *)pCell->m_pNext;
-                pRef->m_pCell = TNULL;
-                pRef->m_pPrev->m_pNext = pRef->m_pNext;
-                pRef->m_pNext->m_pPrev = pRef->m_pPrev;
-                pRef->m_pNext = pRef;
-                pRef->m_pPrev = pRef;
-                pCell->m_iCount--;
-                if (pCell->m_iCount != 0)
-                    pRef->Unk7F075E88(3);
-            } while (pCell->m_pNext != (AEntityHashRef *)pCell);
-        }
-    }
-
-    if (m_oFreeList.m_Unk5050.m_pNext != (AEntityHashRef *)&m_oFreeList.m_Unk5050) {
-        do {
-            AEntityHashRef *pRef = (AEntityHashRef *)m_oFreeList.m_Unk5050.m_pNext;
-            pRef->m_pCell = TNULL;
-            pRef->m_pPrev->m_pNext = pRef->m_pNext;
-            pRef->m_pNext->m_pPrev = pRef->m_pPrev;
-            pRef->m_pNext = pRef;
-            pRef->m_pPrev = pRef;
-            m_oFreeList.m_Unk5050.m_iCount--;
-            if (m_oFreeList.m_Unk5050.m_iCount != 0)
-                pRef->Unk7F075E88(3);
-        } while (m_oFreeList.m_Unk5050.m_pNext != (AEntityHashRef *)&m_oFreeList.m_Unk5050);
-    }
-
+    // The cells', the root's and the free list's destructors do the work.
 }
 
 void AEntityHash::Unk7F0753E4(ANTWorldEntity *a_pEntity)
@@ -96,8 +43,8 @@ void AEntityHash::Unk7F0753E4(ANTWorldEntity *a_pEntity)
             pRef->m_pPrev = pRef;
             pCell->m_iCount--;
             pRef = pRef->m_pNextRef;
-            pCur->Unk7F075E88(2);
-            TUnk7F0760B4 &rFreeList = m_oFreeList;
+            pCur->~AEntityHashRef();
+            TUnk7F075044 &rFreeList = m_oFreeList;
             rFreeList.Unk7F0760DC(pCur);
         } while (pRef != TNULL);
     }
@@ -106,7 +53,7 @@ void AEntityHash::Unk7F0753E4(ANTWorldEntity *a_pEntity)
 
 AEntityHashRef *AEntityHash::Unk7F075498(ANTWorldEntity *a_pEntity, AEntityHashRef *a_pNextRef)
 {
-    TUnk7F0760B4 *pPool = &m_oFreeList;
+    TUnk7F075044 *pPool = &m_oFreeList;
     AEntityHashRef *pRef = static_cast<AEntityHashRef *>(pPool->Unk7F0760B4(0x14));
     if (pRef != TNULL)
         new (pRef) AEntityHashRef(a_pNextRef, a_pEntity);
@@ -256,7 +203,7 @@ AEntityHashResult *AEntityHash::Unk7F07596C(ANTWorldEntity *a_pEntity, TUINT32 *
     a_pEntity->m_uiUnk94 = ms_uiTimeStamp;
 
     AEntityHashRef *pFirst = a_pEntity->m_pHashRefs;
-    AEntityHashCell *pRoot = &m_oFreeList.m_Unk5050;
+    AEntityHashCell *pRoot = &m_oRoot;
     if (pFirst == TNULL || pFirst->m_pCell == pRoot) {
         Unk7F07583C(&vPos.AsVector3(), a_pCount, a_iUnk, a_iMax, a_pCallback, a_fRadius);
         return m_apResults;
@@ -302,7 +249,7 @@ AEntityHashResult *AEntityHash::Unk7F075B94(const void *a_pKey, TUINT32 *a_pCoun
         return m_apResults;
     }
 
-    AEntityHashCell *pRoot = &m_oFreeList.m_Unk5050;
+    AEntityHashCell *pRoot = &m_oRoot;
     AEntityHashRef *pNode = (AEntityHashRef *)pRoot->m_pNext;
     while (pNode != (AEntityHashRef *)pRoot) {
         ANTWorldEntity *pOther = pNode->m_pEntity;
@@ -351,11 +298,7 @@ AEntityHashRef::AEntityHashRef(AEntityHashRef *a_pNextRef, ANTWorldEntity *a_pEn
     m_pPrev = this;
 }
 
-void AEntityHashRef::Unk7F075E88(TINT a_iFlag)
-{
-    if (a_iFlag & 1)
-        TFree(this);
-}
+AEntityHashRef::~AEntityHashRef() {}
 
 TUINT32 AEntityHash::Unk7F075EB0()
 {
@@ -390,8 +333,6 @@ void AEntityHash::Unk7F075F0C(ANTEntityManager *a_pManager, TFLOAT a_fMinX, TFLO
         m_fYOffset = -a_fMinY;
 }
 
-TUnk7F075044::~TUnk7F075044() {}
-
 void *TUnk7F075044::Unk7F0760B4(TINT a_iUnk) { return Unk7F29A584(); }
 
 TINT TUnk7F075044::Unk7F0760D4() { return 0; }
@@ -417,7 +358,7 @@ TINT TUnk7F075044::Unk7F07618C() { return 0x5000; }
 
 TBOOL TUnk7F075044::Unk7F076194(const void *a_pIndex)
 {
-    return a_pIndex >= (const void *)&m_aRefs[0] && a_pIndex < (const void *)&m_Unk5050;
+    return a_pIndex >= (const void *)&m_aRefs[0] && a_pIndex < (const void *)&m_aRefs[sizeof(m_aRefs)];
 }
 
 TBOOL TUnk7F076068::Unk1(ANTWorldEntity *a_pEntity)

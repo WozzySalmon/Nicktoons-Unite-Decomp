@@ -54,6 +54,17 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   loop runs after those stores, the fields are a nested struct whose inline
   constructor does the work. Member initialisers or body assignments on flat
   fields address them from `this` and build the array first.
+- **Member arrays of a class with a destructor:** the outer loop that builds a
+  2-D member array ends with `cmpwi rN, -1; bne` when the element class has a
+  destructor as well as a constructor (with only a constructor it ends
+  `mr. rN, rM; bge`). The containing class's destructor then destroys the
+  array in GCC's own loop, starting with a null test on the array's address
+  (`addic. r0, rThis, off; beq`), and walks it backwards.
+- **An interface base that declares no destructor:** when the derived class
+  declares the only (inline) virtual destructor, the base's implicit
+  destructor is trivial: the derived destructor stores only its own vtable,
+  never calls a base destructor, and the destructor is the last vtable slot.
+  Declaring `virtual ~Base()` in the base adds a base-destructor call instead.
 - **Derived constructors and base vtable stores:** A derived constructor stores
   the base vtable, then its own. GCC eliminates the first store as dead unless
   a memory read occurs between them (e.g. a base constructor loading a float
