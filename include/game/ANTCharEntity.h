@@ -72,9 +72,8 @@ public:
     virtual TFLOAT Unk7F0803C0(); // slot 91: returns 1.5f
     virtual TINT Unk7F0803CC(); // slot 92: fn_7F0803CC returns the word at 0x164
     virtual TINT Unk7F07EB70(TINT); // slot 93: returns -1; ABob's maps 0x85/0x86 to 0x2B
-    // AWeaponPhaseShift passes 0 in r4 to slot 94 (fn_7F196EB4).
     virtual TINT Unk7F0803D4(); // slot 94: no caller sets r4
-    // fn_7F0803DC stores r4 at 0x174.
+    // fn_7F0803DC stores r4 at 0x174; AWeaponPhaseShift's update passes 0.
     virtual TBOOL Unk7F0803DC(TINT a_iState); // slot 95: returns 1
     virtual void Unk7F07CB10(TFLOAT a_fScale); // slot 96
     virtual TINT Unk7F08045C(); // slot 97: APropBreakable subtracts its result
