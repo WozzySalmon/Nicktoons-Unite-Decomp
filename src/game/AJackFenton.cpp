@@ -242,41 +242,48 @@ void AJackFenton::Unk7F080490(TINT a_iUnk)
 
 void AJackFenton::Unk7F07C2F0(TINT a_iUnk)
 {
-    ANTWorldEntity *pEntity = this;
-    ANTCharEntity *pChar = this;
-    if (a_iUnk == 0x5B) {
-        if (pChar->m_pAnimD0->Unk7F020E64(lbl_80196F84) == 0)
-            pChar->m_pAnimD0->PlayAnimation(lbl_80196F84);
+    switch (a_iUnk) {
+    case 0x5B:
+        if (m_pAnimD0->Unk7F020E64(lbl_80196F84) == 0)
+            m_pAnimD0->PlayAnimation(lbl_80196F84);
         m_iUnk400 = 0;
-    } else if (a_iUnk == 0x5C) {
-        if (pChar->m_pAnimD0->Unk7F020E64(lbl_80196F88) == 0)
-            pChar->m_pAnimD0->PlayAnimation(lbl_80196F88);
+        break;
+    case 0x5C:
+        if (m_pAnimD0->Unk7F020E64(lbl_80196F88) == 0)
+            m_pAnimD0->PlayAnimation(lbl_80196F88);
         m_iUnk400 = 0;
-    } else if (a_iUnk == 0x5D) {
-        if (pChar->m_pAnimD0->Unk7F020E64(lbl_80196F8C) == 0)
-            pChar->m_pAnimD0->PlayAnimation(lbl_80196F8C);
+        break;
+    case 0x5D:
+        if (m_pAnimD0->Unk7F020E64(lbl_80196F8C) == 0)
+            m_pAnimD0->PlayAnimation(lbl_80196F8C);
         m_iUnk400 = 0;
-    } else if (a_iUnk == 3 || a_iUnk == 0xB || a_iUnk == 0x81) {
+        break;
+    case 3:
+    case 0xB:
+    case 0x81: {
+        ANTCharEntity *pChar = this;
         if (pChar->m_pAnimD0->Unk7F020E64(lbl_801971D8) == 0) {
             pChar->m_pAnimD0->PlayAnimation(lbl_801971D8);
-            pChar->m_pAnimD0->Unk7F020F98(lbl_801971D8);
-            pEntity->Unk7F083C50();
+            Unk7F08462C(pChar->m_pAnimD0->Unk7F020F98(lbl_801971D8));
         }
-    } else {
+        break;
+    }
+    default:
         m_oComponents.m_pMotor->Unk41(0);
         AEnemy::Unk7F07C2F0(a_iUnk);
+        break;
     }
 }
 
 void AJackFenton::Unk7F07C86C(TFLOAT a_fDeltaTime)
 {
+    ANTCharEntity *pChar = this;
     AEnemy *pEnemy = this;
-    if (pEnemy->m_iUnk2B4 == 0) {
-        TINT iState = pEnemy->Unk7F084624();
-        if (iState == 1) {
+    if (pChar->GetUnk2B4() == 0) {
+        if (pEnemy->Unk7F084624() == 1) {
             if (pEnemy->m_pAnimD0->Unk7F020E64(lbl_80197274) == 0)
                 pEnemy->m_pAnimD0->PlayAnimation(lbl_80197274);
-        } else if (iState == 2) {
+        } else if (pEnemy->Unk7F084624() == 2) {
             if (pEnemy->m_pAnimD0->Unk7F020E64(lbl_80197270) == 0)
                 pEnemy->m_pAnimD0->PlayAnimation(lbl_80197270);
         }
@@ -318,8 +325,8 @@ void AJackFenton::Unk7F0BCCC0(TINT a_iUnk)
 void AJackFenton::Unk7F08461C(TINT a_iUnk)
 {
     AEnemy::Unk7F08461C(a_iUnk);
-    m_aGloves[0]->Unk7F05C010(a_iUnk);
-    m_aGloves[1]->Unk7F05C010(a_iUnk);
+    for (TINT i = 0; i < 2; i++)
+        m_aGloves[i]->Unk7F05C010(a_iUnk);
 }
 
 void AJackFenton::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)

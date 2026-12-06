@@ -15944,3 +15944,12 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     timer stores. The test is `End() == itFound` with Find in a named
     Iterator first. Unk7F160F98 takes two parameters (the caller leaves r6
     alone; the third was never read): renamed in symbols.txt.
+- `game/AJackFenton.cpp` (29/35 VERIFIED):
+  - Unk7F07C2F0 is a switch (0x5B, 0x5C, 0x5D, then 3/0xB/0x81, default).
+    The hit animation's length (`Unk7F020F98`'s float) goes to slot 26
+    (Unk7F08462C, which stores it at 0x90); we had called slot 22
+    (Unk7F083C50) and dropped the length. The 3/0xB/0x81 case reads the
+    animation through the ANTCharEntity base (`this + 0x10`).
+  - Unk7F07C86C reads 0x2B4 through the ANTCharEntity base and calls the
+    state getter (slot 24) again for the second test.
+  - Unk7F08461C loops over the two gloves.
