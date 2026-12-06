@@ -51,7 +51,7 @@ TBOOL Unk7F1B6FD8(ANTWorldEntity *a_pOwner, const TVector4 &a_rvPosition, ANTWor
     vDir = TVector4(vTarget.x - a_rvPosition.x, vTarget.y - a_rvPosition.y, vTarget.z - a_rvPosition.z, vTarget.w);
     TFLOAT fDistance = vDir.Magnitude();
     vDir.Divide(fDistance);
-    TUnk7F068444 *pHit;
+    TUnk7F068444 *pHit = TNULL;
     if (!(a_fRadius > 0.0f)) {
         pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(a_rvPosition, vDir, fDistance, a_pOwner->m_pUnk20, TNULL, 0,
                                                         -0xB1, 0x27);
