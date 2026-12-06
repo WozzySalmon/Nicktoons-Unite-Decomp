@@ -7,6 +7,7 @@
 #include "game/TUnk7F129738.h"
 #include "game/TUnk7F17BA28Vector.h"
 #include "toshi/T2DynamicVector.h"
+#include "toshi/TBitField.h"
 #include "game/TUnk8019599C.h"
 
 // A 0xC0-byte projectile named by the unit's "AProjectileDoodleBob" string.
@@ -38,8 +39,6 @@ public:
     void Unk7F17D768();
     void Unk7F17D9FC();
     void Unk7F17DA14(TFLOAT a_fDeltaTime);
-    // Inline: its out-of-line copy was removed by the original linker.
-    void SetFlagBit(TINT a_iIndex, TINT a_iBit) TSTRIPPED;
 
     AAnimatableObject *m_pAnim40; // 0x40
     TUnk7F022F6C *m_pAnim44; // 0x44
@@ -57,11 +56,11 @@ public:
     TVector4 m_vUnk90;       // 0x90
     TVector4 m_vUnkA0;       // 0xA0
     TFLOAT m_fUnkB0;         // 0xB0
-    TINT m_aiFlagsB4[2];     // 0xB4
+    TBitField<32> m_oFlagsB4; // 0xB4: bit 0 active, 1, 2, 3, 4, 5, 6
+    TINT m_iUnkB8;           // 0xB8
     TUINT8 m_aUnkBC[4];      // 0xBC
 };
 
-inline void AProjectileDoodleBob::SetFlagBit(TINT a_iIndex, TINT a_iBit) { m_aiFlagsB4[a_iIndex] |= a_iBit; }
 
 // GCC emits the class's inline functions after the static initialiser.
 inline void AProjectileDoodleBob::Unk11(void *a_pThrower) { m_pUnk50 = a_pThrower; }

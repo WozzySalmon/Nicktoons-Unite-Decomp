@@ -31,6 +31,16 @@ struct TUnk7F161D0 {
     // The word at the given index, as the original's flag setters and
     // getters access it.
     TUINT32 &WordAt(TINT a_iIndex) { return m_au[a_iIndex]; }
+    // Sets (a_eOn != 0) or clears the bits of a_uiMask in the first word. The
+    // clear indexes the array with a_eOn, which is how the original's code
+    // reads the word through a zero index register (`li r9, 0; lwzx`).
+    void SetFlag(TUINT32 a_uiMask, TUnk7F16810C a_eOn)
+    {
+        if (a_eOn)
+            m_au[0] |= a_uiMask;
+        else
+            m_au[a_eOn] &= ~a_uiMask;
+    }
     TUINT32 m_au[5];
 };
 
@@ -181,35 +191,14 @@ public:
 };
 
 
-inline void APropInteractable::Unk91(TUnk7F16810C a_eIdx)
-{
-    TUnk7F161D0 *pFlags = &m_oFlags1D0;
-    if (a_eIdx)
-        pFlags->m_au[0] |= 0x80;
-    else
-        pFlags->m_au[a_eIdx] &= ~0x80;
-}
-inline void APropInteractable::Unk92(TUnk7F16810C a_eIdx)
-{
-    TUnk7F161D0 *pFlags = &m_oFlags1D0;
-    if (a_eIdx)
-        pFlags->m_au[0] |= 0x100;
-    else
-        pFlags->m_au[a_eIdx] &= ~0x100;
-}
-inline void APropInteractable::Unk95(TUnk7F16810C a_eIdx)
-{
-    TUnk7F161D0 *pFlags = &m_oFlags1D0;
-    if (a_eIdx)
-        pFlags->m_au[0] |= 0x40;
-    else
-        pFlags->m_au[a_eIdx] &= ~0x40;
-}
+inline void APropInteractable::Unk91(TUnk7F16810C a_eOn) { m_oFlags1D0.SetFlag(0x80, a_eOn); }
+inline void APropInteractable::Unk92(TUnk7F16810C a_eOn) { m_oFlags1D0.SetFlag(0x100, a_eOn); }
+inline void APropInteractable::Unk95(TUnk7F16810C a_eOn) { m_oFlags1D0.SetFlag(0x40, a_eOn); }
 
 inline void APropInteractable::Unk87()
 {
-    TUnk7F16810C i = TUnk7F16810C_0;
-    m_oFlags1D0.WordAt(i) &= 0xFBFFFFFF;
+    TUnk7F16810C eOn = TUnk7F16810C_0;
+    m_oFlags1D0.SetFlag(0x04000000, eOn);
     m_iUnk184 = 0;
 }
 

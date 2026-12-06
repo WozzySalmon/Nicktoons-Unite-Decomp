@@ -41,26 +41,16 @@ extern T2GlobalAllocator lbl_80197624;
 TDEFINE_CLASS(AProjectileDoodleBob, TObject, 0x10000, 16);
 
 AProjectileDoodleBob::AProjectileDoodleBob()
-    : AProjectile(0x12)
+    : AProjectile(0x12), m_pUnk50(TNULL), m_vUnk60(TVector4::VEC_ZERO), m_vUnk70(TVector4::VEC_ZERO),
+      m_fUnk80(0.0f), m_iUnk84(0), m_pUnk88(TNULL), m_vUnk90(TVector4::VEC_ZERO),
+      m_vUnkA0(TVector4::VEC_ZERO), m_fUnkB0(0.0f)
 {
-    m_pUnk50 = TNULL;
-    m_vUnk60 = TVector4::VEC_ZERO;
-    m_vUnk70 = TVector4::VEC_ZERO;
-    m_pUnk88 = TNULL;
-    m_fUnk80 = 0.0f;
-    m_iUnk84 = 0;
-    m_vUnk90 = TVector4::VEC_ZERO;
-    m_vUnkA0 = TVector4::VEC_ZERO;
-    m_fUnkB0 = 0.0f;
-    m_aiFlagsB4[0] = 0;
+    m_oFlagsB4.Clear();
 
     TUnk80195678 *pTable = TUnk80195678::ms_pSingleton;
     void *pFound = pTable->Unk7F021938(&lbl_80196E88);
     if (!pFound) {
-        const TString8 *pString = &TPString8::ms_sEmpty;
-        if (lbl_80196E88.m_pPtr)
-            pString = &lbl_80196E88.m_pPtr->m_oString;
-        m_pAnim40 = (AAnimatableObject *)pTable->Unk7F021524(pString->m_pBuffer, 0, 0);
+        m_pAnim40 = (AAnimatableObject *)pTable->Unk7F021524(lbl_80196E88.GetString(), 0, 0);
     } else {
         m_pAnim40 = (AAnimatableObject *)pTable->Unk7F02149C(pFound, 0, 0);
     }
@@ -160,10 +150,7 @@ void AProjectileDoodleBob::Unk7F17CFA4()
     m_pUnk88->m_pOwner = this;
     m_pUnk88->Unk7F12A244(m_vUnk90);
     m_pUnk88->Unk7F129C84();
-    TBOOL bFlag = TTRUE;
-    if (!(m_aiFlagsB4[0] & 0x20))
-        bFlag = TFALSE;
-    m_pUnk88->Unk7F12AA50(bFlag);
+    m_pUnk88->Unk7F12AA50(m_oFlagsB4.IsSet(5));
 }
 
 void AProjectileDoodleBob::Unk7F17D00C(TVector4 &a_rVelocity, const TVector4 &a_rcTarget)
@@ -249,7 +236,7 @@ ANTWorldEntity *AProjectileDoodleBob::Unk7F17D584(T2DynamicVector<ANTWorldEntity
 
 void AProjectileDoodleBob::Unk7F17D768()
 {
-    m_aiFlagsB4[0] |= 1;
+    m_oFlagsB4.Set(0, TTRUE);
     TUnk8019599CEntry *pInner = TUnk8019599C::ms_pSingleton->m_pUnk08;
     m_fUnk54 = pInner->m_fUnk28;
     m_pAnim40->PlayAnimation(lbl_80197144);
@@ -277,7 +264,7 @@ void AProjectileDoodleBob::Unk7F17D768()
 
 void AProjectileDoodleBob::Unk7F17D9FC()
 {
-    SetFlagBit(0, 0x10);
+    m_oFlagsB4.Set(4, TTRUE);
 }
 
 void AProjectileDoodleBob::Unk7F17DA14(TFLOAT a_fDeltaTime)
@@ -290,25 +277,27 @@ void AProjectileDoodleBob::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
 {
     m_vUnk70 = a_rUnk10;
     m_vUnk60 = a_rUnk20;
-    m_aiFlagsB4[0] &= ~0x2;
+    m_oFlagsB4.Set(1, TFALSE);
     {
         TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
         oModel->Unk7F05C010(1);
     }
     m_pAnim40->PlayAnimation(lbl_8019709C);
+    m_iUnk84 = 1;
     m_vUnk10 = a_rUnk10;
     m_vUnk20 = a_rUnk20;
-    m_iUnk84 = 1;
     m_iUnk30 = 1;
     Unk7F16C540();
-    Unk7F17D104(m_vUnkA0, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk3C);
-    m_aiFlagsB4[0] &= ~(0x8 | 0x70);
+    m_oFlagsB4.Set(3, Unk7F17D104(m_vUnkA0, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk3C));
+    m_oFlagsB4.Set(4, TFALSE);
+    m_oFlagsB4.Set(5, TFALSE);
+    m_oFlagsB4.Set(6, TFALSE);
 }
 
 void AProjectileDoodleBob::Unk06()
 {
-    m_aiFlagsB4[0] &= ~0x1;
-    m_aiFlagsB4[0] &= ~0x4;
+    m_oFlagsB4.Set(0, TFALSE);
+    m_oFlagsB4.Set(2, TFALSE);
     {
         TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
         oModel->Unk7F05C010(0);
@@ -325,14 +314,14 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
         return;
 
     TUnk8019599CEntry *pInner = TUnk8019599C::ms_pSingleton->m_pUnk08;
-    if (m_aiFlagsB4[0] & 0x1) {
+    if (m_oFlagsB4.IsSet(0)) {
         Unk7F16C540();
         if (m_pUnk88 == TNULL) {
             m_fUnk54 -= a_fDeltaTime;
             if (!(m_fUnk54 > 0.0f)) {
-                if (!(m_aiFlagsB4[0] & 0x4)) {
+                if (!m_oFlagsB4.IsSet(2)) {
                     Unk7F17CFA4();
-                    m_aiFlagsB4[0] |= 0x4;
+                    m_oFlagsB4.Set(2, TTRUE);
                 }
             }
         }
@@ -341,9 +330,9 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
             Unk7F17C86C();
         }
         if (m_pUnk88) {
-            if (m_aiFlagsB4[0] & 0x10) {
+            if (m_oFlagsB4.IsSet(4)) {
                 m_pUnk88->m_iUnk78 = 1;
-                m_aiFlagsB4[0] &= ~0x10;
+                m_oFlagsB4.Set(4, TFALSE);
             }
             if (m_pUnk88->m_iUnk6C == 1) {
                 Unk06();
@@ -354,7 +343,7 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
         }
     } else {
         TVector4 *pVelocity = &m_vUnk20;
-        if (m_aiFlagsB4[0] & 0x40) {
+        if (m_oFlagsB4.IsSet(6)) {
             Unk7F17DA14(a_fDeltaTime);
         } else {
             Unk7F17CF94(m_vUnk20, pInner->m_fUnk2C, a_fDeltaTime);
@@ -366,11 +355,11 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
             if (!(m_fUnkB0 > 0.2f)) {
                 m_fUnkB0 = 0.0f;
                 if (Unk7F17D104(m_vUnkA0, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk3C))
-                    m_aiFlagsB4[0] |= 0x8;
+                    m_oFlagsB4.Set(3, TTRUE);
                 else
-                    m_aiFlagsB4[0] &= ~0x8;
+                    m_oFlagsB4.Set(3, TFALSE);
             }
-            if ((m_aiFlagsB4[0] & 0x8) && !(m_vUnk20.y <= -TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk98))
+            if (m_oFlagsB4.IsSet(3) && !(m_vUnk20.y <= -TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk98))
                 Unk7F17D00C(m_vUnk20, m_vUnkA0);
         }
 
@@ -414,8 +403,8 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
             TUnk7F17BA28HitNode *pHit = oList.m_pUnk0;
             if (pHit->m_iUnk3C == 0 ||
                 !pHit->m_pObj34->GetClass()->IsA(&APropSwitchPressure::ms_oClass)) {
-                if (m_aiFlagsB4[0] & 0x40) {
-                    m_aiFlagsB4[0] &= ~0x40;
+                if (m_oFlagsB4.IsSet(6)) {
+                    m_oFlagsB4.Set(6, TFALSE);
                     Unk7F17D768();
                 }
                 m_vUnk20.x = -m_vUnk20.x;
@@ -430,7 +419,7 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
                 m_vUnk20.z = 0.0f;
                 m_vUnk20.x = 0.0f;
                 Unk7F17CC1C(m_vUnk20, vRotated, pInner->m_fUnk40, a_fDeltaTime);
-                m_aiFlagsB4[0] |= 0x40;
+                m_oFlagsB4.Set(6, TTRUE);
                 return;
             }
             if (!pHit->m_pObj34->GetClass()->IsA(&ANTCharEntity::ms_oClass))

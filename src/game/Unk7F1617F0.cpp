@@ -175,9 +175,9 @@ void APropInteractable::Unk7F163144()
     Unk7F08461C(1);
     Unk7F084118(m_vUnk190);
     TUnk7F1FE320::ms_pSingleton->Unk7F1FE384(this);
-    TUnk7F16810C i = TUnk7F16810C_0;
+    TUnk7F16810C eOn = TUnk7F16810C_0;
     m_iUnk1A0 = 0;
-    m_oFlags1D0.WordAt(i) &= 0xDFFFFFFF;
+    m_oFlags1D0.SetFlag(0x20000000, eOn);
     Unk84(0);
     m_iUnk1B6 = m_iUnk1B4;
 }

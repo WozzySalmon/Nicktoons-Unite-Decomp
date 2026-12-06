@@ -15712,3 +15712,18 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   DoodleBob only pushes entities passing `IsA(APropSwitchPressure)`, so
   `T2DynamicVector<APropSwitchPressure *>` is the first thing to test, but nothing
   yet proves it; the Find name at 0x7F139C3C is wrong either way.
+
+### AProjectileDoodleBob flags are a TBitField<32> (four functions matched)
+- The word at 0xB4 is `TBitField<32> m_oFlagsB4` (0xB8 is a separate word): its
+  `Set(n, b)` explains the zero-index `lwzx/stwx` accesses. Unk06, Unk05,
+  Unk7F17CFA4 and Unk7F17D9FC now match.
+- Unk05 passes Unk7F17D104's result straight to `Set(3, ...)` (set: `ori` on the word;
+  clear: `lwzx` indexed by the zero result), then clears bits 4-6 (one `rlwinm`).
+- The constructor sets the fields before 0xB4 in its initializer list (the flags'
+  own constructor loop comes after them), then calls `m_oFlagsB4.Clear()`. Still 2
+  off: in the body's loop the original loads the stored zero before the counter.
+
+### APropInteractable flag setters (Unk87 and Unk7F163144 matched)
+- `TUnk7F161D0::SetFlag(mask, TUnk7F16810C)` is the shared helper behind Unk91/92/95:
+  set in word 0, clear through `m_au[a_eOn]`. Unk87 and Unk7F163144 pass a local
+  `TUnk7F16810C eOn = TUnk7F16810C_0` (a literal folds the index away).
