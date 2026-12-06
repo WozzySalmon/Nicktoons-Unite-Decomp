@@ -100,6 +100,8 @@ public:
     TUnk7F1D9754();
     virtual ~TUnk7F1D9754();
     void Unk7F1D9818(TINT a_iKey);
+    // Unk7F1D9898 with row 2 (AGorillaBehaviour passes its owner).
+    void Unk7F1D9870(TINT a_iKey);
     void Unk7F1D9898(TINT a_iKey, TINT a_iRow, TINT a_bUnk);
     void Unk7F1D9B38(TFLOAT a_fDeltaTime);
     void Unk7F1D9C68();

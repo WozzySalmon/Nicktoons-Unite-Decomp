@@ -118,6 +118,11 @@ void TUnk7F1D9754::Unk7F1D9818(TINT a_iKey)
     }
 }
 
+void TUnk7F1D9754::Unk7F1D9870(TINT a_iKey)
+{
+    Unk7F1D9898(a_iKey, 2, 0);
+}
+
 void TUnk7F1D9754::Unk7F1D9C68()
 {
     for (TINT i = 0; i < 6; i++)
