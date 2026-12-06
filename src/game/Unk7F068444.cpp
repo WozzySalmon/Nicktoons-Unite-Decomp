@@ -78,7 +78,7 @@ TUnk7F068444::~TUnk7F068444() {}
 // as the normal output.
 TINT TUnk7F068444::Unk7F068608(const TVector4 &a_rEnd, void *a_pUnk, const TVector4 &a_rDirection,
                                const TFLOAT *a_pDistance, const TVector4 &a_rVelocity, TFLOAT a_fUnk,
-                               TVector4 *a_pOut, TINT a_iUnk, TINT a_iStack)
+                               TINT *a_piOut, TINT a_iUnk, TINT a_iStack)
 {
     TINT iResult;
     if (m_pList == TNULL) {
@@ -86,7 +86,7 @@ TINT TUnk7F068444::Unk7F068608(const TVector4 &a_rEnd, void *a_pUnk, const TVect
                                          *(TFLOAT *)a_pDistance, lbl_8004FE64[0], (TVector4 *)&a_rVelocity);
     } else {
         iResult = m_pList->Unk7F068068((TINT)&a_rEnd, (TINT)a_pUnk, (TINT)&a_rDirection, (TINT)a_pDistance,
-                                       (TINT)&a_rVelocity, a_fUnk, (TINT)a_pOut, a_iUnk, a_iStack);
+                                       (TINT)&a_rVelocity, a_fUnk, (TINT)a_piOut, a_iUnk, a_iStack);
     }
     return iResult;
 }

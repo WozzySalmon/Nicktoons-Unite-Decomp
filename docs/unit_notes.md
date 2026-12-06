@@ -16187,3 +16187,8 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - `InitialiseClass` verifies. The see-saw table's last task is {4, 0.0} (the old code had 8.0). The one-task shield and chained-struggle tables are external objects in `.sdata2` (`s_aAPlayerScheduleChainedStruggleTasks` at 0x80197D4C, `s_aAPlayerScheduleShieldTasks` at 0x80197D54). They are declared without a size before `InitialiseClass` and defined after `GetClass`, so the code reaches them with `lis`/`addi` and `GetClass` stays the first global (it names `_GLOBAL_.I/.D`). `lbl_801279D8` is `g_oAPlayerScheduleDefinitions`.
 - `Unk7F1C0C58` is a switch whose 0x12/0x13 cases are empty. The 0x14/0x15 body comes first in the source, then 6, then 0x17.
 - `Unk7F0B4634` wraps its body in `if (Unk7F1C168C(0x71)) { ... return bResult; } return 0;`. `Unk7F0B2C40` builds its result in a local that starts at 0.
+
+### APickup2 (partial)
+
+- `Unk7F142384` (slot 77, the reset) verifies. Its eight constant stores come out of the scheduler as [last, first, seventh, second to sixth] of the source order. The source therefore lists 0x16C, 0x130, 0x134, 0x150, 0x158, 0x164, 0x170, 0x168.
+- `Unk7F082B5C`: state 4 ends with slot 77 (the reset), not slot 75. The homing step builds the direction straight from the target's slot 29 result. It uses the velocity `dir * m_fUnk168` both for the step and for the collision query. The query's seventh argument is an `int` out-value (`fn_7F068608`'s parameter is now `TINT *`, as `Unk7F062D44` already passed). The move calls `APickup2::Unk7F084118` directly (the original's `bl`, not slot 14). Still 193 vs 194: the original's frame is 16 bytes larger (a separate slot for the new position).

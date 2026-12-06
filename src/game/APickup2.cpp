@@ -65,14 +65,14 @@ APickup2::~APickup2()
 void APickup2::Unk7F142384()
 {
     m_vUnk120 = TVector4::VEC_ZERO;
-    m_fUnk168 = 0.0f;
     m_iUnk16C = 4;
-    m_iUnk134 = 0;
     m_iUnk130 = 0;
+    m_iUnk134 = 0;
+    m_fUnk150 = 0.0f;
     m_iUnk158 = 0;
     m_pUnk164 = TNULL;
     m_pUnk170 = TNULL;
-    m_fUnk150 = 0.0f;
+    m_fUnk168 = 0.0f;
 }
 
 void APickup2::Unk7F1423E4()
@@ -116,7 +116,7 @@ void APickup2::Unk7F082B5C(TFLOAT a_fDeltaTime)
             return;
         Unk7F08461C(1);
         m_iUnk130 = 0;
-        Unk7F142F50();
+        Unk7F142384();
         return;
     default:
         if (m_pUnk164 == TNULL) {
@@ -129,26 +129,20 @@ void APickup2::Unk7F082B5C(TFLOAT a_fDeltaTime)
             return;
         }
         {
-            TVector4 *pTranslation = &m_vTranslation;
-            TVector4 vDir = m_pUnk164->Unk7F0847A8() - *pTranslation;
+            // Homes in on the player at a speed that grows each frame.
+            TVector4 vDir = m_pUnk164->Unk7F0847A8() - m_vTranslation;
             vDir.Normalise();
-            TVector4 vScaled = vDir * m_fUnk168;
-            TVector4 vStep = vScaled * a_fDeltaTime;
-            TFLOAT fDistance = vStep.Magnitude();
-            TVector4 vOwn = Unk7F0847A8();
-            TVector4 *pBox = Unk7F084640();
-            TVector4 vHit;
-            if (m_pUnk164->m_pUnk20->Unk7F068608(
-                    vOwn, pBox, vDir, &fDistance, vScaled, 0.0f, &vHit, 0x27,
-                    0) != 0) {
+            TVector4 vVelocity = vDir * m_fUnk168;
+            TVector4 vMove = vVelocity * a_fDeltaTime;
+            TFLOAT fDistance = vMove.Magnitude();
+            TINT iHit;
+            if (m_pUnk164->m_pUnk20->Unk7F068608(Unk7F0847A8(), Unk7F084640(), vDir, &fDistance,
+                                                 vVelocity, 0.0f, &iHit, 0x27, 0) != 0) {
                 Unk7F1427D0();
                 return;
             }
-            TVector4 vNew;
-            vNew.x = pTranslation->x + vStep.x;
-            vNew.y = pTranslation->y + vStep.y;
-            vNew.z = pTranslation->z + vStep.z;
-            Unk7F084118(vNew);
+            TVector4 vNew = m_vTranslation + vMove;
+            APickup2::Unk7F084118(vNew);
             m_fUnk168 += TUnk8019599C::ms_pSingleton->m_pUnk2C->m_fUnk00 * a_fDeltaTime;
         }
         return;

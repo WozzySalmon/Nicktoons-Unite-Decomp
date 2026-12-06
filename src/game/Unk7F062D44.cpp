@@ -598,7 +598,7 @@ void *TUnk801958E8::Unk7F063110(const TVector4 &a_rStart, const TVector4 &a_rvFi
                 continue;
             *a_pfDelta = fBest;
             if (pObject->Unk7F068608(a_rStart, (void *)&a_rvFilter, a_rvDirection, a_pfDelta, *a_pvOut,
-                                     a_fDistance, (TVector4 *)a_piOut, a_iUnk, (TINT)pFilter)) {
+                                     a_fDistance, a_piOut, a_iUnk, (TINT)pFilter)) {
                 TBOOL bMask = (pObject->m_iUnk38 & a_iMask) != 0;
                 if (bMask) {
                     if (*a_pfDelta >= fBest)
@@ -629,7 +629,7 @@ void *TUnk801958E8::Unk7F063110(const TVector4 &a_rStart, const TVector4 &a_rvFi
                 continue;
             *a_pfDelta = fBest;
             if (pObject->Unk7F068608(a_rStart, (void *)&a_rvFilter, a_rvDirection, a_pfDelta, *a_pvOut,
-                                     a_fDistance, (TVector4 *)a_piOut, a_iUnk, (TINT)pFilter)) {
+                                     a_fDistance, a_piOut, a_iUnk, (TINT)pFilter)) {
                 TBOOL bMask = (pObject->m_iUnk38 & a_iMask) != 0;
                 if (bMask) {
                     if (*a_pfDelta >= fBest)

@@ -44,7 +44,7 @@ public:
     TINT Unk7F068608(const TVector4 &a_rEnd, void *a_pUnk,
                      const TVector4 &a_rDirection, const TFLOAT *a_pDistance,
                      const TVector4 &a_rVelocity, TFLOAT a_fUnk,
-                     TVector4 *a_pOut, TINT a_iUnk, TINT a_iStack) __asm__("fn_7F068608");
+                     TINT *a_piOut, TINT a_iUnk, TINT a_iStack) __asm__("fn_7F068608");
     // The ray against the box (or the list's meshes): the first three are
     // the ray and its distance; r7 and r8 of the list's search pass through.
     TBOOL Unk7F068684(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance,
