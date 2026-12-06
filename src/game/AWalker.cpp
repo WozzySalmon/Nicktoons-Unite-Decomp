@@ -398,27 +398,21 @@ void AWalker::Unk7F0797A4()
 
 void AWalker::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
 {
-    (void)a_pUnk;
-    (void)a_pOut;
-
     switch (m_iStateAC8) {
-    case 1:
+    case 2:
     case 4:
     case 5:
-        if (m_iUnkA54 != 1 && m_iUnkA6C < g_pUnk80195B1C->m_pUnkC->m_iUnk04) {
-            if (Unk7F0776EC(a_iState) != 0 && a_iState != 4 && a_iState != 5) {
-                TINT iShield = 1;
-                if (static_cast<ANTCharEntity *>(this)->Unk7F084624() == 0x56)
-                    iShield = 0;
-                if (iShield != 0) {
-                    if (m_oShield890.m_iUnk150 != 0)
-                        m_oShield890.Unk7F1F7BE0();
-                }
-                m_oUnkAD0.Unk7F1E3988();
-                AEnemyBoss::Unk7F084650(a_pUnk, a_iState, a_pOut);
-            }
+        return;
+    case 1:
+        if (m_iUnkA54 == 1 || m_iUnkA6C >= g_pUnk80195B1C->m_pUnkC->m_iUnk00)
+            return;
+    default:
+        if (Unk7F0776EC(a_iState) != 0 && a_iState != 4 && a_iState != 5) {
+            if (Unk7F084624() != 0x56 && m_oShield890.IsActive())
+                m_oShield890.Unk7F1F7BE0();
+            m_oUnkAD0.Unk7F1E3988();
+            AEnemyBoss::Unk7F084650(a_pUnk, a_iState, a_pOut);
         }
-        break;
     }
 }
 
@@ -500,38 +494,31 @@ void AWalker::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 
 void AWalker::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
-    (void)a_pEntry;
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pBreakpoint);
-
-    if (pChar->m_oComponents.m_pUnk14->m_iUnk10 == 1)
+    if (m_oComponents.m_pUnk14->m_iUnk10 == 1)
         return;
-
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     const void *iId = pFrame->m_strName.m_pPtr;
     if (iId == lbl_801972D4.m_pPtr) {
-            pChar->m_oComponents.m_pMotor->m_iUnk24 = lbl_80197CF8 & 0xFFFFFFEF;
+        pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
         pChar->m_iUnk24 = lbl_80197CFC | 2;
         m_aFlagsAB8[m_iUnkA74] = 1;
         Unk7F0F4DA8();
-        return;
-    }
-    if (iId == lbl_801972E4.m_pPtr) {
+    } else if (iId == lbl_801972E4.m_pPtr) {
         m_iUnkA54 = 0;
-        return;
-    }
-    if (iId == lbl_801972E8.m_pPtr) {
-        m_iUnkA54 = 0;
+    } else if (iId == lbl_801972E8.m_pPtr) {
         m_iUnkA6C = 0;
+        m_iUnkA54 = 0;
         if (m_iStateAC8 == 5 && m_aFlagsAB8[0] != 0 && m_aFlagsAB8[1] != 0 &&
             m_aFlagsAB8[2] != 0 && m_aFlagsAB8[3] != 0)
             Unk7F0F370C(6);
     } else if (iId == lbl_80197160.m_pPtr) {
-        pChar->m_oComponents.m_pMotor->m_iUnk24 = 0;
+        pChar->m_pUnk20->m_iUnk38 = 0;
         pChar->m_iUnk24 = 0x40;
-        pChar->Unk7F07F678(0);
-        pChar->Unk7F07BB8C(TNULL, TNULL);
+        Unk7F07F678(0);
+        Unk7F08461C(0);
     } else {
-        AEnemy::Unk7F07BB8C(TNULL, TNULL);
+        AEnemy::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
     }
 }
 
@@ -728,17 +715,9 @@ void AWalker::Unk7F084690()
 void AWalker::Unk7F0BCCC0(TINT a_iUnk)
 {
     AEnemyBoss::Unk7F0BCCC0(a_iUnk);
-    T2GenericSList::Node *pNode = static_cast<ANTCharEntity *>(this)->m_oComponentList.m_oRoot.Next();
-    T2GenericSList::Node *pEnd = &static_cast<ANTCharEntity *>(this)->m_oComponentList.m_oRoot;
-    AWalkerSchedule *pSchedule = TNULL;
-    while (pNode != pEnd) {
-        pSchedule = static_cast<AWalkerSchedule *>(static_cast<ANTEntityComponent *>(pNode));
-        if (pSchedule->GetClass()->IsA(&AWalkerSchedule::ms_oClass))
-            break;
-        pNode = pNode->Next();
-    }
-    pSchedule->Unk7F1C1548(1);
-    Unk7F0F370C(1);
+    FindComponent<AWalkerSchedule>()->Unk7F1C1548(1);
+    if (a_iUnk != 0)
+        Unk7F0F370C(1);
 }
 
 void AWalker::Unk7F0F53E4()
@@ -780,17 +759,16 @@ void AWalker::Unk7F0F5684()
     TString8 sName;
     for (TINT i = 0; i < 4; i++) {
         sName.Format("Summon_0%d", i + 1);
-        TPString8 sPooled = TPString8::Create(TUnk80196050::GetTPString8Pool(), sName, TNULL);
-        m_aTargetsA98[i] = ANTWorldEntity::Unk7F0835F0(sPooled);
+        ANTWorldEntity *pTarget = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), sName, TNULL));
+        m_aTargetsA98[i] = pTarget;
     }
     for (TINT i = 0; i < 4; i++) {
         sName.Format("Bossnewpoint_s0%d", i + 1);
-        TPString8 sPooled = TPString8::Create(TUnk80196050::GetTPString8Pool(), sName, TNULL);
-        m_aPointsAA8[i] = ANTWorldEntity::Unk7F0835F0(sPooled);
+        ANTWorldEntity *pPoint = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), sName, TNULL));
+        m_aPointsAA8[i] = pPoint;
         m_aFlagsAB8[i] = 0;
     }
-    TPString8 sPooled = TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Bossroof_s05"), TNULL);
-    m_pTargetA94 = ANTWorldEntity::Unk7F0835F0(sPooled);
+    m_pTargetA94 = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Bossroof_s05"), TNULL));
 }
 
 void AWalker::Unk7F083414(void *a_pUnk, TINT a_iCount)
@@ -812,20 +790,14 @@ void AWalker::Unk7F084708()
     if (!m_oShield890.IsActive())
         return;
 
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     TMatrix44 mTransform;
-    {
-        TRef<AModelInstance> oModel(GetModel(pChar));
-        oModel->Unk7F05C25C(m_iBoneA64, mTransform);
-    }
-    TVector4 vFace = pChar->Unk7F084050();
-    vFace.Multiply(vFace, 0.4f);
-    vFace.y -= 0.5f;
-    TVector4 vLookAt;
-    TMatrix44::TransformVector(vLookAt, mTransform, vFace);
-    TMatrix44 mBasis;
-    mBasis.Unk7F2933F8(pChar->Unk7F084050(), TVector4::VEC_NEGY);
-    m_oShield890.Unk7F083FF4(mBasis);
+    GetModel(static_cast<ANTCharEntity *>(this))->Unk7F05C25C(m_iBoneA64, mTransform);
+    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+    TVector4 vOffset = pChar->Unk7F084050() * 0.4f;
+    vOffset.y -= 0.5f;
+    TMatrix44::TransformVector(mTransform.GetTranslation(), mTransform, vOffset);
+    mTransform.Unk7F2933F8(pChar->Unk7F084050(), TVector4::VEC_NEGY);
+    m_oShield890.Unk7F083FF4(mTransform);
 }
 
 static void Unk7F5A44(void *a_pArg)
@@ -835,32 +807,34 @@ static void Unk7F5A44(void *a_pArg)
     pBoss->Unk7F084708();
 }
 
+// The base class's sequence-animation step without its return to the idle
+// animation.
 TBOOL AWalker::Unk7F085EEC(void *a_pUnk)
 {
-    TUnk7F0F5A7C *pEvent = static_cast<TUnk7F0F5A7C *>(a_pUnk);
-    AAnimatableObject *pAnim = static_cast<ANTCharEntity *>(this)->m_pAnimD0;
-    TPString8 sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), pEvent->m_szName, TNULL);
-    if (pAnim->Unk7F020E64(sName) == 0)
-        return TFALSE;
-
-    TUnk7F0247A4 *pSet = &pAnim->m_oUnk18;
-    TUnk7F02496C *pPlaying = pSet->Unk7F024B3C(pSet->m_llAnimRefs, sName);
-    if (pPlaying == TNULL)
-        pPlaying = pSet->Unk7F024B3C(pSet->m_llOverlayAnimRefs, sName);
-    TFLOAT fRemaining = pPlaying->Unk7F024674() - pPlaying->Unk7F02470C();
-    if (fRemaining <= 0.10000000149011612f) {
-        if (m_iUnkA50 > 0) {
-            if (--m_iUnkA50 > 0) {
-                pPlaying->Unk7F024680(0.0f);
-                return TTRUE;
+    const ASSeq::AnimationInstruction *pAnim = (const ASSeq::AnimationInstruction *)a_pUnk;
+    TBOOL bDone = TFALSE;
+    TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), pAnim->m_szName);
+    if (m_pAnimD0->Unk7F020E64(strName)) {
+        TUnk7F02496C *pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(strName);
+        TFLOAT fEnd = pRef->Unk7F024674();
+        if (!(pRef->Unk7F02470C() <= fEnd - 0.1f)) {
+            if (m_iUnkF4 > 0) {
+                if (--m_iUnkF4 > 0)
+                    pRef->Unk7F024680(0.0f);
+                else
+                    bDone = TTRUE;
+            } else {
+                if (m_iUnkF0 == 0)
+                    m_pAnimD0->Unk7F020DF4(pRef->m_pNamedAnimation->m_oName);
+                bDone = TTRUE;
             }
-        } else if (m_iUnkA54 == 0) {
-            pAnim->Unk7F020DF4(pPlaying->m_pNamedAnimation->m_oName);
         }
-        return TTRUE;
+    } else {
+        bDone = TTRUE;
     }
-    m_iUnkA90 = 0;
-    return TFALSE;
+    if (bDone)
+        m_iUnk30 = 0;
+    return bDone;
 }
 
 void AWalker::Unk7F0BFB04(TINT a_iUnk)

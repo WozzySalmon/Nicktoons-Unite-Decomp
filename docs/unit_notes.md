@@ -16122,3 +16122,12 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 ### AProjectileWaterSpray: hit callback matches, update follows the original
 - The search callback (`TUnk8008C780Obj`) holds the spray projectile (`m_pUnk04`, now `AProjectile *`, set by a constructor in the update): the old code never set it. A trigger or water hit gets the hit entity's slot 32 (`Unk7F0836B8`) with the projectile's `TObject` part (null-tested pointer conversion) and three nulls; the old code called slot 31 with a vector. Verified.
 - `Unk03` follows the original (297 vs 299, register choice and the 4-float copy loop's pointer): the spray's y velocity (0x24, not w at 0x2C) grows by 3.92 per second; the particle's direction is the normalised velocity with w 1 plus `m_vUnk50`; a surface hit with |normal·down| >= 0.75 spawns the 0.5 effect at the hit point, otherwise the splash effect plays facing back along the spray; a hit entity gets slot 33 with id 0x22.
+
+### AWalker: six more functions match
+- `Unk7F07BB8C` (breakpoint handler) verifies: the frame name comes from the entry (`a_pEntry`), the first two events set the collision object's flags (`m_pUnk20->m_iUnk38`, the old code wrote the motor's 0x24), the last calls slot 18 (`Unk7F08461C(0)`, not slot 140), and unknown events go to `AEnemy`'s handler with the original arguments. The character's virtuals are called through `this` (the original loads the vtable from `this + 0x24`) while its data is read through the `pChar` local.
+- `Unk7F084650` (slot 33) verifies: states 2, 4 and 5 ignore the hit (the old code handled 1, 4 and 5 only); state 1 also checks the count against the first word of the 0xC object; any other state goes straight to the hit test.
+- `Unk7F0BCCC0` is `FindComponent<AWalkerSchedule>()` plus the state change only when the argument is non-zero.
+- `Unk7F085EEC` (slot 76) is `ANTWorldEntityAnimated`'s sequence-animation step without the return to idle (it uses 0xF0/0xF4/0x30, not 0xA50/0xA54/0xA90 as the old code did).
+- `Unk7F084708` writes the transformed shield offset into the bone matrix's translation and builds the facing basis in the same matrix (the old code dropped the position); the offset is `Unk7F084050() * 0.4` with y - 0.5 in one expression.
+- `Unk7F0F5684` keeps each found entity in a local until the pooled name is released, then stores it.
+- `Unk7F0F53E4` (168 vs 168) still differs: the original keeps the constant 1 for the last stack argument in a register across the loop.
