@@ -626,8 +626,7 @@ void AWalker::Unk7F07C2F0(TINT a_iState)
     case 0xB:
         if (pAnim->Unk7F020E64(lbl_801971D8) == 0) {
             pAnim->PlayAnimation(lbl_801971D8);
-            pAnim->Unk7F020F98(lbl_801971D8);
-            pChar->Unk7F07E24C();
+            Unk7F08462C(pAnim->Unk7F020F98(lbl_801971D8));
         }
         break;
     default:

@@ -696,8 +696,7 @@ void AFleabotBoss::Unk7F07C2F0(TINT a_iUnk)
     case 0x0B:
         if (!pChar->m_pAnimD0->Unk7F020E64(lbl_801971D8)) {
             pChar->m_pAnimD0->PlayAnimation(lbl_801971D8);
-            pChar->m_pAnimD0->Unk7F020F98(lbl_801971D8);
-            AEnemy::Unk7F084690();
+            Unk7F08462C(pChar->m_pAnimD0->Unk7F020F98(lbl_801971D8));
             return;
         }
         break;

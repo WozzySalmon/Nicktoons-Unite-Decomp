@@ -15957,3 +15957,9 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   animation's length (`Unk7F020F98`'s float, f1 left from the call), not
   0.5. 18 off: the original computes `&oModel` (`addi r31, r1, 8`) after
   `this` dies and reuses r31; ours keeps it in r28 from before the call.
+- AFleabotBoss, AJellyFishHarvester and AWalker `Unk7F07C2F0` (hit case
+  3/0xB/0x81): like AJackFenton's, the hit animation's length goes to slot
+  26 (`Unk7F08462C(m_pAnimD0->Unk7F020F98(...))`). The sources had dropped
+  it and called slot 46 (AFleabotBoss), nothing (AJellyFishHarvester, which
+  also read the bottom part's animation) or Unk7F07E24C (AWalker). The
+  three functions are still far off for other reasons.
