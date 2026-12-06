@@ -66,16 +66,12 @@ APropShieldGenerator::~APropShieldGenerator()
         TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
     }
 
-    if (m_apUnk188[0]) {
-        AModelInstance *pModel = m_apUnk188[0].Get();
-        m_apUnk188[0] = TNULL;
-        TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
-    }
-
-    if (m_apUnk188[1]) {
-        AModelInstance *pModel = m_apUnk188[1].Get();
-        m_apUnk188[1] = TNULL;
-        TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
+    for (TINT i = 0; i < 2; i++) {
+        if (m_apUnk188[i]) {
+            AModelInstance *pModel = m_apUnk188[i].Get();
+            m_apUnk188[i] = TNULL;
+            TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
+        }
     }
 
     delete m_pUnk1C8;
