@@ -113,7 +113,7 @@ public:
     // fn_7F07BE88 writes a four-float vector through r5 (the state in r4
     // selects which of two colour tables to copy); AGhostPirate's slot-126
     // override reads both.
-    virtual void Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut) __asm__("fn_7F07BE88"); // slot 126
+    virtual void Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut); // slot 126
     virtual TFLOAT Unk7F0804F8(); // slot 127
     virtual TVector4 Unk7F080504(); // slot 128
     virtual TBOOL Unk7F07B170(); // slot 129: 0 in states 0-2 and 15-16, else 1
