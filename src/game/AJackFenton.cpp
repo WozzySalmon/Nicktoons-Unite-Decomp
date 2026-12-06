@@ -163,18 +163,13 @@ void AJackFenton::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
 void AJackFenton::Unk7F083C50()
 {
+    ANTCharEntity::Unk7F083C50();
     TMatrix44 m;
-    ANTWorldEntityAnimated::Unk7F08461C(0);
-    {
-        TRef<AModelInstance> ref(static_cast<ANTCharEntity *>(this)->m_pAnimD0->GetModelInstance());
-        ref->Unk7F05C25C(m_iUnk414, m);
-        m_aGloves[0]->Unk7F05BBDC(m);
-    }
-    {
-        TRef<AModelInstance> ref(static_cast<ANTCharEntity *>(this)->m_pAnimD0->GetModelInstance());
-        ref->Unk7F05C25C(m_iUnk418, m);
-        m_aGloves[1]->Unk7F05BBDC(m);
-    }
+    ANTCharEntity *pChar = this;
+    pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk414, m);
+    m_aGloves[0]->Unk7F05BBDC(m);
+    m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk418, m);
+    m_aGloves[1]->Unk7F05BBDC(m);
 }
 
 void AJackFenton::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
@@ -349,31 +344,32 @@ void AJackFenton::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 
 void AJackFenton::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
-    ANTCharEntity *pChar = this;
-    if (pChar->m_iUnk2B4 != 1) {
-        AEnemy::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
-        return;
-    }
     AAnimationBreakpointFrame *pEvent = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    if (pEvent->m_strName == lbl_80196F88 || pEvent->m_strName == lbl_80196F8C) {
-        AEnemy::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
-        return;
-    }
-    TINT iState = 2;
-    if (m_iUnk400 != 0 && pEvent->m_strName == lbl_80196F84)
-        iState = 0x5C;
-    else if (m_iUnk400 != 0 && pEvent->m_strName == lbl_80196F88)
-        iState = 0x5D;
-    else {
-        if (pEvent->m_strName == lbl_801971D8) {
-            if (pChar->m_iUnk2B4 != 0)
-                m_oComponents.m_pMotor->Unk8();
-            m_iUnk3BC = -1;
-            pChar->m_iUnk280 = 0;
+    if (m_iUnk2B4 == 1 && (pEvent->m_strName == lbl_80196F84 || pEvent->m_strName == lbl_80196F88 ||
+                           pEvent->m_strName == lbl_80196F8C)) {
+        ANTCharEntity *pChar = this;
+        TINT iState = 2;
+        if (m_iUnk400 != 0) {
+            if (pEvent->m_strName == lbl_80196F84) {
+                pChar->Unk7F084810(0x5C, -1.0f);
+                return;
+            }
+            if (pEvent->m_strName == lbl_80196F88) {
+                pChar->Unk7F084810(0x5D, -1.0f);
+                return;
+            }
+            if (pEvent->m_strName == lbl_801971D8) {
+                if (pChar->m_iUnk2B4 != 0)
+                    m_oComponents.m_pMotor->Unk8();
+                m_iUnk3BC = -1;
+                pChar->m_iUnk280 = 0;
+            }
         }
         m_oComponents.m_pMotor->Unk41(0);
+        pChar->Unk7F084810(iState, -1.0f);
+    } else {
+        AEnemy::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
     }
-    static_cast<ANTWorldEntity *>(this)->Unk7F084810(iState, -1.0f);
 }
 
 void AJackFenton::Unk7F0BFB04(TINT a_iUnk)
