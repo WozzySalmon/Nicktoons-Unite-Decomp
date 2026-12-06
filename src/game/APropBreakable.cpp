@@ -90,8 +90,8 @@ void APropBreakable::Unk92(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec,
     Unk7F16C240();
     m_iUnk260 = 2;
     m_iUnk298 = 0x11C;
-    m_iUnk268 = a_iUnk;
     m_iUnk264 = a_iUnk;
+    m_iUnk268 = a_iUnk;
     m_str258 = lbl_80196F5C;
     m_bUnk294 = TTRUE;
 }
@@ -207,9 +207,7 @@ void APropBreakable::Unk7F161004()
     if (pPickup) {
         // Slot 74 is the pickup's: it is passed this and the offset.
         APickup2 *pAnimated = static_cast<APickup2 *>(pPickup);
-        TMatrix44 m = Unk7F083F24();
-        TMatrix44 *pMatrix = &m;
-        pAnimated->Unk7F083FF4(*pMatrix);
+        pAnimated->Unk7F083FF4(Unk7F083F24());
         pAnimated->Unk7F084118(m_vTranslation);
         pAnimated->Unk7F1429D8((TUnk801958E8 *)this, vUnk);
     }
@@ -235,19 +233,18 @@ void APropBreakable::Unk7F082B5C(TFLOAT a_fDeltaTime)
             }
             TBOOL bReady = m_pAnimD0->m_oUnk18.Unk7F024BC8() != TNULL;
             if (!bReady) {
-                Unk7F084654();
+                Unk96();
                 Unk7F161004();
             }
         } else {
-            Unk7F084654();
+            Unk96();
             Unk7F161004();
         }
     }
     for (TINT i = 0; i < m_oVec270.Size(); i++) {
-        TUnk7F1615ECEntry *pEntry = &m_oVec270[i];
-        pEntry->m_fUnk4 -= a_fDeltaTime;
-        if (!(pEntry->m_fUnk4 > 0.0f)) {
-            m_oVec270.Erase(m_oVec270.Find(*pEntry));
+        m_oVec270.At(i).m_fUnk4 -= a_fDeltaTime;
+        if (!(m_oVec270.At(i).m_fUnk4 > 0.0f)) {
+            m_oVec270.Erase(m_oVec270.Find(m_oVec270.At(i)));
         }
     }
 }

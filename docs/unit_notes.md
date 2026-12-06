@@ -15927,3 +15927,12 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     link, `T2GenericRedBlackTree::Insert`); 2 off: the original copies the
     12-byte value with direct stack and node offsets, ours through a base
     register.
+- `game/APropBreakable.cpp` (26/33 VERIFIED):
+  - Unk7F082B5C breaks the prop through slot 96 (Unk96), not slot 35, and
+    reads the timer vector with `At(i)` at every use (the original adds
+    offset + base).
+  - Unk7F161004 passes `Unk7F083F24()` straight to slot 12 (the vtable is
+    read before the matrix call); 3 off: the original sets r3 (`&vUnk`)
+    before r4/r5 for Unk7F1AAA8C.
+  - Unk92 stores 0x264 before 0x268 in the source to get the original's
+    order (0x268 first); 5 off: the parameter and `&m_str258` swap r26/r27.
