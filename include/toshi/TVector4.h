@@ -73,6 +73,13 @@ public:
     static TFLOAT DistanceSq(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
     static TFLOAT Distance(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
     static TFLOAT DistanceXZ(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
+    // Squared distance in the XZ plane (inlined by APopperBehaviour's slot 14).
+    static TFLOAT DistanceSqXZ(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2)
+    {
+        TFLOAT fDX = a_rcVec1.x - a_rcVec2.x;
+        TFLOAT fDZ = a_rcVec1.z - a_rcVec2.z;
+        return fDX * fDX + fDZ * fDZ;
+    }
     void CrossProduct(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
     void Lerp4(const TVector4 &a_rcStart, const TVector4 &a_rcFinish, TFLOAT a_fT);
     void Lerp3(const TVector4 &a_rcStart, const TVector4 &a_rcFinish, TFLOAT a_fT);

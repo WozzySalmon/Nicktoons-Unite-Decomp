@@ -16200,3 +16200,10 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - `Unk7F1B88AC` (slot 35): the hit reaction calls slot 122 (`Unk7F07DA44`) with the negated damage (`-Unk7F0768D4(id)`), not slot 46. The second test (slot 45 non-zero and slot 24 not 0x83, then schedule task 7 and slot 46) is inside the first `if`. Each use re-reads `m_pUnk0C`; only the middle block keeps it in a local.
 - `Unk7F0B5194`: the random offset is scaled by `TUnk8019599C::m_pUnk20->m_fUnk08` (offset 0x20, not 0x34). `dir *= scale` (OpenBarnyard's `TVector4::operator*=`, now in `TVector4.h`) gives the original's fresh `addi r3,r1,0x18` for the Multiply call; calling `dir.Multiply(scale)` directly keeps `&dir` in an extra saved register.
 - `Unk7F0B53A8`: `TVector4 vDiff = a - b; a_rOut = prev + vDiff * t;` sets the original's stack slots. A named `vScaled` or `vResult` moves them.
+
+### APopperBehaviour (Matching)
+
+- Slot 14 (`Unk7F1B7760`) verifies and the unit links from source. The note above about 214 vs 232 instructions is out of date.
+- The random roll was the wrong way round: `GetInt(3) <= 1` gives task 0x6D, otherwise task 1.
+- The squared XZ distance comes from `TVector4::DistanceSqXZ(vTarget, rcPos)` (a new inline helper taking references), computed before `vDir = vTarget - rcPos`. Written with plain locals, the scheduler moves the target's z load past the subtraction's stores. `vDir` and `vForward` are assigned from temporaries (two copies each in the original), not initialised.
+- Each float test uses the form its branch shows: `!(angle <= 0.785f)` (`cror un,eq,lt`), `!(m_fUnk120 >= 0.0f)`, `!(fDistSq < r*r)` (`blt` to the else block) and `!(fDistSq >= r*r)`. The flag test is `m_oFlags20.IsSet(0)` with `iSchedule = 1` in its else branch.

@@ -44,51 +44,42 @@ void APopperBehaviour::Unk7F1B7760()
         return;
 
     Unk7F1B8028();
-    TINT iSchedule = 1;
-    TUINT32 uiFlags = m_oFlags20.m_Values[0];
-    TBOOL bFlag = TTRUE;
-    if (!(uiFlags & 1))
-        bFlag = TFALSE;
-    if (bFlag) {
+    TINT iSchedule;
+    if (m_oFlags20.IsSet(0)) {
         TVector4 vTarget;
         Unk7F1B7F84(&vTarget);
         TVector4 vDir;
-        TVector4 vForwardNorm;
-        TVector4 vDiff;
-        vDiff.x = vTarget.x - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.x;
-        vDiff.y = vTarget.y - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.y;
-        vDiff.z = vTarget.z - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.z;
-        vDiff.w = vTarget.w;
-        TFLOAT fDistSq = vDiff.x * vDiff.x + vDiff.z * vDiff.z;
-        vDir = vDiff;
+        TVector4 vForward;
+        const TVector4 &rcPos = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
+        TFLOAT fDistSq = TVector4::DistanceSqXZ(vTarget, rcPos);
+        vDir = vTarget - rcPos;
         vDir.NormaliseXZ();
-        TVector4 vForward = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
-        vForwardNorm = vForward;
-        vForwardNorm.NormaliseXZ();
-        if (!(vForwardNorm.GetAngleBetweenVector(vDir) <= 0.785f)) {
+        vForward = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
+        vForward.NormaliseXZ();
+        if (!(vForward.GetAngleBetweenVector(vDir) <= 0.785f)) {
             iSchedule = 0x6C;
         } else {
             TUnk80195B70 *pTable = TUnk80195B70::ms_pSingleton;
-            if (m_fUnk120 >= 0.0f ||
-                fDistSq < pTable->m_pUnk4->m_fUnk8 * pTable->m_pUnk4->m_fUnk8) {
-                if (fDistSq >= pTable->m_pUnk4->m_fUnk4 * pTable->m_pUnk4->m_fUnk4) {
-                    iSchedule = 0xD;
-                } else if (!(fDistSq < pTable->m_pUnk4->m_fUnk8 * pTable->m_pUnk4->m_fUnk8)) {
-                    iSchedule = 0x6D;
-                } else if (!(m_fUnk120 < 0.0f)) {
-                    if (ARandom::GetSingleton()->m_oRandom.GetInt(3) <= 1)
-                        iSchedule = 1;
-                    else
-                        iSchedule = 0x6D;
-                } else {
-                    iSchedule = 0x6E;
-                    m_fUnk120 = pTable->m_pUnk0->m_fUnk4;
-                }
-            } else {
+            if (!(m_fUnk120 >= 0.0f) && !(fDistSq < pTable->m_pUnk4->m_fUnk8 * pTable->m_pUnk4->m_fUnk8)) {
                 iSchedule = 0x6E;
                 m_fUnk120 = pTable->m_pUnk0->m_fUnk24;
+            } else if (!(fDistSq < pTable->m_pUnk4->m_fUnk4 * pTable->m_pUnk4->m_fUnk4)) {
+                iSchedule = 0xD;
+            } else if (!(fDistSq >= pTable->m_pUnk4->m_fUnk8 * pTable->m_pUnk4->m_fUnk8)) {
+                if (!(m_fUnk120 >= 0.0f)) {
+                    iSchedule = 0x6E;
+                    m_fUnk120 = pTable->m_pUnk0->m_fUnk4;
+                } else {
+                    iSchedule = 1;
+                    if (ARandom::GetSingleton()->m_oRandom.GetInt(3) <= 1)
+                        iSchedule = 0x6D;
+                }
+            } else {
+                iSchedule = 0x6D;
             }
         }
+    } else {
+        iSchedule = 1;
     }
     ((ANTWorldEntity *)m_pUnk0C)->FindComponent<APopperSchedule>()->Unk7F1C1548(iSchedule);
 }
