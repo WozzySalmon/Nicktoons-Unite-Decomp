@@ -15591,3 +15591,8 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   pairs at 0x184. That `delete[]` runs after `m_oUnk1D0`'s destructor, so 0x184
   is a member object whose destructor does `delete[] m_pData`, not a plain
   pointer; the unit's other users of `m_pPairs184` would have to change too.
+- Open: `~PPropertyReader` is 90 vs 47 only because the original calls
+  `TArray<DefinitionBlock>::~TArray` out of line (`fn_7F28A854`, emitted at
+  the end of this unit, its only caller) while our build inlines it; the
+  `TArray<TINT>` member's destructor is inlined in both. Giving
+  DefinitionBlock an explicit constructor/destructor changed nothing.
