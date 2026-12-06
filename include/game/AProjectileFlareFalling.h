@@ -6,7 +6,7 @@
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/TUnk7F1E16F0.h"
-#include "game/TUnk7F1F6318.h"
+#include "game/TUnk7F1F6434.h"
 
 // A 0x70-byte, 16-aligned projectile named by the unit's
 // "AProjectileFlareFalling" string: an AProjectile with a life at 0x58, a

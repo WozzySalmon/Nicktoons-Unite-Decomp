@@ -1,5 +1,8 @@
 #include <new>
 #include "game/TUnk7F1F6434.h"
+
+inline const TCHAR *TUnk7F1F6434::UnkStrippedHAL1() { return "TTextureFactoryHAL"; }
+inline const TCHAR *TUnk7F1F6434::UnkStrippedHAL2() { return "TTextureResourceHAL"; }
 #include "game/AAnimationBreakpointParticles.h"
 #include "toshi/TPString8.h"
 #include "toshi/TVector4.h"

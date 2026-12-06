@@ -162,8 +162,8 @@ void AProjectileFlare::Unk03(TFLOAT a_fDeltaTime)
         return;
     }
 
-    m_oUnk70.Unk7F1F63F4(a_fDeltaTime);
-    if (m_oUnk70.Unk7F1F6414() == 0) {
+    m_oUnk70.Update(a_fDeltaTime);
+    if (m_oUnk70.IsActive() == 0) {
         Unk7F1804E8();
         Unk06();
         return;
@@ -204,7 +204,7 @@ void AProjectileFlare::Unk7F1802D0()
 
     m_iUnk7C = 2;
     Unk7F180450();
-    m_oUnk70.Unk7F1F638C(m_vUnk10);
+    m_oUnk70.Start(m_vUnk10);
     Unk7F180558(5.0f);
     if (TUnk80195730::IsSingletonCreated())
         ASoundManager::ms_pSingleton->Unk7F03CE84(0x70, m_vUnk10.AsVector3(), -1.0f);
@@ -278,15 +278,15 @@ void AProjectileFlare::Unk06()
 void AProjectileFlare::Unk07()
 {
     Unk7F180450();
-    if (m_oUnk70.Unk7F1F6414() != 0)
-        m_oUnk70.Unk7F1F63D4();
+    if (m_oUnk70.IsActive() != 0)
+        m_oUnk70.Stop();
     Unk06();
 }
 
 TFLOAT AProjectileFlare::Unk08()
 {
     if (m_iUnk7C == 2)
-        return m_oUnk70.Unk7F1F66E8();
+        return m_oUnk70.m_oRing.GetSize();
     return 1.5625f;
 }
 

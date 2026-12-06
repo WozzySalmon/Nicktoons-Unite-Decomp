@@ -15824,3 +15824,15 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   slot 25); it is 5 instructions off (r10/r11 swapped in the two clears).
 - **TUnk7F21B410::Tick (fn_7F21B884)** calls the owner's slot 50
   `Unk7F0846AC()`; matches.
+- **TUnk7F1F6318 users (2026-12-06).** AProjectileFlare and
+  AProjectileFlareFalling included an old placeholder `TUnk7F1F6318.h`
+  (address-named `__asm__` members) instead of the real class in
+  `TUnk7F1F6434.h`; the placeholder is gone and Unk07, Unk08 and the
+  FlareFalling constructor verify. The ring's two unused string inlines
+  (`UnkStrippedHAL1/2`) are now defined in the two ring units' `.cpp` files
+  right after the include: in the header they put their strings into the
+  `.rodata` of every unit including it.
+- **ABINKMoviePlayer:** fn_7F051A5C, fn_7F051BC4, fn_7F051D04 and
+  fn_7F052524 are BeginRender, DrawMovie, CreateSurfaces and SetVolume
+  (call sites in the verified Render and PlayMovie, and their own calls).
+  The source defines them in a different order from the original.

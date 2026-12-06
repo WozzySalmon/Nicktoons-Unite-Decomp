@@ -34,8 +34,9 @@ private:
     const TCHAR *UnkStrippedHAL2() TSTRIPPED;
 };
 
-inline const TCHAR *TUnk7F1F6434::UnkStrippedHAL1() { return "TTextureFactoryHAL"; }
-inline const TCHAR *TUnk7F1F6434::UnkStrippedHAL2() { return "TTextureResourceHAL"; }
+// The two string functions are defined in the ring units (Unk7F1F6434.cpp
+// and Unk7F1F6318.cpp), so other units including this header don't get
+// their strings.
 
 // The ring with a second effect at its start (0xC bytes). Address names; the
 // code is in src/game/Unk7F1F6318.cpp.
