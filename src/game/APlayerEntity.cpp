@@ -63,6 +63,7 @@
 #include "game/AAIBehaviour.h"
 #include "game/AZombieBase.h"
 #include "game/TUnk7F1277E8.h"
+#include "game/AAnimationBreakpointParticles.h"
 #include "game/APropSeesaw.h"
 #include "game/TUnk7F1F8870.h"
 #include "game/TUnk7F1E6BEC.h"
@@ -543,6 +544,9 @@ extern TPString8 lbl_801971EC __asm__("lbl_801971EC");
 extern TPString8 lbl_801972C4 __asm__("lbl_801972C4");
 extern TPString8 lbl_801970A8 __asm__("lbl_801970A8");
 extern TPString8 lbl_80196EC0 __asm__("lbl_80196EC0");
+// "chained_struggle" and the particle effect "dust_skid".
+extern TPString8 lbl_80196EC4 __asm__("lbl_80196EC4");
+extern TPString8 lbl_80196F50 __asm__("lbl_80196F50");
 extern TFLOAT lbl_80195A2C __asm__("lbl_80195A2C");
 extern TFLOAT lbl_80195A30 __asm__("lbl_80195A30");
 
@@ -560,6 +564,108 @@ static inline void FindOrPlayAnimation(APlayerEntity *a_pPlayer, const TPString8
 // null test of the shared tail first (tried: the helper as a return value,
 // a ternary, an early return, the lookups written out, the outer test as
 // an early break).
+// The animation's ref in either of the player's animation lists.
+static inline TUnk7F02496C *FindAnimation(AAnimatableObject *a_pAnim, const TPString8 &a_rcName)
+{
+    TUnk7F02496C *pRef = a_pAnim->m_oUnk18.Unk7F024B3C(a_pAnim->m_oUnk18.m_llAnimRefs, a_rcName);
+    if (pRef == TNULL) {
+        pRef = a_pAnim->m_oUnk18.Unk7F024B3C(a_pAnim->m_oUnk18.m_llOverlayAnimRefs, a_rcName);
+    }
+    return pRef;
+}
+
+// Slot 133: the animation for the state a_iUnk (the pickup ones while a prop
+// is held at 0x340); others go to ANTCharEntity's.
+void APlayerEntity::Unk7F07C2F0(TINT a_iUnk)
+{
+    if (m_iUnk340 == 1) {
+        switch (a_iUnk) {
+        case 2:
+            if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntityPickupIdle.m_oString))
+                m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupIdle.m_oString);
+            break;
+        case 0:
+        case 1:
+            if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntityPickupRun.m_oString))
+                m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupRun.m_oString);
+            break;
+        case 9:
+            m_pAnimD0->Unk7F020DF4(s_strAPlayerEntityPickupRun.m_oString);
+            m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupEnd.m_oString);
+            break;
+        case 10:
+            m_pAnimD0->Unk7F020DF4(s_strAPlayerEntityPickupRun.m_oString);
+            m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupThrow.m_oString);
+            break;
+        default:
+            ANTCharEntity::Unk7F07C2F0(a_iUnk);
+            break;
+        }
+        return;
+    }
+    switch (a_iUnk) {
+    case 0x84:
+        m_pAnimD0->Unk7F020DF4(lbl_801972C4);
+        m_pAnimD0->Unk7F020DF4(lbl_801971EC);
+        break;
+    case 0x83:
+        if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntityDeathIdle.m_oString) &&
+            !m_pAnimD0->Unk7F020E64(s_strAPlayerEntityDeathStart.m_oString))
+            m_pAnimD0->PlayAnimation(s_strAPlayerEntityDeathStart.m_oString);
+        break;
+    case 8:
+        m_pAnimD0->Unk7F020DF4(lbl_801972C4);
+        m_pAnimD0->Unk7F020DF4(lbl_801971EC);
+        m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupStart.m_oString);
+        break;
+    case 0x92:
+        if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntityDefendLp.m_oString))
+            m_pAnimD0->PlayAnimation(s_strAPlayerEntityDefendLp.m_oString);
+        break;
+    case 0x85:
+        if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntityPlayerJumpAttackApex.m_oString))
+            m_pAnimD0->PlayAnimation(s_strAPlayerEntityPlayerJumpAttackApex.m_oString);
+        break;
+    case 0x86:
+        if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntityPlayerJumpAttackEnd.m_oString)) {
+            m_pAnimD0->PlayAnimation(s_strAPlayerEntityPlayerJumpAttackEnd.m_oString);
+            FindAnimation(m_pAnimD0, s_strAPlayerEntityPlayerJumpAttackEnd.m_oString);
+        }
+        break;
+    case 0xF:
+        if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntitySkid.m_oString)) {
+            m_pAnimD0->PlayAnimation(s_strAPlayerEntitySkid.m_oString);
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F50, m_vTranslation, Unk7F084050(), TTRUE);
+        }
+        break;
+    case 0x10:
+        if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntitySkidTurn.m_oString)) {
+            m_oComponents.m_pMotor->Unk43(0);
+            m_pAnimD0->PlayAnimation(s_strAPlayerEntitySkidTurn.m_oString);
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F50, m_vTranslation, Unk7F084050(), TTRUE);
+        }
+        break;
+    case 6:
+        if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntityLeverPull.m_oString)) {
+            Unk7F0A76EC(0);
+            m_pAnimD0->PlayAnimation(s_strAPlayerEntityLeverPull.m_oString);
+            Unk7F08462C(m_pAnimD0->Unk7F020F98(s_strAPlayerEntityLeverPull.m_oString));
+        }
+        break;
+    case 0x11:
+        if (!m_pAnimD0->Unk7F020E64(lbl_80196EC4))
+            m_pAnimD0->PlayAnimation(lbl_80196EC4);
+        break;
+    case 0x12:
+        if (!m_pAnimD0->Unk7F020E64(lbl_801970A8))
+            m_pAnimD0->PlayAnimation(lbl_801970A8);
+        break;
+    default:
+        ANTCharEntity::Unk7F07C2F0(a_iUnk);
+        break;
+    }
+}
+
 // Slot 141: the movement animation for the motor state (1 run, 0 walk,
 // 2 idle): "chained" while held by a walker's chains, the pickup ones while
 // carrying, else the plain ones; walk and run play at the motor's speed
@@ -2467,9 +2573,6 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
     }
     return oQuery.m_pBest;
 }
-
-// The pooled animation names "chained" and "chained_struggle" (game/Unk7F045B60.cpp's table).
-extern TPString8 lbl_80196EC4 __asm__("lbl_80196EC4");
 
 // Holds the walker's chains that caught this player; TNULL lets it go.
 void APlayerEntity::Unk7F0A26D0(TUnk7F1EA950 *a_pChains)

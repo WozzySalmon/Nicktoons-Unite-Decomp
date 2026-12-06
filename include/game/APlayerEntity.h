@@ -70,7 +70,7 @@ public:
     virtual void Unk7F084708(); // slot 55
     virtual void Unk7F084798(TINT, TINT, TINT); // slot 68
     virtual TBOOL Unk7F0803DC(TINT a_iState); // slot 95
-    virtual void Unk7F07C2F0(TINT a_iUnk = 0) __asm__("fn_7F0A03BC"); // slot 133
+    virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133
     virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
     virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry) __asm__("fn_7F0A20B8"); // slot 140
     virtual void Unk7F07C86C(TFLOAT a_fDeltaTime) __asm__("fn_7F0A1DC0"); // slot 141: the movement animation
