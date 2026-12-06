@@ -431,7 +431,7 @@ void APopper::Unk7F0BCCC0(TINT a_iUnk)
 {
     AEnemy::Unk7F0BCCC0(a_iUnk);
     APopperSchedule *pSchedule = FindComponent<APopperSchedule>();
-    pSchedule->Unk7F1C1D6C(1);
+    pSchedule->Unk7F1C1548(1);
     if (a_iUnk != 0) {
         m_pUnk41C = new AShieldPopper((ANTWorldEntity *)this);
         m_pUnk41C->Unk7F1ECAC4();
@@ -443,10 +443,9 @@ void APopper::Unk7F0BCCC0(TINT a_iUnk)
         delete m_pUnk41C;
         m_pUnk41C = TNULL;
     }
-    pSchedule = FindComponent<APopperSchedule>();
-    pSchedule->Unk7F1C1D6C(0);
-    pSchedule->m_iUnk1C = 0;
-    pSchedule->m_pUnk18->Unk7F1C2854();
+    APopperSchedule *pSchedule2 = FindComponent<APopperSchedule>();
+    pSchedule2->m_iUnk1C = 0;
+    pSchedule2->m_pUnk18->Unk7F1C2854();
 }
 
 void APopper::Unk7F083414(void *a_pUnk, TINT a_iCount)

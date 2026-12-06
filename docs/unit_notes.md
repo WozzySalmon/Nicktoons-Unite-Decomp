@@ -16020,3 +16020,7 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 ### APropStamper: property loader matches (25/34)
 - `Unk7F0828CC` verifies: the stamper type is `Unk7F139284(oStr.GetString())` (`GetString8`'s test order), the "AABBDimensions" vector goes to slot 66 (`Unk7F082B04`, vtable 0x210; the old code called slot 14 `Unk7F084118`), and the bone index is `oRef->Unk7F05C1C0(TString8("stamper_bone", TNULL))` with the name as a temporary, so the model pointer is read before the string is built.
 - The destructor and `T2DynamicVector<ANTWorldEntity *>::Find` differ only in call/vtable names: this unit's copies of `Clear`, `Begin`, `End` and the vector vtable (`fn_7F139A3C`, `fn_7F139C28`, `fn_7F139C14`, `lbl_80078F38`) cannot take the names other units' copies already have.
+
+### APopper: shield switch matches (21/32)
+- `Unk7F0BCCC0` verifies: after the base call the schedule gets slot 12 (`Unk7F1C1548(1)`, vtable 0x60), not slot 11. Turning the shield off does not call the schedule's slot again: it looks the schedule up a second time into its own local, clears `m_iUnk1C` and calls `m_pUnk18->Unk7F1C2854()` (reusing the first local gives other registers).
+- `Unk7F080490` stays 1 off: the original reads the vtable for `Unk7F084810(2, -1.0f)` as `0x24(this)` while adding the adjusted pointer; an `ANTWorldEntity`/`ANTCharEntity` local gives `0x14(adjusted)`, and other forms are 14-15 off.
