@@ -16220,3 +16220,9 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - What's left: the original places the miss block after the shared `Unk06` call (the hit path falls into `Unk06`, the miss path falls into the epilogue). `Unk06()` written in both other paths gets that layout, but the first path's cross-jump then starts one instruction late (the vtable load is scheduled into the hit block). 36 differ is the best layout so far: one `Unk06()` after the `if`, with `return` in the miss branch.
 
 - APhaseSoldierSchedule slot 16: ids 0x69 and 0x6A belong to the 0x66/0x67/0x6B/0x10 group (the original's tree sends all of 0x69-0x6B there); they used to fall to the base class. Still 100 vs 102 (only the `mr r5,r4` copy is left).
+
+### AZombieSchedule (partial)
+
+- Slot 16 (`Unk7F1C0EC0`) is 264 vs 264 with 9 differing. Behaviour fixes: id 0x21 turns the owner's motor toward the target (`m_pMotor->Unk25(dir)`, motor slot 25), not entity slot 19. Id 0xF only rolls the 2-5 delay and starts the task; it does not call `Unk7F1A5FAC(1)`. Id 4 tests `m_pUnk18->GetSchedule()` twice (the original recomputes it for the call). Id 0x98's `return 0` comes last.
+- Left: id 0's probe point. The original keeps the address of the returned vector (stack 0x18) in r30 and loads `m_pUnk24` after the call. The probe point passed straight as the argument gets slot 0x8 and loads `m_pUnk24` first; a named local, a `const &` and an assignment are further off.
+- `tools/permute.py` refused both this file and AProjectileCrockerPowerDrain.cpp ("the permuter can't take base.c").

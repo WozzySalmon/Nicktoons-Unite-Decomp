@@ -89,36 +89,32 @@ TBOOL AZombieSchedule::Unk7F1C0EC0(TINT a_iUnk)
     case 0x21: {
         if (Unk7F1A76EC()->Unk7F1B9338() != TNULL) {
             ANTWorldEntity *pTarget = (ANTWorldEntity *)Unk7F1A76EC()->Unk7F1B9338();
-            ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
-            TVector4 v = pTarget->m_vTranslation - pOwner->m_vTranslation;
+            TVector4 v = pTarget->m_vTranslation - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
             v.NormaliseXZ();
-            pOwner->Unk7F082814(TTRUE);
+            ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk25(v);
         }
         return TTRUE;
     }
     case 0x98: {
-        if (((AZombieBase *)Unk7F1A76E4())->Unk7F1A5BB0() == 0)
-            return 0;
-        return m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x98);
+        if (((AZombieBase *)Unk7F1A76E4())->Unk7F1A5BB0())
+            return m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x98);
+        return 0;
     }
     case 0xF: {
-        ((AZombieBase *)Unk7F1A76E4())->Unk7F1A5FAC(1);
         TFLOAT fMin = 2.0f;
         TFLOAT fMax = 5.0f;
         m_fUnk40 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
         return m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
     }
     case 0: {
-        TVector4 v = m_pUnk20->Unk7F1B7858(3.5f);
-        return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(v, 0, 0.01f, 0);
+        return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(m_pUnk20->Unk7F1B7858(3.5f), 0, 0.01f, 0);
     }
     case 4: {
-        TINT iTask = m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1;
-        if (iTask == 0x80) {
+        if (m_pUnk18->GetSchedule() == 0x80) {
             ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(1, -1.0f);
             return TTRUE;
         }
-        return m_pUnk20->Unk7F1B9C20(iTask, 4);
+        return m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), 4);
     }
     default:
         return AAISchedule::Unk7F1C0EC0(a_iUnk);
