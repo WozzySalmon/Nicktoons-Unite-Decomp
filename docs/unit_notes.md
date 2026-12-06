@@ -15870,3 +15870,15 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   - Unk7F0C72B4 asks the owner's motor (slot 15 `Unk15() == TTRUE`, then
     `Unk39(TTRUE)` and `Unk7F0BB174(1)` for 0xC-0xE), and case 9 compares a
     local copy of the task time with the schedule's own slot 24. Matches.
+- **ADoomsdayTrooper (2026-12-06).**
+  - Unk7F080490 tests its argument (not Unk7F0D0ADC) and calls slot 95
+    `Unk7F0803DC(0xA or 9)` and slot 25 through `this` (virtual). Matches.
+  - Unk7F0D0260 calls the motor's slot 26 (not Unk7F0BB150(2)), scales by
+    `m_fUnk15C + m_fUnk15C * m_fUnk160` (not 0x158), and declares the
+    `ANTCharEntity *` inside each branch. Matches.
+  - Unk7F084810 clears the ground motor's 0x180 (no behaviour call) and calls
+    the motor's `Unk7F0BB174(1)` and `Unk43(1)`; 9 off (scheduling).
+  - Unk7F0D0AF4 reads the motor's velocity (slot 17), sets its z and x from
+    the facing (a `const TVector4 &` bound to Unk7F084050's result) times the
+    speed at 0x5F0, tests the point ahead with the navigator and writes the
+    velocity back (slot 18); 21 off (the goal sum's load order).

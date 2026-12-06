@@ -32,6 +32,7 @@
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/AAISchedule.h"
 #include "game/AAINavigator.h"
+#include "game/AGndMotorComponent.h"
 #include "game/APlayerEntity.h"
 #include "game/ARandom.h"
 
@@ -284,22 +285,23 @@ void ADoomsdayTrooper::Unk7F083C50()
 
 void ADoomsdayTrooper::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    AEnemyBehaviour *pBehaviour = static_cast<AEnemyBehaviour *>(static_cast<AAIBehaviour *>(pChar->m_oComponents.m_pBehaviour));
-    if (pChar->m_oComponents.m_pUnk14 != TNULL)
-        pBehaviour->Unk7F1B88AC((TObject *)0, 0, TVector4::VEC_ZERO); // fn_7F0CECA4 stores 0 at +0x180
+    // Near miss (9 of 78): the original computes the ANTCharEntity base for
+    // the state calls before the motor test.
+    AGndMotorComponent *pMotor =
+        static_cast<AGndMotorComponent *>(static_cast<AMotorComponent *>(m_oComponents.m_pMotor));
+    if (pMotor != TNULL)
+        pMotor->m_iUnk180 = 0;
 
-    TINT iAnim = Unk7F084624();
-    if (iAnim == 0x23)
+    if (Unk7F084624() == 0x23)
         Unk7F0D054C();
-    else if (iAnim == 0x29)
+    else if (Unk7F084624() == 0x29)
         Unk7F0D09E0();
     else if (a_iState == 2)
         Unk7F0BFAB4(s_strKnockDBHit.m_oString);
 
     if (a_iState != 3 && a_iState != 0x81 && a_iState != 0xB && a_iState != 0xC && a_iState != 0xD) {
-        pBehaviour->Unk7F1B88AC((TObject *)1, 0, TVector4::VEC_ZERO);
-        pChar->Unk7F0803DC(1);
+        m_oComponents.m_pMotor->Unk7F0BB174(1);
+        m_oComponents.m_pMotor->Unk43(1);
     }
     AEnemy::Unk7F084810(a_iState, a_fTime);
 }
@@ -561,23 +563,24 @@ void ADoomsdayTrooper::Unk7F0D0260(TINT a_iUnk)
 {
     m_oUnk400.m_iUnk18 = a_iUnk;
     m_fUnk5F0 = 0.0f;
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     if (a_iUnk != 0) {
+        ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         pChar->m_iUnk164 = 0xF;
         pChar->m_oUnk84.Set(0, TFALSE);
         pChar->m_pUnk20->m_iUnk38 = 2;
         pChar->m_iUnk24 = 0x240;
-        pChar->m_oComponents.m_pMotor->Unk7F0BB150(2);
+        m_oComponents.m_pMotor->Unk26();
         m_iUnk450 = 0;
-        return;
+    } else {
+        ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
+        pChar->m_iUnk164 = 1;
+        pChar->m_oUnk84.Set(0, TTRUE);
+        pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8;
+        pChar->m_iUnk24 = lbl_80197CFC | 8;
+        m_oComponents.m_pMotor->Unk13(pChar->m_fUnk15C + pChar->m_fUnk15C * pChar->m_fUnk160);
+        m_fUnk44C = 0.0f;
+        m_iUnk450 = -1;
     }
-    pChar->m_iUnk164 = 1;
-    pChar->m_oUnk84.Set(0, TTRUE);
-    pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8;
-    pChar->m_iUnk24 = lbl_80197CFC | 8;
-    pChar->m_oComponents.m_pMotor->Unk13(pChar->m_fUnk15C + pChar->m_fUnk158 * pChar->m_fUnk160);
-    m_fUnk44C = 0.0f;
-    m_iUnk450 = -1;
 }
 
 void ADoomsdayTrooper::Unk7F0C0818()
@@ -595,17 +598,15 @@ void ADoomsdayTrooper::Unk7F08048C()
 
 void ADoomsdayTrooper::Unk7F080490(TINT a_iUnk)
 {
-    if (Unk7F0D0ADC() != 0) {
-        static_cast<ANTCharEntity *>(this)->Unk7F0803CC();
-        AEnemy::Unk7F084810(0x27, -1.0f);
-        return;
+    if (a_iUnk == 0) {
+        Unk7F0803DC(0xA);
+        Unk7F084810(0x27, -1.0f);
+    } else if (Unk7F084624() == 0x28) {
+        Unk7F084810(0x29, -1.0f);
+    } else {
+        Unk7F0803DC(9);
+        Unk7F084810(0x23, -1.0f);
     }
-    if (Unk7F084624() == 0x28) {
-        AEnemy::Unk7F084810(0x29, -1.0f);
-        return;
-    }
-    static_cast<ANTCharEntity *>(this)->Unk7F0803DC(0);
-    AEnemy::Unk7F084810(0x23, -1.0f);
 }
 
 void ADoomsdayTrooper::Unk7F0D0548() {}
@@ -673,19 +674,23 @@ TBOOL ADoomsdayTrooper::Unk7F0D0ADC()
 
 void ADoomsdayTrooper::Unk7F0D0AF4(TFLOAT a_fDeltaTime)
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    TVector4 vDir = pChar->Unk7F084050();
-    TVector4 vFacing;
-    static_cast<AEnemyBehaviour *>(static_cast<AAIBehaviour *>(pChar->m_oComponents.m_pBehaviour))->Unk7F0C229C();
-    TVector4 vScaled = vDir * m_fUnk5F0;
-    vScaled.Multiply(a_fDeltaTime);
-    vScaled.Multiply(5.0f);
-    TVector4 vGoal = vScaled + m_vTranslation;
-    if (static_cast<AAINavigator *>(pChar->m_oComponents.m_pNavigator)->DestinationValid(vGoal, 0) == 0) {
+    // Slides the trooper along its facing at the speed at 0x5F0; the speed
+    // drops to 0 when the point ahead is off the navigation mesh.
+    const TVector4 &rDir = static_cast<ANTCharEntity *>(this)->Unk7F084050();
+    TVector4 vVelocity;
+    m_oComponents.GetMotor()->Unk17(vVelocity);
+    vVelocity.z = rDir.z * m_fUnk5F0;
+    vVelocity.x = rDir.x * m_fUnk5F0;
+    // Near miss (21 of 91): the original loads the goal and the position
+    // before it stores any of the three sums.
+    TVector4 vGoal = vVelocity * a_fDeltaTime * 5.0f;
+    vGoal.Add(m_vTranslation);
+    if (m_oComponents.GetNavigator()->DestinationValid(vGoal, TNULL) == 0) {
         m_fUnk5F0 = 0.0f;
-        vFacing = TVector4::VEC_ZERO;
+        vVelocity.x = 0.0f;
+        vVelocity.z = 0.0f;
     }
-    static_cast<AEnemyBehaviour *>(static_cast<AAIBehaviour *>(pChar->m_oComponents.m_pBehaviour))->Unk7F0C229C();
+    m_oComponents.m_pMotor->Unk18(vVelocity);
 }
 
 TINT ADoomsdayTrooper::Unk7F0D0C60()
