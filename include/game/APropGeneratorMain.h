@@ -11,7 +11,7 @@
 class ADamageBarrier;
 class AIceCube;
 class APlayerEntity;
-class ANTCharEntity;
+class APropInteractable;
 class TUnk7F0699C0;
 class AParticleSystemGeneric;
 
@@ -57,7 +57,7 @@ public:
     void Unk7F12F694();
     void Unk7F12F6E0();
 
-    ANTCharEntity *m_apTargets170[4];      // 0x170
+    APropInteractable *m_apTargets170[4];  // 0x170: interactable props; slots 91/92 switch them
     TCHAR *m_apszTargets180[4];            // 0x180: TMalloc'd copies
     ADamageBarrier *m_apBarriers190[4];    // 0x190
     TCHAR *m_apszBarriers1A0[4];           // 0x1A0: TMalloc'd copies

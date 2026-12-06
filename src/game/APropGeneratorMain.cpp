@@ -10,6 +10,7 @@
 #include "game/ADamageBarrier.h"
 #include "game/AIceCube.h"
 #include "game/ANTCharEntity.h"
+#include "game/APropInteractable.h"
 #include "game/APlayerEntity.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk7F05EF50.h"
@@ -302,10 +303,7 @@ void APropGeneratorMain::Unk7F084714(TINT a_iUnk)
         m_iState1E0 = 3;
         Unk7F12F3F4(0);
         m_pAnimD0->KillAllAnimations();
-        TINT iTarget = m_iIndex1F8;
-        ANTCharEntity **ppTargets = m_apTargets170;
-        ppTargets += iTarget;
-        (*ppTargets)->Unk7F0803C0();
+        m_apTargets170[m_iIndex1F8]->Unk91(TUnk7F16810C_0);
         Unk7F12D944(0);
         if (m_apBarriers190[m_iIndex1F8])
             m_apBarriers190[m_iIndex1F8]->Unk7F15E184(0);
@@ -321,11 +319,9 @@ void APropGeneratorMain::Unk7F084714(TINT a_iUnk)
 
 void APropGeneratorMain::Unk7F12D944(TINT a_iUnk)
 {
-    ANTCharEntity **pp = m_apTargets170;
-    for (TINT i = 4; i != 0; i--) {
-        ANTCharEntity *p = *pp++;
-        if (p)
-            p->Unk7F0803CC();
+    for (TINT i = 0; i < 4; i++) {
+        if (m_apTargets170[i])
+            m_apTargets170[i]->Unk92((TUnk7F16810C)a_iUnk);
     }
 }
 
@@ -530,9 +526,9 @@ TString8 APropGeneratorMain::Unk7F12E5C0(TINT a_iIndex) const
 
 void APropGeneratorMain::Unk7F12E618(ANTWorldEntity *a_pEntity, TINT a_iIndex)
 {
-    ANTCharEntity **pp = m_apTargets170;
+    APropInteractable **pp = m_apTargets170;
     pp += a_iIndex;
-    *pp = (ANTCharEntity *)a_pEntity;
+    *pp = (APropInteractable *)a_pEntity;
 }
 
 void APropGeneratorMain::Unk7F12E628(ANTWorldEntity *a_pEntity, TINT a_iIndex)
@@ -562,8 +558,8 @@ void APropGeneratorMain::Unk7F12E6C4()
             m_apBarriers190[i]->Unk7F15E184(0);
     }
     TINT iIndex = Unk7F12E638();
-    ANTCharEntity *pTarget = m_apTargets170[iIndex];
-    pTarget->Unk7F0803C0();
+    APropInteractable *pTarget = m_apTargets170[iIndex];
+    pTarget->Unk91(TUnk7F16810C_1);
     if (m_apBarriers190[iIndex])
         m_apBarriers190[iIndex]->Unk7F15E184(1);
 
@@ -700,7 +696,7 @@ void APropGeneratorMain::Unk7F12F144(TFLOAT a_fDeltaTime)
 void APropGeneratorMain::Unk7F12F3F4(TINT a_iUnk)
 {
     TINT iIndex = Unk7F12E638();
-    m_apTargets170[iIndex]->Unk7F0803C0();
+    m_apTargets170[iIndex]->Unk91(TUnk7F16810C_0);
     if (m_apBarriers190[iIndex])
         m_apBarriers190[iIndex]->Unk7F15E184(0);
     if (m_aModels1B0[5]) m_aModels1B0[5]->Unk7F05C010(0);
@@ -737,8 +733,8 @@ void APropGeneratorMain::Unk7F12F3F4(TINT a_iUnk)
 TINT APropGeneratorMain::Unk7F12F624()
 {
     TINT iCount = 0;
-    for (TINT i = 4; i != 0; i--) {
-        if (m_apTargets170[4 - i] && m_apTargets170[4 - i]->Unk7F084614())
+    for (TINT i = 0; i < 4; i++) {
+        if (m_apTargets170[i] && m_apTargets170[i]->Unk7F084614())
             iCount++;
     }
     return iCount;

@@ -15680,3 +15680,11 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   `Unk7F18B490(1)` (0x58): the old source called the wrong virtual.
 - Unk7F19AFD8 is 1 instruction off: the original keeps `&oAverage` in r28 for the
   `Divide` call; every spelling tried recomputes it with `addi r3, r1, 8`.
+
+### APropGeneratorMain targets are APropInteractable (Unk7F12D944, Unk7F12F3F4 matched)
+- The four entities at 0x170 were typed `ANTCharEntity *`, but the code calls their
+  vtable slots 91 and 92 with an argument (0, 1 or the caller's int): those are
+  APropInteractable's `Unk91(TUnk7F16810C)` / `Unk92(TUnk7F16810C)`. With the type
+  changed, Unk7F12D944 (`Unk92` on each target) and Unk7F12F3F4 match.
+- Unk7F084714 is left with 13 register differences (index in r9 / object in r10
+  in the original, r0 / r11 here) around the `Unk91` call.
