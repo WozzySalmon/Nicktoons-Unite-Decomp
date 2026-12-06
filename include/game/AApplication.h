@@ -149,7 +149,8 @@ class TUnk7F021D50;
 // The 0x10-byte model entries in the "Main" TRB symbol.
 class TFile;
 
-class TUnk7F02132C { // 0x20 bytes, at AApplication+0x50
+// A TSingleton (pointer at lbl_80195678).
+class TUnk7F02132C : public TSingleton<TUnk7F02132C> { // 0x20 bytes, at AApplication+0x50
 public:
     struct Entry {
         const TCHAR *m_szModel;    // 0x0
@@ -161,7 +162,6 @@ public:
         TINT m_iCount;             // 0x0
         Entry m_aEntries[1];       // 0x4, stride 0x10
     };
-    static TUnk7F02132C *ms_pSingleton __asm__("lbl_80195678");
     TUnk7F02132C();
     ~TUnk7F02132C();                  // fn_7F021360
     TBOOL Init(const TCHAR *a_szFile); // fn_7F0213B4
@@ -177,7 +177,7 @@ public:
     void Unk7F0219C4(TFile *a_pFile, const TCHAR *a_szName);
     void Unk7F021A2C();
 
-    TINT m_iUnk00;                          // 0x0, never read or written
+    // 0x0: the empty TSingleton base still takes 4 bytes
     T2DList<AAnimatableObject> m_oList04; // 0x4: the object's node is at +4
     T2DList<TUnk7F021D50> m_oList0C;      // 0xC
     TINT m_iUnk14;            // 0x14, set from AApplication::SetUnk78

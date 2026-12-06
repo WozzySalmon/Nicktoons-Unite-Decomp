@@ -26,7 +26,7 @@ extern TPString8 lbl_80197018 __asm__("lbl_80197018");
 extern TPString8 lbl_80197178 __asm__("lbl_80197178");
 extern TPString8 lbl_8019717C __asm__("lbl_8019717C");
 extern TPString8 lbl_80197180 __asm__("lbl_80197180");
-extern TUnk80195678 *lbl_80195678 __asm__("lbl_80195678");
+extern TUnk80195678 *lbl_80195678 __asm__("_t10TSingleton1Z12TUnk7F02132C.ms_pSingleton");
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 extern TINT lbl_80198068 __asm__("lbl_80198068");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");

@@ -15,7 +15,7 @@
 
 extern T2GlobalAllocator lbl_80197624;
 
-extern TUnk80195678 *s_pUnk __asm__("lbl_80195678");
+extern TUnk80195678 *s_pUnk __asm__("_t10TSingleton1Z12TUnk7F02132C.ms_pSingleton");
 
 TDEFINE_CLASS(ATimmyWeapon, AWeapon, 0x10000, 4);
 

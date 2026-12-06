@@ -13,11 +13,11 @@
 
 
 
-TUnk7F1F9CB0 *TUnk7F1F9CB0::ms_pSingleton = TNULL;
+template <> TUnk7F1F9CB0 *TSingleton<TUnk7F1F9CB0>::ms_pSingleton = TNULL;
 
 TUnk7F1F9CB0::TUnk7F1F9CB0()
 {
-    ms_pSingleton = this;
+    Unk7F1F9DFC();
 }
 
 TUnk7F1F8870 *TUnk7F1F9CB0::Unk7F1F9D14(TINT a_iType, void *a_pUnk)
@@ -62,7 +62,6 @@ void TUnk7F1F9CB0::Unk7F1F9DFC()
 
 TUnk7F1F9CB0::~TUnk7F1F9CB0()
 {
-    ms_pSingleton = TNULL;
 }
 
 // Stands for an inline member the original linker stripped: its 0.0f

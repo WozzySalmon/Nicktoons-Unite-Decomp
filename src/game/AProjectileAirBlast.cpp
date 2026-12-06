@@ -24,7 +24,7 @@ extern TPString8 lbl_80196E34;
 extern T2GlobalAllocator lbl_80197624;
 extern TINT lbl_80198068 __asm__("lbl_80198068");
 
-static TUnk80195678 *s_pUnk __asm__("lbl_80195678");
+static TUnk80195678 *s_pUnk __asm__("_t10TSingleton1Z12TUnk7F02132C.ms_pSingleton");
 
 
 TDEFINE_CLASS(AProjectileAirBlast, AProjectile, 0x10000, 16);

@@ -53,11 +53,8 @@ extern TPString8 g_strTime __asm__("lbl_80196DCC");
 extern TPString8 *lbl_80195688 __asm__("lbl_80195688");
 extern TPString8 *lbl_8019568C __asm__("lbl_8019568C");
 
-TUnk7F02132C *TUnk7F02132C::ms_pSingleton = TNULL;
-
 TUnk7F02132C::TUnk7F02132C()
 {
-    ms_pSingleton = this;
     m_iUnk14 = 0;
     m_pTrb18 = TNULL;
     m_pMain1C = TNULL;
@@ -67,7 +64,6 @@ TUnk7F02132C::~TUnk7F02132C()
 {
     m_oList04.DeleteAll();
     m_oList0C.DeleteAll();
-    ms_pSingleton = TNULL;
 }
 
 TBOOL TUnk7F02132C::Init(const TCHAR *a_szFile)

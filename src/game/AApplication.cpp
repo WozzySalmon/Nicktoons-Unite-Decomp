@@ -47,7 +47,7 @@ public:
     TINT m_unk00[5];
     TINT m_unk14;
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-    static TUnk80195678 *ms_pSingleton __asm__("lbl_80195678");
+    static TUnk80195678 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F02132C.ms_pSingleton");
 };
 
 // Globals from other files, not identified yet.

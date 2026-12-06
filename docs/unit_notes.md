@@ -15433,3 +15433,19 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - `Unk7F1FE7C4__12TUnk7F1FE5D0i` was the rat's destructor (`_._12TUnk7F1FE5D0`):
   it clears `lbl_80195DB0`/`lbl_80195DB4`, calls `Unk7F1FEFFC()`, and its
   three models at 0x10 are `TRef<AModelInstance> m_aModels[3]`.
+
+### More TSingletons: TUnk7F02132C (animation table) and TUnk7F1F9CB0 (effect manager)
+- Both constructors store the singleton pointer before anything else and
+  both destructors clear it after the members: `TSingleton<...>` bases,
+  replacing `m_iUnk00` / the first 4 bytes of `m_aUnk00[0x10]`.
+- TUnk7F1F9CB0's constructor body is `Unk7F1F9DFC()`, its destructor body
+  is empty (the 16 slots are destroyed by their own destructor). ACrystal
+  owns its `.sdata` word, so the pointer is an explicit specialization
+  there; the unit's static initialisers are now named
+  `_GLOBAL_.I/.D._t10TSingleton1Z12TUnk7F1F9CB0.ms_pSingleton`.
+- The labels `lbl_80195678` and `_12TUnk7F1F9CB0.ms_pSingleton` are now the
+  `_t10TSingleton1Z...` names; the aliases in AApplication.cpp,
+  AProjectileAirBlast.cpp, APropBall.cpp, AProjectilePlanktonPulseGrenade.cpp,
+  ATimmyWeapon.cpp and Unk7F1D8960.cpp follow. (A missed alias in a linked
+  unit made ngcld fail with no message: grep every `__asm__("OLD")` before
+  renaming a data label.)
