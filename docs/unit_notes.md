@@ -15183,3 +15183,18 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   declared it with no parameters.
 - AProjectileDoodleBob::Unk7F17D768 reads the camera's translation (0x40), not
   its forward row.
+
+## AWeaponRemedy constructor / TUnk7F1E8F14 parameter order
+
+- TUnk7F1E8F14's three-argument constructor is `(TFLOAT range, const TVector4
+  &colour, TFLOAT spin)`: the float's singleton read is scheduled before the
+  vector temporary in both callers (int and float parameters use separate
+  register sequences, so only the caller's order shows it). With it
+  APhaseSoldierSummon's constructor verifies. Unk7F1E8F20 keeps (colour, range,
+  spin); nothing shows its order.
+- AWeaponRemedy's constructor: every scalar member is a member initialiser
+  (the TRef at 0x8C as well; assigning it in the body adds a release), the name
+  comes from `a_pString->GetString()`, and the model goes straight into the
+  TRef (`pModel = m_pUnkA8->GetModelInstance()`, no null test). 10
+  instructions are left: the scale vector at the end is stored y, z, x and
+  copied from r1 offsets in the original; no spelling tried changes that.

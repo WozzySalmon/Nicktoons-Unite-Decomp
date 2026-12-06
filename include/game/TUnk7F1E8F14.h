@@ -15,7 +15,7 @@ class AParticle;
 class TUnk7F1E8F14 {
 public:
     TUnk7F1E8F14();
-    TUnk7F1E8F14(const TVector4 &a_rcColour, TFLOAT a_fRange, TFLOAT a_fSpinSpeed);
+    TUnk7F1E8F14(TFLOAT a_fRange, const TVector4 &a_rcColour, TFLOAT a_fSpinSpeed);
 
     // Sets the colour, the ray's length and the spin speed (radians per
     // second).

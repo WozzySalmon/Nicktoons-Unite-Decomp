@@ -30,7 +30,7 @@ TDEFINE_CLASS_NORUNTIME(APhaseSoldierSummon, ANTWorldEntityAnimated, 0x10000, 1)
 
 APhaseSoldierSummon::APhaseSoldierSummon(ANTWorldEntity *a_pOwner)
     : ANTWorldEntityAnimated(lbl_8019701C), m_iUnk150(0), m_fUnk154(0.0f), m_pUnk158(a_pOwner),
-      m_oUnk170(TVector4(1.0f, 0.0f, 0.804f, 1.0f), TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk180, 0.0f),
+      m_oUnk170(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk180, TVector4(1.0f, 0.0f, 0.804f, 1.0f), 0.0f),
       m_pUnk1E0(TNULL), m_pUnk1E4(TNULL), m_pUnk1E8(TNULL)
 {
     Unk7F083FF4(TMatrix44::IDENTITY);

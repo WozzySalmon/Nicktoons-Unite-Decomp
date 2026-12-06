@@ -46,37 +46,29 @@ void AWeaponRemedy::InitialiseClass() {}
 void AWeaponRemedy::DeinitialiseClass() {}
 
 AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
-    : m_oUnk10(TVector4(0.812f, 0.996f, 0.004f, 1.0f), TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk114, 0.0f)
+    : m_oUnk10(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk114, TVector4(0.812f, 0.996f, 0.004f, 1.0f), 0.0f)
+    , m_pUnk80(TNULL)
+    , m_pUnk84(TNULL)
+    , m_pUnk88(TNULL)
+    , m_pUnk8C(TNULL)
     , m_oUnk90(
           TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk130,
           TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk134,
           30.0f)
+    , m_pUnkA8(TNULL)
+    , m_pUnkAC(TNULL)
+    , m_pUnkB0(TNULL)
+    , m_pUnkB4(TNULL)
+    , m_iUnkB8(0)
+    , m_iUnkC0(0)
+    , m_fUnkC4(0.0f)
+    , m_fUnkC8(0.0f)
 {
-    m_pUnk80 = TNULL;
-    m_pUnk84 = TNULL;
-    m_pUnk88 = TNULL;
-    m_pUnk8C = TNULL;
-
-    m_iUnkC0 = 0;
-    m_pUnkA8 = TNULL;
-    m_pUnkAC = TNULL;
-    m_pUnkB0 = TNULL;
-    m_pUnkB4 = TNULL;
-    m_iUnkB8 = 0;
-    m_fUnkC8 = 0.0f;
-    m_fUnkC4 = 0.0f;
 
     TUnk80195678 *pManager = TUnk80195678::ms_pSingleton;
     void *pObj = pManager->Unk7F021938(a_pString);
     if (pObj == TNULL) {
-        const TCHAR *szName;
-        if (a_pString->m_pPtr == TNULL) {
-            szName = TPString8::ms_sEmpty.m_pBuffer;
-        }
-        else {
-            szName = a_pString->m_pPtr->m_oString.m_pBuffer;
-        }
-        m_pUnkA8 = (AAnimatableObject *)pManager->Unk7F021524(szName, 0, 0);
+        m_pUnkA8 = (AAnimatableObject *)pManager->Unk7F021524(a_pString->GetString(), 0, 0);
     }
     else {
         m_pUnkA8 = (AAnimatableObject *)pManager->Unk7F02149C(pObj, 0, 0);
@@ -84,10 +76,7 @@ AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
 
     {
         TRef<AModelInstance> pModel;
-        AModelInstance *pM = m_pUnkA8->GetModelInstance();
-        if (pM != TNULL) {
-            pModel = pM;
-        }
+        pModel = m_pUnkA8->GetModelInstance();
         pModel->Unk7F05D0AC();
     }
 
@@ -102,25 +91,11 @@ AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
     m_pUnk8C->Unk7F05C808();
     m_pUnk8C->m_uiUnk14 |= 0x10;
 
-    {
-        TVector4 vColor;
-        vColor.x = 0.0f;
-        vColor.y = 0.0f;
-        vColor.z = 0.0f;
-        vColor.w = 1.0f;
-        m_pUnk8C->Unk7F05D2F0(vColor);
-    }
+    m_pUnk8C->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, 1.0f));
 
-    {
-        TFLOAT f118 = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk118;
-        TFLOAT f11C = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk11C;
-        TVector4 vScale;
-        vScale.x = f118;
-        vScale.y = f11C;
-        vScale.z = f118;
-        vScale.w = 1.0f;
-        m_pUnk8C->m_vUnk20 = vScale;
-    }
+    m_pUnk8C->m_vUnk20 = TVector4(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk118,
+                                  TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk11C,
+                                  TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk118, 1.0f);
 
     Unk7F19A1C8(0);
     Unk7F19A214();

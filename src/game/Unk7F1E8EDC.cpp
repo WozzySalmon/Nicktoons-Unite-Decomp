@@ -14,7 +14,7 @@
 
 extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
 
-TUnk7F1E8F14::TUnk7F1E8F14(const TVector4 &a_rcColour, TFLOAT a_fRange, TFLOAT a_fSpinSpeed)
+TUnk7F1E8F14::TUnk7F1E8F14(TFLOAT a_fRange, const TVector4 &a_rcColour, TFLOAT a_fSpinSpeed)
 {
     m_pParticle = TNULL;
     Unk7F1E8F20(a_rcColour, a_fRange, a_fSpinSpeed);
