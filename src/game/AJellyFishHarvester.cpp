@@ -19,6 +19,7 @@
 #include "game/AAISchedule.h"
 #include "game/AAIBehaviour.h"
 #include "game/AAnimatableObject.h"
+#include "game/TUnk7F068444.h"
 #include "game/AMotorComponent.h"
 #include "game/AAIPathFinder.h"
 #include "game/AGndMotorComponent.h"
@@ -745,19 +746,22 @@ void AJellyFishHarvester::Unk7F07C86C(TFLOAT a_fDeltaTime)
 
 void AJellyFishHarvester::Unk7F084690()
 {
-    TString8 sName1("fx_ddaytrooperexplosion", TNULL);
-    TString8 sName2("fx_ddaytrooperexplosionadd", TNULL);
-    TUnk80195DB8::ms_pSingleton->Unk7F1FF90C(m_vTranslation, lbl_80196F18, lbl_80196F14, sName1, sName2, 1,
-                                               TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 0, 0.75f);
-    m_pBottom->Unk7F08461C(0);
-    m_vec470 = m_vTranslation;
-    m_pUnk404->Unk7F0181B0(0);
+    TUnk80195DB8::GetSingleton()->Unk7F1FF90C(Unk7F0847A8(), lbl_80196F18, lbl_80196F14,
+                                               TString8("fx_ddaytrooperexplosion"),
+                                               TString8("fx_ddaytrooperexplosionadd"), 0,
+                                               TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 1, 0.75f);
+    m_pUnk20->m_iUnk38 = 0;
+    m_iUnk24 = 0;
+    m_pBottom->m_pAnimD0->GetModelRef()->m_vUnk20.Set(1.0f, 1.0f, 1.0f, 1.0f);
+    Unk7F08461C(0);
     m_pModel554->Unk7F05C010(0);
     m_pModel550->Unk7F05C010(0);
     m_pBottom->Unk7F0E804C(0);
     m_pModel558->Unk7F05C010(0);
     Unk7F0E652C(4);
-    m_pCrater->Unk7F084118(m_vTranslation);
+    TVector4 vPosition = m_vTranslation;
+    vPosition.y -= 1.2f;
+    m_pCrater->Unk7F084118(vPosition);
     m_pCrater->Unk7F08461C(1);
     m_pUnk404->Unk7F0181B0(0);
     Unk7F0E5F94();
