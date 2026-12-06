@@ -217,6 +217,15 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   instances whose mangled name appears within the unit's ranges in
   `symbols.txt`. `tools/fncmp.py` also emits the target function so you can
   verify it before renaming.
+- **A unit calling its own unnamed copy of a template function means another
+  template argument.** Under `-frepo` there is one copy per instance, so when a
+  unit calls a local `fn_` that is byte-identical to an already-named
+  `T2DynamicVector<A *>::Begin` elsewhere, its container holds some other type
+  (often a base class of `A` at offset 0). ASSeqController's actor vector is
+  `T2DynamicVector<TUnk7F23A0D8 *>`, not `<ANTWorldEntity *>`.
+- **Mangling adds `_` after a class name that ends in a digit** when another
+  name follows it directly: `Erase__t15T2DynamicVector1ZP12TUnk7F23A0D8GQ2t15T2DynamicVector1ZP12TUnk7F23A0D8_8Iterator`.
+  Check the object's symbol table (`powerpc-eabi-nm`) before renaming.
 - Define template member functions *outside* the class body in `include/toshi/`
   (if defined inside, they emit after the static initialiser). A tiny getter
   (`lwz r3, 8(r3); blr`) matches many templates, so identify the element type
