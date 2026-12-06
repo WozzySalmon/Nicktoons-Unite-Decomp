@@ -212,8 +212,8 @@ void ANickToonsWorldState::OnRemoval()
 
 void ANickToonsWorldState::OnResume(AGameState *a_pPreviousState)
 {
-    TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music");
-    ASoundManager::ms_pSingleton->Unk7F03E060(oName, 0);
+    ASoundManager::ms_pSingleton->Unk7F03E060(
+        TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music", TNULL), 0);
     TUnk80195710::ms_pSingleton->m_iUnk44 = 1;
     AGameState::OnResume(a_pPreviousState);
     if (m_iUnk88 == 0) {
