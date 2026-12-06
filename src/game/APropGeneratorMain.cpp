@@ -328,29 +328,22 @@ void APropGeneratorMain::Unk7F12D944(TINT a_iUnk)
 void APropGeneratorMain::Unk7F12D9A8(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
-        TINT iIndex = m_iIndex1F8;
-        TFLOAT fTmp = m_fUnk244;
-        TFLOAT fA = m_fUnk23C;
-        TFLOAT fB = m_fUnk240;
-        m_fUnk244 = 0.0f;
         m_iSaved258 = a_iUnk;
-        m_iSaved254 = iIndex;
-        m_fSaved248 = fA;
-        m_fSaved24C = fB;
-        m_fSaved250 = fTmp;
+        m_iSaved254 = m_iIndex1F8;
+        m_fSaved248 = m_fUnk23C;
+        m_fSaved24C = m_fUnk240;
+        m_fSaved250 = m_fUnk244;
         m_iIndex1F8 = 0;
         m_fUnk23C = 0.1f;
         m_fUnk240 = 0.0f;
-        return;
+        m_fUnk244 = 0.0f;
+    } else {
+        m_iSaved258 = 0;
+        m_iIndex1F8 = 0;
+        m_fUnk23C = m_fSaved248;
+        m_fUnk240 = m_fSaved24C;
+        m_fUnk244 = m_fSaved250;
     }
-    TFLOAT fA = m_fSaved248;
-    TFLOAT fB = m_fSaved24C;
-    TFLOAT fTmp = m_fSaved250;
-    m_iIndex1F8 = 0;
-    m_fUnk244 = fTmp;
-    m_fUnk23C = fA;
-    m_fUnk240 = fB;
-    m_iSaved258 = 0;
 }
 
 void APropGeneratorMain::Unk7F083C50()
@@ -365,25 +358,19 @@ void APropGeneratorMain::Unk7F12DA50()
     TString8 strTarget;
     TString8 strBarrier;
     for (TINT i = 0; i < 4; i++) {
-        {
-            TString8 strTmp = Unk7F12E568(i);
-            strTarget = strTmp;
-        }
-        {
-            TString8 strTmp = Unk7F12E5C0(i);
-            strBarrier = strTmp;
-        }
-        if (strTarget.Length() != 0) {
-            TPString8 pstrTarget = TPString8::Create(TUnk80196050::GetTPString8Pool(), strTarget);
-            TPString8 pstrBarrier = TPString8::Create(TUnk80196050::GetTPString8Pool(), strBarrier);
-            ANTWorldEntity *pTarget = ANTWorldEntity::Unk7F0835F0(pstrTarget);
-            ANTWorldEntity *pBarrier = ANTWorldEntity::Unk7F0835F0(pstrBarrier);
-            if (pTarget) {
-                pTarget->Unk7F084654();
-                Unk7F12E618(pTarget, i);
-                if (pBarrier)
-                    Unk7F12E628(pBarrier, i);
-            }
+        strTarget = Unk7F12E568(i);
+        strBarrier = Unk7F12E5C0(i);
+        if (strTarget.Length() == 0)
+            break;
+        APropInteractable *pTarget = static_cast<APropInteractable *>(ANTWorldEntity::Unk7F0835F0(
+            TPString8::Create(TUnk80196050::GetTPString8Pool(), strTarget)));
+        ANTWorldEntity *pBarrier = ANTWorldEntity::Unk7F0835F0(
+            TPString8::Create(TUnk80196050::GetTPString8Pool(), strBarrier));
+        if (pTarget) {
+            pTarget->Unk92(TUnk7F16810C_1);
+            Unk7F12E618(pTarget, i);
+            if (pBarrier)
+                Unk7F12E628(pBarrier, i);
         }
     }
 }
