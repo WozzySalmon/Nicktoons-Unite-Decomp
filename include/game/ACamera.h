@@ -154,6 +154,8 @@ class TUnk7F20E4B0 : public TUnkGUIElement {
 public:
     TUnk7F20E4B0() __asm__("__12TUnk7F20E4B0");
     virtual void GetDimensions(TFLOAT &a_rX, TFLOAT &a_rY) __asm__("GetDimensions__12TUnk7F20E4B0RfT1");
+    // Sets the font, the text and the scale.
+    void Unk7F20E544(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_fScale);
 
     TUINT8 m_aUnk4C[0x14];      // 0x4C..0x5F
     TUnkGUIElement *m_pUnk60;   // 0x60

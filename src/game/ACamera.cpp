@@ -621,38 +621,29 @@ TUnk7F01DBCC::TUnk7F01DBCC(TINT a_iUnk)
 
 TBOOL TUnk7F01DBCC::OnAttach()
 {
-    m_pElement28 = new TUnk7F20E4B0();
-    TUnk7F038C88 *p44 = new TUnk7F038C88();
-    TUnk7F038C88 *p48 = new TUnk7F038C88();
-    m_pElement44 = p44;
-    m_pElement48 = p48;
     m_pUnk58 = TUnk801956CC::ms_pSingleton;
-    TINT iZero = 0;
-    TUnk801956CC::ms_pSingleton->Unk7F20E544(&iZero, 0.0f);
-    m_pElement28->m_iUnk30 = 4;
-    m_pElement28->m_iUnk2C = 0;
-    m_pElement28->m_uiUnk44 |= 1;
-    TUINT32 uiColour = ((TUINT32)(TINT)(TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk34 * 255.0f) << 24) |
-                       ((TUINT32)(TINT)(TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk38 * 255.0f) << 16) |
-                       ((TUINT32)(TINT)(TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk30 * 255.0f) << 8) | 0xFF;
+    m_pElement28 = new TUnk7F20E4B0();
+    m_pElement28->Unk7F20E544((TINT)m_pUnk58, (const TWCHAR *)L"", 0.0f);
+    m_pElement28->SetAttachment(0, 4);
+    m_pElement28->m_uiUnk44 = 1;
+    m_pElement28->SetFlag(1, TFALSE);
+    TUINT32 uiColour = ((TUINT32)(TINT)(TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk30 * 255.0f) << 24) |
+                       ((TUINT32)(TINT)(TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk34 * 255.0f) << 16) |
+                       ((TUINT32)(TINT)(TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk38 * 255.0f) << 8) | 0xFF;
     m_pElement28->m_oText.m_uiColour = uiColour;
-    TUnk80195DE0::ms_pSingleton->m_pUnk24->AddChildTail(static_cast<TUnkGUIElement *>(m_pElement28));
-    p44->Unk16(1);
-    p48->Unk16(1);
+    Unk7F01E2D4((const TWCHAR *)L"");
+    m_pElement44 = new TUnk7F038C88();
+    m_pElement48 = new TUnk7F038C88();
+    m_pElement44->SetEnabled(TTRUE);
+    m_pElement48->SetEnabled(TTRUE);
     TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
-    TUnkGUIElement *pElem = static_cast<TUnkGUIElement *>(p44);
-    pElem->Unk7F2AC218();
-    pElem->m_pParent = TNULL;
-    pElem->m_iUnk30 = 0;
-    pElem->m_iUnk2C = 0;
-    pElem = static_cast<TUnkGUIElement *>(p48);
-    pElem->Unk7F2AC218();
-    pElem->m_pParent = TNULL;
-    pElem->m_iUnk30 = 0;
-    pElem->m_iUnk2C = 0;
-    pRoot->AddChildTail(pElem);
-    pRoot->AddChildTail(static_cast<TUnkGUIElement *>(p44));
-    pRoot->AddChildTail(static_cast<TUnkGUIElement *>(m_pElement28));
+    m_pElement44->RemoveFromParent();
+    m_pElement44->SetAttachment(0, 0);
+    m_pElement48->RemoveFromParent();
+    m_pElement48->SetAttachment(0, 0);
+    pRoot->AddChildTail(m_pElement48);
+    pRoot->AddChildTail(m_pElement44);
+    pRoot->AddChildTail(m_pElement28);
     return TTRUE;
 }
 

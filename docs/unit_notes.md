@@ -15991,3 +15991,13 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     before the end test (ours had overwritten the last entry). The search
     walks a pointer with a count-down `do { } while (--j != 0)` (12 entries,
     `mtctr`/`bdnz`), indexing the end test with the slot counter.
+- `game/ACamera.cpp` TUnk7F01DBCC::OnAttach rewritten from the original
+  (32 off, all in the colour packing's scheduling): it stores the font
+  singleton at 0x58 first, gives the text element that font, `L""` and
+  scale 0 (Unk7F20E544, now declared on ACamera.h's stand-in), sets
+  attachment (0, 4), 0x44 = 1, clears flag 1, packs the colour from tuning
+  0x30/0x34/0x38 (ours had 0x34/0x38/0x30), calls Unk7F01E2D4(`L""`),
+  enables both pictures through slot 16 (SetEnabled, ours called slot 17),
+  detaches them and adds bar, background and text to the GUI root.
+- `game/Unk7F016E88.cpp` fn_7F016F84: the two pictures are enabled through
+  slot 16 (SetEnabled), not slot 17.

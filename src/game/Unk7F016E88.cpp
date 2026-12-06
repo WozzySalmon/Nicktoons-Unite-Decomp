@@ -80,7 +80,7 @@ TBOOL TUnk7F016E88::OnAttach()
                       (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
     m_pUnk84->SetSection(pSection);
     m_pUnk84->m_iUnk94 = m_iUnk8C;
-    m_pUnk84->Unk16(1);
+    m_pUnk84->SetEnabled(TTRUE);
     m_pUnk84->m_uiUnk44 = 1;
     m_pUnk84->m_uiFlags &= ~1;
 
@@ -96,7 +96,7 @@ TBOOL TUnk7F016E88::OnAttach()
     TVector2 vSpan(vUV1.x - vUV0.x, vUV1.y - vUV0.y);
     m_vUnk90 = vSpan;
     m_fUnk98 = (TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08);
-    m_pUnk80->Unk16(1);
+    m_pUnk80->SetEnabled(TTRUE);
     m_pUnk80->m_uiFlags &= ~1;
 
     TUnkGUIElement *pElement = m_pUnk84;
