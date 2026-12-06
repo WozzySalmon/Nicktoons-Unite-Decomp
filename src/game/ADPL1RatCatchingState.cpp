@@ -215,14 +215,10 @@ TUnk7F1FFB9C::TUnk7F1FFB9C()
     m_iUnk88 = -1;
     m_fUnk04 = 0.0f;
     m_fUnk08 = 0.0f;
-    TINT iZero = 0;
-    TUnk7F1FFB9CPair *pPair = &m_aPair0C[0];
-    TINT i = 15;
-    do {
-        pPair->m_pTarget = TNULL;
-        pPair->m_fTimer = 0.0f;
-        pPair++;
-    } while (--i != 0);
+    for (TINT i = 0; i < 15; i++) {
+        m_aPair0C[i].m_pTarget = TNULL;
+        m_aPair0C[i].m_fTimer = 0.0f;
+    }
 }
 
 void TUnk7F1FFB9C::Unk7F1FFBE8(TINT a_iUnk)

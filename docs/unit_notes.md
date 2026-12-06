@@ -15457,3 +15457,4 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   original stores the table's allocated size and entries before loading
   the file name; a member-constructor form and both store orders did not
   change that).
+- TUnk7F1FFB9C's constructor matches with a plain indexed loop over its fifteen pairs (the draft's counted-down do/while gave other registers).
