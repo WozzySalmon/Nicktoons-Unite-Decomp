@@ -105,6 +105,8 @@ TBOOL APhaseSoldierSchedule::Unk7F1C0EC0(TINT a_iUnk)
         return 1;
     case 0x66:
     case 0x67:
+    case 0x69:
+    case 0x6A:
     case 0x6B:
     case 0x10:
         ((TUnk7F0EDF34 *)m_pUnk20)->Unk33(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1);
