@@ -250,51 +250,39 @@ void ADeathZone::Unk7F082B5C(TFLOAT a_fDeltaTime)
         ADeathZoneEntry *pEntry = oIt.m_pNode;
         oIt.m_pNode = pEntry->NextEntry();
         if (pEntry->m_iUnk14 == 2)
-            continue;
-        ANTCharEntity *pChar = pEntry->m_pUnk08;
-        if (pChar->GetClass()->IsA(&AEnemy::ms_oClass)) {
-            (static_cast<AEnemy *>(pChar))->m_oUnk3D4.m_Values[0] |= 4;
-            pChar->Unk7F084650(static_cast<TObject *>(this), 0x68, &m_vTranslation);
-            m_oList.Unk7F15F974();
+            return;
+        if (pEntry->m_pUnk08->IsA(&AEnemy::ms_oClass)) {
+            AEnemy *pEnemy = (AEnemy *)pEntry->m_pUnk08;
+            pEnemy->m_oUnk3D4.m_Values[0] |= 4;
+            pEntry->m_pUnk08->Unk7F084650(static_cast<TObject *>(this), 0x68, &m_vTranslation);
+            pEntry->Remove();
             s_aADeathZoneFreeList80197404.PushBack(pEntry);
-            continue;
         }
         if (pEntry->m_iUnk14 == 0) {
-            TFLOAT fTime = pEntry->m_fUnk0C - a_fDeltaTime;
-            pEntry->m_fUnk0C = fTime;
-            if (!(fTime > 0.0f)) {
+            pEntry->m_fUnk0C -= a_fDeltaTime;
+            if (!(pEntry->m_fUnk0C > 0.0f)) {
                 TINT iFlags;
-                pChar->Unk7F084650(static_cast<TObject *>(this), 0x68, &m_vTranslation);
-                pChar->Unk7F080240();
-                if (pChar->GetClass()->IsA(&APlayerEntity::ms_oClass)) {
-                    (static_cast<APlayerEntity *>(pChar))->m_uiFlags528 = 0;
+                pEntry->m_pUnk08->Unk7F084650(static_cast<TObject *>(this), 0x68, &m_vTranslation);
+                if (pEntry->m_pUnk08->IsA(&APlayerEntity::ms_oClass)) {
+                    pEntry->m_pUnk08->Unk7F080240();
+                    static_cast<APlayerEntity *>(pEntry->m_pUnk08)->m_uiFlags528 = 0;
                     iFlags = lbl_80197CFC | 0x108;
                 } else {
-                    pChar->Unk7F080240();
-                    if (pChar->GetClass()->IsA(&AEnemy::ms_oClass))
+                    pEntry->m_pUnk08->Unk7F080240();
+                    if (pEntry->m_pUnk08->IsA(&AEnemy::ms_oClass))
                         iFlags = lbl_80197CFC | 0xA;
                     else
                         iFlags = lbl_80197CFC | 8;
                 }
-                pChar->m_iUnk24 = iFlags;
-                if (pChar->Unk7F08466C() != 0) {
-                    ANTEntityComponent *pComponent = TNULL;
-                    T2SList<ANTEntityComponent>::Iterator it(pChar->m_oComponentList.m_oRoot.m_pNext);
-                    T2SList<ANTEntityComponent>::Iterator end(&pChar->m_oComponentList.m_oRoot);
-                    while (it != end) {
-                        ANTEntityComponent *pTest = it;
-                        if (pTest->GetClass()->IsA(&APlayerInputComponent::ms_oClass) == 1)
-                            pComponent = pTest;
-                        if (pComponent != TNULL)
-                            break;
-                        it++;
-                    }
-                    if (pComponent != TNULL)
-                        (static_cast<APlayerInputComponent *>(pComponent))->m_fUnk98 = 0.2f;
+                pEntry->m_pUnk08->m_iUnk24 = iFlags;
+                if (pEntry->m_pUnk08->Unk7F080388()) {
+                    APlayerInputComponent *pInput = pEntry->m_pUnk08->FindComponent<APlayerInputComponent>();
+                    if (pInput != TNULL)
+                        pInput->m_fUnk98 = 0.2f;
                 }
                 pEntry->m_iUnk14 = 1;
-                pChar->m_iUnk22C = 1;
-                pChar->m_iUnk2CC = 1;
+                pEntry->m_pUnk08->m_iUnk22C = 1;
+                pEntry->m_pUnk08->m_iUnk2CC = 1;
             }
         } else if (pEntry->m_iUnk14 == 1) {
             Unk7F15F584(pEntry, a_fDeltaTime);
