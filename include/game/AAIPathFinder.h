@@ -15,6 +15,8 @@
 // the functions below are in game/AAIPathFinder.cpp. The names of the path
 // entry points are the ones main's header already gives (OpenToshi's).
 struct TUnk7F1BF6C0 {
+    TUnk7F1BF6C0() : m_iFilledSize(0) {}
+
     AAINode *m_apNodes[3]; // 0x00
     TUINT8 m_aUnk0C[4];         // 0x0C..0x0F
     TVector4 m_vPosition;       // 0x10

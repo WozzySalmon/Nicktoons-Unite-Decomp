@@ -10,17 +10,13 @@
 #include "game/ANTWorldEntity.h"
 #include "toshi/T2GlobalAllocator.h"
 
-extern T2GlobalAllocator lbl_80197624;
+extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 
 TDEFINE_CLASS(AAIPathFinder, ANavigatingComponent, 0x10000, 16);
 
 AAIPathFinder::AAIPathFinder()
-    : ANTEntityComponent(), m_oNodes(&lbl_80197624, 0x10, 0x10)
+    : ANTEntityComponent(), m_pProbe(TNULL), m_iUnk1C(0xFF), m_oNodes(&lbl_80197624, 0x10, 0x10)
 {
-    m_oStartCache.m_iFilledSize = 0;
-    m_oEndCache.m_iFilledSize = 0;
-    m_iUnk1C = 0xFF;
-    m_pProbe = TNULL;
 }
 
 AAIPathFinder::~AAIPathFinder()
@@ -235,10 +231,14 @@ TINT AAIPathFinder::PathFindNetwork(const TVector4 &a_rvStart, AAINode *a_pEndNo
     if (a_pEndNode == TNULL || a_pEndNode->m_uiSegmentID != pStartNode->m_uiSegmentID)
         return -1;
     if (PathFindNetwork(pStartNode, a_pEndNode, a_pPath) > 0) {
-        if (iMoveKind == 1)
-            a_pPath->m_Path.Front()->m_uiFlags |= 2;
-        else if (iMoveKind == 2)
-            a_pPath->m_Path.Front()->m_uiFlags |= 4;
+        switch (iMoveKind) {
+        case 2:
+            AAIWaypointSetFlag(a_pPath->m_Path.Front()->m_auiFlags, 2);
+            break;
+        case 1:
+            AAIWaypointSetFlag(a_pPath->m_Path.Front()->m_auiFlags, 1);
+            break;
+        }
         return 1;
     }
     return -1;
@@ -246,68 +246,74 @@ TINT AAIPathFinder::PathFindNetwork(const TVector4 &a_rvStart, AAINode *a_pEndNo
 
 TINT AAIPathFinder::PathFindNetwork(AAINode *a_pStartNode, AAINode *a_pEndNode, AAIPath *a_pPath)
 {
-    ANTCharEntity *pEntity = (ANTCharEntity *)m_pUnk0C;
     m_oNodes.Clear();
-    if (!AAINetwork::GetSingleton()->FindPath(a_pStartNode, a_pEndNode, &m_oNodes, pEntity, m_iUnk1C, 0, TNULL))
-        return -1;
-
-    a_pPath->ClearPath();
-    T2DynamicVector<AAINode *>::Iterator it = m_oNodes.End();
-    T2DynamicVector<AAINode *>::Iterator begin = m_oNodes.Begin();
-    AAIWaypoint *pPrevious = TNULL;
-    do {
-        --it;
-        AAINode *pNode = it.Value();
-        AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
-        pWaypoint->m_vPosition = pNode->m_vPosition;
-        pWaypoint->m_fRadius = 0.01f;
-        pWaypoint->m_pNode = (AAINode *)pNode;
-        AAIWaypointClearFlags(pWaypoint);
-        a_pPath->m_Path.PushBack(pWaypoint);
-        if (pPrevious != TNULL) {
-            AAILink *pLink = pPrevious->m_pNode->GetLinkTo((AAINode *)pNode);
-            if (pLink != TNULL && pLink->m_iMoveType == 1) {
+    if (AAINetwork::GetSingleton()->FindPath(a_pStartNode, a_pEndNode, &m_oNodes,
+                                             (ANTCharEntity *)m_pUnk0C, m_iUnk1C, 0, TNULL)) {
+        a_pPath->ClearPath();
+        T2DynamicVector<AAINode *>::Iterator it = m_oNodes.End();
+        AAIWaypoint *pPrevious = TNULL;
+        T2DynamicVector<AAINode *>::Iterator begin = m_oNodes.Begin();
+        do {
+            --it;
+            AAINode *pNode = it.Value();
+            AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
+            pWaypoint->m_vPosition = pNode->m_vPosition;
+            pWaypoint->m_fRadius = 0.01f;
+            pWaypoint->m_pNode = pNode;
+            for (TINT i = 0; i >= 0; i--)
+                (&pWaypoint->m_uiFlags)[i] = 0;
+            static_cast<T2GenericDList &>(a_pPath->m_Path).PushBack(pWaypoint);
+            // Network links always exist between consecutive path nodes.
+            if (pPrevious != TNULL && pPrevious->m_pNode->GetLinkTo(pNode)->m_iMoveType == 1) {
                 pPrevious->m_fRadius = 0.05f;
                 pWaypoint->m_fRadius = 0.05f;
             }
-        }
-        pPrevious = pWaypoint;
-    } while (it != begin);
-    return 1;
+            pPrevious = pWaypoint;
+        } while (it != begin);
+        return 1;
+    }
+    return -1;
 }
 
 TINT AAIPathFinder::PathFindNetwork(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, AAIPath *a_pPath)
 {
     TINT iStartMoveKind;
     AAINode *pStartNode = GetClosestReachableNode(a_rvStart, m_oStartCache, iStartMoveKind, 0, 1);
-    if (pStartNode == TNULL)
-        return -1;
-    if (PathFindLocal(a_rvStart, pStartNode->m_vPosition, a_pPath, 0.01f) <= 0)
-        return -1;
-    TINT iEndMoveKind;
-    AAINode *pEndNode = GetClosestReachableNode(a_rvGoal, m_oEndCache, iEndMoveKind, 1, 1);
-    if (pEndNode == TNULL || pEndNode->m_uiSegmentID != pStartNode->m_uiSegmentID)
-        return -1;
-    if (PathFindLocal(pEndNode->m_vPosition, a_rvGoal, a_pPath, 0.01f) <= 0)
-        return -1;
-    if (PathFindNetwork(pStartNode, pEndNode, a_pPath) <= 0)
-        return -1;
-
-    AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
-    pWaypoint->m_vPosition = a_rvGoal;
-    pWaypoint->m_fRadius = 0.01f;
-    pWaypoint->m_pNode = TNULL;
-    AAIWaypointClearFlags(pWaypoint);
-    a_pPath->m_Path.PushBack(pWaypoint);
-    if (iEndMoveKind == 1)
-        pWaypoint->m_uiFlags |= 2;
-    else if (iEndMoveKind == 2)
-        pWaypoint->m_uiFlags |= 4;
-    if (iStartMoveKind == 1)
-        a_pPath->m_Path.Front()->m_uiFlags |= 2;
-    else if (iStartMoveKind == 2)
-        a_pPath->m_Path.Front()->m_uiFlags |= 4;
-    return 1;
+    if (pStartNode != TNULL && PathFindLocal(a_rvStart, pStartNode->m_vPosition, a_pPath, 0.01f) > 0) {
+        TINT iEndMoveKind;
+        AAINode *pEndNode = GetClosestReachableNode(a_rvGoal, m_oEndCache, iEndMoveKind, 1, 1);
+        if (pEndNode != TNULL && pEndNode->m_uiSegmentID == pStartNode->m_uiSegmentID &&
+            PathFindLocal(pEndNode->m_vPosition, a_rvGoal, a_pPath, 0.01f) > 0 &&
+            PathFindNetwork(pStartNode, pEndNode, a_pPath) > 0) {
+            AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
+            pWaypoint->m_vPosition = a_rvGoal;
+            pWaypoint->m_fRadius = 0.01f;
+            pWaypoint->m_pNode = TNULL;
+            for (TINT i = 0; i >= 0; i--)
+                (&pWaypoint->m_uiFlags)[i] = 0;
+            static_cast<T2GenericDList &>(a_pPath->m_Path).PushBack(pWaypoint);
+            // The start node's move kind marks the last waypoint and the end node's
+            // the first (the other way round from what the names suggest).
+            switch (iStartMoveKind) {
+            case 2:
+                AAIWaypointSetFlag(pWaypoint->m_auiFlags, 2);
+                break;
+            case 1:
+                AAIWaypointSetFlag(pWaypoint->m_auiFlags, 1);
+                break;
+            }
+            switch (iEndMoveKind) {
+            case 2:
+                AAIWaypointSetFlag(a_pPath->m_Path.Front()->m_auiFlags, 2);
+                break;
+            case 1:
+                AAIWaypointSetFlag(a_pPath->m_Path.Front()->m_auiFlags, 1);
+                break;
+            }
+            return 1;
+        }
+    }
+    return -1;
 }
 
 TBOOL AAIPathFinder::DestinationValid(const TVector4 &a_rvGoal, TVector4 *a_pOutPosition)
@@ -454,14 +460,16 @@ TBOOL AAIPathFinder::Unk7F1BFBC0(const TVector4 &a_rvStart, const TVector4 &a_rv
 
 TBOOL AAIPathFinder::IsBlocked(TINT a_eProbeResult)
 {
-    if (a_eProbeResult >= 0) {
-        if (a_eProbeResult > 4) {
-            if (a_eProbeResult == 5)
-                return TFALSE;
-            else
-                return TTRUE;
-        } else
-            return TTRUE;
-    } else
+    switch (a_eProbeResult) {
+    case 0:
+    case AAIMoveProbe::PROBERESULT_PushableObject:
+    case AAIMoveProbe::PROBERESULT_Object:
+    case AAIMoveProbe::PROBERESULT_Wall:
+    case AAIMoveProbe::PROBERESULT_NoGround:
         return TTRUE;
+    case AAIMoveProbe::PROBERESULT_Clear:
+        return TFALSE;
+    default:
+        return TTRUE;
+    }
 }

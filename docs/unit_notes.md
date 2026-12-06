@@ -15041,3 +15041,23 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     is now the member `T2DList<T>::Unk7F1BD934(T *) const` (the name is not
     known); the constructor is gone. AttemptSteer passes its result straight
     to `InsertBefore`.
+- **AAIPathFinder: constructor, IsBlocked and the three PathFindNetwork
+  overloads verified.**
+  - The constructor sets `m_pProbe` and `m_iUnk1C` in its initialiser
+    list. The caches (`TUnk7F1BF6C0`) got an inline constructor that zeroes
+    `m_iFilledSize`. `lbl_80197624` is declared with its `__asm__` label,
+    which gives the original's `li r4, lbl@sda21`.
+  - IsBlocked is a switch: cases 0-4 return TRUE, Clear returns FALSE, the
+    default returns TRUE (three return blocks).
+  - The waypoint makers clear the flags with the one-byte loop
+    (`for (i = 0; i >= 0; i--) (&m_uiFlags)[i] = 0;`), not
+    `AAIWaypointClearFlags`. They append through the generic
+    `T2GenericDList::PushBack` (fn_7F00FBB4). They set the move-kind
+    flags with `switch (kind) { case 2: SetFlag(2); break; case 1:
+    SetFlag(1); break; }`, case 2 first.
+  - `(node, node)` has no null test on `GetLinkTo`'s result. Its success
+    path is inside `if (FindPath(...)) { ... return 1; } return -1;`, and
+    the entity is passed as `m_pUnk0C` with no local.
+  - `(vec, vec)` nests its tests the same way (one shared `return -1`). Its
+    flags are the other way round from the names: the start node's move
+    kind goes on the new last waypoint and the end node's on the front.
