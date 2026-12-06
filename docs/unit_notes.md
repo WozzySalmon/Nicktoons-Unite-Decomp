@@ -14959,7 +14959,11 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   flag (OpenToshi's order). The only difference left is the flags'
   move type: the original keeps the two bit tests and the result in one
   register (`li r0,1; bne store` after the first test, and the second test's
-  0 is stored as the result); no `?:` or `if` chain tried gives that.
+  0 is stored as the result). The closest form (7 words off, same length)
+  is `if (IsFlagSet(1) == TTRUE) type = 1; else type = IsFlagSet(2) ? 2 : 0;`:
+  the first test becomes `cmpwi r0,1; beq` where the original has
+  `cmpwi r0,0; li r0,1; bne`, and the second keeps an extra `li r0,0`.
+  About 40 `?:`, `if`, `switch` and `TTRUE`/`TFALSE` forms were tried.
   - The function at 0x7F1BD97C is `T2DList<AAIWaypoint>::Begin() const`,
     not the `Iterator(const T2DList *)` constructor it was named after: the
     bodies are the same (`lwz r0,0(r4); mr r9,r3; stw r0,0(r9)`), but every
