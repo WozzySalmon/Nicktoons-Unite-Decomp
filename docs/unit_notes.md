@@ -15746,3 +15746,14 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   loop's iterator temporaries). Still 1 short: the original copies the current node
   to r11 for the compare (`mr r11, r9`); a functor, reference local or pointer
   comparator all give the same code.
+
+### Wrong virtual slots found by comparing call slots (APropPickupable, APropDoorElectric)
+- A scan of every differing function's virtual-call offsets (`lha rX, OFF(rVtbl)`)
+  against the original's finds calls to the wrong slot. Fixed so far:
+  - APropPickupable::Unk7F169F20 and Unk7F169F7C call slot 33
+    (`Unk7F084650(TObject *, 0x6E / 0x6F, ...)`), not slot 32; Unk7F169F20 reads
+    `m_pUnk34` of the object itself (no entity adjust); Unk7F169F7C tests the first
+    hash result against `this` on every pass (a game bug, kept).
+  - APropPickupable::Unk7F084654 tests slot 49 `Unk7F0846A4(TNULL)`, not slot 48.
+  - APropDoorElectric::Unk7F083FF4 calls slot 66 `Unk7F082B04(v)`, not slot 65, and
+    copies the transform inside the loop (each beam gets one offset, not a running sum).

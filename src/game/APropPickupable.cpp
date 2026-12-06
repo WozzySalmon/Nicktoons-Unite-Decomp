@@ -274,8 +274,8 @@ void APropPickupable::Unk7F169CE0(TObject &a_rObject)
 
 void APropPickupable::Unk7F169F20(TObject &a_rObject)
 {
-    Unk7F169CE0(*((TUnk7F068444 *)EntityFromObject(a_rObject))->m_pUnk34);
-    Unk7F0836B8(*static_cast<TObject *>(this), &m_vUnk170, TNULL, TNULL);
+    Unk7F169CE0(*((TUnk7F068444 *)&a_rObject)->m_pUnk34);
+    Unk7F084650(static_cast<TObject *>(this), 0x6E, TNULL);
     m_pUnk208 = TNULL;
 }
 
@@ -284,9 +284,10 @@ void APropPickupable::Unk7F169F7C()
     TUINT32 uiCount = 0;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
         &m_vTranslation, &uiCount, TNULL, 0, 0x1F4, 0, 1.0f);
+    // The original tests the first result on every pass (a game bug).
     for (TUINT32 i = 0; i < uiCount; i++) {
-        if (pResults[i].m_pEntity != this)
-            pResults[i].m_pEntity->Unk7F0836B8(*static_cast<TObject *>(this), &m_vUnk170, &m_vTranslation, TNULL);
+        if (pResults->m_pEntity != this)
+            pResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x6F, &m_vTranslation);
     }
 }
 
@@ -457,7 +458,7 @@ void APropPickupable::Unk84(TINT a_iUnk)
 
 void APropPickupable::Unk7F084654()
 {
-    if (Unk7F08469C()) {
+    if (Unk7F0846A4(TNULL)) {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
         oModel->Unk7F05C628();
     }

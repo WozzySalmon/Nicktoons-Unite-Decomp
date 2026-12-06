@@ -158,12 +158,10 @@ void APropDoorElectric::Unk7F083FF4(const TMatrix44 &a_rcTransform)
 {
     AWorldPropStatic::Unk7F083FF4(a_rcTransform);
 
-    {
+    for (TINT i = 0; i < 3; i++) {
         TMatrix44 oMatrix = a_rcTransform;
-        for (TINT i = 0; i < 3; i++) {
-            oMatrix.GetTranslation().y += s_afOffsets[i];
-            m_aUnk110[i].Unk7F141884(oMatrix);
-        }
+        oMatrix.GetTranslation().y += s_afOffsets[i];
+        m_aUnk110[i].Unk7F141884(oMatrix);
     }
 
     TVector4 v = ms_vUnk;
@@ -172,7 +170,7 @@ void APropDoorElectric::Unk7F083FF4(const TMatrix44 &a_rcTransform)
     v.y = TMath::Abs(v.y);
     v.z = TMath::Abs(v.z);
 
-    Unk7F084790(&v, 0);
+    Unk7F082B04(v);
     Unk7F0827A0();
     m_pUnk20->m_vUnk20 = v;
 }
