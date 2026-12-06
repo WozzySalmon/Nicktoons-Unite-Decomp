@@ -699,15 +699,11 @@ void TFileLexerUTF8::Define(const TCHAR *a_szDefinition)
 
 TBOOL TFileLexerUTF8::IfDef(const TCHAR *a_szDefinition)
 {
-    TINT iIndex = (m_aDefines.Size() == 0) ? -1 : 0;
-    while (iIndex != -1) {
-        TPooledString8 *pString = m_aDefines.m_pData[iIndex].m_pPtr;
-        const TCHAR *szString = pString ? pString->GetString() : TPString8::ms_sEmpty.m_pBuffer;
-        if (TStringManager::String8Compare(a_szDefinition, szString, -1) == 0)
+    TArray<TPString8>::Iterator it = m_aDefines.Begin();
+    TArray<TPString8>::Iterator end = m_aDefines.End();
+    for (; it != end; ++it) {
+        if (TStringManager::String8Compare(a_szDefinition, (*it).GetString(), -1) == 0)
             return TTRUE;
-        iIndex++;
-        if (iIndex >= m_aDefines.Size() || iIndex == 0)
-            iIndex = -1;
     }
     return TFALSE;
 }
@@ -722,12 +718,12 @@ void TFileLexerUTF8::fillLookAhead()
 
 void TFileLexerUTF8::Token::assign(const Token &a_rOther)
 {
-    if (IsStringType(m_eType)) {
-        if (!IsStringType(a_rOther.m_eType))
-            GetString() = (TPooledString8 *)TNULL;
-    } else if (IsStringType(a_rOther.m_eType)) {
-        m_uValue.pString = TNULL;
-    }
+    // Release the string if the new value isn't one; start an empty one if
+    // it is and the old value wasn't.
+    if (IsStringType(m_eType) && !IsStringType(a_rOther.m_eType))
+        GetString() = (TPooledString8 *)TNULL;
+    else if (!IsStringType(m_eType) && IsStringType(a_rOther.m_eType))
+        new (&GetString()) TPString8();
 
     m_eType = a_rOther.m_eType;
     m_iLine = a_rOther.m_iLine;
@@ -740,8 +736,10 @@ void TFileLexerUTF8::Token::assign(const Token &a_rOther)
             GetString() = a_rOther.GetString();
             break;
         case TFileLexer::TOKEN_INTEGER:
-        case TFileLexer::TOKEN_UINTEGER:
             m_uValue.iValue = a_rOther.m_uValue.iValue;
+            break;
+        case TFileLexer::TOKEN_UINTEGER:
+            m_uValue.uiValue = a_rOther.m_uValue.uiValue;
             break;
         case TFileLexer::TOKEN_FLOAT:
             m_uValue.fValue = a_rOther.m_uValue.fValue;

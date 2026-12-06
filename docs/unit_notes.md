@@ -15220,3 +15220,10 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   temporary dies before the type is compared).
 - PeekNextToken: `if (a >= buffered) while (buffered <= a) {...}` (two entry
   tests in the original).
+- Token::assign: `if (str(this) && !str(other)) release; else if (!str(this)
+  && str(other)) new (&GetString()) TPString8();` (the placement new's null
+  test is the `cmpwi r31,-8`), and TOKEN_INTEGER / TOKEN_UINTEGER as separate
+  cases (GCC merges their code, but the switch tree keeps both nodes).
+- IfDef walks m_aDefines with Begin()/End() iterators in the original (index
+  -1 ends it); our iterator form scores the same as the index loop (44.5%):
+  the original's Begin() stores the default (0, 0) inside each branch.
