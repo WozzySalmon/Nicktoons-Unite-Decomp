@@ -31,19 +31,15 @@ APropAnemone::APropAnemone()
 
 APropAnemone::~APropAnemone()
 {
-    AAnimatableObject *pObject = m_pAnimD0;
-    if (pObject != TNULL) {
-        {
-            TRef<ANamedAnimationSet> oSet(pObject->m_oUnk18.m_pNamedAnimationSet);
-            oSet->Unk7F023B6C(m_pAnimation1);
+    if (m_pAnimD0) {
+        if (m_pAnimation1) {
+            m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_pAnimation1);
+            delete m_pAnimation1;
         }
-        delete m_pAnimation1;
-
-        {
-            TRef<ANamedAnimationSet> oSet(pObject->m_oUnk18.m_pNamedAnimationSet);
-            oSet->Unk7F023B6C(m_pAnimation2);
+        if (m_pAnimation2) {
+            m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_pAnimation2);
+            delete m_pAnimation2;
         }
-        delete m_pAnimation2;
     }
 }
 
@@ -84,9 +80,7 @@ void APropAnemone::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                 pAnimation->Unk7F0246C8(0.5f);
 
             TFLOAT fLength = m_pAnimD0->Unk7F020F98(lbl_80196E80);
-            TRef<AModelInstance> oModel;
-            oModel = m_pAnimD0->GetModelInstance();
-            oModel->Unk7F05D9BC(0, fLength);
+            m_pAnimD0->GetModelRef()->Unk7F05D9BC(0, fLength);
         }
     }
 }
@@ -97,15 +91,11 @@ void APropAnemone::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     APropTramp::Unk7F0828CC(a_pProperties);
     APropAnemone::Unk03();
 
-    TINT iMode = m_iUnk1AC != 0 ? 0 : 1;
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
-        oModel->Unk7F05D9BC(iMode, 0.2f);
-    }
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
-        oModel->Unk7F05CA5C();
-    }
+    if (m_iUnk1AC != 0)
+        m_pAnimD0->GetModelRef()->Unk7F05D9BC(0, 0.0f);
+    else
+        m_pAnimD0->GetModelRef()->Unk7F05D9BC(1, 0.0f);
+    m_pAnimD0->GetModelRef()->Unk7F05CA5C();
 }
 
 void APropAnemone::Unk7F084658()
@@ -127,36 +117,20 @@ void APropAnemone::Unk7F07DB8C()
 {
     APropTramp::Unk7F07DB8C();
 
-    {
-        TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
-    }
-
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
     m_pAnimation1 = new TUnk7F022F6C(&lbl_80197624);
     m_pAnimation2 = new TUnk7F022F6C(&lbl_80197624);
-
     TUnk7F023748 oVec;
 
-    TBOOL bAdded1;
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
-        bAdded1 = m_pAnimation1->Unk7F02322C(&lbl_80196E80, oModel->Unk7F05BBAC(), oVec);
-    }
-    if (bAdded1) {
-        TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
-        oSet->Unk7F023B6C(m_pAnimation1);
+    if (m_pAnimation1->Unk7F02322C(&lbl_80196E80, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec)) {
+        pSet->Unk7F023B34(m_pAnimation1);
     } else {
         delete m_pAnimation1;
         m_pAnimation1 = TNULL;
     }
 
-    TBOOL bAdded2;
-    {
-        TRef<AModelInstance> oModel(m_pAnimD0->GetModelInstance());
-        bAdded2 = m_pAnimation2->Unk7F02322C(&lbl_8019709C, oModel->Unk7F05BBAC(), oVec);
-    }
-    if (bAdded2) {
-        TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
-        oSet->Unk7F023B6C(m_pAnimation2);
+    if (m_pAnimation2->Unk7F02322C(&lbl_8019709C, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec)) {
+        pSet->Unk7F023B34(m_pAnimation2);
     } else {
         delete m_pAnimation2;
         m_pAnimation2 = TNULL;
@@ -165,19 +139,22 @@ void APropAnemone::Unk7F07DB8C()
     if (m_iUnk1AC == 0) {
         TUnk7F02496C *pAnimation = m_pAnimD0->PlayAnimation(lbl_80196E80);
         if (pAnimation)
-            pAnimation->Unk7F0246C8(-1.0f);
+            pAnimation->Unk7F0246C8(0.0f);
     } else {
         TUnk7F02496C *pAnimation = m_pAnimD0->PlayAnimation(lbl_80196E4C);
         if (pAnimation)
-            pAnimation->Unk7F0246C8(-1.0f);
+            pAnimation->Unk7F0246C8(0.0f);
     }
 }
 
+// A file-scope (0, -1, 0, 1): the original reads it from the first constant of
+// the unit's .rodata, before every function's own constants.
+static const TFLOAT s_afDown[4] = { 0.0f, -1.0f, 0.0f, 1.0f };
+
 void APropAnemone::Unk03()
 {
-    TFLOAT fTolerance = 0.2f;
-    TVector4 oPoint = m_vTranslation + TVector4(0.0f, -1.0f, 0.0f, 1.0f);
-    m_pFound = AAINetwork::GetSingleton()->GetClosestNode(oPoint, fTolerance, TNULL, 0);
+    TVector4 oPoint = m_vTranslation + *(const TVector4 *)s_afDown;
+    m_pFound = AAINetwork::GetSingleton()->GetClosestNode(oPoint, 0.2f, TNULL, 0);
     Unk7F15A3D4(m_iUnk1AC);
 }
 
