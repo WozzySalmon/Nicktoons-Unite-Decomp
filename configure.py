@@ -849,7 +849,7 @@ config.libs = [
             Object(NonMatching, "game/AProjectileDoodleBob.cpp"),
             Object(Matching, "game/APropLift.cpp"),
             Object(NonMatching, "game/Unk7F1522BC.cpp"),
-            Object(NonMatching, "game/AMiniFleabotBehaviour.cpp"),
+            Object(Matching, "game/AMiniFleabotBehaviour.cpp"),
             Object(NonMatching, "game/APropCurvePlatform.cpp"),
             Object(NonMatching, "game/AWalkerBehaviour.cpp"),
             Object(NonMatching, "game/ASSeq.cpp"),

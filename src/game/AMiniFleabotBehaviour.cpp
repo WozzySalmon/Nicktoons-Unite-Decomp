@@ -53,31 +53,23 @@ void AMiniFleabotBehaviour::Unk7F1B7760()
 
     Unk7F1B8028();
     TINT iSchedule;
-    if (Unk7F1B9338() != TNULL) {
-        TINT bTarget = 0;
-        if (m_pUnkC4 != TNULL)
-            bTarget = (m_pUnkC4->m_fUnk0C == 0.0f);
-        if (bTarget == 0) {
-            iSchedule = 1;
-        } else if (m_iUnk120 == 1) {
+    if (Unk7F1B9338() != TNULL && IsUnkC4AtZero()) {
+        if (m_iUnk120 == 1) {
             m_iUnk120 = 0;
             iSchedule = 0x63;
         } else {
             TVector4 oPos;
             Unk7F1B7F84(&oPos);
             TFLOAT fDistance = TVector4::DistanceXZ(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, oPos);
-            TVector4 vDeltaXZ = oPos - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
-            vDeltaXZ.NormaliseXZ();
-            TVector4 vForward = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
-            TVector4 vForwardXZ = vForward;
-            vForwardXZ.NormaliseXZ();
-            TFLOAT fAngle = vForwardXZ.GetAngleBetweenVector(vDeltaXZ);
+            TVector4 vDir;
+            TVector4 vForward;
+            vDir = oPos - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
+            vDir.NormaliseXZ();
+            vForward = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
+            vForward.NormaliseXZ();
+            TFLOAT fAngle = vForward.GetAngleBetweenVector(vDir);
             TUnk80195B58Data *pData = g_pUnk80195B58->m_pUnk4;
-            if (fDistance >= pData->m_fUnk8)
-                iSchedule = 0x64;
-            else if (fDistance < pData->m_fUnk4)
-                iSchedule = 0x64;
-            else if (!(fAngle <= 0.3f * lbl_801984C8))
+            if (fDistance >= pData->m_fUnk8 || fDistance < pData->m_fUnk4 || !(fAngle <= 0.3f * lbl_801984C8))
                 iSchedule = 0x64;
             else
                 iSchedule = 0x63;
@@ -94,7 +86,7 @@ void AMiniFleabotBehaviour::Unk7F0C2F40()
     ((AMiniFleabot *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk404 = 1;
 }
 
-TFLOAT AMiniFleabotBehaviour::Unk7F1B9C14()
+inline TFLOAT AMiniFleabotBehaviour::Unk7F1B9C14()
 {
     return g_pUnk80195B58->m_pUnk4->m_fUnk0;
 }

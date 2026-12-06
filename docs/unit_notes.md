@@ -16238,3 +16238,8 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - AAIBehaviour slot 28 is `TBOOL Unk7F1B9350(TINT, TFLOAT a_fDistSq)` (renamed from `...i` to `...if`): it tests the float argument (f1) against slot 25's range with a 0.5 margin, and never reads the int. The old source converted the int to a float. It verifies with a result local that starts at TFALSE.
 - AGhostPirateSchedule slot 17, id 0x57: the timer test is against 0.0f (the original constant at 0x80065F48), and the result goes to `Unk7F1B9C20(GetSchedule(), 0x57)`, not -1. When the timer is still running, the range test is `Unk7F1B9350(0xF, Unk7F0C3568())`: the distance passes through f1. Ids 0x58 and 0x59 share the 0x56/0x5A block, which comes first in the source. Slots 16 and 17 match.
 - Slot 14 (`Unk7F1C0B78`) is still 26 vs 28. The original's case tree tests 0x57 first (`beq`, then `bgt` to the default) and 0x2A second; a two-case switch tests 0x2A first in either source order.
+
+### AMiniFleabotBehaviour (Matching)
+
+- Slot 14 verifies and the unit links from source. Same shape as APopperBehaviour's slot 14: `vDir` and `vForward` are declared first and assigned from temporaries. The target test is `Unk7F1B9338() != TNULL && IsUnkC4AtZero()`. The final choice is one `if` with `fDistance >= max || fDistance < min || !(fAngle <= 0.3f * lbl_801984C8)` (each form picked by its branch: `cror un,eq,gt`, `blt`, `cror un,eq,lt` to the else block).
+- Slot 29 (`Unk7F1B9C14`) is defined `inline`: the original emits it after the static initialiser.
