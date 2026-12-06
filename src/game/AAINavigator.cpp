@@ -11,6 +11,8 @@
 
 // Shared pathfinding epsilon used by CheckProgress.
 extern TFLOAT lbl_80195CE8 __asm__("lbl_80195CE8");
+// How far the entity must move in a frame to reset the stuck time (squared).
+extern TFLOAT lbl_80195CEC __asm__("lbl_80195CEC");
 // The local search's range, squared (.sdata2, defined at the end of the
 // file so that it is loaded rather than folded).
 extern const TFLOAT lbl_801981C8;
@@ -137,47 +139,41 @@ void AAINavigator::Unk9(TFLOAT a_fDeltaTime)
         if (cvShowGoal.GetBool())
             Unk7F1BCC78();
         CheckProgress();
-        if (m_eState == STATE_Moving) {
-            TINT eMoveResult = m_pMotor->Unk27(m_CurrentGoal, a_fDeltaTime,
-                                               m_CurrentGoal.m_eMoveType);
-            m_fStuckTime += a_fDeltaTime;
-            ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_pUnk0C);
-            if (TVector4::DistanceSq(pEntity->m_vTranslation, m_vLastPosition) > 0.00001f)
-                m_fStuckTime = 0.0f;
-            if (m_fStuckTime >= 5.0f) {
-                m_eResult = RESULT_Failed;
-                m_eState = STATE_Finished;
-                m_pMotor->Unk26();
-                m_fStuckTime = 0.0f;
-                return;
-            }
+        if (m_eState != STATE_Moving)
+            return;
 
-            TBOOL bFailed = TFALSE;
-            switch (eMoveResult) {
-            case 0:
-            case 1:
-                bFailed = TTRUE;
-                break;
-            case 2:
-                if (m_CurrentGoal.m_eMoveType != 1) {
-                    AAIBehaviour *pBehaviour =
-                        static_cast<ANTWorldEntity *>(m_pUnk0C)->FindComponent<AAIBehaviour>();
-                    bFailed = pBehaviour->Unk7F1B9C5C() == 0 ||
-                              !AttemptSteer(a_fDeltaTime);
-                }
-                break;
-            case 3:
-                break;
-            }
-
-            if (bFailed) {
-                if (m_pCurrentLink != TNULL)
-                    m_pCurrentLink->SetStale(4.0f);
-                m_eResult = RESULT_Failed;
-                m_eState = STATE_Finished;
-                m_pMotor->Unk26();
-            }
+        TINT eMoveResult = m_pMotor->Unk27(m_CurrentGoal, a_fDeltaTime, m_CurrentGoal.m_eMoveType);
+        m_fStuckTime += a_fDeltaTime;
+        if (!(TVector4::DistanceSq(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation,
+                                   m_vLastPosition) <= lbl_80195CEC))
+            m_fStuckTime = 0.0f;
+        if (!(m_fStuckTime < 5.0f)) {
+            m_eResult = RESULT_Failed;
+            m_eState = STATE_Finished;
+            m_pMotor->Unk26();
+            m_fStuckTime = 0.0f;
+            return;
         }
+
+        switch (eMoveResult) {
+        case 2:
+            if (m_CurrentGoal.m_eMoveType != 1 &&
+                !static_cast<ANTWorldEntity *>(m_pUnk0C)->FindComponent<AAIBehaviour>()->Unk7F1B88A4(eMoveResult) &&
+                AttemptSteer(a_fDeltaTime))
+                break;
+        case 0:
+        case 1:
+            if (m_pCurrentLink != TNULL)
+                m_pCurrentLink->SetStale(4.0f);
+            m_eResult = RESULT_Failed;
+            m_eState = STATE_Finished;
+            m_pMotor->Unk26();
+            break;
+        case 3:
+            break;
+        }
+    } else {
+        m_fUnk08 = lbl_80197D78;
     }
     m_vLastPosition = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;
 }

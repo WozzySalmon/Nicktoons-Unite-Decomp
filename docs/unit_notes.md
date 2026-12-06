@@ -15007,3 +15007,14 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     register, but case 1 reloads `m_pUnk0C`. Case 1's radius is
     `TMath::Max(lbl_80195CE8, m_fRadius)` (a reference, so the address
     is chosen, then loaded). Case 2 is `d <= r || !(d > 0.3f)`.
+- **AAINavigator::Unk9** (the tick, verified): it returns without saving
+  the position when CheckProgress ends the move and in the stuck case. It
+  stores the 1/60 update interval in both arms of the state test. The
+  stuck test is `!(DistanceSq <= lbl_80195CEC)` (an `.sdata` float) then
+  `!(m_fStuckTime < 5.0f)`. The move-result switch is `case 2:` (falls into
+  the failure unless the move type is 1, AAIBehaviour slot 30 returns
+  FALSE and AttemptSteer succeeds), `case 0: case 1:` (failure),
+  `case 3: break;` (the label gives the original's compare tree).
+  - AAIBehaviour slot 30 (`Unk7F1B88A4`) takes the move result (r4): it is
+    now `TBOOL Unk7F1B88A4(TINT)`, renamed `Unk7F1B88A4__12AAIBehaviouri`.
+    No vtable overrides it.

@@ -87,7 +87,10 @@ public:
     // AGhostPirateSchedule calls this with an id and tests the result.
     virtual TINT Unk7F1B9350(TINT a_iUnk); // slot 28
     virtual TFLOAT Unk7F1B9C14(); // slot 29
-    virtual TBOOL Unk7F1B88A4(); // slot 30
+    // Slot 30: AAINavigator's tick asks it about a blocked move (it passes
+    // the motor's move result); TRUE ends the move as failed. Returns
+    // TFALSE here, and no class overrides it.
+    virtual TBOOL Unk7F1B88A4(TINT a_iMoveResult); // slot 30
     // fn_7F1B854C reads the vector in r4 and the float in f1 and returns a
     // 0/1 result (AAIPathFinder's obstruction check calls this slot).
     virtual TBOOL Unk7F1B854C(const TVector4 &a_rDirection, TFLOAT a_fRadius); // slot 31

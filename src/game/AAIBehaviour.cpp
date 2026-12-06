@@ -627,7 +627,7 @@ inline void *AAIBehaviour::Unk7F1B9C5C() { return TNULL; }
 
 inline TBOOL AAIBehaviour::Unk7F1B889C() { return TTRUE; }
 
-inline TBOOL AAIBehaviour::Unk7F1B88A4() { return TFALSE; }
+inline TBOOL AAIBehaviour::Unk7F1B88A4(TINT a_iMoveResult) { return TFALSE; }
 
 inline void AAIBehaviour::Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget) { m_pUnkC4 = a_pTarget; }
 
