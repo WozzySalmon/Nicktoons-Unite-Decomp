@@ -15325,3 +15325,13 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   `const TFLOAT` (20 files). Only ANTCharEntity `fn_7F078DE0` changed (9 ->
   4 instructions off; the rest is the open MemClear argument order). No
   function got worse.
+
+### ACamera: TUnk7F01DBCC constructor (fixed, still 12 off)
+- The constructor clears `m_pElement48` and `m_pElement28`, not `m_iUnk4C`
+  (the original stores 0x48 and 0x28 and never 0x4C). Its vtable,
+  `lbl_800473B0`, is now `_vt.12TUnk7F01DBCC`.
+- The original's stores come out exactly in source order (0x1C, 0x24, 0x50,
+  0x48, 0x18, 0x28 ... 0x44); ProDG moves our `m_iUnk38 = 1` and
+  `m_pElement44 = TNULL` up. A sweep of those two statements' positions
+  (best 10 off) and a hill climb over single moves (best 4 off, unnatural
+  order) did not match.

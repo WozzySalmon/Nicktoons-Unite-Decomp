@@ -459,7 +459,7 @@ void TUnk7F055728::Update(TFLOAT a_fDeltaTime)
     pRenderer->Unk07();
 }
 
-extern TFLOAT lbl_8004F1B0 __asm__("lbl_8004F1B0");
+extern const TFLOAT lbl_8004F1B0 __asm__("lbl_8004F1B0");
 extern TObject *lbl_80195888 __asm__("lbl_80195888");
 void Unk7F060400() __asm__("Unk7F060400__12TUnk7F05EF50");
 
@@ -1656,8 +1656,8 @@ TString8 *TUnk7F05ABDC::Unk7F05B4E8(TString8 *a_pOut, const TString8 &a_rPath)
     return a_pOut;
 }
 
-extern TFLOAT lbl_8004F358 __asm__("lbl_8004F358");
-extern TFLOAT lbl_8004F35C __asm__("lbl_8004F35C");
+extern const TFLOAT lbl_8004F358 __asm__("lbl_8004F358");
+extern const TFLOAT lbl_8004F35C __asm__("lbl_8004F35C");
 TUnk7F2A40E0 *Unk7F2A498C(TManagedModel *a_pModel, const TCHAR *a_szName) __asm__("CreateSceneObject__13TManagedModel");
 
 // Makes a model instance of the model and keeps a reference to it.

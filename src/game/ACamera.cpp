@@ -606,8 +606,9 @@ TUnk7F01DBCC::TUnk7F01DBCC(TINT a_iUnk)
     m_fUnk1C = 0.0f;
     m_iUnk24 = a_iUnk;
     m_iUnk50 = 1;
-    m_iUnk4C = 0;
+    m_pElement48 = TNULL;
     m_iUnk18 = 0;
+    m_pElement28 = TNULL;
     m_iUnk2C = 0;
     m_iUnk30 = 0;
     m_iUnk34 = 0;

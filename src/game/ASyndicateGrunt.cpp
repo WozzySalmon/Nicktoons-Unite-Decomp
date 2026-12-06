@@ -65,7 +65,7 @@ extern TUINT32 lbl_801973B0 __asm__("lbl_801973B0");
 extern TVector4 lbl_80127F20 __asm__("lbl_80127F20");
 extern void *lbl_80195AEC __asm__("lbl_80195AEC");
 extern const char lbl_8005E3E8[] __asm__("lbl_8005E3E8");
-extern TFLOAT lbl_8005EBA8 __asm__("lbl_8005EBA8");
+extern const TFLOAT lbl_8005EBA8 __asm__("lbl_8005EBA8");
 static const TFLOAT s_aASyndicateGrunt490[3] = { 0.0f, 0.0f, 0.0f };
 
 // The pooled names built by this unit's static initialiser, in their order.
