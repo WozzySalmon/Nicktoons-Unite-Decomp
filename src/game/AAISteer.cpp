@@ -215,10 +215,6 @@ AAISteer::~AAISteer()
 extern TFLOAT lbl_80195CAC;
 extern TFLOAT lbl_80195CB0;
 
-// NonMatching: only the flags store is off (5 words). The original ors 9
-// into the flags byte through an index register holding 0
-// (`li r11,0; lbzx; ori; stbx`), as AAIPathFinder::PathFindLocal_Imp does;
-// the source of that form isn't known yet.
 AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_rcGoal)
 {
     m_oSolver.Reset();
@@ -286,7 +282,8 @@ AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_r
             pWaypoint->m_pNode = TNULL;
             for (TINT i = 0; i >= 0; i--)
                 (&pWaypoint->m_uiFlags)[i] = 0;
-            pWaypoint->m_uiFlags |= 9;
+            AAIWaypointSetFlag(pWaypoint->m_auiFlags, 0);
+            AAIWaypointSetFlag(pWaypoint->m_auiFlags, 3);
 
             m_pLastBlocker = m_pBlocker;
             m_fLastSolution = fSolution;

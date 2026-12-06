@@ -1447,3 +1447,14 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   is assigned with a block move of 0x30 bytes but copy-constructed member by
   member (0x2C bytes). A trailing `TUINT8 m_aUnk2C[4]` member instead makes
   the copy constructor copy those four bytes in a byte loop (AIMoveGoal_t).
+- **`addi rB,rP,off; li rN,0; lbzx/stbx rB,rN` is a bit-set indexed by a
+  bit number:** `a[b / 8] |= TUINT8(1 << (b % 8))` with `a` an array (an
+  array member, or an array reference parameter of an inline function) keeps
+  the zero index in a register; the same through a pointer
+  (`(&m_uiFlags)[b / 8]`) folds to `lbz off(rP)`. Two such sets in a row
+  (bits 0 and 3) become one `ori 9`. A free inline function taking
+  `TUINT8 (&a)[1]` puts the base in the first register like a member
+  function's `this` would. A clearing loop written in place through a
+  pointer is strength-reduced (`stb; subic.; subi; bge`); the same loop in an
+  inline function, or over the array, uses `stbx` (AAIWaypoint flags,
+  AAISteer::AttemptSteer).

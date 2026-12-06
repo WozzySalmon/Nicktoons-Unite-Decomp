@@ -21,7 +21,10 @@ public:
     TVector4 m_vPosition;           // 0x10
     TFLOAT m_fRadius;               // 0x20: 0.01f
     AAINode *m_pNode;          // 0x24
-    TUINT8 m_uiFlags;               // 0x28: 2 = jump (the constructor clears it in a loop of one)
+    union {
+        TUINT8 m_uiFlags;           // 0x28: 2 = jump (the constructor clears it in a loop of one)
+        TUINT8 m_auiFlags[1];       // 0x28: the same byte as a bit set (AAIWaypointSetFlag)
+    };
     TUINT8 m_aUnk29[3];             // 0x29
     AAIWaypoint();
     virtual ~AAIWaypoint();         // the vtable pointer is at 0x2C
@@ -41,6 +44,23 @@ inline void AAIWaypointClearFlags(AAIWaypoint *a_pWaypoint)
     a_pWaypoint->m_aUnk29[0] = 0;
     a_pWaypoint->m_aUnk29[1] = 0;
     a_pWaypoint->m_aUnk29[2] = 0;
+}
+
+// The flags byte works as a one-byte bit set in the original, taking bit
+// numbers: setting or testing a bit indexes the bit's byte through the
+// array (`addi rB,rW,0x28; li rN,0; lbzx`; two sets in a row become one
+// `ori`, AAISteer::AttemptSteer). Clearing is a loop written where it's
+// used, through a pointer (`for (i = 0; i >= 0; i--) (&m_uiFlags)[i] = 0;`
+// is strength-reduced; an inline function's loop or the array form isn't).
+// Free functions for the reason given above.
+inline void AAIWaypointSetFlag(TUINT8 (&a_rauiFlags)[1], TUINT8 a_uiBit)
+{
+    a_rauiFlags[a_uiBit / 8] |= TUINT8(1 << (a_uiBit % 8));
+}
+
+inline TBOOL AAIWaypointIsFlagSet(const TUINT8 (&a_rauiFlags)[1], TUINT8 a_uiBit)
+{
+    return (a_rauiFlags[a_uiBit / 8] & (1 << (a_uiBit % 8))) != 0;
 }
 
 #endif
