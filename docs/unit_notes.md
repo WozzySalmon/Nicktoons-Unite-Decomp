@@ -15983,3 +15983,11 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   test) before calling them; Unk7F198BD0 is `if (!(m_fUnk44 < 0.0f))
   m_fUnk44 -= dt; else { spawn; m_fUnk44 = 0.1f; }` (the subtraction is the
   fall-through).
+- `game/AProjectileCrockerToyBlast.cpp` Unk7F171E5C (blast hit) matches:
+  - The motor test is slot 15 (Unk15), not 16, and both class tests are the
+    inline `IsA` (class addresses loaded once, outside the loop); the entity
+    is read from the results again after its test.
+  - The hit list appends after the last entry: the slot counter advances
+    before the end test (ours had overwritten the last entry). The search
+    walks a pointer with a count-down `do { } while (--j != 0)` (12 entries,
+    `mtctr`/`bdnz`), indexing the end test with the slot counter.

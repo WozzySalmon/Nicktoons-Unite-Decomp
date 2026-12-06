@@ -265,23 +265,23 @@ void AProjectileCrockerToyBlast::Unk7F171E5C()
         &m_vUnk10, &uiCount, TNULL, 0, 0x1F4, 0, m_fUnkA4 * 0.5f);
     for (; i < uiCount; i = iNext) {
         iNext = i + 1;
-        ANTWorldEntity *pEntity = pResults[i].m_pEntity;
-        TClass *pClass = pEntity->GetClass();
-        if (pClass->IsA(&ANTCharEntity::ms_oClass)) {
+        if (pResults[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
+            ANTWorldEntity *pEntity = pResults[i].m_pEntity;
             TUnk7F074AB4 *pMotor = pEntity->m_oComponents.m_pMotor;
-            TClass *pMotorObjectClass = pMotor->GetClass();
-            if (pMotorObjectClass->IsA(&AGndMotorComponent::ms_oClass)) {
-                if (pMotor->Unk16()) {
+            if (pMotor->IsA(&AGndMotorComponent::ms_oClass)) {
+                if (pMotor->Unk15()) {
                     TBOOL bFound = TFALSE;
                     TINT iSlot = 0;
-                    if (m_apHit[0] != TNULL) {
-                        for (TINT j = 0; j < 12; j++) {
-                            if (m_apHit[j] == pEntity)
+                    if (m_apHit[iSlot] != TNULL) {
+                        ANTWorldEntity **ppHit = m_apHit;
+                        TINT j = 12;
+                        do {
+                            if (*ppHit++ == pEntity)
                                 bFound = TTRUE;
-                            if (m_apHit[j + 1] == TNULL)
-                                break;
                             iSlot++;
-                        }
+                            if (m_apHit[iSlot] == TNULL)
+                                break;
+                        } while (--j != 0);
                     }
                     if (!bFound) {
                         m_apHit[iSlot] = pEntity;
