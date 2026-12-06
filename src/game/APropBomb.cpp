@@ -10,6 +10,7 @@
 #include "toshi/TPString8Static.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TRef.h"
+#include "toshi/TArray.h"
 #include "game/APropBomb.h"
 #include "game/ATimmyWeapon.h"
 #include "game/AAnimatableObject.h"
@@ -455,40 +456,40 @@ void APropBomb::Unk7F126DE0()
 
 void APropBomb::Unk7F126EE8()
 {
-    TINT iUnk = 0x20;
-    TINT iType = 0x6B;
+    TINT iUnk;
+    TINT iType;
     TFLOAT fRadius;
     if (m_iUnk278 == 0) {
+        iUnk = 0x20;
+        iType = 0x6B;
         fRadius = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk58;
     } else {
         iUnk = 0x21;
         iType = 0x6C;
         fRadius = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk5C;
     }
-    TUnk7F127678 oCallback;
-    oCallback.m_pBomb = this;
+    TUnk7F127678 oCallback(this);
     TUINT32 iCount;
     AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &m_vTranslation, &iCount, &oCallback, 0, 0, 500, fRadius);
-    ANTWorldEntity **pIds = (iCount > 0) ? new ANTWorldEntity *[iCount] : TNULL;
+        &m_vTranslation, &iCount, &oCallback, 0, 500, 0, fRadius);
+    TArray<ANTWorldEntity *> oEntities(iCount, iCount);
+    oEntities.SetNumElements(iCount);
     for (TUINT32 i = 0; i < iCount; i++)
-        pIds[i] = aResults[i].m_pEntity;
-    for (TUINT32 i = 0; i < iCount; i++) {
-        ANTWorldEntity *pEntity = pIds[i];
-        if (pEntity->Unk7F084688() != 1)
-            continue;
-        if (pEntity->GetClass()->IsA(&AEnemy::ms_oClass) ||
-            pEntity->GetClass()->IsA(&APropInteractable::ms_oClass)) {
-            pEntity->Unk7F084714(iUnk);
-        } else if (pEntity->GetClass()->IsA(&APlayerEntity::ms_oClass) &&
-                   pEntity == m_pUnk194) {
-            pEntity->Unk7F084714(0x6D);
-            Unk7F0A4FAC(pEntity);
-        } else {
-            pEntity->Unk7F084714(iType);
+        oEntities[i] = aResults[i].m_pEntity;
+    if (iCount != 0) {
+        for (TUINT32 i = 0; i < iCount; i++) {
+            ANTWorldEntity *pEntity = oEntities[i];
+            if (pEntity->Unk7F084614() == 1) {
+                if (pEntity->IsA(&AEnemy::ms_oClass) == TTRUE || pEntity->IsA(&APropInteractable::ms_oClass) == TTRUE)
+                    pEntity->Unk7F084650(static_cast<TObject *>(this), iUnk, &m_vTranslation);
+                else if (pEntity->IsA(&APlayerEntity::ms_oClass) == TTRUE && pEntity == m_pUnk194) {
+                    pEntity->Unk7F084650(static_cast<TObject *>(this), 0x6D, &m_vTranslation);
+                    ((APlayerEntity *)pEntity)->Unk7F0A4FAC();
+                } else
+                    pEntity->Unk7F084650(static_cast<TObject *>(this), iType, &m_vTranslation);
+            }
         }
     }
-    delete[] pIds;
 }
 
 void APropBomb::Unk7F127234(TINT a_iUnk)

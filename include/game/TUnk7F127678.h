@@ -11,6 +11,8 @@ class APropBomb;
 // function after this unit's static initialiser.
 class TUnk7F127678 : public AEntityHashCallback {
 public:
+    TUnk7F127678(APropBomb *a_pBomb) { m_pBomb = a_pBomb; }
+
     virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
 
     APropBomb *m_pBomb; // 0x4
