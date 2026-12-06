@@ -428,29 +428,21 @@ void AWeaponFoamGloves::Unk7F191768()
 void AWeaponFoamGloves::Unk7F191A30(const TVector4 *a_pVec, TMatrix44 &a_rMatrix)
 {
     a_rMatrix.Identity();
-    TMatrix44 oEntity = static_cast<ANTWorldEntity *>(m_pEntity)->Unk7F083F24();
     TVector4 vScaled;
-    const TVector4 *pSrc = a_pVec;
-    TVector4 *pDst = &a_rMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
+    TMatrix44 oEntity = static_cast<ANTWorldEntity *>(m_pEntity)->Unk7F083F24();
+    // Reflects each row (and then the position, relative to the holder)
+    // across the plane through the holder with the holder's right vector as
+    // its normal: v - 2 * (v . n) * n.
     for (TINT i = 0; i < 3; i++) {
         vScaled = oEntity.AsBasisVector4(BASISVECTOR_RIGHT);
-        vScaled.Multiply(vScaled.Unk7F299154(*pSrc) * -2.0f);
-        TVector4 vSum;
-        vSum.y = vScaled.y + pSrc->y;
-        vSum.z = vScaled.z + pSrc->z;
-        vSum.x = vScaled.x + pSrc->x;
-        vSum.w = vScaled.w;
-        *pDst = vSum;
-        pSrc++;
-        pDst++;
+        vScaled.Multiply(vScaled.Unk7F299154(a_pVec[i]) * -2.0f);
+        a_rMatrix.AsBasisVector4((BASISVECTOR)i) = vScaled + a_pVec[i];
     }
-    TVector4 vDelta = *pSrc - a_rMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+    TVector4 vDelta = a_pVec[3] - oEntity.GetTranslation();
     vScaled = oEntity.AsBasisVector4(BASISVECTOR_RIGHT);
     vScaled.Multiply(vScaled.Unk7F299154(vDelta) * -2.0f);
-    TVector4 vTranslation;
-    vTranslation.y = vDelta.y + vScaled.y + a_rMatrix.AsBasisVector4(BASISVECTOR_FORWARD).y;
-    vTranslation.z = vDelta.z + vScaled.z + a_rMatrix.AsBasisVector4(BASISVECTOR_FORWARD).z;
-    vTranslation.x = vDelta.x + vScaled.x + a_rMatrix.AsBasisVector4(BASISVECTOR_FORWARD).x;
-    vTranslation.w = 1.0f;
-    a_rMatrix.GetTranslation() = vTranslation;
+    vDelta.Add(vScaled);
+    vDelta.Add(oEntity.GetTranslation());
+    vDelta.w = 1.0f;
+    a_rMatrix.GetTranslation() = vDelta;
 }
