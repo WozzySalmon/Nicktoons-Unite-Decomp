@@ -496,13 +496,10 @@ void AJellyFishHarvester::Unk7F0E486C(TFLOAT a_fDeltaTime)
 
 TBOOL AJellyFishHarvester::Unk7F0E4A24()
 {
-    TBOOL bResult = 0;
-    if (m_vec480.Size() > 0) {
-        if (m_afUnk498[0] > TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk3C
-            || m_fUnk440 < 0.0f || m_fUnk444 < 0.0f)
-            bResult = 1;
-    }
-    return bResult;
+    if (m_vec480.Size() > 0)
+        return m_afUnk498[0] > TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk3C
+            || m_fUnk440 < 0.0f || !(m_fUnk444 >= 0.0f);
+    return TFALSE;
 }
 
 ANTWorldEntity *AJellyFishHarvester::Unk7F0E748C(T2DynamicVector<ANTWorldEntity *> *a_pVec)
@@ -735,15 +732,15 @@ void AJellyFishHarvester::Unk7F07C86C(TFLOAT a_fDeltaTime)
         if (m_pBottom->m_pAnimD0->Unk7F020E64(lbl_801972C4) == 0)
             m_pBottom->m_pAnimD0->PlayAnimation(lbl_801972C4);
         Unk7F0E5554(1);
-        AJellyFishHarvesterBehaviour *pBehaviour = (AJellyFishHarvesterBehaviour *)m_oComponents.m_pBehaviour;
-        if (TVector4::DistanceXZ(m_vTranslation, pBehaviour->Unk7F0E7C08()) < 1.3f) {
-            TVector4 vGoal = m_vTranslation + Unk7F084050() * 1.3f;
-            m_oComponents.m_pNavigator->Unk7F1BD1FC(vGoal, 0, 0.01f, 0);
+        AJellyFishHarvesterBehaviour *pBehaviour = (AJellyFishHarvesterBehaviour *)m_oComponents.GetBehaviour();
+        if (!(TVector4::DistanceXZ(m_vTranslation, pBehaviour->Unk7F0E7C08()) <= 1.5f)) {
+            TFLOAT fStep = 1.3f;
+            m_oComponents.GetNavigator()->Unk7F1BD1FC(m_vTranslation + Unk7F084050() * fStep, 0, 0.01f, 0);
         }
     } else if (m_pBottom->m_pAnimD0->Unk7F020E64(lbl_801970A8) == 0) {
         m_pBottom->m_pAnimD0->PlayAnimation(lbl_801970A8);
     }
-    static_cast<ANTCharEntity &>(*this).Unk7F07C86C(a_fDeltaTime);
+    ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
 }
 
 void AJellyFishHarvester::Unk7F084690()
