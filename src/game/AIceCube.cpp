@@ -33,38 +33,31 @@ extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 TINT Unk7F0776EC(TINT a_iUnk) __asm__("fn_7F0776EC");
 TINT Unk7F077714(TINT a_iUnk) __asm__("fn_7F077714");
 
-TUnk7F1FBFBC *TUnk7F1FBFBC::ms_pSingleton = TNULL;
+template <> TUnk7F1FBFBC *TSingleton<TUnk7F1FBFBC>::ms_pSingleton = TNULL;
 
 TUnk7F1FBFBC::TUnk7F1FBFBC()
 {
-    ms_pSingleton = this;
     m_pUnk284 = TNULL;
 
     for (TINT i = 0; i < 0x60; i++) {
         ACrystalIce *pIce = static_cast<ACrystalIce *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&ACrystalIce::ms_oClass));
         m_apUnk04[i] = pIce;
-        TString8 oName("fx_icecrystal03");
-        pIce->Unk7F1FA050(oName);
+        pIce->Unk7F1FA050(TString8("fx_icecrystal03"));
     }
-
-    for (ACrystalFire **p = m_apUnk184; p != m_apUnk184 + 0x20; p++) {
+    for (TINT i = 0; i < 0x20; i++) {
         ACrystalFire *pFire = static_cast<ACrystalFire *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&ACrystalFire::ms_oClass));
-        *p = pFire;
-        TString8 oName("fx_cleftguyfire");
-        pFire->Unk7F1FA050(oName);
+        m_apUnk184[i] = pFire;
+        pFire->Unk7F1FA050(TString8("fx_cleftguyfire"));
     }
-
-    for (ACrystalFireCrack **p = m_apUnk204; p != m_apUnk204 + 0x20; p++) {
+    for (TINT i = 0; i < 0x20; i++) {
         ACrystalFireCrack *pCrack = static_cast<ACrystalFireCrack *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&ACrystalFireCrack::ms_oClass));
-        *p = pCrack;
-        TString8 oName("fx_cleftguycrack");
-        pCrack->Unk7F1FA050(oName);
+        m_apUnk204[i] = pCrack;
+        pCrack->Unk7F1FA050(TString8("fx_cleftguycrack"));
     }
 }
 
 TUnk7F1FBFBC::~TUnk7F1FBFBC()
 {
-    ms_pSingleton = TNULL;
 }
 
 void TUnk7F1FBFBC::Unk7F1FBC1C(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2)
@@ -112,11 +105,12 @@ void TUnk7F1FBFBC::Unk7F1FBD74(TFLOAT a_fDeltaTime)
         for (TINT i = 0; i < 0x20; i++)
             m_apUnk184[i]->Unk7F082B5C(a_fDeltaTime);
 
-        TBOOL bActive = m_apUnk184[0]->m_iUnk188 != 0;
-        TINT i = 1;
-        while (!bActive && i <= 0x1F) {
-            bActive = m_apUnk184[i]->m_iUnk188 != 0;
-            i++;
+        TBOOL bActive = TFALSE;
+        for (TINT i = 0; i < 0x20; i++) {
+            if (m_apUnk184[i]->m_iUnk188) {
+                bActive = TTRUE;
+                break;
+            }
         }
 
         if (!bActive && m_pUnk284) {
@@ -136,9 +130,8 @@ ACrystalIce *TUnk7F1FBFBC::Unk7F1FBEB4()
     if (!iFree)
         return TNULL;
 
-    TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
-    TINT iIndex = pRandom->GetInt(iFree);
     TINT iFreeIndex = 0;
+    TINT iIndex = ARandom::GetSingleton()->m_oRandom.GetInt(iFree);
     for (TINT i = 0; i < 0x60; i++) {
         if (!m_apUnk04[i]->m_iUnk188) {
             if (iIndex == iFreeIndex)

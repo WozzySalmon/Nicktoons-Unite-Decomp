@@ -2,6 +2,7 @@
 #define GAME_TUNK7F1FBFBC_H
 
 #include "toshi/Defines.h"
+#include "toshi/TSingleton.h"
 #include "toshi/TVector4.h"
 
 class ACrystalIce;
@@ -9,19 +10,11 @@ class ACrystalFire;
 class ACrystalFireCrack;
 class AParticleEmitter;
 
-// The data preceding the crystal manager's vtable (0x288 bytes).
-class TUnk7F1FBFBCData {
-public:
-    TUINT32 m_iUnk00;
-    ACrystalIce *m_apUnk04[0x60];         // 0x04
-    ACrystalFire *m_apUnk184[0x20];       // 0x184
-    ACrystalFireCrack *m_apUnk204[0x20]; // 0x204
-    AParticleEmitter *m_pUnk284;
-};
-
 // The crystal pools built by fn_7F1FBA84 (0x28C bytes), named after their
-// destructor at fn_7F1FBFBC. The destructor is its only virtual function.
-class TUnk7F1FBFBC : public TUnk7F1FBFBCData {
+// destructor at fn_7F1FBFBC. A TSingleton (its empty base takes 0x0-0x3);
+// the destructor is its only virtual function, so GCC 2.95 puts the vtable
+// pointer after the data, at 0x288.
+class TUnk7F1FBFBC : public TSingleton<TUnk7F1FBFBC> {
 public:
     TUnk7F1FBFBC();
     virtual ~TUnk7F1FBFBC();
@@ -34,7 +27,10 @@ public:
     ACrystalFire *Unk7F1FBF64();
     ACrystalFireCrack *Unk7F1FBF90();
 
-    static TUnk7F1FBFBC *ms_pSingleton;
+    ACrystalIce *m_apUnk04[0x60];        // 0x04
+    ACrystalFire *m_apUnk184[0x20];      // 0x184
+    ACrystalFireCrack *m_apUnk204[0x20]; // 0x204
+    AParticleEmitter *m_pUnk284;         // 0x284
 };
 
 #endif
