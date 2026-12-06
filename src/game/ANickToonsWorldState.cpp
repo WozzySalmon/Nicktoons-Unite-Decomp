@@ -55,7 +55,6 @@ void *Unk7F01A1A0(void) __asm__("__12TUnk801959B8");
 void *Unk7F01CC28(void) __asm__("__12TUnk7F01CC28");
 // TUnk7F01D5E0's constructor (game/ACamera.cpp).
 void *Unk7F01D5E0(TVector4 *a_pVec, TFLOAT a_f1, TFLOAT a_f2) __asm__("__12TUnk7F01D5E0P8TVector4ff");
-void Unk7F03A2AC(void *a_pUnk, const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("Unk7F03A2AC__12TUnk80195710f");
 void Unk7F03E060(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__("Unk7F03E060__13ASoundManagerRC9TPString8i");
 void Unk7F1C7568(TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C7568");
 void Unk7F1CAAEC(void *a_pState, void *a_pEvent) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
@@ -190,25 +189,23 @@ void ANickToonsWorldState::OnInsertion()
 
 void ANickToonsWorldState::OnRemoval()
 {
-    TFLOAT fZero = 0.0f;
-    Unk7F03A2AC(TUnk80195710::ms_pSingleton, &fZero, 0.0f);
+    TUnk80195710::ms_pSingleton->Unk7F03A2AC(0.0f);
     TUnk801956B8::ms_pSingleton->Unk7F02F654();
     TUnk801956B4::ms_pSingleton->m_iUnkEC = 2;
     lbl_80195F34 = 0;
     g_oTheApp.SetUnk74(0);
     TUnk7F0154C0::ms_pSingleton->RemoveMessageBox(m_pUnk60);
-    m_pUnk60->~AHudElement();
+    delete m_pUnk60;
     m_pUnk60 = TNULL;
-    if (m_pUnk64 != TNULL)
-        m_pUnk64->Unk7F0705A8();
+    delete m_pUnk64;
     m_pUnk64 = TNULL;
     if (m_pUnkAC != TNULL) {
         TUnk7F0154C0::ms_pSingleton->RemoveMessageBox((AHudElement *)m_pUnkAC);
-        ((AHudElement *)m_pUnkAC)->~AHudElement();
+        delete (AHudElement *)m_pUnkAC;
     }
     if (m_pUnkB0 != TNULL) {
         TUnk7F0154C0::ms_pSingleton->RemoveMessageBox((AHudElement *)m_pUnkB0);
-        ((AHudElement *)m_pUnkB0)->~AHudElement();
+        delete (AHudElement *)m_pUnkB0;
     }
     AGameState::OnRemoval();
 }
@@ -232,8 +229,7 @@ void ANickToonsWorldState::OnResume(AGameState *a_pPreviousState)
 
 TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    TFLOAT fTime = g_pKernel->m_pScheduler->m_DeltaTime;
-    if (m_fUnk9C > 0.0f) {
+    if (!(m_fUnk9C <= 0.0f)) {
         m_fUnk9C -= a_fDeltaTime;
         if (!(m_fUnk9C > 0.0f)) {
             if (m_pUnk58->m_uiUnk08 == 0xC) {
@@ -247,20 +243,18 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
 
     if (m_iUnk88 != 0) {
         if (m_iUnkA4 == 0) {
-            TUnk7F011E50Object *pObject = TUnk7F0115C4::ms_pSingleton->GetUnk();
-            pObject->Unk13();
-            void *pState = TUnk7F1C9FA4::Create(TMalloc(0xA4, TNULL, TNULL, -1), 6);
-            Unk7F1CAAEC(pState, TUnk801956A0::ms_pSingleton->Unk7F0279E0());
-            TUnk7F0115C4::ms_pSingleton->Unk7F011918(pState);
+            TUnk7F0115C4::ms_pSingleton->GetUnk()->Unk13();
+            AInGameMainMenuState *pMenu = new AInGameMainMenuState(6);
+            pMenu->SetInputEvent(TUnk801956A0::ms_pSingleton->Unk7F0279E0());
+            TUnk7F0115C4::ms_pSingleton->Unk7F011918(pMenu);
             m_iUnkA4 = 1;
             return TTRUE;
         }
         TINT iCmd = Unk7F06D3D4(m_pUnk58->m_uiUnk08);
         if (m_iUnkA0 == 0) {
             g_oTheApp.m_pUnk6C->Unk7F24091C(iCmd);
-            if (m_iUnk90 != 0) {
-                new AWeaponUpgradeState();
-            }
+            if (m_iUnk90 != 0)
+                TUnk7F0115C4::ms_pSingleton->Unk7F011918(new AWeaponUpgradeState());
             m_iUnkA0 = 1;
         } else {
             g_oTheApp.SetUnk74(0);
@@ -270,9 +264,10 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
         return TTRUE;
     }
     if (m_iUnk8C != 0) {
+        TINT iLevel = m_pUnk58->m_uiUnk08;
         g_oTheApp.SetUnk74(0);
-        AGameLoader::Unk7F00FE58(m_pUnk64->m_aUnk00[8], 0);
-        m_iUnkA0 = m_iUnk88;
+        AGameLoader::Unk7F00FE58(iLevel, 0);
+        m_iUnkA0 = 0;
         return TTRUE;
     }
     if (m_iUnk74 != 0) {
@@ -283,12 +278,12 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_iUnk68 != 0)
         return TTRUE;
 
-    m_pUnk58->Unk3(a_fDeltaTime);
+    m_pUnk58->Unk2(a_fDeltaTime);
     m_fUnk6C += a_fDeltaTime;
-    Unk7F06E2DC();
+    Unk7F06E2DC(a_fDeltaTime);
     switch (m_iUnk80) {
-    case 1: Unk7F06E96C(a_fDeltaTime); break;
     case 2: Unk7F06E900(a_fDeltaTime); break;
+    case 1: Unk7F06E96C(a_fDeltaTime); break;
     }
     return AGameState::OnUpdate(a_fDeltaTime);
 }
@@ -303,9 +298,9 @@ TBOOL ANickToonsWorldState::Unk8(void *a_pUnk)
     return TTRUE;
 }
 
-void ANickToonsWorldState::Unk7F06E2DC()
+void ANickToonsWorldState::Unk7F06E2DC(TFLOAT a_fDeltaTime)
 {
-    m_pUnk64->Unk7F0705A8();
+    m_pUnk64->Unk7F0705A8(a_fDeltaTime);
 }
 
 TBOOL ANickToonsWorldState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)

@@ -24,7 +24,7 @@ public:
 // slot 11 is called here; the others are declared to keep the slot numbers.
 class TWorldStateUnk64VTable : public TWorldStateUnk64Prefix {
 public:
-    virtual void Unk7F070468() = 0;  // slot 1
+    virtual ~TWorldStateUnk64VTable(); // slot 1 (fn_7F070468): the world state deletes it
     virtual void Delete__7TObject() = 0; // slot 2
     virtual void Unk7F23A134(const TCHAR *a_szName) = 0; // slot 3
     virtual void Unk7F0846D4() = 0;  // slot 4
@@ -34,7 +34,7 @@ public:
     virtual void Unk7F083348() = 0;  // slot 8
     virtual void Unk7F23A158() = 0;  // slot 9
     virtual void Unk7F08621C() = 0;  // slot 10
-    virtual void Unk7F0705A8() = 0;  // slot 11
+    virtual void Unk7F0705A8(TFLOAT a_fDeltaTime) = 0;  // slot 11: the world state passes its frame time
 };
 
 class TUnk7F071634 : public TWorldStateUnk64VTable {
@@ -135,7 +135,7 @@ public:
     void Unk7F06E780() __asm__("Unk7F06E780__12TUnk80195958");
     TBOOL Unk7F06F2A4(const TInputInterface::InputEvent *a_pEvent);
     TBOOL Unk7F06E314(TINT a_iCommand);
-    void Unk7F06E2DC();
+    void Unk7F06E2DC(TFLOAT a_fDeltaTime);
     TBOOL Unk7F06E48C(TInputDevice *a_pDevice);
     TBOOL Unk7F06E538(TInputDevice *a_pDevice);
     TBOOL Unk7F06E5E4(TInputDevice *a_pDevice);

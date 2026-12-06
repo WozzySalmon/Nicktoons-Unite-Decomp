@@ -8,7 +8,7 @@
 class TUnkANTWorldGameState58 {
 public:
     virtual ~TUnkANTWorldGameState58() = 0;
-    virtual void Unk2() = 0;
+    virtual void Unk2(TFLOAT a_fDeltaTime) = 0; // the per-frame update (ANickToonsWorldState::OnUpdate)
     virtual void Unk3(TFLOAT a_fValue) = 0;
 
     TUINT8 m_aUnk00[0x8];
