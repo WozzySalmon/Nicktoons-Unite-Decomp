@@ -14,7 +14,7 @@ class TUnk7F069E78;
 // One 8-byte entry of the damage-timer vector at APropBreakable+0x270: an
 // attack kind and its remaining lifetime.
 struct TUnk7F1615ECEntry {
-    TUnk7F1615ECEntry() : m_iUnk0(0), m_fUnk4(0.0f) {}
+    TUnk7F1615ECEntry() : m_fUnk4(0.0f) {}
     TUnk7F1615ECEntry(TINT a_iKey, TFLOAT a_fTime)
         : m_iUnk0(a_iKey), m_fUnk4(a_fTime)
     {
@@ -61,7 +61,7 @@ public:
     virtual void Unk96(); // slot 96
 
     void Unk7F161004();
-    void Unk7F160F98(ANTWorldEntity *a_pEntity, TINT a_iUnk, TVector4 *a_pUnk);
+    void Unk7F160F98(ANTWorldEntity *a_pEntity, TINT a_iUnk);
 
     // The "" after "bad_alloc" and the trailing zero float come from inline
     // members the original linker removed.

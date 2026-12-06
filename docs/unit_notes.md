@@ -15936,3 +15936,11 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     before r4/r5 for Unk7F1AAA8C.
   - Unk92 stores 0x264 before 0x268 in the source to get the original's
     order (0x268 first); 5 off: the parameter and `&m_str258` swap r26/r27.
+  - Unk7F084650 (hit handler) first asks slot 86 (Unk86), not slot 53. The
+    hit kinds are a switch with the 0x88-0x8A case first in the source
+    (its body sits right after its range test); the 0x1A-0x1C case returns.
+    The entry is default-constructed (the default constructor sets only the
+    timer to 0.0) and then given the kind and 0.75; the original keeps both
+    timer stores. The test is `End() == itFound` with Find in a named
+    Iterator first. Unk7F160F98 takes two parameters (the caller leaves r6
+    alone; the third was never read): renamed in symbols.txt.

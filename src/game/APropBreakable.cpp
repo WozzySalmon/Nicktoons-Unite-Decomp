@@ -108,41 +108,45 @@ void APropBreakable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     // The shared slot's first argument is main's void * to a TObject; the
     // entity's TObject base sits at 0x18.
-    TObject &rObject = *static_cast<TObject *>(a_pUnk);
-    ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
-    if (Unk7F0846C4() != 0 && a_iUnk != 0x89 && a_iUnk != 0x8A)
+    if (Unk86() && a_iUnk != 0x89 && a_iUnk != 0x8A)
         return;
 
-    TUnk7F1615ECEntry oKey;
-    oKey.m_iUnk0 = a_iUnk;
-    TUnk7F1615ECEntry oEntry(a_iUnk, 0.75f);
-    T2DynamicVector<TUnk7F1615ECEntry>::Iterator oFound = m_oVec270.Find(oKey);
-    T2DynamicVector<TUnk7F1615ECEntry>::Iterator oEnd = m_oVec270.End();
-    if (oFound == oEnd) {
+    // Each kind of hit counts once while its timer runs.
+    TUnk7F1615ECEntry oEntry;
+    oEntry.m_iUnk0 = a_iUnk;
+    oEntry.m_fUnk4 = 0.75f;
+    T2DynamicVector<TUnk7F1615ECEntry>::Iterator itFound = m_oVec270.Find(oEntry);
+    if (m_oVec270.End() == itFound) {
         m_oVec270.PushBack(oEntry);
         m_iUnk268 -= Unk7F0768D4(a_iUnk);
     }
 
-    if (a_iUnk > 0x6C) {
-        if (a_iUnk >= 0x88 && a_iUnk <= 0x8A) {
-            APropPickupable::Unk7F084650(&rObject, a_iUnk, a_pOut);
-            return;
-        }
-    } else if (a_iUnk < 0x6A) {
-        if (a_iUnk >= 0x1A && a_iUnk <= 0x1C) {
-            TINT iResult = Unk7F0846C4();
-            if (iResult == 1)
-                m_iUnk28C = iResult;
-        }
-    } else {
-        ANTCharEntity &rChar = static_cast<ANTCharEntity &>(rEntity);
-        m_iUnk268 -= rChar.Unk7F08045C();
+    switch (a_iUnk) {
+    case 0x88:
+    case 0x89:
+    case 0x8A:
+        APropPickupable::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
+        return;
+    case 0x1A:
+    case 0x1B:
+    case 0x1C: {
+        TINT iResult = Unk7F0846C4();
+        if (iResult == 1)
+            m_iUnk28C = iResult;
+        return;
     }
-    if (m_iUnk268 <= 0 && m_iUnk264 > 0) {
-        if (Unk7F0846C4() == 0) {
-            m_iUnk28C = 1;
-            Unk7F160F98(&rEntity, a_iUnk, a_pOut);
-        }
+    case 0x6A:
+    case 0x6B:
+    case 0x6C: {
+        TObject &rObject = *static_cast<TObject *>(a_pUnk);
+        ANTCharEntity &rChar = static_cast<ANTCharEntity &>(rObject);
+        m_iUnk268 -= rChar.Unk7F08045C();
+        break;
+    }
+    }
+    if (m_iUnk268 <= 0 && m_iUnk264 > 0 && Unk7F0846C4() == 0) {
+        m_iUnk28C = 1;
+        Unk7F160F98((ANTWorldEntity *)a_pUnk, a_iUnk);
     }
 }
 
@@ -191,7 +195,7 @@ void APropBreakable::Unk96()
     ANTEntityManager::ms_pSingleton->Unk7F0807D8(this);
 }
 
-void APropBreakable::Unk7F160F98(ANTWorldEntity *a_pEntity, TINT a_iUnk, TVector4 *a_pUnk)
+void APropBreakable::Unk7F160F98(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 {
     if (m_pUnk26C) {
         m_pUnk26C->Unk179(a_pEntity, a_iUnk, 0);
