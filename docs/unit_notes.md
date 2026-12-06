@@ -14935,3 +14935,11 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   Erase, the destructor) are emitted here. The test game state at
   0x7F1B55FC..0x7F1B5CA0 (vtable lbl_80097378, AGameState's GetClass) has
   no constructor left in the game.
+- AAISteer's AStack members other than Reset are defined outside the class
+  (the original calls `Size`, `operator[]`, `IsFull`, `Push` out of line;
+  the constructor's `-1` store comes after the body's, so Reset stays inline
+  there although AttemptSteer calls its copy). AdjustSuggestions and
+  AddMoveConstraints are written but NonMatching (see their comments): both
+  probe loops of AddMoveConstraints are `while (!(fProbed >= 180.0f) &&
+  !bFound)` with bFound reset before each; the static arc is initialised at
+  run time from the int 30, and the frame has an unused 16-byte slot.

@@ -228,6 +228,58 @@ TBOOL AAISteer::IsSolveable(ANTWorldEntity *a_pBlocker, const AIMoveGoal_t &a_rc
     return fDistSq >= fMinDist * fMinDist;
 }
 
+// The weight kept by a suggestion that turns back on the last solution
+// (0.1, in .sdata: a static the original could change).
+extern TFLOAT lbl_80195CB4;
+
+// NonMatching (about 90 words off, mostly register numbers): the original
+// keeps &vDirection in r24 across the blocker loop and leaves `j++` at the
+// end of that loop, where this build moves it up after the [] call.
+void AAISteer::AdjustSuggestions()
+{
+    TBOOL bSameBlocker = TFALSE;
+
+    if (m_pBlocker != TNULL)
+        bSameBlocker = m_pBlocker == m_pLastBlocker;
+
+    TFLOAT fSpeed = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk11();
+
+    for (TINT i = 0; i < m_lSuggestions.Size(); i++) {
+        AAIMoveSolver::Constraint *pSuggestion = &m_lSuggestions[i];
+
+        // Don't turn back on the last solution while the same entity blocks.
+        if (bSameBlocker && !(AAIMoveSolver::YawDelta(pSuggestion->m_oArc.m_fCenter, m_fLastSolution) <= 100.0f))
+            pSuggestion->m_fWeight *= lbl_80195CB4;
+
+        if (!(pSuggestion->m_fWeight <= 0.0f)) {
+            TVector4 vDirection;
+            vDirection = AAIMoveSolver::YawToDirection(pSuggestion->m_oArc.m_fCenter);
+
+            // Don't follow what moves the same way.
+            for (TINT j = 0; j < m_lMovingBlockers.Size(); j++) {
+                TUnk7F074AB4 *pMotor = m_lMovingBlockers[j]->m_oComponents.m_pMotor;
+
+                if (pMotor != TNULL) {
+                    TFLOAT fBlockerSpeed = pMotor->Unk11();
+
+                    if (!(fBlockerSpeed <= 0.0f)) {
+                        TFLOAT fDot = pMotor->Unk23().Unk7F299154(vDirection);
+
+                        if (!(fDot <= 0.85f)) {
+                            if (!(TMath::Abs(fBlockerSpeed - fSpeed) >= 0.2f))
+                                pSuggestion->m_fWeight *= 0.1f;
+                            else
+                                pSuggestion->m_fWeight *= 0.2f;
+                        } else if (!(fDot <= 0.0f)) {
+                            pSuggestion->m_fWeight *= 0.5f;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 TBOOL AAISteer::ProbeYaw(TFLOAT a_fYaw, TFLOAT a_fSpan, const TVector4 &a_rcPosition, TFLOAT a_fDistance,
                          TFLOAT a_fWeight)
 {
@@ -251,6 +303,53 @@ TBOOL AAISteer::ProbeYaw(TFLOAT a_fYaw, TFLOAT a_fSpan, const TVector4 &a_rcPosi
     }
 
     return TFALSE;
+}
+
+// NonMatching (the loops and the rest match): the original initialises
+// cfObstructionArc at run time behind a guard (lbl_80197480), converting
+// the int 30 (an inline call such as `= GetArc()` gives that code; a
+// constant initialiser is folded), and its frame has an unused 16-byte
+// slot at 0x18 (a TVector4 declared but never used gives it).
+void AAISteer::AddMoveConstraints(TFLOAT a_fDistance)
+{
+    TVector4 vFacing = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk23();
+
+    if (!(vFacing.MagnitudeSqXZ() <= 0.0f)) {
+        const TVector4 &rcPosition = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;
+
+        static TFLOAT cfObstructionArc = 30.0f;
+
+        TINT iYaw = AAIMoveSolver::DirectionToYaw(vFacing);
+        TFLOAT fYaw = iYaw;
+        TFLOAT fProbed = 0.0f;
+        TBOOL bFound = TFALSE;
+        TFLOAT fWeight = (m_uiBlockerSide & AAIMoveSolver::SIDE_Left) ? 1.0f : 0.5f;
+
+        // Probe to one side until a free direction is found...
+        while (!(fProbed >= 180.0f) && !bFound) {
+            bFound = ProbeYaw(fYaw, cfObstructionArc, rcPosition, a_fDistance, fWeight);
+            fYaw -= 30.0f;
+            fProbed += 30.0f;
+
+            if (!(fYaw >= 0.0f))
+                fYaw += 360.0f;
+        }
+
+        // ... and to the other one.
+        fWeight = (m_uiBlockerSide & AAIMoveSolver::SIDE_Right) ? 1.0f : 0.5f;
+        fYaw = iYaw;
+        fProbed = 0.0f;
+        bFound = TFALSE;
+
+        while (!(fProbed >= 180.0f) && !bFound) {
+            bFound = ProbeYaw(fYaw, cfObstructionArc, rcPosition, a_fDistance, fWeight);
+            fYaw += 30.0f;
+            fProbed += 30.0f;
+
+            if (!(fYaw < 360.0f))
+                fYaw -= 360.0f;
+        }
+    }
 }
 
 void AAISteer::AddWorldConstraint(TFLOAT a_fYaw, TFLOAT a_fSpan, TFLOAT a_fDistance)
