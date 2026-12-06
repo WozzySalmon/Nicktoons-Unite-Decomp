@@ -1105,7 +1105,7 @@ void TUnk7F1DC898Beam::Unk7F1DD960()
     m_oEffect.SetPosition(m_vUnkA0);
     TVector4 vPosition = m_vUnkA0;
     AParticleSystemGeneric *pSystem74 = m_pSystem74;
-    vPosition.w += -0.02f;
+    vPosition.y += -0.02f;
     if (pSystem74 != TNULL)
         pSystem74->m_vPosition = vPosition;
     if (m_pSystem78 != TNULL)
