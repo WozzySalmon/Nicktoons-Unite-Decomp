@@ -15919,3 +15919,11 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     item type (`static_cast<T *>(a_oIt)->Next()` converted back), which
     gives the original's null-checked conversions; AAINetwork is unchanged.
   - Unk7F081990 walks the tree with an Iterator and `++it`.
+  - Unk7F081A64 tests the flag with `TestUnkB8(4)` (the bool temporary).
+  - Unk7F081C44 deletes `[*a_pFrom, *a_pTo)` with Iterator pointers and
+    `m_pAllocator->Delete(DeleteNode(pNode))` (the allocator is loaded
+    before the destructor call); 1 off (register choice for the node).
+  - Unk7F081D34 is the template's Insert body (`New<Node>(value)`, compare,
+    link, `T2GenericRedBlackTree::Insert`); 2 off: the original copies the
+    12-byte value with direct stack and node offsets, ours through a base
+    register.

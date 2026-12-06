@@ -312,7 +312,9 @@ void ANTEntityManager::Unk7F08186C(TINT a_iKey, TINT a_iCount, TBOOL a_bAdd)
             it->GetSecond().m_iCount = a_iCount;
         it->GetSecond().m_iTotal += a_iCount;
     } else {
-        TUnk7F0805A8Data data(a_iCount, a_iCount);
+        TUnk7F0805A8Data data;
+        data.m_iCount = a_iCount;
+        data.m_iTotal = a_iCount;
         m_oTree.Unk7F081E4C(a_iKey, data);
     }
 }
@@ -348,7 +350,7 @@ void ANTEntityManager::Unk7F081A64(TINT a_iUnk)
     T2SList<ANTWorldEntity>::Iterator it = m_oEntities.Begin();
     T2SList<ANTWorldEntity>::Iterator end = m_oEntities.End();
     for (; it != end; it++) {
-        if (it->GetClass()->IsA(&APickup2::ms_oClass) && (it->m_ucUnkB8 & 4))
+        if (it->GetClass()->IsA(&APickup2::ms_oClass) && it->TestUnkB8(4))
             ((APickup2 *)(ANTWorldEntity *)it)->Unk7F142E48(a_iUnk);
     }
 }
@@ -367,52 +369,46 @@ TUnk7F0805A8Tree::Iterator TUnk7F0805A8Tree::Unk7F081C38()
     return Iterator(static_cast<Node *>(&m_oRoot));
 }
 
-TUnk7F0805A8Tree::Node *TUnk7F0805A8Tree::Unk7F081C44(Node **a_pFrom, Node **a_pTo)
+TUnk7F0805A8Tree::Node *TUnk7F0805A8Tree::Unk7F081C44(Iterator *a_pFrom, Iterator *a_pTo)
 {
-    Node *pNode = *a_pFrom;
-    TBOOL bContinue = (pNode != *a_pTo) ? TTRUE : TFALSE;
-    while (bContinue) {
-        Node *pNext = (Node *)T2GenericRedBlackTree::GetSuccessorOf(pNode);
-        Node *pRemoved = (Node *)DeleteNode(pNode);
-        pRemoved->T2GenericRedBlackTreeNode::~T2GenericRedBlackTreeNode();
-        m_pAllocator->Free(pRemoved);
-        pNode = pNext;
-        bContinue = (pNode != *a_pTo) ? TTRUE : TFALSE;
+    Iterator it = *a_pFrom;
+    while (it != *a_pTo) {
+        Node *pNode = it.GetNode();
+        ++it;
+        m_pAllocator->Delete(DeleteNode(pNode));
     }
-    return pNode;
+    return it.GetNode();
 }
 
 void TUnk7F0805A8Tree::Unk7F081CE0()
 {
     Iterator itBegin = Unk7F081C00();
     Iterator itEnd = Unk7F081C38();
-    Unk7F081C44((Node **)&itBegin, (Node **)&itEnd);
+    Unk7F081C44(&itBegin, &itEnd);
 }
 
 TUnk7F0805A8Tree::Iterator TUnk7F0805A8Tree::Unk7F081D34(const TUnk7F0805A8Value &a_rValue)
 {
-    TUnk7F0805A8Value value = a_rValue;
-    Node *pNode = (Node *)m_pAllocator->Malloc(sizeof(Node));
-    if (pNode) {
-        new (pNode) T2GenericRedBlackTreeNode();
-        pNode->m_Value.m_iKey = value.m_iKey;
-        pNode->m_Value.m_oData = value.m_oData;
-    }
+    Node *pNode = m_pAllocator->New<Node>(a_rValue);
     pNode->m_pRight = &ms_oNil;
     pNode->m_pLeft = &ms_oNil;
-    Node *pInsertTo = (Node *)&m_oRoot;
-    Node *pCurrent = (Node *)m_oRoot.m_pLeft;
+
+    Node *pCurrent = static_cast<Node *>(m_oRoot.m_pLeft);
+    Node *pInsertTo = static_cast<Node *>(&m_oRoot);
     while (pCurrent != &ms_oNil) {
         pInsertTo = pCurrent;
-        pCurrent = (Node *)(pCurrent->m_Value.m_iKey - a_rValue.m_iKey > 0 ? pCurrent->m_pLeft : pCurrent->m_pRight);
+        if (TUnk7F0805A8Comparator::Compare(pCurrent->m_Value, a_rValue) > 0)
+            pCurrent = static_cast<Node *>(pCurrent->m_pLeft);
+        else
+            pCurrent = static_cast<Node *>(pCurrent->m_pRight);
     }
     pNode->m_pParent = pInsertTo;
-    if (pInsertTo == (Node *)&m_oRoot || pInsertTo->m_Value.m_iKey - a_rValue.m_iKey > 0)
+    if (pInsertTo == &m_oRoot || TUnk7F0805A8Comparator::Compare(pInsertTo->m_Value, a_rValue) > 0)
         pInsertTo->m_pLeft = pNode;
     else
         pInsertTo->m_pRight = pNode;
     T2GenericRedBlackTree::Insert(pNode);
-    return Iterator(pNode);
+    return pNode;
 }
 
 TUnk7F0805A8Tree::Iterator TUnk7F0805A8Tree::Unk7F081E4C(const TINT &a_rKey, const TUnk7F0805A8Data &a_rData)

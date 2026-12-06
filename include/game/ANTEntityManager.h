@@ -38,9 +38,6 @@ struct TUnk7F0805A8Table {
 
 // The data the manager keeps per entity id: a count and a total.
 struct TUnk7F0805A8Data {
-    TUnk7F0805A8Data() {}
-    TUnk7F0805A8Data(TINT a_iCount, TINT a_iTotal) : m_iCount(a_iCount), m_iTotal(a_iTotal) {}
-
     TINT m_iCount;
     TINT m_iTotal;
 };
@@ -76,7 +73,8 @@ public:
     // hidden return pointer (r3), with the tree in r4.
     Iterator Unk7F081C00();
     Iterator Unk7F081C38();
-    Node *Unk7F081C44(Node **a_pFrom, Node **a_pTo);
+    // Deletes the nodes in [*a_pFrom, *a_pTo); returns the end node.
+    Node *Unk7F081C44(Iterator *a_pFrom, Iterator *a_pTo);
     // Insert(value) and the map-style Insert(key, data): the new node's
     // Iterator comes back through the hidden return pointer.
     Iterator Unk7F081D34(const TUnk7F0805A8Value &a_rValue);
