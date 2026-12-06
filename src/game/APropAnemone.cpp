@@ -213,6 +213,6 @@ void APropAnemone::Unk7F15A3D4(TINT a_iState)
 
 // Inline: the original emits these after the static initialiser, in this
 // order (slot 48, then slot 47, then slot 85).
-inline TBOOL APropAnemone::Unk7F15A88C() { return 0; }
+inline TBOOL APropAnemone::Unk7F08469C() { return 0; }
 inline TBOOL APropAnemone::Unk7F084694() { return 1; }
 inline TINT APropAnemone::Unk85() { return m_iUnk1AC; }

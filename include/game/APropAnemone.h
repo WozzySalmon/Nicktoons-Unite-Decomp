@@ -31,7 +31,7 @@ public:
 
     // Inline in the class's source: the original emits them after the
     // static initialiser, in this declaration order.
-    TBOOL Unk7F15A88C();
+    virtual TBOOL Unk7F08469C(); // slot 48
     virtual TBOOL Unk7F084694(); // slot 47
     virtual TINT Unk85(); // slot 85
 
