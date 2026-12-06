@@ -141,9 +141,7 @@ void AWeaponRemedy::Unk7F199354()
 
 void AWeaponRemedy::Unk7F18BA14(void *a_pEntity)
 {
-    TRef<AModelInstance> pModel = ((ANTWorldEntityAnimated *)a_pEntity)->m_pAnimD0->GetModelRef();
-    TString8 oName("ch_r_locator", 0);
-    m_iUnkBC = pModel->Unk7F05C1C0(oName);
+    m_iUnkBC = ((ANTWorldEntityAnimated *)a_pEntity)->m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_r_locator", 0));
     m_pEntity = a_pEntity;
 }
 
@@ -154,9 +152,7 @@ void AWeaponRemedy::Unk7F199490(TINT a_iUnk)
 
 void AWeaponRemedy::Unk7F199498()
 {
-    TRef<AModelInstance> pModel = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef();
-    TString8 oName("ch_r_locator", 0);
-    m_iUnkBC = pModel->Unk7F05C1C0(oName);
+    m_iUnkBC = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_r_locator", 0));
 }
 
 void AWeaponRemedy::Unk7F199594()
@@ -378,44 +374,22 @@ void AWeaponRemedy::Unk7F19A1C8(TINT a_iUnk)
 
 void AWeaponRemedy::Unk7F19A214()
 {
-    TRef<ANamedAnimationSet> pSet;
-    ANamedAnimationSet *pN = (ANamedAnimationSet *)m_pUnkA8->m_oUnk18.m_pNamedAnimationSet;
-    if (pN != TNULL) {
-        pSet = pN;
-    }
+    ANamedAnimationSet *pSet = m_pUnkA8->m_oUnk18.GetNamedAnimationSet();
 
     m_pUnkB4 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oUnk;
-    {
-        TRef<AModelInstance> pModel;
-        AModelInstance *pM = m_pUnkA8->GetModelInstance();
-        if (pM != TNULL) {
-            pModel = pM;
-        }
-        m_pUnkB4->Unk7F02322C(&lbl_80196E58, pModel->Unk7F05BBAC(), oUnk);
-    }
+    oUnk.m_iUnk10 = 0;
+    m_pUnkB4->Unk7F02322C(&lbl_80196E58, m_pUnkA8->GetModelRef()->Unk7F05BBAC(), oUnk);
     pSet->Unk7F023B34(m_pUnkB4);
 
     m_pUnkB0 = new TUnk7F022F6C(&lbl_80197624);
-    {
-        TRef<AModelInstance> pModel;
-        AModelInstance *pM = m_pUnkA8->GetModelInstance();
-        if (pM != TNULL) {
-            pModel = pM;
-        }
-        m_pUnkB0->Unk7F02322C(&lbl_80196E60, pModel->Unk7F05BBAC(), oUnk);
-    }
+    oUnk.m_iUnk10 = 0;
+    m_pUnkB0->Unk7F02322C(&lbl_80196E60, m_pUnkA8->GetModelRef()->Unk7F05BBAC(), oUnk);
     pSet->Unk7F023B34(m_pUnkB0);
 
     m_pUnkAC = new TUnk7F022F6C(&lbl_80197624);
-    {
-        TRef<AModelInstance> pModel;
-        AModelInstance *pM = m_pUnkA8->GetModelInstance();
-        if (pM != TNULL) {
-            pModel = pM;
-        }
-        m_pUnkAC->Unk7F02322C(&lbl_80196E74, pModel->Unk7F05BBAC(), oUnk);
-    }
+    oUnk.m_iUnk10 = 0;
+    m_pUnkAC->Unk7F02322C(&lbl_80196E74, m_pUnkA8->GetModelRef()->Unk7F05BBAC(), oUnk);
     pSet->Unk7F023B34(m_pUnkAC);
 }
 
