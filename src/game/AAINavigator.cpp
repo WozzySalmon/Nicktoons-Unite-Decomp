@@ -14,6 +14,9 @@ extern TFLOAT lbl_80195CE8 __asm__("lbl_80195CE8");
 // The local search's range, squared (.sdata2, defined at the end of the
 // file so that it is loaded rather than folded).
 extern const TFLOAT lbl_801981C8;
+// 1/60 (the update interval), read from .sdata2 at 0x80197D78 (followed by
+// two 0.3f words); the owner of that word is not known yet.
+extern const TFLOAT lbl_80197D78 __asm__("lbl_80197D78");
 
 
 TDEFINE_CLASS(AAINavigator, ANavigatingComponent, 0x10000, 16);
@@ -45,18 +48,18 @@ AAINavigator::~AAINavigator() {}
 void AAINavigator::OnReachedGoal()
 {
     if (m_pCurrentWaypoint == m_pPath->m_Path.Back()) {
-        m_eState = STATE_Finished;
         m_eResult = RESULT_Reached;
-        m_fUnk08 = 1.0f / 60.0f;
+        m_eState = STATE_Finished;
+        m_fUnk08 = lbl_80197D78;
         m_pMotor->Unk26();
-        m_pCurrentLink = TNULL;
-        m_uiFlags &= ~1;
         m_pCurrentWaypoint = TNULL;
+        m_uiFlags &= ~1;
+        m_pCurrentLink = TNULL;
         return;
     }
 
     SetGoalWaypoint(static_cast<AAIWaypoint *>(m_pCurrentWaypoint->m_pNext), TNULL);
-    if ((m_uiFlags & 1) && !(m_pCurrentWaypoint->m_uiFlags & 8))
+    if ((m_uiFlags & 1) && !AAIWaypointIsFlagSet(m_pCurrentWaypoint->m_auiFlags, 3))
         m_uiFlags &= ~1;
 }
 
@@ -96,59 +99,39 @@ TBOOL AAINavigator::AttemptSteer(TFLOAT a_fDeltaTime)
 void AAINavigator::CheckProgress()
 {
     ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_pUnk0C);
-    TBOOL bFar;
+    const TVector4 &rvPosition = pEntity->m_vTranslation;
     switch (m_CurrentGoal.m_eMoveType) {
     case 0: {
         const TVector4 &vGoal = m_CurrentGoal.GetGoal();
-        TFLOAT fX = pEntity->m_vTranslation.x - vGoal.x;
-        TFLOAT fZ = pEntity->m_vTranslation.z - vGoal.z;
-        TFLOAT fDistanceSq = fX * fX + fZ * fZ;
-        if (fDistanceSq > m_CurrentGoal.m_fRadius)
-            bFar = TTRUE;
-        else
-            bFar = TFALSE;
+        TFLOAT fX = rvPosition.x - vGoal.x;
+        TFLOAT fZ = rvPosition.z - vGoal.z;
+        if (!(fX * fX + fZ * fZ > m_CurrentGoal.m_fRadius))
+            OnReachedGoal();
         break;
     }
     case 1: {
         const TVector4 &vGoal = m_CurrentGoal.GetGoal();
-        TFLOAT fX = pEntity->m_vTranslation.x - vGoal.x;
-        TFLOAT fZ = pEntity->m_vTranslation.z - vGoal.z;
-        TFLOAT fDistanceSq = fX * fX + fZ * fZ;
-        TFLOAT fRadius = m_CurrentGoal.m_fRadius;
-        TFLOAT fMinRadius = lbl_80195CE8;
-        if (fMinRadius > fRadius)
-            fRadius = fMinRadius;
-        if (fDistanceSq > fRadius)
-            bFar = TTRUE;
-        else
-            bFar = TFALSE;
+        const TVector4 &rvTranslation = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;
+        TFLOAT fX = rvTranslation.x - vGoal.x;
+        TFLOAT fZ = rvTranslation.z - vGoal.z;
+        if (!(fX * fX + fZ * fZ > TMath::Max(lbl_80195CE8, m_CurrentGoal.m_fRadius)))
+            OnReachedGoal();
         break;
     }
     case 2: {
-        const TVector4 &vGoal = m_CurrentGoal.GetGoal();
-        TFLOAT fDistanceSq = TVector4::DistanceSq(vGoal, pEntity->m_vTranslation);
-        if (m_CurrentGoal.m_fRadius < fDistanceSq) {
-            if (fDistanceSq > 0.3f)
-                bFar = TTRUE;
-            else
-                bFar = TFALSE;
-        } else {
-            bFar = TFALSE;
-        }
+        TFLOAT fDistanceSq = TVector4::DistanceSq(m_CurrentGoal.GetGoal(), rvPosition);
+        if (fDistanceSq <= m_CurrentGoal.m_fRadius || !(fDistanceSq > 0.3f))
+            OnReachedGoal();
         break;
     }
-    default:
-        return;
     }
-    if (!bFar)
-        OnReachedGoal();
 }
 
 void AAINavigator::Unk9(TFLOAT a_fDeltaTime)
 {
     m_fUnkE4 += a_fDeltaTime;
     if (m_eState == STATE_Moving) {
-        m_fUnk08 = 1.0f / 60.0f;
+        m_fUnk08 = lbl_80197D78;
         if (cvShowWaypoints.GetBool())
             Unk7F1BCC74();
         if (cvShowGoal.GetBool())
@@ -427,14 +410,15 @@ TBOOL AAINavigator::FaceDirection(const TVector4 &a_rvFacing)
 
 TBOOL AAINavigator::IsNearEndGoal(TFLOAT a_fDistance)
 {
-    if (m_eState != STATE_Moving)
-        return TTRUE;
-    if (m_pPath->m_Path.Size() <= 0)
+    if (m_eState == STATE_Moving) {
+        TINT iSize = m_pPath->m_Path.Size();
+        if (iSize > 0)
+            return TVector4::DistanceSq(m_pPath->m_Path.Back()->m_vPosition,
+                                        static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation) <=
+                   a_fDistance * a_fDistance;
         return TFALSE;
-    TFLOAT fDistanceSq = TVector4::DistanceSq(
-        m_pPath->m_Path.Back()->m_vPosition,
-        static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation);
-    return fDistanceSq <= a_fDistance * a_fDistance;
+    }
+    return TTRUE;
 }
 
 TBOOL AAINavigator::DestinationValid(const TVector4 &a_rvGoal, TVector4 *a_pOutNodePosition)
@@ -444,12 +428,10 @@ TBOOL AAINavigator::DestinationValid(const TVector4 &a_rvGoal, TVector4 *a_pOutN
 
 TBOOL AAINavigator::GetEndGoal(TVector4 &a_rvOutGoal)
 {
-    if (static_cast<TUINT>(m_eState - 1) > 1)
+    if ((m_eState != STATE_Moving && m_eState != STATE_Finished) ||
+        static_cast<T2GenericDList &>(m_pPath->m_Path).IsEmpty())
         return TFALSE;
-    if (static_cast<T2GenericDList &>(m_pPath->m_Path).IsEmpty())
-        return TFALSE;
-    AAIWaypoint *pWaypoint = m_pPath->m_Path.Back();
-    a_rvOutGoal = pWaypoint->m_vPosition;
+    a_rvOutGoal = m_pPath->m_Path.Back()->m_vPosition;
     return TTRUE;
 }
 

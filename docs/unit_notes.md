@@ -14992,3 +14992,18 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   `vGoal = vRayStart + TVector4::VEC_POSY * fDistance;` (the inline
   operators give the original's two temporaries and two copies). The unused
   `BuildPathState` struct was removed.
+- **AAINavigator: GetEndGoal, IsNearEndGoal, OnReachedGoal, CheckProgress
+  verified.**
+  - GetEndGoal is one test, `if ((state != Moving && state != Finished) ||
+    IsEmpty()) return TFALSE;` (two `if`s put the return elsewhere).
+  - IsNearEndGoal nests: `if (state == Moving) { TINT iSize = Size(); if
+    (iSize > 0) return DistanceSq(...) <= r * r; return TFALSE; } return
+    TTRUE;` (the signed `ble` needs the TINT).
+  - OnReachedGoal reads 1/60 from `.sdata2` (`lbl_80197D78`, an extern with
+    an address name; Unk9 reads it too) and tests the waypoint's bit 3 with
+    `AAIWaypointIsFlagSet`. It stores the result before the state.
+  - CheckProgress calls OnReachedGoal in each case, not through a flag: GCC
+    merges the tails of cases 0 and 1. Case 0 keeps `&m_vTranslation` in a
+    register, but case 1 reloads `m_pUnk0C`. Case 1's radius is
+    `TMath::Max(lbl_80195CE8, m_fRadius)` (a reference, so the address
+    is chosen, then loaded). Case 2 is `d <= r || !(d > 0.3f)`.
