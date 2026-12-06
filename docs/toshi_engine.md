@@ -104,6 +104,17 @@ When replacing a stub with real source:
   stores 0 at 0x4 and the singleton pointer before the vtable; the destructor
   clears the pointer and then stores -1 at 0x4.
 
+- **Recognising one:** a constructor that stores `this` into an `.sdata`
+  word before its vtable store or member constructors, and a destructor
+  that zeroes that word after the member destructors, is a `TSingleton`
+  base, not a body statement (a body store comes after the members). A
+  4-byte "unknown" member at the base's offset (0x0, or 0x4 after
+  `TObject`) is the empty base. Converted so far: ANTEntityManager,
+  TUnk80195F10, TUnk80195C40, TUnk7F1FE320, TUnk80195DB8, TUnk7F02132C,
+  TUnk7F1F9CB0. Rename the pointer's label to
+  `_t10TSingleton1Z<len><Class>.ms_pSingleton` and update every
+  `__asm__` alias first: ngcld fails silently on a missing one.
+
 ## `.rodata` boundaries and `"bad_alloc"`
 
 - Most ProDG units start `.rodata` with `"bad_alloc"` because GCC's `<new>`
