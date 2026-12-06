@@ -2,9 +2,10 @@
 #define GAME_TUNK801956B4_H
 
 #include "game/TUnk7F02F0BCArray.h"
+#include "toshi/TSingleton.h"
 
-// The manager at lbl_801956B4 (vtable at 0xF0).
-class TUnk801956B4 {
+// A TSingleton manager (pointer at lbl_801956B4; vtable at 0xF0).
+class TUnk801956B4 : public TSingleton<TUnk801956B4> {
 public:
     TUnk801956B4();
     virtual ~TUnk801956B4();
@@ -22,14 +23,11 @@ public:
     void Unk7F02F074();
     void Unk7F02F098();
 
-    TINT m_iUnk00;               // 0x000: padding before the command arrays
+    // 0x000: the empty TSingleton base still takes 4 bytes
     TUnk7F02F0BCArray m_oUnk04; // 0x004
     TUnk7F02F0BCArray m_oUnk78; // 0x078
     TINT m_iUnkEC;              // 0x0EC
 
-    static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-    static TUnk801956B4 *GetSingleton() { return ms_pSingleton; }
-    static TUnk801956B4 *ms_pSingleton __asm__("lbl_801956B4");
 };
 
 #endif

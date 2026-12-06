@@ -15449,3 +15449,6 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   ATimmyWeapon.cpp and Unk7F1D8960.cpp follow. (A missed alias in a linked
   unit made ngcld fail with no message: grep every `__asm__("OLD")` before
   renaming a data label.)
+- Also TSingletons (Unk7F02E34C): TUnk801956B4 and TUnk801956B8 (their
+  `m_iUnk00` padding was the base). All four constructors/destructors match;
+  vtables `_vt.12TUnk801956B4`/`_vt.12TUnk801956B8` named.

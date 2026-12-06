@@ -85,7 +85,6 @@ void Unk7F2ADDA4(void *a_pFont) __asm__("ReleaseFont__16T2GUIFontManagerP9T2GUIF
 
 TUnk801956B4::TUnk801956B4()
 {
-    ms_pSingleton = this;
     m_oUnk04.m_iCount = 0;
     {
         TUnk7F02E34CEntry *p = m_oUnk04.m_aEntries;
@@ -121,7 +120,6 @@ TUnk801956B4::~TUnk801956B4()
 {
     m_oUnk04.Unk7F02F0BC();
     m_oUnk78.Unk7F02F0BC();
-    ms_pSingleton = TNULL;
 }
 
 void TUnk801956B4::Unk7F02E498(TUnkCommand a_oCommand, TINT a_iValue)
@@ -378,7 +376,6 @@ void TUnk7F02F1DCIterator::Unk7F02F204(TUnk7F02F0BCArray *a_pArray, const TUnkCo
 
 TUnk801956B8::TUnk801956B8()
 {
-    ms_pSingleton = this;
     TUnk7F02F74CEntry *p = m_aEntries;
     for (TINT i = 0; i < 32; i++) {
         p->m_i00 = 5;
@@ -398,7 +395,6 @@ TUnk801956B8::TUnk801956B8()
 TUnk801956B8::~TUnk801956B8()
 {
     Unk7F02F654();
-    ms_pSingleton = TNULL;
 }
 
 void TUnk801956B8::Unk7F02F408(TFLOAT a_fDeltaTime)

@@ -3,14 +3,13 @@
 
 #include "game/TUnk7F02F74CEntry.h"
 #include "game/TUnk800B7048.h"
+#include "toshi/TSingleton.h"
 
-// The object whose pointer is at lbl_801956B8. Its vtable is at 0x40C.
+// A TSingleton (pointer at lbl_801956B8). Its vtable is at 0x40C.
 class TUnk801956B8;
 
-class TUnk801956B8 {
+class TUnk801956B8 : public TSingleton<TUnk801956B8> {
 public:
-    static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-
     TINT Unk7F02F6F4(TINT a_iUnk, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4);
 
     TUnk801956B8();
@@ -27,12 +26,10 @@ public:
     TFLOAT Unk7F02F9EC(TINT a_iIndex);
     TBOOL Unk7F02FA48(TINT a_iIndex, const TUnk800B7048Float **a_ppSounds, TINT *a_pCount);
 
-    TINT m_iUnk00;                    // 0x000: padding before the entries
+    // 0x000: the empty TSingleton base still takes 4 bytes
     TUnk7F02F74CEntry m_aEntries[32]; // 0x004
     TINT m_i404;                      // 0x404
     TINT m_iUnk408;                   // 0x408: toggled by AFlyThroughState
-
-    static TUnk801956B8 *ms_pSingleton __asm__("lbl_801956B8");
 };
 
 #endif
