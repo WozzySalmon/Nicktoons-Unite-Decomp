@@ -65,7 +65,7 @@ public:
     virtual void Unk10(); // slot 11
     virtual ASpriteMaterial *Unk12(TINT); // slot 13
 
-    static TUnk801957D0 *ms_pSingleton __asm__("lbl_801957D0");
+    static TUnk801957D0 *ms_pSingleton __asm__("_t10TSingleton1Z13ASpriteShader.ms_pSingleton");
 };
 
 // The GUI's texture factory (0x24 bytes), in src/game/AGUITextureFactory.cpp.

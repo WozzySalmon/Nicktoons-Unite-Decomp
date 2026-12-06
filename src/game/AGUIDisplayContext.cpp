@@ -18,7 +18,6 @@
 #include "toshi/TGUIFont.h"
 #include "toshi/TResource.h"
 
-extern ASpriteShader *lbl_801957D0;
 
 TDEFINE_CLASS(AGUIDisplayContext, TGUIDisplayContext, 0x10000, 16);
 
@@ -45,7 +44,7 @@ void AGUIDisplayContext::Unk7F03032C()
 {
     m_pTextureFactory->Create(this);
     m_pGUIRoot = TRenderInterface::GetSingleton()->CreateResource(&TNullResource::ms_oClass, "GUIRoot", TNULL);
-    m_pShader = lbl_801957D0;
+    m_pShader = TSingleton<ASpriteShader>::GetSingleton();
 }
 
 void AGUIDisplayContext::BeginScene()

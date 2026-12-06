@@ -74,8 +74,6 @@ ASpriteShader::~ASpriteShader()
             TFree(pNode);
         pNode = pNext;
     }
-
-    TSingleton<ASpriteShader>::ms_pSingleton = TNULL;
 }
 
 TBOOL ASpriteShader::Create()
