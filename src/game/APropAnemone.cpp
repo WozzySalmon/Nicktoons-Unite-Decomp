@@ -83,13 +83,10 @@ void APropAnemone::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             if (pAnimation)
                 pAnimation->Unk7F0246C8(0.5f);
 
-            m_pAnimD0->Unk7F020F98(lbl_80196E80);
-
-            {
-                TRef<AModelInstance> oModel;
-                oModel = m_pAnimD0->GetModelInstance();
-                oModel->Unk7F05D9BC(0, 0.5f);
-            }
+            TFLOAT fLength = m_pAnimD0->Unk7F020F98(lbl_80196E80);
+            TRef<AModelInstance> oModel;
+            oModel = m_pAnimD0->GetModelInstance();
+            oModel->Unk7F05D9BC(0, fLength);
         }
     }
 }
