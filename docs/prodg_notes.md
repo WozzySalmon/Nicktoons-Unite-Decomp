@@ -613,12 +613,22 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   source assigns members in declaration order (offset order). Writing the
   stores in any other order makes GCC's scheduler emit a different, hard to
   predict order (`TUnk7F20DA24`'s 26 stores, `Unk7F20E1F0`'s three: only the
-  offset order matched; try it first before permuting).
+  offset order matched; try it first before permuting). It is not a rule:
+  `ASpriteShader`'s constructor only matched with OpenToshi-like grouping
+  (counts, materials, limits, flags, render state...), found with a
+  statement-order hill climb (move one line at a time, keep the best).
 - **A member object of a class with a renamed destructor:** `fn_7F2AE610` is
   the destructor of the picture `TUnk7F2AE5C0`. Calling it by hand in a derived
   class's destructor adds a second call for the member; renaming the symbol
   to `_._12TUnk7F2AE5C0` and declaring `virtual ~TUnk7F2AE5C0();` makes the
   compiler emit the one call (`bl _._12TUnk7F2AE5C0` with r4 = 2).
+- **Drafts show the automatic destructor calls; don't write them:** an m2c
+  draft of a destructor ends with the member destructors (flag 2), the
+  `TSingleton` clear and the base destructor call. Writing any of them in the
+  body (`this->Base::~Base()`, `m_oMember.~T()`, `TNodeList` cleanup loops)
+  runs them twice and makes the function far too long. Write only the
+  user-written part (APhaseSoldierSummon, AWalkerShield, ASSeqState,
+  ASpriteShader all matched once those were removed).
 - **Calls on a member object are direct:** `m_oPicture.GetDimensions(...)`
   compiles to a direct call of the base function (not a vtable call) when the
   member's class does not override it, so the original's `bl fn_7F2AC9C4` on
