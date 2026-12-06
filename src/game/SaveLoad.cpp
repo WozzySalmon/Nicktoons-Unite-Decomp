@@ -38,13 +38,8 @@ TDEFINE_CLASS_NORUNTIME(SaveLoad, ANTGameState, 0x10000, 1);
 // --- TUnk80195F10 ---
 
 TUnk80195F10::TUnk80195F10()
+    : m_pCurrentJob(TNULL)
 {
-    ms_pSingleton = this;
-    m_ActiveJobs.m_oRoot.m_pNext = &m_ActiveJobs.m_oRoot;
-    m_ActiveJobs.m_oRoot.m_pPrev = &m_ActiveJobs.m_oRoot;
-    m_PendingJobs.m_oRoot.m_pNext = &m_PendingJobs.m_oRoot;
-    m_PendingJobs.m_oRoot.m_pPrev = &m_PendingJobs.m_oRoot;
-    m_pCurrentJob = TNULL;
     m_pUnk410 = TNULL;
     m_iUnk414 = 1;
     m_FileStream.Create(0x8000, 10, TThread::FLAGS_NONE);
@@ -54,7 +49,6 @@ TUnk80195F10::~TUnk80195F10()
 {
     m_FileStream.Destroy();
     TFree(m_pUnk410);
-    ms_pSingleton = TNULL;
 }
 
 void TUnk80195F10::Unk7F23F04C()

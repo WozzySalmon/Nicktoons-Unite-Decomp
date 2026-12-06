@@ -2,6 +2,7 @@
 #define GAME_ALOADINGSCREENSTATE_H
 
 #include "toshi/TDList.h"
+#include "toshi/TSingleton.h"
 #include "game/ANTGameState.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/TUnk801956B4.h"
@@ -73,8 +74,10 @@ public:
 
 class AMainThreadJob;
 
-// The object in lbl_80195F10 (AApplication.cpp's TUnk80195F10).
-class TUnk80195F10 {
+// The main-thread job queue and its file stream (AApplication.cpp's
+// TUnk80195F10). A TSingleton: the constructor stores the pointer
+// (lbl_80195F10) first, the destructor clears it after the members.
+class TUnk80195F10 : public TSingleton<TUnk80195F10> {
 public:
     TUnk80195F10();
     ~TUnk80195F10();
@@ -87,15 +90,13 @@ public:
     static void Unk7F23F7EC(T2GenericDList *a_pList, T2GenericDList::Node *a_pNode);
     static void Unk7F23F818(T2GenericDList *a_pList, T2GenericDList::Node *a_pNode);
 
-    TUINT8 m_aUnk00[4]; // 0x00
+    // 0x00: the empty TSingleton base still takes 4 bytes
     T2DList<AMainThreadJob> m_ActiveJobs; // 0x04
     T2DList<AMainThreadJob> m_PendingJobs; // 0x0C
     AMainThreadJob *m_pCurrentJob; // 0x14
     TFileStream m_FileStream; // 0x18
     void *m_pUnk410;
     TINT m_iUnk414;
-
-    static TUnk80195F10 *ms_pSingleton __asm__("lbl_80195F10");
 };
 
 // TUnk801956B4 is declared in include/game/TUnk801956B4.h.

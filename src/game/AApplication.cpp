@@ -124,7 +124,7 @@ public:
     TUnk80195F10(); // fn_7F23EF68, 0x418 bytes
     ~TUnk80195F10(); // fn_7F23EFE8
     void Update();   // fn_7F23F04C
-    UNK_SINGLETON_STATICS(TUnk80195F10, "lbl_80195F10");
+    UNK_SINGLETON_STATICS(TUnk80195F10, "_t10TSingleton1Z12TUnk80195F10.ms_pSingleton");
     TINT m_unk00[0x418 / 4];
 };
 class TUnk801958A0 {

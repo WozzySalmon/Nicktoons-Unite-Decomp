@@ -15382,3 +15382,9 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   inside `if (pJob->m_bIsProcessed)`, loading from the stream job's TRB.
   Their BeginJob passes `m_FileName.m_pBuffer` to `Init` (a direct load; the
   CreateModel argument goes through `operator const TCHAR *`).
+- TUnk80195F10 (the main-thread job queue with the file stream) is a
+  `TSingleton<TUnk80195F10>`: the constructor stores the pointer before the
+  lists are built, the destructor clears it after `~TFileStream`. The empty
+  base takes the 4 bytes at 0x0 (no padding member). `lbl_80195F10` is now
+  `_t10TSingleton1Z12TUnk80195F10.ms_pSingleton` (no unit owns its `.sdata`
+  yet); AApplication.cpp's stand-in class uses the new label.
