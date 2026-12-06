@@ -155,8 +155,8 @@ AShieldBob::~AShieldBob()
             delete p;
     }
     for (TINT i = 0; i < 2; i++) {
-        AModelInstance *pModel = m_aModel[i];
-        if (pModel != TNULL) {
+        if (m_aModel[i]) {
+            AModelInstance *pModel = m_aModel[i].Get();
             m_aModel[i] = TNULL;
             lbl_801958A0->Unk7F05F410(pModel);
         }

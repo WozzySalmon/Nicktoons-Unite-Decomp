@@ -15648,3 +15648,12 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - The model at 0x4 is released with no null test: `Get()`, set to `TNULL`, then
   `lbl_801958A0->Unk7F05F410(pModel)` even when the pointer was null.
 - `lbl_8019711C` is a `TPString8` ("laser_flash"), passed by reference.
+
+### Model-release fixes (AShieldBob, AFleabotBoss, AProjectileVlad, TUnk7F1DC898Beam)
+- `_._10AShieldBob`, `_._12AFleabotBoss`, `Unk06__15AProjectileVlad` and
+  `_._16TUnk7F1DC898Beam` match once each release is written
+  `if (ref) { AModelInstance *p = ref.Get(); ref = TNULL; mgr->Unk7F05F410(p); }`
+  (test the TRef itself, not a pointer copied out of it first).
+- ~AFleabotBoss had a hand-written loop calling `Unk7F1E4E2C` on its three legs;
+  the original has no such call. GCC's own array destruction (`_._12TUnk7F1E3E68`)
+  is all there is, so the loop was removed.

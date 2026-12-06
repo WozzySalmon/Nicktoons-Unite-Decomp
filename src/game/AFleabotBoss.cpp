@@ -162,21 +162,15 @@ AFleabotBoss::~AFleabotBoss()
     if (m_pUnk3B4 != TNULL)
         delete m_pUnk3B4;
 
-    AModelInstance *pModel = m_oUnk5A0;
-    if (pModel != TNULL) {
+    if (m_oUnk5A0) {
+        AModelInstance *pModel = m_oUnk5A0.Get();
         m_oUnk5A0 = TNULL;
         lbl_801958A0->Unk7F05F410(pModel);
     }
-    pModel = m_oUnk5A4;
-    if (pModel != TNULL) {
+    if (m_oUnk5A4) {
+        AModelInstance *pModel = m_oUnk5A4.Get();
         m_oUnk5A4 = TNULL;
         lbl_801958A0->Unk7F05F410(pModel);
-    }
-
-    TUnk7F1E3E68 *pLeg = &m_aLegs[2];
-    while (pLeg != m_aLegs) {
-        pLeg--;
-        pLeg->Unk7F1E4E2C();
     }
 }
 

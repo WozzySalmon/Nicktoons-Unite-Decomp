@@ -93,8 +93,8 @@ TUnk7F1DC898Beam::~TUnk7F1DC898Beam()
 {
     for (TINT i = 0; i < 3; i++) {
         for (TINT j = 0; j < 2; j++) {
-            AModelInstance *pModel = m_aoModels[i][j];
-            if (pModel != TNULL) {
+            if (m_aoModels[i][j]) {
+                AModelInstance *pModel = m_aoModels[i][j].Get();
                 m_aoModels[i][j] = TNULL;
                 lbl_801958A0->Unk7F05F410(pModel);
             }

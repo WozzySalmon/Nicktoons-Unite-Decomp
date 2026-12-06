@@ -249,15 +249,15 @@ void AProjectileVlad::Unk06()
         m_pUnk48 = TNULL;
     }
     for (TINT i = 0; i < 2; ++i) {
-        AModelInstance *pModel = m_aModel50[i];
-        if (pModel) {
+        if (m_aModel50[i]) {
+            AModelInstance *pModel = m_aModel50[i].Get();
             m_aModel50[i] = TNULL;
             lbl_801958A0->Unk7F05F410(pModel);
         }
     }
     for (TINT i = 0; i < 2; ++i) {
-        AModelInstance *pModel = m_aModel5C[i];
-        if (pModel) {
+        if (m_aModel5C[i]) {
+            AModelInstance *pModel = m_aModel5C[i].Get();
             m_aModel5C[i] = TNULL;
             lbl_801958A0->Unk7F05F410(pModel);
         }
