@@ -196,10 +196,10 @@ TINT AMultiViewportManager::Unk7F055480() const { return m_iUnk70; }
 void AMultiViewportManager::Unk7F055488(TCameraObject *a_pCamera, const TMatrix44 &a_rMatrix,
                                         const AFreeCamera &a_rInfo)
 {
-    a_pCamera->SetProjectionCentreX(a_rInfo.m_f9C);
-    a_pCamera->SetProjectionCentreY(a_rInfo.m_fA0);
-    a_pCamera->SetFOV(a_rInfo.m_f98);
+    a_pCamera->SetProjectionCentreX(a_rInfo.m_oMatrix.m_fProjectionCentreX);
+    a_pCamera->SetProjectionCentreY(a_rInfo.m_oMatrix.m_fProjectionCentreY);
+    a_pCamera->SetFOV(a_rInfo.m_oMatrix.m_fFOV);
     a_pCamera->GetTransformObject().SetMatrix(a_rMatrix);
     a_pCamera->SetFar(160.0f);
-    a_pCamera->SetNear(a_rInfo.m_f90);
+    a_pCamera->SetNear(a_rInfo.m_oMatrix.m_fNear);
 }

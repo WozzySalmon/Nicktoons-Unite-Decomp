@@ -176,12 +176,12 @@ void TUnk7F055728::Unk7F0567A8(TFLOAT)
 // Sets the camera object up from a camera's matrix and projection settings.
 void TUnk7F055728::Unk7F05680C(const TMatrix44 *a_pMatrix, ACamera *a_pCamera)
 {
-    m_pUnkC->SetProjectionCentreX(a_pCamera->m_f9C);
-    m_pUnkC->SetProjectionCentreY(a_pCamera->m_fA0);
-    m_pUnkC->SetFOV(a_pCamera->m_f98);
+    m_pUnkC->SetProjectionCentreX(a_pCamera->m_oMatrix.m_fProjectionCentreX);
+    m_pUnkC->SetProjectionCentreY(a_pCamera->m_oMatrix.m_fProjectionCentreY);
+    m_pUnkC->SetFOV(a_pCamera->m_oMatrix.m_fFOV);
     m_pUnkC->GetTransformObject().SetMatrix(*a_pMatrix);
     m_pUnkC->SetFar(m_fUnk14);
-    m_pUnkC->SetNear(a_pCamera->m_f90);
+    m_pUnkC->SetNear(a_pCamera->m_oMatrix.m_fNear);
 }
 
 // Projects a view-space point to the screen (x and y of the point are
@@ -246,7 +246,7 @@ void TUnk7F055728::Unk7F05708C(ACamera *a_pCamera, const TVector2 *a_pScreen, TV
 {
     TQuaternion oRot;
     TMatrix44::Unk7F293890(oRot, a_pCamera->GetMatrix());
-    Unk7F0570F4((const TVector3 *)&a_pCamera->m_vUnk40, &oRot, a_pScreen, a_pOrigin, a_pDir);
+    Unk7F0570F4((const TVector3 *)&a_pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), &oRot, a_pScreen, a_pOrigin, a_pDir);
 }
 
 void TUnk7F055728::Unk7F0570F4(const TVector3 *a_pPos, const TQuaternion *a_pRot, const TVector2 *a_pScreen,
@@ -434,7 +434,7 @@ void TUnk7F055728::Update(TFLOAT a_fDeltaTime)
             AFreeCamera *pCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4();
             TMatrix44 mView = ((ACamera *)pCamera)->GetMatrix();
             TMatrix44 mCopy = mView;
-            mView.Multiply(mCopy, *(const TMatrix44 *)&((ACamera *)pCamera)->m_vUnk50);
+            mView.Multiply(mCopy, ((ACamera *)pCamera)->m_oMatrix.m_mShakeMatrix);
             Unk7F05680C(&mView, (ACamera *)pCamera);
             Unk7F2B2580(m_pUnk8, 0);
             Unk7F05633C(a_fDeltaTime);
@@ -577,7 +577,7 @@ void TUnk7F055728::Unk7F05633C(TFLOAT a_fDeltaTime)
     pContext->SetModelViewMatrix(pContext->m_oWorldViewMatrix);
     TPlane aPlanes[6];
     pContext->GetWorldPlanes(aPlanes, 6);
-    TUnk7F01FCE8::ms_pSingleton->GetUnk4()->Unk7F01F920((TVector4 *)aPlanes, 6);
+    TUnk7F01FCE8::ms_pSingleton->GetUnk4()->SetViewPlanes(aPlanes, 6);
     if (iUnk74 != 0) {
         TUnk80195864 *pLight = lbl_80195864;
         TINT iR = pLight->m_aucUnk18[0];
@@ -2391,7 +2391,7 @@ void Unk7F05C334(TMatrix44 *a_pOut, const TVector4 *a_pDir)
 void AModelInstance::Unk7F05D5AC()
 {
     ACamera *pCamera = (ACamera *)TUnk7F01FCE8::ms_pSingleton->GetUnk4();
-    TVector4 vCamera = pCamera->m_vUnk40;
+    TVector4 vCamera = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
     TVector4 vDirection(vCamera.x, vCamera.y, vCamera.z, vCamera.w);
     TVector4 vPosition;
     ::Unk7F05BF24(this, vPosition);
@@ -2401,7 +2401,7 @@ void AModelInstance::Unk7F05D5AC()
     vDirection.Normalise();
     TMatrix44 mTurn = TMatrix44::IDENTITY;
     if (m_vUnk40.MagnitudeSq() < 0.01f || !(vDirection.Unk7F299154(m_vUnk40) > 0.99f)) {
-        TVector4 vForward(-pCamera->m_vUnk20.x, -pCamera->m_vUnk20.y, -pCamera->m_vUnk20.z, 1.0f);
+        TVector4 vForward(-pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP).x, -pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP).y, -pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP).z, 1.0f);
         mTurn.Unk7F2933F8(vDirection, vForward);
     } else {
         mTurn.Unk7F2933F8(m_vUnk40, vDirection);

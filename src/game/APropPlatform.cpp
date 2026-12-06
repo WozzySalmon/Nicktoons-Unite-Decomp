@@ -614,7 +614,7 @@ TBOOL APropPlatform::Unk7F150660()
     TBOOL bHasSingleton = (TUnk80195670::ms_pSingleton != TNULL);
     if (bHasSingleton == 1) {
         AFreeCamera *pObject = TUnk80195670::ms_pSingleton->GetUnk4();
-        TVector4 vDistance = pObject->m_vUnk40 - m_vTranslation;
+        TVector4 vDistance = pObject->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION) - m_vTranslation;
         TFLOAT fDistance = fabs(vDistance.Magnitude());
         if (!(fDistance >= m_fUnk254)) {
             Unk7F150758(fDistance);

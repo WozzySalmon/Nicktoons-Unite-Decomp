@@ -109,7 +109,7 @@ void AModelViewState::OnInsertion()
     new AMultiViewportManager;
     AGUISystem::GetSingleton()->m_pScreen->SetPointerVisible(TTRUE);
     AGameState::OnInsertion();
-    TUnk7F01FCE8::GetSingleton()->GetUnk4()->Unk7F01F518(TVector4(5.0f, -5.0f, 0.0f, 1.0f),
+    TUnk7F01FCE8::GetSingleton()->GetUnk4()->LookAtPoint(TVector4(5.0f, -5.0f, 0.0f, 1.0f),
                                                          TVector4(0.0f, 0.0f, 0.0f, 1.0f));
 }
 

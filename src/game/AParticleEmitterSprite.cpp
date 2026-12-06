@@ -184,9 +184,9 @@ TINT AParticleEmitterSprite::Unk10(AParticle *a_pParticle, void *a_pUnused, TVec
                         a_pParticle->m_fUnk74, a_pParticle->m_fUnk78);
         AFreeCamera *pCamera = TUnk80195670::ms_pSingleton->GetUnk4();
         TVector4 vCameraDir;
-        vCameraDir.x = -pCamera->m_vPosition.x;
-        vCameraDir.y = -pCamera->m_vPosition.y;
-        vCameraDir.z = -pCamera->m_vPosition.z;
+        vCameraDir.x = -pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD).x;
+        vCameraDir.y = -pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD).y;
+        vCameraDir.z = -pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD).z;
         vCameraDir.w = 1.0f;
         TFLOAT fDot = vScale.Unk7F299154(vCameraDir);
 
@@ -195,7 +195,7 @@ TINT AParticleEmitterSprite::Unk10(AParticle *a_pParticle, void *a_pUnused, TVec
             // The camera's matrix starts at its 0x10 byte; its third row is
             // also the position at 0x30.
             AFreeCamera *pCamera2 = TUnk80195670::ms_pSingleton->GetUnk4();
-            TVector4 *pFrom = &pCamera2->m_vUnk10;
+            TVector4 *pFrom = &pCamera2->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
             TVector4 *pTo = &oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
             for (TINT i = 0; i < 4; i++)
                 pTo[i] = pFrom[i];

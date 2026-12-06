@@ -3,7 +3,8 @@
 
 #include "toshi/Defines.h"
 
-// A free function in the particle/camera unit.
-TFLOAT Unk7F311134() __asm__("fn_7F311134");
+// The C library's arc cosine (de Blob's TMath::ACos); TVector4.cpp
+// declares it too.
+TFLOAT Unk7F311134(TFLOAT a_fValue) __asm__("fn_7F311134");
 
 #endif

@@ -16,6 +16,6 @@ void ACameraHelper::Unk7F01FB68()
 
 void ACameraHelper::Unk7F01FB74(TVector4 &a_rPosition)
 {
-    a_rPosition = TUnk80195670::ms_pSingleton->GetUnk4()->m_vPosition;
+    a_rPosition = TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
     a_rPosition.w = 1.0f;
 }

@@ -55,7 +55,7 @@ APropIgnitableBreakable::~APropIgnitableBreakable()
 
 void APropIgnitableBreakable::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    TFLOAT fDistSq = TVector4::DistanceSq(TUnk80195670::ms_pSingleton->GetUnk4()->m_vUnk40, m_vTranslation);
+    TFLOAT fDistSq = TVector4::DistanceSq(TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation);
     TINT iNear = fDistSq <= 400.0f;
     if (iNear == 0) {
         Unk7F131BDC(0);

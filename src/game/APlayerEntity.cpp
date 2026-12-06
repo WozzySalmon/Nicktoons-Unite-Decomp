@@ -3359,13 +3359,13 @@ TINT APlayerEntity::Unk7F0A6A28(TVector4 &a_rPosition)
             return 2;
         }
         AFreeCamera *pCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4();
-        TVector4 vCameraUnk40 = pCamera->m_vUnk40;
-        TVector4 vCameraPosition = pCamera->m_vPosition;
+        TVector4 vCameraUnk40 = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
+        TVector4 vCameraPosition = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
         T2DynamicVector<AAINode *> oPath(&lbl_80197624, 0x20, 0x20);
         TINT iStaleFlags = FindComponent<AAIPathFinder>()->m_iUnk1C;
         for (it = rNodes.Begin(); it != itEnd; ++it) {
             AAINode *pNode = it.Value().pNode;
-            if (pNode->IsFlagged(0x100) || pNode == pLeaderNode || !pCamera->Unk7F01F974(&pNode->m_vPosition)) {
+            if (pNode->IsFlagged(0x100) || pNode == pLeaderNode || !pCamera->IsPointInsideFrustum(pNode->m_vPosition)) {
                 continue;
             }
             TFLOAT fCost;

@@ -111,7 +111,7 @@ TBOOL AFreeCamera::Unk7F01FFD8(TUnk7F01FFD8 *a_pObj)
 
 void AFreeCamera::Unk7F020110(TFLOAT a_fDistance)
 {
-    TVector4 vForward = m_vPosition;
+    TVector4 vForward = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
     vForward.w = 1.0f;
 
     TVector4 vResult;
@@ -124,14 +124,14 @@ void AFreeCamera::Unk7F020110(TFLOAT a_fDistance)
     vTemp.Multiply(vSpeed, a_fDistance);
     vParam = vTemp;
 
-    TVector4 &rTranslation = m_vUnk40;
+    TVector4 &rTranslation = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
     vResult.Set(rTranslation.x + vParam.x, rTranslation.y + vParam.y, rTranslation.z + vParam.z, rTranslation.w);
     rTranslation = vResult;
 }
 
 void AFreeCamera::Unk7F020248(TFLOAT a_fDistance)
 {
-    TVector4 vForward = m_vUnk10;
+    TVector4 vForward = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
     vForward.w = 1.0f;
 
     TVector4 vResult;
@@ -144,7 +144,7 @@ void AFreeCamera::Unk7F020248(TFLOAT a_fDistance)
     vTemp.Multiply(vSpeed, a_fDistance);
     vParam = vTemp;
 
-    TVector4 &rTranslation = m_vUnk40;
+    TVector4 &rTranslation = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
     vResult.Set(rTranslation.x + vParam.x, rTranslation.y + vParam.y, rTranslation.z + vParam.z, rTranslation.w);
     rTranslation = vResult;
 }
@@ -163,10 +163,10 @@ TSTRIPPED TFLOAT AFreeCamera::UnkStripped2()
 
 void AFreeCamera::Unk7F020380(TFLOAT a_fAngle)
 {
-    Unk7F01F600(-a_fAngle);
+    RotateAroundWorldUp(-a_fAngle);
 }
 
 void AFreeCamera::Unk7F0203A4(TFLOAT a_fAngle)
 {
-    Unk7F01F628(-a_fAngle, 0.01f);
+    RotateAroundRight(-a_fAngle, 0.01f);
 }

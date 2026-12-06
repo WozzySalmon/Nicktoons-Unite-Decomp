@@ -15158,3 +15158,28 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - `AProjectileFreezeRayCharged`: the two snowflake models are `TRef<AModelInstance> m_aSnowflakes[2]` (0x40; the constructor's `li r9,1 / cmpwi / bne` loop builds the array and a counted `li r28,2` loop loads and sets up both). The charge controller is built with `(1.0f, 0.1f, 30.0f)` (the old `0.1f, 8192.0f, 0.0f` was wrong), the parameters are re-read from `TUnk8019599C::ms_pSingleton->m_pUnk34` at each use, and the scale vector is built inside the call (the model pointer is loaded before the `Max`). The constructor has no differing instructions.
 - The crystals' slot 72 (`Unk7F1FA050`) takes the model name (`const TString8 &`): `ACrystal`'s passes `r4` on to `TUnk80195870::Unk7F059F60(const TString8 *, ...)`, and its callers (`TUnk7F1FBFBC`'s constructor, the freeze ray) build a `TString8` and pass it. `ACrystalCentre::Unk7F1FA494` takes the name too. The five symbols are renamed (`...RC8TString8`); `ACrystal`'s slot 72 now verifies.
 - Names from vtable slots (`tools/vtcheck.py` on every unit: our slot function has a name, the original slot still a `fn_` label): `SetCapacity`/`Unk11`/`Unk13`/`Unk14` of `TUnk7F2204E4`, `_._12TUnk7F057970`, `Unk1__12TUnk7F0A7938P14ANTWorldEntity`, `Unk10__12TUnk7F0895D8R14ANTWorldEntity`, `_._12TUnk80195AE0`, TUnk7F1CBB30/TUnk7F1CD46C `Unk01`/`Unk08`, TUnk7F1CDE44 `Unk01`/`Unk02`/`ProcessCommand`/`Unk08`, `_._12TUnk7F1CE4A4`, `_._12TUnk7F1CEA3C`, `Unk7F1EDCD8__12TUnk7F1F4810f`, `Unk7F18BA0C__16AWeaponGhostWailf`, `Unk8__12TUnk7F089CDC`, `Unk8__12TUnk7F087768`, `PauseMovie__16ABINKMoviePlayeri`, `Render__12TUnk7F1D2778`, `Unk5__12TUnk7F087F70`. Not renamed: TUnk7F2220F8's slots (game/TUnk7F226548.h declares the class again with other slot names and `__asm__` labels, so the two declarations disagree), and slots where our vtable holds the parent's function (TGUIScreen 26/27, ANickToonsWorldState 7, TUnk7F1D41B4 13: those overrides are not written).
+
+## ACamera (unit 0x7F01CAE0-0x7F01FB44)
+
+- The layout is de Blob's (OpenToshi `ACamera`): `CameraMatrix m_oMatrix` at
+  0x10 (matrix, shake matrix, near 0x90, far 0x94, FOV 0x98, projection centre
+  0x9C/0xA0; NU has no aspect field) and `TPlane m_aViewPlanes[6]` at 0xB0.
+  0x04..0x0F and 0xA4..0xAF are still unknown.
+- The constructor matches only with the reset as `CameraMatrix`'s inline
+  constructor: the original stores through `this+0x10` and builds the planes
+  afterwards (see the sub-object note in prodg_notes.md).
+- The inline members are de Blob's: LookAtPoint (eye, target; the old code had
+  them swapped and set the translation to the target), LookAtDirection,
+  RotateAroundWorldUp / RotateAroundAxis (the axis is ignored, as de Blob notes
+  for retail) / RotateAroundRight, SetMatrix, SetShakeMatrix, SetViewPlanes,
+  IsPointInsideFrustum. All verify except RotateAroundRight (register numbers
+  only: the original keeps `s_oCameraDirection@ha` in its own register).
+- `LookAtDirection` must be defined after its callers (the original never
+  inlines it). `vDir.AsArray()[3] = 1.0f` (not `vDir.w = 1.0f`) gives the
+  original's store order after copying the forward row.
+- SetViewPlanes needs `i < a_iNumPlanes && i < 6` in the loop condition;
+  IsPointInsideFrustum is `if (!(dot - d <= 0.0f)) return TFALSE`.
+- `fn_7F311134` (the C library's acos) takes a float; game/TUnk7F311134.h
+  declared it with no parameters.
+- AProjectileDoodleBob::Unk7F17D768 reads the camera's translation (0x40), not
+  its forward row.

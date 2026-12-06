@@ -263,9 +263,7 @@ void AProjectileDoodleBob::Unk7F17D768()
 
     TVector4 vPosition = m_vUnk90;
     AFreeCamera *pCamera = TUnk80195670::ms_pSingleton->GetUnk4();
-    TVector4 vDirection(pCamera->m_vPosition.x - m_vUnk10.x,
-                        pCamera->m_vPosition.y - m_vUnk10.y,
-                        pCamera->m_vPosition.z - m_vUnk10.z, pCamera->m_vPosition.w);
+    TVector4 vDirection = pCamera->GetMatrix().GetTranslation() - m_vUnk10;
     vDirection.Normalise();
     vDirection.RotateY(lbl_801984CC);
     oMatrix.Unk7F2933F8(vDirection, TVector4::VEC_NEGY);

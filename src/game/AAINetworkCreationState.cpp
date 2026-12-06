@@ -173,7 +173,7 @@ void AAINetworkCreationState::OnActivate()
 {
     AGameState::OnActivate();
     m_pCamera = TUnk7F01FCE8::GetSingleton()->GetUnk4();
-    m_vCameraForward = m_pCamera->m_vPosition;
+    m_vCameraForward = m_pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
     m_vCameraForward.NormaliseXZ();
     m_iOldNetworkShow = AAINetwork::GetSingleton()->m_oShow.GetInt();
     AAINetwork::GetSingleton()->m_oShow.SetInt(1);
@@ -263,7 +263,7 @@ TBOOL AAINetworkCreationState::ProcessInput(const TInputInterface::InputEvent *a
                 m_bFreeCamera = bFreeCamera ^ 1;
                 ((TGUIScreen *)TUnk801956D8::ms_pSingleton->m_pUnk4)->SetPointerVisible(bFreeCamera);
                 if (!m_bFreeCamera) {
-                    m_vCameraForward = m_pCamera->m_vPosition;
+                    m_vCameraForward = m_pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
                     m_vCameraForward.NormaliseXZ();
                 }
                 bHandled = TTRUE;
@@ -336,7 +336,7 @@ TBOOL AAINetworkCreationState::ProcessCommand(TINT a_iCommand, const TInputInter
             TMatrix44 mTemp = mRotation;
             mRotation.Multiply(mTemp, mCamera);
             mRotation.GetTranslation() = vTranslation;
-            m_pCamera->Unk7F01F848(*(const TVector4 *)&mRotation);
+            m_pCamera->SetMatrix(mRotation);
             m_vCameraForward = mRotation.AsBasisVector4(BASISVECTOR_FORWARD);
             m_vCameraForward.NormaliseXZ();
             a_pInputEvent->StartRepeat();
@@ -353,7 +353,7 @@ TBOOL AAINetworkCreationState::ProcessCommand(TINT a_iCommand, const TInputInter
             TMatrix44 mTemp = mRotation;
             mRotation.Multiply(mTemp, mCamera);
             mRotation.GetTranslation() = vTranslation;
-            m_pCamera->Unk7F01F848(*(const TVector4 *)&mRotation);
+            m_pCamera->SetMatrix(mRotation);
             m_vCameraForward = mRotation.AsBasisVector4(BASISVECTOR_FORWARD);
             m_vCameraForward.NormaliseXZ();
             a_pInputEvent->StartRepeat();
@@ -847,7 +847,7 @@ void AAINetworkCreationState::UpdateHover()
 
     AFreeCamera *pCamera = m_pCamera;
     AAINetwork::ClosestNodes oNodes;
-    AAINetwork::GetSingleton()->GetClosestNodes(pCamera->m_vUnk40 + vRayDirection * 10.0f, oNodes, 500, 20.0f, 0xFF);
+    AAINetwork::GetSingleton()->GetClosestNodes(pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION) + vRayDirection * 10.0f, oNodes, 500, 20.0f, 0xFF);
 
     AAINetwork::ClosestNodes::Iterator it;
     AAINetwork::ClosestNodes::Iterator itEnd = oNodes.End();

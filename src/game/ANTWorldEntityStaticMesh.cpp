@@ -111,7 +111,7 @@ void ANTWorldEntityStaticMesh::Unk7F083414(void *a_pUnk, TINT a_iCount)
     if (!bInside) {
         iState = 0;
     } else {
-        TFLOAT fDistanceSq = TVector4::DistanceSq(TUnk80195670::ms_pSingleton->GetUnk4()->m_vUnk40, oSphere);
+        TFLOAT fDistanceSq = TVector4::DistanceSq(TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), oSphere);
         if (!(fDistanceSq >= 2500.0f))
             iState = 2;
         else

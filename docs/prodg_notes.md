@@ -48,6 +48,12 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   reuses `r3`.
 - **Member initialisation order:** Members are initialised in declaration order;
   write them in the initialiser list (one member per word, not as an array loop).
+- **Stores through `this+N` mean a sub-object with its own constructor:** when a
+  constructor computes `addi rX, r31, N` once and reaches several fields as
+  `off(rX)` (instead of `off+N(r31)`), and a later member array's constructor
+  loop runs after those stores, the fields are a nested struct whose inline
+  constructor does the work. Member initialisers or body assignments on flat
+  fields address them from `this` and build the array first.
 - **Derived constructors and base vtable stores:** A derived constructor stores
   the base vtable, then its own. GCC eliminates the first store as dead unless
   a memory read occurs between them (e.g. a base constructor loading a float

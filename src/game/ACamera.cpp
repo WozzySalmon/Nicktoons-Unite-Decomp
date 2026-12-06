@@ -17,24 +17,7 @@ TFLOAT lbl_80196B64 = 60.0f * -10.0f;
 
 
 ACamera::ACamera()
-    : TObject()
 {
-    const TMatrix44 &id = TMatrix44::IDENTITY;
-    m_vUnk10 = id.AsBasisVector4(BASISVECTOR_RIGHT);
-    m_vUnk20 = id.AsBasisVector4(BASISVECTOR_UP);
-    m_vPosition = id.AsBasisVector4(BASISVECTOR_FORWARD);
-    m_vUnk40 = id.AsBasisVector4(BASISVECTOR_TRANSLATION);
-    m_vUnk50 = id.AsBasisVector4(BASISVECTOR_RIGHT);
-    m_vUnk60 = id.AsBasisVector4(BASISVECTOR_UP);
-    m_vUnk70 = id.AsBasisVector4(BASISVECTOR_FORWARD);
-    m_vUnk80 = id.AsBasisVector4(BASISVECTOR_TRANSLATION);
-    m_f90 = 1.0f;
-    m_f98 = lbl_80196B64;
-    m_f94 = 200.0f;
-    m_fA0 = 0.5f;
-    m_f9C = 0.5f;
-    for (TINT i = 0; i < 6; i++) {
-    }
 }
 
 ACamera::~ACamera()
@@ -534,125 +517,85 @@ TUnk7F01F154::~TUnk7F01F154()
 
 // ---- ACamera's inline members ---------------------------------------------
 
-inline void ACamera::Unk7F01F518(const TVector4 &a_rcPosition, const TVector4 &a_rcTarget)
+inline void ACamera::LookAtPoint(const TVector4 &a_rcEye, const TVector4 &a_rcTarget)
 {
-    TVector4 vDir(a_rcTarget.x - a_rcPosition.x, a_rcTarget.y - a_rcPosition.y,
-                  a_rcTarget.z - a_rcPosition.z, a_rcTarget.w);
+    TVector4 vDir = a_rcTarget - a_rcEye;
     vDir.Normalise();
-    Unk7F01F5D4(vDir);
-    m_vUnk40 = a_rcTarget;
+    LookAtDirection(vDir);
+    m_oMatrix.m_mMatrix.SetTranslation(a_rcEye);
 }
 
-inline void ACamera::Unk7F01F5D4(const TVector4 &a_rcVec)
+inline void ACamera::RotateAroundWorldUp(TFLOAT a_fRotation)
 {
-    ((TMatrix44 *)&m_vUnk10)->Unk7F2933F8(a_rcVec, s_oCameraDirection);
+    RotateAroundAxis(s_oCameraDirection, a_fRotation);
 }
 
-inline void ACamera::Unk7F01F600(TFLOAT a_fValue)
+inline void ACamera::RotateAroundRight(TFLOAT a_fRotation, TFLOAT a_fLimit)
 {
-    Unk7F01F7BC(s_oCameraDirection);
-}
-
-inline void ACamera::Unk7F01F628(TFLOAT a_f0, TFLOAT a_f1)
-{
-    TVector4 vDir(m_vPosition.x, m_vPosition.y, m_vPosition.z, 1.0f);
+    TVector4 vDir = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+    vDir.AsArray()[3] = 1.0f;
     TVector4 vAxis;
     TQuaternion oQuat;
     vAxis.CrossProduct(vDir, s_oCameraDirection);
     vAxis.Normalise();
-    oQuat.SetRotation(vAxis.AsVector3(), a_f0);
+    oQuat.SetRotation(vAxis.AsVector3(), a_fRotation);
     TQuaternion::RotateVector(vDir, oQuat, vDir);
     TFLOAT fDot = vDir.Unk7F299154(s_oCameraDirection);
-    if (fDot < 1.0f - a_f1) {
-        oQuat.SetRotation(vAxis.AsVector3(), -Unk7F311134());
+    TFLOAT fLimit = 1.0f - a_fLimit;
+    if (!(fDot <= fLimit)) {
+        oQuat.SetRotation(vAxis.AsVector3(), -Unk7F311134(fLimit));
         TQuaternion::RotateVector(vDir, oQuat, s_oCameraDirection);
-    } else if (fDot > a_f1 - 1.0f) {
-        TVector4 vNeg(-s_oCameraDirection.x, -s_oCameraDirection.y, -s_oCameraDirection.z, s_oCameraDirection.w);
-        oQuat.SetRotation(vAxis.AsVector3(), -Unk7F311134());
-        TQuaternion::RotateVector(vDir, oQuat, vNeg);
+    } else if (!(fDot >= a_fLimit + -1.0f)) {
+        TVector4 vDown = s_oCameraDirection;
+        vDown.Negate3();
+        oQuat.SetRotation(vAxis.AsVector3(), Unk7F311134(fLimit));
+        TQuaternion::RotateVector(vDir, oQuat, vDown);
     }
-    Unk7F01F5D4(vDir);
+    LookAtDirection(vDir);
 }
 
-inline void ACamera::Unk7F01F7BC(const TVector4 &a_rcVec)
+// a_rcAxis isn't used: the rotation is always around the world up (de
+// Blob's retail code does the same).
+inline void ACamera::RotateAroundAxis(const TVector4 &a_rcAxis, TFLOAT a_fRotation)
 {
-    TVector4 vDir(m_vPosition.x, m_vPosition.y, m_vPosition.z, 1.0f);
+    TVector4 vDir = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+    vDir.AsArray()[3] = 1.0f;
     TQuaternion oQuat;
-    oQuat.SetRotation(s_oCameraDirection.AsVector3(), vDir.w);
+    oQuat.SetRotation(s_oCameraDirection.AsVector3(), a_fRotation);
     TQuaternion::RotateVector(vDir, oQuat, vDir);
-    Unk7F01F5D4(vDir);
+    LookAtDirection(vDir);
 }
 
-inline void ACamera::Unk7F01F848(const TVector4 &a_rcVec)
+inline void ACamera::SetMatrix(const TMatrix44 &a_rcMatrix)
 {
-    TUINT32 *pDst = (TUINT32 *)&m_vUnk10;
-    const TUINT32 *pSrc = (const TUINT32 *)&a_rcVec;
-    TUINT32 i = 0x30;
-    TUINT32 t;
-    do {
-        t = pSrc[0]; pDst[0] = t;
-        t = pSrc[1]; pDst[1] = t;
-        t = pSrc[2]; pDst[2] = t;
-        t = pSrc[3]; pDst[3] = t;
-        t = pSrc[4]; pDst[4] = t;
-        t = pSrc[5]; pDst[5] = t;
-        pSrc += 6;
-        pDst += 6;
-        i -= 0x18;
-    } while (i != 0);
-    t = pSrc[0]; pDst[0] = t;
-    t = pSrc[1]; pDst[1] = t;
-    t = pSrc[2]; pDst[2] = t;
-    t = pSrc[3]; pDst[3] = t;
+    m_oMatrix.m_mMatrix = a_rcMatrix;
 }
 
-inline void ACamera::Unk7F01F8B4(const TVector4 &a_rcVec)
+inline void ACamera::SetShakeMatrix(const TMatrix44 &a_rcShakeMatrix)
 {
-    TUINT32 *pDst = (TUINT32 *)&m_vUnk50;
-    const TUINT32 *pSrc = (const TUINT32 *)&a_rcVec;
-    TUINT32 i = 0x30;
-    TUINT32 t;
-    do {
-        t = pSrc[0]; pDst[0] = t;
-        t = pSrc[1]; pDst[1] = t;
-        t = pSrc[2]; pDst[2] = t;
-        t = pSrc[3]; pDst[3] = t;
-        t = pSrc[4]; pDst[4] = t;
-        t = pSrc[5]; pDst[5] = t;
-        pSrc += 6;
-        pDst += 6;
-        i -= 0x18;
-    } while (i != 0);
-    t = pSrc[0]; pDst[0] = t;
-    t = pSrc[1]; pDst[1] = t;
-    t = pSrc[2]; pDst[2] = t;
-    t = pSrc[3]; pDst[3] = t;
+    m_oMatrix.m_mShakeMatrix = a_rcShakeMatrix;
 }
 
-inline void ACamera::Unk7F01F920(const TVector4 *a_pVec, TINT a_iCount)
+inline void ACamera::SetViewPlanes(const TPlane *a_pPlanes, TINT a_iNumPlanes)
 {
-    if (a_iCount > 0) {
-        for (TINT i = 0; i < 6; i++) {
-            m_afUnkB0[i * 4 + 0] = *(const TFLOAT *)&a_pVec[i].x;
-            m_afUnkB0[i * 4 + 1] = *(const TFLOAT *)&a_pVec[i].y;
-            m_afUnkB0[i * 4 + 2] = *(const TFLOAT *)&a_pVec[i].z;
-            m_afUnkB0[i * 4 + 3] = a_pVec[i].w;
-            if (i + 1 >= a_iCount)
-                return;
-        }
-    }
+    for (TINT i = 0; i < a_iNumPlanes && i < 6; i++)
+        m_aViewPlanes[i] = a_pPlanes[i];
 }
 
-inline TBOOL ACamera::Unk7F01F974(const void *a_pData)
+inline TBOOL ACamera::IsPointInsideFrustum(const TVector4 &a_rcPoint)
 {
-    const TFLOAT *pf = (const TFLOAT *)a_pData;
     for (TINT i = 0; i < 6; i++) {
-        TFLOAT f = m_afUnkB0[i * 4 + 0] * pf[0] + m_afUnkB0[i * 4 + 1] * pf[1] +
-                   m_afUnkB0[i * 4 + 2] * pf[2] - m_afUnkB0[i * 4 + 3];
-        if (!(f > 0.0f))
+        const TPlane &rPlane = m_aViewPlanes[i];
+        if (!(rPlane.m_Normal.x * a_rcPoint.x + rPlane.m_Normal.y * a_rcPoint.y + rPlane.m_Normal.z * a_rcPoint.z - rPlane.m_fDistance <= 0.0f))
             return TFALSE;
     }
     return TTRUE;
+}
+
+// Defined after its callers, so they call it (the original never inlines it).
+inline void ACamera::LookAtDirection(const TVector4 &a_rcVec)
+{
+    m_oMatrix.m_mMatrix.Unk7F2933F8(a_rcVec, s_oCameraDirection);
 }
 
 // ---- overlay-shadow helpers -----------------------------------------------

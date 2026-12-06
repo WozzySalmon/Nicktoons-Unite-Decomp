@@ -13,6 +13,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TQuaternion.h"
 #include "toshi/TVector4.h"
+#include "toshi/TPlane.h"
 #include "toshi/TMath.h"
 #include "game/TUnk7F311134.h"
 #include "game/TUnk7F2AF1E8.h"
@@ -22,9 +23,13 @@
 #include "game/ACameraCollisionEdge.h"
 #include "game/AApplication.h"
 
-// The camera's own matrix (0x10) and a second matrix (0x50), followed by
-// the projection settings. The inline functions below are emitted after the
-// static initialiser in this unit, as in the original.
+extern TFLOAT lbl_80196B64;
+
+// A camera: its view (CameraMatrix at 0x10: the matrix, the shake matrix
+// and the projection settings, as in de Blob's ACamera) and the six planes
+// of the frustum it was last rendered with (0xB0). The inline functions
+// below are emitted after the static initialiser in this unit, as in the
+// original.
 class ACamera : public TObject {
     TDECLARE_CLASS();
 
@@ -32,45 +37,56 @@ public:
     ACamera();
     virtual ~ACamera();
 
-    inline void Unk7F01F518(const TVector4 &a_rcPosition, const TVector4 &a_rcTarget);
-    inline void Unk7F01F5D4(const TVector4 &a_rcVec);
-    inline void Unk7F01F600(TFLOAT a_fValue);
-    inline void Unk7F01F628(TFLOAT a_f0, TFLOAT a_f1);
-    inline void Unk7F01F7BC(const TVector4 &a_rcVec);
-    inline void Unk7F01F848(const TVector4 &a_rcVec);
-    inline void Unk7F01F8B4(const TVector4 &a_rcVec);
-    inline void Unk7F01F920(const TVector4 *a_pVec, TINT a_iCount);
-    inline TBOOL Unk7F01F974(const void *a_pData);
+    inline void LookAtPoint(const TVector4 &a_rcEye, const TVector4 &a_rcTarget);
+    inline void LookAtDirection(const TVector4 &a_rcVec);
+    // The rotations of the look direction, as in de Blob's ACamera.
+    inline void RotateAroundWorldUp(TFLOAT a_fRotation);
+    inline void RotateAroundRight(TFLOAT a_fRotation, TFLOAT a_fLimit);
+    inline void RotateAroundAxis(const TVector4 &a_rcAxis, TFLOAT a_fRotation);
+    inline void SetMatrix(const TMatrix44 &a_rcMatrix);
+    inline void SetShakeMatrix(const TMatrix44 &a_rcShakeMatrix);
+    // Copies (at most 6 of) the world planes the camera was rendered with.
+    inline void SetViewPlanes(const TPlane *a_pPlanes, TINT a_iNumPlanes);
+    // TRUE when the point is on the inner side of all six view planes.
+    inline TBOOL IsPointInsideFrustum(const TVector4 &a_rcPoint);
 
-    TUINT8 m_aUnk04[0xC];    // 0x4..0xF
-    // The four vectors at 0x10 are the camera's matrix (rows right, up,
-    // forward, translation): AParticleEmitter::Unk7F233FCC reads them
-    // through it.
-    TMatrix44 &GetMatrix() { return *(TMatrix44 *)&m_vUnk10; }
+    // The camera's view (0x94 bytes). The matrix rows are right, up,
+    // forward and translation.
+    struct CameraMatrix {
+        // Inlined into ACamera's constructor before the planes are built
+        // (de Blob does this in ACamera::ResetCameraMatrix instead).
+        CameraMatrix()
+        {
+            m_mMatrix = TMatrix44::IDENTITY;
+            m_mShakeMatrix = TMatrix44::IDENTITY;
+            m_fNear = 1.0f;
+            m_fFar = 200.0f;
+            m_fFOV = lbl_80196B64;
+            m_fProjectionCentreX = 0.5f;
+            m_fProjectionCentreY = 0.5f;
+        }
+
+        TMatrix44 m_mMatrix;          // 0x00
+        TMatrix44 m_mShakeMatrix;     // 0x40
+        TFLOAT m_fNear;               // 0x80
+        TFLOAT m_fFar;                // 0x84
+        TFLOAT m_fFOV;                // 0x88
+        TFLOAT m_fProjectionCentreX;  // 0x8C
+        TFLOAT m_fProjectionCentreY;  // 0x90
+    };
+
+    TMatrix44 &GetMatrix() { return m_oMatrix.m_mMatrix; }
     // The translation row (the AI network editor moves its camera with it).
     void SetTranslation(const TVector4 &a_rcTranslation) { GetMatrix().GetTranslation() = a_rcTranslation; }
 
-    TVector4 m_vUnk10;       // 0x10
-    TVector4 m_vUnk20;       // 0x20
-    TVector4 m_vPosition;    // 0x30
-    TVector4 m_vUnk40;       // 0x40
-    TVector4 m_vUnk50;       // 0x50
-    TVector4 m_vUnk60;       // 0x60
-    TVector4 m_vUnk70;       // 0x70
-    TVector4 m_vUnk80;       // 0x80
-
-    TFLOAT m_f90;          // 0x90
-    TFLOAT m_f94;          // 0x94
-    TFLOAT m_f98;          // 0x98
-    TFLOAT m_f9C;          // 0x9C
-    TFLOAT m_fA0;          // 0xA0
-    TUINT8 m_aUnkA4[0xC];  // 0xA4..0xAF
-    TFLOAT m_afUnkB0[24];  // 0xB0: six vectors copied by Unk7F01F920
+    TUINT8 m_aUnk04[0xC];   // 0x4..0xF
+    CameraMatrix m_oMatrix; // 0x10
+    TUINT8 m_aUnkA4[0xC];   // 0xA4..0xAF
+    TPlane m_aViewPlanes[6]; // 0xB0: the frustum planes (SetViewPlanes)
 };
 
 extern TVector4 s_oCameraDirection;
 extern TFLOAT s_afCameraTuning[4];
-extern TFLOAT lbl_80196B64;
 
 // The GUI elements the HUD elements below allocate. Their constructors are
 // in other units; the sizes are the ones those constructors allocate.
