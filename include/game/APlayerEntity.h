@@ -98,7 +98,7 @@ public:
     void Unk7F09EE1C(TINT a_iOn);
     void Unk7F09F8C8() __asm__("fn_7F09F8C8");
     void Unk7F0A01F4(TFLOAT a_fDeltaTime);
-    void Unk7F09EE98() __asm__("fn_7F09EE98");
+    void Unk7F09EE98();
     void Unk7F09D9F8(TFLOAT a_fDeltaTime) __asm__("fn_7F09D9F8");
     TINT Unk7F09F92C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F09F92C");
     // AWeaponPhaseShift reads the weapon state and clears the collision mask.

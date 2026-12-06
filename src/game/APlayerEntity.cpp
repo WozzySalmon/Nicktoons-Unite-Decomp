@@ -435,6 +435,21 @@ TINT Unk7F09D14CImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry)
     return 1;
 }
 
+// Moves the carried bomb to the player's right hand ("ch_r_locator"), no
+// higher than the player's own position.
+void APlayerEntity::Unk7F09EE98()
+{
+    TINT iBone = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_r_locator"));
+    TMatrix44 oHand;
+    m_pAnimD0->GetModelRef()->Unk7F05C25C(iBone, oHand);
+    TMatrix44 oMatrix = Unk7F083F24();
+    TVector3 vHand = oHand.GetTranslation3();
+    oMatrix.GetTranslation3() = vHand;
+    if (!(oMatrix.m_f42 <= m_vTranslation.y))
+        oMatrix.m_f42 = m_vTranslation.y;
+    m_pUnk320->Unk7F083FF4(oMatrix);
+}
+
 // Slot 138: the player's animation breakpoints.
 void APlayerEntity::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
