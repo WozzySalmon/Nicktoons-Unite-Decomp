@@ -77,11 +77,8 @@ void AProjectileDoomsdayLaser::Unk04()
         m_pUnk40->Unk7F05D8B4();
     }
 
-    if (m_pUnk44) {
-        TRef<AModelInstance> oRef;
-        oRef = m_pUnk44->GetModelInstance();
-        oRef->Unk7F05D8B4();
-    }
+    if (m_pUnk44)
+        m_pUnk44->GetModelRef()->Unk7F05D8B4();
 }
 
 void AProjectileDoomsdayLaser::Unk06()
@@ -94,14 +91,10 @@ void AProjectileDoomsdayLaser::Unk06()
     }
     if (m_pUnk44) {
         if (m_pUnk48) {
-            TRef<ANamedAnimationSet> oRef;
-            oRef = m_pUnk44->m_oUnk18.m_pNamedAnimationSet;
-            oRef->Unk7F023B6C(m_pUnk48);
-        }
-        if (m_pUnk48) {
+            m_pUnk44->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_pUnk48);
             delete m_pUnk48;
+            m_pUnk48 = TNULL;
         }
-        m_pUnk48 = TNULL;
         TUnk80195678::ms_pSingleton->Unk7F0218E8(m_pUnk44);
         m_pUnk44 = TNULL;
     }
@@ -118,16 +111,8 @@ void AProjectileDoomsdayLaser::Unk7F17EFEC()
     m_pUnk48 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    {
-        TRef<AModelInstance> oRef;
-        oRef = m_pUnk44->GetModelInstance();
-        m_pUnk48->Unk7F02322C(&lbl_80196E60, oRef->Unk7F05BBAC(), oVec);
-    }
-    {
-        TRef<ANamedAnimationSet> oRef;
-        oRef = m_pUnk44->m_oUnk18.m_pNamedAnimationSet;
-        oRef->Unk7F023B34(m_pUnk48);
-    }
+    m_pUnk48->Unk7F02322C(&lbl_80196E60, m_pUnk44->GetModelRef()->Unk7F05BBAC(), oVec);
+    m_pUnk44->m_oUnk18.GetNamedAnimationSet()->Unk7F023B34(m_pUnk48);
 }
 
 TUnk7F068444 *AProjectileDoomsdayLaser::Unk7F17ECD4(TINT a_iUnk)
