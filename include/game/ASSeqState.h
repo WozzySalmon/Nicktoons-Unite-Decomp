@@ -1,6 +1,7 @@
 #ifndef GAME_ASSEQSTATE_H
 #define GAME_ASSEQSTATE_H
 
+#include "toshi/TSingleton.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/ALoadingScreenState.h"
 #include "game/ANTGameState.h"
@@ -21,7 +22,7 @@ extern TBOOL (*g_pfnIsVisible)(void *) __asm__("_14TUnkGUIElement.ms_pfnIsVisibl
 // game/Unk7F23D16C.cpp). The virtual overrides keep their parents' names.
 // The other functions keep their addresses' names; those that are inline in
 // the original are defined after the class.
-class ASSeqState : public ANTGameState {
+class ASSeqState : public ANTGameState, public TSingleton<ASSeqState> {
     TDECLARE_CLASS();
 
 public:
@@ -49,12 +50,9 @@ public:
     const TCHAR *Unk7F23EC34(TINT a_iCharacter);
     void Unk7F23EE44(TINT a_iValue);
 
-    // The pointer to the sequence state being played (lbl_80195F08).
-    static ASSeqState *ms_pSingleton __asm__("lbl_80195F08");
-
     virtual TINT Unk23();
 
-    TUINT8 m_aUnk58[4];             // 0x58
+    // 0x58: the empty TSingleton base (the sequence state being played)
     TString8 m_oUnk5C;              // 0x5C
     ALetterBoxHudElement m_oLetterBox; // 0x68
     TINT m_iUnkC0;                  // 0xC0
@@ -62,6 +60,9 @@ public:
     TFLOAT m_fUnkC8;                // 0xC8
     TFLOAT m_fUnkCC;                // 0xCC
     TUnk7F218C84 m_oUnkD0;          // 0xD0
+    TINT m_iUnk12C;                 // 0x12C: the sequence mode (0 or 1)
+    TUnkGUIElement *m_pUnk130;      // 0x130
+    TUnkGUIElement *m_pUnk134;      // 0x134
     TINT m_aiUnk138[4];             // 0x138
     TINT m_aiUnk148[4];             // 0x148
     TUnk7F2AE5C0 m_aUnk158[4];      // 0x158

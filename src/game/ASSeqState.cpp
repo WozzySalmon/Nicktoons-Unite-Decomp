@@ -30,29 +30,19 @@
 
 TDEFINE_CLASS_NORUNTIME(ASSeqState, ANTGameState, 0x10000, 1);
 
-ASSeqState::ASSeqState(const TString8 &a_rName, TINT a_iUnk)
-    : m_oUnk5C(a_rName.m_pBuffer, (T2Allocator *)TNULL),
-      m_oLetterBox(0.5625f, 0.5f)
-{
-    ms_pSingleton = this;
-    m_iUnkC0 = 0;
-    m_pUnkC4 = TNULL;
-    m_oUnkD0.m_iUnk5C = 0;
+template <> ASSeqState *TSingleton<ASSeqState>::ms_pSingleton = TNULL;
 
-    m_iUnk388 = a_iUnk;
-    m_iUnk390 = 0;
-    m_iUnk394 = 0;
-    m_iUnk398 = 0;
-    m_iUnk3A0 = 0;
-    m_iUnk3A4 = 1;
-    m_fUnk3A8 = 0.0f;
-    m_fUnk39C = 0.0f;
+ASSeqState::ASSeqState(const TString8 &a_rName, TINT a_iUnk)
+    : m_oUnk5C(a_rName.m_pBuffer, TNULL), m_oLetterBox(0.5625f, 0.5f), m_iUnkC0(0), m_pUnkC4(TNULL),
+      m_iUnk12C(0), m_iUnk388(a_iUnk), m_iUnk390(0), m_iUnk394(0), m_iUnk398(0), m_fUnk39C(0.0f),
+      m_iUnk3A0(0), m_iUnk3A4(1), m_fUnk3A8(0.0f)
+{
     TUnk80195D14::ms_pSingleton->Unk7F1C7358();
-    m_oUnkD0.m_pUnk60 = TNULL;
-    m_oUnkD0.m_pUnk64 = TNULL;
+    m_pUnk134 = TNULL;
+    m_pUnk130 = TNULL;
     for (TINT i = 0; i < 4; i++) {
         m_aiUnk148[i] = 0;
-        m_aUnk158[i].m_uiFlags &= ~1u;
+        m_aUnk158[i].SetFlag(1, TFALSE);
         m_aiUnk138[i] = 0;
     }
 }
@@ -75,13 +65,6 @@ ASSeqState::~ASSeqState()
     }
     if (bChanged)
         Unk7F2AEFB4();
-    m_oUnk318.Unk7F2AE610(2);
-    for (TINT i = 3; i >= 0; i--)
-        (&m_aUnk158[i])->~TUnk7F2AE5C0();
-    m_oUnkD0.~TUnk7F218C84();
-    m_oLetterBox.~ALetterBoxHudElement();
-    m_oUnk5C.~TString8();
-    ms_pSingleton = TNULL;
 }
 
 TBOOL ASSeqState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
@@ -97,8 +80,8 @@ void ASSeqState::Unk7F23D43C()
                 const TFLOAT fOne = 1.0f;
         const TFLOAT fZero = 0.0f;
         pState->m_pUnk38C->m_uiFlags &= ~1u;
-        pState->m_oUnkD0.m_pUnk60 = TNULL;
-        pState->m_oUnkD0.m_pUnk64 = TNULL;
+        pState->m_pUnk130 = TNULL;
+        pState->m_pUnk134 = TNULL;
         for (TINT i = 0; i < 4; i++) {
             pState->m_aiUnk148[i] = 0;
             TUnk7F2AE5C0 *pIcon = &pState->m_aUnk158[i];
@@ -131,7 +114,7 @@ void ASSeqState::Unk7F23D43C()
 TBOOL ASSeqState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     if ((a_iCommand == 7 || a_iCommand == 0xA) && !(m_fUnk39C > 0.0f)) {
-        if (m_oUnkD0.m_iUnk5C == 1)
+        if (m_iUnk12C == 1)
             Unk7F23D43C();
         m_fUnk39C = 0.75f;
         return TTRUE;
@@ -316,7 +299,7 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ASSeqState::ShowMessage(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iPriority)
 {
-    TINT iMode = m_oUnkD0.m_iUnk5C;
+    TINT iMode = m_iUnk12C;
     if (iMode == 0) {
         m_oUnkD0.Unk7F218E2C(0, a_fTime, a_wszText);
     } else if (iMode == 1) {
@@ -332,14 +315,14 @@ void ASSeqState::ShowMessage(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iPr
 void ASSeqState::HideMessage()
 {
     ASSeqState *pState = this;
-    if (pState->m_oUnkD0.m_iUnk5C == 0) {
+    if (pState->m_iUnk12C == 0) {
         pState->m_oUnkD0.Unk7F218E98();
-    } else if (pState->m_oUnkD0.m_iUnk5C == 1) {
+    } else if (pState->m_iUnk12C == 1) {
         if (m_iUnk398 == 1) {
             pState->m_iUnk394 = 0;
             m_pUnk38C->m_uiFlags &= ~1u;
-            pState->m_oUnkD0.m_pUnk60 = TNULL;
-            pState->m_oUnkD0.m_pUnk64 = TNULL;
+            pState->m_pUnk130 = TNULL;
+            pState->m_pUnk134 = TNULL;
             for (TINT i = 0; i < 4; i++) {
                 pState->m_aiUnk148[i] = 0;
                 TUnk7F2AE5C0 *pIcon = &pState->m_aUnk158[i];
@@ -378,9 +361,9 @@ void ASSeqState::HideMessage()
 
 TBOOL ASSeqState::IsMessageShown()
 {
-    if (m_oUnkD0.m_iUnk5C == 0)
+    if (m_iUnk12C == 0)
         return m_oUnkD0.m_fUnk50 > 0.0f;
-    if (m_oUnkD0.m_iUnk5C == 1) {
+    if (m_iUnk12C == 1) {
         TUnk7F21863C *pOverlay = m_pUnk38C;
         if (!g_pfnIsVisible || g_pfnIsVisible(pOverlay)) {
             TINT iFlags = pOverlay->m_uiFlags;
@@ -392,7 +375,7 @@ TBOOL ASSeqState::IsMessageShown()
 
 void ASSeqState::Unk7F23E46C(TINT a_iMode)
 {
-    m_oUnkD0.m_iUnk5C = a_iMode;
+    m_iUnk12C = a_iMode;
 }
 
 void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
@@ -426,7 +409,7 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
         af2[0] = (TFLOAT)pEntry->m_fUnk2C; af2[1] = (TFLOAT)pEntry->m_fUnk30;
         af3[0] = (TFLOAT)pEntry->m_fUnk34; af3[1] = (TFLOAT)pEntry->m_fUnk38;
         pIcon->Unk7F2AE684( pEntry->m_pUnk18, af0, af1, af2, af3);
-        if (m_oUnkD0.m_pUnk60 == TNULL) {
+        if (m_pUnk130 == TNULL) {
             pIcon->m_iUnk2C = a_iUnk;
             pIcon->m_iUnk30 = 6;
             m_pUnk38C->m_pUnk9C->AddChildTail(pIcon);
@@ -436,16 +419,16 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
             pIcon->m_iUnk30 = 3;
             pIcon->m_oTransform.m_aVectors[0].y = -25.0f;
             pIcon->m_oTransform.m_aVectors[1].x = 0.0f;
-            m_oUnkD0.m_pUnk60->AddChildTail(pIcon);
+            m_pUnk130->AddChildTail(pIcon);
         }
-        m_oUnkD0.m_pUnk60 = pIcon;
+        m_pUnk130 = pIcon;
     } else {
         af0[0] = (TFLOAT)pEntry->m_fUnk24; af0[1] = (TFLOAT)pEntry->m_fUnk28;
         af1[0] = (TFLOAT)pEntry->m_fUnk1C; af1[1] = (TFLOAT)pEntry->m_fUnk20;
         af2[0] = (TFLOAT)pEntry->m_fUnk34; af2[1] = (TFLOAT)pEntry->m_fUnk38;
         af3[0] = (TFLOAT)pEntry->m_fUnk2C; af3[1] = (TFLOAT)pEntry->m_fUnk30;
         pIcon->Unk7F2AE684( pEntry->m_pUnk18, af0, af1, af2, af3);
-        if (m_oUnkD0.m_pUnk64 == TNULL) {
+        if (m_pUnk134 == TNULL) {
             pIcon->m_iUnk2C = 2;
             pIcon->m_iUnk30 = 8;
             m_pUnk38C->m_pUnk9C->AddChildTail(pIcon);
@@ -455,9 +438,9 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
             pIcon->m_iUnk30 = 5;
             pIcon->m_oTransform.m_aVectors[0].y = 25.0f;
             pIcon->m_oTransform.m_aVectors[1].x = 0.0f;
-            m_oUnkD0.m_pUnk64->AddChildTail(pIcon);
+            m_pUnk134->AddChildTail(pIcon);
         }
-        m_oUnkD0.m_pUnk64 = pIcon;
+        m_pUnk134 = pIcon;
     }
     pIcon->m_uiFlags |= 1u;
     if ((TUINT)(a_iCharacter - 5) <= 3U) {

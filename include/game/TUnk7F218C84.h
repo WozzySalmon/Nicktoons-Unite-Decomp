@@ -26,9 +26,8 @@ public:
     TFLOAT m_fUnk50;      // 0x50: time to show (0: not showing)
     void *m_pFont;        // 0x54
     TUnk7F2AE940 *m_pText; // 0x58
-    TINT m_iUnk5C;        // 0x5C: the sequence mode (0 or 1)
-    TUnkGUIElement *m_pUnk60; // 0x60
-    TUnkGUIElement *m_pUnk64; // 0x64
+    // 0x5C bytes: its own functions never touch anything past m_pText (the
+    // three words after it in ASSeqState belong to ASSeqState).
 };
 
 #endif

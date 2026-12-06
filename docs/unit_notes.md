@@ -15530,3 +15530,17 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - `fn_7F06F144` (in game/ANTWorldGameState.cpp) is slot 7 of the vtable:
   ANickToonsWorldState's `ProcessCommand` override. Renamed with its unit's
   `_GLOBAL_.I/.D` functions.
+
+### ASSeqState: TSingleton second base; constructor and destructor match
+- Same shape as ANickToonsWorldState: `this` goes to `.sdata` 0x80195F08
+  right after `ANTGameState`'s constructor, and is cleared after the member
+  destructors, so the class is `ANTGameState, TSingleton<ASSeqState>` (the
+  old `m_aUnk58[4]`). Label renamed and defined in this unit.
+- TUnk7F218C84 is only 0x5C bytes: its own functions never touch 0x5C-0x64.
+  The words at 0x12C/0x130/0x134 are ASSeqState's own `m_iUnk12C` (the
+  sequence mode, in the initializer list between `m_oUnkD0` and the icon
+  array) and `m_pUnk130`/`m_pUnk134` (cleared in the body).
+- Destructor: the old body called the member destructors by hand (so they
+  ran twice); the original lets them run. Constructor: initializer list in
+  declaration order; the loop uses `m_aUnk158[i].SetFlag(1, TFALSE)`, and the
+  two clears are written 0x134 first (ProDG emits them reversed).
