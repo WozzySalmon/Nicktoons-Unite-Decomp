@@ -70,6 +70,7 @@
 #include "game/TUnk7F1F8870.h"
 #include "game/TUnk7F1E6BEC.h"
 #include "game/TUnk80195D0C.h"
+#include "game/ANickToonsWorldState.h"
 #include "game/TUnk80195D1C.h"
 #include "game/TUnk80195D48.h"
 #include "game/TUnk80195DB8.h"
@@ -596,6 +597,80 @@ void APlayerEntity::Unk7F09B9C8(TINT a_iUnk)
     }
 }
 
+// The state kinds (game/TUnk7F074AC0's free functions), and the debug
+// toggle that triples the ribbon effect's size.
+TBOOL Unk7F074A60(TINT a_iState);
+TBOOL Unk7F074A30(TINT a_iState);
+extern TINT lbl_80195A14 __asm__("lbl_80195A14");
+
+// Slot 25: the player's state change. State 0x85 starts the jump attack
+// (0x86 ends it, with the ribbon effect and a rumble), states 15 and 16
+// (skids) are refused while a prop is held, and state 9 (throwing) turns
+// the player to the nearest target in front.
+// NonMatching: 59 words off, all in the state 9 block: the original keeps
+// the facing fallback's temporary at 0x28 in r28 (and the state in r27);
+// here the two swap. decomp-permuter found nothing that keeps the meaning.
+void APlayerEntity::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
+{
+    if (a_iState != Unk7F084624() && a_iState == 0x83) {
+        Unk7F084690();
+    }
+    if (m_iUnk3A4 != 0) {
+        Unk7F09D14C(1, 0);
+    }
+    if (a_iState == 0x85) {
+        m_fUnk228 = 0.25f;
+        m_oComponents.m_pMotor->Unk42(7.0f);
+        m_oComponents.m_pMotor->Unk18(TVector4::VEC_ZERO);
+        m_oComponents.m_pMotor->Unk39(1);
+        m_oComponents.m_pMotor->Unk37(1);
+    }
+    if (a_iState != 3 && a_iState != 0x81 && a_iState != 0xB) {
+        m_oComponents.m_pMotor->Unk7F0BB174(1);
+        m_oComponents.m_pMotor->Unk43(1);
+    }
+    if ((a_iState == 15 || a_iState == 16) && m_iUnk340 == 1) {
+        return;
+    }
+    if (!Unk7F074A60(a_iState) && !Unk7F074A30(a_iState) && a_iState != 2 && Unk7F084674()) {
+        TBOOL bAllowed = TFALSE;
+        if (m_iUnk52C != 0 && ANTCharEntity::Unk7F07CC04()) {
+            bAllowed = TTRUE;
+        }
+        if (bAllowed) {
+            Unk7F07CB10(1.0f);
+        }
+    }
+    if (a_iState == 0x86) {
+        m_oComponents.m_pMotor->Unk42(1.0f);
+        if (lbl_80195A14 != 0) {
+            m_pUnk3B0->Unk7F1E6A38(m_vTranslation, (TINT)Unk7F0803B8(), 3.0f);
+        } else {
+            m_pUnk3B0->Unk7F1E6A38(m_vTranslation, (TINT)Unk7F0803B8(), 1.0f);
+        }
+        TUnk801956B8::ms_pSingleton->Unk7F02F6F4(m_pUnk318, 1, 2, 2, 0);
+    }
+    if (a_iState == 9) {
+        m_oComponents.m_pMotor->Unk26();
+        ANTWorldEntity *pTarget = Unk7F0A0CE8(9, 1);
+        if (pTarget != TNULL) {
+            TVector4 vDirection;
+            vDirection = pTarget->m_vTranslation - GetTranslation();
+            vDirection.NormaliseXZ();
+            if (!(DotXZ(vDirection, Unk7F084050()) <= 0.0f)) {
+                Unk7F085164(vDirection);
+                m_oComponents.m_pMotor->Unk25(vDirection);
+                goto turned;
+            }
+        }
+        m_oComponents.m_pMotor->Unk25(Unk7F084050());
+    turned:
+        m_oComponents.m_pMotor->Unk43(0);
+        m_oComponents.m_pMotor->Unk41(1);
+    }
+    ANTCharEntity::Unk7F084810(a_iState, a_fTime);
+}
+
 // The collision flag constants (ACalamitousCollisionEntity uses them too).
 extern const TINT lbl_80197CF8;
 extern const TINT lbl_80197CFC;
@@ -913,6 +988,89 @@ void APlayerEntity::Unk7F07C2F0(TINT a_iUnk)
     default:
         ANTCharEntity::Unk7F07C2F0(a_iUnk);
         break;
+    }
+}
+
+// Slot 140: the player's animation ends. a_pBreakpoint is the animated
+// object (AJimmy reads it the same way). A knockdown gets up, a death start
+// idles and ends the game or the life, the jump attack and pickups finish,
+// skids stop, and a lever pull lets the lever go; other names go to
+// ANTCharEntity's.
+void APlayerEntity::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+{
+    AAnimationBreakpointFrame *pEntry = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
+    AAnimatableObject *pAnim = (AAnimatableObject *)a_pBreakpoint;
+    TBOOL bHandled = TFALSE;
+
+    if (pEntry->m_strName == s_strAPlayerEntityKnockdown.m_oString) {
+        bHandled = TTRUE;
+        pAnim->PlayAnimation(s_strAPlayerEntityRestart.m_oString);
+        m_oComponents.m_pMotor->Unk26();
+    } else if (pEntry->m_strName == s_strAPlayerEntityDeathStart.m_oString) {
+        pAnim->PlayAnimation(s_strAPlayerEntityDeathIdle.m_oString);
+        if (TUnk80195D14::ms_pSingleton->Unk7F1C6B18()) {
+            ANickToonsWorldState *pWorld = (ANickToonsWorldState *)TUnk80195958::ms_pSingleton;
+            pWorld->m_iUnk124 = m_pUnk318;
+            pWorld->Unk7F06E48C((TInputDevice *)TUnk80195D14::ms_pSingleton->m_aiControllers[m_pUnk318]);
+        } else if (TUnk80195D0C::ms_pSingleton->Unk7F1C5550() == 1) {
+            ANickToonsWorldState *pWorld = (ANickToonsWorldState *)TUnk80195958::ms_pSingleton;
+            pWorld->m_iUnk124 = m_pUnk318;
+            pWorld->Unk7F06E5E4((TInputDevice *)TUnk80195D14::ms_pSingleton->m_aiControllers[m_pUnk318]);
+        }
+        bHandled = TTRUE;
+    } else if (pEntry->m_strName == s_strAPlayerEntityPlayerJumpAttackEnd.m_oString) {
+        m_oComponents.m_pMotor->Unk37(0);
+        m_fUnk228 = 0.0f;
+        m_oComponents.m_pMotor->Unk39(0);
+        if (Unk7F084624() == 0x86) {
+            Unk7F084810(2, -1.0f);
+        }
+        bHandled = TTRUE;
+    } else if (pEntry->m_strName == s_strAPlayerEntityPickupStart.m_oString) {
+        if (m_pUnk320 != TNULL) {
+            m_iUnk340 = 1;
+            m_iUnk344 = 1;
+            Unk7F09F0B0(1);
+        } else {
+            m_iUnk340 = 0;
+            Unk7F0A76EC(1);
+        }
+        Unk7F084810(2, -1.0f);
+        bHandled = TTRUE;
+        m_oComponents.m_pMotor->Unk37(0);
+    } else if (pEntry->m_strName == s_strAPlayerEntityPickupThrow.m_oString ||
+               pEntry->m_strName == s_strAPlayerEntityPickupEnd.m_oString) {
+        Unk7F084810(2, -1.0f);
+        Unk7F0A76EC(1);
+        if (m_iUnk340 == 1) {
+            Unk7F0A5498(pEntry->m_strName == s_strAPlayerEntityPickupThrow.m_oString);
+        }
+        bHandled = TTRUE;
+        m_oComponents.m_pMotor->Unk43(1);
+        m_oComponents.m_pMotor->Unk41(0);
+    } else if (pEntry->m_strName == s_strAPlayerEntitySkid.m_oString) {
+        if (Unk7F084624() == 0xF) {
+            m_oComponents.m_pMotor->Unk26();
+            Unk7F084810(2, -1.0f);
+        }
+        bHandled = TTRUE;
+    } else if (pEntry->m_strName == s_strAPlayerEntitySkidTurn.m_oString) {
+        m_oComponents.m_pMotor->Unk43(1);
+        if (Unk7F084624() == 0x10) {
+            Unk7F084810(1, -1.0f);
+        }
+        bHandled = TTRUE;
+    } else if (pEntry->m_strName == s_strAPlayerEntityLeverPull.m_oString) {
+        m_oComponents.m_pMotor->Unk43(1);
+        Unk7F0A76EC(1);
+        m_pUnk434 = TNULL;
+        bHandled = TTRUE;
+    } else if (pEntry->m_strName == lbl_80196EC4) {
+        Unk7F084810(2, -1.0f);
+    }
+
+    if (!bHandled) {
+        ANTCharEntity::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
     }
 }
 

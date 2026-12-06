@@ -29,6 +29,7 @@ public:
     TBOOL Unk7F1C5B08(TInputDevice *a_pDevice) __asm__("fn_7F1C5B08");
     // Returns TTRUE when a player was told (fn_7F0A2758).
     TBOOL Unk7F1C7358();
+    TBOOL Unk7F1C6B18() __asm__("fn_7F1C6B18");
     // The per-frame update (Unk7F06ADE0 calls it).
     void Unk7F1C63F8(TFLOAT a_fDeltaTime) __asm__("fn_7F1C63F8");
     TBOOL Unk7F1C653C(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F1C653C");
