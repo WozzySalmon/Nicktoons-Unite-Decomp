@@ -15388,3 +15388,20 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   base takes the 4 bytes at 0x0 (no padding member). `lbl_80195F10` is now
   `_t10TSingleton1Z12TUnk80195F10.ms_pSingleton` (no unit owns its `.sdata`
   yet); AApplication.cpp's stand-in class uses the new label.
+
+### AWeaponPhaseShift: TUnk80195C40 is a TSingleton
+- The weapon-state manager's constructor stores the singleton pointer before
+  building its two `TUnk7F194918` blocks, and its destructor clears it after
+  them: `TUnk80195C40 : TSingleton<TUnk80195C40>` (the empty base is the
+  4 bytes at 0x0 that were `m_iUnk0`). `lbl_80195C40` is now
+  `_t10TSingleton1Z12TUnk80195C40.ms_pSingleton`, `lbl_8008DC40` its vtable.
+  The constructor matches.
+- Not done yet: `Unk7F196C60__12TUnk7F194918i` (0x7F196C60) is really
+  `~TUnk7F194918` (in-charge flag, `TFree(this)` on bit 1; the manager's
+  destructor calls it with 2 on each block after its body's one call). It
+  destroys the tree wrapper at 0x260 through 0x7F1969A8, `delete[]`s the
+  array at 0x25C (count cookie at -8, 8-byte elements), then four separate
+  4-element arrays of `TUnk7F1948BC` (0x0, 0x90, 0x120, 0x1B0), each with
+  GCC's null-tested backward loop. Making it a real destructor needs those
+  four member arrays split out of `m_aUnk0[16]` and the sorted array typed
+  for `new[]`.

@@ -360,7 +360,6 @@ TUnk7F194918 &TUnk7F194918::Unk7F194C70(const TUnk7F194918 &a_rOther)
 
 TUnk80195C40::TUnk80195C40()
 {
-    ms_pSingleton = this;
     m_iUnk514 = 0;
     m_iUnk518 = 0;
     Unk7F1952B4();
@@ -373,7 +372,6 @@ TUnk80195C40::~TUnk80195C40()
 {
     m_oUnk4.m_oUnk260.Unk7F196AA8();
     m_oUnk4.Unk7F196C60(2);
-    ms_pSingleton = TNULL;
 }
 
 void TUnk80195C40::Unk7F1952B4()

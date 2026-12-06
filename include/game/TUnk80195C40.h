@@ -3,13 +3,15 @@
 
 #include "game/TUnk7F194E2C.h"
 #include "toshi/Defines.h"
+#include "toshi/TSingleton.h"
 
 class TUnk7F2402AC;
 
-// The weapon-state manager (0x520 bytes) whose pointer lives at lbl_80195C40.
+// The weapon-state manager (0x520 bytes), a TSingleton (pointer at
+// lbl_80195C40).
 // Its vtable pointer is at 0x51C, after the two blocks of data. Its functions
 // keep their addresses' names; their code is in src/game/AWeaponPhaseShift.cpp.
-class TUnk80195C40 {
+class TUnk80195C40 : public TSingleton<TUnk80195C40> {
 public:
     TUnk80195C40();
     virtual ~TUnk80195C40();
@@ -47,9 +49,7 @@ public:
     void Unk7F19688C(TINT a_iWeapon, TINT a_iValue);
     void Unk7F1968F0(TINT a_iValue);
 
-    static TUnk80195C40 *ms_pSingleton __asm__("lbl_80195C40");
-
-    TINT m_iUnk0;             // 0x0
+    // 0x0: the empty TSingleton base still takes 4 bytes
     TUnk7F194918 m_oUnk4;     // 0x4..0x28C
     TUnk7F194918 m_oUnk28C;   // 0x28C..0x514
     TINT m_iUnk514;           // 0x514
