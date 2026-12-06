@@ -286,15 +286,17 @@ TBOOL AAISteer::ProbeYaw(TFLOAT a_fYaw, TFLOAT a_fSpan, const TVector4 &a_rcPosi
     TVector4 vGoal = a_rcPosition + AAIMoveSolver::YawToDirection(a_fYaw) * a_fDistance;
 
     switch (static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMoveProbe->CheckGroundMove(a_rcPosition, vGoal, 1)) {
-    case 1:
-    case 2:
+    case AAIMoveProbe::PROBERESULT_PushableObject:
+    case AAIMoveProbe::PROBERESULT_Object:
         AddNPCConstraint(a_fYaw, a_fSpan, a_fDistance);
         break;
     case 0:
-    case 3:
-    case 4:
+    case AAIMoveProbe::PROBERESULT_Wall:
+    case AAIMoveProbe::PROBERESULT_NoGround:
         AddWorldConstraint(a_fYaw, a_fSpan, a_fDistance);
         break;
+    // Listing the clear result with the default shapes the case tree.
+    case AAIMoveProbe::PROBERESULT_Clear:
     default:
         AAIMoveSolver::Constraint oSuggestion(a_fWeight, AAIMoveSolver::CONSTRAINTTYPE_Suggestion, a_fYaw, a_fSpan, 0,
                                               a_fDistance);
@@ -373,16 +375,17 @@ void AAISteer::AddWorldConstraint(TFLOAT a_fYaw, TFLOAT a_fSpan, TFLOAT a_fDista
 
 void AAISteer::AddNPCConstraint(TFLOAT a_fYaw, TFLOAT a_fSpan, TFLOAT a_fDistance)
 {
+    TUINT8 uiSide = 0;
     ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_pUnk0C);
     TUnk7F068444 *pObject = pEntity->m_oComponents.m_pMoveProbe->m_oObstruction.m_pObject;
-    ANTWorldEntity &rBlocker = static_cast<ANTWorldEntity &>(*pObject->m_pUnk34);
+    TObject &rOwner = *pObject->m_pUnk34;
+    ANTWorldEntity &rBlocker = static_cast<ANTWorldEntity &>(rOwner);
     ANTWorldEntity *pBlocker = &rBlocker;
 
-    TVector4 vToBlocker = rBlocker.m_vTranslation - pEntity->m_vTranslation;
+    TVector4 vToBlocker = pBlocker->m_vTranslation - pEntity->m_vTranslation;
     TVector4 vCross;
     vCross.CrossProduct(m_vToGoal, vToBlocker);
 
-    TUINT8 uiSide = 0;
     if (!(vCross.y >= 0.0f))
         uiSide = AAIMoveSolver::SIDE_Right;
     else if (!(vCross.y <= 0.0f))
