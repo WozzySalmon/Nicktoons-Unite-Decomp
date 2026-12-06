@@ -15,9 +15,9 @@ template <> TUnk7F01FCE8 *TSingleton<TUnk7F01FCE8>::ms_pSingleton = TNULL;
 
 TUnk7F01FCE8::TUnk7F01FCE8()
 {
-    for (TINT i = 4; i != 0; i--) {
-        m_apCameras[4 - i] = new AFreeCamera();
-        m_apUnk1C[4 - i] = TNULL;
+    for (TINT i = 0; i < 4; i++) {
+        m_apCameras[i] = new AFreeCamera();
+        m_apUnk1C[i] = TNULL;
     }
 
     m_pUnk18 = TNULL;
@@ -26,19 +26,11 @@ TUnk7F01FCE8::TUnk7F01FCE8()
 
 TUnk7F01FCE8::~TUnk7F01FCE8()
 {
-    TINT i = 4;
-    AFreeCamera **ppCamera = m_apCameras;
-
-    do {
-        if (m_pUnk4 == *ppCamera)
+    for (TINT i = 0; i < 4; i++) {
+        if (m_pUnk4 == m_apCameras[i])
             m_pUnk4 = TNULL;
-
-        if (*ppCamera)
-            delete *ppCamera;
-
-        ppCamera++;
-        i--;
-    } while (i != 0);
+        delete m_apCameras[i];
+    }
 
     if (m_pUnk4)
         delete m_pUnk4;

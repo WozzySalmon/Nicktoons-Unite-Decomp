@@ -15299,3 +15299,17 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   `Unk85__17APropInteractable`/`Unk86__17APropInteractable`) and
   APropPickupable's `Unk85` returns `TBOOL` (same type as `TINT`).
 - Both constructors now name `TUnk7F168064()` as their base initialiser.
+
+### AFreeCamera: TUnk7F01FCE8 constructor and destructor (matched)
+- Both loops over the four cameras are plain `for (TINT i = 0; i < 4; i++)`
+  with indexed members; the counted-down and pointer-walking forms put the
+  counter and the zero in swapped registers. The destructor's
+  `delete m_apCameras[i]` needs no null test of its own.
+
+### MemClear argument order (open)
+- Several originals load the size (`li r4`) before the address (`addi r3`)
+  for `TUtil::MemClear` (APropGoddard, TUnk7F1D517C, AFXMesh, ASkinMesh,
+  Unk7F0C4D80, Unk7F202744); others load the address first. Taking the
+  address of the first element, a `void *` local, a size local, swapping the
+  neighbouring store, and template or plain inline wrappers all keep the
+  address first.
