@@ -340,26 +340,28 @@ void AWeaponFoamGloves::Unk7F1914BC(TFLOAT a_fDeltaTime)
         oRef.Get()->Unk7F05C25C(m_iUnk54, oBone);
     }
     for (TINT i = 0; i <= 1; i++) {
-        TFLOAT fTimer = m_afUnk60[i] - a_fDeltaTime;
-        m_afUnk60[i] = fTimer;
-        if (!(fTimer > 0.0f)) {
-            m_apUnk58[i]->Unk7F05C010(0);
-            m_afUnk60[i] = 0.0f;
-        } else {
-            TFLOAT fValue = 0.33f - fTimer;
-            if (fValue > 0.1f)
-                m_apUnk58[i]->Unk7F05C5A0(fTimer * 10.0f);
-            else if (fValue >= 0.18f)
-                m_apUnk58[i]->Unk7F05C5A0(fValue * 6.6666665f);
-            else
-                m_apUnk58[i]->Unk7F05C5A0(1.0f);
-            if (m_iUnk68 == 1 && m_apUnk58[i]) {
-                if (i == 1) {
-                    TMatrix44 oMatrix = TMatrix44::IDENTITY;
-                    Unk7F191A30(&oBone.AsBasisVector4(BASISVECTOR_RIGHT), oMatrix);
-                    m_apUnk58[i]->Unk7F05BBDC(oMatrix);
-                } else {
-                    m_apUnk58[i]->Unk7F05BBDC(oBone);
+        if (!(m_afUnk60[i] <= 0.0f)) {
+            TFLOAT fTimer = m_afUnk60[i] -= a_fDeltaTime;
+            if (!(fTimer > 0.0f)) {
+                m_apUnk58[i]->Unk7F05C010(0);
+                m_afUnk60[i] = 0.0f;
+            } else {
+                TFLOAT fValue = 0.33f - fTimer;
+                if (!(fValue > 0.1f))
+                    m_apUnk58[i]->Unk7F05C5A0(fValue * 10.0f);
+                else if (!(fValue < 0.18f))
+                    m_apUnk58[i]->Unk7F05C5A0(fTimer * 6.6666665f);
+                else
+                    m_apUnk58[i]->Unk7F05C5A0(1.0f);
+                if (m_iUnk68 == 1 && m_apUnk58[i]) {
+                    if (i == 1) {
+                        TMatrix44 oMatrix = TMatrix44::IDENTITY;
+                        // Unk7F191A30 reads the bone matrix as an array of four rows.
+                        Unk7F191A30((const TVector4 *)&oBone, oMatrix);
+                        m_apUnk58[i]->Unk7F05BBDC(oMatrix);
+                    } else {
+                        m_apUnk58[i]->Unk7F05BBDC(oBone);
+                    }
                 }
             }
         }
