@@ -77,11 +77,9 @@ TBOOL AActor::Unk7F19D954(void *a_pCaller, void *a_pOwner, void *a_pData)
 {
     TUnk7F19D954Data *pData = (TUnk7F19D954Data *)a_pData;
     TINT iCount = pData->GetCount();
-    TUnk7F19D954Entry *pEntry = &pData->m_aEntries[0];
-
-    for (TINT i = 0; i < iCount; i++, pEntry++) {
-        if (pEntry->m_iType == 2)
-            ((AActor *)a_pCaller)->Unk7F19D9CC((AAnimatableObject *)a_pOwner, pEntry->m_pBreakpoint);
+    for (TINT i = 0; i < iCount; i++) {
+        if (pData->m_aEntries[i].m_iType == 2)
+            ((AActor *)a_pCaller)->Unk7F19D9CC((AAnimatableObject *)a_pOwner, pData->m_aEntries[i].m_pBreakpoint);
     }
     return TTRUE;
 }
@@ -96,16 +94,11 @@ void AActor::Unk7F19D9CC(AAnimatableObject *a_pObject, AAnimationBreakpointFrame
         a_pBreakpoint->m_strName.m_pPtr != g_strUnk80197220.m_pPtr)
         return;
 
-    TRef<AModelInstance> oModel;
-    oModel = m_pAnimD0->GetModelInstance();
-    TString8 strBone("c_r_hand");
-    TINT iBone = oModel->Unk7F05C1C0(strBone);
-
-    oModel = m_pAnimD0->GetModelInstance();
-    oModel->Unk7F05C25C(iBone, oMatrix);
+    TINT iBone = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("c_r_hand"));
+    m_pAnimD0->GetModelRef()->Unk7F05C25C(iBone, oMatrix);
 
     vPosition = oMatrix.GetTranslation();
-    vDirection.Set(oMatrix.m_f21, oMatrix.m_f22, oMatrix.m_f23, 1.0f);
+    vDirection.Set(oMatrix.AsBasisVector3(BASISVECTOR_UP));
     vDirection.Normalise();
     vDirection.Multiply(g_pUnk80195B1C->m_pUnk10->m_fUnk8);
     AProjectileVlad *pProjectile = (AProjectileVlad *)
