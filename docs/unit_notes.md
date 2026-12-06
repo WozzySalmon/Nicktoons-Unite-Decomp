@@ -14952,3 +14952,16 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   sdata floats lbl_80195CAC/CB0 (1.414) and CB4 (0.1) are statics, used
   through their labels. AIMoveGoal_t is now 0x2C bytes of members aligned
   to 16 (was a trailing `m_aUnk2C[4]`).
+- **AAINavigator::SetGoalWaypoint** (NonMatching, 154 vs 152): follows the
+  original's flow (a `bOptimise` flag cleared by a jump link to the next
+  node; a "has a previous node" flag; a "move type from the flags" flag).
+  The link path sets the move type, then `m_pCurrentLink`, then clears the
+  flag (OpenToshi's order). The only difference left is the flags'
+  move type: the original keeps the two bit tests and the result in one
+  register (`li r0,1; bne store` after the first test, and the second test's
+  0 is stored as the result); no `?:` or `if` chain tried gives that.
+  - The function at 0x7F1BD97C is `T2DList<AAIWaypoint>::Begin() const`,
+    not the `Iterator(const T2DList *)` constructor it was named after: the
+    bodies are the same (`lwz r0,0(r4); mr r9,r3; stw r0,0(r9)`), but every
+    call has a `crclr`, which ProDG gives a by-value return and never a
+    constructor call. Renamed to `Begin__Ct7T2DList1Z11AAIWaypoint`.

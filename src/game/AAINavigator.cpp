@@ -217,63 +217,66 @@ void AAINavigator::SetGoalWaypoint(AAIWaypoint *a_pWaypoint, const TVector4 *a_p
 {
     m_pCurrentLink = TNULL;
     m_pCurrentWaypoint = a_pWaypoint;
-    if (a_pWaypoint == TNULL) {
-        m_CurrentGoal.Reset();
-        return;
-    }
 
-    if (cvOptimisePath.GetBool() &&
-        static_cast<ANTWorldEntity *>(m_pUnk0C)->m_iUnkCC == 0 &&
-        !(m_pCurrentWaypoint->m_uiFlags & 1)) {
-        AAIWaypoint *pCurrent = m_pCurrentWaypoint;
-        TBOOL bCanOptimise = TTRUE;
-        if (pCurrent->m_pNode != TNULL && pCurrent->m_pNext != TNULL) {
-            AAIWaypoint *pNext = static_cast<AAIWaypoint *>(pCurrent->m_pNext);
-            if (pNext->m_pNode != TNULL) {
-                AAILink *pLink = pCurrent->m_pNode->GetLinkTo(pNext->m_pNode);
-                if (pLink != TNULL && pLink->m_iMoveType == 1)
-                    bCanOptimise = TFALSE;
-            }
-        }
-        if (bCanOptimise)
-            m_pCurrentWaypoint = m_pPath->OptimisePath(m_pCurrentWaypoint);
-    }
+    if (a_pWaypoint != TNULL) {
+        if (cvOptimisePath.GetBool() && static_cast<ANTWorldEntity *>(m_pUnk0C)->m_iUnkCC == 0) {
+            TBOOL bOptimise = !AAIWaypointIsFlagSet(a_pWaypoint->m_auiFlags, 0);
 
-    m_CurrentGoal.m_vGoal = m_pCurrentWaypoint->m_vPosition;
-    m_CurrentGoal.m_iUnk20 = 0;
-    TBOOL bLinkMoveType = TFALSE;
-    if (m_pCurrentWaypoint->m_pNode != TNULL) {
-        T2DList<AAIWaypoint>::Iterator oBegin(&m_pPath->m_Path);
-        if (m_pCurrentWaypoint != oBegin) {
-            AAIWaypoint *pPrevious = static_cast<AAIWaypoint *>(m_pCurrentWaypoint->m_pPrev);
-            if (pPrevious->m_pNode != TNULL) {
-                AAILink *pLink = m_pCurrentWaypoint->m_pNode->GetLinkTo(pPrevious->m_pNode);
-                if (pLink != TNULL) {
-                    m_CurrentGoal.m_eMoveType = static_cast<TINT8>(pLink->m_iMoveType);
-                    m_pCurrentLink = pLink;
-                    bLinkMoveType = TTRUE;
+            if (bOptimise) {
+                // Not across a jump link.
+                if (a_pWaypoint->m_pNode != TNULL && a_pWaypoint->m_pNext != TNULL) {
+                    AAIWaypoint *pNext = static_cast<AAIWaypoint *>(a_pWaypoint->m_pNext);
+                    if (pNext->m_pNode != TNULL) {
+                        AAILink *pLink = a_pWaypoint->m_pNode->GetLinkTo(pNext->m_pNode);
+                        if (pLink != TNULL && pLink->m_iMoveType == 1)
+                            bOptimise = TFALSE;
+                    }
                 }
+
+                if (bOptimise)
+                    m_pCurrentWaypoint = m_pPath->OptimisePath(m_pCurrentWaypoint);
             }
         }
-    }
 
-    if (!bLinkMoveType) {
-        TUINT8 uiFlags = m_pCurrentWaypoint->m_uiFlags;
-        if (uiFlags & 2)
-            m_CurrentGoal.m_eMoveType = 1;
-        else if (uiFlags & 4)
+        m_CurrentGoal.m_vGoal = m_pCurrentWaypoint->m_vPosition;
+        m_CurrentGoal.m_iUnk20 = 0;
+
+        TBOOL bFromFlags = TTRUE;
+        TBOOL bHasPrevious = TFALSE;
+
+        if (m_pCurrentWaypoint->m_pNode != TNULL) {
+            T2DList<AAIWaypoint>::Iterator oBegin = m_pPath->m_Path.Begin();
+            if (m_pCurrentWaypoint != oBegin &&
+                static_cast<AAIWaypoint *>(m_pCurrentWaypoint->m_pPrev)->m_pNode != TNULL)
+                bHasPrevious = TTRUE;
+        }
+
+        if (bHasPrevious) {
+            AAILink *pLink = m_pCurrentWaypoint->m_pNode->GetLinkTo(
+                static_cast<AAIWaypoint *>(m_pCurrentWaypoint->m_pPrev)->m_pNode);
+            if (pLink != TNULL) {
+                m_CurrentGoal.m_eMoveType = pLink->m_iMoveType;
+                m_pCurrentLink = pLink;
+                bFromFlags = TFALSE;
+            }
+        }
+
+        if (bFromFlags) {
+            m_CurrentGoal.m_eMoveType = AAIWaypointIsFlagSet(m_pCurrentWaypoint->m_auiFlags, 1) ? 1
+                                      : AAIWaypointIsFlagSet(m_pCurrentWaypoint->m_auiFlags, 2) ? 2
+                                                                                                : 0;
+        }
+
+        if (m_CurrentGoal.m_eMoveType == 0 &&
+            !static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oUnk84.IsSet(4))
             m_CurrentGoal.m_eMoveType = 2;
-        else
-            m_CurrentGoal.m_eMoveType = 0;
+
+        m_CurrentGoal.m_fRadius = m_pCurrentWaypoint->m_fRadius;
+        if (a_pFacing != TNULL)
+            m_CurrentGoal.m_vFacing = *a_pFacing;
+    } else {
+        m_CurrentGoal.Reset();
     }
-
-    if (m_CurrentGoal.m_eMoveType == 0 &&
-        !static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oUnk84.IsSet(4))
-        m_CurrentGoal.m_eMoveType = 2;
-
-    m_CurrentGoal.m_fRadius = m_pCurrentWaypoint->m_fRadius;
-    if (a_pFacing != TNULL)
-        m_CurrentGoal.m_vFacing = *a_pFacing;
 }
 
 TBOOL AAINavigator::BuildPathNetwork(BuildPathState &a_rState,

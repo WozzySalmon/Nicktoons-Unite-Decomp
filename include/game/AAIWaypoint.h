@@ -58,9 +58,15 @@ inline void AAIWaypointSetFlag(TUINT8 (&a_rauiFlags)[1], TUINT8 a_uiBit)
     a_rauiFlags[a_uiBit / 8] |= TUINT8(1 << (a_uiBit % 8));
 }
 
+// The test is written with `== 0` and two returns: it gives the original's
+// `li rN,1; ...; andi.; bne; li rN,0` (a single `return ... != 0` gives
+// `mfcr` when the result is negated into a variable, and `if (bit) return
+// TTRUE;` gives `li rN,0; beq; li rN,1`; AAINavigator::SetGoalWaypoint).
 inline TBOOL AAIWaypointIsFlagSet(const TUINT8 (&a_rauiFlags)[1], TUINT8 a_uiBit)
 {
-    return (a_rauiFlags[a_uiBit / 8] & (1 << (a_uiBit % 8))) != 0;
+    if ((a_rauiFlags[a_uiBit / 8] & (1 << (a_uiBit % 8))) == 0)
+        return TFALSE;
+    return TTRUE;
 }
 
 #endif
