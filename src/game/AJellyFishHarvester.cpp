@@ -561,18 +561,25 @@ void AJellyFishHarvester::Unk7F0E5554(TINT a_iUnk)
 
 void AJellyFishHarvester::Unk7F0E5774()
 {
+    ANTWorldEntity *pTarget = static_cast<ANTWorldEntity *>(m_oComponents.m_pBehaviour->Unk7F1B9338());
     TMatrix44 oMatrix;
-    TRef<AModelInstance> oAnim = m_pAnimD0->GetModelRef();
-    TVector4 vGoal;
+    m_pModel554->Unk7F05C25C(m_iUnk42C, oMatrix);
+    TVector4 vShot;
+    TVector4 vStart = oMatrix.GetTranslation();
+    TVector4 vFacing;
+    vFacing = Unk7F084050();
+    vFacing.w = 1.0f;
     if (Unk7F084688() == 0) {
-        vGoal.Divide(Unk7F084050(), 2.0f);
+        vShot = (pTarget->m_vTranslation + pTarget->Unk7F082C48()) / 2.0f - vStart;
     } else {
-        Unk7F084724(vGoal);
+        Unk7F05BF24(m_pModel554, vStart);
+        vShot = oMatrix.GetTranslation();
+        vShot -= vStart;
     }
-    vGoal.Normalise();
-    vGoal.Multiply(TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk2C);
-    TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x15, m_vTranslation, vGoal);
-    ASoundManager::ms_pSingleton->Unk7F03CE84(0x105, m_vTranslation.AsVector3(), -1.0f);
+    vShot.Normalise();
+    vShot.Multiply(TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk2C);
+    TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x15, vStart, vShot);
+    ASoundManager::ms_pSingleton->Unk7F03CE84(0x105, vStart.AsVector3(), -1.0f);
 }
 
 TBOOL AJellyFishHarvester::Unk7F0E5EA0(ANTWorldEntity *a_pEntity)
