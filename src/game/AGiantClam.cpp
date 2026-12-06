@@ -30,7 +30,7 @@ extern TPString8 lbl_80197060 __asm__("lbl_80197060");
 extern TPString8 lbl_80197064 __asm__("lbl_80197064");
 extern TPString8 lbl_80196E4C __asm__("lbl_80196E4C");
 extern TPString8 lbl_80196BE0 __asm__("lbl_80196BE0");
-extern TINT lbl_80197128 __asm__("lbl_80197128");
+extern TPString8 lbl_80197128 __asm__("lbl_80197128");
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 
 // Other units' functions.
@@ -174,19 +174,13 @@ void AGiantClam::Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut)
 
 void AGiantClam::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    if (lbl_80197128 == (TINT)a_pUnk2) {
-        ANTEntityComponent *pComp = (ANTEntityComponent *)&a_rObject;
-        pComp->Unk10(pComp->m_pUnk0C);
-        pComp->GetClass()->IsA(&ANTCharEntity::ms_oClass);
-        for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next();
-             it != T2SList<ANTEntityComponent>::Iterator(&m_oComponentList.m_oRoot); it++) {
-            if (it->GetClass()->IsA(&AGiantClamSchedule::ms_oClass) == 1) {
-                ((AAISchedule *)(ANTEntityComponent *)it)->SetUnk10(0x3E);
-                break;
-            }
-        }
-        if (pComp->m_fUnk08 > static_cast<ANTWorldEntity &>(*this).m_vUnk70.x)
-            m_vecPlayers.PushBack(*(ANTWorldEntity *const *)a_pUnk3);
+    if (lbl_80197128 == *static_cast<TPString8 *>(a_pUnk3) && a_rObject.IsA(&ANTCharEntity::ms_oClass)) {
+        static_cast<ANTWorldEntity &>(*this).FindComponent<AGiantClamSchedule>()->Unk7F1C1548(0x3E);
+        ANTWorldEntity *pEntity = static_cast<ANTCharEntity *>(&a_rObject);
+        const TVector4 &rPosition = m_vTranslation;
+        if (!(pEntity->m_vTranslation.y > rPosition.y)
+            && !(static_cast<TVector4 *>(a_pUnk2)->Unk7F299154(TVector4::VEC_NEGY) <= 0.0f))
+            m_vecPlayers.PushBack(pEntity);
     }
 }
 
