@@ -60,6 +60,8 @@
 #include "game/APickupSolid.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/TUnk80195960.h"
+#include "game/AAIBehaviour.h"
+#include "game/AZombieBase.h"
 #include "game/APropSeesaw.h"
 #include "game/TUnk7F1F8870.h"
 #include "game/TUnk7F1E6BEC.h"
@@ -586,6 +588,92 @@ void APlayerEntity::Unk7F09D298(TINT a_iUnk)
         m_pUnk16C = Unk7F0A0CE8(5, 0);
     }
     Unk7F09C650(a_iUnk, m_pUnk16C);
+}
+
+// The query record slot 173 fills in: the best target so far (0x8) is
+// the result of the finder. m_fUnk0 is the best facing (the motor's facing
+// dotted with the direction to it), m_fRadius the best distance.
+struct TUnk7F09D4ECQuery {
+    TFLOAT m_fUnk0;
+    TFLOAT m_fRadius;
+    ANTWorldEntity *m_pBest;
+    TINT m_iUnkC;
+};
+
+TBOOL Unk7F1B6FD8(ANTWorldEntity *a_pOwner, const TVector4 &a_rvPosition, ANTWorldEntity *a_pTarget,
+                  TFLOAT a_fRadius) __asm__("fn_7F1B6FD8");
+
+using TMath::AABBVsAABB;
+
+// Slot 173: a_pEntity becomes the query's best target when it is closer (and,
+// unless it is a slot 51 target or a_iMode is 1, faced more) than the one so
+// far. a_iMode 1 also takes ignored entities but needs their boxes to touch;
+// a_iFlag 1 needs a clear line to it.
+// NonMatching: 7 words off. bIgnored and bAnyFacing swap registers (r24 and
+// r25); everything else matches. decomp-permuter only matched it by wrapping
+// `bIgnored = TTRUE` in a do-while(0), which makes GCC weight that variable
+// higher; no natural form found yet.
+void APlayerEntity::Unk7F09D4EC(ANTWorldEntity *a_pEntity, TUnk7F09D4ECQuery *a_pQuery, TINT a_iMode, TINT a_iFlag)
+{
+    if (Unk7F09D7D0(a_pEntity) == TFALSE && a_iMode != 1)
+        return;
+    TBOOL bIgnored = TFALSE;
+    if ((((AAIBehaviour *)m_pUnk170)->Unk7F1B833C((ANTCharEntity *)a_pEntity) != 0 || a_pEntity->Unk7F084694() ||
+         Unk7F0A76FC(a_pEntity) != 0) &&
+        !a_pEntity->Unk7F0846A4(this)) {
+        bIgnored = TTRUE;
+    }
+    if (!bIgnored && a_pQuery->m_iUnkC != 0 && a_iMode == 0)
+        return;
+    if (a_iFlag == 1) {
+        TVector4 vPosition = Unk7F082C48();
+        if (!Unk7F1B6FD8(this, vPosition, a_pEntity, -1.0f))
+            return;
+    }
+    TVector4 vDirection = a_pEntity->GetTranslation() - GetTranslation();
+    TFLOAT fDistance = vDirection.NormaliseMag();
+    TFLOAT fDot = m_oComponents.m_pMotor->Unk24().Unk7F299154(vDirection);
+    TBOOL bAnyFacing = TFALSE;
+    if (a_pEntity->Unk7F0846B4() == 1 || a_iMode == 1) {
+        bAnyFacing = TTRUE;
+    }
+    if (a_iMode == 1) {
+        if (fDistance >= a_pQuery->m_fRadius)
+            return;
+        if (!AABBVsAABB(m_vTranslation, *Unk7F084640(), a_pEntity->m_vTranslation, *a_pEntity->Unk7F084640(), TNULL))
+            return;
+    } else if (!(fDistance >= m_fUnk80 + a_pEntity->m_fUnk80) && fDistance < a_pQuery->m_fRadius) {
+    } else {
+        if (!bAnyFacing && fDot <= a_pQuery->m_fUnk0)
+            return;
+        if (fDistance >= a_pQuery->m_fRadius)
+            return;
+    }
+    a_pQuery->m_fUnk0 = fDot;
+    a_pQuery->m_fRadius = fDistance;
+    a_pQuery->m_pBest = a_pEntity;
+    a_pQuery->m_iUnkC = bIgnored;
+}
+
+// Slot 169: TTRUE if the player ignores a_pEntity (its behaviour says so,
+// slots 47, 48, 49, 172 or 40, water, snap-to points, zombies, or a slot 50
+// entity that is busy).
+TBOOL APlayerEntity::Unk7F09D7D0(ANTWorldEntity *a_pEntity)
+{
+    TBOOL bIgnore = TFALSE;
+    TClass *pWater;
+    TClass *pSnapTo;
+    TClass *pZombie;
+    if (static_cast<AAIBehaviour *>(m_pUnk170)->Unk7F1B833C(static_cast<ANTCharEntity *>(a_pEntity)) != 0 ||
+        a_pEntity->Unk7F084694() || a_pEntity->Unk7F08469C() || a_pEntity->Unk7F0846A4(this) ||
+        Unk7F0A76FC(a_pEntity) != 0 || a_pEntity->Unk7F084664() != 0 ||
+        (pWater = &APropWater::ms_oClass, a_pEntity->GetClass()->IsA(pWater)) ||
+        (pSnapTo = &APropSnapTo::ms_oClass, a_pEntity->GetClass()->IsA(pSnapTo)) ||
+        (pZombie = &AZombieBase::ms_oClass, a_pEntity->GetClass()->IsA(pZombie)) ||
+        (a_pEntity->Unk7F0846AC() != 0 && a_pEntity->Unk7F084688() != 0)) {
+        bIgnore = TTRUE;
+    }
+    return bIgnore;
 }
 
 // Slot 55.
@@ -2185,15 +2273,6 @@ void APlayerEntity::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
 }
 
-// The query record slot 173 fills in: the best target so far (0x8) is
-// the result of the finder.
-struct TUnk7F09D4ECQuery {
-    TFLOAT m_fUnk0;
-    TFLOAT m_fRadius;
-    ANTWorldEntity *m_pBest;
-    TINT m_iUnkC;
-};
-
 // The sorted list of search results (a T2DynamicVector of result pointers).
 class TUnk7F0A0CE8Results : public T2DynamicVector<TUnk7F076240Elem *> {
 public:
@@ -2515,6 +2594,49 @@ void APlayerEntity::Unk7F0A2758(ANTWorldEntity *a_pSender)
 // The collision flag constants (ACalamitousCollisionEntity uses them too).
 extern const TINT lbl_80197CF8;
 extern const TINT lbl_80197CFC;
+
+// Starts a possession of a_pTarget (Danny's overshadow): fails (0) when one
+// is already on, the character is busy (slot 45) or refuses the 0x8B message
+// (0x2B4 stays 0). Otherwise the player's collision flags are cleared, the
+// player's input drives the character's motor, the player's motor and
+// behaviour stop, every player's behaviour gets slot 8, and the shield
+// flashes scaled by the character's height over the player's.
+TINT APlayerEntity::Unk7F0A5ACC(ANTCharEntity *a_pTarget)
+{
+    m_iUnk454 = 0;
+    m_fUnk518 = 0.0f;
+    if (m_pUnk44C != TNULL || a_pTarget->Unk7F084688() == 1) {
+        return 0;
+    }
+    a_pTarget->Unk7F084650(static_cast<TObject *>(this), 0x8B, &m_vTranslation);
+    if (a_pTarget->m_iUnk2B4 == 0) {
+        return 0;
+    }
+    Unk7F084810(2, -1.0f);
+    m_pUnk20->m_iUnk38 = 0;
+    m_pUnk44C = a_pTarget;
+    m_iUnk24 = 0;
+    m_oComponents.m_pMotor->SetUnk10(0);
+    FindComponent<APlayerInputComponent>()->m_pUnk18 = m_pUnk44C->m_oComponents.m_pMotor;
+    m_pUnk44C->m_oComponents.m_pMotor->Unk8();
+    m_oComponents.GetBehaviour()->SetUnk10(0);
+    m_pAnimD0->KillAllAnimations();
+    Unk7F08461C(0);
+    m_pUnk44C->m_pUnk20->m_iUnk38 = (lbl_80197CF8 | 0x100) & ~0x10;
+    m_pUnk44C->Unk7F0804C0();
+    Unk7F082720();
+    for (TUINT i = 0; i < 4; i++) {
+        TUnk80195D14::ms_pSingleton->GetPlayer(i)->m_oComponents.m_pBehaviour->Unk8();
+    }
+    m_pUnk44C->Unk7F07E24C();
+    Unk7F07F678(0);
+    if (m_pUnk3AC != TNULL) {
+        static_cast<AShieldInvulnerability *>(m_pUnk3AC)->Unk7F1F2A90(m_pUnk44C->Unk7F084640()->y /
+                                                                       Unk7F084640()->y);
+    }
+    Unk7F084810(2, -1.0f);
+    return 1;
+}
 
 // Ends a possession (0x44C): the player's and the character's collision
 // flags go back, the player reappears above the character with its own

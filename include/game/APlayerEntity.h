@@ -12,6 +12,7 @@ class TUnk7F1E5D34;
 class TUnk7F1E6BEC;
 class APropBomb;
 class AAbilityPod;
+struct TUnk7F09D4ECQuery;
 class AAnimationBreakpoint;
 class TUnk7F01DBCC;
 class TUnk7F0A8010;
@@ -79,7 +80,7 @@ public:
     void Unk7F09F0B0(TINT a_iUnk) __asm__("fn_7F09F0B0");
     void Unk7F0A43A4();
     // Takes control of a_pTarget (its slot 33 with 0x8B); 1 when it did.
-    TINT Unk7F0A5ACC(ANTCharEntity *a_pTarget) __asm__("fn_7F0A5ACC");
+    TINT Unk7F0A5ACC(ANTCharEntity *a_pTarget);
     TINT Unk7F0A6908();
 
     void Unk7F0A00C4(TUnkHudPair a_oPos, TUnkHudPair a_oSize, TFLOAT a_f0, TFLOAT a_f1,
@@ -180,14 +181,14 @@ public:
     virtual void Unk7F0A2F74(); // slot 166
     virtual void Unk7F0A76E8(); // slot 167
     virtual void Unk7F0A76EC(TINT); // slot 168
-    virtual void Unk7F09D7D0() __asm__("fn_7F09D7D0"); // slot 169
+    virtual TBOOL Unk7F09D7D0(ANTWorldEntity *a_pEntity); // slot 169
     virtual TINT Unk7F0A76F0(); // slot 170
     virtual void Unk7F0A76F8(); // slot 171
     virtual TINT Unk7F0A76FC(ANTWorldEntity *a_pOther); // slot 172: AJimmy calls the entity's slots 40 and 42
     // slot 173: scores a_pEntity against the target-finder query (the 16-byte
     // record in game/APlayerEntity.cpp); fn_7F0A0CE8 passes the entity, the
     // query, its mode and a flag. No other unit overrides or calls it.
-    virtual void Unk7F09D4EC(ANTWorldEntity *a_pEntity, void *a_pQuery, TINT a_iMode, TINT a_iFlag) __asm__("fn_7F09D4EC"); // slot 173
+    virtual void Unk7F09D4EC(ANTWorldEntity *a_pEntity, TUnk7F09D4ECQuery *a_pQuery, TINT a_iMode, TINT a_iFlag) __asm__("fn_7F09D4EC"); // slot 173
     virtual void Unk7F09C758(); // slot 174
     virtual TBOOL Unk7F09C7FC(); // slot 175
     virtual void Unk7F0A3240(); // slot 176: AFlyThroughState::OnInsertion calls it
