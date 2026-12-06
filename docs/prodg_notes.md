@@ -1561,3 +1561,9 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   constructor call in the static initialiser. A 16-byte `.rodata` constant
   copied as one block (`lwz` words 0, 3, 1, 2) is a plain
   `static const TFLOAT s_af[4]` read as `*(const TVector4 *)s_af`.
+- **Case ranges kept apart in the compare tree are separate cases.**
+  `cmpwi 9; blt; cmpwi 0xb; ble A; cmpwi 0xe; bgt end` (then `A`) is
+  `case 9..0xB:` and `case 0xC..0xE:` with the same code, merged afterwards
+  by cross-jumping; one combined range gives a different tree pivot. A case
+  body placed right after its own test (`cmpwi 0x1d; bne next; ...; b shared`)
+  is a case with its own copy of the shared code (AEnemySchedule).
