@@ -15700,3 +15700,15 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - Unk7F23AF1C is 1 instruction off: the original builds the PushBack argument
   address as `add r4, r0(base), r4(index)`; `m_apActors[a_iIndex]` gives index first.
   Only `(TUnk7F23A0D8 *&)m_apActors[a_iIndex]` matches, which is not natural code.
+
+### Open lead: APropStamper / AProjectileDoodleBob vector element type
+- APropStamper (`m_oUnk1A0`) and AProjectileDoodleBob (`Unk7F17D104`'s local vector)
+  call the same copies at 0x7F139A3C (Clear), 0x7F139C14 (End), 0x7F139C28 (Begin),
+  0x7F139C3C (Find, named `...ZP14ANTWorldEntity...`), 0x7F139D1C (PushBack) and
+  0x7F139E18 (destructor), vtable 0x80078F38. The `ANTWorldEntity *` copies are in
+  AJellyFishHarvester (Clear/Size/PushBack) and APropTramp (Begin/End), later than
+  0x7F139..., so under `-frepo` these two units' vector holds another type at the same
+  address as ANTWorldEntity (no `this` adjust; the stamper stores `m_pUnk34 - 0x18`).
+  DoodleBob only pushes entities passing `IsA(APropSwitchPressure)`, so
+  `T2DynamicVector<APropSwitchPressure *>` is the first thing to test, but nothing
+  yet proves it; the Find name at 0x7F139C3C is wrong either way.
