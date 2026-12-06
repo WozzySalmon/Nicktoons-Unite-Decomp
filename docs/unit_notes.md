@@ -15252,3 +15252,12 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - The constructor (89.5%) is left with scheduling: the original stores the
   body's zeros in source order and keeps one more register move in the cell
   loop.
+
+## APropCalamitousBarrier / APropIgnitableBreakable constructors
+
+- APropCalamitousBarrier's constructor resets its three model TRefs in the
+  body (`m_aModels19C[i] = TNULL` in a loop of 3).
+- APropIgnitableBreakable's constructor: all of its own scalars are member
+  initialisers; the body sets the base fields (m_fUnk254/250 from the size
+  vector's y/x, ObjectWeight 0, m_iUnk204 1, m_vUnk170). lbl_80196F90 and
+  lbl_80197230 are TPString8 globals (the copy constructor's compare).

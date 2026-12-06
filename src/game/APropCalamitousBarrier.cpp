@@ -144,6 +144,8 @@ TDEFINE_CLASS(APropCalamitousBarrier, AWorldPropAnimated, 0x10000, 16);
 APropCalamitousBarrier::APropCalamitousBarrier()
     : m_iUnk170(0), m_fUnk17C(0.0f), m_fUnk180(0.5f), m_fUnk184(1.0f), m_fUnk174(0.0f), m_fUnk178(1.0f)
 {
+    for (TINT i = 0; i < 3; i++)
+        m_aModels19C[i] = TNULL;
 }
 
 APropCalamitousBarrier::~APropCalamitousBarrier()

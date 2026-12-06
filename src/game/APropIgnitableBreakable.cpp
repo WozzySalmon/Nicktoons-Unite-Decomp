@@ -19,27 +19,21 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TMatrix44.h"
 
-extern TPooledString8 *lbl_80196F90 __asm__("lbl_80196F90");
-extern TPooledString8 *lbl_80197230 __asm__("lbl_80197230");
+extern TPString8 lbl_80196F90 __asm__("lbl_80196F90");
+extern TPString8 lbl_80197230 __asm__("lbl_80197230");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 
 TDEFINE_CLASS(APropIgnitableBreakable, APropBreakable, 0x10000, 16);
 
 APropIgnitableBreakable::APropIgnitableBreakable()
-    : m_strUnk2B0(lbl_80196F90), m_strUnk2B4(lbl_80197230)
+    : m_fUnk2A0(0.0f), m_fUnk2A4(5.0f), m_iUnk2A8(0), m_iUnk2AC(0),
+      m_strUnk2B0(lbl_80196F90), m_strUnk2B4(lbl_80197230), m_fUnk2BC(0.3f), m_pUnk2C0(TNULL),
+      m_pUnk2C4(TNULL), m_iUnk2CC(-1), m_bUnk2D8(0), m_iSoundHandle(-1), m_iUnk2E0(1), m_iUnk2E4(0)
 {
-    m_fUnk2A0 = 0.0f;
-    m_fUnk2A4 = 5.0f;
-    m_iUnk2A8 = 0;
-    m_iUnk2AC = 0;
-    m_fUnk2BC = 0.3f;
-    m_iSoundHandle = -1;
-    m_iUnk2E4 = 0;
-    m_pUnk2C0 = TNULL;
-    m_pUnk2C4 = TNULL;
-    m_iUnk2CC = -1;
-    m_bUnk2D8 = 0;
-    m_iUnk2E0 = 1;
+    m_fUnk254 = m_vUnk70.y;
+    m_fUnk250 = m_vUnk70.x;
+    m_fUnk184 = 0.0f;
+    m_iUnk204 = 1;
     m_vUnk170 = TVector4::VEC_ZERO;
 }
 

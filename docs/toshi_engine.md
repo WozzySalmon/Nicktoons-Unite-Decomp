@@ -168,6 +168,11 @@ Every counted model pointer is a `TRef<AModelInstance>` (`include/toshi/TRef.h`)
 - **`TPString8` / `TPString16`:** `Create(...)` is a `static` member returning
   by value (caller passes return-slot address in `r3`, pool in `r4`). See
   `toshi/TPString8.cpp` in [`unit_notes.md`](unit_notes.md) for details.
+- **Pooled-name globals are `TPString8` objects** (`extern TPString8 lbl_X
+  __asm__("lbl_X")`), not `TPooledString8 *`. Copying one into a member goes
+  through the copy constructor (null, then assign): a store of 0 and a
+  `cmpw r0, rNew` against the old value. A `TPooledString8 *` global goes
+  through the pointer constructor and has no compare.
 
 ## `TBitField<N>`
 
