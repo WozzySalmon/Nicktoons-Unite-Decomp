@@ -38,16 +38,12 @@ extern TPString8 g_strUnk80196BE4 __asm__("lbl_80196BE4");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 extern TFLOAT Unk7F312518(TFLOAT a_fUnk) __asm__("fn_7F312518");
-extern void Unk7F0A4FAC(ANTWorldEntity *a_pEntity) __asm__("Unk7F0A4FAC__13APlayerEntity");
 extern TPString8Static g_strUnk80196E94 __asm__("lbl_80196E94");
 extern TPString8Static g_strUnk80196E98 __asm__("lbl_80196E98");
 
 static const TFLOAT s_fPickupScale0 = 0.9f;
 static const TFLOAT s_fPickupScale1 = 0.65f;
 static const TFLOAT s_fPickupScale2 = 0.05f;
-static const TFLOAT s_fBombZero = 0.0f;
-static const TFLOAT s_fBombOne = 1.0f;
-static const TFLOAT s_fBombGlow = 0.2f;
 
 TDEFINE_CLASS(APropBomb, APropPickupable, 0x10000, 16);
 
@@ -56,17 +52,11 @@ APropBomb::APropBomb()
     , m_iUnk250(-1)
     , m_iUnk254(0)
 {
-    const TFLOAT fZero = s_fBombZero;
-    const TFLOAT fOne = s_fBombOne;
-    const TFLOAT fGlow = s_fBombGlow;
-    TVector4 *pVec = &m_vUnk280;
     m_iUnk278 = 0;
-    m_fUnk274 = fOne;
-    m_fUnk270 = fZero;
-    pVec->x = fGlow;
-    pVec->z = fGlow;
-    pVec->y = fGlow;
-    Unk7F082B04(*pVec);
+    m_fUnk270 = 0.0f;
+    m_fUnk274 = 1.0f;
+    m_vUnk280.Set(0.2f, 0.2f, 0.2f, 1.0f);
+    Unk7F082B04(m_vUnk280);
     Unk7F126BB4(g_strUnk80196BE4);
     Unk7F126998();
 
@@ -79,6 +69,7 @@ APropBomb::APropBomb()
     m_oRef264->Unk7F05BBDC(TMatrix44::IDENTITY);
     m_oRef264->Unk7F05C010(0);
     m_oRef264->Unk7F05C808();
+    m_oRef264->m_uiUnk14 |= 0x10;
     m_aRefs268[0] = lbl_801958A0->Unk7F05F25C(TString8("fx_bubblebombwave", 0));
     m_aRefs268[0]->Unk7F05BBDC(TMatrix44::IDENTITY);
     m_aRefs268[0]->Unk7F05C010(0);
@@ -92,27 +83,30 @@ APropBomb::APropBomb()
 
 APropBomb::~APropBomb()
 {
-    AModelInstance *pModel;
     if (m_pAnimD0) {
         TUnk80195678::ms_pSingleton->Unk7F0218E8(m_pAnimD0);
         m_pAnimD0 = TNULL;
     }
-    pModel = m_oRef260;
-    m_oRef260 = TNULL;
-    if (pModel)
+    if (m_oRef260) {
+        AModelInstance *pModel = m_oRef260.Get();
+        m_oRef260 = TNULL;
         lbl_801958A0->Unk7F05F410(pModel);
-    pModel = m_oRef264;
-    m_oRef264 = TNULL;
-    if (pModel)
+    }
+    if (m_oRef264) {
+        AModelInstance *pModel = m_oRef264.Get();
+        m_oRef264 = TNULL;
         lbl_801958A0->Unk7F05F410(pModel);
-    pModel = m_aRefs268[0];
-    m_aRefs268[0] = TNULL;
-    if (pModel)
+    }
+    if (m_aRefs268[0]) {
+        AModelInstance *pModel = m_aRefs268[0].Get();
+        m_aRefs268[0] = TNULL;
         lbl_801958A0->Unk7F05F410(pModel);
-    pModel = m_aRefs268[1];
-    m_aRefs268[1] = TNULL;
-    if (pModel)
+    }
+    if (m_aRefs268[1]) {
+        AModelInstance *pModel = m_aRefs268[1].Get();
+        m_aRefs268[1] = TNULL;
         lbl_801958A0->Unk7F05F410(pModel);
+    }
 }
 
 void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
