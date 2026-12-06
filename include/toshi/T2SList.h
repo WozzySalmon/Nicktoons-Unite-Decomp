@@ -76,7 +76,11 @@ public:
 
     // Unlinks the node at a_oIt (AAINetwork). It hides the base's
     // Erase(Node *, Node *): call that one as T2GenericSList::Erase.
-    T2GenericSList::Node *Erase(Iterator a_oIt) { return T2GenericSList::Erase(a_oIt.m_pNode, a_oIt.m_pNode->Next()); }
+    T2GenericSList::Node *Erase(Iterator a_oIt)
+    {
+        T *pNext = static_cast<T *>(static_cast<T *>(a_oIt)->Next());
+        return T2GenericSList::Erase(a_oIt.m_pNode, pNext);
+    }
 };
 
 #endif

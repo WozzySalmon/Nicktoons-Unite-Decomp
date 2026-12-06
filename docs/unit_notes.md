@@ -15900,3 +15900,22 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     Unk7F100E68: the hoisted 0 and 1 stack arguments swap). The permuter
     can't parse this unit. Unk7F100E68 counts mini fleabots with the
     behaviour's slot 67 (AFleabotBossBehaviour::Unk67).
+- `game/ANTEntityManager.cpp` (30/37 VERIFIED):
+  - The id tree is a map: its value is a key/value pair (entity id,
+    TUnk7F0805A8Data {count, total}), as in Toshi's T2Map.
+    Unk7F081C00/Unk7F081C38 are Begin()/End() out of line, and
+    Unk7F081D34/Unk7F081E4C are Insert(value)/Insert(key, data). All four
+    return an Iterator through the hidden return pointer (renamed in
+    symbols.txt from the old `Node **` out-parameter forms). Declaring them
+    that way fixes the callers' stack layout (Unk7F08186C).
+  - Unk7F08186C inlines a Find that returns `End()` when the id is missing
+    (ours had used a null pointer, so a new id counted as found). Data is
+    read through a `GetSecond()` accessor returning a reference: the count
+    folds into `lwz 0x14(rN)`, the total keeps `addi 0x14` + `lwz 4`.
+  - Unk7F0809E4 calls slot 11 (Unk7F082B5C, the update), not slot 23. It
+    tests `it != Iterator(m_oEntities.End())`: comparing with a temporary
+    Iterator keeps `this + 8` computed on every pass, as in the original.
+  - Unk7F080878 uses `T2SList::Erase(Iterator)`, now written through the
+    item type (`static_cast<T *>(a_oIt)->Next()` converted back), which
+    gives the original's null-checked conversions; AAINetwork is unchanged.
+  - Unk7F081990 walks the tree with an Iterator and `++it`.

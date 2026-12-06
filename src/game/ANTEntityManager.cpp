@@ -90,8 +90,7 @@ void ANTEntityManager::Unk7F080878(ANTWorldEntity *a_pEntity)
     for (; it != end; it++) {
         if (it == a_pEntity) {
             a_pEntity->m_ucUnkB8 &= ~0x20;
-            T2SList<ANTWorldEntity>::Iterator itNext(static_cast<T2SList<ANTWorldEntity>::Node *>(it.m_pNode->Next()));
-            m_oEntities.T2GenericSList::Erase(it.m_pNode, ((ANTWorldEntity *)itNext)->GetEntityNode());
+            m_oEntities.Erase(it);
             return;
         }
     }
@@ -113,17 +112,20 @@ void ANTEntityManager::Unk7F0809E4(TFLOAT a_fDeltaTime)
     AEntityHash *pSearch = AEntityHash::ms_pSingleton;
     TFLOAT fZero = 0.0f;
     T2SList<ANTWorldEntity>::Iterator it = m_oEntities.Begin();
-    T2SList<ANTWorldEntity>::Iterator end = m_oEntities.End();
-    for (; it != end;) {
+    while (it != T2SList<ANTWorldEntity>::Iterator(m_oEntities.End())) {
         ANTWorldEntity *pEntity = it;
         it++;
-        if ((pEntity->m_ucUnkB8 & 4) && ((pEntity->m_ucUnkB8 & 0x40) || pEntity->m_iUnkCC != 2)) {
-            TVector4 vOldPosition = pEntity->m_vTranslation;
-            pEntity->Unk7F084620(a_fDeltaTime);
-            TFLOAT fX = pEntity->m_vTranslation.x - vOldPosition.x;
-            TFLOAT fZ = pEntity->m_vTranslation.z - vOldPosition.z;
-            if ((pEntity->m_ucUnkB8 & 4) && !(fX * fX + fZ * fZ <= fZero))
-                pSearch->Unk7F075594(pEntity, 0);
+        if ((pEntity->m_ucUnkB8 & 4) && (pEntity->TestUnkB8(0x40) || pEntity->m_iUnkCC != 2)) {
+            const TVector4 &rPosition = pEntity->m_vTranslation;
+            TVector4 vOldPosition;
+            vOldPosition = rPosition;
+            pEntity->Unk7F082B5C(a_fDeltaTime);
+            if (pEntity->m_ucUnkB8 & 4) {
+                TFLOAT fX = rPosition.x - vOldPosition.x;
+                TFLOAT fZ = rPosition.z - vOldPosition.z;
+                if (!(fX * fX + fZ * fZ <= fZero))
+                    pSearch->Unk7F075594(pEntity, 0);
+            }
         }
     }
 }
@@ -301,46 +303,30 @@ ANTWorldEntity *ANTEntityManager::Unk7F081798(const TString8 &a_rName)
 
 void ANTEntityManager::Unk7F08186C(TINT a_iKey, TINT a_iCount, TBOOL a_bAdd)
 {
-    TINT iKey = a_iKey;
-    TUnk7F0805A8Tree::Node *pFound = TNULL;
-    TUnk7F0805A8Tree::Node *pNode = (TUnk7F0805A8Tree::Node *)m_oTree.m_oRoot.m_pLeft;
-    while (pNode != &T2GenericRedBlackTree::ms_oNil) {
-        TINT iCmp = pNode->m_Value.m_iKey - iKey;
-        if (iCmp == 0) {
-            pFound = pNode;
-            break;
-        }
-        pNode = (TUnk7F0805A8Tree::Node *)(iCmp > 0 ? pNode->m_pLeft : pNode->m_pRight);
-    }
-    TUnk7F0805A8Tree::Node *pEnd;
-    m_oTree.Unk7F081C38(&pEnd, &m_oTree);
-    if (pFound != pEnd) {
+    TUnk7F0805A8Tree::Iterator it;
+    it = m_oTree.Find(a_iKey);
+    if (it != m_oTree.Unk7F081C38()) {
         if (a_bAdd)
-            pFound->m_Value.m_iCount += a_iCount;
-        else if (pFound->m_Value.m_iCount < a_iCount)
-            pFound->m_Value.m_iCount = a_iCount;
-        pFound->m_Value.m_iTotal += a_iCount;
+            it->GetSecond().m_iCount += a_iCount;
+        else if (it->GetSecond().m_iCount < a_iCount)
+            it->GetSecond().m_iCount = a_iCount;
+        it->GetSecond().m_iTotal += a_iCount;
     } else {
-        TUnk7F0805A8Tree::Node *pInsert;
-        TUnk7F0805A8Value value;
-        value.m_iKey = iKey;
-        value.m_iCount = a_iCount;
-        value.m_iTotal = a_iCount;
-        TUnk7F0805A8Tree::Unk7F081E4C(&pInsert, &m_oTree, &iKey, value);
+        TUnk7F0805A8Data data(a_iCount, a_iCount);
+        m_oTree.Unk7F081E4C(a_iKey, data);
     }
 }
 
 void ANTEntityManager::Unk7F081990()
 {
-    TUnk7F0805A8Tree::Node *pNode;
-    TUnk7F0805A8Tree::Node *pEnd;
-    m_oTree.Unk7F081C38(&pEnd, &m_oTree);
+    TUnk7F0805A8Tree::Iterator it;
+    TUnk7F0805A8Tree::Iterator end = m_oTree.Unk7F081C38();
     TUnk80195AE0 *pUnk = TUnk80195AE0::ms_pSingleton;
-    TUnk7F0805A8Tree::Unk7F081C00(&pNode, &m_oTree);
-    while (pNode != pEnd) {
-        Unk7F0C8A98(pNode->m_Value.m_iKey);
-        pUnk->Unk7F0C404C(pNode->m_Value.m_iKey, pNode->m_Value.m_iCount);
-        pNode = (TUnk7F0805A8Tree::Node *)T2GenericRedBlackTree::GetSuccessorOf(pNode);
+    it = m_oTree.Unk7F081C00();
+    while (it != end) {
+        Unk7F0C8A98(it->m_iKey);
+        pUnk->Unk7F0C404C(it->m_iKey, it->m_oData.m_iCount);
+        ++it;
     }
     m_oTree.Unk7F081CE0();
 }
@@ -371,16 +357,14 @@ TUnk7F0805A8Tree::TUnk7F0805A8Tree(T2Allocator *a_pAllocator)
     : T2RedBlackTree<TUnk7F0805A8Value, TUnk7F0805A8Comparator>(a_pAllocator) {}
 TUnk7F0805A8Tree::~TUnk7F0805A8Tree() {}
 
-TUnk7F0805A8Tree::Node **TUnk7F0805A8Tree::Unk7F081C00(Node **a_pOut, T2GenericRedBlackTree *a_pTree)
+TUnk7F0805A8Tree::Iterator TUnk7F0805A8Tree::Unk7F081C00()
 {
-    *a_pOut = (Node *)a_pTree->GetFirstNode();
-    return a_pOut;
+    return Iterator(static_cast<Node *>(GetFirstNode()));
 }
 
-TUnk7F0805A8Tree::Node **TUnk7F0805A8Tree::Unk7F081C38(Node **a_pOut, T2GenericRedBlackTree *a_pTree)
+TUnk7F0805A8Tree::Iterator TUnk7F0805A8Tree::Unk7F081C38()
 {
-    *a_pOut = (Node *)&a_pTree->m_oRoot;
-    return a_pOut;
+    return Iterator(static_cast<Node *>(&m_oRoot));
 }
 
 TUnk7F0805A8Tree::Node *TUnk7F0805A8Tree::Unk7F081C44(Node **a_pFrom, Node **a_pTo)
@@ -400,52 +384,41 @@ TUnk7F0805A8Tree::Node *TUnk7F0805A8Tree::Unk7F081C44(Node **a_pFrom, Node **a_p
 
 void TUnk7F0805A8Tree::Unk7F081CE0()
 {
-    Node *pBegin;
-    Node *pEnd;
-    Unk7F081C00(&pBegin, this);
-    Unk7F081C38(&pEnd, this);
-    Unk7F081C44(&pBegin, &pEnd);
+    Iterator itBegin = Unk7F081C00();
+    Iterator itEnd = Unk7F081C38();
+    Unk7F081C44((Node **)&itBegin, (Node **)&itEnd);
 }
 
-TUnk7F0805A8Tree::Node **TUnk7F0805A8Tree::Unk7F081D34(Node **a_pOut, T2GenericRedBlackTree *a_pTree,
-                                                           const TUnk7F0805A8Value &a_rValue)
+TUnk7F0805A8Tree::Iterator TUnk7F0805A8Tree::Unk7F081D34(const TUnk7F0805A8Value &a_rValue)
 {
     TUnk7F0805A8Value value = a_rValue;
-    TUnk7F0805A8Tree *pTree = (TUnk7F0805A8Tree *)a_pTree;
-    Node *pNode = (Node *)pTree->m_pAllocator->Malloc(sizeof(Node));
+    Node *pNode = (Node *)m_pAllocator->Malloc(sizeof(Node));
     if (pNode) {
         new (pNode) T2GenericRedBlackTreeNode();
         pNode->m_Value.m_iKey = value.m_iKey;
-        pNode->m_Value.m_iCount = value.m_iCount;
-        pNode->m_Value.m_iTotal = value.m_iTotal;
+        pNode->m_Value.m_oData = value.m_oData;
     }
     pNode->m_pRight = &ms_oNil;
     pNode->m_pLeft = &ms_oNil;
-    Node *pInsertTo = (Node *)&pTree->m_oRoot;
-    Node *pCurrent = (Node *)pTree->m_oRoot.m_pLeft;
+    Node *pInsertTo = (Node *)&m_oRoot;
+    Node *pCurrent = (Node *)m_oRoot.m_pLeft;
     while (pCurrent != &ms_oNil) {
         pInsertTo = pCurrent;
         pCurrent = (Node *)(pCurrent->m_Value.m_iKey - a_rValue.m_iKey > 0 ? pCurrent->m_pLeft : pCurrent->m_pRight);
     }
     pNode->m_pParent = pInsertTo;
-    if (pInsertTo == (Node *)&pTree->m_oRoot || pInsertTo->m_Value.m_iKey - a_rValue.m_iKey > 0)
+    if (pInsertTo == (Node *)&m_oRoot || pInsertTo->m_Value.m_iKey - a_rValue.m_iKey > 0)
         pInsertTo->m_pLeft = pNode;
     else
         pInsertTo->m_pRight = pNode;
-    a_pTree->Insert(pNode);
-    *a_pOut = pNode;
-    return a_pOut;
+    T2GenericRedBlackTree::Insert(pNode);
+    return Iterator(pNode);
 }
 
-TUnk7F0805A8Tree::Node **TUnk7F0805A8Tree::Unk7F081E4C(Node **a_pOut, T2GenericRedBlackTree *a_pTree,
-                                                           TINT *a_pKey, const TUnk7F0805A8Value &a_rValue)
+TUnk7F0805A8Tree::Iterator TUnk7F0805A8Tree::Unk7F081E4C(const TINT &a_rKey, const TUnk7F0805A8Data &a_rData)
 {
-    TUnk7F0805A8Value value;
-    value.m_iKey = *a_pKey;
-    value.m_iCount = a_rValue.m_iCount;
-    value.m_iTotal = a_rValue.m_iTotal;
-    Unk7F081D34(a_pOut, a_pTree, value);
-    return a_pOut;
+    TUnk7F0805A8Value value(a_rKey, a_rData);
+    return Unk7F081D34(value);
 }
 
 // end of unit

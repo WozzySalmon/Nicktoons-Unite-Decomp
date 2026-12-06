@@ -36,11 +36,25 @@ struct TUnk7F0805A8Table {
     TINT m_iNumEntries;            // 0x04
 };
 
-// The manager's red-black-tree value: an entity id, its count and a total.
-struct TUnk7F0805A8Value {
-    TINT m_iKey;
+// The data the manager keeps per entity id: a count and a total.
+struct TUnk7F0805A8Data {
+    TUnk7F0805A8Data() {}
+    TUnk7F0805A8Data(TINT a_iCount, TINT a_iTotal) : m_iCount(a_iCount), m_iTotal(a_iTotal) {}
+
     TINT m_iCount;
     TINT m_iTotal;
+};
+
+// The manager's red-black-tree value: a key/value pair (entity id, data),
+// as in Toshi's T2Map. Unk7F081E4C builds one from the key and the data.
+struct TUnk7F0805A8Value {
+    TUnk7F0805A8Value() {}
+    TUnk7F0805A8Value(const TINT &a_rKey, const TUnk7F0805A8Data &a_rData) : m_iKey(a_rKey), m_oData(a_rData) {}
+
+    TUnk7F0805A8Data &GetSecond() { return m_oData; }
+
+    TINT m_iKey;
+    TUnk7F0805A8Data m_oData;
 };
 
 struct TUnk7F0805A8Comparator {
@@ -58,11 +72,30 @@ public:
     ~TUnk7F0805A8Tree();
 
     void Unk7F081CE0();
-    static Node **Unk7F081C00(Node **a_pOut, T2GenericRedBlackTree *a_pTree);
-    static Node **Unk7F081C38(Node **a_pOut, T2GenericRedBlackTree *a_pTree);
+    // Begin() and End() out of line: the Iterator comes back through the
+    // hidden return pointer (r3), with the tree in r4.
+    Iterator Unk7F081C00();
+    Iterator Unk7F081C38();
     Node *Unk7F081C44(Node **a_pFrom, Node **a_pTo);
-    static Node **Unk7F081D34(Node **a_pOut, T2GenericRedBlackTree *a_pTree, const TUnk7F0805A8Value &a_rValue);
-    static Node **Unk7F081E4C(Node **a_pOut, T2GenericRedBlackTree *a_pTree, TINT *a_pKey, const TUnk7F0805A8Value &a_rValue);
+    // Insert(value) and the map-style Insert(key, data): the new node's
+    // Iterator comes back through the hidden return pointer.
+    Iterator Unk7F081D34(const TUnk7F0805A8Value &a_rValue);
+    Iterator Unk7F081E4C(const TINT &a_rKey, const TUnk7F0805A8Data &a_rData);
+
+    // Inline: End() if no node has the key.
+    Iterator Find(const TINT &a_rKey)
+    {
+        Node *pNode = static_cast<Node *>(m_oRoot.m_pLeft);
+        while (pNode != &ms_oNil) {
+            TINT iCmp = pNode->m_Value.m_iKey - a_rKey;
+            if (iCmp == 0) {
+                Iterator it(pNode);
+                return it;
+            }
+            pNode = static_cast<Node *>(iCmp > 0 ? pNode->m_pLeft : pNode->m_pRight);
+        }
+        return End();
+    }
 };
 
 // Owns the world entities loaded from a level's TRB and indexes their ids.

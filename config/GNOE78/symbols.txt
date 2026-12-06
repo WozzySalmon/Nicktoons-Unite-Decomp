@@ -3452,12 +3452,12 @@ __t14T2RedBlackTree2Z17TUnk7F0805A8ValueZ22TUnk7F0805A8ComparatorP11T2Allocator 
 _._t14T2RedBlackTree2Z17TUnk7F0805A8ValueZ22TUnk7F0805A8Comparator = .vmtext:0x7F081B90; // type:function size:0x20
 __16TUnk7F0805A8TreeP11T2Allocator = .vmtext:0x7F081BB0; // type:function size:0x30
 _._16TUnk7F0805A8Tree = .vmtext:0x7F081BE0; // type:function size:0x20
-Unk7F081C00__16TUnk7F0805A8TreePPt18T2RedBlackTreeNode1Z17TUnk7F0805A8ValueP21T2GenericRedBlackTree = .vmtext:0x7F081C00; // type:function size:0x38
-Unk7F081C38__16TUnk7F0805A8TreePPt18T2RedBlackTreeNode1Z17TUnk7F0805A8ValueP21T2GenericRedBlackTree = .vmtext:0x7F081C38; // type:function size:0xC
+Unk7F081C00__16TUnk7F0805A8Tree = .vmtext:0x7F081C00; // type:function size:0x38
+Unk7F081C38__16TUnk7F0805A8Tree = .vmtext:0x7F081C38; // type:function size:0xC
 Unk7F081C44__16TUnk7F0805A8TreePPt18T2RedBlackTreeNode1Z17TUnk7F0805A8ValueT1 = .vmtext:0x7F081C44; // type:function size:0x9C
 Unk7F081CE0__16TUnk7F0805A8Tree = .vmtext:0x7F081CE0; // type:function size:0x54
-Unk7F081D34__16TUnk7F0805A8TreePPt18T2RedBlackTreeNode1Z17TUnk7F0805A8ValueP21T2GenericRedBlackTreeRC17TUnk7F0805A8Value = .vmtext:0x7F081D34; // type:function size:0x118
-Unk7F081E4C__16TUnk7F0805A8TreePPt18T2RedBlackTreeNode1Z17TUnk7F0805A8ValueP21T2GenericRedBlackTreePiRC17TUnk7F0805A8Value = .vmtext:0x7F081E4C; // type:function size:0x50
+Unk7F081D34__16TUnk7F0805A8TreeRC17TUnk7F0805A8Value = .vmtext:0x7F081D34; // type:function size:0x118
+Unk7F081E4C__16TUnk7F0805A8TreeRCiRC16TUnk7F0805A8Data = .vmtext:0x7F081E4C; // type:function size:0x50
 __static_initialization_and_destruction_0 = .vmtext:0x7F081E9C; // type:function size:0x98 scope:local
 _GLOBAL_.I.GetClass__C16ANTEntityManager = .vmtext:0x7F081F34; // type:function size:0x2C scope:local
 _GLOBAL_.D.GetClass__C16ANTEntityManager = .vmtext:0x7F081F60; // type:function size:0x2C scope:local
