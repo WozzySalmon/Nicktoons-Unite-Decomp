@@ -40,7 +40,7 @@ public:
     // are the parent's). Its unit, game/Unk7F09B16C.cpp, is still the
     // original's code; without these, a player class's vtable would hold
     // the parent's functions in these slots.
-    virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F09F7A0"); // slot 14
+    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
     virtual void Unk7F083414(void *a_pUnk, TINT a_iCount); // slot 20
     virtual TBOOL Unk7F083358(const TVector4 *a_pPlanes, TINT a_iCount); // slot 21
     virtual TVector4 *Unk7F084640(); // slot 28

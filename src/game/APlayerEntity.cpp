@@ -2184,7 +2184,7 @@ inline TBOOL TUnk7F0A7CCC::Unk1(ANTWorldEntity *a_pEntity)
 void APlayerEntity::Unk7F084118(const TVector4 &a_rcPosition)
 {
     if (m_iUnk344 == 1) {
-        TVector4 vOffset = m_vUnk370 - m_vTranslation;
+        TVector4 vOffset = m_vUnk370 - GetTranslation();
         vOffset.y += m_vUnk360.y;
         TVector4 vNew = a_rcPosition - vOffset;
         ANTWorldEntityAnimated::Unk7F084118(vNew);
