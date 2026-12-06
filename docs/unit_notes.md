@@ -15668,3 +15668,15 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   it to r30 (`mr r30, r0`); every natural spelling (test the TRef, test `.Get()`,
   copy first, inline helper, all ProDG versions) gives a direct load into r30.
   The permuter's only match is `pInstance++; pInstance--;` (a hack). Left as is.
+
+### AWeaponShrinkGun constructor, Unk7F19AF24 (and APropDoorElectric::Unk7F141C54) — matched
+- Hand-written count-down pointer loops (`for (n = 5; n != 0; n--) { p->...; p++; }`)
+  were wrong in all three: the originals are plain `for (i = 0; i < N; i++)` loops
+  over the array, which GCC turns into the count-down form itself.
+- The shrink gun's model and bone names are temporaries passed straight to the call
+  (`Unk7F05F25C(TString8("jimmy_shrinker", 0))`): the original reads the manager
+  pointer before it builds the string.
+- Unk7F19AF24 ends with `Unk7F18B524(TTRUE, TTRUE)` (vtable offset 0x60), not
+  `Unk7F18B490(1)` (0x58): the old source called the wrong virtual.
+- Unk7F19AFD8 is 1 instruction off: the original keeps `&oAverage` in r28 for the
+  `Divide` call; every spelling tried recomputes it with `addi r3, r1, 8`.

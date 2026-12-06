@@ -13,27 +13,18 @@ AWeaponShrinkGun::AWeaponShrinkGun()
 {
     m_iUnk2E4 = -1;
 
-    ANTWorldEntity **ppTargets = m_aUnk2E8;
-    TUnk7F1DDAA8 *pEffect = m_aUnk10;
-    for (TINT j = 5; j != 0; j--) {
+    for (TINT i = 0; i < 5; i++) {
         TString8 oRay("fx_shrinkray", 0);
         TString8 oAdd("fx_shrinkrayadd", 0);
-        pEffect->Unk7F1DDB58(oRay, oAdd, lbl_8019711C, 1.0f, 2.5f, 0.5f);
-        pEffect++;
+        m_aUnk10[i].Unk7F1DDB58(oRay, oAdd, lbl_8019711C, 1.0f, 2.5f, 0.5f);
     }
 
-    {
-        TString8 oModelName("jimmy_shrinker", 0);
-        m_pUnk04 = lbl_801958A0->Unk7F05F25C(oModelName);
-    }
+    m_pUnk04 = lbl_801958A0->Unk7F05F25C(TString8("jimmy_shrinker", 0));
     m_pUnk04->Unk7F05C010(0);
     m_pUnk04->Unk7F05D0AC();
-    {
-        TString8 oBoneName("nozzle", 0);
-        m_iUnk2E0 = m_pUnk04->Unk7F05C1C0(oBoneName);
-    }
-    for (TINT k = 4; k >= 0; k--)
-        ppTargets[k] = TNULL;
+    m_iUnk2E0 = m_pUnk04->Unk7F05C1C0(TString8("nozzle", 0));
+    for (TINT k = 0; k < 5; k++)
+        m_aUnk2E8[k] = TNULL;
 }
 
 AWeaponShrinkGun::~AWeaponShrinkGun()
@@ -160,22 +151,18 @@ void AWeaponShrinkGun::Unk7F19AF24()
     TUnk8019599CEntry *pArg08 = (TUnk8019599CEntry *)TUnk8019599C::ms_pSingleton->m_pUnk08;
     TUnk80195D50::ms_pSingleton->Unk7F1E0B30(pEntity, iValue, &(static_cast<ANTCharEntity *>(m_pEntity))->m_vTranslation,
                 0, pArg08->m_fUnk90, 16.0f, -90.0f, 0.35f);
-    Unk7F18B490(1);
+    Unk7F18B524(TTRUE, TTRUE);
 }
 
 void AWeaponShrinkGun::Unk7F19AFD8(TVector4 &a_rVec)
 {
-    TUnk7F1DDAA8 *pEffects = m_aUnk10;
-    TVector4 oAverage = pEffects[0].m_pTarget->m_vTranslation;
+    TVector4 oAverage = m_aUnk10[0].m_pTarget->m_vTranslation;
     TINT iCount = 1;
-    TUnk7F1DDAA8 *pEffect = &pEffects[1];
-    for (TINT i = 4; i != 0; i--) {
-        TBOOL bActive = pEffect->m_iUnk6C != 0;
-        if (bActive) {
-            oAverage.Add(pEffect->m_pTarget->m_vTranslation);
+    for (TINT i = 1; i < 5; i++) {
+        if (m_aUnk10[i].IsAiming()) {
+            oAverage.Add(m_aUnk10[i].m_pTarget->m_vTranslation);
             iCount++;
         }
-        pEffect++;
     }
     oAverage.Divide(iCount);
     TVector4 oDelta = oAverage - (static_cast<ANTCharEntity *>(m_pEntity))->m_vTranslation;
@@ -186,12 +173,9 @@ void AWeaponShrinkGun::Unk7F19AFD8(TVector4 &a_rVec)
 
 void AWeaponShrinkGun::Unk7F19B168()
 {
-    TUnk7F1DDAA8 *pEffect = m_aUnk10;
-    for (TINT i = 5; i != 0; i--) {
-        TUnk7F1DDAA8 *pCur = &pEffect[5 - i];
-        TBOOL bActive = pCur->m_iUnk6C != 0;
-        if (bActive)
-            pCur->Unk7F1DE964();
+    for (TINT i = 0; i < 5; i++) {
+        if (m_aUnk10[i].IsAiming())
+            m_aUnk10[i].Unk7F1DE964();
     }
 }
 

@@ -139,14 +139,11 @@ void APropDoorElectric::Unk7F141C54()
         delete m_pUnk20;
     m_pUnk20 = TNULL;
 
-    TUnk7F1415D0 *pUnk = m_aUnk110;
-    for (TINT iUnk = 3; iUnk != 0; iUnk--) {
-        pUnk->Unk7F141A3C();
-        const TVector4 &rZero = TVector4::VEC_ZERO;
-        TVector4 v = rZero;
-        pUnk->Unk7F141918(v);
+    for (TINT i = 0; i < 3; i++) {
+        m_aUnk110[i].Unk7F141A3C();
+        TVector4 v = TVector4::VEC_ZERO;
+        m_aUnk110[i].Unk7F141918(v);
         ASoundManager::ms_pSingleton->Unk7F03CE84(0xA9, v.AsVector3(), s_fNegOne);
-        pUnk++;
     }
 }
 
