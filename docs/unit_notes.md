@@ -16181,3 +16181,9 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 
 - `Unk7F1B9520` takes (target position, output) in that order: the original writes the vector passed in r5, and slot 24 passes the target's translation in r4. The source had them swapped. The symbol is renamed to `Unk7F1B9520__12AAIBehaviourRC8TVector4R8TVector4ff`.
 - Slot 24 (`Unk7F1B97F0`) returns a `TBOOL`. It picks a spot at `max(size.x, size.z) * 1.05` from the target on the owner's side, lowered by the owner's slot 36 (not slot 50). It returns TTRUE when `fn_7F1B6FD8` accepts the spot; otherwise it tries once more at that angle plus `GetFloatMinMax(-60, 60)` (wrapped into 0..360). The old code used the size's z only, slot 50, and returned nothing. It is still off by register choice: the original keeps a second copy of the target-position pointer for the second call.
+
+### APlayerSchedule (partial)
+
+- `InitialiseClass` verifies. The see-saw table's last task is {4, 0.0} (the old code had 8.0). The one-task shield and chained-struggle tables are external objects in `.sdata2` (`s_aAPlayerScheduleChainedStruggleTasks` at 0x80197D4C, `s_aAPlayerScheduleShieldTasks` at 0x80197D54). They are declared without a size before `InitialiseClass` and defined after `GetClass`, so the code reaches them with `lis`/`addi` and `GetClass` stays the first global (it names `_GLOBAL_.I/.D`). `lbl_801279D8` is `g_oAPlayerScheduleDefinitions`.
+- `Unk7F1C0C58` is a switch whose 0x12/0x13 cases are empty. The 0x14/0x15 body comes first in the source, then 6, then 0x17.
+- `Unk7F0B4634` wraps its body in `if (Unk7F1C168C(0x71)) { ... return bResult; } return 0;`. `Unk7F0B2C40` builds its result in a local that starts at 0.

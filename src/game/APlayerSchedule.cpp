@@ -25,8 +25,11 @@ extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 extern const TINT s_aAPlayerScheduleInterruptIds[6];
 extern TUnk7F1C27E4Table<6> g_oAPlayerScheduleDefinitions;
 
-static const TUnk7F1C2378Pair s_aAPlayerScheduleShieldTasks[1] = {{0x17, 1.0f}};
-static const TUnk7F1C2378Pair s_aAPlayerScheduleChainedStruggleTasks[1] = {{0x15, 1.5f}};
+// The two one-task tables are declared without a size here and defined
+// below: the original reaches them with lis/addi although they sit in
+// .sdata2.
+extern const TUnk7F1C2378Pair s_aAPlayerScheduleShieldTasks[];
+extern const TUnk7F1C2378Pair s_aAPlayerScheduleChainedStruggleTasks[];
 static const TINT s_aAPlayerScheduleEndInterrupts[1] = {0x74};
 static const TINT s_aAPlayerScheduleAttackInterrupts[1] = {2};
 static const TINT s_aAPlayerScheduleDeathInterrupts[1] = {0x71};
@@ -35,7 +38,7 @@ static const TUnk7F1C2378Pair s_aAPlayerScheduleAttackTasks[6] = {
     {0x13, 0.1f}, {0x14, 0.1f}, {0x0F, 0.1f},
 };
 static const TUnk7F1C2378Pair s_aAPlayerScheduleSeeSawTasks[4] = {
-    {4, 0.0f}, {0xBD, 10.0f}, {0xBC, 0.0f}, {4, 8.0f},
+    {4, 0.0f}, {0xBD, 10.0f}, {0xBC, 0.0f}, {4, 0.0f},
 };
 static const TUnk7F1C2378Pair s_aAPlayerScheduleBoulderTasks[2] = {
     {0x16, 0.0f}, {4, 0.0f},
@@ -45,6 +48,9 @@ static const TUnk7F1C2378Pair s_aAPlayerSchedulePlayerDeathTasks[2] = {
 };
 
 TClass *APlayerSchedule::GetClass() const { return &ms_oClass; }
+
+const TUnk7F1C2378Pair s_aAPlayerScheduleChainedStruggleTasks[1] = {{0x15, 1.5f}};
+const TUnk7F1C2378Pair s_aAPlayerScheduleShieldTasks[1] = {{0x17, 1.0f}};
 TObject *APlayerSchedule::CreateTObject() { return new APlayerSchedule(); }
 TObject *APlayerSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) APlayerSchedule(); }
 
@@ -93,17 +99,20 @@ void APlayerSchedule::Unk7F1C0B78(TINT a_iUnk)
 
 void APlayerSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
 {
-    if (a_iUnk <= 0x13) {
-        if (a_iUnk < 0x12) {
-            if (a_iUnk == 6)
-                (static_cast<ANTCharEntity *>(m_pUnk0C))->m_fUnk160 = 0.0f;
-        }
-    } else {
-        if (a_iUnk > 0x15) {
-            if (a_iUnk == 0x17)
-                (static_cast<APlayerEntity *>(m_pUnk0C))->Unk7F09D14C(1, 0);
-        } else
-            (static_cast<ANTWorldEntity *>(m_pUnk0C))->Unk7F084810(2, -1.0f);
+    switch (a_iUnk) {
+    case 0x12:
+    case 0x13:
+        break;
+    case 0x14:
+    case 0x15:
+        (static_cast<ANTWorldEntity *>(m_pUnk0C))->Unk7F084810(2, -1.0f);
+        break;
+    case 6:
+        (static_cast<ANTCharEntity *>(m_pUnk0C))->m_fUnk160 = 0.0f;
+        break;
+    case 0x17:
+        (static_cast<APlayerEntity *>(m_pUnk0C))->Unk7F09D14C(1, 0);
+        break;
     }
     AAISchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
 }
@@ -128,9 +137,10 @@ TBOOL APlayerSchedule::Unk7F0B2C40()
     TFLOAT fDist = TVector4::Distance((static_cast<ANTWorldEntity *>(m_pUnk0C))->m_vTranslation, vec);
     TFLOAT f1, f2;
     (static_cast<AAIBehaviour *>(m_pUnk20))->Unk7F1B7F64(&f1, &f2);
-    if (fDist + 1.44f < f1 * f1)
-        return 0;
-    return fDist - 1.44f <= f2 * f2;
+    TBOOL bResult = 0;
+    if (!(fDist + 1.44f < f1 * f1))
+        bResult = fDist - 1.44f <= f2 * f2;
+    return bResult;
 }
 
 TBOOL APlayerSchedule::Unk7F0B3E24(const TVector4 &a_rDirection, TFLOAT *a_pfRadius,
@@ -433,15 +443,14 @@ TBOOL APlayerSchedule::Unk7F0B4350(TVector4 *a_pOut, ANTWorldEntity **a_ppTarget
 
 TBOOL APlayerSchedule::Unk7F0B4634(AAINode *a_pUnk)
 {
-    const TINT iSchedule = 0x71;
-    TBOOL bResult = 0;
-    if (Unk7F1C168C(0x71) == 0)
-        return 0;
-    m_pUnk40 = TNULL;
-    if ((static_cast<AAINavigator *>(m_pUnk24))->BuildPathLocal(a_pUnk, TNULL, 0.01f, TNULL) == 0) {
-        bResult = Unk7F1C1548(iSchedule);
-        if (bResult != 0)
-            m_pUnk40 = a_pUnk;
+    if (Unk7F1C168C(0x71)) {
+        TBOOL bResult = 0;
+        m_pUnk40 = TNULL;
+        if ((static_cast<AAINavigator *>(m_pUnk24))->BuildPathLocal(a_pUnk, TNULL, 0.01f, TNULL) == 0) {
+            bResult = Unk7F1C1548(0x71);
+            if (bResult != 0)
+                m_pUnk40 = a_pUnk;
+        }
         return bResult;
     }
     return 0;
