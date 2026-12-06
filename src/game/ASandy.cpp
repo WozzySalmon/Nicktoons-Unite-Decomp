@@ -233,21 +233,23 @@ void ASandy::Unk7F07C86C(TFLOAT a_fDeltaTime)
 {
     if (Unk7F084624() == 0x6C ||
         (Unk7F084624() == 2 && ASSeqController::ms_pSingleton->Unk7F23AC40() == 0)) {
-        if (!(m_fUnk304 <= 0.0f) && Unk7F0846AC() != 0 &&
+        if (!(m_fUnk304 >= 0.0f) && Unk7F0A946C() != 0 &&
             static_cast<ASandyBehaviourEscort *>(static_cast<AAIBehaviour *>(m_oComponents.m_pBehaviour))->Unk7F0B5594() == 0 &&
             m_iUnk308 == 0) {
-            if (m_pAnimD0->Unk7F020E64(s_strEscortIdleLp.m_oString) == 0) {
-                m_pAnimD0->PlayAnimation(s_strEscortIdleLp.m_oString);
+            if (m_pAnimD0->Unk7F020E64(s_strFollowMe.m_oString) == 0) {
+                m_pAnimD0->PlayAnimation(s_strFollowMe.m_oString);
+                TVector4 vDiff;
                 TVector4 vec;
                 TUnk80195D14::Unk7F1C7134(vec, TUnk80195D14::ms_pSingleton);
-                TVector4 vDiff = vec - m_vTranslation;
+                vDiff = vec;
+                vDiff -= m_vTranslation;
                 vDiff.NormaliseXZ();
                 m_oComponents.m_pMotor->Unk25(vDiff);
-                Unk7F076878();
+                Unk149();
             }
-        } else if (m_pAnimD0->Unk7F020E64(s_strFollowMe.m_oString) == 0 &&
-                   m_pAnimD0->Unk7F020E64(s_strEscortIdleLp.m_oString) == 0) {
-            m_pAnimD0->PlayAnimation(s_strFollowMe.m_oString);
+        } else if (m_pAnimD0->Unk7F020E64(s_strEscortIdleLp.m_oString) == 0 &&
+                   m_pAnimD0->Unk7F020E64(s_strFollowMe.m_oString) == 0) {
+            m_pAnimD0->PlayAnimation(s_strEscortIdleLp.m_oString);
         }
     } else {
         ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
