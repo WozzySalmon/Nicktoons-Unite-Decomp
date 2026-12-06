@@ -8,8 +8,6 @@
 #include "game/AProjectileCrockerSpawnGrunt.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
-#include "game/TUnk7F063540.h"
-#include "game/TUnk7F1708AC.h"
 #include "game/TUnk801958E8.h"
 #include "game/TUnk80195AE0.h"
 #include "toshi/TQuaternion.h"
@@ -61,57 +59,52 @@ void AProjectileCrockerSpawnGrunt::Unk05(const TVector4 &a_rUnk10, const TVector
 
 void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
 {
-    AProjectileCrockerSpawnGrunt *pThis = this;
-    TVector4 vPredict;
-    TUnk7F1ACC00 *pPlanner = &pThis->m_oUnk50;
+    TUnk7F1ACC00 *pPlanner = &m_oUnk50;
     pPlanner->Unk7F1ACF14(a_fDeltaTime);
+    TVector4 vPredict;
     pPlanner->Unk7F1ACF3C(vPredict, 0.0f);
 
     if (!(pPlanner->m_fUnk30 <= pPlanner->m_fUnk34)) {
         TINT iMode = 1;
-        if (pThis->m_pUnk40 && pThis->m_pUnk40->m_iUnk410 == 0)
+        if (m_pUnk40 && m_pUnk40->m_iUnk410 == 0)
             iMode = 2;
         TUnk80195AE0::ms_pSingleton->Unk7F0C4380(iMode, vPredict, lbl_8012EEC0, 1, 1, 0, 1, 0, 1);
     } else {
-        TVector4 vDirection = vPredict - pThis->m_vUnk10;
+        TVector4 vDirection = vPredict - m_vUnk10;
         vDirection.Normalise();
-        TFLOAT fDistance = TVector4::Distance(pThis->m_vUnk10, vPredict);
+        TFLOAT fDistance = TVector4::Distance(m_vUnk10, vPredict);
 
-        TUnk7F1708AC aUnk[0x100];
-        (void)aUnk;
-        TINT iResult = 0;
-        TINT iUnk8 = -0x93;
-        TINT iUnkC = lbl_80198068;
-        TUnk7F068444 *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
-            pThis->m_vUnk10, vDirection, fDistance, (void *)&iResult,
-            pThis->m_pUnk40->m_pUnk30, TNULL, 0, iUnk8, iUnkC);
-        if (pRayHit) {
+        TUnk7F063540Hits oHits;
+        oHits.m_iCount = 0;
+        TUnk7F0649Hit *pRecord = oHits.m_aHits;
+        for (TINT i = 0x100; i != 0; i--, pRecord++) {
+            pRecord->m_iUnk0 = 0;
+            pRecord->m_iUnk4 = -1;
+            pRecord->m_iUnk8 = -1;
+            pRecord->m_fUnkC = -1.0f;
+            pRecord->m_iUnk10 = 0;
+        }
+        TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+            m_vUnk10, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk30, TNULL, 0, -0x93, lbl_80198068);
+        if (pHit) {
             TINT iMode = 1;
-            if (pThis->m_pUnk40 && pThis->m_pUnk40->m_iUnk410 == 0)
+            if (m_pUnk40 && m_pUnk40->m_iUnk410 == 0)
                 iMode = 2;
-
-            TUnk7F063540Result *pResult = (TUnk7F063540Result *)pRayHit;
-            if (!pResult->GetClass()->IsA(&ANTWorldEntity::ms_oClass))
+            if (!pHit->m_pUnk34->IsA(&ANTWorldEntity::ms_oClass))
                 TUnk80195AE0::ms_pSingleton->Unk7F0C4380(iMode, vPredict, lbl_8012EEC0, 1, 1, 0, 1, 0, 1);
-
-            TVector4 vOffset;
-            vOffset.Multiply(vDirection, fDistance);
-            TVector4 vTarget(pThis->m_vUnk10.x + vOffset.x, vPredict.y + vOffset.y,
-                             vPredict.z + vOffset.z, pThis->m_vUnk10.w);
-            (void)vTarget;
-
-            TVector4 vNeg(vDirection.x, vDirection.y, vDirection.z, vDirection.w);
-            vNeg.x = -vNeg.x;
-            vNeg.y = -vNeg.y;
-            vNeg.z = -vNeg.z;
-            (void)vNeg;
+            // The hit point and the surface normal: the original computes
+            // both and uses neither.
+            TVector4 vHitPoint = m_vUnk10 + vDirection * fDistance;
+            TVector4 vNormal = vDirection;
+            vNormal.Negate3();
         } else {
-            pThis->m_pUnk90->Unk7F05BEC0(pThis->m_vUnk10);
-            pThis->m_pUnk94->Unk7F05BEC0(pThis->m_vUnk10);
-            pThis->m_vUnk10 = vPredict;
+            m_pUnk90->Unk7F05BEC0(m_vUnk10);
+            m_pUnk94->Unk7F05BEC0(m_vUnk10);
+            m_vUnk10 = vPredict;
+            return;
         }
     }
-    pThis->Unk06();
+    Unk06();
 }
 
 void AProjectileCrockerSpawnGrunt::Unk04()

@@ -16213,3 +16213,8 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - `Unk03` verifies and the unit links from source. The model's `Unk7F05C5A0` gets the clipped fade value (`fValue`), not the frame time.
 - The growth rate decays each frame: `m_fUnk90 += m_fUnk90 * -m_fUnk94 * dt`, after the scale is written. The scale is written with `m_vUnk20.Set(s, s, s, 1.0f)`, which loads `m_fUnk8C` once.
 - The hit target is bound through a named `TObject &` first, so the cast to `ANTWorldEntity &` has no null check.
+
+### AProjectileCrockerSpawnGrunt (partial)
+
+- `Unk03` was rewritten from the original (36 instructions still differ, out of 214). The trace's hit list is a `TUnk7F063540Hits` (count at 0x40, then the 0x100 records), so `TUnk7F1708AC.h` is gone. On a hit that is not an `ANTWorldEntity`, the spawn call gets `vPredict` (as the first branch does). A miss moves the models and the projectile to `vPredict` and returns without calling `Unk06`; both other paths call `Unk06`. The hit point (`m_vUnk10 + dir * dist`) and the negated direction are computed and never used.
+- What's left: the original places the miss block after the shared `Unk06` call (the hit path falls into `Unk06`, the miss path falls into the epilogue). `Unk06()` written in both other paths gets that layout, but the first path's cross-jump then starts one instruction late (the vtable load is scheduled into the hit block). 36 differ is the best layout so far: one `Unk06()` after the `if`, with `return` in the miss branch.
