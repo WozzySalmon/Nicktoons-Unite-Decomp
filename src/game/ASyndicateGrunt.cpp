@@ -63,8 +63,6 @@
 
 extern TUINT32 lbl_801973B0 __asm__("lbl_801973B0");
 extern TVector4 lbl_80127F20 __asm__("lbl_80127F20");
-extern void *lbl_80195AEC __asm__("lbl_80195AEC");
-extern const char lbl_8005E3E8[] __asm__("lbl_8005E3E8");
 extern const TFLOAT lbl_8005EBA8 __asm__("lbl_8005EBA8");
 static const TFLOAT s_aASyndicateGrunt490[3] = { 0.0f, 0.0f, 0.0f };
 
@@ -172,63 +170,59 @@ TClass *Unk7F0C8A98(TINT a_iUnk)
 
 
 // The breakable-toy spawner at the start of the unit.
-TUnk7F0C8CD0::TUnk7F0C8CD0(ANTEntityManager *a_pManager)
+TUnk7F0C8CD0::TUnk7F0C8CD0()
 {
-    TUnk7F0C8CD0 *a_pThis = this;
-    TVector4 vColour(0.43f, 0.43f, 0.43f, 1.0f);
-    a_pThis->m_pUnk5C = (void *)lbl_8005E3E8;
-    lbl_80195AEC = a_pThis;
-    for (TINT i = 0; i < 10; ++i) {
-        const TCHAR *szName = "buildingblocks";
-        switch (i % 5) {
-        case 1: szName = "toy_ball"; break;
-        case 2: szName = "toy_yacht"; break;
-        case 3: szName = "toybucketspade"; break;
-        case 4: szName = "toyspinningtop"; break;
+    for (TINT i = 0; i < 10; i++) {
+        APropBreakable *pProp = static_cast<APropBreakable *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&APropBreakable::ms_oClass));
+        m_apProps[i] = pProp;
+
+        const TCHAR *szModel;
+        TINT iType = i % 5;
+        switch (iType) {
+        case 0: szModel = "buildingblocks"; break;
+        case 1: szModel = "toy_ball"; break;
+        case 2: szModel = "toy_yacht"; break;
+        case 3: szModel = "toybucketspade"; break;
+        case 4: szModel = "toyspinningtop"; break;
+        default: szModel = "buildingblocks"; break;
         }
-        void *pProp = a_pManager->Unk7F080774(&APropBreakable::ms_oClass);
-        a_pThis->m_apProps[i] = pProp;
+
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
-        ((APropBreakable *)pProp)->Unk92(oMatrix, vColour, (TINT)szName, 1, 0, 0);
-        ((APropBreakable *)pProp)->Unk7F08461C(0);
-        ANTWorldEntity *pPropEntity = &static_cast<ANTWorldEntity &>(*static_cast<TObject *>(pProp));
-        pPropEntity->Unk7F0823C4(TFALSE);
-        pPropEntity->m_pUnk38->m_iUnk00 = 0;
-        pPropEntity->m_pMarker = TNULL;
-        a_pThis->m_aiFlags[i] = 1;
+        TVector4 vColour(0.43f, 0.43f, 0.43f, 1.0f);
+        m_apProps[i]->Unk92(oMatrix, vColour, szModel, 1);
+        m_apProps[i]->Unk7F08461C(0);
+        m_apProps[i]->Unk7F0823C4(TFALSE);
+        m_apProps[i]->m_pUnk20->m_iUnk38 = 0;
+        m_apProps[i]->m_iUnk24 = 0;
+        m_aiFlags[i] = 1;
     }
-    a_pThis->m_iUnk58 = ARandom::ms_pSingleton->m_oRandom.GetInt(9);
+    m_iUnk58 = ARandom::ms_pSingleton->m_oRandom.GetInt(9);
 }
 
-void Unk7F0C8EFC(TUnk7F0C8CD0 *a_pThis, TINT a_iFlag)
+TUnk7F0C8CD0::~TUnk7F0C8CD0()
 {
-    a_pThis->m_pUnk5C = (void *)lbl_8005E3E8;
-    TINT iFlag = a_iFlag & 1;
-    lbl_80195AEC = TNULL;
-    if (iFlag)
-        TFree(a_pThis);
 }
 
-TINT Unk7F0C8F38(TUnk7F0C8CD0 *a_pThis)
+APropBreakable *TUnk7F0C8CD0::Unk7F0C8F38()
 {
-    if (a_pThis->m_iUnk58 > 8)
-        a_pThis->m_iUnk58 = 0;
+    if (m_iUnk58 > 8)
+        m_iUnk58 = 0;
     else
-        ++a_pThis->m_iUnk58;
-    TINT i = a_pThis->m_iUnk58;
-    if (a_pThis->m_aiFlags[i] == 1) {
-        a_pThis->m_aiFlags[i] = 0;
-        return (TINT)a_pThis->m_apProps[a_pThis->m_iUnk58];
+        ++m_iUnk58;
+    TINT i = m_iUnk58;
+    if (m_aiFlags[i] == 1) {
+        m_aiFlags[i] = 0;
+        return m_apProps[m_iUnk58];
     }
-    return 0;
+    return TNULL;
 }
 
-void Unk7F0C8F8C(TUnk7F0C8CD0 *a_pThis, void *a_pProp)
+void TUnk7F0C8CD0::Unk7F0C8F8C(APropBreakable *a_pProp)
 {
-    ((APropBreakable *)a_pProp)->Unk91();
+    a_pProp->Unk91();
     for (TINT i = 0; i < 10; ++i) {
-        if (a_pProp == a_pThis->m_apProps[i]) {
-            a_pThis->m_aiFlags[i] = 1;
+        if (a_pProp == m_apProps[i]) {
+            m_aiFlags[i] = 1;
             return;
         }
     }

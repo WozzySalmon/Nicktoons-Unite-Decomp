@@ -2,31 +2,30 @@
 #define GAME_TUNK7F0C8CD0_H
 
 #include "toshi/Defines.h"
-#include "toshi/TVector4.h"
-#include "toshi/TMatrix44.h"
+#include "toshi/TSingleton.h"
 
-class ANTEntityManager;
+class APropBreakable;
 
-// Placeholder for the breakable-toy spawner whose methods are the first
-// functions of the ASyndicateGrunt unit. Its own unit is still the original's
-// code; the names are the addresses of its functions.
-class TUnk7F0C8CD0 {
+// The breakable-toy pool whose methods are the first functions of the
+// ASyndicateGrunt unit (0x60 bytes): ten APropBreakable toys that the
+// enemies hand out and take back. A TSingleton (pointer at lbl_80195AEC);
+// the destructor is its only virtual, so GCC 2.95 puts the vtable pointer
+// after the data, at 0x5C.
+class TUnk7F0C8CD0 : public TSingleton<TUnk7F0C8CD0> {
 public:
-    TUnk7F0C8CD0(ANTEntityManager *a_pManager);
-    void Unk7F0C8EFC(TINT a_iFlag);
+    TUnk7F0C8CD0();
+    virtual ~TUnk7F0C8CD0();
 
-    TUINT8 m_aUnk00[0x8];         // 0x0..0x7
-    void *m_apProps[10];          // 0x8..0x2F
-    TINT m_aiFlags[10];           // 0x30..0x57
-    TINT m_iUnk58;                // 0x58
-    void *m_pUnk5C;               // 0x5C
+    // Hands out the next toy in turn if it is free (TNULL if not).
+    APropBreakable *Unk7F0C8F38();
+    // Takes a toy back.
+    void Unk7F0C8F8C(APropBreakable *a_pProp);
+
+    // 0x0: the empty TSingleton base still takes 4 bytes
+    TUINT32 m_iUnk04;                // 0x04
+    APropBreakable *m_apProps[10];   // 0x08
+    TINT m_aiFlags[10];              // 0x30: 1 while the toy is free
+    TINT m_iUnk58;                   // 0x58: the last toy handed out
 };
-
-
-// Its toy functions are free functions taking the spawner (their mangled
-// names in symbols.txt say so): Unk7F0C8F38 hands out a free toy (the
-// address of the prop, as an int), Unk7F0C8F8C takes it back.
-TINT Unk7F0C8F38(TUnk7F0C8CD0 *a_pThis);
-void Unk7F0C8F8C(TUnk7F0C8CD0 *a_pThis, void *a_pProp);
 
 #endif

@@ -80,18 +80,18 @@ void APropBreakable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F069CC4(m_bUnk294, "Pickupable");
 }
 
-void APropBreakable::Unk92(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4)
+void APropBreakable::Unk92(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec, const TCHAR *a_szModel, TINT a_iUnk)
 {
     TMatrix44 oMatrix = a_rcMatrix;
     TVector4 oVec = a_rcVec;
-    APropPickupable::Unk88((TVector4 *)&oMatrix, &oVec, (const TCHAR *)a_iUnk1, 1, 1);
+    APropPickupable::Unk88((TVector4 *)&oMatrix, &oVec, a_szModel, 1, 1);
 
     Unk7F16C368("empty");
     Unk7F16C240();
     m_iUnk260 = 2;
     m_iUnk298 = 0x11C;
-    m_iUnk268 = a_iUnk2;
-    m_iUnk264 = a_iUnk2;
+    m_iUnk268 = a_iUnk;
+    m_iUnk264 = a_iUnk;
     m_str258 = lbl_80196F5C;
     m_bUnk294 = TTRUE;
 }

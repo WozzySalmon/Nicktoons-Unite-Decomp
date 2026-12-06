@@ -26,6 +26,7 @@
 #include "game/TUnk7F074AB4.h"
 #include "game/TUnk7F0C4D80.h"
 #include "game/TUnk7F0C8CD0.h"
+#include "game/APropBreakable.h"
 #include "game/TUnk7F129738.h"
 #include "game/TUnk7F14A874.h"
 #include "game/TUnk7F1E5D34.h"
@@ -46,7 +47,6 @@ TBOOL Unk7F077700(TINT a_iState) __asm__("fn_7F077700");
 TBOOL Unk7F077714(TINT a_iState) __asm__("fn_7F077714");
 TBOOL Unk7F0777D0(TINT a_iState) __asm__("fn_7F0777D0");
 
-extern TUnk7F0C8CD0 *lbl_80195AEC __asm__("lbl_80195AEC");
 // 1 when every hit counts (the cheat).
 extern TINT lbl_80195ACC __asm__("lbl_80195ACC");
 extern const TFLOAT g_fPi __asm__("lbl_801984C8");
@@ -686,7 +686,7 @@ void AEnemy::Unk7F07E5C4(TINT a_iState, const TVector4 &a_rcTarget)
 
 void AEnemy::Unk7F0BF248()
 {
-    m_pUnk3B8 = (APropPickupable *)Unk7F0C8F38(lbl_80195AEC);
+    m_pUnk3B8 = TUnk7F0C8CD0::ms_pSingleton->Unk7F0C8F38();
     if (m_pUnk3B8 != TNULL) {
         Unk7F08461C(0);
         m_fUnk3AC = TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnkAC;
@@ -720,7 +720,7 @@ void AEnemy::Unk7F0BF42C()
         ANTCharEntity *pChar = this;
         pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
         pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0xA;
-        Unk7F0C8F8C(lbl_80195AEC, m_pUnk3B8);
+        TUnk7F0C8CD0::ms_pSingleton->Unk7F0C8F8C(m_pUnk3B8);
         m_pUnk3B8 = TNULL;
     }
 }

@@ -15483,3 +15483,23 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   (`for ... if (m_apUnk184[i]->m_iUnk188) { bActive = TTRUE; break; }`) loads
   `m_apUnk184[0]` with `lwzx` on a zero register shared with `bActive`, where
   the original uses `lwz 0x184(r29)`. The permuter can't parse this unit.
+
+### ASyndicateGrunt: TUnk7F0C8CD0 (the breakable-toy pool) is a TSingleton
+- The constructor stores `this` in `lbl_80195AEC` before its vtable store
+  (vptr at 0x5C, after the data), and `fn_7F0C8EFC` clears it then frees on
+  `flag & 1`: a `TSingleton<TUnk7F0C8CD0>` base and its deleting destructor.
+  The pool's functions were invented as free functions taking the pool and the
+  constructor as taking an `ANTEntityManager *`; the caller in Unk7F0C3DA8
+  passes no argument (r4 is left over from `TMalloc`). They are now members:
+  `__12TUnk7F0C8CD0`, `_._12TUnk7F0C8CD0`, `Unk7F0C8F38__12TUnk7F0C8CD0`,
+  `Unk7F0C8F8C__12TUnk7F0C8CD0P14APropBreakable`; the pointer is
+  `_t10TSingleton1Z12TUnk7F0C8CD0.ms_pSingleton` (its symbol still has
+  size 0xC, covering two unreferenced words after it).
+- `APropBreakable::Unk92` reads only four arguments (matrix, colour, model
+  name, one int); renamed to `...RC8TVector4PCci`. AEnemy's carried toy
+  `m_pUnk3B8` is now an `APropBreakable *`.
+- The constructor is 26 instructions off: the switch needs a named
+  `TINT iType = i % 5` and an explicit `case 0` plus `default`, but the
+  64-byte `TMatrix44::IDENTITY` copy swaps its source and destination
+  registers (r8/r10) in every form tried (local, assignment, by-value
+  parameter, outside the loop) and in every ProDG version.

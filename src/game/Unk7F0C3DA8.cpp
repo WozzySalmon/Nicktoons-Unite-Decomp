@@ -42,15 +42,6 @@
 #include "toshi/TUtil.h"
 #include "toshi/TString8.h"
 
-// The TZ object the pool makes first (0x60 bytes, vtable pointer last; it is
-// TUnk7F0C8CD0 in game/ASyndicateGrunt.cpp, whose header leaves the vtable
-// pointer as a plain word).
-class TUnk80195AEC {
-public:
-    TUINT8 m_aUnk00[0x5C];
-    virtual ~TUnk80195AEC();
-};
-extern TUnk80195AEC *lbl_80195AEC __asm__("lbl_80195AEC");
 
 // The nine TRB files of the enemies (a TRB, its "Main" symbol and the file's
 // name for each), in the original's .sdata.
@@ -91,7 +82,7 @@ TUnk80195AE0::TUnk80195AE0()
     ms_pSingleton = this;
     m_iUnk1B4 = 0;
     new TUnk80195D50();
-    new TUnk7F0C8CD0(TNULL);
+    new TUnk7F0C8CD0();
     Unk7F0C48FC(-1);
 }
 
@@ -113,8 +104,8 @@ TUnk80195AE0::~TUnk80195AE0()
     Unk7F0C49A8(-1);
     if (TUnk80195D50::ms_pSingleton)
         delete TUnk80195D50::ms_pSingleton;
-    if (lbl_80195AEC)
-        delete lbl_80195AEC;
+    if (TUnk7F0C8CD0::ms_pSingleton)
+        delete TUnk7F0C8CD0::ms_pSingleton;
     ms_pSingleton = TNULL;
 }
 

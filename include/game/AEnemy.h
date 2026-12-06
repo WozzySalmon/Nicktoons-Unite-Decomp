@@ -143,7 +143,7 @@ public:
     TFLOAT m_fUnk3AC;         // 0x3AC
     TFLOAT m_fUnk3B0;         // 0x3B0
     class TUnk7F1E5D34 *m_pUnk3B4; // 0x3B4: Jack's hand effect; the grunt's destructor releases it
-    class APropPickupable *m_pUnk3B8; // 0x3B8: the toy the enemy carries (slots 167/168)
+    class APropBreakable *m_pUnk3B8; // 0x3B8: the toy the enemy carries, from TUnk7F0C8CD0's pool (slots 167/168)
     TINT m_iUnk3BC;           // 0x3BC: the last attack kind; cleared by Unk7F0C70A8
     // 0x3C0: slot 46 (AEnemy's and APlankton's) stores the model's forward
     // axis here, scaled. (ADeathZone and AGiantClamBehaviour reach 0x3C4 from
