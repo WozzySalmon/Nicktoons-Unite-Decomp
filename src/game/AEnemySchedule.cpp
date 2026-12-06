@@ -297,41 +297,69 @@ void AEnemySchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 
 void AEnemySchedule::Unk7F1C0B78(TINT a_iUnk)
 {
-    AAINavigator *pNav = (AAINavigator *)m_pUnk24;
     switch (a_iUnk) {
-    case 0x19:
-        Unk7F1C0C58(0x19, 0);
+    case 0x1D:
+        m_pUnk24->Unk7F1BCC7C(1);
+        static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084810(2, -1.0f);
         break;
     case 0x1B:
     case 0x1C:
     case 0x20:
     case 0x21:
-        if (a_iUnk == 0x1D)
-            pNav->Unk7F1BCC7C(1);
         static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084810(2, -1.0f);
         break;
+    case 0x19:
+        Unk7F1C0C58(0x19, 0);
+        break;
     }
-    GetEnemy()->Unk7F0BE428();
-    if (GetEnemy()->m_oUnk3D4.m_Values[0] & 8) {
+    ANTCharEntity &rOwner = *static_cast<ANTCharEntity *>(m_pUnk0C);
+    static_cast<AEnemy &>(rOwner).Unk7F0BE428();
+    if (GetEnemy()->m_oUnk3D4.IsSet(3)) {
         m_iUnk1C = 0;
-        TINT iTask = m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1;
-        Unk7F0C59F8()->Unk7F1B9C20(iTask, 1);
+        m_pUnk20->Unk7F1B7740(m_pUnk18->GetSchedule(), (void *)TTRUE);
     } else {
         AAISchedule::Unk7F1C0B78(a_iUnk);
     }
 }
 
+// Forgets the enemy's last attack.
+static inline void ClearAttack(AEnemy *a_pEnemy)
+{
+    a_pEnemy->m_iUnk3BC = -1;
+    a_pEnemy->m_iUnk280 = 0;
+}
+
 void AEnemySchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
 {
-    if (a_iUnk == 0x1A) {
-        ((AAINavigator *)m_pUnk24)->Unk7F1BCC7C(1);
-    } else if ((a_iUnk >= 9 && a_iUnk <= 0xE) || a_iUnk == 0x27 || a_iUnk == 0x29) {
-        GetEnemy()->m_iUnk3BC = -1;
-        GetEnemy()->m_iUnk280 = 0;
-    } else if (a_iUnk == 0x1D) {
-        ((AAINavigator *)m_pUnk24)->Unk7F1BCC7C(1);
-    } else if (a_iUnk == 0x22) {
-        GetEnemy()->Unk7F0BE268(0);
+    // Four case groups with the same code (the original's switch tree keeps
+    // them apart; the compiler merges the copies).
+    switch (a_iUnk) {
+    case 9:
+    case 0xA:
+    case 0xB:
+        ClearAttack(GetEnemy());
+        break;
+    case 0xC:
+    case 0xD:
+    case 0xE:
+        ClearAttack(GetEnemy());
+        break;
+    case 0x27:
+        ClearAttack(GetEnemy());
+        break;
+    case 0x28:
+    case 0x29:
+        ClearAttack(GetEnemy());
+        break;
+    case 0x1A:
+        m_pUnk24->Unk7F1BCC7C(1);
+        break;
+    case 0x22:
+        GetEnemy()->Unk7F0C07D8();
+        break;
+    case 0x1D:
+        m_pUnk24->Unk7F1BCC7C(1);
+        break;
     }
     AAISchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
 }
@@ -370,28 +398,40 @@ TBOOL AEnemySchedule::Unk7F0C7190()
     }
 }
 
+// The owner's motor component.
+static inline TUnk7F074AB4 *OwnerMotor(const AEnemySchedule *a_pSchedule)
+{
+    return static_cast<ANTWorldEntity *>(a_pSchedule->m_pUnk0C)->m_oComponents.GetMotor();
+}
+
 TBOOL AEnemySchedule::Unk7F0C72B4(TFLOAT a_fDeltaTime)
 {
-    TINT iTask = m_iUnk54;
-    if (iTask <= 0xB) {
-        if (iTask < 0xA) {
-            if (iTask == 9) {
-                if (static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084624() >= m_pUnk18->m_fUnkC)
-                    return !Unk7F0C59F8()->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0);
-            }
-            return 1;
-        }
+    TBOOL bDone;
+    switch (m_iUnk54) {
+    case 9: {
+        bDone = TFALSE;
+        TFLOAT fTime = m_pUnk18->m_fUnkC;
+        if (!(fTime < Unk7F0C763C()))
+            bDone = OwnerMotor(this)->Unk15() == TTRUE;
+        return bDone;
+    }
+    case 0xA:
+    case 0xB:
+        bDone = TFALSE;
         if (GetEnemy()->Unk7F0BE44C() == 0)
-            return !Unk7F0C59F8()->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0);
-        return 1;
-    }
-    if (iTask <= 0xE) {
-        if (GetEnemy()->Unk7F0BE44C() == 0 && Unk7F0C59F8()->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0) == 1) {
-            return 1;
+            bDone = OwnerMotor(this)->Unk15() == TTRUE;
+        return bDone;
+    case 0xC:
+    case 0xD:
+    case 0xE:
+        if (GetEnemy()->Unk7F0BE44C() == 0 && OwnerMotor(this)->Unk15() == TTRUE) {
+            OwnerMotor(this)->Unk39(TTRUE);
+            OwnerMotor(this)->Unk7F0BB174(1);
+            return TTRUE;
         }
-        return 0;
+        return TFALSE;
     }
-    return 1;
+    return TTRUE;
 }
 
 TBOOL AEnemySchedule::Unk7F1C1548(TINT a_iUnk)

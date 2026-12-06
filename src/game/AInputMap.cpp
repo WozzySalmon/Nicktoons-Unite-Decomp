@@ -355,20 +355,17 @@ TBOOL TUnk801956A0::Unk7F027B70(TUnk801956A0 *a_pCaller, void *a_pOwner,
 TUnkCommand TUnk801956A0::Unk7F027BF4(TInputDevice *a_pDevice)
 {
     TUnkCommand oCommand;
-    oCommand.m_iUnk00 = -1;
-    oCommand.m_iUnk04 = -1;
-    oCommand.m_iCommand = 7;
-    oCommand.m_pUnk0C = TNULL;
+    ClearCommand(&oCommand);
     if (!a_pDevice)
         return oCommand;
 
-    TBOOL bEnabled = TFALSE;
-    if (a_pDevice->GetClass()->IsA(&TInputGCDeviceController::ms_oClass) == 1)
-        bEnabled = static_cast<TInputGCDeviceController *>(a_pDevice)->Unknown2();
-    oCommand.m_iUnk00 = bEnabled;
-    oCommand.m_iUnk04 = -1;
-    oCommand.m_iCommand = 7;
+    // The port of a GameCube controller (-1 for other devices).
+    TINT iPort = -1;
+    if (a_pDevice->IsA(&TInputGCDeviceController::ms_oClass) == TTRUE)
+        iPort = static_cast<TInputGCDeviceController *>(a_pDevice)->GetPortIndex();
+    oCommand.m_iUnk00 = iPort;
     oCommand.m_pUnk0C = a_pDevice;
+    oCommand.m_iUnk04 = -1;
     return oCommand;
 }
 

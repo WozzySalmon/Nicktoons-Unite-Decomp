@@ -15854,3 +15854,19 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   before the player, tests `m_pUnk128` (not the local) before slot
   `Unk7F0A6998`, and returns the target's `Unk7F0A6A04(owner)` vector (the
   call was the other way round) or the owner's position directly. Both match.
+- **AInputMap Unk7F027BF4 (2026-12-06)** starts from `ClearCommand(&oCommand)`
+  and stores the GameCube controller's `GetPortIndex()` (slot 0xC8; -1 for
+  other devices), not `Unknown2()`. Matches.
+- **AEnemySchedule (2026-12-06).**
+  - Unk7F1C0C58 is a switch whose decision tree keeps four groups apart
+    (9-0xB, 0xC-0xE, 0x27, 0x28-0x29) with the same code: written as four
+    cases calling one inline, which ProDG merges. 0x22 calls the enemy's
+    slot 146 `Unk7F0C07D8()` (not slot 172). Matches.
+  - Unk7F1C0B78: case 0x1D has its own body (navigator, then the owner's
+    slot 25) before the shared 0x1B/0x1C/0x20/0x21 case; the enemy call goes
+    through a named `ANTCharEntity &` (no null test); the flag test is
+    `IsSet(3)`; the task call is `m_pUnk20->Unk7F1B7740(GetSchedule(), TTRUE)`
+    as in AAISchedule. Matches.
+  - Unk7F0C72B4 asks the owner's motor (slot 15 `Unk15() == TTRUE`, then
+    `Unk39(TTRUE)` and `Unk7F0BB174(1)` for 0xC-0xE), and case 9 compares a
+    local copy of the task time with the schedule's own slot 24. Matches.
