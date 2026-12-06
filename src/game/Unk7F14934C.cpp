@@ -32,16 +32,18 @@ TUnk7F14934C::TUnk7F14934C()
 
 TUnk7F14934C::~TUnk7F14934C()
 {
-    TRef<AModelInstance> *pRef = m_aUnk0;
-    TRef<AModelInstance> *pEnd = m_aUnk0 + 1;
-    do {
-        AModelInstance *pModel = pRef->Get();
-        *pRef = TNULL;
+    for (TINT i = 0; i < 2; i++) {
+        if (m_aUnk0[i]) {
+            AModelInstance *pModel = m_aUnk0[i].Get();
+            m_aUnk0[i] = TNULL;
+            lbl_801958A0->Unk7F05F410(pModel);
+        }
+    }
+    if (m_oUnk8) {
+        AModelInstance *pModel = m_oUnk8.Get();
+        m_oUnk8 = TNULL;
         lbl_801958A0->Unk7F05F410(pModel);
-    } while (++pRef <= pEnd);
-    AModelInstance *pModel = m_oUnk8;
-    m_oUnk8 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
+    }
 }
 
 void TUnk7F14934C::Unk7F1496F0(const TString8 &a_rName1, const TString8 &a_rName2, TFLOAT a_fUnkC, TFLOAT a_fUnk10)
@@ -116,16 +118,18 @@ TUnk7F149AF8::TUnk7F149AF8()
 
 TUnk7F149AF8::~TUnk7F149AF8()
 {
-    TRef<AModelInstance> *pRef = m_aUnk0;
-    TRef<AModelInstance> *pEnd = m_aUnk0 + 1;
-    do {
-        AModelInstance *pModel = pRef->Get();
-        *pRef = TNULL;
+    for (TINT i = 0; i < 2; i++) {
+        if (m_aUnk0[i]) {
+            AModelInstance *pModel = m_aUnk0[i].Get();
+            m_aUnk0[i] = TNULL;
+            lbl_801958A0->Unk7F05F410(pModel);
+        }
+    }
+    if (m_oUnk8) {
+        AModelInstance *pModel = m_oUnk8.Get();
+        m_oUnk8 = TNULL;
         lbl_801958A0->Unk7F05F410(pModel);
-    } while (++pRef <= pEnd);
-    AModelInstance *pModel = m_oUnk8;
-    m_oUnk8 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
+    }
 }
 
 void TUnk7F149AF8::Unk7F149F30(const TString8 &a_rName1, const TString8 &a_rName2, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3)

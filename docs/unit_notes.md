@@ -15657,3 +15657,14 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - ~AFleabotBoss had a hand-written loop calling `Unk7F1E4E2C` on its three legs;
   the original has no such call. GCC's own array destruction (`_._12TUnk7F1E3E68`)
   is all there is, so the loop was removed.
+
+### TUnk7F14934C / TUnk7F149AF8 destructors (game/Unk7F14934C.cpp) — matched
+- Both release their two models with a plain `for (i = 0; i < 2; i++) if (m_aUnk0[i]) {...}`
+  (GCC turns it into a pointer loop ending in `ble`), then `m_oUnk8` the same way.
+  The earlier hand-written pointer do-loop without the null tests was wrong.
+
+### ~AAnimatableObject (game/AAnimatableObject.cpp) — 1 instruction short
+- The original loads the model pointer into r0 for the null test and then copies
+  it to r30 (`mr r30, r0`); every natural spelling (test the TRef, test `.Get()`,
+  copy first, inline helper, all ProDG versions) gives a direct load into r30.
+  The permuter's only match is `pInstance++; pInstance--;` (a hack). Left as is.
