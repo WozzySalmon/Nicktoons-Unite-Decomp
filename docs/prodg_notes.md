@@ -1602,3 +1602,18 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **Small object in `.sdata2` reached with `lis`/`addi`:** a call that passes an 8-byte table with absolute addressing although the table sits in `.sdata2` means the table was declared without a size (`extern const T a[];`) where it is used and defined later in the unit. A sized declaration gives `li rN, a@sda21`. Define such tables after the unit's first global function so the `_GLOBAL_.I/.D` names stay the same.
 - **Empty `case` labels in a switch:** a compare tree that sends values to the default code through an explicit range test (`cmpwi 0x12; bge default`) can be a `case 0x12: case 0x13: break;`. The order of the case bodies in the original follows the source order of the cases.
 
+
+## A small struct with a destructor gets 8-byte stack slots
+
+- A one-word iterator struct (`struct It { Entry *m_pNode; };`) is an
+  integer-mode value: its locals and call-result temporaries get 4-byte
+  slots next to each other. Give it a destructor (`~It() {}`, even an
+  empty one) and every local or temporary of it takes an 8-byte-aligned
+  slot. When the original's frame has such a value at 0x8 and the next
+  temporary at 0x10 (and a call's result at 0x18), the type had a
+  destructor.
+- The destructor also changes a function that returns the struct:
+  `It oRef; oRef.m_pNode = x; return oRef;` then builds a local and copies
+  it (7 instructions instead of 4). Construct it in the return statement
+  instead (`return It(x);` with an `It(Entry *)` constructor).
+- Nicktoons Unite `ADeathZone::Unk7F15EFE4` (the death-zone list iterator).
