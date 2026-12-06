@@ -15882,3 +15882,21 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     the facing (a `const TVector4 &` bound to Unk7F084050's result) times the
     speed at 0x5F0, tests the point ahead with the navigator and writes the
     velocity back (slot 18); 21 off (the goal sum's load order).
+- `game/AFleabotBoss.cpp` (21/33 VERIFIED):
+  - Unk7F07C86C: in state 2 (slot 24) a timer counts down; when it runs out
+    and the first idle animation is not playing, it plays it and picks a new
+    time from 2 to 6 seconds; otherwise it keeps the second idle playing.
+  - Unk7F100590 sets the boss state at 0x410 (it had compared and stored
+    0x41C). State 2 picks its timer from the tuning words 0x60/0x64 when
+    health (0x190) is below `max (0x18C) * tuning 0x68`, else 0x58/0x5C.
+    Case 6 must store 0x430 before 0x42C, or cross-jumping shares case 2's
+    `stw r0,0x42c` and the code shifts.
+  - Unk7F10036C: state 2 compares the hit count 0x42C (as float) with
+    `max * tuning 0x6C`; state 4 calls ANTCharEntity slot 122 (Unk7F07DA44)
+    with 1, not slot 65. The three states are an if / else-if chain.
+  - Unk7F0FF730 and Unk7F100E68 pick the waypoint with the highest
+    Unk7F0C3818 score (`!(f <= fBest)`), not the lowest. Both are register
+    numbering off only (Unk7F0FF730: `this` and the return pointer swap;
+    Unk7F100E68: the hoisted 0 and 1 stack arguments swap). The permuter
+    can't parse this unit. Unk7F100E68 counts mini fleabots with the
+    behaviour's slot 67 (AFleabotBossBehaviour::Unk67).

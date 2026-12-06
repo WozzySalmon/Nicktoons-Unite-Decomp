@@ -49,7 +49,7 @@ public:
     TVector4 Unk7F0FF730();
     TVector4 Unk7F0FF8CC();
     void Unk7F10036C(TFLOAT a_fDeltaTime);
-    void Unk7F100590(TINT a_iAction);
+    void Unk7F100590(TINT a_iState);
     void Unk7F100744(TFLOAT a_fDeltaTime);
     void Unk7F100E68();
     void Unk7F101F50();
