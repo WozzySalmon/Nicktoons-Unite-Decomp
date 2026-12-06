@@ -345,7 +345,9 @@ void ASyndicateGrunt::Unk7F0C9E34()
 {
     if (m_pUnk420 != TNULL) {
         m_fUnk41C = s_aASyndicateGrunt490[0];
-        ((TUnk7F16D7CC *)m_pUnk420)->m_pUnk08->Unk06();
+        // The shock is a projectile (its vtable pointer is TUnk7F16D7CC's
+        // word at 0x8): Unk06 (vtable offset 0x38) ends it.
+        reinterpret_cast<AProjectile *>(m_pUnk420)->Unk06();
         m_pUnk420 = TNULL;
     }
 }
@@ -357,15 +359,10 @@ void ASyndicateGrunt::Unk7F07E24C()
         Unk7F084810(3, -1.0f);
         return;
     }
-    if (Unk7F0C0840() != 0) {
-        ASyndicateGruntSchedule *pSchedule = static_cast<ANTWorldEntity *>(this)->FindComponent<ASyndicateGruntSchedule>();
-        if (pSchedule != TNULL)
-            pSchedule->Unk7F1C1548(0x17);
-        return;
-    }
-    ASyndicateGruntSchedule *pSchedule = static_cast<ANTWorldEntity *>(this)->FindComponent<ASyndicateGruntSchedule>();
-    if (pSchedule != TNULL)
-        pSchedule->Unk7F1C1548(0x17);
+    if (Unk7F0C0840() == 1)
+        static_cast<ANTWorldEntity *>(this)->FindComponent<ASyndicateGruntSchedule>()->Unk7F1C1548(0x17);
+    else
+        static_cast<ANTWorldEntity *>(this)->FindComponent<ASyndicateGruntSchedule>()->Unk7F1C1548(0x26);
 }
 
 void ASyndicateGrunt::Unk7F07C2F0(TINT a_iState)
@@ -498,9 +495,7 @@ void ASyndicateGrunt::Unk7F07E49C(const TVector4 &a_rcDirection)
         Unk7F084810(0xB, -1.0f);
         return;
     }
-    ASyndicateGruntSchedule *pSchedule = ((ANTWorldEntity *)pEntity)->FindComponent<ASyndicateGruntSchedule>();
-    if (pSchedule != TNULL)
-        pSchedule->Unk7F1C1548(0x27);
+    ((ANTWorldEntity *)pEntity)->FindComponent<ASyndicateGruntSchedule>()->Unk7F1C1548(0x27);
 }
 
 void ASyndicateGrunt::Unk7F07E374(const TVector4 &a_rcDirection)
@@ -510,9 +505,7 @@ void ASyndicateGrunt::Unk7F07E374(const TVector4 &a_rcDirection)
         Unk7F084810(0x81, -1.0f);
         return;
     }
-    ASyndicateGruntSchedule *pSchedule = ((ANTWorldEntity *)pEntity)->FindComponent<ASyndicateGruntSchedule>();
-    if (pSchedule != TNULL)
-        pSchedule->Unk7F1C1548(0x26);
+    ((ANTWorldEntity *)pEntity)->FindComponent<ASyndicateGruntSchedule>()->Unk7F1C1548(0x26);
 }
 
 void ASyndicateGrunt::Unk7F08048C()
