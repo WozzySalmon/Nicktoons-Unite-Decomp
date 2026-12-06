@@ -37,12 +37,11 @@ APropFleabossGenerator::APropFleabossGenerator()
 
 APropFleabossGenerator::~APropFleabossGenerator()
 {
-    TUnk7F05EF50 *pManager = lbl_801958A0;
     for (TINT i = 0; i < 3; i++) {
-        AModelInstance *pModel = m_aUnk118[i].Get();
-        if (pModel) {
+        if (m_aUnk118[i]) {
+            AModelInstance *pModel = m_aUnk118[i].Get();
             m_aUnk118[i] = TNULL;
-            pManager->Unk7F05F410(pModel);
+            lbl_801958A0->Unk7F05F410(pModel);
         }
         if (m_apUnk12C[i]) {
             m_apUnk12C[i]->Unk7F22CF78();
@@ -50,25 +49,25 @@ APropFleabossGenerator::~APropFleabossGenerator()
         }
     }
 
-    AModelInstance *p110 = m_oUnk110.Get();
-    if (p110) {
+    if (m_oUnk110) {
+        AModelInstance *pModel = m_oUnk110.Get();
         m_oUnk110 = TNULL;
-        pManager->Unk7F05F410(p110);
+        lbl_801958A0->Unk7F05F410(pModel);
     }
-    AModelInstance *p114 = m_oUnk114.Get();
-    if (p114) {
+    if (m_oUnk114) {
+        AModelInstance *pModel = m_oUnk114.Get();
         m_oUnk114 = TNULL;
-        pManager->Unk7F05F410(p114);
+        lbl_801958A0->Unk7F05F410(pModel);
     }
-    AModelInstance *p124 = m_oUnk124.Get();
-    if (p124) {
+    if (m_oUnk124) {
+        AModelInstance *pModel = m_oUnk124.Get();
         m_oUnk124 = TNULL;
-        pManager->Unk7F05F410(p124);
+        lbl_801958A0->Unk7F05F410(pModel);
     }
-    AModelInstance *p128 = m_oUnk128.Get();
-    if (p128) {
+    if (m_oUnk128) {
+        AModelInstance *pModel = m_oUnk128.Get();
         m_oUnk128 = TNULL;
-        pManager->Unk7F05F410(p128);
+        lbl_801958A0->Unk7F05F410(pModel);
     }
 }
 
