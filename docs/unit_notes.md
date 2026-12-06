@@ -16248,3 +16248,12 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 
 - Every function verifies and the unit links from source. `Unk7F0DE7F8` hands the nearest player other than the current target to the behaviour's own slot 40 (`Unk7F1B9C64(pBest)`); the old source called the owner's slot instead. The iterator is declared first (the default constructor stores 0), then `End()`, then `for (it = Begin(); ...)`; `it->m_pUnk08` is read through the iterator each time.
 - Slot 14's target test is `Unk7F1B9338() != 0 && IsUnkC4AtZero()`.
+
+### ADoomsdayTrooperBehaviour (partial: 1 function left)
+
+- Slot 33 (`Unk7F1B9C20`): every case calls `Unk7F084810(state, -1.0f)` itself, then the switch returns TTRUE. Id 0x2D maps to state 0x23 (the old source had 0x28).
+- Slot 40: a null target is accepted. It releases the old target (`Unk7F1C2D34`) and clears `m_pUnkC4`; only a non-null target is checked with slot 27 first. `m_pUnkC4` is stored even when it is unchanged.
+- Slot 41: `for (it = Begin(); it != End(); it++)` (End is called each pass, and `it++` makes the post-increment copy); `if (pBest) return pBest;` comes before the base call.
+- Slot 14: `Unk7F1B9338() != TNULL && IsUnkC4AtZero()`, then a switch on `Unk7F0D20E8`'s result (cases 8, 9, -1); no null test on the schedule. `Unk7F0D20E8` returns an enum (`TUnkAttackId`): GCC uses its case-cost table when an int switch's values are all in -1..127, and that table picks root 9 instead of the original's 8. An enum index type turns the cost table off.
+- Slot 65 (`Unk7F0C3610`) passes the second argument to `Unk7F0C1308` and returns 1 after the target call (0 when nothing was found).
+- Slot 63 (`Unk7F0C1E2C`) is 7 instructions off. The original increments the counter through a pointer to 0x42C (`addi r11,r10,0x42c; lwz 4(r11)`), then stores 1.5f through the entity pointer without reloading it. That looks like a { time, count } struct at 0x42C, which the headers do not have.

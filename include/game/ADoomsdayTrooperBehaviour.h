@@ -33,7 +33,14 @@ public:
     virtual TBOOL Unk7F0C1E6C(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pUnk3); // slot 66
     virtual TFLOAT Unk7F1B9C14(); // slot 29: inline, emitted after the static initialiser
 
-    TINT Unk7F0D20E8(TFLOAT a_fUnk);
+    // The attack id Unk7F0D20E8 picks (8, 9 or 10; slot 14 also tests -1).
+    // An enum, not an int: GCC only uses its case-cost table for int switch
+    // indexes, and slot 14's case tree is the one built without it.
+    enum TUnkAttackId {
+        TUnkAttackId_None = -1
+    };
+
+    TUnkAttackId Unk7F0D20E8(TFLOAT a_fUnk);
 
     TINT m_iUnk120;                 // 0x120: the last chosen attack id
     TUINT8 m_aUnk124[0x130 - 0x124]; // 0x124..0x12F

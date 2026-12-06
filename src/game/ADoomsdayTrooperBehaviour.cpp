@@ -3,6 +3,7 @@
 
 #include <new>
 #include "game/ADoomsdayTrooperBehaviour.h"
+#include "game/ADoomsdayTrooperSchedule.h"
 #include "game/TUnk80195AFC.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "toshi/Defines.h"
@@ -28,89 +29,75 @@ void ADoomsdayTrooperBehaviour::Unk7F1B7760()
     if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() == 0x83)
         return;
     Unk7F1B8028();
-    TINT iFlag = 0;
-    if (Unk7F1B9338() != TNULL && m_pUnkC4 != TNULL)
-        iFlag = (m_pUnkC4->m_fUnk0C == 0.0f);
     TINT iSchedule;
-    if (iFlag != 0) {
+    if (Unk7F1B9338() != TNULL && IsUnkC4AtZero()) {
         iSchedule = 0x1C;
-        TINT iAttack = Unk7F0D20E8(Unk7F0C3568());
-        if (iAttack == 8) {
+        switch (Unk7F0D20E8(Unk7F0C3568())) {
+        case 8:
             iSchedule = 0x19;
-        } else if (iAttack > 8) {
-            if (iAttack == 9)
-                iSchedule = 0x1A;
-        } else if (iAttack == -1) {
+            break;
+        case 9:
+            iSchedule = 0x1A;
+            break;
+        case -1:
             iSchedule = 1;
-            TINT iRandom = ARandom::GetSingleton()->m_oRandom.GetInt(3);
-            iSchedule = 1;
-            if (iRandom == 0)
+            if (ARandom::GetSingleton()->m_oRandom.GetInt(3) == 0)
                 iSchedule = 0xD;
+            break;
         }
     } else {
         iSchedule = 1;
     }
-    ADoomsdayTrooperSchedule *pSchedule = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ADoomsdayTrooperSchedule>();
-    if (pSchedule == TNULL)
-        return;
-    pSchedule->Unk7F1C1548(iSchedule);
+    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ADoomsdayTrooperSchedule>()->Unk7F1C1548(iSchedule);
 }
 
 TINT ADoomsdayTrooperBehaviour::Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
-    // AEnemy's ANTCharEntity base is at +0x10: the component owner is
-    // that base, so adjust back to AEnemy before the downcast.
-    AEnemy *pEnemyBase = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
-    ADoomsdayTrooper *pEnemy = static_cast<ADoomsdayTrooper *>(pEnemyBase);
-    pEnemy->m_iUnk440++;
-    pEnemy->m_fUnk43C = 1.5f;
-    pEnemyBase->Unk7F0BE9C8(a_iUnk1, a_iUnk2, a_iUnk3, 0);
+    static_cast<TUnk7F0D2468Entity *>(m_pUnk0C)->m_iUnk430++;
+    static_cast<TUnk7F0D2468Entity *>(m_pUnk0C)->m_fUnk42C = 1.5f;
+    GetEnemy()->Unk7F0BE9C8(a_iUnk1, a_iUnk2, a_iUnk3, 0);
     return 0;
 }
 
 TINT ADoomsdayTrooperBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
-    void *pFound = Unk7F0C1308(0);
-    if (pFound != TNULL)
+    void *pFound = Unk7F0C1308(a_iUnk2);
+    if (pFound) {
         Unk7F1B9C64((TUnk7F0AEBDCNode *)pFound);
+        return 1;
+    }
+    return 0;
 }
 
 TBOOL ADoomsdayTrooperBehaviour::Unk7F0C1E6C(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pUnk3) { return TTRUE; }
 
 void ADoomsdayTrooperBehaviour::Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget)
 {
-    if (a_pTarget != TNULL) {
-        if (Unk7F1B833C(a_pTarget->m_pUnk08) != 0) {
-            TUnk7F0AEBDCNode *pOld = m_pUnkC4;
-            if (pOld != a_pTarget) {
-                if (pOld != TNULL)
-                    g_oUnk801283F8.Unk7F1C2D34(pOld->m_pUnk08);
-                if (a_pTarget != TNULL)
-                    g_oUnk801283F8.Unk7F1C2C54(a_pTarget->m_pUnk08);
-                m_pUnkC4 = a_pTarget;
-            }
+    if (a_pTarget == TNULL || Unk7F1B833C(a_pTarget->m_pUnk08) != 0) {
+        if (m_pUnkC4 != a_pTarget) {
+            if (m_pUnkC4 != TNULL)
+                g_oUnk801283F8.Unk7F1C2D34(m_pUnkC4->m_pUnk08);
+            if (a_pTarget != TNULL)
+                g_oUnk801283F8.Unk7F1C2C54(a_pTarget->m_pUnk08);
         }
+        m_pUnkC4 = a_pTarget;
     }
 }
 
 TUnk7F0AEBDCNode *ADoomsdayTrooperBehaviour::Unk7F1B9C6C()
 {
     TFLOAT fBest = lbl_801984EC;
-    TUnk7F0AEBDCNodeList::Iterator it = m_pUnk24.Begin();
     TUnk7F0AEBDCNode *pBest = TNULL;
-    TUnk7F0AEBDCNodeList::Iterator end = m_pUnk24.End();
-    do {
-        TUnk7F0AEBDCNode *pNode = (TUnk7F0AEBDCNode *)it.m_pNode;
-        TFLOAT fDist = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, pNode->m_pUnk08->m_vTranslation);
-        if (!(fDist >= fBest) && !g_oUnk801283F8.Unk7F1C2A14(pNode->m_pUnk08)) {
-            pBest = pNode;
+    for (TUnk7F0AEBDCNodeList::Iterator it = m_pUnk24.Begin(); it != m_pUnk24.End(); it++) {
+        TFLOAT fDist = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, it->m_pUnk08->m_vTranslation);
+        if (!(fDist >= fBest) && !g_oUnk801283F8.Unk7F1C2A14(it->m_pUnk08)) {
+            pBest = it;
             fBest = fDist;
         }
-        ++it;
-    } while (it != end);
-    if (pBest == TNULL)
-        return AEnemyBehaviour::Unk7F1B9C6C();
-    return pBest;
+    }
+    if (pBest)
+        return pBest;
+    return AEnemyBehaviour::Unk7F1B9C6C();
 }
 
 TBOOL ADoomsdayTrooperBehaviour::Unk7F1B9CA0()
@@ -132,62 +119,60 @@ TBOOL ADoomsdayTrooperBehaviour::Unk7F1B9CA0()
 
 TBOOL ADoomsdayTrooperBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
 {
-    TINT iState;
     switch (a_iArg2) {
     case 0x2D:
-        iState = 0x28;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x23, -1.0f);
         break;
     case 0x34:
-        iState = 0x24;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x24, -1.0f);
         break;
     case 0x35:
-        iState = 0x25;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x25, -1.0f);
         break;
     case 0x36:
-        iState = 0x26;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x26, -1.0f);
         break;
     case 0x2E:
-        iState = 0x27;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x27, -1.0f);
         break;
     case 0x2F:
-        iState = 0x28;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x28, -1.0f);
         break;
     case 0x30:
-        iState = 0x29;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x29, -1.0f);
         break;
     case 0x31:
-        iState = 0x2A;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x2A, -1.0f);
         break;
     case 0x2C:
-        iState = 0x2C;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x2C, -1.0f);
         break;
     case 0x32:
-        iState = 0x7C;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x7C, -1.0f);
         break;
     case 0x26:
-        iState = 0x1F;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x1F, -1.0f);
         break;
     case 0x28:
-        iState = 0x1E;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x1E, -1.0f);
         break;
     case 0x29:
-        iState = 0x20;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x20, -1.0f);
         break;
     case 0x10:
-        iState = 0x83;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x83, -1.0f);
         break;
     case 0x22:
     case 0x33:
-        iState = 0x7A;
+        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x7A, -1.0f);
         break;
     default:
         return AEnemyBehaviour::Unk7F1B9C20(a_iArg1, a_iArg2);
     }
-    ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(iState, -1.0f);
     return TTRUE;
 }
 
-TINT ADoomsdayTrooperBehaviour::Unk7F0D20E8(TFLOAT a_fUnk)
+ADoomsdayTrooperBehaviour::TUnkAttackId ADoomsdayTrooperBehaviour::Unk7F0D20E8(TFLOAT a_fUnk)
 {
     TINT iRoll = ARandom::GetSingleton()->m_oRandom.GetInt(100);
     // AEnemy's ANTCharEntity base is at +0x10: the component owner is
@@ -219,7 +204,7 @@ TINT ADoomsdayTrooperBehaviour::Unk7F0D20E8(TFLOAT a_fUnk)
     if ((TUINT)(iResult - 9) <= 1U)
         m_iUnk120 = 0;
     pEnemy->Unk7F0803DC(iResult);
-    return iResult;
+    return (TUnkAttackId)iResult;
 }
 
 TBOOL ADoomsdayTrooperBehaviour::Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
