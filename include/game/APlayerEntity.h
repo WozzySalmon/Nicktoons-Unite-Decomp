@@ -94,7 +94,7 @@ public:
     void Unk7F0A4FAC();
     void Unk7F0A62F0(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3);
     static void Unk7F0A43C8(void *a_pUnk, TINT a_iSound, void *a_pPlayer);
-    void Unk7F0A31BC() __asm__("fn_7F0A31BC");
+    void Unk7F0A31BC();
     void Unk7F0A2E8C();
     void Unk7F09EE1C(TINT a_iOn);
     void Unk7F09F8C8() __asm__("fn_7F09F8C8");

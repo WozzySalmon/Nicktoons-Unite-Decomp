@@ -450,7 +450,7 @@ TFLOAT APlayerBehaviour::Unk7F1B9C14()
     return 6.0f;
 }
 
-void APlayerBehaviour::Unk7F0B0E4C()
+void APlayerBehaviour::Unk7F0B0E4C(ANTWorldEntity *a_pCaller)
 {
     if (m_iUnkF0 == 0) {
         AAISchedule *pSchedule = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>();

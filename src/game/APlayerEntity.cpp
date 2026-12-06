@@ -1553,7 +1553,7 @@ void APlayerEntity::Unk7F0A31BC()
     for (TINT i = 4; i != 0; i--) {
         APlayerEntity *pPlayer = *ppPlayer++;
         if (pPlayer->Unk7F080388() == 0) {
-            pPlayer->m_oComponents.m_pBehaviour->Unk7F0B0E4C();
+            pPlayer->m_oComponents.m_pBehaviour->Unk7F0B0E4C(this);
         }
     }
 }

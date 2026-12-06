@@ -38,7 +38,7 @@ public:
     virtual TFLOAT Unk7F1B9C38(); // slot 43
     virtual TFLOAT Unk7F1B9C44(); // slot 44
     virtual TFLOAT Unk7F1B9C50(); // slot 45
-    virtual void Unk7F0B0E4C(); // slot 47
+    virtual void Unk7F0B0E4C(ANTWorldEntity *a_pCaller); // slot 47: APlayerEntity's fn_7F0A31BC passes itself (unread)
     // Slot 48: offers a_pSeesaw to the behaviour (fn_7F0B0F9C reads both; the
     // player's fn_7F0A3124 stops at the first that returns TTRUE).
     virtual TBOOL Unk7F0B0F9C(ANTWorldEntity *a_pEntity, APropSeesaw *a_pSeesaw); // slot 48
