@@ -16,7 +16,7 @@ AAIPath::~AAIPath()
 void AAIPath::ClearPath()
 {
     while (!((T2GenericDList &)m_Path).IsEmpty())
-        AAIWaypoint::sm_FreeList.PushBack(m_Path.PopBack());
+        AAIWaypoint::sm_FreeList.PushBack(static_cast<T2GenericDList &>(m_Path).PopBack());
 }
 
 TFLOAT AAIPath::Unk7F1BDC98(const TVector4 &a_rvPosition, AAIWaypoint *a_pWaypoint) const
@@ -78,67 +78,56 @@ TBOOL AAIPath::LookAheadOptimiseRecursive(AAIWaypoint *a_pWaypoint, const TVecto
                                           TFLOAT &a_rfDistanceLeft, TINT &a_riSteps,
                                           AAIWaypoint *a_pStartWaypoint, AAIWaypoint *&a_pNewWaypoint)
 {
-    if (!(a_rfDistanceLeft <= 0.0f) && a_riSteps++ < a_rcParams.m_iMaxSteps)
-    {
-        AAIWaypoint *pNext = (AAIWaypoint *)a_pWaypoint->m_pNext;
+    if (!(a_rfDistanceLeft <= 0.0f) && a_riSteps++ < a_rcParams.m_iMaxSteps) {
+        AAIWaypoint *pNext = static_cast<AAIWaypoint *>(a_pWaypoint->m_pNext);
 
-        if (a_pWaypoint->m_pNode != TNULL && pNext->m_pNode != TNULL)
-        {
+        // Never across a jump link.
+        if (a_pWaypoint->m_pNode != TNULL && pNext->m_pNode != TNULL) {
             AAILink *pLink = a_pWaypoint->m_pNode->GetLinkTo(pNext->m_pNode);
             if (pLink != TNULL && pLink->m_iMoveType == 1)
                 return TFALSE;
         }
 
-        TBOOL bJump = 1;
-        if ((a_pWaypoint->m_uiFlags & 2) == 0)
-            bJump = 0;
-        TBOOL bNextJump = 1;
-        if ((pNext->m_uiFlags & 2) == 0)
-            bNextJump = 0;
-        if (bJump || bNextJump)
+        if (AAIWaypointIsFlagSet(a_pWaypoint->m_auiFlags, 1) || AAIWaypointIsFlagSet(pNext->m_auiFlags, 1))
             return TFALSE;
 
         TFLOAT fDistance = Unk7F1BDC98(a_rvPosition, pNext);
         TVector4 vPosition;
         AAIWaypoint *pWaypoint;
 
-        if (a_rcParams.m_fStep * 1.1f <= fDistance)
-        {
-            TVector4 vDirection = pNext->m_vPosition - a_pWaypoint->m_vPosition;
-            vDirection.Normalise();
-            TVector4 vStep;
-            vStep.Multiply(vDirection, a_rcParams.m_fStep);
-            vPosition = TVector4(vStep.x + a_rvPosition.x, a_rvPosition.y + vStep.y,
-                                 a_rvPosition.z + vStep.z, a_rvPosition.w);
-            a_rfDistanceLeft -= a_rcParams.m_fStep;
-            pWaypoint = a_pWaypoint;
-        }
-        else
-        {
+        if (!(fDistance >= a_rcParams.m_fStep * 1.1f)) {
+            // The next waypoint is within a step.
+            pWaypoint = pNext;
             vPosition = pNext->m_vPosition;
             a_rfDistanceLeft -= fDistance;
-            pWaypoint = pNext;
-            if (pNext == Back(&m_Path))
-            {
-                if (!a_bCanShortcut || (pNext->m_uiFlags & 2) || !CanShortcut(vPosition))
-                    return TFALSE;
-                a_pNewWaypoint = ShortcutPath(a_pStartWaypoint, pNext, vPosition);
-                return TTRUE;
+            if (pWaypoint == m_Path.Back()) {
+                if (a_bCanShortcut && Unk7F1BE2C4(pWaypoint) && CanShortcut(vPosition)) {
+                    a_pNewWaypoint = ShortcutPath(a_pStartWaypoint, pWaypoint, vPosition);
+                    return TTRUE;
+                }
+                return TFALSE;
             }
+        } else {
+            const TVector4 &rvFrom = a_pWaypoint->m_vPosition;
+            TVector4 vDirection = pNext->m_vPosition - rvFrom;
+            vDirection.Normalise();
+            pWaypoint = a_pWaypoint;
+            vPosition = a_rvPosition + vDirection * a_rcParams.m_fStep;
+            a_rfDistanceLeft -= a_rcParams.m_fStep;
         }
 
-        ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
-        TFLOAT fDistanceToEntity = TVector4::Distance(pEntity->m_vTranslation, vPosition);
         if (LookAheadOptimiseRecursive(pWaypoint, vPosition, a_rcParams,
-                                       a_rcParams.m_fShortcutDistance >= fDistanceToEntity,
+                                       TVector4::Distance(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation,
+                                                          vPosition) <= a_rcParams.m_fShortcutDistance,
                                        a_rfDistanceLeft, a_riSteps, a_pStartWaypoint, a_pNewWaypoint))
             return TTRUE;
     }
 
-    if (!a_bCanShortcut || (a_pWaypoint->m_uiFlags & 2) || !CanShortcut(a_rvPosition))
-        return TFALSE;
-    a_pNewWaypoint = ShortcutPath(a_pStartWaypoint, a_pWaypoint, a_rvPosition);
-    return TTRUE;
+    if (a_bCanShortcut && Unk7F1BE2C4(a_pWaypoint) && CanShortcut(a_rvPosition)) {
+        a_pNewWaypoint = ShortcutPath(a_pStartWaypoint, a_pWaypoint, a_rvPosition);
+        return TTRUE;
+    }
+    return TFALSE;
 }
 
 TBOOL AAIPath::CanShortcut(const TVector4 &a_rvPosition) const
@@ -159,7 +148,7 @@ TBOOL AAIPath::Unk7F1BE2C4(AAIWaypoint *a_pWaypoint) const
 
 AAIWaypoint *AAIPath::OptimisePath(AAIWaypoint *a_pStartWaypoint)
 {
-    if (a_pStartWaypoint == Back(&m_Path))
+    if (a_pStartWaypoint == m_Path.Back())
         return a_pStartWaypoint;
 
     AAIWaypoint *pNewWaypoint = TNULL;

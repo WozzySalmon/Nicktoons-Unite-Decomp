@@ -40,8 +40,6 @@ public:
 
     static OptimiseParams ms_oOptimiseParams;
 
-    // Out-of-line copies emitted by AAINavigator's unit.
-    static AAIWaypoint *Back(T2DList<AAIWaypoint> *a_pList);
 
     T2DList<AAIWaypoint> m_Path; // 0x18
 };

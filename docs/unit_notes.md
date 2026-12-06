@@ -15090,3 +15090,21 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   0x28). Its InsertAfter result temporary is at 0x8 and the iterator at
   0xC, both addresses computed before the flag loop; this compile has them
   the other way round. A named iterator local is further off.
+- **AAIPath::LookAheadOptimiseRecursive and ClearPath verified.**
+  - LookAheadOptimiseRecursive:
+    - Both jump-flag tests are one `||` of `AAIWaypointIsFlagSet(..., 1)`.
+    - The within-a-step test is `!(fDistance >= step * 1.1f)`, with that
+      case first.
+    - The far case is `vDirection = pNext->m_vPosition - rvFrom` (with
+      `const TVector4 &rvFrom = a_pWaypoint->m_vPosition`; without the
+      reference the pointers are set up the other way round), then
+      `vPosition = a_rvPosition + vDirection * step`.
+    - The shortcut tests are `Unk7F1BE2C4(waypoint)`, not the flag. Both
+      shortcut tails are `if (a && b && c) { ...; return TTRUE; } return
+      TFALSE;` (the false returns share one block).
+    - The recursion's flag is `Distance(entity, vPosition) <=
+      m_fShortcutDistance`.
+  - ClearPath pops through `T2GenericDList::PopBack`. Its symbol was
+    misspelt `PopBack__17T2GenericDList` and is now `PopBack__14T2GenericDList`.
+  - AAIPath's static stand-ins for `T2DList::Back` and `Unk7F1BD934` were
+    removed; the members are called instead.
