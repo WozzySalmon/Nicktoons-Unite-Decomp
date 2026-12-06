@@ -35,9 +35,11 @@ ASyndicateGruntW::ASyndicateGruntW(TINT a_iUnk)
 
 ASyndicateGruntW::~ASyndicateGruntW()
 {
-    AModelInstance *pModel = m_pModel430;
-    m_pModel430 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
+    if (m_pModel430) {
+        AModelInstance *pModel = m_pModel430.Get();
+        m_pModel430 = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
 }
 
 void ASyndicateGruntW::Unk7F082B5C(TFLOAT a_fDeltaTime)

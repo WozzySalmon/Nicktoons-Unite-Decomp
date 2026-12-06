@@ -28,9 +28,11 @@ AProjectileWaterCannon::AProjectileWaterCannon()
 
 AProjectileWaterCannon::~AProjectileWaterCannon()
 {
-    AModelInstance *pModel = m_pUnk48;
-    m_pUnk48 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
+    if (m_pUnk48) {
+        AModelInstance *pModel = m_pUnk48.Get();
+        m_pUnk48 = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
 }
 
 void AProjectileWaterCannon::Unk07()

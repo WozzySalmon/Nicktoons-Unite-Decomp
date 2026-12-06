@@ -32,9 +32,11 @@ AProjectileGhostWail::AProjectileGhostWail()
 
 AProjectileGhostWail::~AProjectileGhostWail()
 {
-    AModelInstance *pModel = m_pUnk40;
-    m_pUnk40 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
+    if (m_pUnk40) {
+        AModelInstance *pModel = m_pUnk40.Get();
+        m_pUnk40 = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
 }
 
 void AProjectileGhostWail::Unk03(TFLOAT a_fDeltaTime)

@@ -15624,3 +15624,13 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   draft's empty-TRef assignment was different code), and
   `~AProjectileFreezeRayCharged` releases its two snowflakes in a loop (as
   AJackFenton's gloves). Both match.
+
+### Model release: test the reference first
+- The original releases a model held in a `TRef<AModelInstance>` as
+  `if (ref) { AModelInstance *p = ref.Get(); ref = TNULL; mgr->Unk7F05F410(p); }`.
+  Drafts wrote it without the test, or with the test on `Get()`'s result;
+  both give different code. With the test first, these destructors match:
+  AProjectileWaterCannon, APropPortal, ASyndicateGruntW,
+  AProjectileGhostWail, APropPrismMain, AWeaponFreezeRay,
+  APickupInvulnerability, and AProjectileGhostRageVortex (which also reads
+  the manager inside its loop instead of once before it).

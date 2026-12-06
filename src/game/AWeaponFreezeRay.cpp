@@ -73,12 +73,16 @@ AWeaponFreezeRay::AWeaponFreezeRay()
 
 AWeaponFreezeRay::~AWeaponFreezeRay()
 {
-    AModelInstance *pModel14 = m_oUnk14;
-    m_oUnk14 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel14);
-    AModelInstance *pModel10 = m_oUnk10;
-    m_oUnk10 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel10);
+    if (m_oUnk14) {
+        AModelInstance *pModel14 = m_oUnk14.Get();
+        m_oUnk14 = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel14);
+    }
+    if (m_oUnk10) {
+        AModelInstance *pModel10 = m_oUnk10.Get();
+        m_oUnk10 = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel10);
+    }
     Unk7F18AFC4(m_pUnk18);
     m_pUnk18 = TNULL;
 }

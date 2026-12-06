@@ -42,9 +42,11 @@ APropPortal::APropPortal()
 
 APropPortal::~APropPortal()
 {
-    AModelInstance *pModel = m_refUnk18C.Get();
-    m_refUnk18C = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
+    if (m_refUnk18C) {
+        AModelInstance *pModel = m_refUnk18C.Get();
+        m_refUnk18C = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
 }
 
 void APropPortal::Unk7F0828CC(TUnk7F069E78 *a_pProperties)

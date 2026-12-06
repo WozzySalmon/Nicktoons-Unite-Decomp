@@ -51,13 +51,17 @@ APropPrismMain::~APropPrismMain()
 {
     Unk7F1351BC(TFALSE);
 
-    AModelInstance *pModel = m_pModel110.Get();
-    m_pModel110 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
+    if (m_pModel110) {
+        AModelInstance *pModel = m_pModel110.Get();
+        m_pModel110 = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
 
-    pModel = m_pModel114.Get();
-    m_pModel114 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
+    if (m_pModel114) {
+        AModelInstance *pModel = m_pModel114.Get();
+        m_pModel114 = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
 }
 
 void APropPrismMain::Unk7F0828CC(TUnk7F069E78 *a_pProperties)

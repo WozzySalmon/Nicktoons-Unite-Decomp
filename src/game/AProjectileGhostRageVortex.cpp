@@ -39,12 +39,11 @@ AProjectileGhostRageVortex::AProjectileGhostRageVortex()
 
 AProjectileGhostRageVortex::~AProjectileGhostRageVortex()
 {
-    TUnk7F05EF50 *pManager = (TUnk7F05EF50 *)TUnk801958A0::ms_pSingleton;
     for (TINT i = 0; i < 2; i++) {
-        AModelInstance *pModel = m_aRefUnk40[i].Get();
-        if (pModel) {
+        if (m_aRefUnk40[i]) {
+            AModelInstance *pModel = m_aRefUnk40[i].Get();
             m_aRefUnk40[i] = TNULL;
-            pManager->Unk7F05F410(pModel);
+            ((TUnk7F05EF50 *)TUnk801958A0::ms_pSingleton)->Unk7F05F410(pModel);
         }
     }
 }
