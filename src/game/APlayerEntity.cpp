@@ -64,6 +64,8 @@
 #include "game/AZombieBase.h"
 #include "game/TUnk7F1277E8.h"
 #include "game/AAnimationBreakpointParticles.h"
+#include "game/TUnk7F08AB2C.h"
+#include "game/APickupInvulnerability.h"
 #include "game/APropSeesaw.h"
 #include "game/TUnk7F1F8870.h"
 #include "game/TUnk7F1E6BEC.h"
@@ -497,6 +499,30 @@ TINT Unk7F09D14CImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry)
     return 1;
 }
 
+// The icon colour of a player under AI control.
+extern TINT lbl_80197398 __asm__("lbl_80197398");
+
+// Slot 35: the player's setup once the level is loaded: an invulnerability
+// shield when the level has invulnerability pickups, the snap-to component
+// when it has snap-to points, and the "LocationIcon" picture (in the AI
+// colour) when the character has a name.
+void APlayerEntity::Unk7F084654()
+{
+    if (ANTEntityManager::ms_pSingleton->Unk7F080938(&APickupInvulnerability::ms_oClass)) {
+        m_pUnk3AC = new AShieldInvulnerability(this);
+    }
+    if (ANTEntityManager::ms_pSingleton->Unk7F080938(&APropSnapTo::ms_oClass)) {
+        TUnk7F08AB2C *pComponent = new TUnk7F08AB2C(this);
+        pComponent->Unk7F08875C();
+        AddComponent(pComponent);
+    }
+    if (Unk195() != TNULL) {
+        m_pUnk4FC = new TUnk7F21B410(this, Unk195());
+        m_pUnk4FC->Unk7F21BED8(lbl_80197398);
+    }
+    ANTWorldEntityAnimated::Unk7F084654();
+}
+
 // The collision flag constants (ACalamitousCollisionEntity uses them too).
 extern const TINT lbl_80197CF8;
 extern const TINT lbl_80197CFC;
@@ -549,9 +575,8 @@ TBOOL APlayerEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     return ANTCharEntity::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
 }
 
-// The icon colour of a player under AI control, and how many directions
-// (and how far past both boxes) slot 145 tries when it puts a held prop down.
-extern TINT lbl_80197398 __asm__("lbl_80197398");
+// How many directions (and how far past both boxes) slot 145 tries when it
+// puts a held prop down.
 extern TINT lbl_80195A24 __asm__("lbl_80195A24");
 extern TFLOAT lbl_80195A28 __asm__("lbl_80195A28");
 extern const TFLOAT lbl_801984D0;
