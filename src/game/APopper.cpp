@@ -298,18 +298,18 @@ void APopper::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     (void)a_pBreakpoint;
     if (pFrame->m_strName == lbl_801971D8 || pFrame->m_strName == lbl_8019726C) {
-        if (m_iUnk2B4 == 1)
+        if (GetUnk2B4() == 1)
             Unk7F084810(2, -1.0f);
         m_oComponents.m_pMotor->Unk7F0BB174(1);
         return;
     }
     if (pFrame->m_strName == lbl_80197270) {
-        if (m_iUnk2B4 == 1) {
+        if (GetUnk2B4() == 1) {
             Unk7F084810(2, -1.0f);
             m_oComponents.m_pMotor->Unk7F0BB174(1);
         }
     } else if (pFrame->m_strName == lbl_80196F80 || pFrame->m_strName == lbl_8019722C) {
-        if (m_iUnk2B4 == 1) {
+        if (GetUnk2B4() == 1) {
             Unk7F084810(2, -1.0f);
             Unk7F0803DC(-1);
             m_oComponents.m_pMotor->Unk7F0BB174(1);
