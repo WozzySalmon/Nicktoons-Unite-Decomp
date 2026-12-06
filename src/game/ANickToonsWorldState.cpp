@@ -62,7 +62,6 @@ void Unk7F1CAAEC(void *a_pState, void *a_pEvent) __asm__("SetInputEvent__20AInGa
 void Unk7F1C7134(TVector4 *a_pOut, TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C7134");
 void Unk7F218080(void *a_pUnk1, TUnk7F2AE5C0 *a_pUnk2) __asm__("fn_7F218080");
 void Unk7F2AF2A4(const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("Rotate__14T2GUITransformf");
-void Unk7F2AE610(TUnk7F2AE5C0 *a_pObject) __asm__("_._12TUnk7F2AE5C0");
 TUnk7F071634 *Unk7F06FB78(void *a_pWorld) __asm__("fn_7F06FB78");
 void Unk7F070F60(TUnk7F071634 *a_pObject, AFreeCamera *a_pCamera) __asm__("Unk7F070F60__12TUnk80195960P7ACamera");
 void Unk7F0710C4(TUnk7F071634 *a_pObject, APlayerEntity **a_pPlayers) __asm__("Unk7F0710C4__12TUnk80195960i");
@@ -73,32 +72,14 @@ TBOOL Unk7F1C5B08(TUnk80195D14 *a_pPlayers, TINT a_iValue) __asm__("fn_7F1C5B08"
 
 TDEFINE_CLASS(ANickToonsWorldState, ANTWorldGameState, 0x10000, 4);
 
+// The singleton pointer is lbl_80195958 (TUnk80195958 in other units).
+template <> ANickToonsWorldState *TSingleton<ANickToonsWorldState>::ms_pSingleton = TNULL;
+
 ANickToonsWorldState::ANickToonsWorldState()
+    : m_pUnk60(TNULL), m_pUnk64(TNULL), m_iUnk68(0), m_fUnk6C(5.0f), m_fUnk70(5.0f), m_iUnk74(0),
+      m_fUnk7C(5.0f), m_iUnk80(0), m_fUnk84(-1.0f), m_iUnk88(0), m_iUnk8C(0), m_iUnk90(1), m_iUnk94(0),
+      m_iUnk98(0), m_fUnk9C(5.0f), m_iUnkA0(0), m_iUnkA4(0), m_iUnkA8(0xC2), m_pUnkAC(TNULL), m_pUnkB0(TNULL)
 {
-    TUnk80195958::ms_pSingleton = (TUnk80195958 *)this;
-
-    m_pUnk60 = TNULL;
-    m_pUnk64 = TNULL;
-    m_iUnk68 = 0;
-    m_iUnk74 = 0;
-    m_iUnk80 = 0;
-    m_iUnk88 = 0;
-    m_iUnk8C = 0;
-    m_iUnk94 = 0;
-    m_iUnk98 = 0;
-    m_iUnkA0 = 0;
-    m_iUnkA4 = 0;
-    m_pUnkAC = TNULL;
-    m_pUnkB0 = TNULL;
-    m_iUnkA8 = 0xC2;
-    m_fUnk9C = 5.0f;
-    m_fUnk6C = 5.0f;
-    m_fUnk70 = 5.0f;
-    m_fUnk7C = 5.0f;
-    m_fUnk84 = -1.0f;
-    m_iUnk90 = 1;
-
-
     m_iUnk124 = 5;
     m_pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(s_strUnk80196B8C);
     if (g_oTheApp.m_unk70 == -1)
@@ -107,9 +88,6 @@ ANickToonsWorldState::ANickToonsWorldState()
 
 ANickToonsWorldState::~ANickToonsWorldState()
 {
-    Unk7F2AE610(&m_oUnkB4);
-    TUnk80195958::ms_pSingleton = TNULL;
-    this->ANTWorldGameState::~ANTWorldGameState();
 }
 
 void ANickToonsWorldState::OnActivate()

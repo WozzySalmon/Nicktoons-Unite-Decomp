@@ -12,7 +12,7 @@ extern const TFLOAT lbl_800529CC[];
 
 extern TUnk80195730 *lbl_80195730 __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
 
-TBOOL ANickToonsWorldState::Unk7F06F144(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+TBOOL ANickToonsWorldState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     TClass *pClass;
     TBOOL bUnk = m_iUnk98 > 0;

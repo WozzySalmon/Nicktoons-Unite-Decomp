@@ -47,7 +47,7 @@ public:
     void Unk7F06E780();
 
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-    static TUnk80195958 *ms_pSingleton __asm__("lbl_80195958");
+    static TUnk80195958 *ms_pSingleton __asm__("_t10TSingleton1Z20ANickToonsWorldState.ms_pSingleton");
 };
 
 #endif

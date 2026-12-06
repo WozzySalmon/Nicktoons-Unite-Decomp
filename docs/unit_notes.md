@@ -15516,3 +15516,17 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - `ms_iUnk00`/`ms_iUnk04` are 0x801956A4/0x801956A8 (left unnamed in
   symbols.txt: only this constructor uses them, and the compiler stores the
   second one first).
+
+### ANickToonsWorldState: a TSingleton as second base; fn_7F06F144 is ProcessCommand
+- The constructor stores `this` in `.sdata` 0x80195958 right after the
+  ANTWorldGameState constructor and before its own vtable store; the
+  destructor clears it after the member destructor (`m_oUnkB4`) and before
+  `~ANTWorldGameState`. So the class is
+  `ANTWorldGameState, TSingleton<ANickToonsWorldState>`, whose 4 bytes are the
+  old `m_aUnk5C`. Label renamed; TUnk80195958 (the stand-in other units use)
+  now aliases the new name.
+- Constructor: an initializer list in declaration order; destructor: empty
+  (the old body called the member and base destructors by hand).
+- `fn_7F06F144` (in game/ANTWorldGameState.cpp) is slot 7 of the vtable:
+  ANickToonsWorldState's `ProcessCommand` override. Renamed with its unit's
+  `_GLOBAL_.I/.D` functions.

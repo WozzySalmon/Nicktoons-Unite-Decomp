@@ -2,6 +2,7 @@
 #define GAME_ANICKTOONSWORLDSTATE_H
 
 #include "game/ANTWorldGameState.h"
+#include "toshi/TSingleton.h"
 #ifdef ANICKTOONSWORLDSTATE_SOURCE
 #include "game/ALoadingScreenState.h"
 #endif
@@ -106,7 +107,7 @@ public:
 // ANTGameState's); GetClass and the destructor come from TDECLARE_CLASS and
 // ANTWorldGameState.
 class TUnk7F2AE5C0;
-class ANickToonsWorldState : public ANTWorldGameState {
+class ANickToonsWorldState : public ANTWorldGameState, public TSingleton<ANickToonsWorldState> {
     TDECLARE_CLASS();
 
 public:
@@ -114,6 +115,7 @@ public:
     virtual ~ANickToonsWorldState();
 
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent);
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent); // fn_7F06F144, in game/ANTWorldGameState.cpp
     virtual TBOOL Unk7(void *a_pUnk);
     virtual TBOOL Unk8(void *a_pUnk);
     virtual void HideMessage();
@@ -131,7 +133,6 @@ public:
     TBOOL Unk7F06E42C(TInputDevice *a_pDevice) __asm__("fn_7F06E42C");
     void Unk7F06E690(TINT a_iValue) __asm__("fn_7F06E690");
     void Unk7F06E780() __asm__("Unk7F06E780__12TUnk80195958");
-    TBOOL Unk7F06F144(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F06F144");
     TBOOL Unk7F06F2A4(const TInputInterface::InputEvent *a_pEvent);
     TBOOL Unk7F06E314(TINT a_iCommand);
     void Unk7F06E2DC();
@@ -153,7 +154,7 @@ public:
                                         const TInputInterface::InputEvent *a_pEvent,
                                         TINT a_iDoodad);
 
-    TUINT8 m_aUnk5C[4];     // 0x5C
+    // 0x5C: the empty TSingleton base still takes 4 bytes
     AHudElement *m_pUnk60;  // 0x60
     TUnk7F071634 *m_pUnk64; // 0x64
     TINT m_iUnk68;          // 0x68
