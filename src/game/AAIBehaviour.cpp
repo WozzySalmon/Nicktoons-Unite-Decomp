@@ -533,14 +533,16 @@ void *AAIBehaviour::Unk7F1B9338()
     return TNULL;
 }
 
-TINT AAIBehaviour::Unk7F1B9350(TINT a_iUnk)
+// TTRUE when the squared distance a_fDistSq lies within slot 25's range
+// (with a 0.5 margin). The int argument is not read here.
+TBOOL AAIBehaviour::Unk7F1B9350(TINT a_iUnk, TFLOAT a_fDistSq)
 {
-    TFLOAT fUnk = (TFLOAT)a_iUnk;
     TFLOAT fMin, fMax;
-    this->Unk7F1B7F64(&fMin, &fMax);
-    if (fUnk - 0.5f > fMax * fMax)
-        return 0;
-    return (fUnk + 0.5f >= fMin * fMin) ? 1 : 0;
+    Unk7F1B7F64(&fMin, &fMax);
+    TBOOL bInRange = TFALSE;
+    if (!(a_fDistSq - 0.5f > fMax * fMax))
+        bInRange = a_fDistSq + 0.5f >= fMin * fMin;
+    return bInRange;
 }
 
 TVector4 AAIBehaviour::Unk7F1B93D4()

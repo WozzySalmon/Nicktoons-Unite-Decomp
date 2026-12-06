@@ -103,7 +103,7 @@ public:
     // return a value; the base returns 0.
     virtual TINT Unk7F1B833C(ANTCharEntity *a_pEntity); // slot 27
     // AGhostPirateSchedule calls this with an id and tests the result.
-    virtual TINT Unk7F1B9350(TINT a_iUnk); // slot 28
+    virtual TBOOL Unk7F1B9350(TINT a_iUnk, TFLOAT a_fDistSq); // slot 28
     virtual TFLOAT Unk7F1B9C14(); // slot 29
     // Slot 30: AAINavigator's tick asks it about a blocked move (it passes
     // the motor's move result); TRUE ends the move as failed. Returns

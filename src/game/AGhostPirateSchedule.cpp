@@ -72,10 +72,9 @@ TINT AGhostPirateSchedule::Unk7F1C0EC0(TINT a_iUnk)
         (static_cast<TUnk7F0DAF60Entity *>(m_pUnk0C))->m_iUnk468 = 1;
         (static_cast<TUnk7F0DAF60Entity *>(m_pUnk0C))->m_fUnk15C = TUnk80195B34::ms_pSingleton->m_fUnk14;
         TVector4 vPoint;
-        AGhostPirateBehaviour *pTarget = static_cast<AGhostPirateBehaviour *>(m_pUnk20);
-        if (pTarget->Unk7F0C2374(&vPoint, -1, 0, 1, 0, 0, TUnk80195B34::ms_pSingleton->m_fUnk1C) != 0) {
+        if (static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F0C2374(&vPoint, -1, 0, 1, 0, 0, TUnk80195B34::ms_pSingleton->m_fUnk1C) != 0) {
             m_fUnk44 = Unk7F0C7624();
-            return pTarget->Unk7F1B9C20((m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1), a_iUnk);
+            return static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F1B9C20(m_pUnk18->GetSchedule(), a_iUnk);
         }
         return 0;
     }
@@ -91,31 +90,33 @@ void AGhostPirateSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     TINT iUnk = a_iUnk;
     switch (iUnk) {
+    case 0x56:
+    case 0x58:
+    case 0x59:
+    case 0x5A:
+        if (Unk7F0C7660() != 0)
+            Unk7F1C0C58(iUnk, 0);
+        break;
     case 0x57: {
         if (Unk7F0C7660() != 0) {
             Unk7F1C0C58(0x57, 0);
             break;
         }
         m_fUnk44 -= a_fDeltaTime;
-        if (m_fUnk44 > -1.0f) {
+        if (!(m_fUnk44 > 0.0f)) {
             m_fUnk44 = Unk7F0C7624();
             TVector4 vPoint;
             if (static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F0C2374(&vPoint, -1, 0, 1, 0, 0, TUnk80195B34::ms_pSingleton->m_fUnk1C) != 0)
-                static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F1B9C20(-1, 0x57);
+                static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F1B9C20(m_pUnk18->GetSchedule(), 0x57);
             else
                 Unk7F1C0B78(0x57);
             break;
         }
-        static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F0C3568();
-        if (static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F1B9350(0xF) == 0)
+        AGhostPirateBehaviour *pBehaviour = static_cast<AGhostPirateBehaviour *>(m_pUnk20);
+        if (!pBehaviour->Unk7F1B9350(0xF, pBehaviour->Unk7F0C3568()))
             Unk7F1C1A70(a_fDeltaTime);
         break;
     }
-    case 0x56:
-    case 0x5A:
-        if (Unk7F0C7660() != 0)
-            Unk7F1C0C58(iUnk, 0);
-        break;
     default:
         AGhostSchedule::Unk7F1C0358(iUnk, a_fDeltaTime);
         break;
@@ -124,21 +125,17 @@ void AGhostPirateSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 
 void AGhostPirateSchedule::Unk7F1C0B78(TINT a_iUnk)
 {
-    TINT iAttack = a_iUnk;
-
-    if (a_iUnk > 0x57) {
+    switch (a_iUnk) {
+    case 0x57:
+        Unk7F1C0C58(0x57, TFALSE);
+        break;
+    case 0x2A:
+        Unk7F1C0C58(0x2A, TFALSE);
+        break;
+    default:
         AGhostSchedule::Unk7F1C0B78(a_iUnk);
-        return;
+        break;
     }
-    if (a_iUnk == 0x57)
-        iAttack = 0x57;
-    else if (a_iUnk == 0x2A)
-        iAttack = 0x2A;
-    else {
-        AGhostSchedule::Unk7F1C0B78(a_iUnk);
-        return;
-    }
-    Unk7F1C0C58(iAttack, TFALSE);
 }
 
 void AGhostPirateSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
