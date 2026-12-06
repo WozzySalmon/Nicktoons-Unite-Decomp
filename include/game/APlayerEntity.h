@@ -62,7 +62,7 @@ public:
     virtual TFLOAT Unk7F0804EC(); // slot 125
     virtual void *Unk7F079814(); // slot 135
 
-    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) __asm__("fn_7F09F92C"); // slot 6
+    virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F09D9F8"); // slot 11
     virtual void Unk7F08461C(TINT a_iUnk); // slot 18
     virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F0A07C4"); // slot 25
@@ -101,7 +101,6 @@ public:
     void Unk7F0A01F4(TFLOAT a_fDeltaTime);
     void Unk7F09EE98();
     void Unk7F09D9F8(TFLOAT a_fDeltaTime) __asm__("fn_7F09D9F8");
-    TINT Unk7F09F92C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F09F92C");
     // AWeaponPhaseShift reads the weapon state and clears the collision mask.
     TINT Unk7F0A34A8() __asm__("fn_7F0A34A8");
     void Unk7F0A55FC();

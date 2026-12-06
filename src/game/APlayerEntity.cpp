@@ -62,6 +62,7 @@
 #include "game/TUnk80195960.h"
 #include "game/AAIBehaviour.h"
 #include "game/AZombieBase.h"
+#include "game/TUnk7F1277E8.h"
 #include "game/APropSeesaw.h"
 #include "game/TUnk7F1F8870.h"
 #include "game/TUnk7F1E6BEC.h"
@@ -435,6 +436,58 @@ TINT Unk7F09D14CImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry)
         a_pPlayer->m_pUnk3A8->Unk7F1ECAC4();
     }
     return 1;
+}
+
+// The collision flag constants (ACalamitousCollisionEntity uses them too).
+extern const TINT lbl_80197CF8;
+extern const TINT lbl_80197CFC;
+
+// Slot 6: the player's reset (a_iUnk1 1: a restart). A held prop is put
+// down where the player stands (a bomb goes back to the bomb manager, any
+// other prop gets its slot 18), else the player picks the prop up again;
+// then the collision flags, the model's offset, the HUD, the shield and the
+// hand effect are reset before ANTCharEntity's slot 6.
+TBOOL APlayerEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
+{
+    Unk7F0A3240();
+    if (a_iUnk1 == 1) {
+        if (m_iUnk340 == 1) {
+            m_iUnk340 = 0;
+            m_iUnk344 = 0;
+            m_pUnk20->m_vUnk20 = m_vUnk330;
+            m_pUnk20->m_vUnk10 = m_vTranslation;
+            TClass *pBomb = &APropBomb::ms_oClass;
+            if (m_pUnk320->GetClass()->IsA(pBomb)) {
+                TUnk7F1277E8::ms_pSingleton->Unk7F127998(m_pUnk320);
+                m_pUnk320 = TNULL;
+            } else {
+                m_pUnk320->Unk7F08461C(0);
+            }
+        } else if (m_pUnk320 != TNULL) {
+            m_pUnk320 = TNULL;
+            m_pAnimD0->KillAllAnimations();
+        }
+    } else if (m_pUnk320 != TNULL) {
+        m_iUnk340 = 1;
+        m_iUnk344 = 1;
+        m_pUnk320->Unk7F08461C(1);
+        Unk7F0A76EC(0);
+    }
+    m_iUnk24 = lbl_80197CFC | 0x108;
+    m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
+    Unk7F0A33DC();
+    m_iUnk380 = 0;
+    if (m_pUnk458 != TNULL) {
+        m_pUnk458->Unk7F01DFF4(a_iUnk1 ^ 1);
+    }
+    if (m_pUnk3A8->Unk7F1ED4DC()) {
+        m_pUnk3A8->Unk7F1ECBF8();
+    }
+    Unk7F07DB44(0);
+    if (m_pUnk3B4->m_iUnk18 != 0) {
+        m_pUnk3B4->Unk7F1E6144();
+    }
+    return ANTCharEntity::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
 }
 
 // Moves the carried bomb to the player's right hand ("ch_r_locator"), no
@@ -2590,10 +2643,6 @@ void APlayerEntity::Unk7F0A2758(ANTWorldEntity *a_pSender)
     m_iUnk508 = 0;
     m_fUnk504 = 0.0f;
 }
-
-// The collision flag constants (ACalamitousCollisionEntity uses them too).
-extern const TINT lbl_80197CF8;
-extern const TINT lbl_80197CFC;
 
 // Starts a possession of a_pTarget (Danny's overshadow): fails (0) when one
 // is already on, the character is busy (slot 45) or refuses the 0x8B message
