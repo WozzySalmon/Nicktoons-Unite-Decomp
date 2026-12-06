@@ -51,7 +51,7 @@ extern TFLOAT lbl_801959F0 __asm__("lbl_801959F0");
 extern const TFLOAT lbl_80198190 __asm__("lbl_80198190");
 extern const TUINT32 lbl_80197CF8 __asm__("lbl_80197CF8");
 extern const TUINT32 lbl_80197CFC __asm__("lbl_80197CFC");
-extern TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 // A .bss object whose first float Unk7F09B9C8 reads. ProDG reaches it with
 // lis/addi, not through r13, so it is bigger than 8 bytes; a vector is a guess.
 

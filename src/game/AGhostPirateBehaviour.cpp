@@ -18,7 +18,7 @@
 #include "toshi/T2DList.h"
 #include "toshi/TVector4.h"
 
-extern TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 
 TDEFINE_CLASS(AGhostPirateBehaviour, AGhostBehaviour, 0x10000, 16);
 

@@ -13,7 +13,7 @@
 #include "game/TUnk8019599C.h"
 
 // The largest distance accepted by the search in slot 22.
-extern TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 
 TDEFINE_CLASS(ADannyBehaviour, APlayerBehaviour, 0x10000, 16);
 

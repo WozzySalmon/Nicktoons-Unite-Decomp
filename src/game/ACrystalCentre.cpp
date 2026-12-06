@@ -14,8 +14,8 @@
 
 // Pooled string (a TPString8Initialiser table fills it in).
 extern TPString8 lbl_80196FFC __asm__("lbl_80196FFC");
-extern TFLOAT lbl_80198460 __asm__("lbl_80198460");
-extern TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern const TFLOAT lbl_80198460 __asm__("lbl_80198460");
+extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
 TDEFINE_CLASS(ACrystalCentre, ACrystalIce, 0x10000, 16);
 

@@ -23,8 +23,8 @@ TDEFINE_CLASS(AMultiViewportManager, TObject, 0x10000, 4);
 inline const TCHAR *AMultiViewportManager::UnkStripped() { return ""; }
 
 // Other units' functions and data, kept under the original's names.
-extern TFLOAT lbl_801984EC __asm__("lbl_801984EC");
-extern TFLOAT lbl_801984F0 __asm__("lbl_801984F0");
+extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT lbl_801984F0 __asm__("lbl_801984F0");
 extern TINT lbl_80197304 __asm__("lbl_80197304");
 extern TINT lbl_80197308 __asm__("lbl_80197308");
 extern TUnk80195864 *lbl_80195864 __asm__("lbl_80195864");

@@ -82,7 +82,7 @@ TClass *ACalamitous::GetClass() const { return &ms_oClass; }
 TObject *ACalamitous::CreateTObject() { return new ACalamitous(); }
 TObject *ACalamitous::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ACalamitous(); }
 
-extern TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
 extern const TFLOAT g_fPi __asm__("lbl_801984C8");
 extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");

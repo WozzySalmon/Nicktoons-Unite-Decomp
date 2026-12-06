@@ -29,7 +29,7 @@ extern TPString8 lbl_80197180 __asm__("lbl_80197180");
 extern TUnk80195678 *lbl_80195678 __asm__("lbl_80195678");
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 extern TINT lbl_80198068 __asm__("lbl_80198068");
-extern TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
+extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 
 TDEFINE_CLASS(AProjectilePlanktonPulseGrenade, AProjectile, 0x10000, 16);

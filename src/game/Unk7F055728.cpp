@@ -650,8 +650,8 @@ public:
     TUINT8 m_aUnk440[0x100];
 };
 
-extern TFLOAT lbl_80197CAC __asm__("lbl_80197CAC");
-extern TFLOAT lbl_80197CB0 __asm__("lbl_80197CB0");
+extern const TFLOAT lbl_80197CAC __asm__("lbl_80197CAC");
+extern const TFLOAT lbl_80197CB0 __asm__("lbl_80197CB0");
 
 // Makes the two viewports and the camera object.
 void TUnk7F055728::Unk7F05724C()

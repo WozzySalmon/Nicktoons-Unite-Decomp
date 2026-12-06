@@ -3324,7 +3324,7 @@ void APlayerEntity::Unk7F0A6600(TFLOAT a_fDeltaTime)
 // How many nodes, and how far from the leader, fn_7F0A6A28 searches; and the
 // largest float (the first path's cost always wins).
 extern TINT lbl_80195A3C __asm__("lbl_80195A3C");
-extern TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 
 // Where an AI-controlled player regroups (into a_rPosition, which starts as
 // the player's own position): 0 when the player is visible or a spot was

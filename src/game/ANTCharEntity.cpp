@@ -52,12 +52,12 @@
 #include "game/TUnk8004FF50Deleter.h"
 
 // The shared 0.0f in .sdata2, reached through r13.
-extern TFLOAT lbl_80197CDC;
+extern const TFLOAT lbl_80197CDC;
 
 TDEFINE_CLASS_NORUNTIME(ANTCharEntity, ANTWorldEntityAnimated, 0x10000, 1);
 
 extern const TINT lbl_80197CF8;
-extern TFLOAT lbl_801984EC;
+extern const TFLOAT lbl_801984EC;
 extern const TFLOAT lbl_801984C8;
 extern const TFLOAT lbl_801984D0;
 extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);

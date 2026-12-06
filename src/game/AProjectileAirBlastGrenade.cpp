@@ -23,7 +23,7 @@
 extern TPString8 lbl_80196E38;
 extern TPString8 lbl_80196E3C;
 extern TINT lbl_80198068;
-extern TFLOAT lbl_8019806C;
+extern const TFLOAT lbl_8019806C;
 extern const TFLOAT lbl_801984CC;
 extern const TFLOAT lbl_801984D0;
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");

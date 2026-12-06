@@ -13,7 +13,7 @@ TDEFINE_CLASS_NORUNTIME(AShieldPopper, AShield, 0x10000, 1);
 // sdata2 constants the original loads by address.
 extern TPString8 lbl_80197030 __asm__("lbl_80197030");
 extern const TFLOAT lbl_80198384 __asm__("lbl_80198384");
-extern TFLOAT lbl_80198398 __asm__("lbl_80198398");
+extern const TFLOAT lbl_80198398 __asm__("lbl_80198398");
 
 AShieldPopper::AShieldPopper(void *a_pOwner)
     : AShield(lbl_80197030, "fx_vladshieldglow", a_pOwner, 1.4f)

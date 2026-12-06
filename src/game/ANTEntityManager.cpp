@@ -36,7 +36,7 @@ extern void *lbl_80195844 __asm__("lbl_80195844");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TCHAR *lbl_801959D8[] __asm__("lbl_801959D8");
 extern TINT lbl_801959E0 __asm__("lbl_801959E0");
-extern TFLOAT lbl_80197CF0[] __asm__("lbl_80197CF0");
+extern const TFLOAT lbl_80197CF0[] __asm__("lbl_80197CF0");
 
 TDEFINE_CLASS(ANTEntityManager, TObject, 0x10000, 4);
 

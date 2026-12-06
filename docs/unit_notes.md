@@ -15319,3 +15319,9 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   `extern const TFLOAT` in `AShieldVlad.h`, `AShieldPopper.cpp` and
   `AShieldCalamitousVlad.cpp`, as in `AShieldDoomsday.h`/`AShieldJimmy.cpp`.
   The non-const declaration scheduled its load one slot early.
+
+### `.sdata2` float declarations are const (repo-wide)
+- Every `extern`/`static TFLOAT lbl_801...` for a `.sdata2` constant is now
+  `const TFLOAT` (20 files). Only ANTCharEntity `fn_7F078DE0` changed (9 ->
+  4 instructions off; the rest is the open MemClear argument order). No
+  function got worse.

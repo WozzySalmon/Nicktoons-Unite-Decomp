@@ -71,7 +71,7 @@ static TPString8Static s_strAGhostTrigger = "Trigger";
 TDEFINE_CLASS_NORUNTIME(AGhost, AEnemy, 0x10000, 1);
 
 // Functions of still-undecompiled units; their names are their addresses.
-extern TFLOAT lbl_801981D4 __asm__("lbl_801981D4");
+extern const TFLOAT lbl_801981D4 __asm__("lbl_801981D4");
 
 TBOOL Unk7F0777D0(TINT a_iState) __asm__("fn_7F0777D0");
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");

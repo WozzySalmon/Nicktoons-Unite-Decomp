@@ -7,8 +7,8 @@
 #include "toshi/TMemory.h"
 #include "toshi/TVector2.h"
 
-extern TFLOAT lbl_801984E8 __asm__("lbl_801984E8");
-extern TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT lbl_801984E8 __asm__("lbl_801984E8");
+extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 
 TUnk7F2AE338::TUnk7F2AE338()
 {

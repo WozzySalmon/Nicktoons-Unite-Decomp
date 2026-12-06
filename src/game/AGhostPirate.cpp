@@ -42,7 +42,7 @@ static TPString8Static s_strStunnedAwaken = "stunned_awaken";
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
-extern TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 extern const TINT lbl_80197CFC;
 
 TDEFINE_CLASS(AGhostPirate, AGhost, 0x10000, 16);

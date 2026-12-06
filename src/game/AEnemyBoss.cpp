@@ -16,7 +16,7 @@
 #include "toshi/TMemory.h"
 
 // The largest distance returned when the search finds no other character.
-extern TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 
 TDEFINE_CLASS_NORUNTIME(AEnemyBoss, AEnemy, 0x10000, 1);
 
