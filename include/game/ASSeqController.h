@@ -17,6 +17,7 @@
 #include "game/ASSeqFade.h"
 
 class ANTWorldEntity;
+class TUnk7F23A0D8;
 class TUnk7F23AB94;
 class ASSeqFade;
 
@@ -129,7 +130,7 @@ public:
     TINT m_iNumActors;                           // 0x38
     ANTWorldEntity **m_apActors;                 // 0x3C
     TUINT *m_apUnk40;                            // 0x40: one bit per actor
-    T2DynamicVector<ANTWorldEntity *> m_vecUnk44; // 0x44
+    T2DynamicVector<TUnk7F23A0D8 *> m_vecUnk44; // 0x44: the actors taking part (their sequence interface)
     ASSeqFade *m_pFade;                          // 0x5C
     TBOOL m_bUnk60;                              // 0x60
     TString8 m_strUnk64;                         // 0x64

@@ -15688,3 +15688,15 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   changed, Unk7F12D944 (`Unk92` on each target) and Unk7F12F3F4 match.
 - Unk7F084714 is left with 13 register differences (index in r9 / object in r10
   in the original, r0 / r11 here) around the `Unk91` call.
+
+### ASSeqController's actor vector holds TUnk7F23A0D8 * (the sequence-actor interface)
+- `m_vecUnk44` was `T2DynamicVector<ANTWorldEntity *>`, but the unit calls its own
+  copies of Clear/IsEmpty/Begin/End/Erase/PushBack and the vector destructor, and
+  under `-frepo` the ANTWorldEntity * copies live elsewhere (0x7F0E14BC, 0x7F15D2C8).
+  The element type is ANTWorldEntity's first base `TUnk7F23A0D8`, whose code is in
+  this unit. The seven copies and the vtable (0x800A7BE8) are renamed to the
+  `t15T2DynamicVector1ZP12TUnk7F23A0D8` forms. Erase's iterator parameter mangles
+  as `..._8Iterator` (GCC adds `_` after a class name ending in a digit).
+- Unk7F23AF1C is 1 instruction off: the original builds the PushBack argument
+  address as `add r4, r0(base), r4(index)`; `m_apActors[a_iIndex]` gives index first.
+  Only `(TUnk7F23A0D8 *&)m_apActors[a_iIndex]` matches, which is not natural code.

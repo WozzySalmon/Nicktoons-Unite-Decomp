@@ -120,8 +120,8 @@ void ASSeqController::Unk7F23A678()
     m_vecUnk08.Clear();
 
     while (!m_vecUnk44.IsEmpty()) {
-        T2DynamicVector<ANTWorldEntity *>::Iterator itActor = m_vecUnk44.Begin();
-        ANTWorldEntity *pActor = itActor.Value();
+        T2DynamicVector<TUnk7F23A0D8 *>::Iterator itActor = m_vecUnk44.Begin();
+        TUnk7F23A0D8 *pActor = itActor.Value();
         m_vecUnk44.Erase(itActor);
         delete pActor;
     }
@@ -262,8 +262,8 @@ void ASSeqController::Unk7F23AF1C(TINT a_iIndex, ANTWorldEntity *a_pActor, TBOOL
 {
     m_apActors[a_iIndex] = a_pActor;
     if (a_bUpdate) {
-        T2DynamicVector<ANTWorldEntity *>::Iterator it = m_vecUnk44.Begin();
-        T2DynamicVector<ANTWorldEntity *>::Iterator itEnd = m_vecUnk44.End();
+        T2DynamicVector<TUnk7F23A0D8 *>::Iterator it = m_vecUnk44.Begin();
+        T2DynamicVector<TUnk7F23A0D8 *>::Iterator itEnd = m_vecUnk44.End();
         TBOOL bFound = TFALSE;
         for (; it != itEnd; ++it) {
             if (it.Value() == m_apActors[a_iIndex]) {
@@ -299,8 +299,8 @@ void ASSeqController::Unk7F23B078(TINT a_iIndex, TINT a_iFlag)
 
 void ASSeqController::Unk7F23B098(TINT a_iActor, TINT a_iUnk)
 {
-    T2DynamicVector<ANTWorldEntity *>::Iterator it = m_vecUnk44.Begin();
-    T2DynamicVector<ANTWorldEntity *>::Iterator itEnd = m_vecUnk44.End();
+    T2DynamicVector<TUnk7F23A0D8 *>::Iterator it = m_vecUnk44.Begin();
+    T2DynamicVector<TUnk7F23A0D8 *>::Iterator itEnd = m_vecUnk44.End();
     for (; it != itEnd; ++it) {
         if (it.Value() == m_apActors[a_iActor])
             Unk7F23B078(a_iActor, 1);
