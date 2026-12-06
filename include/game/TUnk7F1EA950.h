@@ -26,6 +26,8 @@ public:
     void Unk7F1EAD74(TFLOAT a_fDeltaTime);
     // Shortens the time left while breaking.
     void Unk7F1EB01C();
+    // True while the chains hold someone (AWalker's death breaks them).
+    TBOOL IsActive() const { return m_iUnkF4 != 0; }
 
     static const TFLOAT ms_afSpeeds[3];
     static const TFLOAT ms_afHeights[3];

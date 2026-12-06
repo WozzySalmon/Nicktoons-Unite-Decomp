@@ -638,16 +638,14 @@ void AWalker::Unk7F07C2F0(TINT a_iState)
 
 void AWalker::Unk7F0F4DA8()
 {
+    TFLOAT fBest = 0.0f;
     m_iUnkA74 = 0;
-    TFLOAT fMin = 0.0f;
     for (TINT i = 0; i < 4; i++) {
-        ANTWorldEntity *pPoint = m_aPointsAA8[i];
         if (m_aFlagsAB8[i] == 0) {
-            TFLOAT fDist = TVector4::DistanceSq(pPoint->m_vTranslation,
-                static_cast<ANTCharEntity *>(this)->m_vUnk70);
-            if (!(fDist <= fMin)) {
+            TFLOAT fDist = TVector4::DistanceSq(m_aPointsAA8[i]->m_vTranslation, m_vTranslation);
+            if (!(fDist <= fBest)) {
                 m_iUnkA74 = i;
-                fMin = fDist;
+                fBest = fDist;
             }
         }
     }
@@ -720,15 +718,9 @@ void AWalker::Unk7F07C86C(TFLOAT a_fDeltaTime)
 
 void AWalker::Unk7F084690()
 {
-    TINT iAttack = 1;
-    if (m_oUnk780.m_iUnkF4 == 0)
-        iAttack = 0;
-    if (iAttack != 0)
+    if (m_oUnk780.IsActive())
         m_oUnk780.Unk7F1EAA00();
-    TINT iShield = 1;
-    if (m_oShield890.m_iUnk150 == 0)
-        iShield = 0;
-    if (iShield != 0)
+    if (m_oShield890.IsActive())
         m_oShield890.Unk7F1F7BE0();
     m_oUnkAD0.Unk7F1E3988();
 }
@@ -817,10 +809,7 @@ void AWalker::Unk7F083414(void *a_pUnk, TINT a_iCount)
 
 void AWalker::Unk7F084708()
 {
-    TINT iShield = 1;
-    if (m_oShield890.m_iUnk150 == 0)
-        iShield = 0;
-    if (iShield == 0)
+    if (!m_oShield890.IsActive())
         return;
 
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);

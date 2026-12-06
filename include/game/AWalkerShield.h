@@ -27,6 +27,8 @@ public:
     void BuildAnimation(); // fn_7F1F7738
     void Unk7F1F7B64();
     void Unk7F1F7BE0();
+    // True while the shield is up (AWalker's death drops it).
+    TBOOL IsActive() const { return m_iUnk150 != 0; }
 
     TINT m_iUnk150;                  // 0x150
     TUnk7F022F6C *m_pAnimation154;   // 0x154
