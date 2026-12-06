@@ -2,6 +2,7 @@
 #define GAME_TUNK801956A0_H
 
 #include "toshi/Defines.h"
+#include "toshi/TSingleton.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/TInputDeviceMouse.h"
 #include "toshi/TInputDeviceKeyboard.h"
@@ -35,7 +36,7 @@ inline void ClearCommand(TUnkCommand *a_pCommand)
 
 // The input map singleton at lbl_801956A0 (its unit is game/Unk7F026E40.cpp),
 // with only what the game states call.
-class TUnk801956A0 { // 0x70 bytes, vtable at 0x6C
+class TUnk801956A0 : public TSingleton<TUnk801956A0> { // 0x70 bytes, vtable at 0x6C
 public:
     class DeviceNode : public T2DList<DeviceNode>::Node {
     public:
@@ -101,7 +102,7 @@ public:
     static TINT ms_iUnk00;
     static TINT ms_iUnk04;
 
-    TINT m_iUnk00;                            // 0x00
+    // 0x00: the empty TSingleton base still takes 4 bytes
     TInputDeviceMouse *m_pMouse;              // 0x04
     TInputDeviceKeyboard *m_pKeyboard;        // 0x08
     DeviceList m_oActiveDevices;              // 0x0C
@@ -114,7 +115,6 @@ public:
     T2Array<TUnk801956BC *, 4> m_apCommands;  // 0x58
     TFLOAT m_fUnk68;                          // 0x68
 
-    static TUnk801956A0 *ms_pSingleton __asm__("lbl_801956A0");
 };
 
 #endif

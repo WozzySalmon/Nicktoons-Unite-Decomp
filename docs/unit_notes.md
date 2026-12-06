@@ -15503,3 +15503,16 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   64-byte `TMatrix44::IDENTITY` copy swaps its source and destination
   registers (r8/r10) in every form tried (local, assignment, by-value
   parameter, outside the loop) and in every ProDG version.
+
+### AInputMap: TUnk801956A0 is a TSingleton; constructor and destructor match
+- The constructor stores `this` in `.sdata` 0x801956A0 before the vtable
+  store and the destructor clears it last: a `TSingleton<TUnk801956A0>` base
+  (the old `m_iUnk00`). Label renamed; ANTWorldGameState and
+  ANickToonsWorldState no longer declare `lbl_801956A0` themselves.
+- Constructor: `TKernelInterface::GetSingleton()->LoadInterface(TString8(...))`
+  with a temporary (the singleton is loaded before the string is built), and
+  `pInterface->IsA(&TInputInterface::ms_oClass)` through TObject's inline
+  `IsA` (it evaluates the class address before the virtual `GetClass` call).
+- `ms_iUnk00`/`ms_iUnk04` are 0x801956A4/0x801956A8 (left unnamed in
+  symbols.txt: only this constructor uses them, and the compiler stores the
+  second one first).

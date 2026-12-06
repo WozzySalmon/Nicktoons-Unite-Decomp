@@ -203,7 +203,7 @@ void Unk7F02746C() { ANickToonsWorldState::Unk7F06E9E4(0); }
 void Unk7F027490() { TUnk80195D0C::ms_pSingleton->Unk7F1C549C(1); }
 void Unk7F0274B8() { Unk7F00D3BC(); }
 
-TUnk801956A0 *TUnk801956A0::ms_pSingleton;
+template <> TUnk801956A0 *TSingleton<TUnk801956A0>::ms_pSingleton = TNULL;
 TINT TUnk801956A0::ms_iUnk00;
 TINT TUnk801956A0::ms_iUnk04;
 
@@ -211,18 +211,14 @@ TUnk801956A0::TUnk801956A0()
     : m_pMouse(TNULL), m_pKeyboard(TNULL), m_oInputListener(), m_oDeviceStatusListener(), m_iUnk48(0),
       m_oEmitter(this), m_fUnk68(0.0f)
 {
-    ms_pSingleton = this;
     ms_iUnk00 = 0;
     ms_iUnk04 = 0;
 
-    {
-        TString8 sInterface("TInputGCInterface");
-        TKernelInterface::GetSingleton()->LoadInterface(sInterface);
-    }
+    TKernelInterface::GetSingleton()->LoadInterface(TString8("TInputGCInterface"));
     const TClass *pClass = TClass::Find("TInputGCInterface", TNULL);
     TObject *pInterface = pClass->CreateObject();
     if (pInterface)
-        pInterface->GetClass()->IsA(&TInputInterface::ms_oClass);
+        pInterface->IsA(&TInputInterface::ms_oClass);
 
     for (TINT i = 0; i < 10; i++) {
         DeviceNode *pNode = static_cast<DeviceNode *>(TMalloc(sizeof(DeviceNode), TNULL, TNULL, -1));
@@ -240,7 +236,6 @@ TUnk801956A0::~TUnk801956A0()
     m_oFreeNodes.Unk7F0280D8();
     m_oActiveDevices.Unk7F0280D8();
     delete TInputInterface::GetSingleton();
-    ms_pSingleton = TNULL;
 }
 
 TBOOL TUnk801956A0::Init()

@@ -47,7 +47,6 @@
 extern TPString8 s_strUnk80196B8C __asm__("lbl_80196B8C");
 extern TINT lbl_80195F34;
 extern TINT lbl_80195DE4;
-extern TUINT8 lbl_801956A0[];
 
 TINT Unk7F006238(void *a_pUnk) __asm__("fn_7F006238");
 // TUnk801959B8's constructor (game/AFloatHudElement.cpp).
