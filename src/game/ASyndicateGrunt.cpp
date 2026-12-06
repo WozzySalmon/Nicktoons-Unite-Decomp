@@ -49,6 +49,7 @@
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/TUnk80195B7C.h"
 #include "game/TUnk801958E8.h"
+#include "game/TUnk7F068444.h"
 #include "game/ANTEntityManager.h"
 #include "game/TUnk80195C20.h"
 #include "game/TUnk80195D40.h"
@@ -535,46 +536,31 @@ void ASyndicateGrunt::Unk7F0C9760()
         lbl_80127F20.Set(0.1f, 0.1f, 0.1f, 1.0f);
         lbl_801973B0 = 1;
     }
-    ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(this);
-    TRef<AModelInstance> oModel(pEntity->m_pAnimD0->GetModelInstance());
+    // The shock: a short sweep down from the hand bone.
+    ANTCharEntity *pChar = this;
     TMatrix44 oMatrix;
-    Unk7F05C25C(0, m_iBone404, oMatrix);
-    TVector4 vResult;
-    TFLOAT fRadius = 0.05f;
-    void *pOut1, *pOut2;
-    TObject *pFound = Unk7F063110(
-        TUnk801958E8::ms_pSingleton, &vResult, &lbl_80127F20, &TVector4::VEC_NEGY,
-        fRadius, &pOut1, &pOut2, TNULL, (void *)pEntity->m_oComponents.m_pMotor, 0.0f, 0, 0, -0x93, 0x27);
-    if (pFound == TNULL || (TUINT)(((TUnk7F0649Node *)pFound)->m_iUnk0 - 1) > 1)
+    pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iBone404, oMatrix);
+    const TVector4 &rStart = oMatrix.GetTranslation();
+    TVector4 vNormal;
+    TINT iOut;
+    TFLOAT fDelta = 0.05f;
+    TUnk7F068444 *pHit = (TUnk7F068444 *)TUnk801958E8::ms_pSingleton->Unk7F063110(
+        rStart, lbl_80127F20, TVector4::VEC_NEGY, &fDelta, &vNormal, 0.0f, &iOut, pChar->m_pUnk20, TNULL, 0,
+        -0x93, 0x27);
+    if (pHit == TNULL || (TUINT)(pHit->m_iUnk3C - 1) > 1)
         return;
-    ANTWorldEntity *pTarget = &static_cast<ANTWorldEntity &>(*pFound);
-    AAIBehaviour *pBehaviour = TNULL;
-    if (pEntity->m_iUnk2B4 == 0) {
-        pBehaviour = ((ANTWorldEntity *)pEntity)->FindComponent<AAIBehaviour>();
-        if (!pBehaviour->Unk7F1B833C(static_cast<ANTCharEntity *>(pTarget)))
-            return;
-    } else {
-        // The original reads the component list at +0x28 of the pointer at
-        // 0x2B8 without adjusting it.
-        ANTWorldEntity *pRoot = (ANTWorldEntity *)(void *)pEntity->m_pUnk2B8;
-        T2SList<ANTEntityComponent>::Iterator end(&pRoot->m_oComponentList.m_oRoot);
-        for (T2SList<ANTEntityComponent>::Iterator it = pRoot->m_oComponentList.m_oRoot.Next();
-             it != end; it++) {
-            if (it->GetClass()->IsA(&AAIBehaviour::ms_oClass)) {
-                pBehaviour = (AAIBehaviour *)((ANTEntityComponent *)it);
-                break;
-            }
-        }
-        if (!pBehaviour->Unk7F1B833C(static_cast<ANTCharEntity *>(pTarget)))
-            return;
+    ANTCharEntity &rTarget = static_cast<ANTCharEntity &>(*pHit->m_pUnk34);
+    if ((pChar->m_iUnk2B4 == 0 && FindComponent<AAIBehaviour>()->Unk7F1B833C(&rTarget) != 0) ||
+        (pChar->m_iUnk2B4 == 1 &&
+         reinterpret_cast<ANTWorldEntity *>(pChar->m_pUnk2B8)->FindComponent<AAIBehaviour>()->Unk7F1B833C(&rTarget) != 0)) {
+        TVector4 vHit = rStart;
+        if (pChar->m_iUnk2B4 == 1)
+            rTarget.Unk7F084650(static_cast<TObject *>(this), 0x2D, &vHit);
+        else
+            rTarget.Unk7F084650(static_cast<TObject *>(this), 0x3C, &vHit);
+        if (Unk7F0BFE78(&rTarget))
+            m_iUnk408 = 0;
     }
-    TVector4 vHit = vResult;
-    if (pEntity->m_iUnk2B4 == 1)
-        ((AAIBehaviour *)pTarget)->Unk7F1B889C();
-    else
-        ((AAIBehaviour *)pTarget)->Unk7F1B889C();
-    Unk7F0BFE78(static_cast<ANTCharEntity *>(pTarget));
-    m_iUnk408 = 0;
 }
 
 void ASyndicateGrunt::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
