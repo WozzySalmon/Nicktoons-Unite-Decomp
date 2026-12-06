@@ -1556,3 +1556,8 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   still have `lbl_` names in the original. A derived class with nothing to
   destroy has a destructor that stores only the base vtable, so two
   destructors look alike; each vtable's slot 1 says which is which.
+- **A constant object with a constructor is built at run time.**
+  `static const TVector4 s_v(1, 0.1f, 2.5f, 9);` goes to `.bss` with a
+  constructor call in the static initialiser. A 16-byte `.rodata` constant
+  copied as one block (`lwz` words 0, 3, 1, 2) is a plain
+  `static const TFLOAT s_af[4]` read as `*(const TVector4 *)s_af`.
