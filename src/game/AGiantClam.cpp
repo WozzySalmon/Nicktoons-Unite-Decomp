@@ -188,16 +188,22 @@ void AGiantClam::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) {}
 
 void AGiantClam::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
-    ANTCharEntity *pChar = &static_cast<ANTCharEntity &>(*this);
-    Unk7F0E088C(TNULL);
-    m_vUnk420 = TVector4::VEC_ZERO;
-    if (pChar->Unk7F084614() == 0x3D) {
-        AAIBehaviour *pBehaviour = static_cast<AAIBehaviour *>(
-            static_cast<ANTWorldEntity &>(*this).m_oComponents.m_pBehaviour);
-        Unk7F0E088C(static_cast<ANTCharEntity *>(pBehaviour->Unk7F1B9338()));
-        AGiantClamSchedule *pSchedule = static_cast<ANTWorldEntity &>(*this).FindComponent<AGiantClamSchedule>();
-        if (pSchedule != TNULL)
-            ((AAISchedule *)pSchedule)->SetUnk10(0x3C);
+    const TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
+    AAnimationBreakpoint *pBreakpoint = static_cast<AAnimationBreakpoint *>(a_pUnk);
+    if (pBreakpoint->GetClass() != pClass
+        || !(static_cast<AAnimationBreakpointFrame *>(pBreakpoint)->m_strName == lbl_80196BE0))
+        return;
+
+    if (Unk7F084624() == 0x3D) {
+        AAIBehaviour *pBehaviour = (AAIBehaviour *)m_oComponents.GetBehaviour();
+        if (pBehaviour->Unk7F1B9338() == TNULL)
+            static_cast<ANTWorldEntity &>(*this).FindComponent<AGiantClamSchedule>()->Unk7F1C1548(0x3C);
+        else
+            Unk7F0E088C(static_cast<ANTCharEntity *>(
+                ((AAIBehaviour *)m_oComponents.GetBehaviour())->Unk7F1B9338()));
+    } else if (Unk7F084624() == 0x3E) {
+        Unk7F0E088C(TNULL);
+        m_vUnk420 = TVector4::VEC_ZERO;
     }
 }
 
