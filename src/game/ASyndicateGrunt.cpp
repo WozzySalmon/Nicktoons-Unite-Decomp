@@ -426,59 +426,53 @@ void ASyndicateGrunt::Unk7F07C86C(TFLOAT a_fDeltaTime)
 
 void ASyndicateGrunt::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
-    if (a_pBreakpoint->GetClass()->operator==(AAnimationBreakpointFrame::ms_oClass) != TTRUE)
+    const TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    if (pFrame->GetClass() != pClass)
         return;
-    AAnimationBreakpointFrame *pFrame = (AAnimationBreakpointFrame *)a_pBreakpoint;
-    ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(this);
     if (pFrame->m_strName == s_strImpactStartSG.m_oString) {
         m_iUnk408 = 1;
-        return;
-    }
-    if (pFrame->m_strName == s_strImpactEndSG.m_oString) {
+    } else if (pFrame->m_strName == s_strImpactEndSG.m_oString) {
         m_iUnk408 = 0;
-        return;
-    }
-    if (pFrame->m_strName == s_strGruntBombSG.m_oString) {
-        TRef<AModelInstance> oModel(pEntity->m_pAnimD0->GetModelInstance());
+    } else if (pFrame->m_strName == s_strGruntBombSG.m_oString) {
+        // Throws a bomb from the hand bone, forward and up.
+        ANTCharEntity *pChar = this;
+        TVector4 vStart;
+        TVector4 vVelocity;
         TMatrix44 oBone;
-        Unk7F05C25C(&oModel, m_iBone404, oBone);
-        TMatrix44 oTransform = oBone;
-        TVector4 vDirection = pEntity->Unk7F084050();
-        vDirection.Multiply(-2.0f);
-        vDirection.Multiply(3.5f);
+        pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iBone404, oBone);
+        vStart = oBone.GetTranslation();
+        vVelocity = pChar->Unk7F084050();
+        vVelocity.y = -2.0f;
+        vVelocity.Multiply(3.5f);
         Unk7F0C9E34();
-        m_pUnk420 = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0, oTransform.AsBasisVector4(BASISVECTOR_RIGHT), vDirection);
+        m_pUnk420 = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0, vStart, vVelocity);
         if (m_pUnk420 != TNULL) {
             m_fUnk41C = 0.0f;
-            m_pUnk420->m_pUnk40 = pEntity;
+            m_pUnk420->m_pUnk40 = pChar;
             m_pUnk420->m_iUnk54 = m_iBone404;
             m_pUnk420->m_iUnk50 = 1;
         }
-        return;
-    }
-    if (pFrame->m_strName == s_strBombReleaseSG.m_oString) {
+    } else if (pFrame->m_strName == s_strBombReleaseSG.m_oString) {
         if (m_pUnk420 != TNULL) {
-            TVector4 vDirection = pEntity->Unk7F084050();
-            vDirection.Multiply(-2.0f);
-            vDirection.Multiply(3.5f);
-            ((AProjectileGruntBomb *)m_pUnk420)->Unk7F186298(vDirection);
+            TVector4 vVelocity;
+            vVelocity = Unk7F084050();
+            vVelocity.y = -2.0f;
+            vVelocity.Multiply(3.5f);
+            ((AProjectileGruntBomb *)m_pUnk420)->Unk7F186298(vVelocity);
             m_pUnk420 = TNULL;
         }
-        return;
-    }
-    if (pFrame->m_strName == s_strGruntShockSG.m_oString) {
-        TRef<AModelInstance> oModel(pEntity->m_pAnimD0->GetModelInstance());
+    } else if (pFrame->m_strName == s_strGruntShockSG.m_oString) {
+        ANTCharEntity *pChar = this;
+        TVector4 vPosition;
         TMatrix44 oBone;
-        Unk7F05C25C(&oModel, m_iBone404, oBone);
-        TMatrix44 oTransform = oBone;
+        pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iBone404, oBone);
+        vPosition = oBone.GetTranslation();
         TINT iId = 0x3D;
-        if (pEntity->m_iUnk2B4 != 0)
+        if (pChar->m_iUnk2B4 != 0)
             iId = 0x2E;
-        TUnk80195D50::ms_pSingleton->Unk7F1E0B30(pEntity, iId, &oTransform.AsBasisVector4(BASISVECTOR_RIGHT), 0,
-            1.0f, 16.0f, -90.0f, 0.35f);
-        return;
-    }
-    if (pFrame->m_strName == s_strSoundImpactSG.m_oString) {
+        TUnk80195D50::ms_pSingleton->Unk7F1E0B30(pChar, iId, &vPosition, 0, 1.0f, 16.0f, -90.0f, 0.35f);
+    } else if (pFrame->m_strName == s_strSoundImpactSG.m_oString) {
         Unk7F0BDF20(0x108);
     }
 }
