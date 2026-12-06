@@ -72,9 +72,9 @@ void AWeaponQuarterBackGear::Unk7F18BA14(void *a_pEntity)
 
 void AWeaponQuarterBackGear::Unk7F18B490(TBOOL a_bUnk)
 {
-    if (m_pUnk04 != TNULL)
+    if (Unk7F0D11F4(0, &m_pUnk04))
         m_pUnk04->Unk7F05C010(a_bUnk);
-    if (m_pUnk30 != TNULL)
+    if (Unk7F0D11F4(0, &m_pUnk30))
         m_pUnk30->Unk7F05C010(a_bUnk);
 }
 
@@ -302,13 +302,12 @@ void AWeaponQuarterBackGear::Unk7F198708()
 
 void AWeaponQuarterBackGear::Unk7F198BD0(TFLOAT a_fDeltaTime)
 {
-    if (m_fUnk44 < 0.0f) {
+    if (!(m_fUnk44 < 0.0f)) {
+        m_fUnk44 -= a_fDeltaTime;
+    } else {
         TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F44,
             ((ANTWorldEntity *)m_pEntity)->m_vTranslation, TVector4::VEC_NEGY, TTRUE);
         m_fUnk44 = 0.1f;
-    }
-    else {
-        m_fUnk44 -= a_fDeltaTime;
     }
 }
 

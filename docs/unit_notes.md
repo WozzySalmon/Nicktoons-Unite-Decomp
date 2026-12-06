@@ -15978,3 +15978,8 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - `game/AWeaponPhaseShift.cpp`: Unk7F197320 reloads `m_pEntity` in each
   branch (after the store to 0x1C) and matches; Unk7F19725C does the same
   and is 2 off (the original loads the second global before the `rlwinm`).
+- `game/AWeaponQuarterBackGear.cpp` (20/26 VERIFIED): Unk7F18B490 tests
+  both counted models with `Unk7F0D11F4(0, &ref)` (the out-of-line TRef
+  test) before calling them; Unk7F198BD0 is `if (!(m_fUnk44 < 0.0f))
+  m_fUnk44 -= dt; else { spawn; m_fUnk44 = 0.1f; }` (the subtraction is the
+  fall-through).
