@@ -47,7 +47,7 @@ void APropPausedPlatform::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 m_iUnk194++;
                 TUnk7F14E150 *pNext = &pEntries->m_pEntries[m_iUnk194];
                 m_oUnk1C0 = pNext->m_oUnk10;
-                Unk7F15000C(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0, pEntry->m_af20[4]);
+                Unk7F14FEEC(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0, pEntry->m_af20[4]);
             }
         } else if (m_iUnk260 == 1) {
             if (m_iUnk194 > 0) {
@@ -56,7 +56,7 @@ void APropPausedPlatform::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 m_iUnk194--;
                 TUnk7F14E150 *pNext = &pEntries->m_pEntries[m_iUnk194];
                 m_oUnk1C0 = pNext->m_oUnk10;
-                Unk7F15000C(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0, pEntry->m_af20[4]);
+                Unk7F14FEEC(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0, pEntry->m_af20[4]);
             }
         }
     }

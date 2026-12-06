@@ -16,11 +16,21 @@ public:
     {
     }
 
-    virtual ~TUnk7F0D5074();
+    virtual ~TUnk7F0D5074()
+    {
+        Clear();
+        if (m_pAllocator != TNULL)
+            Reallocate(0, sizeof(TUnk7F14E150));
+        else
+            m_poElements = TNULL;
+    }
 
     TINT Unk7F0D5074();
+    TUnk7F14E150 *GetEntries() TSTRIPPED;
     void Clear();
     void PushBack(const TUnk7F14E150 &a_rEntry);
 };
+
+inline TUnk7F14E150 *TUnk7F0D5074::GetEntries() { return m_pEntries; }
 
 #endif

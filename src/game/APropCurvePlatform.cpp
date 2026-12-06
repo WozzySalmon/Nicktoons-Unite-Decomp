@@ -77,68 +77,67 @@ void APropCurvePlatform::Unk90(const TVector4 &a_rPos1, const TVector4 &a_rPos2,
 {
     m_iUnk198 = 1;
     TVector4 vPos = m_vTranslation;
-    TVector4 vDir = vPos - a_rPos1;
+    TVector4 vDiff;
+    vDiff = vPos - a_rPos1;
     TVector4 vClosest;
-    if (vDir.Magnitude() > 1e-5f)
-        vClosest = a_rPos1;
-    else
+    if (!(vDiff.Magnitude() > 1e-5f))
         vClosest = vPos;
+    else
+        vClosest = a_rPos1;
 
     if (m_iUnk270 == 0) {
-        if (!m_vUnk260.IsEqual(TVector4::VEC_ZERO)) {
+        TBOOL bHasCurve = !m_vUnk260.IsEqual(TVector4::VEC_ZERO);
+        if (bHasCurve) {
             Unk7F14FEEC(vClosest, m_vUnk260, &m_vUnk1E0, m_fUnk190);
             TFLOAT fStep = (TFLOAT)(m_iUnk1F4 / 3);
-            TVector4 vStart = m_vUnk260 - m_vUnk1E0 * fStep;
-            TVector4 vScaled;
-            vScaled.Multiply(m_vUnk1E0, a_fDeltaTime);
-            TBOOL bDone = Unk7F15000C(TUnk7F15000C(vClosest),
-                                      TUnk7F15000C(vStart),
-                                      &vScaled, a_fDeltaTime);
+            TVector4 vStart = TVector4::VEC_ZERO;
+            vStart.x = m_vUnk260.x - m_vUnk1E0.x * fStep;
+            vStart.y = m_vUnk260.y - m_vUnk1E0.y * fStep;
+            vStart.z = m_vUnk260.z - m_vUnk1E0.z * fStep;
+            TBOOL bDone = Unk7F15000C(vClosest, vStart, m_vUnk1E0 * a_fDeltaTime, vPos, m_vUnk180);
             Unk7F084118(vPos);
-            if (bDone != 0) {
+            if (bDone) {
                 m_iUnk1F0 = m_iUnk270;
                 m_iUnk270 = 1;
             }
         } else {
-            TVector4 vMid = m_oUnk1C0;
-            Unk7F14FEEC(vClosest, vMid, &m_vUnk1E0, m_fUnk190);
-            TVector4 vScaled;
-            vScaled.Multiply(m_vUnk1E0, a_fDeltaTime);
-            TBOOL bDone = Unk7F15000C(TUnk7F15000C(vClosest),
-                                      m_oUnk1C0, &vScaled, a_fDeltaTime);
+            Unk7F14FEEC(vClosest, m_oUnk1C0, &m_vUnk1E0, m_fUnk190);
+            TBOOL bDone = Unk7F15000C(vClosest, m_oUnk1C0, m_vUnk1E0 * a_fDeltaTime, vPos, m_vUnk180);
             Unk7F084118(vPos);
-            if (bDone != 0)
+            if (bDone)
                 m_iUnk198 = 0;
         }
     } else {
         TINT iCount = g_iUnk80195BE0;
         g_iUnk80195BE0 = iCount + 1;
-        TFLOAT fInc = (TFLOAT)iCount * (m_fUnk190 * 0.5f) * a_fDeltaTime;
-        if (fInc >= 1.0f)
-            fInc = 1.0f;
+        TFLOAT fT = (TFLOAT)iCount * (m_fUnk190 * 0.5f) * a_fDeltaTime;
+        if (!(fT < 1.0f))
+            fT = 1.0f;
 
-        TBOOL bMoved = !m_vTranslation.IsEqual(a_rPos1);
+        TBOOL bMoved = !vPos.IsEqual(a_rPos1);
         TVector4 vStart;
         if (bMoved) {
             vStart = vPos;
-            m_iUnk1F0 = bMoved;
-            TFLOAT fStep = (TFLOAT)(m_iUnk1F4 / 3);
-            vStart = m_vUnk260 - m_vUnk1E0 * fStep;
         } else {
-            vStart = vPos;
             Unk7F14FEEC(a_rPos1, m_vUnk260, &m_vUnk1E0, m_fUnk190);
             m_iUnk1F0 = bMoved;
             TFLOAT fStep = (TFLOAT)(m_iUnk1F4 / 3);
-            vStart = m_vUnk260 - m_vUnk1E0 * fStep;
+            vStart = TVector4::VEC_ZERO;
+            vStart.x = m_vUnk260.x - m_vUnk1E0.x * fStep;
+            vStart.y = m_vUnk260.y - m_vUnk1E0.y * fStep;
+            vStart.z = m_vUnk260.z - m_vUnk1E0.z * fStep;
         }
 
-        Unk7F14FEEC(a_rPos1, m_vUnk260, &m_vUnk1E0, m_fUnk190);
+        Unk7F14FEEC(m_vUnk260, m_oUnk1C0, &m_vUnk1E0, m_fUnk190);
         m_iUnk1F0 = 0;
         TFLOAT fStep = (TFLOAT)(m_iUnk1F4 / 3);
-        TVector4 vEnd = m_vUnk260 + m_vUnk1E0 * fStep;
-        TBOOL bDone = Unk91(&vStart, &m_vUnk260, &vEnd, &vPos, fInc);
+        TVector4 vEnd = TVector4::VEC_ZERO;
+        vEnd.x = m_vUnk260.x + m_vUnk1E0.x * fStep;
+        vEnd.y = m_vUnk260.y + m_vUnk1E0.y * fStep;
+        vEnd.z = m_vUnk260.z + m_vUnk1E0.z * fStep;
+        TBOOL bDone = Unk91(vStart, m_vUnk260, vEnd, vPos, fT);
         Unk7F084118(vPos);
-        if (bDone != 0) {
+        if (bDone) {
             m_iUnk270 = 0;
             m_iUnk198 = 0;
             g_iUnk80195BE0 = 1;
@@ -146,43 +145,43 @@ void APropCurvePlatform::Unk90(const TVector4 &a_rPos1, const TVector4 &a_rPos2,
     }
 }
 
-TBOOL APropCurvePlatform::Unk91(TVector4 *a_pPos0, TVector4 *a_pPos1, TVector4 *a_pPos2,
-                                 TVector4 *a_pOut, TFLOAT a_fDeltaTime)
+TBOOL APropCurvePlatform::Unk91(TVector4 a_vPos0, TVector4 a_vPos1, TVector4 a_vPos2,
+                                 TVector4 &a_rOut, TFLOAT a_fDeltaTime)
 {
     TFLOAT fScale = 0.8f;
-    TVector4 v1 = *a_pPos1 - *a_pPos0;
+    TVector4 v1 = a_vPos1 - a_vPos0;
     v1.Multiply(fScale);
-    TVector4 v2 = *a_pPos2 - *a_pPos1;
+    TVector4 v2 = a_vPos2 - a_vPos1;
     v2.Multiply(fScale);
-    Unk7F28FEE8(*a_pOut, *a_pPos0, v1, v2, *a_pPos2, a_fDeltaTime);
+    Unk7F28FEE8(a_rOut, a_vPos0, v1, v2, a_vPos2, a_fDeltaTime);
 
-    if (a_pPos2->x <= a_pPos0->x) {
-        if (a_pOut->x <= a_pPos2->x)
-            a_pOut->x = a_pPos2->x;
+    if (a_vPos2.x <= a_vPos0.x) {
+        if (a_rOut.x <= a_vPos2.x)
+            a_rOut.x = a_vPos2.x;
         m_iUnk1D4 = 1;
     } else {
-        if (a_pOut->x >= a_pPos2->x) {
-            a_pOut->x = a_pPos2->x;
+        if (a_rOut.x >= a_vPos2.x) {
+            a_rOut.x = a_vPos2.x;
             m_iUnk1D4 = 1;
         }
     }
-    if (a_pPos2->y <= a_pPos0->y) {
-        if (a_pOut->y <= a_pPos2->y)
-            a_pOut->y = a_pPos2->y;
+    if (a_vPos2.y <= a_vPos0.y) {
+        if (a_rOut.y <= a_vPos2.y)
+            a_rOut.y = a_vPos2.y;
         m_iUnk1D8 = 1;
     } else {
-        if (a_pOut->y >= a_pPos2->y) {
-            a_pOut->y = a_pPos2->y;
+        if (a_rOut.y >= a_vPos2.y) {
+            a_rOut.y = a_vPos2.y;
             m_iUnk1D8 = 1;
         }
     }
-    if (a_pPos2->z <= a_pPos0->z) {
-        if (a_pOut->z <= a_pPos2->z)
-            a_pOut->z = a_pPos2->z;
+    if (a_vPos2.z <= a_vPos0.z) {
+        if (a_rOut.z <= a_vPos2.z)
+            a_rOut.z = a_vPos2.z;
         m_iUnk1DC = 1;
     } else {
-        if (a_pOut->z >= a_pPos2->z) {
-            a_pOut->z = a_pPos2->z;
+        if (a_rOut.z >= a_vPos2.z) {
+            a_rOut.z = a_vPos2.z;
             m_iUnk1DC = 1;
         }
     }

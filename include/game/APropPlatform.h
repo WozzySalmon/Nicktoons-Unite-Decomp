@@ -6,14 +6,14 @@
 #include "game/TUnk7F15000C.h"
 #include "game/TUnk7F14FDE4.h"
 
-// The 0xC-byte scalar group at APropPlatform's 0x1D4. Its function clears
-// the three words in the order 8, 0, 4.
+// The 0xC-byte scalar group at APropPlatform's 0x1D4. Its out-of-line
+// constructor (it returns this) clears the three words in the order 8, 0, 4.
 struct TUnk7F15039CGroup {
     TINT m_iUnk1D4; // 0x0
     TINT m_iUnk1D8; // 0x4
     TINT m_iUnk1DC; // 0x8
 
-    void Unk7F15039C();
+    TUnk7F15039CGroup();
 };
 
 // A moving platform (0x260 bytes). The field layout is main's: every word
@@ -39,18 +39,19 @@ public:
     virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34
     virtual void Unk7F084654(); // slot 35
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
-    virtual TINT Unk7F0846CC() { return m_iUnk198 != 1; } // slot 54
+    virtual TINT Unk7F0846CC() { return m_iUnk198 == 1; } // slot 54
     virtual void Unk7F082B04(const TVector4 &a_rcColour); // slot 66
 
     virtual void Unk7F1505B0(); // slot 84
     virtual void Unk7F150928() {} // slot 85
-    // Not verified yet: the original's symbol names (APropTrampPlatform's
-    // linked vtable refers to them).
-    virtual void Unk7F14F90C(TUnk7F15000C a_oPos1, TUnk7F15000C a_oPos2,
-                             TFLOAT a_fDeltaTime) __asm__("Unk7F14F90C__13APropPlatformG8TVector4T1f"); // slot 86
-    virtual TBOOL Unk7F15000C(TUnk7F15000C a_oPos1, TUnk7F15000C a_oPos2,
-                              TVector4 *a_pVector, TFLOAT a_fUnk); // slot 87
-    virtual void Unk7F14FEEC(const TVector4 &a_rVec1, const TVector4 &a_rVec2,
+    // The from/to positions are passed by value (the callers copy them).
+    virtual void Unk7F14F90C(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDeltaTime); // slot 86
+    // Moves a_rPos and a_rOffset by a_vStep towards a_vTo, one axis at a
+    // time; returns TTRUE once every axis has arrived.
+    virtual TBOOL Unk7F15000C(TVector4 a_vFrom, TVector4 a_vTo, TVector4 a_vStep,
+                              TVector4 &a_rPos, TVector4 &a_rOffset); // slot 87
+    // Both positions are passed by value (the callers copy them).
+    virtual void Unk7F14FEEC(TUnk7F15000C a_oFrom, TUnk7F15000C a_oTo,
                              TVector4 *a_pOut, TFLOAT a_fStep) __asm__("Unk7F14FEEC__13APropPlatform"); // slot 88
     // fn_7F0D43AC reads the other entity in r4.
     virtual void Unk7F15092C(ANTWorldEntity *a_pEntity) {} // slot 89

@@ -45,7 +45,7 @@ void APropLift::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 m_iUnk194++;
                 TUnk7F14E150 *pNext = &pEntries->m_pEntries[m_iUnk194];
                 m_oUnk1C0 = pNext->m_oUnk10;
-                Unk7F15000C(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
+                Unk7F14FEEC(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
                             pEntries->m_pEntries[m_iUnk194 - 1].m_af20[0]);
             }
         } else if (m_iUnk260 == 1) {
@@ -60,7 +60,7 @@ void APropLift::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 m_iUnk194--;
                 TUnk7F14E150 *pNext = &pEntries->m_pEntries[m_iUnk194];
                 m_oUnk1C0 = pNext->m_oUnk10;
-                Unk7F15000C(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
+                Unk7F14FEEC(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
                             pEntries->m_pEntries[m_iUnk194 + 1].m_af20[0]);
             }
         }
@@ -72,14 +72,14 @@ void APropLift::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_iUnk194++;
             TUnk7F14E150 *pNext = &pEntries->m_pEntries[m_iUnk194];
             m_oUnk1C0 = pNext->m_oUnk10;
-            Unk7F15000C(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
+            Unk7F14FEEC(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
                         pEntries->m_pEntries[m_iUnk194].m_af20[0]);
         } else {
             m_oUnk1B0 = m_vTranslation;
             m_iUnk194--;
             TUnk7F14E150 *pNext = &pEntries->m_pEntries[m_iUnk194];
             m_oUnk1C0 = pNext->m_oUnk10;
-            Unk7F15000C(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
+            Unk7F14FEEC(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
                         pEntries->m_pEntries[m_iUnk194].m_af20[0]);
         }
         m_iUnk1F8 = 0;

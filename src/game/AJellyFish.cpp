@@ -253,17 +253,15 @@ void AJellyFish::Unk7F0D4604(TFLOAT a_fDeltaTime)
 
 void AJellyFish::Unk7F0D4780(const TVector4 &a_rFrom, const TVector4 &a_rTo, TVector4 &a_rOut)
 {
-    TVector4 vFrom = a_rFrom;
-    TVector4 vTo = a_rTo;
-    APropPlatform::Unk7F14FEEC(vFrom, vTo, &a_rOut, m_fUnk190);
+    APropPlatform::Unk7F14FEEC(a_rFrom, a_rTo, &a_rOut, m_fUnk190);
 
     m_oUnk1B0 = a_rFrom;
     m_oUnk1C0 = a_rTo;
     m_vUnk1E0 = a_rOut;
 
-    vFrom = a_rTo - a_rFrom;
-    vFrom.NormaliseXZ();
-    m_oComponents.m_pMotor->Unk25(vFrom);
+    TVector4 vDir = a_rTo - a_rFrom;
+    vDir.NormaliseXZ();
+    m_oComponents.m_pMotor->Unk25(vDir);
 }
 
 void AJellyFish::Unk7F0D48F4(TINT a_iUnk)
