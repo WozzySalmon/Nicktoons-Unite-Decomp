@@ -12,7 +12,7 @@ TDEFINE_CLASS_NORUNTIME(AShieldPopper, AShield, 0x10000, 1);
 // The pooled name of all the popper shields (an sdata TPString8) and the
 // sdata2 constants the original loads by address.
 extern TPString8 lbl_80197030 __asm__("lbl_80197030");
-extern TFLOAT lbl_80198384 __asm__("lbl_80198384");
+extern const TFLOAT lbl_80198384 __asm__("lbl_80198384");
 extern TFLOAT lbl_80198398 __asm__("lbl_80198398");
 
 AShieldPopper::AShieldPopper(void *a_pOwner)

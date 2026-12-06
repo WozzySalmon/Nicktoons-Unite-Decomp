@@ -224,6 +224,13 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 
 ## Codegen, scheduling, and matching idioms
 
+- **`const` on an extern float moves its load:** the scheduler places a load
+  of an `extern const TFLOAT` differently from the same load of a non-const
+  `extern TFLOAT`. In AShieldVlad::Unk7F1ECAC4 the non-const declaration
+  hoisted the `lfs` above an unrelated store; `const` put it after the store,
+  as in the original. When an sdata2 float load is one slot off, try the
+  other qualifier.
+
 - **`lwzx rIndex, rBase` vs `lwzx rBase, rIndex`:** indexing an array member
   (`p->m_aItems[i]`) builds base + index, so the indexed load lists the base
   first. Indexing a pointer variable (`TINT *aItems = p->m_aItems;

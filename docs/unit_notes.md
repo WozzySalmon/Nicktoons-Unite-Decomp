@@ -15313,3 +15313,9 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   address of the first element, a `void *` local, a size local, swapping the
   neighbouring store, and template or plain inline wrappers all keep the
   address first.
+
+### AShieldVlad::Unk7F1ECAC4 (matched)
+- `lbl_80198384` (the shields' height-offset float in `.sdata2`) is
+  `extern const TFLOAT` in `AShieldVlad.h`, `AShieldPopper.cpp` and
+  `AShieldCalamitousVlad.cpp`, as in `AShieldDoomsday.h`/`AShieldJimmy.cpp`.
+  The non-const declaration scheduled its load one slot early.
