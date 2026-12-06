@@ -1233,6 +1233,13 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   (`TINT iMask = -0x93;`) is loaded where the original loads it; the same
   literal written in the call moves to the end of the argument setup. A
   ternary written inside the call puts the vtable load before the ternary.
+- **One call, arguments set in both arms:** when the original sets the
+  arguments (including `this`) in each arm of a test and branches to one
+  shared `bl` (`mr r4, rA; mr r3, r30; b L` / `mr r3, r30; li r4, -1; L: bl`),
+  the source made the call twice: `if (c) p = f(a); else p = f(b);`.
+  Cross-jumping merges the two calls. `f(c ? a : b)`, or a local set in an
+  `if`/`else`, gives one argument setup with `li; bne; mr` instead
+  (`AProjectileDoomsdayLaser::Unk03`).
 - **`v.Set(-v.x, -v.y, -v.z, v.w)`** gives the original's in-place
   `fneg` sequence where a `Negate3()` method call does not.
 - **Inline members of a class with a vtable are emitted in that class's
