@@ -29,8 +29,6 @@ public:
     // (AZombieBase::CreateTObject).
     TSTRIPPED ANTCharEntity();
     ANTCharEntity(const TPString8 &a_rName) __asm__("fn_7F078DE0");
-    // Ignores its receiver and reads a float from lbl_80195B1C's object.
-    TFLOAT Unk7F1074C4() const __asm__("fn_7F1074C4");
     // fn_7F080240 copies this character's vector at 0x2D0 into slot 14 and
     // clears the motor's vector; the death zones call it on entry and exit.
     void Unk7F080240();

@@ -23,6 +23,10 @@ public:
     APlankton();
     virtual ~APlankton(); // slot 1: inline
 
+    // In this class's unit; ignores its receiver and reads a float from
+    // lbl_80195B1C's object (APlanktonSchedule calls it on the boss).
+    TFLOAT Unk7F1074C4() const __asm__("fn_7F1074C4");
+
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12

@@ -16144,3 +16144,10 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - Slot 141 (`Unk7F07C86C`): while `idle_lp` loops the timer counts down; at 0 it calls `Unk7F020DF4` on `idle_lp` and plays idle2 (for a random 7-9) or idle3 (10-11), setting the timer to that number. When `idle_lp` is not playing, the timer passing -7 (reset to 7) or the end of idle2/idle3 (`Unk7F122164`) calls `Unk7F020DF4` on both and plays `idle_lp`. The old code used the wrong names and order.
 - The target-name loop is `for (i = 0; i < n; i++) { if (i + 1 > 15) break; m_aUnk33C[i] = p[i]; }`.
 - Open: the destructor's `TString8[16]` array loop computes `this + 0x33C` into `r0` and copies it to `r29`; the original uses `r29` directly. `AActorTokenMiniGame`'s destructor has the same difference; an implicit destructor gives the same code.
+
+### APlanktonSchedule (now Matching)
+
+`game/APlanktonSchedule.cpp`: every function verifies and the unit links from source.
+- Slot 16 (`Unk7F1C0EC0`) returns the behaviour's slot 33 result (the old code returned 0). Events 0xB2-0xBB pass the event id as the second argument (the old code passed -1). Event 0x21 passes the current schedule id in both branches. The 0xB2-0xBB case comes first in the source so its body follows the range test, as in the original.
+- Slot 17 (`Unk7F1C0358`): events 0x28, 0x29, 0xB2-0xB4, 0xB7 and 0xBB need slot 18 and no "stunned_flinch" animation. 0xB6, 0xB9 and 0xBA need slot 18 only (the old code put 0xB3/0xB4 in the default case and skipped the stunned test for 0xB2/0xB7/0xBB). 0x26 compares with `fn_7F1074C4` and 0xB8 with slot 115 (`Unk7F080494`, not slot 50). Each finishes when the schedule manager's time is greater than the value.
+- `m_pUnk0C` is the boss's `ANTCharEntity` part, 0x10 into the `APlankton`. The source reads it at each use (a local is kept in a register). It converts through a named `ANTCharEntity &` (no null check). `fn_7F1074C4` is declared on `APlankton` (its unit), no longer on `ANTCharEntity`.

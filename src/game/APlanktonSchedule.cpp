@@ -62,20 +62,8 @@ APlanktonSchedule::APlanktonSchedule() {}
 
 TBOOL APlanktonSchedule::Unk7F1C0EC0(TINT a_iUnk)
 {
-    TINT iUnk = a_iUnk;
     m_pUnk18->m_fUnkC = 0.0f;
-    switch (iUnk) {
-    case 0x21: {
-        AEnemyBehaviour *pBehaviour = (AEnemyBehaviour *)Unk7F0C59F8();
-        if (pBehaviour->Unk7F0C14B8((ANTWorldEntity *)((AEnemyBehaviour *)m_pUnk20)->Unk7F1B9338(), 0))
-            ((AEnemyBehaviour *)m_pUnk20)->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x21);
-        else {
-            pBehaviour = (AEnemyBehaviour *)Unk7F0C59F8();
-            pBehaviour->Unk7F0C14B8((ANTWorldEntity *)TUnk80195D14::ms_pSingleton->Unk7F1C73CC(), 0);
-            ((AEnemyBehaviour *)m_pUnk20)->Unk7F1B9C20(-1, 0x21);
-        }
-        return TFALSE;
-    }
+    switch (a_iUnk) {
     case 0xB2:
     case 0xB3:
     case 0xB4:
@@ -86,10 +74,14 @@ TBOOL APlanktonSchedule::Unk7F1C0EC0(TINT a_iUnk)
     case 0xB9:
     case 0xBA:
     case 0xBB:
-        ((AEnemyBehaviour *)m_pUnk20)->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, -1);
-        return TFALSE;
-    default:
-        break;
+        return m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
+    case 0x21:
+        // Aim at the behaviour's target, or at the singleton's pick when
+        // the enemy behaviour refuses it.
+        if (Unk7F0C59F8()->Unk7F0C14B8((ANTWorldEntity *)m_pUnk20->Unk7F1B9338(), 0))
+            return m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, 0x21);
+        Unk7F0C59F8()->Unk7F0C14B8((ANTWorldEntity *)TUnk80195D14::ms_pSingleton->Unk7F1C73CC(), 0);
+        return m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, 0x21);
     }
     return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
 }
@@ -98,48 +90,56 @@ void APlanktonSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() == 1)
         return;
+    // m_pUnk0C is the boss's ANTCharEntity part, 0x10 into the APlankton.
     switch (a_iUnk) {
-    case 0x1F: {
-        AEnemyBehaviour *pBehaviour = (AEnemyBehaviour *)Unk7F0C59F8();
-        pBehaviour->Unk7F0C15AC(0);
-        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+    case 0x28:
+    case 0x29:
+    case 0xB2:
+    case 0xB3:
+    case 0xB4:
+    case 0xB7:
+    case 0xBB:
+        if (!Unk7F0C7660())
+            return;
+        if (((ANTCharEntity *)m_pUnk0C)->m_pAnimD0->Unk7F020E64(s_strStunned.m_oString))
+            return;
+        Unk7F1C0C58(a_iUnk, 0);
         break;
-    }
     case 0x26: {
         TFLOAT fLimit = m_pUnk18->m_fUnkC;
-        ANTCharEntity *pEntity = (ANTCharEntity *)((TUINT8 *)m_pUnk0C - 0x10);
-        if (!(fLimit <= pEntity->Unk7F1074C4()))
+        ANTCharEntity &rOwner = *(ANTCharEntity *)m_pUnk0C;
+        APlankton &rBoss = static_cast<APlankton &>(rOwner);
+        if (fLimit <= rBoss.Unk7F1074C4())
             return;
-        if (((APlankton *)m_pUnk0C)->m_pAnimD0->Unk7F020E64(s_strStunned.m_oString) != 0)
+        if (((ANTCharEntity *)m_pUnk0C)->m_pAnimD0->Unk7F020E64(s_strStunned.m_oString))
             return;
         Unk7F1C0C58(0x26, 0);
         break;
     }
     case 0xB8: {
-        ANTCharEntity *pEntity = (ANTCharEntity *)((TUINT8 *)m_pUnk0C - 0x10);
         TFLOAT fLimit = m_pUnk18->m_fUnkC;
-        if (!(fLimit <= pEntity->Unk7F0846AC()))
+        if (fLimit <= ((ANTCharEntity *)m_pUnk0C)->Unk7F080494())
             return;
         Unk7F1C0C58(0xB8, 0);
         break;
     }
-    case 0xB5:
-        // m_pUnk0C is the ANTCharEntity part, 0x10 into the boss.
-        if (((APlankton *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk434 != 1)
+    case 0xB6:
+    case 0xB9:
+    case 0xBA:
+        if (!Unk7F0C7660())
+            return;
+        Unk7F1C0C58(a_iUnk, 0);
+        break;
+    case 0xB5: {
+        ANTCharEntity &rOwner = *(ANTCharEntity *)m_pUnk0C;
+        if (static_cast<APlankton &>(rOwner).m_iUnk434 != 1)
             return;
         Unk7F1C0C58(0xB5, 0);
         break;
-    case 0x28:
-    case 0x29:
-    case 0xB2:
-    case 0xB6:
-    case 0xB7:
-    case 0xB9:
-    case 0xBA:
-    case 0xBB:
-        if (Unk7F0C7660() == 0)
-            return;
-        Unk7F1C0C58(a_iUnk, 0);
+    }
+    case 0x1F:
+        Unk7F0C59F8()->Unk7F0C15AC(0);
+        AEnemySchedule::Unk7F1C0358(0x1F, a_fDeltaTime);
         break;
     default:
         AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
