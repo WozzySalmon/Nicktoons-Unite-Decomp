@@ -110,7 +110,7 @@ TBOOL AZombieSchedule::Unk7F1C0EC0(TINT a_iUnk)
     }
     case 0: {
         TVector4 v = m_pUnk20->Unk7F1B7858(3.5f);
-        return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(v, 0, 0, 0.01f);
+        return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(v, 0, 0.01f, 0);
     }
     case 4: {
         TINT iTask = m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1;

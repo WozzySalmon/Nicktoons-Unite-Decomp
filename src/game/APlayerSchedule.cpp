@@ -199,7 +199,7 @@ TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
             Unk7F1C0C58(0x11, 0);
             return bResult;
         }
-        if ((static_cast<AAINavigator *>(m_pUnk24))->Unk7F1BD1FC(vUnk, 0, 0, 0.1f) != 0)
+        if ((static_cast<AAINavigator *>(m_pUnk24))->Unk7F1BD1FC(vUnk, 0, 0.1f, 0) != 0)
             return 0;
         (static_cast<ANTWorldEntity *>(m_pUnk0C))->Unk7F084810(1, -1.0f);
         return bResult;
@@ -248,12 +248,12 @@ TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
             return 1;
         }
         TBOOL bFound = 0;
-        if ((static_cast<AAINavigator *>(m_pUnk24))->Unk7F1BD1FC(vec, 0, 0, 0.01f) == 0)
+        if ((static_cast<AAINavigator *>(m_pUnk24))->Unk7F1BD1FC(vec, 0, 0.01f, 0) == 0)
             bFound = 1;
         else {
             TFLOAT fDistance = 1.0f;
             vec = (static_cast<AAIBehaviour *>(m_pUnk20))->Unk7F1B79E8(TNULL, &fDistance);
-            bFound = (static_cast<AAINavigator *>(m_pUnk24))->Unk7F1BD1FC(vec, 0, 0, 0.01f) == 0;
+            bFound = (static_cast<AAINavigator *>(m_pUnk24))->Unk7F1BD1FC(vec, 0, 0.01f, 0) == 0;
         }
         if (bFound == 0)
             return 0;
@@ -291,7 +291,7 @@ TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
         return 1;
     case 0x16: {
         TVector4 vec;
-        if ((static_cast<AAINavigator *>(m_pUnk24))->Unk7F1BD1FC(static_cast<APlayerBehaviour *>(m_pUnk20)->m_vUnk110, 0, 0, 0.5f) != 0)
+        if ((static_cast<AAINavigator *>(m_pUnk24))->Unk7F1BD1FC(static_cast<APlayerBehaviour *>(m_pUnk20)->m_vUnk110, 0, 0.5f, 0) != 0)
             return 0;
         if ((static_cast<AAINavigator *>(m_pUnk24))->GetStateUnk18() == 2)
             Unk7F1C0C58(0x16, 1);
@@ -315,7 +315,7 @@ TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
                 vGoal.y = (static_cast<ANTWorldEntity *>(m_pUnk0C))->m_vTranslation.y + vDir.y;
                 vGoal.z = (static_cast<ANTWorldEntity *>(m_pUnk0C))->m_vTranslation.z + vDir.z;
                 vGoal.w = (static_cast<ANTWorldEntity *>(m_pUnk0C))->m_vTranslation.w;
-                return (static_cast<AAINavigator *>(m_pUnk24))->Unk7F1BD1FC(vGoal, 0, 0, 0.01f) == 0;
+                return (static_cast<AAINavigator *>(m_pUnk24))->Unk7F1BD1FC(vGoal, 0, 0.01f, 0) == 0;
             }
             if (++iTries > 7)
                 return 0;
@@ -574,7 +574,7 @@ void APlayerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
                     vDelta.z = pTarget->m_vTranslation.z - vPos.z;
                     vDelta.w = pTarget->m_vTranslation.w;
                     vDelta.NormaliseXZ();
-                    if ((static_cast<ANTWorldEntity *>(m_pUnk0C))->m_oComponents.m_pNavigator->Unk7F1BD1FC(vPos, 0, &vDelta, 0.01f) == 0) {
+                    if ((static_cast<ANTWorldEntity *>(m_pUnk0C))->m_oComponents.m_pNavigator->Unk7F1BD1FC(vPos, 0, 0.01f, &vDelta) == 0) {
                         Unk7F1C1548(3);
                     }
                 }

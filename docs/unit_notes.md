@@ -14981,3 +14981,14 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     `m_pUnk0C` each time (no local), and the network branch fills the start
     again before PathFindNetwork. Both early-out tests are `m_fUnkE4 <= 0.1f`
     (`cror un,eq,lt`).
+- **AAINavigator::Unk7F1BD1FC** (verified): the path build to a point. Its
+  parameters are `(const TVector4 &goal, void *unk, TFLOAT radius, const
+  TVector4 *facing)` like BuildPathLocal's (f1 is saved before r6); the
+  symbol and all 30 call sites in 16 units were switched to that order (no
+  unit's verified count changed). It tests the entity's motor
+  (`m_pUnk0C->m_oComponents.m_pMotor`, slot 15), not the navigator's own,
+  and passes the ray query `-0xB1` in r10 and `0x27` on the stack. The goal
+  is `TVector4 vGoal = VEC_ZERO;` before the null test and then
+  `vGoal = vRayStart + TVector4::VEC_POSY * fDistance;` (the inline
+  operators give the original's two temporaries and two copies). The unused
+  `BuildPathState` struct was removed.

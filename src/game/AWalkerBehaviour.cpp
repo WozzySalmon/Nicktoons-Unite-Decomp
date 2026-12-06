@@ -191,7 +191,7 @@ void AWalkerBehaviour::Unk68(TFLOAT a_fMin, TFLOAT a_fMax)
     pDir->RotateY(pRandom->GetFloatMinMax(fMin, fMax));
     TVector4 oGoal(pOwner->m_vTranslation.x - pDir->x, pOwner->m_vTranslation.y - pDir->y,
                    pOwner->m_vTranslation.z - pDir->z, pOwner->m_vTranslation.w);
-    pOwner->m_oComponents.m_pNavigator->Unk7F1BD1FC(oGoal, 0, 0, 0.01f);
+    pOwner->m_oComponents.m_pNavigator->Unk7F1BD1FC(oGoal, 0, 0.01f, 0);
 }
 
 TINT AWalkerBehaviour::Unk67()

@@ -478,7 +478,7 @@ TBOOL AEnemyBehaviour::Unk7F0C2374(TVector4 *a_pOut, TINT a_iIndex, ANTWorldEnti
                 *a_pOut = vPoint;
                 return TTRUE;
             }
-            if (pNavigator->Unk7F1BD1FC(vPoint, TNULL, TNULL, 0.01f) == 0) {
+            if (pNavigator->Unk7F1BD1FC(vPoint, TNULL, 0.01f, TNULL) == 0) {
                 Unk7F0C2D54(a_pOut, &vPoint, 1, 0);
                 Unk7F0C35D4();
                 *a_pOut = vPoint;
@@ -563,7 +563,7 @@ TBOOL AEnemyBehaviour::Unk7F0C2D58(TVector4 *a_pOut, ANTWorldEntity *a_pTarget, 
     vBack.NormaliseXZ();
     vAway.Multiply(a_fDist);
     TVector4 vGoal = GetOwner()->m_vTranslation + vAway;
-    if (GetOwner()->m_oComponents.m_pNavigator->Unk7F1BD1FC(vGoal, TNULL, &vBack, 0.01f) == 0) {
+    if (GetOwner()->m_oComponents.m_pNavigator->Unk7F1BD1FC(vGoal, TNULL, 0.01f, &vBack) == 0) {
         if (a_pOut != TNULL)
             *a_pOut = vGoal;
         return TTRUE;

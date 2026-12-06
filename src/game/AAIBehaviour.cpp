@@ -307,7 +307,7 @@ TBOOL AAIBehaviour::Unk7F1B854C(const TVector4 &a_rDirection, TFLOAT a_fRadius)
     if (iResult == 5 || (iResult >= 0 && iResult < 3 &&
         !(TVector4::DistanceSq(pOwner->m_vTranslation, vGoal) < a_fRadius * a_fRadius)))
         bFound = TTRUE;
-    if (!bFound || pNavigator->Unk7F1BD1FC(vGoal, TNULL, 0, 0.01f) != 0)
+    if (!bFound || pNavigator->Unk7F1BD1FC(vGoal, TNULL, 0.01f, 0) != 0)
         return TFALSE;
     return pSchedule->Unk7F1C0EC0(3) != 0;
 }

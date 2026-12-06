@@ -114,14 +114,14 @@ TBOOL AEnemySchedule::Unk7F1C0EC0(TINT a_iUnk)
     case 0x18: {
         TVector4 oVec;
         pBehaviour->Unk7F1B8A80();
-        return pNav->Unk7F1BD1FC(oVec, 0, 0, 0.01f) == 0;
+        return pNav->Unk7F1BD1FC(oVec, 0, 0.01f, 0) == 0;
     }
     case 1: {
         if (static_cast<ANTWorldEntity *>(m_pUnk0C)->GetClass()->IsA(&AEnemy::ms_oClass)) {
             TVector4 oVec;
             pBehaviour->Unk7F1B8A80();
             if (!oVec.IsEqual(TVector4::VEC_ZERO)) {
-                if (pNav->Unk7F1BD1FC(oVec, 0, 0, 0.01f) != 0) {
+                if (pNav->Unk7F1BD1FC(oVec, 0, 0.01f, 0) != 0) {
                     pBehaviour->Unk7F0C1960(0.0f, TNULL);
                     return 0;
                 }
@@ -132,7 +132,7 @@ TBOOL AEnemySchedule::Unk7F1C0EC0(TINT a_iUnk)
         }
         TVector4 oVec;
         pBehaviour->Unk7F1B8A80();
-        return pNav->Unk7F1BD1FC(oVec, 0, 0, 0.01f) == 0;
+        return pNav->Unk7F1BD1FC(oVec, 0, 0.01f, 0) == 0;
     }
     case 0x10:
     case 0x1E:
@@ -162,7 +162,7 @@ TBOOL AEnemySchedule::Unk7F1C0EC0(TINT a_iUnk)
             TVector4 oDelta = oPos - static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;
             oDelta.NormaliseXZ();
             TVector4 oGoal = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation + oDelta * 3.0f;
-            return pNav->Unk7F1BD1FC(oGoal, 0, 0, 0.01f) == 0;
+            return pNav->Unk7F1BD1FC(oGoal, 0, 0.01f, 0) == 0;
         }
         return 0;
     }
@@ -184,7 +184,7 @@ TBOOL AEnemySchedule::Unk7F1C0EC0(TINT a_iUnk)
     case 0x24: {
         TVector4 oVec;
         if (GetEnemy()->Unk7F0BFD58(&oVec))
-            return pNav->Unk7F1BD1FC(oVec, 0, 0, 0.01f) == 0;
+            return pNav->Unk7F1BD1FC(oVec, 0, 0.01f, 0) == 0;
         return 0;
     }
     case 0x25:

@@ -22,11 +22,6 @@ public:
     enum RESULT { RESULT_Reached = 0, RESULT_Failed = 1, RESULT_None = 2 };
     enum eGroundGoal { GROUNDGOAL_Keep = 0, GROUNDGOAL_Ground = 1 };
 
-    struct BuildPathState {
-        TVector4 m_vStart;
-        TVector4 m_vGoal;
-    };
-
     AAINavigator();
     virtual ~AAINavigator();
     virtual void Unk8(); // ResetComponent
@@ -51,8 +46,10 @@ public:
                          const TVector4 *a_pFacing);
     TBOOL BuildPathNetwork(AAINode *a_pStartNode, AAINode *a_pGoalNode, void *a_pUnk,
                            TFLOAT a_fRadius, const TVector4 *a_pFacing);
-    TBOOL Unk7F1BD1FC(const TVector4 &a_rvGoal, void *a_pUnk,
-                      const TVector4 *a_pFacing, TFLOAT a_fDeltaTime);
+    // Builds a path to a_rvGoal, first moved to the ground below it: the
+    // local search, then the network (same arguments as BuildPathLocal).
+    TBOOL Unk7F1BD1FC(const TVector4 &a_rvGoal, void *a_pUnk, TFLOAT a_fRadius,
+                      const TVector4 *a_pFacing);
 
     // The schedule reads the state word at 0x18 as an integer (1 or 2).
     TINT GetStateUnk18() const { return (TINT)m_eState; }

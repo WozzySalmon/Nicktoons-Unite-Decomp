@@ -65,12 +65,12 @@ TBOOL ASanyEscortSchedule::Unk7F1C0EC0(TINT a_iUnk)
     switch (a_iUnk) {
     case 0x90:
         bFound = ((ASandyBehaviourEscort *)pUnk20)->Unk7F0B5194(vec);
-        if (bFound != 0 && ((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(vec, 0, 0, 0.01f) == 0)
+        if (bFound != 0 && ((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(vec, 0, 0.01f, 0) == 0)
             return TTRUE;
         return TFALSE;
     case 0x91:
         bFound = ((ASandyBehaviourEscort *)pUnk20)->Unk7F0B53A8(vec);
-        if (bFound != 0 && ((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(vec, 0, 0, 0.01f) == 0)
+        if (bFound != 0 && ((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(vec, 0, 0.01f, 0) == 0)
             return TTRUE;
         return TFALSE;
     case 0x92:

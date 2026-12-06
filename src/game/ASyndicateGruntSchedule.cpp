@@ -75,7 +75,7 @@ TBOOL ASyndicateGruntSchedule::Unk7F1C0EC0(TINT a_iUnk)
             return TFALSE;
         TVector4 oPoint;
         ((ASyndicateGruntBehaviour *)m_pUnk20)->Unk67(&oPoint, 0);
-        if (((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(oPoint, TNULL, 0, -1.0f))
+        if (((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(oPoint, TNULL, -1.0f, 0))
             return TFALSE;
         ((AEnemyBehaviour *)m_pUnk20)->Unk7F1B9C20(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
         ((ASyndicateGrunt *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk40C = 1;

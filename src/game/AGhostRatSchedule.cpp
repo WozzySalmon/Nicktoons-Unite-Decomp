@@ -68,13 +68,12 @@ TBOOL AGhostRatSchedule::Unk7F1C0EC0(TINT a_iUnk)
         oDir.w = fZero;
         ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
         TVector4 oTarget = pEntity->m_vTranslation + oDir;
-        return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(oTarget, 0, 0, 0.01f);
+        return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(oTarget, 0, 0.01f, 0);
     }
     case 0x6D: {
         void *pRat = Unk7F0F87D8();
         ANTWorldEntity *pGhost = ((AGhostRat *)pRat)->m_pUnk400;
-        return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(pGhost->m_vTranslation, 0, 0,
-                            pGhost->m_fUnk80);
+        return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(pGhost->m_vTranslation, 0, pGhost->m_fUnk80, 0);
     }
     case 0x6E:
         ((AGhostRat *)Unk7F0F87D8())->Unk7F0F7F00();
@@ -83,7 +82,7 @@ TBOOL AGhostRatSchedule::Unk7F1C0EC0(TINT a_iUnk)
         m_fUnk5C = g_pUnk80195B40->m_fUnk10;
         ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(1, -1.0f);
         TVector4 oVector = ((AAIBehaviour *)m_pUnk20)->Unk7F1B7858(g_pUnk80195B40->m_fUnk14);
-        return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(oVector, 0, 0, 0.01f);
+        return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(oVector, 0, 0.01f, 0);
     }
     case 0x0F: {
         TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
@@ -111,7 +110,7 @@ void AGhostRatSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
             return;
         }
         TVector4 oVector = ((AAIBehaviour *)m_pUnk20)->Unk7F1B7858(g_pUnk80195B40->m_fUnk14);
-        if (((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(oVector, 0, 0, 0.01f) != 0)
+        if (((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(oVector, 0, 0.01f, 0) != 0)
             Unk7F1C0C58(0x6F, TFALSE);
         else
             m_fUnk5C = g_pUnk80195B40->m_fUnk10;

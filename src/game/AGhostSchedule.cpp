@@ -165,7 +165,7 @@ TBOOL AGhostSchedule::Unk7F1C0EC0(TINT a_iUnk)
             pTarget->m_oComponents.m_pMotor->Unk37(1);
         pOwner->m_oComponents.m_pMotor->Unk14(TVector4::Distance(pTarget->m_vTranslation, pOwner->m_vTranslation) * (5.0f / 6.0f), TNULL);
         pGhost->Unk7F0D7B20(2);
-        if (((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(pTarget->m_vTranslation, TNULL, TNULL, 0.01f) == 0) {
+        if (((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(pTarget->m_vTranslation, TNULL, 0.01f, TNULL) == 0) {
             pBehaviourVt->Unk33(iTask, a_iUnk);
             return TTRUE;
         }
@@ -200,7 +200,7 @@ TBOOL AGhostSchedule::Unk7F1C0EC0(TINT a_iUnk)
         TVector4 vGoal;
         pBehaviour->Unk7F0DA3AC(vGoal);
         TVector4 vFacing = static_cast<ANTCharEntity *>(pEnemy)->Unk7F084050();
-        return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(vGoal, TNULL, &vFacing, 0.01f);
+        return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(vGoal, TNULL, 0.01f, &vFacing);
     }
     case 0x55:
         return pBehaviourVt->Unk33(iTask, 0x55);

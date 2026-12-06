@@ -299,7 +299,7 @@ void AWalker::Unk7F0F370C(TINT a_iState)
                             pPoint->m_vTranslation.z - pChar->m_vUnk70.z,
                             pPoint->m_vTranslation.w);
         vDirection.NormaliseXZ();
-        pChar->m_oComponents.m_pNavigator->Unk7F1BD1FC(vDirection, 0, 0, 0.0f);
+        pChar->m_oComponents.m_pNavigator->Unk7F1BD1FC(vDirection, 0, 0.0f, 0);
         pChar->m_oComponents.m_pMotor->Unk25(vDirection);
         break;
     }

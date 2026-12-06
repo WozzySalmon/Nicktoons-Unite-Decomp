@@ -341,42 +341,34 @@ TBOOL AAINavigator::BuildPathLocal(AAINode *a_pGoalNode, void *a_pUnk, TFLOAT a_
     return TTRUE;
 }
 
-TBOOL AAINavigator::Unk7F1BD1FC(const TVector4 &a_rvGoal, void *a_pUnk,
-                                const TVector4 *a_pFacing, TFLOAT a_fDeltaTime)
+TBOOL AAINavigator::Unk7F1BD1FC(const TVector4 &a_rvGoal, void *a_pUnk, TFLOAT a_fRadius,
+                                const TVector4 *a_pFacing)
 {
-    if (!m_pMotor->Unk15())
+    if (!static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk15())
         return TTRUE;
-    BuildPathState oState;
-    oState.m_vStart = TVector4::VEC_ZERO;
-    oState.m_vGoal = TVector4::VEC_ZERO;
-    if (m_fUnkE4 < 0.1f)
+    if (m_fUnkE4 <= 0.1f)
         return TTRUE;
 
     TFLOAT fDistance = 3.5f;
-    TVector4 vStart = a_rvGoal;
-    vStart.y -= 0.5f;
+    TVector4 vRayStart = a_rvGoal;
+    vRayStart.y -= 0.5f;
     // The ray query that puts the goal on the ground.
-    TUnk7F068444 *pGround = TUnk801958E8::ms_pSingleton->Unk7F063D0C(vStart,
+    TUnk7F068444 *pGround = TUnk801958E8::ms_pSingleton->Unk7F063D0C(vRayStart,
                                TVector4::VEC_POSY, fDistance,
                                static_cast<ANTWorldEntity *>(m_pUnk0C)->m_pUnk20,
-                               TNULL, 0, 0x27, -0xB1);
-    oState.m_vGoal = TVector4::VEC_ZERO;
+                               TNULL, 0, -0xB1, 0x27);
+    TVector4 vGoal = TVector4::VEC_ZERO;
     if (pGround == TNULL)
         return TTRUE;
 
-    TVector4 vUp;
-    vUp.Multiply(TVector4::VEC_POSY, fDistance);
-    oState.m_vGoal = TVector4(vUp.x + a_rvGoal.x,
-                              vUp.y + vStart.y,
-                              vUp.z + a_rvGoal.z,
-                              a_rvGoal.w);
+    vGoal = vRayStart + TVector4::VEC_POSY * fDistance;
     m_fUnkE4 = 0.0f;
     Unk7F1BCC7C(TFALSE);
-    static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F0840F0(oState.m_vStart);
+    TVector4 vStart;
+    static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F0840F0(vStart);
     TINT eResult;
-    if (TVector4::DistanceSq(oState.m_vGoal, oState.m_vStart) <= 16.0f) {
-        eResult = m_pPathFinder->PathFindLocal(oState.m_vStart, oState.m_vGoal,
-                                               m_pPath, a_fDeltaTime);
+    if (!(TVector4::DistanceSq(vGoal, vStart) > lbl_801981C8)) {
+        eResult = m_pPathFinder->PathFindLocal(vStart, vGoal, m_pPath, a_fRadius);
         if (eResult == 1) {
             SetGoalWaypoint(m_pPath->m_Path.Begin(), a_pFacing);
             m_eState = STATE_Moving;
@@ -390,9 +382,8 @@ TBOOL AAINavigator::Unk7F1BD1FC(const TVector4 &a_rvGoal, void *a_pUnk,
         }
     }
     if (static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oUnk84.IsSet(1)) {
-        static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F0840F0(oState.m_vStart);
-        eResult = m_pPathFinder->PathFindNetwork(oState.m_vStart,
-                                                 oState.m_vGoal, m_pPath);
+        static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F0840F0(vStart);
+        eResult = m_pPathFinder->PathFindNetwork(vStart, vGoal, m_pPath);
         if (eResult == 1) {
             SetGoalWaypoint(m_pPath->m_Path.Begin(), a_pFacing);
             m_eState = STATE_Moving;

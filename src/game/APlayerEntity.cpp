@@ -1748,7 +1748,7 @@ void APlayerEntity::Unk7F0A4400(const TVector4 *a_pPosition, const TVector4 *a_p
         m_oComponents.GetNavigator()->SetUnk10(1);
         m_oComponents.GetNavigator()->Unk9(1.0f);
     }
-    if (m_oComponents.GetNavigator()->Unk7F1BD1FC(*a_pPosition, TNULL, TNULL, 0.01f) == 1) {
+    if (m_oComponents.GetNavigator()->Unk7F1BD1FC(*a_pPosition, TNULL, 0.01f, TNULL) == 1) {
         Unk7F0A4940();
         m_iUnk404 = 0;
     } else {

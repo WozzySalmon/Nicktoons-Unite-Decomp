@@ -195,12 +195,12 @@ TBOOL AAISchedule::Unk7F1C0EC0(TINT a_iUnk)
     case 0: {
         AAINavigator *pNavigator = m_pUnk24;
         TVector4 vGoal = m_pUnk20->Unk7F1B7858(3.0f);
-        return !pNavigator->Unk7F1BD1FC(vGoal, TNULL, TNULL, 0.01f);
+        return !pNavigator->Unk7F1BD1FC(vGoal, TNULL, 0.01f, TNULL);
     }
     case 1: {
         AAINavigator *pNavigator = m_pUnk24;
         TVector4 vGoal = m_pUnk20->Unk7F1B7858(3.0f);
-        return !pNavigator->Unk7F1BD1FC(vGoal, TNULL, TNULL, 0.01f);
+        return !pNavigator->Unk7F1BD1FC(vGoal, TNULL, 0.01f, TNULL);
     }
     case 2:
     case 6: {
@@ -215,10 +215,10 @@ TBOOL AAISchedule::Unk7F1C0EC0(TINT a_iUnk)
             return TTRUE;
         }
         TBOOL bMoving;
-        if (m_pUnk24->Unk7F1BD1FC(rGoal, TNULL, TNULL, 0.01f)) {
+        if (m_pUnk24->Unk7F1BD1FC(rGoal, TNULL, 0.01f, TNULL)) {
             TFLOAT fDistance = 1.0f;
             rGoal = m_pUnk20->Unk7F1B79E8(TNULL, &fDistance);
-            bMoving = !m_pUnk24->Unk7F1BD1FC(rGoal, TNULL, TNULL, 0.01f);
+            bMoving = !m_pUnk24->Unk7F1BD1FC(rGoal, TNULL, 0.01f, TNULL);
         } else {
             bMoving = TTRUE;
         }

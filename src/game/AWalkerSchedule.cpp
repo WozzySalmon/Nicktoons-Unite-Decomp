@@ -165,7 +165,7 @@ TBOOL AWalkerSchedule::Unk7F1C0EC0(TINT a_iUnk)
                 TVector4 oStep = oTarget * fForce;
                 oStep.Add(oPos);
                 AAINavigator *pNavigator = (AAINavigator *)((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pNavigator;
-                return pNavigator->Unk7F1BD1FC(oStep, 0, 0, 0.5f) != 0;
+                return pNavigator->Unk7F1BD1FC(oStep, 0, 0.5f, 0) != 0;
             }
         }
         return TTRUE;
