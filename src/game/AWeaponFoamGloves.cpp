@@ -369,54 +369,58 @@ void AWeaponFoamGloves::Unk7F1914BC(TFLOAT a_fDeltaTime)
 void AWeaponFoamGloves::Unk7F191768()
 {
     m_iUnk68 = 0;
-    if (m_iUnk3C != 0) {
-        m_iUnk3C = 0;
-        if (m_iUnk24 != 0) {
-            TINT iWeapon = Unk7F18B524(1, 1) == 2 ? 0x27 : 0x26;
-            TFLOAT fSpeed = iWeapon == 0x27 ? TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk7C : TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk78;
-            void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197234, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
-            if (pEffect)
-                m_pUnk48 = (static_cast<AParticleSystemGeneric *>(pEffect))->GetEmitter(lbl_80197234);
-            TVector4 vPoint;
-            {
-                TMatrix44 oMatrix;
-                m_pUnk2C->Unk7F05C25C(m_iUnk30, oMatrix);
-                vPoint = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
-                vPoint.w = (static_cast<ANTWorldEntity *>(m_pEntity))->m_vTranslation.y;
+    if (m_iUnk3C == 0)
+        return;
+    m_iUnk3C = 0;
+    if (m_iUnk24 == 0)
+        return;
+
+    TUnk80195C40 *pWeapons = TUnk80195C40::ms_pSingleton;
+    TINT iWeapon = Unk7F18BA04();
+    TINT iType;
+    TFLOAT fSpeed;
+    if (pWeapons->Unk7F196290(TUnk80195C40::Unk7F196500(iWeapon), iWeapon) == 2) {
+        iType = 0x27;
+        fSpeed = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk7C;
+    } else {
+        iType = 0x26;
+        fSpeed = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk78;
+    }
+    void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197234, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+    if (pEffect)
+        m_pUnk48 = (static_cast<AParticleSystemGeneric *>(pEffect))->GetEmitter(lbl_80197234);
+
+    TVector4 vLeft;
+    TVector4 vRight;
+    TMatrix44 oMatrix;
+    m_pUnk2C->Unk7F05C25C(m_iUnk30, oMatrix);
+    vLeft = oMatrix.GetTranslation();
+    vLeft.y = (static_cast<ANTWorldEntity *>(m_pEntity))->m_vTranslation.y;
+    m_pUnk44->Unk7F1E6AEC(vLeft, iType, 0, fSpeed);
+    if (m_pUnk48) {
+        m_pUnk48->m_pUnkC->m_pUnk0->m_vPosition = vLeft;
+        m_pUnk48->Unk7F233DBC(0x10);
+    }
+    m_pUnk28->Unk7F05C25C(m_iUnk34, oMatrix);
+    vRight = oMatrix.GetTranslation();
+    vRight.y = (static_cast<ANTWorldEntity *>(m_pEntity))->m_vTranslation.y;
+    m_pUnk40->Unk7F1E6AEC(vRight, iType, 0, fSpeed);
+    if (m_pUnk48) {
+        m_pUnk48->m_pUnkC->m_pUnk0->m_vPosition = vRight;
+        m_pUnk48->Unk7F233DBC(0x10);
+        if (m_pUnk48) {
+            TNodeList<AParticle> *pList = &m_pUnk48->m_oParticleList;
+            TNodeList<AParticle>::Iterator it = TNULL;
+            TINT iOffset = 0;
+            for (it = pList->Begin(); it != pList->End(); it++) {
+                it->m_iUnk6C = iOffset + (TINT)m_pUnk70;
+                iOffset += 0x40;
             }
-            m_pUnk44->Unk7F1E6AEC(vPoint, iWeapon, 0, fSpeed);
-            if (m_pUnk48) {
-                TUnk7F2346A0 *pHolder = m_pUnk48->m_pUnkC;
-                AParticleSystemGeneric *pObj = pHolder->m_pUnk0;
-                pObj->m_vPosition = vPoint;
-                m_pUnk48->Unk7F233DBC(0x10);
-            }
-            {
-                TMatrix44 oMatrix;
-                m_pUnk28->Unk7F05C25C(m_iUnk34, oMatrix);
-                vPoint = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
-                vPoint.w = (static_cast<ANTWorldEntity *>(m_pEntity))->m_vTranslation.y;
-            }
-            m_pUnk40->Unk7F1E6AEC(vPoint, iWeapon, 0, fSpeed);
-            if (m_pUnk48) {
-                TUnk7F2346A0 *pHolder = m_pUnk48->m_pUnkC;
-                AParticleSystemGeneric *pObj = pHolder->m_pUnk0;
-                pObj->m_vPosition = vPoint;
-                m_pUnk48->Unk7F233DBC(0x10);
-                if (m_pUnk48) {
-                    TINT iOffset = 0;
-                    for (AParticle *pParticle = m_pUnk48->m_oParticleList.Head();
-                         pParticle != m_pUnk48->m_oParticleList.End(); pParticle = pParticle->Next()) {
-                        pParticle->m_iUnk6C = iOffset + (TUINT32)m_pUnk70;
-                        iOffset += 0x40;
-                    }
-                    m_pUnk48->Unk7F233FCC();
-                }
-            }
-            Unk7F18B524(1, 1);
-            Unk7F18B8E0(1, 2, 4);
+            m_pUnk48->Unk7F233FCC();
         }
     }
+    Unk7F18B524(1, 1);
+    Unk7F18B8E0(1, 2, 4);
 }
 
 void AWeaponFoamGloves::Unk7F191A30(const TVector4 *a_pVec, TMatrix44 &a_rMatrix)
