@@ -79,8 +79,7 @@ void ATerrainInterface::DestroyResource()
             (&pSection->m_oFilter2900)->m_pList = TNULL;
             pSection->m_oFilter2900.m_oNode.Remove();
         }
-        if (pSet != TNULL)
-            pSet->Unk7F06745C(3);
+        delete pSet;
         pSection->m_pCollisionSet28E0 = TNULL;
         pSection->Delete();
     }

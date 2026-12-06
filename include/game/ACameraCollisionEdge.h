@@ -71,14 +71,14 @@ public:
     void Unk7F065CCC(TUnk7F067DE0 *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F065CCC");
 };
 
-// The 0x94-byte collision set built by fn_7F067434; its virtual slot at
-// +0x90 is fn_7F06745C.
+// The 0x94-byte collision set built by fn_7F067434; its only virtual
+// function (vtable pointer at +0x90) is the destructor, fn_7F06745C.
 class TUnk7F067434 {
 public:
     TUnk7F067434() __asm__("fn_7F067434");
     void Unk7F0674F8(void *a_pObject) __asm__("Unk7F0674F8__12TUnk7F067434P6TModel");
     TINT Unk7F00FCC8() __asm__("fn_7F00FCC8");
-    virtual void Unk7F06745C(TINT a_iMode) __asm__("fn_7F06745C");
+    virtual ~TUnk7F067434(); // fn_7F06745C
     // The mesh array's address, as an inline (the searches add the offset of
     // the mesh to it).
     TUnk7F06741C **GetMeshes() { return m_apMeshes04; }

@@ -79,8 +79,7 @@ ACameraCollisionEdge::~ACameraCollisionEdge()
     delete m_pFilter;
     if (m_pList)
         m_pList->Unk7F067DFC(3);
-    if (m_pSet)
-        m_pSet->Unk7F06745C(3);
+    delete m_pSet;
     TUnk801958A0::ms_pSingleton->Unk7F05F410(m_pObject);
 }
 
