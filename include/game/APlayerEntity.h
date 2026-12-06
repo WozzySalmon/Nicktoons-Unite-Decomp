@@ -132,6 +132,8 @@ public:
     void Unk7F0A63B8(TINT a_iPressed);
     // Slot 11's update while Danny possesses a character.
     void Unk7F0A6600(TFLOAT a_fDeltaTime);
+    // Where an AI-controlled player regroups near the visible leader.
+    TINT Unk7F0A6A28(TVector4 &a_rPosition);
     // True when m_iUnk2E4 and m_iUnk2F4 add up to nothing left (ABob's
     // "FireBubbles" then does nothing).
     TBOOL IsEmpty() const { return m_iUnk2E4 + m_iUnk2F4 <= 0; }

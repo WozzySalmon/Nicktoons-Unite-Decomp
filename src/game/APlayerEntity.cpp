@@ -2981,6 +2981,75 @@ void APlayerEntity::Unk7F0A6600(TFLOAT a_fDeltaTime)
     }
 }
 
+// How many nodes, and how far from the leader, fn_7F0A6A28 searches; and the
+// largest float (the first path's cost always wins).
+extern TINT lbl_80195A3C __asm__("lbl_80195A3C");
+extern TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+
+// Where an AI-controlled player regroups (into a_rPosition, which starts as
+// the player's own position): 0 when the player is visible or a spot was
+// found, 1 when no player is visible to lead, 2 when no path node is near
+// the leader or none of the lbl_80195A3C nodes around the leader is on
+// camera, reachable and free for the player's box (the cheapest path wins).
+TINT APlayerEntity::Unk7F0A6A28(TVector4 &a_rPosition)
+{
+    a_rPosition = m_vTranslation;
+    if (!(m_ucUnkB8 & 0x10)) {
+        APlayerEntity *pLeader = TNULL;
+        APlayerEntity **ppPlayer = TUnk80195D14::ms_pSingleton->m_apPlayers.GetArray();
+        for (TINT i = 0; i <= 3; i++, ppPlayer++) {
+            if ((*ppPlayer)->m_ucUnkB8 & 0x10) {
+                pLeader = *ppPlayer;
+                break;
+            }
+        }
+        if (pLeader == TNULL) {
+            return 1;
+        }
+        TFLOAT fRange = TUnk80195960::ms_pSingleton->Unk7F073074();
+        AAINetwork::ClosestNodes &rNodes =
+            AAINetwork::GetSingleton()->GetClosestNodes2(pLeader->m_vTranslation, lbl_80195A3C, fRange, 0x80);
+        AAINetwork::ClosestNodes::Iterator it;
+        AAINetwork::ClosestNodes::Iterator itEnd;
+        itEnd = rNodes.End();
+        TFLOAT fBestCost = lbl_801984EC;
+        AAINode *pBest = TNULL;
+        AAINode *pLeaderNode = AAINetwork::GetSingleton()->GetClosestNode(pLeader->m_vTranslation, 20.0f, TNULL, 0);
+        if (pLeaderNode == TNULL) {
+            return 2;
+        }
+        AFreeCamera *pCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4();
+        TVector4 vCameraUnk40 = pCamera->m_vUnk40;
+        TVector4 vCameraPosition = pCamera->m_vPosition;
+        T2DynamicVector<AAINode *> oPath(&lbl_80197624, 0x20, 0x20);
+        TINT iStaleFlags = FindComponent<AAIPathFinder>()->m_iUnk1C;
+        for (it = rNodes.Begin(); it != itEnd; ++it) {
+            AAINode *pNode = it.Value().pNode;
+            if (pNode->IsFlagged(0x100) || pNode == pLeaderNode || !pCamera->Unk7F01F974(&pNode->m_vPosition)) {
+                continue;
+            }
+            TFLOAT fCost;
+            if (!AAINetwork::GetSingleton()->FindPath(pNode, pLeaderNode, &oPath, this, iStaleFlags, 0, &fCost) ||
+                fCost >= fBestCost) {
+                continue;
+            }
+            TVector4 vPosition = pNode->m_vPosition;
+            vPosition.y -= Unk7F084640()->y;
+            if (TUnk801958E8::ms_pSingleton->Unk7F062DA0(vPosition, Unk7F084640(), m_pUnk20, TNULL, 2, m_iUnk24,
+                                                         0x27) == TNULL) {
+                fBestCost = fCost;
+                pBest = pNode;
+            }
+        }
+        if (pBest != TNULL) {
+            a_rPosition = pBest->m_vPosition;
+            return 0;
+        }
+        return 2;
+    }
+    return 0;
+}
+
 // The tokens a_pSender's player loses when it knocks this one out: they
 // drop around this player.
 void APlayerEntity::Unk7F0A2940(ANTWorldEntity *a_pSender)
