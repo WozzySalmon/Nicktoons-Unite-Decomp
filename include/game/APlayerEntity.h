@@ -70,7 +70,7 @@ public:
     virtual void Unk7F084798(TINT, TINT, TINT); // slot 68
     virtual TBOOL Unk7F0803DC(TINT a_iState); // slot 95
     virtual void Unk7F07C2F0(TINT a_iUnk = 0) __asm__("fn_7F0A03BC"); // slot 133
-    virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk) __asm__("fn_7F0A1BC4"); // slot 138
+    virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
     virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry) __asm__("fn_7F0A20B8"); // slot 140
     virtual void Unk7F07C86C(TFLOAT a_fDeltaTime) __asm__("fn_7F0A1DC0"); // slot 141: the movement animation
 
@@ -276,7 +276,7 @@ public:
     TUINT8 m_aUnk414[0x420 - 0x414]; // 0x414..0x41F
     TVector4 m_vUnk420;              // 0x420: where the player stands to use a pod
     TINT m_iUnk430;                  // 0x430
-    TINT m_iUnk434;                  // 0x434
+    ANTWorldEntity *m_pUnk434;       // 0x434: the lever being pulled (slot 138 tells it)
     TUINT8 m_aUnk438[0x43C - 0x438]; // 0x438..0x43B
     TFLOAT m_fUnk43C;                // 0x43C
     TINT m_iUnk440;                  // 0x440: the effect slot (a TUnk7F1F8870 *)

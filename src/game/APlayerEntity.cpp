@@ -58,6 +58,8 @@
 #include "game/ANTEntityManager.h"
 #include "game/APickupNickToken.h"
 #include "game/APickupSolid.h"
+#include "game/AAnimationBreakpointFrame.h"
+#include "game/TUnk80195960.h"
 #include "game/APropSeesaw.h"
 #include "game/TUnk7F1F8870.h"
 #include "game/TUnk7F1E6BEC.h"
@@ -431,6 +433,38 @@ TINT Unk7F09D14CImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry)
         a_pPlayer->m_pUnk3A8->Unk7F1ECAC4();
     }
     return 1;
+}
+
+// Slot 138: the player's animation breakpoints.
+void APlayerEntity::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+{
+    AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
+    TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
+
+    if (pFrame->GetClass() == pClass) {
+        if (pFrame->m_strName == s_strAPlayerEntityTouchObject.m_oString) {
+            if (m_pUnk320 != TNULL) {
+                m_iUnk340 = 1;
+                Unk7F09EE98();
+            }
+        } else if (pFrame->m_strName == s_strAPlayerEntityReleaseObject.m_oString) {
+            if (m_iUnk340 == 1)
+                Unk7F0A5498(m_pAnimD0->Unk7F020E64(s_strAPlayerEntityPickupThrow.m_oString));
+        } else if (pFrame->m_strName == s_strAPlayerEntityAllowRotation.m_oString) {
+            m_oComponents.m_pMotor->Unk43(1);
+        } else if (pFrame->m_strName == s_strAPlayerEntityEndJumpAttack.m_oString) {
+            m_oComponents.m_pMotor->Unk37(0);
+            m_fUnk228 = 0.0f;
+            m_oComponents.m_pMotor->Unk39(0);
+            Unk7F084810(2, -1.0f);
+        } else if (pFrame->m_strName == s_strAPlayerEntityActivateLever.m_oString) {
+            m_pUnk434->Unk7F084650(static_cast<TObject *>(this), 0x71, TNULL);
+            m_pUnk434 = TNULL;
+        } else if (pFrame->m_strName == s_strAPlayerEntityJumpButtonTest.m_oString) {
+        } else if (pFrame->m_strName == s_strAPlayerEntityShakeCamera.m_oString) {
+            TUnk80195960::ms_pSingleton->Unk7F071F60(2, 0.1f, 0.4f);
+        }
+    }
 }
 
 // The pooled animation names "run", "walk" and "idle" (game/Unk7F045B60.cpp's
@@ -1518,7 +1552,7 @@ APlayerEntity::APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName)
     , m_iUnk40C(0)
     , m_pUnk410(TNULL)
     , m_iUnk430(0)
-    , m_iUnk434(0)
+    , m_pUnk434(TNULL)
     , m_fUnk43C(0.0f)
     , m_iUnk440(0)
     , m_pUnk444(TNULL)
@@ -1642,7 +1676,7 @@ TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
             TVector4 vOffset = vDirection * 0.655f;
             vPosition.Substract(vOffset);
             Unk7F0A4400(&vPosition, &vDirection);
-            m_iUnk434 = (TINT)a_pTarget;
+            m_pUnk434 = a_pTarget;
             m_iUnk430 = 1;
         }
         return 1;
