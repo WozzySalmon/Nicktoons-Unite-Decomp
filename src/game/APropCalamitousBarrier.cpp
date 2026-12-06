@@ -224,16 +224,10 @@ void APropCalamitousBarrier::Unk7F084654()
 {
     ANTWorldEntityAnimated::Unk7F084654();
 
-    {
-        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        TMatrix44 mTransform = Unk7F083F24();
-        oModel->Unk7F05BBDC(mTransform);
-    }
+    m_pAnimD0->GetModelRef()->Unk7F05BBDC(Unk7F083F24());
     for (TINT i = 0; i < 3; i++) {
-        if (m_aModels19C[i]) {
-            TMatrix44 mOther = Unk7F083F24();
-            m_aModels19C[i]->Unk7F05BBDC(mOther);
-        }
+        if (m_aModels19C[i])
+            m_aModels19C[i]->Unk7F05BBDC(Unk7F083F24());
     }
 }
 

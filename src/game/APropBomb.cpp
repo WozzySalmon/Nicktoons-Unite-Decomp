@@ -372,8 +372,8 @@ void APropBomb::Unk7F126804()
         &m_vTranslation, &iCount, TNULL, 0, 500, 0,
         TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk60);
     for (TUINT32 i = 0; i < iCount; i++) {
-        AEntityHashResult &rResult = aResults[i];
-        ANTWorldEntity *pEntity = rResult.m_pEntity;
+        AEntityHashResult *pResult = &aResults[i];
+        ANTWorldEntity *pEntity = pResult->m_pEntity;
         if (pEntity->Unk7F0846BC() && !pEntity->Unk7F084688()) {
             if (pEntity->IsA(&APlankton::ms_oClass) == TTRUE && pEntity->Unk7F084624() == 0x77)
                 pEntity->Unk7F0836B8(*static_cast<TObject *>(this), &m_vTranslation, TNULL, TNULL);
