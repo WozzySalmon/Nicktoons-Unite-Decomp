@@ -537,9 +537,9 @@ void ASyndicateGrunt::Unk7F0C9760()
         lbl_801973B0 = 1;
     }
     // The shock: a short sweep down from the hand bone.
-    ANTCharEntity *pChar = this;
     TMatrix44 oMatrix;
-    pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iBone404, oMatrix);
+    m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iBone404, oMatrix);
+    ANTCharEntity *pChar = this;
     const TVector4 &rStart = oMatrix.GetTranslation();
     TVector4 vNormal;
     TINT iOut;
@@ -549,7 +549,8 @@ void ASyndicateGrunt::Unk7F0C9760()
         -0x93, 0x27);
     if (pHit == TNULL || (TUINT)(pHit->m_iUnk3C - 1) > 1)
         return;
-    ANTCharEntity &rTarget = static_cast<ANTCharEntity &>(*pHit->m_pUnk34);
+    TObject &rObject = *pHit->m_pUnk34;
+    ANTCharEntity &rTarget = static_cast<ANTCharEntity &>(rObject);
     if ((pChar->m_iUnk2B4 == 0 && FindComponent<AAIBehaviour>()->Unk7F1B833C(&rTarget) != 0) ||
         (pChar->m_iUnk2B4 == 1 &&
          reinterpret_cast<ANTWorldEntity *>(pChar->m_pUnk2B8)->FindComponent<AAIBehaviour>()->Unk7F1B833C(&rTarget) != 0)) {

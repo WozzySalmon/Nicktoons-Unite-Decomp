@@ -35,55 +35,39 @@ void APropCurvePlatform::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void 
 
 void APropCurvePlatform::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk170 != 1)
-        return;
+    if (m_iUnk170 == 1 && m_oEntries.Unk7F0D5074() > 1 && m_iUnk194 < m_oEntries.Unk7F0D5074()) {
+        if (m_iUnk198 == 0) {
+            if (m_iUnk174 == 1 && m_iUnk194 >= m_oEntries.Unk7F0D5074() - 1) {
+                Unk7F084118(m_vUnk1A0);
+                m_iUnk194 = 0;
+            }
 
-    TUnk7F0D5074 *pEntries = &m_oEntries;
-    if (pEntries->Unk7F0D5074() <= 1)
-        return;
-    if (m_iUnk194 >= pEntries->Unk7F0D5074())
-        return;
-
-    if (m_iUnk198 != 0)
-        return;
-
-    if (m_iUnk174 == 1 && m_iUnk194 >= pEntries->Unk7F0D5074() - 1) {
-        Unk7F084118(m_vUnk180);
-        m_iUnk194 = m_iUnk198;
-    }
-
-    if (m_iUnk194 < pEntries->Unk7F0D5074() - 2 && pEntries->Unk7F0D5074() > 2) {
-        m_oUnk1B0 = pEntries->m_pEntries[m_iUnk194].m_oUnk10;
-        m_iUnk194++;
-        m_vUnk260 = pEntries->m_pEntries[m_iUnk194].m_oUnk10;
-        m_oUnk1C0 = pEntries->m_pEntries[m_iUnk194 + 1].m_oUnk10;
-    } else {
-        if (m_iUnk194 < pEntries->Unk7F0D5074() - 1) {
-            m_oUnk1B0 = pEntries->m_pEntries[m_iUnk194].m_oUnk10;
-            m_iUnk194++;
-            m_oUnk1C0 = pEntries->m_pEntries[m_iUnk194].m_oUnk10;
-            m_vUnk260 = TVector4::VEC_ZERO;
+            if (m_iUnk194 < m_oEntries.Unk7F0D5074() - 2 && m_oEntries.Unk7F0D5074() > 2) {
+                m_oUnk1B0 = m_oEntries.GetEntries()[m_iUnk194].m_oUnk10.m_oPos;
+                m_vUnk260 = m_oEntries.GetEntries()[++m_iUnk194].m_oUnk10.m_oPos;
+                m_oUnk1C0 = m_oEntries.GetEntries()[m_iUnk194 + 1].m_oUnk10.m_oPos;
+            } else if (m_iUnk194 < m_oEntries.Unk7F0D5074() - 1) {
+                m_oUnk1B0 = m_oEntries.GetEntries()[m_iUnk194].m_oUnk10.m_oPos;
+                m_oUnk1C0 = m_oEntries.GetEntries()[++m_iUnk194].m_oUnk10.m_oPos;
+                m_vUnk260 = TVector4::VEC_ZERO;
+            }
         }
+        Unk90(m_oUnk1B0, m_vUnk260, m_oUnk1C0, a_fDeltaTime);
     }
-
-    TVector4 v1 = m_oUnk1B0;
-    TVector4 v2 = m_vUnk260;
-    TVector4 v3 = m_oUnk1C0;
-    Unk90(v1, v2, v3, a_fDeltaTime);
 }
 
-void APropCurvePlatform::Unk90(const TVector4 &a_rPos1, const TVector4 &a_rPos2,
-                               const TVector4 &a_rPos3, TFLOAT a_fDeltaTime)
+void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vPos3,
+                               TFLOAT a_fDeltaTime)
 {
     m_iUnk198 = 1;
     TVector4 vPos = m_vTranslation;
     TVector4 vDiff;
-    vDiff = vPos - a_rPos1;
+    vDiff = vPos - a_vPos1;
     TVector4 vClosest;
     if (!(vDiff.Magnitude() > 1e-5f))
         vClosest = vPos;
     else
-        vClosest = a_rPos1;
+        vClosest = a_vPos1;
 
     if (m_iUnk270 == 0) {
         TBOOL bHasCurve = !m_vUnk260.IsEqual(TVector4::VEC_ZERO);
@@ -114,12 +98,12 @@ void APropCurvePlatform::Unk90(const TVector4 &a_rPos1, const TVector4 &a_rPos2,
         if (!(fT < 1.0f))
             fT = 1.0f;
 
-        TBOOL bMoved = !vPos.IsEqual(a_rPos1);
+        TBOOL bMoved = !vPos.IsEqual(a_vPos1);
         TVector4 vStart;
         if (bMoved) {
             vStart = vPos;
         } else {
-            Unk7F14FEEC(a_rPos1, m_vUnk260, &m_vUnk1E0, m_fUnk190);
+            Unk7F14FEEC(a_vPos1, m_vUnk260, &m_vUnk1E0, m_fUnk190);
             m_iUnk1F0 = bMoved;
             TFLOAT fStep = (TFLOAT)(m_iUnk1F4 / 3);
             vStart = TVector4::VEC_ZERO;

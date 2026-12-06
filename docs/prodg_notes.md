@@ -1586,3 +1586,10 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `addi r0, rThis, 8` on every pass; `it != list.End()` against the raw node
   pointer lets loop optimisation hoist it into a saved register
   (ANTEntityManager `Unk7F0809E4`).
+
+## Findings from the platform units (APropPlatform)
+- **Constructor member order:** when the original sets every scalar member in declaration order, then calls the constructor of a later member (here a dynamic vector at 0x230) and only then sets the members after it, the scalars are member initialisers. Body assignments put the member constructor's call first.
+- **Address of a member kept in a register:** `lwz rX, 0x10(r23)` with `r23 = this + 0x230` (the address passed to an earlier call on the member) means the member's field is read through an inline member function of the member's class (`m_oEntries.GetEntries()[i]`); a direct `m_oEntries.m_pEntries[i]` folds to `this + 0x240`. An inline `operator[](i)` is not it: the index becomes its own pseudo and `[i - 1]` stops folding into a negative displacement.
+- **Read before the increment:** with the list pointer read through such an inline, `list[++i]` reads the list pointer before storing `i` (as the original does); `i++; list[i]` reads it after the store (the compiler can't move a load through a register past the store).
+- **Float tests in an `||` of `&&`s:** each half shows its own form: `!(a <= b)` (`cror un,eq,lt`), `a >= b` jumping to the body (`cror un,eq,gt; bso`), `!(a >= b)` and `!(a > b)` (plain `bgt` past the body). Write each comparison in the form its branch shows; `a > b` gives `ble` and `a <= b` gives `cror ...; bns`.
+- **Two-level clamp written per component:** `if (!(x <= -e) && x < 0) x = -e; else if (!(x >= e) && !(x <= 0)) x = e;` shares one `stfs` for both stores. A shared `static inline` helper taking `TFLOAT &` gives the same first component but addresses the others through a pointer (`lfsu`).

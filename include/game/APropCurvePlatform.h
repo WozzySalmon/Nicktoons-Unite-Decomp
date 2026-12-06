@@ -17,8 +17,9 @@ public:
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void Unk90(const TVector4 &a_rPos1, const TVector4 &a_rPos2,
-                       const TVector4 &a_rPos3, TFLOAT a_fDeltaTime); // slot 90
+    // The three curve points are passed by value (slot 11 copies them).
+    virtual void Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vPos3,
+                       TFLOAT a_fDeltaTime); // slot 90
     // The three curve points are passed by value (Unk90 copies them).
     virtual TBOOL Unk91(TVector4 a_vPos0, TVector4 a_vPos1, TVector4 a_vPos2,
                         TVector4 &a_rOut, TFLOAT a_fDeltaTime); // slot 91
