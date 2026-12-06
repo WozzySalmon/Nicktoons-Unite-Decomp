@@ -751,38 +751,35 @@ void AWalker::Unk7F0BCCC0(TINT a_iUnk)
 
 void AWalker::Unk7F0F53E4()
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    if (pChar->Unk7F084688() > 3)
-        return;
-
     TINT iBest = 0;
-    for (TINT i = 0; i < 4; i++) {
-        TFLOAT fMin = 0.0f;
-        TVector4 vPos = m_aPointsAA8[i]->m_vTranslation;
+    TVector4 vTarget;
+    for (TINT i = ((AWalkerBehaviour *)m_oComponents.m_pBehaviour)->Unk67(); i < 4; i++) {
+        TFLOAT fBest = 0.0f;
         for (TINT j = 0; j < 4; j++) {
-            if (Unk7F0C3818(m_aPointsAA8[j]->m_vTranslation, 5.0f) < fMin)
+            TFLOAT fScore = Unk7F0C3818(TVector4(m_aTargetsA98[j]->m_vTranslation), 5.0f);
+            if (!(fScore <= fBest)) {
+                fBest = fScore;
                 iBest = j;
+            }
         }
-        TVector4 vTarget = m_aPointsAA8[iBest]->m_vTranslation;
-        TPString8 sName;
-        switch (iBest) {
-        case 0:
-            sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Bossghost_s09"), TNULL);
-            break;
-        case 1:
-            sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Bossghost_s03"), TNULL);
-            break;
-        case 2:
-            sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Bossghost_s04"), TNULL);
-            break;
-        case 3:
-            sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Bossghost_s05"), TNULL);
-            break;
-        }
-        ANTWorldEntity *pGhost = ANTWorldEntity::Unk7F0835F0(sName);
-        TUnk7F0C4380 *pSpawned = TUnk80195AE0::ms_pSingleton->Unk7F0C4380(
-            0xF, vTarget, lbl_8012EEC0, 1, 1, pGhost, 1, 0, 1);
-        pSpawned->m_oComponents.m_pUnk14->Unk7F1B8318();
+        vTarget = m_aTargetsA98[iBest]->m_vTranslation;
+        ANTWorldEntity *pGhost;
+        if (iBest == 0)
+            pGhost = ANTWorldEntity::Unk7F0835F0(
+                TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Bossghost_s09")));
+        else if (iBest == 1)
+            pGhost = ANTWorldEntity::Unk7F0835F0(
+                TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Bossghost_s03")));
+        else if (iBest == 2)
+            pGhost = ANTWorldEntity::Unk7F0835F0(
+                TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Bossghost_s04")));
+        else if (iBest == 3)
+            pGhost = ANTWorldEntity::Unk7F0835F0(
+                TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Bossghost_s05")));
+        else
+            pGhost = TNULL;
+        TUnk80195AE0::ms_pSingleton->Unk7F0C4380(0xF, vTarget, lbl_8012EEC0, 1, 1, pGhost, 1, 0, 1)
+            ->m_oComponents.m_pUnk14->Unk7F1B8318();
     }
 }
 
