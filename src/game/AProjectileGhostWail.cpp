@@ -50,16 +50,14 @@ void AProjectileGhostWail::Unk03(TFLOAT a_fDeltaTime)
         return;
     }
 
-    m_pUnk40->Unk7F05C5A0(a_fDeltaTime);
+    m_pUnk40->Unk7F05C5A0(fValue);
     AProjectile::Unk03(a_fDeltaTime);
     m_pUnk40->Unk7F05BEC0(m_vUnk10);
 
     m_fUnk8C += m_fUnk90 * a_fDeltaTime;
     TMath::Clip(m_fUnk8C, 0.15f, 2.0f);
-    m_pUnk40->m_vUnk20.x = m_fUnk8C;
-    m_pUnk40->m_vUnk20.y = m_fUnk8C;
-    m_pUnk40->m_vUnk20.z = m_fUnk8C;
-    m_pUnk40->m_vUnk20.w = 1.0f;
+    m_pUnk40->m_vUnk20.Set(m_fUnk8C, m_fUnk8C, m_fUnk8C, 1.0f);
+    m_fUnk90 += m_fUnk90 * -m_fUnk94 * a_fDeltaTime;
 
     TVector4 oQuery(m_vUnk10);
     oQuery.w = m_fUnk8C * 0.5f;
@@ -68,7 +66,8 @@ void AProjectileGhostWail::Unk03(TFLOAT a_fDeltaTime)
     TUnk7F068444 *pFound = TUnk801958E8::ms_pSingleton->Unk7F064424(
         &oQuery, &fDist, &oUnk, m_pUnk44->m_pUnk20, TNULL, 0x22, 0xC1, 0x27);
     if (pFound) {
-        ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(*pFound->m_pUnk34);
+        TObject &rObject = *pFound->m_pUnk34;
+        ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(rObject);
         switch (m_iUnk9C) {
         case 0:
             rTarget.Unk7F084650(static_cast<TObject *>(this), 0x1A, &m_vUnk10);

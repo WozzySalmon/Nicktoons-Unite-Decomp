@@ -16207,3 +16207,9 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - The random roll was the wrong way round: `GetInt(3) <= 1` gives task 0x6D, otherwise task 1.
 - The squared XZ distance comes from `TVector4::DistanceSqXZ(vTarget, rcPos)` (a new inline helper taking references), computed before `vDir = vTarget - rcPos`. Written with plain locals, the scheduler moves the target's z load past the subtraction's stores. `vDir` and `vForward` are assigned from temporaries (two copies each in the original), not initialised.
 - Each float test uses the form its branch shows: `!(angle <= 0.785f)` (`cror un,eq,lt`), `!(m_fUnk120 >= 0.0f)`, `!(fDistSq < r*r)` (`blt` to the else block) and `!(fDistSq >= r*r)`. The flag test is `m_oFlags20.IsSet(0)` with `iSchedule = 1` in its else branch.
+
+### AProjectileGhostWail (Matching)
+
+- `Unk03` verifies and the unit links from source. The model's `Unk7F05C5A0` gets the clipped fade value (`fValue`), not the frame time.
+- The growth rate decays each frame: `m_fUnk90 += m_fUnk90 * -m_fUnk94 * dt`, after the scale is written. The scale is written with `m_vUnk20.Set(s, s, s, 1.0f)`, which loads `m_fUnk8C` once.
+- The hit target is bound through a named `TObject &` first, so the cast to `ANTWorldEntity &` has no null check.
