@@ -15969,3 +15969,9 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   the hit's source is `pEntity ? &rObject : TNULL` with
   `TObject &rObject = *pEntity;` bound early (the original adds 0x18 right
   after loading the entity).
+- `game/AWeaponFoamGloves.cpp` (12/22 VERIFIED):
+  - Unk7F18BA10 (fire): the cached aim limit comes from tuning 0x3C (the
+    range passed to fn_7F18B644 is 0x38), times the literal `0.017453294f`
+    (in the unit's .rodata, reached with `lis`, so not an extern small-data
+    float); the 0x24/0x25 kind is a local computed before the range load.
+  - Unk7F19144C reads `m_apUnk58[i]` again at each use.

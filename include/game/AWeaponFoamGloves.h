@@ -86,7 +86,6 @@ inline const TCHAR *AWeaponFoamGloves::UnkStrippedRibbon2() { return "interp_rib
 inline const TCHAR *AWeaponFoamGloves::UnkStrippedRibbon3() { return "bone_ribbon_particles"; }
 
 extern TVector4 s_oFoamGloveScale;
-extern const TFLOAT s_fFoamGloveAngle;
 extern TFLOAT s_fFoamGlovesAimCache;
 extern TINT s_iFoamGlovesAimInitialised;
 // 4-byte pooled names in .sbss (the code reaches them through r13).

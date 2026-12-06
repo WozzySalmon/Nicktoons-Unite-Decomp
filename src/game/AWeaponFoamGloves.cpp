@@ -165,14 +165,14 @@ void AWeaponFoamGloves::Unk7F190778(TFLOAT a_fScale)
 
 void AWeaponFoamGloves::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
 {
+    // The aim limit: fn_7F312390 of the tuning angle (degrees to radians), worked out once.
     if (s_iFoamGlovesAimInitialised == 0) {
-        s_fFoamGlovesAimCache = Unk7F312390(
-            TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk38 * s_fFoamGloveAngle);
+        s_fFoamGlovesAimCache = Unk7F312390(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk3C * 0.017453294f);
         s_iFoamGlovesAimInitialised = 1;
     }
     TINT iEquipped = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(7), 7);
-    Unk7F18B644(a_rVec, TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk38, iEquipped == 2 ? 0x25 : 0x24,
-                s_fFoamGlovesAimCache);
+    TINT iKind = iEquipped == 2 ? 0x25 : 0x24;
+    Unk7F18B644(a_rVec, TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk38, iKind, s_fFoamGlovesAimCache);
     Unk7F191768();
     m_iUnk24 = 0;
 }
@@ -325,10 +325,9 @@ void AWeaponFoamGloves::Unk7F1913E0(TBOOL a_bUnk1, TBOOL a_bUnk2, TFLOAT a_fUnk)
 void AWeaponFoamGloves::Unk7F19144C(TINT a_iIndex)
 {
     m_afUnk60[a_iIndex] = 0.33f;
-    AModelInstance *pModel = m_apUnk58[a_iIndex];
-    if (pModel) {
-        pModel->Unk7F05C010(1);
-        pModel->Unk7F05C5A0(0.0f);
+    if (m_apUnk58[a_iIndex]) {
+        m_apUnk58[a_iIndex]->Unk7F05C010(1);
+        m_apUnk58[a_iIndex]->Unk7F05C5A0(0.0f);
     }
 }
 
