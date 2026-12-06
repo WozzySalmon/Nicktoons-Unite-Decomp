@@ -285,12 +285,8 @@ TBOOL AAIBehaviour::Unk7F1B854C(const TVector4 &a_rDirection, TFLOAT a_fRadius)
 void AAIBehaviour::Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
 {
     if (Unk7F07768C(a_iId) && a_iId != 4 && a_iId != 5) {
-        AAISchedule *pSchedule = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>();
-        if (pSchedule != TNULL && pSchedule->Unk7F1C0EC0(4)) {
-            pSchedule = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>();
-            if (pSchedule != TNULL)
-                pSchedule->Unk7F1C0C58(4, 0);
-        }
+        if (((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C168C(4))
+            ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(4);
     }
 }
 
