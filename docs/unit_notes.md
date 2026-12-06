@@ -14919,3 +14919,19 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   APlayerEntity.h (defined in the .cpp). fn_7F0A5ACC (possession start) needs `TUINT i < 4` for the
   player loop (`cmplwi` at the bottom, the inline GetPlayer keeps `cmpwi`).
   0x434 is the lever being pulled (`ANTWorldEntity *m_pUnk434`).
+- `game/AAISteer.cpp`: AAINode, AAILink (`SetStale` is only the set branch;
+  `IsStaleImp` tests the flag itself) and AAINodeHash are written; all but
+  `AAINodeHash::Hash` (9 words off, register and add order) verify. NU's
+  hash is OpenToshi's shifted by the singleton word (free list 0x4, buckets
+  `[64][64]` 0x8, offsets 0x4008, results 0x4020). Compare forms that match:
+  GetX/GetY `if (!(fX >= 0.0f)) return TINT(fX - 1.0f);`, the clamps are
+  `TMath::Max(f, 0.0f)` (the stack temporaries are the by-reference 0.0f),
+  the range test is `if (fDistSq > fRangeSq) continue;`, and AddFreeRefs
+  counts up (`for (i = 0; i < 1024; i++)`, so the null constant gets its
+  register before the counter). The destructor uses `T2SList::DeleteAll`.
+  VicinityHashCompare declares its two iterators before the loops (the
+  original zeroes them there), which needed a default `T2SList::Iterator`
+  constructor. The vector templates for `AAILink *` (Clear, Find, PushBack,
+  Erase, the destructor) are emitted here. The test game state at
+  0x7F1B55FC..0x7F1B5CA0 (vtable lbl_80097378, AGameState's GetClass) has
+  no constructor left in the game.

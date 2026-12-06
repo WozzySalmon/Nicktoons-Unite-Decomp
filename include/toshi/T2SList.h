@@ -50,6 +50,7 @@ public:
 
     class Iterator {
     public:
+        Iterator() : m_pNode(TNULL) {}
         Iterator(T2GenericSList::Node *a_pNode) : m_pNode(a_pNode) {}
         ~Iterator() {}
 

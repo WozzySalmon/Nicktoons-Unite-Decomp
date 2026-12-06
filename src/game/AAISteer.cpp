@@ -5,6 +5,9 @@
 #include "game/AAISteer.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AAIMoveProbe.h"
+#include "game/AAINode.h"
+#include "toshi/TKernelInterface.h"
+#include "toshi/TScheduler.h"
 #include "toshi/TMath.h"
 #include "toshi/T2GlobalAllocator.h"
 
@@ -13,6 +16,186 @@ extern T2GlobalAllocator lbl_80197624;
 
 // The constraint vector's template functions are in the solver's unit.
 template <> void AAIMoveSolver::ConstraintList::Clear();
+
+AAINode::AAINode(TUINT16 a_uiID, TUINT8 a_uiNumLinks)
+    : m_vPosition(TVector4::VEC_ZERO), m_oLinks(&lbl_80197624, a_uiNumLinks, 4)
+{
+    m_uiID = a_uiID;
+    m_uiSegmentID = 0;
+    m_uiFlags = 8;
+}
+
+AAINode::~AAINode()
+{
+    AAINodeHash::ms_pSingleton->Release(this);
+}
+
+void AAINode::AddLink(AAILink *a_pLink)
+{
+    if (m_oLinks.Find(a_pLink) == m_oLinks.End())
+        m_oLinks.PushBack(a_pLink);
+}
+
+void AAINode::RemoveLink(AAILink *a_pLink)
+{
+    T2DynamicVector<AAILink *>::Iterator it = m_oLinks.Find(a_pLink);
+    if (it != m_oLinks.End())
+        m_oLinks.Erase(it);
+}
+
+AAILink *AAINode::GetLinkTo(AAINode *a_pNode)
+{
+    T2DynamicVector<AAILink *>::Iterator it = m_oLinks.Begin();
+    T2DynamicVector<AAILink *>::Iterator end = m_oLinks.End();
+    for (; it != end; ++it) {
+        AAILink *pLink = it.Value();
+        if (a_pNode == pLink->GetOtherNode(this))
+            return pLink;
+    }
+    return TNULL;
+}
+
+void AAILink::SetStale(TFLOAT a_fTime)
+{
+    m_uiFlags |= FLAG_Stale;
+    m_fStaleTime = TKernelInterface::ms_pSingleton->m_pScheduler->m_TotalTime + a_fTime;
+}
+
+TBOOL AAILink::IsStaleImp()
+{
+    if (IsFlagged(FLAG_Stale)) {
+        if (!(TKernelInterface::ms_pSingleton->m_pScheduler->m_TotalTime <= m_fStaleTime)) {
+            ClearFlag(FLAG_Stale);
+            return TFALSE;
+        }
+        return TTRUE;
+    }
+    return TFALSE;
+}
+
+AAINodeHash::AAINodeHash(TFLOAT a_fMinX, TFLOAT a_fMinY, TFLOAT a_fMaxX, TFLOAT a_fMaxY, TUINT a_uiDivX, TUINT a_uiDivY)
+{
+    m_uiDivX = a_uiDivX;
+    m_fOffsetX = 0.0f;
+    m_fOffsetY = 0.0f;
+    m_uiDivY = a_uiDivY;
+
+    if (!(a_fMinX >= 0.0f))
+        m_fOffsetX = -a_fMinX;
+
+    if (!(a_fMinY >= 0.0f))
+        m_fOffsetY = -a_fMinY;
+
+    TFLOAT fRangeX = a_fMaxX - a_fMinX;
+    TFLOAT fRangeY = a_fMaxY - a_fMinY;
+
+    m_fInvCellSizeX = 1.0f / (fRangeX / TFLOAT(m_uiDivX));
+    m_fInvCellSizeY = 1.0f / (fRangeY / TFLOAT(m_uiDivY));
+
+    AddFreeRefs();
+}
+
+AAINodeHash::~AAINodeHash()
+{
+    for (TUINT x = 0; x < BUCKETS_DIV; x++) {
+        for (TUINT y = 0; y < BUCKETS_DIV; y++)
+            m_aBuckets[x][y].DeleteAll();
+    }
+
+    m_oFreeRefs.DeleteAll();
+}
+
+// NonMatching: 9 instructions off. The original keeps fYL in f10 rather
+// than f11 and adds the buckets' offset (8) after the cell's, not before.
+void AAINodeHash::Hash(AAINode *a_pNode)
+{
+    TVector4 vPosition = a_pNode->m_vPosition;
+    TFLOAT fXL = vPosition.x + m_fOffsetX;
+    TFLOAT fYL = vPosition.z + m_fOffsetY;
+    TINT iX = GetX(fXL);
+    TINT iY = GetY(fYL);
+
+    if (m_oFreeRefs.IsEmpty())
+        AddFreeRefs();
+
+    HashRef *pRef = static_cast<HashRef *>(m_oFreeRefs.PopBack());
+    pRef->m_pNode = a_pNode;
+    GetBucket(iX, iY).PushBack(pRef);
+}
+
+void AAINodeHash::Release(AAINode *a_pNode)
+{
+    HashBucket *pBucket = GetBucket(a_pNode->m_vPosition.x, a_pNode->m_vPosition.z);
+
+    for (HashBucket::Iterator it = pBucket->Begin(), end = pBucket->End(); it != end; it++) {
+        if (it->m_pNode == a_pNode) {
+            pBucket->Erase(it);
+            m_oFreeRefs.PushBack(it);
+            return;
+        }
+    }
+}
+
+AAINodeHash::NodeRef *AAINodeHash::VicinityHashCompare(const TVector4 &a_rvPosition, TFLOAT a_fRange, TUINT &a_ruiNumNodes,
+                                                       TUINT a_uiMaxNodes, TUINT8 a_uiNodeMaskFlags)
+{
+    a_ruiNumNodes = 0;
+
+    TFLOAT fXL = (a_rvPosition.x - a_fRange) + m_fOffsetX;
+    TFLOAT fXU = (a_rvPosition.x + a_fRange) + m_fOffsetX;
+    TFLOAT fYL = (a_rvPosition.z - a_fRange) + m_fOffsetY;
+    TFLOAT fYU = (a_rvPosition.z + a_fRange) + m_fOffsetY;
+
+    fXL = TMath::Max(fXL, 0.0f);
+    fXU = TMath::Max(fXU, 0.0f);
+    fYL = TMath::Max(fYL, 0.0f);
+    fYU = TMath::Max(fYU, 0.0f);
+
+    TUINT iXL = GetX(fXL);
+    TUINT iXU = GetX(fXU) + 1;
+    TUINT iYL = GetY(fYL);
+    TUINT iYU = GetY(fYU) + 1;
+
+    // The upper bounds are clamped to the last cell, which is never searched.
+    iYU = TMath::Min(iYU, m_uiDivY - 1);
+    iXU = TMath::Min(iXU, m_uiDivX - 1);
+    iYL = TMath::Min(iYL, m_uiDivY - 1);
+    iXL = TMath::Min(iXL, m_uiDivX - 1);
+
+    TFLOAT fRangeSq = a_fRange * a_fRange;
+    HashBucket::Iterator it, end;
+
+    for (TUINT iY = iYL; iY < iYU; iY++) {
+        for (TUINT iX = iXL; iX < iXU; iX++) {
+            HashBucket &rBucket = GetBucket(TINT(iX), TINT(iY));
+            for (it = rBucket.Begin(), end = rBucket.End(); it != end; it++) {
+                AAINode *pNode = it->m_pNode;
+
+                if (pNode->m_uiFlags & a_uiNodeMaskFlags) {
+                    TFLOAT fDistSq = TVector4::DistanceSq(pNode->m_vPosition, a_rvPosition);
+                    if (fDistSq > fRangeSq)
+                        continue;
+
+                    m_aResults[a_ruiNumNodes].pNode = it->m_pNode;
+                    m_aResults[a_ruiNumNodes].fDistSq = fDistSq;
+                    a_ruiNumNodes++;
+
+                    if (a_ruiNumNodes >= a_uiMaxNodes)
+                        return m_aResults;
+                }
+            }
+        }
+    }
+
+    return m_aResults;
+}
+
+AAINodeHash::HashBucket *AAINodeHash::GetBucket(TFLOAT a_fX, TFLOAT a_fY)
+{
+    TFLOAT fXL = a_fX + m_fOffsetX;
+    TFLOAT fYL = a_fY + m_fOffsetY;
+    return &GetBucket(GetX(fXL), GetY(fYL));
+}
 
 TDEFINE_CLASS(AAISteer, ANTEntityComponent, 0x10000, 16);
 
