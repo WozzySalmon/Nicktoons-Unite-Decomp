@@ -15551,3 +15551,16 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   `a_fTime == 500.0f` (the old draft read the compare bit as `>`), written
   after `m_fMessageTime`. HideMessage stays 4 off (r22/r23 swapped for the
   name element's transform, though the same code matches in Unk7F23D43C).
+
+### ASpriteShader: constructor and destructor match
+- The TSingleton pointer is now named (`lbl_801957D0` ->
+  `_t10TSingleton1Z13ASpriteShader.ms_pSingleton`); the destructor no longer
+  clears it a second time by hand.
+- Destructor: `TNodeList`'s own inline destructor deletes the mesh nodes, so
+  the hand-written loop ran twice; each material pointer is read once into a
+  local (`pMaterial->OnDestroy(); delete pMaterial;`).
+- Constructor: `ASpriteMeshLockBuffer` has an inline constructor (as in
+  OpenToshi; `pBuffer` before `uiOffset`), `m_itCurrentMesh(TNULL)` is in the
+  initializer list, and the body order (found by a statement-order hill
+  climb) is close to OpenToshi's: counts, materials, mesh limits, flags,
+  render state, material, colour, the two vectors, the transform.

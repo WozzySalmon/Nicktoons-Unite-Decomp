@@ -20,60 +20,41 @@ TDEFINE_CLASS_NORUNTIME(ASpriteMaterial, TMaterial, 0x10000, 1);
 TDEFINE_CLASS_NORUNTIME(ASpriteMesh, TMesh, 0x10000, 1);
 
 ASpriteShader::ASpriteShader()
-    : m_bTransformChanged(TFALSE)
+    : m_bTransformChanged(TFALSE), m_itCurrentMesh(TNULL)
 {
     TVector2 vUnk;
-    m_itCurrentMesh = TNULL;
-    m_oLockBuffer.oVertices.uiNumStreams = 0;
-    m_oLockBuffer.oVertices.uiOffset = 0;
-    TUINT8 **pStream = m_oLockBuffer.oVertices.apStreams;
-    for (TINT i = 0; i < 8; i++)
-        *pStream++ = TNULL;
-    m_oLockBuffer.oIndices.uiOffset = 0;
-    m_oLockBuffer.oIndices.pBuffer = TNULL;
-    m_uiMeshFlags = 100;
-    m_uiUnk20 = 5;
-    m_uiMaxIndices = 0x28;
-    m_fUnk18 = 1.0f;
-    m_uiFlags = ((m_uiFlags & 0x7FFFFFFF) | 0x70000000) & 0xF3FFFFFF | 0x02000000;
-    m_uiUnk28 = 4;
-    m_uiColour = 0xFFFFFFFF;
-    m_uiUnk34 = 0;
-    m_vUnk40 = vUnk;
     m_iNumIndices = 0;
     m_iNumVertices = 0;
     m_pLineMaterial = TNULL;
     m_pFillMaterial = TNULL;
     m_uiMaxVertices = 0x28;
+    m_uiMeshFlags = 100;
+    m_uiMaxIndices = 0x28;
+    m_fUnk18 = 1.0f;
+    m_uiFlags = ((m_uiFlags & 0x7FFFFFFF) | 0x70000000) & 0xF3FFFFFF | 0x02000000;
     m_pInitialMeshAllocation = TNULL;
     m_uiUnk14 = 4;
     m_uiUnk1C = 4;
+    m_uiUnk28 = 4;
+    m_uiUnk20 = 5;
+    m_uiColour = 0xFFFFFFFF;
     m_uiUnk24 = 0;
     m_pMaterial = TNULL;
+    m_uiUnk34 = 0;
     m_vUnk38 = vUnk;
+    m_vUnk40 = vUnk;
     m_mTransform = TMatrix44::IDENTITY;
 }
 
 ASpriteShader::~ASpriteShader()
 {
-    m_pLineMaterial->OnDestroy();
-    delete m_pLineMaterial;
-    m_pFillMaterial->OnDestroy();
-    delete m_pFillMaterial;
+    ASpriteMaterial *pMaterial = m_pLineMaterial;
+    pMaterial->OnDestroy();
+    delete pMaterial;
+    pMaterial = m_pFillMaterial;
+    pMaterial->OnDestroy();
+    delete pMaterial;
     TFree(m_pInitialMeshAllocation);
-
-    for (ASpriteMeshNode *pNode = m_lMeshes.Head(); pNode != (ASpriteMeshNode *)&m_lMeshes;) {
-        ASpriteMeshNode *pNext = pNode->Next();
-        pNode->SetList(TNULL);
-        pNode->m_pPrev->m_pNext = pNext;
-        pNode->m_pNext->m_pPrev = pNode->m_pPrev;
-        pNode->m_pNext = pNode;
-        pNode->m_pPrev = pNode;
-        m_lMeshes.m_iCount--;
-        if (m_lMeshes.m_iCount != 0)
-            TFree(pNode);
-        pNode = pNext;
-    }
 }
 
 TBOOL ASpriteShader::Create()
