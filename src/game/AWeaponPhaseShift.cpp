@@ -122,14 +122,13 @@ TINT AWeaponPhaseShift::Unk7F197134(TINT a_iMode)
 
 void AWeaponPhaseShift::Unk7F19725C(TINT a_iMode)
 {
-    ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pEntity;
     if (a_iMode == 1) {
-        pEntity->m_pUnk20->m_iUnk38 = 0x10;
-        pEntity->m_iUnk24 = 0x50;
+        ((ANTWorldEntity *)m_pEntity)->m_pUnk20->m_iUnk38 = 0x10;
+        ((ANTWorldEntity *)m_pEntity)->m_iUnk24 = 0x50;
         return;
     }
-    pEntity->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
-    pEntity->m_iUnk24 = lbl_80197CFC | 0x188;
+    ((ANTWorldEntity *)m_pEntity)->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
+    ((ANTWorldEntity *)m_pEntity)->m_iUnk24 = lbl_80197CFC | 0x188;
 }
 
 void AWeaponPhaseShift::Unk7F1972AC(TINT a_iMode)
@@ -142,11 +141,10 @@ void AWeaponPhaseShift::Unk7F1972AC(TINT a_iMode)
 void AWeaponPhaseShift::Unk7F197320(TINT a_iMode)
 {
     m_iUnk1C = a_iMode;
-    ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pEntity;
-    if (a_iMode == 1)
-        pEntity->m_oComponents.m_pMotor->Unk42(TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk00);
-    else {
-        pEntity->m_oComponents.m_pMotor->Unk42(1.0f);
+    if (a_iMode == 1) {
+        ((ANTWorldEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk42(TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk00);
+    } else {
+        ((ANTWorldEntity *)m_pEntity)->m_oComponents.m_pMotor->Unk42(1.0f);
         m_fUnk20 = 0.0f;
     }
 }

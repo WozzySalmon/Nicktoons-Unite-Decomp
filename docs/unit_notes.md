@@ -15975,3 +15975,6 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
     (in the unit's .rodata, reached with `lis`, so not an extern small-data
     float); the 0x24/0x25 kind is a local computed before the range load.
   - Unk7F19144C reads `m_apUnk58[i]` again at each use.
+- `game/AWeaponPhaseShift.cpp`: Unk7F197320 reloads `m_pEntity` in each
+  branch (after the store to 0x1C) and matches; Unk7F19725C does the same
+  and is 2 off (the original loads the second global before the `rlwinm`).
