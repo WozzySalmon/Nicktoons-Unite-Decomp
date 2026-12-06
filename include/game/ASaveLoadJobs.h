@@ -13,6 +13,7 @@ class TKeyframeLibrary;
 // then the vtable pointer. The older game has only BeginJob and RunJob.
 class AMainThreadJob : public T2DList<AMainThreadJob>::Node {
 public:
+    AMainThreadJob() : m_bIsFinished(TFALSE) {}
     virtual ~AMainThreadJob() {}
     virtual void BeginJob() = 0;
     virtual TBOOL RunJob() = 0;
@@ -20,7 +21,8 @@ public:
     TBOOL m_bIsFinished;
 };
 
-// OpenBarnyard's AModelLoaderJob, before the cancel callback was added.
+// OpenBarnyard's AModelLoaderJob, before the cancel callback was added: it
+// keeps the TRB to load into and makes the model itself in BeginJob.
 class AModelLoaderJob : public AMainThreadJob {
 public:
     AModelLoaderJob();
@@ -30,11 +32,11 @@ public:
     virtual TBOOL RunJob();
     void InitJob(TManagedModel *a_pModelRef, TTRB *a_pTRB, const TCHAR *a_szFileName);
 
-    TTRBStreamJob m_oStreamJob;
-    TManagedModel *m_pModelRef;
-    TModel *m_pModel;
-    TString8 m_FileName;
-    TBOOL m_bCanBeCanceled;
+    TTRBStreamJob m_oStreamJob;  // 0x10
+    TManagedModel *m_pModelRef;  // 0x60
+    TTRB *m_pTRB;                // 0x64
+    TString8 m_FileName;         // 0x68
+    TModel *m_pModel;            // 0x74
 };
 
 // OpenBarnyard's AMatLibLoaderJob, before the output and memory-block

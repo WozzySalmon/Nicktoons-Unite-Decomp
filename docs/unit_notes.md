@@ -15374,3 +15374,11 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   `TRenderInterface::CreateModel(m_szFileName, 0)` (slot 0xE8); TUnk7F23F3BC
   sets `m_bIsProcessed` (0x4) on its job, not 0x8; TUnk7F23F36C::Process
   reads the queue singleton once into a local.
+- AMainThreadJob has an inline constructor (`m_bIsFinished(TFALSE)`; the
+  list node links to itself). AModelLoaderJob's layout is stream job (0x10),
+  managed model (0x60), TRB (0x64), file name (0x68), created model (0x74);
+  BeginJob makes the model with `CreateModel(m_FileName, 0)`. Both loader
+  jobs' RunJob take `TTRBStreamJob *pJob = &m_oStreamJob` and do the work
+  inside `if (pJob->m_bIsProcessed)`, loading from the stream job's TRB.
+  Their BeginJob passes `m_FileName.m_pBuffer` to `Init` (a direct load; the
+  CreateModel argument goes through `operator const TCHAR *`).

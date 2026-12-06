@@ -136,11 +136,8 @@ void AKeyframeLibStreamJob::Process()
 // --- AModelLoaderJob ---
 
 AModelLoaderJob::AModelLoaderJob()
+    : m_pModelRef(TNULL), m_pTRB(TNULL), m_pModel(TNULL)
 {
-    m_oStreamJob.m_pSemaphore = TNULL;
-    m_pModelRef = TNULL;
-    m_pModel = TNULL;
-    m_bCanBeCanceled = TFALSE;
 }
 
 AModelLoaderJob::~AModelLoaderJob()
@@ -150,26 +147,27 @@ AModelLoaderJob::~AModelLoaderJob()
 void AModelLoaderJob::InitJob(TManagedModel *a_pModelRef, TTRB *a_pTRB, const TCHAR *a_szFileName)
 {
     m_pModelRef = a_pModelRef;
-    m_pModel = a_pTRB ? (TModel *)a_pTRB : TNULL;
+    m_pTRB = a_pTRB;
     m_FileName = a_szFileName;
-    m_bCanBeCanceled = TFALSE;
+    m_pModel = TNULL;
 }
 
 void AModelLoaderJob::BeginJob()
 {
-    m_pModel = (TModel *)TRenderInterface::ms_pSingleton->CreateResource(TNULL, m_FileName, TNULL);
-    m_oStreamJob.Init((TTRB *)m_pModel, m_FileName);
+    m_pModel = TRenderInterface::ms_pSingleton->CreateModel(m_FileName, 0);
+    m_oStreamJob.Init(m_pTRB, m_FileName.m_pBuffer);
     TUnk80195F10::ms_pSingleton->m_FileStream.AddStream(&m_oStreamJob);
 }
 
 TBOOL AModelLoaderJob::RunJob()
 {
-    if (m_oStreamJob.m_bIsProcessed == 0) {
-        return TFALSE;
+    TTRBStreamJob *pJob = &m_oStreamJob;
+    if (pJob->m_bIsProcessed) {
+        m_pModel->LoadTRB(pJob->m_pTRB);
+        m_pModelRef->SetModel(m_pModel);
+        return TTRUE;
     }
-    ((TModel *)m_pModel)->LoadTRB((TTRB *)m_pModel);
-    m_pModelRef->SetModel((TModel *)m_pModel);
-    return TTRUE;
+    return TFALSE;
 }
 
 // --- AMatLibLoaderJob ---
@@ -193,17 +191,18 @@ void AMatLibLoaderJob::InitJob(const TCHAR *a_szFileName, TTRB *a_pTRB)
 
 void AMatLibLoaderJob::BeginJob()
 {
-    m_oStreamJob.Init(m_pTRB, m_FileName);
+    m_oStreamJob.Init(m_pTRB, m_FileName.m_pBuffer);
     TUnk80195F10::ms_pSingleton->m_FileStream.AddStream(&m_oStreamJob);
 }
 
 TBOOL AMatLibLoaderJob::RunJob()
 {
-    if (m_oStreamJob.m_bIsProcessed == 0) {
-        return TFALSE;
+    TTRBStreamJob *pJob = &m_oStreamJob;
+    if (pJob->m_bIsProcessed) {
+        m_pMatLib = TUnk7F05A498::ms_pSingleton->Unk7F05A644(pJob->m_pTRB);
+        return TTRUE;
     }
-    m_pMatLib = TUnk7F05A498::ms_pSingleton->Unk7F05A644(m_pTRB);
-    return TTRUE;
+    return TFALSE;
 }
 
 
