@@ -151,9 +151,11 @@ APropCalamitousBarrier::APropCalamitousBarrier()
 APropCalamitousBarrier::~APropCalamitousBarrier()
 {
     for (TINT i = 0; i < 3; i++) {
-        AModelInstance *pModel = m_aModels19C[i];
-        m_aModels19C[i] = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        if (m_aModels19C[i]) {
+            AModelInstance *pModel = m_aModels19C[i].Get();
+            m_aModels19C[i] = TNULL;
+            lbl_801958A0->Unk7F05F410(pModel);
+        }
     }
 }
 

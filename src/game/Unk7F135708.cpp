@@ -42,29 +42,41 @@ APropShieldGenerator::APropShieldGenerator()
 
 APropShieldGenerator::~APropShieldGenerator()
 {
-    AModelInstance *pModel = m_pUnk178.Get();
-    m_pUnk178 = TNULL;
-    TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
+    if (m_pUnk178) {
+        AModelInstance *pModel = m_pUnk178.Get();
+        m_pUnk178 = TNULL;
+        TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
+    }
 
-    pModel = m_pUnk17C.Get();
-    m_pUnk17C = TNULL;
-    TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
+    if (m_pUnk17C) {
+        AModelInstance *pModel = m_pUnk17C.Get();
+        m_pUnk17C = TNULL;
+        TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
+    }
 
-    pModel = m_pUnk180.Get();
-    m_pUnk180 = TNULL;
-    TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
+    if (m_pUnk180) {
+        AModelInstance *pModel = m_pUnk180.Get();
+        m_pUnk180 = TNULL;
+        TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
+    }
 
-    pModel = m_pUnk184.Get();
-    m_pUnk184 = TNULL;
-    TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
+    if (m_pUnk184) {
+        AModelInstance *pModel = m_pUnk184.Get();
+        m_pUnk184 = TNULL;
+        TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
+    }
 
-    pModel = m_apUnk188[0].Get();
-    m_apUnk188[0] = TNULL;
-    TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
+    if (m_apUnk188[0]) {
+        AModelInstance *pModel = m_apUnk188[0].Get();
+        m_apUnk188[0] = TNULL;
+        TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
+    }
 
-    pModel = m_apUnk188[1].Get();
-    m_apUnk188[1] = TNULL;
-    TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
+    if (m_apUnk188[1]) {
+        AModelInstance *pModel = m_apUnk188[1].Get();
+        m_apUnk188[1] = TNULL;
+        TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F410(pModel);
+    }
 
     delete m_pUnk1C8;
 }

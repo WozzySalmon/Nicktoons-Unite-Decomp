@@ -75,13 +75,13 @@ AWeaponFoamGloves::~AWeaponFoamGloves()
         delete m_pUnk40;
     if (m_pUnk44)
         delete m_pUnk44;
-    {
-        AModelInstance *pModel = m_pUnk2C;
+    if (m_pUnk2C) {
+        AModelInstance *pModel = m_pUnk2C.Get();
         m_pUnk2C = TNULL;
         lbl_801958A0->Unk7F05F410(pModel);
     }
-    {
-        AModelInstance *pModel = m_pUnk28;
+    if (m_pUnk28) {
+        AModelInstance *pModel = m_pUnk28.Get();
         m_pUnk28 = TNULL;
         lbl_801958A0->Unk7F05F410(pModel);
     }
@@ -95,9 +95,11 @@ AWeaponFoamGloves::~AWeaponFoamGloves()
         m_pUnk70 = TNULL;
     }
     for (TINT i = 0; i < 2; i++) {
-        AModelInstance *pModel = m_apUnk58[i];
-        m_apUnk58[i] = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        if (m_apUnk58[i]) {
+            AModelInstance *pModel = m_apUnk58[i].Get();
+            m_apUnk58[i] = TNULL;
+            lbl_801958A0->Unk7F05F410(pModel);
+        }
     }
 }
 void AWeaponFoamGloves::Unk7F18BA14(void *a_pEntity)

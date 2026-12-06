@@ -47,15 +47,21 @@ AProjectilePopperMine::AProjectilePopperMine()
 
 AProjectilePopperMine::~AProjectilePopperMine()
 {
-    AModelInstance *pModel = m_pUnk4C;
-    m_pUnk4C = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
-    pModel = m_pUnk50;
-    m_pUnk50 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
-    pModel = m_pUnk54;
-    m_pUnk54 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
+    if (m_pUnk4C) {
+        AModelInstance *pModel = m_pUnk4C.Get();
+        m_pUnk4C = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
+    if (m_pUnk50) {
+        AModelInstance *pModel = m_pUnk50.Get();
+        m_pUnk50 = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
+    if (m_pUnk54) {
+        AModelInstance *pModel = m_pUnk54.Get();
+        m_pUnk54 = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
 }
 
 void AProjectilePopperMine::Unk07()
@@ -282,15 +288,21 @@ void AProjectilePopperMine::Unk06()
     TUnk80195DB8::ms_pSingleton->Unk7F1FF90C(
         m_vUnk10, lbl_801971C0, lbl_801971BC, str1, str2, -1, v, 0, 0.35f);
 
-    AModelInstance *pModel = m_pUnk4C;
-    m_pUnk4C = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
-    pModel = m_pUnk50;
-    m_pUnk50 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
-    pModel = m_pUnk54;
-    m_pUnk54 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
+    if (m_pUnk4C) {
+        AModelInstance *pModel = m_pUnk4C.Get();
+        m_pUnk4C = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
+    if (m_pUnk50) {
+        AModelInstance *pModel = m_pUnk50.Get();
+        m_pUnk50 = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
+    if (m_pUnk54) {
+        AModelInstance *pModel = m_pUnk54.Get();
+        m_pUnk54 = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
 
     m_iUnk5C = 0;
     AProjectile::Unk06();

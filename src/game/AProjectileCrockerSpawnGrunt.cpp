@@ -122,12 +122,12 @@ void AProjectileCrockerSpawnGrunt::Unk04()
 
 void AProjectileCrockerSpawnGrunt::Unk06()
 {
-    {
+    if (m_pUnk90) {
         AModelInstance *pOld = m_pUnk90.Get();
         m_pUnk90 = TNULL;
         lbl_801958A0->Unk7F05F410(pOld);
     }
-    {
+    if (m_pUnk94) {
         AModelInstance *pOld = m_pUnk94.Get();
         m_pUnk94 = TNULL;
         lbl_801958A0->Unk7F05F410(pOld);

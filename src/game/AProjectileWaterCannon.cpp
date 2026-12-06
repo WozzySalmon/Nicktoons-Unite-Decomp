@@ -29,9 +29,11 @@ AProjectileWaterCannon::AProjectileWaterCannon()
 AProjectileWaterCannon::~AProjectileWaterCannon()
 {
     if (m_pUnk48) {
-        AModelInstance *pModel = m_pUnk48.Get();
-        m_pUnk48 = TNULL;
-        lbl_801958A0->Unk7F05F410(pModel);
+        if (m_pUnk48) {
+            AModelInstance *pModel = m_pUnk48.Get();
+            m_pUnk48 = TNULL;
+            lbl_801958A0->Unk7F05F410(pModel);
+        }
     }
 }
 
@@ -182,9 +184,11 @@ void AProjectileWaterCannon::Unk06()
         m_pUnk44->Unk7F22CF48(0, 1);
         m_pUnk44 = TNULL;
     }
-    AModelInstance *pModel = m_pUnk48;
-    m_pUnk48 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
+    if (m_pUnk48) {
+        AModelInstance *pModel = m_pUnk48.Get();
+        m_pUnk48 = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
     AProjectile::Unk06();
     m_iUnk54 = 0;
     m_iUnk40 = 0;

@@ -80,15 +80,21 @@ AWeaponAirBlaster::AWeaponAirBlaster() : AWeapon()
 
 AWeaponAirBlaster::~AWeaponAirBlaster()
 {
-    AModelInstance *pModel = m_pUnk14;
-    m_pUnk14 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
-    pModel = m_pUnk10;
-    m_pUnk10 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
-    pModel = m_pUnk04;
-    m_pUnk04 = TNULL;
-    lbl_801958A0->Unk7F05F410(pModel);
+    if (m_pUnk14) {
+        AModelInstance *pModel = m_pUnk14.Get();
+        m_pUnk14 = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
+    if (m_pUnk10) {
+        AModelInstance *pModel = m_pUnk10.Get();
+        m_pUnk10 = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
+    if (m_pUnk04) {
+        AModelInstance *pModel = m_pUnk04.Get();
+        m_pUnk04 = TNULL;
+        lbl_801958A0->Unk7F05F410(pModel);
+    }
 }
 
 void AWeaponAirBlaster::Unk7F18C154()

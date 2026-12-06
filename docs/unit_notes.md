@@ -15634,3 +15634,9 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   AProjectileGhostWail, APropPrismMain, AWeaponFreezeRay,
   APickupInvulnerability, and AProjectileGhostRageVortex (which also reads
   the manager inside its loop instead of once before it).
+- Applied across all model-releasing code (kept only where nothing got
+  worse): `~AProjectileAirBlastVortex`, `~AWeaponAirBlaster`,
+  `~APropCalamitousBarrier`, `~AProjectilePopperMine` and the `Unk06`
+  deactivation of AProjectileCrockerSpawnGrunt, AProjectileCrockerToyBlast
+  and AProjectileWaterCannon now match; `~APropShieldGenerator`,
+  `~AWeaponFoamGloves` and AProjectilePopperMine's `Unk06` moved closer.

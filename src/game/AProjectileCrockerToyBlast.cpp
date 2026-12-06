@@ -195,28 +195,28 @@ void AProjectileCrockerToyBlast::Unk04()
 
 void AProjectileCrockerToyBlast::Unk06()
 {
-    {
-        AModelInstance *pModel = m_pUnkA0;
+    if (m_pUnkA0) {
+        AModelInstance *pModel = m_pUnkA0.Get();
         m_pUnkA0 = TNULL;
         lbl_801958A0->Unk7F05F410(pModel);
     }
-    {
-        AModelInstance *pModel = m_pUnk90;
+    if (m_pUnk90) {
+        AModelInstance *pModel = m_pUnk90.Get();
         m_pUnk90 = TNULL;
         lbl_801958A0->Unk7F05F410(pModel);
     }
-    {
-        AModelInstance *pModel = m_pUnk94;
+    if (m_pUnk94) {
+        AModelInstance *pModel = m_pUnk94.Get();
         m_pUnk94 = TNULL;
         lbl_801958A0->Unk7F05F410(pModel);
     }
-    {
-        AModelInstance *pModel = m_pUnk98;
+    if (m_pUnk98) {
+        AModelInstance *pModel = m_pUnk98.Get();
         m_pUnk98 = TNULL;
         lbl_801958A0->Unk7F05F410(pModel);
     }
-    {
-        AModelInstance *pModel = m_pUnk9C;
+    if (m_pUnk9C) {
+        AModelInstance *pModel = m_pUnk9C.Get();
         m_pUnk9C = TNULL;
         lbl_801958A0->Unk7F05F410(pModel);
     }
