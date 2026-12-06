@@ -346,26 +346,22 @@ void AProjectilePopperMine::Unk7F18870C()
 
 void AProjectilePopperMine::Unk7F1888E0()
 {
-    TINT iType = m_pUnk7C && static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 ? 0x33 : 0x4F;
+    TINT iType = static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 ? 0x33 : 0x4F;
     TVector4 v(m_vUnk10);
     TUINT32 uiCount;
     AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(
-        &v, &uiCount, 0, 0, 500, 0, TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk10);
-    TObject *pOwner = m_pUnk7C ? static_cast<TObject *>(m_pUnk7C) : TNULL;
+        &m_vUnk10, &uiCount, 0, 0, 500, 0, TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk10);
 
-    TUINT32 i = 0;
-    TUINT32 iByte = 0;
-    while (i < uiCount) {
-        ANTWorldEntity *pEntity = apFound[iByte >> 3].m_pEntity;
-        if (pEntity->GetClass()->IsA(&ANTCharEntity::ms_oClass)) {
-            ANTCharEntity *p = static_cast<ANTCharEntity *>(pEntity);
-            if (!p->Unk7F084688() && !p->Unk7F0846BC())
-                p->Unk7F084650(pOwner, iType, &v);
-        } else if (pEntity->GetClass()->IsA(&AShield::ms_oClass)) {
-            pEntity->Unk7F084650(pOwner, iType, &v);
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        if (apFound[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
+            ANTCharEntity *p = static_cast<ANTCharEntity *>(apFound[i].m_pEntity);
+            if (!p->Unk7F084688() && !p->Unk7F0803B8())
+                p->Unk7F084650(m_pUnk7C ? static_cast<TObject *>(m_pUnk7C) : TNULL, iType, &v);
+        } else if (apFound[i].m_pEntity->IsA(&AShield::ms_oClass)) {
+            TVector4 vPosition(m_vUnk10);
+            apFound[i].m_pEntity->Unk7F084650(
+                m_pUnk7C ? static_cast<TObject *>(m_pUnk7C) : TNULL, iType, &vPosition);
         }
-        i++;
-        iByte += 8;
     }
     Unk06();
 }

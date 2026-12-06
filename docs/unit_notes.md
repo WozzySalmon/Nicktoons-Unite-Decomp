@@ -16024,3 +16024,7 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 ### APopper: shield switch matches (21/32)
 - `Unk7F0BCCC0` verifies: after the base call the schedule gets slot 12 (`Unk7F1C1548(1)`, vtable 0x60), not slot 11. Turning the shield off does not call the schedule's slot again: it looks the schedule up a second time into its own local, clears `m_iUnk1C` and calls `m_pUnk18->Unk7F1C2854()` (reusing the first local gives other registers).
 - `Unk7F080490` stays 1 off: the original reads the vtable for `Unk7F084810(2, -1.0f)` as `0x24(this)` while adding the adjusted pointer; an `ANTWorldEntity`/`ANTCharEntity` local gives `0x14(adjusted)`, and other forms are 14-15 off.
+
+### AProjectilePopperMine: blast is 8 off (was 132)
+- `Unk7F1888E0` reads the owner's flag (`m_iUnk2B4`) without a null test, passes `&m_vUnk10` itself to `AEntityHash::Unk7F075B94`, indexes the results by `i`, and uses the inline `TObject::IsA`. A character is skipped when slot 45 (`Unk7F084688`) or slot 85 (`Unk7F0803B8`, vtable 0x2A8) returns non-zero; the old code tested slot 52. A shield is hit with a fresh copy of `m_vUnk10`; the owner is re-read for each hit.
+- The 8 differences are only the load/store order of the shield branch's position copy (the original copies x, y, z, w in order); a default-constructed copy, field constructor, `AShield` cast and a local entity pointer are all worse or equal.
