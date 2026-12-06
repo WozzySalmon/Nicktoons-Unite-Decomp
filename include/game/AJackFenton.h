@@ -50,8 +50,7 @@ public:
     virtual void Unk7F0BEBC0(const TVector4 &a_rcFrom); // slot 159
 
     TINT m_iUnk400; // 0x400: the glove state
-    TRef<AModelInstance> m_refUnk404; // 0x404: the left glove
-    TRef<AModelInstance> m_refUnk408; // 0x408: the right glove
+    TRef<AModelInstance> m_aGloves[2]; // 0x404: the left and right gloves
     TFLOAT m_fUnk40C; // 0x40C
     TFLOAT m_fUnk410; // 0x410
     TINT m_iUnk414; // 0x414: the left glove's hand bone

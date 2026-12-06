@@ -42,7 +42,7 @@ extern void *lbl_800A06E0 __asm__("_vt.12TUnk7F1F69B8");
 TDEFINE_CLASS(AJackFenton, AEnemy, 0x10000, 16);
 
 AJackFenton::AJackFenton()
-    : AEnemy(lbl_801970AC), m_iUnk400(0), m_refUnk404(), m_refUnk408(),
+    : AEnemy(lbl_801970AC), m_iUnk400(0),
       m_oUnk41C(0.0f, 1.5f), m_oUnk430(0.0f, 1.5f)
 {
     ANTWorldEntity *pEntity = this;
@@ -72,23 +72,23 @@ AJackFenton::AJackFenton()
 
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(pEntity, 1.5f);
 
-    m_refUnk404 = lbl_801958A0->Unk7F05F25C(TString8("fx_jackfentongloveleft", TNULL));
-    m_refUnk404->Unk7F05C010(0);
-    m_refUnk404->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_refUnk404->Unk7F05C808();
-    m_refUnk404->Unk7F05CEC8(0, 0);
-    m_refUnk404->Unk7F05CD80(1);
+    m_aGloves[0] = lbl_801958A0->Unk7F05F25C(TString8("fx_jackfentongloveleft", TNULL));
+    m_aGloves[0]->Unk7F05C010(0);
+    m_aGloves[0]->Unk7F05BBDC(TMatrix44::IDENTITY);
+    m_aGloves[0]->Unk7F05C808();
+    m_aGloves[0]->Unk7F05CEC8(0, 0);
+    m_aGloves[0]->Unk7F05CD80(1);
     m_fUnk40C = 0.0f;
     {
         TRef<AModelInstance> ref(pChar->m_pAnimD0->GetModelInstance());
         m_iUnk414 = ref->Unk7F05C1C0(TString8("c_l_hand", TNULL));
     }
-    m_refUnk408 = lbl_801958A0->Unk7F05F25C(TString8("fx_jackfentongloveright", TNULL));
-    m_refUnk408->Unk7F05C010(0);
-    m_refUnk408->Unk7F05BBDC(TMatrix44::IDENTITY);
-    m_refUnk408->Unk7F05C808();
-    m_refUnk408->Unk7F05CEC8(0, 0);
-    m_refUnk408->Unk7F05CD80(1);
+    m_aGloves[1] = lbl_801958A0->Unk7F05F25C(TString8("fx_jackfentongloveright", TNULL));
+    m_aGloves[1]->Unk7F05C010(0);
+    m_aGloves[1]->Unk7F05BBDC(TMatrix44::IDENTITY);
+    m_aGloves[1]->Unk7F05C808();
+    m_aGloves[1]->Unk7F05CEC8(0, 0);
+    m_aGloves[1]->Unk7F05CD80(1);
     m_fUnk410 = 0.0f;
     {
         TRef<AModelInstance> ref(pChar->m_pAnimD0->GetModelInstance());
@@ -99,15 +99,12 @@ AJackFenton::AJackFenton()
 
 AJackFenton::~AJackFenton()
 {
-    AModelInstance *pLeft = m_refUnk404.Get();
-    if (pLeft != TNULL) {
-        m_refUnk404 = TNULL;
-        lbl_801958A0->Unk7F05F410(pLeft);
-    }
-    AModelInstance *pRight = m_refUnk408.Get();
-    if (pRight != TNULL) {
-        m_refUnk408 = TNULL;
-        lbl_801958A0->Unk7F05F410(pRight);
+    for (TINT i = 0; i < 2; i++) {
+        if (m_aGloves[i]) {
+            AModelInstance *pGlove = m_aGloves[i].Get();
+            m_aGloves[i] = TNULL;
+            lbl_801958A0->Unk7F05F410(pGlove);
+        }
     }
     if (m_pUnk3B4 != TNULL)
         delete m_pUnk3B4;
@@ -148,12 +145,12 @@ void AJackFenton::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
     m_fUnk40C = afGlove[0];
     m_fUnk410 = afGlove[1];
-    m_refUnk404->Unk7F05C5A0(fGloveL);
-    m_refUnk408->Unk7F05C5A0(fGloveR);
+    m_aGloves[0]->Unk7F05C5A0(fGloveL);
+    m_aGloves[1]->Unk7F05C5A0(fGloveR);
     apGlove[0]->Unk7F1F6ED4(a_fDeltaTime);
-    m_refUnk404->Unk7F05CFAC(0, 0, apGlove[0]->m_fUnk0, apGlove[0]->m_fUnk4);
+    m_aGloves[0]->Unk7F05CFAC(0, 0, apGlove[0]->m_fUnk0, apGlove[0]->m_fUnk4);
     apGlove[1]->Unk7F1F6ED4(a_fDeltaTime);
-    m_refUnk408->Unk7F05CFAC(0, 0, apGlove[1]->m_fUnk0, apGlove[1]->m_fUnk4);
+    m_aGloves[1]->Unk7F05CFAC(0, 0, apGlove[1]->m_fUnk0, apGlove[1]->m_fUnk4);
 
     if (Unk7F0803D4() != 0) {
         TUINT32 uiCount;
@@ -183,12 +180,12 @@ void AJackFenton::Unk7F083C50()
     {
         TRef<AModelInstance> ref(static_cast<ANTCharEntity *>(this)->m_pAnimD0->GetModelInstance());
         ref->Unk7F05C25C(m_iUnk414, m);
-        m_refUnk404->Unk7F05BBDC(m);
+        m_aGloves[0]->Unk7F05BBDC(m);
     }
     {
         TRef<AModelInstance> ref(static_cast<ANTCharEntity *>(this)->m_pAnimD0->GetModelInstance());
         ref->Unk7F05C25C(m_iUnk418, m);
-        m_refUnk408->Unk7F05BBDC(m);
+        m_aGloves[1]->Unk7F05BBDC(m);
     }
 }
 
@@ -321,8 +318,8 @@ void AJackFenton::Unk7F0BCCC0(TINT a_iUnk)
 void AJackFenton::Unk7F08461C(TINT a_iUnk)
 {
     AEnemy::Unk7F08461C(a_iUnk);
-    m_refUnk404->Unk7F05C010(a_iUnk);
-    m_refUnk408->Unk7F05C010(a_iUnk);
+    m_aGloves[0]->Unk7F05C010(a_iUnk);
+    m_aGloves[1]->Unk7F05C010(a_iUnk);
 }
 
 void AJackFenton::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)

@@ -66,8 +66,6 @@ AGiantClam::AGiantClam()
 
 AGiantClam::~AGiantClam()
 {
-    m_vecPlayers.Clear();
-    m_vecPlayers.Reallocate(0, 4);
 }
 
 AStaticMotor *AGiantClam::Unk7F0DFD04()

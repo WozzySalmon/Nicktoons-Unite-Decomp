@@ -15611,3 +15611,11 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   `~AAbilityPod` becomes the four model releases. The current insert code
   (`Unk7F1952B4Insert`) treats the block as a hand-made buffer, so it and the
   other users would need rewriting to TArray first.
+
+### AGiantClam, AJackFenton destructors
+- `~AGiantClam` is empty: `T2DynamicVector`'s inline destructor already
+  clears and frees `m_vecPlayers` (the body had done it by hand as well).
+- AJackFenton's two glove TRefs are one array, `TRef<AModelInstance>
+  m_aGloves[2]` at 0x404 (left, right): the destructor releases them in a
+  loop, and the member destruction walks the array backwards. The
+  destructor then matches; the constructor moved closer (434 -> 407 off).
