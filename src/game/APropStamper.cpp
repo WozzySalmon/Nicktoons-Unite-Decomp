@@ -32,7 +32,6 @@ extern T2GlobalAllocator lbl_80197624;
 extern TPString8 lbl_80196E58;
 extern TPString8 lbl_80196E7C;
 
-extern void Unk7F0A357C(void *a_pEntity, TINT a_iUnk) __asm__("fn_7F0A357C");
 extern void Unk7F064734(TUnk801958E8 *a_pWorld, TUnk7F0628F4 *a_pObj, void *a_pQuery, TINT a_iFlags) __asm__("fn_7F064734");
 
 APropStamper::APropStamper()
@@ -112,7 +111,7 @@ void APropStamper::Unk7F082B5C(TFLOAT a_fDeltaTime)
         }
         else if (APropTransporter::Unk7F13A280(pElement->m_pUnk0, &pElement->m_vUnk10) == 1) {
             if (pElement->m_pUnk0->GetClass()->IsA(&APlayerEntity::ms_oClass)) {
-                Unk7F0A357C(pElement->m_pUnk0, 0);
+                static_cast<APlayerEntity *>(pElement->m_pUnk0)->Unk7F0A357C(0);
             }
             m_oUnk1B8.Erase(m_oUnk1B8.Find(*pElement));
         }

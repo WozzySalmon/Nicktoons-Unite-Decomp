@@ -134,6 +134,8 @@ public:
     void Unk7F0A6600(TFLOAT a_fDeltaTime);
     // Where an AI-controlled player regroups near the visible leader.
     TINT Unk7F0A6A28(TVector4 &a_rPosition);
+    // Hands the player to its AI (a_iOn 1) or takes it back.
+    void Unk7F0A357C(TINT a_iOn);
     // True when m_iUnk2E4 and m_iUnk2F4 add up to nothing left (ABob's
     // "FireBubbles" then does nothing).
     TBOOL IsEmpty() const { return m_iUnk2E4 + m_iUnk2F4 <= 0; }

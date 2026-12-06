@@ -71,6 +71,7 @@
 #include "game/TUnk7F1E6BEC.h"
 #include "game/TUnk80195D0C.h"
 #include "game/ANickToonsWorldState.h"
+#include "game/APlayerSchedule.h"
 #include "game/TUnk80195D1C.h"
 #include "game/TUnk80195D48.h"
 #include "game/TUnk80195DB8.h"
@@ -669,6 +670,29 @@ void APlayerEntity::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
         m_oComponents.m_pMotor->Unk41(1);
     }
     ANTCharEntity::Unk7F084810(a_iState, a_fTime);
+}
+
+// Hands the player to its AI (a_iOn 1: the schedule, behaviour and navigator
+// start and the player schedule gets task 7) or takes it back (they stop, the
+// hand effect hides and the restart animation plays). APropStamper uses it
+// while it carries a player.
+void APlayerEntity::Unk7F0A357C(TINT a_iOn)
+{
+    if (a_iOn == 1) {
+        FindComponent<AAISchedule>()->SetUnk10(1);
+        FindComponent<AAIBehaviour>()->SetUnk10(1);
+        FindComponent<AAINavigator>()->SetUnk10(1);
+        Unk7F082720();
+        FindComponent<APlayerSchedule>()->Unk7F1C1548(7);
+    } else {
+        FindComponent<AAISchedule>()->SetUnk10(0);
+        FindComponent<AAIBehaviour>()->SetUnk10(0);
+        FindComponent<AAINavigator>()->SetUnk10(0);
+        if (m_pUnk3B4->m_iUnk18 == 1) {
+            m_pUnk3B4->Unk7F1E6144();
+        }
+        m_pAnimD0->PlayAnimation(s_strAPlayerEntityRestart.m_oString);
+    }
 }
 
 // The collision flag constants (ACalamitousCollisionEntity uses them too).
