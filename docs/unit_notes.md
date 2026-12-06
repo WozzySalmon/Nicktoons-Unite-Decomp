@@ -16073,3 +16073,8 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - The static initialiser verifies: ASandy owns "escort_idle_lp", "follow_me" and "idle_lp" (`TPString8Static`, after the TClass) and the icon colour `lbl_801973A0`, a `TColor(0xFFC4007F)` set at run time.
 - The update (`Unk7F082B5C`) tests slot 17 (`Unk7F084614`; the old code used slot 45) and sets `m_fUnk15C` with if/else (the original reloads it for the multiply). Its direction vector has the same 0x8/0x18/0x28 layout problem as the escort update.
 - `Unk7F084654` is 1 instruction short: the original moves the icon's constructor result through r0 and loads the vtable word before the offset at both virtual calls (APlayerEntity's verified copy of the same code does the same).
+
+### AJackFenton: update matches
+- `Unk7F082B5C` verifies. After `AEnemy`'s update (and only when `m_iUnk3D0` is 0) each glove's timer (`m_afGloveTimes[2]` at 0x40C, was two floats) grows by the frame time and sets the glove's scale: `t * 4` up to 0.25 s, 1 up to 1 s, `1 - (t - 1)` up to 2 s, 0 up to 3 s, then 0 with the timer reset. The scale is set inside the loop (the old code copied the timers to a local array and set both scales after it).
+- The glove animations pass their two values through new inline getters `TUnk7F1F6E64::GetUnk0()`/`GetUnk4()`: the original reads the second through the object's address and the first at its offset from `this`, which only an inline call gives.
+- The entity search uses a `TUnk7F076068` callback for this entity (the old code passed none), clears and sets `m_pUnk16C` (ANTCharEntity's 0x16C, the last enemy found; the old code wrote `m_iUnk17C` at the wrong offset), and the last block tests slot 158 (`Unk7F0C0840`; the old code tested slot 94 twice).

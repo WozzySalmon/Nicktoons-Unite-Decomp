@@ -51,8 +51,7 @@ public:
 
     TINT m_iUnk400; // 0x400: the glove state
     TRef<AModelInstance> m_aGloves[2]; // 0x404: the left and right gloves
-    TFLOAT m_fUnk40C; // 0x40C
-    TFLOAT m_fUnk410; // 0x410
+    TFLOAT m_afGloveTimes[2]; // 0x40C: how long each glove has been out (see Unk7F082B5C)
     TINT m_iUnk414; // 0x414: the left glove's hand bone
     TINT m_iUnk418; // 0x418: the right glove's hand bone
     TUnk7F1F6E64 m_oUnk41C; // 0x41C

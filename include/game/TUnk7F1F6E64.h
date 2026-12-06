@@ -13,6 +13,9 @@ class TUnk7F1F69B8 {
 public:
     TUnk7F1F69B8();
 
+    TFLOAT GetUnk0() const { return m_fUnk0; }
+    TFLOAT GetUnk4() const { return m_fUnk4; }
+
     TFLOAT m_fUnk0; // 0x0
     TFLOAT m_fUnk4; // 0x4
 

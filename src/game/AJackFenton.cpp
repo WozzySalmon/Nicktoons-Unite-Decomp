@@ -18,6 +18,7 @@
 #include "game/TUnk8019599C.h"
 #include "game/ANTEntityManager.h"
 #include "game/AEntityHash.h"
+#include "game/TUnk7F076068.h"
 #include "game/TUnk80195D40.h"
 #include "game/TUnk7F1E5D34.h"
 #include "game/AWeaponGhostFist.h"
@@ -78,7 +79,7 @@ AJackFenton::AJackFenton()
     m_aGloves[0]->Unk7F05C808();
     m_aGloves[0]->Unk7F05CEC8(0, 0);
     m_aGloves[0]->Unk7F05CD80(1);
-    m_fUnk40C = 0.0f;
+    m_afGloveTimes[0] = 0.0f;
     {
         TRef<AModelInstance> ref(pChar->m_pAnimD0->GetModelInstance());
         m_iUnk414 = ref->Unk7F05C1C0(TString8("c_l_hand", TNULL));
@@ -89,7 +90,7 @@ AJackFenton::AJackFenton()
     m_aGloves[1]->Unk7F05C808();
     m_aGloves[1]->Unk7F05CEC8(0, 0);
     m_aGloves[1]->Unk7F05CD80(1);
-    m_fUnk410 = 0.0f;
+    m_afGloveTimes[1] = 0.0f;
     {
         TRef<AModelInstance> ref(pChar->m_pAnimD0->GetModelInstance());
         m_iUnk418 = ref->Unk7F05C1C0(TString8("c_r_hand", TNULL));
@@ -112,63 +113,50 @@ AJackFenton::~AJackFenton()
 
 void AJackFenton::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    AEnemy *pEnemy = this;
-    ANTCharEntity *pChar = this;
-    ANTWorldEntity *pEntity = this;
     AEnemy::Unk7F082B5C(a_fDeltaTime);
     if (m_iUnk3D0 != 0)
         return;
 
-    TFLOAT fScale = 1.0f, fGloveL = 0.0f, fGloveR = 0.0f;
-    TFLOAT afGlove[2] = { m_fUnk40C, m_fUnk410 };
-    TUnk7F1F6E64 *apGlove[2] = { &m_oUnk41C, &m_oUnk430 };
-    for (TINT i = 0; i != 2; ++i) {
-        fScale = 1.0f;
-        TFLOAT f = afGlove[i] + a_fDeltaTime;
-        afGlove[i] = f;
-        if (!(f > 0.25f))
-            fScale = f * 4.0f;
-        else if (!(f <= 1.0f)) {
-            if (!(f > 2.0f))
-                fScale = 1.0f - (f - 1.0f);
-            else if (!(f > 3.0f))
+    // Each glove grows in over a quarter of a second, stays for one,
+    // shrinks away over the next and is gone for the last; after three
+    // seconds its timer starts again.
+    for (TINT i = 0; i < 2; i++) {
+        TFLOAT fScale = 1.0f;
+        TFLOAT fTime = (m_afGloveTimes[i] += a_fDeltaTime);
+        if (!(fTime > 0.25f))
+            fScale = fTime * 4.0f;
+        else if (!(fTime <= 1.0f)) {
+            if (!(fTime > 2.0f))
+                fScale = 1.0f - (fTime - 1.0f);
+            else if (!(fTime > 3.0f))
                 fScale = 0.0f;
             else {
                 fScale = 0.0f;
-                afGlove[i] = 0.0f;
+                m_afGloveTimes[i] = 0.0f;
             }
         }
-        if (i == 0)
-            fGloveL = fScale;
-        else
-            fGloveR = fScale;
+        m_aGloves[i]->Unk7F05C5A0(fScale);
     }
-    m_fUnk40C = afGlove[0];
-    m_fUnk410 = afGlove[1];
-    m_aGloves[0]->Unk7F05C5A0(fGloveL);
-    m_aGloves[1]->Unk7F05C5A0(fGloveR);
-    apGlove[0]->Unk7F1F6ED4(a_fDeltaTime);
-    m_aGloves[0]->Unk7F05CFAC(0, 0, apGlove[0]->m_fUnk0, apGlove[0]->m_fUnk4);
-    apGlove[1]->Unk7F1F6ED4(a_fDeltaTime);
-    m_aGloves[1]->Unk7F05CFAC(0, 0, apGlove[1]->m_fUnk0, apGlove[1]->m_fUnk4);
+    m_oUnk41C.Unk7F1F6ED4(a_fDeltaTime);
+    m_aGloves[0]->Unk7F05CFAC(0, 0, m_oUnk41C.GetUnk0(), m_oUnk41C.GetUnk4());
+    m_oUnk430.Unk7F1F6ED4(a_fDeltaTime);
+    m_aGloves[1]->Unk7F05CFAC(0, 0, m_oUnk430.GetUnk0(), m_oUnk430.GetUnk4());
 
     if (Unk7F0803D4() != 0) {
+        TUnk7F076068 oCallback(this);
         TUINT32 uiCount;
         AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
-            &pEntity->m_vTranslation, &uiCount, TNULL, 0, 0x1F4, 0, 1.0f);
-        pChar->m_iUnk17C = 0;
-        if (uiCount != 0) {
-            for (TUINT32 i = 0; i != uiCount; ++i) {
-                ANTWorldEntity *pFound = pResults[i].m_pEntity;
-                if (pFound->GetClass()->IsA(&AEnemy::ms_oClass) != 0)
-                    pChar->m_iUnk17C = (TINT)pFound;
-            }
+            &m_vTranslation, &uiCount, &oCallback, 0, 0x1F4, 0, 1.0f);
+        m_pUnk16C = TNULL;
+        for (TUINT32 i = 0; i < uiCount; i++) {
+            if (pResults[i].m_pEntity->GetClass()->IsA(&AEnemy::ms_oClass))
+                m_pUnk16C = pResults[i].m_pEntity;
         }
-        pChar->Unk7F07B1D0();
+        Unk7F07B1D0();
     }
-    if (Unk7F0803D4() != 0 && m_pUnk3B4->m_iUnk18 == 0)
+    if (Unk7F0C0840() != 0 && m_pUnk3B4->m_iUnk18 == 0)
         m_pUnk3B4->Unk7F1E5FF8();
-    else if (Unk7F0803D4() == 0 && m_pUnk3B4->m_iUnk18 != 0)
+    else if (Unk7F0C0840() == 0 && m_pUnk3B4->m_iUnk18 != 0)
         m_pUnk3B4->Unk7F1E6144();
     m_pUnk3B4->Unk7F1E621C(a_fDeltaTime);
 }
