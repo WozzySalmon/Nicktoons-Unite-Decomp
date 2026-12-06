@@ -238,12 +238,6 @@ void ASyndicateGruntBehaviour::Unk7F0CBCD8(ANTCharEntity *a_pTarget, TINT a_iSta
     }
 }
 
-TFLOAT ASyndicateGruntBehaviour::Unk7F1B9C14()
-{
-    ASyndicateGrunt *pGrunt = static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pUnk0C - 0x10));
-    return pGrunt->Unk7F0CB044();
-}
-
 TBOOL ASyndicateGruntBehaviour::Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
 {
     if (a_iUnk == -1)
@@ -261,6 +255,12 @@ TBOOL ASyndicateGruntBehaviour::Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT
         return 1;
     }
     return AEnemyBehaviour::Unk7F0C227C(a_pf1, a_pf2, a_pf3, -1);
+}
+
+TFLOAT ASyndicateGruntBehaviour::Unk7F1B9C14()
+{
+    ASyndicateGrunt *pGrunt = static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pUnk0C - 0x10));
+    return pGrunt->Unk7F0CB044();
 }
 
 TINT ASyndicateGruntBehaviour::Unk7F0CBE38(TFLOAT a_fDistance)
@@ -315,9 +315,10 @@ void ASyndicateGruntBehaviour::Unk7F0CBF30()
     TVector4 oDir = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
     TINT iNumTries = 4;
     TFLOAT fTime = 0.5f;
+    TFLOAT fRange = 1.0f;
     for (TINT i = 0; i < iNumTries; i++) {
         oDir.NormaliseXZ();
-        TFLOAT fDistance = 1.0f;
+        TFLOAT fDistance = fRange;
         ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
         if (TUnk801958E8::ms_pSingleton->Unk7F063D0C(pEntity->m_vTranslation, oDir, fDistance,
                                                      pEntity->m_pUnk20, TNULL, 0, -0xB1, 0x27) == 0) {

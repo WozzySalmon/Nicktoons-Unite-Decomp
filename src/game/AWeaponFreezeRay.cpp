@@ -100,18 +100,15 @@ void AWeaponFreezeRay::Unk7F18B490(TBOOL a_bUnk)
 {
     if (m_iUnk24 == a_bUnk)
         return;
-    m_oUnk10->Unk7F05C010(0);
+    m_oUnk10->Unk7F05C010(a_bUnk);
     m_oUnk14->Unk7F05C010(a_bUnk);
     m_iUnk24 = a_bUnk;
     if (a_bUnk) {
         TMatrix44 oMatrix;
-        TRef<AModelInstance> oRef = m_pUnk18->GetModelRef();
-        ((AModelInstance *)oRef.Get())->Unk7F05C25C(m_iUnk1C, oMatrix);
+        m_pUnk18->GetModelRef()->Unk7F05C25C(m_iUnk1C, oMatrix);
         m_pEffect20 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
-            lbl_80197068, *(const TVector4 *)&oMatrix.m_f41, TVector4::VEC_POSY, 1);
-        return;
-    }
-    if (m_pEffect20) {
+            lbl_80197068, oMatrix.GetTranslation(), TVector4::VEC_POSY, 1);
+    } else if (m_pEffect20) {
         m_pEffect20->Unk7F22CF48(0, 1);
         m_pEffect20 = TNULL;
     }
@@ -120,8 +117,7 @@ void AWeaponFreezeRay::Unk7F18B490(TBOOL a_bUnk)
 void AWeaponFreezeRay::Unk70()
 {
     TMatrix44 oMatrix;
-    TRef<AModelInstance> oRef = m_pUnk18->GetModelRef();
-    ((AModelInstance *)oRef.Get())->Unk7F05C25C(m_iUnk1C, oMatrix);
+    m_pUnk18->GetModelRef()->Unk7F05C25C(m_iUnk1C, oMatrix);
     TVector4 vPosition = *(const TVector4 *)&oMatrix.m_f41;
     if (m_pEffect20)
         m_pEffect20->m_vPosition = vPosition;
@@ -163,8 +159,7 @@ void AWeaponFreezeRay::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
 {
     TVector4 vPosition;
     TMatrix44 oMatrix;
-    TRef<AModelInstance> oRef = m_pUnk18->GetModelRef();
-    ((AModelInstance *)oRef.Get())->Unk7F05C25C(m_iUnk1C, oMatrix);
+    m_pUnk18->GetModelRef()->Unk7F05C25C(m_iUnk1C, oMatrix);
     vPosition = *(const TVector4 *)&oMatrix.m_f41;
     ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(Unk60());
     // The motor is also the part whose slot 11 gives the damage value.
@@ -204,9 +199,9 @@ void AWeaponFreezeRay::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
 TVector4 AWeaponFreezeRay::Unk74()
 {
     TMatrix44 oMatrix;
-    TRef<AModelInstance> oRef = m_pUnk18->GetModelRef();
-    ((AModelInstance *)oRef.Get())->Unk7F05C25C(m_iUnk1C, oMatrix);
-    return *(const TVector4 *)&oMatrix.m_f41;
+    m_pUnk18->GetModelRef()->Unk7F05C25C(m_iUnk1C, oMatrix);
+    TVector4 vPosition = oMatrix.GetTranslation();
+    return vPosition;
 }
 
 inline TINT AWeaponFreezeRay::Unk7F18BA04() { return 0xF; }
