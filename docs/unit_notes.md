@@ -15061,3 +15061,12 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   - `(vec, vec)` nests its tests the same way (one shared `return -1`). Its
     flags are the other way round from the names: the start node's move
     kind goes on the new last waypoint and the end node's on the front.
+- **AAIPathFinder::Unk7F1BE650** (verified): it tests `a_pObstruction->IsA`
+  with the inline (the class address is loaded before GetClass). The tests
+  are nested around the body with one `return TFALSE` at the end. The
+  direction is `TVector4 vDirection = a_rvGoal - a_rvStart;` (operator-'s
+  result slot becomes the side vector's). The size is
+  `TMath::Max(box->z, box->x)` over two calls of `Unk7F084640` (a
+  reference, so the larger one's address is chosen). The other side is
+  `vSide.Negate3(vSide)`. The tail is `if (test(side) == 0) { negate;
+  return test(other side); } return TTRUE;`.

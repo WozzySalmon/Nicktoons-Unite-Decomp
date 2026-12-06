@@ -3,6 +3,7 @@
 #include <new>
 
 #include "game/AAIPathFinder.h"
+#include "toshi/TMath.h"
 #include "game/APlayerBehaviour.h"
 #include "game/AAINetwork.h"
 #include "game/ANTEntityManager.h"
@@ -31,36 +32,31 @@ void AAIPathFinder::Unk8()
 
 TBOOL AAIPathFinder::Unk7F1BE650(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TObject *a_pObstruction)
 {
-    if (a_pObstruction->GetClass()->IsA(&ANTCharEntity::ms_oClass) == 0)
-        return TFALSE;
+    if (a_pObstruction->IsA(&ANTCharEntity::ms_oClass)) {
+        // a_pObstruction is the entity's TObject part at +0x18, so the +0x88
+        // read in the asm is the entity's m_pUnkA0 at +0xA0: its AAIBehaviour.
+        APlayerBehaviour *pOther = EntityFromObject(*a_pObstruction)->m_oComponents.m_pBehaviour;
+        if (pOther != TNULL) {
+            TVector4 vDirection = a_rvGoal - a_rvStart;
+            TVector4 vSide;
+            vDirection.NormaliseXZ();
+            vSide.CrossProduct(vDirection, TVector4::VEC_NEGY);
 
-    // a_pObstruction is the entity's TObject part at +0x18, so the +0x88
-    // read in the asm is the entity's m_pUnkA0 at +0xA0: its AAIBehaviour.
-    APlayerBehaviour *pOther = EntityFromObject(*a_pObstruction)->m_oComponents.m_pBehaviour;
-    if (pOther == TNULL)
-        return TFALSE;
+            // The larger of the bounding box's z and x extents.
+            TFLOAT fSize = TMath::Max(((ANTCharEntity *)m_pUnk0C)->Unk7F084640()->z,
+                                      ((ANTCharEntity *)m_pUnk0C)->Unk7F084640()->x);
 
-    TVector4 vSide(a_rvGoal.x - a_rvStart.x, a_rvGoal.y - a_rvStart.y,
-                   a_rvGoal.z - a_rvStart.z, a_rvGoal.w);
-    TVector4 vDirection = vSide;
-    vDirection.NormaliseXZ();
-    vSide.CrossProduct(vDirection, TVector4::VEC_NEGY);
-
-    const TVector4 *pBox = ((ANTCharEntity *)m_pUnk0C)->Unk7F084640();
-    const TVector4 *pBox2 = ((ANTCharEntity *)m_pUnk0C)->Unk7F084640();
-    if (!(pBox->y > pBox2->x))
-        pBox = pBox2;
-    TFLOAT fSize = pBox->x;
-
-    vSide.Multiply(fSize * 2.5f);
-    TFLOAT fRadius = fSize * 1.1f;
-    if (pOther->Unk7F1B854C(vSide, fRadius) != 0)
-        return TTRUE;
-
-    vSide.x = -vSide.x;
-    vSide.y = -vSide.y;
-    vSide.z = -vSide.z;
-    return pOther->Unk7F1B854C(vSide, fRadius) != 0;
+            vSide.Multiply(fSize * 2.5f);
+            TFLOAT fRadius = fSize * 1.1f;
+            // Free on one side or the other.
+            if (pOther->Unk7F1B854C(vSide, fRadius) == 0) {
+                vSide.Negate3(vSide);
+                return pOther->Unk7F1B854C(vSide, fRadius);
+            }
+            return TTRUE;
+        }
+    }
+    return TFALSE;
 }
 
 TINT AAIPathFinder::PathFindLocal(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, AAIPath *a_pPath, TFLOAT a_fRadius)
