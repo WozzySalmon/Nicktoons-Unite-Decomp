@@ -45,9 +45,10 @@ public:
     TINT m_iUnk8C;                  // 0x8C: AParticleSystemGeneric::Unk7F22CF48's first argument
     TVector4 m_vUnk90;              // 0x90: the emitter's velocity
     TINT m_iUnkA0;                  // 0xA0: the live particles (AParticleEmitter::Unk7F233F84)
-    TUINT8 m_aUnkA4[0xC0 - 0xA4];
-    TINT m_iUnkC0;                  // 0xC0
-    TINT m_iUnkC4;                  // 0xC4
+    TUINT8 m_aUnkA4[0xB0 - 0xA4];
+    TVector4 m_vUnkB0;              // 0xB0: the particles' mean position (AParticleEmitter::Unk6)
+    TINT m_iUnkC0;                  // 0xC0: the particles updated this frame
+    TINT m_iUnkC4;                  // 0xC4: the visible ones among them
     TINT m_iUnkC8;                  // 0xC8
 };
 
@@ -62,11 +63,13 @@ public:
     AParticleEmitter();
     virtual ~AParticleEmitter();
 
-    virtual void Unk3() __asm__("fn_7F232948");
+    virtual void Unk3();
     virtual void Unk4();
-    virtual void Unk5() __asm__("fn_7F232A70");
-    // Updates the emitter and its particles.
-    virtual void Unk6(TFLOAT a_fDeltaTime) __asm__("fn_7F232B60");
+    virtual void Unk5();
+    // Updates the emitter and its particles: emits during the type's emit
+    // time, then ages, moves, spins and animates each particle and frees
+    // the dead ones.
+    virtual void Unk6(TFLOAT a_fDeltaTime);
     virtual AParticle *Unk7(TFLOAT a_fUnused) = 0;
     virtual TINT Unk8() = 0;
     virtual void Unk9() __asm__("fn_7F2333C4");
@@ -91,7 +94,7 @@ public:
     // lifetime, AParticleEmitterType::m_fUnk18, unless that is -1).
     TBOOL Unk7F233B68();
     // Restarts the emitter from the record (AParticleSystemGeneric::Restart).
-    void Unk7F233BD8(AParticleSystemCreateData *a_pData) __asm__("fn_7F233BD8");
+    void Unk7F233BD8(AParticleSystemCreateData *a_pData);
     // Turns the matrix of each particle that has one to face the camera.
     void Unk7F233FCC();
 

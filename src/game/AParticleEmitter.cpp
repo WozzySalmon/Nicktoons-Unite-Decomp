@@ -13,6 +13,8 @@
 #include "game/AFreeCamera.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TMath.h"
+#include "game/ARandom.h"
+#include "game/AParticleSystemGeneric.h"
 #include "toshi/PPropertyReader.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TModel.h"
@@ -56,6 +58,8 @@ extern const TFLOAT lbl_801984AC;
 extern const TFLOAT lbl_801984B0;
 extern const TFLOAT lbl_801984B4;
 extern const TFLOAT lbl_801984B8;
+// 2 pi (in another unit's .sdata2).
+extern const TFLOAT lbl_801984D0;
 
 TDEFINE_CLASS_NORUNTIME(AParticleEmitter, TObject, 0x10000, 1);
 TDEFINE_CLASS(AParticleEmitterType, TObject, 0x10000, 16);
@@ -359,12 +363,190 @@ AParticleEmitter::AParticleEmitter()
 {
 }
 
+// Picks the emit interval from the type's "EmitRate" range and takes the
+// system's direction as the emitter's velocity.
+void AParticleEmitter::Unk3()
+{
+    TFLOAT fMin = m_pUnkC->m_pUnk4->m_afEmitRate[0];
+    TFLOAT fMax = m_pUnkC->m_pUnk4->m_afEmitRate[1];
+    if (fMin != fMax)
+        m_pUnkC->m_fUnk80 = 1.0f / ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fMin, fMax);
+    else
+        m_pUnkC->m_fUnk80 = 1.0f / fMin;
+    m_pUnkC->m_vUnk90 = m_pUnkC->m_pUnk0->m_vDirection;
+}
+
+void AParticleEmitter::Unk6(TFLOAT a_fDeltaTime)
+{
+    TFLOAT fOldAge = m_pUnkC->m_fUnk78;
+    m_pUnkC->m_fUnk78 = fOldAge + a_fDeltaTime;
+
+    TFLOAT fAge = m_pUnkC->m_fUnk78;
+    TFLOAT fEnd = m_pUnkC->m_pUnk4->m_fUnk18;
+    TFLOAT fStart = m_pUnkC->m_pUnk4->m_fUnk14;
+    TBOOL bJustEnded = TFALSE;
+    if (!(fAge < fEnd))
+        bJustEnded = fOldAge <= fEnd;
+
+    if (m_pUnkC->m_iUnk8C == 1 && fStart != -1.0f && !(fAge < fStart) &&
+        (fEnd == -1.0f || fAge < fEnd || bJustEnded)) {
+        if (bJustEnded == TTRUE) {
+            if (!(fOldAge < fStart))
+                m_pUnkC->m_fUnk7C += fEnd - fOldAge;
+            else
+                m_pUnkC->m_fUnk7C += fEnd - fStart;
+        } else {
+            m_pUnkC->m_fUnk7C += a_fDeltaTime;
+        }
+
+        if (!(m_pUnkC->m_fUnk7C < m_pUnkC->m_fUnk80)) {
+            TINT iCount = TINT(m_pUnkC->m_fUnk7C / m_pUnkC->m_fUnk80);
+            for (TINT i = 0; i < iCount; i++)
+                Unk7(m_pUnkC->m_fUnk7C - TFLOAT(i + 1) * m_pUnkC->m_fUnk80);
+            m_pUnkC->m_fUnk7C -= TFLOAT(iCount) * m_pUnkC->m_fUnk80;
+
+            TFLOAT fMin = m_pUnkC->m_pUnk4->m_afEmitRate[0];
+            TFLOAT fMax = m_pUnkC->m_pUnk4->m_afEmitRate[1];
+            if (fMin != fMax)
+                m_pUnkC->m_fUnk80 = 1.0f / ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fMin, fMax);
+        }
+    }
+
+    TVector4 vAngle = TVector4::VEC_ZERO;
+    TVector4 vSpin = TVector4::VEC_ZERO;
+    m_pUnkC->m_vUnkB0 = TVector4::VEC_ZERO;
+    m_pUnkC->m_iUnkC0 = 0;
+    m_pUnkC->m_iUnkC4 = 0;
+
+    TNodeList<AParticle>::Iterator it = TNULL;
+    TNodeList<AParticle>::Iterator itNext = TNULL;
+    for (it = m_oParticleList.Begin(); it != m_oParticleList.End(); it = itNext) {
+        itNext = it;
+        itNext++;
+        AParticle *pParticle = it;
+
+        if (pParticle->m_fLifeTime != -1.0f && !(pParticle->m_fAge >= pParticle->m_fLifeTime)) {
+            pParticle->m_fAge += a_fDeltaTime;
+            if (!(pParticle->m_fAge < pParticle->m_fLifeTime))
+                pParticle->Unk7F22C33C();
+        }
+
+        TBOOL bDead;
+        if (pParticle->m_fLifeTime != -1.0f)
+            bDead = pParticle->m_fAge >= pParticle->m_fLifeTime;
+        else
+            bDead = TFALSE;
+        if (bDead == TTRUE) {
+            m_oParticleList.Remove(pParticle);
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21FCEC(pParticle);
+            continue;
+        }
+
+        m_pUnkC->m_iUnkC0++;
+
+        AParticleEmitterType::AffectorVector::Iterator itAffector;
+        AParticleEmitterType::AffectorVector::Iterator itBegin;
+        AParticleEmitterType::AffectorVector::Iterator itEnd;
+        itBegin = m_pUnkC->m_pUnk4->m_oAffectors.Begin();
+        itEnd = m_pUnkC->m_pUnk4->m_oAffectors.End();
+        for (itAffector = itBegin; itAffector != itEnd; ++itAffector) {
+            AParticleAffector *pAffector = itAffector.Value();
+            if (pAffector->m_bAffectsPrimary == TTRUE)
+                pAffector->Apply(pParticle, a_fDeltaTime);
+        }
+
+        TVector4 vPosition = pParticle->m_vUnk10;
+        TVector4 vStep = pParticle->m_vUnk20 * a_fDeltaTime;
+        vPosition.Add(vStep);
+        pParticle->SetPosition(vPosition);
+        m_pUnkC->m_vUnkB0.Add(vPosition);
+
+        vAngle = pParticle->m_vUnk40;
+        vSpin = pParticle->m_vUnk30;
+        if (pParticle->m_uiUnk68 & 1) {
+            vSpin.z *= a_fDeltaTime;
+            vAngle.z += vSpin.z;
+            if (!(TMath::Abs(vAngle.z) < lbl_801984D0))
+                vAngle.z = 0.0f;
+        } else {
+            vSpin.x *= a_fDeltaTime;
+            vSpin.y *= a_fDeltaTime;
+            vSpin.z *= a_fDeltaTime;
+            vAngle.Add(vSpin);
+            if (!(TMath::Abs(vAngle.x) < lbl_801984D0))
+                vAngle.x = 0.0f;
+            if (!(TMath::Abs(vAngle.y) < lbl_801984D0))
+                vAngle.y = 0.0f;
+            if (!(TMath::Abs(vAngle.z) < lbl_801984D0))
+                vAngle.z = 0.0f;
+        }
+
+        if (pParticle->m_uiUnk68 & 1)
+            pParticle->m_vUnk40.z = vAngle.z;
+        else if (!(pParticle->m_uiUnk68 & 4))
+            pParticle->m_vUnk40 = vAngle;
+
+        AParticleEmitterType *pType = m_pUnkC->m_pUnk4;
+        if ((pType->m_uiUnkDC & 2) && !pType->m_oUnkD0.IsEmpty()) {
+            TINT iFrame = TMath::FloorToInt(m_pUnkC->m_pUnk4->m_fUnkD8 * pParticle->m_fAge);
+            TINT iFrames = m_pUnkC->m_pUnk4->m_oUnkD0.Size();
+            if (iFrame > iFrames - 1) {
+                if (m_pUnkC->m_pUnk4->m_uiUnkDC & 4)
+                    iFrame %= iFrames;
+                else
+                    iFrame = iFrames - 1;
+            }
+            pParticle->m_iUnk60 = iFrame;
+        }
+
+        if (pParticle->GetAlpha() == 0.0f || pParticle->m_fUnk5C == 0.0f) {
+            pParticle->m_uiUnk68 |= 2;
+        } else {
+            pParticle->m_uiUnk68 &= ~2;
+            m_pUnkC->m_iUnkC4++;
+        }
+    }
+
+    m_pUnkC->m_vUnkB0.Divide(TFLOAT(m_pUnkC->m_iUnkC0));
+}
+
+// Gives every particle back to the particle manager.
+void AParticleEmitter::Unk5()
+{
+    while (!m_oParticleList.IsEmpty()) {
+        AParticle *pParticle = m_oParticleList.RemoveHead();
+        TUnk7F21D4E8::ms_pSingleton->Unk7F21FCEC(pParticle);
+    }
+}
+
 AParticleEmitter::~AParticleEmitter()
 {
     while (!m_oParticleList.IsEmpty()) {
         AParticle *pParticle = m_oParticleList.RemoveHead();
         TUnk7F21D4E8::ms_pSingleton->Unk7F21FCEC(pParticle);
     }
+}
+
+void AParticleEmitter::Unk7F233BD8(AParticleSystemCreateData *a_pData)
+{
+    m_pUnkC->m_fUnk78 = 0.0f;
+    m_pUnkC->m_iUnk14 = 0;
+
+    while (!m_oParticleList.IsEmpty()) {
+        AParticle *pParticle = m_oParticleList.RemoveHead();
+        TUnk7F21D4E8::ms_pSingleton->Unk7F21FCEC(pParticle);
+    }
+
+    m_pUnkC->m_iUnkC0 = 0;
+    m_pUnkC->m_iUnkC4 = 0;
+    m_pUnkC->m_iUnkC8 = 0;
+    m_pUnkC->m_iUnk84 = 0;
+    m_pUnkC->m_iUnk88 = 0;
+    m_pUnkC->m_iUnk8C = 1;
+    m_pUnkC->m_vUnk90 = a_pData->m_vDirection;
+    for (TINT i = 0; i < 2; i++)
+        m_pUnkC->m_afUnk70[i] = -1.0f;
+    m_pUnkC->m_iUnkA0 = 0;
 }
 
 TBOOL AParticleEmitter::Unk7F233B68()
