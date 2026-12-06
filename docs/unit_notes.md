@@ -15018,3 +15018,22 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   - AAIBehaviour slot 30 (`Unk7F1B88A4`) takes the move result (r4): it is
     now `TBOOL Unk7F1B88A4(TINT)`, renamed `Unk7F1B88A4__12AAIBehaviouri`.
     No vtable overrides it.
+- **AAINavigator::Unk8 and AttemptSteer verified.**
+  - Unk8 reloads `m_pUnk0C` for each FindComponent. The motor is
+    `FindComponent<AMotorComponent>()` cast down to `AGndMotorComponent *`
+    (the original's IsA uses AMotorComponent's class).
+  - AttemptSteer:
+    - `(m_uiFlags & 1) == 0`; the form with `!` gives an `xori`.
+    - `TFLOAT fNow = g_oTheApp.m_fUnk84;` is read before the entity's
+      slot-91 call, as the original does.
+    - The expiry test is `!(m_fSteerEndTime >= now)`. It clears the flag
+      before it zeroes the time.
+    - The steer component is reloaded from the entity each time. The
+      debug call is `AAISteer::RenderConstraints`, not slot 8.
+    - The tail is `if (pWaypoint != TNULL) { ...; return TTRUE; } return
+      TFALSE;`.
+  - 0x7F1BD934, which was named the `Iterator(const T2DList *, T *)`
+    constructor, has a `crclr` at its only call, so it returns by value: it
+    is now the member `T2DList<T>::Unk7F1BD934(T *) const` (the name is not
+    known); the constructor is gone. AttemptSteer passes its result straight
+    to `InsertBefore`.

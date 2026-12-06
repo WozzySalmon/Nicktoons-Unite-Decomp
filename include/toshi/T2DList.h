@@ -62,7 +62,6 @@ public:
         Iterator(T2GenericDList::Node *a_pNode) : m_pNode(a_pNode) {}
         Iterator(T *a_pItem) : m_pNode(a_pItem) {}
         Iterator(const T2DList *a_pList);
-        Iterator(const T2DList *a_pList, T *a_pItem);
         // Empty, but it makes an iterator variable take its stack slot
         // where it is declared, before the temporaries Begin and End
         // return (AGameState's loops).
@@ -108,6 +107,10 @@ public:
     // The original has out-of-line copies of these in the AAINavigator unit.
     Iterator InsertAfter(Iterator a_itWhere, T *a_pItem);
     Iterator InsertBefore(const Iterator &a_itWhere, T *a_pItem);
+    // An iterator at a_pItem, returned by value (its callers have the
+    // by-value call's crclr). The AAINavigator unit has the only copy
+    // (0x7F1BD934); the name is not known.
+    Iterator Unk7F1BD934(T *a_pItem) const;
 };
 
 template <class T>
@@ -117,9 +120,9 @@ T2DList<T>::Iterator::Iterator(const T2DList *a_pList)
 }
 
 template <class T>
-T2DList<T>::Iterator::Iterator(const T2DList *a_pList, T *a_pItem)
-    : m_pNode(a_pItem)
+typename T2DList<T>::Iterator T2DList<T>::Unk7F1BD934(T *a_pItem) const
 {
+    return Iterator(a_pItem);
 }
 
 template <class T>

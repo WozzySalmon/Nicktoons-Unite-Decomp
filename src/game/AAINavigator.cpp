@@ -67,30 +67,26 @@ void AAINavigator::OnReachedGoal()
 
 TBOOL AAINavigator::AttemptSteer(TFLOAT a_fDeltaTime)
 {
-    ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(m_pUnk0C);
-    if (!(m_uiFlags & 1)) {
-        m_fSteerEndTime = g_oTheApp.m_fUnk84 + pEntity->Unk7F0803C0();
+    if ((m_uiFlags & 1) == 0) {
+        TFLOAT fNow = g_oTheApp.m_fUnk84;
+        m_fSteerEndTime = fNow + static_cast<ANTCharEntity *>(m_pUnk0C)->Unk7F0803C0();
         m_uiFlags |= 1;
         m_SteerGoal = m_CurrentGoal;
-        static_cast<AAISteer *>(pEntity->m_oComponents.m_pSteer)->Unk8();
-    } else if (m_fSteerEndTime < g_oTheApp.m_fUnk84) {
-        m_fSteerEndTime = 0.0f;
+        static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pSteer->Unk8();
+    } else if (!(m_fSteerEndTime >= g_oTheApp.m_fUnk84)) {
         m_uiFlags &= ~1;
+        m_fSteerEndTime = 0.0f;
         return TFALSE;
     }
 
-    AAISteer *pSteer = static_cast<AAISteer *>(pEntity->m_oComponents.m_pSteer);
-    AAIWaypoint *pWaypoint = pSteer->AttemptSteer(a_fDeltaTime, m_SteerGoal);
+    AAIWaypoint *pWaypoint =
+        static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pSteer->AttemptSteer(a_fDeltaTime, m_SteerGoal);
     if (AAINavigator::cvShowSteering.GetBool())
-        pSteer->Unk8();
+        static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pSteer->RenderConstraints();
 
     if (pWaypoint != TNULL) {
-        T2DList<AAIWaypoint>::Iterator oWhere(&m_pPath->m_Path, m_pCurrentWaypoint);
-        pWaypoint->InsertBefore(oWhere);
-        TVector4 vFacing(m_pCurrentWaypoint->m_vPosition.x - pWaypoint->m_vPosition.x,
-                         m_pCurrentWaypoint->m_vPosition.y - pWaypoint->m_vPosition.y,
-                         m_pCurrentWaypoint->m_vPosition.z - pWaypoint->m_vPosition.z,
-                         m_pCurrentWaypoint->m_vPosition.w);
+        m_pPath->m_Path.InsertBefore(m_pPath->m_Path.Unk7F1BD934(m_pCurrentWaypoint), pWaypoint);
+        TVector4 vFacing = m_pCurrentWaypoint->m_vPosition - pWaypoint->m_vPosition;
         vFacing.NormaliseXZ();
         SetGoalWaypoint(pWaypoint, TNULL);
         return TTRUE;
@@ -375,10 +371,10 @@ TBOOL AAINavigator::Unk7F1BD1FC(const TVector4 &a_rvGoal, void *a_pUnk, TFLOAT a
 
 void AAINavigator::Unk8()
 {
-    ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_pUnk0C);
-    m_pPathFinder = pEntity->FindComponent<AAIPathFinder>();
-    m_pPath = pEntity->FindComponent<AAIPath>();
-    m_pMotor = pEntity->FindComponent<AGndMotorComponent>();
+    m_pPathFinder = static_cast<ANTWorldEntity *>(m_pUnk0C)->FindComponent<AAIPathFinder>();
+    m_pPath = static_cast<ANTWorldEntity *>(m_pUnk0C)->FindComponent<AAIPath>();
+    m_pMotor = static_cast<AGndMotorComponent *>(
+        static_cast<ANTWorldEntity *>(m_pUnk0C)->FindComponent<AMotorComponent>());
     Unk7F1BCC7C(TTRUE);
 }
 
@@ -432,8 +428,7 @@ TBOOL AAINavigator::GetEndGoal(TVector4 &a_rvOutGoal)
 }
 
 // Explicit copies of the path-list templates used above.
-template T2DList<AAIWaypoint>::Iterator::Iterator(
-    const T2DList<AAIWaypoint> *, AAIWaypoint *);
+template T2DList<AAIWaypoint>::Iterator T2DList<AAIWaypoint>::Unk7F1BD934(AAIWaypoint *) const;
 template T2DList<AAIWaypoint>::Iterator T2DList<AAIWaypoint>::Begin() const;
 template AAIWaypoint *T2DList<AAIWaypoint>::Back() const;
 template T2DList<AAIWaypoint>::Iterator T2DList<AAIWaypoint>::InsertBefore(
