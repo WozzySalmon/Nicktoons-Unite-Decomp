@@ -139,20 +139,10 @@ void AWeaponFreezeRay::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 void AWeaponFreezeRay::Unk7F19285C(TFLOAT a_fValue)
 {
     TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk34;
-    {
-        AModelInstance *pModel = m_oUnk14;
-        TVector4 v(pInner->m_fUnk8C, pInner->m_fUnk90, pInner->m_fUnk8C, 1.0f);
-        TVector4 vResult = v * pInner->m_fUnk90;
-        pModel->m_vUnk20 = vResult;
-    }
-    {
-        AModelInstance *pModel = m_oUnk10;
-        TFLOAT fValue = pInner->m_fUnk88 * a_fValue;
-        pModel->m_vUnk20.Set(fValue, fValue, fValue, 1.0f);
-    }
-    TRef<AModelInstance> oRef = m_pUnk18->GetModelRef();
-    AModelInstance *pModel = (AModelInstance *)oRef.Get();
-    pModel->m_vUnk20.Set(a_fValue, a_fValue, a_fValue, 1.0f);
+    m_oUnk14->m_vUnk20 = TVector4(pInner->m_fUnk8C, pInner->m_fUnk90, pInner->m_fUnk8C, 1.0f) * a_fValue;
+    TFLOAT fValue = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk88 * a_fValue;
+    m_oUnk10->m_vUnk20.Set(fValue, fValue, fValue, 1.0f);
+    m_pUnk18->GetModelRef()->m_vUnk20.Set(a_fValue, a_fValue, a_fValue, 1.0f);
 }
 
 void AWeaponFreezeRay::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
@@ -160,7 +150,7 @@ void AWeaponFreezeRay::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
     TVector4 vPosition;
     TMatrix44 oMatrix;
     m_pUnk18->GetModelRef()->Unk7F05C25C(m_iUnk1C, oMatrix);
-    vPosition = *(const TVector4 *)&oMatrix.m_f41;
+    vPosition = oMatrix.GetTranslation();
     ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(Unk60());
     // The motor is also the part whose slot 11 gives the damage value.
     TUnk7F193680Part *pPart = (TUnk7F193680Part *)pEntity->m_oComponents.m_pMotor;
@@ -172,9 +162,9 @@ void AWeaponFreezeRay::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
         TMatrix44 oDirectionMatrix;
         oDirectionMatrix.Unk7F2933F8(vDirection, TVector4::VEC_NEGY);
         oDirectionMatrix.Unk7F293218(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk80 * 0.02f);
-        TVector4 vForward = *(const TVector4 *)&oDirectionMatrix.m_f31;
-        TVector4 vFireDirection = vForward * (fDamage * 0.5f);
-        TVector4 vExtra = vForward * TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk7C;
+        vDirection = oDirectionMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+        TVector4 vFireDirection = vDirection * (fDamage * 0.5f);
+        TVector4 vExtra = vDirection * TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk7C;
         vFireDirection.Add(vExtra);
         vFireDirection.w = 0.0f;
         TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x11, vPosition, vFireDirection);
@@ -185,8 +175,7 @@ void AWeaponFreezeRay::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
         }
     }
     else {
-        TVector4 vDirection;
-        vDirection.Multiply(a_rVec, fDamage * 0.5f + TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk78);
+        TVector4 vDirection = a_rVec * (fDamage * 0.5f + TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk78);
         vDirection.w = 0.0f;
         TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x10, vPosition, vDirection);
         if (pProjectile)
