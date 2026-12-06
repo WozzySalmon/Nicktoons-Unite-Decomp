@@ -15544,3 +15544,10 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   ran twice); the original lets them run. Constructor: initializer list in
   declaration order; the loop uses `m_aUnk158[i].SetFlag(1, TFALSE)`, and the
   two clears are written 0x134 first (ProDG emits them reversed).
+- Later in the same session: `IsMessageShown` and the end of `HideMessage`
+  use the inline `TUnkGUIElement::IsVisible()`; `Unk7F23D43C` (and the same
+  code in `HideMessage`) uses `RemoveFromParent`, `SetFlag(1, TFALSE)` and
+  `T2GUITransform::SetIdentity`. `ShowMessage` sets `m_iUnk398` to
+  `a_fTime == 500.0f` (the old draft read the compare bit as `>`), written
+  after `m_fMessageTime`. HideMessage stays 4 off (r22/r23 swapped for the
+  name element's transform, though the same code matches in Unk7F23D43C).

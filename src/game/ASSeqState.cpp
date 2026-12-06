@@ -74,39 +74,23 @@ TBOOL ASSeqState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
 
 void ASSeqState::Unk7F23D43C()
 {
-    ASSeqState *pState = this;
-    if (pState->m_iUnk394) {
-        pState->m_iUnk394 = 0;
-                const TFLOAT fOne = 1.0f;
-        const TFLOAT fZero = 0.0f;
-        pState->m_pUnk38C->m_uiFlags &= ~1u;
-        pState->m_pUnk130 = TNULL;
-        pState->m_pUnk134 = TNULL;
+    if (m_iUnk394) {
+        m_iUnk394 = 0;
+        m_pUnk38C->SetFlag(1, TFALSE);
+        m_pUnk134 = TNULL;
+        m_pUnk130 = TNULL;
         for (TINT i = 0; i < 4; i++) {
-            pState->m_aiUnk148[i] = 0;
-            TUnk7F2AE5C0 *pIcon = &pState->m_aUnk158[i];
-            pIcon->Unk7F2AC218();
-            pIcon->m_pParent = TNULL;
-            pIcon->m_uiFlags &= ~1u;
-            pIcon->m_oTransform.m_aVectors[0].x = fOne;
-            pIcon->m_oTransform.m_aVectors[0].y = fZero;
-            pIcon->m_oTransform.m_aVectors[1].x = fZero;
-            pIcon->m_oTransform.m_aVectors[1].y = fOne;
-            pIcon->m_oTransform.m_aVectors[2].x = fZero;
-            pIcon->m_oTransform.m_aVectors[2].y = fZero;
-            if (pState->m_aiUnk138[i]) {
-                TUnk7F05A498::ms_pSingleton->Unk7F05A778(pState->m_aiUnk138[i]);
-                pState->m_aiUnk138[i] = 0;
+            m_aiUnk148[i] = 0;
+            m_aUnk158[i].RemoveFromParent();
+            m_aUnk158[i].SetFlag(1, TFALSE);
+            m_aUnk158[i].m_oTransform.SetIdentity();
+            if (m_aiUnk138[i]) {
+                TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_aiUnk138[i]);
+                m_aiUnk138[i] = 0;
             }
         }
-        TUnk7F2AE5C0 *pName = &pState->m_oUnk318;
-        pName->m_uiFlags &= ~1u;
-        pName->m_oTransform.m_aVectors[0].x = fOne;
-        pName->m_oTransform.m_aVectors[0].y = fZero;
-        pName->m_oTransform.m_aVectors[1].x = fZero;
-        pName->m_oTransform.m_aVectors[1].y = fOne;
-        pName->m_oTransform.m_aVectors[2].x = fZero;
-        pName->m_oTransform.m_aVectors[2].y = fZero;
+        m_oUnk318.SetFlag(1, TFALSE);
+        m_oUnk318.m_oTransform.SetIdentity();
         Unk7F2AEFB4();
     }
 }
@@ -305,56 +289,39 @@ void ASSeqState::ShowMessage(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iPr
     } else if (iMode == 1) {
         m_pUnk38C->Unk7F218894(a_wszText, 1);
         m_pUnk38C->Unk7F218BB4(0);
-        TUnk7F21863C *pOverlay = m_pUnk38C;
-        m_iUnk398 = (a_fTime > 500.0f);
-        pOverlay->m_uiFlags |= 1u;
+        m_pUnk38C->Show();
         m_fMessageTime = a_fTime;
+        // 500 seconds means "until hidden": HideMessage then clears the slots.
+        m_iUnk398 = (a_fTime == 500.0f);
     }
 }
 
 void ASSeqState::HideMessage()
 {
-    ASSeqState *pState = this;
-    if (pState->m_iUnk12C == 0) {
-        pState->m_oUnkD0.Unk7F218E98();
-    } else if (pState->m_iUnk12C == 1) {
+    if (m_iUnk12C == 0) {
+        m_oUnkD0.Unk7F218E98();
+    } else if (m_iUnk12C == 1) {
         if (m_iUnk398 == 1) {
-            pState->m_iUnk394 = 0;
-            m_pUnk38C->m_uiFlags &= ~1u;
-            pState->m_pUnk130 = TNULL;
-            pState->m_pUnk134 = TNULL;
+            m_iUnk394 = 0;
+            m_pUnk38C->SetFlag(1, TFALSE);
+            m_pUnk134 = TNULL;
+            m_pUnk130 = TNULL;
             for (TINT i = 0; i < 4; i++) {
-                pState->m_aiUnk148[i] = 0;
-                TUnk7F2AE5C0 *pIcon = &pState->m_aUnk158[i];
-                pIcon->Unk7F2AC218();
-                pIcon->m_pParent = TNULL;
-                pIcon->m_uiFlags &= ~1u;
-                pIcon->m_oTransform.m_aVectors[0].x = 1.0f;
-                pIcon->m_oTransform.m_aVectors[0].y = 0.0f;
-                pIcon->m_oTransform.m_aVectors[1].x = 0.0f;
-                pIcon->m_oTransform.m_aVectors[1].y = 1.0f;
-                pIcon->m_oTransform.m_aVectors[2].x = 0.0f;
-                pIcon->m_oTransform.m_aVectors[2].y = 0.0f;
-                if (pState->m_aiUnk138[i]) {
-                    TUnk7F05A498::ms_pSingleton->Unk7F05A778(pState->m_aiUnk138[i]);
-                    pState->m_aiUnk138[i] = 0;
+                m_aiUnk148[i] = 0;
+                m_aUnk158[i].RemoveFromParent();
+                m_aUnk158[i].SetFlag(1, TFALSE);
+                m_aUnk158[i].m_oTransform.SetIdentity();
+                if (m_aiUnk138[i]) {
+                    TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_aiUnk138[i]);
+                    m_aiUnk138[i] = 0;
                 }
             }
-            TUnk7F2AE5C0 *pName = &m_oUnk318;
-            pName->m_uiFlags &= ~1u;
-            pName->m_oTransform.m_aVectors[0].x = 1.0f;
-            pName->m_oTransform.m_aVectors[0].y = 0.0f;
-            pName->m_oTransform.m_aVectors[1].x = 0.0f;
-            pName->m_oTransform.m_aVectors[1].y = 1.0f;
-            pName->m_oTransform.m_aVectors[2].x = 0.0f;
-            pName->m_oTransform.m_aVectors[2].y = 0.0f;
+            m_oUnk318.SetFlag(1, TFALSE);
+            m_oUnk318.m_oTransform.SetIdentity();
             Unk7F2AEFB4();
-        } else if (!g_pfnIsVisible || g_pfnIsVisible(m_pUnk38C)) {
-            TINT iFlags = m_oUnkD0.m_uiFlags;
-            if (iFlags & 1) {
-                pState->m_iUnk394 = 1;
-                m_pUnk38C->Unk7F218BB4(1);
-            }
+        } else if (m_pUnk38C->IsVisible()) {
+            m_iUnk394 = 1;
+            m_pUnk38C->Unk7F218BB4(1);
         }
     }
 }
@@ -363,13 +330,8 @@ TBOOL ASSeqState::IsMessageShown()
 {
     if (m_iUnk12C == 0)
         return m_oUnkD0.m_fUnk50 > 0.0f;
-    if (m_iUnk12C == 1) {
-        TUnk7F21863C *pOverlay = m_pUnk38C;
-        if (!g_pfnIsVisible || g_pfnIsVisible(pOverlay)) {
-            TINT iFlags = pOverlay->m_uiFlags;
-            return iFlags & 1;
-        }
-    }
+    if (m_iUnk12C == 1)
+        return m_pUnk38C->IsVisible();
     return TFALSE;
 }
 
