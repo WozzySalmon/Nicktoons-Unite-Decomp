@@ -8,6 +8,19 @@
 // are described beyond ANTWorldEntity's 0xD0 bytes.
 class TUnk7F0D2468Entity : public ANTWorldEntity {
 public:
+    // The two resets of schedule id 0x35 (ADoomsdayTrooper's slot 11 clears
+    // the same four fields). The original reads m_pUnk0C once for each.
+    void ClearUnk3AC()
+    {
+        m_iUnk3AC = -1;
+        m_iUnk280 = 0;
+    }
+    void ClearUnk42C()
+    {
+        m_fUnk42C = 0.0f;
+        m_iUnk430 = 0;
+    }
+
     TUINT8 m_aUnkD0[0x280 - 0xD0]; // 0xD0..0x27F
     TINT m_iUnk280;                // 0x280
     TUINT8 m_aUnk284[0x3AC - 0x284]; // 0x284..0x3AB

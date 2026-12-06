@@ -16226,3 +16226,9 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - Slot 16 (`Unk7F1C0EC0`) is 264 vs 264 with 9 differing. Behaviour fixes: id 0x21 turns the owner's motor toward the target (`m_pMotor->Unk25(dir)`, motor slot 25), not entity slot 19. Id 0xF only rolls the 2-5 delay and starts the task; it does not call `Unk7F1A5FAC(1)`. Id 4 tests `m_pUnk18->GetSchedule()` twice (the original recomputes it for the call). Id 0x98's `return 0` comes last.
 - Left: id 0's probe point. The original keeps the address of the returned vector (stack 0x18) in r30 and loads `m_pUnk24` after the call. The probe point passed straight as the argument gets slot 0x8 and loads `m_pUnk24` first; a named local, a `const &` and an assignment are further off.
 - `tools/permute.py` refused both this file and AProjectileCrockerPowerDrain.cpp ("the permuter can't take base.c").
+
+### ADoomsdayTrooperSchedule (Matching)
+
+- Slot 17 verifies and the unit links from source. The note above about cross-jumped tails and f31 is out of date: both came from wrong source.
+- Ids 0x34 and 0x1D compare the behaviour's slot 53 result (`Unk7F0C3568()`, a float distance) with the squared limit, not the float argument. In 0x1D the test is `dist <= limit || Unk7F0C7660()`.
+- Id 0x35 reads `m_pUnk0C` again for each pair of resets: `ClearUnk3AC()` (0x3AC = -1, 0x280 = 0) and `ClearUnk42C()` (0x42C = 0.0f, 0x430 = 0), two inline helpers on `TUnk7F0D2468Entity`.

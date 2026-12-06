@@ -153,8 +153,8 @@ void ADoomsdayTrooperSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fUnk)
             Unk7F1C0C58(0x34, 0);
             return;
         }
-        (static_cast<AEnemyBehaviour *>(m_pUnk20))->Unk7F0C3568();
-        if (!(a_fUnk > g_pUnk80195AFC->m_pUnkC->m_fUnk38 * g_pUnk80195AFC->m_pUnkC->m_fUnk38))
+        if (!((static_cast<AEnemyBehaviour *>(m_pUnk20))->Unk7F0C3568() >
+              g_pUnk80195AFC->m_pUnkC->m_fUnk38 * g_pUnk80195AFC->m_pUnkC->m_fUnk38))
             (static_cast<AAINavigator *>(m_pUnk24))->Unk7F1BCC7C(1);
         if ((TUINT)((static_cast<AAINavigator *>(m_pUnk24))->GetStateUnk18() - 1) <= 1U)
             Unk7F1C1A70(a_fUnk);
@@ -182,22 +182,17 @@ void ADoomsdayTrooperSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fUnk)
             pEnemy->Unk7F0BE57C(m_pUnk18->m_fUnkC, m_pUnk18->Unk7F0E8424());
         }
         return;
-    case 0x35: {
-        // Enemy component's owner adjust: AEnemy starts 0x10 before m_pUnk0C.
-        ADoomsdayTrooper *pEnemy = (ADoomsdayTrooper *)((TUINT8 *)m_pUnk0C - 0x10);
-        TUnk7F0D2468Entity *pEntity = static_cast<TUnk7F0D2468Entity *>(m_pUnk0C);
-        if (pEnemy->Unk7F0D0ADC() != 0)
+    case 0x35:
+        if (((ADoomsdayTrooper *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0D0ADC() != 0)
             return;
-        pEntity->m_iUnk3AC = -1;
-        pEntity->m_iUnk280 = 0;
-        pEntity->m_iUnk430 = 0;
-        pEntity->m_fUnk42C = 0.0f;
+        static_cast<TUnk7F0D2468Entity *>(m_pUnk0C)->ClearUnk3AC();
+        static_cast<TUnk7F0D2468Entity *>(m_pUnk0C)->ClearUnk42C();
         Unk7F1C0C58(0x35, 0);
         return;
-    }
     case 0x1D: {
-        (static_cast<AEnemyBehaviour *>(m_pUnk20))->Unk7F0C3568();
-        if (!(a_fUnk > g_pUnk80195AFC->m_pUnkC->m_fUnk38 * g_pUnk80195AFC->m_pUnkC->m_fUnk38) || Unk7F0C7660() != 0)
+        if ((static_cast<AEnemyBehaviour *>(m_pUnk20))->Unk7F0C3568() <=
+                g_pUnk80195AFC->m_pUnkC->m_fUnk38 * g_pUnk80195AFC->m_pUnkC->m_fUnk38 ||
+            Unk7F0C7660() != 0)
             Unk7F1C0C58(0x1D, 0);
         return;
     }
