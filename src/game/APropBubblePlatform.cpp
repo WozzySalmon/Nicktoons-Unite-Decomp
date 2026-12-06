@@ -40,7 +40,6 @@ extern TVector4 s_vAPropBubblePlatformUnk;
 
 TUnk7F14BA28::TUnk7F14BA28()
 {
-    ms_pSingleton = this;
     TUnk7F14BA28Table *pTable = &m_oTable;
     pTable->m_iNumElements = 0;
     m_oTable.m_iGrowSize = 10;
@@ -53,7 +52,6 @@ TUnk7F14BA28::~TUnk7F14BA28()
 {
     Unk7F18AE60();
     delete [] m_oTable.m_pEntries;
-    ms_pSingleton = TNULL;
 }
 
 TINT TUnk7F14BA28::Unk7F14BB1C(const TCHAR *a_szFile)

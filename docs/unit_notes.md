@@ -15452,3 +15452,8 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - Also TSingletons (Unk7F02E34C): TUnk801956B4 and TUnk801956B8 (their
   `m_iUnk00` padding was the base). All four constructors/destructors match;
   vtables `_vt.12TUnk801956B4`/`_vt.12TUnk801956B8` named.
+- TUnk7F14BA28 (the "Powerup.trb" table, APropBubblePlatform) is a
+  TSingleton too: destructor matches; the constructor is 5 off (the
+  original stores the table's allocated size and entries before loading
+  the file name; a member-constructor form and both store orders did not
+  change that).
