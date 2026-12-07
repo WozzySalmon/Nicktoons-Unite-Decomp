@@ -65,30 +65,25 @@ TBOOL AGhostRatSchedule::Unk7F1C0EC0(TINT a_iUnk)
     case 0x6C: {
         TVector4 oDir = ((ANTCharEntity *)m_pUnk0C)->Unk7F084050();
         oDir.Multiply(-3.0f);
-        oDir.w = fZero;
+        oDir.y = fZero;
         ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
         TVector4 oTarget = pEntity->m_vTranslation + oDir;
         return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(oTarget, 0, 0.01f, 0);
     }
-    case 0x6D: {
-        void *pRat = Unk7F0F87D8();
-        ANTWorldEntity *pGhost = ((AGhostRat *)pRat)->m_pUnk400;
-        return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(pGhost->m_vTranslation, 0, pGhost->m_fUnk80, 0);
-    }
+    case 0x6D:
+        return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(((AGhostRat *)Unk7F0F87D8())->m_pUnk400->m_vTranslation, 0,
+                                                        ((AGhostRat *)Unk7F0F87D8())->m_pUnk400->m_fUnk80, 0);
     case 0x6E:
         ((AGhostRat *)Unk7F0F87D8())->Unk7F0F7F00();
         return TTRUE;
     case 0x6F: {
         m_fUnk5C = g_pUnk80195B40->m_fUnk10;
         ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(1, -1.0f);
-        TVector4 oVector = ((AAIBehaviour *)m_pUnk20)->Unk7F1B7858(g_pUnk80195B40->m_fUnk14);
-        return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(oVector, 0, 0.01f, 0);
+        return !((AAINavigator *)m_pUnk24)
+                    ->Unk7F1BD1FC(((AAIBehaviour *)m_pUnk20)->Unk7F1B7858(g_pUnk80195B40->m_fUnk14), 0, 0.01f, 0);
     }
     case 0x0F: {
-        TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
-        TFLOAT fMax = g_pUnk80195B40->m_fUnk20;
-        TFLOAT fMin = g_pUnk80195B40->m_fUnk1C;
-        m_fUnk58 = pRandom->GetFloat() * (fMax - fMin) + fMin;
+        m_fUnk58 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(g_pUnk80195B40->m_fUnk1C, g_pUnk80195B40->m_fUnk20);
         ((ANTCharEntity *)((TUINT8 *)Unk7F0F87D8() + 0x10))->Unk7F07F5BC(0);
         break;
     }
@@ -100,33 +95,27 @@ TBOOL AGhostRatSchedule::Unk7F1C0EC0(TINT a_iUnk)
 
 void AGhostRatSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
-    TFLOAT fDeltaTime = g_pUnk80195B40->m_fUnk14;
     switch (a_iUnk) {
-    case 0x6F: {
-        TFLOAT fTime = m_fUnk5C - fDeltaTime;
-        m_fUnk5C = fTime;
-        if (fTime > 0.0f) {
-            AEnemySchedule::Unk7F1C1A70(a_fDeltaTime);
-            return;
+    case 0x6F:
+        m_fUnk5C -= a_fDeltaTime;
+        if (!(m_fUnk5C > 0.0f)) {
+            if (((AAINavigator *)m_pUnk24)
+                    ->Unk7F1BD1FC(((AAIBehaviour *)m_pUnk20)->Unk7F1B7858(g_pUnk80195B40->m_fUnk14), 0, 0.01f, 0))
+                Unk7F1C0C58(0x6F, TFALSE);
+            else
+                m_fUnk5C = g_pUnk80195B40->m_fUnk10;
+        } else {
+            Unk7F1C1A70(a_fDeltaTime);
         }
-        TVector4 oVector = ((AAIBehaviour *)m_pUnk20)->Unk7F1B7858(g_pUnk80195B40->m_fUnk14);
-        if (((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(oVector, 0, 0.01f, 0) != 0)
-            Unk7F1C0C58(0x6F, TFALSE);
-        else
-            m_fUnk5C = g_pUnk80195B40->m_fUnk10;
         return;
-    }
-    case 0x0F: {
+    case 0x0F:
         if (m_pUnk18->Unk7F0E8424() != 0.0f) {
             AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
             return;
         }
-        TFLOAT fTime = m_fUnk58 - fDeltaTime;
-        m_fUnk58 = fTime;
-        if (fTime <= 0.0f)
-            Unk7F1C0C58(a_iUnk, TFALSE);
-        return;
-    }
+        m_fUnk58 -= a_fDeltaTime;
+        if (m_fUnk58 > 0.0f)
+            return;
     case 0x6C:
     case 0x6D:
     case 0x6E:

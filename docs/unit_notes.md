@@ -17962,3 +17962,16 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   `Unk7F1C0C58` directly; 0x43 copies the jellyfish's target twice. Left: the second
   inline time read; the original loads `m_fUnkC` first and keeps an `fmr` from 0.0
   on the null path.
+
+### AGhostRatSchedule: `Unk7F1C0EC0` verified, `Unk7F1C0358` near match
+
+- `Unk7F1C0EC0` (171): case 0x6C zeroes `y` (not `w`) of the scaled facing vector;
+  0x6D calls `Unk7F0F87D8()` twice (translation, then `m_fUnk80`); 0x6F passes the
+  behaviour's `Unk7F1B7858` result straight into `Unk7F1BD1FC` (the navigator
+  `m_pUnk24` is read before the behaviour call); 0x0F is
+  `GetFloatMinMax(g->m_fUnk1C, g->m_fUnk20)`.
+- `Unk7F1C0358` (90 vs 90, 18 differ): the timers subtract the `a_fDeltaTime`
+  argument (the old code used `g->m_fUnk14`); 0x6F tests `!(m_fUnk5C > 0)` first and
+  calls `Unk7F1C1A70` in the else. Left: in 0x0F the original puts the
+  `AEnemySchedule::Unk7F1C0358` call (time value not zero) out of line after the
+  0x6C-0x6E virtual call; every if/else/break form tried places it inline.
