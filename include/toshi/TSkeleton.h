@@ -134,8 +134,9 @@ public:
     TMatrix44 m_Transform;     // 0x10
     TMatrix44 m_TransformInv;  // 0x50
     TUINT8 m_iNameLength;      // 0x90
-    TCHAR m_szName[31];        // 0x91
-    TINT16 m_iParentBone;      // 0xB0
+    TCHAR m_szName[29];        // 0x91
+    TINT16 m_iParentBone;      // 0xAE: -1 for a root bone (UpdateState)
+    TINT m_iUnkB0;             // 0xB0
     TVector3 m_Position;       // 0xB4
 };
 

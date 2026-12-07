@@ -476,6 +476,17 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   OS heap setup and GCInit) is OpenBarnyard's TKeyframeLibrary, TSkeleton
   and TAnimation code. 34 of 41 functions match; the file's own fncmp list
   shows which don't (`UpdateState`, `fn_7F2A2D4C`, isn't written). Found there:
+  - `UpdateState` (`fn_7F2A2D4C`) is now written, 80.8% (423 vs 411
+    instructions): OpenBarnyard's, without the force flag and the
+    duration division (the sequence time goes to `GetKeyPair` as it is),
+    with Slerp called directly, a debug flag `lbl_801960B4 =
+    lbl_801960B8 == this || lbl_801960BC`, the translation scale set from
+    the library first, and the four list ends kept as iterator locals
+    (the stack order is rotation, position, the bone matrix, the iterators,
+    the decompressed keys). Greater-than tests are `!(a <= b)` (the `cror`
+    form). `TSkeletonBone`'s parent index is at 0xAE (the name is 29
+    bytes; 0xB0 is unknown). Left: ours keeps the two key index addresses
+    in registers and spills the key library pointer and one float more.
   - `TQList<T>::Iterator` (`include/toshi/TQList.h`) gets the original's
     stack layout (4-byte slots, the iterator kept in memory, a direct
     compare) only with a user-declared `~Iterator() {}` and no copy
