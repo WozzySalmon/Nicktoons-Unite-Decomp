@@ -3001,6 +3001,7 @@ game/AAIDefaultSchedules.cpp:
 	.dtors      start:0x7F315824 end:0x7F315828
 	.rodata     start:0x80098130 end:0x80098358
 	.bss        start:0x8012CD40 end:0x8012CE64
+	.sdata2     start:0x801981DC end:0x801981FC
 
 game/Unk7F1C27E4.cpp:
 	.vmtext     start:0x7F1C27E4 end:0x7F1C7980

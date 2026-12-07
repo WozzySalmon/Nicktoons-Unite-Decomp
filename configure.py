@@ -479,7 +479,7 @@ config.libs = [
             Object(Matching, "game/Unk8008C860.cpp"),
             Object(Matching, "game/ATimmyWeapon.cpp"),
             Object(Matching, "game/AAISchedule.cpp"),
-            Object(NonMatching, "game/AAIDefaultSchedules.cpp"),
+            Object(Matching, "game/AAIDefaultSchedules.cpp"),
             Object(NonMatching, "game/AParticleEmitBox.cpp"),
             Object(NonMatching, "game/ALetterBoxHudElement.cpp"),
             Object(NonMatching, "game/AAnimationBreakpointParticles.cpp"),

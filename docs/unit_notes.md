@@ -18370,3 +18370,18 @@ copies differ and are not merged (75-85 instructions).
   function's constants.
 - InitialiseClass/DeinitialiseClass come before the constructor (the old
   comment said the opposite).
+
+### AAIDefaultSchedules linked as Matching
+
+- InitialiseClass verifies with the layout the other schedule units use:
+  one named task list per schedule (file-scope `extern const`, before the
+  function), the three interrupt lists file-`static const` (written at the
+  end of the unit), and two separate list pointers, `pList` for the 11-id list
+  and `pHit` for the 4-id list (one pointer reused for both gives r29-r31
+  instead of the original's r28-r30).
+- The old source passed 2 and 3 as the task counts of Default_FollowPlayer
+  and Default_MoveToGoal; the original passes 1 for both (each has one task in
+  `.sdata2`).
+- `.sdata2` 0x801981DC-0x801981FC: three one-task lists and the freeze
+  interrupt list {4, 7}. The next 12 bytes (99, 0.7f, 0.5f) are referenced by
+  nothing and stay outside the unit (`lbl_801981FC`).
