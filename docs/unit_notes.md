@@ -18717,3 +18717,22 @@ copies differ and are not merged (75-85 instructions).
   like AIceCube's (`if (m_pModel428) { pModel = m_pModel428; m_pModel428 =
   TNULL; TUnk7F05EF50::ms_pSingleton->Unk7F05F410(pModel); }`); the draft
   only cleared the reference and never returned the model to the manager.
+- ADoomsdayTrooper slot 33 `Unk7F084650` verified, rewritten from the
+  original. Differences from the draft: when `Unk7F0D0ADC()` is 0 the hit
+  goes to AEnemy (the draft dropped it); a null output vector, not a zero
+  kind, ends it; the attacker comes from the behaviour at ANTCharEntity's
+  0x170 (`AEnemyBehaviour::Unk7F0C13B8(kind)`), and with no attacker the
+  hit is dropped (the draft passed it on); the direction is from the
+  trooper's position (`GetTranslation()`, 0x70), not from ANTWorldEntity's
+  `m_vUnk70` (this + 0x80); AEnemy gets the hit only when both angle tests
+  fail (the draft had it the other way round). Codegen: no `pChar` local
+  (the slot-24 call's `this + 0x10` is copied to a saved register for the
+  later `Unk7F084050` call); `GetTranslation()` on both sides of the
+  subtraction gives the original's load order; the two AEnemy calls are an
+  if/else.
+- ADoomsdayTrooper `Unk7F086BE8` rewritten from the original (18 of 77): the
+  bone matrix is read through a `TRef` assigned in a block (released at the
+  block's end), and the offset is from the position (0x70); the draft
+  subtracted ANTWorldEntity's `m_vUnk70`. The original's frame has 16 more
+  bytes below the matrix; only an unused leading `TVector4` reproduces it
+  (4 differ), so it stays a near miss.

@@ -21,6 +21,7 @@
 #include "game/AMotorComponent.h"
 #include "game/AModelInstance.h"
 #include "game/AIceCube.h"
+#include "game/AEnemyBehaviour.h"
 #include "game/TUnk7F05EF50.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/TUnk80195AFC.h"
@@ -314,30 +315,35 @@ void ADoomsdayTrooper::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
 
 void ADoomsdayTrooper::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    if (m_oShield.m_iUnk15C != 0) {
+    // While the shield is up the shield takes the hit. Otherwise the hit is
+    // ignored in state 0x23 (unless its kind is 0x11 or 0x8C). When
+    // `Unk7F0D0ADC` is set, AEnemy only gets it if there is an output
+    // vector, the behaviour finds the attacker, and the angle between the
+    // facing and the direction to the attacker passes both tests against
+    // lbl_801984CC.
+    if (m_oShield.Unk7F1ED4DC()) {
         m_oShield.Unk7F084650(a_pUnk, a_iUnk, a_pOut);
         return;
     }
-    if ((Unk7F084624() == 0x23 && m_oUnk400.m_iUnk1C == 1 && a_iUnk != 0x11 && a_iUnk != 0x8C)
-        || Unk7F0D0ADC() == 0)
+    if (Unk7F084624() == 0x23 && m_oUnk400.m_iUnk1C == 1 && a_iUnk != 0x11 && a_iUnk != 0x8C)
         return;
-    if (a_iUnk == 0)
-        return;
-
-    ANTWorldEntity *pTarget = Unk7F0C13B8(static_cast<ANTCharEntity *>(this)->m_pUnk170, a_iUnk);
-    if (pTarget != TNULL) {
-        TVector4 vDir(pTarget->m_vTranslation.x - m_vUnk70.x,
-                      pTarget->m_vTranslation.y - m_vUnk70.y,
-                      pTarget->m_vTranslation.z - m_vUnk70.z,
-                      pTarget->m_vTranslation.w);
-        TVector4 vFacing = static_cast<ANTCharEntity *>(this)->Unk7F084050();
-        vDir.NormaliseXZ();
-        vFacing.NormaliseXZ();
-        if (!(vFacing.GetAngleBetweenVector(vDir) > -lbl_801984CC)
-            && !(vFacing.GetAngleBetweenVector(vDir) < lbl_801984CC))
+    if (Unk7F0D0ADC() != 0) {
+        if (a_pOut == TNULL)
             return;
+        ANTCharEntity *pTarget = static_cast<AEnemyBehaviour *>(m_pUnk170)->Unk7F0C13B8(a_iUnk);
+        if (pTarget == TNULL)
+            return;
+        TVector4 vDir = pTarget->GetTranslation() - GetTranslation();
+        vDir.NormaliseXZ();
+        TVector4 vFacing = Unk7F084050();
+        vFacing.NormaliseXZ();
+        TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDir);
+        if (fAngle > -lbl_801984CC || fAngle < lbl_801984CC)
+            return;
+        AEnemy::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
+    } else {
+        AEnemy::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
     }
-    AEnemy::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
 }
 
 void ADoomsdayTrooper::Unk7F0CF304(TINT a_iUnk)
@@ -784,10 +790,16 @@ void ADoomsdayTrooper::Unk7F0D10E0(TINT a_iUnk)
 void ADoomsdayTrooper::Unk7F086BE8(TVector4 &a_rOut)
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelInstance());
+    // Near miss (18 of 77): the original's frame has 16 more bytes below
+    // the matrix (a leading unused TVector4 gives that layout).
     TMatrix44 mBone;
-    oModel->Unk7F05C25C(m_iUnk5FC, mBone);
-    a_rOut = mBone.GetTranslation() - m_vUnk70;
+    {
+        TRef<AModelInstance> oModel;
+        oModel = pChar->m_pAnimD0->GetModelInstance();
+        oModel->Unk7F05C25C(m_iUnk5FC, mBone);
+    }
+    a_rOut = mBone.GetTranslation();
+    a_rOut.Substract(m_vTranslation);
     a_rOut.y = 0.0f;
 }
 
