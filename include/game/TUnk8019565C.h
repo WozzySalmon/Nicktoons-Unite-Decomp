@@ -278,7 +278,10 @@ public:
     TFLOAT m_fUnk20C;
     TFLOAT m_fUnk210;
     TFLOAT m_fUnk214;
-    TUINT8 m_aUnk218[0x18]; // 0x218..0x22F
+    TFLOAT m_fUnk218;    // 0x218: below this share of the maximum the energy bar flashes
+    TUINT8 m_aUnk21C[0x8]; // 0x21C..0x223
+    TFLOAT m_fUnk224;    // 0x224: the energy bars' flash interval
+    TUINT8 m_aUnk228[0x8]; // 0x228..0x22F
     // 0x230: the players' HUD sizes (Jimmy, Timmy, Danny, SpongeBob).
     TFLOAT m_fUnk230;
     TFLOAT m_fUnk234;

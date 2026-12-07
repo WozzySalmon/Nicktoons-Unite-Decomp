@@ -75,7 +75,8 @@ public:
     TUnk80195DE0Table<TUnk80195DE0Icon2> m_oUnk14; // 0x14
     TUnkGUIElement *m_pUnk24;        // 0x24: the HUD's root
     TUnkGUIElement *m_pUnk28;        // 0x28
-    TUINT8 m_aUnk2C[0x14];           // 0x2C..0x3F
+    TFLOAT m_fUnk2C;                 // 0x2C: time to the next flash
+    TINT m_aiUnk30[4];               // 0x30: each player's energy bar is flashing
 
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     static TUnk80195DE0 *GetSingleton() { return ms_pSingleton; }

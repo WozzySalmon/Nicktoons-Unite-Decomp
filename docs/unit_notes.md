@@ -17073,3 +17073,27 @@ original's order. Not changed:
   verifies too (the character's colour from TUnk80195D14 when it changes,
   shows its pictures; for character 4 the empty-slot colour from huddata
   block 0's 0x108).
+- `game/Unk7F202744.cpp`: the on/off entry's set-up
+  `TUnk7F2107E0::Unk7F2109F4` (fn_7F2109F4, 340 instructions) verifies: a
+  picture record, four colours from huddata block 0x34 (0x30, 0x0C, 0x18,
+  0x24 triples, in that order), then the "on" text, the "off" text (both
+  in a frame `m_pUnk68`), the title (`m_oText.SetUnk58(0)`), and the outer
+  frame `m_pUnk64` (now typed `TUnk7F2AE5C0 *`, as are both frames); each
+  text record is built in its own block, so all three share one stack
+  slot. The original keeps 255.0 in f31 from the top of the function: the
+  picture record's default colour is built with the colour helper
+  (`Unk7F211480Colour(0, 0, 0, 1.0f)`, folded to 0xFF), whose 255.0 load is
+  reused by the four colours after two calls. This also puts 1.0 and 255.0
+  before 1.25 in the pool, as the original has in fn_7F2121AC, but that
+  function then keeps 255.0 from its bar record to the end (311 off, up
+  from 155): its original loads 255.0 again before the first two-text
+  entry.
+- `game/Unk7F202744.cpp`: `TUnk80195DE0::Update` (fn_7F20A58C) is written,
+  27 off, still labelled. The value bars flash when a player's 0x180 is
+  below 0x17C times huddata block 0's 0x218, and stop when the player's
+  slot-45 virtual returns 1; every 0x224 seconds both pictures of each
+  bar flash. One picture pointer declared for the whole function (as both
+  loops use it) gets the original's r31 and frame size; left: the player
+  and picture registers are swapped in the first loop, and the original
+  tests the index again at the top of the first loop (the permuter only
+  gets that with an empty `do { } while (0)` at the end of the body).

@@ -153,12 +153,12 @@ public:
     virtual TFLOAT Unk18();
 
     // Sets the entry up from a record.
-    void Unk7F2109F4(const struct TUnk7F20F818 &a_rEntry) __asm__("fn_7F2109F4");
+    void Unk7F2109F4(const struct TUnk7F20F818 &a_rEntry);
     // Sets the value (0 or 1).
     void Unk7F21130C(TINT a_iValue, TINT a_iUnk);
 
-    TUnkGUIElement *m_pUnk64;  // 0x64
-    TUnkGUIElement *m_pUnk68;  // 0x68
+    TUnk7F2AE5C0 *m_pUnk64;    // 0x64: the frame of the title and values
+    TUnk7F2AE5C0 *m_pUnk68;    // 0x68: the frame of the two values
     TUnk7F21171C *m_pUnk6C;    // 0x6C: the title text
     TUnk7F21171C *m_pUnk70;    // 0x70: the text of the 0 value
     TUnk7F21171C *m_pUnk74;    // 0x74: the text of the 1 value

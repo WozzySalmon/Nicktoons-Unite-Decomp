@@ -11,7 +11,10 @@ inline TUINT32 Unk7F211480Colour(TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB, TFLOAT a
     return (TINT)(a_fR * 255.0f) << 24 | (TINT)(a_fG * 255.0f) << 16 | (TINT)(a_fB * 255.0f) << 8 | (TINT)(a_fA * 255.0f);
 }
 
-// What fn_7F211560 builds a picture entry from (0x14 bytes).
+// What fn_7F211560 builds a picture entry from (0x14 bytes). The default
+// colour is built with the colour helper (opaque black, 0xFF): it names
+// 1.0 and 255.0 in the constant pool, and fn_7F2109F4 keeps that 255.0 load
+// for its own colours.
 struct TUnk7F211560Record {
     TUnk7F211560Record()
     {
@@ -19,7 +22,7 @@ struct TUnk7F211560Record {
         m_fWidth = 0.0f;
         m_fHeight = 0.0f;
         m_fUnkC = 0.0f;
-        m_uiColour = 0xFF;
+        m_uiColour = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
     }
 
     void *m_pMaterial;   // 0x0

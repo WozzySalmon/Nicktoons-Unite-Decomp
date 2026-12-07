@@ -462,6 +462,61 @@ const TWCHAR *Unk7F20A504(TINT a_iPlayer)
     return wszText;
 }
 
+// The camera HUD element at a player's 0x310 (class in game/ACamera.h, which
+// this unit cannot include): its energy and second bars.
+TINT Unk7F01D5C8(TINT a_pHud) __asm__("Unk7F01D5C8__12TUnk7F01D234");
+TINT Unk7F01D5D4(TINT a_pHud) __asm__("Unk7F01D5D4__12TUnk7F01D234");
+
+// Starts or stops each player's energy bar flashing (below huddata block 0's
+// 0x218 share of the maximum, or dead), and every 0x224 seconds flashes the
+// bars that are on.
+void TUnk80195DE0::Update(TFLOAT a_fDeltaTime)
+{
+    TUnk7F20E260 *pPicture;
+    if (TUnk80195D14::IsSingletonCreated()) {
+        for (TINT i = 0; i <= 3; i++) {
+            APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
+            if (pPlayer->m_iUnk310) {
+                TUnk7F20CD9C *pBar = (TUnk7F20CD9C *)Unk7F01D5C8(pPlayer->m_iUnk310);
+                pPicture = pBar->m_pUnkB4;
+                if (!((TFLOAT)pPlayer->m_iUnk180 >= (TFLOAT)pPlayer->m_iUnk17C * TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk218)) {
+                    if (pPicture->m_iUnk4C == 0) {
+                        m_aiUnk30[i] = 1;
+                        pBar->Unk7F20D6DC(1);
+                    }
+                } else {
+                    m_aiUnk30[i] = 0;
+                    pBar->Unk7F20D6DC(0);
+                    pBar->Unk7F20D260(0);
+                }
+                if (pPlayer->Unk7F084688() == 1) {
+                    pBar->Unk7F20D260(1);
+                    m_aiUnk30[i] = 0;
+                }
+            }
+        }
+        if (!(m_fUnk2C <= 0.0f)) {
+            m_fUnk2C -= a_fDeltaTime;
+        } else {
+            m_fUnk2C = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk224;
+            for (TINT i = 0; i <= 3; i++) {
+                APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
+                if (pPlayer->m_iUnk310) {
+                    pPicture = ((TUnk7F20CD9C *)Unk7F01D5C8(pPlayer->m_iUnk310))->m_pUnkB4;
+                    TUnk7F20E260 *pPicture2 = ((TUnk7F20CD9C *)Unk7F01D5D4(pPlayer->m_iUnk310))->m_pUnkB8;
+                    if (m_aiUnk30[i] == 1) {
+                        pPicture->Unk7F20DC08(1, 0);
+                        pPicture2->Unk7F20DC08(1, 0);
+                    } else {
+                        pPicture->Unk7F20DC08(0, 0);
+                        pPicture2->Unk7F20DC08(0, 0);
+                    }
+                }
+            }
+        }
+    }
+}
+
 // AFlyThroughState's class (its header defines classes this unit has too).
 extern TClass g_oFlyThroughStateClass __asm__("_16AFlyThroughState.ms_oClass");
 
@@ -3053,6 +3108,89 @@ TINT TUnk7F2107E0::Unk14(const TUINT32 *a_puiFlags)
         break;
     }
     return TUnk7F211480::Unk14(a_puiFlags);
+}
+
+void TUnk7F2107E0::Unk7F2109F4(const TUnk7F20F818 &a_rEntry)
+{
+    TUnk8019565C34 *pLook = TUnk8019565C::ms_pSingleton->m_pUnk34;
+    TUnk7F211560Record oPicture;
+    oPicture.m_pMaterial = a_rEntry.m_pMaterial;
+    oPicture.m_fWidth = a_rEntry.m_fUnk20;
+    oPicture.m_fHeight = a_rEntry.m_pFont->GetLineHeight() * a_rEntry.m_fUnk1C;
+    oPicture.m_uiColour = a_rEntry.m_uiColour;
+    Unk7F211560(&oPicture);
+
+    TUINT32 uiColour20 = Unk7F211480Colour(pLook->m_afUnk30[0], pLook->m_afUnk30[1], pLook->m_afUnk30[2], 1.0f);
+    TUINT32 uiColour14 = Unk7F211480Colour(pLook->m_afUnk0C[0], pLook->m_afUnk0C[1], pLook->m_afUnk0C[2], 1.0f);
+    TUINT32 uiColour18 = Unk7F211480Colour(pLook->m_afUnk18[0], pLook->m_afUnk18[1], pLook->m_afUnk18[2], 1.0f);
+    TUINT32 uiColour1C = Unk7F211480Colour(pLook->m_afUnk24[0], pLook->m_afUnk24[1], pLook->m_afUnk24[2], 1.0f);
+    m_fUnk78 = a_rEntry.m_fUnk28;
+
+    m_pUnk70 = new TUnk7F21171C();
+    {
+        TUnk7F21171CRecord oText;
+        oText.m_pFont = a_rEntry.m_pFont;
+        oText.m_wszText = a_rEntry.m_wszOn;
+        oText.m_fUnk24 = oText.m_pFont->GetWidth(oText.m_wszText, 1.0f);
+        oText.m_fUnk0C = a_rEntry.m_fUnk18;
+        oText.m_fUnk10 = a_rEntry.m_fUnk1C;
+        oText.m_oUnk20 = uiColour20;
+        oText.m_oUnk14 = uiColour14;
+        oText.m_oUnk18 = uiColour18;
+        oText.m_oUnk1C = uiColour1C;
+        m_pUnk70->Unk7F211828(&oText);
+    }
+    m_pUnk70->SetAttachment(3, 3);
+
+    m_pUnk74 = new TUnk7F21171C();
+    {
+        TUnk7F21171CRecord oText;
+        oText.m_pFont = a_rEntry.m_pFont;
+        oText.m_wszText = a_rEntry.m_wszOff;
+        oText.m_fUnk24 = oText.m_pFont->GetWidth(oText.m_wszText, 1.0f);
+        oText.m_fUnk0C = a_rEntry.m_fUnk18;
+        oText.m_fUnk10 = a_rEntry.m_fUnk1C;
+        oText.m_oUnk20 = uiColour20;
+        oText.m_oUnk14 = uiColour14;
+        oText.m_oUnk18 = uiColour18;
+        oText.m_oUnk1C = uiColour1C;
+        m_pUnk74->Unk7F211828(&oText);
+    }
+    m_pUnk74->SetAttachment(5, 5);
+
+    m_pUnk68 = new TUnk7F2AE5C0();
+    m_pUnk68->Unk7F2AE640(a_rEntry.m_fUnk24, a_rEntry.m_pFont->GetLineHeight());
+    m_pUnk68->SetAttachment(5, 5);
+    m_pUnk68->m_iUnk3C = 0;
+    m_pUnk68->AddChildTail(m_pUnk70);
+    m_pUnk68->AddChildTail(m_pUnk74);
+
+    m_pUnk6C = new TUnk7F21171C();
+    {
+        TUnk7F21171CRecord oText;
+        oText.m_pFont = a_rEntry.m_pFont;
+        oText.m_wszText = a_rEntry.m_wszTitle;
+        oText.m_fUnk24 = oText.m_pFont->GetWidth(oText.m_wszText, 1.0f);
+        oText.m_oUnk20 = uiColour20;
+        oText.m_oUnk14 = uiColour14;
+        oText.m_oUnk18 = uiColour18;
+        oText.m_oUnk1C = uiColour1C;
+        oText.m_fUnk0C = a_rEntry.m_fUnk18;
+        oText.m_fUnk10 = a_rEntry.m_fUnk1C;
+        m_pUnk6C->Unk7F211828(&oText);
+    }
+    m_pUnk6C->SetAttachment(3, 3);
+    m_pUnk6C->m_oText.SetUnk58(0);
+
+    m_pUnk64 = new TUnk7F2AE5C0();
+    m_pUnk64->Unk7F2AE640(a_rEntry.m_fUnk20, a_rEntry.m_pFont->GetLineHeight());
+    m_pUnk64->SetAttachment(4, 4);
+    m_pUnk64->m_iUnk3C = 0;
+    m_pUnk64->AddChildTail(m_pUnk6C);
+    m_pUnk64->AddChildTail(m_pUnk68);
+    AddChildTail(m_pUnk64);
+    Unk7F21130C(a_rEntry.m_iUnk2C, 0);
+    m_pUnk6C->SetEnabled(TTRUE);
 }
 
 void TUnk7F2107E0::Unk7F21130C(TINT a_iValue, TINT a_iUnk)
