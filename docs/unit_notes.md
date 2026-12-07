@@ -19220,3 +19220,15 @@ copies differ and are not merged (75-85 instructions).
     load). The flag flip is the new `TBitField::Toggle(0)` followed by
     `IsSet(0)`; the old pointer helpers (`ToggleFlag`/`IsFlagSet`) merged
     the two stores and were removed.
+- AGhost: `Unk7F0D7B20`, the breakpoint handler, `Unk7F0D7840`,
+  `Unk7F08048C`, `Unk7F0C0834` and `Unk7F0D71A4` verified (52/55).
+  - Vector differences use `GetTranslation()` on both sides.
+  - Case 6 of `Unk7F0D7B20` and the start of `Unk7F0D71A4`: the TRef block
+    has its own `pChar`, and a second `pChar` is declared after it.
+  - `Unk7F0D7840`: `fDistance` is computed before the navigator lookup, and
+    the target is `GetTranslation() + vDirection * fDistance` in one line.
+  - `Unk7F08048C`: the final `Unk7F07B1D0()` call goes through `GHOST_CHAR`.
+  - `Unk7F0D71A4`: the components reference is taken after the player loop.
+  - `Unk7F0D76A4` stays one instruction off: with a second `pOwner` pointer
+    for the flag word and speed, the motor still loads through pOwner
+    (0x9C) instead of `this` (0xAC); every other form tried was 7+ off.

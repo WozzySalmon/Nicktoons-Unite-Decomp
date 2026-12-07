@@ -282,9 +282,9 @@ void AGhost::Unk7F0C0834(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 {
     if (GHOST_CHAR->Unk7F084624() == 3 && m_iUnk430 != 1) {
         TVector4 vFacing = a_pEntity->Unk7F084050();
-        TVector4 vToGhost = GHOST_CHAR->m_vTranslation - a_pEntity->m_vTranslation;
+        TVector4 vToGhost = GHOST_CHAR->GetTranslation() - a_pEntity->GetTranslation();
         if (!(TMath::Abs(vFacing.GetAngleBetweenVector(vToGhost)) >= 0.25f)) {
-            TVector4 vAway = a_pEntity->m_vTranslation - GHOST_CHAR->m_vTranslation;
+            TVector4 vAway = a_pEntity->GetTranslation() - GHOST_CHAR->GetTranslation();
             vAway.NormaliseXZ();
             GHOST_CHAR->m_oComponents.m_pMotor->Unk25(vAway);
             GHOST_CHAR->FindComponent<AGhostSchedule>()->Unk7F1C1548(0x32);
@@ -301,26 +301,24 @@ void AGhost::Unk7F0BE57C(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
     }
 }
 
-// Near miss: the original computes the character pointer into r9 and then
-// copies it to r25 (one more instruction), and swaps r22/r23 for the two
-// integer arguments; the subtractions compute all three differences first.
 void AGhost::Unk7F0D71A4(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector)
 {
     if (GetUnk430() == 5 || GetUnk430() == 6) {
-        ANTCharEntity *pChar = GHOST_CHAR;
         {
+            ANTCharEntity *pChar = GHOST_CHAR;
             TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
             oModel->Unk7F05C5A0(1.0f);
         }
+        ANTCharEntity *pChar = GHOST_CHAR;
         if (m_pUnk400 != TNULL) {
             m_pUnk400->Unk7F18B490(1);
             m_pUnk400->Unk7F18B468()->Unk7F05C5A0(1.0f);
         }
         Unk7F0D7B20(3);
-        TUnk7F074AC0 &rComponents = GHOST_CHAR->m_oComponents;
-        pChar->Unk7F08461C(1);
+        GHOST_CHAR->Unk7F08461C(1);
         for (TUINT i = 0; i <= 3; i++)
             TUnk80195D14::ms_pSingleton->GetPlayer(i)->m_oComponents.m_pBehaviour->Unk8();
+        TUnk7F074AC0 &rComponents = GHOST_CHAR->m_oComponents;
 
         AGhostBehaviour *pBehaviour =
             static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(rComponents.m_pBehaviour));
@@ -328,10 +326,10 @@ void AGhost::Unk7F0D71A4(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector)
         m_vUnk450 = TVector4::VEC_ZERO;
 
         if (a_pVector != TNULL) {
-            TVector4 vDirection = *a_pVector - GHOST_CHAR->m_vTranslation;
+            TVector4 vDirection = *a_pVector - GHOST_CHAR->GetTranslation();
             vDirection.NormaliseXZ();
             GHOST_CHAR->m_oComponents.m_pMotor->Unk25(vDirection);
-            m_vUnk450 = GHOST_CHAR->m_vTranslation - *a_pVector;
+            m_vUnk450 = GHOST_CHAR->GetTranslation() - *a_pVector;
             m_vUnk450.y = 0.0f;
             m_vUnk450.NormaliseXZ();
         }
@@ -360,8 +358,8 @@ void AGhost::Unk7F0BE470()
     GHOST_CHAR->FindComponent<AGhostSchedule>()->Unk7F1C1548(0x38);
 }
 
-// Near miss: the original keeps a second copy of the character pointer
-// (`mr r7, r11`) for the flag word and the speed.
+// Near miss: the original loads the motor pointer through `this` (0xAC)
+// rather than through pOwner (0x9C), one instruction.
 void AGhost::Unk7F0D76A4(TINT a_iUnk)
 {
     if (a_iUnk) {
@@ -378,8 +376,9 @@ void AGhost::Unk7F0D76A4(TINT a_iUnk)
             iFlags = TUnk80197CFC::ms_iFlags | 0x108;
         else
             iFlags = TUnk80197CFC::ms_iFlags | 0xA;
-        pChar->m_iUnk24 = iFlags;
-        GHOST_CHAR->m_oComponents.m_pMotor->Unk13(pChar->m_fUnk15C * pChar->m_fUnk160 + pChar->m_fUnk15C);
+        ANTCharEntity *pOwner = GHOST_CHAR;
+        pOwner->m_iUnk24 = iFlags;
+        pOwner->m_oComponents.m_pMotor->Unk13(pOwner->m_fUnk15C * pOwner->m_fUnk160 + pOwner->m_fUnk15C);
         GHOST_CHAR->m_oComponents.m_pMotor->Unk26();
         TUnk7F0DB188Motor *pMotor = (TUnk7F0DB188Motor *)GHOST_CHAR->m_oComponents.m_pMotor;
         pMotor->m_fUnk64 = pMotor->m_vUnk30.MagnitudeXZ();
@@ -408,10 +407,9 @@ TFLOAT AGhost::Unk7F0D7840()
     TFLOAT fStart = pTable->m_fUnk24;
     TFLOAT fStep = pTable->m_fUnk20;
     for (TINT i = 0; i < iCount; i++) {
-        AAINavigator *pNavigator = GHOST_CHAR->m_oComponents.GetNavigator();
         fDistance = fStart - (TFLOAT)i * fStep;
-        TVector4 vOffset = vDirection * fDistance;
-        TVector4 vTarget = GHOST_CHAR->m_vTranslation + vOffset;
+        AAINavigator *pNavigator = GHOST_CHAR->m_oComponents.GetNavigator();
+        TVector4 vTarget = GHOST_CHAR->GetTranslation() + vDirection * fDistance;
         if (pNavigator->DestinationValid(vTarget, TNULL))
             break;
     }
@@ -507,13 +505,14 @@ void AGhost::Unk7F0D7B20(TINT a_iUnk)
     case 4:
         m_iUnk430 = 5;
     case 6: {
-        ANTCharEntity *pChar = GHOST_CHAR;
         {
+            ANTCharEntity *pChar = GHOST_CHAR;
             TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
             oModel->Unk7F05C5A0(1.0f);
         }
+        ANTCharEntity *pChar = GHOST_CHAR;
         GHOST_CHAR->Unk7F07F678(0);
-        GHOST_CHAR->m_oUnk84.Set(0, TTRUE);
+        pChar->m_oUnk84.Set(0, TTRUE);
         Unk7F0D79B4(1);
         pChar->m_iUnk164 = 0xF;
         static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour)->SetUnk10(0);
@@ -686,7 +685,7 @@ void AGhost::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
         if (pTarget == TNULL) {
             vDirection = pChar->Unk7F084050();
         } else {
-            TVector4 vToTarget = pTarget->m_vTranslation - GHOST_CHAR->m_vTranslation;
+            TVector4 vToTarget = pTarget->GetTranslation() - GHOST_CHAR->GetTranslation();
             vToTarget.NormaliseXZ();
             vDirection = vToTarget;
             GHOST_CHAR->m_oComponents.m_pMotor->Unk25(vDirection);
@@ -785,7 +784,7 @@ void AGhost::Unk7F08048C()
         if (pFound[i].m_pEntity->GetClass()->IsA(&AEnemy::ms_oClass))
             m_pUnk16C = pFound[i].m_pEntity;
     }
-    pChar->Unk7F07B1D0();
+    GHOST_CHAR->Unk7F07B1D0();
 }
 
 void AGhost::Unk7F080490(TINT a_iUnk)
