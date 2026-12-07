@@ -73,9 +73,17 @@ public:
     void SetType(const TClass *a_pType) { m_pType = a_pType; }
     TBOOL AllowsAutoInstall() const { return m_bAutoInstall; }
     TBOOL IsEnumerated() const { return m_eKind == KIND_ENUMERATED && m_iEnumCount > 0; }
+    // The enumeration's value count, 0 for other kinds (Deserialise tests it
+    // with > 0). Stripped: the vtable unit would emit a copy.
+    TSTRIPPED TINT GetEnumCount() const;
     const TClass *GetSourceClass() const { return m_pSourceClass; }
 
 };
+
+inline TINT TGUIPropertySpec::GetEnumCount() const
+{
+    return (m_eKind == KIND_ENUMERATED) ? m_iEnumCount : 0;
+}
 
 // The key the ordered set is searched with (OpenBarnyard's
 // TGUIPropertySpecSimple), with the virtual functions from the vtable at

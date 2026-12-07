@@ -165,25 +165,28 @@ TBOOL PPropertyWriter::Put(const PPropertyValue &a_rcValue, TINT a_iIndent)
     if (!PutToken(TFileLexer::TOKEN_OPENBRACE) || !Put('\n', 1))
         return TFALSE;
 
-    TArray<PPropertyValue> &rValues = *a_rcValue.GetArray();
-    TArray<PPropertyValue>::Iterator it = rValues.Begin();
-    TArray<PPropertyValue>::Iterator end = rValues.End();
+    TArray<PPropertyValue>::Iterator it = a_rcValue.GetArray()->Begin();
+    TArray<PPropertyValue>::Iterator end = a_rcValue.GetArray()->End();
 
-    if (it != end) {
-        if (!Put('\t', a_iIndent + 1) || !Put(*it, a_iIndent + 1))
+    if (it.Index() != end.Index()) {
+        const PPropertyValue &rFirst = *it;
+        if (!Put('\t', a_iIndent + 1) || !Put(rFirst, a_iIndent + 1))
             return TFALSE;
         ++it;
 
-        while (it != end) {
+        while (it.Index() != end.Index()) {
+            const PPropertyValue &rValue = *it;
             if (!PutToken(TFileLexer::TOKEN_COMMA) || !Put('\n', 1))
                 return TFALSE;
-            if (!Put('\t', a_iIndent + 1) || !Put(*it, a_iIndent + 1))
+            if (!Put('\t', a_iIndent + 1) || !Put(rValue, a_iIndent + 1))
                 return TFALSE;
             ++it;
         }
     }
 
-    return Put('\n', 1) && Put('\t', a_iIndent) && PutToken(TFileLexer::TOKEN_CLOSEBRACE);
+    if (!Put('\n', 1) || !Put('\t', a_iIndent) || !PutToken(TFileLexer::TOKEN_CLOSEBRACE))
+        return TFALSE;
+    return TTRUE;
 }
 
 TBOOL PPropertyWriter::Put(const PPropertyName &a_rcName)

@@ -85,20 +85,22 @@ TBOOL TGUIDeserialisable::ValidatePropertyInfo(const TGUIPropertySpec *a_pSpec) 
 
 TBOOL TGUIDeserialisable::Deserialise(const PProperties *a_pProperties)
 {
-    for (PropertySet::Iterator it = GetPropertyInfoSet()->Begin(); it != GetPropertyInfoSet()->End(); ++it) {
+    PropertySet::Iterator it = GetPropertyInfoSet()->Begin();
+    PropertySet::Iterator end = GetPropertyInfoSet()->End();
+    for (; it.Index() != end.Index(); ++it) {
         const TGUIPropertySpec *pSpec = *it;
 
-        if (!pSpec->AllowsAutoInstall())
+        if (pSpec->AllowsAutoInstall() != TTRUE)
             continue;
 
         const PPropertyValue *pValue = a_pProperties->GetProperty(pSpec->GetName());
         if (!pValue)
             continue;
 
-        if (pSpec->IsEnumerated()) {
+        if (pSpec->GetEnumCount() > 0) {
             if (!pValue->IsType(PPropertyValue::TYPE_TPSTRING8)) {
                 TGUIManager::Error(TString8("InstallProperties: Property '") + pSpec->GetName().GetString8() +
-                                   "' of incorrect type " + PPropertyValue::ToString(pSpec->GetType()));
+                                   "' of incorrect type " + TString8(PPropertyValue::ToString(pSpec->GetType())));
                 return TFALSE;
             }
 
@@ -114,7 +116,7 @@ TBOOL TGUIDeserialisable::Deserialise(const PProperties *a_pProperties)
         else {
             if (!pValue->CanBeType(pSpec->GetType())) {
                 TGUIManager::Error(TString8("InstallProperties: Property '") + pSpec->GetName().GetString8() +
-                                   "' of incorrect type; expected " + PPropertyValue::ToString(pSpec->GetType()));
+                                   "' of incorrect type; expected " + TString8(PPropertyValue::ToString(pSpec->GetType())));
                 return TFALSE;
             }
 
@@ -130,7 +132,9 @@ TBOOL TGUIDeserialisable::Serialise(PProperties *a_pProperties)
     a_pProperties->AddProperty(ms_strType.m_oString,
                                PPropertyValue(TPString8::Create(TUnk80196050::GetTPString8Pool(), GetClass()->GetName())));
 
-    for (PropertySet::Iterator it = GetPropertyInfoOrderedSet()->Begin(); it != GetPropertyInfoOrderedSet()->End(); ++it) {
+    PropertySet::Iterator it = GetPropertyInfoOrderedSet()->Begin();
+    PropertySet::Iterator end = GetPropertyInfoOrderedSet()->End();
+    for (; it.Index() != end.Index(); ++it) {
         const TGUIPropertySpec *pSpec = *it;
         if (!pSpec->AllowsAutoInstall())
             continue;
@@ -263,7 +267,7 @@ void TGUIDeserialisable::CreatePropertySets(PropertySet *&a_rpSet, PropertySet *
 
     PropertySet::Iterator it = a_rcSpecs.Begin();
     PropertySet::Iterator end = a_rcSpecs.End();
-    for (; it != end; ++it)
+    for (; it.Index() != end.Index(); ++it)
         AddPropertySpec(a_rpSet, a_rpOrderedSet, (*it)->Clone());
 }
 

@@ -113,8 +113,9 @@ public:
 
     Iterator Begin() const
     {
+        if (m_iNumElements == 0)
+            return End();
         Iterator it;
-        it.m_iIndex = (m_iNumElements == 0) ? -1 : 0;
         it.m_poArray = const_cast<TArray *>(this);
         return it;
     }
@@ -122,8 +123,8 @@ public:
     Iterator End() const
     {
         Iterator it;
-        it.m_iIndex = -1;
         it.m_poArray = const_cast<TArray *>(this);
+        it.m_iIndex = -1;
         return it;
     }
 

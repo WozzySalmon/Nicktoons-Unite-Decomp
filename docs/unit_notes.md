@@ -19307,3 +19307,18 @@ copies differ and are not merged (75-85 instructions).
   `FindTextureID` verify with the TArray loop form `Iterator end = a.End();
   for (; it.Index() != end.Index(); ++it)` (see `docs/toshi_engine.md`).
   Both units stay NonMatching for their other functions.
+- TGUIDeserialisable `Serialise` verifies with the TArray index loop
+  (`Iterator end = set->End(); for (; it.Index() != end.Index(); ++it)`,
+  both sets read through the virtual getter twice). `Deserialise` is now
+  264 vs 265 (register choice): its loop uses the same form, the type
+  names in the error messages are `TString8` temporaries, and the
+  enumerated test is `pSpec->GetEnumCount() > 0` (a new stripped inline on
+  TGUIPropertySpec: the kind test gives 0 for other kinds, then the count is
+  compared, which IsEnumerated's `&&` does not reproduce here).
+  `CreatePropertySets` is closer with the const `Begin()`/`End()` written
+  like the non-const ones.
+- PPropertyWriter `Put(const PPropertyValue &, TINT)`'s array branch calls
+  `GetArray()` once for `Begin()` and again for `End()`, takes the element
+  reference (`*it`) before each element's output, and ends with `if (!a ||
+  !b || !c) return TFALSE; return TTRUE;`. Still off by register choice:
+  the original keeps the type from `GetType()` in r3 for the compares.
