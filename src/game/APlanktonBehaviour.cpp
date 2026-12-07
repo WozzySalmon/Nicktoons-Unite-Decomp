@@ -72,31 +72,37 @@ TBOOL APlanktonBehaviour::Unk7F0C14B8(ANTWorldEntity *a_pTarget, TINT a_iUnk)
     vDir.NormaliseXZ();
 
     APlankton *pPlankton = (APlankton *)((TUINT8 *)m_pUnk0C - 0x10);
-    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
     if (pPlankton->m_iUnk428 == 2) {
-        TVector4 v0 = pPlankton->m_avUnk470[1] - pPlankton->m_avUnk470[0];
-        TVector4 v1 = pPlankton->m_avUnk470[5] - pPlankton->m_avUnk470[0];
-        TVector4 v2 = pPlankton->m_avUnk470[3] - pPlankton->m_avUnk470[0];
+        // Keep the direction between the floorway points on either side.
+        TVector4 v0 = pPlankton->GetFloorway(1) - pPlankton->GetFloorway(0);
+        TVector4 v1 = pPlankton->GetFloorway(5) - pPlankton->GetFloorway(0);
+        TVector4 v2 = pPlankton->GetFloorway(3) - pPlankton->GetFloorway(0);
+        v0.NormaliseXZ();
         v1.NormaliseXZ();
         v2.NormaliseXZ();
-        v0.NormaliseXZ();
         TFLOAT fA = TMath::AngleBetweenXZ(v0, v2);
         TFLOAT fB = TMath::AngleBetweenXZ(v2, v1);
         TFLOAT fC = TMath::AngleBetweenXZ(vDir, v2);
         TFLOAT fD = TMath::AngleBetweenXZ(v2, vDir);
-        if (v2.x * vDir.y - v2.y * vDir.x >= 0.0f) {
-            if (fC < fA)
+        const TVector4 &rDir = vDir;
+        TFLOAT fCross = v2.x * rDir.z - v2.z * rDir.x;
+        if (!(fCross >= 0.0f)) {
+            if (!(fC >= fA))
                 vDir = v0;
-        } else {
-            if (fD < fB)
+        } else if (!(fCross <= 0.0f)) {
+            if (!(fD >= fB))
                 vDir = v1;
         }
     }
 
-    if (a_iUnk == 0)
-        return !pOwner->m_oComponents.m_pNavigator->FaceDirection(vDir);
-    pOwner->m_oComponents.m_pMotor->Unk25(vDir);
-    return TTRUE;
+    TBOOL bResult;
+    if (a_iUnk == 0) {
+        bResult = !((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pNavigator->FaceDirection(vDir);
+    } else {
+        ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk25(vDir);
+        bResult = TTRUE;
+    }
+    return bResult;
 }
 
 TUnk7F0AEBDCNode *APlanktonBehaviour::Unk7F1B9C6C()

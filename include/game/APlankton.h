@@ -21,6 +21,10 @@ class APlankton : public AEnemyBoss {
 
 public:
     APlankton();
+
+    // A "floorway" point by value (APlanktonBehaviour copies each one before
+    // subtracting).
+    TVector4 GetFloorway(TINT a_iIndex) const { return m_avUnk470[a_iIndex]; }
     virtual ~APlankton(); // slot 1: inline
 
     // In this class's unit; ignores its receiver and reads a float from

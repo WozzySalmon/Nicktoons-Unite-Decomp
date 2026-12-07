@@ -879,7 +879,7 @@ config.libs = [
             Object(NonMatching, "game/ATerrainInterface.cpp"),
             Object(NonMatching, "game/TGUIIconComponent.cpp"),
             Object(NonMatching, "game/TGUIVerticalTripletComponent.cpp"),
-            Object(NonMatching, "game/APlanktonBehaviour.cpp"),
+            Object(Matching, "game/APlanktonBehaviour.cpp"),
             Object(NonMatching, "game/Unk7F27ADA4.cpp"),
             Object(NonMatching, "game/TGUIFrameComponent.cpp"),
             Object(NonMatching, "game/APropGeneratorMain.cpp"),

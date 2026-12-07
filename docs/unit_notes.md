@@ -18226,3 +18226,18 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   instruction): the original indexes it with registers known to be 0 (the
   `m_iUnk128` value, then the IsBitSet result); every IsSet/IsBitSet/pointer
   form tried folds the index into the displacement.
+
+### APlanktonBehaviour (Unk7F1B9C6C and Unk7F0C14B8 verified, unit linked as Matching)
+
+- `Unk7F1B9C6C` (slot 23, pick a target): a `for` loop with `it != m_pUnk24.End()`
+  in the condition (End called every pass) and `it++`; the distance is computed
+  inside each of the two branches from `it->m_pUnk08` again; the pointers are
+  declared before `fBest = -1.0f; fAlternate = fBest;`.
+- `Unk7F0C14B8` (turn towards the target): the three floorway directions are
+  `GetFloorway(i) - GetFloorway(0)` with a by-value getter (the original copies
+  both points into temporaries before subtracting), normalised in the order
+  v0, v1, v2. The side test is `fCross = v2.x * rDir.z - v2.z * rDir.x`
+  through a reference to the direction, then `if (!(fCross >= 0)) { if
+  (!(fC >= fA)) vDir = v0; } else if (!(fCross <= 0)) { if (!(fD >= fB))
+  vDir = v1; }`; the old source used `y` instead of `z` in the cross product.
+  The end uses a result variable for the navigator/motor branches.
