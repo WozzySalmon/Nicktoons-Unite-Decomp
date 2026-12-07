@@ -80,33 +80,6 @@ public:
     using T2GenericDynamicVector::m_poElements;
 };
 
-class TUnk7F153840Vector : public T2DynamicVectorData {
-public:
-    TUnk7F153840Vector(T2Allocator *a_pAllocator, TINT a_iInitialSize, TINT a_iGrowSize)
-        : T2DynamicVectorData(a_pAllocator, a_iInitialSize, a_iGrowSize, sizeof(const TClass *))
-    {
-    }
-
-    void Clear();
-    const TClass **Data() { return (const TClass **)m_poElements; }
-
-    virtual ~TUnk7F153840Vector()
-    {
-        Clear();
-        if (m_pAllocator != TNULL)
-            Reallocate(0, sizeof(const TClass *));
-        else
-            m_poElements = TNULL;
-    }
-
-    void PushBack(const TClass *const &a_rValue);
-    TINT Size() const;
-    // The vector's T2DynamicVector<TClass *> copy of IsEmpty (in the
-    // travelator's unit).
-    TBOOL IsEmpty() const __asm__("IsEmpty__Ct15T2DynamicVector1ZP6TClass");
-    using T2GenericDynamicVector::m_poElements;
-};
-
 class TUnk7F1538B0Vector : public T2DynamicVectorData {
 public:
     TUnk7F1538B0Vector(T2Allocator *a_pAllocator, TINT a_iInitialSize, TINT a_iGrowSize)

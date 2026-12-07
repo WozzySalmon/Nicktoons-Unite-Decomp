@@ -3,6 +3,7 @@
 
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk7F13ED24.h"
+#include "game/TUnk7F153840Vector.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/T2GlobalAllocator.h"
 
@@ -42,7 +43,7 @@ public:
     TUINT8 m_aUnkD8[0x8]; // 0xD8..0xDF
     TINT m_iUnkE0;        // 0xE0: 1 once a trigger has fired
     TBOOL m_bTriggerOnce; // 0xE4, "TriggerOnce"
-    T2DynamicVector<TClass *> m_oClasses; // 0xE8..0xFF
+    TUnk7F153840Vector m_oClasses; // 0xE8..0xFF
 };
 
 #endif

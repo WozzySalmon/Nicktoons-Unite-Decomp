@@ -974,6 +974,15 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **`p->IsA(&X::ms_oClass)`** (TObject's inline) loads the class address into
   a saved register before the `GetClass` call; `p->GetClass()->IsA(...)`
   loads it after. `IsExactly` is `GetClass() == &X::ms_oClass`.
+- **`p->IsExactly(v[i])`** loads `v[i]` before the `GetClass` call (the
+  inline's argument is evaluated first); `p->GetClass() == v[i]` loads it
+  after.
+- **A search loop whose found block sits inside the loop** (the earlier
+  `if (empty) found = true;` and every other match jump into it):
+  APropTrigger's class check is `if (!match1) { if (!IsA) continue; if
+  (!match2) continue; } bFound = TTRUE; break;`. Writing each match as
+  `if (match) { bFound = TTRUE; break; }` lays the loop out differently
+  (the found block moves before the loop or after it).
 - **An unused postfix `it++`** that returns a copy still stores the old node
   to a stack temporary; `++it` doesn't. Give iterators both and use the one
   the original's code shows.

@@ -246,9 +246,9 @@ TBOOL APropTravelator::Unk7F1531BC(ANTWorldEntity *a_pEntity, const TVector4 &a_
 
 TBOOL APropTravelator::Unk7F153320(TObject &a_rObject)
 {
-    const TClass **pEntries = m_oClasses.Data();
     for (TINT i = 0; i < m_oClasses.Size(); i++) {
-        if (*a_rObject.GetClass() == *pEntries[i])
+        const TClass *pClass = m_oClasses.Data()[i];
+        if (a_rObject.GetClass() == pClass)
             return TFALSE;
     }
     return TTRUE;

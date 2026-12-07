@@ -72,12 +72,12 @@ void APropTrigger::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
         if (pProperty->m_iUnk08 == 7) {
             pName = pProperty->m_pUnk10;
             for (TINT i = 0; i < pProperty->m_iUnk0C; ++i) {
-                TClass *pClass = const_cast<TClass *>(TClass::Find(pName[i], TNULL));
+                const TClass *pClass = TClass::Find(pName[i], TNULL);
                 if (pClass != TNULL)
                     m_oClasses.PushBack(pClass);
             }
         } else {
-            TClass *pClass = const_cast<TClass *>(TClass::Find((const char *)pProperty->m_pUnk10, TNULL));
+            const TClass *pClass = TClass::Find((const char *)pProperty->m_pUnk10, TNULL);
             if (pClass != TNULL)
                 m_oClasses.PushBack(pClass);
         }
@@ -106,31 +106,31 @@ void APropTrigger::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUn
 TBOOL APropTrigger::Unk7F153FCC(TObject &a_rObject)
 {
     TBOOL bFound = TFALSE;
-    TClass *pClass;
-    TClass *pWanted;
-    ANTCharEntity *pChar;
 
-    if (m_oClasses.IsEmpty())
-        return TTRUE;
-    for (TINT i = 0; i < m_oClasses.Size(); ++i) {
-        pWanted = m_oClasses[i];
-        pClass = const_cast<TClass *>(a_rObject.GetClass());
-        if (pClass == pWanted) {
+    if (m_oClasses.IsEmpty()) {
+        bFound = TTRUE;
+    } else {
+        for (TINT i = 0; i < m_oClasses.Size(); i++) {
+            // A character also counts when the object at its 0x2B8 is of
+            // the class.
+            if (!a_rObject.IsExactly(m_oClasses.Data()[i])) {
+                if (!a_rObject.IsA(&ANTCharEntity::ms_oClass))
+                    continue;
+                ANTCharEntity &rChar = static_cast<ANTCharEntity &>(a_rObject);
+                if (rChar.m_iUnk2B4 == 0 ||
+                    !reinterpret_cast<ANTCharEntity *>(rChar.m_pUnk2B8)->IsExactly(m_oClasses.Data()[i]))
+                    continue;
+            }
             bFound = TTRUE;
             break;
         }
-        if (a_rObject.GetClass()->IsA(&ANTCharEntity::ms_oClass)) {
-            pChar = static_cast<ANTCharEntity *>(&a_rObject);
-            if (pChar->m_iUnk2B4 != 0) {
-                TObject *pOther = pChar->m_pUnk2B8;
-                if (pOther->GetClass() == pWanted) {
-                    bFound = TTRUE;
-                    break;
-                }
-            }
-        }
     }
     return bFound;
+}
+
+TBOOL TUnk7F153840Vector::IsEmpty() const
+{
+    return m_iNumElements == 0;
 }
 
 // The original's linker removed an inline member of this class, leaving its

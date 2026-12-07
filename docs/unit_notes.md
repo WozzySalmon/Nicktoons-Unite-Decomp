@@ -17154,3 +17154,22 @@ original's order. Not changed:
 - `game/Unk7F02E34C.cpp`: the command array's end iterator constructor
   (`TUnk7F02F1DCIterator(array, TUnk7F02F1F0Tag)`: index = the array's
   count) verifies.
+- `game/APropTrigger.cpp`: the class list at 0xE8 is the
+  `TUnk7F153840Vector` (`T2DynamicVector<const TClass *>` written out,
+  now in `include/game/TUnk7F153840Vector.h`): its PushBack and Size calls
+  name that class, and the constructor, destructor and properties reader
+  verify with it (`TClass::Find` results stay `const`). The vector's
+  `IsEmpty` is emitted in this unit (renamed from
+  `IsEmpty__Ct15T2DynamicVector1ZP6TClass` to `IsEmpty__C18TUnk7F153840Vector`;
+  the old name had the wrong element type). Unk7F153FCC verifies in the
+  `continue` form (see `docs/prodg_notes.md`), with `IsExactly`/`IsA` and the
+  character's 0x2B8 object read as an ANTCharEntity (GetClass through its
+  TObject at +0x18).
+- `game/Unk7F1522BC.cpp`: APropTravelator::Unk7F153320 verifies as a plain
+  `const TClass *pClass = m_oClasses.Data()[i]; if (GetClass() == pClass)
+  return TFALSE;` loop.
+- `game/Unk7F1617F0.cpp`: APropInteractable::Unk7F167960 (37 vs 38) matches
+  only when the element read goes through an inline accessor holding an
+  empty `do {} while (0)`, which is what OpenBarnyard's release `TASSERT`
+  expands to (`Toshi/Defines.h`). Not used, since `do {} while (0)` is banned
+  here; the `continue` form and an IsExactly read don't fix it.
