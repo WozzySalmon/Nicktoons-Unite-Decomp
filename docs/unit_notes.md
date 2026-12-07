@@ -16839,3 +16839,11 @@ original's order. Not changed:
   entries 0x169/0x163/0x16A, the two name rows in the small font, the
   player icon row TUnk7F20BF94) matches. TUnk8019565C38's 0x28..0x34 are
   now floats (the icon row's height share and the menu layout).
+- `game/Unk7F1CAEC0.cpp`, `TUnk7F1CD46C::Unk08` matches: `switch (m_iUnk08)`
+  with cases 0 and 1 each ending in `SwitchTo(TNULL); SetUnk78(0);
+  SetUnk74(0);` (cross-jumped), and the fade states in `switch (m_iUnk124)`.
+  The text's move up goes through `T2GUITransform &rTransform = ...` (the
+  original keeps the transform's address in a register). m_pUnk128 is a
+  TUnk7F20E4B0 (the message text). config.yml adds the `@ha` relocation dtk
+  misses at 0x7F1CDC34 (`lis r30, g_oTheApp@ha` before the shared tail).
+  TUnk8019565C2C's 0xA0/0xA4 are now named floats.

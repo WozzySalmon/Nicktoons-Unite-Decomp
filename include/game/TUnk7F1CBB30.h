@@ -8,13 +8,14 @@
 // sliders (volume), two on/off entries and a quit entry. Its vtable is
 // lbl_80099180; the name is its constructor's address.
 class TUnk7F1CBB30;
+class TUnk7F20E4B0;
 struct TUnk7F1CBB30Entry {
     TUnk7F1CBB30 *m_pScreen;
 };
 
 class TUnk7F1CBB30 : public TUnk7F1CAEC0 {
 public:
-    TUnk7F1CBB30(AInGameMainMenuState *a_pState, TINT a_iFlag) __asm__("fn_7F1CBB30");
+    TUnk7F1CBB30(AInGameMainMenuState *a_pState, TINT a_iFlag);
     virtual ~TUnk7F1CBB30();
     virtual void Unk01();
     virtual void Unk02();
@@ -31,7 +32,7 @@ public:
     void Unk7F1CD004();
     void Unk7F1CD124(TINT a_bShow);
     void Unk7F1CBAC8(TINT a_iFlag);
-    void Unk7F1CD060(TINT a_iMode) __asm__("fn_7F1CD060");
+    void Unk7F1CD060(TINT a_iMode);
     void Unk7F1CD0C8();
     // The vibration option: a_iValue 0 switches it on, 1 off (for this
     // screen's controller when 0x144 is set, else for all of them).
@@ -59,7 +60,7 @@ public:
 // lbl_80099050).
 class TUnk7F1CBA30 : public SaveLoadSKU {
 public:
-    TUnk7F1CBA30(TUnk7F1CBB30 *a_pScreen) __asm__("fn_7F1CBA30");
+    TUnk7F1CBA30(TUnk7F1CBB30 *a_pScreen);
     virtual ~TUnk7F1CBA30();
     virtual void OnRemoval();
 
@@ -70,7 +71,7 @@ public:
 // named after its constructor, fn_7F1CD46C).
 class TUnk7F1CD46C : public TUnk7F1CAEC0 {
 public:
-    TUnk7F1CD46C(AInGameMainMenuState *a_pState, TINT a_iFlag) __asm__("fn_7F1CD46C");
+    TUnk7F1CD46C(AInGameMainMenuState *a_pState, TINT a_iFlag);
     virtual ~TUnk7F1CD46C();
     virtual void Unk01();
     virtual void Unk02();
@@ -86,7 +87,7 @@ public:
 
     TUnk7F1CD46C *m_pSelf;       // 0x120
     TINT m_iUnk124;              // 0x124
-    TUnkGUIElement *m_pUnk128;   // 0x128
+    TUnk7F20E4B0 *m_pUnk128;     // 0x128: the message
     TFLOAT m_fUnk12C;            // 0x12C
     TINT m_iUnk130;              // 0x130
     TUINT8 m_aUnk134[0x1B4 - 0x134];
@@ -98,7 +99,7 @@ public:
 // constructor, fn_7F1CDE44).
 class TUnk7F1CDE44 : public TUnk7F1CAEC0 {
 public:
-    TUnk7F1CDE44(AInGameMainMenuState *a_pState) __asm__("fn_7F1CDE44");
+    TUnk7F1CDE44(AInGameMainMenuState *a_pState);
     virtual ~TUnk7F1CDE44();
     virtual void Unk01();
     virtual void Unk02();

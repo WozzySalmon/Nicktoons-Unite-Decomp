@@ -28,6 +28,9 @@ block_relocations:
 # The code reads the SDK's __OSBusClock (0x800000F8, outside every section)
 # through a symbol; dtk only finds relocations into sections.
 add_relocations:
+- source: .vmtext:0x7F1CDC34
+  type: ha
+  target: g_oTheApp
 - source: .vmtext:0x7F28F054
   type: ha
   target: __OSBusClock

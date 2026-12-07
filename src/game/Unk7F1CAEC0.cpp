@@ -16,6 +16,10 @@
 #include "game/ASoundManager.h"
 #include "game/TUnk80195710.h"
 #include "game/TUnk7F1C84DC.h"
+#include "game/AInGameMainMenuState.h"
+#include "game/ANickToonsWorldState.h"
+#include "game/TUnk80195D0C.h"
+#include "game/TUnk7F20E4B0.h"
 #include "game/TUnk7F20BF94.h"
 #include "game/TUnk80195D14.h"
 #include "game/TUnk801956D8.h"
@@ -467,6 +471,61 @@ TBOOL TUnk7F1CD46C::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
     if (m_iUnk124 != 4 || m_fUnk12C <= 1.0f || a_iCommand == 2)
         return TTRUE;
     return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
+}
+
+void TUnk7F1CD46C::Unk08(TFLOAT a_fDeltaTime)
+{
+    if (m_pMenu->Unk7F20FE48(a_fDeltaTime) == 2)
+        m_iUnk08 = 0;
+
+    switch (m_iUnk08) {
+    case 0:
+        TUnk80195710::ms_pSingleton->Unk7F03A2AC(1.0f);
+        TUnk80195D0C::ms_pSingleton->Unk7F1C551C();
+        m_pState->Unk7F1CAAB8();
+        SwitchTo(TNULL);
+        g_oTheApp.SetUnk78(0);
+        g_oTheApp.SetUnk74(0);
+        break;
+    case 1:
+        TUnk80195710::ms_pSingleton->Unk7F03A2AC(1.0f);
+        ANickToonsWorldState::ms_pSingleton->m_iUnk8C = 1;
+        TUnk80195D0C::ms_pSingleton->Unk7F1C551C();
+        m_pState->Unk7F1CAAAC();
+        SwitchTo(TNULL);
+        g_oTheApp.SetUnk78(0);
+        g_oTheApp.SetUnk74(0);
+        break;
+    default:
+        switch (m_iUnk124) {
+        case 0:
+            if (m_pState->m_iUnk8C == 0) {
+                m_iUnk124 = 1;
+                m_pUnk128->m_uiFlags |= 1;
+                m_pUnk128->m_oText.SetAlpha(0.0f);
+                m_pUnk128->Unk14(1, 0, 0);
+                m_pUnk128->Unk7F20E14C(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnkA0);
+            }
+            break;
+        case 1:
+            if (m_pUnk128->m_iUnk78 == 0)
+                m_iUnk124 = 3;
+            break;
+        case 3:
+            m_pMenu->Unk7F2102B8(1);
+            Unk7F1CB7D0();
+            {
+                T2GUITransform &rTransform = m_pMenu->m_pUnk68->m_oTransform;
+                rTransform.m_aVectors[2].y -= TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnkA4;
+            }
+            m_iUnk124 = 4;
+            break;
+        case 4:
+            m_fUnk12C += a_fDeltaTime;
+            break;
+        }
+        break;
+    }
 }
 
 TBOOL TUnk7F1CD46C::Unk12()
