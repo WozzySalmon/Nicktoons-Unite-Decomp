@@ -80,16 +80,10 @@ TVector4 TUnk7F2204E4::Unk7F2209B8(const TVector4 &a_rAxis, const TVector4 &a_rB
     TFLOAT fCurve = TMath::Lerp(m_fUnk144, m_fUnk148, fT);
     TVector4 vLerp;
     vLerp.Lerp4(m_vUnk120, m_vUnk130, fT);
-    vLerp.Multiply(TMath::Abs(a_rAxis.Unk7F299154(vLerp)));
-    TVector4 vTmp;
-    vTmp.Multiply(vLerp, fCurve - 1.0f);
-    vLerp = vTmp;
+    vLerp *= TMath::Abs(a_rAxis.Unk7F299154(vLerp));
+    vLerp = vLerp * (fCurve - 1.0f);
     vLerp.Multiply(0.5f);
-    TVector4 vResult;
-    vResult.x = a_rBase.x + vLerp.x;
-    vResult.y = a_rBase.y + vLerp.y;
-    vResult.z = a_rBase.z + vLerp.z;
-    vResult.w = a_rBase.w;
+    TVector4 vResult = a_rBase + vLerp;
     return vResult;
 }
 
