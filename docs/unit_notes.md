@@ -17932,3 +17932,10 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   `TUnk7F204B5C` in ACamera.h is cast to `TUnk7F20DA24 *` there. The unused
   `TUnkGUIElement::Unk7F2AE610` declaration (labelled `_._12TUnk7F2AE5C0`) was a
   wrong guess for that call and is removed.
+- `TUnk7F01D9B8`/`TUnk7F01F154` constructors (verified): the record and the rectangle
+  go through the by-value `SetRecord`/`SetRect` inline setters (the double copies),
+  now shared in `include/game/TUnk7F016E88.h` (moved from game/AFloatHudElement.cpp).
+  `TUnk7F01D5E0` constructor (verified): `m_oTransform.Scale(...)` (a local
+  `T2GUITransform` and `PreMultiply`), `MakeColour(r, g, b, 0xFF)` for the colour,
+  `SetTranslation(x, y)`; the new element's two words are written through the local
+  pointer from `new`, in the order `m_iUnk2C`, `m_iUnk30` (scheduled the other way).

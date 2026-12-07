@@ -67,4 +67,17 @@ public:
 
 inline void TUnk7F016E88::Unk7F017438(TINT a_iUnk) { Unk7F0181B0(a_iUnk); }
 
+// The child walk-bars' constructors pass the record and the rectangle through
+// by-value copies, as if through inline setters (game/AFloatHudElement.cpp,
+// game/ACamera.cpp).
+inline void SetRecord(TUnk7F016E88 *a_pBar, TUnk24 a_oRecord)
+{
+    a_pBar->Unk7F018998(a_oRecord);
+}
+
+inline void SetRect(TUnk7F016E88 *a_pBar, TUnk7F016E88Rect a_oRect)
+{
+    a_pBar->m_oRectA8 = a_oRect;
+}
+
 #endif

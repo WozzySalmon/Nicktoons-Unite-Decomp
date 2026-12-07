@@ -315,32 +315,28 @@ TINT TUnk7F01D234::Unk7F01D5D4()
 
 // ---- the listener and one-element HUD element ------------------------------
 
+// A colour from its channels, as 0xRRGGBBAA (see game/Unk7F1D0750.cpp).
+static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
+{
+    return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
+}
+
 TUnk7F01D5E0::TUnk7F01D5E0(TVector4 *a_p0, TFLOAT a_f0, TFLOAT a_f1)
     : AHudElement(2), m_pElement(TNULL)
 {
     TUnk8019565C00 *pUnk = TUnk8019565C::ms_pSingleton->m_pUnk00;
     TUnkGUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk24;
-    m_pElement = new TUnk7F20A894();
-    m_pElement->m_iUnk30 = 0;
-    m_pElement->m_iUnk2C = 0;
+    TUnk7F20A894 *pElement = new TUnk7F20A894();
+    m_pElement = pElement;
+    pElement->m_iUnk2C = 0;
+    pElement->m_iUnk30 = 0;
     pRoot->AddChildTail(m_pElement);
     m_pElement->m_uiFlags &= ~1;
     m_pElement->SetDimensions(a_f0, a_f1);
-    TFLOAT af[6];
-    Unk7F2AF1E8((TVector4 *)af);
-    af[0] = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk188;
-    af[4] = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk188;
-    af[1] = 0.0f;
-    af[2] = 0.0f;
-    af[3] = 0.0f;
-    af[5] = 0.0f;
-    Unk7F2AF228(&m_pElement->m_oTransform, af);
-    TUINT32 uiColour = ((TUINT32)(TINT)(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk198 * 255.0f) << 24) |
-                       ((TUINT32)(TINT)(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk19C * 255.0f) << 16) |
-                       ((TUINT32)(TINT)(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk1A0 * 255.0f) << 8) | 0xFF;
-    m_pElement->Unk7F20AF38(uiColour);
-    m_pElement->m_oTransform.m_aVectors[2].x = a_p0->x;
-    m_pElement->m_oTransform.m_aVectors[2].y = a_p0->y;
+    m_pElement->m_oTransform.Scale(pUnk->m_fUnk188, TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk188);
+    m_pElement->Unk7F20AF38(MakeColour((TINT)(pUnk->m_fUnk198 * 255.0f), (TINT)(pUnk->m_fUnk19C * 255.0f),
+                                       (TINT)(pUnk->m_fUnk1A0 * 255.0f), 0xFF));
+    m_pElement->m_oTransform.SetTranslation(a_p0->x, a_p0->y);
 }
 
 TUnk7F01D5E0::~TUnk7F01D5E0()
@@ -424,11 +420,13 @@ TUnk7F01D9B8::TUnk7F01D9B8(void *a_pUnk)
     oRecord.m_p08 = TUnk801956C4::ms_pValue;
     oRecord.m_p00 = T2Locale::ms_pSingleton->GetString(0xE8);
     oRecord.m_p04 = "Sandy";
-    Unk7F018998(oRecord);
-    m_oRectA8.m_iX = (TINT)pUnk->m_pUnk00;
-    m_oRectA8.m_iY = (TINT)pUnk->m_pUnk04;
-    m_oRectA8.m_iWidth = (TINT)pUnk->m_pUnk18;
-    m_oRectA8.m_iHeight = (TINT)pUnk->m_pUnk14;
+    SetRecord(this, oRecord);
+    TUnk7F016E88Rect oRect;
+    oRect.m_iX = (TINT)pUnk->m_pUnk00;
+    oRect.m_iY = (TINT)pUnk->m_pUnk04;
+    oRect.m_iWidth = (TINT)pUnk->m_pUnk18;
+    oRect.m_iHeight = (TINT)pUnk->m_pUnk14;
+    SetRect(this, oRect);
 }
 
 TUnk7F01D9B8::~TUnk7F01D9B8()
@@ -482,11 +480,13 @@ TUnk7F01F154::TUnk7F01F154(void *a_pUnk)
     oRecord.m_p08 = TUnk801956C4::ms_pValue;
     oRecord.m_p00 = T2Locale::ms_pSingleton->GetString(0xE9);
     oRecord.m_p04 = "Walker";
-    Unk7F018998(oRecord);
-    m_oRectA8.m_iX = (TINT)pUnk->m_pUnk00;
-    m_oRectA8.m_iY = (TINT)pUnk->m_pUnk04;
-    m_oRectA8.m_iWidth = (TINT)pUnk->m_pUnk18;
-    m_oRectA8.m_iHeight = (TINT)pUnk->m_pUnk14;
+    SetRecord(this, oRecord);
+    TUnk7F016E88Rect oRect;
+    oRect.m_iX = (TINT)pUnk->m_pUnk00;
+    oRect.m_iY = (TINT)pUnk->m_pUnk04;
+    oRect.m_iWidth = (TINT)pUnk->m_pUnk18;
+    oRect.m_iHeight = (TINT)pUnk->m_pUnk14;
+    SetRect(this, oRect);
 }
 
 TUnk7F01F154::~TUnk7F01F154()
@@ -805,12 +805,6 @@ void TUnk7F01DBCC::Unk7F01E8F4(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fDeltaTime)
         if (Unk7F01EF0C(&iY, m_pUnk40->GetHeight()) == TTRUE)
             m_pElement48->Unk7F2AC944((TFLOAT)iX, (TFLOAT)iY, 0.0f);
     }
-}
-
-// A colour from its channels, as 0xRRGGBBAA (see game/Unk7F1D0750.cpp).
-static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
-{
-    return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
 }
 
 void TUnk7F01DBCC::Unk7F01EC5C(TFLOAT a_fUnk)

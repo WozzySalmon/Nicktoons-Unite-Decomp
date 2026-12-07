@@ -731,18 +731,6 @@ void TUnk801959B8::OnDetach()
     }
 }
 
-// The record and the rectangle go through by-value copies, as if passed to
-// inline setters.
-static inline void SetRecord(TUnk7F016E88 *a_pBar, TUnk24 a_oRecord)
-{
-    a_pBar->Unk7F018998(a_oRecord);
-}
-
-static inline void SetRect(TUnk7F016E88 *a_pBar, TUnk7F016E88Rect a_oRect)
-{
-    a_pBar->m_oRectA8 = a_oRect;
-}
-
 TUnk7F01B184::TUnk7F01B184(ANTWorldEntity *a_pOwner)
     : TUnk7F016E88(a_pOwner)
 {
