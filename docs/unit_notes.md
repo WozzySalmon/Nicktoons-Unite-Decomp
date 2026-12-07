@@ -18808,3 +18808,15 @@ copies differ and are not merged (75-85 instructions).
   motor's 0x180 = 0) and SoundImpact (`Unk7F0BDF20(0xF9)`). The draft
   matched different names (Recoil, KnockStand, ...) and called the
   behaviour's `Unk7F1B88AC`, which the original does not.
+- ADoomsdayTrooper slot 140 `Unk7F07BB8C` verified, rewritten from the
+  original in ASyndicateGrunt's shape (`GetUnk2B4()` tests, the
+  breakpoint argument used as the `AAnimatableObject`): spin and
+  doomsday_missile_fire with 0x2B4 == 1 stop the motor (slot 37) and enter
+  state 2 (GCC merges the two identical bodies); doomsday_missile_aim with
+  0x2B4 == 1 enters 0x28 unless the animation interface's `Unk7F024BC8`
+  is set (then `m_oUnk400.Unk7F1E363C`); knockDown plays restart and stops
+  the motor; restart restarts the motor (slots 43, 44, 26), enters state 2
+  and calls `Unk7F07A5C4(Unk7F080388())`; a plain spin calls `Unk7F0D054C`;
+  doomsday_blockstart plays blockloop and enters 0x25; blockend enters 2.
+  AEnemy's handler always runs last. The draft's branches and calls were
+  mostly different.

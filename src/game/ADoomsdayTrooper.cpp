@@ -521,35 +521,36 @@ void ADoomsdayTrooper::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_
 
 void ADoomsdayTrooper::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    AEnemyBehaviour *pBehaviour = (AEnemyBehaviour *)pChar->m_oComponents.m_pUnk14;
+    // Slot 140: the end-of-animation events, then AEnemy's.
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
-    if (!(pFrame->m_strName == s_strRecoil.m_oString) && pChar->m_iUnk2B4 != 1) {
-        if (pFrame->m_strName == s_strSpin.m_oString && pChar->m_iUnk2B4 == 1) {
-            if (Unk7F0C13B8(pChar->m_pAnimD0, 4) == TNULL)
-                AEnemy::Unk7F084810(0x28, -1.0f);
-            else
-                m_oUnk400.Unk7F1E363C();
-        } else if (pFrame->m_strName == s_strRestart.m_oString) {
-            pChar->m_pAnimD0->PlayAnimation(s_strMissileCharge.m_oString);
-            pBehaviour->Unk7F0C15AC(0);
-        } else if (pFrame->m_strName == s_strMissileFire.m_oString) {
-            pBehaviour->Unk7F0C15AC(1);
-            pChar->Unk7F0803DC(1);
-            pBehaviour->Unk7F0C15AC(0);
-            AEnemy::Unk7F084810(2, -1.0f);
-            Unk7F0BDF20(pChar->Unk7F084688() ? 1 : 0);
-        } else if (pFrame->m_strName == s_strRecoil.m_oString) {
-            Unk7F0D054C();
-        } else if (pFrame->m_strName == s_strMissileAim.m_oString) {
-            pChar->m_pAnimD0->PlayAnimation(s_strMissileFire.m_oString);
-            AEnemy::Unk7F084810(0x25, -1.0f);
-        } else if (pFrame->m_strName == s_strTrigger.m_oString) {
-            AEnemy::Unk7F084810(2, -1.0f);
-        }
-    } else {
-        pBehaviour->Unk7F1B88AC((TObject *)0, 0, TVector4::VEC_ZERO);
-        AEnemy::Unk7F084810(2, -1.0f);
+    if (pFrame->m_strName == s_strSpin.m_oString && GetUnk2B4() == 1) {
+        m_oComponents.m_pMotor->Unk37(0);
+        Unk7F084810(2, -1.0f);
+    } else if (pFrame->m_strName == s_strMissileAim.m_oString && GetUnk2B4() == 1) {
+        ANTWorldEntityAnimated *pAnimated = this;
+        if (pAnimated->m_pAnimD0->m_oUnk18.Unk7F024BC8() == 0)
+            Unk7F084810(0x28, -1.0f);
+        else
+            m_oUnk400.Unk7F1E363C();
+    } else if (pFrame->m_strName == s_strMissileFire.m_oString && GetUnk2B4() == 1) {
+        m_oComponents.m_pMotor->Unk37(0);
+        Unk7F084810(2, -1.0f);
+    } else if (pFrame->m_strName == s_strKnockDown.m_oString) {
+        ((AAnimatableObject *)a_pBreakpoint)->PlayAnimation(s_strRestart.m_oString);
+        m_oComponents.m_pMotor->Unk26();
+    } else if (pFrame->m_strName == s_strRestart.m_oString) {
+        m_oComponents.m_pMotor->Unk43(1);
+        m_oComponents.m_pMotor->Unk7F0BB174(1);
+        m_oComponents.m_pMotor->Unk26();
+        Unk7F084810(2, -1.0f);
+        Unk7F07A5C4(Unk7F080388());
+    } else if (pFrame->m_strName == s_strSpin.m_oString) {
+        Unk7F0D054C();
+    } else if (pFrame->m_strName == s_strBlockStart.m_oString) {
+        ((AAnimatableObject *)a_pBreakpoint)->PlayAnimation(s_strBlockLoop.m_oString);
+        Unk7F084810(0x25, -1.0f);
+    } else if (pFrame->m_strName == s_strBlockEnd.m_oString) {
+        Unk7F084810(2, -1.0f);
     }
     AEnemy::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
 }
