@@ -21,6 +21,7 @@
 #include "game/TUnk80195D0C.h"
 #include "game/TUnk7F20E4B0.h"
 #include "game/TUnk7F20BF94.h"
+#include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk80195D14.h"
 #include "game/TUnk801956D8.h"
 #include "game/TUnk8019565C.h"
@@ -993,6 +994,67 @@ TBOOL TUnk7F1CF054::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_
         }
     }
     return TFALSE;
+}
+
+void TUnk7F1CF054::Unk7F1CF844()
+{
+    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    m_pUnk68 = new TUnk7F21A4EC(0x646464FF, 0x053C41FF, 1, 0, (const TCHAR **)lbl_800A5004);
+    pRoot->AddChildTail(m_pUnk68);
+    m_pUnk68->m_iUnk30 = m_pUnk68->m_iUnk2C = 4;
+
+    TFLOAT fMaxWidth = 0.0f;
+    const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(0x14B);
+    TFLOAT fWidth = TUnk801956C0::ms_pUnk801956CC->GetWidth(wszText, 1.3f);
+    fMaxWidth = TMath::Max(fMaxWidth, fWidth);
+    m_pUnk6C = new TUnk7F2AE940();
+    m_pUnk6C->SetFont(TUnk801956C0::ms_pUnk801956CC, fWidth);
+    m_pUnk6C->SetText(wszText);
+    m_pUnk6C->SetScale(1.3f);
+    TFLOAT fTextWidth, fTextHeight;
+    m_pUnk6C->GetDimensions(fTextWidth, fTextHeight);
+    m_pUnk6C->SetColour(0x0BD87BFF);
+    m_pUnk6C->m_iUnk30 = m_pUnk6C->m_iUnk2C = 1;
+    m_pUnk68->m_pUnk9C->AddChildTail(m_pUnk6C);
+    TFLOAT fHeight = TUnk801956C0::ms_pUnk801956CC->GetLineHeight() * 1.3f;
+    m_oStack.Push((TUnkGUIElement *const *)&m_pUnk6C);
+
+    wszText = T2Locale::ms_pSingleton->GetString(0x14C);
+    fWidth = TUnk801956C0::ms_pUnk801956C4->GetWidth(wszText, 0.75f);
+    fMaxWidth = TMath::Max(fMaxWidth, fWidth);
+    m_pUnk70 = new TUnk7F2AE940();
+    m_pUnk70->SetFont(TUnk801956C0::ms_pUnk801956C4, fWidth);
+    m_pUnk70->SetText(wszText);
+    m_pUnk70->SetScale(0.75f);
+    m_pUnk70->GetDimensions(fTextWidth, fTextHeight);
+    m_pUnk70->SetColour(0x0BD87BFF);
+    m_pUnk70->m_iUnk30 = m_pUnk70->m_iUnk2C = 7;
+    m_pUnk68->m_pUnk9C->AddChildTail(m_pUnk70);
+    fHeight += TUnk801956C0::ms_pUnk801956C4->GetLineHeight() * 0.75f;
+    m_oStack.Push((TUnkGUIElement *const *)&m_pUnk70);
+
+    m_pUnk68->SetDimensions(fMaxWidth * 1.25f, fHeight * 2.3f);
+}
+
+void TUnk7F1CF054::Unk7F1CFB28()
+{
+    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    TFLOAT fX = 0.0f;
+    m_pUnk50 = new TUnk7F21A4EC(0x646464FF, 0xFF, 1, 0, (const TCHAR **)lbl_800A5004);
+    pRoot->AddChildTail(m_pUnk50);
+    m_pUnk50->m_iUnk30 = m_pUnk50->m_iUnk2C = 4;
+    TFLOAT fWidth, fHeight;
+    m_pUnk68->GetDimensions(fWidth, fHeight);
+    m_pUnk50->Unk7F2AC944(fX, fHeight + 25.0f, fX);
+    pRoot->GetDimensions(fWidth, fHeight);
+    m_pUnk50->SetDimensions(fWidth * 0.75f, 300.0f);
+
+    TUnk7F2AECAC *pSection = T2GUITextureSectionManager::GetTextureSection("HighlightBar");
+    m_pUnk74 = new TUnk7F2AE5C0();
+    m_pUnk74->Unk7F2AE640(pSection->GetWidth(), pSection->GetHeight());
+    m_pUnk74->Unk7F2AE710(pSection);
+    m_pUnk74->m_iUnk30 = m_pUnk74->m_iUnk2C = 4;
+    m_pUnk74->SetColour(0x1950557F);
 }
 
 void TUnk7F1CF054::Unk12()

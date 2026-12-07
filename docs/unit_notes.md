@@ -16887,3 +16887,9 @@ original's order. Not changed:
   `pPrompt->Unk7F203D2C()`), since m_pUnk8C is a plain GUI element pointer
   that the stack takes by address. TUnk7F1CF054's 0x78..0x84 are now the two
   elements' sizes.
+- TUnk7F1CF054's builders `Unk7F1CF844` (the title box with two texts; the
+  widest text through `TMath::Max`, which takes the widths by address) and
+  `Unk7F1CFB28` (the frame and the "HighlightBar" picture) match. The frame's
+  x/z position is a `TFLOAT fX = 0.0f` local (the original keeps it in f31).
+  TUnk7F1CF054's 0x68..0x74 are now typed (title box, its texts, the bar);
+  the texts go on the stack with a cast to `TUnkGUIElement *const *`.

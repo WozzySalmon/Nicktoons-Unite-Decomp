@@ -46,10 +46,10 @@ public:
     TINT m_iUnk5C;              // 0x5C: the entries' count
     TINT m_iUnk60;              // 0x60
     TINT m_iUnk64;              // 0x64: 13
-    TUnkGUIElement *m_pUnk68;   // 0x68
-    TUnkGUIElement *m_pUnk6C;   // 0x6C
-    TUnkGUIElement *m_pUnk70;   // 0x70
-    TUnkGUIElement *m_pUnk74;   // 0x74
+    TUnk7F21A4EC *m_pUnk68;     // 0x68: the title box
+    TUnk7F2AE940 *m_pUnk6C;     // 0x6C: its first text
+    TUnk7F2AE940 *m_pUnk70;     // 0x70: its second text
+    TUnk7F2AE5C0 *m_pUnk74;     // 0x74: the highlight bar
     TFLOAT m_fUnk78;            // 0x78: the frame's width
     TFLOAT m_fUnk7C;            // 0x7C: and height
     TFLOAT m_fUnk80;            // 0x80: 0x68's width
@@ -60,8 +60,8 @@ public:
     TFLOAT m_fUnkE4;            // 0xE4
     TFLOAT m_fUnkE8;            // 0xE8
 
-    void Unk7F1CF844() __asm__("fn_7F1CF844");
-    void Unk7F1CFB28() __asm__("fn_7F1CFB28");
+    void Unk7F1CF844();
+    void Unk7F1CFB28();
     void Unk7F1CFEBC();
     void Unk7F1CFF98(TFLOAT a_fAlpha);
 };
