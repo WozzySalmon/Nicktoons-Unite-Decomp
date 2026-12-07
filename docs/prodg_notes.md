@@ -1993,3 +1993,29 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **Inline float colour helpers:** `MakeColour(r, g, b, a)` with int
   arguments and a float helper `Colour(fR, fG, fB, 1.0f)` that converts inside
   give the same instructions with the green and blue registers swapped.
+
+## Findings from AGhostSchedule and AGhostRatSchedule
+
+- **A getter called at every use:** when the original calls a small getter
+  (`Unk7F0DAF60()`, 2-3 instructions) before each use instead of once, write the
+  call at each use. When both the object and an argument come from the getter,
+  the object (and its vtable entry) is read first, then the getter is called
+  again for the argument.
+- **Separate cases with identical bodies:** two `beq`s from the compare tree to
+  one block (instead of one range test) are two `case`s whose bodies were merged
+  by cross-jumping; write them as separate cases.
+- **Tables declared before their definition:** external-linkage `const` tables
+  declared `extern const T a[];` and defined later are written to `.rodata` in
+  definition order before the code's constants, and an 8-byte one lands in
+  `.sdata2` but is reached with `lis`/`addi`.
+- **4 unreferenced bytes between two linked units' `.bss`:** compiled ProDG
+  objects align `.bss` to 4, but dtk treats a 4-byte gap before an 8-aligned
+  split as padding and links nothing there. End the first unit's range before
+  the gap and add `align:4` to the next unit's `.bss` split line; dtk then
+  links the gap as padding.
+- **`!(x > y)` with an XZ distance:** `if (!(TVector4::DistanceSqXZ(a, b) > m))`
+  gives `fcmpu; bgt else`, with z's subtraction before x's square.
+- **Returning a vector by value:** a member function whose own code takes r4 as
+  `this` and writes through r3 returns a struct by value
+  (`TVector4 Unk7F0DA3AC()`); the mangled name has no parameter for it.
+

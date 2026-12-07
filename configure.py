@@ -716,7 +716,7 @@ config.libs = [
             Object(NonMatching, "game/Unk7F14934C.cpp"),
             Object(Matching, "game/APickupSubquestToken.cpp"),
             Object(NonMatching, "game/ACrockerSchedule.cpp"),
-            Object(NonMatching, "game/AGhostSchedule.cpp"),
+            Object(Matching, "game/AGhostSchedule.cpp"),
             Object(NonMatching, "game/AProjectileAirBlastGrenade.cpp"),
             Object(NonMatching, "game/APropCalamitousBarrier.cpp"),
             Object(NonMatching, "game/ASpriteShader.cpp"),

@@ -1221,14 +1221,15 @@ game/AGhostSchedule.cpp:
 	.ctors      start:0x7F314B64 end:0x7F314B68
 	.dtors      start:0x7F315448 end:0x7F31544C
 	.rodata     start:0x80064988 end:0x80064D68
-	.bss        start:0x80128880 end:0x80128980
+	.bss        start:0x80128880 end:0x8012897C
+	.sdata2     start:0x80197E00 end:0x80197E10
 
 game/AGhostGuard.cpp:
 	.vmtext     start:0x7F0DC3B4 end:0x7F0DCBC4
 	.ctors      start:0x7F314B68 end:0x7F314B6C
 	.dtors      start:0x7F31544C end:0x7F315450
 	.rodata     start:0x80064D68 end:0x80065430
-	.bss        start:0x80128980 end:0x801289BC
+	.bss        start:0x80128980 end:0x801289BC align:4
 
 game/AGhostPirate.cpp:
 	.vmtext     start:0x7F0DCBC4 end:0x7F0DE2B8

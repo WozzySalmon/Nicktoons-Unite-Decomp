@@ -18002,3 +18002,34 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 - `AGhostBehaviour::Unk7F0DA3AC` returns a `TVector4` by value (its own code
   takes r4 as `this` and r3 as the result); renamed
   `Unk7F0DA3AC__15AGhostBehaviourR8TVector4` -> `Unk7F0DA3AC__15AGhostBehaviour`.
+
+### AGhostSchedule: all functions verified, unit linked (Matching)
+
+- `Unk7F1C0358` (344): `Unk7F0C7660` is a virtual call (slot 18), not the
+  inline. 0x0F tests `m_pUnk20->m_oFlags1C.IsSet(4)`, then slots 21/17, then
+  calls `Unk7F1C0C58(GetCurrentTask(), 0)` and falls into the 9/0x4C/0x53/0x55
+  case (`if (Unk7F0C7660()) Unk7F1C0C58(a_iUnk, 0);`). 0x49-0x4B and 0x4D call
+  `Unk7F1C0C58` directly; 0x51/0x52 only when the target is null; 0x46 and 0x48
+  end in `Unk7F1C1A70(a_fDeltaTime)`, not the base call. 0x48's
+  `m_fUnkC > 0.5` test is `!(m_fUnkC <= 0.5f)` (cror un,eq,lt) and calls the
+  enemy's slot 152 (`Unk7F0BE57C`). 0x47 is
+  `!(TVector4::DistanceSqXZ(vTarget, owner) > m_fUnk60)` with the target's
+  translation copied to a local first.
+- The nine `TUnk7F1C2378Pair` task tables have external linkage
+  (`s_aAGhostSchedule*Tasks`, named from the strings `InitialiseClass` passes
+  with them) and are declared `extern const ...[];` before they are defined: they
+  come first in `.rodata`, and the 8-byte InitExorcised table goes to `.sdata2`
+  but is reached with `lis`/`addi`. `InitialiseClass` keeps `s_aiUnkTasks` in a
+  local (`const void *pList`). `_GLOBAL_.I/.D` are now named after the first
+  table.
+- The unit includes `toshi/TTextureFactory.h` (its two HAL strings follow the
+  `[ERROR]` text) and has a `TSTRIPPED StrippedNegOne()` for the unused -1.0f
+  before the vtable. Functions are in the original order (constructor, the two
+  getters, Initialise/Deinitialise, slots 16, 17, 14, 15, 27, 19, 11).
+- `.sdata2` is 0x80197E00-0x80197E10. `.bss` ends at 0x8012897C: the 4 bytes up
+  to AGhostGuard's `.bss` are unreferenced, and AGhostGuard's `.bss` split line
+  now has `align:4` so dtk links them as padding (without it the compiled
+  AGhostGuard moved 4 bytes down). `lbl_801288B0` is 0xCC (10 records).
+- The placeholder headers `TUnk7F0DB188Behaviour.h` and `TUnk7F0DB188Ghost.h`
+  were removed (no users left): the calls go to AGhostBehaviour's,
+  AAIBehaviour's, AGhost's and AMotorComponent's real slots.

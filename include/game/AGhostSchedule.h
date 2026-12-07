@@ -35,6 +35,10 @@ public:
     virtual TFLOAT Unk7F0C7600(); // slot 19
     virtual TINT Unk7F0DC1C0(); // slot 27
 
+    // A function the original linker removed: its -1.0f stays in .rodata
+    // after Unk7F0C7600's 0.5f, just before the vtable.
+    static TSTRIPPED TFLOAT StrippedNegOne();
+
     TINT m_iUnk58; // 0x58
     TFLOAT m_fUnk5C; // 0x5C
     TFLOAT m_fUnk60; // 0x60
