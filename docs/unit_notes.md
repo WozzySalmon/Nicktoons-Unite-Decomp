@@ -19208,3 +19208,15 @@ copies differ and are not merged (75-85 instructions).
   The AAIPathFinder lookup comes before the 0x158 block, the AMotorComponent
   one after; bone lookups use the AFleabotBoss TRef + `TString8(name, TNULL)`
   pattern.
+- AGhost constructor, `Unk7F0D65B0` and slot 106 (`Unk7F084650`) verified.
+  - Constructor: every scalar member goes in the initialiser list; with
+    some in the body the scheduler hoists four body stores (source order of
+    body stores made no difference).
+  - `Unk7F0D65B0`: `Unk7F1D947C` takes `GHOST_CHAR`, not the `pOwner` copy.
+  - Slot 106: the state switch lists `case 6: case 7:` before
+    `case 0x68: case 0x8C:` (that order also lets CSE reuse `this+0x10` for
+    the `Unk7F0803B8()` call). The Danny test is a nested `if` with an
+    `ANTCharEntity *pOther` local (`subi r3,r28,0x18` before the vtable
+    load). The flag flip is the new `TBitField::Toggle(0)` followed by
+    `IsSet(0)`; the old pointer helpers (`ToggleFlag`/`IsFlagSet`) merged
+    the two stores and were removed.

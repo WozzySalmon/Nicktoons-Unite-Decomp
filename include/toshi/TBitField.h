@@ -56,6 +56,16 @@ public:
             m_Values[iIndex] &= ~uiBit;
     }
 
+    // Flips one bit, written like Set and IsSet (AGhost's slot 106).
+    void Toggle(TINT a_iBitNum)
+    {
+        TUINT uiBit = 1 << (a_iBitNum % NUM_BITS);
+        if (m_Values[a_iBitNum / MIN_NUM_BITS] & uiBit)
+            m_Values[a_iBitNum / MIN_NUM_BITS] &= ~uiBit;
+        else
+            m_Values[a_iBitNum / MIN_NUM_BITS] |= uiBit;
+    }
+
     TBOOL IsBitSet(TINT a_iBitNum) const
     {
         TINT iIndex = 0;

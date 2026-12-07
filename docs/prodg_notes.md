@@ -2173,3 +2173,9 @@ a saved register just before an inline call (such as a random draw that
 can call `Isaac`) is often an inline function's parameter evaluated at
 entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
 `GetFloat() * 2.0f + 3.0f` loads it after the call.
+- **Bit toggle shape:** `if (m_Values[i / 32] & bit) m_Values[i / 32] &= ~bit; else m_Values[i / 32] |= bit;`
+  (index computed like Toshi's `TBitField::Set`) keeps two separate stores:
+  the clear path stores straight to `off(rThis)`, the set path uses
+  `stwx rV,rP,rT` where `rT` is the tested bit (known zero there) and `rP`
+  comes from `mr rP,rThis; lwzu rV,off(rP)`. A pointer-based toggle
+  (`*p & bit`) merges the stores into one; an `^=` gives no branch at all.

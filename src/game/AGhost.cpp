@@ -76,38 +76,13 @@ extern const TFLOAT lbl_801981D4 __asm__("lbl_801981D4");
 TBOOL Unk7F0777D0(TINT a_iState) __asm__("fn_7F0777D0");
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 
-// The flag word at 0x3D4 is reached through a reference (`lwzu`), and the
-// test after the toggle is materialised as a boolean.
-static inline void ToggleFlag(TUINT32 *a_pFlags, TUINT a_uiBit)
-{
-    if (*a_pFlags & a_uiBit)
-        *a_pFlags &= ~a_uiBit;
-    else
-        *a_pFlags |= a_uiBit;
-}
-
-static inline TBOOL IsFlagSet(const TUINT32 *a_pFlags, TUINT a_uiBit)
-{
-    return (*a_pFlags & a_uiBit) != 0;
-}
-
 #define GHOST_CHAR (static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this)))
 
 AGhost::AGhost(const TPString8 &a_rName)
-    : AEnemy(a_rName), m_iUnk414(1), m_iUnk428(-1), m_pUnk460(TNULL), m_fUnk468(0.0f)
+    : AEnemy(a_rName), m_pUnk400(TNULL), m_iUnk408(0), m_iUnk40C(1), m_iUnk410(1), m_iUnk414(1),
+      m_iUnk41C(-1), m_uiUnk420(0), m_fUnk424(0.0f), m_iUnk428(-1), m_iUnk434(0),
+      m_fUnk438(0.0f), m_fUnk43C(0.0f), m_iUnk440(0), m_fUnk444(0.0f), m_pUnk460(TNULL), m_fUnk468(0.0f)
 {
-    m_pUnk400 = TNULL;
-    m_iUnk408 = 0;
-    m_iUnk40C = 1;
-    m_iUnk410 = 1;
-    m_iUnk41C = -1;
-    m_uiUnk420 = 0;
-    m_fUnk424 = 0.0f;
-    m_iUnk434 = 0;
-    m_fUnk438 = 0.0f;
-    m_fUnk43C = 0.0f;
-    m_iUnk440 = 0;
-    m_fUnk444 = 0.0f;
 }
 
 AGhost::~AGhost()
@@ -150,7 +125,7 @@ void AGhost::Unk7F0D65B0()
         oModel->Unk7F05D870();
     }
     GHOST_CHAR->Unk7F07F678(1);
-    TUnk80195D40::ms_pSingleton->Unk7F1D947C(pOwner, 0.85f);
+    TUnk80195D40::ms_pSingleton->Unk7F1D947C(GHOST_CHAR, 0.85f);
     GHOST_CHAR->FindComponent<AGndMotorComponent>()->Unk19(1.0f);
 }
 
@@ -249,15 +224,15 @@ void AGhost::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         return;
 
     switch (a_iState) {
+    case 6:
+    case 7:
+        if (Unk7F0803B8() && pChar->GetUnk2B4() == 0)
+            Unk7F0D7B20(3);
+        break;
     case 0x68:
     case 0x8C:
         AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
         return;
-    case 6:
-    case 7:
-        if (pChar->Unk7F0803B8() && pChar->GetUnk2B4() == 0)
-            Unk7F0D7B20(3);
-        break;
     }
 
     switch (m_iUnk430) {
@@ -268,17 +243,21 @@ void AGhost::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         return;
     case 0: {
         TClass *pClass = &ADanny::ms_oClass;
-        if ((rObject.GetClass()->IsA(pClass)
-                && static_cast<ANTCharEntity *>(&rObject)->Unk7F0803B8())
-            || Unk7F0777D0(a_iState) == 1)
+        if (rObject.GetClass()->IsA(pClass)) {
+            ANTCharEntity *pOther = static_cast<ANTCharEntity *>(&rObject);
+            if (pOther->Unk7F0803B8()) {
+                AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
+                return;
+            }
+        }
+        if (Unk7F0777D0(a_iState) == 1)
             AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
         return;
     }
     default:
         AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
-        TUINT32 *pFlags = &m_oUnk3D4.m_Values[0];
-        ToggleFlag(pFlags, 1);
-        if (!IsFlagSet(pFlags, 1)) {
+        m_oUnk3D4.Toggle(0);
+        if (!m_oUnk3D4.IsSet(0)) {
             Unk7F0D9034();
             m_iUnk440++;
             m_fUnk444 = 2.5f;
