@@ -19253,3 +19253,17 @@ copies differ and are not merged (75-85 instructions).
   AAIBehaviour, AGhostPirate, AJellyFishHarvester, APickup2, APlayerEntity,
   AProjectileDoodleBob, APropAnemone, APropGeneratorMain, APropSeesaw and
   AWalkerShockwave got closer.
+- APropAnemone linked (Matching).
+  - `Unk03` passes the sum straight to `GetClosestNode` (a named local
+    changed the register order of the by-value copy).
+  - The (0, -1, 0, 1) table is the class static `ms_afDown`, 16-aligned:
+    a class static is written where it is defined (first in `.rodata`),
+    a file static goes to the end.
+  - The functions are in the original's order (the slot 37-39 trio right
+    after slot 11; `Unk03` and `Unk7F15A3D4` before `Unk7F07DB8C`).
+  - A `TSTRIPPED` stand-in after `Unk7F07DB8C` returns -1.0f: that constant
+    follows the function's 0.0f in the original with no user.
+  - `.bss` ends at 0x8012B128: the 8 bytes after `ms_oClass` are never
+    referenced and stay in dtk's automatic gap.
+- AGhostPirate `Unk7F0DD3C4` verified: the `TVector2(0.2f, 0.2f)` for
+  `Unk7F0BB14C` is a named local built before the call.

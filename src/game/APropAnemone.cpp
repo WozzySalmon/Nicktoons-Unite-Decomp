@@ -20,6 +20,11 @@ extern TPString8 lbl_8019709C;
 extern T2GlobalAllocator lbl_80197624;
 TDEFINE_CLASS(APropAnemone, APropTramp, 0x10000, 16);
 
+// Read as a 16-aligned TVector4. A class static is written where it is
+// defined (first in the unit's .rodata, as in the original); a file static
+// would go to the end.
+const TFLOAT APropAnemone::ms_afDown[4] __attribute__((aligned(16))) = { 0.0f, -1.0f, 0.0f, 1.0f };
+
 APropAnemone::APropAnemone()
 {
     m_pAnimation1 = TNULL;
@@ -60,6 +65,21 @@ void APropAnemone::Unk7F082B5C(TFLOAT a_fDeltaTime)
     m_pAnimD0->PlayAnimation(lbl_8019709C);
 }
 
+void APropAnemone::Unk7F084658()
+{
+    m_pFound = TNULL;
+}
+
+void APropAnemone::Unk7F08465C(TFLOAT a_fDeltaTime)
+{
+}
+
+void APropAnemone::Unk7F084660()
+{
+    APropAnemone::Unk03();
+    Unk7F15A3D4(m_iUnk1AC);
+}
+
 void APropAnemone::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (m_iUnk1AC == 1)
@@ -98,20 +118,41 @@ void APropAnemone::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     m_pAnimD0->GetModelRef()->Unk7F05CA5C();
 }
 
-void APropAnemone::Unk7F084658()
+void APropAnemone::Unk03()
 {
-    m_pFound = TNULL;
-}
-
-void APropAnemone::Unk7F08465C(TFLOAT a_fDeltaTime)
-{
-}
-
-void APropAnemone::Unk7F084660()
-{
-    APropAnemone::Unk03();
+    m_pFound = AAINetwork::GetSingleton()->GetClosestNode(GetTranslation() + *(const TVector4 *)ms_afDown, 0.2f, TNULL, 0);
     Unk7F15A3D4(m_iUnk1AC);
 }
+
+void APropAnemone::Unk7F15A3D4(TINT a_iState)
+{
+    AAINode *pFound = m_pFound;
+    if (pFound == TNULL)
+        return;
+
+    T2DynamicVector<AAILink *> *pVector = &pFound->m_oLinks;
+    T2DynamicVector<AAILink *>::Iterator oBegin = pVector->Begin();
+    T2DynamicVector<AAILink *>::Iterator oEnd = pVector->End();
+
+    while (oBegin != oEnd) {
+        AAILink *pElement = oBegin.Value();
+        if (a_iState != 1)
+            pElement->SetFlag(0x10);
+        else
+            pElement->ClearFlag(0x10);
+        ++oBegin;
+    }
+
+    AAINode *pNode = m_pFound;
+    if (m_iUnk1AC != 0)
+        pNode->SetFlag(8);
+    else
+        pNode->ClearFlag(8);
+}
+
+
+// Inline: the original emits these after the static initialiser, in this
+// order (slot 48, then slot 47, then slot 85).
 
 void APropAnemone::Unk7F07DB8C()
 {
@@ -147,46 +188,11 @@ void APropAnemone::Unk7F07DB8C()
     }
 }
 
-// A file-scope (0, -1, 0, 1): the original reads it from the first constant of
-// the unit's .rodata, before every function's own constants.
-static const TFLOAT s_afDown[4] = { 0.0f, -1.0f, 0.0f, 1.0f };
-
-void APropAnemone::Unk03()
+TFLOAT APropAnemone::UnkStrippedMinusOne()
 {
-    TVector4 oPoint = GetTranslation() + *(const TVector4 *)s_afDown;
-    m_pFound = AAINetwork::GetSingleton()->GetClosestNode(oPoint, 0.2f, TNULL, 0);
-    Unk7F15A3D4(m_iUnk1AC);
+    return -1.0f;
 }
 
-void APropAnemone::Unk7F15A3D4(TINT a_iState)
-{
-    AAINode *pFound = m_pFound;
-    if (pFound == TNULL)
-        return;
-
-    T2DynamicVector<AAILink *> *pVector = &pFound->m_oLinks;
-    T2DynamicVector<AAILink *>::Iterator oBegin = pVector->Begin();
-    T2DynamicVector<AAILink *>::Iterator oEnd = pVector->End();
-
-    while (oBegin != oEnd) {
-        AAILink *pElement = oBegin.Value();
-        if (a_iState != 1)
-            pElement->SetFlag(0x10);
-        else
-            pElement->ClearFlag(0x10);
-        ++oBegin;
-    }
-
-    AAINode *pNode = m_pFound;
-    if (m_iUnk1AC != 0)
-        pNode->SetFlag(8);
-    else
-        pNode->ClearFlag(8);
-}
-
-
-// Inline: the original emits these after the static initialiser, in this
-// order (slot 48, then slot 47, then slot 85).
 inline TBOOL APropAnemone::Unk7F08469C() { return 0; }
 inline TBOOL APropAnemone::Unk7F084694() { return 1; }
 inline TINT APropAnemone::Unk85() { return m_iUnk1AC; }

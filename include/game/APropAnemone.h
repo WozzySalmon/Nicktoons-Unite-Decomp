@@ -37,9 +37,15 @@ public:
 
     void Unk7F15A3D4(TINT a_iState);
 
+    // (0, -1, 0, 1), added to the position to find the node below (Unk03).
+    static const TFLOAT ms_afDown[4];
+
     // Stand-in for the empty string the linker left in this file's .rodata
     // after "bad_alloc"; the function that used it was stripped.
     const TCHAR *UnkStripped() TSTRIPPED;
+    // Stand-in for a stripped function after Unk7F07DB8C whose only trace is
+    // a -1.0f constant after that function's 0.0f.
+    TFLOAT UnkStrippedMinusOne() TSTRIPPED;
 
     TUnk7F022F6C *m_pAnimation1; // 0x1A0
     TUnk7F022F6C *m_pAnimation2; // 0x1A4

@@ -737,7 +737,7 @@ config.libs = [
             Object(NonMatching, "game/PPropertyWriter.cpp"),
             Object(Matching, "game/AProjectileGhostWail.cpp"),
             Object(NonMatching, "game/AProjectileFlare.cpp"),
-            Object(NonMatching, "game/APropAnemone.cpp"),
+            Object(Matching, "game/APropAnemone.cpp"),
             Object(Matching, "game/APropCrockerValve.cpp"),
             Object(NonMatching, "game/APropShrinkable.cpp"),
             Object(NonMatching, "game/AParticleEmitterQuad.cpp"),

@@ -200,7 +200,8 @@ void AGhostPirate::Unk7F0DD3C4()
             vDelta.NormaliseXZ();
             ((TUnk7F0DB188Motor *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)
                 ->Unk7F0BB154(vDelta * TUnk80195B34::ms_pSingleton->m_fUnk18, 0.5f, -15.0f);
-            ((TUnk7F0DB188Motor *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)->Unk7F0BB14C(TVector2(0.2f, 0.2f), 0.7f);
+            TVector2 vScale(0.2f, 0.2f);
+            ((TUnk7F0DB188Motor *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)->Unk7F0BB14C(vScale, 0.7f);
             TUnk7F0DB188Motor *pMotor = (TUnk7F0DB188Motor *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor;
             pMotor->m_fUnk64 = pMotor->m_vUnk30.MagnitudeXZ();
         }
