@@ -2129,3 +2129,13 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   rSum,rN`); `n > i` folds the 0 and compares `n` with an immediate
   (`cmpwi rN,0; ble`). Use the form whose compare matches (APickupUnlimitedPower
   `TUnk7F14A874::Unk7F14AA28`).
+- **Base-pointer local read early, virtual calls on `this`:** in a class
+  whose base sits at `this + 0x10`, the original sometimes computes
+  `addi rB,this,16` in the first block, then calls virtuals by loading the
+  vtable through `this` (`lwz r9,0x24(this)`) and adjusting with `rB`. That
+  comes from `ANTCharEntity *pChar = this;` used for an early member read
+  (`pChar->m_vTranslation`, `pChar->m_oComponents.GetMotor()`), with the
+  later virtual calls written on `this`. Calling them on `pChar` loads the
+  vtable through `pChar` (`lwz r9,0x14(rB)`); with no early `pChar` read the
+  `addi` lands just before the first call (APlankton and ADoomsdayTrooper
+  slot 25).
