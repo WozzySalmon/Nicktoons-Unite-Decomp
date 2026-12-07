@@ -16917,3 +16917,21 @@ original's order. Not changed:
   PPropertyValue temporary are present) and it keeps the 1.0f constant's
   address in r22. TUnk8019565C2C's 0x84..0xD8 and TUnk7F1CD46C's name buffer
   at 0x134 are now typed.
+- `game/Unk7F1CAEC0.cpp` follow-up: the hoisted constant addresses in
+  `TUnk7F1CD46C::Unk01` (1.0f in r22) and the upgrade element's two `Unk12`
+  (0.0f in r16) come from source that names the constant before any real
+  use of it: the colours are built by an inline
+  `UnkColour(r, g, b, 1.0f)` (the `1.0f * 255.0f` alpha folds to `| 0xFF`
+  but its 1.0f is already in the constant pool, and its address is kept for
+  the later 1.0f uses), and the text rows start with `TFLOAT fWidth = 0.0f;`
+  (a dead store). TUnk7F1CD46C::Unk01 is now 4 off (f12/f13 in two transform
+  moves), the two `Unk12` 5 off. `TUnk7F1CBB30::Unk01` (the options screen:
+  vibration and music-mode toggles, the two volume sliders, leave) is
+  written, 15 off: the second slider record's colour defaults are stored
+  through the r1+8 base in the original (through r1 in ours). The slider
+  record is `TUnk7F213EE8Record` (TUnk7F20EFA4.h): built by a full
+  mem-initialiser list with `TColor` colours (that gives the original's
+  r1-relative stores for the first record); the duplicate slider class
+  `TUnk7F20F76C` is gone (TUnk7F213EE8 is the real one, with `Init`
+  fn_7F214204), and `Unk7F20F76C` takes the record (symbol renamed).
+  TUnk8019565C34 (0x0..0x50) and TUnk8019565C2C's 0x0..0x10 are typed.

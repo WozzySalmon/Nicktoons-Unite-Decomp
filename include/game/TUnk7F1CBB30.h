@@ -43,8 +43,8 @@ public:
     void Unk7F1CD3A8();
 
     TUnk7F1CBB30 *m_pSelf;    // 0x120
-    TUnk7F20F76C *m_pUnk124;  // 0x124
-    TUnk7F20F76C *m_pUnk128;  // 0x128
+    TUnk7F213EE8 *m_pUnk124;  // 0x124: the "InGame" sounds' volume
+    TUnk7F213EE8 *m_pUnk128;  // 0x128: the music's volume
     TUnk7F2107E0 *m_pUnk12C;  // 0x12C
     TUnk7F2107E0 *m_pUnk130;  // 0x130
     TFLOAT m_fUnk134;         // 0x134

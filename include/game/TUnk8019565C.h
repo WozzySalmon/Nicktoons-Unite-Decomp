@@ -87,19 +87,30 @@ public:
 // (TUnk7F00B270::Unk01), red, green and blue from 0 to 1.
 // The huddata block at TUnk8019565C+0x34 (the main menu's toggle screen
 // reads it).
+// The in-game options screen (TUnk7F1CBB30::Unk01) reads all of it: five
+// colours (red, green and blue, 0 to 1) and the entries' layout.
 class TUnk8019565C34 {
 public:
-    TFLOAT m_afColour[3]; // 0x0
-    TUINT8 m_aUnkC[0x40 - 0xC];
+    TFLOAT m_afColour[3]; // 0x0: the entries'
+    TFLOAT m_afUnk0C[3];  // 0xC: the sliders' five colours
+    TFLOAT m_afUnk18[3];  // 0x18
+    TFLOAT m_afUnk24[3];  // 0x24
+    TFLOAT m_afUnk30[3];  // 0x30
+    TFLOAT m_fUnk3C;      // 0x3C
     TFLOAT m_fUnk40;      // 0x40
     TFLOAT m_fUnk44;      // 0x44
     TFLOAT m_fUnk48;      // 0x48
     TFLOAT m_fUnk4C;      // 0x4C
+    TFLOAT m_fUnk50;      // 0x50
 };
 
 class TUnk8019565C2C {
 public:
-    TUINT8 m_aUnk00[0x14];
+    TFLOAT m_fUnk00;     // 0x0: the in-game options screen's sliders
+    TFLOAT m_fUnk04;     // 0x4
+    TFLOAT m_fUnk08;     // 0x8
+    TFLOAT m_fUnk0C;     // 0xC
+    TFLOAT m_fUnk10;     // 0x10
     TFLOAT m_fUnk14;     // 0x14: the concept-art caption's offsets
     TFLOAT m_fUnk18;     // 0x18
     TFLOAT m_fUnk1C;     // 0x1C: the concept-art caption's

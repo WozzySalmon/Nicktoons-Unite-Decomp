@@ -2315,9 +2315,9 @@ class TUnk7F211DF8 *TUnk7F20EFA4::Unk7F20F8C4(const TUnk7F1D7E78 *a_pRecord, voi
     return pEntry;
 }
 
-TUnk7F20F76C *TUnk7F20EFA4::Unk7F20F76C(const void *a_pRecord, void (*a_pCallback)(void *), void *a_pData)
+TUnk7F213EE8 *TUnk7F20EFA4::Unk7F20F76C(const TUnk7F213EE8Record *a_pRecord, void (*a_pCallback)(void *), void *a_pData)
 {
-    TUnk7F20F76C *pEntry = new TUnk7F20F76C();
+    TUnk7F213EE8 *pEntry = new TUnk7F213EE8();
     pEntry->Init(a_pRecord);
     m_pSlots[m_iCount].m_pCallback = a_pCallback;
     m_pSlots[m_iCount].m_pData = a_pData;

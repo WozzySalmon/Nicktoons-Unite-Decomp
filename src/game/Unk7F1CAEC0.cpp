@@ -274,6 +274,123 @@ TUnk7F1CBB30::~TUnk7F1CBB30()
 {
 }
 
+// The colour (red, green, blue and alpha, 0 to 1) as 0xRRGGBBAA.
+inline TUINT32 UnkColour(TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB, TFLOAT a_fA)
+{
+    return (TINT)(a_fR * 255.0f) << 24 | (TINT)(a_fG * 255.0f) << 16 | (TINT)(a_fB * 255.0f) << 8 |
+           (TINT)(a_fA * 255.0f);
+}
+
+void TUnk7F1CBB30::Unk01()
+{
+    TUnk8019565C34 *pLook = TUnk8019565C::ms_pSingleton->m_pUnk34;
+    TUINT32 uiColour30 = UnkColour(pLook->m_afUnk30[0], pLook->m_afUnk30[1], pLook->m_afUnk30[2], 1.0f);
+    TUINT32 uiColour0C = UnkColour(pLook->m_afUnk0C[0], pLook->m_afUnk0C[1], pLook->m_afUnk0C[2], 1.0f);
+    TUINT32 uiColour18 = UnkColour(pLook->m_afUnk18[0], pLook->m_afUnk18[1], pLook->m_afUnk18[2], 1.0f);
+    TUINT32 uiColour24 = UnkColour(pLook->m_afUnk24[0], pLook->m_afUnk24[1], pLook->m_afUnk24[2], 1.0f);
+    TUINT32 uiColour = UnkColour(pLook->m_afColour[0], pLook->m_afColour[1], pLook->m_afColour[2], 1.0f);
+
+    m_pMenu->Unk7F2102EC(T2Locale::ms_pSingleton->GetString(0x163));
+
+    if (m_iUnk144 == 1) {
+        TUnk7F20F818 oEntry;
+        oEntry.m_pFont = TUnk801956C0::ms_pUnk801956C4;
+        oEntry.m_pMaterial = Unk7F2AECAC("HighlightBarMenu");
+        oEntry.m_uiColour = uiColour;
+        oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(0x3BA);
+        oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(0x16F);
+        oEntry.m_wszOff = T2Locale::ms_pSingleton->GetString(0x170);
+        oEntry.m_fUnk20 = pLook->m_fUnk3C;
+        oEntry.m_fUnk24 = pLook->m_fUnk50;
+        oEntry.m_fUnk28 = pLook->m_fUnk4C;
+        oEntry.m_fUnk18 = pLook->m_fUnk44;
+        oEntry.m_fUnk1C = pLook->m_fUnk48;
+        m_pUnk130 = m_pMenu->Unk7F20F818(oEntry, TNULL, &m_pSelf);
+    }
+
+    {
+        TUnk7F20F818 oEntry;
+        oEntry.m_pFont = TUnk801956C0::ms_pUnk801956C4;
+        oEntry.m_pMaterial = Unk7F2AECAC("HighlightBarMenu");
+        oEntry.m_uiColour = uiColour;
+        oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(0x16C);
+        oEntry.m_wszOn = T2Locale::ms_pSingleton->GetString(0x16E);
+        oEntry.m_wszOff = T2Locale::ms_pSingleton->GetString(0x16D);
+        oEntry.m_fUnk20 = pLook->m_fUnk3C;
+        oEntry.m_fUnk24 = pLook->m_fUnk40;
+        oEntry.m_fUnk28 = pLook->m_fUnk4C;
+        oEntry.m_fUnk18 = pLook->m_fUnk44;
+        oEntry.m_fUnk1C = pLook->m_fUnk48;
+        m_pUnk12C = m_pMenu->Unk7F20F818(oEntry, TNULL, &m_pSelf);
+
+        TUnk7F213EE8Record oRecord;
+        oRecord.m_pSection00 = Unk7F2AECAC("HighlightBarMenu");
+        oRecord.m_pSection04 = Unk7F2AECAC("scroll3");
+        oRecord.m_pSection08 = Unk7F2AECAC("scroll1");
+        oRecord.m_pSection0C = Unk7F2AECAC("scroll0");
+        oRecord.m_pSection10 = Unk7F2AECAC("scroll2");
+        oRecord.m_fUnk14 = pLook->m_fUnk4C;
+        oRecord.m_oUnk18 = uiColour0C;
+        oRecord.m_oUnk1C = uiColour18;
+        oRecord.m_oUnk20 = uiColour24;
+        oRecord.m_oUnk24 = uiColour30;
+        oRecord.m_oUnk28 = uiColour;
+        oRecord.m_fUnk2C = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk00;
+        oRecord.m_fUnk30 = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk0C;
+        oRecord.m_fUnk34 = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk10;
+        oRecord.m_fUnk38 = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk08;
+        oRecord.m_wszLabel = T2Locale::ms_pSingleton->GetString(0x164);
+        oRecord.m_pFont = TUnk801956C0::ms_pUnk801956C4;
+        oRecord.m_fUnk44 = pLook->m_fUnk44;
+        oRecord.m_fScale = pLook->m_fUnk48;
+        m_pUnk124 = m_pMenu->Unk7F20F76C(&oRecord, TNULL, &m_pSelf);
+    }
+
+    {
+        TUnk7F213EE8Record oRecord;
+        oRecord.m_pSection00 = Unk7F2AECAC("HighlightBarMenu");
+        oRecord.m_pSection04 = Unk7F2AECAC("scroll3");
+        oRecord.m_pSection08 = Unk7F2AECAC("scroll1");
+        oRecord.m_pSection0C = Unk7F2AECAC("scroll0");
+        oRecord.m_pSection10 = Unk7F2AECAC("scroll2");
+        oRecord.m_fUnk14 = pLook->m_fUnk4C;
+        oRecord.m_oUnk18 = uiColour0C;
+        oRecord.m_oUnk1C = uiColour18;
+        oRecord.m_oUnk20 = uiColour24;
+        oRecord.m_oUnk24 = uiColour30;
+        oRecord.m_oUnk28 = uiColour;
+        oRecord.m_fUnk2C = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk04;
+        oRecord.m_fUnk30 = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk0C;
+        oRecord.m_fUnk34 = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk10;
+        oRecord.m_fUnk38 = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk08;
+        oRecord.m_wszLabel = T2Locale::ms_pSingleton->GetString(0x165);
+        oRecord.m_pFont = TUnk801956C0::ms_pUnk801956C4;
+        oRecord.m_fUnk44 = pLook->m_fUnk44;
+        oRecord.m_fScale = pLook->m_fUnk48;
+        m_pUnk128 = m_pMenu->Unk7F20F76C(&oRecord, TNULL, &m_pSelf);
+    }
+
+    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x167), (void (*)(void *))Unk7F1CCFDC, &m_pSelf,
+                         TNULL, -1.0f, -1.0f)
+        ->SetAttachment(3, 3);
+
+    m_pUnk124->Unk7F214EC4(
+        ASoundManager::ms_pSingleton->Unk7F03D688(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")));
+    m_pUnk128->Unk7F214EC4(
+        ASoundManager::ms_pSingleton->Unk7F03D688(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music")));
+    m_fUnk13C = m_pUnk124->m_fValue;
+    m_fUnk138 = m_pUnk128->m_fValue;
+
+    Unk7F1CD0C8();
+    if (m_iUnk144 == 1)
+        Unk7F1CD3A8();
+    m_pMenu->Unk7F20F970(-1, 0.0f, 0.0f, -1.0f, 50.0f);
+    m_iUnk148 = m_pUnk12C->m_iValue;
+    if (m_iUnk144 == 1)
+        m_iUnk14C = m_pUnk130->m_iValue;
+    TUnk7F1CAEC0::Unk01();
+}
+
 void TUnk7F1CBB30::Unk02()
 {
 }
@@ -340,7 +457,7 @@ TBOOL TUnk7F1CBB30::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
 
 void TUnk7F1CBB30::Unk7F1CD004()
 {
-    TUnk7F20F76C *pSelected = (TUnk7F20F76C *)m_pMenu->m_pUnkC->m_pUnkB8;
+    TUnk7F213EE8 *pSelected = (TUnk7F213EE8 *)m_pMenu->m_pUnkC->m_pUnkB8;
     if (pSelected == m_pUnk124) {
         ASoundManager::ms_pSingleton->Unk7F03CCBC(7, pSelected->m_fValue, 0, 0.0f, -1, -2, -1);
     }
@@ -463,9 +580,8 @@ TUnk7F1CD46C::~TUnk7F1CD46C()
     }
 }
 
-// 49 instructions differ in shape: the original's frame is 8 bytes smaller
-// (ours gets an unused slot when both the switch and the PPropertyValue
-// temporary are there) and it keeps the 1.0f constant's address in r22.
+// Two float registers differ (f13 for the original's f12, in the two
+// transform moves).
 void TUnk7F1CD46C::Unk01()
 {
     TUnk8019565C2C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk2C;
@@ -493,8 +609,7 @@ void TUnk7F1CD46C::Unk01()
     }
     Unk7F0124B0(m_wszUnk134, 0x40, 0x15E, PPropertyValue((TWCHAR *)wszName, 0));
 
-    TUINT32 uiColour = (TINT)(pColours->m_afUnkCC[0] * 255.0f) << 24 | (TINT)(pColours->m_afUnkCC[1] * 255.0f) << 16 |
-                       (TINT)(pColours->m_afUnkCC[2] * 255.0f) << 8 | 0xFF;
+    TUINT32 uiColour = UnkColour(pColours->m_afUnkCC[0], pColours->m_afUnkCC[1], pColours->m_afUnkCC[2], 1.0f);
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
     if (m_iUnk130 == 0) {
         Unk7F1CB8A8(4);
@@ -543,8 +658,7 @@ void TUnk7F1CD46C::Unk01()
     TUnk801956C0 *pTextFont = TUnk801956C0::ms_pUnk801956CC;
     m_pUnk128 = new TUnk7F20E4B0();
     m_pUnk128->Unk7F20E544((TINT)pTextFont, wszText, pTextFont->GetWidth(wszText, 1.0f));
-    m_pUnk128->Unk11((TINT)(pColours->m_afUnk84[0] * 255.0f) << 24 | (TINT)(pColours->m_afUnk84[1] * 255.0f) << 16 |
-                     (TINT)(pColours->m_afUnk84[2] * 255.0f) << 8 | 0xFF);
+    m_pUnk128->Unk11(UnkColour(pColours->m_afUnk84[0], pColours->m_afUnk84[1], pColours->m_afUnk84[2], 1.0f));
     m_pUnk128->m_fUnk80 = pColours->m_fUnkAC;
     m_pUnk128->m_fUnk84 = pColours->m_fUnkB0;
     m_pUnk128->m_fUnk74 = 1.0f;
@@ -1277,10 +1391,9 @@ void TUnk7F1CF054::Unk7F1CFF98(TFLOAT a_fAlpha)
 }
 
 // The rows of upgrade texts in the frame (the two variants have the same
-// code, each with its own table). 50 instructions differ: the original
-// hoists the address of the 0.0f constant out of the loop into r16 (one
-// more saved register), which changes the register numbers and the
-// constants' order.
+// code, each with its own table). fWidth's dead 0.0f start value puts 0.0f
+// first in the constants and keeps its address in r16 for the loop's
+// 0.0f. 5 instructions differ: two li's swap and one add's operands.
 void TUnk7F1D06E4::Unk12()
 {
     static const TINT s_aiTexts[4] = { 0x14D, 0x150, 0x14E, 0x14F };
@@ -1289,12 +1402,13 @@ void TUnk7F1D06E4::Unk12()
     m_ppUnk54 = new TUnk7F2AE940 *[4];
     m_ppUnk58 = new TUnkGUIElement *[4];
     TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C8;
+    TFLOAT fWidth = 0.0f;
+    TFLOAT fY = 2.0f;
     TFLOAT fHeight = 4.0f;
     TFLOAT fStep = 44.0f;
-    TFLOAT fY = 2.0f;
     for (TINT i = 0; i < m_iUnk5C; i++) {
         const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(s_aiTexts[i]);
-        TFLOAT fWidth = pFont->GetWidth(wszText, 0.7f);
+        fWidth = pFont->GetWidth(wszText, 0.7f);
         m_ppUnk58[i] = new TUnkGUIElement();
         m_ppUnk58[i]->m_iUnk30 = m_ppUnk58[i]->m_iUnk2C = 1;
         m_ppUnk58[i]->Unk7F2AC944(0.0f, fY, 0.0f);
@@ -1313,9 +1427,9 @@ void TUnk7F1D06E4::Unk12()
     }
     TFLOAT fFrameWidth, fFrameHeight;
     m_pUnk50->Unk7F21AF44(fFrameWidth, fFrameHeight);
-    TFLOAT fWidth, fOldHeight;
-    m_pUnk50->GetDimensions(fWidth, fOldHeight);
-    m_pUnk50->SetDimensions(fWidth, fHeight + 2.0f + (fFrameHeight + fFrameHeight));
+    TFLOAT fMenuWidth, fOldHeight;
+    m_pUnk50->GetDimensions(fMenuWidth, fOldHeight);
+    m_pUnk50->SetDimensions(fMenuWidth, fHeight + 2.0f + (fFrameHeight + fFrameHeight));
     TUnk7F1CF054::Unk12();
 }
 
@@ -1343,12 +1457,13 @@ void TUnk7F1D0704::Unk12()
     m_ppUnk54 = new TUnk7F2AE940 *[4];
     m_ppUnk58 = new TUnkGUIElement *[4];
     TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C8;
+    TFLOAT fWidth = 0.0f;
+    TFLOAT fY = 2.0f;
     TFLOAT fHeight = 4.0f;
     TFLOAT fStep = 44.0f;
-    TFLOAT fY = 2.0f;
     for (TINT i = 0; i < m_iUnk5C; i++) {
         const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(s_aiTexts[i]);
-        TFLOAT fWidth = pFont->GetWidth(wszText, 0.7f);
+        fWidth = pFont->GetWidth(wszText, 0.7f);
         m_ppUnk58[i] = new TUnkGUIElement();
         m_ppUnk58[i]->m_iUnk30 = m_ppUnk58[i]->m_iUnk2C = 1;
         m_ppUnk58[i]->Unk7F2AC944(0.0f, fY, 0.0f);
@@ -1367,9 +1482,9 @@ void TUnk7F1D0704::Unk12()
     }
     TFLOAT fFrameWidth, fFrameHeight;
     m_pUnk50->Unk7F21AF44(fFrameWidth, fFrameHeight);
-    TFLOAT fWidth, fOldHeight;
-    m_pUnk50->GetDimensions(fWidth, fOldHeight);
-    m_pUnk50->SetDimensions(fWidth, fHeight + 2.0f + (fFrameHeight + fFrameHeight));
+    TFLOAT fMenuWidth, fOldHeight;
+    m_pUnk50->GetDimensions(fMenuWidth, fOldHeight);
+    m_pUnk50->SetDimensions(fMenuWidth, fHeight + 2.0f + (fFrameHeight + fFrameHeight));
     TUnk7F1CF054::Unk12();
 }
 

@@ -42,8 +42,9 @@ public:
 };
 
 // The slider entry (0x138 bytes, vtable lbl_800A48F8, destructor
-// fn_7F213EE8, constructor fn_7F213E64; TUnk7F20F76C in TUnk7F20EFA4.h is the
-// same object): a label, a knob on a track, and the value as a percentage.
+// fn_7F213EE8, constructor fn_7F213E64; TUnk7F20EFA4::Unk7F20F76C makes one):
+// a label, a knob on a track, and the value as a percentage.
+struct TUnk7F213EE8Record;
 class TUnk7F213EE8 : public TUnk7F211480 {
 public:
     TUnk7F213EE8();
@@ -58,6 +59,8 @@ public:
     virtual TFLOAT Unk17();
     virtual TFLOAT Unk18();
 
+    // Sets the entry up from a record.
+    void Init(const TUnk7F213EE8Record *a_pRecord) __asm__("fn_7F214204");
     // Moves the value one step down (0) or up (1).
     void Unk7F214DA4(TINT a_iDirection);
     // Puts the knob where a_fValue (0 to 1) is.
