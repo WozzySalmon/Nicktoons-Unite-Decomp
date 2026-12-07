@@ -4,6 +4,7 @@
 #include <new>
 #include "toshi/TMemory.h"
 #include "toshi/TUtil.h"
+#include "toshi/TColor.h"
 #include "game/ALoadingScreenState.h"
 #include "game/TUnk7F202744.h"
 #include "game/TUnk7F2029D8.h"
@@ -3307,3 +3308,8 @@ void TUnk7F214FF0::Unk13(TFLOAT a_fUnk)
     TUnk7F038B90::Unk13(a_fUnk);
     m_pFrame->Unk13(a_fUnk);
 }
+
+// Two colours the menu slider (fn_7F215B94) copies; TColor has a
+// constructor, so the unit's static initialiser sets them.
+TColor lbl_80197508 __asm__("lbl_80197508") = 0x00FF00FF;
+TColor lbl_8019750C __asm__("lbl_8019750C") = 0x7F;

@@ -16739,3 +16739,11 @@ original's order. Not changed:
   pools' vtables and their 33 virtual methods (`T2DynamicObjectPool<
   ASoundCommand/ASoundStream/ASoundVoicePart>`, `T2ObjectPool<
   TSoundIndexList::Node, 691>`), which all match: 274 -> 307 verified.
+- `game/Unk7F202744.cpp`: the static initialiser (`fn_7F2180B8`, now the
+  local `__static_initialization_and_destruction_0`, and `fn_7F218610`, the
+  local `_GLOBAL_.I.__12TUnk7F202744ff`) sets two `.sbss` words,
+  `lbl_80197508` = 0x00FF00FF and `lbl_8019750C` = 0x7F, which the message
+  box's `fn_7F215C34` copies to its 0x2EC and 0x68. They are `TColor`
+  globals (a constructor, so set at start-up). The message box itself
+  (`fn_7F215A70`, an `AHudElement` subclass, vtable `lbl_800A4BD0`) holds
+  a nine-part layout object at 0x30 built by `fn_7F218198`; not written.
