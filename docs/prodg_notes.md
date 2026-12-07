@@ -528,11 +528,22 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   - 0x10); p->Virtual();` gives `subi r3,r3,0x10; lwz r9,0x24(r3)`; the same
   cast inline in the call loads the vtable from `q` first (`lwz r9,0x14(r3);
   addi r3,r3,-16`).
-- **Unsolved: the high half of a float constant hoisted before a call**
-  (`lis rN,K@ha` into a saved register before a virtual call, `lfs f0,K@l(rN)`
-  after it, the constant compared with the call's result). Seen in ADanny
-  (three functions) and a HUD constructor. A local float or an inline helper
-  taking the constant gets a saved FPR and loads the whole constant early.
+- **The high half of a float constant hoisted into a saved register**
+  (`lis rN,K@ha` early, often before a call, and `lfs fX,K@l(rN)` at each
+  later use; the constant also comes first in the function's `.rodata`).
+  Seen in ADanny (three functions) and a HUD constructor, unsolved there.
+  Solved in Nicktoons Unite!'s pause menu: the source names the constant
+  once before any real use, and the later uses share that address
+  (global CSE). Two forms matched:
+  - a dead store: `TFLOAT fWidth = 0.0f;` before a loop that sets
+    `fWidth` each time round, with `0.0f` also used inside the loop (the
+    loop's `0.0f` then loads through the saved `r16`);
+  - an inline helper whose constant argument folds away:
+    `UnkColour(r, g, b, 1.0f)` returning `... | (TINT)(a * 255.0f)` gives
+    `ori rX, rY, 0xff`, yet 1.0f is already in the pool and its address
+    is kept for the later `1.0f` stores. The same colour written with
+    `| 0xFF` puts 255.0f first and loads 1.0f fresh each time.
+  A local float holding the constant does not do it (it gets a saved FPR).
 - **Int-to-float conversions through a getter:** when only an int-to-float
   conversion's registers and order differ (`lis rN, 0x4330`, the `lfd` of
   the 2^52 constant, the loads around them), the original likely converted
