@@ -17,3 +17,4 @@
 0x7F0D5FE8	Unk7F1C0EC0__18AJellyFishSchedulei	it is slot 17 (Unk7F1C0358) in _vt.18AJellyFishSchedule; slot 16 is 0x7F0D5D28
 0x7F1AA190	Unk7F08467C__7AFxGlowP14ANTWorldEntityPv	it is slot 34 (Unk7F0828CC, the properties callback) in _vt.7AFxGlow; slot 43 is 0x7F1AA324
 0x7F1FE8A4	Unk7F1FE8A4__12TUnk7F1FE5D0RC8TVector4PC14TPooledString8iiT2T2iPC8TVector4f	its callers pass (TVector4&, TPString8&, TPString8&, TString8&, TString8&, int, TVector4&, float): it reads no stack argument and stores the TPString8 addresses
+0x7F053E80	__12TUnk7F053E80RC8TVector4fRUcN23	not a constructor: it returns nothing and only blends three colour bytes

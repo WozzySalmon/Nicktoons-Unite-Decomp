@@ -51,10 +51,19 @@ void TUnk7F053E80::Unk7F053E48(TINT a_iUnk18, TFLOAT a_fUnk10, const TVector4 &a
     m_iUnk18 = a_iUnk18;
 }
 
-TUnk7F053E80::TUnk7F053E80(const TVector4 &a_rVec, TFLOAT a_fUnk, TUINT8 &a_ruc0,
-                               TUINT8 &a_ruc1, TUINT8 &a_ruc2)
+void TUnk7F053E80::Unk7F053E80(const TVector4 &a_rPos, TFLOAT a_fDistance, TUINT8 &a_ruRed, TUINT8 &a_ruGreen,
+                               TUINT8 &a_ruBlue)
 {
-    // Not decompiled yet: the original is 0x1D4 bytes.
+    TFLOAT fNear = m_fUnk10 * 0.5f;
+    TFLOAT fBlend = 1.0f;
+    if (!(a_fDistance <= fNear)) {
+        TFLOAT fRange = m_fUnk10 - fNear;
+        fBlend = (m_fUnk10 - a_fDistance) / fRange;
+    }
+    TFLOAT fInvBlend = 1.0f - fBlend;
+    a_ruRed = (TINT)(m_aUnk14[0] * fBlend) + (TINT)(fInvBlend * lbl_80195864->m_aucSource0[0]);
+    a_ruGreen = (TINT)(m_aUnk14[1] * fBlend) + (TINT)(fInvBlend * lbl_80195864->m_aucSource0[1]);
+    a_ruBlue = (TINT)(m_aUnk14[2] * fBlend) + (TINT)(fInvBlend * lbl_80195864->m_aucSource0[2]);
 }
 
 void TUnk7F053E80::Unk7F054054(const TVector4 &a_rVec, TFLOAT a_fUnk, TUINT8 &a_ruc0,

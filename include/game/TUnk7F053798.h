@@ -14,7 +14,12 @@ public:
     TUnk7F053E80() {}
     void Unk7F053E48(TINT a_iUnk18, TFLOAT a_fUnk10, const TVector4 &a_rVec,
                      TUINT8 a_ucUnk14, TUINT8 a_ucUnk15, TUINT8 a_ucUnk16);
-    TUnk7F053E80(const TVector4 &a_rVec, TFLOAT a_fUnk, TUINT8 &a_ruc0, TUINT8 &a_ruc1, TUINT8 &a_ruc2);
+    // Blends the record's colour (0x14) with the global colour at
+    // lbl_80195864 + 0x1C by the distance a_fDistance: all the record's
+    // colour up to half its range (0x10), fading to the global colour at
+    // the full range. a_rPos isn't used.
+    void Unk7F053E80(const TVector4 &a_rPos, TFLOAT a_fDistance, TUINT8 &a_ruRed, TUINT8 &a_ruGreen,
+                     TUINT8 &a_ruBlue);
     void Unk7F054054(const TVector4 &a_rVec, TFLOAT a_fUnk, TUINT8 &a_ruc0, TUINT8 &a_ruc1,
                      TUINT8 &a_ruc2, TVector4 &a_rOut);
 
