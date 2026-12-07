@@ -19028,3 +19028,10 @@ copies differ and are not merged (75-85 instructions).
   TUnk80195D40 scale is 0.85 and the TUnk7F1E5D34 offset -0.4 (the draft
   had -0.4 and -0.6), m_iBone404 and m_fUnk410 are not initialised, and
   m_pUnk3B8 is cleared at the end.
+- ASyndicateGrunt Unk7F0C9760 and slot 138 (verified): the bone matrix comes
+  from the file-static `GetModelRef(ANTWorldEntityAnimated *)` helper called
+  with `this` (as ACalamitous, ACrocker, AMiniFleabot and APlankton have),
+  with `pChar` declared after it; Unk7F0C9760 passes
+  `oMatrix.GetTranslation()` directly (a `const TVector4 &` local changes
+  the register order); the bomb's bone goes through the projectile view's
+  inline `TUnk7F16D7CC::SetBone` (0x50 = 1, then 0x54).

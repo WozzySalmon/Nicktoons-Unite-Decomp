@@ -421,6 +421,13 @@ void ASyndicateGrunt::Unk7F07C86C(TFLOAT a_fDeltaTime)
     }
 }
 
+// The model of the entity's animation object (an inline the original's
+// units share; it takes the entity as ANTWorldEntityAnimated).
+static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity)
+{
+    return a_pEntity->m_pAnimD0->GetModelRef();
+}
+
 void ASyndicateGrunt::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
     const TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
@@ -433,11 +440,11 @@ void ASyndicateGrunt::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_p
         m_iUnk408 = 0;
     } else if (pFrame->m_strName == s_strGruntBombSG.m_oString) {
         // Throws a bomb from the hand bone, forward and up.
-        ANTCharEntity *pChar = this;
         TVector4 vStart;
         TVector4 vVelocity;
         TMatrix44 oBone;
-        pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iBone404, oBone);
+        GetModelRef(this)->Unk7F05C25C(m_iBone404, oBone);
+        ANTCharEntity *pChar = this;
         vStart = oBone.GetTranslation();
         vVelocity = pChar->Unk7F084050();
         vVelocity.y = -2.0f;
@@ -447,8 +454,7 @@ void ASyndicateGrunt::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_p
         if (m_pUnk420 != TNULL) {
             m_fUnk41C = 0.0f;
             m_pUnk420->m_pUnk40 = pChar;
-            m_pUnk420->m_iUnk54 = m_iBone404;
-            m_pUnk420->m_iUnk50 = 1;
+            m_pUnk420->SetBone(m_iBone404);
         }
     } else if (pFrame->m_strName == s_strBombReleaseSG.m_oString) {
         if (m_pUnk420 != TNULL) {
@@ -460,10 +466,10 @@ void ASyndicateGrunt::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_p
             m_pUnk420 = TNULL;
         }
     } else if (pFrame->m_strName == s_strGruntShockSG.m_oString) {
-        ANTCharEntity *pChar = this;
         TVector4 vPosition;
         TMatrix44 oBone;
-        pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iBone404, oBone);
+        GetModelRef(this)->Unk7F05C25C(m_iBone404, oBone);
+        ANTCharEntity *pChar = this;
         vPosition = oBone.GetTranslation();
         TINT iId = 0x3D;
         if (pChar->m_iUnk2B4 != 0)
@@ -534,14 +540,13 @@ void ASyndicateGrunt::Unk7F0C9760()
     }
     // The shock: a short sweep down from the hand bone.
     TMatrix44 oMatrix;
-    m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iBone404, oMatrix);
+    GetModelRef(this)->Unk7F05C25C(m_iBone404, oMatrix);
     ANTCharEntity *pChar = this;
-    const TVector4 &rStart = oMatrix.GetTranslation();
     TVector4 vNormal;
     TINT iOut;
     TFLOAT fDelta = 0.05f;
     TUnk7F068444 *pHit = (TUnk7F068444 *)TUnk801958E8::ms_pSingleton->Unk7F063110(
-        rStart, lbl_80127F20, TVector4::VEC_NEGY, &fDelta, &vNormal, 0.0f, &iOut, pChar->m_pUnk20, TNULL, 0,
+        oMatrix.GetTranslation(), lbl_80127F20, TVector4::VEC_NEGY, &fDelta, &vNormal, 0.0f, &iOut, pChar->m_pUnk20, TNULL, 0,
         -0x93, 0x27);
     if (pHit == TNULL || (TUINT)(pHit->m_iUnk3C - 1) > 1)
         return;
@@ -550,7 +555,7 @@ void ASyndicateGrunt::Unk7F0C9760()
     if ((pChar->m_iUnk2B4 == 0 && FindComponent<AAIBehaviour>()->Unk7F1B833C(&rTarget) != 0) ||
         (pChar->m_iUnk2B4 == 1 &&
          reinterpret_cast<ANTWorldEntity *>(pChar->m_pUnk2B8)->FindComponent<AAIBehaviour>()->Unk7F1B833C(&rTarget) != 0)) {
-        TVector4 vHit = rStart;
+        TVector4 vHit = oMatrix.GetTranslation();
         if (pChar->m_iUnk2B4 == 1)
             rTarget.Unk7F084650(static_cast<TObject *>(this), 0x2D, &vHit);
         else

@@ -17,6 +17,10 @@ class AProjectile;
 // The object fn_7F16D5C4 allocates (fn_7F16D7CC) and fills in.
 class TUnk7F16D7CC {
 public:
+    // Attaches the projectile to the thrower's bone (as
+    // AProjectileFleabotBossBomb::SetBone).
+    void SetBone(TINT a_iBone) { m_iUnk50 = 1; m_iUnk54 = a_iBone; }
+
     TUINT8 m_aUnk00[0x8];  // 0x0..0x7
     AProjectile *m_pUnk08; // 0x8: the projectile whose Unk06 the owner calls
     TUINT8 m_aUnk0C[0x14]; // 0xC..0x1F
