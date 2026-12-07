@@ -18,6 +18,8 @@ public:
     void Unk7F1DFD80(TINT a_iMode) __asm__("Unk7F1DFD80__12TUnk7F1DF694i");
     // AGiantClam passes the target and a grab/release flag.
     void Unk7F1DFDFC(ANTWorldEntity *a_pTarget, TINT a_iUnk) __asm__("Unk7F1DFDFC__12TUnk7F1DF694ii");
+    // TUnk7F1DF694::Unk7F1DF8B0 (its per-frame update).
+    void Unk7F1DF8B0() __asm__("fn_7F1DF8B0");
 
     TUINT8 m_aUnk00[0x24];
     TINT m_iMode; // 0x24
@@ -32,6 +34,11 @@ struct TUnk80195D14Slots {
     TUINT8 m_aUnk84[0xC];   // 0x84..0x8F
 };
 
+struct TUnk80195D14Device {
+    TINT m_iUnk0; // Unk7F027DA8
+    TINT m_iUnk4; // Unk7F027DA0Dev
+};
+
 class TUnk80195D14 {
 public:
     TBOOL Unk7F1C5B08(TInputDevice *a_pDevice) __asm__("fn_7F1C5B08");
@@ -42,7 +49,9 @@ public:
     TBOOL Unk7F1C6D38();
     TBOOL Unk7F1C6E40();
     // The per-frame update (Unk7F06ADE0 calls it).
-    void Unk7F1C63F8(TFLOAT a_fDeltaTime) __asm__("fn_7F1C63F8");
+    void Unk7F1C63F8(TFLOAT a_fDeltaTime);
+    // True when any player's Unk7F080388 is true (no null check).
+    TBOOL Unk7F1C64D0();
     TBOOL Unk7F1C653C(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     void Unk7F1C7568();
     // Called with a controller when a device changes (game/AControllerRemovedState.cpp).
@@ -62,7 +71,7 @@ public:
     // Returns the index of the controller in m_aiControllers (5 if absent).
     TINT Unk7F1C69C4(void *a_pController);
     // Sets the controller of slot a_iIndex (and its two input words from the device).
-    void Unk7F1C6060(TINT a_iIndex, TInputDevice *a_pDevice) __asm__("fn_7F1C6060");
+    void Unk7F1C6060(TINT a_iIndex, TInputDevice *a_pDevice);
     void Unk7F1C6110(TINT a_iPlayer, TINT a_iValue) __asm__("fn_7F1C6110");
     // The average of the players' positions, in a_rOut.
     static TVector4 &Unk7F1C7134(TVector4 &a_rOut, TUnk80195D14 *a_pPlayers);
@@ -102,13 +111,19 @@ public:
     // before the index (lwzx base, index), unlike a plain array.
     T2Array<APlayerEntity *, 4> m_apPlayers; // 0x4
     T2Array<TINT, 4> m_aiControllers; // 0x14
-    TUINT8 m_aUnk24[0x60 - 0x24];
+    // 0x24: per player, two words from TUnk801956A0 for its input device
+    // (-1 for none; set by Unk7F1C6060).
+    T2Array<TUnk80195D14Device, 4> m_aDevices;
+    TUINT8 m_aUnk44[0x60 - 0x44];
     // 0x60: per player, the slots around that player that enemies claim
     // (AAIBehaviour::Unk7F1B79E8).
     T2Array<TUnk80195D14Slots, 4> m_aUnk60;
     T2Array<TINT, 4> m_aiUnk2A0;   // 0x2A0: which of the four slots Unk7F1C6A7C has given out
     TUnk80195D142B0 m_Unk2B0;      // 0x2B0
-    TUINT8 m_aUnk2D8[0x2F0 - 0x2D8];
+    TUINT8 m_aUnk2D8[0x2E0 - 0x2D8];
+    TINT m_iUnk2E0;                // 0x2E0: the player whose nearby AI nodes Unk7F1C63F8 marks next
+    TFLOAT m_fUnk2E4;              // 0x2E4: time left before the next marking
+    TUINT8 m_aUnk2E8[0x2F0 - 0x2E8];
     TVector4 m_vecUnk2F0;          // 0x2F0: APropSectionRespawnPoint's slot 43 copies its spawn position here
     TUINT8 m_aUnk300[0xC];         // 0x300..0x30B
     TINT *m_piUnk30C;              // 0x30C: the characters' colours (Unk7F1C7440)

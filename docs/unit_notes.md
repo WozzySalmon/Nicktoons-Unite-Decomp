@@ -16684,3 +16684,12 @@ original's order. Not changed:
   `const InputEvent *` like `ProcessCommand`'s, cast for
   `APlayerInputComponent::Unk7F0BBD40`). `ANickToonsWorldState` now calls
   `Unk7F1C7568` as a member.
+- Player manager, three more: `Unk7F1C6060` (the 0x24 words are a
+  `T2Array` of four 8-byte `TUnk80195D14Device` entries: the original adds
+  the array base first), `Unk7F1C63F8` (per-frame update; the timer test is
+  an early `return` when `m_fUnk2E4 > 0.2f`, an `if (<= 0.2f)` block gives
+  `cror`), `Unk7F1C64D0` (any player's `Unk7F080388`, no null check; the
+  world state now calls it as a member). Near misses: the `TUnk80195D1C`
+  constructor (`li r4` and `addi r3` for `MemClear` in the other order) and
+  `fn_7F1C7934` (the original loads each word and masks it with `clrlwi`;
+  every form tried folds the mask into `lhz`).

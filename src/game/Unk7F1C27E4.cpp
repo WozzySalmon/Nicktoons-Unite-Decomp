@@ -189,6 +189,7 @@ TUnk80195D08::~TUnk80195D08()
 #include "game/APlayerBehaviour.h"
 #include "game/TUnk80195D14.h"
 #include "game/AAINetwork.h"
+#include "game/TUnk801956B4.h"
 #include "game/APlayerInputComponent.h"
 
 TINT Unk7F1C5084() __asm__("fn_7F1C5084");
@@ -437,7 +438,7 @@ void TUnk80195D1C::Unk7F1C7934()
     TUnk7F2402AC *pData = g_oTheApp.m_pUnk6C;
     TINT16 iTotal = 0;
     for (TINT i = 0; i < 4; i++)
-        iTotal += m_aiOld[i] & 0xFFFF;
+        iTotal += (TUINT16)m_aiOld[i];
     pData->m_aUnk00[0] = iTotal;
 }
 
@@ -704,6 +705,32 @@ TBOOL TUnk80195D14::Unk7F1C653C(TINT a_iCommand, const TInputInterface::InputEve
     return TFALSE;
 }
 
+void TUnk80195D14::Unk7F1C63F8(TFLOAT a_fDeltaTime)
+{
+    if (TUnk801956B4::IsSingletonCreated() != TTRUE || TUnk801956B4::GetSingleton()->m_iUnkEC != 0)
+        return;
+    for (TINT i = 0; i <= 3; i++)
+        m_aUnk60[i].m_oSlots.Unk7F095B2C(a_fDeltaTime);
+    m_Unk2B0.Unk7F1DF8B0();
+    m_fUnk2E4 -= a_fDeltaTime;
+    if (m_fUnk2E4 > 0.2f)
+        return;
+    Unk7F1C7218(m_iUnk2E0);
+    m_iUnk2E0++;
+    if (m_iUnk2E0 > 3)
+        m_iUnk2E0 = 0;
+    m_fUnk2E4 = 0.2f;
+}
+
+TBOOL TUnk80195D14::Unk7F1C64D0()
+{
+    for (TINT i = 0; i <= 3; i++) {
+        if (m_apPlayers[i]->Unk7F080388() == TTRUE)
+            return TTRUE;
+    }
+    return TFALSE;
+}
+
 TBOOL TUnk80195D14::Unk7F1C708C(TINT a_iController, TINT a_iUnk3A0)
 {
     if (a_iController == 5 || a_iUnk3A0 == 5)
@@ -765,13 +792,11 @@ void TUnk80195D14::Unk7F1C6060(TINT a_iIndex, TInputDevice *a_pDevice)
 {
     if (a_iIndex != 5) {
         if (a_pDevice != TNULL) {
-            TINT *piWords = (TINT *)((TUINT8 *)this + 0x24);
-            piWords[a_iIndex * 2 + 1] = TUnk801956A0::ms_pSingleton->Unk7F027DA0Dev(a_pDevice);
-            piWords[a_iIndex * 2] = TUnk801956A0::ms_pSingleton->Unk7F027DA8(a_pDevice);
+            m_aDevices[a_iIndex].m_iUnk4 = TUnk801956A0::ms_pSingleton->Unk7F027DA0Dev(a_pDevice);
+            m_aDevices[a_iIndex].m_iUnk0 = TUnk801956A0::ms_pSingleton->Unk7F027DA8(a_pDevice);
         } else {
-            TINT *piWords = (TINT *)((TUINT8 *)this + 0x24);
-            piWords[a_iIndex * 2 + 1] = -1;
-            piWords[a_iIndex * 2] = -1;
+            m_aDevices[a_iIndex].m_iUnk4 = -1;
+            m_aDevices[a_iIndex].m_iUnk0 = -1;
         }
         m_aiControllers[a_iIndex] = (TINT)a_pDevice;
     }

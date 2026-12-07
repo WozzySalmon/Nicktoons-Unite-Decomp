@@ -63,7 +63,6 @@ void Unk7F070F60(TUnk7F071634 *a_pObject, AFreeCamera *a_pCamera) __asm__("Unk7F
 void Unk7F0710C4(TUnk7F071634 *a_pObject, APlayerEntity **a_pPlayers) __asm__("Unk7F0710C4__12TUnk80195960i");
 void Unk7F0710F4(TFLOAT a_fValue) __asm__("fn_7F0710F4");
 void Unk7F071384(TFLOAT a_fValue) __asm__("fn_7F071384");
-TBOOL Unk7F1C64D0(TUnk80195D14 *a_pPlayers) __asm__("fn_7F1C64D0");
 TBOOL Unk7F1C5B08(TUnk80195D14 *a_pPlayers, TINT a_iValue) __asm__("fn_7F1C5B08");
 
 TDEFINE_CLASS(ANickToonsWorldState, ANTWorldGameState, 0x10000, 4);
@@ -619,7 +618,7 @@ void TUnk80195958::Unk7F06EFE8(TINT a_iValue)
 void ANickToonsWorldState::Unk7F06EFF8()
 {
     TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
-    if (Unk7F1C64D0(pPlayers) == 0 && lbl_80195DE4 != 0)
+    if (pPlayers->Unk7F1C64D0() == 0 && lbl_80195DE4 != 0)
         Unk7F1C5B08(pPlayers, lbl_80195DE4);
 }
 
