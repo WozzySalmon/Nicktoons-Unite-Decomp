@@ -17401,3 +17401,11 @@ original's order. Not changed:
   `Unk7F1FF6C8` (the debris burst, names from `lbl_800B82B4`) is written
   but keeps 66 differing instructions: the original holds the 0 it stores
   in the projectile's 0x40 in a saved register.
+- `game/ADPL1RatCatchingState.cpp`: `TUnk7F1FE5D0`'s constructor and
+  `TUnk7F1FFB9C::Unk7F2002F0` (a bubbles effect at a free pair, with a
+  random 0.5-1.25 s timer) verify. The type test there is a `switch` with
+  cases 4-7 (two compares, `> 7` then `< 4`); an `&&` of the two compares
+  folds into `addi; cmplwi 3`. The random timer needs a `TRandom *pRandom`
+  local for the `GetFloatMinMax` call (inline on the singleton's member
+  it picks other registers). Left: `Unk7F1FFE94` (0x45C, a 0x1520-byte
+  frame with a 256-entry query buffer) and the debris near-miss.

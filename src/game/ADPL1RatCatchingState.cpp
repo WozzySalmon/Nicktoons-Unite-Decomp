@@ -50,6 +50,8 @@ extern AParticleEmitter *lbl_80195DB0 __asm__("lbl_80195DB0");
 extern TINT lbl_80195DB4 __asm__("lbl_80195DB4");
 // 2 pi, a constant in .sdata2 that several units read.
 extern const TFLOAT lbl_801984D0;
+// The name of the bubbles effect.
+extern TPString8 lbl_80196E44;
 // The name of the rats' shadow emitter.
 extern TPString8 lbl_80196F40 __asm__("lbl_80196F40");
 
@@ -125,8 +127,17 @@ TUnk7F1FE320::~TUnk7F1FE320()
 }
 
 TUnk7F1FE5D0::TUnk7F1FE5D0()
+    : m_vec00(TVector4::VEC_ZERO)
 {
-    // Not decompiled yet: the original is 0x1F4 bytes.
+    m_fUnkA0 = 0.0f;
+    m_fUnkA8 = 10.0f;
+    m_fUnkAC = 1.0f;
+    m_pUnkA4 = TNULL;
+    m_pUnkB0 = TNULL;
+    m_aModels[0] = TNULL;
+    m_aModels[1] = TNULL;
+    m_aModels[2] = TNULL;
+    m_oUnk30.Unk7F1E9388(1.0f);
 }
 
 TUnk7F1FE5D0::~TUnk7F1FE5D0()
@@ -591,7 +602,33 @@ void TUnk7F1FFB9C::Unk7F1FFE94()
 
 void TUnk7F1FFB9C::Unk7F2002F0(const TVector4 &a_rPosition)
 {
-    // Not decompiled yet: the original is 0x17C bytes.
+    TUnk7F1FFB9CPair *pPair = TNULL;
+    for (TINT i = 0; i < 15; i++) {
+        if (m_aPair0C[i].m_pTarget == TNULL) {
+            pPair = &m_aPair0C[i];
+            break;
+        }
+    }
+    if (pPair) {
+        AParticleSystemGeneric *pEffect;
+        switch (m_iUnk88) {
+        case 4:
+        case 5:
+        case 6:
+        case 7:
+            pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196E44, a_rPosition, TVector4::VEC_NEGY, TTRUE);
+            break;
+        default:
+            pEffect = TNULL;
+            break;
+        }
+        if (pEffect) {
+            pPair->m_pTarget = pEffect->GetEmitter(lbl_80196E44);
+            TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
+            pPair->m_fTimer = pRandom->GetFloatMinMax(0.5f, 1.25f);
+            ASoundManager::ms_pSingleton->Unk7F03CE84(0x8F, a_rPosition.AsVector3(), -1.0f);
+        }
+    }
 }
 
 ADPL1RatCatchingState::ADPL1RatCatchingState() : AMiniGameState()
