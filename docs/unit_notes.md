@@ -18207,3 +18207,22 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
 - `Unk7F1A69F4` still differs only by where `li r3,0x84` is scheduled
   (before the range load here, after the `fcmpu` in the original); moving the
   assignment or splitting the test did not change it.
+
+### ACalamitousBehaviour (partial: logic fixed, both functions still differ)
+
+- `Unk7F11AECC` (pick the next attack): the old source's fallback scan never
+  stored the candidate. The original keeps picking random attacks while the
+  pick is the current attack, or is used and fewer than 10 tries were made;
+  if the result is still the current or a used one it scans 0..3
+  (`iCandidate = i` each pass, stopping at the first unused one other than the
+  current); if the result is used after that, it keeps the current attack.
+  Codegen still differs: the original reloads the used-attack word at each
+  test (`lwzx` through a zero index register in the scan loop).
+- `Unk7F1B88AC` (slot 54): reads the owner (`ACalamitous`, real class now
+  instead of the `TUnk7F11BAB0` placeholder) before the `m_iUnk128` test, sums
+  `m_iUnk180 + m_iUnk294`, uses `IsBitSet`/`SetBit`, passes each pooled name
+  as a temporary to `Unk7F0835F0`, and finds the schedule through the
+  ACalamitous pointer. Only the bit-field word access differs (1
+  instruction): the original indexes it with registers known to be 0 (the
+  `m_iUnk128` value, then the IsBitSet result); every IsSet/IsBitSet/pointer
+  form tried folds the index into the displacement.
