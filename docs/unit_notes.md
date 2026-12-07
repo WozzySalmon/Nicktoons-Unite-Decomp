@@ -18751,3 +18751,10 @@ copies differ and are not merged (75-85 instructions).
   tested the trooper's own slot 45 instead of the player's slot 84. The class
   pointer is a local (`TClass *pClass = &APlayerEntity::ms_oClass`) so it is
   held in a saved register across the `GetClass` call.
+- ADoomsdayTrooper `Unk7F0CF504` verified, rewritten from the original:
+  skips when bit 3 of 0x3D4 is set; the target is the behaviour's slot 21
+  (or, with 0x2B4 set, the player's `Unk7F0A0CE8(5, 0)` through a
+  `reinterpret_cast` as in AGhost); `fn_7F311380` gets `0.59 / distance`
+  (the draft declared it with no argument), the offset vector's y is set to
+  0 (the draft cleared w), and the result goes to the motor's slot 25 (the
+  draft turned the model instance with `Unk7F05BEC0`).

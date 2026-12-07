@@ -79,7 +79,7 @@ void *Unk7F05F25C(void *a_pUnk, const TString8 &a_rName) __asm__("Unk7F05F25C__1
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
-TFLOAT Unk7F311380() __asm__("fn_7F311380");
+TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
 TFLOAT Unk7F312088(TFLOAT a_fUnk) __asm__("fn_7F312088");
 ANTWorldEntity *Unk7F0C13B8(void *a_pUnk, TINT a_iUnk) __asm__("Unk7F0C13B8__15AEnemyBehaviouri"); // AEnemyBehaviour::Unk7F0C13B8
 
@@ -370,27 +370,31 @@ void ADoomsdayTrooper::Unk7F0CF434()
 
 void ADoomsdayTrooper::Unk7F0CF504()
 {
-    if ((m_oUnk3D4.m_Values[0] & 8) != 0)
+    // Turns the motor towards the target, offset so that a point 0.59 to
+    // the side of the trooper faces it.
+    if (m_oUnk3D4.IsSet(3))
         return;
-    ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    ANTWorldEntity *pTarget = pChar->m_iUnk2B4 == 0
-        ? Unk7F0C13B8(pChar->m_oComponents.m_pMotor, 5)
-        : static_cast<APlayerEntity *>(pChar->m_pUnk2B8)->Unk7F0A0CE8(5, 0);
-    if (pTarget != TNULL) {
-        TFLOAT fX = pTarget->m_vTranslation.x - m_vTranslation.x;
-        TFLOAT fZ = pTarget->m_vTranslation.z - m_vTranslation.z;
-        TFLOAT fRange = 0.59f / Unk7F312088(fX * fX + fZ * fZ);
-        if (!(fRange < -1.0f) && !(fRange > 1.0f)) {
-            TVector4 vDir(pTarget->m_vTranslation.x - m_vTranslation.x,
-                          pTarget->m_vTranslation.y - m_vTranslation.y,
-                          pTarget->m_vTranslation.z - m_vTranslation.z,
-                          pTarget->m_vTranslation.w);
-            vDir.RotateY(-Unk7F311380());
-            vDir.w = 0.0f;
-            vDir.NormaliseXZ();
-            pChar->m_pAnimD0->GetModelInstance()->Unk7F05BEC0(vDir);
-        }
-    }
+    ANTCharEntity *pChar = this;
+    ANTWorldEntity *pTarget;
+    if (pChar->m_iUnk2B4 == 0)
+        pTarget = (ANTWorldEntity *)m_oComponents.GetBehaviour()->Unk7F1B9338();
+    else
+        pTarget = reinterpret_cast<APlayerEntity *>(pChar->m_pUnk2B8)->Unk7F0A0CE8(5, 0);
+    if (pTarget == TNULL)
+        return;
+    const TVector4 &rcPos = m_vTranslation;
+    const TVector4 &rcTarget = pTarget->m_vTranslation;
+    TFLOAT fX = rcTarget.x - rcPos.x;
+    TFLOAT fZ = rcTarget.z - rcPos.z;
+    TFLOAT fCos = 0.59f / Unk7F312088(fX * fX + fZ * fZ);
+    if (fCos < -1.0f || fCos > 1.0f)
+        return;
+    TFLOAT fAngle = Unk7F311380(fCos);
+    TVector4 vDir = rcTarget - rcPos;
+    vDir.RotateY(-fAngle);
+    vDir.y = 0.0f;
+    vDir.NormaliseXZ();
+    m_oComponents.m_pMotor->Unk25(vDir);
 }
 
 void ADoomsdayTrooper::Unk7F084690()
