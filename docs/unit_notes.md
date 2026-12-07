@@ -16980,3 +16980,19 @@ original's order. Not changed:
   colours come from an inline `Colour(r, g, b, 1.0f)` (255 x each part), which
   puts 1.0f first in the pool. `TUnk8019565C3C`'s 0x64..0x7C are floats
   (0x7C: the picture's turning speed, degrees per second). Unit: 279/346.
+- `game/Unk7F202744.cpp`: the save slot entry `TUnk7F211DF8` (0xBC bytes)
+  is written apart from its set-up (fn_7F2121AC), destructor and
+  fn_7F211C00: constructor (mem-initialiser list), Unk11/12/13, SetEnabled,
+  GetDimensions, the second text's setter `Unk7F212F4C`, `Unk7F212FF4`, and
+  the pulse (`Unk7F213088` grows and shrinks `m_fScale` between huddata 0x70
+  and 0x74, `Unk7F213190` stops it, `Unk7F2131D8` resets the transform but
+  keeps its position, then scales) all verify. Unk11's two
+  `RemoveFromParent` calls go straight through the members (a local pointer
+  costs one more saved register); Unk12's 0.5f is a local declared just
+  before `SetColourA` (`lfs f31` before that call); `Unk7F212F4C` reads the
+  huddata scale after the width call, in the argument list.
+  `TUnk7F21A4EC::Unk7F21B3A4`/`Unk7F21B3D0` take the alpha they pass on
+  (symbols renamed with `f`). The menu's entry getter `Unk7F2101F0` returns
+  `TUnk7F038B90*`; the stand-in `TUnk7F2101F0` class is gone, and its two
+  callers (Unk7F00E674.cpp, AGoddardSlotSelect.cpp) cast to `TUnk7F211DF8*`.
+  The text record's and style's `m_pFont` are `TUnk801956C0*`. Unit: 289/346.

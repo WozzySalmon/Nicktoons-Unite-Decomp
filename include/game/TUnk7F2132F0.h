@@ -68,21 +68,58 @@ public:
     TINT m_iUnk84;            // 0x84: the picture is turning
 };
 
-// vtable lbl_800A47B0 (constructor fn_7F211DF8); a picture entry.
+// A save slot's menu entry (0xBC bytes, vtable lbl_800A47B0; destructor
+// fn_7F211DF8): a frame, two texts, two
+// TUnk7F2132F0 entries and pictures; it pulses while selected.
+class TUnk7F21A4EC;
 class TUnk7F211DF8 : public TUnk7F211480 {
 public:
-    TUnk7F211DF8() __asm__("fn_7F211D54");
+    TUnk7F211DF8();
     // Sets the entry up from a save slot's record.
     void Unk7F2121AC(const struct TUnk7F1D7E78 *a_pRecord) __asm__("fn_7F2121AC");
     virtual void Render();
+    virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13(TFLOAT a_fDeltaTime);
     virtual TINT Unk14(const TUINT32 *a_puiFlags);
+    virtual void SetEnabled(TBOOL a_bEnabled);
     virtual TFLOAT Unk17();
     virtual TFLOAT Unk18();
 
-    TUINT8 m_aUnk64[0x8C - 0x64];
-    TFLOAT m_fUnk8C; // 0x8C
-    TFLOAT m_fUnk90; // 0x90
-    TUINT8 m_aUnk94[0xBC - 0x94];
+    // Sets the second text and sizes it.
+    void Unk7F212F4C(const TWCHAR *a_wszText);
+    // Unless a_iUnk is 1, takes two pictures out and disables the two
+    // TUnk7F2132F0 entries.
+    void Unk7F212FF4(TINT a_iUnk);
+    // Grows and shrinks the entry between the huddata's limits.
+    void Unk7F213088(TFLOAT a_fDeltaTime);
+    // Stops the pulse at the normal size.
+    void Unk7F213190();
+    // Scales the entry by a_fScale about its position.
+    void Unk7F2131D8(TFLOAT a_fScale);
+
+    TUnkGUIElement *m_pUnk64;  // 0x64
+    TUnkGUIElement *m_pUnk68;  // 0x68
+    TUnkGUIElement *m_pUnk6C;  // 0x6C
+    TUnkGUIElement *m_pUnk70;  // 0x70
+    TUnkGUIElement *m_pUnk74;  // 0x74
+    TUnkGUIElement *m_pUnk78;  // 0x78
+    TUnk7F2132F0 *m_pUnk7C;    // 0x7C
+    TUnk7F2132F0 *m_pUnk80;    // 0x80
+    TUnk7F21171C *m_pUnk84;    // 0x84
+    TUnk7F21171C *m_pUnk88;    // 0x88
+    TFLOAT m_fUnk8C;           // 0x8C
+    TFLOAT m_fUnk90;           // 0x90
+    TINT m_iUnk94;             // 0x94: selected
+    TFLOAT m_fAlpha;           // 0x98: the alpha when not selected
+    TUnkGUIElement *m_pUnk9C;  // 0x9C
+    TUnk7F21A4EC *m_pUnkA0;    // 0xA0: the frame
+    TUINT8 m_aUnkA4[0xAC - 0xA4];
+    TFLOAT m_fScale;           // 0xAC: the pulse's scale
+    TINT m_iGrowing;           // 0xB0
+    TINT m_iPulsing;           // 0xB4
+    TINT m_iUnkB8;             // 0xB8
 };
 
 // The slider entry (0x138 bytes, vtable lbl_800A48F8, destructor

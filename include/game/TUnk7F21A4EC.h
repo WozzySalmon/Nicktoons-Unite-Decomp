@@ -26,8 +26,9 @@ public:
     void Unk7F21AAD4(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk, TFLOAT a_fPos) __asm__("fn_7F21AAD4");
     void Unk7F21ACAC(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT a_iUnk4, TINT a_iUnk5, TFLOAT a_fUnk) __asm__("fn_7F21ACAC");
     void Unk7F21B3FC();
-    void Unk7F21B3A4();
-    void Unk7F21B3D0();
+    // Set the alpha of the glow's two pictures.
+    void Unk7F21B3A4(TFLOAT a_fAlpha);
+    void Unk7F21B3D0(TFLOAT a_fAlpha);
     // Shows or hides every part of the picture.
     void SetShown(TINT a_iShown);
 

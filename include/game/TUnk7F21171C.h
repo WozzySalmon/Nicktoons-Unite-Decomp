@@ -5,6 +5,8 @@
 #include "game/TUnk7F2AE940.h"
 #include "toshi/TColor.h"
 
+class TUnk801956C0;
+
 // What fn_7F211828 sets a text entry up from (0x28 bytes). The colours are
 // TColors (their stores go through the members' own addresses).
 struct TUnk7F21171CRecord {
@@ -14,7 +16,7 @@ struct TUnk7F21171CRecord {
     {
     }
 
-    void *m_pFont;        // 0x00
+    TUnk801956C0 *m_pFont; // 0x00
     const TWCHAR *m_wszText; // 0x04
     TFLOAT m_fUnk08;      // 0x08
     TFLOAT m_fUnk0C;      // 0x0C: the text's scale
@@ -38,7 +40,7 @@ struct TUnk7F21171CStyle {
     // game/Unk7F202744.cpp, inline there).
     inline TUnk7F21171CStyle operator=(const TUnk7F21171CRecord &a_rRecord);
 
-    void *m_pFont;        // 0x00
+    TUnk801956C0 *m_pFont; // 0x00
     TWCHAR *m_wszText;    // 0x04: a copy
     TFLOAT m_fUnk08;      // 0x08
     TFLOAT m_fUnk0C;      // 0x0C: the text's scale

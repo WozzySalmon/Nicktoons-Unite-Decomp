@@ -11,6 +11,7 @@
 #include "game/TUnk801956C0.h"
 #include "game/TUnk8019565C.h"
 #include "toshi/T2Locale.h"
+#include "game/TUnk7F2132F0.h"
 
 // A level: its name text, its number in the save data (-1: none) and its
 // icon material.
@@ -175,8 +176,8 @@ void TUnk7F00E674::Unk7F00EF78()
 {
     for (TINT i = 0; i <= 2; i++) {
         if (m_pMemory->m_pUnkC->GetSlot(i)->m_iState == 0) {
-            m_pMenu->Unk7F2101F0(i)->Unk7F212F4C(T2Locale::ms_pSingleton->GetString(0x95));
-            m_pMenu->Unk7F2101F0(i)->Unk7F212FF4(0);
+            ((TUnk7F211DF8 *)m_pMenu->Unk7F2101F0(i))->Unk7F212F4C(T2Locale::ms_pSingleton->GetString(0x95));
+            ((TUnk7F211DF8 *)m_pMenu->Unk7F2101F0(i))->Unk7F212FF4(0);
             if (m_bDisableEmpty)
                 m_pMenu->Unk7F2101F0(i)->SetEnabled(TFALSE);
         }

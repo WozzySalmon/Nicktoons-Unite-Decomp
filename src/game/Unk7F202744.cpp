@@ -50,6 +50,7 @@
 #include "game/TUnk7F20D7D0.h"
 #include "game/TUnk80195D0C.h"
 #include "toshi/PPropertyReader.h"
+#include "game/TUnk7F21A4EC.h"
 
 // T2Vector copies this file defines out of line (with TUnk7F2034D0 and
 // TUnk7F20BF94).
@@ -2372,10 +2373,10 @@ void TUnk7F20EFA4::Unk7F210164(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2)
     }
 }
 
-TUnk7F2101F0 *TUnk7F20EFA4::Unk7F2101F0(TINT a_iIndex)
+TUnk7F038B90 *TUnk7F20EFA4::Unk7F2101F0(TINT a_iIndex)
 {
     if (a_iIndex >= 0 && a_iIndex < m_iCapacity)
-        return (TUnk7F2101F0 *)m_pSlots[a_iIndex].m_pEntry;
+        return m_pSlots[a_iIndex].m_pEntry;
     return TNULL;
 }
 
@@ -3022,7 +3023,7 @@ void TUnk7F2132F0::Init(const TUnk7F2132F0Record *a_pRecord)
     oText.m_fUnk10 = a_pRecord->m_fScaleSelected;
     m_pUnk64->Unk7F211828(&oText);
     m_pUnk64->SetAttachment(3, 3);
-    m_pUnk64->SetDimensions(oText.m_fUnk24, ((TUnk801956C0 *)oText.m_pFont)->GetLineHeight());
+    m_pUnk64->SetDimensions(oText.m_fUnk24, oText.m_pFont->GetLineHeight());
     m_pUnk64->SetEnabled(TTRUE);
     m_pUnk64->m_iUnkEC = 1;
 
@@ -3039,7 +3040,7 @@ void TUnk7F2132F0::Init(const TUnk7F2132F0Record *a_pRecord)
     oText2.m_fUnk10 = a_pRecord->m_fScaleSelected;
     m_pUnk68->Unk7F211828(&oText2);
     m_pUnk68->SetAttachment(8, 6);
-    m_pUnk68->SetDimensions(oText2.m_fUnk24, ((TUnk801956C0 *)oText2.m_pFont)->GetLineHeight());
+    m_pUnk68->SetDimensions(oText2.m_fUnk24, oText2.m_pFont->GetLineHeight());
     m_pUnk68->SetEnabled(TTRUE);
     m_pUnk68->m_iUnkEC = 1;
 
@@ -3137,6 +3138,136 @@ void TUnk7F2132F0::Render() { TUnkGUIElement::Render(); }
 TINT TUnk7F2132F0::Unk14(const TUINT32 *a_puiFlags) { return TUnk7F038B90::Unk14(a_puiFlags); }
 TFLOAT TUnk7F2132F0::Unk17() { return m_fUnk6C; }
 TFLOAT TUnk7F2132F0::Unk18() { return m_fUnk6C; }
+
+TUnk7F211DF8::TUnk7F211DF8()
+    : m_pUnk64(TNULL), m_pUnk68(TNULL), m_pUnk6C(TNULL), m_pUnk70(TNULL), m_pUnk74(TNULL), m_pUnk78(TNULL),
+      m_pUnk7C(TNULL), m_pUnk80(TNULL), m_pUnk84(TNULL), m_pUnk88(TNULL), m_fUnk8C(0.0f), m_fUnk90(0.0f),
+      m_iUnk94(0), m_fAlpha(0.0f), m_pUnk9C(TNULL), m_pUnkA0(TNULL), m_fScale(1.0f), m_iGrowing(1), m_iPulsing(0),
+      m_iUnkB8(1)
+{
+}
+
+void TUnk7F211DF8::Unk11()
+{
+    m_pUnk9C->RemoveFromParent();
+    AddChildTail(m_pUnk9C);
+    TUnk7F211480::Unk11();
+    m_pUnk64->RemoveFromParent();
+    AddChildTail(m_pUnk64);
+    m_iUnk94 = 1;
+    m_pUnk84->Unk11();
+    m_pUnk88->Unk11();
+    m_pUnk7C->Unk11();
+    m_pUnk80->Unk11();
+    m_pUnkA0->SetColourA(0xFFFFFFFF);
+    m_pUnkA0->Unk7F21B3A4(1.0f);
+    m_pUnk84->SetAlpha(1.0f);
+    m_pUnk6C->SetAlpha(1.0f);
+    m_pUnk88->SetAlpha(1.0f);
+    m_pUnk7C->SetAlpha(1.0f);
+    m_pUnk80->SetAlpha(1.0f);
+    m_iPulsing = 1;
+}
+
+void TUnk7F211DF8::Unk12()
+{
+    TUnk7F211480::Unk12();
+    m_iUnk94 = 0;
+    m_pUnk84->Unk12();
+    m_pUnk88->Unk12();
+    m_pUnk7C->Unk12();
+    m_pUnk80->Unk12();
+    TFLOAT fFrameAlpha = 0.5f;
+    m_pUnkA0->SetColourA(0xFFFFFF7F);
+    m_pUnkA0->Unk7F21B3A4(fFrameAlpha);
+    m_pUnk84->SetAlpha(m_fAlpha);
+    m_pUnk6C->SetAlpha(m_fAlpha);
+    m_pUnk88->SetAlpha(m_fAlpha);
+    m_pUnk7C->SetAlpha(m_fAlpha);
+    m_pUnk80->SetAlpha(m_fAlpha);
+    Unk7F213190();
+}
+
+void TUnk7F211DF8::SetEnabled(TBOOL a_bEnabled)
+{
+    TUnk7F211480::SetEnabled(a_bEnabled);
+    m_pUnk84->SetEnabled(a_bEnabled);
+    m_pUnk88->SetEnabled(a_bEnabled);
+    m_pUnk7C->SetEnabled(a_bEnabled);
+    m_pUnk80->SetEnabled(a_bEnabled);
+}
+
+void TUnk7F211DF8::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+{
+    TFLOAT fWidth, fHeight;
+    m_pUnk9C->GetDimensions(fWidth, fHeight);
+    a_rfWidth = fWidth * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk5C;
+    a_rfHeight = fHeight * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk5C;
+}
+
+void TUnk7F211DF8::Unk13(TFLOAT a_fDeltaTime)
+{
+    TUnk7F211480::Unk13(a_fDeltaTime);
+    m_pUnk7C->Unk13(a_fDeltaTime);
+    m_pUnk80->Unk13(a_fDeltaTime);
+    if (m_iPulsing == 1)
+        Unk7F213088(a_fDeltaTime);
+}
+
+void TUnk7F211DF8::Unk7F212F4C(const TWCHAR *a_wszText)
+{
+    m_pUnk88->SetText(a_wszText);
+    TFLOAT fWidth, fHeight;
+    m_pUnk88->GetDimensions(fWidth, fHeight);
+    m_pUnk88->SetDimensions(m_pUnk88->m_oStyle.m_pFont->GetWidth(a_wszText, 1.0f) *
+                                TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk5C,
+                            fHeight * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk5C);
+}
+
+void TUnk7F211DF8::Unk7F212FF4(TINT a_iUnk)
+{
+    if (a_iUnk != 1) {
+        m_pUnk6C->RemoveFromParent();
+        m_pUnk78->RemoveFromParent();
+        m_pUnk7C->SetEnabled(TFALSE);
+        m_pUnk80->SetEnabled(TFALSE);
+    }
+}
+
+void TUnk7F211DF8::Unk7F213088(TFLOAT a_fDeltaTime)
+{
+    if (m_iUnkB8 == 1 && m_iGrowing == 0 && m_fScale < TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk78)
+        return;
+    if (m_iGrowing == 1)
+        m_fScale += a_fDeltaTime * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk6C;
+    else
+        m_fScale -= a_fDeltaTime * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk6C;
+    if (!(m_fScale <= TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk74))
+        m_iGrowing = 0;
+    if (!(m_fScale >= TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk70))
+        m_iGrowing = 1;
+    TMath::Clip(m_fScale, TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk70, TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk74);
+    Unk7F2131D8(m_fScale);
+}
+
+void TUnk7F211DF8::Unk7F213190()
+{
+    m_iPulsing = 0;
+    m_iGrowing = 1;
+    m_fScale = TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk5C;
+    Unk7F2131D8(m_fScale);
+}
+
+void TUnk7F211DF8::Unk7F2131D8(TFLOAT a_fScale)
+{
+    T2GUITransform *pTransform = &m_oTransform;
+    TFLOAT fX = pTransform->m_aVectors[2].x;
+    TFLOAT fY = pTransform->m_aVectors[2].y;
+    m_oTransform.SetIdentity();
+    pTransform->m_aVectors[2].x = fX;
+    pTransform->m_aVectors[2].y = fY;
+    pTransform->Scale(a_fScale, a_fScale);
+}
 
 void TUnk7F211DF8::Render() { TUnk7F211480::Render(); }
 TINT TUnk7F211DF8::Unk14(const TUINT32 *a_puiFlags) { return TUnk7F038B90::Unk14(a_puiFlags); }

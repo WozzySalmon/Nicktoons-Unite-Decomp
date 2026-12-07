@@ -99,7 +99,6 @@ public:
     TINT m_iUnk6C;              // 0x6C
 };
 
-class TUnk7F2101F0;
 
 // What fn_7F20F818 builds a menu's on/off entry from (0x30 bytes). The
 // empty texts are a 4-byte L"" in the original's .rodata (GCC's wchar_t),
@@ -230,7 +229,7 @@ public:
     void Unk7F210164(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2);
     TINT Unk7F20FE48(TFLOAT a_fDeltaTime);
     void Unk7F210220(TINT a_bOn);
-    TUnk7F2101F0 *Unk7F2101F0(TINT a_iIndex);
+    TUnk7F038B90 *Unk7F2101F0(TINT a_iIndex);
     void Unk7F2102EC(const TWCHAR *a_wszText);
     void Unk7F2103A4(const TUnk7F2103A4 *a_pData) __asm__("fn_7F2103A4");
     // Shows a subtitle (a text on a picture) below the title.
@@ -266,8 +265,8 @@ public:
     // The selected entry's number (-1: none).
     TINT Unk7F038B4C();
     void Unk7F21A84C(TINT a_bOn) __asm__("SetShown__12TUnk7F21A4ECi");
-    void Unk7F21B3A4(TFLOAT a_fUnk) __asm__("Unk7F21B3A4__12TUnk7F21A4EC");
-    void Unk7F21B3D0(TFLOAT a_fUnk) __asm__("Unk7F21B3D0__12TUnk7F21A4EC");
+    void Unk7F21B3A4(TFLOAT a_fUnk) __asm__("Unk7F21B3A4__12TUnk7F21A4ECf");
+    void Unk7F21B3D0(TFLOAT a_fUnk) __asm__("Unk7F21B3D0__12TUnk7F21A4ECf");
 
     TUnk7F038B90 *m_pUnkB4; // 0xB4: the first entry
     TUnk7F038B90 *m_pUnkB8; // 0xB8: the selected entry
@@ -311,13 +310,6 @@ struct TUnk7F1D7E78 {
     TUINT32 m_ui1C, m_ui20, m_ui24, m_ui28, m_ui2C;
     const TWCHAR *m_wsz30, *m_wsz34, *m_wsz38, *m_wsz3C, *m_wsz40, *m_wsz44;
     TFLOAT m_f48, m_f4C, m_f50, m_f54, m_f58, m_f5C, m_f60, m_f64;
-};
-
-// A menu entry returned by TUnk7F20EFA4::Unk7F2101F0.
-class TUnk7F2101F0 : public TUnk7F038B90 {
-public:
-    void Unk7F212F4C(const TWCHAR *a_wszText) __asm__("fn_7F212F4C");
-    void Unk7F212FF4(TINT a_iUnk) __asm__("fn_7F212FF4");
 };
 
 // Writes text a_iText into a_wszOut (a_iSize characters), formatted with a_rValue.

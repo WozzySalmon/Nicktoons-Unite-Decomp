@@ -22,7 +22,7 @@
 
 // ---- TUnk7F21A4EC: the glowing picture with eight icons ----
 
-void Unk7F209E5C(TUnkGUIElement *a_pElement) __asm__("fn_7F209E5C");
+void Unk7F209E5C(TUnkGUIElement *a_pElement, TFLOAT a_fAlpha) __asm__("fn_7F209E5C");
 
 TUnk7F21A4EC::TUnk7F21A4EC(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT a_iUnkA0,
                            const TCHAR **a_ppNames)
@@ -189,16 +189,16 @@ void TUnk7F21A4EC::SetColourB(TUINT32 a_uiColour)
         m_pUnk90->m_iUnk3C = a_uiColour;
 }
 
-void TUnk7F21A4EC::Unk7F21B3A4()
+void TUnk7F21A4EC::Unk7F21B3A4(TFLOAT a_fAlpha)
 {
     if (m_pUnk90)
-        Unk7F209E5C(m_pUnk90);
+        Unk7F209E5C(m_pUnk90, a_fAlpha);
 }
 
-void TUnk7F21A4EC::Unk7F21B3D0()
+void TUnk7F21A4EC::Unk7F21B3D0(TFLOAT a_fAlpha)
 {
     if (m_pUnk94)
-        Unk7F209E5C(m_pUnk94);
+        Unk7F209E5C(m_pUnk94, a_fAlpha);
 }
 
 void TUnk7F21A4EC::Unk7F21B3FC()

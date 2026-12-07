@@ -10,6 +10,7 @@
 #include "toshi/TUtil.h"
 #include "game/AGoddardSlotSelect.h"
 #include "game/TUnkGUIElement.h"
+#include "game/TUnk7F2132F0.h"
 
 
 TDEFINE_CLASS(AGoddardSlotSelect, ANTGameState, 0, 4);
@@ -270,9 +271,9 @@ void AGoddardSlotSelect::Unk7F1D8778()
 {
     for (TINT i = 0; i <= 2; i++) {
         if (m_pUnk60->m_pUnkC->GetSlot(i)->m_iState == 0) {
-            TUnk7F2101F0 *pEntry = m_pMenu148->Unk7F2101F0(i);
+            TUnk7F211DF8 *pEntry = (TUnk7F211DF8 *)m_pMenu148->Unk7F2101F0(i);
             pEntry->Unk7F212F4C(T2Locale::ms_pSingleton->GetString(0x95));
-            m_pMenu148->Unk7F2101F0(i)->Unk7F212FF4(0);
+            ((TUnk7F211DF8 *)m_pMenu148->Unk7F2101F0(i))->Unk7F212FF4(0);
         }
     }
     m_pMenu148->Unk7F20F970(0, TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk60, 0.0f, -1.0f, 50.0f);
