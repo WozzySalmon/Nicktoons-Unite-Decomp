@@ -18418,3 +18418,26 @@ copies differ and are not merged (75-85 instructions).
 - Left: the copy of `vDirection * fRadius` into its return slot uses r9/r10/r8
   where the original has r10/r8/r9 (7 instructions). Tried: a navigator local,
   a named offset, a bool local, a position reference, `? TTRUE : TFALSE`.
+
+### APlayerSchedule helpers (Unk7F0B3E24 verified; Unk7F0B4024, Unk7F0B4350 close)
+
+- `Unk7F0B3E24`: a switch on `CheckGroundMove` with `case 3: case 4: break;`
+  listed (the compare tree tests 3-4 separately from the default), cases 0-2
+  falling into case 5; the goal is `rPosition + a_rDirection * *a_pfRadius`
+  (init, then assigned again for the jump probe). Verifies.
+- `Unk7F0B4024`: the same two switches; the first case 0-2 test is
+  `!(d >= r * r)` (cror form), the second `d < r * r`, and both case-5 blocks
+  are cross-jumped into the last one. The radius is
+  `TMath::Max(target->Unk7F084640()->x, target->Unk7F084640()->z)` (the
+  reference form gives the pointer select), the side vector is negated with
+  `Negate3()` when `!(vCross.y >= 0)` (the draft tested z), and the second goal
+  is `rPosition - vSide` while its probe call reads `m_pUnk0C` again.
+  19 instructions differ: the original loads the target's y and z before the
+  first store of `vToOwner = owner - target`.
+- `Unk7F0B4350`: the possessed character is only added when set (the draft
+  always added it). Stack layout: the two vectors are declared at the top,
+  the player is added through a new `TUnk7F0B475CList::Add(ANTWorldEntity
+  *const &)` (the conversion makes the original's temporary at 0x40) and the
+  possessed one through a named local (its slot comes last). 85 differ, all
+  register numbering: the original holds the high half of 1.1f's address in
+  r19 across the outer loop.

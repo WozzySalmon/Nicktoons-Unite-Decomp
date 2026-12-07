@@ -17,6 +17,7 @@
 #include "game/TUnk7F2913C4.h"
 #include "game/ANTCharEntity.h"
 #include "game/AConsoleVar.h"
+#include "toshi/TMath.h"
 
 extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 
@@ -148,39 +149,23 @@ TBOOL APlayerSchedule::Unk7F0B3E24(const TVector4 &a_rDirection, TFLOAT *a_pfRad
 {
     ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(m_pUnk0C);
     AAIMoveProbe *pProbe = pOwner->m_oComponents.m_pMoveProbe;
-    TVector4 vStart;
-    vStart.Multiply(a_rDirection, *a_pfRadius);
-    TVector4 vGoal;
-    vGoal.x = pOwner->m_vTranslation.x + vStart.x;
-    vGoal.y = pOwner->m_vTranslation.y + vStart.y;
-    vGoal.z = pOwner->m_vTranslation.z + vStart.z;
-    vGoal.w = pOwner->m_vTranslation.w;
-    TINT iResult = pProbe->CheckGroundMove(pOwner->m_vTranslation, vGoal, 1);
-    if (iResult <= 4) {
-        if (iResult >= 3) {
-        } else if (iResult >= 0 && TVector4::DistanceSq(pOwner->m_vTranslation, vGoal) < a_fLimit * a_fLimit)
-            return 0;
-        else {
-            TVector4 vHit;
-            vHit.x = vGoal.x;
-            vHit.y = vGoal.y;
-            vHit.z = vGoal.z;
-            vHit.w = vGoal.w;
-            *a_pfRadius = TVector4::Distance(pOwner->m_vTranslation, vHit);
-            return 1;
-        }
-    } else if (iResult == 5) {
-        *a_pfRadius = TVector4::Distance(vGoal, pOwner->m_vTranslation);
-        return 1;
+    const TVector4 &rPosition = pOwner->m_vTranslation;
+    TVector4 vGoal = rPosition + a_rDirection * *a_pfRadius;
+    switch (pProbe->CheckGroundMove(rPosition, vGoal, 1)) {
+    case 3:
+    case 4:
+        break;
+    case 0:
+    case 1:
+    case 2:
+        if (TVector4::DistanceSq(rPosition, vGoal) < a_fLimit * a_fLimit)
+            return TFALSE;
+    case 5:
+        *a_pfRadius = TVector4::Distance(rPosition, vGoal);
+        return TTRUE;
     }
-    TVector4 vFar;
-    vFar.Multiply(a_rDirection, *a_pfRadius);
-    TVector4 vGoal2;
-    vGoal2.x = pOwner->m_vTranslation.x + vFar.x;
-    vGoal2.y = pOwner->m_vTranslation.y + vFar.y;
-    vGoal2.z = pOwner->m_vTranslation.z + vFar.z;
-    vGoal2.w = pOwner->m_vTranslation.w;
-    return pProbe->CheckJumpMove(pOwner->m_vTranslation, vGoal2, 1) == 5;
+    vGoal = rPosition + a_rDirection * *a_pfRadius;
+    return pProbe->CheckJumpMove(rPosition, vGoal, 1) == 5;
 }
 
 TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
@@ -326,102 +311,95 @@ TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
 TBOOL APlayerSchedule::Unk7F0B4024(const TVector4 &a_rFrom, ANTWorldEntity *a_pTarget,
                                    TVector4 *a_pOut)
 {
-    TVector4 vAxis;
-    vAxis.CrossProduct(a_rFrom, TVector4::VEC_POSY);
-    ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(m_pUnk0C);
-    TVector4 vDelta;
-    vDelta.x = pOwner->m_vTranslation.x - a_pTarget->m_vTranslation.x;
-    vDelta.y = pOwner->m_vTranslation.y - a_pTarget->m_vTranslation.y;
-    vDelta.z = pOwner->m_vTranslation.z - a_pTarget->m_vTranslation.z;
-    vDelta.w = pOwner->m_vTranslation.w;
+    TVector4 vSide;
+    vSide.CrossProduct(a_rFrom, TVector4::VEC_POSY);
     TVector4 vCross;
-    vCross.CrossProduct(vDelta, a_rFrom);
-    if (vCross.z > 0.0f) {
-        vAxis.x = -vAxis.x;
-        vAxis.y = -vAxis.y;
-        vAxis.z = -vAxis.z;
-    }
-    TVector4 vGoal;
-    vGoal.x = pOwner->m_vTranslation.x + vAxis.x;
-    vGoal.y = pOwner->m_vTranslation.y + vAxis.y;
-    vGoal.z = pOwner->m_vTranslation.z + vAxis.z;
-    vGoal.w = pOwner->m_vTranslation.w;
-    TVector4 *pRadius1 = a_pTarget->Unk7F084640();
-    TVector4 *pRadius2 = a_pTarget->Unk7F084640();
-    TFLOAT fMax = (pRadius1->x > pRadius2->z) ? pRadius1->x : pRadius2->z;
+    TVector4 vToOwner;
+    // NonMatching: the original loads the target's y and z before the first
+    // store of this subtraction (19 instructions scheduled differently).
+    vToOwner = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation - a_pTarget->m_vTranslation;
+    vCross.CrossProduct(vToOwner, a_rFrom);
+    if (!(vCross.y >= 0.0f))
+        vSide.Negate3();
+    ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(m_pUnk0C);
+    const TVector4 &rPosition = pOwner->m_vTranslation;
     AAIMoveProbe *pProbe = pOwner->m_oComponents.m_pMoveProbe;
-    if (!(pProbe->CheckGroundMove(pOwner->m_vTranslation, vGoal, 1) <= 4) ||
-        (pProbe->CheckGroundMove(pOwner->m_vTranslation, vGoal, 1) >= 0 &&
-         TVector4::DistanceSq(pOwner->m_vTranslation, vGoal) >= fMax * fMax)) {
-        TVector4 vOther;
-        vOther.x = pOwner->m_vTranslation.x - vAxis.x;
-        vOther.y = pOwner->m_vTranslation.y - vAxis.y;
-        vOther.z = pOwner->m_vTranslation.z - vAxis.z;
-        vOther.w = pOwner->m_vTranslation.w;
-        if (pProbe->CheckGroundMove(pOwner->m_vTranslation, vOther, 1) <= 4 &&
-            (pProbe->CheckGroundMove(pOwner->m_vTranslation, vOther, 1) >= 0 &&
-             TVector4::DistanceSq(pOwner->m_vTranslation, vOther) < fMax * fMax)) {
-            *a_pOut = vOther;
-            return 1;
-        }
-        return 0;
+    TVector4 vGoal = rPosition + vSide;
+    TFLOAT fRadius = TMath::Max(a_pTarget->Unk7F084640()->x, a_pTarget->Unk7F084640()->z);
+    switch (pProbe->CheckGroundMove(rPosition, vGoal, 1)) {
+    case 3:
+    case 4:
+        break;
+    case 0:
+    case 1:
+    case 2:
+        if (!(TVector4::DistanceSq(rPosition, vGoal) >= fRadius * fRadius))
+            break;
+    case 5:
+        *a_pOut = vGoal;
+        return TTRUE;
     }
-    *a_pOut = vGoal;
-    return 1;
+    vGoal = rPosition - vSide;
+    switch (pProbe->CheckGroundMove(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation, vGoal, 1)) {
+    case 3:
+    case 4:
+        break;
+    case 0:
+    case 1:
+    case 2:
+        if (TVector4::DistanceSq(rPosition, vGoal) < fRadius * fRadius)
+            break;
+    case 5:
+        *a_pOut = vGoal;
+        return TTRUE;
+    }
+    return TFALSE;
 }
 
 TBOOL APlayerSchedule::Unk7F0B4350(TVector4 *a_pOut, ANTWorldEntity **a_ppTarget)
 {
+    // NonMatching (185 of 185): the original keeps the high half of 1.1f's
+    // address in r19 across the outer loop and the list's address in r27.
+    TVector4 vForward;
+    TVector4 vTest;
+    TBOOL bFound = TFALSE;
     TUnk7F0B475CList oItems;
     oItems.m_iCount = -1;
+    TUnk80195D14 *pGame = TUnk80195D14::ms_pSingleton;
     for (TINT iPlayer = 0; iPlayer < 4; iPlayer++) {
-        APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->m_apPlayers[iPlayer];
-        if (pPlayer != TNULL && pPlayer->Unk7F080388() != 0) {
-            ANTWorldEntity *p44C = TNULL;
-            if (pPlayer->m_pUnk44C != TNULL)
-                p44C = pPlayer->m_pUnk44C;
-            oItems.AddImpl(&p44C);
-            ANTWorldEntity *pEntity = pPlayer;
-            oItems.AddImpl(&pEntity);
+        APlayerEntity *pPlayer = pGame->m_apPlayers[iPlayer];
+        if (pPlayer != TNULL && pPlayer->Unk7F080388()) {
+            if (pPlayer->m_pUnk44C != TNULL) {
+                ANTWorldEntity *pPossessed = pPlayer->m_pUnk44C;
+                oItems.Add(pPossessed);
+            }
+            oItems.Add(pPlayer);
         }
     }
     for (TINT i = 0; i < oItems.Count(); i++) {
-        ANTWorldEntity *pPlayer = *oItems.Get(i);
-        TUnk7F074AB4 *pMotor = pPlayer->m_oComponents.m_pMotor;
-        TVector4 vForward;
-        pMotor->Unk17(vForward);
-        TVector4 vPos;
-        pPlayer->Unk7F083758(vPos);
-        TVector4 *pRadius = pPlayer->Unk7F084640();
-        TVector4 vScaled;
-        vScaled.x = pRadius->x * 1.1f;
-        vScaled.y = pRadius->y * 1.1f;
-        vScaled.z = pRadius->z * 1.1f;
-        vScaled.w = pRadius->w * 1.1f;
-        TFLOAT fDist = 0.0f;
-        for (;;) {
-            fDist += 0.1f;
-            TVector4 vTest;
-            vTest.Multiply(vForward, fDist);
-            vTest.x += vPos.x;
-            vTest.y += vPos.y;
-            vTest.z += vPos.z;
-            vTest.w += vPos.w;
-            TVector4 vTestPos;
-            vTestPos.x = vTest.x; vTestPos.y = vTest.y; vTestPos.z = vTest.z; vTestPos.w = vTest.w;
-            (static_cast<ANTCharEntity *>(pPlayer))->Unk7F083758(vTestPos);
-            TVector4 *pTestRadius = (static_cast<ANTCharEntity *>(pPlayer))->Unk7F084640();
-            if (Unk7F2913C4(&vTest, &vScaled, &vTestPos, pTestRadius, 0) != 0) {
+        ANTWorldEntity *pEntity = *oItems.Get(i);
+        pEntity->m_oComponents.m_pMotor->Unk17(vForward);
+        TVector4 vPosition = pEntity->Unk7F0847A8();
+        TFLOAT fDistance = 0.0f;
+        TVector4 vExtents = *pEntity->Unk7F084640();
+        vExtents.Multiply(1.1f);
+        do {
+            fDistance += 0.1f;
+            vTest = vPosition + vForward * fDistance;
+            ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(m_pUnk0C);
+            bFound = TMath::AABBVsAABB(vTest, vExtents, pOwner->Unk7F0847A8(),
+                                       *static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640(), TNULL);
+            if (bFound) {
                 *a_pOut = vForward;
                 a_pOut->Normalise();
-                *a_ppTarget = pPlayer;
-                return 1;
-            }
-            if (!(fDist < 1.0f))
+                *a_ppTarget = pEntity;
                 break;
-        }
+            }
+        } while (fDistance < 1.0f);
+        if (bFound)
+            break;
     }
-    return 0;
+    return bFound;
 }
 
 TBOOL APlayerSchedule::Unk7F0B4634(AAINode *a_pUnk)
