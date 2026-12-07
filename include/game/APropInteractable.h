@@ -210,7 +210,7 @@ public:
     TUnk7F022F6C *m_apAnimations2F0[5]; // 0x2F0..0x303: built from m_aAnimations2DC
     TUnk7F022F6C *m_pAnimation304; // 0x304
     TFLOAT m_fUnk308; // 0x308: ghost alpha timer
-    TUINT8 m_aUnk30C[4]; // 0x30C
+    ANTWorldEntity *m_pUnk30C; // 0x30C: an entity the prop is moving to (cleared on arrival)
     TQuaternion m_qUnk310; // 0x310: a rotation read from the transform (Unk7F084654)
     TQuaternion m_qUnk320; // 0x320: the same, read first
     TFLOAT m_fUnk330; // 0x330

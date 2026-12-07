@@ -43,6 +43,7 @@ extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
+extern const TFLOAT lbl_801984F0 __asm__("lbl_801984F0");
 extern TPString8 lbl_80196E78 __asm__("lbl_80196E78");
 extern TPString8 lbl_80196F5C __asm__("lbl_80196F5C");
 extern TPString8 lbl_80196F64 __asm__("lbl_80196F64");
@@ -68,11 +69,10 @@ static const TCHAR *s_aszMaterials[] = {
     "default", "barrel", "wood", "metal", "shell", "glass", "rock", "barricade", "machine"
 };
 
-// Callback used by the interactable's collision/hash queries. Its vtable
-// is lbl_800883E8 (8 slots); it also inherits AEntityHashCallback
-// (lbl_80088438). fn_7F168320 is the deleting destructor, fn_7F168248
-// is Unk1. include/game/TUnk7F168320.h describes the same callback for
-// APropPickupable (slots 5 and 7, fn_7F168398 and fn_7F168354).
+// Entity-hash callback used by the interactable's searches (Unk7F164210,
+// Unk96). Its vtable is lbl_80088438 (slot 1 is fn_7F168248, Unk1).
+// The other callback, TUnk7F168320 (include/game/TUnk7F168320.h, vtable
+// lbl_800883E8), filters the sweep tests.
 class TUnk7F168248 : public AEntityHashCallback {
 public:
     TUnk7F168248(ANTWorldEntity *a_pEntity) : m_pEntity4(a_pEntity) {}
@@ -140,7 +140,6 @@ TBOOL TUnk7F168248::Unk1(ANTWorldEntity *a_pEntity)
     return TFALSE;
 }
 
-TUnk7F168320::~TUnk7F168320() { }
 
 // The collision callback's slot 7: a_pEntity is the collision object hit.
 TBOOL TUnk7F168320::Unk7(ANTWorldEntity *a_pEntity)
@@ -539,6 +538,101 @@ void APropInteractable::Unk96()
         &m_vTranslation, &uiCount, &oCallback, 1, 0x1F4, 0, m_fUnk1B8);
     for (TUINT32 i = 0; i < uiCount; i++)
         pResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x6A, &m_vTranslation);
+}
+
+// Moves the prop by its velocity (0x170): turns it upright over time, adds
+// gravity, sweeps its box along the move, and bounces it off what it hits.
+// Not matched (16 differ): the original keeps &vNormal in r30 from before
+// the reflection's dot product, and sets up the Unk7F0836B8 call's last
+// argument and vtable load in another order.
+void APropInteractable::Unk7F164210(TFLOAT a_fDeltaTime)
+{
+    if (((m_ucUnkB8 >> 4) & 1) == 0 && m_oFlags1D0.IsBitSet(30) == TTRUE)
+        return;
+    if (GetTranslation().y > 200.0f)
+        return;
+    if (m_oFlags1D0.IsBitSet(31) == TTRUE && !(m_fUnk334 * m_fUnk330 > 1.0f)) {
+        m_fUnk334 += a_fDeltaTime;
+        TFLOAT fProgress = m_fUnk334 * m_fUnk330;
+        TQuaternion oQuat;
+        TMatrix44 oMatrix;
+        TFLOAT fT = TMath::Min(1.0f, fProgress);
+        TQuaternion::Slerp(oQuat, m_qUnk320, m_qUnk310, fT);
+        oMatrix.SetFromQuaternion(oQuat);
+        oMatrix.SetTranslation(GetTranslation());
+        Unk7F083FF4(oMatrix);
+    }
+    m_vUnk170.y += a_fDeltaTime * 18.0f;
+    if (!(m_vUnk170.y <= 18.0f))
+        m_vUnk170.y = 18.0f;
+    if (m_vUnk170.MagnitudeSq() <= 0.0f)
+        return;
+
+    TVector4 vNormal;
+    TVector4 vDir = m_vUnk170 * a_fDeltaTime;
+    TFLOAT fDistance = vDir.Magnitude();
+    vDir.Divide(fDistance);
+    TUnk7F168320 oCallback(this);
+    if (m_oFlags1D0.IsBitSet(27))
+        oCallback.m_pUnk8 = m_pUnk184;
+    TINT iOut;
+    TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
+    TUnk7F068444 *pHit = (TUnk7F068444 *)pWorld->Unk7F063110(
+        Unk7F0847A8(), *Unk7F084640(), vDir, &fDistance, &vNormal, 0.0f, &iOut, m_pUnk20, &oCallback, 0,
+        m_iUnk24, 0x27);
+    if (m_oFlags1D0.IsBitSet(27) == TTRUE && oCallback.m_iUnkC == 0)
+        m_oFlags1D0.Set(27, TFALSE);
+
+    if (pHit == TNULL) {
+        Unk7F084118(GetTranslation() + vDir * (fDistance * 0.95f));
+        if (m_oFlags1D0.IsBitSet(31) == TTRUE) {
+            ANTWorldEntity *pTarget = m_pUnk30C;
+            if (!(TVector4::DistanceSqXZ(GetTranslation(), pTarget->m_vTranslation) >= 0.01f)) {
+                m_vUnk170.x = m_vUnk170.z = 0.0f;
+                pTarget->Unk7F08467C(this, 0);
+                m_pUnk30C = TNULL;
+                m_oFlags1D0.Set(31, TFALSE);
+            }
+        }
+    } else {
+        if (m_oFlags1D0.IsBitSet(28) == TTRUE) {
+            if (m_oFlags1D0.IsBitSet(25))
+                Unk7F084650(static_cast<TObject *>(this), 0x6E, TNULL);
+            if (m_oFlags1D0.IsBitSet(24)) {
+                TUnk7F168248 oFinder(this);
+                TUINT32 uiCount = 0;
+                AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
+                    &m_vTranslation, &uiCount, &oFinder, 1, 0x1F4, 0, 1.0f);
+                for (TUINT32 i = 0; i < uiCount; i++)
+                    pResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x6F, &m_vTranslation);
+            }
+            m_oFlags1D0.Set(28, TFALSE);
+        }
+        if (pHit->m_pUnk34->IsA(&ANTWorldEntity::ms_oClass)) {
+            TObject &rObject = *pHit->m_pUnk34;
+            TPString8 strName;
+            ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
+            rEntity.Unk7F0836B8(*static_cast<TObject *>(this), &pHit->m_vUnk10, &vNormal, &strName);
+        }
+        if (!(m_vUnk170.Magnitude() >= a_fDeltaTime * 18.0f)) {
+            m_vUnk170 = TVector4::VEC_ZERO;
+            if (m_iUnk1A0 != 1 && pHit->m_iUnk3C == 0)
+                m_iUnk1A0 = pHit->m_iUnk3C;
+            m_oFlags1D0.Set(30, TTRUE);
+        } else {
+            TFLOAT fDot = m_vUnk170.Unk7F299154(vNormal);
+            TVector4 vReflect = vNormal;
+            vReflect.Multiply(fDot + fDot);
+            m_vUnk170 -= vReflect;
+            m_vUnk170.Multiply(m_fUnk1AC);
+            TVector4 vDown = TVector4::VEC_NEGY;
+            TFLOAT fUp = TMath::Abs(vNormal.Unk7F299154(vDown));
+            if (!(fUp <= lbl_801984F0)) {
+                m_vUnk170.x -= m_vUnk170.x * m_fUnk1B0 * fUp;
+                m_vUnk170.z -= m_vUnk170.z * m_fUnk1B0 * fUp;
+            }
+        }
+    }
 }
 
 void APropInteractable::Unk7F165A68(TPString8 a_strName)

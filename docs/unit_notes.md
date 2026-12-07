@@ -16557,3 +16557,18 @@ original's order. Not changed:
   0 (`stwx r0, r28, r11`) and loads the word with `lwzu`; the mask helpers
   give direct `lwz`/`stw` and ~350 differences. The name-length test is
   `GetString8().Length() > 0` (`srawi.`, the empty string in the null path).
+- `fn_7F164210` (movement update, 16 differ) is written: the upright slerp
+  between the two quaternions, gravity (18.0f, also the clamp), the
+  sweep test with a `TUnk7F168320` filter, and the bounce. Shapes that each
+  moved it a lot: `vNormal` declared before `vDir` (0x18 below 0x28); the
+  collision world held in a local before the argument calls; the move as one
+  expression `Unk7F084118(GetTranslation() + vDir * (fDistance * 0.95f))`
+  (the slot-14 function is loaded before the arguments); `GetTranslation()`
+  for the reads (the original keeps `&m_vTranslation` in r26); `TFLOAT fT =
+  TMath::Min(1.0f, fProgress);` before `Slerp`; `m_vUnk170 -= vReflect`; the
+  ordered float tests as `!(a > b)` / `!(a <= b)` / `!(a >= b)`.
+- `TUnk7F168320`'s destructor is inline in its header (the stack copies end
+  with only the vtable store); its owner is now a `TUnk7F168064 *`, the base
+  both APropInteractable and APropPickupable use here. `TUnk7F168248` is the
+  entity-hash callback with vtable `lbl_80088438` (the old comment named the
+  other vtable). The 0x30C member is the entity the prop moves to.
