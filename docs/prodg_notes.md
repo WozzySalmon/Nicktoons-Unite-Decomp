@@ -1933,3 +1933,10 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   = 0;` (or any chain mixing them) stores all three from one `li r0,0`
   (Nicktoons Unite!'s TUnk7F2204E4::Unk11; three different chain orders
   give the same code).
+- **A `mr r3,rX` hoisted above a loop's exit `beq` means the function returns `void`:**
+  when a loop calls a method on the same object at its top, the original's
+  bottom test can read `bl IsEmpty; cmpwi r3,0; mr r3,rX; beq top` (no
+  `mr` at the loop top). If the source returns a value (even `rX`
+  itself), r3 is live on the exit path and the `mr` stays at the loop top
+  plus one more at the exit, one instruction longer. (Unk7F05EF50's four
+  pool drains.)
