@@ -16282,3 +16282,19 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - `game/Unk7F087768.cpp`: `fn_7F087B70` verifies with `ANamedAnimationSet *pSet = m_pUnk34->m_oUnk18.GetNamedAnimationSet();` and a temporary model reference in the `Unk7F02322C` call. `fn_7F087884` is 9 off (one register: the original holds the model pointer in r7, ours in r6) after its three model accesses became temporaries and the scale is assigned in one statement (`...->m_vUnk50 = TVector4(1, 1, 1, 1)`). `Unk8` is 1 instruction longer than the original: the original stores the scale vector's w and copies it through `r1`, ours through a register holding its address (named local, `Set`, and a constructor without `Set` all give the same).
 - `APropGoddard`: the destructor and `Unk7F084654` verify. The destructor reads `m_pAnimD0` into a local once and tests it inside the loop (`if (pAnimD0 && m_apAnimation170[i])`, kept in a saved condition register), with a temporary animation-set reference. `Unk7F084654` reads `m_pAnimD0` into a local before the `TUnk7F023748`, reads the new animation back into a local before building the name string (the string lives in its own block, so it is deleted before the `if`), and sets the flag with `oVec.m_iUnk10 = (i == 0 || i == 2);` (the `? 1 : 0` form stores in both branches). The constructor is 2 off: the original sets up `MemClear`'s size before its pointer.
 - `APropBreakable`: the destructor verifies with a temporary animation-set reference. `Unk96` is the right length (24 off, was 118): the effect is spawned only when the name's length is non-zero (`m_str258.GetString8().Length() != 0`; the old code tested the spare-length byte `m_iExcessLen`, a behaviour bug), `vDir` starts as `TVector4::VEC_ZERO` and is assigned from a block-local random vector on each pass, the spawn call takes the `vPos` copy, and the loop is `for (i = 0; i < 10; i++) { ...; if (Unk7F16C440(m_iUnk25C) - 1 <= i) break; }`. Left in `Unk96` and `Unk7F161004` (3 off): around each `Unk7F1AAA8C(v, 2, 4, a, b)` call the original sets up `r3` before the two integer literals, ours after; the permuter (no better than its start) and every ProDG version give the same. `Unk92` is 5 off (two saved registers swapped).
+
+## T2DynamicVector<ANTCharEntity *> vs <ANTWorldEntity *> (AGiantClam, APropTramp, AVlad, AJellyFishHarvester, APropStamper)
+
+- The player lists in AGiantClam (`m_vecPlayers`), APropTramp (`m_aUnk174`), AVlad
+  (`m_oVec480`) and AJellyFishHarvester (`m_vec480`) are `T2DynamicVector<ANTCharEntity *>`.
+  Evidence: under `-frepo` each template instance exists once, yet AGiantClam
+  (0x7F0E14BC-0x7F0E15F0) and APropStamper (0x7F139A3C-0x7F139E18) each hold their own
+  Clear/PushBack/dtor/vtable, so they are two different element types. Every site that
+  pushes into the four lists first checks `IsA(&ANTCharEntity::ms_oClass)` (or pushes an
+  `APlayerEntity`), and AVlad casts elements to `ANTCharEntity *`. Stamper's `m_oUnk1A0`
+  stays `ANTWorldEntity *`.
+- AJellyFishHarvester's old static helpers 0x7F0E748C / 0x7F0E74A4 are the vector's
+  `Back()` / `PopBack()` (same unit as the ANTCharEntity copies).
+- The hand-written `T2DynamicVector<ANTWorldEntity *>` explicit specialisations
+  (`TUnk7F17BA28Vector.h`) were removed: the generic template gives the same code.
+  APropStamper went 24 -> 27 VERIFIED once its copies got the right names.

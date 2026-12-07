@@ -13,7 +13,6 @@
 #include "game/ATimmyWeapon.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AAnimatableObject.h"
-#include "game/TUnk7F17BA28Vector.h"
 #include "toshi/TString8.h"
 #include "toshi/TRef.h"
 #include "toshi/TStringManager.h"
@@ -408,50 +407,4 @@ T2DynamicVector<APropStamper::TUnk1B8>::Iterator T2DynamicVector<APropStamper::T
     TUtil::MemMove(pElement, pElement + 1, (m_iNumElements - iIndex - 1) * sizeof(APropStamper::TUnk1B8));
     m_iNumElements--;
     return Iterator(iIndex, this);
-}
-
-// T2DynamicVector<ANTWorldEntity*> specializations (declared in TUnk7F17BA28Vector.h).
-
-template <>
-void T2DynamicVector<ANTWorldEntity *>::Clear()
-{
-    if (m_iNumElements > 0) {
-        TINT i = m_iNumElements;
-        do {
-        } while (--i);
-    }
-    m_iNumElements = 0;
-}
-
-template <>
-void T2DynamicVector<ANTWorldEntity *>::PushBack(ANTWorldEntity *const &a_rItem)
-{
-    Grow(1, sizeof(ANTWorldEntity *));
-    ANTWorldEntity **pElement = (ANTWorldEntity **)(m_iNumElements * sizeof(ANTWorldEntity *) + (TUINT)m_poElements);
-    if (pElement != TNULL)
-        *pElement = a_rItem;
-    m_iNumElements++;
-}
-
-template <>
-T2DynamicVector<ANTWorldEntity *>::Iterator T2DynamicVector<ANTWorldEntity *>::Begin()
-{
-    return Iterator(0, this);
-}
-
-template <>
-T2DynamicVector<ANTWorldEntity *>::Iterator T2DynamicVector<ANTWorldEntity *>::End()
-{
-    return Iterator(m_iNumElements, this);
-}
-
-template <>
-T2DynamicVector<ANTWorldEntity *>::Iterator T2DynamicVector<ANTWorldEntity *>::Find(ANTWorldEntity *const &a_rValue)
-{
-    Iterator it;
-    for (it = Begin(); it != End(); ++it) {
-        if (it.Value() == a_rValue)
-            return it;
-    }
-    return End();
 }

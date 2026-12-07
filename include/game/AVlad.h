@@ -70,7 +70,7 @@ public:
     TVector4 m_vUnk450;                 // 0x450: the starting position (Vlad teleports back to it)
     ANTWorldEntity *m_apUnk460[4];      // 0x460: the teleport points "Vlad_00" to "Vlad_03"
     ANTWorldEntity *m_apSummonPoints[4]; // 0x470: "Summon_00", "_01", "_03" and "_04"
-    T2DynamicVector<ANTWorldEntity *> m_oVec480; // 0x480: the players (the targets)
+    T2DynamicVector<ANTCharEntity *> m_oVec480; // 0x480: the players (the targets)
     TINT m_iUnk498;                     // 0x498: current attack state
     TUnk7F1E52B8 m_oUnk49C;             // 0x49C: the fist effects at the right hand
     TUnk7F1E5D34 *m_pUnk4AC;            // 0x4AC: the dizzy stars (stunned)

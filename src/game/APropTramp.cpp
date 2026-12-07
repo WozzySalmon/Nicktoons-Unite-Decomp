@@ -153,9 +153,9 @@ void APropTramp::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk,
 
     if (a_rObject.GetClass()->IsA(&ANTCharEntity::ms_oClass) == TFALSE)
         return;
-    T2DynamicVector<ANTWorldEntity *>::Iterator begin = m_aUnk174.Begin();
-    T2DynamicVector<ANTWorldEntity *>::Iterator end = m_aUnk174.End();
-    ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(a_rObject);
+    T2DynamicVector<ANTCharEntity *>::Iterator begin = m_aUnk174.Begin();
+    T2DynamicVector<ANTCharEntity *>::Iterator end = m_aUnk174.End();
+    ANTCharEntity &rEntity = static_cast<ANTCharEntity &>(a_rObject);
     for (; begin.Index() != end.Index() || begin.m_pVector != end.m_pVector; begin.m_iIndex++) {
         ANTWorldEntity *pEntity = begin.Value();
         if (rEntity.GetClass()->operator==(*pEntity->GetClass()) != TFALSE)

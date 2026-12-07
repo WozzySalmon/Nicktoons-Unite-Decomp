@@ -20,7 +20,6 @@
 #include "game/TUnk7F12AB84.h"
 #include "game/TUnk80195670.h"
 #include "game/TUnk7F17BA28Hit.h"
-#include "game/TUnk7F17BA28Vector.h"
 #include "toshi/TMemory.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TMath.h"

@@ -176,7 +176,7 @@ void AGiantClam::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2
 {
     if (lbl_80197128 == *static_cast<TPString8 *>(a_pUnk3) && a_rObject.IsA(&ANTCharEntity::ms_oClass)) {
         static_cast<ANTWorldEntity &>(*this).FindComponent<AGiantClamSchedule>()->Unk7F1C1548(0x3E);
-        ANTWorldEntity *pEntity = static_cast<ANTCharEntity *>(&a_rObject);
+        ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(&a_rObject);
         const TVector4 &rPosition = m_vTranslation;
         if (!(pEntity->m_vTranslation.y > rPosition.y)
             && !(static_cast<TVector4 *>(a_pUnk2)->Unk7F299154(TVector4::VEC_NEGY) <= 0.0f))

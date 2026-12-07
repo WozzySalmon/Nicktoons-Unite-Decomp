@@ -79,8 +79,6 @@ public:
     void Unk7F0E5FD8();
     void Unk7F0E652C(TINT a_iUnk);
     static void Unk7F0E5F74(void *a_pArg);
-    static ANTWorldEntity *Unk7F0E748C(T2DynamicVector<ANTWorldEntity *> *a_pVec);
-    static void Unk7F0E74A4(T2DynamicVector<ANTWorldEntity *> *a_pVec);
 
     TINT m_iUnk410;             // 0x410: the harvester's state
     TINT m_iUnk414;             // 0x414: the base's nozzle bone
@@ -100,7 +98,7 @@ public:
     TUINT8 m_aUnk44C[0x14];     // 0x44C..0x45F
     TVector4 m_vec460;          // 0x460: the direction aimed at
     TVector4 m_vec470;          // 0x470: the last water-crater position
-    T2DynamicVector<ANTWorldEntity *> m_vec480; // 0x480: the sucked entities
+    T2DynamicVector<ANTCharEntity *> m_vec480; // 0x480: the sucked characters
     TFLOAT m_afUnk498[4];       // 0x498..0x4A7: their timers
     APropWaterCrater *m_pCrater; // 0x4A8
     TINT m_iUnk4AC;             // 0x4AC

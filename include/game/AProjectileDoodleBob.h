@@ -5,7 +5,6 @@
 #include "game/AAnimatableObject.h"
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk7F129738.h"
-#include "game/TUnk7F17BA28Vector.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TBitField.h"
 #include "game/TUnk8019599C.h"

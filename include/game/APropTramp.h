@@ -8,6 +8,7 @@
 #include "toshi/T2DynamicVector.h"
 
 class TUnk7F069E78;
+class ANTCharEntity;
 
 // A trampoline prop (0x1A0 bytes): its unit, game/Unk7F15C208.cpp, is not
 // decompiled yet. Its TClass parent is AWorldPropAnimated and its main vtable
@@ -34,7 +35,7 @@ public:
     virtual void Unk7F07DB8C(); // slot 84
 
     TINT m_iUnk170;            // 0x170
-    T2DynamicVector<ANTWorldEntity *> m_aUnk174; // 0x174..0x18B: pointer vector
+    T2DynamicVector<ANTCharEntity *> m_aUnk174; // 0x174..0x18B: the characters on it
     TUINT8 m_aUnk18C[4];       // 0x18C..0x18F
     TFLOAT m_fUnk190;          // 0x190
     TUnk7F022F6C *m_pUnk194;   // 0x194: named animation

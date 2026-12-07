@@ -442,7 +442,7 @@ void AJellyFishHarvester::Unk7F0E5A24(ANTWorldEntity *a_pEntity)
     }
     TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFDFC(pInputOwner, 0);
     if (!Unk7F0E5EA0(a_pEntity)) {
-        m_vec480.PushBack(a_pEntity);
+        m_vec480.PushBack(static_cast<ANTCharEntity *>(a_pEntity));
         m_afUnk498[m_vec480.Size() - 1] = 0.0f;
     }
 }
@@ -501,17 +501,6 @@ TBOOL AJellyFishHarvester::Unk7F0E4A24()
         return m_afUnk498[0] > TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk3C
             || m_fUnk440 < 0.0f || !(m_fUnk444 >= 0.0f);
     return TFALSE;
-}
-
-ANTWorldEntity *AJellyFishHarvester::Unk7F0E748C(T2DynamicVector<ANTWorldEntity *> *a_pVec)
-{
-    ANTWorldEntity **ppElements = (ANTWorldEntity **)a_pVec->m_poElements;
-    return (ANTWorldEntity *)&ppElements[a_pVec->m_iNumElements - 1];
-}
-
-void AJellyFishHarvester::Unk7F0E74A4(T2DynamicVector<ANTWorldEntity *> *a_pVec)
-{
-    a_pVec->m_iNumElements--;
 }
 
 static const TFLOAT s_oUnk8006743C[4] = { 1.0f, 0.1f, 2.5f, 9.0f };
@@ -617,7 +606,7 @@ void AJellyFishHarvester::Unk7F0E5FD8()
 {
     if (m_vec480.Size() <= 0)
         return;
-    ANTWorldEntity *pEntity = Unk7F0E748C(&m_vec480);
+    ANTCharEntity *pEntity = m_vec480.Back();
     TMatrix44 oMatrix;
     TRef<AModelInstance> oAnim = m_pAnimD0->GetModelRef();
     oAnim->Unk7F05C25C(m_iUnk424, oMatrix);
@@ -627,7 +616,7 @@ void AJellyFishHarvester::Unk7F0E5FD8()
     pEntity->Unk7F083FF4(oMatrix);
     pEntity->Unk7F08461C(1);
     pEntity->m_oComponents.m_pMotor->Unk18(vPos);
-    Unk7F0E74A4(&m_vec480);
+    m_vec480.PopBack();
     m_afUnk498[m_vec480.Size()] = 0.0f;
 }
 

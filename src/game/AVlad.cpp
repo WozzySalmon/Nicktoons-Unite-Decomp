@@ -646,7 +646,7 @@ void AVlad::Unk7F082B5C(TFLOAT a_fDeltaTime)
         return;
     }
 
-    T2DynamicVector<ANTWorldEntity *> *pNearby = &m_oVec480;
+    T2DynamicVector<ANTCharEntity *> *pNearby = &m_oVec480;
     TUnk7F1E939C *pFists = &m_oUnk4B0;
     void *pTarget = static_cast<AAIBehaviour *>((void *)pComponents->m_pBehaviour)->Unk7F1B9338();
     if (Unk7F084688() != 0 && Unk7F084624() != 0x83) {
@@ -708,7 +708,7 @@ void AVlad::Unk7F082B5C(TFLOAT a_fDeltaTime)
         for (TINT i = 0; i < 4; i++) {
             if (TUnk80195D14::ms_pSingleton->Unk7F1C6AEC(i) &&
                 TUnk80195D14::ms_pSingleton->Unk7F1C6AEC(i)->Unk7F080388()) {
-                ANTWorldEntity *pPlayer = TUnk80195D14::ms_pSingleton->Unk7F1C6AEC(i);
+                ANTCharEntity *pPlayer = TUnk80195D14::ms_pSingleton->Unk7F1C6AEC(i);
                 pNearby->PushBack(pPlayer);
             }
         }

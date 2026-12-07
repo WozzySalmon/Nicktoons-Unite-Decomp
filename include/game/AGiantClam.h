@@ -44,7 +44,7 @@ public:
     AStaticMotor *Unk7F0DFD04();
     void Unk7F0E088C(ANTCharEntity *a_pTarget);
 
-    T2DynamicVector<ANTWorldEntity *> m_vecPlayers; // 0x400: nearby players
+    T2DynamicVector<ANTCharEntity *> m_vecPlayers; // 0x400: nearby players
     TUINT8 m_aUnk418[0x8];             // 0x418..0x41F
     TVector4 m_vUnk420;                // 0x420
     ANTCharEntity *m_pUnk430;          // 0x430: the target being handled
