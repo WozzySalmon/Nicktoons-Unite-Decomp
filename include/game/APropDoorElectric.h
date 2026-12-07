@@ -24,7 +24,9 @@ public:
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
     void Unk7F141C54();
+    TFLOAT UnkStripped() TSTRIPPED; // removed by the linker; its -1.0f is left
 
+    static const TFLOAT ms_afBeamOffsets[3]; // the beams' heights
     static const TVector4 ms_vUnk;
 
     TUnk7F1415D0 m_aUnk110[3]; // 0x110
