@@ -26,6 +26,7 @@
 #include "game/AFleabotBoss.h"
 #include "game/AFleabotBossBehaviour.h"
 #include "game/AFleabotBossSchedule.h"
+#include "game/APlayerBehaviour.h"
 #include "game/TUnk7F1E5D34.h"
 #include "game/TUnk7F01B398.h"
 #include "game/TUnk80195AE0.h"
@@ -215,36 +216,30 @@ TVector4 AFleabotBoss::Unk7F0FF730()
 }
 TVector4 AFleabotBoss::Unk7F0FF8CC()
 {
-    ANTWorldEntity &oBoss = static_cast<AEnemy &>(*this);
-    switch (this->m_iUnk410) {
-    case 1:
-    case 2:
-    case 6:
-    case 5: {
-        // The AI behaviour (0xB0): its slot 21 and slot 26, which fills v.
-        AAIBehaviour *pBehaviour = this->m_oComponents.m_pUnk14;
-        if (pBehaviour->Unk7F1B9338() != 0) {
-            TVector4 v;
-            pBehaviour->Unk7F1B7F84(&v);
-            v = v - oBoss.m_vTranslation;
-            v.NormaliseXZ();
-            return v;
+    // The direction the boss should face, flat on the ground: towards the
+    // behaviour's target, towards the prop trigger, or straight ahead.
+    TVector4 vDirection;
+    if (GetUnk410() == 1 || GetUnk410() == 2 || GetUnk410() == 6 || GetUnk410() == 5) {
+        TUnk7F074AC0 &rComponents = m_oComponents;
+        ANTCharEntity *pChar = this;
+        if (rComponents.GetBehaviour()->Unk7F1B9338() != TNULL) {
+            rComponents.GetBehaviour()->Unk7F1B7F84(&vDirection);
+            vDirection -= m_vTranslation;
+            vDirection.NormaliseXZ();
+            return vDirection;
         }
-        return this->Unk7F084050();
+        return pChar->Unk7F084050();
     }
-    case 3:
-    case 4: {
+    if (GetUnk410() == 3 || GetUnk410() == 4) {
         TString8 oName((T2Allocator *)TNULL);
         oName.Format("FleabBossPropTrigger");
-        TPString8 oPooled = TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL);
-        ANTWorldEntity *pTrigger = ANTWorldEntity::Unk7F0835F0(oPooled);
-        TVector4 v = pTrigger->m_vTranslation - oBoss.m_vTranslation;
-        v.NormaliseXZ();
-        return v;
+        ANTWorldEntity *pTrigger = ANTWorldEntity::Unk7F0835F0(
+            TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+        vDirection = pTrigger->m_vTranslation - m_vTranslation;
+        vDirection.NormaliseXZ();
+        return vDirection;
     }
-    default:
-        return this->Unk7F084050();
-    }
+    return Unk7F084050();
 }
 void AFleabotBoss::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
@@ -388,109 +383,111 @@ void AFleabotBoss::Unk7F100590(TINT a_iState)
 }
 void AFleabotBoss::Unk7F100744(TFLOAT a_fDeltaTime)
 {
-    if (!(m_fUnk440 >= 0.0f)) {
-    TUnk7F0F5E48Object *pTuning = g_pUnk80195B1C->m_pUnkC;
-    TFLOAT fTime = (m_fUnk44C - pTuning->m_fUnk8C) / pTuning->m_fUnk88;
-    TFLOAT fScale;
-    switch (m_iUnk414) {
-    case 1:
-        fScale = 0.0f;
-        if (!(m_fUnk44C < pTuning->m_fUnk84)) {
-            m_fUnk44C = 0.0f;
-            m_iUnk414 = 2;
-        }
-        break;
-    case 2:
-        if (!(m_fUnk44C > pTuning->m_fUnk84)) {
-            fScale = fTime * pTuning->m_fUnk98;
-        } else {
-            fScale = 0.0f;
-            m_fUnk44C = 0.0f;
-            m_iUnk414 = 3;
-        }
-        break;
-    case 3:
-        if (!(m_fUnk44C > pTuning->m_fUnk84)) {
-            fScale = pTuning->m_fUnk98;
-        } else {
-            fScale = (fTime * -pTuning->m_fUnk98) + pTuning->m_fUnk98;
-            if (!(m_fUnk44C > pTuning->m_fUnk84)) {
+    // Shakes the camera in phases (m_iUnk414, 1 to 7) while m_fUnk440 is
+    // positive. Each phase waits for the tuning's start time (0x8C), then
+    // swings the angle over the tuning's duration (0x88) and moves on.
+    if (!(m_fUnk440 <= 0.0f)) {
+        TUnk7F0F5E48Object *pTuning = g_pUnk80195B1C->m_pUnkC;
+        TFLOAT fTime = (m_fUnk44C - pTuning->m_fUnk8C) / pTuning->m_fUnk88;
+        TFLOAT fAngle;
+        switch (m_iUnk414) {
+        case 1:
+            fAngle = 0.0f;
+            if (!(m_fUnk44C < pTuning->m_fUnk84)) {
                 m_fUnk44C = 0.0f;
-                m_iUnk414 = 4;
+                m_iUnk414 = 2;
             }
-        }
-        break;
-    case 4:
-        if (!(m_fUnk44C > pTuning->m_fUnk84)) {
-            fScale = -pTuning->m_fUnk98;
-        } else {
-            fScale = (fTime * (pTuning->m_fUnk9C + pTuning->m_fUnk98) * 0.5f) - pTuning->m_fUnk98;
-            if (!(m_fUnk44C > pTuning->m_fUnk84)) {
-                m_fUnk44C = 0.0f;
-                m_iUnk414 = 5;
-            }
-        }
-        break;
-    case 5:
-        if (!(m_fUnk44C > pTuning->m_fUnk84)) {
-            fScale = pTuning->m_fUnk9C;
-        } else {
-            fScale = (fTime * -pTuning->m_fUnk9C) + pTuning->m_fUnk9C;
-            if (!(m_fUnk44C > pTuning->m_fUnk84)) {
-                m_iUnk414 = 6;
-                m_fUnk44C = 0.0f;
-                if (m_iUnk41C == 4) {
-                    Unk7F100590(5);
-                    m_oUnk5A0->Unk7F05C010(0);
-                    m_oUnk5A4->Unk7F05C010(0);
-                    m_iUnk41C = 0;
+            break;
+        case 2:
+            if (!(m_fUnk44C >= pTuning->m_fUnk8C)) {
+                fAngle = 0.0f;
+            } else {
+                fAngle = fTime * pTuning->m_fUnk98;
+                if (!(fTime <= 1.0f)) {
+                    m_fUnk44C = 0.0f;
+                    m_iUnk414 = 3;
                 }
-                AFleabotBossSchedule *pSchedule = ((ANTWorldEntity *)this)->FindComponent<AFleabotBossSchedule>();
-                pSchedule->Unk7F1C1548(0x68);
             }
-        }
-        break;
-    case 6:
-        if (!(m_fUnk44C > pTuning->m_fUnk84)) {
-            fScale = -pTuning->m_fUnk9C;
-        } else {
-            fScale = (fTime * (pTuning->m_fUnkA0 + pTuning->m_fUnk9C) * 0.5f) - pTuning->m_fUnk9C;
-            if (!(m_fUnk44C > pTuning->m_fUnk84)) {
-                m_fUnk44C = 0.0f;
-                m_iUnk414 = 7;
+            break;
+        case 3:
+            if (!(m_fUnk44C >= pTuning->m_fUnk8C)) {
+                fAngle = pTuning->m_fUnk98;
+            } else {
+                fAngle = fTime * -pTuning->m_fUnk98 + pTuning->m_fUnk98;
+                if (!(fTime <= 2.0f)) {
+                    m_fUnk44C = 0.0f;
+                    m_iUnk414 = 4;
+                }
             }
-        }
-        break;
-    case 7:
-        if (!(m_fUnk44C > pTuning->m_fUnk84)) {
-            fScale = pTuning->m_fUnkA0;
-        } else {
-            fScale = (fTime * -pTuning->m_fUnkA0) + pTuning->m_fUnkA0;
-            if (!(m_fUnk44C > pTuning->m_fUnk84)) {
-                m_iUnk414 = 0;
-                m_fUnk44C = 0.0f;
-                for (TINT i = 0; i <= 3; i++) {
-                    APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
-                    if (pPlayer != TNULL && pPlayer->Unk7F084608()) {
-                        pPlayer->Unk7F084810(0x0B, -1.0f);
-                    } else {
-                        APlayerSchedule *pSchedule = ((ANTWorldEntity *)pPlayer)->FindComponent<APlayerSchedule>();
-                        pSchedule->Unk7F1C0C58(6, 0);
+            break;
+        case 4:
+            if (!(m_fUnk44C >= pTuning->m_fUnk8C)) {
+                fAngle = -pTuning->m_fUnk98;
+            } else {
+                fAngle = fTime * (pTuning->m_fUnk9C + pTuning->m_fUnk98) * 0.5f - pTuning->m_fUnk98;
+                if (!(fTime <= 2.0f)) {
+                    m_fUnk44C = 0.0f;
+                    m_iUnk414 = 5;
+                }
+            }
+            break;
+        case 5:
+            if (!(m_fUnk44C >= pTuning->m_fUnk8C)) {
+                fAngle = pTuning->m_fUnk9C;
+            } else {
+                fAngle = fTime * -pTuning->m_fUnk9C + pTuning->m_fUnk9C;
+                if (!(fTime <= 2.0f)) {
+                    m_iUnk414 = 6;
+                    m_fUnk44C = 0.0f;
+                    if (m_iUnk410 == 4) {
+                        Unk7F100590(5);
+                        m_oUnk5A0->Unk7F05C010(0);
+                        m_oUnk5A4->Unk7F05C010(0);
+                        m_iUnk41C = 0;
+                    }
+                    FindComponent<AFleabotBossSchedule>()->Unk7F1C1548(0x68);
+                }
+            }
+            break;
+        case 6:
+            if (!(m_fUnk44C >= pTuning->m_fUnk8C)) {
+                fAngle = -pTuning->m_fUnk9C;
+            } else {
+                fAngle = fTime * (pTuning->m_fUnkA0 + pTuning->m_fUnk9C) * 0.5f - pTuning->m_fUnk9C;
+                if (!(fTime <= 2.0f)) {
+                    m_fUnk44C = 0.0f;
+                    m_iUnk414 = 7;
+                }
+            }
+            break;
+        case 7:
+            if (!(m_fUnk44C >= pTuning->m_fUnk8C)) {
+                fAngle = pTuning->m_fUnkA0;
+            } else {
+                fAngle = fTime * -pTuning->m_fUnkA0 + pTuning->m_fUnkA0;
+                if (!(fTime <= 1.0f)) {
+                    m_iUnk414 = 0;
+                    m_fUnk44C = 0.0f;
+                    for (TINT i = 0; i <= 3; i++) {
+                        APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
+                        if (pPlayer->Unk7F080388())
+                            pPlayer->Unk7F084810(0xB, -1.0f);
+                        else
+                            pPlayer->FindComponent<APlayerSchedule>()->Unk7F1C1548(6);
                     }
                 }
             }
+            break;
+        default:
+            fAngle = 0.0f;
+            break;
         }
-        break;
-    default:
-        fScale = 0.0f;
-        break;
-    }
-    TMatrix44 m = TMatrix44::IDENTITY;
-    m.RotateX(-fabs(fScale) * pTuning->m_fUnk94);
-    m.RotateY(fScale * pTuning->m_fUnk90);
-    m.RotateZ(fScale);
-    TUnk80195960::ms_pSingleton->m_pUnk164->Unk7F01F8B4(m);
-    m_fUnk44C += a_fDeltaTime;
+        TMatrix44 oShake = TMatrix44::IDENTITY;
+        oShake.Unk7F293218(-TMath::Abs(fAngle) * g_pUnk80195B1C->m_pUnkC->m_fUnk94);
+        oShake.Unk7F2932B8(fAngle * g_pUnk80195B1C->m_pUnkC->m_fUnk90);
+        oShake.Unk7F293358(fAngle);
+        TUnk80195960::ms_pSingleton->m_pUnk164->Unk7F01F8B4(oShake);
+        m_fUnk44C += a_fDeltaTime;
     } else {
         m_iUnk414 = 0;
     }

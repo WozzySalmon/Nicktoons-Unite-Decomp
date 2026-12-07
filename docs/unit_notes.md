@@ -18919,3 +18919,20 @@ copies differ and are not merged (75-85 instructions).
 - `lwz m_pAnimD0` is scheduled before the TRef's null store in the original.
   The helper, `pChar->m_pAnimD0->GetModelRef()`, `=` initialisation and a
   temporary call all give the same 2-instruction swap.
+
+### AFleabotBoss Unk7F100744 (verified), Unk7F0FF8CC (rewritten, 52 off)
+- Unk7F100744, the camera-shake phases 1-7: every float test is the negated
+  form (`!(x <= 0)`, `!(fTime <= 1)`, `!(m_fUnk44C >= start)`), and the X
+  angle is `-TMath::Abs(fAngle) * tuning 0x94` (`fabs` on a float goes
+  through double). The draft compared the elapsed time with the wrong tuning
+  field, null-checked the players and called the player schedule's slot 15;
+  the original calls `Unk7F1C1548(6)` (slot 12) on each player's schedule.
+- Unk7F0FF8CC: the state tests are separate compares, so they go through an
+  inline getter (`GetUnk410() == 1 || GetUnk410() == 2 ...`; a direct `||`
+  is folded into range tests). The behaviour is `m_oComponents.GetBehaviour()`
+  (0xB0), not `m_pUnk14` as in the draft. Still off: the original loads all
+  three translation components before storing the first difference in the
+  target branch (`-=`, two-argument Substract and `Set` all store x first or
+  store w), and has one more 16-byte stack slot before the pooled string.
+- Unk7F0FF730 (36 off) has this/return-slot registers swapped; the
+  permuter can't compile it (it returns a TVector4 by value).

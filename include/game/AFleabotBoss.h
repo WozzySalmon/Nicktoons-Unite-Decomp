@@ -54,6 +54,8 @@ public:
     void Unk7F100E68();
     void Unk7F101F50();
 
+    TINT GetUnk410() const { return m_iUnk410; }
+
     TINT m_iUnk410;      // 0x410
     TINT m_iUnk414;      // 0x414
     TINT m_iUnk418;      // 0x418
