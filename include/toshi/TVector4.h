@@ -130,6 +130,8 @@ public:
     }
     // OpenBarnyard's operator*=: Multiply by a scalar in place.
     void operator*=(TFLOAT a_fScalar) { Multiply(a_fScalar); }
+    // OpenBarnyard's operator/=: Divide by a scalar in place.
+    void operator/=(TFLOAT a_fScalar) { Divide(a_fScalar); }
     // OpenBarnyard's Negate3: the vector with x, y and z negated.
     void Negate3(const TVector4 &a_rcVec) { Set(-a_rcVec.x, -a_rcVec.y, -a_rcVec.z, a_rcVec.w); }
     // OpenToshi's Negate3: x, y and z only.

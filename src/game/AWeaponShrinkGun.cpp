@@ -162,7 +162,7 @@ void AWeaponShrinkGun::Unk7F19AFD8(TVector4 &a_rVec)
             iCount++;
         }
     }
-    oAverage.Divide(iCount);
+    oAverage /= iCount;
     TVector4 oDelta = oAverage - (static_cast<ANTCharEntity *>(m_pEntity))->m_vTranslation;
     a_rVec = oDelta;
     a_rVec.y = 0.0f;

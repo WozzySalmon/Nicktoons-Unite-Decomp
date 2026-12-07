@@ -16354,3 +16354,10 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
   the return copy, the early `&m_vTranslation` and the 0x48 frame. Only the order
   of the three stack slots still differs (original: return copy 0x8, vOffset 0x18,
   both temporaries 0x28). Not kept in the header.
+
+## AWeaponShrinkGun
+
+- `Unk7F19AFD8` matches with `oAverage /= iCount;` (OpenBarnyard's inline
+  `TVector4::operator/=(TFLOAT)`, now in `include/toshi/TVector4.h`): the call
+  through the inline operator reuses the register already holding `&oAverage`
+  (`mr r3, r28`); a direct `oAverage.Divide(...)` recomputes it (`addi r3, r1, 8`).
