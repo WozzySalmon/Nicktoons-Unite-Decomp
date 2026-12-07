@@ -1965,3 +1965,31 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   an inner `case 4`). To find a missing label, compile the switch with each
   candidate extra value and compare the compare tree with the original's
   (a small script over -5..0x60 takes one compile).
+
+## Findings from APhaseSoldier and ACamera's HUD elements
+
+- **An inline wrapper changes register use:** `vPos /= 2.0f` (inline
+  `operator/=` calling `Divide`) recomputes `&vPos` (`addi r3,r1,N`) for each
+  call, while a direct `vPos.Divide(2.0f)` next to another use keeps `&vPos`
+  in a saved register (one more instruction and one more `stmw` register).
+- **`delete m_pX` on a member rereads it:** `if (m_pX) { m_pX->Remove();
+  delete m_pX; m_pX = 0; }` reloads `m_pX` and tests it again before the
+  virtual destructor call (the call in between may have changed it). Copying
+  the member into a local first tests it once.
+- **`a[i]` in a loop with calls reloads the slot:** a `for (i = 0; i < 6;
+  i++)` over a member array whose body makes calls loads `m_a[i]` again after
+  each call; a local copy of the element loads it once.
+- **A static aggregate with a non-constant member:** a function-local static
+  POD struct with a brace initialiser that names a variable is built by the
+  guarded initialiser as `memset(&s, 0, sizeof s)` then member stores. A
+  `TFLOAT[4]` static with the same initialiser, or a class with a
+  constructor, gives different code.
+- **By-value struct return:** r3 is the result slot and r4 `this`; the
+  mangled name has no trace of it. The struct's copy decides the copy-out:
+  `*this = other` (word `lwz/stw`) versus member-wise floats (`lfs/stfs`).
+- **Locals and freed temporary slots:** a temporary's stack slot is free at
+  the end of its statement, and the next declared local takes it; declaring a
+  local before a statement that makes temporaries moves it to the lower slot.
+- **Inline float colour helpers:** `MakeColour(r, g, b, a)` with int
+  arguments and a float helper `Colour(fR, fG, fB, 1.0f)` that converts inside
+  give the same instructions with the green and blue registers swapped.
