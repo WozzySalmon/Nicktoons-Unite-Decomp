@@ -72,7 +72,7 @@ TINT AGhostPirateSchedule::Unk7F1C0EC0(TINT a_iUnk)
         (static_cast<TUnk7F0DAF60Entity *>(m_pUnk0C))->m_iUnk468 = 1;
         (static_cast<TUnk7F0DAF60Entity *>(m_pUnk0C))->m_fUnk15C = TUnk80195B34::ms_pSingleton->m_fUnk14;
         TVector4 vPoint;
-        if (static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F0C2374(&vPoint, -1, 0, 1, 0, 0, TUnk80195B34::ms_pSingleton->m_fUnk1C) != 0) {
+        if (static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F0C2374(&vPoint, TUnk80195B34::ms_pSingleton->m_fUnk1C, -1, 0, 1, 0, 0) != 0) {
             m_fUnk44 = Unk7F0C7624();
             return static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F1B9C20(m_pUnk18->GetSchedule(), a_iUnk);
         }
@@ -106,7 +106,7 @@ void AGhostPirateSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         if (!(m_fUnk44 > 0.0f)) {
             m_fUnk44 = Unk7F0C7624();
             TVector4 vPoint;
-            if (static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F0C2374(&vPoint, -1, 0, 1, 0, 0, TUnk80195B34::ms_pSingleton->m_fUnk1C) != 0)
+            if (static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F0C2374(&vPoint, TUnk80195B34::ms_pSingleton->m_fUnk1C, -1, 0, 1, 0, 0) != 0)
                 static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F1B9C20(m_pUnk18->GetSchedule(), 0x57);
             else
                 Unk7F1C0B78(0x57);

@@ -91,8 +91,8 @@ public:
     virtual TBOOL Unk7F0C15AC(TINT a_iUnk); // slot 50
     // Slot 51 picks a point around the target (slot 21's by default) and
     // writes it through a_pOut.
-    virtual TBOOL Unk7F0C2374(TVector4 *a_pOut, TINT a_iIndex, ANTWorldEntity *a_pTarget, TBOOL a_bUnk1,
-                              TBOOL a_bUnk2, TBOOL a_bUnk3, TFLOAT a_fUnk); // slot 51
+    virtual TBOOL Unk7F0C2374(TVector4 *a_pOut, TFLOAT a_fUnk, TINT a_iIndex, ANTWorldEntity *a_pTarget,
+                              TBOOL a_bUnk1, TBOOL a_bUnk2, TBOOL a_bUnk3); // slot 51
     virtual TVector4 Unk7F0C229C(); // slot 52
     // ASyndicateGruntSchedule's slot 17 reads the float this returns in f1.
     virtual TFLOAT Unk7F0C3568(); // slot 53

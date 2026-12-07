@@ -16413,3 +16413,14 @@ are in `build/permuter/NAME/candidates/score0-*.cpp` until `build/` is cleaned.
 - `Update` (8 off): the shrinking-scale branch loads 0.75 before 1.0 and puts
   1.0 in f0; operand orders of `(1 - (t - 0.25) * k) * 0.75 + 0.25` and a
   permuter run did not change it.
+
+## AEnemyBehaviour::Unk7F0C2374 (slot 51)
+
+- Matches with the float as the second parameter:
+  `(TVector4 *a_pOut, TFLOAT a_fUnk, TINT a_iIndex, ANTWorldEntity *a_pTarget,
+  TBOOL, TBOOL, TBOOL)`. The prologue saves `fmr f31, f1` before `mr r31, r5`, so
+  the float is declared before the r5 parameter (prodg_notes: the order of the
+  saved argument copies). Renamed to
+  `Unk7F0C2374__15AEnemyBehaviourP8TVector4fiP14ANTWorldEntityiii`; the
+  callers in APhaseSoldierBehaviour, ADoomsdayTrooperSchedule and
+  AGhostPirateSchedule were reordered and keep their scores.

@@ -229,7 +229,7 @@ TVector4 *APhaseSoldierBehaviour::Unk7F0EDA38(TVector4 *a_pOut, APhaseSoldierBeh
         TVector4 vec;
         vec = TVector4::VEC_ZERO;
         TINT iRandom = ARandom::GetSingleton()->m_oRandom.GetInt(a_pBehaviour->Unk7F0C35EC());
-        if (a_pBehaviour->Unk7F0C2374(&vec, iRandom, 0, 0, 1, 1, -1.0f) == 0)
+        if (a_pBehaviour->Unk7F0C2374(&vec, -1.0f, iRandom, 0, 0, 1, 1) == 0)
             *a_pOut = TVector4::VEC_ZERO;
         else
             *a_pOut = vec;

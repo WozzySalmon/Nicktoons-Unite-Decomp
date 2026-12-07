@@ -433,8 +433,8 @@ static inline TINT GetSideOffset(TINT a_iIndex)
     return -(a_iIndex / 2);
 }
 
-TBOOL AEnemyBehaviour::Unk7F0C2374(TVector4 *a_pOut, TINT a_iIndex, ANTWorldEntity *a_pTarget, TBOOL a_bUnk1,
-                                   TBOOL a_bUnk2, TBOOL a_bUnk3, TFLOAT a_fUnk)
+TBOOL AEnemyBehaviour::Unk7F0C2374(TVector4 *a_pOut, TFLOAT a_fUnk, TINT a_iIndex, ANTWorldEntity *a_pTarget,
+                                   TBOOL a_bUnk1, TBOOL a_bUnk2, TBOOL a_bUnk3)
 {
     ANTWorldEntity *pTarget = (a_pTarget != TNULL) ? a_pTarget : (ANTWorldEntity *)Unk7F1B9338();
     if (pTarget == TNULL)
