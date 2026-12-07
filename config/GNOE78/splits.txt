@@ -473,6 +473,7 @@ game/Unk7F037D6C.cpp:
 	.vmtext     start:0x7F037D6C end:0x7F042AD0
 	.ctors      start:0x7F3149DC end:0x7F3149E0
 	.dtors      start:0x7F3152D0 end:0x7F3152D4
+	.rodata     start:0x80049108 end:0x8004A230
 
 game/Unk7F042AD0.cpp:
 	.vmtext     start:0x7F042AD0 end:0x7F044684

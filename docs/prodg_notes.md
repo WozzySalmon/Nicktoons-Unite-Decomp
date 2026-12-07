@@ -217,6 +217,15 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   instances whose mangled name appears within the unit's ranges in
   `symbols.txt`. `tools/fncmp.py` also emits the target function so you can
   verify it before renaming.
+- **A template's virtual functions need the unit's `.rodata` range.** A
+  template class's vtable is an instance too: `prodg_cc.py` emits it only
+  when its name lies in the unit's ranges, and the virtual functions only
+  the vtable uses come with it. A unit with only a code range in
+  `splits.txt` builds those functions as missing (`fncmp` maps them to
+  something else) even though their names are in `symbols.txt`. Giving
+  `game/Unk7F037D6C.cpp` its `.rodata` range (from the previous unit's end
+  to the next `"bad_alloc"`, splitting the label that crossed it) emitted
+  its four object pools' 33 methods, all matching.
 - **A unit calling its own unnamed copy of a template function means another
   template argument.** Under `-frepo` there is one copy per instance, so when a
   unit calls a local `fn_` that is byte-identical to an already-named

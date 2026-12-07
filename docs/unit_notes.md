@@ -16732,3 +16732,10 @@ original's order. Not changed:
   written but keeps the original's label: the original holds the 0 it
   stores in the input component's 0x64 in a saved register (`li r20,0`
   before the loop); decomp-permuter can't read it (`FindComponent<T>`).
+- `game/Unk7F037D6C.cpp` (sound manager and some GUI elements) now has its
+  `.rodata` range, 0x80049108-0x8004A230 (the next file's `"bad_alloc"` is at
+  0x8004A230; `lbl_8004A228` is split there into the float 1.0 and a new
+  `lbl_8004A230`). With the range, the template repository emits the object
+  pools' vtables and their 33 virtual methods (`T2DynamicObjectPool<
+  ASoundCommand/ASoundStream/ASoundVoicePart>`, `T2ObjectPool<
+  TSoundIndexList::Node, 691>`), which all match: 274 -> 307 verified.
