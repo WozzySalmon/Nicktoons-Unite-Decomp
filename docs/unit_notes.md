@@ -16747,3 +16747,11 @@ original's order. Not changed:
   globals (a constructor, so set at start-up). The message box itself
   (`fn_7F215A70`, an `AHudElement` subclass, vtable `lbl_800A4BD0`) holds
   a nine-part layout object at 0x30 built by `fn_7F218198`; not written.
+- `game/AAISteer.cpp`: the debug state before AAISteer is
+  `ANetworkEditState` (the name is a string in its file's `.rodata`, next
+  to `"data/testpatch.ttl"`): an `AGameState` with no constructor or TClass,
+  like `AModelViewState`, whose code it follows. It loads the `testpatch`
+  model and gives it a collision object, set and list (0x58-0x64).
+  Destructor, OnInsertion, OnRemoval, OnActivate, OnDeactivate and
+  ProcessInput (returns TFALSE) match; OnUpdate (`fn_7F1B562C`) only swaps
+  the saved registers holding `&fDistance` and `&oHits`.
