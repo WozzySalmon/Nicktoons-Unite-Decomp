@@ -271,7 +271,8 @@ void TUnk80195960::Unk7F0710F4(TFLOAT a_fValue)
         const TVector4 &rPosition = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
         TVector4 vDirection = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
         vDirection.w = 1.0f;
-        ((ACamera *)m_pUnk164)->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION) = rPosition - (vDirection * lbl_8019596C) * a_fValue;
+        TVector4 vNew = rPosition - (vDirection * lbl_8019596C) * a_fValue;
+        ((ACamera *)m_pUnk164)->m_oMatrix.m_mMatrix.SetTranslation(vNew);
     }
 }
 
@@ -783,7 +784,8 @@ void TUnk80195960::Unk7F07123C(TFLOAT a_fValue)
         const TVector4 &rPosition = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
         TVector4 vDirection = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
         vDirection.w = 1.0f;
-        ((ACamera *)m_pUnk164)->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION) = rPosition + (vDirection * lbl_8019596C) * a_fValue;
+        TVector4 vNew = rPosition + (vDirection * lbl_8019596C) * a_fValue;
+        ((ACamera *)m_pUnk164)->m_oMatrix.m_mMatrix.SetTranslation(vNew);
     }
 }
 
@@ -794,7 +796,8 @@ void TUnk80195960::Unk7F071384(TFLOAT a_fValue)
         const TVector4 &rPosition = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
         TVector4 vDirection = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
         vDirection.w = 1.0f;
-        ((ACamera *)m_pUnk164)->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION) = rPosition - (vDirection * lbl_8019596C) * a_fValue;
+        TVector4 vNew = rPosition - (vDirection * lbl_8019596C) * a_fValue;
+        ((ACamera *)m_pUnk164)->m_oMatrix.m_mMatrix.SetTranslation(vNew);
     }
 }
 
@@ -805,7 +808,8 @@ void TUnk80195960::Unk7F0714CC(TFLOAT a_fValue)
         const TVector4 &rPosition = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
         TVector4 vDirection = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
         vDirection.w = 1.0f;
-        ((ACamera *)m_pUnk164)->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION) = rPosition + (vDirection * lbl_8019596C) * a_fValue;
+        TVector4 vNew = rPosition + (vDirection * lbl_8019596C) * a_fValue;
+        ((ACamera *)m_pUnk164)->m_oMatrix.m_mMatrix.SetTranslation(vNew);
     }
 }
 

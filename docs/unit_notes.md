@@ -17809,3 +17809,9 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   GameCube controllers) keeps the class address in a local tested for
   `TNULL` and loops `while ((pDevice = GetDeviceByIndex(pClass, i++)) !=
   TNULL)`, with `i` declared before `iCount`. VERIFIED.
+- `TUnk80195960::Unk7F0710F4/7F07123C/7F071384/7F0714CC` (game/Unk7F06FAC0.cpp,
+  the free camera's move steps) build the new position in a local and
+  store it with `SetTranslation(vNew)` through a reloaded `m_pUnk164` (the
+  original reloads the camera after the two `Multiply` calls): 82 vs 82,
+  11 differ each (was 83 vs 82). Left: the original copies the basis
+  vector's words in the order 0, C, 8, 4 (ours 0, 4, C, 8).
