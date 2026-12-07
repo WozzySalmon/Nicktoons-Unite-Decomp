@@ -5,6 +5,7 @@
 // This header's "[ERROR] %s is to long..." is in the original's .rodata,
 // between "bad_alloc" and the constructor's floats.
 #include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
 #include "game/AGhostBehaviour.h"
 #include "game/AGndMotorComponent.h"
 #include "game/AGhost.h"
@@ -297,6 +298,31 @@ TINT AGhostBehaviour::Unk7F0C35EC()
     }
 }
 
+TVector4 AGhostBehaviour::Unk7F0DA3AC()
+{
+    TVector4 vFacing = Unk7F0D9640()->Unk7F084050();
+    vFacing.NormaliseXZ();
+    TVector4 vHit;
+    TVector4 vDirection;
+    TVector4 vStep;
+    vStep.Unk7F2995A8(vFacing);
+    TFLOAT fDistance = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk10;
+    vDirection = vStep;
+    TINT iOut;
+    vDirection.NormaliseXZ();
+    vStep.Multiply(fDistance);
+    for (TINT i = 0; i <= 1; i++) {
+        TUnk801958E8 *pCollision = TUnk801958E8::ms_pSingleton;
+        void *pHit = pCollision->Unk7F063110(Unk7F0D9640()->m_vTranslation + vStep, *Unk7F0D9640()->Unk7F084640(),
+                                             vDirection, &fDistance, &vHit, 0.0f, &iOut,
+                                             ((ANTWorldEntity *)m_pUnk0C)->m_pUnk20, TNULL, 0, -0x93, 0x27);
+        if (pHit == TNULL)
+            return Unk7F0D9640()->m_vTranslation + vStep;
+        vStep.Multiply(-1.0f);
+    }
+    return TVector4::VEC_ZERO;
+}
+
 TINT AGhostBehaviour::Unk7F0DA5FC(TFLOAT a_fDistance)
 {
     if (a_fDistance < 0.0f || Unk7F1B9338() == TNULL)
@@ -328,34 +354,6 @@ TINT AGhostBehaviour::Unk7F0DA5FC(TFLOAT a_fDistance)
     return i;
 }
 
-TVector4 AGhostBehaviour::Unk7F0DA3AC()
-{
-    AEnemy *pEnemy = Unk7F0D9640();
-    TVector4 vFacing = static_cast<ANTCharEntity *>(pEnemy)->Unk7F084050();
-    vFacing.NormaliseXZ();
-    TVector4 vSide;
-    vSide.Unk7F2995A8(vFacing);
-    TVector4 vNormalised = vSide;
-    vNormalised.NormaliseXZ();
-    TVector4 vStep = vSide;
-    vStep.Multiply(TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk10);
-    for (TINT i = 0; i <= 1; i++) {
-        TVector4 vStart = static_cast<ANTWorldEntity *>(pEnemy)->m_vTranslation + vStep;
-        TVector4 vHit;
-        TINT iOut;
-        TFLOAT fDist = 0.0f;
-        TUnk7F068444 *pFilter = (TUnk7F068444 *)((ANTWorldEntity *)m_pUnk0C)->m_pUnk20;
-        TUnk801958E8::ms_pSingleton->Unk7F063110(vStart,
-            *static_cast<ANTCharEntity *>(pEnemy)->Unk7F084640(), vNormalised, &fDist, &vHit, 0.0f, &iOut,
-            pFilter, 0, 0, -0x93, 0x27);
-        if (iOut == 0) {
-            return static_cast<ANTWorldEntity *>(pEnemy)->m_vTranslation + vStep;
-        }
-        vStep.Multiply(-1.0f);
-    }
-    return TVector4::VEC_ZERO;
-}
-
 TINT AGhostBehaviour::Unk7F0DA7B8()
 {
     ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
@@ -363,30 +361,36 @@ TINT AGhostBehaviour::Unk7F0DA7B8()
     TUINT32 uiCount;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
         &pOwner->m_vTranslation, &uiCount, &oCallback, 0, 0x1F4, 0, 5.0f);
-    TVector4 vOrigin = pOwner->m_vTranslation;
-    vOrigin.y -= static_cast<ANTCharEntity *>(Unk7F0D9640())->Unk7F084050().y;
-    TFLOAT fBest = -1.0f;
     TINT iBest = -1;
-    TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
-    for (TUINT i = 0; i < uiCount; i++) {
-        if (!Unk7F0DABB8(pResults[i].m_pEntity))
-            continue;
-        ANTWorldEntity *pEntity = pResults[i].m_pEntity;
-        TFLOAT fDistSq = TVector4::DistanceSq(vOrigin, pEntity->m_vTranslation);
-        TVector4 vTarget = pEntity->m_vTranslation;
-        TFLOAT fY = vTarget.y - static_cast<ANTCharEntity *>(pEntity)->Unk7F084050().y;
-        TVector4 vDir(vTarget.x - vOrigin.x, fY - vOrigin.y, vTarget.z - vOrigin.z, vTarget.w);
-        TFLOAT fLength = vDir.Magnitude();
-        vDir.Divide(fLength);
-        if (pWorld->Unk7F063D0C(vOrigin, vDir, fLength, pOwner->m_pUnk20, Unk7F1B9C5C(), 0, -0xB1, 0x27) == TNULL &&
-            (fDistSq <= fBest || fBest == -1.0f)) {
-            fBest = fDistSq;
-            iBest = i;
+    TVector4 vPosition = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
+    TVector4 vDir;
+    TVector4 vTarget;
+    TVector4 vOrigin = vPosition;
+    TFLOAT fBest = -1.0f;
+    vOrigin.y -= ((ANTWorldEntity *)m_pUnk0C)->Unk7F084640()->y;
+    void *pFilter = ((ANTWorldEntity *)m_pUnk0C)->m_pUnk20;
+    for (TUINT32 i = 0; i < uiCount; i++) {
+        if (Unk7F0DABB8(pResults[i].m_pEntity) == TTRUE) {
+            TFLOAT fDistSq = TVector4::DistanceSq(vPosition, pResults[i].m_pEntity->m_vTranslation);
+            vTarget = pResults[i].m_pEntity->m_vTranslation;
+            vTarget.y -= pResults[i].m_pEntity->Unk7F084640()->y;
+            vDir = vTarget - vOrigin;
+            TFLOAT fLength = vDir.Magnitude();
+            vDir.Divide(fLength);
+            TUnk801958E8 *pCollision = TUnk801958E8::ms_pSingleton;
+            if (pCollision->Unk7F063D0C(vOrigin, vDir, fLength, pFilter, Unk7F1B9C5C(), 0, -0xB1, 0x27) ==
+                TNULL) {
+                if (fDistSq <= fBest || fBest == -1.0f) {
+                    fBest = fDistSq;
+                    iBest = i;
+                }
+            }
         }
     }
     if (iBest != -1) {
-        m_pUnk124 = pResults[iBest].m_pEntity;
-        if (((TObject *)m_pUnk124)->GetClass()->IsA(&AZombieBase::ms_oClass) == TTRUE) {
+        ANTWorldEntity *pBest = pResults[iBest].m_pEntity;
+        m_pUnk124 = pBest;
+        if (pBest->IsA(&AZombieBase::ms_oClass)) {
             m_iUnk120 = 0;
             return 0;
         }
@@ -421,6 +425,10 @@ TBOOL AGhostBehaviour::Unk7F0DAB34(void *a_pEntity)
 // Whether the zombie is free for this ghost: not while its 0x2EC timer is
 // positive, its spawn type is set (not -1) or it has a ghost, and only if
 // Unk7F1A6350 accepts this owner.
+TFLOAT AGhostBehaviour::StrippedZero() { return 0.0f; }
+
+TFLOAT AGhostBehaviour::StrippedThreeAndAHalf() { return 3.5f; }
+
 TBOOL AGhostBehaviour::Unk7F0DABB8(void *a_pEntity)
 {
     AZombieBase *pZombie = (AZombieBase *)a_pEntity;
@@ -437,4 +445,6 @@ TBOOL AGhostBehaviour::Unk7F0DABB8(void *a_pEntity)
     }
     return TFALSE;
 }
+
+TFLOAT AGhostBehaviour::StrippedNegOne() { return -1.0f; }
 

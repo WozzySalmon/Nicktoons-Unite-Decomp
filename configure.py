@@ -904,7 +904,7 @@ config.libs = [
             Object(NonMatching, "game/LexerT.cpp"),
             Object(NonMatching, "game/AEnemyTrigger.cpp"),
             Object(NonMatching, "game/AGoddardISD.cpp"),
-            Object(NonMatching, "game/AGhostBehaviour.cpp"),
+            Object(Matching, "game/AGhostBehaviour.cpp"),
             Object(Matching, "game/TGUITextComponent.cpp"),
             Object(NonMatching, "game/TLightingNode.cpp"),
             Object(Matching, "game/APhaseSoldierSummon.cpp"),

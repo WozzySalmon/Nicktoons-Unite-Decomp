@@ -18051,3 +18051,25 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   clears the motor's `m_iUnk180` (`AGndMotorComponent`, the old code cleared the
   entity's 0x180), and 0x33 shares 0x34's body (the compare tree reuses the
   earlier `cr4` test against 0x33).
+
+### AGhostBehaviour: all functions verified, unit linked (Matching)
+
+- `Unk7F0DA3AC` (148, returns `TVector4`): the locals are facing, hit,
+  direction, step (in that stack order); the distance float is read from
+  `TUnk80195B28` before `vDirection = vStep` and passed by address; the step is
+  the side vector itself; the collision singleton is read into a local at the
+  top of the loop, and the hit result (`void *pHit`) is stored before the test
+  (testing the call directly puts the return temporary in another stack slot).
+  The search's filter argument is the pointer from slot 28, not a copy.
+- `Unk7F0DA7B8` (190): two initialised copies of the owner's position
+  (`TVector4 vPosition = ...; ... TVector4 vOrigin = vPosition;`, declared around
+  `vDir` and `vTarget` for the stack order); the origin's y drops by the owner's
+  slot-28 vector's y (not `Unk7F084050`); `m_pUnk20` is read into a local before
+  the loop; the filter test is `== TTRUE`; `vTarget.y` is lowered in place and
+  `vDir = vTarget - vOrigin` is an assignment; the collision singleton is read
+  into a local just before the call. The chosen entity is read once
+  (`pBest`), stored and tested with its own `IsA` (no null-checking cast).
+- Linking: `Unk7F0DA3AC` moved before `Unk7F0DA5FC` (original order), the unit
+  includes `toshi/TTextureFactory.h`, `GetGhost()` is `TSTRIPPED` with an inline
+  body after the class, and three `TSTRIPPED` stand-ins give the unused
+  constants (0.0f and 3.5f before `Unk7F0DABB8`, -1.0f after it).

@@ -44,7 +44,7 @@ public:
     AEnemy *Unk7F0D9640();
     // The ghost that owns this behaviour (m_pUnk0C is its ANTCharEntity part,
     // 0x10 into the AGhost); the -0x10 folds into field offsets.
-    AGhost *GetGhost() const { return (AGhost *)((TUINT8 *)m_pUnk0C - 0x10); }
+    AGhost *GetGhost() const TSTRIPPED;
     void Unk7F0D9A58();
     void Unk7F0D9CF4();
     // Returns by value (r3 is the result, r4 is this).
@@ -55,6 +55,12 @@ public:
     void Unk7F0DAAB0();
     TBOOL Unk7F0DAB34(void *a_pEntity);
     TBOOL Unk7F0DABB8(void *a_pEntity);
+    // Functions the original linker removed: their constants stay in
+    // .rodata (0.0f and 3.5f before Unk7F0DABB8's 0.0f, -1.0f after it,
+    // just before the vtable).
+    static TSTRIPPED TFLOAT StrippedZero();
+    static TSTRIPPED TFLOAT StrippedThreeAndAHalf();
+    static TSTRIPPED TFLOAT StrippedNegOne();
 
     TINT m_iUnk120;       // 0x120: pursuit state (0, 1 or 2)
     void *m_pUnk124;      // 0x124: the target entity
@@ -66,5 +72,7 @@ public:
 inline AGhostBehaviour::~AGhostBehaviour() {}
 inline TFLOAT AGhostBehaviour::Unk7F1B9C14() { return TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnkC; }
 inline TFLOAT AGhostBehaviour::Unk7F0C35F4() { return 1.3f; }
+
+inline AGhost *AGhostBehaviour::GetGhost() const { return (AGhost *)((TUINT8 *)m_pUnk0C - 0x10); }
 
 #endif
