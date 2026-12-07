@@ -69,7 +69,10 @@ public:
     TFLOAT m_fUnk1C;       // 0x1C
     TFLOAT m_fWidth;       // 0x20: an icon's size
     TFLOAT m_fHeight;      // 0x24
-    TUINT8 m_aUnk28[0x10]; // 0x28
+    TFLOAT m_fUnk28;       // 0x28: the pause menu's icon row height (share of the menu's)
+    TFLOAT m_fUnk2C;       // 0x2C: TUnk7F1CDE44's menu layout
+    TFLOAT m_fUnk30;       // 0x30
+    TFLOAT m_fUnk34;       // 0x34
     TFLOAT m_fNameR;       // 0x38: the name's colour, 0 to 1
     TFLOAT m_fNameG;       // 0x3C
     TFLOAT m_fNameB;       // 0x40

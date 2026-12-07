@@ -16835,3 +16835,7 @@ original's order. Not changed:
   ProcessCommand reads the event's source into a local before
   `m_pDevice == pSource` (the original loads the source first but compares
   m_pDevice first).
+- `game/Unk7F1CAEC0.cpp`, `TUnk7F1CDE44::Unk01` (the menu: title 0x168,
+  entries 0x169/0x163/0x16A, the two name rows in the small font, the
+  player icon row TUnk7F20BF94) matches. TUnk8019565C38's 0x28..0x34 are
+  now floats (the icon row's height share and the menu layout).

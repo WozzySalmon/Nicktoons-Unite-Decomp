@@ -16,6 +16,7 @@
 #include "game/ASoundManager.h"
 #include "game/TUnk80195710.h"
 #include "game/TUnk7F1C84DC.h"
+#include "game/TUnk7F20BF94.h"
 #include "game/TUnk80195D14.h"
 #include "game/TUnk801956D8.h"
 #include "game/TUnk8019565C.h"
@@ -513,6 +514,35 @@ TUnk7F1CDE44::~TUnk7F1CDE44()
         delete m_pUnk124;
         m_pUnk124 = TNULL;
     }
+}
+
+void TUnk7F1CDE44::Unk01()
+{
+    m_pMenu->Unk7F2102EC(T2Locale::ms_pSingleton->GetString(0x168));
+    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x169), (void (*)(void *))Unk7F1CE474, &m_pSelf, TNULL,
+                         -1.0f, -1.0f);
+    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x163), (void (*)(void *))Unk7F1CE484, &m_pSelf, TNULL,
+                         -1.0f, -1.0f);
+    m_pMenu->Unk7F20F5DC(T2Locale::ms_pSingleton->GetString(0x16A), (void (*)(void *))Unk7F1CE494, &m_pSelf, TNULL,
+                         -1.0f, -1.0f);
+    m_pMenu->Unk7F20F5DC(m_wszName, TNULL, &m_pSelf, TUnk801956C0::ms_pSingleton, 0.0f, -1.0f);
+    m_pMenu->Unk7F20F5DC(m_wszUnk98, TNULL, &m_pSelf, TUnk801956C0::ms_pSingleton, 0.0f, -1.0f);
+    m_pMenu->Unk7F210164(3, -1, 1);
+    m_pMenu->Unk7F210164(4, -1, 1);
+    TUnk8019565C38 *pLayout = TUnk8019565C::ms_pSingleton->m_pUnk38;
+    m_pMenu->Unk7F20F970(-1, pLayout->m_fUnk2C, pLayout->m_fUnk30, pLayout->m_fUnk34, 50.0f);
+
+    m_pUnk124 = new TUnk7F20BF94(TUnk8019565C::ms_pSingleton->m_pUnk38->m_fSpacing);
+    m_pUnk124->m_iUnk30 = m_pUnk124->m_iUnk2C = 4;
+    m_pMenu->m_pUnkC->AddChildTail(m_pUnk124);
+    TFLOAT fWidth, fHeight;
+    m_pMenu->m_pUnkC->GetDimensions(fWidth, fHeight);
+    m_pUnk124->Unk7F2AC944(0.0f, fHeight * TUnk8019565C::ms_pSingleton->m_pUnk38->m_fUnk28, 0.0f);
+
+    Unk7F1CB490(1);
+    Unk7F1CB594(1);
+    TUnk80195698::ms_pSingleton->Unk7F026EB8(1, 1);
+    TUnk7F1CAEC0::Unk01();
 }
 
 void TUnk7F1CDE44::Unk02()
