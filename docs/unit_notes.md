@@ -19084,3 +19084,18 @@ copies differ and are not merged (75-85 instructions).
 - `Unk7F0EFA14`: every `m_vTranslation` read goes through `GetTranslation()`
   (also `.y`), and the volley angle is `fAngle = (5 - n) * 17.5f - 35.0f;
   fAngle *= 0.017453294f;` (one expression keeps the product in `f31`).
+
+### APhaseSoldier near misses (closer)
+- `Unk7F0EC274`: `GetTranslation() + vDir` gives the original's load order;
+  8 instructions left: the copy of the sum into the argument temporary
+  takes `r0/r11` for x/y where the original takes `r30/r29` (a local
+  `vPos`, a nested call and `pChar->GetTranslation()` don't change it).
+- `Unk7F080534`: the first bone lookup is `GetModelRef(this)` (the file-static
+  helper), with `pChar` after it. 15 left: in the first `oDir.Set(row 0)`
+  the original loads x (from `8(r1)`) after y and z; the second block
+  already matches. A `TVector3` reference, explicit components or a
+  constructor don't help.
+- AVlad `Unk7F0F0EF8` is one register off: the original keeps the spawn
+  call's last stack argument (1) in a saved register across the loop
+  (`li r21,1` before it), like the 0 next to it. Param types (`TINT8`,
+  `bool`...) for that argument don't change it.

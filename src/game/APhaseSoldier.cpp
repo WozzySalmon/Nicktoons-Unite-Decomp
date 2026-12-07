@@ -188,7 +188,7 @@ void APhaseSoldier::Unk7F0EC274()
     TINT iTarget = m_aiTargets604[ARandom::GetSingleton()->m_oRandom.GetInt(m_iTargetCount600)];
     APhaseSoldierBehaviour *pBehaviour = Unk7F0EBE84();
     TUnk7F0C4380 *pSummoned = TUnk80195AE0::ms_pSingleton->Unk7F0C4380(
-        iTarget, m_vTranslation + vDir, oQuat, 0, 0, TNULL, 2, 0, 1);
+        iTarget, GetTranslation() + vDir, oQuat, 0, 0, TNULL, 2, 0, 1);
     pBehaviour->Unk7F0EDCCC(static_cast<APhaseSoldier *>(static_cast<void *>(pSummoned)));
 }
 
@@ -250,15 +250,22 @@ void APhaseSoldier::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
     }
 }
 
+// The model of the entity's animation object (an inline the original's
+// units share; it takes the entity as ANTWorldEntityAnimated).
+static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity)
+{
+    return a_pEntity->m_pAnimD0->GetModelRef();
+}
+
 void APhaseSoldier::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
     AAnimationBreakpointFrame *pFrame = (AAnimationBreakpointFrame *)a_pUnk;
     if (pFrame->IsExactly(&AAnimationBreakpointFrame::ms_oClass)) {
         if (pFrame->m_strName == s_strPunchImpact.m_oString) {
-            ANTCharEntity *pChar = this;
             TMatrix44 oMatrix;
             TVector4 oDir;
-            pChar->m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk400, oMatrix);
+            GetModelRef(this)->Unk7F05C25C(m_iUnk400, oMatrix);
+            ANTCharEntity *pChar = this;
             oDir.Set(oMatrix.AsBasisVector3(BASISVECTOR_RIGHT));
             oDir.NormaliseXZ();
             oDir.Multiply(-5.0f);
