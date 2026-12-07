@@ -2115,3 +2115,17 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   reference declared before the loop reuses the register from an earlier
   test with no copy. Try both when the original has a lone `mr` before a
   loop (APlayerBehaviour `Unk7F0AFDF0`).
+- **`TMatrix44` has a user-declared copy constructor (`*this = other`), like
+  `TVector4`.** With only the implicit one, `TMatrix44 m2 = m;` is a block
+  copy whose loop takes the source address into the first register
+  (`mr r9,src; mr r11,dst`); through `operator=` the destination comes first,
+  as in the original (APickupUnlimitedPower slot 14, and one ASyndicateGrunt
+  constructor started matching with no other change).
+- **Two blocks the original repeats are written out twice:** GCC 2.95 at
+  `-O2` does not unroll loops, so `if (a[0]) ...; if (a[1]) ...;` in the
+  asm (no counter, no hoisted base) is written that way in the source.
+- **`a_iCount > i` vs `i < a_iCount`:** with `i = 0` and a sum in another
+  register holding 0, `i < n` compares that register with `n` (`cmpw
+  rSum,rN`); `n > i` folds the 0 and compares `n` with an immediate
+  (`cmpwi rN,0; ble`). Use the form whose compare matches (APickupUnlimitedPower
+  `TUnk7F14A874::Unk7F14AA28`).

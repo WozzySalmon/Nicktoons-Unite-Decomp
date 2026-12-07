@@ -49,6 +49,10 @@ public:
     const TFLOAT &Get(TINT a_iRow, TINT a_iCol) const { return (&m_f11)[a_iRow * 4 + a_iCol]; }
 
     TMatrix44() {}
+    // User-declared, like TVector4's: a copy then goes through operator=
+    // with the destination's address taken first, which gives the original's
+    // block-copy registers (APickupUnlimitedPower, ASyndicateGrunt).
+    TMatrix44(const TMatrix44 &a_rcOther) { *this = a_rcOther; }
     TMatrix44(TFLOAT a_f11, TFLOAT a_f12, TFLOAT a_f13, TFLOAT a_f14, TFLOAT a_f21, TFLOAT a_f22, TFLOAT a_f23,
               TFLOAT a_f24, TFLOAT a_f31, TFLOAT a_f32, TFLOAT a_f33, TFLOAT a_f34, TFLOAT a_f41, TFLOAT a_f42,
               TFLOAT a_f43, TFLOAT a_f44)

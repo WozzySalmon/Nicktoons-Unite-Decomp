@@ -24,7 +24,9 @@ extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
 
 void Unk7F13F060(T2GenericSList *a_pList) __asm__("Unk7F13F060__12TUnk7F13ED24");
 
-static ANTWorldEntity *Unk7F14A7A4(TINT a_iIndex)
+// The pickup entity of kind a_iIndex. The caller passes a second, unused
+// argument (0 in r4).
+static ANTWorldEntity *Unk7F14A7A4(TINT a_iIndex, TINT)
 {
     switch (a_iIndex) {
     case 0: return ANTEntityManager::ms_pSingleton->Unk7F080774(&APickupPower::ms_oClass);
@@ -49,22 +51,20 @@ TUnk7F14A874::~TUnk7F14A874()
 
 void TUnk7F14A874::Unk7F14A8BC()
 {
-    this->m_iCount = 0;
+    m_iCount = 0;
     for (TINT i = 0; i < 9; i++)
-        this->m_iCount += lbl_8007FB74[i];
-    this->m_apPickups = (ANTWorldEntity **)TMalloc(this->m_iCount * 4);
-    ANTWorldEntity **ppCur = this->m_apPickups;
-    TINT i, j;
-    for (i = 0; i < 9; i++) {
-        for (j = 0; j < lbl_8007FB74[i]; j++) {
-            ANTWorldEntity *pPickup = Unk7F14A7A4(i);
-            *ppCur = pPickup;
-            ppCur++;
-            if (pPickup != TNULL) {
-                ((APickup2 *)pPickup)->Unk7F1423E4();
-                pPickup->Unk7F0823C4(TFALSE);
-                ((APickup2 *)pPickup)->Unk7F08461C(0);
+        m_iCount += lbl_8007FB74[i];
+    m_apPickups = (ANTWorldEntity **)TMalloc(m_iCount * 4);
+    TINT iIndex = 0;
+    for (TINT i = 0; i < 9; i++) {
+        for (TINT j = 0; j < lbl_8007FB74[i]; j++) {
+            m_apPickups[iIndex] = Unk7F14A7A4(i, 0);
+            if (m_apPickups[iIndex] != TNULL) {
+                ((APickup2 *)m_apPickups[iIndex])->Unk7F1423E4();
+                m_apPickups[iIndex]->Unk7F0823C4(TFALSE);
+                m_apPickups[iIndex]->Unk7F08461C(0);
             }
+            iIndex++;
         }
     }
 }
@@ -81,17 +81,16 @@ ANTWorldEntity *TUnk7F14A874::Unk7F14AA28(TINT a_iIndex)
     if (a_iIndex == 10)
         return TNULL;
     TINT iStart = 0;
-    for (TINT i = 0; i < a_iIndex; i++)
+    for (TINT i = 0; a_iIndex > i; i++)
         iStart += lbl_8007FB74[i];
     TINT iEnd = iStart + lbl_8007FB74[a_iIndex];
     for (TINT i = iStart; i < iEnd; i++) {
-        ANTWorldEntity *pPickup = this->m_apPickups[i];
-        if (pPickup != TNULL && ((APickup2 *)pPickup)->m_iUnk130 == 1) {
-            pPickup->Unk7F0823C4(TTRUE);
-            ((APickup2 *)pPickup)->Unk7F08461C(1);
-            ((APickup2 *)pPickup)->Unk7F142384();
-            Unk7F13F060(&static_cast<AWorldPropStatic *>(pPickup)->m_oList);
-            return pPickup;
+        if (m_apPickups[i] != TNULL && ((APickup2 *)m_apPickups[i])->m_iUnk130 == 1) {
+            m_apPickups[i]->Unk7F0823C4(TTRUE);
+            ((APickup2 *)m_apPickups[i])->Unk7F08461C(1);
+            ((APickup2 *)m_apPickups[i])->Unk7F142384();
+            Unk7F13F060(&static_cast<AWorldPropStatic *>(m_apPickups[i])->m_oList);
+            return m_apPickups[i];
         }
     }
     return TNULL;
@@ -145,19 +144,14 @@ void APickupUnlimitedPower::Unk7F084118(const TVector4 &a_rcPosition)
     APickupMega::Unk7F084118(a_rcPosition);
     for (TINT i = 0; i < 3; i++) {
         TMatrix44 oMatrix;
-        {
-            TRef<AModelInstance> oModel(m_pUnk240->GetModelRef());
-            oModel->Unk7F05C25C(m_aiBones[i], oMatrix);
-        }
+        m_pUnk240->GetModelRef()->Unk7F05C25C(m_aiBones[i], oMatrix);
         TMatrix44 oMatrixCopy = oMatrix;
         m_aHelpers[i].Unk7F149A38(oMatrixCopy);
     }
-    for (TINT i = 0; i < 2; i++) {
-        AParticleSystemGeneric *pEffect = m_apEffects[i];
-        if (pEffect != TNULL) {
-            pEffect->m_vPosition = m_vTranslation;
-        }
-    }
+    if (m_apEffects[0] != TNULL)
+        m_apEffects[0]->m_vPosition = m_vTranslation;
+    if (m_apEffects[1] != TNULL)
+        m_apEffects[1]->m_vPosition = m_vTranslation;
 }
 
 void APickupUnlimitedPower::Unk7F082814(TBOOL a_bOn)
@@ -165,19 +159,15 @@ void APickupUnlimitedPower::Unk7F082814(TBOOL a_bOn)
     if (Unk7F084614() != 0) {
         APickupMega::Unk7F082814(a_bOn);
         if (a_bOn) {
-            TPString8 aNames[2] = { g_str8019716C, g_str80197170 };
             for (TINT i = 0; i < 2; i++) {
-                const TVector4 *pDirection = &TVector4::VEC_NEGY;
-                if (i != 0)
-                    pDirection = &TVector4::VEC_POSY;
-                void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(aNames[i], m_vTranslation, *pDirection, 1);
-                m_apEffects[i] = (AParticleSystemGeneric *)pEffect;
+                TPString8 aNames[2] = { g_str8019716C, g_str80197170 };
+                m_apEffects[i] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                    aNames[i], m_vTranslation, i == 0 ? TVector4::VEC_NEGY : TVector4::VEC_POSY, 1);
             }
         } else {
             for (TINT i = 0; i < 2; i++) {
-                AParticleSystemGeneric *pEffect = m_apEffects[i];
-                if (pEffect != TNULL) {
-                    pEffect->Unk7F22CF48(0, 1);
+                if (m_apEffects[i] != TNULL) {
+                    m_apEffects[i]->Unk7F22CF48(0, 1);
                     m_apEffects[i] = TNULL;
                 }
             }
@@ -207,11 +197,8 @@ void APickupUnlimitedPower::Unk7F142384()
     if (m_ucUnkB8 & 0x10) {
         for (TINT i = 0; i < 2; i++) {
             TPString8 aNames[2] = { g_str8019716C, g_str80197170 };
-            const TVector4 *pDirection = &TVector4::VEC_NEGY;
-                if (i != 0)
-                    pDirection = &TVector4::VEC_POSY;
-            void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(aNames[i], m_vTranslation, *pDirection, 1);
-            m_apEffects[i] = (AParticleSystemGeneric *)pEffect;
+            m_apEffects[i] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                aNames[i], m_vTranslation, i == 0 ? TVector4::VEC_NEGY : TVector4::VEC_POSY, 1);
         }
     }
 }

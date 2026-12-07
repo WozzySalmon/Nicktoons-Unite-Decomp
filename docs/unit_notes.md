@@ -18658,3 +18658,11 @@ copies differ and are not merged (75-85 instructions).
   starts each one only when its slot is empty, building the two-name
   `TPString8` array inside the loop and passing `i == 0 ? VEC_NEGY :
   VEC_POSY`. The draft started both effects every time.
+- APickupUnlimitedPower: `Unk7F142384`, slot 19 `Unk7F082814`, slot 14
+  `Unk7F084118`, `TUnk7F14A874::Unk7F14A8BC` and `Unk7F14AA28` verified.
+  The effect starts build the two-name `TPString8` array inside the loop and
+  pass `i == 0 ? VEC_NEGY : VEC_POSY`; the two effect position updates are
+  written out (no loop); the pickup table walk re-reads
+  `m_apPickups[iIndex]` for each use; `Unk7F14A7A4` (still `static`, as the
+  original's `_GLOBAL_` names show) takes a second, unused int (the caller
+  sets `r4` to 0), so its symbol is now `Unk7F14A7A4__Fii`.
